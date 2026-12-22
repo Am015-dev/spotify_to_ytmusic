@@ -17,7 +17,7 @@
     checks: [{ kind: 'tap', sel: '#zin', name: 'zoom in', state: function () { return VTUI.UI.view.w; }, expect: function (b, a) { return a < b || 'view did not shrink'; } }],
     mut: [{ name: 'dead zoom', js: 'document.getElementById("zin").replaceWith(document.getElementById("zin").cloneNode(true))' }] });
   GXS.add({ id: 'vt-build', name: 'Build a house', ask: 'Can you build next to your cart?', seed: 5, when: booted,
-    setup: function () { return go(5).then(function () { var p = G.pl[0]; p.cols[0].at = { r: VT.D.ROUTES.filter(function (r) { return r.t === 'land' && (r.a === 'alpina' || r.b === 'alpina'); })[0].id }; p.goods.brick = 3; p.goods.food = 3; p.coins = 20; VTUI.move({ t: 'play', i: 1 }); VTUI.move({ t: 'mdone' }); }); },
+    setup: function () { return go(5).then(function () { var p = G.pl[0]; p.cols[0].at = { r: VT.D.ROUTES.filter(function (r) { return r.t === 'land' && (r.a === VT.D.CAPITAL || r.b === VT.D.CAPITAL); })[0].id }; p.goods.brick = 3; p.goods.food = 3; p.coins = 20; VTUI.move({ t: 'play', i: 1 }); VTUI.move({ t: 'mdone' }); }); },
     checks: [{ kind: 'play', name: 'build', snap: function () { return { h: G.pl[0].houses.length, c: G.pl[0].coins }; }, steps: [{ sel: '.city.glow .hit' }], idle: function () { return !VTUI.UI.busy; },
       verify: function (b) { return (G.pl[0].houses.length === b.h + 1 && G.pl[0].coins < b.c) || 'no house'; } }],
     mut: [{ name: 'free build', js: 'VT.buildCost = function(){ return {coins:0, goods:{}}; }' }] });

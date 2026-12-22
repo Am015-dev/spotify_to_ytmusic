@@ -140,8 +140,8 @@ Astronaut 4, Ghost 4, Vampire 3, Witch 4, Devil 3, Pirate 4, Princess 5, Zombie 
 - **Berserk:** unchanged. The berserk die faces are double claw, double energy, ouch, claw, claw and energy (online implementation).
 
 ## Automatic choices [H]
-- Some heart losses happen in the middle of another effect. Examples: start and end-of-turn losses (curses, poison), chain reactions (Poison, Arc Shielding), and Wobbly but Deadly / Triple Thorns / Assault Routine.
-  - In those cases the reactions (Membrane Wings, Tin Robot Suit, Shed Claw, Quick Scurry) are picked by the computer's rule, even for a human.
+- Start and end-of-turn losses (curses, poison) and effects of other cards now stop and ask a person who holds a reaction (wings, robot suit, shed claw, scurry); before, the computer picked.
+  Still automatic: damage that a reaction itself sends back (venom, arc shielding): no second reaction to it.
 - Claw damage and discard or evolution cards that make monsters lose hearts always ask humans.
 - Quick Mend, Elder Ward and cultists are used automatically to avoid a knockout. So are Blackout Reboot, Bramble Regrowth and Egg Clutch.
 - Rift Gate (energy or hearts) is asked at the next calm point after you leave the city.
@@ -176,3 +176,14 @@ Astronaut 4, Ghost 4, Vampire 3, Witch 4, Devil 3, Pirate 4, Princess 5, Zombie 
   - `rulestest.js`: directed rule scenarios.
   - `coverage.js`: every card, evolution, costume, tile and curse forced into play.
   - `uiclick4.js`: random human clicks through the UI, counting clicks that change nothing ("rejected").
+
+## 22 Dec 2026: published / ours before / ours now
+| Published | Ours before | Ours now | Source kind |
+|---|---|---|---|
+| Two monsters, variant: 1 energy instead of 1 star for entering the city, 1 energy instead of 2 stars for starting there | missing | a switch on the start card, "Duel city", when two monsters are chosen; off by default because it changes the basic game | official rule book (picture) |
+| Dice are resolved in any order | hearts before claws, a menu switch asked | asked when it can matter (a rival I hit shows a card that strikes back), menu: every time. Stars and energy always come first: that never costs you anything | official rule book |
+| The player chooses the reactions to a loss | computer chose in start / end-of-turn losses | the player is asked | rule text of the cards |
+| Evolutions, mind-steal cards, costumes, curses, tiles, tower, cultists, rampage die | in, but behind Options | in the open on the start card with their number and a switch | our own layout |
+
+variant-test.js: 16 checks; 500 games with every mix of extras, none stuck. Two computers play 10 rounds with the variant, 7 without.
+Not verified: the 72 evolution texts one by one against printed cards.

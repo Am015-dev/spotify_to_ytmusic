@@ -19,7 +19,7 @@ var WH_MAP = (function () {
       DIRS.forEach(function (d) { var o = toOff(a[0] + d[0], a[1] + d[1]), kk = o[0] + ',' + o[1]; if (cells[kk]) l.push(kk); });
       nb[k] = l;
     });
-    var buildable = function (k) { var t = cells[k].t; return t === '.' || t === '2'; };
+    var buildable = function (k) { var t = cells[k].t; return t === '.' || t === '2'; };   // map features (T O K H I) are never building spaces
     var border = {};
     keys.forEach(function (k) { if (buildable(k) && nb[k].length < 6) border[k] = true; });
     var I = { id: mapId, m: m, cells: cells, keys: keys, nb: nb, border: border, buildable: buildable, place: {} };
@@ -38,7 +38,7 @@ var WH_MAP = (function () {
         for (var j = 0; j < shape.length && ok; j++) {
           var p = rot(shape[j][0], shape[j][1], ro), o = toOff(a[0] + p[0], a[1] + p[1]), kk = o[0] + ',' + o[1];
           var cell = I.cells[kk];
-          if (!cell) ok = false; else if (!I.buildable(kk) && !(allowFeature && (cell.t === 'R' || cell.t === 'W'))) ok = false; else cs.push(kk);
+          if (!cell) ok = false; else if (!I.buildable(kk) && !(allowFeature && /[RWTOK]/.test(cell.t))) ok = false; else cs.push(kk);
         }
         if (!ok) continue;
         cs.sort(); var id = cs.join('|'); if (seen[id]) continue; seen[id] = 1; out.push({ cells: cs, rot: ro, at: k });
@@ -50,24 +50,25 @@ var WH_MAP = (function () {
     var A = a.split(',').map(Number), B = b.split(',').map(Number), p = toAx(A[0], A[1]), q = toAx(B[0], B[1]);
     var dq = p[0] - q[0], dr = p[1] - q[1]; return (Math.abs(dq) + Math.abs(dr) + Math.abs(dq + dr)) / 2;
   }
-  // feature cells of type t (R/W/T/O) adjacent to a set of cells (distinct cells counted once)
+  function isT(ct, t) { return ct === t || (t === 'R' && (ct === 'T' || ct === 'K')) || (t === 'W' && ct === 'O'); }   // tower and kitchen are rock spaces, open areas are water
+  // feature cells of type t (R/W/T/O/K/H/I) adjacent to a set of cells (distinct cells counted once)
   function adjOf(mapId, cells, t) {
     var I = info(mapId), s = {}, inSet = {};
     cells.forEach(function (k) { inSet[k] = 1; });
-    cells.forEach(function (k) { I.nb[k].forEach(function (n) { if (!inSet[n] && I.cells[n].t === t) s[n] = 1; }); });
+    cells.forEach(function (k) { I.nb[k].forEach(function (n) { if (!inSet[n] && isT(I.cells[n].t, t)) s[n] = 1; }); });
     return Object.keys(s);
   }
   // groups of connected cells of type t
   function groups(mapId, t) {
     var I = info(mapId), seen = {}, out = [];
     I.keys.forEach(function (k) {
-      if (seen[k] || I.cells[k].t !== t) return;
+      if (seen[k] || !isT(I.cells[k].t, t)) return;
       var g = [], st = [k]; seen[k] = 1;
-      while (st.length) { var x = st.pop(); g.push(x); I.nb[x].forEach(function (n) { if (!seen[n] && I.cells[n].t === t) { seen[n] = 1; st.push(n); } }); }
+      while (st.length) { var x = st.pop(); g.push(x); I.nb[x].forEach(function (n) { if (!seen[n] && isT(I.cells[n].t, t)) { seen[n] = 1; st.push(n); } }); }
       out.push(g);
     });
     return out;
   }
-  return { info: info, placements: placements, dist: dist, adjOf: adjOf, groups: groups, toAx: toAx };
+  return { info: info, placements: placements, dist: dist, isT: isT, adjOf: adjOf, groups: groups, toAx: toAx };
 })();
 if (typeof module !== 'undefined') module.exports = WH_MAP;

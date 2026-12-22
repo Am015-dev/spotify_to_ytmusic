@@ -116,7 +116,7 @@
     else if (G.dice.some(d => d.f === 'H') && !canHealDice(p)) chips.push('<b class="n">♥ no heal in Downtown</b>');
     if (s.dmg && s.targets.length) chips.push(`<b class="c">−${s.dmg}♥</b> hits ${s.targets.map(q => esc(mname(q))).slice(0, 2).join(', ')}${s.targets.length > 2 ? '…' : ''}`);
     else if (G.dice.some(d => d.f === 'C')) chips.push('<b class="n">claws: nobody to hit</b>');
-    if (!inCity(p.i) && G.city === -1) chips.push('<b class="v">+1★</b> Downtown is empty: you move in');
+    if (!inCity(p.i) && G.city === -1) chips.push('<b class="v">' + payIn() + '</b> Downtown is empty: you move in');
     return chips.length ? chips.join(' · ') : 'Nothing scores yet: keep dice and roll again';
   }
   function preview() {

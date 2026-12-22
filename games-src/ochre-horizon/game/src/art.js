@@ -35,6 +35,7 @@
     undo: '<path d="M9 5L4 10l5 5M5 10h9a5.500 5.500 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1.500 2 1.500 3h5c0-1 .5-2 1.500-3A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
     cup: '<path d="M6 3h12v5a6 6 0 0 1-12 0zM9 18h6v3H9zM11 13h2v5h-2z" fill="currentColor"/>'
   };
+  g.power = g.energy;
   function gl(k) { return '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true">' + (g[k] || '') + '</svg>'; }
   // one cube / coin: the same object in the stock, on cards, on the map and in the harvest
   function cube(r, n) { var R = RES[r]; return '<i class="cu ' + r + '" style="--c:' + R.col + ';--d:' + R.dark + ';color:' + R.fg + '">' + (r === 'mc' && n !== undefined ? '<b>' + n + '</b>' : gl(r)) + '</i>'; }
@@ -99,9 +100,10 @@
   // o: {cls, attr, cost, n (resources lying on it)}
   function face(c, o) {
     o = o || {}; var corp = !c.type;
-    return '<button type="button" class="card ' + (c.type || 'corp') + ' ' + (o.cls || '') + '" data-card="' + c.id + '" ' + (o.attr || '') + ' aria-label="' + c.name + '. ' + c.text + '">' +
-      '<span class="ct"><b class="cost' + (o.cost !== undefined && o.cost < c.cost ? ' low' : '') + '">' + (corp ? c.mc : o.cost !== undefined ? o.cost : c.cost) + '</b>' + reqSym(c.req) + '<span class="tgs">' + (c.tags || []).map(function (t) { return tag(t); }).join('') + (c.type === 'event' ? tag('event') : '') + '</span></span>' +
-      '<span class="pw">' + root.OHPIC.pic(c.id) + '</span><span class="nm">' + c.name + '</span><span class="sy">' + symbols(c) + '</span>' + vpSym(c) + (o.n ? '<span class="on">' + o.n + kindIcon(c.res) + '</span>' : '') + '</button>';
+    var el = o.flat ? 'span' : 'button';   // flat: lies inside another button
+    return '<' + el + ' class="card ' + (c.type || 'corp') + ' ' + (o.cls || '') + '" data-card="' + c.id + '" ' + (o.attr || '') + ' aria-label="' + c.name + '. ' + c.text + '">' +
+      '<span class="ct"><b class="cost' + (o.cost !== undefined && o.cost < c.cost ? ' low' : '') + '">' + (corp ? c.mc : o.cost !== undefined ? o.cost : c.cost) + '</b><span class="tgs">' + (c.tags || []).map(function (t) { return tag(t); }).join('') + (c.type === 'event' ? tag('event') : '') + '</span></span>' + reqSym(c.req) +
+      '<span class="pw">' + root.OHPIC.pic(c.id) + '</span><span class="nm">' + c.name + '</span><span class="sy">' + symbols(c) + '</span>' + vpSym(c) + (o.n ? '<span class="on">' + o.n + kindIcon(c.res) + '</span>' : '') + '</' + el + '>';
   }
   // ---------- rivals: four people with a face ----------
   function portrait(i) {
@@ -116,7 +118,7 @@
     var h = function (f) { return '<path d="' + HEX + '" fill="' + f + '" stroke="#2a1a22" stroke-width=".6"/>'; }, M = root.OHPIC.M;
     if (t === 'ocean') return h('#2f86b8') + '<path d="M0-11L9.53-5.500V-2Q5-5 0-2T-9.53-2V-5.500z" fill="#7cc6e2"/><path d="M-7 2q2-2.400 4 0t4 0 4 0M-5 6q2-2.400 4 0t4 0" fill="none" stroke="#e8f8fc" stroke-width="1" stroke-linecap="round"/>';
     if (t === 'greenery') return h('#7fae52') + '<path d="M-9.53 2Q0-3 9.53 2V5.500L0 11-9.53 5.500z" fill="#5d8f3c"/><g transform="translate(-3.6 4) scale(.24)">' + M.pine() + '</g><g transform="translate(3.6 5) scale(.27)">' + M.tree() + '</g>';
-    if (t === 'city') return h('#d8a06a') + '<path d="M-9.53 3Q0 0 9.53 3V5.500L0 11-9.53 5.500z" fill="#9a5a3c"/><g transform="translate(0 5) scale(.27)">' + M.skyline() + '</g><path d="M-8 5A8 9.500 0 0 1 8 5z" fill="rgba(200,240,240,.35)" stroke="#e2f3ea" stroke-width=".7"/>';
+    if (t === 'city') return h('#3f4a63') + '<path d="M-9.53 3Q0 0 9.53 3V5.500L0 11-9.53 5.500z" fill="#252c40"/><g transform="translate(0 5) scale(.29)">' + M.skyline().replace(/#6f7f8c/g, '#c9d3dc').replace(/#9aa7b0/g, '#eef3f5').replace(/#b9764a/g, '#e8a86a') + '</g><path d="M-8 5A8 10 0 0 1 8 5z" fill="rgba(170,225,240,.25)" stroke="#d8f4fb" stroke-width=".9"/>';
     return h('#e0b15c') + '<svg x="-9.5" y="-6" width="19" height="13.3" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice">' + inner(card) + '</svg><path d="' + HEX + '" fill="none" stroke="#f3d489" stroke-width="1.2"/>';
   }
   // ---------- the plain: one picture behind everything, edge to edge ----------

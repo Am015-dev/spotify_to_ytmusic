@@ -12,10 +12,10 @@ function marketTabHTML() {
 }
 function pileHTML(ids, none) { return ids.length ? '<div class="mrow tabrow">' + ids.map(function (id) { return cardHTML(id, ''); }).join('') + '</div>' : '<p class="small">' + none + '</p>'; }
 function cardsTabHTML() {
-  var me0 = UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0, p = G.pl[me0], o = G.pl[1 - me0];
+  var me0 = UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0, p = G.pl[me0];
   return '<h3 class="ph">Your hand (' + p.hand.length + ')</h3>' + pileHTML(p.hand, 'No cards in hand.') +
     '<h3 class="ph">Your played pile (' + p.disc.length + ')</h3>' + pileHTML(p.disc.slice().reverse(), 'Nothing played yet. The Herald takes these back.') +
-    '<h3 class="ph">' + esc(o.name) + '’s played pile, top card first</h3>' + pileHTML(o.disc.slice().reverse(), 'Nothing played yet.');
+    G.pl.map(function (o, i) { return i === me0 ? '' : '<h3 class="ph">' + esc(o.name) + '’s played pile, top card first</h3>' + pileHTML(o.disc.slice().reverse(), 'Nothing played yet.'); }).join('');
 }
 function logTabHTML() { var l = G.log.slice(-30).reverse(); return l.length ? '<ol class="logl">' + l.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '<p class="small">Nothing has happened yet.</p>'; }
 function openTab(k) {

@@ -1221,3 +1221,52 @@ html.desk #camp.jmap>.jview,html.desk #camp.jmap>.jtop{zoom:1}
 @media (min-width:1000px){#story .stext p{font-size:27px;line-height:1.35}#story .spanel{max-width:900px}.schoice .sq{font-size:24px!important}.schoice .btn .sback{font-size:17px}}
 #camp.jmap>.jtop,#camp.jmap>.jtown{box-sizing:border-box}#camp.jmap .jtop .party{max-width:none!important;width:auto!important}#camp.jmap .jtin .mapup{display:none}
 .schoice{padding-bottom:70px}
+
+/* the turn is mine: TURN in ui2.js */
+html.desk #order{display:flex!important}
+#board #order{gap:4px;align-items:flex-start;pointer-events:none}
+#board #order .ord{all:unset;box-sizing:border-box;pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;width:46px;min-height:44px;cursor:pointer;transition:transform .25s,filter .25s}
+#board #order .ord canvas{position:static;width:40px;height:40px;border-radius:50%;background:#2a1a10;border:3px solid var(--hc,#c0392b);box-sizing:border-box;box-shadow:0 2px 4px rgba(0,0,0,.6)}
+#board #order .ord.mon canvas{border-radius:9px 9px 16px 16px;border-color:#b5342a}
+#board #order .ord b{position:static;margin-top:-9px;padding:0 5px;min-width:18px;text-align:center;border-radius:7px;background:#1d1008;color:#ffe9b8;font-size:14px;line-height:18px;white-space:nowrap}
+#board #order .ord span{display:none}
+#board #order .ord.done{filter:grayscale(.9) brightness(.6)}
+#board #order .ord.now canvas,#board #order .ord.me canvas{box-shadow:0 0 0 3px #ffd34a,0 3px 8px #000}
+#board #order .ord.maybe canvas{border-style:dashed}
+#board #order.many .ord{width:38px}#board #order.many .ord canvas{width:34px;height:34px}
+html.desk #board #order{position:absolute;top:10px;left:50%;right:auto;transform:translateX(-50%);max-width:96%;gap:14px;z-index:6}
+html.desk #board #order .ord{width:92px}html.desk #board #order .ord canvas{width:58px;height:58px;border-width:4px}
+html.desk #board #order .ord b{font-size:17px;line-height:22px;padding:0 8px;margin-top:-12px}
+html.desk #board #order .ord span{display:block;font:700 16px/18px var(--tx);color:#ffe9b8;text-align:center;text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap}
+#order .ord:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fcl{list-style:none;margin:0;padding:0;display:grid;gap:4px}.fcl li b{display:inline-block;min-width:28px}.fcl .fast b{color:#ff8a70}
+body:has(#tray .inspd) #board>#hintbtn{display:none}.fitm{position:absolute;right:2px;bottom:2px;width:22px;height:22px;border-radius:50%;background:#2a1a10 center/cover;border:2px solid #ffd34a;pointer-events:none;z-index:3}
+.hot .fitm{right:50%;bottom:50%;transform:translate(50%,50%)}
+#tray .cd{position:relative}
+.mback,.mface{border-radius:10px;border:3px solid #1d1008;box-sizing:border-box}
+.mback{background:repeating-linear-gradient(45deg,#5b2f1c 0 7px,#6d3a22 7px 14px);box-shadow:inset 0 0 0 4px #d9a557,0 4px 8px rgba(0,0,0,.6)}
+#mycard{flex:none;width:104px;height:146px;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#mycard span{background:#1d1008;color:#ffe9b8;font:800 18px/30px var(--tx);padding:0 12px;border-radius:8px}
+#mycard:active{transform:translateY(3px)}
+#tray.aimp{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center;gap:16px;padding:8px!important}
+.aimt{display:flex;flex-direction:column;gap:5px;max-width:240px;color:#fbeccb;font:400 16px/20px var(--tx)}.aimt b{font-size:20px;line-height:24px}.aimt .warn{color:#ffb39c}
+html.desk #mycard{width:150px;height:210px}html.desk .aimt{font-size:20px;line-height:26px;max-width:320px}
+#flipc{position:fixed;z-index:60;pointer-events:none;transform-style:preserve-3d;transition:transform .5s ease-in-out;transform:perspective(700px) rotateY(0)}
+#flipc.turned{transform:perspective(700px) rotateY(180deg)}
+#flipc>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#flipc .mface{transform:rotateY(180deg);background:#f5e6c4;color:#2a1a10;display:flex;align-items:center;justify-content:center;font:800 34px/1 var(--tx)}
+#flipc .mface.good,#flipc .mface.crit{color:#246b2c}#flipc .mface.bad,#flipc .mface.miss{color:#a3271a}
+#turnb{position:absolute;left:50%;top:50%;z-index:8;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);color:#fff3d6;font:700 18px/22px var(--tx);text-shadow:0 2px 3px #000,0 0 8px #000}
+#turnb[hidden]{display:none}#turnb img{width:112px;height:112px;object-fit:cover;border-radius:50%;border:6px solid var(--hc);background:#2a1a10;box-shadow:0 6px 18px #000}
+#turnb b{font-size:26px;line-height:30px;margin-top:4px}html.desk #turnb img{width:190px;height:190px}html.desk #turnb b{font-size:38px;line-height:42px}html.desk #turnb span{font-size:22px}
+#turnb.go{animation:turnb 1.25s both}@keyframes turnb{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-75%) scale(.8)}}
+#tray.restt{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding:8px!important;align-items:stretch!important}
+.rtile{display:flex;flex-direction:column;gap:8px;padding:12px;text-align:left;border-radius:12px;border:3px solid #d9a557;background:#f5e6c4;color:#2a1a10;font:400 16px/20px var(--tx);cursor:pointer}.rtile b{font-size:20px;line-height:24px}
+#myrow{position:absolute;left:6px;bottom:6px;z-index:6;display:flex;gap:6px;align-items:flex-end}#myrow[hidden]{display:none}
+#myrow .btn,#myrow #hintbtn{position:static!important;min-height:44px;height:44px;padding:0 12px;margin:0}#myrow .side{display:flex!important;flex-direction:row!important;gap:6px;margin:0;padding:0}#myrow .itm{height:44px;min-height:44px}
+@media (prefers-reduced-motion:reduce){#flipc{transition:none}#turnb.go{animation:none}}
+@media (max-width:700px){.gx-dock.askd #tray#tray.pick1{padding:0 4px;gap:2px}.gx-dock.askd #tray#tray.pick1>.info{margin:0;line-height:20px;padding:0}.gx-dock.askd #promptrow{padding-top:4px;padding-bottom:2px;min-height:0}.gx-dock.askd #tray.pick1 .cd.wc .hd{min-height:32px;margin-top:2px}.gx-dock.askd #tray.pick1 .cd.wc .half{min-height:22px!important;padding-top:1px!important;padding-bottom:1px!important}}
+body.flipping #tray .cd{visibility:hidden}
+.gx-dock:has(#tray.restt) #herobar{display:none!important}
+html.desk .inspd:has(.fcl){font-size:20px;line-height:28px}html.desk #myrow{left:auto;right:14px;bottom:14px}html.desk .rtile{font-size:20px;line-height:28px;padding:20px}html.desk .rtile b{font-size:26px;line-height:32px}
+@media (max-width:700px){#tray.restt{padding:2px 6px!important}.rtile{padding:10px;gap:6px}}

@@ -71,6 +71,7 @@ function decisionBox0(p, q) {
     legal.forEach(m => row.appendChild(m.o === 'vp' ? tileBtn(m, p, '+' + q.d.vp, 'points', ico('vp', 40)) : tileBtn(m, p, q.d.coins, 'coins to shop', ico('coin', 40))));
     box.appendChild(row); return box;
   }
+  if (q.h === 'tube') box.appendChild(tubesEl(p, q.d.max));
   const row = h('div.opts', { style: 'display:flex;flex-direction:column;gap:5px' }); legal.forEach(m => row.appendChild(moveBtn(m, p))); box.appendChild(row); return box;
 }
 // ---------- pass the device (hot-seat) ----------

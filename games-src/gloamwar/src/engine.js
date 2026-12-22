@@ -9,6 +9,16 @@ function other(s) { return s === 'D' ? 'G' : 'D'; }
 function natSide(n) { return NATIONS[n].side; }
 function log(G, side, txt, k) { G.log.push({ t: G.turn, s: side, x: txt, k: k || '' }); if (G.log.length > 400) G.log.shift(); G.ev.push({ k: 'log', c: k || '', s: side, x: txt }); }
 function ev(G, o) { G.ev.push(o); }
+function tale(G, o) { if (G.scn) return; o.t = G.turn; o.d = 0; (G.tale = G.tale || []).push(o); }   // plain facts of this war, for its story at the end; d = how far the move changed the race toward the Empire
+function warStory(G, me) {   // {lines: at most five things that really happened, in time order, key: what decided it}
+  var T = (G.tale || []), nm = function (r) { return REG[r].n; }, base = { capture: 0.05, death: 0.03, taint: 0, war: 0.02, hero: 0.04, minion: 0.02, road: 0.12 }, say = function (e) {
+    switch (e.k) {
+      case 'capture': return (e.s === 'D' ? 'The Empire took ' : 'The Court took ') + nm(e.rid) + (e.v ? ', ' + e.v + (e.v === 1 ? ' point.' : ' points.') : '.'); case 'death': return CHARS[e.c].short + (e.w === 'hunt' ? ' fell so that the relic could go on.' : ' fell' + (e.w === 'battle' ? ' in battle.' : '.')); case 'taint': return 'The Watch found the relic: ' + e.n + ' corruption, ' + e.to + ' of ' + TAINT_MAX + '.';
+      case 'war': return NATIONS[e.n].n.replace(/^The /, '').replace(/^/, 'The ') + ' went to war.'; case 'hero': return CHARS[e.c].n.replace(/,.*/, '') + (e.c === 'queen' ? ' was crowned in ' : ' rose again at ') + nm(e.rid) + '.'; case 'minion': return CHARS[e.c].n.replace(/^The /, 'The ') + ' entered the war.'; case 'road': return 'The relic set foot on the Furnace Road.';
+    } return ''; }, seen = {}, L = T.map(function (e) { return { t: e.t, k: e.k, x: say(e), w: Math.abs(e.d) + (base[e.k] || 0), d: e.d }; }).filter(function (l) { if (!l.x || seen[l.x]) return false; seen[l.x] = 1; return true; });
+  var top = L.slice().sort(function (a, b) { return b.w - a.w; }).slice(0, 5), sg = G.win && G.win.side === 'G' ? -1 : 1, key = L.filter(function (l) { return l.k !== 'death' && l.k !== 'war'; }).sort(function (a, b) { return b.d * sg - a.d * sg; })[0];
+  return { lines: L.filter(function (l) { return top.indexOf(l) >= 0; }), key: key && key.d * sg > 0 ? key : null };
+}
 
 // ---------------------------------------------------------------- setup
 function newGame(o) {
@@ -100,7 +110,7 @@ function belligerentOK(G, a, to) {   // nations not At War may not cross into an
 function wake(G, n, why) { if (natSide(n) === 'D' && !G.pol[n].a) { G.pol[n].a = true; log(G, 'D', NATIONS[n].n + ' wakes' + (why ? ' (' + why + ')' : ''), 'pol'); } }
 function polStep(G, n, k, why) {
   k = k || 1; var p = G.pol[n];
-  for (var i = 0; i < k; i++) { if (p.s === 0) break; if (p.s === 1 && !p.a) break; if (natSide(n) === 'D' && why === 'dip' && (tableHas(G, 'bribes') || n === 'va' && tableHas(G, 'sermon'))) break; p.s--; if (p.s === 0) log(G, natSide(n), NATIONS[n].n + ' goes to war', 'war'); }
+  for (var i = 0; i < k; i++) { if (p.s === 0) break; if (p.s === 1 && !p.a) break; if (natSide(n) === 'D' && why === 'dip' && (tableHas(G, 'bribes') || n === 'va' && tableHas(G, 'sermon'))) break; p.s--; if (p.s === 0) { log(G, natSide(n), NATIONS[n].n + ' goes to war', 'war'); tale(G, { k: 'war', n: n }); } }
 }
 function attackedNations(G, a, why) { natsIn(a).forEach(function (n) { wake(G, n, why); polStep(G, n, 1, why); }); }
 
@@ -111,7 +121,7 @@ function capture(G, rid, side) {
   G.stats['k' + side] = (G.stats['k' + side] || 0) + 1;   // settlements taken (chapter stars)
   var own = ownerSide(rid); if (own === side) delete G.ctl[rid]; else { G.ctl[rid] = side; var n = REG[rid].nat; wake(G, n, 'lost ' + REG[rid].n); polStep(G, n, 1, 'capture'); }
   log(G, side, (side === 'D' ? 'Empire' : 'Night Court') + ' takes ' + REG[rid].n + (VP[REG[rid].set] ? ' (+' + VP[REG[rid].set] + ' VP)' : ''), 'capture');
-  ev(G, { k: 'capture', rid: rid, s: side });
+  ev(G, { k: 'capture', rid: rid, s: side }); tale(G, { k: 'capture', rid: rid, s: side, v: VP[REG[rid].set] || 0 });
 }
 function checkRingWin(G) {
   if (G.win) return true;
@@ -207,7 +217,7 @@ function enterRoad(G) {
   G.drawn.forEach(function (t) { if (t.v === 'eye') G.pool.push(t); }); G.drawn = G.drawn.filter(function (t) { return t.v !== 'eye'; });
   G.specIn.forEach(function (k) { G.pool.push(specialTile(k)); }); G.specIn = [];
   tableDrop(G, 'watch'); tableDrop(G, 'net');
-  ev(G, { k: 'road' });
+  ev(G, { k: 'road' }); tale(G, { k: 'road' });
 }
 function specialTile(k) { var s = HUNT_SPECIAL[k]; return { sp: k, v: s.v, r: s.r || 0, stop: s.stop || 0 }; }
 function addSpecial(G, k) { if (G.F.road >= 0) G.pool.push(specialTile(k)); else G.specIn.push(k); log(G, HUNT_SPECIAL[k].side, 'Watch tile added: ' + HUNT_SPECIAL[k].n, 'hunt'); }
@@ -264,7 +274,7 @@ function resolveTile(G, t, why, hits) {
 }
 function tileName(t) { if (t.sp) return HUNT_SPECIAL[t.sp].n; return (t.v === 'eye' ? 'the Watch' : t.v === 'die' ? 'a die' : String(t.v)) + (t.r ? ' + reveal' : ''); }
 function killChar(G, c, why) {
-  var was = G.C[c]; G.C[c] = 'dead'; log(G, CHARS[c].side || 'D', CHARS[c].n + ' falls' + (why ? ' (' + why + ')' : ''), 'death'); ev(G, { k: 'death', c: c, rid: was });
+  var was = G.C[c]; G.C[c] = 'dead'; log(G, CHARS[c].side || 'D', CHARS[c].n + ' falls' + (why ? ' (' + why + ')' : ''), 'death'); ev(G, { k: 'death', c: c, rid: was }); tale(G, { k: 'death', c: c, w: why || '' });
   if (was === 'F') fixGuide(G);
 }
 function absorb(G, c) {
@@ -272,7 +282,7 @@ function absorb(G, c) {
 }
 function finishDamage(G) {
   var p = G.pend.d; G.pend = p.back || null;
-  if (p.dmg > 0) { if (p.own) G.F.oc = (G.F.oc || 0) + Math.min(p.dmg, (G.scn && G.scn.goal && G.scn.goal.cap) || OWN_CAP); G.F.taint = Math.min(TAINT_MAX, G.F.taint + p.dmg); log(G, 'D', '+' + p.dmg + ' corruption (' + G.F.taint + '/12)', 'taint'); }
+  if (p.dmg > 0) { if (p.own) G.F.oc = (G.F.oc || 0) + Math.min(p.dmg, (G.scn && G.scn.goal && G.scn.goal.cap) || OWN_CAP); G.F.taint = Math.min(TAINT_MAX, G.F.taint + p.dmg); log(G, 'D', '+' + p.dmg + ' corruption (' + G.F.taint + '/12)', 'taint'); tale(G, { k: 'taint', n: p.dmg, to: G.F.taint }); }
   if (checkRingWin(G)) return;
   if (p.step) { G.F.road++; log(G, 'D', 'Furnace Road step ' + G.F.road + ' of ' + ROAD_STEPS, 'company'); if (checkRingWin(G)) return; }
   if (p.reveal && p.why === 'strong') { }   // a stronghold's tile comes with a reveal that already happened
@@ -483,7 +493,12 @@ function nzOpts(G, d) {
 function useDie(G, s, i) { G.used[s][i] = true; }
 function endPend(G) { var b = G.pend && G.pend.d && G.pend.d.back || null; G.pend = b; if (b && b.h === 'effect') runEffects(G); }
 
-function performMove(G, mv) {
+function performMove(G, mv) {   // the move, and what it changed in the race (only when something worth telling happened)
+  if (G.scn) return doMove(G, mv); var n = (G.tale || []).length; if (G.rd == null) G.rd = race(G, 'D') - race(G, 'G'); doMove(G, mv);
+  if (G.tale && G.tale.length > n) { var d = race(G, 'D') - race(G, 'G'); for (var i = n; i < G.tale.length; i++) G.tale[i].d = Math.round((d - G.rd) * 1000) / 1000 / (G.tale.length - n); G.rd = d; if (G.tale.length > 160) G.tale.splice(0, 40); }
+  return G;
+}
+function doMove(G, mv) {
   var s = sideToAct(G); G.ev = [];
   if (G.pend) return performPend(G, mv);
   switch (mv.t) {
@@ -516,9 +531,9 @@ function doDie(G, s, mv) {
     case 'sortie': startBattle(G, s, mv.from, mv.from, null, { sortie: true }); break;
     case 'dip': polStep(G, mv.n, 1, 'dip'); log(G, s, 'Envoys stir ' + NATIONS[mv.n].n + ' (' + polText(G, mv.n) + ')', 'pol'); ev(G, { k: 'pol', n: mv.n }); break;
     case 'recruit': G.pend = { h: 'recruit', side: s, d: { got: [] } }; break;
-    case 'minion': G.C[mv.c] = mv.to; G.minionSeen = 1; log(G, 'G', CHARS[mv.c].n + ' enters the war at ' + REG[mv.to].n, 'minion'); ev(G, { k: 'char', c: mv.c, rid: mv.to }); break;
+    case 'minion': G.C[mv.c] = mv.to; G.minionSeen = 1; log(G, 'G', CHARS[mv.c].n + ' enters the war at ' + REG[mv.to].n, 'minion'); ev(G, { k: 'char', c: mv.c, rid: mv.to }); tale(G, { k: 'minion', c: mv.c, rid: mv.to }); break;
     case 'hero': if (mv.c === 'queen') { G.C.kestrel = 'dead'; } else { if (G.C.orrin !== 'F') G.C.orrin = 'dead'; } G.C[mv.c] = mv.to;
-      log(G, 'D', CHARS[mv.c].n + ' rises at ' + REG[mv.to].n, 'hero'); ev(G, { k: 'char', c: mv.c, rid: mv.to }); break;
+      log(G, 'D', CHARS[mv.c].n + ' rises at ' + REG[mv.to].n, 'hero'); tale(G, { k: 'hero', c: mv.c, rid: mv.to }); ev(G, { k: 'char', c: mv.c, rid: mv.to }); break;
     case 'draw': drawCard(G, s, mv.d); log(G, s, (s === 'D' ? 'Empire' : 'Night Court') + ' draws a card', 'draw'); if (handLimit(G, s)) return; break;
     case 'card': playCard(G, s, mv.c, f); break;
   }

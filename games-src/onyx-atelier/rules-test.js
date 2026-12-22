@@ -127,6 +127,18 @@ for (let g = 0; g < N; g++) {
     if (G.over) { done++; how[G.over.how] = (how[G.over.how] || 0) + 1; maxTurns = Math.max(maxTurns, G.n); }
   } catch (e) { fails++; console.log('FAIL game', g, e.message); }
 }
+// ---- gold may be spent although I hold the gem (rule book); the default payment stays gems first
+{ let tried = 0;
+  for (let sd = 1; sd < 60 && tried < 12; sd++) { const G = E.newGame(sd); const P = G.pl[G.turn]; const b = E.validMoves; for (let l = 0; l < 1; l++) for (let i = 0; i < 5 && tried < 12; i++) {
+    const H = E.clone(G), Q = H.pl[H.turn], id = H.pyr[l][i], c = D.CARDS[id]; if (c.b === 'x') continue;
+    // hand him exactly the price in gems out of the bag and board, and two gold
+    const give = (k, m) => { while (m-- > 0) { let x = H.bag.indexOf(k); if (x >= 0) H.bag.splice(x, 1); else { x = H.board.indexOf(k); if (x < 0) return false; H.board[x] = null; } Q.t[k]++; } return true; };
+    if (!Object.keys(c.c).every(k => give(k, c.c[k])) || !give('o', 2)) continue; tried++;
+    const k = Object.keys(c.c)[0], m = { t: 'buy', l, i };
+    ok(E.legal(H, Object.assign({ gold: { [k]: 1 } }, m)), 'one gem may be paid with gold'); ok(!E.legal(H, Object.assign({ gold: { [k]: 3 } }, m)), 'not more gold than he holds'); ok(!E.legal(H, Object.assign({ gold: { [k]: -1 } }, m)) && !E.legal(H, Object.assign({ gold: { o: 1 } }, m)), 'nonsense is refused');
+    const A1 = E.clone(H), B1 = E.clone(H), p = H.turn; E.performMove(A1, m); E.performMove(B1, Object.assign({ gold: { [k]: 1 } }, m)); ok(B1.pl[p].t[k] === A1.pl[p].t[k] + 1 && B1.pl[p].t.o === A1.pl[p].t.o - 1, 'the gem stays, a gold goes'); E.checkInvariants(B1);
+  } }
+  ok(tried >= 5, 'gold payments tried: ' + tried); }
 ok(done === N, 'every game ends');
 console.log(`rules-test: ${n - fails}/${n} checks ok; ${done}/${N} games ended`, how, 'longest', maxTurns, 'turns');
 process.exit(fails ? 1 : 0);

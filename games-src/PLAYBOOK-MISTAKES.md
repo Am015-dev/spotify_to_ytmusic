@@ -23,6 +23,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M10 | Judged on the phone only, or on the title and first screen only (a laptop campaign that could not be started, a title that lost its buttons) | "does not fit on my laptop" | gate E; 6.2 |
 | M11 | Our reviewers gave 7 to 9 to games he rejected within the hour (Redline, Sands, Vinegrave): they checked "old faults gone", readable, recognisable, not fun or rules | "I do not trust you" | 6.3b, 6.3c; our score is never his yes |
 | M12 | The coordinator called games "ready to try" from pictures and other people's scores | he lost his time | 6.7: nothing is "ready" that the coordinator has not played for three rounds |
+| M12b | A worker's "playable from start to end" and 77 % won in simulation: on the phone the first game stood still after the first fight, because the test plays through the engine, not through the screen (Hoardbreakers) | (found before he saw it) | gate F: play it with taps, always |
 | M13 | Worked on a twin of another game that is not on the shelf | "is it not exactly the same?" | 1.4 |
 | M14 | Fixed what he named in one game and waited for him to find it in the next | the same complaint in 3 games | 1.6: one complaint = check the whole suite the same day |
 
@@ -41,6 +42,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | **hoardbreakers** | **"it plays well"** but "needs much better design, e.g. the inventory should be more like a board game or a video game and not a spreadsheet" | play stays; 4.14b |
 | 22 Dec | vale-of-banners | "nice design but very confusing, gamers do not understand what they have to do on their turn; the gameplay is very boring; the rules do not apply correctly" (our review: gameplay 8) | design stays; gates A and B: real tiles, the turn told by the table, a plan (3.13) |
 | 22 Dec | wickdeep | "plays ok; give gamers more of a role in the turns; not much variety in the map tiles; very low number of scenarios and poor narrative; the game is incomplete" (22 scenarios existed, 21 of them behind locks; texts of 100 letters; every floor the same) | 3.15 |
 | 22 Dec | vinegrave | "gameplay is very bad, it is just tap anywhere, no strategy, there is no aim of the game, nothing to understand, not the rules of the real game" (new table; our review gave gameplay 8) | 3.5, 3.12, 3.13; the full real rules before anything else |
@@ -236,6 +238,10 @@ Hide the text: it must still look like people at a table.
     - Things happen: what moves has weight, dust, light, sound and a reaction of the others; at rest something small lives (flags, water, a crowd).
     - Our own proof that drawn shapes are enough: the journey map of crown-city-smash. Put your screen beside it: same richness or not done.
     - Reviewers score FEEL with this rule: a spreadsheet look is 4 at most, however correct the table is.
+4.14b My things are things (Hoardbreakers, 22 Dec: a rich cave, and below it a row of equal boxes with small text). What I own is worn, held or packed: the
+    sword in the hero's hand, the amulet round the neck, the rest in an open backpack; health, potions and trophies are objects, not numbers in a box; cards lie
+    in a fan like a hand and grow when I touch them. The place where I look most (board and figures) gets most of the screen; the squint test counts for the
+    lower third of the screen too.
 
 ## 5. One set of numbers (replaces all others)
 | | Value |
@@ -295,13 +301,13 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | Game | Phone 402x724 | Laptop 2048x1085 | Now |
 |---|---|---|---|
 | meadowfold | **8 9 8 9 9 9** | 6 9 8 9 9 7 | owner YES; journey (these scores) ready for him; small lesson list on the laptop in work |
-| vale-of-banners | **7 8 9 7 8 8** | 6 8 9 7 7 6 | show on the phone; laptop lesson screen in work; not on the shelf yet |
+| vale-of-banners | - | - | gate A done by the worker (26 tiles, 9 estates, stall colours); large dice light what they can do; opened only. To do: beige boxes and an empty column at the right (4.14) |
 | onyx-atelier | 7 8 9 7 8 7 | 7 8 9 9 8 8 | rival without Continue can be followed (4.5 works); owner's retest |
 | via-tessera | 7 8 8 8 7 8 | 7 8 8 7 7 7 | show the owner; build markers look like the rival's houses: in work |
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | 8 8 7 8 4 6 | 8 8 7 8 4 5 | owner NO (22 Dec, 4th): "a spreadsheet"; look redesign in work (feel and layout scores corrected) |
+| redline-rally | - | - | race day look; coordinator played 3 rounds on the laptop (gate F there: yes), phone only started; owner's word next. To do: boost, 1 further and slipstream are three questions in a row, make them one; new rules of the full box need screens |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
@@ -315,17 +321,17 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12 |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
-| gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
+| gloamwar (Basileia) | - | - | short war played by the coordinator, half a round on the laptop: gate B yes (threat arrows, plans with gain and risk, the rival does what he threatens). To do: battle scene is a form (4.14); "99 in 100" at a stronghold reads as if the city falls (say: field battle, then siege); the headline of a plan opens the rulebook |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
 | thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work |
 | shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work |
-| vinegrave | 5 3 7 7 5 7 | 5 3 7 8 5 8 | owner NO (22 Dec, 2nd): no aim, no strategy, not the real rules (our scores were wrong and are corrected); real rules + strategy in work |
+| vinegrave | - | - | real rules, points by source, no idea cards; opened only. To do: six white boxes for the points (4.14); to be played |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work |
-| hoardbreakers | - | - | NEW (owner, 22 Dec): co-op dungeon adventure, brief in hoardbreakers/BRIEF.md; slice in work |
+| hoardbreakers | - | - | NEW, first adventure playable; coordinator played: stage 1 and 2 on the phone, 3 turns of the full game on the laptop (gate F: yes for the slice); owner's word next. To do: the Try Again card covers the monster it is about; cards at the phone's right edge are cut |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:

@@ -150,13 +150,13 @@ function storyLine(l) { var m = /^([A-Z][A-Za-z ]{1,16}): (.*)$/.exec(l); return
 function startScenario(id, o) {
   o = o || {};
   var party = o.party || C.partyFor(CAMP, UI.goals);
-  G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, flags: (CAMP && CAMP.flags) || {}, tut: !!o.tut, pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
+  G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, flags: (CAMP && CAMP.flags) || {}, tut: !!o.tut, hands: !o.tut && !(window.GXST && GXST.active && GXST.active()) && !/[?&]scn=/.test(location.search), pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
   UI.busy = false; UI.view = null; UI.actId = null;   // a fresh board: nothing of the last game is still playing out
   UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null;
   enterBoard();
 }
 function enterBoard() {
-  showOnly(null); CAM.fit = true;
+  UI.undo = []; UI.aim = UI.restA = null; showOnly(null); CAM.fit = true;
   setTimeout(function () { resize(); fitCam(true); refresh(); }, 40);
   save();
 }

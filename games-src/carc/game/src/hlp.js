@@ -73,8 +73,9 @@ function hlpWhyPlace(pl,s){for(const w of pl.why||[]){
   if(pl.bonus)return 'Your mason earns an extra turn here.';
   if(pl.figOpt)return `A good spot to claim a ${FEAT[pl.figOpt.g.ty]}.`;
   return 'A safe spot. It keeps your choices open.'}
-function hlpWhyFig(m,s){if(m.act==='skip')return 'Nothing here is worth a follower. Skip.';
+function hlpWhyFig(m,s){if(m.act==='skip')return 'Nothing here is worth a follower. Skip.';if(m.act==='abb')return 'Call the abbot home: little more can come there, and he is free for the next garden.';
   const ty=TSEG[G.tiles[G.cur.k].t][m.l].ty;
+  if(m.k==='abb')return `Your abbot here: 9 points when eight tiles surround the ${FEAT[ty]}.`;
   if(m.k==='bld')return 'Mason here: each tile that grows it gives an extra turn.';
   if(m.k==='pig')return 'Hog here: each finished town beside it scores 4, not 3.';
   if(m.k==='big')return `Your champion counts as two on this ${FEAT[ty]}.`;
@@ -87,7 +88,7 @@ function hlpSuggest(){const h=hlpPlan();if(!h)return null;const m=h.move;
     if(!hGlow(m.x,m.y)){cancelAnimationFrame(UI.tween);UI.tw=false;setView(viewFor({c:Math.max(MINC,UI.view.s*100),cx:m.x+.5,cy:m.y+.5},measure()))}
     if(!hGlow(m.x,m.y))return null;return {target:()=>hGlow(m.x,m.y),why:h.why}}
   if(UI.tw)zoomTile(G.cur.k,false);
-  if(m.act==='skip')return {target:()=>$('#hskip'),why:h.why};
+  if(m.act==='skip')return {target:()=>$('#hskip'),why:h.why};if(m.act==='abb')return {target:()=>$('#habb'),why:h.why};
   holdFig(m.k);if(!(UI.figs||[]).some(b=>b._m.k===m.k&&b._m.l===m.l))return null;
   return {target:()=>(UI.figs||[]).find(b=>b.isConnected&&b._m.k===m.k&&b._m.l===m.l)||null,why:h.why}}
 // ---------------------------------------------------------------- wiring

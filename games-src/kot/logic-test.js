@@ -6,7 +6,7 @@ const pre = `var ANIM=0,AIDELAY=0,DEFN=4,DEFX='base',DEFEVO=false,YA=3,YB=0,MBT=
 const FACES=['1','2','3','E','C','H'];const MONS=[0,1,2,3,4,5,6,7,8].map(i=>({n:'M'+i}));
 function render(){};function schedule(){};function sfx(){};function snd(){};`;
 const src = pre + ['data.js', 'engine.js', 'exp.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
-const ctx = vm.createContext({ console, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, localStorage: { setItem() {}, getItem() { return null } }, document: {}, window: {} });
+const ctx = vm.createContext({ console, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, localStorage: { setItem() {}, getItem() { return null } }, document: { addEventListener() {} }, window: {} });
 vm.runInContext(src, ctx);
 const S = e => vm.runInContext(e, ctx);
 const J = o => JSON.stringify(o);
@@ -187,7 +187,7 @@ R('Nova Roar (7): your claws hit every other monster, wherever they are.', () =>
 R('Omni-Muncher (4): showing a 1, a 2 and a 3 gives 2 stars.', () => { withCard('omni'); S(`G.city=1`); roll(['1', '2', '3', 'E', 'E', 'E']); return [2, get(0, 'vp')] });
 R('Twist Ending (3): turn one die to any face before resolving, then discard it.', () => { withCard('twist'); S(`G.phase='roll';G.dice=['2','3','E','E','H','C'].map(f=>({f,k:true}));doAct(P(0),'twist')`);pick('0');pick('3'); return [J(['3', 0]), J([S(`G.dice[0].f`), get(0, 'cards').length])] });
 R('Venom Quills (3): rolling three or more 2s adds two claws.', () => { withCard('quills'); S(`G.city=1;Y_=false`); roll(['2', '2', '2', 'E', 'E', 'E']); return [8, get(1, 'hp')] });
-R('Toxic Spittle (4): a monster your claws hit gets a poison token and loses 1 heart per token at the end of its turn.', () => { withCard('pspit'); S(`G.city=1;Y_=false`); roll(['C', '1', '2', '2', 'E', 'E']); const t = get(1, 'tok.poison'); S(`G.active=1;endEffects(P(1))`); return [J([1, 8]), J([t, get(1, 'hp')])] });
+R('Toxic Spittle (4): a monster your claws hit gets a poison token and loses 1 heart per token at the end of its turn.', () => { withCard('pspit'); S(`G.city=1;Y_=false`); roll(['C', '1', '2', '2', 'E', 'E']); const t = get(1, 'tok.poison'); S(`G.active=1;endLosses(P(1));endEffects(P(1))`); return [J([1, 8]), J([t, get(1, 'hp')])] });
 R('Shrink Beam (6): each monster your claws hit gets a shrink token and rolls one die fewer.', () => { withCard('shrink'); S(`G.city=1;Y_=false`); roll(['C', '1', '2', '2', 'E', 'E']); const t = get(1, 'tok.shrink'); S(`startRoll(P(1))`); return [J([1, 5]), J([t, S(`G.dice.length`)])] });
 R('Mind Peek (3): after another monster\'s last roll you may reroll one of its dice.', () => { game(); set(1, { cards: ['probe'] }); S(`P(1).human=true;G.phase='roll';G.dice=['1','1','1','1','1','1'].map(f=>({f,k:true}));resolve()`); return [true, S(`!!UI.choice&&UI.choice.title===CARDS.probe.n`)] });
 R('Quick Mend (3): at any time pay 2 energy to heal 1 heart, even to avoid being knocked out.', () => { game(); set(1, { cards: ['mend'], hp: 0, en: 2 }); S(`deaths()`); return [J([true, 1]), J([S(`P(1).alive`), get(1, 'hp')])] });

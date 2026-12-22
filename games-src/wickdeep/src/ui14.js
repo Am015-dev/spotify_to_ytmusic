@@ -1,5 +1,5 @@
 // ui14: PC "desk" layout (wide screens with a mouse). A tabletop screen: painted tavern table, the dungeon on a stone slab
-// in the centre; on its left what you look up (hero sheets, initiative, monsters); on its right all you act with (guide line, main button, cards).
+// in the centre; on its left what you look up (hero sheets, monsters); on its right all you act with (guide line, main button, cards).
 // Phones and touch tablets never get html.desk, so their layout is untouched.
 (function () {
   var IMG = window.WD_DESK || {}, root = document.documentElement;
@@ -13,7 +13,7 @@
   apply();
   var main = document.querySelector('.gx-main'), board = $('board');
   var L = document.createElement('aside'); L.id = 'lcol'; L.className = 'dcol'; L.setAttribute('aria-label', 'Hero sheets');
-  var R = document.createElement('aside'); R.id = 'rcol'; R.className = 'dcol'; R.setAttribute('aria-label', 'Initiative and monsters');
+  var R = document.createElement('aside'); R.id = 'rcol'; R.className = 'dcol'; R.setAttribute('aria-label', 'Monsters');
   main.insertBefore(L, board); main.appendChild(R);
   addEventListener('resize', function () { if (apply()) { setTimeout(function () { resize(); fitCam(true); refresh(); }, 30); } });
 
@@ -89,21 +89,6 @@
   }
   function renderR() {
     R.innerHTML = ''; if (!G) return;
-    // initiative track
-    var h = document.createElement('h3'); h.className = 'dh'; h.textContent = 'Initiative'; R.appendChild(h);
-    var tr = document.createElement('div'); tr.className = 'itrack';
-    var turns = G.phase === 'turns' || G.phase === 'endround';
-    var list = turns ? G.order : E.liveHeroes(G).map(function (f) { return { id: f.id, init: G.sel[f.id] ? (f.lrest ? 99 : '✓') : '?' }; }).concat(monTypesOnBoard().map(function (t) { var o = openFoeCards()[t]; return { mt: t, init: o != null ? D.MDECK[G.md[t].fam][o].i : '?' }; }));
-    list.forEach(function (x, i) {
-      var f = x.id ? E.fig(G, x.id) : null, d = document.createElement('div');
-      d.className = 'it' + (x.mt ? ' mon' : '') + (turns && i === G.ti ? ' now' : '') + (turns && i < G.ti ? ' done' : '');
-      var nm = x.mt ? (D.MON[x.mt] || D.BOSS[x.mt]).n : D.HERO[f.cls].n;
-      if (x.mt) { var cv = tileCanvas((D.MON[x.mt] || D.BOSS[x.mt]).tile, D.BOSS[x.mt] ? 'rgba(160,30,20,.25)' : ''); cv.className = 'it-a'; d.appendChild(cv); }
-      else { var im = document.createElement('img'); im.className = 'it-a'; im.alt = ''; im.src = heroPortrait(f.cls); d.appendChild(im); }
-      d.insertAdjacentHTML('beforeend', '<span class="it-n">' + esc(nm) + '</span><b class="it-i">' + x.init + '</b>');
-      tr.appendChild(d);
-    });
-    R.appendChild(tr);
     // element infusion board
     var eb = document.createElement('div'); eb.className = 'elboard'; eb.setAttribute('aria-label', 'Elements');
     eb.innerHTML = E.EL.map(function (e) { var s = G.el[e]; return '<span class="eb s' + s + '" style="--ec:' + ELC[e] + '" title="' + D.EL_NAME[e] + ': ' + (s === 2 ? 'strong, can be used now' : s === 1 ? 'waning, can still be used, gone at round end' : 'inert. Cards with this element infuse it') + '">' + artImg('el', e) + '<i>' + (s === 2 ? 'Strong' : s === 1 ? 'Waning' : D.EL_NAME[e]) + '</i></span>'; }).join('');

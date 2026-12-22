@@ -110,6 +110,11 @@ function renderChoice(on){const el=document.getElementById('choice'),dk=document
   el.classList.remove('hidden');if(dk)dk.classList.add('choosing');el.setAttribute('aria-label',c.title);
   el.innerHTML=`<h2>${esc(c.title)}</h2>${G&&c.who!==undefined&&G.mode==='hot'?`<p class="pass"> Pass the device to <b>${esc(mname(P(c.who)))}</b>: this one is for you.</p>`:''}<p class="nocut ctext">${esc(c.text)}</p>${dice}<div class="acts">${(()=>{const hp=c.options.some(o=>o.primary);return c.options.map(o=>{const pr=o.primary||!hp&&(o.rec||/Recommended\./.test(o.d||''));return `<button class="btn ${pr?'primary':''} ${o.rec?'rec':''}" data-opt="${esc(o.k)}">${!o.primary&&/^\d+$/.test(o.k)&&/secret power|Evolution!/.test(c.title)&&typeof cardPic==='function'?cardPic(+o.k,'evopic'):''}${o.rec&&hp?'<span class="recchip">★ Recommended</span>':''}${esc(o.l)}${o.g?`<b class="gist">${esc(o.g)}</b>`:''}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`}).join('')})()}${c.cancel?'<button class="btn" data-opt="x">Close</button>':''}</div>`;
   const key=c.title+'|'+c.text;if(UI.choiceShown!==key){UI.choiceShown=key;if(window.GX&&GX.app){GX.showDock();if(GX.open)GX.close()}const b=document.getElementById('dockbody');if(b)b.scrollTop=0;const f=el.querySelector('button');if(f&&document.activeElement&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))try{f.focus({preventScroll:true})}catch(e){}}}
+/* the extras of the box in the open: name, how many cards, a switch (the long texts stay under Options) */
+const exOnSetup=e=>e.k==='evo'?UI.evo:!!UI.ex[e.k];
+function extrasLine(){const chip=(on,at,n,c)=>`<button class="xt ${on?'on':''}" ${at} aria-pressed="${on}"><b>${esc(n)}</b><small>${esc(c)}</small></button>`;
+  const L=EXPS.filter(e=>!e.two||UI.n===2);
+  return `<div class="xts" role="group" aria-label="Extras of the box"><p>Extras: tap to add</p>${chip(UI.xp!=='base',`data-xp="${UI.xp==='base'?'trial':'base'}"`,'Brainjack','24 cards')}${L.map(e=>chip(exOnSetup(e),`data-exk="${e.k}"`,e.n,e.k==='evo'?`${UI.xp==='base'?48:72} cards`:e.c)).join('')}</div>`}
 function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try{localStorage.removeItem(SAVE)}catch(e){}}const xp=UI.xp;
   const pool=MONS.map((M,k)=>k).filter(k=>xp!=='base'||k<6);if(!pool.includes(UI.mon))UI.mon=0;
   const xpn={base:'classic rules',trial:'Brainjack Taster',exp:'Brainjack Full Set'}[xp];const lv={easy:'Easy',normal:'Normal',hard:'Hard'}[UI.lvl]||'Normal';
@@ -120,6 +125,7 @@ function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try
     ${tutBtn('btn big').replace('<button ','<button data-a="offeryes" ')}
     ${campStartBtn()}
    </div>
+   ${extrasLine()}
    <details class="custom" ${UI.custOpen?'open':''}><summary>Options ▸ <span class="small muted">rules, expansions, players, other ways to play</span></summary>
    <p style="margin:.3rem 0 .2rem"><b>Your monster</b> <span class="small muted">(tap to choose)</span></p>
    <div class="monpick">${pool.map(k=>`<button class="${UI.mon===k?'on':''}" data-mon="${k}" title="${esc(MONS[k].d)}">${monPic(k)}<span>${esc(MONS[k].n)}${MONS[k].x?' ':''}</span></button>`).join('')}</div>
@@ -128,7 +134,7 @@ function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try
    <div class="row"><b>Game:</b>${[['base','Classic'],['trial','Brainjack Taster'],['exp','Brainjack Full Set']].map(([k,l])=>`<button class="btn ${xp===k?'on':''}" data-xp="${k}">${l}</button>`).join('')}</div>
    <p class="small muted" style="margin:.1rem 0 .3rem">${xp==='base'?'The classic game: best for a first game.':xp==='trial'?'Adds Brainjack tokens (steal another monster\'s roll), 3 new monsters and 24 new cards shuffled into the classic deck.':'Brainjack tokens and 3 new monsters, playing with only the 24 new cards.'}</p>
    <p style="margin:.35rem 0 .15rem"><b>Expansions</b> <span class="small muted">(tap to switch on or off)</span> <button class="btn mini" data-preset="none">None</button><button class="btn mini" data-preset="all">All</button></p>
-   <div class="exps">${EXPS.map(e=>{const on=e.k==='evo'?UI.evo:!!UI.ex[e.k];return `<button class="ex ${on?'on':''}" data-exk="${e.k}"><b>${on?'✔':'＋'} ${esc(e.n)}</b><small>${esc(e.d)}</small></button>`}).join('')}</div>
+   <div class="exps">${EXPS.filter(e=>!e.two||UI.n===2).map(e=>{const on=exOnSetup(e);return `<button class="ex ${on?'on':''}" data-exk="${e.k}"><b>${on?'✔':'＋'} ${esc(e.n)}</b><small>${esc(e.d)}</small></button>`}).join('')}</div>
    <div class="row"><b>Computer skill:</b>${[['easy','Easy'],['normal','Normal'],['hard','Hard']].map(([k,l])=>`<button class="btn ${UI.lvl===k?'on':''}" data-lvl="${k}">${l}</button>`).join('')}<span class="small muted">${UI.lvl==='hard'?'Thinks ahead about every reroll.':UI.lvl==='easy'?'Makes mistakes. Good for learning.':'A solid, fair opponent.'}</span></div>
    <div class="row"><b>Monsters:</b>${[2,3,4,5,6].map(k=>`<button class="btn ${UI.n===k?'on':''}" data-n="${k}">${k}</button>`).join('')}<span class="small muted">The Harbor (a second city space) opens with 5–6.</span></div>
    <div class="acts" style="margin-top:.6rem">
@@ -158,13 +164,14 @@ function rulesHTML(){return `<div>
   <h3>Keyboard shortcuts</h3><p class="small"><b>R</b> reroll · <b>Space</b> resolve / end turn · <b>1–8</b> keep a die · <b>H</b> suggest dice · <b>P</b> pause the computer</p>
   <h3>Winning</h3><p>Reach <b>20 stars</b> and survive your turn, or be the last monster standing. If everyone falls at once, nobody wins.</p>
   <h3>About this version</h3><p class="small">All 66 classic cards, the 24 Brainjack cards, 72 evolutions, 12 costumes, 24 curses and 10 menace tiles follow the published cards, with new names and wording.</p>
-  <h3>House rules (kept on purpose)</h3><ul class="hat"><li>The first player is picked at random, not by a dice roll-off.</li><li>The 20-star win is checked when the active monster ends its turn; it must survive the turn.</li><li>Dice order: Automatic resolves hearts before claws. Menu, Dice order: Ask me, lets you choose.</li><li>Evolutions: keep 1 of 2 cards at the start; resolving 3 hearts shows 2 and keeps 1.</li><li>Where an expansion card’s text was unclear, one reading is used (listed in rules-notes.md).</li></ul>
+  <h3>House rules (kept on purpose)</h3><ul class="hat"><li>The first player is picked at random, not by a dice roll-off.</li><li>The 20-star win is checked when the active monster ends its turn; it must survive the turn.</li><li>Dice order: stars and energy come first. Hearts or claws next is your pick: you are asked when a monster you hit can strike back. Menu, Dice order, asks every time.</li><li>Evolutions: keep 1 of 2 cards at the start; resolving 3 hearts shows 2 and keeps 1.</li><li>Where an expansion card’s text was unclear, one reading is used (listed in rules-notes.md).</li></ul>
+  <h3>What is ours or left out</h3><p class="small">Names, pictures, card wording and the Journey are ours. Journey chapters may add their own rule; the chapter card says it. Extra monsters sold on their own and promo cards are left out.</p>
   <div class="acts"><button class="btn primary" data-gx="close">Got it</button></div></div>`}
 
 function render(){if(isHost())netPush();if(G&&G.winner&&UI.wonSnd!==G.gid){UI.wonSnd=G.gid;snd('win');try{const me=G.pl.find(q=>q.human);if(G.mode==='solo'&&me&&G.winner==='P'+(me.i+1)&&!G.tut)localStorage.setItem('ccs_won','1')}catch(e){}if(ANIM){UI.statsT=setTimeout(()=>{UI.stats=true;render()},2600)}}if(V3.on)sync3D();else renderMap();renderScore();renderPanel();renderModal();
   if(window.GX&&GX.app&&G&&!G.winner&&!UI.info&&humanTurn()&&UI.dockTurn!==G.tid+':'+G.active){UI.dockTurn=G.tid+':'+G.active;GX.showDock()}
   try{if(typeof ppAfter==='function')ppAfter()}catch(e){}if(typeof FG!=='undefined')FG.paint()}
-const ORDERHTML=()=>'↕ Dice order: '+(UI.order==='ask'?'Ask me':'Automatic')+'<small>Ask lets you pick whether hearts or claws resolve first</small>';
+const ORDERHTML=()=>'↕ Dice order: '+(UI.order==='ask'?'Ask me every time':'Ask me when it matters')+'<small>Hearts or claws first: your pick when a rival can strike back</small>';
 const SPEEDS=[['slow',1300],['normal',650],['fast',260]];
 function setSpeed(k){UI.speed=k;AIDELAY=SPEEDS[k][1];const b=document.getElementById('speedbtn');if(b)b.innerHTML='⏩ Speed: '+SPEEDS[k][0][0].toUpperCase()+SPEEDS[k][0].slice(1)+'<small>'+(k===2?'Rivals run on by themselves':'Rivals wait for your tap')+' (tap to change)</small>';try{localStorage.setItem('ccs_speed',k)}catch(e){}}
 

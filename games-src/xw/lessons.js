@@ -88,7 +88,7 @@
         var pk = UI.draft.s1;
         if (pk == null) return 'Keep the Slate in front of you: tap a straight arrow.';
         var pose = finalPose(m, B(m), dialOf(m)[pk]);
-        return inArcOf(m, pose).some(function (x) { return x.e === f; }) ? 'The Slate is in your sights. Tap Lock.' : 'From there you cannot shoot. Try a straight arrow.';
+        return inArcOf(m, pose).some(function (x) { return x.e === f; }) ? 'The Slate is in your sights. Tap Set.' : 'From there you cannot shoot. Try a straight arrow.';
       }
       if (UI.draft.s1 != null) return 'Tap Fly: every ship now flies its move.';
       return AIM_START;
@@ -104,6 +104,22 @@
   var aimGoal = function () {
     try { var t = aimPick(); if (t) aimSay = t; } catch (e) { }
     return aimSay || AIM_START;
+  };
+  // ---- range: what matters at this moment (plan the move, then the shot), not the same line all the way
+  var rangeSay = '';
+  var rangeGoal = function () {
+    var t = null; try {
+      var m = me(), f = foe();
+      if (G.phase === 'plan') {
+        rangeSay = ''; var pk = UI.draft.s1;
+        if (pk == null) t = 'Get close: range 1 gives you a fourth die.';
+        else { var r = arcReach(finalPose(m, B(m), dialOf(m)[pk]), B(m), finalPose(f, B(f), dialOf(f)[mix(f, { s: 2, t: 'S' })]), B(f), 'F'); t = !r ? 'From there the Slate is not ahead of you.' : 'If the Slate flies on, you end at ' + (rangeOf(r.d) > 3 ? 'no range: too far.' : 'range ' + rangeOf(r.d) + '.'); }
+      } else if (G.phase === 'action' && G.cur === m.id) t = 'You are in place. Take an action.';
+      else if (G.phase === 'target' && G.cur === m.id) t = 'Shoot: count your dice.';
+      else if (G.atk && G.atk.a === m.id) t = G.atk.rg === 1 ? 'Range 1: four dice instead of three.' : 'Range ' + G.atk.rg + ': no extra die for you.';
+      else if (BF.wave && BF.wave.path) t = BF.wave.a === m.id ? 'You fly your move.' : 'The Slate flies its move.';
+    } catch (e) { }
+    if (t) rangeSay = t; return rangeSay || 'Get close: range 1 gives you a fourth die.';
   };
   // the card only draws its goal on its own events: keep the goal text (card and minimised chip) on the current step
   var syncGoal = function () {
@@ -135,7 +151,7 @@
       hints: ['Where will the Slate be, and which of your moves keeps it in front?', { say: 'Fly straight: the Slate stays in your arc.', target: man(1, 'S') }],
       debrief: 'Straight keeps it ahead. A bank or turn points your guns elsewhere.' },
     { id: 'range', title: 'Range', rule: 'Range 1 gives the attacker an extra die. Range 3 gives the defender one. Get close.', par: 2,
-      goal: 'Fly the longest straight to destroy the Slate.',
+      goal: rangeGoal,
       setup: function () { return stage({ mp: ME, fp: { x: 457, y: 600, h: -Math.PI / 2 }, a0: ['hit', 'hit', 'hit', 'hit', 'hit'], d1: ['evade', 'blank', 'blank', 'blank'] }); },
       success: function () { return !foe().alive; },
       fail: function () { if (!over()) return false; var s = mine()[0]; return s ? 'At range ' + s.rg + ' it survived. Only range 1 adds an attack die: fly the long straight.' : noShot; },

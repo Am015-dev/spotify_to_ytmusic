@@ -19,7 +19,7 @@
   };
 
   // ---------- using a thing ----------
-  function uses() { var A = G && G.ask; return A && !UI.busy && !UI.room && (A.h === 'first' || A.h === 'second') ? R.uses(G, curFig()) : []; }
+  function uses() { var A = G && G.ask; return A && !UI.busy && !UI.room && (A.h === 'first' || A.h === 'second' || A.h === 'end') ? R.uses(G, curFig()) : []; }
   var _cg = computeGlow; computeGlow = function () {
     _cg(); var u = uses(); if (UI.useK && u.indexOf(UI.useK) < 0) UI.useK = null; if (UI.pick) UI.useK = null; if (!u.length || UI.pick) return;
     u.forEach(function (k) { UI.glow[k] = 'use'; });
@@ -39,7 +39,7 @@
     if (o.t === 'lever') return o.water ? 'Lets the water down one step.' : o.flip ? 'Turns the current around.' : 'Moves a gate.';
     return D.OB_TIP[o.t];
   }
-  var _rd = renderDock0; renderDock0 = function () {
+  var _rd = renderDock; renderDock = function () {
     _rd(); if (!G || UI.busy || G.done || UI.insp) return; var u = uses();
     if (UI.useK && u.indexOf(UI.useK) >= 0) { var o = G.hex[UI.useK].ob; setPrompt(D.OB_NAME[o.t] + ': ' + useText(UI.useK), [{ t: 'Leave it', id: 'useno', fn: function () { UI.useK = null; refresh(); } }, { t: D.OB_USE[o.t], cls: 'go', id: 'usebtn', fn: function () { var k = UI.useK; UI.useK = null; doMove({ t: 'use', k: k }); } }]); return; }
     if (u.length && !UI.pick) { var x = document.createElement('button'), ob = G.hex[u[0]].ob; x.type = 'button'; x.className = 'btn usech'; x.id = 'usechip'; x.textContent = D.OB_USE[ob.t].replace(/ it$/, '') + (/ it/.test(D.OB_USE[ob.t]) ? ' the ' + D.OB_NAME[ob.t].toLowerCase() : ''); x.title = 'Free, once per turn'; x.addEventListener('click', function () { UI.useK = u[0]; refresh(); }); $('pbtns').insertBefore(x, $('pbtns').firstChild); }
@@ -62,7 +62,7 @@
     showInsp(n, '<p>' + t.map(esc).join(' ') + '</p><p><b>' + esc(r.n) + ':</b> ' + esc(r.rule) + '</p>');
   };
   // the damage shown before a hit counts the place too
-  var _ph = previewHit; previewHit = function (f, t, a) { var b = R.bonus(G, f, t); return _ph(f, t, b ? Object.assign({}, a, { v: a.v + b }) : a); };
+  var _hs = hitSum; hitSum = function (f, t, a) { var h = _hs(f, t, a); h.base += R.bonus(G, f, t); return h; };
 
   // ---------- speaking ----------
   var box = document.createElement('div'); box.id = 'wdsay'; box.hidden = true; box.setAttribute('role', 'status'); $('board').appendChild(box);

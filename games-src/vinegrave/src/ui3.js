@@ -1,22 +1,22 @@
 // ===================== part 3: starting games, title, pass-the-device, result, windows, menu, music =====================
-const RIVALS = ['Tamsin Reed', 'Dr Okoro Bell', 'Mira Holt'];
+const RIVALS = ['Tamsin Reed', 'Dr Okoro Bell', 'Mira Holt'], LIKES = { 'Tamsin Reed': 'research', 'Dr Okoro Bell': 'explore', 'Mira Holt': 'cards', 'Captain Ines Quell': 'explore', 'Dr Aurel Vane': 'research' };
 function startGame(mode, o) {
   o = o || {}; clearTimeout(wait.t); wait.fn = null; const np = o.np || 2, seats = [];
-  for (let i = 0; i < np; i++) seats.push(mode === 'hot' ? { name: 'Player ' + (i + 1) } : i === 0 ? { name: 'You' } : { name: (o.names && o.names[i - 1]) || RIVALS[(i - 1) % 3], ai: o.lvl || 'normal' });
+  for (let i = 0; i < np; i++) seats.push(mode === 'hot' ? { name: 'Player ' + (i + 1) } : i === 0 ? { name: 'You' } : { name: (o.names && o.names[i - 1]) || RIVALS[(i - 1) % 3], ai: o.lvl || 'normal' }); seats.forEach(s => { if (s.ai) s.style = LIKES[s.name] || 'mixed'; });
   G = VG.newGame({ np, seats, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel || o.lvl, rivalName: o.rivalName, twist: o.twist || null, rounds: o.rounds });
   UI.mode = mode; UI.humans = seats.map((s, i) => s.ai ? -1 : i).filter(i => i >= 0); UI.view = UI.humans[0] || 0; UI.camp = o.camp || null; UI.resDone = false;
   if (o.setup) o.setup(G); enterGame(); return G;
 }
 function enterGame() {
-  ['#start', '#rs', '#pass', '#stagec', '#fx'].forEach(s => { $(s).hidden = true; }); Object.assign(UI, { started: true, busy: false, sel: null, undo: null, seen: [], rung: {}, lastR: '', tip: '', showing: null, stall: false, skip: false, rivalOn: false, fresh: null });
-  try { GX.close(); } catch (e) { } if (UI.mode === 'first') firstEnter(); else if (UI.camp && UI.camp.goal) UI.tip = 'Goal: ' + UI.camp.goal.text; else if (G.turns < G.np) UI.tip = 'Most points after ' + G.rounds + ' rounds wins.';
+  ['#start', '#rs', '#pass', '#stagec', '#fx'].forEach(s => { $(s).hidden = true; }); Object.assign(UI, { endTip: '', started: true, busy: false, sel: null, undo: [], seen: [], chain: [], auto: null, batch: null, scale: 1, want: {}, intent: {}, rung: {}, lastR: '', tip: '', showing: null, stall: false, skip: false, rivalOn: false, fresh: null });
+  try { GX.close(); } catch (e) { } if (UI.mode === 'first') firstEnter(); else if (UI.camp && UI.camp.goal) UI.tip = 'Goal: ' + UI.camp.goal.text; else if (G.turns < G.np) UI.tip = 'Climb, idols, guardians, cards: most points after ' + G.rounds + ' rounds wins.';
   CH.w = 0; render(); musicSync(); goOn();
 }
 function showTitle() {
   clearTimeout(wait.t); wait.fn = null; UI.busy = false; UI.rivalOn = false; UI.camp = null; closeSlip(); fxHide(); $('#stagec').hidden = true; const o = UI.opts, done = !!UI.prefs.firstDone, sf = hasSave(FIRSTKEY), sv = hasSave(), st = $('#start');
   const crew = o.hot ? Math.max(2, o.opp + 1) + ' friends, one device' : o.opp === 0 ? 'alone against a rival crew' : o.opp + (o.opp === 1 ? ' rival, ' : ' rivals, ') + o.lvl;
   const play = `<button type="button" class="btn${done ? ' go' : ''}" data-a="start">Play<small>${esc(crew)}</small></button>`, first = `<button type="button" class="btn${done ? '' : ' go'}" data-a="first">${sf ? 'Go on with your first game' : 'First game'}<small>learn while you play, round by round</small></button>`;
-  st.innerHTML = `<div class="tbox"><div class="tpic" aria-hidden="true">${PIC.site('c-cove')}${PIC.temple()}${PIC.site('c-wreck')}</div><h1 class="logo">Vinegrave</h1><p class="tag2">Lead two explorers across the island. Most points after five rounds wins.</p>
+  st.innerHTML = `<div class="tbox"><div class="tpic" aria-hidden="true">${PIC.site('c-cove')}${PIC.temple()}${PIC.site('c-wreck')}</div><h1 class="logo">Vinegrave</h1><p class="tag2">Gather goods, then spend them on something big: a step to the temple, a guardian, an idol, a strong card. Each is worth points, and most points after five rounds wins.</p>
     <div class="tbtns">${sv ? '<button type="button" class="btn" data-a="loadsave">Continue<small>your last game</small></button>' : ''}${done ? play + first : first + play}<button type="button" class="btn" data-a="story">Story<small>${esc(campLine() || '10 stages')}</small></button></div>
     <button type="button" class="link" data-a="tset" aria-expanded="${!!UI.tset}">Change rivals</button>
     <div class="tsets" ${UI.tset ? '' : 'hidden'}><div class="seg">${[[1, '1 rival'], [2, '2'], [3, '3'], [0, 'Alone']].map(([v, l]) => `<button type="button" class="chipb${o.opp === v && !o.hot ? ' on' : ''}" data-a="opt" data-k="opp" data-v="${v}" aria-pressed="${o.opp === v && !o.hot}">${l}</button>`).join('')}<button type="button" class="chipb${o.hot ? ' on' : ''}" data-a="opt" data-k="hot" data-v="${o.hot ? 0 : 1}" aria-pressed="${!!o.hot}">Friends</button></div>
@@ -37,13 +37,13 @@ function campBest(id, sc) {
     const pk = 'gns-campaign-vinegrave', P = JSON.parse(localStorage.getItem(pk) || 'null'); if (!P || !P.ch) return;
     Object.keys(b).forEach(k => { if (P.ch[k] && (P.ch[k].best == null || b[k] > P.ch[k].best)) P.ch[k].best = b[k]; }); localStorage.setItem(pk, JSON.stringify(P)); } catch (e) { }
 }
-UIACT.iam = () => { UI.view = VG.actor(G); $('#pass').hidden = true; UI.undo = null; render(); };
-function showPass(s) { UI.sel = null; UI.undo = null; render(); $('#pass').innerHTML = `<div class="tbox"><h2>Pass the device</h2><p class="tag2">Hand it to ${esc(G.p[s].name)}. Cards stay hidden until then.</p><button type="button" class="btn go" data-a="iam">I am ${esc(G.p[s].name)}</button></div>`; $('#pass').hidden = false; }
+UIACT.iam = () => { UI.view = VG.actor(G); $('#pass').hidden = true; UI.undo = []; readRivals(); render(); };
+function showPass(s) { UI.sel = null; UI.undo = []; render(); $('#pass').innerHTML = `<div class="tbox"><h2>Pass the device</h2><p class="tag2">Hand it to ${esc(G.p[s].name)}. Cards stay hidden until then.</p><button type="button" class="btn go" data-a="iam">I am ${esc(G.p[s].name)}</button></div>`; $('#pass').hidden = false; }
 function closeRes() { $('#rs').hidden = true; }
 const CATS = [['research', 'glass', 'The climb'], ['temple', 'temple', 'Temple tiles'], ['idols', 'idol', 'Idols'], ['slots', 'star', 'Empty shrines'], ['guards', 'guard', 'Guardians'], ['cards', 'card', 'Cards'], ['fear', 'dread', 'Dread']];
 const catPic = k => k === 'dread' ? `<i class="ic">${PIC.obj('dread')}</i>` : ic(k, k);
 function scoreTable() {
-  const P = table().P.map(x => Object.assign({}, x, { sc: Object.assign({}, x.sc, { total: x.i >= 0 ? VG.score(G, x.i).total : VG.rivalScore(G) }) }));
+  const P = table().P.map(x => Object.assign({}, x, { sc: Object.assign({}, x.i >= 0 ? VG.score(G, x.i) : x.sc, { total: x.i >= 0 ? VG.score(G, x.i).total : VG.rivalScore(G) }) }));
   return `<table class="sct"><tr><th></th>${P.map(x => `<th><span class="pwn">${PIC.pawn(x.i >= 0 ? HEX[x.i] : GREY)}</span>${esc(short(x.i))}</th>`).join('')}</tr>${CATS.map(c => `<tr><td>${catPic(c[1])}${c[2]}</td>${P.map(x => `<td>${x.sc[c[0]] || 0}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Points</td>${P.map(x => `<td>${x.sc.total}</td>`).join('')}</tr></table>`;
 }
 function showResult() {
@@ -53,48 +53,52 @@ function showResult() {
   const why = won === -1 ? 'Same points, same climb.' : tie ? 'Equal points. The first in the temple wins, then the higher climb.' : `${one ? `${mine} to ${best}` : ''}${T.why ? (one ? ', ' : '') + 'by ' + T.why.replace('climb', 'the climb').replace('temple', 'temple tiles') : ''}.`;
   let extra = ''; if (def) { const got = def.stars.map((st, i) => ok && (i === 0 || (GXC.testStar ? GXC.testStar(st.test, m) : false))); extra = `<ul class="rgoals">${def.stars.map((st, i) => `<li class="${got[i] ? 'on' : ''}">${ic('star')}${esc(st.text)}</li>`).join('')}</ul>`; const op = def.opponent || {}, q = ok ? op.praise : op.taunt; if (q) extra += `<p class="tag2">${esc(op.name)}: “${esc(q)}”</p>`; }
   const btns = def ? (ok ? '<button type="button" class="btn go tbtn" data-a="campfin">Continue the story</button>' : '<button type="button" class="btn go tbtn" data-a="campretry">Try again</button><button type="button" class="btn" data-a="campfin">Story map</button>') : `<button type="button" class="btn go tbtn" data-a="again">${UI.mode === 'first' ? 'Play the full game' : 'Play again'}</button><button type="button" class="btn" data-a="look">See the island</button><button type="button" class="btn" data-a="title">Title</button>`;
-  r.innerHTML = `<div class="tbox rbox"><h2>${esc(head)}</h2><p class="tag2">${esc(why)}</p>${extra}<div class="rplayers">${scoreTable()}</div><div class="tbtns row">${btns}</div></div>`; r.hidden = false; musicSync(); sfx.play(ok ? 'win' : 'fear');
+  r.innerHTML = `<div class="tbox rbox"><h2>${esc(head)}</h2><p class="tag2">${esc(why)}</p>${UI.endTip && !def ? `<p>${esc('After you passed: ' + UI.endTip)}</p>` : ''}${extra}<div class="rplayers">${scoreTable()}</div><div class="tbtns row">${btns}</div></div>`; r.hidden = false; musicSync(); sfx.play(ok ? 'win' : 'fear');
   if (def && m) campBest(def.id, m.score);
   if (!UI.resDone && UI.mode !== 'first' && !def && window.GNS && GNS.result) { UI.resDone = true; try { GNS.result({ game: 'vinegrave', mode: UI.mode === 'hot' ? 'hot' : UI.mode === 'solo' ? 'solo' : 'vs', level: UI.opts.lvl, seats: G.p.map((p, i) => ({ name: p.name, me: UI.humans.indexOf(i) >= 0, ai: p.ai || undefined })), winner: G.winner, scores: G.p.map((p, i) => VG.score(G, i).total), turns: G.turns }); } catch (e) { } }
 }
 // ---------------------------------------------------------------- windows: count, log, rules, menu
 const mkEl = h => { const d = document.createElement('div'); d.innerHTML = h; return d; };
-function scoresEl() { return mkEl(!G ? 'No game yet.' : (gate() === 1 ? '<p>This round you only gather goods. Points start in round 2.</p>' : '') + scoreTable() + '<p>Every player starts with 5 points of empty shrines and 2 Dread cards.</p><p><button type="button" class="btn" data-gx="logd">What happened so far</button></p>'); }
+function scoresEl() { return mkEl(!G ? 'No game yet.' : scoreTable() + '<p>Every player starts with 10 points of empty shrines (1, 2, 3, 4) and 2 Dread cards.</p><p><button type="button" class="btn" data-gx="logd">What happened so far</button></p>'); }
 function logEl() { return mkEl(G ? '<div class="loglist">' + G.log.slice(-80).reverse().map(l => `<div>${esc(l.t)}</div>`).join('') + '</div>' : ''); }
 const RULES_HTML = `<div class="rules">
-<h3>Goal</h3><p>Most points after 5 rounds.</p>
-<h3>Your turn</h3><p>Do one of these, then the next player goes. When you have nothing left, pass. The round ends when all have passed.</p>
-<ul><li><b>Dig.</b> Put an explorer on a free place. Pay its travel signs with cards from your hand. Take its goods.</li>
-<li><b>Discover.</b> Pay 3 compasses for a ruin, 6 for a deep one, and the trip. You get an idol, its gift and the loot. A guardian wakes.</li>
+<h3>How an expedition wins</h3><p>Most points after 5 rounds. Points come from the climb to the temple, temple tiles, idols, beaten guardians and your cards. Dread costs points.</p>
+<h3>Your turn</h3><p>As many free actions as you like, and one main action. Then the next player goes. Pass when nothing good is left: the round ends when all have passed.</p>
+<p><b>Main actions</b></p><ul><li><b>Dig.</b> Put an explorer on a free place, pay the trip, take its goods.</li>
+<li><b>Discover.</b> 3 compasses for a ruin, 6 for a deep one, and the trip. You take the idol and its gift, then the goods. A guardian wakes.</li>
 <li><b>Beat a guardian</b> where your explorer stands. Pay its price: 5 points and a gift you can use once.</li>
-<li><b>Play a card</b> for its goods. An artifact from your hand costs 1 tablet.</li>
 <li><b>Buy a card.</b> Items cost coins and go under your deck. Artifacts cost compasses and work at once.</li>
-<li><b>Climb.</b> Move your magnifier or your notebook one step. The notebook never passes the magnifier. In the temple you buy tiles.</li></ul>
-<h3>Travel</h3><p>Each card pays one sign. A Boot can be paid by any card. A Plane pays any sign. 2 coins hire a Plane.</p>
-<h3>Free, on your turn</h3><p>Use a guardian's gift. Set an idol in a shrine for one gift.</p>
-<h3>End of a round</h3><p>Explorers come home. One that still stands beside a guardian brings a Dread card. You keep unplayed cards and draw up to 5. At the stall one item and one artifact leave, and there is one more artifact for sale.</p>
-<h3>Points</h3><ul><li>Idol 3, guardian 5, empty shrine 1, 1, 1, 2.</li><li>Notebook on steps 1 to 7: 1, 2, 4, 6, 9, 12, 15.</li><li>Magnifier on steps 2 to 7: 1, 2, 3, 4, 6, 8. In the temple 10, 8, 6 or 4 by order of arrival.</li><li>Temple tiles 6 or 11. Cards as printed. Each Dread card costs 1.</li><li>Tie: first in the temple, then the higher climb.</li></ul>
-<h3>Alone</h3><p>A rival crew does one thing after each of yours.</p>
-<h3>What is different from the big box</h3><ul><li>Names, pictures and the numbers on cards, places, guardians, idols and steps are our own.</li><li>5 hidden ruins and 4 deep ones, not 8 and 4. Every ruin holds one idol, deep ones too.</li><li>Empty shrines are worth 1, 1, 1, 2, not 1, 2, 3, 4. The shrine gifts are our own.</li><li>The climb is one path. It does not branch, and the extra for the first is fixed.</li><li>Temple tiles are worth 6 or 11. There are no 2 point tiles.</li><li>No helpers, one board side, no expansions.</li><li>One explorer per camp, with any number of players.</li><li>You always keep unplayed cards. The game picks the cheapest cards for a trip.</li><li>Guardian gifts are goods or actions, never travel.</li></ul></div>`;
+<li><b>Play a card</b> without the lightning sign. An artifact from your hand costs 1 tablet.</li>
+<li><b>Climb.</b> Move your magnifier or your notebook one step and pay the bridge. The notebook never passes the magnifier.</li></ul>
+<p><b>Free actions</b></p><ul><li>Cards with the lightning sign, like Patron Letter and Trail Notes.</li><li>A helper, once a round. (The buyer is a main action.)</li><li>An idol into a shrine, for one of five gifts.</li><li>The gift of a guardian you beat.</li></ul>
+<h3>A card does one thing</h3><p>Play it for its effect, or pay a trip with its sign. Not both.</p>
+<h3>Trips</h3><p>A Boot can be paid by any sign, a Jeep or a Boat only by itself or a Plane. 2 coins hire a Plane. Some cards show two signs. Signs from helpers and gifts last until your turn ends.</p>
+<h3>The climb</h3><p>Seven steps, then the temple. Pick your way: each bridge has its own price. The first marker on a stone takes the extra that lies there.</p><ul><li>Magnifier: a coin or a compass on each step.</li><li>Notebook: a helper on steps 1 and 2, gold training on steps 3 and 4, then 3 compasses, a free artifact, a card.</li><li>In the temple each climb action buys a tile: 2, 6 or 11 points.</li></ul>
+<h3>End of a round</h3><p>Explorers come home. One that still stands beside a guardian brings a Dread card. Cards you laid down are shuffled and go under your deck. Helpers are ready again. You draw up to 5. At the stall the two cards beside the moon leave, and there is one more artifact.</p>
+<h3>Points</h3><ul><li>Magnifier on steps 1 to 7: 1, 2, 4, 6, 9, 12, 16. In the temple 23, 21, 20 or 19 by order of arrival.</li><li>Notebook on steps 1 to 7: 0, 1, 2, 4, 7, 10, 14.</li><li>Temple tiles 2, 6, 11. Idols 3. Empty shrines 1, 2, 3, 4. Guardians 5. Cards as printed.</li><li>Dread card −1, fear tile −2.</li><li>Tie: first in the temple, then the higher climb.</li></ul>
+<h3>3 and 4 players</h3><p>Camps have a second space for two Boots: two camps with 3 players, all with 4.</p>
+<h3>Alone</h3><p>You are second. A rival crew plays 10 tiles a round, one after each of your main actions: 5 block a place, 5 discover, climb, hunt and buy.</p>
+<h3>What is our own</h3><ul><li>Names, words and pictures.</li><li>The effects of most cards, places, guardians and idols. Prices and worth follow the big box.</li><li>The points of steps 4 to 7 and one bridge.</li><li>No second board side, no expansions.</li></ul></div>`;
 function rulesEl() { return mkEl(RULES_HTML + '<p><button type="button" class="btn" data-a="cards">All cards</button></p>'); }
 // card reference: every card, guardian, ruin, camp site and idol, searchable, tap for the large view (shared gx-kit drawer, no extra bar button)
 function refInit() {
   if (!GX.reference) return;
-  const cardItem = id => { const c = V.CARDS[id]; return { id: 'c-' + id, name: c.name, text: c.text + (c.t !== 'fear' ? ' Travel: ' + V.TNAME[c.tr] + '.' : ' Travel: Boot.'), count: c.t === 'item' || c.t === 'art' ? 1 : (id === 'dread' ? 19 : 2), tags: [c.t === 'item' ? 'Item' : c.t === 'art' ? 'Artifact' : c.t === 'fear' ? 'Dread' : 'Starting card', V.TNAME[c.tr]], meta: (c.t === 'item' ? c.cost + (c.cost === 1 ? ' coin' : ' coins') : c.t === 'art' ? c.cost + (c.cost === 1 ? ' compass' : ' compasses') : 'start deck') + ' · ' + (c.vp || 0) + (Math.abs(c.vp || 0) === 1 ? ' point' : ' points'), pic: { card: id } }; };
+  const cardItem = id => { const c = V.CARDS[id]; return { id: 'c-' + id, name: c.name, text: c.text + (c.t !== 'fear' ? ' Trip: ' + c.tr.map(x => V.TNAME[x]).join(' and ') + '.' : ' Travel: Boot.'), count: c.t === 'item' || c.t === 'art' ? 1 : (id === 'dread' ? 19 : 1), tags: [c.t === 'item' ? 'Item' : c.t === 'art' ? 'Artifact' : c.t === 'fear' ? 'Dread' : 'Starting card', V.TNAME[c.tr[0]]].concat(c.free ? ['Free'] : []), meta: (c.t === 'item' ? c.cost + (c.cost === 1 ? ' coin' : ' coins') : c.t === 'art' ? c.cost + (c.cost === 1 ? ' compass' : ' compasses') : 'start deck') + ' · ' + (c.vp || 0) + (Math.abs(c.vp || 0) === 1 ? ' point' : ' points'), pic: { card: id } }; };
   const S = [
     { id: 'items', title: 'Items', items: V.ITEMS.map(cardItem) },
     { id: 'arts', title: 'Artifacts', items: V.ARTS.map(cardItem) },
-    { id: 'basic', title: 'Starting cards', items: ['grant', 'trail', 'dread'].map(cardItem) },
-    { id: 'guards', title: 'Guardians', items: V.GUARDS.map(g => ({ id: 'g-' + g, name: V.GUARD[g].name, text: 'Overcome: pay ' + V.resText(V.GUARD[g].cost) + '. ' + V.GUARD[g].text, tags: ['Guardian'], meta: '5 points', pic: { guard: g } })) },
+    { id: 'basic', title: 'Starting cards', items: ['grant', 'grant2', 'trail', 'trail2', 'dread'].map(cardItem) },
+    { id: 'help', title: 'Helpers', items: V.HELPERS.map(h => ({ id: 'h-' + h, name: helpName(h), text: 'Silver: ' + V.opText(V.HELP[h].s) + '. Gold: ' + V.opText(V.HELP[h].g) + '.', tags: ['Helper'], meta: V.HELP[h].main ? 'main action' : 'free, once a round', pic: { help: V.HELP[h].job } })) },
+    { id: 'guards', title: 'Guardians', items: V.GUARDS.map(g => ({ id: 'g-' + g, name: V.GUARD[g].name, text: 'Price: ' + V.resText(V.GUARD[g].cost) + (V.GUARD[g].tr.length ? ' + ' + V.GUARD[g].tr.map(x => V.TNAME[x]).join(' + ') : '') + '. ' + V.GUARD[g].text, tags: ['Guardian'], meta: '5 points', pic: { guard: g } })) },
     { id: 'ruins', title: 'Ruins', items: V.S1.concat(V.S2).map(t => ({ id: 's-' + t, name: V.SITE[t].name, text: 'Dig: gain ' + V.resText(V.SITE[t].rew) + '.', tags: ['Level ' + V.SITE[t].lvl], meta: 'Discover for ' + V.DISC[V.SITE[t].lvl] + ' compasses', pic: { site: t } })) },
     { id: 'camp', title: 'Camp sites', items: V.CAMP.map(c => ({ id: 's-' + c.id, name: c.name, text: 'Dig: gain ' + V.resText(c.rew) + '. Travel: ' + c.cost.map(t => V.TNAME[t]).join(' + ') + '.', tags: ['Camp'], meta: 'always open', pic: { site: c.id } })) },
-    { id: 'idols', title: 'Idols', items: V.IDOLS.map(i => ({ id: 'i-' + i, name: V.IDOL[i].name, text: 'Found when you discover a ruin: gain ' + V.resText(V.IDOL[i].gift) + '. Worth 3 points.', tags: ['Idol'], meta: '3 points', pic: { idol: i } })) }
+    { id: 'idols', title: 'Idols', items: V.IDOLS.map(i => ({ id: 'i-' + i, name: V.IDOL[i].name, text: 'Its gift when you find it: ' + V.opText(V.IDOL[i].gift) + '. Worth 3 points.', tags: ['Idol'], meta: '3 points', pic: { idol: i } })) }
   ];
   GX.reference(S, { id: 'refd', title: 'All cards', label: 'Cards', button: false,
     picture: (it, big) => { const w = big ? 170 : 64, P = it.pic;
       if (P.card) return big ? `<div class="refc">${cardHTML(P.card, { big: 1 })}</div>` : `<div style="width:${w}px">${PIC.obj(P.card)}</div>`;
-      return `<div style="width:${w}px">${P.guard ? PIC.guard(P.guard) : P.site ? PIC.site(P.site) : PIC.idol(P.idol)}</div>`; },
-    inGame: it => !!G && it.pic && it.pic.card && (G.row.indexOf(it.pic.card) >= 0 || G.p.some(p => p.hand.concat(p.deck, p.disc, p.play).indexOf(it.pic.card) >= 0)) });
+      return `<div style="width:${w}px">${P.help ? PIC.help(P.help) : P.guard ? PIC.guard(P.guard) : P.site ? PIC.site(P.site) : PIC.idol(P.idol)}</div>`; },
+    inGame: it => !!G && it.pic && it.pic.card && (G.row.indexOf(it.pic.card) >= 0 || G.p.some(p => p.hand.concat(p.deck, p.play).indexOf(it.pic.card) >= 0)) });
 }
 UIACT.cards = () => { try { GX.show('refd'); } catch (e) { } };
 function drawers() {

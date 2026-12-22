@@ -10,8 +10,8 @@
   // goal chip into the top bar (all sizes); initiative order too on wide screens
   function toBar() {
     var bar = BAR(), sp = q('.gx-bar .gx-sp'); if (!bar || !sp) return;
-    var want = PH() ? $('board') : bar;   // phone: goal + order share one row on the board's top corners
-    ['goalchip', 'order'].forEach(function (id) { var e = $(id); if (e && e.parentNode !== want) { if (want === bar) bar.insertBefore(e, sp); else want.appendChild(e); } });
+    var want = PH() ? $('board') : bar;   // phone: the goal sits in the board's corner; the order of the round lies on the board at every size
+    ['goalchip', 'order'].forEach(function (id) { var e = $(id); var w = id === 'order' ? $('board') : want; if (e && e.parentNode !== w) { if (w === bar) bar.insertBefore(e, sp); else w.appendChild(e); } });
     var ns = $('nstrip'), db = $('dockbody'), home = isDesk() ? db : $('board'); if (ns && ns.parentNode !== home) home.insertBefore(ns, isDesk() ? db.firstChild : null);   // PC: the guide line heads the hand panel
   }
   // the room's world box (same formula as ui8)
@@ -23,7 +23,7 @@
   }
   function inLesson() { return !!(window.GXST && GXST.active && GXST.active()); }
   function topRes() {   // board px kept free for the guide line (or the lesson card) and the order row: a fixed number, so a longer sentence never moves the map
-    if (isDesk()) return 0; if (PH()) return (inLesson() ? 118 : 44) + 48;
+    if (isDesk()) return 104; if (PH()) return (inLesson() ? 118 : 44) + 48;
     var b = $('board').getBoundingClientRect(), t = 0;
     ['nstrip', 'order', 'goalchip'].forEach(function (id) { var e = $(id); if (!e || e.hidden || !e.offsetParent || !b.height || !$('board').contains(e)) return; var r = e.getBoundingClientRect(); if (r.height && r.top < b.top + b.height * 0.4) t = Math.max(t, r.bottom - b.top); });
     return t;
@@ -33,7 +33,7 @@
   fitCam = function (force) {
     if (!G || (!CAM.fit && !force)) return;
     var r = roomBox(); if (!r) return;
-    var dk = isDesk(), top = topRes() + 4, bot = underDock() + M(), aw = dk ? BW * 0.92 : BW - 2 * M(), ah = dk ? BH * 0.9 : BH - top - bot, yc = dk ? BH / 2 : top + ah / 2, cap = BW >= 800 || dk ? 84 : 60;
+    var dk = isDesk(), top = topRes() + 4, bot = underDock() + M() + (PH() && G.hands ? 46 : 0), aw = dk ? BW * 0.92 : BW - 2 * M(), ah = dk ? (BH - top) * 0.95 : BH - top - bot, yc = dk ? top + (BH - top) / 2 : top + ah / 2, cap = BW >= 800 || dk ? 84 : 60;
     var key = [G.sc, Object.keys(G.rev || {}).join(), BW, BH, top].join('|'), z = Math.min(cap, aw / r.w, ah / r.h), off = (yc - BH / 2 - 18);
     if (z >= ZROOM) { CAM.z = z; CAM.x = (r.x0 + r.x1) / 2; CAM.y = (r.y0 + r.y1) / 2 - off / z; held = key; return; }
     // the open rooms do not fit at a readable size: one zoom for this map, and a pan only when the actor or a lit hex is off the screen
@@ -71,7 +71,7 @@
   }
   function figKeys() { var ks = G.figs.filter(function (f) { return f.pos && f.hp > 0 && E.seen(G, f.pos); }).map(function (f) { return f.pos; }); return ks; }
   function figScreenBox(ks) { var b = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, R = CAM.z; ks.forEach(function (k) { var s = toScreen(k); b.l = Math.min(b.l, s.x - R * 0.95); b.r = Math.max(b.r, s.x + R * 0.95); b.t = Math.min(b.t, s.y - R * 1.15); b.b = Math.max(b.b, s.y + R * 1.05); }); return b; }
-  function figsOff() { if (!G || G.done || !BH) return false; var ks = needKeys(); if (!ks.length) return false; var b = figScreenBox(ks), top = topRes() + 2, hi = BH - underDock() - 2; return b.l < 0 || b.r > BW || b.t < top || b.b > hi; }
+  function figsOff() { if (!G || G.done || !BH) return false; var ks = needKeys(); if (!ks.length) return false; var b = figScreenBox(ks), top = topRes() + 2, hi = BH - underDock() - 2 - (PH() && G.hands ? 46 : 0); return b.l < 0 || b.r > BW || b.t < top || b.b > hi; }
   var userAt = 0, pd = null, bd0 = $('board');   // a real pan, pinch or zoom (not a tap to speed turns up): leave the player's view alone for a while
   if (bd0) { bd0.addEventListener('pointerdown', function (e) { pd = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true });
     bd0.addEventListener('pointermove', function (e) { if (pd && Math.abs(e.clientX - pd.x) + Math.abs(e.clientY - pd.y) > 10) userAt = Date.now(); }, { passive: true, capture: true });

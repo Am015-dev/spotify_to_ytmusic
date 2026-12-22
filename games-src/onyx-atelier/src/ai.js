@@ -73,6 +73,10 @@ var OAI = (function () {
     if (lvl === 2) {   // deeper look at the best few
       var top = scored.slice(0, 10); top.forEach(function (o) { o.v = score(G, o.s, p, 2); }); top.sort(function (a, b) { return b.v - a.v; }); scored = top;
     }
+    if (G.n > 100) {   // two hoarders can take and return the same gems for ever (seen once in 500 games): buy what I can, else vary
+      var buy = scored.filter(function (o) { return o.s.some(function (m) { return m.t === 'buy'; }); });
+      return (buy[0] || scored[Math.floor(E.rnd(G) * Math.min(scored.length, 8))]).s;
+    }
     if (lvl === 0) {   // easy: often settles for a decent but not best plan
       var n = Math.min(scored.length, 8), r = E.rnd(G);
       var k = r < 0.4 ? 0 : Math.floor(E.rnd(G) * n);

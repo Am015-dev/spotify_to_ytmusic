@@ -8,3 +8,9 @@ second rules review result not folded into FIDELITY.md; casual tester still "und
 with fewer components, explaining initiative numbers, modifier cards and card loss); wound damage negation, armour as reaction (deferred).
 Next: teaching ladder, then a casual re-test; fold review3 (scratch, not in repo) into FIDELITY.md; deploy.
 Tests: rules-test 815/815, truth-test 312/0 fail, fuzz 0 errors, gauntlet 0 errors, oracle 0 mismatches (all on the last commit).
+
+## 22 Dec: the player's turn
+`G.hands` (set by startScenario and the opening rooms, off in lessons, ?scn= and old saves) makes the engine ask instead of decide: end of turn, steps left (`more`), order of
+targets, foes' ties (`place`, once per foe group), equal foe numbers (`mtie`), short rest while picking cards. Table side: `TURN` in src/ui2.js. Tests: test/hands.test.js,
+`HANDS=1 node test/sim.js 300`, `FAST=20 node test/turn-count.js wickdeep.html 3 phone 7 1` (choices and taps per round, also runs on older builds). Pictures: proof/turns-before.jpg, turns-after.jpg.
+Not built: a move split around an attack (the real rules forbid it, RULES-TRUTH TURN-18). src/style.css is 0.3 KB under the 120 KB guard limit: trim before adding.

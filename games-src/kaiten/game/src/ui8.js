@@ -213,7 +213,7 @@ function tapToGoOn(st, tok) {
 // ---- the hands pass along the belt, in two steps: yours goes to the next diner, then the previous diner's hand comes to you.
 // A hand nobody may see is drawn like every other hidden dish: under a cover, with the number of dishes on it.
 async function passAlong(sizes) {
-  const np = G.np, f = focusSeat(), nx = (f + 1) % np, pv = (f + np - 1) % np, mine = viewSeat() >= 0, me = mine && !hotSeat();
+  const np = G.np, f = focusSeat(), nx = KK.nextSeat(G, f), pv = KK.prevSeat(G, f), mine = viewSeat() >= 0, me = mine && !hotSeat();
   const avR = s => { const e = document.querySelector('.seat[data-seat="' + s + '"] .sh .av'); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
   const bwEl = $('#beltw'); if (!bwEl) return; const bw = bwEl.getBoundingClientRect();
   const belt = $('#belt'), cards = [...belt.querySelectorAll('.hc')].filter(b => b.getBoundingClientRect().width), keep = []; UI.passKeep = keep;
@@ -223,7 +223,7 @@ async function passAlong(sizes) {
   UI.fast = false; snd('pass');
   if (PX.on) for (const o of [...PX.objs.values()]) if (o.kind === 'card' && !o.detached) pxKill(o);
   belt.style.visibility = 'hidden';
-  say('Hands pass|' + (!me ? 'Every hand moves one diner on.' : np === 2 ? 'You and ' + pname(nx) + ' swap hands.' : 'Yours goes to ' + pname(nx) + ', ' + pname(pv) + '\u2019s comes to you.'));
+  say('Hands pass|' + (!me ? 'Every hand moves one diner on.' : nx === pv ? 'You and ' + pname(nx) + ' swap hands.' : 'Yours goes to ' + pname(nx) + ', ' + pname(pv) + '\u2019s comes to you.'));
   const to = avR(nx), from = avR(pv), jobs = [];
   cards.forEach((b, k) => {
     const r = b.getBoundingClientRect(), id = b.dataset.id, c = h('div.flyc.pass'); c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
@@ -232,7 +232,7 @@ async function passAlong(sizes) {
     jobs.push(anim(c, [{ transform: 'none', opacity: 1 }, { transform: end, opacity: 1, offset: .92 }, { transform: end, opacity: 0 }], { duration: D1, easing: 'cubic-bezier(.45,0,.2,1)', delay: k * 30 * sp, fill: 'both' }));
   });
   for (let s = 0; s < np; s++) {   // the other diners' hands move at the same time
-    if (s === f || s === pv && me) continue; const a = avR(s), b = avR((s + 1) % np); if (!a || !b) continue; const w = 40;
+    if (s === f || s === pv && me || G.players[s].dummy) continue; const a = avR(s), b = avR(KK.nextSeat(G, s)); if (!a || !b) continue; const w = 40;
     jobs.push(anim(packet(w, cnt(s)), [{ transform: at(a, w), opacity: 1 }, { transform: at(b, w), opacity: 1, offset: .92 }, { transform: at(b, w), opacity: 0 }], { duration: D1, easing: 'ease-in-out', fill: 'both' }));
   }
   if (me && from && np > 1) {   // at the same time the previous diner's hand comes to me

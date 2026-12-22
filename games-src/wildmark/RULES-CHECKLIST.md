@@ -156,7 +156,7 @@ R109. Elk C: any connected group of elk scores by size 2, 4, 7, 10, 14, 18, 23, 
 R110. Elk D: elk around one space score by number around it: 2, 5, 8, 12, 16, 21 (1..6). _(table recalled)_
 R111. Salmon B: runs of 1..5+ score 2, 4, 9, 11, 17. _(table recalled)_
 R112. Salmon C: only runs of 3, 4, 5+ score: 10, 12, 15; runs of 1 or 2 score 0. _(table recalled)_
-R113. Salmon D: each run of 3+ salmon scores 1 per salmon plus 1 per adjacent other-animal token (run of 3 touching a bear and an elk = 5); a run of 2 scores 0. _(checked 8 Nov, W507)_
+R113. Salmon D: each run scores 1 per salmon plus 1 per adjacent other-animal token (run of 3 touching a bear and an elk = 5; run of 2 beside both = 4); changed 22 Dec, see rules-notes.md. _(checked 8 Nov, W507)_
 R114. Hawks C: 3 points per straight line of sight between two hawks (counted once per pair).
 R115. Hawks D: a pair of hawks in sight scores by the number of different animals between them: 4, 7, 9 for 1, 2, 3+ kinds (4 kinds still 9); each hawk is in one pair. _(checked 8 Nov, W507)_
 R116. Fox C: each fox scores the number of the most common neighbouring animal (foxes excluded).

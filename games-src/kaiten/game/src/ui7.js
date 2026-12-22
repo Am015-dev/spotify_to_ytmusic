@@ -316,7 +316,7 @@ function pxPackets(sizes) {
   if (!PX.on || !ANIM) return false;
   const np = G.np; let any = false;
   for (let s = 0; s < np; s++) {
-    const a = PX.seats.get(s), b = PX.seats.get((s + 1) % np); if (!a || !b || !a.av || !b.av) continue;
+    if (G.players[s].dummy) continue; const a = PX.seats.get(s), b = PX.seats.get(KK.nextSeat(G, s)); if (!a || !b || !a.av || !b.av) continue;
     any = true; const w = 30;
     const o = { key: 'pk:' + s + ':' + performance.now(), kind: 'pkt', c: new PIXI.Container(), x: a.av.x + a.av.w / 2 - w / 2, y: a.av.y + a.av.h / 2 - w * .7, w, a: 0, s: 1, sq: 0, rot: 0 };
     const back = new PIXI.Sprite(pxBack(w)); back.anchor.set(.5); const back2 = new PIXI.Sprite(pxBack(w)); back2.anchor.set(.5); back2.x = 3; back2.y = -3; back2.rotation = .12;

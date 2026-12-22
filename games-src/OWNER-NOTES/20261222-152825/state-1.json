@@ -1,0 +1,379 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/hoardbreakers/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-22T15:27:25.679Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1146,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "hero",
+   "turn": 8,
+   "hero": 0,
+   "surges": 3,
+   "over": null,
+   "stage": 3,
+   "seed": 952786339
+  },
+  "G": {
+   "v": 1,
+   "seed": 952786339,
+   "rng": 1369669549,
+   "adv": "bell",
+   "lvl": "easy",
+   "first": 1,
+   "heroes": [
+    {
+     "i": 0,
+     "id": "fighter",
+     "ctl": "me",
+     "x": 8,
+     "y": -1,
+     "hp": 7,
+     "lvl": 1,
+     "used": {},
+     "items": [
+      {
+       "id": "amulet"
+      }
+     ],
+     "poison": 0,
+     "daze": 0,
+     "curses": [],
+     "cards": [],
+     "img": 0
+    },
+    {
+     "i": 1,
+     "id": "cleric",
+     "ctl": "ai",
+     "x": 7,
+     "y": -1,
+     "hp": 6,
+     "lvl": 1,
+     "used": {
+      "hymn": 1
+     },
+     "items": [
+      {
+       "id": "salve"
+      },
+      {
+       "id": "sword1"
+      }
+     ],
+     "poison": 1,
+     "daze": 0,
+     "curses": [],
+     "cards": [
+      {
+       "k": "newt"
+      },
+      {
+       "k": "brute"
+      }
+     ],
+     "img": 0
+    }
+   ],
+   "cur": 0,
+   "turn": 8,
+   "phase": "hero",
+   "tiles": {
+    "0,0": {
+     "id": "start-a",
+     "tx": 0,
+     "ty": 0,
+     "rot": 0,
+     "ex": "NESW",
+     "walls": [],
+     "mark": [
+      1,
+      1
+     ],
+     "arrow": ""
+    },
+    "1,0": {
+     "id": "start-b",
+     "tx": 1,
+     "ty": 0,
+     "rot": 0,
+     "ex": "NESW",
+     "walls": [],
+     "mark": [
+      2,
+      1
+     ],
+     "arrow": ""
+    },
+    "2,0": {
+     "id": "t11",
+     "tx": 2,
+     "ty": 0,
+     "rot": 1,
+     "ex": "EWN",
+     "walls": [],
+     "mark": [
+      2,
+      1
+     ],
+     "arrow": "white"
+    },
+    "1,1": {
+     "id": "t14",
+     "tx": 1,
+     "ty": 1,
+     "rot": 2,
+     "ex": "SWN",
+     "walls": [],
+     "mark": [
+      1,
+      2
+     ],
+     "arrow": "white"
+    },
+    "1,-1": {
+     "id": "t03",
+     "tx": 1,
+     "ty": -1,
+     "rot": 0,
+     "ex": "ESW",
+     "walls": [],
+     "mark": [
+      2,
+      1
+     ],
+     "arrow": "black"
+    },
+    "0,-1": {
+     "id": "t10",
+     "tx": 0,
+     "ty": -1,
+     "rot": 3,
+     "ex": "WNE",
+     "walls": [
+      [
+       0,
+       0
+      ]
+     ],
+     "mark": [
+      2,
+      1
+     ],
+     "arrow": "black"
+    },
+    "2,-1": {
+     "id": "t01",
+     "tx": 2,
+     "ty": -1,
+     "rot": 1,
+     "ex": "ESWN",
+     "walls": [
+      [
+       1,
+       2
+      ]
+     ],
+     "mark": [
+      2,
+      1
+     ],
+     "arrow": "white"
+    }
+   },
+   "mons": [
+    {
+     "uid": 4,
+     "k": "newt",
+     "x": 6,
+     "y": -3,
+     "hp": 1
+    },
+    {
+     "uid": 5,
+     "k": "brute",
+     "x": 6,
+     "y": -2,
+     "hp": 2
+    }
+   ],
+   "uid": 7,
+   "xp": [
+    {
+     "k": "viper",
+     "xp": 1
+    },
+    {
+     "k": "archer",
+     "xp": 1
+    },
+    {
+     "k": "cultist",
+     "xp": 1
+    },
+    {
+     "k": "viper",
+     "xp": 1
+    }
+   ],
+   "env": null,
+   "ward": null,
+   "surges": 3,
+   "act": {
+    "mv": 1,
+    "atk": 1,
+    "walk": 1,
+    "free": 0,
+    "loot": 1,
+    "adj": []
+   },
+   "todo": [],
+   "pend": null,
+   "q": [],
+   "card": null,
+   "enc": 0,
+   "over": null,
+   "stat": {
+    "beat": {
+     "viper": 2,
+     "archer": 1,
+     "cultist": 1
+    },
+    "tiles": 5,
+    "enc": 4,
+    "surges": 0,
+    "last": "Tusk Brute"
+   },
+   "dice": [],
+   "tut": {
+    "stage": 3,
+    "said": {
+     "walk": 1,
+     "hit": 2,
+     "edge": 2,
+     "enc": 4
+    }
+   },
+   "mon": [
+    "bear",
+    "bear",
+    "jelly",
+    "murmur",
+    "fiend",
+    "fiend",
+    "bear",
+    "cultist",
+    "murmur",
+    "cultist",
+    "fiend",
+    "viper",
+    "jelly",
+    "brute",
+    "digger",
+    "archer",
+    "digger",
+    "newt",
+    "newt",
+    "murmur",
+    "archer",
+    "jelly",
+    "brute",
+    "digger"
+   ],
+   "monDis": [],
+   "encD": [
+    "thief",
+    "strap",
+    "blast",
+    "lost",
+    "oiled",
+    "dread",
+    "spores",
+    "lurker",
+    "blades",
+    "rage",
+    "ghost",
+    "shakes",
+    "scream",
+    "call-scale",
+    "reek",
+    "call-odd",
+    "bomb",
+    "call-deep",
+    "leap",
+    "stray",
+    "seen",
+    "quake",
+    "cavein",
+    "glowwall",
+    "alarm",
+    "call-tusk",
+    "swap",
+    "grasp",
+    "fester",
+    "mend",
+    "tremor",
+    "darts",
+    "steam",
+    "spray",
+    "snipers",
+    "marked",
+    "vapour",
+    "boulder",
+    "ring",
+    "jinx",
+    "wire",
+    "arrow"
+   ],
+   "encDis": [
+    "bolt",
+    "hurry",
+    "dream",
+    "heat"
+   ],
+   "tr": [
+    "picks",
+    "swift",
+    "salts",
+    "banner",
+    "book",
+    "sword2",
+    "edge",
+    "pearl",
+    "salve",
+    "tonic",
+    "bracers",
+    "staff",
+    "ringstar",
+    "boots",
+    "salve",
+    "gloves",
+    "salts",
+    "buckler",
+    "fang",
+    "hammer",
+    "charm",
+    "charm"
+   ],
+   "trDis": [],
+   "stack": [
+    "t13",
+    "t09",
+    "bell",
+    "t07",
+    "t08",
+    "t06",
+    "t12",
+    "t02",
+    "t15"
+   ],
+   "hide": []
+  }
+ }
+}

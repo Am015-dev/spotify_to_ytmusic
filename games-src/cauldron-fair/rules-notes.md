@@ -114,7 +114,7 @@ Orange (Marrow): 3 for the 1-chip. No power. Black (Cinder Moth): 10, power belo
 
 | Colour | Set 1 | Set 2 | Set 3 | Set 4 |
 |---|---|---|---|---|
-| Green (Mossback) | 4/8/14 | 6/11/18 | 6/11/18 (early draft says 21 for the 4-chip) | 4/8/14 |
+| Green (Mossback) | 4/8/14 | 6/11/18 | 6/11/21 (changed 22 Dec, two public prints) | 4/8/14 |
 | Blue (Wren Feather) | 5/10/19 | 5/10/19 | 4/8/14 | 5/10/20 |
 | Red (Scarlet Cap) | 6/10/16 | 4/8/14 | 5/9/15 | 7/11/17 |
 | Yellow (Sunroot) | 8/12/18 | 9/13/19 | 8/12/18 | 8/12/18 |
@@ -200,9 +200,6 @@ effects match what I remember of the box).
 
 ## Not built (listed for later)
 
-* **Test-tube side of the cauldron** (the advanced variant in the base box): a second droplet walks along 12 test
-  tubes (ruby, 1 VP, blue 1-chip, ..., black 1-chip as the 5th, ..., yellow 4-chip, 4 VP at the end). Only the
-  first three, the fifth and the last two rewards could be confirmed; the rest are unknown, so it is not built.
 * **Expansion 1 (the original first expansion):** a 5th player, new books (sets 5 and 6), a new ingredient chip, orange 6-chips,
   overflow bowls (half the value of extra chips as VP), 12 witches (4 per type, 3 colours of witch coin, each used
   once per game; a leftover coin is 2 VP) with powers per phase, extra fortune cards. Researched from the
@@ -223,3 +220,20 @@ effects match what I remember of the box).
   (green set 3) may be declined when sliding would lose the ruby on the scoring space (otherwise the slide is always better and
   automatic). Ruby moss, Cinder Moth and the other automatic powers have no downside.
 * Bonus die: see guess 1 (unverified).
+
+## Gate A, 22 Dec 2026: published / ours before / ours now
+Source: the publisher's current rule book (PDF 2024, page 8, text and picture of the rack), a second public rules summary for the tube rule.
+
+| Published | Ours before | Ours now | Source |
+|---|---|---|---|
+| Second side of the pots: a rack with an empty glass and 12 rewards: ruby, 1, blue 1, 2, black 1, 2, red 2, 3, purple 1, 3, yellow 4, 4 | not built | built, a choice on the title and in the options ("With test tubes"), also online | rule book picture |
+| Every droplet step (card, chip, die, 2 rubies) may go to either droplet; the reward comes at once, chips go to the bag | not built | built; several steps can be split | rule book text |
+| The pot can still explode on that side | - | yes | rule book text |
+| Green book 3, 4-chip | 18 | 21 | rules audit A (two prints); not seen again by us |
+| Rats are counted after the fortune card, from the droplet | a droplet step from that card was lost when a rat stone was out | the rat stone moves along | rule book, order of the turn |
+| Chip supply, sixth face of the bonus die, two expansions | see above | unchanged | open |
+
+Balance (tubes-sim.js, 1000 games each, 2 players): always tubes against always pot 43 to 57 %; the computer's own mix against always pot 51 %.
+600 games with 2, 3 and 4 players: no error, no stuck game, 48 points on average, 229 / 338 / 450 steps.
+
+The rules page names what is not in (the expansions) and the guessed sixth face of the bonus die.

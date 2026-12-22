@@ -48,7 +48,7 @@ function renderNews(){const n=document.getElementById('news'),m=document.getElem
   if(UI.moment){m.classList.remove('hidden');m.style.setProperty('--mc',UI.moment.c||'#e63946');m.innerHTML=`<b>${esc(UI.moment.h)}</b><span>${esc(UI.moment.s)}</span>`}else{m.classList.add('hidden');m.innerHTML=''}}
 // the resolve banner, with the reason things happened
 function storyBanner(R){const p=R.p;const out=[...R.out];
-  if(R.forced==='city'||(R.yielders.length&&R.forced))out.push(`moves into Downtown  +1★`);else if(R.forced==='bay')out.push('moves into the Harbor  +1★');
+  if(R.forced==='city'||(R.yielders.length&&R.forced))out.push(`moves into Downtown  ${payIn()}`);else if(R.forced==='bay')out.push('moves into the Harbor  '+payIn());
   const me=G.mode==='solo'?G.pl.filter(q=>q.human).map(mname)[0]:null;
   const bits=out.filter(o=>o!=='claws hit nobody'&&!/hearts wasted/.test(o)).map(o=>o.replace(/^(\d+)★ from (\d+)×(\d)$/,(m,v,n,f)=>`+${v}★ (${n}× ${f})`).replace(/^(\d+)⚡$/,'+$1⚡').replace(/^healed (\d+)♥$/,'+$1♥').replace(/^smashes (.*?) −(\d+)$/,(m,l,d)=>{const t=l.split(', ').map(x=>x===me?'you':x);return 'claws '+(t.length>2?'all others':t.join(' + '))+' −'+d}).replace(/^moves into Downtown\s+\+1★$/,'+1★ takes Downtown'));
   if(inCity(p.i)&&G.tf.startIn&&G.tf.startIn.includes(p.i))bits.push('held Downtown');
@@ -70,7 +70,7 @@ function introHTML(){const me=meSeat(),q=me>=0?G.pl[me]:null;const names=G.pl.ma
   return `<div class="intro"><h2> Dawn over Crown City</h2>
    ${q?`<p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span></p>`:G.mode==='hot'?'<p>Pass the screen to whoever’s turn it is.</p>':'<p>Sit back and watch the computer play.</p>'}
    <div class="goal nocut"><p class="aim">Be first to <b>${GOAL()} ★</b>, or the last monster standing.</p>
-   <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: +1 ★ going in, +2 ★ each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li></ul></div>
+   <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li></ul></div>
    <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn&&q?'<small>First you pick a secret power</small>':''}</button>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</div></div>`}
 
 // ---------- tips: the help kit (hlp.js) shows each first-time bubble; the old four-tip tour is retired ----------

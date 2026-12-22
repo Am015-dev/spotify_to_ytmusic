@@ -12,7 +12,7 @@ var WHAI = (function () {
   function lite(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   // evaluation weights (tunable; WHW env override is for the tuning harness only)
   var W = { m: 0.15, m2: 0.05, inc: 0.12, occ: 5, x: 0.6, rep: 0.6, up: 2.5, wk: 1.5, pz: 2.2, un: 1.8, hb: 0.4, hcap: 6, fit: 0.3, fitCap: 14, unfit: 0.12,
-    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3, pv: 4, wbs: 3 };
+    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3, pv: 4, wbs: 3, mp: 3 };
   try { if (typeof process !== 'undefined' && process.env && process.env.WHW) { var o = JSON.parse(process.env.WHW); for (var k in o) W[k] = o[k]; } } catch (e) { }
   try { if (typeof process !== 'undefined' && process.env && process.env.WHC) { var oc = JSON.parse(process.env.WHC); for (var lv in oc) for (var k2 in oc[lv]) CFG[lv][k2] = oc[lv][k2]; } } catch (e) { }
   function freeCells(G, s) {
@@ -23,6 +23,7 @@ var WHAI = (function () {
   }
   // keep the map for real enclosures: 1-hex fillers only while there is room to spare, 1-hex enclosures only for a hand animal that needs one
   function prune(G, s, L) {
+    if (L.some(function (m) { return m.t === 'dock'; })) L = L.filter(function (m) { return m.t !== 'dock'; });   // selling is decided by dockSale only
     if (!L.some(function (m) { return m.t === 'build'; })) return L;
     var p = G.pl[s], free = freeCells(G, s), v = WH_.vp(G, s), late = v > -22;
     var need1 = p.hand.some(function (c) { var a = WH_.CARD[c]; return a.type === 'animal' && a.std && a.size <= 1 && !WH_.homes(G, s, a).length; });
@@ -92,11 +93,12 @@ var WHAI = (function () {
     var worst = v0; if (!G.solo) G.pl.forEach(function (q) { worst = Math.max(worst, WH_.API.vpOf(q)); });   // the race ends when anyone gets there
     var tl = G.solo ? G.soloLeft + Math.max(0, 5 - G.soloRound) * 3 : Math.max(1, -worst / W.pace);
     var sc = Math.min(1, tl / W.urg), left = G.solo ? Math.max(0, 5 - G.soloRound) : Math.min(Math.max(0, 7 - G.breaks), tl / 6);
-    var inc = WH_.incomeOf(G, s) + WH_.kioskIncome(G, s);
+    var inc = WH_.incomeOf(G, s) + WH_.kioskIncome(G, s) + WH_.kitchenIncome(G, s) + WH_.kioskLane(G, s);
     var st = Math.min(p.money, 30) * W.m + Math.max(0, p.money - 30) * W.m2 + inc * W.inc * left + p.x * W.x;
     var dur = p.rep * W.rep + upVal(p) + p.wTotal * W.wk + p.partners.length * W.pz + p.unis.length * W.un;   // lasting engine: not discounted near the end
     var occN = 0; p.bld.forEach(function (b) { if (b.occ) occN += (b.an ? b.an.length : 1); });
     dur += occN * W.occ;
+    if (/^(harbour|institute|kiosks|patrons)$/.test((WH_.MAP.info(p.map).m.ability) || '') && WH_.mapPower(G, s).on) dur += W.mp;   // a zoo map power that has to be connected first
     var ha = 0;   // hand: an animal that already has a home and can be paid is nearly points
     p.hand.forEach(function (c) {
       var a = WH_.CARD[c];
@@ -233,8 +235,17 @@ var WHAI = (function () {
     });
     return R.length ? R : L;
   }
+  // trade dock: sell the least useful card when the hand is over its limit, or when 3 money pay for an animal that has a home
+  function dockSale(G, s, L) {
+    var D = L.filter(function (m) { return m.t === 'dock'; }), p = G.pl[s]; if (!D.length) return null;
+    var val = function (c) { var a = WH_.CARD[c]; if (a.type !== 'animal') return 4; return (WH_.reqOk(G, s, a) ? 5 : 0) + (WH_.homes(G, s, a).length ? 6 : 0) + a.ap - a.cost / 4; };
+    var home = p.hand.some(function (c) { var a = WH_.CARD[c]; if (a.type !== 'animal' || !WH_.reqOk(G, s, a) || !WH_.homes(G, s, a).length) return false; var k = WH_.animalCost(G, s, a, 0); return k > p.money && k <= p.money + 3; });
+    if (p.hand.length <= p.handLimit && !(home && p.hand.length > 1)) return null;
+    return D.sort(function (a, b) { return val(a.c) - val(b.c) || (a.c < b.c ? -1 : 1); })[0];
+  }
   function choose(G, level) {
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
+    if (L.some(function (m) { return m.t === 'dock'; })) { var ds = dockSale(G, G.pend[G.pend.length - 1].seat, L); if (ds) return ds; L = L.filter(function (m) { return m.t !== 'dock'; }); }
     if (L.length === 1) return L[0];
     var e = G.pend[G.pend.length - 1], s = e.seat;
     // fair play: think on what this seat may know (deck order, rivals' hands and final cards hidden), then answer with the same move

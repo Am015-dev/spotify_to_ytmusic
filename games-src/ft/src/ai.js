@@ -24,8 +24,8 @@ function killValue(p,n,tile){let best=0;for(const q of G.pl){if(q.i===p.i||hasDj
 function evalOutcome(p,o,remK){const t=G.board[o.e];let v=0;
   // after the move: what remains on the end tile?
   const baseM=o.e===o.s?[]:t.m;const visitsE=o.path.slice(1,-1).filter(i=>i===o.e).length;const extraC=o.n-1-baseM.filter(x=>x===o.c).length;const remain=remK!=null?remK:baseM.filter(x=>x!==o.c).length+Math.max(0,visitsE-extraC);
-  const mine=owner(t)===p.i||(owner(t)==null&&remain<=0&&p.camels>0);const theirs=owner(t)!=null&&owner(t)!==p.i;
-  if(owner(t)==null&&remain<=0&&p.camels>0)v+=tileWorth(t)+(t.k==='city'?6:0)+(G.endTrig?0:1)-(p.camels<=2&&!aiAhead(p)?6:0);
+  const mine=owner(t)===p.i||(owner(t)==null&&remain<=0&&(p.camels>0||p.tent));const theirs=owner(t)!=null&&owner(t)!==p.i;
+  if(owner(t)==null&&remain<=0&&(p.camels>0||p.tent))v+=tileWorth(t)+(t.k==='city'?6:0)+(G.endTrig?0:1)-(p.camels<=2&&!aiAhead(p)?6:0);
   switch(o.c){case 'vizier':v+=vizierValue(p,o.n);break;case 'elder':v+=o.n*(hasDj(p,'hikma')?DJN.hikma:2)+(G.djRow.length?o.n*1.5:0);break;
     case 'merchant':v+=goodsGain(p,G.market.slice(0,o.n));break;case 'builder':{const blues=AROUND(o.e).filter(i=>G.board[i].blue&&!G.board[i].block).length;v+=o.n*blues;break}
     case 'assassin':v+=killValue(p,o.n,o.e);break;case 'artisan':v+=o.n*2.6+(G.items.length?4:0);break}
@@ -67,7 +67,7 @@ function aiMove(s){if(G&&G.tut&&typeof tutAIMove==='function'){const tm=tutAIMov
   return vm[0]}
 function bestKill(p,tr){let b=tr[0],bv=-1e9;for(const m of tr){if(m.none)return m;const k=m.kill;let v=-k.fk*1.2;
     if(k.pl!=null){const q=P(k.pl);if(k.c==='vizier')v+=G.pl.every(x=>x.vz<=q.vz)?6:2;if(k.c==='elder')v+=3;if(k.c==='artisan')v+=2.5;v+=scoreOf(q).total>scoreOf(p).total?1.5:0}
-    else{const t=G.board[k.tile];const left=t.m.length-(k.c2?2:1);if(left<=0&&t.camel==null&&t.tent==null&&p.camels>0)v+=tileWorth(t)-1;else v+=.5}
+    else{const t=G.board[k.tile];const left=t.m.length-(k.c2?2:1);if(left<=0&&t.camel==null&&t.tent==null&&(p.camels>0||p.tent))v+=tileWorth(t)-1;else v+=.5}
     if(k.c2)v+=1.5;if(v>bv){bv=v;b=m}}return b}
 function aiDjinn(p,vm){const ds=vm.filter(m=>m.act==='djinn');if(!ds.length)return null;
   for(const m of ds){const cheap=m.pay.fk?1.5:m.pay.el*2;
@@ -77,12 +77,23 @@ function aiDjinn(p,vm){const ds=vm.filter(m=>m.act==='djinn');if(!ds.length)retu
     if(m.k==='qirsh'){const blues=AROUND(G.act.tile).filter(i=>G.board[i].blue).length;if(G.act.n*blues>=cheap+6)return m}
     if(m.k==='ruya'&&p.el>=3&&m.pay.el<=1)return m}return null}
 function aiShort(p){return p.camels<=1}
-function aiItem(p,vm){const it=vm.filter(m=>m.act==='item');for(const m of it){if(m.k==='lamp'){const s=G.djRow.map(k=>({k,v:djValue(p,k)})).sort((a,b)=>b.v-a.v)[0];if(s&&s.k===m.dj)return m}
-    if(m.k==='horn'&&G.step==='sell')return m}return null}
+// what an item is worth in the hand of player p (used when Crafters show items and by the ring)
+const ITEMV={lamp:9,scimitar:6,ring:6,talisman:5,carpet:4,horn:3,flute:3};
+function itemValue(p,k){return ITEMS[k].kind==='precious'?ITEMS[k].vp+(hasDj(p,'jawhar')?DJN.jawhar:0):ITEMV[k]}
+function blade(p){let b=null,bv=0;for(const t of G.board)if(!t.block&&owner(t)==null&&t.m.length&&t.m.length<=2&&tileWorth(t)>bv){bv=tileWorth(t);b=t}return b}
+function aiItem(p,vm){const it=vm.filter(m=>m.act==='item'),of=k=>it.filter(m=>m.k===k),late=G.endTrig||p.camels<=2;if(!it.length)return null;
+  if(of('lamp').length){const s=G.djRow.map(k=>({k,v:djValue(p,k)})).sort((a,b)=>b.v-a.v)[0];return of('lamp').find(m=>m.dj===(s&&s.v>=7?s.k:'deck'))||of('lamp')[0]}
+  if(of('ring').length&&(late||Math.max(...G.itemDisc.map(k=>itemValue(p,k)))>=7))return of('ring')[0];
+  if(of('scimitar').length&&blade(p)&&(p.camels>0||p.tent))return of('scimitar')[0];
+  if(of('talisman').length&&late){let b=null,bv=2;for(const m of of('talisman')){const v=tileWorth(G.board[m.to])-tileWorth(G.board[m.from]);if(v>bv){bv=v;b=m}}if(b)return b}
+  if(of('horn').length&&(G.step==='tribe'&&G.act.color==='merchant'||G.step==='tile'&&G.board[G.act.tile].k==='small'&&p.coins>=3))return of('horn')[0];
+  return null}
 function aiWantsTent(p,e){const t=G.board[e];const red=AROUND(e).filter(j=>!G.board[j].blue&&!G.board[j].block).length;return red>=5||(tileWorth(t)>=10&&red>=3)}
 function aiAnswer(q){const p=P(q.who);switch(q.kind){
   case 'claim':return aiWantsTent(p,q.opts[1].d.e)?1:0;
-  case 'item':{let b=0,bv=-1;q.opts.forEach((o,i)=>{const k=o.d.drawn[o.d.keep];const v=ITEMS[k].kind==='precious'?ITEMS[k].vp:k==='lamp'?7:k==='scimitar'?5:3;if(v>bv){bv=v;b=i}});return b}
+  case 'item':{let b=0,bv=-1;q.opts.forEach((o,i)=>{const k=o.d.drawn?o.d.drawn[o.d.keep]:o.d.k;const v=itemValue(p,k);if(v>bv){bv=v;b=i}});return b}
   case 'djinn':{let b=0,bv=-1;q.opts.forEach((o,i)=>{const k=q.cards[i];const v=djValue(p,k);if(v>bv){bv=v;b=i}});return b}
   case 'flute':return q.opts.length>1&&Math.random()<.7?1:0;
+  case 'kill':{const b=blade(p);const i=q.opts.findIndex(o=>b&&o.d.tile===b.i);return Math.max(0,i)}
+  case 'horn':{let b=0,bv=1;q.opts.forEach((o,i)=>{if(!o.d)return;const v=goodsGain(p,G.market.slice(0,o.d.at).concat(o.d.r));if(v>bv){bv=v;b=i}});return b&&q.opts[b].d.at<3?b:0}
   case 'thief':return 0;default:return 0}}

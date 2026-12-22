@@ -3,11 +3,11 @@
 var D = {};
 // ---- heroes: [armour, hit points, speed, surge value]
 D.HEROES = {
-  fighter: { nm: 'Berta', role: 'Miner', ac: 17, hp: 8, sp: 5, sv: 4, cards: ['sure', 'rush', 'grit', 'again', 'lunch'], ab: 'Iron stomach', abt: '+5 on the die to shake off poison.' },
-  cleric: { nm: 'Marit', role: 'Priest', ac: 16, hp: 8, sp: 5, sv: 4, cards: ['glow', 'ward', 'thunder', 'hymn', 'word'], ab: 'Kind hands', abt: 'Whoever is healed on her tile also stops being poisoned or dazed.' },
-  paladin: { nm: 'Aldous', role: 'Old guard', ac: 17, hp: 8, sp: 6, sv: 4, cards: ['stand', 'dare', 'oath', 'palm', 'clear'], ab: 'Steady heart', abt: 'A surge spent on his tile heals 1 more.' },
-  rogue: { nm: 'Fitch', role: 'Lock mender', ac: 14, hp: 8, sp: 6, sv: 4, cards: ['lucky', 'jab', 'whirl', 'roll', 'fury'], ab: 'Second wind', abt: 'A 20 on his tile turns Fury face up again.' },
-  wizard: { nm: 'Sefa', role: 'Star reader', ac: 14, hp: 6, sp: 6, sv: 3, cards: ['arc', 'frost', 'ball', 'mirror', 'ember'], ab: 'Far hand', abt: 'She opens doors from anywhere on the tile.' }
+  fighter: { nm: 'Berta', role: 'Miner', ac: 17, hp: 8, sp: 5, sv: 4, cards: ['sure', 'rush', 'grit', 'again', 'lunch'], more: ['shove', 'twice', 'circle', 'crash', 'feet'], ab: 'Iron stomach', abt: '+5 on the die to shake off poison.' },
+  cleric: { nm: 'Anselm', role: 'Priest', ac: 16, hp: 8, sp: 5, sv: 4, cards: ['glow', 'ward', 'thunder', 'hymn', 'word'], more: ['stern', 'mercy', 'dawn', 'candles', 'carry'], ab: 'Kind hands', abt: 'Whoever is healed on his tile also stops being poisoned or dazed.' },
+  paladin: { nm: 'Isaude', role: 'Guard', ac: 17, hp: 8, sp: 6, sv: 4, cards: ['stand', 'dare', 'oath', 'palm', 'clear'], more: ['bash', 'lance', 'verdict', 'vow', 'behind'], ab: 'Steady heart', abt: 'A surge spent on her tile heals 1 more.' },
+  rogue: { nm: 'Fitch', role: 'Lock mender', ac: 14, hp: 8, sp: 6, sv: 4, cards: ['lucky', 'jab', 'whirl', 'roll', 'fury'], more: ['flank', 'dart', 'ribs', 'sand', 'hands'], ab: 'Second wind', abt: 'A 20 on his tile turns Fury face up again.' },
+  wizard: { nm: 'Sefa', role: 'Star reader', ac: 14, hp: 6, sp: 6, sv: 3, cards: ['arc', 'frost', 'ball', 'mirror', 'ember'], more: ['gust', 'torch', 'sleep', 'places', 'page'], ab: 'Far hand', abt: 'She opens doors from anywhere on the tile.' }
 };
 // ---- powers. use: will (every turn), day (once), help (once, no attack). rg: 'adj' or tiles away. when: hero | miss | struck | hit
 D.POW = {
@@ -35,8 +35,35 @@ D.POW = {
   frost: { nm: 'Cold Star', use: 'will', rg: 2, atk: 7, dmg: 1, txt: 'Reaches 2 tiles.' },
   ball: { nm: 'Storm Ball', use: 'day', rg: 2, atk: 9, dmg: 2, miss: 1, area: 1, txt: 'Hits every monster on one tile within 2 tiles. A miss does 1.' },
   mirror: { nm: 'Three of Me', use: 'help', when: 'hero', images: 3, txt: '+6 armour. Every miss takes 2 of it away.' },
-  ember: { nm: 'Ember Breath', use: 'day', rg: 2, atk: 5, dmg: 1, area: 1, free: 1, txt: 'Hits every monster on one tile within 2. You may still attack.' }
+  ember: { nm: 'Ember Breath', use: 'day', rg: 2, atk: 5, dmg: 1, area: 1, free: 1, txt: 'Hits every monster on one tile within 2. You may still attack.' },
+  // the other five of each hero: chosen before the adventure, or won at level 2. Kinds as published, numbers and texts ours
+  shove: { nm: 'Shoulder', use: 'will', rg: 'adj', atk: 8, dmg: 1, push: 1, txt: 'If it still stands, it is pushed onto the next tile.' },
+  twice: { nm: 'Two Tries', use: 'will', rg: 'adj', atk: 6, dmg: 1, best: 1, txt: 'Throw two dice. The better one counts.' },
+  circle: { nm: 'Full Circle', use: 'day', rg: 'adj', atk: 8, dmg: 2, round: 1, txt: 'Hits every monster next to you.' },
+  crash: { nm: 'Pick and Shovel', use: 'day', rg: 'adj', atk: 10, dmg: 3, miss: 1, txt: 'Both hands, all you have. A miss does 1.' },
+  feet: { nm: 'Set Feet', use: 'help', when: 'hero', brace: 3, txt: '+3 armour until your next turn.' },
+  stern: { nm: 'Stern Word', use: 'will', rg: 1, atk: 6, dmg: 1, stun: 1, txt: 'Reaches 1 tile. If it still stands, it misses its next move. Not villains.' },
+  mercy: { nm: 'Mercy Blow', use: 'will', rg: 'adj', atk: 7, dmg: 1, cureHit: 1, txt: 'If it hits, a hero on your tile stops being poisoned or dazed.' },
+  dawn: { nm: 'First Light', use: 'day', rg: 1, atk: 6, dmg: 2, miss: 1, area: 1, txt: 'Hits every monster on one tile within 1. A miss does 1.' },
+  candles: { nm: 'Ring of Candles', use: 'day', rg: 'adj', atk: 8, dmg: 2, song: 2, txt: 'Hit or miss: everyone on your tile heals 2.' },
+  carry: { nm: 'Get Up', use: 'help', when: 'hero', lift: 3, txt: 'A hero within 2 tiles heals 3.' },
+  bash: { nm: 'Shield Bash', use: 'will', rg: 'adj', atk: 7, dmg: 1, stun: 1, txt: 'If it still stands, it misses its next move. Not villains.' },
+  lance: { nm: 'Thrown Spear', use: 'will', rg: 1, atk: 8, dmg: 1, txt: 'Reaches 1 tile.' },
+  verdict: { nm: 'Verdict', use: 'day', rg: 'adj', atk: 7, dmg: 4, miss: 1, txt: 'The heaviest blow there is. A miss does 1.' },
+  vow: { nm: 'Nobody Falls', use: 'day', rg: 'adj', atk: 8, dmg: 2, heal: 4, txt: 'If it hits, you heal 4.' },
+  behind: { nm: 'Behind Me', use: 'help', when: 'hero', brace: 2, all: 1, txt: 'You and all heroes on your tile: +2 armour until your next turn.' },
+  flank: { nm: 'Two Sides', use: 'will', rg: 'adj', atk: 7, dmg: 1, flank: 3, txt: '+3 on the die if another hero is next to it too.' },
+  dart: { nm: 'Long Throw', use: 'will', rg: 2, atk: 6, dmg: 1, txt: 'Reaches 2 tiles.' },
+  ribs: { nm: 'Between the Ribs', use: 'day', rg: 'adj', atk: 9, dmg: 3, after: 1, txt: 'After the blow, move up to your speed for free.' },
+  sand: { nm: 'Sand in the Eyes', use: 'day', rg: 0, atk: 8, dmg: 1, area: 1, stun: 1, txt: 'Hits every monster on your tile. Who still stands misses its next move.' },
+  hands: { nm: 'Quick Hands', use: 'help', when: 'hero', loot: 1, txt: 'You find a treasure.' },
+  gust: { nm: 'Push of Air', use: 'will', rg: 1, atk: 7, dmg: 1, push: 1, txt: 'Reaches 1 tile. If it still stands, it is pushed onto the next tile.' },
+  torch: { nm: 'Old Flame', use: 'will', rg: 1, atk: 5, dmg: 1, area: 1, txt: 'Hits every monster on one tile within 1.' },
+  sleep: { nm: 'Heavy Eyes', use: 'day', rg: 2, atk: 8, dmg: 1, area: 1, stun: 1, txt: 'Every monster on one tile within 2. Who still stands misses its next move.' },
+  places: { nm: 'Trade Places', use: 'help', when: 'hero', swap: 1, txt: 'You and another hero trade places, however far away.' },
+  page: { nm: 'Second Page', use: 'help', when: 'hero', refresh: 1, txt: 'Turn your used once-only blow up again.' }
 };
+for (var hero in D.HEROES) D.HEROES[hero].all = D.HEROES[hero].cards.concat(D.HEROES[hero].more);   // all ten
 // ---- monsters. o = orders, the first that fits: at (adj|tile|1|2), do (hit|step|all|open), then the blow [bonus, damage, miss, condition]
 D.MON = {
   newt: { nm: 'Tunnel Newt', ac: 16, hp: 1, xp: 1, fam: 'scale', watch: 1, o: [{ at: 'adj', do: 'hit', b: [7, 1], t: 'Next to a hero: stabs. +7, 1 damage' }, { at: 'edge', do: 'open', t: 'Alone at an open edge: lets a friend in' }] },
@@ -131,13 +158,6 @@ D.ITEMS = [
   I('picks', 'Lock Picks', '+4 when you try to stop a trap.', { trap: 4 })
 ];
 D.ITEM = {}; D.ITEMS.forEach(function (c) { D.ITEM[c.id] = c; });
-// ---- which scene of art.js a card shows (no two of a deck alike where the scenes last)
-var P = function (t) { var o = {}; t.split(' ').forEach(function (x) { var a = x.split(':'); o[a[0]] = a[1]; }); return o; };
-D.PIC = {
-  power: P('sure:cleave rush:charge grit:smash again:aid lunch:heal glow:fire ward:guard thunder:sun hymn:aid word:shout stand:guard dare:shout oath:smash palm:heal clear:focus lucky:throw jab:stab whirl:whirl roll:vanish fury:cleave arc:bolt frost:ice ball:missile mirror:focus ember:fire'),
-  encounter: P('bomb:blind bolt:arrows blast:lightning tremor:pendulum quake:chains spores:mushrooms lurker:ambush grasp:walls arrow:spikes steam:gas reek:fog wire:web spray:flames dream:sleep ghost:ghost fester:glyph leap:bats heat:candle stray:tracks swap:mirror hurry:patrol mend:rest thief:thief lost:lost call-deep:mine call-tusk:statue call-scale:snakes call-odd:altar scream:door seen:goldtrap strap:weak jinx:illluck rage:witch dread:bones shakes:curse marked:whisper snipers:net alarm:roar ring:cage glowwall:flood cavein:cavein vapour:gas darts:arrows boulder:boulder blades:pendulum oiled:chains'),
-  treasure: P('sword1:sword sword2:crown amulet:amulet banner:shield buckler:round boots:boots bracers:bracers gloves:gloves hammer:mace charm:clover pearl:orb salve:potion salts:bag tonic:bluepotion swift:goblet ringstar:ring staff:staff book:book edge:dagger fang:horn picks:key')
-};
 // ---- levels: surges are the published dial. The adventure is ours: at = where the bell tile lies in the stack (first, last), chief = his hit points for 1 to 5 heroes
 D.LEVELS = { easy: { nm: 'Easy', surges: 3, at: [4, 6] }, normal: { nm: 'Normal', surges: 2, at: [5, 7] }, hard: { nm: 'Hard', surges: 1, at: [6, 8] } };
 D.ADV = { bell: { nm: 'The Stolen Bell', goal: 'Find the bell. Beat Chief Skrit.', size: 13, chief: [3, 4, 7, 9, 10] } };

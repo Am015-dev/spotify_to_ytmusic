@@ -59,11 +59,11 @@ function newGame(o) {
   o = o || {};
   const np = Math.max(2, Math.min(4, (o.players | 0) || 2));
   const seed = (o.seed === undefined ? Date.now() : o.seed) | 0;
-  const G = { v: 1, np, seed, rng: seed, round: 1, phase: 'prep', start: 0, sets: {}, supply: clone(D.SUPPLY), nextId: 1, fdeck: [], fcard: null, fdisc: [], players: [], log: [], logN: 0, events: [], evN: 0, used: {}, hist: [], rep: null, over: false, winner: -1, winners: [], winText: '', ev: null, shopSeat: -1, opts: { setMode: o.setMode || 1, guided: !!o.guided }, force: o.firstCard || null, last: o.length ? Math.max(1, Math.min(D.rounds, o.length | 0)) : D.rounds };
+  const G = { v: 1, np, seed, rng: seed, round: 1, phase: 'prep', start: 0, sets: {}, supply: clone(D.SUPPLY), nextId: 1, fdeck: [], fcard: null, fdisc: [], players: [], log: [], logN: 0, events: [], evN: 0, used: {}, hist: [], rep: null, over: false, winner: -1, winners: [], winText: '', ev: null, shopSeat: -1, opts: { setMode: o.setMode || 1, guided: !!o.guided, tubes: !!o.tubes }, force: o.firstCard || null, last: o.length ? Math.max(1, Math.min(D.rounds, o.length | 0)) : D.rounds };
   const sets = o.sets;
   ['G', 'B', 'R', 'Y', 'P'].forEach(c => { G.sets[c] = sets ? sets[c] : (o.setMode === 'random' ? 1 + rnd(G, 4) : (o.setMode || 1)); });
   for (let i = 0; i < np; i++) {
-    const p = { seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, char: (o.chars && o.chars[i] != null) ? o.chars[i] : i, vp: 0, rubies: D.startRubies, droplet: 0, flask: true, rat: 0, ratTails: 0,
+    const p = { seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, char: (o.chars && o.chars[i] != null) ? o.chars[i] : i, vp: 0, rubies: D.startRubies, droplet: 0, tube: 0, tq: 0, flask: true, rat: 0, ratTails: 0,
       rng: (seed ^ Math.imul(i + 1, 0x9E3779B1)) | 0, bag: [], pot: [], side: [], hold: [], newChips: [], q: null, postq: [], acts: [], st: 'draw', boom: false, prot: false, f: {}, res: null, last9: 0, ver: 0, endVp: 0 };
     G.players.push(p);
     for (const k of Object.keys(D.START_BAG)) for (let n = 0; n < D.START_BAG[k]; n++) p.bag.push(take(G, k));
@@ -124,7 +124,7 @@ function purple(G, id) {
     }
     case 'bribe': for (const p of P) if (p.rat > p.droplet) ask(G, p, 'bribe', { max: Math.min(3, p.rat - p.droplet) }); break;
     case 'bounty': for (const p of P) { if (last || !chipsOfValue(G, 4).length) { if (p.ratTails > 0) addVp(G, p, p.ratTails, 'Rat Bounty'); } else ask(G, p, 'bounty'); } if (last) lg(G, 'Last day: Rat Bounty gives points only (a chip could never be drawn).'); break;
-    case 'fork': if (last) lg(G, 'Last day: a droplet step or chip would never be used, so Fork in the Road is skipped.'); else for (const p of P) ask(G, p, 'fork'); break;
+    case 'fork': if (last && !G.opts.tubes) lg(G, 'Last day: a droplet step or chip would never be used, so Fork in the Road is skipped.'); else for (const p of P) ask(G, p, 'fork'); break;
     case 'dice': for (const p of P) rollDie(G, p, 'card'); break;
     case 'haggle': if (last) { lg(G, 'Last day: a chip could never be drawn, so Haggler\'s Hour is skipped.'); break; } for (const p of P) {
       const ch = []; const n = Math.min(4, p.bag.length); for (let i = 0; i < n; i++) ch.push(p.bag.pop()); p.hold = ch;
@@ -144,7 +144,17 @@ function upgrades(G, chips, onlyColoured) {
   });
   return out;
 }
-function drop(G, p, n, why) { p.droplet = Math.min(LASTC, p.droplet + n); ev(G, { t: 'gain', seat: p.seat, k: 'drop', n }); lg(G, nm(G, p) + ' moves the droplet ' + n + ' space' + (n > 1 ? 's' : '') + ' (' + (why || '') + ').'); }
+// with the test tubes every droplet step is a choice between the pot and the tubes; tq = steps still to be placed (flushTubes asks)
+function drop(G, p, n, why) { if (tubesLeft(G, p)) { p.tq += n; p.tw = why; } else potDrop(G, p, n, why); }
+function tubesLeft(G, p) { return G.opts.tubes ? D.TUBES.length - 1 - p.tube : 0; }
+function flushTubes(G) { for (const p of G.players) if (p.tq > 0 && !p.q) ask(G, p, G.phase === 'prep' ? 'tubep' : 'tube', { n: p.tq, max: Math.min(p.tq, tubesLeft(G, p)) }); }
+function tubeStep(G, p) {
+  const r = D.TUBES[++p.tube]; ev(G, { t: 'gain', seat: p.seat, k: 'tube', n: 1 }); use(G, 'tube' + p.tube); lg(G, nm(G, p) + ' moves the tube droplet to glass ' + p.tube + '.');
+  if (r === 'ruby') addRuby(G, p, 1, 'test tube'); else if (r.slice(0, 2) === 'vp') addVp(G, p, +r[2], 'test tube'); else give(G, p, r, G.phase === 'prep', 'test tube');
+}
+const tubeText = r => r === 'ruby' ? 'a ruby' : r.slice(0, 2) === 'vp' ? r[2] + ' point' + (r[2] > 1 ? 's' : '') : 'a ' + nameOf(r);
+function potDrop(G, p, n, why) { p.droplet = Math.min(LASTC, p.droplet + n); if (G.phase === 'prep' && p.rat > 0) p.rat = Math.min(LASTC, p.rat + n);   // the rats are counted after the fortune card, from the new droplet
+  ev(G, { t: 'gain', seat: p.seat, k: 'drop', n }); lg(G, nm(G, p) + ' moves the droplet ' + n + ' space' + (n > 1 ? 's' : '') + ' (' + (why || '') + ').'); }
 function addVp(G, p, n, why) { if (!n) return; p.vp += n; ev(G, { t: 'gain', seat: p.seat, k: 'vp', n }); lg(G, nm(G, p) + ' scores ' + n + ' point' + (n > 1 ? 's' : '') + (why ? ' (' + why + ')' : '') + '.'); }
 function addRuby(G, p, n, why) { if (!n) return; p.rubies += n; ev(G, { t: 'gain', seat: p.seat, k: 'ruby', n }); lg(G, nm(G, p) + ' takes ' + n + ' ' + (n > 1 ? 'rubies' : 'ruby') + (why ? ' (' + why + ')' : '') + '.'); }
 function rollDie(G, p, why) {
@@ -275,6 +285,7 @@ function moves(G, seat) {
     case 'bribe': for (let n = 0; n <= d.max; n++) out.push(L({ t: 'bribe', n }, n ? 'Move the rat stone back ' + n + ' for ' + n + ' ' + (n > 1 ? 'rubies' : 'ruby') : 'Keep the rat stone')); break;
     case 'bounty': for (const k of chipsOfValue(G, 4)) out.push(L({ t: 'bounty', o: k }, 'Take a ' + nameOf(k))); if (bountyVp(G, p) > 0) out.push(L({ t: 'bounty', o: 'vp' }, 'Score ' + bountyVp(G, p) + ' point' + (bountyVp(G, p) === 1 ? '' : 's') + ' for the rat tails')); break;
     case 'fork': out.push(L({ t: 'fork', o: 'drop' }, 'Droplet 2 spaces')); if (bookOut(G, 'P') && G.supply.P1 > 0) out.push(L({ t: 'fork', o: 'P1' }, 'Take a Dusk Sigh')); break;
+    case 'tube': case 'tubep': for (let k = 0; k <= d.max; k++) out.push(L({ t: q.h, k }, (k ? 'Tubes ' + (k > 1 ? k + ' steps' : '1 step') + ': ' + D.TUBES.slice(p.tube + 1, p.tube + 1 + k).map(tubeText).join(' and ') : '') + (k && k < d.n ? '. ' : '') + (k < d.n ? 'Pot: start ' + (d.n - k) + ' further each day' : ''))); break;
     case 'haggle': out.push(L({ t: 'haggle', idx: -1 }, 'Keep all as they are')); for (const u of upgrades(G, p.hold, true)) out.push(L({ t: 'haggle', idx: u.idx }, 'Swap the ' + nameOf(u.from) + ' for a ' + nameOf(u.to))); break;
     case 'crow': out.push(L({ t: 'crow', idx: -1 }, 'Place none, put them all back')); p.hold.forEach((c, i) => out.push(L({ t: 'crow', idx: i }, 'Place the ' + nameOf(ck(c))))); break;
     case 'y1': out.push(L({ t: 'y1', yes: true }, 'Put the white chip back in the bag'), L({ t: 'y1', yes: false }, 'Leave it')); break;
@@ -480,6 +491,10 @@ function H(G, p, m) {
       if (items.length) lg(G, nm(G, p) + ' buys ' + items.map(nameOf).join(' and ') + ' for ' + cost + ' coins.'); else lg(G, nm(G, p) + ' buys nothing.');
       p.q = null; break;
     }
+    case 'tube': case 'tubep': {
+      if (!Number.isInteger(m.k) || m.k < 0 || m.k > d.max) return 'bad number';
+      p.q = null; const n = d.n, why = p.tw; p.tq = 0; for (let k = 0; k < m.k; k++) tubeStep(G, p); if (n > m.k) potDrop(G, p, n - m.k, why); break;
+    }
     case 'ruby': {
       const dn = m.drop, fl = m.flask === true;
       if (!Number.isInteger(dn) || dn < 0) return 'bad number';
@@ -509,13 +524,14 @@ const hasQ = G => G.players.some(p => p.q);
 function adv(G) {
   for (let guard = 0; guard < 200; guard++) {
     if (G.phase === 'over') return;
+    flushTubes(G);
     if (G.phase === 'prep') { for (const p of G.players) if (!p.q) { /* nothing */ } if (hasQ(G)) return; G.phase = 'brew'; ev(G, { t: 'brew' }); lg(G, 'Everyone brews at once: draw, or stop.'); continue; }
     if (G.phase === 'brew') {
       for (const p of G.players) settle(G, p);
       if (!G.players.every(p => p.st === 'done')) return;
       G.phase = 'eval'; G.ev = { step: 'start' }; G.rep = { round: G.round, logFrom: G.logN, logTo: 0 }; ev(G, { t: 'eval' }); continue;
     }
-    if (G.phase === 'eval') { if (evalStep(G) === 'wait') return; continue; }
+    if (G.phase === 'eval') { if (G.players.some(p => p.q && p.q.h === 'tube')) return; const w = evalStep(G); flushTubes(G); if (w === 'wait' || G.players.some(p => p.q && p.q.h === 'tube')) return; continue; }
   }
   throw new Error('adv loop');
 }
@@ -608,6 +624,7 @@ function lastTwo(p) { return p.pot.slice(-2); }
 function runActs(G, p) {
   if (p.q) return false;
   while (p.acts.length) {
+    if (p.tq) return false;   // a tube step is placed before the next power
     const a = p.acts[0];
     if (a === 'black') { p.acts.shift(); blackAct(G, p); continue; }
     if (a === 'g1') { p.acts.shift(); const n = lastTwo(p).filter(c => c.c === 'G').length; if (n) { addRuby(G, p, n, 'Ruby moss'); p.res.ruby += n; } continue; }
@@ -713,7 +730,7 @@ function checkInvariants(G) {
   for (const p of G.players) {
     p.bag.forEach(c => add(c, 'bag')); p.pot.forEach(c => add(c, 'pot')); p.hold.forEach(c => add(c, 'hold')); p.side.forEach(c => add(c, 'side')); p.newChips.forEach(c => add(c, 'new'));
     if (p.vp < 0 || !Number.isInteger(p.vp)) e.push('vp ' + p.vp); if (p.rubies < 0 || !Number.isInteger(p.rubies)) e.push('rubies ' + p.rubies);
-    if (p.droplet < 0 || p.droplet > LASTC) e.push('droplet ' + p.droplet);
+    if (p.droplet < 0 || p.droplet > LASTC) e.push('droplet ' + p.droplet); if (p.tube < 0 || p.tube >= D.TUBES.length || (p.tube && !G.opts.tubes)) e.push('tube ' + p.tube);
     let prev = 0; for (const c of p.pot) { if (c.pos < 1 || c.pos > LASTC) e.push('pos ' + c.pos); if (c.pos < prev) e.push('pot not increasing'); prev = c.pos; }
     if (G.phase === 'brew' && p.st === 'draw' && whiteSum(p) > limitOf(G, p) && !p.boom) e.push('seat ' + p.seat + ' over the limit but not exploded');
     if (p.st === 'done' && p.q && G.phase === 'brew') e.push('done with a question');
@@ -733,11 +750,11 @@ function stripView(G, seat) {
   return v;
 }
 function render_game_to_text(G) {
-  const o = { game: 'Cauldron Fair', phase: G.phase, round: G.round, start: G.start, fortune: G.fcard, sets: G.sets, players: G.players.map(p => ({ seat: p.seat, name: p.name, vp: p.vp, rubies: p.rubies, droplet: p.droplet, rat: p.rat, flask: p.flask, st: p.st, boom: p.boom, bag: p.bag.length, pot: p.pot.map(c => ck(c) + '@' + c.pos), side: p.side.map(ck), q: p.q ? p.q.h : null })), over: G.over, winText: G.winText };
+  const o = { game: 'Cauldron Fair', phase: G.phase, round: G.round, start: G.start, fortune: G.fcard, sets: G.sets, players: G.players.map(p => ({ seat: p.seat, name: p.name, vp: p.vp, rubies: p.rubies, droplet: p.droplet, tube: p.tube, rat: p.rat, flask: p.flask, st: p.st, boom: p.boom, bag: p.bag.length, pot: p.pot.map(c => ck(c) + '@' + c.pos), side: p.side.map(ck), q: p.q ? p.q.h : null })), over: G.over, winText: G.winText };
   return JSON.stringify(o);
 }
 
-CF.lastOf = lastOf; CF.newGame = newGame; CF.moves = moves; CF.apply = apply; CF.pending = pending; CF.sideToAct = sideToAct; CF.stripView = stripView; CF.score = score;
+CF.tubeText = tubeText; CF.lastOf = lastOf; CF.newGame = newGame; CF.moves = moves; CF.apply = apply; CF.pending = pending; CF.sideToAct = sideToAct; CF.stripView = stripView; CF.score = score;
 CF.checkInvariants = checkInvariants; CF.render_game_to_text = render_game_to_text; CF.risk = risk;
 CF.whiteSum = whiteSum; CF.limitOf = limitOf; CF.spaceOf = spaceOf; CF.lastPos = lastPos; CF.startPos = startPos; CF.price = price; CF.bookOut = bookOut; CF.effOf = effOf; CF.nameOf = nameOf; CF.buyOptions = buyOptions; CF.buyList = buyList; CF.upgrades = upgrades; CF.moveOf = moveOf; CF.chipsOfValue = chipsOfValue;
 CF._ = { rnd, prnd, shuffleG, shuffleP, take, give, bagInsert, ev, lg, adv, startRound, placeChip, mkChip, ck, enterPost, evalStep, cleanup, rollDie, settle, putBack };

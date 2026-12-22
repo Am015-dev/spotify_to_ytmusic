@@ -30,7 +30,7 @@ function startGame(o) {
   if (o.mode !== 'tut') { try { if (window.TUT) TUT.stop(); } catch (e) { } }
   UI.side = o.side || UI.side || 'D'; UI.level = o.level || UI.level || 'normal'; UI.mode = o.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
   AI.s = (o.seed || Date.now()) & 0xffff;
-  G = newGame({ seed: o.seed || (Date.now() & 0x7fffffff), deal: o.deal });
+  G = newGame({ seed: o.seed || (Date.now() & 0x7fffffff), deal: o.war ? warDeal(o.war) : o.deal }); if (o.war) ls('gw-war', o.war);
   if (o.dice) G.flags.forceDice = o.dice;
   ['title', 'res'].forEach(function (id) { $('#' + id).classList.remove('on'); }); document.body.classList.remove('scr-on'); closeSheet(); battleClose();
   ls('gw-side', UI.side);
@@ -76,8 +76,8 @@ function apply(m, byAI, auto) {
   var before = G.pend && G.pend.h, snap = !byAI && !auto && window.COACH ? COACH.snap() : null;
   try { performMove(G, m); } catch (e) { console.error(e, m); }
   var evs = G.ev.slice(); G.ev = [];
-  // a new gamer's first battle is scripted: one ringed action per step and they win it (B.luck; normal games with the coach only)
-  if (G.pend && G.pend.h === 'battle' && G.pend.d && !G.firstFought && UI.mode !== 'tut' && UI.mode !== 'lesson' && window.COACH && COACH.on && (G.pend.d.as === UI.side || G.pend.d.ds === UI.side)) { G.firstFought = true; G.pend.d.luck = UI.side; log(G, null, 'First battle: your troops fight with fire in their hearts', 'battle'); }
+  // a new gamer's first battle is scripted: one ringed action per step and they win it (B.luck; chapters only: in the wars every die is honest, the odds on screen are the true ones)
+  if (G.scn && G.pend && G.pend.h === 'battle' && G.pend.d && !G.firstFought && UI.mode !== 'tut' && UI.mode !== 'lesson' && window.COACH && COACH.on && (G.pend.d.as === UI.side || G.pend.d.ds === UI.side)) { G.firstFought = true; G.pend.d.luck = UI.side; log(G, null, 'First battle: your troops fight with fire in their hearts', 'battle'); }
   if (byAI || evs.some(function (e) { return RANDOM_EV[e.k]; })) UI.undo = null; else if (snap) UI.undo = snap;
   UI.die = null; UI.src = null; UI.split = 0; UI.sub = null; UI.asFace = null;
   try { if (window.TUT && TUT.on) TUT.act({ type: 'event', what: 'move', m: m, evs: evs, side: byAI ? other(UI.side) : UI.side }); } catch (e) { }
@@ -521,14 +521,21 @@ function showResult() {
   $('#resH').textContent = won ? 'Victory' : 'Defeat'; $('#res').className = 'scr' + (won ? ' won' : ' lost');
   $('#rWho').textContent = (w.side === 'D' ? 'The Empire' : 'The Night Court') + (won ? ' prevails' : ' prevails over you');
   $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'eagle' : 'eye'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
+  var st = warStory(G, me), say = function (l) { return '<li><b>Round ' + l.t + '</b> ' + l.x + '</li>'; }; $('#res').classList.add('tale');
   $('#resP').textContent = { taint: 'Corruption took the Relic. The Night Court rules the City.', kiln: 'The Relic was unmade in the Great Furnace. The Empire endures.', vp: w.side === 'G' ? 'The Night Court took ten points of Empire cities and strongholds.' : 'The Empire took four points of Night Court strongholds.', dawn: 'Dawn broke after turn ' + TURN_LIMIT + ' and ' + (w.side === 'G' ? 'the Night Court' : 'the Empire') + ' was further along its goals.' }[w.why];
   var reg = { D: 0, G: 0 }; Object.keys(G.A).forEach(function (r) { var a = G.A[r], sd = armySide(a); if (sd && units(a)) reg[sd]++; });
-  $('#rStats').innerHTML = [[G.turn, G.turn === 1 ? 'turn' : 'turns'], [(G.stats['w' + me] || 0) + '/' + G.stats.battles, 'battles won'], [G.stats['c' + me] || 0, 'cards played'], [G.stats['k' + me] || 0, 'cities taken']].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+  $('#rStats').innerHTML = '<div class="rtale"><h4>The story of this war</h4><ol>' + st.lines.map(say).join('') + '</ol>' + (st.key ? '<p><b>What decided it:</b> ' + st.key.x.replace(/\.$/, '') + ' in round ' + st.key.t + '.</p>' : '') + '</div>';
   var row = $('#resRow'); row.innerHTML = '';
-  [['Play again', function () { startGame({ side: UI.side, level: UI.level }); }, 'pri'], ['Switch sides', function () { startGame({ side: other(UI.side), level: UI.level }); }, ''], ['Title', showTitle, '']].forEach(function (x) { var b = mk('button', 'btn big ' + x[2], x[0]); b.type = 'button'; b.onclick = x[1]; row.appendChild(b); });
+  var war = G.war || null; [[war ? 'Again, another start' : 'Play again', function () { startWar(war ? nextWar(war) : null); }, 'pri'], ['Same start again', function () { startWar(war); }, ''], ['Change side', function () { startWar(war, other(UI.side)); }, ''], ['Title', showTitle, '']].forEach(function (x) { var b = mk('button', 'btn big ' + x[2], x[0]); b.type = 'button'; b.onclick = x[1]; row.appendChild(b); });
   $('#res').classList.add('on'); document.body.classList.add('scr-on');
 }
 function showTitle() { clearTimeout(UI.timer); UI.due = 0; try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }
+function nextWar(id) { var i = WARS.findIndex(function (w) { return w.id === id; }); return WARS[(i + 1) % WARS.length].id; }
+function startWar(id, side) {   // the short war from one of its starts (id), or the long war (null)
+  startGame({ side: side || UI.side, level: UI.level, war: id }); var w = WARS.filter(function (x) { return x.id === id; })[0], d = UI.side === 'D'; if (!window.T2) return;
+  T2.zoom('<div class="scard warin"><h3>' + (w ? w.n : 'The long war') + '</h3><p>' + (w ? w.line : 'It begins on the first day. Most nations still sleep.') + '</p><p><b>You are the ' + (d ? 'Empire' : 'Night Court') + '.</b> You win in one of two ways:</p><ul>' + (d ? '<li>Bring the relic to the Furnace, ' + (SIMPLE.track().n - SIMPLE.track().w) + ' steps away.</li><li>Take enemy strongholds worth 4 points.</li>' : '<li>Corrupt the relic to 12. It has ' + G.F.taint + '.</li><li>Take cities worth 10 points. You have ' + vpOf(G, 'G') + '.</li>') + '</ul><button type="button" class="phdo" id="warGo">Begin</button></div>', null);
+  document.getElementById('warGo').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); };
+}
 function tutMenu() { var sv = ls('gw-save'); $('#contRow').style.display = sv && sv.G && !sv.G.win ? '' : 'none'; }
 function startMain() { ls('gw-played', 1); if (window.CAMP && CAMP.open) CAMP.open(); else startGame({ side: UI.side, level: UI.level }); }   // one Start, one game: the chapters on the real rules (chapter 1 teaches on the table)
 function saveGame() { if (!G || UI.fast || UI.mode === 'tut' || UI.mode === 'lesson') return; if (G.win) { ls('gw-save', null); return; } ls('gw-save', { G: G, side: UI.side, level: UI.level, mode: UI.mode }); }
@@ -554,7 +561,6 @@ function boot() {
   segBtns($('#segS'), [['D', 'Empire'], ['G', 'Night Court']], UI.side, function (v) { UI.side = v; ls('gw-side', v); });
   segBtns($('#segL'), [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], UI.level, function (v) { UI.level = v; ls('gw-lv', v); });
   $('#startB').onclick = startMain; $('#contB').onclick = resumeGame;
-  $('#quickB').onclick = function () { ls('gw-played', 1); startGame({ side: UI.side, level: UI.level }); };
   $('#howB').onclick = function () { GXH.rules(); };
   $('#helpB').onclick = function () { try { GXH.rules(phaseId() || undefined); } catch (e) { helpMenu(); } };   // the ? is Rules (owner's bar: Cards, Lantern, Log, Rules, Menu)
   $('#menuB').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1f1812" stroke-width="2.4" stroke-linecap="round"/></svg>';

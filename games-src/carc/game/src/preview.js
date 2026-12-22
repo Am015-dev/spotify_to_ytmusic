@@ -3,10 +3,10 @@
 // 2) points on each follower spot, 3) an always-visible score breakdown (roads, towns, priories, fields: you vs rivals),
 // 4) one line after every turn rating the move good / okay / poor against the computer's best move.
 // All numbers come from the engine's own probe() (what a placement would do, nothing changes) and featPoints().
-const PV_TY = { C: 'town', R: 'road', M: 'priory', F: 'field' };
+const PV_TY = { C: 'town', R: 'road', M: 'priory', F: 'field', G: 'garden' };
 function pvMe() { return G.pl.findIndex(p => p.human); }
 function pvHolders(figs) { const s = strength(figs), top = Math.max(0, ...Object.values(s)); return top > 0 ? Object.keys(s).filter(k => s[k] === top).map(Number) : []; }
-function pvTilesOfRoots(roots, k) { const t = new Set([k]); for (const r of roots) { const F = G.fd[r]; if (F && F.tiles) for (const q of F.tiles) t.add(q); else if (F && F.ty === 'M') t.add(key(F.x, F.y)); } return [...t]; }
+function pvTilesOfRoots(roots, k) { const t = new Set([k]); for (const r of roots) { const F = G.fd[r]; if (F && F.tiles) for (const q of F.tiles) t.add(q); else if (isRing(F)) t.add(key(F.x, F.y)); } return [...t]; }
 // what placing the current tile at x,y with rotation r would do now. Returns {badge, line, hl:[tile keys], pts}
 function prevCalc(x, y, r) {
   const ck = G.turn + ':' + x + ',' + y + ',' + r; UI.pvc = UI.pvc || {}; if (UI.pvc[ck]) return UI.pvc[ck];
@@ -17,7 +17,7 @@ function prevCalc(x, y, r) {
     if (g.done) { const pts = g.ty === 'C' ? (g.cat ? 3 : 2) * (g.tiles + g.pen) : (g.inn ? 2 : 1) * g.tiles; if (hold.length) items.push({ k: 'close', name, pts, mine, rv, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); else items.push({ k: 'closefree', name, pts, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); }
     else if (hold.length && g.roots.length) { const pot = g.ty === 'C' ? (g.cat ? 3 : 2) * (g.tiles + g.pen) : (g.inn ? 2 : 1) * g.tiles; items.push({ k: mine ? 'grow' : 'feed', name, pts: pot, mine, rv, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); }
   }
-  for (const rt of pr.mons) { const F = G.fd[rt]; const hold = pvHolders(figsIn(rt)); if (hold.length) items.push({ k: 'close', name: 'priory', pts: 9, mine: hold.includes(me), rv: hold.filter(i => i !== me), hl: [key(F.x, F.y), k], n: 9 }); }
+  for (const rt of pr.mons) { const F = G.fd[rt]; const hold = pvHolders(figsIn(rt)); if (hold.length) items.push({ k: 'close', name: PV_TY[F.ty], pts: 9, mine: hold.includes(me), rv: hold.filter(i => i !== me), hl: [key(F.x, F.y), k], n: 9 }); }
   if (pr.groups.some(g => g.ty === 'M' && g.done)) items.push({ k: 'closefree', name: 'priory', pts: 9, hl: [k], n: 9 });
   const nm = i => P(i).human ? 'You' : P(i).nm;
   let best = null, rank = it => it.k === 'close' && it.mine ? 100 + it.pts : it.k === 'close' ? 50 + it.pts : it.k === 'closefree' ? 20 + it.pts : it.k === 'grow' ? 10 + it.pts : 1;
@@ -38,7 +38,7 @@ function prevFig(l) {
   const T = G.tiles[G.cur.k], id = find(T.s0 + +l), F = G.fd[id]; if (!F) return '';
   const nm = PV_TY[F.ty];
   if (F.ty === 'F') return 'farmer';
-  if (F.ty === 'M') return 'priory 9';
+  if (isRing(F)) return PV_TY[F.ty] + ' 9';
   const done = F.oe && F.oe.length === 0;
   if (done) return nm + ' +' + featPoints(F, true) + ' now';
   return nm + ' +' + featPoints(F, true);

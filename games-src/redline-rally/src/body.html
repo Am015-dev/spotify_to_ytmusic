@@ -1,12 +1,11 @@
 <body>
-<div id="title"></div>
 <div id="game" class="gx-app" hidden>
-  <header class="gx-bar"><h1>Redline Rally</h1><span id="where"></span><span class="gx-sp"></span><button id="skipB" hidden>I know this</button><button id="menuB">Menu</button></header>
+  <header class="gx-bar"><h1>Redline Rally</h1><span id="where"></span><span class="gx-sp"></span><button id="skipB" hidden>I know this</button><button id="wxB" hidden></button><button id="menuB">Menu</button></header>
+  <main class="gx-board" id="mapw"><canvas id="land" aria-hidden="true"></canvas><svg id="map" role="img" aria-label="The track"></svg><canvas id="live" aria-hidden="true"></canvas><div id="tags"></div><button id="againB" hidden>Show again</button><button id="mapB">Whole track</button></main>
   <div id="rivals"><div class="rc" id="riv0"></div><div class="rc" id="riv1"></div></div>
-  <main class="gx-board" id="mapw"><svg id="map" role="img" aria-label="The track"></svg><div id="tags"></div><button id="againB" hidden>Show again</button><button id="mapB">Whole track</button></main>
-  <div id="msg" aria-live="polite"></div>
-  <div id="foot"><section class="mat" id="mat" aria-label="Your mat"></section><div id="hand" aria-label="Your hand"></div></div>
+  <div id="foot"><canvas id="dash" aria-hidden="true"></canvas><div id="msg" aria-live="polite"></div><section id="mat" aria-label="Your cockpit"></section><div id="hand" aria-label="Your hand"></div></div>
 </div>
+<div id="title"></div>
 <div id="modal" hidden></div>
 <script src="gx-scenario.js"></script>
 <script src="shell.js"></script>
@@ -22,8 +21,12 @@
 <script src="engine.js"></script>
 <script src="ai.js"></script>
 <script src="sound.js"></script>
+<script src="world.js"></script>
+<script src="art.js"></script>
+<script src="live.js"></script>
 <script src="table.js"></script>
 <script src="play.js"></script>
+<script src="full.js"></script>
 <script src="first.js"></script>
 <script src="title.js"></script>
 <script src="lessons.js"></script>
