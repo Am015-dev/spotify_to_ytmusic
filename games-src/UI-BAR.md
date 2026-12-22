@@ -27,3 +27,5 @@ Proof: `?scn=menu` passes at all 5 projects (`SCN_SLUGS=<slug> node_modules/.bin
 ?scn= check of your own. No screenshots.
 
 Large PC + real flow (owner, 19 Dec 2026): `node games-src/scripts/gate-wide.js <slug|all>` (2048x1146 at DPR 1 and 1.25, 1920x1080, 2560x1440; fill >= 55%, dead bands, distortion > 8%, pixel contrast + axe, covered/overlap, button side, title -> Play -> 12 actions, lesson targets). Ranked results: REVIEWS/gate-wide.md. build-all --deploy runs it as a warning.
+
+- **The eye stays (playbook 4.4c, owner 22 Dec):** what to do now stands beside the thing to touch, always in the same place; one lit group; at most 700 px between two touches of one move at 2048x1146.

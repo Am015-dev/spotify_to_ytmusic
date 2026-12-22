@@ -102,9 +102,9 @@
   DR.drop = function (t, o) {
     var tg = T2.tg || {};
     if (o.hunt) { if (t.k === 'wbox') T2.huntAdd(1); return; }
-    if (t.k === 'relic' && tg.relic) return T2.play(tg.relic.m);
+    if (t.k === 'relic' && tg.relic) return T2.all() ? TN.relic() : T2.play(tg.relic.m);
     if (t.k === 'dish') { var dm = tg.dish || tg.die; if (dm) return T2.play(dm.m); }
-    if (t.k === 'deck' && tg.deck[t.d]) return T2.play(tg.deck[t.d].m);
+    if (t.k === 'deck' && tg.deck[t.d]) return T2.all() ? TN.deck(t.d) : T2.play(tg.deck[t.d].m);
     if (t.k === 'card' && tg.card[t.c]) return T2.play(tg.card[t.c].m);
     if (t.k === 'r') return T2.tapRegion(t.rid);
   };
