@@ -2,6 +2,8 @@
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
 ## 22 Dec 17:45 UTC
+- Owner note 17:37 on hoardbreakers: look rejected, "paper craft". Its publish worker was stopped, a paper craft worker started: two screens with ?look=paper first (proof/paper/sheet.jpg),
+  look at them, send them to the owner, default only after his yes.
 - Owner note 17:27 on Vinegrave's First game (half the box hidden, no aim, "UNPLAYABLE UNFAIR"): own worker since 17:38; the pair worker vinegrave + ochre was stopped, so OCHRE-HORIZON HAS NO
   PUBLISH WORKER YET: start one at the next free place.
 - First-game button pressed in 13 games at 2048x1146 (17:42, first screen only): nearly empty table in eternal-decks and twin-thrones (their publish workers started BEFORE rule 2.3 changed:
