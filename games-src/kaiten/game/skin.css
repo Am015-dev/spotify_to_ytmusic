@@ -331,7 +331,7 @@ html.ph #stage .srow:has(.pod:nth-child(4)) .slab{font-size:14px;padding:2px 3px
 .gxj-on .gxj-lv button[aria-pressed=true]{background:#b5342a;color:#fff}
 .kk-pl{margin-right:52px}
 .kk-cloth{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
-.gxc.gxj-on .kk-cloth button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 9px;border:2px solid var(--gxj-line);border-radius:12px;background:var(--gxj-card);color:var(--gxj-ink);font-size:16px;font-weight:700}
+.gxc.gxj-on .kk-cloth button{display:flex;flex:1 1 0;justify-content:center;min-width:0;max-width:130px;align-items:center;gap:6px;min-height:48px;padding:6px 4px;border:2px solid var(--gxj-line);border-radius:12px;background:var(--gxj-card);color:var(--gxj-ink);font-size:16px;font-weight:700}
 .gxc.gxj-on .kk-cloth button[aria-pressed=true]{border-color:var(--gxj-go)}
 .kk-cloth i{width:22px;height:22px;border-radius:50%}
 .kk-story{--gxs-room:#4a2018;--gxs-cloth:#b5342a;--gxs-cloth2:#9c2a22;--gxs-paper:#fffaf0;--gxs-ink:#3a1d18;--gxs-go:#b5342a;--gxs-mark:#b5342a;--gxs-mark-off:#e6d3b0;--gxs-font:inherit}
