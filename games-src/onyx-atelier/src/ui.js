@@ -157,6 +157,7 @@ var UI = (function () {
       else if (onlyRefill()) s = 'No moves: refill the tray';
       else { s = 'Your turn: take gems or buy'; t = t || 'Up to 3 gems in a line'; }
     }
+    if (U.guide && U.tut && !U.say && !g.over && g.turn === 0 && !U.busy && !g.pend && !U.mode && !U.sel.length) { s = U.guide.say; t = U.guide.sub; }
     $('#status').textContent = s; $('#recap').textContent = t; fitStatus();
   }
   function fitStatus() { var el = $('#logbtn'); el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long'); }
@@ -399,7 +400,7 @@ var UI = (function () {
     if (pr.why === 'wild') h += '<p>You need a coloured jewel first.</p>';
     else if (pr.ok) h += '<div class="pay">You pay ' + chips(pr.pay, pr.gold) + '</div>';
     else { var bn = E.bonuses(P), nd = {}; Object.keys(c.c).forEach(function (k) { var v = Math.max(0, c.c[k] - (k === 'p' ? 0 : bn[k] || 0)); if (v) nd[k] = v; }); h += '<div class="pay">Costs you ' + chips(nd, 0) + '</div><p>You are short ' + plural(pr.short, 'gem') + ' (gold counts as any).</p>'; }
-    h += '</div></div><div class="acts"><button class="btn pri" data-buy' + (canBuy ? '' : ' disabled') + '>Buy</button>';
+    h += '</div></div>' + (U.tut ? '<p class="lsn">' + (c.ab === 'token' ? 'Its power gives one more gem. Tap Buy.' : c.cr ? 'Its crowns count toward a patron. Tap Buy.' : canBuy ? 'Cost is at the bottom. Tap Buy.' : 'Cost is at the bottom of the card.') + '</p>' : '') + '<div class="acts"><button class="btn pri" data-buy' + (canBuy ? '' : ' disabled') + '>Buy</button>';
     if (src.res === undefined) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small' + (canRes ? '>+1 Gold' : ' class="why">' + (P.res.length >= 3 ? '3 kept already' : gold < 0 ? 'No gold on the board' : '+1 Gold')) + '</small></button>';
     h += '</div>';
     var d = sheet(h);
@@ -475,9 +476,9 @@ var UI = (function () {
     var d = sheet(h, true), mb = d.querySelector('[data-mapbtn]'); if (mb) mb.onclick = function () { closeSheet(); OTUT.mapOnly(); };
   }
   function menu() {
-    var d = sheet('<h2>Menu</h2><div class="menul"><button class="btn pri" data-a="resume">Resume</button><button class="btn" data-a="new">New game</button>' + (window.OST ? '<button class="btn" data-a="story">Story map</button>' : '') + '<button class="btn" data-a="log">Game log</button><button class="btn" data-a="learn">Learn to play</button><button class="btn" data-a="rules">How to play</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="wait">Rival moves: ' + (LS('oa_wait') !== '0' ? 'wait for Continue' : 'play on') + '</button><button class="btn" data-a="title">Title screen</button></div>', true);
+    var d = sheet('<h2>Menu</h2><div class="menul"><button class="btn pri" data-a="resume">Resume</button>' + (U.tut ? '<button class="btn" data-a="stop">Stop the lesson</button>' : '') + '<button class="btn" data-a="new">New game</button>' + (window.OST ? '<button class="btn" data-a="story">Story map</button>' : '') + '<button class="btn" data-a="log">Game log</button><button class="btn" data-a="learn">Learn to play</button><button class="btn" data-a="rules">How to play</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="wait">Rival moves: ' + (LS('oa_wait') !== '0' ? 'wait for Continue' : 'play on') + '</button><button class="btn" data-a="title">Title screen</button></div>', true);
     [].forEach.call(d.querySelectorAll('[data-a]'), function (b) { b.onclick = function () { var a = b.dataset.a; closeSheet();
-      if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'wait') { LS('oa_wait', LS('oa_wait') === '0' ? '1' : '0'); menu(); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
+      if (a === 'stop') return window.OTUT && OTUT.end(); if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'wait') { LS('oa_wait', LS('oa_wait') === '0' ? '1' : '0'); menu(); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
   }
 
   // ---------- hint (same evaluation as the normal rival) ----------
@@ -505,6 +506,7 @@ var UI = (function () {
     if (t.dataset.w) return winTap(t.dataset.w);
     if (t.id === 'wx') return winTap(WIN.open);
     if (U.recap && t.closest('#board,#pyr,#me,#side')) U.recap = null;
+    if (t.id === 'lsnbtn') return window.OTUT && OTUT.next();
     if (t.id === 'menubtn') return menu();
     if (U.busy && t.id === 'logbtn') return;   // while the rival plays, a tap on the caption only speeds it up
     if (t.id === 'logbtn') return logPanel();
@@ -552,7 +554,7 @@ var UI = (function () {
   // ---------- game flow ----------
   function save(clear) { if (U.tut || U.camp || (window.GXS && GXS.on)) return; if (clear) LS('oa_save', null); else LS('oa_save', JSON.stringify({ G: U.G, level: U.level })); }
   function newGame(level, seed, first) {
-    aiRun++; playId++; hurry(); U.busy = false; U.look = null; U.cont = null; U.actor = undefined; U.tut = null; U.camp = null; U.hist = []; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove();
+    aiRun++; playId++; hurry(); U.busy = false; U.look = null; U.cont = null; U.actor = undefined; U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true; U.camp = null; U.hist = []; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove();
     U.level = level || U.level; LS('oa_level', U.level);
     seed = seed || (Math.random() * 1e9) | 0;
     U.G = E.newGame(seed, first === undefined ? (Math.random() < .5 ? 0 : 1) : first);
@@ -563,7 +565,7 @@ var UI = (function () {
   function resume() { try { var s = JSON.parse(LS('oa_save')); U.G = s.G; U.level = s.level || 'normal'; } catch (e) { return newGame(U.level); } $('#title').hidden = true; render(); after(); }
   function startTut() { if (window.OTUT) { $('#title').hidden = true; OTUT.start(); } else newGame('easy'); }
   function showTitle() {
-    aiRun++; playId++; hurry(); U.busy = false; U.look = null; U.cont = null; U.actor = undefined; U.say = U.sub = null; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove(); U.tut = null;
+    aiRun++; playId++; hurry(); U.busy = false; U.look = null; U.cont = null; U.actor = undefined; U.say = U.sub = null; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove(); U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true;
     if (U.camp) { U.camp = null; U.level = LS('oa_level') || U.level; if (window.OST) OST.render(); }
     var t = $('#title'), sv = LS('oa_save'), seen = LS('oa_seen');
     t.innerHTML = '<div class="hero"><h1>Onyx<br>Atelier</h1><div class="sub">A jeweller\'s duel for two</div><div class="still" aria-hidden="true">' + [12, 58, 41].map(function (id) { return '<div class="' + cardCls(id) + '">' + cardHtml(id) + '</div>'; }).join('') + '<div class="gems">' + ['w', 'u', 'g', 'r', 'k', 'p', 'o'].map(function (k) { return OART.gm(k); }).join('') + '</div></div></div><div class="menu">' +
@@ -590,5 +592,5 @@ var UI = (function () {
   window.OA_TEST = { E: E, AI: A, U: U, newGame: newGame, act: act, render: render, doMove: doMove, zoom: zoom, closeSheet: closeSheet, showTitle: showTitle, result: result,
     pts: { get 0() { return E.points(U.G.pl[0]); }, get 1() { return E.points(U.G.pl[1]); } } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  return { U: U, render: render, act: act, newGame: newGame, doMove: doMove, after: after, aiTurn: aiTurn, toast: toast, sheet: sheet, closeSheet: closeSheet, showTitle: showTitle, layout: layout, NAME: NAME, LS: LS, human: human };
+  return { U: U, render: render, act: act, newGame: newGame, doMove: doMove, after: after, aiTurn: aiTurn, toast: toast, sheet: sheet, closeSheet: closeSheet, showTitle: showTitle, layout: layout, status: status, NAME: NAME, LS: LS, human: human };
 })();

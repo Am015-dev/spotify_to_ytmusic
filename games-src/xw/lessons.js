@@ -78,49 +78,49 @@
 
   var lessons = [
     { id: 'aim', title: 'Aim', rule: 'You can only shoot what is inside your forward arc. Straight moves keep a target ahead; turns swing the nose away.', par: 2,
-      goal: 'Hit the Slate this round.',
+      goal: 'Win by destroying rival ships. Tap your ship, fly straight.',
       setup: function () { return stage({ mp: ME, fp: FOE, a0: ['hit', 'blank', 'blank', 'blank'], d0: [], d1: [] }); },
       success: function () { return harm(foe()) > 0; },
       fail: function () { return over() ? (mine().length ? 'The shot missed. Try again.' : noShot) : false; },
       hints: ['Where will the Slate be, and which of your moves keeps it in front?', { say: 'Fly straight: the Slate stays in your arc.', target: man(1, 'S') }],
       debrief: 'Straight keeps it ahead. A bank or turn points your guns elsewhere.' },
     { id: 'range', title: 'Range', rule: 'Range 1 gives the attacker an extra die. Range 3 gives the defender one. Get close.', par: 2,
-      goal: 'Destroy the Slate this round.',
+      goal: 'Fly the longest straight to destroy the Slate.',
       setup: function () { return stage({ mp: ME, fp: { x: 457, y: 600, h: -Math.PI / 2 }, a0: ['hit', 'hit', 'hit', 'hit', 'hit'], d1: ['evade', 'blank', 'blank', 'blank'] }); },
       success: function () { return !foe().alive; },
       fail: function () { if (!over()) return false; var s = mine()[0]; return s ? 'At range ' + s.rg + ' it survived. Only range 1 adds an attack die: fly the long straight.' : noShot; },
       hints: ['Count the range bands. Which straight ends closest to it?', { say: 'The longest straight ends at range 1: four attack dice.', target: man(4, 'S') }],
       debrief: 'Range 1 means four attack dice against its three: enough to kill it.' },
     { id: 'focus', title: 'Focus', rule: 'Take the Focus action, then spend the token while attacking: every focus result becomes a hit.', par: 3,
-      goal: 'Deal 2 damage to the Slate.',
+      goal: 'Fly straight, take Focus, spend it: 2 damage.',
       setup: function () { return stage({ mp: ME, fp: FOE, a0: ['focus', 'focus', 'blank', 'blank'], d0: [] }); },
       success: function () { return harm(foe()) >= 2; },
       fail: function () { if (!over()) return false; return mine().length ? 'Focus results are blanks until you spend a focus token. Take the Focus action, then spend it.' : noShot; },
       hints: ['Your dice show focus faces. What turns them into hits?', { say: 'Take Focus after you move, then spend it on the dice.', target: act('F') }],
       debrief: 'Focus action first, token spent second: two focus faces became two hits.' },
     { id: 'evade', title: 'Evade', rule: 'The Evade action gives one evade result when you defend, before any dice are rolled.', par: 2, me: 'knife',
-      goal: 'Take no damage this round.',
+      goal: 'Take Evade, then spend it: take no damage.',
       setup: function () { return stage({ me: 'knife', mp: { x: 457, y: 500, h: Math.PI / 2 }, fp: { x: 457, y: 300, h: Math.PI / 2 }, a1: ['hit', 'blank', 'blank'], d0: [] }); },
       success: function () { return theirs().length > 0 && harm(me()) === 0 && me().alive; },
       fail: function () { if (!me().alive) return 'Your ship left the mat and is lost.'; if (!over()) return false; return theirs().length ? 'The hit landed: you rolled no evade results. Take the Evade action first, then spend the token.' : 'The Slate never got a shot, so nothing was tested. Stay in front of it.'; },
       hints: ['The Slate is behind you and will fire. What can you add to your defence?', { say: 'Take Evade after you move, then spend the token.', target: act('E') }],
       debrief: 'One evade token cancelled its only hit.' },
     { id: 'stress', title: 'Stress', rule: 'Red maneuvers add stress. Only a green maneuver clears it, and a stressed ship cannot take an action.', par: 3, stress: 1,
-      goal: 'Clear your stress and deal 2 damage.',
+      goal: 'Fly a green move, take Focus: deal 2 damage.',
       setup: function () { return stage({ mp: ME, fp: FOE, stress: 1, a0: ['focus', 'focus', 'blank', 'blank'], d0: [] }); },
       success: function () { return me().stress === 0 && harm(foe()) >= 2; },
       fail: function () { if (!over()) return false; if (me().stress > 0) return 'Still stressed: a white maneuver keeps it, and a stressed ship cannot take Focus. Fly a green one.'; return mine().length ? 'You cleared the stress but never spent a focus token on the shot.' : noShot; },
       hints: ['You start with a stress token. Which maneuvers are green?', { say: 'Green straight 2 clears stress; then Focus and fire.', target: man(2, 'S') }],
       debrief: 'Green cleared the stress, so the Focus action was allowed again.' },
     { id: 'lock', title: 'Target lock', rule: 'Target lock lets you reroll up to two attack dice. Use it when the roll misses and Focus cannot help.', par: 3, relock: [0, 0],
-      goal: 'Deal 2 damage to the Slate.',
+      goal: 'Take Target lock, then reroll: deal 2 damage.',
       setup: function () { return stage({ mp: ME, fp: FOE, a0: ['blank', 'blank', 'blank', 'blank'], d0: [], relock: [0, 0] }); },
       success: function () { return harm(foe()) >= 2; },
       fail: function () { if (!over()) return false; return mine().length ? 'Your dice were all blanks and Focus cannot fix blanks. Take Target lock, then reroll the dice.' : noShot; },
       hints: ['Every attack die is a blank. Which action lets you roll again?', { say: 'Take Target lock, then reroll two dice.', target: act('TL') }],
       debrief: 'Focus changes focus faces only. A lock gets you a second roll.' },
     { id: 'edge', title: 'Mat edge', rule: 'A ship that leaves the mat is destroyed. Check where a maneuver ends before you lock it in.', par: 1,
-      goal: 'End the round with your ship on the mat.',
+      goal: 'Fly a short straight and stay on the mat.',
       setup: function () { return stage({ mp: { x: 457, y: 700, h: Math.PI / 2 }, fp: { x: 140, y: 150, h: -Math.PI / 2 }, foeMove: { s: 2, t: 'S' } }); },
       success: function () { return me().alive && over(); },
       fail: function () { return !me().alive ? 'Your ship left the mat and is gone. The planner marks moves that end off the mat.' : false; },
@@ -131,10 +131,11 @@
 
   var go = function () {
     if (!(typeof UI !== 'undefined' && typeof GX !== 'undefined' && window.GXH && typeof render === 'function')) { setTimeout(go, 200); return; }
-    GXST.init({ game: 'nebula-aces', scenarios: lessons, noBtn: true, keepClear: ['.bfring', '#bfdial', '#bfbtns', '#bfdice', '.bfm', '.bfact', '.bftgt', '#bftop', '.bfdial'],
+    GXST.init({ game: 'nebula-aces', scenarios: lessons, noBtn: true, dock: innerWidth < 600 ? 'top' : null, keepClear: ['.bfring', '#bfdial', '#bfbtns', '#bfdice', '.bfm', '.bfact', '.bftgt', '#bftop', '.bfdial'],
       settled: function () { return !!G && G.phase !== 'setup' && !UI.busy; } });
     window.addEventListener('gxst', function (ev) {
       var t = ev.detail && ev.detail.type;
+      var say = t === 'picker' && $('.gxst-say'); if (say) say.textContent = 'Win by destroying every rival ship. Tap a lesson.';
       if (t === 'close' && L.on) { L.on = false; window.TUTPH = false; try { PHN.apply(); } catch (e) { } try { UI.info = true; render(); } catch (e) { } }
     });
     if (/[?&]lessons=1/.test(location.search)) GXST.picker();

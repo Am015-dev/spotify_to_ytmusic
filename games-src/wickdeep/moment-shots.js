@@ -3,7 +3,8 @@ const { chromium } = require('playwright'); const path = require('path'); const 
 const W = +process.argv[2] || 375, H = +process.argv[3] || 667, OUT = process.argv[4] || '/tmp/claude-0/moments';
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }); const p = await ctx.newPage();
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }); const p = await ctx.newPage(); await p.addInitScript(() => localStorage.setItem('wickdeep-rival', 'run'));   // bots do not tap through the monsters' turn
+  
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://' + path.resolve(__dirname, 'wickdeep.html')); await p.waitForTimeout(500);
   // a new campaign, scenario 2 (bigger map), helper plays until a hero must pick a target

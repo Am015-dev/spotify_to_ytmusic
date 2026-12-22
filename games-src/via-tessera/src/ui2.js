@@ -10,12 +10,18 @@ function renderPrompt() {
   if (!G) return;
   if (G.phase !== 'play') { say('Game over'); acts([{ t: 'Scores', f: showResult }]); return; }
   var pi = VT.sideToAct(G);
-  if (!isHuman(pi) || UI.busy) { say(UI.busy && UI.cap || G.pl[pi].name + '’s turn', true); acts([]); UI.hint = null; showFinger(null); return; }
+  if (!isHuman(pi) || UI.busy) {
+    var rv = UI.busy && UI._tapw;   // rival's step is read: a tap goes on
+    say(UI.busy && UI.cap || G.pl[pi].name + '’s turn', true);
+    var rl = []; if (UI.busy && !testing()) rl.push({ t: 'Skip to my turn', alt: true, f: skipRival });
+    acts(rl); if (rv) $('#prompt').insertAdjacentHTML('beforeend', '<small class="togo">Tap to go on</small>');
+    UI.hint = null; showFinger(null); return;
+  }
   var p = G.pl[pi], pd = G.pend, me = p.name === 'You' ? '' : p.name + ': ';
   computeHint();
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
-    if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); if (UI.lastRecap && !me) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(UI.lastRecap) + '</small>'); acts([]); }
+    if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); }
     else { var c = D.CARDS[p.hand[UI.sel]]; say(cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); }
     return;
   }
@@ -213,16 +219,27 @@ function hideNote() { $('#note').classList.remove('on'); }
 // ---------- the rival's turn: one step at a time. Announce it, show where, do it, leave the result up long enough to read. A tap hurries it ----------
 var STEP = { look: 700, read: 1500 };
 var _wait = null;
-function wait(ms, f) { var w = { f: f }; _wait = w; w.t = setTimeout(function () { if (_wait === w) _wait = null; f(); }, UI.fast ? 10 : ms); }
-function hurry() { var w = _wait; if (!w) return; _wait = null; clearTimeout(w.t); w.f(); }
-document.addEventListener('pointerdown', function (e) { if (UI.busy && _wait && e.target.closest && e.target.closest('#board,#dock')) hurry(); });
+function testing() { return UI.fast || UI.skipR || (window.GXS && GXS.on); }   // tests and Skip run without taps or timers
+function wait(ms, f) { var w = { f: f }; _wait = w; w.t = setTimeout(function () { if (_wait === w) _wait = null; f(); }, testing() ? 10 : ms); }
+function hurry() { var w = _wait; if (!w) return; _wait = null; UI._tapw = false; clearTimeout(w.t); w.f(); }
+// after a rival step is read: wait for a tap (default), or run on after the read time (Menu > Speed). Tests never wait.
+function afterRead(f) {
+  if (testing() || UI.speed === 'run') { wait(STEP.read, f); return; }
+  _wait = { f: f }; UI._tapw = true; render();
+}
+function skipRival() { UI.skipR = true; UI._tapw = false; hurry(); render(); }
+document.addEventListener('pointerdown', function (e) {
+  if (!UI.busy || !_wait || !e.target.closest) return;
+  if (UI._tapw) { if (!e.target.closest('#drawer,#sheet,#start,#result,#acts,.gxst-card,.hud-r,.strips,.zoom')) hurry(); return; }   // tap anywhere on the table
+  if (e.target.closest('#board,#dock')) hurry();
+});
 function caption(t) { UI.cap = t; say(t, true); }
 function runAI() {
   if (!G || G.phase !== 'play') return;
   var pi = VT.sideToAct(G); if (isHuman(pi)) { render(); return; }
   UI.busy = true; UI.cap = G.pl[pi].name + ' is thinking…'; UI._aiCard = null; $('#banner').classList.remove('on'); render();
   var game = G, start = snap(), list = [];
-  var end = function () { UI.busy = false; UI.cap = ''; UI._aiCard = null; mark(); };
+  var end = function () { UI.busy = false; UI.cap = ''; UI._aiCard = null; UI.skipR = false; UI._tapw = false; mark(); };
   var step = function () {
     if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); } return; }
     var p2 = VT.sideToAct(G);
@@ -241,7 +258,7 @@ function runAI() {
       UI.cap = t + (res ? ': ' + res : m.t === 'play' ? '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('the rival’s', 'your') : '');
       render(); mark(pts); showMove(m, p2, before, src); bumpScores(before); warnMarket(); save();
       if (G.phase === 'end') { end(); setTimeout(showResult, UI.fast ? 50 : 1800); return; }
-      wait(STEP.read, step);
+      afterRead(step);
     });
   };
   wait(400, step);
@@ -378,12 +395,15 @@ function hintTarget() {
   }
   return null;
 }
+// a lesson step: [selector of the thing to tap, the words beside it]; null outside a lesson or once it is judged
+window.GXST_LESSON = function () { var s = window.GXST && GXST.active(); return s && GXST.state().phase === 'play' ? s : null; };
+function lessonStep() { var s = GXST_LESSON(); return s && s.step && G && !UI.busy ? s.step() : null; }
 function placeFinger() {
-  var t = UI.hints && UI.learn ? hintTarget() : null;
+  var st = lessonStep(), t = GXST_LESSON() ? st && document.querySelector(st[0]) : UI.hints && UI.learn ? hintTarget() : null, ck = st ? st.join() : UI._hk;
   // a hinted map target outside the view: bring it in once (never fights the player's own panning)
-  if (t && t.closest && t.closest('#map') && UI._centered !== UI._hk) {
-    UI._centered = UI._hk; var r = t.getBoundingClientRect(), b = $('#board').getBoundingClientRect();
-    if (r.left < b.left || r.right > b.right || r.top < b.top || r.bottom > b.bottom) { var v = UI.view, sx = v.w / b.width; animView({ x: v.x + (r.left + r.width / 2 - b.left - b.width / 2) * sx, y: v.y + (r.top + r.height / 2 - b.top - b.height / 2) * sx, w: v.w }); setTimeout(placeFinger, 480); return; }
+  if (t && t.closest && t.closest('#map') && UI._centered !== ck) {
+    UI._centered = ck; var r = t.getBoundingClientRect(), b = $('#board').getBoundingClientRect();
+    if (r.left < b.left || r.right > b.right || r.top < b.top || r.bottom > b.bottom - (st ? 60 : 0)) { var v = UI.view, sx = v.w / b.width; animView({ x: v.x + (r.left + r.width / 2 - b.left - b.width / 2) * sx, y: v.y + (r.top + r.height / 2 - b.top - b.height / 2) * sx, w: v.w }); setTimeout(placeFinger, 480); return; }
   }
   showFinger(t);
   document.querySelectorAll('.hint').forEach(function (x) { if (!x.classList.contains('cd')) x.classList.remove('hint'); });
@@ -431,8 +451,8 @@ function placeBubble(b, t, extra) {
 }
 function hideBubble() { var g = $('#gbub'); g.classList.remove('on'); $('#prompt').classList.remove('sr'); }
 function showBubble(t) {
-  var g = $('#gbub'), txt = $('#prompt').textContent;
-  if (!txt || !UI.learn || !UI.hints) { hideBubble(); return; }
+  var g = $('#gbub'), L = lessonStep(), txt = L ? L[1] : $('#prompt').textContent;
+  if (!txt || (!L && (!UI.learn || !UI.hints))) { hideBubble(); return; }
   g.textContent = txt; if (UI.tipFor && G && G.pend && G.pend.h === UI.tipFor.h) { var sp = document.createElement('div'); sp.className = 'sub'; sp.textContent = UI.tipFor.t; g.appendChild(sp); } var n = $('#note'), ex = n.classList.contains('on') ? [n.getBoundingClientRect()] : [];
   placeBubble(g, t, ex); g.classList.add('on'); $('#prompt').classList.add('sr');
 }
@@ -444,7 +464,7 @@ function showNote(t, anchor) {
   var av = g.classList.contains('on') ? [g.getBoundingClientRect()] : [];
   ['#prompt', '.gxst-q', '.zoom'].forEach(function (s) { var e = document.querySelector(s); if (e && e !== a) { var q = e.getBoundingClientRect(); if (q.width > 2 && q.height > 2) av.push(q); } });   // never over the prompt pill, the Lessons pill or the zoom buttons
   placeBubble(n, a, av); n.classList.add('on');
-  clearTimeout(noteT); noteT = setTimeout(function () { n.classList.remove('on'); }, UI.fast ? 400 : 3200);
+  clearTimeout(noteT); noteT = setTimeout(function () { n.classList.remove('on'); }, UI.fast && !GXST_LESSON() ? 400 : 3200);
   UI.lastNote = t; return true;
 }
 window.addEventListener('resize', function () { if (typeof placeFinger === 'function' && G) setTimeout(placeFinger, 50); });
