@@ -48,7 +48,7 @@ function hiddenPool(S,o){const P=S.pl[o];const known=new Set();for(const id of P
   const pool=[];for(let k=0;k<19;k++){const id=o*100+k;if(!known.has(id)&&!P.hq.includes(id))pool.push(id)}return pool}
 function poolStrengths(S,o){return hiddenPool(S,o).map(id=>cd(S,id).s).sort((a,b)=>b-a)}
 // ---------------------------------------------------------------- card utility (what a card is worth keeping in hand)
-function keepValue(S,seat,id){const d=cd(S,id);let v=d.s*0.6;if(d.kind==='heir')v+=5;if(d.kind==='adv')v+=2;const cm=d.cm.map(c=>c.n);if(cm.includes('deadly'))v+=1;if(cm.includes('ambret'))v+=1.5;if(cm.includes('flank'))v+=0.8;if(cm.includes('deploy'))v+=0.5;return v}
+function keepValue(S,seat,id){const d=cd(S,id);let v=d.s*0.6;if(d.kind==='heir')v+=5;if(d.kind==='advanced')v+=2;const cm=d.cm.map(c=>c.n);if(cm.includes('deadly'))v+=1;if(cm.includes('ambret'))v+=1.5;if(cm.includes('flank'))v+=cm.includes('deadly')?2.8:0.8;if(cm.includes('deploy'))v+=0.5;return v}
 function journeyValue(d){return d.l}
 // ---------------------------------------------------------------- the clash picture (public after reveal; own down cards known)
 function clashPic(S,seat){const c=S.clash;if(!c)return null;const out={tot:{},me:0,best:0,bestSeat:-1};
@@ -59,7 +59,7 @@ function pickBidCard(S,seat,mv,lv,rng){const P=S.pl[seat];const best=Math.max(0,
   let target=clamp(2+(best-3)*1.0+(P.ks.some(x=>x)?0:0.5)+(lv.bidT||0),0,8);if(P.ks[0]&&P.ks[1])target=clamp(target+1,0,9);
   let top=null,topS=-1e9;
   for(const m of mv){const id=m.id,d=cd(S,id);let s=-Math.abs(d.s-target)*0.8-keepValue(S,seat,id)*0.35;
-    if(d.kind==='heir')s-=8;if(d.kind==='adv')s-=2;if(d.s===0)s+=0.3;s+=rng()*lv.noise;if(s>topS){topS=s;top=m}}
+    if(d.kind==='heir')s-=8;if(d.kind==='advanced')s-=2;if(d.s===0)s+=0.3;s+=rng()*lv.noise;if(s>topS){topS=s;top=m}}
   return top}
 // resolve a bid: take / steal / return
 function evalTake(S,seat,kc){let v=kcv(kc);const P=S.pl[seat];const slots=P.ks.filter(x=>x);
@@ -107,12 +107,12 @@ function scoreAct(S,seat,m,lv){const a=m.a,p=m.p||{},P=S.pl[seat],step=S.q.ctx.s
     return p.r===bestR?2.2:-1}
   case 't:nob_t1':return P.supp.r.reduce((x,y)=>x+y,0)>=2?2:-1;
   case 't:nob_t2':return 0.8;
-  case 't:cln_t1':return 2+(P.supp.r.some(x=>x>=2)?1:0);
+  case 't:cln_t1':{let lead=0;for(let r=0;r<NREG;r++)if(P.supp.r[r]>Math.max(...S.pl.filter(o=>o.seat!==seat).map(o=>o.supp.r[r])))lead++;return lead>=2||(rl<=1&&lead)?2.1:-1}   // pays per region I lead in Supporters
   case 't:upr_t1':return P.hand.some(id=>cd(S,id).kind==='heir')||S.reg.some(R=>R.down.some(id=>id===heirOf(S,seat)))?1.8:0.4;
   case 't:upr_t3':return occCountP(P)*0.9*(S.np-1)*0.7;
   case 't:upr_t4':return 0.2;
   case 't:gth_t2':return S.kdisc.length>=5&&P.hand.length>=4?1.3:0.2;
-  case 'hq:cln_hq2':return 1.4;
+  case 'hq:cln_hq2':return 2.3;
   case 'kc2':return 3;case 'kc13':return 2.6;case 'kc14':return P.hand.length<P.hs?1.6:-1;case 'kc23':return 1.1;case 'kc26':return Math.max(0,...S.road.map(kcv))>=5?1.8:0.2;
   case 'kc6':return P.tac.some(t=>t.ex&&!t.burn)?1.2:0.1;case 'kc19':return P.hand.length<=3?0.6:0.1;case 'kc25':return G_lostStrong(S,seat)?1.5:-1;case 'kc38':return myStrongHand>=8?1.2:0.2;case 'kc30':return 0.6;case 'kc47':return 0.2;
   case 'kc20':case 'kc20a':return 0.1;
@@ -123,7 +123,7 @@ function scoreAct(S,seat,m,lv){const a=m.a,p=m.p||{},P=S.pl[seat],step=S.q.ctx.s
       if(danger&&mineCards>=4)return 3.4;if(pic.me+3<pic.best&&mineCards>=6)return 2.6;return -1}
   case 'cmd:flank':{if(!pic)return 0;const losing=pic.me<=pic.best;const dests=[0,1,2].filter(r=>r!==S.clash.r&&!S.reg[r].done);if(!dests.length)return -1;
       const card=p.card;const st=TB.cardInfo(S,card).strength;if(losing&&pic.me-st<pic.best&&st>=3)return 2.4;if(!losing&&pic.me-st>pic.best+1)return 2.0;return -1}
-  case 't:cln_t2':return 0.5;case 't:upr_t2':return oppDeadly(S,seat)?2.5:0.3;
+  case 't:cln_t2':return pic&&pic.me<=pic.best&&TB.cardInfo(S,p.card).strength>=6&&!TB.cardInfo(S,p.card).commands.includes('flank')?2.5:-1;case 't:upr_t2':return oppDeadly(S,seat)?2.5:0.3;
   case 't:gth_t1':return pic&&pic.me<pic.best?1.5:-1;case 't:gth_t3':return 0.3;
   case 'hq:cln_hq1':return 0.2;case 'hq:gth_hq':return 1.0;case 'card:fang':return 2.2;
   case 'kc21':return 0.2;case 'kc22':return 0.3;case 'kc29':return 0.2;case 'kc40':return 0.2;case 'kc44':return 0.4;
@@ -219,7 +219,7 @@ PICK.offering2=(S,seat,q,mv)=>mv.filter(m=>!m.skip).sort((a,b)=>cd(S,b.id).s-cd(
 const SEL={};
 SEL.discardDown=(S,seat,q)=>{const P=S.pl[seat];return q.items.map(it=>it.v).sort((a,b)=>keepValue(S,seat,a)-keepValue(S,seat,b)).slice(0,q.min)};
 SEL.discardPick=SEL.discardDown;
-SEL.siteBuy=(S,seat,q)=>{const P=S.pl[seat];const cap=P.lore;const ids=q.items.map(it=>it.v);const val=id=>{const d=cd(S,id);return (d.kind==='hq'?3.2:d.kind==='adv'?2.8:0)+d.s*0.12+d.lc*0.05};
+SEL.siteBuy=(S,seat,q)=>{const P=S.pl[seat];const cap=P.lore;const ids=q.items.map(it=>it.v);const val=id=>{const d=cd(S,id);return (d.kind==='hq'?3.2:d.kind==='advanced'?2.8:0)+d.s*0.12+d.lc*0.05-(d.id==='cln_hq1'?1.5:0)};
   const sorted=ids.sort((a,b)=>val(b)-val(a));let left=cap;const out=[];for(const id of sorted){const c=cd(S,id).lc;if(c<=left){out.push(id);left-=c}}return out};
 SEL.shrine=(S,seat,q)=>[];SEL.ossuary=(S,seat,q)=>{const P=S.pl[seat];const junk=q.items.map(it=>it.v).filter(id=>keepValue(S,seat,id)<1.2);return P.hand.length-junk.length>=3?junk.slice(0,Math.max(0,P.hand.length-3)):[]};
 SEL.relics=(S,seat,q)=>q.items.map(it=>it.v);
@@ -232,7 +232,7 @@ SEL.inquest=(S,seat,q)=>q.items.map(it=>it.v).filter(id=>cd(S,id).s>=6);
 SEL.brine=(S,seat,q)=>q.items.map(it=>it.v).sort((a,b)=>keepValue(S,seat,b)-keepValue(S,seat,a)).slice(0,q.max);
 SEL.offering=(S,seat,q)=>q.items.map(it=>it.v).filter(id=>keepValue(S,seat,id)<1.6).sort((a,b)=>keepValue(S,seat,a)-keepValue(S,seat,b)).slice(0,3);SEL.ledger=(S,seat,q)=>q.items.map(it=>it.v).filter(id=>own(id)!==seat);
 // ---------------------------------------------------------------- the policy (one decision)
-const LV={easy:{noise:3,cunning:0.2,rnd:0.5},normal:{noise:0.6,cunning:1,rnd:0,sup:1.5,jb:0,gb:0,bidT:0,hb:1,kcw:1,oaths:1},hard:{noise:0.3,cunning:1,rnd:0,sup:1.5,jb:0,gb:0,bidT:0,hb:1,kcw:1,oaths:1}};
+const LV={easy:{noise:3,cunning:0.2,rnd:0.5},normal:{noise:0.6,cunning:1,rnd:0,sup:2.3,jb:0,gb:0,bidT:0,hb:1,kcw:1,oaths:1},hard:{noise:0.3,cunning:1,rnd:0,sup:2.3,jb:0,gb:0,bidT:0,hb:1,kcw:1,oaths:1}};
 for(const k of ['easy']){LV[k].sup=1.5;LV[k].jb=0;LV[k].gb=0;LV[k].bidT=0;LV[k].hb=1;LV[k].kcw=1}
 // Easy (owner, Nov 2026): sensible play, weaker judgement; 'newcomer' models a careful first-time player for the balance test (never offered in the menu)
 Object.assign(LV.easy,{noise:5,cunning:0,rnd:0,lead:1,ease:3});   // F14: gentler default rival (a newcomer who follows the suggestions wins most games; Normal and Hard unchanged)

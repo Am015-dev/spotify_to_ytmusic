@@ -192,7 +192,7 @@ var WHP = (function () {
       if (sug) {   // first-time friendly: one suggested starting hand (AI pick), one tap; picking your own is opt-in
         P.only = P.kept.concat(sug);
         P.prompt = 'Your starting hand';
-        var fi = firstIn(P.only).slice(0, 2);
+        var fi = firstIn(P.only).slice(0, narrow() ? 1 : 2);   // phone: one line, so the buttons stay on the screen
         P.sub = P.keepWhy = fi.length ? 'Marked: ' + fi.map(function (c) { return WHR.nm(c); }).join(' and ') + ' can move in first' : 'Marked: cards you can play early';
         P.primary = { label: 'Start with ' + (left === 1 ? 'this card' : 'these ' + left + ' cards'), fn: function () { if (window.WH_ORACLE) { sug.forEach(function (c) { WH_ORACLE({ t: 'keep', c: c }); }); return; } sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
         P.alt.push({ label: 'Choose my own', fn: function () { U.keepOwn = 1; render(); } });
@@ -879,7 +879,7 @@ var WHP = (function () {
     w.appendChild(seg('Length', [[0, 'Full game'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; }));
     w.appendChild(el('p', 'wh-solo', 'Full game: it ends when somebody\'s appeal and conservation markers meet. 18 rounds is a short house rule.'));
     var qb = el('button', 'wh-primary', 'Start game'); qb.id = 'wh-qstart'; qb.type = 'button';
-    qb.onclick = function () { try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } newGame({ rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0, maps: dealMaps(quick.map, quick.n) }); };
+    qb.onclick = function () { try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } newGame({ first: quick.len ? 0 : 'random', rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0, maps: dealMaps(quick.map, quick.n) }); };
     w.appendChild(qb);
     openWin('New game', w, true);
   }
@@ -905,7 +905,7 @@ var WHP = (function () {
     o = o || {};
     var n = (o.rivals == null ? 1 : o.rivals) + 1, seats = [{ ai: null, name: 'You' }];
     for (var i = 1; i < n; i++) seats.push({ ai: o.level || 'easy', name: RIVALS[i - 1] });
-    var go = { players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' }; if (o.maps) go.maps = o.maps; if (o.meet) go.meet = o.meet; if (o.roundLim) go.roundLim = o.roundLim;
+    var go = { players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' }; if (o.first != null) go.first = o.first === 'random' ? Math.floor(Math.random() * n) : o.first; if (o.maps) go.maps = o.maps; if (o.meet) go.meet = o.meet; if (o.roundLim) go.roundLim = o.roundLim;
     if (n === 1) go.solo = o.level || 'easy';
     var g = WH.newGame(go);
     load(g, o);

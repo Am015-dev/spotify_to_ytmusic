@@ -47,3 +47,13 @@ The prompts are in laptop `game-assets/cards/shipwreck/*.json`.
 - Treblo music: `games/shipwreck-isle/music/*.mp3` (see `audio/ASSETS.md`); per-screen slots and the Music picker are in `rc/extras.js` (menu: "Pick songs"). Saved choice key `swi_mpick`.
 - `node cards-page.js` (in `rc/`) rebuilds `games/shipwreck-isle/cards.html`; then `python3 ../scripts/stamp-copyright.py ../../games/shipwreck-isle/cards.html`.
 - Still to wire when part 2 arrives: discoveries, wrecks, characters, camp portraits, other backs, tables, title/end screens.
+
+## Scenario 4 and 5 pictures (22 Dec): drawn here, waiting for paintings
+Drawn by `art/drawn/draw.py` (svg) and `render.js` (webp into `games/shipwreck-isle/media/`). A painting with the same file name replaces each one, no code change.
+| File | Size | Prompt |
+|---|---|---|
+| `media/hex-crater.webp` | 512x444 | Inked adventure-map painting, a smoking volcano with three lava streams rising from dense jungle, warm dusty sky, same line work as hex-mountains, no text |
+| `media/hex-lava.webp` | 512x444 | Seen from above: black cracked rock with glowing orange lava rivers and burnt tree stumps, inked outlines, fills the frame, no text |
+| `media/goal-volcano.webp` | 512x512 | Two castaways in a small sailing skiff leave a tropical island while its volcano smokes and glows at dusk, inked adventure-book painting, no text |
+| `media/hex-fort.webp` | 512x444 | Seen from slightly above: a wooden palisade fort with two watch towers, thatched huts, a carved totem and a red flag in a jungle clearing, inked outlines, same line work as hex-hills, no text |
+| `media/goal-raiders.webp` | 512x512 | A palisade fort of island raiders at night, camp fire, two carved totems, a red flag, moon over dark jungle, nobody in sight, inked adventure-book painting, no text |

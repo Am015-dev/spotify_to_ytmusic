@@ -391,6 +391,9 @@ t('SCEN-2', () => { const G = E.newScenario(scen(OPEN, {}, { t: 'kill' }), [{ cl
 t('SCEN-3', () => { const G = G0(); G.figs.filter(x => x.kind === 'hero').forEach(h => T.exhaust(G, h, 't')); return T.checkEnd(G) && !G.done.won; });
 t('SCEN-4', () => [[1, 1, 1], [2, 3, 2], [5, 5, 3], [9, 9, 5]].every(([a, b, L]) => E.newScenario(2, [{ cls: 'warden', lvl: a }, { cls: 'ringer', lvl: b }], {}).L === L));
 t('SCEN-5', () => E.newScenario(2, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 3 }], { diff: 2 }).L === 4 && E.newScenario(2, [{ cls: 'warden' }, { cls: 'ringer' }], { diff: -1 }).L === 0);
+{ const want = (l, d, n) => Math.max(0, Math.min(7, Math.ceil(l / 2) + d + (n === 1 ? 1 : 0))), off = [];   // every adventure, not only number 2: tuning may never move the level
+  D.SCEN_LIST.forEach(s => [1, 2, 3, 4].forEach(n => [1, 4, 6].forEach(l => [-1, 0, 1].forEach(d => { if (E.newScenario(s.id, ['warden', 'ringer', 'ratter', 'lamp'].slice(0, n).map(cls => ({ cls, lvl: l })), { diff: d }).L !== want(l, d, n)) off.push(s.id); }))));
+  if (off.length) { console.log('FAIL SCEN-4/5: level off the rule in ' + [...new Set(off)]); process.exitCode = 1; } }
 t('SCEN-6', () => { const G = E.newScenario(2, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], {}); return D.trapDmg(G.L) === 5 && D.goldPerCoin(G.L) === 3 && D.bonusXp(G.L) === 10; });
 t('SCEN-7', () => [0, 1, 2, 3, 4, 5, 6, 7].map(l => [D.goldPerCoin(l), D.trapDmg(l), D.bonusXp(l)].join('/')).join(' ') === '2/2/4 2/3/6 3/4/8 3/5/10 4/6/12 4/7/14 5/8/16 6/9/18');
 t('SCEN-8', () => { const c = C.newCamp(['warden', 'ringer']); const o = C.result(c, 1, { won: true, round: 3, res: [{ xp: 10, gold: 6 }, { xp: 10, gold: 6 }] }); return c.done[1] && o.unlocked.length >= 1; });

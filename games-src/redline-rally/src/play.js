@@ -39,6 +39,7 @@ function where() {
 function gapLine() {   /* where I am and why it matters, in one short line */
   var rk = rankList(G).filter(function (i) { return !gone(G, G.cars[i]); }), me = G.cars[UI.seat], k = rk.indexOf(me.i), all = rankList(G).indexOf(me.i) + 1; if (rk.length < 2) return '';
   var o = G.cars[rk[k ? k - 1 : 1]], d = Math.abs(o.pos - me.pos), n = nameOf(o.i);
+  if (me.pos + nextCorner(me.pos).d > total(G)) n += '. ' + (total(G) - me.pos) + ' to the finish line';
   return k === 0 && all === 1 ? 'You lead, ' + (d ? d + ' ahead of ' + n : 'level with ' + n) + '.' : 'You are ' + ord(all) + (k ? d ? ', ' + d + ' behind ' + n : ', level with ' + n : '') + '.';
 }
 
@@ -59,7 +60,9 @@ function planInfo() {   /* what the cards on my mat would do */
 }
 function planFull(c) {   /* garage cards: the highest choice of brake cards, the average of every flip; what must be paid counts */
   var xs = UI.sel.map(function (j) { return c.hand[j]; }), r = cardsRange(G, c, xs), nx = r.plus + xs.filter(function (x) { return x === 'X'; }).length, base = xs.reduce(function (a, x) { var u = upgId(x); return a + (u ? UPG[u].sp : x === 'X' ? 0 : +x); }, 0), ch = xs.some(function (x) { return upgId(x) && UPG[upgId(x)].vals; }), s = Math.round(base + nx * avgSpeed(c));
-  return outcome(c, c.pos, landing(G, c, c.pos + s), s, r.lim, c.eng - r.heat - (Math.abs(UI.gear - c.gear) === 2 ? 1 : 0), nx ? 'about ' : ch ? 'up to ' : '', { base: base, nx: nx, must: [r.heat ? 'pay ' + r.heat + ' heat' : '', r.scrap ? 'scrap ' + r.scrap : ''].filter(Boolean).join(', ') });
+  /* what I may still cool this turn can pay the corner too: cooling comes before the corner */
+  var have = c.eng - r.heat - (Math.abs(UI.gear - c.gear) === 2 ? 1 : 0), cl = G.weather === 'cloud' && G.roads ? 0 : Math.min(heats(c), COOL[UI.gear] + r.cool + (G.adr.indexOf(c.i) >= 0 ? 1 : 0));
+  var o = outcome(c, c.pos, landing(G, c, c.pos + s), s, r.lim, have + cl, nx ? 'about ' : ch ? 'up to ' : '', { base: base, nx: nx, must: [r.heat ? 'pay ' + r.heat + ' heat' : '', r.scrap ? 'scrap ' + r.scrap : ''].filter(Boolean).join(', ') }); o.short = Math.max(0, o.paid - have); return o;
 }
 function outcome(c, from, to, speed, ul, eng, about, more) {   /* corners on the way with their price, and the place where the car would rest */
   var tk = T(G), ks = cornersIn(G, from, to), left = eng, tags = [], spin = null, paid = 0;
@@ -67,7 +70,7 @@ function outcome(c, from, to, speed, ul, eng, about, more) {   /* corners on the
     if (spin) return; var need = Math.max(0, speed - k.limit - ul); if (need) need += k.over; var kk = tk.list.filter(function (q) { return q.idx === k.idx; })[0], t = 'Limit ' + (k.limit + ul) + (about ? ', ' + about : ', you go ') + speed + ': ';
     if (need > left) { spin = k; tags.push(cornerTag(kk, t + 'you spin!', 'bad')); } else { left -= need; paid += need; tags.push(cornerTag(kk, t + (need ? need + ' heat' : 'fine'), need ? 'bad' : 'good')); }
   });
-  if (!ks.length) { var nc = nextCorner(to), n0 = nextCorner(from); if (nc && n0) { kk = tk.list.filter(function (q) { return q.idx === (from + n0.d) % tk.N; })[0]; tags.push(cornerTag(kk, plural(from + n0.d - 1 - to + 1, 'space') + ' to the corner', 'name')); } }
+  if (!ks.length) { var nc = nextCorner(to), n0 = nextCorner(from); if (nc && n0 && from + n0.d <= total(G)) { kk = tk.list.filter(function (q) { return q.idx === (from + n0.d) % tk.N; })[0]; tags.push(cornerTag(kk, plural(from + n0.d - 1 - to + 1, 'space') + ' to the corner', 'name')); } }
   return Object.assign({ speed: speed, about: about, to: to, ks: ks, paid: paid, spin: spin, tags: tags, rest: spin ? spin.p - 1 : to, from: from }, more);
 }
 function hideHeat() { return !!(UI.stage && UI.stage.hide.heat); }
@@ -80,11 +83,11 @@ function drawPlan() {
   if (UI.hint) { var hb = $('#gears .g' + UI.hint.gear); if (hb) hb.classList.add('hint'); }
   drawHand({ sel: UI.sel, live: true, hint: UI.hint && UI.hint.idx }); where();
   if (q && full && !stall) { ghost({ i: c.i, from: c.pos, to: q.rest }); setTags(q.tags); peek(c.pos, q.rest); }
-  else { ghost(null); var nc = nextCorner(c.pos), kk = nc && T(G).list.filter(function (z) { return z.idx === (c.pos + nc.d) % T(G).N; })[0]; setTags(kk ? [cornerTag(kk, 'Limit ' + nc.limit + ', ' + nc.d + ' ahead', 'name')] : []); }
+  else { ghost(null); var nc = nextCorner(c.pos), kk = nc && T(G).list.filter(function (z) { return z.idx === (c.pos + nc.d) % T(G).N; })[0]; setTags(kk && c.pos + nc.d <= total(G) ? [cornerTag(kk, 'Limit ' + nc.limit + ', ' + nc.d + ' ahead', 'name')] : []); }
   if (UI.note) { say(UI.note, 'warn'); UI.note = ''; }
   else if (UI.read) { say(UI.read); UI.read = ''; }
   else if (stall && full) say('Too few cards: you would not move, and drop to gear 1.', 'warn');
-  else if (full && q) say('Speed ' + q.about + q.speed + (q.spin ? ': too fast for the corner. You would spin.' : q.paid ? ': you pay ' + q.paid + ' heat in the corner.' : q.ks.length ? ': you take the corner safely.' : ': you stop before the corner.') + (q.must ? ' Also ' + q.must + '.' : ''), q.spin || q.paid ? 'warn' : 'good');
+  else if (full && q) say('Speed ' + q.about + q.speed + (q.spin ? ': too fast for the corner. You would spin.' : q.paid ? ': you pay ' + q.paid + ' heat in the corner' + (q.short ? '. Cool ' + q.short + ' first, or you spin.' : '.') : q.rest >= total(G) ? ': over the finish line!' : c.pos + nextCorner(c.pos).d > total(G) ? ': ' + (total(G) - q.rest) + ' short of the finish line.' : q.ks.length ? ': you take the corner safely.' : ': you stop before the corner.') + (q.must ? ' Also ' + q.must + '.' : ''), q.spin || q.paid ? 'warn' : 'good');
   else say(UI.stage && G.round <= 2 && !UI.sel.length ? UI.stage.say(G.round, UI) : UI.sel.length ? 'Lay ' + plural(need - UI.sel.length, 'more card').replace('more cards', 'more cards') + '.' : UI.touched ? 'Gear ' + UI.gear + ': lay ' + plural(need, 'card') + '.' : [UI.stage ? '' : G.round > 1 ? gapLine() : 'First over the line wins.', (G.round > 1 && newRule(c)) || 'Choose your gear, then lay cards.'].join(' ').trim());
   $('#goB').onclick = commit; wirePlan(c, opts);
 }

@@ -1,6 +1,9 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
+## 22 Dec 17:10 UTC
+- Basileia stays the two-player war game (owner). Its worker was stopped by mistake at 17:05 and started again.
+
 ## 22 Dec 16:35 UTC
 - Live (facts.py 16:30): all 32 game pages are those of 10 to 19 Dec; every game has newer work that is not live. Pictures pushed under games/ went live by themselves today
   (Wildhaven 248 replaced, Vale 26, Nebula 2, Sands 1) and the shelf page changed at 09:51. How the old Wildhaven page looks with the new pictures: not checked.

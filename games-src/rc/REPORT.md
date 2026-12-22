@@ -7,7 +7,7 @@ rain die on days 4-6, all three weather dice from day 7. Table "published / befo
 - Easier games are named choices, each with one sentence saying what it changes (With help, Late storms, Gentle island, Hard). A story chapter no longer
   leaves its set-up behind for Play, and "Try the same island again" keeps the mode of the lost game.
 - The kinder card mix was the wrong way round in scenario 1 (its book icon does nothing there).
-- Computer partner on Marooned: 0 of 60 before, about 11% by the book now. Only the planner changed. The hint "Long view" is its plan.
+- Computer partner on Marooned: 0 of 60 before, about 12% (28 of 230) by the book now. Only the planner changed. The hint "Long view" is its plan.
 - The three plans are a Hint on request, no longer always on the table (playbook 3.13).
 - Long windows (Rules, Workshop, Our things) ran past the bottom of the phone, their last buttons could not be reached.
 - Kept treasures said "Kept from a card" or "Nothing happens now"; now they say what they do.
@@ -16,7 +16,7 @@ rain die on days 4-6, all three weather dice from day 7. Table "published / befo
 - The end says what was missing, what cost the life, the worst day, who died of what, and one tip that fits.
 
 ## Not fixed
-- Computer partner in scenarios 2, 3 and 6: still about 0%. Scenario files were left alone for the other session's scenarios 4 and 5.
+- Computer partner in scenarios 2 to 6: still about 0%. The other session's scenarios 4 and 5 are merged in; they start by the book too.
 - With 3 or 4 castaways the partner won 0 of 15 each; alone 3 of 15.
 - Fortune Tea and Warding Charm do nothing in the engine; their published effect was not found. The card and the rules page say so.
 - The castaways come in a fixed order; the book lets you draw or choose them.

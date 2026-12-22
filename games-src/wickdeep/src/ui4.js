@@ -16,8 +16,8 @@
       var H = D.HERO[f.cls], c = document.createElement('div'); c.className = 'hcard' + (act && act.id === f.id ? ' on' : ''); c.style.setProperty('--hc', H.col);
       var cv = tileCanvas(H.tile); cv.className = 'hp-por'; c.appendChild(cv);
       var t = document.createElement('div'); t.className = 'hinfo';
-      t.innerHTML = '<b>' + esc(H.n) + '</b><span class="hpb"><span style="width:' + Math.round(100 * hpOf(f) / f.max) + '%"></span></span>' +
-        '<span class="hst" aria-label="' + hpOf(f) + ' of ' + f.max + ' HP, ' + f.hand.length + ' cards"><span><i class="hic" aria-hidden="true">\u2665</i>' + hpOf(f) + '/' + f.max + '</span><span><i class="cic2" aria-hidden="true"></i>' + f.hand.length + (hs.length === 1 ? ' cards' : '') + '</span></span>';
+      t.innerHTML = '<b>' + esc(H.n) + '</b>' + WDHAND.pile('', f.hand.length, 'cards');
+      c.insertAdjacentHTML('beforeend', WDHAND.heart(hpOf(f), f.max));
       c.appendChild(t); hb.appendChild(c);
     });
   }

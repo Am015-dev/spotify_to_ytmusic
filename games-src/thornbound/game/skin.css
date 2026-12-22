@@ -263,6 +263,7 @@ html.desk body .gxst-card.gxst-picker .gxst-n{width:34px;height:34px;font-size:1
 .brc{height:40px}
 .brc .kt,.mk .kt{flex:0 0 34px;align-self:stretch;border-radius:5px;background:#2a1712 center/cover}
 .mt{flex:1 1 auto;min-width:0;display:block;letter-spacing:-.2px}.mt b,.mt>span{display:block;font-size:14px!important;line-height:1.08}
+html:not(.bf-w) .brc{gap:4px}html:not(.bf-w) .brc .kt{flex-basis:20px}html:not(.bf-w) .brc .mt>span{font-size:13px!important}   /* phone: name and caption stay one line each, nothing is cut */
 #mine{flex:0 0 auto;display:flex;gap:4px;height:40px;box-sizing:border-box;padding:0 6px}#mine[hidden]{display:none}
 #mine .mk{flex:1 1 0;max-width:260px;height:40px;padding:0 3px 0 2px}
 .mk.use{border-color:#ffb300;box-shadow:0 0 0 2px #ffb300}.mk.nw{border-color:var(--fc);box-shadow:0 0 0 3px var(--fc),0 0 0 5px #fff3c4}

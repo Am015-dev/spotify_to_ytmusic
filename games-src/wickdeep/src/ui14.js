@@ -32,15 +32,13 @@
     c.className = 'hsheet' + (act ? ' on' : '') + (f.exh ? ' exh' : ''); c.style.setProperty('--hc', H.col); c.tabIndex = 0; c.setAttribute('role', 'button');
     var ord = (G.order || []).filter(function (o) { return o.id === f.id; })[0];
     var conds = Object.keys(f.cond || {}).filter(function (k) { return f.cond[k]; });
-    var items = (f.items || []).map(function (it) { var x = D.ITEM_BY[it.id]; return x ? '<span class="itc ' + it.st + '" title="' + esc(x.n + ' (' + (SLOT[x.slot] || x.slot) + ', ' + (x.ch ? (it.n == null ? x.ch : it.n) + ' charges left' : x.use === 'lost' ? 'once per scenario' : 'refreshes on a long rest') + '): ' + x.text) + '">' + artImg('item', it.id) + esc(x.n) + '</span>' : ''; }).join('');
+    var items = WDHAND.things(f);
     var act2 = (f.active || []).map(function (a) { var cc = D.CARD[a.c]; return cc ? '<span class="itc act" title="Active card: stays in play">' + esc(cc.n) + '</span>' : ''; }).join('');
     var hp = vf(f.id) ? vf(f.id).hp : f.hp;   // while the board plays a move, HP is the board's (UI.view), not the result's
     var pct = Math.round(100 * Math.max(0, hp) / f.max), lvl = f.lvl || 1;
-    c.innerHTML = '<div class="hs-top"><img class="hs-por" alt="" src="' + heroPortrait(f.cls) + '"><div class="hs-id"><b>' + esc(H.n) + '</b><span class="hs-role">Level ' + lvl + ' · ' + esc(H.role) + '</span>' +
-      '<span class="hs-hp"><span class="hpb"><span style="width:' + pct + '%"></span></span><em>' + Math.max(0, hp) + '/' + f.max + ' HP</em></span></div>' +
+    c.innerHTML = '<div class="hs-top"><span class="hs-pw"><img class="hs-por" alt="" src="' + heroPortrait(f.cls) + '">' + WDHAND.heart(hp, f.max) + '</span><div class="hs-id" title="' + esc(H.role) + '"><b>' + esc(H.n) + '</b><span class="hs-role">Level ' + lvl + ' · XP +' + (f.sxp || 0) + ' · Coins ' + (f.coins || 0) + '</span>' + (f.goal ? '<span class="hs-role goal" title="Secret goal: ' + esc((D.GOAL_BY[f.goal] || {}).text || '') + '">Secret goal</span>' : '') + '</div>' +
       '<span class="hs-init" title="Initiative this round (low goes first)">' + (ord ? ord.init : sel ? (f.lrest ? 99 : '✓') : '?') + '</span></div>' +
-      '<div class="hs-row"><span title="Cards in hand">✋ ' + f.hand.length + '</span><span title="Played pile: back on a rest">Played ' + f.disc.length + '</span><span title="Lost pile: gone for this scenario">Lost ' + f.lost.length + '</span><span title="Attack modifier deck: cards left">Deck ' + amdCount(f) + '</span></div>' +
-      '<div class="hs-row"><span title="Experience earned this scenario">XP +' + (f.sxp || 0) + '</span><span title="Coins picked up">Coins ' + (f.coins || 0) + '</span>' + (f.goal ? '<span class="goal" title="Secret goal: ' + esc((D.GOAL_BY[f.goal] || {}).text || '') + '">Secret goal</span>' : '') + '</div>' +
+      '<div class="hs-piles">' + WDHAND.pile('', f.hand.length, 'hand') + WDHAND.pile('up', f.disc.length, 'played') + WDHAND.pile('gone', f.lost.length, 'lost') + '</div>' +
       (conds.length ? '<div class="hs-cond">' + conds.map(function (k) { return condIcon(k); }).join('') + '</div>' : '') +
       ((items || act2) ? '<div class="hs-items">' + act2 + items + '</div>' : '');
     c.addEventListener('click', function () { if (G.ask && G.ask.h === 'sel') { var hs = E.liveHeroes(G), j = hs.indexOf(f); if (j >= 0) { UI.tab = j; renderDock(); } } else showFig(f); });
@@ -134,7 +132,7 @@
     return t;
   }
   var raf = 0;
-  function renderNow() { raf = 0; if (!root.classList.contains('desk') || !G) return; try { L.classList.toggle('many', E.liveHeroes(G).length > (innerHeight < 860 ? 1 : 2) && innerHeight < 940); R.classList.toggle('tight', innerHeight < 940); renderHead(); renderL(); renderR(); } catch (e) { console.error(e); } }
+  function renderNow() { raf = 0; if (!root.classList.contains('desk') || !G) return; try { L.classList.toggle('many', E.liveHeroes(G).length > (innerHeight < 860 ? 1 : 2)); R.classList.toggle('tight', innerHeight < 940); renderHead(); renderL(); renderR(); } catch (e) { console.error(e); } }
   function renderDesk() { if (!raf) raf = requestAnimationFrame(renderNow); }
   window.renderDesk = renderDesk;
   var _rf = refresh; refresh = function () { _rf(); renderDesk(); };

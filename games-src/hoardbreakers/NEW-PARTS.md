@@ -1,4 +1,6 @@
 # New parts for the screen (from the rules worker to the screen worker)
+**Built 22 Dec (evening):** section 1 (choosing cards, level 2), section 4 (journey, story, choices, goal line, pieces, noise, work button, ending, rules page), from section 3 doors, smoke, dragon seen through, cracked king.
+**Still open:** own pictures for gate and room tiles (`card-room-<id>`, t16 to t40 are drawn from their data), the lower die of Two Tries beside the counting one, a stone that visibly falls at a noise (it goes dark on the sign), a door drawn IN the wall (it stands at that side of the tile).
 Rules, data and texts are in; what is listed here needs a place on the table. Unknown events are skipped by `play()`, so nothing breaks before it is built.
 Order = most needed first. "Now" = what the player sees until then.
 
