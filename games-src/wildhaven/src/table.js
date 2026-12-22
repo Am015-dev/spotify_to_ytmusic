@@ -413,14 +413,17 @@ var WHT = (function () {
     });
     host.setAttribute('aria-label', seat === H ? 'Your action cards (stronger card = bigger slot)' : 'Rival action cards');
   }
+  var places = null;   // a played or discarded card leaves its place empty: the others lie still until the turn is over or cards are drawn
   function drawHand(G, P, mine) {
     var h = R.hand; h.innerHTML = ''; h.setAttribute('data-rk', 'hand');
     var H = WHP.seat(), p = G.pl[H], t = top(G), keep = t && t.k === 'keep' && t.seat === H, ids = p.hand.slice();
     if (keep) { (t.kept || []).forEach(function (c) { if (ids.indexOf(c) < 0) ids.unshift(c); }); }
+    var pk = [G.seed, G.turn, H, !!keep].join(); if (!places || places.k !== pk || !ids.length || ids.some(function (id) { return places.ids.indexOf(id) < 0; })) places = { k: pk, ids: ids };
+    var held = ids; ids = places.ids;
     var only = P.only || null, picks = P.kept || [];
     var n = ids.length; h.style.setProperty('--n', Math.max(1, n));
     ids.forEach(function (id, i) {
-      var c = cardFace(id); c.setAttribute('data-hand', id);
+      var c = cardFace(id), gone = held.indexOf(id) < 0; if (gone) { c.classList.add('gap'); c.style.visibility = 'hidden'; } else c.setAttribute('data-hand', id);
       var lit = mine && !!P.hand[id], sel = P.selCard === id || picks.indexOf(id) >= 0 || (only && only.indexOf(id) >= 0);
       if (lit) c.classList.add('wht-lit'); if (sel) c.classList.add('wht-sel');
       if (mine && (Object.keys(P.hand).length || (t && t.k === 'sponsors')) && !lit && !sel) c.classList.add('wht-dim');
@@ -432,7 +435,7 @@ var WHT = (function () {
     var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
     h.classList.toggle('wht-fanned', !narrow() && ov < -cw * 0.08);   // names of covered cards would show cut: hide them (picture strip only)
-    h.setAttribute('aria-label', 'Your hand, ' + n + ' cards');
+    h.setAttribute('aria-label', 'Your hand, ' + held.length + ' cards');
   }
   function drawDisp(G, P, mine) {
     var d = R.disp; d.innerHTML = '';
