@@ -1,8 +1,7 @@
 // ===================== Final Approach: control panel geometry =====================
 // One pure function describes where everything on the cockpit panel sits, for the painted background generator (paint/), the DOM hit layer and the Pixi scene.
 //   FA.layout(boardW, boardH, {mods, track}) -> {mode:'L'|'P', k (px per logical unit), ox, oy, lw, lh, r:{name:{x,y,w,h}}, die (die size in px)}
-// All rectangles are in board pixels. The logical panel is 1400 wide (landscape) or 800 wide (portrait); its height adapts to the board so
-// the panel always fills the space. Slot spacing is 100 logical units; at the smallest phone sizes that is 44 px (the touch target size).
+// All rectangles are in board pixels. The logical panel is 1120 to 1400 wide (landscape, by the board's shape) or 800 wide (portrait).
 (function (g) {
 'use strict';
 const FA = g.FA = g.FA || {};
@@ -22,83 +21,77 @@ function buildLad(LW, lad, me, wh) {   // portrait, chapters 1 and 2: a few big 
   r.ch = mT + mH + 14; r.lw = LW; r.lh = r.ch;
   return r;
 }
-function build(mode, LW, LH, mods, me, lad, sceneH) {
+function build(mode, LW, LH, mods, me, lad, sceneH, gap) {
   const r = {}, S = mode === 'L' ? 88 : 96;   // slot size
   mods = mods || {}; lad = lad || 0;
   if (mode === 'P' && lad >= 1 && lad <= 3) return buildLad(LW, lad, me, Math.max(sceneH || 0, lad === 1 ? 250 : 200));
   const slot = (k, cx, cy) => { r[k] = R(cx, cy, S, S); };
-  if (mode === 'L') {
-    // landscape: both windows across the top (full width), then three rows of controls, then the dice trays. 1120 logical wide:
-    // at the smallest landscape phone (750 wide, a 180 px rail) one logical unit is 0.51 px, so a slot (88) is 44.8 px.
-    const ice = !!mods.ice, wh = sceneH || 100;
-    r.appr = { x: 10, y: 8, w: LW - 20, h: wh }; r.alt = { x: 10, y: wh + 14, w: LW - 20, h: 62 };
-    const A = wh + 14 + 62 + 14 + 48, sp = 102, B = A + sp, C = B + sp;
-    slot('ra0', 52, A); slot('lg0', 148, A); slot('lg1', 244, A); slot('lg2', 340, A);
-    slot('ax0', 434, A); slot('ax1', 686, A); r.dial = R(560, A, 104, 104);
-    slot('fl0', 776, A); slot('fl1', 872, A); slot('fl2', 968, A); slot('fl3', 1064, A);
-    // brakes (or the icy-runway columns) on the left with the brake readout (r.brk) right after them; the fuel space sits in the bottom row so the readout has room
-    if (ice) { for (let i = 0; i < 4; i++) { slot('it' + i, 52 + i * 96, B); slot('ib' + i, 52 + i * 96, C); } r.brk = R(450, C, 116, 84); }
-    else { slot('br0', 52, B); slot('br1', 148, B); slot('br2', 244, B); r.brk = R(339, B, 96, 84); if (mods.kero) slot('ke', 52, C); }
-    slot('en0', 434, B); slot('en1', 686, B); r.gauge = R(560, B + 4, 162, 92);
-    slot('ra1', 776, B); slot('ra2', 872, B); if (!lad || lad >= 6) r.rerolls = R(1010, B, 130, 60);
-    const cx = ice ? 656 : 560; if (!lad || lad >= 6) { slot('co0', cx - 96, C); slot('co1', cx, C); slot('co2', cx + 96, C); r.coffee = R(cx, C + 62, 290, 24); }
-    if (mods.intern) { slot('in0', 776, C); slot('in1', 1064, C); r.tokens = { x: 822, y: C - 22, w: 196, h: 44 }; }
-    if (!ice) { const x0 = mods.kero ? 104 : 20; if (mods.wind) r.wind = R(x0 + 50, C, 84, 84); if (mods.kero || mods.leak) r.fuel = { x: mods.wind ? x0 + 100 : x0 + 10, y: C - 12, w: (mods.wind ? 410 - x0 - 100 : 410 - x0 - 10), h: 26 }; }
-    else { if (mods.wind) r.wind = R(1064, C, 84, 84); if (mods.kero || mods.leak) r.fuel = { x: 812, y: C - 12, w: mods.wind ? 196 : 290, h: 26 }; }
-    const T = C + 130; r.ch = T + 58;
-    r.trayP = { x: 12, y: T - 52, w: 460, h: 104 }; r.trayC = { x: 648, y: T - 52, w: 460, h: 104 };
-    r.hud = R(560, T, 170, 100);
-    r.lw = LW; r.lh = r.ch;
+  // Titled groups of controls, one card each (r.g*; render() draws them). The card "Fill both every round" holds the four spaces that decide every round, on larger slots.
+  const full = !lad || lad >= 6, ice = !!mods.ice, fuel = mods.kero || mods.leak, T = 32, P = 10, G = 8, L = mode === 'L', x0 = 8, x1 = LW - 8, inn = 6 + (gap || 0);
+  const wh = sceneH || (L ? 100 : 116);
+  r.appr = { x: L ? 10 : 14, y: 8, w: LW - (L ? 20 : 28), h: wh }; r.alt = { x: r.appr.x, y: wh + (L ? 14 : 10), w: r.appr.w, h: L ? 62 : 58 };
+  let y = r.alt.y + r.alt.h + 8;
+  const card = (k, x, y, w, h) => { r[k] = { x, y, w, h }; };
+  const line = (keys, x, w, cy, step) => { const st = Math.min(step || 116, (w - 12 - S) / Math.max(1, keys.length - 1)), c0 = x + w / 2 - st * (keys.length - 1) / 2; keys.forEach((k, i) => slot(k, c0 + st * i, cy)); };
+  const H1 = T + inn + S + P + (gap || 0), cy1 = T + inn + S / 2;   // a card with one row of slots, and the row's middle
+  const brakes = (x, y, w, h) => { card('gBrakes', x, y, w, h); if (ice) { for (let i = 0; i < 4; i++) { const cx = x + w / 2 + (i - 1.5) * 98; slot('it' + i, cx, y + cy1); slot('ib' + i, cx, y + cy1 + S + 6); } } else line(['br0', 'br1', 'br2'], x, w, y + cy1); r.brk = { x: x + w / 2 - 20, y, w: w / 2 + 12, h: T }; };
+  const extras = (x, y, w) => {   // the controls of the optional modules
+    const n = (mods.intern ? 3.4 : 0) + (fuel ? 1.7 : 0) + (mods.wind ? 1 : 0); let cx = x; const cw = q => (w - G * ((mods.intern ? 1 : 0) + (fuel ? 1 : 0) + (mods.wind ? 1 : 0) - 1)) * q / n;
+    if (mods.intern) { const c = cw(3.4); card('gIntern', cx, y, c, H1); slot('in0', cx + 14 + S / 2, y + cy1); slot('in1', cx + c - 14 - S / 2, y + cy1); r.tokens = { x: cx + S + 20, y: y + cy1 - 22, w: c - 2 * S - 40, h: 44 }; cx += c + G; }
+    if (fuel) { const c = cw(1.7); card('gFuel', cx, y, c, H1); if (mods.kero) { slot('ke', cx + 12 + S / 2, y + cy1); r.fuel = { x: cx + S + 24, y: y + cy1 - 6, w: c - S - 36, h: 26 }; } else r.fuel = { x: cx + 12, y: y + cy1 - 6, w: c - 24, h: 26 }; cx += c + G; }
+    if (mods.wind) { const c = cw(1); card('gWind', cx, y, c, H1); r.wind = R(cx + c / 2, y + cy1 - 6, 84, 84); }
+  };
+  const anyX = full && (mods.intern || fuel || mods.wind);
+  if (L) {
+    const e = Math.max(0, (LW - 1120 - (ice ? 62 : 0)) / 3), M = Math.min(112, 100 + e / 6), cl = (ice ? 400 : 338) + e, cr = 398 + e, xm = x0 + cl + G, cm = x1 - cr - G - xm, cx = xm + cm / 2, d = Math.min(cm / 2 - M / 2 - 10, 160), h2 = H1 + (ice ? S + 6 : 0), hm = H1 + G + h2, big = (k, bx, by) => { r[k] = R(bx, by, M, M); };
+    card('gMain', xm, y, cm, hm); const ya = y + T + 4 + (hm - T - 8) * .25, yb = y + T + 4 + (hm - T - 8) * .75;
+    big('ax0', cx - d, ya); big('ax1', cx + d, ya); r.dial = R(cx, ya, 104, 104); big('en0', cx - d, yb); big('en1', cx + d, yb); r.gauge = R(cx, yb, Math.min(162, 2 * d - M - 6), 92);
+    card('gGear', x0, y, cl, H1); line(['lg0', 'lg1', 'lg2'], x0, cl, y + cy1); brakes(x0, y + H1 + G, cl, h2);
+    card('gFlaps', x1 - cr, y, cr, H1); line(['fl0', 'fl1', 'fl2', 'fl3'], x1 - cr, cr, y + cy1); card('gRadio', x1 - cr, y + H1 + G, cr, h2); line(['ra0', 'ra1', 'ra2'], x1 - cr, cr, y + H1 + G + cy1);
+    y += hm + G; if (anyX) { extras(x0, y, LW - 16); y += H1 + G; }
+    const cc = full ? 400 : 0, tw = full ? (LW - 16 - cc - 2 * G) / 2 : Math.min(460, LW / 2 - 12);
+    if (full) { const xc = x0 + tw + G; card('gCoffee', xc, y, cc, H1); line(['co0', 'co1', 'co2'], xc, 292, y + cy1, 94); r.coffee = { x: xc + 100, y: y + 5, w: 120, h: 24 }; r.rerolls = R(xc + 344, y + cy1, 96, 60); }
+    r.trayP = { x: x0, y: y + T, w: tw, h: H1 - T }; r.trayC = { x: x1 - tw, y: y + T, w: tw, h: H1 - T };
+    r.ch = y + H1 + 8;
   } else {
-    const ice = !!mods.ice, wh = sceneH || 116, coffeeRow = !lad || lad >= 6;
-    r.appr = { x: 14, y: 8, w: LW - 28, h: wh }; r.alt = { x: 14, y: wh + 10, w: LW - 28, h: 58 };
-    const A = wh + 10 + 58 + 10 + 48, B = A + 104;
-    slot('ax0', 230, A); slot('ax1', 570, A); r.dial = R(400, A, 120, 120);
-    slot('en0', 230, B); slot('en1', 570, B); r.gauge = R(400, B + 4, 230, 96);
-    // pilot column (left) / co-pilot column (right): eight slots across the 800 wide panel, kept 9 units in from the edges so a glow is never cut off
-    const P1 = B + 104, P2 = P1 + 100, X = i => 57 + 98 * i;
-    slot('ra0', X(0), P1); slot('lg0', X(1), P1); slot('lg1', X(2), P1); slot('lg2', X(3), P1);
-    if (ice) { for (let i = 0; i < 4; i++) { slot('it' + i, X(i), P2); slot('ib' + i, X(i), P2 + 100); } }
-    else { slot('br0', X(0), P2); slot('br1', X(1), P2); slot('br2', X(2), P2); }
-    if (!lad || lad >= 5) r.brk = ice ? R(X(3) + 48 + 80, P2 + 100, 150, 84) : R(X(2) + 48 + 80, P2, 150, 84);   // two lines ("Brakes" over the value) in their own box, clear of the brake slots
-    slot('fl0', X(4), P1); slot('fl1', X(5), P1); slot('fl2', X(6), P1); slot('fl3', X(7), P1);
-    slot('ra1', X(6), P2); slot('ra2', X(7), P2);
-    const R3 = P2 + (ice ? 200 : 100); let C2 = R3;
-    if (mods.kero) slot('ke', X(5), P2);
-    if (mods.intern) { slot('in0', X(1), R3); slot('in1', X(6), R3); r.tokens = { x: 220, y: R3 - 22, w: 360, h: 44 }; C2 = R3 + 100; }
-    if (coffeeRow) { slot('co0', 290, C2); slot('co1', 400, C2); slot('co2', 510, C2); r.coffee = R(400, C2 + 62, 300, 24); r.rerolls = R(680, C2 + 6, 150, 60); }
-    const fuel = mods.kero || mods.leak;
-    if (mods.wind) r.wind = fuel ? R(58, C2, 84, 84) : R(110, C2, 90, 90);
-    if (fuel) r.fuel = { x: mods.wind ? 106 : 14, y: C2 - 13, w: mods.wind ? 128 : 220, h: 26 };   // in the coffee row, clear of the tray labels
-    const T = (coffeeRow ? C2 : C2 - 100) + 140 + (coffeeRow ? 0 : 0); r.ch = T + 64;
-    const wm = 490, wo = 292, th = 124; if (me === 0) { r.trayP = { x: 8, y: T - 62, w: wm, h: th }; r.trayC = { x: 8 + wm + 6, y: T - 62, w: wo, h: th }; } else if (me === 1) { r.trayP = { x: 8, y: T - 62, w: wo, h: th }; r.trayC = { x: 8 + wo + 6, y: T - 62, w: wm, h: th }; } else { r.trayP = { x: 8, y: T - 62, w: 388, h: th }; r.trayC = { x: 404, y: T - 62, w: 388, h: th }; }
-    r.lw = LW; r.lh = r.ch;
+    const M = 112, hm = H1 + M - S, cm = y + T + inn + M / 2, big = (k, bx) => { r[k] = R(bx, cm, M, M); };
+    card('gMain', x0, y, LW - 16, hm); big('ax0', 74); r.dial = R(203, cm, 118, 118); big('ax1', 332); big('en0', 468); r.gauge = R(597, cm, 142, 88); big('en1', 726); y += hm + G;
+    const wl = 330; card('gGear', x0, y, wl, H1); line(['lg0', 'lg1', 'lg2'], x0, wl, y + cy1, 104); const xr = x0 + wl + G; card('gFlaps', xr, y, x1 - xr, H1); line(['fl0', 'fl1', 'fl2', 'fl3'], xr, x1 - xr, y + cy1, 108); y += H1 + G;
+    const h2 = H1 + (ice ? S + 6 : 0), wb = ice ? 420 : wl + 60, xq = x0 + wb + G; brakes(x0, y, wb, h2); card('gRadio', xq, y, x1 - xq, h2); line(['ra0', 'ra1', 'ra2'], xq, x1 - xq, y + cy1, 108); y += h2 + G;
+    if (full) { const side = (fuel || mods.wind) && !mods.intern, wc = side ? 420 : LW - 16; card('gCoffee', x0, y, wc, H1); line(['co0', 'co1', 'co2'], x0, side ? 312 : 480, y + cy1, 124); r.coffee = side ? { x: 130, y: y + 6, w: 180, h: 24 } : { x: 470, y: y + cy1 - 14, w: 160, h: 28 }; r.rerolls = side ? R(370, y + cy1, 100, 60) : R(710, y + cy1, 150, 60); if (side) extras(x0 + wc + G, y, LW - 16 - wc - G); y += H1 + G; }
+    if (full && mods.intern) { extras(x0, y, LW - 16); y += H1 + G; }
+    const ty = y + 28, wm = 490, wo = 288, th = 124; if (me === 0) { r.trayP = { x: x0, y: ty, w: wm, h: th }; r.trayC = { x: x1 - wo, y: ty, w: wo, h: th }; } else if (me === 1) { r.trayP = { x: x0, y: ty, w: wo, h: th }; r.trayC = { x: x1 - wm, y: ty, w: wm, h: th }; } else { r.trayP = { x: x0, y: ty, w: 388, h: th }; r.trayC = { x: 404, y: ty, w: 388, h: th }; }
+    r.ch = ty + th + 8;
   }
+  if (lad === 4) { r.gBrakes = null; r.brk = null; }
+  r.lw = LW; r.lh = r.ch;
   return r;
 }
 function layout(W, H, opt) {
   opt = opt || {}; W = Math.max(60, W); H = Math.max(60, H);
   const mode = opt.mode || (W / H >= 1.08 ? 'L' : 'P');
   let LW, minH, maxH;
-  if (mode === 'L') { LW = 1120; minH = 300; maxH = 3000; } else { LW = 800; minH = 300; maxH = 3000; }
+  if (mode === 'L') { LW = Math.round(clamp(650 * W / H, opt.mods && opt.mods.ice ? 1180 : 1120, 1400)); minH = 300; maxH = 3000; } else { LW = 800; minH = 300; maxH = 3000; }
   // widest scale that fits: width-limited first, then height-limited
   let k = W / LW, LH = H / k;
   if (LH < minH) { k = H / minH; LH = minH; }
   if (LH > maxH) LH = maxH;
   const lw = LW;
   const lad = opt.lad || 0; let rl = build(mode, lw, LH, opt.mods || {}, opt.me, lad); const r = {};
-  if (rl.ch > LH + .5) { LH = rl.ch; k = Math.min(k, H / LH); rl = build(mode, lw, LH, opt.mods || {}, opt.me, lad); }
+  if (rl.gMain && rl.ch > LH + .5) rl = build(mode, lw, LH, opt.mods || {}, opt.me, lad, 0, Math.max(-6, (LH - rl.ch) / 8));   // a low board: the cards close up before anything shrinks
+  if (rl.ch > LH + .5) { LH = rl.ch; k = Math.min(k, H / LH); if (!rl.gMain) rl = build(mode, lw, LH, opt.mods || {}, opt.me, lad); }
   // spare height goes first to the plane / approach window (the picture of where the flight stands), then the rows below open up
   { const base = mode === 'P' ? 116 : 100, maxX = mode === 'P' ? (lad === 1 ? 420 : lad === 2 ? 340 : lad === 3 ? 300 : lad ? 240 : 200) : 110;
     if (rl.ch && LH > rl.ch + 24) { const ex = Math.min(maxX, (LH - rl.ch - 10) * (lad ? .95 : .55)); if (ex > 8) { rl = build(mode, lw, LH, opt.mods || {}, opt.me, lad, base + ex); opt.sceneExtra = ex; } } }
   // portrait with spare height: open the rows up (the windows stay on top, everything below spreads) so the panel fills the screen instead of floating in it
-  if (mode === 'P' && rl.ch && LH > rl.ch + 20) {
+  if (rl.gMain && LH > rl.ch + 12) { const rows = mode === 'L' ? 6 : 8, g = Math.min(mode === 'L' ? 16 : 12, (LH - rl.ch - 4) / rows); rl = build(mode, lw, LH, opt.mods || {}, opt.me, lad, rl.appr.h, g); }
+  else if (mode === 'P' && rl.ch && LH > rl.ch + 20) {
     const A0 = rl.alt.y + rl.alt.h + 6, f = Math.min(1.34, (LH - A0) / (rl.ch - A0)); if (f > 1.02) { for (const n of Object.keys(rl)) { const q = rl[n]; if (q && typeof q === 'object' && n !== 'appr' && n !== 'alt') { const cy = q.y + q.h / 2; q.y = A0 + (cy - A0) * f - q.h / 2; } } rl.ch = A0 + (rl.ch - A0) * f; rl.lh = rl.ch; }
   }
   if (rl.ch) LH = Math.min(LH, rl.ch); const oy = (H - LH * k) / 2, ox = (W - lw * k) / 2;
   for (const n of Object.keys(rl)) { const q = rl[n]; if (q && typeof q === 'object') r[n] = { x: ox + q.x * k, y: oy + q.y * k, w: q.w * k, h: q.h * k }; }
   return { mode, k, ox, oy, lw, lh: LH, r, die: 72 * k, logical: rl, W, H };
 }
-FA.layout = layout; FA.layoutLogical = (mode, LH, mods, me, lad, sceneH) => build(mode, mode === 'L' ? 1120 : 800, LH, mods || {}, me, lad, sceneH);
+FA.layout = layout; FA.layoutLogical = (mode, LH, mods, me, lad, sceneH) => build(mode, mode === 'L' ? (mods && mods.ice ? 1180 : 1120) : 800, LH, mods || {}, me, lad, sceneH);
 if (typeof module === 'object' && module.exports) module.exports = FA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

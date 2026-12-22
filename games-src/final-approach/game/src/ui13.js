@@ -7,7 +7,7 @@ const preImg = f => { if (IMG_OK[f] !== undefined) return; IMG_OK[f] = 0; const 
 let tblCur = '', tblTex = null;
 function pxFitBg() {
   const s = PX.bgS; if (!s) return;
-  if (!tblTex) { s.width = PX.w; s.height = PX.h; s.x = 0; s.y = 0; return; }
+  if (!tblTex || !(tblTex.width > 1)) { s.width = PX.w; s.height = PX.h; s.x = 0; s.y = 0; return; }
   const tw = tblTex.width, th = tblTex.height, k = Math.max(PX.w / tw, PX.h / th);   // cover: the desk keeps its shape
   s.width = tw * k; s.height = th * k; s.x = (PX.w - s.width) / 2; s.y = (PX.h - s.height) / 2;
 }

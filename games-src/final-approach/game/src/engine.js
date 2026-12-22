@@ -105,6 +105,7 @@ function newGame(o) {
     const q = o.pre; for (const g of ['lg', 'fl', 'br']) if (q[g]) G.pl.sw[g] = q[g].slice(0, G.pl.sw[g].length).map(x => x ? 1 : 0);
     G.pl.aeroB = 4 + G.pl.sw.lg.reduce((a, b) => a + b, 0); G.pl.aeroO = 8 + G.pl.sw.fl.reduce((a, b) => a + b, 0);
     if (q.rr) G.rrHand = Math.min(q.rr | 0, D.rerollTotal); if (q.coffee) G.coffee = Math.min(q.coffee | 0, D.coffeeMax);
+    if (Array.isArray(q.opens)) G.opens = q.opens;   // the first flight: which spaces join in which round (startRound)
     if (Array.isArray(q.script)) G.script = q.script; if (Array.isArray(q.rrScript)) G.rrScript = q.rrScript;
   }
   if (lad === 5) G.pl.sw.br[0] = 1;
@@ -119,6 +120,7 @@ function newGame(o) {
 // ---------- round flow ----------
 function startRound(G) {
   const row = altRow(G);
+  if (G.opens) G.keys = [].concat(...G.opens.slice(0, G.round + 1));
   G.first = row[1]; G.turn = G.first; G.phase = 'brief'; G.ready = [false, false]; G.say = [[], []]; G.slots = {}; G.pend = null; G.speed = -1;
   G.fl = { antic: false, sync: false, wt: false, keroUsed: false };
   for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) G.dice[s][i].u = true;
