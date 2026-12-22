@@ -134,13 +134,13 @@ Things and rules: how many are in with the published number and function. A box 
 | meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
 | meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
 | meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| doorkick-dungeon | The base box | 5 of 15 | 196 of 214 | 25 | 0 | 3 | 0 | incomplete |
-| doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 10 | 0 | 4 | 0 | incomplete |
-| doorkick-dungeon | Songs and Small Folk | 3 of 12 | 5 of 7 | 9 | 0 | 2 | 0 | incomplete |
-| doorkick-dungeon | Saddle Up | 2 of 12 | 9 of 16 | 10 | 0 | 7 | 0 | incomplete |
-| doorkick-dungeon | Wild Things | 4 of 13 | 10 of 18 | 9 | 0 | 8 | 0 | incomplete |
+| doorkick-dungeon | The base box | 15 of 15 | 214 of 218 | 4 | 0 | 0 | 0 | incomplete |
+| doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 0 | 10 | 4 | 0 | incomplete |
+| doorkick-dungeon | Songs and Small Folk | 3 of 12 | 5 of 7 | 0 | 9 | 2 | 0 | incomplete |
+| doorkick-dungeon | Saddle Up | 2 of 12 | 10 of 16 | 1 | 10 | 5 | 0 | incomplete |
+| doorkick-dungeon | Wild Things | 4 of 13 | 11 of 18 | 1 | 9 | 6 | 0 | incomplete |
 | doorkick-dungeon | Beyond Level Ten | 0 of 3 | 0 of 17 | 0 | 0 | 20 | 0 | not started |
-| doorkick-dungeon | Shifting Cellars | 1 of 3 | 4 of 11 | 3 | 0 | 6 | 0 | incomplete |
+| doorkick-dungeon | Shifting Cellars | 1 of 3 | 4 of 11 | 1 | 2 | 6 | 0 | incomplete |
 | doorkick-dungeon | Stacked Decks | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
 | doorkick-dungeon | Hooves and Scales | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
 | doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |

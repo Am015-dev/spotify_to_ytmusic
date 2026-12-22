@@ -4,19 +4,19 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Door cards | 95 | 94 | part: the rest still has effects of our own; being replaced by the published ones | LIST |
-| Treasure cards | 73 | 74 | part: the rest still has effects of our own; being replaced by the published ones | LIST |
-| Races (3 kinds, 3 each) | 9 | 6 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
-| Classes (4 kinds, 3 each) | 12 | 6 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Door cards | 95 | 95 | in | LIST |
+| Treasure cards | 73 | 73 | in | LIST |
+| Races (3 kinds, 3 each) | 9 | 9 | in | PHOTO |
+| Classes (4 kinds, 3 each) | 12 | 12 | in | PHOTO |
 | Two-race and two-class cards | 4 | 4 | in | PHOTO |
 | Monsters | 37 | 37 | in | PHOTO |
-| Monster boosts | 6 | 5 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
-| Curses | 19 | 18 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
-| Other door cards | 8 | 5 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Monster boosts | 6 | 6 | in | PHOTO |
+| Curses | 19 | 19 | in | PHOTO |
+| Other door cards | 8 | 8 | in | PHOTO |
 | Level cards | 9 | 9 | in | PHOTO |
-| Items worn or carried | 38 | 35 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
-| One-shots | 23 | 21 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
-| Hireling, treasure pile, level thief | 3 | 2 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Items worn or carried | 38 | 38 | in | PHOTO |
+| One-shots | 23 | 23 | in | PHOTO |
+| Hireling, treasure pile, level thief | 3 | 3 | in | PHOTO |
 | Die | 1 | 1 | in | BOOK |
 | Players (from, to) | 3 to 6 | 3 to 6 | in | BOOK |
 
@@ -24,7 +24,7 @@
 |---|---|---|---|
 | Every hero starts at level 1. |  | in | logic-test.js 1 |
 | Every hero is dealt 4 door and 4 treasure cards. |  | in | logic-test.js 2 |
-| The deck has 94 door and 74 treasure cards (168 in all). |  | in | logic-test.js 3 |
+| The deck has 95 door and 73 treasure cards (168 in all). |  | in | logic-test.js 3 |
 | A new hero has no race (so is Human) and no class. |  | in | logic-test.js 4 |
 | Before the first turn heroes may play race, class and item cards. |  | in | logic-test.js 5 |
 | Turns pass to the player on the left (next seat). |  | in | logic-test.js 6 |
@@ -56,7 +56,7 @@
 | Level and treasure come only when the fight ends, then the monster is discarded. |  | in | logic-test.js 32 |
 | A monster enhancer adds to the monster's strength (Furious +5). |  | in | logic-test.js 33 |
 | A monster enhancer gives extra treasure if the monster is killed (Furious +1). |  | in | logic-test.js 34 |
-| Tiny (-5) cannot take a monster below level 1. |  | part: current book: combat strength may fall below 1; ours stops at 1 | logic-test.js 35 |
+| Tiny (-5) may push the strength of a monster below 1. |  | in | logic-test.js 35 |
 | Tiny takes away a treasure but never below 1. |  | in | logic-test.js 36 |
 | A monster enhancer is played on a monster in a fight, never outside one. |  | in | logic-test.js 37 |
 | A one-shot item gives its bonus to the hero side for this fight only (Zappy Dart +5). |  | in | logic-test.js 38 |
@@ -133,7 +133,7 @@
 | A Halfling sells ONE item for double price once per turn. |  | in | logic-test.js 109 |
 | The Halfling double price works only once per turn. |  | in | logic-test.js 110 |
 | Dwarf hand limit is 6 cards, not 5. |  | in | logic-test.js 111 |
-| A Porter allows one extra Big item. |  | part: current card: carries and uses any one extra item, +1, and may be sent away to escape a monster | logic-test.js 112 |
+| A Porter adds 1 and holds one extra item, even one the hero could not use, outside hands and the Big limit. |  | in | logic-test.js 112 |
 | A Go-Up-A-Level card gives one level. |  | in | logic-test.js 113 |
 | A Go-Up-A-Level card cannot take anyone to level 10. |  | in | logic-test.js 114 |
 | A Go-Up-A-Level card may be played on another player. |  | in | logic-test.js 115 |
@@ -170,7 +170,7 @@
 | Hen Hat Hex applies to a run-away roll. |  | in | logic-test.js 146 |
 | Tax Collector: every player pays an item of equal value or loses all items and a level. |  | in | logic-test.js 147 |
 | Grabby Neighbours: the players on each side take a random card from your hand. |  | in | logic-test.js 148 |
-| Spiteful Mirror: no weapon bonus in the next fight only. |  | part: current card: only armor still counts | logic-test.js 149 |
+| Spiteful Mirror: in the next fight only armor still gives its bonus. |  | in | logic-test.js 149 |
 | A curse played on someone is discarded after it takes effect (not kept). |  | in | logic-test.js 150 |
 | Ring of Undoing cancels a curse (the victim is asked). |  | in | logic-test.js 151 |
 | Lucky Flip-Flops block curses you kick open, but not curses other players play. |  | in | logic-test.js 152 |
@@ -194,7 +194,7 @@
 | Pharaoh: fleeing costs 2 levels (above level 3) even when you get away. |  | in | logic-test.js 170 |
 | Forum Troll / Pixie / Skygrif: others take items from you; the Nameless Dread kills all but a Wizard. |  | in | logic-test.js 171 |
 | Warrior Berserking: discard up to 3 cards, +1 each in the fight. |  | in | logic-test.js 172 |
-| Wizard Flight: discard up to 3 cards, +1 each to run away. |  | part: current card: discarded after the roll, not before | logic-test.js 173 |
+| Wizard Flight: after the roll discard up to 3 cards, +1 each to run away. |  | in | logic-test.js 173 |
 | Wizard Charm needs the whole hand and at least 3 cards. |  | in | logic-test.js 174 |
 | Wizard Charm with 3+ cards: discards the whole hand, takes the monster's treasure but no level. |  | in | logic-test.js 175 |
 | Thief Backstab: discard a card to give a player in a fight -2, once per victim per fight. |  | in | logic-test.js 176 |
@@ -203,18 +203,18 @@
 | Thieves cannot steal a Big item. |  | in | logic-test.js 179 |
 | Cleric Turning: discard up to 3 cards, +3 each against Undead. |  | in | logic-test.js 180 |
 | Turning works only against Undead. |  | in | logic-test.js 181 |
-| Cleric Resurrection: instead of kicking, take the top door discard and discard a card from hand. |  | part: current card: for any face-up draw, doors and treasures, some or all of them | logic-test.js 182 |
+| Cleric Resurrection: instead of kicking, take the top door discard and discard a card from hand. |  | in | logic-test.js 182 |
 | A hero may hold only one class (a new class card replaces the old). |  | in | logic-test.js 183 |
 | A hero may hold only one race (a new race card replaces the old). |  | in | logic-test.js 184 |
 | Mixed Heritage allows two races. |  | in | logic-test.js 185 |
 | Double Major allows two classes. |  | in | logic-test.js 186 |
 | Mixed Heritage can only be played once you have a race. |  | in | logic-test.js 187 |
 | Elf: +1 to run away. |  | in | logic-test.js 188 |
-| Class and race cards may be dropped (discarded) at any time on your turn. |  | part: the book allows it at any time, in a fight too | logic-test.js 189 |
+| Class and race cards may be dropped (discarded) at any time on your turn. |  | part: on your own turn and in your own fight; the book says at any time | logic-test.js 189 |
 | Gone Fishing: all monsters leave and the fighter draws 2 treasures. |  | in | logic-test.js 190 |
 | Plus-One: the monster brings an identical date and both must be beaten. |  | in | logic-test.js 191 |
 | Smoke and Mirrors: swap a monster for another from your hand. |  | in | logic-test.js 192 |
-| Hug Juice: all monsters leave, no treasure. |  | part: current card: you may still loot the room | logic-test.js 193 |
+| Hug Juice: all monsters leave, no treasure, but the room may still be looted. |  | in | logic-test.js 193 |
 | Parrotify Potion: monster leaves, you take its treasure, no level. |  | in | logic-test.js 194 |
 | Not-My-Problem Potion: another player takes over the fight and its rewards. |  | in | logic-test.js 195 |
 | Mirror Twin: doubles your strength when fighting alone. |  | in | logic-test.js 196 |
@@ -224,18 +224,22 @@
 | Sticky Paste: a hero who gets away must roll again. |  | in | logic-test.js 200 |
 | Porter can be played at any time, even in a fight. |  | in | logic-test.js 201 |
 | Charity to tied lowest players is split as evenly as possible: the next card goes to whoever has had fewer. |  | in | logic-test.js 202 |
-| Halfling: no minus to run; after a failed first roll discard a card and roll once more |  | missing |  |
-| The hero who runs chooses the order of the monsters |  | part: always in the order they arrived |  |
-| A helper may be paid with items you carry, not only with treasures |  | part: only a number of treasures can be promised |  |
-| You and the helper agree who picks treasure first |  | part: the helper always takes the promised number first |  |
-| Treasure is drawn face up when somebody helped, face down when you won alone |  | part: treasure always goes to the hand unseen; the log names the number |  |
+| Halfling: no minus to run; after a failed first roll discard a card and roll once more |  | in | rules-test.js halfling has no minus to run and may roll twice |
+| The hero who runs chooses the order of the monsters |  | in | rules-test.js you choose which monster to run from first |
+| A helper may be paid with items you carry, not only with treasures |  | in | rules-test.js a helper can be paid with an item |
+| You and the helper agree who picks treasure first |  | part: the helper always picks first; the order cannot be bargained | rules-test.js the helper picks the promised treasure |
+| Treasure is drawn face up when somebody helped, face down when you won alone |  | in | rules-test.js the helper picks the promised treasure |
 | Items may be traded at any time outside a fight, not only on your own turn |  | part: only on your own turn |  |
-| Cards that pay for a power may come from the table too, not only from the hand |  | part: only from the hand |  |
-| A forced helper may leave when the fight is for the win; nobody can be forced to help you win |  | missing |  |
+| Cards that pay for a power may come from the table too, not only from the hand |  | in | rules-test.js powers may be paid with a card from the table |
+| A forced helper may leave when the fight is for the win; nobody can be forced to help you win |  | in | rules-test.js kneepads bind only higher levels, never for the win |
 | A treasure may be put on the table as soon as you get it, also by the helper |  | part: at once on your own turn; a helper waits for the next own turn |  |
-| The body: a hireling and a cheat card lie apart from the item they hold and can be looted one by one |  | part: cheat cards are thrown away, not looted |  |
+| The body: a hireling and a cheat card lie apart from the item they hold and can be looted one by one |  | in | rules-test.js a cheat card is looted apart from its item |
 | A monster boost also counts for its double, whatever the order they are played in |  | in | rules-test.js plus-one doubles the monster |
-| Undead from the hand may join a fight with undead without a guest card |  | missing |  |
+| Undead from the hand may join a fight with undead without a guest card |  | in | rules-test.js undead from the hand join undead without a guest card |
+| Cleric: treasure won with a helper may come from the top of the discards, one card paid for each |  | in | rules-test.js cleric takes won treasure from the discards |
+| A hireling may be sent away to escape a lost fight; the item it holds goes too |  | in | rules-test.js porter takes the fall and his item goes with him |
+| A hireling that is killed leaves its item with you |  | in | rules-test.js firing a porter leaves his item with you |
+| The sousaphone: +3 to run and a treasure for getting away |  | in | rules-test.js sousaphone: +3 to run, a treasure when you get away |
 
 ### Orcs at the Door (2002, off by default): incomplete
 
@@ -243,16 +247,16 @@
 |---|---|---|---|---|
 | Copies of cards from the base box and earlier sets | 15 | 15 | in | LIST |
 | Orc cards | 4 | 4 | in | PHOTO |
-| Monsters | 27 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Monster boosts and moods | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Curses | 11 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Other door cards | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Items | 23 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Item boosters | 1 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| One-shots | 8 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Other treasures | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Blank cards (2 doors, 2 treasures) | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monsters | 27 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monster boosts and moods | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Curses | 11 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Other door cards | 3 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Items | 23 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Item boosters | 1 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| One-shots | 8 | 1 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Level cards | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Other treasures | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Blank cards (2 doors, 2 treasures) | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -270,15 +274,15 @@
 |---|---|---|---|---|
 | Copies of cards from the base box and earlier sets | 16 | 16 | in | LIST |
 | Gnome and Bard cards | 10 | 10 | in | PHOTO |
-| Monsters | 27 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Monster boosts | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Curses | 8 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Other door cards | 1 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Items | 17 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Item boosters | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| One-shots | 12 | 3 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Other treasures | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monsters | 27 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monster boosts | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Curses | 8 | 1 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Other door cards | 1 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Items | 17 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Item boosters | 3 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| One-shots | 12 | 3 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Level cards | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Other treasures | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -296,24 +300,24 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Copies of cards from the base box and earlier sets | 18 | 18 | in | LIST |
-| Steeds | 9 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Hirelings | 14 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Monsters | 27 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Monster boosts | 8 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Curses | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Items | 12 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Boosters for items, steeds and hirelings | 8 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| One-shots | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Level cards | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Other treasures | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Steeds | 9 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Hirelings | 14 | 1 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monsters | 27 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monster boosts | 8 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Curses | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Items | 12 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Boosters for items, steeds and hirelings | 8 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| One-shots | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Level cards | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Other treasures | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | No hirelings in the turn order of the base box beyond one porter | replaces: A hireling is played at any time, also in a fight; one at a time | in | x-test.js |
 | Losing a fight means rolling the die | adds: Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper | in | x-test.js |
-| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | missing |  |
-| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | missing |  |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | part: the Porter does; the hirelings of this set do not yet | logic-test.js 112 |
+| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | in | rules-test.js porter takes the fall, firing a porter |
 | A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
 | A mishap hits what you have | exception: It touches a hireling only when it says so | in | x-test.js |
 | A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | missing |  |
@@ -334,15 +338,15 @@
 | Copies of cards from the base box and earlier sets | 13 | 13 | in | LIST |
 | Ranger cards | 6 | 6 | in | PHOTO |
 | Steeds | 2 | 2 | in | PHOTO |
-| Hirelings | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Monsters | 27 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Monster boosts | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Curses | 9 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Items | 25 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Boosters for items and steeds | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| One-shots | 9 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Other treasures | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Hirelings | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monsters | 27 | 1 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monster boosts | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Curses | 9 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Items | 25 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Boosters for items and steeds | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| One-shots | 9 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Level cards | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Other treasures | 3 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -350,8 +354,8 @@
 | A monster is fought or fled from | adds: Ranger: tame it instead; discard as many cards as it has treasures, and your old steed; no level, no treasure; it is your steed with that number as bonus | in | x-test.js |
 | No hirelings in the turn order of the base box beyond one porter | replaces: A hireling is played at any time, also in a fight; one at a time | in | x-test.js |
 | Losing a fight means rolling the die | adds: Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper | in | x-test.js |
-| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | missing |  |
-| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | missing |  |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | part: the Porter does; the hirelings of this set do not yet | logic-test.js 112 |
+| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | in | rules-test.js porter takes the fall, firing a porter |
 | A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
 | A mishap hits what you have | exception: It touches a hireling only when it says so | in | x-test.js |
 | A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | missing |  |
@@ -398,8 +402,8 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Dungeons | 20 | 4 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
-| Portals (8 kinds, 2 each) | 16 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Dungeons | 20 | 4 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Portals (8 kinds, 2 each) | 16 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
 | All cards of the set | 36 | 36 | in | LIST |
 
 | Rule | Change by this box | State | Test |
