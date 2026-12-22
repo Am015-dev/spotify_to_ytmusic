@@ -25,6 +25,19 @@
       var t = e.detail && e.detail.type;
       if (innerWidth < 600 && (t === 'start' || t === 'retry')) setTimeout(function () { var b = document.querySelector('.gxst-card .gxst-ib[aria-label="Minimise"]'); if (b) b.click(); }, 0);
     });
+    var seen = '';
+    setInterval(function () {
+      var st = lessonStep(), t = st && document.querySelector(st[0]), r = t && t.getBoundingClientRect(), now = GXST_LESSON() ? (r ? st[0] + st[1] + (r.left | 0) + ',' + (r.top | 0) : '-') : '';
+      if (now !== seen) { seen = now; if (now) placeFinger(); else showFinger(null); }
+    }, 250);
+    // a tap on open sea or on the wrong card says why, and what to tap instead
+    document.addEventListener('click', function (e) {
+      var s = GXST_LESSON(), st = lessonStep(), hit = e.target.closest && e.target.closest('#map, #hand .cd');
+      if (!st || !hit || (hit.id === 'map' && e.target.closest('.col,[data-r],[data-c],[data-p]'))) return;
+      var t = document.querySelector(st[0]); if (!t || t.contains(e.target) || e.target.contains(t)) return;
+      setTimeout(function () { banner(s.no + ' ' + st[1], t); }, 0);
+    }, true);
+    addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'win' || t === 'fail') { closeSheet(); hideNote(); showFinger(null); } });
     // ?lesson=<id>: start that lesson directly (after the page has loaded, so the title screen does not cover it)
     var m = /[?&]lesson=([^&#]+)/.exec(location.search);
     if (m) {

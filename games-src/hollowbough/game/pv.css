@@ -543,3 +543,5 @@ html.ph .gx-bar .gxst-q{width:0;min-width:0;padding:0;border:0;overflow:hidden} 
 .gxh-bub[data-phase=prepare]{top:auto!important;bottom:54px!important;left:8px!important;right:8px!important;width:auto!important;max-width:none!important}
 .gxh-bub[data-phase=prepare] .gxh-arr{left:50%!important;top:auto!important;bottom:-8px!important;right:auto!important;transform:rotate(225deg)}
 }
+#bd.pv.lsn-done .strip.hand,#bd.pv.lsn-done .pv-tabs{display:none!important}
+body:has(#bd.lsn-done) #rivalhold .rh{min-height:56px}
