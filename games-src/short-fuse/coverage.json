@@ -1,0 +1,1789 @@
+{
+ "slug": "short-fuse",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2024,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Blue wires (values 1-12, four each)",
+     "published": 48,
+     "ours": 48,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R1"
+    },
+    {
+     "what": "Red wires (1.5 to 11.5)",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R1 R2"
+    },
+    {
+     "what": "Yellow wires (1.1 to 11.1)",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R1 R2"
+    },
+    {
+     "what": "Board",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R23 (dial on it)"
+    },
+    {
+     "what": "Detonator dial",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R23 R66"
+    },
+    {
+     "what": "Wire stands",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R11"
+    },
+    {
+     "what": "Info tokens (2 per value 1-12, 2 yellow)",
+     "published": 26,
+     "ours": 26,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R4"
+    },
+    {
+     "what": "Validation tokens",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R59 R61"
+    },
+    {
+     "what": "Markers (4 yellow, 3 red, blank side and question side)",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R15 R16"
+    },
+    {
+     "what": "Equal tag",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R75 R76"
+    },
+    {
+     "what": "Not-equal tag",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R73 R76"
+    },
+    {
+     "what": "Equipment cards, base values 1-12",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R5 R73-R98"
+    },
+    {
+     "what": "Equipment: extra card opened by a yellow pair",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R99 R100"
+    },
+    {
+     "what": "Equipment: double-number cards (2, 3, 9, 10, 11)",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R101-R107"
+    },
+    {
+     "what": "Character cards in the open box (captain + 4)",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R6"
+    },
+    {
+     "what": "Character cards from a sealed box (other personal tools)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R124-R128"
+    },
+    {
+     "what": "Constraint cards A-L",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R129-R140"
+    },
+    {
+     "what": "Challenge cards 1-10",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R142-R157"
+    },
+    {
+     "what": "Number cards 1-12",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js 9, 15, 26, 47"
+    },
+    {
+     "what": "Order card (two sides: need 2 / need 4)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js 9 and 16"
+    },
+    {
+     "what": "Robot standee",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js 43, 53, 59"
+    },
+    {
+     "what": "Hero standee (last job)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test game/rules-test.js 66"
+    },
+    {
+     "what": "Two-floor bunker card",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js 66"
+    },
+    {
+     "what": "Unsorted-wire X tokens",
+     "published": "not public",
+     "ours": "as needed",
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "count not printed; searched rule book and card scans. Behaviour built (test game/rules-test.js 20, 35)"
+    },
+    {
+     "what": "Even/odd tokens",
+     "published": "not public",
+     "ours": "as needed",
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "count not printed; same search. Behaviour built (test game/rules-test.js 21)"
+    },
+    {
+     "what": "x1/x2/x3 count tokens",
+     "published": "not public",
+     "ours": "as needed",
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "count not printed; same search. Behaviour built (test game/rules-test.js 24)"
+    },
+    {
+     "what": "Oxygen tokens",
+     "published": "not public",
+     "ours": "as needed",
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "count not printed; job cards imply at least 30. Behaviour built (test game/rules-test.js 44, 49, 63)"
+    },
+    {
+     "what": "Mission cards in the open box (1-8)",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test logic-test.js R7; per job rows below"
+    },
+    {
+     "what": "Mission cards in sealed boxes (9-66)",
+     "published": 58,
+     "ours": 58,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job scenarios (all but 25); per job rows below"
+    },
+    {
+     "what": "Sealed surprise boxes",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "no boxes to open: cards and tools arrive by job number (9, 31, 55)"
+    },
+    {
+     "what": "Rule stickers (spots A, B, C in the rule book)",
+     "published": 3,
+     "ours": 3,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "all three effects built; B and A tested (R100, R124); no test that double cards stay out before job 55"
+    },
+    {
+     "what": "Resealable bags",
+     "published": 8,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "storage only, nothing to simulate"
+    },
+    {
+     "what": "Rule book",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "our own rules pages (game/rules.js), own words"
+    },
+    {
+     "what": "Audio tracks of the sound jobs (19, 30, 42, 54, 66)",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "our own timed text prompts, taken from a machine transcription of moderate accuracy"
+    },
+    {
+     "what": "Job 1: Boot Camp I",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R12"
+    },
+    {
+     "what": "Job 2: Boot Camp II",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R13"
+    },
+    {
+     "what": "Job 3: Boot Camp III",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R14"
+    },
+    {
+     "what": "Job 4: Field Day One",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R15"
+    },
+    {
+     "what": "Job 5: Field Day Two",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "no test of its wire mix (R7 only starts it at 2-5 players)"
+    },
+    {
+     "what": "Job 6: Field Day Three",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "no test of its wire mix (R7 only starts it at 2-5 players)"
+    },
+    {
+     "what": "Job 7: Last Lesson",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "no test of its wire mix (R7 only starts it at 2-5 players)"
+    },
+    {
+     "what": "Job 8: Graduation",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test logic-test.js R16"
+    },
+    {
+     "what": "Job 9: Pecking Order",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 9"
+    },
+    {
+     "what": "Job 10: No Coffee Today",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 10; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 11: Colourblind",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 11"
+    },
+    {
+     "what": "Job 12: Paperwork",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 12"
+    },
+    {
+     "what": "Job 13: Triple Trouble",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 13; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 14: The Rookie",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 14; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 15: Garbled Orders",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 15; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 16: Same Again",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 16"
+    },
+    {
+     "what": "Job 17: Fibber",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 17"
+    },
+    {
+     "what": "Job 18: Searchlight",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 18; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 19: Cave Lair",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "timed text prompts in place of the sound track; timing from machine transcription"
+    },
+    {
+     "what": "Job 20: Odd One Out",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 20"
+    },
+    {
+     "what": "Job 21: Even Stevens",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 21; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 22: Ruled Out",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 22"
+    },
+    {
+     "what": "Job 23: Small Town",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 23; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 24: Head Count",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 24; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 25: Big Ears",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "no test; the \"no numbers out loud\" rule has nothing to enforce on screen"
+    },
+    {
+     "what": "Job 26: Dwindling Options",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 26; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 27: Putty",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 27"
+    },
+    {
+     "what": "Job 28: Butterfingers",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 28"
+    },
+    {
+     "what": "Job 29: Read My Mind",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 29"
+    },
+    {
+     "what": "Job 30: No Brakes",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "timed text prompts in place of the sound track; timing from machine transcription"
+    },
+    {
+     "what": "Job 31: Handicap",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 31"
+    },
+    {
+     "what": "Job 32: Clown Tricks",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 32"
+    },
+    {
+     "what": "Job 33: High Roller",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 33"
+    },
+    {
+     "what": "Job 34: Mole Hunt",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 34"
+    },
+    {
+     "what": "Job 35: Hard-Wired",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 35"
+    },
+    {
+     "what": "Job 36: Beach Panic",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 36"
+    },
+    {
+     "what": "Job 37: Moving Goalposts",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 37"
+    },
+    {
+     "what": "Job 38: Blind Spot",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 38; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 39: The Noble Four",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 39; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 40: Tower Block",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 40"
+    },
+    {
+     "what": "Job 41: Snare Tango",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 41; 41 also fuse start; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 42: Big Top",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "timed text prompts in place of the sound track; timing from machine transcription"
+    },
+    {
+     "what": "Job 43: Robo-Pal",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 43; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 44: Deep Dive",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 44; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 45: Volunteers",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 45; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 46: Lucky Sevens",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 46; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 47: Mental Math",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 47; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 48: Yellow Trio",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 48; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 49: Bottle Post",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 49; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 50: Lights Out",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 50"
+    },
+    {
+     "what": "Job 51: Yes, Boss!",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 51"
+    },
+    {
+     "what": "Job 52: Two-Faced",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 52; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 53: Robo-Rogue",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 53; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 54: Red Tide",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "timed text prompts in place of the sound track; timing from machine transcription; music-only stretches unknown"
+    },
+    {
+     "what": "Job 55: Dare Board",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 55"
+    },
+    {
+     "what": "Job 56: Haywire",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 56; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 57: Self-Destruct",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 57; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 58: Probe Party",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 58"
+    },
+    {
+     "what": "Job 59: Robot Guide",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 59; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 60: Dare Board Again",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 60"
+    },
+    {
+     "what": "Job 61: Pass It On",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 61; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 62: Meteor Run",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 62"
+    },
+    {
+     "what": "Job 63: Unsinkable",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 63"
+    },
+    {
+     "what": "Job 64: Double Haywire",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 64; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 65: Hot Potato",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test game/rules-test.js job 65; holds our reading of a point the card leaves open (missions.json gaps)"
+    },
+    {
+     "what": "Job 66: Bunker Showdown",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "timed text prompts in place of the sound track; timing from machine transcription"
+    },
+    {
+     "what": "Per-job two-player wire mixes and removed equipment",
+     "published": "not public",
+     "ours": "built",
+     "state": "part",
+     "source": "PHOTO",
+     "note": "built from the card scans (MISSION_SETUP); no test compares every job with the card"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Players 2 to 5",
+     "state": "in",
+     "test": "logic-test.js R7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stands: 2 players take two each; 3 players: captain two, others one; 4-5 one each",
+     "state": "in",
+     "test": "logic-test.js R8 R9 R10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two stands count as one hand (cuts, opening token)",
+     "state": "in",
+     "test": "logic-test.js R20 R55",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Training jobs 1-3 use only low blue values and limited red/yellow ranges",
+     "state": "in",
+     "test": "logic-test.js R12 R13 R14",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Red/yellow \"exactly N\": values shown with markers",
+     "state": "in",
+     "test": "logic-test.js R15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Red/yellow \"N of M\": candidates marked with ?, rest set aside unseen",
+     "state": "in",
+     "test": "logic-test.js R16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Deal as evenly as possible, each stand sorted ascending; decimals only sort",
+     "state": "in",
+     "test": "logic-test.js R17 R19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Who gets the extra wires of an uneven deal",
+     "state": "ours",
+     "test": "logic-test.js R18",
+     "source": "BOOK",
+     "note": "book does not say; ours: turn order from the captain"
+    },
+    {
+     "rule": "One equipment card per player (none in jobs 1-2)",
+     "state": "in",
+     "test": "logic-test.js R21 R22",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Dial starts according to the player count",
+     "state": "in",
+     "test": "logic-test.js R23",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Captain takes the captain card, the others choose a character",
+     "state": "in",
+     "test": "logic-test.js R24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Opening info: captain first, clockwise, one token on an own blue wire, never yellow",
+     "state": "in",
+     "test": "logic-test.js R25 R26",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Captain role passes left before each new job or retry",
+     "state": "in",
+     "test": "logic-test.js R27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One action per turn, clockwise",
+     "state": "in",
+     "test": "logic-test.js R28 R29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A player with no wires is skipped",
+     "state": "in",
+     "test": "logic-test.js R30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dual cut: name a value you hold, point at one teammate wire",
+     "state": "in",
+     "test": "logic-test.js R35 R37 R38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dual cut success: both wires cut, stay in place; actor picks which own wire",
+     "state": "in",
+     "test": "logic-test.js R39 R40 R41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dual cut miss: dial advances, true token placed; own wire stays secret",
+     "state": "in",
+     "test": "logic-test.js R42 R45",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pointing at a red wire in a dual cut: bomb explodes",
+     "state": "in",
+     "test": "logic-test.js R36 R44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A wrong guess on purpose is allowed",
+     "state": "in",
+     "test": "logic-test.js R46",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Naming a value you do not hold (official answer: house penalty)",
+     "state": "ours",
+     "test": "logic-test.js R35",
+     "source": "BOOK",
+     "note": "we forbid the call"
+    },
+    {
+     "rule": "Info tokens run short (official answer)",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine takes tokens from a supply; no test of the empty-supply case"
+    },
+    {
+     "rule": "Solo cut only if you hold all remaining copies: 4, or the last 2; never 3",
+     "state": "in",
+     "test": "logic-test.js R51 R52 R53 R54",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Reveal own red wires when nothing else is left",
+     "state": "in",
+     "test": "logic-test.js R31 R32 R33",
+     "source": "BOOK",
+     "note": "made automatic at turn start"
+    },
+    {
+     "rule": "Yellow: cut like blue under one shared value; miss shows yellow token",
+     "state": "in",
+     "test": "logic-test.js R43 R47 R48 R56",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Validation token when all four of a value are cut",
+     "state": "in",
+     "test": "logic-test.js R59 R60 R61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win: all stands empty",
+     "state": "in",
+     "test": "logic-test.js R62 R34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lose: red cut or dial reaches the end; N-1 misses survived",
+     "state": "in",
+     "test": "logic-test.js R49 R63 R64 R65",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Equipment unlocks on the first two cut wires of its value; once per job",
+     "state": "in",
+     "test": "logic-test.js R67 R68 R69",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Equipment usable by anyone at any time unless the card says otherwise; several in a row",
+     "state": "in",
+     "test": "logic-test.js R70 R71 R72",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Value-probe card (two values) combines with two-, three-wire or whole-stand probe",
+     "state": "part",
+     "test": "logic-test.js R108",
+     "source": "BOOK",
+     "note": "two-wire pairing tested; no test with the three-wire or whole-stand probe"
+    },
+    {
+     "rule": "Character tool once per job; recharge card can restore",
+     "state": "in",
+     "test": "logic-test.js R122 R88 R114",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two-wire probe: either wire may match; holder picks if both do",
+     "state": "in",
+     "test": "logic-test.js R115 R116",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two-wire probe miss: one token on one of the two",
+     "state": "in",
+     "test": "logic-test.js R117",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two-wire probe with one red is safe; two reds explode; never yellow",
+     "state": "in",
+     "test": "logic-test.js R118 R119 R120 R121",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Red handling and miss token for three-wire and whole-stand probes",
+     "state": "part",
+     "test": "logic-test.js R111 R112",
+     "source": "BOOK",
+     "note": "our extension of the two-wire ruling"
+    },
+    {
+     "rule": "No talking about hands, memory or guesses; tactics and reminders allowed",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "no test; no chat on screen, computer players use only public facts (game/hidden-test.js)"
+    },
+    {
+     "rule": "Jobs may be played in any order (recommended in order); retry after failure with a new deal",
+     "state": "part",
+     "test": "logic-test.js R27",
+     "source": "BOOK",
+     "note": "no test of free job choice"
+    },
+    {
+     "rule": "Open the next sealed box after clearing the last job of the one before",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "no sealed boxes on screen; unlocks follow job numbers"
+    },
+    {
+     "rule": "Sound jobs can be played with the recording (web code on the card)",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "our own text prompts; see jobs 19, 30, 42, 54, 66"
+    },
+    {
+     "rule": "Solo play (not in the rule book)",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "computer teammates fill empty seats; a one-person variant is mentioned by listings only"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Extra job A: marked reds (job 67)",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Job card 67",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "New pieces needed (base pieces only)",
+     "published": 0,
+     "ours": 0,
+     "state": "in",
+     "source": "BOOK",
+     "note": "no new pieces; nothing to build. test logic-test.js R1"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: wires of one job are dealt from one shuffled pool",
+     "change": "All 48 blue, no yellow, and 2 red per stand (8 or 10) dealt face down, exactly two to each stand, before sorting",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Board markers show which reds are in play",
+     "change": "No red markers go on the board",
+     "kind": "removes",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Info tokens start in the supply",
+     "change": "Each owner lays beside each stand the number tokens matching the whole-number part of the two reds on it (red 2.5 gives a 2)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Opening info token per player",
+     "change": "Still placed, chosen from the tokens left in the supply",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A miss or the note card places a token",
+     "change": "If no token of that value is left, the value is said aloud and no token is placed",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Three pencil jobs (68-70)",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Job cards 68, 69, 70",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tracking sheet for job 68 (13 two-box rows)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Pencil (players supply)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "68 set-up: wire mix",
+     "change": "1 red, 4 yellow; a shared grid of 13 rows of two boxes (each blue value twice, two boxes for yellow pairs)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "68: a cut has no side effect",
+     "change": "After each cut pair, one box of that value must be ticked (cutter chooses which); a four-wire solo ticks both",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "68: the dial moves only on misses",
+     "change": "A completed row forces its printed effect: 6 rows push the dial on one step, 6 pull it back one, 1 row does nothing",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "68: the dial may not be turned past its start by the rewind card",
+     "change": "Being pushed back past the starting space also loses (as does reaching the end)",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "69 set-up: wire mix",
+     "change": "1 red, 2 yellow; five rows of five boxes holding each blue pair once or twice and the yellow pair",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any value you hold may be cut",
+     "change": "69: only a value that is the left-most unticked box of some row may be cut",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "69: solo cut",
+     "change": "A four-wire solo ticks both boxes even if only one is open; at least one must be open",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "69: finishing a row",
+     "change": "Makes one break cup usable; one cup is usable from the start",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "69/70: you must act",
+     "change": "At the start of your turn you may spend a usable cup to pass and name the next player; with no legal cut and no cup the dial advances 1",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "70 set-up",
+     "change": "1 red, 4 yellow; a map of 13 two-box nodes around a start square. After the opening tokens, the first player and the next two each draw one link from the start to a node",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any value you hold may be cut",
+     "change": "70: only values written in a node linked to the start (directly or through finished nodes); order inside a node is free",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "70: finishing a node",
+     "change": "The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "70: solo cut of four",
+     "change": "Both boxes of that value must be reachable",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "Pair job for two (71)",
+   "year": 2025,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Job card 71",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Heart-shaped position tokens",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "2 to 5 players",
+     "change": "Exactly 2 players (two stands each)",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wire mix and deal",
+     "change": "All blue, 1 red, 4 yellow; the yellows are dealt first, one face down to each stand",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up",
+     "change": "Each player puts their token beside one of their own stands",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Equipment count equals player count",
+     "change": "A real couple takes 1 or 2 cards picked by the digits of their years together (0 or a repeated digit: free choice of the second); others take 1 at random",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dual cut may target any teammate wire",
+     "change": "Only a wire on the partner stand that carries the partner token; your own matching wire may come from either stand",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of turn",
+     "change": "You may move your own token to your other stand, without any communication",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Misses",
+     "change": "If you notice you cut on a stand without the token, the dial advances 1",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Big crowd job (12-30 players, print-and-play)",
+   "year": 2025,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Instruction sheets (coordinator)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Job card (printed once per table plus one)",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Value fuse cards, one per value 1-12",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Two-value wire cards",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Shared dial with an end mark on both sides",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Small markers per table, one per value (players supply)",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "2 to 5 players at one table",
+     "change": "12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each table has its own dial",
+     "change": "One shared dial starting at a printed start space; every miss at any table advances it",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up per table",
+     "change": "Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Equipment in play",
+     "change": "In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Card unlock",
+     "change": "A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two-value card effect",
+     "change": "Any time: move the shared dial one step, either way",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fuse card effect",
+     "change": "When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cutting the second pair of a value",
+     "change": "At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Difficulty",
+     "change": "First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lose on red or dial end",
+     "change": "No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win/lose",
+     "change": "Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Upright wires and end wires kit",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Replacement upright wire tiles, blue",
+     "published": 48,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Replacement upright wire tiles, red",
+     "published": 11,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Replacement upright wire tiles, yellow",
+     "published": 11,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "End wires (one sorts as 0, one as 13)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Draw bags (red, yellow, black)",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "New job cards",
+     "published": 11,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Rule and job booklet",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score sheet",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "one shop list only"
+    },
+    {
+     "what": "Kit job 1 of 11 (end wires may be swapped by the swap or hook cards)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 2 of 11 (end wires must be a player's last cut)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 3 of 11 (end wires may be swapped by the swap or hook cards)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 4 of 11 (an orphan wire exists; dual or solo cuts allowed)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 5 of 11 (some wires lie over others)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 6 of 11 (holder of both end wires solo cuts them last)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 7 of 11 (columns of wires; both end wires solo cut last)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 8 of 11 (nothing published)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 9 of 11 (an end wire copies a blue value)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 10 of 11 (wires stand or lie down)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    },
+    {
+     "what": "Kit job 11 of 11 (two towers of wires)",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Wires sit in plastic stands",
+     "change": "Tiles stand upright in a row on the table; \"stand\" means such a row (two rows for a two-stand player)",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mission reds/yellows are drawn from the face-down pile",
+     "change": "Bags hold the extra wires; they are mixed in the black bag before dealing",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sorting uses blue numbers and decimals",
+     "change": "End wires sort as 0 (far left) and 13 (far right)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wire values: 1-12, red, yellow",
+     "change": "Once play starts both end wires share one value of their own and must be cut together",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Jobs 1-66 (optional spice, level 1)",
+     "change": "End wires may be added; they act like blue, but a miss on one places no token: the holder just says it is an end wire",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Jobs 1-66 (optional spice, level 2)",
+     "change": "As level 1, and naming a wrong value on an end wire explodes, like red",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Some jobs",
+     "change": "Jobs with very special rules do not allow the added end wires (list not public)",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Multi-wire probes",
+     "change": "May search for an end wire. Aimed with another value at only end and red wires: owner says end wire (level 1) or boom (level 2)",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Note card (4)",
+     "change": "May not be used on an end wire",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sweep card (8)",
+     "change": "Asks only blue 1-12, never end wires",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Damper card (9)",
+     "change": "Also prevents the explosion from a wrong call on an end wire (level 2 or jobs where that explodes)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Swap card (2) and hook card (11-11)",
+     "change": "Official answers for kit jobs 1, 3 and 4: end wires may be moved by them",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Upright/lying wires (kit job 10)",
+     "change": "Probes only point at standing wires; moved wires keep their posture; vaporiser (10-10) cuts lying ones too",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two towers (kit job 11)",
+     "change": "Equipment cannot be used on tower wires",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Order of play",
+     "change": "No need to finish jobs 1-66 before the kit jobs",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  }
+ ]
+}
