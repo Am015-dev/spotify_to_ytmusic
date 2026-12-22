@@ -29,7 +29,7 @@ const PAGES=[
   ['row',art('elf'),'Play cards','Play races, classes and items from your hand.'],
   ['row',art('stompy'),'Change what you wear','Only on your own turn, outside a fight.'],
   ['row',H('coin','1000'),'Sell items','Items worth 1,000 gold in one go buy one level. No change is given. Never to level 10.'],
-  ['row',H('gift'),'Trade','Swap or give an item on the table: tap <b>Trade</b>. Rivals can say no.'],
+  ['row',H('gift'),'Trade','Swap or give an item on the table: tap <b>Trade</b>. Rivals can say no. It also works on their turn, outside a fight.'],
   ['note','Then tap <b>Kick open the door</b>.']]},
  {id:'door',size:[88,88],title:'Kick open the door',blocks:[
   ['line','Turn over the top door card.'],
@@ -57,7 +57,7 @@ const PAGES=[
  {id:'help',title:'Asking for help',blocks:[
   ['row',H('help'),'One helper','Ask one player, and promise them some of the treasure.'],
   ['row',sh(14),'Strengths add up','Their strength is added to yours.'],
-  ['row',H('chest'),'Sharing','You gain the levels. The helper takes the promised treasures first.'],
+  ['row',H('chest'),'Sharing','You gain the levels, the helper gets the promised treasures and may put them on at once. Tap <b>First pick</b> to change who chooses first.'],
   ['line','An Elf helper also gains a level per monster killed, but never the winning level.'],
   ['note','If you run away, your helper has to run too.']]},
  {id:'example',title:'One fight',blocks:[
@@ -85,10 +85,10 @@ const PAGES=[
   ['line','Items you cannot use are carried and give no bonus.'],
   ['note','You can only change what you wear on your own turn, outside a fight.']]},
  {id:'races',size:[88,88],title:'Races',blocks:[
-  ['line','You start as a human with no class.'],
+  ['line','You start as a human with no class. A race or class card may be thrown away at any time.'],
   ['row',art('elf'),'Elf','+1 to run away. +1 level for each monster you help someone kill.'],
   ['row',art('dwarf'),'Dwarf','Any number of Big items, and a 6-card hand.'],
-  ['row',art('halfling'),'Halfling','Once a turn, sell one item for double. But -1 to run away.'],
+  ['row',art('halfling'),'Halfling','Once a turn, sell one item for double. If your first roll to run away fails, discard a card and roll again.'],
   ['row',art('mixed'),'Mixed Heritage','Two races. With one race you get its perks and no drawbacks.']]},
  {id:'classes',size:[88,88],title:'Warrior and Wizard',blocks:[
   ['row',art('warrior'),'Warrior','You win ties. In a fight, discard up to 3 cards for +1 each.'],
@@ -96,7 +96,7 @@ const PAGES=[
   ['row',art('double'),'Double Major','Two classes. With one class you get its perks and no drawbacks.']]},
  {id:'classes2',size:[88,88],title:'Thief and Cleric',blocks:[
   ['row',art('thief'),'Thief','Discard a card to give a fighter -2, once per victim per fight. Or discard one to steal a small item: roll 4 or more, else lose a level.'],
-  ['row',art('cleric'),'Cleric','Discard up to 3 cards for +3 each against undead. Or, instead of kicking the door, take the top discarded door card, then discard one.']]},
+  ['row',art('cleric'),'Cleric','Discard up to 3 cards for +3 each against undead. Or, instead of kicking the door, take the top discarded door card, then discard one. The same goes for treasure you win with a helper.']]},
  {id:'setup',title:'Setting up',blocks:[
   ['row',coin(1),'Everyone starts','A level 1 human with no class.'],
   ['row',back('door'),'4 door cards','Dealt to each hero.'],
@@ -117,20 +117,48 @@ const PAGES=[
   ['row',H('chest'),'Lucky treasure','When you win on your turn, draw 1 extra treasure, then throw one back.']]},
  {id:'ride',size:[88,88],title:'Steeds, hirelings, Ranger',blocks:[
   ['row',def(c=>c.steed)?()=>svgArt(def(c=>c.steed),def(c=>c.steed).k):H('run'),'Steeds (U, W)','One each. A Big item that carries itself. Its run bonus replaces yours. Behind a door you may fight it instead: level twice its bonus, 1 level, 1 treasure.'],
-  ['row',art('porter'),'Hirelings (U, W)','One each, played any time. If you lose a fight, one can take the fall: discard it and you get away.'],
+  ['row',art('porter'),'Hirelings (U, W)','One each, played any time. Lose a fight, and one can take the fall: you get away. Some [[hire|hold an item]].'],
   ['row',art('ranger'),'Ranger (W)','Discard as many cards as a monster has treasures. It becomes your steed, with that bonus. No level, no treasure.']]},
+ {id:'hire',size:[88,88],title:'More on hirelings and steeds',blocks:[
+  ['row',art('xc-guide'),'They hold an item','Some hold one item that their own race or class may use. It counts for you and leaves with them. If they are fired, you keep it.'],
+  ['row',art('horde'),'Monsters see them','A plus or minus against a race, class or sex also counts for your hireling. Send him away and it stops. A Mishap ignores him.'],
+  ['row',art('loophole'),'Loophole','It may also give you a second steed or hireling, or let a hireling hold a forbidden item. Never the Budget Goblin.']]},
  {id:'dungeon',title:'Boosters and dungeons',blocks:[
   ['heading','Boosters (O, S, U, W)'],
-  ['line','Names that start with “…”. They count only while you wear a weapon, armor or headgear, whichever the card says. Change it, and the booster moves to the new one.'],
+  ['line','Fix one to an item you have in play, or to the steed you ride. It stays there for good and is sold, stolen, looted or lost with it.'],
   ['heading','Dungeons (C)'],
   ['line','The big card beside the door is a rule for everybody.'],
   ['line','A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight.'],
-  ['line','Four cards from your hand also buy a new dungeon.']]},
+  ['line','Some portals open a second dungeon beside the first. All open ones count. Where two say different things, the newer one wins.'],
+  ['line','Four cards from your hand also open a new dungeon. You may leave an old one behind.'],
+  ['heading','Lasting curses (O, W)'],
+  ['line','A few curses stay on you. The Ring of Undoing or A Small Blessing takes them off.']]},
+ {id:'epic',title:'Beyond Level Ten',blocks:[
+  ['line','A switch of its own under Play, off at first. Play to <b>level 20</b>. Level 10 needs no kill, levels 19 and 20 do.'],
+  ['step','From level 10 on you kick open <b>two doors</b>.'],
+  ['step','Curses first, then all other cards. A class or race may be played at once.'],
+  ['step','Then the monsters, all together. A boost goes on the monster.'],
+  ['line','From level 10 on your race and class can do more: [[epic1|races]], [[epic2|classes]]. Fall below 10 and it is gone.'],
+  ['line','Your steed carries one more Big item.']]},
+ {id:'epic1',size:[88,88],title:'Epic races',blocks:[
+  ['row',H('hero'),'Human','Keep a monster of level 5 or less as a pet instead of fighting it. Use it once: its level for a hero, or as a guest monster.'],
+  ['row',art('elf'),'Elf','Two arrows a turn into a fight of others: pay a card, -2 for either side.'],
+  ['row',art('dwarf'),'Dwarf','No hand limit.'],
+  ['row',art('halfling'),'Halfling','Two items a turn for double.'],
+  ['row',art('orc'),'Orc (O)','Eat a monster of level 1. It counts as a kill.'],
+  ['row',art('gnome'),'Gnome (S)','Two treasures when you get away from a fight.']]},
+ {id:'epic2',size:[88,88],title:'Epic classes',blocks:[
+  ['row',art('warrior'),'Warrior','Two-handed things need one hand. Two Big items.'],
+  ['row',art('wizard'),'Wizard','Pay a card and roll to outrun a curse, again and again.'],
+  ['row',art('thief'),'Thief','Once on your turn: pay a card, take a random card from a rival’s hand. No roll.'],
+  ['row',art('cleric'),'Cleric','Any time: two cards from hand or table for the top treasure.'],
+  ['row',art('bard'),'Bard (S)','Draw 2 extra treasures, then throw 2 back.'],
+  ['row',art('ranger'),'Ranger (W)','A monster is thrown away? Give up your whole hand (3 cards or more) and ride it.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card texts and art are our own. The rules follow the card game it is based on.'],
   ['line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'],
-  ['line','The helper takes the promised treasures first. Out of turn you play in set moments: fights, and before a rival kicks the door.'],
-  ['line','Left out: listening at the door, shared victory, more than one dungeon at a time, and hirelings who carry items.']]}];
+  ['line','Out of turn you play in set moments: fights, and before a rival kicks the door.'],
+  ['line','Left out: listening at the door, shared victory, and heroes who are in two different dungeons.']]}];
 GXR.init({key:'doorkick-dungeon',title:'How to play',pages:PAGES,drawer:'dkRules',opens:'[data-a="rules"]',onClose:()=>schedule(),
   colors:{paper:'#f8f0dc',ink:'#2a1a0a',soft:'#553d22',line:'#d8c49a',head:'#3a2210',headInk:'#fbf1d2',go:'#7a1f31',goInk:'#fff6dc',tile:'#efe0bd'}});
 })();

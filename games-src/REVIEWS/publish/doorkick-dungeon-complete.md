@@ -5,3 +5,21 @@
 3. **Really played:** 1,250 computer games (base with 3, 4 and 6 heroes, each set, all sets): 0 stuck, 0 errors. One base game to its end at 402x724 and at 2048x1146 in the real page: 99 and 105 real taps; a move whose button was not on screen was made by the script. No set was played by taps. Rules tests: 202, 58 and 139 pass. The tutorial and lesson tests do not run in this container; they fail the same way without the change.
 4. **Win rates** (base, 4 heroes, 600 games, 25 % is fair): Thief and Wizard 20, Dwarf 24, Warrior and Elf 25, Halfling 27, Cleric 34. The Cleric lead was there before. Not measured: random and hint play.
 5. **The owner could photograph:** nothing is needed for the base box. If a card in his box reads differently (older printing), a photo of Halfling, Porter and Kneepads tells us which printing he has. The official build stopped at the shared guard (COVERAGE.md over 400 KB, a Stitchwise file), so nothing was built for `games/`.
+
+# Second round: the open rules (22 Dec, late)
+
+1. **In:** the base box is whole, 234 of 234 rows. New: trade on anybody's turn outside a fight, drop a race or class at any time, a helper puts a won treasure on at once, bargain who picks first, and the ring also takes off a curse that already sits on you.
+   Four sets have every rule in, the fifth all but one. New: boosters fixed to one item or steed, hirelings that hold an item, monsters that react to a hireling, a second steed or hireling by cheat card, several dungeons at once, lasting curses, gear over gear, a three-handed weapon, one mood in a fight, cards out of the game for good, the winning level moved to 11.
+   The epic rules to level 20 are in, 20 of 20 rows, behind their own switch ("Beyond Level Ten"), off by default. Lessons no longer lands off screen: the extra button is gone, the title and the menu have it.
+2. **Missing, and why:** one rule of Shifting Cellars, the portal that lets the others follow only on their own turn. It needs heroes in two places, with dungeon rules for each hero. The cards of the sets stay our own designs (state `ours`); 19 of them changed their effect to carry the new rules. Later sets are not started.
+   With two curses behind two epic doors you are not asked which comes first. Online play was not tested with the new questions.
+3. **Really played:** by real taps at 402x724 and 2048x1146 (`set-play.js`): 16 whole games, one for each switch, one without, one with everything and epic. 2,346 taps; 34 moves the finger could not make were made by the script. In these games the rivals' turns were skipped to save time.
+   The out-of-turn moves have their own tap test (`turn-test.js`, 14 pass). Computer games with every move checked: 520, no error, none stuck. 26 old saves load and play to the end.
+   Rules tests: 202, 58 and 197 pass. The journey test passes (165). Phone check: 3 of 3 runs pass at all six sizes. The official build passes; nothing was deployed.
+   Two older tests fail, on the old build in the same way: `lessons-test.js` (18 items under the lesson card) and `sweep.js` (stops in turn 1 on the help overlay).
+   With all switches off, 100 seeded computer games were move for move the same as before. After that one order was corrected (next line).
+4. **Win rates.** The Cleric with four heroes: still 34 %, and no rule makes it so by mistake. Switching off one power at a time (900 games each): without Heavenly Favor 28 %, without taking doors from the discards 29 %, without both 24 %. Both powers stand on the published cards, so they stay.
+   One slip was found and corrected: the Cleric takes the card first and pays after. It changes nothing you can measure (34.2 to 33.6 % and 35.2 to 35.3 %).
+   Epic, 4 heroes, 400 games: 21 to 33 %, about 70 turns instead of 48. All sets, 500 games: 18 (Wizard) to 35 % (Warrior). Random play wins 1 to 3 %, playing by the hints 53 % (base), 54 % (epic) and 58 % (all sets) against two easy rivals.
+   The journey was not touched, but its stops use the sets: 13 stops measured before and after, 54 % and 52 % on average, single stops up to 8 points either way (250 games each).
+5. **The owner could photograph:** the lasting curses of the first set and the boosters of all sets. For those we have the rule, but the numbers on our cards are our own.
