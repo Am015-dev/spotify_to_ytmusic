@@ -63,6 +63,6 @@ Not verified: no public list of the second edition itself with all card texts wa
 | Short war: Golden City / the west burns / the last miles | Normal | 60 / 40 / 60 | 48 / 43 / 52 % | 9, 8 and 6 rounds |
 
 - Length: middle 15 rounds, eight of ten wars last 10 to 21. The statistics page gives about 10 rounds for games between people and 49 to 51 % for the
-  Empire: **ours are about five rounds longer**, because the computer breaks sieges off earlier than people do.
+  Empire: **ours are about five rounds longer**. The cause was not looked into.
 - What was tuned: only the computer player (`WAR.W` in ai.js) and the relic's corruption at the start of two short wars (our own extra). No rule and no
   number of the game was changed.
