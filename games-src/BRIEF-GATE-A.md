@@ -15,4 +15,5 @@ Your list is your game's section in REVIEWS/suite-22dec/RULES-AUDIT-A.md or -B.m
    length and win rates written down.
 7. Look at the new cards at 402x724 touch and 2048x1085: every text fits, says exactly what happens, and symbols are explained on touch.
 Push after each step (git fetch and merge first, explicit paths, never force), plain one-line commits without attribution trailers or model names, no pull
-request, no deploy. Run scripts/prepush-gate.sh <slug>. Report 5 lines: the table's totals, what is still ours, what you could not verify, sha.
+request, no deploy. Run scripts/prepush-gate.sh <slug>. Red gate: never ask, never wait (playbook 6.11): no worse than before you
+started = push and list the failures; worse = scripts/save-work.sh <slug> "<what fails>". Report 5 lines: the table's totals, what is still ours, what you could not verify, sha.

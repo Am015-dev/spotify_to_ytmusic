@@ -37,11 +37,11 @@ i{font-style:normal}
 .card .cost{font:400 max(1.35em,15px)/1.75em var(--hd);min-width:1.75em;height:1.75em;text-align:center;border-radius:50%;background:#f0b92f;color:#3a2405;flex:none;box-shadow:inset 0 -.12em 0 #b27a14}.card .cost.low{background:#c8f0a0}
 .card .rq{background:#fff3d2;padding:.12em .4em;font-weight:700;font-size:max(1.02em,12px);line-height:1.4;white-space:nowrap;border-top:1.5px solid #1d0f12;display:flex;align-items:center;gap:.15em;flex:none}.card .rq>*{font-size:.86em}.card .rq.mx{background:#ffd3c4}
 .card .tgs{margin-left:auto;display:flex;gap:.12em}
-.card .pw{display:block;flex:1;min-height:0;overflow:hidden;border-block:1.5px solid #1d0f12}.pic{display:block;width:100%;height:100%}
+.card .pw{display:block;position:relative;flex:1;min-height:0;overflow:hidden;border-block:1.5px solid #1d0f12}.pic{display:block;width:100%;height:100%}
 .card .nm{font:700 1.15em/1.1 var(--bd);padding:.3em .4em .1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 .card .sy{padding:.15em .3em .4em;min-height:2.3em;display:flex;flex-wrap:wrap;gap:.22em;align-items:center;justify-content:center;font-size:1.16em;flex:none}
 .card .ef,.card .ac{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.1em}
-.card .vp{position:absolute;right:.2em;bottom:calc(3.6em + 2px);font:400 1.35em/1.7em var(--hd);min-width:1.7em;height:1.7em;text-align:center;border-radius:50%;background:#a8432a;color:#fff;box-shadow:0 0 0 2px #f6e8c6}.card .vp.w{border-radius:.5em;padding:0 .2em;font-size:1.1em;display:flex;align-items:center;gap:.1em}
+.card .vp{position:absolute;right:.2em;bottom:.2em;font:400 1.35em/1.7em var(--hd);min-width:1.7em;height:1.7em;text-align:center;border-radius:50%;background:#a8432a;color:#fff;box-shadow:0 0 0 2px #f6e8c6}.card .vp.w{border-radius:.5em;padding:0 .2em;font-size:1.1em;display:flex;align-items:center;gap:.1em}
 .card .on{position:absolute;left:.3em;bottom:3em;font:400 1.5em/1 var(--hd);background:#fff3d2;border-radius:.3em;padding:.15em .25em;display:flex;align-items:center;gap:.1em;box-shadow:0 0 0 1px var(--ink)}
 /* regions */
 #bar,#riv,#pl,#left,#right,#line,#mat,#hand{position:fixed}
@@ -171,3 +171,7 @@ body.wide #lt.sm{font-size:15px;line-height:1.15}
 .big .on{bottom:auto;top:2.9em}
 .slim .nx>span:first-child:not(.ch):not(.of){display:none}
 @media (max-width:1699px){body.wide .many .backs{display:none}body.wide .many .rm{padding:6px 8px;gap:7px}body.wide .many .por{width:40px;height:40px}body.wide .many .rs{gap:3px 6px}body.wide .many .who{min-width:84px}body.wide .many .r1 em{margin-left:1px}}
+.heap{position:relative;margin-right:2px;width:18px;height:18px;flex:none}body.tall .well .heap .cu{position:absolute;left:3px;top:3px;font-size:9.5px;filter:drop-shadow(0 1px 1px #1a0606)}body.tall .well .heap.h1 .cu{left:1px;top:1px;font-size:13px}body.tall .well .heap.h2 .cu:nth-child(1){left:-1px}body.tall .well .heap.h2 .cu:nth-child(2){left:8px}body.tall .well .heap:is(.h3,.h4) .cu:nth-child(1){left:-1px;top:8px}body.tall .well .heap:is(.h3,.h4) .cu:nth-child(2){left:8px;top:8px}body.tall .well .heap.h3 .cu:nth-child(3){left:3px;top:-1px}body.tall .well .heap.h4 .cu:nth-child(3){left:-1px;top:-1px}body.tall .well .heap.h4 .cu:nth-child(4){left:8px;top:-1px}.heap.none{opacity:.28}
+/* laptop: the boards stand on posts in the ground, they do not hang in the sky */
+.post{position:absolute;top:24px;bottom:4px;width:16px;border-radius:3px;background:linear-gradient(90deg,#7a4a33,#5a3324 55%,#33190f);z-index:-1}.post::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-7px;height:14px;border-radius:50%;background:rgba(40,12,14,.45);z-index:-1}
+#left,#right{isolation:isolate}
