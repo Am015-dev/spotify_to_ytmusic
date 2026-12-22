@@ -89,7 +89,7 @@ Things and rules: how many are in with the published number and function. A box 
 | sands-of-qamar | Wonder Cities | 6 of 32 | 6 of 20 | 9 | 2 | 29 | 0 | incomplete |
 | gloamwar | The base game | 45 of 46 | 87 of 88 | 1 | 1 | 0 | 0 | incomplete |
 | gloamwar | The old oak (small set) | 2 of 2 | 5 of 6 | 0 | 0 | 1 | 0 | incomplete |
-| gloamwar | Keepers of the lamps | 0 of 14 | 0 of 26 | 0 | 0 | 40 | 0 | not started |
+| gloamwar | Keepers of the lamps | 14 of 14 | 25 of 26 | 1 | 0 | 0 | 0 | incomplete |
 | gloamwar | The hidden peoples | 0 of 14 | 0 of 17 | 0 | 0 | 30 | 1 | not started |
 | gloamwar | Straight to the Furnace (joke cards) | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
 | gloamwar | The fallen smithy | 5 of 6 | 8 of 10 | 1 | 0 | 2 | 0 | incomplete |
