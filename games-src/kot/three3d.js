@@ -122,7 +122,7 @@ function fitCamera(asp){const _ph=!!(window.phFit&&phFit(asp));if(V3.tray)V3.tra
   let lo=.5,hi=4;for(let i=0;i<22;i++){const m=(lo+hi)/2;if(fits(m))hi=m;else lo=m}V3.camK=hi;
   const d=off.length()*hi;V3.scene.fog.near=Math.max(34,d+4);V3.scene.fog.far=Math.max(105,d+72)}
 function resize3D(){const el=V3.r.domElement.parentElement;const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);
-  V3.r.setSize(w,h,false);V3.r.domElement.style.width=w+'px';V3.r.domElement.style.height=h+'px';fitCamera(w/h);if(V3.post)sizePost()}
+  V3.r.setSize(w,h,false);V3.r.domElement.style.width=w+'px';V3.r.domElement.style.height=h+'px';fitCamera(w/h);if(V3.post)sizePost();if(V3.camP){V3.cam.position.copy(V3.camP);V3.cam.lookAt(V3.camL);renderFrame(V3.cam)}}
 // ---- procedural textures ----
 function canvasTex(w,h,draw,rep,linear){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=linear?THREE.NoColorSpace:THREE.SRGBColorSpace;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}t.anisotropy=V3.maxAniso||4;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;return t}
 function gradTex(cols,stops){return canvasTex(4,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);cols.forEach((c,k)=>g.addColorStop(stops[k],c));x.fillStyle=g;x.fillRect(0,0,w,h)})}
@@ -724,7 +724,8 @@ function loop3D(){(PH?PH.raf:requestAnimationFrame)(loop3D);V3.frames=(V3.frames
   renderFrame(cam);
   // name tags follow monsters
   const tags=document.getElementById('tags');if(tags)[...tags.children].forEach((el,k)=>{const o=V3.mons[k];if(!o)return;const v=o.g.position.clone().add(new THREE.Vector3(0,o.ko!==undefined?2:5.7,0)).project(cam);
-    const cw=V3.r.domElement.clientWidth,ch=V3.r.domElement.clientHeight,hw=(el.offsetWidth||80)/2+4,th=(el.offsetHeight||30)+4;const px=Math.min(cw-hw,Math.max(hw,(v.x+1)/2*cw)),py=Math.min(ch-4,Math.max(th,(1-v.y)/2*ch));el.style.transform=`translate(-50%,-100%) translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`})}
+    const cw=V3.r.domElement.clientWidth,ch=V3.r.domElement.clientHeight,hw=(el.offsetWidth||80)/2+4,th=(el.offsetHeight||30)+4;let px=Math.min(cw-hw,Math.max(hw,(v.x+1)/2*cw));const py=Math.min(ch-4,Math.max(th,(1-v.y)/2*ch));
+    V3.mons.forEach((m,j)=>{if(j===k||!G.pl[j]||!G.pl[j].alive)return;const f=m.g.position.clone().add(_up.clone().multiplyScalar(3.6)).project(cam),fx=(f.x+1)/2*cw,fy=(1-f.y)/2*ch,dx=px-fx,room=hw+46;if(fy>py-th-34&&fy<py+34&&Math.abs(dx)<room)px=Math.min(cw-hw,Math.max(hw,fx+(dx<0?-room:room)))});el.style.transform=`translate(-50%,-100%) translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`})}
 function animWorld(dt,t){
   V3.ring.material.color.setHSL(.12,1,.55+Math.sin(t*3)*.08).multiplyScalar(2.2);
   if(V3.blinkMats){const a=Math.sin(t*3)>0;V3.blinkMats[0].color.setRGB(a?3:.25,a?.3:.02,a?.45:.04);V3.blinkMats[1].color.setRGB(a?.25:3,a?.02:.3,a?.04:.45)}

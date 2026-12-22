@@ -28,6 +28,7 @@ function obFlash(t,ms){if(phOn()&&typeof bfFlash==='function'){bfFlash(t,ms);ret
 function obPlace(){const ob=$ob('ob');if(!ob||!G)return;const bd=ob.getBoundingClientRect();if(!bd.width)return;
   let x=bd.width/2,y=bd.height*.42;
   try{if(typeof V3!=='undefined'&&V3.on&&V3.cam){const st=$ob('stage');const r=st.getBoundingClientRect();const v=new THREE.Vector3(0,6.2,0).project(V3.cam);x=r.left-bd.left+(v.x+1)/2*r.width;y=r.top-bd.top+(1-v.y)/2*r.height}}catch(e){}
+  const dw=$ob('dicewrap').getBoundingClientRect();ob.classList.toggle('ondice',dw.height>0&&getComputedStyle($ob('dicewrap')).visibility!=='hidden');ob.style.setProperty('--mb',Math.round(bd.bottom-dw.top+10)+'px');
   ob.style.setProperty('--obw',Math.round(bd.width)+'px');const tip=$ob('btip');if(tip&&tip.parentNode!==ob)ob.insertBefore(tip,$ob('dicewrap'));
   const pad=64;x=Math.max(pad,Math.min(bd.width-pad,x));y=Math.max(pad+36,Math.min(bd.height-pad-120,y));
   // the button is position:fixed, so these are screen pixels
@@ -37,7 +38,7 @@ function obCardHTML(id,k,o){const C=CARDS[base(id)],p=o.p,c=costOf(p,id);
   return `<button class="ptile bcard obc ${C.t} ${o.sg?'sugg':''} ${o.ok?'ok':'no'} ${o.arm?'sel':''}" data-shop="${k}" aria-label="${esc(C.n)}, costs ${c} energy${o.ok?'':', not affordable'}. ${esc(C.x)} ${o.ok?(obTwo()?(o.arm?'Tap to buy.':'Tap to read it.'):'Click to buy.'):''}">
     <span class="cost">${c}</span>${o.sg?'<i class="star">★</i>':''}<span class="oart" aria-hidden="true">${cardIcon(id)}</span><b>${esc(C.n)}</b><span class="fx">${esc(C.x)}</span>${o.ok&&(!obTwo()||o.arm)?`<em class="go">BUY ${c}⚡</em>`:''}</button>`}
 function obShop(){const el=$ob('pshop');if(!el||!G)return;
-  if(!phShopOK()||!G.market.length||(phOn()&&!G.market.some((_,k)=>canBuy(cur(),k)))){BF.sel=-1;if(OB.pin)obHideCard();if(el.innerHTML)el.innerHTML='';return}
+  if(!phShopOK()||!G.market.length||!G.market.some((_,k)=>canBuy(cur(),k))){BF.sel=-1;if(OB.pin)obHideCard();if(el.innerHTML)el.innerHTML='';return}
   const p=cur(),sg=suggestCard(p);if(BF.sel>=G.market.length)BF.sel=-1;
   const arm=obTwo()?OB.pinK:(BF.sel>=0?BF.sel:sg);
   el.innerHTML=G.market.map((id,k)=>obCardHTML(id,k,{p,sg:k===sg,ok:canBuy(p,k),arm:k===arm})).join('')}

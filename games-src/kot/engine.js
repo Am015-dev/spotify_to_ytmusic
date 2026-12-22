@@ -72,7 +72,7 @@ function mostOf(key,pool){pool=pool||alive();const m=Math.max(...pool.map(q=>q[k
 /* ---------- asking (humans get a modal, computers answer at once) ---------- */
 function ask(i,title,text,options,aiPick,cb,extra){
   if(!options.length){cb(null);return}
-  if(G&&isHuman(i)&&!G.winner){UI.choice=Object.assign({title,text,options,cb,who:i,cid:UI.cidN=(UI.cidN||0)+1,ai:aiPick},extra||{});render();return}
+  if(G&&isHuman(i)&&!G.winner){if(!isHuman(G.active))UI.asked=G.gid+':'+G.tid+':'+G.active;UI.choice=Object.assign({title,text,options,cb,who:i,cid:UI.cidN=(UI.cidN||0)+1,ai:aiPick},extra||{});render();return}
   let k=aiPick();if(!options.some(o=>o.k===k))k=options[0].k;cb(k)}
 /* pick one die (optionally filtered); ai returns an index */
 function askDie(i,title,text,filter,aiPick,cb,canSkip){
