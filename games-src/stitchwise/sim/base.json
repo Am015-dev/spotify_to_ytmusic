@@ -1,0 +1,256 @@
+{
+  "games": [
+    {
+      "level": "easy",
+      "seed": 101,
+      "first": 0,
+      "turns": 42,
+      "sha1": "3a336f023ef90eb14d7d8606807b59b68a6fb42f"
+    },
+    {
+      "level": "easy",
+      "seed": 102,
+      "first": 1,
+      "turns": 44,
+      "sha1": "fc2e1b610947b7f1aae4b0f2feea5c62f9ef66b6"
+    },
+    {
+      "level": "easy",
+      "seed": 103,
+      "first": 0,
+      "turns": 40,
+      "sha1": "2391503dcb2dc4b5d03791fc8276a6b87eebf342"
+    },
+    {
+      "level": "easy",
+      "seed": 104,
+      "first": 1,
+      "turns": 39,
+      "sha1": "f82985d85c62ca0f7bffb51a8a73b58b991822bc"
+    },
+    {
+      "level": "easy",
+      "seed": 105,
+      "first": 0,
+      "turns": 38,
+      "sha1": "aa7fb6df17527757c623e0c148cbeb64863dc8cc"
+    },
+    {
+      "level": "easy",
+      "seed": 106,
+      "first": 1,
+      "turns": 42,
+      "sha1": "83d8e50babb93401c85765aed196e246376d6033"
+    },
+    {
+      "level": "easy",
+      "seed": 107,
+      "first": 0,
+      "turns": 39,
+      "sha1": "a447fe3b53ca31ca47d84d57916202ec11897fed"
+    },
+    {
+      "level": "easy",
+      "seed": 108,
+      "first": 1,
+      "turns": 40,
+      "sha1": "cd1dac7c5ad7d236bc1693769b0a786322e7d0ea"
+    },
+    {
+      "level": "easy",
+      "seed": 109,
+      "first": 0,
+      "turns": 39,
+      "sha1": "385cccf9c92b4ef7623e681b7ba0e119c85d95c9"
+    },
+    {
+      "level": "easy",
+      "seed": 110,
+      "first": 1,
+      "turns": 36,
+      "sha1": "4acdffa786bea1ad319cd2d7f15ef14aa13e634a"
+    },
+    {
+      "level": "easy",
+      "seed": 111,
+      "first": 0,
+      "turns": 36,
+      "sha1": "a70a22d650f8251038628b1631390ac9a5e7804a"
+    },
+    {
+      "level": "easy",
+      "seed": 112,
+      "first": 1,
+      "turns": 41,
+      "sha1": "144c2679076a344ded2e2e1440bc4f0f959dfa08"
+    },
+    {
+      "level": "normal",
+      "seed": 101,
+      "first": 0,
+      "turns": 37,
+      "sha1": "2df825ff74642197919bed730b1fd02d988bf0e7"
+    },
+    {
+      "level": "normal",
+      "seed": 102,
+      "first": 1,
+      "turns": 38,
+      "sha1": "8ee69377f1ac79c5b38e55f052f5e3b76b98effa"
+    },
+    {
+      "level": "normal",
+      "seed": 103,
+      "first": 0,
+      "turns": 42,
+      "sha1": "6440b2add4e965b4c77fbf6fd47b0433f23f9993"
+    },
+    {
+      "level": "normal",
+      "seed": 104,
+      "first": 1,
+      "turns": 36,
+      "sha1": "d109a8c56d64e08a923c1a0b94e21a6ad06b650e"
+    },
+    {
+      "level": "normal",
+      "seed": 105,
+      "first": 0,
+      "turns": 38,
+      "sha1": "1eea93c4461fa4285dbfa808c202ebe9b102286e"
+    },
+    {
+      "level": "normal",
+      "seed": 106,
+      "first": 1,
+      "turns": 37,
+      "sha1": "1853a8bee0c57ad2cf9ca7717dbcb9bb6c9db019"
+    },
+    {
+      "level": "normal",
+      "seed": 107,
+      "first": 0,
+      "turns": 36,
+      "sha1": "6a55e2356fd345f162c08cc59830617c11bef89a"
+    },
+    {
+      "level": "normal",
+      "seed": 108,
+      "first": 1,
+      "turns": 41,
+      "sha1": "392d644185fc33803bbb56548ba4752d2f706005"
+    },
+    {
+      "level": "normal",
+      "seed": 109,
+      "first": 0,
+      "turns": 41,
+      "sha1": "b61bab99a428fcca58cb2d6d54dc04d0290b9630"
+    },
+    {
+      "level": "normal",
+      "seed": 110,
+      "first": 1,
+      "turns": 38,
+      "sha1": "549bd37765ee8f7462fe75ba9ab7bd1e1bd4c8c5"
+    },
+    {
+      "level": "normal",
+      "seed": 111,
+      "first": 0,
+      "turns": 38,
+      "sha1": "b83244dca3d4cb3d6e36517ccbe7ebd1ee04f684"
+    },
+    {
+      "level": "normal",
+      "seed": 112,
+      "first": 1,
+      "turns": 40,
+      "sha1": "67f77f3f2d7d035f65b0f76312ceffdaa15914ac"
+    },
+    {
+      "level": "hard",
+      "seed": 101,
+      "first": 0,
+      "turns": 38,
+      "sha1": "7fae50d482e5d289a88999e0ce54fdbd31ae14c2"
+    },
+    {
+      "level": "hard",
+      "seed": 102,
+      "first": 1,
+      "turns": 40,
+      "sha1": "ac02fabac1f94965dab7e3ea381db02e706da667"
+    },
+    {
+      "level": "hard",
+      "seed": 103,
+      "first": 0,
+      "turns": 40,
+      "sha1": "453cd8e1eec30b92ccd37fd09ce29cc5b263fda9"
+    },
+    {
+      "level": "hard",
+      "seed": 104,
+      "first": 1,
+      "turns": 36,
+      "sha1": "e7ad4bbbb8b3bac1aed82e439ea38a51b0b16fe1"
+    },
+    {
+      "level": "hard",
+      "seed": 105,
+      "first": 0,
+      "turns": 38,
+      "sha1": "b29fb1a02f201d4a5be98960b645b306f765e249"
+    },
+    {
+      "level": "hard",
+      "seed": 106,
+      "first": 1,
+      "turns": 38,
+      "sha1": "2054f52ce56b3420e8482e7fab230c1f3af77be2"
+    },
+    {
+      "level": "hard",
+      "seed": 107,
+      "first": 0,
+      "turns": 38,
+      "sha1": "0a469b9320e43f330b20fb89bc97141e048e8aa0"
+    },
+    {
+      "level": "hard",
+      "seed": 108,
+      "first": 1,
+      "turns": 41,
+      "sha1": "5552c416d229111a8809db5c118f57dad1cde031"
+    },
+    {
+      "level": "hard",
+      "seed": 109,
+      "first": 0,
+      "turns": 43,
+      "sha1": "5516efc7f4142d0626c3fc3d54f05627c9f3497e"
+    },
+    {
+      "level": "hard",
+      "seed": 110,
+      "first": 1,
+      "turns": 39,
+      "sha1": "2221655e4ac53c5b6a1f55f26958103711b69572"
+    },
+    {
+      "level": "hard",
+      "seed": 111,
+      "first": 0,
+      "turns": 39,
+      "sha1": "1b623d75032781a5091ac609b6aa25aeb05c7176"
+    },
+    {
+      "level": "hard",
+      "seed": 112,
+      "first": 1,
+      "turns": 41,
+      "sha1": "8e38124956fa975ae05e286a4aaddd2cf636e168"
+    }
+  ]
+}
