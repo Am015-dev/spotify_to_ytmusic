@@ -23,27 +23,15 @@ function bfPull(m, v) {
   setTimeout(step, 30);
 }
 function bfEndPull() { BF.pulling = false; BF.fast = false; document.documentElement.classList.remove('pulling'); $$('.bagb').forEach(b => b.classList.remove('pull')); }
-// a tumbling 3D clay chip (one sprite, recoloured by a CSS filter) flips out of the bag just before the painted chip lands
-const CHIP_TINT = { W: 'grayscale(1) brightness(2.3) contrast(.75)', K: 'grayscale(1) brightness(.4)', R: 'none', O: 'hue-rotate(22deg) saturate(1.2)', Y: 'hue-rotate(48deg) brightness(1.25)', G: 'hue-rotate(115deg)', B: 'hue-rotate(195deg)', P: 'hue-rotate(262deg)' };
-function bfTumble(c, sz, x0, y0, x1, y1) {
-  try {
-    const big = Math.round(sz * 1.25), e = h('img.bftum', { src: MODELS + 'chip.webp', alt: '', draggable: 'false', 'aria-hidden': 'true' });
-    e.style.cssText = 'left:' + (x1 - big / 2) + 'px;top:' + (y1 - big / 2) + 'px;width:' + big + 'px;height:' + big + 'px;filter:' + (CHIP_TINT[c] || 'none') + ' drop-shadow(0 4px 5px rgba(0,0,0,.45))';
-    document.body.appendChild(e); const dy = y0 - y1;
-    e.animate([{ transform: 'translateY(' + dy + 'px) scale(.3) rotate(-120deg)', opacity: 0 }, { transform: 'translateY(' + (dy * .35) + 'px) scale(1) rotate(160deg)', opacity: 1, offset: .35 }, { transform: 'translateY(-10px) scale(1.15) rotate(330deg)', opacity: 1, offset: .75 }, { transform: 'translateY(0) scale(1.1) rotate(360deg)', opacity: 0 }], { duration: 520, easing: 'ease-out', fill: 'forwards' });
-    setTimeout(() => e.remove(), 560); return e;
-  } catch (x) { return null; }
-}
 // the chip pops out of the bag, hangs for a beat, then the painted layer flies it onto the spiral
 function bfReveal(chip) {
-  if (!bfAnim()) return 0; const bag = document.querySelector('.bagb'); if (!bag) return 0;
+  if (!bfAnim()) return 0; const bag = document.querySelector('#acts .bagb'); if (!bag) return 0;
   const r = bag.getBoundingClientRect(); if (r.width < 4) return 0;
   const key = chip.c + chip.v, sz = Math.round(Math.min(84, Math.max(56, r.height * .8)));
-  const x0 = r.left + r.width / 2, y0 = r.top + r.height * .35, x1 = x0, y1 = Math.max(70, r.top - sz * .9);
-  const e = h('div.bfchip' + (chip.c === 'W' ? '.w' : ''), { html: chipHTML(key, sz), 'aria-hidden': 'true' });
+  const x0 = r.left + r.width / 2, y0 = r.top + r.height * .35, x1 = x0, dk = $('#dock'), y1 = Math.max(70, (dk ? dk.getBoundingClientRect().top : r.top) - sz * .6);   // over the pot's edge, never over the line that names it
+  const e = h('div.bfchip' + (chip.c === 'W' ? '.w' : ''), { html: chipHTML(key, sz), 'aria-hidden': 'true' });   // the same painted chip as on the board, the tray and the stalls
   e.style.left = (x1 - sz / 2) + 'px'; e.style.top = (y1 - sz / 2) + 'px'; document.body.appendChild(e);
   const dy = y0 - y1;
-  const tum = bfTumble(chip.c, sz, x0, y0, x1, y1);
   try {
     e.animate([{ transform: 'translateY(' + dy + 'px) scale(.3) rotate(-30deg)', opacity: 0 }, { transform: 'translateY(-8px) scale(1.25) rotate(6deg)', opacity: 1, offset: .45 }, { transform: 'translateY(0) scale(1.1) rotate(0)', opacity: 1, offset: .7 }, { transform: 'translateY(0) scale(1.1)', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
     setTimeout(() => { try { e.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-14px) scale(.9)' }], { duration: 160, fill: 'forwards' }); } catch (x) { } setTimeout(() => e.remove(), 180); }, 560);
@@ -65,38 +53,46 @@ function bfDecide(p, r, fm) {
 }
 function bfLine(p, r, fm) { return tutOn() ? '' : bfDecide(p, r, fm).text; }
 function bfMeter(p, v, fm, legal) {
-  const lim = CF.limitOf(G, p), ws = CF.whiteSum(p), r = CF.risk(G, v), pct = Math.round(r.pBoom * 100);
+  const lim = CF.limitOf(G, p), ws = CF.whiteSum(p), pct = v === p.seat ? Math.round(CF.risk(G, v).pBoom * 100) : 0;
   const prev = BF.lastWs[p.seat + ':' + G.round] || 0; BF.lastWs[p.seat + ':' + G.round] = ws;
   const lv = ws > lim ? 'over' : ws >= lim - 1 ? 'hi' : ws >= lim - 3 ? 'mid' : 'lo';
   const cells = h('span.mcells', { 'aria-hidden': 'true' });
   const n = Math.max(lim, ws);
-  for (let i = 1; i <= n; i++) { const c = h('i' + (i <= ws ? '.on' : '') + (i > lim ? '.x' : '') + (i <= ws && i > prev ? '.new' : '')); if (i <= ws && i > prev) c.style.animationDelay = ((i - prev - 1) * 110) + 'ms'; cells.appendChild(c); }
-  cells.appendChild(h('b.mboom', { html: ico('boom', 22) }));
-  const m = h('div.meter.' + lv + (ws > prev ? '.up' : ''), { 'data-priv': v, role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': lim, 'aria-valuenow': ws, 'aria-label': 'White chips ' + ws + ' of ' + lim + '. Next chip: ' + pct + '% to explode.' },
-    h('span.mw', { html: KIT.chipSVG('W', 0, { size: 22 }) }), cells, h('span.mn', h('b', ws), '/' + lim),
-    G.phase === 'brew' && p.st === 'draw' && !p.lock ? h('span.mp.' + (pct < 15 ? 'lo' : pct < 30 ? 'mid' : 'hi'), pct + '%') : null,
+  for (let i = 1; i <= n; i++) { const c = h('i' + (i <= ws ? '.on' : '') + (i > lim ? '.x' : '') + (i <= ws && i > prev ? '.new' : ''), i <= ws ? { html: KIT.chipSVG('W', 0, { size: 30 }) } : null); if (i <= ws && i > prev) c.style.animationDelay = ((i - prev - 1) * 110) + 'ms'; cells.appendChild(c); }
+  cells.appendChild(h('b.mboom', { html: ico('boom', 24) }));   // after the last hole: the pot explodes
+  const open = G.phase === 'brew' && p.st === 'draw' && !p.lock && v === p.seat;
+  const m = h('div.meter.' + lv + (ws > prev ? '.up' : ''), { 'data-priv': v, role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': lim, 'aria-valuenow': ws, 'aria-label': 'White chips ' + ws + ' of ' + lim + '.' + (open ? ' Next chip: ' + pct + '% to explode.' : '') },
+    cells, h('span.mn', h('b', ws), '/' + lim),
     fm ? h('button.flb', { 'data-a': 'mv', 'data-i': legal.indexOf(fm), type: 'button', 'aria-label': 'Flask: put the last white chip back in the bag', title: 'Flask: put the last white chip back' }, h('span', { html: ico('flask', 22, true) })) : null);
   return m;
 }
 function brewDeck(p, v, legal) {
   renderRat(p, legal);
   const dm = legal.find(x => x.t === 'draw'), sm = legal.find(x => x.t === 'stop'), fm = legal.find(x => x.t === 'flask');
-  const r = CF.risk(G, v), sp = CF.spaceOf(p), heat = heatOf(p);
+  const r = CF.risk(G, v), sp = CF.spaceOf(p), heat = heatOf(p), pct = Math.round(r.pBoom * 100);
   const deck = h('div.bdeck' + (heat > .7 ? '.hot' : ''));
-  deck.appendChild(h('div.bline', { 'aria-live': 'polite' }, bfLine(p, r, fm)));
+  deck.appendChild(h('div.bline', { 'aria-live': 'polite' }, dm || sm ? bfLine(p, r, fm) : ''));
   deck.appendChild(bfMeter(p, v, p.lock ? null : fm, legal));
   const extras = [legal.find(x => x.t === 'froth') ? h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(legal.find(x => x.t === 'froth')), type: 'button' }, '↩ White chip back, free') : null,
     legal.find(x => x.t === 'restart') ? h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(legal.find(x => x.t === 'restart')), type: 'button' }, 'Do-over: tip the chips back, once') : null].filter(Boolean);
   const bagArt = KIT.ART.bag ? h('img.bagimg', { src: KIT.ART.bag, alt: '' }) : h('span.bagimg', { html: ico('bag', 80) });
-  const bag3 = !KIT.ART.bag || bagCur ? null : h('img.bag3d', { src: MODELS + 'bag.webp', alt: '', draggable: 'false', decoding: 'async' });   // the 3D bag swings in while the hand rummages (default bag only, not the unlocked skins)
   const bag = dm ? h('button.btn.drawb.bagb' + (BF.pulling ? '.pull' : ''), { 'data-a': 'mv', 'data-i': legal.indexOf(dm), type: 'button', 'aria-label': 'Draw: pull a chip from your bag (' + bagN(p) + ' chips inside)' },
-    h('span.bagwrap', bagArt, bag3, h('span.hand', { html: bfHand() }), h('span.bagn', bagN(p))), h('span.bl', 'Draw'))
-    : h('button.btn.drawb.bagb.off', { type: 'button', disabled: true }, h('span.bagwrap', bagArt, h('span.bagn', bagN(p))), h('span.bl', p.lock ? 'Waiting' : 'Draw'));
-  const keep = h('small.keep', h('span', { html: ico('vp', 15) }), D.VP[sp], h('span', { html: ico('coin', 15) }), D.COINS[sp], D.RUBY[sp] ? h('span', { html: ico('ruby', 15) }) : null);
+    h('span.bagwrap', bagArt, h('span.hand', { html: bfHand() }), h('span.bagn', bagN(p))), h('span.blt', h('b.bl', 'Draw'), p.pot.length ? h('small.brisk.' + (pct < 15 ? 'lo' : pct < 30 ? 'mid' : 'hi'), pct ? pct + '% risk' : 'Safe') : null))
+    : h('button.btn.drawb.bagb.off', { type: 'button', disabled: true }, h('span.bagwrap', bagArt, h('span.bagn', bagN(p))), h('span.blt', h('b.bl', p.lock ? 'Waiting' : 'Draw')));
+  const keep = h('small.keep', 'Keep', h('span', { html: ico('vp', 18) }), D.VP[sp], h('span', { html: ico('coin', 18) }), D.COINS[sp], D.RUBY[sp] ? h('span', { html: ico('ruby', 18) }) : null);
   const stop = sm ? h('button.btn.stopb', { 'data-a': 'mv', 'data-i': legal.indexOf(sm), type: 'button', disabled: BF.pulling ? true : null, 'aria-label': 'Stop and keep ' + D.VP[sp] + ' points and ' + D.COINS[sp] + ' coins' }, h('b', 'Stop'), keep)
     : h('button.btn.stopb.off', { type: 'button', disabled: true, title: 'Pull your first chip first' }, h('b', 'Stop'), p.pot.length ? keep : h('small.keep', 'after a chip'));
   deck.appendChild(h('div.brow', bag, stop));
   if (extras.length) deck.appendChild(h('div.bextra', extras));   // below Draw/Stop, so the two big buttons never move
+  return deck;
+}
+// another maker's pot: their white-chip tray and their bag sit exactly where yours do; the one button hurries them, or takes you back
+function watchDeck(p, v) {
+  const deck = h('div.bdeck.watchd'), drawing = G.phase === 'brew' && p.ai && p.st === 'draw' && !p.boom && UI.autoF;
+  deck.appendChild(bfMeter(p, v, null, []));
+  const bag = h('div.bagb.rbag', h('span.bagwrap', KIT.ART.bag ? h('img.bagimg', { src: KIT.ART.bag, alt: '' }) : null, h('span.bagn', bagN(p))), h('span.blt', h('b.bl', p.name + '’s bag')));
+  deck.appendChild(h('div.brow', bag, drawing || UI.autoF ? h('button.btn.go.hurryb', { 'data-a': 'hurry', type: 'button', disabled: UI.fastAI ? true : null }, UI.fastAI ? 'Speeding up' : 'Speed up')
+    : h('button.btn.go.backb', { 'data-a': 'focus', 'data-seat': v, type: 'button' }, 'Back to your cauldron')));
   return deck;
 }
 // ---------- the boil: the pot reacts to the risk (CSS on #cwrap, the painted layer reads BF.heat) ----------
@@ -110,7 +106,7 @@ function bfBoom(e) {
   if (!bfAnim()) return; const mine = isMine(e.seat), f = focusSeat(); if (e.seat !== f && !mine) return;
   const big = mine, T = big ? 460 : 220, TOT = big ? 1600 : 1000;           // a tension beat on the deciding draw, then the bang, then the result
   BF.fxUntil = Date.now() + TOT + 40; clearTimeout(BF.repT);
-  const o = h('div.boomfx' + (e.prot ? '.prot' : '') + (big ? '' : '.small'), { 'aria-hidden': 'true' }, h('div.btense'), h('div.bflash'), h('div.bword', e.prot ? 'BOOM… safe!' : 'BOOM!'), h('div.bsub', 'White ' + CF.whiteSum(G.players[e.seat]) + ' > ' + CF.limitOf(G, G.players[e.seat])));
+  const o = h('div.boomfx' + (e.prot ? '.prot' : '') + (big ? '' : '.small'), { 'aria-hidden': 'true' }, h('div.btense'), h('div.bflash'), h('div.bword', e.prot ? 'BOOM… safe!' : 'BOOM!'), h('div.bsub', 'Whites ' + CF.whiteSum(G.players[e.seat]) + ', the limit is ' + CF.limitOf(G, G.players[e.seat])));
   o.style.setProperty('--T', T + 'ms'); o.style.setProperty('--S', big ? 1 : .6);
   const cols = ['#f8f2e0', '#ff8a2a', '#7fd65a', '#ffd23a', '#8a5cf0'], n = big ? 30 : 16;
   for (let i = 0; i < n; i++) {
@@ -133,15 +129,16 @@ function bfBoom(e) {
 // ---------- events: called from playEvents ----------
 function bfEvent(e) {
   if (!G || UI.sim) return;
-  if (e.t === 'place' && isMine(e.seat) && focusSeat() === e.seat && e.chip) { const d = bfReveal(e.chip); if (d && typeof PX !== 'undefined') PX.flyIds[e.chip.i] = d; }
+  if (e.t === 'place' && focusSeat() === e.seat && e.chip) { const d = bfReveal(e.chip); if (d && typeof PX !== 'undefined') PX.flyIds[e.chip.i] = d; }
   else if (e.t === 'boom') bfBoom(e);
+  else if (e.t === 'stop' && ANIM && !hotSeat() && (G.round !== LASTD() || (viewSeat() >= 0 && G.players[viewSeat()].st === 'done'))) BF.fxUntil = Math.max(BF.fxUntil, Date.now() + Math.min(1300, AIDELAY * 2));   // the board holds still while the result is read
 }
 // ---------- the ghost finger: shows the very first moves, then goes away ----------
 function bfGhost() {
   let g = $('#ghost'); const tgt = bfGhostTarget();
   if (!tgt) { if (g) g.hidden = true; return; }
   if (!g) { g = h('div#ghost', { 'aria-hidden': 'true', html: bfHand() }); document.body.appendChild(g); }
-  const r = tgt.getBoundingClientRect(); if (r.width < 4) { g.hidden = true; return; }
+  const r = (tgt.querySelector('.bagwrap') || tgt).getBoundingClientRect(); if (r.width < 4) { g.hidden = true; return; }
   g.hidden = false; g.style.left = Math.round(Math.min(innerWidth - 52, r.left + r.width * .62)) + 'px'; g.style.top = Math.round(Math.min(innerHeight - 64, r.top + r.height * .5)) + 'px';
 }
 function bfGhostTarget() {

@@ -4,7 +4,7 @@ The owner rejected the current screens: "not a board game", "fast animations I c
 tokens", "messy and unreadable", "AI slop". Passing gates did not catch any of it. You fix ONE game.
 
 ## Before editing
-Film a full turn with scripts/turn-strip.js and answer the five questions in PLAYBOOK-MISTAKES.md; film again at the end.
+Film a full turn with scripts/turn-strip.js and answer PLAYBOOK-MISTAKES.md 6.3; film again at the end. That file wins over this one.
 Load Skills: impeccable (then its critique and reference/craft-floor.md), boardgame-builder, fun-game-design. Web search
 for front-end game UI guidance if you need it. Read games-src/PLAYBOOK-MISTAKES.md.
 Build: `python3 scripts/build-all.py <slug> --no-check --out <scratchpad>/stg` (from games-src). Play at least TWO full

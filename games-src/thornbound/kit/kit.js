@@ -632,7 +632,7 @@ function layoutLocations(list, o) {
   if (hasL) list.forEach(function (l) { (l.links || []).forEach(function (t) { if (pos[t]) add(l.id, t); }); });
   else if (o.links) o.links.forEach(function (p) { add(p[0], p[1]); });
   else { for (i = 0; i < n; i++) add(list[i].id, list[(i + 1) % n].id); for (i = 0; i < n; i += 3) add(list[i].id, 'throne'); if (n > 3) for (i = 1; i < n; i += 4) add(list[i].id, list[(i + 2) % n].id); }
-  pos.throne = { x: cx, y: cy };
+  pos.throne = o.throne ? { x: o.throne.x, y: o.throne.y } : { x: cx, y: cy };
   return { pos: pos, links: links };
 }
 TB.layoutLocations = layoutLocations;
@@ -698,7 +698,7 @@ function surfApply(root) {
     var o = g.querySelector('.tb-timg'), d = g.querySelector('.tb-tdrawn'); if (o) o.remove();
     if (d) d.style.display = THRONEIMG ? 'none' : '';
     var svg = g.ownerSVGElement, vb = svg && svg.viewBox.baseVal; if (!THRONEIMG || !d || !vb) return;
-    var h = 330, w = h * 789 / 984, cx = vb.width / 2, cy = vb.height / 2;
+    var at = (g.getAttribute('data-at') || '').split(','), h = +at[2] || 330, w = h * 789 / 984, cx = +at[0] || vb.width / 2, cy = +at[1] || vb.height / 2;
     d.insertAdjacentHTML('afterend', '<image class="tb-timg" href="' + THRONEIMG + '" x="' + (cx - w / 2) + '" y="' + (cy - h / 2 - 6) + '" width="' + w + '" height="' + h + '" style="pointer-events:none"/>');
   });
 }
@@ -715,7 +715,7 @@ TB.map = function (opts) {
   svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); svg.style.touchAction = 'manipulation';
   svg.innerHTML = '<defs>' + mapDefs() + '</defs><g class="tb-m-static"></g><g class="tb-m-roads"></g><g class="tb-m-throne"></g><g class="tb-m-locs"></g><g class="tb-m-round"></g><g class="tb-m-track"></g><g class="tb-m-infl"></g><g class="tb-m-heralds"></g><g class="tb-m-fx"></g>';
   var L = {}; ['static', 'roads', 'throne', 'locs', 'round', 'track', 'infl', 'heralds', 'fx'].forEach(function (k) { L[k] = svg.querySelector('.tb-m-' + k); });
-  var track = rrWalk(46, 46, W - 92, H - 92, 56);
+  var track = rrWalk(46, 46, W - 92, H - 92, 56), TH = opts.throne || null;
   function trackPt(i) { return track.at(i * track.L / N); }
   function filt(f) { return low ? '' : ' filter="url(#' + f + ')"'; }
 
@@ -728,7 +728,7 @@ TB.map = function (opts) {
     /* outer frame + track lane */
     s += '<rect class="tb-bg-frame" x="5" y="5" width="' + (W - 10) + '" height="' + (H - 10) + '" rx="40" fill="#1b110b" stroke="url(#tb-gold)" stroke-width="6"/>' + '<rect x="14" y="14" width="' + (W - 28) + '" height="' + (H - 28) + '" rx="34" fill="none" stroke="#6e4c14" stroke-width="1.6"/>' + (low ? '' : '<rect x="6" y="6" width="' + (W - 12) + '" height="' + (H - 12) + '" rx="38" filter="url(#tb-grain)" opacity=".55"/>');
     var lane = 'M' + (46 + 56) + ' 46 H' + (W - 102) + ' A56 56 0 0 1 ' + (W - 46) + ' 102 V' + (H - 102) + ' A56 56 0 0 1 ' + (W - 102) + ' ' + (H - 46) + ' H102 A56 56 0 0 1 46 ' + (H - 102) + ' V102 A56 56 0 0 1 102 46Z';
-    s += '<path d="' + lane + '" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="66"/><path class="tb-lane" d="' + lane + '" fill="none" stroke="#150d08" stroke-width="62"/><path d="' + lane + '" fill="none" stroke="url(#tb-gold)" stroke-width="64" stroke-opacity=".0"/><path d="' + lane + '" fill="none" stroke="#8a6a24" stroke-width="1.4" transform="translate(0 0)" opacity=".0"/>';
+    s += '<path d="' + lane + '" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="86"/><path class="tb-lane" d="' + lane + '" fill="none" stroke="#150d08" stroke-width="82"/><path d="' + lane + '" fill="none" stroke="url(#tb-gold)" stroke-width="64" stroke-opacity=".0"/><path d="' + lane + '" fill="none" stroke="#8a6a24" stroke-width="1.4" transform="translate(0 0)" opacity=".0"/>';
     /* the land */
     s += '<defs><clipPath id="tbm-landclip"><path d="' + landD + '"/></clipPath></defs>';
     s += '<path d="' + landD + '" fill="#000" opacity=".6" transform="translate(0 5)"' + filt('tb-soft') + '/>';
@@ -764,7 +764,7 @@ TB.map = function (opts) {
     /* track lane spaces */
     for (i = 0; i < N; i++) {
       var p = trackPt(i), five = i % 5 === 0;
-      s += '<g transform="translate(' + n2(p.x) + ' ' + n2(p.y) + ')"><rect x="-28" y="-28" width="56" height="56" rx="9" fill="' + (five ? 'url(#tb-gold)' : '#3a2616') + '" stroke="' + (five ? '#4a3208' : '#8a6a24') + '" stroke-width="' + (five ? 1.6 : 1.3) + '"/>' + (five ? '<rect x="-23" y="-23" width="46" height="46" rx="6" fill="none" stroke="#fff" stroke-opacity=".35"/><text y="13" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="36" fill="#2b1808">' + i + '</text>' : '<rect x="-23" y="-23" width="46" height="46" rx="6" fill="none" stroke="#000" stroke-opacity=".35"/><circle r="3.4" fill="#c9a24a" opacity=".75"/>') + '</g>';
+      s += '<g transform="translate(' + n2(p.x) + ' ' + n2(p.y) + ')"><rect x="-38" y="-38" width="76" height="76" rx="10" fill="' + (five ? 'url(#tb-gold)' : '#3a2616') + '" stroke="' + (five ? '#4a3208' : '#8a6a24') + '" stroke-width="' + (five ? 1.6 : 1.3) + '"/>' + (five ? '<rect x="-32" y="-32" width="64" height="64" rx="7" fill="none" stroke="#fff" stroke-opacity=".35"/><text y="13" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="36" fill="#2b1808">' + (i || '') + '</text>' : '<rect x="-32" y="-32" width="64" height="64" rx="7" fill="none" stroke="#000" stroke-opacity=".35"/><circle r="5" fill="#c9a24a" opacity=".75"/>') + '</g>';
     }
     L.static.innerHTML = s;
   }
@@ -778,18 +778,7 @@ TB.map = function (opts) {
     s += '<g transform="translate(' + cx + ' ' + (cy + 28) + ')"><path d="M-34 0 V-70 L-26 -88 L-16 -66 L0 -96 L16 -66 L26 -88 L34 -70 V0Z" fill="#1d0c12" stroke="url(#tb-gold)" stroke-width="3"/><path d="M-24 0 V-52 Q0 -64 24 -52 V0Z" fill="#5b1424"/><rect x="-30" y="-26" width="60" height="14" rx="3" fill="#7c1b2c" stroke="url(#tb-gold)" stroke-width="1.6"/><rect x="-38" y="-12" width="76" height="12" rx="2" fill="#2c1a10" stroke="#8f7330" stroke-width="1.2"/>' + ivy(-34, -4, 70, -92, R, 3.4) + ivy(34, -4, 56, -88, R, 3.4) + rose(-20, -14, 1.2) + '</g>';
     s += '<g transform="translate(' + cx + ' ' + (cy - 76) + ')">' + glowAt(0, 0, 44, 'gold') + crownShape(0, 8, 1.15) + '</g>';
     s += '<g transform="translate(' + cx + ' ' + (cy + 56) + ')"><path d="M-92 -12 H92 L86 0 L92 12 H-92 L-86 0Z" fill="#1b0b10" stroke="url(#tb-gold)" stroke-width="2"/><text y="5.4" text-anchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs" font-family="' + DISPLAY + '" font-weight="700" font-size="15" letter-spacing="1" fill="#f1d98a" stroke="rgba(0,0,0,.5)" stroke-width="1" paint-order="stroke">THORNBOUND THRONE</text></g>';
-    L.throne.innerHTML = '<g class="tb-loc tb-throne" data-id="throne" tabindex="0" role="button" aria-label="The Thornbound Throne"><ellipse class="tb-ring" cx="' + cx + '" cy="' + cy + '" rx="132" ry="108" fill="none" stroke="#ffe9a0" stroke-width="5" stroke-dasharray="10 8" opacity="0"/><g class="tb-tdrawn">' + s + '</g><ellipse cx="' + cx + '" cy="' + cy + '" rx="140" ry="122" fill="transparent"/></g>';
-  }
-  /* ---- roads ---- */
-  function buildRoads() {
-    var s = '', R = rngf(seed + 5);
-    S.links.forEach(function (lk) {
-      var a = S.pos[lk[0]], b = S.pos[lk[1]]; if (!a || !b) return;
-      var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, off = (R() - .5) * Math.min(60, len * .25), mx = (a.x + b.x) / 2 - dy / len * off, my = (a.y + b.y) / 2 + dx / len * off;
-      var d = 'M' + n2(a.x) + ' ' + n2(a.y) + ' Q' + n2(mx) + ' ' + n2(my) + ' ' + n2(b.x) + ' ' + n2(b.y);
-      s += '<path d="' + d + '" fill="none" stroke="#0a0805" stroke-opacity=".55" stroke-width="13" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#a4895a" stroke-width="8" stroke-linecap="round" opacity=".85"/><path d="' + d + '" fill="none" stroke="#e8d9a8" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/>';
-    });
-    L.roads.innerHTML = s;
+    L.throne.innerHTML = '<g class="tb-loc tb-throne" data-id="throne"' + (TH ? ' data-at="' + TH.x + ',' + TH.y + ',' + TH.h + '"' : '') + ' tabindex="0" role="button" aria-label="The Thornbound Throne">' + (TH ? '<g transform="translate(' + TH.x + ' ' + TH.y + ') scale(' + TH.h / 330 + ') translate(' + -cx + ' ' + -cy + ')">' : '<g>') + '<ellipse class="tb-ring" cx="' + cx + '" cy="' + cy + '" rx="132" ry="108" fill="none" stroke="#ffe9a0" stroke-width="5" stroke-dasharray="10 8" opacity="0"/><rect x="' + (cx - 136) + '" y="' + (cy - 172) + '" width="272" height="338" fill="transparent"/></g><g class="tb-tdrawn"' + (TH ? ' transform="translate(' + TH.x + ' ' + TH.y + ') scale(' + TH.h / 330 + ') translate(' + -cx + ' ' + -cy + ')"' : '') + '>' + s + '</g></g>';
   }
   /* ---- locations ---- */
   function slotXY(i, n) { var gp = (CP ? 5 : SLOT_GAP) * cs, tw = n * sw + (n - 1) * gp; return { x: -tw / 2 + i * (sw + gp), y: CP ? n2(46 * pu + 8) : n2(72 * cs) }; }
@@ -799,7 +788,7 @@ TB.map = function (opts) {
     S.locs.forEach(function (l, li) {
       var p = S.pos[l.id], bw = bannerW(l.name), fs = 23, own = S.owners[l.id], oc = own != null && players[own] ? fac(players[own].faction) : null;
       s += '<g class="tb-loc" data-id="' + esc(l.id) + '" transform="translate(' + p.x + ' ' + p.y + ')" tabindex="0" role="button" aria-label="' + esc(l.name) + '">';
-      var hx = -98 * cs, hy = -52 * pu, hw = 196 * cs, hh = (CP ? 140 : 180) * cs;   /* keep the tap area inside the map so no button reaches past the screen edge */
+      var hx = -98 * cs, hy = -52 * pu, hw = 196 * cs, hh = 140 * cs;   /* keep the tap area inside the map so no button reaches past the screen edge */
       if (p.x + hx < 0) { hw += p.x + hx; hx = -p.x; } if (p.x + hx + hw > W) hw = W - p.x - hx; if (p.y + hy < 0) { hh += p.y + hy; hy = -p.y; } if (p.y + hy + hh > H) hh = H - p.y - hy;
       s += '<rect class="tb-hit" x="' + n2(hx) + '" y="' + n2(hy) + '" width="' + n2(hw) + '" height="' + n2(hh) + '" rx="22" fill="transparent"/>';
       s += '<circle class="tb-ring" r="' + n2(56 * pu) + '" fill="none" stroke="#ffe9a0" stroke-width="5" stroke-dasharray="9 7" opacity="0"/><g transform="scale(' + pu + ')">';
@@ -826,20 +815,20 @@ TB.map = function (opts) {
     }
     s += '<rect x="2" y="3" width="' + sw + '" height="' + sh + '" rx="5" fill="#000" opacity=".5"/>';
     s += '<g class="tb-slotcard">';
-    if (st.faceDown !== false && !st.card && st.value == null) s += '<use href="#tb-back-' + f + '" width="' + sw + '" height="' + sh + '"/>';
-    else if (st.card) s += '<svg x="0" y="0" width="' + sw + '" height="' + sh + '" viewBox="0 0 260 372">' + cardFaceInner(st.card, true, true) + '</svg>';
-    else s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.paper + '" stroke="url(#tb-gold)" stroke-width="2.4"/><text x="' + sw / 2 + '" y="' + (sh / 2 + 11) + '" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="32" fill="' + P.main + '" stroke="' + P.dark + '" stroke-width="1" paint-order="stroke">' + esc(st.value) + '</text>';
+    if (st.faceDown !== false && !st.card && st.value == null) s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.main + '" stroke="' + P.dark + '" stroke-width="1.5"/><g transform="translate(' + sw / 2 + ' ' + sh / 2 + ') scale(.7)">' + emblem(f, P.glyph) + '</g>' + (opts.backs && opts.backs[f] ? '<image href="' + opts.backs[f] + '" x="4" y="4" width="' + (sw - 8) + '" height="' + (sh - 8) + '" preserveAspectRatio="xMidYMid slice"/>' : '');
+    else { // a card you can read: its number on top; the lower half is the faction's cloth while it still lies face down
+      var v = st.card ? st.card.value : st.value;
+      s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.paper + '" stroke="' + P.dark + '" stroke-width="2"/><rect x="3" y="30" width="' + (sw - 6) + '" height="' + (sh - 33) + '" rx="3" fill="' + P.main + '"/><g transform="translate(' + sw / 2 + ' ' + (sh - 24) + ') scale(.5)">' + emblem(f, P.glyph) + '</g><text x="' + sw / 2 + '" y="25" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="27" fill="' + P.dark + '">' + esc(v) + '</text>'; }
     s += '</g>';
-    if (st.card && st.card.value != null) s += '<g class="tb-sbadge" transform="translate(10 11)"><circle r="10" fill="#1b0b10" stroke="url(#tb-gold)" stroke-width="1.8"/><text y="5.4" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="14" fill="#f6e6b4">' + st.card.value + '</text></g>';
     if (st.winner) s += '<rect x="-3" y="-3" width="' + (sw + 6) + '" height="' + (sh + 6) + '" rx="7" fill="none" stroke="#ffe9a0" stroke-width="3.4" class="tb-win"/>';
-    if (st.count > 1) s += '<g transform="translate(' + (sw - 3) + ' 4)"><circle r="9.5" fill="#1b0b10" stroke="url(#tb-gold)" stroke-width="1.8"/><text y="5.4" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="14" fill="#f6e6b4">' + st.count + '</text></g>';
+    if (st.count > 1) s += '<g transform="translate(' + (sw - 3) + ' 6)"><circle r="13" fill="#1b0b10" stroke="url(#tb-gold)" stroke-width="1.8"/><text y="6.6" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="19" fill="#f6e6b4">' + st.count + '</text></g>';
     if (st.loser) s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="#000" opacity=".5"/>';
     return s;
   }
   function drawSlot(locId, si) { var el = slotEls[locId + '|' + si]; if (el) el.innerHTML = slotMarkup(locId, si); }
   /* ---- heralds, influence, round ---- */
-  var HOFF = [[-70, 34], [70, 34], [-52, -40], [52, -40], [-84, -4], [84, -4]];
-  function heraldPos(seat, locId) { var p = S.pos[locId]; if (!p) return { x: cx, y: cy }; if (locId === 'throne') { var o = [[-80, 54], [80, 54], [-40, 96], [40, 96]][seat % 4]; return { x: p.x + o[0], y: p.y + o[1] }; } var o2 = HOFF[seat % HOFF.length]; return { x: p.x + o2[0] * pu, y: p.y + o2[1] * pu }; }
+  var HOFF = players.length > 2 ? [[-45, 26], [-15, 26], [15, 26], [45, 26]] : [[-26, 26], [26, 26]];
+  function heraldPos(seat, locId) { var p = S.pos[locId]; if (!p) return { x: cx, y: cy }; if (locId === 'throne') { return { x: p.x + 72 + seat * (players.length > 2 ? 20 : 34), y: p.y + 48 }; } var o2 = HOFF[seat % HOFF.length]; return { x: p.x + o2[0] * pu, y: p.y + o2[1] * pu }; }
   function buildHeralds() {
     var s = ''; players.forEach(function (pl, si) { s += '<g class="tb-herald" data-seat="' + si + '"><g transform="scale(' + hs + ')" filter="url(#tb-shadow)">' + heraldInner(pl.faction) + '</g><text y="22" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="13" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" opacity="0">' + (si + 1) + '</text></g>'; });
     L.heralds.innerHTML = s; heraldEls = {};
@@ -847,18 +836,17 @@ TB.map = function (opts) {
     players.forEach(function (pl, si) { var loc = S.heralds[si]; if (loc == null) { loc = S.locs.length ? S.locs[0].id : 'throne'; } placeHerald(si, loc); });
   }
   function placeHerald(si, loc) { var el = heraldEls[si], q = heraldPos(si, loc); S.heralds[si] = loc; if (el) el.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)'; }
-  var IOFF = [[-12, -12], [12, -12], [-12, 12], [12, 12], [0, 0], [0, 0]];
+  var IOFF = players.length > 2 ? [[-22, -14], [22, -14], [-22, 16], [22, 16]] : [[-18, 0], [18, 0]];
   function inflXY(seat, v) { var p = trackPt(((v % N) + N) % N), o = IOFF[seat % 6]; return { x: p.x + o[0], y: p.y + o[1] }; }
   function buildInfl() {
-    var s = ''; players.forEach(function (pl, si) { s += '<g class="tb-infl" data-seat="' + si + '"><g transform="scale(.95)">' + tokenInner('influence', { faction: pl.faction }) + '</g></g>'; });
+    var s = ''; players.forEach(function (pl, si) { s += '<g class="tb-infl" data-seat="' + si + '"><g transform="scale(' + (players.length > 2 ? 1.7 : 2.1) + ')">' + tokenInner('influence', { faction: pl.faction }) + '</g></g>'; });
     L.infl.innerHTML = s; inflEls = {};
     Array.prototype.forEach.call(L.infl.querySelectorAll('.tb-infl'), function (g) { inflEls[g.getAttribute('data-seat')] = g; });
     players.forEach(function (pl, si) { var q = inflXY(si, S.infl[si] || 0); inflEls[si].style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)'; S.infl[si] = S.infl[si] || 0; });
   }
   function buildRound() {
-    var r = S.round, bx = 156, by = 156, s = '', i, tot = Math.min(r.total, 12);
-    s += '<g transform="translate(' + bx + ' ' + by + ')" filter="url(#tb-shadow)">' + (window.TBP_SHIELD ? '<image href="media/ui-round-shield-c.webp" x="-40" y="-48" width="80" height="122" preserveAspectRatio="none"/>' : '<path d="M-54 -42 H54 V46 L0 68 L-54 46Z" fill="#1b0b10" stroke="url(#tb-gold)" stroke-width="3"/><path d="M-46 -34 H46 V40 L0 58 L-46 40Z" fill="url(#tb-c-gilded)" opacity=".9"/>') + '<text y="-14" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="36" textLength="88" lengthAdjust="spacingAndGlyphs" fill="#f1d98a" stroke="#000" stroke-opacity=".55" stroke-width="2" paint-order="stroke">ROUND</text><text y="25" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="46" fill="#fff4cf" stroke="rgba(0,0,0,.55)" stroke-width="2" paint-order="stroke">' + r.n + '</text>';
-    for (i = 0; i < tot; i++) { var px = -((tot - 1) * 7.4) / 2 + i * 7.4 + 0; s += '<circle cx="' + n2(px) + '" cy="41" r="2.6" fill="' + (i < r.n ? '#f1d98a' : '#00000066') + '" stroke="#f1d98a" stroke-width=".8"/>'; }
+    var r = S.round, bx = (opts.roundAt || [156, 156])[0], by = (opts.roundAt || [156, 156])[1], s = '';
+    s += '<g transform="translate(' + bx + ' ' + by + ')" filter="url(#tb-shadow)">' + (window.TBP_SHIELD ? '<image href="media/ui-round-shield-c.webp" x="-40" y="-48" width="80" height="122" preserveAspectRatio="none"/>' : '<path d="M-54 -42 H54 V46 L0 68 L-54 46Z" fill="#1b0b10" stroke="url(#tb-gold)" stroke-width="3"/><path d="M-46 -34 H46 V40 L0 58 L-46 40Z" fill="url(#tb-c-gilded)" opacity=".9"/>') + '<text y="26" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="42" fill="#fff4cf" stroke="rgba(0,0,0,.55)" stroke-width="2" paint-order="stroke">' + r.n + '/' + r.total + '</text>';
     s += '</g>';
     L.round.innerHTML = s;
   }
@@ -866,9 +854,9 @@ TB.map = function (opts) {
     Object.keys(locEls).forEach(function (id) { var g = locEls[id]; if (!g) return; g.classList.toggle('tb-hl', S.hl.indexOf(id) >= 0); g.classList.toggle('tb-sel', S.sel === id); });
   }
   function rebuild() {
-    cs = S.locs.length >= 11 ? .84 : 1; sw = Math.round((CP ? 44 : SLOT_W) * cs); sh = Math.round((CP ? 62 : SLOT_H) * cs); pu = (CP ? 1.2 : 1) * cs; hs = (CP ? 1.55 : 1.3) * (cs < 1 ? .9 : 1);
-    var r = layoutLocations(S.locs, { w: W, h: H, links: opts.links, rot: opts.rot, below: (CP ? 128 : 118) * cs, above: (CP ? 62 : 54) * cs, half: 98 * cs }); S.pos = r.pos; S.links = r.links;
-    buildStatic(); buildThrone(); buildRoads(); buildLocs(); buildRound(); buildInfl(); buildHeralds(); surfApply(svg);
+    cs = S.locs.length >= 11 ? .84 : 1; sw = Math.round((CP ? 44 : SLOT_W) * cs); sh = Math.round((CP ? 62 : SLOT_H) * cs); pu = (CP ? 1.2 : 1) * cs; hs = players.length > 2 ? 1.6 : 1.95;
+    var r = layoutLocations(S.locs, { w: W, h: H, throne: opts.throne, links: opts.links, rot: opts.rot, below: (CP ? 128 : 118) * cs, above: (CP ? 62 : 54) * cs, half: 98 * cs }); S.pos = r.pos; S.links = r.links;
+    buildStatic(); buildThrone(); buildLocs(); buildRound(); buildInfl(); buildHeralds(); surfApply(svg);
     L.track.innerHTML = '';
   }
   /* ---- interaction ---- */

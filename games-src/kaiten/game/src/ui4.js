@@ -42,7 +42,7 @@ function tallyPop(txt, from, to, cls) {
   const el = h('div.tpop' + (cls ? '.' + cls : ''), txt); el.style.left = Math.round(a.x) + 'px'; el.style.top = Math.round(a.y) + 'px'; document.body.appendChild(el);
   const dx = b ? b.x - a.x : 0, dy = b ? b.y - a.y : -26, f = UI.fast ? .35 : 1;
   const an = el.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-80%) scale(1.3)', opacity: 1, offset: .28 }, { transform: 'translate(-50%,-60%) scale(1.05)', opacity: 1, offset: .5 },
-    { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(' + (b ? .55 : 1) + ')', opacity: b ? .95 : 0 }], { duration: 700 * f, easing: 'ease-in-out' });
+    { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(' + (b ? .55 : 1) + ')', opacity: b ? .95 : 0 }], { duration: 620 * f * (AIDELAY > 0 ? Math.max(.35, AIDELAY / 650) : .35), easing: 'ease-in-out' });
   return new Promise(res => { const done = () => { el.remove(); res(); }; an.onfinish = done; an.oncancel = done; setTimeout(done, 1500); });
 }
 // one tray element per (seat, kind of pile); a seat whose pile is not drawn (small tray) falls back to its counter
@@ -62,42 +62,55 @@ function tallyParts(s, step, val) {
   if (sum !== val) return val ? [{ k: parts.length ? parts[0].k : 'ctr', v: val }] : parts.filter(x => x.z);   // never lose a point: one pop for the seat
   return parts.filter(x => x.v || x.z);
 }
+const TWORD = { maki: 'rolls', tempura: 'prawns', sashimi: 'fish', dumpling: 'buns', nigiri: 'nigiri', wasabi: 'Fire Paste' };
+// ---- the paper score sheet in the hand's place: one row per diner, filled in while their tray is counted
+function padClear() { const p = $('#kkpad'); if (p) p.remove(); }
+function padOpen(title) {
+  padClear(); const bw = $('#beltw'); if (!bw) return; const f = focusSeat();
+  const p = h('div#kkpad' + (G.np > 3 ? '.many' : ''), { role: 'table', 'aria-label': title }, h('div.kph', h('b', title), h('span', 'Total')));
+  for (let k = 0; k < G.np; k++) { const s = (f + k) % G.np, av = h('span.kpa'); av.appendChild(avN(s, 96)); p.appendChild(h('div.kpr', { 'data-seat': s, role: 'row' }, av, h('span.kpn', h('b', pname(s)), h('span.kpw')), h('span.kpt', String(bankedOf(s))))); }
+  bw.appendChild(p);
+}
+const padRow = s => document.querySelector('#kkpad .kpr[data-seat="' + s + '"]');
+function padSet(s, words, total) { const r = padRow(s); if (!r) return; if (words != null) r.querySelector('.kpw').textContent = words; if (total != null) r.querySelector('.kpt').textContent = total; }
+// the count goes diner by diner: their tray lights up, each scoring pile sends its points to their score, the words add up on the sheet
 async function runTally(sc, last, tok) {
-  const np = G.np, F = UI.fz, flights = [];
-  UI.news = null; UI.fast = false; F.tally = new Array(np).fill(0); F.msg = 'Counting round ' + sc.round; render();
+  const np = G.np, F = UI.fz, f = focusSeat();
+  UI.news = null; UI.fast = false; F.tally = new Array(np).fill(0); UI.cur = null; say('Round over|Now each tray is counted.'); render(); padOpen('Round ' + sc.round + ' scores');
   const ok = () => tok === UI.seq && UI.rsOpen && UI.fz === F;
-  const bump = s => { const c = chipOf(s); if (!c) return; c.textContent = String(bankedOf(s) + F.tally[s]); if (ANIM && c.animate && !pxRM()) c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 300 }); snd('coin', { vol: .45 }); };
-  const give = (s, el, v, z) => {
-    z = z || !v;
-    if (el && el.classList) el.classList.add(z ? 'tl0' : 'tl');
-    if (z) { flights.push(tallyPop('0', el, null, 'z')); return; }
-    flights.push(tallyPop((v > 0 ? '+' : '−') + Math.abs(v), el, chipOf(s), v < 0 ? 'neg' : '').then(() => { if (!ok()) return; F.tally[s] += v; bump(s); }));
-  };
-  if (ANIM) { snd('round', { duck: true }); await tw(350); }
-  for (const step of TSTEPS) {
-    if (!ok()) return;
-    let any = false;
-    for (let s = 0; s < np; s++) {
-      const val = sc.seats[s][step] || 0;
-      for (const p of tallyParts(s, step, val)) { any = true; give(s, trayEl(s, p.k), p.v, p.z); }
-      if (!tallyParts(s, step, val).length && val) { any = true; give(s, trayEl(s, 'ctr'), val); }
+  const bump = s => { const c = chipOf(s), t = bankedOf(s) + F.tally[s]; padSet(s, null, t); if (!c) return; c.textContent = String(t); if (ANIM && c.animate && !pxRM()) c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 300 }); snd('coin', { vol: .45 }); };
+  const give = async (s, el, v) => { if (el && el.classList) el.classList.add('tl'); await tallyPop(signed(v), el, chipOf(s), v < 0 ? 'neg' : ''); if (!ok()) return; F.tally[s] += v; bump(s); };
+  if (ANIM) { snd('round', { duck: true }); await hold(1200); }
+  for (let k = 0; k < np; k++) {
+    const s = (f + k) % np, nm = pname(s), words = []; if (!ok()) return;
+    UI.fast = false; markCur(s); say(nm + '|Counting ' + (s === viewSeat() ? 'your' : nm + '\u2019s') + ' tray.'); await hold(200);
+    for (const step of TSTEPS) {
+      const val = sc.seats[s][step] || 0, parts = tallyParts(s, step, val);
+      if (!parts.length && val) parts.push({ k: 'ctr', v: val });
+      for (const p of parts) if (p.z || !p.v) { const e = trayEl(s, p.k); if (e && e.classList) e.classList.add('tl0'); }
+      if (val) { words.push(TWORD[step] + ' ' + val); padSet(s, words.join(', ')); }
+      for (const p of parts) if (!p.z && p.v) { await give(s, trayEl(s, p.k), p.v); if (!ok()) return; }
     }
-    if (any) await tw(430);
+    if (F.tally[s] !== sc.seats[s].total) { console.error('tally mismatch seat ' + s + ': ' + F.tally[s] + ' vs ' + sc.seats[s].total); F.tally[s] = sc.seats[s].total; bump(s); }
+    if (!words.length) padSet(s, 'nothing this round');
+    say(nm + '|' + (s === viewSeat() ? 'You score ' : nm + ' scores ') + F.tally[s] + ' this round.'); await hold(1300); if (!ok()) return;
+    const b = seatBox(s); if (b) for (const e of b.querySelectorAll('.tl,.tl0')) e.classList.remove('tl', 'tl0');
   }
-  await Promise.all(flights); flights.length = 0; if (!ok()) return;
-  await tw(150);
-  for (let s = 0; s < np; s++) if (F.tally[s] !== sc.seats[s].total) { console.error('tally mismatch seat ' + s + ': ' + F.tally[s] + ' vs ' + sc.seats[s].total); F.tally[s] = sc.seats[s].total; bump(s); }
   if (last) {
-    // dessert: the custard cups light up, the most scores, the fewest loses
-    F.msg = 'Custard cups count'; renderDock(); await tw(350);
-    const fin = G.final;
-    for (let s = 0; s < np; s++) { const el = trayEl(s, 'pud'); if (fin.pudding[s] > 0 && el && el.classList) el.classList.add('tl'); }
-    await tw(450);
-    for (let s = 0; s < np; s++) { const pts = fin.puddingPts[s]; if (pts) give(s, trayEl(s, 'pud'), pts); }
-    await Promise.all(flights); flights.length = 0; if (!ok()) return;
+    // dessert: the most custard cups score, the fewest lose
+    const fin = G.final; markCur(null); say('Dessert|Now the custard cups count.'); await hold(1300);
+    for (let k = 0; k < np; k++) {
+      const s = (f + k) % np, pts = fin.puddingPts[s], me = s === viewSeat(); if (!ok()) return; UI.fast = false; markCur(s);
+      const n = fin.pudding[s]; say(pname(s) + '|' + (me ? 'You have ' : pname(s) + ' has ') + n + (n === 1 ? ' cup' : ' cups') + ': ' + (pts ? signed(pts) + (pts > 0 ? ', the most.' : ', the fewest.') : 'no change.'));
+      if (pts) await give(s, trayEl(s, 'pud'), pts); { const r = padRow(s), w = r && r.querySelector('.kpw'); if (w && pts) w.textContent += ', custard ' + signed(pts); } await hold(1300);
+    }
+    if (!ok()) return;
     for (let s = 0; s < np; s++) if (bankedOf(s) + F.tally[s] !== fin.totals[s]) { console.error('final mismatch seat ' + s + ': ' + (bankedOf(s) + F.tally[s]) + ' vs ' + fin.totals[s]); F.tally[s] = fin.totals[s] - bankedOf(s); bump(s); }
-    await tw(300);
   }
+  markCur(null);
+  const tot = G.players.map((p, s) => bankedOf(s) + F.tally[s]), mx = Math.max(...tot), top = tot.map((t, s) => s).filter(s => tot[s] === mx);
+  top.forEach(s => { const r = padRow(s); if (r) r.classList.add('w'); });
+  F.lead = top.length > 1 ? 'A tie for the lead with ' + mx + '.' : (top[0] === viewSeat() ? 'You lead with ' : pname(top[0]) + ' leads with ') + mx + '.';
   return true;
 }
 function rsBar(btns) {
@@ -123,7 +136,7 @@ function showRound(sc, ge) {
       else showFinal();
       return;
     }
-    F.msg = 'Round ' + sc.round + ' scored'; renderDock();
+    say('Round ' + sc.round + ' scored|' + (F.lead || 'Ready for the next round?'));
     rsBar([{ label: 'Next round', a: 'rsnext', cls: 'go' }]);
     try { document.querySelector('#rs [data-a=rsnext]').focus({ preventScroll: true }); } catch (e) { }
   })();
@@ -173,4 +186,4 @@ function celebrate(box) {
   for (let i = 0; i < 40; i++) { const e = h('i'); e.style.left = Math.round(Math.random() * 100) + '%'; e.style.background = cols[i % cols.length]; e.style.animationDelay = (Math.random() * 2) + 's'; e.style.animationDuration = (2 + Math.random() * 2) + 's'; c.appendChild(e); }
   $('#rs').appendChild(c); setTimeout(() => c.remove(), 6000);
 }
-function closeRS() { const rs = $('#rs'); rs.hidden = true; rs.innerHTML = ''; UI.rsOpen = false; clearTimeout(UI.rsT); }
+function closeRS() { const rs = $('#rs'); rs.hidden = true; rs.innerHTML = ''; UI.rsOpen = false; clearTimeout(UI.rsT); UI.cur = null; padClear(); }

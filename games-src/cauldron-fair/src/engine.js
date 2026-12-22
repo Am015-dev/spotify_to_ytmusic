@@ -530,7 +530,7 @@ function evalStep(G) {
   switch (E.step) {
     case 'start': {
       for (const p of P) {
-        p.res = { vp0: p.vp, ru0: p.rubies, pos: lastPos(p), space: spaceOf(p), boom: p.boom, prot: p.prot, die: [], bought: [], mode: 'both', vp: 0, coins: 0, ruby: 0, white: whiteSum(p), chips: p.pot.length };
+        p.res = { vp0: p.vp, ru0: p.rubies, pos: lastPos(p), space: spaceOf(p), boom: p.boom, prot: p.prot, die: [], bought: [], mode: 'both', vp: 0, coins: 0, ruby: 0, white: whiteSum(p), chips: p.pot.length, pot: p.pot.map(ck) };
         ev(G, { t: 'scored', seat: p.seat, space: p.res.space, boom: p.boom });
       }
       for (const p of P) if (G.fcard === 'lucky7' && !p.boom && whiteSum(p) === 7) { drop(G, p, 1, 'Lucky Seven'); use(G, 'lucky7hit'); }
@@ -665,7 +665,7 @@ function cleanup(G) {
   const P = G.players; if (G.rep) G.rep.logTo = G.logN;
   for (const p of P) {
     if (G.round === lastOf(G)) p.last9 = p.res.pos;
-    G.hist.push({ round: G.round, seat: p.seat, gain: p.vp - p.res.vp0, rgain: p.rubies - p.res.ru0, space: p.res.space, coins: p.res.coins, vp: p.res.vp, boom: p.boom, prot: p.prot, mode: p.res.mode, bought: p.res.bought, die: p.res.die, chips: p.res.chips, white: p.res.white, after: p.vp, fortune: G.fcard });
+    G.hist.push({ round: G.round, seat: p.seat, gain: p.vp - p.res.vp0, rgain: p.rubies - p.res.ru0, space: p.res.space, coins: p.res.coins, vp: p.res.vp, boom: p.boom, prot: p.prot, mode: p.res.mode, bought: p.res.bought, die: p.res.die, chips: p.res.chips, pot: p.res.pot, white: p.res.white, after: p.vp, fortune: G.fcard });
     for (const c of p.pot) delete c.pos;
     p.pot = p.pot.filter(function (c) { if (c.sw) { delete c.sw; putBack(G, c); return false; } return true; });   // an upgraded chip goes back to the supply now
     p.bag = p.bag.concat(p.pot, p.hold, p.newChips); p.pot = []; p.hold = []; p.newChips = []; p.rat = 0; p.q = null;

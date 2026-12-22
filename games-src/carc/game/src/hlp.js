@@ -4,10 +4,11 @@
 const hq=s=>()=>document.querySelector(s);
 const hTile=(id,r)=>{const t=TT.findIndex(x=>x.id===id);return t<0?'':`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${(r||0)*90} 50 50)">${tileSVG(t)}</g></svg>`};
 const hIco=(n,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c||'#b5532f'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]||''}</svg>`;
+const hPiece=n=>PAINT_ON&&PIMG['piece-'+n+'-red']===1?`<svg viewBox="0 0 64 64" aria-hidden="true"><image href="${MEDIA}piece-${n}-red.webp" width="64" height="64"/></svg>`:hIco(n,PCOL[0]);   // the same piece as on the board
 const HP={
  road:()=>hTile('BA_RFr'),roadT:()=>hTile('BA_RFr',1),town:()=>hTile('BA_Cc_1'),townT:()=>hTile('BA_Cc_1',1),priory:()=>hTile('BA_L'),gate:()=>hTile('BA_CccR'),
  river:()=>hTile('RI_1_IFI'),riverB:()=>hTile('RI_1_II'),riverB2:()=>hTile('RI_1_II',1),
- meeple:()=>hIco('meeple'),champ:()=>hIco('champ','#2d62b8'),mason:()=>hIco('mason','#3b8a45'),hog:()=>hIco('hog','#a064c0'),
+ meeple:()=>hPiece('meeple'),champ:()=>hPiece('champ'),mason:()=>hPiece('mason'),hog:()=>hPiece('hog'),
  turn:()=>'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#fff8e8" stroke="#e0a83a" stroke-width="3"/><path d="M44 24a14 14 0 1 0 2 12" fill="none" stroke="#b5532f" stroke-width="5" stroke-linecap="round"/><path d="M46 12v14H32" fill="none" stroke="#b5532f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  tap:()=>'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="30" r="20" fill="rgba(255,210,74,.35)" stroke="#e0a83a" stroke-width="4"/><path d="M30 14v24l-6-5-4 4 14 14h14l4-18-8-2-4-4-4 1-2-4z" fill="#fff" stroke="#2d2016" stroke-width="2.5" stroke-linejoin="round"/></svg>',
  pts:(n)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#ffe9a8" stroke="#e0a83a" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#b5532f" font-family="Georgia,serif">${n||'+4'}</text></svg>`,
@@ -30,7 +31,7 @@ const HLP_STEPS={
  river:{target:hAnyGlow,title:'Follow the river',text:'Continue the river. Tap a glowing square.',pic:()=>HP.river()},
  bonus:{target:hAnyGlow,title:'Tip',text:'Extra tile from your mason. Tap a glowing square.',pic:()=>HP.mason()},
  fig:{target:hFig(m=>true),title:'Claim with a follower',text:'Tap a circle to claim it, or Skip.',pic:()=>HP.meeple()},
- figx:{target:hFig(m=>m.k==='bld'||m.k==='pig'),title:'Mason or hog',text:'Add your mason or hog. Tap a circle.',pic:()=>HP.mason()},
+ figx:{target:()=>hFig(m=>m.k==='bld'||m.k==='pig')()||document.querySelector('.supply [data-k=bld]:not(:disabled),.supply [data-k=pig]:not(:disabled)'),title:'Mason or hog',text:'Add your mason or hog. Tap a circle.',pic:()=>HP.mason()},
  nofig:{target:hq('#hskip'),title:'Nothing to claim',text:'Nothing free to claim. Tap Skip.',pic:()=>HP.skip()}
 };
 // ---------------------------------------------------------------- the rules cards (<= 20 words each, a picture each)
@@ -87,7 +88,7 @@ function hlpSuggest(){const h=hlpPlan();if(!h)return null;const m=h.move;
     if(!hGlow(m.x,m.y))return null;return {target:()=>hGlow(m.x,m.y),why:h.why}}
   if(UI.tw)zoomTile(G.cur.k,false);
   if(m.act==='skip')return {target:()=>$('#hskip'),why:h.why};
-  if(!(UI.figs||[]).some(b=>b._m.k===m.k&&b._m.l===m.l))return null;
+  holdFig(m.k);if(!(UI.figs||[]).some(b=>b._m.k===m.k&&b._m.l===m.l))return null;
   return {target:()=>(UI.figs||[]).find(b=>b.isConnected&&b._m.k===m.k&&b._m.l===m.l)||null,why:h.why}}
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;

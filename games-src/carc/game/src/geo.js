@@ -103,25 +103,37 @@ const PAL={field:'#a9b86a',field2:'#c2c077',town:'#e3c89a',townEdge:'#8a5a33',ro
 let TEXSET={},TXR=0;const TX=(k,fb)=>TEXSET[k]?`url(#tx-${k}-${TXR&3}) ${fb}`:fb;// painted textures (paint.js) under the flat colours
 function polyD(p){return 'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'}
 function lineD(p){return 'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}
+// buildings are drawn from straight above, so a tile reads the same whichever way it is turned
+const roof=(x,y,w,h,a,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})"><rect x="${-w/2+1.2}" y="${-h/2+1.6}" width="${w}" height="${h}" rx=".8" fill="#22150a" opacity=".4"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx=".8" fill="${c[1]}" stroke="#43200f" stroke-width=".9"/><rect x="${-w/2+.5}" y="${-h/2+.5}" width="${w-1}" height="${h/2-.5}" fill="${c[0]}"/><path d="M${-w/2+.6} 0H${w/2-.6}" stroke="#43200f" stroke-width=".7"/></g>`;
+const ROOFS=[['#dc7a4c','#b9502c'],['#cf6440','#a34326'],['#e09255','#bd6a35']];
+// houses fill a town wherever there is room: clear of the walls, the follower's spot and the town's own signs
+function townRoofs(t,g,d,T,i){const N=GRID,sp=g.spots[i],c=d.C[i],o=[];let h=t*97+i*31+5;const rnd=()=>{h=(h*1664525+1013904223)>>>0;return (h>>>8)%1000/1000};
+  const town=(x,y)=>x<0||y<0||x>=100||y>=100||g.lab[((y*N/100)|0)*N+((x*N/100)|0)]===T.seg,keep=[[sp[0],sp[1],11]];
+  if(c.p)keep.push([sp[0]+13,sp[1]-10,15]);if(c.g)keep.push([sp[0]-12,sp[1]+8,13]);
+  for(let gy=8;gy<100;gy+=13.5)for(let gx=9;gx<100;gx+=13.5){const x=gx+rnd()*4-2,y=gy+rnd()*4-2,a=rnd()<.5?0:90,w=9.5+rnd()*2.5;
+    if(x<6||y<6||x>94||y>94||keep.some(k=>Math.hypot(x-k[0],y-k[1])<k[2]))continue;let ok=true;for(let q=0;q<8&&ok;q++)ok=town(x+Math.cos(q*Math.PI/4)*7.5,y+Math.sin(q*Math.PI/4)*7.5);
+    if(ok)o.push(roof(x,y,w,8,a,ROOFS[(rnd()*3)|0]))}
+  return o.join('')}
 function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
-  s+=`<rect width="100" height="100" fill="${TX('field',PAL.field)}"/>`;
+  s+=`<rect width="100" height="100" fill="${TX('field',PAL.field)}"/>`;if(TEXSET.field)s+='<rect width="100" height="100" fill="#c9d67c" opacity=".38"/>';
   if(!TEXSET.field)s+=`<path d="M0 22H100M0 46H100M0 70H100M0 94H100" stroke="${PAL.field2}" stroke-width="6" opacity=".45"/>`;
   {let h=[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);for(let i=0;i<3;i++){h=(h*1664525+1013904223)>>>0;const x=9+h%82,y=9+(h>>>8)%82,r=3+(h>>>16)%3;   // a few trees on the grass (drawn first: roads, rivers and towns paint over them), so the field tiles are not one flat texture
     s+=`<ellipse cx="${x+1.5}" cy="${y+r*.9}" rx="${r+1}" ry="${r*.5}" fill="#1c2a0e" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3f6b22"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.55}" fill="#5c8f33"/>`}}
   for(const V of g.rivers)s+=`<path d="${lineD(V)}" stroke="${PAL.riverEdge}" stroke-width="19" fill="none" stroke-linecap="butt"/><path d="${lineD(V)}" stroke="${TX('river',PAL.river)}" stroke-width="14" fill="none"/>`;
   for(const p of g.ponds)s+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${TX('lake',PAL.river)}" stroke="${PAL.riverEdge}" stroke-width="2.5"/>`;
-  for(const T of g.towns){s+=`<path d="${polyD(T.poly)}" fill="${d.C[T.seg].cat?TX('town-basilica','#ead7b5'):TX('town',PAL.town)}"/>`;for(const w of T.walls)s+=`<path d="${lineD(w)}" stroke="${TX('wall',PAL.townEdge)}" stroke-width="${TEXSET.wall?5:3.2}" fill="none"/>`}
+  for(const T of g.towns){s+=`<path d="${polyD(T.poly)}" fill="${d.C[T.seg].cat?TX('town-basilica','#ead7b5'):TX('town',PAL.town)}"/><path d="${polyD(T.poly)}" fill="#f3d9a6" opacity=".42"/>`;s+=townRoofs(t,g,d,T,T.seg);for(const w of T.walls)s+=`<path d="${lineD(w)}" stroke="${TX('wall',PAL.townEdge)}" stroke-width="${TEXSET.wall?5:3.2}" fill="none"/>`}
   for(const h of g.hedges)s+=`<path d="${lineD(h)}" stroke="${TX('hedge',PAL.hedge)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   for(const R of g.roads)s+=`<path d="${lineD(R.pts)}" stroke="${PAL.roadEdge}" stroke-width="${TEXSET.road?13:10}" fill="none"/><path d="${lineD(R.pts)}" stroke="${TX('road',PAL.road)}" stroke-width="${TEXSET.road?9.5:7}" fill="none"/>`;
   for(const h of g.hubs)s+=`<circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="${TX('hub','#e8d5ad')}" stroke="${PAL.roadEdge}" stroke-width="1.5"/><rect x="${h.x-4}" y="${h.y-4}" width="8" height="8" fill="${TX('roof',PAL.roof)}"/>`;
-  if(g.mon)s+=`<circle cx="${g.mon.x}" cy="${g.mon.y}" r="${g.mon.r}" fill="${TX('mon','#d8e3a8')}" stroke="#7a8f3f" stroke-width="1.2"/><rect x="${g.mon.x-7}" y="${g.mon.y-8}" width="14" height="13" fill="${PAL.mon}" stroke="#7d6a4c" stroke-width="1"/><path d="M${g.mon.x-9} ${g.mon.y-7}L${g.mon.x} ${g.mon.y-15}L${g.mon.x+9} ${g.mon.y-7}Z" fill="${TX('roof',PAL.roof)}"/>`;
-  for(const I of g.inns)s+=`<ellipse cx="${I.x}" cy="${I.y}" rx="7" ry="5" fill="${PAL.river}"/><rect x="${I.x+3}" y="${I.y-9}" width="8" height="7" fill="#f3e2c2" stroke="#6b4b2a" stroke-width=".8"/>`;
+  if(g.mon)s+=`<circle cx="${g.mon.x}" cy="${g.mon.y}" r="${g.mon.r*1.75}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/>${roof(g.mon.x,g.mon.y,38,14,90,['#6f86a6','#4d6484'])}${roof(g.mon.x,g.mon.y-3,32,12,0,['#6f86a6','#4d6484'])}<rect x="${g.mon.x-7}" y="${g.mon.y-10}" width="14" height="14" fill="#f6ecd4" stroke="#43200f" stroke-width="1"/><path d="M${g.mon.x} ${g.mon.y-8}v10M${g.mon.x-4} ${g.mon.y-5}h8" stroke="#8e3a1c" stroke-width="2.4"/>`;
+  for(const I of g.inns)s+=`<ellipse cx="${I.x}" cy="${I.y}" rx="7" ry="5" fill="${PAL.river}"/>${roof(I.x+6,I.y-6,12,8,0,ROOFS[2])}`;
   d.C.forEach((c,i)=>{const sp=g.spots[i];if(c.cat)s+=`<path d="M${sp[0]-6} ${sp[1]+6}V${sp[1]-3}L${sp[0]} ${sp[1]-11}L${sp[0]+6} ${sp[1]-3}V${sp[1]+6}Z" fill="#f4ecdc" stroke="#6b4b2a"/>`;
-    if(c.p)s+=`<path d="M${sp[0]+7} ${sp[1]-12}h9v7l-4.5 3l-4.5-3z" fill="#2c5fb8" stroke="#f0c44c" stroke-width="1.2"/>`;
-    if(c.g)s+=`<circle cx="${sp[0]-9}" cy="${sp[1]+6}" r="5" fill="${GOODS_COL[c.g]}" stroke="#3a2a18" stroke-width=".8"/>`});
+    if(c.p)s+=`<path d="M${sp[0]+7} ${sp[1]-17}h13v9l-6.5 5l-6.5-5z" fill="#23509f" stroke="#ffd76a" stroke-width="1.8"/><path d="M${sp[0]+13.5} ${sp[1]-15}v8M${sp[0]+10} ${sp[1]-12}h7" stroke="#ffd76a" stroke-width="1.7"/>`;
+    if(c.g)s+=`<path transform="translate(${sp[0]-12} ${sp[1]+8})" d="${GOODS_SH[c.g]}" fill="${GOODS_COL[c.g]}" stroke="#fff3dc" stroke-width="1.5"/>`});
   if(d.gar){const fs=g.spots[d.C.length+d.R.length];if(fs)s+=`<rect x="${fs[0]-5}" y="${fs[1]+5}" width="10" height="7" rx="2" fill="${TX('garden','#6e9a3c')}" stroke="#3f5f22" stroke-width="1"/>`}
   
   if(opt.spots)g.spots.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#000" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-size="5" text-anchor="middle">${i}</text>`});
   return s}
+const GOODS_SH={wine:'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0',grain:'M-3-6h6l-1.5 3l5 9h-13l5-9z',cloth:'M-6-5h12v10h-12z'};
 const GOODS_COL={wine:'#7a1f3d',grain:'#e3b23c',cloth:'#3f6fb5'};
 if(typeof module!=='undefined')module.exports={};

@@ -55,6 +55,7 @@
   var wins = function () { return G.log.filter(function (e) { return new RegExp('^' + me().name + ' wins the Clash').test(e.t); }).length; };
   var pastBids = function () { return G.step === 'herald' || G.step === 'place' || G.phase !== 'spring' || G.round > 1; };
   var hasKC = function (P, kc) { return P.ks.some(function (t) { return t && t.kc === kc; }); };
+  var region = function (r) { return function () { return document.querySelector('.tbx-pan [data-reg="' + r + '"] rect'); }; }, place = function (l) { return function () { return document.querySelector('.tb-loc[data-id="' + LOCID[l] + '"] .tb-ring'); }; };
   var card = function (k) { return function () { return document.querySelector('#handw .hc[data-id="' + k + '"]'); }; };
   var pick = function (kind, f) { return function (seat, k, mv) { return k === kind ? mv.filter(f)[0] || null : null; }; };
   var script = function () { var fs = [].slice.call(arguments); return function (seat, k, mv) { for (var i = 0; i < fs.length; i++) { var m = fs[i](seat, k, mv); if (m) return m; } return null; }; };
@@ -89,7 +90,7 @@
       setup: function () { return stack({ at: 'spring', bench: 1, hands: [[2, 5, 0, 1], [3, 0, 1, 2]], down: [[10, 3], [4, 8], [7, 2]], herald: [3, 0], ai: script(order('o102'), any('location')) }); },
       success: function () { return won('The Crossroads'); },
       fail: function () { return logHas(new RegExp('^' + rv().name + ' wins the Clash in The Crossroads')) ? 'Your 3 plus your Supporters did not beat the 5. Each Supporter adds only +1.' : false; },
-      hints: ['Your Supporters are on your board. Where would +1 each help most?', 'Send three Supporters to the Crossroads: 3 + 3 beats 5.'],
+      hints: ['Your Supporters are on your board. Where would +1 each help most?', { say: 'Send three Supporters to the Crossroads: 3 + 3 beats 5.', target: region(1) }],
       debrief: 'Three Supporters made your 3 into a 6.' },
     { id: 'tie', title: 'Break a tie', rule: 'On a tie, each tied side may add one more face-down card. A new Clash counts only the new cards.', par: 3,
       goal: 'Break the tie in the Crossroads and win it.',
@@ -103,7 +104,7 @@
       setup: function () { return stack({ at: 'clash', hands: [[2, 0, 1, 3], [3, 0, 1, 2]], inf: [0, 3], down: [[2, 0], [3, 4], [10, 3]], herald: [5, 5], ai: script(order('o201'), any('location')) }); },
       success: function () { return logHas(new RegExp('^' + me().name + ' steals 1 Influence')); },
       fail: function () { return G.reg[2].done && !logHas(new RegExp('^' + me().name + ' steals 1 Influence')) ? 'Your Herald stands on Ash Heap. You claimed the other Location, so no Herald Reward.' : false; },
-      hints: ['Both Heralds are on the same Location. Claim it.', 'Claim Ash Heap: +1 base, +1 Herald, and 1 stolen.'],
+      hints: ['Both Heralds are on the same Location. Claim it.', { say: 'Claim Ash Heap: +1 base, +1 Herald, and 1 stolen.', target: place(5) }],
       debrief: 'Herald call: +1, and 1 stolen from the Crown.' },
     { id: 'journey', title: 'Journey for Lore', rule: 'In Autumn, Journey a card with scroll icons to gain Lore. Spend Lore to buy a card from your Site of Power.', par: 5,
       goal: 'Journey, then buy Marsh Outriders for 2 Lore.',
@@ -117,7 +118,7 @@
       setup: function () { return stack({ at: 'clash', hands: [[2, 0, 1, 3], [3, 0, 1, 2]], down: [[2, 0], [10, 3], [3, 4]], herald: [1, 5], ai: script(order('o102'), any('location')) }); },
       success: function () { return G.fav.h === 0; },
       fail: function () { return logHas(new RegExp('^' + me().name + ' claims (?!Market Cross)')) && G.fav.h !== 0 ? 'Only Market Cross hands out the Favour disc. You claimed the other Location.' : false; },
-      hints: ['One of the two Crossroads Locations gives the Favour disc. Read them.', 'Claim Market Cross.'],
+      hints: ['One of the two Crossroads Locations gives the Favour disc. Read them.', { say: 'Claim Market Cross.', target: place(2) }],
       debrief: 'The disc is yours: three uses of your faction\'s Favour.' },
     { id: 'govern', title: 'Govern', rule: 'In Autumn, move a card with Votes into a Council. Votes in a Council pay out when you claim with your Herald.', par: 4,
       goal: 'Put two Votes into the Purse Council.',
@@ -131,7 +132,7 @@
       setup: function () { stackGame(); return until(function () { return !UI.busy && !UI.card && G.q && whoActs().hum.length; }, 8000).then(function () { return new Promise(function (r) { setTimeout(r, 500); }); }); },
       success: function () { return !!(G.over && G.over.winner === 0); },
       fail: function () { return G.over && G.over.winner !== 0 ? 'The Crown finished ahead. Win more Regions and make your Herald calls count.' : false; },
-      hints: ['Bid high for a card you want, keep one big card for a Region you can win.', 'Each Region pays Influence, and a Herald call adds more.'],
+      hints: ['Bid high for a card you want, keep one big card for a Region you can win.', { say: 'Each Region pays Influence, and a Herald call adds more.', target: region(1) }],
       debrief: 'A full game: you finished ahead.' }
   ];
   function stackGame() {
@@ -150,7 +151,7 @@
     var os = saveGame; saveGame = function () { if (!GXST.active()) return os.apply(this, arguments); };
     var oh = humanMove; humanMove = function (k) { var r = oh.apply(this, arguments); if (r && GXST.active() && !/^(done|seldone)$/.test(k)) L.n++; return r; };
     window.TBL = { L: L, stack: stack, lessons: lessons, until: until };
-    if (lessons.length) GXST.init({ game: 'thornbound', scenarios: lessons, keepClear: ['#handw', '#rivals', '#tbturn', '#act', '#cstrip', '.gx-bar h1', 'h1.logo'], settled: function () { return !!(G && G.over) || (!UI.busy && !UI.card && !UI.pumping); } });
+    if (lessons.length) GXST.init({ game: 'thornbound', noBtn: true,  scenarios: lessons, keepClear: ['#handw', '#rivals', '#tbturn', '#act', '#cstrip', '.gx-bar h1', 'h1.logo'], settled: function () { return !!(G && G.over) || (!UI.busy && !UI.card && !UI.pumping); } });
   };
   setTimeout(go, 300);
 })();

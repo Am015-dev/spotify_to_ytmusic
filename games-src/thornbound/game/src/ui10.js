@@ -63,7 +63,7 @@ function renderSpots(){const el=$('#spots');if(!el)return;if(!G||!UI.V){el.inner
   const me=vs(),M=UI.bf,P=me>=0?UI.V.pl[me]:null;const has=P&&P.bid!=null&&P.bid>=0;const asking=!!M&&M.kind==='bid';
   const showBack=has&&!G.bidRev;
   if(!P||isPassing()||(!has&&!asking)){if(el._h!==''){el._h='';el.innerHTML=''}return}
-  const S=UI.bs||360;const w=Math.round(Math.max(44,Math.min(60,S*.13))),h=Math.round(w*1.4308);
+  const S=UI.bs||360;const w=Math.round(Math.max(40,S*.1)),h=Math.round(w*1.4308);
   const glow=asking&&UI.hand!=null,rec=asking&&M.rec&&M.rec.id!=null;const retk=M&&M.kind==='bidRes'&&M.mv.some(m=>m.t==='return')&&!(UI._recShown&&M.sug&&M.sug.t!=='return');   // hints on: the spot glows only when taking your card back IS the suggestion
   const h2='<button class="bspot'+(glow?' glow hot':'')+(glow&&rec?' rec':'')+(has?' full':'')+(retk?' glow':'')+'" id="bidspot" data-a="spot" style="width:'+w+'px;height:'+h+'px" aria-label="'+(has?'Your bid':'Bid spot')+'">'+(has?'<span class="bs-c" data-owner="'+me+'" data-up="1">'+cardEl(P.bid,w).outerHTML+'</span>':'<span class="bs-l">'+ico('crown')+'</span>')+'</button>';
   if(el._h!==h2){el._h=h2;el.innerHTML=h2}}
@@ -78,7 +78,7 @@ function flyEl(html,from,to,o){o=o||{};const fx=$('#fx');if(!fx||!ANIM||!from||!
   const done=()=>{if(e.parentNode)e.remove()};
   try{const a=e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',opacity:o.fade?0.2:1}],{duration:ms,easing:'cubic-bezier(.2,.7,.2,1)'});a.onfinish=done}catch(x){}
   setTimeout(done,ms+250)}
-const BACK_HTML='<span class="bidc back big"></span>';
+const backHTML=s=>'<span class="bidc back big" data-b="'+fk(s)+'" style="--fc:'+fcol(s)+'"></span>';
 function seatEl(s){return document.querySelector('#rivals .rv[data-s="'+s+'"]')}
 // a score pop: appears where it was earned, then flies to the seat's score chip
 function bfPopAt(rect,txt,col,seat,cb){const fx=$('#fx');if(!fx||!ANIM||!rect)return;
@@ -86,9 +86,9 @@ function bfPopAt(rect,txt,col,seat,cb){const fx=$('#fx');if(!fx||!ANIM||!rect)re
   const sp=Math.max(1,Math.min(UI.speed||1,4));const done=()=>{if(e.parentNode)e.remove()};
   const chip=seat!=null?document.querySelector('#rivals .rv[data-s="'+seat+'"] .rv-n'):null;
   try{const a=e.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-90%) scale(1.25)',opacity:1,offset:.35},{transform:'translate(-50%,-90%) scale(1.15)',opacity:1,offset:.6},
-      chip?{transform:'translate('+(chip.getBoundingClientRect().left+chip.getBoundingClientRect().width/2-(rect.left+rect.width/2)-chip.getBoundingClientRect().width-18)+'px,'+(chip.getBoundingClientRect().top+8-(rect.top+rect.height/2))+'px) scale(.45)',opacity:0}:{transform:'translate(-50%,-150%) scale(.8)',opacity:0}],{duration:600/sp,easing:'ease-in-out'});
+      chip?{transform:'translate('+(chip.getBoundingClientRect().left+chip.getBoundingClientRect().width/2-(rect.left+rect.width/2)-chip.getBoundingClientRect().width-18)+'px,'+(chip.getBoundingClientRect().top+8-(rect.top+rect.height/2))+'px) scale(.45)',opacity:0}:{transform:'translate(-50%,-150%) scale(.8)',opacity:0}],{duration:1200/sp,easing:'ease-in-out'});
     a.onfinish=()=>{done();if(chip){chip.classList.remove('bump');void chip.offsetWidth;chip.classList.add('bump')}}}catch(x){}
-  setTimeout(done,700/sp)}
+  setTimeout(done,1350/sp)}
 // a score pop by a seat starts just under its chip, so it never covers the seat's name or number (R64)
 function seatPopRect(s){const ch=seatEl(s);if(!ch)return null;const r=ch.getBoundingClientRect(),n=ch.querySelector('.rv-n'),q=n?n.getBoundingClientRect():r;return {left:q.left,top:r.bottom+26,width:q.width,height:20}}
 function locRect(l){try{const p=MAP.m.locPos(LOCID[l]);const c=mapToClient(p.x,p.y);return {left:c.x-10,top:c.y-10,width:20,height:20}}catch(e){return null}}
@@ -106,7 +106,7 @@ function bfNews(c){if(!ANIM)return;
 // a computer's card lands on the map: it flies there from its seat
 function bfSlot(r,s,old,nw){if(!ANIM||UI.noAnim||!nw||!nw.faceDown||(old&&old.count>=nw.count)||s===vs())return;
   const from=seatEl(s),slot=MAP.m.slotEl(LOCID[2*r],s);if(!from||!slot)return;const f=from.getBoundingClientRect(),t=slot.getBoundingClientRect();
-  flyEl(BACK_HTML,{left:f.left+f.width/2-14,top:f.top+f.height/2-20,width:28,height:40},t,{ms:520})}
+  flyEl(backHTML(s),{left:f.left+f.width/2-14,top:f.top+f.height/2-20,width:28,height:40},t,{ms:900})}
 // ---------------------------------------------------------------- events played on the board (bids, clashes, round end): no panels, a tap skips
 function evDone(){const c=UI.card;if(!c||c.kind!=='event')return;clearTimeout(UI._evT);UI.card=null;UI._cardKey=null;UI.noAnim=false;UI._cp=null;UI._clashLine='';UI.mapReset=false;MAP.slotDirty=true;pump()}
 function bfSkip(){const c=UI.card;if(!c)return false;if(typeof tutHold==='function'&&tutHold(c))return false;if(c.kind==='event'){evDone();return true}if(c.kind==='news'){newsOk();return true}return false}
@@ -114,38 +114,38 @@ const spd=()=>Math.max(1,Math.min(UI.speed||1,4))*(UI.cfg&&UI.cfg.tutorial?3:1)*
 function bfAuto(c,ms){clearTimeout(UI._evT);UI._evT=setTimeout(()=>{if(UI.card===c&&!(typeof tutHold==='function'&&tutHold(c)))evDone()},ANIM?ms/spd():0)}
 function bfEvent(c){const ev=c.ev;if(ev.t==='bids')bfBids(c);else if(ev.t==='clash')bfClash(c);else if(ev.t==='summary')bfSummary(c);else bfAuto(c,300)}
 function bfBids(c){const ev=c.ev;c.rank=ev.bids.slice().sort((a,b)=>a.str-b.str||ev.order.indexOf(b.seat)-ev.order.indexOf(a.seat)).map(b=>b.seat);c.revN=0;
-  const step=()=>{if(UI.card!==c)return;if(c.revN<c.rank.length){c.revN++;if(typeof sfx==='function')sfx('flip');renderRivals();setTimeout(step,ANIM?420/spd():0)}else bfAuto(c,800)};
-  renderBar();renderRivals();setTimeout(step,ANIM?350/spd():0)}
-function clashLine(ev){const me=vs(),w=ev.winner,reg=REG[ev.r];if(w<0)return 'Tie in '+reg;
-  const best=Math.max(0,...ev.parts.filter(x=>x!==w).map(x=>ev.tot[x]));return (w===me?'You win ':sideName(w)+' wins ')+reg+', '+ev.tot[w]+' to '+best}
+  const step=()=>{if(UI.card!==c)return;if(c.revN<c.rank.length){c.revN++;if(typeof sfx==='function')sfx('flip');renderRivals();setTimeout(step,ANIM?700/spd():0)}else{c.done=1;if(window.tbPaint)tbPaint();bfAuto(c,1800)}};
+  renderBar();renderRivals();setTimeout(step,ANIM?900/spd():0)}
+function clashLine(ev){const me=vs(),w=ev.winner,reg=REG[ev.r];if(w<0)return reg.replace(/^The /,'')+' is tied, '+Math.max(...ev.parts.map(x=>ev.tot[x]))+' each.';
+  const best=Math.max(0,...ev.parts.filter(x=>x!==w).map(x=>ev.tot[x]));return (w===me?'You win ':sideName(w)+' wins ')+reg.replace(/^The /,'')+', '+ev.tot[w]+' to '+best+'.'}
 function elimLine(ev){const d=ev.dead||{};const me=vs();const o=Object.keys(d).map(Number).filter(s=>d[s]&&d[s].length);if(!o.length)return '';const s=o.sort((a,b)=>(b===me)-(a===me))[0];const n=d[s].length;
   return (s===me?'You lose ':sideName(s)+' loses ')+n+' card'+(n>1?'s':'')}
 function bfClash(c){const ev=c.ev;UI.noAnim=true;UI.clashBrk=UI.clashBrk||{};UI.clashBrk[ev.r]={tot:ev.tot,brk:ev.brk,parts:ev.parts};
-  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}UI._clashLine=clashLine(ev);renderBar();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');try{const me=vs();bfBanner(ev.winner<0?'Tie':ev.winner===me?'You win!':sideName(ev.winner)+' win',REG[ev.r]+' \u00b7 '+ev.parts.map(x=>ev.tot[x]).sort((a,b)=>b-a).join(' to '),ev.winner<0?'#c8c0d8':fcol(ev.winner))}catch(x){}
+  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}UI._clashLine=clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
     try{bfClashHit(ev.r,ev.winner<0?'#c8c0d8':fcol(ev.winner),ev.winner<0)}catch(x){}
-    const el=elimLine(ev);const hold=el?1300:900;
-    if(el)setTimeout(()=>{if(UI.card===c){UI._clashLine=el;renderBar()}},900/spd());
-    bfAuto(c,hold+200)};
-  UI._clashLine='The Clash in '+REG[ev.r];renderBar();
+    const el=elimLine(ev);const hold=el?3600:2000;
+    if(el)setTimeout(()=>{if(UI.card===c){UI._clashLine=el+'.';renderBar();if(window.tbPaint)tbPaint()}},1900/spd());
+    bfAuto(c,hold)};
+  UI._clashLine='';renderBar();try{evMark()}catch(e){}
   if(!ANIM){fin();return}
-  const p=mapReveal(ev);Promise.resolve(p).then(()=>{if(UI.card===c)setTimeout(fin,150/spd())})}
-// the Clash lands: a shock ring and sparks burst from the region in the winner's colour, and the board jolts (a tie: a softer grey ring, no jolt)
+  const p=mapReveal(ev);Promise.resolve(p).then(()=>{if(UI.card===c)setTimeout(fin,700/spd())})}
+// the Clash lands: a shock ring and sparks burst from the region in the winner's colour, (a tie: a softer grey ring)
 function bfClashHit(r,col,tie){if(!ANIM||UI.reduce)return;const fx=$('#fx');if(!fx)return;let R;try{R=regionRect(r)}catch(e){return}const cx=R.left+R.width/2,cy=R.top+R.height/2,sp=spd();
   const ring=document.createElement('div');ring.className='tbhit';ring.style.cssText='left:'+cx+'px;top:'+cy+'px;--hc:'+col;fx.appendChild(ring);
   try{ring.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:.95},{transform:'translate(-50%,-50%) scale('+(Math.max(R.width,R.height)/60).toFixed(2)+')',opacity:0}],{duration:700/sp,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>ring.remove()}catch(e){}setTimeout(()=>ring.remove(),900/sp);
   const n=tie?8:16;for(let i=0;i<n;i++){const k=document.createElement('i');k.className='tbspark';k.style.cssText='left:'+cx+'px;top:'+cy+'px;--hc:'+col;fx.appendChild(k);const a=Math.PI*2*i/n+Math.random()*.4,d=40+Math.random()*Math.max(40,R.width*.45);
     try{k.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(calc(-50% + '+(Math.cos(a)*d).toFixed(0)+'px),calc(-50% + '+(Math.sin(a)*d).toFixed(0)+'px)) scale(.3)',opacity:0}],{duration:(550+Math.random()*250)/sp,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>k.remove()}catch(e){}setTimeout(()=>k.remove(),1000/sp)}
-  if(!tie){const bd=$('#board');if(bd)try{bd.animate([{transform:'translate(0,0)'},{transform:'translate(-4px,2px)'},{transform:'translate(4px,-2px)'},{transform:'translate(-2px,1px)'},{transform:'translate(0,0)'}],{duration:260/sp})}catch(e){}}}
+  }
 (function(){const st=document.createElement('style');st.textContent='.tbhit{position:fixed;width:60px;height:60px;border-radius:50%;border:5px solid var(--hc);box-shadow:0 0 18px var(--hc),inset 0 0 14px var(--hc);pointer-events:none;z-index:59}.tbspark{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--hc);box-shadow:0 0 8px var(--hc),0 0 2px #fff;pointer-events:none;z-index:59}';document.head.appendChild(st)})();
 // a big stamp over the board for the moments that matter (a Clash won or lost, a round ending): it lands, holds, fades; never blocks a tap
 function bfBanner(t,sub,col){try{if(!ANIM||UI.reduce)return;const bd=$('#board');if(!bd)return;const R=bd.getBoundingClientRect();const fx=$('#fx')||document.body;
   const e=document.createElement('div');e.className='tbban';e.style.cssText='left:'+(R.left+R.width/2)+'px;top:'+Math.max(R.top+R.height*0.42,96)+'px;--bc:'+(col||'#f0c860');
-  e.innerHTML='<b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'');fx.appendChild(e);setTimeout(()=>e.remove(),1500/spd())}catch(x){}}
-(function(){const st=document.createElement('style');st.textContent='.tbban{position:fixed;transform:translate(-50%,-50%);z-index:60;pointer-events:none;min-width:200px;max-width:88vw;text-align:center;padding:10px 18px;border-radius:12px;background:rgba(20,12,26,.9);border:3px solid var(--bc);box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 24px var(--bc);color:#fff;animation:tbban 1.45s cubic-bezier(.2,1.4,.4,1) forwards}.tbban b{display:block;font:700 22px/1.2 Cinzel,Georgia,serif;color:var(--bc)}.tbban small{display:block;font:600 16px/1.3 "EB Garamond",Georgia,serif;margin-top:2px}@keyframes tbban{0%{transform:translate(-50%,-50%) scale(1.8);opacity:0}14%{transform:translate(-50%,-50%) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-62%) scale(.96);opacity:0}}';document.head.appendChild(st)})();
+  e.innerHTML='<b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'');fx.appendChild(e);setTimeout(()=>e.remove(),2600/spd())}catch(x){}}
+(function(){const st=document.createElement('style');st.textContent='.tbban{position:fixed;transform:translate(-50%,-50%);z-index:60;pointer-events:none;min-width:200px;max-width:88vw;text-align:center;padding:10px 18px;border-radius:12px;background:#2a1712;border:3px solid var(--bc);box-shadow:0 8px 30px rgba(0,0,0,.6);color:#fff;animation:tbban 2.5s cubic-bezier(.2,1.4,.4,1) forwards}.tbban b{display:block;font:700 22px/1.2 Cinzel,Georgia,serif;color:var(--bc)}.tbban small{display:block;font:600 18px/1.3 "Alegreya Sans",system-ui,sans-serif;margin-top:2px;white-space:pre-line}@keyframes tbban{0%{transform:translate(-50%,-50%) scale(1.8);opacity:0}14%{transform:translate(-50%,-50%) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-62%) scale(.96);opacity:0}}';document.head.appendChild(st)})();
 function bfSummary(c){const ev=c.ev;renderBar();
-  try{const me=vs(),d=ev.inf1[me]-ev.inf0[me];bfBanner(ev.round>=ev.rounds?'Final round over':'Round '+ev.round+' over',[me,...ev.inf1.map((v,s)=>s).filter(s=>s!==me)].map(s=>{const g=ev.inf1[s]-ev.inf0[s];return (s===me?'You':shortName(s))+' '+ev.inf1[s]+' ('+(g<0?'\u2212':'+')+Math.abs(g)+')'}).join(' \u00b7 '),'#f0c860')}catch(x){}
+  try{const me=vs(),d=ev.inf1[me]-ev.inf0[me];bfBanner(ev.round>=ev.rounds?'Final round over':'Round '+ev.round+' over',[me,...ev.inf1.map((v,s)=>s).filter(s=>s!==me)].map(s=>{const g=ev.inf1[s]-ev.inf0[s];return (s===me?'You':shortName(s))+' '+ev.inf1[s]+' ('+(g<0?'\u2212':'+')+Math.abs(g)+')'}).join('\n'),'#f0c860')}catch(x){}
   if(ANIM)ev.inf1.forEach((v,s)=>{const d=v-ev.inf0[s];if(d){const r=seatPopRect(s);if(r)bfPopAt(r,(d>0?'+':'−')+Math.abs(d),fcol(s),s)}});
-  bfAuto(c,1200)}
+  bfAuto(c,2600)}
 // a tap on the board or the status line skips the narration
 // Every tap does something you can see (owner, 8 Nov): a narration card is skipped from anywhere on the table (board, strip, hand, dock),
 // a rival's step is played at once, and a tap that cannot act yet leaves a ring where it landed (and the step keeps it, see tutQueue).
@@ -256,12 +256,12 @@ function humanMoveAuto(k){UI._tutIn=1;try{return humanMove(k)}finally{UI._tutIn=
 // ---------------------------------------------------------------- motion for the moves a newcomer watches: a bid slides to its spot, a stolen Kingdom Card flies
 // from the rival to the thief, Influence pulses on the score. Each effect is <= 0.6 s, lives in #fx (pointer-events none) and is skipped under reduced motion.
 try{const mq=matchMedia('(prefers-reduced-motion: reduce)');UI.reduce=mq.matches;mq.addEventListener&&mq.addEventListener('change',e=>{UI.reduce=e.matches})}catch(e){}
-const FX_MS=560;
+const FX_MS=900;
 function fxOn(){return !!ANIM&&!UI.reduce&&!!$('#fx')}
 function fxRect(e){if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height&&r.bottom>0&&r.top<innerHeight?r:null}
 function fxSeatRect(s){const c=seatEl(s);return fxRect(c&&(c.querySelector('.rv-e')||c))}
 // a flight with a small lift in the middle (reads as a card being carried, not a slide)
-function fxFly(html,from,to,o){o=o||{};const fx=$('#fx');if(!fxOn()||!fx||!from||!to)return;const ms=Math.min(FX_MS,(o.ms||480)/Math.max(1,Math.min(UI.speed||1,4)));
+function fxFly(html,from,to,o){o=o||{};const fx=$('#fx');if(!fxOn()||!fx||!from||!to)return;const ms=Math.min(FX_MS,(o.ms||900)/Math.max(1,Math.min(UI.speed||1,4)));
   const w=o.w||from.width||40,h=o.h||from.height||56;const x0=from.left+from.width/2-w/2,y0=from.top+from.height/2-h/2;
   const e=document.createElement('div');e.className='fly fxfly';e.innerHTML=html||'';e.style.cssText='left:'+x0+'px;top:'+y0+'px;width:'+w+'px;height:'+h+'px';fx.appendChild(e);
   const dx=to.left+to.width/2-(x0+w/2),dy=to.top+to.height/2-(y0+h/2),s1=o.s1||1.25,s2=Math.max(.3,Math.min(1.4,o.s2||(to.width/w)));
@@ -277,11 +277,11 @@ function fxSnap(){try{if(!G||!UI.V)return null;return {g:G,round:G.round,bid:UI.
 function fxDiff(a,b){if(!a||!b||a.g!==b.g||!fxOn())return;const me=vs();
   // bids: a rival's face-down card drops into its seat; your own card slides from your hand to the bid spot (unless your tap already flew it)
   if(a.round===b.round)b.bid.forEach((on,s)=>{if(!on||a.bid[s])return;
-    if(s===me){if(Date.now()-(UI._bidFly||0)<900)return;const sp=$('#spots .bspot');const to=fxRect(sp);const hr=fxRect($('#handw'));if(to&&hr)fxFly(BACK_HTML,{left:hr.left+hr.width/2-20,top:hr.top+8,width:40,height:56},to,{land:sp})}
-    else{const c=seatEl(s),bc=c&&c.querySelector('.bidc');const to=fxRect(bc)||fxSeatRect(s);const fr=fxSeatRect(s);if(fr&&to)fxFly(BACK_HTML,{left:fr.left,top:fr.bottom+30,width:fr.width,height:fr.height},to,{w:30,h:42,lift:10,land:bc||c})}});
+    if(s===me){if(Date.now()-(UI._bidFly||0)<900)return;const sp=$('#spots .bspot');const to=fxRect(sp);const hr=fxRect($('#handw'));if(to&&hr)fxFly(backHTML(s),{left:hr.left+hr.width/2-20,top:hr.top+8,width:40,height:56},to,{land:sp})}
+    else{const c=seatEl(s),bc=c&&c.querySelector('.bidc');const to=fxRect(bc)||fxSeatRect(s);const fr=fxSeatRect(s);if(fr&&to)fxFly(backHTML(s),{left:fr.left,top:fr.bottom+30,width:fr.width,height:fr.height},to,{w:30,h:42,lift:10,land:bc||c})}});
   // Kingdom Cards that changed hands (a steal): the card flies from the rival who lost it to the one who took it
-  b.ks.forEach((list,s)=>{for(const kc of list){if(a.ks[s].includes(kc))continue;const v=a.ks.findIndex((l,i)=>i!==s&&l.includes(kc));if(v<0)continue;
-    const fr=fxSeatRect(v),to=fxSeatRect(s);let html='';try{html=kcEl(kc,44).outerHTML}catch(e){html=BACK_HTML}
+  b.ks.forEach((list,s)=>{for(const kc of list){if(a.ks[s].includes(kc))continue;const v=a.ks.findIndex((l,i)=>i!==s&&l.includes(kc));
+    const fr=v>=0?fxSeatRect(v):fxRect($('#road .kcb')||$('#handw')),to=fxSeatRect(s);let html='';try{html=kcEl(kc,44).outerHTML}catch(e){html=backHTML(s)}
     if(fr&&to)fxFly(html,fr,to,{w:44,h:63,s1:1.6,s2:.7,lift:-60,rot:8,land:seatEl(s)})}});
   // Influence: the score number pulses and a small +n / -n rises from it (the track token moves on the map at the same time)
   b.inf.forEach((v,s)=>{const d=v-a.inf[s];if(d)fxInf(s,d)})}
@@ -290,8 +290,8 @@ function fxDiff(a,b){if(!a||!b||a.g!==b.g||!fxOn())return;const me=vs();
 // map words at phone size: any label that would draw under 14 px grows to 14 px; a small coin or marker grows with its number
 function mapTextFit(){const s=MAP.m&&MAP.m.el;if(!s||!s.viewBox||!s.viewBox.baseVal)return;if(!s._mo&&window.MutationObserver){s._mo=new MutationObserver(()=>{cancelAnimationFrame(s._mr);s._mr=requestAnimationFrame(()=>{try{mapTextFit()}catch(e){}})});s._mo.observe(s,{childList:true,subtree:true})}   // the kit redraws slot cards on its own (bid reveals): fit the new numerals too
   const R=s.getBoundingClientRect();const vb=s.viewBox.baseVal.width||1000;if(!R.width)return;const k=R.width/vb;
-  for(const t of s.querySelectorAll('text')){if(t._k===k||t.getAttribute('opacity')==='0')continue;t._k=k;let f=t._f0;if(f==null){f=t._f0=parseFloat(t.getAttribute('font-size')||getComputedStyle(t).fontSize)||0}if(!f)continue;
-    const need=14.2/k;if(f>=need){if(t._fit){t.style.fontSize='';t._fit=0}const g=t.parentNode;if(g&&g._t0!=null){g.setAttribute('transform',g._t0);g._t0=null}continue}
+  for(const t of s.querySelectorAll('text')){if(t._k===k||t.getAttribute('opacity')==='0')continue;t._k=k;const M=t.getScreenCTM&&t.getScreenCTM(),kk=M&&M.d>k*.5?M.d:k;let f=t._f0;if(f==null){f=t._f0=parseFloat(t.getAttribute('font-size')||getComputedStyle(t).fontSize)||0}if(!f)continue;
+    const need=14.2/kk;if(f>=need-.05){if(t._fit){t.style.fontSize='';t._fit=0}const g=t.parentNode;if(g&&g._t0!=null){g.setAttribute('transform',g._t0);g._t0=null}continue}
     const g=t.parentNode,kids=g&&g.tagName==='g'?[...g.children]:[];let small=false;try{small=kids.length>1&&g.getBBox().width<140}catch(e){}
     if(small&&kids.length<=3&&kids.filter(x=>x.tagName==='text').length===1&&kids.every(x=>/^(circle|rect|path|text)$/.test(x.tagName))){if(g._t0==null)g._t0=g.getAttribute('transform')||'';g.setAttribute('transform',g._t0+' scale('+(need/f).toFixed(3)+')')}
     else{t.style.fontSize=need.toFixed(1)+'px';t._fit=1;

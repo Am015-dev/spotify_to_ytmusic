@@ -331,6 +331,14 @@ var WHL = (function () {
       var cs = [['up', r.left + r.width / 2 - bw / 2, r.top - bh - 12], ['down', r.left + r.width / 2 - bw / 2, r.bottom + 12], ['left', r.left - bw - 12, r.top + r.height / 2 - bh / 2], ['right', r.right + 12, r.top + r.height / 2 - bh / 2]];
       for (var ci = 0; ci < cs.length; ci++) { var cx = Math.max(8, Math.min(W - bw - 8, cs[ci][1])), cy = Math.max(50, Math.min(H - bh - 8, cs[ci][2])); if (!hits(cx, cy) && !(cx < r.right && cx + bw > r.left && cy < r.bottom && cy + bh > r.top)) { side = cs[ci][0]; x = cx; y = cy; break; } }
     }
+    if (tg.el.closest('.wh-hex')) {   // a map space: of the spots right beside it, take the one that covers the fewest lit spaces (they are the choice)
+      var lits = [].map.call(document.querySelectorAll('#wht .wht-boardwrap .wh-hex.wh-legal .wh-hit'), function (e) { return e.getBoundingClientRect(); }), best = 1e9, mid = r.left + r.width / 2;
+      [['down', mid - bw / 2, r.bottom + 12], ['up', mid - bw / 2, r.top - bh - 12], ['down', mid - 20, r.bottom + 12], ['up', mid - 20, r.top - bh - 12], ['down', mid - bw + 20, r.bottom + 12], ['up', mid - bw + 20, r.top - bh - 12], ['right', r.right + 12, r.top + r.height / 2 - bh / 2], ['left', r.left - bw - 12, r.top + r.height / 2 - bh / 2]].forEach(function (s) {
+        var sx = Math.max(8, Math.min(W - bw - 8, s[1])), sy = Math.max(50, Math.min(H - bh - 8, s[2]));
+        var n = sx < r.right && sx + bw > r.left && sy < r.bottom && sy + bh > r.top ? 1000 : lits.filter(function (q) { return sx < q.right - 4 && sx + bw > q.left + 4 && sy < q.bottom - 4 && sy + bh > q.top + 4; }).length;
+        if (n < best) { best = n; side = s[0]; x = sx; y = sy; }
+      });
+    }
     x = Math.max(8, Math.min(W - bw - 8, x)); y = Math.max(50, Math.min(H - bh - 8, y));
     c.className = 'wh-coach-' + side;
     c.style.left = x + 'px'; c.style.top = y + 'px';

@@ -1,13 +1,14 @@
 # MISTAKES.md: every mistake found so far (read before you start, check before you push)
+> **PLAYBOOK-MISTAKES.md (22 Dec) wins where this file differs: sizes, text, pacing, tutorials, worker count, looking at pictures.**
 
 Found on Sands of Qamar, Wickdeep, Onyx and others. Each line = a defect an owner or reviewer actually hit. Do not repeat them.
-Gate: before deploy make phone 402x874 + PC 1366x768 contact sheets (scripts/contact-sheet.js), LOOK at them, tick this list.
+Gate: before deploy make phone 402x724 + PC 2048x1085 contact sheets (scripts/contact-sheet.js), LOOK at them, tick this list.
 
 ## Layout / looks (owner: "looks like a sloppy design, not a game")
 1. Overlaps: legend over tiles/meeples, toasts over tabs, rings between buttons, hand cards running under the dock.
 2. Clipped content: card bottom lines under the dock, map frame cut at top/bottom, party strip cut, title letter hidden by an icon ("QAMA").
 3. Huge empty areas on PC: small board floating in black, narrow centre column, tiny image in a black slide. PC must fill the screen (board big in the middle, side panels, readable bottom hand).
-4. Text below 12px phone / 14px PC (ability lines, labels, HUD, "Locked" tags). No ellipsis on names or rules text: wrap or shrink.
+4. Text below 14px phone / 16px PC (ability lines, labels, HUD, "Locked" tags). No ellipsis on names or rules text: wrap or shrink.
 5. Art crops to a detail (a hand, a blade) instead of a scene; blank empty card frames where art failed to render; same picture on every story slide.
 6. Placeholder look: grey boxes, numbered grid map instead of a real map, only background art swapped while cards keep old art.
 7. Emoji in UI; low-contrast icons; X buttons under 44px; no tap-outside close.
@@ -27,7 +28,7 @@ Gate: before deploy make phone 402x874 + PC 1366x768 contact sheets (scripts/con
 17. Story generic or wrong: no villain, no recurring cast, no choices that matter, scenarios with identical goals.
 18. Too short: a campaign/journey must last 40+ hours of play (estimate with the sim, show the number); progressive unlock of features, not everything open at once.
 19. Balance: bot wins 0% on some scenarios and 100% on others. Target 35-85%.
-20. No game feel: no animation, no sound, no feedback on hit/score/win. Add sfx (synthesized, mute toggle) and under-300ms motion; skip fx under the fake clock.
+20. No game feel: no animation, no sound, no feedback on hit/score/win. Add sfx (synthesized, mute toggle) and visible motion (0.4-0.8 s per piece); skip fx under the fake clock.
 
 ## Process (cost + lost work)
 21. Worker blocked at git commit/push prompt -> all work lost. Run workers with permission_mode auto, commit early, push each milestone to `HEAD:alex/brave-carson-rbpmlk`.

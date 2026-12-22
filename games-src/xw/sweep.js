@@ -49,9 +49,10 @@ const PROBE = () => {
   const f = document.getElementById('bffing'); if (f && !f.hidden && vis(f)) { const r = f.getBoundingClientRect(); const fe = BF.fing && document.body.contains(BF.fing) ? BF.fing : null, fr = fe && fe.getBoundingClientRect(); out.finger = { x: r.left + 12, y: r.top + 8, el: fe ? String(fe.className) + ' ' + Math.round(fr.left + fr.width / 2) + ',' + Math.round(fr.top + fr.height / 2) + ' vis=' + (fe.offsetParent !== null) : 'none' }; }
   // the top strip vs the engine
   const top = document.getElementById('bftop'); if (top && top.textContent.trim() && G.round >= 1) {
-    const me = soloSide() >= 0 ? soloSide() : 0, side = k => { const a = G.ships.filter(s => s.side === k && s.alive); return [a.length, a.reduce((x, s) => x + Math.max(0, s.hull - hullDmg(s)) + s.sh, 0)]; };
-    const b = [...top.querySelectorAll('b')].map(x => +x.textContent), h = top.textContent.match(/♥\s*(\d+)/g) || [];
-    out.top = { shown: [b[0], b[1], h[0] && +h[0].replace(/\D/g, ''), h[1] && +h[1].replace(/\D/g, '')], eng: [side(me)[0], side(1 - me)[0], side(me)[1], side(1 - me)[1]] };
+    const me = soloSide() >= 0 ? soloSide() : 0, side = k => { const a = G.ships.filter(s => s.side === k && s.alive); return [a.length, a.reduce((x, s) => x + Math.max(0, s.hull - hullDmg(s)), 0), a.reduce((x, s) => x + s.sh, 0)]; };
+    // each player's mat: ships, hull, shields
+    const m = [...top.querySelectorAll('.mat')].map(x => [...x.querySelectorAll('b,[data-v]')].map(y => +y.textContent));
+    out.top = { shown: [].concat(...m), eng: side(me).concat(side(1 - me)) };
   }
   // help kit: where the bubbles are, and the glowing things they must not cover
   { const W = innerWidth, Hh = innerHeight, on = typeof GXH !== 'undefined' && GXH.enabled(); out.help = { on, bubbles: [], glow: [] };
@@ -101,7 +102,7 @@ async function checkStep(p, tag, st, who) {
     if (c.bf && !c.anim && Math.min(c.w, c.h) < 29.5) await fail(p, tag, 'too small', c.c + ' ' + Math.round(c.w) + 'x' + Math.round(c.h));
   }
   if (st.bfmClose < 12) await fail(p, tag, 'markers on top of each other', Math.round(st.bfmClose) + 'px apart ' + st.bfmWho + ' key ' + st.key);
-  if (st.top) { const a = st.top.shown, b = st.top.eng; if (a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2] || a[3] !== b[3]) { st.topBad = (st.topBad || 0); await fail(p, tag, 'score mismatch', 'shown ' + a + ' engine ' + b); } }
+  if (st.top) { const a = st.top.shown, b = st.top.eng; if (a.length !== 6 || a.some((v, i) => v !== b[i])) { st.topBad = (st.topBad || 0); await fail(p, tag, 'score mismatch', 'shown ' + a + ' engine ' + b); } }
   if (st.help) {
     const H = st.help;
     for (const b of H.bubbles) {

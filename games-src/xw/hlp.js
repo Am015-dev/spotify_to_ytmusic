@@ -5,8 +5,7 @@
 const HP=(()=>{
   const S=(inner)=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+inner+'</svg>';
   const shipP=(x,y,rot,col)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0-12L8 10 0 5-8 10z" fill="${col||'#f08a3a'}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>`;
-  const dieP=(sym,col)=>S(`<path d="M32 5L56 19V45L32 59 8 45V19z" fill="${col||'#c21830'}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>${sym}`);
-  const star=(n,r0,r1,cx,cy)=>{let d='';for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2-Math.PI/2,r=i%2?r1:r0;d+=(i?'L':'M')+(cx+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1)}return d+'Z'};
+  const tokP=(k,plate)=>S(plate+`<image href="media/icon-${k}.webp" x="${plate?12:4}" y="${plate?12:4}" width="${plate?40:56}" height="${plate?40:56}"/>`);
   return {
     me:()=>S(shipP(32,38,0,'#f08a3a')),
     foe:()=>S(shipP(32,28,180,'#e0304a')),
@@ -15,19 +14,14 @@ const HP=(()=>{
     range:()=>S('<g fill="none" stroke="#ffc86b" stroke-width="2"><path d="M10 52Q32 8 54 52"/><path d="M18 52Q32 24 46 52" stroke-dasharray="3 3"/></g><text x="32" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1 2 3</text>'+shipP(32,54,0,'#f08a3a')),
     dial:()=>S('<g stroke="#fff" stroke-width="1.5"><rect x="8" y="8" width="14" height="14" rx="3" fill="#56e39a"/><rect x="25" y="8" width="14" height="14" rx="3" fill="#56e39a"/><rect x="42" y="8" width="14" height="14" rx="3" fill="#f3f3ff"/><rect x="8" y="25" width="14" height="14" rx="3" fill="#f3f3ff"/><rect x="25" y="25" width="14" height="14" rx="3" fill="#f3f3ff"/><rect x="42" y="25" width="14" height="14" rx="3" fill="#ff5a6a"/><rect x="8" y="42" width="14" height="14" rx="3" fill="#f3f3ff"/><rect x="25" y="42" width="14" height="14" rx="3" fill="#56e39a"/><rect x="42" y="42" width="14" height="14" rx="3" fill="#ff5a6a"/></g>'),
     path:()=>S('<path d="M20 56C20 36 44 36 44 14" fill="none" stroke="#7fd4ff" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>'+shipP(20,52,0,'#f08a3a')+'<g opacity=".6">'+shipP(44,16,20,'#7fd4ff')+'</g>'),
-    stress:()=>S('<circle cx="32" cy="32" r="22" fill="#ff5a6a" stroke="#fff" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">!</text>'),
+    stress:()=>S('<path d="M32 4L62 58H2z" fill="#d92b3c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><text x="32" y="51" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">!</text>'),
     rock:()=>S('<path d="M12 40l6-18 16-8 16 10 4 18-14 12-18-2z" fill="#8a8794" stroke="#4a4852" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="32" r="3" fill="#6a6772"/><circle cx="40" cy="42" r="4" fill="#6a6772"/>'),
     rockOff:()=>S('<path d="M8 8h48v48H8z" fill="none" stroke="#ffc86b" stroke-width="3" stroke-dasharray="5 4"/><path d="M40 30l12 0" stroke="#ff5a6a" stroke-width="4" stroke-linecap="round"/>'+shipP(56,30,90,'#f08a3a')),
-    shield:()=>S('<path d="M32 6L54 14v18c0 14-10 22-22 26C20 54 10 46 10 32V14z" fill="#4aa8ff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'),
-    hull:()=>S('<path d="M32 56C10 40 8 24 18 16c6-4 12-2 14 4 2-6 8-8 14-4 10 8 8 24-14 40z" fill="#ff5a6a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'),
-    hit:()=>dieP(`<path d="${star(8,16,7,32,32)}" fill="#fff3ea"/>`),
-    crit:()=>dieP(`<path d="${star(4,18,5,32,32)}" fill="#fff3ea"/><circle cx="32" cy="32" r="5" fill="#c21830"/>`),
-    focus:()=>dieP('<circle cx="32" cy="32" r="14" fill="none" stroke="#fff3ea" stroke-width="3.5"/><circle cx="32" cy="32" r="6" fill="#fff3ea"/>'),
-    evade:()=>dieP('<path d="M32 14Q35 29 50 32Q35 35 32 50Q29 35 14 32Q29 29 32 14z" fill="#effff5"/>','#1fa45a'),
-    blank:()=>dieP('','#7a0a18'),
-    tFocus:()=>S('<circle cx="32" cy="32" r="22" fill="#2a2a5a" stroke="#ffc86b" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="none" stroke="#ffc86b" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="#ffc86b"/>'),
-    tEvade:()=>S('<circle cx="32" cy="32" r="22" fill="#14463a" stroke="#56e39a" stroke-width="3"/><path d="M32 16Q35 29 48 32Q35 35 32 48Q29 35 16 32Q29 29 32 16z" fill="#56e39a"/>'),
-    tLock:()=>S('<circle cx="32" cy="32" r="22" fill="#4a1420" stroke="#ff5a6a" stroke-width="3"/><path d="M32 8v12M32 44v12M8 32h12M44 32h12" stroke="#ff5a6a" stroke-width="3.5"/><circle cx="32" cy="32" r="8" fill="none" stroke="#ff5a6a" stroke-width="3"/>'),
+    shield:()=>tokP('shield',''),hull:()=>tokP('hull',''),
+    hit:()=>die('hit','atk'),crit:()=>die('crit','atk'),focus:()=>die('focus','atk'),evade:()=>die('evade','def'),blank:()=>die('blank','atk'),
+    tFocus:()=>tokP('focus','<circle cx="32" cy="32" r="27" fill="#0b1430" stroke="#6db8ff" stroke-width="5"/>'),
+    tEvade:()=>tokP('evade','<path d="M32 2L62 32 32 62 2 32z" fill="#0b2418" stroke="#4fe08d" stroke-width="5"/>'),
+    tLock:()=>tokP('lock','<rect x="5" y="5" width="54" height="54" rx="6" fill="#2a0a14" stroke="#ff6b78" stroke-width="5"/>'),
     tap:()=>S('<circle cx="32" cy="32" r="18" fill="rgba(255,200,107,.2)" stroke="#ffc86b" stroke-width="4"/><path d="M30 14v26l-6-5-4 4 14 14h14l4-20-8-2-4-4-4 1-2-4z" fill="#fff" stroke="#231a10" stroke-width="2.5" stroke-linejoin="round"/>'),
     fly:()=>S('<path d="M10 32h36M34 18l14 14-14 14" fill="none" stroke="#ffc86b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'),
     round:()=>S('<g fill="none" stroke="#ffc86b" stroke-width="3"><circle cx="32" cy="32" r="22"/></g><g font-size="13" font-weight="800" fill="#fff" text-anchor="middle"><text x="32" y="17">Plan</text><text x="50" y="36">Fly</text><text x="32" y="55">Shoot</text><text x="13" y="36">End</text></g>'),

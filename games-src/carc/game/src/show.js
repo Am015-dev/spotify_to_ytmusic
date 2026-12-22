@@ -1,0 +1,76 @@
+// ---------- the show: every event is played one at a time, with a caption, before the next turn opens ----------
+// UI.show = something is playing (myTurn() is false meanwhile). Every wait goes through beat(), so a tap on the board jumps to the next step.
+// The engine is already ahead: UI.owe holds points that are in G but not on screen yet, and scored followers stay on the board until their step.
+// Test speed (UI.speed >= 8), headless runs and ANIM = false skip all of it.
+const STEP=1400;   // the shortest time a caption stays up
+const showOn=()=>ANIM&&!UI.sim&&UI.speed<8;
+const pace=ms=>Math.round(ms*Math.min(1,AIDELAY/950)/(UI.speed||1));
+function beat(ms,fn){clearTimeout(UI.beatT);const g=G;UI.beatFn=()=>{UI.beatFn=null;clearTimeout(UI.beatT);if(G===g&&G)fn()};UI.beatT=setTimeout(UI.beatFn,pace(ms))}
+function hurry(){if(!UI.beatFn)return false;UI.beatFn();return true}
+function stopShow(){clearTimeout(UI.beatT);UI.beatFn=null;UI.show=false;UI.aiFly=false;UI.owe={};UI.step=null;UI.flown=false;
+  for(const e of document.querySelectorAll('.flyer,.aim,.spotring,.pop.still'))e.remove();for(const e of document.querySelectorAll('.lit2,.mp.dim'))e.classList.remove('lit2','dim')}
+// caption words: the heading says whose turn it is, the line says what they do
+const shortName=p=>{const n=P(p).nm.split(' ');return n[0]==='The'?n[n.length-1]:n[0]};
+const who=p=>seatName(P(p))==='You'?'You':shortName(p);
+function showCap(p,t,tn){UI.step={p,t,tn:tn||`${shortName(p)}’s turn`};renderStatus();renderTop()}
+function tileWord(t){const s=TSEG[t].map(q=>q.ty);return isRiver(t)?'river':s.includes('M')?'priory':s.includes('C')?'town':s.includes('R')?'road':'field'}
+// ---------- things that travel: a fixed element goes from one screen box to another ----------
+const boxOf=e=>{const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width}};
+function travel(html,cls,from,to,ms,turn){const e=document.createElement('div');e.className='flyer '+cls;e.style.width=e.style.height=to.w+'px';e.innerHTML=html;document.body.appendChild(e);
+  const at=(b,s,r)=>`translate(${b.x-to.w/2}px,${b.y-to.w/2}px) scale(${s}) rotate(${r}deg)`,mid={x:(from.x+to.x)/2,y:(from.y+to.y)/2};
+  e.style.transform=at(to,1,turn);
+  if(e.animate)e.animate([{transform:at(from,from.w/to.w,0)},{transform:at(mid,Math.max(1,from.w/to.w)*1.12,turn/2),offset:.55},{transform:at(to,1,turn)}],{duration:pace(ms),easing:'cubic-bezier(.45,.05,.35,1)'});
+  return e}
+// ---------- the rival's move: it draws (schedAI), lays the tile, then sends a follower or keeps it ----------
+function showAI(m,s){UI.aiFly=true;
+  const end=()=>{UI.aiFly=false;if(sideToAct()!==s)return;UI.flown=!UI.reduce;const r=performMove(m,s);UI.flown=false;for(const e of document.querySelectorAll('.flyer,.aim,.spotring'))e.remove();if(!r.success)console.error('ai move failed',r.error)};
+  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
+function aiPlace(m,s,end){const t=G.cur.t;showCap(s,`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
+  const a=document.createElement('div');a.className='aim';a.style.left=m.x*100+'px';a.style.top=m.y*100+'px';a.style.setProperty('--pc',PCOL[s]);$('#world').appendChild(a);
+  beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
+    const f=travel(tileSvg(t,0),'tile',boxOf(h),boxOf(a),1100,m.r===3?-90:m.r*90);f.style.setProperty('--c',PCOL[s]);h.classList.add('sent');sfx('turn');beat(1120,end)})}
+function aiFig(m,s,end){const k=G.cur.k,ty=TSEG[G.tiles[k].t][m.l].ty,[wx,wy]=spotWorld(k,m.l);
+  showCap(s,`${who(s)} puts a ${m.k==='f'?ROLE[ty]:FIGN[m.k]} on the ${FEATW[ty]}.`);
+  const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
+  beat(500,()=>{const c=document.querySelector(`.seat[data-i="${s}"] .fl`);if(UI.reduce||!c){beat(900,end);return}
+    travel(pcHtml(FIGICON[m.k],s),'piece'+(ty==='F'&&m.k!=='pig'?' lie':''),{...boxOf(c),w:30},{...boxOf(r),w:mpSize()},900,0);sfx('fig');beat(1650,end)})}
+// ---------- what the move caused: each score, then the followers going home, then the next turn ----------
+function showSteps(ev,mv){const L=[];
+  if(mv&&mv.m.act==='place'&&!P(mv.p).human&&!(G.step==='fig'&&G.cur.p===mv.p&&G.cur.k===mv.k))L.push(n=>{showCap(mv.p,`${who(mv.p)} lays a ${tileWord(G.tiles[mv.k].t)} tile.`);beat(STEP,n)});
+  for(const f of ev){if(f.t==='score')L.push(n=>showScore(f.x,n));
+    else if(f.t==='goods')L.push(n=>{showCap(f.x,`${who(f.x)} ${who(f.x)==='You'?'take':'takes'} the goods.`,'Town finished');sfx('goods');beat(STEP,n)});
+    else if(f.t==='discard')L.push(n=>{showCap(G.cur?G.cur.p:0,'The first one fits nowhere.','New tile');sfx('bad');beat(STEP,n)})}
+  return L}
+function runSteps(L,done){UI.show=true;let i=0;const run=()=>{if(i<L.length)L[i++](run);else{UI.show=false;done()}};run()}
+const goneFrom=r=>Object.entries(UI.mp).filter(([id,e])=>!G.figs.some(f=>f.s+f.k+f.p===id)&&(r==null||find(e._f.s)===r));
+function showScore(d,next,final){const cells=featCells(d.r),w=d.win.length?d.win:[d.by||0];
+  const m=measure(),c=UI.view.s*100,off=([x,y])=>{const [sx,sy]=toScreen(x*100,y*100);return sx<0||sy<topSafe()||sx+c>m.W||sy+c>m.H-botSafe()};
+  if(!final&&!UI.user&&cells.some(off))tweenView(frameCells(cells,GLOWMIN(),CAMMAX()),pace(400));
+  showCap(w[0],d.cap||scoreCap(d,final),'Points');sfx('score');
+  const lit=cells.map(([x,y])=>UI.tl[key(x,y)]).filter(Boolean);lit.forEach(e=>e.classList.add('lit2'));
+  const cx=cells.reduce((a,c)=>a+c[0],0)/(cells.length||1)+.5,cy=Math.min(...cells.map(c=>c[1]));   // the points stand above the feature, not on it
+  for(const id in UI.mp)UI.mp[id].classList.toggle('dim',find(UI.mp[id]._f.s)!==d.r);
+  const pops=cells.length?w.map((i,j)=>{const e=document.createElement('div');e.className='pop still';e.style.setProperty('--c',PCOL[i]);e.innerHTML=fi('meeple',i)+'+'+(d.by1?d.by1[i]:d.pts);addOv(e,cx*100,cy*100,{dy:-30-j*52});return e}):[];placeOverlay();
+  beat(STEP+300,()=>{
+    pops.forEach((e,j)=>{const c=document.querySelector(`.seat[data-i="${w[j]}"]`);if(!c||UI.reduce)return;const b=boardEl().getBoundingClientRect(),q=boxOf(c);e._o=null;e.style.transition=`transform ${pace(560)}ms cubic-bezier(.5,0,.7,.4)`;e.style.transform=`translate(${q.x-b.left}px,${q.y-b.top}px) translate(-50%,-50%) scale(.6)`});
+    beat(pops.length?600:100,()=>{pops.forEach(e=>e.remove());lit.forEach(e=>e.classList.remove('lit2'));for(const id in UI.mp)UI.mp[id].classList.remove('dim');for(const i of w)UI.owe[i]=Math.max(0,(UI.owe[i]||0)-(d.by1?d.by1[i]:d.pts));renderTop();w.forEach(bumpSeat);
+      const home=final?[]:goneFrom(d.r);if(!home.length){beat(350,next);return}
+      const own=home[0][1]._p;showCap(own,home.length>1?'The followers go home.':who(own)==='You'?'Your follower comes home.':`${who(own)}’s ${FIGN[home[0][1]._f.k]} goes home.`,'Finished');sfx('home');
+      for(const [id,e] of home){delete UI.mp[id];flyHome(e)}beat(STEP,next)})})}
+// ---------- the end count: unfinished roads, towns and priories, then farmers, then goods ----------
+function finalSteps(){const L=[];
+  for(const d of finalScores().det){let by1=null,pts=d.pts;
+    if(d.ty==='F'){by1={};for(const w of d.win)by1[w]=d.n*(G.figs.some(f=>f.k==='pig'&&f.p===w&&find(f.s)===d.r)?4:3);pts=by1[d.win[0]]}
+    if(pts)L.push(n=>showScore({r:d.r,pts,by1,win:d.win,n:d.n},n,true))}
+  for(const p of G.pl)if(p.end.goods)L.push(n=>showScore({r:-1,pts:p.end.goods,win:[p.i],cap:`${who(p.i)} +${p.end.goods}: most goods`},n,true));
+  return L}
+function finalShow(done){UI.owe={};for(const p of G.pl)UI.owe[p.i]=Object.values(p.end).reduce((a,b)=>a+b,0);renderTop();
+  beat(600,()=>runSteps(finalSteps(),()=>{UI.owe={};renderTop();done()}))}
+// ---------- tap a piece on the board: whose it is and what it does ----------
+const PIECEDO={C:'Scores when this town is finished.',R:'Scores when this road is finished.',M:'Scores when eight tiles surround it.',F:'Scores 3 per finished town, at the end.',big:'Counts as two followers here.',bld:'Extra turn each time this grows.',pig:'Each finished town here scores one more.'};
+function showPiece(e){const f=e._f;if(!f)return;const ty=G.fd[find(f.s)]?G.fd[find(f.s)].ty:'R',old=$('#pinfo');if(old)old.remove();
+  const d=document.createElement('button');d.type='button';d.id='pinfo';d.style.setProperty('--c',PCOL[f.p]);const nm=f.k==='f'?ROLE[ty]:FIGN[f.k];
+  d.innerHTML=`${pcHtml(FIGICON[f.k],f.p)}<span><b>${esc(who(f.p)==='You'?'Your '+nm:who(f.p)+'’s '+nm)}</b><i>${PIECEDO[f.k==='f'?ty:f.k]}</i></span>`;
+  d.onclick=()=>d.remove();clearTimeout(UI.pinT);UI.pinT=setTimeout(()=>d.remove(),5000);boardEl().appendChild(d);
+  const b=boxOf(e),m=measure();d.classList.toggle('up',b.y-m.T>m.H*.6);if(d.classList.contains('up'))d.style.top=topSafe()+'px'}
+document.addEventListener('click',e=>{const p=e.target.closest('#ov .mp');if(p&&!UI.moved&&!UI.show)showPiece(p)});

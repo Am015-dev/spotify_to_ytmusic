@@ -66,7 +66,7 @@
     var sp = SPECS[id];
     try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } try { GXC.close(); } catch (e) { }
     var m = $q('#modal'); if (m) m.innerHTML = ''; try { closeMenu(); } catch (e) { }
-    UI.camp = null; UI.coach = null; UI.tut = false; AIDELAY = window.__rvlFast ? 60 : 320; 
+    UI.camp = null; UI.coach = null; UI.tut = false; AIDELAY = window.__rvlFast ? 60 : 950; 
     beginGame({ np: 2, seats: ['human', 'ai'], lv: ['normal', 'easy'], ex: {}, seed: 7, stack: tiles(sp.hand), lesson: true });
     var g = $q('#goal'); if (g) g.remove();
     if (UI.aiT) clearTimeout(UI.aiT); UI.aiT = 0;
@@ -139,7 +139,7 @@
     if (booted) return window.__RVL; booted = true;
     GXST.init({ game: 'rampart-and-vine', scenarios: lessons, keepClear: ['#hand', '#seats', '#top', '#status'],
       phoneSlot: function () {   // phones: the card sits in a fixed band just above the hand; the camera (bf.js botSafe) frames the tile and the follower spots above it, so it never covers them
-        if (innerWidth >= 700) return null; var h = document.querySelector('#hand'); if (!h) return null; var r = h.getBoundingClientRect(), H = LESSON_BAND - 8;
+        if (innerWidth >= 700 || !GXST.active()) return null; var h = document.querySelector('#hand'); if (!h) return null; var r = h.getBoundingClientRect(), H = LESSON_BAND - 8;
         return { left: 8, right: innerWidth - 8, top: r.top - LESSON_BAND + 2, bottom: r.top - 6, width: innerWidth - 16, height: H };
       },
       settled: function () {

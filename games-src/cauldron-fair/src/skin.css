@@ -68,20 +68,8 @@ html:not(.ph) .tbtns{flex-direction:column;align-items:center}html:not(.ph) .tbt
 #instr.rv b{background:#9bd3ff}
 #instr.rv{border-color:#9bd3ff}
 #instr span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#rfeed{position:fixed;left:8px;right:8px;top:124px;z-index:41;display:none;align-items:center;gap:8px;min-height:46px;padding:6px 10px;border-radius:12px;background:#17324a;color:#fff;border:2px solid #9bd3ff;box-shadow:0 3px 10px rgba(0,0,0,.5);font:600 15px/1.2 system-ui,sans-serif;animation:rfin .28s ease-out}
-#rfeed.on{display:flex}
-#rfeed.bm{background:#5a1a14;border-color:#ff8a70}
-#rfeed .rfav,#rfeed .rfchip{flex:none;display:inline-flex}
-#rfeed .rft{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gxt-on #rfeed,html.tutoring #rfeed{pointer-events:none}
 @keyframes rfin{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
-#tbanner{position:fixed;left:50%;top:56px;transform:translate(-50%,-140%);z-index:60;max-width:calc(100vw - 24px);padding:9px 18px;border-radius:999px;background:#f2b83a;color:#2b1a12;font:800 18px/1.2 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s;text-align:center}
-#tbanner.rv{background:#9bd3ff}
-#tbanner.ev{background:#e9d9ff}
-#tbanner.on{transform:translate(-50%,0);opacity:1}
 .tutpor{position:absolute;left:-8px;top:-16px;z-index:2;width:36px;height:36px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.4);object-fit:cover;object-position:50% 20%;border:2px solid #7a5c3e;background:#f6ead0}
-@media (min-width:900px){#rfeed{left:auto;right:16px;top:64px;max-width:420px}#instr{left:auto;right:16px;max-width:460px}}
-@media (prefers-reduced-motion:reduce){#tbanner,#rfeed{transition:none;animation:none}}
 .rsvoice{margin-top:4px;font:italic 600 14.5px/1.25 system-ui,sans-serif;color:#5a3a1a}
 #coach{position:fixed;left:8px;right:8px;bottom:262px;z-index:95;display:none;gap:8px;align-items:flex-start;padding:10px 10px 8px 14px;border-radius:14px;background:#fff4d6;color:#2b1a12;border:2px solid #7a5c3e;box-shadow:0 4px 14px rgba(0,0,0,.5);font:600 14.5px/1.25 system-ui,sans-serif;flex-wrap:wrap}
 #coach.on{display:flex;animation:rfin .28s ease-out}
@@ -117,7 +105,6 @@ html.ph #barstat .dayn.gchip{min-height:44px;display:inline-flex;align-items:cen
 @media (min-width:1024px){
  .gxh-bub .gxh-tt,.gxh-bub .gxh-tx,.gxh-bub .gxh-ok{font-size:16px!important}
  .gxc-node .gxc-lab,.gxc-act b,.gxc-act small,.gxc-head .gxc-ib{font-size:16px!important}
- #rfeed,#rfeed .rft,#instr,#instr span,#coach,#coach .cxb,#coach .cxb b,#coach button,#coachend .ce,#coachend button{font-size:16px!important}
  #instr b{font-size:14px}
 }
 /* ---- ui-audit pass 2 ---- */
@@ -219,7 +206,6 @@ html.ph{--gx-bar-h:48px}html.ph .gx-bar{height:48px;min-height:48px;overflow:vis
 .tokw{overflow:visible}.tok .pc{max-width:100%;box-sizing:border-box;white-space:nowrap;padding:0 3px;gap:1px}
 .tok .pc svg{width:13px!important;height:13px!important;flex:none}
 /* G6 fix: on phones the instruction bar floats just above the panel; the cauldron shrinks so the bar never covers the bottom ring */
-html.ph.hasinstr:not(.ph-l) #caul{padding-bottom:var(--instrh,60px);box-sizing:border-box}
 #instr span{overflow-wrap:anywhere}
 .btn.confirm.busy{transform:translateY(2px) scale(.97);filter:brightness(.85)}
 @media (max-height:760px){.stall .sdo{display:none}.mkt .sinfo{font-size:13px;max-height:2.6em;padding:2px 8px}}
@@ -257,7 +243,6 @@ html.ph.hasinstr:not(.ph-l) #caul{padding-bottom:var(--instrh,60px);box-sizing:b
 .mkt .stalls .tout{visibility:hidden}
 @media (orientation:landscape) and (max-height:520px){.mkt .stw{flex:1 1 0;min-width:0}.mkt .stw>.stalls{min-height:0}.mkt .sinfo{flex:0 0 180px;max-height:none;align-self:stretch}}   /* R22: the info line sits beside the stalls, never squeezing them */
 /* R8: the fortune chip on the board sits above the YOUR TURN bar, never under it */
-html.ph.hasinstr:not(.ph-l) :is(#fortchip,#ratchip){bottom:calc(var(--instrh,60px) + 2px)}
 /* R22 gate: the painted plate must not change the Stop box (GXSK.audit): keep its unskinned padding */
 html.sk #acts .btn.stopb{padding:4px 12px 4px 38px}
 
@@ -300,7 +285,6 @@ html.ph-l #instr.indock{max-height:none;min-height:0;flex-wrap:wrap}html.ph-l #i
 @media (min-width:1024px){.dpl,.rbt .dpl,.rsbox .btn,.rsbox .sm,.rsbox .btn.alt{font-size:16px!important}}
 /* round3: drawers fit their content (the log was 900px tall for 3 lines); the rival-fortune chip never sits on the ring on small phones */
 .gx-drawer{height:fit-content}
-@media (max-width:1023px) and (orientation:portrait){#caul{padding-bottom:40px;box-sizing:border-box}}
 /* layout round: while a lesson card is docked under the bar, the day report starts below it (it used to cover the card and the card the results) */
 html.gxst-dock-top #rs{top:calc(var(--gx-bar-h,48px) + var(--gxst-dock-h,0px))}
 @media (min-width:1024px){html:not(.ph) .rtg i,html:not(.ph) .rhelp,html:not(.ph) .rlb{font-size:16px}}
@@ -316,3 +300,99 @@ body:has(.gxc-scene-on) .tbtn,body:has(.gxc-scene-on) .chipb,body:has(.gxc-scene
 html.ph .gx-bar .gx-ibtn{flex-shrink:0}
 html.ph #barstat{flex-shrink:1;overflow:hidden}
 @media (max-width:400px){html.ph .gx-bar{gap:4px;padding-left:6px;padding-right:6px}html.ph .gx-bar .gx-ibtn{min-width:42px}}
+
+/* ================= design pass 2: a table, not a dashboard =================
+   One strip on top (rivals left, today's fortune card right), the cauldron fills the width, one panel below whose
+   parts never change place: one line that says who does what, the white-chip tray, the bag and one button. */
+#fortchip{left:auto;right:8px;top:7px;bottom:auto;z-index:4;max-width:46%;border-radius:12px;padding:0 10px 0 4px;font-size:15px}
+#fortchip .fk{display:none}#fortchip b{font-size:15px;white-space:normal;line-height:1.1;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#fortchip .fcimg{width:36px;height:36px;border-radius:7px;flex:none}
+#bd:has(#others>.th:nth-child(2)) #fortchip{padding:0 4px}#bd:has(#others>.th:nth-child(2)) #fortchip b{display:none}
+html body #others,html.ph body #others{justify-content:flex-start;gap:6px;padding:6px 8px 2px;min-height:0;z-index:4}
+html body .th{background:#2b1a12;border-color:#7a5c3e;padding:2px 10px 2px 4px;gap:6px;border-radius:12px;min-height:46px}
+html body .th .av{position:static;width:38px;height:38px;flex:none}html body .th .av svg{display:block}
+html body .th .ti{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center}html body .th .ti .ts{grid-column:1/-1}
+html body .th .ti b{font-size:15px;max-width:92px}html body .th .ti .tv{font-size:16px}html body .th .ti .ts{font-size:14px;opacity:1}
+html.ph body #others:has(.th:nth-child(2)) .ti b{display:none}
+html.ph body #others:has(.th:nth-child(3)) .th{padding:2px 5px 2px 3px;gap:3px;flex:0 0 auto}html.ph body #others:has(.th:nth-child(3)){gap:4px;padding-right:56px}html.ph body #others:has(.th:nth-child(3)) .tv{gap:2px}html.ph body #others:has(.th:nth-child(3)) .ti{column-gap:0}html.ph body #others:has(.th:nth-child(3)) .th .av{width:30px;height:30px}html.ph body #others:has(.th:nth-child(3)) .th .av svg{width:30px;height:30px}
+#ratchip{bottom:8px}
+/* the liquid keeps the fair out of the way: the painting behind is dimmed so only the pot is bright */
+#bd::before{content:'';position:absolute;inset:0;background:rgba(24,12,18,.5);pointer-events:none}
+#pxc{z-index:1}
+html.ph .gx-dock{background:#ead7af}html:not(.ph) .gx-dock{background:#ead7af}
+html.ph .gx-dock-body.deckon{padding:6px 8px 6px;gap:6px}
+#instr.indock,#instr{position:static;box-shadow:none;border-width:2px;padding:4px 10px;min-height:48px;box-sizing:border-box;flex:0 0 auto}
+#instr b{font-size:14px;letter-spacing:0;background:#f2b83a}#instr span{font:700 16px/1.2 var(--font)}
+.deckon #risk,.bdeck .bline,.hasinstr #promptDock,html.ph #fort,html.ph #risk,html.ph #roster{display:none!important}
+/* the tray: carved holes, a white chip in each used one */
+.meter{background:#5b3a22;border:2px solid #3b2413;border-radius:14px;min-height:42px;padding:2px 8px 2px 6px;gap:8px;box-sizing:border-box;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+html body .meter .mcells{background:none!important;aspect-ratio:auto!important;padding:0!important;gap:3px!important;justify-content:flex-start}
+html body .meter .mcells>i,html body .meter .mcells>i.on{flex:0 1 32px!important;width:auto;height:auto!important;aspect-ratio:1;margin:0!important;border-radius:50%!important;background:#2c1a0e!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)!important;display:flex;align-items:center;justify-content:center}
+html body .meter .mcells>i svg{width:100%;height:100%;display:block}
+html body .meter .mcells>i.x{outline:3px solid #ff6a4c}
+html body .meter .mcells>.mboom{position:static!important;margin-left:2px}
+.meter.hi,.meter.over{border-color:#d6392f;background:#6b2a1c}
+.meter .mn{font-size:17px;color:#fff6df}.meter .mn b{font-size:22px}
+/* bag and Stop: the same bag at rest and while the hand is in it */
+html.sk #acts .btn.bagb,#acts .rbag{flex:1.2 1 0;min-height:88px;box-sizing:border-box;padding:4px 10px 4px 6px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#7a5236,#4a2e1c);color:#fff6dc;border:3px solid #f2b81e}
+#acts .rbag{border-color:#7a5c3e}
+html body #acts .bagwrap{background:none!important;width:74px;height:74px;flex:none}
+html body #acts .bagwrap .bagimg{opacity:1!important;width:74px;height:74px;object-fit:contain}
+.blt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;line-height:1.05}
+html body #acts .bagb .bl,html body #acts .btn.stopb>b{font-size:22px!important;letter-spacing:0;text-transform:none}html body #acts .rbag .bl{font-size:18px!important}
+.brisk{font-size:15px;font-weight:800;color:#ffe9a8}.brisk.lo{color:#b6f29a}.brisk.hi{color:#ffb4a2}
+#acts .btn.stopb{min-height:88px;box-sizing:border-box}
+html body #acts .btn.stopb .keep{background:none;color:inherit;font-size:16px;gap:4px;padding:0}html body #acts .btn.stopb .keep svg{width:18px;height:18px}
+html.sk-stop #acts .btn.stopb{padding:4px 8px 4px 46px}html.sk-stop #acts .btn.stopb::before{left:-4px;width:48px;height:48px}
+#acts .btn.hurryb,#acts .btn.backb{flex:1 1 0;min-height:88px;font-size:18px}
+#bagi{display:none}.bdeck,#acts,.brow{background:transparent}#dockbody{flex:1 1 auto;box-sizing:border-box;background:#ead7af}
+#cwrap::after{inset:-3%}
+html:not(.ph) #caul{padding:26px 0;box-sizing:border-box}html:not(.ph) #fortchip{top:68px;right:12px}
+/* a choice sheet: what it is, what to do, then the options */
+html.ph .gx-dock:has(#qbox:not([hidden])) #instr{visibility:hidden}html.ph.ph-p #qbox:not([hidden]){background:#ead7af;padding-top:12px}
+html body #qbox .qt{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;font-size:16px}html body #qbox .qt b{font-size:19px;line-height:1.2}html body #qbox .qt .qx{font-size:16px}html body #qbox .qt .qfimg{grid-row:1/3;width:64px;height:64px;border-radius:9px}html body #qbox .qt:not(:has(.qfimg)){display:block}
+html body #qbox .opts .btn{font-size:16px;min-height:52px}html body #qbox .opts .cb svg{width:36px;height:36px}html body #qbox .hold svg{width:44px;height:44px}
+/* the tapped-piece note */
+#lpb .lpt b{font-size:17px}#lpb .lpt{font-size:16px}
+/* the new-day card */
+.dayc .dcf{display:flex;gap:12px;align-items:center;background:#1d3f66;color:#fff;border-radius:12px;padding:8px;margin:6px 0 12px}.dayc .dcf.purple{background:#4b2a78}
+.dayc .dcimg{width:104px;height:104px;border-radius:9px;object-fit:cover;flex:none}.dayc .dcf b{font-size:19px}.dayc .dcf p{margin:4px 0;font-size:16px}.dayc .dcf small{font-size:14px;color:#ffe9a8}
+#goalcard.dayc ul.dcl{list-style:none;padding:0 4px;gap:8px}.dcl li{display:flex;align-items:center;gap:8px;min-height:40px}.dcl .dcav,.dcl .cb{display:inline-flex;flex:none}.dcl .dcav+span{min-width:0}
+/* the day's count: one mat per maker, the chips they pulled, what the space paid */
+html body .stg-tally .dtable{flex:0 0 auto}
+html body .stg .ds{grid-template-columns:78px minmax(0,1fr) 112px auto;gap:8px;min-height:148px;background:rgba(43,26,18,.92)!important;padding:8px}
+.dmid{display:flex;flex-direction:column;gap:6px;align-self:center;min-width:0}.dsay{font-size:16px;color:#ffe9a8;line-height:1.15}
+.dpot{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:center}html body .dpot svg{position:static;width:36px;height:36px}
+.dstk{position:relative;display:inline-flex}.dstk b{align-self:flex-end;margin-left:-8px;background:#fff4d6;color:#2b1a12;border-radius:8px;font-size:14px;line-height:1;padding:2px 4px}
+.ds.pre .dpot,.ds.pre .dmid,.ds.pre .dtile,.ds.pre .dout{opacity:0}.ds.in .dpot{animation:none}
+.dp{padding:0 8px;gap:5px}.dp b{margin-left:0}.dp em{font:700 15px/1 var(--font)}html body .stg .ds .dp{font-size:20px;min-height:36px}
+.dout:empty{display:none}html body .dpick .dpl{display:block;font-size:15px}html body .stg .ds:has(.dpick){grid-template-columns:78px minmax(0,1fr) 128px}html body .stg .ds:has(.dpick) .dout{display:none}
+html body .stg-tally .dtable:has(.ds:nth-child(4)) .ds{min-height:130px;padding:4px 8px}@media (orientation:portrait) and (max-width:1023px){.stg-tally .rsbody:has(.ds:nth-child(3)) .drace{display:none}}   /* three or four mats fill a phone; each already carries its total */
+@keyframes qin{from{visibility:hidden;transform:translateY(40px)}}#qbox.late{animation:qin .3s 1.1s ease-out backwards}@media (prefers-reduced-motion:reduce){#qbox.late{animation:none}}.ddie{flex-direction:column;align-items:center}.ddie small{font-size:14px;font-weight:800;color:#ffe9a8}
+html body .stg-tally .drace{flex:0 0 auto;background:#fff4d6;color:#2b1a12;border-color:#7a5c3e;margin:0}
+.drace .drhl span,.drace .drrow.me .drnm{color:#7b1f2e}.drace .drg{color:#22661a}.drace .drbar{background:rgba(58,36,20,.16)}.drace .drpor{width:64px;height:64px;box-shadow:none;border-width:3px}
+/* the market: planks fill the table, chips are board-size, a chip you cannot afford stays readable */
+@media (orientation:portrait) and (max-width:1023px){
+  html.sk-awn body .awn{height:38px}html body .mkt .stalls{grid-auto-rows:minmax(min-content,1fr);align-content:stretch;gap:4px 6px}
+  html body .mkt .stalls .tok svg.chip{width:38px;height:38px}html body .mkt .stalls .tok{min-height:52px;min-width:44px;padding:1px 0}html body .mkt .stalls .tok .pc{margin-top:-4px;font-size:15px;padding:0 5px}
+  html body .stall .sth b{font-size:15px}
+  html body .mkt .sinfo{font-size:16px;padding:6px 10px}
+  html.sk-stall body .stalls.tight .stall{border-width:20px 7px 4px;border-image-width:20px 7px 4px}html body .stalls.tight .stall .toks{padding:0}html body .mkt .rbar{padding:2px 4px;gap:3px}html body .mkt .rbar .rbh{line-height:20px;min-height:20px}html body .stalls.tight .sth{min-height:18px;line-height:18px}
+}
+html body .tok[disabled]{opacity:1;filter:none}html body .tok[disabled] svg.chip{opacity:.5}html body .tok[disabled] .pc{color:#e6d6b4}
+html.sk-slot .tokw::before{display:none}
+html body .stall.locked{opacity:1}
+/* setup: one green button starts the game; Lessons is a plain one beside the others */
+.sgrid3 .sbtn.gxt-menu{justify-content:center}
+@media (prefers-reduced-motion:reduce){.meter,.mcells i,.bagb,.dtile{animation:none!important}}
+.rsfoot .btn.go:not(.off),#acts .btn.hurryb,#acts .btn.backb{background-color:#a8481a!important}
+/* very short phones (under 600 px high): the same panel, tighter */
+html.ph-short #instr.indock{min-height:38px;padding:2px 8px}html.ph-short .gx-dock-body.deckon{padding:4px 8px;gap:4px}
+html.ph-short .bdeck{gap:4px}html.ph-short body .meter{min-height:34px;height:34px}html.ph-short body .meter .mcells>i{max-width:27px}
+html.ph-short body #acts .btn.bagb,html.ph-short body #acts .rbag,html.ph-short body #acts .btn.stopb,html.ph-short body #acts .btn.hurryb,html.ph-short body #acts .btn.backb{min-height:72px;height:72px;box-sizing:border-box}
+html.ph-short body #acts .bagwrap,html.ph-short body #acts .bagwrap .bagimg{width:56px;height:56px}
+/* the top bar may never stretch the page (Story's day chip with two-digit points did, at 375 px: every button below ran off the edge) */
+html.ph .gx-app,html.ph .gx-main{grid-template-columns:minmax(0,1fr);max-width:100vw}html.ph .gx-bar{min-width:0;max-width:100vw;box-sizing:border-box}html.ph #barstat{min-width:0;flex:0 1 auto}
+/* phone on its side: the panel is a narrow rail, so the bag and Stop stack */
+html.ph-l .brow{flex-direction:column}html.ph-l body #acts .brow>*{flex:0 0 auto!important;width:100%;min-height:76px;height:76px}html.ph-l body #acts .bagwrap,html.ph-l body #acts .bagwrap .bagimg{width:62px;height:62px}
+html.ph-l body .meter .mboom{display:none}html.ph-l body .meter{gap:4px;padding:2px 4px}html.ph-l body .th .ti b{max-width:none}

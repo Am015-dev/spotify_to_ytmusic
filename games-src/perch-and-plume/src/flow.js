@@ -3,14 +3,19 @@ var SAVE_KEY = 'pp-save';
 function tutGate(a) { return typeof tutAct === 'function' ? tutAct(a) : true; }
 document.addEventListener('click', function (e) { var f = e.target.closest && e.target.closest('#foodrow'); if (f && G && !e.target.closest('[data-a]')) toast('Food pays for birds: each bird card shows what it costs.', 0, 1); });   // the food readout answers a tap too
 try { document.body.onclick = function () { }; } catch (e) { }   // iOS Safari sends no click to a plain div (board slot, die) when the only handler is delegated on document: a glowing slot was a dead tap on iPhone
-document.addEventListener('click', function (e) {   // a tap while the rival plays skips the rest of its steps (x25) until your next turn
-  if (G && G.phase === 'play' && !isHuman(PP.sideToAct(G)) && humans().length) UI.speed = 25;
+document.addEventListener('click', function (e) {   // a tap ends the step on screen and shows the next one; "Skip to my turn" plays the rest fast
+  if (!UI.wake || (e.target.closest && e.target.closest('.gx-bar,.gx-drawer,#pop'))) return;
+  if (e.target.closest && e.target.closest('[data-a="skiprv"]')) UI.speed = 25;
+  UI.wake();
 }, true);
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-a]'); if (!t) return;
   var a = t.dataset.a, s = +t.dataset.s, h = +t.dataset.h, c = +t.dataset.c, i = +t.dataset.i;
   if (a === 'popx') { $('#pop').hidden = true; return; }
   if (a === 'opp') { openOpp(s); return; }
+  if (a === 'skiprv') return;
+  if (a === 'fd') { toast(cap1(t.dataset.f) + ' food: ' + G.pl[matSeat()].food[t.dataset.f] + ' in supply. Food pays for birds.', 3500, 1); return; }
+  if (a === 'cub') { toast('Action cubes: each turn uses one. When everyone has none left, the round ends.', 4500, 1); return; }
   if (!G) return;
   if (a === 'rvsum') return;
   var mine = myTurn(), Q = G.q, p = G.pl[UI.view];
@@ -19,10 +24,10 @@ document.addEventListener('click', function (e) {
   var tx = e.clientX, ty = e.clientY, lt = UI.lastTap || { t: 0, x: -999, y: -999 }; UI.lastTap = { t: Date.now(), x: tx, y: ty };
   if (e.isTrusted && Date.now() - (UI.qT || 0) < 250 && Date.now() - lt.t < 350 && Math.abs(tx - lt.x) < 36 && Math.abs(ty - lt.y) < 36 && /^(die|tray|deck|bird|hand|slot|ract|a4|mv|playgo|eggall)$/.test(a) && !t.closest('#pop')) return;
   // your choice is pending but your birds are still animating: keep the tap and apply it the moment they finish (never a dead tap)
-  if (!mine && UI.busy && (Q || /^(ract|slot|playgo|a4|hand)$/.test(a) || (a === 'bird' && t.hasAttribute('data-legal'))) && G.phase !== 'over' && !UI.passing && PP.sideToAct(G) === UI.view && isHuman(UI.view) && /^(die|tray|deck|bird|hand|mv|ract|slot|playgo|a4)$/.test(a) && !t.closest('#pop')) {
-    var qk0 = qKey(), sel = '[data-a="' + a + '"]' + ['i', 'h', 'c', 'm', 'k'].map(function (k) { return t.dataset[k] != null ? '[data-' + k + '="' + String(t.dataset[k]).replace(/["\\]/g, '\\$&') + '"]' : ''; }).join(''), n = 0;
+  if (!mine && UI.busy && (Q || /^(ract|slot|playgo|a4|hand)$/.test(a) || (a === 'bird' && t.hasAttribute('data-legal'))) && G.phase !== 'over' && !UI.passing && PP.sideToAct(G) === UI.view && isHuman(UI.view) && /^(die|tray|deck|bird|hand|mv|ract|slot|playgo|a4|eggall)$/.test(a) && !t.closest('#pop')) {
+    var qkf = function () { return [G.turn, PP.sideToAct(G), G.q && G.q.h, UI.sel, !!UI.pend].join('|'); }, qk0 = qkf(), sel = '[data-a="' + a + '"]' + ['i', 'h', 'c', 'm', 'k'].map(function (k) { return t.dataset[k] != null ? '[data-' + k + '="' + String(t.dataset[k]).replace(/["\\]/g, '\\$&') + '"]' : ''; }).join(''), n = 0;
     t.classList.remove('tutpulse'); void t.offsetWidth; t.classList.add('tutpulse');
-    (function later() { if (UI.busy && n++ < 60) { setTimeout(later, 80); return; } var x = myTurn() && qKey() === qk0 && document.querySelector(sel); if (x && (!/^(bird|die|tray|hand|slot)$/.test(a) || x.hasAttribute('data-legal'))) x.click(); })();
+    (function later() { if (UI.busy && n++ < 60) { setTimeout(later, 80); return; } var x = myTurn() && qkf() === qk0 && document.querySelector(sel); if (x && (!/^(bird|die|tray|hand|slot)$/.test(a) || x.hasAttribute('data-legal'))) x.click(); })();
     return;
   }
   if (e.isTrusted && Date.now() - (UI.rvGone || 0) < 400 && /^(die|deck|tray|bird|hand|ract|a4)$/.test(a)) return;   // F2: the tap meant for the rival summary's button, which just closed
@@ -34,7 +39,7 @@ document.addEventListener('click', function (e) {
   if (a === 'deck' && !(mine && Q && Q.h === 'draw')) { toast('Deck: ' + G.deck.length + ' birds. Draw birds takes from here or the tray.', 0, 1); return; }
   if (a === 'tray' && G.tray[i] && !(mine && Q && Q.h === 'draw')) { showCard(G.tray[i]); return; }
   if (!mine) {   // not deciding: taps just show the card
-    if (a === 'bird') showCard(p.board[h][c].id, p.board[h][c]);
+    if (a === 'bird') { var ms = matPl(matSeat()).board[h][c]; if (ms) showCard(ms.id, ms); }
     else if (a === 'hand') showCard(p.hand[i]);
     else if (a === 'tray' && G.tray[i]) showCard(G.tray[i]);
     return;
@@ -52,7 +57,7 @@ document.addEventListener('click', function (e) {
       if (!tutGate({ type: 'tap', what: 'hand', i: i, id: p.hand[i] })) return;
       UI.sel = UI.sel === i ? null : i; render(); return;
     }
-    if (a === 'slot' && UI.sel == null) { toast(UI.pickBird ? 'Tap a bird in your hand first.' : 'Choose an action below first.', 0, 1); return; }
+    if (a === 'slot' && UI.sel == null) { toast(slotTip(h, c), 5000, 1); return; }
     if (a === 'slot' && UI.sel != null) { if (!PP.playInfo(G, UI.view, p.hand[UI.sel], h)) { nope(t, 'Not here'); return; } if (!tutGate({ type: 'tap', what: 'slot', h: h })) return; UI.pend = { i: UI.sel, h: h, k: 0 }; render(); return; }
     if (a === 'bird') { if (UI.sel != null) nope(t, 'Tap a marked space'); else showCard(p.board[h][c].id, p.board[h][c]); return; }
     if (a === 'tray' && G.tray[i]) { if (UI.sel != null) nope(t, 'Tap a marked space'); else showCard(G.tray[i]); return; }
@@ -109,35 +114,39 @@ function human(m) {
   if (m.t !== 'egg') UI.eggAll = false;
   apply(m, s);
 }
-function setSlot(h, c, st) {   // redraw one bird on the shown board (used to reveal each power's result as that bird fires)
-  var el = $('.bc[data-a="bird"][data-h="' + h + '"][data-c="' + c + '"]'); if (!el || !st) return null;
-  el.outerHTML = cardHTML(st.id, 'slot', st, 'data-a="bird" data-h="' + h + '" data-c="' + c + '" role="button" tabindex="0"');
-  return $('.bc[data-a="bird"][data-h="' + h + '"][data-c="' + c + '"]');
+function slotTip(h, c) {   // what an empty space means, in words
+  var eg = PP.EGGCOST[c], y = PP.YIELD[h][c], w = ['food', y === 1 ? 'egg' : 'eggs', y === 1 ? 'card' : 'cards'][h];
+  return cap1(HABN[h]) + ' space ' + (c + 1) + '. A bird here costs ' + (eg ? eg + (eg === 1 ? ' egg' : ' eggs') : 'no eggs') + '. While it is your next space, the row gives ' + y + ' ' + w + (PP.BONUSSP[c] ? ' and one trade' : '') + '.';
 }
 function apply(m, s) {
-  var pre = PP.clone(G.pl[UI.view].board);
+  var pre = UI.fast ? null : { board: PP.clone(G.pl.map(function (p) { return p.board; })), feeder: G.feeder.slice(), tray: G.tray.slice(), food: PP.clone(G.pl.map(function (p) { return p.food; })) };
   if (!isHuman(s) && UI.rv.seat !== s) UI.rv = { seat: s, lines: [], s0: PP.scoreOf(G, s).total };   // F2: a rival's turn starts: collect its steps for the summary
   var r = PP.performMove(G, m, s);
   if (!r.ok) { toast('Not allowed: ' + r.err, 0, 1); render(); return false; }
   var fx = G.fx.slice(); G.fx = [];
   if (isHuman(s)) UI.lastHuman = s;
-  save(); render();
-  if (!UI.fast) fx.forEach(function (e) { if (e.k === 'pw' && e.seat === UI.view && pre[e.h] && pre[e.h][e.c] && pre[e.h][e.c].id === e.id) setSlot(e.h, e.c, pre[e.h][e.c]); });
-  UI.busy = true; UI.animSeat = s; UI.animPw = fx.some(function (e) { return e.k === 'pw' && e.seat === s; }); $('#prompt').textContent = promptText(false);
+  UI.pre = G.phase === 'play' || fx.length ? pre : null; UI.cap = null; if (!UI.fast && !isHuman(s) && humans().length) UI.show = s;
+  save(); UI.busy = true; render();
+  UI.animSeat = s; UI.animPw = fx.some(function (e) { return e.k === 'pw' && e.seat === s; }); $('#prompt').textContent = promptText(false);
   playFx(fx, s).then(function () {
-    UI.animSeat = null; try { rateEnd(); } catch (e) { }
-    if (!isHuman(s) && humans().length && (G.phase === 'over' || PP.sideToAct(G) !== s)) { rvSummary(s, function () { UI.busy = false; render(); pump(); }); return; }
+    UI.animSeat = null; UI.pre = null; try { rateEnd(); } catch (e) { }
+    if (!isHuman(s) && humans().length && (G.phase === 'over' || PP.sideToAct(G) !== s)) { rvSummary(s, function () { UI.show = null; UI.busy = false; render(); pump(); }); return; }
     UI.busy = false; render(); pump();
   });
   return true;
 }
 // ---------------- the fx queue: each brown power fires bird by bird, right to left
-function wait(ms) { return new Promise(function (r) { var t = setTimeout(r, ms); UI.timers.push(t); }); }
-function slotEl(seat, h, c) { return seat === UI.view ? $('.bc[data-a="bird"][data-h="' + h + '"][data-c="' + c + '"]') : $('.opp[data-s="' + seat + '"]'); }
+function wait(ms) {
+  return new Promise(function (r) {
+    var t = 0, fin = function () { clearTimeout(t); if (UI.wake === fin) UI.wake = null; r(); };
+    t = setTimeout(fin, ms); UI.timers.push(t); UI.wake = fin;
+  });
+}
+function slotEl(seat, h, c) { return seat === matSeat() ? $('.bc[data-a="bird"][data-h="' + h + '"][data-c="' + c + '"]') : $('.opp[data-s="' + seat + '"]'); }
 function popAt(el, txt) {
-  if (!el || !txt || UI.fast) return;
+  if (!el || !txt || UI.fast || txt.charAt(0) !== '+') return;   // gains only: the instruction bar says the rest
   var r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'popfx'; d.textContent = txt; d.setAttribute('data-volatile', '');
-  d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = Math.max(60, r.top + 6) + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1150);
+  d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = Math.max(60, r.top + 6) + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, Math.max(300, aMs(900)));
 }
 // a token (food icon, egg) flies from where it came from to where it lands: the action's beat
 function flyFx(from, to, html) {
@@ -146,69 +155,111 @@ function flyFx(from, to, html) {
   var d = document.createElement('div'); d.className = 'flyfx'; d.innerHTML = html; d.setAttribute('data-volatile', ''); d.setAttribute('aria-hidden', 'true');
   d.style.left = (a.left + a.width / 2 - 16) + 'px'; d.style.top = (a.top + a.height / 2 - 16) + 'px'; document.body.appendChild(d);
   var dx = b.left + Math.min(b.width / 2, 60) - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-  var an = d.animate([{ transform: 'translate(0,0) scale(1.35)', opacity: 1 }, { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - 40) + 'px) scale(1.15)', opacity: 1, offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.8)', opacity: .9 }], { duration: Math.max(260, aMs(560)), easing: 'cubic-bezier(.3,.6,.4,1)' });
+  var an = d.animate([{ transform: 'translate(0,0) scale(1.35)', opacity: 1 }, { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - 40) + 'px) scale(1.15)', opacity: 1, offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.8)', opacity: .9 }], { duration: Math.max(260, aMs(700)), easing: 'cubic-bezier(.3,.6,.4,1)' });
   an.onfinish = function () { dropEl(d); to.classList.remove('bump'); void to.offsetWidth; to.classList.add('bump'); };
 }
+// one step at a time: say it in the instruction bar, light up where it comes from and where it lands, move the piece, then change the table
+function showStep(e) {   // the change this step made, copied from the real state onto the table being shown
+  if (!UI.pre) return;
+  var now = G.pl[e.seat].board, was = UI.pre.board[e.seat], s = now[e.h][e.c]; if (s) was[e.h][e.c] = PP.clone(s);
+  if (e.k === 'play') was.forEach(function (r, h) { r.forEach(function (x, c) { if (x && now[h][c]) x.eggs = Math.min(x.eggs, now[h][c].eggs); }); });   // eggs paid leave the nests
+  if (e.egg > 1) UI.pre.board[e.seat] = PP.clone(now);
+  UI.pre.food[e.seat] = PP.clone(G.pl[e.seat].food); drawMat();
+}
+function lit(el) { if (el) { el.classList.remove('firing'); void el.offsetWidth; el.classList.add('firing'); } return el; }
+function showMatOf(seat) { if (UI.fast || !UI.pre) return; UI.show = seat === UI.view ? null : seat; drawMat(); }
 function playFx(list, actor) {
   var chain = Promise.resolve(), view = UI.view;
   list.forEach(function (e) {
     chain = chain.then(function () {
-      var mine = e.seat === view;
+      if (UI.fast) return;
+      $$('.firing').forEach(function (x) { x.classList.remove('firing'); });   // one step, one thing lit
+      var mine = e.seat === view, who = e.seat != null ? (mine ? 'You' : G.pl[e.seat].name) : '';
       try { coachFx(e, mine); } catch (er) { }
       try { lessonFx(e, mine); } catch (er) { }
+      if (e.seat != null && matSeat() !== e.seat) showMatOf(e.seat);
       switch (e.k) {
         case 'action': {
-          sfx('act');
-          if (mine) { var b = $('.ract[data-h="' + e.h + '"]'); if (b) { b.classList.add('fire'); setTimeout(function () { b.classList.remove('fire'); }, 700); } return wait(aMs(300)); }
-          var o = $('.opp[data-s="' + e.seat + '"]'); if (o) o.classList.add('pulse');
-          caption(G.pl[e.seat].name + ' uses the ' + HABN[e.h] + ': ' + (e.h === 0 ? '+' + e.n + ' food' : e.h === 1 ? '+' + e.n + (e.n === 1 ? ' egg' : ' eggs') : '+' + e.n + (e.n === 1 ? ' card' : ' cards')));
-          return wait(aMs(850)).then(function () { if (o) o.classList.remove('pulse'); });
+          sfx('act'); var b = lit($('.ract[data-h="' + e.h + '"]'));
+          if (mine) return wait(aMs(350));
+          caption(who + ' uses the ' + HABN[e.h] + ': ' + (e.h === 0 ? 'take ' + e.n + ' food' : e.h === 1 ? 'lay ' + e.n + (e.n === 1 ? ' egg' : ' eggs') : 'draw ' + e.n + (e.n === 1 ? ' bird' : ' birds')) + '.');
+          return wait(aMs(STEP));
         }
         case 'chainStart': {
-          if (!mine || e.n < 1) { if (e.n >= 2 && !mine) { caption(G.pl[e.seat].name + "'s " + HABN[e.h] + ': ' + e.n + ' birds use their powers'); return wait(aMs(700)); } return; }
-          var row = $('.row[data-h="' + e.h + '"]');
-          if (row && !UI.fast) { var rr = row.getBoundingClientRect(), d = document.createElement('div'); d.className = 'chainline'; d.style.cssText = 'left:' + rr.left + 'px;top:' + rr.top + 'px;width:' + rr.width + 'px;height:' + rr.height + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1250); }
-          if (e.n >= 1) caption('Your ' + HABN[e.h] + ' birds use their powers, right to left');
-          return wait(aMs(350));
+          if (e.n < 1) return;
+          caption((mine ? 'Your' : who + "'s") + ' ' + HABN[e.h] + (e.n === 1 ? ' bird uses its power.' : ' birds use their powers, right to left.'));
+          $$('#mat .row[data-h="' + e.h + '"] .bc').forEach(lit);
+          return wait(aMs(STEP));
         }
         case 'pw': {
-          var el = mine ? (setSlot(e.h, e.c, G.pl[view].board[e.h][e.c]) || slotEl(e.seat, e.h, e.c)) : slotEl(e.seat, e.h, e.c);
-          if (el && mine) { el.classList.remove('firing'); void el.offsetWidth; el.classList.add('firing'); }
+          showStep(e); var el = lit(slotEl(e.seat, e.h, e.c)); e.txt = e.txt.replace('cached', 'stored');
           sfx(e.pink ? 'pink' : 'chirp');
-          popAt(el, (e.pink ? 'Between turns: ' : '') + (mine ? '' : B[e.id].n + ': ') + e.txt);
-          if (!mine) caption(G.pl[e.seat].name + "'s " + B[e.id].n + ': ' + e.txt);
-          return wait(aMs(mine ? 750 : 700));
+          popAt(el, e.txt);
+          caption((mine ? 'Your ' : who + "'s ") + B[e.id].n + (e.pink ? ' (between turns)' : '') + ': ' + e.txt + '.');
+          return wait(aMs(STEP));
         }
-        case 'pwAsk': { var el2 = slotEl(e.seat, e.h, e.c); if (el2 && mine) el2.classList.add('firing'); return wait(aMs(250)); }
+        case 'pwAsk': { lit(slotEl(e.seat, e.h, e.c)); return mine ? wait(aMs(300)) : null; }
         case 'play': {
-          sfx('play');
-          if (mine) { var s2 = slotEl(e.seat, e.h, e.c); if (s2) s2.classList.add('landed'); popAt(s2, '+' + B[e.id].p + (B[e.id].p === 1 ? ' point: ' : ' points: ') + B[e.id].n); return wait(aMs(650)); }
-          caption(G.pl[e.seat].name + ' plays ' + B[e.id].n + ' in the ' + HABN[e.h] + ' (+' + B[e.id].p + ')');
-          return reveal(e.id, G.pl[e.seat].name + ' plays', e.seat);
+          sfx('play'); var pts = B[e.id].p + (B[e.id].p === 1 ? ' point' : ' points');
+          var land = function () { showStep(e); var s2 = slotEl(e.seat, e.h, e.c); if (s2) s2.classList.add('landed'); popAt(s2, '+' + pts); return wait(aMs(mine ? 900 : STEP)); };
+          caption(who + (mine ? ' play ' : ' plays ') + B[e.id].n + ' in the ' + HABN[e.h] + ': +' + pts + '.');
+          return mine ? land() : reveal(e.id).then(land);
         }
-        case 'food': if (mine) { flyFx((e.die != null && $('.die[data-i="' + e.die + '"]')) || $('#feeder'), $('#foodrow'), foodIcon(e.f)); popAt($('#foodrow'), '+' + (e.n || 1) + ' ' + e.f); } else if (e.die != null) caption(G.pl[e.seat].name + ' takes ' + e.f + ' from the feeder'); return wait(aMs(e.die != null ? (mine ? 300 : 650) : 0));
-        case 'egg': if (mine) { flyFx($('.ract[data-h="1"]'), slotEl(e.seat, e.h, e.c), eggIcon()); popAt(slotEl(e.seat, e.h, e.c), '+1 egg = +1 point'); sfx('egg'); } return wait(aMs(mine ? 300 : 200));
-        case 'roll': sfx('dice'); $$('.die').forEach(function (d) { d.classList.add('firing'); }); return wait(aMs(250));
+        case 'food': {
+          var die = e.die != null ? lit($('.die[data-i="' + e.die + '"]')) : null, to = $('#foodrow');
+          if (!mine && !die) return;   // food from a bird's power: the power's own step already said it
+          if (!mine) caption(who + ' takes 1 ' + e.f + ' from the birdfeeder.');
+          return wait(die && !mine ? aMs(500) : 0).then(function () {
+            flyFx(die || $('#feeder'), to, foodIcon(e.f)); if (mine) popAt(to, '+' + (e.n || 1) + ' ' + e.f);
+            if (die) die.classList.add('taken');
+            return wait(aMs(mine ? 750 : 900));
+          }).then(function () { if (die && UI.pre) { UI.pre.feeder.splice(e.die, 1); UI.pre.food[e.seat] = PP.clone(G.pl[e.seat].food); renderMid(); drawMat(); } });
+        }
+        case 'card': {
+          var id = e.from === 'tray' && UI.pre ? UI.pre.tray[e.i] : null, src = id ? lit($('.bc[data-a="tray"][data-i="' + e.i + '"]')) : lit($('#deckb'));
+          sfx('act'); caption(who + (mine ? ' take ' : ' takes ') + (id ? B[id].n + ' from the tray.' : '1 bird from the deck.'));
+          return wait(mine ? 0 : aMs(500)).then(function () {
+            flyFx(src, mine ? $('#hand') : $('.opp[data-s="' + e.seat + '"]'), '<i class="cardback"></i>'); if (src && id) src.classList.add('taken');
+            return wait(aMs(mine ? 750 : 900));
+          }).then(function () { if (id && UI.pre) { UI.pre.tray[e.i] = null; renderMid(); } });
+        }
+        case 'egg': {
+          var nest = slotEl(e.seat, e.h, e.c), bn = G.pl[e.seat].board[e.h][e.c]; sfx('egg');
+          if (!mine) caption(who + ' lays 1 egg on ' + B[bn.id].n + ': +1 point.');
+          flyFx($('.ract[data-h="1"]'), nest, eggIcon());
+          return wait(aMs(mine ? 450 : 600)).then(function () { showStep(e); var n2 = lit(slotEl(e.seat, e.h, e.c)); popAt(n2, '+1 egg'); return wait(aMs(mine ? 200 : 800)); });
+        }
+        case 'roll': {
+          sfx('dice'); if (UI.pre) UI.pre.feeder = G.feeder.slice(); renderMid();
+          $$('.die').forEach(function (d) { d.classList.add('rolling'); });
+          caption('The birdfeeder is rolled again.');
+          return wait(aMs(800)).then(function () { $$('.die').forEach(function (d) { d.classList.remove('rolling'); }); caption('New dice: ' + G.feeder.map(function (f) { return f === 'gs' ? 'grub or seed' : f; }).join(', ') + '.'); return wait(aMs(1500)); });
+        }
         case 'goal': {
-          var res = e.res, txt = 'Round ' + (e.r + 1) + ' goal (' + PP.GOL[res.gid].n + '): ' + res.pts.map(function (v, i) { return G.pl[i].name + ' ' + v; }).join(', ');
-          toast(txt, 3600); sfx('goal'); return wait(aMs(900));
+          var res = e.res; sfx('goal');
+          return banner('Round ' + (e.r + 1) + ' goal: ' + PP.GOL[res.gid].n, res.pts.map(function (v, i) { return (i === view && humans().length === 1 ? 'You' : G.pl[i].name) + ' +' + v; }).join(' \u00b7 '), 'me', 2800);
         }
-        case 'round': return wait(aMs(300));   // one message at a turn start: the turn banner carries the round, actions and goal
-        case 'auto': { var o2 = $('.opp[data-s="' + e.seat + '"]'); if (o2) o2.classList.add('pulse'); caption(G.pl[e.seat].name + ' ' + e.txt); return wait(aMs(850)).then(function () { if (o2) o2.classList.remove('pulse'); }); }
-        case 'bonusTrade': return;
-        case 'over': return;
+        case 'round': return;   // the turn banner carries the round, actions and goal
+        case 'auto': lit($('.opp[data-s="' + e.seat + '"]')); caption(who + ' ' + e.txt + '.'); return wait(aMs(1800));
+        case 'bonusTrade': if (mine) return; caption(who + ' trades for 1 more.'); return wait(aMs(STEP));
       }
     });
   });
   return chain;
 }
+// one calm card in the middle of the board; a tap or its time ends it
+function banner(title, text, cls, ms) {
+  $$('.turnban,.popfx').forEach(dropEl);
+  var d = document.createElement('div'); d.className = 'turnban ' + cls; d.setAttribute('data-volatile', ''); d.setAttribute('role', 'status');
+  d.innerHTML = '<b>' + esc(title) + '</b><span>' + esc(text) + '</span>'; document.body.appendChild(d);
+  return wait(aMs(ms)).then(function () { dropEl(d); });
+}
 // ---------------- the turn engine: computer moves, hot-seat hand-over, game over
-function aiDelay() { if (UI.fast) return 30; var sp = spd(); try { return Math.round((GX.aiDelay ? GX.aiDelay(500) : 500) / sp); } catch (e) { return 500; } }
-// one plain line saying what is happening now (rival steps), shown in the instruction bar and as a pill over the board
+function aiDelay() { return UI.fast ? 30 : aMs(60); }   // the pause before a step belongs to the step itself (STEP)
+// one plain line saying what is happening now, always in the instruction bar; a rival's lines also make its recap
 function caption(t) {
-  UI.cap = t; var p = $('#prompt'); if (p) p.textContent = t;
-  var rs = UI.animSeat; if (rs != null && !isHuman(rs) && UI.rv.seat === rs) { UI.rv.lines.push(t); return; }   // a rival's step goes into the turn summary, not a passing toast
-  if (!UI.fast) toast(t, Math.round(1700 / spd()));
+  t = t.replace(/\.\.$/, '.'); UI.cap = t; var p = $('#prompt'); if (p) p.textContent = t;
+  var rs = UI.animSeat; if (rs != null && !isHuman(rs) && UI.rv.seat === rs && !/^New dice|rolled again/.test(t)) UI.rv.lines.push(t);
 }
 // F2: after a rival's turn, one readable card: what it did and the points it made; stays until tapped or about 2.5 s; one tap shows its board
 function rvSummary(s, done) {
@@ -223,32 +274,29 @@ function rvSummary(s, done) {
   d.innerHTML = '<b>' + esc(nm) + ' played</b><ul>' + (lines.length ? lines : ['passed']).map(function (t) { return '<li>' + esc(cap1(t)) + '</li>'; }).join('') + '</ul>' +
     '<p class="rvpts">' + (gain > 0 ? '+' + gain : gain) + (Math.abs(gain) === 1 ? ' point' : ' points') + ' this turn · ' + esc(nm) + ' ' + PP.scoreOf(G, s).total + ', you ' + PP.scoreOf(G, UI.view).total + '</p>' +
     '<div class="rvb"><button type="button" class="btn" data-rv="board">See ' + esc(nm) + '’s board</button><button type="button" class="btn pri" data-rv="ok">OK</button></div>';
+  var dk = $('#dock').getBoundingClientRect(); if (dk.width > 200 && dk.height > 120) { d.classList.add('indock'); d.style.left = dk.left + 6 + 'px'; d.style.width = dk.width - 12 + 'px'; if (dk.height < 400) d.style.minHeight = dk.height - 12 + 'px'; }   // the recap sits on the panel: the rival's mat stays in full view
   document.body.appendChild(d);
   var tm = 0, fin = function (auto) { if (!d.isConnected) return; dropEl(d); clearTimeout(tm); if (auto === true) UI.rvGone = Date.now(); done(); };
   d.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('[data-rv]'); fin(); if (b && b.dataset.rv === 'board') openOpp(s); });
-  tm = setTimeout(function () { fin(true); }, 1400); UI.timers.push(tm);
+  tm = setTimeout(function () { fin(true); }, UI.speed > 1 ? 1200 : 1800 + 150 * lines.length); UI.timers.push(tm);
 }
 function dropEl(x) { if (x && x.parentNode) x.parentNode.removeChild(x); }
-// "Your turn" / "<Rival>'s turn" banner; the turn waits for it (~1 s), a tap skips it
+// the turn hand-over: a rival's mat comes onto the table under its name; your own turn starts with one short banner. A tap goes on.
 function turnBanner(s) {
-  if (UI.fast) { pump(); return; }
-  var me = isHuman(s), solo = humans().length <= 1, nm = me ? (solo ? 'Your turn' : G.pl[s].name + "'s turn") : G.pl[s].name + "'s turn";
-  $$('.turnban').forEach(dropEl);
-  var d = document.createElement('div'); d.className = 'turnban ' + (me ? 'me' : 'rv'); d.setAttribute('data-volatile', ''); d.setAttribute('role', 'status');
-  d.innerHTML = '<b>' + esc(nm) + '</b><span>' + esc(me ? 'Round ' + (G.round + 1) + ' · ' + G.pl[s].cubes + (G.pl[s].cubes === 1 ? ' action' : ' actions') + ' left · Goal: ' + PP.GOL[G.goals[G.round]].n : 'Watch each step. Tap to skip.') + '</span>' + (me ? '' : '<i class="wdots" aria-hidden="true"><u></u><u></u><u></u></i>');
-  document.body.appendChild(d); UI.busy = true;
-  UI.cap = me ? null : G.pl[s].name + ' is choosing an action.'; render();
-  var done = false, fin = function () { if (done) return; done = true; dropEl(d); UI.busy = false; pump(); };
-  d.addEventListener('click', fin);
-  var t = setTimeout(fin, aMs(me ? 450 : 450)); UI.timers.push(t);
+  if (UI.fast || (isHuman(s) && UI.mode === 'tutfree')) { UI.show = null; pump(); return; }   // the guided game says it itself
+  var me = isHuman(s), solo = humans().length <= 1, nm = me && solo ? 'Your turn' : G.pl[s].name + "'s turn", cb = G.pl[s].cubes;
+  UI.busy = true; UI.show = me || !humans().length && s === UI.view ? null : s; UI.cap = me ? null : nm + ': choosing an action.'; render();
+  var fresh = UI.banRound !== G.seed + ':' + G.round; if (me) UI.banRound = G.seed + ':' + G.round;   // the round's goal is said once, when the round starts
+  banner(nm, me ? (fresh ? 'Round ' + (G.round + 1) + ' goal: ' + PP.GOL[G.goals[G.round]].n : cb + (cb === 1 ? ' action' : ' actions') + ' left') : 'Watch the board. Tap for the next step.', me ? 'me' : 'rv', me ? (fresh ? 1800 : 900) : STEP)
+    .then(function () { UI.busy = false; pump(); });
 }
-// the rival's played bird is shown large for a moment, then shrinks away
-function reveal(id, label, seat) {
+// the rival's played bird is shown large for a moment, then lands on its mat
+function reveal(id) {
   if (UI.fast) return Promise.resolve();
   var d = document.createElement('div'); d.className = 'reveal'; d.setAttribute('data-volatile', '');
-  d.innerHTML = '<div class="rvl">' + esc(label) + '</div>' + cardHTML(id, 'hand', null, '');
+  d.innerHTML = cardHTML(id, 'hand', null, '');
   document.body.appendChild(d);
-  return wait(aMs(700)).then(function () { d.classList.add('out'); return wait(aMs(350)); }).then(function () { dropEl(d); });
+  return wait(aMs(1700)).then(function () { d.classList.add('out'); return wait(aMs(350)); }).then(function () { dropEl(d); });
 }
 // steps that need no decision resolve by themselves with one readable line: an optional power you chose to skip (setting, or
 // "Always skip this kind"), and a step with exactly one legal move (the only bird that can take the egg, the last die). Every rule choice stays possible.
@@ -275,9 +323,8 @@ function pump() {
   var s = PP.sideToAct(G);
   if (G.phase === 'setup') { if (isHuman(s)) { if (humans().length > 1 && s !== UI.view) { askPass(s, function () { showKeep(s); }); return; } UI.view = s; showKeep(s); return; } apply(PPAI.setup(G, s), s); return; }
   if (!isHuman(s) && G.phase === 'play' && typeof coachHold === 'function' && coachHold()) { UI.pumpT = setTimeout(pump, 250); return; }   // tutorial: the rival waits while a "see" step is shown
-  if (G.phase === 'play' && humans().length && !(typeof coachOn === 'function' && coachOn())) { if (isHuman(s)) UI.rvT0 = 0; else if (!UI.rvT0) UI.rvT0 = Date.now(); }   // start of the wait budget (see spd())
   var tk = s + ':' + G.round + ':' + G.pl[s].cubes;
-  if (G.phase === 'play' && !G.q && UI.turnKey !== tk) { UI.turnKey = tk; var tut = typeof coachOn === 'function' && coachOn(); UI.speed = !isHuman(s) ? (tut ? 6 : Math.max(2.6, UI.rvT0 && UI.speed > 1 ? UI.speed : 1)) : (tut ? 2 : 1); turnBanner(s); return; }   // a skip tap lasts for the whole wait, not into your turn
+  if (G.phase === 'play' && !G.q && UI.turnKey !== tk) { UI.turnKey = tk; if (isHuman(s)) UI.speed = 1; turnBanner(s); return; }   // skipping lasts for the whole wait, not into your turn
   if (isHuman(s) && UI.eggAll) { var em = s === UI.view && eggPick(); if (em) { render(); apply(em, s); return; } UI.eggAll = false; }
   if (isHuman(s)) {
     if (s !== UI.view) { if (humans().length > 1) { askPass(s, function () { UI.view = s; render(); }); return; } UI.view = s; }
@@ -304,7 +351,7 @@ function save() {
 }
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } try { if (window.GNS) GNS.saved('perch-and-plume', false); } catch (e) { } }
 function loadSave() { try { var s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return s && s.G && s.G.phase !== 'over' && !s.camp ? s : null; } catch (e) { return null; } }
-function stopTimers() { try { coachHide(); COACH.on = false; } catch (e) { } $$('.turnban,.reveal,.rvsum').forEach(dropEl); UI.rv = { seat: null, lines: [] }; UI.eggAll = false; UI.turnKey = null; clearTimeout(UI.pumpT); UI.timers.forEach(clearTimeout); UI.timers = []; UI.busy = false; }
+function stopTimers() { try { coachHide(); COACH.on = false; } catch (e) { } $$('.turnban,.reveal,.rvsum').forEach(dropEl); UI.rv = { seat: null, lines: [] }; UI.eggAll = false; UI.turnKey = null; UI.pre = null; UI.show = null; UI.wake = null; UI.speed = 1; clearTimeout(UI.pumpT); UI.timers.forEach(clearTimeout); UI.timers = []; UI.busy = false; }
 // ---------------- start a game
 // o: {seats:[{name,kind,lvl}], mode, seed, twist, camp, hands, cubes, rounds, tutorial}
 function startGame(o) {

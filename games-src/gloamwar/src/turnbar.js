@@ -24,7 +24,7 @@ TW.opts = function () {
   });
   var ord = SIMPLE.CAT_ORD, list = Object.keys(best).map(function (k) { return best[k]; }).filter(function (o) { return o.v > -3; });
   list.sort(function (a, b) { return b.v - a.v; });   // the strongest levy and card of each kind survive the cut; the shown order is neutral (below)
-  list = list.filter(function (o) { var k = o.m.a === 'dip' ? 'dip' : o.c === 'card' ? 'card' : ''; if (!k || !per[k]) { per[k] = 1; return true; } return false; }).slice(0, 7);   // one levy, one card: room for every kind
+  if (T2.sel < 0) list = list.filter(function (o) { var k = o.m.a === 'dip' ? 'dip' : o.c === 'card' ? 'card' : ''; if (!k || !per[k]) { per[k] = 1; return true; } return false; }).slice(0, 7);   // one levy, one card: room for every kind
   list.sort(function (a, b) { return (ord.indexOf(a.c) - ord.indexOf(b.c)) || (a.m.i - b.m.i); });
   list.forEach(function (o) {
     if ((o.m.a === 'amove' || o.m.a === 'lmove') && !o.mv) o.mv = sMarch(s, o.m);
@@ -61,7 +61,7 @@ TW.go = function (k) {
   var c0 = SIMPLE.choose; SIMPLE.choose = function (x) { SIMPLE.choose = c0; x.atk = o.atk; x.mv = o.mv; x.c = o.c; c0(x); };
   try { T2.play(o.m, o.atk ? { from: o.m.from, to: o.atk.to } : o.mv ? { from: o.mv.from, to: o.mv.to } : null); } finally { SIMPLE.choose = c0; }
 };
-TW.wide = function () { return innerWidth >= 900 && innerWidth >= innerHeight; };
+TW.wide = function () { return !(window.PH && PH.on) && innerWidth >= 900 && innerWidth >= innerHeight; };
 TW.facesHtml = function () { var me = TW.me(), fs = (FACES[me] || []).filter(function (f, k, a) { return a.indexOf(f) === k; });
   return '<div class="twfs"><p>Your dice faces</p><ul>' + fs.map(function (f) { return '<li>' + T2.dieHtml(f, 'twd', '', 28) + '<span><b>' + T2.esc(DICE.word(f)) + '</b>: ' + T2.esc(DICE.short(me, f)) + '</span></li>'; }).join('') + '</ul></div>'; };
 TW.howHtml = function (open) {   // wide PC: the turn's six steps in one cheat-sheet, so the right column is never mostly empty
