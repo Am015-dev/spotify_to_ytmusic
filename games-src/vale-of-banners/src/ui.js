@@ -231,12 +231,12 @@ function layout() {
     mk.className = 'row' + (one ? '' : ' four'); mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;right:' + pad + 'px;height:' + mh + 'px;--hc:' + hc + 'px;--ho:' + ho + 'px;--hl:' + Math.floor(Math.min((mh - 8) / 2.35, (cw - 5) / 2)) + 'px';
     L.ex = pad; L.ey = oppH + mh + 5; L.ew = W - pad * 2; L.eh = H - L.ey - 3;
   } else {   /* the market as a block at the left; two or three stalls side by side, whichever shows the larger tiles */
-    var mh2 = H - oppH - pad, eh = mh2, es0 = eh / 11.1 * 12.4, mw = Math.max(Math.min(W * .34, 330), Math.min(W - es0 - pad * 3, W * .46)), lab = H > 640 ? (innerWidth >= 1000 ? 58 : 20) : 18, best = null;
+    var mh2 = H - oppH - pad, eh = mh2, es0 = eh / 11.1 * 12.4, mw = Math.max(Math.min(W * .34, 330), Math.min(W - es0 - pad * 3, W * .46)), lab = H > 640 ? (innerWidth >= 1000 ? 58 : 20) : H > 420 ? 18 : 0, best = null;
     [2, 3].forEach(function (c) {
       var rows = 6 / c, hx = Math.floor(Math.min(((mw - (c - 1) * 6) / c - 10) / n - 6, ((mh2 - (lane ? 34 + lab : 0) - (rows - 1) * 6) / (rows + (lane ? .8 : 0)) - 42 - lab) / 1.155)); if (!best || hx > best.hx) best = { c: c, hx: hx };
     });
     var hx = Math.max(28, Math.min(132, best.hx)); L.lab = lab;
-    mk.className = 'block' + (lab > 30 ? ' two' : lab < 20 ? ' tiny' : ''); mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;width:' + mw + 'px;height:' + mh2 + 'px;grid-template-columns:repeat(' + best.c + ',minmax(0,1fr));--hc:' + hx + 'px;--ho:' + hx + 'px;--hl:' + Math.floor(Math.min(hx * (lab > 30 ? 1 : .8), (mw - 20) / Math.max(4, G.black.length) - 14, (mh2 - (6 / best.c) * (hx * 1.155 + lab + 48) - 34 - lab) / 1.155)) + 'px';
+    mk.className = 'block' + (lab > 30 ? ' two' : !lab ? ' tiny' : ''); mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;width:' + mw + 'px;height:' + mh2 + 'px;grid-template-columns:repeat(' + best.c + ',minmax(0,1fr));--hc:' + hx + 'px;--ho:' + hx + 'px;--hl:' + Math.floor(Math.min(hx * (lab > 30 ? 1 : .8), (mw - 20) / Math.max(4, G.black.length) - 14, (mh2 - (6 / best.c) * (hx * 1.155 + lab + 48) - 34 - lab) / 1.155)) + 'px';
     L.ex = mw + pad * 2; L.ey = oppH; L.ew = W - mw - pad * 3; L.eh = mh2;
   }
   L.s = Math.max(12, Math.min((L.ew - 4) / (7 * 1.732 + 0.4), (L.eh - 4) / 11.1));   /* pointy-top hexes, 7 columns, 7 rows: width 7*sqrt3*s, height 11*s */
@@ -276,7 +276,7 @@ function renderStrip() {   /* whose turn, and the seasons as a road: each season
   var o = $('#opp'); o.innerHTML = ''; var a = VB.actor(G), mine = !G.over && isHuman(a), nm = G.over ? 'Game over' : mine ? (G.seats.filter(function (x) { return x.human; }).length > 1 ? G.seats[a].name : 'Your turn') : G.seats[a].name + (innerWidth <= 640 ? '' : '\'s turn');
   var tt = h('div', { id: 'tt', class: mine ? 'mine' : '', style: '--sc:' + VB.SEATCOL[G.over ? 0 : a] }, [h('b', { text: nm })]), road = h('div.road', { 'aria-label': VB.PHASES[Math.min(G.phase, 4)] + ', round ' + (G.round + 1) + ' of ' + nRounds() });
   for (var i = 0; i < G.nPhases; i++) {
-    if (L.row && innerWidth <= 640 && i !== G.phase && i !== G.phase + 1) continue;   /* a phone shows this season and the next */
+    if (innerWidth < 1000 && !(innerWidth > 640 && L.row) && i !== G.phase && (i !== G.phase + 1 || innerWidth < 390 || UI.first && innerWidth < 420)) continue;   /* a phone shows this season, and the next where it fits */
     var now = i === G.phase && !G.over, seg = h('span.seas' + (now ? '.now' : i < G.phase || G.over ? '.past' : ''), { title: VB.PHASES[i] + ': closing a field pays ' + VB.PHASE_BONUS[i] + ' extra' }, [h('b', { text: now || innerWidth > 640 ? VB.PHASES[i] : 'then' })]);
     if (now) { var r = h('i.rds'); for (var k = 0; k < nRounds(); k++) r.appendChild(h('u' + (k < G.round ? '.p' : k === G.round ? '.n' : ''))); seg.appendChild(r); }
     seg.appendChild(h('em', { text: '+' + VB.PHASE_BONUS[i] })); road.appendChild(seg);
@@ -386,7 +386,7 @@ function renderDock() {
   if (UI.undo && UI.undo.length && (UI.die == null || sideOn())) { add('undoB', '.alt', '', undoMove, 'Undo'); ac.lastChild.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h9a6 6 0 0 1 0 12H9"/></svg><span>Undo</span>'; }
   if (top) { if (top.t !== 'discard') add('skipB', '.alt', 'Skip', function () { doMove({ k: 'skip' }); }, 'Skip the free action'); return; }
   if (p.used[0] && p.used[1]) add('endB', '', 'End turn', function () { doMove({ k: 'end' }); });
-  else if (UI.die == null || sideOn()) add('waitB', '.wait', p.used[0] || p.used[1] ? '1 die left' : '2 dice left', function () { lineSay('Use every die: a die that fits nothing hires ' + VB.hire(p) + ' workers.'); });
+  else if (sideOn() || UI.die == null && !(UI.undo && UI.undo.length)) add('waitB', '.wait', p.used[0] || p.used[1] ? '1 die left' : '2 dice left', function () { lineSay('Use every die: a die that fits nothing hires ' + VB.hire(p) + ' workers.'); });
 }
 function canStore(i) { return legalNow().some(function (m) { return m.k === 'place' && m.s === i && (m.die === 'x' || ofDie(m, 0) || ofDie(m, 1)); }); }
 function promptText() {   /* the one line: at most 12 words. What the thing in my hand can do, or what is at stake; never which move is best */
@@ -600,6 +600,7 @@ function fly(from, toId, tile) {   /* a tile: its place stays empty until it lan
   return flyEl(hexEl(tile, { size: Math.round(sz) }), from && { left: from.left, top: from.top, width: sz }, to).then(function () { if (el) el.style.visibility = ''; });
 }
 function popAt(r, txt, cls) { if (!r || UI.fast) return; var n = document.querySelectorAll('.popn').length; var e = h('div.popn' + (cls || ''), { text: txt, style: 'left:' + Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2)) + 'px;top:' + Math.max(60, r.top - 26 - n * 34) + 'px' }); document.body.appendChild(e);
+  var hw = e.offsetWidth * .54 + 4; e.style.left = Math.max(hw, Math.min(innerWidth - hw, r.left + r.width / 2)) + 'px';   /* a long one stays inside the screen */
   var o = [].slice.call(document.querySelectorAll('.popn')).filter(function (x) { return x !== e; });
   if (o.length) { var hi = Math.min.apply(null, o.map(function (x) { return x.offsetTop; })), lo = Math.max.apply(null, o.map(function (x) { return x.offsetTop + x.offsetHeight; })), y = e.offsetTop;
     if (y + e.offsetHeight + 4 > hi && y < lo + 4) e.style.top = (hi - e.offsetHeight - 6 >= 56 ? hi - e.offsetHeight - 6 : lo + 6) + 'px'; }
@@ -649,7 +650,7 @@ function doMove(m) {
       if (ev.e === 'track' && nextFirst() !== ord0 && nextFirst() === ev.p) return gain('ec-' + UI.lastCell, riv ? 'now plays first' : 'You play first next round');
       if (ev.e === 'score') {
         sfx(ev.why === 'region' || ev.why === 'colour' ? 'big' : 'score'); var why = '+' + ev.n + (ev.n === 1 ? ' point' : ' points') + (WHY[ev.why] ? ', ' + WHY[ev.why] : ''), at = ev.cell != null && rectOf(pid(ev.p, 'ec-' + ev.cell)) || rectOf('prompt');
-        if (ev.why === 'region' && ev.cell != null) { flashRegion(ev.cell, far(ev.p) ? 'x' : '', ev.p); if (!riv) why += ' (' + V_early(ev.n) + ')'; }
+        if (ev.why === 'region' && ev.cell != null) { flashRegion(ev.cell, far(ev.p) ? 'x' : '', ev.p); if (!riv && sideOn()) why += ' (' + V_early(ev.n) + ')'; }
         if (riv) { won.n += ev.n; if (WHY[ev.why] && ev.why !== 'goods') won.why.push(WHY[ev.why]); riSay(); } else if (sold) sold.unshift(why.replace(', goods sold', '')); else popAt(at, why, ev.why === 'region' || ev.why === 'colour' ? '.bigp' : '');
         return flyPts(at, scoreEl(ev.p), '+' + ev.n).then(function () { UI.vpHold && (UI.vpHold[ev.p] += ev.n); renderBar(); return wait(animMs(250)); });
       }
@@ -773,7 +774,7 @@ function showResult() {
 }
 
 /* ---------------- title + quick setup ---------------- */
-var SET = { n: 2, ai: 'gentle', hot: 0, teams: 0, map: 1, keep: null };
+var SET = { n: 2, ai: 'normal', hot: 0, teams: 0, map: 1, keep: null };
 function showTitle() {
   replayOff(); clearTimeout(UI.aiT); UI.moveSeq = (UI.moveSeq || 0) + 1; UI.busy = false; UI.first = null; gateOff(); try { GXST.close(); } catch (e) { } try { GXC.close(); } catch (e) { } GX.close && GX.close();
   var st = $('#start'); st.innerHTML = ''; st.hidden = false; $('#rs').hidden = true; $('#tv').hidden = true;

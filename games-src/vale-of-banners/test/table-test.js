@@ -25,6 +25,8 @@ async function run(b, mode, size) {
         if (!Object.keys(p.know).some(k => /take1|place:/.test(k)) && !(UI.first && UI.sel != null)) { const got = new Set([...document.querySelectorAll('#mk .tilebtn.glow,#es .cell.glow,.gbtn.glow')].map(e => e.id)); if (UI.sel == null && [...want].sort().join() !== [...got].sort().join()) out.push('lit ' + [...got] + ' but the ' + v + ' can ' + [...want]); }
       }
       if (!UI.busy && !UI.vpHold) document.querySelectorAll('#barchips .och').forEach(e => { if (+e.querySelector('.pts').textContent !== G.P[+e.dataset.seat].vp) out.push('score on screen is not the score'); });
+      document.querySelectorAll('.popn,.lorepop,.party').forEach(e => { const q = e.getBoundingClientRect(); if (q.width && (q.left < -1 || q.right > innerWidth + 1)) out.push('cut off at the edge: ' + e.textContent); });
+      const acts = [...document.querySelectorAll('#acts .btn')].map(e => e.getBoundingClientRect()), piles = [...document.querySelectorAll('#resrow .res')].map(e => e.getBoundingClientRect()); if (acts.some(x => piles.some(y => x.left < y.right - 2 && y.left < x.right - 2 && x.top < y.bottom && y.top < x.bottom))) out.push('a button lies under the silver or the workers');
       const r = document.getElementById('es').getBoundingClientRect(); return { out, es: Math.round(r.width) + 'x' + Math.round(r.height) };
     });
     if (c) { c.out.forEach(note); if (seen > 3 && size0 && c.es !== size0) note('the estate changed size ' + size0 + ' -> ' + c.es); size0 = c.es; seen++; }
