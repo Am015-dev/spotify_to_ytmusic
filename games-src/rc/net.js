@@ -161,7 +161,7 @@ function netAct(m,seat){if(!G||!G.net||!m||typeof m.t!=='string')return null;con
   case 'place':{if(!plan)return notPlan;if(!own(m.pid))return 'That pawn is not yours.';if(!NT[m.type])return null;const tg=netTgt(m.type,m.tgt);if(!tg)return null;
     const e=place(m.pid,m.type,tg.v,alt);if(!e)netUnready(seat);refresh();return e}
   case 'rm':{if(!plan)return notPlan;if(!own(m.pid))return 'That pawn is not yours.';unplace(m.pid);netUnready(seat);refresh();return null}
-  case 'pay':{if(!plan)return notPlan;const a=G.plan.acts.find(x=>x.id===m.id);if(!a)return null;if(!a.pw.some(own))return 'Only the castaways on that job choose how to pay.';setPay(a.id,m.pay==='fur'?'fur':'wood');refresh();return null}
+  case 'pay':{if(!plan)return notPlan;const a=G.plan.acts.find(x=>x.id===m.id);if(!a)return null;if(!a.pw.some(own))return 'Only the castaways on that job choose how to pay.';setPay(a.id,payOpts().includes(m.pay)?m.pay:'wood');refresh();return null}
   case 'job':{if(!plan)return notPlan;if(!NT[m.type])return null;const tg=netTgt(m.type,m.tgt);if(!tg)return null;if(m.lead!=null&&m.lead!==seat)return 'That castaway is not yours.';if(m.mv!=null&&!own(m.mv))return 'That pawn is not yours.';
     const r=withLens(seat,()=>{if(m.mv!=null)unplace(m.mv);return doJob(m.type,tg.v,alt,m.lead==null?null:seat)});netUnready(seat);refresh();return r}
   case 'suggest':{if(!plan)return notPlan;withLens(seat,()=>suggestCore(false));netUnready(seat);refresh();return null}

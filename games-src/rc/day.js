@@ -46,7 +46,7 @@ async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(
   case 'act':{const id=placeOfAct({type:d.type,tgt:d.tgt});page(placeArea(id));T.ring=id;paint();say({h:doingWords(d,prev),t:d.dice?'Not enough pawns to be sure: the dice decide.':'Enough pawns: no dice.'});
     sfx('place');await walk(d.pw,id);T.at={id,pw:d.pw};paint();if(!d.dice)await rest(700);else{await rest(300);await throwDice(d.dice,id,null)}break}
   case 'adventure':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Surprise card: ${c.n}`,t:c.decide?'We may choose.':cardW(c.ops,i)||'Nothing happens now.',s:c.shuffle&&c.ev?`It may come back later as “${c.ev.n}”.`:''});await rest(2800,1);break}
-  case 'mystery':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Mystery card: ${c.n}`,t:cardW(c.ops,i)||'Nothing happens now.'});await rest(2600,1);break}
+  case 'mystery':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Mystery card: ${c.n}`,t:cardW(c.ops,i)||(KEEPX[c.k]?'We keep it. '+KEEPX[c.k]:'Nothing happens now.')});await rest(2600,1);break}
   case 'fight':{const B=BEAST[d.beast],w=prev.weapon;sfx('fight');say({pic:d.beast?artUrl('beast-'+d.beast):'media/icon-act-hunt.webp',h:cap(d.name||'A beast'),t:B?`Strength ${B.str} against our weapon ${w}${B.str>w?`: ${pl(B.str-w,'life','life')} at risk.`:': we are strong enough.'}`:'We have to fight.'});await rest(2200,1);break}
   case 'weather':{page('camp');say({h:'Evening',t:beatLines(i).some(l=>/Weather: calm/.test(l.t))?'The sky is clear. No rain tonight.':'We look at the sky.'});await rest(1100);break}
   case 'night':sfx('night');page('camp');say({h:'Night',t:'We eat and sleep.'});await rest(1100);break;
@@ -91,7 +91,7 @@ async function beatRest(i){const b=UI.beats[i],k=b.kind;const ls=beatLines(i).fi
   if(k==='prod'||k==='morning'){page('camp');T.show=s}
   const said=[];
   for(const x of xs){applyLine(s,x);
-    if(/New land/.test(x.t||'')){sfx('explore');s.map=beatState(i).map}
+    if(/New land/.test(x.t||'')){sfx('explore');s.map=beatState(i).map}if(/^(Lava|Ash) /.test(x.t||'')){page('isle');s.map=beatState(i).map}
     const from=T.at?T.at.id:'h'+G.camp.pos;
     if(x.w){sfx('wound');show(s);for(const nm of x.who){const c=G.chars.find(c=>c.nm===nm);if(c)fly('life',T.at?plEl(T.at.id):$('#say'),$(`[data-who="${c.i}"]`),1)}}
     else if(x.g){sfx('good');await Promise.all(x.g.map(([k,n])=>fly(k,plEl(from)||$('#say'),storeEl(k),Math.min(4,n))));show(s)}
