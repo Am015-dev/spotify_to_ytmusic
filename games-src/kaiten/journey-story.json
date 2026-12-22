@@ -47,6 +47,7 @@
 "ume(sad): \"Eat with me.\" Every year I set the table. Nobody came.",
 "you: But you only ever took one bite! | you!point",
 "ume: I am eighty-four. Look how fast that belt goes! | ume!point",
+"ume: At night I walk down to my table at the market. When I arrive, it is closed. | ume!shrug",
 "suzu(sad): The knife was mine. It saved on scissors. I am... sorry. | -odile> +suzu@90",
 "ume: Then come and eat. All of you. I am... very hungry. | ume!cheer"]},
 "after":{"bg":"mine","cast":"you@20 suzu@38 kofi@80","lines":[
@@ -99,7 +100,7 @@
 "won":["kofi(sad): Beaten on race day. By an egg.","kofi: All aboard, then! And take a bench. I never sit down anyway. | kofi>bench"],
 "close":"kofi: One roll! One tiny roll!","big":"kofi(oh): Were you driving? I was standing still!",
 "lost":"kofi: The bus wins! Next departure: right now! | kofi!cheer"},
-"c6":{"foe":"odile","cast":"you@22 kofi@46 odile@76","before":[
+"c6":{"pre":"r2","foe":"odile","cast":"you@22 kofi@46 odile@76","before":[
 "odile: Dessert is not a dish, dear. It is a duty. | odile>custard",
 "odile: Keep your Custard Cups to the end. Most cups, six points. Fewest, six points gone.",
 "kofi: I never wait for dessert! | kofi!shake",
@@ -138,7 +139,7 @@
 "won":["odile(sad): Beaten at my own dessert. Take the cake counter, dear. My knees hurt.","odile(sad): You want to know? Forty years ago I sent up my best cake. This came back. | odile>note"],
 "close":"odile(oh): By one cup! I saw you take it! The cake counter is yours.","big":"odile(sad): Take the cake counter. Take the cakes. Take the hat.",
 "lost":"odile: Dessert always wins, dear. And I did not go red. | odile!hips"},
-"c11":{"foe":"kofi","cast":"you@20 pip@46 kofi@76","before":[
+"c11":{"pre":"r3","foe":"kofi","cast":"you@20 pip@46 kofi@76","before":[
 "pip: Better notes! \"Very!\" \"Wow!\" \"Quite good!\" One coin each! | pip>note pip!wave",
 "kofi: One \"Very\", please! And now I take every roll on this belt! | kofi>note",
 "you: Every roll? Then who is watching the fish?"],
@@ -177,7 +178,7 @@
 "won":["taro(sad): So this is losing. It is quieter than I thought.","taro: Take the plate. It was never nice alone. | taro>gold"],
 "close":"taro: The smallest number that is enough. Well counted.","big":"taro(oh): I have run out of fingers.",
 "lost":"taro: Counted. Sleep, then come back."},
-"c16":{"foe":"suzu","cast":"you@16 suzu@44 taro@68 pip@88","before":[
+"c16":{"pre":"r4","foe":"suzu","cast":"you@16 suzu@44 taro@68 pip@88","before":[
 "suzu(sad): There is a little knife in there. For the parsley. It cuts all that is longer than a thumb.",
 "taro(oh): Every note is longer than a thumb. | taro!jump",
 "you(oh): So \"Nearly\" was only the beginning? | you>note",
@@ -216,6 +217,6 @@
 "ume: In my house the egg counts four. For everybody. I like egg. | ume>egg"],
 "won":["ume: Beaten. How... lovely. | ume!laugh","ume: Now ask. You came a long way to ask. | ume!nod"],
 "close":"ume: So close. My heart is... fine, thank you.","big":"ume(oh): I have not eaten this fast since... ever.",
-"lost":"ume: Again? I have... all night.","post":"end after"}
+"lost":"ume: Again? I have... all night.","post":"end"}
 }
 }

@@ -1,6 +1,6 @@
 /* ===== The people of the journey as standing cut-outs, drawn after their painted portraits (media/camp-*.webp), and the things they hold.
    KK_FIG.svg(id, {mood, pose, hold}) -> SVG string, viewBox -30 -10 280 340 (28 -10 164 340 when it only stands), feet at y = 322 · KK_FIG.src(id, o) -> the same as an image address
-   KK_FIG.head(id) -> a round portrait · KK_FIG.thing(name) -> SVG in a 100 x 100 box (hand at 50, 60) · KK_FIG.ar = width / height of the standing one ===== */
+   KK_FIG.head(id) -> a round portrait · KK_FIG.stage(id), KK_FIG.things(name) -> the same for the story stage · KK_FIG.thing(name) -> SVG in a 100 x 100 box (hand at 50, 60) · KK_FIG.ar = width / height of the standing one ===== */
 window.KK_FIG = (function () {
   const INK = '#4a2a22', S = (d, f, x) => `<path d="${d}" fill="${f}"${x || ''}/>`, L = (d, w, c) => `<path d="${d}" fill="none" stroke="${c || INK}" stroke-width="${w || 3}" stroke-linecap="round"/>`,
     E = (x, y, a, b, f, x2) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${x2 || ''}/>`, R = (x, y, w, h, f, r, x2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r || 0}"${x2 || ''}/>`, N = ' stroke="none"';
@@ -77,7 +77,15 @@ window.KK_FIG = (function () {
     return `<g transform="translate(${110 - 110 * w.k} ${322 - 322 * w.k}) scale(${w.k})"><g stroke="${INK}" stroke-width="3.200" stroke-linejoin="round">${arm(w, -1, p[0])}${body(w)}${headOf(id, w, o.mood || '')}${arm(w, 1, big, o.hold)}</g></g>`;
   }
   const wrap = (s, vb) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${s}</svg>`, memo = {}, uri = s => 'data:image/svg+xml,' + encodeURIComponent(s);
+  // the same person for the story stage (shell/gx-story.js): the arms are parts of their own there
+  const G0 = `<g stroke="${INK}" stroke-width="3.200" stroke-linejoin="round">`;
+  function stage(id) {
+    const w = WHO[id], x = side => 82 + side * (w.w / 2 - 7);
+    return { box: [164, 340], size: w.k * 1.1, moods: ['oh', 'sad', 'cross', 'sly', 'flat', 'happy', 'laugh'], svg: m => `<g transform="translate(-28 10)">${G0}${body(w)}${headOf(id, w, m)}</g></g>`,
+      arms: { box: [48, 92], pivot: [24, 16], hand: [24, 78], at: [[x(-1), 168], [x(1), 168]], svg: G0 + `<g transform="translate(24 16)">${S(`M${w.robe ? -14 : -10} -4Q0 -16 ${w.robe ? 14 : 10} -4L${w.robe ? 20 : 11} 50Q0 57 ${w.robe ? -20 : -11} 50z`, w.top)}${E(0, 62, 10, 11, w.skin)}</g></g>` } };
+  }
   const api = {
+    stage, things: name => THING[name] && { box: [100, 80], size: name === 'sign' || name === 'roof' || name === 'bench' ? 1.5 : 1.15, svg: thing(name) },
     ar: 164 / 340, WHO, inner, thing, POSE,
     svg: (id, o) => wrap(inner(id, o), o ? '-30 -10 280 340' : '28 -10 164 340'),
     src: (id, o) => { const k = id + JSON.stringify(o || 0); return memo[k] || (memo[k] = uri(api.svg(id, o))); },

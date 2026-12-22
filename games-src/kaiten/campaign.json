@@ -95,8 +95,7 @@
    "stop": {
     "line": "Pip was hungry at noon, so Pip is the first suspect.",
     "new": "Take one plate, pass the rest on. Three rounds.",
-    "after": "Pip eats everything he touches. It was not him.",
-    "prize": "A crate: your second seat"
+    "after": "Pip eats everything he touches. It was not him."
    },
    "opponent": {
     "name": "Pip",
@@ -159,6 +158,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-1",
+     "text": "A crate: your second seat"
+    },
+    {
      "type": "portrait",
      "id": "pip",
      "text": "Pip's portrait"
@@ -173,8 +177,7 @@
    "stop": {
     "line": "Suzu's shopping list only says \"Three\".",
     "new": "Three Fish Slices make 10 points. One or two make nothing.",
-    "after": "Suzu buys three of everything, to be safe.",
-    "prize": "A curtain for your door"
+    "after": "Suzu buys three of everything, to be safe."
    },
    "opponent": {
     "name": "Auntie Suzu",
@@ -193,7 +196,7 @@
     ],
     "skill": [
      -0.75,
-     0.1,
+     0.16,
      0.42
     ]
    },
@@ -237,6 +240,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-2",
+     "text": "A curtain for your door"
+    },
+    {
      "type": "title",
      "id": "set-builder",
      "text": "Title: Set Builder"
@@ -251,8 +259,7 @@
    "stop": {
     "line": "Kofi has read the headline, and only the headline.",
     "new": "The roll race: most roll icons score 6, second most 3.",
-    "after": "Nobody knows what the mayor fell off.",
-    "prize": "The old bus bell"
+    "after": "Nobody knows what the mayor fell off."
    },
    "opponent": {
     "name": "Kofi",
@@ -316,6 +323,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-3",
+     "text": "The old bus bell"
+    },
+    {
      "type": "portrait",
      "id": "kofi",
      "text": "Kofi's portrait"
@@ -330,8 +342,7 @@
    "stop": {
     "line": "Pip has found some very green ice cream.",
     "new": "Fire Paste triples the next nigiri you put on it.",
-    "after": "Pip can feel his tongue again.",
-    "prize": "A red lantern"
+    "after": "Pip can feel his tongue again."
    },
    "opponent": {
     "name": "Pip",
@@ -395,6 +406,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-4",
+     "text": "A red lantern"
+    },
+    {
      "type": "cardback",
      "id": "lunch-belt",
      "text": "Lunch Belt card back"
@@ -409,8 +425,7 @@
    "stop": {
     "line": "Beat Kofi on race day and he drives you to the harbour.",
     "new": "Today the roll race pays 10 and 5, for everybody.",
-    "after": "All aboard for the harbour.",
-    "prize": "A bus bench"
+    "after": "All aboard for the harbour."
    },
    "opponent": {
     "name": "Kofi",
@@ -485,6 +500,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-5",
+     "text": "A bus bench"
+    },
+    {
      "type": "portrait",
      "id": "odile",
      "text": "Odile's portrait"
@@ -499,8 +519,7 @@
    "stop": {
     "line": "Odile went red when she heard the word. Ask her over dessert.",
     "new": "At the end the most Custard Cups score 6, the fewest lose 6.",
-    "after": "Odile says it was the oven.",
-    "prize": "A cake stand"
+    "after": "Odile says it was the oven."
    },
    "opponent": {
     "name": "Odile",
@@ -564,6 +583,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-6",
+     "text": "A cake stand"
+    },
+    {
      "type": "table",
      "id": "dinner-counter",
      "text": "Dinner counter table skin"
@@ -578,8 +602,7 @@
    "stop": {
     "line": "The tide pulls the belt backwards for a while.",
     "new": "In round 2 the hands go the other way.",
-    "after": "Everything washed up where it began.",
-    "prize": "A net with glass floats"
+    "after": "Everything washed up where it began."
    },
    "opponent": {
     "name": "Kofi",
@@ -644,6 +667,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-7",
+     "text": "A net with glass floats"
+    },
+    {
      "type": "cardback",
      "id": "custard",
      "text": "Custard card back"
@@ -658,8 +686,7 @@
    "stop": {
     "line": "Taro has counted your questions. Eleven, no answers.",
     "new": "No extras: you, Taro and a clean belt.",
-    "after": "Taro has added one plate to his count.",
-    "prize": "An abacus"
+    "after": "Taro has added one plate to his count."
    },
    "opponent": {
     "name": "Taro",
@@ -722,6 +749,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-8",
+     "text": "An abacus"
+    },
+    {
      "type": "portrait",
      "id": "taro",
      "text": "Taro's portrait"
@@ -736,8 +768,7 @@
    "stop": {
     "line": "Odile and Taro do not speak. You sit in the middle.",
     "new": "Four at the table, eight plates each.",
-    "after": "No plates were thrown.",
-    "prize": "Lamps from the quay"
+    "after": "No plates were thrown."
    },
    "opponent": {
     "name": "Odile",
@@ -802,6 +833,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-9",
+     "text": "Lamps from the quay"
+    },
+    {
      "type": "table",
      "id": "midnight-belt",
      "text": "Midnight belt table skin"
@@ -816,8 +852,7 @@
    "stop": {
     "line": "Win, and Odile tells you why she went red.",
     "new": "Today the most Custard Cups score 12, for everybody.",
-    "after": "She has had the same note for forty years.",
-    "prize": "A cake counter"
+    "after": "She has had the same note for forty years."
    },
    "opponent": {
     "name": "Odile",
@@ -889,6 +924,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-10",
+     "text": "A cake counter"
+    },
+    {
      "type": "title",
      "id": "golden-plate",
      "text": "Title: Keeper of the Golden Plate"
@@ -908,8 +948,7 @@
    "stop": {
     "line": "Pip sells better notes. Kofi buys one that says \"Very\".",
     "new": "Kofi goes for every roll. Decide whether to race him.",
-    "after": "Pip's stall is closed. By Suzu.",
-    "prize": "A string of flags"
+    "after": "Pip's stall is closed. By Suzu."
    },
    "opponent": {
     "name": "Kofi",
@@ -975,7 +1014,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-11",
+     "text": "A string of flags"
+    }
+   ]
   },
   {
    "id": "c12",
@@ -985,8 +1030,7 @@
    "stop": {
     "line": "One table is laid every night, and nobody ever comes.",
     "new": "You and Odile also serve a third table. It counts for rolls and custard but cannot win.",
-    "after": "An old man knocks there at midnight. They close at eleven.",
-    "prize": "A table with a cloth"
+    "after": "An old man knocks there at midnight. They close at eleven."
    },
    "opponent": {
     "name": "Odile",
@@ -1006,7 +1050,7 @@
     "skill": [
      0.21,
      0.51,
-     0.68
+     0.75
     ],
     "dummy": 1
    },
@@ -1048,7 +1092,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-12",
+     "text": "A table with a cloth"
+    }
+   ]
   },
   {
    "id": "c13",
@@ -1058,8 +1108,7 @@
    "stop": {
     "line": "Everybody wants to help you now. All at the same time.",
     "new": "Five at the table, seven plates each. A hand comes back once.",
-    "after": "The whole table paid for your belt.",
-    "prize": "A longer belt"
+    "after": "The whole table paid for your belt."
    },
    "opponent": {
     "name": "Taro",
@@ -1081,7 +1130,7 @@
     ],
     "skill": [
      -0.5,
-     -0.17,
+     -0.14,
      0.16
     ]
    },
@@ -1123,7 +1172,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-13",
+     "text": "A longer belt"
+    }
+   ]
   },
   {
    "id": "c14",
@@ -1133,8 +1188,7 @@
    "stop": {
     "line": "There is a tunnel on the hill, and Suzu talks about parsley.",
     "new": "Twin Sticks: on a later turn, take two plates at once.",
-    "after": "Suzu gave you a teapot and no answer.",
-    "prize": "A good teapot"
+    "after": "Suzu gave you a teapot and no answer."
    },
    "opponent": {
     "name": "Auntie Suzu",
@@ -1195,7 +1249,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-14",
+     "text": "A good teapot"
+    }
+   ]
   },
   {
    "id": "c15",
@@ -1204,9 +1264,8 @@
    "boss": true,
    "stop": {
     "line": "The champion eats alone from a very big plate.",
-    "new": "Taro thinks longer than anybody so far.",
-    "after": "Taro gave the plate away. He looks lighter.",
-    "prize": "The Golden Plate"
+    "new": "Taro plays better than anybody so far.",
+    "after": "Taro gave the plate away. He looks lighter."
    },
    "opponent": {
     "name": "Taro",
@@ -1275,6 +1334,11 @@
    },
    "unlock": [
     {
+     "type": "relic",
+     "id": "gift-15",
+     "text": "The Golden Plate"
+    },
+    {
      "type": "title",
      "id": "late-menu",
      "text": "Title: Master of the Late Menu"
@@ -1289,8 +1353,7 @@
    "stop": {
     "line": "A hat went into the tunnel and half a hat came out.",
     "new": "The knife takes one plate off every hand: seven each.",
-    "after": "Every note in town was only a beginning.",
-    "prize": "A pot of parsley"
+    "after": "Every note in town was only a beginning."
    },
    "opponent": {
     "name": "Auntie Suzu",
@@ -1311,7 +1374,7 @@
     ],
     "skill": [
      -0.36,
-     0.02,
+     0.08,
      0.3
     ],
     "house": {
@@ -1356,7 +1419,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-16",
+     "text": "A pot of parsley"
+    }
+   ]
   },
   {
    "id": "c17",
@@ -1366,8 +1435,7 @@
    "stop": {
     "line": "Taro finally says what stood on that card.",
     "new": "Two rivals who both go for the custard.",
-    "after": "They planted a flower box. Together.",
-    "prize": "A flower box"
+    "after": "They planted a flower box. Together."
    },
    "opponent": {
     "name": "Odile",
@@ -1386,9 +1454,9 @@
      1
     ],
     "skill": [
-     0.04,
-     0.35,
-     0.61
+     0.0,
+     0.27,
+     0.52
     ]
    },
    "twist": {
@@ -1433,7 +1501,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-17",
+     "text": "A flower box"
+    }
+   ]
   },
   {
    "id": "c18",
@@ -1443,8 +1517,7 @@
    "stop": {
     "line": "The bus climbs the hill after all. Backwards.",
     "new": "All day the hands go the other way.",
-    "after": "Kofi listened to a whole sentence.",
-    "prize": "A bus lamp"
+    "after": "Kofi listened to a whole sentence."
    },
    "opponent": {
     "name": "Kofi",
@@ -1464,7 +1537,7 @@
      4
     ],
     "skill": [
-     -0.07,
+     -0.12,
      0.28,
      0.46
     ],
@@ -1508,7 +1581,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-18",
+     "text": "A bus lamp"
+    }
+   ]
   },
   {
    "id": "c19",
@@ -1518,8 +1597,7 @@
    "stop": {
     "line": "The Counter has one seat, and four people want it.",
     "new": "All three play their best game yet.",
-    "after": "You go in, for all of them.",
-    "prize": "A proper roof"
+    "after": "You go in, for all of them."
    },
    "opponent": {
     "name": "Taro",
@@ -1582,7 +1660,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-19",
+     "text": "A proper roof"
+    }
+   ]
   },
   {
    "id": "c20",
@@ -1592,8 +1676,7 @@
    "stop": {
     "line": "One seat, one old man, and the end of the belt.",
     "new": "Here the Sun Nigiri counts 4, for everybody.",
-    "after": "Now you know what he nearly did.",
-    "prize": "A name over your door"
+    "after": "Now you know what he nearly did."
    },
    "opponent": {
     "name": "Mr Ume",
@@ -1663,7 +1746,13 @@
     "maxStars": 2,
     "text": "The rivals play a gentler game."
    },
-   "unlock": []
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-20",
+     "text": "A name over your door"
+    }
+   ]
   }
  ]
 }
