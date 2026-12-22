@@ -257,8 +257,8 @@ var WHR = (function () {
       var g = sv('g', { class: 'wh-bld wh-b-' + b.type, 'data-bld': bi, 'data-cells': b.cells.join(' '), 'data-cx': cc[0].x.toFixed(1), 'data-cy': cc[0].y.toFixed(1), 'pointer-events': 'none' });
       var fd = fenceD(I, b.cells), enc = /^enc/.test(b.type);
       if (!b.blocked) {
-        g.appendChild(sv('path', { d: fd, class: 'wh-fence', stroke: enc ? '#5b3b17' : '#6d5634', 'stroke-width': 4.2, 'stroke-linecap': 'round', fill: 'none' }));
-        g.appendChild(sv('path', { d: fd, class: 'wh-fence2', stroke: enc ? '#e2c48a' : '#efe2c2', 'stroke-width': 1.3, 'stroke-dasharray': enc ? '1.4 5' : 'none', 'stroke-linecap': 'round', fill: 'none' }));
+        g.appendChild(sv('path', { d: fd, class: 'wh-fence', stroke: enc ? '#5b3b17' : '#6d5634', 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' }));
+        g.appendChild(sv('path', { d: fd, class: 'wh-fence2', stroke: enc ? '#e2c48a' : '#efe2c2', 'stroke-width': 2.6, 'stroke-dasharray': enc ? '2.6 6' : 'none', 'stroke-linecap': 'round', fill: 'none' }));
       }
       var an = b.an || [];
       if (!b.blocked) {

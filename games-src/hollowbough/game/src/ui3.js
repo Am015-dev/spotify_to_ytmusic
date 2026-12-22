@@ -176,14 +176,20 @@ function fingerSpot(r) {
   for (const [x, y] of spots) { const L = fb.left + x - 23, T = fb.top + y - 8, o = names.reduce((s, b) => s + Math.max(0, Math.min(b.right, L + 48) - Math.max(b.left, L)) * Math.max(0, Math.min(b.bottom, T + 58) - Math.max(b.top, T)), 0); if (o < bo) { bo = o; best = [x, y]; } if (!o) break; }
   return best;
 }
-function fingerFollow() { const f = document.getElementById('finger'), el = UI.fingerEl; if (!f || f.hidden || !el || !el.isConnected) return; const r = frameRect(el); if (!r || r.w < 4) return; const sp = fingerSpot(r); f.style.left = (sp[0] - 19) + 'px'; f.style.top = (sp[1] - 4) + 'px'; }
+function fingerPut(f, el, r) {
+  const tin = el.querySelector('.pv-tin'); f.classList.toggle('on-pic', !!tin);
+  if (tin) { const t = frameRect(tin); f.style.left = (r.x + r.w / 2 + 22) + 'px'; f.style.top = (t.y - 27) + 'px'; return; }
+  const sp = fingerSpot(r); f.style.left = (sp[0] - 19) + 'px'; f.style.top = (sp[1] - 4) + 'px';
+}
+function fingerFollow() { const f = document.getElementById('finger'), el = UI.fingerEl; if (!f || f.hidden || !el || !el.isConnected) return; const r = frameRect(el); if (!r || r.w < 4) return; fingerPut(f, el, r); }
 function hscrollTo0(el) { if (PV_ON && pvScrollTo(el)) return; const hs = el && el.closest && el.closest('.hscroll'); if (!hs) return; const a = el.offsetLeft, b = a + el.offsetWidth, c = el.offsetTop, d = c + el.offsetHeight;
   if (hs.classList.contains('vert')) { if (c < hs.scrollTop) hs.scrollTop = c - 4; else if (d > hs.scrollTop + hs.clientHeight) hs.scrollTop = d - hs.clientHeight + 4; UI.hsy = hs.scrollTop; }
   else { if (a < hs.scrollLeft + 36) hs.scrollLeft = Math.max(0, a - 40); else if (b > hs.scrollLeft + hs.clientWidth) hs.scrollLeft = b - hs.clientWidth + 4; UI.hsx = hs.scrollLeft; } }
 function placeFinger() {
   let f = $('#finger'); if (!f) { f = h('div#finger', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 40 48"><rect x="13" y="2" width="13" height="30" rx="6.500" fill="#fff8e6" stroke="#3b2f2a" stroke-width="2.200"/><rect x="7" y="22" width="27" height="25" rx="11" fill="#fff8e6" stroke="#3b2f2a" stroke-width="2.200"/></svg>' }); $('#board').appendChild(f); }
   f.hidden = true;
-  if (!fingerWanted() || !UI.rec || !UI.rec.m || !myMoves().length) return;
+  if (UI.hold || !fingerWanted() || !UI.rec || !UI.rec.m || !myMoves().length) return;
+  if (UI.rec.m.type === 'prepare' && myMoves().some(m => m.type === 'play')) return;   // a card can still be built: do not point past that choice
   try { const s = GXH.state(); if (s.cur || s.rules) return; } catch (e) { }   // a coach bubble or the bulb is showing: it is the one helper on screen
   let tg = tgOf(UI.rec.m);
   if (UI.sel) { const i = UI.sel.ms.findIndex(x => sameM(x, UI.rec.m)); if (i >= 0) tg = 'o:' + i; else return; }
@@ -191,10 +197,10 @@ function placeFinger() {
   if (!el && G.q) { const i = UI.rec.m.i; el = UI.tgEls['q:' + i]; }
   if (!el) return;
   if (tg === 'pass' && UI.mode !== 'guided') return;   // vs games: Pass never glows, so the finger does not point at it
-  { const pn = PV_ON && el.closest && el.closest('#bd.pv .pv-panel'); const tb = pn && !pn.classList.contains('on') && pvTall() && UI.pvTabUser === G.logN && document.querySelector('#bd .pv-tab[data-v="' + pn.dataset.p + '"]');
-    if (tb) { el = tb; tb.classList.add('glow'); } else hscrollTo(el); }   // a tab the player picked this turn stays in front: the finger then points at its target's tab
+  { const pn = PV_ON && el.closest && el.closest('#bd.pv .pv-panel'); const tb = pn && !pn.classList.contains('on') && pvTall() && document.querySelector('#bd .pv-tab[data-v="' + pn.dataset.p + '"]');
+    if (tb) { tb.classList.add('glow'); return; } hscrollTo(el); }   // the view never changes by itself: a target on another tab gets a glow on that tab
   const r = frameRect(el); if (!r || r.w < 4) return;
-  const sp = fingerSpot(r); f.style.left = (sp[0] - 19) + 'px'; f.style.top = (sp[1] - 4) + 'px'; f.hidden = false; UI.fingerEl = el; clearTimeout(UI.ftm); UI.ftm = setTimeout(fingerFollow, 300); UI.ftm2 = setTimeout(fingerFollow, 900);   // R39: panels settle after the first placement; re-pick the spot off the names
+  fingerPut(f, el, r); f.hidden = false; UI.fingerEl = el; clearTimeout(UI.ftm); UI.ftm = setTimeout(fingerFollow, 300); UI.ftm2 = setTimeout(fingerFollow, 900);   // R39: panels settle after the first placement; re-pick the spot off the names
   f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
 }
 // ---- Play view (W457): tab taps, drag a worker meeple onto a place or a hand card up into the city, a tick on every usable tap
