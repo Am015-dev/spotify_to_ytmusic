@@ -90,7 +90,6 @@ button{font:inherit;color:inherit}
 .gx-drawer-body{font-size:15px;line-height:1.4}
 .gx-drawer-body h3{margin:14px 0 4px;font-size:17px}
 .gx-drawer-body ul,.gx-drawer-body ol{padding-left:20px;margin:4px 0}
-.allc{display:flex;flex-wrap:wrap;gap:6px}
 .bigc .bigtop{display:flex;gap:10px;align-items:center}
 .bigc .bigtop svg{width:60px;height:60px;flex:0 0 auto}
 .bigc h3{margin:0}
@@ -651,8 +650,8 @@ html:not(.mf-play) #rail{visibility:hidden}   /* nothing to open before a game s
 html:has(.gx-drawer.on) .gxst-q{visibility:hidden}
 @media (min-width:760px){html:has(.gx-drawer.on) #rail{visibility:hidden}}   /* the sheet covers the right rail on wide screens: hide it instead of leaving covered buttons */
 /* fix2 D5: menu tab chips wrap instead of squeezing/overflowing ("Accessibility") */
-#setd .gx-set-nav,#rulesd .gx-set-nav{flex-wrap:wrap;overflow:visible;row-gap:6px}
-#setd .gx-chip,#rulesd .gx-chip{flex:0 0 auto;white-space:nowrap}
+#setd .gx-set-nav{flex-wrap:wrap;overflow:visible;row-gap:6px}
+#setd .gx-chip{flex:0 0 auto;white-space:nowrap}
 /* fix2 D5: PC text floor 16px in the side panels (scoring ladders, tabs, notes) and the small notes in the menu / totals */
 @media (min-width:1024px){
   .pp :is(.tab,.tab em,h3,p,em,b,.sl,.sd,.lad,.lad b,th,td,.endbox,.small){font-size:16px!important}

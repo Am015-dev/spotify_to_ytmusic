@@ -98,7 +98,7 @@ function renderCrew() {
   const b = $('#crewbody'); if (!b || !G) return; b.innerHTML = ''; const sc = scenOf(), ap = D.airports[sc.ap];
   // phones: the long goal, the landing checklist and the briefing phrases live here, not on the board
   if (isPh()) {
-    if (UI.camp && UI.camp.goal) b.appendChild(h('div.why', h('b', 'Chapter goal: '), UI.camp.goal.text));
+    if (UI.camp && UI.camp.goal) b.appendChild(h('div.why', h('b', 'Goal of this stop: '), UI.camp.goal.text));
     b.appendChild(h('h3.drh', 'Goal')); b.appendChild(h('div.drgoal', goalFull()));
     b.appendChild(h('h3.drh', 'Landing checklist')); for (const [ok, t] of landList()) b.appendChild(h('div.cr', h('span.ck' + (ok === true ? '.ok' : ok === false ? '.no' : ''), ok === true ? '✓' : ok === false ? '!' : ''), t));
     const v = actSeat();

@@ -1,0 +1,14 @@
+/* ===== the journey: the screens are shell/gx-journey.css, the map is src/place.js; here only the route in the air, the hangar and the tape ===== */
+.gxc.gxj-on{--gxj-card:#fffaf0;--gxj-ink:#1d2b3e;--gxj-dim:#4c5b6e;--gxj-line:#dcd9cc;--gxj-go:#b9481a;--gxj-road-edge:rgba(29,43,62,.5);--gxj-road:transparent;--gxj-walk:#ffc53d;--gxj-walk-edge:#8d5c00;--gxj-ahead:#fffdf6;--gxj-next:#e07a1f;--gxj-done:#2f8f86;--gxj-head:#22344f}
+.gxj-road .edge{stroke-width:15}.gxj-road .walk-e{stroke-width:15}.gxj-road .walk{stroke-width:9}.gxj-road .ahead{stroke-width:7;stroke-dasharray:15 15}
+.gxj-map.tall .edge{stroke-width:12}.gxj-map.tall .walk-e{stroke-width:12}.gxj-map.tall .walk{stroke-width:7}.gxj-map.tall .ahead{stroke-width:5;stroke-dasharray:11 11}
+.gxj-puck.next .rim{fill:#8f4408}.gxj-puck.next .in{fill:#f59a4a}.gxj-puck.done .rim{fill:#1d615b}.gxj-puck.done .in{fill:#4fae9f}
+.fa-hg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 12px}.fa-hg.four{grid-template-columns:repeat(4,1fr);padding-bottom:20px}
+.fa-hg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px;border:3px solid transparent;border-radius:14px;background:#ece7d8;color:inherit;font:inherit;font-size:17px;line-height:1.25;text-align:center;min-height:48px}
+.fa-hg button[aria-pressed=true]{border-color:#b9481a;background:#ffe9b8}.fa-hg button:disabled{color:#56606c}
+.fa-hg img{width:92px;height:44px}.fa-hg em{margin-top:auto;font-style:normal;font-weight:800;color:#9a3a12}.fa-hg button:disabled em{color:#56606c}
+.fa-tape{list-style:none;margin:0;padding:0 0 20px;display:grid;gap:4px}.fa-tape li{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--gxj-line)}.fa-tape li>b{flex:0 0 30px;text-align:right;color:var(--gxj-dim)}
+.fa-tape p{margin:0;font-size:19px}.fa-tape i{display:inline-block;min-width:104px;font-style:normal;font-size:16px;color:#1d615b;font-weight:700}.fa-tape .her i{color:#9a3a12}.gxj-card .fa-x{margin-right:56px}
+@media (max-width:899px),(orientation:portrait){.fa-hg{gap:8px}.fa-hg:not(.four){grid-template-columns:1fr}.fa-hg:not(.four) button{padding:9px 12px;align-items:flex-start;text-align:left}.fa-hg.four{grid-template-columns:1fr 1fr}.fa-hg button{font-size:16px}.fa-tape p{font-size:17px}.fa-tape i{display:block;font-size:14px}}
+/* the scenes: shell/gx-story.css in the colours of the cockpit */
+:root{--gxs-room:#1b2a3f;--gxs-sky:#9cc8d2;--gxs-paper:#fffaf0;--gxs-ink:#1d2b3e;--gxs-go:#b9481a;--gxs-mark:#b9481a;--gxs-mark-off:#d9d2c0;--gxs-font:inherit}

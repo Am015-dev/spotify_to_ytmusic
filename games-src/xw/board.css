@@ -121,7 +121,6 @@ html.bf #tags .tag .tgl{display:none}
 .gxt-bub.na-slate .gxh-bd::before{border-color:#b0413e;background-color:#7d8590;background-image:url(media/camp-drill.webp)}
 #bfban span+span{font-size:14px;opacity:.9}
 
-.dlg.rules .turn5{background:rgba(255,200,107,.1);border:1px solid #ffc86b;border-radius:12px;padding:6px 14px 8px;margin-bottom:10px}.dlg.rules .turn5 h3{margin:4px 0}.dlg.rules .turn5 ol{margin:0;padding-left:20px;font-size:15px;line-height:1.35}
 /* readable: dark text on the orange start plates (white was 3.5:1) ; move-card swatches keep their aspect */
 .dlg.start .launchbar .btn.primary,.dlg.start .launchbar .btn.primary *,.dlg.start [data-gxt-open],.dlg.start [data-gxt-open] *,.dlg.start [data-a=story],.dlg.start [data-a=story] *{color:#2a0a00!important;text-shadow:none!important}
 html.sk-cards .mv.w,html.sk-cards .mv.g,html.sk-cards .mv.r{background-size:cover!important;background-position:center top!important}

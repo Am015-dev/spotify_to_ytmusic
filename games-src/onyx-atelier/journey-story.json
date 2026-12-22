@@ -27,7 +27,7 @@
 "you(flat): A pebble? | you!shrug",
 "pip: I licked it. It is only a pebble. | pip!nod",
 "corwin(cross): Rule one! Rule ONE! | +corwin@84 corwin!jump",
-"you(cross): Two regions, one bridge and a hundred stairs, for a pebble? | you!hips",
+"you(cross): A mine, a market and a hundred stairs, for a pebble? | you!hips",
 "corwin(sad): Go home now. Everybody does. | corwin!shake -corwin"]},
 "r4":{"bg":"palace","cast":"you@16 pip@36 corwin@66","lines":[
 "you: You carried a box like ours? | you!point",
@@ -47,10 +47,10 @@
 "you(cross): Pip! | you!jump",
 "odile: Any pebble would have done. It always would have. | odile!laugh",
 "corwin(oh): I must have walked past a thousand pebbles. | -pip +corwin@80 corwin!fall"]},
-"end2":{"bg":"throne","cast":"odile@20 you@44 bastien@78","lines":[
+"end2":{"bg":"straight","cast":"odile@20 you@44 bastien@78","lines":[
 "odile(sad): I never missed the stone. I missed you, all of you.",
 "bastien: May I still keep the string? | bastien>string",
-"odile: Your chain is full, child. That makes you a master. Sit down. | odile>chain",
+"odile: You brought it, and you brought them. Wear the chain, child. You are a master. | odile>chain",
 "you: It does not wobble. | -bastien you@58 you!nod",
 "pip: And me? What do I do now? | +pip@84 pip!shrug",
 "you(sly): You take this box to the mine. | you>box",
@@ -198,7 +198,7 @@
 "c12":{"foe":"odile","gem":"k","bg":"throne","cast":"you@24 master@74","after":"you@24 odile@74","before":[
 "master: Come closer. Mind the throne, it wobbles.",
 "you(oh): I know that voice. Mistress Odile! | you!jump",
-"odile: Guild Master, on weekdays. You have nineteen stones. Play me for the last. | -master +odile@74 odile!wave",
+"odile: Guild Master, on weekdays. Play me for the last stone. | -master +odile@74 odile!wave",
 "odile(sly): I play every way there is. I taught all the others. | odile!hips"],
 "won":["odile: The last stone is yours. Now, the pebble, please. | odile>gem:k"],"post":"end",
 "close":"odile: By a grain of dust. Now, the pebble, please.","big":"odile(oh): I taught you too well. Now, the pebble, please.",

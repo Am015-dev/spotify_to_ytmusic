@@ -1,1056 +1,1517 @@
 {
-  "game": "short-fuse",
-  "title": "The Clockmaker's Calling Cards",
-  "version": 1,
-  "cast": {
-    "brix": {
-      "name": "Foreman Brix",
-      "portrait": "camp-brix.webp",
-      "emoji": "👷",
-      "color": "#d98b2b"
-    },
-    "tally": {
-      "name": "Tally",
-      "portrait": "camp-tally.webp",
-      "emoji": "📋",
-      "color": "#3f8f7a"
-    },
-    "wren": {
-      "name": "Wren",
-      "portrait": "camp-wren.webp",
-      "emoji": "🪢",
-      "color": "#6a7fc1"
-    },
-    "rig": {
-      "name": "The Training Rig",
-      "portrait": "camp-rig.webp",
-      "emoji": "🧰",
-      "color": "#7d8a96"
-    },
-    "quill": {
-      "name": "Vesper Quill, the Clockmaker",
-      "portrait": "camp-quill.webp",
-      "emoji": "🕰️",
-      "color": "#8e3b5c"
-    },
-    "mole": {
-      "name": "The Weak Link",
-      "portrait": "camp-mole.webp",
-      "emoji": "🎭",
-      "color": "#5a4a6e"
-    }
+ "game": "short-fuse",
+ "title": "Seven O'Clock",
+ "version": 2,
+ "journey": true,
+ "cast": {
+  "brix": {
+   "name": "Foreman Brix",
+   "portrait": "camp-brix.webp",
+   "emoji": "👷",
+   "color": "#d98b2b"
   },
-  "acts": [
+  "tally": {
+   "name": "Tally",
+   "portrait": "camp-tally.webp",
+   "emoji": "📋",
+   "color": "#3f8f7a"
+  },
+  "wren": {
+   "name": "Wren",
+   "portrait": "camp-wren.webp",
+   "emoji": "🪢",
+   "color": "#6a7fc1"
+  },
+  "rig": {
+   "name": "The Training Rig",
+   "portrait": "camp-rig.webp",
+   "emoji": "🧰",
+   "color": "#7d8a96"
+  },
+  "quill": {
+   "name": "Vesper Quill, the Clockmaker",
+   "portrait": "camp-quill.webp",
+   "emoji": "🕰️",
+   "color": "#8e3b5c"
+  },
+  "mole": {
+   "name": "The Weak Link",
+   "portrait": "camp-mole.webp",
+   "emoji": "🎭",
+   "color": "#5a4a6e"
+  },
+  "you": {
+   "name": "You",
+   "emoji": "💡"
+  },
+  "pike": {
+   "name": "Pike",
+   "emoji": "💡"
+  },
+  "crumb": {
+   "name": "Mrs Crumb, baker",
+   "emoji": "💡"
+  },
+  "suds": {
+   "name": "Mr Suds, laundry",
+   "emoji": "💡"
+  },
+  "primm": {
+   "name": "Miss Primm, teacher",
+   "emoji": "💡"
+  },
+  "plank": {
+   "name": "Captain Plank",
+   "emoji": "💡"
+  },
+  "dot": {
+   "name": "Dot, painter",
+   "emoji": "💡"
+  },
+  "stamp": {
+   "name": "Mr Stamp, customs",
+   "emoji": "💡"
+  },
+  "finn": {
+   "name": "Finn, fish",
+   "emoji": "💡"
+  },
+  "nova": {
+   "name": "Professor Nova",
+   "emoji": "💡"
+  },
+  "bibi": {
+   "name": "Bibi",
+   "emoji": "💡"
+  },
+  "bo": {
+   "name": "Bo",
+   "emoji": "💡"
+  },
+  "dusty": {
+   "name": "Mrs Dusty, museum",
+   "emoji": "💡"
+  },
+  "bonk": {
+   "name": "Bonk the clown",
+   "emoji": "💡"
+  },
+  "maestro": {
+   "name": "The Maestro",
+   "emoji": "💡"
+  },
+  "clock": {
+   "name": "The Tower Clock",
+   "emoji": "🕖"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "Lantern Street",
+   "blurb": "Learn to cut, and to ask."
+  },
+  {
+   "act": 2,
+   "title": "The Harbour",
+   "blurb": "Everybody is a suspect."
+  },
+  {
+   "act": 3,
+   "title": "Theatre Hill",
+   "blurb": "Quill joins the crew."
+  },
+  {
+   "act": 4,
+   "title": "Tower Square",
+   "blurb": "Who stopped the clock?"
+  }
+ ],
+ "twists": [],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "The Shop Door",
+   "boss": false,
+   "stop": {
+    "line": "A device ticks on the doorstep of the crew. Nobody has ever stopped one in time.",
+    "new": "Blue wires. Point at a wire of a crewmate and say your own number that matches.",
+    "after": "It stopped, and a brass wheel fell out."
+   },
+   "opponent": {
+    "name": "Foreman Brix",
+    "cast": "brix",
+    "personality": "A device ticks on the doorstep of the crew. Nobody has ever stopped one in time.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 1,
+    "players": 3,
+    "crew": [
+     "Brix",
+     "Tally"
+    ],
+    "level": "normal",
+    "clues": 0,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 1,
+    "text": "Cut every wire before the fuse burns down."
+   },
+   "hints": true,
+   "stars": [
     {
-      "act": 1,
-      "title": "Boot Camp",
-      "blurb": "New hire on Foreman Brix's demolition crew. Learn to cut wires without lighting the fuse."
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
     },
     {
-      "act": 2,
-      "title": "Calling Cards",
-      "blurb": "Devices start turning up around town, each signed with a brass clock key."
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
     },
     {
-      "act": 3,
-      "title": "The Clock Tower",
-      "blurb": "The Clockmaker's last works. One tower, one fuse, no second chances."
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
     }
-  ],
-  "twists": [
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "The Bakery",
+   "boss": false,
+   "stop": {
+    "line": "It ticks in the oven, next to the buns.",
+    "new": "Yellow wires. They have no number: say \"yellow\", and only if you hold one.",
+    "after": "The buns are saved. There is a brown ring on the card."
+   },
+   "opponent": {
+    "name": "Mrs Crumb",
+    "cast": "crumb",
+    "personality": "It ticks in the oven, next to the buns.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 2,
+    "players": 3,
+    "crew": [
+     "Tally",
+     "Wren"
+    ],
+    "level": "normal",
+    "clues": 0,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 2,
+    "text": "Cut every wire, the two yellow ones too."
+   },
+   "hints": true,
+   "stars": [
     {
-      "id": "short-fuse",
-      "where": "setup",
-      "how": "In engine.js newGame, right after G.dial is set from the mission, apply G.dial = Math.max(1, G.dial - param), so the fuse starts param steps shorter."
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
     },
     {
-      "id": "lean-kit",
-      "where": "setup",
-      "how": "In engine.js newGame, right after setupEquip(M), move the last param cards of G.eq back to the front of G.eqPool (never below 0 cards), so fewer equipment cards are on the board."
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
     },
     {
-      "id": "green-hand",
-      "where": "setup",
-      "how": "When building newGame options, pass o.lv with the last computer seat set to 'easy' and every other computer seat at the chapter's setup.level, so one teammate is a rookie."
-    },
-    {
-      "id": "quiet-start",
-      "where": "setup",
-      "how": "In engine.js infoSetup, skip the later('infoStd', ...) step for computer seats (SP(seat).human false) so only human seats place an opening info token; other info modes are untouched."
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
     }
-  ],
-  "chapters": [
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "The Laundry",
+   "boss": false,
+   "stop": {
+    "line": "One red sock ruins the whole wash. One red wire ends the job.",
+    "new": "A red wire. Never point at it. Tools open as numbers are cut.",
+    "after": "White shirts, and a second look from Wren at the wheel."
+   },
+   "opponent": {
+    "name": "Mr Suds",
+    "cast": "suds",
+    "personality": "One red sock ruins the whole wash. One red wire ends the job.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 3,
+    "players": 3,
+    "crew": [
+     "Brix",
+     "Wren"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 3,
+    "text": "Cut every wire and never point at the red one."
+   },
+   "hints": true,
+   "stars": [
     {
-      "id": "c1",
-      "act": 1,
-      "title": "First Day on the Crew",
-      "boss": false,
-      "intro": [
-        {
-          "who": "brix",
-          "text": "Welcome to the crew, rookie. Today we only practise on blue wires, one to six."
-        },
-        {
-          "who": "brix",
-          "text": "Name a number, point at a teammate's wire. If it matches, you both cut. Simple."
-        },
-        {
-          "who": "tally",
-          "text": "Miss, and the fuse burns one step. I'll keep count. Try not to make me count high."
-        }
-      ],
-      "outro": [
-        {
-          "who": "brix",
-          "text": "Not one scorch mark. Same time tomorrow, and bring coffee."
-        }
-      ],
-      "opponent": {
-        "name": "The Training Rig",
-        "portrait": "camp-rig.webp",
-        "emoji": "🧰",
-        "cast": "rig",
-        "personality": "A plywood practice board. Patient, predictable and very forgiving.",
-        "aiLevel": "easy",
-        "aiStyle": "practice",
-        "praise": "Clean run. The Rig has nothing left to teach you.",
-        "taunt": "Plywood wins this one. The fuse burned, so read the tokens and go again."
-      },
-      "setup": {
-        "mission": 1,
-        "players": 3,
-        "level": "normal",
-        "seed": null
-      },
-      "twist": null,
-      "goal": {
-        "type": "mission",
-        "value": 1,
-        "text": "Clear Job 1 (Boot Camp I): cut every wire before the fuse burns down."
-      },
-      "hints": true,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Make a solo cut at least once",
-          "test": {
-            "k": "solos",
-            "op": ">=",
-            "v": 1
-          }
-        },
-        {
-          "text": "Miss no more than 1 cut",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 1
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "players": 3,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Sharper teammates: the computer crew plays its very best."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "brix",
-          "text": "Foreman Brix's portrait"
-        }
-      ]
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
     },
     {
-      "id": "c2",
-      "act": 1,
-      "title": "Yellow Means Careful",
-      "boss": false,
-      "intro": [
-        {
-          "who": "brix",
-          "text": "New colour today. Every yellow wire counts as the same value: just 'yellow'."
-        },
-        {
-          "who": "tally",
-          "text": "There are only two of them in the rig. Find their owners before you name yellow."
-        }
-      ],
-      "outro": [
-        {
-          "who": "tally",
-          "text": "Two yellows, two clean cuts. I wrote that down twice for luck."
-        }
-      ],
-      "opponent": {
-        "name": "The Training Rig",
-        "portrait": "camp-rig.webp",
-        "emoji": "🧰",
-        "cast": "rig",
-        "personality": "Now with two yellow wires hidden in the blues.",
-        "aiLevel": "easy",
-        "aiStyle": "practice",
-        "praise": "Yellow means careful, and you were. Nicely done.",
-        "taunt": "A yellow wire fooled the crew. Remember: say 'yellow' only if you hold one."
-      },
-      "setup": {
-        "mission": 2,
-        "players": 3,
-        "level": "normal",
-        "seed": null
-      },
-      "twist": null,
-      "goal": {
-        "type": "mission",
-        "value": 2,
-        "text": "Clear Job 2 (Boot Camp II): cut every wire, including both yellows."
-      },
-      "hints": true,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Miss no more than 1 cut",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 1
-          }
-        },
-        {
-          "text": "Finish with 2 or more fuse steps left",
-          "test": {
-            "k": "left",
-            "op": ">=",
-            "v": 2
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "players": 3,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Sharper teammates: the computer crew plays its very best."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "tally",
-          "text": "Tally's portrait"
-        }
-      ]
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
     },
     {
-      "id": "c3",
-      "act": 1,
-      "title": "The Red One",
-      "boss": false,
-      "intro": [
-        {
-          "who": "brix",
-          "text": "One red wire sits in this rig. Point at it and the whole job goes up. No second try."
-        },
-        {
-          "who": "wren",
-          "text": "Good news: the shelf has equipment now. Each card is a one-time trick for the crew."
-        },
-        {
-          "who": "brix",
-          "text": "If you're unsure, use a tool or ask a teammate's wire you're sure of."
-        }
-      ],
-      "outro": [
-        {
-          "who": "wren",
-          "text": "You walked right past the red. Steady hands, rookie."
-        },
-        {
-          "who": "brix",
-          "text": "Tomorrow is graduation. Sleep well."
-        }
-      ],
-      "opponent": {
-        "name": "The Training Rig",
-        "portrait": "camp-rig.webp",
-        "emoji": "🧰",
-        "cast": "rig",
-        "personality": "Hides a single red wire among forty blues. Still patient, now dangerous.",
-        "aiLevel": "easy",
-        "aiStyle": "practice",
-        "praise": "You never touched the red one. That is the whole job.",
-        "taunt": "Boom. The red wire does not forgive. Point anywhere else."
-      },
-      "setup": {
-        "mission": 3,
-        "players": 3,
-        "level": "normal",
-        "seed": null
-      },
-      "twist": null,
-      "goal": {
-        "type": "mission",
-        "value": 3,
-        "text": "Clear Job 3 (Boot Camp III) without ever pointing at the red wire."
-      },
-      "hints": true,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Use at least 1 equipment card",
-          "test": {
-            "k": "eqUsed",
-            "op": ">=",
-            "v": 1
-          }
-        },
-        {
-          "text": "Miss no more than 1 cut",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 1
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "players": 3,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Sharper teammates: the computer crew plays its very best."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "wren",
-          "text": "Wren's portrait"
-        }
-      ]
-    },
-    {
-      "id": "c4",
-      "act": 1,
-      "title": "Graduation Day",
-      "boss": true,
-      "intro": [
-        {
-          "who": "brix",
-          "text": "Final exam: the full rig. All twelve blue values, a red and a yellow, maybe more."
-        },
-        {
-          "who": "tally",
-          "text": "The '?' markers show where a red or yellow MIGHT be. Not all of them are real."
-        },
-        {
-          "who": "brix",
-          "text": "Pass this and you get a crew jacket. Fail and you get a broom."
-        }
-      ],
-      "outro": [
-        {
-          "who": "brix",
-          "text": "That's a crew jacket. Wear it with pride."
-        },
-        {
-          "who": "tally",
-          "text": "Odd thing in the post today: a brass clock key and a card. 'See you soon.'"
-        }
-      ],
-      "opponent": {
-        "name": "The Graduation Rig",
-        "portrait": "camp-rig.webp",
-        "emoji": "🎓",
-        "cast": "rig",
-        "personality": "The full practice rig with decoy markers. Stern examiner, fair marker.",
-        "aiLevel": "easy",
-        "aiStyle": "decoys",
-        "taunt": "The exam rig held. Brix says: 'Again. Everyone breathes first.'",
-        "praise": "Graduation. Brix tips his helmet: you are on the crew."
-      },
-      "setup": {
-        "mission": 8,
-        "players": 3,
-        "level": "normal",
-        "seed": null,
-        "clues": 2
-      },
-      "twist": {
-        "id": "quiet-start",
-        "param": 1,
-        "text": "Boss rule: each crewmate shows one wire fewer than you."
-      },
-      "goal": {
-        "type": "mission",
-        "value": 8,
-        "text": "Clear Job 8 (Graduation): all 48 blues plus the red and yellow candidates. You show three wires first, each crewmate two."
-      },
-      "hints": true,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Miss no more than 2 cuts",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 2
-          }
-        },
-        {
-          "text": "Finish with 2 or more fuse steps left",
-          "test": {
-            "k": "left",
-            "op": ">=",
-            "v": 2
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "players": 4,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Bring a fourth crewmate: the fuse starts one step longer."
-      },
-      "unlock": [
-        {
-          "type": "title",
-          "id": "crew-jacket",
-          "text": "Title: Crew Jacket"
-        },
-        {
-          "type": "act",
-          "id": "act2",
-          "text": "Act 2: Calling Cards"
-        }
-      ]
-    },
-    {
-      "id": "c5",
-      "act": 2,
-      "title": "The Painted Device",
-      "boss": false,
-      "intro": [
-        {
-          "who": "tally",
-          "text": "Call from the old cinema. A device, and a brass clock key taped to it."
-        },
-        {
-          "who": "quill",
-          "text": "One of the blue numbers is painted red, little crew. Guess which. Or rather, don't."
-        },
-        {
-          "who": "brix",
-          "text": "The card on the job sheet shows the painted number. Treat those four like reds."
-        }
-      ],
-      "outro": [
-        {
-          "who": "brix",
-          "text": "Paint doesn't fool us. Who signs their work 'the Clockmaker' anyway?"
-        }
-      ],
-      "opponent": {
-        "name": "Vesper Quill, the Clockmaker",
-        "portrait": "camp-quill.webp",
-        "emoji": "🕰️",
-        "cast": "quill",
-        "personality": "A showman who builds puzzles, not just bombs. Polite, smug, loves a riddle.",
-        "aiLevel": "normal",
-        "aiStyle": "trickster",
-        "praise": "You beat the Painted Device. Quill leaves a note: 'Impressive. Briefly.'",
-        "taunt": "The painted device wins. Quill's brass key glints. 'Do try again.'"
-      },
-      "setup": {
-        "mission": 11,
-        "players": 3,
-        "level": "normal",
-        "seed": null,
-        "clues": 1
-      },
-      "twist": null,
-      "goal": {
-        "type": "mission",
-        "value": 11,
-        "text": "Clear Job 11 (Colourblind): never cut one of the four painted wires early. Everyone shows two wires first."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Miss no more than 2 cuts",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 2
-          }
-        },
-        {
-          "text": "Finish with 2 or more fuse steps left",
-          "test": {
-            "k": "left",
-            "op": ">=",
-            "v": 2
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "players": 3,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Sharper teammates: the computer crew plays its very best."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "quill",
-          "text": "The Clockmaker's portrait"
-        }
-      ]
-    },
-    {
-      "id": "c6",
-      "act": 2,
-      "title": "A Fibber on the Crew",
-      "boss": false,
-      "intro": [
-        {
-          "who": "quill",
-          "text": "I've had a quiet word with one of your crew. Their tokens will all be lies."
-        },
-        {
-          "who": "tally",
-          "text": "Whoever was dealt the foreman's card is the fibber. Their tokens mean 'NOT this'."
-        },
-        {
-          "who": "brix",
-          "text": "A lie you can read is as good as the truth. Read it backwards."
-        }
-      ],
-      "outro": [
-        {
-          "who": "brix",
-          "text": "Every lie told us where the truth wasn't. Thanks, Clockmaker."
-        },
-        {
-          "who": "quill",
-          "text": "Charming. Now let's see how you do when you don't know who is lying."
-        }
-      ],
-      "opponent": {
-        "name": "Vesper Quill, the Clockmaker",
-        "portrait": "camp-quill.webp",
-        "emoji": "🕰️",
-        "cast": "quill",
-        "personality": "Turns the crew's trust into a weapon. Enjoys watching you second-guess.",
-        "aiLevel": "normal",
-        "aiStyle": "deceiver",
-        "praise": "You spotted the fibber. Quill's note: 'I would have lied better.'",
-        "taunt": "Someone's tokens fooled you. Quill sends a postcard: 'Trust, but count.'"
-      },
-      "setup": {
-        "mission": 17,
-        "players": 3,
-        "level": "normal",
-        "seed": null,
-        "clues": 1
-      },
-      "twist": null,
-      "goal": {
-        "type": "mission",
-        "value": 17,
-        "text": "Clear Job 17 (Fibber): read the fibber's false tokens as 'not this value'. Everyone shows two wires first."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Miss no more than 2 cuts",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 2
-          }
-        },
-        {
-          "text": "Use at least 2 equipment cards",
-          "test": {
-            "k": "eqUsed",
-            "op": ">=",
-            "v": 2
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "players": 3,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Sharper teammates: the computer crew plays its very best."
-      },
-      "unlock": [
-        {
-          "type": "cardback",
-          "id": "clock-key",
-          "text": "Brass clock-key card back"
-        }
-      ]
-    },
-    {
-      "id": "c7",
-      "act": 2,
-      "title": "The Weak Link",
-      "boss": true,
-      "intro": [
-        {
-          "who": "quill",
-          "text": "Somewhere on your crew is my weak link. Secret rule, secret face. Find them."
-        },
-        {
-          "who": "tally",
-          "text": "Character cards are dealt face down. Whoever got the foreman's card must obey a hidden rule."
-        },
-        {
-          "who": "brix",
-          "text": "Watch who cuts what. Accuse only when you're sure. And someone swiped one of our tools."
-        }
-      ],
-      "outro": [
-        {
-          "who": "brix",
-          "text": "Mask off. Turns out the weak link was just following a note in their lunchbox."
-        },
-        {
-          "who": "tally",
-          "text": "The note had an address: the old clock tower. Of course it did."
-        }
-      ],
-      "opponent": {
-        "name": "The Weak Link",
-        "portrait": "camp-mole.webp",
-        "emoji": "🎭",
-        "cast": "mole",
-        "personality": "A crewmate under the Clockmaker's spell. Quiet, helpful-looking, bound by a secret rule.",
-        "aiLevel": "normal",
-        "aiStyle": "saboteur",
-        "taunt": "The Weak Link slipped through. Quill hums a ticking tune.",
-        "praise": "Found the Weak Link. Quill sighs: 'Fine. I will find a better one.'"
-      },
-      "setup": {
-        "mission": 34,
-        "players": 3,
-        "level": "normal",
-        "seed": null,
-        "clues": 1
-      },
-      "twist": {
-        "id": "lean-kit",
-        "param": 1,
-        "text": "Boss rule: one fewer equipment card is on the board this job."
-      },
-      "goal": {
-        "type": "mission",
-        "value": 34,
-        "text": "Clear Job 34 (Mole Hunt): defuse the device while the weak link hides among you. Everyone shows two wires first."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Miss no more than 2 cuts",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 2
-          }
-        },
-        {
-          "text": "Finish with 2 or more fuse steps left",
-          "test": {
-            "k": "left",
-            "op": ">=",
-            "v": 2
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "players": 4,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Full equipment shelf and a fourth crewmate: the fuse starts one step longer."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "mole",
-          "text": "The Weak Link's portrait"
-        },
-        {
-          "type": "act",
-          "id": "act3",
-          "text": "Act 3: The Clock Tower"
-        }
-      ]
-    },
-    {
-      "id": "c8",
-      "act": 3,
-      "title": "Seven O'Clock Sharp",
-      "boss": false,
-      "intro": [
-        {
-          "who": "quill",
-          "text": "Welcome to my tower. The ground floor is a gift: no red wires at all."
-        },
-        {
-          "who": "tally",
-          "text": "Catch: all four 7s must be cut last, and all at once. Leave them for the end."
-        },
-        {
-          "who": "brix",
-          "text": "Clear everything else first. Then whoever holds only 7s takes the shot."
-        }
-      ],
-      "outro": [
-        {
-          "who": "brix",
-          "text": "Seven o'clock, and the floor is clear. Up the stairs, crew."
-        }
-      ],
-      "opponent": {
-        "name": "Vesper Quill, the Clockmaker",
-        "portrait": "camp-quill.webp",
-        "emoji": "🕰️",
-        "cast": "quill",
-        "personality": "Obsessed with the hour of seven. Generous on the surface, strict about order.",
-        "aiLevel": "hard",
-        "aiStyle": "timekeeper",
-        "praise": "Seven o'clock, and the lobby is silent. Quill is listening.",
-        "taunt": "The tower bell tolls on your fuse. Quill claps once. 'Again.'"
-      },
-      "setup": {
-        "mission": 46,
-        "players": 3,
-        "level": "normal",
-        "seed": null,
-        "clues": 1
-      },
-      "twist": null,
-      "goal": {
-        "type": "mission",
-        "value": 46,
-        "text": "Clear Job 46 (Lucky Sevens): cut every other wire, then all four 7s together. Everyone shows two wires first."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Miss no more than 1 cut",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 1
-          }
-        },
-        {
-          "text": "Finish with 2 or more fuse steps left",
-          "test": {
-            "k": "left",
-            "op": ">=",
-            "v": 2
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {
-          "players": 3,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Sharper teammates: the computer crew plays its very best."
-      },
-      "unlock": [
-        {
-          "type": "table",
-          "id": "tower-floor",
-          "text": "Clock-tower workbench table"
-        }
-      ]
-    },
-    {
-      "id": "c9",
-      "act": 3,
-      "title": "Blind Spot",
-      "boss": false,
-      "intro": [
-        {
-          "who": "quill",
-          "text": "On this floor the foreman holds one wire backwards. Everyone sees it but the foreman."
-        },
-        {
-          "who": "tally",
-          "text": "The foreman must cut that wire alone, no tools. A miss on it ends everything."
-        },
-        {
-          "who": "wren",
-          "text": "Tell us what we see. We'll talk you through it with our tokens."
-        }
-      ],
-      "outro": [
-        {
-          "who": "wren",
-          "text": "Blind cut, perfect cut. One floor left."
-        },
-        {
-          "who": "quill",
-          "text": "Impressive. The top floor is where I keep my masterpiece."
-        }
-      ],
-      "opponent": {
-        "name": "Vesper Quill, the Clockmaker",
-        "portrait": "camp-quill.webp",
-        "emoji": "🕰️",
-        "cast": "quill",
-        "personality": "Takes away what you can see and makes you trust what you can't.",
-        "aiLevel": "hard",
-        "aiStyle": "blindfold",
-        "praise": "You cut around the blind spot. Quill taps the glass: 'Hm.'",
-        "taunt": "The blind spot got you. Quill: 'Everyone has one.'"
-      },
-      "setup": {
-        "mission": 38,
-        "players": 3,
-        "level": "normal",
-        "seed": null,
-        "clues": 1
-      },
-      "twist": null,
-      "goal": {
-        "type": "mission",
-        "value": 38,
-        "text": "Clear Job 38 (Blind Spot): the foreman cuts the wire they cannot see. Everyone shows two wires first."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Miss no more than 2 cuts",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 2
-          }
-        },
-        {
-          "text": "Finish in 34 turns or fewer",
-          "test": {
-            "k": "turns",
-            "op": "<=",
-            "v": 34
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {
-          "players": 3,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "Sharper teammates: the computer crew plays its very best."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "wren-tower",
-          "text": "Wren in tower gear"
-        }
-      ]
-    },
-    {
-      "id": "c10",
-      "act": 3,
-      "title": "The Masterpiece",
-      "boss": true,
-      "intro": [
-        {
-          "who": "quill",
-          "text": "My masterpiece: twelve numbers, twelve rules. Each wire you finish wakes a new rule."
-        },
-        {
-          "who": "tally",
-          "text": "If the rule blocks you, say so and pass. If the whole crew is blocked for a round, boom."
-        },
-        {
-          "who": "quill",
-          "text": "And I've trimmed your fuse. Can't have you dawdling in my tower."
-        },
-        {
-          "who": "brix",
-          "text": "Four of us, one tower. Let's send him a calling card of our own."
-        }
-      ],
-      "outro": [
-        {
-          "who": "brix",
-          "text": "The tower is quiet. The Clockmaker's keys go in the evidence bag."
-        },
-        {
-          "who": "tally",
-          "text": "Final count: zero bombs left in town. Best number I've ever written."
-        },
-        {
-          "who": "quill",
-          "text": "...Well cut, crew. Well cut."
-        }
-      ],
-      "opponent": {
-        "name": "Vesper Quill, the Clockmaker",
-        "portrait": "camp-quill.webp",
-        "emoji": "🕰️",
-        "cast": "quill",
-        "personality": "At his most theatrical. Every finished value changes the rules under your feet.",
-        "aiLevel": "hard",
-        "aiStyle": "shifting-rules",
-        "taunt": "The masterpiece strikes twelve. Quill bows. 'Try the stairs again.'",
-        "praise": "The masterpiece is silent. Quill removes his hat. You win, together."
-      },
-      "setup": {
-        "mission": 57,
-        "players": 5,
-        "level": "normal",
-        "seed": null,
-        "clues": 1
-      },
-      "twist": {
-        "id": "short-fuse",
-        "param": 1,
-        "text": "Boss rule: the Clockmaker trimmed the fuse, it starts 1 step shorter."
-      },
-      "goal": {
-        "type": "mission",
-        "value": 57,
-        "text": "Clear Job 57 (Self-Destruct) with a fuse 1 step shorter than usual. Everyone shows two wires first."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Clear the job",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Miss no more than 1 cut",
-          "test": {
-            "k": "misses",
-            "op": "<=",
-            "v": 1
-          }
-        },
-        {
-          "text": "Finish with 2 or more fuse steps left",
-          "test": {
-            "k": "left",
-            "op": ">=",
-            "v": 2
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {
-          "players": 5,
-          "level": "hard"
-        },
-        "maxStars": 2,
-        "text": "The full-length fuse and sharper teammates."
-      },
-      "unlock": [
-        {
-          "type": "title",
-          "id": "tower-breaker",
-          "text": "Title: Tower Breaker"
-        },
-        {
-          "type": "table",
-          "id": "clockface",
-          "text": "Clock-face table"
-        }
-      ]
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
     }
-  ]
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n4",
+   "act": 1,
+   "title": "The School",
+   "boss": false,
+   "stop": {
+    "line": "Twelve numbers, four of each. The children counted before they ran.",
+    "new": "All 48 blue wires at once, with one red and two yellow.",
+    "after": "Full marks for everybody but Pike."
+   },
+   "opponent": {
+    "name": "Miss Primm",
+    "cast": "primm",
+    "personality": "Twelve numbers, four of each. The children counted before they ran.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 4,
+    "players": 3,
+    "crew": [
+     "Brix",
+     "Pike"
+    ],
+    "level": "normal",
+    "clues": 2,
+    "fuse": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 4,
+    "text": "Cut all 48 blue wires and both yellows. Never point at red."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c4",
+   "act": 1,
+   "title": "The Fire Station",
+   "boss": true,
+   "stop": {
+    "line": "Quill calls it his masterpiece of doubt. He does not know which wire is real.",
+    "new": "Question marks. Two red marks and one real red, three yellow marks and two real yellows.",
+    "after": "You passed. Five cards, five brown rings."
+   },
+   "opponent": {
+    "name": "Vesper Quill",
+    "cast": "quill",
+    "personality": "Quill calls it his masterpiece of doubt. He does not know which wire is real.",
+    "aiLevel": "normal",
+    "taunt": "Not this time.",
+    "praise": "You passed. Five cards, five brown rings."
+   },
+   "setup": {
+    "mission": 8,
+    "players": 3,
+    "crew": [
+     "Tally",
+     "Brix"
+    ],
+    "level": "normal",
+    "clues": 2,
+    "fuse": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 8,
+    "text": "Cut every wire. Some marks are only bluff."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "crew-jacket",
+     "text": "Title: Crew Jacket"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "act": 2,
+   "title": "The Ferry Pier",
+   "boss": false,
+   "stop": {
+    "line": "First the mail boat, then the ferry, then the captain.",
+    "new": "Three numbers have an order. Two wires of one, then you may cut the next.",
+    "after": "The ferry leaves. The tower has said seven for twenty years."
+   },
+   "opponent": {
+    "name": "Captain Plank",
+    "cast": "plank",
+    "personality": "First the mail boat, then the ferry, then the captain.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 9,
+    "players": 3,
+    "crew": [
+     "Tally",
+     "Wren"
+    ],
+    "level": "normal",
+    "clues": 2,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 9,
+    "text": "Cut every wire and keep the order on the cards."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n8",
+   "act": 2,
+   "title": "The Customs House",
+   "boss": false,
+   "stop": {
+    "line": "Every tool needs two papers.",
+    "new": "A tool opens when two of its own number and two of its paper number are cut.",
+    "after": "Two people rented the tower. One name is under a brown ring."
+   },
+   "opponent": {
+    "name": "Mr Stamp",
+    "cast": "stamp",
+    "personality": "Every tool needs two papers.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 12,
+    "players": 3,
+    "crew": [
+     "Tally",
+     "Pike"
+    ],
+    "level": "normal",
+    "clues": 2,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 12,
+    "text": "Cut every wire, the four yellow ones too."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "The Paint Works",
+   "boss": false,
+   "stop": {
+    "line": "One blue number fell into the red paint.",
+    "new": "A blue number that counts as red. The card shows which one.",
+    "after": "The ring on the card is coffee."
+   },
+   "opponent": {
+    "name": "Dot",
+    "cast": "dot",
+    "personality": "One blue number fell into the red paint.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 11,
+    "players": 3,
+    "crew": [
+     "Wren",
+     "Pike"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 11,
+    "text": "Cut every other wire. Never point at the painted number."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "The Fish Market",
+   "boss": false,
+   "stop": {
+    "line": "That fish is not from this morning. Somebody at your table fibs as well.",
+    "new": "A fibber. Tags in front of the fibber say what a wire is not.",
+    "after": "Finn saw a false nose on its way to the lighthouse."
+   },
+   "opponent": {
+    "name": "Finn",
+    "cast": "finn",
+    "personality": "That fish is not from this morning. Somebody at your table fibs as well.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 17,
+    "players": 3,
+    "crew": [
+     "Tally",
+     "Pike"
+    ],
+    "level": "normal",
+    "clues": 2,
+    "fuse": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 17,
+    "text": "Cut every wire and read the false tags the right way round."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "clock-key",
+     "text": "Brass clock-key card back"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "The Lighthouse",
+   "boss": true,
+   "stop": {
+    "line": "You are one too many on the stairs. Somebody wears a false face.",
+    "new": "A stranger with a secret rule. Accuse on your turn; a wrong guess burns the fuse.",
+    "after": "Under the false nose: Vesper Quill."
+   },
+   "opponent": {
+    "name": "The stranger",
+    "cast": "mole",
+    "personality": "You are one too many on the stairs. Somebody wears a false face.",
+    "aiLevel": "normal",
+    "taunt": "Not this time.",
+    "praise": "Under the false nose: Vesper Quill."
+   },
+   "setup": {
+    "mission": 34,
+    "players": 4,
+    "crew": [
+     "Tally",
+     "Wren",
+     "Pike"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 0,
+    "notYou": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 34,
+    "text": "Find the stranger if you can, and cut every wire."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n11",
+   "act": 3,
+   "title": "The Museum",
+   "boss": false,
+   "stop": {
+    "line": "Do not touch the ones with an X. Museum rules.",
+    "new": "Wires with an X. They are out of order, and no tool or probe may touch them.",
+    "after": "An old photo: Quill, and a blurred man with a cup."
+   },
+   "opponent": {
+    "name": "Mrs Dusty",
+    "cast": "dusty",
+    "personality": "Do not touch the ones with an X. Museum rules.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 20,
+    "players": 3,
+    "crew": [
+     "Wren",
+     "Quill"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 20,
+    "text": "Cut every wire, the ones with an X too."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n12",
+   "act": 3,
+   "title": "The Observatory",
+   "boss": false,
+   "stop": {
+    "line": "One beam, one question at a time.",
+    "new": "No turns of your own. The light shows a number, all say yes or no, you pick who cuts.",
+    "after": "Somebody walks very slowly with a box."
+   },
+   "opponent": {
+    "name": "Professor Nova",
+    "cast": "nova",
+    "personality": "One beam, one question at a time.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 18,
+    "players": 3,
+    "crew": [
+     "Wren",
+     "Tally"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 18,
+    "text": "Cut every wire the searchlight asks for."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n13",
+   "act": 3,
+   "title": "The Music Hall",
+   "boss": false,
+   "stop": {
+    "line": "Bibi says even, Bo says odd. That is the whole act.",
+    "new": "Tags show only odd or even.",
+    "after": "Bo says odd. It means thank you."
+   },
+   "opponent": {
+    "name": "Bibi",
+    "cast": "bibi",
+    "personality": "Bibi says even, Bo says odd. That is the whole act.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 21,
+    "players": 4,
+    "crew": [
+     "Tally",
+     "Quill",
+     "Pike"
+    ],
+    "level": "normal",
+    "clues": 3,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 21,
+    "text": "Cut every wire with odd and even tags."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n14",
+   "act": 3,
+   "title": "The Circus",
+   "boss": false,
+   "stop": {
+    "line": "The clown has a rule for everybody. Then he has another one.",
+    "new": "One rule card for all. It changes each time a number is finished.",
+    "after": "The clown knows Brix. Brix does not want to know the clown."
+   },
+   "opponent": {
+    "name": "Bonk the clown",
+    "cast": "bonk",
+    "personality": "The clown has a rule for everybody. Then he has another one.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 37,
+    "players": 3,
+    "crew": [
+     "Brix",
+     "Pike"
+    ],
+    "level": "normal",
+    "clues": 2,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 37,
+    "text": "Cut every wire and obey the card on the table."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n15",
+   "act": 3,
+   "title": "The Grand Theatre",
+   "boss": true,
+   "stop": {
+    "line": "The show begins with the curtain almost down.",
+    "new": "The fuse starts one step from the end. Finish a number on the Maestro's cards and it turns back a step.",
+    "after": "Behind the curtain stands a warm mug."
+   },
+   "opponent": {
+    "name": "The Maestro",
+    "cast": "maestro",
+    "personality": "The show begins with the curtain almost down.",
+    "aiLevel": "normal",
+    "taunt": "Not this time.",
+    "praise": "Behind the curtain stands a warm mug."
+   },
+   "setup": {
+    "mission": 62,
+    "players": 3,
+    "crew": [
+     "Quill",
+     "Wren"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 62,
+    "text": "Finish the numbers on the cards to win time, then cut every wire."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c9",
+   "act": 4,
+   "title": "The Town Hall",
+   "boss": false,
+   "stop": {
+    "line": "One wire of the foreman sits backwards. Everybody sees it but him.",
+    "new": "A blind wire. Only Brix may cut it, so help him find its number.",
+    "after": "It was Brix. Every box, every night."
+   },
+   "opponent": {
+    "name": "Foreman Brix",
+    "cast": "brix",
+    "personality": "One wire of the foreman sits backwards. Everybody sees it but him.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 38,
+    "players": 3,
+    "crew": [
+     "Brix",
+     "Tally"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 1,
+    "captain": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 38,
+    "text": "Cut every wire. If Brix guesses his blind wire wrong, it is over."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n17",
+   "act": 4,
+   "title": "Brix's Workshop",
+   "boss": false,
+   "stop": {
+    "line": "Brix holds up his hands. They shake.",
+    "new": "The foreman has no tools, and a miss of his ends the job. Give Brix sure cuts.",
+    "after": "One lesson in every box. Lessons for what?"
+   },
+   "opponent": {
+    "name": "Foreman Brix",
+    "cast": "brix",
+    "personality": "Brix holds up his hands. They shake.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 28,
+    "players": 3,
+    "crew": [
+     "Brix",
+     "Quill"
+    ],
+    "level": "normal",
+    "clues": 2,
+    "fuse": 0,
+    "captain": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 28,
+    "text": "Cut every wire and do not let Brix miss."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n18",
+   "act": 4,
+   "title": "The Tower Stairs",
+   "boss": false,
+   "stop": {
+    "line": "No lamps in the tower. Wren says: hold my sleeve.",
+    "new": "Tags lie beside the wires, not in front. Remember where they pointed.",
+    "after": "The door still says Quill and Brix."
+   },
+   "opponent": {
+    "name": "Wren",
+    "cast": "wren",
+    "personality": "No lamps in the tower. Wren says: hold my sleeve.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 50,
+    "players": 3,
+    "crew": [
+     "Wren",
+     "Tally"
+    ],
+    "level": "normal",
+    "clues": 2,
+    "fuse": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 50,
+    "text": "Cut every wire from memory."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c8",
+   "act": 4,
+   "title": "The Winding Room",
+   "boss": false,
+   "stop": {
+    "line": "The clock stopped at seven, one wire too early.",
+    "new": "The four sevens go last, all at once, by somebody who holds only sevens.",
+    "after": "Twenty years, and one word would have done."
+   },
+   "opponent": {
+    "name": "Vesper Quill",
+    "cast": "quill",
+    "personality": "The clock stopped at seven, one wire too early.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "mission": 46,
+    "players": 3,
+    "crew": [
+     "Brix",
+     "Wren"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 46,
+    "text": "Cut everything else first, then all four sevens together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "tower-floor",
+     "text": "Clock-tower workbench table"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "act": 4,
+   "title": "The Tower Clock",
+   "boss": true,
+   "stop": {
+    "line": "Nobody built this one as a lesson. If it goes wrong, it stays seven o'clock for ever.",
+    "new": "Every number you finish wakes another rule. You know them all by now.",
+    "after": "One minute past seven."
+   },
+   "opponent": {
+    "name": "The Tower Clock",
+    "cast": "clock",
+    "personality": "Nobody built this one as a lesson. If it goes wrong, it stays seven o'clock for ever.",
+    "aiLevel": "normal",
+    "taunt": "Not this time.",
+    "praise": "One minute past seven."
+   },
+   "setup": {
+    "mission": 57,
+    "players": 5,
+    "crew": [
+     "Brix",
+     "Wren",
+     "Tally",
+     "Quill"
+    ],
+    "level": "normal",
+    "clues": 1,
+    "fuse": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "mission",
+    "value": 57,
+    "text": "Cut every wire of the tower clock."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cut every wire",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 misses at most",
+     "test": {
+      "k": "misses",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "2 fuse steps left",
+     "test": {
+      "k": "left",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "One more wire shown each, and a longer fuse."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "tower-breaker",
+     "text": "Title: Tower Breaker"
+    },
+    {
+     "type": "table",
+     "id": "clockface",
+     "text": "Clock-face table"
+    }
+   ]
+  }
+ ]
 }

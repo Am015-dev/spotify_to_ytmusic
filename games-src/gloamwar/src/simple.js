@@ -4,7 +4,7 @@
 var SIMPLE = { on: true, pending: null, cur: null, checkT: 0, rollT: 0, skip: false, intent: null, sb: null, round: null, key: '' };
 try { SIMPLE.on = localStorage.getItem('gw-full') !== '1' && !/[?&]full=1/.test(location.search); } catch (e) { }
 try { if (localStorage.getItem('gw-lv') == null) localStorage.setItem('gw-lv', '"easy"'); } catch (e) { }   // Easy is the default difficulty
-SIMPLE.active = function () { return !!(SIMPLE.on && typeof UI !== 'undefined' && UI.mode !== 'tut' && UI.mode !== 'lesson'); };
+SIMPLE.active = function () { return !!(SIMPLE.on && typeof UI !== 'undefined' && UI.mode !== 'tut'); };
 var RAIL = [['lantern', 'Relic', 'lantern'], ['roll', 'Roll', 'hourglass'], ['act', 'You', 'swords'], ['rival', 'Rival', 'eye'], ['check', 'Check', 'crown']];
 var S_WHY = { cmove: 'The relic reaching the Furnace wins the war.', chide: 'A hidden relic can walk again.', nzmove: 'Riders near the relic make the Watch stronger.',
   attack: 'Beaten armies cannot defend your cities.', lattack: 'Beaten armies cannot defend your cities.', sortie: 'Break the siege before the walls fall.',

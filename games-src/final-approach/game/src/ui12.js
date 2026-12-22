@@ -66,7 +66,7 @@ function ffEnd() {
   document.body.appendChild(h('div.fa-fin.ffend', { role: 'dialog', 'aria-modal': 'true', 'aria-label': win ? 'You landed' : 'The flight is over' }, h('div.fc', h('h2', win ? 'You landed!' : endWords()),
     h('p', win ? 'Level wings, a clear runway, and speed ' + G.landSpeed + ' within brakes ' + G.landBrake + '.' : missStory(G.result) || G.result.msg),
     win ? h('p', 'The full flight has seven rounds and nine planes. Every control is open from the start.') : null,
-    win ? b('Full flight', 'play', '.go') : b('Try this round again', 'ffretry', '.go'), win ? b('Story', 'camp') : b('Full flight', 'play'), b('Back to the title', 'menu'))));
+    win ? b('Full flight', 'play', '.go') : b('Try this round again', 'ffretry', '.go'), win ? b('Journey', 'camp') : b('Full flight', 'play'), b('Back to the title', 'menu'))));
 }
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a;

@@ -83,7 +83,7 @@ function campInit() {
       wide: LD_PLACE.wide, tall: LD_PLACE.tall, markName: 'shell', done: 'Thirty-two lamps burn, all the way to the sun.', figure: campFig, me: () => campFig('you'),
       face: c => CAMP_FACE[c] ? { src: 'media/camp-' + c + '.webp', ar: 1 } : campFig(c),
       mark: on => '<path d="M12 19L2.500 11Q2 3 7 2.500Q9 .8 12 1.500Q15 .8 17 2.500Q22 3 21.500 11z" fill="' + (on ? '#f7a072' : '#d5cdb8') + '" stroke="' + (on ? '#8a3a1c' : '#8d866f') + '" stroke-width="1.500" stroke-linejoin="round"/><path d="M12 17V4M9.500 15L6.500 5M14.500 15l3 -10" fill="none" stroke="' + (on ? '#8a3a1c' : '#8d866f') + '" stroke-width="1.200" stroke-linecap="round"/>',
-      levelSetup: campLevel, strength: d => 'You dive with Dag' + (d.setup.np > 3 ? ', Sumi and the Chief. ' : ' and Sumi. ') + (d.setup.mates === 'easy' ? 'They are still learning.' : 'They know their job.'),
+      levelSetup: campLevel, whoLine: d => 'You dive with Dag' + (d.setup.np > 3 ? ', Sumi and the Chief. ' : ' and Sumi. ') + (d.setup.mates === 'easy' ? 'They are still learning.' : 'They know their job.'),
       startLine: d => d.setup.tanks > 1 ? 'Air for ' + d.setup.tanks + ' tries.' : 'Air for one try.', lostLine: () => 'The air is gone, the dive is not done. All of you are safe.',
       buttons: () => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ld-learn'; b.textContent = 'Learn to play'; b.addEventListener('click', () => { GXC.close(); tutStart(); }); return [b]; },
       beforeStop: story.beforeStop, afterStop: (d, r) => Promise.resolve(story.afterStop(d, r)).then(() => r.won ? campChoose(d) : null).then(campLit, campLit)

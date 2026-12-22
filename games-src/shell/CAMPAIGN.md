@@ -118,13 +118,14 @@ unlocked:[ids], last}`. Stars keep the best ever. `GNS.result({..., mode:'campai
 3. `GXC.init({..., journey: {wide: PLACE, tall: PLACE, ...hooks}})`. wide = laptop, left to right, one screen, no scrolling (2048 x 1000);
    tall = phone, bottom to top, 402 wide, about 125 per stop.
    PLACE = `{w, h, stops: [[x,y]...], start: [x,y] (where the road begins), signs: [[x,y]...] one per region, boss: {stopIndex: [x, feetY, height]},
-   under(): SVG below the road, over(): SVG above it (the front half of a gate), bleed: colour outside}`. Draw past the box on all sides, other screen shapes show it.
+   quiet?: [[x0,y0,x1,y1]...] scenery the plate of the next stop must not cover, under(): SVG below the road, over(): SVG above it (the front half of a gate), bleed: colour outside}`. Draw past the box on all sides, other screen shapes show it.
 4. Hooks: `figure(castId)` -> `{src, ar}` cut-out picture and width/height · `me()` -> my piece, same shape · `mark(on)` -> SVG in a 24x20 box, `markName`
    ("crown"; never the word for the game's own points) · `startLine(def)` every head start in words (3.10) · `levelSetup(def, 'easy'|'medium'|'hard')` ·
-   `beforeStop(def)` -> Promise, e.g. a clip · `afterStop(def, result)` -> Promise, after a game and before its result (`result.won`, `.first`, `.stars`) · `showReward(unlock)` · `buttons()` extra header buttons · `extra` ("monster") · `done` last line.
-   A game played together: `strength(def)` -> what stands under the name instead of "Good rival" · `lostLine(def, result)` -> instead of "... keeps the road closed".
+   `beforeStop(def)` -> Promise, e.g. a clip · `afterStop(def, result)` -> Promise, after a game and before its result (`result.won`, `.first`, `.stars`) · `showReward(unlock)` · `buttons()` extra header buttons · `extra` ("monster") · `done` last line ·
+   `earned(result)` a line "Earned" on the result, won or lost (redline-rally's prize money).
 5. Easy / Medium / Hard is the whole journey's level: the rivals' `aiLevel` goes one step down / as written / one step up; the best level won is kept (`lv`).
    Measure it (`kot/campsim.js 20 all normal hard`).
+   Played together: `whoLine(def)` who sits at the table (in place of "Good rival") · `lostLine(chapter)` the line after a loss.
    `face(castId)` -> another picture for the cards (default `figure`). After two losses the card offers Easier game and Go on (`passed`; a later win still brings the prize).
 6. No words in the scenery: signs, plates and cards are plain panels drawn by the kit. Keep things off the road with a rule, not by eye (`clear()` in place.js).
 7. Theme with `--gxj-*`. Test: copy `kot/journey-test.js` (real taps, all stops, four screens), then look at both of the owner's sizes.
@@ -157,7 +158,7 @@ GXC.init({ /* as in 2 */ journey: { wide: WIDE, tall: TALL, beforeStop: story.be
 - `cast`: `"you@24 baker@76"`, places 0 to 100. Without it: the first id of the cast and the foe. Another usual cast: `GXStory.init({cast: stop => 'you@20 wren@42 ' + stop.foe + '@78'})`.
 - A line: `"who(mood): words | acts"`, acts with blanks between them. Up to about 95 letters fit.
 - Moods: `oh sad cross sly flat`, or any the figure draws.
-- Acts: `+who@50` comes in, `who@30` walks, `-who` goes (`-who<` left, `-who>` right), `~who` turns, `who>loaf` holds, `who>` gives it away, `who<` drops it, `*moths5` five things fly about,
+- Acts: `+who@50` comes in (whoever acts without it comes to the middle), `who@30` walks, `-who` goes (`-who<` left, `-who>` right), `~who` turns, `who>loaf` holds, `who>` gives it away, `who<` drops it, `*moths5` five things fly about,
   `who!move` with wave point cheer shrug jump nod shake laugh bow stitch sulk hips hide fall hug flap.
 
 **The pictures**: one of `canvas(g, w, h, mood)`, `svg` (what goes inside the svg tag, or a function of the mood) or `src` (address, or `{'': url, sad: url}`), drawn in `box` units (default 100 x 100).
@@ -168,5 +169,5 @@ GXC.init({ /* as in 2 */ journey: { wide: WIDE, tall: TALL, beforeStop: story.be
 **Play it yourself**: `GXStory.play(stopId, 'before' | 'won' | 'lost', done, how)` or `GXStory.play('r2', '', done)`. `done` runs once, at once if there are no words. `hooks()` plays 'before' only the
 first time a stop is opened and 'won' / 'lost' after every game.
 **The look**: `--gxs-room` round the stage, `--gxs-cloth` and `--gxs-cloth2` the curtain, `--gxs-sky`, `--gxs-paper` and `--gxs-ink` the label, `--gxs-go`, `--gxs-go-ink`, `--gxs-mark`, `--gxs-mark-off`, `--gxs-font`, `--gxs-round`.
-`frame: 'none'`, or an own frame as a picture that is stretched over the stage. `theme: 'my-class'` puts a class on the whole stage.
+`frame: 'none'`, or an own frame as a picture that is stretched over the stage (`edge: 2` keeps the figures 2 % away from its sides). `theme: 'my-class'` puts a class on the whole stage.
 **Read it all**: `?story=all`; one moment: `?story=c4:before`, `?story=c4:won:big,r2`. `?story=none` keeps it quiet.

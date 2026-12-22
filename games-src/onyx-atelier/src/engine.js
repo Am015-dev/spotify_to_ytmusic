@@ -4,7 +4,14 @@ var OE = (function () {
   var TOK = ['w', 'u', 'g', 'r', 'k', 'p', 'o'];   // + pearl, gold
   var D = (typeof OD !== 'undefined') ? OD : require('./data.js');
   var CARDS = D.CARDS, ROYALS = D.ROYALS, SPIRAL = D.SPIRAL;
-  var WIN = { pts: 20, crowns: 10, colour: 10 }, HAND = 10, RES = 3;
+  var WIN = { pts: 20, crowns: 10, colour: 10 }, HAND = 10, RES = 3, LIM0 = { win: WIN, hand: HAND, res: RES };
+  // the stop rules of this game (G.rule, story chapters only): win targets, token limit, kept jewels; the defaults when a key is absent
+  function lim(G) {
+    if (!G || !G.rule) return LIM0;
+    var r = G.rule, w = r.win || {};
+    return { win: { pts: w.pts != null ? w.pts : WIN.pts, crowns: w.crowns != null ? w.crowns : WIN.crowns, colour: w.colour != null ? w.colour : WIN.colour },
+      hand: r.hand != null ? r.hand : HAND, res: r.keep != null ? r.keep : RES };
+  }
 
   function rnd(G) { var t = (G.seed = (G.seed + 0x6D2B79F5) | 0); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd(G) * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
@@ -85,7 +92,7 @@ var OE = (function () {
   function mandatory(G) {
     var P = G.pl[G.turn], out = [];
     lines().forEach(function (run) { if (canTake(G, run)) out.push({ t: 'take', cells: run.slice() }); });
-    if (P.res.length < RES) {
+    if (P.res.length < lim(G).res) {
       G.board.forEach(function (t, s) {
         if (t !== 'o') return;
         slots(G).forEach(function (x) { out.push({ t: 'reserve', gold: s, l: x.l, i: x.i }); });
@@ -187,28 +194,47 @@ var OE = (function () {
       if (cr >= 3 && !P.rq1) P.rq1 = 1; else P.rq2 = 1;
       G.pend = { h: 'royal' }; return ev;
     }
-    if (tokens(P) > HAND) { G.pend = { h: 'disc', n: tokens(P) - HAND }; return ev; }
-    var w = winOf(P); if (w) { G.over = { winner: p, how: w }; log(G, p + ' wins ' + w); return ev; }
+    if (tokens(P) > lim(G).hand) { G.pend = { h: 'disc', n: tokens(P) - lim(G).hand }; return ev; }
+    var w = winOf(P, G); if (w) { G.over = { winner: p, how: w }; log(G, p + ' wins ' + w); return ev; }
     G.acted = false; G.refilled = false; G.n++;
     if (G.again) { G.again = false; ev.again = true; } else G.turn = other(p);
     return ev;
   }
-  function winOf(P) {
-    if (points(P) >= WIN.pts) return 'points';
-    if (crowns(P) >= WIN.crowns) return 'crowns';
-    if (COLS.some(function (c) { return colourPts(P, c) >= WIN.colour; })) return 'colour';
+  function winOf(P, G) {
+    var W = lim(G).win;
+    if (points(P) >= W.pts) return 'points';
+    if (crowns(P) >= W.crowns) return 'crowns';
+    if (COLS.some(function (c) { return colourPts(P, c) >= W.colour; })) return 'colour';
     return null;
   }
-  // story chapter start on a fresh game: extra Favours for me, the rival's head start (twist), the rival's play style (pure; story.js calls it)
-  function chapterSetup(G, s, tw, sty) {
-    var i, n;
-    for (i = 0; i < (s.favours || 0); i++) gainFav(G, 0);
-    if (tw && tw.id === 'rival-gems') for (n = 0, i = 0; i < 25 && n < tw.param; i++) { var t = G.board[i]; if (t && t !== 'o' && t !== 'p') { G.pl[1].t[t]++; G.board[i] = null; n++; } }
-    if (tw && tw.id === 'rival-favours') for (i = 0; i < tw.param; i++) gainFav(G, 1);
-    if (tw && tw.id === 'rival-ring') for (i = 0; i < tw.param; i++) {
-      var d = G.decks[0], k = d.findIndex(function (id) { var c = card(id); return c.b && c.b !== 'x' && !c.ab; });
-      if (k >= 0) G.pl[1].cards.push(d.splice(k, 1)[0]);
+  // a level-1 jewel from the deck for each player (n times each): normal colour, bonus 1, no power, cr crowns; the two colours differ
+  function dealStart(G, n, cr) {
+    var k, p, avoid, j;
+    for (k = 0; k < n; k++) for (p = 0; p < 2; p++) {
+      avoid = G.pl[p].cards.map(function (id) { return card(id).b; });
+      if (p === 1) avoid = avoid.concat(G.pl[0].cards.map(function (id) { return card(id).b; }));
+      j = G.decks[0].findIndex(function (id) { var c = card(id); return COLS.indexOf(c.b) >= 0 && !c.ab && c.n === 1 && c.cr === cr && avoid.indexOf(c.b) < 0; });
+      if (j >= 0) G.pl[p].cards.push(G.decks[0].splice(j, 1)[0]);
     }
+  }
+  // story chapter start on a fresh game: the chapter's stop rules (s.rule) for both players, and the rival's play style (pure; story.js calls it)
+  // G.rule keeps only the rules that bind the game play (win, hand, keep, noRoyals); the starting changes are applied here
+  function chapterSetup(G, s, tw, sty) {
+    var rl = (s && s.rule) || {}, R = {}, i, p, k;
+    if (rl.win) R.win = dup(rl.win);
+    if (rl.hand != null) R.hand = rl.hand;
+    if (rl.keep != null) R.keep = rl.keep;
+    if (rl.gold) for (p = 0; p < 2; p++) for (i = 0; i < rl.gold; i++) { k = G.board.indexOf('o'); if (k >= 0) { G.board[k] = null; G.pl[p].t.o++; } }
+    if (rl.board === 9) {
+      var first = D.SPIRAL.slice(0, 9);
+      for (i = 0; i < 25; i++) if (first.indexOf(i) < 0 && G.board[i]) { G.bag.push(G.board[i]); G.board[i] = null; }
+      shuffle(G, G.bag);
+    }
+    if (rl.ring) dealStart(G, rl.ring, 0);
+    if (rl.crownRing) dealStart(G, rl.crownRing, 1);
+    if (rl.fav) for (p = 0; p < 2; p++) while (G.pl[p].fav < rl.fav && G.fav > 0) { G.fav--; G.pl[p].fav++; }   // from the supply only
+    if (rl.royals === 0) { G.royals = []; R.noRoyals = 1; }
+    if (Object.keys(R).length) G.rule = R;
     G.sty = sty ? { 1: sty } : null;
     return G;
   }
@@ -220,15 +246,15 @@ var OE = (function () {
     var f = G.fav + G.pl[0].fav + G.pl[1].fav; if (f !== 3) throw new Error('privileges ' + f);
     var seen = {}, all = [];
     G.decks.forEach(function (d) { all = all.concat(d); }); G.pyr.forEach(function (r) { r.forEach(function (x) { if (x !== null) all.push(x); }); });
-    G.pl.forEach(function (P) { all = all.concat(P.cards, P.res); if (P.res.length > RES) throw new Error('reserve>3'); });
+    G.pl.forEach(function (P) { all = all.concat(P.cards, P.res); if (P.res.length > lim(G).res) throw new Error('reserve>' + lim(G).res); });
     all.forEach(function (x) { if (seen[x]) throw new Error('dup card ' + x); seen[x] = 1; });
     if (all.length !== CARDS.length) throw new Error('cards ' + all.length);
-    if (G.royals.length + G.pl[0].roy.length + G.pl[1].roy.length !== ROYALS.length) throw new Error('royals');
-    if (!G.pend && !G.over) G.pl.forEach(function (P, i) { if (i !== G.turn && tokens(P) > HAND) throw new Error('hand>10'); });
+    if (G.royals.length + G.pl[0].roy.length + G.pl[1].roy.length !== (G.rule && G.rule.noRoyals ? 0 : ROYALS.length)) throw new Error('royals');
+    if (!G.pend && !G.over) G.pl.forEach(function (P, i) { if (i !== G.turn && tokens(P) > lim(G).hand) throw new Error('hand>' + lim(G).hand); });
     return true;
   }
   return { COLS: COLS, TOK: TOK, WIN: WIN, newGame: newGame, validMoves: validMoves, performMove: performMove, sideToAct: sideToAct, legal: legal, clone: clone,
     price: price, goldPay: goldPay, bonus: bonus, bonuses: bonuses, crowns: crowns, points: points, colourPts: colourPts, bestColour: bestColour, tokens: tokens, colourOf: colourOf,
-    card: card, lines: lines, checkInvariants: checkInvariants, chapterSetup: chapterSetup, winOf: winOf, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle };
+    card: card, lines: lines, checkInvariants: checkInvariants, chapterSetup: chapterSetup, winOf: winOf, lim: lim, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle };
 })();
 if (typeof module !== 'undefined') module.exports = OE;

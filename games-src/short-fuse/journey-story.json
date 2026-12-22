@@ -1,0 +1,461 @@
+{
+ "cast": {
+  "you": "You",
+  "brix": "Foreman Brix",
+  "tally": "Tally",
+  "wren": "Wren",
+  "quill": "Vesper Quill",
+  "pike": "Pike",
+  "mole": "The stranger",
+  "crumb": "Mrs Crumb, baker",
+  "suds": "Mr Suds, laundry",
+  "primm": "Miss Primm, teacher",
+  "plank": "Captain Plank",
+  "dot": "Dot, painter",
+  "stamp": "Mr Stamp, customs",
+  "finn": "Finn, fish",
+  "nova": "Professor Nova",
+  "bibi": "Bibi",
+  "bo": "Bo",
+  "dusty": "Mrs Dusty, museum",
+  "bonk": "Bonk the clown",
+  "maestro": "The Maestro"
+ },
+ "scenes": {
+  "open": {
+   "bg": "shop",
+   "cast": "brix@20 you@42",
+   "lines": [
+    "brix: You are new. Good. Stand there and breathe. | brix>mug",
+    "you(oh): Something is ticking on your doorstep! | you!jump",
+    "tally: Number 42 this year. So far: 41 bangs, and nobody hurt. | +tally@78 tally!point",
+    "you: Nobody? What do they do when they go off?",
+    "tally(flat): Soot. Last week, glitter. I still find it in my ears. | tally!shake",
+    "you: Who builds a bomb that only ruins your hair? | you!shrug",
+    "quill: An artist! Vesper Quill, at your service. All my own work! | tally@66 +quill@90 quill>key quill!cheer",
+    "brix(cross): Out, Quill. Everybody else: wires. | brix!point -quill"
+   ]
+  },
+  "r2": {
+   "bg": "harbour",
+   "cast": "you@20 tally@44 pike@70",
+   "lines": [
+    "tally: Suspects. Quill 60 percent, Pike 20, Pike's sandwich 5. | tally!point",
+    "pike(oh): Leave the sandwich out of this! | pike>bun",
+    "you: That is 85. Who are the other 15?",
+    "tally: You. You are new. | tally!hips",
+    "wren: I am going out. Do not wait for me. | pike@62 +wren@86",
+    "you: Where does she go every night? | -wren you!point",
+    "tally(oh): Quill 50, Wren 25. I need a bigger page. | tally!jump",
+    "brix: Eyes on the wires. The harbour is ticking. | +brix@88 brix>mug"
+   ]
+  },
+  "r3": {
+   "bg": "lamp",
+   "cast": "quill@22 you@46 tally@70",
+   "lines": [
+    "quill(sad): I never left one of them. I only bowed. | quill<",
+    "you(oh): You took the blame for 51 bombs?",
+    "quill: The praise! Nobody had clapped for me in twenty years. | quill!hips",
+    "tally(cross): You were 60 percent! My whole page is ruined. | tally!shake",
+    "quill: They are my old practice boxes. Somebody fetches them from the tower, one a night. | quill>key quill!point",
+    "wren(sad): I climb that tower every night. My gran rang the bell, until the clock stopped. | tally@64 +wren@86",
+    "quill(flat): They said I broke it. I said no for a year. Then I bought a hat. | quill!shrug",
+    "you: Then who did break it? | you!point"
+   ]
+  },
+  "r4": {
+   "bg": "square",
+   "cast": "you@16 tally@38 wren@62 brix@84",
+   "lines": [
+    "tally: Fifteen wheels. Fifteen cards. A brown ring on every card. | tally!point",
+    "you: Coffee. Who here drinks coffee?",
+    "wren: Water.",
+    "quill: Applause. | wren@56 +quill@70 quill!cheer",
+    "tally: Every ring is 8 centimetres wide. I measured. Twice. | -quill",
+    "brix: Good work. Back to the wires. | brix>mug",
+    "tally(oh): Eight centimetres. | tally!point",
+    "brix(flat): Why is everybody looking at my mug? | ~brix"
+   ]
+  },
+  "end": {
+   "bg": "tower",
+   "cast": "brix@18 wren@42 you@64 tally@86",
+   "lines": [
+    "wren(oh): That is Gran's bell! She will hear it down at the coast! | wren!jump",
+    "brix(sad): Quill. It was me, that night. I was wrong. | -tally +quill@86 brix!point",
+    "quill(sad): For twenty years I had an answer ready. It was very long.",
+    "quill: I have forgotten it. Is there any coffee left? | brix>mug",
+    "you: You could have just asked us, Brix. On the first day. | you!point",
+    "brix: I could not. So I brought you boxes that only open if you ask each other. | brix<",
+    "quill: They are clapping down there! No, no. It is for you. | quill!point",
+    "tally: One culprit, 100 percent. I hardly know what to do with it. | wren@34 you@52 quill@70 +tally@89 tally!shrug",
+    "you: Wait. What is that ticking?",
+    "tally: A clock. It is only a clock. | tally!laugh"
+   ]
+  }
+ },
+ "stops": {
+  "c1": {
+   "bg": "shop",
+   "foe": "brix",
+   "pre": "open",
+   "cast": "brix@20 you@39 tally@78",
+   "before": [
+    "brix: You see your numbers. They see theirs. Nobody sees them all. | brix!point",
+    "you: So we have to talk to each other?",
+    "brix: Now you know more than most people. | brix!hips"
+   ],
+   "won": [
+    "tally(oh): It stopped. They never stop! | tally!jump",
+    "you: Something fell out. A little brass wheel. | you>wheel"
+   ],
+   "close": "tally(oh): One step left! My heart did 140. | tally!jump",
+   "big": "tally(oh): It stopped, just like that? I had my umbrella up! | tally!jump",
+   "lost": "tally(flat): Soot. That makes 42 bangs. | tally!shake"
+  },
+  "c2": {
+   "bg": "bakery",
+   "foe": "crumb",
+   "cast": "crumb@20 you@39 tally@78",
+   "before": [
+    "crumb: It is ticking in my oven! And I had just put the buns in! | crumb!jump",
+    "tally: Yellow wires have no number. Say yellow only if you hold one. | tally!point",
+    "you: And if I am wrong?",
+    "crumb: Then we are all a cake. | crumb!shrug"
+   ],
+   "won": [
+    "crumb: Saved! One bun each, two for the yellow ones. | crumb>bun",
+    "you: There is a brown ring on this card. Gravy? | you>card"
+   ],
+   "close": "crumb(oh): One more tick and I was a pudding! | crumb!jump",
+   "big": "crumb: So quick! The buns are not even brown. | crumb>bun",
+   "lost": "crumb(sad): Flour. Flour everywhere. The buns say try again. | crumb!shake"
+  },
+  "c3": {
+   "bg": "laundry",
+   "foe": "suds",
+   "cast": "suds@20 you@39 wren@78",
+   "before": [
+    "suds: One red sock, and the whole wash is ruined. I know about red. | suds!shake",
+    "brix: Same here. Point at red and it is over. | -wren +brix@78 brix!point",
+    "you(oh): But I cannot see which one is red!",
+    "brix: No. So look at its neighbours. They stand in order. | brix!hips"
+   ],
+   "won": [
+    "suds: Not one pink shirt! | suds!cheer",
+    "wren: That wheel. My gran had a drawing of one like it. | wren>wheel"
+   ],
+   "close": "suds(oh): That was close. I have gone white, at 90 degrees. | suds!jump",
+   "big": "suds: Clean! Spotless! I would hang it in the window. | suds!cheer",
+   "lost": "suds(sad): Pink foam. Everything is pink. Again, please. | suds!shake"
+  },
+  "n4": {
+   "bg": "school",
+   "foe": "primm",
+   "cast": "primm@20 you@39 pike@78",
+   "before": [
+    "primm: Twelve numbers, four of each. The children counted before they ran. | primm!point",
+    "pike(oh): 48 wires? I only brought six sandwiches! | pike>bun",
+    "brix: Count what is cut. The rest is still somewhere. | -pike +brix@78 brix>mug"
+   ],
+   "won": [
+    "primm: Full marks! Except Mr Pike, who ate the chalk. | primm!point",
+    "tally: Four wheels, and no two are alike. | -pike +tally@78 tally>wheel"
+   ],
+   "close": "primm: A pass, just. See me about the last one. | primm!hips",
+   "big": "primm(oh): Top of the class! I shall need a bigger star. | primm!cheer",
+   "lost": "primm(flat): Ink. On everybody. Sit down and do it again. | primm!hips"
+  },
+  "c4": {
+   "bg": "fire",
+   "foe": "quill",
+   "cast": "quill@20 you@39 tally@78",
+   "before": [
+    "quill: My masterpiece of doubt! Two red marks, and only one is real. | quill!cheer",
+    "you: Which one?",
+    "quill(flat): I would rather not say. | quill!hide",
+    "tally(sly): He does not know. I am writing that down. | tally!point"
+   ],
+   "won": [
+    "brix: You pass. All of you. | -quill +brix@20 brix>mug",
+    "tally: Five cards, five brown rings. It was not gravy. | tally>card"
+   ],
+   "close": "brix(oh): You pass. By a hair. Everybody breathes. | -quill +brix@20",
+   "big": "brix(oh): I have never seen it done that fast. | -quill +brix@20 brix!jump",
+   "lost": "quill: Glitter! Bravo! I had no idea it did that! | quill!cheer"
+  },
+  "n6": {
+   "bg": "pier",
+   "foe": "plank",
+   "pre": "r2",
+   "cast": "plank@20 you@39 tally@78",
+   "before": [
+    "plank: First the mail boat, then the ferry, then me. Always that order! | plank!point",
+    "tally: So are three of the numbers. Two wires of the first, then the second, then the third. | tally!point",
+    "you: And all the others?",
+    "plank: They swim when they like. | plank!shrug"
+   ],
+   "won": [
+    "plank: Off we go! No idea if we are late. | plank!cheer",
+    "plank: The tower says seven. It has said seven for twenty years. | plank!point"
+   ],
+   "close": "plank(oh): The mail got its feet wet, but it is off! | plank!jump",
+   "big": "plank: Smooth as soup! | plank!cheer",
+   "lost": "plank(cross): Seaweed, right up the mast! Same order, once more! | plank!shake"
+  },
+  "n8": {
+   "bg": "customs",
+   "foe": "stamp",
+   "cast": "stamp@20 you@39 tally@78",
+   "before": [
+    "stamp: Every tool needs two papers. One for the tool, one for the paper. | stamp>card",
+    "tally(oh): I like him. | tally!cheer",
+    "you: So a tool opens when two of its number and two of the paper's number are cut?",
+    "stamp: In that order, or the other. | stamp!shrug"
+   ],
+   "won": [
+    "stamp: Approved. I feel something. Is it joy? | stamp!jump",
+    "tally: Here! The tower was rented by V. Quill and... the other name is under a brown ring. | tally>card"
+   ],
+   "close": "stamp(oh): Approved, one second before closing time. | stamp!jump",
+   "big": "stamp: So tidy. May I keep you? | stamp!cheer",
+   "lost": "stamp(flat): Confetti. From my own files. Fill in this form and try again. | stamp>card"
+  },
+  "c5": {
+   "bg": "paint",
+   "foe": "dot",
+   "cast": "dot@20 you@39 wren@78",
+   "before": [
+    "dot: One of the blue numbers fell into the red paint. Oops. | dot!hide",
+    "you: Which number?",
+    "dot: It is on the card. Now it bites like a red one. | dot>card",
+    "wren: Then nobody says that number. All night. | wren!point"
+   ],
+   "won": [
+    "dot: Not a drop spilled! | dot!cheer",
+    "wren: This ring is not paint. It is coffee. | wren>card"
+   ],
+   "close": "dot(oh): I painted my own nose, that is how close it was! | dot!jump",
+   "big": "dot: Beautiful! I will name a blue after you. | dot!cheer",
+   "lost": "dot(oh): Oh! We are all green now. It suits you. | dot!point"
+  },
+  "c6": {
+   "bg": "fish",
+   "foe": "finn",
+   "cast": "finn@20 you@39 pike@78",
+   "before": [
+    "finn: Fresh fish! Caught this morning! | finn>fish",
+    "pike(flat): That fish has a beard. | pike!point",
+    "finn(sly): All right. One of you fibs tonight as well. Those tags say what a wire is not. | finn!shrug",
+    "you: Then even a fib is a clue."
+   ],
+   "won": [
+    "finn(sad): Fine. The fish is from Tuesday. | finn>fish",
+    "finn: But I saw him! A big coat and a false nose, going to the lighthouse! | finn!point"
+   ],
+   "close": "finn(oh): Phew. I nearly told the truth there. | finn!jump",
+   "big": "finn: You see right through me! | finn!laugh",
+   "lost": "finn: That is only a little fish smell. It goes away. By spring. | finn!shrug"
+  },
+  "c7": {
+   "bg": "lamp",
+   "foe": "mole",
+   "cast": "tally@14 you@38 wren@62 pike@86",
+   "before": [
+    "tally: I counted us on the stairs. We are one too many. | tally!point",
+    "you(oh): Somebody here wears a false face?",
+    "tally: And follows a secret rule. Watch who plays oddly, then accuse. | tally!hips",
+    "pike: I always play oddly. | pike>bun",
+    "wren(flat): Do not look at me. | ~wren"
+   ],
+   "won": [
+    "you: You there! Take off that nose! | -wren +mole@62 you!point",
+    "quill(oh): Ow! Yes, it is me. But I came to catch him too! | -mole +quill@62 quill!jump"
+   ],
+   "close": "you(cross): Got you, just in time! Off with that nose! | -wren +mole@62 you!point",
+   "big": "tally: I had you at the first wire. Nose off, please. | -wren +mole@62 tally!point",
+   "lost": "mole(sly): Feathers! And nobody looked at me once. | -wren +mole@62 mole!shrug"
+  },
+  "n11": {
+   "bg": "museum",
+   "foe": "dusty",
+   "pre": "r3",
+   "cast": "dusty@20 you@39 quill@78",
+   "before": [
+    "dusty: Do not touch the ones with an X. No tools, no probes. Museum rules. | dusty!point",
+    "you: And they are out of order!",
+    "dusty: Somebody moved them a hundred years ago. We never dared to ask. | dusty!hide"
+   ],
+   "won": [
+    "dusty: Not a scratch! Look, an old photo. The tower crew. | dusty>card",
+    "quill: That is me, with hair! The other man is a blur. He never could stand still with a cup. | quill!point"
+   ],
+   "close": "dusty(oh): Careful! I aged a whole century! | dusty!jump",
+   "big": "dusty: Lovely. We shall put you in a glass case. | dusty!cheer",
+   "lost": "dusty(flat): Dust. Well, it is a museum. Again. | dusty!shrug"
+  },
+  "n12": {
+   "bg": "roof",
+   "foe": "nova",
+   "cast": "nova@20 you@39 wren@78",
+   "before": [
+    "nova: One beam! It asks the whole sky one question at a time! | nova!point",
+    "you: And we ask the wires?",
+    "nova: Exactly! It turns up a number, all say yes or no, and you pick who cuts. | nova!cheer",
+    "wren: Yes or no. I like that. | wren!shrug"
+   ],
+   "won": [
+    "nova: There, in the beam! Somebody with a box, walking very slowly! | nova!point",
+    "wren: He was not looking for anybody. He was trying not to spill. | wren!shrug"
+   ],
+   "close": "nova(oh): Saved by one star! | nova!jump",
+   "big": "nova: Brilliant! I mean it. I measured it. | nova!cheer",
+   "lost": "nova: Stardust. Real stardust! Do it again! | nova!cheer"
+  },
+  "n13": {
+   "bg": "hall",
+   "foe": "bibi",
+   "cast": "bibi@14 bo@32 you@58 tally@84",
+   "before": [
+    "bibi: Even. | bibi!wave",
+    "bo: Odd. | bo!wave",
+    "you: Do they ever say anything else?",
+    "tally: No. And neither do the tags tonight. Odd or even, that is all. | tally!shrug"
+   ],
+   "won": [
+    "bo: Odd. | bo!cheer",
+    "bibi: He means thank you. He has wanted to say that for nine years. | bibi!hug"
+   ],
+   "close": "bibi(oh): Even I was scared. | bibi!jump",
+   "big": "bo: Odd! Odd! Odd! | bo!cheer",
+   "lost": "bibi(sad): A sad trombone. For a week. | bibi!shake"
+  },
+  "n14": {
+   "bg": "circus",
+   "foe": "bonk",
+   "cast": "bonk@20 you@39 brix@78",
+   "before": [
+    "bonk: New rule! Everybody hops on one leg! | bonk!jump",
+    "you: And when we finish a number?",
+    "bonk: New rule! | bonk!cheer",
+    "brix(cross): I cannot stand clowns. | brix>mug"
+   ],
+   "won": [
+    "bonk: Brixie! You used to laugh here, you and the man with the hat! | bonk!point",
+    "brix(flat): Wrong Brix. | ~brix brix>mug"
+   ],
+   "close": "bonk(oh): That was not funny. I nearly fell off my shoes! | bonk!jump",
+   "big": "bonk: Again! Again! No? | bonk!cheer",
+   "lost": "bonk: Custard pie! Everybody wins! No? | bonk!cheer"
+  },
+  "n15": {
+   "bg": "stage",
+   "foe": "maestro",
+   "cast": "quill@16 you@42 maestro@74",
+   "before": [
+    "quill: My Maestro! He starts where others stop: the curtain is almost down. | quill!point",
+    "you: So one slip, and it falls?",
+    "quill: On us! But finish the numbers on his cards, and up it goes a little. | quill!cheer",
+    "maestro: Tick. | maestro!jump"
+   ],
+   "won": [
+    "quill: Look, he bows! At last somebody does it for me! | maestro!shrug quill!cheer",
+    "you: Behind the curtain. A mug, and it is still warm. | you>mug"
+   ],
+   "close": "quill(oh): The curtain touched my hat! | quill!jump",
+   "big": "quill: What a show! Encore! | quill!cheer",
+   "lost": "maestro: Tock. | maestro!cheer"
+  },
+  "c9": {
+   "bg": "square",
+   "foe": "brix",
+   "pre": "r4",
+   "cast": "brix@20 you@39 tally@78",
+   "before": [
+    "tally: One of the foreman's wires sits backwards. We all see it. He cannot. | tally!point",
+    "you: Brix. Everybody can see it. Only you cannot. | you!point",
+    "brix(flat): Then tell me. | brix<"
+   ],
+   "won": [
+    "brix(sad): It was me. Every box, every night. | brix<",
+    "wren(oh): You? | -tally +wren@78 wren!jump"
+   ],
+   "close": "brix(sad): Enough. It was me. Every box. | brix!shake",
+   "big": "brix(sad): You are too good at this. Yes. It was me. | brix!shrug",
+   "lost": "brix(flat): Soot. Good. Leave it there. | brix!hide"
+  },
+  "n17": {
+   "bg": "yard",
+   "foe": "brix",
+   "cast": "brix@20 you@39 quill@78",
+   "before": [
+    "you: Why do you never cut a wire yourself, Brix? | you!point",
+    "brix(sad): Look at my hands. Three years they have been shaking. | brix!shake",
+    "brix: No tools for me. And if I miss, it is over. | brix<",
+    "you: Then we help you not to miss."
+   ],
+   "won": [
+    "brix: One lesson in every box. You do not need me now. | brix!shrug",
+    "you: Lessons for what? | you!point"
+   ],
+   "close": "brix(oh): I cut one. Did you see? I cut one! | brix!jump",
+   "big": "brix: Steady as a rock. All of us. | brix!cheer",
+   "lost": "brix(sad): My miss. That was my miss. There, I said it. | brix!shake"
+  },
+  "n18": {
+   "bg": "stairs",
+   "foe": "wren",
+   "cast": "wren@20 you@62 tally@86",
+   "before": [
+    "wren: No lamps in here. I know every step. | wren!point",
+    "tally(oh): The tags lie beside the wires! I am to remember that? Without a list?",
+    "wren: Hold my sleeve. I never said that to anybody before. | tally@38"
+   ],
+   "won": [
+    "tally(oh): I remembered it! All of it! In my head! | tally!jump",
+    "wren: The door still says it. Quill and Brix. | wren!point"
+   ],
+   "close": "wren(oh): Mind the last step. It is not there. | wren!jump",
+   "big": "wren: You climb like a cat. | wren!cheer",
+   "lost": "wren(flat): Bats. Only bats. Hold on tighter. | wren!shake"
+  },
+  "c8": {
+   "bg": "clock",
+   "foe": "quill",
+   "cast": "quill@16 you@40 brix@64 wren@88",
+   "before": [
+    "quill(sad): Seven o'clock. The minute he cut one wire too early. | quill!point",
+    "brix(sad): I was not sure. I did not ask. I said, I know. | brix<",
+    "you: Then the sevens wait. All four, together, at the very end. | you!point"
+   ],
+   "won": [
+    "wren(cross): Twenty years, Brix. One word would have done. | wren!hips",
+    "brix(sad): I had it ready every morning. Then I had coffee instead. | brix<"
+   ],
+   "close": "wren(cross): That close, again! And for twenty years, not one word. | wren!hips",
+   "big": "wren(cross): You see? It is easy when you ask. Twenty years, Brix. | wren!hips",
+   "lost": "quill(flat): Seven again. I know this feeling. | quill!shrug"
+  },
+  "c10": {
+   "bg": "clock",
+   "foe": "clock",
+   "cast": "quill@14 brix@34 you@58 wren@84",
+   "before": [
+    "quill: The clock itself. It is not my box, and it is not his. | quill!point",
+    "you: What happens if we get it wrong?",
+    "quill(flat): It stays seven o'clock. For ever.",
+    "brix: Every number you finish wakes another rule. You know them all by now. | brix!point",
+    "wren: Everybody breathes. | wren!point"
+   ],
+   "won": [
+    "wren: Listen. | wren!point",
+    "you(oh): One minute past seven! | you!jump"
+   ],
+   "close": "brix(oh): Nobody move. Listen. | brix!point",
+   "big": "quill(oh): I built it, and I have never seen it go like that! | quill!jump",
+   "lost": "brix: Still seven. Everybody breathes. Again. | brix!point",
+   "post": "end"
+  }
+ }
+}
