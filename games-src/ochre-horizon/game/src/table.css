@@ -187,3 +187,4 @@ body.tall .n4 .rm{padding:3px;gap:4px;border-left-width:4px!important}body.tall 
 .bx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,220,150,.2)}.bx .seg{flex-wrap:nowrap}
 body.tall .bx{flex-wrap:wrap}
 .card.opener,.mini.opener,.mp.opener{--k:#8a55c8}.cost.gift{padding:0;display:grid;place-items:center}.cost.gift .gl{width:1.2em;height:1.2em}
+.gb.sis{background:#c9962f}.sisc{display:flex;align-items:center;gap:4px;width:auto!important;font-weight:700}.sisc svg{width:36px;height:36px;display:block}.sisc.chg svg{filter:drop-shadow(0 0 5px #ffd76a)}.sisb{cursor:pointer}

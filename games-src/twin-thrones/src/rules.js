@@ -123,11 +123,10 @@
         row('sci-law', 'Law', 'Only on the Code of Law token.'),
         ['line', 'A pair earns a progress token, six different ones win.']] },
       { id: 'about', title: 'About this version', blocks: [
-        ['line', 'This is the base game, complete: 73 cards, 12 wonders, 10 tokens.'],
-        ['line', 'The two published expansions (one with gods, one with a senate) are not in.'],
-        ['line', 'Names, pictures and story are ours.'],
-        ['line', 'The costs of most wonders could not be checked against the printed cards.']] }
-    ];
+        ['line', 'The base game is complete: 73 cards, 12 wonders, 10 tokens.'],
+        ['line', 'The add-on boxes are off until you switch them on. Each has its own pages in this book.'],
+        ['line', 'Names, pictures and story are ours.']] }
+    ].concat(TT_BOXUI.pages());
   };
   GXR.init({ key: 'twin-thrones', title: 'Rules', pages: PAGES, drawer: 'rulesd',
     colors: { paper: '#fbf0d6', ink: '#2b1d0e', soft: '#5a4424', line: '#d9c08c', head: '#2b1d0e', headInk: '#ffe9b0', go: '#f2c230', goInk: '#2b1d0e' } });

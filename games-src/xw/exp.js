@@ -218,7 +218,7 @@ function exDoAction(s,act,arg,rec,k){
   if(act==='SB'){const t=ship(arg);if(!t)return false;rec();mark('sab');const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} sabotages ${sname(t)} (${f}).`);if(f==='hit'||f==='crit'){const down=t.dmg.filter(x=>!x.up);const x=down[rnd(down.length)];if(x){x.up=true;x.r=G.round;lg(t.side,`${sname(t)}: ${DAMAGE[x.c].n} flips faceup.`);critNow(t,x,true,()=>{if(t.alive&&hullDmg(t)>=t.hull)destroy(t,`${sname(t)} is destroyed!`);k()});return true}}k();return true}
   return false}
 function aiWantsRedline(s){return enemiesOf(s).some(e=>within(e,s,3))}
-// ---- start of combat: Quill Marren, Pack Tactics, Kellan Stroud, Colonel Varek [#29] ----
+// ---- start of combat: Tomas Brink's guard (once per game), Quill Marren, Pack Tactics, Kellan Stroud, Colonel Varek [#29] ----
 function exStartCombat(k){for(const s of alive())s.flags.psT=null;
   seqEach(psOrder(false),(s,nx)=>{if(!s.alive)return nx();const H=isHuman(s.side);
     const quill=n2=>{if(!pilotHas(s,'quill'))return n2();const fr=friendsOf(s).filter(o=>within(o,s,3));if(!fr.length)return n2();
@@ -235,7 +235,10 @@ function exStartCombat(k){for(const s of alive())s.flags.psT=null;
       if(H){const opts=[];for(const f of fr)for(const w of ['tl','tl2'])if(s[w])opts.push({k:f.id+'|'+w,l:`${f.name} gets the lock on ${ship(s[w]).name}`});opts.push({k:'-',l:'Keep my locks'});
         return ask(s.side,'varek',s.name,'You may assign 1 of your target locks to a friendly ship at range 1 that has none.',opts,a=>{if(a==='-')return give(null);const [f,w]=a.split('|');give(ship(f),w)})}
       give(fr[0],'tl')};
-    quill(()=>pack(()=>kellan(()=>varek(nx))))},()=>k())}
+    const brink=n2=>{if(!pilotHas(s,'brink')||s.guardUsed)return n2();const fr=friendsOf(s).filter(o=>within(o,s,1));if(!fr.length)return n2();
+      const set=y=>{if(y){s.guardUsed=true;s.flags.guard=true;mark('brink');lg(s.side,`${sname(s)} stands guard this round: friends at range 1 are covered.`)}n2()};
+      if(H)return ask(s.side,'brink',s.name,'Stand guard this round? An enemy that could attack you cannot attack your friends at range 1. Works once per game.',[{k:'y',l:'Stand guard'},{k:'n',l:'Not now'}],a=>set(a==='y'));set(aiBrink(s,fr))};
+    brink(()=>quill(()=>pack(()=>kellan(()=>varek(nx)))))},()=>k())}
 // ---- weapons and dice ----
 // "Snapshot Eye" (Deadeye): an Attack (target lock) weapon may use focus instead; "Hex" stops attackers spending focus, so neither a
 // focus-cost weapon nor paying a lock cost with focus works against him [#18]
