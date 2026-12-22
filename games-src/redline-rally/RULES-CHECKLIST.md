@@ -42,7 +42,7 @@ Tags: [CORE] must match the original. [EXT] house extension, not in the original
 25. [CORE] Cooldown only takes heat cards out of the hand (never from the discard pile or deck).
 
 ## Adrenaline
-26. [CORE] The last car to move gets +1 speed (adrenaline). It is optional: the car skips it when it would cost more corner heat.
+26. [CORE] The last car to move gets +1 speed (adrenaline). It is optional and the driver chooses it in the reaction step, in any order with cooling and boost.
 27. [CORE] The last car to move gets +1 cooldown, also in gears 3 and 4.
 28. [CORE] With fewer than 5 cars only the last car gets it; with 5 or more, the last two.
 29. [CORE] The adrenaline +1 counts as speed for corner checks (W496 fix: it used to be ignored at corners).

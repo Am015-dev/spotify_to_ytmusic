@@ -21,6 +21,13 @@ SCENARIOS.volcano={ref:'scen-4',n:'The Smoking Mountain',no:4,rounds:8,spaces:IS
   finds:[{n:'Faded Shrine Chart',x:'When we search a shrine: draw 1 card less.',hold:'shrineChart'},{n:'Robber’s Notebook',x:'When a trap card comes: it does nothing.',hold:'skipTrap'},{n:'Pitch Torch',x:'When a creature card comes: it does nothing.',hold:'skipCreature'},{n:'Old Sailcloth',x:'In the evening: ignore 1 rain cloud.',hold:'skipRain'}],
   invs:{ladder:{n:'Rope Ladder',kind:'scen',it:['rope'],x:'An extra pawn for searching shrines, every round.'},skiff:{n:'Skiff',kind:'scen',it:['rope'],r:{wood:4},x:'When all lands and shrines are explored: we sail away and win.'}},
   book:'ash',totem:'shrine'};
+// sheet 5. Published: goal, rounds, no weather, starting items, the hidden tile, the four villages and what they cost, strengths, the raid, finds, what the two inventions do.
+SCENARIOS.raiders={ref:'scen-5',n:'The Raiders’ Island',no:5,rounds:9,spaces:ISLE10,start:8,startTile:8,fort:6,fortTile:4,fortDay:4,fixedItems:['rum','pipe'],
+  ours:['the Ballista costs 2 wood and the Canoe needs a beach (the print of the sheet is too small to be sure)'],
+  x:'Raiders live here and will not leave us alone. On day 4 we find their fort. It has strength 21, and 3 less for each of their villages we burn. Attack with two pawns: the leader loses 1 life for each point our weapon is weaker. Burn the fort and live to the end of that day.',
+  wx:{},finds:[{n:'Soothing Salve',x:'Heal 1 wound.',ops:[['heal','choose',1]]},{n:'Bush Knife',x:'Weapon +1.',ops:[['weapon',1]]},{n:'Dart Pipe',x:'+2 weapon for one fight.',hold:'dart'},{n:'Carved Island Map',x:'Look at the next 3 lands and put them in any order.',ops:[['orderTiles']]}],
+  invs:{ballista:{n:'Ballista',kind:'scen',it:['rope'],r:{wood:2},x:'Weapon +1. With a shelter also palisade +2.'},canoe:{n:'Canoe',kind:'scen',t:'beach',r:{wood:1},x:'When we explore, we see two lands and take one.'}},
+  book:'raid',totem:'village'};
 CHARS.ada={n:'Ada',die:11,arrows:[],inv:null,npc:1,skills:[]};
 ITEMLIKE.sc_pistol={uses:1};ITEMLIKE.sc_powder={uses:1};
 const PILE_CUM=[1,3,6,10,15];
@@ -100,6 +107,7 @@ SCEN.volcano={
     lg(`Lava takes ${L.length===1?'one more place':L.length+' more places'} of the island.`,'bad');fx('event');
     if(L.includes(G.camp.pos)){G.over={win:false,why:'The lava reached our camp.'};lg('The camp burns. The castaways have lost.','bad');fx('lose')}},
   book(){const o=ashCandidates();if(o.length)push({f:'fn',k:'ashPick',n:Math.min(2,o.length)})},
+  note(p){return G.map[p].down?'':lavaDay(p)<99?` Lava comes here on day ${lavaDay(p)}.`:' Lava never comes here.'},
   mustMove(){return lavaDay(G.camp.pos)===G.round+1},
   aiMove(){if(!this.mustMove())return null;const o=MAP[G.camp.pos].adj.filter(p=>tileAt(p)&&!G.map[p].fog);const on=p=>Math.max(lavaDay(p),...MAP[p].adj.filter(q=>tileAt(q)).map(q=>lavaDay(q)-.5));return o.sort((a,b)=>on(b)-on(a)||tileAt(b).src.length-tileAt(a).src.length)[0]},
   exploreWorth(p){const [t]=this.need();const way=mustNext(p);return (G.stats.explored<t?3.5:0)+(lavaDay(p)===G.round+1?1.5:0)+(way?lavaDay(G.camp.pos)-G.round<=1?22:lavaDay(G.camp.pos)-G.round===2?12:4:0)},
@@ -114,6 +122,40 @@ function ashCandidates(){return G.map.filter(m=>SCENARIOS[G.scen].spaces.include
 function ashHarm(p){const m=G.map[p],t=tileAt(p);if(m.down)return 0;if(p===G.camp.pos)return 1;return (t?t.src.length+(isShrine(p)&&!G.sc.shrines.includes(p)?4:0):3)+(lavaDay(p)>G.round+1?1:0)}
 FN.ashPick=fr=>{if(!fr.n)return;const o=ashCandidates().sort((a,b)=>ashHarm(a)-ashHarm(b)).map(p=>({l:`Place ${p+1}`,frames:[{f:'fn',k:'ashPut',p,n:fr.n-1}],pos:p}));ask('team',`Ash falls on ${fr.n===2?'2 places':'1 more place'}: work there takes 1 more pawn. Where?`,o,{kind:'ash'})};
 FN.ashPut=fr=>{G.map[fr.p].ash=1;lg(`Ash falls on place ${fr.p+1}.`,'bad');push({f:'fn',k:'ashPick',n:fr.n})};
+// ---------- sheet 5: villages in the order they are found, the fort on its own place ----------
+const vilAt=p=>(G.sc.vil||[]).find(v=>v.p===p);
+const liveAt=p=>{const v=vilAt(p);return !!(v&&!v.burnt)||p===G.sc.city&&!G.sc.cityDown};
+// 4 + every totem that can be seen: villages that stand, the fort, and a fifth totem without a village
+function vilStr(){return 4+G.map.filter(m=>{const t=tileAt(m.id),v=vilAt(m.id);return t&&t.totem&&!(v&&v.burnt)}).length}
+const fortStr=()=>21-3*G.sc.burnt;
+const attackSpec=n=>{const city=n==='city',pos=()=>city?G.sc.city:(G.sc.vil[n-1]||{p:null}).p,str=()=>city?fortStr():vilStr();
+  return {n:city?'Attack the fort':'Attack village '+n,short:city?'Fort':'Village',as:'hunt',dice:null,need:2,tile:1,icon:city?'fort':'hut',pos,shown(){return pos()!=null&&liveAt(pos())},
+    gives(){const s=str(),d=Math.max(0,s-G.weapon);return `Strength ${s} against our weapon ${G.weapon}: ${d?`the leader loses ${d} life`:'nobody gets hurt'}. ${city?'Burn it and live until night: we win.':'Then the fort is 3 weaker, and their raids hurt less.'}`},
+    worth(){const s=Math.max(0,str()-G.weapon),l=Math.max(...living().map(c=>CHARS[c.k].die-c.w));return l-s<2?0:city?60:G.round>=G.rounds?0:16-s*2.4},
+    why(){if(pos()==null)return city?'hidden until day 4':'no village found yet';if(!liveAt(pos()))return 'already burnt';if(dist(G.camp.pos,pos())>=99)return 'no path to it';return null},
+    loss(){return Math.max(0,str()-G.weapon)},
+    win(ctx){push({f:'fn',k:'fight',beast:{n:city?'the raiders’ fort':'the raiders’ village',str:str()},who:ctx.actor,ctx},{f:'fn',k:'burn',n})}}};
+FN.burn=fr=>{if(fr.n==='city'){G.sc.cityDown=G.round;lg('The fort burns! If we all live until morning, we have won.','big');fx('build');return}const v=G.sc.vil[fr.n-1];v.burnt=1;G.sc.burnt++;lg(`Village ${fr.n} burns. The fort now has strength ${fortStr()}.`,'big');fx('build')};
+FN.raidMove=fr=>{if(MAP[G.camp.pos].adj.some(campCan)){push({f:'fn',k:'moveCamp',forced:1});return}
+  if(G.camp.shelter){G.camp.shelter=false;G.camp.roof=0;G.camp.pal=0;lg('We cannot move the camp: the raiders tear down shelter, roof and palisade.','bad')}else{lg('We cannot move the camp and have no shelter to hide in.','bad');for(const c of living())wound(c,2,'the raiders')}};
+SCEN.raiders={
+  setup(){const S=SCENARIOS.raiders;setIsle(S.start,S.startTile,[S.fortTile]);G.map[S.fort].down='fort';G.items=S.fixedItems.map(k=>({k,uses:2}));G.sc={vil:[],burnt:0,totemN:0,city:null,cityDown:0}},
+  goal(){return `Villages burnt ${G.sc.burnt}/${G.sc.vil.length} found. Fort: ${G.sc.city==null?'found on day 4':'strength '+fortStr()+', weapon '+G.weapon}`},
+  roundStart(){const S=SCENARIOS.raiders;if(G.round!==S.fortDay)return;const m=G.map[S.fort];m.down=false;m.tile=S.fortTile;m.fort=1;G.sc.city=S.fort;lg(`We see the raiders’ fort: strength ${fortStr()}.`,'big');fx('event')},
+  slowAt(p){return liveAt(p)},campBan(p){return liveAt(p)},
+  book(){const n=Math.max(0,3-G.sc.burnt);lg('The raiders attack the camp!','bad');if(n)for(const c of living())wound(c,n,'the raiders');push({f:'fn',k:'raidMove'})},
+  totem(pos,ctx){const n=++G.sc.totemN;if(n>4){lg('Another totem of the raiders. There is no village here, but it makes the others stronger.','bad');return}
+    G.sc.vil.push({p:pos,n});lg(`A raider village, number ${n}!`,'bad');const w=n<4?1:has('medicine')?1:3;if(ctx.actor!=null&&ctx.actor>=0)wound(P(ctx.actor),w,'the raiders');else if(ctx.actor===-1)friWound(w);
+    if(n>1){const o=[['wood',G.res.wood],['food',food()]].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(([k])=>({l:`Lose 1 ${k}`,ops:[['lose',k,1,true]],ctx}));if(o.length)ask(ctx.actor>=0?ctx.actor:'team','The raiders steal from us. What do they take?',o,{kind:'pick'})}},
+  made(k){if(k==='ballista'){weapon(1);if(hasShelter())roofPal('pal',2)}},
+  soon(){const r=G.round;if(r<4)return r===3?'Tomorrow we find the fort. Do we have a path to it?':'We find the fort on day 4. Make weapons until then.';const s=fortStr()-G.weapon;return s>0?`The fort is ${s} stronger than our weapon. ${10-r===1?'Last day':10-r+' days left'}.`:'Our weapon is enough for the fort. Attack!'},
+  tonight(add){for(const a of planned(isAttack)){const n=SPEC(a.tgt).loss(),c=a.pw.map(pawnInfo).find(p=>p&&p.c!=null);if(c)add('attack',n?'bad':'ok',n?`${SPEC(a.tgt).n}: the ${P(c.c).nm} loses ${n} of ${CHARS[P(c.c).k].die-P(c.c).w} life.`:`${SPEC(a.tgt).n}: our weapon is enough.`,n,'s_'+a.tgt)}},
+  note(p){const v=vilAt(p);if(p===SCENARIOS.raiders.fort)return G.sc.city==null?'':` The raiders’ fort: strength ${fortStr()}. Work here takes 1 more pawn, and we cannot camp here.`;return !v?'':v.burnt?' The village here is burnt.':` Raider village ${v.n}: strength ${vilStr()}. Work here takes 1 more pawn, and we cannot camp here.`},
+  exploreWorth(p){return (dist(G.camp.pos,SCENARIOS.raiders.fort)>=99?1.5:0)+(G.sc.vil.length<4?1:0)},
+  weaponWorth(){return hasShelter()||G.round>2?5:1},invWorth(k){return ({knife:6,sling:7,bow:9,spear:9,ballista:4,rope:3})[k]||0},
+  score(g){return g.sc.burnt*34+Math.max(0,g.weapon-5)*5+g.weapon*2+(g.sc.cityDown?900:0)},
+  endRound(){if(G.sc.cityDown)win('The fort is ash and the raiders are gone. The island is ours until a ship comes.')},
+  specials:Object.assign({},...[1,2,3,4].map(n=>({['v'+n]:attackSpec(n)})),{city:attackSpec('city')})};
 function win(why){if(G.over)return;G.over={win:true,why};lg(' '+why,'big');fx('win')}
 function fogCandidates(){return G.map.filter(m=>!m.fog&&!m.down).map(m=>m.id)}
 FN.fogPick=fr=>{if(!fr.n)return;const o=fogCandidates().sort((a,b)=>fogHarm(a)-fogHarm(b)).map(p=>({l:`${tileAt(p)?'Tile '+tileAt(p).no+' ('+tileAt(p).terr+')':'Unexplored space '+p}${p===G.camp.pos?' — the camp!':''}`,frames:[{f:'fn',k:'fogPut',p,n:fr.n-1}],pos:p}));

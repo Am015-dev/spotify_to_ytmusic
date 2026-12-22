@@ -55,3 +55,5 @@ Drawn by `art/drawn/draw.py` (svg) and `render.js` (webp into `games/shipwreck-i
 | `media/hex-crater.webp` | 512x444 | Inked adventure-map painting, a smoking volcano with three lava streams rising from dense jungle, warm dusty sky, same line work as hex-mountains, no text |
 | `media/hex-lava.webp` | 512x444 | Seen from above: black cracked rock with glowing orange lava rivers and burnt tree stumps, inked outlines, fills the frame, no text |
 | `media/goal-volcano.webp` | 512x512 | Two castaways in a small sailing skiff leave a tropical island while its volcano smokes and glows at dusk, inked adventure-book painting, no text |
+| `media/hex-fort.webp` | 512x444 | Seen from slightly above: a wooden palisade fort with two watch towers, thatched huts, a carved totem and a red flag in a jungle clearing, inked outlines, same line work as hex-hills, no text |
+| `media/goal-raiders.webp` | 512x512 | A palisade fort of island raiders at night, camp fire, two carved totems, a red flag, moon over dark jungle, nobody in sight, inked adventure-book painting, no text |

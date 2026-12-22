@@ -23,7 +23,7 @@ def one(s):
 with ThreadPoolExecutor(8) as ex: print('\n'.join(ex.map(one, slugs)))
 print('\nWENT LIVE BY ITSELF in the last 24 h (every push that touches games/ is published):')
 print(git('log', BR, '--no-merges', '--since=24 hours ago', '--date=format:%d %b %H:%M', '--format=%h %ad %s', '--shortstat', '--', 'games/')[:1800] or 'nothing')
-print('\nSIDE BRANCHES (unfinished work saved):', git('ls-remote', '--heads', 'origin', 'work/*') or 'none')
+print('\nSIDE BRANCHES (unfinished work saved):', git('ls-remote', '--heads', 'origin', 'saved/*') or 'none')
 def up(p):
     try: urllib.request.urlopen('http://localhost:%d' % p, timeout=4); return 'up'
     except urllib.error.HTTPError: return 'up'

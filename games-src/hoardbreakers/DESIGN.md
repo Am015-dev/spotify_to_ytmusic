@@ -79,3 +79,17 @@ Staged first game (Easy): 79 % of 200.
 
 Is "tile or stay" a real question (3.12)? `node choice.js`: 27 real turns, both answers played to the end 24 times. 21 turns were close (12 points or less), 2 times a tile
 was clearly better, 4 times staying.
+
+## The way in, built 22 Dec
+Title > Play (camp, the adventure chosen last) or The mountain (journey) > a place's card > Go here > camp > the story > the table > what became of it > the mountain.
+| Screen | Where | What lies on it |
+|---|---|---|
+| The mountain | `journey()`, `HB2.map`, `HB2.PLACES` | a cut through the mountain, 13 drawn places on one road, wooden signs; three open, one more with every win; my team stands at the next place |
+| A place | `placeCard()`, `HB2.place` | its picture, goal, rule, what an earlier choice brings, what opens it |
+| The camp | `setup()`, `HB2.camp` | five heroes at the mine, my five cards in the hand, the other five on the rug; a touch on one, a touch on a lit one, they change places |
+| The story | `tale()` before, `hear()` in the rooms, `over()` after | speakers: `D.FOLK`, villains, heroes; texts `D.ADV[k].says`, each once a game (`G.said`) |
+| The choice | `over()`, `HB2.fate` | two drawn answers; kept in `hb_way.gifts`, shown on the map, on the place's card and in the story where it counts |
+| Level 2 | `deal()` | the new cards rise above the hand |
+Saved: `hb_way` = {done, gifts, at}, `hb_team` = {lvl, seats, decks}. Things on tiles: `HB2.thingOf(marker)`; the button is the small round middle, the picture round it takes no touch.
+A class name of a screen must not be one the table already uses (`.land` pushed every new tile out of its place, 22 Dec): `play-test.js` now checks the floor after every tap.
+Tests: `node way-test.js` (the way in, four sizes), `FILM=<folder> node play-test.js <phone|laptop> <adventure> <seed>` (over the mountain to the end, a picture every fourth tap).

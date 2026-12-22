@@ -262,6 +262,21 @@ D.ADV = {
     tune: { easy: { at: [3, 5], noise: 9, hp: [4, 5, 7, 8, 9] }, normal: { at: [4, 6], noise: 8, hp: [6, 6, 7, 8, 9] }, hard: { at: [4, 6], noise: 7, hp: [5, 6, 7, 8, 9] } },
     before: ['The Red One turns in its sleep, and every noise counts.', 'Go down and end it, before it comes up.'], after: 'The bell rings over Emberhold, and this time nobody is afraid.', lost: 'It goes back to sleep. For now.' }
 };
+// ---- the voices of each place: who tells it before we go in, and what is said once in the rooms (first step, third tile, first thing, half way, the tile we look for, the villain)
+D.FOLK = { odile: 'Odile, the mayor', tam: 'Tam', miner: 'Tam\'s father' };
+D.ADV.bell.says = { teller: 'odile', in: ['hero', 'The tower is so quiet without it.'], mid: ['hero', 'Scratches on the floor. Somebody dragged a heavy thing this way.'], foe: ['chief', 'Mine! The man in the good coat paid me to take it.'] };
+D.ADV.tails.says = { teller: 'odile', in: ['odile', 'One silver for a tail. I count them myself.'], mid: ['hero', 'Cart tracks, down to the old shafts. None come back.'], half: ['odile', 'Halfway. My purse can feel it.'] };
+D.ADV.miners.says = { teller: 'tam', in: ['tam', 'My father hums when he works. Listen for it.'], mid: ['hero', 'This door was barred from outside. Somebody wanted them to stay.'], thing: ['miner', 'Tam sent you? Then I can still walk.'] };
+D.ADV.toll.says = { teller: 'odile', in: ['captain', 'Everybody pays. Heroes pay twice.'], mid: ['hero', 'His book: forty names, all miners, all crossed out.'], foe: ['captain', 'You broke my doors. That goes on the bill.'] };
+D.ADV.kettle.says = { teller: 'odile', in: ['hero', 'It smells of soup. Why does soup need sulphur?'], mid: ['witch', 'Come closer, dears. The brew wants salt.'], foe: ['witch', 'The captain paid for my pots. The dragon pays for the rest.'] };
+D.ADV.larder.says = { teller: 'odile', in: ['hero', 'Softly. He hears a crumb fall.'], thing: ['hero', 'This sack is still warm. It is the brew.'], foe: ['ogre', 'Grub smells visitors. Visitors are dinner.'] };
+D.ADV.smoke.says = { teller: 'miner', in: ['hero', 'The stairs are gone. Keep together, keep low.'], mid: ['hero', 'Old marks on the wall: an arrow and a bell.'], place: ['hero', 'I see the iron door. Count heads!'] };
+D.ADV.king.says = { teller: 'miner', in: ['hero', 'He sits on the only stair. Let him sleep as long as you can.'], thing: ['hero', 'The seal breaks, and one eyelid moves.'], foe: ['statue', 'WHO COUNTS MY SEALS?'] };
+D.ADV.vault.says = { teller: 'odile', in: ['hero', 'Every heap has a name on it. These are the miners\' wages.'], thing: ['hero', 'Something under the gold has opened an eye.'], half: ['hero', 'Half of it. My back says all of it.'] };
+D.ADV.lamp.says = { teller: 'tam', in: ['shade', 'I know your names. Come without a light.'], thing: ['hero', 'He was a miner once. His name is on this lamp.'], foe: ['shade', 'Who lit my lamp?'] };
+D.ADV.gate.says = { teller: 'miner', in: ['hero', 'The Red Hoods sing, and the gate listens.'], mid: ['hero', 'They feed it the toll money. A whole winter of it.'], thing: ['hero', 'It moves! Once more!'] };
+D.ADV.night.says = { teller: 'odile', in: ['odile', 'The whole village stands behind you. So does my kitchen.'], mid: ['tam', 'There are more of them behind the fence!'], half: ['tam', 'The sky is getting grey!'] };
+D.ADV.dragon.says = { teller: 'odile', in: ['hero', 'Quiet now. It counts noises in its sleep.'], mid: ['hero', 'Old shields on the wall, melted on one side.'], foe: ['dragon', 'You are the ones who rang that bell.'] };
 D.STOPS = Object.keys(D.ADV).sort(function (a, b) { return D.ADV[a].no - D.ADV[b].no; });
 // ---- what a choice brings later: adv = where it comes back, add = added to the numbers there. The six boons are gifts you can hold; the others change the place
 D.GIFTS = {

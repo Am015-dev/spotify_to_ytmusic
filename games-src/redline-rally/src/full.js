@@ -71,7 +71,8 @@ function costAt(c, add) { var q = c.pl2, L = landing(G, c, c.pos + add), o = out
 function situation(c) {   /* what this turn has done so far and what it costs now. Only the facts, never advice */
   var q = c.pl2, o = costAt(c, 0), ks = o.ks, S = 'Speed ' + q.speed + '. ', left = c.eng - q.heat, lim = function (k) { return k.limit + q.lim; };
   var need = function (k) { var n = Math.max(0, q.speed - k.limit - q.lim); return n ? n + k.over : 0; };
-  if (!ks.length) return S + 'No corner yet. ' + c.eng + ' heat in the engine.';
+  if (!ks.length && c.pos >= total(G)) return S + 'Over the finish line.';
+  var nc = nextCorner(c.pos); if (!ks.length) return S + (c.pos + nc.d > total(G) ? total(G) - c.pos + ' to the finish line. ' : 'Next: limit ' + (nc.limit + q.lim) + ' in ' + plural(nc.d, 'space') + '. ') + c.eng + ' heat in the engine.';
   var tot = o.paid + (o.spin ? need(o.spin) : 0), pay = tot ? tot + ' heat to pay' : 'nothing to pay', tail = o.spin ? ', you have ' + left + '.' : (ks.length === 1 ? '. ' + c.eng + ' in the engine.' : '.');
   if (ks.length > 1) return S + 'Limits ' + andList(ks.map(function (k) { return String(lim(k)); })) + ': ' + pay + tail;
   return S + 'Limit ' + lim(ks[0]) + ': ' + pay + tail;
@@ -108,7 +109,7 @@ async function fullAsk() {
   var seq = ['heat', 'scrap', 'cool', 'calm', 'dig', 'boost', 'adr', 'adrcool']; list.sort(function (x, y) { return (seq.indexOf(x.id) + 1 || 99) - (seq.indexOf(y.id) + 1 || 99); });
   say(situation(c), now.spin || now.paid ? 'warn' : '');
   var open = list.some(function (b) { return b.id === 'cool' || b.id === 'adrcool'; });
-  id = await strip(list, ['Done', open ? 'no cooling' : '']);
+  id = await strip(list, ['Done', open ? 'without cooling' : '']);
   if (id === 'end') {   /* Done: the musts (heat, scrap of garage cards) first, then drive on. Cooling is never done here */
     var ev = [], r;
     while (G.pend && G.pend.t === 'react' && G.pend.car === c.i) { var nx = ['heat', 'scrap'].filter(function (k) { return G.pend.opts.some(function (y) { return y.id === k && y.ok; }); })[0]; r = fullDo(G, nx || 'end'); if (typeof r === 'string') break; ev = ev.concat(r); if (!nx) break; }

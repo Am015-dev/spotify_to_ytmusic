@@ -59,7 +59,7 @@ const P=i=>G.chars[i];
 const firstC=()=>P(G.first);
 const has=k=>!!G.inv.built[k];
 const tileAt=pos=>G.map[pos].tile!=null&&!G.map[pos].down?TILES.find(t=>t.no===G.map[pos].tile):null;
-function explored(){const s=new Set();for(const m of G.map){const t=tileAt(m.id);if(t&&!m.cov&&!m.fog&&!m.waste)s.add(t.terr)}return s}
+function explored(){const s=new Set();for(const m of G.map){const t=tileAt(m.id);if(t&&!m.cov&&!m.fog&&!m.waste&&!m.fort)s.add(t.terr)}return s}
 function campTile(){return tileAt(G.camp.pos)}
 // the weather dice by day: the scenario's table, or a gentler one for the Learn to play game (G.wxT, set by tutDeal)
 function wxTab(){return (G&&G.wxT)||SCENARIOS[G.scen].wx}
@@ -193,6 +193,7 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   case 'keep':G.kept[a]=(ITEMLIKE[a]&&ITEMLIKE[a].uses)||1;lg(`Kept: ${cname(a)}.`,'good');break;
   case 'keepPawn':G.xp.push({t:a,uses:b||99,src:ctx.card||'find'});lg(`An extra helper pawn for ${a==='any'?'any action':TNAME[a].toLowerCase()} actions.`,'good');break;
   case 'coverArrows':{let n=a;for(const c of living().sort((x,y)=>CHARS[y.k].arrows.length-CHARS[x.k].arrows.length)){for(const ar of CHARS[c.k].arrows){if(n&&ar>c.w&&!c.cov.includes(ar)){c.cov.push(ar);n--}}}lg('Hope returns: two morale-down points on the life tracks are covered.','good');break}
+  case 'orderTiles':push({f:'fn',k:'orderTiles',left:G.tileDeck.slice(0,3),at:0});break;
   case 'peekTiles':lg(`You scout the next island tiles: ${G.tileDeck.slice(0,3).map(n=>'#'+n+' '+TILES.find(t=>t.no===n).terr).join(', ')}.`);G.peek=G.tileDeck.slice(0,3);break;
   case 'campTok':G.map[G.camp.pos].tok[a]=1;lg(`The camp tile now makes 1 more ${a}.`,'good');break;
   case 'charReroll':if(ctx.actor!=null&&ctx.actor>=0)P(ctx.actor).rr=1;break;
@@ -225,7 +226,9 @@ FN.cov=fr=>{G.map[fr.p].cov=tileAt(fr.p).terr;lg(`The ${tileAt(fr.p).terr} at pl
 FN.inaccess=fr=>{const o=MAP[G.camp.pos].adj.filter(p=>tileAt(p)).map(p=>({l:`Place ${p+1} (${tileAt(p).terr})`,frames:[{f:'fn',k:'down',p}]}));if(o.length)ask('team','Which place becomes unreachable?',o,{kind:'tile'})};
 FN.down=fr=>makeDown(fr.p,'ev');
 function makeDown(p,why){const m=G.map[p];m.down=why;m.tok={};m.exh={};lg(`Place ${p+1} is cut off and turned face down.`,'bad');if(p===G.camp.pos){G.over={win:false,why:'The camp was cut off.'};lg('The camp itself is lost!','bad')}}
-FN.moveCamp=fr=>{const o=MAP[G.camp.pos].adj.filter(p=>tileAt(p)&&!G.map[p].fog).map(p=>({l:`Move to place ${p+1} (${tileAt(p).terr}${tileAt(p).shelter?', natural shelter':''})`,frames:[{f:'fn',k:'doMove',p}]}));
+// can the camp stand on this place?
+const campCan=p=>!!tileAt(p)&&!G.map[p].fog&&!(SC().campBan&&SC().campBan(p));
+FN.moveCamp=fr=>{const o=MAP[G.camp.pos].adj.filter(campCan).map(p=>({l:`Move to place ${p+1} (${tileAt(p).terr}${tileAt(p).shelter?', natural shelter':''})`,frames:[{f:'fn',k:'doMove',p}]}));
   const must=!fr.forced&&SC().mustMove&&SC().mustMove();if(!fr.forced)o.push({l:'Stay where you are',d:must?'The lava takes the camp at dawn and we lose.':undefined,frames:[]});
   if(!o.length){if(fr.forced){lg('There is nowhere to move the camp.','bad');for(const c of living())wound(c,1,'no place to move the camp')}return}
   ask('team',fr.forced?'The camp must move. Where to?':must?'Lava comes to our camp at dawn. Where do we move?':'Move the camp?',o,{kind:'move'})};
@@ -277,7 +280,7 @@ function doInv(k){switch(k){case 'bricks':case 'fire':roofPal('pal',1);break;cas
   case 'dam':gain('pfood',2,{});break;case 'snare':G.map[G.camp.pos].tok.c_food=1;break;case 'hatchet':G.map[G.camp.pos].tok.c_wood=1;break;
   case 'corral':{for(const p of MAP[G.camp.pos].adj){const t=tileAt(p);if(!t)continue;const i=t.src.findIndex((s,j)=>s==='parrot'&&!G.map[p].exh[j]);if(i>=0){G.map[p].exh[i]=1;break}}G.map[G.camp.pos].tok.c_food2=1;break}
   case 'shortcut':{const o=MAP[G.camp.pos].adj.filter(p=>tileAt(p)&&tileAt(p).src.length);if(o.length)G.shortcut=o.sort((a,b)=>tileAt(b).src.length-tileAt(a).src.length)[0];break}
-  case 'mast':SC().pileWood&&SC().pileWood(3,true);break}}
+  case 'mast':SC().pileWood&&SC().pileWood(3,true);break;default:SC().made&&SC().made(k)}}
 function undoInv(k){switch(k){case 'bricks':case 'fire':roofPal('pal',-1,false,true);break;case 'wall':case 'moat':roofPal('pal',-2,false,true);break;case 'knife':weapon(-1,true);break;case 'bow':case 'spear':weapon(-3,true);break;case 'sling':weapon(-2,true);break;
   case 'snare':delete G.map[G.camp.pos].tok.c_food;break;case 'hatchet':delete G.map[G.camp.pos].tok.c_wood;break;case 'corral':delete G.map[G.camp.pos].tok.c_food2;break;case 'shortcut':G.shortcut=null;break}}
 // ---------- mystery cards ----------
@@ -293,6 +296,10 @@ FN.mystery=fr=>{const sp=fr.spec;if(fr.stop)return finishMys(fr);
   push(fr);const h={trap:'skipTrap',creature:'skipCreature'}[m.type],hi=h?heldAt(h):-1;
   if(hi>=0){const n=discName(G.own[hi].k);ask(fr.ctx.actor>=0?fr.ctx.actor:'team',`${m.n} (${m.type}): use the ${n}?`,[{l:`Use the ${n}`,d:'This card then does nothing.',frames:[{f:'fn',k:'mysSkip',h,card:k}]},{l:'Face it',d:cap(plain0(opsText(m.ops)))||'Nothing happens now.',frames:[{f:'fn',k:'mysDo',card:k}]}],{kind:'mysskip',card:k});return}
   FN.mysDo({card:k})};
+// look at the next lands and put them back in any order: the first, then the second
+FN.orderTiles=fr=>{if(fr.left.length<2)return;ask('team',fr.at?'And after that one?':'The next lands: which one comes first?',fr.left.map(n=>({l:landWords(n),frames:[{f:'fn',k:'orderPut',n,left:fr.left.filter(x=>x!==n),at:fr.at}]})),{kind:'tiles'})};
+FN.orderPut=fr=>{G.tileDeck.splice(G.tileDeck.indexOf(fr.n),1);G.tileDeck.splice(fr.at,0,fr.n);push({f:'fn',k:'orderTiles',left:fr.left,at:fr.at+1})};
+const landWords=n=>{const t=TILES.find(x=>x.no===n);return `${cap(t.terr)}${t.src.length?' with '+t.src.map(s=>s==='parrot'?'birds':s).join(' and '):''}${t.shelter?', a cave':''}${t.totem?', an old totem':''}`};
 const plain0=t=>typeof plain==='function'?plain(t):t;
 FN.mysSkip=f=>{useHeld(f.h);G.mys.disc.push(f.card)};
 // the drawn card does what it says; the search it belongs to is the frame on top of the stack
@@ -302,16 +309,16 @@ FN.mysDo=f=>{const k=f.card,m=CARD[k],fr=G.stk[G.stk.length-1];if(m.stop)fr.stop
 function finishMys(fr){if(fr.back){G.mys.deck.push(...fr.back);shuffle(G.mys.deck)}if(G.mysLost){G.mysLost=0;for(const k of fr.got){if(G.kept[k]){delete G.kept[k];lg(`${cname(k)} falls through the trapdoor.`,'bad')}}}}
 // ---------- beast fights ----------
 FN.fight=fr=>{const b=fr.beast;const c=fr.who>=0?P(fr.who):null;
-  if(fr.str==null){beat('fight',{beast:b.k||null,name:b.n,who:fr.who,hunted:!!fr.hunted});fr.str=(b.str||0)+(fr.hunted?G.beastStr:0);if(fr.hunted)G.beastStr=0;G.stats.fights++;fr.boost=0}
+  if(fr.str==null){beat('fight',{beast:b.k||null,name:b.n,str:b.str,who:fr.who,hunted:!!fr.hunted});fr.str=(b.str||0)+(fr.hunted?G.beastStr:0);if(fr.hunted)G.beastStr=0;G.stats.fights++;fr.boost=0}
   const base={beast:b,who:fr.who,ctx:fr.ctx,str:fr.str,boost:fr.boost};
   // temporary weapon boosts the fighter may use once the beast is known
   const boosts=boostOpts(c);const short=fr.str-(G.weapon+fr.boost);
   if(short>0&&boosts.length){ask(c?c.i:'team',`Fighting ${b.n} (strength ${fr.str}) with weapon ${G.weapon}${fr.boost?' +'+fr.boost:''}: use a boost?`,boosts.map(o=>({l:o.l,frames:[{f:'fn',k:'boost',o:o.k,fr:JSON.parse(JSON.stringify(base))}]})).concat([{l:'No boost, fight now',frames:[{f:'fn',k:'fight2',fr:base}]}]),{kind:'boost',force:1,art:b.k?'beast-'+b.k:null});return}
   push({f:'fn',k:'fight2',fr:base})};
-FN.boost=f=>{const fr=f.fr;const k=f.o;const c=fr.who>=0?P(fr.who):null;fr.boost+=3;
+FN.boost=f=>{const fr=f.fr;const k=f.o;const c=fr.who>=0?P(fr.who):null;const plus=k==='dart'?2:3;fr.boost+=plus;if(k==='dart')useHeld('dart');
   if(k==='pistol'){const it=G.items.find(i=>i.k==='pistol');if(it)it.uses--}else if(k==='rage'&&c){c.used.rage=1;c.det-=3}else if((k==='saber'||k==='ritualknife')&&c){wound(c,1,k==='saber'?'the cutlass bites back':'the ritual knife')}else if(k==='m_rifle'||k==='e_surprise'||k==='sc_pistol'){delete G.kept[k]}
-  lg('+3 weapon for this fight.','good');push({f:'fn',k:'fight',beast:fr.beast,who:fr.who,ctx:fr.ctx,str:fr.str,boost:fr.boost})};
-function boostOpts(c){const o=[];const it=G.items.find(i=>i.k==='pistol'&&i.uses>0);if(it)o.push({k:'pistol',l:`Flintlock Pistol (+3, ${it.uses} use${it.uses>1?'s':''} left)`});
+  lg(`+${plus} weapon for this fight.`,'good');push({f:'fn',k:'fight',beast:fr.beast,who:fr.who,ctx:fr.ctx,str:fr.str,boost:fr.boost})};
+function boostOpts(c){const o=[];if(heldAt('dart')>=0)o.push({k:'dart',l:'Dart Pipe (+2, one use)'});const it=G.items.find(i=>i.k==='pistol'&&i.uses>0);if(it)o.push({k:'pistol',l:`Flintlock Pistol (+3, ${it.uses} use${it.uses>1?'s':''} left)`});
   if(c&&c.k==='soldier'&&!c.used.rage&&!c.noSkills&&c.det>=3)o.push({k:'rage',l:'Battle Rage (+3, 3 determination)'});
   if(G.kept.m_saber)o.push({k:'saber',l:'Cutlass (+3, you take 1 wound)'});if(G.kept.m_rifle)o.push({k:'m_rifle',l:'Old Musket (+3, one use)'});if(G.kept.e_surprise)o.push({k:'e_surprise',l:'Hidden Blade (+3, one use)'});if(G.kept.ritualknife)o.push({k:'ritualknife',l:'Ritual Knife (+3, you take 1 wound)'});if(G.kept.sc_pistol)o.push({k:'sc_pistol',l:'Old Pistol (+3, one use)'});return o}
 FN.fight2=f=>{const fr=f.fr;const b=fr.beast;const c=fr.who>=0?P(fr.who):null;const str=fr.str;const wpn=G.weapon+(fr.boost||0);let short=Math.max(0,str-wpn);

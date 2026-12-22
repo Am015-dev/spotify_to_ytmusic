@@ -23,7 +23,7 @@ function aiChoose(title,opts,c,extra){const kind=extra&&extra.kind;const val=o=>
   case 'fog':return best(o=>-fogHarm(o.pos));
   case 'move':return best(o=>{if(!o.frames.length)return 0;const p=o.frames[0].p;if(SC().aiMove){const w=SC().aiMove();if(w!=null)return p===w?1:-1}const t=tileAt(p);return (t.shelter?3:0)+t.src.length-(G.camp.shelter?2:0)});
   case 'boost':{const f=G.stk.length;const m=/strength (\d+) with weapon (\d+)(?: \+(\d+))?/.exec(title);const short=m?(+m[1])-(+m[2])-(+(m[3]||0)):0;const who=c;const danger=who&&(CHARS[who.k].die-who.w)<=short+2;
-    if(short>=2||danger){const i=opts.findIndex(o=>/Pistol|Musket|Blade|Old Pistol/.test(o.l));if(i>=0)return i;const r=opts.findIndex(o=>/Rage/.test(o.l));if(r>=0&&short>=3)return r;const w=opts.findIndex(o=>/wound/.test(o.l));if(w>=0&&short>=3&&!danger)return w}return opts.length-1}
+    if(short>=2||danger){const i=opts.findIndex(o=>/Pistol|Musket|Blade|Dart/.test(o.l));if(i>=0)return i;const r=opts.findIndex(o=>/Rage/.test(o.l));if(r>=0&&short>=3)return r;const w=opts.findIndex(o=>/wound/.test(o.l));if(w>=0&&short>=3&&!danger)return w}return opts.length-1}
   case 'dice':{const d=extra.dice;const who=c;let bi=0;opts.forEach((o,i)=>{if(!i)return;if(/success die/.test(o.l)&&!d.s)bi=i;else if(/wound die/.test(o.l)&&d.w&&who&&(CHARS[who.k].die-who.w)<=3&&bi===0)bi=i});return bi}
   case 'adv':{const o0=opsValue(opts[0].ops),o1=opsValue(opts[1].ops)-2;return o1>o0?1:0}
   case 'morale':return c&&c.w>2?1:0;
@@ -41,15 +41,16 @@ function weatherAhead(){const S=SCENARIOS[G.scen];for(let r=G.round;r<=Math.min(
 // how many clouds the roof should hold in the next rounds
 function cloudsAhead(){const S=SCENARIOS[G.scen];let m=0;for(let r=G.round;r<=Math.min(G.rounds,G.round+3);r++){const d=wxTab()[r]||[];let c=0;if(d.includes('rain'))c+=1.5;if(d.includes('snow'))c+=1.7;m=Math.max(m,c)}return m+G.wx.rain+G.wx.snow}
 const INV_BASE={fire:5,knife:7,rope:7,shovel:5,pot:5,medicine:3,map:3,bricks:4,dam:4,snare:9,fireplace:4,shortcut:6,spear:5,basket:5,sack:5,bed:2,belts:3,bow:4,cellar:3,corral:5,diary:3,drums:4,furnace:2,lantern:3,moat:3,pit:3,raft:3,shield:2,sling:3,wall:3,
-  hatchet:5,mast:8,cross:10,bell:3,jraft:13,lifeboat:22,ladder:7,skiff:30,fence:3,garden:4};
+  hatchet:5,mast:8,cross:10,bell:3,jraft:13,lifeboat:22,ladder:7,skiff:30,ballista:12,canoe:3,fence:3,garden:4};
 function invValue(k){if(!k)return 0;let v=INV_BASE[k]||2;const I=invReq(k)||{};
   // enablers: worth more when other boards cards need them
   for(const b of G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{}))){const J=invReq(b);if(J&&(J.it||[]).includes(k)&&!has(b))v+=['jraft','lifeboat','mast','skiff'].includes(b)?4:1.2}
   if(G.scen==='marooned'&&k==='fire')v+=G.round>=5?10:5;if(G.scen==='settlers'&&G.sc.goals&&G.sc.goals.includes(k))v+=6;if(k==='furnace'&&!Object.values(SCENARIOS[G.scen].wx).some(d=>d.includes('snow')))v=0;
+  if(SC().invWorth)v+=SC().invWorth(k);
   if(k==='bell')v+=G.map.filter(m=>m.fog).length*1.5;if(['bricks','fire','wall','moat','fence'].includes(k)&&!hasShelter())v-=1;
   if(G.round>G.rounds-2&&!['cross','lifeboat','jraft','mast','fire','skiff'].includes(k)&&!(G.scen==='settlers'&&G.sc.goals&&G.sc.goals.includes(k)))v*=.4;return v}
 function aiMoveCamp(){if(SC().aiMove)return SC().aiMove();const m=G.map[G.camp.pos];const t=campTile();if(!t)return null;const bad=m.fog||t.src.every((s,i)=>m.exh[i]);if(!bad||G.camp.shelter)return null;
-  let best=null,bv=0;for(const p of MAP[G.camp.pos].adj){const u=tileAt(p);if(!u||G.map[p].fog)continue;const v=u.src.filter((s,i)=>!G.map[p].exh[i]).length+(u.shelter?2:0);if(v>bv){bv=v;best=p}}return best}
+  let best=null,bv=0;for(const p of MAP[G.camp.pos].adj){const u=tileAt(p);if(!campCan(p))continue;const v=u.src.filter((s,i)=>!G.map[p].exh[i]).length+(u.shelter?2:0);if(v>bv){bv=v;best=p}}return best}
 // ---------- the planner ----------
 var AIW=Object.assign({wp:2.2,ap:1.4,stop:.9,food:6,wood:2,camp:1.2,roof:8,hunt:4,expl:3.5},typeof AIWX!=='undefined'?AIWX:{});
 const PSUCC={build:4/6,gather:5/6,explore:5/6},PWOUND={build:4/6,gather:1/6,explore:3/6},PADV={build:3/6,gather:3/6,explore:5/6};
@@ -64,7 +65,7 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   if(!hasShelter())add('build',{k:'shelter'},r<=2?9:12);
   else{if(G.camp.roof<Math.ceil(cl))add('build',{k:'roof'},weatherAhead()?AIW.roof-G.camp.roof:4);else add('build',{k:'roof'},1.2);
     add('build',{k:'pal'},G.camp.pal<1?3:G.camp.pal<2?2:1)}
-  add('build',{k:'weapon'},G.weapon<2?4:G.weapon<4?2.2:1);
+  add('build',{k:'weapon'},(G.weapon<2?4:G.weapon<4?2.2:1)+(SC().weaponWorth?SC().weaponWorth():0));
   for(const k of new Set(G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{})).concat(Object.keys(INVENTIONS).filter(x=>INVENTIONS[x].kind==='personal')))){if(has(k)&&!(invReq(k)||{}).multi)continue;if(k==='cross')continue;
     const own=INVENTIONS[k]&&INVENTIONS[k].kind==='personal'?G.chars.find(c=>c.k===INVENTIONS[k].owner&&!c.dead):null;if(INVENTIONS[k]&&INVENTIONS[k].kind==='personal'&&!own)continue;add('build',{k},invValue(k),{forC:own||undefined,owner:own?own.i:null})}
   if(G.scen==='hexed'){for(const m of G.map){if(tileAt(m.id)&&!G.sc.crosses.includes(m.id))add('build',{k:'cross',cross:m.id},10-(m.fog?2:0)+(G.round>6?4:0))}}
@@ -107,7 +108,7 @@ function aiPlan(forChars){if(!planOpen())return;forChars=forChars||G.chars.filte
         const cost=cp+helpers*.25;const sc=ev/cost;if(sc>bs){bs=sc;best={cd,k:op.k,cp,helpers}}}}
     if(!best||bs<AIW.stop)break;
     // assign pawns: the leader first (owner for a personal invention), then helpers
-    const cd=best.cd;const life=p=>CHARS[P(p.c).k].die-P(p.c).w;const leadP=cd.owner!=null?chars.find(p=>p.c===cd.owner):chars.slice().sort((a,b)=>best.k<actNeed({type:cd.type,tgt:cd.tgt,alt:cd.alt||0,pw:[]}).max?life(b)-life(a):(P(a.c).det-P(b.c).det)||(life(b)-life(a)))[0];
+    const cd=best.cd;const life=p=>CHARS[P(p.c).k].die-P(p.c).w;const leadP=cd.owner!=null?chars.find(p=>p.c===cd.owner):chars.slice().sort((a,b)=>best.k<actNeed({type:cd.type,tgt:cd.tgt,alt:cd.alt||0,pw:[]}).max?life(b)-life(a):isAttack(cd)?life(b)-life(a):(P(a.c).det-P(b.c).det)||(life(b)-life(a)))[0];
     if(!leadP)break;let err=place(leadP.id,cd.type,cd.tgt,cd.alt,cd.pay);if(err){if(globalThis.AIDBG)console.log('fail',cd.type,JSON.stringify(cd.tgt),err);bad.add(cd.type+JSON.stringify(cd.tgt));continue}
     const act=G.plan.acts.find(x=>x.id===UI.lastAct);let left=best.k-1;const addTo=pid=>{const why=pawnWhy(pid,act);if(why)return why;const p=pawnInfo(pid);if(p.c!=null)act.pw.unshift(pid);else act.pw.push(pid);return null};
     for(const p of aiPawnPool(forChars).filter(p=>p.x&&(p.t.includes(cd.type)||p.t.includes(actKind(cd)))))if(left>0&&!addTo(p.id))left--;

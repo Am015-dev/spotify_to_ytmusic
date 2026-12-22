@@ -33,10 +33,10 @@ These four are implemented, with the numbers from their sheets:
 | 2 The Hexed Isle | Five crosses on different tiles. Fog from the book icon. The totems are a temple, an altar and hideouts. |
 | 3 Stranded Friend | Build a Rescue Raft and row out to rescue Ada, then build the Lifeboat. Ada takes 2 wounds a night until she is rescued, then joins the camp and can only rest. |
 | 4 The Smoking Mountain | 10-space island, camp beside a volcano. Explore 6 to 8 lands and search 3 or 4 shrines, then build the Skiff. Lava takes the island from round 4. Table below. |
+| 5 The Raiders’ Island | 10-space island, no weather. Four villages to burn, a fort (strength 21, 3 less per burnt village) that shows itself in round 4, raids from the book icon. Table below. |
 | 6 Settlers | Shelter, then roof, palisade and weapon at 1 or more, plus all 9 dealt inventions. Children arrive in rounds 7, 9 and 11. The book icon is bad crops. Totems are wasteland. The Reclaim action removes a black marker. |
 
 These scenarios are not included yet:
-- **5:** it needs village fights on tiles.
 - **7:** it is a licensed-IP bonus sheet.
 
 ### Scenario 4, rule by rule (22 Dec 2026)
@@ -62,6 +62,27 @@ Sources: the publisher's 2021 rule book (PDF, appendix pages 29 and 30, with a s
 
 Also ours: the starting land counts towards the lands of the goal (the sources only say "explore a number of spaces"). Exploring and gathering reach 2 places from the camp, as in the rest of our game (first edition); the FAQ mentions a longer reach for this scenario.
 Open for the whole game: the printed board has these 10 spaces in every scenario, scenarios 1, 2, 3 and 6 here still use a map of 15.
+
+### Scenario 5, rule by rule (22 Dec 2026)
+
+Sources: the same four as for scenario 4 (rule book appendix pages 30 and 31).
+
+| Rule | Published | Ours before | Ours now | Source |
+|---|---|---|---|---|
+| Length, weather | 9 rounds, no weather dice | missing | same | sheet, reference |
+| Start | the rum and the pipe instead of random items; tile 4 face down on the far upper space; camp on the beach at the other end | missing | same (every rules setting) | rule book, sheet |
+| Goal | burn the city, everyone lives to the end of that round | missing | same | rule book |
+| City | tile 4 opens at the start of round 4: no find, its terrain does not count; strength 21, 3 less per burnt village | missing | same | rule book, reference, FAQ |
+| Villages | the first four totems; strength 4 + every totem that can be seen, the city's too; a fifth totem only adds strength | missing | same | rule book |
+| Finding a village | 1st: 1 wound; 2nd and 3rd: 1 wound and 1 wood or food if there is any; 4th: 3 wounds (1 with Medicine) and 1 wood or food | missing | same | rule book, reference |
+| Attack | a hunt action, always 2 pawns, a path of explored land is needed; 1 wound per missing point of weapon; no beast card; Friday only supports | missing | same | rule book, FAQ |
+| Work and camp there | 1 more pawn; no camp until it is burnt (1 wound each when forced) | missing | same | rule book, reference |
+| Book icon | 3 wounds each, 1 less per burnt village; then the camp must move; if it cannot, shelter, roof and palisade are lost, or 2 wounds each without a shelter | missing | same | rule book |
+| Ballista | rope and some wood; weapon +1, palisade +2 with a shelter | missing | rope and 2 wood | **the number 2 is ours**, the print is too small |
+| Canoe | a terrain and 1 wood; draw 2 tiles, take 1, shuffle the other back | missing | beach and 1 wood | **the terrain is our reading** of a tiny sign (beach fits best) |
+| Finds | heal 1; weapon +1; +2 weapon for one fight; look at 3 tiles and order them | missing | same | reference |
+
+The worked example in the rule book gives a village strength 1 lower than its own rule sentence; we follow the sentence, as the online reference does.
 
 ## Round flow (as implemented)
 
@@ -159,6 +180,8 @@ Headless win rates for 2 castaways + Friday, 40 games each:
 | Settlers | 0% | 0% |
 
 The Smoking Mountain, 22 Dec, computer only, no stuck game in 540: standard 0 of 360 (1, 2, 3 and 4 castaways, 90 each; 1 of 60 in an earlier run), with the easy start (4 items, dog, Friday) 1 of 180. About the same as Stranded Friend with the same planner (0 of 140).
+
+The Raiders’ Island, 22 Dec, computer only, no stuck game in 560: standard 1 of 360 (1, 2, 3 and 4 castaways, 90 each), with 2 fewer book cards, 4 items, dog and Friday 1 of 200. Most life is lost to the raids (12 per game with two castaways): by the published numbers this is one of the hardest scenarios.
 
 Games usually run to round 6–9 before hunger and weather win. These numbers are well below the 30–50% target used for the other shelf games. Treat the computer as a helper, not a benchmark.
 

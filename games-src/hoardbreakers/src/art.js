@@ -661,7 +661,7 @@ const img=s=>/^<img/.test(s)?s:`<img alt="" class="hba" width="${(s.match(/width
 /* for art2.js: pen, parts, drawings with another line and things worn */
 const itemKey=id=>{const x={discus:'round',frogs:'wand',tacks:'tacks',rug:'rug',flask:'fireflask'}[id];if(x)return x;const m=MAP.treasure&&MAP.treasure[id],q=String(m||id).toLowerCase();return (ITEM.find(a=>a[0]===m||a[0]===id)||pickBy(ITEM,q,1)||ITEM[0])[0]};
 const draw=(key,w,h,o,fn)=>out(key,()=>{const a=iw,b=gear;iw=o.iw||1;gear=o.gear||null;const s=make(w,h,fn,o);iw=a;gear=b;return s},w,h);
-const pen={INK,B,P,E,R,L,D,G,A,T,W,Q,H,IT,HC,STEEL,GOLD,WOOD,LEA,lite,dark,mix,rng,def,glow,kite,round,spark,heart,potion,figure,flatP,rays,hash,flame,draw,itemKey,cloudP};
+const pen={INK,B,P,E,R,L,D,G,A,T,W,Q,H,IT,HC,STEEL,GOLD,WOOD,LEA,lite,dark,mix,rng,def,glow,kite,round,spark,heart,potion,figure,flatP,rays,hash,flame,draw,itemKey,cloudP,sleeper,coin,bat,eyesDark,eyes,brows,mouth,arm,FE,bellP,teeth,ground};
 root.HBART={pen,box,own,hero,monster,villain,face,tile,card,scenes,back:backCard,d20,token,world,title,img};
 if(typeof module!=='undefined')module.exports=root.HBART;
 })(typeof window!=='undefined'?window:globalThis);
