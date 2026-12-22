@@ -23,7 +23,7 @@ function warStory(G, me) {   // {lines: at most five things that really happened
 // ---------------------------------------------------------------- setup
 function newGame(o) {
   o = o || {};
-  var G = { v: 1, rs: (o.seed || 1) | 0, turn: 0, phase: 'start', act: 'D', A: {}, IN: {}, N: {}, R: {}, dead: {}, ctl: {}, C: {}, pol: {}, log: [], ev: [], win: null, pend: null,
+  var G = { v: 2, rs: (o.seed || 1) | 0, turn: 0, phase: 'start', act: 'D', A: {}, IN: {}, N: {}, R: {}, dead: {}, ctl: {}, C: {}, pol: {}, log: [], ev: [], win: null, pend: null,
     F: { loc: ELF_START, prog: 0, hid: true, taint: 0, road: -1, guide: 'orrin', tried: false, moved: 0, declared: false },
     pool: [], drawn: [], spec: { D: [], G: [] }, specIn: [], hb: { g: 0, d: 0 }, retrieved: 0, dice: { D: [], G: [] }, used: { D: [], G: [] }, lamps: { D: 3, G: 0 }, lampUsed: { D: 0, G: 0 },
     deck: {}, hand: { D: [], G: [] }, table: { D: [], G: [] }, disc: [], minionSeen: 0, flags: {}, stats: { battles: 0, hunts: 0, tiles: 0 } };
@@ -203,7 +203,7 @@ function noRoadStop(rid) { return true; }
 function companyDist(G, from, maxd) { return dist(from, maxd); }
 function declareTargets(G) {
   if (!G.F.hid || G.F.road >= 0) return [];
-  return Object.keys(companyDist(G, G.F.loc, G.F.prog)).filter(function (r) { return r !== G.F.loc || G.F.prog > 0 || dawnHold(G, r); });   // staying is a declaration too: a day of rest in a city heals again
+  return Object.keys(companyDist(G, G.F.loc, G.F.prog)).filter(function (r) { return r !== G.F.loc || G.F.prog > 0 || dawnHold(G, r) && (G.F.taint > 0 || !G.pol[REG[r].nat].a); });   // staying is a declaration too: a day of rest in a city heals again
 }
 function dawnHold(G, rid) { var s = REG[rid].set; return (s === 'city' || s === 'strong') && ownerSide(rid) === 'D' && controller(G, rid) === 'D'; }
 function declare(G, to) {
@@ -564,7 +564,7 @@ function doDie(G, s, mv) {
     case 'lmove': G.pend = { h: 'amove', side: s, d: { n: 0, max: 1, moved: [], lead: true, only: mv.from } }; break;
     case 'amove': G.pend = { h: 'amove', side: s, d: { n: 0, max: 2, moved: [] } }; break;
     case 'lattack': case 'attack': G.pend = { h: 'attack', side: s, d: { from: mv.from, lead: mv.a === 'lattack' } }; break;
-    case 'sortie': startBattle(G, s, mv.from, mv.from, null, { sortie: true }); break;
+    case 'sortie': startBattle(G, s, mv.from, mv.from, mv.u || null, { sortie: true, cs: mv.u ? mv.cs || [] : null }); break;
     case 'dip': polStep(G, mv.n, 1, 'dip'); log(G, s, 'Envoys stir ' + NATIONS[mv.n].n + ' (' + polText(G, mv.n) + ')', 'pol'); ev(G, { k: 'pol', n: mv.n }); break;
     case 'recruit': G.pend = { h: 'recruit', side: s, d: { got: [] } }; break;
     case 'minion': G.C[mv.c] = mv.to; G.minionSeen = 1; log(G, 'G', CHARS[mv.c].n + ' enters the war at ' + REG[mv.to].n, 'minion'); if (mv.c === 'marshal') EMPIRE.forEach(function (n) { wake(G, n, 'the Wraith-Marshal rides'); }); ev(G, { k: 'char', c: mv.c, rid: mv.to }); tale(G, { k: 'minion', c: mv.c, rid: mv.to }); break;

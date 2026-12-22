@@ -134,7 +134,13 @@ T2.pendTg = function (tg, ms, p) {
   var froms = {}, uniq = function (a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); };
   tg.recK = uniq(ms.map(function (m) { return m.t === 'rec' ? m.k : 0; })); if (tg.recK.indexOf(T2.recK) < 0) T2.recK = tg.recK.indexOf('r') >= 0 ? 'r' : tg.recK[0];   // which troops: two foot, one armoured or strategoi
   tg.who = uniq(ms.map(function (m) { return m.t === 'sep' && m.cs.length === 1 ? m.cs[0] : 0; })); if (tg.who.length && tg.who.indexOf(T2.who) < 0) T2.who = tg.who.filter(function (c) { return c !== G.F.guide; })[0] || tg.who[0];   // which hero leaves the relic
+  if (p.h === 'sep' && window.TR && TR.on()) {   // one hero or a whole group: the lit figures go together
+    var hs = TR.heroes(companions(G), [T2.who || tg.who[0]]); sepTargets(G, hs).forEach(function (r) { T2.addR(tg, r, { t: 'sep', cs: hs.slice(), to: r }, 'go'); }); tg.who = []; return tg;
+  }
   var mv = uniq(ms.map(function (m) { return m.t === 'cm' ? m.c : 0; })); if (T2.cm && mv.indexOf(T2.cm) < 0) T2.cm = null; if (mv.length === 1) T2.cm = mv[0]; tg.cm = mv;
+  if (T2.cm && p.h === 'charmove' && T2.me() === 'D' && window.TR && TR.on()) {   // heroes who stand together may walk together
+    var gs = TR.heroes(COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return G.C[c] === G.C[T2.cm] && mv.indexOf(c) >= 0; }), [T2.cm]); groupTargets(G, gs).forEach(function (r) { T2.addR(tg, r, { t: 'cm', cs: gs.slice(), to: r }, 'go'); }); ms.forEach(function (m) { if (m.t === 'cmdone') tg.die = { m: m }; }); return tg;
+  }
   if (mv.length && !T2.cm) mv.forEach(function (c) { T2.addR(tg, G.C[c], { t: 'pickcm', c: c }, 'from'); });
   ms.forEach(function (m) {
     var t = m.t; if (t === 'rec' && m.k !== T2.recK || t === 'sep' && (m.cs.length > 1 || m.cs[0] !== T2.who) || t === 'cm' && m.c !== T2.cm) return;
@@ -146,6 +152,8 @@ T2.pendTg = function (tg, ms, p) {
     else if (t === 'ehit' || t === 'esortie') T2.addR(tg, m.r, m, 'atk');
     else if (t === 'ekill') T2.addR(tg, G.C[m.c], m, 'atk');
     else if (t === 'ewake' || t === 'epol') { tg.nat[m.n] = { m: m }; T2.addR(tg, T2.capOf(m.n), m, 'nat'); }
+    else if (t === 'pickguide') tg.btok.push({ m: m, w: CHARS[m.c].short + ' guides the relic', ico: CHARS[m.c].icon, s: CHARS[m.c].guide });
+    else if (t === 'trim') tg.btok.push({ m: m, w: (m.k === 'r' ? '1 skutatos' : '1 cataphract') + ' goes home', ico: 'army', s: NATIONS[m.n].short + ', back to the reserves' });
     else if (t === 'discard') tg.card[m.c] = { m: m, discard: 1 };
     else if (t === 'taint') tg.taint = { m: m };
     else if (t === 'absorb') { if (!tg.relic || m.c !== 'random') tg.relic = { m: m }; }
@@ -163,6 +171,7 @@ T2.battleTg = function (tg, ms) {
   ms.forEach(function (m) {
     if (m.t === 'bcard') { if (m.c && T2.has('cards')) tg.card[m.c] = { m: m, battle: 1 }; else tg.bdice = { m: m }; }
     else if (m.t === 'retreat') T2.addR(tg, m.to, m, T2.isGoal(G.pend.d.to) ? 'atk' : 'go');
+    else if (m.t === 'adv' && m.u || m.t === 'extend' && tg.btok.some(function (x) { return x.m.t === 'extend'; })) return;
     else if (m.t === 'cas') tg.btok.push({ m: m, w: T2.CAS[m.k][0], ico: T2.CAS[m.k][1], s: T2.CAS[m.k][2] });   // the owner picks each casualty (the losses token beside the battle)
     else if (T2.BTOK[m.t]) tg.btok.push({ m: m, w: T2.BTOK[m.t][0], ico: T2.BTOK[m.t][1] });
   });
@@ -198,7 +207,7 @@ T2.tapRegion = function (rid) {
     if (m.a === 'amove' || m.a === 'lmove' || m.a === 'attack' || m.a === 'lattack') { T2.from = rid; T2.sfx('lift'); render(); return true; }
   }
   if (G.pend) {
-    if (m.t === 'mv') { var sp = validMoves(G).filter(function (x) { return x.t === 'mv' && x.from === m.from && x.to === m.to; }); if (sp.length > 1) { T2.split = sp; T2.sfx('lift'); render(); return true; } T2.play(sp[0] || m); return true; }   // more than one way to split the army: tokens with the number that marches
+    if (m.t === 'mv') { var sp = validMoves(G).filter(function (x) { return x.t === 'mv' && x.from === m.from && x.to === m.to; }); if (sp.length > 1 || sp.length && window.TR && TR.on() && TR.many(partFor(G, free4(G, m.from, G.pend.d), m.to), charsAt(G, m.from, T2.me()))) { T2.split = sp; T2.sfx('lift'); render(); return true; } T2.play(sp[0] || m); return true; }   // more than one way to split the army: tokens with the number that marches
     T2.play(m); return true;
   }
   if (m.t === 'die' && T2.from) {
@@ -882,10 +891,10 @@ T2.wire = function () {
     var p = G.pend, it = T2.intent;
     if (p && it) {
       var sp = ms.filter(function (x) { return x.t === 'mv' && x.from === it.from && x.to === it.to; });
-      if (sp.length > 1 && !ms.some(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to; })) { T2.intent = null; T2.split = sp; return { opts: ms.map(function (x) { return { m: x }; }) }; }   // the player picks how many march
+      if ((sp.length > 1 || sp.length && window.TR && TR.on() && TR.many(partFor(G, free4(G, it.from, p.d), it.to), charsAt(G, it.from, T2.me()))) && !ms.some(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to; })) { T2.intent = null; T2.split = sp; return { opts: ms.map(function (x) { return { m: x }; }) }; }   // the player picks how many march
       var m = ms.filter(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to && (!x.from || !it.from || x.from === it.from); })[0]
         || ms.filter(function (x) { return (x.t === 'mv' || x.t === 'nz') && x.from === it.from && x.to === it.to; })[0];
-      T2.intent = null; if (m) return { auto: m };
+      T2.intent = null; if (m && it.u && (m.t === 'atk' || m.t === 'eatk')) m = Object.assign({}, m, { u: it.u, cs: it.cs || [] }); if (m) return { auto: m };
     }
     if (p && p.h === 'discard' && !T2.has('cards')) return { auto: AI.move(G, 'hard') };   // no cards on this smaller table: the engine's hand limit sorts itself
     if (p && p.h === 'battle' && !T2.has('cards') && (p.d.stage === 'acard' || p.d.stage === 'dcard')) return { auto: { t: 'bcard', c: null } };

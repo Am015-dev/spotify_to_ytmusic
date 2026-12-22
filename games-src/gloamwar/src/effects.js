@@ -154,7 +154,7 @@ function effectMove(G, mv) {
   var p = G.pend, d = p.d, op = d.cur, s = p.side, next = function () { d.i++; d.got = []; runEffects(G); };
   switch (mv.t) {
     case 'eskip': next(); return;
-    case 'eatk': d.i++; d.got = []; startBattle(G, s, mv.from, mv.to, null, { back: p, evt: false, lead: op.lead }); if (G.pend === p) runEffects(G); return;
+    case 'eatk': d.i++; d.got = []; startBattle(G, s, mv.from, mv.to, mv.u || null, { back: p, evt: false, lead: op.lead, cs: mv.u ? mv.cs || [] : null }); if (G.pend === p) runEffects(G); return;
     case 'esortie': d.i++; startBattle(G, s, mv.r, mv.r, null, { sortie: true, back: p, evt: true }); if (G.pend === p) runEffects(G); return;
     case 'erec': recruit(G, mv.rid, mv.k, mv.nat); d.got.push(mv.rid); if (!recOpts(G, s, op, d).length) next(); return;
     case 'ehit':
