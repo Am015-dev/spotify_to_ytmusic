@@ -1,752 +1,253 @@
-/* Wildmark look: deep valley greens, cream panels, gold accent. Text never under 13 px on phones, 16 px on wide screens. */
-:root{--gx-bg:#1b2b22;--gx-bar:#122019;--gx-panel:#f3ead2;--gx-ink:#22301f;--gx-accent:#e6b04f;--gx-dock-w:340px;--wm-cream:#f3ead2;--wm-gold:#e6b04f;--gx-bar-h:52px}
-html,body{background:var(--gx-bg);color:var(--wm-cream);font-size:16px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Wildmark look: a wooden table in daylight, sister of Meadowfold. ONE design; wide screens only move the parts.
+   Table = planks, tray = your edge, paper = everything you read, wells = what you may take. Text: 14 small on phones, 16 body, 18 prompt. */
+:root{--ink:#33291c;--soft:#54452f;--paper:#fffaf0;--edge:#7a4d22;--go:#a83c28;--pick:#ffd23f;--foe:#1f5f8f;--late:#2a6660;--sh:0 1px 0 #cdb389,0 3px 6px rgba(70,45,15,.3);
+  --planks:#d3ad7c repeating-linear-gradient(91deg,rgba(122,77,34,.10) 0 2px,transparent 2px 23px,rgba(122,77,34,.07) 23px 24px,transparent 24px 61px);
+  --cloth:#aac3d3 repeating-linear-gradient(91deg,rgba(31,70,110,.08) 0 2px,transparent 2px 23px,rgba(31,70,110,.06) 23px 24px,transparent 24px 61px);
+  --font:'Alegreya Sans','Trebuchet MS',system-ui,sans-serif;
+  --gx-bg:#d3ad7c;--gx-panel:var(--paper);--gx-ink:var(--ink);--gx-accent:#dc9a10;--gx-bar-h:50px;
+  --gxh-bg:var(--paper);--gxh-ink:var(--ink);--gxh-accent:#dc9a10;--gxh-glow:#dc9a10;--gxh-btn:var(--go);--gxh-btn-ink:#fff;--gxh-font:var(--font);
+  --gxst-bg:var(--paper);--gxst-ink:var(--ink);--gxst-head:#6b4221;--gxst-on:#fffaf0;--gxst-mute:var(--soft);--gxst-star:#b97f0b;--gxst-ring:#dc9a10}
+html,body{background:#d3ad7c;color:var(--ink);font:16px/1.3 var(--font);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit;color:inherit}
-.gx-bar{background:var(--gx-bar);color:var(--wm-cream);border-bottom:1px solid rgba(255,255,255,.08)}
-.gx-bar h1{display:flex;align-items:center;gap:6px;margin:0 4px 0 0;font-size:18px;white-space:nowrap}
-.gx-bar .ic svg{width:26px;height:26px;display:block}
-.gx-ibtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
-.gx-ibtn span{font-size:16px}
-#barstat{display:flex;gap:6px;white-space:nowrap}
-.pill{background:rgba(255,255,255,.08);border-radius:999px;padding:4px 10px;font-size:16px}
-.gx-board{background:radial-gradient(ellipse at 50% 40%,#2c4636 0%,#1b2b22 75%);touch-action:none}
+.gx-app{background:var(--planks);grid-template-rows:minmax(0,1fr)}
+html.wm-rivmat .gx-app{background:var(--cloth)}
+[hidden]{display:none!important}
+html:has(#start:not([hidden])) :is(.gx-main,.gx-bar){visibility:hidden}   /* the title card stands alone on the table */
+
+/* icons: loose cards at the top right */
+.gx-app .gx-bar{position:absolute;right:0;top:0;z-index:6;min-height:0;padding:calc(6px + var(--sat,env(safe-area-inset-top,0px))) 8px 4px 0;gap:4px;background:none;border:0;overflow:visible}
+.gxst-q{display:none!important}   /* lessons open from the title and the menu */
+.gx-bar .gx-sp,.gx-bar #tutQ,.gx-bar .gx-ibtn span{display:none}
+.gx-bar .gx-ibtn{width:44px;min-width:44px;min-height:44px;padding:0;background:var(--paper);color:var(--ink);border:2px solid #fff;border-radius:10px;box-shadow:var(--sh)}
+.gx-bar .gx-ibtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* where the parts lie: phone upright first */
+html body .gx-main{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding-top:var(--sat,env(safe-area-inset-top,0px))}
+#info{display:grid;grid-template:"seats seats" auto "cards corner" auto/minmax(0,5fr) minmax(0,2.3fr);gap:6px;padding:6px 8px 0;min-width:0}
+#seats{grid-area:seats}#cards{grid-area:cards}#corner{grid-area:corner}#terr{grid-area:terr}#rivv{grid-area:rivv}#lslot{grid-area:cards}
+#terr,#rivv,.ccp,.ccn,#cards .ladder{display:none}
+#board,#board.hasart{background:none;touch-action:none}
+
+/* players: name and points on a paper mat */
+#seats{display:flex;gap:6px;min-height:44px;margin-right:194px}
+.seat{--sc:#e8907e;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:2px;padding:0 3px;min-height:44px;background:var(--paper);border:2px solid #fff;border-radius:10px;box-shadow:var(--sh);cursor:pointer}
+.seat.s1{--sc:var(--foe)}.seat.s2{--sc:#6b5aa0}.seat.s3{--sc:#8a6a1c}
+.seat .dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--sc);box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+.seat span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-weight:700}
+.seat b{font-size:18px;font-weight:800}
+.seat.cur{box-shadow:0 0 0 4px var(--sc),var(--sh)}
+/* three or four at the table: names give way to the dots, two mats per row */
+#seats:has(.s2){flex-wrap:wrap}#seats:has(.s2) .seat{flex:1 1 40%;gap:2px;border-left:6px solid var(--sc)}#seats:has(.s2) .dot{display:none}
+
+/* the five animals: face and points; a tap tells how they score */
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.cc,.acn,#barstat{display:flex;align-items:center;justify-content:center;gap:1px;min-height:44px;min-width:0;box-sizing:border-box;padding:0;background:var(--paper);border:2px solid #fff;border-radius:10px;box-shadow:var(--sh);cursor:pointer}
+.cc svg{display:block}.ccf svg,.acn svg{width:26px;height:26px}
+.cc b,.acn b{font-size:17px;font-weight:800;min-width:1ch}
+.cc.on{box-shadow:0 0 0 4px #dc9a10,var(--sh)}
+.ladder{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.ladder i{font-style:normal;font-weight:700;font-size:16px;line-height:24px;min-width:20px;padding:0 3px;text-align:center;border-radius:5px;background:#eadbbd;color:var(--ink)}
+.ladder i.now{background:var(--pick);box-shadow:inset 0 0 0 2px var(--edge)}
+.ladder i.txt{padding:0 6px}
+
+/* the board */
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
-#map .hx{cursor:pointer}
-#map .tk.sm circle:first-child{stroke-width:1.2}
-#map .spot{fill:rgba(243,234,210,.12);stroke:#f3ead2;stroke-width:2.5;stroke-dasharray:6 5;cursor:pointer;animation:wmglow 1.2s ease-in-out 3 alternate}
-#map .ghost{opacity:.92;cursor:pointer}
-#map .gring{fill:none;stroke:var(--wm-gold);stroke-width:4}
-#map .ring{fill:rgba(255,236,160,.18);stroke:#ffe9a0;stroke-width:4;pointer-events:none;animation:wmglow .9s ease-in-out 3 alternate}
-#map .lit>polygon:nth-of-type(1){filter:brightness(1.35)}
-#map .lit .tk:not(.sm) circle:first-child{stroke:#fff6c8;stroke-width:5}
-#map .lit{animation:wmlit .5s ease-out 3}
-#map .last>polygon:last-of-type{stroke:#fff;stroke-opacity:.6}
-@keyframes wmglow{from{opacity:.55}to{opacity:1}}
-@keyframes wmlit{0%{transform-box:fill-box;transform-origin:center;transform:scale(1)}50%{transform-box:fill-box;transform-origin:center;transform:scale(1.08)}100%{transform-box:fill-box;transform-origin:center;transform:scale(1)}}
-#cards{position:absolute;left:8px;top:8px;display:flex;gap:4px;z-index:3}
-.cc{display:flex;align-items:center;gap:3px;background:rgba(18,32,25,.82);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:4px 7px 4px 4px;min-height:44px;cursor:pointer}
-.cc svg{width:30px;height:30px}
-.cc b{font-size:16px;min-width:1.1em;text-align:center}
-#seats{position:absolute;left:8px;top:60px;right:8px;display:flex;gap:4px;z-index:3;overflow-x:auto;scrollbar-width:none}
-.seat{background:rgba(18,32,25,.82);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 10px;min-height:44px;white-space:nowrap;font-size:16px;cursor:pointer}
-.seat.on{background:var(--wm-cream);color:var(--gx-ink)}
-.seat.cur{box-shadow:0 0 0 2px var(--wm-gold)}
-#acorn{position:absolute;right:8px;top:8px;z-index:3}
-.acn{appearance:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:4px;background:rgba(18,32,25,.82);border-radius:12px;padding:4px 10px 4px 4px;min-height:44px;font-size:17px}
-.acn svg{width:30px;height:30px}
-#line{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(243,234,210,.95);color:var(--gx-ink);border-radius:999px;padding:7px 16px;font-size:17px;font-weight:700;white-space:nowrap;max-width:calc(100% - 130px);overflow:hidden;text-overflow:ellipsis;z-index:3;pointer-events:none}
-#line:empty{display:none}
-#zoom{position:absolute;right:6px;bottom:6px;display:flex;flex-direction:column;gap:4px;z-index:3}
-.zb{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(18,32,25,.82);font-size:22px;cursor:pointer}
-.pop{position:absolute;transform:translate(-50%,-50%);z-index:5;pointer-events:none;font-weight:800;font-size:22px;color:#fff6c8;text-shadow:0 2px 6px rgba(0,0,0,.8);white-space:nowrap;animation:wmpop 1.3s ease-out forwards;background:rgba(14,26,20,.78);padding:2px 12px;border-radius:99px}
-.pop.hab{color:#bff0c8}.pop.neg{color:#ffb4a8}.pop.acorn{color:#ffd88a}
-@keyframes wmpop{0%{opacity:0;margin-top:10px;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;margin-top:-30px}}
-/* dock = the market */
-.gx-dock{background:#22392b;color:var(--wm-cream);border-left:1px solid rgba(255,255,255,.08)}
-.gx-dock-body{padding:10px}
-#mk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.pair{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:14px;padding:4px 2px;background:rgba(0,0,0,.18)}
-.pair.live{background:rgba(243,234,210,.12);box-shadow:inset 0 0 0 2px rgba(230,176,79,.55)}
-.mt,.mk{appearance:none;border:2px solid transparent;background:none;padding:0;cursor:pointer;border-radius:12px;display:flex;align-items:center;justify-content:center}
-.mt{width:100%;height:76px}.mt svg{height:72px;width:auto}
-.mk{width:52px;height:52px}.mk svg{width:48px;height:48px}
-.mt:disabled,.mk:disabled{cursor:default}
-.mt.sel,.mk.sel{border-color:var(--wm-gold);background:rgba(230,176,79,.2)}
-.mk.wsel{border-color:#ff9c7a;background:rgba(255,120,90,.25)}
-.mt.gone,.mk.gone{opacity:0}
-.flash{animation:wmflash .5s ease-in-out 2}
-@keyframes wmflash{50%{background:rgba(255,236,160,.5);border-color:#ffe9a0}}
-#acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:8px;min-height:48px}
-.ab{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);border-radius:12px;min-height:44px;padding:6px 12px;cursor:pointer;font-size:16px;font-weight:700}
-.ab.pri{background:var(--wm-gold);color:#2a1c06;border-color:transparent}
-.ab:disabled{opacity:.45}
-.hint1{font-size:16px;opacity:.9}
-.held{display:flex;align-items:center;gap:4px}.held svg{height:44px;width:auto}
-/* title / setup / result / pass */
-#start,#rs,#pass{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#35573f,#13201a 80%);padding:16px;overflow:auto}
-#start[hidden],#rs[hidden],#pass[hidden]{display:none}
-#rs{background:rgba(10,18,14,.78)}
-.tbox,.rbox,.pbox{background:rgba(18,32,25,.9);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px 18px;width:min(420px,100%);display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.rbox{width:min(560px,100%)}
-.tbox.hasart{background-color:rgba(18,32,25,.9)}
-.logo{font-size:44px;margin:0;color:var(--wm-cream);letter-spacing:.04em}
-.tag{margin:0 0 6px;font-size:17px;opacity:.9}
-.crest{display:flex;justify-content:center;gap:8px}.crest svg{width:46px;height:46px}
-.big{appearance:none;border:0;background:var(--wm-gold);color:#2a1c06;border-radius:16px;min-height:60px;font-size:22px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
-.big small{font-size:15px;font-weight:600;opacity:.85}
-.ab.wide{min-height:50px;font-size:18px}
-.gxt-menu{display:flex;flex-direction:column;align-items:center}
-.lbl{font-size:16px;opacity:.85;text-align:left;margin-top:4px}
-.seg{display:flex;gap:4px}.sg{flex:1;appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);border-radius:10px;min-height:44px;font-size:17px;cursor:pointer}
-.sg.on{background:var(--wm-cream);color:var(--gx-ink);font-weight:800}
-.sum{font-size:16px;opacity:.9;margin:4px 0}
-.rbig{font-size:30px;margin:0}
-.why{margin:6px 0 10px;font-weight:600;font-size:15px;line-height:1.35}
-.rbtn{display:flex;flex-direction:column;gap:8px}
-.st{width:100%;border-collapse:collapse;font-size:16px}
-.st th,.st td{padding:4px 6px;border-bottom:1px solid rgba(128,128,128,.25);text-align:center;white-space:nowrap}
-.st td:first-child{text-align:left;display:flex;align-items:center;gap:4px}
-.st td svg{width:24px;height:24px}
-.st .tot td{font-weight:800;font-size:18px}
-.st small{font-size:14px;color:#c58a1c}
-.sw{display:inline-block;width:16px;height:16px;border-radius:4px}
-.note{font-size:15px;opacity:.85}
-.pbox h2{font-size:30px;margin:0}.pbox p{font-size:18px}
-.gx-drawer h3{margin:14px 0 4px;font-size:18px}.gx-drawer p,.gx-drawer li{font-size:16px;line-height:1.4}
-.cards{display:grid;gap:8px}
-.card{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.05);border-radius:12px;padding:8px}
-.cart{width:64px;height:84px;flex:0 0 auto;border-radius:10px;background:#e3d6b4;display:flex;align-items:center;justify-content:center}.cart svg{width:46px;height:46px}.cart.hasart svg{display:none}
-.card h3{margin:0}.card p{margin:2px 0}.card .pts{font-size:15px;opacity:.85}
-#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-20px);background:rgba(243,234,210,.97);color:var(--gx-ink);padding:8px 16px;border-radius:12px;font-size:16px;font-weight:700;z-index:50;opacity:0;pointer-events:none;transition:all .2s;max-width:calc(100% - 32px);text-align:center}
-#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-/* phones: the market is a sheet under the map */
-@media (max-width:999px){
-  :root{--gx-bar-h:48px}
-  html,body{font-size:14px}
-  .gx-bar h1 .tt{display:none}
-  .pill,.gx-ibtn span{font-size:14px}
-  .gx-ibtn span{display:none}
-  .gx-dock{border-left:0;border-top:1px solid rgba(255,255,255,.12);border-radius:16px 16px 0 0;max-height:none}
-  .gx-dock-body{padding:6px 8px calc(6px + var(--sab,env(safe-area-inset-bottom,0px)));overflow:visible}
-  .mt{height:62px}.mt svg{height:58px}
-  .mk{width:44px;height:44px}.mk svg{width:40px;height:40px}
-  #acts{margin-top:4px;min-height:46px}
-  .ab{font-size:14px;padding:6px 10px}.hint1{font-size:14px}
-  #line{font-size:15px;max-width:calc(100% - 70px)}
-  .cc{padding:3px 5px 3px 3px}.cc svg{width:26px;height:26px}.cc b{font-size:15px}
-  .seat,.acn,.st,.sum,.lbl,.note{font-size:14px}
-  .st small{font-size:13px}
-  #seats{top:56px;right:8px}
-  .gx-drawer h3{font-size:16px}.gx-drawer p,.gx-drawer li{font-size:14px}.card .pts{font-size:14px}
-  .pop{font-size:20px}#toast{font-size:14px}.tag{font-size:15px}.big small{font-size:14px}
-}
-@media (min-width:1000px){#mk{grid-template-columns:1fr 1fr}.mt{height:100px}.mt svg{height:96px}.mk{width:60px;height:60px}.mk svg{width:56px;height:56px}}
-@media (max-width:999px){#barstat .pill+.pill{display:none}.gx-bar{gap:4px;padding:4px 6px}.gx-ibtn{min-width:44px;padding:4px 6px}}
-@media (min-width:1000px){.held svg{height:64px}}
-html.wm-coach #line{display:none}
-/* ---- audit fixes over the shared kit (shell files are read-only; overrides live here) ---- */
-html body .ab.wide,html body .gxt-menu.ab{font-size:17px!important}
-html body .gxt-menu span{font-size:15px}
-.gxc{--gxc-a1:#24492d;--gxc-a2:#22405a;--gxc-a3:#5a261d}
-html body .gxc-disc{text-shadow:0 0 3px #000,0 1px 3px #000}
-html body .gxc-node.locked .gxc-disc{filter:none;opacity:1;background:#55625a!important;background-image:none!important;color:#f3ead2}
-html body .gxc-lock{font-size:0!important;width:18px;height:18px;border-radius:50%;background:#2a1c06 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='5' y='8' width='8' height='6' rx='1' fill='%23f3ead2'/%3E%3Cpath d='M6.5 8V6.5a2.5 2.5 0 0 1 5 0V8' stroke='%23f3ead2' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center/18px no-repeat}
-.gx-set-nav .gx-chip[aria-current=true]{background:var(--wm-gold);color:#2a1c06}
-.wm-pt{width:100%;height:100%;display:block}
-@media (min-width:1000px){
-  html body .gx-bar .gx-ibtn span{font-size:16px!important}
-  html body :is(.gxc-lab,.gxc-act b,.gxc-act small,.gx-set-nav .gx-chip,.gx-row-l small,.gxc-dim,.gxc-st-t,.gxc .gxc-ib){font-size:16px!important}
-}
-#start.hasart{background-color:#13201a}
-.bigv{text-align:center}.bigpic{display:flex;justify-content:center;margin:6px 0 10px}.bigpic svg{width:180px;height:180px}
-.bigv p{text-align:left}
-.ic.hasart svg{visibility:hidden}.ic{display:inline-block;width:26px;height:26px}
-html body .gxc-node .gxc-disc{background-image:none!important}
-@media (min-width:1000px){html body :is(.gxh-tt,.gxh-tx,.gxh-bd button,.gxt-say,.gxt-tt){font-size:16px!important}}
-/* title: a scene (painted picture, or the code-drawn valley under it), logo on top, actions at the bottom (shelf layout) */
-#start.front{flex-direction:column;justify-content:space-between;align-items:stretch;padding:max(14px,var(--sat,env(safe-area-inset-top,0px))) 16px max(14px,var(--sab,env(safe-area-inset-bottom,0px)));background-position:center 35%!important}
-#start.front::after{content:'';position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(to bottom,rgba(10,18,14,0),rgba(10,18,14,.82) 55%);pointer-events:none;z-index:0}
-.tscene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-#start.hasart .tscene{display:none}
-.ttop,.tbot{position:relative;z-index:1;width:min(460px,100%);margin:0 auto}
-.ttop{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
-.ttop .logo{font-size:40px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.35)}
-.ttop .tag{margin:4px 0 0;font-size:15px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.tlogo{width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(18,32,25,.55);box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.tlogo.hasart .crest{display:none}.tlogo .crest svg{width:44px;height:44px}
-.tbot{display:flex;flex-direction:column;gap:10px}
-.tbot .big{min-height:64px;box-shadow:0 4px 0 #9c6a12,0 6px 16px rgba(0,0,0,.35)}
-.tbot .ab{background:rgba(18,32,25,.82);border-color:rgba(255,255,255,.3);backdrop-filter:blur(4px)}
-.tbot .tnew,.tbot .gxt-menu{background:#3f8f4e!important;border-color:transparent!important}
-.tsize{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.tsize span{margin-right:4px}
-.tsz{appearance:none;min-width:56px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(18,32,25,.82);font-weight:800;font-size:16px;cursor:pointer}
-.tsz.on{background:var(--wm-gold);color:#2a1c06;border-color:transparent}
-.trow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.trow .ab{min-height:50px;font-size:15px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.trow .ab small{font-size:12px;font-weight:600;opacity:.85}
-@media (min-width:900px){.ttop .logo{font-size:56px}.tlogo{width:72px;height:72px}.tbot{width:460px}}
-@media (orientation:landscape) and (max-height:500px){#start.front{flex-direction:row;align-items:center;gap:20px}.ttop{flex-direction:column;text-align:center;width:auto}.tbot{width:min(420px,58%);gap:6px}.tbot .big{min-height:52px}.trow .ab{min-height:44px}}
-#start.front::before{content:'';position:absolute;inset:0 0 auto 0;height:30%;background:linear-gradient(to top,rgba(10,18,14,0),rgba(10,18,14,.7));pointer-events:none;z-index:0}
-/* phone landscape: the market goes to the right (like PC) so the valley keeps the full height */
-@media (orientation:landscape) and (max-height:500px) and (max-width:999px){
-  html body .gx-main{grid-template-columns:minmax(0,1fr) 300px!important;grid-template-rows:minmax(0,1fr)!important}
-  html body .gx-dock{max-height:none!important;border-radius:0!important}
-  html body #mk{grid-template-columns:1fr 1fr!important}
-  html body .mt{height:72px}html body .mt svg{height:66px}
-  #zoom{top:auto;bottom:8px}
-}
-/* PC: the side panel below the market shows the season log (who did what), so the rival's moves are visible */
-#logp{display:none}
-@media (min-width:1000px){#logp{display:block;margin:12px 8px 8px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.18);font-size:15px;line-height:1.4;overflow:auto;min-height:0;flex:1}
-  #logp h3{margin:0 0 6px;font-size:15px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}#logp ol{margin:0;padding-left:18px}#logp li{margin:2px 0}#logp li:first-child{font-weight:700}}
-/* the shared chapter-result star row also carries the class "big": keep Wildmark's gold .big button look off it (stars in a row) */
-.gxc-stars.big{display:inline-flex;flex-direction:row;background:none;border-radius:0;min-height:0;padding:0;box-shadow:none;gap:6px;align-self:center}
-.gxc-stars.big .gxc-st{text-shadow:0 1px 0 #9c6a12,0 0 12px rgba(242,185,59,.55)}
-/* menu section chips: full labels, 44 px tall, wrap instead of squeezing */
-html body .gx-set-nav{padding:8px 12px}   /* one scrolling row (a wrapped row grew the sticky header to 94 px on small phones) */
-html body .gx-chip{flex:none;min-height:44px;padding:2px 14px;white-space:nowrap}
-.pat{display:block;width:120px;height:auto;max-height:96px;margin:6px 0}
-/* audit: readable title text over any picture, shelf minimum sizes (13 px phone, 16 px PC) */
-.ttop{background:rgba(10,18,14,.72);padding:8px 14px;border-radius:16px;width:auto;align-self:center}
-.ttop .tag{color:#f3ead2}
-.tbot .tnew,.tbot .gxt-menu{background:#2c6436!important;color:#fff!important}
-.trow .ab small{font-size:13px}
-html body .gxc-node:not(.boss) .gxc-disc{background-image:none}   /* flat disc: the number reads cleanly */
-@media (min-width:1000px){.ttop .tag{font-size:17px}.trow .ab{font-size:16px}.trow .ab small{font-size:16px}#logp,#logp h3{font-size:16px}}
-html body .gxc-node .gxc-lock{right:-15px;bottom:-11px}
-html body .gx-set .gx-sec{scroll-margin-top:70px}   /* section titles land below the sticky chip row (now 44 px chips) */
-/* ---- READABLE pass (see READABLE.md): plain table so green forest tiles never melt into it; labelled pictures; one instruction bar; legal = glow, rest = dim */
-.gx-board{background:radial-gradient(ellipse at 50% 40%,#3a3f45 0%,#24272b 80%)!important}
-.gx-board.hasart{background-image:none!important}
-#cards{right:72px;gap:4px}
-.cc{flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:3px 2px 2px;border-radius:12px;background:rgba(20,22,26,.9)}
-.cc .ccr{display:flex;align-items:center;gap:3px}
-.cc i{font-style:normal;font-size:13px;font-weight:700;line-height:1.1;color:#f3ead2;white-space:nowrap}
-.mk{flex-direction:column;height:auto!important;width:auto!important;min-width:52px;padding:2px 4px;gap:0}
-.mk i{font-style:normal;font-size:14px;font-weight:700;line-height:1.15;color:#f3ead2}
-.pair:not(.live) .mt:disabled,.pair:not(.live) .mk:disabled{opacity:.5}
-#line{left:8px;right:58px;transform:none;max-width:none;white-space:normal;text-align:center;border-radius:14px;line-height:1.25;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
-#map .spot{fill:rgba(255,233,160,.22);stroke:#ffe9a0;stroke-width:3.5;stroke-dasharray:none}
-#map.dimtok .hx:not(.tgt){opacity:.4}
-#toast{max-width:min(92vw,520px);white-space:normal;text-align:center;line-height:1.3;background:#f6efdc;color:#1d2420}
-.howturn{background:rgba(0,0,0,.05);border-radius:12px;padding:8px 12px;margin-bottom:12px}
-.howturn ol{margin:4px 0 0;padding-left:20px}
-.howturn li{font-size:16px;line-height:1.35}
-@media (max-width:999px){.cc svg{width:24px!important;height:24px!important}.cc b{font-size:15px}#toast{font-size:15px!important}#line{font-size:15px}}
-@media (min-width:1000px){#cards{right:auto}.cc{flex:0 0 auto;min-width:76px;padding:4px 8px}.cc i{font-size:16px}.mk i{font-size:16px}#line{left:50%;right:auto;transform:translateX(-50%);max-width:640px}}
-html body .gx-drawer{transition:none}   /* panels appear at once: no half-slid frame where text sits over the board */
-#turnban{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) scale(.9);z-index:6;pointer-events:none;background:#f6efdc;color:#1d2420;font-weight:800;font-size:24px;padding:10px 26px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;white-space:nowrap}
-#turnban.on{animation:wmban 1.1s ease-out forwards}
-@keyframes wmban{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0}}
-/* the guide in tutorial bubbles: a code-drawn crest (green disc, gold ring) until a painted portrait exists */
-.gxt-bub .gxh-tt{display:flex;align-items:center;gap:8px}
-.gxt-bub .gxh-tt::before{content:'';background:#3f7a4a url(media/portrait-rowan.webp) center/cover no-repeat;flex:0 0 auto;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px #e6b04f;display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
-.qline{margin:0 0 6px;text-align:center;font-size:16px;font-style:italic;color:#f3ead2}
-
-/* ---- full-game pass (owner 7 Nov): numbered step bar, first-game coach, What should I do?, result breakdown */
-#line{display:flex;align-items:center;gap:10px;text-align:left;font-size:16px;padding:8px 12px 8px 8px}
-#line .stepn{flex:0 0 auto;display:inline-flex;align-items:baseline;justify-content:center;min-width:46px;height:40px;line-height:40px;border-radius:12px;background:#2f5e3a;color:#fff;font-size:22px;font-weight:800}
-#line .stepn small{font-size:14px;opacity:.85}
-#line .stept{flex:1 1 auto;min-width:0}
-#line .coach{display:block;font-size:14px;font-weight:600;color:#3b4a40;margin-top:2px}
-.ab.whatB{background:#f6efdc;color:#1d2420;font-weight:800;border-color:#e6b04f}
-.minep{font-size:14px;font-weight:700;background:#2f5e3a;color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px;white-space:nowrap}
-#rs .st tr{animation:wmrow .35s ease-out both}
-#rs .st tr:nth-child(2){animation-delay:.15s}#rs .st tr:nth-child(3){animation-delay:.3s}#rs .st tr:nth-child(4){animation-delay:.45s}#rs .st tr:nth-child(5){animation-delay:.6s}#rs .st tr:nth-child(6){animation-delay:.75s}
-#rs .st tr:nth-child(7){animation-delay:.9s}#rs .st tr:nth-child(8){animation-delay:1.05s}#rs .st tr:nth-child(9){animation-delay:1.2s}#rs .st tr:nth-child(10){animation-delay:1.35s}#rs .st tr:nth-child(11){animation-delay:1.5s}
-#rs .st tr:nth-child(12){animation-delay:1.65s}#rs .st tr:nth-child(13){animation-delay:1.8s}#rs .st tr:nth-child(14){animation-delay:2s}
-@keyframes wmrow{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-.st td.best{color:#ffd88a;font-weight:800}
-@media (min-width:1000px){#line{font-size:18px}}
-@media (prefers-reduced-motion:reduce){#rs .st tr{animation:none}}
-/* coached first game: Rowan's bubble (one at a time, never blocks the board, dismissable) and the final walk-through */
-#coachb{position:absolute;left:8px;right:8px;top:112px;z-index:7;display:flex;align-items:flex-start;gap:10px;background:#f6efdc;color:#1d2420;border-radius:14px;padding:8px 6px 8px 10px;box-shadow:0 4px 16px rgba(0,0,0,.45);max-width:560px;margin:0 auto}
-#coachb[hidden]{display:none}
-#coachb p{margin:0;flex:1 1 auto;font-size:15px;line-height:1.3}
-#coachb .cx{flex:0 0 auto;width:44px;height:44px;border:0;background:none;font-size:24px;color:#1d2420;cursor:pointer}
-.cface{flex:0 0 auto;display:inline-block;width:38px;height:38px;border-radius:50%;background:#3f7a4a url(media/portrait-rowan.webp) center/cover no-repeat;box-shadow:0 0 0 2px #e6b04f;vertical-align:middle;margin-right:6px}
-.cfinal{background:rgba(243,234,210,.1);border-radius:12px;padding:8px 12px;margin:0 0 8px;text-align:left}
-.cfinal p,.cfinal li{font-size:15px;line-height:1.35}
-.cfinal ol,.cfinal ul{margin:4px 0;padding-left:20px}
-.cfinal .ch{display:flex;align-items:center;margin:0}
-.cfinal .ch2{font-weight:800;margin:8px 0 2px}
-@media (min-width:1000px){#coachb p,.cfinal p,.cfinal li{font-size:16px}}
-@media (max-width:999px){#acts .ab{padding:6px 8px}#acts{gap:4px}}
-html.wm-title #zoom,html.wm-title .gx-bar .gx-ibtn,html.wm-title .gx-bar h1{visibility:hidden}   /* under the title screen: no board controls peeking through */
-/* W416 scoring you can see: map badges, the preview / verdict strip, market gains, you-vs-rival chips */
-.pvbs{pointer-events:none}
-.pvb rect{fill:#1d3a26;stroke:#f6efdc;stroke-width:1.5}
-.pvb text{fill:#fff;font-size:15px;font-weight:800;font-family:inherit}
-.pvb.up rect{fill:#2f6e3c}.pvb.dn rect{fill:#8a2f25}.pvb.zero rect{fill:#4b4f4a}
-#map .spot.hov{fill:rgba(255,230,150,.35)}
-#map .hx.pvlit polygon:first-of-type,#map .hx.pvlit>polygon{filter:drop-shadow(0 0 6px #ffe08a)}
-#map .hx.pvlit{filter:brightness(1.12) drop-shadow(0 0 5px rgba(255,224,138,.95))}
-#map .hx.pvbrk{filter:saturate(.4) drop-shadow(0 0 5px rgba(255,120,100,.95))}
-#pv{position:absolute;left:8px;right:58px;bottom:76px;z-index:4;pointer-events:none;display:flex;justify-content:center}
-#pv[hidden]{display:none}
-html.wm-coach #pv{bottom:10px}
-.vd{display:flex;align-items:center;gap:10px;max-width:640px;background:rgba(18,32,25,.94);color:#f6efdc;border:2px solid #6c8f6f;border-radius:14px;padding:6px 14px 6px 6px;font-size:15px;line-height:1.25;box-shadow:0 2px 10px rgba(0,0,0,.45)}
-.vd b{flex:0 0 auto;min-width:40px;height:36px;line-height:36px;text-align:center;border-radius:10px;font-size:18px;font-weight:800;background:#2f6e3c;color:#fff}
-.vd.good{border-color:#7fc28a}.vd.okay{border-color:#d9b25a}.vd.okay b{background:#8a6a1e}.vd.poor{border-color:#e07a68}.vd.poor b{background:#8a2f25}
-.pair{position:relative}
-.gain{display:block;font-size:14px;font-weight:800;line-height:1;padding:5px 6px;border-radius:99px;background:#24362b;color:#e9f3df;border:1px solid rgba(255,255,255,.25);white-space:nowrap}
-.gain.best{background:#e6b04f;color:#1d2420;border-color:#fff3c8}
-.gain.nil{background:#3a3d3a;color:#e6e6e0}
-.pair.top{box-shadow:inset 0 0 0 3px #e6b04f}
-.cc .rv{font-size:13px;font-weight:700;color:#c9cfc6;margin-left:1px}
-
-.cc.ahead{box-shadow:inset 0 -3px 0 #7fc28a}.cc.behind{box-shadow:inset 0 -3px 0 #e07a68}
-.terr{display:flex;gap:4px;margin-left:auto}
-.tc{display:flex;align-items:center;gap:3px;background:rgba(18,32,25,.86);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:2px 6px;min-height:40px;font-size:15px}
-.tc .sw{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.4)}
-.tc b{font-size:15px}.tc .rv{font-size:13px;font-weight:700}
-.tc.ahead{box-shadow:inset 0 -3px 0 #7fc28a}.tc.behind{box-shadow:inset 0 -3px 0 #e07a68}
-@media (max-width:999px){.seat{padding:4px 8px}.terr{gap:2px}.tc{padding:2px 4px;gap:2px}.tc .sw{width:9px;height:9px}.vd{font-size:14px}}
-@media (min-width:1000px){.vd{font-size:16px}.gain{font-size:16px}.cc .rv,.tc .rv{font-size:16px!important}.tc,.tc b{font-size:16px}}
-/* colour legend: your numbers gold, the rival's rust (the seat chips carry the same dots) */
-.cc b,.tc b{color:#ffd88a}.cc .rv,.tc .rv{color:#ff9f8a}
-.seat .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0;background:#888}
-.seat .dot.me{background:#e6b04f;box-shadow:0 0 0 1.5px #1d2420}.seat .dot.riv{background:#e0705a}
-.tc{border-left:5px solid #888;padding-left:4px}
-.seat.on b{color:inherit}
-.terr{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;align-items:center}
-.terr .tl{font-size:13px;font-weight:700;color:#e9efe4;margin-right:2px}
-@media (min-width:1000px){.terr .tl{font-size:16px}}
-.pvring{fill:none;stroke:#ffe08a;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,224,138,.9))}
-.pvring.brk{stroke:#ff8a75;stroke-dasharray:8 5}
-/* W416: the wooden table is back (owner: "polished digital board game"); a soft vignette keeps the tiles' rims readable on it */
-.gx-board.hasart{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 35%,rgba(10,6,3,.55) 100%),url(media/table-bg.webp) center/cover #3b2717!important}
-#map .hx polygon:first-child{filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
-/* W416b: the habitat row is its own labelled strip; the rival's caption rides in the verdict box; the turn-over banner wraps */
-#terr{position:absolute;left:8px;right:72px;top:104px;z-index:3;display:flex;align-items:center;gap:4px;margin:0;flex-wrap:nowrap;background:rgba(18,22,20,.88);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:3px 6px;min-height:40px}
-#terr.solo{top:58px}
-#terr .tl{display:flex;flex-direction:column;line-height:1.05;font-size:13px;font-weight:800;color:#f3ead2;margin-right:4px;white-space:nowrap}
-#terr .tl small{font-size:13px;font-weight:700}#terr .tl .me{color:#ffd88a}#terr .tl .riv{color:#ff9f8a}
-#terr .tc{border:0;background:none;padding:0 3px;min-height:0;gap:3px;flex:1 1 0;justify-content:center}
-#terr .ti{width:18px;height:20px;flex:0 0 auto;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background-size:cover}
-#terr .sep{font-style:normal;color:#c9cfc6;font-size:13px}
-#terr .tc.ahead,#terr .tc.behind{box-shadow:none}#terr .tc.ahead b{text-decoration:underline 2px #7fc28a}#terr .tc.behind .rv{text-decoration:underline 2px #e07a68}
-.vd .rivl{display:block;font-style:normal;font-size:13px;color:#d9dccf;margin-top:2px}
-.vd.riv{border-color:#8f9a8f}
-#turnban{max-width:calc(100% - 32px);white-space:normal;text-align:center;line-height:1.2}
-@media (min-width:1000px){#terr{left:190px;top:122px;right:auto}#terr .tl,#terr .tl small,#terr .sep{font-size:16px}#terr .ti{width:22px;height:24px}.vd .rivl{font-size:16px}#terr .tc{flex:0 0 auto;padding:0 6px}}
-#terr .ti.hasart{background-size:cover!important}
-#turnban.on{animation-duration:1.8s}
-#coachb{top:152px}   /* below the habitat strip */
-@media (min-width:1000px){#coachb{top:150px}#terr{left:440px!important;top:70px!important}}
-
-/* W416c: the why panel (tap an animal chip) and the score sheet with a why under every number */
-#whyp{position:absolute;left:8px;right:8px;top:152px;z-index:8;display:flex;gap:10px;align-items:flex-start;background:#f6efdc;color:#1d2420;border-radius:14px;padding:10px 6px 10px 10px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:620px;margin:0 auto}
-#whyp[hidden]{display:none}
-#whyp .wpat{flex:0 0 96px}#whyp .wpat svg{width:96px;height:auto}
-#whyp .wtx{flex:1 1 auto;min-width:0}#whyp h3{margin:0 0 2px;font-size:16px}#whyp p{margin:2px 0;font-size:14px;line-height:1.3}
-#whyp .wl{font-weight:700}#whyp .wl.me{color:#5b3f00}#whyp .wl.riv{color:#8a2f25}#whyp .wh{color:#3c4a40}
-#whyp .ab{margin-top:6px}#whyp .cx{flex:0 0 auto;width:44px;height:44px;border:0;background:none;font-size:24px;color:#1d2420;cursor:pointer}
-.cc.on{box-shadow:0 0 0 3px #e6b04f!important}
-.st.why td{vertical-align:top;white-space:normal}.st.why td.n b{display:block;font-size:17px}.st.why small{display:block;font-size:13px;line-height:1.2;opacity:.85;font-weight:600}
-.st.why td.src{display:flex;align-items:center;gap:6px;text-align:left}.st.why td.src span{display:flex;flex-direction:column}
-.st.why td.best b{color:#2f6e3c}
-@media (min-width:1000px){#whyp{top:180px}#whyp h3{font-size:18px}#whyp p,.st.why small{font-size:16px}}
-/* why panel sits at the bottom so the lit groups on the board stay visible; dark ink for every why in the score sheet */
-#whyp{top:auto!important;bottom:10px;max-height:46%;overflow:auto}
-#whyp .wpat{flex-basis:72px}#whyp .wpat svg{width:72px}
-.st.why small{color:#3d3220!important;opacity:1!important}
-.st.why td.src{display:table-cell}.st.why td.src svg,.st.why td.src .sw{float:left;margin:2px 6px 0 0}
-#whyp{right:64px!important;margin:0!important}@media (min-width:1000px){#whyp{left:50%!important;right:auto!important;transform:translateX(-50%);width:620px}}
-
-/* A7: clean Play. Without Hints the board shows only the score line (seats), the tracker line, the board and the market */
-html.wm-clean #cards,html.wm-clean #terr,html.wm-clean #pv,html.wm-clean #bulbbtn,html.wm-clean .gain,html.wm-clean #whyp{display:none!important}
-html.wm-clean .pair.top{box-shadow:none}
-html.wm-clean #seats{top:8px}
-.hintsw.on{background:#e6b04f;color:#1d2420}
-.hintsw svg{fill:none;stroke:currentColor;stroke-width:2}
-#goal{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:rgba(10,8,5,.55);padding:16px}
-#goal[hidden]{display:none}
-#goal .gcard{background:#f6efdc;color:#1d2420;border-radius:16px;padding:18px 20px;max-width:440px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#goal h2{margin:0 0 6px;font-size:22px}#goal .g1{font-size:17px;font-weight:800;margin:0 0 8px}
-#goal ul{margin:0 0 8px;padding-left:20px}#goal li{font-size:15px;line-height:1.35;margin:4px 0}#goal .g2{font-size:14px;margin:0 0 12px;color:#3c4a40}
-@media (min-width:1000px){#goal li,#goal .g2{font-size:16px}#goal .g1{font-size:18px}}
-#goal{pointer-events:none}#goal .gcard{pointer-events:auto}
-.gone.back{cursor:pointer;border:2px dashed rgba(230,176,79,.7)!important;border-radius:12px;min-width:44px;min-height:44px}
-.gone.back svg{opacity:.45}.gone.back i{font-style:normal}
-/* guided tutorial: the one tap that works glows */
-@keyframes tutp{0%,100%{box-shadow:0 0 0 3px #ffd36b,0 0 14px 4px rgba(255,211,107,.75)}50%{box-shadow:0 0 0 5px #ffd36b,0 0 26px 10px rgba(255,211,107,.35)}}
-@keyframes tuts{0%,100%{stroke-width:4;stroke-opacity:1}50%{stroke-width:8;stroke-opacity:.55}}
-button.tuthl{animation:tutp 1.1s ease-in-out 3;position:relative;z-index:8}
-#map .tuthl{animation:tuts 1.1s ease-in-out 3;stroke:#ffd36b!important;fill:rgba(255,211,107,.35)!important}
-#map g.tuthl polygon.ring{stroke:#ffd36b!important;stroke-width:6}
-.tuthl.nudge{outline:3px solid #fff;outline-offset:2px}
-#coachb #tutNext{flex:0 0 auto;min-height:44px;min-width:72px;align-self:center;margin-right:4px}
-#board:has(#coachb:not([hidden])) #line{display:none}   /* guided tutorial: Rowan's one sentence replaces the step line */
-
-/* G5 review: result screen readable on the dark panel (14px+, light ink), final totals up top with the winner first */
-.stand{list-style:none;margin:2px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
-.stand li{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-size:18px;font-weight:700;color:#f6efdc}
-.stand li b{font-size:26px}.stand li.w{background:var(--wm-cream);color:#1d2420}.stand li.w span::before{content:'\2605  ';color:#7a520c}
-#rs .st.why small,#rs .st small{color:#e9e1c8!important;opacity:1!important;font-size:14px!important;line-height:1.3}
-#rs .st.why td.best b{color:#9fe0a8}#rs .st,#rs .st td,#rs .st th{color:#f6efdc}#rs .note{color:#e9e1c8;font-size:14px}
-.st.why small{font-size:14px!important}
-@media (max-width:999px) and (max-height:760px){#terr{display:none!important}}   /* short phones: the board needs the room; Largest area stays in Scores */
-#terr .tl,#terr .tl small,#terr .sep{font-size:14px}
-/* R2 fix: one-line verdict toast that fades, score pops on the chips, drag-and-snap, drop and hop */
-.vd{white-space:nowrap;max-width:100%;min-width:0}
-.vd span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:999px){.vd{padding:3px 12px 3px 3px;gap:8px}.vd b{min-width:34px;height:30px;line-height:30px;font-size:16px}#line .stept{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#line{padding:5px 10px 5px 5px}#line .stepn{height:34px;line-height:34px;min-width:42px;font-size:20px}#line .coach{white-space:normal}}
-#verdict{animation:wmvd 3.2s ease-out both}
-@keyframes wmvd{0%{opacity:0;transform:translateY(8px)}8%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
-.cc i,.cc .rv,.vd .rivl,#terr .tl,#terr .tl small,#terr .sep{font-size:14px}
-.pop{position:fixed;z-index:45}
-.bump{animation:wmbump .6s ease-out}
-@keyframes wmbump{0%{transform:scale(1)}30%{transform:scale(1.14);box-shadow:0 0 0 3px #ffd88a}100%{transform:scale(1)}}
-#mk .pair.live .mt,#mk .pair.live .mk{touch-action:none}
-#dragt{position:fixed;left:0;top:0;z-index:60;pointer-events:none;transform:translate(-50%,-50%) scale(1.12);filter:drop-shadow(0 10px 12px rgba(0,0,0,.6));transition:transform .12s,left .08s,top .08s}
-#dragt svg{width:78px;height:auto;display:block}
-#dragt.snap{transform:translate(-50%,-50%) scale(1);opacity:.9}
-#map .hx.drop{animation:wmdrop .45s cubic-bezier(.2,1.3,.4,1) both;transform-box:fill-box;transform-origin:center}
-@keyframes wmdrop{0%{transform:translateY(-28px) scale(1.22);opacity:.35}60%{transform:translateY(2px) scale(.97);opacity:1}100%{transform:none}}
-#map .hop{animation:wmhop .5s ease-out both;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes wmhop{0%{transform:translateY(-36px) scale(.6);opacity:0}45%{transform:translateY(-12px) scale(1.1);opacity:1}72%{transform:translateY(0) scale(1.06,.92)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){#map .hx.drop,#map .hop,.bump,#verdict{animation:none}}
-@media (max-width:999px) and (max-height:700px){#line .coach{display:none}}
-/* R14: legal spots off screen get an edge arrow (tap = bring the nearest one into view) */
-#edgea{position:absolute;inset:0;pointer-events:none;z-index:4}
-#edgea .ea{position:absolute;pointer-events:auto;width:44px;height:44px;border-radius:12px;border:2px solid #ffe9a0;background:rgba(36,54,43,.92);color:#ffe9a0;font-size:18px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.5);animation:eaPulse 1.4s ease-in-out 3}
+#map .hx,#map .spot,#map .ghost{cursor:pointer}
+#map .tband,#map .tdiv,#map .ring,.pvring,.nwr{pointer-events:none}
+#map .spot{fill:#e9efcf;stroke:#6f9143;stroke-width:2}
+#map .spot.best{fill:#fbf4c9;stroke:#dc9a10;stroke-width:3.5}
+#map .spot.hov{fill:#ffe9ad}
+#map .gring,#map .ring{fill:none;stroke:#dc9a10;stroke-width:5}
+.pvring{fill:none;stroke:#2f6b36;stroke-width:3.5;stroke-linejoin:round}.pvring.brk{stroke:var(--go);stroke-dasharray:8 5}
+.nwr{fill:none;stroke:var(--foe);stroke-width:7;stroke-linejoin:round}
+#map.dimtok .hx:not(.tgt){opacity:.55}
+.pvb{pointer-events:none}.pvb text{font:800 18px var(--font);fill:#fff}
+.pvb rect{fill:var(--ink);stroke:var(--paper);stroke-width:2}.pvb.dn rect{fill:var(--go)}
+.pvb.quiet rect{fill:none;stroke:none}.pvb.quiet text{fill:var(--ink)}.pvb.quiet.dn text{fill:var(--go)}
+#corner{display:grid;grid-template-columns:1fr 1.15fr;gap:4px}
+#barstat{flex-direction:column;gap:0;line-height:1.1;cursor:default}#barstat i{font-style:normal;font-size:14px}.acn{width:100%}
+#map .plot{fill:#e9efcf;fill-opacity:.4;stroke:#a9834f;stroke-opacity:.45;stroke-width:1.5}
+#vsign{position:absolute;left:50%;transform:translateX(-50%);top:7px;z-index:4;background:var(--foe);color:#fff;border:2px solid #fff;border-radius:18px;padding:3px 14px;font-weight:700;white-space:nowrap;pointer-events:none}
+#fitB{display:none;position:absolute;right:8px;bottom:8px;z-index:3}html.wm-panned #fitB{display:block}
+#edgea{position:absolute;inset:0;pointer-events:none;z-index:3}
+#edgea .ea{position:absolute;pointer-events:auto;width:44px;height:44px;border-radius:10px;border:2px solid #dc9a10;background:var(--paper);color:var(--ink);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer}
 #edgea .ea small{font-size:14px;font-weight:800}
-@keyframes eaPulse{50%{box-shadow:0 0 0 4px rgba(255,233,160,.35)}}
-@media (prefers-reduced-motion:reduce){#edgea .ea{animation:none}}
-/* R23: the turn banner rides over the top bar (never over the valley); placing a tile on a phone folds the market away so the valley gets the room */
-#turnban{position:fixed;top:calc(var(--gx-bar-h) / 2);z-index:60;font-size:18px;padding:6px 18px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
-.wt{font-weight:700}
-/* F2: the market no longer folds away while placing: the dock and its button bar keep one size and place on every step */
-@media (max-width:999px) and (orientation:portrait) and (max-height:700px){.mt{height:46px}.mt svg{height:42px}.mk svg{width:36px!important;height:36px!important}.pair{gap:2px;padding:2px}#mk{gap:4px}#acts{margin-top:0;min-height:44px}.mk{padding:0 4px!important}.mk i{line-height:1!important}.gx-dock-body{padding-top:3px!important;padding-bottom:calc(3px + var(--sab,env(safe-area-inset-bottom,0px)))!important}}
-@media (orientation:landscape) and (max-height:500px) and (max-width:999px){html body #mk{grid-template-columns:repeat(4,1fr)!important;gap:4px}html body .mt{height:56px}html body .mt svg{height:52px}.pair{gap:2px;padding:2px}}
 
-/* R86: one helper at a time. Goal card open: no flavour toast or turn banner over it. A coach or hint bubble open: no gold best-column frame, no edge arrows; short phones also lose the zoom stack under the Next button. */
-html.wm-goal #toast,html.wm-goal #turnban{display:none!important}
-html.wm-coach .pair.top,html.wm-cb .pair.top{box-shadow:none}
-html.wm-coach .gain.best,html.wm-cb .gain.best{background:#24362b;color:#e9f3df;border-color:rgba(255,255,255,.25)}
-html.wm-coach #edgea,html.wm-cb #edgea{display:none}
-@media (max-height:700px){html.wm-coach #zoom,html.wm-cb #zoom{display:none}}
-#edgea .ea small{pointer-events:none}
-html.wm-goal .gxh-bub{visibility:hidden}
-/* F2: one fixed button bar: same height and place on every step, one row, the main button always at the right end */
-#acts{flex-wrap:nowrap;justify-content:flex-end;height:48px;min-height:48px;max-height:48px;overflow:hidden}
-#acts .held{margin-right:auto;flex:0 0 auto}
-#acts .ab{flex:0 1 auto;min-width:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#acts .hint1{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.gain.ph{visibility:hidden}
-@media (max-width:999px){#acts .held svg{height:40px}}
-#acts .ab.rb{min-width:44px;width:44px;padding:0;font-size:22px}
-/* F2: one-shot "+N because..." chip under your score */
-#whyc{position:fixed;z-index:60;max-width:calc(100vw - 16px);padding:6px 10px;border-radius:12px;font-size:14px;font-weight:800;line-height:1.25;background:#f3ead2;color:#1d2420;border:2px solid #3f7a4a;box-shadow:0 3px 12px rgba(0,0,0,.45);pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
-#whyc.dn{border-color:#b5523b}
-#whyc.on{opacity:1;transform:none}
-/* F2 / R86-8: the Hints switch is a toggle (knob right = on), so it never looks like the Hint bulb next to it; at phone width it shows a short word under it */
-.hintsw svg .knob{fill:currentColor;stroke:none;transition:transform .2s}
-.hintsw:not(.on) svg .knob{transform:translateX(-10px)}
-#bulbbtn,#hintsB{position:relative}
-@media (max-width:999px){#bulbbtn::after,#hintsB::after{position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:11px;font-weight:800;line-height:1;pointer-events:none;color:currentColor}#bulbbtn::after{content:"Hint"}#hintsB::after{content:"On"}#hintsB:not(.on)::after{content:"Off"}#bulbbtn svg,#hintsB svg{margin-top:-8px}}
-/* F2: the chip rows only catch taps on the chips themselves; the empty rest of the row lets taps reach the valley */
-#seats,#cards{pointer-events:none}#seats .seat,#cards .cc{pointer-events:auto}
-/* F3 (R102): one helper at a time. The turn banner lives IN the instruction line (never over the top bar); bubbles push the other helpers away */
-#turnban{display:none!important}
-#line.banl{justify-content:center;background:#2f5e3a;color:#fff;animation:wmbanl .5s ease-out}
-#line.banl .ban{font-size:18px;font-weight:800;letter-spacing:.01em}
-@keyframes wmbanl{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
-@media (min-width:1000px){@keyframes wmbanl{from{opacity:.4}to{opacity:1}}}
-#line.rivl{white-space:normal;font-size:15px;line-height:1.25;background:#f6efdc;box-shadow:0 0 0 3px #e6b04f,0 2px 10px rgba(0,0,0,.45);cursor:pointer}
-html.wm-coach #pv,html.wm-coach #whyc{display:none!important}
-@media (prefers-reduced-motion:reduce){#line.banl{animation:none}}
-/* F3: short phones: each market column shows the tile and its animal side by side, so the valley gets the height */
-@media (max-width:999px) and (orientation:portrait) and (max-height:620px){
-  #mk .pair{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-items:center;justify-items:center;column-gap:0;row-gap:2px}
-  #mk .pair .gain{grid-column:1 / span 2}
-  #mk .mt{height:46px}#mk .mt svg{height:44px}
-  #mk .mk{min-width:0!important;padding:0!important}#mk .mk svg{width:32px!important;height:32px!important}#mk .mk i{font-size:12px}
-}
-/* F3 (owner): PC. Use the width: rivals' valleys + season log on the left, the valley large in the middle, the market on the right */
-#rivp{display:none}
-@media (min-width:1000px){
-  .gx-main{grid-template-columns:clamp(240px,19vw,380px) minmax(0,1fr) var(--gx-dock-w)}
-  html.lefty .gx-main{grid-template-columns:clamp(240px,19vw,380px) minmax(0,1fr) var(--gx-dock-w)}
-  #rivp{display:flex;flex-direction:column;min-height:0;background:#1d3226;border-right:1px solid rgba(255,255,255,.08);color:var(--wm-cream);overflow:hidden}
-  #rivv{flex:0 0 auto;padding:10px 10px 0;display:flex;flex-direction:column;gap:8px}
-  #rivv:empty{display:none}
-  .rv1{background:rgba(0,0,0,.2);border-radius:12px;padding:6px 8px 8px;border:2px solid transparent}
-  .rv1.cur{border-color:#e6b04f}
-  .rv1 h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;gap:8px}
-  .rv1 svg{display:block;width:100%;height:clamp(150px,26vh,300px)}
-  #rivv.n2 .rv1 svg{height:clamp(110px,16vh,200px)}
-  .rv1 .nwr{fill:none;stroke:#f2d27a;stroke-width:7}
-  #rivp #logp{display:block;margin:10px;flex:1 1 auto}
-  #dock #logp{display:none}
-}
-@media (min-width:1600px){:root{--gx-dock-w:420px}}
-@media (min-width:1000px){#terr{left:200px!important;top:122px!important;right:auto!important;max-width:calc(100% - 270px)}}
-/* F3: short phones: the preview / why strip rides just above the button row (over the market, taps pass through), never over the valley */
-@media (max-width:999px) and (orientation:portrait) and (max-height:620px){html.wm-placing #pv{position:fixed!important;left:8px;right:8px;bottom:58px!important;z-index:30}}
-#pv,#pv *{pointer-events:none!important}
-.vd.neg span{font-weight:800}
-@media (min-width:1000px){#acts .held svg{height:44px!important}#acts{height:auto;max-height:none;flex-wrap:wrap;justify-content:flex-end}#acts .ab{flex:0 0 auto}}
-/* F3 (cold play): score pops stay short and inside the screen; the phone rival inset sits left, clear of the zoom buttons */
-.pop{max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis}
+/* the tray at your edge: prompt, then the market or the pair you hold; it never changes size */
+html body .gx-app .gx-dock{display:flex;flex-direction:column;gap:8px;box-sizing:border-box;height:calc(250px + var(--sab,env(safe-area-inset-bottom,0px)));max-height:none;padding:8px 8px calc(8px + var(--sab,env(safe-area-inset-bottom,0px)));background:#8d5d33;border-top:4px solid #6b4221;border-radius:16px 16px 0 0;box-shadow:0 -4px 12px rgba(60,35,10,.35);overflow:hidden}
+html.wm-rivmat body .gx-app .gx-dock{background:#2b5f86;border-top-color:#1c4461}
+#trow{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:54px;box-sizing:border-box;padding:3px 5px 3px 12px;background:var(--paper);border-radius:10px}
+#line{flex:1 1 auto;min-width:0;text-align:left;line-height:1.15}
+#line b{display:block;font-size:18px;font-weight:800}#line span{display:block;color:var(--soft);margin-top:1px}
+#tside{flex:0 0 auto;display:flex;gap:6px}#tside .ab{padding:4px 11px;min-height:46px}
+#tside:has(#acornX) .ab{padding:4px 8px}
+.ab{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 14px;background:var(--paper);color:var(--ink);border:2px solid #cdb389;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ab.pri,.big{background:var(--go);color:#fff;border-color:#fff}
+.ab:disabled{background:#e6c896;color:var(--ink);border-color:#5a371c;cursor:default}
+.tapped{transform:scale(.97)}
+#mk{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pair{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;padding:2px;background:#e6c896;border:2px solid #5a371c;border-radius:12px;box-shadow:inset 0 4px 7px rgba(60,35,10,.45)}
+.pair.live{background:#f3dcae}
+.pair.top{background:#ffe9ad;border-color:#fff;box-shadow:0 0 0 3px var(--pick),inset 0 3px 5px rgba(60,35,10,.2)}
+.pair.later{background:#e2ecd9;border-color:#fff;box-shadow:0 0 0 3px #8ccabf,inset 0 3px 5px rgba(60,35,10,.2)}
+.gain{font-weight:800;line-height:18px;white-space:nowrap;padding:0 6px;border-radius:8px}
+.top .gain{background:var(--ink);color:#fff}.later .gain{background:var(--late);color:#fff}
+.gwhy{font-size:14px;line-height:15px;white-space:nowrap}.ph{visibility:hidden}
+.mt,.mk{appearance:none;background:none;border:0;padding:0;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:none}
+.mt:disabled,.mk:disabled{cursor:default;color:var(--ink)}
+.mt{flex:1 1 0;min-height:0;width:100%}.mt svg{height:100%;width:100%;max-height:120px}
+.mk{flex:0 0 auto;width:100%;min-height:44px;gap:3px}.mk svg{width:38px;height:38px}.mk i{font-style:normal;font-size:14px;font-weight:700}
+.mt.gone,.mk.gone{visibility:hidden}.gone.back{visibility:visible;opacity:.45}
+.mt.sel,.mk.sel,.mk.wsel{background:#fff;box-shadow:0 0 0 3px var(--go)}
+.rpick{background:#fff;border-color:#fff;box-shadow:0 0 0 5px var(--pick)}
+#acts{display:none}
+html.wm-placing #mk{display:none}
+html.wm-placing #acts{flex:1 1 0;min-height:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:6px}
+.held{grid-area:1/1;justify-self:start;align-self:stretch;display:flex;gap:6px;min-height:0}
+.held svg{height:100%;width:70px;background:#e6c896;border:2px solid #5a371c;border-radius:12px;box-sizing:border-box;padding:3px;box-shadow:inset 0 4px 7px rgba(60,35,10,.4)}
+.rots{grid-area:1/1;justify-self:end;align-self:center;display:grid;grid-template-columns:repeat(6,37px);gap:3px}
+.rot{min-height:46px;padding:0;background:var(--paper);border:2px solid #cdb389;border-radius:10px;font-weight:800;cursor:pointer}
+.rot.on{background:var(--ink);color:#fff;border-color:#fff}
+.btns{grid-area:2/1;display:flex;gap:8px}.btns .ab{flex:1 1 0;min-height:52px}.btns .ab.pri{flex:1.6 1 0;font-size:18px}
+#dragt,.fly{position:fixed;left:0;top:0;z-index:60;pointer-events:none;filter:drop-shadow(0 8px 6px rgba(50,30,10,.35))}
+#dragt{transform:translate(-50%,-50%) scale(1.12);transition:transform .12s}#dragt svg{width:78px;display:block}#dragt.snap{transform:translate(-50%,-50%)}
+.fly svg{width:100%;height:100%;display:block}
 
-/* R107: short PC windows (910x512 = a laptop at 150%): board + side dock (the desktop layout without the left panel). Phones in landscape (short side <= 500) keep the phone layout. */
-@media (min-width:720px) and (max-width:999px) and (orientation:landscape) and (min-height:501px){
-  html body .gx-main{grid-template-columns:minmax(0,1fr) var(--gx-dock-w)!important;grid-template-rows:minmax(0,1fr)!important}
-  html body .gx-app .gx-dock,html body .gx-app.gx-sheet-full .gx-dock{height:auto;max-height:none!important;border-radius:0!important;border-top:0;border-left:1px solid rgba(255,255,255,.08)}
-  .gx-grab{display:none}
-  :root{--gx-dock-w:300px}
-}
-@media (min-width:720px) and (max-width:999px) and (orientation:landscape) and (min-height:501px){
-#mk{grid-template-columns:1fr 1fr}.mt{height:100px}.mt svg{height:96px}.mk{width:60px;height:60px}.mk svg{width:56px;height:56px}
-.held svg{height:64px}
+html.wm-rivmat .ph{display:none}   /* their turn: the wells show only what lies there */
 
-  html body .gx-bar .gx-ibtn span{font-size:16px!important}
-  html body :is(.gxc-lab,.gxc-act b,.gxc-act small,.gx-set-nav .gx-chip,.gx-row-l small,.gxc-dim,.gxc-st-t,.gxc .gxc-ib){font-size:16px!important}
+/* short messages */
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;box-sizing:border-box;width:max-content;max-width:min(420px,calc(100vw - 24px));padding:8px 14px;background:var(--ink);color:#fffaf0;border-radius:10px;font-weight:700;text-align:center}
+#toast.on{opacity:1}
+.pop{position:fixed;transform:translate(-50%,-50%);z-index:45;pointer-events:none;max-width:calc(100vw - 16px);padding:3px 12px;background:var(--ink);color:#fff;border:3px solid var(--paper);border-radius:99px;font-size:20px;font-weight:800;white-space:nowrap;animation:wmpop 1.3s ease-out both}.pop.neg{background:var(--go)}
+@keyframes wmpop{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
+.bump{animation:wmbump .6s ease-out}@keyframes wmbump{30%{transform:scale(1.12)}}
+#map .hx.drop{animation:wmdrop .45s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes wmdrop{0%{transform:translateY(-24px) scale(1.15)}}
+#map .hop{animation:wmhop .5s ease-out both;transform-box:fill-box;transform-origin:50% 100%}@keyframes wmhop{0%{transform:translateY(-30px) scale(.7);opacity:0}60%{transform:none;opacity:1}}
+#map .lit{animation:wmlit .5s ease-out 2;transform-box:fill-box;transform-origin:center}@keyframes wmlit{50%{transform:scale(1.06)}}
 
-html body :is(.gxh-tt,.gxh-tx,.gxh-bd button,.gxt-say,.gxt-tt){font-size:16px!important}
-#logp{display:block;margin:12px 8px 8px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.18);font-size:15px;line-height:1.4;overflow:auto;min-height:0;flex:1}
-  #logp h3{margin:0 0 6px;font-size:15px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}#logp ol{margin:0;padding-left:18px}#logp li{margin:2px 0}#logp li:first-child{font-weight:700}
-.ttop .tag{font-size:17px}.trow .ab{font-size:16px}.trow .ab small{font-size:16px}#logp,#logp h3{font-size:16px}
-#cards{right:auto}.cc{flex:0 0 auto;min-width:76px;padding:4px 8px}.cc i{font-size:16px}.mk i{font-size:16px}#line{left:50%;right:auto;transform:translateX(-50%);max-width:640px}
-#line{font-size:18px}
-#coachb p,.cfinal p,.cfinal li{font-size:16px}
-.vd{font-size:16px}.gain{font-size:16px}.cc .rv,.tc .rv{font-size:16px!important}.tc,.tc b{font-size:16px}
-.terr .tl{font-size:16px}
-#terr{left:190px;top:122px;right:auto}#terr .tl,#terr .tl small,#terr .sep{font-size:16px}#terr .ti{width:22px;height:24px}.vd .rivl{font-size:16px}#terr .tc{flex:0 0 auto;padding:0 6px}
-#coachb{top:150px}#terr{left:440px!important;top:70px!important}
-#whyp{top:180px}#whyp h3{font-size:18px}#whyp p,.st.why small{font-size:16px}
-#whyp{left:50%!important;right:auto!important;transform:translateX(-50%);width:620px}
-#goal li,#goal .g2{font-size:16px}#goal .g1{font-size:18px}
-@keyframes wmbanl{from{opacity:.4}to{opacity:1}}
-#acts .held svg{height:44px!important}#acts{height:auto;max-height:none;flex-wrap:wrap;justify-content:flex-end}#acts .ab{flex:0 0 auto}
-}
-@media (min-width:720px) and (max-width:999px) and (orientation:landscape) and (min-height:501px) and (max-height:620px){
-  html body #mk .mt{height:62px}html body #mk .mt svg{height:58px}html body .pair{gap:2px;padding:2px 2px 4px}html body #mk{gap:5px}html body #acts{margin-top:2px;padding-bottom:8px}html body #logp{display:none}
-}
-/* R107: market tiles and tokens are at least 48 px wide on short phones */
-@media (max-width:999px) and (orientation:portrait) and (max-height:700px){html body .mt{min-width:48px}html body .mk{min-width:48px}html body .mk svg{width:40px!important;height:40px!important}}
-#rs .rdet{margin-top:8px}#rs .rdet>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:16px;padding:0 8px;border-radius:10px;background:rgba(0,0,0,.08)}
-/* R107: instant feedback: a tap on a confirm / pick button presses it at once */
-.tapped{transform:scale(.96);filter:brightness(.85);transition:transform .08s,filter .08s}
-/* R107: the phone bar names its two helpers: bulb = "Tip" (one good move), switch = "Hints on / off" (previews and ratings) */
-@media (max-width:999px){
-  html body #bulbbtn::after{content:"Tip";font-size:14px}
-  html body #hintsB::after{content:"Hints on";font-size:14px;white-space:nowrap}
-  html body #hintsB:not(.on)::after{content:"Hints off"}
-  html body #hintsB,html body #bulbbtn{min-height:44px;padding:2px 1px}
-  html body #hintsB{min-width:58px}
-  html body .gx-bar h1{display:none}
-}
-#board.pvon #line{display:none}
-/* W601 read pass: on a tall phone the four market pairs get bigger tiles and animals (>= 44 px targets, tile ~80 px, animal ~60 px) */
-@media (max-width:999px) and (orientation:portrait) and (min-height:760px){
-  html body #mk .mt{height:88px;min-height:44px}html body #mk .mt svg{height:84px}
-  html body #mk .mk svg{width:60px!important;height:60px!important}html body #mk .mk{min-width:64px}html body #mk .mk i{font-size:15px}
-}
-/* W601: the placed-token backing ring + terrain bands are drawn in the tile SVG (ui.js tileSvg, art.js tokenSvg) */
-#map .tband{pointer-events:none}
-#map .tdiv{pointer-events:none}
-/* floating tutorial (tutor.js): never dims, never blocks taps */
-#twin{position:fixed;z-index:70;width:min(340px,calc(100vw - 16px));box-sizing:border-box;background:#f6efdc;color:#1d2420;border:2px solid #2c3a2f;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.45);font-size:15px;line-height:1.35;touch-action:none}
-#twin.min{width:auto;background:none;border:0;box-shadow:none}
-#twin .tchip{min-height:44px;padding:4px 16px;border-radius:22px;background:#2c3a2f;color:#f6efdc;border:2px solid #f6efdc;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-#twin .twh{display:flex;align-items:center;gap:4px;padding:2px 2px 2px 12px;background:#2c3a2f;color:#f6efdc;border-radius:11px 11px 0 0;cursor:move}
-#twin .twh b{font-size:15px}#twin .sp{flex:1}
-#twin .twb{width:44px;height:44px;border:0;background:none;color:#f6efdc;font-size:26px;line-height:1;border-radius:8px;cursor:pointer}
-#twin .tws{margin:8px 12px 2px;font-weight:700;font-size:16px}#twin .twy{margin:2px 12px 6px;color:#45524a;font-size:14px}
-#twin .twc{display:flex;flex-wrap:wrap;gap:4px;margin:0 10px 4px;padding:0;list-style:none}
-#twin .twc li{width:13px;height:13px;border-radius:50%;background:#d9cfb6;font-size:0;overflow:hidden}#twin .twc li.ok{background:#3f7a4a}#twin .twc li.cur{outline:2px solid #e3a33b;outline-offset:1px}
-#twin .twf{display:flex;gap:8px;padding:4px 10px 10px}#twin .ab{min-height:44px;min-width:64px}
-#tmap{position:fixed;inset:0;z-index:65;pointer-events:none}
-#tmap .tml{position:absolute;inset:0}#tmap line{stroke:#f6efdc;stroke-width:2;stroke-dasharray:4 3}#tmap circle{fill:#e3a33b;stroke:#1d2420;stroke-width:1.5}
-#tmap .tlab{position:absolute;pointer-events:auto;min-height:32px;padding:3px 10px;border-radius:16px;background:#2c3a2f;color:#f6efdc;border:2px solid #e3a33b;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}
-#tmap .tlab:before{content:'';position:absolute;inset:-6px -2px}
-#tmap .tlab.on{background:#e3a33b;color:#1d2420}
-.tsug{animation:tsug 1.6s ease-in-out infinite}
-#map .tsug{animation:tsugs 1.6s ease-in-out infinite}
-@keyframes tsug{0%,100%{box-shadow:0 0 0 0 rgba(227,163,59,0)}50%{box-shadow:0 0 0 6px rgba(227,163,59,.8)}}
-@keyframes tsugs{0%,100%{filter:none}50%{filter:drop-shadow(0 0 6px #e3a33b) drop-shadow(0 0 3px #e3a33b)}}
-@media (prefers-reduced-motion:reduce){.tsug,#map .tsug{animation:none;box-shadow:0 0 0 4px rgba(227,163,59,.8)}}
-#tutQ{font-weight:800;font-size:20px;min-width:44px;justify-content:center}
-/* W684 READ pass: board fills the space on a calm plate, phone HUD = You / rival / turn + a tap-open animal panel, big numbers, readable result card */
-.gx-board,.gx-board.hasart{background:#26302b!important;background-image:none!important}
-html body .gx-drawer:not(.on){display:none}   /* closed panels leave the page (no offscreen text) */
-html body .gx-set-nav{flex-wrap:wrap;overflow-x:visible}
-.anib{display:none}
-.pair:has(.sel){transform:translateY(-6px);box-shadow:0 8px 16px rgba(0,0,0,.45),inset 0 0 0 3px #e6b04f}
-.gain{font-size:15px!important;font-weight:800;line-height:1.2;white-space:nowrap}
-#rs .st td.n b,#rs .st tr.tot b{font-size:20px;font-weight:800;display:block}
-#rs .st td.n small,#rs .st tr.tot small,#rs .st td.src small{display:none}
-#rs .st td,#rs .st th{font-size:15px;padding:6px 6px;vertical-align:middle}
-#rs .st td.src{font-weight:700;display:flex;align-items:center;gap:8px}
-#rs .st td.src svg{width:30px;height:30px;flex:0 0 auto}
-#rs .st .sw{width:22px;height:22px;border-radius:5px;display:inline-block;flex:0 0 auto}
-#rs .stand li{font-size:18px}#rs .stand li b{font-size:24px}
-@media (max-width:999px){
-  #cards,#terr{display:none!important}
-  html.wm-anio #cards{display:flex!important;top:62px;left:8px;right:8px;padding:6px;background:#1b221e;border:1px solid rgba(255,255,255,.2);border-radius:14px;z-index:6}
-  html.wm-anio #terr{display:flex!important;top:150px;left:8px;right:8px;background:#1b221e;z-index:6;min-height:48px}
-  html.wm-anio .cc{background:#26302b}
-  .anib{display:flex;align-items:center;position:absolute;top:8px;right:8px;z-index:6;min-height:44px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#1b221e;color:#f3ead2;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-  html.wm-clean .anib{display:none}
-  #acorn{top:58px}
-  html.wm-clean #acorn{top:8px}
-  #seats{top:8px!important;left:8px;right:150px;overflow:visible}
-  .seat{font-size:16px!important;min-height:44px;background:#1b221e;color:#f3ead2}
-  .seat b{font-size:18px;font-weight:800}
-  .seat.on{background:var(--wm-cream);color:var(--gx-ink)}
-  .cc b,.cc .rv{font-size:16px!important;font-weight:800}
-  .cc i{font-size:14px!important}
-  #terr .tc b,#terr .tc .rv{font-size:16px!important;font-weight:800}
-  #terr .ti{width:24px;height:26px}
-  .mk i{font-size:14px}
-  #rs .st td,#rs .st th{font-size:14px;padding:5px 4px}
+/* how an animal scores: a paper sheet over the tray */
+#whyp{position:fixed;left:8px;right:8px;bottom:calc(8px + var(--sab,env(safe-area-inset-bottom,0px)));z-index:35;display:flex;gap:10px;box-sizing:border-box;max-height:60dvh;overflow:auto;padding:12px 4px 12px 12px;background:var(--paper);border:2px solid #fff;border-radius:14px;box-shadow:0 8px 24px rgba(60,35,10,.45)}
+html:has(#whyp:not([hidden])) :is(#trow,#mk,#acts){visibility:hidden}   /* what the sheet stands on steps aside */
+#whyp .wpat{flex:0 0 84px}#whyp .wpat svg{width:84px;height:auto}
+#whyp .wtx{flex:1 1 auto;min-width:0}#whyp h3{margin:0;font-size:18px}#whyp p{margin:4px 0}#whyp .ladder{justify-content:flex-start;margin:6px 0}
+#whyp .wl{font-weight:700}#whyp .riv{color:var(--foe)}
+#whyp .cx{flex:0 0 44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
+
+/* paper sheets: title, setup, goal, pass, result */
+#start,#rs,#pass{position:fixed;inset:0;z-index:30;display:flex;overflow:auto;padding:12px;background:var(--planks)}
+.tcard,.tbox,.rbox,.pbox,.gcard{box-sizing:border-box;margin:auto;width:min(560px,100%);background:var(--paper);border-radius:16px;box-shadow:0 10px 26px rgba(60,35,10,.4);text-align:center}
+.tbox,.rbox,.pbox,.gcard{padding:18px;display:flex;flex-direction:column;gap:10px}
+.rbox.hasart{background-image:none!important}
+.tcard{overflow:hidden}
+.tban{height:clamp(110px,24dvh,240px);overflow:hidden;background-position:center 62%!important}.tban svg{width:100%;height:100%;display:block}.tban.hasart svg{display:none}
+.ttop{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px 4px;text-align:left}
+.tlogo{flex:0 0 56px;height:56px}.tlogo svg{width:56px;height:56px;display:block}.tlogo.hasart svg{display:none}
+.logo{margin:0;font-size:38px;line-height:1.05;font-weight:800}.tag{margin:0;color:var(--soft)}
+.tbot{display:flex;flex-direction:column;gap:10px;padding:10px 16px 16px}
+.big{width:100%;min-height:56px;padding:6px 14px;border:2px solid #fff;border-radius:12px;box-shadow:var(--sh);font-size:20px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.big small{font-size:16px;font-weight:400}.tbot .big{order:-1}
+html body .tbot .gxt-menu{display:flex;flex-direction:column;line-height:1.15;background:var(--paper);color:var(--ink);border:2px solid #cdb389;box-shadow:none}.gxt-menu span{font-size:16px;font-weight:400}
+.ab.wide{width:100%}
+.tsize{display:flex;align-items:center;justify-content:center;gap:8px}
+.tsz,.sg{min-width:48px;min-height:46px;padding:0 8px;background:var(--paper);border:2px solid #cdb389;border-radius:10px;font-weight:700;cursor:pointer}
+.tsz.on,.sg.on{background:var(--pick);border-color:var(--edge)}
+.trow{display:flex;gap:8px}.trow .ab{flex:1 1 0;min-width:0;flex-direction:column;padding:4px 6px;line-height:1.15}.trow small{font-size:14px;font-weight:400}
+.lbl{text-align:left;margin-top:2px;font-weight:700}.seg{display:flex;gap:6px}.sg{flex:1 1 0;min-width:0}.sum{margin:4px 0}
+#goal{position:fixed;inset:0;z-index:32;display:flex;padding:16px;background:rgba(60,35,10,.35)}
+.gcard{max-width:420px;text-align:left;border:2px solid #fff}.gcard h2{margin:0}.gcard p{margin:0;font-weight:700}
+.gcard ul{list-style:none;margin:0;padding:0}.gcard li{display:flex;align-items:center;gap:10px;margin:8px 0}.gcard li svg{flex:0 0 36px;width:36px;height:36px}
+html.wm-goal #toast{display:none}
+.pbox h2,.rbig{margin:0;font-size:30px}.pbox p,.rmargin,.qline,.why{margin:0}
+.rbtn{display:flex;flex-direction:column;gap:8px}
+.stand{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.stand li{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;border:2px solid #cdb389;border-radius:10px;font-size:18px;font-weight:700}.stand li b{font-size:24px}.stand li.w{background:#ffe9ad;border-color:#dc9a10}
+.rdet summary{min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;background:#f3e4c5;font-weight:700;cursor:pointer}
+.st{width:100%;border-collapse:collapse}.st th,.st td{padding:6px 4px;border-bottom:1px solid #d9c49b;text-align:center;vertical-align:middle}
+.st td.src{text-align:left;font-weight:700}.st td.src svg,.st .sw{float:left;width:28px;height:28px;margin-right:8px;border-radius:5px}
+.st td.src span{display:block}.st small{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.2}.st td.n b{font-size:18px}.st td.best b{color:#2f6b36}
+#rs .st td small{display:none}.st .tot b{font-size:20px}
+.cfinal{text-align:left}
+.minep{font-weight:400}
+
+/* drawers and the cards in them */
+.gx-drawer{padding:0;background:var(--paper);color:var(--ink)}.gx-drawer:not(.on){display:none}
+.gx-drawer h3{margin:14px 0 4px;font-size:18px}.gx-drawer p,.gx-drawer li{line-height:1.4}
+.gx-set-nav{flex-wrap:wrap;overflow:visible}.gx-set-nav .gx-chip[aria-current=true]{background:var(--pick);color:var(--ink)}
+.cards{display:grid;gap:8px}.card{display:flex;gap:10px;align-items:center;padding:10px;background:#f8eed8;border-radius:10px}
+.cart{flex:0 0 72px;height:96px;border-radius:8px;background:#eadbbd;display:flex;align-items:center;justify-content:center}.cart svg{width:52px;height:52px}.cart.hasart svg{display:none}
+.card h3,.card p{margin:2px 0}.card .pat{height:80px;width:auto}.pts{font-weight:700}
+.bigv{text-align:center}.bigpic svg{width:min(240px,60vw);height:auto}
+.note{color:var(--soft)}
+.gxc-htitle{font-size:17px;overflow-wrap:normal}.gxc-head .gxc-ib{padding:0 8px}
+.wm-pt{width:100%;height:100%;display:block}
+/* the older floating guide (only behind its own button) */
+#twin{position:fixed;z-index:70;width:min(340px,calc(100vw - 16px));box-sizing:border-box;background:var(--paper);border:2px solid #6b4221;border-radius:14px;touch-action:none}
+#twin .twh{display:flex;align-items:center;padding-left:12px;background:#6b4221;color:#fffaf0;border-radius:11px 11px 0 0}#twin .sp{flex:1}#twin .twb{width:44px;height:44px;border:0;background:none;color:inherit;font-size:24px}
+#twin p{margin:6px 12px}#twin .twc{display:none}#twin .twf{display:flex;gap:8px;padding:8px}
+#tmap{position:fixed;inset:0;z-index:65;pointer-events:none}#tmap .tml{position:absolute;inset:0}#tmap .tlab{position:absolute;pointer-events:auto;min-height:44px;padding:3px 10px;border-radius:10px;border:2px solid #dc9a10;background:var(--paper)}
+
+/* the lesson card has its own place under the names: never over the board */
+#lslot{display:none}
+html.wm-les #cards,html.wm-les #terr,html.wm-les #rivv{display:none}
+html.wm-les #lslot{display:block;height:158px}html.wm-les #info{grid-template:"seats corner" auto "cards cards" auto/minmax(0,1fr) 252px}
+html.wm-les #seats{margin:0}html.wm-les #corner{margin-right:196px;display:block}html.wm-les #barstat{display:none}
+.gxst-card,.gxst-card *{font-family:var(--font)}
+.gxst-inslot .gxst-goal,.gxst-inslot .gxst-say{font-size:16px;line-height:1.25}
+.gxst-inslot .gxst-hint,.gxst-inslot .gxst-msg,.gxst-inslot .gxst-rule{font-size:15px}
+.gxst-inslot .gxst-btn{min-height:44px}
+.gxst-inslot.gxst-win .gxst-rule{display:none}.gxst-card.gxst-win{--gxst-ok:#2f6b36}
+.gxst-inslot.gxst-win .gxst-stars{position:absolute;right:84px;top:7px;margin:0;color:var(--pick)}
+
+/* hints off: only the prompt, the names and the table */
+html.wm-clean #cards .ladder,html.wm-clean .gain,html.wm-clean .gwhy,html.wm-clean #bulbbtn{display:none}
+
+/* wide: reading column and tray on the left, the board takes the rest */
+@media (min-width:1000px),(orientation:landscape) and (min-width:640px){
+  html body .gx-main{grid-template:minmax(0,1fr) auto/clamp(300px,39vw,740px) minmax(0,1fr);grid-template-areas:"info board" "dock board"}
+  #info{grid-area:info;overflow:hidden;grid-template:"seats corner" auto "cards cards" auto "terr terr" auto "rivv rivv" minmax(0,1fr)/minmax(0,1fr) auto}html.wm-les #info{align-content:start;grid-template:"seats corner" auto "cards cards" auto/minmax(0,1fr) auto}#board{grid-area:board}#dock{grid-area:dock}
+  #seats{margin-right:0}.seat{flex:0 1 160px}
+  #corner,html.wm-les #corner{margin:0;display:flex;align-items:flex-start;gap:8px}
+  html body .gx-app .gx-dock{border-radius:0 16px 0 0}
 }
 @media (min-width:1000px){
-  .cc svg{width:32px;height:32px}.cc b,.cc .rv{font-size:18px!important;font-weight:800}
-  .seat{font-size:16px}.seat b{font-size:18px;font-weight:800}
-  #rs .rbox{max-width:760px}
+  :root{--gx-bar-h:60px}
+  .gx-app .gx-bar{padding:10px 12px 0 0;gap:6px}.gx-bar .gx-ibtn{width:48px;min-height:48px}
+  #info{padding:12px 12px 10px;gap:12px}
+  #cards{gap:8px}
+  .cc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-content:start;gap:4px;padding:8px 6px}
+  .ccn{display:block;text-align:left;font-weight:700;font-size:17px}.cc b{font-size:24px}
+  .ccp{display:block;grid-column:1/4}.ccp svg{height:clamp(56px,9vh,96px);width:100%}
+  #cards .ladder{display:flex;grid-column:1/4;align-self:end}
+  #terr{display:flex;gap:8px;padding:0;background:none;border:0;cursor:pointer}
+  .tc{flex:1 1 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px;min-height:54px;padding:3px 0;box-sizing:border-box;line-height:1.2;background:var(--paper);border-radius:10px;box-shadow:var(--sh)}
+  .tn{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:5px}.ti{width:18px;height:22px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .tc b,.tc .rv{font-size:18px;font-style:normal;font-weight:800}.tc b::before,.tc .rv::before{content:'';display:inline-block;width:9px;height:9px;margin-right:3px;border-radius:50%;background:#e8907e}.tc .rv::before{background:var(--foe)}
+  #rivv{flex:1 1 0;min-height:0;display:flex;gap:10px}
+  .rv1{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:0;background:none;border:0;cursor:pointer}
+  .rvh{align-self:flex-start;font-size:18px;font-weight:700}.rvh b{font-size:20px}
+  .rv1 svg{flex:1 1 0;min-height:0;width:100%}
+  html body .gx-app .gx-dock{height:clamp(250px,34vh,380px)}
+  #trow{min-height:62px}
+  #mk{gap:8px}.pair{padding:5px}.gain{font-size:18px;line-height:22px}.gwhy{font-size:16px;line-height:19px}
+  .mk svg{width:46px;height:46px}.mk i{font-size:17px}.trow small,.st small{font-size:16px}
+  .mt svg{max-height:none}.held svg{width:132px}.rots{grid-template-columns:repeat(6,54px);gap:6px}.rot{min-height:54px;font-size:18px}
+  #barstat,.acn{min-height:48px;padding:0 12px;gap:6px;font-size:18px}#barstat{flex-direction:row}#barstat i{font-size:18px}.seat{min-height:48px}
+  #vsign{font-size:18px;top:10px}
+  #whyp{right:auto;width:calc(clamp(300px,39vw,740px) - 24px);left:12px;bottom:calc(clamp(250px,34vh,380px) + 12px);padding:18px 8px 18px 18px}#whyp .wpat,#whyp .wpat svg{flex-basis:150px;width:150px}
+  html:has(#whyp:not([hidden])) :is(#trow,#mk,#acts){visibility:visible}html:has(#whyp:not([hidden])) :is(#rivv,#terr){visibility:hidden}
+  html.wm-les #lslot{height:240px}
+  .rbox{width:min(680px,100%)}.logo{font-size:48px}
+  #edgea .ea small{font-size:16px}
 }
-html body .gxc-lock{font-size:13px!important;text-indent:-99px;overflow:visible;clip-path:circle(50%);white-space:nowrap;line-height:18px}   /* W684: lock glyph hidden by indent, not a 0 px font */
-#rs .rmargin{margin:0 0 6px;font-size:18px;text-align:center}
-/* phone: the seat chips and the Animal points button never touch (375 px wide, two-digit scores) */
-@media (max-width:430px){html body #seats{gap:3px}html body .seat{padding:4px 6px}html body .anib{padding:4px 8px;font-size:13px}}
-@media (min-width:1000px){html body:not(.x) #seats{top:66px!important}}
-/* the floating Lessons pill steps aside while a menu drawer is open (it sat on the drawer titles) */
-html:has(.gx-drawer.on) .gxst-qfix{visibility:hidden}
-/* PC text floor 16 px: later base rules had put these back under 16 */
-@media (min-width:1000px){html body .trow .ab small,html body .cc i,html body #line .coach,html body #terr .tl,html body #terr .tl small,html body #terr .tl b,html body #terr .sep,html body .gain,html body .gain.best,html body .gxc-sc-title{font-size:16px!important}html body .gxc-lock{font-size:16px!important}}
-@media (min-width:1000px){html body #rs p.why,html body #rs table.st.why th,html body #rs table.st.why td,html body #rs td.src span,html body #rs p.note{font-size:16px!important}}
-#goal li{list-style:none;display:flex;align-items:center;gap:10px;margin:8px 0}#goal ul{padding-left:0}#goal li svg{width:36px;height:36px;flex:0 0 auto}#goal .big{width:100%}
-
-/* ==== PHONE LOOK (PHONE-LOOK.md; owner 21 Dec 2026 "unreadable, very tiring"): light, calm, one highlighted next step. Everything under 1000 px. ==== */
-@media (max-width:999px){
-  :root{--gx-bg:#dfe8dc;--gx-bar:#f7f8f3;--gx-panel:#f7f8f3;--gx-ink:#1f2e26;--wm-ln:#c5d0c4;--wm-mut:#4b5a51;--wm-go:#2c6b3f;--wm-hi:#e6a52e;--gxh-bg:#fff;--gxh-ink:#1f2e26;--gxh-accent:#e6a52e;--gxh-glow:#e6a52e;--gxh-btn:#2c6b3f;--gxh-btn-ink:#fff}
-  .gxst-card,.gxst-q{--gxst-bg:#f7f8f3;--gxst-ink:#1f2e26;--gxst-head:#2c6b3f;--gxst-on:#fff}
-  html.wm-coach body .gain.best,html.wm-cb body .gain.best{background:var(--wm-hi);color:#1f2e26;border:0}
-  html,html body{background:#dfe8dc;color:var(--gx-ink)}
-  /* top bar: turn, then Tip, Scores, Menu */
-  html body .gx-bar{background:#f7f8f3;color:var(--gx-ink);border-bottom:1px solid var(--wm-ln);padding:2px 8px;gap:6px}
-  html body #hintsB,html body #tutQ,html body .gx-bar [data-gx="rulesd"],html body .gxst-q{display:none!important}
-  html body .gx-bar .gx-ibtn{background:none;color:var(--gx-ink);border:0;box-shadow:none;min-width:48px}
-  html body .gx-bar .gx-ibtn svg{margin:0;filter:none}
-  html body #bulbbtn::after{content:none}
-  html body #bulbbtn svg{fill:#ffd766;stroke:#6b4a00}
-  .pill{background:none;color:var(--gx-ink);font-size:16px;padding:4px 6px}
-  /* board */
-  html body .gx-board,html body .gx-board.hasart{background:#dfe8dc!important}
-  #map .hx polygon:first-child{filter:none}
-  #map .tk.lbl{opacity:1}
-  #map .hx.pvlit,#map .hx.pvlit polygon:first-of-type,#map .hx.pvlit>polygon,#map .hx.pvbrk,.pvring{filter:none}
-  .pvring{stroke:#2c6b3f;stroke-width:3.5}.pvring.brk{stroke:#a8371f}
-  #map .spot{fill:rgba(255,255,255,.6);stroke:#6f9a7b;stroke-width:2;animation:none}
-  #map .spot.best{fill:#fbe6b8;stroke:#c98a14;stroke-width:3}
-  #map .gring{stroke:#e6a52e}
-  #map .ring{fill:none;stroke:#e6a52e;stroke-width:5;animation:none}
-  #map.dimtok .hx:not(.tgt){opacity:.55}
-  .pvb.up rect{fill:#2c6b3f;stroke:#fff}
-  .pvb.quiet rect{fill:none;stroke:none}.pvb.quiet text{fill:#2c5a3a}.pvb.quiet.dn text{fill:#a8371f}
-  /* score strip */
-  html body #seats{top:6px!important;left:8px;right:84px;gap:6px}
-  html body .seat,html body .acn{background:#f7f8f3;color:var(--gx-ink);border:1px solid var(--wm-ln);min-height:44px;font-size:16px!important;padding:4px 12px}
-  html body .seat.on{background:#fff}
-  html body .seat.cur{box-shadow:0 0 0 2px var(--wm-go)}
-  .seat .dot{display:none}
-  html body #acorn,html.wm-clean body #acorn{top:6px}
-  html body .acn{padding:4px 12px 4px 4px;border-radius:999px}
-  html body .anib{display:none}
-  html.wm-anio body #cards,html.wm-anio body #terr{background:#f7f8f3;border-color:var(--wm-ln)}
-  html body .cc,html.wm-anio body .cc{background:#fff;border-color:var(--wm-ln)}
-  html body .cc i,html body #terr .tl,html body #terr .sep{color:var(--gx-ink)}
-  html body .cc b,html body .tc b,html body #terr .tl .me{color:#2c6b3f}html body .cc .rv,html body .tc .rv,html body #terr .tl .riv{color:#a8371f}
-  /* re-centre only, and only after the valley was moved */
-  html body #zoom{display:none}html.wm-panned body #zoom{display:flex}#zoutB,#zinB{display:none}
-  html body .zb{background:#f7f8f3;color:var(--gx-ink);border-color:var(--wm-ln)}
-  /* the one instruction */
-  html body #line{left:8px;right:8px;bottom:8px;background:none;box-shadow:none;color:var(--gx-ink);justify-content:center;text-align:center;font-size:18px;font-weight:700;padding:4px 8px;min-height:36px}
-  html.wm-panned body #line{right:58px}
-  html body #line .stepn{display:none}
-  html body #line .stept{flex:0 1 auto;white-space:normal}
-  html body #line.banl{background:none;color:#2c6b3f}
-  html body #line.rivl{background:#fff;border:1px solid var(--wm-ln);box-shadow:none;font-size:16px;font-weight:600}
-  html body #pv{left:8px;right:8px}
-  html body .vd,html body .vd.good,html body .vd.okay,html body .vd.poor,html body .vd.riv{background:#fff;color:var(--gx-ink);border:1px solid var(--wm-ln);box-shadow:none;font-size:16px;font-weight:600}
-  html body .vd .rivl{color:var(--wm-mut)}
-  html body .pop,html body .pop.hab,html body .pop.neg,html body .pop.acorn{background:#2c6b3f;color:#fff;text-shadow:none;font-size:18px}html body .pop.neg{background:#a8371f}
-  html body #toast,html body #whyc{background:#fff;color:var(--gx-ink);border:1px solid var(--wm-ln);box-shadow:0 4px 14px rgba(31,46,38,.18)}
-  #edgea .ea{background:#fff;color:#2c5a3a;border-color:#6f9a7b;box-shadow:none;animation:none}
-  /* dock */
-  html body .gx-app .gx-dock{position:relative;background:#f7f8f3;color:var(--gx-ink);border-color:var(--wm-ln)}
-  html body .pair,html body .pair.live{background:#fff;box-shadow:inset 0 0 0 1px var(--wm-ln);padding:6px 2px 4px;gap:2px;border-radius:12px;justify-content:space-between}
-  html body .pair.top{box-shadow:inset 0 0 0 3px var(--wm-hi)}
-  html body .pair:not(.live) .mt:disabled,html body .pair:not(.live) .mk:disabled{opacity:.55}
-  html body .gain,html body .gain.nil{background:none;border:0;color:var(--wm-mut);font-size:15px!important;padding:2px 6px}
-  html body .gain.best{background:var(--wm-hi);color:#1f2e26}
-  html body .mk i{color:var(--gx-ink);font-size:15px!important}
-  html body .ab{background:#fff;color:var(--gx-ink);border:1px solid #93a596;font-size:16px}
-  html body .ab.pri{background:var(--wm-go);color:#fff;border-color:transparent}
-  .hint1{font-size:16px;opacity:1}
-  /* sheets: goal, why, result, setup, pass */
-  #goal{background:rgba(31,46,38,.35)}
-  #goal .gcard,#whyp,html body .rbox,html body .tbox,html body .pbox{background:#f7f8f3!important;color:var(--gx-ink);border:1px solid var(--wm-ln);box-shadow:0 8px 28px rgba(31,46,38,.22)}
-  #goal li,#goal .g1{font-size:17px}
-  html body #start:not(.front),html body #rs,html body #pass{background:#dfe8dc!important}
-  html body #start:not(.front) .logo{color:inherit}html body .ttop .logo{color:#f7f8f3}
-  html body .big{background:var(--wm-go);color:#fff}
-  html body .big small{opacity:1}
-  html body .sg{background:#fff;border-color:#93a596}html body .sg.on{background:#2c6b3f;color:#fff}
-  .stand li,html body #rs .stand li{background:#fff;color:var(--gx-ink);border:1px solid var(--wm-ln)}html body #rs .stand li.w{background:#fbe6b8;border-color:#c98a14}
-  html body #rs .st,html body #rs .st td,html body #rs .st th,html body #rs .st td.src span,html body #rs .note{color:var(--gx-ink)!important}
-  html body #rs .st.why td.best b{color:#2c6b3f}
-  .cfinal{background:#fff}.qline{color:var(--wm-mut)}
-  /* title: the painting, then one light panel */
-  html body #start.front{padding-left:0;padding-right:0;padding-bottom:0}
-  #start.front::after{display:none}
-  html body .tbot{width:100%;box-sizing:border-box;margin:0;background:#f7f8f3;color:var(--gx-ink);border-radius:20px 20px 0 0;padding:16px 16px max(16px,var(--sab,env(safe-area-inset-bottom,0px)))}
-  html body .tbot .big{box-shadow:none;order:-1}
-  html body .tbot .tnew,html body .tbot .gxt-menu{background:#fff!important;color:#2c6b3f!important;border:2px solid #2c6b3f!important}
-  html body .tbot .ab{background:#fff;border-color:#93a596;backdrop-filter:none}
-  html body .tsize{text-shadow:none}
-  html body .tsz{background:#fff;border-color:#93a596}html body .tsz.on{background:#dcebdd;color:#1f4d2d;border-color:#2c6b3f}
+@media (min-width:1000px) and (max-width:1599px){.ccf{display:none}.cc{gap:4px 2px;padding:6px}.cc b{font-size:20px}.ccp svg{height:64px}#info{gap:8px}#cards{gap:6px}.ladder i{line-height:22px}#terr{gap:6px}}
+/* a phone on its side, a small window */
+@media (orientation:landscape) and (max-width:999px),(orientation:landscape) and (max-height:520px){
+  .gx-app .gx-bar{padding-top:4px}
+  html body .gx-app .gx-dock{height:min(222px,56dvh);gap:4px;padding:4px 6px}
+  .ccp,#terr,#rivv,.ccn,#cards .ladder{display:none}.cc{display:flex}.mk i{display:none}
+  #trow{min-height:44px}#line b{font-size:16px}#line span{display:none}.gwhy{display:none}
 }
-@media (max-width:999px) and (orientation:portrait){
-  /* one dock height on every step, so the valley never jumps */
-  html body .gx-app .gx-dock{height:calc(228px + var(--sab,env(safe-area-inset-bottom,0px)));box-sizing:border-box}
-  html body .gx-dock-body{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:8px 8px calc(8px + var(--sab,env(safe-area-inset-bottom,0px)))!important}
-  html body #mk{flex:1 1 0;min-height:0;gap:6px;grid-template-rows:minmax(0,1fr)}
-  html body #mk .pair{min-height:0}
-  html body #mk .mt{flex:1 1 0;min-height:44px;height:auto}html body #mk .mt svg{height:100%;max-height:92px;width:100%}
-  html body #mk .mk{flex:0 0 auto}html body #mk .mk svg{width:54px!important;height:54px!important}
-  html body #acts{margin:0;height:auto;min-height:0;max-height:none}html body #acts:empty{display:none}
-  /* pick step: acorn / sweep sit on the instruction row, so the four cards keep their size; two or more buttons get their own row */
-  html:not(.wm-placing) body .gx-dock,html:not(.wm-placing) body .gx-dock-body{overflow:visible!important}
-  html:not(.wm-placing) body #acts{position:absolute;right:8px;bottom:calc(100% + 6px);z-index:4}
-  html:not(.wm-placing) body #board:has(+ .gx-dock #acts .ab) #line{right:116px;bottom:12px}
-  html:not(.wm-placing) body #board:has(+ .gx-dock #acts .ab + .ab) #line{right:8px;bottom:56px}
-  html.wm-placing body #mk{display:none}
-  html.wm-placing body #acts{flex:1 1 auto;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:10px}
-  html.wm-placing body #acts .held{flex:1 0 100%;justify-content:center;gap:16px;margin:0}
-  html.wm-placing body #acts .held svg{height:96px!important;width:auto}
-  html.wm-placing body #acts .ab{min-height:52px;font-size:17px;padding:6px 18px}
-  html.wm-placing body #acts .ab.rb{width:52px;padding:0;font-size:24px}
-  html.wm-placing body #acts .ab.pri{flex:1 1 auto}
-}
-/* very short phones: a lower dock, so the valley keeps over 55% of the screen */
-@media (max-width:999px) and (orientation:portrait) and (max-height:620px){
-  html body .gx-app .gx-dock{height:calc(196px + var(--sab,env(safe-area-inset-bottom,0px)))}
-  html body #mk .pair{display:flex}
-  html body #mk .mk svg{width:44px!important;height:44px!important}html body #mk .mk i{font-size:14px!important}
-  html.wm-placing body #pv{position:absolute!important;left:8px;right:8px;bottom:10px!important;z-index:4}
-  html.wm-placing body #acts .held svg{height:80px!important}
-}
-html:has(.gx-drawer.on) #zoom{visibility:hidden}   /* no zoom buttons peeking out under an open panel */
-html.wm-goal #seats{visibility:hidden}   /* the score chips wait until the Goal card is read (dimmed, they were 2.7:1) */
-
-/* the rival's turn: their name on the table, "Tap to go on" at the table edge, one Skip */
-.nwr{fill:none;stroke:#b3261e;stroke-width:7}
-#goon{position:absolute;left:8px;right:8px;bottom:6px;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;color:#1f2e26;font-size:14px;font-weight:700}
-#goon[hidden],#vsign[hidden]{display:none}
-#goon span{background:#f7f8f3;border-radius:999px;padding:6px 12px}
-#goon button{pointer-events:auto;min-height:44px;padding:4px 14px;border-radius:999px;border:1px solid #7d6a4c;background:#f7f8f3;color:#1f2e26;font:inherit;font-size:15px;cursor:pointer}
-html.wm-wait body #line{bottom:58px;right:8px}
-html.wm-wait body #zoom{display:none}
-#vsign{position:absolute;left:50%;transform:translateX(-50%);top:58px;z-index:5;background:#2e4a63;color:#fff;border-radius:8px;padding:4px 14px;font-size:16px;font-weight:800;white-space:nowrap;pointer-events:none}
-/* a real table (phone): light oak planks under the valley, your wooden tray below, the rival's blue cloth on their turn */
-@media (max-width:999px){
-  html body .gx-board,html body .gx-board.hasart{background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(92,62,28,.28) 79px 81px),repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 23px,transparent 23px 57px,rgba(120,80,35,.07) 57px 81px),#d9bd90!important;box-shadow:inset 0 0 26px rgba(92,62,28,.28)}
-  html.wm-rivmat body .gx-board,html.wm-rivmat body .gx-board.hasart{background:repeating-linear-gradient(45deg,rgba(255,255,255,.1) 0 2px,transparent 2px 6px),#b9cad6!important;box-shadow:inset 0 0 0 10px #b48d5c}
-  html body .gx-app .gx-dock{background:#b48d5c;border-top:3px solid #7d5c34;box-shadow:0 -4px 10px rgba(60,40,15,.25)}
-  html body .pair,html body .pair.live{background:#f4ead6;box-shadow:0 3px 0 #7d5c34}
-  html body .pair.top{box-shadow:inset 0 0 0 3px var(--wm-hi),0 3px 0 #7d5c34}
-  html body .pair.rpick.rt .mt,html body .pair.rpick.rk .mk{opacity:1!important;outline:4px solid #e6a52e;border-radius:10px;background:#ffe9b0}
-  html body .pair:not(.live) .mt:disabled,html body .pair:not(.live) .mk:disabled{opacity:.6}
-  html.wm-placing body #acts{background:#f4ead6;border-radius:14px}
-  html body .gain,html body .gain.nil{color:#4a3a24}
-  html body #line,html body #line.banl{background:#f7f8f3;border-radius:14px;box-shadow:0 2px 5px rgba(60,40,15,.25);left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);color:#1f2e26}
-  html.wm-panned body #line{right:auto;max-width:calc(100% - 116px)}
-  #map .spot{fill:rgba(255,252,240,.55);stroke:#6b5030}
-  #map .spot.best{fill:#fbe6b8;stroke:#8f5f05}
-}
+/* small phones */
+@media (max-width:380px) and (orientation:portrait){.seat{gap:2px;padding:0 2px}.seat b{font-size:17px}.seat .dot{display:none}.seat{border-left:6px solid var(--sc)}.rots{grid-template-columns:repeat(6,33px)}.held svg{width:58px}.gwhy{letter-spacing:-.2px}}
+@media (max-height:700px) and (orientation:portrait){html body .gx-app .gx-dock{height:226px;gap:6px;padding:6px}#info{gap:4px;padding-top:4px}html.wm-les #lslot{height:150px}}
+@media (prefers-reduced-motion:reduce){#map *,.pop,.bump{animation:none!important}}

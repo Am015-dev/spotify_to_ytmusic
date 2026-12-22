@@ -25,7 +25,7 @@ wonder draft, three full ages): a city from stages 1 to 3 would hold cards that 
 | 3 | 14 cards: red, green, one yellow | war pawn, 9 steps win; 6 different symbols win, a pair earns a bonus | wonders, links between cards |
 | 4 | the normal game | wonders; a link makes a later card free; who starts an age | nothing |
 
-Every stage: free choice among all legal cards; one ringed card per new rule, only once, never forced; help after 8 idle seconds or after a
+Every stage: free choice among all legal cards; one ringed thing per new rule, only once, never forced; help after 8 idle seconds or after a
 poor move; Undo takes back my last move and the rival's answer; "I know this" plays the rest of the stage out for both sides with the real
 engine and goes on; closing saves the exact table. A stage ends with one sentence on who leads and why, and names what is new.
 Rival: Easy. In stage 1 it sells only when it cannot pay. It took the last card, so it chooses who starts the next stage, and lets me start.

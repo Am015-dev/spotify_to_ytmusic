@@ -116,6 +116,7 @@ def inject_menu(html_path):
 
 # gx-wide.js (shell): big-PC scale-up of narrow-card layouts. On for every game; list a slug here to opt it out (and say why).
 WIDE_OFF = {
+    "wildhaven",      # fills 71% by itself; its sliding Quick game drawer made the whole page shrink 2 s later
     "emberclimb",     # its Goal modal grows over the reward buttons under the zoom (gate-wide covered 1 -> 4)
     "gloamwar",       # its own lesson card is placed from rects in px: under the zoom it lands on the Start button
     "twin-thrones",   # its own coach bubble and card peek are placed from rects in px: under the zoom they cover the cards
