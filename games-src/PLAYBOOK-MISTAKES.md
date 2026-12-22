@@ -316,7 +316,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | - | - | owner NO (22 Dec): gate A says no, Play starts an invented circuit (3.5c). Real circuit as default and one reaction step: in work. The earlier "gate F: yes" is withdrawn |
+| redline-rally | - | - | owner NO (22 Dec): gate A says no, Play starts an invented circuit (3.5c). Real circuit as default and one reaction step: in work. Then its two expansions, FIRST of all expansions (owner, 22 Dec): spec in redline-rally/EXPANSIONS.md; build only after his yes to the base race. The earlier "gate F: yes" is withdrawn |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
