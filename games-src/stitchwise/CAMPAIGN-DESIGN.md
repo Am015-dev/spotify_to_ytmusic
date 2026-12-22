@@ -1,3 +1,5 @@
+> Old. The ten chapters are gone from the game since 22 Dec; the journey took their place: JOURNEY.md, STORY-JOURNEY.md. Still in use from campaign.json: the lines of the quick game and the lesson.
+
 # Stitchwise Story: The Quilter's Year (campaign design)
 
 Premise: Aunt Wren lends the player her thimble for one year of county fairs. Three fairs, three champion quilters. Every stage is the real game (9x9 quilt, 33 patches, time track) with ONE twist or goal; the normal rules never change.

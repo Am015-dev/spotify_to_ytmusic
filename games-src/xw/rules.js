@@ -139,6 +139,12 @@ const PAGES=[
   ['line','It stays cloaked until it decloaks: before the first ship moves, it may slide sideways or ahead along a straight 2. Then it flies its dial as usual.'],
   ['line','Decloaking is no action and no maneuver, so stress does not stop it. It may not end on a ship, on a rock or off the mat.'],
   ['heading','Ion missiles'],['line','They give 2 ion tokens at once, enough for a large ship.']]},
+ {id:'x8',title:'Expansion: Compact aces',size:[112,56],blocks:[
+  ['row',pic('needle'),'Needle','Two aces. One card gives a talent slot, another saves 2 points.'],
+  ['row',pic('keel'),'Keel','Two aces, and room for a crew member.'],
+  ['heading','What changes'],['line','A card can cost less than nothing: it makes your squad cheaper.'],
+  ['line','<b>Delay Circuit</b> sets pilot skill to 0 while ships move. In combat the ship has its own skill again.'],
+  ['line','If two cards set a pilot skill, the latest one counts.']]},
  {id:'modes',title:'Squads and teams',blocks:[
   ['heading','Build your own squad'],['line','In Options choose <b>Custom squads</b>. You have 100 points. A named pilot or crew member may be in it once.'],
   ['heading','Upgrades'],['line','A pilot shows which kinds it can carry. Every ship has room for one modification.'],

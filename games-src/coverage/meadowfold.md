@@ -152,7 +152,7 @@
 | Scoring | adds: each completed tile: 3 per neighbouring space whose top token has one of its 2 colours | in | boxes-test.js: scoring: the book's example, 12 |
 | Landscape scoring | exception: tile stacks are no river, mountain or field (and no other landscape); they do not extend or connect them | in | boxes-test.js: a refuge is no river; no field, mountain or tree |
 | Building and tile neighbour counting | adds: a neighbouring tile stack counts with its top token, complete or not | in | boxes-test.js: a building sees the top token; a refuge sees another refuge, finished or not |
-| Spirit and echo cubes | exception: may never go on a tile stack; only animal cubes | part: echo cubes come with the echo box | boxes-test.js: a spirit cube never goes on a refuge |
+| Spirit and echo cubes | exception: may never go on a tile stack; only animal cubes | in | boxes-test.js: a spirit cube never goes on a refuge; an echo never goes on a refuge |
 | Unfinished tile at the end | adds: no points, no penalty | in | boxes-test.js: unfinished: no points, no penalty |
 | Habitats on a tile stack | adds: not stated | ours: not in the book; we read "no specific element of a landscape" as no habitat either, and as land on side B | boxes-test.js: our reading: the top of a refuge is no part of a habitat |
 | Pouch, end trigger, solo | adds: not stated | ours: not in the book; pouch, end and solo suns stay as in the base game | boxes-test.js: 40 games |
@@ -182,25 +182,25 @@
 | Placing on dry spaces | adds: assume placing and habitats work as usual | in | boxes-test.js: side D: dry hexes take any token |
 | With the other modules | combination: any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B | missing |  |
 
-### Echo cards (module) (2026, off by default): not started
+### Echo cards (module) (2026, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Echo cards (2 cube spaces each, one habitat) | 10 | 0 | missing | BOOK |
-| Echo card faces (habitat and track) | 10 | 0 | not public: searched the rule book (example picture too small), publisher page, reviews, guides | BOOK |
-| Echo cubes (own colour) | 20 | 0 | missing | BOOK |
+| Echo cards (2 cube spaces each, one habitat) | 10 | 10 | in | BOOK |
+| Echo card faces (habitat and track) | 10 | 10 | in: all ten homes read on publisher pictures; every card has the same 2 and 5 points | PHOTO |
+| Echo cubes (own colour) | 20 | 20 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up: animal deck | adds: shuffle the 10 echo cards into the deck before dealing 5 face up (42, or 52 with the mini expansion) | missing |  |
-| Take 1 animal card per turn | replaces: take an echo card instead of an animal card; needs fewer than 4 cards and tiles; put 2 echo cubes on it | missing |  |
-| Place a cube on the home space | adds: echo cubes are placed like animal cubes, optional, any number, any time, when the habitat is there | missing |  |
-| One cube per space | exception: one echo cube and one animal or spirit cube may share a space, in either order; never two echo cubes | missing |  |
-| Completing a card | adds: both cubes placed: card complete, leaves the 4 limit | missing |  |
-| Scoring | adds: each echo cube: 2 points alone, 5 points if its space also holds an animal or spirit cube; no card track points are stated | missing |  |
-| Unplaced echo cubes | adds: no penalty | missing |  |
-| Token on an echo cube, tie-break, solo | adds: not stated | not public: whether a token may cover a lone echo cube, whether echo cubes count in the tie-break, and solo use are not stated; searched the rule book of this box, the publisher page and web reviews |  |
-| With spirits and refuges | combination: a spirit cube also makes the 5-point pair; echo cubes never go on tiles | missing |  |
+| Set-up: animal deck | adds: shuffle the 10 echo cards into the deck before dealing 5 face up (42, or 52 with the mini expansion) | in | boxes-test.js: set-up: 42 cards, 52 with the three-colour box |
+| Take 1 animal card per turn | replaces: take an echo card instead of an animal card; needs fewer than 4 cards and tiles; put 2 echo cubes on it | in | boxes-test.js: an echo card is taken instead of an animal card and gets 2 blocks; echo cards share the 4 places |
+| Place a cube on the home space | adds: echo cubes are placed like animal cubes, optional, any number, any time, when the habitat is there | in | boxes-test.js: each of the 10 echoes settles on its home hex |
+| One cube per space | exception: one echo cube and one animal or spirit cube may share a space, in either order; never two echo cubes | in | boxes-test.js: an animal joins an echo; the other order too; never two echoes |
+| Completing a card | adds: both cubes placed: card complete, leaves the 4 limit | in | boxes-test.js: both blocks placed: the card is finished |
+| Scoring | adds: each echo cube: 2 points alone, 5 points if its space also holds an animal or spirit cube; no card track points are stated | in | boxes-test.js: an echo alone = 2; with an animal 5; no points of its own |
+| Unplaced echo cubes | adds: no penalty | in | boxes-test.js: blocks left on the card cost nothing |
+| Token on an echo cube, tie-break, solo | adds: not stated | ours: not in the book; read like the animal blocks for stacking, and "animal cubes" literally for the tie-break; solo suns unchanged | boxes-test.js: our reading: nothing stacks on a hex with an echo; echoes do not count when tied |
+| With spirits and refuges | combination: a spirit cube also makes the 5-point pair; echo cubes never go on tiles | in | boxes-test.js: a spirit block makes the 5 too; an echo never goes on a refuge |
 
 ### Second picture for one card (event promo) (2026, off by default): not started
 
