@@ -12,7 +12,7 @@ const CAMP_RELIC={spark:'Portal Spark: +2 energy',fans:'Fan Club: +1 star',hide:
 function campTake(p,id){/* move a Keep card from the deck (or a random Keep card when id is '*') to p */
   const k=G.deck.findIndex(c=>id==='*'?(CARDS[base(c)]&&CARDS[base(c)].t==='K'&&CARDS[base(c)].c<=5):base(c)===id);if(k>=0){p.cards.push(G.deck.splice(k,1)[0]);return true}return false}
 /* called inside newGame, after the table is built and before the first turn */
-function campSetup(){const d=UI.camp;if(!d||!G||G.mode!=='solo')return;const s=d.setup||{},rv=s.rival;
+function campSetup(){if(FG.seat())return;const d=UI.camp;if(!d||!G||G.mode!=='solo')return;const s=d.setup||{},rv=s.rival;
   let boss=G.pl.find(p=>p.m===rv&&!p.human);
   if(!boss){const ai=G.pl.filter(p=>!p.human);boss=ai[rnd(ai.length)];boss.m=rv;boss.edeck=shuffle(evoDeckOf(rv))}
   const me=G.pl.find(p=>p.human),ais=G.pl.filter(p=>!p.human);

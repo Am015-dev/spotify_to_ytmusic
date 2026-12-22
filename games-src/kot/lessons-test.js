@@ -92,8 +92,8 @@ async function run(b, W, H) {
   await smash(); await myTurn(); await endT(); if (!(await phase('fail'))) note('buy: ending the turn unspent did not fail');
   // 6) close, Lessons reopens the picker
   await tapSel('.gxst-hd .gxst-ib[aria-label="Close"]', 'close'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
-  if (phone) { await tapSel('header.gx-bar [aria-label^="Menu"]', 'Menu'); await p.waitForFunction(() => { const b = document.querySelector('[data-gxt-open]'), d = b && b.closest('.gx-drawer'); return d && d.getBoundingClientRect().top < innerHeight - 100; }, null, { timeout: 5000 }).catch(() => note('menu drawer did not open')); for (let k = 0; k < 2 && !(await st()).open; k++) await tapSel('[data-gxt-open]', 'menu: lessons');   // a phone's first tap reads it, the second opens it
-  } else await tapSel('.gxst-q', 'Lessons'); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
+  await tapSel('header.gx-bar [aria-label^="Menu"]', 'Menu'); await p.waitForFunction(() => { const b = document.querySelector('.gx-drawer [data-lessons]'), d = b && b.closest('.gx-drawer'); return d && d.getBoundingClientRect().top < innerHeight - 100; }, null, { timeout: 5000 }).catch(() => note('menu drawer did not open')); for (let k = 0; k < 2 && !(await st()).open; k++) await tapSel('.gx-drawer [data-lessons]', 'menu: Practise one rule');   // a phone's first tap reads it, the second opens it
+  s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   // contact sheet of lesson starts
   const cols = phone ? 5 : 3, cw = phone ? 260 : 455, ch = Math.round(cw * H / W);
