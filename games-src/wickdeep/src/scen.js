@@ -1,9 +1,10 @@
-// Wickdeep scenarios: 22 maps of our own design. Story, cast, choices and the campaign map live in story.js.
+// Wickdeep scenarios: maps of our own design. Story, cast, choices and the campaign map live in story.js.
 // Map key (one character per hex, odd rows sit half a hex to the right): ' ' or '#' wall, '.' floor, 'S' hero start, 'D' door,
 // 'o' pillar/crate (blocks), '^' trap, '~' brine (hurts a little), ':' rubble (2 moves), '$' coin, 'T' treasure, 'X' exit,
 // letters = monsters from the legend: n:[2 heroes, 3 heroes, 4 heroes] with 'n' normal, 'e' elite, '-' none.
 // Uppercase legend letters: B boss, A objective to smash, W/H/N a story ally (escort / protect).
-// Scenario fields: goal {t: kill|reach|loot|escape|survive|objs|boss|escort|protect}, intro [lines], outro, lines {door: [..], boss: '..'},
+// Objects, special floors, regions (reg) and surprises (ev): REGIONS.md. place / kind / mins: what the journey map says.
+// Scenario fields: goal {t: kill|reach|loot|escape|survive|objs|boss|escort|protect|light|hunt|free}, intro [lines], outro, lines {door: [..], boss: '..'},
 // unlock [ids], unlockIf {flag: [ids]} (opened once the flag is set), needs 'flag' (locked without it), side: 1 (optional side quest).
 (function (g) {
   'use strict';
@@ -12,46 +13,57 @@
   var S = [];
   function add(o) { o.id = S.length + 1; S.push(o); }
 
-  // ===== ACT I · Wickdeep: the candles fail =====
-  add({ n: 'The Candle Cellar', act: 1, goal: { t: 'kill', text: 'Defeat every monster' },
-    intro: ['Wren: Every candle in Wickdeep died at once.', 'Wren: Something is down in the wax cellar. Please look.'],
-    outro: 'Wren: Rats in the wax, and a drain that hums like a bell. It goes deeper.',
-    lines: { door: ['Wren: Mind the old wight. It used to sweep here.'] },
-    map: ['.......', '..S.S..', '.S.$.S.', '...o...', '###D###', '.......', '..a.b..', '.o...^.', '..a.c..', '...$..d'],
-    legend: { d: M('wight', 'e', 'e', 'e'), a: M('rat', 'e', 'n', 'e'), b: M('wight', 'n', 'n', 'e'), c: M('bat', '-', 'n', 'n') },
-    unlock: [2], reward: { gold: 5 } });
+  // ===== ACT I · The Candles Fail: the cellars, the drain, the salt stair, the vats =====
+  // place / kind / mins: what the journey map says about it before you go. ev = the surprise in the middle (REGIONS.md).
+  // lines.door: one entry per door in the order they open; an entry may be a list, the first line whose hero is in the party is said.
+  add({ n: 'The Candle Cellar', act: 1, reg: 'wax', place: 'Under the candle shop', kind: 'Clear the cellar', mins: 25, goal: { t: 'kill', text: 'Defeat every monster' },
+    intro: ['Wren: Every candle in town went out at the same minute. Mine too, and I was holding it.', 'Wren: The wax cellar is under my shop. Something down there is still walking about.'],
+    outro: ['Wren: Rats, a wight, and a drain that hums. That is three things more than I pay rent for.', 'Wren: Did it really still have its broom?'],
+    lines: { start: ['Warden: Stay near a flame. You hit better when you can see your own hands.', 'Ringer: My bell rang just now. I did not touch it.'],
+      door: [['Ratter: Nine tails in there. Ten, if you count what the wight is stepping on.', 'Warden: It is sweeping. Why is it sweeping?'], ['Lamp: The draught comes from here. It smells of low tide.', 'Wren: That drain was bricked up before I was born.']] },
+    ev: [{ on: 'kills', n: 3, say: 'Wren: The flames! Something is breathing up through the drain!', do: [['snuff'], ['spawn', 'rat', 'n', 'z']] }],
+    map: ['  ..SS.   ', ' .S..C..  ', ' ..o..S.  ', '####D#### ', ' .a.....  ', '..o.o.b.. ', '.c..o..c. ', '..o.n..o. ', '##D###D## ', '  .....   ', ' .e.z.$.  ', '  ..d..   '],
+    legend: { C: { ob: 'candle', lit: 4 }, c: { ob: 'candle' }, n: { ob: 'note', id: 'n01' }, z: { mark: 'z' }, a: M('rat', 'n', 'n', 'e'), b: M('wight', 'n', 'n', 'e'), d: M('wight', 'e', 'e', 'e'), e: M('bat', '-', 'n', 'n')  },
+    unlock: [2, 25], reward: { gold: 5 } });
 
-  add({ n: 'Rat Run', act: 1, goal: { t: 'reach', text: 'Reach the drain mouth (X)' },
-    intro: ['Wren: The humming comes from the old drain.', 'Wren: Follow it out. Do not stop for the rats.'],
-    outro: 'At the drain mouth: salt crates, and smugglers loading them by lantern.',
-    lines: { door: ['A bell rings somewhere below. Far too slow.'] },
-    map: ['SS.$..#.........', '.S..S.D..a....a.', '..o...#.:..o....', '......#..b....XX', '##D####......a.X', '......  ', '.c..^.', '..d...', '.c..$.'],
-    legend: { a: M('rat', 'n', 'n', 'n'), b: M('mother', 'n', 'e', 'e'), c: M('spider', 'e', 'e', 'e'), d: M('spider', '-', 'n', 'n') },
+  add({ n: 'Rat Run', act: 1, reg: 'locks', place: 'The town drain', kind: 'Get out the far end', mins: 20, goal: { t: 'reach', text: 'Reach the drain mouth (EXIT)' },
+    intro: ['Wren: The hum goes down the old drain and out to the marsh.', 'Wren: Follow it. The water is quick, so let it carry you when you like where it is going.'],
+    outro: ['At the drain mouth: a boat with no name, and men loading crates of Abbey salt by one covered lantern.'],
+    lines: { start: ['Ratter: Rats run from fire, cats and tax. These ran from a sound.', 'Lamp: The left tunnel is quick and wet. The right one is dry and has teeth in it.'],
+      door: [['Ringer: Hear that? A bell, a long way down. Mine answers it.', 'Warden: Boots together. The floor moves.'], ['Ratter: A nest that size pays my rent until spring.', 'Lamp: Something large is asleep. Something small is not.'], ['Wren: Salt on the wind. That is the marsh.']] },
+    ev: [{ on: 'round', n: 4, say: 'Warden: The water has turned. Somebody opened a sluice!', do: [['flip'], ['spawn', 'spider', 'n', 'z']] }],
+    map: ['  .S.S.   ', ' .Sw.S..  ', ' ..v.o..  ', ' o.w..a.  ', '##D###D## ', ' .w.#.... ', ' .v.#.b..o', ' ow.#..o. ', ' .v.#.l$. ', ' .wz#.... ', '##D###D## ', ' ..w..d.  ', '...v.o... ', ' c.w...XX ', '  .v..XX  '],
+    legend: { w: { cur: 4 }, v: { cur: 5 }, l: { ob: 'lever', flip: 1 }, z: { mark: 'z' }, a: M('rat', 'n', 'n', 'n'), b: M('mother', 'n', 'n', 'e'), c: M('spider', 'n', 'n', 'e'), d: M('spider', '-', 'n', 'n') },
     unlock: [3, 5], reward: { gold: 5, items: ['i02', 'i11'] } });
 
-  add({ n: 'The Salt Stair', act: 1, goal: { t: 'loot', n: 2, text: 'Seize both salt chests (T)' },
-    intro: ['Hobb: Aye, it is my salt. Keep your mitts off it.', 'Wren: The Abbey bought that salt to seal the tide. Take it back.'],
-    outro: 'Hobb: Fine, fine. You caught me. But the Abbey pays me in drowned coin. Ask yourself why.',
-    lines: { door: ['Hobb: Lads! Guests on the stair!'] },
+  add({ n: 'The Salt Stair', act: 1, reg: 'salt', place: 'The smugglers\' stair', kind: 'Take both chests', mins: 25, goal: { t: 'loot', n: 2, text: 'Take both salt chests' },
+    intro: ['Hobb: That is my salt. I stole it honestly.', 'Wren: The Abbey ordered forty crates of it last week. Nobody salts that much fish.'],
+    outro: ['Hobb: All right. All right! You have me, you have the salt, and I have a bad knee.', 'Hobb: The Abbey pays me in coins that have been under water. Ask yourself how long.'],
+    lines: { start: ['Ratter: Barrels, a steep stair, and men standing at the bottom. I love this job.', 'Warden: One push goes further here. For them, and for us.'],
+      door: [['Hobb: Lads! Company on the stair! Look poor!'], ['Hobb: Not that door. That is the, ah, the other salt.']] },
     treasure: [{ gold: 10 }, { item: 'i09' }],
-    map: ['   ......   ', '  .S.S.S.   ', '  .S.$...   ', '  ##D###    ', '.~~.....a.  ', '.~T...o..a. ', '.~~.b......', '....o..~~.  ', '#####D######', '  ..a....   ', '  .o..T.c.  ', '  ...^..... '],
-    legend: { a: M('bandit', 'n', 'n', 'e'), b: M('crab', 'n', 'e', 'e'), c: M('lancer', '-', 'n', 'n') },
+    ev: [{ on: 'chest', n: 1, say: 'Hobb: She has the box! Cut the ropes, cut the ropes!', do: [['rubble', 'r'], ['spawn', 'bandit', 'n', 'z'], ['spawn', 'crab', 'n', 'y']] }],
+    map: ['   .S.S.  ', '  .S..S.  ', '  .k..k.  ', '  ##D##   ', '  .r....  ', ' ..k.a..  ', '.r...ok.. ', '..b..a..T ', '.o..y..r. ', '##D####D# ', '...o.k..  ', ' .c...z.. ', ' .T.o.d.. ', '  .....   '],
+    legend: { k: { ob: 'barrel' }, r: { mark: 'r' }, z: { mark: 'z' }, y: { mark: 'y' }, a: M('bandit', 'n', 'n', 'e'), b: M('crab', 'n', 'e', 'e'), c: M('lancer', '-', 'n', 'n'), d: M('bandit', 'n', 'n', 'n') },
     unlock: [4], reward: { gold: 10 } });
 
-  add({ n: 'Mother Tallow', act: 1, boss: 'matron', goal: { t: 'boss', text: 'Defeat the Wax Matron' },
-    intro: ['Wren: The dead are walking out of the candle vats.', 'Matron: Hush, little lights. Mother will make you new.'],
-    outro: 'Matron: The Abbot will light me again... he promised... The Abbot sent her. Wickdeep is safe. The Abbey is not.',
-    lines: { door: ['Matron: More wicks for my children.'], boss: 'Matron: Come closer. Mother is warm.' },
-    map: ['  ..S.S..  ', ' ...S.S... ', ' ..o...o.. ', ' ......... ', '#####D#####', '..v.....v..', '.o...B...o.', '...^...^...', '.v.......w.', '..$.....$..'],
-    legend: { B: { boss: 'matron' }, w: M('wight', 'n', 'n', 'e'), v: M('mole', '-', 'n', 'n') },
+  add({ n: 'Mother Tallow', act: 1, boss: 'matron', reg: 'wax', place: 'The candle vats', kind: 'Boss', mins: 30, goal: { t: 'boss', text: 'Defeat Mother Tallow' },
+    intro: ['Wren: The vats were shut the year I was born. There is a light under the door.', 'Matron: Come in, come in. Wipe your feet. The little ones have just been poured.'],
+    outro: ['Matron: Foolish lights. Who did you think was keeping them lit?', 'Wren: I counted what is left on the shelves. Eleven days.'],
+    lines: { start: ['Lamp: These moulds are the size of people. They are people.', 'Warden: Light the stands before you go near her. We need to see.'],
+      door: [['Matron: Hush now. Mother has guests.'], ['Lamp: Her ledger. A hundred years of wax, and every page signed for.']], boss: 'Matron: So thin, all of you. I could make such good candles.', half: 'Matron: I kept you warm! Every winter! Every one of you!' },
+    ev: [{ on: 'bosshp', n: 50, say: 'Matron: Children! Put out the lights and come to Mother!', do: [['snuff'], ['spawn', 'wight', 'n', 'z']] }],
+    map: ['  ..S.S..  ', '  .S...S.  ', '   ..C..   ', '#####D#####', ' ..v...v.. ', '.c.o...o.c.', ' ...o.o... ', '.x...B...z.', ' ..o...o.. ', '.c...w...c.', '####D#D####', '    ...    ', '   .Tq.    '],
+    legend: { B: { boss: 'matron' }, C: { ob: 'candle', lit: 4 }, c: { ob: 'candle' }, z: { mark: 'z' }, x: Object.assign({ if: 'broom' }, { ally: 'sweeper' }), q: { ob: 'note', id: 'n02' }, w: M('wight', 'n', 'n', 'e'), v: M('mole', '-', 'n', 'n') },
     unlock: [6], reward: { gold: 15, items: ['i03', 'i06', 'i22'] } });
 
-  add({ n: 'The Bellfoundry', act: 1, side: 1, goal: { t: 'survive', n: 7, text: 'Hold the foundry for 7 rounds' },
-    intro: ['Wren: My father cast the town bells here.', 'Wren: Bats nest in them now. Hold them off while I save his moulds.'],
-    outro: 'Wren: His moulds. Thank you. I will cast you something lucky.',
-    lines: { door: ['Wren: Not the big bell! It still rings!'] },
-    map: ['..b..a..b..', '.o...:g..o.', '..a.....a..', '#####D#####', '...o...o...', '.S.S...S.S.', '...........', '...$...$...'],
-    legend: { a: M('bat', 'e', 'n', 'e'), b: M('archer', 'e', 'n', 'e'), g: M('ogre', '-', 'n', 'e') },
+  add({ n: 'The Bell Foundry', act: 1, side: 1, reg: 'foundry', place: 'The bell yard', kind: 'Hold out', mins: 20, goal: { t: 'survive', n: 6, reinf: 1, text: 'Hold the foundry for 6 rounds' },
+    intro: ['Wren: My father cast every bell in the county in this yard. Then one night he stopped, and would not say why.', 'Wren: His moulds are in the back. Keep whatever is nesting here off me while I dig.'],
+    outro: ['Wren: Two moulds. One for the Abbey bell, and one exactly like it that nobody ever ordered.'],
+    lines: { start: ['Ringer: May I? Please? The big one.', 'Warden: Ring it and they drop. Ring it and more of them come. Choose your moment.'] },
+    ev: [{ on: 'round', n: 3, say: 'Wren: The roof! Mind the roof!', do: [['rubble', 'r'], ['spawn', 'ogre', 'n', 'z']] }],
+    map: ['...b...  ', '.g...o.  ', '..rr.a.. ', '.~~.~~.z ', '.a....b. ', '#D####D# ', '..S.S..  ', '.o....g. ', ' .S.S..  ', '  .$..   '],
+    legend: { g: { ob: 'bell' }, r: { mark: 'r' }, z: { mark: 'z' }, a: M('bat', 'n', 'n', 'e'), b: M('archer', 'n', 'n', 'e') },
     unlock: [], reward: { gold: 15, items: ['i05', 'i14'] } });
 
   // ===== ACT II · Saltmere Locks: the Abbot's bell =====
@@ -194,8 +206,38 @@
     legend: { h: M('hush', 'n', 'n', 'e'), w: M('bat', 'n', 'n', 'e'), b: M('bandit', '-', 'n', 'e'), c: M('bandit', '-', 'n', 'e') },
     unlock: [], reward: { gold: 20, items: ['i28'] } });
 
+  // ===== Side adventures (ids 23 and up: ids are the save, they never change) =====
+  add({ n: 'The Night Watch', act: 1, side: 1, reg: 'belfry', place: 'The harbour wall', kind: 'Hunt one foe', mins: 20, goal: { t: 'hunt', text: 'Beat the Lantern Thief on the wall' },
+    intro: ['Lamp: Someone is climbing the harbour wall and taking the lanterns down. Not breaking them. Taking them.', 'Warden: The wall is narrow, the drop is not. Whoever goes over stays over.'],
+    outro: ['Forty lanterns in a sack, all wrapped in cloth so they would not chip.', 'Lamp: They were not stealing them. They were hiding them from something.'],
+    lines: { start: ['Warden: I had this watch on Tuesday. Nothing happened. Nothing I saw.', 'Ratter: I will push. You catch. No, wait. Do not catch.'], door: [['Saltknife: Wrong night for heroes. Off the wall with them!'], ['Lamp: There. With the sack. They are being careful with it.']] },
+    ev: [{ on: 'round', n: 3, say: 'Warden: The walkway is going! Pick a side!', do: [['pit', 'p'], ['spawn', 'archer', 'n', 'z']] }],
+    map: [' .S.S.  ', '.S..S.  ', ' ..h..  ', '##D#D## ', ' .v v.. ', ' .vvv.a ', ' p.v.p. ', ' b.v.o. ', ' .vvv.. ', '..v v.. ', '##D#D## ', ' ..h.z. ', '.o..q.. ', ' .$.... '],
+    legend: { v: { t: 'pit' }, p: { mark: 'p' }, h: { hi: 1 }, z: { mark: 'z' }, a: M('bandit', 'n', 'n', 'e'), b: M('bandit', 'n', 'n', 'n'), q: { m: 'bandit', n: ['e', 'e', 'e'], prey: 1 } },
+    unlock: [], reward: { gold: 15, items: ['i24'] } });
+
+  add({ n: 'Barrel Night', act: 1, side: 1, reg: 'salt', place: 'The harbour stores', kind: 'Break three stills', mins: 20, goal: { t: 'objs', n: 3, text: 'Smash the three salt stills' },
+    intro: ['Hobb: I will tell you something for nothing. The good barrels are on the left.', 'Ratter: He says that as if we came to shop.'],
+    outro: ['Hobb: My stills! My livelihood! Well. It was a bad year for it anyway.'],
+    lines: { start: ['Ratter: If it is round, roll it. If it shouts, roll it harder.', 'Lamp: Those pans are boiling sea water dry. For whom?'], door: [['Hobb: Who left that door on the latch?']] },
+    ev: [{ on: 'obj', n: 1, say: 'Saltknife: The still is going up! Out the back, all of you!', do: [['spawn', 'bandit', 'n', 'z'], ['gate', 'g1']] }],
+    map: ['.S.S.#.....', '..k..#.kA..', '.S.S.D...a.', '..k..#.k...', '.....#..k.A', '##D######g#', '.....k..z..', '.a.o...b...', '..k..o..A..', '...k....$..'],
+    legend: { k: { ob: 'barrel' }, g: { ob: 'gate', id: 'g1' }, z: { mark: 'z' }, A: { obj: { n: 'Salt Still', hp: 3, per: 2 } }, a: M('bandit', 'n', 'n', 'e'), b: M('crab', 'n', 'n', 'e') },
+    unlock: [], reward: { gold: 15, items: ['i25'] } });
+
+  add({ n: 'The Ledger Room', act: 1, side: 1, reg: 'ink', place: 'Above the oil store', kind: 'Find two books', mins: 20, goal: { t: 'loot', n: 2, text: 'Find both ledgers' },
+    intro: ['Lamp: A hundred years of oil and wax, all written down. I have never been let into the back room.', 'Lamp: Two books. Red spine, and a black one nobody admits to.'],
+    outro: ['Lamp: Wax received, ten crates. Paid: one. One what? It never says one what.'],
+    lines: { start: ['Lamp: Please do not push the shelves over. Unless you must. Then please push hard.', 'Ringer: I cannot see the far wall. Can you see the far wall?'], door: [['Lamp: Somebody has been reading in the dark. Look at the pages. They are wet.'], ['Warden: That noise was a book closing.']] },
+    treasure: [{ gold: 10 }, { item: 'i21' }],
+    ev: [{ on: 'chest', n: 1, say: 'Lamp: The ink is coming off the pages. It is coming off all of the pages!', do: [['spawn', 'ooze', 'n', 'z'], ['spawn', 'bat', 'n', 'y']] }],
+    map: ['.S.S.   ', '..S.S   ', '.h.h.   ', '..D##   ', '.h...h. ', '...a.h.T', '.h.h... ', '..y..b. ', '.hhh.h. ', '#D###D##', '...h.z..', '.T.h..c.', '.....h. '],
+    legend: { h: { ob: 'shelf' }, z: { mark: 'z' }, y: { mark: 'y' }, a: M('hush', 'n', 'n', 'n'), b: M('ooze', 'n', 'n', 'e'), c: M('bat', '-', 'n', 'n') },
+    unlock: [], reward: { gold: 10, items: ['i29'] } });
+
   D.SCEN = {}; S.forEach(function (s) { D.SCEN[s.id] = s; });
   D.SCEN_LIST = S;
+  D.OPEN = [1, 23, 24];   // open from the start
 
   // ===== The first game: three small fights before scenario 1. Each adds ONE thing; the foes' card lies open; every legal move is allowed. =====
   // cards: hands per hero; deck: which of the foe's 8 ability cards are in (the last one is turned over first); say: first line; next: what the next room adds.

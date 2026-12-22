@@ -8,7 +8,7 @@
   C.clear = function () { try { localStorage.removeItem(KEY); } catch (e) { } };
   C.newCamp = function (classes, diff) {
     return { v: 1, party: classes.map(function (cls) { return { cls: cls, xp: 0, gold: 30, picked: [], hand: D.defaultHand(cls), perks: [], checks: 0, items: [] }; }),
-      done: {}, tries: {}, unlocked: [1], flags: {}, shop: D.SHOP_START.slice(), diff: diff || 0, history: [] };
+      done: {}, tries: {}, unlocked: D.OPEN.slice(), flags: {}, shop: D.SHOP_START.slice(), diff: diff || 0, history: [] };
   };
   C.lvl = function (h) { return D.levelFor(h.xp); };
   C.perksEarned = function (h) { return (C.lvl(h) - 1) + Math.floor(h.checks / 3); };
