@@ -17,13 +17,30 @@
 - End: +1 per silver, +1 per unsold goods tile, +1 per 2 workers, Lore end scrolls. Tie: more empty estate spaces, then later in turn order (W505).
 - Start: 1 silver, 1-4 workers by starting order, 3 random goods, home keep on the centre space.
 
-## Guessed / simplified (say so if the owner wants them changed)
-- Stall size: 2/3/4 tiles per stall for 2/3/4 players, drawn at random from the 124 normal tiles; the back lane (4/6/8) is drawn only from the 40 black-backed tiles.
-- Colour bonus: 2p 6/2, 3p 7/4/1, 4p 8/5/2.
-- Sale points: (players + 1) per tile.
-- Estate layout: our own map in the standard 37-space hexagon (keep 3, mine 3, lore 6, buildings 11, pasture 8, water 6).
-- Lore names and effects are our own set of 26 (16 rule-benders, 10 end-game scrolls).
-- A fourth goods kind that does not fit stays on the stall it came from (published rule; fixed in W437).
+## Gate A, 22 Dec 2026: published game against ours (wins over every older line in this file)
+Sources: A = the publisher's rule book, first edition (PDF at two shops); B = the later edition's rule book (PDF at a shop and at the publisher);
+C = the public rules pages of two online versions; D = a fan page listing every tile. Followed: the first edition (where the two differ it says so).
+| Published | Ours before | Ours now | Source |
+|---|---|---|---|
+| 26 lore effects, one tile each | 10 the same or nearly, the rest invented (points per barge, 4th storage space, cheap back lane...) | all 26 effects and numbers | A p. 10-11, B, D |
+| Barge loads two neighbouring stalls; silver buys at any stall; free step only for one group of tiles; 4 workers instead of 2; +1 per scoring animal tile; 3 per kind of goods sold; 2 per colour bonus | missing or different | built | A |
+| End tiles: 4 points per building of a kind | 3 | 4 | A |
+| 24 stall spaces, each with a printed colour and a player number | drawn at random | colour per space, 12 / 18 / 24 spaces | A p. 2 (board picture), B p. 2 and 11 |
+| 3 players: stall 6 keep in seasons 1, 3, 5, mine in 2, 4 | no | yes | A, B, C |
+| Nine estates, 4 keep, 3 mine, 6 lore, 12 building, 6 pasture, 6 barge spaces each | one invented map (3/3/6/11/8/6) | the nine, same die numbers | C (pictures of all nine), A for no. 1 |
+| First game: everybody on no. 1 from the middle 6. Later: another estate, own start keep | our map, middle 5 | same; the choice is on the Quick game page | A p. 2 and 12 |
+| Start keep is one of the 16 keeps | an extra 17th | one of the 16 | A |
+| Full storage: throw away an older tile first, then take | the new tile could be thrown away | older tiles only | A p. 5 |
+| 164 tiles, 40 black-backed (6/2/2/6/8/16), 42 goods, 12 colour bonuses, region 1-36, season 10-2, colour 5-7 and 2-4, sale 2/3/4, end points, tie | same | same | A |
+
+Check on the colours: four players over five seasons use up exactly the 40 buildings, 20 barges, 20 pastures, 20 lore, 10 mines and 10 keeps with a light back.
+The small player numbers 3 and 4 on the stall spaces were read from a small picture; every stall must have one of each, and the shapes agree.
+Edition difference: the later edition pays 2 (not 3) per kind of goods sold and 3 (not 2) per colour bonus, and Market Pass also takes 2 workers. We play the first.
+**Still ours (not published anywhere we found):** which 6 lore tiles are black-backed (`BLACKKNOW`), how many animals each pasture tile shows (`PASNUMS`); both are listed in `V.OURS`.
+**Not built:** the add-on tiles of the later edition and its small expansions (2 to 4 extra tiles each, extra estates), and the solo mode is our own.
+Simulation (`tools/rules-sim.js`): 540 games, none stuck, 183 / 273 / 365 moves with 2 / 3 / 4 players, average 143 to 167 points by estate (5 and 8 strongest);
+every lore tile built in 3 games; random play wins 0 % against Normal; four plans average 132 to 137 points. The hint (Normal play) beats the default Gentle rival
+in 62 % of 120 games: just over the 60 % of gate B.
 
 ## Cross-check against the published rulebook (7 Nov 2026)
 Checked against a rules summary of the official rulebook (rulespal.com rulebook page, officialgamerules.org) and fixed:
@@ -35,7 +52,7 @@ Checked against a rules summary of the official rulebook (rulespal.com rulebook 
 - Confirmed unchanged: 1 silver, 1-4 workers by turn order, 3 random goods at start; 2 dice + white die for goods; 2 silver back lane;
   region 1-36 by size + 10..2 by season; mines 1 silver per season end; 1 point per silver, per unsold goods, per 2 workers;
   turn order by track with the top of a stack first; the 8 building effects; max 3 kinds of goods.
-- Lore tiles stay our own 26 (the published set is copyrighted text; ours bend similar kinds of rules).
+- (Lore tiles: see gate A above.)
 - No open-source implementation of this game with a usable licence was found (search of GitHub and the web: only a closed digital
   edition, a hosted browser version and a solo module for the card game), so no third-party code is used.
 
@@ -52,5 +69,4 @@ Read the full rulebook text again (setup, phase setup, actions, every tile, end)
   note this is a translation error, so we follow the correction.
 - Confirmed unchanged: sale 2/3/4 per crate, colour bonus 5/6/7 first and 2/3/4 second (nothing for later players), region 1-36 + 10..2,
   back lane 2 silver once per turn, barge picks any stall, a full storage forces a discard, the 8 buildings, keep = one free action.
-- Still different: the original's stall spaces are colour-coded (each space shows the colour of tile it takes; in 3-player games stall 6 holds a
-  keep in seasons 1, 3, 5 and a mine in seasons 2, 4). The exact colour layout was not found, so our stalls still draw at random.
+- Stall colours: done on 22 Dec, see gate A.

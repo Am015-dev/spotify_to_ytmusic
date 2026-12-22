@@ -20,9 +20,10 @@
   // ---- setup ----
   VT.newGame = function (o) {
     o = o || {};
-    var G = { v: 1, rs: (o.seed == null ? (Date.now() & 0xffffff) : o.seed) >>> 0, np: 2, cur: 0, turn: 0, phase: 'play', pend: null, log: [], ender: -1, left: -1, lastPlayed: null };
+    var G = { v: 1, rs: (o.seed == null ? (Date.now() & 0xffffff) : o.seed) >>> 0, np: Math.max(2, Math.min(5, o.np || 2)), cur: 0, turn: 0, phase: 'play', pend: null, log: [], ender: -1, left: -1, lastPlayed: null };
     G.seed = G.rs;
-    var names = o.names || ['You', 'Rival'];
+    G.map = D.mapsFor(G.np).indexOf(o.map) >= 0 ? o.map : D.mapsFor(G.np)[0]; VT.useMap(G.map);
+    var names = o.names || ['You', 'Rival', 'Third', 'Fourth', 'Fifth'];
     G.pl = [];
     for (var i = 0; i < G.np; i++) {
       var p = { name: names[i], ai: (o.ai && o.ai[i]) || null, coins: D.START_COINS[i], goods: emptyGoods(), hand: D.START_HAND.slice(), disc: [], houses: [], cols: [], laurel: false };
@@ -52,7 +53,7 @@
     while (G.disp.length < D.DISPLAY && G.deck.length) G.disp.push(G.deck.shift());
     if (o.first != null) G.cur = o.first;
     G.pm = (G.cur + G.np - 1) % G.np;   // the Grand Governor tile starts with the last player in turn order
-    G.pl[G.cur].coins = D.START_COINS[0]; G.pl[(G.cur + 1) % G.np].coins = D.START_COINS[1];
+    for (var t = 0; t < G.np; t++) G.pl[(G.cur + t) % G.np].coins = D.START_COINS[t];
     lg(G, 'A new game begins.');
     return G;
   };
@@ -62,9 +63,10 @@
 
   // ---- map helpers ----
   var ROUTE = {}, CITY = {};
-  D.ROUTES.forEach(function (r) { ROUTE[r.id] = r; });
-  D.CITIES.forEach(function (c) { CITY[c.id] = c; });
-  VT.ROUTE = ROUTE; VT.CITY = CITY;
+  function index() { ROUTE = {}; CITY = {}; D.ROUTES.forEach(function (r) { ROUTE[r.id] = r; }); D.CITIES.forEach(function (c) { CITY[c.id] = c; }); VT.ROUTE = ROUTE; VT.CITY = CITY; }
+  index();
+  // the map a game is played on (games saved before there were two maps used the large one)
+  VT.useMap = function (id) { id = id || 'large'; if (D.map !== id) { D.useMap(id); index(); } };
   function routesAt(cid, t) { return D.ROUTES.filter(function (r) { return r.t === t && (r.a === cid || r.b === cid); }); }
   function occupied(G, rid) { for (var i = 0; i < G.np; i++) for (var k = 0; k < G.pl[i].cols.length; k++) { var a = G.pl[i].cols[k].at; if (a && a.r === rid) return true; } return false; }
   VT.occupied = occupied;
@@ -207,8 +209,7 @@
       if (!pd.placed) ['L', 'S'].forEach(function (k) { if (VT.canPlaceCol(G, pi, D.CAPITAL, k)) m.push({ t: 'place', c: D.CAPITAL, k: k }); });
       m.push({ t: 'done' });
     } else if (h === 'dipl') {
-      var o = 1 - pi, top = G.pl[o].disc[G.pl[o].disc.length - 1];
-      if (top != null && D.CARDS[top].act !== 'dipl') m.push({ t: 'copy', o: o });
+      G.pl.forEach(function (q, o) { var top = q.disc[q.disc.length - 1]; if (o !== pi && top != null && D.CARDS[top].act !== 'dipl') m.push({ t: 'copy', o: o }); });
       m.push({ t: 'done' });
     }
     return m;
@@ -238,6 +239,7 @@
 
   // ---- perform ----
   VT.performMove = function (G, m) {
+    if (D.map !== (G.map || 'large')) VT.useMap(G.map);
     var pi = VT.sideToAct(G), p = G.pl[pi], pd = G.pend;
     if (pi < 0) throw new Error('game over');
     if (m.t === 'take') {   // choose one incoming good to store (the storehouse can't hold them all)
@@ -321,9 +323,9 @@
     }
     if (h === 'dipl') {
       if (m.t === 'copy') {
-        var o2 = G.pl[m.o], top = o2.disc[o2.disc.length - 1];
-        if (top == null || D.CARDS[top].act === 'dipl') throw new Error('cannot copy');
-        lg(G, p.name + ' copies ' + D.CARDS[top].n + '.');
+        var o2 = m.o !== pi && G.pl[m.o], top = o2 && o2.disc[o2.disc.length - 1];
+        if (!o2 || top == null || D.CARDS[top].act === 'dipl') throw new Error('cannot copy');
+        lg(G, p.name + ' copies ' + (G.np > 2 ? o2.name + ': ' : '') + D.CARDS[top].n + '.');
         G.pend = null; startAction(G, pi, top, true); return G;
       }
       if (m.t === 'done') return endTurn(G);
