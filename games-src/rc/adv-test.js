@@ -4,7 +4,7 @@
 //  - red priorities still open (and fixable) after Suggest.
 // node adv-test.js [N=20] [scen=marooned]
 const fs=require('fs'),vm=require('vm');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','moves.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ai.js'];
 // node adv-test.js 30 learn: the Learn to play setup (tutorial deal, easy), seed varied per game
 const ui=fs.readFileSync(__dirname+'/ui.js','utf8');const grab=n=>{const i=ui.indexOf('function '+n+'(');let d=0,j=ui.indexOf('{',i);for(let k=j;k<ui.length;k++){if(ui[k]==='{')d++;if(ui[k]==='}'){d--;if(!d)return ui.slice(i,k+1)}}};
 const src=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+'\n'+(()=>{const t=fs.readFileSync(__dirname+'/ui.js','utf8');const i=t.indexOf('function tutDeal(');let d=0;for(let k=t.indexOf('{',i);k<t.length;k++){if(t[k]==='{')d++;if(t[k]==='}'){d--;if(!d)return t.slice(i,k+1)}}})()+'\n'+grab('pawnLabel')+'\n'+grab('invNeedPlain')+'\n'+fs.readFileSync(__dirname+'/advisor.js','utf8')+'\n;function __prio(){clearPlan(G.chars.filter(c=>c.human).map(c=>c.i));return priorities().map(p=>(p.done?"[x]":"[ ]")+p.w+" "+p.title+(p.can?" CAN":"")+(p.move?" MOVE":"")+(p.cant?" cant:"+p.cant:"")).join("\\n   ")}\n;globalThis.__={get G(){return G},set G(v){G=v}};';
