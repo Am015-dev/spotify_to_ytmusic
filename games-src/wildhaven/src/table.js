@@ -60,7 +60,7 @@ var WHT = (function () {
     var im = stem && art(stem, null, function () { return typeIcon(ty); }), emo = (ty === 'animal' || ty === 'sponsor') && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); var es = el('span', 'wht-cemo'); es.setAttribute('data-e', emo); es.setAttribute('role', 'img'); es.setAttribute('aria-label', c.name || ''); pic.appendChild(es); } else pic.appendChild(typeIcon(ty));
     var rq = window.WHR && WHR.reqChips(id, window.WHP && WHP.game(), window.WHP ? WHP.seat() : 0); if (rq) pic.appendChild(rq);
     e.appendChild(pic);
-    var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
+    var cn = c.name || nm(id); if (cn.split(/[\s]/).length > 2 || cn.length > 17) e.classList.add('wht-n3'); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
     if (ty === 'animal' && window.WHART && WHART.icon) {   // its continent and kind as small round icons on the picture (the goals talk about them)
       var ks = [].concat(c.cont || [], c.cat || []).filter(function (k, i, a) { return a.indexOf(k) === i && WHART.icon(k); }).slice(0, 3);
       if (ks.length) { var ci = el('span', 'wht-cicons'); ks.forEach(function (k) { var im2 = el('img', 'wht-cic'); im2.src = WHART.icon(k); im2.alt = (window.WH_NAMES && WH_NAMES.icons && WH_NAMES.icons[k]) || k; ci.appendChild(im2); }); e.appendChild(ci); }
@@ -380,6 +380,7 @@ var WHT = (function () {
     list.sort(function (a, b) { return (/^Support/.test(b.label) ? 1 : 0) - (/^Support/.test(a.label) ? 1 : 0); }).forEach(function (c) {   // project support (the points) first; every legal task is on the table   // review 8: a short title on the card, the explanation small underneath (never a rulebook sentence as the title)
       if (c.card) { var cf = cardFace(c.card, { lit: 1 }); cf.setAttribute('data-tok', TOK.length); TOK.push(function () { lift(c.card, c.fn); }); tr.appendChild(cf); return; }   // a revealed card is a card: tap to read, then keep
       var m = /^([^:]{2,40}):\s+(.+)$/.exec(c.label || '') || /^(Support)\s+(.+)$/.exec(c.label || ''), ttl = m ? m[1] : c.label, sub = m ? m[2] + (c.note ? ': ' + c.note : c.sub && !/partner zoo|universit/i.test(c.sub) ? ' (' + c.sub + ')' : '') : c.sub;   // 'Partner zoo' alone, five times, said nothing: the place or name comes first
+      if (m && ttl === 'University' && c.note && narrow()) sub = c.note.charAt(0).toUpperCase() + c.note.slice(1);   // phone: what it gives; its name made the last card run off the screen
       var b = addTok(ttl, c.fn, 'wht-choicecard'); b.firstChild.textContent = ttl; b.setAttribute('aria-label', c.label); b.removeAttribute('data-k');   /* five 'Partner zoo' cards share a title: they must not slide into each other */ if (sub) b.appendChild(el('small', '', sub)); });
     if (prim && turns(P)) { addTok('Build here', prim.fn, 'wht-prim'); if (P.turn.n > 1) addTok('Turn it', P.hex[P.turn.c], 'wht-second').appendChild(el('small', '', P.turn.i + ' of ' + P.turn.n)); }
     else if (prim && !(P.ghost && P.ghost.length && P.step === 2) && !(k === 'cards' && WHP.ui().mv) && !(k === 'animals' && /^Place /.test(prim.label))) {
@@ -412,14 +413,17 @@ var WHT = (function () {
     });
     host.setAttribute('aria-label', seat === H ? 'Your action cards (stronger card = bigger slot)' : 'Rival action cards');
   }
+  var places = null;   // a played or discarded card leaves its place empty: the others lie still until the turn is over or cards are drawn
   function drawHand(G, P, mine) {
     var h = R.hand; h.innerHTML = ''; h.setAttribute('data-rk', 'hand');
     var H = WHP.seat(), p = G.pl[H], t = top(G), keep = t && t.k === 'keep' && t.seat === H, ids = p.hand.slice();
     if (keep) { (t.kept || []).forEach(function (c) { if (ids.indexOf(c) < 0) ids.unshift(c); }); }
+    var pk = [G.seed, G.turn, H, !!keep].join(); if (!places || places.k !== pk || !ids.length || ids.some(function (id) { return places.ids.indexOf(id) < 0; })) places = { k: pk, ids: ids };
+    var held = ids; ids = places.ids;
     var only = P.only || null, picks = P.kept || [];
     var n = ids.length; h.style.setProperty('--n', Math.max(1, n));
     ids.forEach(function (id, i) {
-      var c = cardFace(id); c.setAttribute('data-hand', id);
+      var c = cardFace(id), gone = held.indexOf(id) < 0; if (gone) { c.classList.add('gap'); c.style.visibility = 'hidden'; } else c.setAttribute('data-hand', id);
       var lit = mine && !!P.hand[id], sel = P.selCard === id || picks.indexOf(id) >= 0 || (only && only.indexOf(id) >= 0);
       if (lit) c.classList.add('wht-lit'); if (sel) c.classList.add('wht-sel');
       if (mine && (Object.keys(P.hand).length || (t && t.k === 'sponsors')) && !lit && !sel) c.classList.add('wht-dim');
@@ -431,7 +435,7 @@ var WHT = (function () {
     var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
     h.classList.toggle('wht-fanned', !narrow() && ov < -cw * 0.08);   // names of covered cards would show cut: hide them (picture strip only)
-    h.setAttribute('aria-label', 'Your hand, ' + n + ' cards');
+    h.setAttribute('aria-label', 'Your hand, ' + held.length + ' cards');
   }
   function drawDisp(G, P, mine) {
     var d = R.disp; d.innerHTML = '';
@@ -671,7 +675,7 @@ var WHT = (function () {
     var t = top(G), H = WHP.seat(), p = G.pl[H], U = WHP.ui(), C = WH.CARD;
     if (G.over) return 'Game over: the result card shows the score';
     if ($('#wh-event')) return 'Story card: pick one of the two options';
-    if (step === 'rival') return fit(rname + ' is taking a turn now');
+    if (step === 'rival') return G.endLeft > 0 ? rname + ' plays a last turn: the end is near' : fit(rname + ' is taking a turn now');
     if (step === 'break' && !mine) return 'Break: every zoo gets income';
     if (!mine || !t) return 'The rival plays next';
     var k = t.k;
@@ -680,6 +684,7 @@ var WHT = (function () {
     if (P.dock) return P.prompt;
     if (k === 'keep') return P.keepWhy || (P.primary ? 'Keep the marked cards, or choose your own' : 'Pick your starting cards, then tap Keep');
     if (k === 'turn' && !U.act) {
+      if (G.endLeft >= 0 && G.endBy != null && !P.xpick && !G.solo) return 'Your last turn: ' + (G.endBy === H ? 'your' : who(G, G.endBy) + '\'s') + ' markers met';
       if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : G.turn < 2 * G.n ? 'Pick a card. Its number is its strength this turn' : 'Your turn: the number is the strength of the card'; }
       if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick a card. Its number is its strength this turn';
       var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];

@@ -3,7 +3,7 @@
 var GKEY = 'wickdeep-game-v1';
 function save() { try { if (G && !G.done && !UI.tut) localStorage.setItem(GKEY, JSON.stringify({ G: G, goals: UI.goals || null })); else localStorage.removeItem(GKEY); } catch (e) { } if (CAMP && !UI.tut) C.save(CAMP); }
 function loadGame() { try { var s = localStorage.getItem(GKEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
-function showOnly(id) { ['start', 'camp', 'rs'].forEach(function (x) { $(x).hidden = x !== id; }); UI.mode = id || 'play'; document.documentElement.classList.toggle('gx-play', !id); if (id) $('sctitle').textContent = 'Wickdeep'; else setTimeout(resize, 30); }
+function showOnly(id) { ['start', 'camp', 'rs'].forEach(function (x) { $(x).hidden = x !== id; }); UI.mode = id || 'play'; document.documentElement.classList.toggle('gx-play', !id); if (!id) setTimeout(resize, 30); }
 function btn(t, cls, fn, id) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = t; if (id) b.id = id; b.addEventListener('click', fn); return b; }
 function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
@@ -278,7 +278,7 @@ function rulesHTML() {
 }
 function refHTML() {
   var L = G ? G.L : 1, h = '<h4>Monsters at danger ' + L + ' (normal / elite)</h4>';
-  Object.keys(D.MON).forEach(function (t) { var n = D.monStats(t, L, false), e = D.monStats(t, L, true), m = D.MON[t]; h += '<p><b>' + esc(m.n) + '</b>: HP ' + n.hp + '/' + e.hp + ' · Move ' + n.mv + ' · Hit ' + n.atk + '/' + e.atk + (n.rng ? ' · Range ' + n.rng : '') + (n.shd || e.shd ? ' · Shield ' + n.shd + '/' + e.shd : '') + (n.ret ? ' · Hits back ' + n.ret + '/' + e.ret : '') + (D.monTraits ? ' · ' + D.monTraits(t).join(', ') : '') + '. ' + esc(m.tip) + '</p>'; });
+  Object.keys(D.MON).forEach(function (t) { var n = D.monStats(t, L, false), e = D.monStats(t, L, true), m = D.MON[t]; h += '<p><b>' + esc(m.n) + '</b>: HP ' + n.hp + '/' + e.hp + ' · Move ' + n.mv + ' · Hit ' + n.atk + '/' + e.atk + (n.rng ? ' · Range ' + n.rng : '') + (n.shd || e.shd ? ' · Shield ' + n.shd + '/' + e.shd : '') + (n.ret ? ' · Hits back ' + n.ret + '/' + e.ret : '') + D.monTraits(t).map(function (x) { return ' · ' + x; }).join('') + '. ' + esc(m.tip) + '</p>'; });
   h += '<h4>Bosses</h4>'; Object.keys(D.BOSS).forEach(function (b) { var x = D.BOSS[b]; h += '<p><b>' + esc(x.n) + '</b>: ' + esc(x.tip) + ' Specials: ' + x.sp.map(function (s) { return esc(s.text); }).join('; ') + '</p>'; });
   h += '<h4>Modifier deck (20 cards)</h4><p>6× +0, 5× +1, 5× −1, 1× +2, 1× −2, 1× ×2, 1× MISS. Perks change your own deck.</p>';
   h += '<h4>Items</h4>' + D.ITEM.map(function (i) { return '<p><b>' + esc(i.n) + '</b> (' + i.slot + ', ' + i.cost + 'g, ' + i.use + '): ' + esc(i.text) + '</p>'; }).join('');

@@ -33,7 +33,7 @@
       { kind: 'fn', name: 'board fills the screen', fn: function () { var r = $('#board').getBoundingClientRect(), f = r.width * r.height / (innerWidth * innerHeight); return f > .55 || 'board only ' + Math.round(f * 100) + '% of the screen'; } },
       { kind: 'visible', sel: '#htile', name: 'your tile (tap to turn)' },
       { kind: 'text', sel: '#status', re: /place/i, name: 'top line' },
-      { kind: 'text', sel: '#status .tn', re: /\S/, name: 'whose turn (banner)' },
+      { kind: 'fn', name: 'whose turn (banner)', fn: function () { var e = $('#status .tn'); if (!e || !/\S/.test(e.textContent)) return 'no turn heading'; var g = document.createRange(); g.selectNodeContents(e); var r = g.getBoundingClientRect(), px = parseFloat(getComputedStyle(e).fontSize); return (r.width > 20 && r.height > 10 && r.top >= 0 && r.bottom <= innerHeight && px >= 14) || 'heading ' + Math.round(r.width) + 'x' + Math.round(r.height) + ', ' + px + 'px'; } },
       { kind: 'fn', name: 'a glowing spot is on screen', fn: function () { var g = [].filter.call(document.querySelectorAll('#world .glow'), function (e) { return GXS.vis(e) && inView(e); }); return g.length > 0 || 'no glowing spot visible'; } },
       { kind: 'eq', name: 'your score', a: function () { return GXS.num('#seats .seat[data-i="0"] b'); }, b: function () { return G.pl[0].score; } },
       { kind: 'eq', name: 'rival score', a: function () { return GXS.num('#seats .seat[data-i="1"] b'); }, b: function () { return G.pl[1].score; } },
@@ -58,9 +58,9 @@
       { kind: 'fn', name: 'the new tile is zoomed (>= 140 px wide) and on screen', fn: function () { var t = $('#world .tl.last') || $('#world .tl:last-child'); if (!t) return 'no tile'; var r = t.getBoundingClientRect(); return (r.width >= 140 && r.left >= -2 && r.right <= innerWidth + 2) || 'tile ' + Math.round(r.width) + 'px wide, ' + Math.round(r.left) + '..' + Math.round(r.right); } },
       { kind: 'fn', name: 'every follower spot is >= 28 px and on screen', fn: function () { var bad = ''; [].forEach.call(document.querySelectorAll('#ov .fglow'), function (e) { var r = e.getBoundingClientRect(); if (!bad && (r.width < 28 || r.height < 28)) bad = 'spot ' + Math.round(r.width) + 'x' + Math.round(r.height); else if (!bad && !inView(e)) bad = 'spot off screen'; }); return !bad || bad; } },
       { kind: 'text', sel: '#status', re: /follower/i, name: 'top line', minPx: 12 },
-      { kind: 'text', sel: '#hand button', re: /skip/i, name: 'Skip button' },
+      { kind: 'text', sel: '#hskip', re: /skip/i, name: 'Skip button' },
       skin,
-      { kind: 'tap', sel: '#hand button', name: 'tap Skip ends the zoom step', state: function () { return G.step + ':' + G.turn; }, expect: function (a, b) { return a !== b || 'Skip did nothing'; } }
+      { kind: 'tap', sel: '#hskip', name: 'tap Skip ends the zoom step', state: function () { return G.step + ':' + G.turn; }, expect: function (a, b) { return a !== b || 'Skip did nothing'; } }
     ]
   });
 

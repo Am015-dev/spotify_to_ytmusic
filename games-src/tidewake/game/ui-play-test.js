@@ -12,7 +12,7 @@ async function step(p){
   let e;
   if((e=await vis('[data-a=roll]'))&&await tapEl(p,e))return 'roll';
   if((e=await vis('[data-j=charm]'))&&await tapEl(p,e))return 'charm';
-  for(const sel of ['[data-a=sunkok]','[data-ph=dismiss]','[data-a=q]','.gxh-btn:has-text("Got it")','button:has-text("Got it")','[data-ph=showover]']){if((e=await vis(sel))&&await tapEl(p,e))return sel}
+  for(const sel of ['[data-a=sunkok]','[data-ph=dismiss]','.rlmore:not([open]) summary','[data-a=q]','.gxh-btn:has-text("Got it")','button:has-text("Got it")','[data-ph=showover]']){if((e=await vis(sel))&&await tapEl(p,e))return sel}
   if(e=await vis('[data-a=startmark]')){if(await tapEl(p,e))return 'startmark'}
   const st=await p.evaluate(()=>({over:!!(G&&G.over),phase:G&&G.phase,busy:!!UI.busy,me:typeof sideToAct==='function'?sideToAct():-9,place:!!document.querySelector('[data-a=place]:not([disabled])')}));
   if(st.over)return 'OVER';

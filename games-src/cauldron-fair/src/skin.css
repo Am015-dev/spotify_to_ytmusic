@@ -438,3 +438,4 @@ html:not(.ph) .tb{height:44px}html:not(.ph) .tb b{font-size:20px}html:not(.ph) .
 @media (min-width:1200px){html:not(.ph) #qbox:not([hidden]){position:fixed;right:24px;top:176px;width:clamp(300px,23vw,480px);max-height:calc(100vh - 380px);overflow:auto;z-index:40;padding:16px;gap:12px;background:#f3e2bd;border:4px solid #6b3a1e;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
 html:not(.ph) #qbox .opts.g2{grid-template-columns:1fr}html body:not(.x) #qbox .opts .btn{white-space:normal;text-align:left}}
 @media (min-width:1024px){.stg .dsheet{width:min(100%,860px);box-sizing:border-box;margin-inline:auto}}
+.cfgfoot{bottom:calc(-12px - env(safe-area-inset-bottom,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2}.cfgfoot .btn{width:100%;min-height:52px}   /* cards showed under the Done button */
