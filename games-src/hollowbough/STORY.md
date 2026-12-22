@@ -1,3 +1,5 @@
+> The story of the journey is in `JOURNEY.md` and `journey-story.json` (22 Dec 2026). This file still describes the first lesson.
+
 # Hollowbough: story (cast and arc)
 
 All tutorial and Quick-game narrative text lives in ONE data file: `game/src/story.js` (const `HBS`). Story-mode scenes (chapter intro/outro, bosses) live in `campaign.json` (unchanged: they already have a portrait, 2-3 lines of intro and a win outro per chapter). Edit those two files only.
