@@ -9,7 +9,7 @@
 | Maneuver dials (physical; 2 kinds) | 3 | 3 | in: digital: one dial per ship; logic-test.js R13, R14 | FORUM |
 | Pilot cards (10 different) | 13 | 13 | in: 10 different, copies are unlimited in the game; logic-test.js R12 | LIST |
 | Upgrade cards | 5 | 5 | in: logic-test.js R118-R124 | LIST |
-| Damage cards (14 kinds) | 33 | 33 | part: count, names by function and Ship/Pilot traits match (logic-test.js R15); the blinding Pilot card differs, see rules | LIST |
+| Damage cards (14 kinds) | 33 | 33 | in | LIST |
 | Maneuver templates (straight 1-5, bank 1-3, turn 1-3) | 11 | 11 | in: drawn by the engine; logic-test.js R22-R25 | FORUM |
 | Range ruler | 1 | 1 | in: logic-test.js R55-R56 | BOOK |
 | Attack dice (3 hit, 1 crit, 2 focus, 2 blank) | 3 | 3 | in: faces logic-test.js R62; digital, no dice shortage | FORUM |
@@ -42,7 +42,7 @@
 | Touching ships cannot attack each other |  | in | logic-test.js R37 |
 | Leaving the play area destroys the ship |  | in | logic-test.js R38, R39 |
 | Asteroid: skip action, roll 1 die; no attack while on it |  | in | logic-test.js R41, R43, R44 |
-| Several obstacles overlapped: each one has its effect |  | part: ours rolls one die per maneuver; the later reference applies every obstacle in order | logic-test.js R42 |
+| Several obstacles overlapped: each one has its effect |  | in | logic-test.js R42; rules-test.js |
 | Actions: focus, evade, lock at range 1-3, one lock at a time |  | in | logic-test.js R45-R49 |
 | Barrel roll with straight-1; not onto ships or off the table |  | in | logic-test.js R50, R51 |
 | Barrel roll or boost may not cross an obstacle |  | part: poseFree not asserted against rocks by a test |  |
@@ -57,11 +57,11 @@
 | Obstructed attack +1 defence die |  | in | logic-test.js R77 |
 | Shields first, then facedown / faceup cards; destroyed at hull |  | in | logic-test.js R74, R75, R81-R86 |
 | Empty damage deck reshuffles the discard pile |  | in | logic-test.js R87 |
-| Damage card effects (13 kinds) |  | part: blinding card: published core card = roll no attack dice on the next attack; ours only forbids modifying | logic-test.js R88-R103 |
+| Damage card effects (13 kinds) |  | in | logic-test.js R88-R103 |
 | End phase removes focus and evade; stress, locks, damage stay |  | in | logic-test.js R107-R109 |
 | Win by destroying every enemy ship |  | in | logic-test.js R110, R112 |
-| Both last ships destroyed in one round |  | part: ours gives it to initiative; the later reference says draw | logic-test.js R111 |
-| Core pilot abilities (5) |  | part: the protector ability lacks the later once-per-game limit of the current card | logic-test.js R113-R117 |
+| Both last ships destroyed in one round |  | in | logic-test.js R111; unit.js |
+| Core pilot abilities (5) |  | in | logic-test.js R113-R117 |
 | Core upgrade functions (5) |  | in | logic-test.js R118-R124 |
 | Missions: three scenarios with own objectives |  | in | missions-test.js |
 | Optional: teams of players, each plans own ships |  | part: two against two on one screen only; no online teams; no test named |  |
@@ -72,101 +72,101 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Anvil, Talon Prime | 2 | 2 | part: number and values match the list; no test | LIST |
-| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
-| New maneuver dials (one kind per new class) | 2 | 2 | part: number and values match the list; no test | LIST |
-| New pilot cards, Lancer | 2 | 2 | part: number and values match the list; no test | LIST |
-| New pilot cards, Anvil | 4 | 4 | part: number and values match the list; no test | LIST |
-| New pilot cards, Talon | 3 | 3 | part: number and values match the list; no test | LIST |
-| New pilot cards, Talon Prime | 4 | 4 | part: number and values match the list; no test | LIST |
-| New turret upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
-| New mech upgrade cards | 4 | 4 | part: number and values match the list; no test | LIST |
-| New talent upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
-| New missile upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 23 | part: ours holds each card once; no test | LIST |
+| New ship classes (model, stats): Anvil, Talon Prime | 2 | 2 | in | LIST |
+| Ship models in the box set | 4 | 4 | in | LIST |
+| New maneuver dials (one kind per new class) | 2 | 2 | in | LIST |
+| New pilot cards, Lancer | 2 | 2 | in | LIST |
+| New pilot cards, Anvil | 4 | 4 | in | LIST |
+| New pilot cards, Talon | 3 | 3 | in | LIST |
+| New pilot cards, Talon Prime | 4 | 4 | in | LIST |
+| New turret upgrade cards | 1 | 1 | in | LIST |
+| New mech upgrade cards | 4 | 4 | in | LIST |
+| New talent upgrade cards | 3 | 3 | in | LIST |
+| New missile upgrade cards | 2 | 2 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 23 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Secondary weapons fire in the front arc | exception: turret upgrades may fire in any direction | part: built; no test named |  |
-| Ionised ship: white straight 1, then may act and attack as normal | adds: ion weapons put this token on ships; large ships need 2 | part: ours takes away the action (logic-test.js R125 asserts that); rules reference keeps actions and attack |  |
-| Primary weapons only get range dice | adds: missiles and torpedoes: discard on use, some need a lock or focus | part: built; torpedo only tested (R118, R119) |  |
+| Secondary weapons fire in the front arc | exception: turret upgrades may fire in any direction | in | cards-test.js u_ionturret |
+| Ionised ship: white straight 1, then may act and attack as normal | adds: ion weapons put this token on ships; large ships need 2 | in | logic-test.js R125 |
+| Primary weapons only get range dice | adds: missiles and torpedoes: discard on use, some need a lock or focus | in | cards-test.js secondary weapons, u_hplasma |
 
 ### Wave 2 (2013, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Needle, Longhaul, Razor, Warden | 4 | 4 | part: number and values match the list; no test | LIST |
-| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
-| New maneuver dials (one kind per new class) | 4 | 4 | part: number and values match the list; no test | LIST |
-| New pilot cards, Razor | 6 | 6 | part: number and values match the list; no test | LIST |
-| New pilot cards, Needle | 4 | 4 | part: number and values match the list; no test | LIST |
-| New pilot cards, Longhaul | 4 | 4 | part: number and values match the list; no test | LIST |
-| New pilot cards, Warden | 4 | 4 | part: number and values match the list; no test | LIST |
-| New talent upgrade cards | 7 | 7 | part: number and values match the list; no test | LIST |
-| New missile upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
-| New crew upgrade cards | 6 | 6 | part: number and values match the list; no test | LIST |
-| New cannon upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
-| New bomb upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
-| New title upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
-| New modification upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 52 | 42 | part: ours holds each card once; no test | LIST |
+| New ship classes (model, stats): Needle, Longhaul, Razor, Warden | 4 | 4 | in | LIST |
+| Ship models in the box set | 4 | 4 | in | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | in | LIST |
+| New pilot cards, Razor | 6 | 6 | in | LIST |
+| New pilot cards, Needle | 4 | 4 | in | LIST |
+| New pilot cards, Longhaul | 4 | 4 | in | LIST |
+| New pilot cards, Warden | 4 | 4 | in | LIST |
+| New talent upgrade cards | 7 | 7 | in | LIST |
+| New missile upgrade cards | 2 | 2 | in | LIST |
+| New crew upgrade cards | 6 | 6 | in | LIST |
+| New cannon upgrade cards | 2 | 2 | in | LIST |
+| New bomb upgrade cards | 2 | 2 | in | LIST |
+| New title upgrade cards | 2 | 2 | in | LIST |
+| New modification upgrade cards | 3 | 3 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 52 | 42 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Small ships only | adds: large ships: 80 mm base, two ion tokens to ionise (R126), barrel roll with the long side, may overhang the set-up band | part: ion and roll built (R126, unit.js); set-up overhang not checked |  |
-| Primary weapon needs the front arc | exception: turret primary: any direction; secondary weapons still need the arc | part: built; logic-test.js R60 |  |
-| Front arc only | adds: rear auxiliary arc for the primary weapon only | part: built; logic-test.js R61 |  |
+| Primary weapon needs the front arc | exception: turret primary: any direction; secondary weapons still need the arc | in | logic-test.js R60 |
+| Front arc only | adds: rear auxiliary arc for the primary weapon only | in | logic-test.js R61 |
 | Actions on the bar | adds: boost: straight 1 or bank 1 (logic-test.js R52) | part: built; obstacle/table-edge limits not tested |  |
 | No dropped tokens | adds: bombs and mines dropped behind with straight-1; at most one bomb a round; some detonate at end of Activation, mines on overlap | part: built; one-per-round not tested |  |
-| Upgrades only in printed slots | adds: 1 modification per ship without a slot; 1 title; size and ship restrictions | part: built (unit.js: title adds slot) |  |
-| One-person ships | adds: crew upgrades; some unique crew share a pilot name | part: built (unit.js) |  |
+| Upgrades only in printed slots | adds: 1 modification per ship without a slot; 1 title; size and ship restrictions | in | unit.js; boxes-test.js t_bare |
+| One-person ships | adds: crew upgrades; some unique crew share a pilot name | in | unit.js; cards-test.js crew cards |
 
 ### Wave 3 (2013, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Kestrel, Herald, Keel, Talon Maul | 4 | 4 | part: number and values match the list; no test | LIST |
-| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
-| New maneuver dials (one kind per new class) | 4 | 4 | part: number and values match the list; no test | LIST |
-| New pilot cards, Keel | 4 | 4 | part: number and values match the list; no test | LIST |
-| New pilot cards, Kestrel | 4 | 4 | part: number and values match the list; no test | LIST |
-| New pilot cards, Talon Maul | 4 | 4 | part: number and values match the list; no test | LIST |
-| New pilot cards, Herald | 4 | 4 | part: number and values match the list; no test | LIST |
-| New torpedo upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
-| New cannon upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
-| New system upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
-| New turret upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
-| New crew upgrade cards | 7 | 7 | part: number and values match the list; no test | LIST |
-| New bomb upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
-| New talent upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
-| New title upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
-| New modification upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 44 | 34 | part: ours holds each card once; no test | LIST |
+| New ship classes (model, stats): Kestrel, Herald, Keel, Talon Maul | 4 | 4 | in | LIST |
+| Ship models in the box set | 4 | 4 | in | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | in | LIST |
+| New pilot cards, Keel | 4 | 4 | in | LIST |
+| New pilot cards, Kestrel | 4 | 4 | in | LIST |
+| New pilot cards, Talon Maul | 4 | 4 | in | LIST |
+| New pilot cards, Herald | 4 | 4 | in | LIST |
+| New torpedo upgrade cards | 1 | 1 | in | LIST |
+| New cannon upgrade cards | 1 | 1 | in | LIST |
+| New system upgrade cards | 3 | 3 | in | LIST |
+| New turret upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 7 | 7 | in | LIST |
+| New bomb upgrade cards | 1 | 1 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New title upgrade cards | 2 | 2 | in | LIST |
+| New modification upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 44 | 34 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| No system slot | adds: system and cannon slots appear | part: built; no test per card |  |
-| Every ship moves | adds: stationary speed-0 maneuver counts as a maneuver; needs no template | part: in the shuttle dial; no test |  |
-| Lock range 1-3 | exception: one title locks any enemy on the table | part: built; no test |  |
+| No system slot | adds: system and cannon slots appear | in | cards-test.js u_early, u_beam |
+| Every ship moves | adds: stationary speed-0 maneuver counts as a maneuver; needs no template | in | cards-test.js standing still |
+| Lock range 1-3 | exception: one title locks any enemy on the table | in | cards-test.js titles |
 
-### Armada aces pack (2014, off by default): not started
+### Armada aces pack (2014, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New pilot cards, Razor | 5 | 0 | missing | LIST |
-| New talent upgrade cards | 1 | 0 | missing | LIST |
-| New title upgrade cards | 1 | 0 | missing | LIST |
-| New modification upgrade cards | 2 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 20 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New pilot cards, Razor | 5 | 5 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New title upgrade cards | 1 | 1 | in | LIST |
+| New modification upgrade cards | 2 | 2 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 20 | 9 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 1 modification per ship | exception: one title allows 2 different modifications on its ship (pilot skill above 4) | missing |  |
+| 1 modification per ship | exception: one title allows 2 different modifications on its ship (pilot skill above 4) | in | boxes-test.js t_bare |
 
 ### Large ship: transport (2014, off by default): not started
 

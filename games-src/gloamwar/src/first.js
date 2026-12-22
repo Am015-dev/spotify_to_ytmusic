@@ -31,7 +31,7 @@ FG.plan = function () {   // one good plan for this round, once, at its first di
 };
 FG.note = function () {
   document.querySelectorAll('.ckring').forEach(function (e) { e.classList.remove('ckring'); });
-  if (!FG.on() || !T2.myTurn() || G.pend || SIMPLE.pending || DIR.busy() || PH.pick || PH.adv || T2.from || T2.split) return '';
+  if (!FG.on() && G && G.x && T2.myTurn() && !G.pend && !SIMPLE.pending && !DIR.busy() && !PH.pick) return SEATS.note(); if (!FG.on() || !T2.myTurn() || G.pend || SIMPLE.pending || DIR.busy() || PH.pick || PH.adv || T2.from || T2.split) return '';
   var F = G.first, t = F.told, k = G.log.length, me = T2.me(), n = FG.NOTES.filter(function (x) { return x[1].indexOf(me) >= 0 && (x[0] === 'plan' ? t.plan !== G.turn || F.last === 'plan' && F.at === k : !t[x[0]] || F.last === x[0] && F.at === k) && x[2](); })[0]; if (!n) return '';
   if (F.last !== n[0] || F.at !== k) { t[n[0]] = G.turn; F.last = n[0]; F.at = k; }   // a line stays until something happens
   if (n[4]) document.querySelectorAll(n[4]).forEach(function (e) { e.classList.add('ckring'); });

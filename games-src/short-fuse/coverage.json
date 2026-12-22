@@ -1151,37 +1151,42 @@
     {
      "what": "Job cards 68, 69, 70",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test game/x-test.js x2-1 x2-8 x2-14"
     },
     {
      "what": "Tracking sheet for job 68 (13 two-box rows)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "our own grid, same counts; test game/x-test.js x2-1 x2-2"
     },
     {
      "what": "Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "our own grid, same counts; test game/x-test.js x2-8 x2-11"
     },
     {
      "what": "Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "our own map, same counts; test game/x-test.js x2-14"
     },
     {
      "what": "Pencil (players supply)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "the page ticks the boxes you choose; test game/x-test.js x2-3"
     }
    ],
    "rules": [
@@ -1189,104 +1194,104 @@
      "rule": "68 set-up: wire mix",
      "change": "1 red, 4 yellow; a shared grid of 13 rows of two boxes (each blue value twice, two boxes for yellow pairs)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-1",
      "source": "BOOK"
     },
     {
      "rule": "68: a cut has no side effect",
      "change": "After each cut pair, one box of that value must be ticked (cutter chooses which); a four-wire solo ticks both",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-3 x2-4",
      "source": "BOOK"
     },
     {
      "rule": "68: the dial moves only on misses",
      "change": "A completed row forces its printed effect: 6 rows push the dial on one step, 6 pull it back one, 1 row does nothing",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-2 x2-5 x2-6",
      "source": "BOOK"
     },
     {
      "rule": "68: the dial may not be turned past its start by the rewind card",
      "change": "Being pushed back past the starting space also loses (as does reaching the end)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-7",
      "source": "BOOK"
     },
     {
      "rule": "69 set-up: wire mix",
      "change": "1 red, 2 yellow; five rows of five boxes holding each blue pair once or twice and the yellow pair",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-8",
      "source": "BOOK"
     },
     {
      "rule": "Any value you hold may be cut",
      "change": "69: only a value that is the left-most unticked box of some row may be cut",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-9",
      "source": "BOOK"
     },
     {
      "rule": "69: solo cut",
      "change": "A four-wire solo ticks both boxes even if only one is open; at least one must be open",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-10",
      "source": "BOOK"
     },
     {
      "rule": "69: finishing a row",
      "change": "Makes one break cup usable; one cup is usable from the start",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-11",
      "source": "BOOK"
     },
     {
      "rule": "69/70: you must act",
      "change": "At the start of your turn you may spend a usable cup to pass and name the next player; with no legal cut and no cup the dial advances 1",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-12 x2-13",
      "source": "BOOK"
     },
     {
      "rule": "70 set-up",
      "change": "1 red, 4 yellow; a map of 13 two-box nodes around a start square. After the opening tokens, the first player and the next two each draw one link from the start to a node",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-14 x2-15",
      "source": "BOOK"
     },
     {
      "rule": "Any value you hold may be cut",
      "change": "70: only values written in a node linked to the start (directly or through finished nodes); order inside a node is free",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-16",
      "source": "BOOK"
     },
     {
      "rule": "70: finishing a node",
      "change": "The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-17",
      "source": "BOOK"
     },
     {
      "rule": "70: solo cut of four",
      "change": "Both boxes of that value must be reachable",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x2-18",
      "source": "BOOK"
     }
    ]
@@ -1300,16 +1305,18 @@
     {
      "what": "Job card 71",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test game/x-test.js x3-1"
     },
     {
      "what": "Heart-shaped position tokens",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test game/x-test.js x3-3"
     }
    ],
    "rules": [
@@ -1317,57 +1324,59 @@
      "rule": "2 to 5 players",
      "change": "Exactly 2 players (two stands each)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x3-1",
      "source": "BOOK"
     },
     {
      "rule": "Wire mix and deal",
      "change": "All blue, 1 red, 4 yellow; the yellows are dealt first, one face down to each stand",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x3-2",
      "source": "BOOK"
     },
     {
      "rule": "Set-up",
      "change": "Each player puts their token beside one of their own stands",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x3-3",
      "source": "BOOK"
     },
     {
      "rule": "Equipment count equals player count",
      "change": "A real couple takes 1 or 2 cards picked by the digits of their years together (0 or a repeated digit: free choice of the second); others take 1 at random",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "game/x-test.js x3-4 x3-5",
+     "source": "BOOK",
+     "note": "the second card is picked from the numbered base cards"
     },
     {
      "rule": "Dual cut may target any teammate wire",
      "change": "Only a wire on the partner stand that carries the partner token; your own matching wire may come from either stand",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x3-6 x3-7",
      "source": "BOOK"
     },
     {
      "rule": "End of turn",
      "change": "You may move your own token to your other stand, without any communication",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x3-8",
      "source": "BOOK"
     },
     {
      "rule": "Misses",
      "change": "If you notice you cut on a stand without the token, the dial advances 1",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "ours",
+     "test": "game/x-test.js x3-6",
+     "source": "BOOK",
+     "note": "the page does not let you point at a stand without the heart, so the slip and its fuse step cannot happen"
     }
    ]
   },
