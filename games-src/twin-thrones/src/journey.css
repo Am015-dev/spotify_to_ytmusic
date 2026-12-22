@@ -1,0 +1,6 @@
+/* the journey map in this game's paper, wood and gold */
+.gxc.gxj-on{--gxj-card:#f7ecd0;--gxj-ink:#2b1d0e;--gxj-dim:#5d4a30;--gxj-line:#dcc79a;--gxj-go:#1d5a9e;--gxj-road:#e2cda0;--gxj-road-edge:#8f6d42;--gxj-walk:#f2b52c;--gxj-walk-edge:#a86f0c;--gxj-ahead:#8f6d42;--gxj-next:#2f74c0;--gxj-done:#3f8f55;--gxj-head:#2b1a12;--gxj-title:Georgia,"Times New Roman",serif}
+.gxj-on .gxj-lv{background:#4a3020}
+.gxj-on .gxj-puck.next .rim{fill:#163f6e}.gxj-on .gxj-puck.next .in{fill:#4f92da}
+.gxc.gxj-on .gxj-row .tt-mon{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px}.tt-mon svg{width:150px;height:150px}
+.tt-face{display:block;width:100%;height:100%;border-radius:inherit;background:#f0c9a8 50% 0/92% auto no-repeat}

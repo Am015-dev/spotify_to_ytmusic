@@ -184,6 +184,10 @@
 
   // after a game: what came of it, on the map; a first win ends with my piece walking on. Resolves next | map | retry | easier
   GXJ.result = function (r) {
+    if (!J().afterStop) return result(r);
+    return Promise.resolve().then(function () { return J().afterStop(r.def, r); }).catch(function () { }).then(function () { return result(r); });
+  };
+  function result(r) {
     var list = A.chapters(), i = list.indexOf(A.byId(r.def.id)), c = list[i], n = i + 2, last = i === list.length - 1, rw = reward({ unlock: r.unlocks });
     GXJ.map({ at: i });
     return new Promise(function (done) {
@@ -196,7 +200,7 @@
       if (!last || !r.won) b.push(btn('gxj-sec', 'Map', pick('map')));
       sheet(r.won ? 'Stop done' : 'Stop lost', h, b);
     });
-  };
+  }
 
   if (root && root.addEventListener) root.addEventListener('resize', function () {
     if (!W || !W.svg.isConnected || !SHOWN || (SHOWN.w === root.innerWidth && SHOWN.h === root.innerHeight) || W.map.parentNode.querySelector('.gxj-scrim')) return;
