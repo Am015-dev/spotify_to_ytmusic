@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-22",
+  "game": "meadowfold",
+  "title": "Meadowfold: new look and a journey",
+  "items": [
+   "New table on phone and computer",
+   "A journey of 20 stops, from easy to hard"
+  ],
+  "check": "Start the journey"
+ },
+ {
   "date": "2026-12-19",
   "game": "crown",
   "title": "Crown City Smash: readable text",

@@ -22,7 +22,7 @@ const GAMES = {
   'perch-and-plume': { start: ['Quick game', '[data-go]'], pass: ['Keep', 'Got it', 'Play a bird', 'Continue'], card: '#hand .bc', key: e => e.getAttribute('aria-label'), can: '#hand .bc', lift: '.sel', sig: G => [G.round, G.turn, G.cur], mine: G => G.cur === 0 && G.phase === 'play' },
   'ochre-horizon': { start: ['Play', '[data-do="start"]'], pass: ['[data-corp]', 'Keep', 'Got it', 'Buy', 'Start', 'OK', 'Go on'], card: '#hand .card', key: e => e.dataset.card, can: '#hand .card.can', lift: '.sel', lay: ['[data-play]'], sig: G => [G.gen, G.turn], mine: G => G.phase === 'action' && G.turn === 0 && !G.pending },
   'short-fuse': { start: ['Play', 'Go'], pass: ['Got it', '#mine .tile.glow', 'Continue', 'OK'], card: '#mine .tile', key: e => e.dataset.k || e.getAttribute('aria-label'), can: '#mine .tile', lift: '.sel', sig: G => [G.turn, G.cur], mine: G => G.phase === 'play' && G.cur === 0 },
-  'eternal-decks': { start: ['Quick game'], pass: ['Got it', 'Go on'], card: '[data-hand]', key: e => e.dataset.hand, can: '[data-hand]:not(.on)', lift: '.on', sig: G => G.turn, mine: G => G.cur === 0 },
+  'eternal-decks': { start: ['.edj [data-go="quick"]'], pass: ['Got it', 'Go on'], card: '[data-hand]', key: e => e.dataset.hand, can: '[data-hand]:not(.on)', lift: '.on', lay: ['.slot.tgt'], sig: G => G.turn, mine: G => G.cur === 0 },
   'tidewake': { start: ['#quickgo', '#startbtn'], pass: ['Roll', '[data-startok]', 'Got it', 'Start'], card: '.ps-tiles .pt', key: e => e.dataset.t, can: 'button.pt:not(.sel)', lift: '.sel', sig: G => [G.turn, G.cur], mine: G => G.phase !== 'setup' && !G.q },
   'twin-thrones': { none: 'no hand: every card is taken from the shared layout' },
 };
