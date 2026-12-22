@@ -82,11 +82,11 @@ Things and rules: how many are in with the published number and function. A box 
 | final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
 | final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
 | final-approach | Rough Air | 0 of 42 | 0 of 23 | 0 | 0 | 63 | 2 | not started |
-| sands-of-qamar | The base game | 17 of 26 | 38 of 41 | 6 | 6 | 0 | 0 | incomplete |
-| sands-of-qamar | Three more djinns (promo cards) | 0 of 4 | 2 of 4 | 5 | 0 | 0 | 1 | incomplete |
-| sands-of-qamar | The Crafters | 13 of 21 | 6 of 18 | 19 | 1 | 0 | 0 | incomplete |
-| sands-of-qamar | The Cutpurses (mini box) | 0 of 3 | 1 of 17 | 17 | 0 | 2 | 0 | incomplete |
-| sands-of-qamar | Wonder Cities | 6 of 32 | 6 of 20 | 9 | 2 | 29 | 0 | incomplete |
+| sands-of-qamar | The base game | 22 of 26 | 39 of 41 | 0 | 6 | 0 | 0 | incomplete |
+| sands-of-qamar | Three more djinns (promo cards) | 3 of 4 | 4 of 4 | 0 | 0 | 0 | 1 | incomplete |
+| sands-of-qamar | The Crafters | 20 of 21 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
+| sands-of-qamar | The Cutpurses (mini box) | 3 of 3 | 17 of 18 | 0 | 1 | 0 | 0 | incomplete |
+| sands-of-qamar | Wonder Cities | 28 of 32 | 21 of 22 | 0 | 3 | 0 | 2 | incomplete |
 | gloamwar | The base game | 45 of 46 | 87 of 88 | 1 | 1 | 0 | 0 | incomplete |
 | gloamwar | The old oak (small set) | 2 of 2 | 5 of 6 | 0 | 0 | 1 | 0 | incomplete |
 | gloamwar | Keepers of the lamps | 14 of 14 | 25 of 26 | 1 | 0 | 0 | 0 | incomplete |
