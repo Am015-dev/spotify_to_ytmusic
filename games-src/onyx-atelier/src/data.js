@@ -80,7 +80,7 @@ var OD = {
     win: 'You win at the end of your turn with 20 points, or 10 crowns, or 10 points on jewels of one colour.',
     take: 'Take 1 to 3 gems or pearls in one straight line: touching, no gaps, never gold.',
     takeFav: 'Taking 3 gems of one colour, or 2 pearls, gives your rival a Favour.',
-    buy: 'Buy a jewel by paying its gems. Gold pays for any one gem or pearl you are missing.',
+    buy: 'Buy a jewel by paying its gems. Each gold pays for any one gem or pearl.',
     bonus: 'Each jewel you own makes its colour cheaper for the rest of the game.',
     keep: 'Keep a jewel: take 1 gold and hold any jewel for later. You can keep 3 at most.',
     fav: 'Before your move, spend a Favour to take any one gem or pearl from the board, never gold.',

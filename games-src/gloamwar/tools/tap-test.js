@@ -1,7 +1,7 @@
 // Real touches on a phone during a war: every place on the map answers, the plan's headline opens the plan. node tools/tap-test.js
 const { chromium } = require('playwright'), path = require('path');
 (async () => {
-  const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 402, height: 724 }, isMobile: true, hasTouch: true })).newPage(); let bad = 0; const ok = (c, t) => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + t); };
+  const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), p = await (await b.newContext({ viewport: { width: 402, height: 724 }, isMobile: true, hasTouch: true })).newPage(); let bad = 0; const ok = (c, t) => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + t); };
   p.on('pageerror', e => ok(false, 'page error ' + e.message));
   await p.goto('file://' + path.join(__dirname, '..', 'gloamwar.html') + '?dirclock=8'); await p.waitForTimeout(800);
   await p.tap('#shortB'); await p.waitForTimeout(500); await p.tap('#warGo'); await p.waitForTimeout(500); await p.tap('#t2roll');

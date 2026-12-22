@@ -213,7 +213,7 @@ var UI = (function () {
       if (ob) { ob.style.top = Math.round(bar.getBoundingClientRect().top + 6) + 'px'; ob.style.left = '76px'; ob.style.transform = 'none'; ob.style.maxWidth = '30vw'; } return;
     }
     var SIDE = 132, BW = 16, cell = 0, ch = 0, dk = 36, cwMax = (W - dk - 25) / 5, fr = free - 22;
-    if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 41; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c === 41 && ch >= 67) { cell = c; break; } }
+    if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 40; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c <= 41 && ch >= 66) { cell = c; break; } }
     app.classList.toggle('tbl', !!cell);
     if (cell) { var cw = Math.min(cwMax, ch / 1.14); ch = Math.min(ch, cw * 1.36); put(cell, cw, ch, dk, Math.max(5, Math.min(12, (fr - 5 * cell - BW - 3 * ch) / 3))); }
     else {
