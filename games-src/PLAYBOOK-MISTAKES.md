@@ -69,6 +69,9 @@ Hide the text: it must still look like people at a table.
 4.7 Secondary things (log, rules, scores, settings) are windows that open and close. No dashboard of boxes and tabs instead of a table.
 4.8 No decoration that competes with pieces: no glow on everything, no purple gradients, no dark text on strong colour.
 
+Copy from: twin-thrones quick game. Each rival move is named, the card lifts, travels to the rival's mat, then the coins move, one after
+the other. It still fails 4.5: the rival runs on without a tap.
+
 ## 5. One set of numbers (replaces all others)
 | | Value |
 |---|---|
