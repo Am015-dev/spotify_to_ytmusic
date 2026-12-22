@@ -26,7 +26,7 @@ function layoutVars() {
 function renderBar() {
   const bs = $('#barstat'); if (!bs) return; bs.innerHTML = '';
   if (G && UI.started) {
-    bs.append(h('span', diveLabel() + (UI.mode === 'descent' ? '' : ' · attempt ' + G.att)));
+    bs.append(h('span', diveLabel() + (UI.mode === 'descent' ? '' : campOn() ? ' · try ' + G.att + ' of ' + campTanks() : ' · attempt ' + G.att)));
     if (G.distress) bs.append(h('span', { html: KIT.flareSVG({ size: 20, on: true }), title: 'The flare is lit' }));
     if (G.clock) { const t = h('span.tm' + (UI.clockLeft != null && UI.clockLeft < 20 ? '.low' : ''), clockText()); t.id = 'clk'; bs.append(t); }
   }
@@ -117,7 +117,7 @@ function tableGeo() {
   const T = $('#table'), bd = $('#bd'); if (!T) return null;
   const W = T.clientWidth || 360, H = T.clientHeight || 400, n = G.np, k = n - 1, ph = isPh(), wide = W >= 1000, flat = W > H * 1.9 && H < 420, low = wide && !flat && H < 600, short = document.documentElement.classList.contains('ph-short');
   const drone = G.players.findIndex(p => p.helper), from = Math.max(0, viewSeat()), list = seatsClockwise(from), dIdx = list.indexOf(drone);
-  const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0) + (LD.noJobs(G.mission) ? (wide ? 44 : 60) : 0), small = flat || short;
+  const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0) + (oneRule() ? (wide ? 44 : 60) : 0), small = flat || short;
   const TW = wide ? Math.min(Math.round(W * .94), 1640) : W;   // the wooden table's width (#tbl)
   const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((wide ? 520 : W - 16) / 7) - 4)), droneW = Math.min(W - 8, dw * 7 + 60), dh = (wide ? 66 : 58) + Math.round(dw * 1.4) + 14;
   const stack = dIdx >= 0 && !wide && !flat;      // a phone with the drone: its rows lie across the top, the other diver sits beside the mat
@@ -345,7 +345,7 @@ function actModel(v) {
     case 'distress': {
       if (!must) { M.p = who === 'You' ? 'Use the flare?' : who + ' decides on the flare…'; return M; }
       M.cls = 'mine'; const lit = G.distress;
-      M.p = lit ? 'Pass cards again?' : 'Flare: all pass a card, costs an attempt.';
+      M.p = lit ? 'Pass cards again?' : campOn() ? 'Flare: all pass a card, the dive counts one more try.' : 'Flare: all pass a card, costs an attempt.';
       btn(lit ? 'No passing' : 'No flare', 'dist', { on: false, cls: 'alt' });
       const two = G.hn === 2; if (two) btn(lit ? 'Pass a card' : 'Light it', 'dist', { on: true, dir: 1, cls: 'alt' });
       else { btn('Pass left', 'dist', { on: true, dir: 1, cls: 'alt' }); btn('Pass right', 'dist', { on: true, dir: -1, cls: 'alt' }); }

@@ -11,7 +11,7 @@
     try { GXH.setEnabled(false); } catch (e) { }
     try { GX.close(); } catch (e) { }
     GXS.seed(seed);
-    Object.assign(UI, { mode: 'solo', camp: null, info: false, stats: false, rules: false, build: null, draft: {}, pass: null, sel: null, sugCache: null, autoSetup: false, advOpen: false, hints: false, hold: null, holdK: [], paused: false });
+    Object.assign(UI, { mode: 'solo', camp: null, info: false, stats: false, build: null, draft: {}, pass: null, sel: null, sugCache: null, autoSetup: false, advOpen: false, hints: false, hold: null, holdK: [], paused: false });
     newGame({ fac: [0, 1], players: [{ human: true }, { human: false, lvl: 'normal' }], squads: [[{ p: 'kael', u: ['u_plasma'] }], [{ p: 'slate', u: [] }]], ex: { noRocks: true }, seed: seed });
     while (G.phase === 'ask' && G.q && G.q.key === 'deploy' && G.round === 0) { var q = G.q; resolveAsk(q.opts[Math.floor(q.opts.length / 2)].k); if (G.q && G.q.kid === q.kid) break; }
     resetGuide(); flowReset(); try { BF.seenBrief = G.seed; PHN.briefSeen = G.seed; } catch (e) { } try { BF.hideBan(); } catch (e) { }
@@ -60,7 +60,7 @@
     setup: function () {
       try { GXH.setEnabled(false); } catch (e) { } try { GX.close(); } catch (e) { }
       GXS.seed(9);
-      Object.assign(UI, { mode: 'solo', camp: null, info: false, stats: false, rules: false, build: null, draft: {}, pass: null, sel: null, sugCache: null, autoSetup: false, advOpen: false, hints: false, hold: null, holdK: [], paused: false });
+      Object.assign(UI, { mode: 'solo', camp: null, info: false, stats: false, build: null, draft: {}, pass: null, sel: null, sugCache: null, autoSetup: false, advOpen: false, hints: false, hold: null, holdK: [], paused: false });
       newGame({ fac: [0, 1], players: [{ human: true }, { human: false, lvl: 'normal' }], squads: ART_SQ.map(function (a) { return a.map(function (x) { return { p: x.p, u: [] }; }); }), ex: { noRocks: true }, seed: 9 });
       UI.radio = { r: G.round, side: 0, who: 'Kael', t: 'Form up on me.' };
       try { BF.seenBrief = G.seed; PHN.briefSeen = G.seed; } catch (e) { } try { BF.hideBan(); } catch (e) { }

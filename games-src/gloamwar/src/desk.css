@@ -309,3 +309,5 @@ html body.gwp #dkSide button { background: #3a2110; border-color: #c99a55; color
 #dkObj { align-self: end; } @media (orientation: portrait) { html body.gwp.dkfull #phSheet:has(.t2hds) { gap: 4px; } html body.gwp #t2tray #t2wbox { height: 42px !important; } html body.gwp #t2tray #t2cup { min-height: 42px; } }
 @media (orientation: portrait) { html body.gwp.dkfull.trow #t2tray { display: none !important; } html body.dkfull.trow #phSheet #dkTroop { flex-wrap: nowrap; gap: 2px; } html body.dkfull.trow #dkTroop .trf { flex: 0 1 40px; min-width: 0; } #dkTroop .trf svg { width: 40px; margin: 0 -8px; } #dkTroop .trf:has(b) { flex-basis: 49px !important; } }
 html body.gwp #phSheet > #dkSide { z-index: 60 !important; } html body.gwp #t2mat { z-index: 1 !important; }
+@media (orientation: portrait) { #dkObj { align-self: stretch !important; } html body.gwp.dkfull.dirshot #phFoot { position: absolute; right: 12px; bottom: calc(56px + var(--sab, 0px)); min-height: 0; } html body.gwp.dkfull.dirshot #t2tray .t2rvrow.show { justify-content: flex-start; } #phFoot button { min-height: 40px; } }
+body.dkwhole #t2undo { display: none !important; }

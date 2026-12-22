@@ -41,6 +41,7 @@ function schedule() {
   if (G.phase === 'over') return;
   try { autoSave(); } catch (e) { }
   if (UI.busy) return;
+  if (window.GXR && GXR.isOpen()) return;   // rivals wait while the rules book is open
   if (isClient()) { try { coachCheck(); } catch (e) { } return; }
   if (UI.cards.length && !NET.on) return;
   const ai = KK.pending(G).filter(s => G.players[s].ai);

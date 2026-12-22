@@ -149,7 +149,7 @@
     "aiLevel": "easy",
     "skill": [
      0,
-     0.19,
+     0.21,
      0.39
     ],
     "ai": {
@@ -279,7 +279,7 @@
     "aiLevel": "easy",
     "skill": [
      0,
-     0.29,
+     0.24,
      0.47
     ],
     "ai": {
@@ -690,8 +690,8 @@
     "aiLevel": "normal",
     "skill": [
      0.34,
-     0.53,
-     0.69
+     0.52,
+     0.73
     ],
     "ai": {
      "tok": 0.25,
@@ -763,7 +763,7 @@
     "aiLevel": "normal",
     "skill": [
      0.32,
-     0.5,
+     0.46,
      0.66
     ],
     "ai": {
@@ -1110,8 +1110,8 @@
     "aiLevel": "hard",
     "skill": [
      0.5,
-     0.66,
-     0.82
+     0.67,
+     0.88
     ],
     "ai": {
      "fav": 1.6,
@@ -1181,8 +1181,8 @@
     "personality": "Counts crowns, and nothing else.",
     "aiLevel": "hard",
     "skill": [
-     0.37,
-     0.53,
+     0.31,
+     0.46,
      0.7
     ],
     "ai": {
