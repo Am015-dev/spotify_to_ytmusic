@@ -310,3 +310,7 @@ html.ph #stage .srow:has(.pod:nth-child(4)) .sav{display:none}
 html.ph #stage .srow:has(.pod:nth-child(4)) .snm{padding:3px 7px}
 html.ph #stage .srow:has(.pod:nth-child(4)) .slab{font-size:14px;padding:2px 3px;max-width:100%}
 .btn.gxt-menu{flex-direction:column}
+
+/* setup: the two printed variants; the third table has a covered dish for a face */
+.variants{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.variants .chipb{width:auto;min-height:44px;padding:6px 14px;font-size:16px}.variants .sm{flex:1 0 100%;margin:0;font-size:16px}
+.thirdav{display:grid;place-items:center;width:100%;height:100%}.thirdav>*{max-width:90%;max-height:90%}
