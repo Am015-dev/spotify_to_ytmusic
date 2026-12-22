@@ -53,7 +53,6 @@ function buildRules() {
     'The ring shows where you would score now. The box under the buttons shows your explosion chance.',
     'The small cauldrons at the top are the other players. Tap one to watch it. Hot-seat passes the device between players. Online, everybody brews at once.',
     'The lightbulb gives a hint for right now. The Menu turns tips on or off.'])));
-  root.appendChild(h('p.sm', 'Cauldron Fair is an original game.'));
   return root;
 }
 // the card reference: every chip, book, fortune card, the track

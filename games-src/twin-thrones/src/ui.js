@@ -679,6 +679,7 @@ var TT_TEST = {};
   function rulesRender() {
     var h = '<div class="mrow"><button class="btn alt gxst-q" data-practise="1">Practise one rule</button></div><h3>Quick rules</h3><ol class="qr">'; QUICK.forEach(function (t) { h += '<li>' + t + '</li>'; });
     h += '</ol><h3>All the rules</h3>'; FULL.forEach(function (sec) { h += '<section class="rsec"><h4>' + sec[0] + '</h4><ul>'; sec[1].forEach(function (t) { h += '<li>' + t + '</li>'; }); h += '</ul></section>'; });
+    h += '<section class="rsec"><h4>What is left out</h4><ul><li>This is the base game, complete: 73 cards, 12 wonders, 10 tokens.</li><li>The two published expansions (one with gods, one with a senate) are not in.</li><li>Names, pictures and story are ours.</li></ul></section>';
     $('rulesbox').innerHTML = h;
   }
 

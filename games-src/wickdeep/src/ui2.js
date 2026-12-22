@@ -74,18 +74,7 @@ function renderBar() {
   $('roundc').textContent = G.round;
   $('els').innerHTML = E.EL.map(function (e) { var s = G.el[e]; return '<button type="button" class="el s' + s + '" style="color:' + ELC[e] + '" data-el="' + e + '" aria-label="' + D.EL_NAME[e] + (s === 2 ? ' strong' : s === 1 ? ' fading' : ' off') + '">' + artImg('el', e) + '</button>'; }).join('');
 }
-function renderOrder() {
-  var o = $('order'); o.innerHTML = '';
-  var list = G.phase === 'turns' || G.phase === 'endround' ? G.order : E.liveHeroes(G).map(function (f) { return { id: f.id, init: G.sel[f.id] ? (f.lrest ? 99 : '✓') : '?' }; });
-  list.forEach(function (x, i) {
-    var d = document.createElement('div'), f = x.id ? E.fig(G, x.id) : null;
-    d.className = 'ord' + (x.mt ? ' mon' : '') + (G.phase === 'turns' && i === G.ti ? ' now' : '') + (G.phase === 'turns' && i < G.ti ? ' done' : '');
-    var tile = x.mt ? (D.MON[x.mt] ? D.MON[x.mt].tile : D.BOSS[x.mt].tile) : figTile(f);
-    d.appendChild(tileCanvas(tile, x.mt && D.BOSS[x.mt] ? 'rgba(160,30,20,.25)' : ''));
-    var b = document.createElement('b'); b.textContent = x.init; d.appendChild(b);
-    o.appendChild(d);
-  });
-}
+function renderOrder() { if (G) TURN.order(); }
 function goalLine() {
   var sc = D.SCEN[G.sc], g = sc.goal;
   if (g.t === 'survive') return 'Hold ' + Math.min(G.round, g.n) + '/' + g.n;
@@ -135,9 +124,16 @@ function computeGlow() {
     else if (at && f) E.attackTargets(G, f, at).forEach(function (t) { UI.glow[t.pos] = 'atk'; });
   }
   if (dt0) { var bd = 1e9; Object.keys(UI.glow).forEach(function (k) { if (UI.glow[k] === 'mv') { var d = k === dt0.k ? -1 : E.dist(k, dt0.k); if (d < bd) { bd = d; UI.doorBest = k; } } }); }
+  TURN.glow();
+}
+// what a blow is made of before the modifier card: items, lasting bonuses and poison counted, shield less pierce, one card or two
+function hitSum(f, t, a) {
+  var bonus = function (k) { var v = 0; (f.armed || []).forEach(function (x) { if (x.k === k) v += x.v; }); (f.pers || []).forEach(function (p) { if (p.k === k && p.n > 0) v += p.v; }); return v; };
+  var adv = !!f.cond.str || !!a.adv || bonus('adv') > 0, dis = !!f.cond.mud || !!(a.r && E.dist(f.pos, t.pos) === 1);
+  return { base: a.v + bonus('atk') + (t.cond.poi ? 1 : 0), sh: Math.max(0, E.shieldOf(G, t) - (a.pierce || 0) - bonus('prc')), mode: adv === dis ? 0 : adv ? 1 : -1 };
 }
 function previewHit(f, t, a) {
-  var base = a.v + (t.cond.poi ? 1 : 0), sh = Math.max(0, E.shieldOf(G, t) - (a.pierce || 0)), d = Math.max(0, base - sh);
+  var h = hitSum(f, t, a), d = Math.max(0, h.base - h.sh);
   return { txt: d >= t.hp ? 'KO?' : '−' + d, kill: d >= t.hp };
 }
 
@@ -151,7 +147,7 @@ function setPrompt(text, btns) {
 function renderDock() {
   // a hero/foe info card never replaces the prompt or its buttons: they stay, info goes in the tray with a Close button
   var pk = (UI.insp && !UI.insp.lesson && !UI.busy && G && !G.done) ? UI.insp : null; if (pk) UI.insp = null;
-  renderDock0(); restCards();
+  renderDock0(); if (!pk) TURN.dock(); restCards();
   var lb = $('lesson');
   if (lb) { lb.innerHTML = ''; var ls = UI.insp && UI.insp.lesson && !UI.busy && G && !G.done ? UI.insp : null; lb.hidden = !ls; if (ls) { var lt = document.createElement('div'); lt.className = 'lt'; lt.innerHTML = '<span class="lh">' + esc(ls.t) + '</span>' + ls.h; lb.appendChild(lt); var lx = document.createElement('button'); lx.type = 'button'; lx.className = 'btn go'; lx.id = 'inspx'; lx.textContent = 'Got it'; lx.addEventListener('click', closeInsp); lb.appendChild(lx); } }
   if (pk && !UI.insp && !UI.busy && G && !G.done) {
@@ -159,6 +155,7 @@ function renderDock() {
     var d = document.createElement('div'); d.className = 'inspd'; d.innerHTML = '<h4 class="it">' + esc(pk.t) + '</h4>' + pk.h; tr.appendChild(d);
     var x = document.createElement('button'); x.type = 'button'; x.className = 'btn'; x.id = 'inspx'; x.textContent = 'Close'; x.addEventListener('click', closeInsp); $('pbtns').appendChild(x);
   } else if (pk) UI.insp = pk;
+  if (G && G.phase === 'select' && !UI.busy) renderOrder();   // the row moves with every card I pick
 }
 function renderDock0() {
   var tray = $('tray'); tray.innerHTML = ''; tray.className = '';
@@ -179,7 +176,7 @@ function renderDock0() {
     case 'start': setPrompt(H.n + ': tap a glowing start hex', []); return;
     case 'push': setPrompt(H.n + ': ' + (A.dir > 0 ? 'push' : 'pull') + ' ' + figName(E.fig(G, A.t)) + ' (' + A.n + '): tap a glowing hex', []); return;
     case 'consume': setPrompt(H.n + ': use ' + D.EL_NAME[A.e] + ' for ' + bonusWord(A.b) + '?', [{ t: 'Use', cls: 'go', fn: function () { doMove({ t: 'consume' }); } }, { t: 'No', fn: function () { doMove({ t: 'noconsume' }); } }]); return;
-    case 'aoe': { var op = A.opts[UI.aoeI || 0] || A.opts[0]; setPrompt(H.n + ': ' + D.AOE[A.a.aoe].n + ' hits ' + op.ids.length + '. Tap a red hex to turn it', [{ t: 'Attack', cls: 'go', fn: function () { doMove({ t: 'aoe', o: A.opts.indexOf(op) }); } }, { t: 'Turn', fn: function () { UI.aoeI = ((UI.aoeI || 0) + 1) % A.opts.length; computeGlow(); draw(); renderDock(); } }, { t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); itemsCol(f); return; }
+    case 'aoe': { var op = A.opts[UI.aoeI || 0] || A.opts[0]; setPrompt(H.n + ': ' + D.AOE[A.a.aoe].n + ' hits ' + op.ids.length + '. Tap a red hex to turn it', [{ t: 'Attack', cls: 'go', fn: function () { doMove({ t: 'aoe', o: A.opts.indexOf(op) }); } }, { t: 'Rotate', fn: function () { UI.aoeI = ((UI.aoeI || 0) + 1) % A.opts.length; computeGlow(); draw(); renderDock(); } }, { t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); itemsCol(f); return; }
     case 'heal': setPrompt('Heal ' + A.a.v + ': tap a friend', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
     case 'summon': setPrompt('Place your ' + D.SUMMON[A.sid].n, [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
     case 'recover': setPrompt('Take one card back', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); A.cs.forEach(function (c) { var el = cardEl(c); el.addEventListener('click', function () { doMove({ t: 'card', c: c }); }); tray.appendChild(el); }); return;
@@ -294,7 +291,7 @@ function dockPlay(f) {
 }
 // while a half is carried out (walking, aiming, the result) the two cards of this turn stay on the table, the half in use marked
 function restCards() {
-  var tr = $('tray'), R = UI.rest; if (!R || !G || (G.done && !UI.busy) || tr.querySelector('.cd,.info,.inspd,.mcardv')) return;
+  var tr = $('tray'), R = UI.rest; if (!R || !G || (G.done && !UI.busy) || tr.querySelector('.cd,.info,.inspd,.mcardv,#mycard,.rtile')) return;
   tr.classList.add('playrow', 'rest');
   R.cs.slice().reverse().forEach(function (c) {
     var el = cardEl(c, { play: { top: 'no', bot: 'no' } }); el.classList.toggle('cur', c === R.cur);
@@ -313,6 +310,7 @@ function itemsCol(f) {
 function onBoardTap(k) {
   if (!G) return;
   if (UI.busy) { UI.quick = true; return; }
+  if (TURN.tap(k)) return;
   var A = G.ask;
   if (A && (A.h === 'move' || A.h === 'summon' || A.h === 'push') && A.hexes.indexOf(k) >= 0) return doMove({ t: 'hex', k: k });
   if (A && A.h === 'start' && G.starts.indexOf(k) >= 0 && !E.figAt(G, k)) return doMove({ t: 'hex', k: k });
@@ -397,13 +395,13 @@ function doMove(mv, auto) {
   var rev = mv.t === 'sel' && mv.cards ? { t: 'sel', id: mv.id, cards: mv.cards.slice().reverse() } : null; // the card tapped first leads: either tap order is legal
   var legal = E.validMoves(G).some(function (x) { var j = JSON.stringify(x); return j === JSON.stringify(mv) || (rev && j === JSON.stringify(rev)); });
   if (!legal) { toast('Not now'); return; }
-  if (!/^(take|block|block2|srest|nosrest|srest-redo)$/.test(mv.t)) UI.foe = null; else if (UI.foe && mv.t === 'take' && !auto) UI.foe.took = G.ask.n;   // my own move clears the marks of the foes' turn
-  UI.view = snapView(); UI.pick = null;
+  if (!/^(take|block|block2|srest|nosrest|srest-redo)$/.test(mv.t) && G.ask.h !== 'place') UI.foe = null; else if (UI.foe && mv.t === 'take' && !auto) UI.foe.took[G.ask.id] = G.ask.n;   // my own move clears the marks of the foes' turn
+  TURN.snap(); UI.view = snapView(); UI.pick = null;
   if (mv.t === 'half') UI.rest = { cs: E.fig(G, G.ask.id).sel.slice(), cur: mv.c, h: mv.h };
   try { E.apply(G, mv); } catch (e) { console.error(e); toast('Oops: ' + e.message); UI.view = null; refresh(); return; }
   var evs = G.ev.splice(0);
   if (mv.t === 'sel' || mv.t === 'lrest') { var hs = E.liveHeroes(G), nx = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (nx >= 0) UI.tab = nx; }
-  save();
+  save(); TURN.played(evs);
   play(evs);
 }
 async function play(evs, again) {
@@ -416,7 +414,7 @@ async function play(evs, again) {
     if (gone()) return;
     var ev = evs[i], t0 = performance.now(), F = UI.foe; UI.prevEv = evs[i - 1] || {}; UI.capMs = 0;
     if (!again) {   // the foes' turn is kept, to show it again
-      if (ev.e === 'mturn') { if (!F) F = UI.foe = { v: copyView(UI.view), evs: [], marks: [] }; F.on = true; F.took = 0; }
+      if (ev.e === 'mturn') { if (!F) F = UI.foe = { v: copyView(UI.view), evs: [], marks: [] }; F.on = true; F.took = {}; }
       else if (F && /^(turn|round|endround)$/.test(ev.e)) F.on = F.skip = false;
       if (F && F.on) { F.evs.push(ev); foeMark(F, ev); }
     }
@@ -427,10 +425,10 @@ async function play(evs, again) {
       await hold(foes && ev.e === 'move' ? 1500 : Math.max(0, UI.capMs - (performance.now() - t0)));   // a foe's piece rests where it stopped
       if (UI.hl) { UI.hl = null; draw(); }
     }
-    if (foes && mode === 'tap' && !UI.skip && !F.took && !instant() && /^(mturn|turn|round|endround)$/.test((evs[i + 1] || { e: G.ask && G.ask.h === 'block' ? '' : 'round' }).e)) await goOn();
+    if (foes && mode === 'tap' && !UI.skip && !Object.keys(F.took).length && !instant() && /^(mturn|turn|round|endround)$/.test((evs[i + 1] || { e: G.ask && /^(block|place)$/.test(G.ask.h) ? '' : 'round' }).e)) await goOn();
   }
   if (gone()) return;
-  UI.busy = UI.skip = UI.replay = false; UI.view = null; UI.actId = null; UI.cap = ''; UI.hl = null; UI.focus = null; UI.quick = false; $('modc').hidden = true; skipRow(false); if (!(G.ask && G.ask.h === 'block')) UI.foeT = null;
+  UI.busy = UI.skip = UI.replay = false; UI.view = null; UI.actId = null; UI.cap = ''; UI.hl = null; UI.focus = null; UI.quick = false; $('modc').hidden = true; skipRow(false); if (!(G.ask && /^(block|place)$/.test(G.ask.h))) UI.foeT = null;
   if (again) { UI.rest = UI.foe && UI.foe.rest; refresh(); return; }
   if (autoTake()) { doMove({ t: 'take' }, true); return; }
   if (UI.foe) UI.foe.rest = UI.rest;
@@ -451,7 +449,7 @@ function foeMark(F, ev) {
 function autoTake() {
   var A = G && !G.done && G.ask; if (!A || A.h !== 'block' || (window.GXST && GXST.active && GXST.active())) return false;
   var f = E.fig(G, A.id), F = UI.foe; if (!f || A.n >= f.hp) return false;
-  return !!(UI.room || (F && F.on && F.took >= A.n));
+  return !!(UI.room || (F && F.on && F.took[A.id] >= A.n));
 }
 function showAgain() {
   var F = UI.foe; if (!F || F.on && G.ask && G.ask.h === 'block' || UI.busy || !G || G.done) return;
@@ -508,7 +506,7 @@ function float(id, text, cls) {
 function modHTML(v) { var cls = v === 'x2' ? 'crit' : v === 'null' ? 'miss' : v > 0 ? 'good' : v < 0 ? 'bad' : ''; var t = v === 'x2' ? '×2' : v === 'null' ? 'MISS' : (v >= 0 ? '+' + v : '' + v); return { cls: cls, t: t }; }
 function logLine(t) { if (UI.replay) return; UI.log = UI.log || []; UI.log.push(t); if (UI.log.length > 300) UI.log.shift(); }
 async function playEv(e) {
-  var v, f;
+  var v, f; await TURN.show(e);
   switch (e.e) {
     case 'mcard': UI.open = UI.open || {}; UI.open[e.type] = e.card; return;
     case 'round': UI.foeT = null; UI.open = {}; renderOrder(); renderBar(); logLine('— Round ' + e.n + ' —'); if (e.n > 1) await say('Round ' + e.n + ' begins: pick your cards'); return;
@@ -542,7 +540,7 @@ async function playEv(e) {
     case 'spawn': case 'summon': if (UI.view && e.f) { UI.view.m[e.id] = Object.assign({}, e.f, { cond: {}, rnd: {} }); } draw(); f = vf(e.id) || E.fig(G, e.id); if (!f || !f.pos) return; if (e.e === 'spawn' && !e.summoned && !e.reinf) await say(figName(f) + ' waits in the dark: ' + f.hp + ' HP', e.id); else await say(figName(f) + ' joins the fight', e.id); return;
     case 'atk': {
       var at = vf(e.a) || E.fig(G, e.a), tg = vf(e.t) || E.fig(G, e.t); if (!at || !tg) return;
-      await say(figName(at) + ' attacks ' + figName(tg), e.a, e.t, { ms: 2300 }); await hold(650);
+      var own = !!$('flipc'); await say(figName(at) + ' attacks ' + figName(tg), e.a, e.t, { ms: own ? 1500 : 2300 }); if (!own) await hold(650);   // I turned this card myself: no waiting for it
       var mc = $('modc'); mc.innerHTML = ''; mc.hidden = false; UI.modSeen = 1;
       var cards = [e.mod].concat(e.other ? [e.other] : []);
       cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'kept: better' : e.dis ? 'kept: worse' : '') : 'not used') + '</small>'; mc.appendChild(d); }); });
@@ -628,3 +626,161 @@ function sfx(n) {
     g.gain.setValueAtTime(P[3] * vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + P[1]); o.start(t); o.stop(t + P[1] + 0.02);
   } catch (e) { }
 }
+
+// ---------- THE TURN IS MINE (G.hands) ----------
+// the order of the round as portraits (picking a card shows where I will stand), my face when my turn comes, undo until something is revealed,
+// my own modifier card, prices of rests and hits, ties of the foes, marks where two heroes fit together. The rules are in engine.js.
+var TURN = (function () {
+  var q = function (s, r) { return (r || document).querySelector(s); }, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var PH = function () { return matchMedia('(max-width:700px)').matches; };
+  var hn = function (f) { return D.HERO[f.cls].n; }, foe = function (t) { return D.MON[t] || D.BOSS[t]; };
+  var mine = function () { return !!(G && G.hands && !G.done && !UI.busy && G.ask && !(UI.insp && !UI.insp.lesson)); };
+  var P_OF = function (cls) { return window.heroPortrait ? heroPortrait(cls) : ''; };
+
+  // ---------- 1. the order of the round ----------
+  // what a foe group can still draw is open knowledge at the table: its 8 cards minus the played ones
+  function foeCards(t) { var d = G.md[t], op = UI.room && window.openFoeCards ? openFoeCards()[t] : null; if (op != null) return [D.MDECK[d.fam][op]];   // the opening rooms show the foes' card before I pick
+    var ids = d.draw.length ? d.draw : d.disc; return ids.map(function (i) { return D.MDECK[d.fam][i]; }).sort(function (a, b) { return a.i - b.i; }); }
+  function typesSeen() { var o = {}; G.figs.forEach(function (f) { if ((f.kind === 'mon' || f.kind === 'boss') && f.pos && f.hp > 0 && G.md[f.type]) o[f.type] = 1; }); return Object.keys(o); }
+  function lead(f) { if (G.sel[f.id]) return f.lrest ? 99 : D.CARD[f.sel[0]].i; var p = UI.sel[f.id] || []; return p.length ? D.CARD[p[0]].i : null; }
+  function shown() { var hs = E.liveHeroes(G), f = hs[UI.tab]; return f && !G.sel[f.id] ? f : hs.filter(function (h) { return !G.sel[h.id]; })[0] || hs[0]; }
+  function rowList() {
+    if (G.phase === 'turns' || G.phase === 'endround') return G.order.map(function (o, i) { return { id: o.id, mt: o.mt, at: o.init, txt: o.init, now: i === G.ti, done: i < G.ti }; }).filter(function (x) { return !x.id || !E.fig(G, x.id).exh || x.now; });
+    var L = E.liveHeroes(G).map(function (f) { var l = lead(f); return { id: f.id, at: l == null ? 100 : l, txt: l == null ? '?' : l, me: f === shown(), set: !!G.sel[f.id] }; });
+    typesSeen().forEach(function (t) { var c = foeCards(t); if (c.length) L.push({ mt: t, at: (c[Math.floor((c.length - 1) / 2)].i + c[Math.ceil((c.length - 1) / 2)].i) / 2, txt: c.length > 1 ? c[0].i + '\u2013' + c[c.length - 1].i : c[0].i, maybe: c.length > 1 }); });
+    return L.sort(function (a, b) { return a.at - b.at; });
+  }
+  function order() {
+    var box = $('order'), L = rowList(); box.innerHTML = ''; box.classList.toggle('many', L.length > 5);
+    L.forEach(function (x) {
+      var f = x.id && E.fig(G, x.id), b = document.createElement('button'), n = f ? hn(f) : foe(x.mt).n; b.type = 'button';
+      b.className = 'ord' + (x.mt ? ' mon' : '') + (x.now ? ' now' : '') + (x.done ? ' done' : '') + (x.me && G.phase === 'select' ? ' me' : '') + (x.maybe ? ' maybe' : ''); if (f) b.style.setProperty('--hc', D.HERO[f.cls].col);
+      b.setAttribute('aria-label', n + (x.txt === '?' ? ': no card chosen yet' : ' acts at ' + x.txt) + (x.now ? ', now' : x.done ? ', done' : ''));
+      b.appendChild(tileCanvas(f ? figTile(f) : foe(x.mt).tile, x.mt && D.BOSS[x.mt] ? 'rgba(160,30,20,.25)' : ''));
+      b.insertAdjacentHTML('beforeend', '<b>' + x.txt + '</b><span>' + esc(n) + '</span>');
+      b.addEventListener('click', function (e) { e.stopPropagation(); if (!G || G.done) return; if (UI.busy) { UI.quick = true; return; } if (f) showFig(f); else foeInfo(x.mt); }); box.appendChild(b);
+    });
+  }
+  function foeInfo(t) {
+    var d = G.md[t], cur = G.phase === 'turns' && d.cur != null ? D.MDECK[d.fam][d.cur] : null, f = shown(), l = f && G.phase === 'select' ? lead(f) : null, w = function (c) { return '<li' + (l != null && c.i < l ? ' class="fast"' : '') + '><b>' + c.i + '</b> ' + esc(foeWords(t, c)) + '</li>'; };
+    showInsp(foe(t).n + (cur ? ' acts at ' + cur.i : (foeCards(t).length > 1 ? ' turns over one of these' : ' acts at ' + foeCards(t)[0].i)), cur ? '<ul class="fcl">' + w(cur) + '</ul>' : '<ul class="fcl">' + foeCards(t).map(w).join('') + '</ul>' + (l != null ? '<p>Red: faster than your ' + l + '.</p>' : ''));
+  }
+  // where I would stand with the card that leads
+  function standLine(f) {
+    var l = lead(f); if (l == null) return ''; var a = [], b = [], c = [];
+    typesSeen().forEach(function (t) { var cs = foeCards(t), n = cs.filter(function (x) { return x.i < l; }).length / (cs.length || 1); (n >= 0.625 ? a : n <= 0.375 ? b : c).push(foe(t).n); });
+    if (!a.length && !b.length && !c.length) return hn(f) + ' acts at ' + l + '.';
+    return 'At ' + l + '.' + (a.length ? ' Likely before you: ' + a.join(', ') + '.' : '') + (c.length ? ' Even chance: ' + c.join(', ') + '.' : '') + (b.length ? ' Likely after: ' + b.join(', ') + '.' : '');
+  }
+
+  // ---------- 5. two heroes fit together ----------
+  function uses(c) { var C = D.CARD[c]; return E.parse(C.top).concat(E.parse(C.bot)).map(function (a) { return a.use && a.use.e; }).filter(Boolean); }
+  function makes(c) { var C = D.CARD[c]; return E.parse(C.top).concat(E.parse(C.bot)).map(function (a) { return a.t === 'infuse' && a.e; }).filter(Boolean); }
+  function plan(f) { return f.exh || f.lrest ? [] : G.phase === 'select' && !G.sel[f.id] ? UI.sel[f.id] || [] : (f.sel || []).filter(function (c) { return !(G.act && G.act.id === f.id && G.act.used.indexOf(c) >= 0); }); }
+  function meets(want, have) { return want.filter(function (e) { return e === 'any' ? have.length : have.indexOf(e) >= 0 || have.indexOf('any') >= 0; })[0]; }
+  function fit(f, c) {
+    var r = null; E.liveHeroes(G).forEach(function (o) {
+      if (o === f || r) return; var p = plan(o), mk = [].concat.apply([], p.map(makes)), us = [].concat.apply([], p.map(uses)), e = meets(uses(c), mk);
+      if (e) r = { o: o, t: 'Can use the ' + D.EL_NAME[e === 'any' ? mk[0] : e] + ' that ' + hn(o) + ' can make' }; else if ((e = meets(us, makes(c)))) r = { o: o, t: 'Can make ' + D.EL_NAME[e === 'any' ? makes(c)[0] : e] + ' for ' + hn(o) };
+    }); return r;
+  }
+  function markCards(f) { all('#tray .cd[data-c]').forEach(function (c) { var m = fit(f, c.dataset.c); if (!m) return; var i = document.createElement('i'); i.className = 'fitm'; i.title = m.t; i.style.backgroundImage = 'url(' + P_OF(m.o.cls) + ')'; c.appendChild(i); c.setAttribute('aria-label', (c.getAttribute('aria-label') || D.CARD[c.dataset.c].n) + '. ' + m.t); }); }
+  // where I shove a foe or let it stop: a partner's face on the hexes he can strike this round
+  function markHexes() {
+    var A = mine() && G.ask; if (!A || A.h !== 'push') return;
+    E.liveHeroes(G).forEach(function (o) { if (o.id === A.id || o.acted || !o.pos) return; all('#hot .hot').forEach(function (h) { if (E.dist(h.dataset.k, o.pos) !== 1 || h.querySelector('.fitm')) return; var i = document.createElement('i'); i.className = 'fitm'; i.title = 'Next to ' + hn(o) + ', who still acts this round'; i.style.backgroundImage = 'url(' + P_OF(o.cls) + ')'; h.appendChild(i); }); });
+  }
+
+  // ---------- 2. undo until something is revealed ----------
+  var OPEN = /^(atk|door|reveal|mcard|mturn|spawn|treasure|srest|round|endround|over|exh)$/; UI.undo = [];
+  function snap() { UI.snap = G.hands ? { g: JSON.stringify(G), rs: G.rs, rest: UI.rest } : null; }
+  function played(evs) { if (!G.hands) return; if (!UI.snap || UI.snap.rs !== G.rs || evs.some(function (e) { return OPEN.test(e.e); })) UI.undo = []; else UI.undo.push(UI.snap); UI.snap = UI.aim = UI.restA = null; }
+  function undo() { var s = UI.undo.pop(); if (!s || UI.busy) return; G = JSON.parse(s.g); UI.rest = s.rest; UI.pick = UI.aim = UI.restA = null; closeInsp(); var hs = E.liveHeroes(G), i = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (G.ask.h === 'sel' && i >= 0) { UI.tab = i; UI.sel = {}; } save(); sfx('tick'); refresh(); }
+
+  // ---------- 6. prices ----------
+  function rounds(h, d) { var r = 0; while (r < 60) { if (h >= 2) { h -= 2; d += 2; r++; } else if (d >= 2) { h += d - 1; d = 0; } else break; } return r; }   // how long the cards last with short rests
+  var rw = function (n) { return n + (n === 1 ? ' round' : ' rounds'); };
+  function restDock(f) {
+    var d = f.disc.length, h = f.hand.length, tr = $('tray'); tr.innerHTML = ''; tr.className = 'restt';
+    setPrompt(hn(f) + ': how do you rest?', [{ t: 'Back', fn: function () { UI.restA = null; renderDock(); } }]); $('prompt').textContent = hn(f) + ': how do you rest?';
+    [['srb', 'Short rest', ['Lose 1 of ' + d + ' played cards, at random', 'Take ' + (d - 1) + ' back and act this round', 'Cards last ' + rw(rounds(h + d - 1, 0))], { t: 'srest', id: f.id }],
+      ['lrbtn', 'Long rest', ['Miss this turn, act last', 'Lose 1 played card that you choose', 'Heal 2, used items are ready again'], { t: 'lrest', id: f.id }]].forEach(function (x) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rtile'; b.id = x[0]; b.innerHTML = '<b>' + x[1] + '</b>' + x[2].map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
+      b.addEventListener('click', function () { UI.sel[f.id] = []; doMove(x[3]); }); tr.appendChild(b);
+    });
+  }
+
+  // ---------- 3. I aim, I turn my own card ----------
+  function deckWords(f) {
+    var d = f.amd.draw.length ? f.amd.draw : f.amd.disc, up = 0, dn = 0, miss = 0; d.forEach(function (c) { if (c.v === 'null') miss++; else if (c.v === 'x2' || c.v > 0 || c.roll) up++; else if (c.v < 0) dn++; });
+    return d.length + ' cards: ' + up + ' better, ' + dn + ' worse, ' + miss + ' miss';
+  }
+  function aimDock(f) {
+    var A = G.ask, tr = $('tray'), key = JSON.stringify([A.ids, G.act.i, G.act.used]); if (UI.aimK !== key) { UI.aimK = key; UI.aim = null; }
+    if (!UI.aim && A.ids.length === 1) UI.aim = A.ids[0];
+    if (A.ids.indexOf(UI.aim) < 0) UI.aim = null; if (!A.ids.length) return;
+    var t = UI.aim && E.fig(G, UI.aim), h = t && hitSum(f, t, A.a), items = q('#tray>.side'), b = document.createElement('button'), w = document.createElement('div');
+    if (!t) { UI.hl = null; setPrompt(hn(f) + ': who do you hit?' + (A.left > 1 ? ' (' + A.left + ' hits)' : ''), [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return; }
+    UI.hl = { a: f.id, t: t.id };
+    setPrompt('Turn your card to hit ' + figName(t) + '.', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]);
+    tr.innerHTML = ''; tr.className = 'aimp'; b.type = 'button'; b.id = 'mycard'; b.className = 'mback'; b.innerHTML = '<span>Turn</span>'; b.setAttribute('aria-label', 'Turn your modifier card to hit ' + figName(t)); b.addEventListener('click', turnCard);
+    w.className = 'aimt'; w.innerHTML = '<b>Attack ' + h.base + (h.sh ? ' against shield ' + h.sh : '') + '</b><span>' + esc(figName(t)) + ' has ' + t.hp + ' HP</span><span>Your ' + deckWords(f) + '</span>' + (h.mode ? '<span>' + (h.mode > 0 ? 'Advantage: turn 2, the better counts' : 'Disadvantage: turn 2, the worse counts') + '</span>' : '') + (E.dist(f.pos, t.pos) === 1 && back(t) ? '<span class="warn">It hits back for ' + back(t) + '</span>' : '');
+    tr.appendChild(b); tr.appendChild(w); if (items) tr.appendChild(items);
+  }
+  function back(t) { var s = t.kind === 'mon' ? D.monStats(t.type, G.L, t.elite).ret : t.kind === 'boss' ? D.BOSS[t.type].ret : 0; return (s || 0) + (t.rnd.ret || 0); }
+  function turnCard() {
+    var b = $('mycard'), id = UI.aim; if (!b || UI.busy || !id) return; var r = b.getBoundingClientRect(), c = document.createElement('div'); c.id = 'flipc'; c.innerHTML = '<div class="mback"></div><div class="mface"></div>';
+    c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px'; document.body.appendChild(c); document.body.classList.add('flipping'); sfx('card'); UI.hl = null; doMove({ t: 'tgt', id: id }); setTimeout(function () { c.remove(); document.body.classList.remove('flipping'); }, instant() ? 60 : 2600);
+  }
+
+  // ---------- the hand panel for the new questions ----------
+  var row = document.createElement('div'); row.id = 'myrow'; row.hidden = true; $('board').appendChild(row);
+  function dock() {
+    if (!mine() && UI.hl && !UI.busy) UI.hl = null;
+    row.innerHTML = ''; row.hidden = true; if (!mine()) return; var A = G.ask, f = curFig(), left = G.act && G.act.more ? G.act.more.v : 0, steps = left ? ' ' + left + (left > 1 ? ' steps' : ' step') + ' left.' : '';
+    if (A.h !== 'target') { UI.hl = null; UI.aim = null; }
+    if (A.h === 'sel') { var s = shown(); if (UI.restA === s.id && s.disc.length > 1) return restDock(s); var ln = standLine(s); if (ln) $('prompt').textContent = ln; markCards(s); var rb = $('lrbtn'); if (rb) { var n = rb.cloneNode(true); rb.replaceWith(n); n.addEventListener('click', function () { UI.restA = s.id; renderDock(); }); } swapSlots(s); }
+    else if (A.h === 'end') { setPrompt(hn(f) + ':' + (steps || '') + ' Anything else?', [{ t: 'End turn', cls: 'go', id: 'endbtn', fn: function () { doMove({ t: 'endturn' }); } }]); itemsCol(f); }
+    else if (A.h === 'srest2') $('prompt').textContent = 'By chance you lose ' + D.CARD[A.pick].n + (E.validMoves(G).length > 1 ? '. Or pay 1 HP for another.' : '.');
+    else if (A.h === 'place') { UI.hl = { a: A.m, t: A.foc }; setPrompt(figName(E.fig(G, A.m)) + ' can stop on any lit tile. You decide.', []); if (UI.foeT && !isDeskUI()) foeCard(); }
+    else if (A.h === 'mtie') setPrompt('Both foe groups act at ' + G.order[A.at].init + '. Who goes first?', A.ts.map(function (t) { return { t: foe(t).n, fn: function () { doMove({ t: 'mt', mt: t }); } }; }));
+    else if (A.h === 'target') { if (!A.ids.length) $('prompt').textContent = hn(f) + ': nobody in reach.' + steps; aimDock(f); }
+    else if (A.h === 'push') $('prompt').textContent = (A.dir > 0 ? 'Push ' : 'Pull ') + figName(E.fig(G, A.t)) + ': choose the tile' + (A.n > 1 ? ', ' + A.n + ' steps.' : '.');
+    else if (A.h === 'first') { $('prompt').textContent = hn(f) + ': one top, one bottom, your order.'; markCards(f); }
+    else if (A.h === 'second') { var hf = G.act.firstHalf === 'top' ? 'bottom' : 'top'; $('prompt').textContent = hn(f) + ': now a ' + hf + '.' + steps; markCards(f); }
+    else if (A.h === 'block' && !UI.b2) { var i0 = q('#tray>.info'), h = f.hand.length, d = f.disc.length, a = rounds(h, d); $('prompt').textContent = hn(f) + ' is hit for ' + A.n + '. Take it, or lose a card?'; var tb = q('#pbtns .btn'); if (tb) tb.textContent = 'Take it: ' + (A.n >= f.hp ? 'knocked out' : 'HP ' + f.hp + ' to ' + (f.hp - A.n)); if (i0) i0.textContent = 'Or lose a card: no damage, ' + rounds(Math.max(0, h - 1), d) + ' rounds of cards left, not ' + a + '.'; }
+    // on every step of my turn: an idea, take back, and my items, always in the same corner
+    var pb = $('pbtns'), hero = f && f.kind === 'hero' && /^(first|second|move|target|heal|aoe|end|push|consume|summon|recover)$/.test(A.h), ph = PH() || A.h === 'sel', old = $('hintbtn'), side = q('#tray>.side'), add = [];
+    if (hero && old) old.remove(); if (hero && A.h !== 'end') add.push(btn('Hint', '', function () { WDGuide.hint(); }, 'hintbtn'));
+    if (UI.undo.length && (hero || A.h === 'sel')) add.push(btn('Undo', '', undo, 'undobtn'));
+    if (ph) { if (side && hero) add.push(side); add.forEach(function (x) { row.appendChild(x); }); row.hidden = !add.length; } else add.reverse().forEach(function (x) { pb.insertBefore(x, pb.firstChild); });
+  }
+  // tapping the 2nd slot lets that card lead (the lower or the higher number: my choice)
+  function swapSlots(f) { setTimeout(function () { var s = all('#tray .plan .slot'), p = UI.sel[f.id] || []; if (s.length < 2 || p.length < 2) return; s[1].title = 'Tap: this card leads'; s[1].addEventListener('click', function (e) { e.stopPropagation(); UI.sel[f.id] = [p[1], p[0]]; sfx('tick'); renderDock(); renderOrder(); }); }, 0); }
+
+  // ---------- the board ----------
+  function glow() {
+    if (!mine()) return; var A = G.ask;
+    if (A.h === 'place') A.hexes.forEach(function (k) { UI.glow[k] = 'mv'; });
+    if (G.act && G.act.more && !UI.pick) E.validMoves(G).forEach(function (m) { if (m.t === 'more' && !UI.glow[m.k]) UI.glow[m.k] = 'mv'; });
+  }
+  // a tap that answers one of my questions; false = not mine, the board goes on
+  function tap(k) {
+    if (!mine()) return false; var A = G.ask, t = E.figAt(G, k);
+    if (A.h === 'place' && A.hexes.indexOf(k) >= 0) doMove({ t: 'hex', k: k });
+    else if (A.h === 'target' && t && A.ids.indexOf(t.id) >= 0) { if (UI.aim === t.id) turnCard(); else { UI.aim = t.id; sfx('tick'); renderDock(); draw(); } }
+    else if (!t && G.act && G.act.more && E.validMoves(G).some(function (m) { return m.t === 'more' && m.k === k; })) doMove({ t: 'more', k: k });
+    else return false;
+    return true;
+  }
+
+  // ---------- my turn is announced with my face; the card I turned shows its number ----------
+  var bn = document.createElement('div'); bn.id = 'turnb'; bn.hidden = true; bn.setAttribute('aria-hidden', 'true'); $('board').appendChild(bn);
+  async function show(e) {
+    if (e.e === 'turn' && !instant() && !UI.replay) {
+      var f = E.fig(G, e.id); if (f && f.kind === 'hero') { bn.style.setProperty('--hc', D.HERO[f.cls].col); bn.innerHTML = '<img alt="" src="' + P_OF(f.cls) + '"><b>' + esc(hn(f)) + '</b><span>Your turn</span>'; bn.hidden = false; bn.classList.remove('go'); void bn.offsetWidth; bn.classList.add('go'); setTimeout(function () { bn.hidden = true; }, 1250); }
+    }
+    if (e.e === 'atk' && $('flipc')) { UI.cap = nm(e.a) + ' turns a card'; var c = $('flipc'), m = modHTML(e.mod[e.mod.length - 1]); q('.mface', c).textContent = m.t; q('.mface', c).className = 'mface ' + m.cls; void c.offsetWidth; c.classList.add('turned'); await sleep(speed(650)); }
+  }
+  return { order: order, dock: dock, glow: glow, tap: tap, snap: snap, played: played, show: show, marks: markHexes };
+})();

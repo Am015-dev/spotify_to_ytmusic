@@ -167,3 +167,4 @@ body.t.w #title{visibility:hidden}
 body.w :is(#pl,#bar,#riv,#left,#right,#line,#mat,#hand) *{pointer-events:none}
 .dc .nm,.big .nm{white-space:normal;font-size:1.02em}.dc .say{font-size:max(15px,1em)}
 body.wide .comp.few{max-width:calc(var(--dw)*5 + 90px);margin:0 auto}body.wide #win .bd p{margin:2px 0 10px}
+body.wide #lt.sm{font-size:15px;line-height:1.15}

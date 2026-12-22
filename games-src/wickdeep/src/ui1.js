@@ -152,6 +152,7 @@ function renderHot() {
     b.addEventListener('click', function (e) { e.stopPropagation(); onBoardTap(k); });
     box.appendChild(b);
   });
+  TURN.marks();
 }
 function drawNow() {
   if (!CX) return;

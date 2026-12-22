@@ -73,6 +73,7 @@
         var hid = mv[0].id, h = E.fig(G, hid), mine = mv.filter(function (m) { return m.id === hid; });
         var lr = mine.filter(function (m) { return m.t === 'lrest'; })[0];
         if (lr && (h.hand.length < 2 || (h.hand.length <= 3 && h.disc.length >= 3 && h.hp * 2 < h.max) || (h.hand.length <= 2 && h.disc.length >= 4))) return lr;
+        var sr = mine.filter(function (m) { return m.t === 'srest'; })[0]; if (sr && h.hand.length <= 2 && h.hand.length + h.disc.length >= 3) return sr;
         var best = null, bv = -1e9;
         mine.forEach(function (m) { if (m.t !== 'sel') return; var v = pairValue(G, h, m.cards[0], m.cards[1]); if (v > bv) { bv = v; best = m; } });
         return best || mine[0];
@@ -115,6 +116,7 @@
       }
       case 'target': {
         var a = A.a, bestT = null, bt = -1e9;
+        if (!A.ids.length) { var go = mv.filter(function (m) { if (m.t !== 'more') return false; var p = f.pos; f.pos = m.k; var n = E.attackTargets(G, f, a).length; f.pos = p; return n && !/trap|haz/.test(G.hex[m.k].t); })[0]; return go || { t: 'skip' }; }
         A.ids.forEach(function (id) { var o = E.fig(G, id), dmg = a.v - E.shieldOf(G, o) + (o.cond.poi ? 1 : 0); var s = (dmg >= o.hp ? 50 : 0) - o.hp + (o.kind === 'boss' ? 5 : 0) + (o.kind === 'obj' ? 8 : 0) + (o.elite ? 2 : 0); if (s > bt) { bt = s; bestT = id; } });
         return { t: 'tgt', id: bestT };
       }
@@ -126,6 +128,8 @@
       case 'srest2': return { t: 'srest' };
       case 'push': { var pk = A.hexes.filter(function (k) { return G.hex[k].t === 'trap' || G.hex[k].t === 'haz'; })[0]; return { t: 'hex', k: pk || A.hexes[0] }; }
       case 'stunned': return { t: 'ok' };
+      case 'end': return { t: 'endturn' };
+      case 'place': case 'mtie': return mv[0];
       case 'block': {
         var arm = mv.filter(function (m) { return m.t === 'item' && D.ITEM_BY[f.items[m.i].id].use === 'spent'; })[0];
         if (arm && A.n >= 2) return arm;   // spent armour comes back on a long rest: use it on a real hit

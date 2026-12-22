@@ -235,3 +235,5 @@ Source: the publisher's current rule book (PDF 2024, page 8, text and picture of
 
 Balance (tubes-sim.js, 1000 games each, 2 players): always tubes against always pot 43 to 57 %; the computer's own mix against always pot 51 %.
 600 games with 2, 3 and 4 players: no error, no stuck game, 48 points on average, 229 / 338 / 450 steps.
+
+The rules page names what is not in (the expansions) and the guessed sixth face of the bonus die.
