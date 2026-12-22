@@ -46,7 +46,7 @@
       else if (D.map !== 'large') {   // a map of an expansion: land grows around its cities and roads, the rest is sea
         var by = {}, no = 0; m.fillStyle = '#000'; m.fillRect(0, 0, W, H); m.fillStyle = m.strokeStyle = '#fff'; m.lineCap = m.lineJoin = 'round';
         var blot = function (x, y, r) { m.beginPath(); for (var a = 0; a < 14; a++) { var q = r * (0.86 + 0.3 * hash(no, a, 5)), t = a * Math.PI / 7; m[a ? 'lineTo' : 'moveTo'](x + q * Math.cos(t) * 1.1, y + q * Math.sin(t)); } m.closePath(); m.fill(); no++; };
-        D.CITIES.forEach(function (c) { by[c.id] = c; blot(c.x, c.y, 50); });
+        D.CITIES.forEach(function (c) { by[c.id] = c; if (!c.sq && !c.sail) blot(c.x, c.y, 50); });
         D.ROUTES.forEach(function (r) { if (r.t !== 'land') return; var a = by[r.a], b = by[r.b]; for (var k = 1; k < 6; k++) blot(a.x + (b.x - a.x) * k / 6, a.y + (b.y - a.y) * k / 6, 40); });
         if (D.M.rivers) m.fillRect(0, 0, W, H);   // rivers only: land everywhere
         (D.MAPS[D.map].LAND || []).forEach(function (p) { blot(p[0], p[1], p[2]); });

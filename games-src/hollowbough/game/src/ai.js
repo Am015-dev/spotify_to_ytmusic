@@ -82,7 +82,8 @@ function extraVal(k, e, p, rem) {
     case 'reedlamp_pier': return 1.1 * rem; case 'crayfish_cook': return 0.7 * rem; case 'lamplighter_newt': return 0.5 * fut; case 'skiffwrights_shed': return 0.8;
     case 'mossgrave_glade': return 3.0 * vis; case 'spyglass_perch': return 1.8 * vis; case 'quietstone_cloister': return 3.0 * vis; case 'lorewood_college': return 1.5 * vis;
   }
-  return 0;
+  const bv = HB.BOXV && HB.BOXV[k];   // cards of the add-on boxes say their own worth
+  return bv ? bv(rem, fut, vis, e, p) : 0;
 }
 const pe = { pair: null, tok: 0, stock: null };
 function projBonus(k, p) {
@@ -170,6 +171,7 @@ function quickQ(W, seat) {
   const q = W.q, o = q.opts, p = W.players[seat];
   const argmax = f => { let bi = 0, bv = -1e9; for (let i = 0; i < o.length; i++) { const v = f(o[i], i); if (v > bv) { bv = v; bi = i; } } return bi; };
   const hv = id => 0.35 + 0.33 * cardVal(W, p, id);
+  const bq = HB.BOXQ && HB.BOXQ[q.kind]; if (bq) return argmax(x => bq(W, seat, x));
   switch (q.kind) {
     case 'resource': return argmax(x => x.res ? resGain(W, seat, x.res) : 0);
     case 'waive': return argmax(x => x.res ? RV[x.res] * (p.res[x.res] >= 1 ? 1 : 0.5) : 0);
@@ -351,7 +353,7 @@ function choose(G, seat, level, opts) {
   const rng = mkRng(seedOf(G, seat));
   if (level === 'easy') return chooseEasy(G, seat, rng);
   if (level === 'hard') return chooseHard(G, seat, rng, (opts && opts.budget) || 220);
-  if (level === 'coach') return chooseNormal0(G, seat, rng);   // the helper's pick for the player: normal strength, never eased off
+  if (level === 'coach') return chooseNormal0(G, seat, rng, HB.AI.hintNoise);   // the helper's pick for the player: a good move, not always the best one
   if (level === 'newcomer') return chooseNormal0(G, seat, rng, 1.6);   // the sensible beginner: loosely followed suggestions
   if (level.indexOf('j:') === 0) return chooseJourney(G, seat, level, rng);
   return chooseNormal(G, seat, rng);
@@ -369,6 +371,6 @@ function rank(G, seat) {
   if (wm.length !== ms.length || ms.length > 60) return [];
   return rankMoves(W0, seat, wm).map((r, i) => ({ m: ms[i], v: r.v, W: r.W }));
 }
-HB.AI = { choose, step, rank, world, V, mkRng, seedOf, quickQ, chooseEasy, chooseNormal, chooseHard };
+HB.AI = { hintNoise: 1.2, choose, step, rank, world, V, mkRng, seedOf, quickQ, chooseEasy, chooseNormal, chooseHard };
 if (typeof module === 'object' && module.exports) module.exports = HB.AI;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

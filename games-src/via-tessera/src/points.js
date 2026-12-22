@@ -3,7 +3,7 @@
 // the full table with costs under Goals.
 function sources(pi) {
   var p = G.pl[pi], s = VT.score(G, pi), v = VT.patronValues(G, pi), kinds = {}, regs = {}, wealth = p.coins;
-  p.houses.forEach(function (c) { kinds[G.city[c].g] = 1; regs[VT.CITY[c].p] = 1; }); VT.goodsOf(p).forEach(function (g) { wealth += p.goods[g] * D.PRICE[g]; });
+  p.houses.forEach(function (c) { kinds[G.city[c].g] = 1; regs[VT.CITY[c].p] = 1; }); VT.goodsOf(p).forEach(function (g) { wealth += p.goods[g] * D.PRICE[g]; }); wealth += (p.fish || 0) * D.FISH_COINS;
   var miss = D.GOODS.filter(function (g) { return !kinds[g]; }).map(function (g) { return D.GOOD_NAME[g]; }), nr = Object.keys(regs).length, on = VT.onBoard(p), full = 'Complete';
   var makers = {}; p.hand.concat(p.disc).forEach(function (id) { var c = D.CARDS[id]; if (c.act === 'spec') makers[c.spec] = (makers[c.spec] || 0) + 1; });
   var mk = Object.keys(makers), T = {

@@ -115,8 +115,20 @@ var PAGES = [
   ['row', function () { return card(kind('procon')); }, 'Warden', 'Buy 1 card at its printed price, never a Warden. Then your partner plays a card for himself.'],
   ['row', function () { return card(D.COURIER); }, 'Courier', 'Look at your partner\'s hand and name a card. He plays any card, for you both. It scores for Eagle, Sickle and Rose.'],
   ['line', 'Two-in-one cards: your partner uses the other role. Rose pays 1 point per region where you both have a house.']] },
+ { id: 'fish', title: 'Box: Fish market', blocks: [
+  ['line', 'Each region holds 1 fish instead of a bonus marker. Rule a region: take its fish, and its houses make goods. 2 fish share one space in your storehouse.'],
+  ['line', '<b>Taxes:</b> 1 coin for each region without fish, and 1 good of your choice. Then 1 fish becomes 2, and empty regions get 1.'],
+  ['line', '<b>Fish Master:</b> it takes the place of the Grand Governor. Its holder takes 1 more fish when he rules a region, then passes it to the right.'],
+  ['line', '<b>The market:</b> before you play your card, walk on and pay 1 or 2 fish at a stall. Your first place is free to choose.'],
+  ['line', 'Each place you skip costs 1 coin. The coins lie there for whoever stops next. You may use several stalls, once round at most.'],
+  ['line', '<b>Hillside market:</b> one new step per turn. Use one or both of its stalls. After the top step you start again at the bottom.'],
+  ['line', 'At the end each fish counts as 3 coins for Hearth.']] },
+ { id: 'three', title: 'Map: Three Islands', blocks: [
+  ['line', 'No capital. Everyone starts with two ships between the islands. Their first step goes to a lane beside them.'],
+  ['line', 'New carts and ships start only in towns where you have a house, with a Herald too.'],
+  ['line', '<b>Ferry:</b> a cart may cross a lane that holds your own ship. Each lane costs 1 step. It never stops there.']] },
  { id: 'mapsx', title: 'Maps of the boxes', blocks: [
-  ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23'], ['Archipelago', '2 to 6', '10', '25'], ['Two Seas', '2 to 6', '12', '30'], ['Two Seas, east side', '2, 3', '9', '22'], ['Copper Island', '2 to 6', '12', '30'], ['Misty Isle', '2 to 4', '10', '23'], ['River Forts', '2 to 5', '12', '30']]],
+  ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23'], ['Archipelago', '2 to 6', '10', '25'], ['Two Seas', '2 to 6', '12', '30'], ['Two Seas, east side', '2, 3', '9', '22'], ['Copper Island', '2 to 6', '12', '30'], ['Misty Isle', '2 to 4', '10', '23'], ['River Forts', '2 to 5', '12', '30'], ['Twin Coasts', '2 to 5', '10', '25'], ['Narrow Island', '2 to 5', '8', '20'], ['Great River', '2 to 5', '10', '22'], ['Bull Island', '2 to 5', '9', '20'], ['Three Islands', '2 to 5', '9', '22']]],
   ['line', 'Pick a map under <b>Boxes and maps</b>. The start town of the map takes the place of Caput.'],
   ['line', '<b>Two Seas:</b> carts may cross the strait from Brundara to Apolona for 1 step, but never stop on it.'],
   ['line', 'Without the Salt box, the salt cities of the Strait and Western Coast maps make tools (A), wine (B), cloth (C) or brick (D).']] },
@@ -127,6 +139,18 @@ var PAGES = [
   ['line', 'Carts start in Basilara, ships in Kolonara. New pieces start in either town.'],
   ['line', '10 forts each hold 1 good. Play a Herald with a cart beside a fort: take its good. One fort per Herald, and you need room for it.'],
   ['line', 'The good may help pay for a new cart or ship. Nobody builds on a fort.']] },
+ { id: 'west', title: 'Maps: Twin Coasts, Narrow Island', blocks: [
+  ['line', '<b>Twin Coasts:</b> only your cart starts, in Lutera. Your ship waits at the edge of the map.'],
+  ['line', 'Build in a harbour town: Bonoria, Juliona, Gesora, Namneta, Burdiga or Flavora. The ship sails there at once. While it waits it still gives the Builder 1 step.'],
+  ['line', 'Carts may cross from Bonoria to Lundara for 1 step, but never stop on the dashed line.'],
+  ['line', '<b>Narrow Island:</b> whoever collects taxes gets 2 coins more.']] },
+ { id: 'south', title: 'Maps: Great River, Bull Island', blocks: [
+  ['line', '<b>Great River:</b> any number of ships may share a lane. River lines are lanes too.'],
+  ['line', '<b>The flood:</b> rule the region with the flood mark for 1 more grain. Then the mark moves down the river: Kushara, Nubara, Tebaida, Arkadora, Deltara, and back.'],
+  ['line', '<b>Incense and gold:</b> a ship beside one of these squares goes onto it when your Builder ends. It stays there and pays 7 points. One ship per player and square.'],
+  ['line', 'On incense you get 5 coins each time anyone rules Sinara, Arabora or Litora.'],
+  ['line', 'The eastern sea does not touch the river. Only a Settler brings ships there.'],
+  ['line', '<b>Bull Island:</b> Gavdara gives a bonus good of your choice. Whoever collects taxes gets 2 coins more.']] },
  { id: 'extra', title: 'Extra rules you may switch on', blocks: [
   ['row', act('trib'), 'Early scoring', 'Your first Herald counts your points once. When everyone has done it, the best gets 2 coins, the second 1. The points then go back to zero.'],
   ['row', rIcon('coins'), 'Coins instead of goods', 'Nobody starts with goods. The start player has 25 coins, the next 26, and so on.'],

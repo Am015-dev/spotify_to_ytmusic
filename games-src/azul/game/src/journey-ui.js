@@ -134,7 +134,7 @@ function chip(S,hp){let h='';const p=G.pl.find(q=>q.human);if(!p||UI.tut||NET.on
   return h}
 function rulesCard(){const li=(a,b)=>`<div class="jy-r"><b>${a}</b><p>${b}</p></div>`;let h='';if(G.rtext&&G.rtext.length)h+=li('For everyone',G.rtext.join(' '));
   for(const p of G.pl){const nm=p.human?'Your':esc(p.nm)+"'s";if(p.order){const o=order(p.order.id),[a,b]=orderState(p,p.order.id);h+=li(`${nm} order: ${o.name}, +${p.order.pay}`,o.text+(p.order.id==='big'?` Best so far: ${p.tr.big}.`:b>1?` Now ${a} of ${b}.`:''))}if(p.tool&&!(G.rule&&G.rule.tool)){const t=tool(p.tool);h+=li(`${nm} tool: ${t.name}`,(p.human?t.good+' '+t.cost:theirs(t.good+' '+t.cost))+(act1(p)||!TOOLS[p.tool].act?'':' Used.'))}}
-  if(G.last)h+=li('The same tiles again',`Last time you had ${G.last.score} points.`);return `<div class="bf-card bf-bosscard jy-rc" role="dialog" aria-label="Rules of this game">${h}<button class="bf-go" data-bf="close">Back to the game</button></div>`}
+  if(G.last)h+=li('The same tiles again',`Last time you had ${G.last.score} points.`);return `<div class="bf-card bf-bosscard jy-rc" role="dialog" aria-modal="true" aria-label="Rules of this game">${h}<button class="bf-go" data-bf="close">Close</button></div>`}
 const line=t=>{clearTimeout(BF.tipT);BF.tip=t;bfHintSet()};
 function toolBtn(){const p=me();if(!p||!act1(p))return;if(p.tool==='glove'){UI.glove=!UI.glove;sfx('select');return bfDraw()}if(UI.toolm){UI.toolm=null;line(null);return bfDraw()}UI.toolm={};sfx('select');line(p.tool==='tongs'?'Tap a tile on a kiln':'Tap the rack to empty')}
 function toolTap(t,p){const m=UI.toolm;if(!m)return false;const say=x=>{sfx('bad');line(x)};

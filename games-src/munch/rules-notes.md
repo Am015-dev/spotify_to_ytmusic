@@ -193,18 +193,18 @@ What the added cards do: 217 new kinds in `cards-y.js`. Effects are hardly publi
 - All names and texts are ours.
 
 ### How we play them
-- **[X1]** One dungeon at a time. The real rules let a portal add a second one.
-- **[X2]** Steed gear is a normal item that counts only while you ride. The real sets attach enhancers to a steed or an item for good; boosters for other items: X11.
-- **[X3]** Hirelings add their own bonus and never carry items. Public rules let some carry one.
-- **[X4]** The exit for four cards always takes your four weakest cards.
+- **[X1]** Several dungeons may lie open. Two portals (the Mirror Door, the Whirlwind Ride) and the exit for four cards open one beside the others; every other portal leaves them all. All open ones count: numbers add up, and where two set the same thing (gold for a level, the winning level) the newest wins.
+- **[X2]** Steed boosters are fixed to the steed you ride when you play them, also to a tamed monster, and leave with it.
+- **[X3]** Four hirelings of the sets hold one item of their own race or class (Elven Tour Guide, Priest on Overtime, Sword for Rent, Old Wizard for Hire). Monsters with a plus or minus against a race, class or sex also see the hireling; mishaps do not.
+- **[X4]** The exit for four cards: you pick the cards, and you may leave one old dungeon behind.
 - **[X5]** The Gnome uses the current printing (no penalty to run). An illusion also rules out asking for help in that fight.
 - **[X6]** A Porter can take the fall in every game: it stands on the current card. It adds 1 and holds one item outside your hands, slots and Big limit; the item is lost with it, but stays when somebody else has it fired.
 - **[X7]** Behind a door a steed can be fought at twice its bonus, for 1 level and 1 treasure; from the hand it can't.
 - **[X8]** In the Purple Smoke Room a lasting curse still sits on one hero only.
-- **[X9]** A steed cannot be doubled with the Loophole card, which the real rules allow.
+- **[X9]** The Loophole card also allows a second steed or a second hireling, or lets a hireling hold a forbidden item (never the Budget Goblin).
 - **[X10]** The computer fights a wild steed only from level 3 up and when it wins by itself.
 
-- **[X11]** An item booster (a name that starts with "…") counts only while you wear a thing of its kind. In the real sets it is fixed to one item for good and leaves with it; here it moves on to the next one. Several boosters may count at once.
+- **[X11]** An item booster is fixed to one item in play that gives a bonus. It is sold, stolen, traded, looted and lost with it, and adds its gold. Two of them go over other gear (Very Large Hat, Foot Flail). A save from before this rule gets its boosters fixed on loading.
 - **[X12]** Coat with Spare Arms: when it goes, the weapons over two hands come off and are carried.
 - **[X13]** A monster removed by Struck Off the List leaves no treasure and gives no level.
 
@@ -247,3 +247,15 @@ One expansion per chapter, with its key card in your opening hand: chapter 6 Orc
   - `gauntlet.js` and `cover.js` played computer games with 0 errors and 0 rule-check failures after the fixes.
   - Games last about 45–75 turns with 4 heroes (11–19 rounds each).
 - **Random clicker:** `click.js` played every human flow in both "me vs computer" and "friends on one device": 0 rejected moves.
+- **[X13]** Lasting curses of our own (Tiny Boot Trouble, Tiny Fingers, Honest Appraisal, Afraid of the Dark, Season of Giving, Flying Rock) stay until the ring, A Small Blessing or their own end takes them off.
+- **[X14]** One dungeon (the Luggage Room) moves the winning level up by one; when it goes, a hero who already stands there wins. With Shifting Cellars alone there are 8 portals, with any other set 16.
+- **[X15]** Not built: the portal that lets the others follow only on their own turn. It needs heroes in two places at once.
+
+## Beyond Level Ten (the epic rules, switch `DEFEX.ep`, off by default)
+Source: the public rule sheet (no longer supported by the publisher). Levels 19 and 20 only by kills; two doors from level 10 on; a power for every race and class; all of it gone below level 10.
+- **[E1]** Two curses behind the two doors hit in the order they were drawn. You are not asked which one first.
+- **[E2]** Heavenly Favor is no kill, so it stops at level 18.
+- **[E3]** The Ranger is asked once for each move, for the best monster thrown away in it, and only if it beats the steed they ride. If several Rangers are epic, the next one in turn order is asked.
+- **[E4]** The pet keeps its printed level when it helps a hero. As a guest monster all its rules count.
+- **[E5]** A Cleric who takes a door from the discards takes the second door from the deck.
+- **[E6]** The Windy Passage gives everybody the epic powers when this switch is on. Without it, it is only +1 to run.

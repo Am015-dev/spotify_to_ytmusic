@@ -5,6 +5,8 @@ var OPTS = [
   { k: 'forum', n: 'Forum tiles', t: 'Start with a blue tile. Each Herald takes one more.' },
   { k: 'auction', n: 'Tile auction', t: 'Bid points for your first forum tile.' },
   { k: 'forum8', n: 'Eight more tiles', t: 'The small forum box, alone or mixed in.' },
+  { k: 'fish', n: 'Fish market', t: 'Regions give fish. Pay fish at the harbour stalls before your card.' },
+  { k: 'hill', n: 'Hillside market', t: 'The other side of the fish market: one step per turn, two stalls each.' },
   { k: 'venus', n: 'Partners box, solo cards', t: 'The Scholar, two-in-one cards and the seventh patron.' },
   { k: 'team', n: 'Play in teams', t: 'Two against two, or three teams. Your partner sits opposite.' },
   { k: 'early', n: 'Early scoring', t: 'Your first Herald counts your points. Best gets 2 coins, second 1.' },
@@ -22,5 +24,5 @@ function showBoxes() {
       return '<button type="button" class="bx" role="switch" data-opt="' + o.k + '" aria-checked="' + !!UI.opt[o.k] + '"><b>' + o.n + ': ' + (UI.opt[o.k] ? 'on' : 'off') + '</b><span>' + o.t + '</span></button>'; }).join('') + '</div>');
   function again(sel) { showTitle(); showBoxes(); var b = $('#drawer ' + sel); if (b) b.focus(); }
   $('#drawer').querySelectorAll('[data-map]').forEach(function (b) { b.onclick = function () { UI.map = b.getAttribute('data-map'); LS.set('map', UI.map); again('[data-map="' + UI.map + '"]'); }; });
-  $('#drawer').querySelectorAll('[data-opt]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-opt'); UI.opt[k] = UI.opt[k] ? 0 : 1; if (UI.opt[k] && k === 'team') UI.opt.venus = 0; if (UI.opt[k] && k === 'venus') UI.opt.team = 0; if (seatChoices().indexOf(UI.np) < 0) { UI.np = seatChoices()[0]; LS.set('np', UI.np); } LS.set('opt', JSON.stringify(UI.opt)); again('[data-opt="' + k + '"]'); }; });
+  $('#drawer').querySelectorAll('[data-opt]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-opt'); UI.opt[k] = UI.opt[k] ? 0 : 1; if (UI.opt[k] && k === 'team') UI.opt.venus = 0; if (UI.opt[k] && k === 'venus') UI.opt.team = 0; if (UI.opt[k] && k === 'fish') UI.opt.hill = 0; if (UI.opt[k] && k === 'hill') UI.opt.fish = 0; if (seatChoices().indexOf(UI.np) < 0) { UI.np = seatChoices()[0]; LS.set('np', UI.np); } LS.set('opt', JSON.stringify(UI.opt)); again('[data-opt="' + k + '"]'); }; });
 }

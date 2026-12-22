@@ -1,0 +1,27 @@
+{
+ "ridge": {
+  "about": "a shared climb of four steps, cairns, open skies, a bell with scarce songs",
+  "items": [["city cards, 6 kinds", 14, "card"], ["ledges, 8 of 12 in play", 12, "tile"], ["skies, 4 of 7 in play", 7, "none"], ["songs, players + 2 in play", 8, "none"]],
+  "rules": [["set-up: 2 ledges on each of 4 steps, 4 open skies, players + 2 songs", "off by default; on"], ["a climb is a turn, 1 step up, 2 ledges to pick from, paid with any goods", "a climb is a turn"], ["two climbs a season, the climber stays at Prepare", "two climbs a season"], ["cairns score 1, 1, 2, 2 and make the ledge 1 good cheaper", "the first on a ledge"], ["each player follows the sky of their own season", "skies"], ["the bell gives 4, 3, 2, 1 points and one song, then the climber slides home", "the bell"], ["no song left, no more climbing", "the bell"], ["solo rival stacks a cairn at each Prepare", "solo"], ["may be mixed with the other extra boxes", "10 computer games together with High Water"]],
+  "pics": {
+   "rope_bridge": "a plank and rope bridge over a misty gorge between two cliffs, a small lantern on one post",
+   "ledge_porter": "a stout bear porter in a blue cap carrying a tall rolled pack up a rocky path, walking stick in hand",
+   "herb_terrace": "three stone garden terraces on a mountainside full of flowering herbs, a little tool hut above",
+   "weather_hare": "a hare in a blue coat holding up a red striped wind sock on a windy ridge",
+   "bell_foundry": "a small stone foundry with a glowing furnace, a new bronze bell hanging from a wooden frame beside it",
+   "cairn_marmot": "a marmot in a teal scarf carefully balancing the last stone on a small cairn",
+   "ledge_thyme_shelf": "a narrow rock shelf covered in purple thyme with one bee",
+   "ledge_slate_step": "a natural staircase of blue-grey slate slabs up a mountainside",
+   "ledge_windbent_pine": "a lone pine bent sideways by the wind on a cliff edge, amber resin on its trunk",
+   "ledge_postbox_rock": "a round boulder with a wooden letter slot and an envelope sticking out",
+   "ledge_goat_gate": "a mountain gate of old beams decorated with curved goat horns and a small bell",
+   "ledge_sunny_bench": "a weathered bench in the sun facing far peaks, a basket of berries on it",
+   "ledge_echo_wall": "a tall cliff wall with a dark hollow and two shy eyes inside",
+   "ledge_cloud_library": "a wooden bookcase hut full of colourful books standing among low clouds",
+   "ledge_crystal_nook": "a small cave glowing with blue and violet crystals",
+   "ledge_eagle_window": "a natural stone arch with a soaring eagle framed in it",
+   "ledge_amber_vein": "a glowing vein of amber running through dark rock, a pickaxe leaning nearby",
+   "ledge_warm_hut": "a snowy log hut with one bright window and a smoking chimney"
+  }
+ }
+}
