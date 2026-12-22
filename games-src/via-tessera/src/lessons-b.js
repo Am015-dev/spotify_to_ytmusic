@@ -59,7 +59,7 @@
           var r = D.ROUTES[i];
           if (r.t === 'land' && (r.a === D.CAPITAL || r.b === D.CAPITAL)) route = r;   // beside Caput: in view
         }
-        p.hand = [cardId('arch'), cardId('pref'), cardId('merc'), cardId('sen'), cardId('cons'), cardId('colo'), cardId('dipl')].filter(function (x) { return x >= 0; });
+        p.hand = [cardId('arch'), cardId('pref'), cardId('merc'), cardId('sen'), VT.D.START_HAND[6], cardId('dipl')].filter(function (x) { return x >= 0; });
         p.disc = [];
         p.houses = [];
         p.goods = { brick: 2, food: 2, tool: 1, wine: 1, cloth: 2 };
@@ -112,7 +112,7 @@
           pv = D.PROVS[i];
           if (pv !== big && !small && cities(pv.id).length >= 1) small = pv;
         }
-        p.hand = [cardId('pref'), cardId('arch'), cardId('merc'), cardId('sen'), cardId('cons'), cardId('colo'), cardId('dipl')].filter(function (x) { return x >= 0; });
+        p.hand = [cardId('pref'), cardId('arch'), cardId('merc'), cardId('sen'), VT.D.START_HAND[6], cardId('dipl')].filter(function (x) { return x >= 0; });
         p.disc = [];
         p.goods = { brick: 0, food: 0, tool: 0, wine: 0, cloth: 0 };
         p.coins = 0;
