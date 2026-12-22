@@ -5,6 +5,7 @@ var UI = (function () {
   function an(n) { return (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n; }
   var NAME = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'Pearl', o: 'Gold' };
   var TIER = ['Ring', 'Brooch', 'Tiara'], ROMAN = ['I', 'II', 'III'];
+  var REFILLED = 'Rival got a Favour: you refilled the tray';
   var ABN = { again: 'Encore', token: 'Polish', priv: 'Favour', steal: 'Pinch' };
   var ABT = { again: 'Take another turn right after this one.', token: 'Take one more gem of this colour from the board.', priv: 'Gain a Favour scroll.', steal: 'Take one gem or pearl from your rival.' };
   var PAT = [{ n: 'The Impresario' }, { n: 'The Duchess' }, { n: 'The Banker' }, { n: 'The Countess' }];
@@ -100,10 +101,15 @@ var UI = (function () {
       }
       var bn = b[c] || 0;
       h += '<button class="col' + (gl ? ' glow' : '') + (P.t[c] || bn ? '' : ' none') + '" data-c="' + c + '" data-p="' + p + '" aria-label="' + NAME[c] + ': ' + P.t[c] + (bn ? ', bonus ' + bn : '') + '">' + OART.gm(c) +
-        '<b class="tn" data-engine="G.pl[' + p + '].t.' + c + '">' + P.t[c] + '</b><span class="bn' + (bn ? '' : ' z') + '">+' + bn + '</span></button>';
+        '<b class="tn" data-engine="G.pl[' + p + '].t.' + c + '">' + P.t[c] + '</b><span class="bnr">' + stack(P, c) + '<span class="bn' + (bn ? '' : ' z') + '">+' + bn + '</span></span></button>';
     });
     h += '<span class="tot' + (held >= 10 ? ' full' : '') + '" aria-label="' + held + ' of 10 tokens held"><b>' + held + '/10</b>held</span></div>';
     el.innerHTML = h; ringAll(); markAll();
+  }
+  // the jewels bought so far, lying under their colour (colourless ones under Gold), each with its points
+  function stack(P, c) {
+    var l = P.cards.filter(function (id) { var k = E.colourOf(P, id); return c === 'o' ? !k : k === c; }); if (!l.length) return '';
+    return '<span class="stk" aria-label="' + plural(l.length, 'jewel') + ' bought">' + l.map(function (id) { var k = E.card(id); return '<i class="' + (c === 'o' ? '' : 'b-' + c) + '">' + (k.pts || '') + '</i>'; }).join('') + '</span>';
   }
   function pyr() {
     var g = G(), el = $('#pyr'), h = '';
@@ -138,7 +144,7 @@ var UI = (function () {
     $('#spat').innerHTML = '<button class="sbox" data-info="pat" aria-label="Patrons: tap to read them">Patrons<span class="pats4">' + [0, 1, 2, 3].map(function (n) { return '<span class="pat' + (g.royals.indexOf(n) < 0 ? ' gone' : '') + '" data-pt="' + n + '">' + OART.patron(n) + '</span>'; }).join('') + '</span></button>';
     var on = U.sel.length > 0 && human(), rf = human() && !g.pend && canRefill() && !on && !U.mode;
     h = on || human() && (U.mode === 'res' || U.mode === 'fav') ? '<button class="btn" id="clearbtn">Cancel</button>' :
-      '<button class="btn' + (rf && onlyRefill() ? ' pri glow' : '') + '" id="refillbtn"' + (rf ? '' : ' disabled') + '>Refill tray<small>' + g.bag.length + ' in the bag</small></button>';
+      '<button class="btn' + (rf && onlyRefill() ? ' pri glow' : '') + '" id="refillbtn"' + (rf ? '' : ' disabled') + '>Refill tray' + (rf && (g.fav > 0 || P.fav > 0) ? '<small class="warn">Rival gets a Favour</small>' : '<small>' + g.bag.length + ' in the bag</small>') + '</button>';
     var run = on && runFor(U.sel), got = on ? U.sel.map(function (s) { return g.board[s]; }) : [], sm = '';
     if (E.tokens(P) + got.length > 10) sm = 'Over 10: return ' + (E.tokens(P) + got.length - 10);
     if (got.length === 3 && got[0] === got[1] && got[1] === got[2] || got.filter(function (x) { return x === 'p'; }).length >= 2) sm = 'Rival gets a Favour';
@@ -257,7 +263,9 @@ var UI = (function () {
     return out;
   }
   function markAll() {
-    var L = last(); if (!L) return; [].forEach.call(document.querySelectorAll('.dl'), function (e) { e.remove(); });
+    var L = last(), kept = U.kept && U.kept === U.G && !U.busy; if (!L && !kept) return; [].forEach.call(document.querySelectorAll('.dl'), function (e) { e.remove(); });
+    if (kept) { var f = document.querySelector(favSel(1)); if (f) { f.classList.add('got', 'theirs'); f.insertAdjacentHTML('beforeend', '<i class="dl">+1</i>'); } }
+    if (!L) return;
     L.marks.forEach(function (k) { var e = document.querySelector(k[0]); if (!e) return; e.classList.add('got', 'theirs'); if (k[1]) e.insertAdjacentHTML('beforeend', '<i class="dl">' + k[1] + '</i>'); });
     Object.keys(L.ghosts).forEach(function (s) { var e = document.querySelector('.cell[data-cell="' + s + '"]'); if (e && !G().board[s]) { e.classList.add('rv'); if (!e.firstChild) e.innerHTML = '<span class="gh">' + OART.gm(L.ghosts[s]) + '</span>'; } });
   }
@@ -295,7 +303,7 @@ var UI = (function () {
       card: m.t === 'buy' || m.t === 'reserve' ? (m.res !== undefined ? (p ? q('#rival .resb') : $('#resbtn')) : m.deck ? q('.card.back[data-deck="' + m.l + '"]') : q('.card[data-l="' + m.l + '"][data-i="' + m.i + '"]')) : null };
     x.cardR = rectOf(x.card); x.cellR = x.cells.map(rectOf);
     var ev = E.performMove(g, m), id = ++playId; U.actor = undefined;
-    U.sel = []; U.why = null; U.mode = null; U.resGold = null; if (p === 0) { U.recap = null; U.last = null; }
+    U.sel = []; U.why = null; U.mode = null; U.resGold = null; if (p === 0) { U.recap = null; U.last = null; U.kept = m.t === 'refill' && ev.fav ? g : null; if (U.kept && instant()) U.recap = REFILLED; }
     if (instant()) { U.say = U.sub = null; U.look = null; render(); U.anim = Promise.resolve(); }
     else { U.anim = show(m, ev, p, x, function () { return id !== playId; }); U.anim.catch(function () { render(); }); }
     save();
@@ -384,7 +392,7 @@ var UI = (function () {
     closeSheet(); logMove(m, 0); if (WIN.man) { WIN.man = null; LS('oa_win', null); }
     if (instant()) { doMove(m); after(); return; }
     var g = G(); U.busy = true; if ((m.t === 'buy' || m.t === 'reserve') && m.res === undefined) U.look = 1; winSync();
-    doMove(m); var id = playId, fin = function () { if (id !== playId || G() !== g) return; U.busy = false; U.look = null; U.say = U.sub = null; unring(); after(); };
+    doMove(m); var id = playId, fin = function () { if (id !== playId || G() !== g) return; U.busy = false; U.look = null; U.say = U.sub = null; unring(); if (U.kept === g) U.recap = REFILLED; after(); };
     U.anim.then(fin, fin);
   }
   function logMove(m, p) { try { (U.hist = U.hist || []).push(moveLine(m, G(), p, true)); if (U.hist.length > 60) U.hist.shift(); } catch (e) { } }
@@ -414,7 +422,7 @@ var UI = (function () {
     if (m.t === 'disc') return '10 tokens is the limit';
     if (m.t === 'steal') return 'Pinch, the jewel\'s power';
     if (m.t === 'tok') return 'Polish, the jewel\'s power';
-    if (m.t === 'royal') return 'A patron for the crowns';
+    if (m.t === 'royal') return 'A patron visits: ' + (p ? 'the rival' : 'you') + ' reached ' + (g.pl[p].roy.length ? 6 : 3) + ' crowns';
     if (m.t === 'fav') return 'The scroll goes back to the pile';
     if (m.t === 'take') { var n = E.tokens(g.pl[p]) + m.cells.length; return (p ? 'The rival now holds ' : 'You now hold ') + n; }
     return '';

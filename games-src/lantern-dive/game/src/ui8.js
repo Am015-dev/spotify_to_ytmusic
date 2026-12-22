@@ -143,7 +143,7 @@ function storyCheck() {
   if (UI.mode === 'descent') {
     const st = descStage(), p = Desc.load(), B = bossChar();
     if (G.tricks.length === 0 && G.phase === 'assign') {
-      if (!p.met.intro && once('intro', { who: 'mara', title: 'The Descent', body: 'Four zones, each harder. Each has three dives, then a boss. A failed dive costs one oxygen tank. You have ' + O2MAX + '). Finish every job to clear a dive. Ready?', btn: 'Let\'s dive', then: () => { const q = Desc.load(); q.met.intro = 1; Desc.save(q); } })) return true;
+      if (!p.met.intro && once('intro', { who: 'mara', title: 'The Descent', body: 'Four zones, each harder. Each has three dives, then a boss. A failed dive costs one oxygen tank. You have ' + O2MAX + ' tanks. Finish every job to clear a dive. Ready?', btn: 'Let\'s dive', then: () => { const q = Desc.load(); q.met.intro = 1; Desc.save(q); } })) return true;
       if (B && once('boss' + G.att, { who: G.boss.id, title: G.att === 1 ? B.name + ' appears!' : B.name + ' is waiting', body: B.intro + ' Curses: ' + G.boss.pool.map(c => CURSE[c].name + ' (' + CURSE[c].short.toLowerCase() + ')').join(', ') + '. Each job you finish hits me.', btn: 'Bring it on' })) return true;
       if (!B && st.si === 0 && G.att === 1 && once('zone', { who: 'mara', title: st.Z.name + ' · ' + st.Z.depth, body: st.zi === 0 ? 'Shallow and bright. Pick jobs your cards can do. Help the others.' : st.zi === 1 ? 'Murky water ahead. In some dives, a shown card has no mark.' : st.zi === 2 ? 'The trench is dark with many jobs. Signal early.' : 'The Abyss. The Leviathan curses EVERY trick. Good luck, diver.', btn: 'Dive' })) return true;
     }
