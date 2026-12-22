@@ -58,6 +58,10 @@ const L=(d,c,w,o)=>[Object.assign({d:typeof d==='string'?d:soft(d,1),c,w},o)];
 const Zm=(x,y,r,k,...l)=>{const a=(r||0)*Math.PI/180,c=Math.cos(a)*k,s=Math.sin(a)*k;return [{m:[c,s,-s,c,x,y],l:l.flat(9)}]},G=(x,y,r,...l)=>Zm(x,y,r,1,...l);   /* Zm scales, G does not */
 const M=(x,l)=>[{m:[-1,0,0,1,2*x,0],l:l.flat(9),mir:1}],glow=(x,y,r,c,a)=>[{glow:[x,y,r,c,a===undefined?.8:a]}],shade=(x,y,a,b,o)=>[{sh:[x,y,a,b,o||.4]}];
 const star=(n,x,y,R,r,t)=>[...Array(2*n)].map((_,i)=>{const a=i*Math.PI/n+(t||0),q=i%2?r:R;return[x+Math.sin(a)*q,y-Math.cos(a)*q]});
+/* a row of chances of its own; an edge that waves from side to side; the sheet of card below it */
+const rng=n=>()=>(n=n*16807%2147483647)/2147483647;
+const wave=(W,y,a,n,r)=>[...Array(n+1)].map((_,i)=>[W*i/n,y+(r()-.5)*2*a]);
+const sheet=(q,H,c,h)=>D(soft([[-60,q[0][1]]].concat(q,[[q[q.length-1][0]+60,q[q.length-1][1]]]),1)+'V'+(H+60)+'H-60z',c,{h});
 /* ---- gluing: list -> small steps on a canvas ---- */
 function steps(g,l,m,z,a,out){for(const q of l.flat(9)){if(!q)continue;
   if(q.l)steps(g,q.l,mul(m,q.m),z,a*(q.a===undefined?1:q.a),out);
@@ -88,6 +92,6 @@ const need=k=>{const u=url(k),i=u?0:queue.indexOf(k);if(i>0)queue.unshift(...que
 const img=(k,x,y,w,h,a)=>`<image data-pc="${k}" ${need(k)?`href="${pics[k]}"`:''} x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"${a||''}/>`;
 /* the drawer of card */
 const C={ivory:'#f8eedb',cream:'#ecdcb8',sand:'#dcc08e',kraft:'#b98a58',wood:'#86603f',bark:'#57392f',red:'#c8432f',wine:'#8a2430',rose:'#e58f78',orange:'#e08236',gold:'#e8b33c',butter:'#f8dc8a',green:'#7ba257',pine:'#3f6e50',moss:'#adc06e',teal:'#2f8a8a',mint:'#8ccabb',lapis:'#2c59ab',navy:'#1e3569',sky:'#7fa9d8',purple:'#733588',plum:'#46294f',night:'#261a33',lilac:'#a78bc4',skin:'#efbd98',tan:'#cf9068',brown:'#8a5b44',grey:'#9a94a0',iron:'#625e70',steel:'#bfcad8',pale:'#dcdfd6',ink:'#2a1a38'};
-Object.assign(root.PC,{known:art,C,P,B,D,E,L,G,Zm,M,glow,shade,star,poly,soft,plan,run,cutNow,piece,trace,hand,rnd,seed:n=>{sd=n},grain,mix,hex,def,url,soon,img,stat,breath,idle:()=>!busy&&!queue.length&&!fly,ready:k=>!!pics[k]});
-document.documentElement.classList.add('paper');grain().toBlob(b=>document.documentElement.style.setProperty('--grain','url('+URL.createObjectURL(b)+')'));
+Object.assign(root.PC,{known:art,rng,wave,sheet,C,P,B,D,E,L,G,Zm,M,glow,shade,star,poly,soft,plan,run,cutNow,piece,trace,hand,rnd,seed:n=>{sd=n},grain,mix,hex,def,url,soon,img,stat,breath,idle:()=>!busy&&!queue.length&&!fly,ready:k=>!!pics[k]});
+document.documentElement.classList.add('paper');{const c=document.createElement('canvas'),q=grain();c.width=c.height=q.width;const g=c.getContext('2d');g.globalAlpha=.45;g.drawImage(q,0,0);c.toBlob(b=>document.documentElement.style.setProperty('--grain','url('+URL.createObjectURL(b)+')'))}   /* thinner under text */
 })(typeof window!=='undefined'?window:globalThis);
