@@ -15,7 +15,9 @@
       game: 'via-tessera',
       scenarios: window.VTSCN || [],
       keepClear: ['.strips', '.hud-r', '.zoom', '.ptop', '#hand', '#acts', '.prow', '#store', '#rivalcard', '.gxst-q'],
-      phoneSlot: { after: '.ptop', before: '#hand', avoid: ['.zoom', '.strips', '#sheet', '#acts', '#undob', '#store'] },
+      noBtn: true,   // our own Lessons tab sits with the other table tabs
+     
+      phoneSlot: { after: '.hud-r', before: '.prow', avoid: ['.zoom', '.strips', '#sheet', '#acts', '#undob', '#store'] },
       settled: function () { return !VTUI.UI.busy; }
     });
     // phones: the lesson starts as a one-line chip (goal + tap to open) so the card never covers the map, the trade sheet or Undo/Trade
