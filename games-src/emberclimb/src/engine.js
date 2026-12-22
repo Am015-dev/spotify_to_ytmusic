@@ -4,7 +4,7 @@
   function rnd() { var t = G.rs = (G.rs + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   function ri(n) { return Math.floor(rnd() * n); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = ri(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function fx(k, w, n, x, b) { if (G.q.length > 300) G.q.shift(); G.q.push({ k: k, w: w, n: n, x: x, b: b || 0 }); }   // b = the part of a hit that Block soaked
+  function fx(k, w, n, x, b, y) { if (G.q.length > 300) G.q.shift(); var f = { k: k, w: w, n: n, x: x, b: b || 0 }; if (y) f.y = y; G.q.push(f); }   // b = the part of a hit that Block soaked, y = why the number is not the printed one
   function say(s) { G.msg = s; }
   function has(r) { return G.relics.indexOf(r) >= 0; }
   // ---------- cards
@@ -63,7 +63,7 @@
     if (e.fl.indexOf('t') >= 0) out.push('Retain: stays in hand at turn end.');
     if (e.fl.indexOf('x') >= 0 && e.type !== 'P') out.push('Exhaust.');
     if (e.fl.indexOf('u') >= 0) out.push('Unplayable.');
-    if (e.fl.indexOf('b') >= 0) out.push('End of turn in hand: lose 2 HP.');
+    if (e.fl.indexOf('b') >= 0) out.push('End of turn in hand: lose ' + SC + ' HP.');
     if (e.fl.indexOf('r') >= 0) out.push('Held at end: ' + SC + ' HP per card.');
     if (e.fl.indexOf('d') >= 0) out.push('End of turn in hand: Weak 1.');
     if (e.fl.indexOf('e') >= 0) out.push('Exhausts at turn end.');
@@ -72,19 +72,19 @@
   // ---------- setup
   function newGame(opt) {
     opt = opt || {}; var ks = (opt.heroes && opt.heroes.length ? opt.heroes : ['w']).slice(0, 2);
-    G = { v: 2, seed: opt.seed == null ? (Math.random() * 1e9) | 0 : opt.seed, uid: 0, q: [], msg: '', hs: [], gold: 4 * SC, relics: [], pots: [], pslots: 3, scr: 'map', b: null, rw: null, shop: null, evn: null, rest: null, at: -1, map: [], lucky: 0, revived: 0, floor: 0, wins: 0 };
+    G = { v: 2, seed: opt.seed == null ? (Math.random() * 1e9) | 0 : opt.seed, uid: 0, q: [], msg: '', hs: [], gold: (ks.length === 1 ? 2 : 0) * SC, relics: [], pots: [], pslots: 3, scr: 'map', b: null, rw: null, shop: null, evn: null, rest: null, at: -1, map: [], lucky: 0, revived: 0, floor: 0, wins: 0 };
     G.rs = G.seed | 0; G.pslots = 3 * ks.length;
-    G.asc = Math.max(0, Math.min(13, opt.asc | 0));   // Ascension (optional): 1 potion limit 2 each, 2 lose 5 max HP, 3 start with Regret, 4 smaller heal after an act boss, 5 dearer removal, 6 start at 90% HP. Levels 7-13 are not built.
+    G.asc = Math.max(0, Math.min(13, opt.asc | 0));   // Ascension (optional): 1 potion limit 2 each, 2 lose 1 max HP, 3 start with Regret, 4 smaller heal after an act boss, 5 dearer removal, 6 start at 90% HP. Levels 7-13 are not built.
     if (G.asc >= 1) G.pslots = 2 * ks.length;
     ks.forEach(function (k) {
       var H = D.H[k], h = { k: k, hp: H.hp, mhp: H.hp, deck: H.start.map(function (id) { return mk(id); }), dead: 0 };
       G.hs.push(h); G.relics.push(H.relic);
     });
-    if (G.asc >= 2) G.hs.forEach(function (h) { h.mhp -= 5; h.hp = h.mhp; });
+    if (G.asc >= 2) G.hs.forEach(function (h) { h.mhp -= SC; h.hp = h.mhp; });
     if (G.asc >= 3) G.hs.forEach(function (h) { h.deck.push(mk('regret')); });
     if (G.asc >= 6) G.hs.forEach(function (h) { h.hp = Math.ceil(h.mhp * 0.9); });
-    // Gentle (first climb): an easier mode made for the screen, NOT the rulebook. Only the player's numbers change (start HP x3,
-    // 3 starting Healing Draughts, Rest heals 12 tabletop units = 96); foes stay exactly tabletop. Boss wins on bench-newcomer (22 Dec, w s a m): blocks shown hits 20 42 66 13%, careless (CARELESS=1) 22 29 47 5%.
+    // Gentle (first climb): an easier mode made for the screen, NOT the rulebook. Only the player's numbers change (D.GENTLE:
+    // double HP, 3 Healing Draughts, Rest heals 6); foes stay exactly tabletop. A named choice, never the default.
     G.gentle = opt.gentle ? 1 : 0;
     if (G.gentle) { var GM = D.GENTLE; G.hs.forEach(function (h) { h.mhp = Math.round(h.mhp * GM.hp); h.hp = h.mhp; }); for (var gp = 0; gp < GM.pots && G.pots.length < G.pslots; gp++) G.pots.push(GM.pot); }
     G.boss = D.ENC.boss[ri(3)][0]; if (opt.boss) G.boss = opt.boss;
@@ -179,6 +179,12 @@
     G.killer = G.lastHit || 'self'; G.killIn = G.b ? G.b.kind : ''; G.scr = 'over'; G.won = 0; G.b = null; ATK = null;
   }
   // one hit: base (+Strength, +Wrath SCALE) then Weak -SCALE (floor 0) then Vulnerable x2; a Weak attacker on a Vulnerable target: neither applies
+  // the reason a hit is not its printed number, in the order the rules apply it: "1, +2 Strength, doubled by Vulnerable"
+  function why(base, str, weak, vul, wrath) {
+    var p = []; if (str) p.push('+' + str * SC + ' Strength'); if (wrath) p.push('+' + SC + ' Wrath');
+    if (weak && vul) p.push('Weak and Vulnerable cancel'); else { if (weak) p.push('-' + SC + ' Weak'); if (vul) p.push('doubled by Vulnerable'); }
+    return p.length ? [Math.max(0, base)].concat(p).join(', ') : '';
+  }
   function hitCalc(base, weak, vul) { var d = base; if (!(weak && vul)) { if (weak) d -= SC; d = Math.max(0, d); if (vul) d *= 2; } return Math.max(0, d); }
   function dmgBase(h, base, card) { return base + st(h, 'str') * SC + (card && card.type === 'A' && has('smoking-censer') ? SC : 0) + (h.stance === 'w' ? SC : 0); }
   var SPK_CARD = null;
@@ -189,7 +195,7 @@
     if (ATK) { ATK.any = 1; if (ATK.vt[ei] == null) ATK.vt[ei] = st(e, 'vuln') > 0; vul = ATK.vt[ei]; } else vul = st(e, 'vuln') > 0;
     var d = hitCalc(dmgBase(h, base, card), weak, vul);
     var a = Math.min(e.blk, d); e.blk -= a; var real = d - a;
-    fx('dmg', 'e' + G.b.en.indexOf(e), d, a > 0 && real === 0 ? 'blocked' : (st(h, 'str') > 0 ? 'str' : ''), a);
+    fx('dmg', 'e' + G.b.en.indexOf(e), d, a > 0 && real === 0 ? 'blocked' : (st(h, 'str') > 0 ? 'str' : ''), a, why(base, st(h, 'str'), weak, vul, h.stance === 'w'));
     if (real > 0) {
       e.hp -= real; e.asleep = 0;
       if (h.pw.envenom) addPoison(e, h.pw.envenom);
@@ -239,7 +245,7 @@
         case 'bodyslam': if (e) hitEnemy(h, e, h.blk - st(h, 'str') * SC, card); break;
         // a hero killed by Spikes mid-card sets G.b to null: stop before alive() reads it again (X repeats and later targets)
         case 'all': for (var r = 0; r < (X != null ? X : 1) && G.scr === 'battle'; r++) alive().forEach(function (t) { if (G.scr === 'battle') hitEnemy(h, t, o[1], card); }); break;
-        case 'blk': var b = o[1] + (card && card.type === 'S' && has('tin-flute') ? SC : 0); if (st(h, 'frail') > 0) b = Math.floor(b * 0.75); gainBlk(h, b); fx('blk', hi, b); break;
+        case 'blk': var b = o[1] + (card && card.type === 'S' && has('tin-flute') ? SC : 0); gainBlk(h, b); fx('blk', hi, b); break;
         case 'str': addSt(h, 'str', o[1]); fx('buff', hi, o[1], 'str'); break;
         case 'dblStr': addSt(h, 'str', st(h, 'str')); fx('buff', hi, 0, 'str'); break;
         case 'vuln': case 'weak': if (e && !e.dead) { addSt(e, k, o[1]); fx('debuff', 'e' + tgt, o[1], k); } break;
@@ -299,7 +305,7 @@
     });
   }
   // rest: tabletop 'Heal 3 HP' on a ~10 HP board = 30%; at the shelf's 70-80 HP scale that is 30% of max HP (rules-notes R09)
-  function restHeal(h) { return (G.gentle ? D.GENTLE.rest : 3) * SC + (has('healing-moss') ? SC : 0); }   // tabletop Rest: heal 3 (x SCALE = 24 = 30% of an 80 HP hero); Gentle: 12 x SCALE = 96
+  function restHeal(h) { return (G.gentle ? D.GENTLE.rest : 3) * SC + (has('healing-moss') ? SC : 0); }   // tabletop Rest: heal 3 ; Easy: D.GENTLE.rest
   function startBattle(kind) {
     var P = (G.act > 1 && D.ENCA[G.act]) || D.ENC, pool = kind === 'e' ? P.elite : kind === 'b' ? [[G.boss]] : (G.fights === 0 && P.first ? P.first : G.fights < 3 ? P.weak : P.strong);
     var ids = pool[ri(pool.length)].slice();
@@ -407,7 +413,7 @@
         for (var i = 0; i < (it.hits || 1); i++) {
           if (t.dead || G.scr !== 'battle') break;
           var dm = hitCalc(it.atk + st(e, 'str') * SC, weak, vul);
-          var a = Math.min(t.blk, dm); fx('hitme', 'h' + G.hs.indexOf(t), dm, a === dm ? 'blocked' : (st(e, 'str') > 0 ? 'str' : ''), a);
+          var a = Math.min(t.blk, dm); fx('hitme', 'h' + G.hs.indexOf(t), dm, a === dm ? 'blocked' : (st(e, 'str') > 0 ? 'str' : ''), a, why(it.atk, st(e, 'str'), weak, vul));
           hurtHero(t, dm);
         }
         if (G.scr === 'battle' && vul && t.st.vuln > 0) t.st.vuln--;
@@ -418,14 +424,13 @@
     if (it.str && it.atk) { addSt(e, 'str', it.str); fx('buff', ei, it.str, 'str'); }   // R24: card text reads top to bottom, the hit lands before the Strength
     // the action's text resolves top to bottom: the hit lands first, then its debuffs / added cards (so a Vulnerable it applies cannot double its own hit)
     tgs.forEach(function (t) { if (t.dead) return;
-      if (it.weak) addSt(t, 'weak', it.weak); if (it.vuln) addSt(t, 'vuln', it.vuln); if (it.frail) addSt(t, 'frail', it.frail);
+      if (it.weak) addSt(t, 'weak', it.weak); if (it.vuln) addSt(t, 'vuln', it.vuln);
       if (it.weak || it.vuln) fx('debuff', 'h' + G.hs.indexOf(t), it.weak || it.vuln, it.weak ? 'weak' : 'vuln');
       if (it.add) addCard(t, it.add[0], it.add[1], 'disc');
     });
     e.acted++; if (d.ritual && e.acted > 1) addSt(e, 'str', d.ritual);
   }
   function finishRound() {
-    G.hs.forEach(function (h) { if (h.st.frail > 0) h.st.frail--; });
     beginRound();
   }
   function settle() { var n = 0; while (G.b && G.b.ph === 'e' && n++ < 200) step(); }
@@ -632,9 +637,9 @@
     if (G.gold < 0) errs.push('gold<0'); if (G.b) { G.b.en.forEach(function (e) { if (e.hp < 0 || e.hp > e.mhp) errs.push('enemy hp'); }); if (poisonTotal() > CAP.poison) errs.push('poison>cap'); }
     return errs;
   }
-  function save() { try { localStorage.setItem('emberclimb.save', JSON.stringify(G)); } catch (e) { } }
-  function load() { try { var s = localStorage.getItem('emberclimb.save'); if (!s) return null; G = JSON.parse(s); return G; } catch (e) { return null; } }
-  function clear() { try { localStorage.removeItem('emberclimb.save'); } catch (e) { } }
+  function save() { try { localStorage.setItem('emberclimb.save2', JSON.stringify(G)); } catch (e) { } }
+  function load() { try { var s = localStorage.getItem('emberclimb.save2'); if (!s) return null; G = JSON.parse(s); return G; } catch (e) { return null; } }
+  function clear() { try { localStorage.removeItem('emberclimb.save2'); } catch (e) { } }
   function begin() { G.fights = 0; }
   // W420 previewPlay: dry-run one card play on a deep copy of the state; returns per-enemy damage/kill and block/heal per hero. Restores everything.
   function previewPlay(hi, ci, ti) {
@@ -662,11 +667,11 @@
       boss: function () { enterNode(G.map.length - 1); }, hurt: function (hi, n) { hurtHero(G.hs[hi], n, 1); },
       split: function () { if (G.b) { G.b.en.forEach(function (e) { if (D.ENEMIES[e.id].split) { e.hp = 0; e.dead = 1; } }); doSplits(); } },   // R24 ?scn=ec-split: the boss bursts at once
       win: function () { if (G.b) { G.b.en.forEach(function (e) { e.hp = 0; e.dead = 1; e.splitDone = 1; }); winBattle(); } },
-      shop: function () { G.at = G.map.filter(function (n) { return n.f === 3; })[0].id; G.floor = 3; G.gold = 400; genShop(); },
+      shop: function () { G.at = G.map.filter(function (n) { return n.f === 3; })[0].id; G.floor = 3; G.gold = 50; genShop(); },
       rest: function () { G.at = G.map.filter(function (n) { return n.f === 9; })[0].id; G.rest = { todo: G.hs.map(function (h, i) { return i; }) }; G.scr = 'rest'; G.hs.forEach(function (h) { h.hp = Math.floor(h.mhp * 0.5); }); },
       event: function (id) { G.at = G.map.filter(function (n) { return n.f === 4; })[0].id; G.evn = { id: id, res: null }; G.scr = 'event'; },
       over: function (w) { G.scr = 'over'; G.won = w ? 1 : 0; G.b = null; },
-      treasure: function () { G.at = G.map.filter(function (n) { return n.f === 5; })[0].id; G.rw = { gold: 30, cards: {}, relics: pickRelics('cu', G.hs.length), took: {}, treasure: 1, nrel: G.hs.length }; G.gold += 30; G.scr = 'reward'; }
+      treasure: function () { G.at = G.map.filter(function (n) { return n.f === 5; })[0].id; G.rw = { gold: 1, cards: {}, relics: pickRelics('cu', G.hs.length), took: {}, treasure: 1, nrel: G.hs.length }; G.gold += 1; G.scr = 'reward'; }
     },
     setSeed: function (s) { if (G) G.rs = s | 0; }, mk: mk
   };

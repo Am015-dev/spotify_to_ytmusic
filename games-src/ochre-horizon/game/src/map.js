@@ -38,20 +38,20 @@
     m1: { id: 'm1', name: 'Lantern Moon Port', offmap: true, adj: [], bonus: [] },
     m2: { id: 'm2', name: 'Far-Moon Habitat', offmap: true, adj: [], bonus: [] }
   };
-  // our own goal concepts (R99): breadth, gardens, mixed economy, machines, coasts / patrons, power grid, collections, stockpiles, frontier
+  // the published five and five, by what they count; the names are ours
   var MILESTONES = [
-    { k: 'polymath', name: 'Polymath', text: 'Tags of 7 different kinds in play', need: 7, m: 'tagKinds' },
-    { k: 'landholder', name: 'Landholder', text: 'A city of yours with 2 of your greeneries next to it', need: 1, m: 'gardenCity' },
-    { k: 'quartermaster', name: 'Quartermaster', text: 'Production of 5 different kinds', need: 5, m: 'prodKinds' },
-    { k: 'machinist', name: 'Machinist', text: '3 card actions in play', need: 3, m: 'actions' },
-    { k: 'coastkeeper', name: 'Coastkeeper', text: '3 of your tiles next to oceans', need: 3, m: 'coastTiles' }
+    { k: 'terra', name: 'High Standing', text: 'A rating of 35', short: 'rating', need: 35, m: 'tr' },
+    { k: 'cities', name: 'City Founder', text: '3 cities of yours', short: 'cities', need: 3, m: 'cities' },
+    { k: 'greens', name: 'Green Hand', text: '3 greeneries of yours', short: 'greeneries', need: 3, m: 'greens' },
+    { k: 'build', name: 'Mason', text: '8 building tags in play', short: 'building tags', need: 8, m: 'buildTags' },
+    { k: 'hand', name: 'Forward Thinker', text: '16 cards in your hand', short: 'cards in hand', need: 16, m: 'hand' }
   ];
   var AWARDS = [
-    { k: 'patron', name: 'Patron', text: 'Most VP printed on your cards', m: 'cardVP' },
-    { k: 'gridkeeper', name: 'Grid Keeper', text: 'Most energy + heat production', m: 'ehProd' },
-    { k: 'collector', name: 'Collector', text: 'Most Lasting cards in play', m: 'lasting' },
-    { k: 'outfitter', name: 'Outfitter', text: 'Most steel + titanium in stock', m: 'stStock' },
-    { k: 'frontier', name: 'Frontier', text: 'Most of your tiles on the map edge', m: 'edgeTiles' }
+    { k: 'land', name: 'Landholder', text: 'Most tiles in play', short: 'tiles', m: 'tiles' },
+    { k: 'bank', name: 'Treasurer', text: 'Highest credit production', short: 'credit production', m: 'mcProd' },
+    { k: 'sci', name: 'Scholar', text: 'Most science tags', short: 'science tags', m: 'sciTags' },
+    { k: 'heat', name: 'Stoker', text: 'Most heat in stock', short: 'heat', m: 'heat' },
+    { k: 'mine', name: 'Quarry Master', text: 'Most steel and titanium', short: 'steel + titanium', m: 'stStock' }
   ];
   root.OH_MAP = { ROWS: ROWS, spaces: spaces, order: order, OFFMAP: OFFMAP, MILESTONES: MILESTONES, AWARDS: AWARDS };
   if (typeof module !== 'undefined') module.exports = root.OH_MAP;
