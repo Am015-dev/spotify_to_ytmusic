@@ -50,18 +50,6 @@ function modeOf(){if(NET.on)return NET.mySeat>=0?'solo':'watch';const h=humans()
 function nm(s){return G&&G.seats[s]?G.seats[s].nm:'?'}
 // ---- newcomer-review additions (all new UI strings live here) ----
 const noGear=()=>!!G&&G.mission===1;
-const GLOSSARY=[['Stand','The rack in front of you. It holds your wires, sorted low to high. Only you see the faces of your own stand. With 2 or 3 players, some people hold two stands.'],
- ['Foreman','The player marked with a star (★). Takes the first turn. Then the turn passes clockwise.'],
- ['Info token','A marker placed in front of a wire. It tells everyone its number. In some jobs it says only even/odd, or "not this number".'],
- ['Tag','Tagging a wire means putting an info token in front of it. Everyone places one opening token at the start. A missed cut tags the wire that was pointed at.'],
- ['Fuse','The bomb timer. Every miss burns one step. With no step left, the bomb goes off.'],
- ['Dual cut','Point at a crewmate\'s wire. Say a number you hold. If it matches, both wires are cut. If not, it is a miss.'],
- ['Solo cut','Cut every wire of one value yourself. You need to hold all its wires still uncut. It never fails.'],
- ['Equipment (gear)','Cards on the table that unlock when the crew cuts certain numbers. Some jobs have none.'],
- ['Personal tool','A tool on your crew card, like the Twin Probe. You can use it once per job.'],
- ['Validation token','Goes on the track when a value has all four wires cut. That value is finished.'],
- ['Red wire','Never match a red wire. Pointing at one blows up the bomb. A player holding only reds reveals them and is done.']];
-const GLOSS_HTML='<h3>Glossary</h3><dl class="gloss">'+GLOSSARY.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')+'</dl>';
 function hintify(t){return String(t).replace(/The fuse is lit\./,'Round 1 begins: the foreman (★) takes the first turn.').replace(/(reveals \d+ red wires? and is done\.)/,'$1 (a player with only red wires shows them and is finished)').replace(/(validation token (\d+) goes on the track\.)/,'$1 (every wire of value $2 is cut, so $2 is finished)')}
 const DOING={infoStd:'choosing an opening info token',tagPick:'choosing which wire gets the info token',pickMatch:'choosing which wire to cut',swapPick:'choosing a wire to trade',designate:'choosing who must cut',declare:'turning over a number card'};
 function doing(q){return (q&&DOING[q.kind])||'answering a question'}
@@ -145,7 +133,7 @@ function aiHeld(){return !!(G&&!G.over&&UI.brief)}
 // one step of the computer crew is waiting to happen; aiNow() (a tap on the table) ends that wait, never more than one step
 function aiLater(f,ms){UI.aiFn=f;UI.aiT=setTimeout(()=>{UI.aiT=null;UI.aiFn=null;f()},ms)}
 function aiNow(){const f=UI.aiFn;if(!UI.aiT||!f)return false;clearTimeout(UI.aiT);UI.aiT=null;UI.aiFn=null;UI.aiNotBefore=0;TBL.sayT=0;f();return true}
-function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld())return;
+function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
   if(UI.sel&&UI.sel.off)return;                 // a human is choosing an any-time card: wait
   const s=decider();const open=G.step==='claim'||G.step==='snip';
   if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
@@ -162,7 +150,7 @@ function clockLeft(K){const ms=K.ms;if(ms.timer)return {left:ms.timer.show,real:
   if(ms.bus){const e=ms.bus.finalEnd!=null?ms.bus.finalEnd:ms.bus.ends;return e!=null?{left:Math.max(0,e-K.clock),real:Math.max(0,e-K.clock),label:ms.bus.finalEnd!=null?'Final dash':'Target'}:null}
   if(ms.bunker&&ms.bunker.ends!=null)return {left:Math.max(0,ms.bunker.ends-K.clock),real:Math.max(0,ms.bunker.ends-K.clock),label:'Objective'};
   if(ms.circus&&ms.circus.next!=null)return {left:Math.max(0,ms.circus.next-K.clock),real:999,label:'Next act'};return null}
-function clockRunning(){return !isClient()&&timedJob()&&UI.started&&!UI.pause&&!UI.brief&&G&&!G.over&&G.phase==='turn'&&!G.q&&passTo()<0&&Date.now()>=UI.holdUntil&&!(document.hidden)}
+function clockRunning(){return !isClient()&&timedJob()&&UI.started&&!UI.pause&&!UI.brief&&G&&!G.over&&G.phase==='turn'&&!G.q&&passTo()<0&&!(window.GXR&&GXR.isOpen())&&Date.now()>=UI.holdUntil&&!(document.hidden)}
 function clockTick(){if(!clockRunning()){UI.clockAcc=0;sndLoop('clock_loop',false);return}
   UI.clockAcc+=.25*UI.tickRate;sndLoop('clock_loop',SND.on&&!!ANIM);if(UI.clockAcc>=1){const n=Math.floor(UI.clockAcc);UI.clockAcc-=n;tick(n)}}
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};

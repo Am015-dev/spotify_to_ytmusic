@@ -382,5 +382,5 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 @media (max-width:759px){#barstat{padding:8px 6px}#barstat .td{margin-left:3px;padding-left:4px;border-left-width:1px}#barstat .td svg{margin-right:1px;width:14px}}
 :root{--gxs-room:#5e3f22;--gxs-cloth:#b3472f;--gxs-cloth2:#97391f;--gxs-sky:#a9dcf0;--gxs-paper:#fffaf0;--gxs-ink:#3f2f22;--gxs-go:#b3472f;--gxs-mark:#b3472f;--gxs-mark-off:#e3d3b6;--gxs-font:inherit}
 /* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
-#rulesd .rules :is(p,li){max-width:29em}#prefd .gx-row-l small{font-size:16px!important}
+#prefd .gx-row-l small{font-size:16px!important}
 #prefd :is([aria-pressed=true],[aria-checked=true]):is(button){background:#f0c04a;color:#241a12;box-shadow:inset 0 0 0 2px #241a12}

@@ -174,7 +174,7 @@ body.rivalturn .prow { background: #d9ebe4; }
 .sc-table { width: 100%; border-collapse: collapse; font-size: 16px; } .sc-table th, .sc-table td { padding: 5px 4px; border-bottom: 1px solid var(--vein); text-align: right; vertical-align: top; } .sc-table th:first-child, .sc-table td:first-child { text-align: left; } .sc-table td + td, .sc-table th + th { white-space: nowrap; width: 22%; }
 .sc-table tr.tot td { font-weight: 700; font-size: 20px; border: 0; } .sc-table .gi { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; } .sc-table .gi .ic { width: 22px; height: 22px; color: var(--terra2); } .sc-table .pad { visibility: hidden; }
 .rules h3, .ph { font: 700 18px var(--serif); color: var(--terra2); margin: 14px 0 4px; } .rules p, .rules li { line-height: 1.4; } .rules ul, .rules ol { padding-left: 22px; margin: 4px 0 8px; } .rules ul.rls { list-style: none; padding: 0; }
-.rules .rl { display: flex; gap: 10px; margin: 8px 0; } .rules .ri { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--grout); color: var(--gold); display: grid; place-items: center; } .rules .rl .ic, .rules p .ic { vertical-align: -4px; } .rules .g { width: 22px; height: 22px; margin: 0 1px; } .rules .g .ic { vertical-align: 0; }
+.rules p .ic { vertical-align: -4px; } .rules .g { width: 22px; height: 22px; margin: 0 1px; } .rules .g .ic { vertical-align: 0; }
 .ref { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--vein); } .ref .t b { display: block; }
 .pfacts { display: flex; flex-wrap: wrap; gap: 4px 14px; } .pfacts b { font-size: 20px; } .pgoods { display: flex; gap: 12px; padding: 8px 0; font-weight: 700; } .pg { display: inline-flex; align-items: center; gap: 4px; } .pg .g { width: 28px; height: 28px; }
 #drawer.tabbed .panel { width: min(760px, 100%); height: min(680px, 100%); display: flex; flex-direction: column; }
@@ -330,3 +330,6 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 #drawer .panel:has(.gx-menu,#mback) h2{font-size:24px}#drawer .panel:has(.gx-menu,#mback){width:min(560px,100%)}
 @media (min-width:1024px){#drawer .panel :is(p,li){font-size:max(18px,1em)}}#drawer .panel :is(p,li,small){max-width:29em}
 @media (min-width:1024px){#drawer .panel p.small{font-size:18px}}@media (max-width:1023px){#drawer .panel p.small{font-size:16px}}
+/* the rules book (rules.js) shows real card faces, at one fixed size whatever the screen */
+#gxr#gxr .cd { width: 84px; height: 112px; text-align: center; } #gxr#gxr .cd .nm { height: 24px; font-size: 15px; line-height: 23px; color: #fff; } #gxr#gxr .cd .nm.food { color: #2a1c12; }
+#gxr#gxr .cd .art { width: 40px; height: 40px; margin: auto; } #gxr#gxr .cd .does { font-size: 13px; line-height: 15px; color: #3b2416; } #gxr#gxr .cd .god { width: 26px; height: 26px; margin-bottom: 3px; color: #f0c04e; } #gxr#gxr .cd .god .ic { width: 18px; height: 18px; }

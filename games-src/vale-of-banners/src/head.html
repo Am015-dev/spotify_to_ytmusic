@@ -72,12 +72,6 @@ body:has(#tv:not([hidden])) .gx-app{pointer-events:none}   /* tile/goal card is 
 #start .tcard .btn{font-size:var(--fs)}
 #start .tcard .btn.big{font-size:calc(var(--fs2) * 1.15)}
 html body .gx-bar .gx-ibtn span{font-size:var(--fs)!important}
-/* Story map (shared kit) text floor on wide screens */
-@media (min-width:1024px){html body :is(.gxc-act b,.gxc-act small,.gxc-lab,.gxc-small,.gxc-tag,.gxc-goal,.gxc-st){font-size:max(16px,1em)!important}}
-html body,html body .gxc,html body .gxc-screen,html body .gxc-map{--gxc-a1:#2f5d3a!important;--gxc-a2:#7a4410!important;--gxc-a3:#2a3a6e!important}
-html body .gxc-disc,html body .gxc-pt-e,html body .gxc-lock{color:#fff!important;text-shadow:0 1px 3px #000,0 0 2px #000}
-html body .gxc-lock{font-size:0!important}
-html body .gxc-lock::before{content:'\1F512';font-size:16px}
 html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 
 /* ---- W366 phone shell: bar fits 390, 44px targets, landscape side dock, toast lane in the dock head ---- */
