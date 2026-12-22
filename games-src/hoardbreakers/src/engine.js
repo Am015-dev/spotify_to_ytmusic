@@ -10,11 +10,11 @@ function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.f
 E.clone = function (G) { return JSON.parse(JSON.stringify(G)); };
 // ---------- the board
 var key = E.key = function (x, y) { return Math.floor(x / 4) + ',' + Math.floor(y / 4); };
-var xy = E.xy = function (k) { var a = k.split(','); return [+a[0], +a[1]]; };
+var XY = {}, xy = E.xy = function (k) { var a = XY[k]; if (!a) { a = k.split(','); a = XY[k] = [+a[0], +a[1]]; } return a; };
 var nb = E.nb = function (k, d) { var a = xy(k); return (a[0] + DX[d]) + ',' + (a[1] + DY[d]); };
 var lx = function (v) { return ((v % 4) + 4) % 4; };
 function turn(p, r) { for (var x = p[0], y = p[1], i = 0; i < r; i++) { var t = x; x = 3 - y; y = t; } return [x, y]; }
-E.make = function (id, tx, ty, rot) { var t = D.TILE[id]; return { id: id, tx: tx, ty: ty, rot: rot, ex: t.exits.split('').map(function (c) { return SIDE[(SIDE.indexOf(c) + rot) % 4]; }).join(''), walls: t.walls.concat(t.pillars).map(function (p) { return turn(p, rot); }), mark: turn(t.mark, rot), arrow: t.arrow }; };
+E.make = function (id, tx, ty, rot) { var t = D.TILE[id]; return { id: id, tx: tx, ty: ty, rot: rot, ex: t.exits.split('').map(function (c) { return SIDE[(SIDE.indexOf(c) + rot) % 4]; }).join(''), walls: t.walls.concat(t.pillars).map(function (p) { return turn(p, rot); }), mark: turn(t.mark, rot), up: (t.feat || []).filter(function (f) { return f[0] === 'stairs' || f[0] === 'ladder'; }).map(function (f) { return turn([f[1], f[2]], rot); }), arrow: t.arrow }; };
 function floor(G, x, y) { var t = G.tiles[key(x, y)]; return !!t && !t.walls.some(function (w) { return w[0] === lx(x) && w[1] === lx(y); }); }
 function gate(G, x, y, x2, y2) {   // one straight step, walls only
   if (!floor(G, x, y) || !floor(G, x2, y2)) return false; var a = key(x, y), b = key(x2, y2); if (a === b) return true;
@@ -26,15 +26,17 @@ E.adj = function (G, a, b) { var A = feet(a), B = feet(b); return A.length + B.l
 function touch(G, a, b) { return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1 && step(G, a.x, a.y, b.x, b.y); }
 function edgeCells(k, d) { var a = xy(k), r = []; for (var i = 0; i < 4; i++) r.push(d === 0 ? [a[0] * 4 + i, a[1] * 4] : d === 2 ? [a[0] * 4 + i, a[1] * 4 + 3] : d === 1 ? [a[0] * 4 + 3, a[1] * 4 + i] : [a[0] * 4, a[1] * 4 + i]); return r; }
 E.linked = function (G, k, d) { var n = nb(k, d); return !!G.tiles[k] && !!G.tiles[n] && edgeCells(k, d).some(function (c) { return gate(G, c[0], c[1], c[0] + DX[d], c[1] + DY[d]); }); };
-E.openSides = function (G, k) { var t = G.tiles[k], r = []; for (var d = 0; d < 4; d++) if (t.ex.indexOf(SIDE[d]) >= 0 && t.shut !== d && !G.tiles[nb(k, d)]) r.push(d); return r; };
+E.openSides = function (G, k) { if (memo.t !== G.tiles || memo.n !== G.stat.tiles) memo = { t: G.tiles, n: G.stat.tiles, d: {} }; var M = memo.o = memo.o || {}; return M[k] || (M[k] = sides(G, k)); };
+function sides(G, k) { var t = G.tiles[k], r = []; if (t.sealed) return r; for (var d = 0; d < 4; d++) if (t.ex.indexOf(SIDE[d]) >= 0 && t.shut !== d && !G.tiles[nb(k, d)]) r.push(d); return r; };
 E.sidesAt = function (G, x, y) { var k = key(x, y); if (!floor(G, x, y)) return []; return E.openSides(G, k).filter(function (d) { return edgeCells(k, d).some(function (c) { return c[0] === x && c[1] === y; }); }); };
 var memo = { t: null, n: 0, d: {} };   // the way between tiles changes only when a tile is laid
 E.tileDist = function (G, from) { var n0 = G.stat.tiles; if (memo.t !== G.tiles || memo.n !== n0) memo = { t: G.tiles, n: n0, d: {} }; return memo.d[from] || (memo.d[from] = dist(G, from)); };
 function dist(G, from) { var d = {}, q = [from]; d[from] = 0; while (q.length) { var k = q.shift(); for (var s = 0; s < 4; s++) { var n = nb(k, s); if (d[n] === undefined && E.linked(G, k, s)) { d[n] = d[k] + 1; q.push(n); } } } return d; }
 var far = function (d, k) { return d[k] === undefined ? 99 : d[k]; };
-var up = function (h) { return h.hp > 0; };
+var up = E.up = function (h) { return h.hp > 0 && !h.off; };   // off = not on the board: 'left' = went out by the stairs
+var folk = E.folk = function (G) { return G.folk || []; }, unit = E.unit = function (G, i) { return i < 10 ? G.heroes[i] : folk(G).filter(function (f) { return f.i === i; })[0]; };   // villagers are 10 to 14
 E.monAt = function (G, x, y) { return G.mons.filter(function (m) { return m.x === x && m.y === y || D.MON[m.k].big && x - m.x >= 0 && x - m.x < 2 && y - m.y >= 0 && y - m.y < 2; })[0]; };
-E.heroAt = function (G, x, y) { return G.heroes.filter(function (h) { return h.x === x && h.y === y; })[0]; };
+E.heroAt = function (G, x, y) { return G.heroes.concat(folk(G)).filter(function (h) { return h.x === x && h.y === y; })[0]; };
 var free = E.free = function (G, x, y) { return floor(G, x, y) && !E.monAt(G, x, y) && !E.heroAt(G, x, y); };
 function cells(k) { var a = xy(k), r = []; for (var i = 0; i < 16; i++) r.push([a[0] * 4 + i % 4, a[1] * 4 + (i >> 2)]); return r; }
 E.cells = cells;
@@ -42,11 +44,16 @@ function spot(G, k, near, big) {   // where a figure lands on a tile: the mark, 
   var t = G.tiles[k], m = near || [t.tx * 4 + t.mark[0], t.ty * 4 + t.mark[1]];
   return cells(k).filter(function (c) { if (!big) return free(G, c[0], c[1]); var q = feet({ k: 'dragon', x: c[0], y: c[1] });   // a large one may lean over a wall, but half of it stands on floor
     return lx(c[0]) < 3 && lx(c[1]) < 3 && !q.some(function (p) { return E.monAt(G, p.x, p.y) || E.heroAt(G, p.x, p.y); }) && q.filter(function (p) { return floor(G, p.x, p.y); }).length > 1; }).sort(function (a, b) { return Math.hypot(a[0] - m[0], a[1] - m[1]) - Math.hypot(b[0] - m[0], b[1] - m[1]); })[0] || null; }
+function Spot(e) { this.x = e[0]; this.y = e[1]; this.d = e[2]; this.e = e; }   // a space in reach; its path is worked out only when somebody asks
+Object.defineProperty(Spot.prototype, 'path', { get: function () { var L = [], c = this.e; for (; c[3]; c = c[3]) L.unshift([c[0], c[1]]); return L; } });
+function beds(G, x, y) {   // the spaces one step from here, remembered until the board changes
+  if (memo.t !== G.tiles || memo.n !== G.stat.tiles) memo = { t: G.tiles, n: G.stat.tiles, d: {} }; var M = memo.s = memo.s || {}, k = x + ',' + y; if (M[k]) return M[k]; var L = M[k] = [];
+  for (var i = 0; i < 8; i++) { var a = x + [0, 1, 0, -1, 1, 1, -1, -1][i], b = y + [-1, 0, 1, 0, -1, 1, 1, -1][i]; if (step(G, x, y, a, b)) L.push([a, b, a + ',' + b]); } return L; }
 E.reach = function (G, h, sp) {   // {'x,y': {d, path}} every space a hero can stop on
-  var seen = {}, q = [[h.x, h.y, 0, []]], r = {}; seen[h.x + ',' + h.y] = 1;
-  while (q.length) { var c = q.shift(); if (c[2] >= sp) continue;
-    for (var i = 0; i < 9; i++) { var x = c[0] + [0, 1, 0, -1, 1, 1, -1, -1, 0][i], y = c[1] + [-1, 0, 1, 0, -1, 1, 1, -1, 0][i], k = x + ',' + y; if (seen[k] || !step(G, c[0], c[1], x, y) || E.monAt(G, x, y)) continue;
-      seen[k] = 1; var p = c[3].concat([[x, y]]); if (!E.heroAt(G, x, y)) r[k] = { x: x, y: y, d: c[2] + 1, path: p }; q.push([x, y, c[2] + 1, p]); } }
+  var seen = {}, q = [[h.x, h.y, 0, null]], r = {}, mon = {}, man = {}, j = 0; seen[h.x + ',' + h.y] = 1;
+  G.mons.forEach(function (m) { feet(m).forEach(function (f) { mon[f.x + ',' + f.y] = 1; }); }); G.heroes.concat(folk(G)).forEach(function (o) { man[o.x + ',' + o.y] = 1; });
+  while (j < q.length) { var c = q[j++]; if (c[2] >= sp) continue; var N = beds(G, c[0], c[1]);
+    for (var i = 0; i < N.length; i++) { var k = N[i][2]; if (seen[k] || mon[k]) continue; seen[k] = 1; var e = [N[i][0], N[i][1], c[2] + 1, c]; if (!man[k]) r[k] = new Spot(e); q.push(e); } }
   return r; };
 // ---------- numbers
 var has = function (h, id) { return h.items.filter(function (i) { return i.id === id && !i.used; })[0]; };
@@ -54,7 +61,7 @@ var hk = function (h) { return key(h.x, h.y); };
 E.curse = function (h, id) { return h.curses.indexOf(id) >= 0; };
 E.speed = function (h) { return D.HEROES[h.id].sp + h.items.reduce(function (a, i) { return a + (D.ITEM[i.id].sp || 0); }, 0) - (E.curse(h, 'lead') ? 2 : 0) - (h.slow ? h.load || 0 : 0); };
 E.maxhp = function (h) { return D.HEROES[h.id].hp + (h.lvl - 1) * 2; };
-E.ac = function (G, h) { var it = 0; G.heroes.forEach(function (o) { o.items.forEach(function (i) { var t = D.ITEM[i.id]; if (t.ac && (o === h || t.tile && hk(o) === hk(h))) it = Math.max(it, t.ac); }); });
+E.ac = function (G, h) { if (h.v) return h.ac; var it = 0; G.heroes.forEach(function (o) { o.items.forEach(function (i) { var t = D.ITEM[i.id]; if (t.ac && (o === h || t.tile && hk(o) === hk(h))) it = Math.max(it, t.ac); }); });
   return D.HEROES[h.id].ac + h.lvl - 1 + it + (G.ward === h.i ? 2 : 0) + h.img * 2 + (h.brace || 0) - (E.curse(h, 'strap') ? 4 : 0); };
 E.pow = function (id) { return D.POW[id] || D.ITEM[id].atkp; };
 E.bonus = function (G, h, p, m) { var near = E.adj(G, h, m), it = 0, still = !G.act.walk; h.items.forEach(function (i) { var t = D.ITEM[i.id]; if (t.atk && !t.atkp && (near || t.far && far(E.tileDist(G, hk(h)), hk(m)) <= 1)) it = Math.max(it, t.still && still ? t.still : t.atk); });
@@ -71,41 +78,56 @@ function pay(G) {   // the cards that make 5 with the least waste
 E.newGame = function (o) {
   o = o || {}; var lvl = o.lvl || 'normal', c = E.config(o.adv || 'bell', lvl, (o.heroes || [0, 0]).length, o.gifts), G = { v: 1, seed: o.seed || 1, rng: (o.seed || 1) * 7919 | 0, adv: o.adv || 'bell', lvl: lvl, first: o.first ? 1 : 0, heroes: [], cur: 0, turn: 0, phase: 'hero', tiles: {}, mons: [], uid: 1, xp: [], env: null, ward: null, c: c, gifts: (o.gifts || []).slice(), round: 1, laid: 0, done: 0, got: 0, noise: 0, surges: D.LEVELS[lvl].surges + (c.surge || 0), act: null, todo: [], pend: null, q: [], card: null, enc: 0, over: null, stat: { beat: {}, tiles: 0, enc: 0, surges: 0, last: '' }, dice: [] };
   if (c.start) G.tiles['0,0'] = E.make(c.start, 0, 0, 0); else { G.tiles['0,0'] = E.make('start-a', 0, 0, 0); G.tiles['1,0'] = E.make('start-b', 1, 0, 0); }
-  (c.laid || []).forEach(function (l) { var a = xy(l[0]); G.tiles[l[0]] = E.make(l[1], a[0], a[1], l[2]); });
-  var at = c.start ? [[1, 2], [2, 2], [1, 1], [2, 1], [1, 3]] : [[3, 2], [4, 2], [2, 1], [5, 1], [3, 3]];
+  if (c.pub) o.pub = 1; (c.laid || []).forEach(function (l) { var a = xy(l[0]); G.tiles[l[0]] = E.make(l[1], a[0], a[1], l[2]); });
+  var at = c.open ? [[0, 2], [3, 2], [0, 1], [2, 3], [0, 3]] : c.start ? [[1, 2], [2, 2], [1, 1], [2, 1], [1, 3]] : [[3, 2], [4, 2], [2, 1], [5, 1], [3, 3]];
   G.tut = o.tut || null; G.askDaily = o.askDaily ? 1 : 0;
   (o.heroes || [{ id: 'fighter', ctl: 'me' }, { id: 'cleric', ctl: 'ai' }]).forEach(function (h, i) { G.heroes.push({ i: i, id: h.id, ctl: h.ctl || 'me', x: at[i][0], y: at[i][1], hp: D.HEROES[h.id].hp, lvl: 1, used: {}, items: [], poison: 0, daze: 0, curses: [], cards: [], img: 0, load: 0, slow: c.slow || 0, deck: E.deckOk(h.id, h.deck) ? h.deck.slice() : D.HEROES[h.id].cards.slice() }); });
   G.mon = []; Object.keys(D.MON).forEach(function (k) { if (!D.MON[k].villain) G.mon.push(k, k, k); }); shuffle(G, G.mon); G.monDis = [];
   G.encD = shuffle(G, D.ENC.map(function (c) { return c.id; }).concat(c.enca || [])); G.encDis = [];
   G.tr = []; D.ITEMS.forEach(function (i) { for (var n = 0; n < i.n; n++) G.tr.push(i.id); }); shuffle(G, G.tr); G.trDis = [];
   G.rooms = {}; ['iron', 'bone'].forEach(function (s) { G.rooms[s] = shuffle(G, D.TILES.filter(function (t) { return t.kind === 'room' && t.set === s; }).map(function (t) { return t.id; })); }); G.roomD = shuffle(G, D.ROOMS.map(function (r) { return r.id; })); G.room = null; G.roomWant = o.room || (Array.isArray(c.room) ? c.room[Math.floor(rnd(G) * c.room.length)] : c.room || ''); G.doors = o.doors || c.doors ? shuffle(G, D.DOORS.slice()) : null;
-  G.stack = shuffle(G, D.TILES.filter(function (t) { return !t.kind; }).map(function (t) { return t.id; })).slice(0, Math.max(0, c.size - (c.tile ? 2 : 1))); if (c.tile) G.stack.splice(c.at[0] - 1 + Math.floor(rnd(G) * (c.at[1] - c.at[0] + 1)), 0, c.tile);   // top of the stack = first
-  if (!o.first) G.heroes.forEach(function (h) { for (var n = 0; n <= (c.items || 0); n++) h.items.push({ id: G.tr.pop() }); if (c.salve) h.items.push({ id: 'salve' }); });
+  if (o.camp) { G.camp = 1; if (c.gates) c.tile = c.gates[Math.floor(rnd(G) * c.gates.length)]; c.tokens = 1; if (o.camp.double) c.double = 1; if (o.camp.surges) G.surges = o.camp.surges; } G.purse = 0; G.toks = []; G.folk = []; G.boons = (o.boons || []).slice(); G.tokD = shuffle(G, D.TOKENS.slice()); G.added = []; G.backs = [];
+  G.stack = shuffle(G, D.TILES.filter(function (t) { return !t.kind && !(c.laid || []).some(function (l) { return l[1] === t.id; }); }).map(function (t) { return t.id; })); if (!c.pub) G.stack = G.stack.slice(0, Math.max(0, c.size - (c.tile ? 2 : 1))); [[c.tile, c.at], [c.tile2, c.at2]].filter(function (q) { return q[0]; }).sort(function (a, b) { return a[1][0] - b[1][0]; }).forEach(function (q) { G.stack.splice(q[1][0] - 1 + Math.floor(rnd(G) * (q[1][1] - q[1][0] + 1)), 0, q[0]); });
+  if (c.doors) (c.laid || []).forEach(function (l) { if (D.TILE[l[1]].door) shutDoor(G, l[0]); }); if (c.open) { ringRooms(G, '0,0', 'iron'); mark(G, 'opengate', '0,0'); bring(G, 'guest', 3); }   // top of the stack = first
+  if (!o.first) G.heroes.forEach(function (h) { var own = o.camp && o.camp.items && o.camp.items[h.id]; if (own) own.forEach(function (id) { h.items.push({ id: id }); if (G.tr.indexOf(id) >= 0) G.tr.splice(G.tr.indexOf(id), 1); }); else for (var n = 0; n <= (c.items || 0); n++) h.items.push({ id: G.tr.pop() }); if (c.salve) h.items.push({ id: 'salve' }); });
+  ['map1', 'map2'].forEach(function (b) { var i = G.boons.indexOf(b), e = i >= 0 && edgeTile(G, '0,0'); if (!e || !G.stack.length) return; G.boons.splice(i, 1); lay(G, e, E.openSides(G, e)[0], G.stack.splice(D.TILE[G.stack[0]].kind ? 1 : 0, 1)[0]); G.laid++; });   // a boon: the first tile lies there already, empty
   if (c.sleeper) E.newFoe(G, c.foe, '0,0', c.hp).sleep = 1;
   if (o.set) o.set(G, { mon: function (k, x, y, i) { G.mons.push({ uid: G.uid++, k: k, x: x, y: y, hp: D.MON[k].hp }); G.heroes[i].cards.push({ k: k }); G.mon.splice(G.mon.indexOf(k), 1); } }); out = []; startTurn(G); G.opening = 1; return G; };
 // the numbers of an adventure for this level and number of heroes, with what earlier choices bring
-E.config = function (adv, lvl, n, gifts) { var A = D.ADV[adv], c = {}, k; ['size', 'start', 'tile', 'win', 'foe', 'room', 'doors', 'thing', 'pairs', 'slow', 'brew', 'hunter', 'smoke', 'sleeper', 'greed', 'dark', 'rift', 'enca', 'laid', 'siege'].forEach(function (f) { if (A[f] !== undefined) c[f] = A[f]; });
-  for (k in A.tune[lvl]) c[k] = A.tune[lvl][k]; ['n', 'hp', 'wave'].forEach(function (f) { if (Array.isArray(c[f])) c[f] = c[f][n - 1]; }); c = E.clone(c); if (n === 1 && c.smoke) { c.smoke[0] += 3; if (c.twice) c.twice += 4; }   // one hero finds tiles half as fast
+E.config = function (adv, lvl, n, gifts) { var A = D.ADV[adv], c = {}, k; ['size', 'start', 'tile', 'win', 'foe', 'room', 'doors', 'thing', 'pairs', 'slow', 'brew', 'hunter', 'smoke', 'sleeper', 'greed', 'dark', 'rift', 'enca', 'laid', 'siege', 'pub', 'max', 'n', 'at', 'tile2', 'at2', 'need', 'exits', 'exit', 'vault', 'rooms', 'sealed', 'open', 'steal', 'figures', 'folkAll', 'gates', 'camp'].forEach(function (f) { if (A[f] !== undefined) c[f] = A[f]; });
+  if (A.tune) for (k in A.tune[lvl]) c[k] = A.tune[lvl][k]; ['n', 'hp', 'wave'].forEach(function (f) { if (Array.isArray(c[f])) c[f] = c[f][n - 1]; }); c = E.clone(c); if (n === 1 && c.smoke) { c.smoke[0] += 3; if (c.twice) c.twice += 4; }   // one hero finds tiles half as fast
   (gifts || []).forEach(function (g) { var q = D.GIFTS[g]; if (!q || q.adv !== adv) return; for (k in q.add) if (k === 'at') c.at = c.at.map(function (v) { return v + q.add.at; }); else c[k] = k === 'n' || k === 'hp' ? Math.max(1, c[k] + q.add[k]) : (c[k] || 0) + q.add[k]; }); return c; };
 E.tell = function (G, t) { return t.replace('{n}', G.c.n).replace('{noise}', G.c.noise).replace('{wave}', G.c.wave).replace('{every}', G.c.every); };   // texts with this game's numbers
-E.goal = function (G) { return E.tell(G, D.ADV[G.adv].goal); };
+E.goal = function (G) { var r = G.c.win === 'room' && G.room && D.ROOM[G.room.id], w = E.mayLeave(G); return w ? 'Everybody out by the ' + (w[0] === 't39' ? 'ladder' : w[0] === 't38' ? 'tunnel' : 'stairs') + '.' : r ? r.g.replace('{gold}', G.room.goal) : E.tell(G, D.ADV[G.adv].goal); };
 E.loads = function (G) { return G.heroes.reduce(function (a, h) { return a + (h.load || 0); }, 0); };
 E.progress = function (G) {   // how far we are: {t, n, of}
-  var c = G.c, f = foeOf(G); if (c.win === 'hunt') return { t: 'Monsters beaten', n: beaten(G), of: c.n }; if (c.win === 'bring') return { t: 'Miners at the stairs', n: G.got, of: c.n }; if (c.win === 'gather') return { t: 'Gold', n: E.loads(G), of: c.n }; if (c.win === 'last') return { t: 'Rounds', n: G.round - 1, of: c.n };
+  var c = G.c, f = foeOf(G) || G.room && G.mons.filter(function (m) { return m.uid === G.room.foe || m.uid === G.room.obj; }).sort(function (a, b) { return !!D.MON[a.k].obj - !!D.MON[b.k].obj; })[0]; if (G.time) return { t: 'Candles', n: G.time, of: 5 }; if (G.room && G.room.goal) return { t: 'Gold', n: Math.min(G.purse, G.room.goal), of: G.room.goal }; if (c.win === 'hunt') return { t: 'Monsters beaten', n: beaten(G), of: c.n }; if (c.win === 'bring') return { t: 'Miners at the stairs', n: G.got, of: c.n }; if (c.win === 'gather') return { t: 'Gold', n: E.loads(G), of: c.n }; if (c.win === 'last') return { t: 'Rounds', n: G.round - 1, of: c.n };
   if (c.win === 'out' && c.n) return { t: 'Sacks', n: E.loads(G), of: c.n }; if (c.win === 'work') return { t: 'Gate closed', n: G.done, of: c.n }; if (c.sleeper && G.done < c.n) return { t: 'Seals broken', n: G.done, of: c.n }; if (f) return { t: 'Hits on ' + D.MON[f.k].nm.replace(/^The /, 'the '), n: f.max - f.hp, of: f.max }; if (c.noise) return { t: 'Noises', n: G.noise, of: c.noise }; return null; };
 E.ending = function (G) {   // the end in three lines: the story, what decided it, how close it was
   var A = D.ADV[G.adv], st = G.stat, p = E.progress(G), low = G.heroes.slice().sort(function (x, y) { return x.hp - y.hp; })[0], nm = D.HEROES[low.id].nm, s = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
   if (G.over && G.over.win) return [A.after, s(beaten(G), 'monster') + ' beaten, ' + s(st.tiles, 'tile') + ' found, ' + s(st.enc, 'encounter') + ' survived.', low.hp <= 0 ? nm + ' lay on the floor when it was over.' : st.surges ? 'Closest call: ' + s(st.surges, 'surge') + ' spent, ' + nm + ' has ' + s(low.hp, 'hit point') + ' left.' : 'Nobody needed a surge.'];
   return [A.lost, (G.over ? G.over.why : '') + (st.last ? ' What did it: ' + st.last + '.' : ''), p ? p.t + ': ' + p.n + ' of ' + p.of + '.' : G.c.tile && G.stack.indexOf(G.c.tile) >= 0 ? 'It was still ' + s(G.stack.indexOf(G.c.tile) + 1, 'tile') + ' away.' : 'You had already found the place.']; };
-E.stops = function (done) { return D.STOPS.filter(function (k) { return D.ADV[k].no <= Object.keys(done || {}).length + 3; }); };   // open stops of the journey: three from the start, one more with every win
+E.stops = function (done) { var all = Object.keys(done || {}), n = all.filter(function (k) { return D.ROAD.indexOf(k) >= 0; }).length; return D.ROAD.filter(function (k) { return D.ADV[k].no <= n + 4 || done && done[k]; }).concat(D.SIDE.filter(function (k) { return D.ADV[k].no <= all.length + 3 || done && done[k]; })); };   // open places: four on the road and three beside it from the start, one more with every win
 function beaten(G) { return Object.keys(G.stat.beat).reduce(function (a, k) { return a + G.stat.beat[k]; }, 0); }
 var foeOf = E.foe = function (G) { return G.mons.filter(function (m) { return m.k === G.c.foe; })[0]; };
 E.lit = function (G, m) { var d = E.tileDist(G, hk(m)); return Object.keys(G.tiles).some(function (k) { return G.tiles[k].marker === 'lit' && far(d, k) <= 1; }); };
 E.shut = function (G, m) { return m.sleep ? 'He sleeps in stone. Break the seals first.' : G.c.dark && m.k === G.c.foe && !E.lit(G, m) ? 'He stands in the dark. Only in the light of a lamp can he be struck.' : ''; };   // why this figure cannot be struck now
 var isStart = function (G, k) { return /^start/.test(D.TILE[G.tiles[k].id].kind || G.tiles[k].id); };
+// where the way out is open now: a list of tile ids ('start' = the stairs), or null
+E.mayLeave = function (G) { var c = G.c, r = G.room && D.ROOM[G.room.id]; if (G.over) return null; if (c.win === 'leave') return c.need === 'foe' && !G.stat.beat[c.foe] || c.need === 'room' && !E.roomDone(G) ? null : c.exits;
+  if (c.win === 'room') return r && /leave|gold/.test(r.win) && E.roomDone(G) ? r.exit ? [r.exit] : ['start'] : null; if (c.win === 'carry') return G.heroes.some(function (h) { return h.prize; }) ? c.exits : null; return c.win === 'out' && E.loads(G) >= (c.n || 0) ? [c.tile] : null; };
+E.outs = function (G) { var w = E.mayLeave(G), L = []; if (w) Object.keys(G.tiles).forEach(function (k) { var t = G.tiles[k]; if (w.indexOf(t.id) >= 0 || w.indexOf('start') >= 0 && isStart(G, k)) (t.up || []).forEach(function (u) { L.push([t.tx * 4 + u[0], t.ty * 4 + u[1]]); }); }); return L; };   // the very spaces
+function leave(G, h) { if (!up(h) || !E.outs(G).some(function (c) { return c[0] === h.x && c[1] === h.y; }) || G.c.win === 'carry' && !h.prize) return; h.off = 'left'; h.x = h.y = -400 - 8 * h.i; ev('left', { h: h.i }); if (G.c.win === 'carry' || G.heroes.every(function (o) { return o.off === 'left'; })) win(G); }
+// tokens lie on a space and are taken from it or from any space next to it, at any time in the hero phase (atEnd: when it ends, with no monster on the tile)
+function token(G, id, k, n) { var t = G.tiles[k], m = t.mark, c = cells(k).filter(function (p) { return floor(G, p[0], p[1]) && !G.toks.some(function (o) { return o.x === p[0] && o.y === p[1]; }); }).sort(function (a, b) { return Math.hypot(lx(a[0]) - m[0], lx(a[1]) - m[1]) - Math.hypot(lx(b[0]) - m[0], lx(b[1]) - m[1]); })[0]; G.toks.push({ id: id, n: n, x: c[0], y: c[1] }); ev('token', { id: id, x: c[0], y: c[1] }); }
+E.near = function (G, h, t) { return h.x === t.x && h.y === t.y || touch(G, h, t); };
+function gain(G, h, t) { G.toks.splice(G.toks.indexOf(t), 1); ev('taken', { h: h.i, id: t.id, n: t.n, x: t.x, y: t.y }); if (t.id !== 'coins') h.prize = t.id; else if (t.n) { G.purse += t.n; ev('coin', { h: h.i, n: t.n, all: G.purse }); } else { var it = drawItem(G); if (it) { ev('loot', { h: h.i, id: it }); give(G, h, it); } } judge(G); }
+function slip(G, id, n) { G.encD.splice(Math.max(0, G.encD.length - Math.floor(rnd(G) * Math.min(n, G.encD.length + 1))), 0, id); }   // a card goes among the next n; 1 = on top
+function bring(G, id, n) { if (G.added.indexOf(id) >= 0) return; G.added.push(id); slip(G, id, n); ev('added', { id: id }); }
+function shutDoor(G, k) { var s = E.openSides(G, k); if (!G.doors || !G.doors.length || !s.length) return; G.tiles[k].shut = s[0]; G.tiles[k].token = G.doors.shift(); mark(G, 'door', k); memo.t = null; }
 function judge(G) {   // is it won?
-  if (G.over) return; var c = G.c, n = c.n || 0; if (c.win === 'hunt' && beaten(G) >= n || c.win === 'bring' && G.got >= n || c.win === 'gather' && E.loads(G) >= n || c.win === 'work' && G.done >= n || c.win === 'last' && G.round > n) return win(G);
-  if (c.win === 'out' && E.loads(G) >= n && G.heroes.every(function (h) { return G.tiles[hk(h)].id === c.tile; })) win(G); }
+  if (G.over) return; var c = G.c, n = c.n || 0; if (c.win === 'room' && G.room && !/leave|gold/.test(D.ROOM[G.room.id].win) && E.roomDone(G) || c.win === 'fetch' && E.roomDone(G) && G.heroes.some(function (h) { return h.prize; })) return win(G); if (c.win === 'hunt' && beaten(G) >= n || c.win === 'bring' && G.got >= n || c.win === 'gather' && E.loads(G) >= n || c.win === 'work' && G.done >= n || c.win === 'last' && G.round > n) return win(G);
+  }
 function fetch1(G, h) {   // pick up what lies here, bring what I carry
   var k = hk(h), id = G.tiles[k].marker; if (!up(h) || G.over) return; if (id && D.E[id].load && !G.mons.some(function (m) { return hk(m) === k; })) { h.load = (h.load || 0) + 1; clear(G, k); ev('take', { h: h.i, id: id, n: h.load }); if (G.c.greed) { judge(G); if (!G.over) spawn(G, h, k); } }
   if (G.c.win === 'bring' && h.load && isStart(G, k)) { G.got += h.load; h.load = 0; ev('got', { h: h.i, n: G.got, of: G.c.n }); } judge(G); }
@@ -127,62 +149,86 @@ function hurt(G, h, n, why) { if (!up(h) || n <= 0) return; h.hp = Math.max(0, h
 function endCurse(G, h, id) { h.curses.splice(h.curses.indexOf(id), 1); G.encDis.push(id); ev('curse', { h: h.i, id: id, on: 0 }); }
 function save(G, h, id, plus) { var r = d20(G), ok = r + (plus || 0) >= 10; ev('save', { h: h.i, c: id, r: r, plus: plus || 0, ok: ok }); return ok; }
 // ---------- monsters come and go
-function drawMon(G, h) { for (var i = 0; i < 60; i++) { if (!G.mon.length) { G.mon = shuffle(G, G.monDis); G.monDis = []; } if (!G.mon.length) return null; var k = G.mon.pop(); if (h.cards.some(function (c) { return c.k === k; })) { G.monDis.unshift(k); continue; } return k; } return null; }
+function left(G, k) { return 3 - (G.c.figures ? G.stat.beat[k] || 0 : 0) - G.mons.filter(function (m) { return m.k === k; }).length; }   // figures of a kind that can still come
+function drawMon(G, h) { for (var i = 0; i < 60; i++) { if (!G.mon.length) { G.mon = shuffle(G, G.monDis); G.monDis = []; } if (!G.mon.length) return null; var k = G.mon.pop(); if (h.cards.some(function (c) { return c.k === k; }) || G.c.figures && left(G, k) <= 0) { G.monDis.unshift(k); continue; } return k; } return null; }
 function put(G, k, at, near) { var big = D.MON[k].big, c = spot(G, at, near, big); if (!c) { var d = E.tileDist(G, at); Object.keys(d).sort(function (a, b) { return d[a] - d[b]; }).some(function (t) { return (c = spot(G, t, null, big)); }); } if (!c) return null; var m = { uid: G.uid++, k: k, x: c[0], y: c[1], hp: D.MON[k].hp }; G.mons.push(m); ev('spawn', { uid: m.uid, k: k, x: m.x, y: m.y }); return m; }
-function spawn(G, h, at, k) { k = k || drawMon(G, h); if (!k) return; h.cards.push({ k: k }); ev('card', { h: h.i, k: k }); var n = D.MON[k].trio ? 3 - G.mons.filter(function (m) { return m.k === k; }).length : 1, first = null; for (var i = 0; i < n; i++) { var m = put(G, k, at, first && [first.x, first.y]); first = first || m; }
+function spawn(G, h, at, k) { k = k || drawMon(G, h); if (!k) return; h.cards.push({ k: k }); ev('card', { h: h.i, k: k }); var n = D.MON[k].trio ? left(G, k) : 1, first = null; for (var i = 0; i < n; i++) { var m = put(G, k, at, first && [first.x, first.y]); first = first || m; }
+  if (first && (G.boons || []).indexOf(D.MON[k].fam) >= 0) G.todo.push({ k: 'boon', h: h.i, m: k, uid: first.uid });
   if (G.phase === 'acts') G.mons.filter(function (m) { return m.k === k; }).slice(-Math.max(1, n)).forEach(function (m) { G.q.push({ uid: m.uid }); }); }
 function edgeTile(G, from) { var d = E.tileDist(G, from); return Object.keys(d).filter(function (k) { return E.openSides(G, k).length; }).sort(function (a, b) { return d[a] - d[b]; })[0]; }
 function lay(G, k, d, id) {   // lay tile id against side d of tile k, arrow towards k
   var n = nb(k, d), a = xy(n), t = G.tiles[n] = E.make(id, a[0], a[1], (((d + 2) % 4) - 2 + 4) % 4); G.stat.tiles++; ev('tile', { k: n, id: id, from: k, d: d }); return t; }
-function fill(G, h, n) { if (G.tiles[n].id === G.c.tile && G.c.foe && !G.c.hunter && !foeOf(G)) E.newFoe(G, G.c.foe, n, G.c.hp); spawn(G, h, n); }
-E.newFoe = function (G, k, at, hp) { var m = put(G, k, at); if (!m) return null; m.hp = m.max = hp || D.MON[k].hp; ev('villain', { uid: m.uid, k: k }); return m; };
+function fill(G, h, n) { if (G.tiles[n].id === G.c.tile && G.c.vault) { var u = G.uid; for (var q = 0; q < G.c.vault; q++) spawn(G, h, n); G.room = { id: 'vault', at: [n], n: n }; G.mons.forEach(function (m) { if (m.uid >= u) m.room = 1; }); token(G, 'satchel', n); G.haunt = 1; ev('alarm', {}); return; } if (G.tiles[n].id === G.c.tile && G.c.foe && !G.c.hunter && !foeOf(G)) E.newFoe(G, G.c.foe, n, G.c.hp); spawn(G, h, n); }
+E.newFoe = function (G, k, at, hp) { var m = put(G, k, at); if (!m) return null; m.hp = m.max = hp || D.MON[k].hp; ev('villain', { uid: m.uid, k: k }); if (k === 'dragon' && (G.c.pub || G.camp)) bring(G, 'flames', 3); return m; };
 function mark(G, id, k) { if (G.tiles[k].marker) return false; G.tiles[k].marker = id; ev('mark', { id: id, at: k, from: k }); return true; }   // a thing on a tile
 function clear(G, k) { var id = G.tiles[k].marker; delete G.tiles[k].marker; ev('unmark', { id: id, at: k }); }
 function pick(G, k, d, low) {   // the next tile; one that would close the last way on goes under a later one
   var S = G.stack, i = low ? S.length - 1 : 0, others = Object.keys(G.tiles).some(function (q) { return G.tiles[q].shut !== undefined || E.openSides(G, q).some(function (s) { return nb(q, s) !== nb(k, d); }); });
-  if (!others && S.length > 1) { var fits = function (id) { var t = E.make(id, 0, 0, (((d + 2) % 4) - 2 + 4) % 4), n = nb(k, d); return D.TILE[id].kind === 'gate' || t.ex.split('').some(function (c) { return !G.tiles[nb(n, SIDE.indexOf(c))]; }); }; if (!fits(S[i])) { var j = S.findIndex(fits); if (j >= 0) i = j; } }
+  if (!others && S.length > 1) { var fits = function (id) { var t = E.make(id, 0, 0, (((d + 2) % 4) - 2 + 4) % 4), n = nb(k, d); return D.TILE[id].kind === 'gate' || D.TILE[id].kind === 'exit' && (G.c.win === 'leave' || G.c.win === 'carry') || t.ex.split('').some(function (c) { return !G.tiles[nb(n, SIDE.indexOf(c))]; }); }; if (!fits(S[i])) { var j = S.findIndex(fits); if (j >= 0) i = j; } }
   return S.splice(i, 1)[0]; }
 function explore(G, h, k, d, low) {   // a new tile and all that comes with it; true = a black arrow
   var n = nb(k, d), id = pick(G, k, d, low), t = lay(G, k, d, id), T = D.TILE[id], black = t.arrow === 'black', s; G.laid++;
   if (G.c.strew && G.c.strew.indexOf(G.laid) >= 0) mark(G, G.c.thing, n);
-  if (T.door && G.doors && G.doors.length && (s = E.openSides(G, n)).length) { t.shut = s[0]; t.token = G.doors.shift(); mark(G, 'door', n); }
-  if (T.kind === 'gate') { chamber(G, h, n, T.set); if (G.c.rift) mark(G, 'rift', n); } else fill(G, h, n); if (G.c.pairs && black) spawn(G, h, n);
+  if (T.door) shutDoor(G, n); if (T.kind === 'gate' && G.c.sealed && G.doors.length) { shutDoor(G, n); t.sealed = 1; }
+  else if (T.kind === 'gate') { chamber(G, h, n, T.set); if (G.c.rift) mark(G, 'rift', n); } else fill(G, h, n); if (G.c.pairs && black) spawn(G, h, n);
   if (T.long && G.stack.length && !G.over && (s = E.openSides(G, n)).length) black = explore(G, h, n, s[0], low) || black; return black; }
 function takeCard(G, k) { var a = [G.mon, G.monDis].filter(function (q) { return q.indexOf(k) >= 0; })[0]; if (!a) return false; a.splice(a.indexOf(k), 1); return true; }
+function ringRooms(G, n, set) { var L = [n], at = []; while (L.length) { var k = L.shift(); E.openSides(G, k).forEach(function (d) { if (!G.rooms[set].length || G.tiles[nb(k, d)]) return; var id = G.rooms[set].shift(); lay(G, k, d, id); at.push(nb(k, d)); if (D.TILE[id].large) L.push(nb(k, d)); }); } return at; }
 function chamber(G, h, n, set) {   // the rooms behind a gate, the chamber card, and who stands there
-  var L = [n], at = [], R, from = G.uid, N = G.heroes.length, i, j;
-  while (L.length) { var k = L.shift(); E.openSides(G, k).forEach(function (d) { if (!G.rooms[set].length || G.tiles[nb(k, d)]) return; var id = G.rooms[set].shift(); lay(G, k, d, id); at.push(nb(k, d)); if (D.TILE[id].large) L.push(nb(k, d)); }); }
-  if (!at.length) at = [n]; R = D.ROOM[G.roomWant || G.roomD.shift()]; G.room = { id: R.id, at: at, turn: G.turn }; ev('room', { id: R.id, at: at });
-  var seat = function () { return at.slice().sort(function (a, b) { return G.mons.filter(function (m) { return hk(m) === a; }).length - G.mons.filter(function (m) { return hk(m) === b; }).length; })[0]; };
-  var large = at.filter(function (k) { return D.TILE[G.tiles[k].id].large; })[0]; if (R.foe && !(R.foe === G.c.foe && foeOf(G))) E.newFoe(G, R.foe, large || at[0], R.foe === G.c.foe ? G.c.hp : 0);
+  var at = ringRooms(G, n, set), from = G.uid, N = G.heroes.length, i, j, c = G.c, R, r, f; if (!at.length) at = [n];
+  R = c.steal ? { id: 'crown', add: [], each: 1, foe: 'statue', win: 'none' } : D.ROOM[c.rooms && c.rooms[set] || G.roomWant || G.roomD.shift()]; r = G.room = { id: R.id, at: at, n: n, turn: G.turn }; if (!c.steal) ev('room', { id: R.id, at: at });
+  var seat = function () { return at.slice().sort(function (a, b) { return cnt(G, a) - cnt(G, b); })[0]; }, large = at.filter(function (k) { return D.TILE[G.tiles[k].id].large; })[0];
+  var draw = function (o) { var k = drawMon(G, o); if (k && (R.fam && R.fam.indexOf(D.MON[k].fam) < 0 || R.rich && D.MON[k].xp < 2)) { G.monDis.unshift(k); ev('redraw', { h: o.i, k: k }); k = drawMon(G, o); } if (k) spawn(G, o, seat(), k); };
+  f = R.foe === '?' ? shuffle(G, Object.keys(D.MON).filter(function (k) { return D.MON[k].villain && !D.MON[k].ours && !D.MON[k].obj; }))[0] : R.foe; if (f && !(f === c.foe && foeOf(G))) { f = E.newFoe(G, f, R.gate ? n : large || at[0], f === c.foe ? c.hp : 0); if (f) r.foe = f.uid; }
+  if (R.obj) { f = E.newFoe(G, R.obj, large || at[0]); r.obj = f.uid; } if (R.time) { G.time = R.time; bring(G, 'candle', 1); }
   R.add.forEach(function (k) { for (i = 0; i < N; i++) { var o = G.heroes[(h.i + i) % N]; if (!o.cards.some(function (c) { return c.k === k; })) { if (takeCard(G, k)) spawn(G, o, seat(), k); break; } } });
-  for (j = 0; j < R.each; j++) for (i = 0; i < N; i++) spawn(G, G.heroes[(h.i + i) % N], seat());
-  G.mons.forEach(function (m) { if (m.uid >= from) m.room = 1; }); }
-E.roomDone = function (G) { if (!G.room) return false; var R = D.ROOM[G.room.id]; return !G.mons.some(function (m) { return R.win === 'foe' ? m.k === R.foe : m.room; }); };
+  for (j = 0; j < R.each; j++) for (i = 0; i < N; i++) draw(G.heroes[(h.i + i) % N]);
+  G.mons.forEach(function (m) { if (m.uid >= from) m.room = 1; });
+  if (R.folk) shuffle(G, D.VILL.map(function (v, i) { return i; })).slice(0, c.folkAll ? 5 : N).sort().forEach(function (v, i) { var q = D.VILL[v], p = spot(G, at[i % at.length]) || spot(G, n); if (!p) return; G.folk.push({ i: 10 + v, v: 1, id: q.id, hp: q.hp, ac: q.ac, x: p[0], y: p[1] }); ev('joins', { h: 10 + v }); });
+  if (R.gold) { at.forEach(function (k) { token(G, 'coins', k, G.tokD.pop()); }); r.goal = Math.min(R.gold, G.toks.reduce(function (a, t) { return a + t.n; }, 0)); G.purse0 = G.purse; bring(G, 'lands', 3); }
+  if (c.steal) { var L = shuffle(G, at.slice()); L.forEach(function (k, i) { token(G, i ? 'coins' : 'prize', k, i ? G.tokD.pop() : 0); }); G.toks.forEach(function (t) { t.hid = 1; }); E.newFoe(G, 'dragon', '0,0'); }
+  var x = c.exit || R.exit; if (x) { f = at.slice().reverse().concat(Object.keys(G.tiles)).filter(function (k) { return E.openSides(G, k).length; })[0]; if (f) { i = G.stack.indexOf(x); if (i >= 0) G.stack.splice(i, 1); lay(G, f, E.openSides(G, f)[0], x); } } }
+E.roomDone = function (G) {   // is done here what the chamber card asks for?
+  var r = G.room, w = r && (D.ROOM[r.id] || { win: 'all' }).win, on = function (u) { return G.mons.some(function (m) { return m.uid === u; }); }, any = G.mons.some(function (m) { return m.room && !D.MON[m.k].obj; }); if (!r) return false;
+  return w === 'foe' || w === 'foe+leave' ? !(r.foe ? on(r.foe) : G.mons.some(function (m) { return m.k === D.ROOM[r.id].foe; })) : w === 'thing' ? !on(r.obj) : w === 'all+thing' ? !any && !on(r.obj) : w === 'gold' ? G.purse >= r.goal : !any; };
+// ---------- the villagers of Emberhold: after a hero's move a die says who of them does something
+function folkAct(G) { if (!folk(G).length) return; var h = G.heroes[G.cur], r = d20(G), v = D.VILL.findIndex(function (q) { return r <= q.to; }), f = unit(G, 10 + v); ev('folk', { r: r, h: 10 + v, here: !!f }); if (!f) return;
+  var d = E.tileDist(G, hk(f)), M = G.mons.filter(function (m) { return !D.MON[m.k].obj && far(d, hk(m)) < 99; }).sort(function (a, b) { return d[hk(a)] - d[hk(b)] || Math.hypot(a.x - f.x, a.y - f.y) - Math.hypot(b.x - f.x, b.y - f.y); }), by = M.filter(function (m) { return E.adj(G, f, m); })[0];
+  var to = function (k) { if (!k || k === hk(f)) return false; var e = E.tileDist(G, k); for (var s = 0; s < 4; s++) if (E.linked(G, hk(f), s) && far(e, nb(hk(f), s)) < far(e, hk(f))) { var c = spot(G, nb(hk(f), s)); if (c) { shift(G, f, c); return true; } } return false; }, hero = up(h) ? h : G.heroes.filter(up)[0], home = function () { return hero && to(hk(hero)); };
+  var punch = function (m) { var x = d20(G), a = E.armour(m), hit = x + 2 >= a; ev('froll', { h: f.i, uid: m.uid, r: x, atk: 2, ac: a, hit: hit }); if (hit) { m.hp--; ev('wound', { uid: m.uid, n: 1, hp: Math.max(0, m.hp) }); if (m.hp <= 0) kill(G, m); } };
+  if (f.id === 'bram') { if (by) punch(by); else home(); }
+  else if (f.id === 'tilda') { if (E.openSides(G, hk(f)).length && G.stack.length) openFrom(G, h, hk(f), true); else if (!to(edgeTile(G, hk(f)))) home(); }
+  else if (f.id === 'osk') { if (hero && hk(hero) !== hk(f)) home(); else to(Object.keys(G.tiles).filter(function (k) { return isStart(G, k); }).sort(function (a, b) { return far(d, a) - far(d, b); })[0]); }
+  else if (f.id === 'marta') { if (!by && M[0]) { if (hk(M[0]) === hk(f)) { var c = beside(G, M[0], f); if (c) shift(G, f, c); } else to(hk(M[0])); by = G.mons.filter(function (m) { return !D.MON[m.k].obj && E.adj(G, f, m); })[0]; } if (by) punch(by); else if (!M[0]) home(); }
+  else if (!(M[0] && far(d, hk(M[0])) <= 1)) home(); }
+function folkHit(G, t) { var f = unit(G, t.h), b = t.b, r, hit, n; if (!f) return; r = d20(G); hit = r + b[0] >= f.ac; n = hit ? b[1] : b[2] || 0; ev('mroll', { h: f.i, uid: t.uid, why: t.why, r: r, atk: b[0], ac: f.ac, hit: hit, dmg: b[1], miss: b[2] || 0, c: '' }); if (n <= 0) return;
+  f.hp = Math.max(0, f.hp - n); ev('hurt', { h: f.i, n: n, hp: f.hp, why: t.why, down: f.hp <= 0 }); if (f.hp > 0) { if (hit && b[5] && b[5] !== 'drop') moved(G, f, b[5], t.uid); return; }
+  G.folk.splice(G.folk.indexOf(f), 1); if (!G.folk.length) lose(G, 'The last of the villagers has fallen.'); }
 E.work = function (G, h) {   // what a hero can do with the thing on his tile: {k, need (on the die), act (costs the blow)}
   var t = G.tiles[hk(h)], id = t.marker, e = id && D.E[id]; if (!e) return null; if (e.k === 'trap') return { k: 'trap', id: id, need: 10, act: 1 };
   if (id === 'door') { if (h.id !== 'wizard' && !edgeCells(hk(h), t.shut).some(function (c) { return c[0] === h.x && c[1] === h.y; })) return null; return t.seen ? { k: 'lock', id: id, need: 10, act: 1 } : { k: 'door', id: id, need: 0, act: 0 }; }
   if (e.need !== undefined) return id === 'rift' && !E.roomDone(G) ? null : { k: 'work', id: id, need: e.need, act: 1 }; return null; };
 function openFrom(G, h, k, low) { var s = E.openSides(G, k); if (!s.length || !G.stack.length) return false; explore(G, h, k, s[Math.floor(rnd(G) * s.length)], low); return true; }
 function kill(G, m, by) { if (G.c.hunter && m.k === G.c.foe) { m.hp = m.max; m.stun = 2; ev('stun', { uid: m.uid, on: 2, hp: m.hp }); return; }
+  if (D.MON[m.k].obj) { G.mons.splice(G.mons.indexOf(m), 1); ev('die', { uid: m.uid, k: m.k, h: by && by.i, x: m.x, y: m.y }); if (m.k === 'redgate') { G.time = 0; G.encD = G.encD.filter(function (c) { return c !== 'candle'; }); G.backs = G.backs.filter(function (c) { return c !== 'candle'; }); G.added = G.added.filter(function (c) { return c !== 'candle'; }); } return judge(G); }
   G.mons.splice(G.mons.indexOf(m), 1); G.stat.beat[m.k] = (G.stat.beat[m.k] || 0) + 1; ev('die', { uid: m.uid, k: m.k, h: by && by.i, x: m.x, y: m.y }); var i;
-  if (D.MON[m.k].villain) { G.xp.push({ k: m.k, xp: D.MON[m.k].xp }); if (G.c.win === 'beat' && m.k === G.c.foe) return win(G); return; }
+  if (D.MON[m.k].villain) { G.xp.push({ k: m.k, xp: D.MON[m.k].xp }); if (G.c.win === 'beat' && m.k === G.c.foe) return win(G); return judge(G); }
   var n = G.heroes.length, go = function (h) { var j = h.cards.map(function (c) { return c.k; }).indexOf(m.k); if (j < 0) return false; h.cards.splice(j, 1); G.xp.push({ k: m.k, xp: D.MON[m.k].xp }); ev('xp', { k: m.k, n: D.MON[m.k].xp, h: h.i }); return true; };
   if (D.MON[m.k].trio) { if (!G.mons.some(function (o) { return o.k === m.k; })) G.heroes.forEach(function (h) { while (go(h)); }); }
   else for (i = 0; i < n; i++) if (go(G.heroes[((by ? by.i : 0) + i) % n])) break;
   judge(G); if (!by || G.over) return; if (E.curse(by, 'rage')) endCurse(G, by, 'rage');
-  if (!G.act.loot && !(G.tut && G.tut.noloot)) { G.act.loot = 1; var it = drawItem(G); if (it) { var w = G.heroes.filter(function (o) { return o !== by && up(o); }); ev('loot', { h: by.i, id: it }); if (w.length) G.todo.push({ k: 'loot', h: by.i, id: it }); else give(G, by, it); } } }
+  if (!G.act.loot && !(G.tut && G.tut.noloot)) { G.act.loot = 1; if (G.c.tokens) { var n0 = G.tokD.length ? G.tokD.pop() : 100; if (n0) { G.purse += n0; ev('coin', { h: by.i, n: n0, all: G.purse }); return; } } var it = drawItem(G); if (it) { var w = G.heroes.filter(function (o) { return o !== by && up(o); }); ev('loot', { h: by.i, id: it }); if (w.length) G.todo.push({ k: 'loot', h: by.i, id: it }); else give(G, by, it); } } }
 function drawItem(G) { if (!G.tr.length) { G.tr = shuffle(G, G.trDis); G.trDis = []; } return G.tr.pop() || null; }
 function give(G, h, id) { h.items.push({ id: id }); ev('give', { h: h.i, id: id }); }
 // ---------- the turn
-function startTurn(G) { var h = G.heroes[G.cur]; G.turn++; G.phase = 'hero'; G.act = { mv: 0, atk: 0, walk: 0, free: 0, loot: 0, adj: [] }; G.heroes.forEach(function (o) { if (o.braceBy === h.i) { o.brace = 0; delete o.braceBy; } }); ev('turn', { h: h.i });
+function startTurn(G) { var h = G.heroes[G.cur]; G.turn++; G.phase = 'hero'; G.act = { mv: 0, atk: 0, walk: 0, free: 0, loot: 0, adj: [] }; G.heroes.forEach(function (o) { if (o.braceBy === h.i) { o.brace = 0; delete o.braceBy; } }); ev('turn', { h: h.i }); if (h.off === 'left') return acts(G);
   if (G.tiles[hk(h)].marker === 'vapour') cond(G, h, 'poison');
   if (h.poison) hurt(G, h, 1, 'poison'); if (E.curse(h, 'rage')) hurt(G, h, 1, 'the red mist');
   if (!up(h)) { if (!G.surges) return lose(G, D.HEROES[h.id].nm + ' was down and no surge was left.'); G.surges--; G.stat.surges++; ev('surge', { h: h.i, left: G.surges }); heal(G, h, D.HEROES[h.id].sv + h.lvl - 1 + (G.heroes.some(function (o) { return o.id === 'paladin' && hk(o) === hk(h) && (up(o) || o === h); }) ? 1 : 0)); }
   G.act.adj = G.mons.filter(function (m) { return E.adj(G, h, m); }).map(function (m) { return m.uid; }); }
 E.canMove = function (G) { var h = G.heroes[G.cur], a = G.act; return a.free > 0 || (h.daze ? a.mv + a.atk < 1 : a.atk ? a.mv < 1 : a.mv < 2); };
 E.canAtk = function (G) { var h = G.heroes[G.cur], a = G.act; return !a.atk && a.mv < (h.daze ? 1 : 2); };
-function endHero(G) { var h = G.heroes[G.cur]; fetch1(G, h); if (G.over) return; if (up(h) && G.tiles[hk(h)].smoke) hurt(G, h, 1, 'the smoke');
+function endHero(G) { var h = G.heroes[G.cur]; fetch1(G, h); if (G.c.steal && up(h) && !G.mons.some(function (m) { return hk(m) === hk(h); })) G.toks.filter(function (t) { return hk(t) === hk(h); }).forEach(function (t) { gain(G, h, t); }); leave(G, h); if (G.over || h.off) return; if (up(h) && G.tiles[hk(h)].smoke) hurt(G, h, 1, 'the smoke');
   if (up(h) && G.env === 'snipers' && !G.heroes.some(function (o) { return o !== h && hk(o) === hk(h); })) hurt(G, h, 1, 'eyes in the dark');
   if (up(h) && G.env === 'glowwall' && [0, 1, 2, 3].some(function (d) { return !gate(G, h.x, h.y, h.x + DX[d], h.y + DY[d]) && E.sidesAt(G, h.x, h.y).indexOf(d) < 0; })) hurt(G, h, 1, 'glowing walls');
   if (h.daze) { h.daze = 0; ev('cond', { h: h.i, c: 'daze', on: 0 }); }
@@ -192,10 +238,10 @@ function endHero(G) { var h = G.heroes[G.cur]; fetch1(G, h); if (G.over) return;
 function afterExplore(G, black) { var h = G.heroes[G.cur];
   if (G.env === 'ring' && !h.cards.some(function (c) { return D.MON[c.k]; })) { var e = edgeTile(G, hk(h)); if (e) spawn(G, h, e); }
   if (E.curse(h, 'marked')) { var d = E.tileDist(G, hk(h)), m = G.mons.filter(function (o) { return hk(o) !== hk(h) && far(d, hk(o)) < 99 && !D.MON[o.k].big; }).sort(function (a, b) { return d[hk(a)] - d[hk(b)]; })[0], c = m && beside(G, h, m); if (c) { shift(G, m, c, 'jump'); } if (save(G, h, 'marked')) endCurse(G, h, 'marked'); }
-  if (G.tut && G.tut.quiet) black = false; G.enc = (black ? 1 : 0) + (E.curse(h, 'jinx') ? 1 : 0); G.phase = 'enc'; if (!G.enc) acts(G); }
+  if (G.haunt) black = true; if (G.tut && G.tut.quiet) black = false; G.enc = (black ? G.c.double ? 2 : 1 : 0) + (E.curse(h, 'jinx') ? 1 : 0); G.phase = 'enc'; if (!G.enc) acts(G); }
 function flip(G) { G.enc--; if (!G.encD.length) { G.encD = shuffle(G, G.encDis); G.encDis = []; } var id = G.encD.pop(), c = D.E[id]; if ((c.k === 'hazard' || c.k === 'trap' || c.lays) && G.tiles[hk(G.heroes[G.cur])].marker) { G.encDis.push(id); G.enc++; ev('skip', { id: id }); return flip(G); }
   G.card = id; G.stat.enc++; ev('enc', { id: id, h: G.cur }); noise(G, 1); G.pend = { k: 'card', who: G.cur, can: E.xp(G) >= 5 && !E.curse(G.heroes[G.cur], 'loud') && !c.sure }; }
-function acts(G) { var h = G.heroes[G.cur]; G.phase = 'acts'; G.q = []; G.mons.forEach(function (m) { if (D.MON[m.k].villain) G.q.push({ uid: m.uid }); });
+function acts(G) { var h = G.heroes[G.cur]; G.phase = 'acts'; G.q = []; G.mons.forEach(function (m) { if (D.MON[m.k].villain && !D.MON[m.k].obj) G.q.push({ uid: m.uid }); });
   h.cards.forEach(function (c) { if (c.k === 'trap') G.q.push({ trap: c.id, at: c.at }); else G.mons.forEach(function (m) { if (m.k === c.k) G.q.push({ uid: m.uid }); }); }); ev('acts', { n: G.q.length }); if (!G.q.length) G.todo.push({ k: 'end' }); }
 function pass(G, h) { var j = h.cards.findIndex(function (c) { return D.MON[c.k]; }), o = G.heroes[(h.i + G.heroes.length - 1) % G.heroes.length]; if (j < 0 || o === h) return null; return { c: h.cards.splice(j, 1)[0], o: o, h: h }; }
 function land(G, p) { if (p) { if (p.o.cards.some(function (c) { return c.k === p.c.k; }) && !D.MON[p.c.k].trio) { p.h.cards.push(p.c); return; } p.o.cards.push(p.c); ev('pass', { h: p.h.i, to: p.o.i, k: p.c.k }); } }
@@ -209,7 +255,7 @@ function moved(G, h, how, uid) {   // what a blow does to where a hero stands: p
   if (!m) return; if (how === 'pull') { if (!E.adj(G, m, h)) { c = around(G, m, h); if (c) shift(G, h, c, 'jump'); } return; }
   for (i = how === 'push2' ? 2 : 1; i--;) { d = E.tileDist(G, hk(m)); c = null; for (var q = 0; q < 4 && !c; q++) if (E.linked(G, hk(h), q) && far(d, nb(hk(h), q)) > far(d, hk(h))) c = spot(G, nb(hk(h), q)); if (!c) return; shift(G, h, c, 'jump'); } }
 function around(G, m, h) { var r = []; feet(m).forEach(function (f) { for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) if (free(G, f.x + i, f.y + j) && step(G, f.x + i, f.y + j, f.x, f.y)) r.push([f.x + i, f.y + j]); }); return r.sort(function (a, b) { return Math.hypot(a[0] - h.x, a[1] - h.y) - Math.hypot(b[0] - h.x, b[1] - h.y); })[0]; }
-function mhit(G, t) { var h = G.heroes[t.h]; if (!up(h)) return; var ac = E.ac(G, h), b = t.b;
+function mhit(G, t) { if (t.h > 9) return folkHit(G, t); var h = G.heroes[t.h]; if (!up(h)) return; var ac = E.ac(G, h), b = t.b;
   if (t.r === undefined) { t.r = d20(G); t.hit = t.r + b[0] >= ac; ev('mroll', { h: h.i, uid: t.uid, why: t.why, r: t.r, atk: b[0], ac: ac, hit: t.hit, dmg: b[1], miss: b[2] || 0, c: b[3] || '' }); if (!t.hit && h.img) { h.img--; ev('img', { h: h.i, n: h.img }); } }
   var dmg = t.hit ? b[1] : (b[2] || 0), o = []; if (!t.asked) { if (t.hit && t.uid && h.id === 'rogue' && !h.used.roll) o.push('roll'); if (t.hit && t.uid && has(h, 'cloak')) o.push('cloak'); if (dmg > 0 && has(h, 'bracers')) o.push('bracers'); }
   if (o.length) { t.asked = 1; G.todo.unshift(t); G.pend = { k: 'struck', who: h.i, opts: o, dmg: dmg }; return; }
@@ -218,6 +264,7 @@ function mhit(G, t) { var h = G.heroes[t.h]; if (!up(h)) return; var ac = E.ac(G
   if (t.use === 'bracers') { has(h, 'bracers').used = 1; dmg--; ev('used', { h: h.i, id: 'bracers' }); }
   hurt(G, h, dmg, t.why); cond(G, h, t.hit ? b[3] : b[4]); if (t.hit && b[5]) moved(G, h, b[5], t.uid); }
 function away(G, k, not) { var n = [0, 1, 2, 3].filter(function (d) { return E.linked(G, k, d); }).map(function (d) { return nb(k, d); }).filter(function (n) { return n !== not; }); n.sort(function (a, b) { return cnt(G, a) - cnt(G, b); }); for (var i = 0; i < n.length; i++) { var c = spot(G, n[i]); if (c) return c; } return null; }
+function cnt0(G, k) { return G.mons.filter(function (m) { return hk(m) === k; }).length; }
 function cnt(G, k) { return G.mons.filter(function (m) { return hk(m) === k; }).length * 2 + G.heroes.filter(function (h) { return hk(h) === k; }).length; }
 function shift(G, f, c, how) { var a = [f.x, f.y], t; f.x = c[0]; f.y = c[1]; ev('go', { uid: f.uid, h: f.uid ? undefined : f.i, from: a, to: c, how: how || 'walk' });
   t = G.tiles[hk(f)]; if (f.uid && t.marker === 'tacks' && key(a[0], a[1]) !== hk(f)) { f.hp--; ev('wound', { uid: f.uid, n: 1, hp: Math.max(0, f.hp), by: 'tacks' }); if (--t.tacks <= 0) clear(G, hk(f)); if (f.hp <= 0) kill(G, f); } }
@@ -252,7 +299,7 @@ function after(G, t) { var h = G.heroes[t.h], p = E.pow(t.p); if (p.song) G.hero
 // ---------- one monster (or trap) acts
 E.orders = function (m) { var M = D.MON[m.k]; return M.o2 && m.hp <= M.rage ? M.o2 : M.o; };   // the lines that count now
 E.order = function (G, m) {   // which line of its card fits now: {i, o, tg:[heroes]}
-  if (m.sleep) return null; var M = D.MON[m.k], L = G.heroes.filter(up), d = E.tileDist(G, hk(m)); L.sort(function (a, b) { return far(d, hk(a)) - far(d, hk(b)) || Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y) || a.hp - b.hp; }); if (!L.length) return null;
+  if (m.sleep || D.MON[m.k].obj) return null; var M = D.MON[m.k], L = G.heroes.concat(folk(G)).filter(up), d = E.tileDist(G, hk(m)); L.sort(function (a, b) { return far(d, hk(a)) - far(d, hk(b)) || (b.v || 0) - (a.v || 0) || Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y) || a.hp - b.hp; }); if (!L.length) return null;
   var O = E.orders(m); for (var i = 0; i < O.length; i++) { var o = O[i], tg = o.at === 'edge' ? [] : L.filter(function (h) { return o.at === 'adj' ? E.adj(G, m, h) : far(d, hk(h)) <= (o.at === 'tile' ? 0 : o.at); });
     if (o.at === 'edge') { if (G.stack.length && E.openSides(G, hk(m)).length && !L.some(function (h) { return hk(h) === hk(m); })) return { i: i, o: o, tg: [] }; continue; }
     if (o.many && tg.length < 2) continue; if (o.do === 'crowd') { tg = tg.map(function (h) { return tg.filter(function (g) { return hk(g) === hk(h); }); }).filter(function (q) { return q.length > 1; })[0] || []; }
@@ -263,7 +310,7 @@ function activate(G, m) { if (m.stun) { if (--m.stun <= 0) delete m.stun; ev('st
   if (!A.o) { for (var w = 0; w < (E.orders(m) === M.o2 && M.walk2 || 1); w++) { c = far(E.tileDist(G, hk(h)), hk(m)) > 0 && closer(G, m, h); if (c) shift(G, m, c); else if (!w) ev('stuck', { uid: m.uid }); if (!c || G.mons.indexOf(m) < 0) return; } return; }
   if (A.o.do === 'open') { openFrom(G, G.heroes[G.cur], hk(m), true); return; }
   if (A.o.do === 'step' && !E.adj(G, m, h)) { c = beside(G, h, m); if (!c) { c = spot(G, hk(h)); if (c && hk(m) !== hk(h)) shift(G, m, c); ev('stuck', { uid: m.uid }); return; } shift(G, m, c); if (G.mons.indexOf(m) < 0) return; }
-  var b = A.o.b, tg = A.o.sweep ? G.heroes.filter(function (g) { return up(g) && E.adj(G, m, g); }) : A.tg; if (A.o.do === 'ray') { var r = d20(G), n = D.RAYS.findIndex(function (q) { return r <= q.to; }); b = D.RAYS[n].b; ev('ray', { uid: m.uid, h: h.i, r: r, i: n }); }
+  var b = A.o.b, tg = A.o.sweep ? G.heroes.concat(folk(G)).filter(function (g) { return up(g) && E.adj(G, m, g); }) : A.tg; if (A.o.do === 'ray') { var r = d20(G), n = D.RAYS.findIndex(function (q) { return r <= q.to; }); b = D.RAYS[n].b; ev('ray', { uid: m.uid, h: h.i, r: r, i: n }); }
   tg.forEach(function (g) { atHero(G, g, b, M.nm, m.uid); }); if (A.o.slip) G.todo.push({ k: 'slip', uid: m.uid }); if (A.o.then) G.todo.push({ k: 'close', uid: m.uid, h: h.i }); }
 function trapAct(G, q) { var T = D.E[q.trap], k = q.at, h = G.heroes[G.cur], c = h.cards.filter(function (x) { return x.k === 'trap' && x.id === q.trap; })[0]; if (!c) return; ev('trap', { id: q.trap, at: k });
   if (T.roll) { var L = G.heroes.filter(up), d = E.tileDist(G, k); L.sort(function (a, b) { return far(d, hk(a)) - far(d, hk(b)); }); if (L[0] && far(d, hk(L[0])) > 0) { var e = E.tileDist(G, hk(L[0])); for (var s = 0; s < 4; s++) if (E.linked(G, k, s) && far(e, nb(k, s)) < far(e, k) && !G.tiles[nb(k, s)].marker) { delete G.tiles[k].marker; k = c.at = nb(k, s); G.tiles[k].marker = q.trap; ev('mark', { id: q.trap, at: k, from: q.at }); break; } } }
@@ -276,7 +323,7 @@ function face(G) { var c = D.E[G.card], h = G.heroes[G.cur], d = E.tileDist(G, h
   else if (c.k === 'env') { if (G.env) G.encDis.push(G.env); G.env = c.id; ev('env', { id: c.id }); stay = true; }
   else if (c.k === 'hazard' || c.k === 'trap') { G.tiles[k].marker = c.id; ev('mark', { id: c.id, at: k }); stay = true; if (!c.lies) h.cards.push({ k: 'trap', id: c.id, at: k }); else if (c.id === 'vapour') G.heroes.forEach(function (o) { if (hk(o) === k) cond(G, o, 'poison'); }); }
   else fx(G, c, h, d, k);
-  if (!stay) G.encDis.push(c.id); if (c.more) G.enc++; G.todo.push({ k: 'encEnd' }); }
+  if (c.back) G.backs.push(c.id); else if (!stay) G.encDis.push(c.id); if (c.more) G.enc++; G.todo.push({ k: 'encEnd' }); }
 function fx(G, c, h, d, k) { var a, m, e, i;
   switch (c.fx) {
     case 'ghost': G.heroes.some(function (o) { return Object.keys(o.used).some(function (p) { if (o.used[p] && D.POW[p].use === 'day') { o.used[p] = 0; ev('ready', { h: o.i, id: p }); return true; } }); }); break;
@@ -287,6 +334,10 @@ function fx(G, c, h, d, k) { var a, m, e, i;
     case 'swap': G.heroes.map(function (o) { return pass(G, o); }).forEach(function (p) { land(G, p); }); break;
     case 'hurry': m = G.mons.filter(function (o) { return !G.heroes.some(function (q) { return hk(q) === hk(o); }) && far(d, hk(o)) < 99; }).sort(function (p, q) { return d[hk(p)] - d[hk(q)]; })[0]; a = m && closer(G, m, h); if (a) shift(G, m, a); break;
     case 'mend': m = G.mons.filter(function (o) { return o.hp < (o.max || D.MON[o.k].hp); })[0]; if (m) { m.hp++; ev('mend', { uid: m.uid, hp: m.hp }); } break;
+    case 'lands': m = G.mons.filter(function (o) { return o.k === 'dragon'; })[0]; e = edgeTile(G, k) || k; if (!m) E.newFoe(G, 'dragon', e); else if (hk(m) !== e && (a = spot(G, e, null, 1))) shift(G, m, a, 'jump'); break;
+    case 'flames': m = G.mons.filter(function (o) { return o.k === 'dragon'; })[0]; if (m) { a = E.tileDist(G, hk(m)); G.heroes.concat(folk(G)).forEach(function (o) { if (up(o) && far(a, hk(o)) <= 1) atHero(G, o, [9, 3, 1], 'the fire'); }); } break;
+    case 'candle': if (G.time) { G.time--; ev('time', { n: G.time }); if (!G.time) lose(G, 'The last candle went out, and the gate stands open.'); } break;
+    case 'guest': e = Object.keys(G.tiles).filter(function (q) { return G.tiles[q].marker === 'opengate'; })[0]; a = G.mon.concat(G.monDis).filter(function (q) { return D.MON[q].fam === 'odd' && !h.cards.some(function (o) { return o.k === q; }); }); if (e && a.length) { a = a[Math.floor(rnd(G) * a.length)]; if (takeCard(G, a)) spawn(G, h, e, a); } break;
     case 'song': if (G.done < G.c.n && G.c.n < 4) { G.c.n++; ev('song', { n: G.c.n }); } break;
     case 'flare': e = Object.keys(G.tiles).filter(function (q) { return G.tiles[q].marker === 'rift'; })[0]; if (e) { a = E.tileDist(G, e); G.heroes.forEach(function (o) { if (far(a, hk(o)) <= 1) hurt(G, o, 1, 'the flaring gate'); }); } else if ((e = edgeTile(G, k))) spawn(G, h, e); break;
     case 'comes': m = foeOf(G); if (m) { a = closer(G, m, h); if (a) shift(G, m, a); } else noise(G, 2); break;
@@ -306,9 +357,10 @@ function run(G) { var n = 0; while (G.todo.length && !G.pend && !G.over && n++ <
     case 'lvl': if (h.lvl === 1 && E.xp(G) >= 5) G.pend = { k: 'level', who: t.h }; break;
     case 'daily': G.pend = { k: 'daily', who: t.h, opts: E.dailies(h) }; break;
     case 'slip': var m = G.mons.filter(function (o) { return o.uid === t.uid; })[0], c = m && away(G, hk(m), hk(m)); if (c) shift(G, m, c, 'slip'); break;
-    case 'close': m = G.mons.filter(function (o) { return o.uid === t.uid; })[0]; c = m && up(h) && !E.adj(G, m, h) && beside(G, h, m); if (c) shift(G, m, c); break;
+    case 'close': m = G.mons.filter(function (o) { return o.uid === t.uid; })[0]; h = unit(G, t.h); c = m && h && up(h) && !E.adj(G, m, h) && beside(G, h, m); if (c) shift(G, m, c); break;
     case 'then': h = G.heroes[G.cur]; if (t.w === 'here') spawn(G, h, t.at); if (t.w === 'edge') { var e = edgeTile(G, t.at); if (e) spawn(G, h, e); } if (t.w === 'throw') G.heroes.forEach(function (o) { if (hk(o) === t.at) { var s = away(G, t.at, t.at); if (s) shift(G, o, s, 'jump'); } }); break;
-    case 'encEnd': G.card = null; if (!G.enc) acts(G); break;
+    case 'encEnd': G.card = null; if (!G.enc) { G.backs.splice(0).forEach(function (id) { slip(G, id, D.E[id].back); }); acts(G); } break;
+    case 'boon': m = D.MON[t.m].fam; if (G.boons.indexOf(m) >= 0 && G.mons.some(function (o) { return o.uid === t.uid; })) G.pend = { k: 'boon', who: t.h, id: m, m: t.m, uid: t.uid }; break;
     case 'end': endTurn(G); break;
   } } }
 // ---------- moves
@@ -331,7 +383,7 @@ E.legal = function (G) { if (G.over) return []; var L = [], P = G.pend, h = G.he
     if (p.next) near.forEach(function (o) { if (o.hp < E.maxhp(o)) L.push({ t: 'help', p: id, on: o.i }); }); if (p.cure) near.forEach(function (o) { if (o.poison || o.daze) L.push({ t: 'help', p: id, on: o.i }); }); });
   h.items.forEach(function (i, n) { var t = D.ITEM[i.id]; if (i.used || t.when !== 'hero') return; if (t.fx === 'bolt') { var on = {}; E.targets(G, h, i.id).forEach(function (g) { var q = hk(G.mons.filter(function (m) { return m.uid === g.uid; })[0]); if (t.atkp.area && on[q]) return; on[q] = 1; L.push({ t: 'item', i: n, tg: [g.uid] }); }); } if (t.fx === 'horn' && G.heroes.some(function (o) { return hk(o) === hk(h) && o.hp < E.maxhp(o); }) || t.fx === 'tacks' && !G.tiles[hk(h)].marker) L.push({ t: 'item', i: n }); if (t.fx === 'frogs') G.mons.forEach(function (m) { if (hk(m) === hk(h) && !D.MON[m.k].villain && !D.MON[m.k].trio) L.push({ t: 'item', i: n, tg: [m.uid] }); }); if (t.fx === 'run') L.push({ t: 'item', i: n }); if (t.fx === 'level' && h.lvl === 1) L.push({ t: 'item', i: n }); if (t.fx === 'flip' && Object.keys(h.used).some(function (p) { return h.used[p]; })) L.push({ t: 'item', i: n });
     if (t.fx === 'heal' || t.fx === 'cure') [h].concat(near).forEach(function (o) { if (t.fx === 'heal' ? o.hp < E.maxhp(o) : o.poison || o.daze) L.push({ t: 'item', i: n, on: o.i }); }); });
-  var wk = E.work(G, h); if (wk && (!wk.act || E.canAtk(G))) L.push({ t: 'trap' });
+  var wk = E.work(G, h); if (wk && (!wk.act || E.canAtk(G))) L.push({ t: 'trap' }); if (!G.c.steal) (G.toks || []).forEach(function (t, i) { if (E.near(G, h, t)) L.push({ t: 'take', i: i }); });
   var s = E.sidesAt(G, h.x, h.y); if (s.length && G.stack.length && !(G.tut && G.tut.shut)) s.forEach(function (d) { L.push({ t: 'end', d: d }); }); else L.push({ t: 'end' }); return L; };
 E.canTile = function (G) { var h = G.heroes[G.cur]; return G.stack.length && !(G.tut && G.tut.shut) ? E.sidesAt(G, h.x, h.y) : []; };
 E.same = function (a, b) { return a.t === b.t && a.p === b.p && a.i === b.i && a.d === b.d && a.on === b.on && a.v === b.v && String(a.tg) === String(b.tg) && String(a.to) === String(b.to); };
@@ -356,13 +408,14 @@ E.apply = function (G, m) { out = []; if (G.over) return out; delete G.opening; 
       if (I.fx === 'frogs') { var fm = G.mons.filter(function (o) { return o.uid === m.tg[0]; })[0], ow = G.heroes.filter(function (o) { return o.cards.some(function (c) { return c.k === fm.k; }); })[0] || h, at = [fm.x, fm.y]; G.mons.splice(G.mons.indexOf(fm), 1); ev('gone', { uid: fm.uid }); ow.cards.splice(ow.cards.findIndex(function (c) { return c.k === fm.k; }), 1); G.monDis.push(fm.k); var nk = null; for (var ft = 0; ft < 40 && !nk; ft++) { nk = drawMon(G, ow); if (nk && (D.MON[nk].trio || nk === fm.k)) { G.monDis.unshift(nk); nk = null; } } if (nk) { ow.cards.push({ k: nk }); ev('card', { h: ow.i, k: nk }); put(G, nk, hk(h), at); } }
       if (I.fx === 'bolt') { var bt = G.mons.filter(function (o) { return o.uid === m.tg[0]; })[0]; G.mons.filter(function (o) { return o === bt || I.atkp.area && hk(o) === hk(bt) && !E.shut(G, o); }).forEach(function (o) { G.todo.push({ k: 'hatk', h: h.i, p: it.id, uid: o.uid }); }); } break;
     case 'trap': var wk = E.work(G, h); if (!wk) break; t = wk.id; if (wk.act) G.act.atk = 1; if (t === 'door') { tryDoor(G, h); break; } if (wk.k === 'work') { work(G, h, wk); break; } var r = d20(G), plus = (has(h, 'picks') ? 4 : 0) - (G.env === 'oiled' ? 4 : 0); ev('disarm', { h: h.i, id: t, r: r, plus: plus, ok: r + plus >= 10 }); if (r + plus >= 10) unmark(G, t); if (r === 20) G.todo.push({ k: 'lvl', h: h.i }); break;
-    case 'end': var side = m.d; endHero(G); if (G.over) break; if (side !== undefined && G.stack.length) { G.phase = 'explore'; t = explore(G, h, hk(h), side); if (!G.over) afterExplore(G, t); } else { var calm = G.c.siege && (G.turn + (G.heroes.length % 2 ? 0 : G.round)) % 2; if (G.c.siege) for (var cw = G.round >= G.c.wave ? 2 : 1; cw--;) { t = edgeTile(G, hk(h)); if (t) spawn(G, h, t); } afterExplore(G, !calm); if (G.enc) flip(G); } break;
+    case 'take': gain(G, h, G.toks[m.i]); break;
+    case 'end': var side = m.d; endHero(G); if (G.over) break; if (h.off === 'left') { acts(G); break; } folkAct(G); if (G.over) break; if (side !== undefined && (!up(h) || E.openSides(G, hk(h)).indexOf(side) < 0)) side = undefined; if (side !== undefined && G.stack.length) { G.phase = 'explore'; t = explore(G, h, hk(h), side); if (!G.over && G.c.open && !cnt0(G, '0,0')) spawn(G, h, '0,0'); if (!G.over) afterExplore(G, t); } else { var calm = G.c.siege && (G.turn + (G.heroes.length % 2 ? 0 : G.round)) % 2; if (G.c.siege) for (var cw = G.round >= G.c.wave ? 2 : 1; cw--;) { t = edgeTile(G, hk(h)); if (t) spawn(G, h, t); } afterExplore(G, !calm); if (G.enc) flip(G); } break;
     case 'flip': flip(G); break;
     case 'face': G.pend = null; face(G); break;
     case 'buyoff': G.pend = null; pay(G); G.encDis.push(G.card); ev('buyoff', { id: G.card }); G.todo.push({ k: 'encEnd' }); break;
     case 'ans': G.pend = null; t = G.todo[0];
       if (P.k === 'miss') { if (m.v) { t.via = P.opt.id; t.no.push(P.opt.id); if (P.opt.id === 'charm') { var ci = h.items.findIndex(function (i) { return i.id === 'charm'; }); h.items.splice(ci, 1); G.trDis.push('charm'); ev('used', { h: h.i, id: 'charm' }); } delete t.r; } else t.no.push(P.opt.id); }
-      if (P.k === 'struck') t.use = m.v; if (P.k === 'fury') t.fury = m.v; if (P.k === 'loot') give(G, G.heroes[m.v], P.id); if (P.k === 'level' && m.v) { pay(G); level(G, G.heroes[P.who]); } if (P.k === 'daily') learn(G, G.heroes[P.who], m.v); break;
+      if (P.k === 'struck') t.use = m.v; if (P.k === 'fury') t.fury = m.v; if (P.k === 'loot') give(G, G.heroes[m.v], P.id); if (P.k === 'level' && m.v) { pay(G); level(G, G.heroes[P.who]); } if (P.k === 'daily') learn(G, G.heroes[P.who], m.v); if (P.k === 'boon' && m.v) { var bh = G.heroes[P.who]; G.boons.splice(G.boons.indexOf(P.id), 1); ev('boon', { id: P.id, h: P.who }); G.mons.filter(function (o) { return o.k === P.m && o.uid >= P.uid && o.uid < P.uid + (D.MON[P.m].trio ? 3 : 1); }).forEach(function (o) { G.mons.splice(G.mons.indexOf(o), 1); ev('gone', { uid: o.uid, why: 'boon' }); }); var bi = bh.cards.findIndex(function (c) { return c.k === P.m; }); if (bi >= 0) bh.cards.splice(bi, 1); G.monDis.push(P.m); judge(G); } break;
     case 'go': var q2 = G.q.shift(); if (q2) { if (q2.trap) trapAct(G, q2); else { t = G.mons.filter(function (o) { return o.uid === q2.uid; })[0]; if (t) activate(G, t); } } if (!G.q.length) G.todo.push({ k: 'end' }); break;
   }
   run(G); return out; };
@@ -370,12 +423,16 @@ function work(G, h, w) { var k = hk(h), r = w.need ? d20(G) : 0, ok = r + (w.nee
   if (w.id !== 'rift') { clear(G, k); if (D.E[w.id].to) mark(G, D.E[w.id].to, k); } var f = foeOf(G); if (G.c.sleeper && G.done >= G.c.n && f && f.sleep) { delete f.sleep; ev('wake', { k: f.k, uid: f.uid }); } if (G.c.dark && !f) { E.newFoe(G, G.c.foe, '0,0', G.c.hp); ev('wake', { k: G.c.foe }); } judge(G); }
 function tryDoor(G, h) { var k = hk(h), t = G.tiles[k], K = t.token, r = 0, ok = K !== 'lock', side = t.shut;
   if (K === 'lock' && t.seen) { r = d20(G); ok = r + (has(h, 'picks') ? 4 : 0) >= 10; if (r === 20) G.todo.push({ k: 'lvl', h: h.i }); } else if (K === 'lock') t.seen = 'lock'; ev('door', { h: h.i, at: k, k: K, r: r, ok: ok }); if (!ok) return;
-  if (K === 'trap') G.heroes.forEach(function (o) { if (hk(o) === k && edgeCells(k, side).some(function (c) { return c[0] === o.x && c[1] === o.y; })) hurt(G, o, 1, 'the trapped door'); }); delete t.shut; delete t.token; delete t.seen; memo.t = null; clear(G, k); }
+  if (K === 'trap') G.heroes.forEach(function (o) { if (hk(o) === k && edgeCells(k, side).some(function (c) { return c[0] === o.x && c[1] === o.y; })) hurt(G, o, 1, 'the trapped door'); }); delete t.shut; delete t.token; delete t.seen; memo.t = null; clear(G, k); if (t.sealed) { delete t.sealed; chamber(G, h, k, D.TILE[t.id].set); judge(G); } }
+// a game saved by an older version: what is new gets its empty start, what is gone is taken out
+E.fix = function (G) { if (!G || !G.tiles || !D.ADV[G.adv]) return null; ['toks', 'folk', 'boons', 'added', 'backs'].forEach(function (k) { G[k] = G[k] || []; }); G.purse = G.purse || 0; G.tokD = G.tokD || D.TOKENS.slice(); for (var k in G.tiles) if (!G.tiles[k].up) G.tiles[k].up = E.make(G.tiles[k].id, 0, 0, G.tiles[k].rot).up;
+  var ok = function (id) { return !!D.E[id]; }, item = function (id) { return !!D.ITEM[id]; }; G.encD = G.encD.filter(ok); G.encDis = G.encDis.filter(ok); G.tr = G.tr.filter(item); G.trDis = G.trDis.filter(item); if (G.env && !ok(G.env)) G.env = null; if (G.card && !ok(G.card)) { G.card = null; if (G.pend && G.pend.k === 'card') { G.pend = null; G.todo.push({ k: 'encEnd' }); run(G); } } G.roomD = D.ROOMS.map(function (r) { return r.id; }); if (G.roomWant === 'spoils' && !G.c.pub) G.roomWant = 'heap'; if (G.room && !D.ROOM[G.room.id]) G.room.id = 'horde';
+  G.heroes.forEach(function (h) { h.items = h.items.filter(function (i) { return item(i.id); }); h.curses = h.curses.filter(ok); if (h.deck) h.deck = h.deck.filter(function (c) { return !!D.POW[c]; }); h.cards = h.cards.filter(function (c) { return c.k === 'trap' ? ok(c.id) : !!D.MON[c.k]; }); }); out = []; return G; };
 // every state must keep these promises; the tests call it after each move
-E.check = function (G) { var bad = [], occ = {}; [].concat.apply([], G.mons.concat(G.heroes).map(function (f) { var q = feet(f); if (q.length > 1 && q.some(function (p) { return floor(G, p.x, p.y); })) q.forEach(function (p) { p.leans = 1; }); return q; })).forEach(function (f) { var k = f.x + ',' + f.y; if (occ[k]) bad.push('two on ' + k); occ[k] = 1; if (!f.leans && !floor(G, f.x, f.y)) bad.push('not on floor ' + k); });
+E.check = function (G) { var bad = [], occ = {}; if (!G.over) (G.toks || []).forEach(function (t) { if (!floor(G, t.x, t.y)) bad.push('token off the floor'); }); [].concat.apply([], G.mons.concat(G.heroes.filter(function (h) { return !h.off; }), folk(G)).map(function (f) { var q = feet(f); if (q.length > 1 && q.some(function (p) { return floor(G, p.x, p.y); })) q.forEach(function (p) { p.leans = 1; }); return q; })).forEach(function (f) { var k = f.x + ',' + f.y; if (occ[k]) bad.push('two on ' + k); occ[k] = 1; if (!f.leans && !floor(G, f.x, f.y)) bad.push('not on floor ' + k); });
   var n = {}; G.mon.concat(G.monDis).concat(G.xp.map(function (c) { return c.k; })).forEach(function (k) { n[k] = (n[k] || 0) + 1; }); G.heroes.forEach(function (h) { h.cards.forEach(function (c) { if (c.k !== 'trap') n[c.k] = (n[c.k] || 0) + 1; }); if (h.hp < 0 || h.hp > E.maxhp(h)) bad.push('hp ' + h.id + ' ' + h.hp); });
   if (!G.first) Object.keys(D.MON).forEach(function (k) { if (!D.MON[k].villain && n[k] !== 3) bad.push('cards of ' + k + ': ' + n[k]); });
   Object.keys(D.MON).forEach(function (k) { if (D.MON[k].villain || D.MON[k].trio) return; var f = G.mons.filter(function (m) { return m.k === k; }).length, c = G.heroes.reduce(function (a, h) { return a + h.cards.filter(function (x) { return x.k === k; }).length; }, 0); if (f !== c) bad.push(k + ' figures ' + f + ' cards ' + c); });
-  var e = G.encD.length + G.encDis.length + (G.env ? 1 : 0) + (G.card ? 1 : 0) + G.heroes.reduce(function (a, h) { return a + h.curses.length + h.cards.filter(function (c) { return c.k === 'trap'; }).length; }, 0) + Object.keys(G.tiles).filter(function (k) { return G.tiles[k].marker && D.E[G.tiles[k].marker].lies; }).length; if (!G.over && !G.first && G.pend === null && !G.todo.length && !G.card && e !== D.ENC.length + (G.c.enca || []).length) bad.push('encounters ' + e); return bad; };
+  var e = G.encD.length + G.encDis.length + G.backs.length + (G.env ? 1 : 0) + (G.card ? 1 : 0) + G.heroes.reduce(function (a, h) { return a + h.curses.length + h.cards.filter(function (c) { return c.k === 'trap'; }).length; }, 0) + Object.keys(G.tiles).filter(function (k) { return G.tiles[k].marker && D.E[G.tiles[k].marker].lies; }).length; if (!G.over && !G.first && G.pend === null && !G.todo.length && !G.card && e !== D.ENC.length + (G.c.enca || []).length + G.added.length) bad.push('encounters ' + e); return bad; };
 if (typeof module !== 'undefined') module.exports = E; else root.HBE = E;
 })(typeof window !== 'undefined' ? window : globalThis);
