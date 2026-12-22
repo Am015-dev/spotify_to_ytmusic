@@ -20,8 +20,8 @@ const url = 'file://' + path.join(__dirname, '..', 'gloamwar.html') + '?dirclock
           const vis = e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden'; if (document.getElementById('res').classList.contains('on')) return { end: G.win.side + ' ' + G.win.st + ' turn ' + G.turn, txt: document.getElementById('resP').innerText };
           if (DIR.waiting) return { tap: '#phFoot', key: 'wait' + G.log.length + DIR.waiting.id };
           if (DIR.busy()) return { key: 'busy' };
-          const q = [...document.querySelectorAll('#phDo, #t2roll, #twActs .twr')].filter(vis); if (!q.length) return { key: 'none ' + G.phase + (G.pend ? G.pend.h : '') + SIMPLE.pending };
-          const mine = TW.mine() && !PH.pick, orders = mine ? q.length : 9, i = q[0].id ? 0 : n % q.length; document.querySelectorAll('[data-fp]').forEach(e => e.removeAttribute('data-fp')); q[i].setAttribute('data-fp', 1);
+          const q = [...document.querySelectorAll('#t2roll, #twActs .twr')].filter(vis); if (!q.length) return { key: 'none ' + G.phase + (G.pend ? G.pend.h : '') + SIMPLE.pending };
+          const mine = TW.mine() && !PH.pick, orders = mine ? q.length : 9, i = q[0].id || q[0].classList.contains('gold') ? 0 : n % q.length; document.querySelectorAll('[data-fp]').forEach(e => e.removeAttribute('data-fp')); q[i].setAttribute('data-fp', 1);
           return { tap: '[data-fp]', key: G.log.length + q[i].innerText + (PH.pick ? 1 : 0), orders, what: q.map(e => e.innerText.replace(/\s+/g, ' ')).join(' | ') };
         }, [g + taps]);
         if (s.end) { r = s; break; }

@@ -58,7 +58,8 @@ html.sk.ph.ph .dlg.start>.acts .btn.primary{order:-1;min-height:70px}
 html.sk.ph.ph .dlg.start>.acts .btn.primary span{font-size:22px!important}
 html.sk.ph.ph .dlg.start>.acts .btn :is(span,small){background:none;font-size:15px!important}
 html.sk.ph.ph .dlg.start details.custom{border:0;border-top:1px solid rgba(31,23,48,.2);border-radius:0;background:none;margin:12px 0 0;padding:4px 0 0}
-html.ph.ph.ph .dlg.start>p.small{padding:0;margin:4px 0 0}
+html.ph.ph.ph .dlg.start>p.small{padding:0;margin:10px 0 0}
+html.ph.ph.ph .dlg.start>details.custom+.acts{margin-top:10px!important}
 html.ph.ph.ph .dlg.start details.custom summary{min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink);font-weight:700}
 html.ph.ph.ph .dlg.start p.small.muted,html.ph.ph.ph .dlg .muted{color:var(--muted)!important}
 html.ph.ph.ph:has(.dlg.start) header.gx-bar{visibility:hidden}

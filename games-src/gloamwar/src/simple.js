@@ -255,7 +255,7 @@ step = function () {
   }
   UI.hold = false; SIMPLE.skip = false; SIMPLE.lampSel = false; SIMPLE.lampDie = null;
   var d = SIMPLE.decide();
-  if (!d.opts) { SIMPLE.cur = null; if (d.say) UI.say = d.say; render(); if (d.auto) later(function () { apply(d.auto, false, true); }, UI.fast ? 20 : G.pend && G.pend.h === 'battle' ? 700 : 650); return; }
+  if (!d.opts) { SIMPLE.cur = null; if (d.say) UI.say = d.say; render(); if (d.auto) later(function () { apply(d.auto, false, true); }, UI.fast ? 20 : G.pend && G.pend.h === 'battle' ? 700 : 300); return; }
   SIMPLE.cur = d; render();
 };
 apply = function (m, byAI, auto) {

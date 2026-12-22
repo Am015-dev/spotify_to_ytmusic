@@ -1,9 +1,9 @@
-/* Gloamwar pacing helpers: PACE.mode / PACE.setMode are the Speed setting (tap, slow or fast; localStorage 'gw-pace').
+/* Gloamwar pacing helpers: PACE.mode / PACE.setMode are the Speed setting (calm = the default, fast, or tap = wait for my tap; localStorage 'gw-pace').
    PACE.mean says what a rival move means for you (the live screen, tab2.js, does its own pacing). */
 var PACE = {};
 PACE.mode = function () {
   var v = null; try { v = localStorage.getItem('gw-pace'); } catch (e) { }
-  return v === 'slow' || v === 'fast' ? v : 'tap';
+  return v === 'fast' || v === 'tap' ? v : 'calm';
 };
 PACE.setMode = function (v) { try { localStorage.setItem('gw-pace', v); } catch (e) { } };
 var P_RANK = { capture: 9, battle: 8, tile: 7, hunt: 6, death: 6, char: 5, card: 5, move: 4, rider: 4, recruit: 3, pol: 3, company: 2, road: 2, reveal: 2 };
