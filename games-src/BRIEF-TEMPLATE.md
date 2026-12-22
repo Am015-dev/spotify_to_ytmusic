@@ -1,4 +1,5 @@
 # Worker brief: paste this at the top of every new worker or cloud session
+> **PLAYBOOK-MISTAKES.md (22 Dec) wins where this file differs: sizes, text, pacing, tutorials, worker count, looking at pictures.**
 
 > **Nightrun (22 Oct 2026): games-src/nightrun/WORKER-RULES.md overrides this file where they differ** (review branches nr/Wxx instead of pushing live, phone screenshots looked at but never committed, simhunt fast-sim gate, no generated files in worker commits, every design task names a player decision, reviews score fun anchored to players' 10-12/100). Lessons and sources: games-src/nightrun/PROCESS-AUDIT-2026-10-22.md.
 
@@ -56,7 +57,7 @@ Report (5 lines max, once; print only pass/fail lines while working): per game b
 ```
 
 Orchestrator notes
-- At most 3 workers at once (1 integrator + 2 fixers), one ~30-min deliverable each. Title starts with the group tag ([ART] [TESTS] [LAB] [FIX] [NIGHTRUN] [OPS]) + game; tag it
+- Worker count: PLAYBOOK-MISTAKES.md 6.8. One ~30-min deliverable each. Title starts with the group tag ([ART] [TESTS] [LAB] [FIX] [NIGHTRUN] [OPS]) + game; tag it
   group:<name> (set_session_tags); add it to the groups table in HANDOFF.md. Model: Haiku for chores (status refresh, copying, converting, repeating
   an already-written fix, checks that only report), Sonnet for code/fixes/tests. Never the main model for workers.
 - Put the owner's bug reports first in "Known bugs" and name the function (run `find.sh` yourself, it is cheap).

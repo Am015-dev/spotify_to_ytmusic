@@ -1,4 +1,5 @@
 # BOARD-FEEL: what "looks and plays like the board game" means here (read before touching a game's main view)
+> **PLAYBOOK-MISTAKES.md (22 Dec) wins where this file differs: sizes, text, pacing, tutorials, worker count, looking at pictures.**
 Sources: gamedeveloper.com "Translating tabletop for digital", Asmodee digital UI guide (doc.asmodee.net/art-and-ui), workinman.com "Making digital board games feel real", boardgame.io (rules as pure move functions + bots).
 Owner verdict 19 Dec: games read as spreadsheets / dice-selection screens. The four jobs of a digital board-game UI:
 1. THE BOARD IS READABLE: the board/table is the main thing (>=55% of the viewport at 2048x1146 and phone), pieces sit ON the spaces they occupy, undistorted art. Panels never cover it.

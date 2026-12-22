@@ -1,4 +1,5 @@
 # Playbook: change one place, land in every game
+> **PLAYBOOK-MISTAKES.md (22 Dec) wins where this file differs: sizes, text, pacing, tutorials, worker count, looking at pictures.**
 
 > **Nightrun (22 Oct 2026): games-src/nightrun/WORKER-RULES.md overrides this file where they differ** (review branches nr/Wxx instead of pushing live, phone screenshots looked at but never committed, simhunt fast-sim gate, no generated files in worker commits, every design task names a player decision, reviews score fun anchored to players' 10-12/100). Lessons and sources: games-src/nightrun/PROCESS-AUDIT-2026-10-22.md.
 
@@ -118,7 +119,7 @@ Versions and what is missing: `python3 games-src/scripts/game-status.py` writes 
 
 ## Efficiency rules (from CLAUDE.md)
 - Test once, at the end: iterate with `build-all.py --quick <slug>`, then `--deploy <slug>` (no sweep; `--full` only for engine/rules changes). After merging origin, run only `--quick` unless the merge touched your game's logic. Never run the full sweep twice in a row; never restart a full sweep just because origin moved (owner, 8 Oct 2026: "extremely slow").
-- One worker per game, a tiny brief that names the files; reports under 150 words; at most 2 subagents at once.
+- One worker per game, a tiny brief that names the files; reports under 150 words; worker count: PLAYBOOK-MISTAKES.md 6.8.
 - Always set the model: orchestrator on main, workers on Sonnet, plain copying/downloads on Haiku. No new cloud sessions.
 - Scripts do the checking (build-all, phone-check, sweep); AI testers only for new-game blind tests, never for bugs.
 - Keep the orchestrator session short: plan, dispatch, review the PASS/FAIL table, deploy. Don't read big files; use ls/grep/head.
