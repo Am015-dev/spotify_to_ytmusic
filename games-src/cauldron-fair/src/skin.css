@@ -366,6 +366,12 @@ html body .stg .ds{grid-template-columns:78px minmax(0,1fr) 112px auto;gap:8px;m
 .dp{padding:0 8px;gap:5px}.dp b{margin-left:0}.dp em{font:700 15px/1 var(--font)}html body .stg .ds .dp{font-size:20px;min-height:36px}
 .dout:empty{display:none}html body .dpick .dpl{display:block;font-size:15px}html body .stg .ds:has(.dpick){grid-template-columns:78px minmax(0,1fr) 128px}html body .stg .ds:has(.dpick) .dout{display:none}
 html body .stg-tally .dtable:has(.ds:nth-child(4)) .ds{min-height:130px;padding:4px 8px}@media (orientation:portrait) and (max-width:1023px){.stg-tally .rsbody:has(.ds:nth-child(3)) .drace{display:none}}   /* three or four mats fill a phone; each already carries its total */
+@media (orientation:portrait) and (max-width:1023px){   /* four mats on a phone: smaller chips and tiles, so nothing leaves its mat */
+  html body .stg-tally .dtable:has(.ds:nth-child(4)) .ds{grid-template-columns:62px minmax(0,1fr) 74px auto;gap:6px;overflow:hidden}
+  html body .stg-tally .dtable:has(.ds:nth-child(4)) .ds:has(.dpick){grid-template-columns:62px minmax(0,1fr) 128px}
+  html body .stg-tally .dtable:has(.ds:nth-child(4)) .dp{min-height:30px;font-size:18px}html body .stg-tally .dtable:has(.ds:nth-child(4)) .dp em{display:none}
+  .stg-tally .dtable:has(.ds:nth-child(4)) .dstk :is(svg,img){width:30px!important;height:30px!important}.stg-tally .dtable:has(.ds:nth-child(4)) .dpot{gap:2px 8px}.stg-tally .dtable:has(.ds:nth-child(4)) .dmid{gap:3px}
+}
 @keyframes qin{from{visibility:hidden;transform:translateY(40px)}}#qbox.late{animation:qin .3s 1.1s ease-out backwards}@media (prefers-reduced-motion:reduce){#qbox.late{animation:none}}.ddie{flex-direction:column;align-items:center}.ddie small{font-size:14px;font-weight:800;color:#ffe9a8}
 html body .stg-tally .drace{flex:0 0 auto;background:#fff4d6;color:#2b1a12;border-color:#7a5c3e;margin:0}
 .drace .drhl span,.drace .drrow.me .drnm{color:#7b1f2e}.drace .drg{color:#22661a}.drace .drbar{background:rgba(58,36,20,.16)}.drace .drpor{width:64px;height:64px;box-shadow:none;border-width:3px}

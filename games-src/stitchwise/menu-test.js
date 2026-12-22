@@ -24,7 +24,7 @@ let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log
   for (const s of ['Sound', 'Speed', 'Help', 'Accessibility', 'About']) ok(await pg.evaluate(s => [...document.querySelectorAll('#setd .gx-sec h3')].some(e => e.textContent.trim() === s), s), 'Settings has ' + s);
   const snd = await pg.evaluate(() => UI.sound); const tg = await pg.$('#setd .gx-tg'); if (tg) { await tap(tg); ok(await pg.evaluate(s => UI.sound !== s, snd), 'Sound effects toggle works'); await tap(tg); }
   await tapText('#setd', 'Back to the menu'); await pg.waitForTimeout(200);
-  await tapText('#setd', 'Rules'); ok(await pg.evaluate(() => /How to play/.test(document.querySelector('#rulesd').innerText) && !document.querySelector('#rulesd').hidden), 'Menu > Rules opens How to play');
+  await tapText('#setd', 'Rules'); ok(await pg.evaluate(() => /How to play/.test((document.querySelector('#gxr:not([hidden])') || {}).innerText || '')), 'Menu > Rules opens How to play');
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
   await openMenu(); await tapText('#setd', 'First game'); await tapText('#setd', 'Tap again'); await pg.waitForFunction(() => !!G && !!UI.tutorial && !!window.GXT2, null, { timeout: 5000 }).then(() => ok(true, 'Menu > First game starts'), () => ok(false, 'Menu > First game starts'));
   await pg.evaluate(() => { try { GXT.stop && GXT.stop(); } catch (e) { } }); const sk = await pg.$('.gxt-skip, button:has-text("Skip tutorial")'); if (sk) await tap(sk); await pg.waitForTimeout(500);

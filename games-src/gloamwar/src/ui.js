@@ -47,7 +47,7 @@ function goalCard(done) {
   var b = bubble('<b>' + (d ? 'You lead the Empire' : 'You command the Night Court') + '</b><br>' + (d ? 'This is your Relic. Walk it to the Furnace (red mountain), or take 4 points of Night Court strongholds.' : 'Chase this relic until its corruption reaches 12, or take 10 points of Empire cities.') + '<br>Each turn: tap a die, then pick an action.<br><button class="btn pri" type="button" id="goalGo">Start</button>', cr || { left: 180, right: 220, top: 200, bottom: 240 }, { cls: 'goal' });
   $('#goalGo').onclick = function () { closeBubble(b); done(); };
 }
-function later(f, ms) { clearTimeout(UI.timer); UI.due = Date.now() + ms; UI.timer = setTimeout(function () { UI.due = 0; f(); }, ms); }
+function later(f, ms) { clearTimeout(UI.timer); UI.due = Date.now() + ms; UI.timer = setTimeout(function wait() { if (window.GXR && GXR.isOpen()) { UI.timer = setTimeout(wait, 300); return; } UI.due = 0; f(); }, ms); }   // the rival waits while the rules book is open
 function human(s) { return s === UI.side; }
 // ---------------------------------------------------------------- driver
 function step() {

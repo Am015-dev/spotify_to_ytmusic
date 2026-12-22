@@ -125,8 +125,6 @@ function onResize() { clearTimeout(rzT); rzT = setTimeout(() => { applyPhone(); 
 // ---------- boot ----------
 function boot() {
   GX.init({ key: 'fa' });
-  const rules = buildRules(); rules.appendChild(h('h2', { style: 'margin-top:18px' }, 'Reference')); rules.appendChild(buildRef());
-  GX.drawer('rulesd', 'How to play', rules, true);
   GX.drawer('logd', 'Log', h('div#logbody'));
   GX.drawer('crewd', 'Flight briefing', h('div#crewbody'));
   GX.drawer('setd', 'Menu', h('div#setbody'));

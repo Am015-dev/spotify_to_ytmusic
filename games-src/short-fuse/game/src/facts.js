@@ -24,6 +24,7 @@ function factRead(K,si,k){const st=factStand(K,si),x=st.slots[k],nb=factNear(K,s
   K.stands.forEach(s=>s.slots.forEach(y=>{if(y.cut)note(y.v,y.s);else if(s.mine&&!y.flip&&y.v!=null)note(y.v,y.s)}));
   for(const g of K.gone||[])if(g.c==='y'||g.c==='r')note(g.v,g.s);
   const nY=(K.tot.Y||0)-(K.cut.Y||0)-(mine[13]||0)-(crew[13]||0);
+  const reds=(K.markers.red||[]).slice();if(K.ms.markedReds)for(const s of K.stands)if(s.i===si||K.ms.markedReds.moved)for(const t of s.side)if(t.mean==='red')reds.push(t.v+.5);
   const nR=(K.markers.redN||0)-vis[14].length;
   const between=(arr,c)=>arr.some(m=>(!bnd.l||m>bnd.l.s+1e-9)&&(!bnd.r||m<bnd.r.s-1e-9)&&!vis[c].some(s=>Math.abs(s-m)<1e-6));
   const lo=bnd.l?Math.ceil(bnd.l.s-1e-9):1,hi=bnd.r?Math.floor(bnd.r.s+1e-9):K.blueMax;
@@ -34,7 +35,7 @@ function factRead(K,si,k){const st=factStand(K,si),x=st.slots[k],nb=factNear(K,s
     const n=(K.tot[v]||0)-(K.cut[v]||0)-(mine[v]||0)-(crew[v]||0);
     if(n>0){vals.push(v);w[v]=n}}
   if(nY>0&&!no.has(13)&&between(K.markers.yel||[],13)){vals.push(13);w[13]=nY}
-  if(nR>0&&!no.has(14)&&between(K.markers.red||[],14)){vals.push(14);w[14]=nR}
+  if(nR>0&&!no.has(14)&&between(reds,14)){vals.push(14);w[14]=nR}
   return {vals,l:bnd.l,r:bnd.r,w}}
 // "3", "3 or 4", "3, 4 or 5", "3 to 7" (4 or more in a row), "yellow"; red is left out unless it is all there is
 function factList(vals){const b=vals.filter(c=>c<=12),y=vals.includes(13);

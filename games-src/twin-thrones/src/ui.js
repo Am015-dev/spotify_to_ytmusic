@@ -285,7 +285,7 @@ var TT_TEST = {};
       e.style.width = d.w + 'px'; e.style.height = d.h + 'px'; e.style.left = (d.ox + cell.x * d.u - d.w / 2) + 'px'; e.style.top = (d.oy + cell.r * d.step) + 'px'; e.style.zIndex = cell.r + 1;
       if (d.step < d.h - 8 && G.pyr.some(function (q) { return !q.taken && q.r === cell.r + 1 && q.x < cell.x && cell.x - q.x < 1.9; })) e.classList.add('lap');   // the card on top hides this price
       if (cell.taken) e.classList.add('taken');
-      else if (!cell.up || (U.flips && U.flips.indexOf(cell.i) >= 0)) { e.classList.add('down', 'a' + G.age); e.innerHTML = slot('back-age' + G.age) + '<div class="dn">Age ' + AGE[G.age] + '</div>'; fillArt(e); }
+      else if (!cell.up || (U.flips && U.flips.indexOf(cell.i) >= 0)) { var bk = backOf(c); e.classList.add('down', 'a' + G.age); if (bk) e.classList.add('own', 'b-' + bk.k); e.innerHTML = slot('back-age' + G.age) + (bk ? '<div class="bk"><b>' + bk.nm + '</b>' + bk.svg + '</div>' : '<div class="dn">Age ' + AGE[G.age] + '</div>'); e.setAttribute('aria-label', 'Face-down ' + (bk ? bk.nm.toLowerCase() + ' card' : 'card of age ' + AGE[G.age])); fillArt(e); }
       else { var open = av.indexOf(cell.i) >= 0, pt = priceTag(G, c); e.innerHTML = cardHtml(c, d.w, pt.h); if (open) e.classList.add('p-' + pt.k); fillArt(e); }
       if (!cell.taken && cell.up && E.covered(G, cell)) e.classList.add('cov'); if (!cell.taken && cell.up) e.setAttribute('aria-label', c.nm + ': ' + tell(c));
       if (flips && flips.indexOf(cell.i) >= 0) e.classList.add('pop');
@@ -298,10 +298,29 @@ var TT_TEST = {};
     });
     P.insertAdjacentHTML('afterbegin', '<div id="bankp" class="' + (G.age === 2 ? 'bot' : 'top') + '">' + tkn('coin') + tkn('coin') + tkn('coin') + '<em>Bank</em></div>'); fillArt($('bankp'));
     { var up = G.tokensUp, Ly = (G.layout || TT.LAYOUT)[G.age], rw = Ly[Ly[0].xs.length > Ly[d.n - 1].xs.length ? d.n - 2 : 1].xs, slim = d.n > 5 || (d.step < 82 && d.W / 2 - rw[rw.length - 1] * d.u - d.w / 2 < 98); P.insertAdjacentHTML('afterbegin', '<button id="bonusp" type="button" data-bonus="1" class="' + (G.age === 2 ? 'bot' : 'top') + (slim ? ' slim' : '') + '" aria-label="Science bonuses: ' + up.length + ' left"><span>' + (slim ? up.slice(0, 1) : up).map(function (t) { return slot(BY[t].stem); }).join('') + '</span><em>' + (slim ? up.length : 'Bonus') + '</em></button>'); fillArt($('bonusp')); }
+    discardPile(P, d);
     fitNames(P); if (U.hintsOn && !U.first && human && U.G.turn === 0 && G.log.length === 0 && U.sel == null && av.length && !U.fingerDone) {
       var f = document.createElement('div'); f.id = 'finger'; f.textContent = '☝'; var t = $('c' + av[0]); f.style.left = (parseFloat(t.style.left) + d.w / 2 - 10) + 'px'; f.style.top = (parseFloat(t.style.top) + d.h / 2) + 'px'; P.appendChild(f);
     }
     if (U.first) TT_FG.ring();
+  }
+  // cards with a back of their own in the box: they are told apart while they lie face down
+  function backOf(c) { return c.col === 'purple' ? { k: 'guild', nm: 'Guild', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v12l-7 6-7-6z"/><path d="M12 6l1.500 3.200 3.500.4-2.600 2.300.8 3.500-3.200-1.900-3.200 1.900.8-3.500L7 9.600l3.500-.4z" class="in"/></svg>' } : null; }
+  // the thrown-away cards lie beside the bank; the nearest free spot of the mat that no card of this layout ever covers
+  function discardPile(P, d) {
+    var G = U.G, w = 44, h = 44, bk = $('bankp'), bo = $('bonusp'), top = P.getBoundingClientRect(), taken = G.pyr.map(function (c) { var l = d.ox + c.x * d.u - d.w / 2, t = d.oy + c.r * d.step; return [l, t, l + d.w, t + d.h]; }), best = null;
+    [bk, bo].forEach(function (e) { var r = e && e.getBoundingClientRect(); if (r && r.width) taken.push([r.left - top.left, r.top - top.top, r.right - top.left, r.bottom - top.top]); });
+    var b = taken[G.pyr.length] || [0, 0, 0, 0];
+    for (var y = 2; y <= d.H - h - 2; y += 4) for (var x = 2; x <= d.W - w - 2; x += 4) {
+      var far = Math.abs(x - b[0]) + Math.abs(y - b[1]); if (best && far >= best[2]) continue;
+      if (!taken.some(function (r) { return x < r[2] + 1 && x + w > r[0] - 1 && y < r[3] + 1 && y + h > r[1] - 1; })) best = [x, y, far];
+    }
+    if (!best) return;   // no room: the bank window still opens the pile
+    P.insertAdjacentHTML('afterbegin', '<button id="discp" type="button" data-discard="1" aria-label="Thrown-away cards: ' + G.discard.length + '" style="left:' + best[0] + 'px;top:' + best[1] + 'px"><i></i><i></i><b>' + G.discard.length + '</b></button>');
+  }
+  function showDiscard() {
+    var L = U.G.discard.slice().reverse(); peek('<h3>Thrown-away cards</h3>' + (L.length ? '<div class="ref" id="discref"></div>' : '<p>No cards thrown away yet.</p>'));
+    L.forEach(function (id) { var w = document.createElement('div'); w.className = 'rc'; w.appendChild(cardEl(BY[id], 104)); $('discref').appendChild(w); });
   }
   function fitNames(root) { root.querySelectorAll('.card.v4 .nm').forEach(function (e) { var o = function () { return e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1; }; if (o()) { e.classList.add('t1'); if (o()) { e.classList.add('t2'); if (o()) e.classList.add('t3'); } } }); }
   function renderDraft() {
@@ -655,14 +674,25 @@ var TT_TEST = {};
     ['War', ['Each shield moves the pawn one step toward your rival.', 'Crossing the 3-step mark makes your rival lose 2 coins. Crossing the 6-step mark: 5 coins. Each mark pays out only once, and never below 0 coins.', 'Reaching 9 steps wins the game at once.', 'At the end, the pawn on your side scores for you: 1-2 steps = 2 points, 3-5 = 5, 6-8 = 10.']],
     ['Science', ['Green cards carry science symbols. A second card with the same symbol lets you take one face-up progress token. Each symbol does this only once.', 'Six different symbols win the game at once. The Law token counts as one symbol.']],
     ['Progress tokens and wonders', ['Tokens give coins, points, cheaper building or extra rules. Tap one to read it.', 'Wonders give points and often coins, shields, an extra turn or a removed rival card. Tap one to read it.']],
-    ['Ages and who starts', ['There are three ages. Each deals a new pyramid of cards, 20 per age. Age III also has purple guild cards, which score from the richest city.', 'The pawn decides who starts the next age: the player the pawn is closer to is behind, and chooses who starts. With the pawn in the middle, whoever took the last card chooses.', 'The first player opens Age I.']],
+    ['Ages and who starts', ['There are three ages. Each deals a new pyramid of cards, 20 per age. Age III also has purple guild cards, which score from the richest city.', 'The pawn decides who starts the next age: the player the pawn is closer to is behind, and chooses who starts. With the pawn in the middle, whoever took the last card chooses.', 'The first player opens Age I. An extra turn earned on the last card of an age is lost.', 'Three cards of each age, and four of the seven guilds, stay in the box unseen. Guild cards have their own back.', 'Anyone may look through the thrown-away cards at any time: tap the pile on the mat.']],
     ['Scoring and ties', ['After Age III, add up points on cards, wonders and tokens, plus 1 per 3 coins, plus the war points above.', 'Most points wins. A tie goes to the player with more blue-card points. Still tied: you share the win.', 'A war or science win ends the game at once, whatever the points.']]
   ];
+  // the help sheet of the box: every symbol, and how the cards lie in each age
+  function helpSheet() {
+    var row = function (h, t) { return '<li><span class="hs">' + h + '</span>' + t + '</li>'; }, G0 = U.G && U.G.layout, one = function (a) {
+      var L = (G0 || TT.LAYOUT)[a], xm = 0, h = ''; L.forEach(function (r) { r.xs.forEach(function (x) { xm = Math.max(xm, Math.abs(x)); }); });
+      L.forEach(function (r, y) { r.xs.forEach(function (x) { h += '<rect x="' + ((x + xm) * 6) + '" y="' + y * 9 + '" width="11" height="15" rx="1.500" class="' + (r.up ? 'u' : 'd') + '"/>'; }); });
+      return '<figure><svg viewBox="-1 -1 ' + (xm * 12 + 13) + ' ' + (L.length * 9 + 8) + '" role="img" aria-label="Age ' + AGE[a] + ': ' + L.map(function (r) { return r.xs.length + (r.up ? ' face up' : ' face down'); }).join(', ') + '">' + h + '</svg><figcaption>Age ' + AGE[a] + '</figcaption></figure>'; };
+    return '<section class="rsec" id="helpsheet"><h4>Help sheet</h4><div class="lays">' + [1, 2, 3].map(one).join('') + '</div><p>Light cards lie face up, dark ones face down.</p><ul class="hsl">' +
+      row(TT.RES.map(function (r) { return tkn('res-' + r); }).join(''), 'Goods: wood, clay, stone, glass, papyrus.') + row(tkn('coin', 3), 'Coins: a price at the bottom left, a gain at the top.') + row(tkn('icon-vp', 3), 'Points at the end of the game.') + row(tkn('icon-shield', 1), 'Shields: the pawn moves that many steps.') +
+      row(TT.SCI.map(function (k) { return tkn('sci-' + k); }).join(''), 'Science: a pair earns a bonus, six different ones win.') + '</ul></section>';
+  }
   function rulesRender() {
     var h = '<div class="mrow"><button class="btn alt gxst-q" data-practise="1">Practise one rule</button></div><h3>Quick rules</h3><ol class="qr">'; QUICK.forEach(function (t) { h += '<li>' + t + '</li>'; });
     h += '</ol><h3>All the rules</h3>'; FULL.forEach(function (sec) { h += '<section class="rsec"><h4>' + sec[0] + '</h4><ul>'; sec[1].forEach(function (t) { h += '<li>' + t + '</li>'; }); h += '</ul></section>'; });
+    h += helpSheet();
     h += '<section class="rsec"><h4>What is left out</h4><ul><li>This is the base game, complete: 73 cards, 12 wonders, 10 tokens.</li><li>The two published expansions (one with gods, one with a senate) are not in.</li><li>Names, pictures and story are ours.</li></ul></section>';
-    $('rulesbox').innerHTML = h;
+    $('rulesbox').innerHTML = h; fillArt($('rulesbox'));
   }
 
   function showCity(p) {
@@ -732,7 +762,8 @@ var TT_TEST = {};
     if ((b = q('#sbar'))) { var a0 = sbreak(U.G, 0), b0 = sbreak(U.G, 1); toast('Civic = cards, Sci = green cards + tokens, War = pawn zone, Won = wonders, Coin = 1 per 3 coins. You ' + a0.tot + ', ' + name(1) + ' ' + b0.tot + '.', 4200, true); return; }
     var fgt = U.first && canAct() && (q('#mil') && !q('button') ? TT_FG.tell('mil') : q('[data-bonus]') || q('[data-tok]') && !U.G.pend.length ? TT_FG.tell('bonus') : null); if (fgt) { setInstr('Your turn', 'you', fgt); return; }
     if (q('#mil') && !q('button')) { peek('<h3>War track</h3><p>Each shield moves the pawn one step toward the other player.</p><p>Passing a coin space takes that many coins from them. Reaching the end wins at once.</p><p class="zc">Now: ' + (U.G.mil ? plural(Math.abs(U.G.mil), 'step') + (U.G.mil > 0 ? ' toward ' + esc(name(1)) : ' toward ' + (U.mode === 'cpu' ? 'you' : esc(name(0)))) : 'in the middle') + '.</p>'); return; }
-    if (q('#bankp')) { peek('<h3>Bank</h3><p>Coins you pay go here. Sold cards pay you ' + plural(E.discardGain(U.G, U.mode === 'two' ? E.sideToAct(U.G) : 0), 'coin') + ' right now.</p>'); return; }
+    if (q('[data-discard]')) { showDiscard(); return; }
+    if (q('#bankp')) { peek('<h3>Bank</h3><p>Coins you pay go here. Sold cards pay you ' + plural(E.discardGain(U.G, U.mode === 'two' ? E.sideToAct(U.G) : 0), 'coin') + ' right now.</p><button class="btn alt" data-discard="1">Thrown-away cards: ' + U.G.discard.length + '</button>'); return; }
     if (q('[data-bonus]')) { peek('<h3>Science bonuses</h3><p>Two matching science symbols earn you one of these.</p>' + U.G.tokensUp.map(function (t) { return '<div class="bl">' + slot(BY[t].stem) + '<p><b>' + esc(BY[t].nm) + '.</b> ' + esc(BY[t].text) + '</p></div>'; }).join('')); return; }
     if ((b = q('[data-city]'))) { if (U.G) showCity(+b.dataset.city); return; }
     if ((b = q('[data-tok]'))) { var tpd = U.G.pend[0]; if (tpd && tpd.type === 'token' && canAct() && (tpd.from === 'lib' ? tpd.list : U.G.tokensUp).indexOf(b.dataset.tok) >= 0) { var tid = b.dataset.tok; if (!U.tut && U.tokArm !== tid) { U.tokArm = tid; SND.play('tick'); toast([BY[tid].nm + ':', BY[tid].text + '.', 'Tap it again to take it.'], 3200); dock(); return; } if (window.GXT && GXT.act({ type: 'tap', kind: 'token', id: tid }) === false) return; U.tokArm = null; step({ t: 'token', id: tid }); return; } peekItem(b.dataset.tok, 't'); return; }

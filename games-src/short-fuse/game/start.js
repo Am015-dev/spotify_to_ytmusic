@@ -1,14 +1,14 @@
 // ===================== start.js: the start screen, story chapters, starting a job, boot =====================
 // ---------- the start screen: one big Play button, the story, a job stepper ----------
 function defaultSetup(){const s=lsGet('sf_setup',null);const d={job:1,np:3,seats:['human','ai','ai','ai','ai'],lv:'normal',chars:[],names:DEFNAMES.slice()};if(s)Object.assign(d,s,{names:(s.names||DEFNAMES).slice()});fixSetup(d);return d}
-function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job])s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';return s}
+function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job]||!jobList().includes(s.job))s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';return s}
 function preset(v){const s=UI.setup;if(v==='solo')s.seats=['human','ai','ai','ai','ai'];if(v==='hot')s.seats=['human','human','human','human','human'];if(v==='watch')s.seats=['ai','ai','ai','ai','ai'];s.picked=v;renderStart()}
 function seatMode(s){const k=s.seats.slice(0,s.np).filter(x=>x==='human').length;return k===0?'watch':k===1?'solo':'hot'}
-function showStart(){if(isClient()){hideStart();return}clearTimeout(UI.aiT);UI.aiT=null;UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
+function showStart(){if(isClient()){hideStart();return}clearTimeout(UI.aiT);UI.aiT=null;toldStop();UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
 function hideStart(){$('#start').hidden=true;sndLoop('hum',false);if(G&&UI.started&&!G.over&&SND.slot==='tavern')musicStart()}
 function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,k=ch.findIndex(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return k<0?'All '+ch.length+' stops done':'Stop '+(k+1)+' of '+ch.length}catch(e){return ''}}
 function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const saved=savedGame();const tutFirst=firstTime()&&typeof GXT!=='undefined'&&!GXT.isDone(TUT_GAME);const nh=s.seats.slice(0,s.np).filter(x=>x==='human').length;const more=!!(UI.moreOpen||NET.on),onl=isHost(),nOnl=onl?Math.min(s.np,NET.peers.length||1):0;
-  let jobs='';for(const [a,b,label] of BOXES){jobs+=`<div class="box">${esc(label)}</div><div class="jobs">`;for(let k=a;k<=b;k++){const j=c.jobs[k];
+  let jobs='';for(const [a,b,label] of BOXES.concat(xBoxes())){jobs+=`<div class="box">${esc(label)}</div><div class="jobs">`;for(let k=a;k<=b;k++){const j=c.jobs[k];
       jobs+=`<button class="jt${j&&j.w?' done':''}${k===n?' sel':''}" data-a="job" data-n="${k}" aria-pressed="${k===n}" title="${esc(MISSIONS[k].nm)}"><b>${k}</b><span>${esc(MISSIONS[k].nm)}</span>${j&&j.w?'<i>✓</i>':''}${MISSIONS[k].audio||hasRule(k,'timer')?'<i class="t">⏱</i>':''}</button>`}jobs+='</div>'}
   const seatsTxt=nh===0?'Watch':nh===1?'You + computers':nh+' players, one phone';
   $('#start').innerHTML=`<div class="st-head"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">${ICO.bomb}</svg><h1>Short Fuse</h1><span style="flex:1"></span>${G&&!G.over?'<button class="btn small" data-a="closestart">Back</button>':''}</div>
@@ -17,13 +17,13 @@ function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const 
    <div class="st-set"><div class="jobrow"><button class="btn" data-a="jobprev" aria-label="Previous job">${ico('back')}</button><div class="jobcur"><b>${n}</b><span>${esc(M.nm)}</span>${MISSIONS[n].audio||hasRule(n,'timer')?'<i class="t">⏱</i>':''}</div><button class="btn" data-a="jobnext" aria-label="Next job">${ico('fwd')}</button></div>
    <div class="seg" role="group" aria-label="Crew size"><span class="seglbl">Crew</span>${[2,3,4,5].map(k=>`<button class="btn small${s.np===k?' on':''}" data-a="np" data-v="${k}" ${M.pl.includes(k)?'':'disabled'}>${k}</button>`).join('')}</div>
    <div class="seg" role="group" aria-label="Computer level"><span class="seglbl">Computer</span>${['easy','normal','hard'].map(l=>`<button class="btn small${s.lv===l?' on':''}" data-a="lv" data-v="${l}">${LV_NAME[l]}</button>`).join('')}</div></div>
-   <button class="big go" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>
+   <button class="big go" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>${xTitle()}
    <div class="st-pair"><button class="btn wide" data-a="story">${ico('map')}Journey<small>${esc(campLine())}</small><span class="cast" aria-hidden="true"><i class="c-brix"></i><i class="c-quill"></i><i class="c-mole"></i></span></button>
    <button class="btn wide" data-a="offeryes">${ico('book')}Learn to play<small>10 short lessons</small></button>
    ${saved?`<button class="btn wide" data-a="resume">${ico('fwd')}Continue<small>Job ${saved.G.mission}</small></button>`:''}</div>
    <details class="more"${more?' open data-full="1"':''}><summary>More: seats, online play, all jobs <span aria-hidden="true">▾</span></summary>${more?`
     <div class="seg"><button class="btn small${seatMode(s)==='solo'?' on':''}" data-a="preset" data-v="solo">${ico('user')}Solo</button><button class="btn small${seatMode(s)==='hot'?' on':''}" data-a="preset" data-v="hot">${ico('four')}One phone</button><button class="btn small${seatMode(s)==='watch'?' on':''}" data-a="preset" data-v="watch">${ico('eye')}Watch</button></div>
-    ${onlineBlock()}<h2>${ico('map')} All jobs</h2>${jobs}`:''}</details>
+    ${onlineBlock()}${xSwitches()}<h2>${ico('map')} All jobs</h2>${jobs}`:''}</details>
   </div></div>`;paintIcons($('#start'))}
 document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('more')){UI.moreOpen=e.target.open;if(e.target.open&&!e.target.dataset.full)renderStart()}},true);
 // a tap always shows something (the pressed button blinks), even when the choice did not change
@@ -68,8 +68,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case 'pause':togglePause();return;
   case 'lessons':GX.close();if(window.GXST)GXST.picker();return;
   case 'xray':UI.xray=!UI.xray;refresh();return;
-  case 'briefok':UI.brief=null;sfx('click');refresh();return;
-  case 'next':startJob(Object.assign({},UI.lastSetup,{job:G.mission+1,captain:(G.captain+1)%G.np}));return;
+  case 'briefok':UI.brief=null;sfx('click');if(TOLD.who[G.mission]&&!G.prompt&&!G.clock)tell(BRIEFS[G.mission]);refresh();return;
+  case 'next':startJob(Object.assign({},UI.lastSetup,{job:jobStep(G.mission,1),captain:(G.captain+1)%G.np}));return;
   case 'again':if(UI.camp){return}startJob(Object.assign({},UI.lastSetup,{captain:(G.captain+1)%G.np}));return;
   case 'board':showStart();return;
   case 'snd':toggleSound();renderSettings();return;
@@ -78,10 +78,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case 'newgame':GX.close();showStart();return;
   case 'restart':GX.close();if(UI.camp){const d=UI.camp;campStart(d)}else if(UI.lastSetup)startJob(UI.lastSetup);return;
   case 'job':UI.setup.job=+b.dataset.n;fixSetup();renderStart();sfx('select');return;
-  case 'jobprev':UI.setup.job=Math.max(1,UI.setup.job-1);fixSetup();renderStart();sfx('select');return;
-  case 'jobnext':UI.setup.job=Math.min(66,UI.setup.job+1);fixSetup();renderStart();sfx('select');return;
+  case 'jobprev':UI.setup.job=jobStep(UI.setup.job,-1)||1;fixSetup();renderStart();sfx('select');return;
+  case 'jobnext':UI.setup.job=jobStep(UI.setup.job,1)||UI.setup.job;fixSetup();renderStart();sfx('select');return;
   case 'np':UI.setup.np=+b.dataset.v;fixSetup();renderStart();sfx('select');flashBtn('np',b.dataset.v);return;
   case 'lv':UI.setup.lv=b.dataset.v;renderStart();sfx('select');flashBtn('lv',b.dataset.v);return;
+  case 'xbox':xToggle(b.dataset.x,b.dataset.v);return;
   case 'preset':preset(b.dataset.v);return;
   case 'story':storyOpen();return;
   case 'start':startJob(UI.setup);return;

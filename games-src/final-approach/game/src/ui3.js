@@ -48,6 +48,7 @@ function sfxFor(m, was) {
 // ---- the scheduler: asks the computer for its move, waits for humans, shows pass screens
 function schedule() {
   clearTimeout(UI.tm); if (!G || !UI.started) return;
+  if (window.GXR && GXR.isOpen() && UI.mode !== 'net') return;   // the crew waits while the rules book is open
   if (G.result) { onEnd(); return; }
   if (UI.mode === 'net' && typeof isClient === 'function' && isClient()) return;
   const seats = FA.pending(G); if (!seats.length) return;
@@ -112,7 +113,7 @@ function takeDevice(seat) { UI.holder = seat; closePass(); render(); schedule();
 function closePass() { const el = $('#pass'); if (el) { el.hidden = true; el.innerHTML = ''; } }
 // ---- real-time module: a 60 s timer that only runs while someone is deciding
 setInterval(() => {
-  if (!G || !UI.started || G.result || !UI.rt || G.phase !== 'place') return; if (UI.mode === 'net' && typeof isClient === 'function' && isClient()) { return; }
+  if (!G || !UI.started || G.result || !UI.rt || G.phase !== 'place') return; if (window.GXR && GXR.isOpen() && UI.mode !== 'net') { UI.rt.last = 0; return; } if (UI.mode === 'net' && typeof isClient === 'function' && isClient()) { return; }
   const now = Date.now(); if (!UI.rt.last) { UI.rt.last = now; return; } const dt = now - UI.rt.last; UI.rt.last = now;
   const seats = FA.pending(G), human = seats.some(s => !G.ai[s]); if (!human) return; if (UI.mode === 'hot' && UI.holder < 0) return;
   UI.rt.left -= dt; const sec = Math.max(0, Math.ceil(UI.rt.left / 1000));
