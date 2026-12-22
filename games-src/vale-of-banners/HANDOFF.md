@@ -18,9 +18,8 @@ Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, fold
 - Laptop: the rival's own table is at the side; its pieces have an x before the id (`pid(seat, id)`). Phone: his estate comes to the middle (`UI.across`).
 - First game: three short seasons of one game, then the full game. Lessons only under Rules > Practise one rule.
 - One gate for everything that is not my move: `tapOn()` / `gateOff()`. `UI.cap` = the line while something happens; `UI.vpHold` = scores until their points land.
-- Pictures: free-art/ has new tile bases, a burning Beacon, a boat for the Barge and a light table (recolor-bases.py). They are NOT in games/ yet:
-  the live page still has the old dark layout. With the next deploy, from games-src/vale-of-banners/free-art:
-  `cp bg-table.webp tile-keep.webp tile-mine.webp tile-barge.webp tile-bld-*.webp ../../../games/vale-of-banners/media/`
+- Pictures: the new tile bases and the wooden table are in games/vale-of-banners/media under new names (`tile-*-v2`, `bg-table-v2`; slots renamed in assets.json).
+  The old names stay there for the live page: never replace or delete them (playbook 6.12).
 - Tests: `test/table-test.js` (both games by touch at both sizes), `test/first-test.js`, `test/plans-test.js` (gate B numbers), `test/rival-turn.js`,
   `tools/gate-test.js`, `tools/lessons-test.js`, `smoke.js`, `story-test.js`, `logic-test.js`, `rules-test.js`. `test/player.js` = the touching player they share.
   Older scripts that look for tabs or banners (shoot*, dock-*, touch-bench, phone-play, play-ui, drag-play, hud-test, newbie-test) were not updated.
