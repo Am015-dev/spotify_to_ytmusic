@@ -446,7 +446,7 @@
   }
   function relicBar(g) {
     var r = h('div', 'w485top');
-    var rl = h('div', 'w485rel'); (g.relics || []).forEach(function (id) { var R = D.RELICS[id]; if (!R) return; var b = h('button', 'w485r', null, [A('relic-' + id, '✦', { ph: '#8a6a2a' })]); b.type = 'button'; b.setAttribute('aria-label', R.name + ': ' + R.t); if (useMove(id)) b.classList.add('can'); on(b, function () { tellRelic(id); }); rl.appendChild(b); });
+    var rl = h('div', 'w485rel'); (g.relics || []).slice().sort(function (x, y) { return (useMove(y) ? 1 : 0) - (useMove(x) ? 1 : 0); }).forEach(function (id) { var R = D.RELICS[id]; if (!R) return; var b = h('button', 'w485r', null, [A('relic-' + id, '✦', { ph: '#8a6a2a' })]); b.type = 'button'; b.setAttribute('aria-label', R.name + ': ' + R.t); if (useMove(id)) b.classList.add('can'); on(b, function () { tellRelic(id); }); rl.appendChild(b); });
     if (!(g.relics || []).length) rl.appendChild(h('span', 'w485none', 'No relics yet'));
     r.appendChild(rl);
     r.appendChild(h('span', 'w485fl', (g.acts > 1 ? 'Act ' + g.act + ' · ' : '') + 'Floor ' + Math.max(1, g.floor || 0) + '/' + ((g.F || 9) + 1)));

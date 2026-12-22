@@ -12,7 +12,7 @@
       var fs = types[t], boss = fs[0].kind === 'boss', d = G.md[t], card = d && d.cur != null ? D.MDECK[d.fam][d.cur] : null, h = '<div class="mcard">';
       if (boss) { var b = D.BOSS[t]; h += '<h4>' + esc(b.n) + ' (boss)</h4><p>HP ' + fs.map(function (f) { return f.hp + '/' + f.max; }).join(', ') + ' · Hit ' + D.bossAtk(t, G.L) + ' · Move ' + b.mv + (b.rng ? ' · Range ' + b.rng : '') + '</p><p>Specials: ' + b.sp.map(function (s) { return esc(s.text); }).join('; ') + '</p>'; }
       else {
-        var m = D.MON[t], n = D.monStats(t, G.L, false), e = D.monStats(t, G.L, true), tr = D.monTraits ? D.monTraits(t) : [];
+        var m = D.MON[t], n = E.foeSheet(G, t, false), e = E.foeSheet(G, t, true), tr = D.monTraits ? D.monTraits(t) : [];
         h += '<h4>' + esc(m.n) + ' ×' + fs.length + '</h4><p>Normal: HP ' + n.hp + ', Hit ' + n.atk + ', Move ' + n.mv + ' · Elite: HP ' + e.hp + ', Hit ' + e.atk + ', Move ' + e.mv + '</p>';
         if (tr.length) h += '<p><b>' + tr.map(esc).join(' · ') + '</b></p>';
         h += '<p>' + esc(m.tip) + '</p>';
