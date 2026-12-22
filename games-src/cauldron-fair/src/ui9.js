@@ -67,10 +67,10 @@ function potTap(ev) {
 function stgData(p, R) {
   const r = dayRow(p, R); if (!r) return null; const live = !!r.live, sp = r.space, hh = live ? null : G.hist.find(x => x.round === R.round && x.seat === p.seat) || {};
   const start = dayStart(p.seat, R.round), after = live ? p.vp : (hh.after != null ? hh.after : p.vp), rg = live ? (p.res ? p.rubies - p.res.ru0 : 0) : (hh.rgain || 0);
-  return { p, r, live, sp, coins: D.COINS[sp] || 0, vp: D.VP[sp] || 0, start, after, gain: after - start, rg: Math.max(0, rg), boom: !!r.boom, prot: !!r.prot, mode: r.mode, die: (r.die || []).slice(), bought: (r.bought || []).slice() };
+  return { p, r, live, sp, pot: live ? p.pot.map(c => c.c + c.v) : hh.pot || [], coins: D.COINS[sp] || 0, vp: D.VP[sp] || 0, start, after, gain: after - start, rg: Math.max(0, rg), boom: !!r.boom, prot: !!r.prot, mode: r.mode, die: (r.die || []).slice(), bought: (r.bought || []).slice() };
 }
 function stgPot(d) {   // the chips this maker pulled today, the same painted chips as on the board, equal ones stacked with a number
-  const n = {}; (d.live ? d.p.pot : []).forEach(c => { const k = c.c + c.v; n[k] = (n[k] || 0) + 1; });
+  const n = {}; d.pot.forEach(k => { n[k] = (n[k] || 0) + 1; });
   return Object.keys(n).map(k => '<span class="dstk" data-lp="chip:' + k + '">' + chipHTML(k, 40) + (n[k] > 1 ? '<b>×' + n[k] + '</b>' : '') + '</span>').join('');
 }
 const stgSay = d => (d.boom && !d.prot ? 'Exploded, space\u00a0' : 'Space\u00a0') + d.sp;
@@ -78,7 +78,7 @@ function stgRow(d, v, anim) {
   const p = d.p, me = p.seat === v, q = !anim && me && p.q && p.q.h === 'de' ? p.q : null, lose = d.boom && !d.prot;
   const row = h('div.ds' + (me ? '.me' : '') + (lose ? '.bm' : '') + (anim ? '.pre' : '.lit'), { 'data-seat': p.seat });
   const tot = h('b.tn', anim ? d.start : d.after);
-  row.appendChild(h('div.dchip', h('span.dav', { html: avHTML(p.seat, 42) }), h('b.dn', me ? 'You' : p.name), h('span.dtot', { html: ico('vp', 17) }, tot), h('span.drb', { html: ico('ruby', 14) }, h('b', anim ? p.rubies - d.rg : p.rubies))));
+  row.appendChild(h('div.dchip', h('span.dav', { html: avHTML(p.seat, 42) }), h('b.dn', me ? 'You' : p.name), h('span.dtot', { html: ico('vp', 17) }, tot), h('span.drb', { html: ico('ruby', 14) }, h('b', anim && p.rubies >= d.rg ? p.rubies - d.rg : p.rubies))));
   row.appendChild(h('div.dmid', h('b.dsay', q ? 'Boom! Take points or coins?' : stgSay(d)), h('div.dpot', { html: stgPot(d) })));
   const tile = h('div.dtile');
   if (q) {

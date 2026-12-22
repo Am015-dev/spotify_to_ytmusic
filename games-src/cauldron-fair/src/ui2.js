@@ -183,7 +183,7 @@ function autoWatch() {   // once I have stopped, watch the computer that is stil
   if (Date.now() < BF.fxUntil) { clearTimeout(rndT); rndT = setTimeout(render, BF.fxUntil - Date.now() + 20); return; }   // the last result is still being read: only then the board changes hands
   const me = G.players[v];
   if (UI.autoF && (G.phase !== 'brew' || UI.autoF !== G.round)) { if (UI.focus !== v && UI.autoF) UI.focus = v; UI.autoF = 0; UI.fastAI = false; return; }
-  if (!UI.autoF && G.phase === 'brew' && G.round !== LASTD() && (me.lock || me.st === 'done') && UI.focus === v) { const c = G.players.find(q => q.ai && q.st === 'draw' && !q.boom && q.seat !== v); if (c) { UI.focus = c.seat; UI.autoF = G.round; } }
+  if (!UI.autoF && G.phase === 'brew' && me.st === 'done' && UI.focus === v) { const c = G.players.find(q => q.ai && q.st === 'draw' && !q.boom && q.seat !== v); if (c) { UI.focus = c.seat; UI.autoF = G.round; } }
   if (UI.autoF && UI.focus !== v) { const c = G.players[UI.focus]; if (c && c.st !== 'draw') { const n = G.players.find(q => q.ai && q.st === 'draw' && !q.boom && q.seat !== v); if (n) UI.focus = n.seat; } }
 }
 function render() {

@@ -65,7 +65,7 @@ function dayCard() {
   const v = viewSeat(); if (v < 0 || hotSeat() || tutOn() || /[?&]scn=/.test(location.search) || (typeof GXST !== 'undefined' && GXST.active && GXST.active())) return;
   const c = D.FORTUNE.find(x => x.id === G.fcard), me = G.players[v]; if (!c) return;
   const e = h('div#goalcard.dayc', { role: 'dialog', 'aria-label': 'Day ' + G.round }), li = [];
-  for (const p of G.players) { if (p.seat === v) continue; const r = G.hist.find(x => x.round === G.round - 1 && x.seat === p.seat), b = (r && r.bought) || []; li.push(h('li', h('span.dcav', { html: avHTML(p.seat, 36) }), h('span', p.name + (b.length ? ' bought' : ' bought nothing')), b.map(k => h('span.cb', { 'aria-label': keyName(k) }, chipN(k, 36))))); }
+  for (const p of G.players) { if (p.seat === v) continue; const r = G.hist.find(x => x.round === G.round - 1 && x.seat === p.seat), b = (r && r.bought) || []; if (!r) continue; li.push(h('li', h('span.dcav', { html: avHTML(p.seat, 36) }), h('span', p.name + (b.length ? ' bought' : ' bought nothing')), b.map(k => h('span.cb', { 'aria-label': keyName(k) }, chipN(k, 36))))); }
   if (me.rat > me.droplet) li.push(h('li', h('span.dcav', { html: ico('rat', 36) }), h('span', 'You are behind: start ' + plural(me.rat - me.droplet, 'space') + ' further.')));
   e.appendChild(h('div.gc', h('h3', 'Day ' + G.round + ' of ' + LASTD()), h('div.dcf.' + c.kind, fortImg(c, 'dcimg'), h('div', h('b', c.name), h('p', fortShort(c)), h('small', c.kind === 'blue' ? 'Lasts all day' : 'Happens now'))), h('ul.dcl', li), h('button.gcok', { type: 'button' }, 'Start brewing')));
   e.addEventListener('click', () => { e.remove(); schedule(); }); document.body.appendChild(e); snd('page');

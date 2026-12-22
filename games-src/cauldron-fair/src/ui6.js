@@ -131,7 +131,7 @@ function bfEvent(e) {
   if (!G || UI.sim) return;
   if (e.t === 'place' && focusSeat() === e.seat && e.chip) { const d = bfReveal(e.chip); if (d && typeof PX !== 'undefined') PX.flyIds[e.chip.i] = d; }
   else if (e.t === 'boom') bfBoom(e);
-  else if (e.t === 'stop' && ANIM && G.round !== LASTD() && !hotSeat()) BF.fxUntil = Math.max(BF.fxUntil, Date.now() + Math.min(1300, AIDELAY * 2));   // the board holds still while the result is read
+  else if (e.t === 'stop' && ANIM && !hotSeat() && (G.round !== LASTD() || (viewSeat() >= 0 && G.players[viewSeat()].st === 'done'))) BF.fxUntil = Math.max(BF.fxUntil, Date.now() + Math.min(1300, AIDELAY * 2));   // the board holds still while the result is read
 }
 // ---------- the ghost finger: shows the very first moves, then goes away ----------
 function bfGhost() {

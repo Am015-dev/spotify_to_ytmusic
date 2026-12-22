@@ -349,7 +349,7 @@ html.sk-stop #acts .btn.stopb{padding:4px 8px 4px 46px}html.sk-stop #acts .btn.s
 #cwrap::after{inset:-3%}
 html:not(.ph) #caul{padding:26px 0;box-sizing:border-box}html:not(.ph) #fortchip{top:68px;right:12px}
 /* a choice sheet: what it is, what to do, then the options */
-html.ph .gx-dock:has(#qbox:not([hidden])) #instr{display:none}html.ph.ph-p #qbox:not([hidden]){background:#ead7af;padding-top:12px}
+html.ph .gx-dock:has(#qbox:not([hidden])) #instr{visibility:hidden}html.ph.ph-p #qbox:not([hidden]){background:#ead7af;padding-top:12px}
 html body #qbox .qt{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;font-size:16px}html body #qbox .qt b{font-size:19px;line-height:1.2}html body #qbox .qt .qx{font-size:16px}html body #qbox .qt .qfimg{grid-row:1/3;width:64px;height:64px;border-radius:9px}html body #qbox .qt:not(:has(.qfimg)){display:block}
 html body #qbox .opts .btn{font-size:16px;min-height:52px}html body #qbox .opts .cb svg{width:36px;height:36px}html body #qbox .hold svg{width:44px;height:44px}
 /* the tapped-piece note */
@@ -391,3 +391,8 @@ html.ph-short #instr.indock{min-height:38px;padding:2px 8px}html.ph-short .gx-do
 html.ph-short .bdeck{gap:4px}html.ph-short body .meter{min-height:34px;height:34px}html.ph-short body .meter .mcells>i{max-width:27px}
 html.ph-short body #acts .btn.bagb,html.ph-short body #acts .rbag,html.ph-short body #acts .btn.stopb,html.ph-short body #acts .btn.hurryb,html.ph-short body #acts .btn.backb{min-height:72px;height:72px;box-sizing:border-box}
 html.ph-short body #acts .bagwrap,html.ph-short body #acts .bagwrap .bagimg{width:56px;height:56px}
+/* the top bar may never stretch the page (Story's day chip with two-digit points did, at 375 px: every button below ran off the edge) */
+html.ph .gx-app,html.ph .gx-main{grid-template-columns:minmax(0,1fr);max-width:100vw}html.ph .gx-bar{min-width:0;max-width:100vw;box-sizing:border-box}html.ph #barstat{min-width:0;flex:0 1 auto}
+/* phone on its side: the panel is a narrow rail, so the bag and Stop stack */
+html.ph-l .brow{flex-direction:column}html.ph-l body #acts .brow>*{flex:0 0 auto!important;width:100%;min-height:76px;height:76px}html.ph-l body #acts .bagwrap,html.ph-l body #acts .bagwrap .bagimg{width:62px;height:62px}
+html.ph-l body .meter .mboom{display:none}html.ph-l body .meter{gap:4px;padding:2px 4px}html.ph-l body .th .ti b{max-width:none}
