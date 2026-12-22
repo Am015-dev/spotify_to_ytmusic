@@ -114,7 +114,8 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
   if(shortPh&&n>Math.max(1,Math.floor((room+gap)/(w+gap)))){const ov=Math.min(-4,Math.floor((room-n*w)/(n-1)));hd.classList.add('rdfan');hd.style.setProperty('--rdhov',ov+'px')}  // landscape: one fanned row, slices overlap sideways
   // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to its tallest card
   const cs0=[...hd.querySelectorAll(':scope>.card')];hd.style.removeProperty('min-height');const cs=getComputedStyle(hd);
-  hd.style.minHeight=(Math.max(...cs0.map(x=>x.offsetHeight))+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px'}
+  const S=UI.places,tall=Math.max(...cs0.map(x=>x.offsetHeight),hd.querySelector('.gap')&&S.tall||0);if(S)S.tall=tall;   // an empty place does not lower the row
+  hd.style.minHeight=(tall+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px'}
 // the stage card: the full text (and a monster's Mishap), not the 7-word teaser
 function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bfrc .card[data-card]').forEach(e=>{const id=+e.dataset.card,c=cd(id);if(!c)return;e.classList.add('stg');
   let cx=e.querySelector('.cx');if(!cx){cx=document.createElement('span');cx.className='cx';e.appendChild(cx)}
