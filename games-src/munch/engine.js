@@ -1,7 +1,7 @@
 // ---------- Doorkick Dungeon engine: all rules live here. State is G (plain JSON); every move goes through gameAct(ds, seat). ----------
 // Rule ids [R..]/[H..] refer to rules-notes.md.
 var ANIM=1, AIDELAY=600, DEFN=3, DEFEX={}, LVMIX=null, DEFSEED=null;
-const R={WIN:10,HAND:5,DWARF_HAND:6,START:4,RUN:5,SELL:1000,BERSERK:3,TURN:3,TURN_B:3,FLIGHT:3,CHARM_MIN:3,CAP:400,THEFT:4,MAXTURN:600};
+const R={get WIN(){return G&&G.top||10},HAND:5,DWARF_HAND:6,START:4,RUN:5,SELL:1000,BERSERK:3,TURN:3,TURN_B:3,FLIGHT:3,CHARM_MIN:3,CAP:400,THEFT:4,MAXTURN:600};
 const SAVE='dkd_save2',TOUR='dkd_tour1';
 let G=null;const UI={menu:null,zoom:null,info:true,rules:false,fx:[],busy:false,pause:false,hints:true,speed:1,pass:null,lastSeat:-1,sell:null};
 // ---- random ----
@@ -11,7 +11,9 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[
 const d6=()=>1+rnd(6);
 // ---- cards ----
 // the dungeon in play (expansion): one rule for everybody; dn('mon') = its number for monsters, 0 without a dungeon
-const dn=f=>G&&G.dun&&typeof DUN!=='undefined'&&DUN[G.dun]&&DUN[G.dun][f]||0;
+// G.house (journey only): the same kind of rule card, fixed for the whole game; G.top: the level that wins there
+const dunNow=()=>G&&(G.dun?typeof DUN!=='undefined'&&DUN[G.dun]:G.house)||null;
+const dn=f=>{const d=dunNow();return d&&d[f]||0};
 const sellMin=()=>dn('sell')||R.SELL;
 const D=k=>DEF[k];
 const cd=id=>DEF[G.C[id]];
@@ -110,6 +112,14 @@ function newGame(mode,n){n=n||DEFN;const seed=DEFSEED!=null?DEFSEED:Math.floor(M
   G.first=G.active;G.rv={};G.mom=[];lg(-1,solo?`You go first.`:`${P(G.active).nm} rolls highest and goes first.`);
   G.phase='setup';G.setupOrd=G.pl.map((_,j)=>(G.active+j)%n);G.setupI=0;
   UI.info=false;UI.menu=null;UI.fx=[];UI.sell=null;refresh()}
+// a stop of the journey (campaign.json setup), right after newGame: the level that wins, one rule card for everybody, treasures for everybody, the dungeon it starts in,
+// the new card in the player's hand, and for the rivals only how well they play (sk) and the boss's way of playing (sty)
+function stopRules(s){if(s.top&&s.top<10)G.top=s.top;if(s.house)G.house=s.house;if(s.treat){for(const p of G.pl)drawTo(p,'treasure',s.treat);lg(-1,`Everybody starts with ${s.treat} more treasures.`)}
+  if(s.dun&&G.dunD&&G.dun!==s.dun){G.dunD=G.dunD.filter(k=>k!==s.dun);G.dunD.unshift(G.dun);G.dun=s.dun;G.xd=[s.dun];G.log=G.log.filter(l=>!/^You start in /.test(l.t));lg(-1,`You start in ${DUN[s.dun].n}. ${DUN[s.dun].x}`)}
+  if(s.house)lg(-1,`${s.house.n}: ${s.house.x}`);
+  for(const p of G.pl)if(p.i){p.sk=s.skill;p.lv=s.skill<30?'easy':s.skill<70?'normal':'hard';if(p.i===1&&s.sty)p.sty=s.sty}
+  const give=s.give,me=G.pl[0],id=give?Object.keys(G.C).map(Number).find(i=>G.C[i]===give):null;if(id==null||me.hand.includes(id))return;
+  for(const z of [G.door,G.tr].concat(G.pl.map(q=>q.hand))){const j=z.indexOf(id);if(j<0)continue;const back=me.hand.findIndex(i=>D(G.C[i]).d==='door');if(back<0)return;z[j]=me.hand[back];me.hand[back]=id;return}}
 // new cards come early (rules: Expansions). Decks are drawn with pop(): the top is the end of G.door; hero i gets the 4 cards at L-1-4i..L-4-4i. No switch on: return before any rnd(), so old seeds replay the same.
 function stackNew(n){const on=EXPS.map(e=>e.k).filter(k=>DEFEX[k]);if(!on.length)return;
   const Q=G.door,L=Q.length,O=L-4*n,F=L-6*n,X=k=>cd(Q[k]).x3,PIC=id=>{const c=cd(id);return c.pic||c.k};
@@ -131,7 +141,7 @@ function stackNew(n){const on=EXPS.map(e=>e.k).filter(k=>DEFEX[k]);if(!on.length
 function inPlay(id){if(!cd(id).x3)return;G.xn=G.xn||[];if(!G.xn.includes(id))G.xn.push(id)}
 const HERO_NAMES=['Pip','Morwen','Grub','Tansy','Bodkin','Wrenna'];
 // ---- levels and victory [R §12] ----
-function gainLv(p,n,why,canWin){if(n<=0||p.dead)return 0;if(dn('kill')&&!canWin&&why!=='helping'){lg(p.i,`${DUN[G.dun].n}: levels only from killing monsters.`);return 0}const cap=canWin?R.WIN:R.WIN-1;const before=p.lvl;p.lvl=Math.max(before,Math.min(cap,p.lvl+n));const got=p.lvl-before;if(got>0){p.st.levels+=got;fx('lvl',p.i)}
+function gainLv(p,n,why,canWin){if(n<=0||p.dead)return 0;if(dn('kill')&&!canWin&&why!=='helping'){lg(p.i,`${dunNow().n}: levels only from killing monsters.`);return 0}const cap=canWin?R.WIN:R.WIN-1;const before=p.lvl;p.lvl=Math.max(before,Math.min(cap,p.lvl+n));const got=p.lvl-before;if(got>0){p.st.levels+=got;fx('lvl',p.i)}
   if(got<n&&!canWin&&p.lvl===R.WIN-1)lg(p.i,`${p.nm} stays at level ${R.WIN-1}. The last level needs a monster kill.`);
   if(p.lvl>=R.WIN&&!G.winner){G.winner='P'+(p.i+1);G.winText=`${p.nm} reaches level ${R.WIN} by ${why}!`;lg(p.i,G.winText);fx('win',p.i)}return got}
 function loseLv(p,n){const b=p.lvl;p.lvl=Math.max(1,p.lvl-n);return b-p.lvl}
@@ -371,7 +381,7 @@ function resolveWin(){const cb=G.cb,p=P(cb.who);let lv=orcExtra(cb),tr=cb.tr||0;
   const mine=cb.who===G.active&&kills.length>0;if(kills.length)tr+=dn('tr');if(mine&&hireC(p)&&hireC(p).tr)tr+=hireC(p).tr;if(mine)tr+=eqItems(p).reduce((a,id)=>a+(cd(id).trw||0),0);tr=Math.max(0,tr+persMod(p,'tr'));const luck=mine&&isCls(p,'bard')&&tr>0;if(luck)tr++;   // Bard: draw one more, throw one back
   cb.won=true;cb.wonLv=lv;cb.wonTr=tr;G.mom=G.mom||[];G.mom.push({k:'kill',who:cb.who,help:cb.help,mon:all[0].def.n,lvl:Math.max(...all.map(k=>k.def.lvl||0)),stolen:!!cb.transfer&&cb.thief===cb.who,turn:G.turn});
   p.st.kills+=kills.length;
-  if(cb.help>=0){const h=P(cb.help);h.st.helps++;if(isRace(h,'elf')&&kills.length)gainLv(h,kills.length,'helping',false);if(dn('helpup')&&kills.length&&gainLv(h,1,'helping',false))lg(h.i,`${h.nm} goes up a level for helping (${DUN[G.dun].n}).`)}
+  if(cb.help>=0){const h=P(cb.help);h.st.helps++;if(isRace(h,'elf')&&kills.length)gainLv(h,kills.length,'helping',false);if(dn('helpup')&&kills.length&&gainLv(h,1,'helping',false))lg(h.i,`${h.nm} goes up a level for helping (${dunNow().n}).`)}
   if(cb.payItem!=null&&cb.help>=0){const j=p.eq.findIndex(e=>e.id===cb.payItem);if(j>=0){const e=p.eq.splice(j,1)[0],h=P(cb.help);e.hb=0;e.on=false;h.eq.push(e);if(!equipWhy(h,e.id))e.on=true;lg(h.i,`${h.nm} gets ${cname(e.id)} as agreed.`);fixBig(h)}}
   // face up when somebody helped, face down when you won alone; the helper picks the promised number [R: Rewards, Asking for help]
   const w={who:p.i,help:cb.help,open:cb.help>=0,n:tr,give:cb.help>=0?cb.offer:0,luck,got:[]};
