@@ -64,7 +64,7 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   if(G.over&&!UI.busy)return out(trayHTML('<b>The voyage is over.</b>'),`<div class="ps-main"><div class="ps-ctl">${PH.ovHide===G.over?'<button class="pb pri" data-ph="showover">See the result</button>':''}<button class="pb" data-a="again">Play again</button></div></div>`);
   if(UI.busy){const meOut=humans().length===1&&!NET.on&&me>=0&&G.ships[me]&&!afloat(me),mineNow=UI.curTurn===me;
     if(UI.rollWait)return out(trayHTML(fg||'<b>Your turn.</b> A 6, 7 or 8 wakes the leviathans.',{log:false}),phIdleHand()+'<div class="ps-ctl solo"><button class="pb pri" data-a="roll">Roll the dice</button></div>');
-    return out(trayHTML(said||'The sea moves.',{bad}),phIdleHand()+`<div class="ps-ctl solo"><button class="pb" data-a="skip">${G.over?'Skip to the end':meOut?'See the result':humans().length===1&&!NET.on&&!mineNow?'Skip to my turn':'Skip'}</button></div>`)}
+    return out(trayHTML(said||'The sea moves.',{bad}),phIdleHand()+`<div class="ps-ctl solo"><button class="pb" data-a="skip">${meOut?'See the result':humans().length===1&&!NET.on&&!mineNow?'Skip to my turn':'Skip'}</button></div>`)}
   if(d<0)return out(trayHTML('The sea moves.'));
   const dh=G.seats[d].human,name=`<b>${esc(nm(d))}</b>`;
   if(NET.on&&dh&&d!==NET.mySeat)return out(trayHTML(name+' is deciding.',{who:d}),phIdleHand());

@@ -166,7 +166,7 @@ html.ph-w .ostop{margin:-15px 0 0 -15px}html.ph-w .ostop i{width:30px;height:30p
 .prompt.sunk h4 .x{color:var(--red)}
 .crews{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
 .tw-endart{height:clamp(90px,20vh,220px);margin:-14px -16px 12px;border-radius:14px 14px 0 0;background:var(--tw-end-win,none) center 62%/cover}.tw-endart.lose{background-image:var(--tw-end-lose,none)}
-html.ph-p .tw-endart{height:64px;margin:-12px -14px 8px}html.ph-p .prompt{padding:12px 14px}html.ph-p .prompt[data-over]>p:not(.warn-l):nth-of-type(n+3){display:none}
+html.ph-p .tw-endart{display:none}html.ph-p .prompt[data-over]:not(.jo) .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}html.ph-p .prompt{padding:12px 14px}html.ph-p .prompt[data-over]>p:not(.warn-l):nth-of-type(n+3){display:none}
 html.ph-p .ph-info img{width:84px;height:84px}html.ph-p .ph-body{padding:0 12px 10px}html.ph-p .ph-faces{gap:3px 8px;font-size:16px;line-height:1.15}html.ph-p .ph-info p{margin:0;font-size:16px;line-height:1.2}
 html.ph-p .prompt[data-over] .crews,html.ph-p .prompt[data-over] [data-stats]{display:none}
 .prompt .row{margin-top:10px}.prompt[data-over] .row .btn{flex:1 1 40%}html.ph-p .prompt[data-over] .row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}html.ph-p .prompt[data-over] .row .btn{min-width:0;min-height:48px;font-size:16px;padding:0}html.ph-p .prompt[data-over] .row .btn[data-gx=rulesd]{display:none}
@@ -271,7 +271,7 @@ body:has(.gx-drawer.on) :is(.gxh-bub,.gxh-ring,.gxh-finger){visibility:hidden}
 .mdl{display:flex;align-items:center;gap:14px}.mdl img{width:130px;margin:-14px 0 -10px}.mdl p{margin:0}
 .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lg figure{margin:0;text-align:center}.lg img{width:100%;border-radius:12px;background:#cfe6df;display:block}.lg figcaption{font:700 16px/1.2 var(--fb);margin-top:4px}.lg .un img{filter:brightness(0) opacity(.25)}.lg .un figcaption{font-weight:500;color:var(--ink2)}
 .jo h4{display:flex;align-items:center;gap:8px}.jo h4 .mk{height:26px}.jo h4 .mk svg{width:28px;height:28px}.gift{display:flex;align-items:center;gap:12px;margin:6px 0}.gift img{height:64px;width:auto;max-width:112px;flex:none;border-radius:6px}.gift p{margin:0}
-html.ph-p .jo .tw-endart{display:none}html.ph-p .prompt.jo[data-over]>p{display:block!important}html.ph-p .prompt.jo[data-over] .row .btn:first-child:nth-last-child(2){grid-column:span 2}
+html.ph-p .prompt.jo[data-over]>p{display:block!important}html.ph-p .prompt.jo[data-over] .row .btn:first-child:nth-last-child(2){grid-column:span 2}
 @media (min-width:1000px) and (orientation:landscape){
  .sea{inset:0 500px 0 0}.jh{right:500px;padding:14px 22px;border-bottom:0;background:none}.jh .wn{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:3px 8px}.jh h1{font-size:36px;min-width:9.5em}.jh .bk{min-height:54px;font-size:20px}
  .jp{position:absolute;right:0;top:0;bottom:0;width:500px;box-sizing:border-box;background:var(--paper);border-left:4px solid var(--ink);padding:24px 30px;display:flex;flex-direction:column;gap:18px}.jp .jb{flex:1;min-height:0;overflow:auto}.jp>.bn{min-height:76px;font-size:28px}
