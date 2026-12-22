@@ -136,7 +136,6 @@ html.bf #phview #phlabel{max-height:none!important;height:auto!important}
 @media (max-width:600px){
  #modal .mbox.start .morep .gxt-menu>span{display:none}
  #modal .mbox.start .morep .gxt-menu b{font-size:13px;line-height:1.15}
- html.ph.bf.ph-p .gx-app:has(.bf-opts.n3),html.ph.bf.ph-p .gx-app:has(.bf-opts.n4),html.ph.bf.ph-p .gx-app:has(.bf-opts.n5),html.ph.bf.ph-p .gx-app:has(.bf-opts.n6){grid-template-rows:44px 120px 64px minmax(0,1fr)!important}
 }
 /* ===== design pass 2: one token family, one die, step cards, pieces on the board ===== */
 /* tokens: shape + colour + picture say what it is, everywhere */
@@ -259,3 +258,4 @@ html.ph #labels .tl.sel .pn,html.ph #labels .tl.pulse .pn{background:none;color:
 /* very short phones: the pawns and the button come first; goal and threats stay in the camp drawer */
 @media (max-height:640px) and (max-width:600px){.bfcards{display:none}html.bf #bf{gap:4px;padding-top:4px}}
 @media (max-height:640px) and (max-width:600px){html.bf .bfa,html.bf .bfa.warn,html.bf .bfa.sure,html.bf .bfa.dice{min-height:34px;min-width:34px}html.bf .bfa .dots .pd,html.bf .bfa.home .pd{width:32px;height:32px}html.bf .bfa .dots .pd+.pd{margin-left:-17px}html.bf .bfa s{width:24px;height:24px}html.sk-acts .bfa s .ai{width:20px;height:20px}html.bf .bfa em{width:18px;min-width:18px;height:18px}html.bf .bfa em svg{width:18px;height:18px}.bfg{gap:0}html.bf .bfgl{scale:.8}}
+html.bf.ph-l #bfzoom:not([hidden]){grid-template:44px/44px 44px 44px}html.bf.ph-l #bfzoom #phcamp{grid-column:3;align-self:start}
