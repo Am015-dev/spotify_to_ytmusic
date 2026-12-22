@@ -36,7 +36,7 @@ function evalOutcome(p,o,remK){const t=G.board[o.e];let v=0;
     case 'large':if(p.coins>=6){const f=G.market.slice(0,6);let b=0;for(let x=0;x<f.length;x++)for(let y=x+1;y<f.length;y++)b=Math.max(b,goodsGain(p,[f[x],f[y]]));v+=Math.max(0,b-6)}break;
     case 'exchange':if(p.coins>=4)v+=Math.max(0,Math.max(0,...G.market.map(r=>goodsGain(p,[r])))-4);break;
     case 'workshop':if(G.items.length&&(p.art||p.fk>=2))v+=3;break}
-  if(G.boss&&G.boss.seat===p.i&&o.c===G.boss.favour)v+=6;// campaign boss rule: this boss prefers one tribe
+  if(G.boss&&G.boss.seat===p.i&&o.c===G.boss.favour)v+=G.boss.w||6;// campaign boss rule: this boss prefers one tribe
   return v+(Math.random()-.5)*aiNoise(p)*6}
 function aiAhead(p){const s=scoreOf(p).total;return G.pl.every(q=>q.i===p.i||scoreOf(q).total<=s)}
 function planTurn(p){const L=LVL[p.lv]||LVL.normal,cap=L.depth;const e=aiEase(p);p.__nz=aiNoise(Object.assign({},p,{__nz:null}))+e*2.5;let best=null,bv=-1e9;const all=[];

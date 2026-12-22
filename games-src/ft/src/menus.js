@@ -16,9 +16,9 @@ function overHtml(){if(JR.on&&G.jst)return jEndCard();const mp=viewP(),won=mp&&G
   return `<div class="mbox over"><img class="endart" src="media/${won||multi?'end-win':'end-lose'}.webp" alt=""><h2>${multi?esc(G.winText):won?(G.over.win.length>1?'You share the win!':'You win!'):`You lose. ${esc(G.winner)} wins.`}</h2><p>${decided()}</p>${scoreTable()}<div class="acts">${online()?wbtn('lobby','Back to the lobby','go'):wbtn('again2','Play again','go')+wbtn('same','Same table again')+wbtn('title','Title')}${wbtn('close','Look at the table','quiet')}</div></div>`}
 function chooseHtml(){const q=G.q;if(!q||!me()){UI.modal=null;return ''}
   return `<div class="mbox"><h2>${esc(q.title)}</h2>${q.kind==='horn'?`<p class="hrow" aria-label="The row now">${G.market.map(r=>pic('good-'+r)).join('')}</p>`:''}${q.cards?`<div class="djs">${q.cards.map((k,i)=>djCard(k,{a:'disabled',btn:`<div class="pay">${doBtn({act:'q',i},'Keep this one','go')}</div>`})).join('')}</div>`:`<div class="optl">${q.opts.map((o,i)=>doBtn({act:'q',i},(o.d&&o.d.drawn?pic('item-'+o.d.drawn[o.d.keep]):o.h==='ring'?pic('item-'+o.d.k):o.h==='horn'?pic('good-'+o.d.r):'')+`<span>${esc(o.l)}</span>`)).join('')}</div>`}<div class="acts">${wbtn('close','Look at the table first','quiet')}</div></div>`}
-const MODALS={start:startHtml,setup:setupHtml,over:overHtml,lobby:()=>lobbyHtml(),journey:()=>jMapHtml(),jcamp:()=>jCampHtml(),jtro:()=>jTroHtml(),choose:chooseHtml,jstart:()=>''};
+const MODALS={start:startHtml,setup:setupHtml,over:overHtml,lobby:()=>lobbyHtml(),journey:()=>'',choose:chooseHtml};
 function renderModal(){const m=$('#modal');if(!G&&!UI.modal)UI.modal='start';const f=MODALS[UI.modal],h=f?f():'';m.dataset.k=UI.modal||'';if(m._h!==h){const y=m.scrollTop,k=m.dataset.was===UI.modal;m.innerHTML=h;m._h=h;m.dataset.was=UI.modal||'';if(k)m.scrollTop=y;if(h&&UI.modal==='start'&&typeof m3Show==='function')m3Show($('#lamp3d'),'lamp',160)}m.hidden=!h;
-  document.body.classList.toggle('modal',!!h);const a=$('#app');if(a)a.inert=!!h}
+  document.body.classList.toggle('modal',!!h);const a=$('#app');if(a)a.inert=!!h||UI.modal==='journey'}
 function closeModal(){UI.modal=null;render();if(G){schedule()}}
 function fillMenu(){$('#menubody').innerHTML=`${wbtn('drawer','Continue','go','data-v=""')}${wbtn('drawer','Rules','','data-v="rulesd"')}${wbtn('drawer','Cards and pieces','','data-v="refd"')}${wbtn('drawer','Settings','','data-v="setd"')}${wbtn('drawer','What happened so far','','data-v="logd"')}${wbtn('leave',JR.on?'Leave to the title':'Title and new game')}`}
 const segS=(a,L)=>`<div class="seg">${L.map(([v,l,on])=>`<button type="button" class="${on?'on':''}" data-ui="${a}" data-v="${v}" aria-pressed="${!!on}">${l}</button>`).join('')}</div>`;
@@ -31,7 +31,7 @@ function menuDo(a,v){switch(a){
   case 'continue':return loadSaved();
   case 'play':UI.setup.np=2;return beginGame({seats:['human','ai'],lv:['normal','normal'],ex:{}});
   case 'learn':return learnStart();
-  case 'journey':case 'map':GX.close();JR.reg=JR.on&&JR.st?JR.st.region:JR.reg;JR.sel=null;UI.modal='journey';return render();
+  case 'journey':case 'map':GX.close();return jOpen();
   case 'setup':UI.modal='setup';return render();
   case 'start':return beginGame();
   case 'title':UI.modal='start';return render();

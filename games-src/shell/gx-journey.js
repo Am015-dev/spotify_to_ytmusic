@@ -171,6 +171,7 @@
     var b = [];
     if (open) { b.push(btn('gxj-go', s.beaten ? 'Play again' : 'Play', function () { GXJ.play(c.id); })); if (s.losses >= 2 && !s.beaten) { b.push(btn('gxj-sec', 'Easier game', function () { GXJ.play(c.id, { easy: true }); })); if (list[i + 1]) b.push(btn('gxj-sec', 'Go on', function () { pass(c); shut(); GXJ.map(); GXJ.card(list[i + 1]); })); } }
     else h += '<p class="gxj-lock">Win stop ' + i + ' first.</p>';
+    if (J().cardButtons) b = b.concat(J().cardButtons(c));   // the game's own buttons, e.g. free extra games at a stop that is done
     sheet(c.title, h, b, shut);
   };
 

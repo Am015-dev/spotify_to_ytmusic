@@ -126,6 +126,7 @@ unlocked:[ids], last}`. Stars keep the best ever. `GNS.result({..., mode:'campai
 5. Easy / Medium / Hard is the whole journey's level: the rivals' `aiLevel` goes one step down / as written / one step up; the best level won is kept (`lv`).
    Measure it (`kot/campsim.js 20 all normal hard`).
    Played together: `whoLine(def)` who sits at the table (in place of "Good rival") · `lostLine(chapter)` the line after a loss.
+   `cardButtons(chapter)` -> extra buttons on the stop card (sands-of-qamar: free extra games at a stop that is done). A game with its own save can drive the map without gx-campaign.js: `GXJ.attach(api)`, see `ft/src/journeyui.js`.
    `face(castId)` -> another picture for the cards (default `figure`). After two losses the card offers Easier game and Go on (`passed`; a later win still brings the prize).
 6. No words in the scenery: signs, plates and cards are plain panels drawn by the kit. Keep things off the road with a rule, not by eye (`clear()` in place.js).
 7. Theme with `--gxj-*`. Test: copy `kot/journey-test.js` (real taps, all stops, four screens), then look at both of the owner's sizes.
