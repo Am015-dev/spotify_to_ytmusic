@@ -124,6 +124,14 @@ const PAGES=[
   ['row',()=>XFACE('artist'),'The crew','One may come along, or a hunting dog. They make the game easier and do not count as castaways.'],
   ['row',M('camp-log'),'Traits','Each castaway gets one: something harder, something easier. Tap a castaway to read it.'],
   ['row',M('camp-whisper'),'Secrets','A trouble or a hope until it is settled. At one table, read only your own.']]},
+ {id:'ship',title:'The Survey Ship',blocks:[
+  ['line','Pieces for every island. Off at first: tap <b>Change</b> under Play.'],
+  ['row',M('icon-act-threat'),'14 more mornings','Some leave a mystery mark on a job or a land. After the next job there, good or bad, a mystery card of that kind comes. Often nobody knows which kind.'],
+  ['row',()=>XFACE('missionary'),'The Missionary','One more castaway. His first morale mark lifts morale. He keeps food fresh, stops surprise cards and throws a waiting card away.']]},
+ {id:'ship2',title:'The crew of the ship',blocks:[
+  ['line','They make the game easier: two for an easy game, one for a normal one, none for a hard one. They are not castaways and do not eat.'],
+  ['row',()=>XFACE('boy'),'Boy and horse','Each is one more pawn that helps on any job. The boy is hurt by the weather and has 5 life. With the horse no land is far away.'],
+  ['row',()=>XFACE('surgeon'),'Surgeon, parrot, lookout','The surgeon picks a herb one day and heals 1 life the next. The parrot gives the first castaway 2 determination each morning. The lookout sees the next land.']]},
  scen('marooned','Marooned',[
   ['example',goal('marooned'),'1. Marooned, 12 days.'],
   ['line','Make <b>Fire</b>, and build a <b>signal pile</b> of 15 wood.'],

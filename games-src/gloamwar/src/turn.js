@@ -30,8 +30,8 @@ TN.nation = function (n, now) {   // now = the window I came from has said it al
   return TN.ask({ id: 'nat' + n, i: m.i, rids: c ? [c] : [], t: p.s === 1 ? 'The ' + w + ' go to war' : 'Call the ' + w + ': ' + p.s + ' to ' + (p.s - 1) + (p.s === 2 ? ' step' : ' steps') + ' from war', cta: p.s === 1 ? 'To war' : 'Call them', y: p.s === 1 ? 'From now on they attack, raise troops and march abroad.' : 'Only a nation at war can attack, raise troops and march abroad.', go: function () { T2.play(m); } });
 };
 TN.deck = function (d, now) {
-  var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); if (now) { T2.play(m); return true; } var h = handOf(G, T2.me()).length;
-  return TN.ask({ id: 'deck' + d, i: m.i, rids: [], t: d === 'C' ? 'Draw a hero card' : 'Draw a war card', cta: 'Draw it', y: 'You hold ' + h + ' of 6 cards' + (h >= 6 ? ': one more and you must discard one.' : '.') + (d === 'C' ? ' Hero cards help the relic and the heroes.' : ' War cards raise armies, call nations and strike.'), go: function () { T2.play(m); } });
+  var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); if (now) { T2.play(m); return true; } var h = evHand(G, T2.me()).length;
+  return TN.ask({ id: 'deck' + d, i: m.i, rids: [], t: d === 'P' ? 'Draw a card of the peoples' : d === 'C' ? 'Draw a hero card' : 'Draw a war card', cta: 'Draw it', y: d === 'P' ? 'You may hold ' + ppLimit(G, T2.me()) + ' of them, besides your 6 other cards.' : 'You hold ' + h + ' of 6 cards' + (h >= 6 ? ': one more and you must discard one.' : '.') + (d === 'C' ? ' Hero cards help the relic and the heroes.' : ' War cards raise armies, call nations and strike.'), go: function () { T2.play(m); } });
 };
 // ---------------------------------------------------------------- a place on the map: everything I can do there
 TN.TROOP = { r: ['2 foot soldiers', 0], e: ['1 armoured rider', 1], l: ['2 strategoi', 2] };
@@ -56,7 +56,7 @@ TN.gain = function (from, to, n, all) {   // why an army should go there, and wh
   return s + (REG[from].set ? left ? ' ' + rn(from) + ' keeps ' + left + '.' : ' ' + rn(from) + ' is left empty.' : '');
 };
 TN.marchTo = function (from, to, m) {   // more than one figure: the row of figures asks who goes. One alone: the slip
-  var a = partFor(G, G.A[from], to), cs = charsAt(G, from, T2.me()); if (window.TR && TR.many(a, cs)) { T2.play(m, { from: from, to: to }); return true; }
+  var a = partFor(G, G.A[from], to), cs = charsAt(G, from, T2.me()); if (window.TR && (TR.many(a, cs) || TR.ppl(from, to).length)) { T2.play(m, { from: from, to: to }); return true; }
   return TN.ask({ id: 'go' + to, rids: [to], from: [from], t: 'March from ' + rn(from) + ' to ' + rn(to), cta: 'March', y: TN.gain(from, to, units(a), units(G.A[from])), go: function () { T2.play(m, { from: from, to: to }); } });
 };
 TN.tap = function (rid) {   // a touch on a place while a die is mine to use: true = answered here, null = the old way (what is this place?)

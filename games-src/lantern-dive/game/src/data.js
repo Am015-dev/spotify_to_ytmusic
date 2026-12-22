@@ -159,7 +159,18 @@ const MISSIONS = [
   M(32, 'The Last Corridor', 0, { sel: 'fixed', fixed: [73, 87, 84, 79], rule: 'The four jobs are fixed. Win no tricks. Win exactly three in a row. Win two in a row. Win the first and last trick. Take them clockwise.', brief: 'The light is fading. One mistake ends it.' })
 ];
 // how a dive's size is said everywhere
-const sizeText = m => m.sel === 'fixed' ? 'Four fixed jobs' : !m.d ? 'No jobs, one rule' : 'Difficulty ' + m.d;
+const sizeText = m => m.size ? m.size : m.sel === 'fixed' ? 'Four fixed jobs' : !m.d ? 'No jobs, one rule' : 'Difficulty ' + m.d;
+// ---- extra dives x1 (a switch, off by default): two dives that sit between 16 and 17. Stage two of 16a has its own entry (102).
+// Their goal cards are looked up by name ('c2', 'b3'), so the 96 job cards of the box stay as they are.
+TASKS.c2 = { id: 'c2', d: [0, 0, 0], cap: 1, k: 'clean', n: 2, vs: [7, 8, 9], t: 'Win exactly 2 tricks, with no 7, 8 or 9 in them.', s: 'Two tricks, no 7 to 9' };
+TASKS.c3 = { id: 'c3', d: [0, 0, 0], cap: 1, k: 'clean', n: 3, vs: [7, 8, 9], t: 'Win exactly 3 tricks, with no 7, 8 or 9 in them.', s: 'Three tricks, no 7 to 9' };
+for (let n = 1; n <= 8; n++) TASKS['b' + n] = { id: 'b' + n, d: [n, n, n], cap: 1, k: 'blind', t: 'Face-down job: ' + n + '. Win as many tricks as your numbers add up to.', s: n + (n === 1 ? ' trick' : ' tricks') + ', face down' };
+const X1 = [
+  M(101, 'The Stand-in', 1, { label: '16a', sel: 'fixed', fixed: ['c2'], l1: 1, size: 'One goal, stage 1 of 2', rule: 'The holder of Lantern 1 is the Captain. No job cards: the Captain wins exactly 2 tricks, and none of them holds a 7, 8 or 9.', brief: 'The Captain is down with a chill. Somebody stands in.' }),
+  M(102, 'The Stand-in, again', 1, { label: '16a', sel: 'fixed', fixed: ['c3'], l1: 1, size: 'One goal, stage 2 of 2', rule: 'Once more, now exactly 3 tricks. The holder of Lantern 1 is the Captain, and no won trick holds a 7, 8 or 9.', brief: 'The stand-in did well. Now a little more.' }),
+  M(103, 'Numbers Only', 1, { label: '16b', blind: 1, size: 'Difficulty = number of tricks', rule: 'Jobs stay face down: only their numbers count. Each diver wins exactly as many tricks as their numbers add up to. No job, no trick.', brief: 'The ink has washed off the cards. The numbers are still there.' })
+];
+const dive = id => id > 100 ? X1[id - 101] : MISSIONS[id - 1];
 const DEEP = { start: 18, sel: 'free', note: 'After dive 32, start at difficulty 18. Raise it by one for each dive you win. Every dive is an open briefing. Attempts are not counted. Only the flare is logged.' };
 const NAMES = ['Nerea', 'Bram', 'Sumi', 'Dag', 'Lio'];
 const BLURBS = [
@@ -174,7 +185,7 @@ const DATA = {
   first: { tasks: [15, 17, 18], hands: ['L4 L1 C2 C5 C8 C9 T2 T9 S2 S4 S6 S7 S9', 'L2 C3 C4 T4 K1 K3 K4 K6 K9 S1 S3 S5 S8', 'L3 C1 C6 C7 T1 T3 T5 T6 T7 T8 K2 K5 K7 K8'] },
   // the deal of the lesson "A short dive" (lessons.js): you "Win the Lantern 3", Nerea "Win the first trick"
   tutorial: { tasks: [53, 78], hands: ['L4 L3 C2 C6 C9 K3 K5 K8 S1 S2 S4 S7 S9', 'L2 C4 C5 C7 T2 T4 T6 T9 K4 K7 S3 S5 S6', 'L1 C1 C3 C8 T1 T3 T5 T7 T8 K1 K2 K6 K9 S8'] },
-  v: 1, suits: SUITS, tasks: TASKS, missions: MISSIONS, sizeText, deep: DEEP, names: NAMES, blurbs: BLURBS, helper: HELPER,
+  v: 1, suits: SUITS, tasks: TASKS, missions: MISSIONS, x1: X1, dive, sizeText, deep: DEEP, names: NAMES, blurbs: BLURBS, helper: HELPER,
   ncards: 40, ntasks: TASKS.length,
   // card value limits: colour 1..9, lanterns 1..4
   card, suitOf: id => id < 36 ? Math.floor(id / 9) : 4, valOf: id => id < 36 ? id % 9 + 1 : id - 36 + 1,

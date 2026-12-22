@@ -11,14 +11,14 @@ Things and rules: how many are in with the published number and function. A box 
 | sunglaze | Five gold kilns (from a later special edition of the base game) | 6 of 6 | 6 of 8 | 0 | 0 | 0 | 2 | incomplete |
 | sunglaze | Two festival kilns (promo set) | 2 of 2 | 5 of 6 | 0 | 0 | 0 | 1 | incomplete |
 | sunglaze | Cosmetic extras | 0 of 2 | 0 of 1 | 0 | 1 | 2 | 0 | not started |
-| rampart-and-vine | The base box | 33 of 42 | 33 of 36 | 5 | 5 | 2 | 0 | incomplete |
-| rampart-and-vine | River (first set) | 4 of 5 | 3 of 7 | 4 | 0 | 0 | 1 | incomplete |
-| rampart-and-vine | Taverns and basilicas | 0 of 8 | 5 of 8 | 10 | 1 | 0 | 0 | incomplete |
-| rampart-and-vine | Merchants and masons | 0 of 8 | 6 of 12 | 11 | 1 | 1 | 1 | incomplete |
-| rampart-and-vine | Crown and outlaw | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The base box | 38 of 42 | 34 of 36 | 0 | 6 | 0 | 0 | incomplete |
+| rampart-and-vine | River (first set) | 4 of 5 | 6 of 7 | 0 | 1 | 0 | 1 | incomplete |
+| rampart-and-vine | Taverns and basilicas | 6 of 8 | 8 of 8 | 0 | 2 | 0 | 0 | incomplete |
+| rampart-and-vine | Merchants and masons | 7 of 8 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
+| rampart-and-vine | Crown and outlaw | 3 of 3 | 3 of 5 | 1 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
 | rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | The wyrm and the lady | 0 of 7 | 0 of 13 | 0 | 0 | 20 | 0 | not started |
+| rampart-and-vine | The wyrm and the lady | 7 of 7 | 10 of 13 | 0 | 0 | 3 | 0 | incomplete |
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Watch keeps and hostages | 0 of 3 | 0 of 6 | 0 | 0 | 9 | 0 | not started |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
@@ -87,14 +87,14 @@ Things and rules: how many are in with the published number and function. A box 
 | sands-of-qamar | The Crafters | 20 of 21 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
 | sands-of-qamar | The Cutpurses (mini box) | 3 of 3 | 17 of 18 | 0 | 1 | 0 | 0 | incomplete |
 | sands-of-qamar | Wonder Cities | 28 of 32 | 21 of 22 | 0 | 3 | 0 | 2 | incomplete |
-| gloamwar | The base game | 45 of 46 | 87 of 88 | 1 | 1 | 0 | 0 | incomplete |
-| gloamwar | The old oak (small set) | 2 of 2 | 5 of 6 | 0 | 0 | 1 | 0 | incomplete |
-| gloamwar | Keepers of the lamps | 14 of 14 | 25 of 26 | 1 | 0 | 0 | 0 | incomplete |
-| gloamwar | The hidden peoples | 11 of 14 | 13 of 17 | 6 | 0 | 0 | 1 | incomplete |
+| gloamwar | The base game | 45 of 46 | 88 of 89 | 0 | 1 | 0 | 1 | incomplete |
+| gloamwar | The old oak (small set) | 2 of 2 | 6 of 7 | 0 | 0 | 0 | 1 | incomplete |
+| gloamwar | Keepers of the lamps | 14 of 14 | 26 of 26 | 0 | 0 | 0 | 0 | complete |
+| gloamwar | The hidden peoples | 13 of 15 | 17 of 17 | 0 | 0 | 0 | 2 | incomplete |
 | gloamwar | Straight to the Furnace (joke cards) | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
-| gloamwar | The fallen smithy | 5 of 6 | 8 of 10 | 1 | 0 | 2 | 0 | incomplete |
+| gloamwar | The fallen smithy | 6 of 6 | 9 of 10 | 0 | 0 | 0 | 1 | incomplete |
 | gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
-| gloamwar | The seeing glass (small set) | 2 of 2 | 3 of 4 | 1 | 0 | 0 | 0 | incomplete |
+| gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
@@ -125,8 +125,8 @@ Things and rules: how many are in with the published number and function. A box 
 | crown-city-smash | Mask pack | 5 of 7 | 9 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Brainjack | 11 of 12 | 8 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Stray gifts (later promo cards and monsters) | 1 of 6 | 0 of 1 | 0 | 0 | 0 | 6 | incomplete |
-| lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
-| lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
+| lantern-dive | The base game | 31 of 32 | 54 of 58 | 1 | 3 | 0 | 1 | incomplete |
+| lantern-dive | Stand-in Commander dives | 2 of 2 | 9 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
 | meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
 | meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
@@ -171,7 +171,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
-| shipwreck-isle | The Survey Ship | 1 of 20 | 0 of 29 | 0 | 0 | 47 | 1 | incomplete |
+| shipwreck-isle | The Survey Ship | 5 of 20 | 9 of 29 | 0 | 0 | 34 | 1 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
