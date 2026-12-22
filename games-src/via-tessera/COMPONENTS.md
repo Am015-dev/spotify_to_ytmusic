@@ -59,7 +59,7 @@ Totals: 35 starting cards, 30 market cards (8 / 7 / 6 / 5 / 4).
 
 ## Small map (2 players; a choice for 3 and 4)
 
-- 11 regions, 25 cities (letters A 7, B 8, C 10) + the capital Caput; 40 roads and 22 sea lanes.
+- 11 regions, 25 cities (letters A 7, B 8, C 10) + the capital Caput; 40 roads and 23 sea lanes.
 
 | region | cities (letter) |
 |---|---|
@@ -79,8 +79,8 @@ Totals: 35 starting cards, 30 market cards (8 / 7 / 6 / 5 / 4).
 
 | component | count | notes |
 |---|--:|---|
-| city tokens | 30 | by letter: A 7 (brick, brick, food, food, tool, wine, cloth); B 8 (brick, brick, food, food, tool, tool, wine, cloth); C 10 (brick, brick, brick, food, food, tool, tool, wine, wine, cloth); D 5 (brick, food, tool, wine, cloth) [A, B, C read from a photo; D unverified] |
-| region bonus markers | 12 in play (11 on the small map) | good side = region's best good; coin side brick 2, grain 2, tools 2, wine 1, cloth 1 [grain, tools, cloth seen on photos; brick, wine inferred] |
+| city tokens | 30 | by letter: A 7 (brick, brick, food, food, tool, wine, cloth); B 8 (brick, brick, food, food, tool, tool, wine, cloth); C 10 (brick, brick, brick, food, food, tool, tool, wine, wine, cloth); D 5 (brick, food, tool, wine, cloth) [all 30 read from a photo of a laid-out game] |
+| region bonus markers | 12 in play (11 on the small map) | good side = region's best good; coin side 1 for cloth, 2 for every other good [rule book of the salt box] |
 | houses | 15 per player | |
 | carts (land colonists) | 3 per player | 1 starts in Caput |
 | ships (sea colonists) | 3 per player | 1 starts in Caput |

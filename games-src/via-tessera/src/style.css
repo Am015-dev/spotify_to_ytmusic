@@ -46,7 +46,9 @@ button[hidden], [hidden] { display: none !important; }
 .pi { flex: none; overflow: visible; stroke: var(--cream); stroke-width: 18; } .pi.p0 { fill: var(--p0); } .pi.p1 { fill: var(--p1); } .pi.p2 { fill: var(--p2); } .pi.p3 { fill: var(--p3); } .pi.p4 { fill: var(--p4); } .pi .mark { stroke: none; fill: #fff; } .pi.p3 .mark { fill: var(--ink); }
 /* 3 to 5 players on a phone: one narrow mat each, points first; a tap opens the rest */
 @media (max-width: 899px) { body.many .strips { grid-template-columns: repeat(var(--np), minmax(0, 1fr)); gap: 4px; } body.many .strip { grid-template-columns: 22px 1fr; gap: 0 3px; padding: 3px 5px; } body.many .strip .pi { width: 22px; height: 22px; } body.many .strip .nm { grid-column: 1 / 3; grid-row: 2; } body.many .strip .sc { text-align: right; } body.many .strip .sc::after { content: ''; } body.many .strip .cnt { display: none; } }
-.seg.pick { align-items: center; } .seg.pick span { flex: 1.4; font-weight: 700; padding-left: 6px; } .tinfo { margin: 4px 0 8px !important; } .lnk { border: 0; background: none; padding: 10px 4px; margin: -10px 0; color: var(--terra2); font-weight: 700; text-decoration: underline; }
+.seg.pick { align-items: center; } .seg.pick span { flex: 1.4; font-weight: 700; padding-left: 6px; } 
+.bxs { display: grid; gap: 8px; margin-bottom: 10px; } .bx { display: block; width: 100%; min-height: 48px; padding: 8px 12px; text-align: left; font: inherit; color: inherit; background: none; border: 2px solid var(--line, #b79a6b); border-radius: 10px; } .bx b, .bx span { display: block; } .bx[aria-checked="true"] { border-color: var(--terra2); background: rgba(168, 69, 31, .1); }
+.tinfo { margin: 4px 0 8px !important; } .lnk { border: 0; background: none; padding: 10px 4px; margin: -10px 0; color: var(--terra2); font-weight: 700; text-decoration: underline; }
 .mc .note .pi { width: 18px; height: 18px; vertical-align: -3px; }
 
 /* table tabs: words, not mystery icons */
