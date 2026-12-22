@@ -34,17 +34,17 @@
 | Mission cards in the open box (1-8) | 8 | 8 | in: test logic-test.js R7; per job rows below | BOOK |
 | Mission cards in sealed boxes (9-66) | 58 | 58 | in: test game/rules-test.js job scenarios (all but 25); per job rows below | PHOTO |
 | Sealed surprise boxes | 5 | 0 | ours: no boxes to open: cards and tools arrive by job number (9, 31, 55) | BOOK |
-| Rule stickers (spots A, B, C in the rule book) | 3 | 3 | part: all three effects built; B and A tested (R100, R124); no test that double cards stay out before job 55 | PHOTO |
+| Rule stickers (spots A, B, C in the rule book) | 3 | 3 | in: test logic-test.js R100 R124 R164 | PHOTO |
 | Resealable bags | 8 | 0 | ours: storage only, nothing to simulate | BOOK |
 | Rule book | 1 | 1 | ours: our own rules pages (game/rules.js), own words | BOOK |
-| Audio tracks of the sound jobs (19, 30, 42, 54, 66) | 5 | 0 | ours: our own timed text prompts, taken from a machine transcription of moderate accuracy | PHOTO |
+| Audio tracks of the sound jobs (19, 30, 42, 54, 66) | 5 | 5 | ours: five told jobs in our own words: device voice, a sound for each event, a card with the text; the printed recordings are not ours to use | PHOTO |
 | Job 1: Boot Camp I | 1 | 1 | in: test logic-test.js R12 | PHOTO |
 | Job 2: Boot Camp II | 1 | 1 | in: test logic-test.js R13 | PHOTO |
 | Job 3: Boot Camp III | 1 | 1 | in: test logic-test.js R14 | PHOTO |
 | Job 4: Field Day One | 1 | 1 | in: test logic-test.js R15 | PHOTO |
-| Job 5: Field Day Two | 1 | 1 | part: no test of its wire mix (R7 only starts it at 2-5 players) | PHOTO |
-| Job 6: Field Day Three | 1 | 1 | part: no test of its wire mix (R7 only starts it at 2-5 players) | PHOTO |
-| Job 7: Last Lesson | 1 | 1 | part: no test of its wire mix (R7 only starts it at 2-5 players) | PHOTO |
+| Job 5: Field Day Two | 1 | 1 | in: test logic-test.js R158 | PHOTO |
+| Job 6: Field Day Three | 1 | 1 | in: test logic-test.js R159 | PHOTO |
+| Job 7: Last Lesson | 1 | 1 | in: test logic-test.js R160 | PHOTO |
 | Job 8: Graduation | 1 | 1 | in: test logic-test.js R16 | PHOTO |
 | Job 9: Pecking Order | 1 | 1 | in: test game/rules-test.js job 9 | PHOTO |
 | Job 10: No Coffee Today | 1 | 1 | in: test game/rules-test.js job 10; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
@@ -56,18 +56,18 @@
 | Job 16: Same Again | 1 | 1 | in: test game/rules-test.js job 16 | PHOTO |
 | Job 17: Fibber | 1 | 1 | in: test game/rules-test.js job 17 | PHOTO |
 | Job 18: Searchlight | 1 | 1 | in: test game/rules-test.js job 18; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
-| Job 19: Cave Lair | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription | PHOTO |
+| Job 19: Cave Lair | 1 | 1 | in: told aloud over its own sounds, clock and crew wait; timings from a machine transcription; test logic-test.js R168 | PHOTO |
 | Job 20: Odd One Out | 1 | 1 | in: test game/rules-test.js job 20 | PHOTO |
 | Job 21: Even Stevens | 1 | 1 | in: test game/rules-test.js job 21; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 22: Ruled Out | 1 | 1 | in: test game/rules-test.js job 22 | PHOTO |
 | Job 23: Small Town | 1 | 1 | in: test game/rules-test.js job 23; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 24: Head Count | 1 | 1 | in: test game/rules-test.js job 24; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
-| Job 25: Big Ears | 1 | 1 | part: no test; the "no numbers out loud" rule has nothing to enforce on screen | PHOTO |
+| Job 25: Big Ears | 1 | 1 | in: the crew signs its numbers, no caption says one; test logic-test.js R161 | PHOTO |
 | Job 26: Dwindling Options | 1 | 1 | in: test game/rules-test.js job 26; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 27: Putty | 1 | 1 | in: test game/rules-test.js job 27 | PHOTO |
 | Job 28: Butterfingers | 1 | 1 | in: test game/rules-test.js job 28 | PHOTO |
 | Job 29: Read My Mind | 1 | 1 | in: test game/rules-test.js job 29 | PHOTO |
-| Job 30: No Brakes | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription | PHOTO |
+| Job 30: No Brakes | 1 | 1 | in: told aloud over its own sounds, clock and crew wait; timings from a machine transcription; test logic-test.js R168 | PHOTO |
 | Job 31: Handicap | 1 | 1 | in: test game/rules-test.js job 31 | PHOTO |
 | Job 32: Clown Tricks | 1 | 1 | in: test game/rules-test.js job 32 | PHOTO |
 | Job 33: High Roller | 1 | 1 | in: test game/rules-test.js job 33 | PHOTO |
@@ -79,7 +79,7 @@
 | Job 39: The Noble Four | 1 | 1 | in: test game/rules-test.js job 39; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 40: Tower Block | 1 | 1 | in: test game/rules-test.js job 40 | PHOTO |
 | Job 41: Snare Tango | 1 | 1 | in: test game/rules-test.js job 41; 41 also fuse start; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
-| Job 42: Big Top | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription | PHOTO |
+| Job 42: Big Top | 1 | 1 | in: told aloud over its own sounds, clock and crew wait; timings from a machine transcription; test logic-test.js R168 | PHOTO |
 | Job 43: Robo-Pal | 1 | 1 | in: test game/rules-test.js job 43; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 44: Deep Dive | 1 | 1 | in: test game/rules-test.js job 44; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 45: Volunteers | 1 | 1 | in: test game/rules-test.js job 45; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
@@ -91,7 +91,7 @@
 | Job 51: Yes, Boss! | 1 | 1 | in: test game/rules-test.js job 51 | PHOTO |
 | Job 52: Two-Faced | 1 | 1 | in: test game/rules-test.js job 52; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 53: Robo-Rogue | 1 | 1 | in: test game/rules-test.js job 53; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
-| Job 54: Red Tide | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription; music-only stretches unknown | PHOTO |
+| Job 54: Red Tide | 1 | 1 | in: told aloud over its own sounds, clock and crew wait; timings from a machine transcription; seven leaks heard, so four reds stay in the pile; test logic-test.js R168 | PHOTO |
 | Job 55: Dare Board | 1 | 1 | in: test game/rules-test.js job 55 | PHOTO |
 | Job 56: Haywire | 1 | 1 | in: test game/rules-test.js job 56; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 57: Self-Destruct | 1 | 1 | in: test game/rules-test.js job 57; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
@@ -103,8 +103,8 @@
 | Job 63: Unsinkable | 1 | 1 | in: test game/rules-test.js job 63 | PHOTO |
 | Job 64: Double Haywire | 1 | 1 | in: test game/rules-test.js job 64; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
 | Job 65: Hot Potato | 1 | 1 | in: test game/rules-test.js job 65; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
-| Job 66: Bunker Showdown | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription | PHOTO |
-| Per-job two-player wire mixes and removed equipment | not public | built | part: built from the card scans (MISSION_SETUP); no test compares every job with the card | PHOTO |
+| Job 66: Bunker Showdown | 1 | 1 | in: told aloud over its own sounds, clock and crew wait; timings from a machine transcription; test logic-test.js R168 | PHOTO |
+| Per-job two-player wire mixes and removed equipment | 33 | 33 | in: every job whose card gives a two-player line; test logic-test.js R162 R163 | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -129,7 +129,7 @@
 | Pointing at a red wire in a dual cut: bomb explodes |  | in | logic-test.js R36 R44 |
 | A wrong guess on purpose is allowed |  | in | logic-test.js R46 |
 | Naming a value you do not hold (official answer: house penalty) |  | ours: we forbid the call | logic-test.js R35 |
-| Info tokens run short (official answer) |  | part: engine takes tokens from a supply; no test of the empty-supply case |  |
+| Info tokens run short (official answer) |  | in: engine takes tokens from a supply; no test of the empty-supply case | logic-test.js R165 |
 | Solo cut only if you hold all remaining copies: 4, or the last 2; never 3 |  | in | logic-test.js R51 R52 R53 R54 |
 | Reveal own red wires when nothing else is left |  | in: made automatic at turn start | logic-test.js R31 R32 R33 |
 | Yellow: cut like blue under one shared value; miss shows yellow token |  | in | logic-test.js R43 R47 R48 R56 |
@@ -138,32 +138,32 @@
 | Lose: red cut or dial reaches the end; N-1 misses survived |  | in | logic-test.js R49 R63 R64 R65 |
 | Equipment unlocks on the first two cut wires of its value; once per job |  | in | logic-test.js R67 R68 R69 |
 | Equipment usable by anyone at any time unless the card says otherwise; several in a row |  | in | logic-test.js R70 R71 R72 |
-| Value-probe card (two values) combines with two-, three-wire or whole-stand probe |  | part: two-wire pairing tested; no test with the three-wire or whole-stand probe | logic-test.js R108 |
+| Value-probe card (two values) combines with two-, three-wire or whole-stand probe |  | in: two-wire pairing tested; no test with the three-wire or whole-stand probe | logic-test.js R108 R166 |
 | Character tool once per job; recharge card can restore |  | in | logic-test.js R122 R88 R114 |
 | Two-wire probe: either wire may match; holder picks if both do |  | in | logic-test.js R115 R116 |
 | Two-wire probe miss: one token on one of the two |  | in | logic-test.js R117 |
 | Two-wire probe with one red is safe; two reds explode; never yellow |  | in | logic-test.js R118 R119 R120 R121 |
-| Red handling and miss token for three-wire and whole-stand probes |  | part: our extension of the two-wire ruling | logic-test.js R111 R112 |
-| No talking about hands, memory or guesses; tactics and reminders allowed |  | part: no test; no chat on screen, computer players use only public facts (game/hidden-test.js) |  |
-| Jobs may be played in any order (recommended in order); retry after failure with a new deal |  | part: no test of free job choice | logic-test.js R27 |
+| Red handling and miss token for three-wire and whole-stand probes |  | ours: our extension of the two-wire ruling | logic-test.js R111 R112 |
+| No talking about hands, memory or guesses; tactics and reminders allowed |  | ours: the page has no chat; computer players use only public facts (game/hidden-test.js) |  |
+| Jobs may be played in any order (recommended in order); retry after failure with a new deal |  | in: no test of free job choice | logic-test.js R27 R167 |
 | Open the next sealed box after clearing the last job of the one before |  | ours: no sealed boxes on screen; unlocks follow job numbers |  |
-| Sound jobs can be played with the recording (web code on the card) |  | ours: our own text prompts; see jobs 19, 30, 42, 54, 66 |  |
+| Sound jobs can be played with the recording (web code on the card) |  | ours: told by the page itself, no phone or code needed; our own words and sounds | logic-test.js R168 |
 | Solo play (not in the rule book) |  | ours: computer teammates fill empty seats; a one-person variant is mentioned by listings only |  |
 
-### Extra job A: marked reds (job 67) (2024, off by default): incomplete
+### Extra job A: marked reds (job 67) (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Job card 67 | 1 | 0 | missing | BOOK |
+| Job card 67 | 1 | 1 | in: test game/x-test.js x1-1 | BOOK |
 | New pieces needed (base pieces only) | 0 | 0 | in: no new pieces; nothing to build. test logic-test.js R1 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up: wires of one job are dealt from one shuffled pool | replaces: All 48 blue, no yellow, and 2 red per stand (8 or 10) dealt face down, exactly two to each stand, before sorting | missing |  |
-| Board markers show which reds are in play | removes: No red markers go on the board | missing |  |
-| Info tokens start in the supply | adds: Each owner lays beside each stand the number tokens matching the whole-number part of the two reds on it (red 2.5 gives a 2) | missing |  |
-| Opening info token per player | exception: Still placed, chosen from the tokens left in the supply | missing |  |
-| A miss or the note card places a token | exception: If no token of that value is left, the value is said aloud and no token is placed | missing |  |
+| Set-up: wires of one job are dealt from one shuffled pool | replaces: All 48 blue, no yellow, and 2 red per stand (8 or 10) dealt face down, exactly two to each stand, before sorting | in | game/x-test.js x1-1 |
+| Board markers show which reds are in play | removes: No red markers go on the board | in | game/x-test.js x1-2 |
+| Info tokens start in the supply | adds: Each owner lays beside each stand the number tokens matching the whole-number part of the two reds on it (red 2.5 gives a 2) | in | game/x-test.js x1-3 x1-7 |
+| Opening info token per player | exception: Still placed, chosen from the tokens left in the supply | in | game/x-test.js x1-4 |
+| A miss or the note card places a token | exception: If no token of that value is left, the value is said aloud and no token is placed | in | game/x-test.js x1-5 x1-6 |
 
 ### Three pencil jobs (68-70) (2024, off by default): not started
 

@@ -55,32 +55,32 @@
 | Game ends after the tiling of a round with a full row |  | in | logic-test.js R51 R53 R61 |
 | End bonuses: +2 row, +7 column, +10 colour |  | in | logic-test.js R54 R55 R56 R57 |
 | Most points wins; tie: more full rows; then shared |  | in | logic-test.js R58 R59 R60 |
-| Blank side: a moved tile may go on any free space of its row |  | part: built (engine wallCells); no test asserts that every free space is offered |  |
+| Blank side: a moved tile may go on any free space of its row |  | in | sim/boxes.test.js B1 |
 | Blank side: a colour appears once per column (and per row) |  | in | sim/rules.test.js "200 random mixes end" (invariants) |
-| Blank side: a full line with no legal space sends all its tiles to the floor |  | part: built (engine lineToFloor) as the later edition book states it; no direct test |  |
+| Blank side: a full line with no legal space sends all its tiles to the floor |  | in | sim/boxes.test.js B2 |
 | Blank side: all other rules as normal |  | in | sim/base.test.js (24 seeded games, gray included) |
-| Marker taken when the floor is already full (not covered by the book) |  | ours: last floor tile goes to the lid, the marker takes its space; no test |  |
+| Marker taken when the floor is already full (not covered by the book) |  | ours: last floor tile goes to the lid, the marker takes its space | sim/boxes.test.js B3 |
 | Blank side: two rounds with no tile set end the game (not in the book) |  | ours: our guard against an endless game | sim/rules.test.js "two rounds without a tile set end the game" |
 
 ### Prism tiles (wild tiles promo) (2017, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Wild tiles, 3 or 4 players | 10 | 10 | part: built (data.js PRISMSET); no test counts them | BOOK |
-| Wild tiles, 2 players | 5 | 5 | part: built; no test counts them | BOOK |
-| Coloured tiles removed per colour (2 players / 3-4 players: 1 / 2) | 2 | 2 | part: built; no test | BOOK |
+| Wild tiles, 3 or 4 players | 10 | 10 | in | BOOK |
+| Wild tiles, 2 players | 5 | 5 | in | BOOK |
+| Coloured tiles removed per colour (2 players / 3-4 players: 1 / 2) | 2 | 2 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up: 20 tiles of each colour | replaces: remove 2 per colour and add 10 wild (3-4 players), or remove 1 and add 5 (2 players) | part: built; no test |  |
-| Take one colour from one place | adds: you may take all wild tiles of one place, and with them all of one other colour of that place | part: built (takeSets); no test |  |
-| A pattern line holds one colour | exception: a line holds one colour plus any wild tiles; all go to one line, overflow to floor | part: built; no test |  |
-| Move the rightmost tile to the wall | replaces: a full line with a wild tile is re-ordered so that a wild tile is the one that moves | part: built (placeWall); no test |  |
-| Tile goes on its colour space | adds: wild from a line with a colour goes on that colour space; from an all-wild line on any free space of the row | part: built; no test |  |
-| No colour already in the row | adds: a wild tile standing on a colour space closes that colour for that line | part: built (eff); no test |  |
-| Scoring of a placed tile | adds: unchanged; a row or column may hold several wild tiles and they count for rows and columns | part: built; no test |  |
-| +10 per colour with all 5 tiles | exception: a wild tile never counts as a colour, so a covered colour space loses that bonus | part: built (endBonus); no test |  |
-| Blank wall side with wild tiles (book only speaks of the painted side for the colour space) | combination: we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour | part: our reading; random-mix test only checks no crash and no repeats |  |
+| Set-up: 20 tiles of each colour | replaces: remove 2 per colour and add 10 wild (3-4 players), or remove 1 and add 5 (2 players) | in | sim/boxes.test.js P1 |
+| Take one colour from one place | adds: you may take all wild tiles of one place, and with them all of one other colour of that place | in | sim/boxes.test.js P2 |
+| A pattern line holds one colour | exception: a line holds one colour plus any wild tiles; all go to one line, overflow to floor | in | sim/boxes.test.js P3 |
+| Move the rightmost tile to the wall | replaces: a full line with a wild tile is re-ordered so that a wild tile is the one that moves | in | sim/boxes.test.js P4 |
+| Tile goes on its colour space | adds: wild from a line with a colour goes on that colour space; from an all-wild line on any free space of the row | in | sim/boxes.test.js P4 P5 |
+| No colour already in the row | adds: a wild tile standing on a colour space closes that colour for that line | in | sim/boxes.test.js P4 |
+| Scoring of a placed tile | adds: unchanged; a row or column may hold several wild tiles and they count for rows and columns | in | sim/boxes.test.js P6 |
+| +10 per colour with all 5 tiles | exception: a wild tile never counts as a colour, so a covered colour space loses that bonus | in | sim/boxes.test.js P6 |
+| Blank wall side with wild tiles (book only speaks of the painted side for the colour space) | combination: we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour | ours: the sheet only speaks of the painted side: a prism from a colour rack counts as that colour, one from an all-prism rack as none | sim/boxes.test.js P7 |
 
 ### The two odd kilns and doubling chips (2018, off by default): not started
 

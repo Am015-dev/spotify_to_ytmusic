@@ -145,9 +145,9 @@
     "open": 1
    },
    "help": [
-    1,
+    5,
     0,
-    0
+    -1
    ],
    "twist": null,
    "goal": {
@@ -218,7 +218,7 @@
     "scenario": "g2"
    },
    "help": [
-    9,
+    8,
     5,
     3
    ],
@@ -291,7 +291,7 @@
     "scenario": "g3"
    },
    "help": [
-    9,
+    8,
     5,
     3
    ],
@@ -369,8 +369,8 @@
     "scenario": "g4"
    },
    "help": [
-    6,
-    3,
+    9,
+    4,
     1
    ],
    "twist": null,
@@ -442,9 +442,9 @@
     "scenario": "g5"
    },
    "help": [
-    4,
+    5,
     1,
-    0
+    -2
    ],
    "twist": null,
    "goal": {
@@ -495,7 +495,7 @@
     "line": "The Chief flies along and looks at your wings.",
     "new": "Two crew cards, each a small extra power for both of you.",
     "after": "You have the logbook. Somebody tore out its last page.",
-    "also": "The Chief's check: tilt more than 1, even once, and the flight does not count."
+    "also": "The Chief's check: a tilt of 2 already ends the flight."
    },
    "opponent": {
     "cast": "voss",
@@ -517,7 +517,7 @@
     "maxTilt": 1
    },
    "help": [
-    8,
+    7,
     5,
     3
    ],
@@ -591,8 +591,8 @@
    },
    "help": [
     8,
-    6,
-    4
+    5,
+    3
    ],
    "twist": null,
    "goal": {
@@ -667,7 +667,7 @@
     ]
    },
    "help": [
-    14,
+    13,
     12,
     10
    ],
@@ -748,9 +748,9 @@
     ]
    },
    "help": [
-    9,
     7,
-    5
+    5,
+    4
    ],
    "twist": null,
    "goal": {
@@ -824,9 +824,9 @@
     ]
    },
    "help": [
-    8,
-    7,
-    5
+    16,
+    14,
+    9
    ],
    "twist": null,
    "goal": {
@@ -895,9 +895,9 @@
     ]
    },
    "help": [
-    9,
-    7,
-    5
+    10,
+    4,
+    1
    ],
    "twist": null,
    "goal": {
@@ -965,9 +965,9 @@
     ]
    },
    "help": [
-    9,
+    10,
     7,
-    5
+    4
    ],
    "twist": null,
    "goal": {
@@ -1044,7 +1044,7 @@
     "role": 1
    },
    "help": [
-    9,
+    11,
     7,
     5
    ],
@@ -1117,9 +1117,9 @@
     "mute": 1
    },
    "help": [
-    14,
-    12,
-    9
+    11,
+    9,
+    7
    ],
    "twist": null,
    "goal": {
@@ -1203,9 +1203,9 @@
     ]
    },
    "help": [
-    15,
-    12,
-    10
+    14,
+    13,
+    11
    ],
    "twist": null,
    "goal": {
@@ -1274,9 +1274,9 @@
     ]
    },
    "help": [
-    13,
-    11,
-    8
+    9,
+    7,
+    5
    ],
    "twist": null,
    "goal": {
@@ -1345,9 +1345,12 @@
     ]
    },
    "help": [
-    8,
-    7,
-    6
+    {
+     "i": 4,
+     "p": -2
+    },
+    16,
+    11
    ],
    "twist": null,
    "goal": {
@@ -1507,7 +1510,11 @@
    "help": [
     8,
     6,
-    5
+    {
+     "i": 3,
+     "c": 1,
+     "p": 1
+    }
    ],
    "twist": null,
    "goal": {
@@ -1576,9 +1583,9 @@
     ]
    },
    "help": [
-    16,
-    14,
-    12
+    12,
+    9,
+    6
    ],
    "twist": null,
    "goal": {
@@ -1654,7 +1661,7 @@
    "help": [
     18,
     16,
-    14
+    13
    ],
    "twist": {
     "id": "stop-rule",

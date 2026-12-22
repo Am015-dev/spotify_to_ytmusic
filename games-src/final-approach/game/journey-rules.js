@@ -1,8 +1,8 @@
 // The journey's difficulty: how much help from the ground a stop gives (engine: FA.groundHelp). Used by the game (ui9.js) and by journey-sim.js.
 (function (g) {
   const FA = g.FA;
-  // one step more help each time. Ice first: the plough clears a column. Never more than 2 flaps and 2 wheels: a plane with everything out is too slow to arrive in time
-  const STEPS = ['c', 'r', 'p', 'c', 'f', 'p', 'g', 'r', 'c', 'f', 'p', 'g', 'b', 'p', 'b', 'p', 'p', 'b', 'p'], ICE = ['i', 'c', 'i', 'r', 'p', 'i', 'c', 'f', 'p', 'i', 'g', 'r', 'c', 'f', 'p', 'g', 'p', 'p'];
+  // One step more help each time. Ice: the plough clears a column, never all four. Never more than 2 flaps and 2 wheels: a plane with everything out is too slow to arrive in time
+  const STEPS = ['c', 'r', 'p', 'c', 'f', 'p', 'g', 'r', 'c', 'f', 'p', 'g', 'b', 'p', 'b', 'p', 'p', 'b', 'p'], ICE = ['i', 'c', 'i', 'r', 'p', 'i', 'c', 'f', 'p', 'g', 'r', 'c', 'f', 'p', 'g', 'p', 'p'];
   const J = {
     // kit from the hangar: one piece flies along; every piece gives something and takes something, open on the table for both seats
     KIT: {
@@ -11,16 +11,17 @@
       phone: { name: 'Friend in the tower', text: '2 planes fewer ahead, but you start tilted one step to the left.', miles: 12, gives: { p: 2, tilt: -1 } }
     },
     ladder: c => { const h = {}, out = [{}], ice = /^(y4|r4|b1)$/.test(c.setup.scenario); (ice ? ICE : STEPS).forEach(k => { h[k] = (h[k] || 0) + 1; out.push(Object.assign({}, h)); }); return out; },
-    // c.help = [easy, medium, hard], steps on the ladder (measured, see JOURNEY.md)
-    helpOf: (c, lv) => J.ladder(c)[(c.help || [0, 0, 0])[['easy', 'medium', 'hard'].indexOf(lv)]],
+    // c.help = [easy, medium, hard], steps on the ladder (measured, see JOURNEY.md); below 0: so many planes more; an object: exactly this help
+    helpAt: (c, k) => { if (typeof k === 'object') return k; const l = J.ladder(c); return k < 0 ? { p: k } : l[Math.min(l.length - 1, k)]; },
+    helpOf: (c, lv) => J.helpAt(c, c.help[['easy', 'medium', 'hard'].indexOf(lv)]),
     // a stop's own rule, applied right after FA.newGame; it holds for both seats and is said on the card (stop.also)
     prepare: (G, s, help, kit) => {
-      const h = Object.assign({ p: 0 }, help), k = J.KIT[kit]; if (s.open) G.open = true; if (s.mute) G.mute = true; if (s.tilt) G.pl.axis = s.tilt;
+      const h = Object.assign({ p: 0 }, help), k = J.KIT[kit]; if (s.open) G.open = true; if (s.mute) G.mute = true; if (s.maxTilt) G.spinAt = s.maxTilt + 1; if (s.tilt) G.pl.axis = s.tilt;
       if (k) for (const x in k.gives) h[x] = (h[x] || 0) + k.gives[x];
-      if (h.tilt) G.pl.axis += h.tilt; if (h.p < 0) { if (FA.planesOnTrack(G) < FA.DATA.planeSupply) G.planes[Math.min(3, G.planes.length - 1) - 1]++; h.p = 0; }
+      if (h.tilt) G.pl.axis += h.tilt; for (; h.p < 0; h.p++) if (FA.planesOnTrack(G) < FA.DATA.planeSupply) G.planes[Math.min(3, G.planes.length - 1) - 1]++;
       return FA.groundHelp(G, h);
     },
-    won: (G, c) => !!(G.result && G.result.win) && (!c.setup.maxTilt || (G.used.maxTilt || 0) <= c.setup.maxTilt),
+    won: G => !!(G.result && G.result.win),
     goal: n => (82 - (n - 1) * 2.1) / 100
   };
   g.FAJ = J; if (typeof module === 'object' && module.exports) module.exports = J;

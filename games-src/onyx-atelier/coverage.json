@@ -27,9 +27,9 @@
      "what": "Cost, bonus, points, crowns and power of each single jewel",
      "published": 67,
      "ours": 67,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "second public list of all 67 cards compared once by script on 22 Dec: no difference in level, bonus, cost, points, crowns or power; rules-test.js checks only the totals, not card by card"
+     "note": "test: rules-test.js 'every single jewel matches the public list' (test/jewels-list.txt, 67 cards one by one)"
     },
     {
      "what": "Level 1 jewels (Rings)",
@@ -202,10 +202,10 @@
     {
      "what": "Players",
      "published": 2,
-     "ours": 1,
-     "state": "part",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK",
-     "note": "one person against the computer only; no two people on one device"
+     "note": "1 person against the computer, or 2 people on one device (title: 2 people); test: test/table-ui.js two"
     },
     {
      "what": "Patron: 3 points, no power",
@@ -267,10 +267,9 @@
     },
     {
      "rule": "Set-up: first player at random",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "ui.js newGame picks at random; no test"
+     "state": "in",
+     "test": "test/table-ui.js facts: 'the first player is picked at random'",
+     "source": "BOOK"
     },
     {
      "rule": "Set-up: the second player takes 1 Favour",
@@ -292,10 +291,9 @@
     },
     {
      "rule": "Tokens a player holds are visible to the rival",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "shown in the rival strip (ui.js); no test"
+     "state": "in",
+     "test": "test/table-ui.js facts: 'the rival's tokens are on show'",
+     "source": "BOOK"
     },
     {
      "rule": "Refill: not with an empty bag",
@@ -306,7 +304,7 @@
     {
      "rule": "Refill: bag mixed, empty spaces filled along the spiral until the bag is empty, rival takes a Favour",
      "state": "in",
-     "test": "rules-test.js: 'refill: bag onto board, rival gains a Favour'",
+     "test": "rules-test.js: 'refill: bag onto board, rival gains a Favour', 'refill: the bag is mixed first, so the same bag never comes back in a known order'",
      "source": "BOOK"
     },
     {
@@ -371,10 +369,9 @@
     },
     {
      "rule": "Kept jewels are secret from the rival; the owner may look at any time",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "ui.js shows only the number for the rival and a blind draw as hidden; no test"
+     "state": "in",
+     "test": "test/table-ui.js facts: 'kept jewels are secret: only their number is shown'",
+     "source": "BOOK"
     },
     {
      "rule": "Keeping is the only way to get gold",
@@ -384,10 +381,9 @@
     },
     {
      "rule": "Kept jewels have no effect until bought and no penalty at the end",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js counts only bought cards; no test"
+     "state": "in",
+     "test": "rules-test.js: 'a kept jewel has no effect until it is bought'",
+     "source": "BOOK"
     },
     {
      "rule": "Taken or bought pyramid card is replaced from its deck",
@@ -403,10 +399,9 @@
     },
     {
      "rule": "Buy from the pyramid or your kept jewels",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js validMoves; buying a kept jewel has no test of its own"
+     "state": "in",
+     "test": "rules-test.js: 'buy a jewel you kept'",
+     "source": "BOOK"
     },
     {
      "rule": "Gold stands for any gem or pearl (also when you hold the gem)",
@@ -428,10 +423,9 @@
     },
     {
      "rule": "A cost cannot go below 0: no tokens gained",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js price() clamps at 0; no test"
+     "state": "in",
+     "test": "rules-test.js: 'more bonuses than the cost: the rest is lost, no tokens gained'",
+     "source": "BOOK"
     },
     {
      "rule": "There are no pearl bonuses",
@@ -441,10 +435,9 @@
     },
     {
      "rule": "Bought cards are sorted by colour with points, crowns and bonus visible",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "ui.js player columns; no test"
+     "state": "in",
+     "test": "test/table-ui.js facts: 'bought jewels lie under their colour with points and bonus'",
+     "source": "BOOK"
     },
     {
      "rule": "A card power is resolved at once when bought",
@@ -472,10 +465,9 @@
     },
     {
      "rule": "Power: take 1 board token of the card colour",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js resolve; no test of the token being taken"
+     "state": "in",
+     "test": "rules-test.js: 'Polish: the token moves from the board to the hand'",
+     "source": "BOOK"
     },
     {
      "rule": "That power does nothing when no such token is on the board",
@@ -485,10 +477,9 @@
     },
     {
      "rule": "Power: take a Favour (from the rival if none are left)",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js resolve; no test through a bought card"
+     "state": "in",
+     "test": "rules-test.js: 'power Favour: from the rival when none are left'",
+     "source": "BOOK"
     },
     {
      "rule": "Power: take 1 gem or pearl from the rival, never gold",
@@ -498,10 +489,9 @@
     },
     {
      "rule": "That power does nothing when the rival has no gem or pearl",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js resolve; no test"
+     "state": "in",
+     "test": "rules-test.js: 'Pinch: nothing when the rival holds only gold'",
+     "source": "BOOK"
     },
     {
      "rule": "3rd crown: take one patron and resolve it",
@@ -517,17 +507,15 @@
     },
     {
      "rule": "A patron power is resolved at once",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js royal then resolve; no test of a patron power firing"
+     "state": "in",
+     "test": "rules-test.js: 'patron Encore works at once', 'patron Favour works at once', 'patron Pinch works at once'",
+     "source": "BOOK"
     },
     {
      "rule": "Taking a patron is not an action",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js resolve; no test"
+     "state": "in",
+     "test": "rules-test.js: 'the 3rd crown brings a patron on top of the action: buying was the action'",
+     "source": "BOOK"
     },
     {
      "rule": "End of turn: down to 10 tokens (gems, pearls, gold), extras into the bag",

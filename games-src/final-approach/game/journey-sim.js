@@ -1,4 +1,4 @@
-// KIT=flask|cup|phone: the same with that piece of kit on board
+// HELP='{"i":4}': try exactly this help.  KIT=flask|cup|phone: the same with that piece of kit on board
 // Landing rate of the journey: my seat is flown by a sensible beginner (the computer's first choice, no looking ahead), the other seat by Ravi as the game plays him.
 //   node journey-sim.js [N=100] [stops=all|1,2,5-8] [levels=easy,medium,hard]     table for JOURNEY.md, one line per stop and level
 //   node journey-sim.js fit [N=40] [stops]    finds the help from the ground: tries every second step of the ladder, fits a curve, prints the step per level
@@ -16,7 +16,7 @@ function fly(c, help, i) {
 const rate = (c, h) => { let w = 0; for (let i = 0; i < N; i++) w += fly(c, h, i); return w / N; };
 for (const n of pick) {
   const c = C[n - 1];
-  if (!fit) { console.log(String(n).padStart(2), c.setup.scenario, c.title.padEnd(26), LV.map(l => l + ' ' + String(Math.round(100 * rate(c, J.helpOf(c, l)))).padStart(3) + '%').join('  ')); continue; }
+  if (!fit) { console.log(String(n).padStart(2), c.setup.scenario, c.title.padEnd(26), LV.map(l => l + ' ' + String(Math.round(100 * rate(c, process.env.HELP ? JSON.parse(process.env.HELP) : J.helpOf(c, l)))).padStart(3) + '%').join('  ')); continue; }
   const lad = J.ladder(c), pts = []; for (let k = 0; k < lad.length; k += 2) { pts.push([k, rate(c, lad[k])]); if (pts[pts.length - 1][1] > Math.min(.96, J.goal(n) + .22)) break; }
   let best = null; for (let a = -9; a < 5; a += .1) for (let b = 0; b < 1.2; b += .02) { let e = 0; for (const [k, y] of pts) { const p = 1 / (1 + Math.exp(-a - b * k)); e -= y * Math.log(p) + (1 - y) * Math.log(1 - p); } if (!best || e < best[0]) best = [e, a, b]; }
   const goal = J.goal(n), at = t => { let q = 0, d = 9; for (let k = 0; k < lad.length; k++) { const p = 1 / (1 + Math.exp(-best[1] - best[2] * k)); if (Math.abs(p - t) < d - 1e-6) { d = Math.abs(p - t); q = k; } } return q; };

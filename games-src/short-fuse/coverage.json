@@ -1085,9 +1085,10 @@
     {
      "what": "Job card 67",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test game/x-test.js x1-1"
     },
     {
      "what": "New pieces needed (base pieces only)",
@@ -1103,40 +1104,40 @@
      "rule": "Set-up: wires of one job are dealt from one shuffled pool",
      "change": "All 48 blue, no yellow, and 2 red per stand (8 or 10) dealt face down, exactly two to each stand, before sorting",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x1-1",
      "source": "BOOK"
     },
     {
      "rule": "Board markers show which reds are in play",
      "change": "No red markers go on the board",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x1-2",
      "source": "BOOK"
     },
     {
      "rule": "Info tokens start in the supply",
      "change": "Each owner lays beside each stand the number tokens matching the whole-number part of the two reds on it (red 2.5 gives a 2)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x1-3 x1-7",
      "source": "BOOK"
     },
     {
      "rule": "Opening info token per player",
      "change": "Still placed, chosen from the tokens left in the supply",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x1-4",
      "source": "BOOK"
     },
     {
      "rule": "A miss or the note card places a token",
      "change": "If no token of that value is left, the value is said aloud and no token is placed",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x1-5 x1-6",
      "source": "BOOK"
     }
    ]

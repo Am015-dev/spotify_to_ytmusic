@@ -26,7 +26,7 @@ function evalOutcome(p,o,remK){const t=G.board[o.e];let v=0;
   // after the move: what remains on the end tile?
   const baseM=o.e===o.s?[]:t.m;const visitsE=o.path.slice(1,-1).filter(i=>i===o.e).length;const extraC=o.n-1-baseM.filter(x=>x===o.c).length;const remain=remK!=null?remK:baseM.filter(x=>x!==o.c).length+Math.max(0,visitsE-extraC);
   const mine=owner(t)===p.i||(owner(t)==null&&remain<=0&&(p.camels>0||p.tent));const theirs=owner(t)!=null&&owner(t)!==p.i;
-  if(owner(t)==null&&remain<=0&&(p.camels>0||p.tent))v+=tileWorth(t)+(t.k==='city'?6:0)+(G.endTrig?0:1)-(p.camels<=2&&!aiAhead(p)?6:0);
+  if(owner(t)==null&&remain<=0&&(p.camels>0||p.tent))v+=tileWorth(t)+(t.k==='city'?10*G.board.filter(x=>x.k==='city'&&owner(x)===p.i).length:0)+(G.endTrig?0:1)-(p.camels<=2&&!aiAhead(p)?6:0);
   switch(o.c){case 'vizier':v+=vizierValue(p,o.n);break;case 'elder':v+=o.n*(hasDj(p,'hikma')?DJN.hikma:2)+(G.djRow.length?o.n*1.5:0);break;
     case 'merchant':v+=goodsGain(p,G.market.slice(0,o.n));break;case 'builder':{const blues=AROUND(o.e).filter(i=>G.board[i].blue&&!G.board[i].block).length;v+=o.n*blues;break}
     case 'assassin':v+=killValue(p,o.n,o.e);break;case 'artisan':v+=o.n*2.6+(G.items.length?4:0);break}
@@ -36,7 +36,7 @@ function evalOutcome(p,o,remK){const t=G.board[o.e];let v=0;
     case 'large':if(p.coins>=6){const f=G.market.slice(0,6);let b=0;for(let x=0;x<f.length;x++)for(let y=x+1;y<f.length;y++)b=Math.max(b,goodsGain(p,[f[x],f[y]]));v+=Math.max(0,b-6)}break;
     case 'exchange':if(p.coins>=4)v+=Math.max(0,Math.max(0,...G.market.map(r=>goodsGain(p,[r])))-4);break;
     case 'workshop':if(G.items.length&&(p.art||p.fk>=2))v+=3;break}
-  if(G.boss&&G.boss.seat===p.i&&o.c===G.boss.favour)v+=6;// campaign boss rule: this boss prefers one tribe
+  if(G.boss&&G.boss.seat===p.i&&o.c===G.boss.favour)v+=G.boss.w||6;// campaign boss rule: this boss prefers one tribe
   return v+(Math.random()-.5)*aiNoise(p)*6}
 function aiAhead(p){const s=scoreOf(p).total;return G.pl.every(q=>q.i===p.i||scoreOf(q).total<=s)}
 function planTurn(p){const L=LVL[p.lv]||LVL.normal,cap=L.depth;const e=aiEase(p);p.__nz=aiNoise(Object.assign({},p,{__nz:null}))+e*2.5;let best=null,bv=-1e9;const all=[];

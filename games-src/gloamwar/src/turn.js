@@ -30,7 +30,7 @@ TN.nation = function (n, now) {   // now = the window I came from has said it al
   return TN.ask({ id: 'nat' + n, i: m.i, rids: c ? [c] : [], t: p.s === 1 ? 'The ' + w + ' go to war' : 'Call the ' + w + ': ' + p.s + ' to ' + (p.s - 1) + (p.s === 2 ? ' step' : ' steps') + ' from war', cta: p.s === 1 ? 'To war' : 'Call them', y: p.s === 1 ? 'From now on they attack, raise troops and march abroad.' : 'Only a nation at war can attack, raise troops and march abroad.', go: function () { T2.play(m); } });
 };
 TN.deck = function (d, now) {
-  var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); if (now) { T2.play(m); return true; } var h = G.hand[T2.me()].length;
+  var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); if (now) { T2.play(m); return true; } var h = handOf(G, T2.me()).length;
   return TN.ask({ id: 'deck' + d, i: m.i, rids: [], t: d === 'C' ? 'Draw a hero card' : 'Draw a war card', cta: 'Draw it', y: 'You hold ' + h + ' of 6 cards' + (h >= 6 ? ': one more and you must discard one.' : '.') + (d === 'C' ? ' Hero cards help the relic and the heroes.' : ' War cards raise armies, call nations and strike.'), go: function () { T2.play(m); } });
 };
 // ---------------------------------------------------------------- a place on the map: everything I can do there
@@ -134,12 +134,13 @@ TN.aim = function (line) {
 TN.PH = ['Cards', 'Relic', 'Hunt', 'Roll', 'Actions', 'Victory'];
 TN.strip = function () {
   var sh = document.getElementById('phSheet'); if (!sh) return; var e = T2.el('dkPhase', 'button', sh), s = DIR.cur, i = s && s.ph != null ? s.ph : s && s.roll ? 3 : T2.phase().i, h = '<b>Round ' + G.turn + '</b>' + TN.PH.map(function (w, k) { return '<i class="' + (k === i ? 'now' : k < i ? 'past' : '') + '">' + w + '</i>'; }).join('');
+  h += SEATS.strip();
   e.type = 'button'; e.hidden = !TN.on(); if (e._h !== h) { e._h = h; e.innerHTML = h; e.setAttribute('aria-label', 'Round ' + G.turn + ', phase ' + TN.PH[i] + '. Tap for the rules of a round'); }
   e.onclick = function (ev) { ev.stopPropagation(); if (DIR.busy() || G.pend || SIMPLE.pending) return; if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[i][0]] || 'turn'); };
 };
 TN.round = function () {   // the end of a round and the start of the next one are seen: who holds how many points, then the new cards
   if (!TN.on() || UI.fast) return; var id = G.rs0 || G.seed, k = G.turn; if (k === 1) { TN.id = id; TN.t = 1; return; } if (TN.id !== id || k < TN.t) { TN.id = id; TN.t = k; return; } if (k === TN.t) return; TN.t = k;
-  var me = T2.me(), rv = other(me), h = G.hand[me], nw = h.slice(-2).filter(function (c) { return CARD[c]; }).map(function (c) { return CARD[c].n; });
+  var me = T2.me(), rv = other(me), h = handOf(G, me), nw = h.slice(-2).filter(function (c) { return CARD[c]; }).map(function (c) { return CARD[c].n; });
   DIR.push({ kind: 'event', side: 'N', ph: 5, cap: 'Victory check: you ' + vpOf(G, me) + ' of ' + VPWIN[me] + ', ' + T2.rival() + ' ' + vpOf(G, rv) + ' of ' + VPWIN[rv], note: 'Nobody has won yet. All dice come back.', rids: [], dur: 500 });
   if (T2.has('cards')) DIR.push({ kind: 'event', side: 'N', ph: 0, cap: 'Round ' + k + ': both sides draw two cards', note: (nw.length ? 'Yours: ' + nw.join(' and ') + '. ' : '') + (PH.foe() && WAR.PLAN_TEXT[PH.foe()] ? 'He ' + WAR.PLAN_TEXT[PH.foe()].replace(/^./, function (c) { return c.toLowerCase(); }) + '.' : ''), rids: [], dur: 500 });
 };
@@ -154,7 +155,7 @@ TN.rollOn = function () {   // I said 'roll' already and the news of the new rou
     return sp.apply(this, arguments);
   };
   var pl = T2.play; T2.play = function (m) {   // the card I drew is turned over in front of me
-    var me = T2.me(), h = m && m.a === 'draw' && TN.on() ? G.hand[me].slice() : null, v = pl.apply(this, arguments), n = h && G.hand[me].filter(function (c) { return h.indexOf(c) < 0; })[0];
+    var me = T2.me(), h = m && m.a === 'draw' && TN.on() ? handOf(G, me).slice() : null, v = pl.apply(this, arguments), n = h && handOf(G, me).filter(function (c) { return h.indexOf(c) < 0; })[0];
     if (n && CARD[n] && !UI.fast) DIR.push({ kind: 'mine', side: me, card: n, drew: 1, cap: 'You draw ' + CARD[n].n, rids: [], dur: 300 }); return v;
   };
   ['play', 'pickDie', 'undo'].forEach(function (k) { var f = T2[k]; T2[k] = function () { T2.pop = null; TN.no = null; return f.apply(this, arguments); }; });
