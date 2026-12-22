@@ -15,7 +15,8 @@ function renderBar() {
   const s = $('#barstat'); if (!s) return;
   // fz.scoring: the engine has already scored this round and dealt the next, but the last reveal is still on screen
   const re = UI.fz && (UI.fz.roundEnd || UI.fz.scoring), rd = re ? (G.phase === 'over' ? (G.len || D.rounds) : G.round - 1) : G.round, RN = G.len || D.rounds;
-  s.textContent = G.phase === 'over' && !re ? 'Game over' : re ? (isPh() ? 'Round ' + rd + '/' + RN : 'Round ' + rd + ' of ' + RN) + (UI.fz.roundEnd ? ' · scoring' : ' · last turn') : (isPh() ? 'Round ' + G.round + '/' + RN + ' · Turn ' + G.turn + '/' + G.hand : 'Round ' + G.round + ' of ' + RN + ' · Turn ' + G.turn + ' of ' + G.hand);
+  const tut = UI.mode === 'tutorial', rnd = n => tut ? 'Practice round' : isPh() ? 'Round ' + n + '/' + RN : 'Round ' + n + ' of ' + RN;   // the practice game is one round, named as such
+  s.textContent = G.phase === 'over' && !re ? 'Game over' : re ? rnd(rd) + (UI.fz.roundEnd ? ' · scoring' : ' · last turn') : rnd(G.round) + ' · Turn ' + G.turn + (isPh() ? '/' : ' of ') + G.hand;
   barTwoLines();
 }
 function barTwoLines() { const s = $('#barstat'); if (s && isPh() && s.textContent.indexOf(' \u00b7 ') > 0 && !s.querySelector('br')) { const a = s.textContent.split(' \u00b7 '); s.replaceChildren(h('b', a[0]), h('br'), a[1].replace('/', ' of ')); } }
@@ -112,11 +113,12 @@ function seatEl(s, tab, info, pcs, isMe, dm) {
   return el;
 }
 function grpEl(g, pd, landing) {
-  const layers = Math.min(g.n, 3);
+  const dishes = g.dishes && g.dishes.length ? g.dishes : null;
+  const layers = dishes ? dishes.length : Math.min(g.n, 3);
   const sticks = g.k === 'chop' && twinReady() && g.seat === viewSeat();
-  const b = h('button.grp.' + g.cls + (g.pulse ? '.waitf' : '') + (landing ? '.land' : '') + (sticks ? '.usable' + (UI.twin ? '.on' : '') : ''), { type: 'button', 'data-a': sticks ? 'twin' : 'grp', 'data-seat': g.seat, 'data-k': g.k, 'data-type': g.type, 'data-on': g.on || null, 'data-n': g.n, 'data-pts': g.pts, 'aria-label': g.tip, title: g.tip });
-  const pl = h('div.pl'); pl.style.width = (pd + 6 * (layers - 1)) + 'px';
-  for (let i = 0; i < layers; i++) pl.appendChild(plateN(g.type, pd, g.on));
+  const b = h('button.grp.' + g.cls + (g.pulse ? '.waitf' : '') + (landing ? '.land' : '') + (sticks ? '.usable' + (UI.twin ? '.on' : '') : ''), { type: 'button', 'data-a': sticks ? 'twin' : 'grp', 'data-seat': g.seat, 'data-k': g.k, 'data-type': g.type, 'data-on': g.on || null, 'data-n': g.n, 'data-pts': g.pts, 'data-dishes': dishes ? dishes.join(',') : null, 'aria-label': g.tip, title: g.tip });
+  const pl = h('div.pl'), off = (pd < 46 ? .42 : .68) * pd; pl.style.width = (pd + (dishes ? off : 6) * (layers - 1)) + 'px';
+  for (let i = 0; i < layers; i++) { const p = plateN(dishes ? dishes[i] : g.type, pd, dishes ? null : g.on); if (dishes) p.style.left = (i * off) + 'px'; pl.appendChild(p); }
   b.appendChild(pl);
   if (g.n > 1 || g.k === 'roll') b.appendChild(h('span.bg', (g.k === 'roll' ? '' : '×') + g.n));
   b.appendChild(h('span.hn', sticks ? (UI.twin ? 'tap 2 dishes' : 'tap: take 2') : g.hint));
@@ -198,7 +200,7 @@ function renderBelt() {
     const o = oldC.get(key); if (o && o.dataset.sg === sg && !enter) { frag.push(o); return; }
     const b = h('button.hc' + (selPos >= 0 ? '.sel' : '') + (rec.indexOf(id) >= 0 ? '.rec' : '') + (can ? '' : '.locked'), { type: 'button', 'data-a': 'hcard', 'data-i': idx, 'data-id': id, 'data-owner': v, 'data-up': '1', 'aria-pressed': selPos >= 0 ? 'true' : 'false', 'aria-label': TY[ty].name + '. ' + TY[ty].ruleText + (can ? (UI.prefs.grab1 === false ? '. Tap to lift it' + (selPos >= 0 ? (UI.prefs.tap2 ? ', tap again to serve' : ', then press Serve') : '') : '. Tap to grab it') : '') });
     b.style.setProperty('--k', k);
-    b.appendChild(cardNode(ty, hw)); b.appendChild(h('span.hl', TY[ty].l[0], h('br'), TY[ty].l[1])); if (ICONS[ty]) b.appendChild(h('span.rc', { title: 'Counts as ' + ICONS[ty] + ' in the roll race' }, String(ICONS[ty])));
+    b.appendChild(cardNode(ty, hw)); b.appendChild(h('span.hl', ICONS[ty] ? String(ICONS[ty]) : TY[ty].l[0], h('br'), ICONS[ty] ? (ICONS[ty] === 1 ? 'Roll' : 'Rolls') : TY[ty].l[1])); if (ICONS[ty]) b.appendChild(h('span.rc', { title: 'Counts as ' + ICONS[ty] + ' in the roll race' }, String(ICONS[ty])));
     if (g != null) b.appendChild(ty === 'pudding' ? h('span.gn.z', { title: 'Custard scores at the end of the game' }, 'at end') : h('span.gn' + (g > 0 ? '' : '.z'), g > 0 ? '+' + g : zeroTag(v, ty)));
     if (UI.twin && selPos >= 0) b.appendChild(h('span.pn', String(selPos + 1)));
     if (enter) b.classList.add('ent-' + enter);
@@ -328,7 +330,8 @@ function openGroup(seat, k) {
   UI.pop = { kind: 'group', seat, k }; clearTimeout(UI.popT); UI.popT = setTimeout(() => { if (UI.pop && UI.pop.k === k) closePop(); }, 3500);
   const pp = $('#ppop'); pp.hidden = false; pp.innerHTML = '';
   const cw = isPh() ? 64 : 96;
-  const body = h('div.ph-body', h('div.cwrap', h('div.cardbox', cardDiv(type, cw, g && g.on)), h('div.cinfo', h('p', line))));
+  const art = g && g.dishes ? dishRow(g.dishes, Math.round(cw * .6)) : cardDiv(type, cw, g && g.on);
+  const body = h('div.ph-body', h('div.cwrap', h('div.cardbox', art), h('div.cinfo', h('p', line))));
   pp.append(h('div.ph-head', h('div.ph-t', h('b', title), h('span', p.name)), h('button.px', { 'data-a': 'popx', type: 'button', 'aria-label': 'Close' }, '×')), body);
 }
 function closePop() { UI.pop = null; const pp = $('#ppop'); if (pp) { pp.hidden = true; pp.innerHTML = ''; } }
