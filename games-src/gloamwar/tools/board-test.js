@@ -52,4 +52,7 @@ G = fresh(); G.C.orrin = 'dead'; G.C.kestrel = 'dead'; G.F.guide = 'orrin'; W.fi
 // ---- muster and politics (p. 26, 34)
 G = fresh(); G.pol.au = { s: 0, a: true }; ok(!W.recruitSpots(G, 'D', 'l').includes('lampfield') && W.recruitSpots(G, 'D', 'l').includes('citadel'), 'p. 8: a leader is raised only where units stand');
 G = fresh(); empty(G); G.A.brinemouth = { au: [1, 0, 0] }; G.A.mallowwick = { sh: [3, 0, 0] }; G.pol.sh.s = 0; W.moveArmy(G, 'G', 'mallowwick', 'lampfield', { sh: [3, 0, 0] }); eq([G.pol.au.a, G.pol.au.s, G.ctl.lampfield], [true, 1, 'G'], 'p. 34: entering wakes, taking a town steps the nation on');
+// ---- the rearguard keeps its region when all attackers fall beside lone Wraiths
+G = war(empty(fresh())); G.A.brinemouth = { au: [2, 0, 1] }; G.N.brinemouth = 1; G.A.mallowwick = { cv: [5, 0, 0] }; G.act = 'D'; fixed([1, 1, 6, 6, 6, 6, 6, 6], () => { W.startBattle(G, 'D', 'brinemouth', 'mallowwick', { au: [1, 0, 0] }); for (let i = 0; i < 20 && G.pend; i++) W.performMove(G, W.validMoves(G).find(m => m.c === null || m.k) || W.validMoves(G)[0]); });
+eq([G.pend, G.A.brinemouth, G.N.brinemouth], [null, { au: [1, 0, 1] }, 1], 'the rearguard and the Wraith beside it both stay');
 console.log(`board-test: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

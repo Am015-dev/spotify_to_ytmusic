@@ -1018,7 +1018,7 @@ html.desk #tray#tray .cd.wc .nm,html.desk #tray#tray .cd.wc .aw,html.desk #tray#
 .gx-bar{z-index:45}
 .ov{top:calc(var(--gx-bar-h,52px) + var(--sat,env(safe-area-inset-top,0px)));}
 /* r6: UI-BAR rule 1 floors: 13px phones, 16px desktop, in the drawers and hand chips */
-#tray .cd .in,#rulesd small,.kwtip .kwx{font-size:13px!important}
+#tray .cd .in,.kwtip .kwx{font-size:13px!important}
 @media (min-width:1024px){
 #rulesd small,#rulesd h4,#rulesd p,#wdgloss h4,#wdrbk h4,.kwtip .kwx,.kwtip,#setd .gx-chip,#setd .btn,#setd small,#setd .gx-small,#setd-about a,#setd-about p,#setd-game .btn,#setd-help .btn,#setd-accessibility small,#setd-sound small{font-size:16px!important}
 }
