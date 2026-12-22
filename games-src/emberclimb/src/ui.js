@@ -476,6 +476,8 @@
     var r = h('div', 'lhi', null, [h('b', 'lhn', nm + (hh.done && b.ph === 'p' ? ' ✓' : ''))]), l = h('div', 'lhl', null, [h('span', 'lv hp', null, [h('u', 'cu'), h('b', '', String(hh.hp))]), h('span', 'lv bk', null, [h('u', 'cu bl'), h('b', '', String(hh.blk))])]); r.appendChild(l); var inc = incoming(g, i), net = Math.max(0, inc - hh.blk); if (inc && !hh.dead) r.appendChild(h('span', 'linc' + (net ? ' cut' : ''), net ? 'takes ' + net : 'all blocked'));
     var c = h('div', 'lhs'); if (hh.stance !== 'n') c.appendChild(h('span', 'pwc s-' + hh.stance, hh.stance === 'w' ? 'Wrath' : 'Calm')); hh.orbs.forEach(function (o) { c.appendChild(h('span', 'orb ' + o.k)); }); Object.keys(STN).forEach(function (k) { if (hh.st[k]) c.appendChild(h('span', 'ip ic-' + k, null, [IA('st-' + k, k), h('span', '', String(hh.st[k]))])); }); if (PV && PV.blk[i] > 0) c.appendChild(h('span', 'pwc good', '+' + PV.blk[i])); if (c.children.length) r.appendChild(c); p.appendChild(r); return p;
   }
+  // a played card leaves its place empty: the others lie still until the turn is over or cards are drawn
+  function places(hd, k) { var S = UI.places; if (!S || S.k !== k || !hd.length || hd.some(function (c) { return S.L.indexOf(c) < 0; })) S = UI.places = { k: k, L: hd.slice() }; return S.L; }
   function needTarget() { if (UI.sel === 's') return true; var g = G(), h0 = g.hs[g.b.cur], c = h0.hand[UI.sel]; return c && E.eff(c).tgt; }
   function battle() {
     var g = G(), b = g.b, cur = g.hs[b.pk ? b.pk.h : b.cur >= 0 ? b.cur : 0];
@@ -539,11 +541,12 @@
     else tray.appendChild(h('div', 'w485end w485wait', UI.rolling ? 'Wait' : 'Enemy turn'));
     if (tray.children.length > 5) tray.classList.add('full'); ctl.appendChild(tray); if (SG) { ctl = tray; }
     st.appendChild(ctl);
-    var hand = h('div', 'hand'), hc = b.ph === 'p' && !UI.rolling ? cur.hand : []; var nn = hc.length;
+    var hand = h('div', 'hand'), hc = b.ph === 'p' && !UI.rolling ? places(cur.hand, g.floor + ':' + b.turn + ':' + b.cur) : []; var nn = hc.length;
     if (SG) { var low = LSC(), two = nn > 5 && !low, vwt = low ? document.documentElement.clientWidth - 312 : Math.min(720, document.documentElement.clientWidth), prt = two ? Math.ceil(nn / 2) : Math.max(low ? 5 : 3, nn); hand.classList.add('row'); if (two) hand.classList.add('two'); hand.style.setProperty('--cw', Math.max(64, Math.min(two ? 150 : 118, Math.floor((vwt - 10) / prt) - 5)) + 'px'); }
     else if (nn > 5 && window.innerWidth >= 1024 && Math.floor((app.clientWidth - 16) / nn) - 6 >= 110) { hand.classList.add('w770fit'); hand.style.setProperty('--cw', 'min(var(--hw),' + (Math.floor((app.clientWidth - 16) / nn) - 6) + 'px)'); }   // W770 PC: 6-8 cards side by side, rule text kept
     else if (nn > 5) { hand.classList.add('dense'); hand.style.setProperty('--cw', 'min(var(--hw),' + Math.floor((document.documentElement.clientWidth - 12) / (1 + .82 * (nn - 1))) + 'px)'); }
-    hc.forEach(function (c, i) {
+    hc.forEach(function (c) {
+      var i = cur.hand.indexOf(c); if (i < 0) return hand.appendChild(h('span', 'card gap'));
       var ok = E.canPlay(cur, c) && (E.cost(cur, c) <= cur.en || E.eff(c).cost === 'X'), co = { h: cur, str: E.eff(c).type === 'A' ? (cur.st.str || 0) : 0 }, el = cardEl(c, co); el.classList.add(ok ? 'ok' : 'no'); if (UI.sel === i) el.classList.add('sel');
       el.setAttribute('data-c', i); holdPeek(el, c, co); if (ok) dragPlay(el, i); on(el, function () { if (UI.peeked && Date.now() - UI.peeked < 700) return; onCard(i); }); hand.appendChild(el);
     });
