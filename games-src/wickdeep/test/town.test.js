@@ -35,5 +35,5 @@ test('a finished quest means retirement: a new hero class, +1 prosperity, no pay
   const g = h.gold, ch = h.checks, p = c.town.pros;
   const out = T.after(c, 2, { won: false, res: [{ kills: 3, coins: 0, taken: 0, dealt: 0 }, { kills: 0 }] }, {});
   assert.strictEqual(out.quests.length, 1); assert.strictEqual(h.gold, g); assert.strictEqual(h.checks, ch); assert.strictEqual(c.town.pros, p + 1);
-  assert.strictEqual(h.retire, 'q1'); assert.ok((c.unlockedCls || []).length === 1);
+  assert.strictEqual(h.retire, 'q1'); assert.ok(WDL.classesFor(c, 0).length === 2);
 });
