@@ -137,3 +137,6 @@ body .gxc{background:linear-gradient(#d6ebe7,#f1e2c4)}body .gxc-htitle,body .gxc
 @media (max-width:760px){#say.ask.places{max-height:37vh}}
 @media (min-width:761px){.tn ul:not(.one){columns:1}}
 body.evening .hex.no .hx.fog{filter:opacity(.8) brightness(.86) saturate(.8)}body.night .hex.no .hx.fog{filter:opacity(.8) brightness(.55) saturate(.75)}
+/* scenario 4: the crater, lava, ash and the day the lava comes */
+.hx.crater{background-image:url(media/hex-crater.webp);background-position:50% 60%}.hx.lava{background-image:url(media/hex-lava.webp)}.hx.ash::after{content:"";position:absolute;inset:0;background:radial-gradient(42% 24% at 30% 28%,rgba(92,88,88,.62),rgba(92,88,88,0)),radial-gradient(46% 26% at 72% 56%,rgba(92,88,88,.66),rgba(92,88,88,0)),radial-gradient(44% 22% at 34% 82%,rgba(92,88,88,.62),rgba(92,88,88,0)),rgba(120,116,116,.34)}
+.ld{display:inline-block;vertical-align:middle;min-width:24px;height:27px;margin:-4px 0 -2px 5px;padding:7px 4px 0;box-sizing:border-box;font-weight:700;font-size:16px;line-height:18px;font-style:normal;text-align:center;color:#fff;background:#a92c14;clip-path:polygon(50% 0,64% 20%,84% 12%,100% 45%,100% 78%,80% 100%,20% 100%,0 78%,0 45%,16% 14%,34% 24%);pointer-events:none}.ld.soon{background:#c8440a}.hex>.ld{position:absolute;left:50%;top:9%;margin:0;transform:translateX(-50%)}

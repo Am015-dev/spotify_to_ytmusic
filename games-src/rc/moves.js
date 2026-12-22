@@ -8,14 +8,14 @@ function placeWhy(pid,type,tgt,alt){if(!planOpen())return 'not planning now';con
   const p=pawnInfo(pid);if(!p)return 'no such pawn';const lead=a.pw.map(pawnInfo).find(q=>q&&q.c!=null);
   const w=targetWhy(type,tgt,a.alt,p.c!=null?P(p.c):lead?P(lead.c):null);if(w&&!(w==='already planned'&&a.id>=0))return w;
   // a new job the camp can't pay for is refused here, so every job offered can really be placed
-  if(a.id<0){const t={id:-1,type,tgt,alt:alt||0,pw:[pid]};let ok=afford(t);if(!ok&&type==='build'&&tgt&&['shelter','roof','pal'].includes(tgt.k))ok=['fur','wood'].some(pay=>{t.pay=pay;return afford(t)});if(!ok)return 'not enough resources'}
+  if(a.id<0){const t={id:-1,type,tgt,alt:alt||0,pw:[pid]};let ok=afford(t);if(!ok&&type==='build'&&tgt&&['shelter','roof','pal'].includes(tgt.k))ok=payOpts().some(pay=>{t.pay=pay;return afford(t)});if(!ok)return 'not enough resources'}
   else if(!a.pw.length&&!afford(a))return 'not enough resources'; // an emptied job is checked again by place(), so check it here too
   const pw=pawnWhy(pid,a);if(pw)return pw;return staffWhy(pid,a)}
 // never leave a plan that can't start: after this pawn, the free pawns must still be able to finish every half-staffed job (and lead it)
 function staffWhy(pid,a){const p=pawnInfo(pid),hu=x=>{const c=x.c!=null?P(x.c):null;return c?!!c.human:null},side=hu(p);const placed=placedIds();
   const freeP=allPawns().filter(q=>q.id!==pid&&!placed.has(q.id)&&!q.x&&(q.f||(q.c!=null&&!P(q.c).npc&&(side==null||hu(q)===side)))),free=freeP.length;
   let need=0;const slots=[];const acts=G.plan.acts.filter(b=>b!==a).concat([a]);
-  for(const b of acts){const pws=b===a?b.pw.concat([pid]):b.pw;const ps=pws.map(pawnInfo).filter(Boolean);if(b!==a&&side!=null&&ps.some(q=>q.c!=null&&hu(q)!==side))continue;const n=actNeed(b);const lead=ps.some(q=>q.c!=null||q.f);if(b===a&&!lead&&ps.length>=n.max)return 'this job needs a character (or Friday) to lead it: keep a place free';const k=Math.max(Math.max(0,n.need-ps.length),lead?0:1);need+=k;const cs=ps.filter(q=>q.c!=null).map(q=>q.c);for(let j=0;j<k;j++)slots.push({t:b.type,cs})}
+  for(const b of acts){const pws=b===a?b.pw.concat([pid]):b.pw;const ps=pws.map(pawnInfo).filter(Boolean);if(b!==a&&side!=null&&ps.some(q=>q.c!=null&&hu(q)!==side))continue;const n=actNeed(b);const lead=ps.some(q=>q.c!=null||q.f);if(b===a&&!lead&&ps.length>=n.max)return 'this job needs a character (or Friday) to lead it: keep a place free';const k=Math.max(Math.max(0,n.need-ps.length),lead?0:1);need+=k;const cs=ps.filter(q=>q.c!=null).map(q=>q.c);for(let j=0;j<k;j++)slots.push({t:actKind(b),cs})}
   if(need>free)return 'not enough free pawns left to finish this job';
   // and each open place must have its own free pawn that may do that job (a character told 'can only build, rest' can't fill a gather; no mixing characters on a 'no mixing' round)
   const can=(q,sl)=>q.c==null||((!P(q.c).only||P(q.c).only.includes(sl.t))&&!(G.noMix&&sl.cs.some(c=>c!==q.c))),mt=freeP.map(()=>-1);
@@ -27,7 +27,7 @@ function staffWhy(pid,a){const p=pawnInfo(pid),hu=x=>{const c=x.c!=null?P(x.c):n
     if(!allPawns().some(q=>q.id!==pid&&!placed.has(q.id)&&q.c!=null&&P(q.c).k===inv.owner&&!P(q.c).npc))return `only the ${CHARS[inv.owner].n} can lead ${inv.n}, and has no free pawn left`}
   return null}
 function place(pid,type,tgt,alt,pay){const why=placeWhy(pid,type,tgt,alt);if(why)return why;let a=findAct(type,tgt);
-  if(!a){a=addAct(type,tgt,alt,pay);if(type==='build'&&['shelter','roof','pal'].includes(tgt.k)&&!pay){if(!afford(a)){a.pay='fur';if(!afford(a))a.pay='wood'}}}
+  if(!a){a=addAct(type,tgt,alt,pay);if(type==='build'&&['shelter','roof','pal'].includes(tgt.k)&&!pay)a.pay=payOpts().sort((x,y)=>(y==='wood')-(x==='wood')||(y==='fur')-(x==='fur')).find(p=>{a.pay=p;return afford(a)})||'wood'}
   // never plan something the camp can't pay for (the plan would only be refused at Start the day)
   if(!a.pw.length&&!afford(a)){const c=actCost(a);G.plan.acts.splice(G.plan.acts.indexOf(a),1);const m=committed(a.id);return `not enough resources: it needs ${Object.entries(c).filter(([r,v])=>v).map(([r,v])=>v+' '+RNAME[r]).join(' + ')} and you have ${G.res.wood-m.wood} wood, ${G.res.fur-m.fur} fur free`}
   // a character goes on top (acts); extra pawns only help
@@ -79,7 +79,7 @@ function useItem(k,ci){const why=itemWhy(k);if(why)return why;const it=G.items.f
   case 'stormglass':{const r={};for(const d of wxTab()[G.round]){if(d==='rain')r.rain=DICE['weather-rain'][rnd(6)];if(d==='snow')r.snow=DICE['weather-winter'][rnd(6)];if(d==='animals')r.animals=DICE['weather-animals'][rnd(6)]}G.wxEarly=r;lg(`The storm glass reads the sky: ${Object.values(r).join(', ')}.`,'big');break}}
   G.items=G.items.filter(i=>i.uses>0);R();return null}
 // ---------- discovery tokens ----------
-function discWhy(i){const o=G.own[i];if(!o)return 'gone';if(o.fut)return 'usable after the actions';const d=DISCS[o.k];if(G.over||G.q)return 'not now';
+function discWhy(i){const o=G.own[i];if(!o)return 'gone';if(o.fut)return 'usable after the actions';const d=DISCS[o.k];if(G.over||G.q)return 'not now';if(holdOf(o.k))return 'it waits for its moment';
   if(d.pot&&!has('pot'))return 'needs the Pot';if(o.k==='leaves')return 'used in the weather phase';if(o.k==='goat'&&G.weapon<1)return 'needs weapon 1';if(o.k==='thorns'&&!hasShelter())return 'needs a shelter';if(o.k==='healherbs'&&has('medicine'))return 'medicine is already made';if(o.k==='veggies'&&!living().some(c=>c.w))return 'nobody is wounded';
   if(G.phase!=='plan'&&!['night','weather'].includes(G.phase))return 'use it while planning';return null}
 function discUse(i){const why=discWhy(i);if(why)return why;useDisc(i);run();R();return null}

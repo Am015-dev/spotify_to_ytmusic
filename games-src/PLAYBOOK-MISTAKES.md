@@ -304,7 +304,8 @@ Hide the text: it must still look like people at a table.
     whether the game may be called ready. No more failures than before the work started = push and list them. More, or unsure = `scripts/save-work.sh <slug> "<what
     fails>"`, a side branch, always allowed; the coordinator merges or repairs it. A worker ends with a report, never with a question. A worker that is stuck
     anyway is replaced at the next check from the last pushed state; the owner reads one line about it. A question to him is only about HIS game: taste, what first.
-    A safety refusal is not worked around: one line, once. A new brief is checked against BRIEF-TEMPLATE.md before it is sent.
+    A safety refusal is not worked around: one line, once. A new brief is checked against BRIEF-TEMPLATE.md before it is sent. A tool for all workers is tried on the real repository before it is announced
+    (save-work.sh of 16:23 could not push: a branch named "work" existed; the stop hook counted 116 old commits as lost). Side branches are named saved/<game>-<time>.
 6.12 **Publishing.** Every push that changes a file under games/ goes live by itself (.github/workflows/pages.yml). So: pages are changed only by build-all.py --deploy, with all
     checks on, a few games that passed gates A to G, never VIS_SLUGS="," and never together with a git checkout that throws files away. Workers may ADD pictures under
     games/<game>/media; they never replace or delete one there, a new picture gets a new name (22 Dec: 248 replaced Wildhaven pictures went live under the old page).
