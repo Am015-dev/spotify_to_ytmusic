@@ -221,7 +221,7 @@ Things and rules: how many are in with the published number and function. A box 
 | via-tessera | Two western maps | 0 of 5 | 0 of 5 | 0 | 0 | 10 | 0 | not started |
 | via-tessera | Eight more forum tiles | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Great river and bull island | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
-| via-tessera | Partners | 0 of 9 | 0 of 16 | 0 | 0 | 24 | 1 | not started |
+| via-tessera | Partners | 11 of 12 | 17 of 17 | 0 | 0 | 0 | 1 | incomplete |
 | via-tessera | Fish market | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
 | via-tessera | Lone rival | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
 | via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
