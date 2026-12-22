@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), path = require('path');
 const N = +process.argv[2] || 3, sizes = process.argv[3] ? [process.argv[3]] : ['2048x1085', '402x724'];
 const url = 'file://' + path.join(__dirname, '..', 'gloamwar.html') + '?dirclock=8';
 (async () => {
-  const b = await chromium.launch(); let bad = 0;
+  const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}); let bad = 0;
   await Promise.all(sizes.flatMap(z => [1, 2, 3].map(async k => {
     const [w, h] = z.split('x').map(Number), p = await b.newPage(w < 700 ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { viewport: { width: w, height: h } });
     p.on('pageerror', e => { bad++; console.log(z, 'stage', k, 'PAGE ERROR', e.message); });

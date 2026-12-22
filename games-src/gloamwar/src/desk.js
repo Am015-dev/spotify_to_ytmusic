@@ -120,21 +120,26 @@ PH.plans = function () {   // asked anew only when the table changed
   try { PH._pl = WAR.plans(G, T2.me(), validMoves(G).filter(function (m) { return m.t === 'die' && T2.inPlayMove(m); })); PH._th = WAR.threats(G, T2.me()).slice(0, 3); } catch (e) { PH._pl = []; PH._th = []; } return PH._pl;
 };
 PH.plan = function () { return T2.sel < 0 && !T2.lamp && PH.free() && PH.plans().filter(function (p) { return p.k === PH.pk; })[0] || null; };   // the plan I touched: it stays until I let it go
-PH.step = function (x) {   // one touch on a marked place does the step
+PH.step = function (x) {   // one touch on a marked place does the step; then all plans lie open again
+  PH.pk = null;
   if (x.k === 'attack') { T2.play(x.m, x.m.a === 'sortie' ? null : { to: x.to, from: x.from }); return; }   // the plan already says the odds and the price
-  PH.rest = x.k === 'march' && x.u ? { from: x.from, to: x.to, u: JSON.stringify(x.u) } : null; if (x.k === 'card') { T2.sfx('card'); T2.cardZoom(x.c); return; }
+  PH.rest = x.k === 'march' && x.u ? { from: x.from, to: x.to, u: JSON.stringify(x.u) } : null; if (x.k === 'card') { if (!/\. \S/.test(CARD[x.c].text)) { T2.play(x.m); return; } T2.sfx('card'); T2.cardZoom(x.c); return; }
   T2.play(x.m, x.k === 'march' ? { from: x.from, to: x.to } : null);
 };
 PH.planChips = function () {
   var on = PH.plan(); return PH.plans().map(function (p) { var x = p.steps[0]; return { id: 'pl' + p.k, t: p.t, s: p.gain, r: p.risk, on: !!on && on.k === p.k, pl: 1, go: function () { PH.pk = PH.pk === p.k ? null : p.k; T2.sfx('lift'); render(); } }; });
 };
-PH.DO = { walk: 'Walk one step', hide: 'Hide it now', march: 'March', attack: 'Strike', raise: 'Raise troops', levy: 'Send the envoy', card: 'Look at the card', hero: 'Call now', hunt: 'Fly there', draw: 'Draw' };
+PH.DO = { walk: 'Walk one step', hide: 'Hide it now', march: 'March', attack: 'Strike', raise: 'Raise troops', levy: 'Send the envoy', card: 'Play it', hero: 'Call now', hunt: 'Fly there', draw: 'Draw' };
 PH.askAtk = function (m, rid, from) {   // an attack is the one thing asked twice: it cannot be taken back
   var o = WAR.odds(G, T2.me(), m.a === 'sortie' ? rid : from || m.from, rid), pc = WAR.pc(o.p), wall = controller(G, rid) !== T2.me() && /^(city|fort)$/.test(REG[rid].set);
   PH.pick = { id: 'atk' + rid, o: { t: 'Attack ' + rn(rid) + (from && from !== rid ? ' from ' + rn(from) : '') + '?', cta: 'Attack', s: (o.siege ? 'This storm takes it ' : 'You win ') + pc, y: 'Your ' + o.ua + ' against ' + o.ud + '. You would lose about ' + Math.round(o.la) + '. ' + (o.siege ? 'Behind the walls: only a 6 hits them.' : wall ? 'City walls: you hit on 6 first, then on 5.' : o.walls ? 'They may fall back behind the walls.' : '5 or 6 hits.'), atk: 1, rids: [rid], from: from && from !== rid ? [from] : [], go: function () { T2.play(m, m.t === 'die' && m.a !== 'sortie' ? { to: rid, from: from } : null); } } };
   T2.sfx('lift'); render();
 };
 PH.hint = function () { var h = null; try { h = WAR.hint(G, validMoves(G).filter(function (m) { return m.t === 'die' && T2.inPlayMove(m); })); } catch (e) { } if (!h) return; PH.plans(); PH.adv = h.t; if (h.rid && REG[h.rid]) { T2.rings = {}; T2.rings[h.rid] = Date.now() + 2600; PH.look([h.rid], .6); } T2.sfx('card'); render(); };
+PH.brink = function () {   // the war hangs on this round: city points count when the round ends
+  if (!G || G.scn || G.phase !== 'act') return ''; var me = T2.me(), rv = other(me); if (vpOf(G, rv) >= VPWIN[rv]) return T2.rival() + ' has ' + vpOf(G, rv) + ' points. Take one back before the round ends, or you lose.';
+  return vpOf(G, me) >= VPWIN[me] ? 'You have ' + vpOf(G, me) + ' points. Hold them until the round ends and you win.' : '';
+};
 PH.foe = function () { return G && G.plan && G.plan[other(T2.me())] && !FG.on() && !G.scn ? G.plan[other(T2.me())].k : ''; };
 PH.foeWin = function () {   // what he is after, how near he is, how to spoil it
   var k = PH.foe(), me = T2.me(), rv = other(me), th = WAR.threats(G, me)[0], t = '<h3>' + T2.esc(WAR.PLAN_TEXT[k] || T2.rival()) + '</h3>', s = '';
@@ -174,7 +179,8 @@ PH.chips = function () {
   if (PH.pick) { var o = PH.pick.o; add({ id: 'do', t: o.cta, s: o.s, gold: 1, atk: 1, go: function () { PH.pick = null; o.go(); } }); add({ id: 'no', t: 'Not this one', quiet: 1, go: function () { PH.pick = null; T2.sfx('knock'); render(); } }); return out; }
   if (T2.split) return T2.split.map(function (m) { var k = units(m.u), all = units(G.A[m.from]), rest = all - k; return { id: 'sp' + k, t: rest ? k + ' of ' + all + ' march' : 'All ' + all + ' march', s: rest ? rest + (rest === 1 ? ' stays' : ' stay') + ' in ' + rn(m.from) : rn(m.from) + (REG[m.from].set ? ' is left empty' : ' is free again'), gold: !rest, go: function () { T2.play(m); } }; });
   if (G.phase === 'company' && !p) {
-    validMoves(G).forEach(function (m) { if (m.t === 'cdone') add({ id: 'cdone', t: 'Roll your dice', s: G.F.hid || G.F.road >= 0 ? 'The relic stays where it is' : '', gold: 1, go: function () { PH.rollNow = G.turn; T2.play(m); } }); else if (m.t === 'road') add(PH.of(m, 'Enter the Furnace Road', 'Hunted at every one of its 5 steps')); });
+    validMoves(G).forEach(function (m) { if (m.t === 'cdone') add({ id: 'cdone', t: 'Roll your dice', s: G.F.hid || G.F.road >= 0 ? 'The relic stays where it is' : '', gold: 1, go: function () { PH.rollNow = G.turn; T2.play(m); } }); else if (m.t === 'road') add(PH.of(m, 'Enter the Furnace Road', 'Five steps left, a tile is drawn at each', { gold: 1 })); });
+    var gt = me === 'D' && validMoves(G).filter(function (m) { return m.t === 'declare' && gateDist(m.to) === 0; })[0]; if (gt) out.unshift({ id: 'gate', t: 'Enter the Furnace Road', s: 'Five steps left, a tile is drawn at each', gold: 1, go: function () { PH.toRoad = G.turn; T2.play(gt); } });
     if (Object.keys(tg.r).length && G.F.taint > 0) { var h = Object.keys(tg.r).filter(function (r) { return dawnHold(G, r); }).sort(function (a, b) { return gateDist(a) - gateDist(b); })[0]; if (h) add(PH.of(tg.r[h][0].m, 'Rest in ' + rn(h), 'Heals 1 corruption, the Watch sees where', { rid: h })); }
     return out;
   }
@@ -225,7 +231,7 @@ PH.say = function (old) {
   if (G.phase === 'company') return Object.keys(tg.r || {}).length ? 'Roll, or rest the relic in a lit place' : 'Turn ' + G.turn + ': roll your dice';
   if (G.phase === 'hunt') return old.call(T2);
   if (T2.lamp) return 'The lamp turns ' + (T2.sel >= 0 ? 'this die' : 'your weakest die') + ' into:';
-  if (T2.fateOk() && T2.sel < 0) return 'A fate card lies here: tap it'; if (T2.sel < 0) { n = TW.left(T2.me()); var pn = PH.plan(); return pn ? pn.t : n ? (PH.wide() ? 'Your move: a plan, or any die. ' : 'Your move, ') + n + (n === 1 ? ' die left' : ' dice left') : 'No dice left'; }
+  if (T2.fateOk() && T2.sel < 0) return 'A fate card lies here: tap it'; if (T2.sel < 0) { n = TW.left(T2.me()); var pn = PH.plan(); return pn ? pn.t : n ? 'Your move, ' + n + (n === 1 ? ' die left' : ' dice left') : 'No dice left'; }
   if (T2.from) return Object.keys(tg.r).some(function (r) { return tg.r[r][0].kind === 'atk'; }) ? 'From ' + rn(T2.from) + ': gold is a march, red an attack' : 'From ' + rn(T2.from) + ': tap where to march';
   w = DICE.word(T2.as && T2.as !== 'W' ? T2.as : G.dice[T2.me()][T2.sel]); if (tg.faces && !T2.as) return 'Which die shall it be?';
   k = { army: 'tap a lit army', raise: 'tap a lit city', nation: 'tap a lit capital', hero: 'tap a lit hero', call: 'tap a lit place' }[tg.kind];
@@ -244,7 +250,7 @@ PH.why = function () {   // the line of reason: what my best aim is, or what the
   if (G.phase === 'company' && G.turn === 1 && !G.scn) return T2.me() === 'D' ? 'You are the Empire. Carry the relic to the Furnace, or take cities worth 4 points.' : 'You are the Night Court. Corrupt the relic to 12, or take cities worth 10 points.';
   if (G.phase === 'company' && G.turn === 1 && G.scn && G.scn.goal) return (window.ARC && ARC.goalLine && ARC.goalLine(G)) || G.scn.goal.text;
   if (G.phase === 'company') return G.F.prog ? 'Resting puts the relic there for real. It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen.' : 'Your dice come back every turn. The rival first sends some to hunt the relic.';
-  if (TW.mine()) { if (PH.adv && T2.sel < 0) return PH.adv; var pn = PH.plan(); return pn ? 'Touch the marked place, or the plan itself. Any other die is still free.' : ''; } return '';
+  if (TW.mine()) { if (PH.adv && T2.sel < 0) return PH.adv; var pn = PH.plan(), end = PH.brink(), me0 = T2.me(); if (!pn && T2.sel < 0 && me0 === 'D' && G.F.road < 0 && gateDist(G.F.loc) - G.F.prog <= 0 && !end) end = 'The relic is at the gate. Next round it can enter the Furnace Road.'; if (!pn && end && T2.sel < 0) return end; return pn ? 'Touch the marked place, or the plan itself. Any other die is still free.' : ''; } return '';
 };
 // ---------------------------------------------------------------- where the relic really stands: what each place keeps of the road
 PH.road = function (rid) { var d0 = gateDist('lanternvale'); return Math.max(0, d0 - gateDist(rid)); };
@@ -305,6 +311,8 @@ PH.paint = function () {
   var cup = document.getElementById('t2cup'); if (cup && T2.huntNow()) { var hn = T2.huntN(); cup.textContent = hn ? 'Hunt with ' + hn + (hn === 1 ? ' die' : ' dice') : 'Send no dice'; }
   var pp = !PH.pick && !DIR.cur && PH.plan(), mk = PH.pick ? PH.pick.o : pp ? { plan: 1, rids: pp.steps[0].to && REG[pp.steps[0].to] ? [pp.steps[0].to] : [], from: pp.steps[0].from && pp.steps[0].from !== pp.steps[0].to ? [pp.steps[0].from] : [], atk: pp.steps[0].k === 'attack' } : T2.split && T2.split.length ? { rids: [T2.split[0].to], from: [T2.split[0].from] } : DIR.cur ? PH.shotMk : G.pend && G.pend.h === 'battle' ? { rids: [G.pend.d.to], from: REG[G.pend.d.from] && G.pend.d.from !== G.pend.d.to ? [G.pend.d.from] : [], atk: 1 } : null;
   document.body.classList.toggle('phpick', !!mk && !DIR.cur && !mk.plan); PH.mark(mk); PH.trace(); PH.danger(); PH.voice(); PH.plate();
+  if (PH.toRoad === G.turn && G.phase === 'company' && !G.pend && !DIR.busy() && !SIMPLE.pending) { var rm = validMoves(G).filter(function (q) { return q.t === 'road'; })[0]; if (rm) { PH.toRoad = 0; setTimeout(function () { T2.play(rm); }, 30); } }   // to the gate and onto the road is one order
+  if (G.pend && G.pend.h === 'discard' && T2.myTurn() && !DIR.busy() && !SIMPLE.pending && PH.zx !== st && Object.keys((T2.tg || {}).card || {}).length && !document.querySelector('#t2zoom .phcard')) { PH.handWin(Object.keys((T2.tg || {}).card || {})); }   // one card too many: my hand lies open at once
 };
 PH.size = function () { var sh = document.getElementById('phSheet'); if (!sh) return; if (!sh._ro) { sh._ro = 1; try { new ResizeObserver(PH.size).observe(sh); } catch (e) { } } document.body.style.setProperty('--shh', Math.round(sh.offsetHeight) + 'px'); };
 PH.tok = function (c, cls) { return '<i class="ht ' + (cls || '') + '">' + ico(CHARS[c].icon, 'currentColor', 20) + '</i>'; };

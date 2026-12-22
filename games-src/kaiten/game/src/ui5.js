@@ -41,7 +41,12 @@ function buildRules() {
     'Twin Sticks: your two dishes are put down in the best order automatically (Fire Paste first, then the best nigiri). You cannot choose the order.',
     'A nigiri goes on your oldest unused Fire Paste. All pastes triple the same, so the score never changes.',
     'A tie for fewest Custard Cups splits the 6-point loss, rounded down.',
-    'Story mode adds a twist to some boss meals (a head start or extra roll icons). Quick games never use twists.'].map(t => h('li', t))));
+    'In story mode some rivals have a favourite dish and chase it. Nobody starts with extra points, cups or icons.'].map(t => h('li', t))));
+  sec('Two more ways to play', h('ul', ...[
+    'Hands go the other way in round 2: hands pass to the left in rounds 1 and 3 and to the right in round 2.',
+    'A third table for two diners: deal three hands of 9. The third hand is a face-down pile. In turn, one diner draws its top card, serves himself one dish and the third table one dish. Then the two of you swap hands.',
+    'The rules do not say how the third table scores. Our reading: it counts in the roll and Custard races like a third diner, never uses Twin Sticks and cannot win.'].map(t => h('li', t))));
+  sec('What is ours', h('p', 'Every card, number and rule of the box is in. Names, pictures, texts and the story are ours.'));
   return root;
 }
 const kkIc = n => { const i = new Image(); i.className = 'kki'; i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.onerror = () => i.remove(); i.src = 'media/icon-' + n + '.webp'; return i; };   // painted counter icon; removes itself when the file is missing
@@ -145,6 +150,9 @@ function setupEl() {
     ph ? h('div.cfghead', h('b', 'Configure the table'), h('button.btn', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null,
     h('div.seg', h('span.lbl', 'Table for'), [2, 3, 4, 5].map(v => h('button.chipb' + (o.np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': o.np === v ? 'true' : 'false' }, v))),
     h('div.dgrid', [1, 2, 3, 4].map(c => dinerCard(c, o))),
+    h('div.variants', h('button.chipb' + (o.alt ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'alt', 'data-v': o.alt ? 0 : 1, type: 'button', 'aria-pressed': o.alt ? 'true' : 'false' }, 'Hands go the other way in round 2'),
+      o.np === 2 ? h('button.chipb' + (o.dummy ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'dummy', 'data-v': o.dummy ? 0 : 1, type: 'button', 'aria-pressed': o.dummy ? 'true' : 'false' }, 'A third table for two diners') : null,
+      o.np === 2 && o.dummy ? h('p.sm', 'Three hands of 9. In turn, one of you draws from the third hand and also serves the third table.') : null),
     ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
   const n = o.np - 1;
   // until a first meal is finished, the guided game is the big button

@@ -7,6 +7,8 @@ const QINFO = {
   bribe: ['Rat Bribe', (p, d) => 'Rat back up to ' + d.max + ', rubies each'],
   bounty: ['Rat Bounty', p => 'Take a 4-chip or points'],
   fork: ['Fork in the Road', () => 'Droplet +2, or a Dusk Sigh'],
+  tube: ['A droplet step', (p, d) => d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
+  tubep: ['A droplet step', (p, d) => d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   haggle: ['Haggler\'s Hour', () => 'Swap one chip for a higher one'],
   crow: ['Wren Feather: pick one', () => 'Place one as your next chip'],
   peek: ['Peek and Pick', () => 'Place one chip, or none'],
@@ -24,10 +26,11 @@ const QINFO = {
   shop: ['The fair stalls', (p, d) => 'Buy up to 2 chips'],
   ruby: ['Rubies', () => 'Rubies: move droplet +1']
 };
-const EVAL_Q = { gift: 1, g2: 1, g4: 1, p1: 1, g3: 1, p2: 1, p4: 1, de: 1, shop: 1, ruby: 1 };
+const EVAL_Q = { tube: 1, gift: 1, g2: 1, g4: 1, p1: 1, g3: 1, p2: 1, p4: 1, de: 1, shop: 1, ruby: 1 };
 function qKeys(m, p) {   // chips to show on an option button
   const out = [];
   if (m.items) m.items.forEach(k => out.push(k));
+  else if (m.k && /^tube/.test(m.t)) D.TUBES.slice(p.tube + 1, p.tube + 1 + m.k).forEach(k => { if (/^[A-Z]/.test(k)) out.push(k); });
   else if (m.o && /^[A-Z][1-4]$/.test(m.o)) out.push(m.o);
   else if (m.to) out.push(m.to);
   else if (typeof m.idx === 'number' && m.idx >= 0 && p.hold[m.idx] && p.hold[m.idx].c) out.push(p.hold[m.idx].c + p.hold[m.idx].v);
@@ -98,7 +101,18 @@ function renderMe() {
   if (lim !== D.limit) { const g = me.querySelector('.gauge'); if (g) { g.classList.add('chg'); g.title = limitNote(p) + ': ' + ws + ' white now'; } }
   if (sp != null && !document.documentElement.classList.contains('ph')) me.append(h('span.st', { title: 'Where you would score now' }, 'Space ' + sp + ': ' + D.COINS[sp] + ' coins, ' + D.VP[sp] + ' VP' + (D.RUBY[sp] ? ' + ruby' : '')));
 }
+// the test tubes: 12 rewards on a rack, the tube droplet in its glass; lit = how many glasses the steps in hand can reach
+function tubesEl(p, lit) {
+  const pic = r => !r ? '' : r === 'ruby' ? ico('ruby', 18) : r.slice(0, 2) === 'vp' ? '<b>' + r[2] + '</b>' : chipHTML(r, 22);
+  return h('button.tubes', { type: 'button', 'data-a': 'tubes', 'aria-label': 'Test tubes: droplet in glass ' + p.tube + ' of 12' + (p.tube < 12 ? ', next: ' + CF.tubeText(D.TUBES[p.tube + 1]) : '') }, D.TUBES.map((r, i) =>
+    h('span.tb' + (i < p.tube ? '.past' : i === p.tube ? '.here' : i <= p.tube + (lit || 0) ? '.lit' : '') + (r.slice(0, 2) === 'vp' ? '.pt' : ''), { html: i === p.tube ? ico('drop', 20) : pic(r) })));
+}
+function renderTubes() {
+  let e = $('#tubes'); const on = G.opts && G.opts.tubes; if (!on) { if (e) e.remove(); return; }
+  if (!e) { e = h('div#tubes'); $('#me').after(e); } const p = G.players[focusSeat()]; e.innerHTML = ''; e.appendChild(tubesEl(p, p.q && /^tube/.test(p.q.h) ? p.q.d.max : 0));
+}
 function renderStage() {
+  renderTubes();
   const f = focusSeat(), p = G.players[f], cp = $('#cpot'); if (!cp) return;
   const sig = JSON.stringify([f, p.pot.map(c => c.i + ':' + c.pos), p.droplet, p.rat, p.boom, G.phase === 'brew' ? 1 : 0]);
   if (UI.potSig !== sig) { UI.potSig = sig; cp.innerHTML = KIT.potSVG(potOpts(p, false)); cp.setAttribute('aria-label', (f === viewSeat() ? 'Your' : p.name + '\'s') + ' cauldron: ' + p.pot.length + ' chips'); }
@@ -166,6 +180,7 @@ function renderQ(p, legal, qb) {
   const fromCard = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1 }[q.h];
   qb.append(h('div.qt', fromCard && G.fcard ? fortImg(D.FORTUNE.find(x => x.id === G.fcard) || { id: G.fcard }, 'qfimg') : null, h('b', info[0]), h('div.qx', info[1](p, q.d))));
   if (p.hold.length && p.hold[0] && p.hold[0].c) qb.append(h('div.hold', { 'data-priv': p.seat }, p.hold.map((c, i) => h('span.cb', chipN(c.c + c.v, 34)))));
+  if (q.h === 'tubep') qb.append(tubesEl(p, q.d.max));
   const opts = h('div.opts' + (legal.length > 3 ? '.g2' : ''));
   legal.forEach(m => opts.appendChild(moveBtn(m, p)));
   qb.append(opts);
