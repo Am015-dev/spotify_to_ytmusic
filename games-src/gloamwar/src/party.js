@@ -8,6 +8,7 @@ function mpOther(G, s) { return mpSeats(G, s).filter(function (x) { return x !==
 function mpSeatOf(G, k) { if (!NATIONS[k]) return MPCHAR[k] || null; var s = natSide(k); return s === 'D' && G.mp.n === 3 ? 'D1' : s + MPNAT[k]; }
 function mpOwns(G, seat, c) { return (G.mp.own[c] || G.mp.lead[CARD[c].deck[0]]) === seat; }
 function mpHand(G, seat) { return G.hand[seat[0]].filter(function (c) { return mpOwns(G, seat, c); }); }
+function handOf(G, s) { return G.mp && G.mp.me && G.mp.me[0] === s ? mpHand(G, G.mp.me) : G.hand[s] || []; }   // the cards the person at the screen may see
 function mpLimit(G, seat) { return mpSeats(G, seat[0]).length > 1 ? 4 : 6; }
 function mpLead(G, a) {   // who leads an army: more units, then more elites, then the leading player
   var s = armySide(a || {}), t = {}; if (!s) return null; var se = mpSeats(G, s); if (se.length < 2) return se[0]; se.forEach(function (x) { t[x] = [0, 0]; });

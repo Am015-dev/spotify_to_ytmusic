@@ -327,9 +327,8 @@
      "what": "Tokens of the leading player (three and four players)",
      "published": 2,
      "ours": 2,
-     "state": "part",
-     "source": "BOOK",
-     "note": "In the rules; not yet on the page"
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -1554,10 +1553,9 @@
     {
      "what": "Walls of the fallen stronghold",
      "published": 1,
-     "ours": 0,
-     "state": "part",
-     "source": "BOOK",
-     "note": "Works in the rules; not yet drawn on the page"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "City tiles (choice)",
