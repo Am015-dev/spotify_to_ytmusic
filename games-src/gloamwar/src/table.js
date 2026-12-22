@@ -79,6 +79,7 @@ TB.defs = function () {   // one <g> per figure in the map's <defs>, used by eve
     var u = TB.slotUrl('fig-' + k), b = SLOTBOX[k] || [-20, -60, 40, 60];
     h += '<g id="fg-' + k + '"><ellipse cx="' + (b[2] * .18).toFixed(1) + '" cy="1" rx="' + (b[2] * .5).toFixed(1) + '" ry="' + (b[2] * .17).toFixed(1) + '" fill="#140a04" opacity=".55"/>' + (u ? '<image href="' + u + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMax meet"/>' : FIGS[k]) + '</g>';
   });
+  if (window.PC && PC.leaders) h += PC.leaders();
   d.innerHTML = h;
 };
 TB.probe = function () {   // a listed slot whose file fails to load falls back to the drawn figure
@@ -127,7 +128,7 @@ charBadges = function (G, rid, list) {   // heroes and minions: the same standee
   list.forEach(function (c, i) {
     var d = CHARS[c], sd = d.side === 'G' ? 'G' : 'D', x = r0.x - 30 + (i % 3) * 30, y = r0.y - 14 - Math.floor(i / 3) * 30;
     s += '<g class="tok ch tbf" data-rid="' + rid + '" data-tap="c:' + c + '" transform="translate(' + x + ',' + y + ')"><circle class="hit" cy="-14" r="30"/><g class="tc ' + (sd === 'G' ? 'ico-minion' : 'ico-hero') + '"><g class="figs" transform="scale(.8)">' + TB.base(SIDECOL[sd]) +
-      '<g class="fig f-lead"><g class="up"><g class="br"><use href="#fg-' + (sd === 'G' ? 'minion' : 'hero') + '" style="color:' + (sd === 'G' ? '#8a1c1c' : '#e9e4d6') + '"/></g></g></g>' + TB.plq(sd, icoPath(d.icon, 0, 0, 18, '#fff')) + '</g></g></g>';
+      '<g class="fig f-lead"><g class="up"><g class="br"><use href="#fg-' + (window.PC && PC.leader && PC.leader(c) || (sd === 'G' ? 'minion' : 'hero')) + '" style="color:' + (sd === 'G' ? '#8a1c1c' : '#e9e4d6') + '"/></g></g></g>' + TB.plq(sd, icoPath(d.icon, 0, 0, 18, '#fff')) + '</g></g></g>';
   });
   return s;
 };
@@ -234,7 +235,7 @@ TB.capture = function (rid, delay) {   // a new flag goes up, smoke rises from t
   }, delay);
 };
 // every event list the game plays is queued; the next map render turns it into motion (the state is already applied by then)
-if (window.playEvents) { var _tbPE = playEvents; playEvents = function (evs) { try { if (evs && evs.length) TB.q = TB.q.concat(evs.filter(function (e) { return e.k === 'move' || e.k === 'capture' || e.k === 'battle'; })).slice(-12); } catch (e) { } return _tbPE.apply(this, arguments); }; }
+if (window.playEvents) { var _tbPE = playEvents; playEvents = function (evs) { if (window.PC && PC.moment && evs) evs.forEach(PC.moment); try { if (evs && evs.length) TB.q = TB.q.concat(evs.filter(function (e) { return e.k === 'move' || e.k === 'capture' || e.k === 'battle'; })).slice(-12); } catch (e) { } return _tbPE.apply(this, arguments); }; }
 // ---------------------------------------------------------------- the table: tilt, ribbons, long-press counts, Flat toggle
 TB.ANG = function () { return innerWidth < 900 ? 34 : 38; };
 TB.setTilt = function () {

@@ -428,6 +428,8 @@
   var PN = {}; D.ORDER.forEach(function (id) { var c = D.CARDS[id]; if (c.type === 'P') [c.ops, (c.up || {}).o || []].forEach(function (a) { a.forEach(function (o) { if (o[0] === 'power') PN[o[1]] = c.name; }); }); });   // the card a power in play came from
   var STN = { str: 'Strength', vuln: 'Vulnerable', weak: 'Weak', poison: 'Poison' };
   var STS = { str: function (n) { return '+' + n + ' damage per hit.'; }, vuln: function () { return 'hits of the next attack deal double. Each attack uses one up.'; }, weak: function () { return 'its hits deal 1 less. Each attack uses one up.'; }, poison: function (n) { return 'loses ' + n * D.SCALE + ' HP each turn.'; } };
+  // a Power that works once a turn: its chip is a button while it can be used
+  function powChip(k) { var m = E.validMoves().filter(function (x) { return x.t === 'pw' && x.k === k; })[0], n = PN[k]; if (!m || !(G().hs[G().b.cur] || { pw: {} }).pw[k]) return h('span', 'pwc', n); var b = on(h('button', 'pwc', 'Use ' + n), function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); if (UI.busy) return; UI.lastCard = n; E.performMove(m); if (G().scr !== 'battle') return finishLook(); render(); }); b.type = 'button'; b.setAttribute('data-pw', k); return b; }
   function stParts(o) { return Object.keys(STN).filter(function (k) { return o.st[k]; }).map(function (k) { return { k: k, s: 'st-' + k, say: STN[k] + ' ' + STV(k, o.st[k]) + ': ' + STS[k](o.st[k]) }; }); }
   // Strength and Poison are stored as token counts; the player reads them in HP units (count x SCALE)
   var STV = function (k, n) { return k === 'str' || k === 'poison' ? n * D.SCALE : n; };
@@ -470,7 +472,7 @@
     if (hh.k === 'a' && hh.orbs.length) { var ob = h('div', 'orbs'); hh.orbs.forEach(function (o) { var ox = h('div', 'orb ' + o.k, o.k === 'D' ? String(E.dark(hh)) : ''); ox.appendChild(A('orb-' + o.k, '', { noph: 1, cls: 'orbart' })); ob.appendChild(ox); }); p.appendChild(ob); }
     var bar = hpBox(hh, 1);
     p.appendChild(h('div', 'nm', H.name.split(' ')[0])); p.appendChild(bar); p.appendChild(stChips(hh, 1));
-    var pw = Object.keys(hh.pw); if (pw.length) p.appendChild(h('div', 'stc', null, pw.filter(function (k) { return PN[k]; }).map(function (k) { return h('span', 'pwc', PN[k]); })));
+    var pw = Object.keys(hh.pw); if (pw.length) p.appendChild(h('div', 'stc', null, pw.filter(function (k) { return PN[k]; }).map(powChip)));
     var inc = incoming(g, i); if (inc > 0 && !hh.dead) { var net = Math.max(0, inc - hh.blk); p.appendChild(h('div', 'w4inc' + (net > 0 ? ' cut' : ''), net > 0 ? 'Incoming ' + net : 'All blocked')); }
     if (PV && (PV.blk[i] > 0 || PV.heal[i] > 0)) p.appendChild(h('div', 'w4hb', PV.blk[i] > 0 ? '+' + PV.blk[i] + ' block' : '+' + PV.heal[i] + ' HP'));
     return p;
@@ -527,7 +529,7 @@
       var inc = incoming(g, i); if (inc > 0 && !hh.dead) { var net = Math.max(0, inc - hh.blk); inf.appendChild(h('div', 'w4inc' + (net > 0 ? ' cut' : ''), net > 0 ? 'Incoming ' + net : 'Incoming ' + inc + ', blocked')); }
       if (PV && (PV.blk[i] > 0 || PV.heal[i] > 0)) p.appendChild(h('div', 'w4hb', PV.blk[i] > 0 ? '+' + PV.blk[i] + ' block' : '+' + PV.heal[i] + ' HP'));   // W420
       if (hh.k === 'a') { var ob = h('div', 'orbs'); hh.orbs.forEach(function (o) { var ox = h('div', 'orb ' + o.k, o.k === 'D' ? String(E.dark(hh)) : ''); ox.appendChild(A('orb-' + o.k, '', { noph: 1, cls: 'orbart' })); ob.appendChild(ox); }); inf.appendChild(ob); }
-      var pw = Object.keys(hh.pw); if (pw.length) inf.appendChild(h('div', 'stc', null, pw.filter(function (k) { return PN[k]; }).map(function (k) { return h('span', 'pwc', PN[k]); })));
+      var pw = Object.keys(hh.pw); if (pw.length) inf.appendChild(h('div', 'stc', null, pw.filter(function (k) { return PN[k]; }).map(powChip)));
       p.appendChild(inf); mid.appendChild(p);
     });
     var emax = Math.max(cur.en, E.maxEn(cur));
@@ -590,7 +592,7 @@
   }
   function throwShiv(i) { if (UI.busy) return; UI.lastCard = 'Shiv'; E.performMove({ t: 'shiv', e: i }); if (!G().hs[Math.max(0, (G().b || {}).cur || 0)].shiv) UI.sel = -1; if (G().scr !== 'battle') return finishLook(); render(); }
   // choices outside fights: which card to upgrade, remove or change, which of the cards on the table to take
-  function tdSay(g) { var t = g.td[0], w = g.hs.length > 1 ? D.H[g.hs[t.h].k].name.split(' ')[0] + ': ' : '', m = g.td.filter(function (x) { return x.k === t.k && x.h === t.h; }).length; return w + ({ card: 'take a card, or none.', rare: 'take a rare card, or none.', cless: 'take a colourless card, or none.', upg: 'upgrade a card' + (t.flt ? (t.flt === 'A' ? ' (Attack)' : ' (Skill)') : '') + '.', rem: 'remove a card.', xform: 'transform a card: the top reward card comes.' })[t.k] + (m > 1 ? ' ' + m + ' to go.' : ''); }
+  function tdSay(g) { var t = g.td[0], w = g.hs.length > 1 ? D.H[g.hs[t.h].k].name.split(' ')[0] + ': ' : '', m = g.td.filter(function (x) { return x.k === t.k && x.h === t.h; }).length; return w + ({ card: 'take a card, or none.', rare: 'take a rare card, or none.', cless: 'take a colourless card, or none.', upg: 'upgrade a card' + (t.flt ? (t.flt === 'A' ? ' (Attack)' : ' (Skill)') : '') + '.', rem: 'remove a card.', xform: 'transform a card: the top reward card comes.', give: 'choose the card you give away.' })[t.k] + (m > 1 ? ' ' + m + ' to go.' : ''); }
   function tdWin(g) {
     var t = g.td[0], hh = g.hs[t.h], ov, go = function (i) { E.performMove({ t: 'td', i: i }); UI.pickSel = -1; render(); };
     if (!t.ids) { ov = deckPicker(tdSay(g), t.h, function (c) { return E.tdOk(c); }, go, t.k === 'upg'); var x = ov.querySelector('.x'); if (x) x.remove(); } else { ov = h('div', 'ov'); ov.appendChild(h('h2', '', tdSay(g))); var pk = h('div', 'picks'); t.ids.forEach(function (id, i) { var c = cardEl({ id: id, u: t.up ? 1 : 0 }); c.setAttribute('data-td', i); on(c, function () { go(i); }); pk.appendChild(c); }); ov.appendChild(pk); }

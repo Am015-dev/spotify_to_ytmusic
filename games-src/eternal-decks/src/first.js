@@ -19,7 +19,7 @@
     if (on && F.aim() && !U.cap) bd.querySelectorAll('.starboard,.src,.rec .star,.plaque .star').forEach(function (e) { e.classList.add('aim'); });
   }
   function save() { if (F.stage) ls.set(KEY, JSON.stringify({ stage: F.stage, G: U.G, begin: F.begin, told: F.told, gemAt: F.gemAt, quiet: F.quiet })); }
-  function hooks() { U.allow = allow; U.line = line; U.felt = felt; U.onMove = onMove; U.onSettled = settled; U.onRender = dress; U.show = null; U.nosave = true; U.noAI = false; }
+  function hooks() { U.allow = allow; U.line = line; U.felt = felt; U.onMove = onMove; U.onSettled = settled; U.onRender = dress; U.show = null; U.nosave = true; }
   function off() { U.show = U.allow = U.line = U.felt = U.onMove = U.onSettled = U.onRender = null; F.stage = 0; F.card = null; F.undo = []; U.nosave = false; }
   function enter(n, G) {
     F.stage = n; F.card = null; F.undo = []; F.told = {}; F.gemAt = null; F.begin = ED.clone(G); F.base = G.woke.length; F.gems = G.woke.filter(function (w) { return w.gem; }).length;

@@ -47,7 +47,7 @@ function drawSheet(){const s=$('#sheet');const f=SHEETS[UI.sheet];if(!f)return;c
 function workIds(){const all=G.inv.board.concat(Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='personal'&&G.chars.some(c=>c.k===INVENTIONS[k].owner&&!c.dead)),Object.keys(SCENARIOS[G.scen].invs).filter(k=>k!=='cross'));return [...new Set(all)].filter(k=>!campIds().includes('b_'+k)&&(!has(k)||invReq(k).multi))}
 const invPic=k=>artOk('inv-'+k)?ART_DIR+'inv-'+k+'.webp':'media/icon-act-build.webp';
 const SHEETS={
-  menu:()=>['Menu',`<div class="menu"><button data-a="shutsheet">Continue</button><button data-open="rules">Rules</button><button data-a="lesson">First game (three days)</button><button data-open="settings">Settings</button><button data-a="new">New game</button><button data-a="leave">Leave</button></div>`],
+  menu:()=>['Menu',`<div class="menu"><button data-a="shutsheet">Continue</button><button data-open="rules">Rules</button><button data-a="lesson">First game (tips for three days)</button><button data-open="settings">Settings</button><button data-a="new">New game</button><button data-a="leave">Leave</button></div>`],
   rules:()=>['Rules',`<div class="bt"><button class="b2" data-open="cards">All cards</button>${G?'<button class="b2" data-open="log">What happened so far</button>':''}</div><div class="rules">${RULES_HTML}</div>`],
   log:()=>['What happened so far',`<ol class="log">${G.log.filter(MEANINGFUL).slice(0,200).map(l=>`<li class="${l.c}"><b>Day ${l.r}</b> ${esc(plain(l.t))}</li>`).join('')}</ol>`],
   cards:()=>['All cards',cardsHtml()],
@@ -79,7 +79,7 @@ function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getI
   const seg=(l,it)=>`<div class="qrow"><h3>${l}</h3><div class="seg">${it.map(([a,v,t,on])=>`<button class="sg ${on?'on':''}" data-${a}="${v}" aria-pressed="${!!on}">${esc(t)}</button>`).join('')}</div></div>`;
   return `<div class="box title ttl"><div class="tp"></div><h1>Shipwreck Isle</h1><p class="lede">You are washed ashore. Stay alive together until help comes.</p>
    ${saved?'<button class="b1" data-a="continue">Go on with the last game</button>':''}
-   <button class="${nf&&!saved?'b1':'b2'}" data-a="lesson">First game: learn it in three days</button>
+   <button class="${nf&&!saved?'b1':'b2'}" data-a="lesson">First game, with tips for three days</button>
    <button class="${!nf&&!saved?'b1':'b2'}" data-a="start">Play</button>
    <button class="lnk" data-a="opts" aria-expanded="${UI.opts}">${esc(SCENARIOS[o.scen].n)}, ${pl(o.chars.length,'castaway')}, ${MODES[o.diff].n.toLowerCase()}. Change</button>
    ${UI.opts?`<div class="ops"><div class="qrow"><h3>Which island</h3><div class="isles">${SCEN_ORDER.map((k,i)=>`<button class="${o.scen===k?'on':''}" data-scen="${k}" aria-pressed="${o.scen===k}"><img src="${GOALP[k]}" alt=""><b>${esc(SCENARIOS[k].n)}</b><small>${SCENARIOS[k].rounds} days${i?', harder':', start here'}</small></button>`).join('')}</div></div><p>${esc(GOAL1[o.scen])}</p>${seg('Castaways you lead',[1,2,3,4].map(n=>['np',n,String(n),o.chars.length===n]))}${seg('Rules',Object.keys(MODES).filter(k=>MODES[k].kind==null||o.scen==='marooned').map(k=>['diff',k,MODES[k].n,o.diff===k]))}<p>${esc(MODES[o.diff].x)}</p><button class="b1" data-a="start">Play this island</button>${onlineBlock()}</div>`:''}
@@ -106,7 +106,7 @@ function clearTable(){UI.modal=null;UI.overSeen=false;UI.hold=UI.open=UI.idea=nu
 function beginGame(){const s=UI.setup;clearTable();const all=s.chars.every(k=>s.ai[k]);if(!UI.cmpDef)setMode(s);const m=UI.cmpDef?null:MODES[s.diff],kind=m&&m.kind!=null;
   UI.recBusy=1;try{newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:s.friday,dog:s.dog,items:s.items,diff:kind?'easy':s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist}:null,noIntro:true});if(kind)kindDeal(m.kind);if(m)G.modeK=s.diff}finally{UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);   // day 1 begins at the plan: the picture told the story, nothing has happened yet
   UI.modal='intro';renderModal();refresh();page('isle')}
-// the first game: Marooned, Carpenter and Cook and Friday; day 1 three jobs, day 2 weather, day 3 building, then the full game goes on
+// the first game: Marooned, Carpenter and Cook and Friday, the whole camp and island from the first second; day 1 explains the aim and the pawns, day 2 the rain, day 3 the shelter, then the tips stop
 function firstGame(){UI.cmpDef=null;clearTable();const keep=DEFSEED;DEFSEED=7;UI.recBusy=1;try{newGame({scen:'marooned',chars:['carpenter','cook'],humans:[true,true],mode:'solo',friday:true,dog:false,items:0,diff:'easy',noIntro:true,tutorial:true});G.ev.threat=[null,'crates'];G.first3=1;G.lesson=1}finally{DEFSEED=keep;UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);
   try{localStorage.setItem('swi_first','1')}catch(e){}UI.modal='intro';renderModal();refresh();page('isle')}
 function retryGame(){const o=G,s=UI.setup,old=DEFSEED;s.scen=o.scen;s.chars=o.chars.filter(c=>!c.npc).map(c=>c.k);if(!UI.cmpDef)s.diff=o.modeK||(o.learn?'kind':'standard');DEFSEED=o.seed;try{beginGame()}finally{DEFSEED=old}}
