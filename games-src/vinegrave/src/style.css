@@ -273,7 +273,7 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 #pawns{position:relative;align-items:flex-end}.camp{position:absolute;pointer-events:none}.pawn{position:relative}.pawn.gone,.pawn.gone:nth-child(n){background:none;height:auto;margin:0;cursor:default}
 /* the fan: every card at its own place, straight and higher when touched */
 #hand{display:block;position:relative;--cw:min(74px,calc((100% - 6px * (var(--n) - 1)) / var(--n)));--st:calc((100% - var(--cw)) / (var(--n) - 1));--tilt:1.1deg;--dip:1.5px}
-#hand .cd,#hand.many .cd{position:absolute;bottom:3px;width:var(--cw);left:calc((100% - var(--cw)) / 2 + var(--d) * var(--st));height:calc(100% - 9px);transform-origin:50% 160%;transform:translateY(calc(var(--d) * var(--d) * var(--dip))) rotate(calc(var(--d) * var(--tilt)));transition:transform .16s ease-out}
+#hand .cd,#hand.many .cd,#hand .slot{position:absolute;bottom:3px;width:var(--cw);left:calc((100% - var(--cw)) / 2 + var(--d) * var(--st));height:calc(100% - 9px);transform-origin:50% 160%;transform:translateY(calc(var(--d) * var(--d) * var(--dip))) rotate(calc(var(--d) * var(--tilt)));transition:transform .16s ease-out}
 #hand .cd.sel,#hand .cd.paying{transform:translateY(-9px);z-index:3}
 #hand .empty{position:absolute;inset:0;display:grid;place-items:center}
 /* what Do it all uses, and my choice of idol and gift */
@@ -311,7 +311,7 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
   #myres{grid-column:2/4;height:100%;align-items:center;gap:4px}.rc{flex:1 1 0;min-width:0;max-width:126px;height:100%;justify-content:center}.rc .bowl{height:100%;max-height:98px}.rc b{font-size:22px;min-width:26px;bottom:2px}
   #shr{grid-column:2}#deck{grid-column:3}.nic{width:clamp(38px,2.6vw,52px);height:46px}.shrs{gap:9px}.pile{height:50px}
   #hand{min-height:0;height:100%;margin-right:12px;--cw:min(clamp(120px,8.6vw,176px),calc(98% / var(--n)));--st:min(calc(var(--cw) * 1.03),calc((100% - var(--cw)) / (var(--n) - 1)));--tilt:1.7deg;--dip:2px}
-  #hand .cd,#hand.many .cd{bottom:10px;height:calc(100% - 8px)}#hand .cd:hover{transform:translateY(-12px);z-index:4}#hand .cd.sel,#hand .cd.paying{transform:translateY(-16px)}
+  #hand .cd,#hand.many .cd,#hand .slot{bottom:10px;height:calc(100% - 8px)}#hand .cd:hover{transform:translateY(-12px);z-index:4}#hand .cd.sel,#hand .cd.paying{transform:translateY(-16px)}
 }
 @media (min-width:760px) and (max-width:1699px){html:root body .gx-app .gx-dock{grid-template-columns:minmax(0,.86fr) clamp(390px,30vw,470px) minmax(0,1.1fr);gap:7px 14px}#aim .am .ic{width:28px;margin-left:0}#aim .am .an{font-size:14px;line-height:16px}#mat{padding:4px 8px 5px;gap:0 8px}.gotc:not(:last-child){display:none}#hand.many .cd{padding:6px 2px}#hand.many .cd .cn{letter-spacing:-.03em}#say,html:root body .tell #say{height:58px;min-height:58px}.tell #sayp{height:44px;width:30px}.gotc{width:42px;height:42px}html:root body .tell #prompt b{font-size:18px}html:root body .tell #prompt span{font-size:16px}#prompt,#prompt b{font-size:16px;line-height:1.1}.jp{padding:2px 7px 3px}.jp h4{line-height:22px;font-size:16px}.jp h4 .pw{width:14px;height:21px}#aim .am{column-gap:3px;grid-template-columns:28px auto}#aim .am .me{font-size:19px;min-width:0}.nic{height:40px}.nic .pi{height:32px}.rc b{font-size:18px;min-width:21px}}
 
@@ -347,3 +347,5 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 #prompt .g{margin-right:5px;color:var(--ink)}#prompt .g .ic{width:19px;height:19px}#prompt .g b{font-size:inherit!important}
 @media (max-width:759px){#prompt{letter-spacing:-.02em}#prompt .g{line-height:15px;margin-right:3px}#prompt .g .ic{width:16px;height:16px}#pacts{gap:3px}}
 @media (max-width:390px){#prompt{font-size:14px;line-height:1.02}#prompt b{font-size:14px}}
+#hand .slot{border-radius:10px;border:2px dashed rgba(255,226,170,.34);background:rgba(45,22,6,.2);box-shadow:inset 0 3px 8px rgba(30,14,2,.35);pointer-events:none}
+@media (max-width:759px){#extra.lots{flex-wrap:wrap-reverse;align-content:flex-start;gap:1px 0}#extra.lots .fnd{flex:0 0 25%;width:25%;height:33px}#extra.lots .fnd .pi,#extra.lots .fnd.tv .ic{width:100%;height:33px}#extra.heaps .fnd{flex-basis:20%;width:20%}}
