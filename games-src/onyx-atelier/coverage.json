@@ -1,0 +1,1087 @@
+{
+ "slug": "onyx-atelier",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2022,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Goal tile showing the three ways to win",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js 'win text: 20 points, 10 crowns, 10 points in one colour'"
+    },
+    {
+     "what": "Jewel cards",
+     "published": 67,
+     "ours": 67,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js '67 jewels: 30 / 24 / 13'"
+    },
+    {
+     "what": "Cost, bonus, points, crowns and power of each single jewel",
+     "published": 67,
+     "ours": 67,
+     "state": "part",
+     "source": "LIST",
+     "note": "second public list of all 67 cards compared once by script on 22 Dec: no difference in level, bonus, cost, points, crowns or power; rules-test.js checks only the totals, not card by card"
+    },
+    {
+     "what": "Level 1 jewels (Rings)",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '67 jewels: 30 / 24 / 13'"
+    },
+    {
+     "what": "Level 2 jewels (Brooches)",
+     "published": 24,
+     "ours": 24,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '67 jewels: 30 / 24 / 13'"
+    },
+    {
+     "what": "Level 3 jewels (Tiaras)",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '67 jewels: 30 / 24 / 13'"
+    },
+    {
+     "what": "Jewels with a one-colour bonus (11 in each of 5 colours, the double ones included)",
+     "published": 55,
+     "ours": 55,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '11 jewels of each colour'"
+    },
+    {
+     "what": "Jewels whose bonus copies a colour",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '9 matching jewels, 3 with no colour'"
+    },
+    {
+     "what": "Jewels with no bonus",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '9 matching jewels, 3 with no colour'"
+    },
+    {
+     "what": "Jewels with a double bonus",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '5 jewels give a double bonus'"
+    },
+    {
+     "what": "Power: another turn",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js 'powers: 6 encore, 5 polish, 5 favour, 5 pinch'"
+    },
+    {
+     "what": "Power: take a token of the card colour",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js 'powers: 6 encore, 5 polish, 5 favour, 5 pinch'"
+    },
+    {
+     "what": "Power: take a Favour",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js 'powers: 6 encore, 5 polish, 5 favour, 5 pinch'"
+    },
+    {
+     "what": "Power: take a token from the rival",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js 'powers: 6 encore, 5 polish, 5 favour, 5 pinch'"
+    },
+    {
+     "what": "Points printed on all jewels",
+     "published": 92,
+     "ours": 92,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js 'all jewels: 92 points, 28 crowns'"
+    },
+    {
+     "what": "Crowns printed on all jewels",
+     "published": 28,
+     "ours": 28,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js 'all jewels: 92 points, 28 crowns'"
+    },
+    {
+     "what": "Patron cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js '4 patrons on show'"
+    },
+    {
+     "what": "Token bag",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js 'setup: all 25 tokens on the board'"
+    },
+    {
+     "what": "Favour scrolls",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "note": "3 in all; checkInvariants in engine.js after every move of the test games"
+    },
+    {
+     "what": "Gem tokens (4 of each of 5 colours)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js 'tokens: 4 of each gem, 2 pearls, 3 gold'"
+    },
+    {
+     "what": "Pearl tokens",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js 'tokens: 4 of each gem, 2 pearls, 3 gold'"
+    },
+    {
+     "what": "Gold tokens",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js 'tokens: 4 of each gem, 2 pearls, 3 gold'"
+    },
+    {
+     "what": "Token board (5 x 5 with a printed spiral)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js 'refill spiral covers 25 spaces from the centre'; the book's board picture shows the same spiral as ours turned a quarter, which does not change play"
+    },
+    {
+     "what": "Player aid sheet (our rules panel)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js 'Rules panel uses every shared rule sentence'"
+    },
+    {
+     "what": "Players",
+     "published": 2,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "one person against the computer only; no two people on one device"
+    },
+    {
+     "what": "Patron: 3 points, no power",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch'"
+    },
+    {
+     "what": "Patron: 2 points and another turn",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch'"
+    },
+    {
+     "what": "Patron: 2 points and a Favour",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch'"
+    },
+    {
+     "what": "Patron: 2 points and take a token from the rival",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch'"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: three jewel decks shuffled separately",
+     "state": "in",
+     "test": "rules-test.js: 'decks hold the rest'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: face up 3 of level 3, 4 of level 2, 5 of level 1",
+     "state": "in",
+     "test": "rules-test.js: 'pyramid 5 / 4 / 3'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: all 25 tokens placed at random from the centre along the spiral",
+     "state": "in",
+     "test": "rules-test.js: 'setup: all 25 tokens on the board'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: 3 Favours above the board, 4 patrons below",
+     "state": "in",
+     "test": "rules-test.js: '4 patrons on show'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: first player at random",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ui.js newGame picks at random; no test"
+    },
+    {
+     "rule": "Set-up: the second player takes 1 Favour",
+     "state": "in",
+     "test": "rules-test.js: 'the second player starts with 1 Favour'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn: optional actions first (Favour, then refill), then exactly one mandatory action",
+     "state": "in",
+     "test": "rules-test.js: 'no Favour after a refill'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Favour: return one or more, take 1 gem or pearl each, never gold",
+     "state": "in",
+     "test": "rules-test.js: 'a Favour takes any one gem, never gold'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tokens a player holds are visible to the rival",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "shown in the rival strip (ui.js); no test"
+    },
+    {
+     "rule": "Refill: not with an empty bag",
+     "state": "in",
+     "test": "rules-test.js: 'empty bag: no refill'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Refill: bag mixed, empty spaces filled along the spiral until the bag is empty, rival takes a Favour",
+     "state": "in",
+     "test": "rules-test.js: 'refill: bag onto board, rival gains a Favour'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Favour to take with none above the board: from the rival",
+     "state": "in",
+     "test": "rules-test.js: 'none in the supply: Favour taken from the player'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Already holding all 3 Favours: nothing happens",
+     "state": "in",
+     "test": "rules-test.js: 'rival already holds all 3: nothing happens'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If no mandatory action is possible you must refill first",
+     "state": "in",
+     "test": "rules-test.js: 'no action possible: you must refill'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take 1 to 3 gems or pearls touching in one straight row, column or diagonal, no gaps",
+     "state": "in",
+     "test": "rules-test.js: 'take 3 on a diagonal'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gold is never taken by the take action",
+     "state": "in",
+     "test": "rules-test.js: 'gold never taken with the take action'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Taking 3 of one colour: rival takes a Favour",
+     "state": "in",
+     "test": "rules-test.js: '3 of one colour: rival gains a Favour'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Taking 2 pearls: rival takes a Favour",
+     "state": "in",
+     "test": "rules-test.js: '2 pearls in a take: rival gains a Favour'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Keep: not without gold on the board",
+     "state": "in",
+     "test": "rules-test.js: 'keep: impossible with no gold on the board'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Keep: never more than 3 kept jewels",
+     "state": "in",
+     "test": "rules-test.js: 'at most 3 kept jewels'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Keep: take a gold of your choice, then a jewel from the pyramid or the top of any deck",
+     "state": "in",
+     "test": "rules-test.js: 'reserve blind from the deck, take a gold'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Kept jewels are secret from the rival; the owner may look at any time",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ui.js shows only the number for the rival and a blind draw as hidden; no test"
+    },
+    {
+     "rule": "Keeping is the only way to get gold",
+     "state": "in",
+     "test": "rules-test.js: 'gold never taken with the take action'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Kept jewels have no effect until bought and no penalty at the end",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine.js counts only bought cards; no test"
+    },
+    {
+     "rule": "Taken or bought pyramid card is replaced from its deck",
+     "state": "in",
+     "test": "rules-test.js: 'keep from the pyramid: the slot refills from its deck'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Empty deck: the space stays empty",
+     "state": "in",
+     "test": "rules-test.js: 'empty deck: the slot stays empty'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Buy from the pyramid or your kept jewels",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine.js validMoves; buying a kept jewel has no test of its own"
+    },
+    {
+     "rule": "Gold stands for any gem or pearl (also when you hold the gem)",
+     "state": "in",
+     "test": "rules-test.js: 'the gem stays, a gold goes'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Spent tokens go back into the bag",
+     "state": "in",
+     "test": "rules-test.js: 'paid tokens go back into the bag'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each bonus lowers the cost in its colour by 1; a double bonus by 2",
+     "state": "in",
+     "test": "rules-test.js: 'bonus lowers cost only of its colour'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A cost cannot go below 0: no tokens gained",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine.js price() clamps at 0; no test"
+    },
+    {
+     "rule": "There are no pearl bonuses",
+     "state": "in",
+     "test": "rules-test.js: 'no jewel gives a pearl bonus'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bought cards are sorted by colour with points, crowns and bonus visible",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ui.js player columns; no test"
+    },
+    {
+     "rule": "A card power is resolved at once when bought",
+     "state": "in",
+     "test": "rules-test.js: 'matching jewel asks for a colour'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Power: another turn right after this one",
+     "state": "in",
+     "test": "rules-test.js: 'Encore: the same player goes again'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Copy bonus: the card joins a card that has a bonus and counts as its colour",
+     "state": "in",
+     "test": "rules-test.js: 'it joins that colour (bonus and points)'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Copy bonus: cannot be bought without a card with a bonus",
+     "state": "in",
+     "test": "rules-test.js: 'a matching jewel needs a coloured jewel first'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Power: take 1 board token of the card colour",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine.js resolve; no test of the token being taken"
+    },
+    {
+     "rule": "That power does nothing when no such token is on the board",
+     "state": "in",
+     "test": "rules-test.js: 'Polish with no gem of its colour on the board: nothing happens'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Power: take a Favour (from the rival if none are left)",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine.js resolve; no test through a bought card"
+    },
+    {
+     "rule": "Power: take 1 gem or pearl from the rival, never gold",
+     "state": "in",
+     "test": "rules-test.js: 'Pinch: take a gem from the rival (not gold)'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "That power does nothing when the rival has no gem or pearl",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine.js resolve; no test"
+    },
+    {
+     "rule": "3rd crown: take one patron and resolve it",
+     "state": "in",
+     "test": "rules-test.js: '3 crowns: choose a patron'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "6th crown: take a second patron",
+     "state": "in",
+     "test": "rules-test.js: '6 crowns: a second patron'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A patron power is resolved at once",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine.js royal then resolve; no test of a patron power firing"
+    },
+    {
+     "rule": "Taking a patron is not an action",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine.js resolve; no test"
+    },
+    {
+     "rule": "End of turn: down to 10 tokens (gems, pearls, gold), extras into the bag",
+     "state": "in",
+     "test": "rules-test.js: 'more than 10 tokens: return the extra'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The token limit is settled before the win check",
+     "state": "in",
+     "test": "rules-test.js: 'the 10-token limit is settled before the win check'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win: 20 points",
+     "state": "in",
+     "test": "rules-test.js: '20 points win'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win: 10 crowns",
+     "state": "in",
+     "test": "rules-test.js: '10 crowns win'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win: 10 points on cards of one colour (copy cards count in their colour)",
+     "state": "in",
+     "test": "rules-test.js: '10 points in one colour wins'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game ends at once when a condition is met at the end of your turn",
+     "state": "in",
+     "test": "rules-test.js: 'the win is checked at the end of your own turn'",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bag empty and no action possible: the book does not say",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "we let the player pass; base book searched, no rule"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Alternate patron pictures (early-order extra)",
+   "year": 2022,
+   "switch": "art only, no switch",
+   "items": [
+    {
+     "what": "Alternate picture versions of the 4 patron cards (same points and powers)",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "art only; shop listings; publisher page names no promo"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Patron points and powers",
+     "change": "unchanged",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "note": "pictures only, nothing to code"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "The Glassworks",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Glass tokens (new purple token kind)",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Workshop cards (new card deck)",
+     "published": 17,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Workshop: each glass takes 2 off one fixed colour, up to 2 glass (one card per colour)",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost each: 1 glass + 2 of that same colour (LIST)"
+    },
+    {
+     "what": "Workshop: up to 2 glass, each takes 1 off any colour",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 1 glass + 1 blue + 1 black (LIST)"
+    },
+    {
+     "what": "Workshop: 2 glass take 3 off one single colour",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 2 glass + 1 pearl (LIST)"
+    },
+    {
+     "what": "Workshop: 1 glass takes 1 off the pearl cost",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 1 glass + 1 pearl (LIST)"
+    },
+    {
+     "what": "Workshop: a Favour takes 2 tokens instead of 1",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 2 glass + 1 green + 1 blue (LIST)"
+    },
+    {
+     "what": "Workshop: glass + Favour at end of turn gives another turn",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 2 glass + 1 black + 1 red (LIST)"
+    },
+    {
+     "what": "Workshop: glass + Favour at end of turn takes a token from the rival",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 2 glass + 1 pearl (LIST)"
+    },
+    {
+     "what": "Workshop: glass at end of turn buys a patron",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 3 glass + 1 gold (LIST)"
+    },
+    {
+     "what": "Workshop: your glass does not count for the token limit",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 2 glass + 1 white + 1 pearl (LIST)"
+    },
+    {
+     "what": "Workshop: 2 crowns when taken",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 2 glass + 1 gold (LIST)"
+    },
+    {
+     "what": "Workshop: hold 5 kept jewels and keep 2 at once",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 1 glass + 1 green + 1 pearl (LIST)"
+    },
+    {
+     "what": "Workshop: the \"take a token\" jewel power gives 2 of that colour or any 1 token",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 1 glass + 1 red + 1 white (LIST)"
+    },
+    {
+     "what": "Workshop: 2 glass, look at 3 cards of a deck and keep 1",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "cost: 2 glass (LIST)"
+    },
+    {
+     "what": "New patron cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Patron: 2 points, keep a jewel without gold",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Patron: 1 point, win at 9 points in one colour",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Patron: 1 point, win at 9 crowns",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Patron: 1 point, a free workshop card",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Patron: 1 point, up to 4 tokens of one kind",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Patron: 1 point, 2 random tokens from the bag",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Patron: 1 point, take a gold",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Patron: 0 points, any 3 tokens except gold",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up step 2: jewel cards revealed",
+     "change": "also shuffle the 17 workshop cards into a deck above the others and reveal 3 in a row",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up step 3: 25 tokens all on the board",
+     "change": "29 tokens (with 4 glass) in the bag; fill the 25 spaces along the spiral; 4 random tokens stay in the bag",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up step 5: 4 patrons on show",
+     "change": "shuffle all 12, show 4, the other 8 form a patron deck",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Favour takes 1 gem or pearl",
+     "change": "may also take 1 glass",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take up to 3 gems or pearls in a line",
+     "change": "glass counts as a gem or pearl in the line",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "3 of one colour gives the rival a Favour",
+     "change": "3 glass tokens taken together also give the rival a Favour",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Keep a jewel",
+     "change": "workshop cards are not jewels and can never be kept",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Three mandatory actions",
+     "change": "a fourth: buy 1 of the 3 face-up workshop cards; pay its cost (always at least 1 glass), tokens to the bag, refill from the workshop deck",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gold stands for a gem or pearl",
+     "change": "gold also stands for glass",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rival power takes a gem or pearl",
+     "change": "may take a glass instead",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "10-token limit",
+     "change": "glass counts, unless a workshop card says otherwise",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No card can be used again after buying",
+     "change": "each workshop card ability once per turn; several different cards in one turn are allowed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Price of a jewel or workshop card",
+     "change": "while buying, spend glass through your workshop cards for the discounts (1 glass = 2 off one fixed colour, up to 2 glass; 1 off any colour per glass, up to 2; 2 glass = 3 off one colour; 1 glass = 1 pearl off)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Favour takes 1 token",
+     "change": "with that workshop card the first Favour of the turn takes 2 tokens; later ones 1",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of turn: token limit, then win check",
+     "change": "end-of-turn workshop abilities come first, then the limit, then the win check",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Another turn only from a jewel or patron",
+     "change": "at end of turn: 1 glass + return 1 Favour = another turn",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Token from the rival only from a power",
+     "change": "at end of turn: 1 glass + return 1 Favour = take 1 gem, pearl or glass from the rival",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Patrons only at 3 and 6 crowns",
+     "change": "at end of turn pay 1 glass + 1 per patron you own, take a face-up patron and refill its place from the deck",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Patrons taken by crowns are not replaced",
+     "change": "stays so; only patrons bought through the workshop card are replaced",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Token limit counts everything",
+     "change": "owner of the card ignores their own glass",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Crowns come only from jewels",
+     "change": "one workshop card gives 2 crowns at once; can trigger a patron or a win",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At most 3 kept jewels; keep 1 per action",
+     "change": "owner: up to 5 kept; the keep action may take 2 (1 gold), each from any level or deck",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Keep only as an action and with gold",
+     "change": "at end of turn 2 glass: look at the top 3 of one deck, keep 1, other 2 to the bottom in any order; no gold taken; works with no gold on the board; not when already at the limit",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "\"Take a token\" power: 1 token of the card colour",
+     "change": "owner takes 2 of that colour, or any 1 gem, pearl or glass",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "New patron: keep a card",
+     "change": "keep a card from any deck or level with no gold needed or taken; skip if at the limit",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "New patron: gold",
+     "change": "take 1 gold from the board if any; keep no card",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win: 10 points in one colour",
+     "change": "owner of that patron wins at 9",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win: 10 crowns",
+     "change": "owner of that patron wins at 9",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "New patron: workshop card",
+     "change": "take 1 face-up workshop card free (refill), or the top card of the deck free",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "New patron: 4 alike",
+     "change": "up to 4 board tokens all of one colour, or all glass, or all pearls; never gold",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "New patron: bag",
+     "change": "take up to 2 random tokens from the bag, gold included",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "New patron: any 3",
+     "change": "take up to 3 board tokens of your choice except gold",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game end",
+     "change": "unchanged apart from the two patron win numbers",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Workshop deck or patron deck runs out",
+     "change": "not stated",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "book of this box and publisher page searched: no rule"
+    },
+    {
+     "rule": "A workshop card bought this turn: usable at the end of the same turn?",
+     "change": "not stated",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "book searched: not stated"
+    },
+    {
+     "rule": "Combination with the alternate patron art",
+     "change": "no rule change",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "note": "art only, no rule; our patrons have their own art"
+    }
+   ]
+  }
+ ]
+}
