@@ -34,10 +34,9 @@ One real game in four stages (src/first.js), free choice, each rule said once wh
 no "Practise one rule" list (playbook 2.10).
 
 ## E. It works
-e2e.js plays whole games with real taps: 1 to 5 players on the phone, 1 to 3 on the laptop, and the first game at both sizes. The scenario checks pass at 4 sizes (24 of 24). gate-wide: 0 failures.
+e2e.js plays whole games with real taps: 1 to 5 players on the phone, 1 to 3 on the laptop, and the first game at both sizes. The scenario checks pass at 4 sizes (24 of 24). prepush-gate.sh: GATE PASS (gate-wide 0 failures).
 Rival's move rests 1.5 s, planet never changes size, same title three times, Continue works.
 
 ## Not done, not looked at
-- scripts/prepush-gate.sh stops at guard.py because of a file of another game over 120 KB. gate-wide was run directly on the staged page instead.
 - The computer reaches the solo goal in about 1 of 20 games or less; whether a person can is not known.
 - Safari on a real iPhone, sound by ear, landscape phone (it asks to turn the phone).
