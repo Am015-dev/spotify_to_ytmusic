@@ -1,20 +1,27 @@
-# Redline Rally HANDOFF (table redesign, 22 Dec 2026)
-Third owner rejection: the dashboard is gone, the real table is built. Status: please retest (only the owner closes it).
+# Redline Rally HANDOFF (race day, 22 Dec 2026)
+Fourth owner rejection ("a spreadsheet"): rules, parts and order of play kept, the whole look replaced. Status: please retest (only the owner closes it).
+Direction and pictures: proof/look/ (DIRECTIONS.md, stills, side by side with the journey map, films).
 
 Files in src/
-- table.js: drawing. Cards, mats (mine and the rivals' are the same parts), SVG track, cars, ghost, notes, camera, flying cards.
+- world.js: the place. Kit() = parts (houses, palms, stands, pits, cranes ...), drawRoad(), LAND = one land per circuit. Painted once into #land.
+- live.js: what moves, one canvas (#live): cars (thin slices stacked, so they turn and lean), dust, crowd, flags, boats, rain. carPic() = a car for lists.
+- art.js: card pictures (SVG symbols), drivers' faces with moods, speedometer, the wooden dashboard.
+- table.js: cards, my cockpit, rivals at the edge, camera, signs, notes, ghost. Draws from UI.vis.
 - play.js: the round. planFor -> drawPlan -> commit -> startRound ("Reveal!") -> driveResolve -> playEvents -> planFor. One question at a time: ask().
-- first.js: the first game in four parts (gear and cards; heat; rivals, slipstream, boost; full race). `hide` = what is not on the table yet.
-- title.js: title, race choice, menu, rules, results, championship. engine.js, ai.js, track.js, data.js: rules, no drawing.
-- head.html: one look for both sizes. --cw (card width) drives every size. The laptop block starts at min-width 900px and 5/4; isWide() uses the same line.
+- first.js: the first game in four parts. title.js: title (the grid of the circuit), race choice, menu, rules, podium, championship.
+- engine.js, ai.js, track.js, data.js: rules, no drawing. head.html: one look for both sizes, --cw (card width) drives the cockpit.
 
 Know this
-- The engine resolves a whole turn at once. UI.vis[i] is what the table shows; playEvents() moves it step by step. Never draw from G.cars while UI.busy.
-- On the phone the scale is fixed (zoom()): about nine spaces wide. The camera pans only for something off screen.
-- Pace: SPEEDS and wait() in play.js. window.AIDELAY is for tests only, never set it on load.
-- The old dashboard, its tutorial and the tests that tapped them are deleted. AUDIT-R2, COPY-FIX, DESIGN-FIX, HANDOFF-R2, LESSONS-SPEC, PLAYABLE, REVIEW-R2, TUTORIAL-COVERAGE and STORY describe the old screens.
-- Pictures in media/ are only used by the journey now; cards, cars and track are drawn in code so they are one family.
+- The ground is tilted for drawing only: picture y = world y * K (sp(), atp() in table.js do it). The rules never see K. Corner numbers and spaces are unchanged.
+- One light: sun upper right (SUN), shadows are laid down in one pass (o.sh, layShade), so they never add up.
+- Buildings must not hide the road: ask o.clear(...) first; stands and pits register themselves. A new land needs an entry in LAND, else it gets Sunline's.
+- The engine resolves a whole turn at once. UI.vis[i] is what the screen shows. Never draw from G.cars while UI.busy.
+- Behind the title stands a show grid (showGrid), so G exists there; "is a game running" = the title is hidden (dev.js).
+- Laptop: the camera holds the whole circuit. Phone: one fixed scale (zoom()), about eight spaces wide; it pans only for something off screen.
+- Pace: SPEEDS and wait() in play.js. window.AIDELAY is for tests only. Reduced motion (CALM): no dust, no crowd or flags moving, cars still drive.
+- AUDIT-R2, COPY-FIX, DESIGN-FIX, HANDOFF-R2, LESSONS-SPEC, PLAYABLE, REVIEW-R2, TUTORIAL-COVERAGE, STORY and ASSETS (picture slots) describe older screens.
+- Title font: Limelight, SIL OFL 1.1, fonts/OFL-limelight.txt.
 
 Tests: `node logic-test.js`, `node rules-test.js`, `node table-test.js` (first game and a race by real taps, four sizes), `node lessons-test.js`, `node sim-levels.js 60`.
 
-Open: the journey map is the shared chapter map in light colours, not a new map. Pass-and-play and garage cards run through the new table but were not filmed.
+Open: the Journey still opens the shared chapter map, not a place of its own (3.9). Frame rate was measured without a graphics chip only; look at it on his phone.
