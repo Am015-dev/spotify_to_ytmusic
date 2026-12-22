@@ -18,7 +18,7 @@ const stageNow = () => Math.min(4, Math.max(G.round, G.open || 0));
 function firstEnter() { G.gate = stageNow(); UI.tip = STAGE[G.gate].tip; }
 function firstDone() { UI.prefs.firstDone = true; savePrefs(); try { localStorage.removeItem(FIRSTKEY); } catch (e) { } }
 function firstRate(m) {   // after a weak move: one calm sentence on my next turn, no stop
-  UI.tip = ''; if (UI.mode !== 'first' || m.t === 'pass') return; const E = evalMoves(), i = E.findIndex(x => VG.same(x.m, m) && VG.same(m, x.m)); if (i > 0 && E[0].v - E[i].v > 2.6) UI.tip = 'That works. Stronger was: ' + ideaOf(E[0]).t.replace(/^(\w+): /, (a, w) => w.toLowerCase() + ' ') + '.';
+  UI.tip = ''; if (UI.mode !== 'first' || m.t === 'pass') return; if (!G.told) { G.told = 1; UI.tip = 'Stall, ruins and temple open in later rounds.'; return; } const E = evalMoves(), i = E.findIndex(x => VG.same(x.m, m) && VG.same(m, x.m)); if (i > 0 && E[0].v - E[i].v > 2.6) UI.tip = 'That works. Stronger was: ' + ideaOf(E[0]).t.replace(/^(\w+): /, (a, w) => w.toLowerCase() + ' ') + '.';
 }
 function idleHelp() {   // about 8 seconds without a move in the first game: the ideas wave once more
   clearTimeout(idleHelp.t); $('#ideas').classList.remove('nudge'); if (UI.mode !== 'first' || !myTurn()) return; const k = turnKey(); idleHelp.t = setTimeout(() => { if (G && myTurn() && turnKey() === k && !UI.sel) { $('#ideas').classList.add('nudge'); say('Your turn.', 'Touch one of these ideas to see it.'); } }, 8000);

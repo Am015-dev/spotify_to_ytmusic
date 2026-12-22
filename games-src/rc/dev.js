@@ -13,12 +13,12 @@
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  // planning game: a legal move = one free pawn placed on one job (the rows the UI glows for that pawn)
+  // planning game: a legal move = one free pawn placed on one job (the places the table lights up for that pawn)
   function rows() {
-    var placed = placedIds(), out = [];
-    wizPawns().filter(function (p) { return !placed.has(p.id); }).forEach(function (p) {
-      BF.legal(p).forEach(function (id) { PHO.tileRows(id).filter(function (r) { return !r.why && !placeWhy(p.id, r.type, r.tgt, r.alt); }).forEach(function (r) { out.push({ pawn: p.id, tile: id, type: r.type, tgt: r.tgt, alt: r.alt || 0, title: r.title }); }); });
-    });
+    var placed = placedIds(), out = [], ids = campIds().filter(function (i) { return i !== 'work' && i !== 'pile' && i !== 'goal'; });
+    if (!G.lesson || G.lesson > 2) workIds().forEach(function (k) { ids.push('b_' + k); }); if (G.kept.m_tmap) ids.push('tmap');
+    MAP.forEach(function (m) { if (!tileAt(m.id)) ids.push('x' + m.id); else { srcs(m.id).forEach(function (s) { ids.push('g' + m.id + '_' + s.i); }); if (G.scen === 'hexed') ids.push('c' + m.id); if (G.sc.temple === m.id) ids.push('s_temple'); } });
+    allPawns().filter(function (p) { return !placed.has(p.id) && mine(p); }).forEach(function (p) { ids.forEach(function (id) { var j = jobOf(id); if (j && !placeWhy(p.id, j.type, j.tgt, j.alt)) out.push({ pawn: p.id, tile: id, type: j.type, tgt: j.tgt, alt: j.alt || 0, title: jobName(j.type, j.tgt) }); }); });
     return out;
   }
   // the move itself is synchronous; the screen redraw is queued (one per tick), so a bot trying moves on a copy of G pays no redraw
@@ -32,21 +32,22 @@
     return o; }
   function boost(m) { var e = m.pile ? pileAdd(m.pile) : m.skill ? useSkill(m.who, m.skill) : m.item ? useItem(m.item) : discUse(m.disc); if (e) throw new Error(e); return { boosted: m.title }; }
   window.GXDEV_ACT = function (name, args) {
-    window.GXDEV_FAST = 1; // bot/dev driving: three3d.js skips its 3D frames (software GL in headless costs ~0.8 s per frame)
+    ANIM = 0; // bot/dev driving: nothing walks or waits
     args = args || {};
     if (name === 'list') return { actions: { legal: 'while planning: place-a-pawn moves [{i, move:{pawn, tile, type, tgt, alt, title}}]', move: '{index} or {move}: place that pawn on that job (place(), then refresh)', suggest: 'plan it for me (suggestPlan)', press: 'play the story on to the next decision (Start day / Continue / Next day)', newGame: '{scen?, diff?}: start a game from the current setup (beginGame)' } };
     if (name === 'newGame') { if (args.scen) UI.setup.scen = args.scen; if (args.diff) UI.setup.diff = args.diff; if (args.seed != null) DEFSEED = args.seed; beginGame(); return { ok: true }; }
     if (typeof G === 'undefined' || !G || G.over) throw new Error('no game running');
     // when no pawn can be placed but the game waits on its main button (Go, Next day...), that tap is the legal move
-    var goBtn = function () { return [].slice.call(document.querySelectorAll('#bf .btn.go, #story .sctl .btn.go')).filter(function (b) { return b.getClientRects().length && !b.disabled; })[0] || null; };
+    var goBtn = function () { return [].slice.call(document.querySelectorAll('#say .b1, #modal .b1')).filter(function (b) { return b.getClientRects().length && !b.disabled; })[0] || null; };
     // a decision is a pawn placement while planning, or an answer to a question put to your castaway; "Continue" is not a decision (see press)
     var legal = function () { if (G.q && humanQ() && G.q.opts && G.q.opts.length) return G.q.opts.map(function (o, i) { return { answer: i, label: String(o.l || o.t || o.label || i).slice(0, 40) }; }); if (!planOpen()) return []; var L = rows().concat(boosts()); if (!L.length && !planProblems().length) L = [{ start: 1, title: 'Start the day' }]; return L; };
     if (name === 'legal') return legal().map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') { var L = legal(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (m.answer != null) { var q = G.q; if (!q || !q.opts[m.answer]) throw new Error('no such answer'); G.q = null; pickOpt(q.opts[m.answer]); run(); redraw(); return { answered: m.answer }; } if (!planOpen()) throw new Error('not planning now'); if (m.start) return GXDEV_ACT('press'); if (!m.pawn) { var r = boost(m); redraw(); return r; } var e = place(m.pawn, m.type, m.tgt, m.alt); if (e) throw new Error(e); redraw(); return { applied: m }; }
     if (name === 'suggest') { var t = suggestPlan(); refresh(); return { plan: t }; }
-    // press: skip the day's story to its end (or to your question), then, with no decision open, start the day as planned (Start anyway: the warnings are advice) or tap the main button (Next day)
-    if (name === 'press') { var n = 0, b; if (storyActive()) { UI.shown = humanQ() ? UI.beats.length - 2 : UI.beats.length - 1; UI.seenBeat = null; refresh(); n++; }
-      if (!G.over && !legal().filter(function (x) { return !x.start; }).length) { if (planOpen()) { var pb = planProblems(); if (pb.length) { if (n) return { pressed: n }; throw new Error(pb[0]); } tryStart(true); n++; } else if ((b = goBtn())) { b.click(); n++; } } if (!n) throw new Error('no main button shown'); return { pressed: n }; }
+    // press: end the scenes that play (or stop at your question), then start the day as planned
+    if (name === 'press') { if (UI.modal === 'intro') { UI.modal = null; renderModal(); } if (T.next) { T.next(); return { pressed: 1 }; } if (T.wake) { T.skip = true; T.wake(); return { pressed: 1 }; }
+      if (G.q || legal().some(function (x) { return !x.start; })) return { pressed: 0 }; if (planOpen()) { var pb = planProblems(); if (pb.length) throw new Error(pb[0]); var r2 = act({ t: 'start' }); if (r2) throw new Error(r2); return { pressed: 1 }; }
+      var gb = goBtn(); if (!gb) throw new Error('no main button shown'); gb.click(); return { pressed: 1 }; }
     throw new Error('unknown action ' + name + ' (try list)');
   };
 })();

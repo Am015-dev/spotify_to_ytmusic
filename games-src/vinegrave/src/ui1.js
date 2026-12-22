@@ -155,15 +155,17 @@ function renderMat(L, q, me, S, flagOf) {
   $('#pawns').innerHTML = [0, 1].map(k => k < me.ex ? `<button type="button" class="pawn mine${canGo ? ' glow' : ''}" data-a="pawn" aria-label="Your explorer. Drag it to a place">${PIC.pawn(HEX[UI.view])}</button>` : '<span class="pawn gone" aria-label="This explorer is out"></span>').join('');
   $('#myres').innerHTML = V.RES.map(k => `<button type="button" class="rc${me.res[k] ? '' : ' zero'}" data-a="res" data-k="${k}" aria-label="${me.res[k]} ${rw(k, me.res[k])}">${ic(k)}<b data-rn="${k}">${me.res[k]}</b></button>`).join('');
   $('#deck').innerHTML = `<button type="button" class="pile" data-a="deck" aria-label="Your deck: ${me.deck.length} cards"><i></i><b>${me.deck.length}</b></button>`;
+  { const used = me.idols.filter(d => d.used); $('#shr').innerHTML = gate() < 3 ? '' : '<button type="button" class="shrs" data-a="shr" aria-label="Your four shrines">' + V.IDOL_SLOT_VP.map((v, i) => `<span class="nic">${used[i] ? PIC.idol(used[i].id) : `<b>${v}</b>${ic('star', 'points')}`}</span>`).join('') + '</button>'; }
   $('#extra').innerHTML = me.idols.map((d, k) => `<button type="button" class="fnd${d.used ? ' used' : ''}${L.some(m => m.t === 'idol' && m.k === k) ? ' glow' : ''}" data-a="idol" data-k="${k}" aria-label="${esc(V.IDOL[d.id].name)}${d.used ? ', in a shrine' : ''}">${PIC.idol(d.id)}</button>`).join('') + me.guards.map((d, k) => `<button type="button" class="fnd${d.used ? ' used' : ' glow'}" data-a="guard" data-k="${k}" aria-label="${esc(V.GUARD[d.id].name)}, beaten${d.used ? '' : ', gift ready'}">${PIC.guard(d.id)}</button>`).join('');
   const play = {}, pay = UI.sel && UI.sel.pay || []; L.forEach(m => { if (m.t === 'play') play[m.i] = 1; });
   const h = $('#hand'); h.style.setProperty('--n', Math.max(5, me.hand.length)); h.classList.toggle('many', me.hand.length > 5);
   h.innerHTML = me.hand.length ? me.hand.map((id, i) => cardHTML(id, { a: 'hand', i, glow: play[i] && !q, sel: S.k === 'hand' && S.x === i, cls: pay.indexOf(i) >= 0 ? 'paying' : '', tag: UI.fresh && UI.fresh.indexOf(id) >= 0 ? 'New' : pay.indexOf(i) >= 0 ? 'Pays' : '' }).replace('</button>', (flagOf('hand', i) ? flagHTML('card') : '') + '</button>')).join('') : '<span class="empty">Your hand is empty. You draw 5 cards next round.</span>';
 }
+function tell(s) { $('#dock').classList.toggle('tell', s != null); $('#sayp').innerHTML = s == null ? '' : PIC.pawn(s === -2 ? GREY : HEX[s]); }   // a move being played: the line fills the ideas' room, with the pawn of who moves
 function say(t, sub) { $('#prompt').innerHTML = `<b>${esc(t)}</b>${sub ? ` <span>${esc(sub)}</span>` : ''}`; }
 function renderSay(L, q, me) {
   const over = G.phase === 'over', mine = myTurn(), ps = L.find(m => m.t === 'pass'); let acts = '';
-  $('#dock').classList.toggle('mine', mine && !over);
+  $('#dock').classList.toggle('mine', mine && !over); const ac = VG.actor(G); tell(mine || over ? null : UI.showing != null ? UI.showing : ac === -1 ? UI.view : ac);
   if (over) { say('The expedition is over.'); acts = '<button type="button" class="btn go" data-a="showres">See the result</button>'; }
   else if (q) say({ exile: 'Drop one card for good.', or: 'Choose one.', buy: 'Pick a card from the stall. It is cheaper now.', site: 'Pick a free place. This trip costs nothing.' }[q.h] || 'Choose.');
   else if (mine) {
@@ -179,8 +181,9 @@ function renderSay(L, q, me) {
 function ideasNow() {
   if (!myTurn()) return [];
   const E = evalMoves(), kind = m => m.t === 'dig' || m.t === 'disc' || m.t === 'beat' ? 'site' : m.t === 'play' ? 'hand' : m.t === 'buy' ? 'row' : 'track', out = [];
-  E.forEach(e => { const k = kind(e.m); if (out.length < 3 && E[0].v - e.v < 7 && !out.some(o => o.kind === k)) out.push({ kind: k, e }); });
-  E.forEach(e => { const k = kind(e.m), id = x => x.s != null ? 's' + x.s : k + (x.i != null ? G.p[UI.view].hand[x.i] : x.r); if (out.length < 3 && k !== 'track' && E[0].v - e.v < 5 && !out.some(o => o.e === e || (o.kind === k && id(o.e.m) === id(e.m)))) out.push({ kind: k, e }); });   // fewer kinds on the table yet: another place or card
+  const now0 = VAI.value(G, UI.view, 'hard'), E1 = E.filter((e, i) => !i || e.v > now0 + .15);   // a trade that leaves me where I was is no idea
+  E1.forEach(e => { const k = kind(e.m); if (out.length < 3 && E[0].v - e.v < 7 && !out.some(o => o.kind === k)) out.push({ kind: k, e }); });
+  E1.forEach(e => { const k = kind(e.m), id = x => x.s != null ? 's' + x.s : k + (x.i != null ? G.p[UI.view].hand[x.i] : x.r); if (out.length < 3 && k !== 'track' && E[0].v - e.v < 5 && !out.some(o => o.e === e || (o.kind === k && id(o.e.m) === id(e.m)))) out.push({ kind: k, e }); });   // fewer kinds on the table yet: another place or card
   return out.map(o => Object.assign(ideaOf(o.e), { e: o.e }));
 }
 function ideaOf(e) {
@@ -195,7 +198,7 @@ function ideaOf(e) {
   return { k: 'step', t: 'Climb', get: goods(T.bonus) + (d ? '<span class="g"><b>+' + d + '</b>' + ic('star', 'points') + '</span>' : ''), pay: price(T.cost), sel: { k: 'track' }, why: 'Higher steps are worth more' };
 }
 function renderIdeas(D) {
-  const e = $('#ideas'); e.hidden = false;
+  const e = $('#ideas'); $('#dock').classList.toggle('noidea', !D.length);
   if (phone()) D.forEach(d => { if (d.t.length > 12) d.t = d.t.split(': ').pop(); });
   e.innerHTML = D.map((d, i) => `<button type="button" class="idea" data-a="idea" data-n="${i}" aria-label="Idea: ${esc(d.t)}. ${esc(d.why)}">${flagHTML(d.k)}<b class="it">${esc(d.t)}</b><span class="ig">${d.get}</span><span class="ip"><em>costs</em>${d.pay || '<b>nothing</b>'}</span><small class="iw">${esc(d.why)}</small></button>`).join(''); UI.ideas = D;
 }
