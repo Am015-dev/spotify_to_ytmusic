@@ -42,7 +42,7 @@ async function cutCheck(p, tag) {
         await sleep(400); if (!await tapAt(p, '#rs button, .sheet button, #dlg button, button', s.ok ? '^(Next dive|Next|Continue)' : '^(Try again|Same jobs|Retry|Dive again)')) await tapAt(p, '#rs button, #dlg button, .sheet button'); await sleep(1200); tAfter = 0; continue; }
       await tapAt(p, 'button', '^(Result|Show result)$'); await sleep(300); continue;
     }
-    let a = await tapAt(p, 'button', '^(Next|Got it|Continue|OK|Dive|Ready)$');
+    let a = await tapAt(p, 'button', '^(Next|Got it|Continue|OK|Dive|Ready|Tap to go on)$');
     if (!a && s.must && !s.busy) {
       if (s.ph === 'play' && tAfter) { waits.push((Date.now() - tAfter) / 1000); tAfter = 0; }
       if (s.ph === 'assign') a = (await tapAt(p, '.jcard.glow')) || (await tapAt(p, '[data-a=seat].glow, .seat.glow')) || (await tapAt(p, '#acts button.go, #acts button'));
