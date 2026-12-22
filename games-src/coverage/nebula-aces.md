@@ -274,27 +274,27 @@
 | Upgrades cost 0 or more | adds: negative-cost upgrade lowers squad total | in | boxes-test.js u_refit |
 | Pilot skill from the card | exception: a system sets skill 0 in Activation; latest effect wins | in | boxes-test.js u_lull |
 
-### Wave 5 (2014, off by default): not started
+### Wave 5 (2014, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Drifter, Anvilhead | 2 | 0 | missing | LIST |
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
-| New pilot cards, Drifter | 4 | 0 | missing | LIST |
-| New pilot cards, Anvilhead | 4 | 0 | missing | LIST |
-| New crew upgrade cards | 7 | 0 | missing | LIST |
-| New talent upgrade cards | 4 | 0 | missing | LIST |
-| New torpedo upgrade cards | 1 | 0 | missing | LIST |
-| New title upgrade cards | 2 | 0 | missing | LIST |
-| New modification upgrade cards | 3 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 34 | 0 | missing | LIST |
+| New ship classes (model, stats): Drifter, Anvilhead | 2 | 2 | in | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New maneuver dials (one kind per new class) | 2 | 2 | in | LIST |
+| New pilot cards, Drifter | 4 | 4 | in | LIST |
+| New pilot cards, Anvilhead | 4 | 4 | in | LIST |
+| New crew upgrade cards | 7 | 7 | in | LIST |
+| New talent upgrade cards | 4 | 4 | in | LIST |
+| New torpedo upgrade cards | 1 | 1 | in | LIST |
+| New title upgrade cards | 2 | 2 | in | LIST |
+| New modification upgrade cards | 3 | 3 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 34 | 25 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Obstacles affect every ship | exception: some cards ignore obstacles or shoot from on them | missing |  |
-| Large ships block nothing | exception: a modification lets a large ship obstruct | missing |  |
+| Obstacles affect every ship | exception: some cards ignore obstacles or shoot from on them | in | boxes-test.js mirel, u_steady |
+| Large ships block nothing | exception: a modification lets a large ship obstruct | in | boxes-test.js m_bulk |
 
 ### Wave 6 (2015, off by default): not started
 

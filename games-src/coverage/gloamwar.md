@@ -245,17 +245,17 @@
 | Two sides | combination: Three players a hand of 3; the leading player draws; both may use the die | part: The two players of a side share one hand of six cards of the peoples | peoples-test.js: whole games by the computer |
 | Both boxes | combination: With the keepers of the lamps: both set-ups together | in | peoples-test.js: whole games by the computer |
 
-### Straight to the Furnace (joke cards) (2016, off by default): not started
+### Straight to the Furnace (joke cards) (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Card of the eagles, Empire | 1 | 0 | missing | LIST |
-| Answer card, Court | 1 | 0 | missing | LIST |
+| Card of the eagles, Empire | 1 | 1 | in | LIST |
+| Answer card, Court | 1 | 1 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| The relic walks | adds: Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it | missing |  |
-| Hands are secret | adds: The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins | missing |  |
+| The relic walks | adds: Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it | in: Against the computer: it finds a good reason one half of the time | small-test.js |
+| Hands are secret | adds: The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins | in | small-test.js |
 
 ### The fallen smithy (2021, off by default): incomplete
 
@@ -316,19 +316,19 @@
 | With other boxes | combination: Dismay tokens; special and people's dice are never put away; dice of the captain of despair do not count | missing |  |
 | Choice for contests | adds: Open tiles; stop drawing early; no governor tokens | missing |  |
 
-### The seeing glass (small set) (2023, off by default): not started
+### The seeing glass (small set) (2023, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Card of the Empire | 1 | 0 | missing | LIST |
-| Card of the Court | 1 | 0 | missing | LIST |
+| Card of the Empire | 1 | 1 | in | LIST |
+| Card of the Court | 1 | 1 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Decks are secret | adds: Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card | missing |  |
-| Leaders roll again | adds: Battle half: the crowned ranger or an awake governor rests: the Court has no roll again | missing |  |
-| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | missing |  |
-| Leaders roll again | adds: Battle half: up to 5 rider leadership rests, the Empire has as much less | missing |  |
+| Decks are secret | adds: Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card | in | small-test.js |
+| Leaders roll again | adds: Battle half: the crowned ranger or an awake governor rests: the Court has no roll again | in: The awake governor belongs to the box we do not have | small-test.js |
+| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | part: The second glass is a card of the box of the governors, which we do not have: the card always goes back into the deck. The same for the corrupted governor | small-test.js |
+| Leaders roll again | adds: Battle half: up to 5 rider leadership rests, the Empire has as much less | in | small-test.js |
 
 ### Towers and catapults (2026, off by default): not started
 
