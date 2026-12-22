@@ -95,7 +95,7 @@ function autoMove(){const p=me();if(!p||G.over||G.q||UI.pend||G.phase!=='turn')r
   if(G.step==='tribe'){const tr=vm.filter(m=>m.act==='tribe');if(vm.some(m=>m.act==='thief')||has('qirsh','ghulam')||G.act.color==='assassin'||tr.length!==1)return null;return tr[0]}
   if(G.step==='tile'){const tm=vm.filter(m=>m.act==='tile'),pl=tm.filter(m=>m.place!=null),k=G.board[G.act.tile].k;if(pl.length>1||(pl.length&&((k==='village'&&has('burhan'))||(k==='oasis'&&has('rawda')))))return null;if(pl.length)return pl[0];return tm.length===1?tm[0]:null}
   if(G.step==='sell')return vm.length===1&&!(UI.turn0&&UI.turn0.keep)?vm[0]:null;return null}
-const held=()=>!!((UI.modal&&UI.modal!=='lobby')||(typeof GX!=='undefined'&&GX.open)||UI.info||UI.replaying||(UI.sheet&&UI.sheetBy==='me'&&!me()));
+const held=()=>!!((UI.modal&&UI.modal!=='lobby')||(typeof GX!=='undefined'&&GX.open)||(window.GXR&&GXR.isOpen())||UI.info||UI.replaying||(UI.sheet&&UI.sheetBy==='me'&&!me()));
 function autoStep(){clearTimeout(UI.autoT);if(!G||G.over||held())return;const p=me();if(!p)return;const key=()=>G.logN+'|'+G.step+'|'+(G.move?G.move.path.length:'');
   // a walk I sent off: one person at a time
   if(UI.plan&&G.step==='move'){const o=UI.plan,k=G.move?G.move.path.length:0;UI.walking=true;const k0=key();UI.autoT=setTimeout(()=>{if(!UI.plan||key()!==k0||held())return;let m;if(!G.move)m={act:'start',tile:o.s};else{const c=walkDrop(o,k,G.move.hand);m={act:'step',tile:o.path[k],c}}

@@ -1,0 +1,17 @@
+/* the journey map in the colours of the valley */
+.gxc.gxj-on{--gxj-card:#f8f0da;--gxj-ink:#2a2014;--gxj-dim:#5b4c36;--gxj-line:#dccca4;--gxj-go:#a82f22;--gxj-road:#e6d3a3;--gxj-road-edge:#a58a58;--gxj-walk:#e2ad2a;--gxj-walk-edge:#9a6c0c;--gxj-ahead:#a58a58;--gxj-next:#c0392b;--gxj-done:#4d7a3a;--gxj-head:#22301f;--gxj-title:inherit}
+.gxj-on .gxj-lv{background:#121b11}
+.gxj-on .gxj-puck.next .rim{fill:#7d1f16}.gxj-on .gxj-puck.next .in{fill:#d9604f}
+.gxj-on .gxj-puck.done .rim{fill:#2f5122}.gxj-on .gxj-puck.done .in{fill:#6b9b53}
+.gxj-on .gxj-face{background:#cfe0c4;object-fit:cover}
+.gxc.gxj-on .gxj-row .vb-barn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;background:#fffaf0;border:2px solid #dccca4;font-weight:500;font-size:16px;line-height:1.25}
+.vb-barn img{width:96px;height:96px;object-fit:contain}.vb-barn b{font-size:18px}
+/* the stage: dark green room, red cloth, parchment for the words */
+.vb-story{--gxs-room:#22301f;--gxs-cloth:#a3352a;--gxs-cloth2:#86261d;--gxs-paper:#f8f0da;--gxs-ink:#2a2014;--gxs-go:#a82f22;--gxs-mark:#a82f22;--gxs-mark-off:#dccca4;--gxs-font:inherit}
+/* what this win added to my estate */
+.vb-built{margin-left:auto;width:112px;height:104px;object-fit:contain;padding:6px;border-radius:14px;background:#a9c65a}
+#storyB small{display:block;font-size:max(14px,.85em);font-weight:500}
+.gchip.gchip{background:#f8f0da;color:#2a2014;border-color:#cdb98d}.gchip.ok{background:#dcebc9}.gchip.rule{background:#a82f22;color:#fff;border-color:#7d1f16}
+/* the kit's result row is called .res, like my piles of silver and workers on the table: take that look off again */
+.gxc .gxj-who.res{flex-direction:row;justify-content:flex-start;width:auto;height:auto;min-width:0;max-width:none;padding:0;border:0;background:none;box-shadow:none;transform:none}
+@media (max-width:640px){.vb-built{width:76px;height:76px;padding:3px}.gxc .gxj-who.res .gxj-face{height:76px}.gxc .gxj-who.res{gap:10px}.gxc .gxj-who.res .gxj-marks svg{width:46px;height:39px}}

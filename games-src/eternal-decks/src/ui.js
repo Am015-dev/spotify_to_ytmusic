@@ -465,7 +465,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     if (!t && U.busy) { if (U.skip) U.skip(); return; }
     if (!t) { U.why = null; if (U.sel.length || U.pend) { U.sel = U.pend && U.pend.card && (U.pend.k === 'wake' || U.pend.k === 'bonus') ? [U.pend.card] : []; U.pend = null; render(); } else if (document.querySelector('.line.warn')) render(); return; }
     if (t.id === 'b-menu') return menuWin();
-    if (t.id === 'b-rules') return rulesWin();
+    if (t.id === 'b-rules') return GXR.open();
     if (t.id === 'b-bulb') { if (U.busy && U.G.np > 2) { U.fast = true; if (U.skip) U.skip(); } else hint(); return; }
     if (U.busy) { if (U.info(t)) return; if (U.skip) U.skip(); return; }   // others play: a piece opens its sheet, any other tap goes on
     if (U.tip) U.tip = U.hl = null;
@@ -560,7 +560,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   function menuWin(set) {   // two pages: the short menu, and behind it the choices
     if (!set) {
       var m = win('<h3>Menu</h3>');
-      m.querySelector('.win').appendChild(GXM.menuList([['How to play', rulesWin], ['New game', function () { closeWin(); newGame(U.players); }, true]].concat(window.EDJ ? [['Leave to the title screen', function () { closeWin(); EDJ.home(); }]] : []), function () { menuWin(true); }, closeWin));
+      m.querySelector('.win').appendChild(GXM.menuList([['How to play', function () { closeWin(); GXR.open(); }], ['Practise one rule', practiseWin], ['New game', function () { closeWin(); newGame(U.players); }, true]].concat(window.EDJ ? [['Leave to the title screen', function () { closeWin(); EDJ.home(); }]] : []), function () { menuWin(true); }, closeWin));
       return;
     }
     var w = win('<h3>Settings</h3><button class="btn" data-back="1">Back to the menu</button><div class="mrow"><span>New game, same level: players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
@@ -576,24 +576,8 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       if (b.dataset.snd) { U.sound = b.dataset.snd === '1'; lsSet('ed2-snd', U.sound ? 1 : 0); menuWin(true); }
     });
   }
-  function rulesWin() {
-    var w = win('<h3>How to play</h3><div class="rules">' +
-      '<p><b>Practise one rule.</b></p><div class="picks">' + U.first.list.map(function (n, i) { return '<button class="btn" data-pr="' + i + '">' + n + '</button>'; }).join('') + '</div>' +
-      '<p><b>Goal.</b> Work together. Light 4 Stars before anyone is stuck without a move.</p>' +
-      '<p><b>Your turn.</b> Use one card: put it on a row, drop it in the River, use a power card, make a Gem, or give it away. You can never pass. Then draw back to 3 from your own deck.</p>' +
-      '<p><b>The rows.</b> Cards go in the leftmost free space. Neighbours never share a colour or a number. Up row: each card higher. Down row: each card lower. Any row: any order. Two-colour cards: tap again to turn them; the touching edges count. A Prism card fits anywhere. It then counts as a number that fits: after 7 and a Prism, only a 9 can follow on the Up row.</p>' +
-      '<p><b>Waking.</b> Fill a row up to the Sleepers and you wake one of them. Its 8 cards go under your deck. Its curse now blocks some cards from the rows, until a Gem covers it. The row empties and grows one space longer: 4, 5, 6, then 7. Every Sleeper is public: tap one to read its curse, its power and its 8 cards before you wake it.</p>' +
-      '<p><b>Gems.</b> Pick hand cards that fit an unused recipe, tap the recipe, then the Sleeper. The cards go to the River.</p>' +
-      '<p><b>The River.</b> The fifth card brings you a River Prism. When none are left, the Last Light goes out and you lose.</p>' +
-      '<p><b>Favors.</b> Spend one to give a card to a teammate.</p>' +
-      '<p><b>Stars.</b> Gem on Sleeper 1-3. Gem on Sleeper 4-6. Ninth Sleeper wakes. The 1-5-9 Gem. Bottom row filled four times. Third crown on the Crown stand.</p>' +
-      '<p><b>The fourth lap.</b> A row filled with no Sleepers left is closed and its cards stay. Top row: put the Any card on another row; any order there until that row is cleared. Middle row: all Favors come back. Bottom row: a Star.</p>' +
-      '<p><b>Three players</b> have 6 Gems instead of 8.</p>' +
-      '<p><b>Levels.</b> Beginner: Up, Down and Any row, always the same nine Sleepers. Standard: the bottom row follows a pile of four rules, a new one each time a Sleeper wakes there, and one Sleeper of each family stays away at random. Expert: the middle row has such a pile too. Gentle is our own help: rows are one space shorter.</p>' +
-      '<p><b>Row rules.</b> ' + Object.keys(ED.RULES).map(function (k) { return ED.RULES[k].name + ': ' + ED.RULES[k].how; }).join(' ') + '</p>' +
-      '<p><b>Not in this game.</b> The table game has more chapters with Keys, puzzles and a gatekeeper. Their puzzle cards and decks are not public, so we left them out instead of making rules up. The number and colour mix of each Sleeper’s 8 cards is ours, and so is the choice of the two Gems that three players go without.</p>' +
-      '<p><b>Signal stones.</b> You may not say your cards. Put a stone on a row to show where you want to play next. Teammates do the same.</p>' +
-      '<p><b>Lose</b> when a player has no card on their turn, or the Last Light goes out.</p></div>', 'tall');
+  function practiseWin() {
+    var w = win('<h3>Practise one rule</h3><div class="picks">' + U.first.list.map(function (n, i) { return '<button class="btn" data-pr="' + i + '">' + n + '</button>'; }).join('') + '</div>');
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-pr]'); if (b) { closeWin(); U.first.start(+b.dataset.pr); } });
   }
   U.whyOver = function (G) { return G.why.replace('A player had no card left on their turn', G.cur ? NAMES[G.cur] + ' had no card left on their turn' : 'You had no card left on your turn'); };
@@ -609,6 +593,8 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   async function runAI() {
     if (U.busy || U.noAI) return; var tok = U.seq; U.missed = [];
     while (U.G && !U.G.over && U.G.cur !== 0 && !U.noAI) {
+      while (window.GXR && GXR.isOpen()) await new Promise(function (r) { setTimeout(r, 300); });   // teammates wait while the rules are read
+      if (tok !== U.seq) return;
       var G = U.G, s = G.cur, q = '[data-seat="' + s + '"]'; U.busy = true;
       U.cap = NAMES[s] + '’s turn'; U.hl = [q]; U.tag = null; if (!U.fast) render(); await hold(600); if (tok !== U.seq) return;
       var m = BOT.teamMove(G) || BOT.best(G), A = ED.clone(G); ED.play(G, m); BOT.signal(G, s);

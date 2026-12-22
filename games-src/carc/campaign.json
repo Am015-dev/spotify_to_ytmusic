@@ -105,7 +105,7 @@
     "skill": [
      0,
      10,
-     28
+     36
     ],
     "style": {}
    },
@@ -454,7 +454,7 @@
     "skill": [
      1,
      26,
-     42
+     36
     ],
     "style": {
      "R": 1.4
@@ -961,9 +961,9 @@
     "aiLevel": "normal",
     "aiStyle": "standard",
     "skill": [
-     28,
+     22,
      42,
-     54
+     50
     ],
     "style": {}
    },
@@ -1044,9 +1044,9 @@
     "aiLevel": "normal",
     "aiStyle": "standard",
     "skill": [
-     31,
-     45,
-     59
+     27,
+     39,
+     53
     ],
     "style": {
      "C": 1.5,
@@ -1142,7 +1142,7 @@
     "skill": [
      25,
      38,
-     50
+     56
     ],
     "style": {}
    },
@@ -1297,7 +1297,7 @@
     "aiLevel": "normal",
     "aiStyle": "standard",
     "skill": [
-     21,
+     18,
      35,
      49
     ],
@@ -1376,9 +1376,9 @@
     "aiLevel": "normal",
     "aiStyle": "standard",
     "skill": [
-     48,
+     38,
      60,
-     73
+     82
     ],
     "style": {
      "F": 1.8

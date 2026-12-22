@@ -195,6 +195,7 @@ function whoActs(){ // returns {ai:[seats], hum:[seats]}
 var _pumpT=0;
 function pump(){clearTimeout(_pumpT);_pumpT=0;if(!G||!UI.started)return;if(UI.replay){replayNext();return}
   if(NET.on)return netPump();
+  if(window.GXR&&GXR.isOpen())return;              // rivals wait while the rules book is open
   if(UI.pumping)return;UI.pumping=true;
   try{
     for(let guard=0;guard<4000;guard++){

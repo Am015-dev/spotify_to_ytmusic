@@ -16,7 +16,7 @@ const URL0 = process.argv[2] || 'http://localhost:8780/stitchwise/';
     bar.forEach(x => { if (x[1] < 44 || x[2] < 44 || !x[3]) bad.push('bar button ' + x.join(' ')); }); if (bar.length > 5) bad.push('bar has ' + bar.length + ' buttons');
     const openN = () => p.evaluate(() => document.querySelectorAll('.gx-drawer.on').length);
     let wins = 0;
-    for (const [sel, how] of [['[data-gx="patchd"]', 'x'], ['[data-gx="rulesd"]', 'out'], ['[data-gx="setd"]', 'x'], ['[data-gx="patchd"]', 'out'], ['#barchips .pstrip', 'x'], ['#barchips .pstrip', 'out']]) {
+    for (const [sel, how] of [['[data-gx="patchd"]', 'x'], ['[data-gx="setd"]', 'x'], ['[data-gx="patchd"]', 'out'], ['#barchips .pstrip', 'x'], ['#barchips .pstrip', 'out']]) {
       await tap('header ' + sel); await p.waitForTimeout(80); const n = await openN(); if (n !== 1) bad.push(sel + ' open count ' + n); else wins++;
       if (how === 'x') { const xb = await p.evaluate(() => { const x = document.querySelector('.gx-drawer.on .gx-x'), r = x && x.getBoundingClientRect(); return r ? [r.width, r.height, r.x + r.width / 2, r.y + r.height / 2] : null; }); if (!xb || xb[0] < 44 || xb[1] < 44) bad.push(sel + ' X ' + JSON.stringify(xb)); if (xb) await at(xb[2], xb[3]); }
       else { const r = await p.evaluate(() => { const d = document.querySelector('.gx-drawer.on').getBoundingClientRect(); return d.left > 60 ? [20, innerHeight / 2] : [innerWidth / 2, Math.max(10, d.top - 20)]; }); await at(r[0], r[1]); }
