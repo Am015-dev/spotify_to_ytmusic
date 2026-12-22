@@ -167,6 +167,7 @@ PH.mark = function (o) {   // the chosen place: outlined, named, with an arrow f
     h += (o.rids || []).concat(o.from || []).map(name).join('');
   }
   if (L._h !== h) { L._h = h; L.innerHTML = h; }
+  var on = o ? (o.rids || []).concat(o.from || []) : []; document.querySelectorAll('#gwN .nm').forEach(function (e) { e.classList.toggle('dup', on.indexOf(e.getAttribute('data-rid')) >= 0); });   // one name per place
 };
 // ---------------------------------------------------------------- the board's own print: a name under every town, a small map of the whole war
 PH.names = function (kk) {   // text keeps its size at every zoom; a name that would touch another one waits until you zoom in (strongholds first)
@@ -176,7 +177,7 @@ PH.names = function (kk) {   // text keeps its size at every zoom; a name that w
   REGIONS.filter(function (r) { return r.set || goal[r.id]; }).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (r) {
     var n = rn(r.id), g = goal[r.id], w = n.length * fs * .53 + fs * (g ? 1.9 : .8), x = r.x, y = r.y + 8 + 32 * Math.max(1, .84 / k), q = { l: x - w / 2, r: x + w / 2, t: y - fs * .8, b: y + fs * .8 };
     if (put.some(function (p) { return q.l < p.r && q.r > p.l && q.t < p.b && q.b > p.t; })) return; put.push(q);
-    w *= k; h += '<g class="nm' + (g ? ' goal ' + g : '') + '" transform="translate(' + x + ',' + y + ') scale(' + 1 / k + ')"><rect x="' + -w / 2 + '" y="' + -10.2 + '" width="' + w + '" height="' + 20.4 + '" rx="' + 3.75 + '"/>'
+    w *= k; h += '<g class="nm' + (g ? ' goal ' + g : '') + '" data-rid="' + r.id + '" transform="translate(' + x + ',' + y + ') scale(' + 1 / k + ')"><rect x="' + -w / 2 + '" y="' + -10.2 + '" width="' + w + '" height="' + 20.4 + '" rx="' + 3.75 + '"/>'
       + (g ? '<path transform="translate(' + (-w / 2 + 11) + ',0)" d="M0,-6.5L1.9,-2.2 6.5,-1.9 3,1.2 4.1,5.8 0,3.3 -4.1,5.8 -3,1.2 -6.5,-1.9 -1.9,-2.2Z"/>' : '') + '<text x="' + (g ? 7.5 : 0) + '" y="' + 5 + '" font-size="15">' + T2.esc(n) + '</text></g>';
   }); L.innerHTML = h; if (!DIR.moving) PH.cut();
 };
