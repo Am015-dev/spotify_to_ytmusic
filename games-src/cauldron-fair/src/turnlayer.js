@@ -32,7 +32,7 @@ function instrInfo() {
     if (G.round === LASTD()) return { who: 'YOUR TURN', text: 'Last day! Draw or Stop. All reveal together.' };
     if (!me.pot.length) return { who: 'YOUR TURN', text: 'Tap the bag to draw a chip.' };
     const ws = CF.whiteSum(me), lim = CF.limitOf(G, me), safe = lim - ws;
-    return { who: 'YOUR TURN', text: safe <= 0 ? 'Whites ' + ws + ' of ' + lim + '. One more white explodes!' : 'Whites ' + ws + ' of ' + lim + '. Draw again, or stop here.' };
+    return { who: 'YOUR TURN', text: safe <= 0 ? 'Whites ' + ws + ' of ' + lim + '. One more white explodes!' : 'Whites ' + ws + ' of ' + lim + '. Draw or stop?' };
   }
   if (G.phase === 'brew' && me.lock) return { who: 'WAITING', text: 'You decided. Waiting for ' + (wait.join(' and ') || 'everyone') + '.', rival: 1 };   // R28: once decided it is never "YOUR TURN" (day 9)
   if (me.q && !EVAL_Q[me.q.h]) {
@@ -75,13 +75,6 @@ setInterval(() => { try { rfScan(); instrBar(); dayCard(); if (UI.rsOpen && $('#
 (function () {
   const mo = new MutationObserver(() => { document.querySelectorAll('.gxt-bub .gxh-bd:not([data-por])').forEach(bd => { bd.dataset.por = 1; const im = h('img.tutpor', { src: STORY.guide.img, alt: STORY.guide.name, width: 36, height: 36 }); bd.insertBefore(im, bd.firstChild); }); });
   try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) { }
-})();
-// ---- Story chapters: a lost chapter plays its own outro (the shared kit shows one outro; we swap it just before the result)
-(function () {
-  const cf = campFinish; campFinish = function () {
-    try { const ch = window.CAMPAIGN && UI.camp && window.CAMPAIGN.chapters.find(c => c.id === UI.camp.id); if (ch) { ch.outroWin = ch.outroWin || ch.outro; ch.outro = !campIsWon(G, ch) && STORY.outroLose[ch.id] ? STORY.outroLose[ch.id] : ch.outroWin; } } catch (e) { console.error(e); }
-    return cf.apply(this, arguments);
-  };
 })();
 // ---- Quick game: a flavour line on day 1 and one in the result
 (function () {

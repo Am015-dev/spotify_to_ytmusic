@@ -9,7 +9,7 @@ const SHIPS={
 // ability keys (ab) are implemented in engine hooks; t is the card text shown to players
 const PILOTS={
   kael:{n:'Kael Varro',ship:'lancer',ps:8,pts:28,u:['T','Tp','M'],uniq:1,uid:'kael',ab:'kael',t:'When defending, you may turn 1 focus result into an evade.'},
-  brink:{n:'Tomas Brink',ship:'lancer',ps:5,pts:25,u:['Tp','M'],uniq:1,ab:'brink',t:'Friends at range 1 are safe if the attacker could hit you instead.'},
+  brink:{n:'Tomas Brink',ship:'lancer',ps:5,pts:25,u:['Tp','M'],uniq:1,ab:'brink',t:'Once per game, at the start of combat, stand guard: this round friends at range 1 are safe from any attacker that could hit you instead.'},
   ember:{n:'Ember Squadron Pilot',ship:'lancer',ps:4,pts:23,u:['Tp','M']},
   cadet:{n:'Cadet Pilot',ship:'lancer',ps:2,pts:21,u:['Tp','M']},
   knife:{n:'"Knifepoint"',ship:'talon',ps:7,pts:17,u:['T'],uniq:1,ab:'knife',t:'When attacking at range 1, roll 1 additional attack die.'},
@@ -28,7 +28,7 @@ const UPGRADES={
 // ---- damage deck (33 cards). k is the engine hook, tr the trait (Ship / Pilot), fix = repair action roll that flips it facedown ----
 const DAMAGE={
   rupture:{n:'Hull Rupture',tr:'Ship',k:'direct',t:'This card counts as 2 damage against your hull.',x:7},
-  flash:{n:'Flash Blindness',tr:'Pilot',k:'blinded',t:'The next time you attack, you cannot modify your attack dice. Then flip this card facedown.',x:2},
+  flash:{n:'Flash Blindness',tr:'Pilot',k:'blinded',t:'The next time you attack, roll no attack dice. Then flip this card facedown.',x:2},
   cfire:{n:'Cockpit Fire',tr:'Ship',k:'fire',t:'At the start of each combat phase, roll 1 attack die: on a hit, suffer 1 damage. Action: flip this card facedown.',x:2,fix:'any'},
   canopy:{n:'Shattered Canopy',tr:'Pilot',k:'cockpit',t:'After the round you receive this card, your pilot skill counts as 0.',x:2},
   stutter:{n:'Engine Stutter',tr:'Ship',k:'engine',t:'All your turn maneuvers count as red maneuvers.',x:2},
@@ -74,14 +74,3 @@ const SIZES=[
   {k:'sk60',n:'Skirmish 60',d:'random 60-point squadrons',squad:(f,ex)=>randomSquad(f,60,ex,n=>rnd(n))},
   {k:'std',n:'Standard 100',d:'random 100-point squadrons',squad:(f,ex)=>randomSquad(f,100,ex,n=>rnd(n))},
   {k:'custom',n:'Custom squads',d:'build both squadrons yourself (100 points)',squad:(f,ex)=>randomSquad(f,100,ex,n=>rnd(n))}];
-var RULES_HTML=`<p>Each round has four steps. The step bar shows where you are.</p>
-<h3>1. Plan</h3><p>Secretly pick a maneuver for every ship on its dial. White moves are normal. <b>Green</b> is easy and clears a stress token. <b>Red</b> is hard and gives a stress token. A stressed ship can't fly red or take actions.</p>
-<h3>2. Move</h3><p>Ships reveal and fly, <b>lowest pilot skill first</b>. So skilled pilots react to what they see. After moving, each ship takes one action. Actions: focus, evade, target lock, barrel roll or boost. Bumping a ship stops you short and skips your action. Flying through an asteroid rolls a damage die. It also skips your action. Leaving the battlefield destroys your ship.</p>
-<h3>3. Combat</h3><p>Ships shoot <b>highest pilot skill first</b>. Each may attack one enemy in its arc at range 1-3. Roll attack dice equal to the weapon value, +1 at range 1. The defender rolls agility dice. Add 1 at range 3 or past an asteroid. Focus turns focus results into hits or evades. A target lock lets you reroll. Each evade cancels a hit, hits before crits. Damage takes shields first, then hull. Crits are dealt face up with lasting effects.</p>
-<h3>4. End</h3><p>Unused focus and evade tokens are removed; target locks stay.</p>
-<p>Destroy every enemy ship to win. Tied pilot skill: the side with initiative goes first. Initiative goes to fewer squad points. On equal points, the second side has it.</p>
-<h3>Setting up</h3><p>Take turns placing six asteroids: anywhere beyond range 2 of the edges and range 1 of each other. Place your ships anywhere within range 1 of your edge, facing any way. Drag, turn, then Place. Auto-place does it for you.</p>
-<h3>Missions</h3><p><b>The Envoy:</b> the shuttle moves first each round: straight 2 or bank 1. A friend within range 1 may Protect it. It must leave over the far edge. Lost hunters are replaced. <b>Broken Drive:</b> one ship may only fly speed 1 and 2. From round 5 it may leave over either player's edge and win. <b>Silent Relay:</b> a raider on a satellite may scan it instead of shooting. When all are scanned, a carrier must leave over its own edge. A destroyed carrier loses its data. Lost defenders are replaced.</p>
-<p>In a mission only its own goal wins.</p>
-<p><b>Ours:</b> all names, texts, pictures and ship models. The size of a satellite and the exact start of the shuttle inside range 1 are our reading. A battle without a winner stops after 100 rounds.</p>
-<p><b>Controls:</b> drag to orbit. Right-drag or two fingers to pan. Wheel or pinch to zoom. T for top-down, Enter for the lit button. 1-9 pick listed choices, S skips.</p>`;

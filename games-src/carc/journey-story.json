@@ -1,4 +1,5 @@
 {
+"bg":["fence","river","market","hill"],
 "cast":{"you":"Garnet","tamsin":"Old Tamsin","hob":"Hob","isolde":"Isolde","baron":"The Sable Baron","wren":"Wren","mabry":"Mabry","quill":"Brother Quill","ferro":"Ferro","dulcie":"Dulcie","ostrand":"Reeve Ostrand","corvin":"Corvin"},
 "scenes":{
 "open":{"bg":"night","cast":"tamsin@24 you@60","lines":[
@@ -22,7 +23,7 @@
 "you: They ran from a flood. And there was no flood!",
 "dulcie: Not a drop. My porridge was still warm. | dulcie>mug",
 "you: Somebody told them it was coming. Who?",
-"tamsin(flat): Forty years is a long time. Look, a market. | tamsin!point",
+"tamsin(flat): Forty years is a long time. Who wants cheese? | tamsin!hide",
 "isolde: Isolde, envoy of the Baron. One: good morning. Two: he knows you are here. | +isolde@86",
 "you: Does he want us gone? | you!hips",
 "isolde: That is not on my list. | isolde>list -isolde>"]},
@@ -40,11 +41,11 @@
 "tamsin(sad): I held it upside down.",
 "baron: I know. I wrote to you. Forty times. | baron>letter",
 "hob: Delivery! | +hob@28 hob>box",
-"tamsin(oh): It says the same in every one! It was upside down. Come home. | tamsin>letter hob>",
+"tamsin(oh): It says the same in every one! It was upside down. Come home. | -hob< tamsin>letter",
 "baron: I thought you were cross. So I left the lamp on. | baron>lamp",
-"you: And the deeds? Whose is the valley now? | you!point",
+"you: And the deeds? Whose is the valley now? | tamsin> baron> you!point",
 "baron: It has the names of all who left. And one paper with no name. That was for whoever brought them back. | baron>deed",
-"isolde: One: that is you. Two: the soup is ready. Three: sit by me. | -hob< +isolde@28 isolde!wave",
+"isolde: One: that is you. Two: the soup is ready. Three: sit by me. | +isolde@28 isolde!wave",
 "you: Who puts out the lamp?",
 "tamsin: Nobody. Hob is still on the road. | tamsin!laugh"]}
 },
@@ -71,7 +72,7 @@
 "won":["mabry: Forty years ago I had a nap. When I got up, everybody was gone. | mabry!shrug","mabry: I thought it was Sunday."],
 "close":"mabry: Oof. I nearly had to stand up.","big":"mabry(oh): You woke the cow!",
 "lost":"mabry: You ran about a lot. I lay down. Try it. | mabry!laugh"},
-"c4":{"bg":"priory","foe":"quill","before":[
+"c4":{"bg":"priory","foe":"quill","cast":"you@20 tamsin@46 quill@78","before":[
 "you: Brother Quill! Who lights the lamp in the tower?",
 "quill: Vow of quiet.",
 "you: You just spoke.",
@@ -87,7 +88,7 @@
 "won":["ferro: You read the water well. I will row you, no charge.","ferro: Funny. Your Tamsin asked me the same thing. She went quite white."],
 "close":"ferro: By one ripple.","big":"ferro(oh): You drained me dry!",
 "lost":"ferro: The river was with me. It comes round again. | ferro!nod"},
-"n1":{"bg":"river","foe":"ferro","cast":"you@22 hob@50 ferro@80","before":[
+"n1":{"bg":"river","foe":"hob","cast":"you@22 hob@50 ferro@80","before":[
 "hob: I am coming too. Me, my cart and my seat. | hob>box",
 "ferro(cross): The boat is for three. The seat can swim. | ferro!hips",
 "you: Three can play, then. Whoever wins gets the dry end. | hob>"],
@@ -102,7 +103,7 @@
 "won":["dulcie: They ran over the toll bridge. The Reeve writes everybody down. Ask him.","dulcie: And eat something. You are thin as a road. | dulcie>mug"],
 "close":"dulcie: By a spoon! By one small spoon!","big":"dulcie(oh): You ate the whole table!",
 "lost":"dulcie: An empty stomach never won anything. Soup, then again. | dulcie>mug"},
-"c7":{"bg":"bridge","foe":"ostrand","before":[
+"c7":{"bg":"bridge","foe":"ostrand","cast":"you@20 tamsin@46 ostrand@78","before":[
 "ostrand: Toll bridge. One coin, or one game. | ostrand!hips",
 "you: I want to see your book. The night they all left.",
 "ostrand: Nobody has asked in forty years. My champion counts as two, and he goes where you build. | ostrand>book",
@@ -117,7 +118,7 @@
 "won":["wren: Sold out! Except one stall. It only has lamp oil.","wren: One barrel a year, always the same buyer. A lady with a list."],
 "close":"wren: You beat me by one cabbage.","big":"wren(oh): You bought the whole market!",
 "lost":"wren: Business! I like business. Another round? | wren!cheer"},
-"n3":{"bg":"field","foe":"mabry","before":[
+"n3":{"bg":"field","foe":"mabry","cast":"you@20 tamsin@46 mabry@78","before":[
 "mabry: This is Duke. He is a hog. He makes my field worth more by sitting in it. | mabry>hog",
 "you: So he does the same as you.",
 "mabry(oh): He does it better. | mabry!nod",
@@ -157,12 +158,12 @@
 "n6":{"bg":"hill","foe":"isolde","cast":"you@20 hob@48 isolde@80","before":[
 "isolde: One: that box is addressed. Two: to the Surveyor of Vinemoor. | isolde!point",
 "hob(oh): My father said, deliver it. I said, when I have time. | hob>box",
-"you: Hob! It has been forty years!",
-"hob: I have been busy. Play me for it, everything on the table. | hob>"],
+"you: Hob! It has been forty years! | hob>",
+"hob: I have been busy. Play me for it, everything on the table. | hob>box"],
 "won":["hob: Forty letters. One a year. All the same hand. | hob>letter","isolde(oh): That is the Baron's hand. | isolde!jump","you: Bring the box. We are going up."],
 "close":"hob: One point! And I only sat on it a little!","big":"isolde(oh): I lost count. It was lovely.",
 "lost":"hob: Then I sit down again. On the letters. | hob>box"},
-"c10":{"bg":"tower","foe":"baron","cast":"you@30 baron@76","before":[
+"c10":{"bg":"tower","foe":"baron","post":"end","cast":"you@30 baron@76","before":[
 "baron: Dear visitor. You are loud, and you are standing in my field.",
 "you: Who is the lamp for? | you!point",
 "baron: First we play. I lie low, and I am counted last. Watch the fields. Yours, the Baron. | baron!nod"],

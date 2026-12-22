@@ -57,6 +57,8 @@ async function run(b, url, W, H) {
     await save(i); const m = await J(i => { const R = s => document.querySelector(s).getBoundingClientRect(), a = R('.gxj-call'), hit = b => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left) - 4) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) - 4); return { on: a.left >= 0 && a.right <= innerWidth && a.top >= R('.gxj-head').bottom && a.bottom <= innerHeight, me: hit(R('.gxj-me image')), nb: [i - 1, i + 1].filter(k => k >= 0 && k < 20).some(k => hit(R('[data-stop="' + k + '"] .top'))) }; }, i); ok(m.on && !m.me && !m.nb, 'plate of stop ' + (i + 1) + ' ' + JSON.stringify(m));
     if ([0, 7, 15].includes(i)) await shot('map' + (i + 1));
   }
+  await save(19); await tap('.gxj-call .gxj-go'); await tap('.gxj-row .gxj-go'); ok(await scene() === 4, 'stop 20 is told'); await p.waitForFunction(() => G && UI.camp && UI.camp.id === 'c20' && G.phase === 'pick'); await end(true); const last = await scene() + (await p.$('.gxs-root') ? await scene() : 0);
+  ok(last === 20, 'the ending: 20 lines in two places, got ' + last); await p.waitForSelector('.gxj-card'); ok(/Stop 20 done/.test(await txt('.gxj-card')) && /name over your door/.test(await txt('.gxj-card')), 'the last result'); await tap('.gxj-row .gxj-go');
   await save(20); ok(/Journey done/.test(await txt('.gxj-call')), 'the end of the map'); await shot('map21');
   // every line of every scene, by taps
   let lines = 0; const all = Object.keys(STORY.stops).flatMap(s => ['before', 'won', 'won:close', 'won:big', 'lost'].map(q => [s, ...q.split(':')])).concat(Object.keys(STORY.scenes).map(s => [s, '']));

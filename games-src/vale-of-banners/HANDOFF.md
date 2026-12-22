@@ -3,6 +3,10 @@
 Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, folder `games-src/vale-of-banners/`. Build: `python3 build.py`
 (one self-contained html, ~350 KB). Added to `GAMES` + `SWEEPS` in `scripts/build-all.py` and to `scripts/modmap.py`.
 
+## 22 Dec 2026, night: the journey (read JOURNEY.md; it replaces every older note about Story, chapters and the dotted map)
+- 14 stops on a drawn valley, acted scenes, my estate grows on the map. `src/journey.js` is the only file that talks to the campaign kit; `startGame({rule, rivals})` carries a stop's rule and rivals.
+- `G.rule` in the engine: goods, silver, workers (start), gift {colour: points}, mine, sale, lane, lore. Empty in the quick game, which is unchanged.
+
 ## 22 Dec 2026: gate A, the published game (table in rules-notes.md)
 - `V.MAPS` = nine estates; a player's own is `VB.mapOf(p)` (`p.map`, `p.home`). `VB.CELLS / REGIONS / HOME` are estate 1 only: position and die number are the
   same on all nine, colour and region are not. `V.STALLS` = printed stall colours. Saves are version 2, older ones are dropped.
@@ -21,7 +25,7 @@ Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, fold
 - Pictures: the new tile bases and the wooden table are in games/vale-of-banners/media under new names (`tile-*-v2`, `bg-table-v2`; slots renamed in assets.json).
   The old names stay there for the live page: never replace or delete them (playbook 6.12).
 - Tests: `test/table-test.js` (both games by touch at both sizes), `test/first-test.js`, `test/plans-test.js` (gate B numbers), `test/rival-turn.js`,
-  `tools/gate-test.js`, `tools/lessons-test.js`, `smoke.js`, `story-test.js`, `logic-test.js`, `rules-test.js`. `test/player.js` = the touching player they share.
+  `tools/gate-test.js`, `tools/lessons-test.js`, `smoke.js`, `journey-test.js`, `logic-test.js`, `rules-test.js`. `test/player.js` = the touching player they share.
   Older scripts that look for tabs or banners (shoot*, dock-*, touch-bench, phone-play, play-ui, drag-play, hud-test, newbie-test) were not updated.
 
 ## What plays

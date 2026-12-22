@@ -141,7 +141,7 @@ DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<
     case 'card': return DIR.w10(who + (me ? ' play ' : ' plays ') + tail(/plays (.+)$/), who + (me ? ' play a card' : ' plays a card'));
     case 'pol': if (/steps toward war/.test(x) && s) return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) steps toward war/) + ' nearer war', 'A nation steps toward war'); if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); return DIR.w10(who + (me ? ' call ' : ' calls ') + tail(/stir (.+)$/) + ' nearer war', who + (me ? ' call' : ' calls') + ' a nation nearer war');
     case 'war': return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) goes to war/) + ' to war', 'A nation goes to war!');
-    case 'recruit': return (me ? 'You raise troops at ' : who + ' raises troops at ') + tail(/joins at (.+)$/);
+    case 'recruit': return (me ? 'You raise troops' : who + ' raises troops') + (tail(/ at (.+)$/) ? ' at ' + tail(/ at (.+)$/) : '');
     case 'hit': return DIR.w10(tail(/^(.+) takes/) + ' is hit', 'A town is hit');
     case 'death': return DIR.w10(tail(/^(.+) falls/) + ' falls', 'A hero falls');
     case 'hero': case 'minion': return DIR.w10(tail(/^(.+?) (?:rises|enters)/) + ' joins at ' + tail(/at (.+)$/), 'A new hero joins the war');
@@ -273,6 +273,9 @@ DIR.stage = function (m, byAI, auto) {
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });
     DIR.push({ kind: 'result', side: side, cap: c2, note: p.note, rids: [to], dur: 900 });
     return true;
+  }
+  if (byAI && m.t === 'die' && !p.cap && /^(draw|skip)$/.test(m.a)) {   // his small moves are seen too: which die, and what he did with it
+    DIR.push({ kind: 'event', side: side, cap: T2.rival() + (m.a === 'draw' ? ' draws a card' : ' gives a die away'), rids: [], m: m, byAI: byAI, auto: auto, dur: 250, note: '', die: p.die, moves: [] }); return true;
   }
   var silent = !p.cap || (!p.rids.length && p.pri < 5) || p.battle && !byAI && T2.bs && T2.bs.threw;   // my attack: the field of battle is open already
   if (silent) {   // a die choice or a step nobody needs to watch: it starts the next shot (its actor joins that frame)

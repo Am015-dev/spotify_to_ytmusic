@@ -30,7 +30,6 @@ details:not([open])>:not(summary){display:none!important}
 html .gxc-act{background:rgba(38,22,12,.94)!important;border-image:none!important;border:1px solid #c99a3e!important;border-radius:10px}
 html .gxc-act b,html .gxc-act small{color:#fff6e0!important;opacity:1!important;text-shadow:none!important}
 /* W388 help: how a turn works, five short lines first */
-.rules .turn5{border:2px solid #c99a3e;border-radius:12px;background:#fff6dc;padding:8px 12px;margin:0 0 12px}.rules .turn5 h3{margin:0 0 4px}.rules .turn5 ol{margin:0;padding-left:22px;font-size:16px;line-height:1.35;color:#2a1608}
 html body .bf-floor .bf-c span{color:#560d08}
 html body .bf-chip .bf-pj{background:#17582b}html body .bf-chip .bf-pj.dn{background:#8e2418}
 html.sk-banner body .gxc-act,html body .gxc-act{background:rgba(30,16,8,.96)!important;border-image:none!important}

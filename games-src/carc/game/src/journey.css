@@ -1,0 +1,13 @@
+/* the journey map in the colours of the game (shell/gx-journey.css) and the tiles that fall into place after a win (place.js) */
+html .gxc.gxj-on{--gxj-card:#fbf1dc;--gxj-ink:#2b1a10;--gxj-dim:#5d4630;--gxj-line:#dcc79c;--gxj-go:#a83c22;--gxj-road:#dfc894;--gxj-road-edge:#7a5630;--gxj-walk:#f0b13a;--gxj-walk-edge:#a86a14;--gxj-ahead:#7a5630;--gxj-next:#c4482a;--gxj-done:#5c7f2f;--gxj-head:#43261a}
+html .gxj-on .gxj-lv{background:#2c1710}
+html .gxj-puck.done .rim{fill:#3f5c1e}html .gxj-puck.done .in{fill:#7fa04a}
+.vm-lamp{animation:vmlamp 3.4s ease-in-out infinite}
+@keyframes vmlamp{50%{opacity:.62}}
+.vm-new{animation:vmnew .6s cubic-bezier(.2,1.1,.4,1) both}
+@keyframes vmnew{from{opacity:0;transform:translateY(-46px)}}
+.vm-pop{animation:vmpop .5s .5s cubic-bezier(.2,1.3,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes vmpop{from{opacity:0;transform:scale(.3)}}
+.vm-stage{--gxs-room:#43261a;--gxs-cloth:#7c2f22;--gxs-cloth2:#692618;--gxs-paper:#fbf1dc;--gxs-ink:#2b1a10;--gxs-go:#a83c22;--gxs-mark:#8a5a30;--gxs-mark-off:#dcc79c;--gxs-font:var(--ff)}
+@media (prefers-reduced-motion:reduce){.vm-lamp,.vm-new,.vm-pop{animation:none}}
+.gx-reduce .vm-lamp,.gx-reduce .vm-new,.gx-reduce .vm-pop{animation:none}

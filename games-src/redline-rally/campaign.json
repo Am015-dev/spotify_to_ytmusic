@@ -1,7 +1,8 @@
 {
  "game": "redline-rally",
- "title": "The Redline Season",
- "version": 1,
+ "title": "The Yellow Cup",
+ "journey": true,
+ "version": 2,
  "cast": {
   "coach": {
    "name": "Coach Mara",
@@ -42,239 +43,68 @@
  "acts": [
   {
    "act": 1,
-   "title": "Warm-up Laps",
-   "blurb": "Learn gears, cards and heat."
+   "title": "Red Canyon",
+   "blurb": "Gears, slipstream, help for the last car."
   },
   {
    "act": 2,
-   "title": "Midseason",
-   "blurb": "Slipstreams, upgrades and hairpins."
+   "title": "Foxmoor",
+   "blurb": "Fast bends, parts and weather."
   },
   {
    "act": 3,
-   "title": "The Championship",
-   "blurb": "One hard rival a race, one final."
+   "title": "The Riviera",
+   "blurb": "Road signs and the garage."
+  },
+  {
+   "act": 4,
+   "title": "The Lagoon",
+   "blurb": "Three laps, full grids, and Bex."
   }
  ],
  "twists": [
   {
-   "id": "upgrades",
-   "where": "setup",
-   "how": "Upgrades mode on: you draft 3 upgrade cards"
-  },
-  {
-   "id": "tight",
-   "where": "setup",
-   "how": "every corner limit shifted by param (min 1)"
-  },
-  {
-   "id": "lowheat",
-   "where": "setup",
-   "how": "your engine starts with 6 minus param heat, the rest in the discard"
+   "id": "style",
+   "where": "ai",
+   "how": "the boss drives in his own way (ai.js, c.sty); no rule changes"
   }
  ],
  "chapters": [
   {
    "id": "c1",
    "act": 1,
-   "title": "Pit Lane Lesson",
+   "title": "The Wrong Parcel",
    "boss": false,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "Welcome to the garage. First lesson: gear, cards, heat."
-    },
-    {
-     "who": "coach",
-     "text": "A short guide first, then your first race."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "You read the road well. On to the corners."
-    }
-   ],
-   "opponent": {
-    "name": "Kit Marlow",
-    "emoji": "",
-    "cast": "kit",
-    "personality": "Smooth and patient.",
-    "aiLevel": "easy",
-    "aiStyle": "patient"
+   "stop": {
+    "line": "You came to deliver a parcel. Now you sit in the red car.",
+    "new": "Gears: play as many cards as your gear.",
+    "after": "Three people clapped. One was asleep."
    },
-   "setup": {
-    "players": 1,
-    "track": "canyon",
-    "laps": 1,
-    "opp": 1,
-    "diff": "easy",
-    "upg": false,
-    "seed": null,
-    "tutorial": true
-   },
-   "twist": null,
-   "goal": {
-    "type": "custom",
-    "value": 2,
-    "text": "Finish in the top 2."
-   },
-   "hints": true,
-   "stars": [
-    {
-     "text": "Finish the race",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Burn 6 heat or less",
-     "test": {
-      "k": "heat",
-      "op": "<=",
-      "v": 6
-     }
-    },
-    {
-     "text": "No spin-outs",
-     "test": {
-      "k": "spins",
-      "op": "<=",
-      "v": 0
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Your rival drives gently."
-   }
-  },
-  {
-   "id": "c2",
-   "act": 1,
-   "title": "Corner Sense",
-   "boss": false,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "Corners punish speed: every point over the limit costs heat."
-    },
-    {
-     "who": "coach",
-     "text": "Watch the red number before you push."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "Smart braking wins races."
-    }
-   ],
    "opponent": {
     "name": "Juno Vega",
     "emoji": "",
     "cast": "juno",
-    "personality": "Late on the brakes.",
+    "personality": "Brakes late, in every corner.",
     "aiLevel": "easy",
-    "aiStyle": "greedy"
+    "aiStyle": "juno"
    },
    "setup": {
-    "players": 1,
-    "track": "moor",
-    "laps": 1,
-    "opp": 2,
-    "diff": "easy",
-    "upg": false,
-    "seed": null,
-    "tutorial": false
-   },
-   "twist": null,
-   "goal": {
-    "type": "custom",
-    "value": 2,
-    "text": "Finish in the top 2."
-   },
-   "hints": true,
-   "stars": [
-    {
-     "text": "Finish in the top 2",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Burn 6 heat or less",
-     "test": {
-      "k": "heat",
-      "op": "<=",
-      "v": 6
-     }
-    },
-    {
-     "text": "No spin-outs",
-     "test": {
-      "k": "spins",
-      "op": "<=",
-      "v": 0
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "The rivals drive gently."
-   }
-  },
-  {
-   "id": "c3",
-   "act": 1,
-   "title": "Canyon Opener",
-   "boss": true,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "First real race. Dax hates traffic, so stay out of his way."
-    },
-    {
-     "who": "coach",
-     "text": "Win it and the season is yours to chase."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "A win! Now the season gets serious."
-    }
-   ],
-   "opponent": {
-    "name": "Dax Orrin",
-    "emoji": "",
-    "cast": "dax",
-    "personality": "Hates traffic, drives alone.",
-    "aiLevel": "easy",
-    "aiStyle": "solo",
-    "taunt": "Stay behind me, rookie.",
-    "praise": "Clean win. Respect."
-   },
-   "setup": {
-    "players": 1,
     "track": "canyon",
-    "laps": 2,
-    "opp": 3,
-    "diff": "easy",
-    "upg": false,
+    "laps": 1,
+    "opp": 1,
+    "n": 2,
+    "styles": true,
     "seed": null,
-    "tutorial": false
+    "mix": {
+     "easy": "g",
+     "medium": "e",
+     "hard": "m"
+    }
    },
    "twist": null,
    "goal": {
     "type": "custom",
-    "value": 1,
+    "place": 1,
     "text": "Win the race."
    },
    "hints": true,
@@ -286,178 +116,87 @@
      }
     },
     {
-     "text": "Burn 12 heat or less",
-     "test": {
-      "k": "heat",
-      "op": "<=",
-      "v": 12
-     }
-    },
-    {
-     "text": "No spin-outs",
+     "text": "No spins",
      "test": {
       "k": "spins",
       "op": "<=",
       "v": 0
      }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Dax drives gently."
-   },
-   "unlock": [
-    {
-     "type": "act",
-     "id": "act2",
-     "text": "Act 2 opens"
-    }
-   ]
-  },
-  {
-   "id": "c4",
-   "act": 2,
-   "title": "Midseason Sprint",
-   "boss": false,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "Normal rivals now. They plan their own cards, just like you."
     },
     {
-     "who": "coach",
-     "text": "Use slipstream: ending behind a car buys two free spaces."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "Nice slipstreaming."
-    }
-   ],
-   "opponent": {
-    "name": "Pia Rask",
-    "emoji": "",
-    "cast": "pia",
-    "personality": "Lives in the slipstream.",
-    "aiLevel": "normal",
-    "aiStyle": "draft"
-   },
-   "setup": {
-    "players": 1,
-    "track": "moor",
-    "laps": 2,
-    "opp": 3,
-    "diff": "normal",
-    "upg": false,
-    "seed": null,
-    "tutorial": false
-   },
-   "twist": null,
-   "goal": {
-    "type": "custom",
-    "value": 3,
-    "text": "Finish in the top 3."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Finish in the top 3",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Use a slipstream 2 times",
+     "text": "2 slipstreams",
      "test": {
       "k": "slips",
       "op": ">=",
       "v": 2
      }
-    },
-    {
-     "text": "Win the race",
-     "test": {
-      "k": "place",
-      "op": "<=",
-      "v": 1
-     }
     }
    ],
    "easier": {
     "aiLevel": "easy",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "mix": {
+      "easy": "g",
+      "medium": "g",
+      "hard": "e"
+     }
+    },
     "maxStars": 2,
-    "text": "The rivals drive gently."
+    "text": "Every rival drives a step gentler."
    }
   },
   {
-   "id": "c5",
-   "act": 2,
-   "title": "Upgrade Day",
+   "id": "c2",
+   "act": 1,
+   "title": "Right Behind You",
    "boss": false,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "The garage has parts today: you draft three upgrade cards."
-    },
-    {
-     "who": "coach",
-     "text": "Pick what fits how you drive."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "Good parts, good drive."
-    }
-   ],
+   "stop": {
+    "line": "Pia Rask hides in the wind of other cars.",
+    "new": "Slipstream: stop beside or behind a car, and go 2 spaces further.",
+    "after": "Nine people in the stand. One had paid."
+   },
    "opponent": {
-    "name": "Oto Lind",
+    "name": "Pia Rask",
     "emoji": "",
-    "cast": "oto",
-    "personality": "Cold engine, calm head.",
+    "cast": "pia",
+    "personality": "Ends every move behind somebody.",
     "aiLevel": "normal",
-    "aiStyle": "cool"
+    "aiStyle": "pia"
    },
    "setup": {
-    "players": 1,
     "track": "canyon",
-    "laps": 2,
+    "laps": 1,
     "opp": 3,
-    "diff": "normal",
-    "upg": true,
+    "n": 4,
+    "styles": true,
     "seed": null,
-    "tutorial": false
+    "mix": {
+     "easy": "eee",
+     "medium": "mme",
+     "hard": "nmm"
+    }
    },
-   "twist": {
-    "id": "upgrades",
-    "param": 3,
-    "text": "Rule: draft 3 upgrade cards before the race."
-   },
+   "twist": null,
    "goal": {
     "type": "custom",
-    "value": 3,
-    "text": "Finish in the top 3."
+    "place": 2,
+    "text": "Finish in the top 2."
    },
-   "hints": false,
+   "hints": true,
    "stars": [
     {
-     "text": "Finish in the top 3",
+     "text": "Finish in the top 2",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Burn 14 heat or less",
+     "text": "No spins",
      "test": {
-      "k": "heat",
+      "k": "spins",
       "op": "<=",
-      "v": 14
+      "v": 0
      }
     },
     {
@@ -473,61 +212,133 @@
     "aiLevel": "easy",
     "twist": null,
     "setup": {
-     "upg": false
+     "mix": {
+      "easy": "ggg",
+      "medium": "eee",
+      "hard": "mme"
+     }
     },
     "maxStars": 2,
-    "text": "Rivals drive gently and upgrades are optional."
+    "text": "Every rival drives a step gentler."
    }
   },
   {
-   "id": "c6",
-   "act": 2,
-   "title": "Hairpin Showdown",
+   "id": "c3",
+   "act": 1,
+   "title": "Two Too Many",
    "boss": true,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "Pia owns the hairpins. Corner limits are one lower today."
-    },
-    {
-     "who": "coach",
-     "text": "Brake early, push on the straights."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "You tamed the hairpins."
-    }
-   ],
+   "stop": {
+    "line": "Dax Orrin wants the road for himself. Two laps, the real race.",
+    "new": "Last car: 1 space and 1 cooling as a gift.",
+    "after": "Dax counts 21 people and one overtaking."
+   },
    "opponent": {
-    "name": "Pia Rask",
+    "name": "Dax Orrin",
     "emoji": "",
-    "cast": "pia",
-    "personality": "Lives in the slipstream.",
-    "aiLevel": "normal",
-    "aiStyle": "draft",
-    "taunt": "Catch me if you can.",
-    "praise": "You drove it perfectly."
+    "cast": "dax",
+    "personality": "Drives where nobody else is.",
+    "aiLevel": "easy",
+    "aiStyle": "dax",
+    "taunt": "Peace at last. You may try again. Quietly.",
+    "praise": "I heard you breathing the whole last lap."
    },
    "setup": {
-    "players": 1,
     "track": "canyon",
     "laps": 2,
     "opp": 3,
-    "diff": "normal",
-    "upg": false,
+    "n": 4,
+    "styles": true,
     "seed": null,
-    "tutorial": false
+    "mix": {
+     "easy": "ggg",
+     "medium": "eee",
+     "hard": "mme"
+    }
    },
    "twist": {
-    "id": "tight",
-    "param": -1,
-    "text": "Boss rule: every corner limit is 1 lower."
+    "id": "style",
+    "text": "Dax keeps away from every other car."
    },
    "goal": {
     "type": "custom",
-    "value": 2,
+    "place": 1,
+    "text": "Win the race."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the race",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
+     }
+    },
+    {
+     "text": "3 slipstreams",
+     "test": {
+      "k": "slips",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "mix": {
+      "easy": "ggg",
+      "medium": "ggg",
+      "hard": "eee"
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival drives a step gentler."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c4",
+   "act": 2,
+   "title": "Rain on Foxmoor",
+   "boss": false,
+   "stop": {
+    "line": "Oto Lind is asleep on his warm engine.",
+    "new": "A bend with limit 10: take it in gear 4.",
+    "after": "Forty people came. They brought blankets."
+   },
+   "opponent": {
+    "name": "Oto Lind",
+    "emoji": "",
+    "cast": "oto",
+    "personality": "Shifts down early and cools.",
+    "aiLevel": "normal",
+    "aiStyle": "oto"
+   },
+   "setup": {
+    "track": "moor",
+    "laps": 1,
+    "opp": 3,
+    "n": 4,
+    "styles": true,
+    "seed": null,
+    "mix": {
+     "easy": "eee",
+     "medium": "mmm",
+     "hard": "nnm"
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "place": 2,
     "text": "Finish in the top 2."
    },
    "hints": false,
@@ -539,7 +350,7 @@
      }
     },
     {
-     "text": "No spin-outs",
+     "text": "No spins",
      "test": {
       "k": "spins",
       "op": "<=",
@@ -558,70 +369,69 @@
    "easier": {
     "aiLevel": "easy",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "mix": {
+      "easy": "ggg",
+      "medium": "eee",
+      "hard": "mmm"
+     }
+    },
     "maxStars": 2,
-    "text": "The rivals drive gently and corners are normal."
-   },
-   "unlock": [
-    {
-     "type": "act",
-     "id": "act3",
-     "text": "Act 3 opens"
-    }
-   ]
+    "text": "Every rival drives a step gentler."
+   }
   },
   {
-   "id": "c7",
-   "act": 3,
-   "title": "Championship Round 1",
+   "id": "c5",
+   "act": 2,
+   "title": "Three Parts",
    "boss": false,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "Juno leads the championship and drives hard. A podium keeps you in it."
-    },
-    {
-     "who": "coach",
-     "text": "Plan your heat across the whole race."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "One round down."
-    }
-   ],
+   "stop": {
+    "line": "Kit Marlow has a tuned car, naturally. Now so have you.",
+    "new": "Parts: every driver has 3 garage cards in the deck.",
+    "after": "Kit has been told what to do. By whom?"
+   },
    "opponent": {
-    "name": "Juno Vega",
+    "name": "Kit Marlow",
     "emoji": "",
-    "cast": "juno",
-    "personality": "Late on the brakes.",
-    "aiLevel": "hard",
-    "aiStyle": "greedy"
+    "cast": "kit",
+    "personality": "Saves his heat and never spins.",
+    "aiLevel": "normal",
+    "aiStyle": "kit"
    },
    "setup": {
-    "players": 1,
-    "track": "lagoon",
-    "laps": 3,
-    "opp": 4,
-    "diff": "hard",
-    "upg": false,
+    "track": "moor",
+    "laps": 1,
+    "opp": 3,
+    "kit": true,
+    "n": 4,
+    "styles": true,
     "seed": null,
-    "tutorial": false,
-    "field": "normal"
+    "mix": {
+     "easy": "eee",
+     "medium": "mme",
+     "hard": "nnm"
+    }
    },
    "twist": null,
    "goal": {
     "type": "custom",
-    "value": 3,
-    "text": "Finish on the podium, in the top 3."
+    "place": 2,
+    "text": "Finish in the top 2."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Finish in the top 3",
+     "text": "Finish in the top 2",
      "test": {
       "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
      }
     },
     {
@@ -631,13 +441,83 @@
       "op": "<=",
       "v": 1
      }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "mix": {
+      "easy": "ggg",
+      "medium": "eee",
+      "hard": "mme"
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival drives a step gentler."
+   }
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "Look at the Sky",
+   "boss": false,
+   "stop": {
+    "line": "Somebody was at your car. Your sandwich is gone.",
+    "new": "Weather: it changes every car before the start.",
+    "after": "Juno gets notes as well!"
+   },
+   "opponent": {
+    "name": "Juno Vega",
+    "emoji": "",
+    "cast": "juno",
+    "personality": "Brakes late, in every corner.",
+    "aiLevel": "normal",
+    "aiStyle": "juno"
+   },
+   "setup": {
+    "track": "moor",
+    "laps": 2,
+    "opp": 3,
+    "kit": true,
+    "weather": true,
+    "n": 4,
+    "styles": true,
+    "seed": null,
+    "mix": {
+     "easy": "mme",
+     "medium": "nmm",
+     "hard": "nnn"
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "place": 2,
+    "text": "Finish in the top 2."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish in the top 2",
+     "test": {
+      "k": "won"
+     }
     },
     {
-     "text": "Burn 18 heat or less",
+     "text": "No spins",
      "test": {
-      "k": "heat",
+      "k": "spins",
       "op": "<=",
-      "v": 18
+      "v": 0
+     }
+    },
+    {
+     "text": "Win the race",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
      }
     }
    ],
@@ -645,68 +525,152 @@
     "aiLevel": "easy",
     "twist": null,
     "setup": {
-     "field": "easy"
+     "mix": {
+      "easy": "ggg",
+      "medium": "mme",
+      "hard": "nmm"
+     }
     },
     "maxStars": 2,
-    "text": "The rivals drive gently."
+    "text": "Every rival drives a step gentler."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "Everybody Has One",
+   "boss": true,
+   "stop": {
+    "line": "Juno shows you her note. It says how to beat you.",
+    "new": "Five cars: the last two get the gift.",
+    "after": "Two hundred people, and they sing."
+   },
+   "opponent": {
+    "name": "Pia Rask",
+    "emoji": "",
+    "cast": "pia",
+    "personality": "Ends every move behind somebody.",
+    "aiLevel": "normal",
+    "aiStyle": "pia",
+    "taunt": "I stayed behind you till it mattered. That is all I know.",
+    "praise": "If the line were one car further on!"
+   },
+   "setup": {
+    "track": "moor",
+    "laps": 2,
+    "opp": 4,
+    "kit": true,
+    "n": 5,
+    "styles": true,
+    "seed": null,
+    "mix": {
+     "easy": "eggg",
+     "medium": "mmee",
+     "hard": "nmmm"
+    }
+   },
+   "twist": {
+    "id": "style",
+    "text": "Pia ends every move behind somebody."
+   },
+   "goal": {
+    "type": "custom",
+    "beat": "pia",
+    "text": "Finish in front of Pia."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish in front of Pia",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Win the race",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "mix": {
+      "easy": "gggg",
+      "medium": "eggg",
+      "hard": "mmee"
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival drives a step gentler."
    }
   },
   {
    "id": "c8",
    "act": 3,
-   "title": "Championship Round 2",
+   "title": "Signs by the Sea",
    "boss": false,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "Oto is the one to beat today. Tighter track, with upgrade parts."
-    },
-    {
-     "who": "coach",
-     "text": "Cool your engine when you can."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "Almost there."
-    }
-   ],
+   "stop": {
+    "line": "Sun, sea, and a sign at every corner.",
+    "new": "Road signs: each corner has its own, for everybody.",
+    "after": "Oto's cup has no nick. Who is left?"
+   },
    "opponent": {
     "name": "Oto Lind",
     "emoji": "",
     "cast": "oto",
-    "personality": "Cold engine, calm head.",
-    "aiLevel": "hard",
-    "aiStyle": "cool"
+    "personality": "Shifts down early and cools.",
+    "aiLevel": "normal",
+    "aiStyle": "oto"
    },
    "setup": {
-    "players": 1,
     "track": "riviera",
-    "laps": 2,
-    "opp": 4,
-    "diff": "hard",
-    "upg": true,
+    "laps": 1,
+    "opp": 3,
+    "road": true,
+    "weather": true,
+    "n": 4,
+    "styles": true,
     "seed": null,
-    "tutorial": false,
-    "field": "normal"
+    "mix": {
+     "easy": "eeg",
+     "medium": "mme",
+     "hard": "nnm"
+    }
    },
-   "twist": {
-    "id": "upgrades",
-    "param": 3,
-    "text": "Rule: draft 3 upgrade cards before the race."
-   },
+   "twist": null,
    "goal": {
     "type": "custom",
-    "value": 3,
-    "text": "Finish on the podium, in the top 3."
+    "place": 2,
+    "text": "Finish in the top 2."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Finish in the top 3",
+     "text": "Finish in the top 2",
      "test": {
       "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
      }
     },
     {
@@ -716,89 +680,70 @@
       "op": "<=",
       "v": 1
      }
-    },
-    {
-     "text": "No spin-outs",
-     "test": {
-      "k": "spins",
-      "op": "<=",
-      "v": 0
-     }
     }
    ],
    "easier": {
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "twist": null,
     "setup": {
-     "upg": false,
-     "field": "easy"
+     "mix": {
+      "easy": "ggg",
+      "medium": "eeg",
+      "hard": "mme"
+     }
     },
     "maxStars": 2,
-    "text": "Oto drives at normal skill, the others gently. No upgrade parts."
+    "text": "Every rival drives a step gentler."
    }
   },
   {
    "id": "c9",
    "act": 3,
-   "title": "The Grand Final",
-   "boss": true,
-   "intro": [
-    {
-     "who": "coach",
-     "text": "Bex drives all gas and no fear. You start with only 4 heat."
-    },
-    {
-     "who": "coach",
-     "text": "A podium today makes you champion. Everything you learned, in one race."
-    }
-   ],
-   "outro": [
-    {
-     "who": "coach",
-     "text": "Champion! The season is yours."
-    }
-   ],
+   "title": "The Queue",
+   "boss": false,
+   "stop": {
+    "line": "One shelf of parts and four drivers. Dax hates queues.",
+    "new": "The garage: pick parts in turn, 3 rounds.",
+    "after": "Dax owes you a sandwich."
+   },
    "opponent": {
-    "name": "Bex Hollis",
+    "name": "Dax Orrin",
     "emoji": "",
-    "cast": "bex",
-    "personality": "All gas, no fear.",
-    "aiLevel": "hard",
-    "aiStyle": "aggressive",
-    "taunt": "Brake? I do not know the word.",
-    "praise": "That was a drive. Champion."
+    "cast": "dax",
+    "personality": "Drives where nobody else is.",
+    "aiLevel": "normal",
+    "aiStyle": "dax"
    },
    "setup": {
-    "players": 1,
-    "track": "canyon",
+    "track": "riviera",
     "laps": 2,
-    "opp": 4,
-    "diff": "hard",
-    "upg": false,
+    "opp": 3,
+    "garage": "regular",
+    "n": 4,
+    "styles": true,
     "seed": null,
-    "tutorial": false,
-    "field": "normal"
+    "mix": {
+     "easy": "eee",
+     "medium": "nmm",
+     "hard": "nnm"
+    }
    },
-   "twist": {
-    "id": "lowheat",
-    "param": 2,
-    "text": "Boss rule: you start with 4 heat instead of 6."
-   },
+   "twist": null,
    "goal": {
     "type": "custom",
-    "value": 3,
-    "text": "Finish on the podium, in the top 3."
+    "place": 2,
+    "text": "Finish in the top 2."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Finish in the top 3",
+     "text": "Finish in the top 2",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "No spin-outs",
+     "text": "No spins",
      "test": {
       "k": "spins",
       "op": "<=",
@@ -815,13 +760,17 @@
     }
    ],
    "easier": {
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "twist": null,
     "setup": {
-     "field": "easy"
+     "mix": {
+      "easy": "ggg",
+      "medium": "eee",
+      "hard": "nmm"
+     }
     },
     "maxStars": 2,
-    "text": "Bex drives at normal skill, the others gently, and you keep all 6 heat."
+    "text": "Every rival drives a step gentler."
    },
    "unlock": [
     {
@@ -830,6 +779,407 @@
      "text": "Champion title"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "act": 3,
+   "title": "Without a Note",
+   "boss": true,
+   "stop": {
+    "line": "Kit burned his note. He wants to know if he is any good.",
+    "new": "Clever parts: new kinds lie on Mara's shelf.",
+    "after": "Kit lost and laughed. That is new too."
+   },
+   "opponent": {
+    "name": "Kit Marlow",
+    "emoji": "",
+    "cast": "kit",
+    "personality": "Saves his heat and never spins.",
+    "aiLevel": "normal",
+    "aiStyle": "kit",
+    "taunt": "I am good! Nat... No. I was lucky. Again?",
+    "praise": "That was the best race of my life, and I lost it!"
+   },
+   "setup": {
+    "track": "riviera",
+    "laps": 2,
+    "opp": 3,
+    "kit": true,
+    "kitSet": "all",
+    "n": 4,
+    "styles": true,
+    "seed": null,
+    "mix": {
+     "easy": "mee",
+     "medium": "nmm",
+     "hard": "hnn"
+    }
+   },
+   "twist": {
+    "id": "style",
+    "text": "Kit saves his heat and never spins."
+   },
+   "goal": {
+    "type": "custom",
+    "beat": "kit",
+    "text": "Finish in front of Kit."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish in front of Kit",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Win the race",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "mix": {
+      "easy": "ggg",
+      "medium": "mee",
+      "hard": "nmm"
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival drives a step gentler."
+   }
+  },
+  {
+   "id": "n2",
+   "act": 4,
+   "title": "Ink and Coffee",
+   "boss": false,
+   "stop": {
+    "line": "The drivers are on strike, so it is two laps. The newest note is still warm.",
+    "new": "Sponsors: be bold in the press corner and get a card.",
+    "after": "The cup with the nick belongs to Bex."
+   },
+   "opponent": {
+    "name": "Juno Vega",
+    "emoji": "",
+    "cast": "juno",
+    "personality": "Brakes late, in every corner.",
+    "aiLevel": "normal",
+    "aiStyle": "juno"
+   },
+   "setup": {
+    "track": "lagoon",
+    "opp": 3,
+    "event": "e3",
+    "kit": true,
+    "n": 4,
+    "styles": true,
+    "seed": null,
+    "mix": {
+     "easy": "mme",
+     "medium": "mmm",
+     "hard": "nnm"
+    },
+    "laps": 3
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "place": 2,
+    "text": "Finish in the top 2."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish in the top 2",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Win the race",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "mix": {
+      "easy": "ggg",
+      "medium": "mme",
+      "hard": "mmm"
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival drives a step gentler."
+   }
+  },
+  {
+   "id": "n3",
+   "act": 4,
+   "title": "Six Cars",
+   "boss": false,
+   "stop": {
+    "line": "Everybody is here. Bex never stays for the band.",
+    "new": "A full grid: two cars on a space, and it is full.",
+    "after": "Three thousand people and a band."
+   },
+   "opponent": {
+    "name": "Pia Rask",
+    "emoji": "",
+    "cast": "pia",
+    "personality": "Ends every move behind somebody.",
+    "aiLevel": "normal",
+    "aiStyle": "pia"
+   },
+   "setup": {
+    "track": "lagoon",
+    "laps": 2,
+    "opp": 5,
+    "kit": true,
+    "n": 6,
+    "styles": true,
+    "seed": null,
+    "mix": {
+     "easy": "mmmme",
+     "medium": "nnnmm",
+     "hard": "nnnnn"
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "place": 3,
+    "text": "Finish in the top 3."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish in the top 3",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Win the race",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "mix": {
+      "easy": "ggggg",
+      "medium": "mmmme",
+      "hard": "nnnmm"
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival drives a step gentler."
+   }
+  },
+  {
+   "id": "n4",
+   "act": 4,
+   "title": "Everything at Once",
+   "boss": false,
+   "stop": {
+    "line": "Weather, signs, parts and three laps. Tomorrow is the last race.",
+    "new": "All of it together, on the long straight.",
+    "after": "Mara tells the buyer that the car rattles."
+   },
+   "opponent": {
+    "name": "Kit Marlow",
+    "emoji": "",
+    "cast": "kit",
+    "personality": "Saves his heat and never spins.",
+    "aiLevel": "normal",
+    "aiStyle": "kit"
+   },
+   "setup": {
+    "track": "lagoon",
+    "laps": 3,
+    "opp": 3,
+    "kit": true,
+    "kitSet": "all",
+    "weather": true,
+    "road": true,
+    "n": 4,
+    "styles": true,
+    "seed": null,
+    "mix": {
+     "easy": "mmm",
+     "medium": "nnn",
+     "hard": "hnn"
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "place": 2,
+    "text": "Finish in the top 2."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish in the top 2",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Win the race",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "mix": {
+      "easy": "ggg",
+      "medium": "mmm",
+      "hard": "nnn"
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival drives a step gentler."
+   }
+  },
+  {
+   "id": "n5",
+   "act": 4,
+   "title": "The Last Note",
+   "boss": true,
+   "stop": {
+    "line": "No note on the seat today. Bex waits at the front.",
+    "new": "Nothing new. You know it all.",
+    "after": "Ten thousand people, and nobody goes home."
+   },
+   "opponent": {
+    "name": "Bex Hollis",
+    "emoji": "",
+    "cast": "bex",
+    "personality": "Boosts whenever she can.",
+    "aiLevel": "normal",
+    "aiStyle": "bex",
+    "taunt": "Alone again. You were nearly there. Please come back.",
+    "praise": "Half a car. I could hear you laugh."
+   },
+   "setup": {
+    "track": "lagoon",
+    "laps": 3,
+    "opp": 4,
+    "kit": true,
+    "kitSet": "all",
+    "n": 5,
+    "styles": true,
+    "seed": null,
+    "mix": {
+     "easy": "meee",
+     "medium": "mmee",
+     "hard": "nmmm"
+    }
+   },
+   "twist": {
+    "id": "style",
+    "text": "Bex boosts whenever she can."
+   },
+   "goal": {
+    "type": "custom",
+    "place": 1,
+    "text": "Win the race."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the race",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "No spins",
+     "test": {
+      "k": "spins",
+      "op": "<=",
+      "v": 0
+     }
+    },
+    {
+     "text": "4 slipstreams",
+     "test": {
+      "k": "slips",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "mix": {
+      "easy": "gggg",
+      "medium": "meee",
+      "hard": "mmee"
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival drives a step gentler."
+   }
   }
  ]
 }

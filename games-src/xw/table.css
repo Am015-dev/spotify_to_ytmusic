@@ -161,7 +161,6 @@ html.ph.ph-big.bf.ph-info #ppop.pp-info{position:fixed;inset:auto 16px 16px auto
 /* the title keeps its size on a computer too */
 html #modal .dlg.start h1.na-title{font-size:clamp(30px,8vw,46px)!important}
 html #modal .dlg.start .launchbar .na-play{font-size:26px!important}
-.dlg.rules p b{white-space:nowrap}
 .race .ico{width:18px;height:18px;vertical-align:-3px}
 @media (max-height:620px){#bfdial .dface{gap:3px;padding:4px}#bfdial .dwin{padding:4px 6px}#bfbar{padding-top:6px;padding-bottom:calc(6px + var(--sab,0px));gap:4px}}
 

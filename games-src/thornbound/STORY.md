@@ -1,14 +1,10 @@
-# Thornbound Throne: story (all text lives in game/src/story.js and campaign.json)
+# Thornbound Throne: story
+
+The journey (sixteen stops, "The Warm Egg") is in JOURNEY.md, its words in journey-story.json. This page is about the tutorial and the quick game (game/src/story.js).
 
 ## Cast
-- **Old Ysolde the Bog Chieftain** (guide, teal): reads the marsh's omens, speaks in warm, short lines. Teaches the tutorial and every Story intro.
-- **Tamsin of the Gate** (rival, blue; the Salt Crown): cheerful, careless, keeps the king's gate and wants its tolls. Your first rival, in the tutorial and chapter 1.
-- Later rivals (see campaign.json): Brother Fennick, Pan Steward Halvard Crane, Mother Quill, Captain Rook Ashby, Sable the Ember Heir, Tide Marshal Ida Marsh.
-
-## Arc in three acts
-1. **Spring in the Reeds** (chapters 1-4): the old king is dead; you, a Reedfolk heir, learn the road: clashes, Heralds, the Great Road, Lore. Boss: the Pan Steward's Toll.
-2. **Summer of Knives** (chapters 5-7): three rivals at the table; Councils, the Favour, Deadly agents. Boss: Sable, the Ember Heir.
-3. **The Long Winter** (chapters 8-10): the sharpest rivals, a boss rule in every crowning fight, and the Throne.
+- **Old Ysolde the Bog Chieftain** (guide, teal): reads the marsh's omens, speaks in warm, short lines. Teaches the tutorial.
+- **Tamsin of the Gate** (rival, blue; the Salt Crown): cheerful, careless, keeps the king's gate. The rival of the tutorial and of stop 1.
 
 ## Tutorial = the prologue (chapters of one real round)
 1 The Gate Road (bid, Kingdom Card) - 2 Banners and Secrets (Herald, hidden cards) - 3 Muster the Reeds (Supporters, order) - 4 The Reckoning (Clash, claim, scoring, end).

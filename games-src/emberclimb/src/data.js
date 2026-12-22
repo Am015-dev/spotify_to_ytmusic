@@ -1,7 +1,7 @@
 // Emberclimb data: heroes and shared tables. Cards: cards.js, relics / potions / blessings: items.js, events: events.js, foes and decks: foes.js.
 // Every number is the number of the table game (SCALE 1). pub flags in the data say what is published and what is ours; the count is in rules-notes.md.
 (function () {
-  var SCALE = 1, CAPS = { str: 8, blk: 20, en: 6, shiv: 5, poison: 30, deb: 3, mir: 5, orb: { L: 6, F: 6, D: 3 } };
+  var SCALE = 1, CAPS = { str: 8, blk: 20, en: 6, shiv: 5, poison: 30, deb: 3, mir: 5, status: 36, daze: 10, orb: { L: 6, F: 6, D: 3 } };
   var rep = function (id, n) { var a = []; while (n--) a.push(id); return a; };
   var H = {
     w: { k: 'w', name: 'Garrick Cinderplate', role: 'Ember Warrior', hp: 10, mech: 'Strength: +1 damage on every hit. Heals 1 after each fight.', art: 'broad-shouldered armoured warrior with a glowing ember-forged greatsword', relic: 'ember-brand', start: rep('w-strike', 5).concat(rep('w-defend', 4), 'w-hammer'), col: '#c8472b' },
@@ -20,5 +20,5 @@
   }, COLS = { 1: [1.5], 3: [0.5, 1.5, 2.5], 4: [0.2, 1.1, 2, 2.9], 5: [0, 0.75, 1.5, 2.25, 3] }, TOKENS = { D: ['m', 'm', 'm', 'e', 'e', 'e', 'v', 'v'], L: ['r', 'r', 'r', 's', 's', 't', 't'] };
   var C = EC.CARDSET, I = EC.ITEMS, F = EC.FOES;
   EC.D = { SCALE: SCALE, CAPS: CAPS, CARDS: C.CARDS, ORDER: C.ORDER, H: H, ENEMIES: F.ENEMIES, ENC: F.ENC, IMPS: F.IMPS, RELICS: I.RELICS, POTIONS: I.POTIONS, BLESS: I.BLESS, EVENTS: EC.EVENTSET, EVDECK: EC.EVENTDECK, NODES: NODES, MAPS: MAPS, COLS: COLS, TOKENS: TOKENS,
-    GENTLE: { hp: 2, pots: 3, pot: 'healing-draught', rest: 6 } };   // Easy, a named choice: double HP, 3 Healing Draughts, Rest heals 6. Foes stay the same.
+    GENTLE: { hp: 2, pots: 3, pot: 'healing-draught', rest: 6, foe: [90, 75, 65, 65] } };   // Easy, a named choice: double HP, 3 Healing Draughts, Rest heals 6, foes have 90 / 75 / 65 % of their HP in act 1 / 2 / 3.
 })();

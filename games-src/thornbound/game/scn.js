@@ -43,7 +43,7 @@
       return GXS.wait(function () { return document.querySelector('.gxj-call .gxj-go'); }, 10000).then(function () { return new Promise(function (r) { setTimeout(r, 500); }); });
     },
     checks: [
-      { kind: 'visible', sel: '.gxj-map .gxj-svg', name: 'journey map' },
+      { kind: 'visible', sel: '.gxj-map', name: 'journey map' },
       { kind: 'fn', name: 'every stop is on the map, one can be played, and no spotlight strip', fn: function () { var n = document.querySelectorAll('.gxj-stop').length; if (n !== CAMPAIGN.chapters.length) return n + ' stops on the map'; return (!!document.querySelector('.gxj-call .gxj-go') && !document.querySelector('.gxt-top')) || 'no Play at the next stop, or a spotlight strip is left'; } }
     ]
   });

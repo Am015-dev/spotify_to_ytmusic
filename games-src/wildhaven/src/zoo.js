@@ -20,7 +20,7 @@ var WHZ = (function () {
     var vb = svg.viewBox.baseVal, p = G.pl[WHP.seat ? WHP.seat() : 0];
     var pts = [].map.call(svg.querySelectorAll('.wh-bld'), function (b) { return [+b.getAttribute('data-cx'), +b.getAttribute('data-cy')]; }).filter(function (x) { return !isNaN(x[0]); });
     // tint: phase of the day from the break track
-    var f = G.brkMax ? G.brk / G.brkMax : 0, tint = f < 0.55 ? null : f < 0.8 ? ['#ffb347', 0.13 + (f - 0.55) * 0.4] : ['#24346e', 0.16 + (f - 0.8) * 0.9];
+    var f = G.brkMax ? G.brk / G.brkMax : 0, tint = f < 0.55 ? null : ['#ffb347', 0.06 + (f - 0.55) * 0.3];   // a warm evening towards the break, never a dark one
     svg.setAttribute('data-phase', f < 0.55 ? 'day' : f < 0.8 ? 'afternoon' : 'dusk');
     if (tint) svg.appendChild(sv('rect', { x: vb.x, y: vb.y, width: vb.width, height: vb.height, fill: tint[0], opacity: Math.min(0.34, tint[1]).toFixed(2), class: 'wh-tint', 'pointer-events': 'none' }));
     if (pts.length < 2) return;

@@ -1,5 +1,5 @@
 // Plays full games through the real page, only by touching what is lit or offered, on the phone and the laptop. A failure blocks the deploy.
-//   NODE_PATH=... node sweep.js [games=16]     QUICK=1: 5 games
+//   NODE_PATH=... node sweep.js [games=16]     QUICK=1: 5 games     STOPS=1,43,112: these stops of the journey, from the map through scene and game to the result, on the phone and the laptop
 // Fails on: page errors; a lit thing that does nothing when touched (dead touch); a covered or cut button; sideways scroll; anything stuck; a wrong total on a mat;
 // broken engine invariants; bids, market or djinns missing from the table; a phone sheet that does not close back to the same state; text under 14 px (16 on the laptop);
 // the land under 55 % of the phone; no result at the end; Learn or a journey stop that hides a part; Settings or Map that do not lead back.
@@ -35,19 +35,23 @@ const LIB = module.exports.LIB = () => {
       for (const p of G.pl) { const e = document.querySelector(`.mat[data-seat="${p.i}"] .tot`); if (!e || parseInt(e.textContent) !== shownTotal(p)) bad.push('total of seat ' + p.i); }
       const inv = checkInvariants(); if (inv.length && !G.q) bad.push('engine: ' + inv.join('; ')); return bad; } };
 };
-async function game(b, url, gi) {
-  const m = MODES[gi % MODES.length], vp = SIZES[(gi + (gi >> 2)) % SIZES.length], bad = new Set(), ctx = await b.newContext({ viewport: vp, hasTouch: vp.width < 500 }), p = await ctx.newPage(), z = ms => p.waitForTimeout(ms);
+async function game(b, url, gi, job) {
+  const m = job ? { stop: job.stop } : MODES[gi % MODES.length], vp = job ? SIZES[job.k] : SIZES[(gi + (gi >> 2)) % SIZES.length], bad = new Set(), ctx = await b.newContext({ viewport: vp, hasTouch: vp.width < 500 }), p = await ctx.newPage(), z = ms => p.waitForTimeout(ms);
   p.on('pageerror', e => bad.add('page error ' + e.message)); p.on('console', c => { if (c.type() === 'error' && !/Failed to load|ERR_/.test(c.text())) bad.add('console ' + c.text().slice(0, 120)); });
   const hit = async (x, y) => vp.width < 500 ? p.touchscreen.tap(x, y) : p.mouse.click(x, y); let rnd = gi * 7919 + 13; const R = n => (rnd = (rnd * 1103515245 + 12345) & 0x7fffffff, (rnd >>> 9) % n); let last = '', touches = 0;
   try {
     await p.goto(url); await z(500); await p.evaluate(LIB);
-    await p.evaluate(({ m, gi }) => { ANIM = 0; setSeed(gi * 31 + 5); if (m.stage) { const s = jS(); for (let i = 1; i < 30; i++) s.stars[i] = 1; jPlay(m.stage + (gi % 3) * 6); GXSE.close(); UI.modal = null; refresh(); } else if (m.learn) learnStart(); else { UI.setup.np = m.np; UI.setup.ex = m.ex || {}; beginGame(); } }, { m, gi });
+    const press = async sel => { const r = await p.waitForSelector(sel, { timeout: 15000 }); await z(60); const q = await r.boundingBox(); await hit(q.x + q.width / 2, q.y + q.height / 2); touches++; };
+    const scene = async () => { await p.waitForFunction(() => window.GXStory.now && GXStory.now.lines, null, { timeout: 15000 }); while (await p.evaluate(() => !!GXStory.now)) { await press('.gxs-go'); await z(30); } };
+    if (m.stop) { await p.evaluate(({ id, gi }) => { ANIM = 0; setSeed(gi * 31 + 5); const s = jS(); for (const x of J_STOP_IDS) if (x < id) s.stars[x] = 1; jPut(); JR.save = null; UI.modal = 'start'; render(); }, { id: m.stop, gi });
+      await press('#modal [data-ui=journey]'); await press('.gxj-call .gxj-go'); await press('.gxj-row .gxj-go'); await scene(); touches = 0; }
+    else await p.evaluate(({ m, gi }) => { ANIM = 0; setSeed(gi * 31 + 5); if (m.stage) { const s = jS(); for (let i = 1; i < 30; i++) s.stars[i] = 1; jPlay(m.stage + (gi % 3) * 6); } else if (m.learn) learnStart(); else { UI.setup.np = m.np; UI.setup.ex = m.ex || {}; beginGame(); } }, { m, gi });
     // sheets, settings and map lead back to exactly the same table (once per game)
     await p.waitForFunction(() => !!me()); await p.waitForTimeout(150);
     const same = async (what, open, close) => { const a = await p.evaluate(() => __t.sig()); await p.evaluate(open); await z(350); await p.evaluate(close); await z(350); const c = await p.evaluate(() => __t.sig()); if (a !== c) bad.add(what + ' does not lead back: ' + a + ' / ' + c); };
     for (const s of ['bids', 'market', 'djinns']) if (vp.width < 500) await same(s, `document.querySelector('#edges [data-sheet=${s}]').click()`, `document.querySelector('#${s} .back').click()`);
     await same('settings', "document.querySelector('[data-gx=menud]').click();document.querySelector('#menubody [data-v=setd]').click()", "document.querySelector('#setd .gx-x').click()");
-    if (m.stage) await same('map', "document.querySelector('[data-ui=map]').click()", "[...document.querySelectorAll('#modal button')].find(b=>/Back to the game/.test(b.textContent)).click()");
+    if (m.stage || m.stop) await same('map', "document.querySelector('[data-ui=map]').click()", "[...document.querySelectorAll('.gxj-head button')].find(b=>/Back to the game/.test(b.textContent)).click()");
     for (let k = 0, idle = 0; k < 2600; k++) {
       const st = await p.evaluate(() => ({ over: !!G.over, me: !!me() && !UI.walking && !autoMove(), sig: __t.sig() })); if (st.over) break;
       if (!st.me) { if (++idle > 400) { bad.add('stuck while waiting: ' + st.sig); break; } await z(15); continue; } idle = 0;
@@ -58,12 +62,12 @@ async function game(b, url, gi) {
       await hit(c.x, c.y); touches++; last = c.k + ' ' + c.l; await z(12);
       let now = await p.evaluate(() => __t.sig()); if (now === st.sig) { await z(250); now = await p.evaluate(() => __t.sig()); if (now === st.sig && !c.cov) { bad.add('dead touch: ' + last + ' at ' + st.sig); if (bad.size > 6) break; } }
       if (now.split('|')[15]) { bad.add('a lit thing only explained itself: ' + last); await p.evaluate(() => { hideInfo(); }); } }
-    for (const x of await p.evaluate(() => __lies)) bad.add(x); await z(700); if (!await p.evaluate(() => !!G.over)) bad.add('game not finished, last ' + last); else if (!await p.evaluate(() => UI.modal === 'over')) bad.add('no result');
+    for (const x of await p.evaluate(() => __lies)) bad.add(x); await z(700); if (!await p.evaluate(() => !!G.over)) bad.add('game not finished, last ' + last); else if (!await p.evaluate(() => UI.modal === 'over')) bad.add('no result'); else if (m.stop) { await z(1500); const f = await p.evaluate(() => !!GXStory.now || !!document.querySelector('.gxj-card')); if (!f) bad.add('neither scene nor result card'); if (await p.evaluate(() => !!GXStory.now)) await scene(); await p.waitForSelector('.gxj-row .gxj-go'); m.end = await p.evaluate(() => document.querySelector('.gxj-card h3').textContent); await press('.gxj-row .gxj-go'); await p.waitForTimeout(1400); if (!await p.evaluate(() => !!document.querySelector('.gxj-map,.gxs-root') || (JR.on && !G.over))) bad.add('the result leads nowhere'); }
   } catch (e) { bad.add('crash ' + e.message.slice(0, 160) + ' last ' + last); }
   await ctx.close(); return { gi, m: JSON.stringify(m), vp: vp.width + 'x' + vp.height, touches, bad: [...bad] };
 }
 if (require.main === module) (async () => {
-  const url = await gx.url('sands-of-qamar', { file: FILE }), b = await chromium.launch(Object.assign({ args: ['--no-sandbox'] }, require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {})); const q = process.env.ONLY ? Array(N).fill(+process.env.ONLY) : [...Array(N).keys()]; let fail = 0;
-  await Promise.all(Array.from({ length: Math.min(JOBS, N) }, async () => { while (q.length) { const r = await game(b, url, q.shift()); if (r.bad.length) fail++; console.log(`${r.bad.length ? 'FAIL' : 'ok  '} game ${r.gi} ${r.vp} ${r.m} ${r.touches} touches`); r.bad.slice(0, 8).forEach(x => console.log('     - ' + x)); } }));
-  await b.close(); console.log(`${N - fail}/${N} games clean`); process.exit(fail ? 1 : 0);
+  const url = await gx.url('sands-of-qamar', { file: FILE }), b = await chromium.launch(Object.assign({ args: ['--no-sandbox'] }, require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {})); const q = process.env.ONLY ? Array(N).fill(+process.env.ONLY) : [...Array(N).keys()], ST = process.env.STOPS ? process.env.STOPS.split(',').flatMap(x => [0, 1].map(k => ({ stop: +x, k }))) : null; let fail = 0; if (ST) { q.length = 0; ST.forEach((_, i) => q.push(i)); }
+  await Promise.all(Array.from({ length: Math.min(JOBS, N) }, async () => { while (q.length) { const r = await (i => game(b, url, i, ST && ST[i]))(q.shift()); if (r.bad.length) fail++; console.log(`${r.bad.length ? 'FAIL' : 'ok  '} game ${r.gi} ${r.vp} ${r.m} ${r.touches} touches`); r.bad.slice(0, 8).forEach(x => console.log('     - ' + x)); } }));
+  await b.close(); const all = ST ? ST.length : N; console.log(`${all - fail}/${all} games clean`); process.exit(fail ? 1 : 0);
 })();

@@ -72,7 +72,7 @@ function rest(cb) { // the rival's move stays on the table until I tap anywhere
   endRest(); var c = h('button#rvrest', { type: 'button' }, h('b', UI.cap), h('span', 'Tap to go on')); document.body.appendChild(c); if (document.documentElement.classList.contains('ph')) { c.style.top = $('#dock').getBoundingClientRect().top + 2 + 'px'; c.style.bottom = 'auto'; } /* phone: over the empty prompt line, never over their quilt */ UI.rest = { cb: cb, seq: UI.seq }; document.documentElement.classList.add('rvrest'); var pr = $('#prompt'); if (pr) pr.textContent = '';
 }
 function endRest() { UI.rest = null; var c = $('#rvrest'); if (c) c.remove(); document.documentElement.classList.remove('rvrest'); }
-document.addEventListener('click', function (e) { var r = UI.rest; if (!r || (e.target.closest && e.target.closest('.gx-bar, .gx-drawer'))) return; e.preventDefault(); e.stopImmediatePropagation(); endRest(); if (r.seq === UI.seq) r.cb(); }, true);
+document.addEventListener('click', function (e) { var r = UI.rest; if (!r || (e.target.closest && e.target.closest('.gx-bar, .gx-drawer, .gxr'))) return; e.preventDefault(); e.stopImmediatePropagation(); endRest(); if (r.seq === UI.seq) r.cb(); }, true);
 function patchCell(seat, cells) { var q = seat === viewSeat() ? $('#quilt') : $('.oppq[data-seat="' + seat + '"]'), c = cells[cells.length >> 1]; return q && c ? q.querySelectorAll('.qc')[c[1] * 9 + c[0]] : $('#quilt'); }
 function floatText(txt, el, color, wide) { var mm = String(txt).match(/^[+\u2212-]?\d+(?: pts| buttons?)?/); if (!mm) return; txt = mm[0]; /* W470: only a short number flies */ var r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 }; var f = h('div.flt' + (wide ? '.r' : ''), txt); f.style.left = (wide ? Math.max(120, Math.min(innerWidth - 120, r.left + r.width / 2)) : r.left + r.width / 2 - 18) + 'px'; var hb = $('.gx-bar'), hbB = hb ? hb.getBoundingClientRect().bottom : 0; f.style.top = Math.max(r.top + r.height / 2 - 10, hbB + 54) + 'px'; /* R16: the pop rises at most 46 px, so it never reaches the Rules/Menu buttons */ if (color) f.style.color = color; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1800); }
 function playEvents(evs, before, done) {
@@ -108,9 +108,10 @@ function schedule() {
   clearTimeout(UI.tm.ai); if (!G) return; if (G.over) { return later(amt(500), finish); }
   turnCheck();
   var s = swWho(G); if (UI.tutorial && !UI.tutAi) return; if (isHuman(s)) { if (typeof hlpPhaseUpdate === 'function') hlpPhaseUpdate(); return; }
-  if (UI.goal) return; UI.tm.ai = later(Math.max(80, Math.min(AIDELAY, sp(150))), aiStep); /* R1: about 2 s per rival move, tap to skip */
+  if (UI.goal || window.GXR && GXR.isOpen()) return; UI.tm.ai = later(Math.max(80, Math.min(AIDELAY, sp(150))), aiStep); /* R1: about 2 s per rival move, tap to skip */
 }
 function aiStep() { // the rival's turn, one visible step at a time (caption, flash, then the move on their quilt)
+  if (window.GXR && GXR.isOpen()) return;   // the rules book is open: it goes on when the book closes
   if (!G || G.over || UI.busy || UI.goal) return; var s = swWho(G); if (isHuman(s)) return; UI.fast = UI.fast || UI.rvPrev === s; UI.rvPrev = s; /* R2: a rival's 2nd move in a row plays at speed */ var m = UI.tutorial && !G.pend ? { t: 'adv' } : aiMove(G, UI.tutorial ? 'simple' : lvlOf(s), rngUI), nm = nameOf(s);
   if (!amt(1)) return act(m);
   var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };

@@ -25,12 +25,12 @@ TN.relic = function () {
     y: F.road >= 0 ? 'On the Furnace Road a watch tile is drawn at every step. Corruption is ' + F.taint + ' of 12.' : n ? n + (n === 1 ? ' die hunts it' : ' dice hunt it') + ': found ' + r + ' times in 100. Found means corruption. Each step makes the next one riskier this round.' : 'No die hunts it now: this step is safe.', go: function () { T2.play(m); } });
 };
 // ---------------------------------------------------------------- nations, decks, champions
-TN.nation = function (n) {
-  var m = TN.moves(function (x) { return x.a === 'dip' && x.n === n; })[0], p = G.pol[n]; if (!m) return false; var c = T2.capOf(n), w = NATIONS[n].short.replace(/^The /, '');
+TN.nation = function (n, now) {   // now = the window I came from has said it all
+  var m = TN.moves(function (x) { return x.a === 'dip' && x.n === n; })[0], p = G.pol[n]; if (!m) return false; if (now) { T2.play(m); return true; } var c = T2.capOf(n), w = NATIONS[n].short.replace(/^The /, '');
   return TN.ask({ id: 'nat' + n, i: m.i, rids: c ? [c] : [], t: p.s === 1 ? 'The ' + w + ' go to war' : 'Call the ' + w + ': ' + p.s + ' to ' + (p.s - 1) + (p.s === 2 ? ' step' : ' steps') + ' from war', cta: p.s === 1 ? 'To war' : 'Call them', y: p.s === 1 ? 'From now on they attack, raise troops and march abroad.' : 'Only a nation at war can attack, raise troops and march abroad.', go: function () { T2.play(m); } });
 };
-TN.deck = function (d) {
-  var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); var h = G.hand[T2.me()].length;
+TN.deck = function (d, now) {
+  var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); if (now) { T2.play(m); return true; } var h = handOf(G, T2.me()).length;
   return TN.ask({ id: 'deck' + d, i: m.i, rids: [], t: d === 'C' ? 'Draw a hero card' : 'Draw a war card', cta: 'Draw it', y: 'You hold ' + h + ' of 6 cards' + (h >= 6 ? ': one more and you must discard one.' : '.') + (d === 'C' ? ' Hero cards help the relic and the heroes.' : ' War cards raise armies, call nations and strike.'), go: function () { T2.play(m); } });
 };
 // ---------------------------------------------------------------- a place on the map: everything I can do there
@@ -84,6 +84,8 @@ TN.whyTo = function (from, to) {
 TN.why = function (rid) {
   var me = T2.me(), up = T2.sel >= 0 ? G.dice[me][T2.sel] : null, mine = armyAt(G, rid, me), foe = armyAt(G, rid, other(me)), w = up && DICE.word(up), n = REG[rid].nat;
   if (foe) { var near = adj(rid).filter(function (r) { return armyAt(G, r, me); }); return near.length ? near.some(function (r) { return canAttackFrom(G, me, r); }) ? 'Touch your army next to it first, then this one' : TN.the(natsIn(G.A[near[0]])[0]) + ' stand next to it, but they are not at war' : ''; }
+  var cap = Object.keys(G.pol).filter(function (q) { return natSide(q) === me && T2.capOf(q) === rid && G.pol[q].s; })[0];
+  if ((up === 'M' || up === 'X') && cap && !G.pol[cap].a && G.pol[cap].s === 1) return TN.the(cap) + ' still sleeps, one step from war. A hero who comes here wakes it, or an attack';
   if (mine) {
     if (!moveArmyTargets(G, me, rid).length && !attackTargets(G, me, rid).length) return 'This army has nowhere to go now';
     if (!up) return 'No die left that moves an army: that takes a Legion, or an Envoy with a strategos'; if (up === 'C') return 'An Envoy die moves an army only with a strategos or a hero'; if (up === 'M') return 'A Levy die raises troops and calls nations, it moves no army'; if (up === 'E') return 'A Decree die is for cards';
@@ -114,7 +116,7 @@ TN.info = function (rid) {   // what is this place? a small note beside it, gone
   var r = REG[rid]; if (!r || DIR.cur) return false; var n = r.nat, p = n && G.pol[n], c = r.set && controller(G, rid), pts = VP[r.set] || 0, L = [], who = function (a) { return natsIn(a).map(function (q) { var u = a[q], w = []; if (u[0]) w.push(u[0] + ' foot'); if (u[1]) w.push(u[1] + ' armoured'); if (u[2]) w.push(u[2] + (q === 'pt' ? u[2] === 1 ? ' Wraith' : ' Wraiths' : u[2] === 1 ? ' leader' : ' leaders')); return NATIONS[q].short + ': ' + w.join(', '); }).join('. '); };
   L.push((r.set ? { strong: 'Stronghold', city: 'City', town: 'Town', fort: 'Fortification' }[r.set] + (pts ? ', ' + pts + (pts === 1 ? ' point' : ' points') : '') : 'Open land') + (n ? '. ' + NATIONS[n].n + ', ' + (p.s ? p.s + (p.s === 1 ? ' step' : ' steps') + ' from war' + (p.a ? '' : ', asleep') : 'at war') : '') + (c && c !== ownerSide(rid) ? '. Held by the ' + (c === 'G' ? 'Night Court' : 'Empire') : '') + '.');
   if (G.A[rid] && units(G.A[rid]) + leaders(G.A[rid])) L.push(who(G.A[rid]) + '.'); if (G.IN[rid]) L.push('Behind the walls: ' + who(G.IN[rid]) + '.');
-  Object.keys(G.C).forEach(function (x) { if (G.C[x] === rid && CHARS[x]) L.push(CHARS[x].short + ': ' + CHARS[x].out); }); if (G.F.loc === rid && G.F.road < 0) L.push(G.F.prog ? 'The relic was last seen here.' : 'The relic is here.');
+  Object.keys(G.C).forEach(function (x) { if (G.C[x] === rid && CHARS[x]) L.push(CHARS[x].short + ': ' + charText(G, x)); }); if (G.F.loc === rid && G.F.road < 0) L.push(G.F.prog ? 'The relic was last seen here.' : 'The relic is here.');
   T2.pop = { rid: rid, info: L }; TN.no = null; T2.sfx('card'); TN.bubble(); return true;
 };
 // ---------------------------------------------------------------- the aim, before anything else: both ways to win, for both sides, on the map
@@ -132,14 +134,15 @@ TN.aim = function (line) {
 TN.PH = ['Cards', 'Relic', 'Hunt', 'Roll', 'Actions', 'Victory'];
 TN.strip = function () {
   var sh = document.getElementById('phSheet'); if (!sh) return; var e = T2.el('dkPhase', 'button', sh), s = DIR.cur, i = s && s.ph != null ? s.ph : s && s.roll ? 3 : T2.phase().i, h = '<b>Round ' + G.turn + '</b>' + TN.PH.map(function (w, k) { return '<i class="' + (k === i ? 'now' : k < i ? 'past' : '') + '">' + w + '</i>'; }).join('');
+  h += SEATS.strip();
   e.type = 'button'; e.hidden = !TN.on(); if (e._h !== h) { e._h = h; e.innerHTML = h; e.setAttribute('aria-label', 'Round ' + G.turn + ', phase ' + TN.PH[i] + '. Tap for the rules of a round'); }
-  e.onclick = function (ev) { ev.stopPropagation(); if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[i][0]] || 'turn'); };
+  e.onclick = function (ev) { ev.stopPropagation(); if (DIR.busy() || G.pend || SIMPLE.pending) return; if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[i][0]] || 'turn'); };
 };
 TN.round = function () {   // the end of a round and the start of the next one are seen: who holds how many points, then the new cards
-  if (!TN.on() || UI.fast) return; var id = G.rs0 || G.seed, k = G.turn; if (TN.id !== id || k < TN.t) { TN.id = id; TN.t = k; return; } if (k === TN.t) return; TN.t = k;
-  var me = T2.me(), rv = other(me), h = G.hand[me], nw = h.slice(-2).filter(function (c) { return CARD[c]; }).map(function (c) { return CARD[c].n; });
+  if (!TN.on() || UI.fast) return; var id = G.rs0 || G.seed, k = G.turn; if (k === 1) { TN.id = id; TN.t = 1; return; } if (TN.id !== id || k < TN.t) { TN.id = id; TN.t = k; return; } if (k === TN.t) return; TN.t = k;
+  var me = T2.me(), rv = other(me), h = handOf(G, me), nw = h.slice(-2).filter(function (c) { return CARD[c]; }).map(function (c) { return CARD[c].n; });
   DIR.push({ kind: 'event', side: 'N', ph: 5, cap: 'Victory check: you ' + vpOf(G, me) + ' of ' + VPWIN[me] + ', ' + T2.rival() + ' ' + vpOf(G, rv) + ' of ' + VPWIN[rv], note: 'Nobody has won yet. All dice come back.', rids: [], dur: 500 });
-  if (T2.has('cards')) DIR.push({ kind: 'event', side: 'N', ph: 0, cap: 'Round ' + k + ': both sides draw two cards', note: nw.length ? 'Yours: ' + nw.join(' and ') + '.' : '', rids: [], dur: 500 });
+  if (T2.has('cards')) DIR.push({ kind: 'event', side: 'N', ph: 0, cap: 'Round ' + k + ': both sides draw two cards', note: (nw.length ? 'Yours: ' + nw.join(' and ') + '. ' : '') + (PH.foe() && WAR.PLAN_TEXT[PH.foe()] ? 'He ' + WAR.PLAN_TEXT[PH.foe()].replace(/^./, function (c) { return c.toLowerCase(); }) + '.' : ''), rids: [], dur: 500 });
 };
 TN.rollOn = function () {   // I said 'roll' already and the news of the new round came in between: no second tap
   if (SIMPLE.pending !== 'roll' || PH.rollNow !== G.turn || DIR.busy() || !TN.on()) return; setTimeout(function () { if (SIMPLE.pending !== 'roll' || PH.rollNow !== G.turn || DIR.busy()) return; PH.rollNow = 0; T2.sfx('rattle'); T2.rolling = true; SIMPLE.act('roll'); }, 0);
@@ -150,6 +153,10 @@ TN.rollOn = function () {   // I said 'roll' already and the news of the new rou
   var sp = SIMPLE.decide; SIMPLE.decide = function () {   // the first of the new troops stands where I touched
     var it = T2.intent; if (G && G.pend && it && it.then && it.then.length && TN.on()) { var q = it.then.shift(), m = validMoves(G).filter(function (x) { return Object.keys(q).every(function (k) { return x[k] === q[k]; }); })[0]; if (!it.then.length) T2.intent = null; if (m) return { auto: m }; }
     return sp.apply(this, arguments);
+  };
+  var pl = T2.play; T2.play = function (m) {   // the card I drew is turned over in front of me
+    var me = T2.me(), h = m && m.a === 'draw' && TN.on() ? handOf(G, me).slice() : null, v = pl.apply(this, arguments), n = h && handOf(G, me).filter(function (c) { return h.indexOf(c) < 0; })[0];
+    if (n && CARD[n] && !UI.fast) DIR.push({ kind: 'mine', side: me, card: n, drew: 1, cap: 'You draw ' + CARD[n].n, rids: [], dur: 300 }); return v;
   };
   ['play', 'pickDie', 'undo'].forEach(function (k) { var f = T2[k]; T2[k] = function () { T2.pop = null; TN.no = null; return f.apply(this, arguments); }; });
 })();

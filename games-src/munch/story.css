@@ -32,7 +32,7 @@ html.rd .arena .rollbox:has(.roll) .small,html.rd .p2cap.roll .p2t{animation:p2s
 @keyframes p2show{from{opacity:0}to{opacity:1}}
 
 /* ---------- the level track ---------- */
-.trk{flex:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;padding:4px;border-radius:10px;background:linear-gradient(#4a2a15,#331b0c);box-shadow:inset 0 0 0 1px #8a5a2c,inset 0 2px 6px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.4)}
+.trk{flex:none;display:grid;grid-template-columns:repeat(var(--n,10),minmax(0,1fr));gap:2px;padding:4px;border-radius:10px;background:linear-gradient(#4a2a15,#331b0c);box-shadow:inset 0 0 0 1px #8a5a2c,inset 0 2px 6px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.4)}
 .trk .sp{position:relative;min-width:0;height:54px;margin:0;padding:0;border:0;border-radius:6px;cursor:pointer;background:linear-gradient(#d9c396,#b99c69);box-shadow:inset 0 1px 0 #f3e4c0,inset 0 -2px 0 rgba(70,40,12,.5);color:#2b1405}
 .trk .sp:nth-child(even){background:linear-gradient(#cbb283,#aa8b57)}
 .trk .sp.goal{background:linear-gradient(#ffe08a,#dba23a)}
@@ -128,7 +128,6 @@ html.rd.ph .bfrev .bfban{font-size:28px!important}
 html.sk .dlg.dk2 .qback{margin-top:2px}
 .dlg.dk2 .qopts{display:flex;flex-direction:column;gap:8px}
 /* rules: the legend */
-.p2leg{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;font-size:16px}.p2leg li{display:flex;align-items:center;gap:12px;line-height:1.3}.p2leg li>:first-child{flex:none;--tk:34px}.p2leg .p2die{width:34px;height:34px;padding:5px}
 
 /* the fight: the verdict sits under the numbers, never on the monster's name; the level shield leaves the picture free */
 html.rd.ph .felt:has(>.arena>.vs){padding-top:72px!important}

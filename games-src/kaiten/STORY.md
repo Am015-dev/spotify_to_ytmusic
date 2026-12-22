@@ -1,3 +1,5 @@
+> 22 Dec: the journey tells a new story with the same people, see JOURNEY.md and journey-story.json. Below: the old one; the quick game's lines still live in game/src/story.js.
+
 # Kaiten Kitchen: cast and story (all wording lives in `game/src/story.js` for the tutorial and Quick game, and in `campaign.json` for Story mode)
 
 ## Cast (original names)

@@ -13,11 +13,11 @@
   GXS.boardOpen = function () { if (!booted()) return; begin(5); };
   GXS.add({
     id: 'pp-board', name: 'Board: rows, feeder, hand', ask: 'Can you see rows, feeder and hand?', seed: 5, ls: NOTIPS, when: booted,
-    setup: function () { begin(5); return GXS.wait(function () { return document.querySelector('.ract'); }); },
+    setup: function () { begin(5); return GXS.wait(function () { return document.querySelector('#mat .mhd'); }); },
     checks: [
-      { kind: 'visible', sel: '.ract[data-h="0"]', name: 'forest action' }, { kind: 'visible', sel: '.ract[data-h="2"]', name: 'wetland action' },
-      { kind: 'visible', sel: '#feeder .die', name: 'a die' }, { kind: 'visible', sel: '#tray .bc', name: 'a tray bird' }, { kind: 'visible', sel: '#hand .bc', name: 'a bird in hand' },
-      { kind: 'eq', name: 'hand size', a: function () { return document.querySelectorAll('#hand .bc').length; }, b: function () { return G.pl[0].hand.length; } },
+      { kind: 'visible', sel: '#mat .mhd[data-h="0"]', name: 'forest row' }, { kind: 'visible', sel: '#mat .mhd[data-h="2"]', name: 'wetland row' },
+      { kind: 'visible', sel: '#fdr .die', name: 'a die' }, { kind: 'visible', sel: '#line .lt', name: 'the line' }, { kind: 'visible', sel: '#hand .bird', name: 'a bird in hand' },
+      { kind: 'eq', name: 'hand size', a: function () { return document.querySelectorAll('#hand .bird').length; }, b: function () { return G.pl[0].hand.length; } },
       { kind: 'fn', name: 'eight actions in round 1', fn: function () { return G.pl[0].cubes === 8 || 'cubes ' + G.pl[0].cubes; } }
     ]
   });
@@ -30,33 +30,33 @@
         ids.forEach(function (id) { take(Gx, id); }); me.board[0] = ids.map(function (id) { return { id: id, eggs: 0, cache: 0, tuck: 0 }; });
         Gx.feeder = ['seed', 'fish', 'berry', 'grub', 'rodent'];
       });
-      return GXS.wait(function () { return document.querySelector('.ract[data-legal]'); });
+      return GXS.wait(function () { return document.querySelector('#mat .mhd'); });
     },
     mut: [{ name: 'browns never fire', js: 'var _o=PP.performMove;PP.performMove=function(G2,m,s){if(m.t==="act"){G2.pl[s].board[m.a==="food"?0:m.a==="eggs"?1:2]=G2.pl[s].board[m.a==="food"?0:m.a==="eggs"?1:2].map(function(x){return {id:PP.DATA.birds.find(function(b){return !b.pw&&b.h.indexOf("F")>=0}).id,eggs:x.eggs,cache:x.cache,tuck:x.tuck}})}return _o.apply(this,arguments)}' }],
     checks: [{ kind: 'play', name: 'forest action fires every bird', snap: function () { return { gain: PP.birds(G.pl[0]).reduce(function (a, x) { return a + x.s.eggs + x.s.cache; }, 0), cubes: G.pl[0].cubes }; },
-      steps: [{ sel: '.ract[data-h="0"]' }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }, { sel: '#acts [data-a="mv"]', skip: function () { return UI.gsDie == null; } }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }],
+      steps: [{ sel: '#mat .mhd[data-h="0"]' }, { sel: '#line [data-a="go"]' }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }, { sel: '#line [data-a="mv"]', skip: function () { return UI.gsDie == null; } }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }],
       idle: settled, verify: function (b, a) { return a.gain - b.gain >= 4 && a.cubes === b.cubes - 1 || 'gain ' + (a.gain - b.gain) + ' cubes ' + b.cubes + '->' + a.cubes; } }]
   });
   GXS.add({
     id: 'pp-play', name: 'Play a bird from hand', ask: 'Tap a bird, a space, then Play.', seed: 11, ls: NOTIPS, when: booted,
     setup: function () {
       begin(11, function (Gx) { var me = Gx.pl[0], b = PP.DATA.birds.find(function (x) { return x.h.indexOf('F') >= 0 && x.c.length === 1 && x.c[0] === 'seed'; }); take(Gx, b.id); me.hand.unshift(b.id); me.food = { grub: 0, seed: 1, fish: 0, berry: 0, rodent: 0 }; });
-      return GXS.wait(function () { return document.querySelector('#act4 .a4-play'); });
+      return GXS.wait(function () { return document.querySelector('#hand .bird.can'); });
     },
     mut: [{ name: 'food not paid', js: 'var _p=PP.performMove;PP.performMove=function(G2,m,s){var f=JSON.stringify(G2.pl[s].food),r=_p.apply(this,arguments);if(m.t==="play")G2.pl[s].food=JSON.parse(f);return r}' }],
     checks: [{ kind: 'play', name: 'bird moves to the forest and food is paid', snap: function () { return { hand: G.pl[0].hand.length, forest: G.pl[0].board[0].length, food: PP.foodN(G.pl[0]) }; },
-      steps: [{ sel: '#act4 .a4-play' }, { sel: '#hand .bc[data-legal]' }, { sel: '.slot.next[data-legal]' }, { sel: '#acts [data-a="playgo"]' }],
+      steps: [{ sel: '#hand .bird.can' }, { sel: '#mat .cell[data-h="0"]>[data-legal]', skip: function () { return UI.sel && UI.sel.h != null; } }, { sel: '#line [data-a="go"]' }],
       idle: settled, verify: function (b, a) { return (a.hand === b.hand - 1 && a.forest === b.forest + 1 && a.food === b.food - 1) || JSON.stringify([b, a]); } }]
   });
   GXS.add({
     id: 'pp-eggs', name: 'Lay eggs in the grassland', ask: 'Do eggs appear on your birds?', seed: 13, ls: NOTIPS, when: booted,
     setup: function () {
       begin(13, function (Gx) { var me = Gx.pl[0], ids = PP.DATA.birds.filter(function (b) { return b.h.indexOf('G') >= 0 && PP.power(b.id).col !== 'brown' && PP.power(b.id).col !== 'pink' && b.e >= 3; }).slice(0, 2).map(function (b) { return b.id; }); ids.forEach(function (id) { take(Gx, id); }); me.board[1] = ids.map(function (id) { return { id: id, eggs: 0, cache: 0, tuck: 0 }; }); });
-      return GXS.wait(function () { return document.querySelector('.ract[data-legal]'); });
+      return GXS.wait(function () { return document.querySelector('#mat .mhd'); });
     },
     mut: [{ name: 'eggs vanish', js: 'var _q=PP.performMove;PP.performMove=function(G2,m,s){var r=_q.apply(this,arguments);if(m.t==="egg")PP.birds(G2.pl[s]).forEach(function(x){x.s.eggs=0});return r}' }],
     checks: [{ kind: 'play', name: 'three eggs laid', snap: function () { return { eggs: PP.eggsOn(G.pl[0]) }; },
-      steps: [{ sel: '.ract[data-h="1"]' }, { sel: '#acts [data-a="mv"]', skip: function () { return !G.q || G.q.h !== 'bonus'; } }, { sel: '.bc[data-a="bird"][data-legal]', until: function () { return !G.q || G.q.h !== 'egg'; }, max: 5 }],
+      steps: [{ sel: '#mat .mhd[data-h="1"]' }, { sel: '#line [data-a="go"]' }, { sel: '#line [data-m*="false"]', skip: function () { return !G.q || G.q.h !== 'bonus'; } }, { sel: '#mat .pc[data-legal]', until: function () { return !G.q || G.q.h !== 'egg'; }, max: 5 }],
       idle: settled, verify: function (b, a) { return a.eggs - b.eggs === 3 || 'eggs +' + (a.eggs - b.eggs); } }]
   });
   GXS.add({

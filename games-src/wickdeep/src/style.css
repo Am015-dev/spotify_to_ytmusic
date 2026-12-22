@@ -783,7 +783,6 @@ html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;
 #goon .btn{min-height:44px}
 .kwtip{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#fff4d6;color:#2a1608;border:2px solid #1a0f05;box-shadow:0 8px 24px rgba(0,0,0,.6);font:400 15px/1.3 var(--tx);cursor:pointer}
 .kwtip b{color:#8a1a10}.kwtip .kwx{display:block;margin-top:4px;font-size:13px;color:#6a4a2a}
-.wdgl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px}.wdgl dt{font-weight:700;color:#ffd98a}.wdgl dd{margin:0}
 /* fixall: story slides full-bleed */
 #story.sfull{background:#050407 var(--sbg) center/cover no-repeat;align-items:center;justify-content:flex-end;padding:16px 16px max(24px,env(safe-area-inset-bottom))}
 #story.sfull::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(5,4,7,.05) 30%,rgba(5,4,7,.88) 82%);pointer-events:none}
@@ -864,11 +863,6 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 @keyframes amflip{from{transform:rotateY(90deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.amf{animation:none}}
 /* full rulebook chapters in the Rules window */
-.wdrb details.rbs{border-top:1px solid rgba(201,164,106,.35);padding:4px 0}
-.wdrb summary{cursor:pointer;font:700 16px/1.3 var(--tx);color:#ffd98a;min-height:44px;display:flex;align-items:center;gap:8px}
-.wdrb summary small{font:700 12px/1 var(--px);color:#cdb58e}
-.wdrb ol{margin:4px 0 8px 1.2em;padding:0;font:400 15px/1.4 var(--tx)}.wdrb li{margin:3px 0}.wdrb li.adv{opacity:.85}
-.wdrb li em{font:700 11px/1 var(--px);color:#cdb58e;font-style:normal;margin-left:4px}
 /* phone: the top bar keeps room for every button: only charged elements show there (all six stay on the Table window) */
 @media (max-width:700px){#els .el.s0{display:none}#els{flex:none;max-width:96px;overflow:hidden}
   #toast{bottom:auto;top:96px;max-width:calc(100vw - 32px);text-align:center}}
@@ -1020,7 +1014,7 @@ html.desk #tray#tray .cd.wc .nm,html.desk #tray#tray .cd.wc .aw,html.desk #tray#
 /* r6: UI-BAR rule 1 floors: 13px phones, 16px desktop, in the drawers and hand chips */
 #tray .cd .in,.kwtip .kwx{font-size:13px!important}
 @media (min-width:1024px){
-#rulesd small,#rulesd h4,#rulesd p,#wdgloss h4,#wdrbk h4,.kwtip .kwx,.kwtip,#setd .gx-chip,#setd .btn,#setd small,#setd .gx-small,#setd-about a,#setd-about p,#setd-game .btn,#setd-help .btn,#setd-accessibility small,#setd-sound small{font-size:16px!important}
+.kwtip .kwx,.kwtip,#setd .gx-chip,#setd .btn,#setd small,#setd .gx-small,#setd-about a,#setd-about p,#setd-game .btn,#setd-help .btn,#setd-accessibility small,#setd-sound small{font-size:16px!important}
 }
 @media (max-width:700px){.kwtip .kwx{display:none!important}.kwtip{max-width:calc(100vw - 110px)}}
 

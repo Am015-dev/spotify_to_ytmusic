@@ -9,6 +9,7 @@
   "chip-Y": "chip-Y",
   "chip-P": "chip-P",
   "chip-K": "chip-K",
+  "chip-T": "chip-T",
   "cauldron": "cauldron",
   "bag": "bag",
   "flask": "flask",
@@ -26,6 +27,7 @@
   "char-odo": "char-odo",
   "char-tamsin": "char-tamsin",
   "char-mirabel": "char-mirabel",
+  "char-vesper": "char-vesper",
   "table": "table",
   "title": "title"
  },
@@ -59,6 +61,10 @@
    128
   ],
   "chip-K": [
+   128,
+   128
+  ],
+  "chip-T": [
    128,
    128
   ],
@@ -127,6 +133,10 @@
    192
   ],
   "char-mirabel": [
+   192,
+   192
+  ],
+  "char-vesper": [
    192,
    192
   ],

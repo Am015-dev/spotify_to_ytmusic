@@ -3,7 +3,11 @@
 // hard: adds field/majority weighting and a one-ply look at the tiles still in the bag (can each open side still be filled?).
 let AIPLAN=null;var EASYK={good:60,drop:30,claim:30,keep:1};var HARDK={a:2,b:4,f:0,top:3,types:6,w:.6,cap:36};
 const LVL={easy:{opp:.3,slots:false},normal:{opp:.8,slots:false},hard:{opp:.9,slots:true}};
-function lvOf(s){return LVL[P(s).lv]?P(s).lv:'normal'}
+// finer strength: sk 0..200 mixes two levels per turn (a hash of seed and turn, no rnd, so the same answer all turn)
+function turnHash(){let h=Math.imul((G.seed|0)^0x5bd1e995,0x9E3779B1)^Math.imul(G.turn+1,0x85EBCA77);h^=h>>>15;h=Math.imul(h,0x2C1B3C6D);h^=h>>>12;return (h>>>0)%100}
+function lvOf(s){const p=P(s);if(typeof p.sk==='number'){const base=p.sk<100?'easy':'normal',next=p.sk<100?'normal':'hard';const th=p.sk>=200?100:p.sk%100;return turnHash()<th?next:base}return LVL[p.lv]?p.lv:'normal'}
+// style: optional multipliers on what a seat wants, by feature type {C,R,M,F} (M also for gardens), and opp
+function sty(p,k){const st=p.style;if(!st)return 1;const v=st[k]!=null?st[k]:k==='G'?st.M:null;return v!=null?v:1}
 // ---- what is still in the bag (public: anyone can count the tiles) ----
 let FITC={key:'',m:{}};
 function poolCounts(){const c={};for(const t of G.stack)c[t]=(c[t]||0)+1;for(const t of G.rstack)c[t]=(c[t]||0)+1;if(G.lake!=null)c[G.lake]=(c[G.lake]||0)+1;return c}
@@ -46,12 +50,12 @@ function placeValue(pr,s,lv,virt){const dl={};for(const p of G.pl)dl[p.i]=0;cons
     else if(!g.done&&g.roots.length&&(after[s]||0)-(before[s]||0)>.4)why.push({k:'grow',ty:g.ty,g});
     else if(g.roots.length&&G.pl.some(p=>p.i!==s&&(after[p.i]||0)-(before[p.i]||0)<-.8))why.push({k:'hurt',ty:g.ty,who:G.pl.filter(p=>p.i!==s&&(after[p.i]||0)-(before[p.i]||0)<-.8).map(p=>p.i)})});
   for(const r of pr.mons){const F=G.fd[r];const fs=figsIn(r);const sh=shares(fs);for(const k in sh)dl[k]+=9-nbrCount(F.x,F.y)-0;if(sh[s])why.push({k:'priory'})}
-  const o=LVL[lv].opp;let worst=0;for(const p of G.pl)if(p.i!==s){const lead=p.score>=Math.max(...G.pl.map(q=>q.score))&&lv==='hard'?1.2:1;worst=Math.max(worst,dl[p.i]*lead)}
+  const o=LVL[lv].opp*sty(P(s),'opp');let worst=0;for(const p of G.pl)if(p.i!==s){const lead=p.score>=Math.max(...G.pl.map(q=>q.score))&&lv==='hard'?1.2:1;worst=Math.max(worst,dl[p.i]*lead)}
   return {v:dl[s]-o*worst,why,dl}}
 // value of putting a figure on group/root desc d (already holding figs)
 function figValue(k,d,figs,s,lv){const p=P(s),left=tilesLeft(),prog=1-left/Math.max(1,G.total);
-  if(k==='abb'){const mine=worth(d,lv);return d.done?mine+.8:mine-.4-(left>G.np*10?.8:0)}   // cheaper than a follower: it comes home whenever its owner likes
-  if(k==='f'||k==='big'){const w=k==='big'?2:1;const mine=valueMap(d,figs,lv,{[s]:w})[s]||0;if(d.done)return mine+.5;
+  if(k==='abb'){const mine=worth(d,lv)*sty(p,d.ty);return d.done?mine+.8:mine-.4-(left>G.np*10?.8:0)}   // cheaper than a follower: it comes home whenever its owner likes
+  if(k==='f'||k==='big'){const w=k==='big'?2:1;const mine=(valueMap(d,figs,lv,{[s]:w})[s]||0)*sty(p,d.ty);if(d.done)return mine+.5;
     let cost=.9+(p.sup.f<=1?3:p.sup.f<=3?1.2:0);
     if(lv==='hard'&&d.ty!=='F'){const fv=(HARDK.a+HARDK.b*(1-prog))*(p.sup.f<=2?1.6:1);const pc=d.ty==='M'?Math.min(.9,left/(G.np*6)):d.p;cost=.3+(1-pc)*fv}
     if(d.ty==='F')cost=2+7*(1-prog)+(lv==='hard'?HARDK.f:0);if(k==='big')cost+=1.5+(1-prog)*2;
@@ -59,7 +63,7 @@ function figValue(k,d,figs,s,lv){const p=P(s),left=tilesLeft(),prog=1-left/Math.
   if(k==='bld'){if(d.done||left<G.np*2)return -1;return (d.p<.05?.5:3.2)*Math.min(1,left/20)+.3}
   if(k==='pig'){const sh=shares(figs);if(!sh[s])return -1;return d.cities.reduce((a,q)=>a+(q>=1?1:q*.6),0)-.3}
   return 0}
-function figOptionsFromProbe(pr,s){const p=P(s),o=[];pr.groups.forEach(g=>{const i=g.segs[0];
+function figOptionsFromProbe(pr,s){const p=P(s),o=[];pr.groups.forEach(g=>{const i=g.segs[0];if(G.rules&&G.rules.nofield&&g.ty==='F')return;
     if(!g.figs.length&&p.sup.abb>0&&(g.ty==='G'||g.ty==='M'))o.push({k:'abb',l:i,g});
     if(!g.figs.length&&g.ty!=='G'){if(p.sup.f>0)o.push({k:'f',l:i,g});if(p.sup.big>0)o.push({k:'big',l:i,g})}
     const mine=g.figs.some(f=>f.p===s&&(f.k==='f'||f.k==='big'));if(mine&&(g.ty==='C'||g.ty==='R')&&p.sup.bld>0)o.push({k:'bld',l:i,g});if(mine&&g.ty==='F'&&p.sup.pig>0)o.push({k:'pig',l:i,g})});return o}
@@ -74,7 +78,9 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t=G.cur.t,places=legalPlacements(
     // a beatable first rival: mostly a random spot, one claim now and then, never a farmer
     const r=rnd(100);if(r<EASYK.good){all.sort((a,b)=>b.pv.dl[s]-a.pv.dl[s]);best=all[rnd(Math.min(4,all.length))]}else best=all[rnd(all.length)];
     if(best.bf&&(best.bf.g.ty==='F'||rnd(100)<EASYK.drop))best.bf=null;
-    if(!best.bf&&rnd(100)<EASYK.claim){const ops=figOptionsFromProbe(best.pr,s).filter(o=>o.k==='f'&&o.g.ty!=='F');if(ops.length)best.bf=ops[rnd(ops.length)]}
+    if(!best.bf&&rnd(100)<EASYK.claim){let ops=figOptionsFromProbe(best.pr,s).filter(o=>o.k==='f'&&o.g.ty!=='F');
+      if(ops.length&&P(s).style){const mx=Math.max(...ops.map(o=>sty(P(s),o.g.ty)));ops=ops.filter(o=>sty(P(s),o.g.ty)===mx)}   // a styled seat takes its favourite kind of claim
+      if(ops.length)best.bf=ops[rnd(ops.length)]}
     if(best.bf&&P(s).sup.f<=EASYK.keep)best.bf=null}
   const place={act:'place',x:best.q.x,y:best.q.y,r:best.q.r};const fig=best.bf?{act:'fig',k:best.bf.k,l:best.bf.l}:{act:'skip'};
   return {place,fig,why:best.pv.why,bonus:best.bonus,figOpt:best.bf,v:best.v,pr:best.pr}}

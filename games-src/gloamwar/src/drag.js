@@ -113,7 +113,8 @@
   T2.huntRange = function () { try { return huntRange(G); } catch (e) { return [0, 0]; } };
   T2.huntNow = function () { return !!(G && !G.win && G.phase === 'hunt' && T2.myTurn() && !G.pend && !SIMPLE.pending); };
   T2.huntN = function () { if (T2.hunt.turn !== G.turn) { var hr = T2.huntRange(); T2.hunt = { turn: G.turn, n: hr[0] }; } return T2.hunt.n; };
-  T2.huntAdd = function (d) { var hr = T2.huntRange(), n = T2.huntN() + d; if (n < hr[0] || n > hr[1]) { T2.shake('#t2wbox'); T2.sfx('knock'); return; } T2.hunt.n = n; T2.sfx('clack'); render(); };
+  T2.huntAdd = function (d) { if (!DR.on && T2.huntT && Date.now() - T2.huntT < 300) return; T2.huntT = Date.now();   // one touch is one die: the redrawn tray lies under the same finger
+    var hr = T2.huntRange(), n = T2.huntN() + d; if (n < hr[0] || n > hr[1]) { T2.shake('#t2wbox'); T2.sfx('knock'); return; } T2.hunt.n = n; T2.sfx('clack'); render(); };
   T2.huntGo = function () { var n = T2.huntN(), m = validMoves(G).filter(function (x) { return x.t === 'hunt' && x.n === n; })[0]; if (m) { T2.rolling = true; T2.sfx('rattle'); T2.play(m); } };
   // ------------------------------------------------ rival dice: a dark die flies from the rival seat to where it acted
   DR.fly = function (rid) {

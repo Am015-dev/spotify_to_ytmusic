@@ -1,1163 +1,1460 @@
 {
-  "game": "rampart",
-  "title": "The Deeds of Vinemoor",
-  "version": 1,
-  "cast": {
-    "guide": {
-      "name": "Old Tamsin",
-      "portrait": "camp-tamsin.webp",
-      "emoji": "🧭",
-      "color": "#7a8a3c"
-    },
-    "you": {
-      "name": "Garnet",
-      "portrait": "camp-garnet.webp",
-      "emoji": "🟥",
-      "color": "#a3352b"
-    },
-    "hob": {
-      "name": "Hob the Carter",
-      "portrait": "camp-hob.webp",
-      "emoji": "🛒",
-      "color": "#b08a3e"
-    },
-    "wren": {
-      "name": "Wren Ashlar",
-      "portrait": "camp-wren.webp",
-      "emoji": "🧱",
-      "color": "#c98b3a"
-    },
-    "mabry": {
-      "name": "Mabry Furrow",
-      "portrait": "camp-mabry.webp",
-      "emoji": "🌾",
-      "color": "#6f8a2e"
-    },
-    "quill": {
-      "name": "Brother Quill",
-      "portrait": "camp-quill.webp",
-      "emoji": "📜",
-      "color": "#6b5a8c"
-    },
-    "ferro": {
-      "name": "Ferro the Boatman",
-      "portrait": "camp-ferro.webp",
-      "emoji": "🛶",
-      "color": "#2f6f99"
-    },
-    "dulcie": {
-      "name": "Dulcie Tapwell",
-      "portrait": "camp-dulcie.webp",
-      "emoji": "🍺",
-      "color": "#9c5a2a"
-    },
-    "ostrand": {
-      "name": "Reeve Ostrand",
-      "portrait": "camp-ostrand.webp",
-      "emoji": "⚖️",
-      "color": "#2d4f9e"
-    },
-    "lilac": {
-      "name": "Isolde of Lilac Hall",
-      "portrait": "camp-isolde.webp",
-      "emoji": "🌸",
-      "color": "#8c5a8c"
-    },
-    "corvin": {
-      "name": "Corvin Blackmere",
-      "portrait": "camp-corvin.webp",
-      "emoji": "🐦‍⬛",
-      "color": "#3a3a3a"
-    },
-    "baron": {
-      "name": "The Sable Baron",
-      "portrait": "camp-baron.webp",
-      "emoji": "🏰",
-      "color": "#1e1e28"
-    }
+ "game": "rampart",
+ "title": "The Lamp of Vinemoor",
+ "version": 2,
+ "journey": true,
+ "cast": {
+  "garnet": {
+   "name": "Garnet",
+   "portrait": "camp-garnet.webp"
   },
-  "acts": [
+  "tamsin": {
+   "name": "Old Tamsin",
+   "portrait": "camp-tamsin.webp"
+  },
+  "hob": {
+   "name": "Hob the Carter",
+   "portrait": "camp-hob.webp"
+  },
+  "isolde": {
+   "name": "Isolde, the envoy",
+   "portrait": "camp-isolde.webp"
+  },
+  "baron": {
+   "name": "The Sable Baron",
+   "portrait": "camp-baron.webp"
+  },
+  "wren": {
+   "name": "Wren Ashlar",
+   "portrait": "camp-wren.webp"
+  },
+  "mabry": {
+   "name": "Mabry Furrow",
+   "portrait": "camp-mabry.webp"
+  },
+  "quill": {
+   "name": "Brother Quill",
+   "portrait": "camp-quill.webp"
+  },
+  "ferro": {
+   "name": "Ferro the Boatman",
+   "portrait": "camp-ferro.webp"
+  },
+  "dulcie": {
+   "name": "Dulcie Tapwell",
+   "portrait": "camp-dulcie.webp"
+  },
+  "ostrand": {
+   "name": "Reeve Ostrand",
+   "portrait": "camp-ostrand.webp"
+  },
+  "corvin": {
+   "name": "Corvin Blackmere",
+   "portrait": "camp-corvin.webp"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "The Empty Fields",
+   "blurb": ""
+  },
+  {
+   "act": 2,
+   "title": "The Riverlands",
+   "blurb": ""
+  },
+  {
+   "act": 3,
+   "title": "The Market Road",
+   "blurb": ""
+  },
+  {
+   "act": 4,
+   "title": "The Dark Hill",
+   "blurb": ""
+  }
+ ],
+ "twists": [
+  {
+   "id": "way",
+   "where": "play",
+   "how": "The boss plays in an own way (opponent.style in ai.js). Nobody starts ahead."
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "The First Fence",
+   "boss": false,
+   "stop": {
+    "line": "Hob says the valley is his, as far as he can see.",
+    "new": "Lay a tile, then claim a road, town or priory on it.",
+    "after": "Hob keeps the gate. The first fence stands.",
+    "also": "Nobody sends farmers today."
+   },
+   "opponent": {
+    "name": "Hob",
+    "portrait": "camp-hob.webp",
+    "emoji": "",
+    "cast": "hob",
+    "personality": "Hob says the valley is his, as far as he can see.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     0,
+     10,
+     36
+    ],
+    "style": {}
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": false,
+     "ic": false,
+     "tb": false
+    },
+    "tiles": 36,
+    "nofield": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": true,
+   "stars": [
     {
-      "act": 1,
-      "title": "The Empty Valley",
-      "blurb": "Lay your first tiles: roads, towns, fields and priories."
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
     },
     {
-      "act": 2,
-      "title": "River and Market",
-      "blurb": "The valley grows rich. Rivals arrive with taverns, goods and masons."
+     "text": "Score 8 or more from roads",
+     "test": {
+      "k": "road",
+      "op": ">=",
+      "v": 8
+     }
     },
     {
-      "act": 3,
-      "title": "The Sable Claim",
-      "blurb": "A baron says the valley is his. Out-build his best settlers."
+     "text": "Score 35 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 35
+     }
     }
-  ],
-  "twists": [
+   ],
+   "unlock": [
     {
-      "id": "head-start",
-      "where": "setup",
-      "how": "Right after newGame, the boss seat's score starts at N instead of 0 (logged as 'starts with N points from old deeds')."
-    },
-    {
-      "id": "boss-extra-follower",
-      "where": "setup",
-      "how": "Right after newGame, the boss seat's sup.f and figTotal.f are raised by N, so the boss has 7+N followers."
-    },
-    {
-      "id": "lean-purse",
-      "where": "setup",
-      "how": "Right after newGame, the player's seat sup.f and figTotal.f are lowered by N, so the player has 7-N followers."
-    },
-    {
-      "id": "short-valley",
-      "where": "setup",
-      "how": "Right after newGame, the last N tiles of G.stack are removed and G.total is lowered by N, so the game ends N tiles sooner."
-    },
-    {
-      "id": "boss-opens",
-      "where": "setup",
-      "how": "newGame is called with seats ['ai','human'] so the boss takes the first turn; metrics read the seat where human is true."
+     "type": "portrait",
+     "id": "hob",
+     "text": "Hob's portrait"
     }
-  ],
-  "chapters": [
-    {
-      "id": "c1",
-      "act": 1,
-      "title": "First Furrow",
-      "boss": false,
-      "intro": [
-        {
-          "who": "guide",
-          "text": "Welcome to Vinemoor, Garnet. The valley is empty and the deeds go to whoever builds best."
-        },
-        {
-          "who": "guide",
-          "text": "Draw a tile, lay it so the edges match, then stand a follower on a road to claim it."
-        },
-        {
-          "who": "hob",
-          "text": "I'm Hob. I just haul carts about. Don't mind me!"
-        }
-      ],
-      "outro": [
-        {
-          "who": "guide",
-          "text": "Every finished road paid you a point per tile, and your follower came home to work again."
-        },
-        {
-          "who": "hob",
-          "text": "Fair's fair. Your roads were straighter than mine."
-        }
-      ],
-      "opponent": {
-        "name": "Hob the Carter",
-        "portrait": "camp-hob.webp",
-        "emoji": "🛒",
-        "cast": "hob",
-        "personality": "Friendly and careless; lays tiles almost at random.",
-        "aiLevel": "easy",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": false,
-          "ic": false,
-          "tb": false
-        }
-      },
-      "twist": null,
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win the game."
-      },
-      "hints": true,
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Score 6 or more from roads",
-          "test": {
-            "k": "road",
-            "op": ">=",
-            "v": 6
-          }
-        },
-        {
-          "text": "Score 40 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 40
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Hob already plays gently; follow the suggested move each turn."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "hob",
-          "text": "Hob's portrait"
-        }
-      ]
-    },
-    {
-      "id": "c2",
-      "act": 1,
-      "title": "Walls of Clay",
-      "boss": false,
-      "intro": [
-        {
-          "who": "guide",
-          "text": "Towns pay best. A finished town gives 2 per tile and 2 per banner."
-        },
-        {
-          "who": "wren",
-          "text": "I'm Wren. I build walls for a living, so don't expect to out-build me."
-        },
-        {
-          "who": "guide",
-          "text": "Put a follower in a small town and finish it fast. A 2-tile town scores 4."
-        }
-      ],
-      "outro": [
-        {
-          "who": "guide",
-          "text": "Finish small towns fast and your followers come home."
-        },
-        {
-          "who": "wren",
-          "text": "Hm. You wall faster than I do."
-        }
-      ],
-      "opponent": {
-        "name": "Wren Ashlar",
-        "portrait": "camp-wren.webp",
-        "emoji": "🧱",
-        "cast": "wren",
-        "personality": "Proud mason's apprentice who loves towns but leaves them unfinished.",
-        "aiLevel": "easy",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": false,
-          "ic": false,
-          "tb": false
-        }
-      },
-      "twist": null,
-      "goal": {
-        "type": "custom",
-        "value": 16,
-        "text": "Win with at least 16 points from towns."
-      },
-      "hints": true,
-      "stars": [
-        {
-          "text": "Win with 16+ town points",
-          "test": {
-            "k": "town",
-            "op": ">=",
-            "v": 16
-          }
-        },
-        {
-          "text": "Score 50 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 50
-          }
-        },
-        {
-          "text": "Score 24 or more from towns",
-          "test": {
-            "k": "town",
-            "op": ">=",
-            "v": 24
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Win with any number of town points."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "wren",
-          "text": "Wren's portrait"
-        }
-      ]
-    },
-    {
-      "id": "c3",
-      "act": 1,
-      "title": "Green Acres",
-      "boss": false,
-      "intro": [
-        {
-          "who": "mabry",
-          "text": "Farmers lie down in a field and never get up. Seems lazy, but it pays."
-        },
-        {
-          "who": "guide",
-          "text": "At the end, each field scores 3 per finished town it touches."
-        },
-        {
-          "who": "guide",
-          "text": "Lay one farmer early in a big field next to towns that will close."
-        }
-      ],
-      "outro": [
-        {
-          "who": "mabry",
-          "text": "Told you. The lazy ones get fat on bread."
-        },
-        {
-          "who": "guide",
-          "text": "Fields are quiet points. Many games are won at the end."
-        }
-      ],
-      "opponent": {
-        "name": "Mabry Furrow",
-        "portrait": "camp-mabry.webp",
-        "emoji": "🌾",
-        "cast": "mabry",
-        "personality": "Slow-talking farmer; happy to share a field rather than fight for it.",
-        "aiLevel": "easy",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": true,
-          "ic": false,
-          "tb": false
-        }
-      },
-      "twist": null,
-      "goal": {
-        "type": "custom",
-        "value": 9,
-        "text": "Win with at least 9 points from fields."
-      },
-      "hints": true,
-      "stars": [
-        {
-          "text": "Win with 9+ field points",
-          "test": {
-            "k": "field",
-            "op": ">=",
-            "v": 9
-          }
-        },
-        {
-          "text": "Score 18 or more from fields",
-          "test": {
-            "k": "field",
-            "op": ">=",
-            "v": 18
-          }
-        },
-        {
-          "text": "Win by 20 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 20
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "ex": {
-            "river": false,
-            "ic": false,
-            "tb": false
-          }
-        },
-        "maxStars": 2,
-        "text": "No river, and any field score will do: just win."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "mabry",
-          "text": "Mabry's portrait"
-        },
-        {
-          "type": "table",
-          "id": "harvest",
-          "text": "Harvest table"
-        }
-      ]
-    },
-    {
-      "id": "c4",
-      "act": 1,
-      "title": "The Quiet Brother",
-      "boss": true,
-      "intro": [
-        {
-          "who": "quill",
-          "text": "Peace, settler. The priories of this valley were promised to my order."
-        },
-        {
-          "who": "guide",
-          "text": "A priory with 8 tiles around it scores 9. Unfinished, it scores 1 plus 1 per neighbour."
-        },
-        {
-          "who": "guide",
-          "text": "Quill builds priories and nothing else. Use everything you have learned."
-        }
-      ],
-      "outro": [
-        {
-          "who": "quill",
-          "text": "You built roads, towns, fields and priories. Well done."
-        },
-        {
-          "who": "guide",
-          "text": "Merchants are coming, and harder rivals."
-        }
-      ],
-      "opponent": {
-        "name": "Brother Quill",
-        "portrait": "camp-quill.webp",
-        "emoji": "📜",
-        "cast": "quill",
-        "personality": "Calm and patient; sits brothers in priories and waits.",
-        "aiLevel": "easy",
-        "aiStyle": "standard",
-        "taunt": "Patience is a virtue, settler. You lacked it today.",
-        "praise": "Well built. I will write your name in the valley book."
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": true,
-          "ic": false,
-          "tb": false
-        }
-      },
-      "twist": {
-        "id": "head-start",
-        "param": 6,
-        "text": "Boss rule: Brother Quill starts with 6 points from old deeds."
-      },
-      "goal": {
-        "type": "score",
-        "value": 60,
-        "text": "Win with at least 60 points."
-      },
-      "hints": true,
-      "stars": [
-        {
-          "text": "Win with 60+ points",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 60
-          }
-        },
-        {
-          "text": "Score 9 or more from priories",
-          "test": {
-            "k": "priory",
-            "op": ">=",
-            "v": 9
-          }
-        },
-        {
-          "text": "Win by 25 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 25
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Just win. Any score will do."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "quill",
-          "text": "Brother Quill's portrait"
-        },
-        {
-          "type": "title",
-          "id": "settler",
-          "text": "Title: Settler of Vinemoor"
-        },
-        {
-          "type": "act",
-          "id": "2",
-          "text": "Act 2: River and Market"
-        }
-      ]
-    },
-    {
-      "id": "c5",
-      "act": 2,
-      "title": "Ferry Crossing",
-      "boss": false,
-      "intro": [
-        {
-          "who": "ferro",
-          "text": "Ferro, boatman. The river is mine to cross, and I know every bend."
-        },
-        {
-          "who": "guide",
-          "text": "The river tiles come first. They split fields, so plan your farmers around them."
-        },
-        {
-          "who": "guide",
-          "text": "Ferro plays properly now. He finishes what he starts."
-        }
-      ],
-      "outro": [
-        {
-          "who": "ferro",
-          "text": "You crossed well. Keep the ferry fee."
-        }
-      ],
-      "opponent": {
-        "name": "Ferro the Boatman",
-        "portrait": "camp-ferro.webp",
-        "emoji": "🛶",
-        "cast": "ferro",
-        "personality": "Steady and practical; takes the best points on offer each turn.",
-        "aiLevel": "normal",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": true,
-          "ic": false,
-          "tb": false
-        }
-      },
-      "twist": null,
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win the game."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Score 90 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 90
-          }
-        },
-        {
-          "text": "Win by 10 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 10
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Ferro plays gently this time."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "ferro",
-          "text": "Ferro's portrait"
-        },
-        {
-          "type": "table",
-          "id": "riverbank",
-          "text": "Riverbank table"
-        }
-      ]
-    },
-    {
-      "id": "c6",
-      "act": 2,
-      "title": "The Tapwell Tavern",
-      "boss": false,
-      "intro": [
-        {
-          "who": "dulcie",
-          "text": "Dulcie Tapwell. My taverns double a road, and my basilicas triple a town."
-        },
-        {
-          "who": "guide",
-          "text": "Careful. A tavern road or basilica town scores nothing if unfinished."
-        },
-        {
-          "who": "guide",
-          "text": "You also get a champion. It counts as two followers when deciding who owns a feature."
-        }
-      ],
-      "outro": [
-        {
-          "who": "dulcie",
-          "text": "A round on the house. You closed what you opened."
-        }
-      ],
-      "opponent": {
-        "name": "Dulcie Tapwell",
-        "portrait": "camp-dulcie.webp",
-        "emoji": "🍺",
-        "cast": "dulcie",
-        "personality": "Bold gambler; loves big basilica towns and moves in on yours with her champion.",
-        "aiLevel": "normal",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": true,
-          "ic": true,
-          "tb": false
-        }
-      },
-      "twist": null,
-      "goal": {
-        "type": "score",
-        "value": 100,
-        "text": "Win with at least 100 points."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Win with 100+ points",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 100
-          }
-        },
-        {
-          "text": "Score 40 or more from towns",
-          "test": {
-            "k": "town",
-            "op": ">=",
-            "v": 40
-          }
-        },
-        {
-          "text": "Win by 15 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 15
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Dulcie plays gently and any winning score counts."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "dulcie",
-          "text": "Dulcie's portrait"
-        },
-        {
-          "type": "cardback",
-          "id": "tavern",
-          "text": "Tavern-sign tile back"
-        }
-      ]
-    },
-    {
-      "id": "c7",
-      "act": 2,
-      "title": "The Reeve's Market",
-      "boss": true,
-      "intro": [
-        {
-          "who": "ostrand",
-          "text": "I am Reeve Ostrand. Every barrel of wine in this valley is taxed by me."
-        },
-        {
-          "who": "guide",
-          "text": "Finish a town to take its goods. The most of each good scores 10."
-        },
-        {
-          "who": "guide",
-          "text": "Your mason gives an extra turn when you grow its feature; your hog makes a field score more."
-        },
-        {
-          "who": "ostrand",
-          "text": "And as reeve, I move first. Market rules."
-        }
-      ],
-      "outro": [
-        {
-          "who": "ostrand",
-          "text": "The ledger does not lie. The market is yours, settler."
-        },
-        {
-          "who": "guide",
-          "text": "But a darker banner flies on the north ridge. Sable."
-        }
-      ],
-      "opponent": {
-        "name": "Reeve Ostrand",
-        "portrait": "camp-ostrand.webp",
-        "emoji": "⚖️",
-        "cast": "ostrand",
-        "personality": "Cold bookkeeper; closes towns for their goods even when they score him little.",
-        "aiLevel": "normal",
-        "aiStyle": "standard",
-        "taunt": "Paid in full. Better luck at the next market.",
-        "praise": "Your accounts balance better than mine. Well traded."
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": true,
-          "ic": true,
-          "tb": true
-        }
-      },
-      "twist": {
-        "id": "boss-opens",
-        "param": null,
-        "text": "Boss rule: Reeve Ostrand takes the first turn."
-      },
-      "goal": {
-        "type": "score",
-        "value": 110,
-        "text": "Win with at least 110 points."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Win with 110+ points",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 110
-          }
-        },
-        {
-          "text": "Score 10 or more from goods",
-          "test": {
-            "k": "goods",
-            "op": ">=",
-            "v": 10
-          }
-        },
-        {
-          "text": "Win by 20 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 20
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "You move first and the Reeve plays gently."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "ostrand",
-          "text": "Reeve Ostrand's portrait"
-        },
-        {
-          "type": "title",
-          "id": "merchant",
-          "text": "Title: Merchant of the Ford"
-        },
-        {
-          "type": "act",
-          "id": "3",
-          "text": "Act 3: The Sable Claim"
-        }
-      ]
-    },
-    {
-      "id": "c8",
-      "act": 3,
-      "title": "The Lilac Envoy",
-      "boss": false,
-      "intro": [
-        {
-          "who": "lilac",
-          "text": "Isolde, of Lilac Hall. The Baron sent me to see if you are worth a fight."
-        },
-        {
-          "who": "guide",
-          "text": "She plays the best game yet. She counts the tiles left."
-        },
-        {
-          "who": "guide",
-          "text": "No extras this time. Just the base game and the river."
-        }
-      ],
-      "outro": [
-        {
-          "who": "lilac",
-          "text": "I'll tell the Baron you are worth a fight. He won't like it."
-        }
-      ],
-      "opponent": {
-        "name": "Isolde of Lilac Hall",
-        "portrait": "camp-isolde.webp",
-        "emoji": "🌸",
-        "cast": "lilac",
-        "personality": "Polite and exact; never wastes a follower and blocks your towns from closing.",
-        "aiLevel": "hard",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": true,
-          "ic": false,
-          "tb": false
-        }
-      },
-      "twist": null,
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win the game."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Score 100 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 100
-          }
-        },
-        {
-          "text": "Score 25 or more from fields",
-          "test": {
-            "k": "field",
-            "op": ">=",
-            "v": 25
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Isolde plays at the normal level."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "lilac",
-          "text": "Isolde's portrait"
-        }
-      ]
-    },
-    {
-      "id": "c9",
-      "act": 3,
-      "title": "Blackmere's Gambit",
-      "boss": false,
-      "intro": [
-        {
-          "who": "corvin",
-          "text": "Corvin Blackmere, the Baron's steward. I bring an extra pair of hands."
-        },
-        {
-          "who": "guide",
-          "text": "He has 8 followers to your 7. Spend yours carefully and bring them home often."
-        }
-      ],
-      "outro": [
-        {
-          "who": "corvin",
-          "text": "Eight hands, and still you out-built me. The Baron will come himself."
-        }
-      ],
-      "opponent": {
-        "name": "Corvin Blackmere",
-        "portrait": "camp-corvin.webp",
-        "emoji": "🐦‍⬛",
-        "cast": "corvin",
-        "personality": "Sly and grasping; floods the board with followers and steals shared fields.",
-        "aiLevel": "hard",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": true,
-          "ic": true,
-          "tb": false
-        }
-      },
-      "twist": {
-        "id": "boss-extra-follower",
-        "param": 1,
-        "text": "Boss rule: Corvin starts with 8 followers instead of 7."
-      },
-      "goal": {
-        "type": "score",
-        "value": 100,
-        "text": "Win with at least 100 points."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Win with 100+ points",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 100
-          }
-        },
-        {
-          "text": "Score 50 or more from towns",
-          "test": {
-            "k": "town",
-            "op": ">=",
-            "v": 50
-          }
-        },
-        {
-          "text": "Win by 15 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 15
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Corvin plays at the normal level with 7 followers."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "corvin",
-          "text": "Corvin's portrait"
-        },
-        {
-          "type": "cardback",
-          "id": "raven",
-          "text": "Raven tile back"
-        }
-      ]
-    },
-    {
-      "id": "c10",
-      "act": 3,
-      "title": "The Sable Claim",
-      "boss": true,
-      "intro": [
-        {
-          "who": "baron",
-          "text": "This valley was my grandfather's. I hold old deeds worth 15 points before we begin."
-        },
-        {
-          "who": "guide",
-          "text": "All three extras, his best play, and a head start. This is the last deed."
-        },
-        {
-          "who": "guide",
-          "text": "Close towns, guard your fields, and count the tiles left. You know how."
-        }
-      ],
-      "outro": [
-        {
-          "who": "baron",
-          "text": "The old deeds are ash. Vinemoor is yours."
-        },
-        {
-          "who": "guide",
-          "text": "Garnet of Vinemoor. It has a ring to it."
-        },
-        {
-          "who": "hob",
-          "text": "Told everyone you'd do it. Mostly."
-        }
-      ],
-      "opponent": {
-        "name": "The Sable Baron",
-        "portrait": "camp-baron.webp",
-        "emoji": "🏰",
-        "cast": "baron",
-        "personality": "Arrogant and ruthless; contests every big town and farms the whole valley.",
-        "aiLevel": "hard",
-        "aiStyle": "standard",
-        "taunt": "Old deeds always win. Go back to your carts.",
-        "praise": "I yield. Keep the valley, and my banner with it."
-      },
-      "setup": {
-        "np": 2,
-        "seats": [
-          "human",
-          "ai"
-        ],
-        "ex": {
-          "river": true,
-          "ic": true,
-          "tb": true
-        }
-      },
-      "twist": {
-        "id": "head-start",
-        "param": 15,
-        "text": "Boss rule: the Sable Baron starts with 15 points."
-      },
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win, even with the Baron's 15-point head start."
-      },
-      "hints": false,
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Score 120 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 120
-          }
-        },
-        {
-          "text": "Win by 10 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 10
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "The Baron plays at the normal level with no head start."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "baron",
-          "text": "The Sable Baron's portrait"
-        },
-        {
-          "type": "table",
-          "id": "sable-hall",
-          "text": "Sable Hall table"
-        },
-        {
-          "type": "title",
-          "id": "lord",
-          "text": "Title: Garnet of Vinemoor"
-        }
-      ]
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Walls of Clay",
+   "boss": false,
+   "stop": {
+    "line": "Wren builds a town for people who are not there yet.",
+    "new": "Each banner adds 2 points to a finished town.",
+    "after": "Wren stays and finishes your town.",
+    "also": "Nobody sends farmers today."
+   },
+   "opponent": {
+    "name": "Wren",
+    "portrait": "camp-wren.webp",
+    "emoji": "",
+    "cast": "wren",
+    "personality": "Wren builds a town for people who are not there yet.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     0,
+     14,
+     31
+    ],
+    "style": {
+     "C": 1.5
     }
-  ]
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": false,
+     "ic": false,
+     "tb": false
+    },
+    "tiles": 40,
+    "nofield": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 20 or more from towns",
+     "test": {
+      "k": "town",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Score 45 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 45
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "wren",
+     "text": "Wren's portrait"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "The Long Field",
+   "boss": false,
+   "stop": {
+    "line": "A man lies in the grass and calls it work.",
+    "new": "A follower in a field is a farmer. He scores last, 3 for each finished town.",
+    "after": "Mabry shares his field, and his nap."
+   },
+   "opponent": {
+    "name": "Mabry",
+    "portrait": "camp-mabry.webp",
+    "emoji": "",
+    "cast": "mabry",
+    "personality": "A man lies in the grass and calls it work.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     0,
+     22,
+     36
+    ],
+    "style": {
+     "F": 1.5
+    }
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": false,
+     "ic": false,
+     "tb": false
+    },
+    "tiles": 44
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 9 or more from fields",
+     "test": {
+      "k": "field",
+      "op": ">=",
+      "v": 9
+     }
+    },
+    {
+     "text": "Score 50 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 50
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "mabry",
+     "text": "Mabry's portrait"
+    },
+    {
+     "type": "table",
+     "id": "harvest",
+     "text": "Harvest table"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c4",
+   "act": 1,
+   "title": "The Quiet Brother",
+   "boss": true,
+   "stop": {
+    "line": "Brother Quill saw the lamp. He has three words a day.",
+    "new": "The abbot stands on priories and gardens. You may call him home for points.",
+    "after": "The priory bell rings again."
+   },
+   "opponent": {
+    "name": "Brother Quill",
+    "portrait": "camp-quill.webp",
+    "emoji": "",
+    "cast": "quill",
+    "personality": "Brother Quill saw the lamp. He has three words a day.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     9,
+     26,
+     37
+    ],
+    "style": {
+     "M": 2.2
+    },
+    "taunt": "Patience wins. Again?",
+    "praise": "Very nearly me."
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": true,
+     "ic": false,
+     "tb": false
+    },
+    "tiles": 50
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 18 or more from priories",
+     "test": {
+      "k": "priory",
+      "op": ">=",
+      "v": 18
+     }
+    },
+    {
+     "text": "Score 60 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 60
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "quill",
+     "text": "Brother Quill's portrait"
+    },
+    {
+     "type": "title",
+     "id": "settler",
+     "text": "Title: Settler of Vinemoor"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "The Ferry",
+   "boss": false,
+   "stop": {
+    "line": "The river comes first, and never turns back.",
+    "new": "River tiles come first. Each one carries the river on.",
+    "after": "Ferro rows you over, no charge."
+   },
+   "opponent": {
+    "name": "Ferro",
+    "portrait": "camp-ferro.webp",
+    "emoji": "",
+    "cast": "ferro",
+    "personality": "The river comes first, and never turns back.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     1,
+     26,
+     36
+    ],
+    "style": {
+     "R": 1.4
+    }
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": true,
+     "abb": true,
+     "ic": false,
+     "tb": false
+    },
+    "tiles": 50
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 14 or more from roads",
+     "test": {
+      "k": "road",
+      "op": ">=",
+      "v": 14
+     }
+    },
+    {
+     "text": "Win by 10 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "ferro",
+     "text": "Ferro's portrait"
+    },
+    {
+     "type": "table",
+     "id": "riverbank",
+     "text": "Riverbank table"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "n1",
+   "act": 2,
+   "title": "A Full Boat",
+   "boss": false,
+   "stop": {
+    "line": "Hob comes too, with his cart and his seat.",
+    "new": "Three at the table. Watch who gets what.",
+    "after": "The wettest player won nothing. It was Hob."
+   },
+   "opponent": {
+    "name": "Hob",
+    "portrait": "camp-hob.webp",
+    "emoji": "",
+    "cast": "hob",
+    "personality": "Hob comes too, with his cart and his seat.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     0,
+     10,
+     25
+    ],
+    "style": {}
+   },
+   "setup": {
+    "np": 3,
+    "n": 3,
+    "ex": {
+     "river": true,
+     "abb": true,
+     "ic": false,
+     "tb": false
+    },
+    "tiles": 54,
+    "with": [
+     "ferro"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 45 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 45
+     }
+    },
+    {
+     "text": "Win by 10 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "unlock": [],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "Forty Breakfasts",
+   "boss": false,
+   "stop": {
+    "line": "Dulcie still waits for forty people to pay.",
+    "new": "Taverns double a road, basilicas make a town pay 3. Unfinished, they pay nothing.",
+    "after": "The first soup in forty years is on the table.",
+    "also": "The champion stays at home today."
+   },
+   "opponent": {
+    "name": "Dulcie",
+    "portrait": "camp-dulcie.webp",
+    "emoji": "",
+    "cast": "dulcie",
+    "personality": "Dulcie still waits for forty people to pay.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     21,
+     34,
+     44
+    ],
+    "style": {
+     "C": 1.3
+    }
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": true,
+     "ic": true,
+     "tb": false
+    },
+    "tiles": 56,
+    "nochamp": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 30 or more from towns",
+     "test": {
+      "k": "town",
+      "op": ">=",
+      "v": 30
+     }
+    },
+    {
+     "text": "Win by 12 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 12
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "dulcie",
+     "text": "Dulcie's portrait"
+    },
+    {
+     "type": "cardback",
+     "id": "tavern",
+     "text": "Tavern-sign tile back"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "The Toll Bridge",
+   "boss": true,
+   "stop": {
+    "line": "The Reeve wrote down everybody who left.",
+    "new": "The champion counts as two followers.",
+    "after": "The book says: flood. There never was one."
+   },
+   "opponent": {
+    "name": "Reeve Ostrand",
+    "portrait": "camp-ostrand.webp",
+    "emoji": "",
+    "cast": "ostrand",
+    "personality": "The Reeve wrote down everybody who left.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     24,
+     33,
+     42
+    ],
+    "style": {
+     "opp": 1.5
+    },
+    "taunt": "The book stays shut. Next, please.",
+    "praise": "Correct, by the smallest coin."
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": true,
+     "abb": true,
+     "ic": true,
+     "tb": false
+    },
+    "tiles": 64
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 75 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 75
+     }
+    },
+    {
+     "text": "Win by 15 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 15
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "ostrand",
+     "text": "Reeve Ostrand's portrait"
+    },
+    {
+     "type": "title",
+     "id": "merchant",
+     "text": "Title: Merchant of the Ford"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "n2",
+   "act": 3,
+   "title": "Market Morning",
+   "boss": false,
+   "stop": {
+    "line": "Wine, grain, cloth. And one stall with lamp oil.",
+    "new": "Finish a town and take its goods. Most of a kind pays 10.",
+    "after": "Somebody buys a barrel of lamp oil every year.",
+    "also": "The mason and the hog stay at home today."
+   },
+   "opponent": {
+    "name": "Wren",
+    "portrait": "camp-wren.webp",
+    "emoji": "",
+    "cast": "wren",
+    "personality": "Wine, grain, cloth. And one stall with lamp oil.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     16,
+     33,
+     47
+    ],
+    "style": {
+     "C": 1.4
+    }
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": true,
+     "ic": false,
+     "tb": true
+    },
+    "tiles": 60,
+    "nomason": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 20 or more from goods",
+     "test": {
+      "k": "goods",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Score 75 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "unlock": [],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "n3",
+   "act": 3,
+   "title": "Hog and Mason",
+   "boss": false,
+   "stop": {
+    "line": "Mabry brings Duke. Duke is a hog.",
+    "new": "The mason earns a second turn. The hog makes a field worth more.",
+    "after": "Mabry remembers a young woman with a big map."
+   },
+   "opponent": {
+    "name": "Mabry",
+    "portrait": "camp-mabry.webp",
+    "emoji": "",
+    "cast": "mabry",
+    "personality": "Mabry brings Duke. Duke is a hog.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     20,
+     35,
+     49
+    ],
+    "style": {
+     "F": 1.5
+    }
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": true,
+     "ic": false,
+     "tb": true
+    },
+    "tiles": 60
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 12 or more from fields",
+     "test": {
+      "k": "field",
+      "op": ">=",
+      "v": 12
+     }
+    },
+    {
+     "text": "Score 80 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 80
+     }
+    }
+   ],
+   "unlock": [],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "The Envoy's List",
+   "boss": false,
+   "stop": {
+    "line": "Isolde ticks everything off. Now it is you.",
+    "new": "You both see the tile that comes after this one.",
+    "after": "The oil is for the Baron. He carries it up himself.",
+    "also": "The next tile lies open for everybody."
+   },
+   "opponent": {
+    "name": "Isolde",
+    "portrait": "camp-isolde.webp",
+    "emoji": "",
+    "cast": "isolde",
+    "personality": "Isolde ticks everything off. Now it is you.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     22,
+     42,
+     50
+    ],
+    "style": {}
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": true,
+     "ic": false,
+     "tb": false
+    },
+    "tiles": 56,
+    "peek": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 18 or more from priories",
+     "test": {
+      "k": "priory",
+      "op": ">=",
+      "v": 18
+     }
+    },
+    {
+     "text": "Win by 12 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 12
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "lilac",
+     "text": "Isolde's portrait"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c9",
+   "act": 3,
+   "title": "The Auction",
+   "boss": true,
+   "stop": {
+    "line": "The Baron's steward sells the valley. It is not his.",
+    "new": "He closes towns for their goods. Yours too.",
+    "after": "The Baron wrote NO on every page."
+   },
+   "opponent": {
+    "name": "Corvin",
+    "portrait": "camp-corvin.webp",
+    "emoji": "",
+    "cast": "corvin",
+    "personality": "The Baron's steward sells the valley. It is not his.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     27,
+     39,
+     53
+    ],
+    "style": {
+     "C": 1.5,
+     "opp": 1.2
+    },
+    "taunt": "Sold! Well. Almost. The ink is wet.",
+    "praise": "One coin short! One!"
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": true,
+     "ic": true,
+     "tb": true
+    },
+    "tiles": 68
+   },
+   "twist": {
+    "id": "way",
+    "text": "He closes towns for their goods. Yours too."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 20 or more from goods",
+     "test": {
+      "k": "goods",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Score 95 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 95
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "corvin",
+     "text": "Corvin's portrait"
+    },
+    {
+     "type": "cardback",
+     "id": "raven",
+     "text": "Raven tile back"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "n4",
+   "act": 4,
+   "title": "Upside Down",
+   "boss": false,
+   "stop": {
+    "line": "Tamsin plays as she played that night.",
+    "new": "No tile may be turned. Lay it as it comes.",
+    "after": "It was Tamsin who called the flood.",
+    "also": "Nobody turns a tile today."
+   },
+   "opponent": {
+    "name": "Old Tamsin",
+    "portrait": "camp-tamsin.webp",
+    "emoji": "",
+    "cast": "tamsin",
+    "personality": "Tamsin plays as she played that night.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     25,
+     38,
+     56
+    ],
+    "style": {}
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": false,
+     "abb": true,
+     "ic": false,
+     "tb": false
+    },
+    "tiles": 50,
+    "noturn": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 50 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 50
+     }
+    },
+    {
+     "text": "Win by 10 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "unlock": [],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "n5",
+   "act": 4,
+   "title": "Four Chairs",
+   "boss": false,
+   "stop": {
+    "line": "Four chairs, one table, and a lot to say about Tamsin.",
+    "new": "Four at the table.",
+    "after": "The porridge is on, and one place is kept free."
+   },
+   "opponent": {
+    "name": "Dulcie",
+    "portrait": "camp-dulcie.webp",
+    "emoji": "",
+    "cast": "dulcie",
+    "personality": "Four chairs, one table, and a lot to say about Tamsin.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     9,
+     22,
+     34
+    ],
+    "style": {}
+   },
+   "setup": {
+    "np": 4,
+    "n": 4,
+    "ex": {
+     "river": true,
+     "abb": true,
+     "ic": true,
+     "tb": false
+    },
+    "tiles": 64,
+    "with": [
+     "ferro",
+     "wren"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 50 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 50
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "unlock": [],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "n6",
+   "act": 4,
+   "title": "Forty Letters",
+   "boss": false,
+   "stop": {
+    "line": "What Hob sits on has an address.",
+    "new": "All sets are in the bag at once.",
+    "after": "Forty letters, all in one hand."
+   },
+   "opponent": {
+    "name": "Isolde",
+    "portrait": "camp-isolde.webp",
+    "emoji": "",
+    "cast": "isolde",
+    "personality": "What Hob sits on has an address.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     18,
+     35,
+     49
+    ],
+    "style": {}
+   },
+   "setup": {
+    "np": 3,
+    "n": 3,
+    "ex": {
+     "river": true,
+     "abb": true,
+     "ic": true,
+     "tb": true
+    },
+    "tiles": 72,
+    "with": [
+     "hob"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 75 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 75
+     }
+    },
+    {
+     "text": "Win by 10 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "unlock": [],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  },
+  {
+   "id": "c10",
+   "act": 4,
+   "title": "The Lamp",
+   "boss": true,
+   "stop": {
+    "line": "The tower door is open. The lamp is lit.",
+    "new": "He lies in the fields and scores last. Count his farmers.",
+    "after": "The lamp was for her."
+   },
+   "opponent": {
+    "name": "The Sable Baron",
+    "portrait": "camp-baron.webp",
+    "emoji": "",
+    "cast": "baron",
+    "personality": "The tower door is open. The lamp is lit.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "skill": [
+     38,
+     60,
+     82
+    ],
+    "style": {
+     "F": 1.8
+    },
+    "taunt": "Dear visitor. Not tonight. The lamp stays on. Yours, the Baron.",
+    "praise": "P.S. That was very close."
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "ex": {
+     "river": true,
+     "abb": true,
+     "ic": true,
+     "tb": true
+    },
+    "tiles": 84
+   },
+   "twist": {
+    "id": "way",
+    "text": "He lies in the fields and scores last. Count his farmers."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win: have the most points when the last tile is laid."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 110 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 110
+     }
+    },
+    {
+     "text": "Win by 12 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 12
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "baron",
+     "text": "The Sable Baron's portrait"
+    },
+    {
+     "type": "table",
+     "id": "sable-hall",
+     "text": "Sable Hall table"
+    },
+    {
+     "type": "title",
+     "id": "lord",
+     "text": "Title: Garnet of Vinemoor"
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   }
+  }
+ ]
 }

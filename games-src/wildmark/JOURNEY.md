@@ -37,4 +37,33 @@ save goes on at its place.
 ## Win rates (`node campsim.js 100`)
 The player is a sensible beginner: takes the points the screen shows now, looks a little loosely, plans nothing ahead.
 
-Being measured.
+Win rate in percent, 100 games (Easy, Hard) and 200 (Medium, and Easy at stop 7), so read them as about 4 to 5 points either way. Cards: the letter of each animal in this order.
+
+| Stop | Bear, elk, salmon, hawk, fox | Rival | Easy | Medium | Hard |
+|---|---|---|---|---|---|
+| 1 An Empty Valley | family | Pip | 94 | 83 | 76 |
+| 2 The Snoring Cave | middle | Barley | 92 | 80 | 63 |
+| 3 The Fox's Bag | AAAAA | Pocket | 94 | 81 | 69 |
+| 4 Three at the Spring | AAAAA | Linnet, Pip | 84 | 81 | 65 |
+| 5 The Hollowell Fence (boss) | AAAAA | Bram | 92 | 76 | 62 |
+| 6 This Way | ABAAA | Tine | 88 | 77 | 66 |
+| 7 A Fish in a Bucket | ABBAA | Dash | 92 | 70 | 67 |
+| 8 The Quiet Perch | ABBBA | Vesper | 80 | 69 | 61 |
+| 9 Two of Everything | ABBBB | Sorrel, Linnet | 80 | 75 | 57 |
+| 10 The Quill Survey (boss) | BBBBB | Quill | 74 | 65 | 59 |
+| 11 Alone in the Rain | BBBBB | nobody, 82 / 85 / 88 points | 75 | 60 | 35 |
+| 12 Family Visit | CBBBB | Barley | 73 | 67 | 55 |
+| 13 Nobody in Front | CCBBB | Tine | 70 | 63 | 43 |
+| 14 Signals | CCBCB | Vesper, Bram | 64 | 61 | 45 |
+| 15 The Council of Rangers (boss) | CCBCB | Oake, Sorrel, Linnet | 73 | 54 | 43 |
+| 16 Two Foxes | CCBCD | Pocket | 67 | 51 | 35 |
+| 17 Round in Circles | CDBCD | Tine | 66 | 55 | 37 |
+| 18 The Last Waterfall | CDDCD | Dash | 66 | 52 | 43 |
+| 19 The Last Ridge | CDDDD | Vesper | 64 | 46 | 25 |
+| 20 The Ash Warden (boss) | DDDDD | Hazel | 65 | 43 | 24 |
+
+Medium by region: 80, 71, 61, 50. A real beginner may do better or worse than this stand-in: nobody has been watched playing it.
+
+## Where the extra boxes could come in (idea, not built; EXPANSIONS.md)
+Region 2, from stop 6: Rare Visitors, one new card per stop (salmon, hawk, fox). Region 3, stop 11: the new tiles, three lands meet on one tile, as the road does. Region 3, stop 13: Waymarks, the
+signs the animals followed (they are the "lights" of the way up). Region 4: the harder animal cards E, F, G; stop 19: Far Waymarks. The quick rules fit a stop where time runs out.

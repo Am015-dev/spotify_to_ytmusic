@@ -95,7 +95,7 @@ function autoMove(){const p=me();if(!p||G.over||G.q||UI.pend||G.phase!=='turn')r
   if(G.step==='tribe'){const tr=vm.filter(m=>m.act==='tribe');if(vm.some(m=>m.act==='thief')||has('qirsh','ghulam')||G.act.color==='assassin'||tr.length!==1)return null;return tr[0]}
   if(G.step==='tile'){const tm=vm.filter(m=>m.act==='tile'),pl=tm.filter(m=>m.place!=null),k=G.board[G.act.tile].k;if(pl.length>1||(pl.length&&((k==='village'&&has('burhan'))||(k==='oasis'&&has('rawda')))))return null;if(pl.length)return pl[0];return tm.length===1?tm[0]:null}
   if(G.step==='sell')return vm.length===1&&!(UI.turn0&&UI.turn0.keep)?vm[0]:null;return null}
-const held=()=>!!((UI.modal&&UI.modal!=='lobby')||(typeof GX!=='undefined'&&GX.open)||UI.info||UI.replaying||(UI.sheet&&UI.sheetBy==='me'&&!me()));
+const held=()=>!!((UI.modal&&UI.modal!=='lobby')||(typeof GX!=='undefined'&&GX.open)||(window.GXR&&GXR.isOpen())||UI.info||UI.replaying||(UI.sheet&&UI.sheetBy==='me'&&!me()));
 function autoStep(){clearTimeout(UI.autoT);if(!G||G.over||held())return;const p=me();if(!p)return;const key=()=>G.logN+'|'+G.step+'|'+(G.move?G.move.path.length:'');
   // a walk I sent off: one person at a time
   if(UI.plan&&G.step==='move'){const o=UI.plan,k=G.move?G.move.path.length:0;UI.walking=true;const k0=key();UI.autoT=setTimeout(()=>{if(!UI.plan||key()!==k0||held())return;let m;if(!G.move)m={act:'start',tile:o.s};else{const c=walkDrop(o,k,G.move.hand);m={act:'step',tile:o.path[k],c}}
@@ -172,7 +172,7 @@ function infoHtml(key){const [k,a]=key.split(':'),mp=viewP();const box=(img,t,ls
   if(k==='palm')return box(pic('token-palm'),`${SUP().palm} palms left`,['End a walk on an Oasis and a palm grows there: 3 points for whoever holds the tile.']);
   if(k==='palace')return box(pic('token-palace'),`${SUP().pal} palaces left`,['End a walk on a Hamlet and a palace is built there: 5 points for whoever holds the tile.']);
   if(k==='items')return box(pic('back-copper'),'Items',['Crafters draw items. Some are points, some are one-time powers.']);
-  if(k==='goal'&&JR.st)return box(pic('ui-trophy'),`Stage ${JR.st.n}`,[esc(jGoalText(JR.st)),`Two stars: also win by ${JR.st.m2}. Three stars: win by ${JR.st.m3}.`]);
+  if(k==='goal'&&JR.st)return box(pic('ui-trophy'),jName(JR.st),[esc(jGoalText(JR.st)),...jTwistText(JR.st).map(esc),`Two stars: win by ${JR.st.m2} or more. Three stars: ${JR.st.m3} or more.`]);
   if(k==='tile'){const t=G.board[+a],n=handCounts(t.m),o=owner(t);return box(`<img src="media/tile-${t.k}.webp" alt="">`,`${esc(TILEDEF[t.k].n)}${t.block?'':` <b class="vp">${t.v} points</b>`}`,[Object.keys(n).length?`<span class="row">${sortP(t.m).map(c=>pawn(c)).join('')}</span> ${sortP(Object.keys(n)).map(c=>nPeople(n[c],c)).join(', ')}`:t.block?'':'Nobody stands here.',esc(TILEDEF[t.k].x),o!=null?`${esc(P(o).nm)} ${P(o).nm==='You'?'hold':'holds'} it, to the end of the game.`:t.block?'':'Empty it with your walk and it is yours.',isTurn()&&G.step==='move'&&!G.move&&!legalStarts().includes(t.i)&&t.m.length?'<b>Not now:</b> these people cannot end on their own colour.':''])}
   if(k==='pw')return box(pawn(a),MPLUR[a],[MHELP[a]]);
   if(k==='mat'){const p=P(+a),s=scoreOf(p);const rows=[['Coins',s.coins],['Advisors',s.advisors],['Sages',s.sages],['Tiles',s.tiles],['Palms',s.palms],['Palaces',s.palaces],['Goods',s.goods],['Djinns',s.djinns],['Crafters',s.crafters],['Items',s.items],['Wonder Cities',s.cities]].filter(r=>r[1]);

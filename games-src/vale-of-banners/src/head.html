@@ -69,17 +69,9 @@ body:has(#tv:not([hidden])) .gx-app{pointer-events:none}   /* tile/goal card is 
 .ribbon{position:fixed;z-index:43;pointer-events:none;height:6px;border-radius:3px;background:linear-gradient(90deg,#f6d36b,#d9a21b);transform-origin:0 50%;animation:rib .7s ease-out forwards}
 @keyframes rib{0%{opacity:0;transform:scaleX(0) rotate(var(--a))}30%{opacity:1}100%{opacity:0;transform:scaleX(1) rotate(var(--a))}}
 .drawer-body{color:var(--ink)}
-.rules h3{margin:12px 0 4px}
-.rules p,.rules li{line-height:1.4}
 #start .tcard .btn{font-size:var(--fs)}
 #start .tcard .btn.big{font-size:calc(var(--fs2) * 1.15)}
 html body .gx-bar .gx-ibtn span{font-size:var(--fs)!important}
-/* Story map (shared kit) text floor on wide screens */
-@media (min-width:1024px){html body :is(.gxc-act b,.gxc-act small,.gxc-lab,.gxc-small,.gxc-tag,.gxc-goal,.gxc-st){font-size:max(16px,1em)!important}}
-html body,html body .gxc,html body .gxc-screen,html body .gxc-map{--gxc-a1:#2f5d3a!important;--gxc-a2:#7a4410!important;--gxc-a3:#2a3a6e!important}
-html body .gxc-disc,html body .gxc-pt-e,html body .gxc-lock{color:#fff!important;text-shadow:0 1px 3px #000,0 0 2px #000}
-html body .gxc-lock{font-size:0!important}
-html body .gxc-lock::before{content:'\1F512';font-size:16px}
 html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 
 /* ---- W366 phone shell: bar fits 390, 44px targets, landscape side dock, toast lane in the dock head ---- */
@@ -122,7 +114,6 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 .popn{background:#1d140a;color:#ffe27a;border:2px solid #ffe27a;border-radius:10px;padding:2px 10px;font-size:18px;text-shadow:none;transform:translateX(-50%)}
 .voice{font-style:italic;font-weight:700;margin:6px 0}
 @media (max-width:640px){.gxt-dots{display:none}}
-.rules .howturn{margin:4px 0 10px;padding-left:22px}.rules .howturn li{margin:3px 0}
 .gxc-disc{text-shadow:0 1px 2px rgba(0,0,0,.75);background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),transparent 55%)!important}
 
 .och .oh{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
@@ -131,8 +122,6 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 .och .lead{background:#ffd23a;color:#1d140a;border-radius:8px;padding:0 6px;font-weight:900;font-size:var(--fs)}
 .och .why{font-size:var(--fs);color:#efe3c6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
 #rs table.rsrc td:first-child,#rs table.rsrc th:first-child{text-align:left}#rs table.rsrc tr.tot td{font-weight:700;border-top:2px solid currentColor}
-#gx-rulesd .rules li>b,.rules li>b{color:#1d140a}
-.rules{background:#f4ecd8;color:#2a2014;border-radius:10px;padding:2px 10px 8px}
 
 .hx .ter{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.32;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;pointer-events:none}
 #seatbody p.why{background:#fff6dc;border-left:4px solid #c9a24a;padding:6px 10px;border-radius:6px;color:#2a2014}
@@ -156,8 +145,8 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 @keyframes ptb{40%{transform:scale(1.35);color:#ffd23a}}
 .popn{animation:rise4 2.6s ease-out forwards!important}
 @keyframes rise4{0%{transform:translate(-50%,0) scale(.7);opacity:0}6%{opacity:1;transform:translate(-50%,-6px) scale(1.08)}12%{transform:translate(-50%,-8px) scale(1)}85%{opacity:1;transform:translate(-50%,-14px)}100%{transform:translate(-50%,-22px);opacity:0}}
-.gchip,.btn,.rules,.rules li,.rules p,.rules b,.gxt-n,.gxt-skip,#toast,.och .why,.och b,.och .pts,#barstat,.tip{font-size:max(14px,1em)!important}
-.rules li,.rules p{font-size:15px!important}.tcard .btn{font-size:16px!important}
+.gchip,.btn,.gxt-n,.gxt-skip,#toast,.och .why,.och b,.och .pts,#barstat,.tip{font-size:max(14px,1em)!important}
+.tcard .btn{font-size:16px!important}
 
 html body .gx-sec .gx-row-l,html body .gx-sec .gx-row-l small{background:#f4ecd8!important;color:#1a1208!important;opacity:1!important;text-shadow:none!important}
 /*W663 contrast plates*/html body .gx-row-l,html body .gx-row-l small,html body button.och .pts,html body button.och b{background:#1b1208!important;color:#fff4d8!important;opacity:1!important;text-shadow:none!important;border-radius:6px;padding:1px 6px;box-shadow:none!important;background-image:none!important}
@@ -174,7 +163,7 @@ html body .gx-bar #barchips{display:flex;gap:4px;flex:0 1 auto;min-width:0;width
 #barchips .och .oh>b{font-size:14px!important;background:none!important;padding:0!important;max-width:9ch;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:640px){#barchips .och{padding:0 8px;gap:4px}}
 @media (min-width:1000px){.gx-bar{gap:8px}}
-@media (min-width:1000px){.rules,.rules li,.rules p,.rules b,.gx-row small,.gxc-act small,#barchips .och .oh>b,#barchips .och .lead,.res .rw,#goods .gw{font-size:16px!important}}
+@media (min-width:1000px){.gx-row small,.gxc-act small,#barchips .och .oh>b,#barchips .och .lead,.res .rw,#goods .gw{font-size:16px!important}}
 @media (min-width:1000px){html body .gx-drawer .gx-row-l small,html body .gxc-path .gxc-act small,html body .gx-drawer small{font-size:16px!important}}
 #barchips .och,#barchips .och .oh>b,#barchips .och .pts{color:#fff4d8!important}
 html body .gx-bar #barchips .och,html body .gx-bar #barchips .oh{display:flex!important}html body .gx-bar #barchips .ban,html body .gx-bar #barchips .pts,html body .gx-bar #barchips .oh .lead{display:inline-block!important}

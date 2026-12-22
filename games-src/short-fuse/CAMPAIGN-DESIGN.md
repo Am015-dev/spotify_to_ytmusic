@@ -1,3 +1,5 @@
+> The ten-chapter story of this page was replaced by the journey: see JOURNEY.md (22 Dec). Kept for the tutorial and quick game.
+
 # Short Fuse: campaign design ("The Clockmaker's Calling Cards")
 
 ## Story arc

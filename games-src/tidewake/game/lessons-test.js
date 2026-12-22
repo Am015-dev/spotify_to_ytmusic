@@ -100,9 +100,9 @@ async function run(b, W, H) {
       if (h.hint !== 2) note('show-me hint did not reach step 2'); if (!(await p.$('.gxst-ring'))) note('no hint ring'); if (h.overlap) note('card covers the hinted tile');
       await tap('.gxst-hd .gxst-ib[aria-label="Minimise"]'); if (!(await st()).min || !(await p.$('.gxst-chip'))) note('minimise gave no chip');
       await tap('.gxst-chip'); if ((await st()).min) note('chip did not restore');
-      await p.evaluate(() => { try { GX.show('rulesd'); } catch (e) { } }); await sleep(300);
-      if (!(await p.evaluate(() => { const e = document.querySelector('.gx-drawer.open,.gx-drawer[open],#rulesd'); return !!e && e.getBoundingClientRect().width > 50; }))) note('Rules did not open mid-lesson');
-      await p.evaluate(() => { try { GX.close(); } catch (e) { } }); await sleep(200);
+      await p.evaluate(() => { try { GXR.open(); } catch (e) { } }); await sleep(300);
+      if (!(await p.evaluate(() => { const e = document.querySelector('#gxr:not([hidden]) .gxr-book'); return !!e && e.getBoundingClientRect().width > 50; }))) note('Rules did not open mid-lesson');
+      await p.evaluate(() => { try { GXR.close(); } catch (e) { } }); await sleep(200);
       await p.evaluate(i => GXST.retry(), id); await live(id).catch(() => { }); await sleep(500);
     }
     if (WRONG[id]) {

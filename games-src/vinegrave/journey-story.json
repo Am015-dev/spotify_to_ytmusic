@@ -1,0 +1,384 @@
+{
+"cast": {
+"you": "You",
+"pell": "Pell",
+"tamsin": "Tamsin",
+"okoro": "Dr Okoro Bell",
+"mira": "Mira",
+"quell": "Captain Quell",
+"sal": "Sal",
+"lowe": "Lowe",
+"vane": "Dr Vane",
+"clerk": "The clerk",
+"warden": "The Old Warden",
+"juno": "Juno",
+"cat": "Biscuit",
+"eater": "The lost explorer"
+},
+"bg": [
+"beach",
+"jungle",
+"shore",
+"hill"
+],
+"scenes": {
+"open": {
+"bg": "night",
+"cast": "pell@22 you@50",
+"lines": [
+"you: A light! Right at the top, in the temple. Who lives there? | you!point",
+"pell: Nobody. I have guided every expedition for forty years, and nobody has ever got there.",
+"you(oh): Then who lights the lamp? | you!jump",
+"pell(flat): It is a very old lamp. Left, I think. | pell!point",
+"okoro: Swamp gas! Three thousand years old. I am certain. | +okoro@78 okoro!hips",
+"tamsin: It is treasure. I have the label ready: Found by Tamsin Reed. | -okoro> +tamsin@80 tamsin>label",
+"you: I will go up and knock. | you!cheer",
+"pell(sad): Eat something first. The others all ate something, and then went home."
+]
+},
+"r2": {
+"bg": "night",
+"cast": "you@24 pell@50 okoro@78",
+"lines": [
+"you: Seven o'clock. There it is again, to the minute. | you!point",
+"okoro(oh): Swamp gas is very punctual here.",
+"you: And we find cups and spoons, all the way up. | you>ladle",
+"okoro: A lost kingdom of soup. Three thousand years old. | okoro!cheer",
+"tamsin: Label: Spoon. Do not lick. | -pell< +tamsin@50 tamsin>label",
+"mira(cross): My map says we walked in a circle. My map is never wrong. | -okoro> +mira@80 mira>map",
+"you: Pell? Which way did we come? | -tamsin< +pell@48 you!point",
+"pell(flat): Left, I think."
+]
+},
+"r3": {
+"bg": "jungle",
+"cast": "you@22 pell@48 cat@78",
+"lines": [
+"you: A guardian with a collar. Somebody sewed that, Pell. | you!point",
+"pell(sad): Biscuit was a kitten. He sat in the soup.",
+"you(oh): You know him? You said nobody lives here! | you!jump",
+"pell: I said nobody got there. Forty years ago we were two. I came back, and Juno did not.",
+"you: Who is Juno?",
+"pell(sad): Our cook. Look, there is a boat. | pell!point",
+"quell: The Captain takes you across! My crew is asleep. Every one of them. | -cat> +quell@80 quell!hips",
+"you: Captain, I can only see one pair of boots. | you!point"
+]
+},
+"r4": {
+"bg": "hill",
+"cast": "pell@22 you@48",
+"lines": [
+"you: So you led everybody in circles, for forty years?",
+"pell(sad): She lights that lamp so that I can see what I did. I could not look at it from close by.",
+"vane: Forty years without a bill? I must have it! Vane Lamps: brighter, and by the hour. | +vane@80 vane>lamp",
+"vane(sly): I shall buy that old thing, and switch it off. | vane!point",
+"you(cross): You cannot buy it. You do not even know who lights it! | you!hips",
+"quell: Then run! All hands! That is me. There is no crew. I have a whistle. | -vane> +quell@80 quell!wave",
+"you: You have us, Captain. | you!wave",
+"pell: Right. | pell!point",
+"you: Right? You always say left. | you!shrug"
+]
+},
+"end": {
+"bg": "kitchen",
+"cast": "juno@24 you@54 pell@82",
+"lines": [
+"juno: Wipe your feet. You are forty years late, Pell. The soup is cold.",
+"pell(sad): I said I would be back before it was. Then I was late, and then I was ashamed. | pell!hide",
+"you: You light the lamp every night. Is it a warning? | you!point",
+"juno(oh): A warning? It means supper is ready. How else would the cats know when to come in? | +cat@94 juno!laugh",
+"juno: And one slow guide. | juno!hug",
+"you: Then these are yours. Fifteen pieces. | you>pot",
+"juno: My good ladle! The cats carry everything off. | juno>ladle juno!cheer",
+"okoro: So the ladle is not three thousand years old? | -you< +okoro@54",
+"juno: It is from the harbour shop.",
+"okoro(sad): Then I am not certain. I have never said that before. It is quite nice. | okoro!nod",
+"tamsin: New label: Soup. Please touch. | -okoro< +tamsin@54 tamsin>label",
+"pell: I will light it tomorrow. If you show me the way. | -tamsin< +you@54 pell!nod",
+"juno: Left, dear. Then sit down. | juno!point"
+]
+}
+},
+"stops": {
+"c1": {
+"foe": "tamsin",
+"pre": "open",
+"before": [
+"tamsin: First up the hill gets a name on the label! | tamsin>label",
+"pell: Only a short trip today. Dig at a camp, pay for a bridge, go up a step. | pell!point",
+"you: And the lamp? | you!point",
+"pell(flat): What lamp?"
+],
+"won": [
+"tamsin(sad): Second place, Tamsin Reed. That looks terrible on a label.",
+"you(oh): There is something in the sand. It is a cup! | you>cup"
+],
+"close": "tamsin(cross): By a toe! I had the ribbon cut already.",
+"big": "tamsin(oh): Where did you go? I only saw your boots.",
+"lost": "tamsin: Label: The winner. Please admire. | tamsin!cheer",
+"bg": "beach",
+"cast": "you@20 pell@48 tamsin@80",
+"after": "you@24 tamsin@76"
+},
+"c2": {
+"foe": "mira",
+"before": [
+"mira(cross): Somebody turned my signposts in the night. My map is right, so the island is wrong. | mira>map",
+"pell(oh): The wind, I expect. | pell!shrug",
+"mira: The tide is out, at least. Three compasses for everybody, and the ruins are open. | mira!point"
+],
+"won": [
+"mira: You found it by getting lost. That is not a method.",
+"you: There is a bowl in here. Somebody has washed it. | you>bowl"
+],
+"close": "mira: One more ruin and I had you. I will draw that in red.",
+"big": "mira(oh): You were in every ruin. Are you sure you are not a map?",
+"lost": "mira: I measured, you wandered. Turn round and try again. | mira!hips",
+"bg": "beach",
+"cast": "you@20 pell@48 mira@80",
+"after": "you@24 mira@76"
+},
+"c3": {
+"foe": "tamsin",
+"before": [
+"tamsin(oh): Two ruins are open, and the statues have eyes! | tamsin!jump",
+"pell: Guardians. Pay the price and they lie down. Walk off and you dream about them.",
+"you: What do they guard? | you!point",
+"pell(flat): Nobody ever asked that."
+],
+"won": [
+"tamsin(cross): It did not even bite me. It ate my sandwich!",
+"you: And then it wiped its mouth. With this: a napkin ring. | you>napkin"
+],
+"close": "tamsin: Mine purred louder than yours. | tamsin!hips",
+"big": "tamsin(oh): They follow you like ducks. How do you do that?",
+"lost": "tamsin: I fed mine. You only stared at yours. | tamsin!laugh",
+"bg": "beach",
+"cast": "you@20 pell@48 tamsin@80",
+"after": "you@24 tamsin@76"
+},
+"c4": {
+"foe": "okoro",
+"before": [
+"okoro: A stall! Brushes, ropes, a gramophone. Everybody has coins today, so do be quick.",
+"you: Dr Bell, how old is this cup? | you>cup",
+"okoro: Three thousand years. I looked at it twice. | okoro!hips"
+],
+"won": [
+"okoro: I bought a horn, and you bought sensibly.",
+"you: This spoon was in the crate. It has a price on it: four pence. | you>spoon"
+],
+"close": "okoro: So close! I blame the gramophone.",
+"big": "okoro(oh): You emptied the stall. I have a horn, and regrets.",
+"lost": "okoro: I was certain I would win. I always am, but this time it was true. | okoro!cheer",
+"bg": "beach",
+"cast": "you@24 okoro@76"
+},
+"c5": {
+"foe": "okoro",
+"before": [
+"okoro: I write everything down. Then I am right for ever. | okoro!nod",
+"pell: Bring your notebook up the hill, and people will come and help. One jewel each, to start.",
+"you: Who needs helpers with only one question? | you!shrug",
+"pell: Everybody who got as far as you."
+],
+"won": [
+"okoro: Your notes are shorter than mine, and better. I shall write that down.",
+"you: The helpers brought lunch, with a salt pot. Who cooks up here? | you>salt"
+],
+"close": "okoro: By one line! I should have used smaller letters.",
+"big": "okoro(oh): I have run out of paper, and of points.",
+"lost": "okoro: Chapter nine: How I won. You are in a footnote. | okoro!laugh",
+"bg": "beach",
+"cast": "you@20 pell@48 okoro@80",
+"after": "you@24 okoro@76"
+},
+"c6": {
+"foe": "quell",
+"before": [
+"quell: Halt! Captain Quell! Every plane on this coast pays my toll. Three coins! | quell!hips",
+"you: Do you pay it too? | you!point",
+"quell(flat): I am very strict with myself.",
+"quell: And my crew is busy! All of them! Somewhere else! | quell!wave"
+],
+"won": [
+"quell(sad): My crew is terribly disappointed. I shall tell them gently.",
+"you: She left a ladle, and one set of footprints. | you>ladle"
+],
+"close": "quell: A whisker! The crew wants it counted again.",
+"big": "quell(oh): I have never been beaten so politely.",
+"lost": "quell: Three cheers for the Captain! Hip, hip. I do the hooray as well. | quell!cheer",
+"bg": "beach",
+"cast": "you@24 quell@76",
+"after": "you@24 quell@76",
+"post": "r2"
+},
+"c7": {
+"foe": "mira",
+"before": [
+"mira: This camp is mine. It is on my map. | mira>map",
+"okoro: It is on my stone, and my stone is older.",
+"you: Two camps have a second place. We only need two boots. | you!point"
+],
+"won": [
+"mira: Fine. I draw your tent on my map. A small one.",
+"okoro: I smell soup. Three thousand years old. And yet, still warm? | okoro!shrug"
+],
+"close": "mira(cross): I counted three times. You are ahead by a pebble.",
+"big": "okoro(oh): We were so busy with each other that we forgot you.",
+"lost": "mira: Three camps, and you were in the wrong one. | mira!point",
+"bg": "jungle",
+"cast": "you@20 okoro@48 mira@80"
+},
+"c8": {
+"foe": "tamsin",
+"before": [
+"tamsin(sad): My labels are getting wet. This one only says Fou. | tamsin>label",
+"pell: Four rounds, then we all get under the tarpaulin. | pell!point",
+"tamsin: Then I win quickly. | tamsin!hips"
+],
+"won": [
+"tamsin(sad): Second again. This label only says Sec. | tamsin>label",
+"you(oh): A guardian has come in out of the rain. It has a collar on. It says: Biscuit. | +cat@92 tamsin@68 you!point",
+"pell(oh): Biscuit? He is still alive? | pell!jump"
+],
+"close": "tamsin: The rain washed off my last point. I saw it go.",
+"big": "tamsin(sad): I am wet, and I am second. Label that.",
+"lost": "tamsin: Dry and first! | tamsin!cheer",
+"bg": "jungle",
+"cast": "you@20 pell@48 tamsin@80",
+"after": "you@20 pell@44 tamsin@74"
+},
+"c9": {
+"foe": "sal",
+"before": [
+"sal: We are the Sallow Twins! We hunt | sal!hips",
+"lowe: guardians. We laid traps everywhere, and forgot where. | lowe!point",
+"sal: So everybody gets two extra frights. Us as well. | sal!shrug",
+"lowe(flat): We have very nearly caught one. | lowe!nod"
+],
+"won": [
+"sal(sad): You win. We are used to it. | sal!shrug",
+"lowe(sad): Do not tell anybody, but we never caught one. This one brought us a fork. | lowe>fork"
+],
+"close": "lowe: Half a point each. That is how we share everything.",
+"big": "sal(oh): You went through our traps like a breeze. | sal!jump",
+"lost": "lowe: We won! What do we do now? | lowe!cheer",
+"bg": "jungle",
+"cast": "you@20 sal@50 lowe@80",
+"post": "r3"
+},
+"c10": {
+"foe": "quell",
+"before": [
+"quell: The far shore! No Captain has set foot here. Except me. On Tuesdays. | quell!point",
+"you: There is somebody up at the fourth step. Are they lost? | you!point",
+"quell: An idol brings them down. I would send my crew, but, well. | quell!shrug"
+],
+"won": [
+"quell: Well rowed. And look, your lost explorer is wearing a napkin. | quell!point",
+"eater: Lost? I stayed for the soup. Supper is at seven, when the lamp goes on. | +eater@52 eater>teapot"
+],
+"close": "quell: The tide decided that. I shall have a word with it.",
+"big": "quell(oh): Can you row, by any chance? I could use a crew.",
+"lost": "quell: Victory! I shall tell the crew. I shall tell him tonight. | quell!cheer",
+"bg": "shore",
+"cast": "you@24 quell@76",
+"after": "you@22 quell@80"
+},
+"c11": {
+"foe": "clerk",
+"before": [
+"clerk: Vane's crew, night shift. One round more than the day shift. Six in all. | clerk!nod",
+"you: Who is Vane?",
+"clerk: Dr Vane sells light, by the hour. That lamp of yours is bad for business."
+],
+"won": [
+"clerk: That is the bell. I may stop losing now.",
+"you(oh): This signpost is wet. Green paint, like the paint on your sleeve, Pell. | you!point pell!hide"
+],
+"close": "clerk: One tile short. It will come out of my wages.",
+"big": "clerk(oh): I shall need a longer form.",
+"lost": "clerk: Sign here, please. And here, for the loss. | clerk!nod",
+"bg": "shore",
+"cast": "you@24 clerk@76",
+"after": "you@20 pell@48 clerk@80"
+},
+"c12": {
+"foe": "pell",
+"before": [
+"you(cross): You turned the signposts. All of them. For forty years! | you!point",
+"pell(sad): It is hard work, walking people in circles. My knees are finished. | pell>paint",
+"you: Why? | you!shrug",
+"pell: Beat me, and I will tell you. I sent the pilots home, so we both walk. | pell!hips"
+],
+"won": [
+"pell: You walked straight past me. Then I owe you the story. | pell!nod",
+"pell(sad): Juno stayed to feed a hungry kitten. I said: I will be back before the soup is cold.",
+"pell: I was a day late. Then a year. And every night, that lamp. | pell!hide"
+],
+"close": "pell: I nearly got away with it. Again.",
+"big": "pell(oh): Forty years, and nobody ever walked straight past me.",
+"lost": "pell(flat): Left, I think. | pell!point",
+"bg": "shore",
+"cast": "you@24 pell@76",
+"post": "r4"
+},
+"c13": {
+"foe": "mira",
+"before": [
+"mira(oh): Every guardian on the island is walking uphill, in a line! | mira!jump",
+"quell: An attack! No. They have napkins on. | quell!point",
+"you: It is nearly seven. | you!laugh"
+],
+"won": [
+"mira: They are not on my map. They were never hunting, only hungry. I shall draw them all in.",
+"quell: One of them saluted me! I dropped my pepper. | quell>pepper"
+],
+"close": "quell: The queue decided it. I do respect a queue.",
+"big": "mira(oh): You walked ahead of a queue of guardians. Nobody does that.",
+"lost": "mira: You stopped to stroke them. I saw you. | mira!hips",
+"bg": "hill",
+"cast": "you@20 mira@48 quell@80"
+},
+"c14": {
+"foe": "warden",
+"before": [
+"warden: Hm. | warden!nod",
+"pell: The Old Warden. We built him from the kitchen wall. He was only meant to keep the wind out.",
+"you: May we come in? | you!wave",
+"warden: Idol. | warden!nod",
+"pell: One for each of us. He likes a guest who brings something."
+],
+"won": [
+"warden: Wipe your feet. | warden!nod",
+"you: He was sitting on the lid of a pot. | you>lid"
+],
+"close": "warden: Hm. Close. | warden!nod",
+"big": "warden(oh): Oh.",
+"lost": "warden: No. | warden!shake",
+"bg": "hill",
+"cast": "you@20 pell@48 warden@80",
+"after": "you@24 warden@76"
+},
+"c15": {
+"foe": "vane",
+"before": [
+"vane: One lamp, one buyer, one switch. I start at the second step. So do you, it is only fair. | vane>lamp",
+"clerk: The first one in the temple gets twenty-three, sir. | clerk!nod",
+"vane(sly): And then: click. | vane!point",
+"you: And then I knock. | you!hips"
+],
+"won": [
+"vane(oh): No oil company? No meter? She does it for nothing? | vane!jump",
+"clerk: I should like to stay for supper, sir. I resign. | clerk!cheer"
+],
+"close": "vane(cross): One step! I had my finger on the switch!",
+"big": "clerk: He is still at the third step, reading the small print.",
+"lost": "vane: Dark at last! Vane Lamps, by the hour. Do try again, I charge for that. | vane!laugh",
+"bg": "hill",
+"cast": "you@20 vane@48 clerk@80",
+"post": "end"
+}
+}
+}

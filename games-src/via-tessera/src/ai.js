@@ -17,9 +17,11 @@
     var p = G.pl[pi], w = W[lvl] || W.normal, s = VT.score(G, pi).total;
     var phase = Math.min(1, (G.turn / G.np) / 24);      // 0 at the start, 1 late
     var future = 0;
-    var wealth = p.coins; GOODS.forEach(function (g) { wealth += p.goods[g] * PRICE[g]; });
+    var wealth = p.coins; VT.goodsOf(p).forEach(function (g) { wealth += p.goods[g] * PRICE[g]; });
     future += Math.min(wealth, 40) * 0.22 + Math.max(0, wealth - 40) * 0.06;   // goods and coins trade at par, so value them as one pile
     future += Math.min(p.goods.brick, 3) * 1.4 + Math.min(p.goods.food, 2) * 0.6 + Math.min(p.goods.tool, 2) * 0.4;   // what houses and new colonists need
+    if (p.goods.salt) future += Math.min(p.goods.salt, 3) * 1.5;   // salt fits every bill
+    if (p.tiles) p.tiles.forEach(function (id) { future += D.TILES[id].blue ? 6 : D.TILES[id].role === 'end' ? 0 : 2.5; });   // a forum tile in reserve
     future += p.houses.length * 5;
     future += VT.onBoard(p) * 1.5;
     p.houses.forEach(function (cid) { future += PRICE[G.city[cid].g] * 0.3; });
@@ -48,7 +50,7 @@
     if (G.drop && G.drop.length) { // drop the cheapest good
       return ms.slice().sort(function (a, b) { return PRICE[a.g] - PRICE[b.g]; })[0];
     }
-    if (pd.h === 'merc') return { t: 'trade', ops: VAI.trade(G, pi, lvl) };
+    if (pd.h === 'merc') { if (ms.some(function (m) { return m.id === 'bazaar'; }) && lvl !== 'easy') return { t: 'tile', id: 'bazaar' }; return { t: 'trade', ops: VAI.trade(G, pi, lvl) }; }
     if (pd.h === 'arch-move') return archMove(G, pi, lvl, ms);
     var best = null, bv = -1e9;
     ms.forEach(function (m) {
@@ -85,16 +87,17 @@
     var cands = [];
     GOODS.forEach(function (g) { for (var n = 1; n <= 4; n++) { cands.push([g, n]); if (p.goods[g] >= n) cands.push([g, -n]); } });
     var singles = cands.filter(function (o) { return VT.validTrade(G, pi, [o]); });
-    function val(ops) { var c = deepCopy(G); ops.forEach(function (o) { c.pl[pi].goods[o[0]] += o[1]; c.pl[pi].coins -= o[1] * PRICE[o[0]]; }); return VAI.value(c, pi, lvl) + needBonus(c, pi); }
+    function val(ops) { var c = deepCopy(G); ops.forEach(function (o) { c.pl[pi].goods[o[0]] += o[1]; }); c.pl[pi].coins += VT.tradeCoins(G, pi, ops); return VAI.value(c, pi, lvl) + needBonus(c, pi); }
     bv += needBonus(G, pi);
     singles.forEach(function (a) { var v = val([a]); if (v > bv) { bv = v; best = [a]; } });
     if (lvl !== 'easy') singles.forEach(function (a) { singles.forEach(function (b) { if (a[0] >= b[0]) return; var ops = [a, b]; if (!VT.validTrade(G, pi, ops)) return; var v = val(ops); if (v > bv) { bv = v; best = ops; } }); });
+    if (best.length && lvl !== 'easy' && VT.tradeKinds(G, pi) > 2) singles.forEach(function (a) { var ops = best.concat([a]); if (!VT.validTrade(G, pi, ops)) return; var v = val(ops); if (v > bv) { bv = v; best = ops; } });   // Wholesaler, Bazaar
     return best;
   };
   // goods that unlock a build next to my colonists or a market card are worth more than their price
   function needBonus(G, pi) {
     var p = G.pl[pi], b = 0;
-    VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && p.houses.length < D.HOUSES) { var cost = VT.buildCost(G, pi, cid); var ok = p.coins >= cost.coins; for (var g in cost.goods) if (p.goods[g] < cost.goods[g]) ok = false; if (ok) b += 1.2; } });
+    VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && p.houses.length < D.HOUSES) { if (VT.canPay(p, VT.buildCost(G, pi, cid))) b += 1.2; } });
     // late game: the market must empty for the game to end, so the leader wants goods for the last cards
     var lead = G.pl.every(function (q, o) { return o === pi || VT.score(G, pi).total >= VT.score(G, o).total; }), cardB = G.deck.length === 0 ? (lead || G.turn > 80 * G.np ? 4 : 1.5) : 0.5;
     G.disp.forEach(function (id, s) { if (id != null && VT.canBuyCard(G, pi, s, false)) b += cardB; });
@@ -109,17 +112,34 @@
     top.forEach(function (x) {
       var c = deepCopy(x.c); c.rs = 12345;
       for (var i = c.deck.length - 1; i > 0; i--) { var j = Math.floor(VT.rnd(c) * (i + 1)), t = c.deck[i]; c.deck[i] = c.deck[j]; c.deck[j] = t; }   // it does not know the hidden cards: a made-up order
+      if (c.forum) c.forum.stack.sort(function () { return VT.rnd(c) - 0.5; });
       for (var k = 0; k < 2 && c.phase === 'play'; k++) { var p = VT.sideToAct(c); VT.performMove(c, VAI.choose(c, 'normal')); finish(c, p, 'normal', 0); }
       x.d = ahead(c, pi);
     });
     return top[1].d > top[0].d ? top[1].m : top[0].m;
   }
 
+  // what a blue tile is worth as a start, in points: the computer bids up to that
+  var RATE = { store: 4, guest: 2, path: 4, guild: 4, crier: 3, kiln: 2, haggle: 4, whole: 3, clerk: 3, tax: 4, spy: 3, broker: 4, taster: 2, errand: 3, short: 2, taste: 3, wine: 2, pawn: 3, veteran: 4 };
+  function auction(G, lvl) {
+    var a = G.auc, w = function (id) { return RATE[id] - (lvl === 'easy' ? 2 : 0); }, best = 0;
+    if (a.k == null) { a.tiles.forEach(function (id, k) { if (w(id) > w(a.tiles[best])) best = k; }); return { t: 'offer', k: best, b: 0 }; }
+    var worst = Math.min.apply(null, a.tiles.map(w));   // passing still brings one of the others
+    return a.high + 1 <= w(a.tiles[a.k]) - worst ? { t: 'bid', b: a.high + 1 } : { t: 'pass' };
+  }
+
   // choose the whole next step for the side to act (a 'play' or a sub-choice)
   VAI.choose = function (G, lvl) {
     var pi = VT.sideToAct(G), w = W[lvl] || W.normal;
+    if (G.auc) return auction(G, lvl);
     if (G.pend || (G.drop && G.drop.length)) return bestStep(G, pi, lvl, lvl === 'easy' ? 0 : 1);
-    var ms = VT.validMoves(G), best = null, bv = -1e9, seen = {}, list = [];
+    var ms = VT.validMoves(G), best = null, bv = -1e9, seen = {}, list = [], tiles = ms.filter(function (m) { return m.t === 'tile'; });
+    if (tiles.length) {   // a forum tile first, if it is worth more used than kept
+      var tv = VAI.value(G, pi, lvl) + 0.8, tb = null;
+      tiles.forEach(function (m) { var c = deepCopy(G); VT.performMove(c, m); if (c.pend && c.pend.free) finish(c, pi, lvl, 0); var v = VAI.value(c, pi, lvl); if (v > tv) { tv = v; tb = m; } });
+      if (tb) return tb;
+      ms = ms.filter(function (m) { return m.t !== 'tile'; });
+    }
     ms.forEach(function (m) {
       var cd = D.CARDS[G.pl[pi].hand[m.i]], key = cd.act + cd.god + cd.spec + cd.coins; if (seen[key]) return; seen[key] = 1;   // two equal cards: look once
       var c = deepCopy(G); VT.performMove(c, m); finish(c, pi, lvl, lvl === 'easy' ? 0 : 1);

@@ -47,6 +47,7 @@
   D.ITEM_BY = {}; D.ITEM.forEach(function (x) { D.ITEM_BY[x.id] = x; });
   // the shop: 13 things after the second adventure, more after the 9th and the 15th (published); the rest is found or earned
   function ids(a, b) { return D.ITEM.slice(a - 1, b).map(function (x) { return x.id; }); }
+  D.POTIONS = ids(11, 14);
   D.SHOP_START = ids(1, 13); D.SHOP_AT = { 9: ids(15, 20), 15: ids(21, 26) };
   var found = ['i14'].concat(ids(27, 36)), n = 0;
   // our maps name things of the old list in their chests and rewards: each gets one of the published finds, in order

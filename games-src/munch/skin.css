@@ -195,10 +195,7 @@ html.ph .gx-bar .gx-ibtn.gxst-q::before{content:"?";font-size:22px;font-weight:7
 .end-hi{list-style:none;margin:6px 0 10px;padding:0;font-size:17px}.end-hi li{padding:2px 0}.end-hi b{font-size:20px}
 .end-acts{display:flex;gap:10px;justify-content:center}.end-acts .btn{min-height:48px;font-size:17px;flex:1;max-width:200px}
 .end-det{margin-top:10px;text-align:left}.end-det>summary{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:700}
-.gxc-node{width:68px;height:68px}  /* the skinned story-map node size, also before the skin loads (GXSK.audit) */
 /* plain windows (html.gx-plain): the tips rows keep their painted frame, the words stand on the flat ground inside it */
 html.gx-plain body #dkMenuBody.gx-set-page .menu{display:grid;gap:10px}
 html.gx-plain body #dkMenuBody.gx-set-page .menu>.btn{width:100%;text-align:left;justify-content:flex-start}
 html.gx-plain body #dkMenuBody.gx-set-page .menu .mrow{padding:8px 23px;border:1px solid transparent;border-image:url(media/ui-row-c.webp) 30/12px stretch!important;filter:none}
-html.gx-plain body #dkRulesBody ol{background:none!important;border-radius:0}
-html.gx-plain body #dkRulesBody ol,html.gx-plain body #dkRulesBody ul{padding-left:24px;margin-left:0}

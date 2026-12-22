@@ -39,7 +39,7 @@ body:has(.gxh-bub.on) #prompt{visibility:hidden}
 @media (min-width:1024px){.tbtn .gxt-menu span,.tbtn span,.tbtn small{font-size:16px!important}}
 /* UI-BAR 1: text sizes */
 @media (min-width:1024px){
-#barstat,#barstat span,#prompt,.jcard b,.ll .lt,.rules p,.rules li,.credits-audio,.mrow .lbl,.mbt .btn,.setbody .sm,.setbody .btn,.mrow .btn,.mrow .gxt-menu b,.mrow .gxt-menu span,.mrow.gxh-set span,.btn.gxt-menu b,.btn.gxt-menu span{font-size:16px}
+#barstat,#barstat span,#prompt,.jcard b,.ll .lt,.credits-audio,.mrow .lbl,.mbt .btn,.setbody .sm,.setbody .btn,.mrow .btn,.mrow .gxt-menu b,.mrow .gxt-menu span,.mrow.gxh-set span,.btn.gxt-menu b,.btn.gxt-menu span{font-size:16px}
 }
 @media (min-width:1024px){.setbody p.sm,.setbody .sm{font-size:16px}}
 /* UI-BAR 8: wide screens get bigger job cards */
@@ -56,9 +56,6 @@ body:has(.gxh-bub.on) #prompt{visibility:hidden}
 .jc{min-height:30px}
 }
 @media (min-width:1024px){.gxh-bub{max-width:min(400px,calc(100vw - 16px))}.gxh-bub .gxh-tt,.gxh-bub .gxh-tx,.gxh-bub .gxh-ok,.gxh-bub .gxh-link{font-size:16px}}
-/* W390: story map readability (the shared campaign kit wraps "The Drowned Road" mid-word and clips the act banner text) */
-html .gxc-htitle{overflow-wrap:normal;word-break:normal;font-size:17px;hyphens:none}
-html .gxc-act{height:52px;margin-top:0;padding:2px 0}html .gxc-act small{line-height:1.15;padding:0 14px}
 /* W390: the hint bubble and pointing finger never sit on top of an open drawer (they hid the rules text); seat names get a solid plate */
 body:has(.gx-drawer.on) .gxh-bub:not(.gxt-bub),body:has(.gx-drawer.on) .gxh-ring:not(.gxt-ring),body:has(.gx-drawer.on) .gxh-finger,body:has(.gx-drawer.on) #finger{display:none!important}
 
@@ -120,20 +117,18 @@ html .pbtn span{font-size:14px}
 }
 
 /* W479 deploy gate: painted cream drawers need dark headings, bar plates need dark ink, a busy tap on a card still answers */
-html.sk .gx-drawer h3,html.sk .gx-drawer .rules h3{color:#5a3306}
-html.sk body .rules li{background:none!important;color:#2b1b08!important;padding:0 0 2px 2px}   /* rules on parchment: plain dark ink, no black slabs; the numerals get a visible colour */
-html.sk body .rules li::marker{color:#7a3d06;font-weight:900}
+html.sk .gx-drawer h3{color:#5a3306}
 html.sk .gx-drawer-head button{color:#fff;text-shadow:0 1px 3px #000;font-size:22px}
 .hc.nudge{animation:nudge .3s}
 @keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (min-width:1024px){
-  .gxc-screen *,.gxh-bd *,#setbody *,.gx-bar .gx-ibtn span,#hintstog span,.mrow *{font-size:max(16px,1em)!important}
+  .gxh-bd *,#setbody *,.gx-bar .gx-ibtn span,#hintstog span,.mrow *{font-size:max(16px,1em)!important}
 }
 
 html.sk .gx-drawer h3{display:inline-block;background:#f3e6bf;color:#5a3306;padding:1px 10px;border-radius:7px}
 html.sk .gx-drawer-body{padding-left:26px;padding-right:26px}
 html.sk .gx-drawer-head button.gx-x{background:#0b1f3a!important;border-image:none!important;border:2px solid #d9b04a;border-radius:50%;color:#fff}
-@media (min-width:1024px){.gxc-path *,.gxc-act *,.gxc-act small,.gxh-bub .gxh-tx,.gxt-bub .gxh-tx{font-size:max(16px,1em)!important}}
+@media (min-width:1024px){.gxh-bub .gxh-tx,.gxt-bub .gxh-tx{font-size:max(16px,1em)!important}}
 #rstep{position:fixed;inset:0;z-index:70}
 #rstep .rsd{position:fixed;background:rgba(8,4,10,.62);pointer-events:none}
 #rstep .rsh{position:fixed;border-radius:12px;box-shadow:0 0 0 3px #f2c14e,0 0 18px 4px rgba(242,193,78,.6);pointer-events:none}

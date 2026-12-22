@@ -85,30 +85,27 @@ function tutSteps() {
   ];
 }
 // ---------------------------------------------------------------- the kit hooks
-function tutStart(o) {
+function tutStart() {
   if (typeof GXT === 'undefined') return;
-  o = o && o.prologue ? o : null;
-  const first = window.CAMPAIGN && window.CAMPAIGN.chapters && window.CAMPAIGN.chapters[0];
   GXT.start({
     game: TUT_GAME, steps: tutSteps(), story: !!(window.CAMPAIGN && typeof GXC !== 'undefined'),
     endTitle: 'Dive won! You know the rules', endText: 'Now a whole dive on your own. Hints help if you are stuck.',
-    endButtons: o && first ? [{ id: 'chapter', label: 'Start chapter 1' }] : [{ id: 'play', label: 'Play a real game' }, { id: 'story', label: 'Story mode' }],
+    endButtons: [{ id: 'play', label: 'Play a real game' }, { id: 'story', label: 'Journey' }],
     setup: () => { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } closePop(true); newGame('tutorial'); clearTimeout(UI.tm);
       [0, 1, 2].forEach(i => LD.apply(G, G.as.actor, { t: 'take', i })); if (G.phase === 'distress') LD.apply(G, G.cap, { t: 'dist', on: false });   // the jobs lie at their owners: the first tap is a card
-      G.events = []; UI.evN = G.evN; UI.preReady = true; UI.tcPro = !!o; render(); schedule(); },
+      G.events = []; UI.evN = G.evN; UI.preReady = true; render(); schedule(); },
     onDone: r => tutFinish(r),
     onExit: () => { tutLeave(); showStart(); }
   });
 }
 function tutFinish(r) {
   try { GXT.markDone(TUT_GAME); } catch (e) { }
-  tutLeave(); const c = r && r.choice, first = window.CAMPAIGN && window.CAMPAIGN.chapters && window.CAMPAIGN.chapters[0];
-  if (c === 'chapter' && first) { showStart(); GXC.play(first.id); }
-  else if (c === 'story' && typeof GXC !== 'undefined') { showStart(); GXC.open(); }
+  tutLeave(); const c = r && r.choice;
+  if (c === 'story' && typeof GXC !== 'undefined') { showStart(); GXC.open(); }
   else newGame('vs');   // straight into a real game
 }
 function tutLeave() {
-  clearInterval(UI.tcT); UI.tc = null; UI.tcPro = false; ['tbub', 'tend', 'tskip'].forEach(i => { const e = document.getElementById(i); if (e) e.remove(); });
+  clearInterval(UI.tcT); UI.tc = null; ['tbub', 'tend', 'tskip'].forEach(i => { const e = document.getElementById(i); if (e) e.remove(); });
   clearTimeout(UI.tm); UI.seq++; UI.busy = false; UI.fz = null; UI.rq = []; UI.cards = []; UI.started = false;
   try { GXT.stop(); } catch (e) { } try { GXH.hide(); } catch (e) { } try { const f = $('#finger'); if (f) f.hidden = true; } catch (e) { }
 }
