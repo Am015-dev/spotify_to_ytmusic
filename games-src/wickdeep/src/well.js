@@ -1,0 +1,7 @@
+// well.js: the Old Well on the map (delve.js): three depths, the next one opens when the one above is won; after the third the well is new again.
+window.WDDELVE = { open: function () {
+  var old = document.querySelector('.jcard'); if (old) old.remove(); var w = D.well(CAMP), c = el('div', 'jcard well'); C.save(CAMP); c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'The Old Well');
+  var t = el('div', 'jt', '<h3>The Old Well</h3><p>Different rooms every time. Three depths, each harder than the last, and worth more.' + (CAMP.wells ? ' You have reached the bottom ' + CAMP.wells + (CAMP.wells > 1 ? ' times.' : ' time.') : '') + '</p>'), g = el('div', 'wdep');
+  [1, 2, 3].forEach(function (d) { var s = D.SCEN[200 + d], b = el('button', 'wd1' + (d === w.depth ? ' on' : '')); b.type = 'button'; b.disabled = d !== w.depth; b.appendChild(WDLOOK.icon(s.reg, 120)); b.appendChild(el('span', '', '<b>Depth ' + d + '</b>' + (d < w.depth ? 'Done' : esc(D.REGION[s.reg].n)) + '<small>' + (d > w.depth ? 'after depth ' + (d - 1) : d === w.depth ? esc(s.goal.text) : '') + '</small>')); b.addEventListener('click', function () { showBrief(200 + d); }); g.appendChild(b); });
+  var r = el('div', 'jb'); r.appendChild(btn('Close', '', function () { c.remove(); })); r.appendChild(btn('Climb down', 'go', function () { showBrief(200 + w.depth); }, 'gobtn')); t.appendChild(g); t.appendChild(r); c.appendChild(t); $('camp').appendChild(c);
+} };

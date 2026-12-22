@@ -32,7 +32,9 @@
     card.appendChild(list);
     ov.appendChild(card); $('camp').appendChild(ov);
   }
-  var _sc = showCamp; showCamp = function () {
+  // the campaign screen: the talk at the fire first (place.js), the town, then everything drawn as one map (journey.js)
+  var _sc = showCamp; showCamp = function () { if (PLACE.scene(function () { showCamp(); })) return; town(); JOURNEY.draw(); };
+  function town() {
     _sc(); if (!CAMP || $('camp').hidden) return;
     var p = $('camp').querySelector('.townp'); if (!p) return;
     var box = el('div', 'tact', '<h4>Sanctuary and enhancer</h4>');
@@ -45,7 +47,7 @@
     });
     p.appendChild(box);
     var must = L.mustRetire(CAMP); if (must.length && !document.querySelector('.tev')) retireCard(must[0]);
-  };
+  }
   if (window.WDUI) WDUI.showCamp = function () { showCamp(); };
 })();
 // WebKit can leave a drawer's slide-in transition at its start (window "open" but off-screen). Whatever opens a drawer (icon button,

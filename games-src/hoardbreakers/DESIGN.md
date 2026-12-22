@@ -53,16 +53,29 @@ Miners' bell stolen from the village of Emberhold; it warned of the dragon. Bert
 | 3 The mountain wakes | all | staying or a black arrow = encounter; 0 hit points = surge | - |
 Stage 3 runs to the end: the bell tile, the chief, win or lose. The rules are the real ones all the time; only the start of the stacks is set.
 
-## Win rate, simulated (companion brain in every seat, 2 heroes)
-See the end of this file; filled by `node sim.js`.
+## Win rates of the thirteen adventures, simulated
+`node sim-adv.js <no> <level> <heroes> <games>`, companion brain in every seat, 22 Dec. Two heroes: 200 games a number; other party sizes: 60 (80 for one hero in no 7), so give or take 6 to 7 points.
+Average with two heroes: **77 / 53 / 35** (aim 75 / 55 / 35). Random legal play wins 0 % of 60 games in every adventure (`node random-play.js`). A new player will win less often than this brain.
 
-`node sim.js 100 <level>` (one hundred games per number, 22 Dec, 1 / 2 / 3 / 4 / 5 heroes). Aim for two heroes: 75, 55, 35.
-| Level | 1 | 2 | 3 | 4 | 5 |
+| No | Adventure | Easy | Normal | Hard | Normal with 1 / 3 / 4 / 5 heroes |
 |---|---|---|---|---|---|
-| Easy | 67 | **77** | 77 | 60 | 73 |
-| Normal | 55 | **58** | 52 | 47 | 64 |
-| Hard | 23 | **31** | 30 | 29 | 42 |
-Staged first game (Easy): 79 % of 200. A person who is new will win less often than this brain.
+| 1 | The Stolen Bell | 80 | 60 | 41 | 58 / 57 / 58 / 50 |
+| 2 | A Price on Tails | 78 | 57 | 41 | 57 / 67 / 62 / 58 |
+| 3 | Three Lamps Below | 87 | 63 | 43 | 72 / 65 / 75 / 65 |
+| 4 | The Captain's Toll | 74 | 53 | 28 | 50 / 52 / 68 / 52 |
+| 5 | The Kettle | 84 | 49 | 34 | 38 / 47 / 60 / 55 |
+| 6 | Out of the Larder | 70 | 48 | 34 | 60 / 63 / 58 / 63 |
+| 7 | Smoke in the Shafts | 71 | 52 | 33 | 33 / 62 / 70 / 77 |
+| 8 | The Stone King | 77 | 48 | 32 | 43 / 65 / 55 / 52 |
+| 9 | The Open Vault | 77 | 50 | 37 | 52 / 55 / 60 / 63 |
+| 10 | The Man Without a Lamp | 82 | 55 | 37 | 30 / 53 / 62 / 57 |
+| 11 | The Red Gate | 68 | 53 | 34 | 42 / 50 / 67 / 63 |
+| 12 | The Long Night | 77 | 56 | 31 | 58 / 53 / 55 / 37 |
+| 13 | The Hoard | 75 | 43 | 24 | 48 / 52 / 40 / 53 |
+
+Weak spots: one hero alone in 5, 7 and 10 wins about 20 points less than two; no 3 is a little easy.
+Gifts of earlier choices, normal, measured: 0 to 18 points (Odile's Wall the most). Hands of cards (`node decks.js <hero>`): most cards within 10 points of each other.
+Staged first game (Easy): 79 % of 200.
 
 Is "tile or stay" a real question (3.12)? `node choice.js`: 27 real turns, both answers played to the end 24 times. 21 turns were close (12 points or less), 2 times a tile
 was clearly better, 4 times staying.

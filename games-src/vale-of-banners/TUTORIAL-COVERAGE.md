@@ -1,6 +1,7 @@
 # Vale of Banners - tutorial coverage (scenario lessons)
 
-The old dimming guided first game is retired. Learn to play (title, Menu, Rules) and the top-bar `Lessons` button open 10 scenario lessons
+The way in is the staged first game (`src/first.js`, title button First game). Part 1: take, build, close a field. Part 2: keep, workers. Part 3: crates,
+barge, animals. Part 4 is the full game (silver at the back lane and lore come there). The list below stays under Rules > Practise one rule: 10 scenario lessons
 (`src/lessons.js`, engine `shell/gx-scenario-tutor.js`, spec `orch/TUTORIAL-SPEC.md`). Each lesson stacks a tiny real table with ONE goal on a
 floating card (drag, minimise, close; never dims or blocks taps), win/fail with a one-line why, stars, Restart, hint bulb (nudge, then show).
 Test: `node vale-of-banners/tools/lessons-test.js` (402x874 and 1366x768, machine speed, ~16 s each). Proof: `proof/lessons-*-sheet.jpg`.
