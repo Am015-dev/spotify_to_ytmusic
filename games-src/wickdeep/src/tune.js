@@ -3,7 +3,7 @@
 (function (g) {
   'use strict';
   var D = g.WDD;
-  D.lvOf = function (id) { var s = D.SCEN[id]; return !s ? 1 : s.act === 1 ? (id === 4 || id === 5 || id === 25 ? 2 : 1) : s.act === 2 ? 3 : s.act === 3 ? 4 : s.act === 4 ? 6 : 1; };   // the party level it is meant for
+  D.lvOf = function (id) { var s = D.SCEN[id]; if (s && s.pub) return [1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6][s.pub - 1] || 4; return !s ? 1 : s.act === 1 ? (id === 4 || id === 5 || id === 25 ? 2 : 1) : s.act === 2 ? 3 : s.act === 3 ? 4 : s.act === 4 ? 6 : 1; };   // the party level it is meant for
   D.extra = function (id) { return (D.TUNE[id] || {}).x; };
   D.TUNE = {
     1: { x: [1, 2, 6] },

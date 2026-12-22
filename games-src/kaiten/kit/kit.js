@@ -29,7 +29,8 @@ const TYPES = {
   egg:      { name: 'Sun Nigiri',     l: ['Sun', 'Nigiri'],     c: '#f3c933', rule: 'v1',     ruleText: 'Worth 1 point (x3 on Fire Paste)', rim: 'scallops', group: 'nigiri', v: 1 },
   wasabi:   { name: 'Fire Paste',     l: ['Fire', 'Paste'],     c: '#94c83d', rule: 'x3',     ruleText: 'Your next Nigiri is worth x3', rim: 'zigzag', group: 'wasabi' },
   chop:     { name: 'Twin Sticks',    l: ['Twin', 'Sticks'],    c: '#9a5b3c', rule: 'swap',   ruleText: 'Later: serve 2 plates; sticks pass on', rim: 'dashes', group: 'chop' },
-  pudding:  { name: 'Custard Cup',    l: ['Custard', 'Cup'],    c: '#f4b6d2', rule: 'dessert',ruleText: 'End of game: most +6, fewest -6', rim: 'dots', group: 'pudding' }
+  pudding:  { name: 'Custard Cup',    l: ['Custard', 'Cup'],    c: '#f4b6d2', rule: 'dessert',ruleText: 'End of game: most +6, fewest -6', rim: 'dots', group: 'pudding' },
+  soy:      { name: 'Dipping Bowl',   l: ['Dipping', 'Bowl'],   c: '#8a4a26', rule: 'most',   ruleText: 'Most colours at the table = 4 points', rim: 'waves', group: 'soy' }
 };
 const ORDER = ['tempura', 'sashimi', 'dumpling', 'roll1', 'roll2', 'roll3', 'salmon', 'squid', 'egg', 'wasabi', 'chop', 'pudding'];
 const PLAYERS = [
@@ -195,7 +196,9 @@ function plateBase(type) {
   return s;
 }
 
-root.__KK = { ART: {}, INK, CREAM, CREAM2, WOOD, WOOD_D, FONT, NS, f1, esc, hash, rng, mix, lighten, darken, TYPES, ORDER, PLAYERS, defs, P, E, L, dot, star, blobPath, ringPts, face, rimOrn, plateBase };
+// x1: a colour dot on every dish while colours count (KKKit.tags({type: hex}) or tags(null))
+const tag = (type, on, x, y, r) => { const m = KO.TAGS; return m && m[type] ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${m[type]}" stroke="#fffaf0" stroke-width="${f1(r * .3)}"/>` : ''; };
+const KO = root.__KK = { tag, TAGS: null, ART: {}, INK, CREAM, CREAM2, WOOD, WOOD_D, FONT, NS, f1, esc, hash, rng, mix, lighten, darken, TYPES, ORDER, PLAYERS, defs, P, E, L, dot, star, blobPath, ringPts, face, rimOrn, plateBase };
 })(typeof window !== 'undefined' ? window : globalThis);
 /* p2: the food characters (plate space, centre 0,0, well radius ~38) */
 (function (root) {
@@ -410,6 +413,7 @@ function foodArt(type, o) {
     case 'wasabi': return wasabi(o.on || o.variant === 'nigiri' && 'salmon' || null);
     case 'chop': return chop();
     case 'pudding': return pudding();
+    case 'soy': return `<path d="M-24 -4Q-20 24 0 24T24 -4Z" fill="#f4e3c4" stroke="${K.INK}" stroke-width="2"/><ellipse cy="-4" rx="24" ry="9" fill="#4a2008" stroke="${K.INK}" stroke-width="2"/>`;
   }
   return '';
 }
@@ -421,7 +425,7 @@ K.foodArt = foodArt; K.nigiri = nigiri; K.maki = maki;
 const K = root.__KK, { INK, CREAM, CREAM2, FONT, TYPES, f1, esc, mix, lighten, darken, rng } = K;
 const doc = typeof document !== 'undefined' ? document : null;
 
-const CAPS = { tempura: 'pair = 5', sashimi: 'set of 3 = 10', dumpling: '1, 3, 6, 10, 15|for 1-5 buns', roll1: 'most 6 / 2nd 3', roll2: 'most 6 / 2nd 3', roll3: 'most 6 / 2nd 3', salmon: '2 points', squid: '3 points', egg: '1 point', wasabi: 'next nigiri x3', chop: 'swap for 2 cards', pudding: 'game end +6 / -6' };
+const CAPS = { tempura: 'pair = 5', sashimi: 'set of 3 = 10', dumpling: '1, 3, 6, 10, 15|for 1-5 buns', roll1: 'most 6 / 2nd 3', roll2: 'most 6 / 2nd 3', roll3: 'most 6 / 2nd 3', salmon: '2 points', squid: '3 points', egg: '1 point', wasabi: 'next nigiri x3', chop: 'swap for 2 cards', pudding: 'game end +6 / -6', soy: 'most colours = 4' };
 
 function textLine(txt, x, y, fs, avail, col, weight) {
   const nat = txt.length * fs * 0.54, fit = nat > avail;   // squeeze only when the natural width does not fit
@@ -463,6 +467,7 @@ function cardSVG(type, o) {
   // plate + food
   if (!o.part) { if (art) { const D2 = Ly.D * 1.1; s += `<image href="${art}" x="${f1(Ly.cx - D2 / 2)}" y="${f1(Ly.cy - D2 / 2)}" width="${f1(D2)}" height="${f1(D2)}"/>`; }
   else s += `<g transform="translate(${f1(Ly.cx)} ${f1(Ly.cy)}) scale(${f1(k)})">${K.plateBase(type)}<g${fx === 'none' ? '' : ` filter="url(#kk-fx-${fx})"`}>${K.foodArt(type, o)}</g></g>`; }
+  s += K.tag(type, o.on, Ly.cx + Ly.D * .36, Ly.cy - Ly.D * .36, Math.max(4, Ly.D * .12));
   if (Ly.bare) return s + '</svg>';
   // name chit
   const cx0 = w * .075, cw = w - 2 * cx0, cr = Math.max(3, w * .035);
@@ -831,8 +836,8 @@ function plateSVG(type, o) {
   o = o || {}; const d = o.d || 64; if (!TYPES[type]) type = 'tempura';
   const fx = o.fx || (d >= 120 ? 'full' : d >= 48 ? 'lite' : 'none');
   const ak = type === 'wasabi' && (o.on || o.variant === 'nigiri') ? 'wasabi-nigiri' : type;
-  if (K.ART[ak] && !o.vector) return `<svg xmlns="http://www.w3.org/2000/svg" class="kk-plate kk-t-${type}" width="${d}" height="${d}" viewBox="-52 -52 104 104" role="img" aria-label="${esc(TYPES[type].name)}"><image href="${K.ART[ak]}" x="-58" y="-58" width="116" height="116"/></svg>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="kk-plate kk-t-${type}" width="${d}" height="${d}" viewBox="-52 -52 104 104" role="img" aria-label="${esc(TYPES[type].name)}">${o.standalone ? K.defs() : ''}${K.plateBase(type)}<g${fx === 'none' ? '' : ` filter="url(#kk-fx-${fx})"`}>${K.foodArt(type, o)}</g></svg>`;
+  if (K.ART[ak] && !o.vector) return `<svg xmlns="http://www.w3.org/2000/svg" class="kk-plate kk-t-${type}" width="${d}" height="${d}" viewBox="-52 -52 104 104" role="img" aria-label="${esc(TYPES[type].name)}"><image href="${K.ART[ak]}" x="-58" y="-58" width="116" height="116"/>${K.tag(type, o.on, 34, -34, 13)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="kk-plate kk-t-${type}" width="${d}" height="${d}" viewBox="-52 -52 104 104" role="img" aria-label="${esc(TYPES[type].name)}">${o.standalone ? K.defs() : ''}${K.plateBase(type)}<g${fx === 'none' ? '' : ` filter="url(#kk-fx-${fx})"`}>${K.foodArt(type, o)}</g>${K.tag(type, o.on, 34, -34, 13)}</svg>`;
 }
 
 // ---------------------------------------------------------------- CSS (animations) + shared defs mount
@@ -903,7 +908,7 @@ function clocheOn(host, o) {
 function revealAll(hosts, o) { o = o || {}; const st = o.stagger != null ? o.stagger : 140; return Promise.all(hosts.map((h, i) => { const c = h.__kkc || clocheOn(h); return c.lift({ delay: i * st, onLift: o.onLift }); })); }
 
 const API = {
-  version: '1.1', ART: K.ART, setArt: m => { for (const k in m) K.ART[k] = m[k]; elCache.clear(); imgCache.clear(); }, TYPES, ORDER, PLAYERS, INK, CREAM, FONT, AVATARS: AV,
+  version: '1.1', tags: m => { if (K.TAGS !== m) { K.TAGS = m; elCache.clear(); imgCache.clear(); } }, ART: K.ART, setArt: m => { for (const k in m) K.ART[k] = m[k]; elCache.clear(); imgCache.clear(); }, TYPES, ORDER, PLAYERS, INK, CREAM, FONT, AVATARS: AV,
   cardSVG: K.cardSVG, backSVG: K.backSVG, pileSVG: K.pileSVG, plateSVG, cardLayout: K.cardLayout,
   beltSegmentSVG: K.beltSegmentSVG, beltCSS: K.beltCSS, beltEl: K.beltEl, counterSVG: K.counterSVG,
   avatarSVG, seatSVG, iconSVG: K.iconSVG, iconNames: K.ICON_NAMES, iconLabel: K.ICON_LABEL, ruleIcon: t => (TYPES[t] || {}).rule,

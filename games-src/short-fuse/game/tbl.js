@@ -4,7 +4,7 @@
 // Text: one status line of 8 words or fewer; everything else is shown (glows, coins, flips, sparks, a ghost finger).
 const TBL={fxq:[],lay:null,sig:'',ann:null,drag:null,sayT:0,ghostSig:'',tray:'',lastG:null,vsig:''};
 const TOKC={n:'b',y:'y',p:'p',c:'c',f:'f'};
-function tokInfo(t){if(!t)return null;if(t.t==='n')return t.v==='Y'?{c:'y',s:'Y'}:{c:'b',s:String(t.v)};if(t.t==='y')return {c:'y',s:'Y'};
+function tokInfo(t){if(!t)return null;if(t.t==='n')return t.v==='Y'?{c:'y',s:'Y'}:{c:'b',s:String(t.v),sp:t.sp};if(t.t==='y')return {c:'y',s:'Y'};
   if(t.t==='p')return {c:'p',s:t.v==='e'?'E':'O'};if(t.t==='c')return {c:'c',s:'×'+t.v};if(t.t==='f')return {c:'f',s:'≠'+(t.v==='Y'?'Y':t.v)};return null}
 // ---------- what glows ----------
 // returns {u:Map(uid -> kind), plates:Set(seat), solo:Set(value)}; kinds: val (a number I can say), solo (a solo cut), tgt (a wire to point at), opt (an answer), flip (my face-down wire), rev (reveal)
@@ -44,22 +44,22 @@ function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c=
   const gk=g.u.get(x.u);let cls='tile '+(mine?'mine':'crew')+(known?' known '+col:' back')+(x.cut?' cut':'')+(x.flip?' flip':'')+(x.x?' xw':'')+(gk&&gk!=='sel'?' glow g-'+gk:'')+(gk==='sel'?' sel':'')+(TBL.hot&&TBL.hot.has(x.u)?' just':'')+(TBL.chg&&TBL.chg.has(x.u)?' chg':'');
   const face=known?(x.c==='r'?'R':x.c==='y'?'Y':String(x.v)):(mine&&!x.cut?'?':'');
   const small=known&&x.c!=='b'&&x.s!=null?`<small>${esc(String(x.s))}</small>`:'';
-  const toks=(x.tok||[]).map(tokInfo).filter(Boolean).slice(0,2).map(t=>`<i class="coin c-${t.c}">${esc(t.s)}</i>`).join('');
+  const toks=(x.tok||[]).map(tokInfo).filter(Boolean).slice(0,2).map(t=>`<i class="coin c-${t.c}${t.sp?' said':''}">${esc(t.s)}</i>`).join('');
   const not=(x.not||[]).length?`<em class="nt">≠${esc((x.not||[]).slice(0,3).map(VNm).map(s=>s==='yellow'?'Y':s).join(','))}</em>`:'';
   const lab=(mine?'Your wire ':(who?who+'\u2019s wire ':'Wire '))+LET(k)+(known&&x.v!=null&&(mine||x.cut)?', '+VNm(x.v):'')+(x.cut?', cut':'');
   const attrs=`${TBL.chg&&TBL.chg.has(x.u)?`style="--cg:${TBL.chg.get(x.u)}" `:''}data-s="${si}" data-k="${k}" data-u="${x.u}" aria-label="${esc(lab)}"`;
   const inner=`<span class="f">${esc(face)}</span>${small}${not}${toks}<span class="wr"></span>`;
   return gk&&gk!=='sel'?`<button class="${cls}" ${attrs}>${inner}</button>`:`<div class="${cls}" ${attrs}>${inner}</div>`}
-function sideHTML(st){if(!st.side||!st.side.length)return '';return `<span class="side">${st.side.map(t=>`<i class="coin c-${t.t==='y'||t.v==='Y'?'y':'b'}${t.mean==='none'?' no':''}">${t.v==='Y'?'Y':esc(t.v)}</i>`).join('')}</span>`}
+function sideHTML(st){if(!st.side||!st.side.length)return '';return `<span class="side">${st.side.map(t=>`<i class="coin c-${t.mean==='red'?'r':t.t==='y'||t.v==='Y'?'y':'b'}${t.mean==='none'?' no':''}"${t.mean==='red'?` title="Red ${t.v}.5 is on this stand"`:''}>${t.v==='Y'?'Y':esc(t.v)}</i>`).join('')}</span>`}
 // review R1 (row 4): every stand is its own framed rack; a seat with two stands labels them "Stand 1" / "Stand 2"; a stand that wraps onto
 // more rows shows a return arrow from the end of row 1 to the start of row 2, so it reads as ONE stand, low to high like a line of text
-function standHTML(V,st,mine,g,lab,who){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g,who)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
+function standHTML(V,st,mine,g,lab,who){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${xHeart(V,st)}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g,who)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
 function standsHTML(V,sts,mine,g,who){return sts.map((st,j)=>standHTML(V,st,mine,g,sts.length>1?'Stand '+(j+1):'',who)).join('')}
 function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.oxygen?`<u class="ox">O₂${q.ox}</u>`:'';const con=q.con&&!V.ms.mole?`<u class="cn${q.conDown?' dn':''}">${esc(q.con)}</u>`:'';
   const gl=g.plates.has(q.i);const star=q.i===G.captain?'<span class="star" title="Foreman">★</span>':'';
   const tool=q.ch&&ITEMS[CHARS[q.ch].item]?`<u class="tl${q.chUsed?' used':''}" style="--ai:var(--a-${CHARS[q.ch].item})" title="${esc(ITEMS[CHARS[q.ch].item].n)}"></u>`:'';
   const tag=gl?'button':'div';
-  return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:''}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em${q.nUncut===1?' class="one"':''}>${q.nUncut}</em>${mine?'':plateHolds(V,q.i)}${tool}${con}${ox}</${tag}>`}
+  return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${campFace(q)||(q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:'')}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em${q.nUncut===1?' class="one"':''}>${q.nUncut}</em>${mine?'':plateHolds(V,q.i)}${tool}${con}${ox}</${tag}>`}
 // a miss proves its speaker holds that number: a public fact, shown until one of that number is cut on their stands
 function plateHolds(V,s){const cut=v=>V.stands.reduce((n,st)=>n+(st.owner===s?st.slots.filter(x=>x.cut&&x.v===v).length:0),0);
   const vs=[...new Set(V.hist.filter(h=>h.seat===s&&h.kind==='dual'&&!h.ok&&h.v!=null&&cut(h.v)<=(h.done||0)).map(h=>h.v))];return vs.length?`<u class="hld">holds ${vs.map(v=>v==='Y'?'yellow':esc(v)).join(', ')}</u>`:''}
@@ -93,13 +93,13 @@ function gearHTML(V){let h='';
   if(ms.oxygen)h+=`<div class="jc ox" data-gx="missiond" role="button" tabindex="0" aria-label="Oxygen">${ico('bubble')}<b>${ms.oxygen.res}</b></div>`;
   if(ms.bunker)h+=`<div class="jc bk" data-gx="missiond" role="button" tabindex="0" aria-label="Bunker floor">${ico('map')}<b>${(ms.bunker.f||0)+1}</b></div>`;
   const M=V.markers||{};if(!V.validOff&&((M.red||[]).length||(M.yel||[]).length))h+=`<div class="jc mk" data-gx="missiond" role="button" tabindex="0" aria-label="Where the red and yellow wires hide">${(M.red||[]).length?'<b class="mkl">Red</b>':''}${(M.red||[]).map(s=>`<i class="mkr r">${esc(s)}</i>`).join('')}${(M.yel||[]).length?'<b class="mkl">Yellow</b>':''}${(M.yel||[]).map(s=>`<i class="mkr y">${esc(s)}</i>`).join('')}</div>`;
-  return h}
+  return h+xSheet(V)}
 // ---------- the tray: answers that are not wires ----------
 function shortOpt(l){let s=String(l||'');s=s.replace(/^Take /,'').replace(/ - .*$/,'').replace(/\s*\(.*\)\s*$/,'');const w=s.split(/\s+/);return w.length>6?w.slice(0,6).join(' ')+'…':s}
 function chipLabelOpt(o,q){const d=o.d||{};let m=/hold no (\w+)/.exec(o.l||'');if(m)return 'No '+m[1];m=/^Give token (\w+) to (.+)$/.exec(o.l||'');if(m)return m[1]+' to '+m[2];m=/^(?:Token|Take|Lay a token for|Place)\s+(\w+)$/.exec(o.l||'');if(m)return m[1];if(q.kind==='draftCon'&&d.c&&CONSTRAINTS[d.c])return d.c+' '+CONSTRAINTS[d.c].n;return shortOpt(nice(o.l,UI.V))}
 function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||passTo()>=0)return items;const sel=UI.sel;const L=V.legal;
   const grp=(moves,off)=>{const gs={};for(const m of moves){const k=moveKey(m);(gs[k]=gs[k]||[]).push(m)}return Object.keys(gs).map(k=>({k,ms:gs[k],off}))};
-  if(V.q&&V.q.who===me&&V.q.opts){const q=V.q;if(q.kind==='designate')return items;
+  if(V.q&&V.q.who===me&&V.q.opts){const q=V.q;if(q.kind==='designate'||X_ONSHEET[q.kind])return items;
     q.opts.forEach((o,i)=>{const d=o.d||{};if(d.u!=null||(d.st!=null&&d.k!=null))return;items.push({t:'q',i,label:chipLabelOpt(o,q)})});return items}
   if(sel&&sel.mode==='choose'){const step=nextStep(sel);const rem=selRemaining(sel);const m0=sel.opts[0];
     if(step&&step.key&&!(step.key==='who'||step.key==='to'||step.key==='next')){const vals=[...new Set(rem.map(m=>JSON.stringify(m[step.key])))].map(x=>JSON.parse(x));vals.forEach(v=>items.push({t:'param',key:step.key,v,label:paramLabel(step.key,v,m0,V)}))}
@@ -110,7 +110,7 @@ function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||
   if(sel&&sel.mode==='flipown'){items.push({t:'cancel',label:'✕',mine:1});return items}
   if(L&&decider()===me){
     for(const m of L.special)items.push({t:'multi',kind:m.kind,n:m.tg.length,label:multiName(m.kind)});
-    for(const g of grp(L.other.filter(m=>m.a!=='reveal'&&m.a!=='eq'&&!(noGear()&&m.a==='item')),false))items.push({t:'grp',k:g.k,label:keyName(g.ms[0])});
+    for(const g of grp(L.other.filter(m=>m.a!=='reveal'&&m.a!=='eq'&&m.a!=='cup'&&!(noGear()&&m.a==='item')),false))items.push({t:'grp',k:g.k,label:keyName(g.ms[0])});
     const T=L.tools;const toolOn=t=>sel&&sel.tool===t;
     for(const t of ['dd','pt3','eq3','eq5'])if(T[t])items.push({t:'tool',tool:t,on:toolOn(t),label:toolName(t),mine:1});
     for(const t of ['pt10','eq10'])if(T[t])items.push({t:'two',tool:t,on:sel&&sel.two===t,label:toolName(t),mine:1});
@@ -218,7 +218,7 @@ const TMIN=44,TMINW=30;
 // (375x553 Safari with bars) fall back to 30 px, where four rows of 44 px wires would leave the crew no room
 function mineMinW(){return window.innerHeight>=600?44:TMINW}   // also the crew's floor: below it the crew zooms (or scrolls)
 function tileH(tw,ratio){if(tw<48)return TMIN;return Math.max(TMIN,Math.round(tw*(tw<52?Math.min(ratio,1.12):ratio)))}
-function balance(root,tw,g,gut){root.querySelectorAll('.stand').forEach(st=>{const n=st.querySelectorAll('.tile').length;const side=st.querySelector('.side');const W=(st.parentNode.clientWidth||st.clientWidth)-(gut||0);const maxc=Math.max(1,Math.floor((W+g)/(tw+g)));const rows=Math.ceil(n/maxc);const cols=Math.max(1,Math.ceil(n/Math.max(1,rows)));st.style.maxWidth=(cols*(tw+g)+(side?44:0))+'px';st.classList.toggle('wrapd',rows>1)})}
+function balance(root,tw,g,gut){root.querySelectorAll('.stand').forEach(st=>{const n=st.querySelectorAll('.tile').length;let side=st.querySelector('.side');if(side&&getComputedStyle(side).position==='absolute')side=null;const W=(st.parentNode.clientWidth||st.clientWidth)-(gut||0);const maxc=Math.max(1,Math.floor((W+g)/(tw+g)));const rows=Math.ceil(n/maxc);const cols=Math.max(1,Math.ceil(n/Math.max(1,rows)));st.style.maxWidth=(cols*(tw+g)+(side?44:0))+'px';st.classList.toggle('wrapd',rows>1)})}
 function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;const W=tb.clientWidth,H=tb.clientHeight;if(W<50||H<50)return;
   const crew=document.getElementById('crew'),mine=document.getElementById('mine'),felt=document.getElementById('felt'),gear=document.getElementById('gear');
   document.documentElement.classList.toggle('short',window.innerHeight<640);tb.classList.remove('zm');crew.classList.remove('zm','tight');crew.querySelectorAll('.sg').forEach(x=>{x.style.removeProperty('--tw');x.style.removeProperty('--th')});
@@ -265,13 +265,13 @@ function renderOverlays(V){const ov=document.getElementById('over'),cv=document.
     const h=`<div class="card2 briefc"><div class="bn">${n}</div><div class="bvil" aria-hidden="true"></div><h2>Goal</h2><p class="bgoal">Cut all ${G.st.reduce((x,st)=>x+st.w.length,0)} wires before the fuse (${G.dial==null?'timer':G.dial+' steps'}) runs out.</p><ul class="bpts"><li>Match a crew wire. Both wires are cut.</li><li>Wrong guess. The fuse burns one step.</li><li>Hold all of a number? Cut them alone.</li></ul>${n===1?'<p class="blg">Warm-up job: try a match, a solo cut and your Twin Probe.</p>':''}<p class="blg"><span class="star">★</span> = foreman, goes first. ${(()=>{const me=V.seat>=0?V.seats[V.seat]:null;const it=me&&me.ch&&CHARS[me.ch]&&ITEMS[CHARS[me.ch].item];return it?`<u class="tl" style="--ai:var(--a-${CHARS[me.ch].item})"></u> = your ${esc(it.n)}, once per job. `:''})()}Tap a name for help.</p><p class="bjob">Job ${n}: ${esc(M.nm)}</p>${JOBTIP[n]?`<p class="btip"><b>Tip</b> ${esc(JOBTIP[n])}</p>`:''}<p class="bstar">&#9733; Clean job: ${cleanCap(n)?'at most '+cleanCap(n)+' miss':'no misses'}</p><div class="bch">${chips.map(c=>`<span class="rc">${ico(c[0])}<b>${esc(c[1])}</b></span>`).join('')}</div><button class="big go" data-a="briefok">Go</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=paintHTML(h)}}
   else if(p>=0){cv.hidden=false;const h=`<div class="card2 pass"><h2>${esc(nm(p))}</h2><button class="big go" data-a="take" data-seat="${p}">${ico('eye')}I am ${esc(nm(p))}</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=h}}
   else{cv.hidden=true;cv._s=''}
-  if(G.over){if(UI.camp&&UI.campShown){ov.hidden=true}else{ov.hidden=false;const w=!!G.over.win;const next=G.mission<66?G.mission+1:null;const why=w?'':overWhy(G.over.why,G.over.by,V);const crewBlame=!w&&blameCrew(G.over.why,G.over.by,V);
+  if(G.over){if(UI.camp&&UI.campShown){ov.hidden=true}else{ov.hidden=false;const w=!!G.over.win;const next=jobStep(G.mission,1);const why=w?'':overWhy(G.over.why,G.over.by,V);const crewBlame=!w&&blameCrew(G.over.why,G.over.by,V);
     const h=`<div class="card2 end ${w?'win':'lose'}"><div class="endart" aria-hidden="true"></div><h2>${w?'DEFUSED!':'BOOM!'}</h2>${why?`<p>${esc(why)}</p>`:''}<p class="endline">${esc(UI.coach?(w?STORY.coach.winText:STORY.coach.loseText):(crewBlame?crewBlame:(w?STORY.quick.win:STORY.quick.lose)[G.mission%3]))}</p>${job1Check()}${!UI.coach&&w?`<p class="endstar ${(G.stats.miss||0)<=cleanCap(G.mission)?'got':''}">${(G.stats.miss||0)<=cleanCap(G.mission)?'&#9733; Clean job!':'Clean job needs '+(cleanCap(G.mission)?'at most '+cleanCap(G.mission)+' miss':'no misses')+'. Try again?'}</p>`:''}<p class="endstat">${G.stats.turns||G.turn} turns · ${G.stats.miss||0} miss${(G.stats.miss||0)===1?'':'es'} · ${G.st.reduce((x,st)=>x+st.w.filter(q=>q.cut).length,0)}/${G.st.reduce((x,st)=>x+st.w.length,0)} wires cut</p>${UI.coach?`<div class="row"><button class="big go" data-ce="${UI.coach.pro?'chapter':'play'}">${ico('play')}${UI.coach.pro?'Start chapter 1':'Play a real game'}</button><button class="big" data-ce="again">${ico('flip')}Play it again</button></div>`:isClient()?'<p>Wait for the host</p>':`<div class="row">${w&&next&&!UI.camp?`<button class="big go" data-a="next">${ico('fwd')}Next job</button>`:''}<button class="big${w&&next&&!UI.camp?'':' go'}" data-a="again">${ico('flip')}Again</button><button class="big" data-a="board">${ico('map')}Jobs</button></div>`}</div>`;
     if(ov._s!==h){ov._s=h;ov.innerHTML=h}}}
   else{ov.hidden=true;ov._s=''}}
 function paintHTML(h){return h}
 // pacing: a coach tip for the first jobs, and a clean-job goal (few misses) that gives every job a second thing to aim for
-const JOBTIP={2:'Yellows match only yellow. Guess a yellow only if you hold one.',
+const JOBTIP={71:'You may only point at the stand with the heart.',68:'The fuse must not go back past its start: burn a step first.',69:'Look which rows your numbers would open next.',70:'Link pairs that you and the crew hold or have shown.',67:'A red coin 2 is red 2.5: it sits between the 2s and the 3s of that stand.',2:'Yellows match only yellow. Guess a yellow only if you hold one.',
   3:'One red is in play. Point only where a token or count is sure.',4:'Big job: cut sure pairs and solos first, guess last.'};
 function cleanCap(n){return n<=1?0:n<=4?1:2}
 // the loss line names who did it: a crewmate's red is theirs, never the player's
@@ -314,7 +314,7 @@ function announce(m,seat){if(!ANIM||!m)return 0;const n=nm(seat);let t='';
     if(TBL.zm&&!me&&UI.zoom!==ow&&ow!==seat){UI.zoom=ow;const c=document.getElementById('crew');if(c)c._s=null;renderTable(UI.V)}
     const vv=m.v===undefined?'?':VNm(m.v)+(m.v2!=null?' or '+VNm(m.v2):'');
     const whose=me?'your':ow===seat?'their own':nm(ow)+"'s";
-    t=m.ks.length>1?`${n} tests ${m.ks.length} of ${whose} wires for ${vv}: one hit is enough.`:`${n} says ${vv} at ${whose} wire: ${factWhy(UI.V,m.st,m.ks[0],m.v)}.`}
+    t=m.ks.length>1?`${n} tests ${m.ks.length} of ${whose} wires for ${vv}: one hit is enough.`:`${n} ${signs()?'signs':'says'} ${vv} at ${whose} wire: ${factWhy(UI.V,m.st,m.ks[0],m.v)}.`}
   else if(m.a==='solo')t=`${n} holds every ${VNm(m.v)} that is left, so ${n} cuts them.`;
   else if(m.a==='eq'||m.a==='item')t=`${n} uses ${keyName(m)}.`;
   if(!t)return 0;const ms=Math.max(1800/(UI.speed||1),plRead(t)*.8);

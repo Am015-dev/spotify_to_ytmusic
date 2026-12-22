@@ -130,7 +130,7 @@ html:root body .gx-app .gx-main{display:grid;grid-template-columns:minmax(0,1fr)
 /* the stall */
 #stall{background:var(--cream);border-radius:16px;border:4px solid var(--paper);box-shadow:var(--sh);display:flex;flex-direction:column;min-height:0;padding:6px 10px 10px}
 .sh{display:flex;align-items:baseline;gap:10px}
-.sh h2{margin:0;font-size:21px}.sh p{margin:0;flex:1;color:var(--soft);white-space:nowrap}@media (max-width:1499px){.sh p{display:none}.sh h2{flex:1}}
+.sh h2{margin:0;font-size:21px}.sh p{margin:0;flex:1;color:var(--soft);white-space:nowrap}@media (max-width:1499px),(max-height:500px){.sh p{display:none}.sh h2{flex:1}}
 .x{border:0;background:none;font-size:30px;line-height:1;width:44px;height:44px;cursor:pointer}
 #row{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));padding-top:4px}
 /* my side: line, ideas, mat, hand */
@@ -209,7 +209,7 @@ html:root body .gx-app .gx-dock{background:var(--tray);border-radius:18px 18px 0
 .loglist div{padding:5px 0;border-bottom:1px solid var(--line)}
 .refc{width:150px;height:210px}
 /* ---- phone ---- */
-@media (max-width:759px){
+@media (max-width:759px),(max-height:500px){
   #stall{display:none}
   .stall-open #stall{display:flex;position:absolute;inset:0 8px 8px;z-index:6}
   #stallB{padding:6px 16px}
@@ -226,10 +226,10 @@ html:root body .gx-app .gx-dock{background:var(--tray);border-radius:18px 18px 0
   .xt .up{gap:0;font-size:14px}.xt .up .ic{width:14px!important;height:14px!important}
   #hand .cd{grid-template-rows:minmax(19px,1fr) auto auto;padding:4px 2px 2px}#hand .cd .ef{line-height:1;min-height:0;letter-spacing:-.04em}#hand .cd .ef em{margin:0 -1px}#hand .cd .ef .ic{width:15px;height:15px}#hand .cd .cn{line-height:.94;height:1.9em;padding-top:0}
 }
-@media (max-width:759px) and (max-height:690px){#hand{height:96px}.cd .cn{font-size:14px}#say{min-height:44px}#mat{min-height:46px}.pawn{height:42px}html:root body .gx-app .gx-dock{gap:5px;padding-top:5px}}
+@media (max-width:759px) and (max-height:690px),(max-height:500px){#hand{height:96px}.cd .cn{font-size:14px}#say{min-height:44px}#mat{min-height:46px}.pawn{height:42px}html:root body .gx-app .gx-dock{gap:5px;padding-top:5px}}
 @media (max-width:390px){.op small{display:none}.op{column-gap:2px!important;padding:3px 5px 3px 2px!important}.op .who{font-size:14px!important;letter-spacing:-.03em}.rc{min-width:42px}}
 /* ---- laptop: the stall lies beside the chart, my side runs along the edge ---- */
-@media (min-width:760px){
+@media (min-width:760px) and (min-height:501px){
   .gx-board{grid-template-columns:minmax(0,1fr) clamp(300px,27%,540px);gap:12px;padding:2px 14px 10px}
   #stallB{display:none}.x{display:none}
   #row{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
@@ -247,7 +247,7 @@ html:root body .gx-app .gx-dock{background:var(--tray);border-radius:18px 18px 0
   .vpop{font-size:19px}.fnd{width:58px;height:62px;flex-basis:58px}.fnd .pi{width:58px;height:62px}
   .cd .flag{width:34px;height:34px}
 }
-@media (min-width:760px) and (max-width:1699px){.am .ic{display:none}.am{grid-template-columns:auto auto}.am .an{grid-column:1/3}.am .me{font-size:22px}.am .you{font-size:17px}}
+@media (min-width:760px) and (min-height:501px) and (max-width:1699px){.am .ic{display:none}.am{grid-template-columns:auto auto}.am .an{grid-column:1/3}.am .me{font-size:22px}.am .you{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 html.gx-reduce *{animation:none!important}
 /* ===== my side is a table with things on it (gate C) ===== */
@@ -277,7 +277,7 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 /* what Do it all uses, and my choice of idol and gift */
 .chain,.picks{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.chain span{display:grid;justify-items:center;width:62px;font-size:14px;line-height:1.05;text-align:center}.chain .pi{width:40px;height:40px}.chain small{font-size:14px!important}
 .pickb{min-height:46px;padding:3px 9px;font-size:16px}.pickb .pi{width:34px;height:38px}.pickb .ic .pi{width:100%;height:100%}.pickb.on{background:#2f6d2f;color:#fff;box-shadow:0 0 0 2px #1d4d1d,0 3px 0 2px #1d4d1d}
-@media (max-width:759px){
+@media (max-width:759px),(max-height:500px){
   html:root body .gx-app .gx-dock{padding:8px 8px calc(4px + var(--sab,0px));gap:4px}.gx-board{padding-bottom:5px}
   #say{height:42px;min-height:42px;border-radius:9px 9px 0 0;margin-bottom:-4px;padding-left:9px}.gotc{width:38px;height:38px}
   html:root body .tell #say{min-height:86px;margin-bottom:0;border-radius:9px}.tell #sayp{margin:0 4px 0 0}
@@ -288,8 +288,8 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
   .camp{width:74px;height:40px;left:-4px;bottom:0;opacity:.95}.pawn{width:30px;height:42px}#pawns{padding-left:4px}.pawn.gone{height:42px!important}
   #hand{height:98px;padding:0}
 }
-@media (max-width:759px) and (max-height:690px){#hand{height:94px}}
-@media (min-width:760px){
+@media (max-width:759px) and (max-height:690px),(max-height:500px){#hand{height:94px}#hand .cd,#hand.many .cd,#hand .slot{bottom:7px;height:calc(100% - 12px)}}   /* the outer cards of the fan hang lower */
+@media (min-width:760px) and (min-height:501px){
   html:root body .gx-app .gx-dock{grid-template-columns:minmax(0,1.02fr) clamp(350px,25.5vw,530px) minmax(0,1.12fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"say ideas hand" "mat ideas hand";gap:8px 18px;padding:15px 16px 10px;height:clamp(214px,26.4vh,290px);overflow:visible}
   html:root body .gx-app .gx-dock::before{content:"";position:absolute;left:0;right:0;top:3px;height:7px;border-radius:9px;background:repeating-linear-gradient(115deg,#e9cf98 0 7px,#b78d4c 7px 10px);box-shadow:0 2px 2px rgba(40,20,5,.4)}
   #say{height:58px;min-height:58px;padding:4px 8px 4px 16px;box-shadow:0 3px 5px rgba(40,20,5,.35)}.gotc{width:50px;height:50px}
@@ -311,7 +311,7 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
   #hand{min-height:0;height:100%;margin-right:12px;--cw:min(clamp(120px,8.6vw,176px),calc(98% / var(--n)));--st:min(calc(var(--cw) * 1.03),calc((100% - var(--cw)) / (var(--n) - 1)));--tilt:1.7deg;--dip:2px}
   #hand .cd,#hand.many .cd,#hand .slot{bottom:10px;height:calc(100% - 8px)}#hand .cd:hover{transform:translateY(-12px);z-index:4}#hand .cd.sel,#hand .cd.paying{transform:translateY(-16px)}
 }
-@media (min-width:760px) and (max-width:1699px){html:root body .gx-app .gx-dock{grid-template-columns:minmax(0,.86fr) clamp(390px,30vw,470px) minmax(0,1.1fr);gap:7px 14px}#aim .am .ic{width:28px;margin-left:0}#aim .am .an{font-size:14px;line-height:16px}#mat{padding:4px 8px 5px;gap:0 8px}.gotc:not(:last-child){display:none}#hand.many .cd{padding:6px 2px}#hand.many .cd .cn{letter-spacing:-.03em}#say,html:root body .tell #say{height:58px;min-height:58px}.tell #sayp{height:44px;width:30px}.gotc{width:42px;height:42px}html:root body .tell #prompt b{font-size:18px}html:root body .tell #prompt span{font-size:16px}#prompt,#prompt b{font-size:16px;line-height:1.1}.jp{padding:2px 7px 3px}.jp h4{line-height:22px;font-size:16px}.jp h4 .pw{width:14px;height:21px}#aim .am{column-gap:3px;grid-template-columns:28px auto}#aim .am .me{font-size:19px;min-width:0}.nic{height:40px}.nic .pi{height:32px}.rc b{font-size:18px;min-width:21px}}
+@media (min-width:760px) and (min-height:501px) and (max-width:1699px){html:root body .gx-app .gx-dock{grid-template-columns:minmax(0,.86fr) clamp(390px,30vw,470px) minmax(0,1.1fr);gap:7px 14px}#aim .am .ic{width:28px;margin-left:0}#aim .am .an{font-size:14px;line-height:16px}#mat{padding:4px 8px 5px;gap:0 8px}.gotc:not(:last-child){display:none}#hand.many .cd{padding:6px 2px}#hand.many .cd .cn{letter-spacing:-.03em}#say,html:root body .tell #say{height:58px;min-height:58px}.tell #sayp{height:44px;width:30px}.gotc{width:42px;height:42px}html:root body .tell #prompt b{font-size:18px}html:root body .tell #prompt span{font-size:16px}#prompt,#prompt b{font-size:16px;line-height:1.1}.jp{padding:2px 7px 3px}.jp h4{line-height:22px;font-size:16px}.jp h4 .pw{width:14px;height:21px}#aim .am{column-gap:3px;grid-template-columns:28px auto}#aim .am .me{font-size:19px;min-width:0}.nic{height:40px}.nic .pi{height:32px}.rc b{font-size:18px;min-width:21px}}
 
 /* ===== the title is a place ===== */
 #start{display:block;padding:0;overflow:hidden;background:#bfe5f2}.tland,.tland>svg{position:absolute;inset:0;display:block}
@@ -328,24 +328,24 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 .twv{animation:twv 4s ease-in-out infinite alternate}@keyframes twv{to{opacity:.35}}
 .tfire{animation:tfire .5s ease-in-out infinite alternate;transform-origin:0 -6px}@keyframes tfire{to{transform:scale(.93,1.09)}}
 .tsmk{animation:tsmk 5s linear infinite}.s1{animation-delay:-1.7s}.s2{animation-delay:-3.4s}@keyframes tsmk{0%{transform:none;opacity:.6}to{transform:translate(26px,-90px) scale(1.7);opacity:0}}
-@media (min-width:760px){
+@media (min-width:760px) and (min-height:501px){
   .tcloth{left:4.5%;top:6.5%;width:27%;min-width:330px}.tcloth h1{font-size:clamp(46px,4.2vw,86px)}.tcloth p{font-size:clamp(16px,1.12vw,23px)}.tcloth::before,.tcloth::after{top:-16px;height:81vh;width:18px}.tcloth::before{left:-17px}.tcloth::after{right:-17px}
   .tpost{left:3.6%;width:29%;min-width:360px;top:36%}.tpost .tbtns{gap:clamp(8px,1.6vh,20px)}.tpost .btn{min-height:clamp(66px,9.6vh,104px);font-size:clamp(20px,1.5vw,30px)}.tpost .btn small{font-size:clamp(16px,1vw,20px)!important}
   .ttag{left:66%;top:89.5%}.tsets{left:51%;top:30%;width:430px}
 }
-@media (max-width:759px){
+@media (max-width:759px),(max-height:500px){
   .tcloth{left:26px;right:26px;top:14px;padding:7px 12px 9px}.tcloth h1{font-size:37px}.tcloth p{font-size:15px;margin-top:3px}.tcloth::before,.tcloth::after{top:-20px;height:48px}
   .tpost{left:28px;right:22px;bottom:calc(8.4% + 46px)}.tpost::before{content:"";position:absolute;left:46%;width:20px;top:-14px;bottom:-34px;background:linear-gradient(90deg,#855732,#bd8650 45%,#855732);border:2.5px solid #4b3626;border-radius:7px 7px 2px 2px}.tpost .tbtns{gap:8px;position:relative}.tpost .btn{min-height:54px;font-size:18px;padding-top:5px;padding-bottom:6px}
   .ttag{left:50%;transform:translateX(-50%);bottom:5.4%}.tsets{left:14px;right:14px;bottom:7%}.tsets .chipb{font-size:15px}
 }
-@media (max-width:759px) and (max-height:690px){.tpost .btn{padding-left:20px;padding-right:32px}.tcloth h1{font-size:30px}.tcloth p{font-size:14px}.tpost{bottom:calc(3% + 46px)}.tpost .btn{min-height:50px}.ttag{bottom:8px}}
+@media (max-width:759px) and (max-height:690px),(max-height:500px){.tpost .btn{padding-left:20px;padding-right:32px}.tcloth h1{font-size:30px}.tcloth p{font-size:14px}.tpost{bottom:calc(3% + 46px)}.tpost .btn{min-height:50px}.ttag{bottom:8px}}
 #hand.many{--tilt:.7deg;--dip:.8px}
-@media (max-width:759px){#hand{margin:0 3px}#hand.many{--cw:calc((100% - 2px * (var(--n) - 1)) / var(--n))}#hand.many .cd{padding-left:0;padding-right:0}#hand.many .cd .cn{letter-spacing:-.055em}.gotc:not(:last-child){display:none}}
+@media (max-width:759px),(max-height:500px){#hand{margin:0 3px}#hand.many{--cw:calc((100% - 2px * (var(--n) - 1)) / var(--n))}#hand.many .cd{padding-left:0;padding-right:0}#hand.many .cd .cn{letter-spacing:-.055em}.gotc:not(:last-child){display:none}}
 #prompt .g{margin-right:5px;color:var(--ink)}#prompt .g .ic{width:19px;height:19px}#prompt .g b{font-size:inherit!important}
-@media (max-width:759px){#prompt{letter-spacing:-.02em}#prompt .g{line-height:15px;margin-right:3px}#prompt .g .ic{width:16px;height:16px}#pacts{gap:3px}}
+@media (max-width:759px),(max-height:500px){#prompt{letter-spacing:-.02em}#prompt .g{line-height:15px;margin-right:3px}#prompt .g .ic{width:16px;height:16px}#pacts{gap:3px}}
 @media (max-width:390px){#prompt{font-size:14px;line-height:1.02}#prompt b{font-size:14px}}
 #hand .slot{border-radius:10px;border:2px dashed rgba(255,226,170,.34);background:rgba(45,22,6,.2);box-shadow:inset 0 3px 8px rgba(30,14,2,.35);pointer-events:none}
-@media (max-width:759px){#extra.lots{flex-wrap:wrap-reverse;align-content:flex-start;gap:1px 0}#extra.lots .fnd{flex:0 0 25%;width:25%;height:33px}#extra.lots .fnd .pi,#extra.lots .fnd.tv .ic{width:100%;height:33px}#extra.heaps .fnd{flex-basis:20%;width:20%}}
+@media (max-width:759px),(max-height:500px){#extra.lots{flex-wrap:wrap-reverse;align-content:flex-start;gap:1px 0}#extra.lots .fnd{flex:0 0 25%;width:25%;height:33px}#extra.lots .fnd .pi,#extra.lots .fnd.tv .ic{width:100%;height:33px}#extra.heaps .fnd{flex-basis:20%;width:20%}}
 /* ===== what I can go for: three notes, the price in real tokens, the same colour on the things themselves ===== */
 #goals{display:flex;gap:8px;z-index:4}#goals[hidden]{display:none}
 .goal{--gc:#b3472f;position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:8px;border:0;border-left:7px solid var(--gc);border-radius:4px 9px 9px 4px;background:linear-gradient(180deg,#fffaf0,#f6e8c8);box-shadow:0 0 0 2px #4b3626,0 4px 5px rgba(40,20,5,.35);color:var(--ink);cursor:pointer;padding:4px 10px 4px 7px;text-align:left}
@@ -357,19 +357,19 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 .site.lit .pic{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px var(--gc))}.site.lit::after{content:"";position:absolute;left:3%;top:48%;width:12px;height:12px;border-radius:50%;background:var(--gc);border:2.5px solid #fff;box-shadow:0 0 0 2px #4b3626;z-index:5}
 .st.lit{outline:5px solid var(--gc);outline-offset:2px;border-radius:50%}.st.top.lit{border-radius:12px}.cd.lit{outline:3px solid var(--gc);outline-offset:-1px}
 .newt{background:var(--cream);border-radius:12px;padding:8px 12px;margin:8px 0 12px}.newt p{margin:6px 0 0}#stagec .sct{margin:4px 0 8px}#stagec .tpic,#stagec .tpic .pi{height:74px;max-height:74px}
-@media (min-width:760px){#goals{position:absolute;left:12px;bottom:14px;right:calc(27% + 90px);pointer-events:none}.goal{pointer-events:auto;flex:0 1 236px;min-width:0;height:clamp(62px,7.4vh,86px)}.gp{width:clamp(34px,3vw,58px)}.gp .pi{width:100%;height:auto;max-height:66px}.gn,.gb b{font-size:19px}.gb .ic{width:20px;height:20px}.mo{font-size:16px}.nt .ic{width:25px;height:25px}.nt b{font-size:17px;padding:0 2px}
+@media (min-width:760px) and (min-height:501px){#goals{position:absolute;left:12px;bottom:14px;right:calc(27% + 90px);pointer-events:none}.goal{pointer-events:auto;flex:0 1 236px;min-width:0;height:clamp(62px,7.4vh,86px)}.gp{width:clamp(34px,3vw,58px)}.gp .pi{width:100%;height:auto;max-height:66px}.gn,.gb b{font-size:19px}.gb .ic{width:20px;height:20px}.mo{font-size:16px}.nt .ic{width:25px;height:25px}.nt b{font-size:17px;padding:0 2px}
   .land #shore{left:min(752px,calc(73% - 200px));flex-wrap:nowrap}.land #extra{flex:0 1 auto;flex-wrap:wrap-reverse;justify-content:flex-end}#dock #goals{display:none}}
-@media (min-width:760px) and (max-width:1699px){.goal{flex-basis:160px;column-gap:5px;padding:3px 6px}.gn,.gb b{font-size:16px}.mo{display:none}.nt .ic{width:19px;height:19px}.gb .ic{width:17px;height:17px}.land #shore{left:520px}}
-@media (max-width:759px){#dock:not(.points) #aim{display:none}#dock.points #goals{display:none}.tell #goals{display:none!important}#goals{gap:6px;margin:0;padding:3px 0 1px}.goal{flex:1 1 0;min-width:0;height:44px;border-left-width:5px;padding:1px 3px 1px 3px;column-gap:3px}.gp{width:27px}.gp .pi{width:27px;height:34px}.gt{gap:3px}.gn,.gb b{font-size:14px;letter-spacing:-.03em}.gb .ic{width:14px;height:14px}.mo{display:none}.nt{border-width:1.5px;border-radius:5px;padding:0}.nt .ic{width:15px;height:15px}.nt b{font-size:14px}.gw{gap:1px}.goal.ready::after{content:"";width:12px;height:12px;padding:0;right:-3px;bottom:auto;top:-4px;border:2px solid #fff}#aim{grid-auto-flow:column}#dock.points #aim{display:flex}#dock.points #aim .jm{flex:1}#goals .flip,#aim .flip{flex:0 0 40px;min-width:40px}}
+@media (min-width:760px) and (min-height:501px) and (max-width:1699px){.goal{flex-basis:160px;column-gap:5px;padding:3px 6px}.gn,.gb b{font-size:16px}.mo{display:none}.nt .ic{width:19px;height:19px}.gb .ic{width:17px;height:17px}.land #shore{left:520px}}
+@media (max-width:759px),(max-height:500px){#dock:not(.points) #aim{display:none}#dock.points #goals{display:none}.tell #goals{display:none!important}#goals{gap:6px;margin:0;padding:3px 0 1px}.goal{flex:1 1 0;min-width:0;height:44px;border-left-width:5px;padding:1px 3px 1px 3px;column-gap:3px}.gp{width:27px}.gp .pi{width:27px;height:34px}.gt{gap:3px}.gn,.gb b{font-size:14px;letter-spacing:-.03em}.gb .ic{width:14px;height:14px}.mo{display:none}.nt{border-width:1.5px;border-radius:5px;padding:0}.nt .ic{width:15px;height:15px}.nt b{font-size:14px}.gw{gap:1px}.goal.ready::after{content:"";width:12px;height:12px;padding:0;right:-3px;bottom:auto;top:-4px;border:2px solid #fff}#aim{grid-auto-flow:column}#dock.points #aim{display:flex}#dock.points #aim .jm{flex:1}#goals .flip,#aim .flip{flex:0 0 40px;min-width:40px}}
 /* half a laptop window (narrow and tall): my cards get their own row instead of being squeezed into strips */
-@media (min-width:760px) and (max-width:1300px) and (max-aspect-ratio:5/4){
+@media (min-width:760px) and (min-height:501px) and (max-width:1300px) and (max-aspect-ratio:5/4){
   html:root body .gx-app .gx-dock{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:58px 176px 190px;grid-template-areas:"say say" "mat ideas" "hand hand"}
   #hand{margin:0;--cw:min(150px,calc(98% / var(--n)));--st:min(calc(var(--cw) * 1.03),calc((100% - var(--cw)) / (var(--n) - 1)))}.rc .bowl{max-height:70px}#mat{grid-template-columns:96px minmax(0,1fr) auto}.nic{width:34px}.shrs{gap:4px}
 }
 .chipb small{display:block;font-weight:500;font-size:14px!important;line-height:1.1}.far .st.top .pi{filter:hue-rotate(150deg) saturate(.8)}
 .qb{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-@media (min-width:760px){#qbox .cds{display:flex;flex-wrap:wrap;gap:12px}#qbox .cds .cd{width:150px;height:212px;flex:0 0 150px}#qbox .cds .cd .pic{height:92px}}
-@media (max-width:759px){.gotc{display:none}}
+@media (min-width:760px) and (min-height:501px){#qbox .cds{display:flex;flex-wrap:wrap;gap:12px}#qbox .cds .cd{width:150px;height:212px;flex:0 0 150px}#qbox .cds .cd .pic{height:92px}}
+@media (max-width:759px),(max-height:500px){.gotc{display:none}}
 /* ---- the journey: the kit's map in the colours of the island ---- */
 .gxc.gxj-on{--gxj-card:#fffaf0;--gxj-ink:#3f2f22;--gxj-dim:#6a5646;--gxj-line:#e3d3b6;--gxj-go:#b3472f;--gxj-road:#f3dfae;--gxj-road-edge:#a98149;--gxj-walk:#dc5844;--gxj-walk-edge:#8d2f24;--gxj-ahead:#b98c4c;--gxj-next:#dc5844;--gxj-done:#559c48;--gxj-head:#5e3f22}
 .gxj-on .gxj-lv{background:#432b15}.gxj-on .gxj-lv button[aria-pressed=true]{background:var(--gold)}
@@ -379,8 +379,23 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 @media (max-width:899px){.cfinds{grid-template-columns:repeat(3,1fr)}.cfinds span{font-size:16px;min-height:66px}.cfinds svg{height:46px}}
 #barstat .td{white-space:nowrap;margin-left:7px;padding-left:7px;border-left:2px solid var(--line)}#barstat .td svg{width:17px;height:15px;vertical-align:-2px;margin-right:3px}#barstat .td.done{color:#2f6d2f}
 .goal.today{box-shadow:0 0 0 3px var(--gold),var(--sh)}
-@media (max-width:759px){#barstat{padding:8px 6px}#barstat .td{margin-left:3px;padding-left:4px;border-left-width:1px}#barstat .td svg{margin-right:1px;width:14px}}
+@media (max-width:759px),(max-height:500px){#barstat{padding:8px 6px}#barstat .td{margin-left:3px;padding-left:4px;border-left-width:1px}#barstat .td svg{margin-right:1px;width:14px}}
 :root{--gxs-room:#5e3f22;--gxs-cloth:#b3472f;--gxs-cloth2:#97391f;--gxs-sky:#a9dcf0;--gxs-paper:#fffaf0;--gxs-ink:#3f2f22;--gxs-go:#b3472f;--gxs-mark:#b3472f;--gxs-mark-off:#e3d3b6;--gxs-font:inherit}
 /* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
-#rulesd .rules :is(p,li){max-width:29em}#prefd .gx-row-l small{font-size:16px!important}
+#prefd .gx-row-l small{font-size:16px!important}
 #prefd :is([aria-pressed=true],[aria-checked=true]):is(button){background:#f0c04a;color:#241a12;box-shadow:inset 0 0 0 2px #241a12}
+
+/* who started this round */
+.op{position:relative}.op .fst{position:absolute;left:1px;bottom:1px;min-width:20px;height:20px;border-radius:50%;background:#f2bb3b;color:#3a2a1c;border:2px solid #4b3626;font:800 14px/17px inherit;font-style:normal;text-align:center}
+.chipb.num{min-width:44px}
+/* a phone held sideways: the island on the left, my side of the table on the right, everything else as on the upright phone */
+@media (max-height:500px) and (orientation:landscape){
+  :root{--gx-bar-h:46px}.gx-bar{padding:2px 8px}.op{min-height:42px;flex:0 1 150px!important}#opp{flex:1 1 0}
+  html:root body .gx-app .gx-main{grid-template-columns:minmax(0,1fr) clamp(330px,43vw,400px);grid-template-rows:minmax(0,1fr)}
+  html:root body .gx-app .gx-dock{max-height:none;height:auto;border-radius:14px 0 0 0;display:grid;grid-template-rows:auto auto auto auto minmax(94px,1fr);padding:8px 8px 4px;gap:4px}
+  #hand,#hand.many{height:122px;align-self:end}html:root body .tell #say{min-height:92px}
+  #dock>#shore,.land~#shore{position:static;min-height:46px}#stallB,.btn.pass{min-height:44px}
+  .gx-board{padding:0 6px 6px 8px}
+  :is(.tbox,.rbox,#fx>*){max-height:calc(100dvh - 12px);overflow:auto;padding-top:8px;padding-bottom:8px}:is(.tbox,.rbox,#fx) .btn.go{position:sticky;bottom:0;z-index:2}.tpic,.tpic .pi{height:80px!important;max-height:80px!important}
+  .slip-side :is(#say,#aim,#goals,#mat,#shore){visibility:hidden}.slip-side #slip{padding:8px 12px;font-size:15px}.slip-side #slip .btn.go{position:sticky;bottom:-2px;z-index:2}.slip-side #slip .big .pi{max-height:46px}
+}

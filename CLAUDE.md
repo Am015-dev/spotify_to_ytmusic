@@ -8,6 +8,7 @@ never main. COORDINATOR: read `games-src/COORDINATOR-PROTOCOL.md` first. Next st
   Claude-Session or other AI attribution in files, commits or PRs.
 - Don't edit Mainhattan Overdrive. Nightrun belongs to this orchestrator.
 - Game workers: first load Skills boardgame-builder, fun-game-design, impeccable; read board-first-play.md.
+- FOUR LAWS (PLAYBOOK-MISTAKES.md, top): the eye stays, always clear what next, random taps lose, nothing missing. Measured in laws.json.
 - Never unwire owner art (assets-inbox/<game>); free art fills empty slots only.
 - Before pushing: `git fetch origin alex/brave-carson-rbpmlk && git merge`; never force-push; `git add` explicit paths only.
 - Blocked command: never try it another way; do the rest, push, report it in one line. Decide, never ask; never wait. Red gate: `games-src/scripts/save-work.sh`.
@@ -15,7 +16,7 @@ never main. COORDINATOR: read `games-src/COORDINATOR-PROTOCOL.md` first. Next st
 - Nightrun RELEASE (owner, 31 Oct): playable, sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
 
 ## How we work
-- Workers: owner wants at least 5 workers + 1 reviewer at once on Nightrun, models chosen by task (see Cheapest model line).
+- Workers: the owner's number N (now 50) is cap AND target: fill up to N while work is open, never more. Fewer = say why (PLAYBOOK 6.8).
 - One task = ~30 min and ONE deliverable, fully briefed up front (games-src/BRIEF-TEMPLATE.md). Then 5 report lines and stop.
   No idle workers, no self-wake-ups, no follow-up messages except the owner's new bug reports.
 - Model by task complexity, always set it: HAIKU = mechanical, checklist, no judgement (run tests, bisect by flag,

@@ -47,8 +47,8 @@ test('k 100 plays the same moves as hard', () => {
 });
 
 test('the skill scale has the stated end points', () => {
-  assert.deepStrictEqual(L.aiSkill(0), { n: 34, g: .35, r: 0, l: 1, st: null });
-  assert.deepStrictEqual(L.aiSkill(100), { n: 0, g: 0, r: .55, l: 0, st: null });
+  assert.deepStrictEqual(L.aiSkill(0), { n: 34, g: .35, r: 0, l: 1, p: 1, st: null });
+  assert.deepStrictEqual(L.aiSkill(100), { n: 0, g: 0, r: .55, l: 0, p: 0, st: null });
   assert.ok(L.aiSkill(50).n > 0 && L.aiSkill(50).n < 34, 'noise falls smoothly');
 });
 

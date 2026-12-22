@@ -138,7 +138,7 @@
     var S = size(wide), dpr = opt.dpr || Math.min(2, window.devicePixelRatio || 1), w = opt.w || S[0], s = w / S[0], H = S[1] * s;
     var reached = reachedOf(st), key = (wide ? 'L' : 'P') + ':' + w + ':' + dpr + ':' + reached;
     if (!cache || cache.key !== key) {
-      cache = { key: key, c: buildGround(wide, s * dpr, reached), way: canvasOf(S[0] * s * dpr, S[1] * s * dpr), things: window.JYSCENE ? JYSCENE.list(wide) : [] };
+      cache = { key: key, c: buildGround(wide, s * dpr, reached), way: canvasOf(S[0] * s * dpr, S[1] * s * dpr), things: JYSCENE.list(wide, reached - 1) };
       var wg = cache.way.getContext('2d'), all = []; wg.setTransform(s * dpr, 0, 0, s * dpr, 0, 0); sections(wide).forEach(function (q) { all = all.concat(q); }); K.piece(wg, polyD(all), { w: 16, c: C.cream, m: 'felt', h: 1.2 }); // the felt path under the whole way
     }
     if (!opt.live) while (cache.things.length) JYSCENE.one(cache.c.getContext('2d'), cache.things.shift(), reached);
@@ -165,8 +165,8 @@
   function drawWay(g, wide, walk, sew) {
     var secs = sections(wide), walked = [], ahead = [];
     secs.forEach(function (s, k) {
-      if (k < walk - 1) walked.push(s);
-      else if (k === walk - 1 && sew != null) { // the newest section, sewn only to the share sew
+      if (k < walk - 1 || k === walk - 1 && sew == null) walked.push(s); // the thread reaches the stop I am on
+      else if (k === walk - 1) { // the newest section, sewn only to the share sew
         var cut = Math.max(2, Math.round(s.length * Math.max(0, Math.min(1, sew)))); walked.push(s.slice(0, cut)); ahead.push(s.slice(cut - 1));
       } else ahead.push(s);
     });

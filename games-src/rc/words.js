@@ -29,7 +29,7 @@ function whyWords(w,type,tgt){if(!w)return '';let m;
   if((m=/^needs weapon (\d)/.exec(w)))return `Needs weapon ${m[1]}. Ours is ${G.weapon}.`;
   if((m=/^needs (.+)$/.exec(w)))return m[1]==='Fire'&&G.scen==='marooned'?'Needs a fire. Make it in our camp.':`Needs ${itemN(m[1])}. Make it in the workshop.`;
   if(/^not enough resources/.test(w)){const c=type?actCost({id:-1,type,tgt,alt:0,pw:[],pay:'wood'}):{},k=Object.keys(c).filter(x=>c[x]);return `Costs ${costW(c)}${furToo(type,tgt)}. We have ${k.map(x=>resW(x,Math.max(0,(x==='food'?food():G.res[x])-committed()[x]))).join(' and ')} free.`}
-  return ({'not next to an explored tile':'No path yet. Explore the land before it.','too far from camp':'Too far: we walk two places at most.','this source is used up':'Used up for now.','this terrain is spoiled':'Spoiled for now.',
+  return ({'not next to an explored tile':'No path yet. Explore the land before it.','the shortcut brings this in today':'The shortcut has brought this in today.','two different people must do this together':'Two different people must do this together.','this source is used up':'Used up for now.','this terrain is spoiled':'Spoiled for now.',
     'no beasts in the hunting grounds yet':'No tracks yet. Some new land has animals.','no more beasts to hunt':'No more tracks today.','the camp tile produces by itself':'Our camp gives this every morning.','cut off':'Cut off for now.','no island tiles left':'All land is found.',
     'already built':'It stands.','this tile already gives shelter':'The cave shelters us.','this action is full':'Enough pawns here.','not enough free pawns left to finish this job':'Needs more pawns than we have free.','not enough free pawns left that can finish this job':'Needs more pawns than we have free.',
     'not enough free pawns left':'Not enough free pawns.','this job needs a character (or Friday) to lead it: keep a place free':'A castaway or Friday must be here too.','no mixing characters this round':'Today nobody works together.','no temple found yet':'No temple found yet.','build the Rescue Raft first':'Build the Rescue Raft first.',
@@ -38,10 +38,10 @@ function whyWords(w,type,tgt){if(!w)return '';let m;
 function givesWords(type,tgt,alt){switch(type){
   case 'explore':return 'Finds new land and what lives there.';
   case 'gather':{const s=srcs(tgt.pos).find(x=>x.i===tgt.i),n=gatherYield(tgt.pos,tgt.i),x=['basket','sack'].filter(k=>has(k)&&!G.plan.used[k]).length;return `Gives ${n+x} ${s&&s.s==='wood'?'wood':'food'} this evening.`}
-  case 'hunt':return `An animal: 2 to 5 food, some fur. We lose 1 life for each point it is stronger than our weapon (${G.weapon}).`;
+  case 'hunt':return `An animal: 2 to 5 food, some fur. We lose 1 life for each point it is stronger than our weapon (${G.weapon}).${crewIs('tribesman')&&G.hunt.length?` The guide sees: ${G.hunt.slice(0,3).map(k=>cname(k)+(BEAST[k]?', strength '+BEAST[k].str:'')).join('; ')}.`:''}`;
   case 'camp':return G.np===4?'Better morale, or 2 determination for one person.':'Morale up by 1, and 2 determination for that person.';
   case 'rest':return has('bed')?'Gets 2 life back and 1 determination.':living().some(c=>c.w)?'Gets 1 life back.':'Gets 1 life back. Nobody is hurt now.';
-  case 'tmap':return 'Follow the pirate’s map: up to 2 treasures.';
+  case 'tmap':return 'Follow the pirate’s map: 2 treasures.';
   case 'special':return ({ada:'Brings Ada to camp.',temple:'Up to 3 treasures, and maybe a creature.',reclaim:'Makes one ruined place useful again.'})[tgt]||(SPEC(tgt).gives?SPEC(tgt).gives():'');
   case 'threat':{const c=CARD[G.ev.threat[tgt]];if(!c)return '';const r=c.th.rw1?`${plain(opsText(c.th.rw1))} With two pawns: ${plain(opsText(c.th.rw2)).replace(/^./,x=>x.toLowerCase())}`:plain(opsText(c.th.rw));return (r||'The trouble is gone.')}
   case 'build':switch(tgt.k){case 'shelter':return 'Nobody loses life by sleeping outside any more.';case 'roof':return 'Keeps 1 more cloud off our food and wood.';case 'pal':return 'Takes 1 hit of a storm or an animal for us.';case 'weapon':return 'Weapon +1: 1 life less lost in each fight.';case 'cross':return 'One of the five crosses that break the curse.';case 'fire':return G.scen==='marooned'?'Ships look for smoke: this is half of our rescue. Palisade +1 too.':plain(invReq('fire').x);default:return plain(invReq(tgt.k).x)}}return ''}
@@ -109,8 +109,8 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}${rot?` (the weather spoils ${rot} first)`:''}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
   if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe','Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
   if(G.wx.storm){const pal=G.camp.pal+planned(a=>a.type==='build'&&a.tgt.k==='pal'&&jobSure(a)===1).length,h=Math.max(0,G.wx.storm-pal);add('storm',h?'bad':'ok',h?`Storm tonight, palisade ${pal}: each loses ${h} life.`:'Storm tonight: our palisade holds.',h*all,'b_pal')}
-  if(G.night.wound)add('bad','bad',`A bad night: each loses ${G.night.wound} life.`,G.night.wound*all);
-  const mk=Object.values(G.night.marks||{}).reduce((a,b)=>a+b,0);if(mk)add('fever','bad',`Fever tonight: ${mk} life lost.`,mk);
+  const bn=(G.night.bad||[]).reduce((n,b)=>n+b.n,0);if(bn)add('bad','bad',`A bad night: each loses ${bn} life.`,bn*all);
+  const mk=(G.night.fever||[]).length*2*living().length;if(mk)add('fever','bad',`Fever tonight: ${mk} life lost.`,mk);
   if(G.scen==='stranded'&&!G.sc.rescued&&!planned(a=>a.type==='special'&&a.tgt==='ada'&&jobSure(a)===1).length)add('ada','bad',`Ada loses 2 life on her rock. She has ${CHARS.ada.die-G.sc.ada}.`,0,'sp_ada');
   if(G.sc.kids){const s=have-need;if(s<G.sc.kids)add('kids','bad',`The children need ${G.sc.kids} food too, or we lose the game.`,9,'food')}
   if(SC().tonight)SC().tonight(add);
@@ -120,7 +120,7 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   return {items:o,more:o.some(x=>x.st==='maybe'||x.k==='sky'&&x.st==='bad'),life:o.filter(x=>x.st==='bad').reduce((s,x)=>s+Math.ceil(x.life),0)}}
 // ---------- what holds a castaway back today, and what still waits for them ----------
 function todayOf(c){const o=[];if(c.dead)return o;if(c.pawnMinus)o.push('Only 1 pawn today: a card or an old injury.');if(c.only)o.push(`Today only: ${c.only.map(x=>TNAME[x].toLowerCase()).join(', ')}.`);if(c.noSkills&&!c.npc)o.push('No skills today: a card forbids it.');if(c.pmNext)o.push('Tomorrow only 1 pawn.');
-  const s=Object.keys(c.sp||{}).filter(k=>c.sp[k]);if(s.length)o.push(`Injury: ${s.join(', ')}. A later card can make it hurt again; Medicine helps.`);return o}
+  const s=Object.keys(c.sp||{}).filter(k=>c.sp[k]);if(s.length)o.push(`Injury: ${s.join(', ')}. A later card can make it hurt again; Medicine helps.`);if(c.tr)o.push(`${XTRAITS[c.tr].n}: ${XTRAITS[c.tr].x} But: ${XTRAITS[c.tr].y}`);if(c.sec)o.push(netOn()&&c.i!==NET.lens?'This castaway has a secret.':`Secret: ${XSECRETS[c.sec].x}`);return o}
 // ---------- soon: the one thing with a deadline ----------
 function soon(){const r=G.round,R=G.rounds,tb=wxTab(),bad=x=>(tb[x]||[]).filter(d=>d!=='animals').length;const days=n=>n<=0?'Today is the last day':n===1?'1 day left':n+' days left';
   if(G.lesson)return {1:'It rains from day 2. A roof keeps us dry.',2:'A shelter ends the cold nights. Keep some wood.',3:'The ship comes on day 10 at the earliest.'}[r]||soonGoal();
@@ -128,7 +128,7 @@ function soon(){const r=G.round,R=G.rounds,tb=wxTab(),bad=x=>(tb[x]||[]).filter(
   let w=0;for(let d=r+1;d<=Math.min(R,r+3);d++)if(bad(d)){w=d;break}
   if(w&&!bad(r)&&G.camp.roof<1)return `${cap((tb[w]||[]).includes('snow')?'snow':'rain')} starts ${w===r+1?'tomorrow':'in '+(w-r)+' days'}. Our roof is ${G.camp.roof}.`;
   return soonGoal();
-  function soonGoal(){const cg=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(cg&&(cg.byDay||cg.surviveDays))return `${days((cg.byDay||cg.surviveDays)-r+1)} for this chapter.`;switch(G.scen){
+  function soonGoal(){const cg=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(cg&&(cg.byDay||cg.surviveDays))return `${days((cg.byDay||cg.surviveDays)-r+1)} for this stop.`;switch(G.scen){
     case 'marooned':{const st=5-PILE_CUM.filter(c=>c<=G.sc.pile).length;
       if(!has('fire')){const l=R-r-(explored().has('mountains')?0:1);return explored().has('mountains')?`${days(l)} to make fire. No fire, no rescue.`:`${days(l)} to find mountains: no fire without them.`}
       if(st){const l=R-r-st+1;return l<=0?`The pile needs ${pl(st,'day')} and we have ${R-r+1}.`:`The pile takes ${pl(st,'more day')}: ${G.sc.pile?'go on':'start'} within ${pl(l,'day')}.`}
@@ -144,7 +144,7 @@ function goalWords(){if(G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom')return [pl
   case 'stranded':return `Ada: ${G.sc.rescued?'with us':'on the rock'}. Lifeboat: ${has('lifeboat')?'ready':'not yet'}.`;
   case 'settlers':return `Tools ${G.sc.goals.filter(has).length} of ${G.sc.goals.length}, roof ${G.camp.roof}, palisade ${G.camp.pal}, weapon ${G.weapon}.`;
   case 'raiders':return G.sc.cityDown?'The fort burns. Live until morning!':`${G.sc.city==null?'Fort: on day 4.':`Fort ${fortStr()}, our weapon ${G.weapon}.`} ${G.sc.vil.length?`Villages burnt: ${G.sc.burnt} of ${G.sc.vil.length}.`:'No village found yet.'}`;
-  case 'volcano':{const [t,s]=SCEN.volcano.need();return `Lands: ${G.stats.explored} of ${t}. Shrines: ${G.sc.shrines.length} of ${s}. Skiff: ${has('skiff')?'ready':'not yet'}.`}}return ''}
+  case 'volcano':{const [t,s]=SCEN.volcano.need();return `New lands: ${SCEN.volcano.lands()} of ${t}. Shrines: ${G.sc.shrines.length} of ${s}. Skiff: ${has('skiff')?'ready':'not yet'}.`}}return ''}
 // ---------- three ideas that really differ: each is a whole plan worked out on a copy, told in one sentence with its price ----------
 function staff(type,tgt,alt,k){const n=actNeed({type,tgt,alt:alt||0,pw:[]});const want=Math.max(n.need,Math.min(k||n.max,n.max));const snap=JSON.stringify(G.plan);let c=0;
   const free=()=>humanFree().filter(p=>p.c==null||!P(p.c).npc);

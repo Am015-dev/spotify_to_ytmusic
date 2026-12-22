@@ -11,7 +11,7 @@ function missionFrom(opt) {
   if (opt.kind === 'free') return { kind: 'free', d: opt.d, cmt: opt.cmt };
   if (opt.kind === 'job') return { kind: 'free', d: 1, jobs: [Math.max(1, Math.min(96, opt.job | 0 || 1)) - 1] };
   if (opt.kind === 'deep') return { kind: 'deep', level: opt.deep };
-  return { kind: 'log', id: Math.max(1, Math.min(32, opt.mission | 0 || 1)) };
+  return { kind: 'log', id: Math.max(1, Math.min(32, opt.mission | 0 || 1)), plus: opt.plus | 0 || undefined };
 }
 function resetUI(mode, cfg) {
   clearTimeout(UI.tm); UI.seq++; UI.rq = [];
@@ -82,6 +82,7 @@ function schedule() {
   if (!G || !UI.started) return;
   if (G.phase === 'over') { if (!UI.busy && !UI.overShown) showResult(); return; }
   if (UI.busy) return;
+  if (window.GXR && GXR.isOpen() && !NET.on) return;   // the crew waits while the rules book is open
   if (isClient()) { try { coachCheck(); } catch (e) { } return; }
   if (UI.cards.length) return;
   if (ruleStepCheck()) return;   // a special rule's first-time step is up (ui12.js)

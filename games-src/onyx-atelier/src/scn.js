@@ -78,9 +78,9 @@
   GXS.add({
     id: 'oa-guide-panels', name: 'Guide steps aside for Rules, Menu and Log', ask: 'With the guide up, can you read and close every panel?', seed: 1, when: booted,
     setup: function () { return learnTo('take'); },
-    checks: ['#rulesbtn', '#menubtn', '#logbtn'].map(function (b) { return { kind: 'fn', name: b + ': panel clear of the guide, close button takes the tap', fn: function () {
+    checks: [{ kind: 'fn', name: '#rulesbtn: the book is on top, close button takes the tap', fn: function () { document.querySelector('#rulesbtn').click(); var x = rr('#gxr .gxr-x'); if (!x) return 'no book'; var e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2), ok = !!(e && e.closest('#gxr .gxr-x')); GXR.close(); return ok || 'close covered'; } }].concat(['#menubtn', '#logbtn'].map(function (b) { return { kind: 'fn', name: b + ': panel clear of the guide, close button takes the tap', fn: function () {
       document.querySelector(b).click(); var m = rr('.modal'), x = rr('.modal .x'); if (!m) return 'no panel';
-      var w = twin(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2), ok = !ovl(m, w) && !!(e && e.closest('.modal .x')); T().closeSheet(); return ok || 'guide over the panel'; } }; })
+      var w = twin(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2), ok = !ovl(m, w) && !!(e && e.closest('.modal .x')); T().closeSheet(); return ok || 'guide over the panel'; } }; }))
   });
   GXS.add({
     id: 'oa-guide-power', name: 'Powers lesson: ringed gem clear, Skip always moves on', ask: 'After buying the power jewel, can you tap the ringed gem?', seed: 1, when: booted,
@@ -129,7 +129,7 @@
       ]
     });
   }
-  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 2, 8);
-  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 18, 20);
-  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 33, 54);
+  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 1, 17);
+  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 31, 52);
+  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 6, 46);
 })();

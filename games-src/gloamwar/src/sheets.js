@@ -2,8 +2,8 @@
 function openSheet(kind, html) { UI.sheet = kind; UI.sheetAt = Date.now(); var s = $('#sheet'); s.className = s.className.replace(/\s*k-\w+/g, '') + ' k-' + kind; s.innerHTML = '<h2>' + html.title + '<button class="ib x" type="button" aria-label="Close" onclick="closeSheet()">✕</button></h2>' + html.body; s.classList.add('on'); $('#scrim').classList.add('on'); var app = $('#app'); app.setAttribute('aria-hidden', 'true'); app.inert = true; if (html.wire) html.wire(s); }
 function closeSheet(ev) { if (ev && ev.type === 'click' && Date.now() - (UI.sheetAt || 0) < 450) return; UI.sheet = null; $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); var app = $('#app'); app.removeAttribute('aria-hidden'); app.inert = false; }
 function refreshSheet() { var k = UI.sheet; if (k === 'cards') openCards(UI.discardMode); else if (k === 'nations') openNations(); else if (k === 'company') openCompany(); else if (k === 'log') openLog(); }
-var TYPE_NAME = { C: 'Character', A: 'Army', M: 'Muster' };
-var TYPE_ICON = { C: 'char', A: 'army', M: 'muster' };
+var TYPE_NAME = { C: 'Character', A: 'Army', M: 'Muster', E: 'Decree' };
+var TYPE_ICON = { C: 'char', A: 'army', M: 'muster', E: 'raven' };
 function cardHtml(cid, extra, cls) {   // a real card face: deck band, art panel (the type stamp), event text, combat half with its initiative
   var c = CARD[cid], g = c.deck[0] === 'G', ink = g ? '#f6e3d3' : '#1f1812';
   var pic = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]], art = pic ? ' style="background-image:url(' + pic + ')"' : '';
@@ -16,15 +16,15 @@ function openCards(discard) { try { if (window.TUT && TUT.on) TUT.act({ what: 'c
   UI.discardMode = !!discard; var me = UI.side, ms = human(sideToAct(G)) && !UI.hold ? validMoves(G) : [], body = '';
   if (discard) body += '<p>Your hand holds more than 6 cards. Tap one to discard it.</p>';
   else body += '<p>' + (UI.die != null ? 'Cards your ' + FACE_NAME[G.dice[me][UI.die]] + ' die can play glow red.' : 'Pick a die first to play a card. A Decree die plays any card; Envoy, March and Levy dice play their own type.') + '</p>';
-  var order = G.hand[me].slice().sort(function (a, b) { var pa = ms.some(function (m) { return m.a === 'card' && m.c === a && (UI.die == null || m.i === UI.die); }) ? 0 : 1, pb = ms.some(function (m) { return m.a === 'card' && m.c === b && (UI.die == null || m.i === UI.die); }) ? 0 : 1; return pa - pb; });
-  body += '<div class="cgrid" style="--cols:' + Math.max(1, Math.min(3, G.hand[me].length)) + '">';
+  var order = handOf(G, me).slice().sort(function (a, b) { var pa = ms.some(function (m) { return m.a === 'card' && m.c === a && (UI.die == null || m.i === UI.die); }) ? 0 : 1, pb = ms.some(function (m) { return m.a === 'card' && m.c === b && (UI.die == null || m.i === UI.die); }) ? 0 : 1; return pa - pb; });
+  body += '<div class="cgrid" style="--cols:' + Math.max(1, Math.min(3, handOf(G, me).length)) + '">';
   order.forEach(function (cid) {
     var play = ms.filter(function (m) { return m.a === 'card' && m.c === cid && (UI.die == null || m.i === UI.die); })[0], dm = ms.filter(function (m) { return m.t === 'discard' && m.c === cid; })[0];
     var btn = discard && dm ? '<button class="btn red play" type="button" data-d="' + cid + '">Discard</button>' : play && UI.die != null ? '<button class="btn pri play" type="button" data-p="' + cid + '">Play</button>' : '';
     body += cardHtml(cid, btn, play && UI.die != null ? 'can' : (!discard && !cardPre(G, me, CARD[cid]) ? 'no' : ''));
   });
   body += '</div>';
-  if (!G.hand[me].length) body += '<p>No cards in hand.</p>';
+  if (!handOf(G, me).length) body += '<p>No cards in hand.</p>';
   var tb = G.table.D.concat(G.table.G); if (tb.length) { body += '<h3 class="sub">In play</h3><div class="cgrid" style="--cols:' + Math.min(3, tb.length) + '">'; tb.forEach(function (c) { body += cardHtml(c); }); body += '</div>'; }
   body += '<p style="color:var(--ink2)">Decks left: your character ' + G.deck[me + 'C'].length + ', strategy ' + G.deck[me + 'S'].length + '. Rival holds ' + G.hand[other(me)].length + ' cards.</p>';
   openSheet('cards', { title: discard ? 'Discard a card' : 'Your cards', body: body, wire: function (s) {
@@ -48,7 +48,7 @@ function openCompany() { try { if (window.TUT && TUT.on) TUT.act({ what: 'taint'
   body += '<div class="ctype" style="font-size:.9rem;text-transform:uppercase;letter-spacing:.06em">Corruption</div><div class="track">'; for (var i = 0; i <= 12; i++) body += '<span class="' + (i === F.taint ? 'on' : i === 12 ? 'end' : '') + '">' + i + '</span>'; body += '</div>';
   body += '<p>' + (F.road >= 0 ? 'On the Furnace Road: step <b>' + F.road + ' of 5</b>.' : 'Last seen at <b>' + rn(F.loc) + '</b>, ' + gateDist(F.loc) + ' regions from a gate. Moved <b>' + F.prog + '</b> unseen.') + ' The Relic is <b>' + (F.hid ? 'hidden' : 'revealed: hide it before it moves') + '</b>.</p>';
   body += '<div class="comp">'; COMPANIONS.concat(['wretch']).forEach(function (c) { var l = G.C[c]; if (c === 'wretch' && l !== 'F') return; body += '<div class="cmp' + (c === g ? ' guide' : '') + (l === 'dead' ? ' dead' : '') + '">' + ico(CHARS[c].icon, '#1f1812', 22) + '<div><b style="font-family:var(--fell);font-weight:400">' + CHARS[c].short + '</b><br><small>' + (l === 'F' ? (c === g ? 'guide · ' : '') + 'level ' + CHARS[c].lv : l === 'dead' ? 'fallen' : rn(l)) + '</small></div></div>'; }); body += '</div>';
-  if (g && CHARS[g].guide) body += '<p><b>Guide ' + CHARS[g].short + ':</b> ' + CHARS[g].guide + '</p>';
+  if (g && CHARS[g].guide) body += '<p><b>Guide ' + CHARS[g].short + ':</b> ' + charText(G, g, 1) + '</p>';
   var counts = {}; G.pool.forEach(function (t) { var k = tileName(t); counts[k] = (counts[k] || 0) + 1; });
   body += '<h2 style="font-size:1.1rem">The Watch</h2><p>Dice in the watch box: <b>' + G.hb.g + '</b> Night Court' + (G.hb.d ? ' and ' + G.hb.d + ' Empire (each makes the next roll easier)' : '') + '. Each 6 finds the Relic; then a tile is drawn.</p><div class="tiles">' + G.pool.map(tileHtml).join('') + '</div>';
   if (G.specIn.length) body += '<p>Waiting for the Furnace Road: ' + G.specIn.map(function (k) { return HUNT_SPECIAL[k].n; }).join(', ') + '.</p>';
@@ -73,7 +73,7 @@ function regionInfo(rid, kind, extra, hint) {
   var r = REG[rid]; if (!r) return; kind = kind === 't' && extra === 'in' ? 'in' : kind || 'r'; if (kind === 's') WHAT.s[0] = { strong: 'Stronghold', city: 'City', town: 'Town', fort: 'Fortification' }[r.set] || 'Settlement';
   var w = WHAT[kind] || WHAT.r, body = '<p class="what">' + w[0] + ': ' + w[1] + '</p>' + (hint ? '<p><b>' + hint + '</b></p>' : '') + '<p>' + (r.nat ? NATIONS[r.nat].n : 'No nation') + (r.set ? ' · ' + { strong: 'stronghold (2 VP)', city: 'city (1 VP)', town: 'town', fort: 'fortification' }[r.set] : '') + (r.set && controller(G, rid) !== ownerSide(rid) ? ' · held by the ' + (controller(G, rid) === 'G' ? 'Night Court' : 'Empire') : '') + '</p>';
   if (G.A[rid]) body += '<p>' + armyText(G.A[rid]) + '</p>'; if (G.IN[rid]) body += '<p><b>Behind the walls:</b><br>' + armyText(G.IN[rid]) + '</p>';
-  var cs = Object.keys(G.C).filter(function (c) { return G.C[c] === rid; }); if (cs.length) body += '<p>' + cs.map(function (c) { return '<b>' + CHARS[c].n + '</b>: ' + CHARS[c].out; }).join('<br>') + '</p>';
+  var cs = Object.keys(G.C).filter(function (c) { return G.C[c] === rid; }); if (cs.length) body += '<p>' + cs.map(function (c) { return '<b>' + CHARS[c].n + '</b>: ' + charText(G, c); }).join('<br>') + '</p>';
   if (G.F.loc === rid && G.F.road < 0) body += '<p>The Relic was last seen here.</p>';
   if (!G.A[rid] && !G.IN[rid] && !cs.length) body += '<p>Empty land. Dotted outlines are its neighbours.</p>';
   regionCard(rid, r.n, body);
@@ -103,20 +103,6 @@ function menuInit() {
     GX.onPref && GX.onPref(function (k) { if (k === 'ai' && !UI.fast) AIDELAY = GX.aiDelay(700); });
   } catch (e) { console.warn(e); }
 }
-function rp(t) { return '<div class="rpic" style="display:flex;gap:6px;align-items:center;justify-content:center;font-family:var(--fell)">' + t + '</div>'; }
-var RULES = [
-  { phase: ['act', 'company', 'hunt'], title: 'How to win', text: 'Empire: unmake the Relic in the Furnace, or hold 4 points of Night Court cities and strongholds. The Night Court: 12 corruption on the Relic, or 10 points of Empire cities and strongholds.', pic: function () { return rp(ico('lantern', '#9a2117', 34) + ' → ' + ico('volcano', '#6e130d', 34)); } },
-  { phase: 'act', title: 'A turn', text: 'Draw a card from each deck. The Empire may declare the Relic. The Night Court sends dice to the Watch. Both roll. Then you take turns using one die each, Empire first.', pic: function () { return rp(ico('char', '#1f1812', 30) + ico('army', '#1f1812', 30) + ico('muster', '#1f1812', 30) + ico('raven', '#1f1812', 30)); } },
-  { phase: 'act', title: 'Action dice', text: 'Envoy: move the Relic, heroes, Lamp Wraiths, or an army with a strategos. March: move two armies or attack. Levy: stir a nation or raise troops. Legion: march or levy. Decree: draw or play any card. Any: any of these. Watch goes to the Watch.', pic: function () { return rp(ico('will', '#1f1812', 30) + ' = any · ' + ico('eye', '#9a2117', 30) + ' = hunt'); } },
-  { phase: ['company', 'act'], title: 'The Relic', text: 'Each move is one step, unseen. Then the Night Court rolls its Watch dice: every 6 finds you (easier for each move this turn). A found Relic draws a watch tile: corruption, and maybe revealed.', pic: function () { return rp(ico('eye', '#9a2117', 30) + ' 6 = found'); } },
-  { phase: 'damage', title: 'Watch damage', text: 'Take the corruption, or let the guide or a random companion fall: they cut it by their level. A reveal moves the Relic up to its steps and it must hide before moving again.', pic: function () { return rp(ico('hood', '#1f1812', 30) + ' level = corruption saved'); } },
-  { phase: 'company', title: 'Declaring', text: 'In the Relic phase you may place the Relic anywhere within its unseen steps. In an Empire city or stronghold it rests: 1 corruption heals and that nation wakes.', pic: function () { return rp(ico('strong', '#1f1812', 30) + ' −1 corruption'); } },
-  { phase: 'company', title: 'The Furnace Road', text: 'From Mavropyle or Phasma Pass the Relic enters the Furnace Road. No Watch rolls there: each move draws a tile, the Watch tile counts every Watch die. 5 steps reach the Furnace. Standing still costs 1 corruption a turn.', pic: function () { return rp('1 · 2 · 3 · 4 · 5 → ' + ico('volcano', '#6e130d', 30)); } },
-  { phase: 'act', title: 'Nations and war', text: 'Nations step down the political track to At War. Only nations at war attack or muster with dice. Sleeping Empire nations stop one step short until woken by an attack, invasion, a hero or the Relic.', pic: function () { return rp('3 → 2 → 1 → war'); } },
-  { phase: 'battle', title: 'Battle', text: 'Roll one die per unit, up to 5. Hits on 5 or 6. Strategoi and heroes re-roll misses, up to 5. Each hit kills a skutatos or turns a cataphract into a skutatos. Cities and forts: the attacker needs 6s in round 1.', pic: function () { return rp('<span class="cd6 hit">5</span><span class="cd6 hit">6</span><span class="cd6">3</span>'); } },
-  { phase: 'battle', title: 'Sieges and cards', text: 'A stronghold\'s defenders may go behind the walls (5 units). Storming the walls needs 6s and lasts one round, unless the attacker spends a cataphract to press on. Each round both sides may play one card for its battle half.', pic: function () { return rp(ico('strong', '#1f1812', 30) + ' 6 to hit'); } },
-  { phase: 'act', title: 'Heroes and minions', text: 'Companions can leave the Relic to wake their nations and lead armies. The Night Court brings in Hierax, the Wraith-Marshal and the Voice with muster dice; the Empire can call Zoe or Kosmas. Each adds an action die.', pic: function () { return rp(ico('crown', '#1f1812', 30) + ico('wraith', '#6e130d', 30)); } },
-  { phase: 'act', title: 'Imperial Lamps', text: 'Three Lamps change one Empire die to any other face, once per turn. A used Lamp passes to the Night Court, who may use it once to turn a die into the Watch.', pic: function () { return rp(ico('candle', '#1f1812', 30) + ' ×3'); } }];
 function suggest() {
   if (!G || !human(sideToAct(G)) || UI.hold) return null; var m = AI.move(G, 'hard'); if (!m) return null;
   var why = 'A strong move here.', target = null;
@@ -131,7 +117,7 @@ function helpInit() {
       steps: { company: { target: function () { return $('#company'); }, title: 'The Relic', text: 'Declare it on a glowing region, or keep moving.' },
         act: { target: function () { return $('#mydice'); }, title: 'Your dice', text: 'Tap a die, then pick what it does.' },
         battle: { target: function () { return $('#battle'); }, title: 'Battle', text: 'Play a combat card, then fight on or stop.' } },
-      rules: RULES });
+      rules: [] });
     GXH.bulb({ el: '#bulbbtn', suggest: suggest, rulesFor: function () { return phaseId() || 'act'; } });
   } catch (e) { console.warn(e); }
 }

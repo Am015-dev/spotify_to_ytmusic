@@ -1,0 +1,95 @@
+// ===== The rules book (shell/gx-rules.js). Content follows ../rules-notes.md and data.js; at most 90 words a page. =====
+(function(){
+const res=k=>()=>PIC.res(k),trav=k=>()=>PIC.trav(k),card=id=>()=>PIC.obj(id),site=t=>()=>PIC.site(t),guard=id=>()=>PIC.guard(id),idol=id=>()=>PIC.idol(id);
+const pawn=()=>PIC.pawn(HEX[0]),glass=()=>PIC.glass('#f2bb3b'),note=()=>PIC.note('#f2bb3b');
+// one real discovery: Fern Steps with the Sun Idol on it, and the Ash Jaguar that wakes
+const example=()=>{const box=(pic,w,name)=>`<span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:${w}%"><span style="display:block;width:100%;aspect-ratio:5/4">${pic}</span><b style="font-size:15px;text-align:center">${name}</b></span>`;
+  return `<div style="display:flex;width:100%;min-width:300px;gap:3%;justify-content:center;align-items:flex-end;padding:12px 8px;box-sizing:border-box">${box(PIC.idol('idol-sun'),26,'Sun Idol')}${box(PIC.site('fern-steps'),40,'Fern Steps')}${box(PIC.guard('ash-jaguar'),28,'Ash Jaguar')}</div>`};
+const PAGES=[
+ {id:'win',title:'How you win',blocks:[
+  ['line','Have the <b>most points</b> after 5 rounds.'],
+  ['row',()=>PIC.temple(),'The temple','Climb to it. Temple tiles score too.'],
+  ['row',idol('idol-sun'),'Idols','Found on hidden places.'],
+  ['row',guard('ash-jaguar'),'Guardians','Beat them for 5 points each.'],
+  ['row',card('gold-mask'),'Your cards','Most are worth points.'],
+  ['row',card('dread'),'Dread','Costs points.'],
+  ['note','A tie goes to whoever reached the temple first, then to the higher climb.']]},
+ {id:'turn',title:'Your turn in steps',blocks:[
+  ['step','Take as many [[free|free actions]] as you like.'],
+  ['step','Take <b>one</b> main action: [[dig|dig, discover]], [[guard|beat a guardian]], [[buy|buy or play a card]], or [[climb|climb]].'],
+  ['step','The next player goes.'],
+  ['line','<b>Pass</b> when nothing good is left. The round [[round|ends]] when all have passed.'],
+  ['note','On the screen, the game suggests which cards pay a trip. Touch a card to change it.']]},
+ {id:'dig',title:'Dig and discover',blocks:[
+  ['row',pawn,'Dig','Put an explorer on a free place, pay the trip, take its goods.'],
+  ['row',site('c-road'),'Camp sites','Always open: 2 coins, 2 compasses, 2 tablets, 1 arrowhead, or a jewel for using up a card.'],
+  ['row',()=>PIC.hidden(1,1),'Discover','Pay 3 compasses for a ruin, 6 for a deep one, and the trip.'],
+  ['line','You take the idol and its gift, then the goods. A guardian wakes.']]},
+ {id:'guard',title:'Guardians',blocks:[
+  ['row',guard('ash-jaguar'),'Beat it','Your explorer must stand beside it. Pay its price.'],
+  ['row',trav('boot'),'Some ask more','A trip sign, or a card from your hand.'],
+  ['row',idol('idol-star'),'You get','5 points and a gift you can use once, when you like.'],
+  ['line','If your explorer still stands beside a guardian when the round ends, you get a Dread card.']]},
+ {id:'buy',title:'Buy and play cards',blocks:[
+  ['row',card('journal'),'Items','Cost coins and go under your deck.'],
+  ['row',card('gold-mask'),'Artifacts','Cost compasses and work at once. From your hand one costs a tablet.'],
+  ['row',card('grant'),'Play a card','Use its effect, or pay a trip with its sign. Never both.'],
+  ['row',res('coin'),'Stall','Open the Stall to see what is for sale.']]},
+ {id:'free',title:'Free actions',blocks:[
+  ['row',card('grant'),'Lightning cards','Patron Letter gains a coin and Trail Notes a compass. Some items are free too.'],
+  ['row',()=>PIC.help('digger'),'Helpers','Once a round. The Buyer is a main action.'],
+  ['row',idol('idol-moon'),'Idol in a shrine','Gives one of five gifts: a coin for a jewel, an arrowhead, 2 tablets, a coin and compass, or a card.'],
+  ['row',guard('moss-golem'),'Guardian gift','From a guardian you beat.']]},
+ {id:'trips',title:'Trips and signs',blocks:[
+  ['row',trav('boot'),'Boot','Any sign pays it.'],
+  ['row',trav('car'),'Jeep','Only a Jeep or a Plane.'],
+  ['row',trav('ship'),'Boat','Only a Boat or a Plane.'],
+  ['row',trav('plane'),'Plane','Pays any trip. 2 coins hire one.'],
+  ['line','Some cards show two signs. Signs from helpers and gifts last until your turn ends.']]},
+ {id:'climb',title:'The climb',blocks:[
+  ['row',glass,'Magnifier','A coin or a compass on each step, a card on step 6.'],
+  ['row',note,'Notebook','Helpers on steps 1 and 2, gold training on 3 and 4, then 3 compasses, a free artifact, a guardian beaten for nothing.'],
+  ['line','Move one of them a step and pay that bridge. The notebook never passes the magnifier. Seven steps, then the temple.'],
+  ['line','The first marker on a stone takes its extra. In the temple each climb buys a tile.']]},
+ {id:'round',title:'End of a round',blocks:[
+  ['step','Explorers come home. One beside a guardian brings a Dread card.'],
+  ['step','Cards you laid down are shuffled and go under your deck. Your deck is never shuffled inside a round.'],
+  ['step','Helpers are ready again. You draw up to 5.'],
+  ['step','At the stall the two cards beside the moon leave, and there is one more artifact.'],
+  ['note','When you pass, you choose which cards in hand to keep.']]},
+ {id:'words',title:'Words on the cards',blocks:[
+  ['table',[['Words','Meaning'],['Go','Dig or discover now. The signs beside it are paid.'],['Use a camp or ruin','Get what it gives without going there.'],['Tablet › arrowhead › jewel','Change one of yours one step up.'],['Once','The card leaves the game when played.'],['Drop 1','A card from your hand or played leaves the game.'],['Pass','You get more, and your round ends.']]]]},
+ {id:'score',title:'Points',blocks:[
+  ['table',[['Where','Points'],['Magnifier steps 1 to 7','1, 2, 4, 6, 9, 12, 16'],['In the temple, by arrival','23, 21, 20, 19'],['Notebook steps 1 to 7','0, 1, 2, 4, 6, 8, 10'],['Temple tiles','2, 6 or 11'],['Each idol','3'],['Each guardian','5'],['Empty shrines','1, 2, 3, 4'],['Dread card / fear tile','−1 / −2']]],
+  ['line','Cards score as printed.']]},
+ {id:'example',title:'One discovery',blocks:[
+  ['example',example,'You have 4 compasses and an arrowhead.'],
+  ['step','Pay 3 compasses and a Jeep. Your explorer finds Fern Steps.'],
+  ['step','Sun Idol: 1 tablet. Then 1 coin, 1 tablet and a card.'],
+  ['step','Ash Jaguar wakes. Next turn pay 1 compass and your arrowhead.'],
+  ['line','Idol 3 and guardian 5: <b>8 points</b>.']]},
+ {id:'setup',title:'Setting up',blocks:[
+  ['row',pawn,'Two explorers','Each player has two.'],
+  ['row',card('dread'),'Your deck','Patron Letter and Trail Notes, two of each, and 2 Dread cards. You hold 5.'],
+  ['row',res('coin'),'Start goods','Who starts is drawn. First: 2 coins. Second: 1 coin, 1 compass. Third: 2 coins, 1 compass. Fourth: 1 coin, 2 compasses.'],
+  ['row',idol('idol-owl'),'Shrines','Four, all empty: 10 points at the start.'],
+  ['line','Hidden places wait with their idols face up.']]},
+ {id:'far',title:'The far shore',blocks:[
+  ['line','The island\'s second side: pick it under <b>Rivals and island</b> on the title. Other trips and another climb.'],
+  ['line','Step 4 costs an idol not in a shrine. The magnifier rescues a lost explorer: a helper, tired this round.'],
+  ['line','Magnifier steps 6 and 7 give a Dread card. On 7, pick an extra.'],
+  ['table',[['','Steps 1 to 7'],['Magnifier','1, 2, 3, 4, 5, 10, 15'],['Notebook','0, 3, 4, 5, 8, 12, 15']]],
+  ['line','Temple tiles: a compass and 2 tablets, a jewel, or a coin and arrowhead.']]},
+ {id:'many',title:'More or fewer players',blocks:[
+  ['row',site('c-spring'),'3 and 4 players','Camps get a second space for two Boots: two camps with 3, all five with 4.'],
+  ['heading','Alone'],
+  ['line','You are second. A rival crew plays 10 tiles a round, one after each of your main actions. 5 block a place. 5 discover, climb, hunt and buy.'],
+  ['line','Its level, 0 to 5, is the number of <b>bold</b> tiles: they buy the best card and still act in round 5. An arrow on the next tile settles every tie.']]},
+ {id:'about',title:'About this version',blocks:[
+  ['line','Names, words and pictures are ours.'],
+  ['line','Cards, places, guardians, idols and helpers do what the published ones do, at the same price and for the same points.'],
+  ['line','Expansions are not included.'],
+  ['note','<b>All cards</b>, in Settings, shows every card, guardian and place.']]}];
+GXR.init({key:'vinegrave',title:'Rules',pages:PAGES,drawer:'rulesd',
+  colors:{paper:'#fff8e8',ink:'#3a2a1c',soft:'#5c4a3a',line:'#e6d3a8',head:'#24493a',headInk:'#fff3d6',go:'#f2bb3b',goInk:'#3a2a1c',tile:'#f6e6bd'}});
+})();

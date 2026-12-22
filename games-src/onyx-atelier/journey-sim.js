@@ -1,5 +1,5 @@
 // How hard is each stop of the journey? A sensible beginner (YOU) plays every stop of campaign.json on Easy, Medium and Hard against the rival's skill.
-//   node journey-sim.js [games=200]         the table, and FAIL if a target is missed (the targets are in JOURNEY.md)
+//   node journey-sim.js [games=200] [- stops] the table, and FAIL if a target is missed (the targets are in JOURNEY.md)
 //   node journey-sim.js 200 fit [stops]     win rate over a ladder of rival skills, and the skills that meet the targets (for campaign.json)
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads'), os = require('os');
 const YOU = .55;   // a sensible beginner: sees the good plans and a rival about to win, but two turns in five plays a so-so plan
@@ -24,7 +24,7 @@ else {
         const s = aim(i).map(a => { if (a >= y[0]) return LADDER[0]; for (let j = 1; j < y.length; j++) if (y[j] <= a) return +(LADDER[j - 1] + (LADDER[j] - LADDER[j - 1]) * (y[j - 1] - a) / (y[j - 1] - y[j] || 1)).toFixed(2); return 1; });
         console.log(name + LADDER.map((k, j) => k + ':' + y[j].toFixed(0)).join(' ') + '  aim ' + aim(i).map(Math.round) + '  FIT ' + c.id + ' ' + JSON.stringify(s)); return; }
       const w = [0, 1, 2].map(k => at(i, k)), off = [];
-      if (c.act === 1 && (w[1] < 68 || w[1] > 87)) off.push('first region 70-85'); if (i === C.length - 1 && (w[1] < 33 || w[1] > 47)) off.push('last boss 35-45'); if (last != null && Math.abs(last - w[1]) > 12) off.push('step ' + (w[1] - last).toFixed(0)); if (w[0] < w[1] + 5 || w[2] > w[1] - 5) off.push('levels too close');
+      if (c.act === 1 && (w[1] < 68 || w[1] > 87)) off.push('first region 70-85'); if (i === C.length - 1 && (w[1] < 33 || w[1] > 47)) off.push('last boss 35-45'); if (last != null && pick.includes(i - 1) && Math.abs(last - w[1]) > 12) off.push('step ' + (w[1] - last).toFixed(0)); if (w[0] < w[1] + 5 || w[2] > w[1] - 5) off.push('levels too close');
       last = w[1]; bad += off.length; console.log('| ' + (i + 1) + ' | ' + c.title + ' | ' + w.map(x => x.toFixed(0) + ' %').join(' | ') + ' | ' + (out[i + '/1'][1] / N).toFixed(0) + ' |' + (off.length ? '  <- ' + off.join(', ') : '')); });
     if (!fit) console.log(bad ? 'FAIL ' + bad : 'PASS'); process.exit(bad && !fit ? 1 : 0); };
   for (let k = 0; k < (+process.env.W || os.cpus().length); k++) { const w = new Worker(__filename), next = () => { const j = jobs.shift(); if (j) w.postMessage(j); };

@@ -26,7 +26,7 @@ function newGame(mode, o) {
   const seed = UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0;
   const js = o.camp ? o.camp.setup : {}, quick = !UI.camp && !o.camp && (mode === 'vs' || mode === 'hot' || mode === 'ai'), third = np === 2 && !!(quick ? opt.dummy : js.dummy);   // the two printed variants (setup options)
   if (third && UI.chefs) UI.chefs = UI.chefs.concat([1, 2, 3, 4].find(c => !UI.chefs.includes(c)));
-  G = o.G || KK.newGame({ players: np, seed, names, ai, alt: quick ? !!opt.alt : js.alt, dummy: third, house: js.house, skill: js.skill, twist: o.twist || null, deals: mode === 'first' && FG.stage < 4 ? KK.FIRST.deals(seed) : null });
+  G = o.G || KK.newGame({ players: np, seed, names, ai, alt: quick ? !!opt.alt : js.alt, soy: (quick || mode === 'net') && soyWanted(), dummy: third, house: js.house, skill: js.skill, twist: o.twist || null, deals: mode === 'first' && FG.stage < 4 ? KK.FIRST.deals(seed) : null });
   lsSet('kk_seen', '1'); UI.news = null; UI.tip = null; UI.chg = UI.again = null; Object.assign(UI, { started: true, mode, cfg: { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null }, holder: -1, sel: [], twin: false, pop: null, cards: [], fz: null, busy: false, rec: null, over: null, enter: 'deal', land: null, focus: 0, overShown: false, evN: G.evN });
   UI.coach = { level: mode === 'guided' ? 'full' : (UI.coach.level === 'full' && UI.coach.keep ? 'full' : UI.coach.userOff ? 'off' : 'light'), seen: {}, turn: '', keep: UI.coach.keep, userOff: UI.coach.userOff };
   if (mode === 'guided') UI.coach.level = 'full';
@@ -40,7 +40,9 @@ function schedule() {
   if (!G || !UI.started) return;
   if (G.phase === 'over') return;
   try { autoSave(); } catch (e) { }
+  if (G.soy && !lsGet('kk_x1seen') && viewSeat() >= 0 && G.players[viewSeat()].hand.some(id => tkey(id) === 'soy')) { lsSet('kk_x1seen', '1'); toast('A Dipping Bowl: at the end of the round it scores 4 if your counter has the most colours. The dots show each dish’s colour.'); }
   if (UI.busy) return;
+  if (window.GXR && GXR.isOpen()) return;   // rivals wait while the rules book is open
   if (isClient()) { try { coachCheck(); } catch (e) { } return; }
   if (UI.cards.length && !NET.on) return;
   const ai = KK.pending(G).filter(s => G.players[s].ai);

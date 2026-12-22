@@ -5,7 +5,7 @@
 var WHM = (function () {
   'use strict';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  var COL = ['#2f66ab', '#b83e2c', '#8a6410', '#3f7a33'], line = '';
+  var COL = ['#2f6ca3', '#b93d2a', '#8a5c08', '#2f7642'], line = '';
   var UNI = { u1: 'Hand limit 5, 1 rep.', u2: '2 science', u3: '1 science, 2 rep.' };
   function icon(k) { var u = window.WHART && WHART.icon(k); if (!u) return null; var i = el('img', 'whm-ic'); i.src = u; i.alt = ''; return i; }
   function iname(k) { return (window.WH_NAMES && WH_NAMES.icons && WH_NAMES.icons[k]) || k; }
@@ -54,7 +54,7 @@ var WHM = (function () {
         var it = el('span', 'whm-items');
         if (t[0] === 'rep') it.appendChild(el('span', '', '+2'));
         if (t[0] === 'zoo') ['afr', 'ame', 'asi', 'aus', 'eur'].forEach(function (k) { it.appendChild(el('span', 'whm-zoo' + (G.zoosAv.indexOf(k) < 0 ? ' whm-gone' : ''), iname(k))); });
-        if (t[0] === 'uni') D.unis.forEach(function (u) { var z = el('span', 'whm-uni' + (G.unisAv.indexOf(u.id) < 0 ? ' whm-gone' : ''), UNI[u.id]); it.appendChild(z); });
+        if (t[0] === 'uni') D.unis.concat(D.sea.schools.filter(function (u) { return G.unisAv.indexOf(u.id) >= 0; })).forEach(function (u) { var z = el('span', 'whm-uni' + (G.unisAv.indexOf(u.id) < 0 ? ' whm-gone' : ''), UNI[u.id] || u.name); it.appendChild(z); });
         if (t[0] === 'proj') it.appendChild(el('span', '', 'see below'));
         x.appendChild(it); h.appendChild(x);
       });

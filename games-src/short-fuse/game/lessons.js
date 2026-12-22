@@ -20,8 +20,8 @@
     return o;
   }
   function mission() {
-    if (!MISSIONS[68]) { MISSIONS[68] = Object.assign({}, MISSIONS[1], { n: 68, nm: 'Practice bomb', text: 'A tiny practice bomb: three crew, a few wires.', pl: [3], blue: 3, red: null, yel: null, eq: { n: 0 }, rules: [], info: 'std', tok: 'num', audio: false, timer: null }); BRIEFS[68] = 'A tiny practice bomb.'; L.mine = true; }
-    return MISSIONS[68];
+    if (!MISSIONS[98]) { MISSIONS[98] = Object.assign({}, MISSIONS[1], { n: 98, nm: 'Practice bomb', text: 'A tiny practice bomb: three crew, a few wires.', pl: [3], blue: 3, red: null, yel: null, eq: { n: 0 }, rules: [], info: 'std', tok: 'num', audio: false, timer: null }); BRIEFS[98] = 'A tiny practice bomb.'; L.mine = true; }
+    return MISSIONS[98];
   }
   // build one position: sp = {me:[..], s1:[..], s2:[..], dial, eq, real}
   function stack(sp) {
@@ -29,7 +29,7 @@
     var M = mission();
     UI.tut = false; UI.coach = null; kitReset(); clearTimeout(UI.aiT); UI.aiT = null; UI.rt = false; UI.started = false; UI.sel = null; UI.prev = null; UI.holder = -1; UI.offSeat = null; UI.campDone = 0; UI.campShown = 0; UI.wwk = null; UI.pause = false; UI.camp = null; UI.brief = null; UI.aiNotBefore = 0; UI.lastPrompt = null; UI.ghost = { info: 0, turn: 0 };
     UI.started = true;
-    newGame({ np: 3, mission: 68, seats: ['human', 'ai', 'ai'], level: 'easy', names: DEFNAMES.slice(0, 3), realtime: false, captain: 0, seed: 7 });
+    newGame({ np: 3, mission: 98, seats: ['human', 'ai', 'ai'], level: 'easy', names: DEFNAMES.slice(0, 3), realtime: false, captain: 0, seed: 7 });
     var used = {}, tot = { Y: 0 }, red = [], yel = [];
     var stands = [sp.me, sp.s1 || [], sp.s2 || []].map(function (a, i) {
       var ws = a.map(function (s) { return parse(s, used); });
@@ -46,7 +46,7 @@
     ['ch_captain', 'ch_base1', 'ch_base2'].forEach(function (c, i) { G.seats[i].ch = c; G.seats[i].chUsed = 0; });
     lg('Practice bomb: you, Teal and Plum. You are the foreman.', 'big');
     L.real = !!sp.real;
-    if (sp.real) infoSetup(MISSIONS[68]);
+    if (sp.real) infoSetup(MISSIONS[98]);
     later('beginPlay'); flow(); UI.holder = 0; UI.prev = snap(); refresh();
     return new Promise(function (r) { var t0 = Date.now(); (function w() { var ok = false; try { ok = sp.real ? (G.q && G.q.who === 0) : (decider() === 0 && G.step === 'act' && UI.V && UI.V.legal); } catch (e) { } if (ok || Date.now() - t0 > 8000) setTimeout(r, 500); else setTimeout(w, 80); })(); });
   }
@@ -139,7 +139,7 @@
   function leave() {
     if (!G || !UI.started || !L.on) return;
     L.on = 0; UI.started = false; clearTimeout(UI.aiT); UI.aiT = null; UI.sel = null; UI.V = null;
-    if (L.mine) { delete MISSIONS[68]; delete BRIEFS[68]; L.mine = false; }
+    if (L.mine) { delete MISSIONS[98]; delete BRIEFS[98]; L.mine = false; }
     G = null; try { GXH.hide(); } catch (e) { }
     ['over', 'cover'].forEach(function (id) { var e = document.getElementById(id); if (e) { e.hidden = true; e._s = ''; } });
     ['crew', 'mine', 'gear', 'tray', 'fuse', 'track', 'cutc', 'clk'].forEach(function (id) { var e = document.getElementById(id); if (e) { e._s = null; e.innerHTML = ''; } });

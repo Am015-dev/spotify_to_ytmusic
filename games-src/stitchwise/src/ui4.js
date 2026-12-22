@@ -4,7 +4,7 @@ function tutOn() { return typeof GXT !== 'undefined' && GXT.active() && UI.tutor
 function tutAct(x) { if (!tutOn()) return true; var ev = x.what === 'drop' || x.what === 'rot' || x.what === 'flip'; return GXT.act(Object.assign({ type: ev ? 'event' : 'tap' }, x)); }
 function tq(sel) { return function () { return $(sel); }; }
 window.GXCOACH = { running: false, explained: [], done: false };   // qa-bot / tests: the coached first game's state
-function coachSkipToMap() { try { if (typeof GXT !== 'undefined' && GXT.markDone) GXT.markDone(TUT_GAME); } catch (e) { } UI.seq++; clearTimeout(UI.tm.ai); UI.coach = null; UI.prologue = false; GXCOACH.running = false; G = null; UI.started = false; try { localStorage.removeItem('sw_save'); } catch (e) { } showStart(); if (typeof GXC !== 'undefined') GXC.open(); }
+function coachSkipToMap() { try { if (typeof GXT !== 'undefined' && GXT.markDone) GXT.markDone(TUT_GAME); } catch (e) { } UI.seq++; clearTimeout(UI.tm.ai); UI.coach = null; UI.prologue = false; GXCOACH.running = false; G = null; UI.started = false; try { localStorage.removeItem('sw_save'); } catch (e) { } showStart(); JYS.map(); }
 function PRO() { return ((window.CAMPAIGN || {}).story || {}).prologue || {}; }
 // ---------- coach: the rest of the tutorial game (chapters 2-4). Aunt Wren notices each rule the first time it happens; the player keeps playing for real.
 function coachData() { return (window.CAMPAIGN || {}).story || {}; }
@@ -56,35 +56,7 @@ function coachFinal(ban, w, A, B) { // the judging: the tutorial's climax line o
 }
 function tutLeave() { UI.seq++; clearTimeout(UI.tm.ai); UI.tutorial = false; UI.tutAi = false; UI.started = false; UI.busy = 0; UI.sel = -1; try { GXH.hide(); } catch (e) { } G = null; $$('.flt,.coin').forEach(function (e) { e.remove(); }); }
 // ---------- story
-function storyOpen() { if (typeof GXC === 'undefined') return; GXC.open(); }   // Story opens the story; the lesson has its own lit button beside it
-function campLine() { try { if (typeof GXC === 'undefined' || !window.CAMPAIGN) return ''; var p = GXC.progress(), ch = window.CAMPAIGN.chapters, n = ch.filter(function (c) { return p.ch[c.id] && p.ch[c.id].beaten; }).length; return n ? n + ' of ' + ch.length + ' stages done' : ''; } catch (e) { return ''; } }
-function campStart(def) {
-  var op = def.opponent || {}; $('#start').hidden = true; UI.lvl = op.aiLevel || 'normal'; var g = newGame('story', { camp: def, lvl: UI.lvl, seed: def.setup && def.setup.seed != null ? def.setup.seed : null, first: 0 });
-  return g;
-}
-
-// Story result: our own best score per stage (the shared kit keeps only stars), and the totals + tie-break line the kit screen lacks
-function campBest(g) { try { var id = UI.camp.id, b = JSON.parse(localStorage.getItem('sw_best') || '{}'), n = swScore(g, 0).total; if (b[id] == null || n > b[id]) b[id] = n; localStorage.setItem('sw_best', JSON.stringify(b)); } catch (e) { } }
-function campResultNote(g) {
-  try { GXH.hide(); setTimeout(function () { try { GXH.hide(); } catch (e) { } }, 700); } catch (e) { }
-  var box = $('.gxc-res'); if (!box) return; var a = swScore(g, 0), b = swScore(g, 1), w = swWinner(g), best = null; try { best = (JSON.parse(localStorage.getItem('sw_best') || '{}'))[UI.camp.id]; } catch (e) { }
-  var n = h('div.rvnote', h('div.rvsc', h('span', 'You'), h('b', String(a.total)), h('span.dash', '–'), h('b', String(b.total)), h('span', nameOf(1))));
-  if (a.total === b.total) n.appendChild(h('div.rvtb', w === 0 ? 'Tied on points. You reached the end first, so you win the tie-break.' : 'Tied on points. ' + nameOf(w) + ' reached the end first and wins the tie-break, so this is a loss.'));
-  else if (w !== 0) n.appendChild(h('div.rvtb', 'Lost by ' + (b.total - a.total) + ' point' + (b.total - a.total === 1 ? '' : 's') + '.'));
-  else n.appendChild(h('div.rvtb', 'Won by ' + (a.total - b.total) + ' point' + (a.total - b.total === 1 ? '' : 's') + '.'));
-  if (w !== 0) n.appendChild(h('div.rvtb', 'Stars are only earned on a win.'));
-  try { var cc = (window.CAMPAIGN.chapters || []).filter(function (c) { return c.id === UI.camp.id; })[0], cast = window.CAMPAIGN.cast || {}; if (w !== 0 && cc && cc.outroLose) cc.outroLose.forEach(function (l) { n.appendChild(h('div.rvtb.wren', (cast[l.who] ? cast[l.who].name : l.who) + ': ' + l.text)); }); } catch (e) { }
-  if (best != null) n.appendChild(h('div.rvtb', 'Your best here: ' + best));
-  var h2 = $('h2', box); if (h2 && h2.nextSibling) box.insertBefore(n, h2.nextSibling); else box.appendChild(n);
-}
-function campInit() {
-  if (typeof GXC === 'undefined' || !window.CAMPAIGN) return;
-  var mapOpen = GXC.open; GXC.open = function () { var r = mapOpen.apply(GXC, arguments); setTimeout(function () { var e = $('.gxc'); if (e) artBg(e, 'bg-map'); }, 60); return r; };
-  GXC.init({ game: 'stitchwise', data: window.CAMPAIGN,
-    portrait: function (who, size, c) { var stem = c && c.portrait ? c.portrait.replace(/\.webp$/, '') : null; if (stem && artHas(stem)) { var i = artImg(stem); if (i) { i.style.width = i.style.height = size + 'px'; i.style.borderRadius = '50%'; i.style.objectFit = 'cover'; return i; } } return null; },
-    startChapter: campStart, isWon: function (g) { return swWinner(g) === 0 && (!UI.camp || UI.camp.goal.type !== 'custom' || metrics(g).empty <= 6 || UI.camp.id !== 'c9') && (UI.camp && UI.camp.goal.type === 'score' ? metrics(g).score >= UI.camp.goal.value : true); }, metrics: metrics,
-    onExit: function () { UI.camp = null; G = null; UI.started = false; showStart(); }, scores: function (g) { return [swScore(g, 0).total, swScore(g, 1).total]; }, seats: function () { return [{ name: 'You', me: true }, { name: UI.names[1], ai: UI.lvl }]; } });
-}
+function storyOpen() { JYS.map(); }
 // ---------- help bulb: suggests the computer's best move for you, with the why
 function hlpPhase() { if (!G || G.over || UI.busy || !UI.started || !isHuman(swWho(G)) || (UI.camp ? false : false)) return null; return G.pend ? 'leather' : UI.sel >= 0 ? 'place' : 'choose'; }
 function whatDo() { var sg = hlpSuggest(); if (!sg) return; var t = sg.target && sg.target(); if (t) { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); } var dt = $('#detail'); if (dt) dt.textContent = 'Try this: ' + sg.why; }
@@ -120,7 +92,7 @@ function boot() {
   try { var gs = GX.show; GX.show = function () { try { GXH.hide(); } catch (e) { } return gs.apply(GX, arguments); }; } catch (e) { }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.querySelector('.gx-app.gx-dock-min') && G && UI.started) { try { GX.showDock(); } catch (x) { } } });
   try { var gr = GXT.running, gs2 = GXT.state; GXT.running = function () { return gr.apply(GXT, arguments) || !!(UI.coach && G && !G.over); }; GXT.state = function () { return gr.apply(GXT, arguments) ? gs2.apply(GXT, arguments) : null; }; } catch (e) { } // W470: the coached Learn game counts as a running tutorial for test drivers
-  buildMenu(); buildRules(); buildPatchList(); bindQuilt(); campInit(); hlpInit(); musInit(); try { if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) GX.offline({ sw: '../sw.js', scope: '../' }); } catch (e) { }
+  buildMenu(); buildPatchList(); bindQuilt(); hlpInit(); musInit(); try { if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) GX.offline({ sw: '../sw.js', scope: '../' }); } catch (e) { }
   try { GNS.achievements('stitchwise', [{ id: 'win', name: 'First ribbon', how: 'Win a game.', test: function (r) { return r.won; } }, { id: 'tidy', name: 'Not a gap', how: 'Finish a game with at most 3 empty squares.', test: function (r, st, raw) { return r.won && raw && raw.scores && raw.scores[0] > 20; } }]); } catch (e) { }
   var rf = function () { if (G && UI.started) render(); }; try { var bk = ''; GX.onResize(function (w, hh) { var k = w + 'x' + hh; if (k !== bk && G && UI.started) { bk = k; render(); } }); } catch (e) { } if (typeof GXV !== 'undefined') GXV.watch(function () { rf(); }); else window.addEventListener('resize', rf);
   if (window.GXS && GXS.on) return; // scenarios build their own state
@@ -237,7 +209,7 @@ function t2Final() { // end scoring, walked through with the real numbers
 }
 function t2Real() {
   var pro = UI.prologue; t2Clear(); try { localStorage.setItem('sw_seen', '1'); if (typeof GXT !== 'undefined' && GXT.markDone) GXT.markDone(TUT_GAME); } catch (e) { }
-  UI.prologue = false; if (pro && typeof GXC !== 'undefined') { G = null; UI.started = false; showStart(); GXC.open(); return; }
+  UI.prologue = false; if (pro) { G = null; UI.started = false; showStart(); JYS.map(); return; }
   UI.lvl = 'easy'; newGame('vs', { lvl: 'easy', first: 0 });
 }
 

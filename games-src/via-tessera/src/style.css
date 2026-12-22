@@ -46,7 +46,9 @@ button[hidden], [hidden] { display: none !important; }
 .pi { flex: none; overflow: visible; stroke: var(--cream); stroke-width: 18; } .pi.p0 { fill: var(--p0); } .pi.p1 { fill: var(--p1); } .pi.p2 { fill: var(--p2); } .pi.p3 { fill: var(--p3); } .pi.p4 { fill: var(--p4); } .pi .mark { stroke: none; fill: #fff; } .pi.p3 .mark { fill: var(--ink); }
 /* 3 to 5 players on a phone: one narrow mat each, points first; a tap opens the rest */
 @media (max-width: 899px) { body.many .strips { grid-template-columns: repeat(var(--np), minmax(0, 1fr)); gap: 4px; } body.many .strip { grid-template-columns: 22px 1fr; gap: 0 3px; padding: 3px 5px; } body.many .strip .pi { width: 22px; height: 22px; } body.many .strip .nm { grid-column: 1 / 3; grid-row: 2; } body.many .strip .sc { text-align: right; } body.many .strip .sc::after { content: ''; } body.many .strip .cnt { display: none; } }
-.seg.pick { align-items: center; } .seg.pick span { flex: 1.4; font-weight: 700; padding-left: 6px; } .tinfo { margin: 4px 0 8px !important; } .lnk { border: 0; background: none; padding: 10px 4px; margin: -10px 0; color: var(--terra2); font-weight: 700; text-decoration: underline; }
+.seg.pick { align-items: center; } .seg.pick span { flex: 1.4; font-weight: 700; padding-left: 6px; } 
+.bxs { display: grid; gap: 8px; margin-bottom: 10px; } .bx { display: block; width: 100%; min-height: 48px; padding: 8px 12px; text-align: left; font: inherit; color: inherit; background: none; border: 2px solid var(--line, #b79a6b); border-radius: 10px; } .bx b, .bx span { display: block; } .bx[aria-checked="true"] { border-color: var(--terra2); background: rgba(168, 69, 31, .1); }
+.tinfo { margin: 4px 0 8px !important; } .lnk { border: 0; background: none; padding: 10px 4px; margin: -10px 0; color: var(--terra2); font-weight: 700; text-decoration: underline; }
 .mc .note .pi { width: 18px; height: 18px; vertical-align: -3px; }
 
 /* table tabs: words, not mystery icons */
@@ -172,7 +174,7 @@ body.rivalturn .prow { background: #d9ebe4; }
 .sc-table { width: 100%; border-collapse: collapse; font-size: 16px; } .sc-table th, .sc-table td { padding: 5px 4px; border-bottom: 1px solid var(--vein); text-align: right; vertical-align: top; } .sc-table th:first-child, .sc-table td:first-child { text-align: left; } .sc-table td + td, .sc-table th + th { white-space: nowrap; width: 22%; }
 .sc-table tr.tot td { font-weight: 700; font-size: 20px; border: 0; } .sc-table .gi { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; } .sc-table .gi .ic { width: 22px; height: 22px; color: var(--terra2); } .sc-table .pad { visibility: hidden; }
 .rules h3, .ph { font: 700 18px var(--serif); color: var(--terra2); margin: 14px 0 4px; } .rules p, .rules li { line-height: 1.4; } .rules ul, .rules ol { padding-left: 22px; margin: 4px 0 8px; } .rules ul.rls { list-style: none; padding: 0; }
-.rules .rl { display: flex; gap: 10px; margin: 8px 0; } .rules .ri { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--grout); color: var(--gold); display: grid; place-items: center; } .rules .rl .ic, .rules p .ic { vertical-align: -4px; } .rules .g { width: 22px; height: 22px; margin: 0 1px; } .rules .g .ic { vertical-align: 0; }
+.rules p .ic { vertical-align: -4px; } .rules .g { width: 22px; height: 22px; margin: 0 1px; } .rules .g .ic { vertical-align: 0; }
 .ref { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--vein); } .ref .t b { display: block; }
 .pfacts { display: flex; flex-wrap: wrap; gap: 4px 14px; } .pfacts b { font-size: 20px; } .pgoods { display: flex; gap: 12px; padding: 8px 0; font-weight: 700; } .pg { display: inline-flex; align-items: center; gap: 4px; } .pg .g { width: 28px; height: 28px; }
 #drawer.tabbed .panel { width: min(760px, 100%); height: min(680px, 100%); display: flex; flex-direction: column; }
@@ -328,3 +330,15 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 #drawer .panel:has(.gx-menu,#mback) h2{font-size:24px}#drawer .panel:has(.gx-menu,#mback){width:min(560px,100%)}
 @media (min-width:1024px){#drawer .panel :is(p,li){font-size:max(18px,1em)}}#drawer .panel :is(p,li,small){max-width:29em}
 @media (min-width:1024px){#drawer .panel p.small{font-size:18px}}@media (max-width:1023px){#drawer .panel p.small{font-size:16px}}
+/* the rules book (rules.js) shows real card faces, at one fixed size whatever the screen */
+#gxr#gxr .cd { width: 84px; height: 112px; text-align: center; } #gxr#gxr .cd .nm { height: 24px; font-size: 15px; line-height: 23px; color: #fff; } #gxr#gxr .cd .nm.food { color: #2a1c12; }
+#gxr#gxr .cd .art { width: 40px; height: 40px; margin: auto; } #gxr#gxr .cd .does { font-size: 13px; line-height: 15px; color: #3b2416; } #gxr#gxr .cd .god { width: 26px; height: 26px; margin-bottom: 3px; color: #f0c04e; } #gxr#gxr .cd .god .ic { width: 18px; height: 18px; }
+/* forum tiles: square stone tiles, blue stays, green is used once */
+.g.salt { background: #f4f1ea; color: #2b2018; box-shadow: inset 0 0 0 1.5px #8d7a5c; }
+.ft { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; gap: 2px; width: 92px; min-height: 92px; padding: 5px 4px; font: inherit; font-size: 13px; line-height: 1.1; text-align: center; color: #2a1c12; background: #f3ead6; border: 4px double #3a6ea5; border-radius: 6px; box-shadow: 0 2px 0 rgba(40, 25, 10, .35); }
+.ft.green { border-color: #4f7d3a; } .ft b { font-size: 13px; } .ft .ic { width: 28px; height: 28px; fill: #7a4a2a; } .ft.glow { outline: 3px solid #f0c04e; }
+.fts { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; justify-items: center; margin-bottom: 10px; } .fo { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; max-width: 150px; } .fo.no .ft { opacity: .55; }
+@media (max-width: 599px) { .fts { grid-template-columns: 1fr 1fr; } }
+.frow { display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; } .frow .t b { display: block; }
+.choice.many { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; max-height: 46vh; overflow-y: auto; }
+@media (max-width: 599px) { body.hasforum .hud-r #lesb { display: none; } body.hassalt #store { --tok: 23px; } body.hassalt .storebtn { padding: 0 3px; font-size: 15px; } body.hassalt .coins { font-size: 17px; gap: 1px; } body.hassalt .sl { gap: 1px; } }

@@ -25,6 +25,13 @@ const PROP={mist:()=>[[14,84],[70,92],[132,86]].map(q=>B([[q[0]-26,q[1]+8,1],[q[
   whisper:()=>[B([[72,14],[100,6],[128,14],[130,34],[108,44],[100,56,1],[92,44],[70,34]],C.ivory,{h:2.4}),[86,100,114].map(x=>E(x,26,3.6,3.6,C.ink,flat))],web,
   wings:()=>[X.man('shade',100,112,.4)],coins:()=>[[60,103,4],[94,108,2],[34,109,1]].map(q=>[...Array(q[2])].map((_,i)=>E(q[0]+i%2*2,q[1]-i*8,23,8,i%2?C.gold:C.butter,{h:1.8}))),
   rampart:()=>Zm(-14,-73,0,.95,X.wall(X.WAY.au,0,240,96)),whip:()=>L('M150 66Q122 18 86 40T54 70',C.bark,4,{h:1.4}),ladder:()=>[[40,118],[62,121]].map(q=>[L(`M${q[0]} ${q[1]}L${q[0]+34} ${q[1]-84}`,C.kraft,4.6,{h:1.6})]).concat([0,1,2,3,4].map(i=>L(`M${45+i*6} ${105-i*16}L${69+i*6} ${108-i*16}`,C.kraft,3.6,{h:1.2})))};
+Object.assign(PROP,{   /* props some scenes name that were never cut: the eagle, the walking tree, stones in a ring, keys, the bear, peaks, the basin */
+  eagle:()=>X.man('lead-eagles',100,104,.44),tree:()=>[shade(100,114,30,6,.4),X.man('lead-wood',100,114,.5)],
+  ring:()=>[[46,104,13],[72,92,10],[128,92,10],[154,104,13]].map(q=>B([[q[0]-q[2]*.6,q[1]+8,1],[q[0]-q[2]*.5,q[1]-q[2]],[q[0],q[1]-q[2]*1.6],[q[0]+q[2]*.6,q[1]-q[2]*.8],[q[0]+q[2]*.7,q[1]+8,1]],C.grey,{h:2.2})),
+  keys:()=>[[124,30,C.gold,15],[164,38,C.steel,12]].map(q=>[E(q[0],q[1],q[3],q[3],q[2],{h:2.4}),E(q[0],q[1],q[3]*.5,q[3]*.5,'#5d3d2a',{h:0}),P([[q[0]-3,q[1]+q[3]-2],[q[0]+3,q[1]+q[3]-2],[q[0]+3,q[1]+66],[q[0]-3,q[1]+66]],q[2],{h:1.8}),P([[q[0],q[1]+50],[q[0]+17,q[1]+50],[q[0]+17,q[1]+57],[q[0],q[1]+57]],q[2],{h:1.6}),P([[q[0],q[1]+34],[q[0]+13,q[1]+34],[q[0]+13,q[1]+41],[q[0],q[1]+41]],q[2],{h:1.6})]),
+  bear:()=>[[74,126].map(x=>E(x,34,11,11,C.wood,{h:2.4})),B([[52,122,1],[50,84],[68,58],[74,34],[100,26],[126,34],[132,58],[150,84],[148,122,1]],C.wood,{f:[100,26,100,122],h:3}),E(100,66,18,14,C.sand,{h:1.6}),P([[91,59],[109,59],[100,69]],C.ink,{h:.8}),L('M90 74Q100 82 110 74',C.bark,2.6),[84,116].map(x=>E(x,50,3.6,4,C.ink,flat))],
+  peaks:()=>[[[-8,106],[38,26],[84,106]],[[52,106],[104,16],[156,106]],[[112,106],[164,38],[214,106]]].map(q=>[P(q,'#8a8794',{f:[q[1][0],q[1][1],q[1][0]+6,106],h:2.8}),P([[q[1][0],q[1][1]],[q[1][0]+13,q[1][1]+22],[q[1][0]+4,q[1][1]+18],[q[1][0]-2,q[1][1]+26],[q[1][0]-12,q[1][1]+21]],'#fffaf0',{h:1.2})]),
+  basin:()=>[P([[92,98],[116,98],[126,118],[82,118]],C.grey,{h:2.4}),B([[60,74,1],[148,74,1],[134,96],[104,102],[74,96]],C.steel,{h:3}),E(104,74,44,10,'#cfe8f0',{h:1.4}),E(104,74,22,4,'#79b9c0',{h:.4})]});
 const icon=(n,x,y,z,c)=>root.ICONS&&ICONS[n]?(n==='volcano'?[G(x-S.furnace.w*z/360,y-z*.42,0,Zm(0,0,0,z/180,S.furnace.l()))]:[/^(lantern|lamp)$/.test(n)&&z>50?glow(x,y,z*.9,'#ffb13d',.8):[],Zm(x-z/2,y-z/2,0,z/512,D(ICONS[n],c,{h:n==='eye'?20:36}))]):[];
 const nat=c=>({'#3f6b3a':'gr','#1f4f9a':'au','#7a1e1e':'pt','#444':'va'}[c]||'au'),tint={'#120d0b':C.night,'#1d2f5a':C.navy,'#6a2f7a':C.purple};
 X.cardArt=(t,bow)=>({w:200,h:120,flat:1,seed:t.length,l:()=>{const p=t.split('|'),r=rng(t.length*131+7),o=[(STAGE[p[0]]||STAGE.day)(r)];p.slice(1).forEach(q=>{const k=q[0],a=q.slice(2).split(' '),x=+a[1],y=+a[2],z=+a[3],c=a[4]||C.brown;
@@ -35,6 +42,9 @@ X.cardArt=(t,bow)=>({w:200,h:120,flat:1,seed:t.length,l:()=>{const p=t.split('|'
   o.push({fn:g=>{const w=g.canvas.width,h=g.canvas.height,v=g.createRadialGradient(w*.3,h*.1,0,w*.45,h*.4,w*.75);v.addColorStop(0,'rgba(255,240,200,.14)');v.addColorStop(.5,'rgba(255,240,200,0)');v.addColorStop(1,'rgba(24,8,44,.36)');g.fillStyle=v;g.fillRect(0,0,w,h)}});return o}});
 const ids=Object.keys(CARDSCENES).filter(id=>CARDSCENES[id]&&CARDART[id]==='scene-'+id);ids.forEach(id=>X.def('c-'+id,()=>X.cardArt(CARDSCENES[id],/archer/i.test(CARD[id].n||CARD[id].t||'')&&'bow'),2.4));
 /* a card asks for its picture by address: the address changes to the new one as soon as that is cut */
+/* who asks for a picture that is not cut yet gets a plain sheet and moves that picture to the front of the queue: never the old drawing for a moment */
+const cut={},SHEET='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><path d="M0 0h200v120H0z" fill="#dcc08e"/><path d="M0 74q50-14 100 0t100 0v46H0z" fill="#b98a58"/></svg>');
+ids.forEach(id=>Object.defineProperty(CARDIMG,'scene-'+id,{configurable:true,enumerable:true,get:()=>cut[id]||X.need('c-'+id)||SHEET,set:u=>{cut[id]=u}}));
 X.whenCut=(k,u)=>{if(!k.startsWith('c-'))return;const id=k.slice(2);CARDIMG['scene-'+id]=u;document.querySelectorAll('[data-c="'+id+'"] > i').forEach(e=>{e.style.backgroundImage='url('+u+')'})};X.cardIds=ids;
 const before=X.pre;X.pre=()=>{before();ids.forEach(id=>X.url('c-'+id))};
 })(typeof window!=='undefined'?window:globalThis);

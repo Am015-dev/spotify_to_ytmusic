@@ -1,13 +1,19 @@
 // ---------- the ways in and out: title, new game, menu, settings, result. Closing any of them leads back to the running game. ----------
 const wbtn=(a,l,c,x)=>`<button type="button" class="btn ${c||''}" data-ui="${a}" ${x||''}>${l}</button>`;
 const backBtn=()=>G&&!G.over?wbtn('close','Back to the game','go'):'';
+const EXN=[['promos','Three more djinns','promo cards'],['artisans','The Crafters','a sixth tribe, items, tents and mountains'],['thieves','Cutpurses','hire them at a Shrine, send them at your rivals'],['sultan','Wonder Cities','wish cards that pay, cities that score together, a lake']];
+const need5=o=>o.np===5&&!o.ex.artisans;   // five players need a box that adds tiles
+const exText=ex=>EXN.filter(([k])=>ex[k]).map(x=>x[1].replace(/^The |^Three/,m=>m.toLowerCase())).join(', ');
+const exRows=(o,small)=>EXN.map(([k,n,x])=>{const must=k==='sultan'&&need5(o);return `<label class="chk"><input type="checkbox" data-ex="${k}" ${o.ex[k]||must?'checked':''} ${must?'disabled':''}><span><b>${n}</b>${small?'':' '+x}</span></label>`}).join('');
+function keepSetup(){const o=UI.setup;try{localStorage.setItem('soq_table',JSON.stringify({np:o.np,seats:o.seats,lv:o.lv,ex:o.ex}))}catch(e){}}
+function recallSetup(){try{const o=JSON.parse(localStorage.getItem('soq_table'));if(o&&o.ex&&o.np>=2&&o.np<=5&&Array.isArray(o.seats)&&o.seats.length===5&&Array.isArray(o.lv)&&o.lv.length===5){UI.setup.np=o.np;UI.setup.seats=o.seats;UI.setup.lv=o.lv;for(const [k] of EXN)UI.setup.ex[k]=!!o.ex[k]}}catch(e){}}
 function startHtml(){const run=savedGame();return `<div class="mbox start"><div class="lamp3d" id="lamp3d"></div><h1>Sands of Qamar</h1><p>You and a rival lead the desert tribes across the sands. Claim land, keep people, summon djinns. Most points win.</p>
   <div class="acts">${run?wbtn('continue','Continue the game','go'):''}${wbtn('play',run?'Play a new game':'Play',run?'':'go')}${wbtn('learn','Learn')}${wbtn('journey','Journey')}</div>
-  <div class="small2">${wbtn('setup','More players, expansions, online','quiet')}${wbtn('drawer','Settings','quiet','data-v="setd"')}</div></div>`}
+  <div class="small2">${wbtn('setup','More players, expansions, online','quiet')}${wbtn('drawer','Settings','quiet','data-v="setd"')}</div>${exText(UI.setup.ex)?`<p class="exon">Your own table: ${UI.setup.np} players with ${exText(UI.setup.ex)}. ${wbtn('start','Play it','quiet')}</p>`:''}</div>`}
 function setupHtml(){const o=UI.setup;const seg=(a,L)=>`<div class="seg">${L.map(([v,l,on])=>`<button type="button" class="${on?'on':''}" ${a}="${v}" aria-pressed="${!!on}">${l}</button>`).join('')}</div>`;
   return `<div class="mbox setup"><h2>New game</h2><h3>Players</h3>${seg('data-np',[2,3,4,5].map(n=>[n,n,o.np===n]))}
   <div class="seats">${Array.from({length:o.np},(_,i)=>`<div class="seatrow">${pic('token-camel-'+i)}${seg(`data-seat-set="${i}" data-v`,[['human','Person',o.seats[i]==='human'],['ai','Computer',o.seats[i]==='ai']])}${o.seats[i]==='ai'?seg(`data-lv="${i}" data-v`,['easy','normal','hard'].map(v=>[v,v[0].toUpperCase()+v.slice(1),o.lv[i]===v])):''}</div>`).join('')}</div>
-  <h3>Expansions</h3><div class="exs">${[['artisans','The Crafters','a sixth tribe, items and mountains'],['sultan','Wonder Cities','cities that score together, a lake'],['thieves','Cutpurses','hire them to take from rivals'],['promos','Three more djinns','']].map(([k,n,x])=>`<label class="chk"><input type="checkbox" data-ex="${k}" ${o.ex[k]||(k==='sultan'&&o.np===5)?'checked':''} ${k==='sultan'&&o.np===5?'disabled':''}><span><b>${n}</b>${x?' '+x:''}</span></label>`).join('')}</div>
+  <h3>Expansions</h3><div class="exs">${exRows(o)}</div>
   <div class="acts">${wbtn('start','Start','go')}${wbtn('title','Back')}</div>${onlineBlock()}</div>`}
 const SCN=[['tiles','Tiles'],['palms','Palms'],['palaces','Palaces'],['coins','Coins'],['goods','Goods'],['djinns','Djinns'],['advisors','Advisors'],['sages','Sages'],['crafters','Crafters'],['items','Items'],['cities','Wonder Cities'],['total','Total']];
 function scoreTable(){const R=G.over.scores,ks=SCN.filter(([k])=>R.some(r=>r.s[k]));return `<table class="score"><thead><tr><th></th>${R.map(r=>`<th>${face(P(r.p))}<br>${esc(P(r.p).nm)}</th>`).join('')}</tr></thead><tbody>${ks.map(([k,n])=>`<tr class="s-${k}"><th>${n}</th>${R.map(r=>`<td class="${r.s[k]===Math.max(...R.map(x=>x.s[k]))&&r.s[k]?'best':''}">${r.s[k]}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
@@ -15,25 +21,25 @@ function decided(){const w=G.over.scores[0],l=G.over.scores[1];if(!l)return '';c
 function overHtml(){if(JR.on&&G.jst)return jEndCard();const mp=viewP(),won=mp&&G.over.win.includes(mp.i),multi=G.pl.filter(p=>p.human).length!==1;
   return `<div class="mbox over"><img class="endart" src="media/${won||multi?'end-win':'end-lose'}.webp" alt=""><h2>${multi?esc(G.winText):won?(G.over.win.length>1?'You share the win!':'You win!'):`You lose. ${esc(G.winner)} wins.`}</h2><p>${decided()}</p>${scoreTable()}<div class="acts">${online()?wbtn('lobby','Back to the lobby','go'):wbtn('again2','Play again','go')+wbtn('same','Same table again')+wbtn('title','Title')}${wbtn('close','Look at the table','quiet')}</div></div>`}
 function chooseHtml(){const q=G.q;if(!q||!me()){UI.modal=null;return ''}
-  return `<div class="mbox"><h2>${esc(q.title)}</h2>${q.kind==='horn'?`<p class="hrow" aria-label="The row now">${G.market.map(r=>pic('good-'+r)).join('')}</p>`:''}${q.cards?`<div class="djs">${q.cards.map((k,i)=>djCard(k,{a:'disabled',btn:`<div class="pay">${doBtn({act:'q',i},'Keep this one','go')}</div>`})).join('')}</div>`:`<div class="optl">${q.opts.map((o,i)=>doBtn({act:'q',i},(o.d&&o.d.drawn?pic('item-'+o.d.drawn[o.d.keep]):o.h==='ring'?pic('item-'+o.d.k):o.h==='horn'?pic('good-'+o.d.r):'')+`<span>${esc(o.l)}</span>`)).join('')}</div>`}<div class="acts">${wbtn('close','Look at the table first','quiet')}</div></div>`}
-const MODALS={start:startHtml,setup:setupHtml,over:overHtml,lobby:()=>lobbyHtml(),journey:()=>jMapHtml(),jcamp:()=>jCampHtml(),jtro:()=>jTroHtml(),choose:chooseHtml,jstart:()=>''};
+  return `<div class="mbox"><h2>${esc(q.title)}</h2>${q.kind==='horn'?`<p class="hrow" aria-label="The row now">${G.market.map(r=>pic('good-'+r)).join('')}</p>`:''}${q.cards?`<div class="djs">${q.cards.map((k,i)=>djCard(k,{a:'disabled',btn:`<div class="pay">${doBtn({act:'q',i},q.verb||'Keep this one','go')}</div>`})).join('')}</div>`:`<div class="optl">${q.opts.map((o,i)=>doBtn({act:'q',i},(o.d&&o.d.g?pic(o.d.g.kind==='item'?'item-'+o.d.g.k:'good-'+o.d.g.r):o.d&&o.d.drawn?pic('item-'+o.d.drawn[o.d.keep]):o.h==='ring'?pic('item-'+o.d.k):o.h==='horn'?pic('good-'+o.d.r):'')+`<span>${esc(o.l)}</span>`)).join('')}</div>`}<div class="acts">${wbtn('close','Look at the table first','quiet')}</div></div>`}
+const MODALS={start:startHtml,setup:setupHtml,over:overHtml,lobby:()=>lobbyHtml(),journey:()=>'',choose:chooseHtml};
 function renderModal(){const m=$('#modal');if(!G&&!UI.modal)UI.modal='start';const f=MODALS[UI.modal],h=f?f():'';m.dataset.k=UI.modal||'';if(m._h!==h){const y=m.scrollTop,k=m.dataset.was===UI.modal;m.innerHTML=h;m._h=h;m.dataset.was=UI.modal||'';if(k)m.scrollTop=y;if(h&&UI.modal==='start'&&typeof m3Show==='function')m3Show($('#lamp3d'),'lamp',160)}m.hidden=!h;
-  document.body.classList.toggle('modal',!!h);const a=$('#app');if(a)a.inert=!!h}
+  document.body.classList.toggle('modal',!!h);const a=$('#app');if(a)a.inert=!!h||UI.modal==='journey'}
 function closeModal(){UI.modal=null;render();if(G){schedule()}}
-function fillMenu(){$('#menubody').innerHTML=`${wbtn('drawer','Continue','go','data-v=""')}${wbtn('drawer','Rules','','data-v="rulesd"')}${wbtn('drawer','Cards and pieces','','data-v="refd"')}${wbtn('drawer','Settings','','data-v="setd"')}${wbtn('drawer','What happened so far','','data-v="logd"')}${wbtn('leave',JR.on?'Leave to the title':'Title and new game')}`}
+function fillMenu(){$('#menubody').innerHTML=`${wbtn('drawer','Continue','go','data-v=""')}${wbtn('drawer','Rules','','data-v="rulesd"')}${wbtn('drawer','Cards and pieces','','data-v="refd"')}${wbtn('drawer','Settings','','data-v="setd"')}${wbtn('drawer','What happened so far','','data-v="logd"')}${wbtn('leave',JR.on?'Leave to the title':'Title and new game')}${G&&!JR.on&&exText(G.ex)?`<p class="exon">On this table: ${exText(G.ex)}.</p>`:''}`}
 const segS=(a,L)=>`<div class="seg">${L.map(([v,l,on])=>`<button type="button" class="${on?'on':''}" data-ui="${a}" data-v="${v}" aria-pressed="${!!on}">${l}</button>`).join('')}</div>`;
 function fillSettings(){$('#setbody').innerHTML=`<h3>Rival’s pace</h3>${segS('speed',[[.6,'Slow',UI.speed===.6],[1,'Calm',UI.speed===1],[2.5,'Fast',UI.speed===2.5]])}<h3>Sound</h3>${segS('snd',[[1,'On',SND.on],[0,'Off',!SND.on]])}<h3>Music</h3>${segS('mus',[[1,'On',SND.music],[0,'Off',!SND.music]])}<div class="acts">${wbtn('drawer','Choose the music','','data-v="musicd"')}${wbtn('drawer',G&&!G.over?'Back to the game':'Done','go','data-v=""')}</div>`}
 function fillLog(){$('#logbody').innerHTML=G?`<ol class="log">${G.log.slice(0,120).map(l=>l.c==='round'||l.c==='turn'?`<li class="hd">${esc(l.t.replace(/—/g,'').trim())}</li>`:`<li>${esc(l.t)}</li>`).join('')}</ol>`:''}
 function fillRef(){const ex=G?G.ex:UI.setup.ex;$('#refbody').innerHTML=`<h3>Tribes</h3><div class="ref">${TRIBES.map(c=>`<p>${pawn(c)}<span><b>${MPLUR[c]}</b> ${MHELP[c]}</span></p>`).join('')}</div><h3>Tiles</h3><div class="ref">${Object.keys(TILEDEF).map(k=>`<p><img src="media/tile-${k}.webp" alt=""><span><b>${TILEDEF[k].n}</b> ${TILEDEF[k].x}</span></p>`).join('')}</div><h3>All djinns</h3><div class="djs">${DJINNS.map(d=>djCard(d.k)).join('')}</div>
-  <h3>Goods</h3><div class="ref">${Object.keys(RNAME).map(r=>`<p>${pic('good-'+r)}<span><b>${RNAME[r]}</b> ${RESOURCE_COUNT[r]} cards</span></p>`).join('')}</div><h3>Items of the Crafters</h3><div class="ref">${Object.keys(ITEMS).map(k=>`<p>${pic('item-'+k)}<span><b>${ITEMS[k].n}</b> ${ITEMS[k].x}</span></p>`).join('')}</div><h3>Cutpurses</h3><div class="ref">${Object.keys(THIEVES).map(k=>`<p>${pic('thief-'+k)}<span><b>${THIEVES[k].n}</b> ${THIEVES[k].x}</span></p>`).join('')}</div><h3>The pieces</h3><div class="ref m3" id="ref3d"></div>`;if(typeof m3Gallery==='function')m3Gallery($('#ref3d'))}
+  <h3>Goods</h3><div class="ref">${Object.keys(RNAME).map(r=>`<p>${pic('good-'+r)}<span><b>${RNAME[r]}</b> ${RESOURCE_COUNT[r]} cards</span></p>`).join('')}</div><h3>Items of the Crafters</h3><div class="ref">${Object.keys(ITEMS).map(k=>`<p>${pic('item-'+k)}<span><b>${ITEMS[k].n}</b> ${ITEMS[k].x}</span></p>`).join('')}</div><h3>Cutpurses</h3><div class="ref">${Object.keys(THIEVES).map(k=>`<p>${pic('thief-'+k)}<span><b>${THIEVES[k].n}</b> ${THIEVES[k].x}</span></p>`).join('')}</div><h3>Wish cards of the Wonder Cities</h3><div class="wcs">${Object.keys(WISHES).map(k=>wishCard(k,WISHES[k].art?'<small>Only with the Crafters</small>':'')).join('')}</div><h3>The pieces</h3><div class="ref m3" id="ref3d"></div>`;if(typeof m3Gallery==='function')m3Gallery($('#ref3d'))}
 function menuDo(a,v){switch(a){
   case 'drawer':if(!v)return GX.close();return GX.show(v);
   case 'continue':return loadSaved();
-  case 'play':UI.setup.np=2;return beginGame({seats:['human','ai'],lv:['normal','normal'],ex:{}});
+  case 'play':return beginGame({seats:['human','ai'],lv:['normal','normal'],ex:{}});
   case 'learn':return learnStart();
-  case 'journey':case 'map':GX.close();JR.reg=JR.on&&JR.st?JR.st.region:JR.reg;JR.sel=null;UI.modal='journey';return render();
+  case 'journey':case 'map':GX.close();return jOpen();
   case 'setup':UI.modal='setup';return render();
-  case 'start':return beginGame();
+  case 'start':keepSetup();return beginGame();
   case 'title':UI.modal='start';return render();
   case 'leave':GX.close();if(online())return netLeave();save();UI.modal='start';return render();
   case 'close':return closeModal();
@@ -42,10 +48,10 @@ function menuDo(a,v){switch(a){
   case 'speed':UI.speed=+v;try{localStorage.setItem('soq_speed',v)}catch(e){}return fillSettings();
   case 'snd':if((v==='1')!==SND.on)toggleSound();return fillSettings();
   case 'mus':if((v==='1')!==SND.music)toggleMusic();return fillSettings()}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-np],[data-seat-set],[data-lv]');if(!b)return;const d=b.dataset,o=UI.setup;if(d.np)o.np=+d.np;else if(d.seatSet)o.seats[+d.seatSet]=d.v;else o.lv[+d.lv]=d.v;render()});
-document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ex)UI.setup.ex[e.target.dataset.ex]=e.target.checked});
-function boot(){try{UI.speed=+localStorage.getItem('soq_speed')||1}catch(e){}
-  GX.init({key:'soq'});GX.noKeys=false;GX.onShow=id=>{({menud:fillMenu,setd:fillSettings,logd:fillLog,refd:fillRef,rulesd:()=>{$('#rulesbody').innerHTML=RULES_HTML},musicd:()=>{$('#musicbody')._sig=null;renderMusic()}}[id]||(()=>{}))()};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-np],[data-seat-set],[data-lv]');if(!b)return;const d=b.dataset,o=UI.setup;if(d.np)o.np=+d.np;else if(d.seatSet)o.seats[+d.seatSet]=d.v;else o.lv[+d.lv]=d.v;keepSetup();render()});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ex){UI.setup.ex[e.target.dataset.ex]=e.target.checked;keepSetup();render()}});
+function boot(){recallSetup();try{UI.speed=+localStorage.getItem('soq_speed')||1}catch(e){}
+  GX.init({key:'soq'});GX.noKeys=false;GX.onShow=id=>{({menud:fillMenu,setd:fillSettings,logd:fillLog,refd:fillRef,musicd:()=>{$('#musicbody')._sig=null;renderMusic()}}[id]||(()=>{}))()};
   const c=GX.close;GX.close=function(){const was=GX.open;c.apply(GX,arguments);if(was&&G){schedule();autoStep()}};
   addEventListener('resize',()=>{UI.lkey=null;if(G)render()});if(window.GXV)GXV.watch(()=>{if(G){UI.lkey=null;render()}});
   // pictures of the table come first, in small groups, so nothing pops in during a turn

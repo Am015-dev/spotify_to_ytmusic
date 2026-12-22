@@ -37,7 +37,8 @@ Structure, costs and numbers follow them; names, words and pictures are ours. `l
 | Deck | never shuffled inside a round | played cards came back when it ran out | as real |
 | Fear | 19 cards, -1, one Boot; tile -2 | same | same |
 | Tie | first in the temple, then the higher climb | same | same |
-| Alone | crew of 10 tiles, 5 block by goods, 5 act, level 0 to 5 bold ones | own deck of 8 | as real; which rounds wake a guardian is partly ours |
+| Alone | crew of 10 tiles, 5 block by goods, 5 act, level 0 to 5 bold ones; an arrow on the next tile settles ties; the Discover tile says level and guardian for each round | own deck of 8 | as real, read from the printed tiles on 22 Dec, late: ruins in rounds 1 to 3 (was 1 and 2), guardians in 1 and 3 (calm) or 2 and 4 (bold), all six levels on the title |
+| Who starts | the table decides | the person | drawn in a normal game; the first game, the lessons and the journey still start with the person |
 
 ## Cards, places, guardians, idols, extras: read one by one, 22 Dec, night
 - Source: the public table-top data files (price, points, trip signs of all 75 cards) and the open card pictures they link to, all sharp enough to read. Nothing was copied but

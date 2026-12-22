@@ -63,6 +63,12 @@ var ART = (function () {
   // animal cube: a wooden block with the animal printed on it
   function cube(kind, cx, cy, r, col, f) { var w = r, x = cx - w / 2, y = cy - w * .62, t = w * .16;
     return '<rect x="' + n1(x) + '" y="' + n1(y + t) + '" width="' + n1(w) + '" height="' + n1(w) + '" rx="' + n1(w * .16) + '" fill="#7a4d22"/><rect x="' + n1(x) + '" y="' + n1(y) + '" width="' + n1(w) + '" height="' + n1(w) + '" rx="' + n1(w * .16) + '" fill="' + (col || '#ffe3b3') + '" stroke="#7a4d22" stroke-width="' + n1(w * .05) + '"/>' + animal(kind, cx, y + w / 2, w * .82, '#3a2513', f); }
-  var api = { SETS: SETS, setSkin: setSkin, badge: badge, C: C, NAME: NAME, defs: defs, hexPts: hexPts, terrain: terrain, topY: topY, token: token, animal: animal, cube: cube, mark: mark };
+  // side D: cracks in a hex that has no water next to it; side C: the pit in the middle
+  function cracks(cx, cy, r) { var q = Math.round(cx / r / 1.5 + cy / r) % 3, sx = q === 1 ? -1 : 1, sy = q === 2 ? -1 : 1, P = function (x, y) { return n1(cx + sx * x * r) + ',' + n1(cy + sy * y * r); }; return '<path class="crk" d="M' + P(-.62, -.4) + ' L' + P(-.38, -.26) + ' L' + P(-.42, -.02) + ' L' + P(-.2, .14) + ' M' + P(-.38, -.26) + ' L' + P(-.12, -.4) + ' L' + P(-.06, -.66) + ' M' + P(.6, .3) + ' L' + P(.34, .2) + ' L' + P(.2, .42) + ' L' + P(.28, .68) + ' M' + P(.34, .2) + ' L' + P(.4, -.1) + '"/>'; }
+  function pit(cx, cy, r) { return '<g class="pit"><polygon points="' + hexPts(cx, cy, r + 2) + '" fill="#8d6844"/><ellipse cx="' + n1(cx) + '" cy="' + n1(cy) + '" rx="' + n1(r * .72) + '" ry="' + n1(r * .62) + '" fill="#4e3522"/><ellipse cx="' + n1(cx) + '" cy="' + n1(cy + r * .1) + '" rx="' + n1(r * .58) + '" ry="' + n1(r * .44) + '" fill="#38251a"/></g>'; }
+  // refuges: a blue ring under the stack (gold once finished) and the stack drawn alone
+  function refRing(cx, cy, r, done) { return '<polygon class="refr' + (done ? ' done' : '') + '" points="' + hexPts(cx, cy, done ? r - 1 : r - 4) + '"/>'; }
+  function pileIcon(st, f, big) { return defs(f) + (big ? terrain(st, 30, 34, 24, f, true) : terrain(st, 12, 16, 12, f, true)); }
+  var api = { refRing: refRing, pileIcon: pileIcon, cracks: cracks, pit: pit, SETS: SETS, setSkin: setSkin, badge: badge, C: C, NAME: NAME, defs: defs, hexPts: hexPts, terrain: terrain, topY: topY, token: token, animal: animal, cube: cube, mark: mark };
   return api;
 })();

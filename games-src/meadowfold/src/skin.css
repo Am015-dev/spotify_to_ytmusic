@@ -90,7 +90,6 @@ button{font:inherit;color:inherit}
 .gx-drawer-body{font-size:15px;line-height:1.4}
 .gx-drawer-body h3{margin:14px 0 4px;font-size:17px}
 .gx-drawer-body ul,.gx-drawer-body ol{padding-left:20px;margin:4px 0}
-.allc{display:flex;flex-wrap:wrap;gap:6px}
 .bigc .bigtop{display:flex;gap:10px;align-items:center}
 .bigc .bigtop svg{width:60px;height:60px;flex:0 0 auto}
 .bigc h3{margin:0}
@@ -651,8 +650,8 @@ html:not(.mf-play) #rail{visibility:hidden}   /* nothing to open before a game s
 html:has(.gx-drawer.on) .gxst-q{visibility:hidden}
 @media (min-width:760px){html:has(.gx-drawer.on) #rail{visibility:hidden}}   /* the sheet covers the right rail on wide screens: hide it instead of leaving covered buttons */
 /* fix2 D5: menu tab chips wrap instead of squeezing/overflowing ("Accessibility") */
-#setd .gx-set-nav,#rulesd .gx-set-nav{flex-wrap:wrap;overflow:visible;row-gap:6px}
-#setd .gx-chip,#rulesd .gx-chip{flex:0 0 auto;white-space:nowrap}
+#setd .gx-set-nav{flex-wrap:wrap;overflow:visible;row-gap:6px}
+#setd .gx-chip{flex:0 0 auto;white-space:nowrap}
 /* fix2 D5: PC text floor 16px in the side panels (scoring ladders, tabs, notes) and the small notes in the menu / totals */
 @media (min-width:1024px){
   .pp :is(.tab,.tab em,h3,p,em,b,.sl,.sd,.lad,.lad b,th,td,.endbox,.small){font-size:16px!important}
@@ -852,3 +851,20 @@ html body .gxst-q.gxst-qfix{display:none}
   html body .gxst-card.gxst-picker .gxst-say{font-size:18px}
   html body .gxst-card.gxst-picker .gxst-n{width:34px;height:34px;font-size:17px}
 }
+
+/* ===== the extra boxes (boxes.js) ===== */
+.setup .xh{margin:10px 0 0;font-size:16px;grid-column:1/-1;border-top:2px dashed #e2d1b6;padding-top:8px}
+#map .hx.dry .cell,.mini .hx.dry .cell,.pvmap .hx.dry .cell{fill:#cbb391;stroke:#a98c66}
+#map .hx.dry.glow .cell{fill:#e6cf9a}
+.crk{fill:none;stroke:#7d6040;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.acard.box3{border-top:5px solid #c9793a!important}
+.acard.tile{background:#e6f1f7!important;border-top:5px solid #3f7fb0!important}
+.track.rf{display:flex;align-items:center;justify-content:center;gap:3px;font-size:16px}
+.track.rf b{font-size:17px;margin-right:2px}.dot{width:24px;height:26px;flex:0 0 auto}
+.refr{fill:#cfe4f2;stroke:#2f6f9f;stroke-width:4;stroke-dasharray:7 5}.refr.done{fill:#ffe9a0;stroke:#d79a12;stroke-width:7;stroke-dasharray:none}
+#map .hx.refg .ring{stroke:#1f6fb0!important;stroke-width:6!important;stroke-dasharray:9 5}
+#strip .shead.four .tab{padding-left:5px;padding-right:5px;font-size:15px;min-width:0}
+.rfs{list-style:none;margin:10px 0;padding:0;display:flex;gap:6px}.rfs li{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #e2d1b6;border-radius:12px;padding:6px 4px;flex:1 1 0;min-width:0;max-width:96px;font-size:14px}
+.rfs li.on{background:#dff0d6;border-color:#6f9143}.rfs i{font-style:normal;font-weight:700}.rfs .dot{width:38px;height:42px}
+.acard.ekc{background:#e3f6f3!important;border-top:5px solid #2b9a8f!important}
+.track.ek{display:flex;align-items:center;justify-content:center;gap:3px;font-size:15px;white-space:nowrap}.track.ek .slot i{color:#2b9a8f}

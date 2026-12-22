@@ -11,7 +11,7 @@
     window.aiMove = function () { var r = Math.random; Math.random = own; try { return f.apply(this, arguments); } finally { Math.random = r; } }; };
   // you against one rival, everything skipped to your first bid (bid) or your first walk
   function table(seed, walk) {
-    try { GX.close(); GXSE.close(); } catch (e) { } hideInfo(); setSeed(seed); calmRival(seed); beginGame({ seats: ['human', 'ai'], lv: ['normal', 'normal'], ex: {} }); DEFSEED = null;
+    try { GX.close(); jShut(); } catch (e) { } hideInfo(); setSeed(seed); calmRival(seed); beginGame({ seats: ['human', 'ai'], lv: ['normal', 'normal'], ex: {} }); DEFSEED = null;
     return GXS.wait(function () { if (!me()) { UI.skip = true; UI.rest = 0; kick(); return false; } if (walk && G.phase === 'bid') { var v = validMoves(); go(v[v.length - 1]); return false; } return true; }, 20000).then(function () { return idle(500); });
   }
   GXS.boardOpen = function () { if (booted()) return table(5, true); };
@@ -32,23 +32,23 @@
     checks: [{ kind: 'text', sel: '#djinns .dj h3', re: /\S/, name: 'name', minPx: 16 }, { kind: 'text', sel: '#djinns .dj p', re: /\S/, name: 'power in a sentence', minPx: 16 }, { kind: 'text', sel: '#djinns .dj .vp', re: /\d/, name: 'points', minPx: 16 },
       fn('all on the screen', function () { return $$('#djinns .dj').every(inView) || 'a card is cut'; }), { kind: 'tap', sel: '#djinns .djp', name: 'touch a djinn: the full card', state: function () { return UI.info; }, expect: function (a, b) { return (!a && !!b) || 'nothing opened'; } }] });
   GXS.add({ id: 'sq-help', name: 'Rules', ask: 'Can you read the rules?', seed: 8, when: booted, group: 'Windows', setup: function () { return table(8, true).then(function () { GX.show('rulesd'); return idle(500); }); },
-    checks: [{ kind: 'text', sel: '#rulesbody h3', re: /\S/, name: 'a heading' }, { kind: 'tap', sel: '#rulesd .gx-x', name: 'close leads back to the game', state: function () { return GX.open + '|' + G.step; }, expect: function (a, b) { return b === 'null|move' || 'now ' + b; } }] });
+    checks: [{ kind: 'text', sel: '#gxr h2', re: /\S/, name: 'a heading' }, { kind: 'tap', sel: '#gxr .gxr-x', name: 'close leads back to the game', state: function () { return GXR.isOpen() + '|' + G.step; }, expect: function (a, b) { return b === 'false|move' || 'now ' + b; } }] });
   [['end-win', true, /You win/], ['end-lose', false, /You lose/]].forEach(function (e) {
     GXS.add({ id: e[0], name: e[1] ? 'Result: you win' : 'Result: you lose', ask: 'Is it clear who won and why?', seed: 11, when: booted, group: 'Windows',
       setup: function () { return table(11).then(function () { G.pl[e[1] ? 0 : 1].coins += 200; finish(); render(); return GXS.wait(function () { return UI.modal === 'over'; }, 8000); }).then(function () { return idle(300); }); },
       checks: [{ kind: 'text', sel: '#modal .over h2', re: e[2], name: 'who won' }, fn('both totals', function () { var t = $('#modal .over').textContent; return G.pl.every(function (p) { return t.indexOf(String(scoreOf(p).total)) >= 0; }) || 'a total is missing'; }),
         fn('the box is on the screen', function () { return inView($('#modal .over')) || $('#modal').scrollHeight > innerHeight || 'cut'; }), { kind: 'tap', sel: '#modal [data-ui=again2]', name: 'Play again', state: function () { return UI.modal; }, expect: function (a, b) { return a !== b || 'nothing happened'; } }] }); });
-  // ---- the journey: start and end cards (shell/gx-stage-end.js) ----
-  var jEnd = function (id, you, riv, done, st) { return function () { hideInfo(); var s = jS(); for (var i = 1; i <= done; i++) s.stars[i] = st || 1; jPlay(id); GXSE.close(); UI.modal = null; G.pl[0].coins = you; for (var k = 1; k < G.np; k++) G.pl[k].coins = riv; finish(); render(); return GXS.wait(function () { return $('#gxse .gxse-acts'); }, 9000).then(function () { return idle(500); }); }; };
-  var jChecks = function (o) { return [{ kind: 'visible', sel: '#gxse .gxse-card', name: 'the result card' }, { kind: 'eq', name: 'lit stars = stars earned', a: function () { return $$('#gxse .gxse-stars li.on').length; }, b: function () { return o.stars; } },
-    { kind: 'text', sel: '#gxse .gxse-go', re: o.go, name: 'main button' }, fn('every star not earned says how', function () { return $$('#gxse .gxse-stars li.off').every(function (li) { return li.querySelector('small'); }) || 'one without'; }), fn('the card is on the screen', function () { return inView($('#gxse .gxse-card')) || 'cut'; })].concat(o.more || []); };
+  // ---- the journey: start and end cards (shell/gx-journey.js) ----
+  var jEnd = function (id, you, riv, done, st) { return function () { hideInfo(); var s = jS(); for (var i = 1; i <= done; i++) s.stars[i] = st || 1; jPlay(id); G.pl[0].coins = you; for (var k = 1; k < G.np; k++) G.pl[k].coins = riv; finish(); render(); return GXS.wait(function () { if (window.GXStory.now) GXStory.close(); return $('.gxj-row .gxj-go'); }, 9000).then(function () { return idle(500); }); }; };
+  var jChecks = function (o) { return [{ kind: 'visible', sel: '.gxj-card', name: 'the result card' }, { kind: 'text', sel: '.gxj-card', re: o.say, name: 'what was reached' }, { kind: 'text', sel: '.gxj-row .gxj-go', re: o.go, name: 'main button' },
+    fn('the card is on the screen', function () { return inView($('.gxj-card')) || 'cut'; })]; };
   var J = function (id, name, setup, o) { GXS.add({ id: id, name: name, ask: 'Is it clear what you reached and what comes next?', seed: 5, when: booted, group: 'Journey', setup: setup, checks: jChecks(o) }); };
-  J('sq-jend-win1', 'Journey: one star', jEnd(1, 60, 55, 0), { stars: 1, go: /next stage/i });
-  J('sq-jend-win3', 'Journey: three stars', jEnd(1, 100, 40, 0), { stars: 3, go: /next stage/i });
-  J('sq-jend-lose', 'Journey: lost', jEnd(3, 30, 60, 2), { stars: 0, go: /try again/i, more: [{ kind: 'text', sel: '#gxse .gxse-hint', re: /\w{4}/, name: 'a tip' }] });
-  J('sq-jend-locked', 'Journey: won, goal missed', jEnd(6, 100, 50, 5), { stars: 0, go: /try again/i, more: [{ kind: 'text', sel: '#gxse .gxse-hint', re: /missed the goal/i, name: 'what was missed' }] });
-  J('sq-jend-last', 'Journey: complete', jEnd(112, 150, 0, 111, 3), { stars: 3, go: /journey map/i });
+  J('sq-jend-win1', 'Journey: one star', jEnd(1, 60, 55, 0), { say: /Stop 1 done/, go: /stop 2/i });
+  J('sq-jend-win3', 'Journey: three stars', jEnd(1, 100, 40, 0), { say: /Stop 1 done/, go: /stop 2/i });
+  J('sq-jend-lose', 'Journey: lost', jEnd(6, 30, 60, 5), { say: /Not this time/, go: /try again/i });
+  J('sq-jend-locked', 'Journey: won, goal missed', jEnd(14, 100, 50, 13), { say: /not the goal/, go: /try again/i });
+  J('sq-jend-last', 'Journey: complete', jEnd(112, 150, 0, 111, 3), { say: /Stop 24 done/, go: /map/i });
   GXS.add({ id: 'sq-jstart', name: 'Journey: a stop with the whole table', ask: 'Is everything on the table at the first stop?', seed: 5, when: booted, group: 'Journey',
-    setup: function () { setSeed(5); jPlay(1); DEFSEED = null; GXSE.close(); UI.modal = null; refresh(); return GXS.wait(function () { if (me()) return true; UI.skip = true; UI.rest = 0; kick(); }, 9000).then(function () { return idle(500); }); },
-    checks: parts.concat([{ kind: 'tap', sel: '[data-ui=map]', name: 'Map keeps the game', state: function () { return UI.modal + '|' + !!(G && !G.over); }, expect: function (a, b) { return (b === 'journey|true' && $$('#modal button').some(function (x) { return /Back to the game/.test(x.textContent); })) || 'now ' + b; } }]) });
+    setup: function () { setSeed(5); jPlay(1); DEFSEED = null; jShut(); UI.modal = null; refresh(); return GXS.wait(function () { if (me()) return true; UI.skip = true; UI.rest = 0; kick(); }, 9000).then(function () { return idle(500); }); },
+    checks: parts.concat([{ kind: 'tap', sel: '[data-ui=map]', name: 'Map keeps the game', state: function () { return UI.modal + '|' + !!(G && !G.over); }, expect: function (a, b) { return (b === 'journey|true' && $$('.gxj-head button').some(function (x) { return /Back to the game/.test(x.textContent); })) || 'now ' + b; } }]) });
 })();

@@ -11,8 +11,8 @@ pre = 'window.VG_MUSIC=' + json.dumps(mus) + ';\n'
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'),
        'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(D, 'lessons.js'), 'gx-journey.js': SH('gx-journey.js'), 'gx-story.js': SH('gx-story.js'), 'gx-campaign.js': SH('gx-campaign.js'), 'campaign-data.js': None, 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
-       'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'pics.js': os.path.join(S, 'pics.js'), 'cast.js': os.path.join(S, 'cast.js'), 'place.js': os.path.join(S, 'place.js'), 'journey.js': os.path.join(S, 'journey.js'), 'ui.js': os.path.join(D, 'ui.js')}
-css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-campaign.css', 'gx-journey.css', 'gx-story.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css'))
+       'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'data-x4.js': os.path.join(S, 'data-x4.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'pics.js': os.path.join(S, 'pics.js'), 'cast.js': os.path.join(S, 'cast.js'), 'place.js': os.path.join(S, 'place.js'), 'journey.js': os.path.join(S, 'journey.js'), 'ui.js': os.path.join(D, 'ui.js'), 'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}
+css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-campaign.css', 'gx-journey.css', 'gx-story.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css')) + '\n' + rd(SH('gx-rules.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():

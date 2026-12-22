@@ -35,7 +35,7 @@ var WHT = (function () {
   }
   function sfx(n) { try { if (window.WHSFX) WHSFX.play(n); } catch (e) { } }
   function motion() { return !(window.WHART && WHART.motion && !WHART.motion()) && !window.WH_TURBO; }
-  var SEATC = ['#2f66ab', '#b83e2c', '#8a6410', '#3f7a33'];   // one colour per seat: ribbon, border, outline (white text reads on all four)
+  var SEATC = ['#2f6ca3', '#b93d2a', '#8a5c08', '#2f7642'];   // one colour per seat: ribbon, border, outline (white text reads on all four)
   function pcBig() { return !narrow() && innerHeight >= 520; }   // laptop: both parks lie on the table, the middle is always yours
   function narrow() { return innerWidth < 720 || (innerWidth < 1000 && innerHeight > innerWidth); }
   function nm(id) { return window.WHR ? WHR.nm(id) : id; }
@@ -46,7 +46,7 @@ var WHT = (function () {
   var POWER = { animals: 'Move animals into your pens', build: 'Build a pen up to slot size', cards: 'Draw new cards to play', assoc: 'Send a helper for a reward', sponsors: 'Play a sponsor or take money' };
   var POWERPH = { animals: 'Fill your pens', build: 'Build a pen', cards: 'Draw cards', assoc: 'Helper task', sponsors: 'Sponsor or cash' };
   var ACTIMG = { animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' };
-  var ACTCOL = { animals: '#c9772e', build: '#6f8f3a', cards: '#3d7fa8', assoc: '#8a5aa8', sponsors: '#b8475a' };
+  var ACTCOL = { animals: '#f2a03c', build: '#7fb85f', cards: '#5fa9d9', assoc: '#a58ad6', sponsors: '#ee8592' };
   var NUMW = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   var numw = function (n) { return NUMW[n] || String(n); };
 
@@ -57,7 +57,7 @@ var WHT = (function () {
     var c = (window.WH && WH.CARD[id]) || {}, ty = c.type || 'other';
     var e = el('div', 'wht-card wht-' + ty + ((c.name || '').length > 13 ? ' wht-long' : '')); e.setAttribute('data-k', 'c-' + id);
     var pic = el('div', 'wht-cpic'); var stem = ty === 'animal' ? 'a-' + id.slice(1) : ty === 'sponsor' ? 's-' + id.slice(1) : ty === 'project' ? 'p-' + id.slice(1) : null;
-    var im = stem && art(stem, null, function () { return typeIcon(ty); }), emo = (ty === 'animal' || ty === 'sponsor') && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); var es = el('span', 'wht-cemo'); es.setAttribute('data-e', emo); es.setAttribute('role', 'img'); es.setAttribute('aria-label', c.name || ''); pic.appendChild(es); } else pic.appendChild(typeIcon(ty));
+    var im = stem && art(stem, null, function () { return typeIcon(ty); }); if (im) pic.appendChild(im); else pic.appendChild(typeIcon(ty));
     var rq = window.WHR && WHR.reqChips(id, window.WHP && WHP.game(), window.WHP ? WHP.seat() : 0); if (rq) pic.appendChild(rq);
     e.appendChild(pic);
     var cn = c.name || nm(id); if (cn.split(/[\s]/).length > 2 || cn.length > 17) e.classList.add('wht-n3'); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
@@ -141,21 +141,21 @@ var WHT = (function () {
     var X = x - m, Y = y - m, Wd = w + 2 * m, Hd = h + m + mb, cx = X + Wd / 2;
     svg.setAttribute('viewBox', [X, Y, Wd, Hd].map(function (v) { return v.toFixed(1); }).join(' '));
     var g = sv('g', { class: 'wht-grounds', 'pointer-events': 'none' }), hw = Math.max(4, m * 0.45);
-    g.appendChild(sv('rect', { x: X, y: Y, width: Wd, height: Hd, rx: 10, fill: '#55803e' }));
-    g.appendChild(sv('rect', { x: X + hw, y: Y + hw, width: Wd - 2 * hw, height: Hd - 2 * hw, rx: 7, fill: '#dccaa0', stroke: '#b59f6e', 'stroke-width': 1 }));
+    g.appendChild(sv('rect', { x: X, y: Y, width: Wd, height: Hd, rx: 10, fill: '#86bf64' }));
+    g.appendChild(sv('rect', { x: X + hw, y: Y + hw, width: Wd - 2 * hw, height: Hd - 2 * hw, rx: 7, fill: '#fbe6bd' }));
     // bushes: same count and spacing on both sides, mirrored
-    var nTop = Math.max(4, Math.round(Wd / 34)), nSide = Math.max(4, Math.round(Hd / 34)), bush = function (bx, by) { g.appendChild(sv('circle', { cx: bx, cy: by + 0.8, r: hw * 0.62, fill: 'rgba(20,40,10,.35)' })); g.appendChild(sv('circle', { cx: bx, cy: by, r: hw * 0.6, fill: '#6f9e4c', stroke: '#3f6a2c', 'stroke-width': 0.8 })); };
+    var nTop = Math.max(4, Math.round(Wd / 34)), nSide = Math.max(4, Math.round(Hd / 34)), bush = function (bx, by) { g.appendChild(sv('circle', { cx: bx, cy: by + 0.8, r: hw * 0.62, fill: 'rgba(75,36,80,.16)' })); g.appendChild(sv('circle', { cx: bx, cy: by, r: hw * 0.78, fill: '#6fa552' })); };
     for (var i = 0; i <= nTop; i++) bush(X + hw / 2 + (Wd - hw) * i / nTop, Y + hw / 2);
     for (var j = 1; j < nSide; j++) { bush(X + hw / 2, Y + hw / 2 + (Hd - hw) * j / nSide); bush(X + Wd - hw / 2, Y + hw / 2 + (Hd - hw) * j / nSide); }
     var gw = Math.min(46, Wd * 0.16);   // the gate gap in the bottom hedge
     for (var k = 0; k <= nTop; k++) { var bx = X + hw / 2 + (Wd - hw) * k / nTop; if (Math.abs(bx - cx) > gw / 2 + hw * 0.6) bush(bx, Y + Hd - hw / 2); }
     // the path from the gate into the zoo, and the gate itself (two stone pillars and a wooden arch)
     var gy = Y + Hd - hw, py = y + h - 2;
-    g.appendChild(sv('rect', { x: cx - gw * 0.36, y: py, width: gw * 0.72, height: Y + Hd - py, fill: '#e6d6ae', stroke: '#b59f6e', 'stroke-width': 0.8, class: 'wht-gatepath' }));
+    g.appendChild(sv('rect', { x: cx - gw * 0.36, y: py, width: gw * 0.72, height: Y + Hd - py, fill: '#fdf0d4', class: 'wht-gatepath' }));
     var gate = sv('g', { class: 'wht-gate', 'data-gate': '1' });
-    [-1, 1].forEach(function (sd) { var px = cx + sd * gw / 2; gate.appendChild(sv('rect', { x: px - 4, y: gy - mb * 0.62, width: 8, height: mb * 0.62 + hw, rx: 1.5, fill: '#b9ab90', stroke: '#5e5442', 'stroke-width': 0.9 })); gate.appendChild(sv('rect', { x: px - 5, y: gy - mb * 0.62 - 3, width: 10, height: 3.5, rx: 1, fill: '#8c8069' })); });
-    gate.appendChild(sv('path', { d: 'M' + (cx - gw / 2) + ' ' + (gy - mb * 0.62) + ' Q' + cx + ' ' + (gy - mb * 1.05) + ' ' + (cx + gw / 2) + ' ' + (gy - mb * 0.62), stroke: '#6b4a22', 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round' }));
-    gate.appendChild(sv('circle', { cx: cx, cy: gy - mb * 0.86, r: Math.max(3.5, mb * 0.2), fill: '#f2c94c', stroke: '#6b4a22', 'stroke-width': 1 }));
+    [-1, 1].forEach(function (sd) { var px = cx + sd * gw / 2; gate.appendChild(sv('rect', { x: px - 4, y: gy - mb * 0.62, width: 8, height: mb * 0.62 + hw, rx: 1.5, fill: '#f3dcb0' })); gate.appendChild(sv('rect', { x: px - 5, y: gy - mb * 0.62 - 3, width: 10, height: 3.5, rx: 1, fill: '#e2684c' })); });
+    gate.appendChild(sv('path', { d: 'M' + (cx - gw / 2) + ' ' + (gy - mb * 0.62) + ' Q' + cx + ' ' + (gy - mb * 1.05) + ' ' + (cx + gw / 2) + ' ' + (gy - mb * 0.62), stroke: '#b98558', 'stroke-width': 3.6, fill: 'none', 'stroke-linecap': 'round' }));
+    gate.appendChild(sv('circle', { cx: cx, cy: gy - mb * 0.86, r: Math.max(3.5, mb * 0.2), fill: '#fffaf0', stroke: '#b98558', 'stroke-width': 1.4 }));
     g.appendChild(gate);
     svg.insertBefore(g, svg.querySelector('defs') ? svg.querySelector('defs').nextSibling : svg.firstChild);
     svg.setAttribute('data-gate', cx.toFixed(1) + ',' + (gy - 2).toFixed(1) + ',' + py.toFixed(1));
@@ -227,6 +227,7 @@ var WHT = (function () {
     if (k === 'animals') return WHP.noUse(k);
     return WHY[k] || 'That card cannot be played now';
   }
+  function lowFirst(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
   function say(t) { setNews(t, 2600, true); }   // a refusal or answer to your tap: always shown
   // review 8: a printed space answers a tap with what it is (the sentence line, <= 10 words)
   function spaceText(b) { var x = WHR.BONUS[b]; return x ? x[1] + ' space. Build over it: ' + x[2].charAt(0).toLowerCase() + x[2].slice(1) : ''; }
@@ -292,7 +293,7 @@ var WHT = (function () {
       var k = x.getAttribute('data-act'), U = WHP.ui();
       if (window.WHL && WHL.tapAct && WHL.tapAct(k)) { stop(); return; }
       if (U.act === k && P.primary) { stop(); sfx('slide'); P.primary.fn(); return; }
-      if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(why(G, k)); else say(WHP.state().ai ? 'Wait: it is the rival\'s turn' : 'Finish this step before another card'); return; }
+      if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(why(G, k)); else say(WHP.state().ai ? 'Wait: it is the rival\'s turn' : 'First: ' + lowFirst(caption(G, P, true, null, ''))); return; }
       sfx('slide'); return;   // play.js plays it (one tap) and re-renders
     }
     if ((x = t.closest('.wh-hex') || (t.closest('.wht-board svg') && nearHex(ev, P)))) {
@@ -694,6 +695,9 @@ var WHT = (function () {
     }
     if (k === 'income' || k === 'breakEnd') return 'Break: every zoo collects its income';
     if (k === 'animRep') return 'Bonus: take 1 reputation?';
+    if (k === 'twist') return 'Sea Wing: pick ' + (t.n > 1 ? '2 twists' : '1 more twist') + ' for your action cards';
+    if (k === 'again') return 'Double token: do ' + ACT[t.a] + ' again?';
+    if (k === 'target') return 'Two zoos tie: pick the one to take from';
     return /^(Bonus|Keep)/.test(P.prompt || '') ? P.prompt : fit(P.prompt || 'Tap a lit piece to continue');
   }
   function mineNow() { var G = WHP.game(), t = top(G); return !!(G && t && !G.over && !WHP.state().ai && !(G.seats[t.seat] && G.seats[t.seat].ai)); }
@@ -859,7 +863,7 @@ var WHT = (function () {
       var cl = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
       var sx = cl(gate.x, Math.max(cb0.l, hb.left) + T.width / 2, Math.min(cb0.r, hb.right) - T.width / 2), sy = cl(gate.y, Math.max(cb0.t, hb.top) + T.height / 2, Math.min(cb0.b, hb.bottom) - T.height / 2);
       var tx = T.left + T.width / 2, ty = T.top + T.height / 2, my = ty + (sy - ty) * 0.4;
-      var w = el('div', 'wht-walker'), u = window.WHART && WHART.card(id); if (u) w.style.backgroundImage = 'url("' + u + '")'; else if (window.WHART && WHART.emoji(id)) { w.textContent = WHART.emoji(id); w.style.fontSize = Math.round(T.height * 0.58) + 'px'; }
+      var w = el('div', 'wht-walker'), u = window.WHART && WHART.alone(id); if (u) w.style.backgroundImage = 'url("' + u + '")';
       w.style.width = T.width + 'px'; w.style.height = T.height + 'px'; w.style.left = (-T.width / 2) + 'px'; w.style.top = (-T.height / 2) + 'px'; w.setAttribute('data-walk', id);
       root.appendChild(w); sfx('step'); walkEnd = Math.max(walkEnd, Date.now() + 800 * slow);
       var tr = function (x, y, s) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s || 1) + ')'; };
@@ -938,7 +942,7 @@ var WHT = (function () {
     if (!starter(G)) return;
     var r = tg.getBoundingClientRect(); if (!r.width) return;
     g = el('div', 'wht-hand-ghost'); g.setAttribute('aria-hidden', 'true');
-    g.innerHTML = '<svg viewBox="0 0 40 48" width="40" height="48"><path d="M14 44c-4-5-9-11-10-15-1-3 2-5 4-3l4 4V8a3 3 0 016 0v14-4a3 3 0 016 0v4-2a3 3 0 016 0v3a3 3 0 016 0v9c0 8-4 13-9 17z" fill="#fffaf0" stroke="#2b2418" stroke-width="2" stroke-linejoin="round"/></svg>';
+    g.innerHTML = '<svg viewBox="0 0 40 48" width="40" height="48"><path d="M14 44c-4-5-9-11-10-15-1-3 2-5 4-3l4 4V8a3 3 0 016 0v14-4a3 3 0 016 0v4-2a3 3 0 016 0v3a3 3 0 016 0v9c0 8-4 13-9 17z" fill="#fffaf0" stroke="#4a3540" stroke-width="2" stroke-linejoin="round"/></svg>';
     g.style.left = (r.left + r.width / 2 - 12) + 'px'; g.style.top = (r.top + r.height / 2 - 4) + 'px';
     root.appendChild(g);
   }

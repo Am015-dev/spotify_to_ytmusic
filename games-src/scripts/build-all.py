@@ -197,6 +197,8 @@ def main():
     bad = [s for s in slugs if s not in GAMES]
     if bad: sys.exit("unknown slug(s): %s\nknown: %s" % (" ".join(bad), " ".join(GAMES)))
     # cost guard (fails the build) and fresh code maps (games-src/<dir>/MODULES.md: read these, not the built files)
+    if a.deploy and slugs:   # the four laws (PLAYBOOK-MISTAKES.md, top)
+        if subprocess.run([sys.executable, str(SCRIPTS / "laws.py"), *slugs]).returncode: sys.exit("deploy stopped by laws.py: a law is broken or not measured (PLAYBOOK-MISTAKES.md, THE FOUR LAWS)")
     g = subprocess.run([sys.executable, str(SCRIPTS / "guard.py")], capture_output=True, text=True)
     print(g.stdout.rstrip())
     if g.returncode:   # a finding about another game must not stop this build (22 Dec: one new file blocked all 34 games, twice)

@@ -30,7 +30,7 @@ function startGame(o) {
   if (o.mode !== 'tut') { try { if (window.TUT) TUT.stop(); } catch (e) { } }
   UI.side = o.side || UI.side || 'D'; UI.level = o.level || UI.level || 'normal'; UI.mode = o.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
   AI.s = (o.seed || Date.now()) & 0xffff;
-  G = newGame({ seed: o.seed || (Date.now() & 0x7fffffff), deal: o.war ? warDeal(o.war) : o.deal }); if (o.war) ls('gw-war', o.war);
+  G = newGame({ seed: o.seed || (Date.now() & 0x7fffffff), deal: o.war ? warDeal(o.war) : o.deal, mp: o.mp, x: o.x }); if (G.mp) G.mp.me = o.seat; SEATS.map(); if (o.war) ls('gw-war', o.war);
   if (o.dice) G.flags.forceDice = o.dice;
   ['title', 'res'].forEach(function (id) { $('#' + id).classList.remove('on'); }); document.body.classList.remove('scr-on'); closeSheet(); battleClose();
   ls('gw-side', UI.side);
@@ -47,8 +47,8 @@ function goalCard(done) {
   var b = bubble('<b>' + (d ? 'You lead the Empire' : 'You command the Night Court') + '</b><br>' + (d ? 'This is your Relic. Walk it to the Furnace (red mountain), or take 4 points of Night Court strongholds.' : 'Chase this relic until its corruption reaches 12, or take 10 points of Empire cities.') + '<br>Each turn: tap a die, then pick an action.<br><button class="btn pri" type="button" id="goalGo">Start</button>', cr || { left: 180, right: 220, top: 200, bottom: 240 }, { cls: 'goal' });
   $('#goalGo').onclick = function () { closeBubble(b); done(); };
 }
-function later(f, ms) { clearTimeout(UI.timer); UI.due = Date.now() + ms; UI.timer = setTimeout(function () { UI.due = 0; f(); }, ms); }
-function human(s) { return s === UI.side; }
+function later(f, ms) { clearTimeout(UI.timer); UI.due = Date.now() + ms; UI.timer = setTimeout(function wait() { if (window.GXR && GXR.isOpen()) { UI.timer = setTimeout(wait, 300); return; } UI.due = 0; f(); }, ms); }   // the rival waits while the rules book is open
+function human(s) { return s === UI.side && !(G && G.mp && G.mp.me && seatToAct(G) !== G.mp.me); }   // three or four players: only my own seat
 // ---------------------------------------------------------------- driver
 function step() {
   if (!G) return;
@@ -277,7 +277,7 @@ function phaseBanner() {
   $('#phS').innerHTML = order.map(function (o, i) { return '<i class="' + (i < cur ? 'done' : i === cur ? 'on' : '') + '" title="' + o + '"></i>'; }).join('');
 }
 function renderTabs(ms) {
-  var n = G.hand[UI.side].length, canPlay = ms.some(function (m) { return m.a === 'card' && (UI.die == null || m.i === UI.die); });
+  var n = handOf(G, UI.side).length, canPlay = ms.some(function (m) { return m.a === 'card' && (UI.die == null || m.i === UI.die); });
   var atWar = NAT_ORDER.filter(function (k) { return NATIONS[k].side === UI.side && G.pol[k].s === 0; }).length;
   $('#tCards').innerHTML = ico('event', '#fff', 26) + '<em>' + n + '</em>'; $('#tCards').classList.toggle('can', canPlay);
   $('#tNat').innerHTML = ico('strong', '#fff', 26) + '<em>' + atWar + '</em>'; $('#tNat').title = atWar + ' of your nations at war';
@@ -522,7 +522,7 @@ function showResult() {
   $('#rWho').textContent = (w.side === 'D' ? 'The Empire' : 'The Night Court') + (won ? ' prevails' : ' prevails over you');
   $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'eagle' : 'eye'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
   var st = warStory(G, me), say = function (l) { return '<li><b>Round ' + l.t + '</b> ' + l.x + '</li>'; }; $('#res').classList.add('tale');
-  $('#resP').textContent = { taint: 'Corruption took the Relic. The Night Court rules the City.', kiln: 'The Relic was unmade in the Great Furnace. The Empire endures.', vp: w.side === 'G' ? 'The Night Court took ten points of Empire cities and strongholds.' : 'The Empire took four points of Night Court strongholds.' }[w.why];
+  $('#resP').textContent = { joke: 'The Court read the plan with the eagle. It was news, not a burden.', taint: 'Corruption took the Relic. The Night Court rules the City.', kiln: 'The Relic was unmade in the Great Furnace. The Empire endures.', vp: w.side === 'G' ? 'The Night Court took ten points of Empire cities and strongholds.' : 'The Empire took four points of Night Court strongholds.' }[w.why];
   var reg = { D: 0, G: 0 }; Object.keys(G.A).forEach(function (r) { var a = G.A[r], sd = armySide(a); if (sd && units(a)) reg[sd]++; });
   $('#rStats').innerHTML = '<div class="rtale"><h4>The story of this war</h4><ol>' + st.lines.map(say).join('') + '</ol>' + (st.key ? '<p><b>What decided it:</b> ' + st.key.x.replace(/\.$/, '') + ' in round ' + st.key.t + '.</p>' : '') + '</div>';
   var row = $('#resRow'); row.innerHTML = '';
@@ -533,7 +533,7 @@ function showResult() {
 function showTitle() { clearTimeout(UI.timer); UI.due = 0; try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }
 function nextWar(id) { var i = WARS.findIndex(function (w) { return w.id === id; }); return WARS[(i + 1) % WARS.length].id; }
 function startWar(id, side) {   // the short war from one of its starts (id), or the full war (null), which is the published game: every nation at its first day, no turn limit
-  startGame({ side: side || UI.side, level: UI.level, war: id }); var w = WARS.filter(function (x) { return x.id === id; })[0]; if (!window.T2) return;
+  startGame(Object.assign({ side: side || UI.side, level: UI.level, war: id }, id ? {} : SEATS.start())); var w = WARS.filter(function (x) { return x.id === id; })[0]; if (!window.T2) return;
   TN.aim(w ? w.n + '. ' + w.line : '');
 }
 function tutMenu() { var sv = ls('gw-save'); if (sv && sv.G && sv.G.v !== 2) { ls('gw-save', null); sv = null; }   // a war saved on the old map cannot go on
@@ -542,7 +542,7 @@ function startMain() { ls('gw-played', 1); if (window.CAMP && CAMP.open) CAMP.op
 function saveGame() { if (!G || UI.fast || UI.mode === 'tut' || UI.mode === 'lesson') return; if (G.win) { ls('gw-save', null); return; } ls('gw-save', { G: G, side: UI.side, level: UI.level, mode: UI.mode }); }
 function resumeGame() {
   var sv = ls('gw-save'); if (!sv || !sv.G || sv.G.v !== 2) return; clearTimeout(UI.timer); UI.due = 0;
-  G = sv.G; G.ev = []; UI.side = sv.side; UI.level = sv.level; UI.mode = sv.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
+  G = sv.G; G.ev = []; SEATS.map(); UI.side = sv.side; UI.level = sv.level; UI.mode = sv.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
   ['title', 'res'].forEach(function (id) { $('#' + id).classList.remove('on'); }); document.body.classList.remove('scr-on'); closeSheet(); battleClose();
   MV.fit(); MV.focus(G.F.hid ? (UI.side === 'D' ? G.F.loc : 'blackgate') : G.F.loc, MV.k0, false); render(); later(step, 300);
 }
