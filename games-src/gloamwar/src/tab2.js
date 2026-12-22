@@ -39,7 +39,7 @@ T2.build = function () {
     var top = T2.el('t2top', 'div', app); top.setAttribute('data-tbl-chrome', '1');
     var ic = function (id, label, svg) { return '<button type="button" class="t2i" id="' + id + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + svg + '</svg></button>'; };
     top.innerHTML = ic('t2menu', 'Menu', '<path d="M4 6h16M4 12h16M4 18h16"/>') + ic('t2rules', 'Rules', '<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/>')
-      + '<span id="t2turnw"></span>' + ic('t2view', 'Table view', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 15l5-4 4 3 3-2 6 4"/>') + ic('t2undo', 'Undo', '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/>');
+      + '<span id="t2turnw"></span>' + ic('t2view', 'The war: how you win, what threatens you', '<path d="M6 21V4h13l-3.5 4L19 12H6"/>') + ic('t2undo', 'Undo', '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/>');
     document.getElementById('t2menu').onclick = function () { var b = document.getElementById('menuB'); if (b) b.click(); };
     document.getElementById('t2rules').onclick = function () { if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[T2.phase().i][0]] || 'turn'); else T2.guideZoom(); };
     document.getElementById('t2view').onclick = function () { T2.sfx('card'); T2.statusZoom(); };
@@ -522,8 +522,7 @@ T2.replay = function () {   // long-press Undo: the last move again, slowly
 };
 T2.glide = function (mv) {
   var lay = TB.layer('t2M'); if (!lay) return;
-  lay.innerHTML = mv.map(function (m) { var a = REG[m.from], b = REG[m.to]; return '<path class="t2arrow" d="M' + a.x + ',' + a.y + 'L' + b.x + ',' + b.y + '"/><circle class="t2glide" r="28" style="transform:translate(' + a.x + 'px,' + a.y + 'px)" data-to="' + b.x + ',' + b.y + '"/>'; }).join('');
-  requestAnimationFrame(function () { requestAnimationFrame(function () { lay.querySelectorAll('[data-to]').forEach(function (c) { var t = c.getAttribute('data-to').split(','); c.style.transform = 'translate(' + t[0] + 'px,' + t[1] + 'px)'; }); }); });
+  lay.innerHTML = mv.map(function (m) { var a = REG[m.from], b = REG[m.to]; return '<path class="t2arrow" d="M' + a.x + ',' + a.y + 'L' + b.x + ',' + b.y + '"/>'; }).join('');
   clearTimeout(T2.gto); T2.gto = setTimeout(function () { lay.innerHTML = ''; }, 3200);
 };
 // ---------------------------------------------------------------- the table edge (#t2tray): your cards (card chapters), your dice tray
@@ -536,9 +535,9 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
     if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
     var legal = actNow && ms.some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); }); if (legal) nLegal++;
     var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (T2.lampI === i ? ' up' : '') + (bestT === 'die' + i && !T2.rolling ? ' pulse' : '') + (T2.lamp && T2.lampI < 0 ? ' tgt' : '');
-    return '<span class="t2d f' + f + ' ' + cls + (T2.rolling ? ' roll' : '') + '" ' + (roll ? '' : 'data-i="' + i + '" role="button" tabindex="0" ') + 'style="--k:' + i + '" aria-label="' + (roll ? 'Die to roll' : DICE.word(f) + ' die') + '">' + (roll ? T2.pips([5, 3, 6, 2, 4][i % 5], 'd') : ico(FACE_ICON[f] || 'eye', FACE_INK[f] || '#1f1812', 40)) + '</span>';
+    return '<span class="t2d f' + f + ' ' + cls + (T2.rolling ? ' roll' : '') + '" ' + (roll ? '' : 'data-i="' + i + '" role="button" tabindex="0" ') + 'style="--k:' + i + '" aria-label="' + (roll ? 'Die to roll' : DICE.word(f) + ' die') + '">' + (roll ? ico(FACE_ICON[FACES[me][i % FACES[me].length]], '#1f1812', 40) : ico(FACE_ICON[f] || 'eye', FACE_INK[f] || '#1f1812', 40)) + '</span>';
   }).join('') : '';
-  if (roll) dh = (dh || T2.pips(5, 'd') + T2.pips(3, 'd')) + '<b class="t2rlab">Tap to roll</b>';   // G3: the roll tray shows pips and says what to do (was a blank slab)
+  if (roll) dh = dh + '<b class="t2rlab">Tap to roll</b>';   // G3: the roll tray shows pips and says what to do (was a blank slab)
   if (T2.lamp && T2.lampI >= 0) {   // the faces this die can become
     var lo = validMoves(G).filter(function (m) { return m.t === 'lamp' && m.i === T2.lampI; });
     dh += '<span class="t2faces">' + lo.map(function (m) { return T2.dieHtml(m.f, 'face tgt', 'data-lf="' + m.f + '" role="button" tabindex="0" aria-label="Turn it into ' + DICE.word(m.f) + '"', 30); }).join('') + '</span>';
@@ -590,9 +589,9 @@ T2.guideZoom = function () {
   if (sm) sm.onclick = function (e) { e.stopPropagation(); T2.zoomClose(); T2.showMe = Date.now() + 7000; render(); T2.later(7100); };
   if (fr) fr.onclick = function (e) { e.stopPropagation(); T2.zoomClose(); try { GXH.rules(phaseId() || undefined); } catch (x) { try { helpMenu(); } catch (y) { } } };
 };
-T2.wide3 = function () { return window.matchMedia('(min-width: 1400px) and (min-aspect-ratio: 3/2)').matches; };   // wide PC: info column left of the board (tab2.css round 3)
+T2.wide3 = function () { return !(window.PH && PH.on) && window.matchMedia('(min-width: 1400px) and (min-aspect-ratio: 3/2)').matches; };   // wide PC: info column left of the board (tab2.css round 3)
 T2.evsHtml = function (n) {   // wide dock (UI-BAR 6): the last 3 events under the dice tray; phones have no dock, so nothing there
-  if (!window.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches || !G || G.win || (!n && T2.wide3())) return '';
+  if (window.PH && PH.on || !window.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches || !G || G.win || (!n && T2.wide3())) return '';
   var l = G.log.filter(function (e) { return e && e.x; }).slice(-(n || 3)).reverse();
   return '<div id="t2evs" aria-label="Last events"><b>Last events</b>' + (l.length ? l.map(function (e) { return '<p>' + T2.esc(String(e.x).replace(/<[^>]*>/g, '')) + '</p>'; }).join('') : '<p class="none">Nothing yet: your turn starts the story.</p>') + '</div>';
 };
@@ -611,7 +610,7 @@ T2.paint = function () {
   var phI = T2.phase().i; if (phI === 0 && T2.recovTurn !== G.turn) { T2.recovTurn = G.turn; var dd = document.querySelector('#t2tray .t2dice'); if (dd) dd.classList.add('recov'); document.querySelectorAll('#t2tray .t2hand .t2card').forEach(function (c, k, all) { if (k >= all.length - 2) c.classList.add('drawn'); }); T2.sfx('rattle'); }   // recover: the dice fly back to the tray
   T2.board(); T2.battle(); T2.wireDom(); T2.camGuard(); T2.seeTarget(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
   var u = document.getElementById('t2undo'); if (u) u.classList.toggle('off', !(T2.snap && T2.myTurn() && T2.snap.t === G.turn));
-  if (T2.rolling) { clearTimeout(T2.rto); T2.rto = setTimeout(function () { T2.rolling = false; document.querySelectorAll('#t2tray .t2d.roll').forEach(function (d) { d.classList.remove('roll'); }); var bd = T2.bestTarget && T2.bestTarget.indexOf('die') === 0 && document.querySelector('#t2tray .t2d[data-i="' + T2.bestTarget.slice(3) + '"]'); if (bd) bd.classList.add('pulse'); }, 1300); }
+  if (T2.rolling) { clearTimeout(T2.rto); T2.rto = setTimeout(function () { T2.rolling = false; document.querySelectorAll('#t2tray .t2d.roll').forEach(function (d) { d.classList.remove('roll'); }); var bd = T2.bestTarget && T2.bestTarget.indexOf('die') === 0 && document.querySelector('#t2tray .t2d[data-i="' + T2.bestTarget.slice(3) + '"]'); if (bd) bd.classList.add('pulse'); }, 1000); }
 };
 T2.edges = function () { var E = document.getElementById('t2edge'); if (E) E.remove(); };
 T2.camGuard = function () {   // review 11: other layers (story camera, focus on a rival move) may move the map; unless the player moved it, the board snaps back to the table view
@@ -732,11 +731,11 @@ T2.battle = function () {
   if (!to || !REG[to]) { el.className = ''; el.innerHTML = ''; T2.bkey = ''; return; }
   var me = T2.me(), last = R ? R.B : (B && B.last && B.round > 0 ? B.last : null), as = B ? B.as : R.as;
   var row = function (r, side, att) { if (!r) return ''; var hits = r.r.filter(function (v) { return v >= r.need; }).length;
-    return '<span class="bcrest ' + (side === 'D' ? 'd' : 'g') + (side === me ? ' me' : '') + '">' + ico(side === 'D' ? 'crown' : 'eye', '#f6ead0', 14) + '</span>'
-      + r.r.map(function (v, k) { return T2.pips(v, (side === 'D' ? 'd' : 'g') + (v >= r.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('')
-      + '<span class="bhits">' + (hits ? new Array(hits + 1).join(ico('swords', '#ffd76a', 14)) : '') + '</span>'; };
+    return '<b class="bwho">' + (side === me ? 'You' : T2.rival()) + ' <em>' + r.need + (r.need < 6 ? ' or more hits' : ' hits') + '</em></b><span class="bdd">' + r.r.map(function (v, k) { return T2.pips(v, (side === 'D' ? 'd' : 'g') + (v >= r.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('')
+      + '</span><span class="bhits">' + (hits ? hits + (hits === 1 ? ' hit' : ' hits') : 'No hit') + '</span>'; };
+  if (!last) { el.className = ''; el.innerHTML = ''; T2.bkey = ''; return; }   // nothing rolled yet: no tray of made-up dice
   var key = to + ':' + (last ? last.round + ':' + last.ra.r.join('') + last.rd.r.join('') : 'x');
-  var dd = last ? '<div class="bdr a">' + row(last.ra, as, 1) + '</div><div class="bdr d">' + row(last.rd, as === 'D' ? 'G' : 'D', 0) + '</div>' + (last.takenA != null ? '<div class="bres">' + T2.lossTok(as, last.takenA) + T2.lossTok(as === 'D' ? 'G' : 'D', last.takenD) + '</div>' : '') : '<div class="bdr a">' + T2.pips(5, (as === 'D' ? 'd' : 'g') + ' idle') + T2.pips(3, (as === 'D' ? 'd' : 'g') + ' idle') + '</div><div class="bdr d">' + T2.pips(2, (as === 'D' ? 'g' : 'd') + ' idle') + '</div>';
+  var dd = last ? '<div class="bdr a">' + row(last.ra, as, 1) + '</div><div class="bdr d">' + row(last.rd, as === 'D' ? 'G' : 'D', 0) + '</div>' + (last.takenA != null ? '<div class="bres">' + T2.lossTok(as, last.takenA) + T2.lossTok(as === 'D' ? 'G' : 'D', last.takenD) + '</div>' : '') : '';
   var toks = tg && tg.btok && tg.btok.length && B ? '<div class="btoks">' + tg.btok.map(function (o, k) { return '<span class="t2tok' + (T2.bestTarget === 'btok' + o.m.t ? ' pulse' : '') + '" data-bt="' + k + '" role="button" tabindex="0">' + ico(o.ico, '#2a1a05', 18) + '<b>' + o.w + '</b></span>'; }).join('') + '</div>' : '';
   var live = (tg && (tg.bdice)) ? ' tgt' + (T2.bestTarget === 'bdice' ? ' pulse' : '') : '';
   el.className = 'on' + (T2.bkey !== key && last && T2.fx() ? ' fresh' : '') + (B && B.stage === 'retreat' && T2.myTurn() ? ' thru' : '');   // choosing a retreat: the tray lets taps (and the glow) through to the regions under it
@@ -746,14 +745,14 @@ T2.battle = function () {
 };
 T2.huntTray = function (el, H) {   // the Watch rolls beside the relic: eyes that hit are lit, the corruption it costs below
   var hits = H.rolls.filter(function (v) { return v >= H.need; }).length, dmg = (SIMPLE.hunt && SIMPLE.hunt.dmg) || 0, key = 'h' + G.log.length + H.rolls.join('');
-  var row = '<span class="bcrest g">' + ico('eye', '#f6ead0', 14) + '</span>' + H.rolls.map(function (v, k) { return T2.pips(v, 'g' + (v >= H.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('');
-  var res = '<div class="bres"><span class="bloss d">' + ico('lantern', '#f3e2b8', 13) + (hits ? new Array(Math.max(1, dmg) + 1).join(ico('skull', '#f3e2b8', 14)) : ico('shield', '#f3e2b8', 14)) + '</span></div>';
+  var row = '<b class="bwho">The Watch <em>' + H.need + (H.need < 6 ? ' or more finds it' : ' finds it') + '</em></b><span class="bdd">' + H.rolls.map(function (v, k) { return T2.pips(v, 'g' + (v >= H.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('');
+  row += '</span>'; var res = '<div class="bres"><span class="bloss d">' + (hits ? 'Found: +' + Math.max(1, dmg) + ' corruption' : 'The relic stays hidden') + '</span></div>';
   el.className = 'on hunt' + (T2.bkey !== key && T2.fx() ? ' fresh' : '');
   el.innerHTML = '<div class="btray' + (T2.tg && T2.tg.wbox ? ' tgt' + (T2.bestTarget === 'wbox' ? ' pulse' : '') : '') + '" id="t2bdice" role="button" tabindex="0" aria-label="The Watch dice"><div class="bdr">' + row + '</div>' + res + '</div>';
   if (T2.bkey !== key) { T2.sfx('rattle'); T2.bkey = key; }
   T2.place(el, G.F.loc);
 };
-T2.lossTok = function (side, n) { var h = '<span class="bloss ' + (side === 'D' ? 'd' : 'g') + '">' + ico(side === 'D' ? 'crown' : 'eye', '#f6ead0', 12); for (var i = 0; i < n; i++) h += ico('skull', '#f3e2b8', 14); return h + (n ? '' : ico('shield', '#f3e2b8', 14)) + '</span>'; };
+T2.lossTok = function (side, n) { return '<span class="bloss ' + (side === 'D' ? 'd' : 'g') + '">' + (side === T2.me() ? 'You lose ' : T2.rival() + ' loses ') + (n || 'none') + '</span>'; };
 T2.place = function (el, rid) {   // beside the region, inside the board, never covering it
   var g = document.getElementById('rg-' + rid), b = document.getElementById('board'); if (!g || !b) return;
   var q = g.getBoundingClientRect(), bb = b.getBoundingClientRect(), w = el.offsetWidth || 150, hh = el.offsetHeight || 90;

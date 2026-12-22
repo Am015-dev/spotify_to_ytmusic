@@ -47,15 +47,14 @@ var OTUT = (function () {
   // ---- the screen map: every part of the screen with a label and one sentence
   var MAP = [
     { sel: '#menubtn', name: 'Menu', say: 'New game, this guide, sound and the title screen.' },
-    { sel: '#status', name: 'Status', say: 'Says whose turn it is and what you can do now.' },
-    { sel: '#logbtn', name: 'Log', say: 'Every move so far, yours and your rival\'s.' },
+    { sel: '#logbtn', name: 'Status', say: 'Says whose turn it is and what you can do now. Tap it for the log of every move.' },
     { sel: '#hintbtn', name: 'Hint', say: 'Shows you one good move.' },
     { sel: '#rulesbtn', name: 'Rules', say: 'All the rules on one page, and this map again.' },
     { sel: '#rival', name: 'Rival', say: 'Your rival\'s gems, bonuses, points and crowns.' },
     { sel: '#pyr', name: 'Jewels', say: 'Jewels for sale: Rings at the bottom, Tiaras on top. Tap one to see it up close.' },
     { sel: '#board', name: 'Gem board', say: 'Take gems from here: 1 to 3 touching, in one straight line.' },
     { sel: '#side .sbox[data-info="fav"]', name: 'Favours', say: 'Favours still in the supply. You get one when your rival refills or takes greedily.' },
-    { sel: '#side .pat', name: 'Patrons', say: 'Patrons: you choose one at 3 crowns and another at 6.' },
+    { sel: '#spat .sbox', name: 'Patrons', say: 'Patrons: you choose one at 3 crowns and another at 6.' },
     { sel: '#refillbtn', name: 'Refill', say: 'Refills the board from the bag. Your rival gets a Favour.' },
     { sel: '#me .cols', name: 'Your gems', say: 'Your gems, and the bonus your jewels give in each colour.' },
     { sel: '#me .race', name: 'Your race', say: 'Points, crowns and best colour: your three roads to a win.' }

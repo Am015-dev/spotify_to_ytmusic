@@ -124,19 +124,19 @@ function mphBuild(evs){let mp=null;
     if(e.t==='dice'){const t=e.d[0]+e.d[1];mp={d:e.d.slice(),total:t,wake:t>=6&&t<=8,lines:[],seat:e.seat,shown:0}}
     else if(mp&&e.t==='monact'){const pr=evs[i-1];const nmx=levName(e.id);let txt=pr&&pr.t==='log'&&pr.text.indexOf(nmx)===0?pr.text:'';if(txt)pr.skip=true;
       txt=txt?txt.slice(nmx.length+1).replace(/\.$/,''):(e.die===6?'stays put':'moves');
-      e.ln=mp.lines.length;mp.lines.push({id:e.id,txt:`rolled ${e.die}: ${txt}`,nm:nmx})}
+      e.ln=mp.lines.length;e.cap=`rolled ${e.die}: ${txt}`;mp.lines.push({id:e.id,txt:e.cap,nm:nmx})}
     else if(mp&&e.t==='arrive'&&(e.spawn||e.k==='M')){const pr=evs[i-1];const txt=pr&&pr.t==='log'?pr.text:(e.k==='M'?'The Maelstrom moves':levName(e.id)+' rises');if(pr&&pr.t==='log')pr.skip=true;
       e.ln=mp.lines.length;mp.lines.push({id:e.id,txt:txt.replace(/\.$/,''),nm:'',plain:1,maelstrom:e.k==='M'})}
     else if(mp&&mp.lines.length&&e.t==='destroy'){const l=mp.lines[mp.lines.length-1];if(!/smashes/.test(l.txt))l.txt+=`, smashing a tile`}
     else if(mp&&mp.lines.length&&e.t==='sink'){const l=mp.lines[mp.lines.length-1];l.txt+=`: ${e.seat===youSeat()&&!hotSeat()?'your':nm(e.seat)+"'s"} junk sinks!`;l.bad=1}
-    else if(mp&&e.t==='log'&&/^The Maelstrom (churns|drains)/.test(e.text)){e.skip=true;mp.lines.push({id:-1,txt:e.text.replace(/\.$/,''),nm:'',plain:1});e.ln=mp.lines.length-1}}
+    else if(mp&&e.t==='log'&&/^The Maelstrom (churns|drains)/.test(e.text)){mp.lines.push({id:-1,txt:e.text.replace(/\.$/,''),nm:'',plain:1});e.ln=mp.lines.length-1}}
   return mp}
 function mphHTML(){const mp=UI.mph;if(!mp||G&&G.over&&!UI.busy)return '';
   const sc=[];for(let n=2;n<=12;n++)sc.push(`<span class="${n>=6&&n<=8?'w':''}${!mp.roll&&n===mp.total?' cur':''}">${n}</span>`);
   const verdict=mp.roll?'Rolling...':mp.wake?'6, 7 or 8: the leviathans stir!':'Not 6, 7 or 8: calm, nothing moves.';
   const shown=mp.lines.slice(0,mp.shown);
   return `<div class="mph ${mp.wake&&!mp.roll?'wake':''}"><div class="mh"><b>${G&&G.seats[mp.seat]?(mp.seat===youSeat()&&!hotSeat()?'Your':esc(nm(mp.seat))+"'s")+' roll':'The roll'}</b> <span class="tiny">two dice added: 6, 7 or 8 wakes the leviathans</span></div>
-  <div class="dice"><span class="die g${mp.roll?' roll':''}">${mp.roll?'?':mp.d[0]}</span><span class="die b${mp.roll?' roll':''}">${mp.roll?'?':mp.d[1]}</span><span class="tot">${mp.roll?'':'= '+mp.total}</span><span class="verdict">${verdict}</span></div>
+  <div class="dice">${dieHTML(mp.d[0],'g',mp.roll)}${dieHTML(mp.d[1],'b',mp.roll)}<span class="tot">${mp.roll?'':'= '+mp.total}</span><span class="verdict">${verdict}</span></div>
   <div class="scale" aria-label="Leviathans wake on a total of 6, 7 or 8">${sc.join('')}</div>
   ${shown.length?`<ol class="mlines">${shown.map((l,i)=>`<li class="${i===shown.length-1&&UI.mphLive?'now':''}${l.bad?' bad':''}">${l.plain?'':`<b data-mon="${l.id}">${esc(l.nm)}</b> `}${esc(l.txt)}</li>`).join('')}</ol>`:''}</div>`}
 // ---------- the overlay descriptors ----------
@@ -146,9 +146,11 @@ function ovUpdate(){if(!G||!UI.started||!kitOk()){ovApply([]);return}const D=[];
   for(const k in KS.mael){const a=k.split(',').map(Number);D.push({k:'tag',id:'ma'+k,wx:a[0]-BC,wy:.5,wz:a[1]-BC,t:'Maelstrom',cls:'piece mael'})}
   for(const k in KS.gates){const a=k.split(',').map(Number);D.push({k:'tag',id:'g'+k,wx:a[0]-BC,wy:.55,wz:a[1]-BC,t:'Rift Gate',cls:'piece gate'})}
   if(KS.wave&&G.wave){const w=G.wave;D.push({k:'tag',id:'wv',wx:w.x-BC,wy:.55,wz:w.y-BC,t:`Rogue Wave: ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, strength ${waveStr()}`,cls:'piece wave'})}
+  // each junk carries its captain's token, also while it sails (ovPos follows the piece itself)
+  for(const id in KS.ships){const i=+id.slice(1);D.push({k:'tok',id:'t'+i,ship:id,ci:colIx(i),me:i===me&&!hotSeat(),wx:0,wz:0})}
+  if(UI.focus)D.push({k:'ring',id:'fx',wx:UI.focus[0]-BC,wz:UI.focus[1]-BC});
   if(!busy)for(const s of G.ships){const p=shipPos(s);if(!p)continue;const w=p.port!=null?pw(p.c,p.r,p.port):sqW(p.c,p.r);const mine=s.i===me&&me>=0;
-    if(!(mine&&UI.route))D.push({k:'tag',id:'s'+s.i,wx:w[0],wy:.5,wz:w[1],t:mine?'You':nm(s.i),cls:'ship'+(mine?' me':'')+(myTurn&&s.i===d?' act':''),sail:colOf(s.i).sail});
-    if(mine&&myTurn&&G.phase==='play')D.push({k:'ring',id:'r'+s.i,wx:w[0],wz:w[1]})}
+    if(mine&&myTurn&&G.phase==='play'&&!UI.route)D.push({k:'ring',id:'r'+s.i,wx:w[0],wz:w[1]})}
   if(myTurn&&G.phase==='setup'&&!G.q){const info=startInfo(d);let bm=null;if(UI.tut){if(!UI.tutBest||UI.tutBest.g!==G.sp){let m=null;try{m=aiMove(d,'hard')}catch(e){}UI.tutBest={g:G.sp,m}}bm=typeof TS!=='undefined'&&TS.on&&TS.myStart?TS.myStart:UI.tutBest.m}
     for(const o of info){const best=!!(bm&&bm.x===o.m.x&&bm.y===o.m.y&&bm.e===o.m.e);D.push({k:'pip',id:'p'+o.m.x+o.m.y+o.m.e+(bm?(best?'b':'d'):''),wx:o.w[0],wz:o.w[1],t:o.lab,best,dim:!!bm&&!best,pk:!UI.tut||!!(PH.on&&PH.pop!=='start'&&typeof TUTG!=='undefined'&&TUTG.cur&&TUTG.cur.id==='mark'),mx:o.m.x,my:o.m.y,me:o.m.e})}
     // phone: the two marks of an edge square sat 16 px apart (overlapping 18 px targets). They stay as gold dots; ONE 44 px target per square opens "Start here?" (lists both marks)
@@ -171,7 +173,8 @@ function ovApply(D){const sig=JSON.stringify(D);if(sig===OV.sig&&OV.items.length
       else{const h=document.createElementNS(ns,'polygon');h.setAttribute('class','head');g.appendChild(h);it.head=h}}
     else{const e=document.createElement('div');
       if(ds.k==='tag'){e.className='otag '+ds.cls;e.textContent=ds.t;if(ds.sail){const i=document.createElement('i');i.style.background=ds.sail;e.prepend(i)}if(ds.mon!=null)e.dataset.mon=ds.mon}
-      else if(ds.k==='ring')e.className='oring';
+      else if(ds.k==='ring')e.className='oring focus';
+      else if(ds.k==='tok'){e.className='otok'+(ds.me?' me':'');e.innerHTML=tokSVG(ds.ci)+(ds.me?'<b>You</b>':'')}
       else if(ds.k==='pip'){e.className='opip'+(ds.sq?' osq':'')+(ds.best?' best':'')+(ds.dim?' dim':'');if(!ds.dim&&ds.pk){e.className+=' pickable';e.setAttribute('role','button');e.setAttribute('aria-label','Start here: '+ds.t);try{const pe=TWKit.portEdge(ds.mx,ds.my,ds.me);if(pe&&pe.edge)e.className+=' e-'+pe.edge;if(pe&&(pe.edge==='left'||pe.edge==='right'))e.className+=' pv'}catch(_){}if(UI.tut||PH.on)e.dataset.ph='pip';else e.dataset.a='startmark';e.dataset.x=ds.mx;e.dataset.y=ds.my;e.dataset.e=ds.me}e.innerHTML=`<b>${esc(ds.t)}</b>${ds.best?'<u>best</u>':''}`}
       else if(ds.k==='mark'){e.className='omark';e.innerHTML=`<b>&#10006;</b><span>${esc(ds.t)}</span>`}
       root.appendChild(e);it.el=e}
@@ -184,6 +187,7 @@ function ovPos(force){const root=$('#ov');if(!root||!OV.items.length)return;cons
     if(it.poly){const pts=ds.k==='route'?ds.pts:[ds.a,ds.b];const pp=pts.map(q=>P(q[0],.06,q[1]));if(pp.some(x=>!x))continue;const s=pp.map(x=>x[0].toFixed(1)+','+x[1].toFixed(1)).join(' ');it.poly[0].setAttribute('points',s);it.poly[1].setAttribute('points',s);
       if(ds.k==='route'){const e=pp[pp.length-1];tfm(it.el,e);tfm(it.el2,pp[0]);ovRouteLabels(it,root)}
       else{const a=pp[pp.length-2]||pp[0],b=pp[pp.length-1];const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const L=14,W=8;const h=[[b[0],b[1]],[b[0]-L*Math.cos(ang)+W*Math.sin(ang),b[1]-L*Math.sin(ang)-W*Math.cos(ang)],[b[0]-L*Math.cos(ang)-W*Math.sin(ang),b[1]-L*Math.sin(ang)+W*Math.cos(ang)]];it.head.setAttribute('points',h.map(x=>x.join(',')).join(' '))}}
+    else if(ds.ship){const s=TWKit._S&&TWKit._S.ships[ds.ship];const q=s&&s.alive!==false&&!(s.sink>.4)?P(s.x,.05,s.z):null;tfm(it.el,q);if(q)it.el.classList.toggle('lf',q[0]>root.clientWidth-76)}
     else{tfm(it.el,P(ds.wx,ds.wy||.05,ds.wz));
       // phone start-square target: 44 px across the edge, along the edge the square's real pitch minus a 4 px gap (never wider than 44, never overlapping)
       if(ds.sq){const a=P(ds.wx,.05,ds.wz),b=P(ds.wx+1,.05,ds.wz);if(a&&b){const s=Math.max(24,Math.min(44,Math.ceil(Math.abs(b[0]-a[0])-3))),v=/e-(left|right)/.test(it.el.className);it.el.style.width=(v?44:s)+'px';it.el.style.height=(v?s:44)+'px';it.el.style.margin=(v?-s/2:-22)+'px 0 0 '+(v?-22:-s/2)+'px'}}}}}

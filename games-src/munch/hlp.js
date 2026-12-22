@@ -167,7 +167,7 @@ function hlpAfter(){hlpInit();if(typeof GXH==='undefined')return;hlpClean();
   // a guided game ("Teach me as I play", or a story chapter with hints): every bubble shows again
   if(G&&G.learn&&UI.hlpLearn!==G.gid){UI.hlpLearn=G.gid;GXH.reset();GXH.setEnabled(true)}
   GXH.phase(hlpPhase())}
-(function(){const _r=render;render=function(){const r=_r.apply(this,arguments);try{hlpAfter()}catch(e){UI.lastErr='hlp '+e}return r}})();
+(function(){const _r=render;render=function(){const r=storyRender(_r,arguments);try{if(!PB.cur)hlpAfter()}catch(e){UI.lastErr='hlp '+e}return r}})();
 // pick-ups, asks and overlays change the phase without a render: look again now and then (cheap, idempotent)
 (function(){const _m=bfMark;bfMark=function(){const r=_m.apply(this,arguments);try{if(typeof GXH!=='undefined'&&_hlpInit)GXH.phase(hlpPhase())}catch(e){}return r}})();
 setInterval(()=>{try{if(_hlpInit&&G){hlpClean();GXH.phase(hlpPhase())}}catch(e){}},400);
