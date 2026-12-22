@@ -750,3 +750,6 @@ html.wm-wait body #zoom{display:none}
   #map .spot{fill:rgba(255,252,240,.55);stroke:#6b5030}
   #map .spot.best{fill:#fbe6b8;stroke:#8f5f05}
 }
+.rots{display:flex;gap:4px;justify-content:center;flex:1 0 100%}
+.rot{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #93a596;background:#fff;color:#1f2e26;font-weight:700;font-size:16px;cursor:pointer}
+.rot.on{background:#2c6b3f;color:#fff}
