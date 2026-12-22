@@ -61,3 +61,29 @@ Old saves: the ten old chapters keep their ids and their place in the order, so 
 
 ## What grows
 The valley itself: tiles, houses, vines and neighbours at every stop won. Prizes as before (tables, tile backs). No market: with nothing to buy but numbers it would be a list.
+
+## Win rates
+`node campsim.js 120 all medium beginner` (also easy, hard; player `normal` = a practised player). 120 to 200 games a cell, so a cell is right within about 4 points.
+The beginner takes the good plan every second turn, otherwise one of the eight best looking places, and never thinks of farmers by himself. No errors, no stuck game.
+A rival's strength is a number from 0 to 200 (`opponent.skill` in `campaign.json`: Easy, Medium, Hard): how often he plays a turn well. "Easier game" after two losses takes 25 off.
+
+| Stop | Easy | Medium | Hard | Practised player, Medium |
+|---|---|---|---|---|
+| 1 The First Fence | 84 % | 80 % | 59 % | 98 % |
+| 2 Walls of Clay | 95 % | 83 % | 73 % | 97 % |
+| 3 The Long Field | 98 % | 75 % | 55 % | 98 % |
+| 4 The Quiet Brother | 92 % | 72 % | 56 % | 98 % |
+| 5 The Ferry | 88 % | 77 % | 56 % | 99 % |
+| 6 A Full Boat | 87 % | 74 % | 57 % | 96 % |
+| 7 Forty Breakfasts | 79 % | 68 % | 48 % | 98 % |
+| 8 The Toll Bridge | 82 % | 62 % | 46 % | 99 % |
+| 9 Market Morning | 76 % | 65 % | 44 % | 94 % |
+| 10 Hog and Mason | 74 % | 63 % | 41 % | 94 % |
+| 11 The Envoy's List | 78 % | 58 % | 40 % | 92 % |
+| 12 The Auction | 69 % | 55 % | 43 % | 94 % |
+| 13 Upside Down | 61 % | 48 % | 35 % | 89 % |
+| 14 Four Chairs | 63 % | 48 % | 32 % | 92 % |
+| 15 Forty Letters | 63 % | 44 % | 28 % | 90 % |
+| 16 The Lamp | 55 % | 38 % | 23 % | 88 % |
+
+The last column was measured before stop 12 got a little gentler. A practised player wins nearly always on Medium and belongs on Hard.

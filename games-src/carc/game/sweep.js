@@ -1,6 +1,6 @@
 // Scripted bug sweep: plays the REAL page with touch taps (only glowing targets) and checks every step.
 //   cd games-src/carc/game/src && python3 build.py   then   NODE_PATH=/opt/node-tools/node_modules node ../sweep.js
-//   env: GAMES=24 (full games, split over both phone sizes) ROT=4 (of them rotate mid-game) STORY=1 (play story chapters) C1=300 (headless chapter-1 simulations) PAR=3 URL=file://...
+//   env: GAMES=24 (full games, split over both phone sizes) ROT=4 (of them rotate mid-game) PAR=3 URL=file://...
 // Per step: no page/console errors; a placement glow or a follower spot or Skip exists on my turn; a tap on it changes the game within 2 s;
 // ghost finger sits on the control it points at and that move is legal; scores, followers and tiles-left on screen = engine;
 // no horizontal scroll; no glow covered or cut off; nothing stuck for 8 s; the result card appears at the end.
@@ -9,7 +9,6 @@ const gx = require('../../scripts/gx-serve.js');   // one shared http server (bu
 const QUICK = !!process.env.QUICK;   // QUICK=1: 4 games, 1 rotation, no story, no headless sims
 let URL;
 const GAMES = process.env.GAMES != null ? +process.env.GAMES : (QUICK ? 4 : 24), ROT = process.env.ROT != null ? +process.env.ROT : (QUICK ? 1 : 4), PAR = +process.env.PAR || 3;
-const STORY = process.env.STORY != null ? +process.env.STORY : (QUICK ? 0 : 1), C1N = process.env.C1 != null ? +process.env.C1 : (QUICK ? 0 : 300);
 const SHOTS = path.join(__dirname, 'sweep-shots'); fs.mkdirSync(SHOTS, { recursive: true });
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1';
 const SIZES = [[390, 763], [375, 553]], VARIANTS = [{}, { river: 1 }, { river: 1, ic: 1 }, { river: 1, ic: 1, tb: 1 }, { tb: 1 }, { ic: 1 }];
@@ -177,61 +176,13 @@ async function playGame(b, W, H, variant, tag, opt) {
   } catch (e) { await fail(p, tag, 'crash', e.message); }
   await p.context().close();
 }
-// ---------- story chapters through the real campaign screens ----------
-async function playChapter(b, W, H, id, tag) {
-  const p = await newPage(b, W, H);
-  try {
-    await p.evaluate(i => { const ch = {}; for (const c of window.CAMPAIGN.chapters) { if (c.id === i) break; ch[c.id] = { beaten: true, stars: 1, best: null, tries: 1, losses: 0, easy: false }; } localStorage.setItem('gns-campaign-rampart', JSON.stringify({ v: 1, ch, unlocked: [], last: null })); }, id);
-    await p.reload(); await sleep(400); await p.evaluate(() => { UI.speed = 30; });
-    await p.evaluate(i => { showStart(); GXC.open(); setTimeout(() => GXC.play(i), 50); }, id); await sleep(500); for (let k = 0; k < 8; k++) { await sleep(400); const d = await p.$('#goalok:visible'); if (d) { await d.tap(); break; } }
-    // skip scenes and boss cards until the board is up
-    for (let i = 0; i < 12; i++) { const hasG = await p.evaluate(() => typeof G !== 'undefined' && !!G && !!G.cur && !document.querySelector('.gxc.on,.gxc[class*=on]') ); if (hasG && await p.evaluate(() => !document.querySelector('.gxc'))) break; const t = await p.evaluate(() => { const bs = [...document.querySelectorAll('.gxc button')].filter(e => e.offsetWidth > 0); const r = bs.find(e => e.classList.contains('go')) || bs.find(e => /^(skip|play|let.?s go|start|go|begin|next|continue|ok|meet|face|fight|accept)/i.test(e.textContent.trim())) || bs.find(e => /skip/i.test(e.textContent)); if (!r) return null; const q = r.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, t: r.textContent }; }); if (!t) { await sleep(300); continue; } await tapAt(p, t.x, t.y); await sleep(450); }
-    const info = await p.evaluate(() => ({ camp: UI.camp && UI.camp.id, np: G.pl.length, lv: G.pl.map(q => q.lv), sc: G.pl.map(q => q.score), sup: G.pl.map(q => q.sup.f), first: G.cur.p, hints: UI.camp && UI.camp.hints, human: G.pl.map(q => q.human) }));
-    console.log('  chapter', id, JSON.stringify(info));
-    let lastSig = '', lastT = Date.now();
-    for (let it = 0; it < 900; it++) {
-      const o = await probe(p); if (p.errs.length) { await fail(p, tag, 'js-error', p.errs[0]); break; }
-      { const gk = await p.$("#goalok:visible"); if (gk) { await gk.tap(); await sleep(300); continue; } }
-      if (o.tw && !o.over) { await sleep(80); continue; }
-      for (const m of o.bad) await fail(p, tag, 'check', m);
-      if (o.over) break;
-      if (o.sig !== lastSig) { lastSig = o.sig; lastT = Date.now(); } else if (Date.now() - lastT > 8000) { await fail(p, tag, 'stuck', 'no change for 8 s'); break; }
-      if (!o.mine) { await sleep(100); continue; }
-      if (o.step === 'place') { if (!o.glows.length) { await sleep(200); continue; } const g = pick(o.glows); await tapAt(p, g.x, g.y); await confirmPlace(p); if (await waitChange(p, o.sig, 2500) < 0) await fail(p, tag, 'dead-tap', 'glow'); }
-      else if (o.step === 'fig') { const useFig = o.fglows.length && rnd() < .6; const t = useFig ? pick(o.fglows) : (o.skip || pick(o.fglows)); await tapAt(p, t.x, t.y); if (await waitChange(p, o.sig, 2500) < 0) await fail(p, tag, 'dead-tap', 'fig'); }
-    }
-    await sleep(9500);
-    const end = await p.evaluate(() => ({ over: !!G.over, res: !!document.querySelector('.gxc-res'), txt: (document.querySelector('.gxc-res h2') || {}).textContent, prog: JSON.stringify(GXC.progress().ch) }));
-    console.log('  chapter', id, 'end', JSON.stringify(end)); if (!end.over) await fail(p, tag, 'unfinished', 'chapter game did not end'); else if (!end.res) await fail(p, tag, 'story', 'no chapter result screen'); else stat.results++;
-  } catch (e) { await fail(p, tag, 'crash', e.message); }
-  await p.context().close();
-}
-// ---------- chapter-1 win rate: a newcomer who follows the hint (the normal computer's pick) about half the time, and plays like the easy computer otherwise ----------
-async function winRates(b) {
-  const p = await newPage(b, 390, 763);
-  const r = await p.evaluate(n => {
-    const camp = window.CAMPAIGN.chapters[0]; UI.sim = 1; const out = {};
-    const run = (style) => { let wins = 0, ties = 0, sc = [0, 0];
-      for (let g = 0; g < n; g++) {
-        DEFSEED = 1000 + g; newGame({ np: 2, seats: ['human', 'ai'], lv: ['normal', camp.opponent.aiLevel], ex: camp.setup.ex }); DEFSEED = null;
-        let guard = 0; while (!G.over && guard++ < 400) { const s = sideToAct(), me = P(s).human; let mv;
-          if (!me) mv = aiMove(s); else { const lvl = rnd(100) < style * 100 ? 'normal' : 'easy'; if (G.step === 'place') { const pl = aiPlan(s, lvl); AIPLAN = { turn: G.turn, p: s, plan: pl }; mv = pl.place; } else mv = (AIPLAN && AIPLAN.turn === G.turn && AIPLAN.p === s) ? AIPLAN.plan.fig : bestFigNow(s, lvl); }
-          if (!mv || !performMove(mv, s).success) break; }
-        if (G.over) { const w = G.over.win; if (w.length === 1 && w[0] === 0) wins++; else if (w.length > 1) ties++; sc[0] += G.pl[0].score; sc[1] += G.pl[1].score; } }
-      return { wins: wins / n, ties: ties / n, avg: sc.map(x => Math.round(x / n)) }; };
-    for (const st of (window.__P || [0, .15, .3, .5, 1])) out['follows hint ' + Math.round(st * 100) + '%'] = run(st);
-    return out; }, C1N);
-  console.log('Chapter 1 simulated win rates (' + C1N + ' games each; a newcomer who follows the ghost finger X% of turns and otherwise plays like the easy computer):', JSON.stringify(r));
-  await p.context().close(); return r;
-}
+// the journey: ../journey-test.js and ../journey-taps.js (screens), ../campsim.js (win rates)
 (async () => {
   URL = process.env.URL || await gx.url('rampart-and-vine', { file: path.join(__dirname, 'rampart.html') });
   const b = await PW.chromium.launch({ args: ['--no-sandbox'] });
   const jobs = [];
   for (let i = 0; i < GAMES; i++) { const [W, H] = SIZES[i % 2], v = VARIANTS[i % VARIANTS.length]; jobs.push(() => playGame(b, W, H, { ...v, rivals: i % 5 === 4 ? 2 : 1, lv: i % 3 === 2 ? 'hard' : i % 3 === 1 ? 'easy' : 'normal' }, `g${i}-${W}x${H}`, { rotate: i < ROT, first: i % 4 === 0, tipsOff: i % 6 === 5, shot: i === 1 ? 'game-end.png' : null })); }
-  if (STORY) { const ids = (process.env.CH || 'c1,c7,c10').split(','); ids.slice(0, Math.max(STORY, 1) * 3).forEach((id, k) => jobs.push(() => playChapter(b, SIZES[k % 2][0], SIZES[k % 2][1], id, 'story-' + id))); }
   const q = jobs.slice(); await Promise.all(Array.from({ length: PAR }, async () => { while (q.length) await q.shift()(); }));
-  if (C1N) await winRates(b);
   await b.close();
   console.log('help kit', JSON.stringify(hstat)); console.log('\nsteps', stat.steps, JSON.stringify(stat)); console.log(fails.length ? 'FAILURES: ' + fails.length : 'SWEEP CLEAN');
   fs.writeFileSync(path.join(SHOTS, 'results.json'), JSON.stringify({ stat, fails }, null, 1)); process.exit(fails.length ? 1 : 0);
