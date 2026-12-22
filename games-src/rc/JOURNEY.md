@@ -61,23 +61,23 @@ Old saves: c1 to c10 keep their ids and shells; new stops before the furthest ol
 Only by help, and all of it stands on the card under "Start": what is already in camp, how many items, the dog, kinder or harsher morning cards (the book's own easier and harder decks).
 After two lost games: an easier start, or go on.
 
-Win rates in percent, played by the computer partner of the game, who plans every day with some care (`node journey-sim.js 40`; stops 3, 4, 9 and 11 with 60 games).
-Not checked with people. Medium jumps by more than 10 points around stop 9 (65, 48, 65): a whole island between two short tasks.
+Win rates in percent on the corrected base box, 50 games a cell, played by the computer partner of the game, who plans every day with some care (`node journey-sim.js 50`).
+Not checked with people. Neighbours on Medium lie more than 10 points apart at stops 1 to 2, 6 to 7, 9 to 10 and 10 to 11.
 
 | Stop | Easy | Medium | Hard | last day |
 |---|---|---|---|---|
-| 1 Driftwood Dawn | 95 | 88 | 85 | 3.0 |
-| 2 A Roof Overhead | 80 | 80 | 75 | 4.5 |
-| 3 Beyond the Treeline | 98 | 77 | 47 | 2.6 |
-| 4 Smoke on the Hill | 93 | 72 | 32 | 10.1 |
-| 5 Strange Crosses | 85 | 80 | 43 | 5.1 |
-| 6 The Dark Temple | 98 | 68 | 48 | 4.9 |
-| 7 The Fifth Cross | 88 | 68 | 38 | 8.4 |
-| 8 The Mountain Coughs | 95 | 65 | 55 | 3.4 |
-| 9 Two Planks and a Wish | 82 | 48 | 28 | 7.2 |
-| 10 Not the Pot | 95 | 65 | 38 | 3.2 |
-| 11 The Last Page | 73 | 52 | 45 | 7.2 |
-| 12 Signal in the Gale | 85 | 53 | 40 | 6.5 |
-| 13 Hearth and Home | 85 | 45 | 35 | 6.7 |
-| 14 Four Good Logs | 93 | 57 | 40 | 3.5 |
-| 15 Is Everybody Alive? | 90 | 43 | 33 | 6.9 |
+| 1 Driftwood Dawn | 98 | 94 | 74 | 2.9 |
+| 2 A Roof Overhead | 90 | 72 | 60 | 4.3 |
+| 3 Beyond the Treeline | 100 | 82 | 38 | 2.6 |
+| 4 Smoke on the Hill | 96 | 74 | 38 | 9.9 |
+| 5 Strange Crosses | 80 | 76 | 52 | 5.1 |
+| 6 The Dark Temple | 98 | 76 | 54 | 4.9 |
+| 7 The Fifth Cross | 84 | 64 | 48 | 8.2 |
+| 8 The Mountain Coughs | 100 | 72 | 56 | 3.3 |
+| 9 Two Planks and a Wish | 76 | 66 | 46 | 7.3 |
+| 10 Not the Pot | 90 | 48 | 42 | 3.3 |
+| 11 The Last Page | 84 | 62 | 28 | 7.0 |
+| 12 Signal in the Gale | 72 | 56 | 42 | 6.4 |
+| 13 Hearth and Home | 96 | 56 | 30 | 8.0 |
+| 14 Four Good Logs | 84 | 52 | 52 | 3.5 |
+| 15 Is Everybody Alive? | 66 | 44 | 28 | 7.3 |
