@@ -4,7 +4,7 @@ Every picture the game shows is a named slot. `games/perch-and-plume/media/<stem
 
 Style block (in front of every prompt): Flat 2D naturalist field-guide illustration, soft gouache and watercolour texture, clean shapes, gentle cel shading, warm parchment cream, moss green, ochre and slate-blue palette, thin warm-brown outlines, no 3D, no photo realism, no text, no letters, no numbers, no logos.
 
-## Wave 1 (first minute): 35 pictures
+## Wave 1 (first minute): 36 pictures
 
 | stem | size | ratio | alpha | slot |
 |---|---|---|---|---|
@@ -28,6 +28,7 @@ Style block (in front of every prompt): Flat 2D naturalist field-guide illustrat
 | portrait-corvin | 512x512 | 1:1 | no | Portrait: Corvin Ashdown, boss of act 1 (cover) |
 | portrait-delphine | 512x512 | 1:1 | no | Portrait: Delphine Reedly, boss of act 2 (cover) |
 | portrait-barnaby | 512x512 | 1:1 | no | Portrait: Lord Barnaby Quill, final boss (cover) |
+| portrait-flock | 512x512 | 1:1 | no | Portrait: The Rival Flock, wild birds (cover) |
 | portrait-you | 512x512 | 1:1 | no | Portrait: You, the young naturalist (cover) |
 | bird-copper-warbler | 512x512 | 1:1 | no | Bird card picture: Copper Warbler (cover, square art box on the card) |
 | bird-tidal-warbler | 512x512 | 1:1 | no | Bird card picture: Tidal Warbler (cover, square art box on the card) |
@@ -44,7 +45,7 @@ Style block (in front of every prompt): Flat 2D naturalist field-guide illustrat
 | bird-slate-jay | 512x512 | 1:1 | no | Bird card picture: Slate Jay (cover, square art box on the card) |
 | bird-gilded-jay | 512x512 | 1:1 | no | Bird card picture: Gilded Jay (cover, square art box on the card) |
 
-## Wave 2 (every remaining card and piece): 207 pictures
+## Wave 2 (every remaining card and piece): 208 pictures
 
 | stem | size | ratio | alpha | slot |
 |---|---|---|---|---|
@@ -220,12 +221,12 @@ Style block (in front of every prompt): Flat 2D naturalist field-guide illustrat
 | bonus-marsh | 500x700 | 5:7 | no | Bonus card picture: Marsh Walker (cover) |
 | bonus-bargain | 500x700 | 5:7 | no | Bonus card picture: Bargain Watcher (cover) |
 | bonus-brood | 500x700 | 5:7 | no | Bonus card picture: Full Nests (cover) |
-| bonus-hoarder | 500x700 | 5:7 | no | Bonus card picture: Pantry Keeper (cover) |
+| bonus-nursery | 500x700 | 5:7 | no | Bonus card picture: Busy Nursery (cover) |
+| bonus-hunt-watch | 500x700 | 5:7 | no | Bonus card picture: Hunt Watcher (cover) |
 | bonus-flock-friend | 500x700 | 5:7 | no | Bonus card picture: Flock Friend (cover) |
 | bonus-even-rows | 500x700 | 5:7 | no | Bonus card picture: Even Rows (cover) |
 | bonus-sketchbook | 500x700 | 5:7 | no | Bonus card picture: Full Sketchbook (cover) |
 | bonus-anything-goes | 500x700 | 5:7 | no | Bonus card picture: Anything Goes (cover) |
-| bonus-one-dish | 500x700 | 5:7 | no | Bonus card picture: One Dish (cover) |
 | bonus-paintbox | 500x700 | 5:7 | no | Bonus card picture: Paintbox (cover) |
 | bonus-herbarium | 500x700 | 5:7 | no | Bonus card picture: Herbarium (cover) |
 | bonus-sky-diary | 500x700 | 5:7 | no | Bonus card picture: Sky Diary (cover) |
@@ -251,6 +252,7 @@ Style block (in front of every prompt): Flat 2D naturalist field-guide illustrat
 | nest-ground | 128x128 | 1:1 | yes | ground nest icon on bird cards (contain) |
 | nest-platform | 128x128 | 1:1 | yes | platform nest icon on bird cards (contain) |
 | nest-star | 128x128 | 1:1 | yes | star nest icon on bird cards (contain) |
+| nest-none | 128x128 | 1:1 | yes | none nest icon on bird cards (contain) |
 | food-gs | 256x256 | 1:1 | yes | Grub-or-seed die face (contain) |
 | food-any | 256x256 | 1:1 | yes | Any-food cost icon on bird cards (contain) |
 | ui-tray | 768x256 | 3:1 | yes | The face-up bird tray (contain) |

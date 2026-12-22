@@ -190,7 +190,7 @@ function bootDrawers() {
   } catch (e) { }
   try {
     GX.reference([
-      { id: 'birds', title: 'Birds', items: PP.DATA.birds.map(function (b) { var pw = PP.power(b.id); return { id: b.id, name: b.n, count: 1, text: pw.txt, tags: b.h.split('').map(function (x) { return HABN['FGW'.indexOf(x)]; }).concat([b.nest + ' nest', (pw.col || 'no') + ' power']), meta: b.p + ' points · eggs ' + b.e + ' · ' + b.ws + ' cm' }; }) },
+      { id: 'birds', title: 'Birds', items: PP.DATA.birds.map(function (b) { var pw = PP.power(b.id); return { id: b.id, name: b.n, count: 1, text: pw.txt, tags: b.h.split('').map(function (x) { return HABN['FGW'.indexOf(x)]; }).concat([(b.nest === 'none' ? 'no' : b.nest === 'star' ? 'any' : b.nest) + ' nest', (pw.col || 'no') + ' power']), meta: b.p + ' points · eggs ' + b.e + ' · ' + b.ws + ' cm' }; }) },
       { id: 'bonus', title: 'Bonus cards', items: PP.DATA.bonus.map(function (bc) { return { id: 'bonus-' + bc.id, name: bc.n, count: 1, text: bc.txt + '. ' + bonusTiers(bc) + '.', tags: ['bonus'] }; }) },
       { id: 'goals', title: 'Round goals', items: PP.DATA.goals.map(function (g) { return { id: 'goal-' + g.id, name: g.n, count: 1, text: 'Scored at the end of a round: most wins.', tags: ['goal'] }; }) }
     ], { title: 'All cards', label: 'Cards', button: false, picture: function (it, big) { return PP.B[it.id] ? '<div style="position:relative;width:' + (big ? 200 : 52) + 'px;height:' + (big ? 200 : 52) + 'px;border-radius:8px;overflow:hidden" class="bc">' + artHTML('bird-' + it.id) + '</div>' : null; } });
