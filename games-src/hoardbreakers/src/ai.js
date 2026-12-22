@@ -45,7 +45,7 @@ function odd(G, h) {   // cards that do not simply strike what is chosen: a tile
   var L = [], best = {}, one = 0, d = E.tileDist(G, hk(h)); E.legal(G).forEach(function (m) { if (m.t !== 'power' || m.tg && !m.at) return; var p = D.POW[m.p], s = 0, on = m.at ? tilesOf(G, m.at) : [];
     if (p.pre) s = Math.max.apply(null, [0].concat(G.mons.filter(function (o) { return !E.shut(G, o) && d[hk(o)] <= 3; }).map(function (o) { return blow(G, h, m.p, [o.uid]).s; }))) * .95;
     else if (p.fire) s = on.length * 1.3 - .7; else if (p.lay) s = m.at === hk(h) ? Math.min(3, G.mons.filter(function (o) { return hk(o) !== m.at && d[hk(o)] <= 3; }).length) * .9 - .8 : 0;
-    else if (p.flee) { one = G.heroes.filter(function (o) { return o !== h && o.hp > 0 && hk(o) === m.at && on.some(function (q) { return E.adj(G, o, q); }); }).length; s = one * 1.1 + on.length * .35 - .9; }
+    else if (p.flee) { one = G.heroes.filter(function (o) { return o !== h && o.hp > 0 && hk(o) === m.at && on.some(function (q) { return E.adj(G, o, q); }); }).length; s = one * 1.5 + on.length * .45 - .7; }
     else if (p.send) { var u = G.mons.filter(function (o) { return o.uid === m.tg[0]; })[0], hit = on.filter(function (o) { return o !== u; }).map(function (o) { return blow(G, h, m.p, [o.uid]).s; }); s = (hit.length ? Math.max.apply(null, hit) * .9 : 0) + (hk(u) === hk(h) && m.at !== hk(h) ? .5 : -.1); }
     if (s > 0 && (!best[m.p] || s > best[m.p].s)) best[m.p] = { s: s, m: m }; }); for (var k in best) L.push(best[k]); return L; }
 function far1(G, k) { var d = E.tileDist(G, k); return Math.min.apply(null, [9].concat(G.heroes.filter(E.up).map(function (o) { return d[hk(o)] === undefined ? 9 : d[hk(o)]; }))); }   // how far the nearest hero is

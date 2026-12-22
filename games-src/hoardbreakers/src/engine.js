@@ -87,7 +87,7 @@ E.newGame = function (o) {
   if (o.set) o.set(G, { mon: function (k, x, y, i) { G.mons.push({ uid: G.uid++, k: k, x: x, y: y, hp: D.MON[k].hp }); G.heroes[i].cards.push({ k: k }); G.mon.splice(G.mon.indexOf(k), 1); } }); out = []; startTurn(G); run(G); G.opening = 1; return G; };
 // the numbers of an adventure for this level and number of heroes, with what earlier choices bring
 E.config = function (adv, lvl, n, gifts) { var A = D.ADV[adv], c = {}, k; ['size', 'start', 'tile', 'win', 'foe', 'room', 'doors', 'thing', 'pairs', 'slow', 'brew', 'hunter', 'smoke', 'sleeper', 'greed', 'dark', 'rift', 'enca', 'laid', 'siege'].forEach(function (f) { if (A[f] !== undefined) c[f] = A[f]; });
-  for (k in A.tune[lvl]) c[k] = A.tune[lvl][k]; ['n', 'hp', 'wave'].forEach(function (f) { if (Array.isArray(c[f])) c[f] = c[f][n - 1]; }); c = E.clone(c); if (n === 1 && c.smoke) { c.smoke[0] += 3; if (c.twice) c.twice += 4; }   // one hero finds tiles half as fast
+  for (k in A.tune[lvl]) c[k] = A.tune[lvl][k]; ['n', 'hp', 'wave', 'time', 'deep'].forEach(function (f) { if (Array.isArray(c[f])) c[f] = c[f][n - 1]; }); c = E.clone(c); if (n === 1 && c.smoke) { c.smoke[0] += 3; if (c.twice) c.twice += 4; }   // one hero finds tiles half as fast
   (gifts || []).forEach(function (g) { var q = D.GIFTS[g]; if (!q || q.adv !== adv) return; for (k in q.add) if (k === 'at') c.at = c.at.map(function (v) { return v + q.add.at; }); else c[k] = k === 'n' || k === 'hp' ? Math.max(1, c[k] + q.add[k]) : (c[k] || 0) + q.add[k]; }); return c; };
 E.tell = function (G, t) { return t.replace('{n}', G.c.n).replace('{noise}', G.c.noise).replace('{wave}', G.c.wave).replace('{every}', G.c.every).replace('{time}', G.c.time); };   // texts with this game's numbers
 E.goal = function (G) { return E.tell(G, D.ADV[G.adv].goal); };
@@ -164,7 +164,7 @@ E.newFoe = function (G, k, at, hp) { var m = put(G, k, at); if (!m) return null;
 // an adventure card comes into the encounter pile: on top, or shuffled among the top n
 E.addEnc = function (G, id, n) { if (G.card === id || G.encD.concat(G.encDis).indexOf(id) >= 0) return; G.encN++; under(G, id, n); };
 function under(G, id, n) { if (n === 'top') { G.encD.push(id); return; } G.encD = G.encD.concat(shuffle(G, G.encD.splice(-n, n).concat([id]))); }
-E.clock = function (G, n) { G.time = n; ev('time', { n: n }); E.addEnc(G, 'song', 'top'); };   // the hours at the gate, and the card that takes them
+E.clock = function (G, n, deep) { G.time = n; ev('time', { n: n }); E.addEnc(G, 'song', deep || 'top'); };   // the hours at the gate, and the card that takes them
 function mark(G, id, k) { if (G.tiles[k].marker) return false; G.tiles[k].marker = id; ev('mark', { id: id, at: k, from: k }); return true; }   // a thing on a tile
 function clear(G, k) { var id = G.tiles[k].marker; delete G.tiles[k].marker; ev('unmark', { id: id, at: k }); }
 function pick(G, k, d, low) {   // the next tile; one that would close the last way on goes under a later one
@@ -175,7 +175,7 @@ function explore(G, h, k, d, low) {   // a new tile and all that comes with it; 
   var n = nb(k, d), id = pick(G, k, d, low), t = lay(G, k, d, id), T = D.TILE[id], black = t.arrow === 'black', s; G.laid++;
   if (G.c.strew && G.c.strew.indexOf(G.laid) >= 0) mark(G, G.c.thing, n);
   if (T.door && G.doors && G.doors.length && (s = E.openSides(G, n)).length) { t.shut = s[0]; t.token = G.doors.shift(); mark(G, 'door', n); }
-  if (T.kind === 'gate') { chamber(G, h, n, T.set); if (G.c.rift) { mark(G, 'rift', n); if (G.c.time) E.clock(G, G.c.time); } } else fill(G, h, n); if (G.c.pairs && black) spawn(G, h, n);
+  if (T.kind === 'gate') { chamber(G, h, n, T.set); if (G.c.rift) { mark(G, 'rift', n); if (G.c.time) E.clock(G, G.c.time, G.c.deep); } } else fill(G, h, n); if (G.c.pairs && black) spawn(G, h, n);
   if (T.long && G.stack.length && !G.over && (s = E.openSides(G, n)).length) black = explore(G, h, n, s[0], low) || black; return black; }
 function takeCard(G, k) { var a = [G.mon, G.monDis].filter(function (q) { return q.indexOf(k) >= 0; })[0]; if (!a) return false; a.splice(a.indexOf(k), 1); return true; }
 function chamber(G, h, n, set) {   // the rooms behind a gate, the chamber card, and who stands there

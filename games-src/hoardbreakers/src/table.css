@@ -199,3 +199,5 @@ img{display:block;pointer-events:none}[hidden]{display:none!important}
 .fig.sink>.f{transform:translateY(70px) scale(.3)!important;opacity:0;transition:all 1s}.fig.fade>.f{opacity:0;transform:scale(1.15)!important;transition:all 1s}
 .btn.on{outline:3px solid #f8da86}.mix button.on{background:var(--grain),#f8da86}.rug.many{overflow-x:auto;justify-content:flex-start!important;padding:10px 6px}
 @media(min-width:900px){.pickp .btns{flex-direction:column}}@media(max-width:899px){.pickp .btns{gap:7px}.pickp .btn{min-height:44px;padding:4px 14px;font-size:17px}#acts{flex-wrap:wrap;justify-content:center}}
+@media(min-width:900px){.card.sel .pic{height:calc(96*var(--u));object-fit:cover}}@media(min-width:900px) and (max-width:1700px){.card.sel .pic{height:calc(66*var(--u))}}@media(max-width:899px){.card.sel .pic{height:42px}}
+.mate.away .bust{opacity:.38}@media(max-width:899px){.mate .cds .cd.gone{font-size:12px;padding:1px 5px;min-height:18px;white-space:nowrap}}
