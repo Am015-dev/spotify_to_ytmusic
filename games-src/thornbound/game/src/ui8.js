@@ -24,6 +24,8 @@ function touchesMe(e,me){if(me<0)return false;const m=e.m;if(!m)return e.s===me;
 const BIGK=['inf','steal','elim','kcsteal','rm','inv','tac','fav'];
 // Royal Audit halves every other bid: say what the numbers became
 function auditLine(s){const me=vs();return (s===me?'You play':sideName(s)+' plays')+' Royal Audit. '+G.pl.map((p,i)=>i===s||p.bid==null?'':(i===me?'Your ':sideName(i)+'\u2019s ')+cinfo(p.bid).strength+' counts as '+G.bstr[i]).filter(Boolean).join(', ')+'.'}
+// your revealed bid counts differently from the number printed on it (Royal Audit halves it, Ward Towers adds 3)
+function bidNote(){const me=vs();if(me<0||!G||!G.bidRev||!G.bstr)return null;const b=G.pl[me].bid;if(b==null||b<0)return null;const pr=cinfo(b).strength,v=G.bstr[me];return v==null||v<0||v===pr?null:{pr,v,why:v>pr?'Towers':'Audit'}}
 // cards turned up for a Clash: one caption with every side's card and its number
 function flipItem(l0){const L=G.log.filter(e=>e.i>l0&&/ reveals .*\(\d+\)/.test(e.t)&&!/reveals their hand/.test(e.t));if(!L.length||!G.clash)return null;const me=vs(),nums=e=>(e.t.match(/\((\d+)\)/g)||[]).map(x=>+x.slice(1,-1)),vals={};for(const e of L)vals[e.s]=nums(e);
   return {t:'news',at:L[0].i,s:null,lab:'Flip',flip:1,vals,text:(L.length<3?REG[G.clash.r].replace(/^The /,'')+': ':'')+L.sort((a,b)=>(b.s===me)-(a.s===me)).map(e=>(e.s===me?(L.length<3?'you ':'You '):sideName(e.s)+' ')+nums(e).join('+')).join(', ')+'.',k:'flip',big:false,keep:true,mine:true,m:{k:'flip',r:G.clash.r}}}
