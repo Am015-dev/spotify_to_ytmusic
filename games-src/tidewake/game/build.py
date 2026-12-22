@@ -16,9 +16,11 @@ function glbLoadK() {
   var first = !GLBK.p; GLBK.v = v; GLBK.ok = false; if (!first) try { GXGLB.dispose(); } catch (e) {}
   var me = GLBK.p = Promise.all([GXGLB.load('models/junk' + v + '.glb'), GXGLB.load('models/leviathan' + v + '.glb')]).then(function (r) {
     if (GLBK.p !== me) return;
-    GLBK.junk = GXGLB.prep(r[0], { len: .76, ground: true, env: .8 }); GLBK.lev = GXGLB.prep(r[1], { h: .58, ground: true, env: .8 }); GLBK.ok = true; glbRefresh();
+    GLBK.junk = GXGLB.prep(r[0], { len: .76, ground: true, env: .8 }); GLBK.lev = GXGLB.prep(r[1], { h: .58, ground: true, env: .8 }); glbLight(GLBK.junk, .3); glbLight(GLBK.lev, .75); GLBK.ok = true; glbRefresh();
   }).catch(function () { if (GLBK.p === me) GLBK.p = null; });
 }
+// the painted models are dark from straight above: let their own picture glow a little so they read on the board
+function glbLight(o, k) { o.traverse(function (m) { if (m.isMesh && m.material) { var t = m.material; if (t.map) { t.emissiveMap = t.map; t.emissive = new THREE.Color('#ffffff'); } t.emissiveIntensity = t.map ? k : 0; t.needsUpdate = true; } }); }
 function glbRefresh() {
   if (!K.on || !GLBK.ok) return;
   Object.keys(S.ships).forEach(function (k) { var s = S.ships[k]; if (!s.g) return; var vis = s.g.visible; K.gShips.remove(s.g); if (s.wake) { K.gShips.remove(s.wake); s.wake.geometry.dispose(); } if (s.ring) K.gShips.remove(s.ring); s.g = null; buildShip3D(s); s.g.visible = vis; });
@@ -27,11 +29,12 @@ function glbRefresh() {
 }
 function glbDressShip(s, g, col) {
   g.children.forEach(function (c) { c.visible = false; });
-  var m = GLBK.junk.clone(true); g.add(m);
+  var m = GLBK.junk.clone(true); m.scale.multiplyScalar(.94); g.add(m);
   var h = GLBK.junk.userData.size.y, flag = new THREE.Mesh(new THREE.PlaneGeometry(.1, .05, 4, 1), new THREE.MeshStandardMaterial({ color: col.sail, side: THREE.DoubleSide, roughness: .8, emissive: col.sail, emissiveIntensity: .3 }));
   flag.position.set(-.06, h + .035, 0); g.add(flag); s.flag = flag; s.sails.length = 0;
   var pole = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .07, 5), new THREE.MeshStandardMaterial({ color: '#5a3b22' })); pole.position.set(-.01, h, 0); g.add(pole);
-  var ring = new THREE.Mesh(new THREE.TorusGeometry(.3, .011, 6, 36), new THREE.MeshStandardMaterial({ color: col.sail, emissive: col.sail, emissiveIntensity: .35, roughness: .5 })); ring.rotation.x = Math.PI / 2; ring.position.y = .02; g.add(ring);
+  var base = new THREE.Mesh(new THREE.CylinderGeometry(.31, .33, .03, 40), new THREE.MeshStandardMaterial({ color: col.sail, emissive: col.sail, emissiveIntensity: .35, roughness: .55 })); base.position.y = .0; g.add(base);
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(.32, .014, 6, 40), new THREE.MeshStandardMaterial({ color: '#fff2cf', emissive: '#fff2cf', emissiveIntensity: .3, roughness: .5 })); ring.rotation.x = Math.PI / 2; ring.position.y = .016; g.add(ring);
 }
 function glbDressLev(L, g) {
   g.children.forEach(function (c) { c.visible = false; });
@@ -67,10 +70,15 @@ KIT_PATCHES=[
  # 8. the 2D board: the leviathan tile shows the painted thumbnail
  ("L.node = el('g', { 'pointer-events': 'none', filter: 'url(#tw2sh)' }, R2.gTiles, s);","L.node = el('g', { 'pointer-events': 'none', filter: 'url(#tw2sh)' }, R2.gTiles, s);\n    var lvg = L.node.querySelector('.lv'); if (lvg) lvg.innerHTML = '<image href=\"models/leviathan@512.webp\" x=\"' + (cx - .47) + '\" y=\"' + (cy - .56) + '\" width=\".94\" height=\".94\"/>';"),
  # 9. painted sea (tile-water-a..d, one per square) and compass rose, when media/ has loaded them before the board is painted (TW_ART, loaded in the page head); the drawn sea is the fallback
- ("x.fillStyle = g; x.fillRect(0, 0, S_, S_);\n  // ink-wash blotches","x.fillStyle = g; x.fillRect(0, 0, S_, S_);\n  if (global.TW_ART && TW_ART.water) for (var wr = 0; wr < 6; wr++) for (var wc = 0; wc < 6; wc++) x.drawImage(TW_ART.water[(wr * 2 + wc * 3) % 4], wc * pu, wr * pu, pu + 1, pu + 1);\n  // ink-wash blotches"),
+ ("x.fillStyle = g; x.fillRect(0, 0, S_, S_);\n  // ink-wash blotches","x.fillStyle = g; x.fillRect(0, 0, S_, S_);\n  if (global.TW_ART && TW_ART.water) for (var wr = 0; wr < 6; wr++) for (var wc = 0; wc < 6; wc++) x.drawImage(TW_ART.water[(wr * 2 + wc * 3) % 4], X(wc - G), X(wr - G), pu + 1, pu + 1);\n  x.fillStyle = 'rgba(9,42,62,.66)'; x.fillRect(0, 0, S_, S_);\n  // ink-wash blotches"),
  ("function compass(x, cx, cy, R, a) {\n  x.save();","function compass(x, cx, cy, R, a) {\n  if (global.TW_ART && TW_ART.compass) { x.save(); x.globalAlpha = a; x.drawImage(TW_ART.compass, cx - R * 1.08, cy - R * 1.08, R * 2.16, R * 2.16); x.restore(); return; }\n  x.save();"),
  ("'<filter id=\"tw2glow\"","(global.TW_ART && TW_ART.water ? '<pattern id=\"tw2water\" patternUnits=\"userSpaceOnUse\" width=\"2\" height=\"2\"><image href=\"media/tile-water-a.webp\" width=\"1\" height=\"1\"/><image href=\"media/tile-water-b.webp\" x=\"1\" width=\"1\" height=\"1\"/><image href=\"media/tile-water-c.webp\" y=\"1\" width=\"1\" height=\"1\"/><image href=\"media/tile-water-d.webp\" x=\"1\" y=\"1\" width=\"1\" height=\"1\"/></pattern>' : '') + '<filter id=\"tw2glow\""),
- ("fill: 'url(#tw2sea)' }, g);","fill: 'url(#tw2sea)' }, g); if (global.TW_ART && TW_ART.water) el('rect', { x: -lo, y: -lo, width: lo * 2, height: lo * 2, fill: 'url(#tw2water)' }, g);"),
+ ("fill: 'url(#tw2sea)' }, g);","fill: 'url(#tw2sea)' }, g); if (global.TW_ART && TW_ART.water) el('rect', { x: -lo, y: -lo, width: lo * 2, height: lo * 2, fill: 'url(#tw2water)' }, g); el('rect', { x: -lo, y: -lo, width: lo * 2, height: lo * 2, fill: 'rgba(9,42,62,.66)' }, g);"),
+ # 10. leviathan tiles are red on the board, in 2D and on the reference cards (danger = red everywhere, sea tiles = teal)
+ ("g.addColorStop(0, '#1a4a58'); g.addColorStop(.6, '#0e2f3d'); g.addColorStop(1, '#061821');","g.addColorStop(0, '#b8453a'); g.addColorStop(.6, '#8e2a26'); g.addColorStop(1, '#5e1717');"),
+ ("R() < .5 ? '40,140,150' : '5,20,30'","R() < .5 ? '210,90,60' : '50,8,8'"),
+ ('<stop offset="0" stop-color="#17343f"/><stop offset="1" stop-color="#07151c"/>','<stop offset="0" stop-color="#b8453a"/><stop offset="1" stop-color="#6a1b1a"/>'),
+ ('<stop offset="0" stop-color="#1a4a58"/><stop offset="1" stop-color="#061821"/>','<stop offset="0" stop-color="#b8453a"/><stop offset="1" stop-color="#6a1b1a"/>'),
 ]
 kit=rd(os.path.join(SP,'tidewake','kit','kit.js'))
 miss=[a for a,_ in KIT_PATCHES if a not in kit]

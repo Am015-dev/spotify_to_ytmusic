@@ -1,0 +1,170 @@
+/* ===================== board.css: the look of the table (loaded last of the game's own CSS) =====================
+   One wire tile everywhere (board, info strip, job card, help): ivory face, dark number, a coloured cable band across the top.
+     blue band = number 1 to 12, yellow band + Y, red band + R. Face down = navy back with the copper wire. Cut = grey, laid flat, band snapped.
+   One info token everywhere: a white disc with a dark ring and the number. Type: 17 status, 16 body, 14-15 small. Only what matters now is lit. */
+:root{--ivory:#f8edd4;--tink:#1d1712;--wb:#1f5fc4;--wy:#f2b600;--wr:#c62a1e;--back:#2c3570;--cream:#fff1d2;--panel:#17110b}
+#tb,#tb *{font-variant-numeric:lining-nums tabular-nums}
+/* top: fuse, wires cut, finished numbers */
+#tb #strip{height:46px;padding:2px 8px;gap:10px;background:var(--panel);border-bottom:0}
+#tb .fz{height:40px;align-items:center;position:relative}
+#tb .rp{margin-top:0}
+#tb .fz .bm{margin:0}
+#tb .fz::after{content:attr(data-left);position:absolute;right:0;bottom:0;width:36px;text-align:center;font-weight:800;font-size:18px;line-height:28px;color:#fff;z-index:2;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
+#tb #cutc .cc{font-size:17px!important;font-weight:800;line-height:1.1;color:var(--cream);text-align:center}
+#tb #cutc .cc b{font-size:17px;color:#ffd34d}
+#tb #cutc .cc span{display:block;font-size:14px;font-weight:600}
+#tb .trk{grid-template-columns:repeat(6,21px);grid-auto-rows:20px;gap:2px}
+#tb #track .cn12{width:21px;min-width:0;height:20px;border-radius:10px;border:0;background:#4a4138;color:#fff;font-weight:700;font-size:14px!important;line-height:20px}
+#tb #track .cn12.done{background:#1f7a33}
+#spop{position:absolute;left:0;top:0;transform:translateX(-50%);z-index:21;opacity:1;min-width:70px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#1f7a33;color:#fff;height:42px;margin-top:2px;display:grid;place-items:center;animation:none}
+#spop b{font-weight:800;font-size:22px;line-height:1;color:#fff;text-shadow:none}
+#spop.bad{background:#b3140c}#spop.bad b{color:#fff}
+#spop.on{animation:none}
+/* the one line: who acts and what to do, or what just happened */
+#tb #say{height:46px;flex:none;padding:0 14px;gap:9px;background:var(--panel);box-shadow:none;border-top:1px solid #45382a;font-weight:700;font-size:17px;line-height:1.18;letter-spacing:0;color:var(--cream);text-shadow:none;text-wrap:balance}
+#tb #say::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--sc,transparent)}
+#tb #say.good{color:#b6f5a0}#tb #say.bad{color:#ffb9ab}
+#tb #pv{background:#2d2415;border:0;padding:6px 12px;font-size:16px;line-height:1.25;max-height:none;color:var(--cream)}
+#tb #pv .wsd{font-size:15px;min-height:32px}
+/* gear cards and the red / yellow strip */
+#tb #gear,#tb #gear.mini{padding:5px 4px 0;gap:5px}
+#tb #gear .eqk{width:52px;height:44px;border:2px solid #14110c;border-radius:7px;overflow:hidden;padding:0;filter:none;box-shadow:0 2px 3px rgba(0,0,0,.45)}
+#tb #gear .eqk b,#tb #gear .eqk .en{display:none}
+#tb #gear .eqk.lk b{display:block;font-size:20px!important}
+#tb #gear .eqk .nd,#tb #gear .eqk.ready::after,#tb #gear .eqk.used::after{display:block;position:absolute;left:0;right:0;bottom:0;height:19px;background:var(--panel);color:#ffe9ad;font-weight:700;font-size:15px!important;line-height:19px!important;text-align:center;text-shadow:none}
+#tb #gear .eqk.ready::after{content:"Ready";background:#1f7a33;color:#fff}
+#tb #gear .eqk.used::after{content:"Used"}
+#tb #gear .eqk .lkc{right:3px;top:3px;width:18px;height:18px;border-radius:4px;background:var(--panel);display:grid;place-items:center;opacity:1}
+#tb #gear .eqk .lkc svg{width:13px;height:13px}
+#tb #gear .eqk.glow{box-shadow:0 0 0 2px #ffd34d;animation:none}
+#tb #gear .jc,#tb #gear.mini .jc{min-height:44px;padding:0 7px;gap:4px;border:0;border-radius:7px;background:var(--panel);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+#tb #gear .jc .mkl{font-weight:600;font-size:15px;color:var(--cream)}
+/* the wire tile, small: the red/yellow strip, number cards, the job card and help samples */
+#tb #gear .mkr,#tb #gear .nc,.mix .mw{display:inline-grid;place-items:center;min-width:28px;height:32px;padding:7px 3px 0;box-sizing:border-box;border:1.5px solid #14110c;border-radius:5px;background:linear-gradient(var(--bd,var(--wb)) 0 8px,var(--ivory) 8px);color:var(--tink);font-weight:700;font-size:15px!important;line-height:1;text-shadow:none}
+#tb #gear .mkr.r,.mix .mw.r{--bd:var(--wr)}#tb #gear .mkr.y,.mix .mw.y{--bd:var(--wy)}
+.mix .mw{--bd:var(--wb);font-variant-numeric:lining-nums}
+/* player mats */
+#tb #crew{padding:4px 6px;gap:4px}
+#tb .sg{border-radius:11px;background:rgba(23,17,11,.8);border:2px solid color-mix(in srgb,var(--sc) 45%,#17110b);gap:0;padding-bottom:5px;box-sizing:border-box}
+#tb .sg.cur{border-color:var(--sc)}
+#tb .sg.cur .stand,#tb #mine .sg.me.cur .stand{filter:none}
+#tb .sg.out{opacity:.75}
+#tb #mine{padding:0 6px calc(5px + var(--sab,env(safe-area-inset-bottom,0px)));background:none}
+#tb #mine .mh{gap:8px;width:100%;justify-content:flex-start}
+#tb .sg>.plate{align-self:flex-start}
+#tb .sg>.plate{margin-bottom:-6px}
+#tb .plate,#tb .plate.cur{height:44px;padding:0 8px;gap:7px;border:0!important;border-radius:8px;background:none!important;filter:none;text-shadow:none;color:var(--cream)}
+#tb .plate b,#tb .plate em,#tb .plate .star{background:none!important;padding:0;font-size:16px!important;line-height:20px;color:var(--cream)!important}
+#tb .plate b{font-weight:800;max-width:none;padding:0;border-radius:7px}
+#tb .plate.cur b{padding:2px 9px;background:var(--sc)!important;color:#14110c!important}
+#tb .plate em{font-weight:600}
+#tb .plate .star{color:#ffd34d!important}
+#tb .plate .pbot{display:none}
+#tb .plate .pdot[style*="--ai"]{width:30px;height:30px;margin:0;border:2px solid var(--sc)}
+#tb .plate u.tl{width:24px;height:24px}
+#tb .plate.glow{box-shadow:0 0 0 2px #ffd34d!important;animation:none}
+#tb #mine .chip{margin-left:auto;margin-right:6px;font-size:16px}
+#tb #mine .chip+.chip{margin-left:0}
+/* racks: rows read left to right, low to high */
+#tb .stand{justify-content:flex-start;align-content:flex-start;background:none;box-shadow:none;border-radius:0;margin:0 auto}
+#tb .stand.wrapd{row-gap:3px}
+#tb .rtn{display:none!important}
+#tb .stand+.stand{margin-top:6px}
+#tb:not(.gut) .stand.two{margin-top:20px}
+#tb .stl{background:none;border:0;padding:0;color:var(--cream);font-weight:600;font-size:15px}
+#tb.gut .stand.two,#tb.zm .stand.two{margin-left:auto;margin-right:auto;left:10px;margin-top:0}
+#tb.gut .stand.two+.stand.two{margin-top:6px}
+#tb.gut .stand.two .stl,#tb.zm .stand.two .stl{top:0;bottom:0;left:auto;right:calc(100% + 3px);width:18px;height:auto;padding:0;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:14px;line-height:18px}
+/* the wire tile */
+#tb .tile{--bd:var(--wb);border:1.5px solid #14110c;border-radius:6px;box-shadow:0 2px 2px rgba(0,0,0,.5);animation:none}
+html #tb .tile.back{background:var(--back)}
+html #tb .tile.back::before{display:none}
+html #tb .tile.back .wr{top:-1px;bottom:-1px;width:7px;margin-left:-3.5px;background:linear-gradient(90deg,#8f4f1f,#e59a52,#8f4f1f)}
+html.sk-wire #tb .tile.back{background-image:url(media/wire-tile-frame-c.webp),linear-gradient(#39458f,#262e63);background-size:100% 100%,100% 100%;background-blend-mode:multiply,normal}
+html #tb .tile.known{color:var(--tink);background:linear-gradient(var(--bd) 0 24%,#14110c 24% calc(24% + 1.5px),var(--ivory) calc(24% + 1.5px))}
+html.sk-wire #tb .tile.known:not(.cut){background-image:url(media/wire-tile-frame-c.webp),linear-gradient(var(--bd) 0 24%,#14110c 24% calc(24% + 1.5px),#fffaf0 calc(24% + 1.5px));background-size:100% 100%,100% 100%;background-blend-mode:soft-light,normal}
+html #tb .tile.known.y{--bd:var(--wy)}html #tb .tile.known.r{--bd:var(--wr)}
+#tb .tile.known .wr{display:none}
+#tb .tile .f{background:none;padding:0;text-shadow:none;color:inherit;font-weight:800;font-size:calc(min(var(--tw),var(--th))*.58);line-height:1;transform:none!important;padding-top:calc(var(--th)*.24)}
+#tb .tile.flip .f{transform:rotate(180deg)!important;padding:0 0 calc(var(--th)*.1)}
+#tb .tile.back .f,#mine .tile.back.mine .f{color:#fff;opacity:1;padding:0;font-size:calc(var(--tw)*.5)}
+#tb .tile small{left:0;right:0;top:auto;bottom:1px;text-align:center;font-weight:700;font-size:14px!important;color:var(--tink);opacity:1}
+#tb .tile.known:has(small) .f{font-size:calc(min(var(--tw),var(--th))*.42);padding:0 0 calc(var(--th)*.02)}
+html #tb .tile.cut{opacity:1;filter:none;box-shadow:none;color:#eef2f2;border-color:#2a3238;background:linear-gradient(90deg,var(--bd) 0 32%,transparent 32% 68%,var(--bd) 68%) top/100% 24% no-repeat,#4d585e}
+#tb .tile.cut small{color:#eef2f2}
+#tb .tile.cut::after{display:none}
+#tb .tile .nt,#tb .tile.mine .nt{background:#7c1009;color:#fff;border-radius:4px;left:2px;right:2px;top:2px;line-height:17px;font-weight:700;font-size:14px!important}
+/* the info token */
+#tb .tile .coin,#tb .side .coin{box-sizing:border-box;background:#fff;color:var(--tink);border:2.5px solid var(--wb);border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.6);font-weight:800;text-shadow:none;padding:0}
+#tb .tile .coin.c-y,#tb .side .coin.c-y{border-color:var(--wy)}
+#tb .tile .coin.c-p,#tb .tile .coin.c-c{border-color:#14110c;border-radius:7px}
+#tb .tile .coin.c-f{border-color:var(--wr)}
+#tb .tile.back .coin{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);min-width:32px;width:auto;height:32px;font-size:18px!important;line-height:27px}
+#tb .tile.back .coin+.coin{top:auto;bottom:-2px;left:auto;right:-2px;transform:none;min-width:24px;height:24px;font-size:14px!important;line-height:19px}
+#tb .tile.known .coin{left:auto;right:-3px;top:-4px;bottom:auto;transform:none;min-width:22px;height:22px;font-size:14px!important;line-height:17px;z-index:2}
+#tb .tile.known .coin+.coin{right:auto;left:-3px}
+/* what is lit: a cream edge = you may tap it; a green edge and scissors = a free cut; a raised tile = picked; a gold ring = just happened */
+#tb .tile.glow{box-shadow:0 2px 2px rgba(0,0,0,.5);animation:none}
+#tb .tile.g-tgt,#tb .tile.g-opt,#tb .tile.g-flip,#tb .tile.g-rev{border-color:#fff1c9;box-shadow:0 0 0 1px #fff1c9,0 2px 3px rgba(0,0,0,.5)}
+#tb .tile.g-solo{border-color:#1f7a33;box-shadow:0 0 0 2px #56c46c}
+#tb .tile.g-solo::after{left:auto;right:-4px;top:-5px;width:22px;height:22px;border:0;background:#1f7a33;color:#fff;font-size:15px;line-height:22px;z-index:2}
+#tb .tile.g-solo .coin{right:auto;left:-3px}
+#tb .tile.sel{transform:translateY(-5px);box-shadow:0 0 0 3px #ffd34d,0 7px 8px rgba(0,0,0,.5);z-index:4}
+#tb .tile.just{box-shadow:0 0 0 3px #ffd34d;z-index:4}
+#tb .tile.just .coin{animation:coindrop .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes coindrop{from{opacity:0;translate:0 -34px}}
+#tb .tile.aim{animation:aimr 1.2s ease-in-out infinite;z-index:4}
+@keyframes aimr{0%,100%{box-shadow:0 0 0 3px #fff}50%{box-shadow:0 0 0 6px #ffd34d}}
+#tb .say{animation:none;transform:translate(-50%,-100%)}
+#tb .say b{font-weight:800;font-size:22px;line-height:32px;min-width:32px;text-align:center;padding:0 8px;margin:0;border-radius:16px;background:var(--panel);color:#fff;border:3px solid var(--sc)}
+/* a teammate shown as one short row (tap to open): same tiles, same tokens, smaller */
+#crew.zm{gap:5px!important}
+#crew.zm .sg.cmp{border-radius:11px;background:rgba(23,17,11,.8);padding:2px 5px 2px 0}
+#crew.zm .sg.cmp .plate{max-width:none;height:38px;padding:0 4px 0 6px}
+#crew.zm .sg.cmp .plate em span,#crew.zm .sg.cmp .clv,#crew.zm .sg.cmp .clm{display:none}
+#crew.zm .sg.cmp .plate b{max-width:none;padding:2px 7px}
+#crew.zm .sg.cmp .tile.g-tgt{border-color:#14110c;box-shadow:none}
+#crew.zm .sg.cmp .tile .f{font-size:14px;padding-top:7px}
+#crew.zm .sg.cmp .tile .coin,#crew.zm .sg.cmp .tile.known .coin{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:22px;min-width:0;height:22px;border-width:2px;border-radius:50%;font-size:14px!important;line-height:18px;display:block}
+html:not(.short) #crew.zm .sg.zx{flex-direction:column;gap:0}
+html:not(.short) #crew.zm .sg.zx .plate{flex-direction:row;writing-mode:horizontal-tb;transform:none;width:auto;height:44px;max-height:none;min-height:0;padding:0 8px;gap:7px;align-self:flex-start;overflow:visible}
+#crew.zm .sg.zx .plate b{max-height:none}
+html:not(.short) #crew.zm .sg.zx .plate>:not(b){display:inline-block}
+#crew.zm .sg.zx .plate>.pbot{display:none}
+/* the painted table stays, a little quieter behind the mats */
+html[data-timg] #tb{background:linear-gradient(rgba(12,14,18,.42),rgba(12,14,18,.42)),var(--tbl-img) center/cover no-repeat,#17463f}
+/* top bar chip: job and turn */
+.gx-bar .jobchip{margin-top:4px;min-height:36px;border:0;border-radius:8px;background:var(--panel);color:var(--cream);font-weight:700;font-size:16px;text-shadow:none;padding:4px 10px}
+.gx-bar .jobchip[hidden]{display:none}
+/* drawers: plain text on paper, no black bars behind list lines */
+html body .gx-drawer .gx-drawer-body li{background:none!important;color:var(--tink)!important;padding:2px 0;font-size:16px;line-height:1.4}
+html body .gx-drawer .gx-drawer-body :is(p,.ex,.mt){font-size:16px;line-height:1.4}
+#logbody .loglist section{padding:8px 4px;border-bottom:1px solid #d9c49a}
+#logbody .loglist div{border:0;padding:2px 0;font-size:16px;line-height:1.35}
+#logbody .lg-turn{font-size:16px;font-weight:800;color:#5a4a33}
+#logbody .lg-good{color:#17602c}
+@media (prefers-reduced-motion:reduce){#tb .tile.aim,#tb .tile.just .coin{animation:none}#tb .tile.aim{box-shadow:0 0 0 4px #ffd34d}}
+html.sk #setbody .btn.on,html.sk .gx-drawer .btn.on{border-image-source:url(media/ui-button-power-c.webp);background-color:#1d4a63;box-shadow:none}
+html #setbody .btn.on,html #setbody .btn.on *,html .gx-drawer .btn.on,html .gx-drawer .btn.on *{color:#fff!important}
+#tb .tile:has(.coin) .nt,#tb .tile.cut .nt{display:none}
+html.sk-rack #crew.zm .sg.cmp .stand::before{display:none}
+#crew.zm .sg.cmp .tile.back{border-color:#6a76c4}
+#crew.zm .sg.cmp .stand{margin:0;gap:2px;row-gap:2px}
+#crew.zm .sg.cmp{padding-top:3px;padding-bottom:3px}
+/* very short phones: slimmer bars, the open teammate's name stands beside the rack */
+html.short #tb #strip{height:42px;padding:0 8px}html.short #tb .fz{height:38px}
+html.short #tb #say{height:36px;font-size:16px}
+html.short #tb #gear,html.short #tb #gear.mini{padding-top:3px}
+html.short #crew.zm .sg.zx{flex-direction:row;gap:3px;padding:3px}
+html.short #crew.zm .sg.zx .plate{writing-mode:vertical-rl;transform:rotate(180deg);width:22px;height:auto;max-height:none;min-height:44px;padding:2px 0;margin:0;align-self:center}
+html.short #crew.zm .sg.zx .plate b{font-size:14px!important;padding:4px 1px}
+html.short #crew.zm .sg.zx .plate>:not(b){display:none}
+@media (min-width:900px) and (min-height:650px){
+ #tb #say{font-size:20px}
+ #tb .plate b,#tb .plate em,#tb .plate .star{font-size:18px!important}
+ #tb .tile small{font-size:max(14px,calc(var(--th)*.2))!important;bottom:calc(var(--th)*.05)}
+ #tb .tile.known .coin{min-width:max(24px,calc(var(--tw)*.4));height:max(24px,calc(var(--tw)*.4));font-size:max(15px,calc(var(--tw)*.24))!important;line-height:calc(max(24px,var(--tw)*.4) - 5px)}
+ #tb .stl{font-size:16px}
+}
+html #crew.zm .sg .plate>.pbot{display:none!important}
+#crew.tn .clv{display:none}
