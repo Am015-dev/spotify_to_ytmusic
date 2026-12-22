@@ -13,8 +13,8 @@
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   setInterval(function () {   // phone: the dev Bug tabs sit side by side on the mat strip's left end, off the coach card
-    var bs = document.querySelectorAll('.gxdev-btn'), mat = document.getElementById('t2mat'), ph = innerWidth < 900 || innerWidth < innerHeight, rim = window.PH && PH.on && document.getElementById('t2rim'), r = rim ? { top: rim.getBoundingClientRect().bottom + 6, height: 40 } : mat && mat.getBoundingClientRect();   // phone turn screen: under the meters, clear of the sheet
-    [].forEach.call(bs, function (b, k) { if (ph && r && r.height) { b.style.top = Math.round(r.top) + 'px'; b.style.height = Math.round(r.height) + 'px'; b.style.left = (k * 42) + 'px'; } else { b.style.top = b.style.height = b.style.left = ''; } });
+    var bs = document.querySelectorAll('.gxdev-btn'), mat = document.getElementById('t2mat'), ph = innerWidth < 900 || innerWidth < innerHeight || window.PH && PH.on, rim = window.PH && PH.on && document.getElementById('t2rim'), r = rim ? { top: rim.getBoundingClientRect().bottom + 6, height: 40 } : mat && mat.getBoundingClientRect();   // phone turn screen: under the meters, clear of the sheet
+    [].forEach.call(bs, function (b, k) { if (ph && r && r.height) { b.style.top = Math.round(r.top) + 'px'; b.style.height = Math.round(r.height) + 'px'; b.style.left = (k * 42 + (window.PH && PH.on && !PH.wide() ? 82 : 0)) + 'px'; } else { b.style.top = b.style.height = b.style.left = ''; } });
   }, 500);
   window.GXDEV_ACT = function (name, args) {
     args = args || {};
