@@ -292,3 +292,6 @@ html body #pool .tjob b{white-space:normal;line-height:1.2}
 @media (max-width:1023px){html body #pool .jcard:has(.wish){min-height:0;padding:6px 8px 6px 14px;gap:4px}}
 .talk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.talk .btn{min-height:44px;font-size:16px}.talk .btn[disabled]{opacity:.65}
 html.dlgup #pool,html.dlgup #acts{visibility:hidden}html.dlgup #dlg{background:none}
+
+/* laptop: what I must do now stands large in the middle of the top bar, not small in its corner */
+@media (min-width:1200px){.gx-bar #barprompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;max-width:36vw}.gx-bar #prompt{font-size:22px;text-align:center;padding:4px 18px;border-radius:12px;background:#0b1f3a}.gx-bar #prompt:empty{display:none}}

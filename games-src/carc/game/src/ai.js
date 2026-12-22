@@ -1,7 +1,7 @@
 // ---------- computer players ----------
 // easy: random legal placement with a bias toward points; normal: greedy value of placement + follower incl. completion odds;
 // hard: adds field/majority weighting and a one-ply look at the tiles still in the bag (can each open side still be filled?).
-let AIPLAN=null;var EASYK={good:25,drop:50,claim:30,keep:2};var HARDK={a:2,b:4,f:0,top:3,types:6,w:.6,cap:36};
+let AIPLAN=null;var EASYK={good:60,drop:30,claim:30,keep:1};var HARDK={a:2,b:4,f:0,top:3,types:6,w:.6,cap:36};
 const LVL={easy:{opp:.3,slots:false},normal:{opp:.8,slots:false},hard:{opp:.9,slots:true}};
 function lvOf(s){return LVL[P(s).lv]?P(s).lv:'normal'}
 // ---- what is still in the bag (public: anyone can count the tiles) ----

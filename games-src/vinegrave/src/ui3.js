@@ -10,7 +10,7 @@ function startGame(mode, o) {
 function enterGame() {
   ['#start', '#rs', '#pass', '#stagec', '#fx'].forEach(s => { $(s).hidden = true; }); Object.assign(UI, { endTip: '', started: true, busy: false, sel: null, undo: [], seen: [], chain: [], auto: null, batch: null, scale: 1, want: {}, intent: {}, rung: {}, got: null, slots: null, lastR: '', tip: '', showing: null, stall: false, skip: false, rivalOn: false, fresh: null });
   try { GX.close(); } catch (e) { } if (UI.mode === 'first') firstEnter(); else if (UI.camp && UI.camp.goal) UI.tip = 'Goal: ' + UI.camp.goal.text; else if (G.turns < G.np) UI.tip = 'Most points after ' + G.rounds + ' rounds wins. Your journal shows how.';
-  CH.w = 0; render(); musicSync(); goOn();
+  if (!G.mark) markRound(); UI.acted = 0; UI.t0 = null; UI.told = null; CH.w = 0; render(); musicSync(); goOn();
 }
 function showTitle() {
   clearTimeout(wait.t); wait.fn = null; UI.busy = false; UI.rivalOn = false; UI.camp = null; closeSlip(); fxHide(); $('#stagec').hidden = true; const o = UI.opts, done = !!UI.prefs.firstDone, sf = hasSave(FIRSTKEY), sv = hasSave(), st = $('#start');

@@ -21,8 +21,7 @@ function selectOffer(k) { if (!t2Allow('offer', k)) return; if (UI.cdAt && Date.
   if (UI.sel === k) { showPatch(pid); return; }
   if (G.btn[s] < p.cost) { sfx('bad'); toast('You need ' + (p.cost - G.btn[s]) + ' more button' + (p.cost - G.btn[s] === 1 ? '' : 's') + ' for ' + p.name + '. Advance to earn some.'); UI.sel = -1; render(); showPatchSoft(pid, k); var ob = $$('#offers .offer')[k]; if (ob) { ob.classList.add('nope'); setTimeout(function () { ob.className = ob.className.replace(' nope', ''); }, 500); } return; }
   if (!swPlacements(G.board[s], p).length) { sfx('bad'); toast(p.name + ' does not fit anywhere on your quilt.'); return; }
-  UI.sel = k; sfx('pick'); var bp = UI.tutorial ? null : bestPlacement(pid, s);
-  if (bp) { UI.o = bp[0]; UI.gx = bp[1]; UI.gy = bp[2]; } else { UI.o = 0; var b = bbox(p.or[0]); UI.gx = Math.floor((9 - b[0]) / 2); UI.gy = Math.floor((9 - b[1]) / 2); }
+  UI.sel = k; sfx('pick'); UI.o = 0; var b = bbox(p.or[0]); UI.gx = Math.floor((9 - b[0]) / 2); UI.gy = Math.floor((9 - b[1]) / 2); /* in the middle, unturned: finding the place IS the game (M4); a good spot only behind the hint */
   render();
 }
 function showPatchSoft(pid, k) { var dt = $('#detail'); var p = PATCHES[pid]; if (dt) dt.innerHTML = '<b>' + p.name + '</b>: tap again to read it.'; UI.softK = k; }
@@ -30,13 +29,14 @@ function cancelSel() { if (!t2Allow('cancel')) return; UI.sel = -1; render(); }
 function xform(f) { var p = curPatch(), c = curCells(); if (!p) return; var b0 = bbox(c), cx = UI.gx + b0[0] / 2, cy = UI.gy + b0[1] / 2, n = swNorm(c.map(f)), k = JSON.stringify(n), idx = -1; p.or.forEach(function (o, i) { if (JSON.stringify(o) === k) idx = i; }); if (idx < 0) return; UI.o = idx; var b = bbox(n); UI.gx = Math.round(cx - b[0] / 2); UI.gy = Math.round(cy - b[1] / 2); clampG(); sfx('rot'); }
 function rotate() { if (!t2Allow('rot') || !tutAct({ what: 'rot' })) return; xform(function (q) { return [-q[1], q[0]]; }); snapNear(true); drawGhost(); renderDockLight(); }
 function flip() { if (!t2Allow('flip') || !tutAct({ what: 'flip' })) return; xform(function (q) { return [-q[0], q[1]]; }); snapNear(true); drawGhost(); renderDockLight(); }
-function renderDockLight() { var sew = $('[data-a=sew]'); if (sew) sew.disabled = !ghostOk(); }
-function snapNear(soft) { // nearest valid anchor for the current orientation (then any orientation if none)
+function placeLine(ok) { return ok ? 'It fits here. Sew it on, or try another place' : 'No room here: drag, rotate or flip it'; }
+function renderDockLight() { var ok = ghostOk(), sew = $('[data-a=sew]'), pr = $('#prompt'); if (sew) sew.disabled = !ok; if (sew && pr && !UI.coach && !UI.hints && !T2) pr.textContent = placeLine(ok); }
+function showSpot() { var p = curPatch(); if (!p || T2) return; var b = bestPlacement(p.id, viewSeat()); UI.o = b[0]; UI.gx = b[1]; UI.gy = b[2]; sfx('pick'); render(); }   // hint, on request only
+function snapNear(soft) { // a near miss slides one square into place; the patch never turns or travels by itself
   var s = viewSeat(), p = curPatch(); if (!p) return false; if (soft && T2) return ghostOk(); /* tutorial: the player drags it in */ if (ghostOk()) return true; var best = null, bd = 1e9;
   var pl = swPlacements(G.board[s], p).filter(function (q) { return q[0] === UI.o; });
   pl.forEach(function (q) { var d = Math.abs(q[1] - UI.gx) + Math.abs(q[2] - UI.gy); if (d < bd) { bd = d; best = q; } });
-  if (!best && !soft) { swPlacements(G.board[s], p).forEach(function (q) { var d = Math.abs(q[1] - UI.gx) + Math.abs(q[2] - UI.gy) + 3; if (d < bd) { bd = d; best = q; } }); }
-  if (best && (bd <= 4 || !soft)) { UI.o = best[0]; UI.gx = best[1]; UI.gy = best[2]; return true; } return false;
+  if (best && bd <= 1) { UI.o = best[0]; UI.gx = best[1]; UI.gy = best[2]; return true; } return false;
 }
 // pointer: press/drag anywhere on the quilt moves the patch; lift snaps it to the nearest square that fits
 function cellAt(ev) { var q = $('#quilt'); if (!q) return null; var r = q.getBoundingClientRect(), cs = UI.cs, x = ev.clientX - r.left - q.clientLeft, y = ev.clientY - r.top - q.clientTop; return [Math.floor(x / cs), Math.floor(y / cs)]; }

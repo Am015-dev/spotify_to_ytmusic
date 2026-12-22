@@ -62,9 +62,9 @@ function bidsHtml(L){const nx=G.phase==='turn'?G.nextBid.concat(G.order.slice(G.
   return head('Bid path','bids')+`<div class="path">${stones(L)}</div><p class="note"><b>Highest plays first.</b> You pay the number.</p><div class="q"><span>${G.phase==='bid'?'Still to bid':'Next round bids'}</span>${nx.map(m=>`<img class="mk" src="media/token-camel-${m.p}.webp" alt="${esc(P(m.p).nm)}">`).join('')}</div>`}
 const head=(t,k,x)=>`<header><h2>${t}</h2>${x||''}<button type="button" class="back" data-sheet="${k}">Back to the board</button></header>`;
 // ---------- the market ----------
-function goodCard(r,a,cls){return `<button type="button" class="good ${cls||''}" data-r="${r}" ${a} aria-label="${esc(RNAME[r])}">${pic('good-'+r)}<span>${esc(RNAME[r])}</span></button>`}
+function goodCard(r,a,cls,at){return `<button type="button" class="good ${cls||''}" data-r="${r}" ${a} aria-label="${esc(RNAME[r])}${at?`, place ${at} in the row`:''}">${pic('good-'+r)}<span>${esc(RNAME[r])}</span></button>`}
 function marketHtml(L){let h='';for(let j=0;j<9;j++){const r=G.market[j];const c=(L.cards.has(j)?'lit ':'')+(UI.mk.includes(j)?'on ':'')+(j<3?'g3 ':j<6?'g6 ':'');
-    h+=r?goodCard(r,L.cards.has(j)?`data-card="${j}"`:`data-info="good:${r}"`,c):`<span class="good none ${c}"></span>`}
+    h+=r?goodCard(r,L.cards.has(j)?`data-card="${j}"`:`data-info="good:${r}"`,c,j+1):`<span class="good none ${c}"></span>`}
   const n=G.rdeck.length;
   return head('Market','market',`<span class="deck">${pic('back-default')}<b>${n}</b></span>`)+`<div class="goods"><span class="band b3">A Stall sells 1 of these 3 for 3 coins</span>${h}<span class="band b6">A Grand Bazaar sells 2 of the first 6 for 6 coins</span></div>`}
 // ---------- the djinns ----------
