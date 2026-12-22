@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert');
 const { spawnSync } = require('child_process'), path = require('path');
 const { D, E } = require('./load'), { play, run } = require('./sim');
 
-function mk(sc) { return E.newScenario(sc || 1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 11 }); }
+function mk(sc) { const G = E.newScenario(sc || 1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 11 }); Object.values(G.hex).forEach(h => { if (h.ob && h.ob.t === 'candle') h.ob.lit = 0; }); return G; }   // plain ground: a lit candle would add 1 (test/regions.test.js covers that)
 function freeNear(G, k, n) { const out = []; const q = [k], seen = { [k]: 1 }; while (q.length && out.length < n) { const c = q.shift(); E.nb(c).forEach(x => { if (seen[x] || !G.hex[x]) return; seen[x] = 1; if (G.hex[x].t === 'f' && !E.figAt(G, x)) { out.push(x); q.push(x); } }); } return out; }
 function mon(G, type, pos, hp) { const st = D.monStats(type, G.L, false); const f = { id: 'mt' + G.figs.length, kind: 'mon', team: 'm', type, elite: false, pos, hp: hp == null ? st.hp : hp, max: st.hp, cond: {}, rnd: {}, num: 9 + G.figs.length }; G.figs.push(f); return f; }
 
@@ -59,7 +59,7 @@ test('push after the attacker fell to retaliate does not crash (regression, scen
 test('variety: every scenario fields 3+ monster types with 3 heroes (2+ with 2), all 20 types used in the campaign', () => {
   const used = {};
   D.SCEN_LIST.forEach(sc => {
-    const L = sc.legend, types = n => new Set(Object.keys(L).filter(k => L[k].m && L[k].n[n - 2] !== '-').map(k => L[k].m)).size;
+    const L = sc.legend, types = n => new Set(Object.keys(L).filter(k => L[k].m && L[k].n && L[k].n[n - 2] !== '-').map(k => L[k].m)).size;
     Object.keys(L).forEach(k => { if (L[k].m) used[L[k].m] = 1; });
     assert.ok(types(3) + (sc.boss ? 1 : 0) >= 3, 'scenario ' + sc.id + ' has ' + types(3) + ' types at 3 heroes');
     assert.ok(types(2) + (sc.boss ? 1 : 0) >= 2, 'scenario ' + sc.id);

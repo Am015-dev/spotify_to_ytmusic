@@ -1,14 +1,14 @@
 // Wickdeep fuzz: a RANDOM bot (uniform over legal moves, incl. start hexes) plays every scenario; invariants after every move.
 // Also measures the random bot's win rate (must stay <= 5%: the game needs decisions, not luck). node fuzz.js [games per scenario]
 global.window = global;
-['data', 'scen', 'content', 'stats', 'heroes2', 'story', 'engine', 'ai'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'content', 'stats', 'heroes2', 'regions', 'tune', 'story', 'engine', 'ai'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, N = +process.argv[2] || 6;
 let games = 0, wins = 0, errs = 0, moves = 0;
 let s0 = 12345; const rnd = () => (s0 = (s0 * 16807) % 2147483647) / 2147483647;
 for (const s of D.SCEN_LIST) {
   for (let i = 0; i < N; i++) {
     const cls = [['warden', 'ringer'], ['ratter', 'lamp'], ['digger', 'veil', 'warden']][i % 3];
-    const party = cls.map(c => ({ cls: c, lvl: Math.min(9, 1 + Math.floor((s.id - 1) / 3)) }));
+    const party = cls.map(c => ({ cls: c, lvl: D.lvOf(s.id) }));
     try {
       const G = E.newScenario(s.id, party, { seed: 77 * s.id + i, pickStart: 1 }); let n = 0;
       while (!G.done && n++ < 8000) {

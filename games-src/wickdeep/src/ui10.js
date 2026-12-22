@@ -36,7 +36,7 @@
     function end() { box.hidden = true; box.innerHTML = ''; done(); }
     box.hidden = false; paint();
   }
-  window.WD_STORYUI = { intro: function (done) { $('start').hidden = true; panels(S.intro, done || function () { _title(); }, 'Begin'); }, ending: function (done) { panels(S.ending, done || function () {}, 'Finish'); } };
+  window.WD_STORYUI = { panels: panels, intro: function (done) { $('start').hidden = true; panels(S.intro, done || function () { _title(); }, 'Begin'); }, ending: function (done) { panels(S.ending, done || function () {}, 'Finish'); } };
   function maybeIntro() {
     if (seen() || (window.GXS && GXS.on) || $('start').hidden) return;
     $('start').hidden = true;
@@ -56,29 +56,20 @@
   var ban = document.createElement('div'); ban.id = 'sbanner'; ban.setAttribute('role', 'status'); ban.hidden = true; document.body.appendChild(ban);
   function banner(html) { ban.innerHTML = html; ban.hidden = false; ban.classList.remove('off'); clearTimeout(banner.t); banner.t = setTimeout(function () { ban.classList.add('off'); banner.t = setTimeout(function () { ban.hidden = true; }, 500); }, 2200); }
   window.WD_BANNER = banner;
-  var TR = { sc: null };
-  var _ref = refresh; refresh = function () {
-    _ref();
-    if (!G || UI.room || UI.tut || G.done) return; var e = entry(G.sc); if (!e) return;
-    var rooms = Object.keys(G.rev || {}).filter(function (r) { return G.rev[r]; }).length, boss = G.figs.some(function (f) { return f.kind === 'boss' && f.pos && f.hp > 0 && E.seen(G, f.pos); });
-    if (TR.sc !== G.sc + ':' + G.rs) { TR = { sc: G.sc + ':' + G.rs, rooms: rooms, boss: boss, dn: 0 };
-      if (G.round <= 1) banner('<b>' + esc((S.acts[D.SCEN[G.sc].act] || {}).place || 'Wickdeep') + '</b> · ' + esc(D.SCEN[G.sc].n)); return; }
-    if (rooms > TR.rooms) { TR.rooms = rooms; var dl = e.doors ? e.doors[TR.dn++] : e.door; banner(esc(dl || S.defaults.door)); }
-    if (boss && !TR.boss) { TR.boss = true; if (e.boss) banner(dlg({ s: e.boss.s, l: [e.boss.l] }, 'mini')); }
-  };
+  // lines at doors, finds, bosses: place.js
   // ---------- outro + choice on the result screen ----------
   var _res = showResult; showResult = function () {
-    var id = G && G.sc, won = G && G.done && G.done.won, tut = UI.tut || UI.room;
-    _res();
+    var id = G && G.sc, won = G && G.done && G.done.won, tut = UI.tut || UI.room, was = CAMP && CAMP.done[id];
+    _res(); if (won && !tut) PLACE.won(id, was);
     if (!won || tut || !$('rs') || $('rs').hidden || q('#rs .sout')) return; var e = entry(id); if (!e) return;   // shown once: a second showResult call keeps the first outro
     var sub = q('#rs .sub'), wrap = document.createElement('div'); wrap.className = 'sout';
     wrap.innerHTML = [].concat(e.outro || S.defaults.outro).map(function (b) { return dlg(b, 'outro'); }).join('');
     var pick = { i: 0 };
     if (e.choice) {
-      var row = document.createElement('div'); row.className = 'schoice'; row.innerHTML = '<p class="sq">Your choice:</p>';
+      var row = document.createElement('div'); row.className = 'schoice'; row.innerHTML = '<p class="sq">' + esc(e.q || 'Your choice:') + '</p>';
       e.choice.forEach(function (c, i) {
         var b = btn(c.t + (c.fx.gold ? ' (+' + c.fx.gold + ' gold each)' : c.fx.xp ? ' (+' + c.fx.xp + ' XP each)' : c.fx.path ? ' (next: ' + D.SCEN[c.fx.path].n + ')' : ''), i === 0 ? 'on' : '', function () { pick.i = i; row.querySelectorAll('.btn').forEach(function (x, j) { x.classList.toggle('on', j === i); }); });
-        b.dataset.choice = i; row.appendChild(b);
+        b.dataset.choice = i; if (c.why) { b.disabled = true; b.title = c.why; } var sm = document.createElement('small'); sm.className = 'sback'; sm.textContent = c.back || ''; b.appendChild(sm); row.appendChild(b);
       });
       wrap.appendChild(row);
     }
@@ -88,7 +79,7 @@
       if (applied) return; applied = true;
       CAMP.story = CAMP.story || {}; CAMP.story[id] = pick.i;
       var c = e.choice && e.choice[pick.i];
-      if (c) { if (c.fx.flag && window.WDS) WDS.setFlag(CAMP, c.fx.flag); if (c.fx.gold) CAMP.party.forEach(function (h) { h.gold += c.fx.gold; }); if (c.fx.xp) CAMP.party.forEach(function (h) { h.xp += c.fx.xp; }); if (c.fx.path) CAMP.story.next = c.fx.path; if (c.after) toast(c.after); }
+      if (c) { if (c.fx.flag && window.WDS) WDS.setFlag(CAMP, c.fx.flag); if (c.fx.gold) CAMP.party.forEach(function (h) { h.gold += c.fx.gold; }); if (c.fx.xp) CAMP.party.forEach(function (h) { h.xp += c.fx.xp; }); if (c.fx.path) CAMP.story.next = c.fx.path; if (c.fx.rep && window.WDT) WDT.applyFx(CAMP, { rep: c.fx.rep }); if (c.after) CAMP.scene = { id: id, first: 1, after: c.after }; }
       if (C.finished(CAMP) && !CAMP.story.ended) { CAMP.story.ended = 1; UI.showEnd = true; }
       C.save(CAMP);
     }, true);

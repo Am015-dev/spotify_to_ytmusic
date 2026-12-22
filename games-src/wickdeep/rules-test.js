@@ -2,12 +2,12 @@
 // node rules-test.js   (QUICK=1: fewer test games)
 global.window = global;
 const store = {}; global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'content', 'stats', 'heroes2', 'story', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'content', 'stats', 'heroes2', 'regions', 'tune', 'story', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, AI = WDAI, C = WDC;
 let pass = 0, fail = 0;
 function ok(name, cond, why) { if (cond) pass++; else { fail++; console.log('FAIL ' + name + (why ? ': ' + why : '')); } }
 function eq(name, a, b) { ok(name, JSON.stringify(a) === JSON.stringify(b), JSON.stringify(a) + ' != ' + JSON.stringify(b)); }
-function mk(sc, party, seed) { return E.newScenario(sc || 1, party || [{ cls: 'warden' }, { cls: 'ringer' }], { seed: seed || 11 }); }
+function mk(sc, party, seed) { const G = E.newScenario(sc || 1, party || [{ cls: 'warden' }, { cls: 'ringer' }], { seed: seed || 11 }); Object.values(G.hex).forEach(h => { if (h.ob && h.ob.t === 'candle') h.ob.lit = 0; }); return G; }   // plain ground: a lit candle would add 1 (test/regions.test.js covers that)
 function doorOf(G) { return Object.keys(G.hex).find(k => G.hex[k].t === 'door'); }
 function insideDoor(G) { const d = doorOf(G), r0 = G.hex[G.starts[0]].room; return E.nb(d).find(k => G.hex[k] && G.hex[k].room === r0 && G.hex[k].t !== 'o'); }
 function outsideDoor(G) { const d = doorOf(G), r0 = G.hex[G.starts[0]].room; return E.nb(d).find(k => G.hex[k] && G.hex[k].room !== r0 && G.hex[k].t !== 'o'); }
@@ -32,10 +32,12 @@ eq('20 monster types', Object.keys(D.MON).length, 20);
 Object.keys(D.MON).forEach(t => { eq(t + ' has its own 8-card deck', D.MDECK[D.MON[t].deck].length, 8); ok(t + ' deck is its own', D.MON[t].deck === t); });
 eq('4 bosses', Object.keys(D.BOSS).length, 4);
 Object.keys(D.MDECK).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); eq('deck ' + f + ' has 2 reshuffle cards', D.MDECK[f].filter(c => c.sh).length, 2); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
-eq('22 scenarios', D.SCEN_LIST.length, 22);
+eq('34 scenarios, ids 1 to 34', D.SCEN_LIST.map(s => s.id), Array.from({ length: 34 }, (_, i) => i + 1));
+ok('eleven regions, each used, each with a rule', new Set(D.SCEN_LIST.map(s => s.reg)).size === 11 && D.SCEN_LIST.every(s => D.REGION[s.reg] && D.REGION[s.reg].rule));
+ok('every scenario has a surprise, a place, a kind and a length', D.SCEN_LIST.every(s => s.ev && s.ev.length && s.place && s.kind && s.mins >= 20 && s.mins <= 40));
 eq('4 boss scenarios', D.SCEN_LIST.filter(s => s.boss).length, 4);
-eq('42 items', D.ITEM.length, 42);
-eq('10 hero goals', D.GOAL.length, 10);
+eq('52 items', D.ITEM.length, 52);
+eq('32 hero goals', D.GOAL.length, 32);
 const amd = E.baseAmd(), cnt = v => amd.filter(c => String(c.v) === String(v)).length;
 eq('modifier deck 20 cards', amd.length, 20);
 eq('modifier mix', [cnt(0), cnt(1), cnt(-1), cnt(2), cnt(-2), cnt('x2'), cnt('null')], [6, 5, 5, 1, 1, 1, 1]);
@@ -45,13 +47,13 @@ eq('trap damage', [0, 3, 7].map(D.trapDmg), [2, 5, 9]);
 eq('gold per coin', [0, 1, 2, 3, 4, 5, 6, 7].map(D.goldPerCoin), [2, 2, 3, 3, 4, 4, 5, 6]);
 eq('bonus XP', [0, 2, 7].map(D.bonusXp), [4, 8, 18]);
 // every scenario unlocks along some path (plain unlocks plus choice branches)
-const reach = { 1: 1 }; let grew = true; const opens = s => (s.unlock || []).concat(...Object.values(s.unlockIf || {}));
+const reach = {}; D.OPEN.forEach(i => { reach[i] = 1; }); let grew = true; const opens = s => (s.unlock || []).concat(...Object.values(s.unlockIf || {}));
 while (grew) { grew = false; D.SCEN_LIST.forEach(s => { if (reach[s.id]) opens(s).forEach(u => { if (!reach[u]) { reach[u] = 1; grew = true; } }); }); }
-eq('all 22 scenarios reachable in the campaign', Object.keys(reach).length, 22);
+eq('all 34 scenarios reachable in the campaign', Object.keys(reach).length, 34);
 ok('campaign branches', D.SCEN_LIST.filter(s => opens(s).length > 1).length >= 5);
-ok('every objective type used', ['kill', 'reach', 'loot', 'survive', 'objs', 'boss', 'escort', 'protect'].every(t => D.SCEN_LIST.some(s => s.goal.t === t)));
-ok('every scenario has intro, outro and a door line', D.SCEN_LIST.every(s => s.intro.length && s.outro && s.lines && s.lines.door.length));
-ok('two story choices with flags', Object.keys(WDS.CHOICE).length === 2 && D.SCEN_LIST.filter(s => s.needs).every(s => Object.values(WDS.CHOICE).some(c => c.opts.some(o => o.flag === s.needs))));
+ok('every objective type used', ['kill', 'reach', 'escape', 'loot', 'survive', 'objs', 'boss', 'escort', 'protect', 'light', 'hunt', 'free'].every(t => D.SCEN_LIST.some(s => s.goal.t === t)));
+ok('every scenario has intro, outro, an opening line and a line per door (hold-outs have open doors)', D.SCEN_LIST.every(s => s.intro.length && s.outro.length && s.lines && s.lines.start.length && (/survive|protect/.test(s.goal.t) || E.parseMap(s, 2).rooms < 2 || s.lines.door.length)));
+ok('eight story choices with flags', Object.keys(WDS.CHOICE).length === 9 && new Set([].concat(...Object.values(WDS.CHOICE).map(c => c.opts.map(o => o.flag)))).size === 17 && D.SCEN_LIST.filter(s => s.needs).every(s => Object.values(WDS.CHOICE).some(c => c.opts.some(o => o.flag === s.needs))));
 
 // ---------- rules ----------
 let G = mk(1);
@@ -59,11 +61,12 @@ ok('round starts with card choice', G.ask.h === 'sel' && G.round === 1);
 eq('heroes start with full hand', G.figs.filter(f => f.kind === 'hero').map(f => f.hand.length), [10, 10]);
 // scenario level from party level: ceil(avg/2)
 eq('scenario level', [E.newScenario(2, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 4 }]).L, E.newScenario(2, [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }]).L], [2, 1]);
-eq('monsters scale by party size', [2, 3, 4].map(n => E.parseMap(D.SCEN[1], n).place.length), [4, 5, 5]);
+{ const w = (s, n) => { const G = E.newScenario(s.id, D.HERO_ORDER.slice(0, n).map(c => ({ cls: c })), { seed: 1 }); return G.place.reduce((a, p) => a + (p.L.m ? D.monStats(p.L.m, G.L, p.elite).hp * G.hf : 0) + (p.L.obj ? 4 + 2 * n : 0) + (p.kind === 'boss' ? 5 * n : 0), (s.goal.reinf || 0) * (n - 1) * (s.goal.n - 2) * 3); }, less = D.SCEN_LIST.filter(s => w(s, 4) <= w(s, 2)).map(s => s.id);
+  ok('foes scale by party size: every scenario has more foe HP for 4 heroes than for 2 (reinforcements counted)', !less.length, less.join()); }
 ok('elites at 4 heroes in scenario 1', E.parseMap(D.SCEN[1], 4).place.some(p => p.elite));
 // initiative order: lowest card first; ties -> heroes before monsters
 G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww01'] : ['br01', 'br02'] }));
-eq('initiative order', G.order.map(o => o.id + ':' + o.init), ['h0:8', 'h1:22']);
+eq('initiative order', G.order.filter(o => o.id).map(o => o.id + ':' + o.init), ['h0:8', 'h1:22']);
 ok('hero with lowest card acts first', G.ask.id === 'h0');
 // top of one card forces bottom of the other
 let opts = E.validMoves(G).filter(m => m.t === 'half');
@@ -169,7 +172,7 @@ let seenBlock = false; for (let i = 0; i < 40 && G.ask && G.ask.h !== 'sel'; i++
 ok('lethal hit offers a block', seenBlock);
 // campaign
 let camp = C.newCamp(['warden', 'ringer'], 0);
-eq('campaign starts with scenario 1', camp.unlocked, [1]);
+eq('campaign starts with three adventures open', camp.unlocked, [1, 23, 24]);
 const fakeDone = { won: true, round: 5, res: [{ id: 'h0', xp: 50, gold: 10, kills: 4, coins: 2, minhp: 10, max: 10, taken: 0, dealt: 15, lostCount: 1, lrests: 0, sxp: 8, exh: false, goal: 'g1' }, { id: 'h1', xp: 10, gold: 4, kills: 0, coins: 0, minhp: 2, max: 8, taken: 6, dealt: 2, lostCount: 4, lrests: 1, sxp: 2, exh: false, goal: 'g1' }], items: [] };
 const sum = C.result(camp, 1, fakeDone);
 ok('win unlocks next scenario', camp.unlocked.indexOf(2) >= 0 && camp.done[1]);

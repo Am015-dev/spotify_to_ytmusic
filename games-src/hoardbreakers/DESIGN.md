@@ -3,39 +3,30 @@
 The question of every turn: **explore (a monster for sure, perhaps a card) or stay (a card for sure)?** It is shown by the thing I touch to end my move: on an open edge the
 TILE STACK lights up, anywhere else the ENCOUNTER PILE does. So the choice is made with my feet, on the board, before I touch anything else.
 
-What lies where, always: dungeon = middle. My hero mat, my cards = my edge. Piles (tiles, encounters), surges, experience = right of me. Monsters I run = left of the board on
-the laptop, a row above my mat on the phone. Companion = across the table, top. d20 = in front of my cards.
-
-## Laptop 2048x1085
+## Three sketches of the whole screen (22 Dec, after the owner: "more like a board game or a video game and not a spreadsheet")
 ```
-1 MY TURN                                                      2 STRIKE
-+--------------------------------------------------------+     +--------------------------------------------------------+
-| goal: find the bell          (Anselm 8)          menu  |     |                                                        |
-| +----+        ______ ______                            |     |              [newt]<- ring, "75%"                      |
-| |newt|       | .  . | . o  |     o = spaces I reach     |     |              (Berta)                                   |
-| |ord.|       |(B)o o|o o o [+]   [+] = edge: new tile   |     |                                                        |
-| +----+       |______|______|                           |     |                  __                                    |
-|                                                        |     |                 /20\   "6 or more hits"               |
-| one line: what I can do                                |     |                 \__/   throw me                        |
-| [face 8/8 | arm.17] [card][card][card][card]  [T][E] oo|     | [mat]     [card raised][card][card]        [T][E] oo   |
-+--------------------------------------------------------+     +--------------------------------------------------------+
-touch: a lit space, a monster, a card, a pile                  touch: other card = other chance; die = it tumbles, "14 + 11 = 25 against 16: hit"
-moves: figure walks space by space                             moves: figure lunges, monster falls, its card slides to experience, treasure turns over
-
-3 EXPLORE                                                      4 ENCOUNTER
-|   ______ ______  ______                                |     |        +-----------------+                             |
-|  |      |   (B)||  ?   | <- tile flies from the stack, |     |        | picture         |  turned over by my touch    |
-|  |______|______||__ark_|    turns, lands; dust         |     |        | Falling rock    |                             |
-|          monster card turns over beside it, figure     |     |        | +8: 2, miss 1   |                             |
-|          steps out on the mark                         |     |        +-----------------+                             |
-|          black arrow = the encounter pile lights up    |     |        [Face it]  [Buy it off: 5 experience]           |
-
-5 MONSTERS ACT                                                 6 END
-|  card 1 of 2 lifted, its order that fits is underlined |     |  cave, heroes standing (or lying) beside the bell      |
-|  figure steps, d20 rolls by itself, one line,          |     |  "You won." + three lines: what decided it             |
-|  rests 1.5 s, a touch hurries; ring stays on what      |     |  [Again]  [Other heroes]                               |
-|  changed; "Show again"                                 |     |                                                        |
+A  A SHELF OF ROCK (chosen)              B  TWO SIDES                          C  THE CORNER
++------------------------------------+   +------+----------------------+------+  +------------------------------------+
+| notes     lit dungeon, close       |   | hero |                      | pack |  |        lit dungeon                 |
+| of the    figures 150 px     mate  |   | from |   lit dungeon        | open |  |                                    |
+| monsters                     mate  |   | head |                      |      |  |                  [c][c][c][c]      |
+|/hero\__________fan___________decks_|   | to   |                      | mates|  |  hero, pack and                    |
+|waist | shield| pack |/c c c c\|die |   | toe  |   [ cards ]   die    | decks|  |  shield in one heap      die decks |
++------------------------------------+   +------+----------------------+------+  +------------------------------------+
+the dungeon has the full width; my       she is largest, but the dungeon       roomy, but the heap hides the dungeon
+place is one shelf, read left to right:  loses a third of its width and        where I walk most, and it does not
+who I am, what I own, what I can do,     stands in a frame: a form again       fit the phone at all
+luck, the unknown
 ```
+What lies where, always (A): dungeon = the whole upper screen, close; it opens when it grows, slides only when somebody would leave the picture. My place = a shelf of cave rock:
+my hero waist up in what she wears, hearts in her shield, surges as bottles on her belt, her open pack, my cards as a fan on a rug, the d20 in its bowl, two stacks, a string of
+trophies. Companions stand at the right edge, monsters I run hang as notes at the left. Phone: the same shelf; a touch on my hero brings her page and the pack from below.
+Worn = everything whose drawing has a place on a body (`HB2.wears`); all else lies in the pack. A thing goes to a companion when it is found, or when its text says so (salve,
+salts): the rules know no other handing over.
+Light: one small canvas over the tiles (`light()`), redrawn only when somebody walks or a tile is laid. Cards held up lie on the other side of the figures they are about; on the phone
+they lie over my shelf, never over the dungeon.
+Whole games with real taps: `node play-test.js <phone|laptop> <first|full> [seed] [speed]`.
+
 ## Phone 402x724
 ```
 1            2            3            4            5            6
@@ -51,8 +42,7 @@ moves: figure walks space by space                             moves: figure lun
 |mat T E   | |mat       | |          | |          | |          | |          |
 +----------+ +----------+ +----------+ +----------+ +----------+ +----------+
 ```
-The laptop shows the whole dungeon and re-fits only when a new tile would leave the screen. The phone keeps its scale, slides to the hero whose turn it is and to a new tile;
-drag to look around, two fingers to zoom.
+Both sizes keep the figures large and slide to the hero whose turn it is and to a new tile; drag to look around, two fingers or the wheel to zoom.
 
 ## First game: "The Stolen Bell", one adventure, three stages, 10 to 15 minutes
 Miners' bell stolen from the village of Emberhold; it warned of the dragon. Berta (me) and Anselm (companion) go in.
@@ -63,16 +53,29 @@ Miners' bell stolen from the village of Emberhold; it warned of the dragon. Bert
 | 3 The mountain wakes | all | staying or a black arrow = encounter; 0 hit points = surge | - |
 Stage 3 runs to the end: the bell tile, the chief, win or lose. The rules are the real ones all the time; only the start of the stacks is set.
 
-## Win rate, simulated (companion brain in every seat, 2 heroes)
-See the end of this file; filled by `node sim.js`.
+## Win rates of the thirteen adventures, simulated
+`node sim-adv.js <no> <level> <heroes> <games>`, companion brain in every seat, 22 Dec. Two heroes: 200 games a number; other party sizes: 60 (80 for one hero in no 7), so give or take 6 to 7 points.
+Average with two heroes: **77 / 53 / 35** (aim 75 / 55 / 35). Random legal play wins 0 % of 60 games in every adventure (`node random-play.js`). A new player will win less often than this brain.
 
-`node sim.js 100 <level>` (one hundred games per number, 22 Dec, 1 / 2 / 3 / 4 / 5 heroes). Aim for two heroes: 75, 55, 35.
-| Level | 1 | 2 | 3 | 4 | 5 |
+| No | Adventure | Easy | Normal | Hard | Normal with 1 / 3 / 4 / 5 heroes |
 |---|---|---|---|---|---|
-| Easy | 67 | **77** | 77 | 60 | 73 |
-| Normal | 55 | **58** | 52 | 47 | 64 |
-| Hard | 23 | **31** | 30 | 29 | 42 |
-Staged first game (Easy): 79 % of 200. A person who is new will win less often than this brain.
+| 1 | The Stolen Bell | 80 | 60 | 41 | 58 / 57 / 58 / 50 |
+| 2 | A Price on Tails | 78 | 57 | 41 | 57 / 67 / 62 / 58 |
+| 3 | Three Lamps Below | 87 | 63 | 43 | 72 / 65 / 75 / 65 |
+| 4 | The Captain's Toll | 74 | 53 | 28 | 50 / 52 / 68 / 52 |
+| 5 | The Kettle | 84 | 49 | 34 | 38 / 47 / 60 / 55 |
+| 6 | Out of the Larder | 70 | 48 | 34 | 60 / 63 / 58 / 63 |
+| 7 | Smoke in the Shafts | 71 | 52 | 33 | 33 / 62 / 70 / 77 |
+| 8 | The Stone King | 77 | 48 | 32 | 43 / 65 / 55 / 52 |
+| 9 | The Open Vault | 77 | 50 | 37 | 52 / 55 / 60 / 63 |
+| 10 | The Man Without a Lamp | 82 | 55 | 37 | 30 / 53 / 62 / 57 |
+| 11 | The Red Gate | 68 | 53 | 34 | 42 / 50 / 67 / 63 |
+| 12 | The Long Night | 77 | 56 | 31 | 58 / 53 / 55 / 37 |
+| 13 | The Hoard | 75 | 43 | 24 | 48 / 52 / 40 / 53 |
+
+Weak spots: one hero alone in 5, 7 and 10 wins about 20 points less than two; no 3 is a little easy.
+Gifts of earlier choices, normal, measured: 0 to 18 points (Odile's Wall the most). Hands of cards (`node decks.js <hero>`): most cards within 10 points of each other.
+Staged first game (Easy): 79 % of 200.
 
 Is "tile or stay" a real question (3.12)? `node choice.js`: 27 real turns, both answers played to the end 24 times. 21 turns were close (12 points or less), 2 times a tile
 was clearly better, 4 times staying.

@@ -922,7 +922,7 @@ body.nxzh #zin,body.nxzh #zout{visibility:hidden}
   #tray.hand3 .swipe{display:none!important}
   .chip.rnum,#goalchip,#tray.hand3 .plan .sn,#tray.hand3 .plan .sc,.hinfo b{font-size:13px!important}
 }
-@media (max-width:400px){#herobar .hpb{display:none}}   /* narrow phones: the heart number shows HP, the bar would push the card count off its chip */
+@media (max-width:400px){#herobar .hpb{display:none}}
 
 @media (min-width:701px){   /* ui11 fitHand: a PC hand too wide for one row becomes 2 rows of compact cards (all whole on screen) */
   #tray.hand3 .fan.grid2{display:grid!important;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr;gap:6px;overflow:visible!important;padding:8px 6px 4px!important}
@@ -952,9 +952,9 @@ body.nxzh #zin,body.nxzh #zout{visibility:hidden}
 body.zfig #zin,body.zfig #zout,body.zfig #zoombox{visibility:hidden;pointer-events:none}
 @media (min-width:701px){.pile em,.cd.wc .art.pa .gem,.pname em,.tevk,.townp h4,.tact h4,.tactr small{font-size:14px!important}.cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}}
 
-/* contrast: a solid parchment base under the painted card art, so card text is measured (and seen) on cream, never on the table */
+/* card text always sits on cream */
 .cd.wc{background-color:#efe0bf}
-#modc[hidden]{display:none!important}   /* the luck card goes away after the attack (an id display rule beat [hidden]) */
+#modc[hidden]{display:none!important}
 .ord b{font-family:var(--tx)!important;font-weight:800;letter-spacing:0}   /* turn-order numbers in the readable UI font */
 body.nx-quiet #nring{visibility:hidden!important}   /* quiet guide: the next step is not shown unless Hint is tapped */
 /* review fixes: the title hero row fits and is centred; menu pills grow with their word */
@@ -1119,7 +1119,7 @@ body.nx-dim #tray .cd:not(.cdbig .cd) .half:not(.nx-t),body.nx-dim #tray .cd .ba
 #tray .plan .slot,#tray .piles{cursor:help}
 /* phone, upright: ONE panel height in every step, so the board (55% of the screen) never changes size or place */
 @media (max-width:700px) and (orientation:portrait){
-  .gx-dock{height:calc(max(276px,45dvh - 52px) + var(--sab,env(safe-area-inset-bottom,0px)))!important;max-height:none!important;overflow:hidden}
+  .gx-dock{height:calc(max(302px,45dvh - 52px) + var(--sab,env(safe-area-inset-bottom,0px)))!important;max-height:none!important;overflow:hidden}
   .gx-dock .gx-dock-body,.gx-dock.sel .gx-dock-body{height:100%;min-height:0;padding:4px 6px;gap:4px;display:flex;flex-direction:column;overflow:hidden}
   .gx-dock #tray{flex:1 1 auto!important;min-height:0}.gx-dock #herobar{margin-top:auto;flex:none}
   #tray#tray.playrow{padding:2px 0 0}#tray .fan.grid{padding:2px 0!important;gap:4px!important}
@@ -1171,7 +1171,6 @@ html.desk .roomend{flex:none;padding:32px 16px;font-size:22px}html.desk .roomend
 .gxst-card.gxst-inslot:is(.gxst-win,.gxst-fail) :is(.gxst-say,.gxst-msg){margin:6px 10px;line-height:1.2}
 .gxst-card.gxst-inslot:is(.gxst-win,.gxst-fail) .gxst-ft{padding:2px 8px 4px}
 html:not(.desk) #board:has(#modc:not([hidden])) #foeplan{visibility:hidden}   /* phone: the luck card may need its corner */
-
 /* the turn is mine: TURN in ui2.js */
 html.desk #order{display:flex!important}
 #board #order{gap:4px;align-items:flex-start;pointer-events:none}
@@ -1219,4 +1218,5 @@ html.desk #mycard{width:150px;height:210px}html.desk .aimt{font-size:20px;line-h
 body.flipping #tray .cd{visibility:hidden}
 .gx-dock:has(#tray.restt) #herobar{display:none!important}
 html.desk .inspd:has(.fcl){font-size:20px;line-height:28px}html.desk #myrow{left:auto;right:14px;bottom:14px}html.desk .rtile{font-size:20px;line-height:28px;padding:20px}html.desk .rtile b{font-size:26px;line-height:32px}
-@media (max-width:700px){#tray.restt{padding:2px 6px!important}.rtile{padding:10px;gap:6px}}
+.sg{display:none}
+@media (max-width:700px){.fan.grid .sg{display:block;order:3;flex:0 0 100%;font:600 13px/1 var(--tx);color:#4a3622}#tray.hand3 .fan.grid .cd.wc .ar{flex-wrap:wrap}#tray.restt{padding:2px 6px!important}.rtile{padding:10px;gap:6px}}

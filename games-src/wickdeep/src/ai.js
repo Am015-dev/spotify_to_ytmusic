@@ -1,39 +1,49 @@
 // Wickdeep: a helper that plays heroes (used for the hint and for the automated test games). Monsters use the rules' own AI in engine.js.
 (function (g) {
   'use strict';
-  var D = g.WDD, E = g.WD;
+  var D = g.WDD, E = g.WD, W = g.WDR;
   function foes(G, f) { return G.figs.filter(function (o) { return o.team !== f.team && o.pos && (o.kind !== 'obj' || f.team === 'h'); }); }
   function nearestFoeDist(G, f, k) { var best = 99; foes(G, f).forEach(function (o) { var d = E.dist(k || f.pos, o.pos); if (d < best) best = d; }); return best; }
   // goal hexes the party should head for when no monster is in sight
   function goalHexes(G) {
-    var sc = D.SCEN[G.sc], out = [];
+    var gl = E.goal(G), out = [], shut = {}; Object.keys(G.hex).forEach(function (k) { var o = G.hex[k].ob; if (o && o.t === 'gate' && !o.open && E.seen(G, k)) shut[o.id] = 1; });
+    var bars = Object.keys(G.hex).some(function (k) { return G.hex[k].lock; });
     Object.keys(G.hex).forEach(function (k) {
       var h = G.hex[k]; if (!E.seen(G, k)) return;
-      if ((sc.goal.t === 'escape' || sc.goal.t === 'reach') && h.ex) out.push(k);
-      if (sc.goal.t === 'loot' && h.tr) out.push(k);
-      if (sc.goal.t === 'protect' && G.figs.some(function (f) { return f.ally && f.pos === k; })) out.push(k);
-      if (h.t === 'door' && !h.open) out.push(k);
+      if (h.plate && bars) out.push(k);
+      if ((gl.t === 'escape' || gl.t === 'reach') && h.ex) out.push(k);
+      if (gl.t === 'loot' && h.tr) out.push(k);
+      if (h.ob && W.usable(G, k) && ((gl.t === 'light' && h.ob.t === 'candle') || (gl.t === 'free' && h.ob.t === 'cage') || (h.ob.t === 'lever' && shut[h.ob.link]))) out.push(k);
+      if (gl.t === 'protect' && G.figs.some(function (f) { return f.ally && f.pos === k; })) out.push(k);
+      if (h.t === 'door' && !h.open && !h.lock) out.push(k);
     });
     return out;
   }
   // walking distance from a set of hexes (walls and pillars respected, doors passable)
   function field(G, targets) {
     var F = {}, q = targets.slice(); targets.forEach(function (k) { F[k] = 0; });
-    for (var i = 0; i < q.length; i++) { var k = q[i]; E.nb(k).forEach(function (n) { var h = G.hex[n]; if (!h || F[n] != null || h.t === 'o' || !E.seen(G, n)) return; F[n] = F[k] + 1; q.push(n); }); }
+    for (var i = 0; i < q.length; i++) { var k = q[i]; E.nb(k).forEach(function (n) { var h = G.hex[n]; if (!h || F[n] != null || !E.stand(h) || !E.seen(G, n)) return; F[n] = F[k] + 1; q.push(n); }); }
     return F;
   }
   function halfValue(G, f, text, isTop) {
     var v = 0, acts = E.parse(text), near = nearestFoeDist(G, f), hurt = f.max - f.hp;
+    var brk = (G.act && G.act.broke) || acts.some(function (a) { return a.t === 'dig'; }) && E.digHexes(G, f, 1).length;
     var hasAtk = acts.some(function (a) { return a.t === 'atk'; }), mv = 0;
     acts.forEach(function (a) { if (a.t === 'move') mv = a.v; });
     acts.forEach(function (a) {
       switch (a.t) {
-        case 'atk': { var reachD = (a.r || 1) + mv + (f.cond.imm ? -mv : 0); var can = near <= reachD + 2; v += (a.v + 1) * (a.tg || 1) * (a.all || a.aoe ? 1.6 : 1) * (can ? 1 : 0.15) + (a.cond ? a.cond.length * 0.8 : 0); break; }
+        case 'atk': { var reachD = (a.r || 1) + mv + (f.cond.imm ? -mv : 0); var can = near <= reachD + 2; v += (a.v + 1) * (a.tg || 1) * (a.all || a.aoe ? 1.6 : 1) * (can ? 1 : 0.15) + (a.fetch && f.clap && !f.clap.in ? 2.5 : 0) + (a.cl && f.clap && f.clap.on ? a.cl : 0) + (a.r && f.clap && f.clap.in && can ? 2 : 0) + (a.br && brk ? a.br : 0) + (a.addShd ? E.shieldOf(G, f) : 0) + (a.cond ? a.cond.length * 0.8 : 0); break; }
+        case 'call': v += f.clap && !f.clap.in ? 2.5 : 0; break;
+        case 'drag': v += E.attackTargets(G, f, { r: a.r || 2 }).filter(function (o) { return o.kind !== 'obj' && E.dist(o.pos, f.pos) > 1; }).length * 1.5; break;
+        case 'hexes': v += a.v * (near <= 5 ? 1.8 : 0.5); break;
+        case 'give': case 'force': case 'fmove': { var cf = f.pos ? E.cmdFigs(G, f, a).length : 0; v += cf ? (a.t === 'fmove' ? 1 : a.v + 1.5) : near <= (a.r || 1) + 3 ? (a.t === 'force' && foes(G, f).some(function (o) { return foes(G, f).some(function (q) { return q !== o && E.dist(q.pos, o.pos) === 1; }); }) ? a.v : 0.8) : 0.1; break; }
+        case 'dig': { var dn = f.pos ? E.digHexes(G, f, a.v).length : 0; v += dn ? 1.2 + (a.bless ? 1 : 0) + (a.blast ? 1.5 : 0) : 0; break; }
+        case 'heap': v += 0.3; break;
         case 'move': v += a.v * (near > 1 ? 0.8 : 0.25) + (a.jump ? 0.5 : 0); break;
         case 'heal': v += Math.min(a.v, a.r ? Math.max(hurt, 2) : hurt) * (a.all ? 1.5 : 1.1); break;
-        case 'shield': v += a.v * (near <= 4 ? 1.4 : 0.3); break;
+        case 'shield': v += a.v * (near <= 4 ? (f.pers.some(function (p) { return p.k === 'spk'; }) ? 2.6 : 1.4) : 0.3); break;
         case 'retal': v += a.v * (near <= 3 ? 1.2 : 0.2); break;
-        case 'pers': v += a.v * a.n * 0.7; break;
+        case 'pers': v += a.k === 'spk' ? (near <= 3 ? 6 + E.shieldOf(G, f) : 2) : a.v * a.n * 0.7; break;
         case 'summon': v += 5; break;
         case 'blessall': v += 2; break;
         case 'loot': v += 0.5; break;
@@ -54,6 +64,22 @@
     var near = nearestFoeDist(G, f), ini = Math.min(A.i, B.i);
     return Math.max(v1, v2) + (near <= 3 ? (50 - ini) * 0.01 : 0);
   }
+  // a thing next to the hero worth using now, or null
+  function useNow(G, f) {
+    var gl = E.goal(G), fs = foes(G, f).filter(function (o) { return o.kind !== 'obj'; }), best = null, bv = 0;
+    W.uses(G, f).forEach(function (k) {
+      var o = G.hex[k].ob, v = 0, d = E.nb(f.pos).indexOf(k), nr = function (n) { return fs.filter(function (m) { return E.dist(m.pos, k) <= n; }).length; };
+      if (o.t === 'candle') { v = gl.t === 'light' ? 9 : 3; if (gl.t === 'light') { var dark = Object.keys(G.hex).filter(function (x) { var c = G.hex[x].ob; return c && c.t === 'candle' && !(c.lit > 0); }).length; v = dark ? 9 : 0; } }
+      else if (o.t === 'cage') v = 8;
+      else if (o.t === 'lever') { var sh = Object.keys(G.hex).some(function (x) { var c = G.hex[x].ob; return c && c.t === 'gate' && c.id === o.link && !c.open; }); v = (o.link && sh ? 6 : 0) + (o.water && G.water > 0 ? 4 : 0); }
+      else if (o.t === 'barrel') { var p = W.rollPath(G, f.pos, k), t = p.hit && E.fig(G, p.hit); v = t && t.team === 'm' ? 5 : 0; }
+      else if (o.t === 'shelf') { var b = E.figAt(G, E.nb(k)[d]); v = b && b.team === 'm' ? 5 : 0; }
+      else if (o.t === 'bell') v = nr(2) >= 2 ? 5 : 0;
+      else if (o.t === 'altar') { var h = E.liveHeroes(G).filter(function (x) { return x.pos && E.dist(x.pos, k) <= 3; }).reduce(function (a, x) { return a + Math.min(3, x.max - x.hp); }, 0); v = h >= 4 ? h : 0; }
+      if (v > bv) { bv = v; best = { t: 'use', k: k }; }
+    });
+    return best;
+  }
   function choose(G, lvl) {
     var mv = E.validMoves(G); if (!mv.length) return null;
     var A = G.ask, f = A.id ? E.fig(G, A.id) : null;
@@ -63,10 +89,15 @@
       if ((it.k === 'heal' || it.k === 'cure') && f.hp * 2 <= f.max) return im[ii];
       if (it.k === 'stamina' && f.hand.length <= 3 && f.disc.length >= 2) return im[ii];
       if ((it.k === 'shd' || it.k === 'ret') && A.h === 'first' && near <= 3 && it.k !== 'x') return im[ii];
-      if ((it.k === 'atk' || it.k === 'adv' || it.k === 'prc' || it.k === 'cnd' || it.k === 'psh') && A.h === 'target') return im[ii];
+      if ((it.k === 'atk' || it.k === 'adv' || it.k === 'prc' || it.k === 'cnd' || it.k === 'psh' || it.k === 'pll') && A.h === 'target') return im[ii];
+      if (it.k === 'jmp' && A.h === 'move' && near > 1 && !A.jump) return im[ii];
+      if (it.k === 'loo' && G.hex[f.pos] && E.nb(f.pos).some(function (k) { return G.hex[k] && G.hex[k].coin; })) return im[ii];
+      if (it.k === 'rfr' && f.items.filter(function (x) { return x.st === 'spent'; }).length >= 2) return im[ii];
+      if (it.k === 'unc' && f.amd.draw.filter(function (c) { return c.curse; }).length >= 2) return im[ii];
       if (it.k === 'bls' && A.h === 'first' && near <= 3) return im[ii];
       if (it.k === 'str' && A.h === 'target' && f.hp < f.max) return im[ii];
     }
+    var fin = mv.filter(function (m) { return m.t === 'finish'; })[0]; if (fin && A.h !== 'target') return fin;
     switch (A.h) {
       case 'sel': {
         // one hero at a time
@@ -79,6 +110,7 @@
         return best || mine[0];
       }
       case 'first': case 'second': {
+        var un = useNow(G, f); if (un) return un;
         var best2 = null, bv2 = -1e9;
         mv.forEach(function (m) {
           if (m.t !== 'half') return;
@@ -101,12 +133,14 @@
         A.hexes.forEach(function (k) {
           var s = 0, d = FF[k] != null ? FF[k] : 99;
           if (atk && fs.some(function (o) { return E.dist(k, o.pos) <= range && E.los(G, k, o.pos); })) s += 100 - (range > 1 && d === 1 ? 30 : 0);
-          var sc = D.SCEN[G.sc];
+          var sc = { goal: E.goal(G) }, wk = sc.goal.t === 'light' || sc.goal.t === 'free';
+          if (wk) { var g2 = GF[k] != null ? GF[k] : 99; if (g2 < 99) s -= g2 * 6; if (g2 === 1) s += 60; }
           if (sc.goal.t === 'escape' || sc.goal.t === 'reach') { var gd = GF[k] != null ? GF[k] : 99; if (gd < 99) s -= gd * 6; if (G.hex[k].ex) s += 60; }
           if (sc.goal.t === 'loot' && G.hex[k].tr) s += 80;
           if (sc.goal.t === 'escort' && G.hex[k].ex) s -= 40;   // keep the exits free for the ally
           if (sc.goal.t === 'survive' && fs.length && d < 99) s += Math.min(d, 5) * 5 - (atk && d <= range ? 0 : 0); else if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
-          if (G.hex[k].coin) s += 2;
+          if (G.hex[k].coin) s += 2; if (f.clap && f.clap.at === k) s += 12;
+          var hx = G.hex[k]; if (hx.web) s -= 9; if (W.wet(G, hx)) s -= 4; if (hx.cur != null) s -= 3; if (sc.goal.t !== 'light' && D.SCEN[G.sc].reg === 'wax' && W.lit(G, k)) s += 4; if (hx.ob && hx.ob.t === 'note' && !hx.ob.read) s += 1;
           if (G.hex[k].t === 'trap') s -= 25; if (G.hex[k].t === 'haz') s -= 8;
           if (f.hp <= 3 && fs.length && d <= 1) s -= 10;
           if (s > bs) { bs = s; bestK = k; }
@@ -117,21 +151,32 @@
       case 'target': {
         var a = A.a, bestT = null, bt = -1e9;
         if (!A.ids.length) { var go = mv.filter(function (m) { if (m.t !== 'more') return false; var p = f.pos; f.pos = m.k; var n = E.attackTargets(G, f, a).length; f.pos = p; return n && !/trap|haz/.test(G.hex[m.k].t); })[0]; return go || { t: 'skip' }; }
-        A.ids.forEach(function (id) { var o = E.fig(G, id), dmg = a.v - E.shieldOf(G, o) + (o.cond.poi ? 1 : 0); var s = (dmg >= o.hp ? 50 : 0) - o.hp + (o.kind === 'boss' ? 5 : 0) + (o.kind === 'obj' ? 8 : 0) + (o.elite ? 2 : 0); if (s > bt) { bt = s; bestT = id; } });
+        A.ids.forEach(function (id) { var o = E.fig(G, id), dmg = a.v - E.shieldOf(G, o) + (o.cond.poi ? 1 : 0); var s = (dmg >= o.hp ? 50 : 0) - o.hp + (o.kind === 'boss' ? 5 : 0) + (o.prey ? 9 : 0) + (o.kind === 'obj' ? 8 : 0) + (o.elite ? 2 : 0); if (s > bt) { bt = s; bestT = id; } });
+        // throw the Clapper at a foe that survives the plain hit: it then rides on that foe for the follow-up cards
+        if (mv.some(function (m) { return m.t === 'clap'; })) { var to = E.fig(G, bestT); if (to.kind !== 'obj' && to.hp > a.v - E.shieldOf(G, to)) return { t: 'clap' }; }
         return { t: 'tgt', id: bestT };
       }
+      case 'cmd': { var bc = A.ids[0], bcs = -1e9; A.ids.forEach(function (id) { var o = E.fig(G, id), s = A.a.t === 'give' ? (o.kind === 'hero' ? 3 : 1) : -o.hp; if (A.a.t !== 'fmove') E.cmdTargets(G, o, A.a).forEach(function (x) { s += x.hp <= A.a.v ? 4 : 0; }); if (s > bcs) { bcs = s; bc = id; } }); return { t: 'tgt', id: bc }; }
+      case 'cmdtgt': { var ct = A.ids[0], cs = 1e9; A.ids.forEach(function (id) { var o = E.fig(G, id), s = o.hp + E.shieldOf(G, o) * 2 - (o.hp <= A.a.v ? 20 : 0); if (s < cs) { cs = s; ct = id; } }); return { t: 'tgt', id: ct }; }
+      case 'cmdhex': {   // into a trap, else next to another foe (so a forced hit can follow), else away from us
+        var wm = E.fig(G, A.a.who), hb = null, hs = -1e9; A.hexes.forEach(function (k) { var h = G.hex[k], s = h.t === 'trap' ? 20 : h.t === 'haz' ? 8 : 0; if (G.figs.some(function (o) { return o !== wm && o.team === 'm' && o.pos && E.dist(o.pos, k) === 1; })) s += 3; E.liveHeroes(G).forEach(function (o) { s += Math.min(4, E.dist(o.pos, k)) * 0.5; }); if (s > hs) { hs = s; hb = k; } });
+        return { t: 'hex', k: hb };
+      }
+      case 'dig': { var db = A.hexes[0], ds = -1; A.hexes.forEach(function (k) { var n = foes(G, f).filter(function (o) { return E.dist(o.pos, k) === 1; }).length; if (n > ds) { ds = n; db = k; } }); return { t: 'hex', k: db }; }
+      case 'heap': { var fo = foes(G, f).filter(function (o) { return E.dist(o.pos, f.pos) > 1; }), hh = A.hexes.filter(function (k) { return fo.some(function (o) { return E.dist(o.pos, k) < E.dist(o.pos, f.pos); }); })[0]; return hh && f.hp * 2 < f.max ? { t: 'hex', k: hh } : { t: 'skip' }; }
       case 'heal': { var bh = null, br = 2; A.ids.forEach(function (id) { var o = E.fig(G, id), r = o.hp / o.max; if (r < br) { br = r; bh = id; } }); return { t: 'tgt', id: bh }; }
       case 'summon': { var bk = null, bd = 99; A.hexes.forEach(function (k) { var d = nearestFoeDist(G, f, k); if (d < bd) { bd = d; bk = k; } }); return { t: 'hex', k: bk || A.hexes[0] }; }
       case 'recover': return mv[0];
       case 'lrest': { var low = null, lv = 1e9; f.disc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < lv) { lv = v; low = c; } }); return { t: 'lose', c: low }; }
       case 'srest': return (A.must || f.hand.length <= 2) ? { t: 'srest' } : { t: 'nosrest' };
       case 'srest2': return { t: 'srest' };
-      case 'push': { var pk = A.hexes.filter(function (k) { return G.hex[k].t === 'trap' || G.hex[k].t === 'haz'; })[0]; return { t: 'hex', k: pk || A.hexes[0] }; }
+      case 'push': { var pk = A.hexes.filter(function (k) { return G.hex[k].t === 'pit' && E.fig(G, A.t).team === 'm'; })[0] || A.hexes.filter(function (k) { return G.hex[k].t === 'trap' || G.hex[k].t === 'haz'; })[0]; return { t: 'hex', k: pk || A.hexes[0] }; }
       case 'stunned': return { t: 'ok' };
       case 'end': return { t: 'endturn' };
       case 'place': case 'mtie': return mv[0];
       case 'block': {
         var arm = mv.filter(function (m) { return m.t === 'item' && D.ITEM_BY[f.items[m.i].id].use === 'spent'; })[0];
+        var neg = mv.filter(function (m) { return m.t === 'item' && D.ITEM_BY[f.items[m.i].id].k === 'neg'; })[0]; if (neg && (A.n >= f.hp || A.n >= 4)) return neg;
         if (arm && A.n >= 2) return arm;   // spent armour comes back on a long rest: use it on a real hit
         var left = f.hand.length + f.disc.length;
         if (left <= 2 || (A.n < f.hp && !(A.n >= 5 && left >= 8))) return { t: 'take' };
