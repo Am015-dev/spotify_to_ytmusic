@@ -170,7 +170,7 @@ html.bf-rev .bfstage .row,html.bf-rev .bfstage .bfcap,html.bf-rev .arena .row.mo
 /* Goal card (bf.js dkGoal) */
 #dkgoal{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:16px;background:rgba(10,5,2,.62);animation:bfIn .2s ease-out}
 #dkgoal .dkg{max-width:340px;width:100%;padding:20px 22px 18px;border-radius:14px;color:#2a1a0e;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:left}
-#dkgoal .dkgk{margin:0 0 4px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#7a2f1c;font-weight:700}
+#dkgoal .dkgk{margin:0 0 4px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5a1a0c;font-weight:700}
 #dkgoal .dkgw{margin:0 0 12px;font-size:22px;line-height:1.25;font-weight:700}
 #dkgoal ul{margin:0 0 12px;padding-left:20px;font-size:16px;line-height:1.4}
 #dkgoal li{margin:4px 0}
