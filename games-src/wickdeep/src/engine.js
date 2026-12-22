@@ -277,6 +277,7 @@
     var avg = party.reduce(function (s, p) { return s + (p.lvl || 1); }, 0) / party.length;
     var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 && !sc.solo ? 1 : 0)));   // the published rule; tune.js never touches it
     X.init(); var G = { v: 2, sc: scId, np: np, nh: party.length, flags: o.flags || {}, L: L, rs: (o.seed || 1) | 0, round: 0, phase: 'select', figs: [], md: {}, el: {}, ev: [], log: [], uid: 1, order: [], ti: 0, ask: null, act: null, done: null, sel: {}, mamd: null, hexes: 0, tut: !!o.tut };
+    if (o.teach) G.teach = o.teach;   // the first two adventures leave out what is not taught yet: 1 = no losing cards for damage, 1 and 2 = no long rest
     if (o.hands) G.hands = 1;   // the player answers every open question himself (end of turn, foes' ties, order of targets, rests while picking cards)
     EL.forEach(function (e) { G.el[e] = 0; });
     var m = parseMap(sc, np, G.flags); G.hex = m.hex; G.place = m.place; G.starts = m.starts; G.rooms = m.rooms; G.rev = {}; W.setup(G, D.extra(scId, party, o.diff || 0)); W.pub.setup(G, o.looted);
@@ -883,7 +884,7 @@
       // persistent "shield N vs next hits" charges are spent by hits that would deal damage
       persBonus(G, t, 'shd', true);
       // a lethal hit: the player may lose cards to ignore it (asked through G.pend when allowed)
-      if (!noBlock && (t.hand.length >= 1 || t.disc.length >= 2) && G.blockAsk !== false) {
+      if (!noBlock && (t.hand.length >= 1 || t.disc.length >= 2) && G.blockAsk !== false && G.teach !== 1) {
         if (G.pend) { (G.dq = G.dq || []).push({ id: t.id, n: n, src: src ? src.id : null }); return true; }   // another question is open: this one comes after it
         G.pend = { h: 'block', id: t.id, n: n, src: src ? src.id : null };
         return true;
@@ -1266,7 +1267,7 @@
         liveHeroes(G).forEach(function (h) {
           if (G.sel[h.id]) return;
           if (h.hand.length >= 2) for (var i = 0; i < h.hand.length; i++) for (var j = 0; j < h.hand.length; j++) if (i !== j) out.push({ t: 'sel', id: h.id, cards: [h.hand[i], h.hand[j]] });
-          if (h.disc.length >= 2) { out.push({ t: 'lrest', id: h.id }); if (G.hands) out.push({ t: 'srest', id: h.id }); }
+          if (h.disc.length >= 2) { if (!(G.teach < 3) || G.sel && !G.hands && h.hand.length < 2) out.push({ t: 'lrest', id: h.id }); if (G.hands) out.push({ t: 'srest', id: h.id }); }
         });
         return out;
       case 'first': case 'second': return halfOptions(G, f).concat(itemMoves(G), moreMoves(G), lastMoves(G, f), W.uses(G, f).map(function (k) { return { t: 'use', k: k }; }));

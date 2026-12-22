@@ -21,6 +21,7 @@
   };
   if (S) { var st = S.state; S.state = function (c, s) { if (!s.pub) return st(c, s); return c.done[s.id] ? 'done' : (c.closed || []).indexOf(s.id) >= 0 ? 'locked' : c.all || c.unlocked.indexOf(s.id) >= 0 ? 'open' : 'hidden'; };
     var ob = S.opensBy; S.opensBy = function (s) { if (!s.pub) return ob(s); var ev = D.PUB_EVENTS.filter(function (e) { return e.a.fx.open === s.id || e.b.fx.open === s.id; })[0]; if (ev) return 'Opens through an event in town'; var from = D.PUB_LIST.filter(function (x) { return x.unlock.indexOf(s.id) >= 0; }).map(function (x) { return x.n; }); return from.length ? 'Opens after ' + from.join(' or ') : 'Open from the start'; };
+    var en = S.ending; S.ending = function (c) { return c && c.road ? { t: 'An Ordinary Tuesday', l: [['The wells run clear. The bell under the hill has nobody left to ring it.', 'People ask where the seven missing went. You tell their families yourselves, one door at a time.'], ['The smith\'s ring goes back to the smithy.', 'In the evening Pim buys you a drink. It is the first time anybody has seen him pay.']] } : en(c); };
     var lt = S.lockText; S.lockText = function (s) { return s.pub ? 'you took the other way' : lt(s); }; }
 
   // ---------- who goes, with what ----------

@@ -161,6 +161,17 @@
   var flush = W.flush; W.flush = function (G) { flush(G); R.run(G, 'now'); };
   var lost = W.lost; W.lost = function (G, gl) { if (on(G) && sc(G).lose) { var why = sc(G).lose(Q(G)); if (why) { G.why = why; return true; } } return lost(G, gl); };
   var reached = W.reached; W.reached = function (G, gl) { return gl.t === 'pub' ? !!sc(G).win(Q(G)) : reached(G, gl); };
+  // the goal chip: a few words and a number
+  R.prog = function (G) {
+    if (!on(G)) return ''; var q = Q(G), P = G.pr, n = sc(G).pub, b = G.figs.filter(function (f) { return f.kind === 'boss'; })[0], hp = function (w) { return b ? w + ' ' + b.hp + '/' + b.max : 'Find ' + w; }, of = function (w, a, z) { return w + ' ' + a + '/' + z; };
+    switch (n) {
+      case 4: return q.gone('stone') < 4 ? of('Stones', q.gone('stone'), 4) : 'Foes left ' + q.foes(); case 5: case 7: case 8: return hp('the Engine'); case 6: return of('Growths', q.gone('growth'), 7);
+      case 9: return q.foes('acolyte') ? 'Acolytes left ' + q.foes('acolyte') : keys(G, function (h) { return h.t === 'door' && !h.open; }).length ? 'Open the next door' : hp('the Abbot'); case 11: return !q.fired(0) ? 'Pull the lever' : of('On the ledge', E.liveHeroes(G).filter(function (h) { return h.pos && G.hex[h.pos].ex; }).length, E.liveHeroes(G).length);
+      case 12: return of('Pillars', ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].reduce(function (a, t) { return a + q.gone(t); }, 0), 6); case 15: return q.left() ? 'Tables left ' + q.left() : 'Foes left ' + q.foes(); case 16: return q.fired(0) ? of('Wave', q.fired(2) ? 3 : q.fired(1) ? 2 : 1, 3) : 'They come in round 2'; case 17: return hp('the Unlit');
+      case 18: return q.chests() < q.C ? of('Chests', q.chests(), q.C) : 'Get out'; case 19: return of('Nests', q.found(99), 4); case 20: return of('Crates', P.goods, 5); case 21: return of('Thralls', Math.min(4, q.killed('thrall')), 4); case 23: return of('Round', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3); case 24: return of('Wave', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3);
+      case 25: return q.gone('pillar') < 12 ? of('Pillars', q.gone('pillar'), 12) : 'Get out';
+    } return 'Foes left ' + q.foes();
+  };
   // whom the helper should fight: in some places hitting the wrong one helps nobody
   R.wise = function (G, list) {
     if (!on(G)) return list; var s = sc(G), only = function (f) { var l = list.filter(f); return l.length ? l : list; };

@@ -46,7 +46,7 @@
     e(18, 'A Handkerchief Full of Money', 'A merchant with a cloth over his nose wants some storehouses emptied. Of what, he will not say.',
       o('Ask for money first', 'He throws it at you to make you stop leaning on him.', { share: 5, open: 321 }), o('Take the job', '"Splendid," he says through the cloth, and runs.', { open: 321 })),
     e(19, 'A Letter with No Words', 'A messenger stands in the door, letting the wind in and looking for somebody.',
-      o('See what he has', 'A drawing of a lamp, put out. The Lantern Warden reads it twice.', { open: 322 }, { who: 'warden' }), o('Shut the door', 'He leaves, more confused than before.', { again: 1 })),
+      o('See what he has', 'A drawing of a lamp, put out. The Wickwarden reads it twice.', { open: 322 }, { who: 'warden' }), o('Shut the door', 'He leaves, more confused than before.', { again: 1 })),
     e(20, 'The Contest', 'A poster on the bridge: one fighter, three rounds, in the market square.',
       o('Put a name on the list', 'The Bellringer has already done it.', { open: 323 }, { who: 'ringer' }), o('Finish your lunch', 'It was good. You regret it within the hour.', { again: 1 })),
     e(21, 'A Cold Feeling', 'In the middle of a card game a very cold feeling goes through the room.',

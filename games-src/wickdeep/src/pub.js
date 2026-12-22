@@ -213,14 +213,14 @@
     steps: function (Q) { return Q.open(5) && Q.foesIn('thrall', 5, 1) ? { room: 5, dmg: Math.floor(Q.L / 2) } : null; },
     win: function (Q) { return Q.killed('thrall') >= 4; }, unlock: [], reward: { gold: 15 } });
 
-  add(22, { n: 'A Letter from Home', act: 3, side: 1, hero: 'warden', boss: 'matron', look: 'loom', place: 'The moor road', kind: 'Beat them all', mins: 30, goal: { t: 'kill', text: 'Defeat every foe' }, note: 'The Matron sheds spiders every round and shrinks with each. If the Lantern Warden drops out, you lose.',
+  add(22, { n: 'A Letter from Home', act: 3, side: 1, hero: 'warden', boss: 'matron', look: 'loom', place: 'The moor road', kind: 'Beat them all', mins: 30, goal: { t: 'kill', text: 'Defeat every foe' }, note: 'The Matron sheds spiders every round and shrinks with each. If the Wickwarden drops out, you lose.',
     intro: ['The letter has no words. It is a drawing of a lamp, put out.', 'The Warden folds it very small. They have sent somebody, then.'],
     outro: ['Under the wax there is nobody at all. The Warden takes the seal from her neck and keeps it, or perhaps throws it away later.'],
     lines: { start: ['Warden: This one is mine. You may help.', 'Ratter: She is dropping spiders. She is made of spiders!'], boss: 'Matron: They miss you at home, little lamp.' },
     roomOf: { b: 1 }, foes: { a: 'spider 2e / 4n+1e / 2n+3e', b: 'banditB 2n / 1n+1e / 2e' }, legend: { W: { boss: 'matron' } },
     map: ['  .S..S.   ', ' .S....S.  ', ' ...o...   ', '.a..:..a.  ', '..o...o..  ', '.a..W..a.  ', '...a...:.  ', '.o...o..   ', ' b......b  '],
     rules: [{ on: 'start', every: 1, if: function (Q) { return Q.round > 1 && Q.foes('matron') > 0; }, do: function (Q) { Q.wound('matron', Math.floor(Q.C / 2)); Q.place('spider 2n / 1n+1e / 2e', '#matron'); } }],
-    lose: function (Q) { return Q.out('warden') && 'The Lantern Warden is down.'; }, unlock: [], reward: { item: 'i33' } });
+    lose: function (Q) { return Q.out('warden') && 'The Wickwarden is down.'; }, unlock: [], reward: { item: 'i33' } });
 
   add(23, { n: 'The Ring', act: 3, side: 1, hero: 'ringer', solo: 1, look: 'belfry', place: 'The market square', kind: 'One hero alone', mins: 20, goal: { t: 'pub', text: 'Beat all three rounds of the contest' }, note: 'The Bellringer fights alone. The others may shout.',
     intro: ['A contest in the square: one fighter, three rounds, one prize. The Bellringer\'s name is on the list already.', 'It is on the list four times.'],
@@ -250,6 +250,15 @@
     map: ['  XXXXX  ', ' .SSSSS. ', ' .g.a.g. ', '...o.a.. ', '###D#####', ' .b..b.. ', '.g.b.b.g.', '..b.o.b. ', '.g.b..bg.', ' ...b... ', '####D####', ' .c.g.c. ', '..g..c.. ', '###D#####', ' .d.g.d. ', '.g..d..g.', '..d.o.d. ', ' .g..d.. '],
     rules: [1, 2, 3, 4].map(function (n) { return { say: 'The room gives way!', if: function (Q) { return Q.open(n) && !Q.leftIn('pillar', n); }, do: function (Q) { Q.collapse(n, 10); } }; }),
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.gone('pillar') >= 12 && Q.allOut(); }, unlock: [], reward: { item: 'i36' } });
+
+  // what each of the first five adds, in the order of the published learning book; the engine leaves out what is not taught yet (pubcamp.js)
+  D.PUB_TEACH = {
+    1: ['Your turn', ['Pick <b>2 cards</b>. The first one you pick says when you act: low numbers go first.', 'On your turn play the <b>top</b> of one card and the <b>bottom</b> of the other. Any top can be Attack 2, any bottom Move 2.', 'Every attack turns a luck card. These foes all act on 50: walk 1, hit for 2.', 'Out of cards? A <b>short rest</b> brings the played ones back and loses one.']],
+    2: ['Foes with cards, traps and coins', ['Foes now turn a card each round. It says when they act and what they do.', 'A <b>trap</b> hurts whoever steps in. Foes walk round it.', 'End your turn on a coin or a chest to take it.', 'When you are hurt you may <b>lose a card</b> instead of the hit points.']],
+    3: ['Conditions, long rest, XP', ['Rubble costs 2 moves.', '<b>Poison</b>: every hit does 1 more. <b>Wound</b>: 1 damage each turn. Healing removes both.', 'A <b>long rest</b> takes your whole turn: choose the card you lose, heal 2, your things are ready again.', 'Some cards give <b>XP</b>. 45 XP is level 2.']],
+    4: ['Elements, things to break, secret goals', ['You have your full hand now.', 'Some cards call an <b>element</b>. It is strong next round, then weak, then gone. Other cards use it up for a bonus.', 'Things with a hit point number can be broken. Conditions do nothing to them.', 'Each hero has a <b>secret goal</b>: win and meet it for 1 check. 3 checks are a perk.']],
+    5: ['Your first boss', ['The boss turns cards of its own: most say Special 1 or 2.', 'Some conditions do nothing to a boss.', 'Beat the boss and you win, whoever else is standing.', 'The three new X cards are odd ones. Leave them behind if you are not sure.']]
+  };
 
   // ----- chests by number, foe variants, starter decks -----
   D.CHEST = { 1: { xp: 10 }, 2: { item: 'i31' }, 3: { xp: 15 }, 4: { gold: 5 }, 5: { check: 1 }, 6: { gold: 10 }, 7: { gold: 5 }, 8: { dmg: 3, cond: 'poi' }, 9: { gold: 5 }, 10: { item: 'i27' }, 11: { item: 'i30' }, 12: { gold: 5 }, 13: { gold: 5 }, 14: { loot: 3 }, 15: { check: 1 }, 16: { item: 'i14' }, 99: {} };
