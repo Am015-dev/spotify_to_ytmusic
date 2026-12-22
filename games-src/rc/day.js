@@ -21,7 +21,7 @@ async function playDay(){if(T.busy||!G||UI.modal)return;T.busy=true;const tok=T.
       if(!G.q){if(beatLines(k).some(l=>l.i>T.n))continue;T.done=b.id;continue}
       const sig=G.q.title+G.logN;T.show=null;T.skip=false;T.ask=humanQ();if(!T.ask)say({h:'Please wait',t:netOn()?`${netWho(G.q.who)} decides: ${plain(G.q.title)}`:'The castaways decide.'});else T.say=null;
       
-      paint();while(!old()&&G.q&&G.q.title+G.logN===sig)await new Promise(r=>T.poke=r);T.ask=null;if(old())return;paint()}
+      paint();if(T.ask&&G.q.opts.some(o=>qpos(o)!=null)){page('isle');paint()}while(!old()&&G.q&&G.q.title+G.logN===sig)await new Promise(r=>T.poke=r);T.ask=null;if(old())return;paint()}
   }catch(e){console.error(e)}finally{if(tok===T.tok){T.busy=false;T.show=null;T.say=null;T.at=null;T.ring=null;T.skip=false;T.night=0;clearDice();paint();schedule();if(G&&G.over)renderModal()}}}
 // ---------- opening of a scene ----------
 const workers=pw=>{const n={};for(const id of pw){const p=pawnInfo(id);if(p&&p.x&&id!=='dog')continue;const k=p?p.c!=null?'the '+P(p.c).nm:p.f?'Friday':'the '+pawnLabel(p).toLowerCase():'someone';n[k]=1}const a=Object.keys(n);return cap(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'We')};
