@@ -254,12 +254,13 @@ function showStep(m, s, was, run, done) {
   if (m.t === 'buy' && phone() && gate() >= 3) { UI.stall = true; document.body.classList.add('stall-open'); }
   wait(beatMs(m.t === 'pass' ? 200 : free ? 350 : 800), () => {
     const F = before(m, s); run(G); if (key[0] === 'm') delete UI.rung[key]; render(); say(text); const g = gainLine(was, s), d = travel(m, s, was, F); setTimeout(() => { if (UI.showing === s && $('#prompt').textContent.trim() === text) say(text, g); }, UI.scale < 1 ? 0 : d);
-    wait(beatMs(free ? 900 : d + (m.t === 'pass' ? 900 : 1500)), () => { note1(m, s, was, key); UI.stall = false; UI.showing = null; done(); });
+    wait(beatMs(free ? Math.max(d + 700, m.t === 'play' ? 2100 : 900) : d + (m.t === 'pass' ? 900 : 1500)), () => { note1(m, s, was, key); UI.stall = false; UI.showing = null; done(); });
   });
 }
 // what stays in the line: his main action and everything it brought, short enough for two lines on a phone
 function note1(m, s, was, key) {
-  if (key && key[0] !== 'm') UI.rung[key] = 1; const main = !m.free && m.t !== 'ans', p = was.p[s], N = UI.told || (UI.told = {}); if (main) { N.at = was; N.s = s; N.h = haul(s); N.t = m.t === 'pass' ? 'passed' : m.t === 'play' && V.CARDS[p.hand[m.i]].free ? '' : caption(m, s, was).split(' ').slice(1).join(' ').replace(/^sends an explorer to/, 'digs at').replace(/[.!]$/, ''); } else if (N.h && N.s === s) haul(s, N.h);
+  if (key && key[0] !== 'm') UI.rung[key] = 1; const main = !m.free && m.t !== 'ans', p = was.p[s], N = UI.told && UI.told.s === s && UI.told.r === was.round && !(UI.told.shut && (main || m.t !== 'ans')) ? UI.told : (UI.told = { s, r: was.round, at: was, h: haul(s, null), one: 1 }); if (N.one) N.one = 0; else haul(s, N.h);   // one turn = the free actions before the main one, the main one, and the answers after it
+  if (main) { N.shut = 1; N.t = m.t === 'pass' ? 'passed' : m.t === 'play' && V.CARDS[p.hand[m.i]].free ? '' : caption(m, s, was).split(' ').slice(1).join(' ').replace(/^sends an explorer to/, 'digs at').replace(/[.!]$/, ''); }
   const br = m.t === 'buy' ? m.r : m.t === 'ans' && was.q && was.q.h === 'buy' ? m.v : null; if (br != null && was.row[br]) UI.got = (UI.got || []).filter(z => z.s !== s).concat({ s, id: was.row[br] });
   if (N.t && N.s === s) { const t = gainLine(N.at, s, N.h); UI.lastR = `${short(s)} ${N.t}${t && N.t !== 'passed' ? ': ' + t : ''}.`; } if (was.round !== G.round) UI.lastR = '';
 }
@@ -336,7 +337,7 @@ function pop(e, t) { const r = Rc(e); if (!r || !t || UI.fast) return; const d =
 function found(was, s, next) {
   const e = (G.ev || []).find(x => x.k === 'discover' && x.s === s), g = (G.ev || []).find(x => x.k === 'guardian'), d = (G.ev || []).find(x => x.k === 'idolfind'), two = (G.ev || []).some(x => x.k === 'idolfind2'); if (!e || UI.fast || s !== UI.view) return rivalCrew(was, next);
   const T = V.SITE[e.tile], I = d && V.IDOL[d.idol], X = g && V.GUARD[g.guard], f = $('#fx');
-  f.innerHTML = `<div class="find" role="dialog" aria-label="You found ${esc(T.name)}"><div class="fp">${PIC.site(e.tile)}</div><h2>${esc(T.name)}</h2><p>Loot: ${W1(T.rew)}</p>${I && I.gift.length ? `<p>The idol gives: ${effHTML(I.gift)}</p>` : ''}<div class="f2">${I ? `<div>${PIC.idol(d.idol)}<b>${esc(I.name)}</b><span>${two ? 'and a second one: 6 points' : '3 points'}</span><span class="gl">${effHTML(I.gift)}</span></div>` : ''}${X ? `<div>${PIC.guard(g.guard)}<b>${esc(X.name)}</b><span>Beat it: 5 points</span><span class="gl">${price(X.cost)}${X.tr.map(t => ic(t)).join('')}</span></div>` : ''}</div><button type="button" class="btn go">Back to the map</button></div>`;
+  f.innerHTML = `<div class="find" role="dialog" aria-label="You found ${esc(T.name)}"><div class="fp">${PIC.site(e.tile)}</div><h2>${esc(T.name)}</h2><p>Loot: ${W1(T.rew)}</p>${I && I.gift.length ? `<p>The idol gives: ${I.gift.every(o => o.g) ? I.gift.map(o => W1(o.g)).join('') : esc(V.opText(I.gift)) + '.'}</p>` : ''}<div class="f2">${I ? `<div>${PIC.idol(d.idol)}<b>${esc(I.name)}</b><span>${two ? 'and a second one: 6 points' : '3 points'}</span><span class="gl">${effHTML(I.gift)}</span></div>` : ''}${X ? `<div>${PIC.guard(g.guard)}<b>${esc(X.name)}</b><span>Beat it: 5 points</span><span class="gl">${price(X.cost)}${X.tr.map(t => ic(t)).join('')}</span></div>` : ''}</div><button type="button" class="btn go">Back to the map</button></div>`;
   f.hidden = false; f.onclick = () => { fxHide(); rivalCrew(was, next); };
 }
 function fxHide() { const f = $('#fx'); f.hidden = true; f.innerHTML = ''; }
