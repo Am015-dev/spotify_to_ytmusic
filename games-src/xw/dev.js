@@ -17,8 +17,19 @@
     if (name === 'list') return { actions: { legal: 'list legal moves of the side to move: [{i, move}]', move: '{index} or {move}: apply a legal move (performMove, same path as clicks)', newGame: '{players?: "solo"|"hot"|"ai"}; seed is not settable: start a game like the title screen (startGame)' } };
     if (name === 'newGame') { var mode = args.players || 'solo'; startGame(mode); return { ok: true, mode: mode }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
-    if (name === 'legal') return validMoves(sideToAct()).map(function (m, i) { return { i: i, move: m }; });
-    if (name === 'move') { var L = validMoves(sideToAct()), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var r = performMove(m); if (!r.success) throw new Error(r.error); return { applied: m }; }
+    if (G.winner) throw new Error('game over');
+    // the game's own suggestion comes first, so a script that always takes move 0 plays like a newcomer who follows the star (move 0 used to fly off the mat in round 1)
+    var legal = function () {
+      var L = validMoves(sideToAct()), best = -1;
+      try {
+        if (G.phase === 'plan' && L.length) best = L.findIndex(function (m) { return m.ship === L[0].ship && m.m === suggestDial(ship(m.ship)); });
+        else if (G.phase === 'ask' && /^(rock|deploy)$/.test(G.q.key)) best = L.findIndex(function (m) { return m.k === recOpt(G.q).o.k; });
+      } catch (e) { }
+      if (best > 0) L.unshift(L.splice(best, 1)[0]);
+      return L;
+    };
+    if (name === 'legal') return legal().map(function (m, i) { return { i: i, move: m }; });
+    if (name === 'move') { var L = legal(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var r = performMove(m); if (!r.success) throw new Error(r.error); return { applied: m }; }
     throw new Error('unknown action ' + name + ' (try list)');
   };
 })();

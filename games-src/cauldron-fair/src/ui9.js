@@ -37,6 +37,20 @@ function lpShow(el) {
   x = Math.max(8, Math.min(innerWidth - bw - 8, x)); y = Math.max(6, Math.min(innerHeight - bh - 6, y)); b.style.left = x + 'px'; b.style.top = y + 'px';
   LP.src = el;   // W471: stays until the next tap (owner rule: no message leaves before it can be read)
 }
+// a tap on the board: what is under the finger, in a few words -> true when it said something
+function potTap(ev) {
+  const cw = $('#cwrap'), p = G.players[focusSeat()]; if (!cw || !p) return false; const r = cw.getBoundingClientRect(), k = Math.min(r.width, r.height) / (2 * KIT.GEO.R);
+  const x = (ev.clientX - r.left - r.width / 2) / k, y = (ev.clientY - r.top - r.height / 2) / k; let i = -1, best = .62;
+  KIT.GEO.pts.forEach((q, n) => { const d = Math.hypot(q.x - x, q.y - y); if (d < best) { best = d; i = n; } }); if (i < 0) return false;
+  const c = p.pot.find(z => z.pos === i), q = KIT.GEO.pts[i]; let icon = '', title, text;
+  if (c) { icon = chipHTML(c.c + c.v, 44); title = keyName(c.c + c.v); text = c.c === 'W' ? 'White chip: adds ' + c.v + ' to the limit of ' + CF.limitOf(G, p) + '.' : chipShort(c.c + c.v); }
+  else if (i === p.droplet) { icon = ico('drop', 36); title = 'Droplet'; text = 'Every brew starts here. Rubies push it on.'; }
+  else if (i === p.rat && p.rat > p.droplet) { icon = ico('rat', 36); title = 'Rat stone'; text = 'A head start for being behind on points.'; }
+  else { title = 'Space ' + i; text = 'Stop here: ' + plural(D.COINS[i], 'coin') + ', ' + plural(D.VP[i], 'point') + (D.RUBY[i] ? ' and a ruby' : '') + '.'; }
+  lpHide(); const b = h('div#lpb', { role: 'status' }, icon ? h('span.lpi', { html: icon }) : null, h('div.lpt', h('b', title), h('div', text))); document.body.appendChild(b);
+  const px = r.left + r.width / 2 + q.x * k, py = r.top + r.height / 2 + q.y * k, bw = b.offsetWidth, bh = b.offsetHeight;
+  b.style.left = Math.max(8, Math.min(innerWidth - bw - 8, px - bw / 2)) + 'px'; b.style.top = (py - k - bh > 60 ? py - k * .8 - bh : py + k * .8) + 'px'; LP.src = cw; snd('click'); return true;
+}
 (function () {
   const clr = () => { clearTimeout(LP.t); LP.t = 0; };
   document.addEventListener('pointerdown', e => {
@@ -53,18 +67,19 @@ function lpShow(el) {
 function stgData(p, R) {
   const r = dayRow(p, R); if (!r) return null; const live = !!r.live, sp = r.space, hh = live ? null : G.hist.find(x => x.round === R.round && x.seat === p.seat) || {};
   const start = dayStart(p.seat, R.round), after = live ? p.vp : (hh.after != null ? hh.after : p.vp), rg = live ? (p.res ? p.rubies - p.res.ru0 : 0) : (hh.rgain || 0);
-  return { p, r, live, sp, coins: D.COINS[sp] || 0, vp: D.VP[sp] || 0, start, after, gain: after - start, rg: Math.max(0, rg), boom: !!r.boom, prot: !!r.prot, mode: r.mode, die: (r.die || []).slice(), bought: (r.bought || []).slice() };
+  return { p, r, live, sp, pot: live ? p.pot.map(c => c.c + c.v) : hh.pot || [], coins: D.COINS[sp] || 0, vp: D.VP[sp] || 0, start, after, gain: after - start, rg: Math.max(0, rg), boom: !!r.boom, prot: !!r.prot, mode: r.mode, die: (r.die || []).slice(), bought: (r.bought || []).slice() };
 }
-function stgPot(d, ring) {
-  const p = d.p, o = potOpts(p, true); o.pot = d.live ? p.pot : []; o.space = ring ? d.sp : null; o.boom = d.boom && !d.prot; o.droplet = p.droplet;
-  return KIT.potSVG(o).replace(/width="\d+" height="\d+"/, '');
+function stgPot(d) {   // the chips this maker pulled today, the same painted chips as on the board, equal ones stacked with a number
+  const n = {}; d.pot.forEach(k => { n[k] = (n[k] || 0) + 1; });
+  return Object.keys(n).map(k => '<span class="dstk" data-lp="chip:' + k + '">' + chipHTML(k, 40) + (n[k] > 1 ? '<b>×' + n[k] + '</b>' : '') + '</span>').join('');
 }
+const stgSay = d => (d.boom && !d.prot ? 'Exploded, space\u00a0' : 'Space\u00a0') + d.sp;
 function stgRow(d, v, anim) {
   const p = d.p, me = p.seat === v, q = !anim && me && p.q && p.q.h === 'de' ? p.q : null, lose = d.boom && !d.prot;
   const row = h('div.ds' + (me ? '.me' : '') + (lose ? '.bm' : '') + (anim ? '.pre' : '.lit'), { 'data-seat': p.seat });
   const tot = h('b.tn', anim ? d.start : d.after);
-  row.appendChild(h('div.dchip', h('span.dav', { html: avHTML(p.seat, 42) }), h('b.dn', me ? 'You' : p.name), h('span.dtot', { html: ico('vp', 17) }, tot), h('span.drb', { html: ico('ruby', 14) }, h('b', p.rubies))));
-  row.appendChild(h('div.dpot', { html: stgPot(d, !anim) }));
+  row.appendChild(h('div.dchip', h('span.dav', { html: avHTML(p.seat, 42) }), h('b.dn', me ? 'You' : p.name), h('span.dtot', { html: ico('vp', 17) }, tot), h('span.drb', { html: ico('ruby', 14) }, h('b', anim && p.rubies >= d.rg ? p.rubies - d.rg : p.rubies))));
+  row.appendChild(h('div.dmid', h('b.dsay', q ? 'Boom! Take points or coins?' : stgSay(d)), h('div.dpot', { html: stgPot(d) })));
   const tile = h('div.dtile');
   if (q) {
     const legal = mvList(p.seat); UI.legal[p.seat] = legal; const dec = h('div.dec.dec-de');
@@ -72,15 +87,15 @@ function stgRow(d, v, anim) {
     tile.appendChild(dec); try { sugMark(dec, p, q, legal); } catch (e) { }
   } else {
     const dimC = lose && d.mode === 'vp', dimV = lose && d.mode === 'buy';
-    tile.appendChild(h('span.dp.dpc' + (dimC ? '.dim' : ''), { html: ico('coin', 22) }, h('b', d.coins)));
-    if (d.vp > 0) tile.appendChild(h('span.dp.dpv' + (dimV ? '.dim' : ''), { html: ico('vp', 22) }, h('b', d.vp)));
-    if (D.RUBY[d.sp]) tile.appendChild(h('span.dp.dpr', { html: ico('ruby', 22) }));
+    tile.appendChild(h('span.dp.dpc' + (dimC ? '.dim' : ''), { html: ico('coin', 22) }, h('b', d.coins), h('em', d.coins === 1 ? 'coin' : 'coins')));
+    if (d.vp > 0) tile.appendChild(h('span.dp.dpv' + (dimV ? '.dim' : ''), { html: ico('vp', 22) }, h('b', d.vp), h('em', d.vp === 1 ? 'point' : 'points')));
+    if (D.RUBY[d.sp]) tile.appendChild(h('span.dp.dpr', { html: ico('ruby', 22) }, h('b', 1), h('em', 'ruby')));
   }
   row.appendChild(tile);
   const out = h('div.dout');
   if (lose) out.appendChild(h('span.dboom', { html: ico('boom', 30), title: 'Exploded' }));
   else if (d.boom) out.appendChild(h('span.dboom.safe', { html: ico('check', 26), title: 'Boom, but safe' }));
-  if (d.die.length) out.appendChild(h('span.ddie' + (anim ? '.pend' : ''), { 'aria-label': 'Bonus die' }, d.die.map(f => h('i', { html: KIT.ICON.die(30, anim ? null : f) }))));
+  if (d.die.length) out.appendChild(h('span.ddie' + (anim ? '.pend' : ''), { 'aria-label': 'Bonus die' }, d.die.map(f => h('i', { html: KIT.ICON.die(36, anim ? null : f) })), h('small', 'Bonus')));
   if (d.bought.length && !anim) out.appendChild(h('span.dbag', { html: ico('bag', 20) }, d.bought.slice(0, 2).map(k => chipN(k, 24))));
   row.appendChild(out);
   return row;
@@ -103,29 +118,29 @@ function stgCount(el, from, to, ms) {
 }
 function stgPlay(box, ds, R) {
   STG.run = true; STG.round = R.round; STG.tm = []; STG.iv = []; STG.dirty = false;
-  const rows = [...box.querySelectorAll('.ds')], n = rows.length, step = Math.max(440, Math.min(700, Math.round(1500 / Math.max(1, n))));
+  const rows = [...box.querySelectorAll('.ds')], n = rows.length, step = Math.max(440, Math.min(2000, AIDELAY * 2)), rest = Math.max(500, step);   // one maker at a time, long enough to read the row (1.3 s at Normal computer speed)
   const at = (ms, fn) => STG.tm.push(setTimeout(() => { if (STG.run && STG.round === R.round) { try { fn(); } catch (e) { console.error(e); } } }, ms));
   const FACES = ['vp1', 'vp2', 'ruby', 'drop', 'orange', 'vp1'];
   let t = 200, last = 0;
   rows.forEach((row, i) => {
-    const d = ds[i]; const T0 = t; const potEl = row.querySelector('.dpot'), tile = row.querySelector('.dtile'), tn = row.querySelector('.tn'), chip = row.querySelector('.dtot'), drb = row.querySelector('.drb');
-    at(T0, () => { row.classList.remove('pre'); row.classList.add('lit', 'in'); potEl.innerHTML = stgPot(d, true); snd('plop'); });
-    let tt = T0 + 300;
+    const d = ds[i]; const T0 = t; const tile = row.querySelector('.dtile'), tn = row.querySelector('.tn'), chip = row.querySelector('.dtot'), drb = row.querySelector('.drb');
+    at(T0, () => { row.classList.remove('pre'); row.classList.add('lit', 'in'); snd('plop'); });
+    let tt = T0 + Math.min(600, step * .5);
     if (d.die.length) {
       const dd = row.querySelector('.ddie');
-      at(tt, () => { dd.classList.add('roll'); snd('click'); let k = 0; const iv = setInterval(() => { [...dd.children].forEach((c, j) => { c.innerHTML = KIT.ICON.die(30, FACES[(k + j * 2) % FACES.length]); }); k++; }, 75); STG.iv.push(iv); setTimeout(() => clearInterval(iv), 440); });
-      at(tt + 480, () => { dd.classList.remove('roll', 'pend'); [...dd.children].forEach((c, j) => { c.innerHTML = KIT.ICON.die(30, d.die[j]); }); snd('coin'); });
-      tt += 560;
+      at(tt, () => { dd.classList.add('roll'); snd('click'); let k = 0; const iv = setInterval(() => { [...dd.querySelectorAll('i')].forEach((c, j) => { c.innerHTML = KIT.ICON.die(36, FACES[(k + j * 2) % FACES.length]); }); k++; }, 75); STG.iv.push(iv); setTimeout(() => clearInterval(iv), 760); });
+      at(tt + 800, () => { dd.classList.remove('roll', 'pend'); [...dd.querySelectorAll('i')].forEach((c, j) => { c.innerHTML = KIT.ICON.die(36, d.die[j]); }); snd('coin'); });
+      tt += rest;   // the die rests before its prize flies
     }
     at(tt, () => {
-      if (d.gain !== 0 && tile) stgFlyTo(tile, chip, ico('vp', 22) + '<b>' + (d.gain > 0 ? '+' : '') + d.gain + '</b>', 'dfv', 420, 0, () => { chip.classList.add('pop'); snd('coin'); stgCount(tn, d.start, d.after, 320); });
+      if (d.gain !== 0 && tile) stgFlyTo(tile, chip, ico('vp', 22) + '<b>' + (d.gain > 0 ? '+' : '') + d.gain + '</b>', 'dfv', 600, 0, () => { chip.classList.add('pop'); snd('coin'); stgCount(tn, d.start, d.after, 320); });
       else tn.textContent = d.after;
-      if (d.rg > 0 && tile) for (let k = 0; k < Math.min(3, d.rg); k++) stgFlyTo(tile, drb, ico('ruby', 20), 'dfr', 460, 120 + k * 90, k === 0 ? () => { drb.classList.add('pop'); snd('ruby'); } : null);
+      if (d.rg > 0 && tile) for (let k = 0; k < Math.min(3, d.rg); k++) stgFlyTo(tile, drb, ico('ruby', 20), 'dfr', 600, 120 + k * 90, k === 0 ? () => { drb.classList.add('pop'); drb.querySelector('b').textContent = d.p.rubies; snd('ruby'); } : null);
       if (d.boom && !d.prot) row.classList.add('shake');
     });
-    last = tt + 480; t += (d.die.length ? step + 300 : step);
+    last = tt + 700; t += (d.die.length ? step + rest : step);
   });
-  at(Math.max(last, t) + 160, () => { stgFinish(); });
+  at(Math.max(last, t) + 600, () => { stgFinish(); });
 }
 // ---------- W471: the points race under the day's pots: every maker's total as a bar, today's gain lit, who leads in one line
 function stgRace(ds, v, play, R) {
@@ -135,16 +150,16 @@ function stgRace(ds, v, play, R) {
   const lead = key => { const ord = ds.slice().sort((a, b) => b[key] - a[key]), a = ord[0], b = ord[1]; return { a, tie: !!b && a[key] === b[key], line: !b ? '' : a[key] === b[key] ? 'Level at ' + a[key] + ' points.' : (a.p.seat === v ? 'You lead' : a.p.name + ' leads') + ' by ' + (a[key] - b[key]) + '.' }; };
   const fresh = !play && STG.raced !== R.round, first = lead(play || fresh ? 'start' : 'after');
   const por = h('img.drpor', { alt: '', width: 112, height: 112, draggable: 'false' }); por.onerror = () => por.remove();
-  const hl = h('span', first.line);
+  const hl = h('span', play ? 'Counting…' : first.line);
   const show = L => { const c = D.CHARS[chefOf(L.a.p.seat) % 4]; por.src = 'media/camp-' + c.id + '.webp'; por.style.setProperty('--rc', c.css); por.style.display = L.tie ? 'none' : ''; hl.textContent = L.line; hl.hidden = !L.line; };
-  show(first);
+  if (play) por.style.display = 'none'; else show(first);
   box.appendChild(h('div.drhero', por, h('div.drhl', h('b', 'Points after day ' + R.round), hl)));
   if (fresh) setTimeout(() => show(lead('after')), 800);
   ds.forEach(d => {
     const me = d.p.seat === v, w0 = Math.max(8, Math.round(100 * d.start / top)), w1 = Math.max(8, Math.round(100 * d.after / top));   // W760: a 0 total still shows a stub, never an empty bar
     const bar = h('span.drbar', h('i.drold', { style: 'width:' + w0 + '%' }), h('i.drnew', { style: '--w0:' + w0 + '%;--w1:' + (play ? w0 : w1) + '%' }));
     const num = h('b.drn', play ? d.start : d.after);
-    box.appendChild(h('div.drrow' + (me ? '.me' : ''), h('span.drav', { html: avHTML(d.p.seat, 32) }), h('span.drnm', me ? 'You' : d.p.name), bar, num, h('span.drg' + (d.gain > 0 ? '.up' : ''), d.gain > 0 ? '+' + d.gain : '')));
+    box.appendChild(h('div.drrow' + (me ? '.me' : ''), h('span.drav', { html: avHTML(d.p.seat, 32) }), h('span.drnm', me ? 'You' : d.p.name), bar, num, h('span.drg' + (d.gain > 0 ? '.up' : ''), d.gain > 0 && !play ? '+' + d.gain : '')));
   });
   if (!play && STG.raced !== R.round) { STG.raced = R.round; setTimeout(() => box.querySelectorAll('.drrow').forEach((r, i) => { const d = ds[i], n = r.querySelector('.drn'); if (n && d.gain) { n.textContent = d.start; stgCount(n, d.start, d.after, 700); } }), 60); box.classList.add('grow'); }
   return box;
@@ -172,7 +187,7 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
   if (kind === 'market' || kind === 'ruby') body.appendChild(sd.body);
   else {
     if (!hotPriv) { const tab = h('div.dtable'); ds.forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
-    if (!hotPriv && kind === 'tally' && ds.length && !(myq && myq.h === 'de')) body.appendChild(stgRace(ds, v, play, R));   // the boom choice needs the room
+    if (!hotPriv && kind === 'tally' && ds.length) body.appendChild(stgRace(ds, v, play, R));
     if (kind === 'sheet') { const sh = h('div.dsheet'); sh.appendChild(sd.body); body.appendChild(sh); }
     if (hotShared) body.appendChild(h('div.dwait', 'Next: private choices'));
   }

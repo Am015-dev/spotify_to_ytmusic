@@ -21,10 +21,10 @@ function clQuiet(sel){const all=[...document.querySelectorAll(sel)];const bad=e=
 function mark2(e){if(getComputedStyle(e).position==='static')e.style.position='relative';const i=document.createElement('i');i.className='clm';i.textContent='!';i.setAttribute('aria-hidden','true');e.appendChild(i)}
 function clDecorate(){
   if(!CL.css){CL.css=1;const st=document.createElement('style');st.textContent=
-    '#tb .tile.cl-no{opacity:.35;filter:saturate(.35)}#tb .tile.rk{opacity:.6;filter:saturate(.5);cursor:pointer}#tb .tile.rk.cl-no{opacity:.35}#tb .tile.cl-sure{outline:3px solid #8cf06a;outline-offset:-3px}'+
-    '#tb .tile .clm{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:#e8322a;color:#fff;font:800 14px/20px system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.5);z-index:3;font-style:normal}'+
+    '#tb .tile.cl-no{opacity:.42}#tb .tile.rk{cursor:pointer}#tb .tile.cl-sure{outline:3px solid #8cf06a;outline-offset:-3px}'+
+    '#tb .tile .clm{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:4px;background:#b3140c;color:#fff;font-weight:800;font-size:15px;line-height:18px;text-align:center;pointer-events:none;z-index:3;font-style:normal}'+
     '#tb .tile.cl-sure .clm{display:none}'+
-    '#tb .tile .clv{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:800 14px/16px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000;pointer-events:none;font-style:normal;white-space:nowrap;letter-spacing:-.5px}';document.head.appendChild(st)}
+    '#tb .tile .clv{position:absolute;left:2px;right:2px;bottom:2px;border-radius:4px;background:#10152b;text-align:center;font-weight:700;font-size:15px;line-height:18px;color:#fff;pointer-events:none;font-style:normal;white-space:nowrap;letter-spacing:-.3px}';document.head.appendChild(st)}
   document.querySelectorAll('#tb .rk').forEach(e=>{e.classList.remove('rk');e.classList.add('glow')});document.querySelectorAll('#tb .cl-no,#tb .cl-sure,#tb .cl-red').forEach(e=>e.classList.remove('cl-no','cl-sure','cl-red'));document.querySelectorAll('#tb .clm,#tb .clv').forEach(e=>e.remove());
   if(!clOn())return;const by=clRead();if(!by)return;const sel=clSel();
   const mark=e=>{e.classList.add('cl-red');if(getComputedStyle(e).position==='static')e.style.position='relative';const i=document.createElement('i');i.className='clm';i.textContent='!';i.setAttribute('aria-hidden','true');e.appendChild(i)};
@@ -44,7 +44,7 @@ function clNote(vals){const a=[...vals].filter(c=>c!==14).sort((x,y)=>x-y);if(!a
 (function(){const o=sayText;sayText=function(V){const t=o(V);try{if(!clOn())return t;const by=clRead();if(!by)return t;const sel=clSel();
     if(sel&&sel.tg.length===1&&sel.v==null){const tg=sel.tg[0];const c=by[G.st[tg.st].w[tg.k].u];if(c)return 'Clues: '+clList(c.vals)+(c.vals.has(14)?'. Might be red!':'. Not red.')}
     if(sel&&sel.v!=null&&!sel.tg.length)return 'Dim wires can’t be '+VNm(sel.v)+'. ! = maybe red.';
-    if(!sel&&/^Your turn: tap a crew wire/.test(t)){const any=Object.values(by).some(c=>c.vals.has(14));return any?'Your turn. A ! wire might be red.':t}}catch(e){}return t}})();
+    if(!sel&&/^Your turn: tap a crew wire/.test(t)){const any=Object.values(by).some(c=>c.vals.has(14));return any?'Your turn: tap a crew wire. A ! may be red.':t}}catch(e){}return t}})();
 // the "safe to say" check: a dim wire, or a wire that might be red, needs a second tap (each wire warns once per turn, so going
 // back and forth between two wires never leaves every tap answered by a warning only)
 document.addEventListener('click',e=>{if(!e.target.closest)return;const t=e.target.closest('#tb .tile.rk');if(!t||!clOn())return;

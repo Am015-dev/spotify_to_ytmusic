@@ -219,7 +219,6 @@ html.ph-p #twdock>button svg{width:22px;height:22px}
 html.ph-p #twdock>.gxst-q::before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M7 11v5c3 2 7 2 10 0v-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M7 11v5c3 2 7 2 10 0v-5'/%3E%3C/svg%3E") center/contain no-repeat}
 html.ph-p .gx-bar [data-gx=crewd],html.ph-p .gx-bar [data-gx=logd]{display:none!important}
 html.ph-p.tw-dock #ps{padding-bottom:calc(72px + var(--sab,0px))!important}
-html.ph-p .gx-drawer{z-index:45}
 /* phone start marks: one 44 px target per edge square (ui6 ovUpdate), the two gold marks stay as small dots under it */
 html.ph #ov .opip.osq{box-sizing:border-box;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:12px;background:rgba(255,210,74,.14);border:2px solid rgba(255,210,74,.75);box-shadow:0 0 8px 1px rgba(255,210,74,.45);animation:none}
 html.ph #ov .opip.osq.best{background:rgba(126,240,160,.22);border-color:#7ef0a0}
@@ -311,3 +310,92 @@ html.ph .ps-hand img{width:100%;height:100%;display:block}
   .gxst-inslot .gxst-hint,.gxst-inslot .gxst-msg,.gxst-inslot .gxst-rule{font-size:16px;margin:4px 14px}
   .gxst-inslot .gxst-btn{min-height:44px;padding:0 16px}
 }
+
+/* ===== Design pass 2 (22 Dec): a board on a wooden table. One token family (ui1 tokSVG), one die (ui1 dieHTML), one caption line in the dice tray. ===== */
+i.tok{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.36em;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0 .1em!important;flex:none}
+i.tok svg{width:100%!important;height:100%!important;display:block}
+.hpdice{display:inline-flex;gap:6px}.hpdice .die{width:40px;height:40px}
+/* the junk's token sits on its stand, low right; yours also says You */
+.otok{pointer-events:none;translate:4px 4px}
+#ov .otok svg{position:static;width:22px;height:22px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.otok.me{display:flex;align-items:center;gap:2px;background:#fff2cf;border:1.5px solid #14232b;border-radius:13px;padding:0 6px 0 0}
+.otok.lf{translate:calc(-100% - 4px) 4px}
+.otok.me b{font:800 14px/1 var(--fb);color:#14232b}
+#ov .oring.focus{width:58px;height:58px;margin:-29px 0 0 -29px;box-sizing:border-box;background:none;border:4px solid #ffd24a;border-radius:12px;box-shadow:0 0 0 2px #14232b;filter:none;animation:none}
+.ostop:not(.bad) span{display:none}
+#ov .arg .ln{stroke:#ffd24a}#ov .arg .head{fill:#ffd24a}
+.ostart{display:none}
+/* calm start squares: a clear outline, no glow */
+html.ph #ov .opip.osq{background:rgba(255,210,74,.2);border:2px solid #ffd24a;box-shadow:none}
+html.ph #ov .opip.osq.best{background:rgba(126,240,160,.3);border-color:#9df5b8}
+html.ph #ov .opip:not(.pickable):not(.osq){display:none}
+/* the table */
+html.ph .gx-app .gx-dock{background:repeating-linear-gradient(91deg,rgba(0,0,0,.13) 0 1px,transparent 1px 7px,rgba(255,220,170,.035) 7px 8px,transparent 8px 15px),linear-gradient(#53331f,#3a2214);border-top:3px solid #24140b}
+html.ph .ps-turn,html.ph-l .ps-stat{background:none;border:0;padding:0}
+html.ph .ps-turn,html.ph .ps-stat{font:600 17px/1.25 var(--fb);color:#fff2d6}
+html.ph .ps-turn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:30px;flex-wrap:wrap}
+html.ph .ps-turn b,html.ph .ps-stat b{color:#ffdf8f}
+html.ph .ps-turn .rest{display:inline-flex;gap:4px;margin-left:2px}.rest .die{width:26px;height:26px}
+html.ph .ps-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html.ph .tray{box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:84px;padding:8px 14px 8px 8px;border-radius:12px;background:#173d33;border:3px solid #24140b;box-shadow:inset 0 3px 8px rgba(0,0,0,.55),0 1px 0 rgba(255,220,170,.25)}
+.tray .felt{display:flex;gap:8px;min-width:104px;justify-content:center;align-items:center;flex:none;font-size:34px}
+.tray .felt .die{width:48px;height:48px}
+.tray .cap{margin:0;font:700 18px/1.3 var(--fb);color:#fff6e0;text-wrap:balance}
+.tray.bad .cap{color:#ffc9b8}
+html.ph .pb.pri{background:linear-gradient(#f5c84f,#dba42a);color:#241604;border-color:#5a3c08;box-shadow:0 3px 0 #5a3c08}
+html.ph .pb:not(.pri):not(.warn):not(.on){background:#f3e6c8;border-color:#7a5a34;box-shadow:0 2px 0 #24140b}
+html.ph .pt.sel{border-color:#ffd24a;box-shadow:0 0 0 2px #24140b}
+html.ph #ps .ps-line{font:600 16px/1.3 var(--fb);color:#fff2d6}
+html.ph #ps .warn-l{color:#ffb9a6}
+html.ph .ps-goal{background:rgba(20,10,4,.45);border-color:rgba(255,223,143,.4);color:#fff2d6}
+html.ph .ps-intro{background:#f6ecd0;font-size:16px;line-height:1.25;margin:2px 4px 0;padding:7px 12px}html.ph .ps-intro li{margin:2px 0}
+html.ph .ps-hand{opacity:.75}
+html.ph .ps-goal .tok{margin:0 .25em 0 .7em!important}
+/* race row: every captain's token in the top bar, the one to act ringed, the sunk crossed out */
+.racebar{display:flex;align-items:center;gap:3px;min-height:44px;padding:0 6px;border:0;background:none;cursor:pointer;font-size:17px}
+.racebar span{position:relative;line-height:0;border-radius:50%;padding:2px}
+.racebar span.now{box-shadow:0 0 0 2px #ffd24a}
+.racebar span.out{opacity:.55}
+.racebar span.out::after{content:'';position:absolute;left:0;right:0;top:50%;height:3px;background:#ff5a45;rotate:-40deg}
+html.ph .barstat{align-items:center;gap:6px}
+@media (max-width:1023px){
+  html.sk-frame.ph #board::after{border-width:10px;border-image-width:10px}
+  html.ph-p .gx-bar .chip small{color:#e9f6f2}
+  html.ph-p #ps{gap:6px;padding:6px 8px 0}
+  html.ph-p .pt{width:78px;height:78px}
+  html.ph-p .ps-ctl{width:100%;justify-content:center}
+  html.ph-p .ps-ctl .pb.pri{flex:1 1 auto;font-size:18px;min-height:48px}
+  html.ph-p .ps-ctl .pb .lbl{display:none}
+  html.ph-p .ps-ctl .sdet{min-width:44px;border-radius:12px;font-style:normal;font-weight:800}
+  html.ph-p .ps-hand{display:flex}html.ph-p .ps-hand .pt{width:52px;height:52px}
+  html.ph-p.tw-dock #twdock{padding:4px 8px calc(4px + var(--sab,0px));background:#24140b;border-top:1px solid #6b4526}
+  html.ph-p #twdock>button{min-height:48px;background:none;border:0;color:#f3e6c8;font-size:14px}
+  html.ph-p.tw-dock #ps{padding-bottom:calc(60px + var(--sab,0px))!important}
+  /* title: one column of full-width buttons, the sub-line under the name */
+  #start .stcard .row>.btn{flex:1 1 100%;min-height:56px;font-size:17px}
+  #start .btn.gxt-menu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  #start .btn.gxt-menu>span{display:block;font-weight:400;font-size:14px}
+  #storybtn{display:block;text-align:center}
+}
+@media (orientation:portrait) and (max-height:700px){html.ph-p .ps-hand{display:none}html.ph-p .pt{width:62px;height:62px}html.ph .tray{min-height:66px;padding:4px 10px 4px 4px}.tray .felt .die{width:40px;height:40px}.tray .cap{font-size:16px}}
+@media (min-width:1024px){
+  /* captains' mats: who is playing, afloat or sunk, tiles in hand */
+  html.ph-l .ps-crews{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+  html.ph-l .ps-crews .crew{background:#f6ecd0;border:3px solid #24140b;color:#24160a;padding:clamp(8px,1.6vh,16px) 12px}
+  html.ph-l .ps-crews .crew i{grid-row:1/3;width:38px;height:38px}
+  html.ph-l .ps-crews .crew b{color:#24160a;font-size:18px}html.ph-l .ps-crews .crew span{color:#4a3520;font-size:16px}
+  html.ph-l .ps-crews .crew.now{border-color:#ffd24a;box-shadow:none}
+  html.ph-l .ps-feed{background:rgba(20,10,4,.45)}
+  html.ph-l #ps{padding-top:7vh}
+  html.ph-l .tray{min-height:120px}html.ph-l .tray .felt{min-width:150px;font-size:56px}html.ph-l .tray .felt .die{width:66px;height:66px}html.ph-l .tray .cap{font-size:calc(var(--fz)*1.15)}html.ph-l .ps-turn .rest .die{width:34px;height:34px}#ov .otok svg{width:28px;height:28px}.otok.me b{font-size:16px}#ov .oring.focus{width:88px;height:88px;margin:-44px 0 0 -44px}}
+@media (prefers-reduced-motion:reduce){#ov .oring{animation:none}#ov .rtg .ln{animation:none}}
+/* cards lie on the same table; the result card gets the dock's room too */
+html.ph .pcard:not([hidden]){background:repeating-linear-gradient(91deg,rgba(0,0,0,.13) 0 1px,transparent 1px 7px),linear-gradient(#53331f,#3a2214)}
+/* the danger card fits above the dock with its timer; the title already says it. The result card says the winner once */
+html.ph-p #pc .prompt.alert[data-qkind=doom] p.warn-l,html.ph-p #pc .prompt[data-over] h4~p:not([data-stats]):not(.warn-l)~p:not([data-stats]):not(.warn-l){display:none}
+@media (min-width:1024px){html.ph-l #pc .prompt[data-over] .tw-endart{order:-2}}
+body:has(.gx-drawer.on) .gxst-q.gxst-qfix{visibility:hidden}
+html.ph-p #pc .prompt[data-over] .crews{display:none}   /* the top bar shows who sank; Crews lists why */
+/* a question card with many answers gets the dock's room (lessons keep the dock: their button lives there) */
+html.ph-p.tw-dock:not(.twl) body:has(#pc:not([hidden]) [data-qkind]) :is(#twdock,.gxst-q){visibility:hidden}
+html.ph-p.tw-dock:not(.twl) body:has(#pc:not([hidden]) [data-qkind]) .pcard{bottom:var(--sab,0px)}

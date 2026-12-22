@@ -2,7 +2,7 @@
 // ===================== part 7: phone layout (board first, tap to play, pop-ups) =====================
 // Only active when html.ph is set (short side <= 500 px, or a touch screen <= 600 px; ?phone=1 / ?phone=0 force it). Desktop and tablets never touch this code.
 const PH={on:false,land:false,pop:null,pd:null,zoom:false,zk:'',cur:null,mphHide:null,ovHide:null,swipeT:0,tmr:0,strip:'',pop_h:'',toast:''};
-const PH_REGION=[-4.02,4.02,-4.02,4.02];
+const PH_REGION=[-4.34,4.34,-4.34,4.34];   // the whole board: the 1-6 edge numbers sit inside the frame
 const PH_ICO={tile:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 4q0 8 8 8M4 14q6 0 6 6"/></svg>',mon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2-6 5-8 9-8 3 0 4-3 7-3-1 2-1 3 0 4-2 1-2 3-3 4 3 0 4 2 5 4-3-1-5-2-7-1-3 1-6 1-11 0zM9 12h.01"/></svg>',zoom:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',rl:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.5-5.4M5 4v4h4"/></svg>',rr:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.5-5.4M19 4v4h-4"/></svg>'};
 function phDetect(){try{const P=new URLSearchParams(location.search);if(P.has('phone'))return P.get('phone')!=='0'}catch(e){}
   const s=Math.min(innerWidth,innerHeight);if(s<=500)return true;if(innerWidth>=1024&&innerWidth>innerHeight)return true; /* desktop: the board-first layout too (board left, slim strip right) */let c=false;try{c=matchMedia('(pointer:coarse)').matches}catch(e){}return c&&s<=600}
@@ -47,23 +47,26 @@ function phExtras(c){const mv=UI.moves||[];const cm={};for(const x of mv.filter(
   if(mv.find(m=>m.a==='pass'))h+=`<button class="pb" data-a="pass">Pass</button>`;return h}
 function phTargets(c){const fr=[...new Set(c.pl.map(m=>m.s))];if(fr.length<2)return '';return `<div class="ps-x">${fr.map(s=>`<button class="pb${c.sel&&c.sel.s===s?' on':''}" data-a="target" data-s="${s}">${dot(s)} ${esc(nm(s))}</button>`).join('')}</div>`}
 function phZoomBtn(){const c3=$('#c3');if(!c3||c3.hidden)return '';return `<button class="pb zoom${PH.zoom?' on':''}" data-ph="zoom" aria-pressed="${PH.zoom}" aria-label="Zoom to my ship" title="Zoom to my ship">${PH_ICO.zoom}</button>`}
-function phHint(){if(UI.res&&UI.res.text){const w=String(UI.res.text).split(/\s+/);return esc(w.length<=18?w.join(' '):w.slice(0,17).join(' ').replace(/[,;:.]$/,'')+'…')}return ''}
 // ---------- the control strip ----------
-var tipOn=function(){try{return GXH.enabled()&&!GXH.seen('start')}catch(e){return false}};
 // your tiles stay in view (not tappable) while the dice roll and the rivals move, so the panel never empties before your turn
 function phIdleHand(){const me=youSeat();if(me<0||hotSeat()||G.over||!G.ships[me].alive)return '';const h=(G.hands[me]||[]).filter(isCur);if(!h.length)return '';
   return `<div class="ps-hand" aria-hidden="true">${h.map((c,t)=>`<span class="pt"><img alt="" src="${TWKit.cardURL(BASE_PATHS[CUR_TYPE[c]],{rot:0,size:80,uid:'h'+t})}"></span>`).join('')}</div>`}
+// the dice tray: the dice of this step and, in words, what just happened (who did what, with which result)
+function trayHTML(){const T=UI.tray,c=UI.res;return `<div class="tray${c&&c.cls==='bad'?' bad':''}"><span class="felt">${T?T.dice.map(x=>dieHTML(x[0],x[1],T.roll)).join(''):UI.curTurn!=null&&G.phase==='play'?dot(UI.curTurn):dot(Math.max(0,UI.actor||0))}</span><p class="cap">${c&&c.text?esc(c.text):'The sea moves.'}</p></div>`}
+// the dice of the last roll rest next to "Your turn"
+function restDice(){const m=UI.mph;return m&&m.d&&!hotSeat()?`<span class="rest" title="You rolled ${m.total}">${dieHTML(m.d[0],'g')}${dieHTML(m.d[1],'b')}</span>`:''}
 function phStripHTML(){if(!G||!UI.started)return '';const d=sideToAct(),zb=phZoomBtn();
   if(G.over&&!UI.busy)return `<div class="ps-main"><div class="ps-stat"><b>Game over</b></div><div class="ps-ctl">${PH.ovHide===G.over?'<button class="pb pri" data-ph="showover">Result</button>':''}<button class="pb" data-a="again">Play again</button>${zb}</div></div>`;
-  if(UI.busy){const now=UI.curTurn!=null&&G.seats[UI.curTurn]?UI.curTurn:d;return `<div class="ps-main"><div class="ps-stat">${G.over?'<b>The last moves play out</b>':now>=0?dot(now)+' '+phWhose(now)+dangerHTML():'The sea moves'}</div>${phIdleHand()}<div class="ps-ctl"><button class="pb" data-a="skip">${G.over?'Skip':humans().length===1&&!NET.on&&youSeat()>=0&&G.ships[youSeat()]&&!G.ships[youSeat()].alive?'See the result':humans().length===1&&!NET.on&&now!==youSeat()?'Skip to my turn':'Skip'}</button>${zb}</div></div>${phRivalFeed()||`<div class="ps-line">${phHint()}</div>`}`}
+  if(UI.busy){const now=G.phase==='setup'||UI.curTurn==null||!G.seats[UI.curTurn]?UI.actor:UI.curTurn;const meOut=humans().length===1&&!NET.on&&youSeat()>=0&&G.ships[youSeat()]&&!G.ships[youSeat()].alive;
+    return `<div class="ps-top"><div class="ps-stat">${G.over?'<b>The last moves</b>':now>=0?dot(now)+' '+phWhose(now):'The sea moves'}</div><button class="pb" data-a="skip">${G.over?'Skip':meOut?'See the result':humans().length===1&&!NET.on&&now!==youSeat()?'Skip to my turn':'Skip'}</button></div>${trayHTML()}${phIdleHand()}`}
   if(d<0)return `<div class="ps-main"><div class="ps-ctl">${zb}</div></div>`;
   const dh=G.seats[d].human;
   if(NET.on&&dh&&d!==NET.mySeat)return `<div class="ps-main"><div class="ps-stat">${dot(d)} <b>${esc(nm(d))}</b> is deciding...</div><div class="ps-ctl">${zb}</div></div>`;
   if(dh&&mustPass(d))return `<div class="ps-main"><div class="ps-stat">Pass the device to <b>${esc(nm(d))}</b></div><div class="ps-ctl">${zb}</div></div>`;
-  if(!dh)return `<div class="ps-main"><div class="ps-stat">${dot(d)} ${phWhose(d)} <small>(computer)</small>${dangerHTML()}</div>${phIdleHand()}<div class="ps-ctl">${UI.pause||!humans().length?`<button class="pb" data-a="pause">${UI.pause?'Resume':'Pause'}</button>`:''}${zb}</div></div><div class="ps-line">${phHint()}</div>`;
+  if(!dh)return `<div class="ps-top"><div class="ps-stat">${dot(d)} ${phWhose(d)}</div>${UI.pause||!humans().length?`<button class="pb" data-a="pause">${UI.pause?'Resume':'Pause'}</button>`:humans().length===1&&!NET.on?'<button class="pb" data-a="skip">Skip to my turn</button>':''}</div><div class="tray"><span class="felt">${dot(d)}</span><p class="cap">${esc(nm(d))} ${G.phase==='setup'?'picks a start.':'picks a tile.'}</p></div>${phIdleHand()}`;
   if(G.q)return `<div class="ps-main"><div class="ps-stat">${dot(d)} <b>Decide</b> in the card</div><div class="ps-ctl">${zb}</div></div>`;
   if(G.phase==='setup'){let best='';try{const sb=!hotSeat()||humans().length===1?safeStart(knowledge(d),d):null,m=sb&&sb.m;if(m&&m.a==='start')best=`<button class="pb pri" data-a="startmark" data-x="${m.x}" data-y="${m.y}" data-e="${m.e}" aria-label="Safest start: ${riskPct(sb.r1)} chance a leviathan blocks or sinks you before your first turn">Safest start &middot; ${riskPct(sb.r1)}</button>`}catch(e){}
-    return `<div class="ps-main"><div class="ps-stat">${tipOn()?dot(d)+' <b>'+esc(nm(d))+'</b>':hotSeat()?'<b>'+esc(nm(d))+',</b> tap a gold mark to start.':dot(d)+' <b>Your turn:</b> tap a gold mark.'}</div><div class="ps-ctl">${best}${zb}</div></div>${G.turn||tipOn()&&!(PH.land&&innerWidth>=1024)||UI.tut?'':`<div class="ps-intro introcard"><b>${TW_GOAL[0]}</b><ul>${TW_GOAL.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}`}
+    return `<div class="ps-turn">${dot(d)} <b>${hotSeat()?esc(nm(d)):'Your turn'}:</b><span> tap a glowing square to start.</span></div><div class="ps-main"><div class="ps-ctl">${best}${zb}</div></div>${UI.tut?'':`<div class="ps-intro introcard"><b>${TW_GOAL[0]}</b><ul>${TW_GOAL.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}`}
   const c=phPlaceCtx();if(!c)return `<div class="ps-main"><div class="ps-ctl">${zb}</div></div>`;
   const {d:dd,K,hand,sel,pl}=c,can=pl.length>0&&!!sel;let tiles='';let rm=null;try{rm=can&&!UI.tut?recMove(dd):null}catch(e){}
   hand.forEach((card,t)=>{const on=can&&sel.t===t;
@@ -73,14 +76,14 @@ function phStripHTML(){if(!G||!UI.started)return '';const d=sideToAct(),zb=phZoo
   let ctl='';if(can&&isCur(hand[sel.t])){const m={a:'place',t:sel.t,r:sel.r,s:sel.s},err=legal(m,dd);
     ctl=`<button class="pb" data-a="rot" data-d="-1" aria-label="Turn left" title="Turn left (Q)">${PH_ICO.rl}<span class="lbl">Turn</span></button><button class="pb" data-a="rot" data-d="1" aria-label="Turn right" title="Turn right (R)">${PH_ICO.rr}<span class="lbl">Turn</span></button><button class="pb pri" data-a="place"${err?' disabled':''}>Place</button>`}
   const hint=PH.pop==='tiles'?'':(can?(phTileNote(K,dd,hand,sel,rm)||phTileHint(K,dd,hand,sel)):'Pick an option.');
-  return `<div class="ps-turn">${dot(dd)} ${phWhose(dd)}<span>: lay a current.</span>${dangerHTML()}</div><div class="ps-main"><div class="ps-tiles">${tiles}</div><div class="ps-ctl">${ctl}${zb}</div></div>${phTargets(c)}<div class="ps-x">${phExtras(c)}</div><div class="ps-line">${PH.toast?esc(PH.toast):hint}</div>`}
+  return `<div class="ps-turn"><span class="tl">${dot(dd)} ${phWhose(dd)}<span>: lay a tile.</span></span>${dangerHTML()}${restDice()}</div><div class="ps-main"><div class="ps-tiles">${tiles}</div><div class="ps-ctl">${ctl}${zb}</div></div>${phTargets(c)}<div class="ps-x">${phExtras(c)}</div><div class="ps-line">${PH.toast?esc(PH.toast):hint}</div>`}
 // short portrait phones (<= 600 px tall): the line's (i) and Use ★ buttons join the Turn / Place row, so the line stays one text row and the Goal
 // strip stays on screen (R38: cut by 24 px at 375x553). The buttons keep their data-ph / data-a, so the same delegated taps work.
 // R42: at 375x667 a 2-line danger note or a 4-junk race pushed the Goal strip 13-38 px off screen. When the strip overflows, step down: the Goal on one
 // line ("Goal" + the race, the full text stays in its aria-label), then the danger note without the leviathan's name (still in its title / aria-label).
 function phFit(el){try{el.classList.remove('fit1','fit2');if(!PH.on||PH.land)return;const over=()=>el.scrollHeight>el.clientHeight+1;if(!over())return;el.classList.add('fit1');if(over())el.classList.add('fit2')}catch(e){}}
-function phShortCtl(el){try{if(PH.land||innerHeight>600)return;const ctl=el.querySelector('.ps-ctl'),ln=el.querySelector('.ps-line');if(!ctl||!ln)return;ln.querySelectorAll('.sdet,[data-a=sugg]').forEach(b=>ctl.appendChild(b))}catch(e){}}
-function phStrip(){const el=$('#ps');if(!el)return;const h=PH.on?phStripHTML()+(PH.pop?'':phGoal()+(UI.busy||G&&G.phase==='setup'?(G&&G.phase==='setup'&&innerHeight<600?'':phCrews()):phFeed())):''; /* the pop-up covers the strip: keep the strip short under it so the pop-up's Place stays on screen */if(h!==PH.strip){const o=document.getElementById('osk');PH.strip=h;el.innerHTML=h;phShortCtl(el);phFit(el);if(o&&typeof OSK!=='undefined'&&OSK.cur)el.insertBefore(o,el.firstChild)}}
+function phShortCtl(el){try{if(PH.land)return;const ctl=el.querySelector('.ps-ctl'),ln=el.querySelector('.ps-line');if(!ctl||!ln)return;ln.querySelectorAll('.sdet,[data-a=sugg]').forEach(b=>ctl.appendChild(b))}catch(e){}}
+function phStrip(){const el=$('#ps');if(!el)return;const h=PH.on?phStripHTML()+(PH.pop?'':(PH.land||G&&(G.variant==='solo'||G.variant==='easysolo')?phGoal():'')+(PH.land&&innerWidth>=1024?phCrews()+phFeed():'')):''; /* the pop-up covers the strip: keep the strip short under it so the pop-up's Place stays on screen */if(h!==PH.strip){const o=document.getElementById('osk');PH.strip=h;el.innerHTML=h;phShortCtl(el);phFit(el);if(o&&typeof OSK!=='undefined'&&OSK.cur)el.insertBefore(o,el.firstChild)}}
 // "safe now, but...": a leviathan whose own arrows can bring it onto the square in front of where you stop, or onto your tile, on its next wake roll
 function phRisk(K,A){if(!A||A.bad||!A.end)return null;const sq=[A.end];if(A.on)sq.push(A.on);const out=[];let safe=1;for(const id of A.mons||[]){const m=K.mons.find(x=>x.id===id&&x.k==='L');const f=m?monHits(m,sq):[];if(f.length){out.push({id,f});safe*=1-f.length/6}}
   if(!out.length)return null;out.pct=Math.round(16/36*(1-safe)*100);return out.pct>=14?out:null}
@@ -112,8 +115,8 @@ function phTileNote(K,d,hand,sel,rm){try{if(UI.tut||!isCur(hand[sel.t]))return '
   let h,full;
   if(isB){h=`<b>&#9733; Safest:</b> ${pc(o)} risk${keeps(o)?', '+keeps(o):''}`;full=`<b>&#9733; Safest move:</b> ${phNoteTxt(o)}.`}
   else{h=o.bad?'<b class="warn-l">&#10007; This way sinks you.</b>':o.pc>=15?`<b class="warn-l">&#9888; This way: ${pc(o)} risk.</b>`:`This way: ${pc(o)} risk.`;full=`This way: ${phNoteTxt(o)}.`;
-    if(rm&&rm.a==='place'){const ob=phNote(K,d,rm);if(!ob.bad){const tw=rm.t===m.t?'Turn it':'Tile '+(rm.t+1);const why=o.bad?'':phWhyBest(K,ob,o);
-      h+=` <b>&#9733; ${tw}: ${pc(ob)}</b> <button class="pb small" data-a="sugg">Use &#9733;</button>`;full+=` <b>&#9733; Best: ${rm.t===m.t?'turn this tile':'tile '+(rm.t+1)}</b>: ${phNoteTxt(ob)}${why?' ('+why+')':''}.`}}}
+    if(rm&&rm.a==='place'){const ob=phNote(K,d,rm);if(!ob.bad){const tw=rm.t===m.t?'turn it':'tile '+(rm.t+1);const why=o.bad?'':phWhyBest(K,ob,o);
+      h+=` <b>Best: ${tw}, ${pc(ob)}.</b> <button class="pb small" data-a="sugg">&#9733; Best</button>`;full+=` <b>&#9733; Best: ${rm.t===m.t?'turn this tile':'tile '+(rm.t+1)}</b>: ${phNoteTxt(ob)}${why?' ('+why+')':''}.`}}}
   return h+det+(PH.det?`<div class="sdetx" data-help role="note">${full} Risk counts leviathans and rival tiles.</div>`:'')}catch(e){console.error(e);return ''}}
 // each tile keeps its own turn (Turn used to turn all three previews at once)
 function phRot(t){return (UI.rots&&UI.rots[t])||0}
@@ -122,8 +125,8 @@ function phSelTile(t){if(!UI.sel)return;UI.rots=UI.rots||[];UI.rots[UI.sel.t]=UI
 // the danger warning: a leviathan one move from your bow square or your tile (it strikes only on a roll of 6, 7 or 8)
 function dangerMons(){const me=youSeat();if(me<0||hotSeat()||!G||G.phase!=='play'||UI.tut)return [];const S=G.ships[me];if(!S||!S.alive||S.x==null)return [];
   const sq=[[S.x,S.y]];if(S.on)sq.push(S.on);return G.mons.filter(m=>m.k==='L'&&monHits(m,sq).length)}
-function dangerHTML(){const d=dangerMons();if(!d.length)return '';const full=`${d.map(m=>levName(m.id)).join(' and ')} can reach your junk if the dice show 6, 7 or 8.`;return `<span class="warn-l" data-danger="1" title="${esc(full)}" aria-label="Danger: ${esc(full)}"> &#9888; <span class="wn">${d.length>1?d.length+' leviathans':esc(levName(d[0].id))}: </span>6-8 reaches you</span>`}
-function phWhose(i){const me=youSeat();return (i===me&&me>=0&&!hotSeat()?'<b>Your turn</b>'+(UI.busy?': the dice roll first':''):'<b>'+esc(nm(i))+"'s turn</b>")}
+function dangerHTML(){const d=dangerMons();if(!d.length)return '';const full=`${d.map(m=>levName(m.id)).join(' and ')} can reach your junk if the dice show 6, 7 or 8.`;return `<span class="warn-l" data-danger="1" title="${esc(full)}" aria-label="Danger: ${esc(full)}"> &#9888; ${d.length>1?d.length+' leviathans':'<span class="wn">'+esc(levName(d[0].id))+'</span>'} close</span>`}
+function phWhose(i){const me=youSeat();return (i===me&&me>=0&&!hotSeat()?'<b>Your turn</b>'+'':'<b>'+esc(nm(i))+"'s turn</b>")}
 // what to do with the tiles: pick, turn, place; and when every tile sinks this way round, say that turning can fix it
 function phTileHint(K,d,hand,sel){let safeNow=0,safeTurn=0,risk=null;try{const cs=hand[sel.t];if(isCur(cs))risk=phRisk(K,analyse(K,d,{a:'place',t:sel.t,r:sel.r,s:sel.s}))}catch(e){}
   if(risk)return '<b>!</b> A leviathan may reach you.';
@@ -139,22 +142,20 @@ function openGoal(){const o=document.getElementById('twgoal');if(o){o.remove();r
   const close=()=>{d.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-goalok]')){e.stopPropagation();close()}});const b=d.querySelector('[data-goalok]');try{b.focus()}catch(e){}}
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-goal]');if(g){e.stopPropagation();g.setAttribute('aria-expanded',g.getAttribute('aria-expanded')==='true'?'false':'true');openGoal()}},true);
-// what the rival did this turn: lines are added and stay until your turn (nothing is animated away before it can be read)
-function phRivalFeed(){const L=UI.rivLines||[];if(!L.length)return '';return `<ol class="ps-riv">${L.slice(-5).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`}
 // captain cards: every crew with its colour, name, afloat or sunk and tiles in hand (fills the strip on rival turns and at the start)
 function phCrews(){if(!G||!UI.started||!PH.on)return '';const me=youSeat();
   return `<div class="ps-crews">${G.order.map(i=>{const S=G.ships[i],h=(G.hands[i]||[]).length,now=(UI.busy&&UI.curTurn===i)||(!UI.busy&&sideToAct()===i);
-    return `<div class="crew${S.alive?'':' sunk'}${now?' now':''}"><i style="background:${colOf(i).sail}"></i><b>${i===me&&me>=0&&!hotSeat()?'You':esc(nm(i))}</b><span>${S.alive?(G.phase==='setup'&&S.x==null?'Choosing a start':'Afloat · '+h+' tile'+(h===1?'':'s')):'Sunk'}</span></div>`}).join('')}</div>`}
+    return `<div class="crew${S.alive?'':' sunk'}${now?' now':''}">${dot(i)}<b>${i===me&&me>=0&&!hotSeat()?'You':esc(nm(i))}</b><span>${S.alive?(G.phase==='setup'&&S.x==null?'Choosing a start':'Afloat · '+h+' tile'+(h===1?'':'s')):'Sunk'}</span></div>`}).join('')}</div>`}
 // the goal and the race, always on screen: who is still afloat
 function phGoal(){if(!G||!UI.started||G.phase==='setup'&&!G.turn)return '';const so=G.variant==='solo',es=G.variant==='easysolo';const me=youSeat();
   if(so||es){const toRise=G.mdeck.filter(x=>x<10).length,L=G.mons.filter(m=>m.k==='L').length;return `<div class="ps-goal" data-goal>${so?`Goal: outlast every leviathan &middot; ${toRise} still to rise, ${L} on the board`:`Goal: stay afloat until turn ${G.opts.goal} (now ${G.turn})`}</div>`}
-  const lab=i=>`<i style="background:${colOf(i).sail}"></i>${i===me&&me>=0&&!hotSeat()?'You':esc(nm(i))}`;const up=G.order.filter(i=>G.ships[i].alive),dn=G.order.filter(i=>!G.ships[i].alive);
+  const lab=i=>`${dot(i)}${i===me&&me>=0&&!hotSeat()?'You':esc(nm(i))}`;const up=G.order.filter(i=>G.ships[i].alive),dn=G.order.filter(i=>!G.ships[i].alive);
   return `<button type="button" class="ps-goal" data-goal aria-label="Goal: be the last junk still afloat. Tap for the rules in short."><span class="gl">Goal<span class="gl2">: last junk afloat</span></span><span class="race">${up.map(lab).join('')}${dn.length?`<s>${dn.map(lab).join('')}</s>`:''}</span></button>`}
 // what happened since your last move, in order, so nothing changes off-screen (the replay can be skipped or missed)
 function phFeed(){if(!G||!UI.started||UI.busy||G.over||G.phase==='setup'||UI.myLogI==null)return '';
   const L=G.log.filter(l=>l.i>UI.myLogI&&!/^Turn \d+/.test(l.t)&&!/ draws? /.test(l.t)).reverse();if(!L.length)return '';
-  if(innerHeight<760)return '';const keep=L.slice(-4),more=L.length-keep.length;const me=youSeat(),mn=me>=0&&!hotSeat()?nm(me):null;const you=t=>mn&&!/ \(you\)$/.test(mn)?esc(t).split(esc(mn)).join(esc(mn)+' (you)'):esc(t);
-  return `<div class="ps-feed"><h5>Since your last move</h5><ol>${keep.map(l=>`<li class="${l.c==='bad'?'bad':l.c==='big'?'big':''}">${you(l.t)}</li>`).join('')}</ol>${more?`<p class="tiny">${more} earlier line${more>1?'s':''} in the Log.</p>`:''}</div>`}
+  if(innerHeight<760)return '';const keep=L.slice(-4),more=L.length-keep.length;
+  return `<div class="ps-feed"><h5>Since your last move</h5><ol>${keep.map(l=>`<li class="${l.c==='bad'?'bad':l.c==='big'?'big':''}">${esc(capText(l.t))}</li>`).join('')}</ol>${more?`<p class="tiny">${more} earlier line${more>1?'s':''} in the Log.</p>`:''}</div>`}
 // ---------- the pop-up: tiles / info / start marks (lives in the free zone next to the board, never over it) ----------
 function phTilesHTML(c){const {d,K,hand,sel,pl}=c;if(!pl.length||!sel)return '';const multi=hotSeat()||humans().length>1;
   const m={a:'place',t:sel.t,r:sel.r,s:sel.s};let selA=null,tiles='';
@@ -201,14 +202,9 @@ function phNeed(){if(!G||!UI.started)return null;const d=sideToAct();
   if(!G.over&&!UI.busy&&G.q&&d>=0&&G.seats[d].human&&!mustPass(d)&&!(NET.on&&d!==NET.mySeat))return 'q';
   if(UI.sunk&&UI.sunk.length)return 'sunk';
   if(G.over&&!UI.busy&&PH.ovHide!==G.over)return 'over';
-  if(UI.mph&&PH.mphHide!==UI.mph&&(UI.mph.wake||UI.mph.lines.length)&&!UI.skipAll&&!(G.over&&!UI.busy)){if(!UI.tut){phRollToast(UI.mph);PH.mphHide=UI.mph}else return 'mph'}
+  if(UI.mph&&PH.mphHide!==UI.mph&&(UI.mph.wake||UI.mph.lines.length)&&!UI.skipAll&&!(G.over&&!UI.busy)){if(!UI.tut)PH.mphHide=UI.mph;else return 'mph'}
   if(!UI.busy&&!G.over&&(UI.confirm||UI.guide==='full'&&nextLesson()))return 'coach';
   return null}
-// the wake roll outside the tutorial: a one-line toast over the board that never blocks a tap (R25: the card cost 2-19 taps a game)
-function phRollToast(mp){let t=document.getElementById('rtoast');if(!t){t=document.createElement('div');t.id='rtoast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
-  const show=()=>{if(!mp||mp.roll)return false;const who=G&&G.seats[mp.seat]?(mp.seat===youSeat()&&!hotSeat()?'You':nm(mp.seat)):'Roll';
-    t.innerHTML=`<b>${esc(who)} rolled ${mp.total}</b> ${mp.wake?'· leviathans wake!':'· calm sea'}`;t.className=mp.wake?'on wake':'on';clearTimeout(t._tm);t._tm=setTimeout(()=>{t.className=''},2600/(UI.tickRate||1));return true};
-  if(!show()){const iv=setInterval(()=>{if(UI.mph!==mp){clearInterval(iv);return}if(show())clearInterval(iv)},120);setTimeout(()=>clearInterval(iv),4000)}}
 const PH_SRC={pass:'#main .passbox',over:'#main [data-over]',q:'#main [data-qkind]',sunk:'#cards > *',mph:'#res .mph',coach:'#coach .coach:not(.light)'};
 function phCards(){const pc=$('#pc');if(!pc)return;const kind=PH.on?phNeed():null;
   if(!kind){PH.cur=null;if(!pc.hidden){pc.hidden=true;pc.innerHTML=''}clearTimeout(PH.tmr);PH.tmr=0;try{phPopup()}catch(e){}return}
@@ -229,14 +225,15 @@ function phCards(){const pc=$('#pc');if(!pc)return;const kind=PH.on?phNeed():nul
 function phAfter(){if(!PH.on)return;try{phCards();phPopup();phStrip();phZoom()}catch(e){console.error(e)}}
 // ---------- wiring (wrappers around the page's own functions) ----------
 {const _render=render;render=function(){_render.apply(this,arguments);phAfter()};
- const _rr=renderRes;renderRes=function(){_rr.apply(this,arguments);if(PH.on)phCards()};
+ const _rr=renderRes;renderRes=function(){_rr.apply(this,arguments);if(PH.on){phCards();if(UI.busy)phStrip()}};
  const _rc=renderCards;renderCards=function(){_rc.apply(this,arguments);if(PH.on)phCards()};
  const _rco=renderCoach;renderCoach=function(){_rco.apply(this,arguments);if(PH.on)phCards()};
  const _rb=renderBar;renderBar=function(){_rb.apply(this,arguments);if(!PH.on||!G)return;const el=$('#barstat');if(!el)return;
-   if(G.phase==='setup'){el.innerHTML='<span class="chip" aria-label="Choose start marks"><b>Setup</b></span>';return}
+   const race=PH.land||G.np<2?'':`<button type="button" class="racebar" data-goal aria-label="Last junk afloat wins. Afloat: ${esc(G.order.filter(i=>G.ships[i].alive).map(nm).join(', '))}. Tap for the goal.">${G.order.map(i=>`<span class="${G.ships[i].alive?'':'out'}${(UI.busy&&UI.curTurn!=null&&G.phase!=='setup'?UI.curTurn:sideToAct())===i&&!G.over?' now':''}">${dot(i)}</span>`).join('')}</button>`;
+   if(G.phase==='setup'){el.innerHTML='<span class="chip" aria-label="Choose start marks"><b>Setup</b></span>'+race;return}
    const L=G.mons.filter(m=>m.k==='L').length,toRise=G.mdeck.filter(x=>x<10).length,es=G.variant==='easysolo',so=G.variant==='solo';
    const T=UI.busy&&UI.curTurnN!=null?UI.curTurnN:G.turn;
-   el.innerHTML=`<span class="chip" aria-label="Turn ${T}${es?' of '+G.opts.goal:''}, ${G.deck.length} tiles left, ${L} monsters on the board${so?', '+toRise+' still to rise':''}"><span class="c2"><b>Turn ${T}${es?'/'+G.opts.goal:''}</b><small>${G.deck.length} tiles${so?' &middot; '+toRise+' to rise':''}</small></span></span>`};
+   el.innerHTML=`<span class="chip" aria-label="Turn ${T}${es?' of '+G.opts.goal:''}, ${G.deck.length} tiles left, ${L} monsters on the board${so?', '+toRise+' still to rise':''}"><span class="c2"><b>Turn ${T}${es?'/'+G.opts.goal:''}</b><small>${G.deck.length} tiles${so?' &middot; '+toRise+' to rise':''}</small></span></span>`+race};
  const _act=act;act=function(m,s){if(G&&G.seats[s]&&G.seats[s].human&&m&&m.a!=='q')UI.myLogI=G.logN;const p=PH.pop,pd=PH.pd;PH.pop=null;PH.pd=null;PH.toast='';const r=_act.apply(this,arguments);if(r===false&&PH.on&&G&&!G.over){PH.pop=p;PH.pd=pd;if(G.seats[s]&&G.seats[s].human)PH.toast=phCantMsg(m,s);phAfter()}return r};
  const _onPick=onPick;PH.orig=_onPick;onPick=function(p){if(Date.now()-(PH.closeT||0)<450)return;if(!PH.on)return _onPick(p);phPick(p)}}
 function phPick(p){if(!G||!UI.started)return;if(PH.cur&&PH.cur.block&&PH.cur.kind!=='coach'&&PH.cur.kind!=='mph'&&PH.cur.kind!=='sunk'&&PH.cur.kind!=='q')return;
@@ -271,9 +268,10 @@ function pgClip(){try{const R=pgRects();for(const e of document.querySelectorAll
   near=R.some(r=>cx>=r.left-36&&cx<=r.right+36&&cy>=r.top-36&&cy<=r.bottom+36)}e.classList.toggle('nearbub',near)}}catch(e){}}
 let pgSig='';setInterval(()=>{if(PH.on&&G&&G.phase==='setup'){pgClip();try{const s=[...document.querySelectorAll('#ov .opip')].map(e=>{const q=e.getBoundingClientRect();return (q.left|0)+','+(q.top|0)}).join(';');if(s!==pgSig){pgSig=s;GXH.relayout()}}catch(_){}}},250);   // the help bubble is placed again whenever the start marks move
 document.addEventListener('pointerdown',e=>{const t=e.target,inG=!!(t&&t.closest&&t.closest(PG_SEL))||(pgBoard(t)&&pgNear(e.clientX,e.clientY,12));
-  const ch=!inG&&PG.up>0&&Date.now()-PG.up<600;PG.on=inG||ch;PG.chain=ch&&!(Math.abs(e.clientX-PG.x)<30&&Math.abs(e.clientY-PG.y)<30);PG.up=0;if(inG)PH.closeT=Date.now();if(PG.on&&!ch){PG.x=e.clientX;PG.y=e.clientY}},true);
+  const ch=!inG&&PG.up>0&&Date.now()-PG.up<600;PG.on=inG||ch;PG.ch=ch;PG.chain=ch&&!(Math.abs(e.clientX-PG.x)<30&&Math.abs(e.clientY-PG.y)<30);PG.up=0;if(inG)PH.closeT=Date.now();if(PG.on&&!ch){PG.x=e.clientX;PG.y=e.clientY}},true);
 // every press that started on a bubble/card (it may close it) blocks board picks for a short while after it ends (R42: PH.closeT was no longer set)
-document.addEventListener('pointerup',e=>{if(PG.on){PG.up=Date.now();PH.closeT=Date.now()}},true);
+// a swallowed second tap does not start the wait again (quick taps used to keep the board deaf for as long as they went on)
+document.addEventListener('pointerup',e=>{if(PG.on&&!PG.ch){PG.up=Date.now();PH.closeT=Date.now()}},true);
 document.addEventListener('pointercancel',e=>{if(PG.on){PG.up=Date.now();PH.closeT=Date.now()}},true);
 document.addEventListener('click',e=>{if(!PG.on)return;if(PG.up&&Date.now()-PG.up>1000){PG.on=false;return}const t=e.target;
   if(t&&t.isConnected&&t.closest&&t.closest(PG_SEL))return;

@@ -149,7 +149,7 @@
     var r = a.getBoundingClientRect(), k = d.getBoundingClientRect(); if (r.width < 40) return null;
     c.classList.add('gxst-inslot'); c.style.width = r.width + 'px'; c.style.maxHeight = ''; var h = c.offsetHeight;
     document.documentElement.style.setProperty('--lh', h + 16 + 'px'); r = a.getBoundingClientRect();
-    var top = Math.max(k.top + 6, r.top - h - 12); return { left: r.left, top: top, right: r.right, bottom: Math.min(innerHeight - 6, top + h) };
+    var ph = GXST.state().phase, top = ph === 'fail' || ph === 'win' ? k.top + 6 : Math.max(k.top + 6, r.top - h - 12);   // Retry / Next stays put while the board finishes the last move return { left: r.left, top: top, right: r.right, bottom: Math.min(innerHeight - 6, top + h) };
   }
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }

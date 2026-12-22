@@ -770,10 +770,177 @@ html body #hand{padding-top:4px;padding-bottom:2px}
 html body #hand .bc.big:not(.sel){flex-basis:46%}}
 /* phone lesson card: compact, so it can sit right above the sheet */
 @media (max-width:999px) and (orientation:portrait){
-.lsn-h,.lsn-h .lsn-b{min-height:40px}
+.lsn-h,.lsn-h .lsn-b{min-height:44px}
 .lsn-body{padding:4px 10px 6px}
 .lsn-body .lsn-w{display:none}
 .lsn-f{margin-top:2px}
 .lsn-f .btn{min-height:40px}}
+/* ===== Design pass 2 (Dec 2026): a printed mat on a table. One token family, one type scale (14 / 16 / 20), one layout that never jumps.
+   Inks: cream paper on dark table; row colours are dark enough for white text. ===== */
+:root{--rowF:#2f5a34;--rowG:#75590f;--rowW:#22586a;--gold:#f2c35b}
+#bd{background:#26382b}
+/* scores and the round goal: one line */
+#opps .scb{background:none;border:0;padding:0;min-height:44px;gap:4px}
+#opps .sr2{padding:0 8px;background:rgba(0,0,0,.28);border-radius:10px;border:0;align-items:center}
+#opps .sr2.opp{padding-left:8px;border:0;border-radius:10px}
+#opps .sr2 small{display:none}
+.goalln{display:none}
+/* dice: ivory cubes, all square to the table, the same food disc as everywhere else */
+html body #feeder .die{transform:none;background:linear-gradient(160deg,#fffdf6,#efe4c9);border:1px solid #a8916085;border-radius:12px;box-shadow:0 3px 0 #b39a6c,0 5px 8px rgba(0,0,0,.35)}
+html body #feeder .die .fi{width:34px!important;height:34px!important}
+.die.taken,.bc.taken{opacity:.25;transition:opacity .3s}
+.die.rolling{animation:dieroll .75s cubic-bezier(.2,.7,.3,1) both!important}
+.die.rolling>*{animation:dieface .75s steps(1) both}
+@keyframes dieroll{0%{rotate:0deg;translate:0 -10px}35%{rotate:170deg;translate:0 -16px}70%{rotate:330deg;translate:0 -4px}100%{rotate:360deg;translate:0 0}}
+@keyframes dieface{0%{opacity:0}70%{opacity:1}}
+/* bird cards on the table: one design for the tray and the mat (picture, name plate, points) */
+.tcard .bc{position:relative;height:100%;overflow:hidden;padding:0;border:2px solid #f6eedb;border-radius:8px}
+.tcard .bc .pic,.slot .bc .pic{position:absolute;inset:0;flex:none;height:auto}
+.tcard .bc .pic .art,.slot .bc .pic .art{width:100%;height:100%;object-position:50% 30%}
+html body .tcard .bc .nm,html body .slot .bc .bnm{position:absolute;left:0;right:0;bottom:0;display:block;padding:2px 3px 3px;background:#1b2519;color:#fff8e6;font-size:14px;font-weight:700;line-height:1.05;letter-spacing:-.2px;text-align:center;-webkit-line-clamp:none;overflow:visible}
+html body .bc .vp{top:2px;right:2px;left:auto;min-width:24px;height:24px;line-height:24px;padding:0 4px;border-radius:12px;font-size:16px;font-weight:800;background:#0b1a11;color:#fff;display:flex;align-items:center;justify-content:center}
+.tcard.bonadv::after{right:auto;left:3px;top:3px;width:22px;height:22px;line-height:22px;font-size:14px}
+.tcard.bonadv .bc{outline:0}
+html body .bc.on-board .meta{position:absolute;inset:0;display:block;background:none;padding:0;pointer-events:none;border-radius:0}
+html body .bc.on-board .meta .mt{position:absolute;display:block;width:26px;height:26px;background:none;padding:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+html body .bc.on-board .meta .mt.e{left:0;top:0;width:28px;height:32px}
+html body .bc.on-board .meta .mt.t{right:1px;top:25px}html body .bc.on-board .meta .mt.f{left:1px;top:32px}
+html body .bc.on-board .meta .mt>*{position:absolute;inset:0;margin:auto;width:100%;height:100%}
+html body .bc.on-board .meta .mt svg{width:100%;height:100%}
+html body .bc.on-board .meta .mt .egi circle{display:none}
+html body .bc.on-board .meta .mt b{display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1;color:#14232a}
+html body .bc.on-board .meta .mt.f b{width:17px;height:17px;border-radius:50%;background:#fff6e0}
+html body .bc.on-board .meta .mt.t b{color:#fff}html body .bc.on-board .meta .mt .cardback{width:20px;height:26px;border-width:2px}
+@media (max-width:999px){html body .slot .bc .bnm.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}html body .bc.on-board .meta .mt.f{width:22px;height:22px;top:31px}}
+/* starting hand: a flat footer and a plain gold edge on what you keep */
+#keepgo{box-shadow:0 0 0 5px #16231b!important}
+#fernbd .fbc,#fernbd .fbc b{background:#f6eedb!important;color:#2a2418!important;border-left:0}#fernbd .fb.h0{background:var(--rowF)}#fernbd .fb.h1{background:var(--rowG)}#fernbd .fb.h2{background:var(--rowW)}#fernbd .fbe{opacity:1;color:#fff}
+/* the mat */
+#mat{gap:4px;padding:5px;border-radius:12px;background:#e9dcbd;box-shadow:0 0 0 1px #8d7440,0 6px 14px rgba(0,0,0,.4)}
+.row{padding:3px;border-radius:8px}
+html body .row[data-h="0"]{background:var(--rowF)}html body .row[data-h="1"]{background:var(--rowG)}html body .row[data-h="2"]{background:var(--rowW)}
+.row .rowart{border-radius:8px;opacity:.5}.row .rowart::after{display:none}
+.ract{border:0;border-radius:6px;background:none;color:#fff;gap:2px;overflow:hidden}
+html body .gx-app .ract b{font-size:14px;line-height:1.1;font-weight:700;color:#fff;opacity:1;letter-spacing:-.2px;white-space:nowrap}
+html body .gx-app .ract .ry{font-size:16px;font-weight:800}
+html body .ract .ri,html body .ract .ri span{display:block;background:none;padding:0}.ract .ri svg,.ract .ri .fi,.ract .ri .egi{width:24px;height:24px;display:block}
+.row[data-h="0"] .ract{background:var(--rowF)}.row[data-h="1"] .ract{background:var(--rowG)}.row[data-h="2"] .ract{background:var(--rowW)}
+.ract[data-legal]{box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+html body .slot{border:1px solid rgba(42,33,22,.35);border-radius:8px;background:rgba(246,238,219,.72);color:#2a2116;justify-content:center;gap:0;padding:2px}
+html body .slot .ec{font-size:16px;font-weight:700;background:none!important;box-shadow:none!important;color:#2a2116;padding:0;opacity:1;gap:3px}
+html body .slot .ec .egi{width:20px;height:24px}
+html body .slot .yl{font-size:16px;line-height:1;background:none;color:#2a2116;padding:0;opacity:1}
+html body .slot .yl i{color:#2a2116}
+html body .slot.next{background:#f6eedb;border:2px solid #fff}
+html body .slot:has(>.bc){background:none;border-color:transparent}
+html body .slot>.bc{inset:0;border:2px solid #f6eedb;border-radius:8px;overflow:hidden}
+/* one way to say "you may tap this": a gold edge. Nothing is greyed out. */
+html body.focus .ract:not([data-legal]),html body.focus #hand .bc:not([data-legal]),html body.focus .die:not([data-legal]),html body.focus .bc[data-a="tray"]:not([data-legal]),html body.focus #deckb:not([data-legal]),html body.focus .bc[data-a="bird"]:not([data-legal]){filter:none}
+html body.focus .die[data-legal],html body.focus .tcard .bc[data-legal],html body.focus #deckb[data-legal],html body.focus .slot.next[data-legal],html body.focus .slot>.bc[data-legal],html body #hand .bc[data-legal]{outline:3px solid var(--gold);outline-offset:0;box-shadow:0 0 0 5px rgba(42,33,22,.55)}
+html body.q-egg .slot .ec{visibility:visible}
+html body.q-egg .bc[data-a="bird"][data-legal]::after{display:none}
+.firing{animation:none!important;outline:4px solid var(--gold)!important;outline-offset:0;z-index:5}
+.ract.firing,.opp.firing{outline-offset:-3px!important}
+.bc.landed{animation:landin .5s cubic-bezier(.2,.8,.3,1)!important}
+html body .popfx{font-size:16px;font-weight:800;background:#fff8e6;color:#2a2116;border:2px solid #2a2116;border-radius:12px;padding:3px 10px;animation:popin .25s ease-out both;opacity:1}
+@keyframes popin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.cardback{display:block;width:30px;height:40px;border-radius:5px;background:#2f5640;border:3px solid #f6eedb;box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.deck{background:#2f5640;box-shadow:3px 3px 0 #1a3224,3px 3px 0 1px #f6eedb80}
+/* the strip above the mat: name, food discs, bonus card, action cubes */
+#foodrow{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:40px;padding:0 2px;color:#fff6e0}
+#foodrow .fl{display:block!important;font-size:16px;font-weight:800;white-space:nowrap;margin-right:2px}
+html body #foodrow .fd{appearance:none;display:inline-flex;align-items:center;gap:2px;min-height:40px;min-width:0;padding:0;border:0;background:none;color:#fff6e0;font-size:16px;font-weight:800;white-space:nowrap}
+#foodrow button.fd{cursor:pointer}
+html body #foodrow .fd .fi{width:32px;height:32px}
+html body #foodrow .fd.none{font-weight:400;font-size:14px}
+html body #foodrow .fd.bon{margin-left:auto;min-height:32px;height:32px;padding:0 8px;border-radius:8px;background:#fff3d6;color:#2a2116;font-size:14px;overflow:visible;flex:0 0 auto}
+html body #foodrow .fd.cub{gap:3px}#foodrow .fd.cub:not(.bon~*){margin-left:auto}
+.cubei{width:28px;height:28px}
+#foodrow .fd small{font-weight:400}
+.bcs{display:none}
+/* a rival at work: its mat is on the table, framed and named */
+body.rivalmat #mat{box-shadow:0 0 0 4px var(--gold),0 6px 14px rgba(0,0,0,.4)}
+body.rivalmat #foodrow .fl{background:var(--gold);color:#2a1d05;border-radius:8px;padding:4px 8px}
+body.rivalmat .slot.next{background:rgba(246,238,219,.72);border:1px solid rgba(42,33,22,.35)}
+/* panel */
+html body #prompt{display:block;font-size:16px;background:none;box-shadow:none;color:#2a1d05;padding:2px 0;position:static}
+html body.idle4 #dockbody>#prompt{display:block}
+html body.confirming #dockbody>#prompt{display:none}
+.ci em{font-style:normal;font-size:14px;font-weight:600}html body .bk-cost .ci.or{flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px}html body #hand .bc.big .bk-cost{align-items:center}
+.cfhint{background:none;padding:2px 0;margin:0 0 6px}
+.a4s{display:none;font-style:normal}
+html body .a4{background:#fffaf0;border:2px solid #6d5a33;box-shadow:0 2px 0 #b9a573}
+html body .a4[aria-disabled="true"]{background:#e6dcc3;border-color:#b9a573;box-shadow:none;color:#5a4e38}
+.bc.bonadv{outline:0}
+.bk-pw{border-left:0!important}
+.rate{border-left:0}
+/* the turn card and the recap */
+.turnban{padding:14px 20px;border-radius:12px}.turnban b{font-size:22px}.turnban span{font-size:16px;font-weight:600}
+.reveal .bc.big{width:min(86vw,360px)!important;height:auto;min-height:190px}
+.reveal .bc.big .bk-pic{flex:0 0 40%!important}
+.rvsum.indock{top:auto!important;bottom:6px;transform:none;animation:none;display:flex;flex-direction:column;border:0;box-shadow:none;background:#fffaf0;box-sizing:border-box;padding:10px 12px}
+.rvsum ul{list-style:none;margin:4px 0;font-size:16px;line-height:1.3}.rvsum .rvpts{font-size:16px;margin:4px 0}.rvsum .rvb{margin-top:auto}
+@media (max-width:999px){#feeder{padding:5px 6px 8px!important}#feeder .die{height:52px!important;max-height:none!important}
+.goalln{appearance:none;display:flex;flex-direction:column;justify-content:center;margin-left:auto;min-height:44px;min-width:0;border:0;background:none;color:#fff6e0;font:inherit;text-align:right;padding:0;line-height:1.2;cursor:pointer}
+.goalln b,.goalln span{font-size:14px}.goalln b{font-weight:700;color:var(--gold)}
+#opps .scb{flex-wrap:wrap}
+.a4 .a4t>span{display:none!important}.a4s{display:block;font-size:14px;line-height:1.1}
+#foodrow .fd small{display:none!important}
+.bcs{display:inline}
+}
+@media (max-width:999px) and (orientation:portrait){
+#bd{gap:4px;padding:2px 6px 5px}
+body:not(.tutlite) .goalln{flex:1 1 100%;flex-direction:row;justify-content:space-between;align-items:center;gap:6px;min-height:24px;margin:0;white-space:nowrap}
+body:not(.p2) #opps .scb{gap:2px 4px;min-height:0}body:not(.p2) #opps .sr2{flex:1 1 0;justify-content:center;min-height:44px;padding:0 3px;gap:4px;font-size:14px}body:not(.p2) #opps .sr2 b{font-size:18px}
+#mat.low .ract .ri{display:none}#mat.low .bc .bnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}#mat.low .bc .meta .mt.e{width:24px;height:27px}#mat.low .bc .meta .mt.t{top:24px;width:20px;height:22px}#mat.low .bc .meta .mt.f{top:26px;left:0}#mat.low .bc .bnm.one{display:none}#mat.low .slot .yl{font-size:14px}
+#foodrow.n4.me .fl,#foodrow.n5.me .fl,#foodrow.n5.me .bcs{display:none!important}
+body.p2:not(.tutlite) #opps .scb{min-height:24px}
+body.p2:not(.tutlite) #opps .sr2{position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);left:34px;z-index:6;padding:0 6px;background:none;gap:4px}
+body.p2:not(.tutlite) #opps .sr2.opp{left:102px}
+#foodrow{min-height:36px}html body #foodrow .fd{min-height:36px}
+#feeder{padding:3px 6px 6px!important}
+html body #tray .tcard{height:70px;min-height:0}
+html body .deck{width:58px!important;height:70px;min-height:0!important;margin-right:3px;font-size:16px}
+#trk{display:none!important}
+html body:not(.tutlite) .gx-app:not(.gx-dock-min) .gx-dock{height:var(--gx-sheet-h)!important;max-height:var(--gx-sheet-h)!important}
+html body.confirming #acts{display:flex;align-items:center;gap:6px}html body.confirming #acts .btn{margin:0!important;flex:0 0 auto}
+html body.confirming .cfhint{flex:1 1 0;width:auto;margin:0;padding:0;line-height:1.2}
+html body #hand .bc.big.sel{height:112px;min-height:0;overflow:hidden}html body #hand .bc.big.sel .bk-body{gap:4px;padding:6px 8px}html body #hand .bc.big.sel .bk-nm{font-size:16px}html body #hand .bc.big.sel .vpb{flex-direction:row;gap:4px;transform:none;padding:4px 8px}html body #hand .bc.big.sel .vpb b{font-size:16px}html body #hand .bc.big.sel .bk-cost .ci .fi{width:24px;height:24px}
+.row{--rh:66px;gap:3px;padding:3px 2px}#mat{--rh:66px;padding:4px}
+html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel){flex:0 0 82%;height:112px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-pic{flex:0 0 86px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-nm{font-size:16px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-pw{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.25;padding:2px 6px}
+html body .gx-app .gx-dock-head .gx-ibtn[data-gx="dock"]{display:none}
+html body .gx-app #dockbody>*{margin-right:0!important}
+html body #dockbody{padding:14px 8px 4px;gap:5px}
+html body #dockbody>#prompt{order:-4;flex:1 1 0;align-self:center}
+html body:not(.idle4) #dockbody>#acts:not(:empty){order:-3;flex:0 1 auto;margin:0}
+html body.confirming #dockbody>#acts:not(:empty){flex:1 1 100%}
+html body.idle4 #dockbody>#prompt{flex:1 1 60%}
+html body #acts .btn{margin:0 0 0 6px}html body.confirming #acts .btn{margin:0 6px 0 0}
+html body:not(.tutlite) #act4{margin-top:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html body:not(.tutlite) .a4{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1px;min-height:70px;padding:2px}
+html body:not(.tutlite) .a4 .a4i{flex:0 0 28px;height:28px}
+html body:not(.tutlite) .a4 .a4i .fi,html body:not(.tutlite) .a4 .a4i svg,html body:not(.tutlite) .a4 .a4i .egi{width:28px;height:28px}
+html body:not(.tutlite) .a4 .a4t{align-items:center}
+html body:not(.tutlite) .a4 .a4t b{font-size:15px;white-space:nowrap}
+html body #hand .bc.big:not(.sel){height:62px;border-color:#6d5a33}
+html body #hand .bc.big:not(.sel) .bk-pic{flex:0 0 54px}
+html body #hand .bc.big:not(.sel) .bk-cost .ci .fi{width:24px;height:24px}
+html body #hand .bc.big:not(.sel) .vpb{min-width:24px;height:24px}html body #hand .bc.big:not(.sel) .vpb b{font-size:16px}
+}
+@media (min-width:1000px){html body .slot .ec{font-size:20px}html body .slot .ec .egi{width:26px;height:31px}html body .slot .yl{font-size:20px}
+html body .gx-app .ract b{font-size:16px!important}html body .gx-app .ract .ry{font-size:20px!important}.ract .ri svg,.ract .ri .fi,.ract .ri .egi{width:40px;height:40px}
+html body .bc .vp{min-width:32px;height:32px;border-radius:16px;font-size:20px}html body .bc.on-board .meta .mt.e{width:34px;height:40px}html body .bc.on-board .meta .mt.t{top:38px;width:30px;height:36px}html body .bc.on-board .meta .mt.t .cardback{width:26px;height:34px}html body .bc.on-board .meta .mt.f{top:42px;width:34px;height:34px}html body .bc.on-board .meta .mt b{font-size:18px}
+html body .slot .bc .bnm,html body .tcard .bc .nm{font-size:16px}
+html body #feeder .die .fi{width:30px!important;height:30px!important}
+#foodrow .fd small{font-size:16px}}
+@media (min-width:1100px) and (min-height:600px){#bd{grid-template-rows:auto auto auto minmax(0,1fr)}#foodrow{grid-column:2;grid-row:2}#mat{grid-row:3/5}.tcard{aspect-ratio:auto;height:110px}}
+@media (prefers-reduced-motion:reduce){.die.rolling,.die.rolling>*,.bc.landed,html body .popfx,.turnban,.reveal{animation:none!important}}
+@media (max-width:999px) and (orientation:portrait) and (max-height:600px){html body .row{min-height:44px}html body #mat{min-height:0}html body .gx-app .ract b{font-size:14px}html body .gx-app .ract .ry{font-size:14px}
+html body #tray .tcard,html body .deck{height:50px}html body .tcard .bc .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body #feeder .die{height:42px!important;min-height:0!important}html body #feeder .die .fi{width:24px!important;height:24px!important}
+html body:not(.tutlite) .a4{min-height:48px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel),html body #hand .bc.big.sel{height:104px}}
+@media (max-width:999px) and (orientation:landscape){.goalln{display:none}html body #dockbody #foodrow{flex-wrap:wrap;color:var(--ink)}html body #dockbody #foodrow .fd{color:var(--ink)}#dockbody #foodrow .bcn,#dockbody #foodrow .bcp{display:none}
+html body #feeder .die{height:auto!important;padding:2px!important}html body #feeder .die .fi{width:28px!important;height:28px!important}html body #feeder .die small{display:none}
+.row .ri{display:none!important}}
+.dr .minirow .rl.hF{background:var(--rowF)}.dr .minirow .rl.hG{background:var(--rowG)}.dr .minirow .rl.hW{background:var(--rowW)}
 </style>
 </head>

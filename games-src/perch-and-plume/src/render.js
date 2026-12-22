@@ -25,9 +25,19 @@ function toastNext() {
   var d = document.createElement('div'); d.className = 't'; d.textContent = x.t; d.style.animationDuration = x.ms + 'ms'; w.appendChild(d);
   setTimeout(function () { d.remove(); TQ.on = false; TQ.cur = null; toastNext(); }, x.ms);
 }
-// R19: the wait between your turns has a budget: after 2 s of rival play (round-end scoring, two rival turns in a row) the rest runs 6x faster
-function spd() { var sp = UI.speed || 1; if (UI.rvT0 && Date.now() - UI.rvT0 > 1000) sp = Math.max(sp, 8); return sp; }
-function aMs(ms) { if (UI.fast) return 0; var sp = spd(); try { return Math.round((GX.animMs ? GX.animMs(ms) : ms) / sp); } catch (e) { return ms; } }
+// Pacing: every step is shown for its full time; a tap ends the step on screen (UI.wake), "Skip to my turn" plays the rest fast (UI.speed).
+// Reduced motion keeps the reading time and only drops the movement.
+var STEP = 1250;   // ms one non-player step stays on screen
+function aMs(ms) {
+  if (UI.fast) return 0;
+  try { if (!GX.reduced() && GX.animMs) ms = GX.animMs(ms); if (G && UI.show != null) ms *= { slow: 1.6, fast: .6 }[GX.pref('ai')] || 1; } catch (e) { }   // the menu's computer speed scales the rival's steps
+  return Math.round(ms / (UI.speed || 1));
+}
+// whose mat is on the table: yours, or the rival's while it plays (UI.show). UI.pre = boards, feeder and tray as they were before the move
+// now being shown; playFx copies each change over as its step plays, so nothing appears before you are told about it.
+function matSeat() { return UI.show != null && G.pl[UI.show] ? UI.show : UI.view; }
+function matPl(s) { return UI.pre ? Object.assign({}, G.pl[s], { board: UI.pre.board[s] }) : G.pl[s]; }
+function drawMat() { var s = matSeat(); renderMat(matPl(s), s); renderSupply(s); document.body.classList.toggle('rivalmat', s !== UI.view); }
 function costHTML(b) { return b.c.map(function (s) { if (s === '*') return foodIcon('any'); var p = s.split('|'); return p.length > 1 ? p.map(function (f) { return foodIcon(f); }).join('<i>/</i>') : foodIcon(s); }).join(b.c.some(function (s) { return s.indexOf('|') >= 0; }) ? '' : '<i>+</i>'); }
 // a bird card: size 'slot' (on the board: picture, points, eggs) | 'tray' (picture + points) | 'hand' / 'big' (the readable card:
 // big picture, name, points in large type, habitat band with words, food cost as at most 3 icons with words, power in one sentence)
@@ -35,7 +45,7 @@ function costItems(b) {
   return b.c.slice(0, 3).map(function (s) {
     if (s === '*') return '<span class="ci">' + foodIcon('any') + '<small>any</small></span>';
     var p = s.split('|');
-    return p.length > 1 ? '<span class="ci or">' + p.map(function (f) { return foodIcon(f); }).join('') + '<small>' + p.map(function (f) { return FOODW[f] || f; }).join(' or ') + '</small></span>' : '<span class="ci">' + foodIcon(s) + '<small>' + (FOODW[s] || s) + '</small></span>';
+    return p.length > 1 ? '<span class="ci or">' + p.map(function (f) { return foodIcon(f); }).join('<em>or</em>') + '<small>' + p.map(function (f) { return FOODW[f] || f; }).join(' or ') + '</small></span>' : '<span class="ci">' + foodIcon(s) + '<small>' + (FOODW[s] || s) + '</small></span>';
   }).join('') + (b.c.length > 3 ? '<span class="ci more">+' + (b.c.length - 3) + '</span>' : '');
 }
 function bigCardHTML(id, attrs, extra, cls) {
@@ -54,12 +64,12 @@ function cardHTML(id, size, st, attrs) {
   var h = '<div class="bc ' + (size === 'slot' ? 'on-board' : 'mini') + '" ' + (attrs || '') + ' aria-label="' + esc(b.n + ', ' + b.p + ' points') + '">';
   h += '<div class="pic">' + artHTML('bird-' + id) + '<span class="hband">' + b.h.split('').map(function (x) { return '<i class="h' + x + '"></i>'; }).join('') + '</span><span class="vp">' + b.p + '</span></div>';
   if (size === 'tray') h += '<div class="nm">' + esc(b.n) + '</div>';
-  if (size === 'slot') h += '<div class="bnm">' + esc(b.n).replace(/(wood|tree|meadow|king|nut|sand|moon|black|hum)(?=[a-z]{3,})/gi, '$1&shy;') + '</div>';   // R5: a played bird says its name on the board   // R19: a tray bird shows its name before you take it
+  if (size === 'slot') h += '<div class="bnm' + (st && (st.cache || st.tuck) ? ' one' : '') + '">' + esc(b.n.split(' ').pop()).replace(/(wood|tree|meadow|king|nut|sand|moon|black|hum)(?=[a-z]{3,})/gi, '$1&shy;') + '</div>';   // R5: a played bird says its name on the board   // R19: a tray bird shows its name before you take it
   if (size === 'slot' && st && (st.eggs || st.cache || st.tuck)) {
     h += '<div class="meta">';
-    if (st.eggs) h += '<span class="mt">' + eggIcon() + '<b>' + st.eggs + '</b></span>';
-    if (st.cache) h += '<span class="mt" title="stored food">' + foodIcon('any') + '<b>' + st.cache + '</b></span>';
-    if (st.tuck) h += '<span class="mt" title="tucked cards">&#9636;<b>' + st.tuck + '</b></span>';
+    if (st.eggs) h += '<span class="mt e" title="' + st.eggs + (st.eggs === 1 ? ' egg' : ' eggs') + '">' + eggIcon() + '<b>' + st.eggs + '</b></span>';   // a stack is one token with its number on it
+    if (st.cache) h += '<span class="mt f" title="stored food">' + foodIcon('any') + '<b>' + st.cache + '</b></span>';
+    if (st.tuck) h += '<span class="mt t" title="tucked cards"><i class="cardback"></i><b>' + st.tuck + '</b></span>';
     h += '</div>';
   }
   return h + '</div>';
@@ -70,7 +80,7 @@ function render() {
   var vs = UI.view, p = G.pl[vs], cur = PP.sideToAct(G);
   $('#barstat').textContent = '';
   $$('#bd .firing,#bd .landed,#bd .pulse').forEach(function (e) { e.classList.remove('firing', 'landed', 'pulse'); });   // parts are kept when unchanged (setH): clear one-shot effects
-  renderOpps(cur); renderMid(); try { renderSide(); } catch (e) { } renderMat(p, vs); renderDock(p, vs, cur); renderGoalbar(); fitMat();
+  renderOpps(cur); renderMid(); try { renderSide(); } catch (e) { } drawMat(); renderDock(p, vs, cur); renderGoalbar(); fitMat();
   glow(); try { markBest(); } catch (e) { } try { glowOne(); } catch (e) { } try { glowNeed(); } catch (e) { } try { dockToActs(); } catch (e) { } try { bestInView(); } catch (e) { }
   if (UI.pend) [40, 160, 420].forEach(function (ms) { setTimeout(function () { try { if (UI.pend) dockToActs(); } catch (e) { } }, ms); });   // late layout (card art, the chosen card's scroll) must not push Play/Cancel out of the panel
   try { rateStart(); showRate(); } catch (e) { }
@@ -78,6 +88,7 @@ function render() {
   try { coachState(); } catch (e) { }
   // F2: the 250 ms tap guard starts when a question (or a chosen bird) appears, changes or ends; the plain start of your turn is not guarded (its banner is the buffer)
   try { var qk = qKey(); if (qk !== UI.qk) { var was = UI.qk && UI.qk.split('|')[2] !== '-', now = !!(G.q || UI.sel != null || UI.pend || UI.gsDie != null); UI.qk = qk; if (was || now) UI.qT = Date.now(); } } catch (e) { }
+  document.body.classList.toggle('p2', G.pl.length <= 2 && UI.mode !== 'tutfree');
   document.body.classList.toggle('q-egg', !!(G.q && G.q.h === 'egg' && myTurn()));
 }
 // live chapter goal: always visible during a story chapter, with the count and a tick once met
@@ -122,15 +133,15 @@ function renderSide() {
   }).join(''));   // the bonus card is in the dock chip: said once
 }
 function renderMid() {
-  var f = '';
-  for (var i = 0; i < 5; i++) { var d = G.feeder[i]; f += d ? '<button type="button" class="die" data-a="die" data-i="' + i + '" aria-label="' + (d === 'gs' ? 'grub or seed' : d) + ' die">' + foodIcon(d) + '<small>' + (d === 'gs' ? 'either' : d) + '</small></button>' : '<span class="die gone"></span>'; }
+  var f = '', T = UI.pre || G;
+  for (var i = 0; i < 5; i++) { var d = T.feeder[i]; f += d ? '<button type="button" class="die" data-a="die" data-i="' + i + '" aria-label="' + (d === 'gs' ? 'grub or seed' : d) + ' die">' + foodIcon(d) + '<small>' + (d === 'gs' ? 'either' : d) + '</small></button>' : '<span class="die gone"></span>'; }
   setH($('#feeder'), f);
-  setH($('#tray'), G.tray.map(function (id, i) { return id ? '<div class="tcard' + (bonusAdv(G.pl[UI.view], id) ? ' bonadv' : '') + '">' + cardHTML(id, 'tray', null, 'data-a="tray" data-i="' + i + '" role="button" tabindex="0"') + '</div>' : '<div class="tcard"></div>'; }).join(''));
+  setH($('#tray'), T.tray.map(function (id, i) { return id ? '<div class="tcard' + (bonusAdv(G.pl[UI.view], id) ? ' bonadv' : '') + '">' + cardHTML(id, 'tray', null, 'data-a="tray" data-i="' + i + '" role="button" tabindex="0"') + '</div>' : '<div class="tcard"></div>'; }).join(''));
   $('#deckb').innerHTML = '<span>Deck</span><span>' + G.deck.length + '</span>';
 }
-function rowLabel(p, h) {
-  var y = PP.rowYield(p, h), word = h === 0 ? 'food' : h === 1 ? 'eggs' : 'cards', ic = h === 0 ? foodIcon('any') : h === 1 ? eggIcon() : '▤';
-  return '<b class="rn">' + ['Forest', 'Grassland', 'Wetland'][h] + '</b><b>+' + y.n + '</b><span>' + word + '</span>' + (y.bonus ? '<span class="bon">+1 trade</span>' : '');
+function rowLabel(p, h) {   // the printed action at the start of each row
+  var y = PP.rowYield(p, h), word = h === 0 ? 'food' : h === 1 ? (y.n === 1 ? 'egg' : 'eggs') : (y.n === 1 ? 'card' : 'cards');
+  return '<b class="rn">' + ['Forest', 'Grassland', 'Wetland'][h] + '</b><i class="ri" aria-hidden="true">' + actIcon(['food', 'eggs', 'cards'][h]) + '</i><b class="ry">+' + y.n + ' ' + word + '</b>' + (y.bonus ? '<span class="bon">+1 trade</span>' : '');
 }
 function renderMat(p, vs) {
   var h = '';
@@ -140,19 +151,29 @@ function renderMat(p, vs) {
     for (var c = 0; c < 5; c++) {
       var s = p.board[r][c];
       if (s) h += '<div class="slot">' + cardHTML(s.id, 'slot', s, 'data-a="bird" data-h="' + r + '" data-c="' + c + '" role="button" tabindex="0"') + '</div>';
-      else h += '<div class="slot' + (c === p.board[r].length ? ' next' : '') + '" data-a="slot" data-h="' + r + '" data-c="' + c + '">' +   // like a printed mat: egg cost to play here on top, the row's action once this space is the next one below
-        '<span class="ec" title="Egg cost to play a bird here">' + (PP.EGGCOST[c] ? eggIcon() + PP.EGGCOST[c] : 'free') + '</span>' +
-        '<span class="yl" title="Row action when this is your next space">+' + PP.YIELD[r][c] + '<u> ' + (r === 0 ? 'food' : r === 1 ? 'eggs' : 'cards') + '</u>' + (PP.BONUSSP[c] ? ' <i title="optional trade">&#8644;</i>' : '') + '</span></div>';
+      else h += '<div class="slot' + (c === p.board[r].length ? ' next' : '') + '" data-a="slot" data-h="' + r + '" data-c="' + c + '" aria-label="' + esc(slotTip(r, c)) + '">' +   // like a printed mat: the egg cost of the space, and a mark where the row offers a trade; a tap says it in words
+        '<span class="ec">' + (PP.EGGCOST[c] ? '<b>' + PP.EGGCOST[c] + '</b>' + eggIcon() : 'free') + '</span>' +
+        (PP.BONUSSP[c] ? '<span class="yl"><i>&#8644;</i></span>' : '') + '</div>';
     }
     h += '</div>';
   }
   setH($('#mat'), h);
+}
+// the strip above the mat: whose mat this is, its food supply, its action cubes (and your own bonus card)
+function renderSupply(s) {
+  var p = G.pl[s], food = UI.pre ? UI.pre.food[s] : p.food, have = PP.FOODS.filter(function (f) { return food[f]; }), mineS = s === UI.view;
+  $('#foodrow').className = 'n' + have.length + (mineS ? ' me' : '');
+  setH($('#foodrow'), '<span class="fl">' + (mineS && humans().length === 1 ? 'Your mat' : esc(p.name) + "'s mat") + '</span>' +
+    (have.length ? have.map(function (f) { return '<button type="button" class="fd" data-a="fd" data-f="' + f + '" aria-label="' + food[f] + ' ' + f + '">' + foodIcon(f) + '<b data-engine="G.pl[' + s + '].food.' + f + '">' + food[f] + '</b><small>' + f + '</small></button>'; }).join('') : '<span class="fd none">no food yet</span>') +
+    (mineS && p.bonus.length ? '<button type="button" class="fd bon" data-gx="goalsd" aria-label="Your secret bonus card: ' + esc(p.bonus.map(function (id) { return PP.BON[id].n + ', ' + bonusLine(p, id); }).join('; ')) + '">' + bonusChip(p) + '</button>' : '') +
+    (p.auto ? '' : '<button type="button" class="fd cub" data-a="cub" aria-label="' + p.cubes + ' actions left this round">' + cubeSVG() + '<b>' + p.cubes + '</b><small>left</small></button>'));
 }
 function renderDock(p, vs, cur) {
   var Q = G.q, mine = myTurn();
   var who = G.phase === 'over' ? 'Game over' : isHuman(cur) ? (humans().length > 1 ? G.pl[cur].name + "'s turn" : 'Your turn') : G.pl[cur].name + "'s turn";
   // while the last move still animates, the header names whose move it is and who plays next (never "your birds" without a bird power firing)
   if (G.phase !== 'over' && UI.busy && UI.animSeat != null && UI.animSeat !== cur) who = (UI.animSeat === UI.view && humans().length === 1 ? 'Your move' : G.pl[UI.animSeat].name + "'s move") + ' \u00b7 ' + (isHuman(cur) && humans().length === 1 ? 'you' : G.pl[cur].name) + ' next';
+  if (UI.show != null) who = G.pl[UI.show].name + "'s turn";
   $('#dt').textContent = who;
   setH($('#trk'), trackerHTML());
   var wb = $('#whatbtn'); if (wb) wb.hidden = !(hintsOn() && UI.mode !== 'tutfree' && mine && !Q);
@@ -165,10 +186,7 @@ function renderDock(p, vs, cur) {
   document.body.classList.toggle('picking', !!(mine && !Q && (UI.pickBird || UI.sel != null)));
   $('#prompt').textContent = promptText(mine);
   document.body.classList.toggle('confirming', !!(mine && UI.pend));   // the confirm's hint rides inside #acts (in flow, above Play/Cancel), never as the sticky line over them
-  setH($('#acts'), mine ? (idle ? act4HTML() : actsHTML()) : '');
-  var have = PP.FOODS.filter(function (f) { return p.food[f]; });
-  setH($('#foodrow'), '<span class="fl">Your food</span>' + (have.length ? have.map(function (f) { return '<span class="fd" aria-label="' + f + ' ' + p.food[f] + '">' + foodIcon(f) + '<b data-engine="G.pl[' + vs + '].food.' + f + '">' + p.food[f] + '</b><small>' + f + '</small></span>'; }).join('') : '<span class="fd none">none yet</span>') +
-    (p.bonus.length ? '<button type="button" class="fd bon" data-gx="goalsd" aria-label="Your secret bonus card: ' + esc(p.bonus.map(function (id) { return PP.BON[id].n + ', ' + bonusLine(p, id); }).join('; ')) + '">' + bonusChip(p) + '</button>' : ''));
+  setH($('#acts'), mine ? (idle ? act4HTML() : actsHTML()) : Q && UI.busy && UI.show == null && cur === UI.view && isHuman(cur) ? actsHTML() : UI.show != null && UI.mode !== 'tutfree' ? '<button type="button" class="btn" data-a="skiprv">Skip to my turn</button>' : '');
   var ok = {}; if (mine && (!Q || Q.h === 'play2')) PP.playable(G, vs, Q && Q.h === 'play2' ? Q.d.hab : null).forEach(function (x) { ok[x.i] = 1; });
   var hm = mine && !Q && bestOn() && UI.pickBird && UI.sel == null ? hintMove() : null, bp = hm && hm.t === 'play' ? { i: hm.i } : null;   // Best on a hand card only once you chose Play a bird
   var tuckQ = mine && Q && (Q.h === 'pwTuck' || Q.h === 'bonus');
@@ -212,7 +230,7 @@ function promptText(mine) {
   var Q = G.q;
   if (UI.pend) return 'Tap Play to place ' + B[G.pl[UI.view].hand[UI.pend.i]].n + '.';
   if (UI.gsDie != null) return 'Grub or seed?';
-  if (!Q) return UI.sel != null ? 'Tap the marked space on your board.' : UI.pickBird ? 'Pick a bird below.' : 'Choose one action:';
+  if (!Q) return UI.sel != null ? 'Tap the marked space on your board.' : UI.pickBird ? 'Pick a bird below.' : 'Your turn: choose one action.';
   var n = Q.d && Q.d.n;
   switch (Q.h) {
     case 'die': return 'Tap a food die in the feeder to take it (' + n + ' left).';
@@ -257,7 +275,7 @@ function bonusLine(p, id) {
   var nx = null; bc.sc.forEach(function (t) { if (!nx && sc.n < t[0]) nx = t; });
   return sc.n + (nx ? ' of ' + nx[0] : '') + ' counted \u00b7 ' + sc.pts + ' pts now' + (nx ? ', ' + nx[1] + ' pts at ' + nx[0] : ', top tier');
 }
-function bonusChip(p) { return p.bonus.map(function (id) { var bc = PP.BON[id], sc = PP.bonusScore(p, id); return '&#9733; <span class="bcn">' + esc(bc.n) + ' </span>' + sc.n + (typeof bc.sc === 'string' ? '' : '/' + (bc.sc.filter(function (t) { return sc.n < t[0]; })[0] || bc.sc[bc.sc.length - 1])[0]) + '<span class="bcp"> \u00b7 ' + sc.pts + ' pts</span>'; }).join(' ; '); }
+function bonusChip(p) { return '&#9733; <span class="bcs">Bonus </span>' + p.bonus.map(function (id) { var bc = PP.BON[id], sc = PP.bonusScore(p, id); return '<span class="bcn">' + esc(bc.n) + ' </span>' + sc.n + (typeof bc.sc === 'string' ? '' : '/' + (bc.sc.filter(function (t) { return sc.n < t[0]; })[0] || bc.sc[bc.sc.length - 1])[0]) + '<span class="bcp"> \u00b7 ' + sc.pts + ' pts</span>'; }).join(' \u00b7 '); }
 // would this bird (card id, in hand or tray) move one of my bonus cards forward?
 function bonusAdv(p, bid) { var out = null; p.bonus.forEach(function (id) { if (!out && PP.bonusHit(id, B[bid], null)) out = PP.BON[id].n; }); return out; }
 function bonusTiers(bc) { return typeof bc.sc === 'string' ? bc.sc + ' point' + (bc.sc === '1' ? '' : 's') + ' each' : bc.sc.map(function (t) { return t[0] + '+: ' + t[1] + ' pts'; }).join(', '); }
@@ -299,19 +317,22 @@ function glowNeed() {
   els = els.filter(Boolean); els.forEach(function (e) { e.classList.add('need'); });
   if (els[0] && (UI.pickBird || UI.pend)) { try { els[0].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } }
 }
-var ROWMIN = 52;   // a habitat row never gets shorter than this on a phone (birds, egg chips and 44 px taps stay readable)
+function rowMin() { return window.innerHeight <= 600 ? 44 : 52; }   // a habitat row never gets shorter than this on a phone (birds, egg chips and 44 px taps stay readable)
 function fitDock() {   // phones: the panel gets only the height the board leaves after 3 full rows; the panel scrolls instead of the rows shrinking
   var m = $('#mat'), de = document.documentElement; if (!m) return;
   if (window.innerWidth >= 1000 || window.innerWidth > window.innerHeight) { de.style.removeProperty('--gx-sheet-h'); return; }
-  var top = m.getBoundingClientRect().top + (window.scrollY || 0), room = Math.floor(window.innerHeight - top - 3 * ROWMIN - 14);
-  var H = window.innerHeight, def = H > 700 ? .57 * H - 144 : .45 * H;   // never taller than the head.html default for this height
+  var top = m.getBoundingClientRect().top + (window.scrollY || 0), room = Math.floor(window.innerHeight - top - 3 * rowMin() - 14);
+  var H = window.innerHeight, guided = UI.mode === 'tutfree' || UI.mode === 'tutorial', def = guided ? (H > 700 ? .57 * H - 144 : H > 600 ? .45 * H : 200) : H > 600 ? Math.max(202, .28 * H) : 190;   // one height for the whole game: the board never jumps between steps
   de.style.setProperty('--gx-sheet-h', Math.floor(Math.max(144, Math.min(room, def))) + 'px');
 }
 window.addEventListener('resize', function () { try { fitMat(); } catch (e) { } });
 function fitMat() {   // slots keep a card-like shape: width from the row height, never wider than the screen allows
-  var m = $('#mat'); if (!m) return; fitDock(); if (!m.clientHeight) return;
-  var rh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rh')) || 64, rowH = (m.clientHeight - 8) / 3, w = (m.clientWidth - rh - 30) / 5;
-  m.style.setProperty('--sw', Math.max(44, Math.floor(Math.min(w, rowH * .78))) + 'px');
+  var m = $('#mat'); if (!m) return;
+  var fr = $('#foodrow'), land = window.innerWidth < 1000 && window.innerWidth > window.innerHeight, hostF = land ? $('#dockbody') : $('#bd'); if (fr && fr.parentNode !== hostF) hostF.insertBefore(fr, land ? $('#rate') : m);   // landscape phones have no height for the strip above the mat
+  fitDock(); if (!m.clientHeight) return;
+  var rh = parseFloat(getComputedStyle(m).getPropertyValue('--rh')) || 64, rowH = (m.clientHeight - 16) / 3, w = (m.clientWidth - rh - 30) / 5;
+  m.classList.toggle('low', rowH < 72);   // short rows drop the picture mark and keep the words
+  m.style.setProperty('--sw', Math.max(44, Math.floor(Math.min(w, Math.max(64, rowH * .95)))) + 'px');
 }
 // big card view (tap to inspect): the same readable card, larger, plus nest and egg facts
 function showCard(id, st, extra) { hideHelp();

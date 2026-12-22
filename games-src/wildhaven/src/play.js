@@ -548,7 +548,7 @@ var WHP = (function () {
     sfx('coin'); setTimeout(function () { sfx('coin'); }, 500);
     aiPause = Date.now() + 864e5;
   }
-  var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0;   // director: a rival turn is <= 6 shots and <= 10 s
+  var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0, aiAct = '';   // director: every rival step stays in view >= 1.2 s; a long turn shortens its later steps, it never hides one
   function runAI() {
     clearTimeout(timer);
     if (!G) return;
@@ -559,21 +559,23 @@ var WHP = (function () {
     humanLast = false;
     if (WHP.hold && WHP.hold()) { render(); return; }
     var s = t.seat, n0 = G.log.length, b0 = snap(G, H);
-    var mv = WHAI.choose(G, G.seats[s].ai), k0 = brkSnap(); WH.apply(G, mv);
+    var mv = WHAI.choose(G, G.seats[s].ai), k0 = brkSnap(), str = mv.t === 'act' ? G.pl[s].slots.indexOf(mv.a) + 1 + (mv.x || 0) : 0; WH.apply(G, mv);
+    if (mv.t === 'act' || mv.t === 'xtok') aiAct = mv.a;
     pops(b0, snap(G, H)); breakCard(k0);
     if (G.over) { aiWait = null; hideBanner(); render(); showEnd(); return; }
     var ents = aiCarryE.concat(G.log.slice(n0)); aiCarryE = [];
     var lines = aiCarry.concat(G.log.slice(n0).map(function (e) { return WHR.logLine(G, e); })); aiCarry = [];
     if (!lines.length || t.k === 'keep') { timer = setTimeout(runAI, 0); return; }
-    if (mv.t === 'act' && top() && top().seat === s && !G.over) { aiCarry = lines.map(function (l) { return l.replace(/^(\S+ )uses /, '$1uses '); }); aiCarryE = ents; timer = setTimeout(runAI, 0); return; }   // the action pick rides on its result: one stop per rival action
+    var pick = mv.t === 'act' && table() && !turbo() && !skipAI && !aiShots;   // the card the rival picks is its own step, then comes the result
+    if (mv.t === 'act' && !pick && top() && top().seat === s && !G.over) { aiCarry = lines.map(function (l) { return l.replace(/^(\S+ )uses /, '$1uses '); }); aiCarryE = ents; timer = setTimeout(runAI, 0); return; }   // the action pick rides on its result: one stop per rival action
     var cells = mv.cells || (mv.t === 'animal' && G.pl[s].bld[mv.home] ? G.pl[s].bld[mv.home].cells : []);
     sfx('ai');
-    aiWait = { seat: s, who: seatName(s), text: window.WHD ? WHD.narrate(G, seatName(s), ents, lines) : lines.slice(0, 3).join('. '), plain: !!window.WHD, cells: cells, go: function () { aiWait = null; hideBanner(); runAI(); } };
+    aiWait = { seat: s, who: seatName(s), text: pick ? seatName(s) + ' plays ' + WHR.actName(mv.a) + ', strength ' + str + '.' : window.WHD ? WHD.narrate(G, seatName(s), ents, lines) : lines.slice(0, 3).join('. '), plain: !!window.WHD, cells: cells, go: function () { aiWait = null; hideBanner(); runAI(); } };
     showBanner(aiWait);
     save();
     render();
     var sp = speed(); if (opts.lesson && (sp === 'tap' || sp === 'fast')) sp = 'normal';   // lessons: the rival never asks for a pointless tap
-    if (table() && !turbo() && !skipAI) { if (!aiT0) aiT0 = Date.now(); aiShots++; var ms = WHT.shotMs ? WHT.shotMs(mv) : WHT.aiDelay(); if (aiShots > 6 || Date.now() - aiT0 + ms > 10000) ms = 0; timer = setTimeout(aiWait.go, ms); return; }
+    if (table() && !turbo() && !skipAI) { if (!aiT0) aiT0 = Date.now(); aiShots++; var ms = WHT.shotMs ? WHT.shotMs(mv) : WHT.aiDelay(); if (ms && (aiShots > 4 || Date.now() - aiT0 + ms > 9000)) ms = 1200; timer = setTimeout(aiWait.go, ms); return; }
     if (turbo() || sp === 'instant' || skipAI) timer = setTimeout(aiWait.go, 0);
     else if (sp === 'slow') timer = setTimeout(aiWait.go, 2200);
     else if (sp === 'fast') timer = setTimeout(aiWait.go, 1200);
@@ -881,7 +883,7 @@ var WHP = (function () {
   return {
     tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
-    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '' }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
+    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '' }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };
 })();

@@ -45,7 +45,7 @@ function opText(op){const [k,a,b,c]=op;const pl=(n,s)=>`${n} ${s}${n===1?'':'s'}
   case 'strangeDisease':return 'a fever: 2 wounds per castaway land tonight';case 'loseDrawnTreasures':return 'treasures drawn now are lost';case 'reshuffleSelf':return 'shuffle this card back';
   case 'pileWood':return `put ${a} wood straight onto the signal pile`;case 'unfog':return `remove up to ${a} fog`;
   default:return k}}
-function opsText(list){if(!list||!list.length)return '';const t=list.map(opText).join('; ');return t.charAt(0).toUpperCase()+t.slice(1)+'.'}
+function opsText(list){if(!list||!list.length)return '';const t=list.map(opText).join('; ');return (t.charAt(0).toUpperCase()+t.slice(1)+'.').replace(/\beveryone (take|lose|gain|spend)\b/gi,'$&s')}
 function reqText(r){if(!r)return '';const one=o=>[...(o.items||[]).map(x=>(INVENTIONS[x]||{}).n||x),o.weapon?`weapon ${o.weapon}`:'',...Object.entries(o.res||{}).map(([k,n])=>`${n} ${RNAME[k]}`)].filter(Boolean).join(' + ');return r.alt?r.alt.map(one).join(' or '):one(r)}
 // full text of any card, for the card list and tooltips
 function cardText(c){const o=[];

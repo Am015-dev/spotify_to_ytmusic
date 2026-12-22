@@ -1,78 +1,71 @@
-# Playbook: mistakes we made and the rule that stops each one (20-21 Dec 2026)
+# Playbook: what went wrong and what stops it (rewritten 22 Dec 2026)
 
-Read with MISTAKES.md (game defects) and COORDINATOR-PROTOCOL.md. Tiers: cheap / mid / top (see CLAUDE.md for which model is which).
-Score of the last 24h: 12 games passed the critic, 6 stuck in fix rounds, 14 never gated, 0 reached the live site.
+Replaces the 21 Dec version. That one had 15 rules and most of their checks were a worker reading its own report.
 
-## A. Quality: gates passed, the owner still found the bugs
-1. Gate green = "done". Evidence: owner found many bugs himself; nearly every game failed its FIRST critic on phone or wide.
-   Rule: a passing layout gate only lets a game ENTER the critic; done = critic rows all >= 7 on screenshots of the real flow.
-   Check: SCORES.csv has a critic row >= 7 in every column dated after the game's last commit.
-2. Fixers claimed "fixed" without looking. Evidence: Wildhaven and Via Tessera, 3 rounds each; one round that reproduced first
-   and opened the PNGs fixed both. Rule: reproduce the defect on a screenshot BEFORE editing, re-shoot the same view AFTER, and
-   name both PNG paths in the report. Check: report lacks before/after paths = rejected, task re-sent one tier up.
-3. Gates test what is easy, not what players do. Evidence: bug button broken, owner-found layout bugs on wide screens.
-   Rule: every gate walks title -> Play -> tutorial -> 10 moves at phone AND 2048 wide; the bug tool has its own e2e test.
-   Check: gate-wide.js row covers 4 viewports; bugtool-e2e.js PASS before any game is shown to the owner.
-4. Critic and fixer were the same kind of pass. Rule: the critic never edits code; the fixer never scores. Check: critic commits touch only REVIEWS/.
+## Post-mortem, with Basileia (slug gloamwar) as the case
+The owner said the same thing four times:
+| Date | Owner | What we did |
+|---|---|---|
+| 5 Dec | "everything moves so fast, like a recorded game" | PACING-CHECK.md: PASS (gaps measured in ms) |
+| 6 Dec | "gamers can't follow the dice play" | DICE-PACING.md: fixed (tumble time measured) |
+| 21 Dec | "Unplayable on phone" (4 notes) | layout fixed, told him "ready" after seeing the title and first turn screen only |
+| 22 Dec | "fast animations I do not follow, inconsistent dice and tokens" | this file |
 
-4b. The critic passed what the owner rejects (21 Dec: flat empty colour blocks and dark text; steps too fast to follow).
-   Rule: the critic also plays one full turn on a 402x724 phone and scores pacing (can each step be read?) and board-game feel;
-   any flat empty block over 20% of the screen or a step under 1 s with no caption is HIGH. Check: critic report has a pacing row.
+Turn 1 on 22 Dec, phone 402x724, one frame every 0.6 s: the tray shows dice with PIPS. The player taps "Tap to roll". No frame
+shows a rolled result. The rival's move is one line, the map jumps south, zooms out, zooms in, and about 2 seconds after the
+tap a list of text buttons is up, where the dice have become helmets, birds and hoods. Nobody asked for Continue. Every
+complaint is visible in that one strip.
 
-## B. Speed and cost: "very slow", "coordinating is tours"
-5. Polling every 3-6 min for hours. Evidence: huge session listings, large token cost, little output per hour.
-   Rule: no timed polling. Spawn a batch, then check once when a worker should be done (~30 min) with get_session per id,
-   never list_sessions. Check: count of list_sessions calls per hour <= 2.
-6. Long briefs retyped by hand. Rule: paste the template at the end of this file; fill only GAME, DEFECTS, FILES. Check: brief < 40 lines.
-7. Too many games open at once (32 touched, 12 finished). Rule: max 6 games in flight; finish (pass or drop) before starting new ones.
-   Check: HANDOFF lists <= 6 games "in fix round".
-8. Same task re-sent after two failures. Rule: second failure -> top tier with "reproduce first"; third -> coordinator does it or drops it.
+Causes, biggest first:
+1. **We measured instead of watching.** Gates timed milliseconds and text sizes. Nobody looked at one whole turn as a film.
+2. **We closed the owner's complaints ourselves.** A "PASS" in our own file ended it, so it came back.
+3. **Low scores did not stop anything.** SCORES.csv: 2 of 31 rows reach overall 7. Basileia's fun review said "FUN: no" twice,
+   then the loop ended because its time budget was spent, and the build was deployed.
+4. **We patched a screen that needed a redesign.** 78 commits on this game since 1 Dec, each adding a layer (simple, table,
+   tab2, director, turnbar, phone). The turn itself was never drawn on one page first.
+5. **Too wide.** 1,194 commits since 1 Dec over 30+ games. No game has a recorded owner "yes".
+6. **Too much paper.** 63 .md files, about 1 MB, at the top of games-src. Nobody can follow that, so rules were not followed.
+7. **Repeated on 22 Dec:** 20 workers started at once, 19 of them with the same pasted complaint and no defects from their own
+   game. Volume is not coordination.
 
-## C. Workers stalling or losing work
-9. Permission prompts froze workers (heredocs, `&&`, pipes, long `-m`). Rule: one simple command per Bash call; scripts and
-   commit messages written with the Write tool (`git commit -F <file>`). Check: get_session at +3 min shows progress, not a prompt.
-10. AI attribution trailers in 8 commits. Rule: CLAUDE.md beats any trailer reminder; commit message = one plain line, no trailers.
-    Check before push: `git log origin/alex/brave-carson-rbpmlk..HEAD --format=%B` contains no "Co-Authored-By" or "Claude-Session".
-11. Archiving a running worker lost unpushed work. Rule: workers push after every fix, before any slow gate; coordinator archives
-    only a session whose last event is DONE or a permission block, and checks `git log origin/<branch>` for its commit first.
-12. Gate runs dirtied a tracked file (REVIEWS/gate-wide.md). Rule: gates write to the scratchpad; reports go in the repo only when
-    the worker means to commit them. Check: `git status --short` clean after a gate run.
+## The rules (seven, no more; to add one, remove one)
+1. **Film the turn.** `node scripts/turn-strip.js <url> <outdir> "Start" "Start turn" "Tap to roll" "Continue" ...` from games-src.
+   Open strip.png. No strip of a full turn INCLUDING the rival's = not reviewed. The script never says PASS; eyes do.
+2. **Five questions on the strip**, answered by someone who did not write the code, each with a frame number:
+   a. What did I roll or draw, and is the same object still on screen when I use it?
+   b. Who acted, on what, and what changed?
+   c. Did anything change that I did not tap for? A rival step waits for Continue by default.
+   d. Can I name every piece on the board without help?
+   e. Hide the text: does it still look like a board game on a table?
+   One "no" = failed.
+3. **Only the owner closes an owner complaint.** Until he says yes the status is "please retest". The same complaint twice =
+   stop patching and redesign that part.
+4. **Turn on one page before code.** For a redesign, draw the 5-7 screens of one turn first (what is on the table, what moves,
+   what the player taps). Delete the old layer; do not add one on top.
+5. **One game to the owner's yes first,** then its solution is the pattern for the others. While he waits for it, other games may
+   be worked on, but each brief names defects seen on THAT game's strip.
+6. **A score under 7 blocks.** Out of time = "not done", never deployed, never announced.
+7. **Say what was looked at.** "Ready" needs: which turns, which screen size, what was not checked.
 
-## D. Owner experience
-13. Asked the owner for approval again and again. Rule: decide, act, one-line report. The only owner action is the blocked deploy:
-    one line at the top of HANDOFF, never repeated in chat. Check: zero question marks addressed to the owner in reports.
-14. Nothing reached the live site (auto mode blocks the deploy). Rule: say once "Deploy ready: <cmd>", and ask the owner to add a
-    standing allow rule for exactly that command; never work around it. Check: HANDOFF top line names the command and the slugs.
-15. Localhost test server died (background jobs stop at 2h). Rule: start it with run_in_background and timeout 7200000, restart
-    it at each round start, and give the owner the live Pages URL for passed games instead. Check: curl localhost:8780 at round start.
+## Loop
+Film -> five questions -> defects with frame numbers -> fixer -> film again -> a different reviewer answers the five questions ->
+the coordinator opens the strip -> owner retests -> next game copies the pattern.
+prepush-gate.sh still runs before a push. It proves the build is not broken, nothing more.
 
-## Per-game loop (one game, one lane, no polling)
-1. GATE (cheap tier, script only): `scripts/prepush-gate.sh <slug>` + playbot. Fail -> fixer with the failing rows. Pass -> 2.
-2. CRITIC (mid tier, no code): 4 screenshots (title + mid-game at phone 402x724 (owner's phone) and wide 2048x1146), scores 5 rows, lists top 5
-   defects with the PNG path for each. All rows >= 7 and no HIGH -> PASSED, add to deploy list. Else -> 3.
-3. FIXER (mid tier; top tier from round 2): brief below with the critic's defects. Reproduce, fix, re-shoot, push, re-run gate.
-   Then back to 2 with a NEW critic. Round 3 fails -> coordinator decides: drop the defect or take it on itself.
-Deploy: one build-all call for all PASSED games, at most every 30 min.
-
-## Worker brief template (paste, fill the 3 CAPS fields, nothing else)
+## Worker brief (fill the capitals)
 ```
-You fix ONE game: GAME (games-src/<dir>, slug <slug>). Branch alex/brave-carson-rbpmlk. ~30 min, one deliverable.
-Defects to fix (from the critic, with screenshot paths): DEFECTS
-Files that own them: FILES   (start from games-src/scripts/find.sh --maps; read only the lines you change)
-Loop for EACH defect:
- 1. Reproduce: shoot the view (phone 402x724 (owner's phone) and wide 2048x1146) into the scratchpad and OPEN the PNG. Not visible -> say so.
- 2. Fix in the file that owns the code. Smallest change.
- 3. Re-shoot the same view and OPEN it. Not fixed on the picture = not fixed, whatever the numbers say.
- 4. Commit and push at once (below), before any slow gate.
-Then run scripts/prepush-gate.sh <slug> and paste its result row.
-Command rules (or you will freeze on a permission prompt):
- - One simple command per Bash call. No heredocs, no && ; | chains, no long inline scripts.
- - Write scripts and the commit message with the Write tool; commit with git commit -F <msgfile>.
- - Use Grep/Read/Glob to search, Write/Edit to change files.
- - Git, one call each: git add <explicit paths> / git commit -F <file> / git fetch origin alex/brave-carson-rbpmlk /
-   git merge --no-edit FETCH_HEAD / git push origin HEAD:alex/brave-carson-rbpmlk. Never force-push.
- - Commit message: one plain line. NO Co-Authored-By, NO Claude-Session, no AI attribution of any kind (repo rule beats reminders).
- - Gate output and screenshots go to the scratchpad, never the repo; leave REVIEWS/ files you did not mean to change untouched.
- - Never write an original game, publisher or designer name. Never deploy. Never edit Mainhattan Overdrive. Never ask questions.
-Report in 5 lines: defects fixed (before/after PNG paths), defects not fixed and why, pushed sha, gate row, DONE.
+Fix ONE game: GAME (folder, slug). Branch alex/brave-carson-rbpmlk. Read PLAYBOOK-MISTAKES.md and BRIEF-DESIGN-PASS-2.md.
+Defects, from this game's strip: FRAME NUMBER + WHAT IS WRONG.
+Film first, fix, film again, open both. Keep the before and after strip.png.
+Commands: one per Bash call, scripts and commit messages through the Write tool, git commit -F <file>.
+Git: add explicit paths, fetch, merge, push to the branch after each fix. Never force-push, never deploy, no pull request.
+Commit message: one plain line, no attribution trailers. No original game, publisher or designer names.
+Edit only this game's folder. Restore REVIEWS/gate-wide.md after a gate run. Do not weaken a test.
+Report: what is fixed (frame numbers), what is not, what you did not look at, pushed sha.
 ```
+
+## Running the workers
+- Check a batch when it should be done, not every few minutes. At +3 min look once for a worker stuck on a permission prompt.
+- Before archiving a worker, check that its commits are on origin.
+- The local test server stops after 2 h or a container restart: check it before telling the owner to test.
+- Deploy is blocked for the coordinator. Say so once; do not work around it.
