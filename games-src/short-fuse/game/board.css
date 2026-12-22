@@ -251,3 +251,8 @@ html.short #tb #tray{gap:3px;padding:3px 4px}html.short #tb #tray .chip{padding:
  .x-dialGrid .xp{padding:1px}.x-dialGrid .xb{width:21px;height:20px;line-height:17px}.x-dialGrid .xp>span{gap:1px}.x-dialGrid em{line-height:14px}
  #tb #gear .jc.xs.x-linkMap{height:100px}#tb #gear .jc.xs.x-linkMap.ask{height:150px}.x-linkMap .xp:not(.glow){padding:1px}.x-linkMap .xb{width:20px;height:20px;line-height:17px}}
 button.xcup{font-family:var(--fb);border:2px solid #e8681c;border-radius:8px;padding:0 8px;color:#1d1712}.x-linkMap .xcups{background:#fbf6e6;border-radius:8px}
+/* 71: the hearts */
+.hrt{position:absolute;z-index:5;left:-12px;top:-14px;width:28px;height:28px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));pointer-events:none}.hrt svg{width:100%;height:100%}
+#tb.gut .stand.two .hrt,#tb.zm .stand.two .hrt{left:-27px;top:-4px}#tb.gut .stand.two:has(.hrt) .stl{display:none}#tb:not(.gut):not(.zm) .stand.two:has(.hrt) .stl{left:26px}
+#crew.zm .sg.cmp .hrt{width:18px;height:18px;left:-8px;top:-8px}.xyr{min-width:84px;text-align:center;font:800 16px/46px var(--fb);color:#3a2208}
+@media (min-width:1500px) and (min-height:850px){.hrt{width:44px;height:44px;left:-24px;top:-22px}}

@@ -199,7 +199,7 @@ var WHP = (function () {
         multi(km, left, 'keep', function (n) { return n === 1 ? 'Keep this one' : 'Keep these ' + n; });
         P.prompt = 'Pick ' + left + ' cards to keep';
         var np = (U.picks || []).length, fs = U.sug && U.sug === (U.picks || []).join() ? firstIn(U.picks).slice(0, narrow() ? 1 : 2) : [];
-        P.keepWhy = fs.length ? 'Marked: ' + fs.map(function (c) { return WHR.nm(c); }).join(' and ') + ' can move in first' : 'Keep ' + left + ' of these ' + km.length + ' cards' + (np ? ': ' + np + ' picked' : '');
+        P.keepWhy = fs.length ? 'Marked: ' + fs.map(function (c) { return WHR.nm(c); }).join(' and ') + ' can move in first' : np ? np + ' of ' + left + ' picked' + (np === left ? ': tap Keep' : ': tap ' + (left - np) + ' more hand card' + (left - np > 1 ? 's' : '')) : 'Tap ' + left + ' of your ' + km.length + ' hand cards to keep';
         if (!G.scn) P.alt.push({ label: 'Suggest', fn: function () { U.picks = suggestKeep(left) || []; U.sug = U.picks.join(); sfx('select'); render(); } });   // advice only when asked; the row keeps its place, so the map keeps its size
         P.sub = 'Tap to pick, tap again to put back.';
       }
@@ -859,7 +859,7 @@ var WHP = (function () {
     var sl = el('p', 'wh-solo', SOLO), three = seg('Solo', [[0, 'One game'], [1, '3 in a row']], quick.three || 0, function (v) { quick.three = v; }), att = seg('Attack cards', [[0, 'As printed'], [1, 'Friendly']], quick.friendly || 0, function (v) { quick.friendly = v; });
     att.title = 'Friendly: cards that attack other zoos have their solo effect instead'; three.title = 'Used cards, maps and bonus tiles stay out of the next game; all three scores together must reach 0';
     var who1 = function () { sl.hidden = three.hidden = quick.n !== 0; att.hidden = quick.n === 0; }; who1();
-    op.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; who1(); }));
+    op.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; who1(); if (quick.how === 'row') cards(); }));
     op.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
     op.appendChild(sl); op.appendChild(three); op.appendChild(att);
     // the zoo map: dealt two and keep one (the real setup), any of the ten, or the first-game map for everybody
@@ -867,8 +867,18 @@ var WHP = (function () {
     if (!quick.how) { quick.how = 'first'; try { if (localStorage.getItem('wh-played')) quick.how = 'deal'; } catch (e) { } }   // the book: the basic map for a first game, then two are dealt
     if (!quick.deal || ch) quick.deal = shuffled(ch ? ADV.filter(function (m) { return ch.maps.indexOf(m) < 0; }) : ADV).slice(0, 2);
     var mw = el('div', 'wh-mappick'), box = el('div', 'wh-mapcards');
+    var row = null, note = el('p', 'wh-solo');   // players + 1 maps on the table: whoever plays last picks first
+    var layRow = function () {
+      var n = quick.n + 1, first = quick.len ? 0 : Math.floor(Math.random() * n), left = shuffled(ADV).slice(0, n + 1), order = WH.mapOrder(n, first), said = [];
+      row = { first: first, maps: [], left: left, after: order.slice(order.indexOf(0) + 1) };
+      order.slice(0, order.indexOf(0)).forEach(function (s) { row.maps[s] = left.splice(Math.floor(Math.random() * left.length), 1)[0]; said.push(RIVALS[s - 1] + ' took ' + WHR.mapInfo(row.maps[s]).name); });
+      note.textContent = (said.length ? said.join('. ') + '. ' : 'You play last, so you pick first. ') + 'Tap your map.';
+    };
     var cards = function () {
-      var ids = quick.how === 'deal' ? quick.deal : quick.how === 'pick' ? ALL : ['A'];
+      if (quick.how === 'row' && !quick.n) quick.how = 'deal';
+      if (quick.how === 'row') { if (!row || row.n !== quick.n || row.len !== quick.len) { layRow(); row.n = quick.n; row.len = quick.len; } } else row = null;
+      note.hidden = !row;
+      var ids = row ? row.left : quick.how === 'deal' ? quick.deal : quick.how === 'pick' ? ALL : ['A'];
       if (ids.indexOf(quick.map) < 0) quick.map = ids[0];
       box.innerHTML = ''; box.className = 'wh-mapcards wh-mc-' + quick.how;
       ids.forEach(function (id) {
@@ -879,12 +889,13 @@ var WHP = (function () {
         box.appendChild(b);
       });
     };
-    op.appendChild(seg('Zoo map', [['first', 'Basic'], ['deal', 'Deal two'], ['pick', 'All ten']], quick.how, function (v) { quick.how = v; cards(); }));
-    mw.appendChild(box); cards(); w.appendChild(mw);
-    op.appendChild(seg('Length', [[0, 'Full game'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; }));
+    op.appendChild(seg('Zoo map', [['first', 'Basic'], ['deal', 'Deal two'], ['row', 'Shared row'], ['pick', 'All ten']], quick.how, function (v) { quick.how = v; cards(); }));
+    mw.appendChild(note); mw.appendChild(box); cards(); w.appendChild(mw);
+    op.appendChild(seg('Length', [[0, 'Full game'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; if (row) cards(); }));
     op.appendChild(el('p', 'wh-solo', 'Full game: it ends when somebody\'s appeal and conservation markers meet. 18 rounds is a short house rule.'));
     var qb = el('button', 'wh-primary', ch ? 'Start game ' + ch.game + ' of 3' : 'Start game'); qb.id = 'wh-qstart'; qb.type = 'button';
-    qb.onclick = function () { var cg = quick.n || !(ch || quick.three) ? null : { game: ch ? ch.game : 1, total: ch ? ch.total : 0, maps: (ch ? ch.maps : []).concat(quick.how === 'deal' ? quick.deal : [quick.map]), box: ch ? ch.box : null }; try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } newGame({ chal: cg, friendly: quick.n && quick.friendly, first: quick.len ? 0 : 'random', rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0, maps: dealMaps(quick.map, quick.n) }); };
+    qb.onclick = function () { var cg = quick.n || !(ch || quick.three) ? null : { game: ch ? ch.game : 1, total: ch ? ch.total : 0, maps: (ch ? ch.maps : []).concat(quick.how === 'deal' ? quick.deal : [quick.map]), box: ch ? ch.box : null }; try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } if (row) { row.maps[0] = quick.map; var rest = row.left.filter(function (m) { return m !== quick.map; }); row.after.forEach(function (s) { row.maps[s] = rest.splice(Math.floor(Math.random() * rest.length), 1)[0]; }); }
+      newGame({ chal: cg, friendly: quick.n && quick.friendly, first: row ? row.first : quick.len ? 0 : 'random', rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0, maps: row ? row.maps : dealMaps(quick.map, quick.n) }); };
     w.appendChild(qb);
     openWin(ch ? 'Solo challenge, game ' + ch.game + ' of 3' : 'New game', w, true);
   }
