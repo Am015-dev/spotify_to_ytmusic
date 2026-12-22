@@ -274,7 +274,8 @@ playEvents = function (evs, byAI) {
   if (SIMPLE.active()) evs.forEach(function (e) {
     if (e.k === 'round') SIMPLE.onRound(e);
     if (e.k === 'hunt' && e.rolls && e.rolls.length && !SIMPLE.pending) { SIMPLE.hunt = { e: e, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }
-    if (e.k === 'tile' && SIMPLE.hunt && SIMPLE.pending === 'hunt') { SIMPLE.hunt.dmg = e.dmg; SIMPLE.hunt.tile = tileName(e.t); }
+    if (e.k === 'tile' && e.why === 'road' && !SIMPLE.pending && !(window.FG && FG.on())) { SIMPLE.hunt = { e: { k: 'hunt', rolls: [], need: 0, hits: 1, road: 1 }, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }   // the Furnace Road: a tile at every step, no dice
+    if (e.k === 'tile' && SIMPLE.hunt && SIMPLE.pending === 'hunt') { SIMPLE.hunt.dmg = e.dmg; SIMPLE.hunt.tile = tileName(e.t); SIMPLE.hunt.t = e.t; SIMPLE.hunt.bag = [G.pool.length + 1, G.pool.concat([e.t]).filter(function (x) { return x.v === 3; }).length]; }
   });
   return _gwPlay(evs, byAI);
 };
@@ -336,7 +337,7 @@ SIMPLE.hero = function () {
   for (var i = 0; i < t.n; i++) pips += '<i class="sp' + (i < t.w ? ' on' : '') + (i === t.gate ? ' gate' : '') + (i >= t.gate ? ' road' : '') + '"></i>';
   var lan = '<b class="slan" style="left:calc(12px + (100% - 32px) * ' + (t.w / t.n).toFixed(3) + ')">' + ico('lantern', '#2a1a05', 18) + '</b>';
   var tn = G.F.taint, tm = ''; for (var j = 0; j < TAINT_MAX; j++) tm += '<i class="' + (j < tn ? 'on' : '') + '"></i>';
-  var lim = G.scn && G.scn.lim ? ' of ' + G.scn.lim : !G.scn && window.TURN_LIMIT ? ' of ' + TURN_LIMIT : '';
+  var lim = G.scn && G.scn.lim ? ' of ' + G.scn.lim : !G.scn && !G.war && window.TURN_LIMIT ? ' of ' + TURN_LIMIT : '';
   return '<div class="shr"><div class="strk" aria-label="Relic ' + t.w + ' of ' + t.n + ' steps to the Furnace"><span class="stl">' + NAMES.tracks.road + '</span><div class="spath">' + pips + lan + '<em class="skiln">' + ico('volcano', '#7a1c10', 16) + '</em></div></div>'
     + '<div class="stnt" aria-label="Corruption ' + tn + ' of 12"><span class="stl">Corruption ' + tn + '/12</span><div class="smet">' + tm + '</div></div></div>'
     + '<p class="sgoal"><b>Turn ' + G.turn + lim + '</b> · ' + SIMPLE.goal() + '</p>';
@@ -399,6 +400,7 @@ SIMPLE.act = function (a) {
   else if (a === 'roll') { SIMPLE.pending = null; try { sfx('roll'); } catch (e) { } aiStep(); }
   else if (a === 'skip') { SIMPLE.skip = true; later(aiStep, 10); }
   else if (a === 'go') { if (UI.due > Date.now()) return; step(); }   // a move is already on its way: repeated taps must not keep restarting its timer
+  else if (a === 'cont' && window.T2 && T2.bagHeld()) T2.bagDraw();
   else if (a === 'cont') { SIMPLE.pending = null; SIMPLE.round = null; SIMPLE.mround = false; SIMPLE.hunt = null; if (!(G.pend && G.pend.h === 'battle')) SIMPLE.sb = null; step(); }
 };
 SIMPLE.focus = function () {   // calm map: the step's places glow, the map pans there, only their tokens and names show

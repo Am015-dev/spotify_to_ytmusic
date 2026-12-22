@@ -19,7 +19,7 @@ var WHW = (function () {
     ] },
     { h: 'Your turn', p: [
       'Stronger card = bigger slot. Pick one of your five action cards: its slot number (the big badge) is its strength, so slot 3 means strength 3. The card then moves to slot 1, and the others slide up and get stronger.',
-      'The turn mat beside your board shows where you are in the turn: Pick an action card, Do it, the rival\'s turn, and Closing time (the break). Its caption says what to do next or what just happened. A gold ring marks everything that just changed; hold Undo to replay the last move slowly.',
+      'The turn mat beside your board shows where you are in the turn: Pick an action card, Do it, the rival\'s turn, and the Break. Its caption says what to do next or what just happened. A gold ring marks everything that just changed; hold Undo to replay the last move slowly.',
       'Each X-token you spend adds +1 strength to the card you play. Hold at most 5 X-tokens.',
       'After you use a card it moves to slot 1. An upgraded card works on its side II from your next use.',
       'Instead of an action you may take 1 X-token (only while you hold fewer than 5): the card you picked moves to slot 1 and your turn ends. You may not pass.', 'X-tokens never raise Animals or Cards above strength 5.'
@@ -106,14 +106,15 @@ var WHW = (function () {
       'You win if your final score is 0 or more.'
     ] },
     { h: 'Components', p: [
-      '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards, 3 university kinds, 5 partner zoos, 9 bonus tiles and 4 zoo maps.',
+      '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards, 3 university kinds, 5 partner zoos, 9 bonus tiles and 10 zoo maps.',
       'The zoo deck is the animal, sponsor and non-starting project cards together (212 cards).'
     ] },
     { h: 'Setup', p: [
       'Everyone starts with 25 money, 0 conservation and reputation 1. Appeal starts at 0, 1, 2 or 3 by seat.',
       'Everyone has 1 active helper (4 at most). One Animals card goes in slot 1 of your action row; the other cards are shuffled into the rest.',
       'Draw 8 cards and keep 4. Take 2 final scoring cards. The display has 6 cards. Put 3 base projects out (4 with 4 players).',
-      'With 2 players, three base project levels and the left donation column are not used. Map A starts with a kiosk and an empty size-3 enclosure.'
+      'With 2 players, three base project levels and the left donation column are not used. Zoo map: you are dealt two of the eight special maps and keep one, before you see your cards. The first-game map starts with a kiosk and an empty size-3 enclosure.',
+      'What each special map does follows the published rules. How its spaces lie and which small bonuses are printed on it is our own drawing.'
     ] },
     { h: 'Map bonus spaces', bonus: true }
   ];

@@ -1,94 +1,143 @@
-// Ochre Horizon art kit: 1970s sci-fi poster look, all code art (SVG strings). Sunset orange + teal, halftone, grain, bold type.
+// Ochre Horizon art: resource cubes, tag discs, effect symbols, card faces, the red plain behind the table, the planet's tiles and the rivals' faces.
 (function (root) {
-  var C = { sun: '#ff7a2f', sun2: '#ffb347', gold: '#f2c14e', deep: '#0e2f38', teal: '#1f8a8a', teal2: '#57c4b8', cream: '#f6e7c8', ink: '#1c120d', rust: '#c2452d', plum: '#5b2a4a', magenta: '#d6456b', ocean: '#1f6f9a', green: '#6aa84f', rival: '#46c3d6', you: '#ff7a2f' };
   var RES = {
-    mc: { name: 'credits', short: 'Cr', col: '#f2c14e', fg: '#1c120d' },
-    steel: { name: 'steel', short: 'St', col: '#b07a4f', fg: '#fff' },
-    ti: { name: 'titanium', short: 'Ti', col: '#7d8fa3', fg: '#fff' },
-    plant: { name: 'plants', short: 'Pl', col: '#6aa84f', fg: '#fff' },
-    energy: { name: 'energy', short: 'En', col: '#9b6bd6', fg: '#fff' },
-    heat: { name: 'heat', short: 'Ht', col: '#e8572f', fg: '#fff' },
-    card: { name: 'card', short: 'Cd', col: '#f6e7c8', fg: '#1c120d' }
+    mc: { name: 'credits', one: 'credit', col: '#f0b92f', dark: '#9a6a10', fg: '#3a2405' }, steel: { name: 'steel', one: 'steel', col: '#a8643a', dark: '#6b3818', fg: '#fff' },
+    ti: { name: 'titanium', one: 'titanium', col: '#5d6b7c', dark: '#333e4b', fg: '#fff' }, plant: { name: 'plants', one: 'plant', col: '#4f9140', dark: '#2c5a24', fg: '#fff' },
+    energy: { name: 'energy', one: 'energy', col: '#8a55c8', dark: '#52298a', fg: '#fff' }, heat: { name: 'heat', one: 'heat', col: '#d8452a', dark: '#8a2413', fg: '#fff' }
   };
-  var TAGC = { building: '#b07a4f', space: '#2b2b52', science: '#f6e7c8', power: '#9b6bd6', earth: '#3f7fbf', jovian: '#d98c3a', plant: '#6aa84f', microbe: '#9cc04a', animal: '#4f8f5a', city: '#8a8f99', event: '#d6456b' };
-  var TAGF = { science: '#1c120d' };
-  function h(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
-  function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  // simple glyphs drawn in a 24x24 box
-  var GLYPH = {
-    mc: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 8.5a4.5 4.5 0 1 0 0 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
-    steel: '<path d="M4 16l8-9 8 9-8 3z" fill="currentColor"/>',
-    ti: '<path d="M12 3l8 5v8l-8 5-8-5V8z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
-    plant: '<path d="M12 21V10M12 12c-5 0-7-4-7-7 4 0 7 2 7 7zm0 3c4 0 7-3 7-7-4 0-7 3-7 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>',
-    energy: '<path d="M13 2L5 14h6l-1 8 8-12h-6z" fill="currentColor"/>',
-    heat: '<path d="M12 2c3 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 3 4 0-3-1-6 0-9z" fill="currentColor"/>',
-    card: '<rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2"/>',
-    temp: '<path d="M10 4a2 2 0 0 1 4 0v9a4.5 4.5 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="17" r="2.6" fill="currentColor"/><path d="M12 15V8" stroke="currentColor" stroke-width="2.2"/>',
-    oxy: '<circle cx="9" cy="13" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/>',
-    ocean: '<path d="M12 3c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="currentColor"/>',
-    tr: '<path d="M12 2l3 7h7l-5.6 4.3 2.1 7.2L12 16.3 5.5 20.5l2.1-7.2L2 9h7z" fill="currentColor"/>',
-    vp: '<path d="M6 3h12v5a6 6 0 0 1-12 0z M9 17h6v4H9z M12 14v3" fill="currentColor" stroke="currentColor" stroke-width="1"/>',
-    city: '<path d="M3 20h18M5 20v-6a7 7 0 0 1 14 0v6M9 20v-4h2v4M14 11h2v3h-2z" fill="none" stroke="currentColor" stroke-width="2"/>',
-    greenery: '<path d="M12 3l7 12H5zM12 9l6 10H6z" fill="currentColor"/><path d="M12 19v3" stroke="currentColor" stroke-width="2"/>',
-    special: '<path d="M12 2l2.5 7.5H22l-6 4.5 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.5h7.5z" fill="currentColor"/>',
-    menu: '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
-    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
-    plus: '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
-    minus: '<path d="M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
-    fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6"/>',
-    x: '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
+  var TAG = { building: ['#8a5432', 'Building'], space: ['#1f2547', 'Space'], science: ['#e9e3cf', 'Science'], power: ['#8a55c8', 'Power'], earth: ['#2f78ad', 'Earth'], jovian: ['#c98438', 'Jovian'], plant: ['#4f9140', 'Plant'], microbe: ['#8aa83a', 'Microbe'], animal: ['#3f7a55', 'Animal'], city: ['#767f8c', 'City'], event: ['#c23a3a', 'Event'] };
+  var KIND = { auto: 'Project', active: 'Lasting', event: 'Event' };
+  var PCOL = ['#e2562f', '#2a9d94', '#8462cf', '#d99a1c', '#3b7dd8'];
+  // glyphs in a 24 x 24 box, painted with currentColor
+  var g = {
+    mc: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 9.4a4 4 0 1 0 0 5.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    steel: '<path d="M4 17l3-9h10l3 9z" fill="currentColor"/><path d="M7 8l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    ti: '<path d="M12 3l2.3 6.3L21 9.6l-5.3 4.1 1.9 6.6L12 16.6l-5.6 3.7 1.9-6.6L3 9.6l6.7-.3z" fill="currentColor"/>',
+    plant: '<path d="M12 21v-9M12 14C6 14 4 9.5 4 5.5c5 0 8 3 8 8.500zM12 16.500c5 0 8-3 8-8-5 0-8 3-8 8z" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>',
+    energy: '<path d="M14 2L5 14h6l-2 8 10-13h-6z" fill="currentColor"/>',
+    heat: '<path d="M12 2c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 0 2 1 3 2 3 1-3 0-6 2-9z" fill="currentColor"/>',
+    card: '<rect x="6" y="3" width="12" height="18" rx="2" fill="currentColor"/><path d="M9 8h6M9 12h6" stroke="#fff" stroke-width="1.8"/>',
+    temp: '<path d="M9.500 5a2.500 2.500 0 0 1 5 0v8.500a4.500 4.500 0 1 1-5 0z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17" r="2.6" fill="currentColor"/><path d="M12 15V8" stroke="currentColor" stroke-width="2.2"/>',
+    oxy: '<circle cx="9" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2.6"/><text x="19" y="19" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">2</text>',
+    tr: '<circle cx="12" cy="14" r="7" fill="currentColor"/><path d="M12 11V1.500M8.500 5L12 1.500 15.500 5" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+    building: '<path d="M4 20v-7l5-3v3l5-3v3l6-3v10z" fill="currentColor"/><path d="M15 10V4h3v5" fill="currentColor"/>',
+    space: '<path d="M12 3l1.500 7.500L21 12l-7.500 1.500L12 21l-1.500-7.500L3 12l7.500-1.500z" fill="currentColor"/>',
+    science: '<g fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.8" fill="currentColor"/>',
+    earth: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 8q4-1 6 1t-1 5-4 1zM13 13q4-1 5 1l-3 5-3-3z" fill="currentColor"/>',
+    jovian: '<circle cx="12" cy="12" r="6" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="3" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-18 12 12)"/>',
+    microbe: '<circle cx="9" cy="10" r="5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="3.6" fill="currentColor"/><circle cx="16.5" cy="6" r="2" fill="currentColor"/>',
+    animal: '<ellipse cx="12" cy="16" rx="5" ry="4" fill="currentColor"/><circle cx="5.5" cy="11" r="2.2" fill="currentColor"/><circle cx="9.5" cy="7" r="2.3" fill="currentColor"/><circle cx="14.5" cy="7" r="2.3" fill="currentColor"/><circle cx="18.5" cy="11" r="2.2" fill="currentColor"/>',
+    fighter: '<path d="M12 2l3 9 7 6-7-1-3 5-3-5-7 1 7-6z" fill="currentColor"/>',
+    event: '<path d="M4 12h11M11 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2"/>',
+    city: '<path d="M4 20v-9h5V5h6v4h5v11z" fill="currentColor"/>', greenery: '<path d="M12 2l6 9h-3l5 7H4l5-7H6z" fill="currentColor"/><path d="M12 18v4" stroke="currentColor" stroke-width="2"/>',
+    ocean: '<path d="M2 11q3-5 6.500 0t6.500 0 7 0M2 17q3-5 6.500 0t6.500 0 7 0" fill="none" stroke="currentColor" stroke-width="2.6"/>', special: '<path d="M12 4l7 5v8l-7 4-7-4V9z" fill="currentColor"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>', x: '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>', any: '<circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 21q0-9 8-9t8 9z" fill="currentColor"/>',
+    undo: '<path d="M9 5L4 10l5 5M5 10h9a5.500 5.500 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1.500 2 1.500 3h5c0-1 .5-2 1.500-3A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+    cup: '<path d="M6 3h12v5a6 6 0 0 1-12 0zM9 18h6v3H9zM11 13h2v5h-2z" fill="currentColor"/>'
   };
-  function icon(k, size, col) { return '<svg class="ic" viewBox="0 0 24 24" width="' + (size || 18) + '" height="' + (size || 18) + '" style="color:' + (col || 'currentColor') + '" aria-hidden="true">' + (GLYPH[k] || '') + '</svg>'; }
-  function resPill(r, n, prod) {
-    var R = RES[r] || RES.mc;
-    return '<span class="rp" style="background:' + R.col + ';color:' + R.fg + '">' + icon(r, 14) + '<b>' + (n > 0 && prod ? '+' : '') + n + '</b> ' + R.name + (prod ? ' prod' : '') + '</span>';
+  g.power = g.energy;
+  function gl(k) { return '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true">' + (g[k] || '') + '</svg>'; }
+  // one cube / coin: the same object in the stock, on cards, on the map and in the harvest
+  function cube(r, n) { var R = RES[r]; return '<i class="cu ' + r + '" style="--c:' + R.col + ';--d:' + R.dark + ';color:' + R.fg + '">' + (r === 'mc' && n !== undefined ? '<b>' + n + '</b>' : gl(r)) + '</i>'; }
+  function tag(t, any) { return '<i class="tg' + (any ? ' any' : '') + '" style="background:' + TAG[t][0] + ';color:' + (t === 'science' ? '#27323a' : '#fff') + '" title="' + TAG[t][1] + '">' + gl(t) + '</i>'; }
+  function hx(t) { return '<i class="hx ' + t + '">' + gl(t) + '</i>'; }
+  function kindIcon(k) { return '<i class="cu" style="--c:#efe2c0;--d:#a08a5c;color:' + ({ microbe: '#5f7a20', animal: '#2f6343', science: '#27507a', fighter: '#8a2f2f' }[k] || '#333') + '">' + gl(k) + '</i>'; }
+  // ---------- effect symbols (the sentence comes on touch) ----------
+  function many(n, f) { var a = Math.abs(n), s = ''; if (a > 3) return '<b class="q">' + a + '</b>' + f; for (var i = 0; i < a; i++) s += f; return s; }
+  function amount(r, n) { return r === 'mc' ? cube('mc', Math.abs(n)) : many(n, cube(r)); }
+  function per(o) { var k = o.per.split(':'), d = o.div || 1, t = k[0] === 'tag' || k[0] === 'tagAll' ? tag(k[1], k[0] === 'tagAll') : hx(k[0].indexOf('cit') === 0 ? 'city' : k[0] === 'oceans' ? 'ocean' : 'greenery'); return '<b class="q">/</b>' + (d > 1 ? '<b class="q">' + d + '</b>' : '') + t; }
+  function box(s, red) { return '<span class="pb' + (red ? ' red' : '') + '">' + s + '</span>'; }
+  function opSym(o, card) {
+    var n = o.n || 1;
+    switch (o.op) {
+      case 'prod': return box((n < 0 ? '<b class="q">-</b>' : '') + amount(o.r, n));
+      case 'prodper': return box(amount(o.r, n) + per(o));
+      case 'gain': case 'lose': return amount(o.r, n);
+      case 'gainper': return amount(o.r, n) + per(o);
+      case 'rprod': return box('<b class="q">-</b>' + amount(o.r, n), 1);
+      case 'rres': return '<span class="red2"><b class="q">-' + n + '</b>' + cube(o.r) + '</span>';
+      case 'temp': return many(n, '<i class="gb temp">' + gl('temp') + '</i>');
+      case 'oxy': return many(n, '<i class="gb oxy">' + gl('oxy') + '</i>');
+      case 'ocean': return many(n, hx('ocean'));
+      case 'tr': return many(n, '<i class="gb tr">' + gl('tr') + '</i>');
+      case 'tile': return hx(o.t);
+      case 'draw': return many(n, '<i class="gb cd">' + gl('card') + '</i>') + (o.tag ? tag(o.tag) : '');
+      case 'addres': return many(n, kindIcon(o.kind || card.res)) + (o.to === 'self' ? '' : '<b class="q">*</b>');
+      case 'useres': return many(n, kindIcon(card.res));
+    }
+    return '';
   }
-  // ---- halftone + grain defs (one <defs> block reused) ----
-  var DEFS = '<defs>' +
-    '<pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#1c120d" opacity=".22"/></pattern>' +
-    '<pattern id="ht2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.5" cy="2.5" r="1" fill="#fff" opacity=".18"/></pattern>' +
-    '<radialGradient id="planet" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffb06a"/><stop offset=".45" stop-color="#d9662f"/><stop offset=".8" stop-color="#8f3523"/><stop offset="1" stop-color="#4a1d1a"/></radialGradient>' +
-    '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2f38"/><stop offset=".55" stop-color="#3a2a48"/><stop offset=".85" stop-color="#b8462f"/><stop offset="1" stop-color="#ff8a3a"/></linearGradient>' +
-    '<linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff6a2a"/></linearGradient>' +
-    '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0"/></filter>' +
-    '</defs>';
-  // ---- the poster backdrop behind the board: sky, striped sun, distant stars ----
-  function backdrop(w, h) {
-    var r = rng(7), stars = '';
-    for (var i = 0; i < 40; i++) stars += '<circle cx="' + (r() * w).toFixed(0) + '" cy="' + (r() * h * 0.5).toFixed(0) + '" r="' + (r() * 1.4 + 0.3).toFixed(1) + '" fill="#f6e7c8" opacity="' + (r() * 0.6 + 0.2).toFixed(2) + '"/>';
-    var sx = w * 0.5, sy = h * 0.62, sr = Math.min(w, h) * 0.55, stripes = '';
-    for (var k = 0; k < 7; k++) { var y = sy + sr * 0.05 + k * sr * 0.13; stripes += '<rect x="' + (sx - sr) + '" y="' + y.toFixed(1) + '" width="' + 2 * sr + '" height="' + (3 + k * 2.2).toFixed(1) + '" fill="#3a2a48"/>'; }
-    return '<rect width="' + w + '" height="' + h + '" fill="url(#sky)"/>' + stars +
-      '<g clip-path="inset(0)"><circle cx="' + sx + '" cy="' + sy + '" r="' + sr + '" fill="url(#sunG)" opacity=".9"/>' + stripes + '</g>' +
-      '<rect width="' + w + '" height="' + h + '" fill="url(#ht2)" opacity=".5"/>';
+  function opsSym(l, card) { return (l || []).map(function (o) { return opSym(o, card); }).join(' '); }
+  function effSym(e, card) {
+    var to = '<b class="q">:</b>';
+    if (e.e === 'disc') return (e.tag ? tag(e.tag) : '<i class="gb cd">' + gl('card') + '</i>') + to + '<b class="q">-</b>' + cube('mc', e.n);
+    if (e.e === 'onTag') return tag(e.tag) + to + opsSym(e.do, card);
+    if (e.e === 'onTile') return '<span class="' + (e.any ? 'anyt' : '') + '">' + hx(e.t) + '</span>' + to + opsSym(e.do, card);
+    if (e.e === 'steelVal' || e.e === 'tiVal') return cube(e.e === 'tiVal' ? 'ti' : 'steel') + to + '<b class="q">+</b>' + cube('mc', e.n);
+    if (e.e === 'reqSlack') return '<b class="q">±' + e.n + '</b><i class="gb temp">' + gl('temp') + '</i><i class="gb oxy">' + gl('oxy') + '</i>' + hx('ocean');
+    if (e.e === 'stdDisc') return (e.which ? hx('city') : hx('special')) + to + '<b class="q">-</b>' + cube('mc', e.n);
+    if (e.e === 'greenCost') return '<b class="q">' + e.n + '</b>' + cube('plant') + to + hx('greenery');
+    if (e.e === 'heatAsMc') return cube('heat') + '<b class="q">=</b>' + cube('mc', 1);
+    if (e.e === 'onPay') return cube('mc', e.min + '+') + to + opsSym(e.do, card);
+    return '';
   }
-  // ---- a small poster scene per card (seeded by id) ----
-  function cardArt(c, w, hgt) {
-    var r = rng(h(c.id + c.name)), tags = c.tags || [], main = tags[0] || (c.type === 'event' ? 'event' : 'building');
-    var hue = { auto: ['#ff7a2f', '#f2c14e'], active: ['#1f8a8a', '#57c4b8'], event: ['#d6456b', '#ff9a6a'] }[c.type] || ['#ff7a2f', '#f2c14e'];
-    var s = '<svg viewBox="0 0 ' + w + ' ' + hgt + '" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
-    s += '<rect width="' + w + '" height="' + hgt + '" fill="' + hue[0] + '"/>';
-    var cx = w * (0.3 + r() * 0.4), cy = hgt * (0.35 + r() * 0.2), rr = hgt * (0.28 + r() * 0.15);
-    s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + hue[1] + '"/>';
-    for (var i = 0; i < 4; i++) s += '<rect x="0" y="' + (cy + rr * 0.15 + i * rr * 0.22).toFixed(1) + '" width="' + w + '" height="' + (1.5 + i * 1.3).toFixed(1) + '" fill="' + hue[0] + '"/>';
-    // horizon / dunes
-    var y0 = hgt * (0.68 + r() * 0.08);
-    s += '<path d="M0 ' + y0.toFixed(1) + ' Q' + (w * 0.3).toFixed(1) + ' ' + (y0 - 10 - r() * 10).toFixed(1) + ' ' + (w * 0.55).toFixed(1) + ' ' + (y0 - 2).toFixed(1) + ' T' + w + ' ' + (y0 - 6).toFixed(1) + ' V' + hgt + ' H0z" fill="#5b2a4a"/>';
-    s += '<path d="M0 ' + (y0 + 8).toFixed(1) + ' Q' + (w * 0.6).toFixed(1) + ' ' + (y0 - 2).toFixed(1) + ' ' + w + ' ' + (y0 + 10).toFixed(1) + ' V' + hgt + ' H0z" fill="#1c120d" opacity=".85"/>';
-    // subject silhouette by tag
-    var bx = w * (0.25 + r() * 0.5), by = y0 + 2, k = '#1c120d';
-    if (main === 'city' || main === 'building') s += '<path d="M' + (bx - 22) + ' ' + by + 'a22 22 0 0 1 44 0z" fill="' + k + '"/><rect x="' + (bx + 14) + '" y="' + (by - 34) + '" width="5" height="34" fill="' + k + '"/>';
-    else if (main === 'space' || main === 'jovian') s += '<path d="M' + bx + ' ' + (by - 46) + 'l7 16v22h-14v-22z" fill="' + k + '"/><path d="M' + (bx - 7) + ' ' + (by - 10) + 'l-6 10h6zM' + (bx + 7) + ' ' + (by - 10) + 'l6 10h-6z" fill="' + k + '"/>' + (main === 'jovian' ? '<ellipse cx="' + (w * 0.8) + '" cy="' + (hgt * 0.2) + '" rx="14" ry="4" fill="none" stroke="' + k + '" stroke-width="2"/><circle cx="' + (w * 0.8) + '" cy="' + (hgt * 0.2) + '" r="7" fill="' + k + '"/>' : '');
-    else if (main === 'plant' || main === 'microbe') { for (var j = 0; j < 3; j++) { var x = bx - 20 + j * 18, hh = 16 + r() * 18; s += '<path d="M' + x + ' ' + by + 'l-9 0 9-' + hh.toFixed(0) + ' 9 ' + hh.toFixed(0) + 'z" fill="' + k + '"/>'; } }
-    else if (main === 'animal') s += '<path d="M' + (bx - 18) + ' ' + (by - 10) + 'q18-16 36 0l-4 10h-4l-2-6h-16l-2 6h-4z" fill="' + k + '"/><circle cx="' + (bx + 20) + '" cy="' + (by - 16) + '" r="5" fill="' + k + '"/>';
-    else if (main === 'power') s += '<path d="M' + (bx - 4) + ' ' + by + 'l2-40h4l2 40z M' + (bx - 16) + ' ' + (by - 34) + 'h32" stroke="' + k + '" stroke-width="3" fill="' + k + '"/>';
-    else if (main === 'science') s += '<path d="M' + (bx - 16) + ' ' + by + 'a16 16 0 0 1 32 0z" fill="' + k + '"/><path d="M' + bx + ' ' + (by - 14) + 'l18-18" stroke="' + k + '" stroke-width="4"/>';
-    else if (main === 'earth') s += '<circle cx="' + bx + '" cy="' + (hgt * 0.25) + '" r="10" fill="#3f7fbf" stroke="' + k + '" stroke-width="2"/>';
-    else s += '<path d="M' + (w * 0.15) + ' ' + (hgt * 0.1) + 'L' + bx + ' ' + (by - 6) + '" stroke="#f6e7c8" stroke-width="3"/><circle cx="' + bx + '" cy="' + (by - 6) + '" r="7" fill="#f6e7c8"/>';
-    s += '<rect width="' + w + '" height="' + hgt + '" fill="url(#ht)"/></svg>';
+  function actSym(a, card) { return opsSym(a.cost, card) + '<b class="ar">➜</b>' + opsSym(a.do, card); }
+  function reqSym(q) {
+    if (!q) return '';
+    var o = [];
+    ['temp', 'oxy', 'ocean'].forEach(function (k) { var v = q[k]; if (!v) return; o.push((v.max !== undefined ? 'max ' + v.max : v.min) + (k === 'temp' ? '°' : k === 'oxy' ? '% O₂' : hx('ocean'))); });
+    for (var t in q.tags || {}) o.push((q.tags[t] > 1 ? q.tags[t] : '') + tag(t));
+    for (var r in q.prod || {}) o.push(box(cube(r)));
+    if (q.cities) o.push(hx('city')); if (q.greeneries) o.push(hx('greenery'));
+    return '<span class="rq' + (/max/.test(o.join()) ? ' mx' : '') + '">' + o.join(' ') + '</span>';
+  }
+  function vpSym(c) {
+    var v = c.vp; if (!v) return '';
+    if (typeof v === 'number') return '<b class="vp">' + v + '</b>';
+    return '<b class="vp w">1/' + ((v.every || 1) > 1 ? v.every : '') + (v.per === 'res' ? kindIcon(c.res) : v.per === 'tag' ? tag(v.tag) : hx(v.per === 'adjOcean' ? 'ocean' : 'city')) + '</b>';
+  }
+  function symbols(c) { return [opsSym(c.play || c.start, c)].concat((c.effect || []).map(function (e) { return '<span class="ef">' + effSym(e, c) + '</span>'; }), (c.action || []).length ? ['<span class="ac">' + c.action.map(function (a) { return actSym(a, c); }).join('<b class="or">or</b>') + '</span>'] : []).filter(Boolean).join(' '); }
+  // o: {cls, attr, cost, n (resources lying on it)}
+  function face(c, o) {
+    o = o || {}; var corp = !c.type;
+    var el = o.flat ? 'span' : 'button';   // flat: lies inside another button
+    return '<' + el + ' class="card ' + (c.type || 'corp') + ' ' + (o.cls || '') + '" data-card="' + c.id + '" ' + (o.attr || '') + ' aria-label="' + c.name + '. ' + c.text + '">' +
+      '<span class="ct"><b class="cost' + (o.cost !== undefined && o.cost < c.cost ? ' low' : '') + '">' + (corp ? c.mc : o.cost !== undefined ? o.cost : c.cost) + '</b><span class="tgs">' + (c.tags || []).map(function (t) { return tag(t); }).join('') + (c.type === 'event' ? tag('event') : '') + '</span></span>' + reqSym(c.req) +
+      '<span class="pw">' + root.OHPIC.pic(c.id) + '</span><span class="nm">' + c.name + '</span><span class="sy">' + symbols(c) + '</span>' + vpSym(c) + (o.n ? '<span class="on">' + o.n + kindIcon(c.res) + '</span>' : '') + '</' + el + '>';
+  }
+  // ---------- rivals: four people with a face ----------
+  function portrait(i) {
+    var P = [['#2a9d94', '#c98a5c', '#2a1a22'], ['#8462cf', '#8a5432', '#e9e3cf'], ['#d99a1c', '#f0c49a', '#a8432a'], ['#3b7dd8', '#5d3a26', '#1b1320']][(i - 1) % 4], sk = P[1], hr = P[2], k = '#2a1a22';
+    var hair = ['<path d="M13 24q-2-16 12-17t13 16l-4-7q-8 1-13-2-5 3-8 10z" fill="' + hr + '"/>', '<path d="M12 26q-3-20 13-20t13 20q-2-10-6-12-8 4-14 0-5 4-6 12z" fill="' + hr + '"/><circle cx="25" cy="5" r="5" fill="' + hr + '"/>', '<path d="M12 23q0-15 13-16 13 1 13 16l-3-5H15z" fill="' + hr + '"/><path d="M15 30q10 14 20 0l-1 9q-9 7-18 0z" fill="' + hr + '"/>', '<path d="M11 21q1-14 14-14t14 14z" fill="#d9a21b"/><path d="M8 21h34v3H8z" fill="#8a5f10"/>'][(i - 1) % 4];
+    return '<svg class="por" viewBox="0 0 50 50" aria-hidden="true"><rect width="50" height="50" fill="' + P[0] + '"/><path d="M4 50q2-14 21-14t21 14z" fill="' + k + '"/><path d="M19 36l6 8 6-8z" fill="#fbe9c4"/><ellipse cx="25" cy="24" rx="11" ry="13" fill="' + sk + '"/>' + hair + '<g class="eyes"><circle cx="20.5" cy="24" r="1.6" fill="' + k + '"/><circle cx="29.5" cy="24" r="1.6" fill="' + k + '"/></g><path d="M21 31q4 2.500 8 0" fill="none" stroke="' + k + '" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+  // ---------- the planet's tiles, drawn around 0,0 inside a pointy hex of radius 11 ----------
+  var HEX = 'M0-11L9.53-5.500V5.500L0 11-9.53 5.500V-5.500z';
+  function inner(id) { return root.OHPIC.pic(id || 'p050').replace(/^<svg[^>]*>|<\/svg>$/g, ''); }
+  function tile(t, card) {
+    var h = function (f) { return '<path d="' + HEX + '" fill="' + f + '" stroke="#2a1a22" stroke-width=".6"/>'; }, M = root.OHPIC.M;
+    if (t === 'ocean') return h('#2f86b8') + '<path d="M0-11L9.53-5.500V-2Q5-5 0-2T-9.53-2V-5.500z" fill="#7cc6e2"/><path d="M-7 2q2-2.400 4 0t4 0 4 0M-5 6q2-2.400 4 0t4 0" fill="none" stroke="#e8f8fc" stroke-width="1" stroke-linecap="round"/>';
+    if (t === 'greenery') return h('#7fae52') + '<path d="M-9.53 2Q0-3 9.53 2V5.500L0 11-9.53 5.500z" fill="#5d8f3c"/><g transform="translate(-3.6 4) scale(.24)">' + M.pine() + '</g><g transform="translate(3.6 5) scale(.27)">' + M.tree() + '</g>';
+    if (t === 'city') return h('#3f4a63') + '<path d="M-9.53 3Q0 0 9.53 3V5.500L0 11-9.53 5.500z" fill="#252c40"/><g transform="translate(0 5) scale(.29)">' + M.skyline().replace(/#6f7f8c/g, '#c9d3dc').replace(/#9aa7b0/g, '#eef3f5').replace(/#b9764a/g, '#e8a86a') + '</g><path d="M-8 5A8 10 0 0 1 8 5z" fill="rgba(170,225,240,.25)" stroke="#d8f4fb" stroke-width=".9"/>';
+    return h('#e0b15c') + '<svg x="-9.5" y="-6" width="19" height="13.3" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice">' + inner(card) + '</svg><path d="' + HEX + '" fill="none" stroke="#f3d489" stroke-width="1.2"/>';
+  }
+  // ---------- the plain: one picture behind everything, edge to edge ----------
+  function scene(w, h, cx, cy, R) {
+    var hz = Math.round(h * (w > h ? .60 : .52)), s = '', i, rnd = (function (a) { return function () { a = (a * 16807) % 2147483647; return a / 2147483647; }; })(77);
+    s += '<defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27304f"/><stop offset=".3" stop-color="#8a3f52"/><stop offset=".55" stop-color="#e2703c"/><stop offset=".62" stop-color="#f7b063"/></linearGradient><linearGradient id="sandA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9583a"/><stop offset=".5" stop-color="#8f3f30"/><stop offset="1" stop-color="#5e2828"/></linearGradient><linearGradient id="sunA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff7a3a"/></linearGradient></defs>';
+    s += '<rect width="' + w + '" height="' + h + '" fill="url(#skyA)"/>';
+    for (i = 0; i < 90; i++) s += '<circle cx="' + (rnd() * w).toFixed(0) + '" cy="' + (rnd() * hz * .6).toFixed(0) + '" r="' + (.5 + rnd() * 1.3).toFixed(1) + '" fill="#fbe9c4" opacity="' + (.3 + rnd() * .6).toFixed(2) + '"' + (i % 9 ? '' : ' class="tw"') + '/>';
+    s += '<circle cx="' + cx + '" cy="' + (cy + R * .12) + '" r="' + R * 1.42 + '" fill="url(#sunA)"/>'; for (i = 0; i < 9; i++) s += '<rect x="' + (cx - R * 1.5) + '" y="' + (cy + R * (.35 + i * .12)).toFixed(0) + '" width="' + R * 3 + '" height="' + (R * (.012 + i * .008)).toFixed(1) + '" fill="#d9603c"/>';
+    var u = Math.max(.55, Math.min(1.2, w / 1700)), mesa = function (x, a, b, f, f2) { return '<path d="M' + (x - a) + ' ' + (hz + 8) + 'l' + a * .28 + ' ' + -b + 'h' + a * .5 + 'l' + a * .1 + ' ' + b * .16 + 'h' + a * .42 + 'l' + a * .5 + ' ' + b * .84 + 'z" fill="' + f + '"/><path d="M' + (x - a * .22) + ' ' + (hz + 8 - b) + 'l' + a * .1 + ' ' + b * .16 + 'h' + a * .42 + 'l' + a * .5 + ' ' + b * .84 + 'h' + -a * .55 + 'z" fill="' + f2 + '"/>'; };
+    s += mesa(w * .08, 190 * u, 120 * u, '#a34a42', '#7a3340') + mesa(w * .27, 130 * u, 70 * u, '#b5553f', '#8d3d3c') + mesa(w * .90, 230 * u, 150 * u, '#a34a42', '#7a3340') + mesa(w * .73, 120 * u, 64 * u, '#b5553f', '#8d3d3c');
+    s += '<path d="M0 ' + hz + 'Q' + w * .2 + ' ' + (hz - 26 * u) + ' ' + w * .45 + ' ' + (hz + 4) + 'T' + w + ' ' + (hz - 8) + 'V' + h + 'H0z" fill="url(#sandA)"/>';
+    var M = root.OHPIC.M, put = function (m, x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + M[m]() + '</g>'; };
+    s += put('domes', w * .17, hz + 6, 1.5 * u) + put('mills', w * .82, hz + 8, 1.3 * u) + put('dish', w * .93, hz + 14, 1.1 * u) + put('tower', w * .045, hz + 8, 1.2 * u);
+    s += '<g class="drive">' + put('rover', 0, hz + 34 * u, .8 * u) + '</g>';
+    for (i = 0; i < 70; i++) { var y = hz + 20 + rnd() * (h - hz), k = .5 + (y - hz) / (h - hz) * 2; s += '<ellipse cx="' + (rnd() * w).toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="' + (3 * k + rnd() * 4).toFixed(1) + '" ry="' + (1.3 * k).toFixed(1) + '" fill="' + (i % 3 ? '#4e2024' : '#cf7a4c') + '" opacity=".55"/>'; }
+    for (i = 0; i < 6; i++) s += '<path d="M' + (-50 + rnd() * w * .5).toFixed(0) + ' ' + (hz + 40 + i * (h - hz) / 6).toFixed(0) + 'q' + w * .25 + ' ' + (i % 2 ? 22 : -22) + ' ' + w * .6 + ' 0" fill="none" stroke="#d98a5a" stroke-width="' + (1 + i * .5) + '" opacity=".3"/>';
     return s;
   }
-  function corpArt(c, w, hgt) { return cardArt({ id: c.id, name: c.name, tags: c.tags, type: 'active' }, w, hgt); }
-  function tagPill(t) { return '<span class="tag" style="background:' + (TAGC[t] || '#555') + ';color:' + (TAGF[t] || '#fff') + '">' + t + '</span>'; }
-  root.OHART = { C: C, RES: RES, TAGC: TAGC, GLYPH: GLYPH, icon: icon, resPill: resPill, DEFS: DEFS, backdrop: backdrop, cardArt: cardArt, corpArt: corpArt, tagPill: tagPill, hash: h, rng: rng };
+  root.OHART = { RES: RES, TAG: TAG, KIND: KIND, PCOL: PCOL, gl: gl, cube: cube, tag: tag, hx: hx, kindIcon: kindIcon, opsSym: opsSym, actSym: actSym, effSym: effSym, reqSym: reqSym, symbols: symbols, face: face, portrait: portrait, tile: tile, scene: scene, HEX: HEX, vpSym: vpSym };
+  if (typeof module !== 'undefined') module.exports = root.OHART;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -48,7 +48,7 @@ const GLOSS=[
  ['pledges',/\bBond\b/,'Bond Council','One of the three Councils. Cards Governed here bring your spent Supporters back to you.'],
  ['journey',/\bJourney\b/,'Journey','An Autumn action, once a round. Send away a hand card that shows Lore. Gain that much Lore.'],
  ['council',/\bCouncils?\b/,'Council','Three Councils (Purse, Veil, Bond). Cards with votes placed there give you a lasting benefit every round.'],
- ['attrition',/\bAttrition\b/,'Attrition','Empty deck on a draw? Your discard pile becomes the new deck. Your hand size drops by one (never below 3).'],
+ ['attrition',/\bempty deck\b/i,'Empty deck','Nothing left to draw? Your discard pile becomes the new deck. Your hand size drops by one (never below 3).'],
  ['favour',/\b(Kingdom's )?Favour\b/,'Kingdom\'s Favour','A disc you claim at the Market Cross. While you hold it, use your faction\'s Favour power (three uses). If Influence is tied when the game ends, the holder wins. It does not decide Clash ties.'],
  ['order track',/\bOrder Track\b/,'Order Track','The turn order. Each round, the player with the most Influence goes first. The last player chooses the Clash order. Players tied on Influence swap places: whoever was lower goes first.'],
  ['winter',/\bWinter\b/,'Winter','The end of a round. Heralds go home. Supporters on the map go to the Lost Pile. Played cards go to the discard pile.'],
@@ -60,7 +60,7 @@ const GLOSS=[
  ['rally',/\bRally\b/,'Rally','An Autumn ability. Return some of your Active cards to your hand, before Winter.'],
  ['deploy',/\bDeploy\b/,'Deploy','An Autumn ability. Put a card from your hand face up next to a region, where it stays Active.'],
  ['lost pile',/\bLost Pile\b/,'Lost Pile','Where Eliminated cards and spent Supporters go. They do not come back when your deck is reshuffled.'],
- ['hand size',/\bhand size\b/i,'Hand size','Draw up to this many cards each round. You start at 6. Attrition lowers it.'],
+ ['hand size',/\bhand size\b/i,'Hand size','Draw up to this many cards each round. You start at 6. An empty deck lowers it.'],
  ['occupier',/\boccup(ier|ying|ies|y)\b/i,'Occupier','The card tucked under a Kingdom Card (your bid card). It cannot fight. A rival can steal the Kingdom Card with a stronger bid. Then your bid card comes back to your hand.'],
  ['exhausted',/\bExhausted\b/,'Exhausted','A used Tactic. It cannot be used again unless something refreshes it.'],
  ['heir',/\bHeirs?\b/,'Heir','Your strongest basic card (Strength 10), the one you start with. Some cards and Kingdom Cards give Heirs extra powers.'],
@@ -78,7 +78,7 @@ const GLOSS=[
  ['eliminate',/\b[Ee]liminat(e|es|ed|ion)\b/,'Eliminated','Removed from a Clash before the count? The card goes to the Lost Pile. Resilient cards go to the Discard Pile. Deadly cards eliminate opposing cards at Night.'],
  ['active',/\bActive\b/,'Active','A face-up card next to a region. Only Active cards fight and use their powers.'],
  ['hq',/\bHQ\b/,'HQ','A Site of Power card that is a permanent power. Once bought, it stays in front of you. It never goes to your hand.'],
- ['discard pile',/\bDiscard Pile\b/,'Discard Pile','Your used cards. When your deck runs out, Discard becomes your new deck (Attrition).'],
+ ['discard pile',/\bDiscard Pile\b/,'Discard Pile','Your used cards. When your deck runs out, Discard becomes your new deck, and your hand size drops by one.'],
  ['vote',/\bvotes?\b/i,'Vote','The gavel number on a card. Votes count in a Council when you Govern with the card.'],
  ['supply',/\bSupply\b/,'Supply','What you own: your Influence, Lore and permanent cards.'],
  ['herald reward',/\bHerald Reward\b/,'Herald Reward','Claim the location where your Herald stands. Gain +1 Influence, and take 1 from every rival Herald on it.'],
@@ -152,7 +152,7 @@ function coachFor(s,mv,rm){UI._coachShown=null;if(!isGuided()||!G.q||UI.cfg.tuto
     if(k==='herald'){const riv=G.pl.find(p=>p.seat!==s&&p.herald>=0);return {title:STEPN(3,'Place your Herald'),pulse:1,noRec:1,text:'Win the region where your Herald stands and claim its location. Gain +1 Influence, and take 1 from each rival Herald there.'+(riv&&rm?' The Court is on '+LOCN[riv.herald]+': join it.':'')}}
     if(k==='place'){const n=UI.V.reg.reduce((a,R2)=>a+R2.down.filter(id=>id>=0&&ownerOf(id)===s).length,0);
       return {title:STEPN(4,'Hide a card at each region'),pulse:1,noRec:1,text:'Card '+Math.min(3,n+1)+' of 3, hidden until the Clash. '+(rm?nm(rm.id)+' to '+REG[rm.r]+(cinfo(rm.id).archetype==='heir'?': your strongest card where both Heralds wait.':'.'):'Choose a card for each region.')}}
-    if(q.t==='menu'&&menuPhase(q)==='Spring'){const sent=G.pl[s].supp.r[1]>0;return {title:STEPN(5,'Send Supporters'),pulse:1,noRec:1,text:sent?'Two Supporters stand with your Heir. Now tap Done with Spring.':'Each Supporter you send adds +1 Strength in a region\'s first Clash. It is gone after this round. Send 2 to the Crossroads to back your Heir.'}}
+    if(q.t==='menu'&&menuPhase(q)==='Spring'){const sent=G.pl[s].supp.r[1]>0;return {title:STEPN(5,'Send Supporters'),pulse:1,noRec:1,text:sent?'Two Supporters stand with your Heir. Now tap Go to the Clashes.':'Each Supporter you send adds +1 Strength in a region\'s first Clash. It is gone after this round. Send 2 to the Crossroads to back your Heir.'}}
     if(k==='clashOrder')return {title:STEPN(6,'The Clashes'),pulse:1,noRec:1,text:'You are last in turn order. You choose the first region to fight. Any order works: take the suggested one.'};
     if(q.t==='menu'&&menuPhase(q)==='Day')return {title:STEPN(6,'The Clash in '+(G.clash?REG[G.clash.r]:'a region')),pulse:1,noRec:1,text:'The cards are face up: the box shows each side\'s Strength. Later you can use Day powers here. For now, tap Done and the Clash is fought.'};
     if(k==='location')return {title:'You won: claim a location',pulse:1,noRec:1,text:'Pick one of the region\'s two locations.'+(rm?' '+whyFor(s,rm):'')};
@@ -206,22 +206,28 @@ function titleArtSvg(){return '<svg viewBox="0 0 1200 800" preserveAspectRatio="
  '<g fill="#2a1a10" opacity=".9"><path d="M0 800 L0 700 C60 690 120 720 180 705 L240 800Z"/><path d="M1200 800 L1200 690 C1140 684 1080 716 1010 700 L960 800Z"/></g>'+
  '<rect width="1200" height="800" filter="url(#tpaint)" fill="#fff" opacity="'+(UI.lowGfx?0:1)+'"/></svg>'}
 function hasSave(){const s=loadSave();return s&&s.G&&!s.G.over?s:null}
-function showStart(){try{GX.close()}catch(e){}closePop(true);hideGloss();const el=$('#start');el.hidden=false;document.body.classList.add('in-start');if(!NET.on){if(UI.joinCode&&!UI.linkShown){UI.linkShown=1;UI.sv='online'}else UI.sv=UI.onl&&UI.sv==='online'?'online':'title'}UI.cfgOpen=false;renderStart();
+function showStart(){if(UI.replay)replayEnd(1);try{GX.close()}catch(e){}closePop(true);hideGloss();const el=$('#start');el.hidden=false;document.body.classList.add('in-start');if(!NET.on){if(UI.joinCode&&!UI.linkShown){UI.linkShown=1;UI.sv='online'}else UI.sv=UI.onl&&UI.sv==='online'?'online':'title'}UI.cfgOpen=false;renderStart();
   const f=$('#start .tbtn.go,#start .sbtn.big');if(f)try{f.focus({preventScroll:true})}catch(e){}}
 // painted key art (desktop + phone) over the drawn scene, which stays as the fallback while it loads
 function titleArt(){return titleArtSvg()+'<picture><source media="(max-aspect-ratio:4/5)" srcset="media/title-phone.webp"><img class="tkey" src="media/title.webp" alt="" draggable="false" onerror="this.remove()"></picture>'}
 function hideStart(){$('#start').hidden=true;document.body.classList.remove('in-start')}
 function renderStart(){const el=$('#start');if(!el||el.hidden)return;const top=el.scrollTop;
   const view=NET.on?'online':(UI.sv||'title');el.dataset.v=view;
-  if(view==='title'){const sav=hasSave();
+  if(view==='title'){const sav=hasSave(),fd=firstState()==='done';
     el.innerHTML='<div class="ttl"><div class="ttl-art">'+titleArt()+'</div><div class="ttl-in"><h1 class="logo"><small>THE</small>Thornbound Throne</h1><p class="tag">The king is dead. Four factions reach for his crown.</p><p class="tag goal">Win by holding the most Influence when the last round ends.</p><div class="tmid"></div><div class="tbtns">'+
-      (firstTime()?tutBtn('tbtn go'):'')+(window.CAMPAIGN&&typeof GXC!=='undefined'?'<button class="tbtn'+(firstTime()?'':' go')+' story" data-a="story"><b>Story</b><span>'+campLine()+'</span></button>':'')+'<button class="tbtn'+(window.CAMPAIGN&&typeof GXC!=='undefined'||firstTime()?'':' go')+'" data-a="play"><b>Quick game</b><span>against the computer</span></button>'+(firstTime()?'':tutBtn('tbtn'))+
+      (fd?'':'<button class="tbtn go" data-a="first"><b>First game</b><span>4 rounds, you learn while you play</span></button>')+(window.CAMPAIGN&&typeof GXC!=='undefined'?'<button class="tbtn'+(fd?' go':'')+' story" data-a="story"><b>Story</b><span>'+campLine()+'</span></button>':'')+'<button class="tbtn'+(window.CAMPAIGN&&typeof GXC!=='undefined'||!fd?'':' go')+'" data-a="play"><b>Quick game</b><span>against the computer</span></button>'+
       '<button class="tbtn" data-a="online"><b>Online</b><span>with friends, free, no sign-up</span></button>'+
       (sav?'<button class="tbtn" data-a="cont"><b>Resume</b><span>your game, round '+Math.max(1,sav.G.round)+' of '+sav.G.rounds+'</span></button>':'')+
-      '</div><div class="tlinks"><button class="tlink" data-a="rules">How to play</button><button class="tlink" data-a="music">Music</button></div></div></div>';return}
+      '</div><div class="tlinks">'+tutBtn('tlink')+(fd?'<button class="tlink" data-a="first">First game</button>':'')+'<button class="tlink" data-a="rules">How to play</button><button class="tlink" data-a="music">Music</button></div></div></div>';return}
   const ONL=view==='online';
   el.innerHTML='<div class="setup"><div class="bgart">'+titleArt()+'</div>'+(ONL?onlineSetupHTML():setupHTML())+'</div>'+(UI.phone&&UI.cfgOpen&&!ONL?cfgDialogHTML():'');
   el.scrollTop=top}
+// the first game: '' never started, 'on' started, 'done' played to the end (or a game was finished before it existed)
+function firstState(){try{return localStorage.getItem('tb_first')||(localStorage.getItem('tb_fin')?'done':'')}catch(e){return ''}}
+// the extras of the next normal game: my own choice, else none for a newcomer and all of them once a game was played to the end
+function setupExtras(){try{const v=localStorage.getItem('tb_extras');if(v!=null)return v?v.split(','):[]}catch(e){}return firstState()==='done'?EXTRAS.map(x=>x[0]):[]}
+function setExtras(L){try{localStorage.setItem('tb_extras',L.join(','))}catch(e){}}
+function extrasRow(){const on=setupExtras();return '<div class="row exrow"><span>Extras</span><div class="seg">'+EXTRAS.map(x=>'<button class="'+(on.includes(x[0])?'on':'')+'" data-a="ex" data-v="'+x[0]+'" aria-pressed="'+on.includes(x[0])+'">'+x[1]+(on.includes(x[0])?' \u2713':'')+'</button>').join('')+'</div></div>'}
 function firstTime(){try{return !localStorage.getItem('tb_played')}catch(e){return true}}
 function facCard(f,on){const k=TBKit.FACTIONS[FK[f]],S=STORY[f];return '<button class="fcard'+(on?' on':'')+'" data-a="fac" data-v="'+f+'" style="--fc:'+k.main+'" aria-pressed="'+on+'"><span class="fpic" style="background-image:url('+(PA['basic-'+FK[f]]||'')+')"></span><span class="ft"><span class="fe">'+TBKit.token('influence',{faction:FK[f]},44).outerHTML+'</span><span><b>'+esc(DD.FNAME[f])+'</b><small>'+esc(S.tag)+'</small></span></span><p>'+esc(S.story)+'</p><p class="enj">'+esc(S.enjoy)+'</p>'+(on?'<span class="fpick">Your faction ✓</span>':'')+'</button>'}
 function seatRows(ONL,plan){const n=ONL?plan.np:sv.np;const rest=FIDS.filter(f=>f!==sv.faction);let h='';
@@ -235,17 +241,17 @@ function optionsHTML(ONL,plan){return '<div class="opts2">'+(ONL?'':'<div class=
 function sumLine(){const n=sv.np-1,R=({short:4,standard:5,extended:6}[sv.length]);return 'You lead <b>'+esc(DD.FSHORT[sv.faction])+'</b> against '+n+' computer'+(n>1?'s':'')+' · most Influence after round '+R+' wins'}
 function setupHTML(){const ph=UI.phone;const k=TBKit.FACTIONS[FK[sv.faction]];
   const guide='';
-  const ft=firstTime();const gbtn=tutBtn('sbtn'+(ft?' big':''));
-  const go='<div class="sgo">'+(ft?gbtn:'')+'<button class="sbtn'+(ft?'':' big')+'" data-a="start" data-start="go"><b>Start the game</b><span>'+esc(DD.FSHORT[sv.faction])+' vs '+(sv.np-1)+' computer'+(sv.np>2?'s':'')+' ('+sv.levels.slice(1,sv.np).map(l=>l==='easy'?'Easy':l==='hard'?'Hard':'Normal').filter((x,i,a)=>a.indexOf(x)===i).join('/')+') · '+({short:4,standard:5,extended:6}[sv.length])+' rounds</span></button><div class="sgrid3">'+(ft?'<button class="sbtn" data-a="rules"><b>How to play</b><span>the rules in short</span></button>':gbtn)+
+  const gbtn=tutBtn('sbtn');
+  const go='<div class="sgo"><button class="sbtn big" data-a="start" data-start="go"><b>Start the game</b><span>'+esc(DD.FSHORT[sv.faction])+' vs '+(sv.np-1)+' computer'+(sv.np>2?'s':'')+' ('+sv.levels.slice(1,sv.np).map(l=>l==='easy'?'Easy':l==='hard'?'Hard':'Normal').filter((x,i,a)=>a.indexOf(x)===i).join('/')+') · '+({short:4,standard:5,extended:6}[sv.length])+' rounds</span></button><div class="sgrid3">'+gbtn+
     '<button class="sbtn" data-a="mode" data-v="hot" data-go="1" data-start="hot"><b>Hot-seat</b><span>'+sv.np+' people, one device</span></button>'+
     '<button class="sbtn" data-a="mode" data-v="watch" data-go="1" data-start="watch"><b>Watch</b><span>the computers play</span></button></div></div>';
   const head='<div class="shead"><button class="sback" data-a="title" aria-label="Back to the title">‹</button><h2>'+(ph?'New game':'Choose your faction')+'</h2></div>';
-  if(ph)return head+(firstTime()?guide:'')+'<div class="ssum" style="--fc:'+k.main+'"><span class="fe">'+TBKit.token('influence',{faction:FK[sv.faction]},40).outerHTML+'</span><span class="sline">'+sumLine()+'</span><button class="btn" data-a="cfgopen" aria-label="Change faction, players, length and levels">Change</button></div>'+'<div class="opts2 qnp"><div class="row"><span>Computers</span><div class="seg">'+[2,3,4].map(n=>'<button class="'+(sv.np===n?'on':'')+'" data-a="np" data-v="'+n+'" aria-label="'+(n-1)+' computer opponent'+(n>2?'s':'')+'">'+(n-1)+'</button>').join('')+'</div></div></div><p class="ssub">'+esc(STORY[sv.faction].enjoy)+'</p>'+go;
-  return head+'<p class="ssub">Each faction plays the same rules with its own cards and powers. Pick the story you like.</p>'+(firstTime()?guide:'')+'<div class="fgrid">'+FIDS.map(f=>facCard(f,f===sv.faction)).join('')+'</div>'+optionsHTML(false)+go}
+  if(ph)return head+(firstTime()?guide:'')+'<div class="ssum" style="--fc:'+k.main+'"><span class="fe">'+TBKit.token('influence',{faction:FK[sv.faction]},40).outerHTML+'</span><span class="sline">'+sumLine()+'</span><button class="btn" data-a="cfgopen" aria-label="Change faction, players, length and levels">Change</button></div>'+'<div class="opts2 qnp"><div class="row"><span>Computers</span><div class="seg">'+[2,3,4].map(n=>'<button class="'+(sv.np===n?'on':'')+'" data-a="np" data-v="'+n+'" aria-label="'+(n-1)+' computer opponent'+(n>2?'s':'')+'">'+(n-1)+'</button>').join('')+'</div></div>'+extrasRow()+'</div><p class="ssub">'+esc(STORY[sv.faction].enjoy)+'</p>'+go;
+  return head+'<p class="ssub">Each faction plays the same rules with its own cards and powers. Pick the story you like.</p>'+(firstTime()?guide:'')+'<div class="fgrid">'+FIDS.map(f=>facCard(f,f===sv.faction)).join('')+'</div>'+optionsHTML(false).replace(/<\/div>$/,extrasRow()+'</div>')+go}
 function cfgDialogHTML(){return '<div class="cfgdlg" role="dialog" aria-label="Configure the game"><div class="cfghead"><b>Configure</b><button class="btn" data-a="cfgclose">Done</button></div><div class="cfgbody"><div class="fgrid">'+FIDS.map(f=>facCard(f,f===sv.faction)).join('')+'</div>'+optionsHTML(false)+'</div><div class="cfgfoot"><button class="btn pri big" data-a="cfgclose">Done</button></div></div>'}
 function onlineSetupHTML(){const host=NET.on&&isHost(),plan=host?netPlan():null;
   return '<div class="shead"><button class="sback" data-a="title" aria-label="Back to the title">‹</button><h2>Play online</h2></div><p class="ssub">Host a room. Send friends the code or link. Every browser connects directly. Nobody sees another hand. Empty seats go to the computer.</p>'+onlineBlock()+
    (host?'<h2 class="sh2">Your faction</h2><div class="fgrid">'+FIDS.map(f=>facCard(f,f===sv.faction)).join('')+'</div>'+optionsHTML(true,plan)+'<div class="sgo"><button class="sbtn big" data-a="start" data-start="go"><b>Start online game</b></button>'+(G&&UI.started?'<button class="sbtn" data-a="netback"><b>Back to the game</b></button>':'')+'</div>':'')}
 function startFromSetup(){hideStart();try{localStorage.setItem('tb_played','1')}catch(e){}const lv=sv.levels.slice();
-  const o={np:sv.np,length:sv.length,faction:sv.faction,levels:lv.map((l,i)=>i===0?l:sv.levels[i]),guide:sv.guide};
+  const o={np:sv.np,length:sv.length,faction:sv.faction,levels:lv.map((l,i)=>i===0?l:sv.levels[i]),guide:sv.guide,extras:setupExtras()};
   newGame(sv.mode==='watch'?'ai':sv.mode,o)}

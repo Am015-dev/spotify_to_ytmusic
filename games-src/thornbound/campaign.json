@@ -149,7 +149,7 @@
         { "who": "quill", "text": "You voted, and the vote paid. Now you know why old women sit in councils." }
       ],
       "opponent": { "name": "Mother Quill", "portrait": "camp-quill.webp", "emoji": "🦉", "cast": "quill",
-        "personality": "Slow and calculating; fills the Councils and cashes in late.",
+        "personality": "Slow and calculating; fills the Councils and trades them for Influence late.",
         "aiLevel": "normal", "aiStyle": "gathering" },
       "setup": { "np": 3, "length": "standard", "faction": "clans", "seatFactions": ["clans", "gathering", "nobility"], "seed": null },
       "twist": null,
@@ -254,7 +254,7 @@
       "intro": [
         { "who": "orlen", "text": "The Synod has dreamt your every move. Twice over, and slowly." },
         { "who": "ysolde", "text": "Four houses now. Orlen thinks longer than anyone; give him nothing to read." },
-        { "who": "ysolde", "text": "Shrine and Ash Heap keep your deck fresh. Attrition shrinks the careless hand." }
+        { "who": "ysolde", "text": "Shrine and Ash Heap keep your deck fresh. An empty deck shrinks the careless hand." }
       ],
       "outro": [
         { "who": "orlen", "text": "The dream was wrong. How... refreshing. The Hierophant will want to meet you." }

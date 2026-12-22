@@ -49,7 +49,7 @@ const plateN = (type, d, on) => artNode('p|' + type + '|' + d + '|' + (on || '')
 // seat -> diner (chef portrait / colour). Local games may seat any of the chefs; online games use the seat number.
 const chefOf = s => UI.chefs && UI.chefs[s] != null ? UI.chefs[s] : s;
 const avC = (c, size) => artNode('a|' + c + '|' + size, () => KIT.avatarSVG(c % 5, { size }));
-const avN = (i, size) => avC(chefOf(i), size);
+const avN = (i, size) => G && G.players[i] && G.players[i].dummy ? h('span.thirdav', { html: KIT.clocheImg({ w: size }) }) : avC(chefOf(i), size);   // nobody sits at the third table: a covered dish
 const backN = w => artNode('b|' + w, () => KIT.backSVG({ w }));
 const plateS = (type, d, on) => cached('p|' + type + '|' + d + '|' + (on || ''), () => KIT.plateSVG(type, on ? { d, on } : { d }));
 const avatarC = (c, size) => cached('a|' + c + '|' + size, () => KIT.avatarSVG(c % 5, { size }));
@@ -63,7 +63,7 @@ function cardDiv(type, w, on) { const d = h('div.cd'); d.style.width = w + 'px';
 // a small row of cards (one per dish, each w px wide), e.g. the Seaweed Rolls on a counter
 function dishRow(keys, w) { return h('div.dishrow', { style: 'display:flex;gap:4px;justify-content:center;align-items:flex-start;flex-wrap:wrap' }, keys.map(k => cardDiv(k, w))); }
 // ---- game helpers
-const humans = () => G ? G.players.map((p, i) => p.ai ? -1 : i).filter(i => i >= 0) : [];
+const humans = () => G ? G.players.map((p, i) => p.ai || p.dummy ? -1 : i).filter(i => i >= 0) : [];
 const hotSeat = () => !!G && !NET.on && humans().length > 1;
 const watching = () => !!G && humans().length === 0;
 function viewSeat() { if (!G) return -1; if (NET.on) return NET.mySeat; if (hotSeat()) return UI.holder; const hs = humans(); return hs.length ? hs[0] : -1; }
@@ -204,6 +204,6 @@ function newsEl() {
 }
 // ---- story wording (story.js) used by the turn line
 const ST = KK.STORY;
-const nextNm = () => { const v = viewSeat(); return G ? pname(((v >= 0 ? v : 0) + 1) % G.np) : ''; };
+const nextNm = () => { const v = viewSeat(); return G ? pname(KK.nextSeat(G, v >= 0 ? v : 0)) : ''; };
 const rivalNm = () => { if (!G) return ''; const v = viewSeat(), pend = KK.pending(G).filter(s => s !== v); const s = pend.length ? pend[0] : (v === 0 ? 1 : 0); return pname(s % G.np); };
 function sayT(k) { return (ST.say[k] || '').replace(/%N/g, nextNm()).replace(/%R/g, rivalNm()); }

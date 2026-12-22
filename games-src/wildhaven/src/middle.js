@@ -1,0 +1,107 @@
+/* Wildhaven, the shared middle of the table (global WHM): reputation track, display with "your reach", helper board, partner zoos,
+   universities, donation, conservation projects, break track, and each player's X-tokens and helpers. Drawn from the game state only.
+   Laptop: it lies in the left column under the rivals' zoos, always in view. Phone: the first thing in the "Table" window.
+   Every part answers a tap with one sentence in the board's own line. */
+var WHM = (function () {
+  'use strict';
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var COL = ['#2f66ab', '#b83e2c', '#8a6410', '#3f7a33'], line = '';
+  var UNI = { u1: 'Hand limit 5', u2: '2 science', u3: '1 science, 2 rep.' };
+  function icon(k) { var u = window.WHART && WHART.icon(k); if (!u) return null; var i = el('img', 'whm-ic'); i.src = u; i.alt = ''; return i; }
+  function iname(k) { return (window.WH_NAMES && WH_NAMES.icons && WH_NAMES.icons[k]) || k; }
+  function meeple(s, k) { var m = el('i', 'whm-mp' + (k ? ' ' + k : '')); if (s != null) m.style.setProperty('--sc', COL[s]); return m; }
+  function part(tag, cls, say) { var e = el(tag, cls); if (say) e.setAttribute('data-m', say); if (tag === 'button') e.type = 'button'; return e; }
+  function who(G, s) { return s === WHP.seat() ? 'you' : (G.seats[s] && G.seats[s].name) || 'a rival'; }
+  // what a project counts, in words: [the thing, how many I have now or null]
+  function wants(G, seat, pr) {
+    var have = pr.kind === 'release' ? null : WH.API.projCount(G, seat, pr, WH.icons(G, seat));
+    var w = { kinds: 'different animal kinds', lands: 'different continents', small: 'small animals', large: 'large animals' }[pr.icon] || iname(pr.icon) + (pr.kind === 'base' ? ' icons' : '');
+    return [w, have];
+  }
+  function show(feat, G) { return !window.WHT || !WHT.feat || WHT.feat(G, feat); }
+  function board(G, seat, P) {
+    P = P || {};
+    var p = G.pl[seat], b = el('section', 'whm'), D = WH.DATA, i, s; b.setAttribute('aria-label', 'The shared table'); b.setAttribute('data-n', G.n);
+    var max = WH.folderMax(p);
+    // reputation + display
+    if (show('cards', G)) {
+      if (show('assoc', G)) {
+        var rt = part('button', 'whm-rep', 'Reputation: the further you are, the more display cards you may reach. Helpers and some cards move it.');
+        rt.appendChild(el('b', '', 'Reputation'));
+        var tr = el('span', 'whm-reptr'); for (i = 1; i <= D.maxRep; i++) { var c = el('span', 'whm-rc' + (i > 9 ? ' whm-far' : '')); c.appendChild(el('small', '', String(i))); for (s = 0; s < G.n; s++) if (G.pl[s].rep === i) c.appendChild(meeple(s, 'whm-disc')); tr.appendChild(c); }
+        rt.appendChild(tr); b.appendChild(rt);
+      }
+      var d = el('div', 'whm-disp');
+      G.disp.forEach(function (id, j) {
+        var near = j < max, x = part('button', 'whm-card' + (near ? '' : ' whm-out') + (j === max && max > 0 ? ' whm-rope' : '') + (P.disp && P.disp[j] ? ' whm-lit' : '')); x.setAttribute('data-md', j);
+        if (id) { x.appendChild(WHT.cardFace(id)); x.setAttribute('aria-label', 'Display card ' + (j + 1) + ': ' + WHR.nm(id) + (near ? ', in your reach' : ', out of your reach')); }
+        x.appendChild(el('i', 'whm-num', String(j + 1))); d.appendChild(x);
+      });
+      b.appendChild(d);
+      b.appendChild(el('p', 'whm-reach', 'You reach ' + (max >= 6 ? 'all six cards' : 'card' + (max > 1 ? 's 1 to ' + max : ' 1')) + '. Deck: ' + G.deck.length + ' cards.'));
+    }
+    // helper board
+    if (show('assoc', G)) {
+      var h = el('div', 'whm-tasks'), T = [
+        ['rep', 'Reputation', 'Send a helper with Association at strength 2: 2 reputation.'],
+        ['zoo', 'Partner zoo', 'Send a helper at strength 3: take a partner zoo. Its animals cost 3 less.'],
+        ['uni', 'University', 'Send a helper at strength 4: take a university.'],
+        ['proj', 'Project', 'Send a helper at strength 5: support a conservation project below.']];
+      T.forEach(function (t) {
+        var x = part('button', 'whm-task whm-t-' + t[0], t[2]), hd = el('span', 'whm-th'); hd.appendChild(el('b', '', t[1])); hd.appendChild(el('i', 'whm-str', String(D.taskCost[t[0]]))); x.appendChild(hd);
+        var st = el('span', 'whm-stand'), any = 0; for (s = 0; s < G.n; s++) for (i = 0; i < ((G.tasks[t[0]] || {})[s] || 0); i++) { st.appendChild(meeple(s)); any++; }
+        if (!any) st.appendChild(meeple(null, 'whm-hole')); x.appendChild(st);
+        var it = el('span', 'whm-items');
+        if (t[0] === 'rep') it.appendChild(el('span', '', '+2'));
+        if (t[0] === 'zoo') ['afr', 'ame', 'asi', 'aus', 'eur'].forEach(function (k) { it.appendChild(el('span', 'whm-zoo' + (G.zoosAv.indexOf(k) < 0 ? ' whm-gone' : ''), iname(k))); });
+        if (t[0] === 'uni') D.unis.forEach(function (u) { var z = el('span', 'whm-uni' + (G.unisAv.indexOf(u.id) < 0 ? ' whm-gone' : ''), UNI[u.id]); it.appendChild(z); });
+        if (t[0] === 'proj') it.appendChild(el('span', '', 'see below'));
+        x.appendChild(it); h.appendChild(x);
+      });
+      b.appendChild(h);
+    }
+    // projects
+    if (show('conservation', G) || !G.scn) {
+      var pj = el('div', 'whm-projs');
+      WH.API.projectsInPlay(G).forEach(function (pid) {
+        var pr = WH.CARD[pid], w = wants(G, seat, pr), sl = G.slots[pid] || [];
+        var x = part('button', 'whm-proj'); x.setAttribute('data-mz', pid); var hd = el('span', 'whm-ph2'), ic = icon(pr.icon); if (ic) hd.appendChild(ic); hd.appendChild(el('b', '', WHR.nm(pid))); x.appendChild(hd);
+        x.appendChild(el('span', 'whm-want', pr.kind === 'release' ? 'set one free: ' + w[0] : w[0] + ': you ' + w[1]));
+        var lv = el('span', 'whm-lvs');
+        pr.slots.forEach(function (q, j) {
+          var l = el('span', 'whm-lv' + (sl[j] === -1 ? ' whm-shut' : sl[j] != null ? ' whm-took' : w[1] != null && w[1] >= q.need ? ' whm-open' : '')); if (sl[j] != null && sl[j] >= 0) l.style.setProperty('--sc', COL[sl[j]]);
+          l.appendChild(el('small', '', (pr.kind === 'release' ? 'size ' : '') + q.need)); var g = el('b', '', '+' + q.cp); g.appendChild(WHR.ic('cons')); l.appendChild(g); lv.appendChild(l);
+        });
+        x.appendChild(lv); pj.appendChild(x);
+      });
+      b.appendChild(pj);
+    }
+    // break track + donation
+    var low = el('div', 'whm-low');
+    if (G.brkMax && show('break', G)) {
+      var left = G.brkMax - G.brk, bk = part('button', 'whm-brk', 'Break track: Cards moves it 2, taking money with Sponsors moves it too. At the end every zoo is paid and keeps 3 cards.');
+      bk.appendChild(el('b', '', left > 0 ? 'Break in ' + left : 'Break now')); var bt = el('span', 'whm-brt'); for (i = 0; i <= G.brkMax; i++) { var q = el('i', i === G.brkMax ? 'whm-gate' : i < G.brk ? 'whm-past' : ''); if (i === G.brk) q.className += ' whm-now'; bt.appendChild(q); } bk.appendChild(bt); low.appendChild(bk);
+    }
+    if (show('assoc', G)) { var dn = part('button', 'whm-don', 'Donation: with an upgraded Association card you may also pay this for 1 conservation. The price rises each time.'); dn.appendChild(el('b', '', 'Donation')); var dv = el('span'); dv.appendChild(document.createTextNode(WH.donationCost(G) + ' ')); dv.appendChild(WHR.ic('money')); dn.appendChild(dv); low.appendChild(dn); }
+    if (low.childNodes.length) b.appendChild(low);
+    // everybody's tokens
+    if (show('assoc', G)) {
+      var pls = el('div', 'whm-pls');
+      for (s = 0; s < G.n; s++) {
+        var o = G.pl[s], r = part('button', 'whm-pl', (s === seat ? 'You have ' : who(G, s) + ' has ') + o.x + ' X-tokens and ' + o.wFree + ' of ' + o.wTotal + ' helpers free. Each X-token makes one action 1 stronger.'); r.style.setProperty('--sc', COL[s]);
+        r.appendChild(el('b', '', s === seat ? 'You' : who(G, s))); var hs = el('span', 'whm-hs'); for (i = 0; i < 4; i++) hs.appendChild(meeple(i < o.wFree ? s : null, i < o.wFree ? '' : i < o.wTotal ? 'whm-away' : 'whm-hole')); r.appendChild(hs);
+        var xs = el('span', 'whm-xs', o.x + ' '); xs.appendChild(WHR.ic('x')); r.appendChild(xs); pls.appendChild(r);
+      }
+      b.appendChild(pls);
+    }
+    var ln = el('p', 'whm-line', line || 'Tap any part to see what it does.'); ln.setAttribute('aria-live', 'polite'); b.appendChild(ln);
+    b.addEventListener('click', function (ev) {
+      var t = ev.target.closest('[data-m],[data-md],[data-mz]'); if (!t) return; ev.stopPropagation();
+      if (t.hasAttribute('data-md')) { var j = +t.getAttribute('data-md'); WHT.liftDisp(j); return; }
+      if (t.hasAttribute('data-mz')) { WHP.zoom(t.getAttribute('data-mz')); return; }
+      line = t.getAttribute('data-m'); ln.textContent = line; clearTimeout(board.t); board.t = setTimeout(function () { line = ''; }, 6000);
+    });
+    return b;
+  }
+  return { board: board };
+})();

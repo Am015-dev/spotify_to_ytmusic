@@ -30,6 +30,8 @@ var WHR = (function () {
     hexz: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#8fc46a" stroke="#2f5a1f" stroke-width="1.8"/></svg>',
     inc: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.5" fill="#e7b33c" stroke="#7a5310" stroke-width="1.6"/><path d="M17.5 11V3.5M14.3 6.7l3.2-3.2 3.2 3.2" stroke="#2b2418" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
+  IC.kiosk = '<svg viewBox="0 0 24 24"><path d="M4 10h16v11H4z" fill="#f3e3bd" stroke="#4a3413" stroke-width="1.5"/><path d="M2.500 10L5 3.500h14L21.500 10z" fill="#c8503a" stroke="#4a3413" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.500 3.500L7.500 10M15.500 3.500L16.500 10M12 3.500V10" stroke="#fff5e0" stroke-width="1.6"/><path d="M7 14h10" stroke="#4a3413" stroke-width="1.8"/></svg>';
+  IC.patron = '<svg viewBox="0 0 24 24"><path d="M12 13.500l3 7.500-3-2-3 2z" fill="#b8475a" stroke="#5a1a28" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="9" r="6.500" fill="#e7b33c" stroke="#6b4b0e" stroke-width="1.5"/><path d="M12 5.300l1.200 2.500 2.700.3-2 1.900.6 2.700-2.500-1.400-2.500 1.400.6-2.700-2-1.900 2.700-.3z" fill="#fff5d8" stroke="#6b4b0e" stroke-width=".7"/></svg>';
   function ic(k, cls) { var s = el('span', 'wh-ic ' + (cls || '')); s.innerHTML = IC[k] || ''; s.setAttribute('aria-hidden', 'true'); return s; }
   function picIcon(k) {
     var u = WHART.icon(k);
@@ -114,11 +116,11 @@ var WHR = (function () {
   function center(r, c) { return [HW / 2 + c * HW + (r & 1 ? HW / 2 : 0), HH / 2 + r * HH * 0.75]; }
   var BCOL = { kiosk: '#d9783b', pavilion: '#c55a8c', enc1: '#a77b4a', enc2: '#a77b4a', enc3: '#a77b4a', enc4: '#a77b4a', enc5: '#a77b4a', petting: '#d1a33a', reptile: '#4f8a5b', aviary: '#4d7fb3' };
   // bonus kind -> icon key in IC, plain name, one-line effect, optional number shown next to the icon
-  var BON = { x: 'x', m5: 'money', card: 'card', rep: 'rep', worker: 'worker', cp: 'cons', cp1: 'cons', upgrade: 'up', inc3: 'inc' };
-  var BONN = { x: 'X-token', m5: 'Money', card: 'Card', rep: 'Reputation', worker: 'Helper', cp: 'Conservation', cp1: 'Conservation', upgrade: 'Upgrade', inc3: 'Income' };
-  var BONX = { x: 'Take 1 X-token.', m5: 'Gain 5 money.', card: 'Take 1 card from the deck or from the display in reach.', rep: 'Gain 1 reputation.', worker: 'Wake 1 more helper for Association tasks.', cp: 'Gain 1 conservation.', upgrade: 'Upgrade one of your action cards.', inc3: 'Adds income at the break. No bonus now.' };
+  var BON = { x: 'x', m5: 'money', card: 'card', rep: 'rep', worker: 'worker', cp: 'cons', cp1: 'cons', upgrade: 'up', inc3: 'inc', m2: 'money', kiosk: 'kiosk', patron: 'patron' };
+  var BONN = { x: 'X-token', m5: 'Money', card: 'Card', rep: 'Reputation', worker: 'Helper', cp: 'Conservation', cp1: 'Conservation', upgrade: 'Upgrade', inc3: 'Income', m2: 'Small coin', kiosk: 'Free kiosk', patron: 'Patron' };
+  var BONX = { x: 'Take 1 X-token.', m5: 'Gain 5 money.', card: 'Take 1 card from the deck or from the display in reach.', rep: 'Gain 1 reputation.', worker: 'Wake 1 more helper for Association tasks.', cp: 'Gain 1 conservation.', upgrade: 'Upgrade one of your action cards.', inc3: '3 money now and in every break.', m2: 'Gain 2 money.', kiosk: 'Place 1 kiosk for free.', patron: 'Turn deck cards over until a sponsor shows and take it.' };
   var BONNUM = { m5: '5', m10: '10', x3: '3', inc3: '3', rep2: '2', cp1: '1', card3: '3' };
-  var BONORDER = ['x', 'm5', 'card', 'rep', 'worker'];
+  var BONORDER = ['x', 'm5', 'm2', 'card', 'rep', 'worker', 'kiosk', 'patron'];
   // one bonus badge: round cream disc, icon (nested svg from IC) and optional small number; <title> gives the plain name
   function bonusG(kind, cx, cy) {   // ONE style for every printed space: a 32-unit cream disc (32 px on a phone), one drop shadow, a 24-unit icon, no number
     var key = kind === 'lock' ? 'lock' : (BON[kind] || 'x'), g = upright(sv('g', { class: 'wh-bon wh-bon-' + kind }), cx, cy);
@@ -128,7 +130,31 @@ var WHR = (function () {
     var holder = sv('g', {});
     holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + (cx - 12) + '" y="' + (cy - 12) + '" width="24" height="24" viewBox="0 0 24 24">');
     while (holder.firstChild) g.appendChild(holder.firstChild);
+    if (kind === 'm2') { g.appendChild(sv('circle', { cx: cx + 10, cy: cy + 9, r: 7, fill: '#fbf4e2', stroke: '#5e4a22', 'stroke-width': 1.2 })); var n2 = sv('text', { x: cx + 10, y: cy + 13, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:800', fill: '#2b2418' }); n2.textContent = '2'; g.appendChild(n2); }   // the small coin differs from the big one
     return g;
+  }
+  // the printed special places of the advanced zoo maps, drawn in one style: T tower, O open area, K kitchen, H trade dock, I study house
+  var FEAT = {
+    T: '<path d="M-8 13L-4-5H4L8 13M-6 5H6M-5 0H5" fill="none" stroke="#5b3b17" stroke-width="2"/><path d="M-8-13H8V-5H-8z" fill="#e2c48a" stroke="#4a3413" stroke-width="1.6"/><path d="M-10-13L0-19 10-13z" fill="#b8503a" stroke="#4a3413" stroke-width="1.6" stroke-linejoin="round"/><path d="M-4-12v6M0-12v6M4-12v6" stroke="#4a3413" stroke-width="1.2"/>',
+    O: '<path d="M-13 12V-6M13 12V-6" stroke="#5b3b17" stroke-width="3"/><path d="M-15-6Q0-20 15-6" fill="none" stroke="#5b3b17" stroke-width="3"/><path d="M-12 12L-1 8V-9L-12-4zM12 12L1 8V-9L12-4z" fill="#d9b06c" stroke="#4a3413" stroke-width="1.4" stroke-linejoin="round"/>',
+    K: '<path d="M-14-2H14V13H-14z" fill="#f3e3bd" stroke="#4a3413" stroke-width="1.6"/><path d="M-17-2L-11-14H11L17-2z" fill="#4f7f4a" stroke="#2c4a28" stroke-width="1.6" stroke-linejoin="round"/><circle cx="0" cy="6" r="5" fill="#fff" stroke="#4a3413" stroke-width="1.3"/><path d="M-9 2V11M-10.500 2v3h3V2M9 2V11M9 2q3 3 0 5" fill="none" stroke="#4a3413" stroke-width="1.4"/>',
+    H: '<path d="M-17 11H17" stroke="#5b3b17" stroke-width="4"/><path d="M-8 11V-14L10-8M-8-5L4-10" fill="none" stroke="#5b3b17" stroke-width="2.4"/><path d="M10-8V0" stroke="#4a3413" stroke-width="1.3"/><path d="M5 0H15V8H5z" fill="#c98a3c" stroke="#4a3413" stroke-width="1.5"/><path d="M-15 3H-10V9H-15z" fill="#c98a3c" stroke="#4a3413" stroke-width="1.4"/>',
+    I: '<path d="M-15 13V-4L0-12 15-4V13z" fill="#dfe7ec" stroke="#2f4a5c" stroke-width="1.7" stroke-linejoin="round"/><path d="M-9 13V0M-3 13V0M3 13V0M9 13V0" stroke="#2f4a5c" stroke-width="2"/><path d="M-17 13H17" stroke="#2f4a5c" stroke-width="2.4"/><circle cx="0" cy="-6" r="2.200" fill="#2f4a5c"/>' };
+  function featG(t, cx, cy) {
+    var g = upright(sv('g', { class: 'wh-feat wh-feat-' + t }), cx, cy), h = sv('g', { transform: 'translate(' + cx + ' ' + cy + ')' });
+    h.innerHTML = '<ellipse cx="0" cy="14" rx="15" ry="3" fill="rgba(0,0,0,.25)"/>' + FEAT[t]; g.appendChild(h); return g;
+  }
+  // what makes each zoo map special: [short name of the place, what it does]
+  var MAPTX = {
+    A: 'A first pen and a kiosk already stand here. No special place.', B: 'An empty map without a special place. Good for a second game.',
+    C: 'Lookout tower: an animal in a pen beside it brings 2 extra appeal.', D: 'Open areas: a pen beside one counts as 2 spaces bigger.',
+    E: 'The spaces around the lake pay back 2 money each.', F: 'Trade dock: build beside it, then sell 1 hand card a turn for 3 money.',
+    G: 'Garden kitchen: every built space around it pays 1 money at each break.', H: 'Study house: build beside it, then every animal may miss 1 condition.',
+    I: 'Three spaces give a free kiosk. Cover all three: every kiosk pays 1 more.', J: 'Three patron spaces each find you a sponsor. Cover all three: sponsors count 1 level lower.' };
+  function mapInfo(id) { var m = D.maps.filter(function (x) { return x.id === id; })[0]; return m ? { id: id, name: m.name, text: MAPTX[id], tag: m.tag } : null; }
+  function mapPreview(id) {   // the bare map, for choosing one
+    var m = D.maps.filter(function (x) { return x.id === id; })[0], b = m.kiosk ? [{ type: 'kiosk', cells: [m.kiosk], an: [], printed: true }, { type: 'enc3', cells: m.enc3.slice(), an: [] }] : [];
+    var s = map({ pl: [{ map: id, bld: b, got: {} }] }, 0, {}); s.setAttribute('aria-label', m.name); return s;
   }
   // legend rows for the Rules book (s2): one icon + one plain line per bonus kind
   function bonusLegend() {
@@ -174,7 +200,7 @@ var WHR = (function () {
   var PENKIND = { reptile: 'sand', aviary: 'net', petting: 'straw', kiosk: 'paving', pavilion: 'paving' };
   function penGround(I, b) {
     if (PENKIND[b.type]) return PENKIND[b.type];
-    var w = 0, r = 0; b.cells.forEach(function (k) { (I.nb[k] || []).forEach(function (n) { var t = I.cells[n].t; if (t === 'W') w++; if (t === 'R') r++; }); });
+    var w = 0, r = 0; b.cells.forEach(function (k) { (I.nb[k] || []).forEach(function (n) { var t = I.cells[n].t; if (WH.MAP.isT(t, 'W')) w++; if (WH.MAP.isT(t, 'R')) r++; }); });
     return w ? 'wet' : r ? 'gravel' : 'earth';
   }
   function boulders(g, cx, cy, k) {   // rock terrain: three boulders that fill the cell
@@ -235,13 +261,14 @@ var WHR = (function () {
     I.keys.forEach(function (k) { var c = I.cells[k], xy = center(c.r, c.c); pave.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1.04), fill: 'url(#whg' + sid + 'p)', 'data-pave': c.c })); });
     s.appendChild(pave);
     I.keys.forEach(function (k) {
-      var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k], terr = cell.t === 'R' ? 'r' : cell.t === 'W' ? 'w' : 'g';
+      var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k], terr = /[RTK]/.test(cell.t) ? 'r' : /[WO]/.test(cell.t) ? 'w' : /[HI]/.test(cell.t) ? 'p' : 'g';
       var g = sv('g', { class: 'wh-hex wh-t' + terr, 'data-cell': k });
       var full = bi != null || terr !== 'g', fill = 'url(#whg' + sid + terr + ')';
       if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : 'url(#whpg' + sid + grounds[bi] + ')';
       g.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], full ? 1.02 : 0.9), fill: fill, stroke: full ? 'none' : 'rgba(60,80,30,.35)', 'stroke-width': 0.8, class: 'wh-ground' }));
-      if (bi == null && terr === 'r') boulders(g, xy[0], xy[1], 1);
-      if (bi == null && terr === 'w') pond(g, xy[0], xy[1]);
+      if (bi == null && FEAT[cell.t]) g.appendChild(featG(cell.t, xy[0], xy[1]));
+      else if (bi == null && terr === 'r') boulders(g, xy[0], xy[1], 1);
+      else if (bi == null && terr === 'w') pond(g, xy[0], xy[1]);
       if (bi != null && p.bld[bi].blocked) { var rt = sv('title', {}); rt.textContent = 'Rubble: cannot build here'; g.appendChild(rt); boulders(g, xy[0], xy[1], 0.8); }
       if (bi == null && /\d/.test(cell.t)) g.appendChild(bonusG('lock', xy[0], xy[1]));
       else if (bi == null && cell.bonus && !(p.got && p.got[k])) g.appendChild(bonusG(cell.bonus, xy[0], xy[1]));
@@ -440,7 +467,7 @@ var WHR = (function () {
       case 'upgrade': return 'Upgrade ' + actName(mv.a);
       case 'choose': return chooseName(mv.o);
       case 'tile': return 'Bonus tile: ' + chooseName(mv.o);
-      case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + (lc === 'inc3' ? ' (frees income space)' : '') : ''); }
+      case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + '' : ''); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
       case 'extra': return 'Extra ' + actName(mv.a) + ' action';
       case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to + (mv.to === 5 ? ': strength 5 next time' : ': the cards above it gain 1 strength');
@@ -452,6 +479,7 @@ var WHR = (function () {
       case 'keepFinal': return 'Keep final card ' + nm(mv.f);
       case 'tuck': return 'Tuck ' + nm(mv.c);
       case 'sell': return 'Sell ' + nm(mv.c);
+      case 'dock': return 'Sell ' + nm(mv.c) + ' for 3 money';
       case 'keepOf': return 'Keep ' + nm(mv.c);
       case 'digDisp': return 'Take ' + nm(G.disp[mv.i]);
       case 'digHand': return 'Swap ' + nm(mv.c);
@@ -467,7 +495,7 @@ var WHR = (function () {
   }
   function unis(u) { var x = (D.unis || []).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
   function chooseName(o) {
-    var M = { upgrade: 'Upgrade an action card', worker: 'Wake a helper', m10: '+10 money', x3: '+3 X-tokens', rep2: '+2 reputation', enc3: 'Free size 3 enclosure', inc3: 'More income at breaks', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', m5: '+5 money', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', card: 'Draw a card', tileOrMoney: 'Bonus tile or money', cp1: '+1 conservation' };
+    var M = { upgrade: 'Upgrade an action card', worker: 'Wake a helper', m10: '+10 money', x3: '+3 X-tokens', rep2: '+2 reputation', enc3: 'Free size 3 enclosure', inc3: '3 money now and at every break', inccp: '1 conservation now and at every break', tuck2: 'Tuck 2 cards for appeal, now and at every break', house: 'Free reptile house or aviary', kiosk: 'Free kiosk', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', m5: '+5 money', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', card: 'Draw a card', tileOrMoney: 'Bonus tile or money', cp1: '+1 conservation' };
     return M[o] || String(o);
   }
   function logLine(G, e) {
@@ -478,6 +506,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

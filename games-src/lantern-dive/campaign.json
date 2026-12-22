@@ -198,7 +198,7 @@
       "intro": [
         { "who": "brack", "text": "The tunnels fork again and again, and the radio drops out every few metres." },
         { "who": "maze", "text": "Every turn of mine looks like the last. Which signal will you trust today?" },
-        { "who": "nerea", "text": "Unknown waters: a drawn card picks the signalling rule. And nobody may win two more 1s than another." },
+        { "who": "nerea", "text": "Unknown waters: a drawn card picks the signalling rule." },
         { "who": "brack", "text": "Boss rule: no distress flare. If you light it, we pull you out." }
       ],
       "outro": [

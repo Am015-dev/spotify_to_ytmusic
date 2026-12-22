@@ -51,11 +51,14 @@ GAMES = {
     "wickdeep":         ("wickdeep",             "python3 build.py", "wickdeep.html"),
     "meadowfold":       ("meadowfold",           "python3 build.py", "meadowfold.html"),
     "via-tessera":      ("via-tessera",          "python3 build.py", "via-tessera.html"),
+    "hoardbreakers":    ("hoardbreakers",        "python3 build.py", "hoardbreakers.html"),   # new (22 Dec): not on the shelf, not deployed
+    "ochre-horizon":    ("ochre-horizon/game",   "python3 build.py", "ochre-horizon.html"),
 }
 
 # slug -> (dir relative to games-src with the game's own sweeps, [scripts]). Full run = the script's own default size (the gate); QUICK=1 makes it 4 games.
 SWEEPS = {
     "eternal-decks":    ("eternal-decks",       ["rules-test.js"]),
+    "hoardbreakers":    ("hoardbreakers",       ["rules-test.js", "first-test.js"]),
     "gloamwar":         ("gloamwar",            ["rules-test.js", "cards-test.js", "challenge-test.js"]),
     "onyx-atelier":     ("onyx-atelier",        ["rules-test.js", "story-test.js"]),
     "wickdeep":         ("wickdeep",            ["rules-test.js"]),
@@ -84,6 +87,7 @@ SWEEPS = {
     "wildhaven":        ("wildhaven",           ["logic-test.js", "challenge-test.js"]),
     "wildmark":         ("wildmark",            ["rules-test.js"]),
     "vinegrave":        ("vinegrave",           ["rules-test.js"]),
+    "ochre-horizon":    ("ochre-horizon/game",  ["rules-test.js"]),
 }
 PHONE_MS = {"crown-city-smash": 420000}   # its six phone scenarios need ~180 s on this machine (default limit per game is 180 s)
 TIMES = []   # (slug, check, seconds)

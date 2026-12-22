@@ -129,7 +129,7 @@ var WH_EFFECTS = (function () {
   // ---------------------------------------------------------------- sponsors: immediate effects
   function cellsOf(p) { var l = []; p.bld.forEach(function (b) { l = l.concat(b.cells); }); return l; }
   function touched(p, t) { return E.M.adjOf(p.map, cellsOf(p), t); }
-  function allOf(p, t) { var I = E.mapInfo(p); return I.keys.filter(function (k) { return I.cells[k].t === t; }); }
+  function allOf(p, t) { var I = E.mapInfo(p); return I.keys.filter(function (k) { return E.M.isT(I.cells[k].t, t); }); }
   function sponsor(api, G, s, sp) {
     var p = P(G, s), c, n;
     switch (sp.n) {

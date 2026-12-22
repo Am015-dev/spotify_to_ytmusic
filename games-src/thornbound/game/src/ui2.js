@@ -56,7 +56,7 @@ function relayoutSlots(){const m=MAP.m;if(!m)return;const n=G.np;
     for(let s=0;s<n;s++){const el=m.slotEl(a,s),el2=m.slotEl(b,s);if(el2)el2.style.display='none';if(!el)continue;const k=CARDH/slotH();
       lay.appendChild(el);el.setAttribute('transform','translate('+Math.round(seatX(s)-slotW()*k/2)+' '+cardY(r)+') scale('+k.toFixed(3)+')');
       el.setAttribute('data-reg',r);el.style.cursor='pointer'}
-    const lf=m.locEl(a)&&m.locEl(a).querySelector('.tb-lfx');if(lf)lf.setAttribute('transform','translate('+Math.round(500-pa.x)+' '+Math.round(cardY(r)+60-pa.y)+')')}}
+    const g=m.locEl(a),lf=g&&(g._fx=g.querySelector('.tb-lfx'));if(lf){lay.appendChild(lf);lf.setAttribute('transform','translate(500 '+(cardY(r)+60)+')')}}}   // the Clash flash lies in the cards' layer: inside the location it stretched that button across the region
 function mapTap(id,info){if(!G||!UI.started)return;
   if(UI.card&&UI.card.kind!=='pass'&&UI.card.kind!=='tip'){const c0=UI.card,fresh=c0._at&&Date.now()-c0._at<600;if(bfSkip()&&fresh&&info&&info.seat!=null){const rr=regOfLoc(LOCID.indexOf(id));setTimeout(()=>{if(G&&!UI.card&&rr!=null&&!isNaN(rr))regionTap(rr)},120)}return}   // F16b: a tap that lands as a narration pops up is queued, not dropped
   if(UI.pop){closePop(true)}
@@ -68,9 +68,11 @@ function mapTap(id,info){if(!G||!UI.started)return;
 const ownerOf=id=>id<0?-id-1:(id/100)|0;
 // while the 'cards flip' line is up the lane shows exactly the cards it names (the engine may already be a step ahead)
 const flipNow=r=>{const c=UI.card,x=c&&c.kind==='news'&&c.items&&c.items[0];return x&&x.flip&&x.m.r===r?x.vals:null};
-function slotState(V,r,s){const R=V.reg[r],fv=flipNow(r);if(fv&&fv[s]&&fv[s].length)return {count:fv[s].length,value:fv[s].reduce((a,b)=>a+b,0),faceDown:false};const up=R.up.filter(id=>ownerOf(id)===s),down=R.down.filter(id=>ownerOf(id)===s);
+// the picture of the seat's strongest face-up card in this region (its art key), or undefined
+function strongestImg(R,s){let best=null,bs=-1;for(const id of R.up)if(ownerOf(id)===s){const v=TB.cardInfo(G,id).strength;if(v>bs){bs=v;best=id}}return best==null?undefined:cardSpec(best).img}
+function slotState(V,r,s){const R=V.reg[r],fv=flipNow(r);if(fv&&fv[s]&&fv[s].length)return {count:fv[s].length,value:fv[s].reduce((a,b)=>a+b,0),faceDown:false,img:strongestImg(R,s)};const up=R.up.filter(id=>ownerOf(id)===s),down=R.down.filter(id=>ownerOf(id)===s);
   const rs=UI.clashRes[r];
-  if(up.length){let tot=0;for(const id of up)tot+=TB.cardInfo(G,id).strength;const st={count:up.length,value:tot,faceDown:false};
+  if(up.length){let tot=0;for(const id of up)tot+=TB.cardInfo(G,id).strength;const st={count:up.length,value:tot,faceDown:false,img:strongestImg(R,s)};
     if(rs&&rs.winner!=null){if(rs.winner===s)st.winner=true;else if(rs.winner>=0)st.loser=true}return st}
   if(down.length){const st={count:down.length,faceDown:true};const mine=down.find(id=>id>=0);if(mine!=null&&s===vs()){st.card=cardSpec(mine);st.mineId=mine}return st}
   return null}
@@ -105,7 +107,7 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
     // what the Location pays: a gold Influence coin on its outer shoulder
     f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y-36)+')"><circle r="34" fill="#f0c860" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#2a1608">+'+inf+'</text></g>');
     // the Favour disc waits on its Location until somebody takes it
-    if(l===2&&V.fav.h<0)f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
+    if(l===2&&V.fav.h<0&&taught('favour'))f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
     const kl=V.loc[l].kc.length;if(kl)f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y+38)+')"><rect x="-26" y="-32" width="52" height="64" rx="7" fill="#f0dfb2" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#3a1a0c" font-family="'+F+'">K</text></g>');
     const w=LOCN[l].split(' '),lines=w.length>1?[w[0],w.slice(1).join(' ')]:w;
     f.push('<g class="locname">'+lines.map((t,i)=>'<text x="'+p.x+'" y="'+Math.round(p.y+58-(fs-36)*.6+fs*.76+i*fs*.92)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#3a1a0c">'+esc(t)+'</text>').join('')+'</g>')}
@@ -116,6 +118,10 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
     for(let s=0;s<G.np;s++){const sp=V.pl[s].supp,cnt=sp.r[r]+sp.x[r];if(!cnt)continue;
       f.push('<g class="tbx-sup" data-seat="'+s+'" transform="translate('+Math.round(seatX(s)+(G.np>2?48:80))+' '+(cardY(r)+66)+')"><path d="'+PAWN+'" fill="'+fcol(s)+'" stroke="#fff3c4" stroke-width="5"/><text y="32" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#fff" font-family="'+F+'">'+cnt+'</text></g>')}}
   regionChips(f);
+  // steady rings round what the rivals changed since my last move
+  {const K=rivalMarks(),ring=(x,y,w,h,s,rx)=>{for(const [c,k] of [[fcol(s),9],['#fff3c4',16]])f.unshift('<rect class="tb-mark" pointer-events="none" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="none" stroke="'+c+'" stroke-width="'+k+'"/>')};
+    for(const [l,s] of K.loc){const p=m.locPos(LOCID[l]);ring(p.x-52,p.y-52,104,104,s,52)}
+    for(const [r,s] of K.slot){const w=slotW()*CARDH/slotH();ring(Math.round(seatX(s)-w/2-9),cardY(r)-9,Math.round(w+18),CARDH+18,s,14)}}
   ov.innerHTML=f.join('');supFly();evMark()}
 // Supporters walk from their owner's mat to the region
 function supFly(){const now={},V=UI.V;for(let r=0;r<3;r++)for(let s=0;s<G.np;s++)now[r+'|'+s]=V.pl[s].supp.r[r]+V.pl[s].supp.x[r];const was=MAP.supPrev;MAP.supPrev=now;if(!was||!ANIM||UI.noAnim||typeof flyEl!=='function')return;
@@ -157,4 +163,4 @@ function regionChips(f){if(!G||!UI.V||G.phase==='setup')return;const V=UI.V,me=v
 function renderCouncils(){const el=$('#cstrip');if(!el)return;const V=UI.V;if(!V||!G){el.innerHTML='';return}const me=vs();
   const n=DD.COUNCILS.reduce((a,c)=>a+V.council[c].length,0);const all='<button class="cs-c cs-f" data-a="road4" aria-label="Councils and Favour"><b>Councils</b><span>'+(n?n+(n>1?' cards':' card'):'empty')+'</span></button>';
   let tac='';if(me>=0){const P=V.pl[me];const left=P.tac.filter(t=>!t.ex&&!t.burn).length;tac='<button class="cs-c cs-t" data-a="rival" data-s="'+me+'" aria-label="Your Tactics"><b>Tactics</b><span>'+left+' left</span></button>'}
-  const h=all+tac;if(el._h!==h){el._h=h;el.innerHTML=h}}
+  const h=(taught('council')?all:'')+(taught('tactic')?tac:'');if(el._h!==h){el._h=h;el.innerHTML=h}}

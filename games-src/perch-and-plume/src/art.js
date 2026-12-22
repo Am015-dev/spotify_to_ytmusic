@@ -5,9 +5,34 @@ var ART = { items: {}, have: {} };
 (window.PP_ASSETS && PP_ASSETS.items || []).forEach(function (it) { ART.items[it.stem] = it; });
 (window.PP_HAVE || []).forEach(function (s) { ART.have[s] = 1; });
 var PAL = { F: '#4f7a45', G: '#c9a443', W: '#3f8193', ink: '#2a2116', paper: '#f6eedb', moss: '#23412f' };
+// where the bird sits in each painting [left, top, width, height] (fractions of the square picture): every frame, wide or small, shows that part
+var BIRDBOX = {
+  'amber-coot':[.00,.20,1.00,.70], 'amber-lark':[.00,.57,.75,.40], 'amber-pipit':[.10,.27,.60,.40], 'amber-teal':[.00,.00,.90,.45], 'ashen-bittern':[.30,.20,.65,.50], 'ashen-sandpiper':[.10,.50,.75,.45],
+  'bramble-crow':[.20,.60,.55,.40], 'bramble-dove':[.30,.40,.50,.55], 'briar-woodpecker':[.05,.15,.40,.65], 'cinder-egret':[.10,.10,.90,.70], 'cinder-kinglet':[.00,.04,.40,.40], 'clover-bittern':[.20,.50,.40,.45],
+  'clover-waxwing':[.20,.20,.50,.50], 'cobalt-grebe':[.00,.57,1.00,.40], 'cobalt-kestrel':[.40,.00,.40,.45], 'cobalt-tern':[.00,.00,1.00,1.00], 'copper-hawk':[.15,.00,.55,.65], 'copper-oriole':[.55,.15,.40,.45],
+  'copper-thrush':[.25,.00,.45,.45], 'copper-warbler':[.25,.00,.40,.40], 'dawn-tanager':[.10,.09,.45,.40], 'dusk-dove':[.25,.00,.65,.40], 'dusk-harrier':[.35,.15,.50,.65], 'dusk-vireo':[.15,.25,.60,.40],
+  'ember-lark':[.60,.20,.40,.50], 'ember-meadowlark':[.45,.40,.50,.45], 'ember-nuthatch':[.25,.12,.40,.40], 'fern-shrike':[.05,.45,.55,.45], 'fern-thrush':[.25,.17,.55,.40], 'fern-woodpecker':[.35,.00,.55,.40],
+  'gilded-jay':[.20,.30,.65,.60], 'gilded-kingfisher':[.30,.12,.70,.40], 'gilded-owl':[.10,.00,.60,.60], 'gilded-shrike':[.25,.20,.55,.40], 'gilded-sparrow':[.15,.50,.65,.45], 'gilded-treecreeper':[.30,.55,.60,.40],
+  'hazel-nuthatch':[.25,.45,.40,.40], 'hazel-owl':[.20,.00,.55,.80], 'hazel-quail':[.20,.00,.75,.70], 'hazel-warbler':[.10,.37,.65,.40], 'hollow-bunting':[.20,.60,.60,.40], 'hollow-hawk':[.10,.00,.70,.40],
+  'hollow-tanager':[.20,.30,.60,.40], 'juniper-waxwing':[.25,.35,.60,.65], 'lantern-bittern':[.00,.50,.90,.45], 'lantern-heron':[.10,.00,.85,.70], 'lantern-kingfisher':[.00,.27,.75,.40], 'lantern-owl':[.10,.40,.60,.60],
+  'lantern-plover':[.40,.57,.60,.40], 'larch-harrier':[.00,.20,.55,.80], 'larch-sandpiper':[.00,.57,.40,.40], 'larch-tanager':[.30,.00,.45,.50], 'marsh-quail':[.60,.10,.40,.70], 'marsh-vireo':[.30,.60,.40,.40],
+  'marsh-woodpecker':[.30,.35,.50,.40], 'meadow-oriole':[.12,.20,.40,.40], 'mist-dove':[.42,.25,.40,.45], 'mist-rail':[.20,.00,.65,.90], 'moss-jay':[.30,.00,.50,.50], 'moss-quail':[.25,.45,.65,.50],
+  'nettle-coot':[.00,.30,1.00,.65], 'nettle-grebe':[.35,.20,.65,.65], 'nettle-oriole':[.25,.15,.55,.65], 'opal-kestrel':[.10,.10,.60,.40], 'pebble-bunting':[.25,.00,.55,.40], 'pebble-crow':[.00,.20,.65,.50],
+  'pebble-harrier':[.00,.15,.85,.60], 'pebble-swift':[.30,.30,.65,.45], 'pebble-treecreeper':[.48,.34,.40,.40], 'pine-finch':[.55,.15,.45,.40], 'pine-meadowlark':[.03,.50,.77,.45], 'pine-teal':[.10,.00,.75,.40],
+  'pine-tern':[.25,.00,.40,.60], 'quill-sandpiper':[.45,.25,.55,.45], 'rush-pipit':[.15,.27,.60,.40], 'rush-plover':[.55,.30,.40,.45], 'russet-meadowlark':[.03,.57,.82,.40], 'russet-swift':[.25,.00,.65,.45],
+  'rust-nuthatch':[.05,.12,.40,.40], 'rust-swallow':[.10,.00,.70,.45], 'saffron-coot':[.00,.15,1.00,.55], 'saffron-crane':[.00,.00,1.00,.80], 'saffron-heron':[.00,.30,.70,.60], 'saffron-kestrel':[.10,.40,.70,.60],
+  'saffron-rail':[.25,.25,.65,.65], 'saffron-sparrow':[.29,.42,.40,.40], 'sedge-egret':[.05,.20,.95,.65], 'sedge-finch':[.45,.40,.40,.40], 'silver-bunting':[.40,.40,.45,.40], 'silver-treecreeper':[.25,.25,.40,.40],
+  'silver-waxwing':[.20,.40,.40,.60], 'slate-crane':[.00,.00,.95,1.00], 'slate-crow':[.00,.40,.95,.55], 'slate-jay':[.25,.20,.65,.40], 'slate-pipit':[.40,.55,.55,.40], 'slate-shrike':[.23,.00,.40,.70],
+  'slate-wren':[.15,.02,.40,.40], 'smoke-crane':[.03,.10,.87,.85], 'sorrel-finch':[.30,.41,.40,.40], 'storm-kingfisher':[.00,.33,.50,.42], 'storm-sparrow':[.10,.10,.60,.55], 'storm-wren':[.40,.32,.40,.40],
+  'sun-kinglet':[.42,.52,.40,.40], 'sun-plover':[.20,.00,.80,.60], 'thistle-swallow':[.45,.20,.40,.40], 'tidal-swallow':[.15,.00,.60,.40], 'tidal-vireo':[.30,.23,.40,.40], 'tidal-warbler':[.35,.15,.45,.40],
+  'tidal-wren':[.48,.00,.40,.40], 'umber-lark':[.00,.10,.60,.40], 'umber-swift':[.15,.10,.75,.60], 'velvet-kinglet':[.03,.05,.47,.40], 'velvet-rail':[.20,.32,.65,.40], 'velvet-teal':[.05,.00,.75,.55],
+  'velvet-tern':[.00,.00,1.00,1.00], 'velvet-thrush':[.10,.55,.65,.40], 'willow-egret':[.00,.00,.70,.90], 'willow-grebe':[.00,.40,.80,.55], 'wisp-hawk':[.55,.25,.40,.60], 'wisp-heron':[.05,.00,.85,.70]
+};
 function artFit(stem) { var it = ART.items[stem]; return it && (it.kind === 'bg' || it.kind === 'board' || it.kind === 'card' || it.kind === 'portrait') ? 'cover' : 'contain'; }
 function hashHue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 360; }
 function artHTML(stem, cls, ph) {
+  var f = stem.slice(0, 5) === 'bird-' && BIRDBOX[stem.slice(5)];
+  if (f && ART.have[stem]) return '<span class="art bfocus ' + (cls || '') + '" style="--x:' + f[0] + ';--y:' + f[1] + ';--w:' + f[2] + ';--h:' + f[3] + '"><img alt="" draggable="false" src="media/' + stem + '.webp"></span>';
   if (ART.have[stem]) return '<img class="art ' + (cls || '') + '" alt="" draggable="false" src="media/' + stem + '.webp" style="object-fit:' + artFit(stem) + '">';
   return '<span class="art ph ' + (cls || '') + '" data-slot="' + stem + '">' + (ph != null ? ph : placeholder(stem)) + '</span>';
 }
@@ -42,6 +67,7 @@ function birdSVG(body, wing, belly, kind) {
 function placeholder(stem) {
   var p = stem.split('-'), kind = p[0];
   if (kind === 'bird') {
+    var own = birdKit(famOf(stem.slice(5)), (PP.B[stem.slice(5)] || { h: 'F' }).h[0]); if (own) return own;   // the later 50 birds: one drawing per species
     var b = PP.B[stem.slice(5)], hue = hashHue(stem), h0 = b ? b.h[0] : 'F', hb = PAL[h0], sky = { F: '#a9c98f', G: '#ecd58a', W: '#9cc8d6' }[h0], gr = { F: '#3c6a38', G: '#a98a2c', W: '#2f6f82' }[h0];
     return '<svg class="phbg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="' + sky + '"/><circle cx="80" cy="20" r="14" fill="rgba(255,255,255,.55)"/>' +
       (h0 === 'F' ? '<path d="M0 0 L0 60 Q12 40 22 0Z M78 0 Q90 30 100 24 L100 0Z" fill="' + gr + '" opacity=".55"/>' : h0 === 'W' ? '<path d="M4 70 q6-26 8 0 M16 70 q6-34 8 0" stroke="' + gr + '" stroke-width="2" fill="none"/>' : '<path d="M8 80 l3-14 3 14 M86 80 l3-12 3 12" stroke="' + gr + '" stroke-width="2" fill="none"/>') +

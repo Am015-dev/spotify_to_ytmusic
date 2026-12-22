@@ -15,7 +15,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'vale-of-banners.html'))
       const long = {}, end = performance.now() + 100 * 65000; let gates = 0, last = '', still = performance.now(), ungated = 0, seq0 = G.seq;
       const od = window.doMove; let rivalMoves = 0; window.doMove = m => { if (!isHuman(VB.actor(G)) && m.k !== 'end' && m.k !== 'skip') rivalMoves++; return od(m); };
       (function f() {
-        const t = document.querySelector('#prompt').textContent; if (t.replace(/[^\w' +-]/g, ' ').trim().split(/\s+/).length > 12) long[t] = 1;
+        const t = (document.querySelector('#prompt').firstChild || {}).textContent || '';   /* the line itself, without the Show again button */ if (t.replace(/[^\w' +-]/g, ' ').trim().split(/\s+/).length > 12) long[t] = 1;
         const key = G.seq + t + !!UI.gate + UI.busy; if (key !== last) { last = key; still = performance.now(); }
         if (!document.querySelector('#rs').hidden) return done({ ok: true, gates, rivalMoves, long: Object.keys(long), vp: G.P.map(q => q.vp) });
         if (performance.now() - still > 100 * 4000 || performance.now() > end) return done({ ok: false, key, gates, rivalMoves, long: Object.keys(long), over: G.over });

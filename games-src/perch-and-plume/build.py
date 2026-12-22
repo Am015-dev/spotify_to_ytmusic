@@ -17,7 +17,7 @@ UI = ['render.js', 'turnui.js', 'story.js', 'coach.js', 'flow.js', 'screens.js',
 SRC = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn.js', os.path.join(S, 'scn.js')), ('shell.js', os.path.join(SH, 'shell.js')), ('gx-kit.js', os.path.join(SH, 'gx-kit.js')),
        ('gx-viewport.js', os.path.join(SH, 'gx-viewport.js')), ('gx-help.js', os.path.join(SH, 'gx-help.js')), ('gx-tutor.js', os.path.join(SH, 'gx-tutor.js')), ('gx-campaign.js', os.path.join(SH, 'gx-campaign.js')),
        ('gameaudio.js', os.path.join(SP, 'audio', 'gameaudio.js')), ('gx-music.js', os.path.join(SH, 'gx-music.js')),
-       ('data.js', os.path.join(S, 'data.js')), ('engine.js', os.path.join(S, 'engine.js')), ('ai.js', os.path.join(S, 'ai.js')), ('art.js', os.path.join(S, 'art.js'))] + [(f, os.path.join(S, f)) for f in UI]
+       ('data.js', os.path.join(S, 'data.js')), ('engine.js', os.path.join(S, 'engine.js')), ('ai.js', os.path.join(S, 'ai.js')), ('birdkit.js', os.path.join(S, 'birdkit.js')), ('art.js', os.path.join(S, 'art.js'))] + [(f, os.path.join(S, f)) for f in UI]
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))

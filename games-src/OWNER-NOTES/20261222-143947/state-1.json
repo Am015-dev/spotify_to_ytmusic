@@ -1,0 +1,1027 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/vale-of-banners/?dev=1",
+ "scn": null,
+ "build": "b8b5d9a684abd1d7beb1341391375a14",
+ "t": "2026-12-22T14:39:06.863Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1146,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "phase 0",
+   "round": 0,
+   "toMove": 0,
+   "seed": 545165578,
+   "over": false,
+   "winner": null,
+   "players": [
+    {
+     "seat": 0,
+     "name": "You",
+     "vp": 0
+    },
+    {
+     "seat": 1,
+     "name": "Tobin Reed",
+     "vp": 0
+    }
+   ],
+   "lastLog": [
+    {
+     "k": "round",
+     "phase": 0,
+     "round": 0,
+     "white": 1
+    }
+   ]
+  },
+  "G": {
+   "v": 1,
+   "rs": 545165578,
+   "n": 2,
+   "nPhases": 5,
+   "phase": 0,
+   "round": 0,
+   "seats": [
+    {
+     "name": "You",
+     "human": true,
+     "ai": "normal",
+     "style": null
+    },
+    {
+     "name": "Tobin Reed",
+     "human": false,
+     "ai": "easy",
+     "style": null
+    }
+   ],
+   "P": [
+    {
+     "estate": {
+      "18": {
+       "id": "home0",
+       "t": "castle",
+       "home": true
+      }
+     },
+     "store": [],
+     "goods": {},
+     "silver": 1,
+     "workers": 1,
+     "vp": 0,
+     "dice": [
+      6,
+      3
+     ],
+     "used": [
+      false,
+      false
+     ],
+     "bought": false,
+     "sold": 0,
+     "know": {},
+     "pos": 0,
+     "arr": 2,
+     "regDone": {},
+     "colDone": {},
+     "stat": {
+      "regions": 0,
+      "sales": 0,
+      "chain": 0
+     }
+    },
+    {
+     "estate": {
+      "18": {
+       "id": "home1",
+       "t": "castle",
+       "home": true
+      }
+     },
+     "store": [],
+     "goods": {
+      "2": 1,
+      "4": 1,
+      "5": 1
+     },
+     "silver": 1,
+     "workers": 1,
+     "vp": 0,
+     "dice": [
+      1,
+      1
+     ],
+     "used": [
+      false,
+      false
+     ],
+     "bought": false,
+     "sold": 0,
+     "know": {},
+     "pos": 0,
+     "arr": 1,
+     "regDone": {},
+     "colDone": {},
+     "stat": {
+      "regions": 0,
+      "sales": 0,
+      "chain": 0
+     }
+    }
+   ],
+   "depots": {
+    "1": [
+     {
+      "t": "ship",
+      "id": "ls12"
+     },
+     null
+    ],
+    "2": [
+     null,
+     null
+    ],
+    "3": [
+     {
+      "t": "mine",
+      "id": "ls13"
+     },
+     null
+    ],
+    "4": [
+     null,
+     null
+    ],
+    "5": [
+     null,
+     null
+    ],
+    "6": [
+     null,
+     null
+    ]
+   },
+   "goodsAt": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": []
+   },
+   "black": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": [
+    {
+     "t": "ship",
+     "id": "t146"
+    },
+    {
+     "t": "know",
+     "k": "k20",
+     "id": "t47"
+    },
+    {
+     "t": "ship",
+     "id": "t153"
+    },
+    {
+     "t": "mine",
+     "id": "t24"
+    },
+    {
+     "t": "pas",
+     "k": "goat",
+     "n": 3,
+     "id": "t120"
+    },
+    {
+     "t": "bld",
+     "k": "hall",
+     "id": "t60"
+    },
+    {
+     "t": "mine",
+     "id": "t19"
+    },
+    {
+     "t": "bld",
+     "k": "mkt",
+     "id": "t81"
+    },
+    {
+     "t": "mine",
+     "id": "t20"
+    },
+    {
+     "t": "know",
+     "k": "k16",
+     "id": "t43"
+    },
+    {
+     "t": "pas",
+     "k": "goose",
+     "n": 3,
+     "id": "t135"
+    },
+    {
+     "t": "know",
+     "k": "k6",
+     "id": "t33"
+    },
+    {
+     "t": "bld",
+     "k": "mint",
+     "id": "t91"
+    },
+    {
+     "t": "ship",
+     "id": "t159"
+    },
+    {
+     "t": "bld",
+     "k": "chapel",
+     "id": "t73"
+    },
+    {
+     "t": "pas",
+     "k": "goat",
+     "n": 4,
+     "id": "t122"
+    },
+    {
+     "t": "bld",
+     "k": "tower",
+     "id": "t102"
+    },
+    {
+     "t": "bld",
+     "k": "inn",
+     "id": "t84"
+    },
+    {
+     "t": "bld",
+     "k": "mint",
+     "id": "t93"
+    },
+    {
+     "t": "pas",
+     "k": "pig",
+     "n": 2,
+     "id": "t125"
+    },
+    {
+     "t": "bld",
+     "k": "mint",
+     "id": "t94"
+    },
+    {
+     "t": "bld",
+     "k": "hall",
+     "id": "t56"
+    },
+    {
+     "t": "ship",
+     "id": "t148"
+    },
+    {
+     "t": "bld",
+     "k": "chapel",
+     "id": "t70"
+    },
+    {
+     "t": "know",
+     "k": "k15",
+     "id": "t42"
+    },
+    {
+     "t": "bld",
+     "k": "mkt",
+     "id": "t79"
+    },
+    {
+     "t": "bld",
+     "k": "store",
+     "id": "t108"
+    },
+    {
+     "t": "bld",
+     "k": "carp",
+     "id": "t66"
+    },
+    {
+     "t": "know",
+     "k": "k13",
+     "id": "t40"
+    },
+    {
+     "t": "castle",
+     "id": "t10"
+    },
+    {
+     "t": "castle",
+     "id": "t5"
+    },
+    {
+     "t": "castle",
+     "id": "t15"
+    },
+    {
+     "t": "ship",
+     "id": "t158"
+    },
+    {
+     "t": "pas",
+     "k": "sheep",
+     "n": 3,
+     "id": "t113"
+    },
+    {
+     "t": "pas",
+     "k": "goose",
+     "n": 3,
+     "id": "t134"
+    },
+    {
+     "t": "bld",
+     "k": "store",
+     "id": "t107"
+    },
+    {
+     "t": "castle",
+     "id": "t7"
+    },
+    {
+     "t": "bld",
+     "k": "inn",
+     "id": "t87"
+    },
+    {
+     "t": "castle",
+     "id": "t11"
+    },
+    {
+     "t": "castle",
+     "id": "t8"
+    },
+    {
+     "t": "pas",
+     "k": "goose",
+     "n": 3,
+     "id": "t133"
+    },
+    {
+     "t": "ship",
+     "id": "t151"
+    },
+    {
+     "t": "bld",
+     "k": "chapel",
+     "id": "t74"
+    },
+    {
+     "t": "ship",
+     "id": "t162"
+    },
+    {
+     "t": "know",
+     "k": "k10",
+     "id": "t37"
+    },
+    {
+     "t": "know",
+     "k": "k25",
+     "id": "t52"
+    },
+    {
+     "t": "pas",
+     "k": "goose",
+     "n": 2,
+     "id": "t132"
+    },
+    {
+     "t": "bld",
+     "k": "mkt",
+     "id": "t78"
+    },
+    {
+     "t": "know",
+     "k": "k23",
+     "id": "t50"
+    },
+    {
+     "t": "pas",
+     "k": "goose",
+     "n": 4,
+     "id": "t136"
+    },
+    {
+     "t": "bld",
+     "k": "chapel",
+     "id": "t71"
+    },
+    {
+     "t": "bld",
+     "k": "carp",
+     "id": "t63"
+    },
+    {
+     "t": "know",
+     "k": "k19",
+     "id": "t46"
+    },
+    {
+     "t": "castle",
+     "id": "t4"
+    },
+    {
+     "t": "ship",
+     "id": "t149"
+    },
+    {
+     "t": "mine",
+     "id": "t18"
+    },
+    {
+     "t": "pas",
+     "k": "goat",
+     "n": 3,
+     "id": "t121"
+    },
+    {
+     "t": "ship",
+     "id": "t152"
+    },
+    {
+     "t": "bld",
+     "k": "tower",
+     "id": "t100"
+    },
+    {
+     "t": "castle",
+     "id": "t6"
+    },
+    {
+     "t": "know",
+     "k": "k21",
+     "id": "t48"
+    },
+    {
+     "t": "pas",
+     "k": "sheep",
+     "n": 3,
+     "id": "t114"
+    },
+    {
+     "t": "bld",
+     "k": "hall",
+     "id": "t59"
+    },
+    {
+     "t": "mine",
+     "id": "t26"
+    },
+    {
+     "t": "ship",
+     "id": "t157"
+    },
+    {
+     "t": "bld",
+     "k": "inn",
+     "id": "t85"
+    },
+    {
+     "t": "mine",
+     "id": "t22"
+    },
+    {
+     "t": "bld",
+     "k": "chapel",
+     "id": "t72"
+    },
+    {
+     "t": "pas",
+     "k": "pig",
+     "n": 4,
+     "id": "t129"
+    },
+    {
+     "t": "mine",
+     "id": "t21"
+    },
+    {
+     "t": "ship",
+     "id": "t163"
+    },
+    {
+     "t": "know",
+     "k": "k3",
+     "id": "t30"
+    },
+    {
+     "t": "bld",
+     "k": "tower",
+     "id": "t101"
+    },
+    {
+     "t": "bld",
+     "k": "inn",
+     "id": "t88"
+    },
+    {
+     "t": "castle",
+     "id": "t2"
+    },
+    {
+     "t": "pas",
+     "k": "pig",
+     "n": 3,
+     "id": "t128"
+    },
+    {
+     "t": "bld",
+     "k": "mkt",
+     "id": "t77"
+    },
+    {
+     "t": "pas",
+     "k": "goat",
+     "n": 3,
+     "id": "t119"
+    },
+    {
+     "t": "bld",
+     "k": "hall",
+     "id": "t57"
+    },
+    {
+     "t": "bld",
+     "k": "carp",
+     "id": "t64"
+    },
+    {
+     "t": "castle",
+     "id": "t13"
+    },
+    {
+     "t": "ship",
+     "id": "t156"
+    },
+    {
+     "t": "bld",
+     "k": "inn",
+     "id": "t86"
+    },
+    {
+     "t": "know",
+     "k": "k24",
+     "id": "t51"
+    },
+    {
+     "t": "bld",
+     "k": "tower",
+     "id": "t98"
+    },
+    {
+     "t": "bld",
+     "k": "mkt",
+     "id": "t80"
+    },
+    {
+     "t": "ship",
+     "id": "t144"
+    },
+    {
+     "t": "mine",
+     "id": "t23"
+    },
+    {
+     "t": "know",
+     "k": "k14",
+     "id": "t41"
+    },
+    {
+     "t": "know",
+     "k": "k1",
+     "id": "t28"
+    },
+    {
+     "t": "pas",
+     "k": "goat",
+     "n": 2,
+     "id": "t118"
+    },
+    {
+     "t": "know",
+     "k": "k18",
+     "id": "t45"
+    },
+    {
+     "t": "know",
+     "k": "k8",
+     "id": "t35"
+    },
+    {
+     "t": "bld",
+     "k": "store",
+     "id": "t105"
+    },
+    {
+     "t": "castle",
+     "id": "t9"
+    },
+    {
+     "t": "mine",
+     "id": "t27"
+    },
+    {
+     "t": "ship",
+     "id": "t147"
+    },
+    {
+     "t": "bld",
+     "k": "hall",
+     "id": "t58"
+    },
+    {
+     "t": "castle",
+     "id": "t14"
+    },
+    {
+     "t": "know",
+     "k": "k5",
+     "id": "t32"
+    },
+    {
+     "t": "mine",
+     "id": "t25"
+    },
+    {
+     "t": "ship",
+     "id": "t155"
+    },
+    {
+     "t": "ship",
+     "id": "t150"
+    },
+    {
+     "t": "ship",
+     "id": "t154"
+    },
+    {
+     "t": "ship",
+     "id": "t160"
+    },
+    {
+     "t": "bld",
+     "k": "store",
+     "id": "t106"
+    },
+    {
+     "t": "know",
+     "k": "k9",
+     "id": "t36"
+    },
+    {
+     "t": "pas",
+     "k": "pig",
+     "n": 3,
+     "id": "t127"
+    },
+    {
+     "t": "know",
+     "k": "k11",
+     "id": "t38"
+    },
+    {
+     "t": "bld",
+     "k": "carp",
+     "id": "t65"
+    },
+    {
+     "t": "castle",
+     "id": "t3"
+    },
+    {
+     "t": "bld",
+     "k": "mint",
+     "id": "t95"
+    }
+   ],
+   "bagB": [
+    {
+     "t": "bld",
+     "k": "hall",
+     "id": "t55",
+     "b": true
+    },
+    {
+     "t": "ship",
+     "id": "t138",
+     "b": true
+    },
+    {
+     "t": "mine",
+     "id": "t16",
+     "b": true
+    },
+    {
+     "t": "know",
+     "k": "k7",
+     "id": "t34",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "mint",
+     "id": "t90",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "tower",
+     "id": "t96",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "carp",
+     "id": "t62",
+     "b": true
+    },
+    {
+     "t": "ship",
+     "id": "t140",
+     "b": true
+    },
+    {
+     "t": "know",
+     "k": "k22",
+     "id": "t49",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "carp",
+     "id": "t61",
+     "b": true
+    },
+    {
+     "t": "pas",
+     "k": "sheep",
+     "n": 4,
+     "id": "t116",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "inn",
+     "id": "t83",
+     "b": true
+    },
+    {
+     "t": "ship",
+     "id": "t139",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "hall",
+     "id": "t54",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "inn",
+     "id": "t82",
+     "b": true
+    },
+    {
+     "t": "know",
+     "k": "k17",
+     "id": "t44",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "chapel",
+     "id": "t69",
+     "b": true
+    },
+    {
+     "t": "pas",
+     "k": "goat",
+     "n": 4,
+     "id": "t123",
+     "b": true
+    },
+    {
+     "t": "pas",
+     "k": "pig",
+     "n": 2,
+     "id": "t124",
+     "b": true
+    },
+    {
+     "t": "mine",
+     "id": "t17",
+     "b": true
+    },
+    {
+     "t": "pas",
+     "k": "goose",
+     "n": 4,
+     "id": "t137",
+     "b": true
+    },
+    {
+     "t": "know",
+     "k": "k12",
+     "id": "t39",
+     "b": true
+    },
+    {
+     "t": "pas",
+     "k": "sheep",
+     "n": 2,
+     "id": "t110",
+     "b": true
+    },
+    {
+     "t": "pas",
+     "k": "pig",
+     "n": 4,
+     "id": "t130",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "chapel",
+     "id": "t68",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "store",
+     "id": "t103",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "mkt",
+     "id": "t76",
+     "b": true
+    },
+    {
+     "t": "pas",
+     "k": "goat",
+     "n": 2,
+     "id": "t117",
+     "b": true
+    },
+    {
+     "t": "ship",
+     "id": "t142",
+     "b": true
+    },
+    {
+     "t": "know",
+     "k": "k2",
+     "id": "t29",
+     "b": true
+    },
+    {
+     "t": "castle",
+     "id": "t0",
+     "b": true
+    },
+    {
+     "t": "pas",
+     "k": "goose",
+     "n": 2,
+     "id": "t131",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "mint",
+     "id": "t89",
+     "b": true
+    },
+    {
+     "t": "castle",
+     "id": "t1",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "store",
+     "id": "t104",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "mkt",
+     "id": "t75",
+     "b": true
+    },
+    {
+     "t": "bld",
+     "k": "tower",
+     "id": "t97",
+     "b": true
+    },
+    {
+     "t": "ship",
+     "id": "t141",
+     "b": true
+    },
+    {
+     "t": "ship",
+     "id": "t143",
+     "b": true
+    },
+    {
+     "t": "know",
+     "k": "k26",
+     "id": "t53",
+     "b": true
+    }
+   ],
+   "gbag": [
+    1,
+    6,
+    6,
+    5,
+    5,
+    5,
+    2,
+    5,
+    3,
+    4,
+    6,
+    1,
+    1,
+    3,
+    6,
+    3,
+    5,
+    6,
+    5,
+    1,
+    2,
+    4,
+    2,
+    4,
+    2,
+    3,
+    1,
+    2,
+    6,
+    1,
+    1
+   ],
+   "rg": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "white": 1,
+   "order": [
+    0,
+    1
+   ],
+   "ti": 0,
+   "pend": [],
+   "arrc": 100,
+   "colTaken": {},
+   "over": false,
+   "log": [
+    {
+     "k": "round",
+     "phase": 0,
+     "round": 0,
+     "white": 1
+    }
+   ],
+   "noBlack": true,
+   "turn": 0,
+   "seq": 0,
+   "winner": null,
+   "solo": false,
+   "teams": false,
+   "seed0": 5
+  }
+ }
+}
