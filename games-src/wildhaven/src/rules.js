@@ -162,8 +162,7 @@ var WH_RULEBOOK = (function () {
       ['line', 'The zoo deck is the animal, sponsor and non-starting project cards together (212 cards).']] },
     { id: 'about', sec: 'About', title: 'About this version', blocks: [
       ['line', 'Names, words and drawings are ours. Numbers, costs and card effects follow the published game.'],
-      ['line', 'Nine of the ten zoo maps have the published spaces. River Bend is our own drawing on the same grid, because we found no public picture of that one.'],
-      ['note', 'Card pictures: engraved plates from two public domain works, The Royal Natural History (1890s) and The Illustrated Natural History (1860s).']] }];
+      ['line', 'Nine of the ten zoo maps have the published spaces. River Bend is our own drawing on the same grid, because we found no public picture of that one.']] }];
   return PAGES;
 })();
 GXR.init({ key: 'wildhaven', title: 'Rules', pages: WH_RULEBOOK, drawer: 'rulesd',
