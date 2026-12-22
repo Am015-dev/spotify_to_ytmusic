@@ -269,27 +269,29 @@ function effectChoice(G, s, ms, L) {
 // Armies march on places worth points and guard places in danger; every march is scored by the difference it makes to the two regions it touches.
 var WAR = { memo: {}, odd: {} };
 WAR.on = function (G) { return !G.scn; };
-WAR.W = { step: 1.2, taint: 0.8, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: 0.62, def: { D: 0.75, G: 0.8 }, pol: 0.4, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.25, noise: { easy: 6, normal: 0.22, hard: 0.04, expert: 0 } };
+WAR.W = { step: 1.75, taint: 0.9, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: { D: 0.44, G: 1 }, def: { D: 0.75, G: 1 }, pol: 0.4, raise: { D: 1, G: 0.6 }, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.6, front: 2.6, press: 1.6, noise: { easy: 6, normal: 0.22, hard: 0.04, expert: 0 } };
 WAR.PLAN = { D: { relic: { step: 1.35, off: 0.75, def: 0.8 }, war: { step: 0.95, off: 1.4, def: 0.9 }, mix: { step: 1, off: 1, def: 1 } } };
 WAR.FRONTS = { au: ['citadel', 'seawatch', 'brinemouth'], va: ['shieldkeep', 'hallowmead'], west: ['lanternvale', 'sailhaven', 'thistledown'], north: ['silverbough', 'oakthrone', 'hammerdeep', 'brightwater'] };
 WAR.SPOTS = REGIONS.filter(function (r) { return VP[r.set] && r.nat; }).map(function (r) { return r.id; });
 WAR.point = function (rid, s) { return VP[REG[rid].set] * (ownerSide(rid) === 'D' ? 1 : 2.5); };   // what a place is worth to whoever takes or loses it
 WAR.plan = function (G, s) { return (G.plan && G.plan[s] && G.plan[s].k) || (s === 'D' ? 'mix' : ''); };
-WAR.mul = function (G, s, k) { return s === 'D' ? WAR.PLAN.D[WAR.plan(G, 'D')][k] : 1; };
-WAR.bonus = function (G, s, rid) { var f = s === 'G' && WAR.FRONTS[WAR.plan(G, 'G')]; return f ? f.indexOf(rid) >= 0 ? 1.7 : 1 : s === 'D' && G.plan && G.plan.D && G.plan.D.at === rid ? 1.5 : 1; };
+WAR.mul = function (G, s, k) { return (s === 'D' ? WAR.PLAN.D[WAR.plan(G, 'D')][k] : 1) * (k === 'off' && WAR.press(G, s) ? WAR.W.press : 1); };
+WAR.press = function (G, s) { var c = WAR._p || (WAR._p = {}); return c[s] != null ? c[s] : c[s] = vpOf(G, s) >= VPWIN[s] * 0.6; };   // more than half of the points: now the rest is worth more
+WAR.bonus = function (G, s, rid) { var f = s === 'G' && WAR.FRONTS[WAR.plan(G, 'G')]; return f ? f.indexOf(rid) >= 0 ? WAR.W.front : 1 : s === 'D' && G.plan && G.plan.D && G.plan.D.at === rid ? 1.5 : 1; };
 WAR.st = function (G, a, all) { var t = 0; for (var n in a || {}) if (all || G.pol[n].s === 0) t += a[n][0] + a[n][1] * 1.7 + Math.min(3, a[n][2]) * 0.4; return t; };
 WAR.f = function (x) { return x <= 0.35 ? 0 : x >= 1.45 ? 1 : (x - 0.35) / 1.1; };
 WAR.def = function (G, rid) {   // how strong a place is against its attacker
   var o = controller(G, rid), a = G.A[rid], i = G.IN[rid], t = a && armySide(a) === o ? WAR.st(G, a, 1) : 0, set = REG[rid].set; if (i && armySide(i) === o) t += WAR.st(G, i, 1) * 1.2;
   return t + (set === 'strong' ? 2.6 : set === 'city' ? 1.2 : 0);
 };
+WAR.near = function (rid) { return WAR._n[rid] || (WAR._n[rid] = WAR.SPOTS.filter(function (r) { return DIST[rid][r] <= 6; }).map(function (r) { return { r: r, p: WAR.point(r), k: Math.pow(WAR.W.reach, DIST[rid][r]) }; })); }; WAR._n = {};
 WAR.army = function (G, s, rid, a) {   // what an army can still win from where it stands
   var st = WAR.st(G, a), best = 0, D = WAR._d || (WAR._d = {}); if (st < 1) return 0;
-  for (var i = 0; i < WAR.SPOTS.length; i++) {
-    var r = WAR.SPOTS[i], d = DIST[rid][r]; if (d > 6 || controller(G, r) === s) continue;
-    if (D[r] == null) D[r] = WAR.def(G, r); var v = WAR.point(r) * WAR.bonus(G, s, r) * WAR.f(st / D[r]) * Math.pow(WAR.W.reach, d); if (v > best) best = v;
+  for (var L = WAR.near(rid), i = 0; i < L.length; i++) {
+    var x = L[i], r = x.r; if (controller(G, r) === s) continue; if (D[r] == null) D[r] = WAR.def(G, r);
+    var v = x.p * WAR.f(st / D[r]) * x.k; if (!v) continue; v *= WAR.bonus(G, s, r); if (v > best) best = v;
   }
-  return best * WAR.W.off * WAR.mul(G, s, 'off');
+  return best * WAR.W.off[s] * WAR.mul(G, s, 'off');
 };
 WAR.danger = function (G, s, rid) {   // what I may lose at this place if the enemy next to it strikes
   if (!VP[REG[rid].set] || controller(G, rid) !== s) return 0; var o = other(s), t = 0, a = G.A[rid]; if (a && armySide(a) === o) t += WAR.st(G, a);
@@ -356,7 +358,7 @@ WAR.raise1 = function (G, s, rid, k, n) {   // one troop more at this place
   var v0 = (a ? WAR.army(G, s, rid, a) : 0) - WAR.danger(G, s, rid), ch = {}, d = WAR._d; ch[rid] = b; return WAR.swap(G, ch, function () { WAR._d = d; return WAR.army(G, s, rid, b) - WAR.danger(G, s, rid); }) - v0 + (k === 'e' ? 0.3 : k === 'r' ? 0.17 : 0.1);
 };
 WAR.raise = function (G, s, evt, d) {   // the best muster: {v, k}
-  var best = { v: -1 }; ['e', 'r', 'l'].forEach(function (k) { var x = recruitSpots(G, s, k, evt).map(function (r) { return WAR.raise1(G, s, r, k); }).sort(function (a, b) { return b - a; }), v = (x[0] || 0) + (k === 'e' ? 0 : x[1] || 0); if (x.length && v > best.v) best = { v: v, k: k }; }); return best;
+  var best = { v: -1 }; ['e', 'r', 'l'].forEach(function (k) { var x = recruitSpots(G, s, k, evt).map(function (r) { return WAR.raise1(G, s, r, k); }).sort(function (a, b) { return b - a; }), v = (x[0] || 0) + (k === 'e' ? 0 : x[1] || 0); v *= WAR.W.raise[s]; if (x.length && v > best.v) best = { v: v, k: k }; }); return best;
 };
 WAR.taint = function (G) { return WAR.W.taint * (0.75 + G.F.taint / 12); };
 WAR.walk = function (G, free) {
@@ -395,7 +397,7 @@ WAR.score = function (G, s, m) {   // one die action
   }
   return 0;
 };
-WAR.fresh = function () { WAR.memo = {}; WAR._d = null; };
+WAR.fresh = function () { WAR.memo = {}; WAR._d = null; WAR._p = null; };
 WAR.rank = function (G, s, ms) { WAR.fresh(); return ms.filter(function (m) { return m.t === 'die'; }).map(function (m) { return { m: m, v: WAR.score(G, s, m) - (m.as ? 0.12 : 0) }; }).sort(function (a, b) { return b.v - a.v; }); };
 WAR.lamp = function (G, s, ms, R) {   // a lamp pays when my poorest die becomes much better
   var L = ms.filter(function (m) { return m.t === 'lamp'; }); if (!L.length) return null; var per = {}; R.forEach(function (x) { if (per[x.m.i] == null || x.v > per[x.m.i]) per[x.m.i] = x.v; }); var low = Object.keys(per).sort(function (a, b) { return per[a] - per[b]; })[0], f0 = G.dice[s][low], best = null;
@@ -438,7 +440,7 @@ WAR.pend = function (G, s, ms, L) {
   switch (p.h) {
     case 'guide': return ms[0]; case 'trim': return trimPick(ms);
     case 'discard': return by(function (m) { return -WAR.keep(G, s, m.c); });
-    case 'damage': var ab = ms.filter(function (m) { return m.t === 'absorb'; }), g = ab.filter(function (m) { return m.c !== 'random'; })[0]; if (ab.length && (F.taint + d.dmg >= 9 || d.dmg >= 3 && F.taint >= 4)) return g && (CHARS[g.c].lv <= d.dmg || F.taint + d.dmg >= 11) ? g : ab[ab.length - 1]; return { t: 'taint' };
+    case 'damage': var ab = ms.filter(function (m) { return m.t === 'absorb'; }), g = ab.filter(function (m) { return m.c !== 'random'; })[0]; if (ab.length && (F.taint + d.dmg >= 9 || d.dmg >= 2 && F.taint + d.dmg >= 4)) return g && (CHARS[g.c].lv <= d.dmg || F.taint + d.dmg >= 11) ? g : ab[ab.length - 1]; return { t: 'taint' };   // the heroes are there to spare the bearer
     case 'reveal': x = strongPath(G, F.loc, F.prog); return by(function (m) { return -gateDist(m.to) - (x[m.to] || 0) * 1.6 - (armyAt(G, m.to, 'G') ? 0.4 : 0); });
     case 'sep': x = WAR.send(G); return ms.filter(function (m) { return m.cs.length === 1 && m.cs[0] === x.c && m.to === x.to; })[0] || ms[0];
     case 'charmove': x = WAR.moveHero(G, d.done); return x.v > 0.05 && ms.filter(function (m) { return m.t === 'cm' && m.c === x.c && m.to === x.to; })[0] || end('cmdone') || ms[0];
