@@ -16,8 +16,8 @@ SHELL_JS = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn-table.
             ('gx-tutor.js', os.path.join(SH, 'gx-tutor.js')), ('gx-journey.js', os.path.join(SH, 'gx-journey.js')), ('gx-campaign.js', os.path.join(SH, 'gx-campaign.js')), ('gx-stage-end.js', os.path.join(SH, 'gx-stage-end.js')),
             ('gameaudio.js', os.path.join(SP, 'audio', 'gameaudio.js')), ('gx-music.js', os.path.join(SH, 'gx-music.js')),
             ('gx-rules.js', os.path.join(SH, 'gx-rules.js'))]
-TOY_JS = ['toykit.js', 'toyzoo.js', 'toybox.js', 'toyworld.js']   # the picture book: every picture of the game is drawn here
-ENGINE_JS = ['data.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js', 'scenarios.js']
+TOY_JS = ['toykit.js', 'toyzoo.js', 'toysea.js', 'toybox.js', 'toyworld.js']   # the picture book: every picture of the game is drawn here
+ENGINE_JS = ['data.js', 'sea.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js', 'scenarios.js']
 UI_JS = ['art.js', 'sfx.js', 'render.js', 'design.js', 'play.js', 'windows.js', 'lessons.js', 'valley.js', 'journey.js', 'fx.js', 'zoo.js', 'middle.js', 'table.js', 'dev.js', 'rules.js']
 OPTIONAL = {'scn-table.js', 'scn-journey.js'} | set(UI_JS)
 
