@@ -130,10 +130,10 @@
     {
      "what": "Special tiles, each its own picture",
      "published": 11,
-     "ours": 1,
-     "state": "part",
+     "ours": 11,
+     "state": "in",
      "source": "BOOK",
-     "note": "one look for all special tiles (the capital counts and works)"
+     "test": "looked at: 11 different tiles on one map (art.js SPECIAL)"
     },
     {
      "what": "Player boards",
@@ -351,10 +351,9 @@
     },
     {
      "rule": "Remove resources from any player: all, part or nothing, any one player",
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "test": "rules-test.js: removing plants with 4 players",
-     "note": "ours takes the full amount, always from another player, and cannot be declined"
+     "test": "effects-test.js: removing cubes is up to me; a production loss cannot be declined"
     },
     {
      "rule": "Protected resources cannot be taken",
@@ -412,8 +411,9 @@
     },
     {
      "rule": "Variant standard game: no corporate block (137 cards, 10 companies), 1 production of all six",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: simple start: 137 cards, 10 companies"
     },
     {
      "rule": "Solo: rating 14, 14 generations, no goals or prizes, win = planet finished",
@@ -423,10 +423,9 @@
     },
     {
      "rule": "Solo: 2 neutral cities + greeneries placed by the cost numbers of 4 revealed cards",
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "test": "rules-test.js: solo: rating 14, two neutral cities",
-     "note": "ours places them at random, not by revealed card costs"
+     "test": "rules-test.js: solo towns: the prices of four cards count the spaces"
     },
     {
      "rule": "Solo: a neutral opponent takes attacks and can be stolen from",
@@ -436,9 +435,9 @@
     },
     {
      "rule": "Solo: last greenery after generation 14 does not raise oxygen",
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "ours lets it raise a non-full oxygen track; only matters for a lost game; no test"
+     "test": "rules-test.js: solo: a greenery after the last harvest does not raise oxygen"
     }
    ]
   },
@@ -677,23 +676,26 @@
     {
      "what": "Opener cards",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x4: opener o01 to o35; data/compare-ext.js"
     },
     {
      "what": "Project cards",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x4: projects h01 to h04, wild tag, volcano city, paying microbes; data/compare-ext.js"
     },
     {
      "what": "Companies",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x4: companies: start money, start and power"
     }
    ],
    "rules": [
@@ -701,36 +703,41 @@
      "rule": "Set-up",
      "change": "4 openers dealt, keep 2 free, played after companies in player order",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x4: set-up: 4 openers dealt, 2 kept free"
     },
     {
      "rule": "Wild tag",
      "change": "chosen when used; nothing when played, not for prizes or scoring",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x4: wild tag"
     },
     {
      "rule": "Solo 14 generations",
      "change": "12 generations with openers",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x4: solo: 12 generations"
     },
     {
      "rule": "Solo goal",
      "change": "variant: reach rating 63; extra project 16 mc = 1 rating",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x4: solo: the other aim is a rating of 63"
     },
     {
      "rule": "Use without openers",
      "change": "projects and companies may be used alone",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x4: projects and companies without the openers"
     }
    ]
   },

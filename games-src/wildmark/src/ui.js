@@ -161,6 +161,7 @@ function flyTo(html, from, c, k, done) {   // k = size as part of a tile
 // the rival's turn: what they take (rest), then tile and animal travel to their valley and score (rest). Tests and hot seat run it straight through.
 function aiStep() {
   if (!G || G.over || !G.seats[G.cur].ai || UI.tutor) return;
+  if (window.GXR && GXR.isOpen()) { UI.aiT = setTimeout(aiStep, 400); return; }
   var nm = G.seats[G.cur].name, seat = G.cur, me = meSeat(), slow = !UI.fast && UI.humans === 1 && UI.mode !== 'tutorial', g = G;
   if (slow && !UI.replay && !UI.rec && G.stage === 'pick') { UI.rec = { before: WM.clone(G), moves: [], cells: {}, cols: [], said: [] }; UI.last = null; }
   // Show again takes each move's result from the record: working it out a second time drifted from what really happened
@@ -602,15 +603,6 @@ function cardsHTML() {
   WM.ANI.forEach(function (a) { var C = cinfo(a), st = cset(a); var mine = G ? (G.over ? G.res : WM.final(G))[meSeat()].ani[a] : null; h += '<div class="card"><div class="cart" data-art="card-' + a + '-' + st + '">' + mkTok(a) + '</div><div><h3>' + esc(WM.ANI_NAME[a]) + ': ' + esc(C.title) + (mine != null ? ' <span class="minep">you: ' + mine + '</span>' : '') + '</h3><p>' + esc(C.rule) + '</p>' + patSvg(a) + '<p class="pts">' + (C.pts ? C.pts.slice(1).map(function (p, i) { return (i + 1) + (i + 2 === C.pts.length && C.pts[C.pts.length - 1] !== 13 ? '+' : '') + ': ' + p; }).join(' &middot; ') : a === 'fox' && st === 'a' ? '0 to 5 per fox' : 'Card ' + st.toUpperCase()) + '</p></div></div>'; });
   return h + '</div>';
 }
-var RULES_HTML = '<div class="howturn"><h3>How a turn works</h3><ol><li>Pick one tile and the animal under it.</li><li>Tap a spot to add the tile to your valley.</li><li>Put the animal on a tile that shows it, or skip it (it goes back to the bag, no penalty).</li><li>Animals score by their card; joined terrain scores too.</li><li>After 20 turns the most points wins.</li></ol></div>' +
-  '<h3>Keystones and acorns</h3><p>Keystone tiles (gold rim) have one terrain. An animal on a keystone earns an acorn. Spend an acorn to take any tile with any token, or to replace any tokens in the market. Each acorn left is 1 point at the end.</p>' +
-  '<h3>Crowded market</h3><p>Four matching tokens are replaced at once. With three matching tokens you may replace those three once per turn, for free.</p>' +
-  '<h3>Scoring</h3><p>Each animal scores by its card (below). Each terrain scores 1 point per tile in your largest connected habitat of it (edges must match). The largest habitat of each terrain earns a bonus. 2 players: 2 for the larger, 1 each if tied. 3-4 players: 3 for the largest, 1 for second. A two-way tie for largest scores 2 each, a three- or four-way tie 1 each, and then nobody scores second. A tie for second scores nothing. Solo: 2 for a habitat of 7+.</p>' +
-  '<h3>Solo</h3><p>After each turn the tile and the animal furthest from the stacks (rightmost) leave the game; the rest slide left toward the stacks and new ones fill in at the right.</p>' +
-  '<h3>Ties</h3><p>Most acorns left wins a tie. Still tied after that: the win is shared.</p>' +
-  '<h3>Which cards score</h3><p>Every animal has four scoring cards, A to D. The normal game draws one of the four for each animal. Set "Scoring cards" in the game options to change that: the A cards for a first game, the Family card (groups of 1, 2, 3 or more score 2, 5, 9) or the Middle card (groups of 2, 3, 4 or more score 5, 8, 12). With those two, one card scores all five animals.</p>' +
-  '<h3>The 15 scenarios</h3><p>Each scenario fixes the five cards and sets one to four goals. You pass when you meet all of them, alone or against rivals. You do not have to win.</p>' +
-  '<h3>What is our own</h3><ul><li>The names of the cards and all pictures.</li><li>You always begin. In the box the one who saw one of the animals last begins.</li></ul>';
 // ---------------------------------------------------------------- large view: tap a placed tile (when it is not a target) or hold a market tile/token
 function tileText(t, tok) {
   var h = '<p><b>' + t.t.map(function (x) { return WM.TER_NAME[x]; }).join(' and ') + '</b> tile' + (t.key ? ', a <b>keystone</b>: an animal placed here earns an acorn.' : (t.t.length > 1 ? '. Each half counts for its own terrain; edges must match to join a habitat.' : '.')) + '</p>';
@@ -808,16 +800,14 @@ function cardWhyRender() {
 }
 document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('#whyX, #whyAll'); if (!t) return; UI.whyA = null; render(); if (t.id === 'whyAll') openCards(); });
 function openCards() { GX.drawer('cardsd', 'Scoring cards', null, false); $('#cardsd .gx-drawer-body').innerHTML = cardsHTML(); artApply($('#cardsd')); GX.show('cardsd'); }
-function fillRules() { var b = $('#rulesd .gx-drawer-body'); if (!b) return; b.innerHTML = RULES_HTML + rulesX() + '<h3>The animal cards</h3>' + cardsHTML(); artApply(b); b.scrollTop = 0; setTimeout(function () { b.scrollTop = 0; }, 0); }   // filled on every open (the drawer body is never empty, so an emptiness test left it blank)
-function openRules() { fillRules(); GX.show('rulesd'); }
+function openRules() { GXR.open(); }
 // ---------------------------------------------------------------- music (silent until files exist)
 function musicSync() { try { if (window.GXMUS) GXMUS.sync(); } catch (e) { } }
 // ---------------------------------------------------------------- boot
 function boot() {
   GX.init({ key: 'wm' });
   var sb = document.createElement('div'); sb.id = 'scoresb'; GX.drawer('scored', 'Scores', sb, true);
-  var rb = document.createElement('div'); GX.drawer('rulesd', 'How to play', rb, false);
-  GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; if (id === 'rulesd') fillRules(); };
+  GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
       menu: function () { return [['Rules', function () { GX.close(); setTimeout(openRules, 50); }], ['Lessons', function () { GX.close(); tutStart(); }],

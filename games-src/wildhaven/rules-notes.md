@@ -65,17 +65,26 @@ Solo: no break marker; 27 turns in rounds 7,6,5,4,3,2 with a break after the fir
 ## HOUSE / UNVERIFIED points (be honest)
 - Sting, Squeeze, Trance, Swipe follow the published icon sheet (table "Tokens" below); two readings of ours: Sting with less than 2 money pays what is there, and
   a tie for the highest appeal has no target.
-- HOUSE map B (River Bend): spaces are ours on the published grid, no public picture of that board was found. HOUSE shapes of the 15 unique buildings of the sponsors.
-- HOUSE hidden sponsor lines: research archive now takes 1 card; patronage cards pay their income once when played; water engineer /
-  stone surveyor pay 1 per covered space already next to water/rock when played. Reputation requirement 3 (6 for the three pledge cards),
-  the six sponsors with an appeal limit now read "at most 25 appeal", as on the published icon sheet (before: at least 20, wrong).
-- HOUSE breeding projects: level needs 3/2/1 animals of the category whose continent matches one of your partner zoos.
-- HOUSE non-base projects give no extra card-play bonus (source lacks it). Bonus tile set: x3, enc3, card3, m10, mult, uni, zoo, upgrade, rep2.
-- HOUSE solo: Sting/Squeeze do nothing; Swipe takes 1 card in range; Trance uses one of your own slot 1-3 cards.
-- HOUSE bonus actions (Extra Errand) use the card's current strength and do not move it. Drive = one other full action.
-- HOUSE "play an icon" triggers fire for cards only; partner zoos trigger only the new-icon-type sponsor. "Connected" water/rock = touching your buildings.
-- UNVERIFIED farm-friend animals give 3 appeal each (source text says 3 per icon); missing Tinker value read as 1.
-- Final cards use the first-edition printed thresholds (match the rulebook example).
+- With 3 or 4 players a tie for the highest appeal or conservation is settled clockwise; published: the attacker picks among the tied zoos.
+- A Double token is always used on the next use of its card (published: you may).
+- "Connected" water/rock = an uncovered space touching your buildings. "Play an icon" triggers fire for cards only; partner zoos trigger only the new-icon-type sponsor.
+
+## Cards checked one by one, 22 Dec 2026 (values in tests/published.js, effects in tests/published-cases.js)
+Source: public pictures of all 128 animals, 64 sponsors (two printings), 32 projects, 11 final cards and both first-game boards, a public card list, the rule book, the FAQ and a public glossary digest.
+| Group | Was wrong | Now |
+|---|---|---|
+| Sponsors | 36 of 64 effects, 11 of 15 building outlines, needs of 228, 241, 242, 251 | as published |
+| Sponsors the count had as right | 217 end, 227 extra appeal, 260 counted all empty spaces in one pile, 214 moved a card before the action was over, 221 gave four fixed bonuses | as published |
+| Farm friends | flat 3 appeal | 3 per farm friend, so 3, 6, 9 |
+| Animals | 482 without water; the partner-zoo condition took any zoo | 1 water; a zoo of its own continent. All other values agreed |
+| Projects | release: no reputation; breeding asked 3/2/1 animals; 129 middle 4 rocks; a base project from the hand joined the base row | 1 reputation; one animal opens all levels; 3 rocks; above the board |
+| Bonus tiles | one upgraded a card | that one plays a hand sponsor for money |
+| Donations, 1, 3 and 4 players | 2, 2, 5, 5, 7, 7, 10, 10 | 2, 5, 5, 7, 7, 10, 10 |
+| Boards | B our own drawing, last helper on A and B gave nothing | B as printed, 2 conservation on both |
+| Bonus actions | current strength, card stayed | X-tokens count, card goes to slot 1 |
+| Final cards | always cut to one | only the published drop; every other kept card scores |
+| Solo | attack cards did nothing | their solo effects; friendly game; 3 in a row; the neighbour card stays out |
+Where the card list and the pictures differ (project 129), the picture counts.
 
 ## Zoo maps, checked again 22 Dec 2026
 | Point | Published | Ours before | Ours now | Source kind |
@@ -102,7 +111,7 @@ Evening of 22 Dec: the boards themselves. Grid of 9 columns, 7 and 6 spaces in t
 | E lake | the 11 spaces around the lake pay 2 money | amount was a guess | the same 2 money, now read from the picture | picture (11 spaces = exactly the neighbours of the lake) |
 | Special pens: petting yard, reptile house, aviary | printed shapes | our shapes | as printed | rule book |
 
-Doubtful: B (see above). A: the bonus for the last helper is cut off in every picture found, we give none. C to J: one picture each. A second source agrees only in part:
+C to J: one picture each. A second source agrees only in part:
 C and H with a public set-up photo, E with the count of lake spaces, G with the number of spaces around the kitchen, all eight with the article's sum of extra bonuses.
 
 | Tokens | Published | Ours before | Ours now | Source kind |

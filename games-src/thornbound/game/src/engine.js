@@ -207,8 +207,9 @@ function attrition(seat){const P=G.pl[seat];stat('attrition');
   const si=P.sup.indexOf(4);
   if(si>=0){stat('kc4');P.sup.splice(si,1);G.kdisc.push(4);lg(nm(seat)+' has an empty deck. The Hidden Granary saves their hand size, once.',seat,'warn')}
   else{if(P.hs>3){P.hs--;lg(nm(seat)+' has an empty deck: used cards are shuffled in. Hand size drops to '+P.hs+'.',seat,'warn')}else lg(nm(seat)+' has an empty deck: used cards are shuffled in. Hand size stays 3.',seat,'warn')}}
-function drawUp(seat){const P=G.pl[seat];let att=false;while(P.hand.length<P.hs){if(!P.deck.length){if(att)break;att=true;attrition(seat);if(!P.deck.length)break;continue}P.hand.push(P.deck.shift())}if(P.hand.length>P.hs)enforceHand(seat)}
-function drawN(seat,n){const P=G.pl[seat];let att=false;for(let i=0;i<n&&P.hand.length<P.hs;i++){if(!P.deck.length){if(att)break;att=true;attrition(seat);if(!P.deck.length)break}P.hand.push(P.deck.shift())}if(P.hand.length>P.hs)enforceHand(seat)}
+function drawUp(seat){drawN(seat,Infinity)}
+// each time a card must be drawn from an empty Deck, Attrition repeats (until the hand is full or nothing is left to draw)
+function drawN(seat,n){const P=G.pl[seat];let drawn=0;while(drawn<n&&P.hand.length<P.hs){if(!P.deck.length){if(!P.disc.length&&P.hs<=3)break;attrition(seat);continue}P.hand.push(P.deck.shift());drawn++}if(P.hand.length>P.hs)enforceHand(seat)}
 AG.enforceHand=d=>{const P=G.pl[d.seat];if(P.hand.length<=P.hs)return;const n=P.hand.length-P.hs;
   askSel(d.seat,'discardDown','Your hand is over its limit ('+P.hs+'): choose '+n+' card'+(n>1?'s':'')+' to discard.',P.hand.map(id=>({v:id,label:cardLbl(id)})),'discardDown',{why:'hand size '+P.hs},{min:n,max:n})};
 SELH.discardDown=(seat,ch,d)=>{for(const id of ch)toDisc(id);const why=(d&&d.why)||'hand size';rmLog(nm(seat)+' discards '+ch.map(cname).join(', ')+(why==='hand size'||/^hand size/.test(why)?' to fit their hand size ('+G.pl[seat].hs+').':' ('+why+').'),seat,ch,'disc',why);enforceHand(seat)};
@@ -385,8 +386,9 @@ AG.clashNight=()=>{const c=G.clash,R=G.reg[c.r];G.step='night';const all=[];for(
     if(res)G.pl[sd].disc.push(id);else G.lost.push(id);stat('elim');lg(W.t+(res?'. Resilient: it goes to the Discard Pile, not the Lost Pile.':'. It goes to the Lost Pile.'),sd,'warn',{k:'elim',ids:[id],by:W.by,why:W.why,to:res?'disc':'lost',r:c.r});
     if(eff0(id,'heir')&&holds(sd,41)){const j=slotOf(sd,41);if(j>=0){toHand(sd,id);dropKC(sd,j,'hand','kdisc');stat('kc41');lg('War Banner returns the Heir to hand and is discarded.',sd,'',{k:'save',ids:[id],why:'War Banner'})}}
     else if(holds(sd,33))trig.push({t:'helm',id,seat:sd})}
+  const hotIron={};for(const sc in kills){const sd=own(+sc);if(G.rm.lanes.includes(sd)&&!hotIron[sd])hotIron[sd]=+sc}
+  for(const sd in hotIron){gainInf(+sd,1,'Hot Iron','their '+cname(hotIron[sd])+' eliminated a card');gainLore(+sd,1,'Hot Iron')}
   for(const sc in kills){const id=+sc,sd=own(id);
-    if(G.rm.lanes.includes(sd)){gainInf(sd,1,'Hot Iron','their '+cname(id)+' eliminated a card');gainLore(sd,1,'Hot Iron')}
     if(holds(sd,35)&&cdef(id).ar==='heir'){gainInf(sd,1,'Night Blades','their Heir eliminated a card');stat('kc35')}
     if(cdef(id).fx.includes('cellar'))trig.push({t:'cellar',id,seat:sd})}
   for(const t of trig)now('elimTrig',t);now('clashTally')};
@@ -423,7 +425,7 @@ AG.preRewards=d=>{const c=G.clash,r=c.r,R=G.reg[r];
   for(const id of R.up)if(own(id)===w&&cdef(id).fx.includes('skyrun')&&eff(id).fx.has('skyrun')){gainInf(w,1,'Heron Lancers');stat('cln_a3')}
   if(holds(w,17)&&R.up.some(id=>own(id)===w&&eff(id).ar==='heir')){gainInf(w,1,'Crown Signet');stat('kc17')}
   const l0=2*r;askPick(w,'location','Choose a Location in '+regionName(r)+' to claim.',[l0,l0+1].map(l=>({k:'l'+l,loc:l,label:locName(l)+': '+D.LOCS[l][2]+' Influence'+(D.LOCS[l][3]?' and '+D.LOCS[l][3].replace(/\.$/,''):'')})),'location',{})};
-PICKH.location=(seat,opt)=>{lg(nm(seat)+' claims '+locName(opt.loc)+'.',seat);now('locReward',{seat,l:opt.loc,noInf:false});now('heraldRw',{seat,l:opt.loc});now('regionDone')};
+PICKH.location=(seat,opt)=>{lg(nm(seat)+' claims '+locName(opt.loc)+'.',seat);now('heraldRw',{seat,l:opt.loc});now('locReward',{seat,l:opt.loc,noInf:false});now('regionDone')};
 AG.regionDone=()=>{const c=G.clash;if(!c)return;G.reg[c.r].done=true;endClashMods();G.clash=null};
 AG.locReward=d=>{const {seat,l}=d;stat('loc'+l);if(!d.noInf)gainInf(seat,D.LOCS[l][2],locName(l));
   for(const k of G.loc[l].kc)if(k.n===11){gainInf(k.o,1,'Toll Bridge');stat('kc11')}
@@ -702,10 +704,10 @@ tactic('nob_t4','autumn',seat=>COUNCILS.some(c=>G.council[c].some(id=>own(id)!==
 AG.inquest=d=>{const items=[];for(const c of COUNCILS)for(const id of G.council[c])if(own(id)===d.seat)items.push({v:id,label:cardLbl(id)+' ('+councilName(c)+')'});if(!items.length)return;
   askSel(d.seat,'inquest','Purge the Benches: choose Council cards to move to your deck top. First chosen goes on top. You gain 1 Lore each.',items,'inquest',{},{min:0})};
 SELH.inquest=(seat,ch)=>{if(!ch.length)return;placeOrdered(seat,ch,'top',0);gainLore(seat,ch.length,'Purge the Benches')};
-tactic('cln_t3','autumn',seat=>{if(holds(seat,5)||!G.pl[seat].hand.length)return[];const o=[];for(const s2 of others(seat))G.pl[s2].ks.forEach((T,j)=>{if(T&&T.occ!=null)o.push({id:s2+'s'+j,p:{s2,j},label:'Reed Ambush: take '+kname(T.kc)+' from '+nm(s2)})});return o},(seat,p)=>{
+tactic('cln_t3','autumn',seat=>{if(!G.pl[seat].hand.length)return[];const o=[];for(const s2 of others(seat))G.pl[s2].ks.forEach((T,j)=>{if(T&&T.occ!=null)o.push({id:s2+'s'+j,p:{s2,j},label:'Reed Ambush: take '+kname(T.kc)+' from '+nm(s2)})});return o},(seat,p)=>{
   askPick(seat,'occupier','Reed Ambush: choose the card from your hand that will occupy it.',G.pl[seat].hand.map(id=>({k:'c'+id,id,label:cardLbl(id)})),'raiders',p)});
-PICKH.raiders=(seat,opt,d)=>{const V=G.pl[d.s2],T=V.ks[d.j];if(!T)return;const kc=T.kc,oc=T.occ;V.ks[d.j]=null;kcLeave(d.s2,kc);toHand(d.s2,oc);stat('steal');lg(nm(seat)+' takes '+kname(kc)+' from '+nm(d.s2)+' (Reed Ambush).',seat,'big');
-  const crew=G.pl.findIndex((p,i)=>holds(i,9));if(kc===9){stat('kc9');gainInf(seat,1,'Knife Guild stolen')}else if(crew>=0){stat('kc9');gainInf(crew,1,'Knife Guild: a Kingdom Card was stolen')}acquireKC(seat,kc,opt.id,{stolen:true})};
+PICKH.raiders=(seat,opt,d)=>{const V=G.pl[d.s2],T=V.ks[d.j];if(!T)return;const kc=T.kc,oc=T.occ;V.ks[d.j]=null;kcLeave(d.s2,kc);toHand(d.s2,oc);stat('raid');lg(nm(seat)+' takes '+kname(kc)+' from '+nm(d.s2)+' (Reed Ambush).',seat,'big');
+  acquireKC(seat,kc,opt.id,{})};
 tactic('cln_t4','autumn',seat=>{const P=G.pl[seat];return P.hand.length<P.hs&&cardsOfSeatActive(seat).concat(P.disc).length?[{label:'Cards Come Home: return Active and/or Discard Pile cards to your hand'}]:[]},seat=>{const P=G.pl[seat];
   askSel(seat,'brine','Cards Come Home: choose Active or Discard cards to return (up to '+(P.hs-P.hand.length)+').',cardsOfSeatActive(seat).map(id=>({v:id,label:cardLbl(id)+' (Active)'})).concat(P.disc.map(id=>({v:id,label:cardLbl(id)+' (Discard Pile)'}))),'brine',{},{min:0,max:P.hs-P.hand.length})});
 SELH.brine=(seat,ch)=>{for(const id of ch)toHand(seat,id);if(ch.length)lg(nm(seat)+' returns '+ch.length+' card'+(ch.length>1?'s':'')+' to their hand (Cards Come Home).',seat)};

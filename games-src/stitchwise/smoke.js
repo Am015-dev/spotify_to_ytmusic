@@ -52,7 +52,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } else log.pus
     const res = await pg.evaluate(() => ({ t: document.querySelector('#rs .rvt1').textContent, a: swScore(G, 0).total, b: swScore(G, 1).total, shown: [...document.querySelectorAll('#rs .rvt')].map(e => e.textContent).join('|') + '|' + document.querySelector('#rs .rvt2').textContent }));
     ok(/win/i.test(res.t) && res.shown.indexOf(String(res.a)) >= 0 && res.shown.indexOf(String(res.b)) >= 0, 'result screen shows both totals: ' + res.t + ' ' + res.a + ' v ' + res.b);
     await tapSel('#rs [data-a=again]'); await pg.waitForTimeout(300); ok(await pg.evaluate(() => !!G && !G.over && UI.started), 'Play again starts a new game');
-    await pg.evaluate(() => { GX.show('rulesd'); }); await pg.waitForTimeout(250); ok(await pg.evaluate(() => document.querySelector('#rulesd').classList.contains('on')), 'rules drawer opens'); await pg.keyboard.press('Escape');
+    await pg.evaluate(() => { GX.show('rulesd'); }); await pg.waitForTimeout(250); ok(await pg.evaluate(() => !!document.querySelector('#gxr:not([hidden])')), 'rules drawer opens'); await pg.keyboard.press('Escape');
   }
   if (TUT) {   // the tutorial is a coached first game (playable/play.js tut plays it to the end)
     await tapSel('#start [data-a=learn]'); await pg.waitForTimeout(600);

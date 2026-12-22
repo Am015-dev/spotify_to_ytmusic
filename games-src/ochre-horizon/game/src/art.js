@@ -5,8 +5,8 @@
     ti: { name: 'titanium', one: 'titanium', col: '#5d6b7c', dark: '#333e4b', fg: '#fff' }, plant: { name: 'plants', one: 'plant', col: '#4f9140', dark: '#2c5a24', fg: '#fff' },
     energy: { name: 'energy', one: 'energy', col: '#8a55c8', dark: '#52298a', fg: '#fff' }, heat: { name: 'heat', one: 'heat', col: '#d8452a', dark: '#8a2413', fg: '#fff' }
   };
-  var TAG = { building: ['#8a5432', 'Building'], space: ['#1f2547', 'Space'], science: ['#e9e3cf', 'Science'], power: ['#8a55c8', 'Power'], earth: ['#2f78ad', 'Earth'], jovian: ['#c98438', 'Jovian'], plant: ['#4f9140', 'Plant'], microbe: ['#8aa83a', 'Microbe'], animal: ['#3f7a55', 'Animal'], city: ['#767f8c', 'City'], event: ['#c23a3a', 'Event'] };
-  var KIND = { auto: 'Project', active: 'Lasting', event: 'Event' };
+  var TAG = { building: ['#8a5432', 'Building'], space: ['#1f2547', 'Space'], science: ['#e9e3cf', 'Science'], power: ['#8a55c8', 'Power'], earth: ['#2f78ad', 'Earth'], jovian: ['#c98438', 'Jovian'], plant: ['#4f9140', 'Plant'], microbe: ['#8aa83a', 'Microbe'], animal: ['#3f7a55', 'Animal'], city: ['#767f8c', 'City'], event: ['#c23a3a', 'Event'], wild: ['#f6e8c6', 'Wild (any)'] };
+  var KIND = { auto: 'Project', active: 'Lasting', event: 'Event', opener: 'Head start' };
   var PCOL = ['#e2562f', '#2a9d94', '#8462cf', '#d99a1c', '#3b7dd8'];
   // glyphs in a 24 x 24 box, painted with currentColor
   var g = {
@@ -35,7 +35,7 @@
     undo: '<path d="M9 5L4 10l5 5M5 10h9a5.500 5.500 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1.500 2 1.500 3h5c0-1 .5-2 1.500-3A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
     cup: '<path d="M6 3h12v5a6 6 0 0 1-12 0zM9 18h6v3H9zM11 13h2v5h-2z" fill="currentColor"/>'
   };
-  g.power = g.energy;
+  g.power = g.energy; g.wild = '<path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/>'; g.gift = '<path d="M4 10h16v11H4z" fill="currentColor"/><path d="M3 6.500h18V10H3zM12 6C9 1 5 3 7 6M12 6c3-5 7-3 5 0" fill="none" stroke="currentColor" stroke-width="2"/>';
   var ARW = function (d) { return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'; };
   g.look = '<path d="M2 12q10-11 20 0q-10 11-20 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/>';
   g.swap = ARW('M4 8h14M14 4l4 4-4 4') + ARW('M20 16H6M10 12l-4 4 4 4'); g.cycle = ARW('M19 12a7 7 0 1 1-2.100-5M19 3v4.500h-4.500');
@@ -43,7 +43,7 @@
   function gl(k) { return '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true">' + (g[k] || '') + '</svg>'; }
   // one cube / coin: the same object in the stock, on cards, on the map and in the harvest
   function cube(r, n) { var R = RES[r]; return '<i class="cu ' + r + '" style="--c:' + R.col + ';--d:' + R.dark + ';color:' + R.fg + '">' + (r === 'mc' && n !== undefined ? '<b>' + n + '</b>' : gl(r)) + '</i>'; }
-  function tag(t, any) { return '<i class="tg' + (any ? ' any' : '') + '" style="background:' + TAG[t][0] + ';color:' + (t === 'science' ? '#27323a' : '#fff') + '" title="' + TAG[t][1] + '">' + gl(t) + '</i>'; }
+  function tag(t, any) { return '<i class="tg' + (any ? ' any' : '') + '" style="background:' + TAG[t][0] + ';color:' + (t === 'science' || t === 'wild' ? '#27323a' : '#fff') + '" title="' + TAG[t][1] + '">' + gl(t) + '</i>'; }
   function hx(t) { return '<i class="hx ' + t + '">' + gl(t) + '</i>'; }
   function gb(k) { return '<i class="gb cd">' + gl(k) + '</i>'; }
   function q(t) { return '<b class="q">' + t + '</b>'; }
@@ -77,6 +77,11 @@
       case 'claim': return gb('claim');
       case 'next': return gb('card') + q(':') + (o.disc ? q('-') + cube('mc', o.disc) : slackSym(o.slack));
       case 'reveal': return gb('look') + tag(o.tag) + q(':') + opsSym(o.do, card);
+      case 'find': return gb('look') + q(':') + many(n, gb('card') + tag(o.tag));
+      case 'lowprod': return box(q('+' + n)) + q('*');
+      case 'openers': return gb('look') + q(n + '➜1') + gb('gift');
+      case 'freeprize': return gb('cup') + q(':') + cube('mc', 0);
+      case 'playhand': return gb('card') + q(':') + (o.disc ? q('-') + cube('mc', o.disc) : gb('protect'));
       case 'cycle': return gb('cycle') + gb('card');
       case 'tr': return many(n, '<i class="gb tr">' + gl('tr') + '</i>');
       case 'tile': return hx(o.t) + (o.where && !/^(noctis|offmap)/.test(o.where) ? q('*') : '') + (o.mine ? box(cube('steel') + q('/') + cube('ti')) : '');
@@ -99,6 +104,8 @@
     if (e.e === 'onStd') return hx('special') + to + opsSym(e.do, card);
     if (e.e === 'onBonus') return cube('steel') + q('/') + cube('ti') + to + opsSym(e.do, card);
     if (e.e === 'stdDisc') return hx('special') + tag(e.which) + to + '<b class="q">-</b>' + cube('mc', e.n);
+    if (e.e === 'pays') return tag(e.tag) + to + kindIcon(card.res) + q('=') + cube('mc', e.n);
+    if (e.e === 'onVP') return '<b class="vp w" style="position:static">0+</b>' + to + opsSym(e.do, card);
     if (e.e === 'greenCost') return '<b class="q">' + e.n + '</b>' + cube('plant') + to + hx('greenery');
     if (e.e === 'heatAsMc') return cube('heat') + '<b class="q">=</b>' + cube('mc', 1);
     if (e.e === 'onPay') return cube('mc', e.min + '+') + to + opsSym(e.do, card);
@@ -126,7 +133,7 @@
     o = o || {}; var corp = !c.type;
     var el = o.flat ? 'span' : 'button';   // flat: lies inside another button
     return '<' + el + ' class="card ' + (c.type || 'corp') + ' ' + (o.cls || '') + '" data-card="' + c.id + '" ' + (o.attr || '') + ' aria-label="' + c.name + '. ' + c.text + '">' +
-      '<span class="ct"><b class="cost' + (o.cost !== undefined && o.cost < c.cost ? ' low' : '') + '">' + (corp ? c.mc : o.cost !== undefined ? o.cost : c.cost) + '</b><span class="tgs">' + (c.tags || []).map(function (t) { return tag(t); }).join('') + (c.type === 'event' ? tag('event') : '') + '</span></span>' + reqSym(c.req) +
+      '<span class="ct"><b class="cost' + (c.type === 'opener' ? ' gift' : '') + (o.cost !== undefined && o.cost < c.cost ? ' low' : '') + '">' + (corp ? c.mc : c.type === 'opener' ? gl('gift') : o.cost !== undefined ? o.cost : c.cost) + '</b><span class="tgs">' + (c.tags || []).map(function (t) { return tag(t); }).join('') + (c.type === 'event' ? tag('event') : '') + '</span></span>' + reqSym(c.req) +
       '<span class="pw">' + root.OHPIC.pic(c.id) + vpSym(c) + '</span><span class="nm">' + c.name + '</span><span class="sy">' + symbols(c) + '</span>' + (o.n ? '<span class="on">' + o.n + kindIcon(c.res) + '</span>' : '') + '</' + el + '>';
   }
   // ---------- rivals: four people with a face ----------
@@ -138,11 +145,15 @@
   // ---------- the planet's tiles, drawn around 0,0 inside a pointy hex of radius 11 ----------
   var HEX = 'M0-11L9.53-5.500V5.500L0 11-9.53 5.500V-5.500z';
   function inner(id) { return root.OHPIC.pic(id || 'p050').replace(/^<svg[^>]*>|<\/svg>$/g, ''); }
+  // each special tile has its own ground and its own thing on it: ground, motif, place, size
+  var SPECIAL = { p002: ['#d98c4a', 'stall', '0 5', .27], p008: ['#7d6a9c', 'drill', '0 6', .27], p058: ['#c9b48a', 'obelisk', '0 6', .27], p062: ['#4a4d3c', 'smoke', '0 5', .24], p090: ['#b7cf7a', 'moth', '0 6', .27], p125: ['#8d97a3', 'factory', '0 5', .28], p171: ['#5a2f3a', 'volcano', '0 5', .25], p184: ['#a88a66', 'cart', '0 5', .29], p191: ['#1f5f86', 'vents', '0 5', .27], p198: ['#a3b7a0', 'cairn', '0 7', .38] };
   function tile(t, card) {
+    if (card === 'p049' && t === 'city') return tile('city') + '<path d="M-7 7.200q1.750-2 3.500 0t3.500 0 3.500 0 3.500 0" fill="none" stroke="#7cc6e2" stroke-width="1.500"/>';   // the eleventh: a city on the shore
     var h = function (f) { return '<path d="' + HEX + '" fill="' + f + '" stroke="#2a1a22" stroke-width=".6"/>'; }, M = root.OHPIC.M;
     if (t === 'ocean') return h('#2f86b8') + '<path d="M0-11L9.53-5.500V-2Q5-5 0-2T-9.53-2V-5.500z" fill="#7cc6e2"/><path d="M-7 2q2-2.400 4 0t4 0 4 0M-5 6q2-2.400 4 0t4 0" fill="none" stroke="#e8f8fc" stroke-width="1" stroke-linecap="round"/>';
     if (t === 'greenery') return h('#7fae52') + '<path d="M-9.53 2Q0-3 9.53 2V5.500L0 11-9.53 5.500z" fill="#5d8f3c"/><g transform="translate(-3.6 4) scale(.24)">' + M.pine() + '</g><g transform="translate(3.6 5) scale(.27)">' + M.tree() + '</g>';
     if (t === 'city') return h('#3f4a63') + '<path d="M-9.53 3Q0 0 9.53 3V5.500L0 11-9.53 5.500z" fill="#252c40"/><g transform="translate(0 5) scale(.29)">' + M.skyline().replace(/#6f7f8c/g, '#c9d3dc').replace(/#9aa7b0/g, '#eef3f5').replace(/#b9764a/g, '#e8a86a') + '</g><path d="M-8 5A8 10 0 0 1 8 5z" fill="rgba(170,225,240,.25)" stroke="#d8f4fb" stroke-width=".9"/>';
+    var sp = SPECIAL[card]; if (sp) return h(sp[0]) + '<path d="M-9.53 3Q0 0 9.53 3V5.500L0 11-9.53 5.500z" fill="rgba(42,26,34,.35)"/><g transform="translate(' + sp[2] + ') scale(' + sp[3] + ')">' + M[sp[1]]() + '</g><path d="' + HEX + '" fill="none" stroke="#f3d489" stroke-width="1.2"/>';
     return h('#e0b15c') + '<svg x="-9.5" y="-6" width="19" height="13.3" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice">' + inner(card) + '</svg><path d="' + HEX + '" fill="none" stroke="#f3d489" stroke-width="1.2"/>';
   }
   // ---------- the plain: one picture behind everything, edge to edge ----------
@@ -162,6 +173,6 @@
     for (i = 0; i < 6; i++) s += '<path d="M' + (-50 + rnd() * w * .5).toFixed(0) + ' ' + (hz + 40 + i * (h - hz) / 6).toFixed(0) + 'q' + w * .25 + ' ' + (i % 2 ? 22 : -22) + ' ' + w * .6 + ' 0" fill="none" stroke="#d98a5a" stroke-width="' + (1 + i * .5) + '" opacity=".3"/>';
     return s;
   }
-  root.OHART = { RES: RES, TAG: TAG, KIND: KIND, PCOL: PCOL, gl: gl, cube: cube, tag: tag, hx: hx, kindIcon: kindIcon, opsSym: opsSym, actSym: actSym, effSym: effSym, reqSym: reqSym, symbols: symbols, face: face, portrait: portrait, tile: tile, scene: scene, HEX: HEX, vpSym: vpSym };
+  root.OHART = { RES: RES, TAG: TAG, KIND: KIND, PCOL: PCOL, gl: gl, cube: cube, tag: tag, hx: hx, kindIcon: kindIcon, opsSym: opsSym, actSym: actSym, effSym: effSym, reqSym: reqSym, symbols: symbols, face: face, portrait: portrait, tile: tile, scene: scene, HEX: HEX, SPECIAL: SPECIAL, vpSym: vpSym };
   if (typeof module !== 'undefined') module.exports = root.OHART;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -395,16 +395,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
     if (s.side === 'D') ex += '\nPower at a price: at corruption 2 or more you may burn the trail once a turn (the Watch rolls 1 die fewer, corruption +1).';
     return 'Goal: ' + s.goal.text + '\nHow: ' + (s.goal.own ? HOW.own : HOW[k] || '') + '\nHow to lose: ' + lose + ex + '\nDanger: the hunt adds corruption each time it finds the Relic. At 12 the Relic is lost.';
   }
-  if (typeof RULES !== 'undefined' && RULES.unshift) {
-    var CH = {}; RULES.unshift(CH);
-    Object.defineProperty(CH, 'phase', { get: function () { var on = window.G && G.scn && UI.mode === 'camp'; return on ? [typeof phaseId === 'function' ? phaseId() : null, 'act', 'company', 'hunt', 'battle', 'damage'] : '__off'; } });
-    var camp = function () { return !!(window.G && G.scn && UI.mode === 'camp'); };
-    Object.defineProperty(CH, 'title', { get: function () { if (!camp()) return 'This game'; var d = GXC.active(); return 'This chapter' + (d ? ': ' + d.title : ''); } });
-    Object.defineProperty(CH, 'text', { get: function () { if (camp()) return chapterHelp(G); var me = window.UI && UI.side === 'G' ? 'G' : 'D';   // a quick game: your side's goal and the one habit that matters
-      return me === 'D' ? 'You lead the Empire.\nGoal: carry the Relic to the Furnace and unmake it, or take 4 points of Night Court cities.\nHow: walk when the Watch is weak (the % on each walk), and keep armies in your cities.\nThe lit move is a safe pick; every option says what it costs.'
-        : 'You lead the Night Court.\nGoal: raise the Relic\'s corruption to 12 with the Watch, or take 10 points of Empire cities.\nHow: each die you send to the Watch raises the chance to find it, but is one die less for your armies.\nThe lit move is a safe pick; every option says what it costs.'; } });
-    CH.pic = function () { return '<div class="rpic" style="display:flex;gap:6px;align-items:center;justify-content:center">' + svgIcon('lantern', '#9a2117').replace('<svg', '<svg width="40" height="40"') + '</div>'; };
-  }
+  window.GWCHAPTER = function () { return window.G && G.scn && UI.mode === 'camp' ? chapterHelp(G).split('\n') : null; };   // the book's first pages
   // ---- end screen: the win's peak. Unlocks stand open as 2-3 big icons that pop in, a companion speaks one line, a light burst behind
   // them (skipped under ?fast / nofx / reduced motion); the rest of the unlocks follow as plain lines.
   var UICO = { 'new': 'lantern', feature: 'key', award: 'crown', renown: 'laurel', title: 'eagle' };

@@ -152,7 +152,10 @@ function pickBest(list, L, G) {
 function evalMoves(G, s, ms, L) {   // exact one-step lookahead on a clone
   return pickBest(ms.map(function (m) { var c = aiClone(G); try { performMove(c, m); } catch (e) { return { m: m, v: -1e6 }; } return { m: m, v: posVal(c, s) }; }), L, G);
 }
-AI.move = function (G, L) { var pl = AI._lv; AI._lv = L || 'normal'; var m; try { m = aiPick(G, L); } finally { AI._lv = pl; } if (m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return c; } return m; };
+AI.move = function (G, L) { var pl = AI._lv; AI._lv = L || 'normal'; var m; try { m = G.mp ? aiSeat(G, L) : aiPick(G, L); } finally { AI._lv = pl; } if (m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return c; } return m; };
+function aiSeat(G, L) {   // three or four players: the same head for every seat, held to what the seat may do
+  var ms = validMoves(G), m; if (G.pend && /^mp/.test(G.pend.h)) return mpPick(G, ms); m = aiPick(G, L); if (m && mpFilter(G, [m]).indexOf(m) >= 0 && !(m.t === 'mv' && G.pend.h === 'amove' && !okMarch(G, G.pend.side, m, G.pend.d))) return m; return ms.filter(function (x) { return /done|cancel|eskip/.test(x.t); })[0] || ms[0];
+}
 function aiPick(G, L) {
   L = L || 'normal'; var s = sideToAct(G), ms = validMoves(G); if (!ms.length) return null; if (ms.length === 1) return ms[0];
   if (G.pend) { var ca = cardAnswer(G, s, ms, L); if (ca) return ca; }   // questions of cards and guides: effects.js
@@ -207,7 +210,7 @@ function pendChoice(G, s, ms, L) {
       return { t: 'taint' };
     case 'reveal': var bestR = null, bv = 1e9; ms.forEach(function (m) { var v = gateDist(m.to) + (armyAt(G, m.to, 'G') ? 1.5 : 0) + (REG[m.to].set === 'strong' && controller(G, m.to) === 'G' ? 3 : 0); if (v < bv) { bv = v; bestR = m; } }); return bestR;
     case 'sep':
-      var sc = ms.map(function (m) { var c = m.cs[0], v = m.cs.length > 1 ? -5 : 0, home = { darian: 'citadel', sylwen: 'silverbough', brokk: 'hammerdeep', kestrel: 'citadel', pell: 'hallowmead', hobb: 'hallowmead', orrin: 'hallowmead' }[c];
+      var sc = ms.map(function (m) { var c = m.cs[0], v = m.cs.length > 1 ? -5 : 0, home = { darian: 'citadel', sylwen: 'silverbough', brokk: G.x && G.x.smithy ? 'ironreach' : 'hammerdeep', kestrel: 'citadel', pell: 'hallowmead', hobb: 'hallowmead', orrin: 'hallowmead' }[c];
         if (c === guideOf(G) && companions(G).length > 1) v -= 3; if (home) v -= DIST[m.to][home] * 1.2; if (dawnHold(G, m.to) && !G.pol[REG[m.to].nat].a) v += 4; v -= CHARS[c].lv * 0.5; return { m: m, v: v }; });
       return pickBest(sc, L, G);
     case 'charmove':
@@ -354,10 +357,10 @@ WAR.walk = function (G, free) {
 };
 WAR.post = function (G, c, to) {   // what a hero does at a place
   if (to === 'F' || !REG[to]) return 0; var v = 0, n = REG[to].nat, h = dawnHold(G, to), a = armyAt(G, to, 'D'); if (h && !G.pol[n].a && (!CHARS[c].nat || CHARS[c].nat === n)) v += 0.5 + WAR.nation(G, n) * 0.35;
-  if (c === 'kestrel' && G.C.queen === 'out' && ['citadel', 'seawatch', 'brinemouth'].indexOf(to) >= 0 && controller(G, to) === 'D') v += 1.5; if (c === 'orrin' && G.C.kindled === 'out') v += 0.9; if (a) v += Math.min(6, WAR.st(G, a)) * 0.05; else if (!h) v -= 0.3; return v;
+  if (c === 'kestrel' && G.C.queen === 'out' && ['citadel', 'seawatch', 'brinemouth'].indexOf(to) >= 0 && controller(G, to) === 'D') v += 1.5; if (c === 'orrin' && G.C.kindled === 'out') v += 0.9; if (G.C.oak === 'out' && to === 'whisperwood' && G.C.kindled !== 'dead') v += isOnMap(G, 'kindled') ? 1.2 : 0.3; if (a) v += Math.min(6, WAR.st(G, a)) * 0.05; else if (!h) v -= 0.3; return v;
 };
 WAR.send = function (G) { var cs = companions(G), b = null; if (cs.length < 3) return { v: -1 }; cs.forEach(function (c) { sepTargets(G, [c]).forEach(function (to) { var v = WAR.post(G, c, to) - 0.45 - (6 - cs.length) * 0.12 - (c === guideOf(G) ? 0.35 : 0); if (!b || v > b.v) b = { v: v, c: c, to: to }; }); }); return b || { v: -1 }; };
-WAR.moveHero = function (G, done) { var b = null; COMPANIONS.concat(['queen', 'kindled']).forEach(function (c) { if (!isOnMap(G, c) || done && done.indexOf(c) >= 0) return; var v0 = WAR.post(G, c, G.C[c]); charTargets(G, c).forEach(function (to) { var v = WAR.post(G, c, to) - v0; if (!b || v > b.v) b = { v: v, c: c, to: to }; }); }); return b || { v: -1 }; };
+WAR.moveHero = function (G, done) { var b = null; HEROES.forEach(function (c) { if (!isOnMap(G, c) || done && done.indexOf(c) >= 0) return; var v0 = WAR.post(G, c, G.C[c]); charTargets(G, c).forEach(function (to) { var v = WAR.post(G, c, to) - v0; if (!b || v > b.v) b = { v: v, c: c, to: to }; }); }); return b || { v: -1 }; };
 WAR.wraith = function (G) { var F = G.F; return F.road < 0 && F.hid && riderRegions(G).indexOf(F.loc) < 0 ? 0.25 + 0.22 * G.hb.g : 0.1; };
 WAR.card = function (G, s, cid) { return cardWorth(G, s, cid); };   // effects.js knows the cards
 WAR.keep = function (G, s, cid) { return WAR.card(G, s, cid) + (cardPre(G, s, CARD[cid]) ? 0.2 : 0); };
@@ -366,7 +369,7 @@ WAR.score = function (G, s, m) {   // one die action
   switch (m.a) {
     case 'skip': return -0.3; case 'cmove': return WAR.walk(G); case 'chide': return WAR.W.hide * WAR.mul(G, 'D', 'step') * (left(G, 'D') > 1 || G.F.road >= 0 ? 1 : 0.8) + (G.F.road >= 0 ? 0.6 : 0); case 'csep': return WAR.send(G).v; case 'charmove': return WAR.moveHero(G).v; case 'nzmove': return WAR.wraith(G);
     case 'cult': return m.k === 'arms' ? 0.55 : cultSpots(G).length * 0.17; case 'dropt': return CARD[m.c].tab === 'seer' ? 0.9 : CARD[m.c].tab === 'folly' ? 0.4 : 0.25;
-    case 'dip': return WAR.call(G, m.n); case 'recruit': return (WAR.memo.raise = WAR.memo.raise || WAR.raise(G, s)).v; case 'minion': return WAR.W.die; case 'hero': return WAR.W.die + 0.3; case 'draw': return WAR.W.draw - G.hand[s].length * 0.07; case 'card': x = 'c' + m.c; return WAR.memo[x] != null ? WAR.memo[x] : WAR.memo[x] = WAR.card(G, s, m.c);
+    case 'dip': return WAR.call(G, m.n); case 'recruit': return (WAR.memo.raise = WAR.memo.raise || WAR.raise(G, s)).v; case 'minion': return WAR.W.die; case 'hero': return m.c === 'oak' ? 1.1 : WAR.W.die + 0.3; case 'draw': return WAR.W.draw - G.hand[s].length * 0.07; case 'card': x = 'c' + m.c; return WAR.memo[x] != null ? WAR.memo[x] : WAR.memo[x] = WAR.card(G, s, m.c);
     case 'amove': case 'lmove': x = WAR.marches(G, s, m.a === 'lmove' ? { only: m.from, lead: 1 } : {}); return x[0] ? x[0].v + (m.a === 'amove' && x[1] ? Math.max(0, x.filter(function (y) { return y.from !== x[0].from; }).slice(0, 1).reduce(function (t, y) { return t + y.v; }, 0)) * 0.6 : 0) : -1;
     case 'attack': case 'lattack': return Math.max.apply(null, attackTargets(G, s, m.from, m.a === 'lattack').map(function (to) { return WAR.attack(G, s, m.from, to); })); case 'sortie': return WAR.attack(G, s, m.from, m.from);
   }

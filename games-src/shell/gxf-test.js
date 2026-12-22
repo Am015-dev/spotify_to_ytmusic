@@ -44,7 +44,7 @@ async function run(b, W, H) {
   s = await st(); if (s.map || s.id !== 'pick') note('Start lessons did not open lesson 1');
   // 2) a tap on something NOT suggested works: open and close the rules
   await tap('[data-gx="rulesd"]');
-  const rulesOpen = await p.evaluate(() => document.querySelector('[data-gx="rulesd"]').getAttribute('aria-expanded') === 'true' || !!document.querySelector('.gx-drawer[open], dialog[open]'));
+  const rulesOpen = await p.evaluate(() => window.GXR && GXR.isOpen() || document.querySelector('[data-gx="rulesd"]').getAttribute('aria-expanded') === 'true' || !!document.querySelector('.gx-drawer[open], dialog[open]'));
   if (!rulesOpen) note('non-suggested tap (Rules) did nothing');
   await p.keyboard.press('Escape'); await sleep(300);
   await p.evaluate(() => { try { GX.close(); } catch (e) { } }); await sleep(300);

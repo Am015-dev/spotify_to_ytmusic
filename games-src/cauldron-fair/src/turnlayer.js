@@ -76,13 +76,6 @@ setInterval(() => { try { rfScan(); instrBar(); dayCard(); if (UI.rsOpen && $('#
   const mo = new MutationObserver(() => { document.querySelectorAll('.gxt-bub .gxh-bd:not([data-por])').forEach(bd => { bd.dataset.por = 1; const im = h('img.tutpor', { src: STORY.guide.img, alt: STORY.guide.name, width: 36, height: 36 }); bd.insertBefore(im, bd.firstChild); }); });
   try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) { }
 })();
-// ---- Story chapters: a lost chapter plays its own outro (the shared kit shows one outro; we swap it just before the result)
-(function () {
-  const cf = campFinish; campFinish = function () {
-    try { const ch = window.CAMPAIGN && UI.camp && window.CAMPAIGN.chapters.find(c => c.id === UI.camp.id); if (ch) { ch.outroWin = ch.outroWin || ch.outro; ch.outro = !campIsWon(G, ch) && STORY.outroLose[ch.id] ? STORY.outroLose[ch.id] : ch.outroWin; } } catch (e) { console.error(e); }
-    return cf.apply(this, arguments);
-  };
-})();
 // ---- Quick game: a flavour line on day 1 and one in the result
 (function () {
   const ng = newGame; newGame = function (mode) { const r = ng.apply(this, arguments); try { if (mode === 'ai' || mode === 'vs' || mode === undefined) setTimeout(() => { if (G && G.round === 1 && UI.started && !UI.camp && !tutOn() && UI.mode !== 'tutorial') goalCard(); }, 600); } catch (e) { } return r; };

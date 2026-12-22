@@ -1,6 +1,6 @@
 # Nebula Aces: the journey "The Crown Rift Run"
 
-20 stops, 4 regions, 4 bosses. Status: plan (step 1 of `BRIEF-JOURNEY.md`). Win rates are measured in step 2 and go into the table below.
+20 stops, 4 regions, 4 bosses. Status: built, tested, measured (table below). Not deployed.
 
 ## The question
 **What is in the crate that hums, and why does the whole Armada want it?**
@@ -53,10 +53,10 @@ Rivals get no extra shields, tokens or dice at any stop: the old boss bonuses at
 | 14 | n6 | The Longhaul | a big ship of your own | destroy the hunters | Bounty Tracker |
 | 15 | c8 | Toll at the Rift, boss | fire from front and rear | destroy the gunship | Kira Scald, waits and covers both ways |
 | | | **4 The Crown Rift** (the storm, the enemy's home) | | | |
-| 16 | n7 | What Brecken Took | Keel strike fighters | win 3 against 4 | Captain Joren |
+| 16 | n7 | What Brecken Took | Keel strike fighters | win 3 against 5 | Captain Joren |
 | 17 | n8 | The Envoy Again | **Published,** the 100-point version | shuttle off the far edge | Tarn Vessor |
 | 18 | n9 | Four Hundred | the full 100-point battle | destroy the squadron | ready squadron, 7 light fighters |
-| 19 | n10 | One Honest Duel | even fight, one ship each | win the duel | "Knifepoint", asks for it |
+| 19 | n10 | One Honest Duel | one ship each, 17 points each | win the duel | "Knifepoint", asks for it |
 | 20 | c10 | The Way Home, boss | two actions a turn | destroy the wing | Lord Castigan |
 
 ## What grows
@@ -65,9 +65,38 @@ at stop 20, half of it in Armada colours. No coin market: buying upgrades would 
 No choice of wingman: it would change the measured battles.
 
 ## Levels
-Easy / Medium / Hard moves only how well the rivals plan (`aiLevel`). Targets on Medium: region 1 70 to 85 %, last boss 35 to 45 %, neighbours at most 10 points apart.
-The printed missions are lopsided between equal computers (`rules-notes.md`), so their place on the road follows the measurement: a stop moves, its rules do not.
+Easy / Medium / Hard moves only how well the rivals plan: two steps down or up (`journeyLvl` in `ai.js`). One step moved the win rate by about 8 points only.
+Win rates with the computer at Normal in my seat, 40 games a cell (chance alone moves a cell by about 8 points), `node journey-sim.js 40 all medium`:
 
-| Stop | Easy | Medium | Hard |
-|---|---|---|---|
-| all | not measured yet | not measured yet | not measured yet |
+| # | Id | Stop | Easy | Medium | Hard | Rounds |
+|---|---|---|---|---|---|---|
+| 1 | c1 | First Sortie | 93 | 85 | 90 | 7 |
+| 2 | c2 | Range Practice | 95 | 78 | 40 | 11 |
+| 3 | c3 | Rocks and Locks | 95 | 85 | 65 | 12 |
+| 4 | n1 | The Envoy | 75 | 70 | 55 | 8 |
+| 5 | c4 | The Knife at the Gate, boss | 90 | 65 | 55 | 12 |
+| 6 | c5 | Bomber Intercept | 88 | 78 | 80 | 9 |
+| 7 | n2 | Two of Us | 93 | 73 | 58 | 10 |
+| 8 | n3 | Broken Drive | 88 | 73 | 65 | 5 |
+| 9 | c6 | Ambush at Veil Station | 83 | 70 | 53 | 13 |
+| 10 | c7 | The Red Streak, boss | 88 | 75 | 85 | 5 |
+| 11 | c9 | Courier Run | 63 | 60 | 73 | 11 |
+| 12 | n4 | Old Iron | 75 | 53 | 53 | 11 |
+| 13 | n5 | Silent Relay | 63 | 65 | 58 | 8 |
+| 14 | n6 | The Longhaul | 70 | 65 | 35 | 11 |
+| 15 | c8 | Toll at the Rift, boss | 78 | 65 | 78 | 10 |
+| 16 | n7 | What Brecken Took | 63 | 58 | 55 | 10 |
+| 17 | n8 | The Envoy Again | 80 | 55 | 40 | 7 |
+| 18 | n9 | Four Hundred | 75 | 50 | 38 | 10 |
+| 19 | n10 | One Honest Duel | 73 | 43 | 43 | 9 |
+| 20 | c10 | The Way Home, boss | 80 | 45 | 38 | 13 |
+| | | **mean** | **80** | **66** | **58** | |
+
+- Medium: region 1 65 to 85 %, last boss 45 %. Neighbours over 10 points apart: 5 to 6 (13) and 10 to 11 (15).
+- Easy is 15 points above Medium on average. **Hard is only 8 below, the aim of 15 is missed**: the best planner is hardly better than a good one, and some stops come out easier than on Medium.
+- The set-up was checked on the real page: the computer in my seat won 34 of 40 at stop 10 and 26 of 40 at stop 5.
+- Missions: with the printed squadrons the shuttle and the relay were lost too often, and weaker rivals did not help. Stops 4, 13 and 17 fly chosen squadrons; the cards of 4 and 13 say how they differ.
+
+## Files
+`campaign.json` stops, `journey-story.json` all words, `place.js` map and backdrops, `journey.js` pods, things and hooks, `journey.css` colours.
+Tests: `journey-test.js` (four screens), `journey-play.js` (whole stops by taps), `journey-sim.js` (win rates). Pictures: `proof/journey/sheet.jpg`.

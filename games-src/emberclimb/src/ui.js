@@ -230,8 +230,10 @@
     if (UI.camp && UI.bossLine && g.scr === 'reward' && g.map[g.at] && g.map[g.at].t === 'b' && UI.bossPost !== g.at + ':' + g.floor && !(window.GXT && GXT.active())) { UI.bossPost = g.at + ':' + g.floor; UI.bossLine('post'); }
     tutEvt();
     
-    if (!window.EC_NOSAVE) E.save(); drain(); try { if (window.GXMUS) GXMUS.sync(); } catch (e) { }
+    if (!window.EC_NOSAVE) { E.save(); keepGoals(g); } drain(); try { if (window.GXMUS) GXMUS.sync(); } catch (e) { }
   }
+  // goals reached stay ticked on this device
+  function keepGoals(g) { if (!g.got) return; var s = store('ec-goals'), k, more = 0; for (k in g.got) if (!s[k]) { s[k] = 1; more = 1; } if (more) store('ec-goals', s); }
   function tutEvt() {
     var g = G(); if (!g) return;
     try { if (window.GXT && GXT.active()) { var tk = g.rw && g.rw.took || {}; GXT.act({ type: 'event', w: 'scr', scr: g.scr, ph: g.b && g.b.ph, pots: (g.pots || []).filter(Boolean).length, relic: !!tk.relic, took0: !!tk.c0, shopSel: UI.shopSel == null ? -1 : UI.shopSel, bought: !!(g.shop && g.shop.items.some(function (x) { return x.sold; })), evres: !!(g.evn && g.evn.res) }); } } catch (e) { }
@@ -261,7 +263,7 @@
   UI.restart = function () { var g = G(); if (!g) return; var hs = g.hs.map(function (x) { return x.k; }), ga = g.acts || 1; E.clear(); E.newGame({ heroes: hs, acts: Math.min(3, ga), final: ga > 3 ? 1 : 0, bless: 1, asc: g.asc, lastStand: g.lastStand, chooseRelic: g.cyr, lock: g.lock ? E.lockOf(store('ec-log')) : null, gentle: g.gentle ? 1 : 0 }); UI.ov = null; UI.sel = -1; UI.mode = 'game'; render(); };
   UI.leave = function () { if (UI.camp) { UI.camp = null; window.EC_NOSAVE = 0; UI.mode = 'title'; UI.sub = ''; render(); try { GXC.open(); } catch (e) { } } else { UI.mode = 'title'; UI.sub = ''; render(); } };
   function diffDefault() { try { var v = localStorage.getItem('ec-diff2'); return v === 'g' ? 'g' : 't'; } catch (e) { return 't'; } }
-  function start() { var a = UI.acts || 3, O = opts(); if (O.lk && !O.L.f && a > 3) a = 3; E.newGame({ heroes: UI.pick.slice(), acts: a > 3 ? 3 : a, final: a > 3 ? 1 : 0, asc: O.asc, lastStand: O.ls, seq: O.sq, chooseRelic: O.cr, lock: O.lk ? O.L : null, bless: 1, gentle: (UI.diff || diffDefault()) === 'g' ? 1 : 0 }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; render(); }
+  function start() { var a = UI.acts || 3, O = opts(); if (O.lk && !O.L.f && a > 3) a = 3; var sa = O.lk && !O.L.f && O.sa > 3 ? 3 : O.sa; a = Math.max(a, sa); E.newGame({ heroes: UI.pick.slice(), acts: a > 3 ? 3 : a, final: a > 3 ? 1 : 0, asc: O.asc, lastStand: O.ls, seq: O.sq, startAct: sa, quick: sa > 1 ? 1 : 0, daily: O.md === 1 ? 1 : 0, mods: O.md === 2 ? O.mm : null, chooseRelic: O.cr, lock: O.lk ? O.L : null, bless: 1, gentle: (UI.diff || diffDefault()) === 'g' ? 1 : 0 }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; render(); }
   function resume() { var g = G(); if (g && g.scr === 'battle' && g.b.ph === 'e') enemyPhase(); }
   // hero HP + gold go in the shell bar (chips, not buttons); potions and the End turn button live in the dock
   function hud() {
@@ -433,10 +435,11 @@
   // choices outside fights: which card to upgrade, remove or change, which of the cards on the table to take
   // the aim, said before the first choice: who stands at the top of this act
   function aimSlip(g, t) { var m = D.ENEMIES[g.boss]; return h('div', 'chip aim', (t || '') + 'Your aim: climb ' + g.F + ' rooms and beat ' + m.name + ' at the top.'); }
-  function tdSay(g) { var t = g.td[0], w = g.hs.length > 1 ? D.H[g.hs[t.h].k].name.split(' ')[0] + ': ' : '', m = g.td.filter(function (x) { return x.k === t.k && x.h === t.h; }).length; return w + ({ card: 'take a card, or none.', rare: 'take a rare card, or none.', cless: 'take a colourless card, or none.', upg: 'upgrade a card' + (t.flt ? (t.flt === 'A' ? ' (Attack)' : ' (Skill)') : '') + '.', rem: 'remove a card.', xform: 'transform a card: the top reward card comes.', give: 'choose the card you give away.' })[t.k] + (m > 1 ? ' ' + m + ' to go.' : ''); }
+  function tdSay(g) { var t = g.td[0], w = g.hs.length > 1 ? D.H[g.hs[t.h].k].name.split(' ')[0] + ': ' : '', m = g.td.filter(function (x) { return x.k === t.k && x.h === t.h; }).length; return w + ({ card: 'take a card, or none.', rare: 'take a rare card, or none.', cless: 'take a colourless card, or none.', upg: 'upgrade a card' + (t.flt ? (t.flt === 'A' ? ' (Attack)' : ' (Skill)') : '') + '.', rem: 'remove a card.', xform: 'transform a card: the top reward card comes.', give: 'choose the card you give away.', deck: (t.rare ? 'whose rare card?' : 'which reward deck?') + ' Pick ' + (3 - (t.picks || []).length) + '.' })[t.k] + (m > 1 ? ' ' + m + ' to go.' : ''); }
   function tdWin(g) {
     var t = g.td[0], hh = g.hs[t.h], ov, go = function (i) { E.performMove({ t: 'td', i: i }); UI.pickSel = -1; render(); };
-    if (!t.ids) { ov = deckPicker(tdSay(g), t.h, function (c) { return E.tdOk(c); }, go, t.k === 'upg'); var x = ov.querySelector('.x'); if (x) x.remove(); } else { ov = h('div', 'ov'); ov.appendChild(h('h2', '', tdSay(g))); if (g.scr === 'event' && g.evn.start) ov.appendChild(aimSlip(g, 'A gift to begin. ')); var pk = h('div', 'picks'); t.ids.forEach(function (id, i) { var c = cardEl({ id: id, u: t.up ? 1 : 0 }); c.setAttribute('data-td', i); on(c, function () { go(i); }); pk.appendChild(c); }); ov.appendChild(pk); }
+    if (t.k === 'deck' && !t.ids) { ov = h('div', 'ov'); ov.appendChild(h('h2', '', tdSay(g))); var dp = h('div', 'pkrow'); E.validMoves().forEach(function (m) { if (m.t !== 'td' || m.i < 0) return; var k = E.DECKS[m.i], b = on(h('button', 'btn', k === 'n' ? 'Colourless' : D.H[k].role), function () { go(m.i); }); b.setAttribute('data-td', m.i); dp.appendChild(b); }); ov.appendChild(dp); }
+    else if (!t.ids) { ov = deckPicker(tdSay(g), t.h, function (c) { return E.tdOk(c); }, go, t.k === 'upg'); var x = ov.querySelector('.x'); if (x) x.remove(); } else { ov = h('div', 'ov'); ov.appendChild(h('h2', '', tdSay(g))); if (g.scr === 'event' && g.evn.start) ov.appendChild(aimSlip(g, 'A gift to begin. ')); var pk = h('div', 'picks'); t.ids.forEach(function (id, i) { var c = cardEl({ id: id, u: t.up ? 1 : 0 }); c.setAttribute('data-td', i); on(c, function () { go(i); }); pk.appendChild(c); }); ov.appendChild(pk); }
     ov.classList.add('tdw'); var sk = on(h('button', 'btn alt', t.ids ? 'Take none' : 'Leave my deck as it is'), function () { go(-1); }); sk.id = 'td-skip'; ov.appendChild(sk); return ov;
   }
   // W420: value preview of the selected card (dry run in the engine on a copy), incoming damage per hero, why-text, draw animation

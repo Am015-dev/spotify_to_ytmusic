@@ -34,12 +34,12 @@ function gate(gear, id) {   /* 1 and 3 up, 2 and 4 down; the stick stands in one
 }
 function setGate(gear, opts, from) {
   var kn = $('#gears .knob'), old = +kn.textContent; $('#gears').classList.toggle('idle', !opts);
-  document.querySelectorAll('#gears .gb').forEach(function (b) { var g = +b.dataset.g, o = opts && opts.filter(function (x) { return x.g === g; })[0], em = b.querySelector('em'); b.className = 'gb g' + g + (g === gear ? ' on' : '') + (opts && !o ? ' far' : '') + (from === g && from !== gear ? ' was' : ''); b.onclick = null; b.setAttribute('aria-label', 'Gear ' + g + ': play ' + plural(g, 'card') + (o && o.cost ? ', costs 1 heat' : '')); if (em) em.remove(); if (o && o.cost && g !== gear) b.insertAdjacentHTML('beforeend', '<em>' + pic('H') + '</em>'); });
+  document.querySelectorAll('#gears .gb').forEach(function (b) { var g = +b.dataset.g, o = opts && opts.filter(function (x) { return x.g === g; })[0], em = b.querySelector('em'); b.className = 'gb g' + g + (g === gear ? ' on' : '') + (opts && !o ? ' far' : '') + (from === g && from !== gear ? ' was' : ''); b.onclick = null; b.setAttribute('aria-label', 'Gear ' + g + ': play ' + plural(g, 'card') + (o && o.cost ? ', costs ' + o.cost + ' heat' : '')); if (em) em.remove(); if (o && o.cost && g !== gear) b.insertAdjacentHTML('beforeend', '<em>' + pic('H') + (o.cost > 1 ? '<i>' + o.cost + '</i>' : '') + '</em>'); });
   kn.onpointerdown = null; kn.className = 'knob g' + gear; kn.textContent = gear; kn.style.left = kn.style.top = '';
   if (old !== gear && !noAnim() && !CALM) { var a = GXY[old], b = GXY[gear], f = function (x, y) { return { left: x + '%', top: y + '%' }; }; kn.animate(a[0] === b[0] ? [f(a[0], a[1]), f(b[0], b[1])] : [f(a[0], a[1]), f(a[0], 50), f(b[0], 50), f(b[0], b[1])], { duration: a[0] === b[0] ? 150 : 260, easing: 'cubic-bezier(.3,0,.2,1)' }); }
 }
 function engine(n) { var h = ''; for (var k = 0; k < n; k++) h += card('H'); return '<div class="engine" aria-label="Engine: ' + plural(n, 'heat card') + '"><div class="heat">' + h + '</div></div>'; }
-function thermo(n) { return '<span class="thermo' + (n <= 1 ? ' hot' : '') + '"><i style="height:' + Math.round((1 - Math.min(ENGINE0, n) / ENGINE0) * 100) + '%"></i></span>'; }   /* spent heat rises in the glass */
+function thermo(n, max) { max = max || ENGINE0; return '<span class="thermo' + (n <= 1 ? ' hot' : '') + '"><i style="height:' + Math.round((1 - Math.min(max, n) / max) * 100) + '%"></i></span>'; }   /* spent heat rises in the glass */
 function placesHtml(v, n) {   /* as many places as the gear */
   var h = ''; for (var k = 0; k < n; k++) { var c = v.cards[k]; h += '<span class="place">' + (c ? c.back ? card('back') : card(c.x, c.fresh ? 'turn' : '', c.x === 'X' ? c.v : null) : '') + '</span>'; } return h;
 }
@@ -54,7 +54,7 @@ function drawMat(o) {
   var g = o.gear || v.gear, n = o.places != null ? o.places : Math.max(v.cards.length, 0), s = o.sum != null ? o.sum : sumOf(v), hd = '<b class="sum" id="sum"></b>';
   if (!$('#gears')) $('#mat').innerHTML = '<div class="gw">' + gate(g, 1) + '</div><div class="dial" role="img">' + dialSvg() + hd + '</div><div class="store" id="store"></div><div class="play"><div class="places" id="table"></div><div class="acts" id="acts"></div></div>';
   $('#foot').style.setProperty('--cc', COLS[G.cars[i].col].hex); setGate(g, o.opts, o.from); setDial(s);
-  var en = Math.max(0, v.eng - (o.paid || 0)), st = $('#store'), fill = st.querySelector('.thermo i'), was = fill && fill.style.height; st.innerHTML = noH ? '' : pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
+  var en = Math.max(0, v.eng - (o.paid || 0)), st = $('#store'), fill = st.querySelector('.thermo i'), was = fill && fill.style.height; st.innerHTML = noH ? '' : pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en, v.max) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
   if (was && !noAnim()) { fill = st.querySelector('.thermo i'); var to = fill && fill.style.height; if (fill && to !== was) fill.animate([{ height: was }, { height: to }], { duration: 500, easing: 'ease-out' }); }
   $('#table').innerHTML = o.cards || placesHtml(v, n); $('#acts').innerHTML = o.acts || ''; $('#mat').classList.toggle('noheat', !!noH); $('#foot').classList.toggle('done', !o.opts && !n);
 }
@@ -70,7 +70,7 @@ function drawHand(o) {   /* o: {sel: indexes lying in front of me (choosing) or 
   o = o || {}; var v = UI.vis[UI.seat], sel = o.sel || [], h = '', j = -1, ids = handPlaces(v.hand || []);
   ids.forEach(function (x) {
     if (x != null) j++; if (x == null || (sel.indexOf(j) >= 0 && !o.raise)) { h += '<span class="gap"></span>'; return; }
-    h += '<button class="cd ' + cardKind(x) + (o.live ? (x === 'H' || (o.raise && x === 'X') ? ' dead' : '') : ' still') + (sel.indexOf(j) >= 0 ? ' up' : '') + (o.hint && o.hint.indexOf(j) >= 0 ? ' hint' : '') + '" data-i="' + j + '" aria-label="' + esc(cardText(x)) + '">' + cardFace(x) + '</button>';
+    h += '<button class="cd ' + cardKind(x) + (o.live ? ((x === 'H' || (o.raise && x === 'X')) && !(o.raise && x === o.may) ? ' dead' : '') : ' still') + (sel.indexOf(j) >= 0 ? ' up' : '') + (o.hint && o.hint.indexOf(j) >= 0 ? ' hint' : '') + '" data-i="' + j + '" aria-label="' + esc(cardText(x)) + '">' + cardFace(x) + '</button>';
   });
   $('#hand').style.setProperty('--n', Math.max(7, ids.length)); $('#hand').innerHTML = h;
 }
@@ -88,17 +88,17 @@ function drawRivals() {
   if (!G) return; var R = G.cars.filter(function (c) { return c.i !== UI.seat; }), key = UI.seat + ':' + UI.rtok0 + ':' + R.map(function (c) { return c.i + c.name; }).join(), noH = UI.stage && UI.stage.hide.heat, rank = seenRank();
   if ($('#rivals')._k !== key) {
     $('#rivals')._k = key; var h = [[], []]; R.forEach(function (c, k) { h[k % 2].push('<button class="rm' + (c.legend ? ' auto' : '') + '" id="m' + c.i + '" data-car="' + c.i + '" style="--cc:' + COLS[c.col].hex + '"><span class="por">' + face(c.drv, COLS[c.col].hex) + '</span><b class="who">' + esc(nameOf(c.i)) + '</b><span class="mini"><span class="knob"></span>' + (c.legend ? '' : '<span class="tw"></span>') + '</span><i class="rk"></i><span class="places"></span></button>'); });
-    $('#riv0').innerHTML = h[0].join(''); $('#riv1').innerHTML = h[1].join(''); $('#game').classList.toggle('solo', !R.length);
+    $('#riv0').innerHTML = h[0].join(''); $('#riv1').innerHTML = h[1].join(''); $('#game').classList.toggle('solo', !R.length); $('#game').classList.toggle('many', R.length > 5);
   }
   R.forEach(function (c) {
-    var e = $('#m' + c.i), v = UI.vis[c.i], s = sumOf(v), tw = e.querySelector('.tw'), n = noH ? ENGINE0 : v.eng, t = tw && tw.firstChild; e.className = 'rm' + (c.legend ? ' auto' : '') + (UI.act === c.i ? ' act' : '') + (v.gone ? ' home' : '') + (v.ready ? ' ready' : ''); e.dataset.mood = v.mood || '';
+    var e = $('#m' + c.i), v = UI.vis[c.i], s = sumOf(v), tw = e.querySelector('.tw'), n = noH ? v.max : v.eng, t = tw && tw.firstChild; e.className = 'rm' + (c.legend ? ' auto' : '') + (UI.act === c.i ? ' act' : '') + (v.gone ? ' home' : '') + (v.ready ? ' ready' : ''); e.dataset.mood = v.mood || '';
     e.setAttribute('aria-label', nameOf(c.i) + ', ' + ord(rank.indexOf(c.i) + 1) + ': gear ' + v.gear + ', ' + plural(v.eng, 'heat card')); e.querySelector('.knob').textContent = v.gear; e.querySelector('.rk').textContent = rank.indexOf(c.i) + 1;
-    if (tw && !t) { tw.innerHTML = thermo(n); } else if (tw) { t.className = 'thermo' + (n <= 1 ? ' hot' : ''); t.firstChild.style.height = Math.round((1 - Math.min(ENGINE0, n) / ENGINE0) * 100) + '%'; }
+    if (tw && !t) { tw.innerHTML = thermo(n, v.max); } else if (tw) { t.className = 'thermo' + (n <= 1 ? ' hot' : ''); t.firstChild.style.height = Math.round((1 - Math.min(v.max, n) / v.max) * 100) + '%'; }
     e.querySelector('.places').innerHTML = v.cards.length ? placesHtml(v, v.cards.length) + (s != null ? '<b class="sum">' + s + '</b>' : '') : v.ready ? card('back') : '';
   });
 }
 function rivalMat(i) {   /* a rival's whole table, in the window that opens when I tap his face */
-  var c = G.cars[i], v = UI.vis[i]; return '<div class="rmat" style="--cc:' + COLS[c.col].hex + '"><span class="por">' + face(c.drv, COLS[c.col].hex) + '</span>' + (c.legend ? '' : gate(v.gear) + '<div class="store">' + pile('deck', v.deck, 'back', 'Draw pile') + engine(v.eng) + thermo(v.eng) + pile('disc', v.disc, v.top || 'back', 'Discard pile') + '</div>') + '</div>';
+  var c = G.cars[i], v = UI.vis[i]; return '<div class="rmat" style="--cc:' + COLS[c.col].hex + '"><span class="por">' + face(c.drv, COLS[c.col].hex) + '</span>' + (c.legend ? '' : gate(v.gear) + '<div class="store">' + pile('deck', v.deck, 'back', 'Draw pile') + engine(v.eng) + thermo(v.eng, v.max) + pile('disc', v.disc, v.top || 'back', 'Discard pile') + '</div>') + '</div>';
 }
 
 /* ---------- a card in the air: the same card, from its place to its place ---------- */
@@ -117,15 +117,16 @@ function sp(p, lane) { var q = T(G).space(p, lane); q.y *= K; return q; }
 function atp(p) { var q = T(G).at(p * T(G).seg); q.y *= K; return q; }
 function pathD(a, b, lane) { var d = '', n = Math.max(1, Math.ceil((b - a) * 4)); for (var k = 0; k <= n; k++) { var q = sp(a + (b - a) * k / n, lane); d += (k ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); } return d; }
 function signXY(tk, k) {   /* the limit sign stands beside the road, on the side with more room */
-  var q = tk.at(k.idx * tk.seg), best = null;
-  [1, -1].forEach(function (d) { var x = q.x + Math.sin(q.a) * 112 * d, y = q.y - Math.cos(q.a) * 112 * d, m = 1e9; for (var i = 0; i < tk.dense.length; i += 3) m = Math.min(m, Math.hypot(tk.dense[i][0] - x, tk.dense[i][1] - y)); if (x < 50 || x > 1950 || y < 50 || y > 1130) m -= 400; if (!best || m > best.m + 4) best = { x: x, y: y * K, m: m, qx: q.x, qy: q.y * K }; });
+  var q = tk.at(k.idx * tk.seg), best = null, edge = TRACKDEFS[tk.id].exp ? 170 : 50;
+  [1, -1].forEach(function (d) { var x = q.x + Math.sin(q.a) * 112 * d, y = q.y - Math.cos(q.a) * 112 * d, m = 1e9; for (var i = 0; i < tk.dense.length; i += 3) m = Math.min(m, Math.hypot(tk.dense[i][0] - x, tk.dense[i][1] - y)); if (x < edge || x > 2000 - edge || y < 50 || y > 1130) m -= 400; if (!best || m > best.m + 4) best = { x: x, y: y * K, m: m, qx: q.x, qy: q.y * K }; });
   return best;
 }
+function inChic(G, idx) { var L = T(G).list; return (TRACKDEFS[G.track].chic || []).some(function (q) { return L[q[0]].idx === idx || L[q[1]].idx === idx; }); }   /* blue signs: two lines that belong together */
 function buildMap() {
   var tk = T(G), h = ''; MAP.flagAt = UI.stage && UI.stage.goal && UI.stage.goal < tk.N ? UI.stage.goal : 0;
   if (MAP.flagAt) { var fa = atp(MAP.flagAt); h += '<path d="M0-64V64" stroke="#fffaf0" stroke-width="16" stroke-dasharray="16 12" transform="translate(' + fa.x + ' ' + fa.y + ') scale(1 ' + K + ') rotate(' + fa.a * 57.2958 + ')"/>'; }
   h += '<g id="mTrail" fill="none" stroke-linecap="round"></g><g id="mPath" fill="none" stroke-linecap="round"></g><g id="mGhost"></g><g id="mSigns"></g><g id="mCars"></g>'; $('#map').innerHTML = h;
-  var sg = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '" data-idx="' + k.idx + '"><path d="M0 2V-40" stroke="#fff2d6" stroke-width="7"/><g class="sh"><circle cy="-62" r="33" fill="#fffaf0" stroke="#dd3f28" stroke-width="10"/><text y="-46" text-anchor="middle" font-size="46" font-weight="700" fill="#2a2140">' + (climit(G, k.limit) + (roadAt(G, k.idx).lim || 0)) + '</text></g></g>'; }).join('');
+  var sg = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '" data-idx="' + k.idx + '"><path d="M0 2V-40" stroke="#fff2d6" stroke-width="7"/><g class="sh"><circle cy="-62" r="33" fill="#fffaf0" stroke="' + (inChic(G, k.idx) ? '#2f7be0' : '#dd3f28') + '" stroke-width="10"/><text y="-46" text-anchor="middle" font-size="46" font-weight="700" fill="#2a2140">' + (climit(G, k.limit) + (roadAt(G, k.idx).lim || 0)) + '</text></g></g>'; }).join('');
   var fq = tk.at(MAP.flagAt * tk.seg), side = MAP.flagAt ? -1 : 1; sg += '<g class="sign" data-x="' + (fq.x - Math.sin(fq.a) * 88 * side) + '" data-y="' + (fq.y + Math.cos(fq.a) * 88 * side) * K + '"><path d="M0 4V-100" stroke="#4a2a3c" stroke-width="6"/><g class="fl"><path d="M3-100H69V-58H3Z" fill="#fffaf0"/>' + [0, 1, 2, 3, 4, 5].map(function (i) { return [0, 1, 2, 3].map(function (j) { return (i + j) % 2 ? '' : '<path d="M' + (3 + i * 11) + ' ' + (-100 + j * 10.5) + 'h11v10.5h-11z" fill="#2a2140"/>'; }).join(''); }).join('') + '</g></g>';
   $('#mSigns').innerHTML = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '"><path d="M0 0L-52 31" stroke="#342260" stroke-opacity=".34" stroke-width="7"/></g>'; }).join('') + sg;
   fullMap(); $('#mCars').innerHTML = G.cars.map(function (c) { return '<ellipse class="car" id="car' + c.i + '" data-car="' + c.i + '" rx="50" ry="34" fill="#fff" fill-opacity="0"/>'; }).join('');   /* where a car can be tapped; its body is drawn in live.js */

@@ -47,8 +47,8 @@ X.board=function(z){
 };
 const boards={},sharp=()=>Math.min((PH.wide()?Math.max(innerWidth/MAPW,1):PH.read())*Math.min(3,devicePixelRatio||1),Math.sqrt(12e6/(MAPW*MAPH)));
 /* a wide board only stretches along its length, so one cut for nearly the same length is laid down a little stretched and every place still lies right */
-const boardNow=X.boardNow=()=>{const o=Object.values(boards).find(b=>b.h===MAPH&&Math.abs(b.w-MAPW)<MAPW*.06);if(o){o.c.style.width=MAPW+'px';return o}
-  const s=sharp(),q=X.plan(X.board(s),s),b=boards[MAPW+'x'+MAPH]={c:q.c,w:MAPW,h:MAPH,ok:0,at:null};q.c.id='land';q.c.style.width=MAPW+'px';q.c.style.height=MAPH+'px';X.run(q.ops,q.c).then(ms=>{b.ok=1;b.ms=ms;if(b.at)b.at()});return b};
+const boardNow=X.boardNow=()=>{const o=Object.values(boards).find(b=>b.x===XKEY&&b.h===MAPH&&Math.abs(b.w-MAPW)<MAPW*.06);if(o){o.c.style.width=MAPW+'px';return o}
+  const s=sharp(),q=X.plan(X.board(s),s),b=boards[MAPW+'x'+MAPH+XKEY]={x:XKEY,c:q.c,w:MAPW,h:MAPH,ok:0,at:null};q.c.id='land';q.c.style.width=MAPW+'px';q.c.style.height=MAPH+'px';X.run(q.ops,q.c).then(ms=>{b.ok=1;b.ms=ms;if(b.at)b.at()});return b};
 X.land=m=>{if(MV.laid==null&&PH.wide())return;const b=boardNow(),go=()=>{const e=m.querySelector('#land');if(e&&e!==b.c)e.replaceWith(b.c)};if(b.ok)go();b.at=go};
 /* ---- pieces: table.js, land.js and battle.js ask here when the look is on; where a piece stands stays their business ---- */
 const dp=Math.min(3,devicePixelRatio||1),SZ=innerWidth>899?1.5*dp:3.1*(dp/3);
@@ -61,7 +61,7 @@ X.stand=c=>{const k=c===SIDECOL.D?'D':c===SIDECOL.G?'G':'R',w=k==='R'?47:25;retu
 X.plaque=(k,d,inner)=>{if(!X.known['plq-'+k])small('plq-'+k,72,42,[G(36,21,0,Zm(0,0,0,1.13,D(d,C.ivory,{h:1.8})),D(d,side[k],{h:.8}))]);return'<g class="plq p'+k+'" transform="translate(0,16)">'+X.img('plq-'+k,-36,-21,72,42)+inner+'</g>'};
 ['D','G','N'].forEach(k=>small('flag-'+k,30,40,[P([[4,4],[6.4,4],[6.8,38],[3.8,38]],C.wood,{h:1}),P([[6,5],[27,7],[21,13],[27,20],[6,19]],side[k],{f:[16,5,16,20],h:1.4}),E(5,4,2.4,2.4,C.gold,{h:.8})]));
 const TS={strong:.38,city:.345,fort:.31,town:.29};
-REGIONS.forEach(q=>{if(q.set)X.def('t-'+q.set+(q.nat||'au'),()=>X.town(q.set,q.nat||'au'),SZ*TS[q.set]*(q.id==='citadel'?1.15:1))});
+REGIONS.map(q=>[q.set,q.nat,q.id]).concat([['city','df']]).forEach(q=>{if(q[0])X.def('t-'+q[0]+(q[1]||'au'),()=>X.town(q[0],q[1]||'au'),SZ*TS[q[0]]*(q[2]==='citadel'?1.15:1))});   /* a city of the Smiths stands only on the map of a box */
 X.city=(set,x,y,col,r)=>{const s=TS[set]*(r&&r.id==='citadel'?1.15:1),w=240*s,h=256*s,k=col===SIDECOL.D?'D':col===SIDECOL.G?'G':'N';
   return '<g class="bld b-'+set+'" transform="translate('+x+','+(y+10)+')">'+X.img('t-'+set+(r&&r.nat||'au'),-w/2,-h+6,w,h)+'<g class="flag">'+X.img('flag-'+k,-w*.5-5,-38,30,40)+'</g><g class="fire">'+X.img('fire',-16,-34,32,34)+'</g></g>'};
 small('fire',32,34,[glow(16,20,16,'#ff8a2c',.8),B([[4,32,1],[6,18],[4,8,1],[12,14],[16,2,1],[20,14],[28,8,1],[26,20],[28,32,1]],C.orange,{h:1.6}),B([[9,32,1],[12,20],[16,12,1],[21,22],[23,32,1]],C.gold,{h:1})]);
