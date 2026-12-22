@@ -70,9 +70,15 @@ const PAGES = [
   ['heading', 'A third table for two diners'],
   ['line', 'Three hands of 9, one face down. In turn, one diner draws its top card, serves themself one dish and the third table one dish. Then you swap hands.'],
   ['note', 'Not offered online.']] },
+ { id: 'bowls', title: 'Extra set: Dipping Bowls', size: [60, 84], blocks: [
+  ['line', 'A switch at set-up, off at first. It changes only this:'],
+  R('soy', 'Four bowls join', 'The deck has 112 plates. Draft a bowl like any dish.'),
+  ['step', 'At the end of a round, count the different colours on each counter. Every dish has a colour dot; the bowl’s brown counts too.'],
+  ['step', 'A bowl scores <b>4</b> if its counter shows the most colours. Tied counters all score, and every bowl scores.'],
+  ['table', [['Colour', 'Dishes'], ['Yellow', 'all nigiri, Fire Paste'], ['Red', 'all rolls'], ['Purple', 'Prawn'], ['Green', 'Fish Slice'], ['Blue', 'Bun'], ['Teal', 'Sticks'], ['Pink', 'Custard (this round only)']]]] },
  { id: 'special', title: 'Special cases', blocks: [
   ['heading', 'Sticks and dishes'], ['line', 'The sticks may be one of the two dishes you take with them.'],
-  ['heading', 'Third table'], ['line', 'Our reading: it counts in the roll and Custard races like a third diner, never uses Twin Sticks and cannot win.'],
+  ['heading', 'Third table'], ['line', 'Our reading: it counts in the roll and Custard races like a third diner, never uses Twin Sticks and cannot win. With two diners nobody loses Custard points.'],
   ['heading', 'Tied fewest Custard'], ['line', 'Two tied lose 3 each, three lose 2 each.'],
   ['heading', 'Journey stops'], ['line', 'Some have a house rule. It holds for everybody, and nobody starts ahead.']] },
  { id: 'screen', title: 'On this screen', blocks: [

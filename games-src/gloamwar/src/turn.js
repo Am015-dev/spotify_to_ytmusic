@@ -30,8 +30,8 @@ TN.nation = function (n, now) {   // now = the window I came from has said it al
   return TN.ask({ id: 'nat' + n, i: m.i, rids: c ? [c] : [], t: p.s === 1 ? 'The ' + w + ' go to war' : 'Call the ' + w + ': ' + p.s + ' to ' + (p.s - 1) + (p.s === 2 ? ' step' : ' steps') + ' from war', cta: p.s === 1 ? 'To war' : 'Call them', y: p.s === 1 ? 'From now on they attack, raise troops and march abroad.' : 'Only a nation at war can attack, raise troops and march abroad.', go: function () { T2.play(m); } });
 };
 TN.deck = function (d, now) {
-  var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); if (now) { T2.play(m); return true; } var h = handOf(G, T2.me()).length;
-  return TN.ask({ id: 'deck' + d, i: m.i, rids: [], t: d === 'C' ? 'Draw a hero card' : 'Draw a war card', cta: 'Draw it', y: 'You hold ' + h + ' of 6 cards' + (h >= 6 ? ': one more and you must discard one.' : '.') + (d === 'C' ? ' Hero cards help the relic and the heroes.' : ' War cards raise armies, call nations and strike.'), go: function () { T2.play(m); } });
+  var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); if (now) { T2.play(m); return true; } var h = evHand(G, T2.me()).length;
+  return TN.ask({ id: 'deck' + d, i: m.i, rids: [], t: d === 'P' ? 'Draw a card of the peoples' : d === 'C' ? 'Draw a hero card' : 'Draw a war card', cta: 'Draw it', y: d === 'P' ? 'You may hold ' + ppLimit(G, T2.me()) + ' of them, besides your 6 other cards.' : 'You hold ' + h + ' of 6 cards' + (h >= 6 ? ': one more and you must discard one.' : '.') + (d === 'C' ? ' Hero cards help the relic and the heroes.' : ' War cards raise armies, call nations and strike.'), go: function () { T2.play(m); } });
 };
 // ---------------------------------------------------------------- a place on the map: everything I can do there
 TN.TROOP = { r: ['2 foot soldiers', 0], e: ['1 armoured rider', 1], l: ['2 strategoi', 2] };
@@ -56,7 +56,7 @@ TN.gain = function (from, to, n, all) {   // why an army should go there, and wh
   return s + (REG[from].set ? left ? ' ' + rn(from) + ' keeps ' + left + '.' : ' ' + rn(from) + ' is left empty.' : '');
 };
 TN.marchTo = function (from, to, m) {   // more than one figure: the row of figures asks who goes. One alone: the slip
-  var a = partFor(G, G.A[from], to), cs = charsAt(G, from, T2.me()); if (window.TR && TR.many(a, cs)) { T2.play(m, { from: from, to: to }); return true; }
+  var a = partFor(G, G.A[from], to), cs = charsAt(G, from, T2.me()); if (window.TR && (TR.many(a, cs) || TR.ppl(from, to).length)) { T2.play(m, { from: from, to: to }); return true; }
   return TN.ask({ id: 'go' + to, rids: [to], from: [from], t: 'March from ' + rn(from) + ' to ' + rn(to), cta: 'March', y: TN.gain(from, to, units(a), units(G.A[from])), go: function () { T2.play(m, { from: from, to: to }); } });
 };
 TN.tap = function (rid) {   // a touch on a place while a die is mine to use: true = answered here, null = the old way (what is this place?)
@@ -116,7 +116,7 @@ TN.info = function (rid) {   // what is this place? a small note beside it, gone
   var r = REG[rid]; if (!r || DIR.cur) return false; var n = r.nat, p = n && G.pol[n], c = r.set && controller(G, rid), pts = VP[r.set] || 0, L = [], who = function (a) { return natsIn(a).map(function (q) { var u = a[q], w = []; if (u[0]) w.push(u[0] + ' foot'); if (u[1]) w.push(u[1] + ' armoured'); if (u[2]) w.push(u[2] + (q === 'pt' ? u[2] === 1 ? ' Wraith' : ' Wraiths' : u[2] === 1 ? ' leader' : ' leaders')); return NATIONS[q].short + ': ' + w.join(', '); }).join('. '); };
   L.push((r.set ? { strong: 'Stronghold', city: 'City', town: 'Town', fort: 'Fortification' }[r.set] + (pts ? ', ' + pts + (pts === 1 ? ' point' : ' points') : '') : 'Open land') + (n ? '. ' + NATIONS[n].n + ', ' + (p.s ? p.s + (p.s === 1 ? ' step' : ' steps') + ' from war' + (p.a ? '' : ', asleep') : 'at war') : '') + (c && c !== ownerSide(rid) ? '. Held by the ' + (c === 'G' ? 'Night Court' : 'Empire') : '') + '.');
   if (G.A[rid] && units(G.A[rid]) + leaders(G.A[rid])) L.push(who(G.A[rid]) + '.'); if (G.IN[rid]) L.push('Behind the walls: ' + who(G.IN[rid]) + '.');
-  Object.keys(G.C).forEach(function (x) { if (G.C[x] === rid && CHARS[x]) L.push(CHARS[x].short + ': ' + charText(G, x)); }); if (G.F.loc === rid && G.F.road < 0) L.push(G.F.prog ? 'The relic was last seen here.' : 'The relic is here.');
+  Object.keys(G.C).forEach(function (x) { if (G.C[x] === rid && CHARS[x]) L.push(CHARS[x].short + ': ' + charText(G, x)); }); if (G.pp) ppK().forEach(function (k) { if (ppHere(G, k, rid)) L.push(PEOPLE[k].n + ', ' + ppHere(G, k, rid) + ': ' + PEOPLE[k].out); }); if (G.F.loc === rid && G.F.road < 0) L.push(G.F.prog ? 'The relic was last seen here.' : 'The relic is here.');
   T2.pop = { rid: rid, info: L }; TN.no = null; T2.sfx('card'); TN.bubble(); return true;
 };
 // ---------------------------------------------------------------- the aim, before anything else: both ways to win, for both sides, on the map

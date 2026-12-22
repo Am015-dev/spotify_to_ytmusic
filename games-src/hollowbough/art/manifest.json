@@ -88,7 +88,26 @@
   "sev_resident_minstrel": "sev_resident_minstrel",
   "sev_toll_holiday": "sev_toll_holiday",
   "sev_vigil_of_remembrance": "sev_vigil_of_remembrance",
-  "sev_wingborne_healers": "sev_wingborne_healers"
+  "sev_wingborne_healers": "sev_wingborne_healers",
+  "reedlamp_pier": "water_reedlamp_pier",
+  "lamplighter_newt": "water_lamplighter_newt",
+  "skiffwrights_shed": "water_skiffwrights_shed",
+  "towpath_heron": "water_towpath_heron",
+  "regatta_stand": "water_regatta_stand",
+  "crayfish_cook": "water_crayfish_cook",
+  "land_washing_steps": "water_land_washing_steps",
+  "land_reed_bank": "water_land_reed_bank",
+  "land_eel_market": "water_land_eel_market",
+  "land_drift_net": "water_land_drift_net",
+  "land_paper_mill": "water_land_paper_mill",
+  "land_moonlit_weir": "water_land_moonlit_weir",
+  "land_candle_dock": "water_land_candle_dock",
+  "land_old_ferry_bell": "water_land_old_ferry_bell",
+  "float_paper_moon": "water_float_paper_moon",
+  "float_snail_carousel": "water_float_snail_carousel",
+  "float_amber_whale": "water_float_amber_whale",
+  "float_stone_choir": "water_float_stone_choir",
+  "float_kite_garden": "water_float_kite_garden"
  },
  "size": {
   "master_lathwright": [

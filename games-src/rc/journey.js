@@ -40,13 +40,13 @@ function campInit(){if(typeof GXC==='undefined'||typeof GXJ==='undefined'||!CMP)
       levelSetup:campLevel,startLine:campStartLine,whoLine:campWho,lostLine:()=>'The island wins today. Everybody is back in camp, and you can try again.',showReward:()=>false,
       beforeStop:story.beforeStop,afterStop:(d,r)=>Promise.resolve(story.afterStop(d,r)).then(()=>r.won?campChest(d):null).then(campGrow,campGrow)}});
   const go=GXC.open;GXC.open=function(){campGrow();return go.apply(this,arguments)}}
-function campOpen(){if(typeof GXC==='undefined')return;G=null;UI.modal='start';render();GXC.open()}
+function campOpen(){if(typeof GXC==='undefined')return;G=null;UI.modal=null;renderModal();GXC.open()}
 // a saved game of a stop goes on as that stop, so that its end still counts
 function campResume(g){UI.resume=g;if(g.cmp.level)GXC.progress().level=g.cmp.level;GXC.play(g.cmp.id,{easy:!!g.cmp.easy})}
 // the game is over in a stop: hand it to the journey's result once
 function campOver(){if(typeof GXC==='undefined'||!GXC.active()||!G||!G.over)return false;if(!UI.cmpDone){UI.cmpDone=true;UI.overSeen=true;const g=G;setTimeout(()=>{try{localStorage.removeItem(SAVE)}catch(e){}GXC.finish(g)},400)}return true}
 // one line for the title: where the journey stands
-function campLine(){try{const p=GXC.progress().ch,ch=CMP.chapters,i=ch.findIndex(c=>!(p[c.id]&&p[c.id].beaten));return i<0?`All ${ch.length} stops done`:i?`Stop ${i+1} of ${ch.length}: ${ch[i].title}`:`${ch.length} stops: who sank our ship?`}catch(e){return ''}}
+function campLine(){try{const p=GXC.progress().ch,ch=CMP.chapters,i=ch.findIndex(c=>!(p[c.id]&&p[c.id].beaten));return i<0?'all stops done':i?`stop ${i+1} of ${ch.length}`:'who sank our ship?'}catch(e){return ''}}
 // the stop being played, for the goal bar and goal card
 function campDef(){return typeof GXC!=='undefined'&&GXC.active&&GXC.active()||null}
 campInit();
