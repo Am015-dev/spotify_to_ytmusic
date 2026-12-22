@@ -11,14 +11,14 @@ Things and rules: how many are in with the published number and function. A box 
 | sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
 | sunglaze | Two festival kilns (promo set) | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
 | sunglaze | Cosmetic extras | 0 of 2 | 0 of 1 | 0 | 1 | 2 | 0 | not started |
-| rampart-and-vine | The base box | 33 of 42 | 33 of 36 | 5 | 5 | 2 | 0 | incomplete |
-| rampart-and-vine | River (first set) | 4 of 5 | 3 of 7 | 4 | 0 | 0 | 1 | incomplete |
-| rampart-and-vine | Taverns and basilicas | 0 of 8 | 5 of 8 | 10 | 1 | 0 | 0 | incomplete |
-| rampart-and-vine | Merchants and masons | 0 of 8 | 6 of 12 | 11 | 1 | 1 | 1 | incomplete |
-| rampart-and-vine | Crown and outlaw | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The base box | 38 of 42 | 34 of 36 | 0 | 6 | 0 | 0 | incomplete |
+| rampart-and-vine | River (first set) | 4 of 5 | 6 of 7 | 0 | 1 | 0 | 1 | incomplete |
+| rampart-and-vine | Taverns and basilicas | 6 of 8 | 8 of 8 | 0 | 2 | 0 | 0 | incomplete |
+| rampart-and-vine | Merchants and masons | 7 of 8 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
+| rampart-and-vine | Crown and outlaw | 3 of 3 | 3 of 5 | 1 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
 | rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | The wyrm and the lady | 0 of 7 | 0 of 13 | 0 | 0 | 20 | 0 | not started |
+| rampart-and-vine | The wyrm and the lady | 7 of 7 | 10 of 13 | 0 | 0 | 3 | 0 | incomplete |
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Watch keeps and hostages | 0 of 3 | 0 of 6 | 0 | 0 | 9 | 0 | not started |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |

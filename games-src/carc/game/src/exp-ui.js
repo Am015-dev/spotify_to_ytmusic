@@ -180,3 +180,22 @@ function xpHeld(i){
   if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;
   return h;
 }
+
+// ---------- the "More players and boxes" page (opened from the start card) ----------
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
+function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
+  const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
+  const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
+  const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
+  const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].filter(v=>v[0]<=cap-o.people);
+  const rows=XPBOX.map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
+  $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>More players and boxes</h1>
+    <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
+    <p class="sub xpl">Computer rivals</p><div class="opts">${chips('rivals',rivalVals)}</div>
+    <h2 class="xph">Added boxes</h2><div class="xplist">${rows}</div>
+    <button class="btn big" data-a="done">Done</button></div></div>`;
+  const m=$('#modal');const card=m.querySelector('.xpcard');if(card)card.scrollTop=top;
+  m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{o[b.dataset.k]=+b.dataset.v;setupSave();showMore(card?card.scrollTop:top)});
+  m.querySelectorAll('.xprow').forEach(b=>b.onclick=()=>{const k=b.dataset.x;o[k]=!o[k];setupSave();showMore(card?card.scrollTop:top)});
+  m.querySelector('[data-a=done]').onclick=()=>showStart()}

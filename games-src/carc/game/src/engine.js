@@ -26,6 +26,7 @@ const ROLE={C:'follower',R:'follower',M:'follower',F:'farmer',G:'abbot'};
 const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
 const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers'};
 const GOODS=['wine','grain','cloth'];
+const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
 function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);const ex=Object.assign({river:false,ic:false,tb:false,abb:false},o.ex||{});
   let np=o.np||(o.seats?o.seats.length:2);if(np>5&&!ex.ic)np=5;
@@ -40,6 +41,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(G.rules&&G.rules.nochamp)for(const p of G.pl)p.sup.big=0;
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
   G.figTotal=G.pl.map(p=>Object.assign({},p.sup));
+  if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
   TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&start<0){start=t;continue}main.push(t)}}
     if(d.set==='river'&&ex.river){if(d.spring)spring=t;else if(d.lake)lake=t;else for(let c=0;c<d.c;c++)river.push(t)}});
@@ -72,6 +74,7 @@ function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.o
     const ty=edgeT(t,r,s);
     if(ty==='C'||ty==='R'){const a=s0+SIDESEG[t][(s-r+4)%4],b=N.s0+SIDESEG[N.t][(OPP(s)-N.r+4)%4];const root=merge(a,b);const e1=k+','+s,e2=nk+','+OPP(s);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==e1&&e!==e2)}
     for(const [hh,nh] of [[2*s,2*OPP(s)+1],[2*s+1,2*OPP(s)]]){const a=HALFSEG[t][(hh-2*r+8)%8],b=HALFSEG[N.t][(nh-2*N.r+8)%8];if(a>=0&&b>=0)merge(s0+a,N.s0+b)}}
+  if(G.tow&&TT[t].base&&!G.tow[k])G.tow[k]={h:0,f:null};
   G.stats.placed++}
 // ---------- placement rules ----------
 function canPlace(t,r,x,y){const k=key(x,y);if(G.tiles[k])return false;if(G.fix&&G.fix.t===t&&r!==G.fix.r&&!isRiver(t))return false;let nb=0;
@@ -120,6 +123,7 @@ function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!
     if(mine&&(s.ty==='C'||s.ty==='R')&&p.sup.bld>0)o.push({act:'fig',k:'bld',l:i});
     if(mine&&s.ty==='F'&&p.sup.pig>0)o.push({act:'fig',k:'pig',l:i})});
   if(G.wyr)wyrFigMoves(pi,T,o);
+  if(G.tow)towFigMoves(pi,o);
   return o}
 // the wyrm's extra choices: a lady calls a follower home, a follower steps through the magic gate, a follower becomes the sprite
 function wyrFigMoves(pi,T,o){const p=P(pi);
@@ -165,12 +169,55 @@ function finishTurn(){const c=G.cur;
   nextPlayer(false)}
 // the wyrm walks up to six tiles, each to a neighbour it has not visited; the seats take turns to steer it
 function wyrmDirs(){const w=G.wyr;if(!w||!w.mv)return[];const [x,y]=unkey(w.at);return [0,1,2,3].filter(d=>{const k=key(x+DX[d],y+DY[d]);return G.tiles[k]&&!w.mv.seen.includes(k)&&!(G.spr&&G.spr.k===k)})}
-function doWyrm(m){const w=G.wyr,mv=w.mv;const [x,y]=unkey(w.at);const k=key(x+DX[m.d],y+DY[m.d]);w.at=k;mv.seen.push(k);mv.left--;fx('wyrm',k);
+function doWyrm(m){const w=G.wyr,mv=w.mv;const [x,y]=unkey(w.at);const k=key(x+DX[m.d],y+DY[m.d]);  w.at=k;mv.seen.push(k);mv.left--;fx('wyrm',k);
+  if(G.tow&&G.tow[k]&&G.tow[k].f){const t=G.tow[k].f;G.tow[k].f=null;P(t.p).sup[t.k]++;lg(`The wyrm knocks the ${FIGN[t.k]} off the tower top: it goes home to ${P(t.p).nm}.`,'bad');fx('eaten',{k,fs:[[t.p,t.k]]})}
   const eaten=G.figs.filter(f=>G.sk[f.s]===k);
   if(eaten.length){lg(`The wyrm eats the figures of ${eaten.map(f=>P(f.p).nm).join(', ')}.`,'bad');fx('eaten',{k,fs:eaten.map(f=>[f.p,f.k])});
     const hit=G.spr&&G.spr.id&&eaten.some(f=>f.s+f.k+f.p===G.spr.id);sendHome(eaten);if(hit)G.spr.id=null}
   mv.p=(mv.p+1)%G.np;
   if(mv.left===0||!wyrmDirs().length){w.mv=null;finishTurn()}}
+// the tower box: a tower base takes a floor, or a follower of mine goes up on top of a tower with floors
+function towFigMoves(pi,o){const p=P(pi);
+  for(const q in G.tow){const W=G.tow[q];if(W.f)continue;
+    if(p.fl>0)o.push({act:'tower',q});
+    if(W.h>0&&p.sup.f>0)o.push({act:'top',q,k:'f'});
+    if(W.h>0&&p.sup.big>0)o.push({act:'top',q,k:'big'})}}
+function doTower(m){const c=G.cur,p=P(c.p),W=G.tow[m.q];W.h++;p.fl--;
+  lg(`${p.nm} builds a floor on the tower: ${W.h} high.`,'good');fx('tower',{k:m.q,h:W.h});
+  if(!capMoves(m.q).length){finishTurn();return}
+  G.step='cap';c.cap=m.q}
+// what the new floors reach: figures on the tower's tile and on placed tiles up to h steps out in the four lines, and tower tops there
+function capMoves(q){const [x,y]=unkey(q),W=G.tow[q],tiles=[q],o=[];
+  for(let d=0;d<4;d++)for(let j=1;j<=W.h;j++){const k=key(x+DX[d]*j,y+DY[d]*j);if(G.tiles[k])tiles.push(k)}
+  for(const k of tiles){for(const f of G.figs)if(G.sk[f.s]===k&&isFol(f.k))o.push({act:'cap',s:f.s,k:f.k,p:f.p});const T=G.tow[k];if(T&&T.f)o.push({act:'captop',q:k})}
+  return o}
+// a figure leaves the map: a rival's goes to the captor's prisoners, anyone else's goes home; masons and hogs left alone go home too
+function retire(owner,k,by){if(by!=null&&owner!==by)P(by).pris.push({p:owner,k});else P(owner).sup[k]++}
+function leaveMap(list,by){const roots=new Set(list.map(f=>find(f.s)));
+  for(const f of list){if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;G.figs.splice(G.figs.indexOf(f),1);retire(f.p,f.k,by)}
+  for(const r of roots)for(const g of figsIn(r).slice()){if(g.k!=='bld'&&g.k!=='pig')continue;if(figsIn(r).some(q=>q.p===g.p&&isFol(q.k)))continue;P(g.p).sup[g.k]++;G.figs.splice(G.figs.indexOf(g),1)}}
+function doCap(m){const c=G.cur,f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p),k=G.sk[f.s];
+  lg(f.p===c.p?`${P(c.p).nm} calls own ${FIGN[f.k]} back from the feature.`:`${P(c.p).nm} takes a ${FIGN[f.k]} of ${P(f.p).nm} prisoner.`,'good');
+  leaveMap([f],c.p);fx('cap',{k,fs:[[f.p,f.k]]});exchange(c.p);finishTurn()}
+function doCaptop(m){const c=G.cur,W=G.tow[m.q],f=W.f;W.f=null;
+  lg(f.p===c.p?`${P(c.p).nm} calls own ${FIGN[f.k]} back from the tower top.`:`${P(c.p).nm} takes a ${FIGN[f.k]} of ${P(f.p).nm} prisoner from the tower top.`,'good');
+  retire(f.p,f.k,c.p);fx('cap',{k:m.q,fs:[[f.p,f.k]]});exchange(c.p);finishTurn()}
+function doNocap(){lg(`${P(G.cur.p).nm} takes no figure.`);finishTurn()}
+// a prisoner each way: when I hold a prisoner of X and X holds one of mine, both go home to their owners (big first, then abbot, then follower)
+function pickPris(list,owner){let best=-1,rank=9;list.forEach((q,i)=>{if(q.p!==owner)return;const r=q.k==='big'?0:q.k==='abb'?1:2;if(r<rank){rank=r;best=i}});return best}
+function exchange(me){for(const X of G.pl){if(X.i===me)continue;
+  for(;;){const mine=P(me).pris,theirs=P(X.i).pris;const a=pickPris(mine,X.i),b=pickPris(theirs,me);if(a<0||b<0)break;
+    const [fa]=mine.splice(a,1),[fb]=theirs.splice(b,1);P(X.i).sup[fa.k]++;P(me).sup[fb.k]++;
+    lg(`A prisoner exchange: ${P(me).nm} gives back a ${FIGN[fa.k]} to ${P(X.i).nm}, and gets a ${FIGN[fb.k]} back.`,'good')}}}
+function doTop(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.tow[m.q].f={p:c.p,k:m.k};
+  lg(`${p.nm} puts a ${FIGN[m.k]} on top of the tower.`,'good');fx('top',m.q);finishTurn()}
+// buying back: once per turn, while placing, with at least 3 points; costs 3 points, pays the holder 3
+function buyMoves(){const me=G.cur.p;if(G.cur.bought||P(me).score<3)return[];const o=[];
+  for(const H of G.pl){if(H.i===me)continue;for(const k of new Set((H.pris||[]).filter(q=>q.p===me).map(q=>q.k)))o.push({act:'buy',i:H.i,k})}
+  return o}
+function doBuy(m){const c=G.cur,p=P(c.p),H=P(m.i),j=H.pris.findIndex(q=>q.p===c.p&&q.k===m.k);H.pris.splice(j,1);p.sup[m.k]++;
+  p.score-=3;p.sc.extra-=3;H.score+=3;H.sc.extra+=3;c.bought=1;
+  lg(`${p.nm} buys back a ${FIGN[m.k]} from ${H.nm} for 3 points; ${H.nm} gets 3.`,'good');fx('buy',{i:m.i,k:m.k})}
 // ---------- scoring ----------
 function nbrCount(x,y){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(G.tiles[key(x+dx,y+dy)])n++;return n}
 function strength(fs){const s={};for(const f of fs){const v=f.k==='f'||f.k==='abb'?1:f.k==='big'?2:0;if(v)s[f.p]=(s[f.p]||0)+v}return s}
@@ -253,29 +300,35 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
 // ---------- the move list ----------
 function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='wyrm')return G.wyr.mv.p;return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
-  if(G.step==='place')return legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
+  if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));if(G.tow)o.push(...buyMoves());return o}
   if(G.step==='fig')return figMoves(s);
+  if(G.step==='cap')return capMoves(G.cur.cap).concat([{act:'nocap'}]);
   if(G.step==='wyrm')return wyrmDirs().map(d=>({act:'wyrm',d}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){if(m.act==='place')return G.step==='place'&&TT[G.cur.t]&&symRots(G.cur.t).includes(m.r)&&canPlace(G.cur.t,m.r,m.x,m.y);return validMoves(s).some(x=>same(x,m))}
 function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==sideToAct()||!m||!isLegal(m,s))return {success:false,error:'illegal move '+JSON.stringify(m)};
   const before=G.cur;
   switch(m.act){case 'place':doPlace(m);break;case 'fig':doFig(m);break;case 'abb':doAbbot();break;case 'skip':finishTurn();break;case 'wyrm':doWyrm(m);break;
-    case 'lady':doLady(m);break;case 'gate':doGate(m);break;case 'spr':doSpr(m);break}
+     case 'lady':doLady(m);break;case 'gate':doGate(m);break;case 'spr':doSpr(m);break;
+     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break}
   UI.mv={p:s,m,k:before.k};
   if(typeof onMoveDone==='function')onMoveDone(m,s,before);
   if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
 // ---------- invariants and test hooks ----------
+// figures of player pi that are on a tower top or held as prisoners (they are not on the map)
+function heldOff(pi,k){if(!G.tow)return 0;let n=0;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
 function checkInvariants(){const v=[];if(!G)return v;
   // every tile counted exactly once
   const inHand=G.cur&&G.step==='place'?1:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand;if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
+  // tower floors: the players' floors and the floors on the towers add up to the start
+  if(G.tow){let s=0;for(const p of G.pl)s+=p.fl;for(const q in G.tow)s+=G.tow[q].h;if(s!==G.flTotal)v.push(`floors ${s} != ${G.flTotal}`)}
   // every figure counted exactly once
-  for(const p of G.pl)for(const k in G.figTotal[p.i]){const on=G.figs.filter(f=>f.p===p.i&&f.k===k).length;if(p.sup[k]+on!==G.figTotal[p.i][k])v.push(`${p.nm} ${k}: ${p.sup[k]}+${on}`);if(p.sup[k]<0)v.push('negative supply')}
+  for(const p of G.pl)for(const k in G.figTotal[p.i]){const on=G.figs.filter(f=>f.p===p.i&&f.k===k).length+heldOff(p.i,k);if(p.sup[k]+on!==G.figTotal[p.i][k])v.push(`${p.nm} ${k}: ${p.sup[k]}+${on}`);if(p.sup[k]<0)v.push('negative supply')}
   for(const f of G.figs){const r=find(f.s),F=G.fd[r];if(!F)v.push('figure on a dead root');else{if(F.done)v.push(`figure left in a finished ${F.ty}`);
     if(f.k==='bld'&&!figsIn(r).some(q=>q.p===f.p&&(q.k==='f'||q.k==='big')))v.push('mason without its owner');if(f.k==='pig'&&!figsIn(r).some(q=>q.p===f.p&&(q.k==='f'||q.k==='big')))v.push('hog without its farmer');
     if(F.ty==='G'&&f.k!=='abb'||f.k==='abb'&&F.ty!=='G'&&F.ty!=='M')v.push('abbot rule broken');if((f.k==='bld'&&F.ty!=='C'&&F.ty!=='R')||(f.k==='pig'&&F.ty!=='F'))v.push('special figure on the wrong feature')}}
   for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(N&&edgeT(T.t,T.r,s)!==edgeT(N.t,N.r,OPP(s)))v.push('edge mismatch at '+k)}}
-  for(const r in G.fd){const F=G.fd[r];if(G.par[r]!=+r)v.push('fd on non-root');if(F.oe)for(const e of F.oe){const [x,y,s]=e.split(',').map(Number);if(G.tiles[key(x+DX[s],y+DY[s])])v.push('open edge faces a tile '+e)}if((F.ty==='C'||F.ty==='R')&&!F.oe.length&&!F.done&&!((G.step==='fig'||G.step==='wyrm')&&F.tiles.includes(G.cur.k)))v.push('closed but unscored '+F.ty)}
+  for(const r in G.fd){const F=G.fd[r];if(G.par[r]!=+r)v.push('fd on non-root');if(F.oe)for(const e of F.oe){const [x,y,s]=e.split(',').map(Number);if(G.tiles[key(x+DX[s],y+DY[s])])v.push('open edge faces a tile '+e)}if((F.ty==='C'||F.ty==='R')&&!F.oe.length&&!F.done&&!((G.step==='fig'||G.step==='wyrm'||G.step==='cap')&&F.tiles.includes(G.cur.k)))v.push('closed but unscored '+F.ty)}
   for(const p of G.pl){const s=Object.values(p.sc).reduce((a,b)=>a+b,0)+Object.values(p.end).reduce((a,b)=>a+b,0);if(s!==p.score)v.push(`${p.nm} score ${p.score} != parts ${s}`)}
   if(G.ex.tb){const held=G.pl.reduce((a,p)=>a+GOODS.reduce((b,g)=>b+p.goods[g],0),0);let inDone=0;for(const r in G.fd){const F=G.fd[r];if(F.ty==='C'&&F.done)inDone+=GOODS.reduce((b,g)=>b+F.gd[g],0)}if(held!==inDone)v.push(`goods ${held} != ${inDone} in closed towns`)}
   // the wyrm lies on its tile: nothing stands there except a figure put there after it woke (skipped while it walks)

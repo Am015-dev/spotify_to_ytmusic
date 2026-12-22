@@ -83,7 +83,7 @@ function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
-function camArea(k,ms){if(UI.user||!G||UI.show)return;camValley(null,unkey(k),ms)}
+function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm'))return;camValley(null,unkey(k),ms)}
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
@@ -198,7 +198,7 @@ function renderTop(){const el=$('#seats'),cur=UI.step&&!myTurn()?UI.step.p:sideT
 // wide screens: a player mat on each side of the board (you left, rivals right) with the pieces still in hand and the points by kind
 function renderMats(){if(innerWidth<1200||UI.show&&$('#matL').firstChild)return;const me=Math.max(0,G.pl.findIndex(p=>p.human)),n=G.pl.length-1;
   const mat=p=>{const s=p.sup,all=G.figTotal[p.i],v=k=>(p.sc[k]||0)+(G.over&&!Object.values(UI.owe||{}).some(o=>o>0)?p.end[k]||0:0),set=[['meeple','f'],['champ','big'],['mason','bld'],['hog','pig'],['abbot','abb']].map(([k,q])=>`<i>${fi(k,p.i)}</i>`.repeat(s[q]||0)+`<i class="used">${fi(k,p.i)}</i>`.repeat(Math.max(0,(all[q]||0)-(s[q]||0)))).join('');   // a faded slot = that piece is on the board
-    return `<section class="mat" style="--c:${PCOL[p.i]}"><div class="mhead"><img src="${rivalPic(p)||MEDIA+'camp-garnet.webp'}" alt=""><h2>${esc(who(p.i))}</h2></div><h3>Followers</h3><div class="mset">${set}</div><dl>${[['road','Roads'],['town','Towns'],['priory','Priories']].concat(G.over?[['field','Farms']]:[],G.ex.tb&&G.over?[['goods','Goods']]:[]).map(([k,l])=>`<div><dt>${l}</dt><dd>${v(k)}</dd></div>`).join('')}</dl></section>`};
+    return `<section class="mat" style="--c:${PCOL[p.i]}"><div class="mhead"><img src="${rivalPic(p)||MEDIA+'camp-garnet.webp'}" alt=""><h2>${esc(who(p.i))}</h2></div><h3>Followers</h3><div class="mset">${set}</div><dl>${[['road','Roads'],['town','Towns'],['priory','Priories']].concat(G.over?[['field','Farms']]:[],G.ex.tb&&G.over?[['goods','Goods']]:[]).concat(p.sc.extra||p.end.extra?[['extra','Extras']]:[]).map(([k,l])=>`<div><dt>${l}</dt><dd>${v(k)}</dd></div>`).join('')}</dl></section>`};
   $('#matL').innerHTML=mat(G.pl[me]);const r=$('#matR');r.dataset.n=n;r.innerHTML=G.pl.filter(p=>p.i!==me).map(mat).join('')}
 // feedback: a tile lands with a thud + dust ring; a follower pops, then hops home to its owner's chip
 function thud(k){const e=UI.tl[k];if(!e||UI.reduce)return;const [x,y]=unkey(k),w=$('#world');
@@ -219,6 +219,7 @@ function renderHand(){const h=$('#hand');
     const b=$('#htile');b.disabled=!myTurn('place');b.classList.toggle('mine',myTurn('place'));b.style.setProperty('--c',c);$('#hturn').hidden=!(myTurn('place')&&UI.rots.length>1);
     b.querySelector('.spin').style.transform=`rotate(${UI.deg}deg)`;let hp=$('#hplace');const want=!!(UI.sel&&myTurn('place'));h.classList.toggle('hassel',want);
     if(want&&!hp){hp=document.createElement('button');hp.id='hplace';hp.type='button';hp.textContent='Place here';hp.addEventListener('click',()=>{if(UI.sel)placeAt(UI.sel.x,UI.sel.y)});h.appendChild(hp)}else if(!want&&hp)hp.remove()}
+  else if(G.step==='wyrm'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='fig'){UI.handKey=null;
     if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}}
@@ -258,8 +259,8 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
     const cnt=r=>UI.legal.filter(g=>g.r===r).length;let best=UI.rots[0];for(const r of UI.rots)if(cnt(r)>cnt(best))best=r;UI.rot=best;
     if(hintOn()){try{const plan=aiPlan(G.cur.p,'normal');UI.hint={x:plan.place.x,y:plan.place.y,r:plan.place.r};UI.rot=plan.place.r;UI.hintFig=null}catch(e){UI.hint=null}}
     UI.deg=UI.rot*90;UI.user=false;UI.sel=null;UI.camDue=()=>camAim()}
-  else if(myTurn('fig')){UI.legal=[];UI.hintFig=hintOn()?bestFigNow(G.cur.p,'normal'):null;UI.figK='f';if(!UI.user)UI.camDue=()=>zoomTile(G.cur.k,true)}
-  else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);camSpot(x,y)}}
+  else if(myTurn('fig')){UI.legal=[];UI.hintFig=hintOn()?bestFigNow(G.cur.p,'normal'):null;UI.figK='f';if(!UI.user)UI.camDue=figMoves(G.cur.p).some(m=>m.act==='gate')?()=>xpCam():()=>zoomTile(G.cur.k,true)}
+  else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);if(PHONE())tweenView(frameCells([[x-1,y-1],[x+1,y+1]],GLOWMIN(),CAMMAX()),420);else camSpot(x,y)}}
   else{UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null}}
 // ---------- the main render ----------
 function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderFigSpots();wyrmSpots();renderHand();renderStatus();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
@@ -343,14 +344,15 @@ function setupClamp(){const o=UI.setup,cap=o.ic?6:5;o.people=Math.max(1,Math.min
 function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;
-  const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].filter(v=>v[0]<=(o.ic?6:5)-o.people);
-  const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
+  const rivalVals=[[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals']].filter(v=>v[0]<=(o.ic?6:5)-o.people);
+  const moreOn=[...(o.people>1?[o.people+' people']:[]),...(o.rivals>3?[o.rivals+' rivals']:[]),...(o.wy?['Wyrm']:[]),...(o.kr?['Crown']:[]),...(o.nofield?['no farmers']:[])].join(', ');
   $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Start"><h1>Rampart &amp; Vine</h1><p class="sub">${STORY.quickTitle}</p>${tutFirst()?tutBtn('btn alt'):''}<button class="btn big" data-a="play">${o.rivals===0?'Play together':'Play vs computer'}</button>
     <button class="btn alt" data-a="story">Journey</button>${sv?`<button class="btn alt" data-a="cont">Continue game</button>`:''}${tutFirst()?'':tutBtn('btn alt')}
-    <div class="opts">${chips('rivals',rivalVals)}</div><div class="opts">${chips('people',peopleVals)}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
-    <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}${tg('kr','Crown')}${tg('wy','Wyrm')}${tg('nofield','No farmers')}</div><p class="sub xn">Abbot: 1 figure each, 8 gardens. More tiles: River 12, Taverns 18, Merchants 24. Crown 5, Wyrm 30. No farmers: an easier first game.</p></div></div>`;
-  const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else o[b.dataset.t]=!o[b.dataset.t];try{localStorage.setItem('rv_setup',JSON.stringify(o))}catch(e){}showStart()});
-  m.querySelector('[data-a=play]').onclick=()=>{if(tutOffer())showOffer();else beginGame()};m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};
+    <div class="opts">${chips('rivals',rivalVals)}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
+    <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div><p class="sub xn">Abbot: 1 figure each, 8 gardens. More tiles: River 12, Taverns 18, Merchants 24.</p>
+    <button class="btn alt" data-a="more">More players and boxes${moreOn?`<small>${esc(moreOn)}</small>`:''}</button></div></div>`;
+  const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else o[b.dataset.t]=!o[b.dataset.t];setupSave();showStart()});
+  m.querySelector('[data-a=play]').onclick=()=>{if(tutOffer())showOffer();else beginGame()};m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};m.querySelector('[data-a=more]').onclick=()=>showMore();
   const c=m.querySelector('[data-a=cont]');if(c)c.onclick=loadSaved}
 // two pages: the short menu, and behind it every switch (page==='set')
 function openMenu(page){const set=page==='set',was=$('#menu');if(was){if(!set)return closeMenu();was.remove();document.removeEventListener('pointerdown',menuAway,true)}

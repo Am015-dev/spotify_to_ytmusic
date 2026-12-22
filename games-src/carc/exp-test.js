@@ -130,5 +130,9 @@ const sFld=(X,t,h)=>X.TSEG[t].findIndex(s=>s.ty==='F'&&s.h&&s.h.includes(h));   
 {const X=fresh({tb:true});play(X,0,'TB_Cc_w',0,-1,2);play(X,1,'BA_C',1,-1,3);
   ok(X.G.figs.length===0&&X.G.pl[1].goods.wine===1&&X.G.pl[0].goods.wine===0,'goods: closer takes goods with no follower in town');
 }
+{const X=fresh({ic:true}),d=X.TT[id(X,'IC_CRCR')],m=X.TT[id(X,'IC_LRFR')];ok(d.R.length===2&&d.R.every(r=>r.e.length===1)&&d.F.length===4,'gate tower tile: two road ends, the short stubs to the towns are no road and only cut the fields');ok(m.mon&&m.R.length===2&&m.F.length===2,'the priory cuts the road and the field in two')}
+{const X=fresh({ic:true},6);ok(X.G.np===6,'six players with taverns')}
+{const mk=o=>{const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src+';globalThis.__A=aiMove',ctx);const X=ctx.__X;X.UI.sim=1;X.setSeed(8);X.newGame({np:5,mode:'ai',ex:{},rules:o});let farm=0,n=0;while(!X.G.over&&n++<900){if(X.G.step==='fig')farm+=X.validMoves().filter(m=>m.act==='fig'&&X.TSEG[X.G.tiles[X.G.cur.k].t][m.l].ty==='F').length;X.performMove(ctx.__A(),X.G.cur.p)}return [farm,X.G.pl.reduce((a,p)=>a+p.end.field,0),!!X.G.over]};
+ const a=mk({nofield:true}),b=mk({});ok(a[0]===0&&a[1]===0&&a[2],'No farmers: five players, no field is ever offered or paid');ok(b[0]>0&&b[1]>0&&b[2],'with farmers a five-player game pays fields')}
 console.log(pass+' passed, '+fail+' failed');
 process.exit(fail?1:0);

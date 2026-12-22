@@ -1,4 +1,5 @@
 // same-game-test.js: with every new switch off the game is move for move the same as before the added boxes (22 Dec 2026).
+// Games 3 and 4 (with Merchants) were recorded again after seven field contacts of that box were corrected; the old engine with the corrected tiles gives the same marks.
 // node same-game-test.js            compares; node same-game-test.js --print   prints the marks (run on the old engine to record them)
 const fs=require('fs'),vm=require('vm'),C=require('crypto');const D=(process.env.RV_SRC||__dirname+'/src')+'/';
 const files=['data.js','exp-data.js','geo.js','engine.js','ai.js'].filter(f=>fs.existsSync(D+f));
