@@ -854,6 +854,7 @@ T2.wire = function () {
   var mt = MV.onTap || onMapTap;
   MV.onTap = function (kind, rid, extra, ev, under) {
     if (!T2.active()) return mt(kind, rid, extra, ev, under);
+    if (window.PH && PH.whole) { var at = PH.under(), go = kind === 'c' ? G.C[rid] : rid; PH.all(false, REG[go] ? go : at, at); return; }   // on the small whole map every touch means: go there
     if (kind === 'goal') { if (T2.tapRegion(rid)) return; T2.sfx('card'); T2.scenZoom(); return; }
     if ((kind === 'co' || kind === 'c' && G.C[rid] && G.C[rid] === G.F.loc && G.F.road < 0) && T2.tg && T2.tg.relic && !T2.all()) { T2.play(T2.tg.relic.m); return; }
     if (kind === 'co' && T2.all() && TN.free() && !(T2.from && T2.tg.r[rid]) && TN.relic()) return;
