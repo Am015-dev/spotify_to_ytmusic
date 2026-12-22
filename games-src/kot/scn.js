@@ -11,7 +11,7 @@
     try { GXH.setEnabled(false); } catch (e) { }
     var m = document.getElementById('modal'); if (m) { m.hidden = true; m.innerHTML = ''; }
     try { GX.close(); } catch (e) { }
-    AIDELAY = 60; GXS.seed(seed); UI.n = 4; UI.firstGame = false; UI.intro = false; UI.adv = false; UI.coach = -1; UI.freeze = false; UI.tour = false; UI.tipSeen = {}; UI.info = false;
+    AIDELAY = 40; /* under 50: no stop after a rival's turn, nobody taps here */ GXS.seed(seed); UI.n = 4; UI.firstGame = false; UI.intro = false; UI.adv = false; UI.coach = -1; UI.freeze = false; UI.tour = false; UI.tipSeen = {}; UI.info = false;
     newGame('solo'); render();
     return GXS.wait(function () { return humanTurn() && G.phase === 'roll' && !UI.busy && !UI.choice && G.dice.length === 6; }, 12000).then(function () {
       return new Promise(function (r) { setTimeout(r, 700); });

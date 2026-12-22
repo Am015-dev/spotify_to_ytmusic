@@ -56,7 +56,7 @@ function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();const fl=!!
 function bfFlash(t,ms){if(!document.documentElement.classList.contains('pp-hints')||(G&&G.tut))return;ms=Math.max(ms||0,4000+String(t).split(/\s+/).length*100);BF.flash={t,until:bfNow()+ms};bfLine();clearTimeout(BF.flashT);BF.flashT=setTimeout(bfLine,ms+20)}
 // ---- what the dice would do, shown on the board ----
 function bfMarks(){const el=$bf('bmarks');if(!el)return;
-  const br0=el.getBoundingClientRect(),me=meSeat(),tags=[];const tag=(i,cls,t)=>{const xy=bfMonXY(i,.3);if(xy)tags.push(`<b class="bm ${cls}" style="left:${Math.round(xy.x-br0.left)}px;top:${Math.round(xy.y-br0.top)}px">${t}</b>`)};
+  const br0=el.getBoundingClientRect(),me=meSeat(),tags=[];const tag=(i,cls,t)=>{const xy=bfMonXY(i,.3);const half=t.length*4.5+14;if(xy)tags.push(`<b class="bm ${cls}" style="left:${Math.round(Math.max(half,Math.min(br0.width-half,xy.x-br0.left)))}px;top:${Math.round(xy.y-br0.top)}px">${t}</b>`)};
   if(G&&!G.winner&&!UI.intro){if(me>=0&&G.pl[me].alive)tag(me,'you','You');if(UI.wait)tag(G.active,'who','▼ '+esc(mname(cur())))}
   const mine=tags.join('');
   if(!G||G.winner||G.phase!=='roll'||!G.dice.length||UI.intro||(BF.spin&&bfNow()<BF.spin.end)){if(BF.marks!==mine){el.innerHTML=mine;BF.marks=mine}return}
