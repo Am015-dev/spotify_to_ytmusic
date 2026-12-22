@@ -117,7 +117,7 @@ function tutStart(o){if(window.__RVL&&window.__RVL.open){try{GXC.close()}catch(e
   const pro=!!(o&&o.prologue);if(typeof GXT==='undefined'){coachStart(o);return}
   try{GXC.close()}catch(e){}closeMenu();$('#modal').innerHTML='';
   GXT.start({game:TUT_GAME,story:true,setup:tutSetup,steps:tutSteps(),endTitle:STORY.tutEndTitle,endText:pro?STORY.tutEndStory:STORY.tutEndText,
-    endButtons:pro?[{id:'chapter',label:'Start chapter 1'}]:[{id:'play',label:'Play a real game'}],
+    endButtons:pro?[{id:'chapter',label:'To the first stop'}]:[{id:'play',label:'Play a real game'}],
     onDone:r=>{tutLeave();const first=window.CAMPAIGN&&window.CAMPAIGN.chapters&&window.CAMPAIGN.chapters[0];
       if(r&&r.choice==='chapter'&&first&&typeof GXC!=='undefined')GXC.play(first.id);else beginGame()},
     onExit:()=>{tutLeave();showStart()}})}

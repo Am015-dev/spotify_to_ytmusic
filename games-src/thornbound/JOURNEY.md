@@ -1,6 +1,7 @@
 # The Thornbound Throne: the journey "The Warm Egg"
 
-Words `journey-story.json`, stops `campaign.json`, tables and own rules `game/src/journey-rules.js`, simulation `game/campsim.js`.
+Words `journey-story.json`, stops `campaign.json`, tables and own rules `game/src/journey-rules.js`, simulation `game/campsim.js`,
+map `game/src/place.js`, people `game/src/folk.js`, backdrops `game/src/scenes.js`, wiring `game/src/ui9.js`. Tests: `game/journey-test.js`, `story-test.js`, `journey-play.js`.
 
 ## The question
 **The king got up in the middle of breakfast and walked out. Why?** The egg cup is still warm, his boots are still here, and he had not left that chair in eleven years.
@@ -56,9 +57,32 @@ everybody and are said on the card. No seat starts ahead. Rivals differ only in 
 The published solo opponent is not in our notes (rules-notes.md 13: only fragments of his decks), so it is not built. Every stop is against computer players on the normal rules.
 
 ## Reward
-Every stop won turns one thorn on the throne into a rose; the throne stands on the map. A boss who is beaten lends me his court: from then on I choose which court I lead
+Every stop won turns one thorn on the throne into a rose; the throne stands on the map. Stops 8, 12 and 13 bring their court along (Salt Crown, Ember Guild, Hollow Synod): from then on I choose which court I lead
 (each has other cards and another Favour, none is simply better). Stop 10 is fixed.
 Old saves: the ids c1 to c10 stay, so what was won stays won; the six new stops that lie before the furthest old win count as passed.
 
 ## Win rates
-See the table at the end (campsim.js, a sensible beginner = the suggestions, loosely followed).
+`node game/campsim.js`, 100 to 200 games per number, played by a sensible beginner (the suggestions, loosely followed), leading the Reedfolk (stop 10: the Salt Crown).
+Chance alone gives about 5 to 7 points up or down at 100 games.
+
+| Stop | Easy | Medium | Hard |
+|---|---|---|---|
+| 1 | 89 % | 83 % | 71 % |
+| 2 | 94 % | 82 % | 63 % |
+| 3 | 89 % | 74 % | 56 % |
+| 4 | 86 % | 72 % | 57 % |
+| 5 | 86 % | 71 % | 57 % |
+| 6 | 81 % | 63 % | 51 % |
+| 7 | 78 % | 68 % | 53 % |
+| 8 | 71 % | 58 % | 34 % |
+| 9 | 77 % | 64 % | 40 % |
+| 10 | 72 % | 64 % | 40 % |
+| 11 | 69 % | 55 % | 40 % |
+| 12 | 71 % | 52 % | 33 % |
+| 13 | 76 % | 53 % | 40 % |
+| 14 | 62 % | 46 % | 35 % |
+| 15 | 69 % | 48 % | 34 % |
+| 16 | 57 % | 39 % | 32 % |
+
+Easy and Hard change only how well the rivals judge. On Hard the rivals of the later stops think ahead in a part of their moves.
+Not measured: the same stops with another court of mine.

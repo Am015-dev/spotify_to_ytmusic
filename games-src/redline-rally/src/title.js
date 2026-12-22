@@ -58,7 +58,7 @@ function whyLine() {
   return me.out ? 'A spin ended your race. Here a corner is never worth that risk.' : s.spins ? 'Each spin cost you about a turn. Keep 1 or 2 heat for corners.' : k === 1 ? 'You paid ' + s.heat + ' heat and never spun.' : s.heat < 4 * G.laps ? 'You paid only ' + s.heat + ' heat. Spend more: it is worth nothing after the line.' : 'Stop right behind a car more often: slipstream is free.';
 }
 function showResult() {
-  if (typeof GXC !== 'undefined' && GXC.active && GXC.active() && UI.cmpDef) { sfx(G.cars[G.rank[0]].human ? 'win' : 'lose'); return GXC.finish(G); }
+  if (typeof GXC !== 'undefined' && GXC.active && GXC.active() && UI.cmpDef) { sfx(G.cars[G.rank[0]].human ? 'win' : 'lose'); UI.paid = benchPay(campPlace(G)); return GXC.finish(G); }
   if (UI.season) return seasonResult(); var w = G.cars[G.rank[0]], me = G.rank.map(function (i) { return G.cars[i]; }).findIndex(function (c) { return c.human; }) + 1; sfx(w.human ? 'win' : 'lose');
   sheet('<h2>' + (G.hot ? esc(w.name) + ' wins' : w.human ? 'You win!' : 'You are ' + ord(me)) + '</h2>' + podium(G.rank) + '<p>' + whyLine() + '</p>' + standRows() + '<div class="col"><button class="btn go" id="again">Race again</button><button class="btn" id="home">Leave</button></div>', true); $('#again').onclick = function () { startGame(G.full ? fullRaceOpts() : null); }; $('#home').onclick = showTitle;
 }

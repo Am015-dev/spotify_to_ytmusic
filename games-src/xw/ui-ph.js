@@ -119,7 +119,7 @@ function cardHTML(){if(UI.advOpen){const a=advice();return {key:'adv',h:`<div cl
   return null}
 function phRender(){if(!PHN.on)return;PHN.build();const dock=document.querySelector('.gx-dock');if(!dock)return;
   const chip=$('phchip');if(chip){const h=chipHTML();if(chip.innerHTML!==h)chip.innerHTML=h;chip.setAttribute('aria-label',G?`Round ${roundShown()}, ${['','planning','activation','combat','end'][stepShown()]||'setup'}`:'Nebula Aces')}
-  const play=!!G&&!UI.info&&UI.build==null&&!UI.rules&&!UI.stats;R.classList.toggle('ph-play',play);
+  const play=!!G&&!UI.info&&UI.build==null&&!UI.stats;R.classList.toggle('ph-play',play);
   const ps=$('ps'),pp=$('ppop'),pc=$('pc');
   // pop-ups close when the situation they were about changes
   if(PHN.pop){const s=ship(PHN.pop.id);const k=PHN.pop.kind;let ok=!!G&&!!s&&s.alive&&play;
