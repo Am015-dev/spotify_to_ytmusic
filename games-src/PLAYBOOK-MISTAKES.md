@@ -243,11 +243,11 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | **7 7 8 7 7 7** | 7 7 8 8 7 5 | laptop hand to fix |
-| sands-of-qamar | 4 7 7 7 8 6 | 4 8 7 8 8 7 | owner NO (22 Dec), scores were too kind; redesign in work |
+| sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
 | thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
-| shipwreck-isle | 6 7 6 7 6 5 | 6 7 6 7 7 7 | owner NO (22 Dec); scores are of the build before the redesign in work |
+| shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work |
 | vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
-| final-approach | 5 7 7 7 7 5 | 5 7 7 8 7 5 | lessons and full flight in work |
+| final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
