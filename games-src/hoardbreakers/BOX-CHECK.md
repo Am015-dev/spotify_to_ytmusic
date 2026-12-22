@@ -7,6 +7,33 @@ published card (1 to 200), so every card can be found again without its name.
 one page per card, checked for completeness: numbers 1 to 195 are all there (196 to 200 are the turn reminders). NOT FOUND = no public source; nothing guessed.
 Marks: same / different / fewer / missing. "Same" = same function and numbers.
 
+## 00. State after slices 3 and 5 to 9 (22 Dec, evening)
+This block is newer than the tables below; they stay as the list of what the box holds. Published function, printed numbers, own names. Tests: `node road-test.js` (one check a rule), `node box-test.js`.
+| Slice | Built | Where |
+|---|---|---|
+| 3 villains | storm caller = `caller`, floating eye = `eye` with its five rays (`D.RAYS`), swamp maw = `maw`; printed cards for captain, two-stage beast (`statue`, armour 13 then 15) and dragon (12 hit points, 6 experience, 2 x 2, may lean over walls); push, pull, blown along the arrow, lost treasure; only the small warlord and the dragon go for most hit points | data.js `D.MON`, engine.js `moved`, `E.order` |
+| 5 things | altar and gate stand as figures with 5 hit points and armour 12, any blow counts; tokens on spaces, taken from the space or the next one at any time; heroes leave one by one (`h.off`); five candles; 33 treasure tokens; prices | `gain`, `leave`, `E.mayLeave`, `D.TOKENS`, `D.GOLD` |
+| 6 chambers | all 14 published cards. Families draw once more, villain on the gate tile, tunnel or ladder behind a room | `D.ROOMS`, `chamber` |
+| 7, 8, 9 adventures | all 13, full stack of 22, goal at tile 9 to 12 (No 1: tile 7, No 9: tunnel as tile 13, No 12: first gate at 1 to 8); villagers with their die; both campaigns with tokens, market, six boons, second chance, change of powers | `D.ROADS`, `folkAct`, camp.js, `D.BOON` |
+
+Readings where the source leaves room, all in one place:
+- "Drawn once more": the first monster goes away, the second one stays, whatever it is.
+- Lightning of the storm caller: damage only, no blowing. A blown hero stays when the arrow side has no way through, or the tile has no arrow (ways in, rooms).
+- Two guards in the vault: two cards for the hero who finds it (one of the two translations says one card).
+- From the alarm in No 3 on: exactly one encounter every villain phase, also after a white arrow.
+- A boon against a family is offered when such a monster has been put down; used, figure and card go away and nobody comes instead.
+- A first loss in No 13: the same chamber again with one surge; the surges stay at one from then on.
+- The laid door tiles in No 5 and all layouts are ours, as everything in section 13.
+
+Prices: 31 of 33 from search summaries of a public card index, not seen on the cards or the pages themselves; one of them is disputed. The prices of #134 and #149 are ours. Numbers of villager #189: ours.
+Slices 1, 2 and 4 (22 Dec, night): encounters 53 / 53, adventure encounters 4 / 4, treasures 33 / 33, powers 50 / 50 the same by function (`node count.js`, checked card number by card number). Sections 4 to 6 below list what was missing before.
+| Slice | Built | Where |
+|---|---|---|
+| 1 encounters | six missing, three different; off the board (`h.off`: pit, time, away) | `ACT`, `vanish`, `comeBack` |
+| 2 treasures | five missing, six different; one price list | `D.ITEMS`, `D.GOLD` |
+| 4 powers | 25 missing, the half of #7, personal card fixed; tacks and thorns on spaces (`G.pins`), fire ball, eye | `D.POW`, `E.kind`, `E.rolls` |
+| ours | "The Attic Box", off by default | `D.EXTRA` |
+
 ## 0. Result in one table
 | Part | Published | Same | Different | Missing in ours |
 |---|--:|--:|--:|--:|

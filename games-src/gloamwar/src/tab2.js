@@ -134,7 +134,13 @@ T2.pendTg = function (tg, ms, p) {
   var froms = {}, uniq = function (a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); };
   tg.recK = uniq(ms.map(function (m) { return m.t === 'rec' ? m.k : 0; })); if (tg.recK.indexOf(T2.recK) < 0) T2.recK = tg.recK.indexOf('r') >= 0 ? 'r' : tg.recK[0];   // which troops: two foot, one armoured or strategoi
   tg.who = uniq(ms.map(function (m) { return m.t === 'sep' && m.cs.length === 1 ? m.cs[0] : 0; })); if (tg.who.length && tg.who.indexOf(T2.who) < 0) T2.who = tg.who.filter(function (c) { return c !== G.F.guide; })[0] || tg.who[0];   // which hero leaves the relic
+  if (p.h === 'sep' && window.TR && TR.on()) {   // one hero or a whole group: the lit figures go together
+    var hs = TR.heroes(companions(G), [T2.who || tg.who[0]]); sepTargets(G, hs).forEach(function (r) { T2.addR(tg, r, { t: 'sep', cs: hs.slice(), to: r }, 'go'); }); tg.who = []; return tg;
+  }
   var mv = uniq(ms.map(function (m) { return m.t === 'cm' ? m.c : 0; })); if (T2.cm && mv.indexOf(T2.cm) < 0) T2.cm = null; if (mv.length === 1) T2.cm = mv[0]; tg.cm = mv;
+  if (T2.cm && p.h === 'charmove' && T2.me() === 'D' && window.TR && TR.on()) {   // heroes who stand together may walk together
+    var gs = TR.heroes(COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return G.C[c] === G.C[T2.cm] && mv.indexOf(c) >= 0; }), [T2.cm]); groupTargets(G, gs).forEach(function (r) { T2.addR(tg, r, { t: 'cm', cs: gs.slice(), to: r }, 'go'); }); ms.forEach(function (m) { if (m.t === 'cmdone') tg.die = { m: m }; }); return tg;
+  }
   if (mv.length && !T2.cm) mv.forEach(function (c) { T2.addR(tg, G.C[c], { t: 'pickcm', c: c }, 'from'); });
   ms.forEach(function (m) {
     var t = m.t; if (t === 'rec' && m.k !== T2.recK || t === 'sep' && (m.cs.length > 1 || m.cs[0] !== T2.who) || t === 'cm' && m.c !== T2.cm) return;
@@ -146,6 +152,8 @@ T2.pendTg = function (tg, ms, p) {
     else if (t === 'ehit' || t === 'esortie') T2.addR(tg, m.r, m, 'atk');
     else if (t === 'ekill') T2.addR(tg, G.C[m.c], m, 'atk');
     else if (t === 'ewake' || t === 'epol') { tg.nat[m.n] = { m: m }; T2.addR(tg, T2.capOf(m.n), m, 'nat'); }
+    else if (t === 'pickguide') tg.btok.push({ m: m, w: CHARS[m.c].short + ' guides the relic', ico: CHARS[m.c].icon, s: CHARS[m.c].guide });
+    else if (t === 'trim') tg.btok.push({ m: m, w: (m.k === 'r' ? '1 skutatos' : '1 cataphract') + ' goes home', ico: 'army', s: NATIONS[m.n].short + ', back to the reserves' });
     else if (t === 'discard') tg.card[m.c] = { m: m, discard: 1 };
     else if (t === 'taint') tg.taint = { m: m };
     else if (t === 'absorb') { if (!tg.relic || m.c !== 'random') tg.relic = { m: m }; }
@@ -163,6 +171,7 @@ T2.battleTg = function (tg, ms) {
   ms.forEach(function (m) {
     if (m.t === 'bcard') { if (m.c && T2.has('cards')) tg.card[m.c] = { m: m, battle: 1 }; else tg.bdice = { m: m }; }
     else if (m.t === 'retreat') T2.addR(tg, m.to, m, T2.isGoal(G.pend.d.to) ? 'atk' : 'go');
+    else if (m.t === 'adv' && m.u || m.t === 'extend' && tg.btok.some(function (x) { return x.m.t === 'extend'; })) return;
     else if (m.t === 'cas') tg.btok.push({ m: m, w: T2.CAS[m.k][0], ico: T2.CAS[m.k][1], s: T2.CAS[m.k][2] });   // the owner picks each casualty (the losses token beside the battle)
     else if (T2.BTOK[m.t]) tg.btok.push({ m: m, w: T2.BTOK[m.t][0], ico: T2.BTOK[m.t][1] });
   });
@@ -198,7 +207,7 @@ T2.tapRegion = function (rid) {
     if (m.a === 'amove' || m.a === 'lmove' || m.a === 'attack' || m.a === 'lattack') { T2.from = rid; T2.sfx('lift'); render(); return true; }
   }
   if (G.pend) {
-    if (m.t === 'mv') { var sp = validMoves(G).filter(function (x) { return x.t === 'mv' && x.from === m.from && x.to === m.to; }); if (sp.length > 1) { T2.split = sp; T2.sfx('lift'); render(); return true; } T2.play(sp[0] || m); return true; }   // more than one way to split the army: tokens with the number that marches
+    if (m.t === 'mv') { var sp = validMoves(G).filter(function (x) { return x.t === 'mv' && x.from === m.from && x.to === m.to; }); if (sp.length > 1 || sp.length && window.TR && TR.on() && TR.many(partFor(G, free4(G, m.from, G.pend.d), m.to), charsAt(G, m.from, T2.me()))) { T2.split = sp; T2.sfx('lift'); render(); return true; } T2.play(sp[0] || m); return true; }   // more than one way to split the army: tokens with the number that marches
     T2.play(m); return true;
   }
   if (m.t === 'die' && T2.from) {
@@ -550,7 +559,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   if (sh && sh.roll) return '<div class="t2dice"><span class="t2dd">' + left + '</span></div>' + (sh.roll === 2 ? '<div class="t2rvrow big show' + (T2.rolling ? ' cast' : '') + '">' + T2.rivalHtml(true) + '</div>' : '');   // the roll: my dice, then the rival's beside them
   if (sh) return left && '<div class="t2rvrow mine show"><b class="t2rvl">Your dice</b>' + left + '</div>';   // what I rolled stays in front of me while the rival moves
   if (G.win) return ''; if (!(T2.myTurn() || P === 'roll')) { var rv0 = T2.rivalHtml(true); return rv0 ? '<div class="t2rvrow big">' + rv0 + '</div>' : ''; }   // the rival thinks: its dice at the table edge, the spent ones dim
-  if (T2.myTurn() && G.phase === 'act' && G.pend && !P && !(window.FG && FG.on())) { var rest = dice.map(function (f, i) { return used[i] ? '' : T2.dieHtml(f, '', '', 24); }).join(''); return rest && '<div class="t2rvrow mine show"><b class="t2rvl">Dice left</b>' + rest + '</div>'; }   // in the middle of a move: the dice I still have
+  if (T2.myTurn() && G.phase === 'act' && G.pend && !P) { var rest = dice.map(function (f, i) { return used[i] ? '' : T2.dieHtml(f, '', '', 24); }).join(''); return rest && '<div class="t2rvrow mine show"><b class="t2rvl">Dice left</b>' + rest + '</div>'; }   // in the middle of a move: the dice I still have
   var actNow = T2.myTurn() && G.phase === 'act' && !G.pend && !P, ms = actNow ? validMoves(G) : [], roll = P === 'roll';
   var nLegal = 0, dh = (actNow || roll) ? dice.map(function (f, i) {
     if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
@@ -715,7 +724,7 @@ T2.inPlay = function () {   // chapters 1-5: the chapter's own corner of the map
   T2._ipk = key; T2._ip = on; return on;
 };
 // (the battle: battle.js)
-T2.bagHeld = function () { var h = SIMPLE.pending === 'hunt' && SIMPLE.hunt; return !!(h && h.t && !h.drawn && T2.me() === 'D' && !(window.FG && FG.on()) && T2.active()); };   // the Watch found my relic: the tile lies in the bag until I draw it
+T2.bagHeld = function () { var h = SIMPLE.pending === 'hunt' && SIMPLE.hunt; return !!(h && h.t && !h.drawn && T2.me() === 'D' && T2.active()); };   // the Watch found my relic: the tile lies in the bag until I draw it
 T2.bagDraw = function () { SIMPLE.hunt.drawn = 1; T2.sfx('card'); try { buzz(20); } catch (e) { } T2.bkey = ''; render(); };
 T2.bagHtml = function () {
   var h = SIMPLE.hunt, t = h.t, n = h.bag; if (T2.bagHeld()) return '<button type="button" class="bagtile" id="t2bag"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42,34C10,52 6,112 34,114H88C114,112 110,52 78,34Z" fill="#7b5a34" stroke="#24140a" stroke-width="4"/><path d="M40,34Q60,44 80,34L88,14Q74,22 60,14Q46,22 32,14Z" fill="#94703f" stroke="#24140a" stroke-width="4"/><path d="M38,35Q60,48 82,35" fill="none" stroke="#ffd76a" stroke-width="6"/><path d="M30,70Q34,56 44,50M88,64Q92,82 86,98" fill="none" stroke="#5d4122" stroke-width="4"/></svg><b>Draw a tile</b><em>' + n[0] + ' tiles in the bag, ' + n[1] + (n[1] === 1 ? ' deals 3' : ' deal 3') + '</em></button>';
@@ -726,11 +735,11 @@ T2.huntTray = function (el, H) {   // the Watch rolls beside the relic: eyes tha
   var hits = H.rolls.filter(function (v) { return v >= H.need; }).length, dmg = (SIMPLE.hunt && SIMPLE.hunt.dmg) || 0, key = 'h' + G.log.length + H.rolls.join('');
   var row = '<b class="bwho">The Watch <em>' + H.need + (H.need < 6 ? ' or more finds it' : ' finds it') + '</em></b><span class="bdd">' + H.rolls.map(function (v, k) { return T2.pips(v, 'g' + (v >= H.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('');
   row += '</span>'; var res = '<div class="bres"><span class="bloss d">' + (hits ? dmg > 0 ? 'Found: +' + dmg + ' corruption' : 'Found, but no corruption' : 'The relic stays hidden') + '</span></div>';
-  var bag = SIMPLE.hunt && SIMPLE.hunt.t && T2.me() === 'D' && !FG.on() && hits + (H.road ? 1 : 0) > 0; if (bag) { res = T2.bagHtml(); if (H.road) row = ''; }
+  var bag = SIMPLE.hunt && SIMPLE.hunt.t && T2.me() === 'D' && hits + (H.road ? 1 : 0) > 0; if (bag) { res = T2.bagHtml(); if (H.road) row = ''; }
   el.className = 'on hunt' + (bag ? ' hasbag' : '') + (T2.bkey !== key && T2.fx() ? ' fresh' : '');
   el.innerHTML = '<div class="btray' + (T2.tg && T2.tg.wbox ? ' tgt' + (T2.bestTarget === 'wbox' ? ' pulse' : '') : '') + '" id="t2bdice" role="button" tabindex="0" aria-label="The Watch dice">' + (row ? '<div class="bdr">' + row + '</div>' : '') + res + '</div>';
   if (T2.bkey !== key) { T2.sfx('rattle'); T2.bkey = key; }
-  T2.place(el, FG.on() ? STAGES.at(G) : G.F.loc);
+  T2.place(el, G.F.loc);
 };
 T2.lossTok = function (side, n) { return '<span class="bloss ' + (side === 'D' ? 'd' : 'g') + '">' + (side === T2.me() ? 'You lose ' : T2.rival() + ' loses ') + (n || 'none') + '</span>'; };
 T2.place = function (el, rid) {   // beside the region, inside the board, never covering it
@@ -845,6 +854,7 @@ T2.wire = function () {
     if ((kind === 'co' || kind === 'c' && G.C[rid] && G.C[rid] === G.F.loc && G.F.road < 0) && T2.tg && T2.tg.relic) { T2.play(T2.tg.relic.m); return; }
     if (kind === 'co' && T2.tg && T2.tg.r[rid]) { T2.tapRegion(rid); return; }
     var r = kind === 'k' ? null : rid;
+    var lit = T2.tg && T2.tg.r || {}; if (under && under !== r && lit[under] && !lit[r] && !(T2.tg.relic && r === G.F.loc) && T2.tapRegion(under)) return;   // a figure that leans over a lit neighbour never swallows the tap
     if (r && T2.tapRegion(r)) return;
     if (under && under !== r && T2.tapRegion(under)) return;
     if (document.querySelector('#t2bt.on')) return;
@@ -882,10 +892,10 @@ T2.wire = function () {
     var p = G.pend, it = T2.intent;
     if (p && it) {
       var sp = ms.filter(function (x) { return x.t === 'mv' && x.from === it.from && x.to === it.to; });
-      if (sp.length > 1 && !ms.some(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to; })) { T2.intent = null; T2.split = sp; return { opts: ms.map(function (x) { return { m: x }; }) }; }   // the player picks how many march
+      if ((sp.length > 1 || sp.length && window.TR && TR.on() && TR.many(partFor(G, free4(G, it.from, p.d), it.to), charsAt(G, it.from, T2.me()))) && !ms.some(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to; })) { T2.intent = null; T2.split = sp; return { opts: ms.map(function (x) { return { m: x }; }) }; }   // the player picks how many march
       var m = ms.filter(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to && (!x.from || !it.from || x.from === it.from); })[0]
         || ms.filter(function (x) { return (x.t === 'mv' || x.t === 'nz') && x.from === it.from && x.to === it.to; })[0];
-      T2.intent = null; if (m) return { auto: m };
+      T2.intent = null; if (m && it.u && (m.t === 'atk' || m.t === 'eatk')) m = Object.assign({}, m, { u: it.u, cs: it.cs || [] }); if (m) return { auto: m };
     }
     if (p && p.h === 'discard' && !T2.has('cards')) return { auto: AI.move(G, 'hard') };   // no cards on this smaller table: the engine's hand limit sorts itself
     if (p && p.h === 'battle' && !T2.has('cards') && (p.d.stage === 'acard' || p.d.stage === 'dcard')) return { auto: { t: 'bcard', c: null } };

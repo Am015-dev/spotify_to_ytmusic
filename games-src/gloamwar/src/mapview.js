@@ -3,20 +3,18 @@
 var MV = { k: 0.4, tx: 0, ty: 0, minK: 0.3, maxK: 2.6, onTap: null, hl: null, keep: {}, target: null };
 var OWN = { D: '#2456b8', G: '#b0201c', N: '#fff' };   // side colours: Empire lapis edged purple, Night Court deep red edged black, neutral muted
 var SVGNS = 'http://www.w3.org/2000/svg';
-var KILN = [872, 958];
 var ROAD_PTS = null;
-/* The board lies the way the screen does: upright (as genmap.js drew it) on a phone, turned a quarter to the left on a wide screen, where the
-   Empire is at the left, the Furnace at the right and the sea along my edge. layBoard(w): w = its width in map units, 0 = upright.
+/* The board lies as the real one does on every screen: north up, the sea at the left and below, the burnt land at the right. A wide screen sees all of it,
+   stretched to its shape; a phone sees one front of it. layBoard(w): w = its width in map units, 0 = as genmap.js drew it.
    Only coordinates change (always from the original drawing), never a region, a border or a rule. */
 var BOARD0 = (function () {
   var c = function (a) { return a.map(function (q) { return q.slice(); }); };
-  return { coast: c(COAST), lakes: LAKES.map(c), mts: MOUNTAINS.map(function (m) { return c(m.pts); }), rivers: RIVERS.map(function (r) { return c(r.pts); }), reg: REGIONS.map(function (r) { return [r.x, r.y, c(r.poly)]; }),
-    road: [[788, 800], [812, 850], [836, 885], [858, 915], [866, 938]], kiln: KILN.slice() };
+  return { w: MAPW, h: MAPH, coast: c(COAST), lakes: LAKES.map(c), mts: MOUNTAINS.map(function (m) { return c(m.pts); }), rivers: RIVERS.map(function (r) { return c(r.pts); }), reg: REGIONS.map(function (r) { return [r.x, r.y, c(r.poly)]; }), road: c(ROAD0), kiln: KILN.slice() };
 })();
-var BOARD_H = 860, BOARD_TOP = 44;   // the wide board's height, with a strip of sea for the figures that stand at its far edge
+var BOARD_H = 1000, BOARD_TOP = 44;   // the wide board's height, with a strip above for the figures that stand at its far edge
+function boardPt(q) { return MV.laid ? [Math.round(q[0] * MV.laid / BOARD0.w), Math.round(BOARD_TOP + q[1] * (BOARD_H - BOARD_TOP) / BOARD0.h)] : q.slice(); }
 function layBoard(w) {
-  var f = w ? function (q) { return [Math.round(q[1] * w / 1400), Math.round(BOARD_TOP + (1000 - q[0]) * (BOARD_H - BOARD_TOP) / 1000)]; } : function (q) { return q.slice(); };
-  MAPW = w || 1000; MAPH = w ? BOARD_H : 1400; MV.laid = w || 0;
+  MV.laid = w || 0; MAPW = w || BOARD0.w; MAPH = w ? BOARD_H : BOARD0.h; var f = boardPt;
   COAST = BOARD0.coast.map(f); LAKES = BOARD0.lakes.map(function (l) { return l.map(f); }); KILN = f(BOARD0.kiln); ROAD_PTS = roadPts();
   MOUNTAINS.forEach(function (m, i) { m.pts = BOARD0.mts[i].map(f); }); RIVERS.forEach(function (r, i) { r.pts = BOARD0.rivers[i].map(f); });
   REGIONS.forEach(function (r, i) { var b = BOARD0.reg[i], q = f(b); r.x = q[0]; r.y = q[1]; r.poly = b[2].map(f); });
@@ -41,7 +39,7 @@ function mapStatic() {   // the printed borders, places and names; the drawn lan
   ROAD_PTS = roadPts();
   h.push('<path d="' + smoothPath([[REG.blackgate.x, REG.blackgate.y]].concat(ROAD_PTS)) + '" fill="none" stroke="#ffcf5a" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round" pointer-events="none"/>');
   h.push('<path d="' + smoothPath([[REG.wraithpass.x, REG.wraithpass.y], ROAD_PTS[1], ROAD_PTS[2]]) + '" fill="none" stroke="#ffcf5a" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round" pointer-events="none"/>');
-  ROAD_PTS.forEach(function (p, i) { if (i < ROAD_PTS.length - 1) h.push('<g class="ico-road" data-tap="k:road" pointer-events="all"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="#1a1410" stroke="#ffcf5a" stroke-width="3"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#ffcf5a" font-family="Arial, sans-serif" pointer-events="none">' + (i + 1) + '</text></g>'); });
+  ROAD_PTS.forEach(function (p, i) { if (i < ROAD_PTS.length - 1) h.push('<g class="ico-road" data-tap="k:road" pointer-events="all"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="#1a1410" stroke="#ffcf5a" stroke-width="3"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#ffcf5a" font-family="Arial, sans-serif" pointer-events="none">' + i + '</text></g>'); });
   h.push('<g class="ico-kiln" data-tap="k:kiln" pointer-events="all"><circle cx="' + KILN[0] + '" cy="' + KILN[1] + '" r="40" fill="#000" fill-opacity="0"/></g>');   // the burning mountain itself is drawn in land.js
   // settlement plates (drawn in MV.render: their colour follows who holds them)
   REGIONS.forEach(function (r) { if (r.set) h.push('<g id="ban-' + r.id + '"></g>'); });
@@ -53,7 +51,7 @@ function mapStatic() {   // the printed borders, places and names; the drawn lan
   });
   return h.join('');
 }
-function roadPts() { return BOARD0.road.map(function (q) { return MV.laid ? [Math.round(q[1] * MV.laid / 1400), Math.round(BOARD_TOP + (1000 - q[0]) * (BOARD_H - BOARD_TOP) / 1000)] : q; }).concat([KILN]); }
+function roadPts() { return BOARD0.road.map(boardPt).concat([KILN]); }
 function peak(x, y, s) {
   var l = x - s * 0.55, r = x + s * 0.55, t = y - s * 0.7, b = y + s * 0.3;
   return '<g class="ico-mountain" pointer-events="none"><path d="M' + l + ',' + b + ' L' + x + ',' + t + ' L' + r + ',' + b + 'Z" fill="#8d8a83" stroke="#0d0a07" stroke-width="2.6" stroke-linejoin="round"/><path d="M' + x + ',' + t + ' L' + r + ',' + b + ' L' + x + ',' + b + 'Z" fill="#5f5c57"/><path d="M' + (x - s * 0.16) + ',' + (t + s * 0.24) + ' L' + x + ',' + t + ' L' + (x + s * 0.16) + ',' + (t + s * 0.24) + 'Z" fill="#f4f1ea"/></g>';
@@ -101,8 +99,12 @@ function companySvg(G, viewer) {
   s += '<circle class="tokring" r="40" opacity="0"/></g></g>';
   return s;
 }
+MV.wayTo = function (from) {   // the shortest way to a gate; among equals the one that keeps clear of the Court's strongholds
+  var best = {}, q = [[0, 0, from, null]]; while (q.length) { q.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }); var c = q.shift(); if (best[c[2]]) continue; best[c[2]] = c; if (!gateDist(c[2])) { var p = [], x = c[2]; while (x) { p.unshift(x); x = best[x][3]; } return p; } adj(c[2]).forEach(function (r) { if (!best[r]) q.push([c[0] + 1, c[1] + (gateDist(r) ? courtStrong(G, r) : 0), r, c[2]]); }); }
+  return [from];
+};
 MV.way = function (G) {   // the relic's way: gold studs from where it stands to the nearer gate of the Furnace Road
-  if (!G.F || G.F.road >= 0 || !REG[G.F.loc] || G.st || G.scn && G.scn.goal) return ''; var r = G.F.loc, pts = [], n = 0; while (r && n++ < 30) { pts.push([REG[r].x, REG[r].y + 6]); if (!gateDist(r)) break; r = (REG[r].adj || []).filter(function (x) { return gateDist(x) < gateDist(r); })[0]; }
+  if (!G.F || G.F.road >= 0 || !REG[G.F.loc] || G.scn && G.scn.goal) return ''; var pts = MV.wayTo(G.F.loc).map(function (r) { return [REG[r].x, REG[r].y + 6]; });
   if (pts.length < 2) return ''; var d = smoothPath(pts); return '<g class="rway" pointer-events="none"><path d="' + d + '" fill="none" stroke="#3a2008" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 17" opacity=".7"/><path d="' + d + '" fill="none" stroke="#ffd24a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 17"/></g>';
 };
 MV.edges = function () {   // which region lies behind each side of an outline
@@ -142,6 +144,7 @@ MV.render = function (G, hl, viewer) {
   });
   s.push(MV.way(G));
   Object.keys(G.A).forEach(function (rid) { var a = G.A[rid], sd = armySide(a); if (sd && units(a) + leaders(a) > 0) s.push(tokenSvg(G, rid, sd, a, false)); });
+  Object.keys(G.N || {}).forEach(function (rid) { s.push('<g transform="translate(-78,-14)">' + tokenSvg(G, rid, 'G', { pt: [0, 0, G.N[rid]] }, false) + '</g>'); });   // riders beside an Empire army
   Object.keys(G.IN).forEach(function (rid) { var a = G.IN[rid]; if (a && units(a)) s.push(tokenSvg(G, rid, armySide(a), a, true)); });
   var byR = {}; Object.keys(G.C).forEach(function (c) { var l = G.C[c]; if (REG[l] && c !== 'wretch') (byR[l] = byR[l] || []).push(c); });
   Object.keys(byR).forEach(function (rid) { s.push(charBadges(G, rid, byR[rid])); });

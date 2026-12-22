@@ -1,10 +1,16 @@
-READY
-Played by a tap script on the real screen, 40 or so pictures looked at, not by hand tap by tap: first game to its end (402x724); full game to its end at 402x724, 375x667, 1366x768 and 2048x1085; story stage 1 to its end (2048x1085). No error, no dead tap.
-Fixed: the player now chooses which food pays and whose eggs (one choice is preselected, a tap changes it; also by tapping the birds on the mat). Every bird shows in its picture; badges no longer hide it.
-Fixed: laptop starting hand is five cards side by side; "Play: the full game" on the title (was "Quick game", though it is the full game); result lists every source, so the lines add up; question text no longer squeezed; food names no longer overlap at 1366x768.
-Rival, 200 games each: random play wins 3 % against Normal (14 % against Easy), the hint 49 % against Normal.
-Left: the story map is still the shared dotted map the owner called ugly (3.9). About 9 kinds of bird power of the printed game are not in. In the first game the phone's rows are low, birds are small there. The laptop's side panel is half empty.
-Left, old tests: tests/first-tap.js times out, before my changes too; hint-gate.js still asks the hint to win 70 %, against rule 3.13.
-After the last full games only the size of the laptop starting hand changed; checked by the gate, not by another full game.
-build-all: PASS perch-and-plume, 1/1 PASS (picture check not red)
-prepush-gate: GATE PASS perch-and-plume, total 0
+READY (22 Dec, comic look; not deployed)
+Look: the comic look is the only one. 170 birds of 90 species drawn by the page, each species with its own pose and joke, the three birds of a species differ in colour and face; food, eggs, nests, feeder, mats, title, journey, story pages, windows and result in the same hand. The guard error of 19:30 is gone: the old drawing files are deleted, each function stands once.
+Played by a script that taps the real things, to the result page, 0 dead and 0 covered taps: full game at 402x724 and 2048x1146, three players at 402x724, first game at 402x724, 375x667, 1366x768 and 2048x1146. I looked at about 60 screens; nobody has played it by hand in this look, and not on a real iPhone or in Safari.
+Checked: rules 169 of 169, 240 computer games, 43 bird powers by taps, journey 128 of 128, all 170 birds on real cards at four sizes with no text cut (tests/card-fit.js, new), 5 text sizes and 2 fonts on every screen, contrast 0 faults on 13 screens, build-all PASS 1/1, prepush-gate total 0. First load 4358 KB in 122 files before, 938 KB in 1 file now.
+Own critic pass (mine, not the owner's): birds 9, laptop table 8, title 9, journey 7, windows 7, result 8, phone table 7. Weakest: on the phone a bird on the mat is about 55 px wide, so it shows points, nest, eggs, habitat colour and kind of power; food cost and the power's words are one tap away. On small laptops (under 1750 px) the birds for sale show the kind of power, the words at a tap.
+Left: smoke.js fails as it did before; the menu scenario wants the shelf's two fonts, this game now has its own. games/perch-and-plume/media is unused after the next deploy and can go then. assets-inbox/perch-and-plume/README.md still asks for painted birds: out of date. Pictures: perch-and-plume/proof/comic/.
+
+Rules and table, by the worker before (22 Dec, 19:30):
+Played to the result page by a script that clicks or taps the real things (no dead click): full game at 2048x1146, 402x724, 375x667; three players at 1638x917; solo at 1366x768; first game at 402x724 and 2048x1085; story stop 1 at 402x724. About 25 pictures looked at; no person has played it since the change.
+Cards: the 170 birds, 26 bonus cards and 16 goals now follow the published deck by count (tests/deck-mix.js, 0 differences): 36 kinds of power. Built: gain food or tuck when a rival plays a bird, store a gathered rodent, lay on a nest type when a rival lays, repeat a hunt, keep or store, food of two kinds, draw and discard 1, second bird in the same row, cards for all when played. 8 kinds we had invented are out. Table in rules-notes.md.
+Laptop: one desk instead of the empty panel: feeder house, birds for sale with cost and power, my mat in the middle, my hand as a fan, the rival's mat with its real cards, goal plaques, a panel. All 170 cards fit at three laptop sizes (tests/desk-fit.js).
+Story: a drawn journey map (wood, saltmarsh, high meadows), Easy / Medium / Hard, 10 stops; 128 of 128 tap checks at four sizes. The random museum faces are gone: every player is a bird of the game.
+Payment: which food and whose egg is my choice, proven by clicks at three sizes (tests/pay-choice.js).
+Fair, 200 games each: random play wins 2 % against Normal, 10 % against Easy; the hint 33 % against Normal. Journey stops on Medium, played by the Normal computer: 60 to 75 % in the wood, 20 to 45 % in the marsh, 8 % at the last boss (as hard as before).
+Left: a row's trade is asked before the row's gain, the book has it after. The solo rival's action cards are ours. Bonus words (colour, plant, sky, place) are ours, a few birds fewer than published (57/36/21/35 against 58/40/19/37).
+Left, old tests, red before this work too: first-tap, fast-taps, hand-names, one line of f2-taps, hint-gate (asks the hint to win 70 %, against 3.13), smoke, and the walkers of the old tutorial.

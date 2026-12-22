@@ -182,7 +182,7 @@
     unlock: [], reward: { gold: 30, items: ['i30'] } });
 
   // ===== ACT IV · The Last Candle: it comes to be paid =====
-  add({ n: 'The Tide Steps', act: 4, start: [{ dmg: 2 }], reg: 'locks', place: 'The harbour steps', kind: 'Hold out', mins: 30, goal: { t: 'survive', n: 10, reinf: 3, text: 'Hold the steps for 10 rounds' },
+  add({ n: 'The Tide Steps', act: 4, start: [{ dmg: 2 }], reg: 'locks', place: 'The harbour steps', kind: 'Hold out', mins: 30, goal: { t: 'survive', n: 8, reinf: 1, text: 'Hold the steps for 8 rounds' },
     intro: ['The sea has come up eleven steps since noon. It is black, and it is not in a hurry.', 'Wren: Hold it here. I need the evening.'],
     outro: ['On the twelfth step the water stops, as if it had remembered something.', 'Wren: It is not beaten. It is going round.'],
     lines: { start: ['Warden: The current drags down. Let it take them, not you.', 'Hobb: I have seen tides. That is not a tide. Tides have somewhere to be.'] },
@@ -343,19 +343,18 @@
   D.OPEN = [1, 23, 24];   // open from the start
 
   // ===== The first game: three small fights before scenario 1. Each adds ONE thing; the foes' card lies open; every legal move is allowed. =====
-  // cards: hands per hero; deck: which of the foe's 8 ability cards are in (the last one is turned over first); say: first line; next: what the next room adds.
-  var W1 = ['ww01', 'ww02', 'ww03', 'ww04', 'ww05', 'ww07'], W2 = W1.concat('ww09', 'ww13');
+  // stage: the published opening hands (six 'A' cards, two swapped for 'B', then two level 1 cards more: D.stageHand); deck: which of the foe's 8 ability cards are in (the last one is turned over first); say: first line; next: what the next room adds.
   function room(id, n, text, map, legend) { return { id: id, n: n, act: 0, goal: { t: 'kill', text: text }, intro: [], outro: '', unlock: [], reward: {}, map: map, legend: legend }; }
   D.ROOMS = {
-    1: { sc: room(101, 'Two Rats', 'Beat both rats', ['.......', '.S...a.', '....a..'], { a: M('rat', 'n', 'n', 'n') }), cards: { warden: W1 }, deck: { rat: [0, 2, 1, 3] },
+    1: { sc: room(101, 'Two Rats', 'Beat both rats', ['.......', '.S...a.', '....a..'], { a: M('rat', 'n', 'n', 'n') }), stage: 1, party: ['warden'], deck: { rat: [4, 2, 1, 2] },
       say: 'Beat both rats to win. Pick 2 cards.', next: 'Next: a stronger foe. The lower number acts first.' },
-    2: { sc: room(102, 'The Wight', 'Beat the wight', ['.......', '.S...b.', '...o...'], { b: M('wight', 'n', 'n', 'n') }), cards: { warden: W2 }, deck: { wight: [1, 5, 3] },
+    2: { sc: room(102, 'The Wight', 'Beat the wight', ['.......', '.S...b.', '...o...'], { b: M('wight', 'n', 'n', 'n') }), stage: 2, party: ['warden'], deck: { wight: [4, 1, 2] },
       say: 'Beat the wight to win. Lower numbers act first.', next: 'Next: a second hero fights beside you.' },
-    3: { sc: room(103, 'Two Heroes', 'Beat all 3 rats', ['........', '.S.S..$.', '.....a.a', '..a.....'], { a: M('rat', 'n', 'n', 'n') }), cards: { warden: W2, ringer: ['br01', 'br02', 'br03', 'br04', 'br05', 'br07', 'br08', 'br09'] }, deck: { rat: [0, 2, 1, 3] },
+    3: { sc: room(103, 'Two Heroes', 'Beat all 3 rats', ['........', '.S.S..$.', '.....a.a', '..a.....'], { a: M('rat', 'n', 'n', 'n') }), stage: 3, party: ['warden', 'ringer'], deck: { rat: [4, 2, 1, 2] },
       say: 'Beat all 3 rats. Each hero picks 2 cards.', next: 'Next: the full game, with all your cards.' }
   };
   D.newRoom = function (E, n, seed) {
-    var R = D.ROOMS[n], G = E.newScenario(R.sc.id, Object.keys(R.cards).map(function (c) { return { cls: c, lvl: 1, cards: R.cards[c] }; }), { seed: seed, diff: -2 });
+    var R = D.ROOMS[n], G = E.newScenario(R.sc.id, R.party.map(function (c) { return { cls: c, lvl: 1, cards: D.stageHand(c, R.stage) }; }), { seed: seed, diff: -2 });
     Object.keys(R.deck).forEach(function (t) { if (G.md[t]) G.md[t].draw = R.deck[t].slice(); });
     return G;
   };

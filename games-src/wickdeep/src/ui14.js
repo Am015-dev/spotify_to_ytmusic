@@ -51,8 +51,7 @@
     G.figs.filter(function (f) { return f.kind === 'hero'; }).forEach(function (f, i) { L.appendChild(heroSheet(f, i, act && act.id === f.id)); });
   }
   function monStatLine(type, elite) {
-    var s = E.foeSheet(G, type, elite), t = [];
-    if (s.shd) t.push('Shield ' + s.shd); if (s.ret) t.push('Hits back ' + s.ret); if (s.fly) t.push('Flies'); if (s.poi) t.push('Poison'); if (s.mud) t.push('Muddle');
+    var s = E.foeSheet(G, type, elite), t = D.statTraits(s);
     return '<tr class="' + (elite ? 'elt' : 'nrm') + '"><th>' + (elite ? 'Elite' : 'Normal') + '</th><td>' + s.hp + '</td><td>' + s.mv + '</td><td>' + s.atk + '</td><td>' + (s.rng || '-') + '</td><td class="tr">' + t.join(', ') + '</td></tr>';
   }
   function monCard(type, figs) {
@@ -66,8 +65,8 @@
     c.appendChild(head);
     var body = '';
     if (boss) {
-      body += '<table class="mst"><tr><th></th><th>HP</th><th>Move</th><th>Hit</th><th>Range</th></tr><tr class="elt"><th>Boss</th><td>' + figs[0].max + '</td><td>' + M.mv + '</td><td>' + D.bossAtk(type, G.L) + '</td><td>' + (M.rng || '-') + '</td></tr></table>';
-      body += '<p class="mc-sp">Immune: ' + M.imm.map(function (k) { return D.COND_NAME[k]; }).join(', ') + '</p>' + M.sp.map(function (s, i) { return '<p class="mc-sp">Special ' + (i + 1) + ': ' + esc(s.text) + '</p>'; }).join('');
+      body += '<table class="mst"><tr><th></th><th>HP</th><th>Move</th><th>Hit</th><th>Range</th></tr><tr class="elt"><th>Boss</th><td>' + figs[0].max + '</td><td>' + (foeNums(type).mv == null ? '–' : foeNums(type).mv) + '</td><td>' + foeNums(type).atk + '</td><td>–</td></tr></table>';
+      body += (foeNums(type).shd ? '<p class="mc-sp">Shield ' + foeNums(type).shd + '</p>' : '') + (M.imm.length ? '<p class="mc-sp">Immune: ' + condWords(M.imm) + '</p>' : '') + (M.sp || []).map(function (s, i) { return '<p class="mc-sp">Special ' + (i + 1) + ': ' + esc(s.text) + '</p>'; }).join('');
     } else body += '<table class="mst"><tr><th></th><th>HP</th><th>Move</th><th>Hit</th><th>Range</th><th></th></tr>' + monStatLine(type, false) + monStatLine(type, true) + '</table>';
     body += '<div class="mc-std">' + figs.map(function (f) { var hp = vf(f.id) ? vf(f.id).hp : f.hp, p = Math.round(100 * Math.max(0, hp) / f.max); return '<span class="std' + (f.elite ? ' elt' : '') + '" title="' + esc(figName(f)) + '"><b>' + (f.num || '') + '</b><span class="hpb"><span style="width:' + p + '%"></span></span><em>' + hp + '</em>' + Object.keys(f.cond || {}).filter(function (k) { return f.cond[k]; }).map(function (k) { return condIcon(k); }).join('') + '</span>'; }).join('') + '</div>';
     if (md) {

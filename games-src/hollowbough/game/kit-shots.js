@@ -47,7 +47,7 @@ process.on('exit', () => { try { srv.kill(); } catch (e) { } });
     await p.click('.gx-ref-bh .gx-sb'); await p.fill('.gx-ref-q', 'berries'); await p.waitForTimeout(150); await shot('06-reference-search');
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     // settings: the same sections everywhere, no developer tools
-    await p.click('.gx-bar [data-gx=setd]'); await p.waitForTimeout(300); await shot('07-settings');
+    await p.click('.gx-bar [data-gx=setd]'); await p.waitForTimeout(300); await p.click('#setd [data-gx-page=settings]'); await p.waitForTimeout(200); await shot('07-settings');
     const secs = await ev(() => [...document.querySelectorAll('#setd .gx-sec h3')].map(x => x.textContent).join(','));
     if (!/^Game,Sound,Speed,Help,Accessibility,About$/.test(secs)) fail('settings sections', secs);
     if (await ev(() => /Test speed|Show speed|Copy report/.test(document.querySelector('#setd').textContent))) fail('developer tools visible without ?dev=1');

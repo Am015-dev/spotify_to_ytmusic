@@ -30,7 +30,7 @@ from memory; all later checked, see W507 below. The reference is not named here.
 
 ## Confirmed vs guessed
 - Confirmed (well known): counts, turn order, sweeps, acorn powers, A-card point tables, habitat and majority rules.
-- Our own: which animals live on which tile, and the starter triads (no public list found).
+- Tile animals and starter triads: published ones, see the last section.
 
 ## B-D tables checked (W507, 8 Nov)
 Checked against an online rules guide listing every card: all B-D numbers match except Salmon D (needs runs of 3+) and Hawk D (4/7/9,
@@ -55,3 +55,10 @@ Sources: R = the published rule book (PDF, pages 10 to 14, text and pictures rea
 
 Our reading: "two lands may not touch" (scenarios 11 and 14) counts the touching edges of two tiles, not the two halves of one tile.
 Tests: gate-a-test.js (rules, tables, scenarios, 60 games), gate-a-sim.js (balance). Computer players learnt the new cards (ai.js slotVal, gainTok).
+
+## Tiles and Salmon D, 22 Dec (later the same day; replaces the two rows above)
+- 85 tiles: published land and animal combinations. Two independent public transcriptions agree on 83; the two peak + marsh tiles
+  bear/fox/hawk and bear/elk/salmon are in one of them only. All 85 fit the rule that a tile's animals live in one of its lands.
+- 5 starter triads, with which half is which land: read off the pictures in the published rule book.
+- Salmon D: only runs of 3 or more. A photo of a printed card (another language) and the official digital version's maker both say so.
+- Point tables of all 20 cards and the Middle card: checked again against photos of the printed cards; no number differed.

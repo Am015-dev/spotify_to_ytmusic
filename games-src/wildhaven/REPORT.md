@@ -13,14 +13,20 @@ Play starts the full game against one rival with the published set-up. First gam
 
 Evening of 22 Dec: played to the end three times, faults fixed and what is left: REVIEWS/publish/wildhaven.md.
 
+## Night of 22 Dec: published maps, tokens, journey map
+- Nine of the ten zoo maps now have the published spaces, edges and extra bonuses; River Bend is ours on the published grid. Sources and doubtful spaces: rules-notes.md.
+- Token rules (Sting, Squeeze, Trance, Swipe) and the six appeal limits follow the published icon sheet. 18 new rule tests, 388 in all.
+- The journey is one drawn valley with 45 stops, six regions, animals that move in when a stop is won; its goals were measured again on the new boards.
+- The phone map stays 370x300 (402x724) at the same place through a whole turn; only the choice of the starting hand is laid out differently.
+- Found by playing and fixed: seven helper tasks ran off the phone screen, long names in the laptop display were cut, the "at most 25 appeal" sign broke in two.
+
 ## Not done
 - Discarding at a break still takes two taps a card (read it, then discard it).
 - Owner art slots bg-title and bg-title-tall are empty; until then the title shows three animal cards.
 - 1366x768: the shared board scrolls in its own frame, it does not fit at once.
-- The phone map changes its size between picking a card and carrying it out (4.6b).
-- Map layouts and the order of the left-edge bonuses are ours (rules-notes.md); snake tokens stay UNVERIFIED.
+- River Bend's spaces and the shapes of the 15 unique sponsor buildings are ours (rules-notes.md); Meadow Gate gives no bonus for the last helper (not visible in any picture).
 - Old checks that failed before and still fail the same way: tests/rules-text.js (3 lesson sentences no longer in the lessons); scenarios wh-mat, wh-view,
-  wh-seats (laptop), wh-board, wh-jgoal, menu (font check, no web fonts here). They describe an older table; nobody weakened them.
+  wh-seats (laptop), wh-board, menu (font check, no web fonts here). They describe an older table; nobody weakened them.
   tests/table-blind.js and tests/slots-test.js run into their time limit here, on the build before this one too: they prove nothing at the moment.
 - The laptop strip after the change ends after the starting hand (the film script found no more text to tap); the rival's turn on the laptop was looked at in
   single pictures.

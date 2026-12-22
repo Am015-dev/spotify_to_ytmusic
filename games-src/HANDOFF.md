@@ -1,4 +1,7 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
+
+**Before publishing (guard accepted these for the proof only, 22 Dec 19:37):** perch-and-plume `src/comic.js`, `src/toon.js` are override layers behind `?look=`. (Stitchwise keeps BOTH looks, owner 19:43: the layer `src/fabric.js` stays, the player chooses on the title.) When the look becomes the default, fold them into the files that own the functions and drop the old look.
+
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
 ## 22 Dec 18:45 UTC

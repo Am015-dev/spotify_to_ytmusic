@@ -54,7 +54,7 @@ ok(S([[0, 0, 'elk'], [1, 0, 'elk'], [2, 0, 'elk'], [3, 0, 'elk'], [4, 0, 'elk']]
 ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [2, 0, 'salmon']], 'salmon', 'b') === 9, 'salmon B run 3 = 9');
 ok(S([[0, 0, 'salmon'], [1, 0, 'salmon']], 'salmon', 'c') === 0, 'salmon C run 2 = 0');
 // salmon D (published card): only runs of 3+ score, 1 per salmon + 1 per adjacent non-salmon animal; an animal touching two runs counts for both
-ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [0, 1, 'bear']], 'salmon', 'd') === 3, 'salmon D run of 2 beside a bear = 3');
+ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [0, 1, 'bear']], 'salmon', 'd') === 0, 'salmon D run of 2 scores nothing');
 ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [2, 0, 'salmon'], [0, 1, 'bear']], 'salmon', 'd') === 4, 'salmon D 3 + 1 neighbour = 4');
 ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [2, 0, 'salmon'], [0, 1, 'bear'], [1, 1, 'bear']], 'salmon', 'd') === 5, 'salmon D 3 + 2 neighbours = 5');
 ok(S([[0, 0, 'hawk'], [1, 0], [2, 0, 'hawk']], 'hawk', 'c') === 3, 'hawk C one sight line 3');

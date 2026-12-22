@@ -8,8 +8,6 @@
   T.repName = function (r) { return r >= 15 ? 'Honoured' : r >= 8 ? 'Trusted' : r >= 3 ? 'Liked' : r > -3 ? 'Unknown' : r > -8 ? 'Doubted' : r > -15 ? 'Feared' : 'Hated'; };
   T.discount = function (c) { var r = (c.town || {}).rep || 0; return Math.max(-3, Math.min(5, Math.trunc(r / 3))); };   // gold off each item (negative = surcharge)
   T.price = function (c, cost) { return Math.max(1, cost - T.discount(c)); };
-  // shop stock grows with prosperity: every item up to this cost is for sale
-  T.stockCap = function (c) { return 25 + 10 * T.prosLevel(c); };
   T.QUESTS = [
     { id: 'q1', n: 'The Rat Tithe', text: 'Defeat 25 monsters', k: 'kills', goal: 25 },
     { id: 'q2', n: 'Coin for the Candle Fund', text: 'Pick up 25 coins in the dark', k: 'coins', goal: 25 },
@@ -88,14 +86,12 @@
   T.questProgress = function (c, h) { var q = T.QUEST_BY[h.quest]; if (!q) return { q: null, v: 0 }; var v = q.k === 'level' ? C.lvl(h) : (h.qp[q.k] || 0); return { q: q, v: Math.min(v, q.goal), done: v >= q.goal }; };
   T.need = function (c, opt) { var n = opt.need || {}; if (n.rep != null && c.town.rep < n.rep) return 'Needs reputation ' + n.rep; if (n.gold && c.party.some(function (h) { return h.gold < n.gold; })) return 'Each hero needs ' + n.gold + ' gold'; return ''; };
   T.applyFx = function (c, fx) {
-    fx = fx || {}; var before = T.prosLevel(c);
+    fx = fx || {};
     c.party.forEach(function (h) { if (fx.gold) h.gold = Math.max(0, h.gold + fx.gold); if (fx.xp) h.xp += fx.xp; if (fx.checks) h.checks += fx.checks; });
     if (fx.rep) c.town.rep = Math.max(-20, Math.min(20, c.town.rep + fx.rep));
     if (fx.pros) c.town.pros += fx.pros;
     if (fx.next) (c.town.next = c.town.next || []).push(fx.next);
-    if (T.prosLevel(c) > before) restock(c);
   };
-  function restock(c) { var cap = T.stockCap(c); D.ITEM.forEach(function (it) { if (it.cost <= cap && c.shop.indexOf(it.id) < 0) c.shop.push(it.id); }); }
   // what the heroes start a scenario with (sc.start and event effects), in words
   T.startText = function (list) { return (list || []).map(function (x) { return x.dmg ? 'start with ' + x.dmg + ' damage' : x.crs ? 'a curse card in each deck' : x.bless ? (x.bless > 1 ? x.bless + ' bless cards' : 'a bless card') + ' in each deck' : 'start ' + { str: 'Strong', mud: 'Muddled', poi: 'Poisoned', wnd: 'Wounded', imm: 'Stuck' }[x.cond]; }).join(', '); };
   T.fxText = function (fx) {
@@ -117,7 +113,7 @@
       var qp = T.questProgress(c, h);
       if (qp.done) { h.gold += 40; h.checks += 2; h.qdone++; c.town.pros += 1; out.quests.push({ cls: h.cls, n: qp.q.n }); c.town.log.push(D.HERO[h.cls].n + ' fulfilled "' + qp.q.n + '"'); newQuest(c, h, i); }
     });
-    if (done.won && scId < 100) { var before = T.prosLevel(c); c.town.pros += boss ? 2 : 1; if (T.prosLevel(c) > before) restock(c); c.town.pending = c.town.deck.shift() || null; if (!c.town.deck.length) c.town.deck = shuffle(c, T.EVENTS.map(function (e) { return e.id; })); }
+    if (done.won && scId < 100) { c.town.pros += boss ? 2 : 1; c.town.pending = c.town.deck.shift() || null; if (!c.town.deck.length) c.town.deck = shuffle(c, T.EVENTS.map(function (e) { return e.id; })); }
     return out;
   };
   T.resolve = function (c, pick) {

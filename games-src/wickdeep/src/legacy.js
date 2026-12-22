@@ -1,5 +1,5 @@
 // Wickdeep legacy layer (campaign rules from RULES-TRUTH CAMP / PERK / XP): retirement on a finished personal quest unlocks a
-// hero class, the sanctuary (10 gold = 2 bless cards next scenario, every 10 gifts = 1 prosperity), card enhancements bought in town,
+// new start (the two house heroes only when the party took them in), the sanctuary (10 gold = 2 bless cards next scenario, every 10 gifts = 1 prosperity), card enhancements bought in town,
 // the reputation price table, the 18-check perk cap, new heroes starting at the town's prosperity level. No DOM. Loads after town.js.
 (function (g) {
   'use strict';
@@ -11,8 +11,7 @@
   // ---- perks: one per level above 1, one per 3 checks, checks count up to 18 (PERK-2/4), +1 legacy perk after a retirement (CAMP-8)
   C.perksEarned = function (h) { return (C.lvl(h) - 1) + Math.floor(Math.min(18, h.checks || 0) / 3) + (h.legacy || 0); };
   // ---- personal quest -> retirement (CAMP-6/7): the quest's class unlocks, +1 prosperity; the hero must retire before the next scenario
-  T.QUESTS.forEach(function (q, i) { q.unlock = D.HERO_UNLOCK[i % D.HERO_UNLOCK.length]; });
-  T.QUEST_REWARD = 'Reward: retire with honour, unlock a new hero, +1 prosperity';
+  T.QUEST_REWARD = 'Reward: retire with honour, start another hero with an extra perk, +1 prosperity';
   var _after = T.after;
   T.after = function (c, scId, done, out) {
     // finishing a quest now means retirement: mark it instead of paying and dealing a new quest
@@ -20,9 +19,8 @@
     var res = _after.call(T, c, scId, done, out);
     c.party.forEach(function (h, i) {
       if ((out.quests || []).some(function (q) { return q.cls === h.cls; }) && !h.retire) {
-        var q = T.QUEST_BY[before[i]]; h.gold -= 40; h.checks -= 2; c.town.pros -= 1;   // undo the old repeatable reward
+        h.gold -= 40; h.checks -= 2; c.town.pros -= 1;   // undo the old repeatable reward
         h.retire = before[i]; h.quest = before[i]; c.town.pros += 1;
-        c.unlockedCls = c.unlockedCls || []; if (q && q.unlock && c.unlockedCls.indexOf(q.unlock) < 0) { c.unlockedCls.push(q.unlock); (out.unlockCls = out.unlockCls || []).push(q.unlock); }
       }
     });
     return res;
@@ -30,7 +28,8 @@
   L.mustRetire = function (c) { return (c.party || []).map(function (h, i) { return h.retire ? i : -1; }).filter(function (i) { return i >= 0; }); };
   L.classesFor = function (c, i) {   // classes a retiring player may start: starters + unlocked, not already in the party
     var inParty = c.party.map(function (h, j) { return j === i ? null : h.cls; });
-    return D.HERO_ORDER.concat(c.unlockedCls || []).filter(function (k) { return inParty.indexOf(k) < 0 && k !== c.party[i].cls; });
+    var all = D.HERO_ORDER.concat(c.house ? D.HERO_UNLOCK : []).filter(function (k) { return inParty.indexOf(k) < 0; }), other = all.filter(function (k) { return k !== c.party[i].cls; });
+    return other.length ? other : all;   // four heroes in the party and no house heroes: a new one of the same kind
   };
   L.retire = function (c, i, cls) {
     var old = c.party[i]; if (!old || !old.retire) return 'not retiring';

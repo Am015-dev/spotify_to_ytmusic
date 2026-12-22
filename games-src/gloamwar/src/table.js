@@ -75,9 +75,11 @@ TB.defs = function () {   // one <g> per figure in the map's <defs>, used by eve
     '<filter id="lkdrop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="1.4" flood-color="#140a04" flood-opacity=".6"/></filter>' +   // look.css: figures stand up off the paper
     '<radialGradient id="tbsmoke"><stop offset="0" stop-color="#3a3530" stop-opacity=".75"/><stop offset="1" stop-color="#3a3530" stop-opacity="0"/></radialGradient>';
   Object.keys(FIGS).forEach(function (k) {
+    if (window.PC && PC.figure) { h += '<g id="fg-' + k + '">' + PC.figure(k) + '</g>'; return; }   // ?look=paper: cut from card (paper-map.js)
     var u = TB.slotUrl('fig-' + k), b = SLOTBOX[k] || [-20, -60, 40, 60];
     h += '<g id="fg-' + k + '"><ellipse cx="' + (b[2] * .18).toFixed(1) + '" cy="1" rx="' + (b[2] * .5).toFixed(1) + '" ry="' + (b[2] * .17).toFixed(1) + '" fill="#140a04" opacity=".55"/>' + (u ? '<image href="' + u + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMax meet"/>' : FIGS[k]) + '</g>';
   });
+  if (window.PC && PC.leaders) h += PC.leaders();
   d.innerHTML = h;
 };
 TB.probe = function () {   // a listed slot whose file fails to load falls back to the drawn figure
@@ -101,10 +103,11 @@ TB.pieces = function (side, a) {   // the figures one army shows, most important
 // plaque: Empire = blue SHIELD, Night Court = red DIAMOND, relic = gold TICKET, heroes = small shield/diamond with their emblem. A pennant = a leader is there.
 TB.plq = function (kind, inner) {
   var P = { D: ['M-14,-11H14V2Q13,10 0,15Q-13,10 -14,2Z', '#1f4f9a'], G: ['M0,-16L18,0L0,16L-18,0Z', '#9c1c1c'], R: ['M-31,-11H31V11H-31Z', '#f2c230'] }[kind];
+  if (window.PC && PC.plaque) return PC.plaque(kind, P[0], inner);
   return '<g class="plq p' + kind + '" transform="translate(0,16)"><path d="' + P[0] + '" fill="' + P[1] + '" stroke="' + (kind === 'R' ? TBK : '#fff7df') + '" stroke-width="2.2" stroke-linejoin="round"/>' + inner + '</g>';
 };
 TB.num = function (n) { return '<text y="6" text-anchor="middle" font-size="18" fill="#fff"' + NUMF + '>' + n + '</text>'; };
-TB.base = function (col) { return '<ellipse cx="2" cy="10" rx="24" ry="9" fill="#000" opacity=".35"/><ellipse cy="7" rx="21" ry="8" fill="' + TBK + '"/><ellipse cy="3" rx="21" ry="8" fill="' + col + '" stroke="#fff7df" stroke-width="1.6"/>'; };
+TB.base = function (col) { return window.PC && PC.stand ? PC.stand(col) : '<ellipse cx="2" cy="10" rx="24" ry="9" fill="#000" opacity=".35"/><ellipse cy="7" rx="21" ry="8" fill="' + TBK + '"/><ellipse cy="3" rx="21" ry="8" fill="' + col + '" stroke="#fff7df" stroke-width="1.6"/>'; };
 TB.standee = function (side, P, garrison) {   // one figure for a small army, two or three for a big one; a gold crest = an armoured rider; the plaque counts all troops, the gold disc how many of them are armoured
   var el = P.all.filter(function (f) { return f.k === 'elite'; }), rg = P.all.filter(function (f) { return f.k === 'reg'; }), u = P.u || 0, top = function (a) { var c = {}, t = a[0]; a.forEach(function (f) { c[f.t] = (c[f.t] || 0) + 1; if (c[f.t] > c[t.t]) t = f; }); return t; };
   var n = u >= 5 ? 3 : u >= 3 || u === 2 && el.length === 1 ? 2 : 1, ne = u ? el.length ? Math.max(rg.length ? 1 : n, Math.min(n - (rg.length ? 1 : 0), Math.round(n * el.length / u))) : 0 : 0, show = []; if (!rg.length) ne = n;
@@ -125,7 +128,7 @@ charBadges = function (G, rid, list) {   // heroes and minions: the same standee
   list.forEach(function (c, i) {
     var d = CHARS[c], sd = d.side === 'G' ? 'G' : 'D', x = r0.x - 30 + (i % 3) * 30, y = r0.y - 14 - Math.floor(i / 3) * 30;
     s += '<g class="tok ch tbf" data-rid="' + rid + '" data-tap="c:' + c + '" transform="translate(' + x + ',' + y + ')"><circle class="hit" cy="-14" r="30"/><g class="tc ' + (sd === 'G' ? 'ico-minion' : 'ico-hero') + '"><g class="figs" transform="scale(.8)">' + TB.base(SIDECOL[sd]) +
-      '<g class="fig f-lead"><g class="up"><g class="br"><use href="#fg-' + (sd === 'G' ? 'minion' : 'hero') + '" style="color:' + (sd === 'G' ? '#8a1c1c' : '#e9e4d6') + '"/></g></g></g>' + TB.plq(sd, icoPath(d.icon, 0, 0, 18, '#fff')) + '</g></g></g>';
+      '<g class="fig f-lead"><g class="up"><g class="br"><use href="#fg-' + (window.PC && PC.leader && PC.leader(c) || (sd === 'G' ? 'minion' : 'hero')) + '" style="color:' + (sd === 'G' ? '#8a1c1c' : '#e9e4d6') + '"/></g></g></g>' + TB.plq(sd, icoPath(d.icon, 0, 0, 18, '#fff')) + '</g></g></g>';
   });
   return s;
 };
@@ -144,6 +147,7 @@ TB.CITY = {   // how each nation builds: wall, wall in shade, course of brick, r
   va: ['#c4935a', '#966a3a', '#7a5128', 'hall', '#e3bd55', '#3a2410'], pt: ['#66505f', '#43323f', '#352631', 'spike', '#a02020', '#ffb13d'], cv: ['#b4935c', '#876a3e', '#6a5030', 'dome', '#3f8f80', '#ff9a3a'], sh: ['#f6e2b4', '#d3b276', '#c87a4a', 'onion', '#2f9f9f', '#6a3a1c']
 };
 plateSvg = function (set, x, y, col, r) {
+  if (window.PC && PC.city) return PC.city(set, x, y, col, r);
   var u = TB.slotUrl('bld-' + set), BX = { strong: [78, 66], city: [66, 54], fort: [44, 54], town: [46, 32] }[set] || [46, 32], W = BX[0], H = BX[1], C = TB.CITY[r && r.nat] || TB.CITY.au, cap = r && r.id === 'citadel', dark = r && r.nat === 'pt', k = cap ? 1.22 : 1, s = '<g class="bld b-' + set + '" transform="translate(' + x + ',' + (y + 10) + ') scale(' + k + ')">';
   s += '<ellipse cx="4" cy="2" rx="' + W * .56 + '" ry="' + W * .15 + '" fill="#1a1206" opacity=".36"/>';
   if (u) return s + '<image href="' + u + '" x="' + (-W / 2) + '" y="' + (-H) + '" width="' + W + '" height="' + H + '" preserveAspectRatio="xMidYMax meet"/>' + tbFlag(0, -H, col) + '</g>';
@@ -231,7 +235,7 @@ TB.capture = function (rid, delay) {   // a new flag goes up, smoke rises from t
   }, delay);
 };
 // every event list the game plays is queued; the next map render turns it into motion (the state is already applied by then)
-if (window.playEvents) { var _tbPE = playEvents; playEvents = function (evs) { try { if (evs && evs.length) TB.q = TB.q.concat(evs.filter(function (e) { return e.k === 'move' || e.k === 'capture' || e.k === 'battle'; })).slice(-12); } catch (e) { } return _tbPE.apply(this, arguments); }; }
+if (window.playEvents) { var _tbPE = playEvents; playEvents = function (evs) { if (window.PC && PC.moment && evs) evs.forEach(PC.moment); try { if (evs && evs.length) TB.q = TB.q.concat(evs.filter(function (e) { return e.k === 'move' || e.k === 'capture' || e.k === 'battle'; })).slice(-12); } catch (e) { } return _tbPE.apply(this, arguments); }; }
 // ---------------------------------------------------------------- the table: tilt, ribbons, long-press counts, Flat toggle
 TB.ANG = function () { return innerWidth < 900 ? 34 : 38; };
 TB.setTilt = function () {
