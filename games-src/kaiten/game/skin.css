@@ -69,6 +69,7 @@ html.ph.ph-p #beltz .lab{min-height:56px}
 html.ph.ph-p #labmid #prompt.kk2{display:flex;white-space:normal;overflow:visible;font-size:15px;background:#2a1710;color:#fff3d6;border-radius:12px;padding:6px 10px;line-height:1.2}
 html.ph.ph-p #labmid #prompt.kk2.mine{color:#fff3d6;box-shadow:0 0 0 2px #ffd23a}
 html.ph.ph-p #labmid #prompt.kk2 .kt{-webkit-line-clamp:2}
+@media (max-width:389px){html.ph.ph-p #labmid #prompt.kk2 .kt{font-size:14px;line-height:1.08;-webkit-line-clamp:3}}
 /* legal targets glow, the rest waits */
 html.kkmy #belt .hc{filter:drop-shadow(0 0 5px rgba(255,210,58,.85))}
 html:not(.kkmy) #belt .hc{filter:saturate(.75) brightness(.9)}
@@ -99,7 +100,7 @@ html.ph.ph-p #labmid #prompt.kk2{position:relative;z-index:70}
 .slot .st.rd{color:#1e5c28}
 .slot .sbox.empty .kkp3t{background:#2a1710;color:#fff3d6;border-radius:8px;padding:0 6px}
 :root{--gxc-a1:#2f6b2c;--gxc-a2:#8f5412;--gxc-a3:#8e3b46}
-.gxc-disc{background-image:none!important;text-shadow:none!important}
+html:not(.sk) .gxc-disc{background-image:none!important}.gxc-disc{text-shadow:none!important}html.sk .gxc-node.next .gxc-disc{box-shadow:none}html.sk .gxc-node.open:not(.won) .gxc-disc{color:#fff3d6}html.ph .fgb{display:none}   /* with the painted skin the chapter plates are pictures: never hide them */
 .ctr .none{color:#4a2a22}
 .gxc-htitle b{color:#fff3d6!important}
 .gxc-head{background:rgba(42,23,16,.94)!important}
@@ -147,6 +148,7 @@ html.ph #setbody>div.mrow:has(.gxt-menu){margin-top:40px}
 #barstat[tabindex]{cursor:pointer;text-decoration:underline dotted rgba(255,240,210,.55);text-underline-offset:3px}
 #toast{pointer-events:none;font-size:16px;padding:10px 16px;bottom:calc(18px + var(--sab,env(safe-area-inset-bottom,0px)));line-height:1.3;text-align:center}
 #toast.on{pointer-events:auto;cursor:pointer}
+html.ph.ph-p #toast{bottom:auto;top:37%}   /* over my tray, never over the dishes I choose from */
 .sh .av .sc,html.ph .sh .av .sc{font-size:20px!important;min-width:34px;height:34px;line-height:28px;border-radius:17px;top:-10px;right:-12px}
 html.sk-kki .sh .av .sc{min-width:38px;height:38px;line-height:38px;top:-12px;right:-14px}
 /* phone text floor (feel gate d): nothing under 14px */
@@ -278,7 +280,7 @@ html.ph #belt.two,#belt.two{row-gap:30px}
 #stage .slab{font-size:16px;line-height:1.15;font-weight:900;color:#3a1f17;background:#fff8e6;border:2px solid #4a2a22;border-radius:8px;padding:2px 8px;text-align:center;max-width:130px}
 #stage .pod:not(.done) .slab{visibility:hidden}
 #stage .kk-cloche{inset:-14% 0 -6% 0!important}
-.ttl .tag{text-align:center}
+.ttl .tag{text-align:center;text-wrap:balance}
 /* the end of a stage */
 .fgend .fgk{font-size:14px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#8c3b27}
 .fgend p{margin:6px 0 0;font-size:16px;line-height:1.35;font-weight:700}.fgend .fgv{font-size:20px;line-height:1.25;font-weight:900}
