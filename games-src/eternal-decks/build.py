@@ -2,11 +2,10 @@
 import os, re, base64
 D = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(D, 'src'); SH = os.path.join(D, '..', 'shell')
 rd = lambda p: open(p, encoding='utf-8').read()
-SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'gx-viewport.js': os.path.join(SH, 'gx-viewport.js'), 'gx-help.js': os.path.join(SH, 'gx-help.js'),
-       'engine.js': os.path.join(S, 'engine.js'), 'bot.js': os.path.join(S, 'bot.js'), 'ui.js': os.path.join(S, 'ui.js'),
+SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'gx-viewport.js': os.path.join(SH, 'gx-viewport.js'), 'engine.js': os.path.join(S, 'engine.js'), 'bot.js': os.path.join(S, 'bot.js'), 'ui.js': os.path.join(S, 'ui.js'), 'info.js': os.path.join(S, 'info.js'),
        'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'journey.js': os.path.join(S, 'journey.js')}
 face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode(open(os.path.join(SH, 'fonts', f), 'rb').read()).decode())
-css = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2') + '\n' + rd(os.path.join(SH, 'gx-help.css')) + '\n' + rd(os.path.join(SH, 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(SH, 'gx-campaign.css')) + '\n' + rd(os.path.join(S, 'style.css'))
+css = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2') + '\n' + rd(os.path.join(SH, 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(SH, 'gx-campaign.css')) + '\n' + rd(os.path.join(S, 'style.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():

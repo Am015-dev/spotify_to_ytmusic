@@ -7,7 +7,7 @@ function startGame(mode, o) {
   var names = mode === 'hot' ? ['Red', 'Green'] : ['You', 'Rival'];
   G = VT.newGame({ seed: o.seed, names: names, ai: mode === 'hot' ? [null, null] : [null, UI.lvl], first: o.first != null ? o.first : (o.learn ? 0 : null) });
   if (o.first == null && !o.learn && o.seed == null) { /* random start player */ var f = Math.random() < 0.5 ? 0 : 1; G = VT.newGame({ seed: G.seed, names: names, ai: G.pl.map(function (p) { return p.ai; }), first: f }); }
-  UI.sel = null; UI.selCol = null; UI.selProv = null; UI.busy = false; UI.cap = ''; UI._aiCard = null; UI._warn = ''; UI._warned = null; _wait = null; $('#banner').classList.remove('on'); hideNote(); UI.tipsSeen = {}; UI.undo = []; UI.lastRecap = null;
+  UI.sel = null; UI.selCol = null; UI.selProv = null; UI.busy = false; UI.skipR = false; UI._tapw = false; UI.cap = ''; UI._aiCard = null; UI._warn = ''; UI._warned = null; _wait = null; $('#banner').classList.remove('on'); hideNote(); UI.tipsSeen = {}; UI.undo = []; UI.lastRecap = null;
   $('#start').hidden = true; $('#result').hidden = true; $('#drawer').hidden = true; closeSheet();
   buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); render(); save();
   if (UI.learn) { tip('Goal: most points at the end', '#race'); setTimeout(function () { if (G && G.turn < 3) banner('Tap a score to see the points', '#race'); }, 5200); }
@@ -25,7 +25,7 @@ function showTitle() {
   try { var o = JSON.parse(sv); has = o && o.G && o.G.phase === 'play'; } catch (e) { }
   var art = UI.mosaic || (UI.mosaic = VTART.mosaic(D, 2));
   s.innerHTML = '<div class="panel"><div class="title-art" style="background-image:url(' + (art || '') + ')"><h1>Via Tessera</h1></div><h2 class="tname">Via Tessera</h2>' +
-    '<p>Spread carts and ships. Build, trade, win patrons.</p><div class="tgrid">' +
+    '<p>Most points wins. Build houses and buy cards to score.</p><div class="tgrid">' +
     (has ? '<button type="button" class="btn" id="tcont">Continue game</button>' : '') +
     '<button type="button" class="btn' + (has ? ' alt' : '') + '" id="tlearn">Learn to play</button>' +
     '<button type="button" class="btn alt" id="tlvl" aria-label="Rival level">Level: ' + UI.lvl[0].toUpperCase() + UI.lvl.slice(1) + ' \u25B8</button>' +
@@ -36,8 +36,8 @@ function showTitle() {
   $('#tlvl').onclick = function () { var L = ['easy', 'normal', 'hard']; UI.lvl = L[(L.indexOf(UI.lvl) + 1) % 3]; LS.set('lvl', UI.lvl); showTitle(); };
   var c = $('#tcont'); if (c) c.onclick = function () { var o = JSON.parse(LS.get('save')); G = o.G; UI.mode = o.mode; UI.lvl = o.lvl; UI.learn = o.learn; UI.tipsSeen = {}; s.hidden = true; buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); render(); if (!isHuman(VT.sideToAct(G))) setTimeout(runAI, 600); };
   $('#tlearn').onclick = function () { $('#start').hidden = true; GXST.picker(); };
-  $('#tvs').onclick = function () { startGame('vs', { lvl: UI.lvl }); };
-  $('#thot').onclick = function () { startGame('hot', {}); };
+  $('#tvs').onclick = function () { UI.fast = false; startGame('vs', { lvl: UI.lvl }); };
+  $('#thot').onclick = function () { UI.fast = false; startGame('hot', {}); };
   $('#trules').onclick = function () { showRules(); };
 }
 
@@ -71,10 +71,11 @@ function drawer(title, html) {
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('#drawer').hidden) $('#drawer').hidden = true; else if (UI.sheet && $('#sheet [data-x]')) closeSheet(); } });
 function showMenu() {
   drawer('Menu', '<div class="seg"><button type="button" id="mh" aria-pressed="' + UI.hints + '">Hints ' + (UI.hints ? 'on' : 'off') + '</button><button type="button" id="ms" aria-pressed="' + !UI.mute + '">Sound ' + (UI.mute ? 'off' : 'on') + '</button></div>' +
-    '<button type="button" class="btn alt" id="mrules">How to play</button><button type="button" class="btn alt" id="mcards">Every card</button><button type="button" class="btn alt" id="mscore">Score so far</button><button type="button" class="btn alt" id="mlog">What happened</button>' +
+    '<button type="button" class="btn alt" id="mspd">Speed: ' + (UI.speed === 'run' ? 'Run on' : 'Wait for tap') + '</button><button type="button" class="btn alt" id="mrules">How to play</button><button type="button" class="btn alt" id="mcards">Every card</button><button type="button" class="btn alt" id="mscore">Score so far</button><button type="button" class="btn alt" id="mlog">What happened</button>' +
     '<button type="button" class="btn alt" id="mnew">New game</button><button type="button" class="btn alt" id="mcred">Credits</button>');
   $('#mh').onclick = function () { UI.hints = !UI.hints; UI.learn = UI.hints && UI.learn; LS.set('hints', UI.hints ? '1' : '0'); render(); showMenu(); };
   $('#ms').onclick = function () { UI.mute = !UI.mute; LS.set('mute', UI.mute ? '1' : '0'); showMenu(); };
+  $('#mspd').onclick = function () { UI.speed = UI.speed === 'run' ? 'tap' : 'run'; LS.set('speed', UI.speed); if (UI.speed === 'run' && UI._tapw) { UI._tapw = false; hurry(); } showMenu(); };
   $('#mrules').onclick = showRules; $('#mcards').onclick = showCards; $('#mlog').onclick = showLog; $('#mcred').onclick = showCredits; $('#mscore').onclick = showScoreNow;
   $('#mnew').onclick = function () { $('#drawer').hidden = true; showTitle(); };
 }
@@ -148,7 +149,7 @@ function showCredits() {
 // ---------- boot ----------
 function boot() {
   installIcons();
-  UI.hints = LS.get('hints') !== '0'; UI.mute = LS.get('mute') === '1'; UI.lvl = LS.get('lvl') || 'normal';
+  UI.hints = LS.get('hints') !== '0'; UI.mute = LS.get('mute') === '1'; UI.speed = LS.get('speed') === 'run' ? 'run' : 'tap'; UI.lvl = LS.get('lvl') || 'normal';
   wireCamera();
   $('#hand').addEventListener('click', onHandTap);
   $('#menub').onclick = showMenu; $('#lesb').onclick = function () { GXST.picker(); }; $('#helpb').onclick = showRules; $('#plb').onclick = showScoreNow; $('#undob').onclick = doUndo;

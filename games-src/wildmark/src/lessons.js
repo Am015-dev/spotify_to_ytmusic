@@ -42,16 +42,16 @@
     newGame({ np: 1, humans: 1, seed: sp0.seed || 5, turns: 20 });
     G.seats[0].env = sp0.env; G.seats[0].acorns = sp0.acorns || 0;
     G.market.tiles = sp0.tiles.map(function (t) { return tile(t[0], t[1]); }); G.market.toks = sp0.toks.slice();
-    UI.undo = null; UI.ghost = null; UI.free = null; UI.wipe = null; UI.acornMenu = false; UI.view = 0;
+    UI.undo = null; UI.ghost = null; UI.free = null; UI.wipe = null; UI.acornMenu = false; UI.view = 0; UI.lesson = sp0;
     try { fitView(true); } catch (e) { } render(); step();
   }
   var lessons = [
     { id: 'pair', title: 'Take and settle', par: 3,
       rule: 'A turn: take one column (tile + animal), place the tile, then settle the animal on a tile showing it.',
-      goal: 'Score a bear pair: two bears side by side.',
+      goal: 'Most points wins. Pick a column to make a bear pair.',
       setup: function () {
         var e = { '0,0': sp(['bear', 'elk'], 'bear', ['forest', 'peak']), '0,1': sp(['salmon', 'hawk'], null, ['meadow', 'marsh']), '1,0': sp(['bear', 'fox'], null, ['forest', 'meadow']) };
-        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['elk', 'salmon', 'bear', 'fox'] }); },
+        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['elk', 'salmon', 'bear', 'fox'], need: 'bear', cannot: 'cannot make a bear pair' }); },
       success: function () { return WM.score(me().env, 0).ani.bear >= 4; },
       fail: function () { return turnOver() ? 'No pair. Only the bear animal makes a bear pair: take its column and settle it next to the other bear.' : false; },
       hints: ['Which column carries a bear animal? The bear needs a neighbour.', { say: 'Take the third column, place its tile, then tap the glowing bear spot.', target: guide(2) }],
@@ -61,7 +61,7 @@
       goal: 'Settle the fox and earn an acorn.',
       setup: function () {
         var e = { '0,0': sp(['fox', 'elk'], null, ['forest', 'peak']), '1,0': key('river', 'fox'), '0,1': sp(['bear', 'hawk'], null, ['meadow', 'marsh']) };
-        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'bear']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['bear', 'salmon']]], toks: ['elk', 'fox', 'bear', 'salmon'] }); },
+        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'bear']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['bear', 'salmon']]], toks: ['elk', 'fox', 'bear', 'salmon'], need: 'fox', cannot: 'cannot earn this acorn' }); },
       success: function () { return me().acorns >= 1; },
       fail: function () { return turnOver() ? 'No acorn. The fox sat on an ordinary tile; only the gold-rimmed one-land keystone pays one.' : false; },
       hints: ['Two tiles show a fox. One has a gold rim.', { say: 'Take the fox, place a tile, settle it on the gold-rimmed river keystone.', target: guide(1) }],
@@ -102,7 +102,7 @@
       setup: function () {
         var e = { '0,0': sp(['bear', 'elk'], 'bear'), '1,0': sp(['bear', 'hawk'], 'bear', ['forest', 'meadow']), '2,0': sp(['bear', 'fox'], null, ['peak', 'marsh']), '2,1': sp(['salmon', 'elk'], null, ['river', 'forest']),
           '3,1': sp(['bear', 'elk'], 'bear', ['meadow', 'river']), '3,2': sp(['bear', 'salmon'], null, ['marsh', 'forest']) };
-        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['bear', 'salmon', 'hawk', 'elk'] }); },
+        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['bear', 'salmon', 'hawk', 'elk'], need: 'bear', cannot: 'cannot make a bear pair' }); },
       success: function () { return WM.score(me().env, 0).ani.bear >= 11; },
       fail: function () { var b = WM.score(me().env, 0).ani.bear; return turnOver() ? 'Bears scored ' + b + '. A trio of bears scores nothing: join the lone bear, never the pair.' : false; },
       hints: ['A pair is already there. Which empty bear spot does NOT touch it?', { say: 'Settle the bear by the lone bear on the right, away from the pair.', target: function () { return G.stage === 'tok' ? $('#map [data-c="3,2"]') || $('#map .tgt') : guide(0)(); } }],
@@ -112,7 +112,7 @@
       goal: 'Score 5 points from hawks.',
       setup: function () {
         var e = { '0,0': sp(['hawk', 'elk'], 'hawk'), '1,0': sp(['hawk', 'bear'], null, ['forest', 'meadow']), '0,1': sp(['fox', 'salmon'], null, ['meadow', 'marsh']), '0,2': sp(['elk', 'bear'], null, ['river', 'peak']), '0,3': sp(['hawk', 'fox'], null, ['marsh', 'river']) };
-        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'elk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['bear', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['hawk', 'salmon', 'elk', 'fox'] }); },
+        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'elk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['bear', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['hawk', 'salmon', 'elk', 'fox'], need: 'hawk', cannot: 'scores no hawk points' }); },
       success: function () { return WM.score(me().env, 0).ani.hawk >= 5; },
       fail: function () { var h = WM.score(me().env, 0).ani.hawk; return turnOver() ? 'Hawks scored ' + h + '. Two hawks touching each other score nothing: keep every hawk alone.' : false; },
       hints: ['Two empty hawk spots. One touches the hawk you have.', { say: 'Settle the hawk on the far spot, touching no hawk.', target: function () { return G.stage === 'tok' ? $('#map [data-c="0,3"]') || $('#map .tgt') : guide(0)(); } }],
@@ -122,7 +122,7 @@
       goal: 'Score 3 points from your fox.',
       setup: function () {
         var e = { '0,0': sp(['fox', 'elk'], null, ['forest', 'peak']), '1,0': sp(['bear', 'hawk'], 'bear', ['forest', 'meadow']), '0,1': sp(['elk', 'fox'], 'elk', ['meadow', 'marsh']), '-1,1': sp(['salmon', 'bear'], 'salmon', ['river', 'forest']), '2,0': sp(['fox', 'hawk'], null, ['peak', 'river']) };
-        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'bear']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['bear', 'salmon']]], toks: ['salmon', 'elk', 'fox', 'hawk'] }); },
+        stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'bear']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['bear', 'salmon']]], toks: ['salmon', 'elk', 'fox', 'hawk'], need: 'fox', cannot: 'scores no fox points' }); },
       success: function () { return WM.score(me().env, 0).ani.fox >= 3; },
       fail: function () { var f = WM.score(me().env, 0).ani.fox; return turnOver() ? 'The fox scored ' + f + '. It counts each different animal beside it: sit it where bear, elk and salmon meet.' : false; },
       hints: ['Two fox spots. Which one has more different animals around it?', { say: 'Settle the fox on the left spot, among bear, elk and salmon.', target: function () { return G.stage === 'tok' ? $('#map [data-c="0,0"]') || $('#map .tgt') : guide(2)(); } }],
@@ -139,7 +139,7 @@
     window.addEventListener('gxst', function (ev) {
       var t = ev.detail && ev.detail.type;
       if ((t === 'start' || t === 'retry') && L.on) setTimeout(function () { try { fitView(true); } catch (e) { } }, 60);
-      if (t === 'close' && L.on) { L.on = false; UI.fast = false; window.ANIM = true; try { GXH.setEnabled(true); } catch (e) { } UI.mode = 'quick'; try { G = null; UI.mode = 'title'; showTitle(); } catch (e) { } }
+      if (t === 'close' && L.on) { L.on = false; UI.lesson = null; UI.fast = false; window.ANIM = true; try { GXH.setEnabled(true); } catch (e) { } UI.mode = 'quick'; try { G = null; UI.mode = 'title'; showTitle(); } catch (e) { } }
     });
     var m = /[?&]lesson=([\w-]+)/.exec(location.search);
     if (m) { try { GXT.markDone('wildmark'); } catch (e) { } setTimeout(function () { GXST.start(m[1]); }, 400); }

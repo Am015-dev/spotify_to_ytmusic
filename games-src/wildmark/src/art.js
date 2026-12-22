@@ -43,7 +43,7 @@ function terCol(t) { return (phoneUI() ? TER_BAND : WM.TER_COL)[t]; }
 function tokenSvg(a, x, y, r, extra) {
   var col = a === 'acorn' ? '#b5803f' : WM.ANI_COL[a], st = 'tok-' + a, lbl = extra && extra.indexOf(' lbl') >= 0, slot = extra && extra.indexOf(' slot') >= 0;
   if (FACE[a] && !(extra && extra.indexOf(' plate') >= 0))
-    return '<g class="tk face' + (extra || '') + '" transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')"><circle r="' + (r * 0.95).toFixed(2) + '" fill="' + FACE_TINT[a] + '" stroke="' + FACE_RING[a] + '" stroke-width="' + (r * 0.1).toFixed(2) + '"/><g transform="scale(' + (r * 0.0172).toFixed(4) + ')">' + FACE[a] + '</g></g>';
+    return '<g class="tk face' + (extra || '') + '" transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')">' + (extra && extra.indexOf(' sm') >= 0 ? '' : '<circle cy="' + (r * 0.14).toFixed(2) + '" r="' + (r * 0.99).toFixed(2) + '" fill="' + FACE_RING[a] + '"/>') + '<circle r="' + (r * 0.95).toFixed(2) + '" fill="' + FACE_TINT[a] + '" stroke="' + FACE_RING[a] + '" stroke-width="' + (r * 0.1).toFixed(2) + '"/><g transform="scale(' + (r * 0.0172).toFixed(4) + ')">' + FACE[a] + '</g></g>';
   var s = '<g class="tk' + (extra || '') + '" transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')">';
   if (lbl) s += '<circle r="' + (r * 1.1).toFixed(1) + '" fill="#161d18" stroke="#f6efdc" stroke-width="' + (r * 0.1).toFixed(1) + '"/>';   // READ pass: solid backing ring so a token never melts into a busy tile
   s += '<circle r="' + r + '" fill="#f6efdc" stroke="' + col + '" stroke-width="' + (r * (lbl ? 0.2 : 0.16)).toFixed(2) + '"/>';

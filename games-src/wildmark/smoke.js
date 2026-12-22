@@ -4,6 +4,7 @@ const { chromium } = require('playwright');
 const EXE = require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
 // one human turn with real taps. smart = follow the normal computer's plan (pair, spot, rotation, token), else the first legal choice
 async function humanTurn(p, tap, smart) {
+  for (let k = 0; k < 40 && await p.evaluate(() => !!(window.G && !G.over && (G.seats[G.cur].ai || UI.aiRun))); k++) { if (await p.evaluate(() => !!UI.aiHold)) await tap('#goon span'); await p.waitForTimeout(250); }
   await p.waitForFunction(() => window.G && !G.over && !G.seats[G.cur].ai && G.stage === 'pick' && document.querySelector('#mk .mt:not([disabled])') && document.getElementById('pass').hidden, null, { timeout: 30000 });
   const plan = smart ? await p.evaluate(() => { const g = WM.clone(G); g.seats[g.cur].acorns = 0; return WM.AI.plan(g, 'normal'); }) : null;
   await tap(plan ? `#mk .mt[data-i="${plan.pick.i}"]` : '#mk .mt:not([disabled])'); await p.waitForSelector('#map .spot');

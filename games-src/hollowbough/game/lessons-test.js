@@ -32,6 +32,7 @@ async function run(b, W, H) {
   const resolve = async s => s.startsWith('hand:') || s.startsWith('mead:') ? p.evaluate(s => { const hand = s[0] === 'h', k = s.slice(5), ids = hand ? G.players[0].hand : G.meadow, id = ids.find(i => i >= 0 && HB.cardKey(i) === k); return id == null ? null : '[data-t="p:' + (hand ? 'hand' : 'meadow') + ':' + id + '"]'; }, s) : '[data-t="' + s + '"]';
   const where = sel => p.evaluate(sel => { const e = [...document.querySelectorAll(sel)].find(e => { const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8; }); if (!e) return null; e.scrollIntoView && e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y); return { x, y, ok: !!u && (u === e || e.contains(u) || u.contains(e)), by: u && (u.id || u.className) }; }, sel);
   const tapSel = async raw => {
+    if (await p.$('#rivalhold')) { await p.touchscreen.tap(200, 300); await tick(p, 600); }   // the rival's move waits for a tap anywhere
     if (raw.startsWith('opt:')) { raw = raw.slice(4); if (!(await where(raw))) return false; }
     const sel = raw[0] === '[' || raw[0] === '.' || raw[0] === '#' ? raw : await resolve(raw); if (!sel) { note('no target for ' + raw); return false; }
     let pt = await where(sel); for (let k = 0; k < 6 && !pt; k++) { await tick(p, 400); pt = await where(sel); }

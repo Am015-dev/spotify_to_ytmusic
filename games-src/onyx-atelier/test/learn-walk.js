@@ -10,6 +10,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
   for (const sz of SIZES) {
     const [w, h] = sz.split('x').map(Number);
     const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: w < 600 });
+    const NEXT = w < h && w < 1000 ? '#lsnbtn' : '#coach [data-tnext]';   // phone: the lesson's button is in the top bar
     const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(FILE); await p.waitForTimeout(500);
     await p.evaluate(() => { window.AIDELAY = 0; document.getElementById('title').hidden = true; OTUT.start(); });
@@ -19,7 +20,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
     const over = (a, c) => a && c && a.l < c.r && a.r > c.l && a.t < c.b && a.b > c.t;
     // panels: the guide must never sit on Rules, Menu or Log, and the close button must take the tap
     await p.evaluate(() => OTUT.next()); await p.waitForTimeout(300);   // lesson 2 (board lesson, guide up)
-    for (const btn of ['#rulesbtn', '#menubtn', '#logbtn']) {
+    for (const btn of (NEXT === '#lsnbtn' ? ['#menubtn', '#logbtn'] : ['#rulesbtn', '#menubtn', '#logbtn'])) {   // phone lesson: Rules is inside Menu
       await p.click(btn); await p.waitForTimeout(250);
       const m = await geo('.modal'), tw = await twin();
       if (!m) { bad(sz + ' ' + btn + ' opened no panel'); continue; }
@@ -38,7 +39,8 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
       if (st.gn !== lastN) { lastN = st.gn; tries = 0; }
       if (++tries > 60) { bad(sz + ' stuck on lesson ' + (st.step + 1) + ' ' + st.key); break; }
       if (st.turn !== 0 || st.busy) { await p.waitForTimeout(150); continue; }
-      if (st.over) { await p.click('#coach [data-tnext]'); await p.waitForTimeout(200); continue; }
+      if (st.over) { await p.click(NEXT); await p.waitForTimeout(200); continue; }
+      if (NEXT === '#lsnbtn') { const cut = await p.evaluate(() => { const e = document.querySelector('#logbtn'); return e.scrollHeight > e.clientHeight + 1 ? e.textContent : ''; }); if (cut) bad(sz + ' lesson ' + (st.step + 1) + ' top bar text clipped: ' + cut); }
       const tg = st.t && await geo(st.t);
       if (tg && st.info) { const tw = await twin(); if (over(tg, tw)) bad(sz + ' lesson ' + (st.step + 1) + ' guide covers what it explains'); }
       if (st.t && !tg) bad(sz + ' lesson ' + (st.step + 1) + ' rings hidden ' + st.t);
@@ -53,9 +55,9 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
         const closed = await p.evaluate(() => { if (document.querySelector('.modal,#sheet')) { OA_TEST.closeSheet(); return true; } const m = OA_TEST.AI.hint(OA_TEST.U.G)[0]; if (m) OA_TEST.act(m); return !!m; });
         await p.waitForTimeout(80); if (closed) continue;
       }
-      const nb = await geo('#coach [data-tnext]');
+      const nb = await geo(NEXT);
       if (!nb) { await p.evaluate(() => OA_TEST.closeSheet()); await p.waitForTimeout(150); continue; }
-      const lbl = await p.textContent('#coach [data-tnext]'); if (/Skip/.test(lbl)) skips.push(st.key);
+      const lbl = await p.textContent(NEXT); if (/Skip/.test(lbl)) skips.push(st.key);
       await p.mouse.click(nb.x, nb.y); await p.waitForTimeout(250);
     }
     const n = await p.evaluate(() => OTUT.steps.length);
