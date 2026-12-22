@@ -59,7 +59,7 @@ async function run(b, W, H) {
       const t0 = await p.evaluate(() => [...document.querySelectorAll('#map .hx, .pocket, #endB')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 4) return false; const u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return u && u.closest && u.closest('.gxst-card'); }).length);
       if (t0) note(t0 + ' board items under the lesson card');
       await p.evaluate(() => GX.show('rulesd')); await tick(p, 400);
-      if (!(await p.evaluate(() => !!document.querySelector('.gx-drawer.open, .gx-drawer[open], [data-gx="rulesd"][aria-expanded="true"]') || !!document.querySelector('.gx-drawer')))) note('Rules did not open mid-lesson');
+      if (!(await p.evaluate(() => !!document.querySelector('#gxr:not([hidden]) h2')))) note('Rules did not open mid-lesson');
       await p.keyboard.press('Escape'); await p.evaluate(() => { try { GX.close(); } catch (e) { } }); await tick(p, 300);
       if (phone && (await p.$('.gxst-chip'))) await tapSel('.gxst-chip');
       await tapSel('.gxst-bulb'); await tapSel('.gxst-bulb'); await tick(p, 600); s = await st();
