@@ -30,6 +30,12 @@ var TT_BOXART = (function () {
     stage: P('8 88C8 40 92 40 92 88h-14c0-30-56-30-56 0', '#e5d5b2') + P('50 52c24 0 42 10 42 36h-14c0-16-12-24-28-24', '#c6b795') + P('28 88c0-20 44-20 44 0', '#b87436') + column(38, 28, 22, 7) + column(50, 28, 22, 7) + column(62, 28, 22, 7) + P('28 22h44v7h-44', '#fff3dc'),
     rite: O(50, 60, 24, '#8f979f') + P('50 36a24 24 0 0 1 0 48', '#6d757d') + P('50 20c12 14 12 26 0 34-12-8-12-20 0-34', '#f2a92c') + P('50 30c6 8 6 15 0 20-6-5-6-12 0-20', '#fff6dc'),
     siege: P('16 70h64v8h-64', '#7a4318') + O(30, 82, 9, '#5a3010') + O(66, 82, 9, '#5a3010') + P('34 70l12-38 7 2-10 36', '#9a5b26') + L('36 66l38-42', '#b87436', 6) + O(76, 22, 9, '#6d757d'),
+    crown: P('16 70L12 32l20 16 18-28 18 28 20-16-4 38', '#f2c230') + P('50 20l18 28 20-16-4 38H50', '#c9962e') + P('16 74h68v12H16', '#a87412') + O(12, 30, 5, '#ffdc6e') + O(50, 18, 6, '#ffdc6e') + O(88, 30, 5, '#ffdc6e') + O(50, 60, 6, '#b0322a'),
+    echo: O(30, 52, 13, '#463a66') + O(30, 52, 8, '#fff3dc') + L('50 34c10 10 10 26 0 36M62 24c17 16 17 40 0 56M74 14c25 22 25 54 0 76', '#ffd968', 5),
+    expo: P('10 88V56l20-14v14l20-14v14l20-14v14l20-14v46', '#efe4cc') + P('50 56l20-14v14l20-14v46H50', '#c6b795') + P('10 88h80v6H10', '#a87c34') + L('24 40V16M50 40V10M76 40V16', '#7a4318', 3) + P('24 16h16l-5 6 5 6H24', '#2f74c0') + P('50 10h16l-5 6 5 6H50', '#c9372c') + P('76 16h14l-5 6 5 6H76', '#2f7d4a') + P('42 70h16v18H42', '#7a4318'),
+    torch: P('30 92V74h40v18', '#c6b795') + P('50 74h20v18H50', '#a08f6c') + P('38 74l4-34h16l4 34', '#4f9a80') + P('50 40h8l4 34H50', '#357560') + P('58 44l14-22 6 4-14 24', '#4f9a80') + O(50, 32, 9, '#5fae92') + P('40 26l4-8 6 6 6-6 4 8', '#ffd968') + P('68 22l10-2 2 7-11 0', '#b98416') + P('74 4c8 8 6 16-1 18-6-3-6-10 1-18', '#f2a92c') + P('74 10c4 5 3 9 0 11-3-2-3-6 0-11', '#fff6dc'),
+    tombb: P('50 14l40 74H10', '#f0d9a0') + P('50 14l40 74H50', '#c79a4e') + P('50 14l8 15H42', '#ffd23f') + P('24 88l8-14h10l-6 14', '#8a5a2b') + L('26 60h20M20 72h28M34 46h12', '#b08a4a', 2) + O(82, 22, 8, '#fff3dc'),
+    archb: P('24 90V40h52v50', '#d9c7a0') + P('50 40h26v50H50', '#b39d74') + P('18 40l32-24 32 24', '#2f7d4a') + P('50 16l32 24H50', '#1e5a34') + P('30 50h8v34h-8M46 50h8v34h-8M62 50h8v34h-8', '#7a4318') + L('30 60h8M30 72h8M46 60h8M46 72h8M62 60h8M62 72h8', '#fff3dc', 3) + P('16 88h68v6H16', '#8f979f'),
     // the Assembly
     speech: P('26 88V52h48v36', '#e5d5b2') + P('50 52h24v36H50', '#c6b795') + P('20 44h60v10h-60', '#fff3dc') + P('20 88h60v6h-60', '#a87c34') + O(50, 24, 11, '#e9b48c') + P('32 44c0-14 36-14 36 0', '#7b4aa8') + P('50 34c10 0 18 3 18 10H50', '#59317f') + L('74 16l8-6M78 24h10M74 32l8 5', '#ffd968', 4),
     hood: P('18 92c0-26 12-34 32-34s32 8 32 34', '#2c2440') + P('50 58c20 0 32 8 32 34H50', '#1b1530') + P('26 60C22 24 36 12 50 12s28 12 24 48c-14 8-34 8-48 0', '#463a66') + P('50 12c14 0 28 12 24 48-7 4-15 6-24 6', '#322850') + P('36 34c0-14 28-14 28 0v14c-6 8-22 8-28 0', '#120d20') + O(44, 40, 3, '#ffd968') + O(56, 40, 3, '#ffd968'),
@@ -61,13 +67,15 @@ var TT_BOXART = (function () {
   // the sign of a god family: a seven-sided medal with its thing on it
   var SIGN = { learn: 'archivist', trade: 'gold', civic: 'fair', works: 'mender', war: 'spear' };
   function medal(c, body) { return svg(100, 100, '<path d="M50 3l37 18 9 40-25 33H29L4 61l9-40z" fill="' + c[0] + '" stroke="#fff3d2" stroke-width="5" stroke-linejoin="round"/>' + O(50, 52, 30, c[1] + '88') + '<g transform="translate(20 20) scale(.6)">' + body + '</g>'); }
-  var PLOT = { claim: 'deed', squeeze: 'fist', civic: 'seal', market: 'stall', silence: 'hush', rising: 'siege', back: 'gate', raid: 'crate', manoeuvre: 'chess', spies: 'eye', upheaval: 'tumble', skim: 'purse', foreclose: 'notice', swap: 'trade', inside: 'scroll', wreck: 'ball', echo: 'eye' };
+  var PLOT = { claim: 'deed', squeeze: 'fist', civic: 'seal', market: 'stall', silence: 'hush', rising: 'siege', back: 'gate', raid: 'crate', manoeuvre: 'chess', spies: 'eye', upheaval: 'tumble', skim: 'purse', foreclose: 'notice', swap: 'trade', inside: 'scroll', wreck: 'ball', echo: 'echo' };
   var DARK = ['#37304f', '#8a7cb8'], SEN = ['#7a3f8f', '#d3a8e6'];
   var CACHE = {};
   function make(s) {
     var k = s.slice(2), g = window.TT && TT.BYID[s], f;
     if (s === 'd-door') return tile(FC.door, T.door);
     if (s.slice(0, 2) === 'p-') return tile(DARK, T[PLOT[k]]); if (s === 'plotback') return tile(DARK, T.hood); if (s === 'c-plot') return tile(DARK, T.hood); if (s.slice(0, 2) === 'c-') return tile(SEN, T.speech);
+    if (s.slice(0, 2) === 'l-') return g && tile({ purple: SEN, yellow: FC.trade, blue: FC.civic, grey: FC.works, brown: ['#7a4a22', '#d79a5c'] }[g.col], T.crown);
+    if (s === 'w-worldfair') return wide(T.expo); if (s === 'w-torch') return wide(T.torch); if (s === 'w-sky-tomb-b') return wide(T.tombb); if (s === 'w-archive-of-dust-b') return wide(T.archb);
     if (s === 'w-plothouse') return wide(T.house); if (s === 'w-council') return wide(T.isle); if (s === 't-purse') return disc(T.purse); if (s === 't-net') return disc(T.net);
     if (s.slice(0, 2) === 'd-') return g && tile(FC[g.fam], T[k]);
     if (s.slice(0, 2) === 's-') return tile(FC[k], T.temple(FC[k]));

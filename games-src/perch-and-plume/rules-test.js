@@ -57,9 +57,11 @@ function play(G, maxSteps = 4000) {
   if (!kp.hand.length) kp.hand.push(K.deck.shift());
   const ks = K.cur, before = PP.foodN(kp);
   PP.performMove(K, { t: 'act', a: 'food' }, ks);
-  ok(K.q && K.q.h === 'bonus', 'bonus space offers the trade');
+  ok(K.q && K.q.h === 'die', 'the die comes before the trade');
+  PP.performMove(K, PP.validMoves(K, ks)[0], ks);
+  ok(K.q && K.q.h === 'bonus', 'bonus space offers the trade after the gain');
   PP.performMove(K, { t: 'bonus', yes: true, i: 0 }, ks);
-  ok(K.q && K.q.h === 'die' && K.q.d.n === 2, 'trade gives one more die (n=' + (K.q && K.q.d.n) + ')');
+  ok(K.q && K.q.h === 'die' && K.q.d.n === 1, 'trade gives one more die (n=' + (K.q && K.q.d.n) + ')');
   // playing in column 1 costs an egg
   const P2 = PP.newGame({ seats: seats(2, 'normal'), seed: 9 });
   while (P2.q && P2.q.h === 'setup') PP.performMove(P2, AI.setup(P2, P2.q.seat), P2.q.seat);

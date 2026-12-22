@@ -104,3 +104,8 @@ Tests: `rules-test-x.js` (one per rule and per tile, then computer games). Whole
 - **Tile auction**: points bid are taken off at once and shown in the final table.
 - **Strait** and **Western Coast** maps (`src/maps-x.js`, network checked line by line on the publisher's flat board pictures). Without salt the salt cities make tools (A), wine (B), cloth (C), brick (D).
 - Simulation, 22 Dec: random play against Normal with salt, both tile boxes and the Strait map: 0 of 40. Rounds / points for two players: salt 30 / 119, forum 28 / 116 (plain 30 / 118). With all switches off five test games are move for move the same as before.
+- **Partners** (2018): solo cards (`venus`) and team play (`team`, 4 or 6 seats) are two switches; data in `src/cards-x.js`. The list of the 30 team market cards is not public; the printed totals leave one reading (42 sale cards = 30 + 4 + 8,
+  60 starting cards = 6 x (8 + 7 - 5)): Censors become Wardens, the two-in-one cards are worth 1, not 2. Readings of the book: an Envoy that copies a Scholar repeats the card played before the Envoy; a Courier may answer a Courier.
+  Not in: the reverse of the card display with other extra costs (printed costs not public).
+- **Archipelago, Two Seas** (one cart crossing, a double sea lane), **Two Seas east side** (22 cities, for 2 and 3) and **Copper Island** maps.
+- Team turns wait in `G.tt.q` (who does what next), `G.act` is the seat that acts now, `G.cur` stays with the seat whose turn it is.

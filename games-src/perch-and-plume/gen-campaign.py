@@ -12,7 +12,7 @@ cast = {
  "barnaby": {"name": "Lord Barnaby Quill", "portrait": "portrait-barnaby.webp", "emoji": "🧐", "color": "#7a5a32"},
  "flock": {"name": "Rival Flock", "portrait": "portrait-corvin.webp", "emoji": "🐦", "color": "#3f4a5a"}}
 # how well the rivals play, [Easy, Medium, Hard]: 0 loose, 1 easy, 2 normal, 3 hard, parts of a step by chance (src/ai.js)
-SK = {"c1": [.1, .5, 1], "c2": [0, .2, .8], "n1": [.2, .5, 1.1], "n2": [.1, .35, .9], "c3": [.25, .55, 1.1], "c4": [.2, .3, 1], "c5": [.1, .22, .6], "c6": [.2, .6, 1.15], "n3": [.35, .65, 1.35],
+SK = {"c1": [.25, .55, 1], "c2": [0, .2, .8], "n1": [.2, .5, 1.1], "n2": [.2, .35, .9], "c3": [.25, .55, 1.1], "c4": [.2, .3, 1], "c5": [.1, .22, .6], "c6": [.2, .6, 1.15], "n3": [.35, .65, 1.35],
       "c7": [.3, .6, 1.5], "c8": [.3, .7, 1.4], "c9": ["easy", "normal", "hard"], "n4": [.35, .6, 1.5], "n5": [.6, 1.15, 2], "c10": [.3, .65, 1.6]}
 W = {"type": "win", "value": None, "text": "Win the year."}
 sc = lambda v: {"text": "Score %d or more" % v, "test": {"k": "score", "op": ">=", "v": v}}

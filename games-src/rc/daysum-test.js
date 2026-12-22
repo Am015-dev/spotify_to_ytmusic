@@ -1,7 +1,7 @@
 // The day summary must add up: start + every named cause = end, for food, dry food, wood and fur, and no cause may be missing.
 // node daysum-test.js   (several computer-only games, no page)
 const fs=require('fs'),vm=require('vm');const DIR=__dirname+'/';
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','moves.js','ai.js','story.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ai.js','story.js'];
 const src='const esc=s=>String(s),$=()=>null;'+files.map(f=>fs.readFileSync(DIR+f,'utf8')).join('\n')+'\n;globalThis.__={get G(){return G},newGame,setSeed,aiPlanBest,startActions,planOpen,answer,aiChoose,UI,dayChanges,resWhy,beatState};';
 let days=0,bad=0;
 for(let seed=1;seed<=6;seed++){const ctx={console,Math,JSON,Date,setTimeout:()=>0,clearTimeout(){},localStorage:{getItem(){return null},setItem(){},removeItem(){}},refresh(){},render(){},performance:{now:()=>Date.now()},document:{querySelector(){return null},addEventListener(){}}};

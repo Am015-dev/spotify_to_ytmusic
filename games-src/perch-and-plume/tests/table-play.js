@@ -1,4 +1,5 @@
 // A whole game by real taps on the real things (no engine calls), to the result page; what to do is the computer's own choice, how is a finger.
+// BOX=x1,x2 in front puts those boxes into the game (touched on the setup page, any player number).
 //   node tests/table-play.js [pc|ph|sm|xs|fh] [first|full|three|solo|hot|stop1..stop15] [outdir for pictures] [speed, 1 = real, default 12]
 // After every step: no page error, nothing dead, nothing over the thing I touch, my mat / hand / line / things stay where they are, the hand keeps its order.
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
@@ -28,7 +29,7 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
     const n = +what.slice(4); await p.evaluate(n => { const ch = {}; CAMPAIGN.chapters.slice(0, n - 1).forEach(q => { ch[q.id] = { beaten: true, stars: 2, tries: 1, losses: 0 }; }); localStorage.setItem('gns-campaign-perch-and-plume', JSON.stringify({ v: 1, road: 1, level: 'easy', ch, unlocked: [], last: null })); GXC.load(); }, n);
     await tap('[data-t="story"]'); await p.waitForTimeout(500); await shot('map'); await tap('.gxj-call .gxj-go'); await p.waitForTimeout(400); await shot('card'); await tap('.gxj-row .gxj-go'); await read('before');
   }
-  else { await tap('[data-t="quick"]'); await p.waitForTimeout(150); if (what !== 'full') await tap(`[data-n="${what === 'solo' ? 1 : what === 'three' ? 3 : 2}"]`); if (what === 'hot') await tap('[data-k="1:human"]'); await shot('setup'); await tap('[data-go]'); await p.waitForTimeout(250); await shot('keep'); }
+  else { await tap('[data-t="quick"]'); await p.waitForTimeout(150); if (what !== 'full') await tap(`[data-n="${what === 'solo' ? 1 : what === 'three' ? 3 : 2}"]`); if (what === 'hot') await tap('[data-k="1:human"]'); for (const x of (process.env.BOX || '').split(',').filter(Boolean)) await tap(`[data-box="${x}"]`); await shot('setup'); await tap('[data-go]'); await p.waitForTimeout(250); await shot('keep'); }
   let base = null, order = null, view = null, stuck = 0, last = '', done = false;
   while (Date.now() - t0 < LIMIT) {
     const st = await p.evaluate(() => {
@@ -42,6 +43,11 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
       const J = x => `[data-m='${JSON.stringify(x)}']`, x = UI.sel, S = (s, n) => Object.assign(o, { k: 'tap', s, n });
       if (UI.gsDie != null) return S(`#line ${J({ t: 'die', i: UI.gsDie, f: m.f || 'grub' })}`, 'either');
       if (m.t === 'act') { const r = ACTS.indexOf(m.a); return x && x.k === 'row' && x.h === r ? S('#line [data-a="go"]', 'row' + r) : S(`#mat .mhd[data-h="${r}"]`, 'idle'); }
+      if (m.t === 'play' && m.over != null) { const id = G.pl[UI.view].hand[m.i]; if (!x || x.id !== id) return S(`#hand .bird[data-id="${id}"]`, 'idle'); if (x.h !== m.h || x.over !== m.over) return S(`#mat .pc[data-h="${m.h}"][data-c="${m.over}"]`, 'card'); return S('#line [data-a="go"]', 'cardover'); }
+      if (m.t === 'x') { const q = G.q.d.opts[m.n], n = 'x-' + (G.q.d.id || 'x') + '-' + (q.no ? 'no' : Object.keys(q).join(''));
+        if (q.d != null) return S(`#fdr .die[data-p="${[0, 1, 2, 3, 4].find(i => UI.dice[i] && dieAt(i) === q.d)}"]`, n);
+        if (q.h != null && q.c != null) return S(`#mat .pc[data-h="${q.h}"][data-c="${q.c}"]`, n); if (q.id && q.y != null) return S(`#shop .bird[data-i="${q.y}"]`, n); if (q.i != null) return S(`#hand .bird[data-id="${q.id}"]`, n);
+        const s = q.id || q.b ? '#pick ' + J(m) : '#line ' + J(m); return S(document.querySelector(s) ? s : [...document.querySelectorAll('#line .mv,#line button')].some(Boolean) ? '#line button' : s, n); }
       if (m.t === 'play') { const id = G.pl[UI.view].hand[m.i]; if (!x || x.id !== id) return S(`#hand .bird[data-id="${id}"]`, 'idle'); if (x.h !== m.h) return S(`#mat .cell[data-h="${m.h}"][data-c="${G.pl[UI.view].board[m.h].length}"]>*`, 'card'); return S('#line [data-a="go"]', 'cardgo'); }
       if (m.t === 'die') return S(`#fdr .die[data-p="${[0, 1, 2, 3, 4].find(i => UI.dice[i] && dieAt(i) === m.i)}"]`, 'die');
       if (m.t === 'tray') return S(`#shop .bird[data-i="${m.i}"]`, 'draw'); if (m.t === 'deck') return S('#shop .deck', 'draw');

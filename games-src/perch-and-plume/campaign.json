@@ -87,8 +87,8 @@
     "aiStyle": "standard",
     "taste": null,
     "skill": [
-     0.1,
-     0.5,
+     0.25,
+     0.55,
      1
     ]
    },
@@ -299,7 +299,7 @@
     "aiStyle": "goals",
     "taste": "goals",
     "skill": [
-     0.1,
+     0.2,
      0.35,
      0.9
     ]

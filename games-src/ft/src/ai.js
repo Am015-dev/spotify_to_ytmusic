@@ -9,24 +9,40 @@ function aiEase(p){const L=LVL[p.lv]||LVL.normal;if(!L.ease)return 0;const d=aiL
 // every legal outcome of picking up tile s: {s,e,c,n,path}
 function outcomes(s,cap){const t=G.board[s];const hand=t.m.slice();const saved=t.m;t.m=[];const hc=handCounts(hand);const L=hand.length;const res={};let nodes=0;
   const path=[s];const visits={};
-  const rec=(at,prev,left)=>{if(nodes++>cap)return;for(const nx of ADJ(at)){if(nx===prev)continue;path.push(nx);
+  const rec=(at,prev,left)=>{if(nodes++>cap)return;for(const nx of left===1?lastTiles(at,prev):ADJ(at)){if(nx===prev&&left>1)continue;path.push(nx);
       if(left===1){const had=G.board[nx].m;for(const c in hc){const pre=had.filter(x=>x===c).length;const extra=Math.min(visits[nx]||0,hc[c]-1);if(pre||extra){const n=pre+extra+1;const key=nx+c;if(!res[key]||res[key].n<n)res[key]={s,e:nx,c,n,path:path.slice()}}}}
       else{visits[nx]=(visits[nx]||0)+1;rec(nx,at,left-1);visits[nx]--}path.pop()}};
   rec(s,-1,L);t.m=saved;return Object.values(res)}
 function goodsGain(p,cards){const base=goodsBest(p);const q=Object.assign({},p,{res:p.res.concat(cards.filter(r=>r!=='fakir')),fk:p.fk+cards.filter(r=>r==='fakir').length});return goodsBest(q)-base+cards.filter(r=>r==='fakir').length*1.2}
 function djValue(p,k){const d=DJ[k];let v=d.vp;const left=Math.max(1,12-G.round*1.2);
-  if(d.cost)v+=Math.min(6,left*.6);if(k==='nakhla')v+=G.board.filter(t=>owner(t)===p.i).reduce((a,t)=>a+t.palm*2,0)+2;if(k==='wazira')v+=p.vz*2+2;if(k==='hikma')v+=p.el*2+2;if(k==='zarifa')v+=Math.floor(p.fk/2)*3;if(k==='majlis')v+=DJN.majlis*(p.dj.length+1);
-  if(['harith','qasra','khanjar','tariq','amir'].includes(k))v+=left*.8;return v}
+  if(d.cost)v+=Math.min(6,left*.6);if(k==='nakhla')v+=G.board.filter(t=>owner(t)===p.i).reduce((a,t)=>a+t.palm*2,0)+2;if(k==='wazira')v+=p.vz*2+2;if(k==='hikma')v+=p.el*2+2;if(k==='zarifa')v+=Math.floor(p.fk/2)*3;if(k==='majlis')v+=DJN.majlis*(p.dj.length+1);if(k==='hafiz')v-=2;   // nine points, but the power only wards
+  if(['harith','qasra','khanjar','tariq','amir','dafa','amani'].includes(k))v+=left*.8;return v}
 function bestSummon(p){let b=null,bv=-1e9;for(const k of G.djRow)for(const pay of summonPays(p)){const cost=pay.el*2+pay.fk*1.5;const v=djValue(p,k)-cost;if(v>bv){bv=v;b={k,pay}}}return {b,v:bv}}
 function vizierValue(p,n){const others=G.pl.filter(q=>q.i!==p.i);let v=n*(hasDj(p,'wazira')?DJN.wazira:1);for(const q of others){const before=q.vz<p.vz,after=q.vz<p.vz+n;if(!before&&after)v+=10*(G.round>3?1:.7);else if(!after&&q.vz-p.vz<=n+2)v+=2}return v}
 function killValue(p,n,tile){let best=0;for(const q of G.pl){if(q.i===p.i||hasDj(q,'sadim'))continue;if(q.vz){const leader=G.pl.every(x=>x.vz<=q.vz);best=Math.max(best,leader?6:2)}if(q.el)best=Math.max(best,3+(q.el>=2?1:0))}
   for(const t of G.board){if(t.block||!t.m.length||MDIST(tile,t.i)>n+p.fk)continue;if(t.m.length===1&&t.camel==null&&t.tent==null)best=Math.max(best,tileWorth(t)-2)}return best}
+// gold from wish cards this walk would bring: the ones in my hand, and the one lying on the city
+function wishGain(p,o,t,claim){if(!G.ex.sultan||!p.wish)return 0;let v=0;const s=[p.vz,p.el,p.res,t.camel,t.palm,t.pal];
+  const at=k=>{const W=WISHES[k];if(!W.ev)return wishMet(p,k)?W.g:0;if(W.ev==='mason')return o.c==='builder'&&o.n*AROUND(o.e).filter(i=>G.board[i].blue&&!G.board[i].block).length>=15?W.g:0;
+    const c=W.ev.slice(5);return o.c==='assassin'&&(G.board.some(x=>x.m.includes(c)&&MDIST(o.e,x.i)<=o.n)||G.pl.some(q=>q.i!==p.i&&!hasDj(q,'sadim')&&({vizier:q.vz,elder:q.el,artisan:q.art}[c]>0)))?W.g:0};
+  if(o.c==='vizier')p.vz+=o.n;if(o.c==='elder')p.el+=o.n;if(o.c==='merchant')p.res=p.res.concat(G.market.slice(0,o.n).filter(r=>r!=='fakir'));if(claim)t.camel=p.i;if(t.k==='oasis')t.palm++;if(t.k==='village')t.pal++;
+  for(const k of p.wish)v+=at(k);if(t.wish){const W=WISHES[t.wish];v+=(!W.ev&&wishMet(p,t.wish)?W.g:W.g*(G.endTrig?.1:.45))+(hasDj(p,'amani')?1:0)}
+  [p.vz,p.el,p.res,t.camel,t.palm,t.pal]=s;return v}
+// what sending a cutpurse is worth: my gain and part of what the rivals lose, against the 6 points it scores unused
+function thiefWorth(p,k){const R=[];for(let j=1;j<G.np;j++){const q=P((p.i+j)%G.np);if(hasDj(q,'hafiz'))continue;const o=thiefOpts(q,k).map(g=>giveLoss(q,g)).sort((a,b)=>a-b);R.push(...(k==='merchant'?o.slice(0,2):o.slice(0,1)))}
+  if(!R.length)return 0;R.sort((a,b)=>b-a);const n=k==='merchant'?2:1,mine=k==='vizier'?vizierValue(p,1):k==='assassin'&&!p.camels&&!p.tent?0:R.slice(0,n).reduce((a,b)=>a+b,0);return mine+R.reduce((a,b)=>a+b,0)*(.6/(G.np-1))}
+function giveLoss(q,g){switch(g.kind){case 'tile':return tileWorth(G.board[g.i])+(G.board[g.i].k==='city'?10*(G.board.filter(t=>t.k==='city'&&owner(t)===q.i).length-1):0);
+  case 'palm':return hasDj(q,'nakhla')?DJN.nakhla:3;case 'pal':return 5;case 'card':return g.r==='fakir'?1.5:goodsBest(q)-goodsBest(Object.assign({},q,{res:(a=>(a.splice(a.indexOf(g.r),1),a))(q.res.slice())}));
+  case 'vizier':return vizierValue(Object.assign({},q,{vz:q.vz-1}),1);case 'dj':return djValue(q,g.k);case 'item':return itemValue(q,g.k)}return 0}
+// what a thing on offer brings to the one who takes it
+function takeGain(p,d){const g=d.g;if(g.kind==='card')return goodsGain(p,[g.r]);if(d.t!=null&&G.ex.sultan&&lakeNear(d.t))return 2*giveLoss(p,g);return g.kind==='dj'?djValue(p,g.k):giveLoss(p,g)}
 // remK: the exact people left on the end tile, when the caller knows it (the walk hint)
 function evalOutcome(p,o,remK){const t=G.board[o.e];let v=0;
   // after the move: what remains on the end tile?
   const baseM=o.e===o.s?[]:t.m;const visitsE=o.path.slice(1,-1).filter(i=>i===o.e).length;const extraC=o.n-1-baseM.filter(x=>x===o.c).length;const remain=remK!=null?remK:baseM.filter(x=>x!==o.c).length+Math.max(0,visitsE-extraC);
   const mine=owner(t)===p.i||(owner(t)==null&&remain<=0&&(p.camels>0||p.tent));const theirs=owner(t)!=null&&owner(t)!==p.i;
   if(owner(t)==null&&remain<=0&&(p.camels>0||p.tent))v+=tileWorth(t)+(t.k==='city'?10*G.board.filter(x=>x.k==='city'&&owner(x)===p.i).length:0)+(G.endTrig?0:1)-(p.camels<=2&&!aiAhead(p)?6:0);
+  v+=wishGain(p,o,t,owner(t)==null&&remain<=0&&(p.camels>0||p.tent));if(p.thieves&&p.thieves.some(x=>x.k===o.c&&x.turn!==G.turn))v+=Math.max(0,thiefWorth(p,o.c)-THIEFVP);
   switch(o.c){case 'vizier':v+=vizierValue(p,o.n);break;case 'elder':v+=o.n*(hasDj(p,'hikma')?DJN.hikma:2)+(G.djRow.length?o.n*1.5:0);break;
     case 'merchant':v+=goodsGain(p,G.market.slice(0,o.n));break;case 'builder':{const blues=AROUND(o.e).filter(i=>G.board[i].blue&&!G.board[i].block).length;v+=o.n*blues;break}
     case 'assassin':v+=killValue(p,o.n,o.e);break;case 'artisan':v+=o.n*2.6+(G.items.length?4:0);break}
@@ -56,11 +72,13 @@ function aiMove(s){if(G&&G.tut&&typeof tutAIMove==='function'){const tm=tutAIMov
     const last=G.move.hand.length===1;const want=pl.c;const cnt=G.move.hand.filter(x=>x===want).length;
     if(last)return here.find(m=>m.c===want)||here[0];if(nx===pl.e&&cnt>1){const m=here.find(m=>m.c===want);if(m)return m}
     return here.find(m=>m.c!==want)||here[0]}
-  case 'tribe':{const th=by('thief')[0];if(th)return th;const tr=by('tribe');if(G.act.color==='builder'){const blues=AROUND(G.act.tile).filter(i=>G.board[i].blue&&!G.board[i].block).length;if(blues>=4&&p.fk)return tr[tr.length-1]||tr[0];return tr[0]}
+  case 'thief':{const th=by('thief');return thiefWorth(p,th[0].k)>THIEFVP+(G.endTrig?0:1)?th[0]:th[th.length-1]}
+  case 'tribe':{const tr=by('tribe');if(G.act.color==='builder'){const blues=AROUND(G.act.tile).filter(i=>G.board[i].blue&&!G.board[i].block).length;if(blues>=4&&p.fk)return tr[tr.length-1]||tr[0];return tr[0]}
     if(G.act.color==='assassin')return bestKill(p,tr);return tr[0]}
   case 'tile':{const tm=by('tile');const t=G.board[G.act.tile];
     if(t.k==='village'||t.k==='oasis'){let b=tm[0],bv=-1e9;for(const m of tm){if(m.place==null)continue;const tt=G.board[m.place];const v=owner(tt)===p.i?3:owner(tt)==null?0:-3;if(v>bv){bv=v;b=m}}return b}
-    if(t.k==='sacred'){const s=bestSummon(p);if(s.b&&s.v>0)return tm.find(m=>m.dj===s.b.k&&same(m.pay,s.b.pay))||tm[tm.length-1];const th=tm.find(m=>m.thief);if(th&&G.round>2&&Math.random()<.3)return th;return tm[tm.length-1]}
+    if(t.k==='sacred'){const s=bestSummon(p),th=tm.find(m=>m.thief);if(th&&(!s.b||THIEFVP+Math.min(5,Math.max(1,thiefWorth(p,th.thief)-THIEFVP))-th.pay.el*2-th.pay.fk*1.5>s.v))return th;if(s.b&&s.v>0)return tm.find(m=>m.dj===s.b.k&&same(m.pay,s.b.pay))||tm[tm.length-1];return tm[tm.length-1]}
+    if(t.k==='city')return tm[0];
     let b=tm[tm.length-1],bv=0;for(const m of tm){if(!m.take)continue;const cost=t.k==='small'?3:t.k==='large'?6:4;const v=goodsGain(p,m.take.map(j=>G.market[j]))-cost;if(v>bv){bv=v;b=m}}
     if(t.k==='workshop'){const w=tm.find(m=>m.work==='art')||tm.find(m=>m.work==='fk');if(w)return w}return b}
   case 'sell':{// sell only when coins would win a close bid next round? keep it simple: sell duplicate-heavy sets late
@@ -69,6 +87,7 @@ function aiMove(s){if(G&&G.tut&&typeof tutAIMove==='function'){const tm=tutAIMov
 function bestKill(p,tr){let b=tr[0],bv=-1e9;for(const m of tr){if(m.none)return m;const k=m.kill;let v=-k.fk*1.2;
     if(k.pl!=null){const q=P(k.pl);if(k.c==='vizier')v+=G.pl.every(x=>x.vz<=q.vz)?6:2;if(k.c==='elder')v+=3;if(k.c==='artisan')v+=2.5;v+=scoreOf(q).total>scoreOf(p).total?1.5:0}
     else{const t=G.board[k.tile];const left=t.m.length-(k.c2?2:1);if(left<=0&&t.camel==null&&t.tent==null&&(p.camels>0||p.tent))v+=tileWorth(t)-1;else v+=.5}
+    for(const c of [k.c,k.c2])if(c&&(p.wish||[]).some(w=>WISHES[w].ev==='kill:'+c))v+=WISHES[p.wish.find(w=>WISHES[w].ev==='kill:'+c)].g;
     if(k.c2)v+=1.5;if(v>bv){bv=v;b=m}}return b}
 function aiDjinn(p,vm){const ds=vm.filter(m=>m.act==='djinn');if(!ds.length)return null;
   for(const m of ds){const cheap=m.pay.fk?1.5:m.pay.el*2;
@@ -87,14 +106,25 @@ function aiItem(p,vm){const it=vm.filter(m=>m.act==='item'),of=k=>it.filter(m=>m
   if(of('ring').length&&(late||Math.max(...G.itemDisc.map(k=>itemValue(p,k)))>=7))return of('ring')[0];
   if(of('scimitar').length&&blade(p)&&(p.camels>0||p.tent))return of('scimitar')[0];
   if(of('talisman').length&&late){let b=null,bv=2;for(const m of of('talisman')){const v=tileWorth(G.board[m.to])-tileWorth(G.board[m.from]);if(v>bv){bv=v;b=m}}if(b)return b}
+  // rug and pipe: only when they make the coming walk clearly better
+  if(G.step==='move'&&!G.move&&(of('carpet').length||of('flute').length)){const best=()=>{const b=planTurn(Object.assign({},p,{lv:'hard'}));return b?b.v:-9},v0=best(),need=late?1:4;
+    if(of('carpet').length){G.turnFx.carpet=1;const v=best();delete G.turnFx.carpet;if(v>=v0+need)return of('carpet')[0]}
+    const f=pipePlan(p,of('flute'),best);if(f&&f.v>=v0+need)return f.m}
   if(of('horn').length&&(G.step==='tribe'&&G.act.color==='merchant'||G.step==='tile'&&G.board[G.act.tile].k==='small'&&p.coins>=3))return of('horn')[0];
   return null}
+// the pipe gathers one colour: the colour with most people around the tile
+function pipeColour(t){const n={};for(const j of ADJ(t))for(const c of G.board[j].m)n[c]=(n[c]||0)+1;return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]}
+function pipePlan(p,ms,best){const n=t=>{const c=pipeColour(t);return ADJ(t).reduce((a,j)=>a+G.board[j].m.filter(x=>x===c).length,0)+G.board[t].m.filter(x=>x===c).length+(owner(G.board[t])==null&&G.board[t].m.every(x=>x===c)?2:0)};
+  let b=null;for(const m of ms.slice().sort((x,y)=>n(y.t)-n(x.t)).slice(0,4)){const c=pipeColour(m.t),keep=[m.t,...ADJ(m.t)].map(j=>[j,G.board[j].m]);let left=5;for(const j of ADJ(m.t)){const a=G.board[j].m=G.board[j].m.slice();while(left&&a.includes(c)){a.splice(a.indexOf(c),1);G.board[m.t].m=G.board[m.t].m.concat(c);left--}}
+    const v=best();for(const [j,a] of keep)G.board[j].m=a;if(!b||v>b.v)b={m,v}}return b}
 function aiWantsTent(p,e){const t=G.board[e];const red=AROUND(e).filter(j=>!G.board[j].blue&&!G.board[j].block).length;return red>=5||(tileWorth(t)>=10&&red>=3)}
 function aiAnswer(q){const p=P(q.who);switch(q.kind){
   case 'claim':return aiWantsTent(p,q.opts[1].d.e)?1:0;
   case 'item':{let b=0,bv=-1;q.opts.forEach((o,i)=>{const k=o.d.drawn?o.d.drawn[o.d.keep]:o.d.k;const v=itemValue(p,k);if(v>bv){bv=v;b=i}});return b}
   case 'djinn':{let b=0,bv=-1;q.opts.forEach((o,i)=>{const k=q.cards[i];const v=djValue(p,k);if(v>bv){bv=v;b=i}});return b}
-  case 'flute':return q.opts.length>1&&Math.random()<.7?1:0;
+  case 'flute':{const c=q.opts[1].d.left===5||!G.turnFx.pipe?G.turnFx.pipe=pipeColour(q.opts[1].d.t):G.turnFx.pipe;return Math.max(0,q.opts.findIndex(o=>o.d&&o.d.c===c))}
   case 'kill':{const b=blade(p);const i=q.opts.findIndex(o=>b&&o.d.tile===b.i);return Math.max(0,i)}
   case 'horn':{let b=0,bv=1;q.opts.forEach((o,i)=>{if(!o.d)return;const v=goodsGain(p,G.market.slice(0,o.d.at).concat(o.d.r));if(v>bv){bv=v;b=i}});return b&&q.opts[b].d.at<3?b:0}
-  case 'thief':return 0;default:return 0}}
+  case 'thGive':{let b=0,bv=1e9;q.opts.forEach((o,i)=>{const v=giveLoss(p,o.d.g);if(v<bv){bv=v;b=i}});return b}
+  case 'thTake':{let b=0,bv=-1e9;q.opts.forEach((o,i)=>{const v=takeGain(p,o.d);if(v>bv){bv=v;b=i}});return b}
+  default:return 0}}

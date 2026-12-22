@@ -52,10 +52,10 @@ Only how well the rivals play: `opponent.skill`, one number per level, 0 = nearl
 Win rate in % of a simulated beginner (the help's "Best" plan: points now, never plans ahead), 200 games a cell, `node tests/camp-sim.js 200 all`:
 | Stop | easy | medium | hard |
 |---|---|---|---|
-| 1 First Feathers | 93 | 78 | 54 |
+| 1 First Feathers | 90 | 75 | 54 |
 | 2 A Busy Forest | 86 | 80 | 57 |
 | 3 The Old Teapot | 94 | 82 | 61 |
-| 4 The Heavy Fish | 89 | 74 | 55 |
+| 4 The Heavy Fish | 84 | 74 | 55 |
 | 5 Corvin's Egg Hoard | 83 | 78 | 59 |
 | 6 Reed Beds | 75 | 71 | 50 |
 | 7 Three at the Shore | 83 | 70 | 43 |
@@ -68,7 +68,23 @@ Win rate in % of a simulated beginner (the help's "Best" plan: points now, never
 | 14 No Biscuits Today | 64 | 51 | 32 |
 | 15 The County Notebook | 66 | 46 | 22 |
 
+Whoever only taps at random (`TAPS=1` in front of the same command) wins at most 17 % on Easy (stop 1) and 8 % on Medium.
+
 ## Files and tests
 `gen-campaign.py` writes `campaign.json`. `journey-story.json` has all words. `src/journey.js` old saves, notebook. `src/place.js` the map. `src/journey.css`.
 `tests/journey-rules-test.js` (same start for all seats, no broken game), `tests/journey-taps.js [size]` (map, cards, losses, old save, every line of every scene), `tests/table-play.js ph stop8` (a stop by real taps, map to result).
 Old saves: ids c1 to c10 are the same; the five new stops before the furthest one won count as passed and can be played for their feathers.
+
+## Where the extra boxes could come in (plan of the box builder; nothing of it is in the journey yet)
+
+| Box | Stop | Why there |
+|---|---|---|
+| Learner birds | c1 First Feathers | already in the deck; ten birds that each show one thing |
+| Old World birds | c4 Reed Beds | a new act, a new shore: birds that work when the round ends teach looking one round ahead |
+| Southern Isles: mats | c7 Delphine's Fish Run | the new mats without nectar first: other gains, and paying for new dice |
+| Southern Isles: nectar | c8 Under the Blue | food that is lost when the round ends fits a race on a windy heath |
+| Eastern birds: the pair map | c3 Corvin's Egg Hoard, as a rematch after act 3 | two players, one map: a duel with one rival who has a name |
+| Eastern birds: big table | after c10 | six at one table, the whole cast together |
+| Hummingbirds | after c10, a summer garden | small birds that move on every use: the last new thing, for players who know the rest |
+
+Rule for all of them: one new thing in one stop, won once without it being the way to win.
