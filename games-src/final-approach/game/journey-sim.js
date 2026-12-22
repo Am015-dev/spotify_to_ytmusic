@@ -1,3 +1,4 @@
+// KIT=flask|cup|phone: the same with that piece of kit on board
 // Landing rate of the journey: my seat is flown by a sensible beginner (the computer's first choice, no looking ahead), the other seat by Ravi as the game plays him.
 //   node journey-sim.js [N=100] [stops=all|1,2,5-8] [levels=easy,medium,hard]     table for JOURNEY.md, one line per stop and level
 //   node journey-sim.js fit [N=40] [stops]    finds the help from the ground: tries every second step of the ladder, fits a curve, prints the step per level
@@ -7,7 +8,7 @@ const fit = process.argv[2] === 'fit' ? process.argv.splice(2, 1) : null, N = +p
 const LV = (process.argv[4] || 'easy,medium,hard').split(',');
 function fly(c, help, i) {
   let r = 1000 + i * 7919; const rand = () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }, s = c.setup, me = s.role || 0;
-  const G = J.prepare(FA.newGame({ scenario: s.scenario, lad: s.lad || 0, seed: 5000 + i * 7919, abil: s.abil || [], ai: ['normal', 'normal'] }), s, help); let e = FA.checkInvariants(G);
+  const G = J.prepare(FA.newGame({ scenario: s.scenario, lad: s.lad || 0, seed: 5000 + i * 7919, abil: s.abil || [], ai: ['normal', 'normal'] }), s, help, process.env.KIT); let e = FA.checkInvariants(G);
   for (let n = 0; !G.result && !e.length && n < 600; n++) { const q = FA.pending(G)[0], m = FA.AI.move(G, q, 'normal', { rand, noMC: q === me }), z = FA.performMove(G, m, q); if (!z.ok) e = [z.error]; }
   if (e.length || !G.result) throw new Error(c.id + ' game ' + i + ': ' + (e.join() || 'no end'));
   return J.won(G, c) ? 1 : 0;

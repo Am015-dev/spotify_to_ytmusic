@@ -1,0 +1,67 @@
+// Journey test with real taps: node journey-test.js [402x724,2048x1146,375x667,1366x768] [fly=1,10,21]   (page: final-approach.html, pictures: games/final-approach)
+// title -> map -> stop card -> flight -> result; a shut stop does not start; lost twice: easier try and Go on; an old 15-chapter save keeps its place; hangar and
+// tape; all 21 cards fit; the plate of the next stop hides nothing. fly: these stops are flown by taps to their end (at 402 and 2048), following the computer's advice.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
+const SIZES = (process.argv[2] || '402x724,2048x1146,375x667,1366x768').split(',').map(s => s.split('x').map(Number)), FLY = (process.argv[3] || '1,10,21').split(',').map(Number).filter(Boolean);
+const LIVE = path.join(__dirname, '../../../games/final-approach'), FILE = path.join(__dirname, 'final-approach.html'), SHOTS = process.env.SHOTS || os.tmpdir(), MT = { '.webp': 'image/webp', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg' };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u === '/' ? FILE : path.join(LIVE, u); if (!fs.existsSync(f) || !fs.statSync(f).isFile()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': u === '/' ? 'text/html' : MT[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+let bad = 0, n = 0;
+async function page(b, W, H) {
+  const touch = W < 600, c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: touch, isMobile: touch }), p = await c.newPage(), at = W + ': ';
+  const T = { c, p, touch, W, ok: (x, m) => { n++; if (!x) { bad++; console.log('  FAIL ' + at + m); } }, J: (f, a) => p.evaluate(f, a), tap: s => touch ? p.tap(s) : p.click(s), txt: s => p.textContent(s) };
+  p.on('pageerror', e => T.ok(false, 'page error ' + e.message)); p.setDefaultTimeout(20000);
+  T.skip = async () => { for (let i = 0; i < 6; i++) { if (!(await T.J(() => typeof GXS !== 'undefined' && !!GXS.now))) return; await T.J(() => GXS.close()); await p.waitForTimeout(80); } };
+  T.save = (k, o) => T.J(([k, o]) => { const ch = {}; GXC.data().chapters.slice(0, k).forEach(q => ch[q.id] = { beaten: true, stars: 2 }); localStorage.setItem('gns-campaign-approach', JSON.stringify(Object.assign({ v: 1, ch, unlocked: [], last: null, route: 1 }, o || {}))); GXC.open(); }, [k, o]);
+  await p.goto('http://127.0.0.1:' + srv.address().port + '/', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#start [data-a=camp]'); return T;
+}
+async function screens(b, W, H) {
+  const T = await page(b, W, H), { p, ok, J, tap, txt } = T;
+  await tap('#start [data-a=camp]'); await p.waitForSelector('.gxj-call'); ok(await J(() => document.querySelectorAll('.gxj-stop').length) === 21, '21 stops'); ok(/Stop 1/.test(await txt('.gxj-call')), 'stop 1 is next');
+  await J(() => document.querySelector('[data-stop="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); ok(/Win stop 5 first/.test(await txt('.gxj-card')) && !(await p.$('.gxj-row .gxj-go')), 'a shut stop has no Play'); await tap('.gxj-x');
+  await tap('.gxj-call .gxj-go'); ok(/Molly/.test(await txt('.gxj-card')), 'card names the tower'); await tap('.gxj-row .gxj-go'); await p.waitForTimeout(300); await T.skip();
+  await p.waitForFunction(() => campOn() && G && document.querySelector('.gxc').hidden); ok(await J(() => G.open && G.sid === 'g1'), 'stop 1: open dice at Port Alder');
+  const end = win => J(win => { G.result = { win, why: win ? 'landed' : 'speed', msg: '', checks: {} }; G.phase = 'over'; UI.overShown = true; campFinish(); }, win), card = async () => { await p.waitForTimeout(250); await T.skip(); await p.waitForSelector('.gxj-card'); return txt('.gxj-card'); };
+  for (let k = 0; k < 2; k++) { await end(false); ok(/Not this time/.test(await card()), 'lost: says so'); ok(!!(await p.$('.gxj-row .gxj-sec:has-text("Easier")')) === (k === 1), 'easier try only after 2 losses'); ok(!!(await p.$('.gxj-row .gxj-sec:has-text("Go on")')) === (k === 1), 'Go on only after 2 losses'); if (!k) { await tap('.gxj-row .gxj-go'); await p.waitForFunction(() => campOn() && G && !G.result); } }
+  await tap('.gxj-row .gxj-sec:has-text("Go on")'); await p.waitForSelector('.gxj-card h3:has-text("Lights on the River")'); await tap('.gxj-x'); ok(/Stop 2/.test(await txt('.gxj-call')), 'went on to stop 2'); ok(await J(() => GXC.progress().ch.c6.stars === 0), 'without a star');
+  await J(() => { GXJ.card(GXC.data().chapters[0]); }); await tap('.gxj-row .gxj-go'); await p.waitForTimeout(200); await T.skip(); await p.waitForFunction(() => campOn() && G && !G.result); await end(true); ok(/Stop 1 done/.test(await card()) && /3 more/.test(await txt('.gxj-card')), 'won later: done, miles'); ok(await J(() => GXC.progress().ch.c6.beaten && !GXC.progress().ch.c6.skipped && GXC.progress().ch.c6.lv === 'medium'), 'saved with its level');
+  // the check flight: landed, but tilted too far, does not count
+  ok(await J(() => { const c = campStop('c10'); return !FAJ.won({ result: { win: true }, used: { maxTilt: 2 } }, c) && FAJ.won({ result: { win: true }, used: { maxTilt: 1 } }, c); }), 'the Chief\'s check');
+  // the 15-chapter save: up to Down Into the Bowl
+  await J(() => { const ch = {}; for (let i = 1; i <= 12; i++) ch['c' + i] = { beaten: true, stars: 2, tries: 1, losses: 0 }; localStorage.setItem('gns-campaign-approach', JSON.stringify({ v: 1, ch, unlocked: ['title:flight-school'], last: 'c12' })); }); await p.reload(); await p.waitForSelector('#start [data-a=camp]'); await tap('#start [data-a=camp]'); await p.waitForSelector('.gxj-call');
+  ok(/Stop 9/.test(await txt('.gxj-call')), 'an old save goes on at its place'); ok(await J(() => GXC.unlocked().some(u => u.id === 'night-lake') && GXC.progress().ch.c7.stars === 2 && GXC.progress().ch.g5.stars === 0), 'old skins and stars stay');
+  // hangar and tape
+  await J(() => localStorage.setItem('fa-hangar', JSON.stringify({ miles: 14 }))); await tap('.gxj-bx button:has-text("Hangar")'); await tap('[data-hg="kit:flask"]'); ok(await J(() => { const h = JSON.parse(localStorage.getItem('fa-hangar')); return h.miles === 2 && h.kit === 'flask'; }), 'bought a flask'); ok(await p.isDisabled('[data-hg="kit:cup"]'), 'no miles, no cup'); await tap('.gxj-x');
+  await tap('.gxj-bx button:has-text("tape")'); ok(await J(() => document.querySelectorAll('.fa-tape li').length) === 7, 'the tape: a piece for every landing really made'); await tap('.gxj-x');
+  await T.save(9); await tap('.gxj-call .gxj-go'); ok(/Big flask/.test(await txt('.gxj-card')), 'the card says what is on board'); await tap('.gxj-x');
+  for (const lv of ['Easy', 'Hard']) { await tap('.gxj-lv button:has-text("' + lv + '")'); const s = await J(() => { const d = GXJ.prepare(GXC.data().chapters[9]), g = FAJ.prepare(FA.newGame({ scenario: d.setup.scenario, seed: 3, abil: d.setup.abil }), d.setup, campHelp(d), 'flask'); return [d.level, FA.checkInvariants(g).length, g.pl.ice]; }); ok(s[0] === lv.toLowerCase() && !s[1], lv + ': set-up is legal ' + s); }
+  // every stop on every level: the card fits; small text is big enough
+  for (let i = 0; i < 21; i++) for (const lv of ['Easy', 'Medium', 'Hard']) { const s = await J(([i, lv]) => { GXC.progress(); const b0 = [...document.querySelectorAll('.gxj-lv button')].find(q => q.textContent === lv); b0.click(); GXJ.card(GXC.data().chapters[i]); const c = document.querySelector('.gxj-card').getBoundingClientRect(), b = document.querySelector('.gxj-cb'), t = document.querySelector('.gxj-card').textContent, f = Math.min(...[...document.querySelectorAll('.gxj-card *')].filter(e => e.childNodes.length && [...e.childNodes].some(q => q.nodeType === 3 && q.data.trim())).map(e => parseFloat(getComputedStyle(e).fontSize))); return { fit: c.top >= 0 && c.bottom <= innerHeight + 1 && b.scrollHeight <= b.clientHeight + 1 && b.scrollWidth <= b.clientWidth + 1, t, f }; }, [i, lv]); ok(s.fit, 'card of stop ' + (i + 1) + ' does not fit, ' + lv); ok(/Goal/.test(s.t) && /New/.test(s.t) && !/undefined|NaN|null/.test(s.t), 'card text of stop ' + (i + 1)); ok(s.f >= (T.touch ? 14 : 16), 'small text ' + s.f + ' at stop ' + (i + 1)); }
+  for (let i = 0; i < 21; i++) { await T.save(i); const s = await J(i => { const R = s => document.querySelector(s).getBoundingClientRect(), a = R('.gxj-call'), hit = b => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left) - 4) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) - 4), h = R('.gxj-head').bottom; return { on: a.left >= 0 && a.right <= innerWidth && a.top >= h && a.bottom <= innerHeight, me: hit(R('.gxj-me image')), nb: [i - 1, i + 1].filter(k => k >= 0 && k < 21).map(k => hit(R('[data-stop="' + k + '"] .top'))) }; }, i); ok(s.on, 'plate off screen at stop ' + (i + 1)); ok(!s.me, 'plate over my plane at stop ' + (i + 1)); ok(!s.nb.some(Boolean), 'plate over a neighbour at stop ' + (i + 1)); }
+  await T.c.close();
+}
+async function fly(b, W, H, stop) {
+  const T = await page(b, W, H), { p, ok, J } = T, me = await J(k => GXC.data().chapters[k - 1].setup.role || 0, stop), name = 'flight ' + stop + ': ';
+  await T.save(stop - 1); await T.tap('.gxj-call .gxj-go'); await T.tap('.gxj-row .gxj-go'); await p.waitForTimeout(400); await T.skip(); await p.waitForFunction(() => campOn() && G && !G.result); await J(s => { UI.seed = s; }, 5);
+  const tapEl = async sel => { const r = await J(s => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); if (!q.width) return null; const x = q.left + q.width / 2, y = q.top + q.height / 2, t = document.elementFromPoint(x, y); return { x, y, ok: !!t && (t === e || e.contains(t) || t.contains(e)) }; }, sel); if (!r || !r.ok) return false; if (T.touch) await p.touchscreen.tap(r.x, r.y); else await p.mouse.click(r.x, r.y); return true; };
+  let last = Date.now(), sig = '', taps = 0, shot = 0;
+  for (let k = 0; k < 1500; k++) {
+    const s = await J(me => ({ res: !!G.result, ph: G.phase, turn: G.turn, round: G.round, pend: G.pend && G.pend.h, ps: G.pend && G.pend.d && G.pend.d.seat, rdy: G.ready[me], placed: Object.keys(G.slots).length, say: [...document.querySelectorAll('#acts [data-a=say]')].length, un: FA.unusedDice(G, me).length, over: ['.fa-goal [data-ro=go]', '.fa-ro [data-ro=go]', '.gxh-ok'].find(q => { const e = document.querySelector(q); return e && e.getBoundingClientRect().width; }) || null }), me);
+    if (s.res) break; const q = JSON.stringify(s); if (q !== sig) { sig = q; last = Date.now(); } else if (Date.now() - last > 20000) { ok(false, name + 'stuck ' + q); break; }
+    if (s.over) { await tapEl(s.over); await p.waitForTimeout(200); continue; }
+    if (s.ph === 'brief' && !s.rdy) { if (stop === 14) ok(!s.say, name + 'nobody plans'); if (await tapEl('#acts [data-a=ready]')) taps++; await p.waitForTimeout(250); continue; }
+    if (s.pend === 'rr') { await tapEl('#acts [data-a=rrpick]'); await p.waitForTimeout(300); continue; }
+    const m = s.ph === 'place' && await J(me => { if (!FA.pending(G).includes(me)) return null; const m = FA.AI.move(G, me, 'normal', { noMC: true }); return m; }, me); if (!m) { await p.waitForTimeout(120); continue; }
+    if (!shot++) await p.screenshot({ path: path.join(SHOTS, 'fly-' + stop + '-' + W + '.png') });
+    if (m.t !== 'place') { if (m.t === 'toss' && m.d !== 'p') { await tapEl(`#pz .die[data-s="${me}"][data-d="${m.d}"]`); await p.waitForTimeout(120); } if (!(await tapEl(`#acts [data-a=${m.t}]`))) await J(([me, m]) => commit(me, m), [me, m]); await p.waitForTimeout(250); continue; }
+    if (m.d !== 'p' && await J(() => UI.sel) !== m.d) { await tapEl(`#pz .die[data-s="${me}"][data-d="${m.d}"]`); taps++; await p.waitForTimeout(120); }
+    for (let c = 0; c < Math.abs(m.c || 0); c++) { await tapEl('[data-a=cof][aria-label="' + (m.c > 0 ? 'One more' : 'One less') + '"]'); taps++; await p.waitForTimeout(100); }
+    for (let z = 0; z < 2; z++) { if (await J(([to, r, n]) => G.round !== r || Object.keys(G.slots).length > n, [m.to, s.round, s.placed])) break; await tapEl(`#pz .slot[data-slot="${m.to}"]`); taps++; await p.waitForTimeout(220); }
+  }
+  ok(await J(() => !!G.result), name + 'came to its end'); await p.waitForTimeout(600); for (let i = 0; i < 60 && !(await p.$('.gxj-card')); i++) { await T.skip(); await p.waitForTimeout(200); }
+  const t = await p.$('.gxj-card') ? await T.txt('.gxj-card') : ''; ok(/done|Not this time/.test(t), name + 'result card'); await p.screenshot({ path: path.join(SHOTS, 'res-' + stop + '-' + W + '.png') }); console.log('  ' + W + ' ' + name + (/Not this time/.test(t) ? 'lost' : 'landed') + ', ' + taps + ' taps'); await T.c.close();
+}
+srv.listen(0, async () => {
+  const b = await chromium.launch(), jobs = process.env.ONLYFLY ? [] : SIZES.map(s => [screens, ...s]); SIZES.filter(s => s[0] === 402 || s[0] === 2048).forEach(s => FLY.forEach(k => jobs.push([fly, ...s, k])));
+  await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) await j[0](b, ...j.slice(1)).catch(e => { bad++; console.log('  FAIL ' + j[0].name + ' ' + j.slice(1) + ': stopped, ' + e.message.split('\n').slice(0, 4).join(' ')); }); }));
+  await b.close(); srv.close(); console.log((bad ? 'FAIL ' : 'PASS ') + (n - bad) + ' of ' + n); process.exit(bad ? 1 : 0);
+});
