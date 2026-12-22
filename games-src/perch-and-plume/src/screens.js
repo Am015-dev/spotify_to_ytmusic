@@ -10,11 +10,11 @@ function showTitle() { hideHelp();
   var el = $('#title'), sv = loadSave(), tut = tutBtn();
   var first = firstTime();
   el.innerHTML = artHTML('bg-title', 'bgart', '') + '<div class="ttl">Perch &amp; Plume</div><div class="sub">A naturalist\'s year of birds</div>' +
-    '<div class="tbirds">' + ['F', 'G', 'W'].map(function (h) { var b = PP.DATA.birds.find(function (x) { return x.h === h && x.p >= 4; }); return b ? cardHTML(b.id, 'slot', null, 'aria-hidden="true"') : ''; }).join('') + '</div>' +
+    '<div class="tcast" aria-hidden="true">' + castHTML() + '</div>' +
     '<div class="tmenu">' + (first ? tut : '') +
     (sv ? '<button type="button" class="btn" data-t="resume">Continue your game <small>(round ' + (sv.G.round + 1) + ')</small></button>' : '') +
-    '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="story">Story: A Naturalist\'s Year</button>' +
-    '<button type="button" class="btn" data-t="quick">Play: the full game</button>' +
+    '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="quick">Play: the full game</button>' +
+    '<button type="button" class="btn" data-t="story">Story: A Naturalist\'s Year</button>' +
     '<button type="button" class="btn" data-t="how">How to play</button>' + (first ? '' : tut) + '</div>';
   el.hidden = false;
   $$('#title [data-t]').forEach(function (b) { b.onclick = function () { var t = b.dataset.t; sfx('tap'); if (t === 'resume') resume(loadSave()); if (t === 'story') openStory(); if (t === 'quick') showConfig(); if (t === 'how') { GX.show('rulesd'); } }; });
@@ -129,13 +129,13 @@ var RULES = [
   ['Playing a bird', 'Pay its food (any 2 food can stand in for 1) and put it in the leftmost empty space of a habitat it lives in. You choose which food pays and which of your birds the eggs come from. Spaces 2 and 3 cost 1 egg, spaces 4 and 5 cost 2 eggs.'],
   ['Powers', 'Brown powers fire every time you use that row, one by one from right to left. White powers fire once when the bird is played. Pink powers react to other players between your turns.'],
   ['End of round', 'The round goal is scored: most items gets the most points (4/1/0 in round 1 up to 7/4/3 in round 4); ties share. On the friendlier goal board (an option before you start) each item is 1 point, at most 5. The tray is refreshed and the first player passes on.'],
-  ['Solo: the Rival Flock', 'You always go first. Each Flock turn turns one card; only this round\'s part counts. Play: it keeps the best tray bird that fits its bonus card, or a hidden bird. Draw: it clears the tray and keeps a hidden bird. Food: it removes every die of one food. Eggs: 1 point each. Goal cubes add to its base count. Its pink icon fires all your pink powers. Hidden birds score 3, 4 or 5 (easy, normal, hard); its bonus card scores nothing.'],
+  ['Solo: the Rival Flock', 'You always go first. Each Flock turn turns one card; only this round\'s part counts. Play: it keeps the best tray bird that fits its bonus card, or a hidden bird. Draw: it clears the tray and keeps a hidden bird. Food: it removes every die of one food. Eggs: 1 point each. For each round goal it has a set count that grows by round. Its pink icon fires all your pink powers. Hidden birds score 3, 4 or 5 (easy, normal, hard); its bonus card scores nothing.'],
   ['End of the year', 'After round 4, add up card points, bonus cards, goals, eggs, cached food and tucked cards. Ties go to the most leftover food.']
 ];
 function rulesBody() {
   var d = document.createElement('div'); d.className = 'dr';
   d.innerHTML = '<h3>How a turn works</h3><ol class="howturn"><li>On your turn you do ONE thing.</li><li>Play a bird from your hand into a row (pay the food on the card).</li><li>Or tap a row button: forest = food, grassland = eggs, wetland = cards.</li><li>Every bird in that row then uses its power, right to left.</li><li>After 4 rounds, most points wins: birds, bonus cards, goals, eggs, cached food, tucked cards.</li></ol>' + RULES.map(function (r) { return '<h3>' + r[0] + '</h3><p>' + r[1] + '</p>'; }).join('') +
-    '<h3>Simplified on purpose</h3><ul><li>Brown powers are optional: you are asked when one also helps others; one that only helps you fires by itself.</li><li>170 birds, 26 bonus cards and 16 round goals on 8 double tiles: the numbers of the printed game this follows. The birds, their values and the card names are our own; so are the values of the last 50 birds and 8 bonus cards.</li><li>A row\'s trade (card for food, food for egg, egg for card) is offered before the row\'s gain, not after.</li><li>Row yields: forest and wetland 1,1,2,2,3,3; grassland 2,2,3,3,4,4; a trade on every second space.</li><li>When the feeder dice all match and a power wants a food that is not there, the dice are rerolled for you.</li></ul>' +
+    '<h3>Simplified on purpose</h3><ul><li>Brown powers are optional: you are asked when one also helps others; one that only helps you fires by itself.</li><li>170 birds, 26 bonus cards and 16 round goals on 8 double tiles: the numbers of the printed game this follows. What the cards do and cost follows the printed deck, counted card by card. The birds, their names, pictures and exact wing widths are our own, and so are the words the four name cards look for.</li><li>The Rival Flock\'s action cards are our own.</li><li>A row\'s trade (card for food, food for egg, egg for card) is offered before the row\'s gain, not after.</li><li>Row yields: forest and wetland 1,1,2,2,3,3; grassland 2,2,3,3,4,4; a trade on every second space.</li><li>When the feeder dice all match and a power wants a food that is not there, the dice are rerolled for you.</li></ul>' +
     '<h3>Row actions by birds in the row</h3><p>Forest food: 1, 1+trade, 2, 2+trade, 3, 3+trade. Grassland eggs: 2, 2+trade, 3, 3+trade, 4, 4+trade. Wetland cards: 1, 1+trade, 2, 2+trade, 3, 3+trade.</p>' +
     '<div class="tmenu" style="margin:10px 0"><button type="button" class="btn" id="rtut">Play the tutorial</button><button type="button" class="btn" id="rref">All cards</button></div>';
   setTimeout(function () { var t = $('#rtut', d); if (t) t.onclick = function () { GX.close(); tutStart(); }; var r = $('#rref', d); if (r) r.onclick = function () { GX.close(); try { GX.refOpen(); } catch (e) { } }; }, 0);
@@ -153,7 +153,7 @@ function goalsBody() {
     '<h3>Score so far</h3>' + G.pl.map(function (q, i) { var s = PP.scoreOf(G, i); return '<div class="gl"><span>' + esc(q.name) + '</span><b>' + s.total + '</b></div>'; }).join('');
   return d;
 }
-function logBody() { var d = document.createElement('div'); d.className = 'dr'; d.innerHTML = G ? G.log.slice(-60).reverse().map(function (l) { return '<div class="logl">' + esc(l) + '</div>'; }).join('') : '<p>No game yet.</p>'; return d; }
+function logBody() { var d = document.createElement('div'); d.className = 'dr'; d.innerHTML = G ? G.log.slice(-60).reverse().map(function (l) { return '<div class="logl">' + esc(l.replace(/^You (\w+?)(es|s)\b/, function (_, v, e) { return 'You ' + (v === 'ha' ? 'have' : /(ss|sh|ch)$/.test(v) || e === 's' ? v : v + 'e'); })) + '</div>'; }).join('') : '<p>No game yet.</p>'; return d; }
 function oppBody(s) {
   var d = document.createElement('div'), p = G.pl[s], sc = PP.scoreOf(G, s); d.className = 'dr';
   if (p.auto) { d.innerHTML = '<p>The Rival Flock has ' + p.auto.birds.length + ' face-up birds, ' + p.auto.down.length + ' hidden birds and ' + p.auto.eggs + ' eggs. Goal cubes this round: ' + p.auto.marks + '.' + (p.auto.bonus ? ' Its bonus card: ' + esc(PP.BON[p.auto.bonus].n) + ' (it picks tray birds by it).' : '') + '</p><p>Score so far: <b>' + sc.total + '</b></p>'; return d; }
@@ -171,26 +171,23 @@ function bootDrawers() {
   GX.onShow = function (id) { if (id === 'goalsd') GX.drawer('goalsd', 'Goals and bonus cards', goalsBody()); if (id === 'logd') GX.drawer('logd', 'What happened', logBody()); if (o) o(id); };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { var b1 = document.createElement('button'); b1.className = 'btn'; b1.type = 'button'; b1.textContent = 'Title screen'; b1.onclick = function () { GX.close(); showTitle(); };
-        var b2 = document.createElement('button'); b2.className = 'btn'; b2.type = 'button'; b2.textContent = 'New quick game'; b2.onclick = function () { GX.close(); showConfig(); };
+      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['First game', function () { GX.close(); tutStart(); }, true], ['New game', function () { GX.close(); restartGame(); }, true], ['Leave', function () { GX.close(); showTitle(); }]]; },
+      game: function (S) {
         var b3 = document.createElement('button'); b3.className = 'btn'; b3.type = 'button'; b3.textContent = 'Story map'; b3.onclick = function () { GX.close(); openStory(); };
-        var b4 = document.createElement('button'); b4.className = 'btn'; b4.type = 'button'; b4.textContent = 'Restart'; b4.onclick = function () { GX.close(); restartGame(); };
         var b5 = document.createElement('button'); b5.className = 'btn'; b5.type = 'button'; b5.textContent = 'Goals and bonus card'; b5.onclick = function () { GX.show('goalsd'); };
         var b6 = document.createElement('button'); b6.className = 'btn'; b6.type = 'button'; b6.textContent = 'Screen map'; b6.onclick = function () { GX.close(); $('#mapbtn').click(); };
-        S.appendChild(GX.row('Look', [b5, b6]));
-        S.appendChild(GX.row('This game', [b4, b1, b2, b3]));
+        S.appendChild(GX.row('Look', [b5, b6, b3]));
         if (UI.skipKinds == null) loadAsk();
         S.appendChild(GX.row('Ask me about optional powers', GX.onoff(UI.askOpt, function (v) { setAsk(v); if (v) { UI.skipKinds = {}; try { localStorage.removeItem('pp-skipk'); } catch (e) { } } }), 'Off: tuck, spend-an-egg and pay-for-extra steps are skipped for you. On also clears every "Always skip".')); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; try { localStorage.setItem('pp-snd', v ? '1' : '0'); } catch (e) { } }))); var mb = document.createElement('button'); mb.className = 'btn'; mb.type = 'button'; mb.textContent = (window.PP_MUSIC || []).length ? 'Pick songs' : 'No songs yet'; mb.disabled = !(window.PP_MUSIC || []).length; mb.onclick = function () { try { GXMUS.open(); } catch (e) { } }; S.appendChild(GX.row('Music', [mb], 'Songs play here once the music files are added.')); },
-      help: function (S) { var r = document.createElement('button'); r.className = 'btn'; r.type = 'button'; r.textContent = 'Rules'; r.onclick = function () { GX.show('rulesd'); };
+      help: function (S) {
         var c = document.createElement('button'); c.className = 'btn'; c.type = 'button'; c.textContent = 'All cards'; c.onclick = function () { GX.close(); try { GX.refOpen(); } catch (e) { } };
-        var t = document.createElement('button'); t.className = 'btn'; t.type = 'button'; t.textContent = 'Tutorial'; t.onclick = function () { GX.close(); tutStart(); };
-        S.appendChild(GX.row('Read', [r, c, t])); try { if (window.GXH) S.appendChild(GXH.settingsRow()); } catch (e) { } },
+        S.appendChild(GX.row('Read', [c])); try { if (window.GXH) S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Perch & Plume', version: '1.0', text: 'Original birds and names. Food, egg and cube icons: game-icons.net by Lorc and Delapouite, CC BY 3.0.' } });
   } catch (e) { }
   try {
     GX.reference([
-      { id: 'birds', title: 'Birds', items: PP.DATA.birds.map(function (b) { var pw = PP.power(b.id); return { id: b.id, name: b.n, count: 1, text: pw.txt, tags: b.h.split('').map(function (x) { return HABN['FGW'.indexOf(x)]; }).concat([b.nest + ' nest', (pw.col || 'no') + ' power']), meta: b.p + ' points · eggs ' + b.e + ' · ' + b.ws + ' cm' }; }) },
+      { id: 'birds', title: 'Birds', items: PP.DATA.birds.map(function (b) { var pw = PP.power(b.id); return { id: b.id, name: b.n, count: 1, text: pw.txt, tags: b.h.split('').map(function (x) { return HABN['FGW'.indexOf(x)]; }).concat([(b.nest === 'none' ? 'no' : b.nest === 'star' ? 'any' : b.nest) + ' nest', (pw.col || 'no') + ' power']), meta: b.p + ' points · eggs ' + b.e + ' · ' + b.ws + ' cm' }; }) },
       { id: 'bonus', title: 'Bonus cards', items: PP.DATA.bonus.map(function (bc) { return { id: 'bonus-' + bc.id, name: bc.n, count: 1, text: bc.txt + '. ' + bonusTiers(bc) + '.', tags: ['bonus'] }; }) },
       { id: 'goals', title: 'Round goals', items: PP.DATA.goals.map(function (g) { return { id: 'goal-' + g.id, name: g.n, count: 1, text: 'Scored at the end of a round: most wins.', tags: ['goal'] }; }) }
     ], { title: 'All cards', label: 'Cards', button: false, picture: function (it, big) { return PP.B[it.id] ? '<div style="position:relative;width:' + (big ? 200 : 52) + 'px;height:' + (big ? 200 : 52) + 'px;border-radius:8px;overflow:hidden" class="bc">' + artHTML('bird-' + it.id) + '</div>' : null; } });

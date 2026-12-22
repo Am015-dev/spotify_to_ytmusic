@@ -51,6 +51,7 @@ var LANDART = {};
     es.sort(function (a, b) { return a.n - b.n; }).forEach(function (e) { var a = find(e.a), b = find(e.b); if (a === b && e.n > 1) return; if (a !== b) up[a] = b; var pts = e.p.map(function (r) { return [REG[r].x, REG[r].y + 6]; }); if (!seen[e.a + e.b]) { seen[e.a + e.b] = 1; out.push(pts); } }); return out;
   };
   A.svg = function () {
+    if (window.PC && PC.land) return '<div id="land"></div>';   // ?look=paper: the relief of card (paper-map.js)
     var R = A.rng(41), h = [], put = [], roads = A.roads(), mts = [], sea = function (x, y, m) { return !A.inside(COAST, x, y) && A.near(COAST.concat([COAST[0]]), x, y) > m; }, poly = polyD(COAST);
     h.push('<defs>' + Object.keys(A.SYM).map(function (k) { return '<g id="la-' + k + '">' + A.SYM[k] + '</g>'; }).join('') + '<linearGradient id="laSea" x2=".25" y2="1"><stop offset="0" stop-color="#3fa3b8"/><stop offset="1" stop-color="#23749c"/></linearGradient><clipPath id="laC"><path d="' + poly + '"/></clipPath><radialGradient id="laAsh"><stop offset="0" stop-color="#3a1f2c" stop-opacity=".75"/><stop offset="1" stop-color="#3a1f2c" stop-opacity="0"/></radialGradient></defs>');
     h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#laSea)"/>' + [[74, '#6cc4cc', .3], [46, '#8fd9d6', .42], [22, '#c5efe2', .7]].map(function (q) { return L(poly, q[1], q[0], ' opacity="' + q[2] + '"'); }).join(''));
@@ -85,6 +86,7 @@ var LANDART = {};
     return '<svg xmlns="' + SVGNS + '" id="land" aria-hidden="true" width="' + MAPW + '" height="' + MAPH + '" viewBox="0 0 ' + MAPW + ' ' + MAPH + '">' + h.join('') + '</svg>';
   };
   A.flat = function (m) {   // thousands of small shapes are slow to zoom: as soon as they are painted once, one picture lies there instead
+    if (window.PC && PC.land) return PC.land(m);
     var v = m.querySelector('#land'); if (!v) return; var k = Math.min((window.devicePixelRatio || 1) * 1.15, Math.sqrt(12e6 / (MAPW * MAPH))), im = new Image(), u = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(v)], { type: 'image/svg+xml' }));
     im.onload = function () { URL.revokeObjectURL(u); if (!v.isConnected) return; var c = document.createElement('canvas'); c.id = 'land'; c.width = Math.round(MAPW * k); c.height = Math.round(MAPH * k); c.style.width = MAPW + 'px'; c.style.height = MAPH + 'px'; try { c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); } catch (e) { return; } v.replaceWith(c); };
     im.onerror = function () { URL.revokeObjectURL(u); }; im.src = u;   // the drawing itself stays

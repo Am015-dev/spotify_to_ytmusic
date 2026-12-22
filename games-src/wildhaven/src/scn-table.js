@@ -189,8 +189,8 @@
     setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#rulesbtn'); if (b) b.click(); }, 80); },
     checks: [{ kind: 'fn', name: '17 sections', fn: function () { return document.querySelectorAll('.gx-drawer.on .wh-rh').length >= 17 || 'sections ' + document.querySelectorAll('.gx-drawer.on .wh-rh').length; } }] });
   GXS.add({ id: pre('menu'), name: 'Menu: windows, speed, sound', ask: 'Is everything else one tap away?', ls: LS, when: when,
-    setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#menubtn'); if (b) b.click(); }, 80); },
-    checks: [{ kind: 'fn', name: 'Scores, log, speed in the Menu', fn: function () { var t = (document.querySelector('.gx-drawer.on') || {}).textContent || ''; return (/Scores/.test(t) && /Game log/.test(t) && /Speed/.test(t)) || 'menu: ' + t.slice(0, 80); } }] });
+    setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#menubtn'); if (b) b.click(); if (window.GX) GX.menuPage('settings'); }, 80); },
+    checks: [{ kind: 'fn', name: 'Scores, log, speed on the Settings page', fn: function () { var t = (document.querySelector('.gx-drawer.on') || {}).textContent || ''; return (/Scores/.test(t) && /Game log/.test(t) && /Speed/.test(t)) || 'menu: ' + t.slice(0, 80); } }] });
   /* dev bug notes (shell/gx-devreport.js): ids ending in -devreport switch the dev tool on, like ?dev=1 */
   var dq = function () { return (window.GXDEV && GXDEV.queue) || []; };
   GXS.add({ id: pre('devreport'), name: 'Dev: bug note with frozen shot', ask: 'Press F1 or Bug, type a note, Add', ls: LS, when: when, sizes: 'all',

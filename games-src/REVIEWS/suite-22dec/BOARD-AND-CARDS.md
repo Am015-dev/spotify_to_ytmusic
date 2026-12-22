@@ -51,11 +51,11 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | wildmark | land tiles | 85 | 85 | 0 (2 peak + marsh tiles from one source only) | DATA, two transcriptions; fixed 22 Dec | yes, complete | none |
 | wildmark | starters | 5 | 5 | 0 | rule book pictures; fixed 22 Dec | yes, complete | none |
 | wildmark | scoring cards | 20 (A to D) | 20 | 0 | photos of the printed cards and rule book; salmon D fixed 22 Dec | yes | none |
-| redline-rally | garage cards | 48 kinds | 41 by our notes | 7 (marked `pub:0`) | DATA against a second list: only 25 of 48 have the same function there. That list is a later printing, so this may be the edition | yes | small |
-| redline-rally | season events | 10 | 5 | 5: e2 (rule half right), e5, e6, e8, e10; set-up numbers partly | DATA, all 10 | yes, complete | small |
-| redline-rally | circuits | 4 | length, laps and limits of all 4 | corner spacing of 3 | DATA: the first is right to the space | yes, all 4 | small |
-| redline-rally | rival cards | 10 | 2 | 8 | NOTES | not found | small |
-| redline-rally | sponsors / weather / road signs | 5 / 6 / 12 | 5 / 6 / 6 kinds | copies per road sign | DATA for the sponsors, LIST for the kinds | yes | none |
+| redline-rally | garage cards | 48 kinds | 48 | 0 | DATA, all 48, first printing (done 22 Dec, evening) | yes | none |
+| redline-rally | season events | 10 | 10, with set-up numbers | 0 | DATA, all 10 | yes | none |
+| redline-rally | circuits | 4 | length, laps, limits, corner lines, rival lines of all 4 | drawings | DATA, all 4 | yes | none |
+| redline-rally | rival cards | 10 | 10 | 0 | DATA, all 10 | yes | none |
+| redline-rally | sponsors / weather / road signs | 5 / 6 / 12 | 5 / 6 / 12 | 0 | DATA | yes | none |
 | wildhaven | zoo maps | 10 | the abilities | the layout of all 10 (spaces, water, rock, bonuses) | NOTES; abilities read beside a public list | pictures only | medium |
 | wildhaven | animals | 128 | 127, 1 "?" | 0 | DATA: size, needs, price, points, ability | yes | none |
 | wildhaven | sponsors | 64 | 63 | s211 lacks its end bonus (1 for 5 filled size-1 enclosures) | LIST, all 64 texts | yes | small |
@@ -112,13 +112,13 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | About | Games |
 |---|---|
 | 0 to 10 % | ochre-horizon cards, wickdeep content, perch-and-plume birds, vinegrave cards and places |
-| 40 to 75 % | emberclimb as a whole (cards 74 %, relics 58 %, foes 28 %, events 26 %, blessings 10 %), redline-rally (advanced half) |
+| 40 to 75 % | emberclimb as a whole (cards 74 %, relics 58 %, foes 28 %, events 26 %, blessings 10 %) |
 | all but one group | eternal-decks (deck contents), wildhaven (map layouts), tidewake (monster arrows) |
 | 95 % and more | all others, as far as checked |
 
 ## 6. Order of work
 1. Decide the conflict between 3.5d and the note in ochre-horizon. It fixes what happens to four games.
-2. Small and public, so cheap: wildmark tiles and starters; vale black-backed tiles; redline events and corner spacing; perch bonus cards; emberclimb blessings; wildhaven s211.
+2. Small and public, so cheap: wildmark tiles and starters; vale black-backed tiles; perch bonus cards; emberclimb blessings; wildhaven s211.
 3. Medium: emberclimb events, foes and open card numbers; wildhaven map layouts from pictures; eternal-decks deck contents.
 4. Large: ochre cards and companies, perch birds, wickdeep heroes and scenarios, vinegrave cards.
 5. Needs a real box: tidewake arrows and doubles, lantern-dive log book, cauldron die.

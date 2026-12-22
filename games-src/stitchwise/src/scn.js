@@ -12,6 +12,9 @@
       { kind: 'fn', name: 'quilt cells are at least 24 px', fn: function () { var c = document.querySelector('.qc'); var w = c.getBoundingClientRect().width; return w >= 24 || 'cell ' + w; } },
       { kind: 'eq', name: 'buttons', a: function () { return +document.querySelector('.nb[data-seat="0"]').textContent; }, b: function () { return G.btn[0]; } }],
     mut: [{ name: 'buttons off by one', js: 'G.btn[0]+=1' }] });
+  GXS.add({ id: 'sw-mid', name: 'Middle of a game, 8 patches on my quilt', ask: 'Can you read every patch on both quilts?', seed: 5, when: booted,
+    setup: function () { game({ seed: 5, setup: function (g) { g.btn[0] += 6; var n = 0; while (!g.over && g.owned[0].length < 8 && n++ < 80) swApply(g, aiMove(g, 'hard', swRng(5 + n))); while (!g.over && (g.pend || swWho(g) !== 0) && n++ < 120) swApply(g, aiMove(g, 'hard', swRng(5 + n))); } }); },
+    checks: [{ kind: 'fn', name: 'eight patches lie on my quilt', fn: function () { return G.owned[0].length >= 8 || 'patches ' + G.owned[0].length; } }, { kind: 'visible', sel: '#quilt .qc.f', name: 'a patch' }] });
   GXS.add({ id: 'sw-place', name: 'Pick a patch and sew it on', ask: 'Tap a patch, then Sew it on', seed: 11, when: booted,
     setup: function () { window.__c0 = PATCHES.map(function (p) { return p.cost; }); window.__t0 = PATCHES.map(function (p) { return p.time; }); game({ setup: function (g) { g.btn[0] = 30; } }); },
     checks: [{ kind: 'play', name: 'buy a patch', snap: function () { return { b: G.btn[0], n: G.owned[0].length, pos: G.pos[0] }; }, steps: [{ sel: '#offers .offer:not(.no)', until: function () { return UI.sel >= 0; }, max: 3 }, { sel: '[data-a=sew]', ready: function () { return !!q('[data-a=sew]'); } }],

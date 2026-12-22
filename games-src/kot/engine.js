@@ -45,7 +45,7 @@ const mbOn=()=>G.xp!=='base';
 const scarab=()=>G.scarab>=0&&G.pl[G.scarab]&&G.pl[G.scarab].alive?G.scarab:-1;
 function costOf(p,id){const b=base(id);if(has(p,'cosmic'))cov('card:cosmic');if(has(p,'w_lair'))cov('wick:lair');if(curseOn('k_offer'))cov('curse:offer');let c=CARDS[b].c-has(p,'cosmic')-has(p,'w_lair')+(curseOn('k_offer')?2:0);if(b==='m_nobrain')c+=2*p.mb;
   if(G.tf&&G.tf.hungry&&p.i===G.active&&!G.tf.bought)c-=3;return Math.max(0,c)}
-function lg(s,t){G.lseq=(G.lseq||0)+1;G.log.unshift({s,t,n:G.lseq});if(G.log.length>400)G.log.length=400}
+function lg(s,t){G.lseq=(G.lseq||0)+1;G.log.unshift({s,t,n:G.lseq,r:G.turn,a:G.active});if(G.log.length>400)G.log.length=400}
 function fx(i,t,c){(UI.fx[i]=UI.fx[i]||[]).push({t,c});if(UI.fx[i].length>30)UI.fx[i].splice(0,10);if(typeof SND!=='undefined'&&G&&G.pl[i])SND.pitch=[1,.8,1.15,.7,1.3,.9,1.05,.85,1.2][G.pl[i].m]||1;fxSound(t,c)}
 function fxSound(t,c){if(typeof sfx!=='function')return;if(/K\.O\./.test(t))sfx('ko');else if(/brainjack|jacked/i.test(t))sfx('brainjack');else if(/EVOLVE|HATCH/.test(t))sfx('evolve');else if(t==='YIELD')sfx('whoosh');else if(c==='hurt'){sfx('hurt');if(parseInt(t.slice(1))>=2)sfx('roar')}else if(c==='heal')sfx('heal');else if(c==='star')sfx('star');else if(c==='energy')sfx('energy')}
 function snd(n){if(typeof sfx==='function')sfx(n)}

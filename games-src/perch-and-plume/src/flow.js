@@ -15,6 +15,7 @@ document.addEventListener('click', function (e) {
   var a = t.dataset.a, s = +t.dataset.s, h = +t.dataset.h, c = +t.dataset.c, i = +t.dataset.i;
   if (a === 'popx') { $('#pop').hidden = true; return; }
   if (a === 'opp') { openOpp(s); return; }
+  if (a === 'oppb') { var ob = t.dataset.id ? null : G && G.pl[s].board[h][c]; if (ob || t.dataset.id) showCard(t.dataset.id || ob.id, ob); return; }
   if (a === 'skiprv') return;
   if (a === 'fd') { toast(cap1(t.dataset.f) + ' food: ' + G.pl[matSeat()].food[t.dataset.f] + ' in supply. Food pays for birds.', 3500, 1); return; }
   if (a === 'cub') { toast('Action cubes: each turn uses one. When everyone has none left, the round ends.', 4500, 1); return; }
@@ -49,6 +50,7 @@ document.addEventListener('click', function (e) {
   if (a === 'cancel') { if (!tutGate({ type: 'tap', what: 'cancel' })) return; UI.sel = null; UI.pend = null; UI.gsDie = null; UI.pickBird = false; render(); return; }
   if (a === 'mv') { var m = JSON.parse(t.dataset.m); if (!tutGate(Object.assign({ type: 'tap', what: 'mv' }, m))) return; UI.gsDie = null; human(m); return; }
   if (a === 'playgo') { if (!tutGate({ type: 'tap', what: 'playgo' })) return; var inf = pendInf(); if (!inf) { UI.pend = null; render(); return; } var mv = { t: 'play', i: UI.pend.i, id: p.hand[UI.pend.i], h: UI.pend.h, pay: inf.pays[UI.pend.k % inf.pays.length] }; if (inf.eggs > 0) mv.eggs = UI.pend.eggs.map(function (x) { return x.slice(); }); UI.pend = null; UI.sel = null; human(mv); return; }
+  if (a === 'paymore') { if (UI.pend) { UI.pend.all = true; render(); } return; }
   if (a === 'payset') { if (UI.pend && pendInf()) { UI.pend.k = +t.dataset.k; render(); } return; }
   if (a === 'payegg') { if (UI.pend) { payEgg(t, h, c); render(); } return; }
   if (a === 'eggall') { if (!(Q && Q.h === 'egg')) return; if (!tutGate({ type: 'tap', what: 'eggall' })) return; UI.eggAll = true; var me1 = eggPick(); if (me1) human(me1); return; }
@@ -92,8 +94,8 @@ function whyCant(id) {
   var b = B[id], p = G.pl[UI.view];
   var room = [0, 1, 2].filter(function (h) { return b.h.indexOf(HABC[h]) >= 0 && p.board[h].length < 5; });
   if (!room.length) return 'No room in its habitat.';
-  if (!room.some(function (h) { return PP.eggsOn(p) >= PP.EGGCOST[p.board[h].length]; })) return 'Not enough eggs to pay for that column.';
-  return 'Not enough food for ' + b.n + '.';
+  if (!room.some(function (h) { return PP.eggsOn(p) >= PP.EGGCOST[p.board[h].length]; })) return 'Not enough eggs.';
+  return 'Not enough food.';
 }
 // ---------------- F2: tap safety, egg shortcuts
 // the question being asked right now (its kind, whose, and the chosen bird): a change starts the 250 ms tap guard (render())
@@ -165,7 +167,7 @@ function wait(ms) {
 }
 function slotEl(seat, h, c) { return seat === matSeat() ? $('.bc[data-a="bird"][data-h="' + h + '"][data-c="' + c + '"]') : $('.opp[data-s="' + seat + '"]'); }
 function popAt(el, txt) {
-  if (!el || !txt || UI.fast || txt.charAt(0) !== '+') return;   // gains only: the instruction bar says the rest
+  if (!el || !txt || UI.fast) return; if (txt.charAt(0) !== '+') { popMiss(el, txt); return; }   // gains only: the instruction bar says the rest
   var r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'popfx'; d.textContent = txt; d.setAttribute('data-volatile', '');
   d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = Math.max(60, r.top + 6) + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, Math.max(300, aMs(900)));
 }
@@ -185,7 +187,7 @@ function showStep(e) {   // the change this step made, copied from the real stat
   var now = G.pl[e.seat].board, was = UI.pre.board[e.seat], s = now[e.h][e.c]; if (s) was[e.h][e.c] = PP.clone(s);
   if (e.k === 'play') was.forEach(function (r, h) { r.forEach(function (x, c) { if (x && now[h][c]) x.eggs = Math.min(x.eggs, now[h][c].eggs); }); });   // eggs paid leave the nests
   if (e.egg > 1 || e.moved) UI.pre.board[e.seat] = PP.clone(now);
-  UI.pre.food[e.seat] = PP.clone(G.pl[e.seat].food); drawMat();
+  UI.pre.food[e.seat] = PP.clone(G.pl[e.seat].food); drawMat(); stepFace(e);
 }
 function lit(el) { if (el) { el.classList.remove('firing'); void el.offsetWidth; el.classList.add('firing'); } return el; }
 function showMatOf(seat) { if (UI.fast || !UI.pre) return; UI.show = seat === UI.view ? null : seat; drawMat(); }

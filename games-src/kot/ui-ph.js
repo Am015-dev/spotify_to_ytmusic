@@ -33,15 +33,14 @@ setInterval(()=>{try{if(phOn()&&typeof V3!=='undefined'&&V3.cam&&V3.r&&Math.abs(
 window.phNearMon=function(ev){if(!V3.cam||!V3.mons)return -1;const r=ev.target.getBoundingClientRect();let best=-1,bd=44;
   V3.mons.forEach((o,k)=>{const v=o.g.position.clone().add(new THREE.Vector3(0,2.2,0)).project(V3.cam);const x=r.left+(v.x+1)/2*r.width,y=r.top+(1-v.y)/2*r.height;const d=Math.hypot(ev.clientX-x,ev.clientY-y);if(d<bd){bd=d;best=k}});return best};
 // ---- small helpers ----
-const phAria={'dr-market':'Cards for sale','dr-mine':'Your cards','dr-mons':'All monsters','dr-log':'Chronicle: what happened','dr-menu':'Menu: rules, sound, speed, new game'};
+const phAria={'dr-market':'Cards for sale','dr-mine':'Your cards','dr-mons':'All monsters','dr-log':'What happened','dr-menu':'Menu'};
 function phLabels(){for(const b of document.querySelectorAll('header.gx-bar [data-gx]'))b.setAttribute('aria-label',phAria[b.dataset.gx]||b.title||'Menu');
-  const p=$ph('pausebtn');if(p){p.setAttribute('aria-label',UI.paused?'Resume the computer':'Pause the computer');p.classList.toggle('paused',!!UI.paused)}
   const a=$ph('advbtn');if(a)a.setAttribute('aria-label','What should I do now, and why?');
   const k=document.querySelector('.gx-dock-head [data-gx="dock"]');if(k)k.setAttribute('aria-label','Hide panel')}
 function phBuild(){const dk=document.querySelector('.gx-dock');if(!dk||$ph('pchips'))return;
   const mk=(id,tag,cls)=>{const e=document.createElement(tag||'div');e.id=id;if(cls)e.className=cls;dk.appendChild(e);return e};
   mk('pchips').classList.add('gx-pills');if(!$ph('pshop'))mk('pshop');mk('pfeed').setAttribute('aria-live','polite');const pc=mk('pcx','section','box');pc.setAttribute('role','dialog');pc.setAttribute('aria-label','Details');
-  pc.innerHTML='<div class="pcx-h"><b id="pcxt"></b><span id="pcxa"></span><button class="gx-x" data-ph="close" aria-label="Close">×</button></div><div class="pcx-b" id="pcxb"></div>';
+  pc.innerHTML='<div class="pcx-h"><b id="pcxt"></b><span id="pcxa"></span><button class="gx-x" data-ph="close" aria-label="Close">×</button></div><div class="pcx-b nocut" id="pcxb"></div>';
   phLabels()}
 // ---- monster chips ----
 function phChips(){const el=$ph('pchips');if(!el)return;if(!G){el.innerHTML='';return}
@@ -56,21 +55,16 @@ function phTiles(){const el=$ph('pshop');if(!el)return;if(!phShopOK()||!G.market
   el.innerHTML=G.market.map((id,k)=>{const C=CARDS[base(id)],c=costOf(p,id),ok=canBuy(p,k);return `<button class="ptile ${k===sg?'sugg':''} ${ok?'ok':'no'}" data-shop="${k}" aria-label="${esc(C.n)}, costs ${c} energy${k===sg?', recommended':''}${ok?'':', not affordable'}. Tap to open the shop."><span class="cost">${c}</span><b>${esc(C.n)}</b>${k===sg?'<i class="star">★</i>':''}</button>`}).join('')}
 function phShopBody(){const me=meSeat();const buyPh=phShopOK();const pl=buyPh||me<0?cur():G.pl[me];const sg=buyPh?suggestCard(pl):-1;
   const adv=buyPh&&sg>=0?advise():null;
-  let h=`<p class="pcx-sub">${buyPh?`You have <b>${pl.en} ⚡</b>. ${sg>=0?'The starred card is our pick.':'Nothing here is a great buy: saving ⚡ is fine.'}`:`<i class="cc-back" aria-hidden="true"></i>${G.deck.length} cards in the deck. You can buy in step 4 of your turn.`}</p>`;
+  let h=`<p class="pcx-sub">${buyPh?`You have <b>${pl.en} ⚡</b>. ${sg>=0?'One card is our pick, the reason stands below it.':'Nothing here is a great buy: saving ⚡ is fine.'}`:`<i class="cc-back" aria-hidden="true"></i>${G.deck.length} cards in the deck. You can buy in step 4 of your turn.`}</p>`;
   h+=G.market.map((id,k)=>{const C=CARDS[base(id)],c=costOf(pl,id),ok=buyPh&&canBuy(pl,k);
-    return `<div class="pcard ${C.t} ${k===sg?'sugg':''}"><div class="pcc"><span class="cost" aria-label="costs ${c} energy">${c}</span><span class="art" aria-hidden="true">${cardIcon(id)}</span></div><div class="pct"><b>${k===sg?'<em class="rec">★ Recommended</em> ':''}${esc(C.n)}</b><span class="ty">${chipOf(C)}${C.kw?' · '+esc(C.kw.toUpperCase()):''}</span><p>${cx(C.x)}</p>${k===sg&&adv?`<p class="why"><b>Why:</b> ${esc(adv.w.replace(C.x,'').trim()||adv.w)}</p>`:''}</div>${buyPh?`<button class="btn buy ${ok?'primary':''}" data-card="${k}" ${ok?'':'disabled'} aria-label="${ok?'Buy':'Cannot buy'} ${esc(C.n)}">${esc(buyLabel(pl,k))}</button>`:''}</div>`}).join('');return h}
+    return `<div class="pcard pn-sale ${k===sg?'sugg':''}">${cardPic(id,'pn-pic')||`<span class="pn-pic">${cardIcon(id)}</span>`}<h3>${esc(C.n)}</h3><p class="k"><span class="pn-cost" aria-label="costs ${c} energy">${pnIcon('E')}${c}</span><span>${PN_KIND[C.t]||'Card'}${C.kw?', '+esc(C.kw):''}</span></p><p>${esc(C.x)}</p>${k===sg&&adv?`<p><b>Our pick.</b> ${esc(adv.w.replace(C.x,'').trim()||adv.w)}</p>`:''}${buyPh?`<button class="pb ${ok?'go':''}" data-card="${k}" ${ok?'':'disabled'} aria-label="${ok?'Buy':'Cannot buy'} ${esc(C.n)}">${esc(buyLabel(pl,k))}</button>`:''}</div>`}).join('');return h}
 // ---- one pop-up at a time: shop, monster info, the result line ----
 function phPop(kind,arg){PHN.pop=kind;PHN.arg=arg;phRender();const b=$ph('pcxb');if(b)b.scrollTop=0}
 function phClose(){if(!PHN.pop)return false;PHN.pop=null;phRender();return true}
 function phPopHTML(){if(!G||UI.info){PHN.pop=null;return null}
-  if(PHN.pop==='shop'){const buyPh=phShopOK();return {t:'🃏 Shop',a:buyPh?`<button class="btn sweep" data-act="sweep" ${cur().en<2?'disabled':''}>New cards · 2 ⚡</button>`:'',b:phShopBody()}}
+  if(PHN.pop==='shop'){const buyPh=phShopOK();return {t:'Cards for sale',a:buyPh?`<button class="pb sweep" data-act="sweep" ${cur().en<2?'disabled':''}>New cards · 2 ⚡</button>`:'',b:phShopBody()}}
   if(PHN.pop==='mon'){const p=G.pl[PHN.arg];if(!p){PHN.pop=null;return null}
-    let h=monDetail(p).replace(/ id="mon-\d+"/,'');
-    {const tmp=document.createElement('div');tmp.innerHTML=h;const hands=[...tmp.querySelectorAll('.mc.hand')];hands.forEach(e=>e.dataset.owner=String(p.i));
-     // hot-seat: only the monster whose turn it is may see its hand (the device is shared)
-     if(G.mode==='hot'&&p.i!==G.active&&hands.length&&p.hand.length){hands.forEach((e,j)=>{if(j)e.remove()});const e0=hands[0];e0.innerHTML=`<b> ${p.hand.length} evolution card${p.hand.length===1?'':'s'} in hand</b> <i>hidden</i>`}
-     h=tmp.innerHTML}
-    return {t:`${MONS[p.m].n}${p.i===G.active&&!G.winner?' · its turn':''}`,a:'',b:`<div class="monwrap">${h}</div>`}}
+    return {t:`${MONS[p.m].n}${p.i===G.active&&!G.winner?(p.i===meSeat()?' · your turn':' · its turn'):''}`,a:'',b:monDetail(p).replace(/ id="mon-\d+"/,'')}}
   if(PHN.pop==='banner'){return {t:'What just happened',a:'',b:`<div class="banwrap">${UI.banner||''}</div>`}}
   return null}
 function phSeatInfo(k){if(!G||UI.info)return;if(UI.choice)return;phPop('mon',k)}
