@@ -28,23 +28,7 @@ function startInfo(d){const mv=validMoves(d).filter(m=>m.a==='start');const by={
   const out=[];for(const k in by){const l=by[k];const hor=l[0].edge==='top'||l[0].edge==='bottom';l.sort((a,b)=>hor?a.w[0]-b.w[0]:a.w[1]-b.w[1]);
     l.forEach((o,i)=>{o.side=hor?'LR'[i]:'UD'[i];o.sideWord=hor?['left','right'][i]:['upper','lower'][i];o.lab=o.idx+o.side;out.push(o)})}
   return out}
-// the safe start: every legal mark is scored by the counted chance a leviathan blocks or sinks you before your first turn (sinkRisk over the
-// rolls of the players ahead of you, plus your own) and, after your best first tile from there, before your second turn: the "out after
-// 1-2 decisions" danger. Lowest combined chance wins; ties go to the hard computer's own start score.
-function safeStart(K,d){const key=G.logN+':'+d+':'+G.sp;if(UI.ssKey===key)return UI.ssM;let best=null;
-  try{const mv=genMoves(K,d).filter(m=>m.a==='start');const ev=evFirst(K,d),hand=K.hands[d]||[];const L=AILV.hard,rng=mkRng(kHash(K));
-    for(const m of mv){const B=Object.assign({},K,{ships:K.ships.map(s=>Object.assign({},s))});const S=B.ships[d];S.x=m.x;S.y=m.y;S.e=m.e;S.on=null;S.alive=true;
-      const r1=sinkRisk(B,d,ev,1500);let r2=1;
-      for(let t=0;t<hand.length;t++){if(!isCur(hand[t]))continue;for(let r=0;r<4;r++){const h=hypo(B,S,hand[t],r);if(h.dead.includes(d))continue;const S2=h.B.ships[d];if(!S2.alive||S2.x==null)continue;
-        const q=sinkRisk(h.B,d,null,300);if(q<r2)r2=q}}
-      const dg=1-(1-r1)*(1-r2),sc=startScore(K,d,m,L,rng);
-      const v={m,r1,r2,dg,sc};if(!best||Math.round(v.dg*100)<Math.round(best.dg*100)||Math.round(v.dg*100)===Math.round(best.dg*100)&&v.sc>best.sc)best=v}}catch(e){console.error(e)}
-  UI.ssKey=key;UI.ssM=best;return best}
-function startAdvice(K,d,info){const b=safeStart(K,d);const m=b&&b.m;if(!m)return null;
-  const o=info.find(x=>x.m.x===m.x&&x.m.y===m.y&&x.m.e===m.e);if(!o)return null;
-  return {o,b,why:`${o.edge[0].toUpperCase()+o.edge.slice(1)} ${o.idx}, ${o.sideWord} mark: ${riskPct(b.r1)} chance a leviathan blocks or sinks you before your first turn, the lowest of every mark${b.r2<1?` (and about ${riskPct(b.r2)} before your second turn with your best tile)`:''}.`}}
 const levNm=id=>levName(id);
-function monHits(mo,sqs){const f=[];if(!mo||mo.k!=='L')return f;for(let die=1;die<=5;die++){const a=LEV[mo.id].arr[die-1];if(a==='R')continue;const dd=DIR[(DIRN[a]+mo.r)%4],tx=mo.x+dd[0],ty=mo.y+dd[1];if(sqs.some(q=>q&&q[0]===tx&&q[1]===ty))f.push(die)}return f}
 // ONE line per leviathan that matters (replaces the two duplicate warnings)
 function threatHTML(K,seat,m,A){const S=K.ships[m?m.s:seat];if(!S||S.x==null&&!S.on)return '';let ids,sqs;
   if(A&&A.st==='ok'){ids=A.mons;sqs=[A.end];if(A.on)sqs.push(A.on)}else if(A)return '';else{ids=adjMons(K,S);sqs=[[S.x,S.y]];if(S.on)sqs.push(S.on)}
@@ -52,46 +36,6 @@ function threatHTML(K,seat,m,A){const S=K.ships[m?m.s:seat];if(!S||S.x==null&&!S
   return ids.map(id=>{const mo=K.mons.find(q=>q.id===id&&q.k==='L');if(!mo)return '';const f=monHits(mo,sqs);
     const pc=Math.round(16/36*f.length/6*100);
     return `<span class="warn-l thr" data-mon="${id}">${esc(levName(id))} is next to ${when}. `+(f.length?`A ${f.join(' or ')} on its roll sinks you. About ${pc}% each turn.`:`It cannot reach you now.`)+`</span>`}).filter(Boolean).join('<br>')}
-// ---------- the Safest-move advisor: the hard computer's own evaluation (ai.js: scoreMove, hypo, safeOpts, drawSafe, mcRisk) plus a 2-turn look-ahead ----------
-// chance (over the tile I will draw) that I can still sail safely this coming turn AND the one after, ignoring leviathan moves: the "am I being trapped" look-ahead
-function surv2(B,seat,after){const S=B.ships[seat];if(!S||!S.alive||S.x==null)return .5;let tot=0;
-  for(let t=0;t<35;t++){const hand=after.concat([t]);let best=0;
-    for(let ci=0;ci<hand.length&&best<1;ci++){const c=hand[ci];if(!isCur(c))continue;
-      for(let r=0;r<4&&best<1;r++){const sim=simPlace(B,S.x,S.y,c,r);const o=sim.res[seat];if(!o||o.st==='edge'||o.st==='mon'||sim.coll.includes(seat))continue;
-        if(o.st==='gate'){best=Math.max(best,.5);continue}
-        const h2=hypo(B,S,c,r),S2=h2.B.ships[seat];if(!S2||!S2.alive||S2.x==null)continue;
-        const p=safeOpts(h2.B,S2,hand.filter((x,i)=>i!==ci))>0?1:drawSafe(h2.B,S2);if(p>best)best=p}}
-    tot+=best}
-  return tot/35}
-function advise(K,seat,o){o=o||{};const L=Object.assign({},AILV.hard,{look:o.look!=null?o.look:0});const W2=o.w2!=null?o.w2:700;CUR_RNG=mkRng((kHash(K)^0x5bd1e995)>>>0);MCC={};
-  const mv=genMoves(K,seat);const out=[];const hand=K.hands[seat];
-  for(const m of mv){let sc=scoreMove(K,seat,m,L),info={tier:3};
-    if(m.a==='place'){const S=K.ships[m.s],tile=hand[m.t];const hy=hypo(K,S,tile,m.r);info.sinks=hy.dead.includes(seat);info.hurts=hy.dead.some(i=>i!==seat&&sameTeam(K,i,seat));
-      if(info.sinks)info.tier=0;
-      else{const S2=hy.B.ships[seat];const after=hand.filter((c,i)=>i!==m.t);
-        if(S2&&S2.alive&&S2.x!=null){info.n=safeOpts(hy.B,S2,after);info.fd=drawSafe(hy.B,S2);info.pl=info.n>0?0:1-info.fd;info.s2=surv2(hy.B,seat,after);
-          sc+=W2*(info.s2-1);info.trap2=info.s2<.35;
-          info.tier=info.pl>=.999||info.s2<.02?1:(info.trap2?2:3);
-          info.rk=sinkRisk(hy.B,seat,null,2000);info.dg=1-(1-info.rk)*Math.max(.02,info.s2)}
-        else if(S2&&S2.alive)info.tier=2}
-      if(info.hurts)sc-=400}
-    else if(m.a==='cannon'){info.rk=sinkRisk(Object.assign({},K,{mons:K.mons.filter(x=>x.id!==m.m)}),seat);info.dg=info.rk}
-    else if(m.a==='pass'){info.rk=sinkRisk(K,seat);info.dg=info.rk}
-    out.push({m,sc,info})}
-  // the star: never a sinking move; then the lowest chance of being out within two turns (a leviathan before my next turn, or no safe tile after it), to the whole percent; ties go to the computer's own score
-  const dg=x=>x.info.tier===0?9:x.info.dg!=null?Math.round(x.info.dg*100):x.info.tier>=3?50:x.info.tier===2?70:95;
-  out.sort((a,b)=>(b.info.tier===0?0:1)-(a.info.tier===0?0:1)||dg(a)-dg(b)||b.sc-a.sc);return out}
-function recMove(d){const key=G.logN+':'+d+':'+(G.q?1:0);if(UI.recKey===key&&UI.recA)return UI.recM;let a=null;try{a=advise(knowledge(d),d)}catch(e){console.error(e)}
-  UI.recKey=key;UI.recA=a;UI.recM=a&&a.length?a[0].m:null;return UI.recM}
-function recHTML(K,d,pl,full){const m=recMove(d);if(!m)return '';const a=UI.recA||[];const me=a.find(x=>x.m===m)||a[0];let why='',lab='';
-  if(m.a==='place'){const A=analyse(K,d,m);const nb=a.filter(x=>x.m.a==='place'&&x.info.tier===0).length,nt=a.filter(x=>x.m.a==='place'&&(x.info.tier===1||x.info.tier===2)).length;
-    lab=`tile ${m.t+1} turned ${m.r*90} degrees`;
-    why=A.st==='ok'?`Your junk sails ${A.n} current${A.n>1?'s':''} and stops at column ${A.end[0]+1}, row ${A.end[1]+1}`+(K.mons.some(q=>q.k==='L')?`, ${distMon(K,A.end)} square${distMon(K,A.end)===1?'':'s'} from the nearest leviathan`:'')+'.':A.st==='gate'?'It leads into the Rift Gate.':'Every placement is risky; this one is the least bad.';
-    const n=me.info.n;why+=n!=null?(n>0?` Next turn you would still have ${n} safe placement${n>1?'s':''}.`:' Next turn you would depend on the tile you draw.'):'';
-    why+=` Right now ${nb} of ${pl.length} placements would sink you`+(nt?`, and ${nt} more would leave you trapped within two turns.`:'.')}
-  else if(m.a==='cannon'){lab=`fire the Deck Cannon at ${levName(m.m)}`;why='It removes a leviathan that is next to you.'}
-  else if(m.a==='gate'){lab='play the Rift Gate';why='It moves you away from danger.'}else{lab='pass';why='You have nothing to play.'}
-  return `<div class="rec"><b>Safest move:</b> ${lab}.${full?` <span class="tiny">${why}</span>`:''}${m.a==='place'?` <button class="btn small" data-a="sugg">Show me the safest move</button>`:''}</div>`}
 // ---------- why a junk sank ----------
 function causeOf(why){const w=String(why||'');let m;
   if(/off the edge|sailing off/.test(w))return {k:'edge',t:'its wake ran off the edge of the chart.'};
@@ -184,7 +128,8 @@ function ovPos(force){const root=$('#ov');if(!root||!OV.items.length)return;cons
       if(ds.k==='route'){const e=pp[pp.length-1];tfm(it.el,e);tfm(it.el2,pp[0]);ovRouteLabels(it,root)}
       else{const a=pp[pp.length-2]||pp[0],b=pp[pp.length-1];const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const L=30,W=17;const h=[[b[0],b[1]],[b[0]-L*Math.cos(ang)+W*Math.sin(ang),b[1]-L*Math.sin(ang)-W*Math.cos(ang)],[b[0]-L*Math.cos(ang)-W*Math.sin(ang),b[1]-L*Math.sin(ang)+W*Math.cos(ang)]];it.head.setAttribute('points',h.map(x=>x.join(',')).join(' '))}}
     else if(ds.ship){const s=TWKit._S&&TWKit._S.ships[ds.ship];const q=s&&s.alive!==false&&!(s.sink>.4)?P(s.x,.05,s.z):null;tfm(it.el,q);if(q)it.el.classList.toggle('lf',q[0]>root.clientWidth-76)}
-    else{tfm(it.el,P(ds.wx,ds.wy||.05,ds.wz));
+    else{let q=P(ds.wx,ds.wy||.05,ds.wz);if(q&&ds.k==='mark')q=[Math.max(20,Math.min(root.clientWidth-20,q[0])),Math.max(20,Math.min(root.clientHeight-20,q[1]))];tfm(it.el,q);   // a junk that sank over the rim: its cross stays whole inside the frame
+
       // phone start-square target: 44 px across the edge, along the edge the square's real pitch minus a 4 px gap (never wider than 44, never overlapping)
       if(ds.sq){const a=P(ds.wx,.05,ds.wz),b=P(ds.wx+1,.05,ds.wz);if(a&&b){const s=Math.max(24,Math.min(44,Math.ceil(Math.abs(b[0]-a[0])-3))),v=/e-(left|right)/.test(it.el.className);it.el.style.width=(v?44:s)+'px';it.el.style.height=(v?s:44)+'px';it.el.style.margin=(v?-s/2:-22)+'px 0 0 '+(v?-22:-s/2)+'px'}}}}}
 // the route's Stop label stays inside the chart (R38: "Off the edge" ran past the right edge at 375x553), and the small "start" label never sits on it:

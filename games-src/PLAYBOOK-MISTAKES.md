@@ -7,6 +7,7 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | redline-rally | "it looks like a spreadsheet, not a fun game; even pixel art games of 128 kB look much better" (the new table: right parts, white panels, flat shapes, half the screen empty; our review gave it 8) | 4.14 |
 | 22 Dec | gloamwar/Basileia | "has improved but it misses the fun and the joy of the board game, very stiff and boring, not like a strategy game; the gameplay needs to improve a lot" | the table is accepted as better; 3.12 |
 | 22 Dec | doorkick-dungeon | "you miss several cards" (our expansion sets had 52 to 59 cards, the published ones about 112) | an expansion is done when its number and mix of cards match the published set; count and write the table before saying "included" |
 | 22 Dec | doorkick-dungeon | "I do not see in play many new cards, are you sure they are included?" (they were, behind switches that start off, with borrowed pictures) | new content is on by default, comes in the first turns, and looks new |
@@ -168,6 +169,15 @@ Hide the text: it must still look like people at a table.
 4.12b No old photographs or engravings cropped into tiles. One family of clear drawings; no two places or cards look alike.
 4.12 The picture is the thing it is named after (22 Dec: the first animal, a "wombat", was a beaver).
 
+4.14 The right parts in white boxes are a spreadsheet. A game screen is a place with a mood (Redline Rally, 22 Dec, 4th no).
+    - Squint test: blur the screenshot. If you see rectangles on a plain ground, it is a form; if you see a place with things in it, it is a game.
+    - The world fills the screen from edge to edge. Mats, cards and rivals lie IN it, made of a material (wood, steel, leather, cloth); no white panel, no
+      grey caption under everything, no empty half.
+    - Every card has a picture, every rival a face and a way of moving, the main pieces are big enough to love.
+    - Things happen: what moves has weight, dust, light, sound and a reaction of the others; at rest something small lives (flags, water, a crowd).
+    - Our own proof that drawn shapes are enough: the journey map of crown-city-smash. Put your screen beside it: same richness or not done.
+    - Reviewers score FEEL with this rule: a spreadsheet look is 4 at most, however correct the table is.
+
 ## 5. One set of numbers (replaces all others)
 | | Value |
 |---|---|
@@ -226,7 +236,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | 8 8 7 8 8 7 | 8 8 7 8 8 8 | new table, recognised; owner's retest; long rounds and Boost button: in work |
+| redline-rally | 8 8 7 8 4 6 | 8 8 7 8 4 5 | owner NO (22 Dec, 4th): "a spreadsheet"; look redesign in work (feel and layout scores corrected) |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
 | stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
@@ -243,12 +253,13 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | **7 7 8 7 7 7** | 7 7 8 8 7 5 | laptop hand to fix |
-| sands-of-qamar | 4 7 7 7 8 6 | 4 8 7 8 8 7 | owner NO (22 Dec), scores were too kind; redesign in work |
+| sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
 | thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
-| shipwreck-isle | 6 7 6 7 6 5 | 6 7 6 7 7 7 | owner NO (22 Dec); scores are of the build before the redesign in work |
+| shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work |
 | vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
-| final-approach | 5 7 7 7 7 5 | 5 7 7 8 7 5 | lessons and full flight in work |
+| final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
+| hoardbreakers | - | - | NEW (owner, 22 Dec): co-op dungeon adventure, brief in hoardbreakers/BRIEF.md; slice in work |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:

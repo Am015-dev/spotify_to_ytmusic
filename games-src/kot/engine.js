@@ -49,7 +49,7 @@ function fxSound(t,c){if(typeof sfx!=='function')return;if(/K\.O\./.test(t))sfx(
 function snd(n){if(typeof sfx==='function')sfx(n)}
 /* resources. Curses can block gains for everyone but the Brass Beetle holder. */
 function gainVP(p,n){if(n<=0||!p.alive)return 0;if(curseOn('k_tut')&&scarab()!==p.i){cov('curse:tut');return 0}
-  p.vp+=n;if(p.stats)p.stats.stars+=n;fx(p.i,'+'+n+'★','star');
+  p.vp+=n;if(p.stats)p.stats.stars+=n;if(G.first)FG.star(p,n,G.phase==='start'||G.step===3?'city':G.phase==='buy'?'card':'dice');fx(p.i,'+'+n+'★','star');
   if(n>=4&&G.evoOn)for(const q of others(p))if(hasE(q,623)){gainVP(q,hasE(q,623));cov('evo:623')}
   return n}
 function loseVP(p,n){const d=Math.min(p.vp,Math.max(0,n));p.vp-=d;if(d)fx(p.i,'-'+d+'★','star');return d}
@@ -123,7 +123,7 @@ function pickEvo(p,init,done){if(!G.evoOn||!p.alive){done();return}
 
 /* ---------- turn flow ---------- */
 function startTurn(){
-  if(G.winner)return;
+  if(G.winner||G.first&&FG.hold())return;   // first game (first.js): the window at the end of a stage
   const p=cur();G.phase='start';G.tid++;G.step=1;UI.banner='';
   const x=G.xturn||{};G.xturn=null;G.less=x.less||0;
   G.tf={dealt:0,lost:{},wound:{},safe:{},left:[],hunt:null,sneaky:[],cheer:0,nofate:!!x.nofate,frenzyTurn:x.frenzy||null,extra:!!x.extra,startIn:[G.city,G.bay],uses:{}};
@@ -204,13 +204,13 @@ function retireKw(p,src,id){if(src==='c'){const j=(G.limbo||[]).indexOf(id);if(j
 function startRoll(p){
   const nd=diceCount(p);
   G.dice=[];for(let k=0;k<nd;k++)G.dice.push({f:faceOf({}),k:false,x:k>=6});G.dice.push(...exDice(p));
-  G.rolls=rerollsOf(p);G.rollId++;G.phase='roll';G.step=1;G.aiMarked=false;G.tf.uses={};snd('dice');if(p.human)setTimeout(()=>snd('turn'),650);
+  G.rolls=rerollsOf(p);if(G.first)FG.dice(p,1);G.rollId++;G.phase='roll';G.step=1;G.aiMarked=false;G.tf.uses={};snd('dice');if(p.human)setTimeout(()=>snd('turn'),650);
   lg(p.i,`${mname(p)} rolls ${nd} dice.`);refresh()}
 function diceCount(p){if(has(p,'skull'))cov('card:skull');if(has(p,'w_cyb'))cov('wick:cyb');if(p.tok.shrink)cov('card:shrink:less');if(curseOn('k_flood'))cov('curse:flood');if(curseOn('k_false'))cov('curse:false:dice');let n=6+has(p,'skull')+has(p,'w_cyb')-(p.tok.shrink||0)-(p.dmod||0);if(curseOn('k_flood'))n--;if(curseOn('k_false'))n+=2;if(G.cold>=0&&G.cold!==p.i){n--;cov('evo:14')}n-=G.less;return Math.max(0,n)}
 function rerollsOf(p){['brain','w_dev','c_statue','m_free'].forEach(k=>{if(has(p,k))cov((k[0]==='w'?'wick:':k[0]==='c'&&k[1]==='_'?'cost:':'card:')+k.replace(/^[wc]_/,''))});if(curseOn('k_sand'))cov('curse:sand');let r=2+has(p,'brain')+has(p,'w_dev')+has(p,'c_statue')+has(p,'m_free');if(curseOn('k_false'))r++;if(curseOn('k_sand'))r--;
   if(G.bliz>=0&&G.bliz!==p.i){r=0;cov('evo:16')}if(G.tf.catnip)r=0;return Math.max(0,r)}
 const noReroll=d=>d.fz||(curseOn('k_horus')&&(d.f==='C'||d.f==='C2'))||(curseOn('k_scribe')&&d.f==='1');
-function reroll(){G.dice.forEach(d=>{if(!d.k&&!noReroll(d))d.f=faceOf(d)});G.rollId++;UI.banner='';snd('dice')}
+function reroll(){G.dice.forEach(d=>{if(!d.k&&!noReroll(d))d.f=faceOf(d)});if(G.first)FG.dice(cur());G.rollId++;UI.banner='';snd('dice')}
 function doReroll(kind){const p=cur();
   if(kind==='mind'){if(p.en<1)return;p.en-=1;cov('card:mind')}else if(kind==='smoke'){if(!(p.tok.smoke>0))return;p.tok.smoke--;cov('card:smoke');if(p.tok.smoke<=0){discardCard(p,'smoke');lg(p.i,`${mname(p)} uses its last puff of smoke.`)}}
   else if(kind==='free'){}
@@ -840,5 +840,5 @@ function refresh(){if(G&&G.phase==='roll'&&!G.dice.length&&!UI.choice&&!UI.pendi
 /* watchdog: a turn stuck in its 'start' step with nothing to answer or wait for (4.5 s) goes on to the roll, so the dice always come */
 const WD={sig:'',n:0};setInterval(()=>{try{if(!G||G.winner||G.phase!=='start'||UI.choice||UI.pending||UI.busy||UI.intro||UI.info||UI.paused||(typeof NET!=='undefined'&&NET.on)){WD.n=0;return}
   const sig=G.gid+':'+G.tid+':'+G.active;if(sig!==WD.sig){WD.sig=sig;WD.n=1;return}if(++WD.n>=3){WD.n=0;G.dice=[];G.tf=Object.assign(tfBase(),G.tf||{});startRoll(cur())}}catch(x){}},1500);
-function save(){try{if(G&&!(typeof NET!=='undefined'&&NET.on))localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
+function save(){if(G&&G.first){FG.save();return}try{if(G&&!(typeof NET!=='undefined'&&NET.on))localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
 function load(){try{const s=localStorage.getItem(SAVE);return s?JSON.parse(s):null}catch(e){return null}}

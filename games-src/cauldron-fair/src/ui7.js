@@ -169,7 +169,7 @@ function pxSync() {
   PX.drop.visible = true; const dp = pxPos(p.droplet); pxMoveMark(PX.drop, dp.x, dp.y, csz * .86, snapAll);
   const hasRat = p.rat > 0 && p.rat > p.droplet; PX.rat.visible = hasRat; if (hasRat) { const rp = pxPos(p.rat); pxMoveMark(PX.rat, rp.x, rp.y - csz * .08, csz * 1.0, snapAll); }
   PX.ringAt = pxPos(CF.spaceOf(p)); PX.ring.visible = !!PX.ringAt; pxAhead(CF.spaceOf(p));
-  PX.boomNow = !!p.boom; PX.boardSp.tint = p.boom ? 0xffb090 : 0xffffff;
+  PX.boomNow = !!p.boom; PX.boardSp.tint = p.boom ? 0xffb090 : (viewSeat() >= 0 && p.seat !== viewSeat()) ? 0x86a8e8 : 0xffffff;
   PX.snap = false; PX.dirty = true; PX.chipsN = p.pot.length;
 }
 function pxMoveMark(sp, x, y, d, snap) {

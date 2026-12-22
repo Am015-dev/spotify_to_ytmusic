@@ -15,7 +15,7 @@ for(let k=0;k<400&&!(gotSunk&&gotExp);k++){await p.waitForTimeout(300);
   if(s.over)break;
   if(s.mine){if(s.q){if(!gotQ&&s.qk==='cannonDraw'){gotQ=true;await shot('8_cannonDraw')}await p.click('#dockbody [data-a=q]');continue}
     if(s.setup){await p.click('#dockbody [data-a=startmark]:not([disabled])');continue}
-    await p.evaluate(()=>{const m=recMove(sideToAct());if(m&&m.a==='place')UI.sel={t:m.t,r:m.r,s:m.s};else if(m&&m.a!=='place'){}render()});
+    await p.evaluate(()=>{const m=aiMove(sideToAct(),'hard');if(m&&m.a==='place')UI.sel={t:m.t,r:m.r,s:m.s};else if(m&&m.a!=='place'){}render()});
     const pb=await p.$('#dockbody [data-a=place]:not([disabled])');if(pb)await pb.click();else{const pa=await p.$('#dockbody [data-a=pass],#dockbody [data-a=cannon]');if(pa)await pa.click();}}
   if(s.sunk&&!gotSunk){gotSunk=true;await p.waitForTimeout(700);await shot('6_sunk')}
   if(s.exp&&!gotExp&&!s.busy){gotExp=true;await shot('9_expansions')}}

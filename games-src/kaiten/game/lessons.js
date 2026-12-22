@@ -16,7 +16,7 @@
   var ready = function () { return typeof G !== 'undefined' && typeof newGame === 'function' && typeof UI !== 'undefined' && typeof render === 'function' && typeof KK !== 'undefined' && KK.AI; };
   // a 2-diner deal from named dishes; every card id is still used exactly once (the rest stay in the deck)
   function stack(sp) {
-    try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } try { goalCard.seen = 1; } catch (e) { }
+    try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
     UI.seed = 7; newGame('vs', { np: 2 }); UI.coach.level = 'off'; UI.coach.userOff = true;
     var used = {}, take = function (k) { for (var i = 0; i < KK.NCARDS; i++) if (!used[i] && K(i) === k) { used[i] = 1; return i; } };
     var me = sp.me.map(take), op = sp.opp.map(take), mt = (sp.myT || []).map(take), ot = (sp.oppT || []).map(take), rest = [];
