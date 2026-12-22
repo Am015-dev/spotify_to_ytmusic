@@ -220,7 +220,7 @@ document.addEventListener('click', function (e) {
 function storyOpen() { if (!window.GXC) return; $('#start').hidden = true; GXC.open(); }   // the title steps aside so its buttons never sit under the map
 function tutLeave() { UI.mode = 'quick'; UI.tutor = false; UI.tut = null; coachHide(); }
 function tutStart(o) {
-  if (window.GXST && window.__wmLessons) { try { GX.close(); } catch (e) { } if (window.GXC && GXC.close) try { GXC.close(); } catch (e) { } try { GXT.markDone('wildmark'); } catch (e) { } UI.prefs.played = 1; savePrefs(); GXST.picker(); return; }   // default path: the scenario lessons (lessons.js); the floating window below is the fallback
+  if (window.GXST && window.__wmLessons) { try { GX.close(); } catch (e) { } if (window.GXC && GXC.close) try { GXC.close(); } catch (e) { } GXST.picker(); return; }   // default path: the scenario lessons (lessons.js); the floating window below is the fallback
   try { GX.close(); } catch (e) { } if (window.GXC && GXC.close) try { GXC.close(); } catch (e) { }
   try { if (window.GXT && GXT.running()) GXT.stop(); } catch (e) { }
   UI.coachPrologue = !!(o && o.prologue); UI.prefs.played = 1; savePrefs();

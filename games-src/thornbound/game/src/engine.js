@@ -622,7 +622,7 @@ PICKH.contraband=(seat,opt,d)=>{if(opt.yes)doJourney(seat,d.id)};
 act('cmd:flank','day',seat=>{const c=G.clash,o=[];const dests=[0,1,2].filter(r=>r!==c.r&&!G.reg[r].done&&!lockedFor(seat,r));if(!dests.length)return o;
   for(const id of myClash(seat))if(eff(id).cm.flank&&!c.used[id+':flank'])o.push({id,p:{card:id},label:'Flank with '+cname(id)+': move it to another unresolved Region'});return o},
   (seat,p)=>{const c=G.clash;c.used[p.card+':flank']=1;const dests=[0,1,2].filter(r=>r!==c.r&&!G.reg[r].done&&!lockedFor(seat,r));
-    askPick(seat,'flank','Flank: choose the Region '+cname(p.card)+' moves to.',dests.map(r=>({k:'r'+r,r,label:'Move to '+regionName(r)})),'flank',{card:p.card})},true);
+    askPick(seat,'flank','Flank: '+cname(p.card)+' moves. Choose its new Region.',dests.map(r=>({k:'r'+r,r,label:'Move to '+regionName(r)})),'flank',{card:p.card})},true);
 PICKH.flank=(seat,opt,d)=>{const c=G.clash,from=c.r;if(holds(seat,39)&&cdef(d.card).ar==='heir')stat('kc39');moveActive(d.card,opt.r);stat('flank');lg(nm(seat)+'\'s '+cname(d.card)+' Flanks from '+regionName(from)+' to '+regionName(opt.r)+' (it fights there instead).',seat,'big',{k:'move',ids:[d.card],why:'Flank',r:from,to:opt.r});
   if(cdef(d.card).fx.includes('flankSupp')&&G.pl[seat].supp.r[from]>0){const k=G.pl[seat].supp.r[from];askPick(seat,'flankSupp','Marsh Outriders: move Supporters from '+regionName(from)+' to '+regionName(opt.r)+'?',[...Array(k+1).keys()].map(n=>({k:'n'+n,n,label:n?'Move '+n+' Supporter'+(n>1?'s':''):'Move none'})),'flankSupp',{from,to:opt.r})}};
 PICKH.flankSupp=(seat,opt,d)=>{const s=G.pl[seat].supp;s.r[d.from]-=opt.n;s.r[d.to]+=opt.n;if(opt.n)lg(nm(seat)+' moves '+opt.n+' Supporter'+(opt.n>1?'s':'')+' with the Flank.',seat)};

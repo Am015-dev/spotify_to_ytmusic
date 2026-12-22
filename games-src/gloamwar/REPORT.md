@@ -1,3 +1,15 @@
+# 22 Dec 2026, evening: the table and the battle
+
+- **Tap on the capital:** a finger that went down on the map and was lifted while the table swallowed the event stayed counted for ever; every later touch was
+  then the second finger of a pinch, so the whole map was dead on a phone. Fixed in mapview.js. Off-target taps now say what the place is. Test: tools/tap-test.js.
+- **Plan headline** opens the plan (gain, risk, first step, button), or the state of the war when no plan is picked.
+- **Battle:** a stronghold's defender decides before I throw (as in the rules), so a throw is never wasted; field battle and walls have their own odds; a phone
+  shows every place to fall back to.
+- **Table:** land.js draws the country (one picture, painted once per layout). Each nation builds its own cities. Relic = golden shrine carried by two men;
+  the Court's riders fly. Hand, decks and dice lie on a wooden edge that keeps one height.
+- **Play:** full war, published set-up, no turn limit. Numbers: rules-notes.md, last chapter.
+- **Films:** proof/table3-ph.jpg, proof/table3-pc.jpg.
+
 # [NEW8 gloamwar] report
 
 - **Branch:** shelf/W567-new-epic. Draft PR #285 into alex/brave-carson-rbpmlk. **Not deployed, no shelf card** (as the brief says).
