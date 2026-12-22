@@ -814,7 +814,7 @@ TB.map = function (opts) {
     s += '<rect x="2" y="3" width="' + sw + '" height="' + sh + '" rx="5" fill="#000" opacity=".5"/>';
     s += '<g class="tb-slotcard">';
     if (st.faceDown !== false && !st.card && st.value == null) s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.main + '" stroke="' + P.dark + '" stroke-width="1.5"/><g transform="translate(' + sw / 2 + ' ' + sh / 2 + ') scale(.7)">' + emblem(f, P.glyph) + '</g>' + (opts.backs && opts.backs[f] ? '<image href="' + opts.backs[f] + '" x="4" y="4" width="' + (sw - 8) + '" height="' + (sh - 8) + '" preserveAspectRatio="xMidYMid slice"/>' : '');
-    else { // a card you can read: its number on top, its picture below (the faction cloth and emblem until the picture is there); 3 px frame in the faction colour
+    else { // a card you can read: its number on top, its picture below (or the faction cloth), framed in the faction colour
       var v = st.card ? st.card.value : st.value, iu = IMG[(st.card && st.card.img) || st.img], pw = sw - 6, ph = sh - 33;
       s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.paper + '"/>';
       if (iu) s += '<image href="' + iu + '" x="3" y="30" width="' + pw + '" height="' + ph + '" preserveAspectRatio="xMidYMid slice"/>';
