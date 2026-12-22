@@ -17,7 +17,7 @@ const probs = [], overlaps = []; const dbg = m => { if (process.env.DBG) console
 const T = {
   trail: { t: '#hand .cd', re: /Trail Note/ }, patron: { t: '#hand .cd', re: /Patron/ },
   go: { c: '#gobtn' }, lookout: { t: '#map .site', re: /Lookout/ }, spring: { t: '#map .site', re: /Clear Spring/ }, wreck: { t: '#map .site', re: /Old Wreck/ },
-  ruin: { c: '#map .site.l1.hid' }, ledger: { t: '#row .cd', re: /Trade Ledger/ }, tent: { t: '#row .cd', re: /Canvas Tent/ },
+  ruin: { c: '#map .site.l1.hid' }, ledger: { t: '#row .cd', re: /Trade Ledger/ }, lantern: { t: '#row .cd', re: /Storm Lantern/ },
   site7: { c: '#map .site[data-i="7"]' }, site11: { c: '#map .site[data-i="11"]' }, first: { c: '#qbox [data-a=mv]' }, site5: { c: '#map .site[data-i="5"]' }, track: { c: '#track' }, pass: { c: '#passbtn' }
 };
 const SOLVE = {
@@ -27,7 +27,7 @@ const SOLVE = {
   plane: { wrong: [T.pass, T.go], right: [T.site11, T.go] },
   discover: { wrong: [T.pass, T.go], right: [T.ruin, T.go] },
   overcome: { wrong: [T.pass, T.go], right: [T.site5, T.go] },
-  market: { wrong: [T.ledger, T.go], right: [T.tent, T.go] },
+  market: { wrong: [T.ledger, T.go], right: [T.lantern, T.go] },
   research: { wrong: [T.pass, T.go], right: [T.track, T.go] },
   helper: { wrong: [T.pass, T.go], right: [T.track, T.go, T.first] }
 };
