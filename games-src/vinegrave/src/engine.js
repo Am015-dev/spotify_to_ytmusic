@@ -47,17 +47,22 @@
     log(G, -1, 'Round 1 begins.');
     return G;
   }
-  // campaign twists (only ever passed in by Story chapters)
+  // rules of one stop (only ever passed in by the journey). Every one holds for everybody at the table
   function applyTwist(G, t) {
-    if (!t) return; var n = t.param || 1, opp = G.p.slice(1);
-    if (t.id === 'rich') opp.forEach(function (p) { p.res.coin += n; p.res.compass += n; });
-    if (t.id === 'dread') for (var k = 0; k < n; k++) takeDread(G, 0, 'deck');
-    if (t.id === 'head') opp.forEach(function (p) { p.glass = n; p.note = Math.max(0, n - 1); });
-    if (t.id === 'short') G.rounds = Math.max(2, n);
+    if (!t) return; var n = t.param || 1;
+    if (t.id === 'purse') G.p.forEach(function (p) { gain(p, t.goods); });
     if (t.id === 'woken') G.sites.filter(function (s) { return s.lvl === 1; }).slice(0, n).forEach(function (x) { x.tile = G.s1.pop(); x.guard = G.guards.pop(); x.idol = null; });
     if (t.id === 'storm') G.planeCost = 2 + n;
-    if (t.id === 'idols') opp.forEach(function (p) { for (var k2 = 0; k2 < n; k2++) p.idols.push({ id: V.IDOLS[k2], used: false }); });
-    if (G.rival && (t.id === 'shrewd' || t.id === 'rich')) G.rival.vp += n * (t.id === 'rich' ? 2 : 3);
+    if (t.id === 'noplane') G.planeCost = 99;
+    if (t.id === 'dread') G.p.forEach(function (p, i) { for (var k = 0; k < n; k++) takeDread(G, i, 'deck'); shuf(G, p.deck); });
+    if (t.id === 'idols') { var deep = G.sites.filter(function (x) { return x.idol2; }); G.p.forEach(function (p, i) { p.idols.push({ id: deep[i].idol2, used: false }); deep[i].idol2 = null; }); }   // out of the deep ruins, so no idol is there twice
+    if (t.id === 'head') G.p.forEach(function (p) { p.glass = n; });
+  }
+  // what a stop of the journey hands to newGame. s = its setup in campaign.json, plus skill = the rivals' step on the ladder in ai.js
+  function stopGame(def) {
+    var s = def.setup, o = { np: s.players || 2, side: s.side, rounds: s.rounds, twist: def.twist, seats: [{ name: 'You' }] };
+    s.rivals.forEach(function (r) { o.seats.push({ name: r.name, style: r.style, ai: s.skill }); });
+    return o;
   }
   // the card row: items first, the last item stands beside the moon marker, then the artifacts. A gap closes towards the marker, the new card comes in at the far end.
   function nItems(G) { return Math.max(1, V.ROW - G.round); }
@@ -403,6 +408,6 @@
   function text(G) {
     return 'Round ' + G.round + '/' + G.rounds + ' turn ' + G.turn + (G.q ? ' q=' + G.q.h : '') + '\n' + G.p.map(function (p, i) { return i + ' ' + p.name + ' ' + JSON.stringify(p.res) + ' hand ' + p.hand.join(',') + ' note ' + p.note + ' glass ' + p.glass + ' vp ' + score(G, i).total; }).join('\n');
   }
-  var VG = { newGame: newGame, moves: moves, apply: apply, actor: actor, score: score, rivalScore: rivalScore, check: check, text: text, clone: clone, sim: sim, trOf: trOf, mayGo: mayGo, payPlan: payPlan, planOf: planOf, canOps: canOps, canGuard: canGuard, digCost: digCost, steps: steps, freeSite: freeSite, known: known, seen: seen, pile: pile, loose: loose, mine: mine, card: card, cardCost: cardCost, less: less, has: has, same: same, rng: rng, shuf: shuf, nItems: nItems, CAN: CAN, V: V };
+  var VG = { newGame: newGame, stopGame: stopGame, moves: moves, apply: apply, actor: actor, score: score, rivalScore: rivalScore, check: check, text: text, clone: clone, sim: sim, trOf: trOf, mayGo: mayGo, payPlan: payPlan, planOf: planOf, canOps: canOps, canGuard: canGuard, digCost: digCost, steps: steps, freeSite: freeSite, known: known, seen: seen, pile: pile, loose: loose, mine: mine, card: card, cardCost: cardCost, less: less, has: has, same: same, rng: rng, shuf: shuf, nItems: nItems, CAN: CAN, V: V };
   if (typeof module !== 'undefined' && module.exports) module.exports = VG; else root.VG = VG;
 })(typeof window !== 'undefined' ? window : this);
