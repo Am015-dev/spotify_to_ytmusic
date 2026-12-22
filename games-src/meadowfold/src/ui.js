@@ -78,7 +78,8 @@ function act(m, how) {   // a human move
 }
 function undo() { if (!UI.undo.length || UI.busy) return; G = JSON.parse(UI.undo.pop()); UI.sel = G.turn.hand.length ? { kind: 'tok', h: 0 } : null; render(); }
 // The rival's turn, one event at a time: say it and point at the source, then move the piece, then wait for Continue. Skip plays the rest quickly up to the result.
-function beat(ms, fn) { clearTimeout(UI.aiT); UI.next = fn; UI.aiT = setTimeout(function () { UI.next = null; fn(); }, UI.fast ? 0 : !ANIM ? 60 : UI.skip ? 450 : ms * Math.max(1, AIDELAY / 650)); }
+function beat(ms, fn) { clearTimeout(UI.aiT); var go1 = function () { if (window.GXR && GXR.isOpen()) { UI.next = go1; UI.aiT = setTimeout(go1, 200); return; } UI.next = null; fn(); };   // the rival waits while the rules are read
+  UI.next = go1; UI.aiT = setTimeout(go1, UI.fast ? 0 : !ANIM ? 60 : UI.skip ? 450 : ms * Math.max(1, AIDELAY / 650)); }
 // the result rests, then the player decides when the next step starts
 function noWait() { return UI.fast || !ANIM || !!(window.GXST && GXST.active && GXST.active()); }   // a lesson judges the player's move: the rival does not hold it up
 function waitGo(ms, fn) { beat(ms, noWait() || UI.skip ? fn : function () { UI.go = fn; renderSide(); }); }
