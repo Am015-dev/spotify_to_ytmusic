@@ -4,7 +4,7 @@ const RULES_HTML=`
 <p><b>Start.</b> Everyone is a level 1 human with no class and gets 4 door cards and 4 treasure cards. Before the first turn you may play any races, classes and items from your hand.</p>
 <h3>Your turn</h3>
 <ol>
-<li><b>Get ready.</b> Play races, classes and items, change what you wear, and sell items worth 1,000 gold for one level. You can't sell your way to level 10.</li>
+<li><b>Get ready.</b> Play races, classes and items, change what you wear, and sell items worth 1,000 gold for one level. You can't sell your way to level 10. You may also <b>trade</b> an item on the table with a rival, or give it away: tap Trade. They can say no.</li>
 <li><b>Kick open the door.</b> Turn over the top door card.
  <ul><li>A <b>monster</b>: you must fight it.</li><li>A <b>curse</b>: it hits you at once.</li><li>Anything else goes into your hand.</li></ul></li>
 <li><b>If you didn't fight a monster:</b> either <b style="white-space:nowrap">look for trouble</b> (fight a monster from your own hand) or <b>loot the room</b> (draw a door card face down).</li>
@@ -38,7 +38,7 @@ const RULES_HTML=`
 <li><b>Cleric:</b> discard up to 3 cards for +3 each against undead.</li>
 </ul>
 <h3>Expansions</h3>
-<p>Each one is a switch in Quick game. Their cards carry a coloured letter. The rules follow the public rule sheets; many card numbers are our own.</p>
+<p>Each one is a switch under Play. Their cards carry a coloured letter. The rules follow the public rule sheets; many card numbers are our own.</p>
 <p>New cards come early. With a switch on, every hero starts with at least one new door card, and the first doors (two for each hero) hold new cards from every switched-on expansion. The same deal for you and the rivals. After that the deck is an ordinary shuffle.</p>
 <ul>
 <li><b>Orc</b> (O): when a curse hits you, you may lose a level instead, but not at level 1. Beat a monster alone by more than 10 and gain one extra level.</li>

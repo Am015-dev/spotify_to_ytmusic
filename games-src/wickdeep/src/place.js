@@ -127,7 +127,7 @@
   // ---------- the region's rule, one tap away ----------
   function ruleChip() {
     var c = $('regchip'); if (!c) { c = document.createElement('button'); c.id = 'regchip'; c.type = 'button'; $('board').appendChild(c); c.addEventListener('click', function () { c.classList.toggle('wide'); }); }
-    var r = reg(); c.hidden = !r; if (!r) return; c.innerHTML = '<b>' + esc(r.n) + '</b><span>' + esc(r.rule) + '</span>'; c.classList.toggle('wide', innerWidth >= 700); c.setAttribute('aria-label', r.n + '. ' + r.rule);
+    var r = reg(); c.hidden = !r; if (!r) return; var nm = D.SCEN[G.sc] && D.SCEN[G.sc].place || r.n; c.innerHTML = '<b>' + esc(nm) + '</b><span>' + esc(r.rule) + '</span>'; c.classList.toggle('wide', innerWidth >= 700); c.setAttribute('aria-label', nm + '. ' + r.rule);
     clearTimeout(ruleChip.t); ruleChip.t = setTimeout(function () { c.classList.remove('wide'); }, 14000);
   }
   X.chip = function () { var c = $('regchip'), g = $('goalchip'); if (c && !c.hidden && g) c.style.top = (g.offsetParent ? g.offsetTop + g.offsetHeight + 6 : 112) + 'px'; };   // always just under the goal

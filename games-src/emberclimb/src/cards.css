@@ -26,3 +26,11 @@ body:has(.over.res) .gxst-q.gxst-qfix{display:none!important}
 /* final deck on the result: every card the same size, whatever its name */
 .rgrid .rcard{width:84px;box-sizing:border-box;text-align:center;line-height:1.1}.rgrid .rcard .rart{flex:none}
 @media (min-width:1024px){.rgrid .rcard{width:120px}.res .rsec{max-width:1000px}}
+/* laptop, two heroes: the boss towers over the rows */
+@media (min-width:1024px){html body #stage .lanes.n2 .lane.top{flex:2.6 1 0}html body #stage .lanes.n2 .lane.top .en{max-width:460px!important}}
+/* a Curse has a name bar like every card */
+.card.t-C{--tc:#6a5a72}
+/* phone: more relics than fit fade out at the edge (swipe); one that can be used now comes first */
+.w485rel:has(>:nth-child(6)){mask-image:linear-gradient(90deg,#000 82%,#0003);-webkit-mask-image:linear-gradient(90deg,#000 82%,#0003)}
+/* phone, two heroes at the boss: low rows, so the portrait stands beside the numbers */
+@media (max-width:1023px) and (min-height:600px){html body #stage .lanes.n2:has(.lane.top) .lh{flex-direction:row;gap:5px;padding:3px}html body #stage .lanes.n2:has(.lane.top) .lhp{flex:0 0 34px;width:34px;height:48px}html body #stage .lanes.n2:has(.lane.top) .lhl{gap:4px}html body #stage .lanes.n2:has(.lane.top) .lv{gap:2px}}
