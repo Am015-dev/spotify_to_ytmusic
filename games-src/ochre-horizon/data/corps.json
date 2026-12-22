@@ -43,6 +43,7 @@
     "any": true
    }
   ],
+  "block": 1,
   "text": "Start: +1 titanium production. Each time anyone plays a jovian tag: +1 credit production. This company counts as the first one."
  },
  {
@@ -139,6 +140,7 @@
     "tag": "earth"
    }
   ],
+  "block": 1,
   "text": "Your earth cards cost 3 less."
  },
  {
