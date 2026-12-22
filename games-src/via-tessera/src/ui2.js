@@ -10,12 +10,18 @@ function renderPrompt() {
   if (!G) return;
   if (G.phase !== 'play') { say('Game over'); acts([{ t: 'Scores', f: showResult }]); return; }
   var pi = VT.sideToAct(G);
-  if (!isHuman(pi) || UI.busy) { say(UI.busy && UI.cap || G.pl[pi].name + '’s turn', true); acts([]); UI.hint = null; showFinger(null); return; }
+  if (!isHuman(pi) || UI.busy) {
+    var rv = UI.busy && UI._tapw;   // rival's step is read: a tap goes on
+    say(UI.busy && UI.cap || G.pl[pi].name + '’s turn', true);
+    var rl = []; if (UI.busy && !testing()) rl.push({ t: 'Skip to my turn', alt: true, f: skipRival });
+    acts(rl); if (rv) $('#prompt').insertAdjacentHTML('beforeend', '<small class="togo">Tap to go on</small>');
+    UI.hint = null; showFinger(null); return;
+  }
   var p = G.pl[pi], pd = G.pend, me = p.name === 'You' ? '' : p.name + ': ';
   computeHint();
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
-    if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); if (UI.lastRecap && !me) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(UI.lastRecap) + '</small>'); acts([]); }
+    if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); }
     else { var c = D.CARDS[p.hand[UI.sel]]; say(cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); }
     return;
   }
@@ -24,7 +30,8 @@ function renderPrompt() {
     if (pd.steps <= 0) say('No steps left: build now');
     else if (UI.selCol != null) say('Tap a stop. Green ones let you build');
     else say('Move a cart or ship: ' + word(pd.steps, 'step', 'steps'));
-    acts([{ t: 'Build', glow: pd.steps <= 0, f: function () { UI.selCol = null; move({ t: 'mdone' }); } }]);
+    var canB = VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c); });   // never offer a build that leads nowhere
+    acts([{ t: canB ? 'Build' : pd.steps <= 0 ? 'End moves' : 'Skip moving', alt: !canB && pd.steps > 0, glow: pd.steps <= 0, f: function () { UI.selCol = null; move({ t: 'mdone' }); } }]);
   } else if (h === 'arch-build') {
     var n = VT.validMoves(G).filter(function (m) { return m.t === 'build'; }).length;
     say(n ? 'Tap a glowing city to build' : buildWhy(pi));
@@ -33,7 +40,8 @@ function renderPrompt() {
     var tx = taxSum();
     if (UI.selProv) { var pv = prodPreview(UI.selProv); say(pv); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv; UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { move({ t: 'pcoins' }); } }]); }
     else { say('Tap a region to make it produce. Drag for more'); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { move({ t: 'pcoins' }); } }]); }
-  } else if (h === 'merc') { say('Trade up to 2 kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); if (!UI.sheet && UI._auto !== 'm' + G.turn) { UI._auto = 'm' + G.turn; openTrade(); } }
+  } else if (h === 'merc') { say('Trade up to 2 kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
+    if (!UI.sheet && !(ls && ls.id === 'play') && UI._auto !== 'm' + G.turn) { UI._auto = 'm' + G.turn; openTrade(); } }
   else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn) { UI._auto = 'b' + G.turn; openMarket(true); } }
   else if (h === 'colo') {
     var coins = D.COLONIST_COINS + VT.onBoard(p), can = VT.validMoves(G).some(function (m) { return m.t === 'place'; });
@@ -213,35 +221,56 @@ function hideNote() { $('#note').classList.remove('on'); }
 // ---------- the rival's turn: one step at a time. Announce it, show where, do it, leave the result up long enough to read. A tap hurries it ----------
 var STEP = { look: 700, read: 1500 };
 var _wait = null;
-function wait(ms, f) { var w = { f: f }; _wait = w; w.t = setTimeout(function () { if (_wait === w) _wait = null; f(); }, UI.fast ? 10 : ms); }
-function hurry() { var w = _wait; if (!w) return; _wait = null; clearTimeout(w.t); w.f(); }
-document.addEventListener('pointerdown', function (e) { if (UI.busy && _wait && e.target.closest && e.target.closest('#board,#dock')) hurry(); });
+function testing() { return UI.fast || UI.skipR || (window.GXS && GXS.on); }   // tests and Skip run without taps or timers
+function wait(ms, f) { var w = { f: f }; _wait = w; w.t = setTimeout(function () { if (_wait === w) _wait = null; f(); }, testing() ? 10 : ms); }
+function hurry() { var w = _wait; if (!w) return; _wait = null; UI._tapw = false; clearTimeout(w.t); w.f(); }
+// after a rival step is read: wait for a tap (default), or run on after the read time (Menu > Speed). Tests never wait.
+function afterRead(f) {
+  if (testing() || UI.speed === 'run') { wait(STEP.read, f); return; }
+  _wait = { f: f }; UI._tapw = true; render();
+}
+function skipRival() { UI.skipR = true; UI._tapw = false; hurry(); render(); }
+document.addEventListener('pointerdown', function (e) {
+  if (!UI.busy || !_wait || !e.target.closest) return;
+  if (UI._tapw) { if (!e.target.closest('#drawer,#sheet,#start,#result,#acts,.gxst-card,.hud-r,.strips,.zoom')) hurry(); return; }   // tap anywhere on the table
+  if (e.target.closest('#board,#dock')) hurry();
+});
 function caption(t) { UI.cap = t; say(t, true); }
 function runAI() {
   if (!G || G.phase !== 'play') return;
   var pi = VT.sideToAct(G); if (isHuman(pi)) { render(); return; }
   UI.busy = true; UI.cap = G.pl[pi].name + ' is thinking…'; UI._aiCard = null; $('#banner').classList.remove('on'); render();
-  var game = G, start = snap(), list = [];
-  var end = function () { UI.busy = false; UI.cap = ''; UI._aiCard = null; mark(); };
+  var game = G, start = snap(), list = [], grp = null;   // grp: what the rival did since the last tap
+  var end = function () { UI.busy = false; UI.cap = ''; UI._aiCard = null; UI.skipR = false; UI._tapw = false; mark(); };
+  // one line for the whole group, every stop ringed, then the tap
+  var tell = function (p2, f) {
+    var g = grp, n = g.ms.length, res = changes(g.before, g.pi, g.k !== 'mv'), line = g.line;
+    if (g.k === 'mv' && n > 1) line = G.pl[g.pi].name + ' moves carts and ships ' + n + ' times';
+    else if (g.k === 'build' && n > 1) line = G.pl[g.pi].name + ' builds in ' + g.ms.map(function (m) { return VT.CITY[m.c].n; }).join(', ');
+    grp = null; UI.cap = line + (res ? ': ' + res : ''); render(); mark(g.pts); afterRead(f);
+  };
   var step = function () {
     if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); } return; }
     var p2 = VT.sideToAct(G);
+    if (isHuman(p2) && grp) { tell(p2, step); return; }
     if (isHuman(p2)) { end(); recap(pi, start, list); render(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
     var m = VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
     if (m.t === 'play') { UI._aiCard = G.pl[p2].hand[m.i]; renderRival(); }
     if (!t) { VT.performMove(G, m); render(); save(); wait(20, step); return; }   // "done" steps: nothing changes on the table
+    if (grp && grp.k !== 'play' && grp.k !== m.t) { tell(p2, step); return; }   // the choice is made again after the tap
     caption(t); fitPoints(pts); mark(pts);
     if (m.t === 'play') fly('<span class="flycard">' + esc(D.CARDS[UI._aiCard].n) + '</span>', mid('#race [data-pl="' + p2 + '"]'), mid('#rivalcard'));
     wait(STEP.look, function () {
       if (G !== game) return;
       var before = snap(), src = pts[0];
       VT.performMove(G, m);
-      var res = changes(before, p2, m.t === 'build' || m.t === 'trade');
       if (m.t === 'play') list.push(D.CARDS[UI._aiCard].n); else if (m.t === 'build') list.push('house in ' + VT.CITY[m.c].n); else if (m.t === 'buy') list.push('bought ' + D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n); else if (m.t === 'prov') list.push(D.PROVS.filter(function (x) { return x.id === m.p; })[0].n + ' produced');
-      UI.cap = t + (res ? ': ' + res : m.t === 'play' ? '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('the rival’s', 'your') : '');
+      if (!grp || grp.k === 'play') grp = { k: m.t, pi: p2, before: before, ms: [], pts: [], line: t };
+      if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('the rival’s', 'your');
+      grp.ms.push(m); grp.pts = grp.pts.concat(m.t === 'mv' ? pts.slice(1) : pts);
       render(); mark(pts); showMove(m, p2, before, src); bumpScores(before); warnMarket(); save();
       if (G.phase === 'end') { end(); setTimeout(showResult, UI.fast ? 50 : 1800); return; }
-      wait(STEP.read, step);
+      wait(STEP.look, step);
     });
   };
   wait(400, step);
@@ -378,12 +407,15 @@ function hintTarget() {
   }
   return null;
 }
+// a lesson step: [selector of the thing to tap, the words beside it]; null outside a lesson or once it is judged
+window.GXST_LESSON = function () { var s = window.GXST && GXST.active(); return s && GXST.state().phase === 'play' ? s : null; };
+function lessonStep() { var s = GXST_LESSON(); return s && s.step && G && !UI.busy ? s.step() : null; }
 function placeFinger() {
-  var t = UI.hints && UI.learn ? hintTarget() : null;
+  var st = lessonStep(), t = GXST_LESSON() ? st && document.querySelector(st[0]) : UI.hints && UI.learn ? hintTarget() : null, ck = st ? st.join() : UI._hk;
   // a hinted map target outside the view: bring it in once (never fights the player's own panning)
-  if (t && t.closest && t.closest('#map') && UI._centered !== UI._hk) {
-    UI._centered = UI._hk; var r = t.getBoundingClientRect(), b = $('#board').getBoundingClientRect();
-    if (r.left < b.left || r.right > b.right || r.top < b.top || r.bottom > b.bottom) { var v = UI.view, sx = v.w / b.width; animView({ x: v.x + (r.left + r.width / 2 - b.left - b.width / 2) * sx, y: v.y + (r.top + r.height / 2 - b.top - b.height / 2) * sx, w: v.w }); setTimeout(placeFinger, 480); return; }
+  if (t && t.closest && t.closest('#map') && UI._centered !== ck) {
+    UI._centered = ck; var r = t.getBoundingClientRect(), b = $('#board').getBoundingClientRect();
+    if (r.left < b.left || r.right > b.right || r.top < b.top || r.bottom > b.bottom - (st ? 60 : 0)) { var v = UI.view, sx = v.w / b.width; animView({ x: v.x + (r.left + r.width / 2 - b.left - b.width / 2) * sx, y: v.y + (r.top + r.height / 2 - b.top - b.height / 2) * sx, w: v.w }); setTimeout(placeFinger, 480); return; }
   }
   showFinger(t);
   document.querySelectorAll('.hint').forEach(function (x) { if (!x.classList.contains('cd')) x.classList.remove('hint'); });
@@ -431,9 +463,9 @@ function placeBubble(b, t, extra) {
 }
 function hideBubble() { var g = $('#gbub'); g.classList.remove('on'); $('#prompt').classList.remove('sr'); }
 function showBubble(t) {
-  var g = $('#gbub'), txt = $('#prompt').textContent;
-  if (!txt || !UI.learn || !UI.hints) { hideBubble(); return; }
-  g.textContent = txt; if (UI.tipFor && G && G.pend && G.pend.h === UI.tipFor.h) { var sp = document.createElement('div'); sp.className = 'sub'; sp.textContent = UI.tipFor.t; g.appendChild(sp); } var n = $('#note'), ex = n.classList.contains('on') ? [n.getBoundingClientRect()] : [];
+  var g = $('#gbub'), L = lessonStep(), txt = L ? L[1] : $('#prompt').textContent;
+  if (!txt || (!L && (!UI.learn || !UI.hints))) { hideBubble(); return; }
+  g.textContent = txt; if (L && !G.pend && UI.sel == null) { var sc = document.createElement('div'); sc.className = 'sub'; sc.textContent = 'Fewer cards in lessons: you have ' + VT.score(G, 0).total + ' points.'; g.appendChild(sc); } if (UI.tipFor && G && G.pend && G.pend.h === UI.tipFor.h) { var sp = document.createElement('div'); sp.className = 'sub'; sp.textContent = UI.tipFor.t; g.appendChild(sp); } var n = $('#note'), ex = n.classList.contains('on') ? [n.getBoundingClientRect()] : [];
   placeBubble(g, t, ex); g.classList.add('on'); $('#prompt').classList.add('sr');
 }
 var noteT = null;
@@ -444,7 +476,7 @@ function showNote(t, anchor) {
   var av = g.classList.contains('on') ? [g.getBoundingClientRect()] : [];
   ['#prompt', '.gxst-q', '.zoom'].forEach(function (s) { var e = document.querySelector(s); if (e && e !== a) { var q = e.getBoundingClientRect(); if (q.width > 2 && q.height > 2) av.push(q); } });   // never over the prompt pill, the Lessons pill or the zoom buttons
   placeBubble(n, a, av); n.classList.add('on');
-  clearTimeout(noteT); noteT = setTimeout(function () { n.classList.remove('on'); }, UI.fast ? 400 : 3200);
+  clearTimeout(noteT); noteT = setTimeout(function () { n.classList.remove('on'); }, UI.fast && !GXST_LESSON() ? 400 : 3200);
   UI.lastNote = t; return true;
 }
 window.addEventListener('resize', function () { if (typeof placeFinger === 'function' && G) setTimeout(placeFinger, 50); });

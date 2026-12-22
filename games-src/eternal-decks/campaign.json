@@ -17,11 +17,6 @@
    "name": "The Ebb",
    "emoji": "🌊",
    "color": "#245a73"
-  },
-  "riddler": {
-   "name": "The Keeper of Riddles",
-   "emoji": "🗝️",
-   "color": "#6b4a1f"
   }
  },
  "acts": [
@@ -37,8 +32,8 @@
   },
   {
    "act": 3,
-   "title": "Riddles and the Dark",
-   "blurb": "Riddles for Keys, then the hardest table."
+   "title": "Changing Rows",
+   "blurb": "Row rules that change, then the hardest table."
   }
  ],
  "twists": [
@@ -53,9 +48,9 @@
    "how": "start with param Favors"
   },
   {
-   "id": "last-light",
+   "id": "expert",
    "where": "setup",
-   "how": "param River Prisms, 3 players"
+   "how": "engine level expert"
   }
  ],
  "chapters": [
@@ -71,7 +66,7 @@
     },
     {
      "who": "wren",
-     "text": "New here? The five lessons on the title screen teach every move."
+     "text": "Gentle night: every row is one space shorter. New here? Play First game on the title screen."
     }
    ],
    "outro": [
@@ -91,7 +86,9 @@
    "setup": {
     "players": 2,
     "prisms": 3,
-    "favors": 3
+    "favors": 3,
+    "level": "beginner",
+    "gentle": true
    },
    "twist": null,
    "goal": {
@@ -116,11 +113,11 @@
      }
     },
     {
-     "text": "Win in 40 turns or fewer",
+     "text": "Win in 55 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 40
+      "v": 55
      }
     }
    ],
@@ -129,7 +126,8 @@
     "maxStars": 2,
     "setup": {
      "prisms": 3,
-     "favors": 3
+     "favors": 3,
+     "gentle": true
     },
     "text": "Same table, nothing changes: just try again."
    },
@@ -154,6 +152,10 @@
     {
      "who": "wren",
      "text": "A Favor gives one card to a teammate. You can never say what is in your hand."
+    },
+    {
+     "who": "wren",
+     "text": "From tonight the rows have their full length: four spaces first, then five, six, seven."
     }
    ],
    "outro": [
@@ -173,7 +175,8 @@
    "setup": {
     "players": 2,
     "prisms": 3,
-    "favors": 2
+    "favors": 2,
+    "level": "beginner"
    },
    "twist": null,
    "goal": {
@@ -198,11 +201,11 @@
      }
     },
     {
-     "text": "Win in 38 turns or fewer",
+     "text": "Win in 53 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 38
+      "v": 53
      }
     }
    ],
@@ -210,9 +213,10 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {
-     "favors": 3
+     "favors": 3,
+     "gentle": true
     },
-    "text": "You start with all 3 Favors."
+    "text": "All 3 Favors, and gentle rows: one space shorter."
    },
    "unlock": [
     {
@@ -256,7 +260,8 @@
    "setup": {
     "players": 2,
     "prisms": 2,
-    "favors": 3
+    "favors": 3,
+    "level": "beginner"
    },
    "twist": {
     "id": "thin-river",
@@ -285,11 +290,11 @@
      }
     },
     {
-     "text": "Win in 40 turns or fewer",
+     "text": "Win in 55 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 40
+      "v": 55
      }
     }
    ],
@@ -323,6 +328,10 @@
     {
      "who": "wren",
      "text": "Watch the signal stones: they show where a teammate will play."
+    },
+    {
+     "who": "wren",
+     "text": "With three of us there are only six Gems. The rows are gentle tonight: one space shorter."
     }
    ],
    "outro": [
@@ -342,7 +351,9 @@
    "setup": {
     "players": 3,
     "prisms": 3,
-    "favors": 3
+    "favors": 3,
+    "gentle": true,
+    "level": "beginner"
    },
    "twist": null,
    "goal": {
@@ -367,11 +378,11 @@
      }
     },
     {
-     "text": "Win in 45 turns or fewer",
+     "text": "Win in 60 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 45
+      "v": 60
      }
     }
    ],
@@ -423,7 +434,8 @@
    "setup": {
     "players": 2,
     "prisms": 2,
-    "favors": 1
+    "favors": 1,
+    "level": "beginner"
    },
    "twist": null,
    "goal": {
@@ -448,11 +460,11 @@
      }
     },
     {
-     "text": "Win in 40 turns or fewer",
+     "text": "Win in 55 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 40
+      "v": 55
      }
     }
    ],
@@ -507,7 +519,8 @@
    "setup": {
     "players": 3,
     "prisms": 2,
-    "favors": 3
+    "favors": 3,
+    "level": "beginner"
    },
    "twist": {
     "id": "thin-river",
@@ -536,11 +549,11 @@
      }
     },
     {
-     "text": "Win in 45 turns or fewer",
+     "text": "Win in 60 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 45
+      "v": 60
      }
     }
    ],
@@ -565,35 +578,35 @@
   {
    "id": "c7",
    "act": 3,
-   "title": "Hall of Riddles",
+   "title": "The Changing Row",
    "boss": false,
    "intro": [
     {
-     "who": "riddler",
-     "text": "Stars will not save you here. Solve my four Riddles."
+     "who": "wren",
+     "text": "The bottom row has four rules in a pile. Each time a Sleeper wakes there, the next one turns up."
     },
     {
      "who": "wren",
-     "text": "Each finished row can solve a Riddle. Read them before you build."
+     "text": "New faces too: one Sleeper of each family stays away, and we never know which. Tap one to read it."
     }
    ],
    "outro": [
     {
-     "who": "riddler",
-     "text": "Four Keys. The doors open, for now."
+     "who": "wren",
+     "text": "Every lap a new rule, and we still found the way."
     }
    ],
    "opponent": {
-    "name": "The Keeper of Riddles",
-    "emoji": "🗝️",
-    "cast": "riddler",
-    "personality": "Asks four questions with rows of cards.",
+    "name": "The Long Dark",
+    "emoji": "🌑",
+    "cast": "dark",
+    "personality": "Patient. It waits for the River to run dry.",
     "aiLevel": "normal",
-    "aiStyle": "riddle"
+    "aiStyle": "slow"
    },
    "setup": {
     "players": 2,
-    "stage": "C",
+    "level": "standard",
     "prisms": 3,
     "favors": 3
    },
@@ -601,7 +614,7 @@
    "goal": {
     "type": "survive",
     "value": null,
-    "text": "Win 4 Keys together."
+    "text": "Light 4 Stars together."
    },
    "hints": false,
    "stars": [
@@ -620,11 +633,11 @@
      }
     },
     {
-     "text": "Win in 50 turns or fewer",
+     "text": "Win in 65 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 50
+      "v": 65
      }
     }
    ],
@@ -632,15 +645,15 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {
-     "stage": null
+     "gentle": true
     },
-    "text": "Play the Stars table instead of Riddles."
+    "text": "Gentle: every row is one space shorter."
    },
    "unlock": [
     {
      "type": "title",
      "id": "riddle",
-     "text": "Title: Riddle Solver"
+     "text": "Title: Road Reader"
     }
    ]
   },
@@ -652,7 +665,7 @@
    "intro": [
     {
      "who": "wren",
-     "text": "No Favors, one Prism. No gifts, no second chances."
+     "text": "No Favors tonight, and the bottom row keeps changing."
     },
     {
      "who": "wren",
@@ -675,13 +688,14 @@
    },
    "setup": {
     "players": 2,
-    "prisms": 1,
-    "favors": 0
+    "prisms": 3,
+    "favors": 0,
+    "level": "standard"
    },
    "twist": {
     "id": "no-favors",
     "param": 0,
-    "text": "Rule: no Favor tokens and a single River Prism."
+    "text": "Rule: Standard rows and no Favor tokens."
    },
    "goal": {
     "type": "survive",
@@ -705,11 +719,11 @@
      }
     },
     {
-     "text": "Win in 40 turns or fewer",
+     "text": "Win in 55 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 40
+      "v": 55
      }
     }
    ],
@@ -717,11 +731,11 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {
-     "prisms": 2,
-     "favors": 2
+     "favors": 2,
+     "gentle": true
     },
     "twist": null,
-    "text": "Two Prisms and two Favors."
+    "text": "Two Favors, and gentle rows: one space shorter."
    },
    "unlock": [
     {
@@ -739,7 +753,7 @@
    "intro": [
     {
      "who": "dark",
-     "text": "One Prism. Three hands. I only need you to run dry once."
+     "text": "Two rows will turn against you. I only need you to run dry once."
     },
     {
      "who": "wren",
@@ -763,14 +777,15 @@
     "praise": "Then keep your light. I will wait."
    },
    "setup": {
-    "players": 3,
-    "prisms": 1,
+    "players": 2,
+    "level": "expert",
+    "prisms": 3,
     "favors": 3
    },
    "twist": {
-    "id": "last-light",
-    "param": 1,
-    "text": "Boss rule: three players and only 1 River Prism."
+    "id": "expert",
+    "param": 3,
+    "text": "Boss rule: Expert. The middle and bottom rows both change their rule."
    },
    "goal": {
     "type": "survive",
@@ -794,11 +809,11 @@
      }
     },
     {
-     "text": "Win in 45 turns or fewer",
+     "text": "Win in 60 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 45
+      "v": 60
      }
     }
    ],
@@ -806,10 +821,10 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {
-     "prisms": 2
+     "gentle": true
     },
     "twist": null,
-    "text": "Two River Prisms."
+    "text": "Gentle: every row is one space shorter."
    },
    "unlock": [
     {

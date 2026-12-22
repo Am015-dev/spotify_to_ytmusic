@@ -60,13 +60,13 @@
   var lost = function () { return !!G.out && !G.out.won; };
   // ---- the lessons
   var lessons = [
-    { id: 'gear', title: 'Gear up', rule: 'Items add to your level: that is your strength. You wear one item per slot, two hands of weapons and ONE Big item.', par: 5,
-      goal: 'Reach strength 7. Play the right items on your hero.',
+    { id: 'gear', title: 'Gear up', rule: 'Items add to your level: that is your strength, the blue shield. You wear one item per slot, two hands of weapons and ONE Big item.', par: 5,
+      goal: 'First to level 10 wins. Tap items until your blue shield says 7.',
       setup: function () { return stage({ go: function () { lvl(0, 1); ['stompy', 'sneakers', 'bucket', 'buzzsaw', 'boulderitem'].forEach(function (k) { give(0, k); }); } }); },
       success: function () { return did() && pStr(me()) >= 7; },
       fail: function () { return did() && !me().hand.length && pStr(me()) < 7 ? 'Strength ' + pStr(me()) + '. A slot holds one item and you carry one Big item: the best of each wins.' : false; },
       hints: ['Two cards want the same slot, and two are Big. You can wear only one of each.', { say: 'Wear Stompy, the Bucket and the Buzzsaw. Skip Sneakers and the Boulder.', target: cardEl('stompy') }],
-      debrief: 'Level 1 plus 6 from items: strength 7.' },
+      debrief: 'Level 1 plus 6 from items: your blue shield, your strength, says 7.' },
     { id: 'sell', title: 'Cash in', rule: 'On your turn, outside a fight, sell items worth 1,000 gold for one level. No change is given.', par: 3,
       goal: 'Sell items for a level.',
       setup: function () { return stage({ go: function () { lvl(0, 1); ['antler', 'kneepads', 'swash', 'pole'].forEach(function (k) { give(0, k); }); onTop('imp'); } }); },
@@ -158,11 +158,21 @@
     window.tutBtn = function (cls) { return G && G.mode === 'net' && !G.winner ? '' : '<button class="' + cls + '" type="button" data-lessons="1">Lessons</button>'; };
     document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-lessons]'); if (b) { e.stopPropagation(); try { GX.close(); } catch (x) { } GXST.picker(); } }, true);
     window.DKL = { L: L, stage: stage, give: give, inst: inst };
+    if (!G) render();   // the title was drawn before tutBtn existed
   }
   var go = function () {
     if (!ready() || typeof refresh !== 'function' || typeof uiAct !== 'function' || typeof aiMove !== 'function') { setTimeout(go, 200); return; }
     hook();
-    GXST.init({ game: 'doorkick-dungeon', scenarios: lessons,
+    // phone: the card sits above the table (over the rival seats and the level track), never on the door, your hero or the status line;
+    // in the curse lesson a rival seat is the target, so the card starts under the seats
+    var slot = function () {
+      var st = GXST.state(), bar = document.querySelector('.gx-bar'), mine = document.querySelector('.tbl .mine'), opps = q1('.tbl .opps', '#phopps')();
+      if (!document.documentElement.classList.contains('ph') || st.phase === 'picker' || !bar || !mine) return null;
+      var top = (st.id === 'curse' && opps ? opps : bar).getBoundingClientRect().bottom + 2;
+      var score = q1('.arena .sline')();   // in a fight the score must stay in view: the card goes over the header and stops above it
+      return { left: 6, top: score ? 4 : top, right: innerWidth - 6, bottom: score ? score.getBoundingClientRect().top - 2 : mine.getBoundingClientRect().top - 2 };
+    };
+    GXST.init({ game: 'doorkick-dungeon', scenarios: lessons, phoneSlot: slot,
       keepClear: ['.gx-bar', '.hand', '.mine .top', '.mine .gear', '#prompt', '.fbtns', '.opps', '#phopps'],
       settled: function () { return !!G && G.les && !BF.kicking && !document.getElementById('bfrev') && !UI.busy && UI.pass == null && (!!G.winner || sideToAct() === 0 || G.active !== 0); } });
   };

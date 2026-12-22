@@ -443,10 +443,8 @@ body.t2 #t2mat { text-align: center; } body.t2 .t2say { display: inline-block !i
 #t2bt.dirb .bhits, #t2bt.dirb .bres { animation: none !important; }
 #t2bt.dirb.b3 .t2p.hit { animation: t2lit .4s ease both !important; }
 #t2bt.dirb.b4 .bres { animation: t2late .3s ease both !important; }
-body.dirshot #t2say::after { content: '\00BB'; display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 9px; background: rgba(42, 20, 8, .14); font-weight: 700; opacity: .7; }
 /* director camera: the phone table edge keeps its height, so the board (and the camera's frame) never jumps when dice come and go */
 @media (max-width: 899px) { body.t2 #t2tray, body.t2 #t2tray:empty { display: flex !important; min-height: calc(74px + var(--sab, env(safe-area-inset-bottom, 0px))); box-sizing: border-box; } }
-body.dirshot #t2tray > * { visibility: hidden; }   /* the rival's shots and the glide home: your dice and cards come back when it is your move */
 body.dirshot .t2fly { display: none; }   /* the shot already frames the rival's action: no die flying over the sentence */
 
 /* the turn mat (10 Dec): six step icons in the top bar between Rules and Table view (no board space); the current step on a disc, the next one outlined; tap = its rule page */
@@ -528,29 +526,7 @@ body.t2 .t2turn .tt .tl { display: none; } @media (min-width: 900px) and (min-as
 body.t2 #t2roll .t2d.blank .t2p, body.t2 #t2roll > .t2dd > .t2p { width: 70%; height: 70%; box-shadow: none; background: none; }
 body.t2 #t2roll > .t2dd > .t2p { width: 52px; height: 52px; background: linear-gradient(150deg, #fffaf0, #e8d8b4); border-radius: 10px; box-shadow: 0 3px 6px rgba(0, 0, 0, .5); }
 body.t2 #t2roll .t2rlab { flex: 1 1 100%; text-align: center; font: 700 18px/1.2 'Alegreya Sans', sans-serif; color: #ffe9a8; text-shadow: 0 1px 2px #000; }
-/* G3 round 2: the dock is one opaque wood panel top to bottom, a little wider on big screens (the whole portrait board leaves the table's sides bare) */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2top, body.t2 #t2mat { background-color: #4a2c15 !important; } }
-@media (min-width: 1600px) and (min-aspect-ratio: 1/1) { body.t2 .gx-app { grid-template-columns: minmax(0, 1fr) 380px !important; } }
-@media (min-width: 2400px) and (min-aspect-ratio: 1/1) { body.t2 .gx-app { grid-template-columns: minmax(0, 1fr) 460px !important; } }
-/* G3 round 3 (wide PC, 3:2 and wider): three columns, no dead wood. Left: the story so far + your dice faces (#gwSide, T2.side); centre: the board sized to the portrait map; right: steps, roll tray, hand, action list */
-@media (min-width: 1400px) and (min-aspect-ratio: 3/2) {
-  html body.t2 .gx-app { --gwB: min(calc((100vh - 66px) * .8 + 40px), 52vw); --gwL: calc((100vw - var(--gwB)) * .38); grid-template-columns: var(--gwL) var(--gwB) minmax(0, 1fr) !important; }
-  html body.t2 #board { grid-column: 2 !important; grid-row: 1 / 4 !important; }
-  html body.t2 #t2top, html body.t2 #t2mat, html body.t2 #t2tray { grid-column: 3 !important; }
-  html body.t2 #t2rim .t2row.r1, html body.t2 #t2rim .t2row.r2 { flex: 1 1 0; }
-  html body.t2 #twActs { width: calc(100vw - var(--gwL) - var(--gwB)) !important; }
-  #gwSide { position: absolute; left: 0; top: 0; bottom: 0; width: var(--gwL); box-sizing: border-box; z-index: 6; display: flex; flex-direction: column; gap: 18px; padding: 20px 20px 18px;
-    background: #4a2c15; box-shadow: inset -3px 0 0 #8a6326; color: #f2e3bf; overflow: hidden; }
-  #gwSide[hidden] { display: none; }
-  #gwSide .gwev { padding: 16px 18px; border-radius: 12px; background: rgba(26, 13, 5, .45); box-shadow: inset 0 0 0 1px #8a6326; flex: 0 1 auto; min-height: 0; overflow: hidden; }
-  #gwSide .gwev b { display: block; font: 700 22px/1.2 'IM Fell English SC', serif; color: #f2d27a; margin-bottom: 12px; }
-  #gwSide .gwev p { margin: 0 0 10px; font: 400 17px/1.35 'Alegreya Sans', sans-serif; padding-left: 12px; border-left: 3px solid #c9a24a; }
-  #gwSide .gwev p:first-of-type { font-weight: 700; color: #fff3d2; } #gwSide .gwev p.none { opacity: .8; border-left-color: #8a6326; }
-  #gwSide .twfs { margin-top: auto; padding: 16px 18px; border-radius: 12px; background: rgba(26, 13, 5, .3); box-shadow: inset 0 0 0 1px rgba(138, 99, 38, .7); }
-  #gwSide .twfs p { margin: 0 0 10px; font: 700 22px/1.2 'IM Fell English SC', serif; color: #f2d27a; }
-  #gwSide .twfs ul { list-style: none; margin: 0; padding: 0; } #gwSide .twfs li { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font: 17px/1.25 'Alegreya Sans', sans-serif; }
-  #gwSide .twfs .twd { width: 40px; height: 40px; flex: 0 0 auto; }
-}
 /* G3 round 3 (phone): the step pill names the step you are on; the other steps are progress dots (done = filled, to come = ring) */
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   html body.t2 .t2turn { gap: 5px; padding: 2px 10px 2px 6px; min-height: 36px; box-sizing: border-box; } html body.t2 .t2turn .ta { display: none; }

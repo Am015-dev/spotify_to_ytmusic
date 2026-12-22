@@ -8,7 +8,7 @@ window.VSTORY = {
     hi:     { t: 'Prologue · Spring', say: 'The old lord is gone. Build the best estate by harvest and your banner flies.', react: 'Tobin Reed wants it too. Let us beat him to it.' },
     take:   { t: 'Win: most points when spring ends', say: 'Stall numbers match your dice. Tap the glowing tile.' },
     take2:  { t: 'Your first move', say: 'Take it. It waits in your storage until you build it.', react: 'Good. Now build it on your estate.' },
-    pick:   { t: 'Prologue · A beacon', say: 'Your Beacon Tower is in storage. Let us build it.' },
+    pick:   { t: 'Prologue · A beacon', say: 'Your Beacon is in storage. Let us build it.' },
     cell:   { t: 'Prologue · A beacon', say: 'Build it on a glowing space that touches your keep.', react: 'A light on the hill! +4, and the valley knows your name.' },
     end:    { t: 'Prologue · Dusk', say: 'Both dice used. End your turn.', react: 'Watch him. Every steward plays the same rules.' },
     white:  { t: 'Market day', say: 'The white die sent goods to its stall. Time to sell.', react: 'Carts are rolling in. Time to trade.' },

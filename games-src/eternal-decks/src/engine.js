@@ -1,4 +1,4 @@
-// Nine Sleepers rules engine, Stage A (REAL-GAME-SPEC.md, rule ids R1..R48 in comments). DOM-free, seeded, JSON-safe state.
+// Nine Sleepers rules engine (REAL-GAME-SPEC.md, rule ids R1..R48, F1..F4, L1..L5 in comments). DOM-free, seeded, JSON-safe state.
 // Node: const ED = require('./engine.js'). Page: window.ED.
 (function (root) {
   var COLS = ['red', 'blue', 'green', 'yellow', 'purple'];
@@ -18,8 +18,20 @@
     shade:  { name: 'Wailing Shade', row: 0, curse: { n: [5, 7] },     ab: 'lantern', pow: 'Everyone shows their hand', b: 1 },
     warden: { name: 'Bone Warden',   row: 0, curse: { n: [2, 8] },     ab: 'bones', pow: 'Get back one Favor', b: 1 },
     hex:    { name: 'Hex Mother',    row: 0, curse: { prism: 1 },      ab: 'brew', pow: 'Make a Gem for free', b: 1 },
-    count:  { name: 'Night Count',   row: 0, curse: { c: ['purple'] }, ab: null, pow: 'No power card', b: 1 }
+    count:  { name: 'Night Count',   row: 0, curse: { c: ['purple'] }, ab: null, pow: 'No power card', b: 1 },
+    // the fourth members of the Summit and Hearth families (F1, F3; the Hollow family's is Night Count, F2). Appended last: a deck's cards depend on the place in this list
+    fox:    { name: 'Foxglove',      row: 0, curse: { n: [9] },        ab: 'crown', pow: 'Crown stand piece' },
+    dust:   { name: 'Dustwrap',      row: 2, curse: { c: ['yellow'] }, ab: 'dust', pow: 'Draw 3 cards from any decks' }
   };
+  var FAMILIES = [['ash', 'salt', 'crown', 'fox'], ['lantern', 'bones', 'brew', 'count'], ['mirror', 'maze', 'coil', 'dust']];
+  // Row rules (R18, L4). Neighbours never share a colour or a number on any of them.
+  var RULES = {
+    up: { name: 'Up', how: 'Each card must be higher than the one before.' }, down: { name: 'Down', how: 'Each card must be lower than the one before.' }, free: { name: 'Any', how: 'Any order.' },
+    apart: { name: 'Apart', how: 'Numbers one step from each other may not touch, like 4 and 5.' }, ring: { name: 'Ring', how: 'Colours go round: red, blue, green, yellow, red. Purple stands in for any of them.' },
+    edges: { name: 'Edges', how: 'Only 1, 2, 3, 4, 8 and 9.' }, odd: { name: 'Odd', how: 'Only 1, 3, 5, 7 and 9.' }, even: { name: 'Even', how: 'Only 2, 4, 6 and 8.' },
+    stairs: { name: 'Stairs', how: 'Neighbours must be exactly one step apart, up or down.' }, lowring: { name: 'Low Ring', how: 'Only 1 to 5, and colours go round: red, blue, green, yellow.' }
+  };
+  var STD = ['apart', 'ring', 'edges', 'odd'], EXP = ['down', 'apart', 'ring', 'edges', 'odd', 'even', 'stairs', 'lowring'];
   var ROWS = [['ash', 'salt', 'crown'], ['lantern', 'bones', 'brew'], ['mirror', 'maze', 'coil']];
   var RULE = ['up', 'down', 'free'];
   // Stage B (B3, B4): top row is the Ghost Quarter, four row cards, one face up per lap; middle Hollow, bottom Hearth (B2, DESIGNED)
@@ -28,27 +40,12 @@
     thorn: 'Thornwood: one colour (purple fits any), neighbours 3 or more apart', fair: 'Lantern Fair: any order' };
   var BRECIPES = { b4: { name: 'One 4', n: 1 }, b2: { name: 'Any two cards', n: 2 } };   // B7
   var RECIPES = {
-    any1: { name: 'Any one card', n: 1 }, any2: { name: 'Any two cards', n: 2 }, any3: { name: 'Any three cards', n: 3 },
+    any2: { name: 'Any two cards', n: 2 }, any3: { name: 'Any three cards', n: 3 },
     col3: { name: 'Three of one colour', n: 3 }, dif3: { name: 'Three different colours', n: 3 }, n19: { name: 'One 1 or 9', n: 1 },
     pair: { name: 'A pair', n: 2 }, trip: { name: 'Three of a kind', n: 3 }, r159: { name: 'A 1, a 5 and a 9', n: 3 }
   };
   var STARS_B = { g13: 'Gem on Sleeper 1-3', g46: 'Gem on Sleeper 4-6', g79: 'Gem on Sleeper 7-9', r159: 'The 1-5-9 Gem' };   // B10
-  var STARS = { g13: 'Gem on Sleeper 1-3', g46: 'Gem on Sleeper 4-6', e9: 'Ninth Sleeper wakes', r159: 'The 1-5-9 Gem', lap4: 'Any row 4th lap', crown3: 'Third crown piece' };
-
-  // Stage C (REAL-GAME-SPEC.md C1-C8): four Riddles, each solved once by the six (or fewer) cards of a finished row; each gives a Key. test(cards) gets [{card, flip}].
-  function nrow(cs) { return cs.filter(function (x) { return x.card.k === 'n'; }); }
-  var PUZZLES = {
-    ladder:  { name: 'Ladder',   how: 'Three neighbours that step by one, up or down', test: function (cs) { for (var i = 0; i + 2 < cs.length; i++) { var a = cs[i].card, b = cs[i + 1].card, c = cs[i + 2].card;
-      if (a.k === 'n' && b.k === 'n' && c.k === 'n' && ((b.n - a.n === 1 && c.n - b.n === 1) || (a.n - b.n === 1 && b.n - c.n === 1))) return true; } return false; } },
-    rainbow: { name: 'Rainbow',  how: 'All five colours in one row', test: function (cs) { var seen = {}; nrow(cs).forEach(function (x) { x.card.c.forEach(function (c) { seen[c] = 1; }); }); return Object.keys(seen).length >= 5; } },
-    twins:   { name: 'Twins',    how: 'Two cards with the same number in one row', test: function (cs) { var n = nrow(cs); for (var i = 0; i < n.length; i++) for (var j = i + 1; j < n.length; j++) if (n[i].card.n === n[j].card.n) return true; return false; } },
-    tide:    { name: 'High Tide', how: 'A row of four or more number cards, all 5 or higher', test: function (cs) { var n = nrow(cs); return n.length >= 4 && n.every(function (x) { return x.card.n >= 5; }); } }
-  };
-  function puzzleHits(G, row, extra) { if (G.stage !== 'C') return []; var cs = row.cards.concat(extra ? [extra] : []); return Object.keys(PUZZLES).filter(function (id) { return !G.puz[id] && PUZZLES[id].test(cs); }); }
-
-  // Stage D (REAL-GAME-SPEC.md D1-D8): the Gatekeeper. Win by taking its HP to 0. Every D rule is DESIGNED (RB only says "lower a Gatekeeper's HP to 0").
-  var HP_D = { 2: 23, 3: 19, 4: 22 };
-  function hit(G, n, why) { if (G.stage !== 'D' || G.hp <= 0) return; G.hp = Math.max(0, G.hp - n); G.log.push({ ev: 'hit', n: n, why: why }); }
+  var STARS = { g13: 'Gem on Sleeper 1-3', g46: 'Gem on Sleeper 4-6', e9: 'Ninth Sleeper wakes', r159: 'The 1-5-9 Gem', lap4: 'Bottom row filled a 4th time', crown3: 'Third crown piece' };
 
   function rng(G) { G.seed = (G.seed * 1103515245 + 12345) >>> 0; return ((G.seed >>> 8) & 0xffff) / 65536; }
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -56,7 +53,9 @@
 
   // R10 (DESIGNED): the nine Sleeper decks, built by a fixed formula so every game has the same decks.
   var NUMS = [6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 3, 5];
+  // the public list of a Sleeper's 8 cards; newGame shuffles them, so the order stays unknown
   function eternalDeck(id, k) {
+    if (k == null) k = Object.keys(ETERNALS).indexOf(id);
     var out = ETERNALS[id].ab ? [{ id: id + '-ab', k: 'ab', ab: ETERNALS[id].ab, of: id }] : [];
     for (var j = 0, nn = 8 - out.length; j < nn; j++) {
       var x = k * 7 + j, n = NUMS[(x * 29) % 63], c;
@@ -70,23 +69,21 @@
 
   function newGame(o) {
     o = o || {}; var np = o.players || 4;
-    var G = { v: 1, seed: (o.seed >>> 0) || 1, np: np, turn: 0, cur: 0, seats: [], rows: [], woke: [], river: [], bonus: [], lastLight: true,
+    var G = { v: 2, level: o.level || 'beginner', gentle: !!o.gentle, gone: [], seed: (o.seed >>> 0) || 1, np: np, turn: 0, cur: 0, seats: [], rows: [], woke: [], river: [], bonus: [], lastLight: true,
       discard: [], crown: [], stars: {}, used: {}, favors: 3, over: null, why: '', log: [], reveal: -1, decks: {} };
-    var RW = o.stage === 'B' ? ROWS_B : ROWS, rules = o.stage === 'B' ? ['ghost', 'down', 'free'] : RULE;
-    for (var r = 0; r < 3; r++) G.rows.push({ rule: rules[r], cards: [], et: RW[r].slice(), lap: 0, closed: false, hearthBonus: false });
-    RW.forEach(function (row) { row.forEach(function (id) { G.decks[id] = eternalDeck(id, Object.keys(ETERNALS).indexOf(id)); }); });
+    var RW = o.stage === 'B' ? ROWS_B : G.level === 'beginner' ? ROWS : FAMILIES.map(function (f) { var out = Math.floor(rng(G) * 4); return f.filter(function (x, i) { return i !== out; }); });   // F4
+    var rules = o.stage === 'B' ? ['ghost', 'down', 'free'] : RULE, stacks = [];
+    if (o.stage !== 'B' && G.level === 'standard') stacks[2] = shuffle(G, STD.slice());                                  // L2
+    if (o.stage !== 'B' && G.level === 'expert') { var x8 = shuffle(G, EXP.slice()); stacks[1] = x8.slice(0, 4); stacks[2] = x8.slice(4); }   // L3
+    for (var r = 0; r < 3; r++) { var R = { rule: stacks[r] ? stacks[r][0] : rules[r], cards: [], et: RW[r].slice(), lap: 0, closed: false, w: G.gentle ? 6 : 7 }; if (stacks[r]) R.stack = stacks[r]; G.rows.push(R); }   // R6, L5
+    RW.forEach(function (row) { row.forEach(function (id) { G.decks[id] = shuffle(G, eternalDeck(id)); }); });             // R10
     if (o.stage === 'B') {   // B1, B3, B8
       G.stage = 'B'; G.keys = 0; G.bStage = null; G.bGem = null; G.ghost = shuffle(G, Object.keys(GHOST)); G.rows[0].ghost = G.ghost[0];
       G.purple = []; for (var pn = 1; pn <= 9; pn++) G.purple.push({ id: 'ps' + pn, k: 'n', n: pn, c: ['purple'] });
     }
-    if (o.stage === 'C') {   // C1-C3: Stage A rows, Keys from Riddles, Star Bonus purple cards
-      G.stage = 'C'; G.keys = 0; G.puz = {};
-      G.purple = []; for (var cn = 1; cn <= 9; cn++) G.purple.push({ id: 'ps' + cn, k: 'n', n: cn, c: ['purple'] });
-    }
-    if (o.stage === 'D') { G.stage = 'D'; G.hpMax = G.hp = o.hp || HP_D[np] || 14; }   // D1: the Gatekeeper's HP
     for (var i = 0; i < (o.prisms != null ? o.prisms : 3); i++) G.bonus.push({ id: 'rp' + i, k: 'p', river: 1 });     // R8 (journey chapters may set fewer)
     if (o.favors != null) G.favors = o.favors;                                          // R9 (journey chapters may start with fewer)
-    G.recipes = np === 3 ? ['any1', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'] : ['any2', 'any3', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'];  // R5, R30
+    G.recipes = np === 3 ? ['col3', 'dif3', 'n19', 'pair', 'trip', 'r159'] : ['any2', 'any3', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'];  // R5, R30
     for (var s = 0; s < np; s++) {
       var deck = shuffle(G, starter(SEATC[s], 's'));                                    // R2
       if (np === 2) deck = deck.concat(shuffle(G, starter(SEATC[s + 2], 'x')).slice(3));  // R4
@@ -98,7 +95,7 @@
 
   var findIn = function (a, id) { for (var i = 0; i < a.length; i++) if (a[i].id === id) return i; return -1; };
   function cardCols(card, flip) { if (card.k !== 'n') return []; return flip ? card.c.slice().reverse() : card.c; }
-  function isPrism(card) { return card.k === 'p' || card.k === 'ab'; }   // a Mazehorn on the Field counts as a Prism (R40)
+  function isPrism(card) { return card.k === 'p' || card.k === 'ab' || card.k === 'camp'; }   // on the Field a Mazehorn (R40) and the Hearth bonus card (R26) count as Prisms
   function curseHolders(G) { var a = G.woke.slice(); if (G.bStage) a.push({ id: G.bStage, gem: G.bGem, stage: 1 }); return a; }   // B6
   function activeCurses(G) { return curseHolders(G).filter(function (w) { return !w.gem; }).map(function (w) { return ETERNALS[w.id].curse; }); }
   function cursed(G, card) {   // R21
@@ -110,11 +107,35 @@
       return false;
     });
   }
-  var W = 6; function openSpaces(row) { return W - row.et.length - row.cards.length; }
+  function openSpaces(row) { return row.w - row.et.length - row.cards.length; }
+  function ruleOf(row) { return row.anyLap ? 'free' : row.rule; }                // R26: the Hearth bonus card frees the row for one lap
+  // last number card of the row and how many Prisms lie after it (i = its place, -1 = none)
+  function tail(row) { var k = 0; for (var i = row.cards.length - 1; i >= 0; i--) { if (!isPrism(row.cards[i].card)) return { i: i, n: row.cards[i].card.n, k: k }; k++; } return { i: -1, n: null, k: k }; }
+  // L4 Ring: is there a start of the colour ring that fits every card? cols = per space: null (Prism, purple) or the colours it may show
+  function ringOk(cards) {
+    return [0, 1, 2, 3].some(function (s) { return cards.every(function (c, i) { return isPrism(c) || c.c[0] === 'purple' || c.c.indexOf(SEATC[(s + i) % 4]) >= 0; }); });
+  }
+  // R18, R20, L4: why this number card breaks the row's own rule, or null
+  function ruleWhy(row, card) {
+    var r = ruleOf(row), T = tail(row), n = card.n, i = row.cards.length - 1;
+    if (r === 'up') { var lo = (T.n || 0) + T.k; return n > lo ? null : { code: 'up', i: i, n: lo }; }
+    if (r === 'down') { var hi = (T.n || 10) - T.k; return n < hi ? null : { code: 'down', i: i, n: hi }; }
+    if (r === 'edges' && n > 4 && n < 8) return { code: 'edges' };
+    if (r === 'odd' && n % 2 === 0) return { code: 'odd' };
+    if (r === 'even' && n % 2) return { code: 'even' };
+    if (r === 'lowring' && n > 5) return { code: 'low' };
+    if (T.n != null) {
+      var d = Math.abs(n - T.n);
+      if (r === 'apart' && !T.k && d === 1) return { code: 'apart', i: i, n: T.n };
+      if (r === 'stairs' && (d > T.k + 1 || (T.k + 1 - d) % 2)) return { code: 'stairs', i: i, n: T.n };
+    }
+    if ((r === 'ring' || r === 'lowring') && !ringOk(row.cards.map(function (x) { return x.card; }).concat([card]))) return { code: 'ring', i: i };
+    return null;
+  }
   // R16-R21: can this card go on this row with this orientation?
   function fieldOk(G, card, r, flip) {
     var row = G.rows[r]; if (!row || row.closed || openSpaces(row) <= 0) return false;
-    if (card.k === 'ab') return false;
+    if (card.k === 'ab' || card.k === 'camp') return false;
     if (cursed(G, card)) return false;
     if (card.k === 'p') return true;                                    // R20
     if (flip && card.c.length < 2) return false;
@@ -125,9 +146,7 @@
       if (lc[lc.length - 1] === mc[0]) return false;                     // R17, R19 edge colours
       if (L.card.n === card.n) return false;                             // R17
     }
-    var P = null; for (var i = row.cards.length - 1; i >= 0; i--) if (!isPrism(row.cards[i].card)) { P = row.cards[i].card; break; }
-    if (P && row.rule === 'up' && !(card.n > P.n)) return false;        // R18
-    if (P && row.rule === 'down' && !(card.n < P.n)) return false;
+    if (ruleWhy(row, card)) return false;                                // R18, R20, L4
     return true;
   }
   // why fieldOk said no (for the table to show): {code, w|i|n} or null when the placement is legal
@@ -145,13 +164,7 @@
       if (lc[lc.length - 1] === mc[0]) return { code: 'edge', i: n - 1 };
       if (L.card.n === card.n) return { code: 'same', i: n - 1 };
     }
-    for (var i = n - 1; i >= 0; i--) if (!isPrism(row.cards[i].card)) {
-      var P = row.cards[i].card;
-      if (row.rule === 'up' && !(card.n > P.n)) return { code: 'up', i: i, n: P.n };
-      if (row.rule === 'down' && !(card.n < P.n)) return { code: 'down', i: i, n: P.n };
-      break;
-    }
-    return null;
+    return ruleWhy(row, card);
   }
   // B4 Ghost Quarter row cards (they replace R17/R18 on the top row; Lantern Fair keeps R17). Purple fits any colour but never resets it (FAQ).
   function ghostWhy(row, card, flip) {
@@ -198,18 +211,16 @@
           if (!fieldOk(G, card, r, flip)) return;
           var row = G.rows[r];
           if (openSpaces(row) === 1 && row.et.length) row.et.forEach(function (e) { out.push({ t: 'field', card: card.id, row: r, flip: flip, wake: e }); });
-          else if (openSpaces(row) === 1 && r === 0 && row.lap === 3) [1, 2].forEach(function (b) { if (!G.rows[b].closed) out.push({ t: 'field', card: card.id, row: r, flip: flip, bonusRow: b }); });
+          else if (openSpaces(row) === 1 && r === 0 && G.stage !== 'B' && !(G.rows[1].closed && G.rows[2].closed)) [1, 2].forEach(function (b) {   // R26: where the Hearth bonus card goes
+            var B = G.rows[b]; if (B.closed) return;
+            if (openSpaces(B) === 1 && B.et.length) B.et.forEach(function (e) { out.push({ t: 'field', card: card.id, row: r, flip: flip, bonusRow: b, wake: e }); });
+            else out.push({ t: 'field', card: card.id, row: r, flip: flip, bonusRow: b });
+          });
           else out.push({ t: 'field', card: card.id, row: r, flip: flip });
         });
       } else abilityMoves(G, card).forEach(function (m) { out.push(m); });
       if (G.favors > 0) for (var s = 0; s < G.np; s++) if (s !== G.cur) out.push({ t: 'give', card: card.id, to: s });   // R33
     });
-    if (G.stage === 'D' && G.hp > 0) {   // D7: Strike = a pair into the River hits the Gatekeeper for 2, as often as you like
-      var Hd = S.hand, sk = {};
-      for (var p = 0; p < Hd.length; p++) for (var q = p + 1; q < Hd.length; q++) if (recipeOk('pair', [Hd[p], Hd[q]])) {
-        var ids = [Hd[p].id, Hd[q].id].sort(), kk = ids.join(); if (!sk[kk]) { sk[kk] = 1; out.push({ t: 'strike', cards: ids, card: ids[0] }); }
-      }
-    }
     var tg = gemTargets(G), bOpen = G.bStage && !G.bGem;
     if (tg.length || bOpen) {                                                              // R29, B7
       var H = S.hand, combos = [];
@@ -238,8 +249,12 @@
       case 'lantern': case 'bones': m({}); break;
       case 'brew': gemTargets(G).forEach(function (w) { G.recipes.forEach(function (rec) { if (!G.used[rec] && rec !== 'r159') m({ rec: rec, to: w }); }); }); break;
       case 'mirror': if (G.discard.some(function (c) { return c.k === 'p'; })) m({}); break;
-      case 'maze': if (cursed(G, { k: 'p' })) break; G.rows.forEach(function (row, r) { if (!row.closed) row.cards.forEach(function (x, i) { m({ row: r, idx: i }); }); }); break;
+      case 'maze': G.rows.forEach(function (row, r) { row.cards.forEach(function (x, i) { if (x.card.k !== 'camp') m({ row: r, idx: i }); }); }); break;   // R40: closed rows too, no curse stops it
       case 'coil': if (G.river.length) { m({ take: G.river.slice(-2).map(function (c) { return c.id; }) }); if (G.river.length > 1) m({ take: [G.river[G.river.length - 1].id] }); } break;
+      case 'dust':   // F3: every mix of decks, 3 cards or as many as there are
+        var left = G.seats.map(function (S) { return S.deck.length; }), n = Math.min(3, left.reduce(function (a, b) { return a + b; }, 0));
+        if (n) (function go(from, d) { if (d.length === n) { m({ draw: d }); return; } for (var s = from; s < G.np; s++) if (d.filter(function (x) { return x === s; }).length < left[s]) go(s, d.concat([s])); })(0, []);
+        break;
     }
     return out;
   }
@@ -256,7 +271,7 @@
     return null;
   }
 
-  function star(G, k) { if (!G.stars[k]) { G.stars[k] = G.turn + 1; G.log.push({ ev: 'star', k: k }); if (G.stage === 'B' || G.stage === 'C') starBonus(G); } }
+  function star(G, k) { if (!G.stars[k]) { G.stars[k] = G.turn + 1; G.log.push({ ev: 'star', k: k }); if (G.stage === 'B') starBonus(G); } }
   // B11: a Star Bonus adds one purple Star card of the player's choice (mv.pick = its number; default the highest left) to the active hand
   function starBonus(G) {
     if (!G.purple || !G.purple.length) return;
@@ -271,37 +286,40 @@
       var S = G.seats[G.cur];
       if (G.bonus.length) { var p = G.bonus.pop(); S.hand.push(p); G.log.push({ ev: 'prism', seat: G.cur }); }
       else { G.lastLight = false; lose(G, 'The River ran dry: the Last Light was taken.'); }
-      if (G.stage === 'D' && G.hp > 0 && G.hp < G.hpMax) { G.hp++; G.log.push({ ev: 'heal', n: 1 }); }   // D6: a full River feeds the Gatekeeper
       G.discard = G.discard.concat(G.river); G.river = [];
     }
   }
   function lose(G, why) { if (!G.lost) { G.lost = why; } }
   function giveGem(G, rec, to) {
     if (to === 'B') { G.bGem = rec; G.log.push({ ev: 'gem', rec: rec, to: to }); return; }   // B7: the Stage card recipes are reusable
-    G.used[rec] = 1; G.woke[to].gem = rec; G.log.push({ ev: 'gem', rec: rec, to: to }); hit(G, 1, 'gem');   // D4
+    G.used[rec] = 1; G.woke[to].gem = rec; G.log.push({ ev: 'gem', rec: rec, to: to });
     if (to <= 2) star(G, 'g13'); else if (to <= 5) star(G, 'g46'); else if (G.stage === 'B' && to <= 8) star(G, 'g79');   // R42, R43, B10
     if (rec === 'r159') star(G, 'r159');                                                   // R45
   }
   function finishRow(G, r, mv) {
     var row = G.rows[r], S = G.seats[G.cur];
-    puzzleHits(G, row).forEach(function (id) { G.puz[id] = G.turn + 1; G.keys++; G.log.push({ ev: 'puzzle', id: id }); });   // C4: a finished row solves every Riddle it fits
     if (row.et.length) {                                                                  // R22-R25
       var id = mv.wake && row.et.indexOf(mv.wake) >= 0 ? mv.wake : row.et[0];
       row.et.splice(row.et.indexOf(id), 1);
-      if (ETERNALS[id].b) {                                                                  // B5, B8: Key; the old Stage card Sleeper moves to the Waking line, curse back on
+      if (G.stage === 'B' && ETERNALS[id].b) {                                                                  // B5, B8: Key; the old Stage card Sleeper moves to the Waking line, curse back on
         if (G.bStage) G.woke.push({ id: G.bStage, gem: null, by: G.bBy });
         G.bStage = id; G.bGem = null; G.bBy = G.cur; G.keys++; G.log.push({ ev: 'key', id: id });
       } else G.woke.push({ id: id, gem: null, by: G.cur });
       S.deck = S.deck.concat(G.decks[id]); G.decks[id] = [];
-      G.discard = G.discard.concat(row.cards.map(function (x) { return x.card; })); row.cards = []; row.lap++;
-      G.log.push({ ev: 'wake', id: id, seat: G.cur, row: r }); hit(G, 1, 'wake');   // D3
+      row.cards.forEach(function (x) { (x.card.k === 'camp' ? G.gone : G.discard).push(x.card); }); row.cards = []; row.lap++; row.anyLap = false;
+      if (row.stack) row.rule = row.stack[row.lap] || row.rule;                              // L2, L3: the next row card turns up
+      G.log.push({ ev: 'wake', id: id, seat: G.cur, row: r });
       if (row.ghost) row.ghost = G.ghost[row.lap] || row.ghost;                              // B3: next Ghost Quarter card turns up
       if (G.woke.length === 9 && G.stage !== 'B') star(G, 'e9');                           // R44
     } else {                                                                                // R26
-      row.lap = 4; row.closed = true; G.log.push({ ev: 'closed', row: r }); hit(G, 2, 'closed');   // D5
+      row.lap = 4; row.closed = true; G.log.push({ ev: 'closed', row: r });   // its cards stay on the table
       if (r === 2 && G.stage !== 'B') star(G, 'lap4');                                      // R46 (B12: not in Stage B)
       if (r === 1) G.favors = 3;
-      if (r === 0) { var b = mv.bonusRow != null && !G.rows[mv.bonusRow].closed ? mv.bonusRow : (!G.rows[1].closed ? 1 : 2); if (!G.rows[b].closed) { G.rows[b].rule = 'free'; G.rows[b].hearthBonus = true; } }
+var b = mv.bonusRow != null && !G.rows[mv.bonusRow].closed ? mv.bonusRow : !G.rows[1].closed ? 1 : 2, T = G.rows[b];
+      if (r === 0 && G.stage !== 'B' && !T.closed) {                                        // the Hearth bonus card takes the next space of another row and frees that lap
+        T.cards.push({ card: { id: 'camp', k: 'camp' }, flip: false, by: G.cur }); T.anyLap = true; G.log.push({ ev: 'camp', row: b });
+        if (openSpaces(T) === 0) finishRow(G, b, mv);
+      }
     }
   }
   // apply one move (must be legal); returns false if it is not
@@ -314,16 +332,16 @@
       row.cards.push({ card: card, flip: !!x.flip, by: G.cur });
       if (openSpaces(row) === 0) finishRow(G, x.row, x);
     } else if (x.t === 'give') { G.favors--; G.seats[x.to].hand.push(take(S, x.card)); G.log.push({ ev: 'give', to: x.to }); }
-    else if (x.t === 'strike') { var sc = x.cards.map(function (id) { return take(S, id); }); hit(G, 2, 'strike'); toRiver(G, sc); }   // D7
     else if (x.t === 'gem') { var cs = x.cards.map(function (id) { return take(S, id); }); giveGem(G, x.rec, x.to); toRiver(G, cs); }
     else if (x.t === 'ab') {
       var c = take(S, x.card);
-      var aBonus = G.stage === 'B' && !ETERNALS[c.of || ''].b && c.k === 'ab';            // B9: Stage A power cards give a Star Bonus in Stage B
+      var aBonus = G.stage === 'B' && c.of && !ETERNALS[c.of].b;            // B9: Stage A power cards give a Star Bonus in Stage B
       if (c.ab === 'crown' && G.stage === 'B') G.discard.push(c);
       else if (c.ab === 'crown') { G.crown.push(c); if (G.crown.length >= 3) star(G, 'crown3'); }   // R35, R47
       else if (c.ab === 'maze') { var rw = G.rows[x.row], old = rw.cards[x.idx]; rw.cards[x.idx] = { card: c, flip: false, by: G.cur }; S.hand.push(old.card); }   // R40 (R21: an active no-Prism curse blocks the swap, abilityMoves)
       else {
         G.discard.push(c);                                                                  // R34
+        if (c.ab === 'dust') x.draw.forEach(function (s) { S.hand.push(G.seats[s].deck.shift()); });   // F3
         if (c.ab === 'lantern') G.reveal = G.turn;                                          // R36
         if (c.ab === 'bones') G.favors = Math.min(3, G.favors + 1);                          // R37
         if (c.ab === 'brew') giveGem(G, x.rec, x.to);                                        // R38
@@ -334,12 +352,11 @@
     }
     G.log.unshift({ ev: 'move', seat: G.cur, mv: x });
     while (S.hand.length < 3 && S.deck.length) S.hand.push(S.deck.shift());                // R13
-    if (G.stage === 'D') { if (G.hp <= 0) { G.over = 'win'; G.why = 'The Gatekeeper falls. The way is open.'; return true; } }   // D1, D8 (win beats loss, R15)
-    else if (G.stage === 'B' || G.stage === 'C') { if (G.keys >= 4) { G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return true; } }   // B1, B13
+    if (G.stage === 'B') { if (G.keys >= 4) { G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return true; } }   // B1, B13
     else if (nStars(G) >= 4) { G.over = 'win'; G.why = 'Four Stars shine. You woke the Sleepers together.'; return true; }   // R15
     if (G.lost) { G.over = 'lose'; G.why = G.lost; return true; }
     G.turn++; G.cur = (G.cur + 1) % G.np;                                                   // R11
-    if (!G.seats[G.cur].hand.length) { G.over = 'lose'; G.why = 'A player had no card to use.'; }   // R14
+    if (!G.seats[G.cur].hand.length) { G.over = 'lose'; G.why = 'A player had no card left on their turn.'; }   // R14
     return true;
   }
   function setDisc(G, seat, i, at) { G.seats[seat].discs[i] = at; }   // R48: free, any time
@@ -348,15 +365,15 @@
     var ids = {}, n = 0, bad = [];
     function see(c) { n++; if (ids[c.id]) bad.push('dup ' + c.id); ids[c.id] = 1; }
     G.seats.forEach(function (S) { S.hand.forEach(see); S.deck.forEach(see); });
-    G.rows.forEach(function (row) { row.cards.forEach(function (x) { see(x.card); }); if (row.cards.length + row.et.length > W) bad.push('row overflow'); });
-    G.river.forEach(see); G.bonus.forEach(see); G.discard.forEach(see); G.crown.forEach(see);
+    G.rows.forEach(function (row) { row.cards.forEach(function (x) { see(x.card); }); if (row.cards.length + row.et.length > row.w) bad.push('row overflow'); });
+    G.river.forEach(see); G.bonus.forEach(see); G.discard.forEach(see); G.crown.forEach(see); G.gone.forEach(see);
     Object.keys(G.decks).forEach(function (k) { G.decks[k].forEach(see); }); (G.purple || []).forEach(see);
     if (G.river.length >= 5) bad.push('river 5+');
     if (G.favors < 0 || G.favors > 3) bad.push('favors');
     return bad;
   }
   var API = { COLS: COLS, ETERNALS: ETERNALS, ROWS: ROWS, ROWS_B: ROWS_B, GHOST: GHOST, BRECIPES: BRECIPES, STARS_B: STARS_B, ghostWhy: ghostWhy, RECIPES: RECIPES, STARS: STARS, newGame: newGame, legalMoves: legalMoves, isLegal: isLegal, play: play,
-    PUZZLES: PUZZLES, puzzleHits: puzzleHits, fieldOk: fieldOk, fieldWhy: fieldWhy, recipeOk: recipeOk, cursed: cursed, openSpaces: openSpaces, gemTargets: gemTargets, nStars: nStars, setDisc: setDisc, cardsLeft: cardsLeft,
-    setWidth: function (w) { W = w; }, checkInvariants: checkInvariants, clone: clone, rng: rng, eternalDeck: eternalDeck, isPrism: isPrism, cardCols: cardCols };
+    FAMILIES: FAMILIES, RULES: RULES, ruleOf: ruleOf, ruleWhy: ruleWhy, tail: tail, fieldOk: fieldOk, fieldWhy: fieldWhy, recipeOk: recipeOk, cursed: cursed, openSpaces: openSpaces, gemTargets: gemTargets, nStars: nStars, setDisc: setDisc, cardsLeft: cardsLeft,
+    checkInvariants: checkInvariants, clone: clone, rng: rng, eternalDeck: eternalDeck, isPrism: isPrism, cardCols: cardCols };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.ED = API;
 })(this);

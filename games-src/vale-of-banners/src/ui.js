@@ -41,11 +41,8 @@ function musSync() { try { GXMUS.sync(); } catch (e) { } }
 /* ---------------- helpers ---------------- */
 var GLYPH = { castle: '', mine: '⛏️', know: '', ship: '⛵', hall: '', carp: '', chapel: '', mkt: '', inn: '', mint: '', tower: '', store: '', sheep: '', goat: '', pig: '', goose: '' };
 var GCOL = ['', '#f7f4ec', '#f6dc92', '#f3c27e', '#f0b0a0', '#c7dbf2', '#e6e6e6'];
-var SHORT = { hall: 'Moot Hall', carp: 'Joiner', chapel: 'Chapel', mkt: 'Fair', inn: 'Inn', mint: 'Mint', tower: 'Beacon', store: 'Granary' };
-function tlabel(t) { if (!t) return ''; if (t.t === 'bld') return SHORT[t.k] || VB.BLD[t.k].name.split(' ')[0]; if (t.t === 'pas') return t.n + ' ' + VB.ANIMALS[t.k]; return VB.COLNAME[t.t]; }
-function labelled(b, t) { b.appendChild(h('span.tlab', { text: tlabel(t), 'aria-hidden': 'true', 'data-short': t.t === 'bld' ? (TINY[t.k] || '') : '' })); b.classList.add('lab'); return b; }
-var TINY = { hall: 'Hall', store: 'Barn', chapel: 'Abbey', tower: 'Tower', carp: 'Saw' };   /* whole words for narrow stalls: a label is never cut mid-word */
-function fitLabels() { document.querySelectorAll('.tlab[data-short]').forEach(function (e) { var sh = e.getAttribute('data-short'); if (sh && e.scrollWidth > e.clientWidth + 1) e.textContent = sh; }); }
+function tlabel(t) { return !t ? '' : t.t === 'know' ? 'Lore' : VB.tileName(t); }   /* one name per tile everywhere: label, card, line, log */
+function labelled(b, t) { b.appendChild(h('span.tlab', { text: tlabel(t), 'aria-hidden': 'true' })); b.classList.add('lab'); return b; }
 function glyph(t) { return t.t === 'bld' || t.t === 'pas' ? GLYPH[t.k] : GLYPH[t.t]; }
 var TERRAIN = { castle: 'tile-keep', mine: 'tile-mine', ship: 'tile-barge', know: 'tile-lore-k1', pas: 'tile-pas-sheep-2', bld: 'tile-bld-hall' };
 function hexEl(t, opt) {
@@ -61,38 +58,36 @@ function hexEl(t, opt) {
   }
   return e;
 }
-function toast(msg, ms) {   /* toast lane = the dock title row: it never covers score chips or the board */
-  var t = $('#toast'), hd = document.querySelector('.gx-dock-head'), r = hd && hd.getBoundingClientRect();
-  if (r && r.width) { t.style.left = (r.left + 4) + 'px'; t.style.top = (r.top + 1) + 'px'; t.style.width = (r.width - 8) + 'px'; t.style.height = Math.max(26, r.height - 2) + 'px'; }
-  if (typeof G !== 'undefined' && G && !G.over && !isHuman(VB.actor(G))) { setCap(msg); return; }
-  if (typeof G !== 'undefined' && G && !popupsOk()) { lineSay(msg, ms); return; }   /* Play mode: no pop-ups; the instruction line says it */
-  var dh = document.querySelector('.gx-dock-head');
-  t.textContent = msg; ms = Math.max(ms || 0, readMs(msg)); t.classList.add('on'); dh && dh.classList.add('toasting'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); dh && dh.classList.remove('toasting'); }, ms || 1800);
+function toast(msg, ms) {   /* in a game the one line says it; on the title and the Story map a small note at the bottom does */
+  var map = document.querySelector('.gxc-node'); if (G && !G.over && $('#start').hidden && !(map && map.offsetParent)) return lineSay(msg, ms);
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, Math.max(ms || 0, readMs(msg)));
 }
 function popupsOk() { return !!UI.hintsOn && UI.mode !== 'tutorial' && UI.mode !== 'story'; }   /* pop-ups only with Hints on in a Quick game; Learn uses Odo, Play the line */
-function lineSay(msg, ms) {   /* show a note in the instruction line for a readable time, then go back to the instruction */
-  var pr = $('#prompt'); if (!pr) return; UI.note = msg; pr.textContent = msg; starAdd(pr); pr.classList.add('note'); clearTimeout(lineSay.t);
-  lineSay.t = setTimeout(function () { UI.note = null; pr.classList.remove('note'); if (G) { pr.textContent = promptText(); starAdd(pr); } }, Math.max(ms || 0, readMs(msg)));
+function lineSay(msg, ms) {   /* a note in the one line for a readable time, then the instruction again */
+  var pr = $('#prompt'); if (!pr) return; UI.note = msg; pr.textContent = msg; pr.classList.add('note'); clearTimeout(lineSay.t);
+  lineSay.t = setTimeout(function () { noteOff(); if (G) pr.textContent = promptText(); }, Math.max(ms || 0, readMs(msg)));
 }
-function starAdd(pr) { try { var sl = G && !G.over && isHuman(VB.actor(G)) && starLine(); if (sl) pr.appendChild(h('span.starwhy', { text: sl })); } catch (e) { } }
 function readMs(txt) { return 4000 + 100 * String(txt || '').split(/\s+/).length; }   /* owner: a message stays 4 s + 1 s per 10 words */
 function countUp(tb) {   /* totals tick up from 0 so the result lands as a beat (instant with fast / reduced motion) */
   if (UI.fast || document.documentElement.classList.contains('gx-reduce')) return;
   [].slice.call(tb.querySelectorAll(tb.querySelector('tr.tot') ? 'tr.tot td:not(:first-child)' : 'td:last-child')).forEach(function (td) { var n = +td.textContent, t0 = Date.now(); td.textContent = '0'; (function f() { var k = Math.min(1, (Date.now() - t0) / 900); td.textContent = String(Math.round(n * k)); if (k < 1) requestAnimationFrame(f); })(); });
 }
-function toastPos() {
-  var t = $('#toast'), hd = document.querySelector('.gx-dock-head'), r = hd && hd.getBoundingClientRect();
-  if (r && r.width) { t.style.left = (r.left + 4) + 'px'; t.style.top = (r.top + 1) + 'px'; t.style.width = (r.width - 8) + 'px'; t.style.height = Math.max(26, r.height - 2) + 'px'; }
-}
-function toastOff() { clearTimeout(toast.t); $('#toast').classList.remove('on'); var dh = document.querySelector('.gx-dock-head'); dh && dh.classList.remove('toasting'); }
-/* one caption line = what is happening now (rival steps) */
-try { UI.speed = localStorage.getItem('vob_speed') === 'fast' ? 'fast' : 'relaxed'; } catch (e) { UI.speed = 'relaxed'; }
-function rvMs(relaxed, fast) { return UI.fast ? 0 : UI.quick ? 150 : UI.speed === 'fast' ? fast : relaxed; }   /* a rival step's reading time; a tap (UI.quick) cuts it short */
-function hold(t0, relaxed, fast) { return new Promise(function (r) { (function f() { var left = t0 + rvMs(relaxed, fast) - Date.now(); if (left <= 0) return r(); setTimeout(f, Math.min(left, 50)); })(); }); }   /* re-reads rvMs, so a tap works at once */
-function capRest() { return UI.cap ? hold(UI.capT || 0, 1300, 600) : Promise.resolve(); }   /* the caption on show has been up long enough to read */
-function capNext(msg) { return capRest().then(function () { setCap(msg); }); }
+function toastOff() { clearTimeout(toast.t); $('#toast').classList.remove('on'); }
 function noteOff() { if (!UI.note) return; UI.note = null; clearTimeout(lineSay.t); $('#prompt').classList.remove('note'); }
-function setCap(msg) { UI.cap = msg; UI.capT = Date.now(); noteOff(); var pr = $('#prompt'); if (pr && G && !isHuman(VB.actor(G))) pr.textContent = msg; }
+function setCap(msg) { UI.cap = msg; noteOff(); var pr = $('#prompt'); if (pr) pr.textContent = msg; }   /* what is happening now, in the one line */
+/* ---- one step at a time: each rival step (and each new round) rests until a tap anywhere ---- */
+try { UI.speed = localStorage.getItem('vob_speed') === 'auto' ? 'auto' : 'tap'; } catch (e) { UI.speed = 'tap'; }
+function still() { return UI.fast || !!QS.get('scn'); }
+function hold(ms) { return wait(still() ? 0 : UI.quick ? Math.min(ms, 120) : ms); }
+function gateOff() { var g = UI.gate; UI.gate = null; document.body.classList.remove('gated'); if (g) { clearTimeout(g.t); g.go(); } }
+function tapOn() {   /* resolves on the player's tap; Menu > Speed "Run on" waits by itself; "Skip to my turn" passes */
+  if (still() || UI.quick) return hold(120);
+  return new Promise(function (go) { UI.gate = { go: go, at: Date.now() }; document.body.classList.add('gated'); if (UI.speed === 'auto') UI.gate.t = setTimeout(gateOff, Math.max(1500, 300 * UI.cap.split(' ').length)); });
+}
+function ring(ids) { UI.ring = ids; ids.forEach(function (id) { var e = id && document.getElementById(id); if (!e) return; e.classList.add('aipick'); var mk = e.closest('#mk.scroll'); if (mk) mk.scrollTop += e.getBoundingClientRect().bottom + 8 > mk.getBoundingClientRect().bottom ? 999 : e.getBoundingClientRect().top < mk.getBoundingClientRect().top ? -999 : 0; }); }
+function tell(msg, tab, ids) {   /* one thing happens to the table: go there, say it, wait for the tap */
+  UI.across = null; if (tab) UI.tab = tab; UI.cap = msg; UI.ring = ids || null; render(); return tapOn();
+}
 function say(text, who) {   /* a character speaks: code-drawn portrait + one line (story beats, reactions) */
   if (!text || UI.fast || QS.get('scn')) return; var c = who || VSTORY.guide, g = $('#guide');   /* test scenarios (?scn=) audit the still board */
   if (!g) { g = h('div', { id: 'guide', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(g); }
@@ -137,40 +132,29 @@ function coachCheck(m, s, evs) {   /* after a move (m by seat s, events evs) and
   }
   if (G.over) coach('season');
 }
-function turnBanner() {
-  if (!G || G.over) return; var a = VB.actor(G), hu = G.seats.filter(function (s) { return s.human; }).length;
-  var txt = isHuman(a) ? (hu > 1 ? G.seats[a].name + ', your turn' : 'Your turn') : G.seats[a].name + '\'s turn';
-  var b = $('#tbanner'); if (!b) { b = h('div', { id: 'tbanner', 'aria-hidden': 'true' }); document.body.appendChild(b); }
-  b.innerHTML = ''; b.appendChild(h('span', { text: txt })); b.appendChild(h('span.rds', {}, G.P[a].dice.map(function (v) { return h('span.rd', { text: v }); }))); b.style.setProperty('--sc', VB.SEATCOL[a] || '#2a2014');
-  try { var orr = $('#opp').getBoundingClientRect(); if (orr.height) { b.style.top = Math.round(orr.top + orr.height / 2) + 'px'; b.classList.add('top'); } else if (L.tiny) { var brr = document.querySelector('.gx-bar').getBoundingClientRect(); b.style.top = Math.round(brr.top + brr.height / 2) + 'px'; b.classList.add('top'); } } catch (e) { }   /* very short phones (no strip): over the top bar; it lets taps through */   /* sit over the rival strip: never over a glowing target */
-  UI.hold = UI.fast ? 0 : Date.now() + animMs(1000);
-  if (L.tabs) { b.style.top = '40%'; b.classList.remove('top'); if (isHuman(a) && hu < 2) { b.classList.remove('on'); if (!UI.fast && !QS.get('scn')) sfx('dice'); return; } }   /* phones: over the board centre, never the strip or tabs; your own turn is already in the strip */
-  if (UI.fast || QS.get('scn')) return; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); sfx('dice'); rollDice(b, G.P[a].dice);
-}
 function describe(m, s) {
-  var n = G.seats[s].name, p = G.P[s], t;
-  if (m.k === 'take' || m.k === 'grab') { t = G.depots[m.v][m.slot]; return n + ' takes ' + aName(t) + ' from stall ' + m.v + (m.w ? ', using ' + m.w + ' worker' + (m.w > 1 ? 's' : '') : ''); }
-  if (m.k === 'buy') return n + ' buys ' + aName(G.black[m.slot]) + ' for silver';
-  if (m.k === 'place') return n + ' builds ' + aName(p.store[m.s]) + (m.die === 'x' ? ' for free' : ' on a ' + m.v);
-  if (m.k === 'sell') return n + ' sells goods with a ' + m.v;
-  if (m.k === 'workers') return n + ' hires 2 workers';
-  if (m.k === 'ship') return n + ' loads goods from stall ' + m.v;
-  if (m.k === 'discard') return n + ' throws a tile away';
+  var n = G.seats[s].name, p = G.P[s], w = m.w ? ', using ' + m.w + ' worker' + (m.w > 1 ? 's' : '') : '', x = m.die === 'x', tp = pend(), free = { castle: ', free from the Keep', hall: ', free from the Moot Hall', store: ', free from the Granary' }[tp && tp.t] || ' for free';
+  if (m.k === 'take' || m.k === 'grab') return n + ' takes ' + aName(G.depots[m.v][m.slot]) + ' from stall ' + m.v + (x || m.k === 'grab' ? free : w);
+  if (m.k === 'buy') return n + ' buys ' + aName(G.black[m.slot]) + ' for ' + VB.blackCost(p) + ' silver';
+  if (m.k === 'place') return n + ' builds ' + aName(p.store[m.s]) + (x ? free : ' on a ' + VB.CELLS[m.cell].num + w);
+  if (m.k === 'sell') return n + ' sells ' + p.goods[m.v] + ' ' + VB.GOODS[m.v] + (x ? free : ' with a ' + m.v + w);
+  if (m.k === 'workers') return n + ' hires workers' + (x ? free : ' with a ' + p.dice[m.die]);
+  if (m.k === 'ship') return n + ' loads the goods from stall ' + m.v;
+  if (m.k === 'discard') return n + ' throws away ' + aName(p.store[m.s]);
   if (m.k === 'skip') return n + ' skips the free action';
-  if (m.k === 'end') return n + ' is done';
-  return n + ' is thinking...';
+  return n + ' ends the turn';
 }
-function aiPlay(m) {
-  var s = VB.actor(G), g0 = G, quiet = m.k === 'end' || m.k === 'place';   /* a build is captioned with its card, the end of a turn needs no words */
-  var id = (m.k === 'take' || m.k === 'grab') ? 'mt-' + m.v + '-' + m.slot : m.k === 'buy' ? 'bl-' + m.slot : null, el = id && document.getElementById(id);
-  UI.busy = true;
-  capRest().then(function () {
-    if (G !== g0 || quiet) return; setCap(describe(m, s)); if (el) el.classList.add('aipick');
-    if (id && !rectOf(id)) takePeek(m, s);   /* phone, market tab closed: show the tile on a card, never switch the tab */
-    return hold(Date.now(), id && !rectOf(id) ? 1300 : 700, id && !rectOf(id) ? 600 : 300);
-  }).then(function () { if (el) el.classList.remove('aipick'); if (G !== g0) return; UI.busy = false; if (!G || G.over || isHuman(VB.actor(G))) return; doMove(m); });
+function moveIds(m) {   /* the pieces a move touches: the die, the thing, where it goes */
+  var d = typeof m.die === 'number' ? 'die-' + m.die : null;
+  return m.k === 'take' || m.k === 'grab' ? [d, 'mt-' + m.v + '-' + m.slot] : m.k === 'buy' ? ['bl-' + m.slot, 'r-silver'] : m.k === 'place' ? [d, 'st-' + m.s, 'ec-' + m.cell] : m.k === 'sell' ? [d, 'gd-' + m.v] : m.k === 'ship' ? ['gs-' + m.v] : m.k === 'discard' ? ['st-' + m.s] : [d];
 }
-/* ---------------- turn flow + scoring you can see (tracker, sources, previews, best badges, move rating, beats) ---------------- */
+function aiPlay(m) {   /* point at it, move it, let it rest, say it; doMove then waits for the tap */
+  var s = VB.actor(G), g0 = G; if (m.k === 'end' || m.k === 'skip') { doMove(m); return; }
+  var first = UI.across !== s; UI.busy = true; UI.across = s; UI.tab = /take|grab|buy|ship/.test(m.k) ? 'market' : 'estate'; UI.cap = first ? G.seats[s].name + ' rolls ' + rolled(G.P[s]) + '.' : describe(m, s) + '.'; render();
+  (first ? rollTray() : Promise.resolve()).then(function () { if (G !== g0) return; setCap(describe(m, s) + '.'); ring(moveIds(m)); return hold(800); })
+    .then(function () { if (G !== g0 || VB.actor(G) !== s) return; UI.busy = false; doMove(m); });
+}
+/* ---------------- scoring you can see (sources, previews, best badges, move rating) ---------------- */
 var SRC_LBL = { region: 'regions', colour: 'colours', animals: 'animals', goods: 'goods sold', tower: 'tower', lore: 'lore', other: 'mines & lore', e_silver: 'silver left', e_goods: 'goods left', e_workers: 'workers', e_lore: 'end lore', end: 'end count' };
 var SRC_ORDER = ['region', 'colour', 'animals', 'goods', 'tower', 'lore', 'other', 'e_silver', 'e_goods', 'e_workers', 'e_lore', 'end'];
 function hints() { return UI.mode === 'tutorial' || !!UI.hintsOn; }   /* PLAY is clean; HINTS (top-bar toggle, off by default) or LEARN TO PLAY show previews, badges, ratings */
@@ -184,16 +168,15 @@ function hintToggle() { UI.hintsOn = !UI.hintsOn; try { localStorage.setItem('vo
 function showGoal() {   /* PLAY: one card before turn 1 with the aim and how points come */
   var tv = $('#tv'); tv.innerHTML = '';
   var c = h('div.card.goal', { role: 'dialog', 'aria-label': 'Goal' });
-  c.appendChild(h('h2', { text: 'Build the best estate in ' + G.nPhases + ' season' + (G.nPhases > 1 ? 's' : '') }));
-  c.appendChild(h('ol', {}, [h('li', { text: 'You roll two dice. Each die does one thing.' }), h('li', { text: 'Drag a die onto the stall with its number. Take a tile.' }), h('li', { text: 'Build it on your estate: same colour, a die\'s number.' }), h('li', { text: 'Fill every space inside an outline to score. Early pays more.' })]));
-  c.appendChild(h('p.tip', { text: 'Stuck? Drag a worker onto a die to change it by one.' }));
-  c.appendChild(h('div.acts', {}, [h('button.btn', { type: 'button', id: 'goalB', text: 'Let\'s play', onclick: function () { closeTile(); turnBanner(); } })]));
+  c.appendChild(h('h2', { text: 'Most points after ' + G.nPhases + ' season' + (G.nPhases > 1 ? 's' : '') + ' wins' }));
+  c.appendChild(h('ol', {}, [h('li', { text: 'Your two dice are two actions a turn.' }), h('li', { text: 'At the market, a die takes a tile from its stall.' }), h('li', { text: 'At home, a die builds that tile on its number.' }), h('li', { text: 'Fill every space inside an outline to score.' })]));
+  c.appendChild(h('div.acts', {}, [h('button.btn', { type: 'button', id: 'goalB', text: 'Let\'s play', onclick: function () { closeTile(); rollTray(); } })]));
   tv.appendChild(c); tv.hidden = false; tv.onclick = null;
 }
 function nRounds() { return G.nRounds || 5; }
 function srcAdd(s, why, n) { G.src = G.src || {}; var o = G.src[s] = G.src[s] || {}; o[why] = (o[why] || 0) + n; }
 function srcLogAdd(ev) {   /* the last few reasons each player scored, for the score chip explanation */
-  G.srcLog = G.srcLog || {}; var l = G.srcLog[ev.p] = G.srcLog[ev.p] || [], txt = '+' + ev.n + ' ' + (WHY[ev.why] || 'points');
+  G.srcLog = G.srcLog || {}; var l = G.srcLog[ev.p] = G.srcLog[ev.p] || [], txt = '+' + ev.n + (ev.n === 1 ? ' point' : ' points') + (WHY[ev.why] ? ', ' + WHY[ev.why] : '');
   if (ev.why === 'region' && ev.cell != null) { var rg = VB.REGIONS[VB.CELLS[ev.cell].reg], bz = VB.PHASE_BONUS[Math.min(4, G.phase)]; txt += ' (' + (ev.n - bz) + ' for size, ' + bz + ' early bonus)'; }
   l.push(txt); if (l.length > 4) l.shift();
 }
@@ -208,16 +191,11 @@ function srcOf(s) {   /* points by source: the score chips and the result table 
   if (G.over && p.end && rest > 0) { [['e_silver', 'silver'], ['e_goods', 'goods'], ['e_workers', 'workers'], ['e_lore', 'lore']].forEach(function (x) { var n = Math.min(rest, p.end[x[1]] || 0); if (n > 0) { o[x[0]] = n; rest -= n; } }); }
   if (rest > 0) o[G.over ? 'end' : 'other'] = (o[G.over ? 'end' : 'other'] || 0) + rest; return o;
 }
-function trackerEl() {
-  var a = VB.actor(G), p = G.P[a] || me(), hu = G.seats.filter(function (x) { return x.human; }).length;
-  var who = G.over ? 'Game over' : isHuman(a) ? (hu > 1 ? G.seats[a].name + '\'s turn' : 'Your turn') : G.seats[a].name + '\'s turn';
-  var left = G.over ? 0 : p.used.filter(function (x) { return !x; }).length;
-  var kids = [h('span.ttr', { text: VB.PHASES[Math.min(G.phase, 4)] + ' \u00b7 Round ' + Math.min(G.round + 1, nRounds()) + ' of ' + nRounds() }), h('span.ttw', { text: who, style: G.over ? null : '--sc:' + (VB.SEATCOL[a] || '#c9a24a') })];
-  if (!G.over) {
-    kids.push(h('span.ttd', { text: left ? left + (left > 1 ? ' dice left' : ' die left') : 'no dice left' }));
-    p.dice.forEach(function (v, i) { kids.push(h('span.tok' + (p.used[i] ? '.spent' : '') + (isHuman(a) && UI.die === i ? '.sel' : ''), { text: v, 'aria-label': 'Die ' + v + (p.used[i] ? ' spent' : ' left') })); });
-  }
-  return h('div', { id: 'tt', role: 'group', 'aria-label': 'Turn tracker' }, kids);
+function shownSeat() { return G.over || UI.across == null ? UI.view : UI.across; }   /* whose side of the table is in front of me */
+function trackerEl() {   /* the strip: where I am and when */
+  var s = shownSeat(), n = G.seats[s].name, my = isHuman(s) && G.seats.filter(function (x) { return x.human; }).length < 2, est = my ? 'Your estate' : n + '\'s estate';
+  var where = G.over ? est : !phoneTabs() ? (UI.across == null ? (isHuman(VB.actor(G)) && G.seats.filter(function (x) { return x.human; }).length < 2 ? 'Your turn' : G.seats[VB.actor(G)].name + '\'s turn') : n + '\'s turn, ' + est) : UI.tab === 'market' ? 'The market' + (UI.across == null ? '' : ', ' + n + '\'s turn') : est;
+  return h('div', { id: 'tt', style: '--sc:' + VB.SEATCOL[s] }, [h('b', { text: where }), h('span', { text: G.over ? 'Game over' : VB.PHASES[Math.min(G.phase, 4)] + ', round ' + Math.min(G.round + 1, nRounds()) + ' of ' + nRounds() })]);
 }
 function sim(m) { var c = VB.fclone(G), s = VB.actor(G), r = VB.performMove(c, m); return r.ok ? { G: c, ev: r.ev, s: s } : null; }
 function valOf(m, base) { var r = sim(m); return r ? VB.evalSeat(r.G, r.s) - base : -99; }
@@ -259,45 +237,22 @@ function rateBefore(m) {
   var R = UI.rate = UI.rate || { got: 0, best: 0, miss: 0, alt: '' };
   if (got >= 1e9) got = best;
   R.got += Math.max(0, got); R.best += Math.max(0, best);
-  if (best - got > R.miss) { R.miss = best - got; R.alt = describe(bm, s).replace(G.seats[s].name + ' ', '').replace(/^(\w+?)s\b/, '$1'); }
+  if (best - got > R.miss) { R.miss = best - got; R.why = whyOf(bm); R.alt = describe(bm, s).replace(G.seats[s].name + ' ', '').replace(/^(\w+?)s\b/, '$1'); }
 }
 function rateLine() {
-  var R = UI.rate; UI.rate = null; if (!R || R.best <= 0.5) return { k: 'okay', t: 'Fine. Nothing big was on offer.' };
+  var R = UI.rate; UI.rate = null; if (!R || R.best <= 0.5) return { k: 'okay', t: '' };
   var q = R.got / R.best;
-  if (q >= 0.85 || R.miss < 1) return { k: 'good', t: 'Great turn. Those were the best moves.' };
-  if (q >= 0.55) return { k: 'okay', t: 'Okay. Better was: ' + R.alt + '.' };
-  return { k: 'poor', t: 'Weak turn. Much better was: ' + R.alt + '.' };
-}
-function beat(title, line, cls, ms) { UI.beats = UI.beats || []; UI.beats.push({ title: title, line: line, cls: cls || '', ms: ms }); }
-function beatsRun(then) {   /* show queued beat cards one after another; the next turn waits for them */
-  var q = UI.beats || []; UI.beats = []; if (q.length && !popupsOk() && !UI.fast && !QS.get('scn')) { var b0 = q[q.length - 1]; lineSay(b0.title + '. ' + (b0.line || '').split('\n').join(' ')); UI.lastBeat = b0; then && then(); return 0; }
-  if (UI.fast || QS.get('scn') || !q.length) { q.forEach(function (b) { UI.lastBeat = b; }); then && then(); return 0; }
-  var total = 0; q.forEach(function (b) { b.ms = (/^turn/.test(b.cls) ? 2600 : Math.max(b.ms || 0, readMs(b.title + ' ' + (b.line || '')))) * (UI.speed === 'fast' ? .5 : 1); total += b.ms; });
-  UI.hold = Date.now() + total + animMs(1000);
-  var el = $('#beat'); if (!el) { el = h('div', { id: 'beat', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(el); }
-  var i = 0;
-  (function next() {
-    clearTimeout(UI.beatT); if (i >= q.length) { el.classList.remove('on'); UI.beatSkip = null; then && then(); return; }
-    var b = q[i++]; UI.lastBeat = b; el.className = 'on ' + b.cls; el.innerHTML = '';
-    el.appendChild(h('b', { text: b.title })); if (b.line) b.line.split('\n').forEach(function (ln) { el.appendChild(h('span', { text: ln })); });
-    UI.beatSkip = next; UI.beatT = setTimeout(next, b.ms);
-  })();
-  return total;
+  if (q >= 0.85 || R.miss < 1) return { k: 'good', t: '' };
+  if (q >= 0.55) return { k: 'okay', t: '' };
+  return { k: 'poor', t: 'Tip: it was better to ' + R.alt + '.' + (R.why ? ' Why: ' + R.why + '.' : '') };
 }
 function rolled(p) { return p.dice[0] + ' and ' + p.dice[1]; }
-function dieCan(i) {   /* what die i can do right now without workers: take / build / sell */
-  var p = G.P[VB.actor(G)], v = p.dice[i], vm = VB.validMoves(G).filter(function (m) { return m.die === i && !m.w; });
-  var o = []; if (vm.some(function (m) { return m.k === 'take'; })) o.push('take a tile from stall ' + v);
-  if (vm.some(function (m) { return m.k === 'place'; })) o.push('build a stored tile on a ' + v + '-space');
-  if (vm.some(function (m) { return m.k === 'sell'; })) o.push('sell your ' + v + ' goods');
-  return o;
-}
 function me() { return G.P[UI.view]; }
 function isHuman(s) { return G.seats[s] && G.seats[s].human; }
 function myTurn() { return G && !G.over && isHuman(VB.actor(G)) && !UI.busy && !tvOpen(); }
 function tvOpen() { return !$('#tv').hidden; }
-function animMs(x) { if (UI.fast) return 0; var k = rivalNow() ? (UI.quick ? 0.15 : UI.speed === 'fast' ? 0.55 : 1) : 1; try { return Math.round(GX.animMs(x) * k); } catch (e) { return Math.round(x * k); } }
-function rivalNow() { try { return !!G && !G.over && !isHuman(VB.actor(G)) && !(UI.mode === 'tutorial' && !UI.tutAi); } catch (e) { return false; } }   /* rival steps: Relaxed = full length, Fast = about half, a tap = near-instant */
+function animMs(x) { if (UI.fast) return 0; var k = rivalNow() && UI.quick ? 0.15 : 1; try { return Math.round(GX.animMs(x) * k); } catch (e) { return Math.round(x * k); } }
+function rivalNow() { try { return !!G && !G.over && !isHuman(VB.actor(G)) && !(UI.mode === 'tutorial' && !UI.tutAi); } catch (e) { return false; } }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function save() { try { if (G && !G.over && UI.mode === 'quick') localStorage.setItem('vob_save', JSON.stringify(G)); } catch (e) { } }
 function hasSave() { try { return !!localStorage.getItem('vob_save'); } catch (e) { return false; } }
@@ -317,37 +272,27 @@ function movesWhere(f) { return VB.validMoves(G).filter(function (m) { return f(
 var L = {};
 function layout() {
   var b = $('#bd'), W = b.clientWidth, H = b.clientHeight; if (!W || !H) return;
-  var cmp = portraitPhone() && innerHeight <= 700; $('#opp').classList.toggle('cmp', cmp);   /* short portrait phones: score chips only (the dock title and dice row say whose turn and which dice) */
-  var tiny = cmp && innerHeight <= 600; L.tiny = tiny;   /* very short phones (375x553): no score strip; the view tabs carry the points */
-  var oppH = tiny ? 6 : cmp ? 6 : 46, pad = 6, n = G ? VB.depotSize(G) : 2;
-  var wide = W > H * 1.15 && !portraitPhone();   /* a tall dock must not flip a portrait phone into the landscape layout */
-  var mk = $('#mk'), es = $('#es'), opp = $('#opp'); mk.classList.toggle('ph', !wide); if (!UI.tab) UI.tab = 'estate'; if (wide || !phoneTabs()) { L.tabs = false; mk.style.display = ''; es.style.display = ''; var t1 = $('#tabs'); if (t1) t1.remove(); var r1 = $('#rv'); if (r1) r1.style.display = 'none'; mk.classList.remove('big'); } var two = !wide && n > 2; mk.classList.toggle('two', two);
-  opp.style.cssText = (tiny ? 'display:none;' : '') + 'left:' + pad + 'px;top:' + pad + 'px;right:' + pad + 'px;height:' + (oppH - 6) + 'px';
-  if (wide) {   /* market as a 2-column block on the left, estate on the right */
-    var mw = Math.min(W * 0.4, 470), cols = 3, rows = 3;
-    var hexM = Math.max(30, Math.min(120, Math.floor((mw - 8 * cols) / cols - 10), Math.floor(((H - oppH - pad * 2) / rows - 60) / (n * 1.18))));
-    mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;width:' + mw + 'px;grid-template-columns:repeat(' + cols + ',1fr);--hex:' + hexM + 'px';
+  var wide = W > H * 1.15 && !phoneTabs(), pad = 6, n = G ? VB.depotSize(G) : 2;   /* a tall dock must not flip a portrait phone into the landscape layout */
+  var mk = $('#mk'), es = $('#es'), les = false; try { les = !!GXST.active(); } catch (e) { }
+  L.tabs = !wide && phoneTabs(); if (!UI.tab) UI.tab = 'estate';
+  var oppH = L.tabs ? (les ? 52 : 34) : 46; $('#opp').style.cssText = 'left:' + pad + 'px;top:' + (L.tabs ? 3 : pad) + 'px;right:' + pad + 'px;height:' + (oppH - 6) + 'px';   /* a lesson's goal takes the strip */
+  mk.className = (wide ? '' : 'ph') + (L.tabs ? ' big' : '') + (n > 2 && !wide ? ' two' : '');
+  mk.style.display = L.tabs && UI.tab !== 'market' ? 'none' : ''; es.style.display = L.tabs && UI.tab !== 'estate' ? 'none' : '';
+  if (wide) {   /* market as a 3-column block on the left, estate on the right */
+    var mw = Math.min(W * 0.4, 470), hexM = Math.max(30, Math.min(120, Math.floor((mw - 24) / 3 - 10), Math.floor((H - oppH - pad * 2 - 130 - 46 * n) / (1.155 * (2 * n + 1)))));
+    mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;width:' + mw + 'px;grid-template-columns:repeat(3,1fr);--hex:' + hexM + 'px';
     var gut = 0; try { gut = W >= 1300 && GXST.active() ? 250 : 0; } catch (e) { }   /* room for the lesson card beside the stalls (lessons.js) */
-    L.gut = gut; var ew = W - mw - gut - pad * 3, eh = H - oppH - pad;
-    L.ex = mw + gut + pad * 2; L.ey = oppH; L.ew = ew; L.eh = eh;
-  } else if (phoneTabs()) {   /* phone portrait: one big view at a time (estate / market / rival) behind tabs */
-    var tabsY = oppH, top = oppH + 50, avail = H - top - pad; ensureTabs(tabsY, pad);
-    mk.style.display = UI.tab === 'market' ? '' : 'none'; es.style.display = UI.tab === 'estate' ? '' : 'none'; var rv = ensureRival(); rv.style.display = UI.tab === 'rival' ? '' : 'none';
-    var cw3 = Math.floor((W - pad * 2 - 2 * 6) / 3), hexB = Math.max(40, Math.min(58, Math.floor(cw3 / Math.min(n, 2) - 12), Math.floor((avail - 40) / 3 / (Math.ceil(n / 2) * 1.2 + 0.9))));
-    mk.classList.remove('two', 'small'); mk.classList.add('big'); mk.classList.toggle('two', n > 2);
-    mk.style.cssText = (UI.tab === 'market' ? '' : 'display:none;') + 'left:' + pad + 'px;top:' + top + 'px;right:' + pad + 'px;grid-template-columns:repeat(3,1fr);gap:6px;--hex:' + hexB + 'px';
-    rv.style.cssText = (UI.tab === 'rival' ? '' : 'display:none;') + 'left:' + pad + 'px;top:' + top + 'px;right:' + pad + 'px;height:' + avail + 'px';
-    L.ex = pad; L.ey = top; L.ew = W - pad * 2; L.eh = avail; L.tabs = true;
+    L.gut = gut; L.ew = W - mw - gut - pad * 3; L.eh = H - oppH - pad; L.ex = mw + gut + pad * 2; L.ey = oppH;
   } else {
-    var rowsT = two ? Math.ceil(n / 2) : n, cw = Math.floor((W - pad * 2 - 5 * 4) / 6), hexP = Math.max(24, Math.min(46, Math.floor((two ? cw / 2 - 3 : cw - 10)), Math.floor((H - oppH) * 0.4 / (rowsT * 1.2 + 2.2))));
-    var stallH = 26 + rowsT * (hexP * 1.1547 + 3) + 24;
-    mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;right:' + pad + 'px;grid-template-columns:repeat(6,1fr);--hex:' + hexP + 'px'; mk.classList.toggle('small', hexP < 34);
-    L.ex = pad; L.ey = oppH + stallH + 6; L.ew = W - pad * 2; L.eh = H - L.ey - pad;
+    L.ex = pad; L.ey = oppH; L.ew = W - pad * 2; L.eh = L.mkH = H - oppH - 4;
+    var cols = L.tabs ? 3 : 6, cw = (L.ew - (cols - 1) * 5) / cols, hexP = Math.floor(Math.min(62, (L.tabs || n > 2 ? cw / 2 : cw) - 7));
+    mk.style.cssText = (mk.style.display ? 'display:none;' : '') + 'left:' + pad + 'px;top:' + oppH + 'px;right:' + pad + 'px;grid-template-columns:repeat(' + cols + ',minmax(0,1fr));--hex:' + hexP + 'px';
+    if (!L.tabs) { var used = mk.scrollHeight + 6; L.ey += used; L.eh = Math.max(80, L.eh - used); }
   }
   /* estate hex size: pointy-top, 7 columns, 7 rows => width = 7*sqrt3*s, height = 11*s */
-  var s = Math.min(L.ew / (7 * 1.732 + 0.4), L.eh / 11.1);
-  L.s = Math.max(14, s);
-  es.style.cssText = 'left:' + L.ex + 'px;top:' + L.ey + 'px;width:' + L.ew + 'px;height:' + L.eh + 'px;--hex:' + Math.floor(L.s * 1.732 + 1) + 'px';
+  L.s = Math.max(12, Math.min((L.ew - 4) / (7 * 1.732 + 0.4), (L.eh - 4) / 11.1));
+  if (L.tabs) { var free = L.eh - L.s * 11.1 - 8; if (free > 0) { L.ey += free / 2; L.eh -= free; } }
+  es.style.cssText = (es.style.display ? 'display:none;' : '') + 'left:' + L.ex + 'px;top:' + L.ey + 'px;width:' + L.ew + 'px;height:' + L.eh + 'px;--hex:' + Math.floor(L.s * 1.732 + 1) + 'px;--sc:' + (G ? VB.SEATCOL[shownSeat()] : '#8a6a3a');
 }
 function cellXY(c, s, w, hgt) { var x = s * 1.732 * (c.q + c.r / 2), y = s * 1.5 * c.r; return { x: w / 2 + x, y: hgt / 2 + y }; }
 
@@ -355,14 +300,13 @@ function cellXY(c, s, w, hgt) { var x = s * 1.732 * (c.q + c.r / 2), y = s * 1.5
 function render() {
   if (!G) return;
   document.body.classList.toggle('gx-myturn', !!myTurn()); document.body.classList.toggle('gx-selecting', UI.sel != null && !!myTurn());
-  renderDock(); layout(); renderBar(); renderOpp(); renderMarket(); fitMarket(); fitEstate(); renderEstate(); renderScores(); fitMarket();   /* the dock first: on phones it is as tall as its rows and the board gets the rest */
+  renderDock(); renderMarket(); layout(); fitMarket(); renderBar(); renderOpp(); renderEstate(); renderScores();   /* the dock and stalls first: the board takes what they leave */
   autoZoom();
-  if (L.tabs) { ensureTabs(parseInt($('#tabs').style.top, 10) || 50, 6); renderRival(); }
   try { markBest(); } catch (e) { } try { tutStarPaint(); } catch (e) { }
-  try { fitLabels(); } catch (e) { }
+  if (window.VBPOINT) VBPOINT();
+  if (UI.ring) ring(UI.ring);
   try { artApply(); } catch (e) { }
-  toastPos();
-  try { GXH.phase(myTurn() && !UI.camp || myTurn() ? helpPhase() : null); } catch (e) { }
+  try { GXH.phase(myTurn() ? helpPhase() : null); } catch (e) { }
 }
 /* every ★ says why (R21): one short reason line under the prompt, also in the tile card and the bulb */
 var TWHY = { castle: 'a free action when built', mine: 'pays silver every season', ship: 'loads goods, banner up the track', pas: 'animals score when the region fills', know: 'bends one rule for you',
@@ -373,7 +317,7 @@ function starWhy(m) {
   var r = sim(m); if (!r) return ''; var s = r.s, pts = 0, sil = 0, wk = 0, what = [];
   r.ev.forEach(function (ev) { if (ev.p !== s) return; if (ev.e === 'score') { pts += ev.n; if (WHY[ev.why] && what.indexOf(WHY[ev.why]) < 0) what.push(WHY[ev.why]); } if (ev.e === 'silver' && ev.n > 0) sil += ev.n; if (ev.e === 'workers' && ev.n > 0) wk += ev.n; });
   var cost = m.w ? ', costs ' + m.w + ' worker' + (m.w > 1 ? 's' : '') : '';
-  var gain = (pts ? '+' + pts + ' pts' + (what.length ? ', ' + what.join(', ') : '') : '') + (sil ? (pts ? ', ' : '') + '+' + sil + ' silver' : '');
+  var gain = (pts ? '+' + pts + (pts === 1 ? ' point' : ' points') + (what.length ? ', ' + what.join(', ') : '') : '') + (sil ? (pts ? ', ' : '') + '+' + sil + ' silver' : '');
   if (m.k === 'take' || m.k === 'grab' || m.k === 'buy') {
     var t = m.k === 'buy' ? G.black[m.slot] : G.depots[m.v][m.slot], si = r.G.P[s].store.length - 1;
     var fits = VB.validMoves(r.G).some(function (x) { return x.k === 'place' && x.s === si && !x.w; });
@@ -386,7 +330,6 @@ function starWhy(m) {
   if (m.k === 'discard') return 'Throw away ' + VB.tileName(G.P[s].store[m.s]) + ': least useful now.';
   return gain ? gain + '.' : '';
 }
-function starLine() { if (!hints() || UI.mode === 'tutorial') return ''; var m = hardMove(); return m ? '★ ' + (m.k === 'end' ? 'End turn: no useful move left. Saves your workers for later.' : starWhy(m)) : ''; }
 function tutStarPaint() {   /* Learn to play: exactly one star, always on the coach's target (never a second opinion) */
   if (!G || UI.mode !== 'tutorial') return; var id = null;
   try { var st = GXT.current(), e = st && st.target ? st.target() : null; if (e && e.id && /^(mt-|bl-|ec-|st-|gd-|gs-)/.test(e.id)) id = e.id; } catch (e) { }
@@ -410,29 +353,28 @@ function markBest() {
   else if (m.k === 'ship') id = 'gs-' + m.v;
   else if (m.k === 'end') id = 'endB';
   else if (m.k === 'skip') id = 'skipB';
-  else if (m.k === 'workers') { if (m.die === 'x') id = 'wkxB'; else { var i0 = !p.used[0] && p.dice[0] === p.dice[m.die] ? 0 : m.die; id = 'wk' + i0;   /* the dock draws one button per unused die value */ } }
+  else if (m.k === 'workers') { if (m.die === 'x') id = 'wkxB'; else { var i0 = !p.used[0] && p.dice[0] === p.dice[m.die] ? 0 : m.die; id = $('#wk' + i0) ? 'wk' + i0 : 'die-' + i0;   /* tap the die first, then Hire */ } }
   var el = id && document.getElementById(id); if (!el) return;
   var tab = el.closest('#mk') ? 'market' : el.closest('#es') ? 'estate' : null, tb = tab && document.getElementById('tab-' + tab);
-  if (tb && !tb.classList.contains('on') && !tb.querySelector('.bestq')) { tb.classList.add('bestx'); tb.appendChild(h('span.bestq', { text: '★', 'aria-hidden': 'true' })); }   /* the ★ sits on a closed tab: that tab wears it too */
+  if (tb && !tb.querySelector('.bestq')) { tb.classList.add('bestx'); tb.appendChild(h('span.bestq', { text: '★', 'aria-hidden': 'true' })); }   /* the ★ sits in the other place: the button that walks there wears it too */
   if (el.querySelector('.bestb')) return;   /* the market already wears its ★ Best badge */
   el.classList.add('bestx'); el.appendChild(h('span.bestq', { text: '★', 'aria-hidden': 'true' }));
-  el.setAttribute('aria-label', (el.getAttribute('aria-label') || el.textContent) .replace(/, best move$/, '') + ', best move');
+  if (tb) return; el.setAttribute('aria-label', (el.getAttribute('aria-label') || el.textContent) .replace(/, best move$/, '') + ', best move');
 }
 function renderBar() {
   $('#barstat').textContent = G.over ? 'Game over' : (innerWidth <= 640 ? VB.PHASES[Math.min(G.phase, 4)] + ' ' + (G.phase + 1) + '/' + G.nPhases : VB.PHASES[Math.min(G.phase, 4)] + ' · season ' + (G.phase + 1) + ' of ' + G.nPhases);   /* phones: the short form fits the bar, no clipped text */
 }
-function renderOpp() {   /* phase banner (round, whose turn, dice left) in #opp; score chips (banner colour + points) live in the top bar */
-  var o = $('#opp'); o.innerHTML = ''; o.classList.toggle('clean', !hints()); if (!o.classList.contains('cmp')) o.appendChild(trackerEl());
+function renderOpp() {   /* the strip, and the score chips in the top bar; a score changes only when its points have landed (UI.vpHold) */
+  var o = $('#opp'); o.innerHTML = ''; o.appendChild(trackerEl());
   var bc = $('#barchips'); if (!bc) return; bc.innerHTML = '';
   var seats = G.n <= 2 ? [UI.view].concat(G.order.filter(function (s) { return s !== UI.view; })) : [UI.view, rivalSeat()];
-  var top = Math.max.apply(null, G.P.map(function (p) { return p.vp; })), tie = G.P.filter(function (p) { return p.vp === top; }).length > 1;
+  var vp = UI.vpHold || G.P.map(function (p) { return p.vp; }), top = Math.max.apply(null, vp), tie = vp.filter(function (v) { return v === top; }).length > 1;
   var lab = [];
   seats.forEach(function (s) {
-    var p = G.P[s], now = !G.over && VB.actor(G) === s, lead = p.vp === top && !tie && top > 0, src = srcOf(s);
-    lab.push(G.seats[s].name + ' ' + p.vp + (lead ? ' leading' : ''));
-    var parts = Object.keys(src).filter(function (k) { return src[k] > 0; }).sort(function (a, b) { return src[b] - src[a]; }).map(function (k) { return (SRC_LBL[k] || k) + ' ' + src[k]; });
+    var now = !G.over && VB.actor(G) === s, lead = vp[s] === top && !tie && top > 0;
+    lab.push(G.seats[s].name + ' ' + vp[s] + (lead ? ' leading' : ''));
     bc.appendChild(h('span.och' + (now ? '.now' : '') + (lead ? '.lead' : ''), { 'data-seat': s, title: scoreWhy(s) },
-      [h('span.oh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: innerWidth <= 600 ? G.seats[s].name.split(' ')[0] : G.seats[s].name }), h('span.pts', { text: String(p.vp) }), lead ? h('span.lead', { text: '\u2605' }) : null])]));
+      [h('span.oh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: innerWidth <= 600 ? G.seats[s].name.split(' ')[0] : G.seats[s].name }), h('span.pts', { text: String(vp[s]) }), lead ? h('span.lead', { text: '\u2605' }) : null])]));
   });
   bc.setAttribute('aria-label', 'Scores: ' + lab.join(', ') + '. Tap for details');
 }
@@ -442,46 +384,41 @@ function legalTakeFor(d, slot) {
   if (top && top.t !== 'castle') return [];
   return movesWhere(function (m) { return m.k === 'take' && m.v === d && m.slot === slot; });
 }
-function costTip() {   /* the dark number on a tile has a legend the first time it shows in a game */
-  if (UI.costTipDone || UI.mode === 'tutorial' || !myTurn() || (L.tabs && UI.tab !== 'market')) return; UI.costTipDone = true;
-  setTimeout(function () { lineSay('A number on a tile = workers it costs to take with your dice.', 4000); }, 50);
-}
 function renderMarket() {
-  var mk = $('#mk'); mk.innerHTML = ''; var mt = myTurn(), top = pend();
+  var mk = $('#mk'); UI.mkTop = mk.scrollTop; mk.innerHTML = ''; var mt = myTurn(), top = pend();
   /* free picks glow first: a tile that costs workers keeps its cost badge and still works, it just does not call for the tap */
   var mp = G.P[VB.actor(G)] || me(), fitT = function (t) { try { return VB.placeTargets(mp, t, 0).length > 0; } catch (e) { return true; } };
   var fm = mt && !top ? movesWhere(function (m) { return m.k === 'take' && !m.w; }) : [], freeMk = fm.length > 0, fitMk = fm.some(function (m) { return fitT(G.depots[m.v][m.slot]); });
   for (var d = 1; d <= 6; d++) (function (d) {
     var st = h('div.stall', { 'data-stall': d });
-    st.appendChild(h('div.sth', {}, [h('span.pip', { text: d, 'aria-label': 'Stall ' + d })]));
+    var hd = h('div.sth', {}, [h('span.pip', { text: d, 'aria-label': 'Stall ' + d }), d === G.white ? h('span.wdie', { id: 'wdie', text: d, title: 'The white die: new goods came here this round', 'aria-label': 'White die' }) : null]); st.appendChild(hd);
     var tl = h('div.sttiles');
     G.depots[d].forEach(function (t, k) {
-      if (!t) { tl.appendChild(h('div.hx.empty', { style: 'background:rgba(255,255,255,.08)', 'aria-hidden': 'true' })); return; }
+      if (!t) { tl.appendChild(h('div.hx.empty', { style: 'background:rgba(90,60,20,.12)', 'aria-hidden': 'true' })); return; }
       var lg = mt ? legalTakeFor(d, k) : [], b = h('button.tilebtn' + (lg.length && (!freeMk || lg.some(function (m) { return !m.w; })) && (!fitMk || fitT(t)) ? '.glow' : ''), { type: 'button', id: 'mt-' + d + '-' + k, 'data-drag': lg.length && !pend() ? 'mtile' : null, 'data-idx': d * 10 + k, 'aria-label': 'Stall ' + d + ', ' + VB.tileName(t), onclick: function () { tapMarket(d, k); } }, [hexEl(t)]); labelled(b, t);
-      var best = pick(lg.slice()); if (best && best.w) { b.appendChild(h('span.cost', { text: '' + best.w, title: 'Costs ' + best.w + ' worker' + (best.w > 1 ? 's' : '') })); costTip(); }
-      if (lg.length && hints() && takeValues().best === 'mt-' + d + '-' + k) { b.classList.add('bestt', 'glow'); b.appendChild(h('span.bestb', { text: '★ Best', title: 'Best pick for you right now' })); }
+      var best = pick(lg.slice()); if (best && best.w) { b.appendChild(h('span.cost', { text: '' + best.w, title: 'Costs ' + best.w + ' worker' + (best.w > 1 ? 's' : '') })); }
+      if (lg.length && hints() && takeValues().best === 'mt-' + d + '-' + k) { b.classList.add('bestt', 'glow'); b.appendChild(h('span.bestb', { text: '★', title: 'Best pick for you right now' })); }
       tl.appendChild(b);
     });
     st.appendChild(tl);
     var gd = h('div.stgoods' + (mt && top && top.t === 'ship' && G.goodsAt[d].length ? '.glow' : ''), { id: 'gs-' + d });
-    G.goodsAt[d].forEach(function (g) { gd.appendChild(h('span.gchip', { text: g, title: VB.GOODS[g], style: 'background-color:' + GCOL[g] })); });
+    G.goodsAt[d].forEach(function (g) { gd.appendChild(crateEl(g)); });
     if (mt && top && top.t === 'ship' && G.goodsAt[d].length) { gd.setAttribute('role', 'button'); gd.setAttribute('tabindex', '0'); gd.setAttribute('aria-label', 'Load goods from stall ' + d); gd.addEventListener('click', function () { doMove({ k: 'ship', v: d }); }); }
-    st.appendChild(gd);
+    hd.appendChild(gd);
     mk.appendChild(st);
   })(d);
-  var lane = h('div.stall.lane', { id: 'lane' }); lane.appendChild(h('div.sth', { text: G.noBlack ? 'Closed' : '' + VB.blackCost(G.P[VB.actor(G)] || G.P[0]) }));
+  var lane = h('div.stall.lane', { id: 'lane' }); lane.appendChild(h('div.sth', { text: G.noBlack ? 'Back lane: closed' : 'Back lane: ' + VB.blackCost(G.P[VB.actor(G)] || G.P[0]) + ' silver' }));
   var lt = h('div.sttiles');
   G.black.forEach(function (t, k) {
     if (!t) return; var ok = mt && !top && VB.validMoves(G).some(function (m) { return m.k === 'buy' && m.slot === k; });
     lt.appendChild(h('button.tilebtn' + (ok ? '.glow' : '') + (ok && hints() && takeValues().best === 'bl-' + k ? '.bestt' : ''), { type: 'button', id: 'bl-' + k, 'aria-label': VB.tileName(t) + ' in the back lane', onclick: function () { tapBlack(k); } }, [hexEl(t)]));
     labelled(lt.lastChild, t);
   });
-  var lh = parseInt(mk.style.getPropertyValue('--hex'), 10) || 0, ln = lt.children.length; if (!mk.classList.contains('ph') && ln) lane.style.setProperty('--hex', Math.max(30, Math.min(lh, 84, Math.floor((mk.clientWidth - 60) / ln - 8))) + 'px');
   lane.appendChild(lt); mk.appendChild(lane);
 }
-function startTab() {   /* a turn opens where the first move is: the Market when nothing in storage can be built yet */
-  try { var M = VB.validMoves(G); if (!M.some(function (m) { return m.k === 'place'; }) && M.some(function (m) { return m.k === 'take' && !m.w; })) return 'market'; } catch (e) { }
-  return 'estate';
+function crateEl(g) {   /* goods are one round token everywhere: picture + number */
+  var e = h('span.crate', { title: VB.GOODS[g], 'data-g': g, style: 'background-color:' + GCOL[g] }, [h('b', { text: g })]);
+  if (ART.img['goods-' + g]) { e.style.backgroundImage = 'url(media/goods-' + g + '.webp)'; e.classList.add('pic'); } return e;
 }
 function placeTargets() {   /* cells glowing for the selected storage tile */
   if (!myTurn() || (UI.sel == null && (UI.die == null || pend()))) return {};
@@ -489,7 +426,7 @@ function placeTargets() {   /* cells glowing for the selected storage tile */
   return o;
 }
 function renderEstate(box, seat, s) {
-  var es = box || $('#es'), p = G.P[seat == null ? UI.view : seat], S = s || L.s, W = box ? S * 7 * 1.732 + 4 : L.ew, HH = box ? S * 11 : L.eh;
+  var es = box || $('#es'), p = G.P[seat == null ? shownSeat() : seat], S = s || L.s, W = box ? S * 7 * 1.732 + 4 : L.ew, HH = box ? S * 11 : L.eh;
   es.innerHTML = ''; var tg = box ? {} : placeTargets(), pv = {}, bestC = null;
   if (hints()) Object.keys(tg).forEach(function (ci) { var x = previewPlace(tg[ci]); if (!x) return; x.val -= (tg[ci].w || 0) * 0.6; pv[ci] = x; if (bestC == null || x.val > pv[bestC].val) bestC = ci; });
   if (UI.mode === 'tutorial') bestC = null;
@@ -512,97 +449,85 @@ function renderEstate(box, seat, s) {
   });
   host.insertAdjacentHTML('beforeend', regionSvg(S, W, HH, p));
 }
-function dockSeat() { var a = VB.actor(G); return G.over ? me() : G.P[isHuman(a) ? a : UI.view]; }
-function renderDock() {
-  var a = VB.actor(G), p = G.over ? me() : G.P[isHuman(a) ? a : UI.view], top = pend(), mt = myTurn();
-  if (!G.over && isHuman(a)) UI.view = a;
-  var gc = !G.over && goalChips(), dt = $('#docktitle');
-  if (gc) { dt.innerHTML = ''; dt.appendChild(gc); dt.classList.add('goals'); } else dt.classList.remove('goals');
-  if (!gc) dt.textContent = G.over ? 'Game over' : isHuman(a) ? 'Your move' : G.seats[a].name + '\'s turn · tap to speed up';
-  var pr0 = $('#prompt'); pr0.textContent = UI.note || promptText(); var sl0 = starLine(); if (sl0) pr0.appendChild(h('span.starwhy', { text: sl0 })); pr0.classList.remove('full'); pr0.onclick = function () { pr0.classList.toggle('full'); };   /* short phones clamp the line: tap to read it all */
-  var cb = $('#chainb'), ph = portraitPhone(), hd0 = document.querySelector('.gx-dock-head'), rr0 = $('#resrow');   /* portrait phones: silver, workers and the chain note sit in the dock's title row */
-  if (ph && cb.parentNode !== hd0) { hd0.insertBefore(cb, dt.nextSibling); hd0.appendChild(rr0); }
-  else if (!ph && cb.parentNode === hd0) { var db0 = $('#dockbody'); db0.insertBefore(cb, $('#prompt').nextSibling); $('#dicerow').parentNode.appendChild(rr0); }
-  if (UI.chain > 1 && mt) { cb.textContent = 'Chain of ' + UI.chain + (ph ? ': build again' : '. Build again'); cb.classList.add('on'); } else cb.classList.remove('on');
-  /* dice */
-  var dr = $('#dicerow'); dr.innerHTML = ''; var theirs = !G.over && !isHuman(a);
-  dr.classList.toggle('theirs', theirs);
-  if (theirs) { dr.appendChild(h('span.dlab', { text: G.seats[a].name + '\'s dice' })); G.P[a].dice.forEach(function (v, i) { dr.appendChild(h('span.die.rv' + (G.P[a].used[i] ? '.used' : ''), { 'aria-label': G.seats[a].name + ' die ' + v + (G.P[a].used[i] ? ' used' : ''), text: v })); }); }
-  else p.dice.forEach(function (v, i) {
-    var bk = !p.used[i] && bumpOf(i), ev0 = bk ? wrap6(v + bk) : v;
-    dr.appendChild(h('button.die' + (p.used[i] ? '.used' : '') + (UI.die === i ? '.sel' : '') + (bk ? '.bumped' : ''), { type: 'button', id: 'die-' + i, 'data-drag': p.used[i] || !mt ? null : 'die', 'data-idx': i, 'aria-label': 'Die ' + ev0 + (bk ? ' (rolled ' + v + ', moved by a worker)' : '') + (p.used[i] ? ' used' : ''), 'aria-pressed': UI.die === i ? 'true' : 'false', onclick: function () { tapDie(i); } }, [h('span', { text: ev0 }), bk ? h('span.bk', { text: (bk > 0 ? '+' : '') + bk }) : null]));
-  });
-  dr.appendChild(h('span.die.white', { title: 'White die: this round\'s goods went to this stall', 'aria-label': 'White die ' + G.white, text: G.white }));
+function dockSeat() { return G.P[shownSeat()]; }
+function renderDock() {   /* the seat in front of me: mat (storage, goods), the one line, the dice tray, two buttons */
+  var a = VB.actor(G); if (!G.over && isHuman(a)) UI.view = a;
+  var p = dockSeat(), top = pend(), mt = myTurn(), theirs = shownSeat() !== UI.view, dk = $('#dock'); dk.classList.toggle('theirs', theirs); dk.style.setProperty('--sc', VB.SEATCOL[shownSeat()]);
+  var gc = !G.over && goalChips(), dt = $('#docktitle'); dt.classList.toggle('goals', !!gc); dk.classList.toggle('hasgoals', !!gc);
+  if (gc) { dt.innerHTML = ''; dt.appendChild(gc); } else dt.textContent = G.over ? 'Game over' : isHuman(a) ? 'Your turn' : G.seats[a].name + '\'s turn';
+  $('#prompt').textContent = UI.note || promptText();
   /* storage */
   var st = $('#store'); st.innerHTML = '';
-  for (var i = 0; i < VB.cap(p); i++) (function (i) {
-    var t = p.store[i], slot = h('div.slot' + (UI.sel === i ? '.sel' : ''));
-    if (t) {
-      var ok = mt && storeLegal(i);
-      slot.appendChild(h('button.tilebtn' + (ok ? '.glow' : ''), { type: 'button', id: 'st-' + i, 'data-drag': ok && !(top && top.t === 'discard') ? 'store' : null, 'data-idx': i, 'aria-label': VB.tileName(t) + ' in storage', onclick: function () { tapStore(i); } }, [hexEl(t)]));
-      labelled(slot.lastChild, t);
-    }
-    st.appendChild(slot);
+  for (var i = 0; i < Math.max(VB.cap(p), p.store.length); i++) (function (i) {
+    var t = p.store[i], slot = h('div.slot' + (!theirs && UI.sel === i ? '.sel' : '')); st.appendChild(slot);
+    if (!t) { if (!p.store.length && i === 0) slot.appendChild(h('span.tip', { text: 'Storage' })); return; }
+    var ok = mt && storeLegal(i);
+    slot.appendChild(h('button.tilebtn' + (ok ? '.glow' : ''), { type: 'button', id: 'st-' + i, 'data-drag': ok && !(top && top.t === 'discard') ? 'store' : null, 'data-idx': i, 'aria-label': VB.tileName(t) + ' in storage', onclick: function () { tapStore(i); } }, [hexEl(t)]));
+    labelled(slot.lastChild, t);
   })(i);
-  if (p.store.length > VB.cap(p)) { var t4 = p.store[VB.cap(p)]; st.appendChild(h('div.slot.sel', {}, [h('button.tilebtn.glow', { type: 'button', id: 'st-' + VB.cap(p), onclick: function () { tapStore(VB.cap(p)); }, 'aria-label': VB.tileName(t4) }, [hexEl(t4)])])); }
   /* goods */
-  var gd = $('#goods'); gd.innerHTML = '';
-  var gt = VB.goodsTypes(p); gd.classList.toggle('many', gt.length >= 4); if (!gt.length) gd.appendChild(h('span.tip', { text: 'No goods' }));
+  var gd = $('#goods'), gt = VB.goodsTypes(p); gd.innerHTML = ''; if (!gt.length) gd.appendChild(h('span.tip', { text: 'No goods' }));
   gt.forEach(function (g) {
-    var ok = mt && VB.validMoves(G).some(function (m) { return m.k === 'sell' && m.v === g; });
-    gd.appendChild(h('button.gbtn' + (ok ? '.glow' : ''), { type: 'button', id: 'gd-' + g, 'aria-label': p.goods[g] + ' ' + VB.GOODS[g] + ', sell with a ' + g, onclick: function () { tapGoods(g); } }, [h('span.gchip', { text: g, style: 'background-color:' + GCOL[g] }), h('span.gw', {}, [document.createTextNode(String(p.goods[g])), h('span.gn', { text: ' ' + VB.GOODS[g] })])]));
+    var ok = mt && VB.validMoves(G).some(function (m) { return m.k === 'sell' && m.v === g && !m.w; });
+    gd.appendChild(h('button.gbtn' + (ok ? '.glow' : ''), { type: 'button', id: 'gd-' + g, 'aria-label': p.goods[g] + ' ' + VB.GOODS[g] + ', sell with a ' + g, onclick: function () { tapGoods(g); } }, [crateEl(g), h('span.gw', { text: p.goods[g] + ' ' + VB.GOODS[g] })]));
   });
-  /* resources */
+  /* the tray: the only dice on the screen */
+  var dr = $('#dicerow'); dr.innerHTML = '';
+  p.dice.forEach(function (v, i) {
+    var bk = !theirs && !p.used[i] && bumpOf(i), v1 = bk ? wrap6(v + bk) : v;
+    dr.appendChild(h('button.die' + (p.used[i] ? '.used' : '') + (!theirs && UI.die === i ? '.sel' : '') + (bk ? '.bumped' : ''), { type: 'button', id: 'die-' + i, 'data-drag': p.used[i] || !mt ? null : 'die', 'data-idx': i, 'aria-label': (theirs ? G.seats[shownSeat()].name + '\'s die ' : 'Die ') + v1 + (bk ? ' (rolled ' + v + ', moved by a worker)' : '') + (p.used[i] ? ' used' : ''), 'aria-pressed': !theirs && UI.die === i ? 'true' : 'false', onclick: function () { tapDie(i); } }, [h('span.dv', { text: v1 }), bk ? h('span.bk', { text: (bk > 0 ? '+' : '') + bk }) : null]));
+  });
   var rr = $('#resrow'); rr.innerHTML = '';
-  var RESTIP = { silver: 'Silver buys back-lane tiles. 1 point each at the end.', workers: 'Drag a worker onto a die to change it by one.', vp: 'Your points so far.', pos: 'Banner track. Barges move you up and first.' };
+  var RESTIP = { silver: 'Silver buys back-lane tiles. 1 point each at the end.', workers: 'Drag a worker onto a die to change it by one.' };
   function resTap(k) { return function () { toast(RESTIP[k], 2600); }; }
   rr.appendChild(h('span.res', { id: 'r-silver', title: 'Silver', 'aria-label': RESTIP.silver, onclick: resTap('silver'), 'data-engine': 'dockSeat().silver' }, [h('span.rw', { text: p.silver + ' silver' })]));
   var wl = p.workers - (mt ? bumpUsed() : 0);
   rr.appendChild(h('span.res.meep' + (mt && wl > 0 ? '.can' : ''), { id: 'r-workers', title: 'Workers', 'data-drag': mt && wl > 0 ? 'meeple' : null, 'data-idx': 0, 'aria-label': RESTIP.workers + ' You have ' + wl + '.', onclick: resTap('workers') }, [h('i', { html: MEEPLE }), h('span.rw', { text: wl + (wl === 1 ? ' worker' : ' workers') })]));
-  rr.appendChild(h('span.res.vpchip', { id: 'r-vp', title: 'Points', 'aria-label': RESTIP.vp, onclick: resTap('vp') }, [h('span.rw', { text: p.vp + ' pts' })]));
   var le = $('#lastev'); le.innerHTML = ''; le.hidden = !(UI.evs || []).length; if (!le.hidden) { le.appendChild(h('h3', { text: 'Last moves' })); le.appendChild(h('ul', {}, UI.evs.slice().reverse().map(function (x) { return h('li', { text: x }); }))); }   /* wide dock only (css) */
-  /* actions */
-  var ac = $('#acts'); ac.innerHTML = '';
-  if (G.over) { ac.appendChild(h('button.btn', { type: 'button', id: 'resB', text: 'See the result', onclick: showResult })); return; }
-  if (!mt) return;
+  /* two buttons, always the same two places: left walks (or skips the rival), right acts */
+  var ac = $('#acts'); ac.innerHTML = ''; function add(id, cls, text, f, lab) { ac.appendChild(h('button.btn' + cls, { type: 'button', id: id, text: text, 'aria-label': lab || null, onclick: f })); }
+  if (G.over && !UI.busy) { add('resB', '', 'See the result', showResult); return; }
+  if (!mt) { if (!G.over && !isHuman(a)) add('skipTurnB', '.alt', 'Skip to my turn', function () { UI.quick = true; gateOff(); }); add('goon', '', 'Tap to go on', gateOff); return; }
+  if (phoneTabs()) { var out = UI.tab === 'market'; add(out ? 'tab-estate' : 'tab-market', '.alt.walk', out ? 'Back to my estate' : 'To the market', function () { UI.tab = out ? 'estate' : 'market'; render(); }); }
+  if (UI.undo && UI.undo.length) add('undoB', '.alt', 'Undo', undoMove);
   if (top) {
-    if (top.t !== 'discard') ac.appendChild(h('button.btn.alt', { type: 'button', id: 'skipB', text: top.t === 'castle' ? 'Skip it' : 'Skip', onclick: function () { doMove({ k: 'skip' }); } }));
-    if (top.t === 'castle') ac.appendChild(h('button.btn.alt', { type: 'button', id: 'wkxB', text: 'Hire 2 workers', onclick: function () { doMove({ k: 'workers', die: 'x', w: 0 }); } }));
+    if (top.t === 'castle') add('wkxB', '.alt', 'Hire workers', function () { doMove({ k: 'workers', die: 'x', w: 0 }); });
+    if (top.t !== 'discard') add('skipB', '.alt', 'Skip', function () { doMove({ k: 'skip' }); });
     return;
   }
-  var seen = {};
-  [0, 1].forEach(function (i) { if (p.used[i] || seen[p.dice[i]]) return; seen[p.dice[i]] = 1; ac.appendChild(h('button.btn.alt', { type: 'button', id: 'wk' + i, text: p.dice[i] + ' → ' + (2 + (p.know['wk+1'] ? 1 : 0)) + ' workers', 'aria-label': 'Swap your ' + p.dice[i] + ' for ' + (2 + (p.know['wk+1'] ? 1 : 0)) + ' workers', onclick: function () { doMove(pick(VB.validMoves(G).filter(function (m) { return m.k === 'workers' && m.die === i; }))); } })); });
-  if (p.used[0] && p.used[1]) { var eb = h('button.btn', { type: 'button', id: 'endB', text: 'End turn', onclick: function () { doMove({ k: 'end' }); } }); ac.appendChild(eb);
-    requestAnimationFrame(function () { try { var r = eb.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) eb.scrollIntoView({ block: 'nearest' }); } catch (e) { } }); }   /* small phones: the dock body scrolls; never leave End turn below the fold */
+  if (p.used[0] && p.used[1]) { add('endB', '', 'End turn', function () { doMove({ k: 'end' }); }); return; }
+  var hd = UI.die != null && !p.used[UI.die] ? UI.die : p.used[0] ? 1 : p.used[1] ? 0 : null, hn = 2 + (p.know['wk+1'] ? 1 : 0);
+  if (hd == null) add('wkB', '.alt.off', 'Hire ' + hn + ' workers', function () { toast('First tap the die you want to swap for workers.'); });
+  else add('wk' + hd, '.alt', 'Hire with your ' + p.dice[hd], function () { doMove(pick(VB.validMoves(G).filter(function (m) { return m.k === 'workers' && m.die === hd; }))); }, 'Swap your ' + p.dice[hd] + ' for ' + hn + ' workers');
 }
 function storeLegal(i) {
   var top = pend();
   if (top && top.t === 'discard') return true;
   return VB.validMoves(G).some(function (m) { return m.k === 'place' && m.s === i && bumpOk(m); });
 }
-function promptText() {
-  if (G.over) return 'Game over. Let\'s count the points.';
-  var a = VB.actor(G); if (!isHuman(a)) return UI.cap || G.seats[a].name + ' is thinking...';
-  var top = pend(), p = G.P[a];
-  if (top) return { castle: 'Your keep gives a free action. Any number works.', hall: 'Moot Hall: build one more tile now, any number.', grab: 'Pick any glowing tile. It is free.', store: 'Granary: sell one kind of goods for free.', ship: 'Barge: tap a glowing stall to load its goods.', discard: 'Storage is full. Tap a tile to throw away.' }[top.t];
-  if (UI.sel != null) { try { coach('preview'); } catch (e) { } return 'Tap a glowing space to build.'; }
-  if (p.used[0] && p.used[1]) return 'Both dice used. Tap End turn.';
-  var sm = UI.die == null && hints() ? hardMove() : null;   /* with hints on, the line names the same move as the star (R21: never two instructions) */
-  if (sm && (sm.k === 'take' || sm.k === 'grab') && !sm.w) return 'Drag your ' + sm.v + ' onto stall ' + sm.v + ' to take a tile.';
-  if (sm && sm.k === 'sell' && !sm.w) return 'Drag your ' + sm.v + ' onto your ' + sm.v + ' goods to sell.';
-  if (sm && sm.k === 'place') return 'Tap a stored tile, then a glowing space.';
-  if (sm && sm.k === 'buy') return 'The back lane sells a tile for silver.';
-  if (sm && sm.k === 'workers') return 'Swap a die for workers with the buttons below.';
-  if (sm && sm.w) return 'Drag a worker onto a die: one up or down.';
-  var di = UI.die != null && !p.used[UI.die] ? UI.die : [0, 1].filter(function (i) { return !p.used[i]; }).sort(function (x, y) { return dieCan(y).length - dieCan(x).length; })[0];
-  var v = effDie(di), vm = VB.validMoves(G).filter(function (m) { return m.die === di && bumpOk(m) && (bumpOf(di) || !m.w); });
-  var tk = vm.some(function (m) { return m.k === 'take'; }), bd = vm.some(function (m) { return m.k === 'place'; }), sl = vm.some(function (m) { return m.k === 'sell'; });
-  if (tk && bd) return 'Drag your ' + v + ' to stall ' + v + ', or to a glowing ' + v + '.';
-  if (tk) return 'Drag your ' + v + ' onto stall ' + v + ' to take a tile.';
-  if (bd) return 'Drag your ' + v + ' onto a glowing ' + v + ' on your estate.';
-  if (sl) return 'Drag your ' + v + ' onto your ' + v + ' goods to sell.';
-  var any = VB.validMoves(G).some(function (m) { return (m.k === 'take' || m.k === 'place' || m.k === 'sell') && m.w > 0 && m.w <= p.workers; });
-  return any ? 'No match. Drag a worker onto a die to change it.' : 'Nothing fits. Swap a die for 2 workers.';
+function whyOf(m) {   /* the reason alone, for the guide line and the after-turn tip */
+  return m ? (starWhy(m).split(': ')[1] || '').split('. ')[0].replace(/\.$/, '').replace(', goods sold', '').replace(/, costs \d+ workers?/, '') : '';
+}
+function promptText() {   /* the one line: at most 12 words */
+  if (UI.cap) return UI.cap; if (G.over) return 'Game over. See how the points add up.';
+  var a = VB.actor(G); if (!isHuman(a)) return G.seats[a].name + ' is thinking...';
+  var top = pend(), p = G.P[a], far = phoneTabs() && UI.tab !== 'market';
+  if (top) return { castle: 'Keep: one free action. Take, build, sell or hire, any number.', hall: 'Moot Hall: build one more stored tile now, any number.', grab: 'Take any lit tile. It is free.', store: 'Granary: sell one kind of goods for free.', ship: 'Barge: tap a lit stall to load its goods.', discard: 'Storage is full. Tap the tile to throw away.' }[top.t];
+  if (UI.sel != null) return 'Tap a lit space to build your ' + tlabel(p.store[UI.sel]) + '.';
+  if (p.used[0] && p.used[1]) return 'Both dice are used. End your turn.';
+  if (UI.die != null && !p.used[UI.die]) {   /* a picked die says everything it can do: the choice stays with the player */
+    var v = effDie(UI.die), can = VB.validMoves(G).filter(function (m) { return m.die === UI.die && bumpOk(m) && (bumpOf(UI.die) || !m.w); }), o = [];
+    if (can.some(function (m) { return m.k === 'take'; })) o.push('take from stall ' + v); if (can.some(function (m) { return m.k === 'place'; })) o.push('build on a ' + v); if (can.some(function (m) { return m.k === 'sell'; })) o.push('sell ' + VB.GOODS[v]);
+    return 'Your ' + v + ' can ' + (o.length ? o.join(', ') + ' or ' : 'only ') + 'hire.';
+  }
+  var m = hints() ? hardMove() : null, w = m && m.w ? 'A worker helps: ' : '';   /* with hints on, the line names the ★ move */
+  var wy = whyOf(m), tail = wy ? ': ' + wy + '.' : '.';
+  if (m && m.k === 'take') return w ? w + 'take the ' + tlabel(G.depots[m.v][m.slot]) + ' from stall ' + m.v + tail : (far ? 'At the market, your ' + m.v + ' takes the ' : 'Your ' + m.v + ' takes the ') + tlabel(G.depots[m.v][m.slot]) + tail;
+  if (m && m.k === 'buy') return (far ? 'To the market: buy the ' : 'Back lane: buy the ') + tlabel(G.black[m.slot]) + ' for silver' + tail;
+  if (m && m.k === 'place') return 'Tap the ' + tlabel(p.store[m.s]) + ' in storage to build' + tail;
+  if (m && m.k === 'sell') return (w ? w + 'tap' : 'Tap') + ' your ' + VB.GOODS[m.v] + ' to sell' + tail;
+  if (m && m.k === 'workers') return 'Tap your ' + p.dice[m.die] + ', then swap it for workers to change dice later.';
+  return UI.mode === 'lesson' && G.nPhases > 1 ? 'Your turn. The goal is at the top.' : 'Your turn. Tap a die to see what it can do.';
 }
 function renderScores() {
   var b = $('#scorebody'); if (!b) return; b.innerHTML = '';
@@ -619,7 +544,7 @@ function showTile(t, acts, note) {
   var tv = $('#tv'); tv.innerHTML = '';
   var c = h('div.card', { role: 'dialog', 'aria-label': VB.tileName(t) });
   var big = hexEl(t, { size: 110 });
-  c.appendChild(h('div.tbig', {}, [big, h('div', {}, [h('h2', { text: VB.tileName(t) }), VB.COLNAME[t.t].toLowerCase() === VB.tileName(t).toLowerCase() ? null : h('p', { text: VB.COLNAME[t.t] })])]));
+  c.appendChild(h('div.tbig', {}, [big, h('div', {}, [h('h2', { text: VB.tileName(t) }), t.t === 'know' || VB.COLNAME[t.t] === VB.tileName(t) ? null : h('p', { text: VB.COLNAME[t.t] })])]));
   plainText(t).forEach(function (ln) { c.appendChild(h('p', { text: ln })); });
   if (note) c.appendChild(h('p.tip', { text: note }));
   var ac = h('div.acts');
@@ -683,8 +608,16 @@ function tapCell(ci) {
     var list = UI.sel == null ? [tg[ci]] : VB.validMoves(G).filter(function (m) { return m.k === 'place' && m.s === UI.sel && m.cell === ci; });
     UI.sel = null; doMove(pick(list)); return;
   }
-  if (t) showTile(t, [], t.home ? 'Your castle. Build out from here.' : null);
-  else if (UI.sel == null && hints()) toast(VB.COLNAME[VB.CELLS[ci].col] + ' space ' + VB.CELLS[ci].num);
+  if (t && UI.sel != null) toast('Not there: that space is full.');
+  else if (t) showTile(t, [], t.home ? 'Your castle. Build out from here.' : null);
+  else toast(whyNot(ci));
+}
+function whyNot(ci) {   /* a refused space says its reason */
+  var c = VB.CELLS[ci], n = VB.COLNAME[c.col], p = me(), t = UI.sel != null && p.store[UI.sel];
+  if (!t) return 'A ' + n + ' space. Build a ' + n + ' here with a ' + c.num + '.';
+  if (t.t !== c.col) return 'Not there: a ' + tlabel(t) + ' needs a ' + VB.COLNAME[t.t] + ' space.';
+  if (!c.nb.some(function (x) { return p.estate[x]; })) return 'Not there: it must touch land you own.';
+  return VB.placeTargets(p, t, 0).indexOf(ci) < 0 ? 'Not there: this outline already has a ' + tlabel(t) + '.' : 'Not there: this space needs a ' + c.num + '.';
 }
 function tapGoods(g) {
   var lg = myTurn() ? movesWhere(function (m) { return m.k === 'sell' && m.v === g; }) : [];
@@ -718,20 +651,19 @@ function showSeat(s) {
 function rectOf(id) { var e = document.getElementById(id); if (!e) return null; var r = e.getBoundingClientRect(); return r.width ? r : null; }
 function srcFor(m, s) {
   if (FEEL.from && isHuman(s)) { var fr = FEEL.from; FEEL.from = null; return fr; }
-  if (m.k === 'take' || m.k === 'grab') return rectOf('mt-' + m.v + '-' + m.slot);
-  if (m.k === 'buy') return rectOf('bl-' + m.slot);
-  if (m.k === 'place') return s === UI.view ? rectOf('st-' + m.s) : null;
-  return null;
+  return rectOf(moveIds(m).filter(function (id) { return id && !/^(die|r|ec)-/.test(id); })[0]);
 }
-function fly(from, toId, tile) {
-  var to = typeof toId === 'string' ? rectOf(toId) : toId; var ms = animMs(420); if (!from || !to || !ms) return Promise.resolve();
-  var e = hexEl(tile, { size: Math.round(from.width) }); e.classList.add('fly');
-  e.style.left = from.left + 'px'; e.style.top = from.top + 'px'; document.body.appendChild(e);
-  var sc = to.width / from.width;
-  requestAnimationFrame(function () { e.style.transform = 'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + sc + ')'; });
+function flyEl(e, from, to, ms) {   /* any piece slides from here to there */
+  ms = animMs(ms || 520); if (!from || !to || !ms) return Promise.resolve();
+  e.classList.add('fly'); e.style.left = from.left + 'px'; e.style.top = from.top + 'px'; e.style.transitionDuration = ms + 'ms'; document.body.appendChild(e);
+  requestAnimationFrame(function () { e.style.transform = 'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + to.width / from.width + ')'; });
   return wait(ms + 40).then(function () { e.remove(); });
 }
-function popAt(r, txt) { if (!r || UI.fast) return; var n = document.querySelectorAll('.popn').length; var e = h('div.popn', { text: txt, style: 'left:' + Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2)) + 'px;top:' + Math.max(60, r.top - n * 34) + 'px' }); document.body.appendChild(e); setTimeout(function () { e.remove(); }, 4000); }
+function fly(from, toId, tile) {   /* a tile: its place stays empty until it lands */
+  var el = document.getElementById(toId), to = rectOf(toId), sz = from ? Math.min(from.width, 90) : 60; if (el) el.style.visibility = 'hidden';
+  return flyEl(hexEl(tile, { size: Math.round(sz) }), from && { left: from.left, top: from.top, width: sz }, to).then(function () { if (el) el.style.visibility = ''; });
+}
+function popAt(r, txt) { if (!r || UI.fast) return; var n = document.querySelectorAll('.popn').length; var e = h('div.popn', { text: txt, style: 'left:' + Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2)) + 'px;top:' + Math.max(60, r.top - 26 - n * 34) + 'px' }); document.body.appendChild(e); setTimeout(function () { e.remove(); }, 2600); }
 function ribbon(a, b) {
   if (!a || !b || UI.fast) return; var x1 = a.left + a.width / 2, y1 = a.top + a.height / 2, x2 = b.left + b.width / 2, y2 = b.top + b.height / 2;
   var len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1);
@@ -739,70 +671,84 @@ function ribbon(a, b) {
 }
 var WHY = { region: 'region full', colour: 'colour finished', animals: 'animals', goods: 'goods sold', tower: 'beacon', lore: 'lore' };
 function doMove(m) {
-  if (!m || UI.busy) return Promise.resolve();
-  var s = VB.actor(G), src = srcFor(m, s), prevCell = UI.lastCell; UI.wasBuild = isHuman(s) && VB.validMoves(G).some(function (x) { return x.k === 'place'; });
-  try { if (isHuman(s) && GX.undo) { } } catch (e) { }
+  if (!m || UI.busy) return Promise.resolve(); var mine = UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); popsOff(); noteOff(); UI.ring = null;
+  var s = VB.actor(G), src = srcFor(m, s), vp0 = G.P.map(function (p) { return p.vp; }), riv = !isHuman(s), parts = [], prevCell = UI.lastCell; UI.wasBuild = isHuman(s) && VB.validMoves(G).some(function (x) { return x.k === 'place'; });
+  if (m.k === 'end') UI.undo = []; else if (isHuman(s) && (UI.mode === 'quick' || UI.mode === 'story')) (UI.undo = UI.undo || []).push({ g: JSON.stringify(G), u: JSON.stringify({ evs: UI.evs, bump: UI.bump, chain: UI.chain, lastCell: UI.lastCell, die: UI.die }) });
   try { if (hints()) rateBefore(m); } catch (e) { }
-  var said = m.k === 'end' || m.k === 'skip' ? '' : describe(m, s).replace(/^You (\w+?)s\b/, 'You $1'), r = VB.performMove(G, m); if (!r.ok) { sfx('bad'); toast('That move is not allowed.'); render(); return Promise.resolve(); }
+  var said = m.k === 'end' || m.k === 'skip' ? '' : describe(m, s).replace(/^You (\w+?)s\b/, 'You $1'), r = VB.performMove(G, m); if (!r.ok) { if (UI.undo) UI.undo.pop(); sfx('bad'); toast('That does not fit there.'); render(); return Promise.resolve(); }
   r.ev.forEach(function (ev) { if (ev.e === 'score') { srcAdd(ev.p, ev.why, ev.n); srcLogAdd(ev); if (UI.tutAi && ev.p !== 0) { var rt = UI.rvTut = UI.rvTut || { pts: 0, region: 0, colour: 0 }; rt.pts += ev.n; if (ev.why === 'region') rt.region++; if (ev.why === 'colour') rt.colour++; } } });
-  if (m.k === 'end' && isHuman(s)) { var rl = UI.mode === 'tutorial' ? { k: 'okay', t: '' } : rateLine(); UI.lastRate = rl; try { coach('turnover'); } catch (e) { } if (hints() && UI.mode !== 'tutorial') beat('Turn over', rl.t, 'turn ' + rl.k); }
-  if (said) { var pt = r.ev.reduce(function (n, ev) { return n + (ev.e === 'score' && ev.p === s ? ev.n : 0); }, 0); UI.evs = (UI.evs || []).concat(said + (pt ? ': +' + pt : '')).slice(-3); }
+  if (m.k === 'end' && isHuman(s)) { UI.lastRate = rateLine(); if (hints() && UI.lastRate.t) UI.tip = UI.lastRate.t; }
+  if (said) { var pt = r.ev.reduce(function (n, ev) { return n + (ev.e === 'score' && ev.p === s ? ev.n : 0); }, 0); UI.evs = (UI.evs || []).concat(said + (pt ? ': +' + pt + (pt === 1 ? ' point' : ' points') : '')).slice(-3); }
   if (UI.die != null && G.P[s].used[UI.die]) UI.die = null;
   if (UI.bump && typeof m.die === 'number' && G.P[s].used[m.die]) delete UI.bump[m.die]; if (m.k === 'end') UI.bump = {};
   UI.busy = true; UI.sel = null;
   if (m.k === 'place') { UI.chain = m.die === 'x' ? UI.chain + 1 : 1; } else if (m.k === 'end') UI.chain = 0;
-  if (L.tabs && isHuman(s) && (m.k === 'take' || m.k === 'buy' || m.k === 'grab') && !(typeof GXT !== 'undefined' && GXT.running())) UI.tab = 'estate';
+  UI.vpHold = vp0;
   try { if (UI.mode === 'tutorial' && typeof GXT !== 'undefined' && GXT.active() && isHuman(s)) { GXT.act({ type: 'event', what: m.k }); if (GXT.active()) GXT.act({ type: 'tap', what: 'do-' + m.k }); } } catch (e) { }
   render();
-  var chainNow = UI.chain, g0 = G;
+  var g0 = G;
   var seq = Promise.resolve();
+  var why0 = m.k === 'sell' ? 'goods sold' : m.k === 'buy' ? 'back lane' : m.k === 'workers' ? 'hired' : '';
+  function gain(id, txt, why) { if (riv) { if (/^-/.test(txt)) return; parts.push(txt); setCap(said.replace(/, (using|free) .*$| (on|with) a \d.*$/, '') + ': ' + parts.join(', ') + '.'); } else popAt(rectOf(id), txt + (why ? ', ' + why : '')); }
   r.ev.forEach(function (ev) {
-    seq = seq.then(function () { if (G === g0 && ev.p !== UI.view && rivalNow() && (ev.e === 'score' || ev.e === 'place')) return capRest(); }).then(function () {
+    seq = seq.then(function () {
       if (G !== g0) return;   /* a new game started meanwhile */
-      if (ev.e === 'take') { sfx('take'); return fly(src, ev.p === UI.view ? 'st-' + (G.P[ev.p].store.indexOf(ev.tile)) : (chipRect(ev.p) || 'opp'), ev.tile); }
+      if (ev.e === 'take') { sfx('take'); return fly(src, 'st-' + G.P[ev.p].store.indexOf(ev.tile), ev.tile); }
       if (ev.e === 'place') {
-        sfx(ev.chain ? 'chain' : 'place'); UI.lastCell = ev.cell;
-        if (ev.p !== UI.view) { setCap(G.seats[ev.p].name + ' builds ' + aName(ev.tile) + (ev.chain ? ', for free' : '')); return rivalPeek(ev); }
-        var dst = 'ec-' + ev.cell, el = document.getElementById(dst); if (el) el.style.visibility = 'hidden';
+        sfx(ev.chain ? 'chain' : 'place'); why0 = tlabel(ev.tile); UI.lastCell = ev.cell; var dst = 'ec-' + ev.cell;
         if (ev.chain && prevCell != null) ribbon(rectOf('ec-' + prevCell), rectOf(dst));
-        var z0 = FEEL.cam.z; if (L.tabs && (UI.autoZ || z0 <= 1.02)) UI.autoZ = 'anim';   /* an animation zoom is not a hand zoom: autoZoom may undo it */
-        return (L.tabs ? (L.s * 1.732 < 44 ? camTo(ev.cell, Math.max(z0, 1.3)) : Promise.resolve()) : camTo(ev.cell)).then(function () { if (!src) src = rectOf('st-0'); return fly(src, rectOf(dst), ev.tile); }).then(function () { buzz(10); if (el) { el.style.visibility = ''; el.animate && el.animate([{ transform: 'translate(-50%,-50%) scale(1.25)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: animMs(260) || 1 }); } if (ev.chain && chainNow > 1) popAt(rectOf(dst), 'Chain of ' + chainNow); if (L.tabs && z0 <= 1.01) setTimeout(function () { if (!(FEEL.drag && FEEL.drag.on)) camReset(true); }, animMs(700)); });
+        return fly(src || rectOf('st-0'), dst, ev.tile).then(function () { buzz(10); var el = document.getElementById(dst); el && el.animate && el.animate([{ transform: 'translate(-50%,-50%) scale(1.25)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: animMs(260) || 1 }); });
       }
-      if (ev.e === 'score') { sfx('score'); var rr = ev.cell != null && ev.p === UI.view ? rectOf('ec-' + ev.cell) : rectOf('r-vp'); if (ev.p !== UI.view) { var pc = UI.peekCell && ev.cell != null ? UI.peekCell.getBoundingClientRect() : null, oc = document.querySelector('.och[data-seat="' + ev.p + '"]'); rr = pc || (oc && oc.getBoundingClientRect()); } var why = '+' + ev.n + ' ' + (WHY[ev.why] || 'points'); if (ev.why === 'region' && ev.cell != null && hints()) { var bz = VB.PHASE_BONUS[Math.min(4, G.phase)]; why += ' (' + (ev.n - bz) + ' size + ' + bz + ' early)'; } if (ev.why === 'region' && ev.cell != null) flashRegion(ev.cell, ev.p); if (ev.p === UI.view || UI.peekCell) popAt(rr, why); if (ev.p !== UI.view) setCap(G.seats[ev.p].name + ': ' + why); return Promise.all([flyPts(rr, scoreEl(ev.p), '+' + ev.n), wait(UI.quick ? 80 : animMs(ev.why === 'region' ? 900 : 550))]).then(function () { renderOpp(); }); }
-      if (ev.e === 'sell') { sfx('sell'); return wait(animMs(200)); }
-      if (ev.e === 'die') { return null; }
-      if (ev.e === 'end') { sfx('end'); return null; }
-      return null;
+      if (ev.e === 'goods') { sfx('take'); return Promise.all((ev.goods || []).slice(0, 4).map(function (g, k) { return wait(animMs(k * 90)).then(function () { return flyEl(crateEl(g), src && { left: src.left + k * 14, top: src.top, width: 28 }, (function (b) { return b && b.getBoundingClientRect(); })(document.querySelector('#gd-' + g + ' .crate'))); }); })); }
+      if (ev.e === 'sell') { sfx('sell'); return flyEl(crateEl(ev.g), src && { left: src.left, top: src.top, width: 40 }, { left: innerWidth / 2 - 20, top: -60, width: 40 }); }
+      if (ev.e === 'silver') return gain('r-silver', (ev.n > 0 ? '+' : '') + ev.n + ' silver', why0);
+      if (ev.e === 'workers') return gain('r-workers', (ev.n > 0 ? '+' : '') + ev.n + (Math.abs(ev.n) === 1 ? ' worker' : ' workers'), ev.n < 0 ? 'die changed' : why0);
+      if (ev.e === 'score') {
+        sfx('score'); var why = '+' + ev.n + (ev.n === 1 ? ' point' : ' points') + (WHY[ev.why] ? ', ' + WHY[ev.why] : ''), at = ev.cell != null && rectOf('ec-' + ev.cell) || rectOf('prompt');
+        if (ev.why === 'region' && ev.cell != null) { var bz = VB.PHASE_BONUS[Math.min(4, G.phase)]; flashRegion(ev.cell); if (!riv) why += ' (' + (ev.n - bz) + ' size, ' + bz + ' early)'; }
+        if (riv) gain('', why); else popAt(at, why);
+        return flyPts(at, scoreEl(ev.p), '+' + ev.n).then(function () { UI.vpHold && (UI.vpHold[ev.p] += ev.n); renderOpp(); return wait(animMs(250)); });
+      }
+      if (ev.e === 'end') sfx('end');
     });
   });
-  return seq.then(function () { if (G === g0 && rivalNow() && $('#peek')) return capRest(); }).then(function () {
-    if (G !== g0) return; UI.busy = false; peekOff(); if (L.tabs && m.k === 'end') camReset(true);
-    if (m.k === 'end') onTurnChange();
-    save(); render(); schedule(); try { coachCheck(m, s, r.ev); } catch (e) { }
-    if (G.over) setTimeout(gameOver, Math.max(animMs(500), UI.fast ? 0 : (say.until || 0) - Date.now() + 300));
+  return seq.then(function () {   /* the step rests until the tap; the end of a turn needs none */
+    if (G !== g0 || mine !== UI.moveSeq) return; UI.vpHold = null; if (riv && m.k !== 'end' && m.k !== 'skip') return tapOn();
+  }).then(function () {
+    if (G !== g0 || mine !== UI.moveSeq) return; UI.busy = false; save(); if (!riv) UI.cap = '';
+    if (m.k === 'end') return onTurnChange();
+    var tp = pend(); if (!riv && tp && (tp.t === 'grab' || tp.t === 'ship')) UI.tab = 'market';   /* this choice can only be made there */
+    render(); schedule(); try { coachCheck(m, s, r.ev); } catch (e) { }
   });
 }
-function onTurnChange() {
-  if (G.over) return; var a = VB.actor(G);
-  if (G.turn % G.n === 0 && G.ti === 0) {
-    sfx('dice'); var gd = G.goodsAt[G.white], crate = gd && gd.length ? gd[gd.length - 1] : 0;
+function undoMove() {
+  if (UI.busy || !UI.undo || !UI.undo.length) return; var x = UI.undo.pop();
+  G = JSON.parse(x.g); Object.assign(UI, JSON.parse(x.u)); UI.sel = null; UI.cap = ''; UI.ring = null; UI.moveSeq++; popsOff(); noteOff(); closeTile(); save(); render();
+}
+function onTurnChange() {   /* what happens to the table between turns, one step and one tap each; then the next seat */
+  var a = VB.actor(G), g0 = G, q = [], n = UI.moveSeq; UI.busy = true; UI.bump = {};
+  if (UI.tip) { q.push([UI.tip]); UI.tip = ''; }
+  if (G.over) q.push(['The last season is over. Time to count the points.']);
+  else if (G.turn % G.n === 0 && G.ti === 0) {
+    var gd = G.goodsAt[G.white], crate = gd && gd.length ? gd[gd.length - 1] : 0;
     if (G.round === 0 && G.phase > 0) {
-      var mines = G.order.map(function (s) { var n = 0; for (var k in G.P[s].estate) if (G.P[s].estate[k].t === 'mine') n++; return G.seats[s].name + ' +' + n; }).join(', ');
-      beat(VB.PHASES[G.phase - 1] + ' is over', 'Mines paid silver: ' + mines + '.\nFull regions now +' + VB.PHASE_BONUS[Math.min(4, G.phase)] + ' extra.', 'round', 3000);
-    } else if (G.round > 0) beat('Round ' + (G.round + 1) + ' of ' + nRounds(), 'Everyone rolls again.' + (crate ? '\nNew ' + VB.GOODS[crate] + ' crate at stall ' + G.white + '.' : ''), 'round', 2000);
+      var mines = G.order.map(function (s) { var k0 = 0; for (var k in G.P[s].estate) if (G.P[s].estate[k].t === 'mine') k0++; return k0 ? G.seats[s].name + ' +' + k0 : ''; }).filter(Boolean).join(', ');
+      q.push([VB.PHASES[G.phase - 1] + ' ends. ' + (mines ? 'Mine silver: ' + mines + '.' : 'Nobody has a Mine, so no silver.'), 'estate']);
+      q.push([VB.PHASES[G.phase] + ': new tiles. A full outline now gives ' + VB.PHASE_BONUS[Math.min(4, G.phase)] + ' extra.', 'market']);
+    } else if (G.round > 0) q.push(['Round ' + (G.round + 1) + (crate ? ': the white die brings ' + VB.GOODS[crate] + ' to stall ' + G.white + '.' : ' begins. Everyone rolls.'), 'market', ['wdie', 'gs-' + G.white]]);
   }
-  var humans = G.seats.filter(function (s) { return s.human; }).length;
-  if (humans > 1 && isHuman(a) && UI.lastHuman !== a) toast('Pass the device to ' + G.seats[a].name, 2000);
-  UI.bump = {}; UI.quick = false; UI.cap = ''; if (!isHuman(a)) noteOff(); else { UI.lastHuman = a; if (L.tabs && !UI.pinTab) UI.tab = startTab(); }
-  beatsRun(function () { turnBanner(); schedule(); });
+  if (!G.over && isHuman(a) && UI.lastHuman !== a && G.seats.filter(function (s) { return s.human; }).length > 1) q.push(['Pass the device to ' + G.seats[a].name + '.', 'estate']);
+  q.reduce(function (pr, x) { return pr.then(function () { if (G === g0 && n === UI.moveSeq) return tell(x[0], x[1], x[2]); }); }, Promise.resolve()).then(function () {
+    if (G !== g0 || n !== UI.moveSeq) return; UI.busy = false; UI.cap = ''; UI.ring = null;
+    if (isHuman(a) || G.over) { UI.quick = false; UI.across = null; UI.lastHuman = a; if (!UI.pinTab) UI.tab = 'estate'; }
+    render(); if (G.over) return gameOver(); if (isHuman(a)) rollTray(); schedule();
+  });
 }
 function schedule() {
   clearTimeout(UI.aiT); if (!G || G.over || UI.busy || tvOpen()) return;
-  var a = VB.actor(G);
-  if (isHuman(a)) { try { GX.showDock(); } catch (e) { } return; }
+  if (isHuman(VB.actor(G))) { try { GX.showDock(); } catch (e) { } return; }
   if (UI.mode === 'tutorial' && typeof GXT !== 'undefined' && GXT.active() && !UI.tutAi) return;
-  var dl = UI.fast ? 5 : Math.max(UI.quick ? 60 : (GX.aiDelay ? GX.aiDelay(180) : 180), UI.quick ? 0 : (UI.hold || 0) - Date.now());
-  UI.aiT = setTimeout(function () { if (UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(VB.aiMove(G)); }, dl);
+  UI.aiT = setTimeout(function () { if (UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(VB.aiMove(G)); }, UI.fast ? 5 : UI.quick ? 60 : 180);
 }
 
 /* ---------------- game start / end ---------------- */
@@ -811,12 +757,12 @@ function startGame(o) {
   var n = o.n || 2, seats = [];
   for (var i = 0; i < n; i++) seats.push(i === 0 ? { name: o.myName || 'You', human: true } : { name: (o.names && o.names[i]) || VB.SEATNAME[i], human: !!(o.hot && o.hot[i]), ai: o.ai || 'normal', style: o.style || null });
   G = VB.newGame({ n: n, teams: !!o.teams, seed: o.seed, phases: o.phases || 5, rounds: o.rounds, seats: seats, bonus: o.bonus, noBlack: o.noBlack });
-  UI.view = 0; UI.sel = null; UI.die = null; UI.chain = 0; UI.busy = false; UI.costTipDone = false; UI.autoZ = null; UI.mode = o.mode || 'quick'; UI.camp = UI.mode === 'story'; UI.lastHuman = -1; UI.moveN = 0; UI.starN = 0;
+  UI.view = 0; UI.undo = []; UI.sel = null; UI.die = null; UI.chain = 0; UI.busy = false; UI.across = null; UI.vpHold = null; UI.ring = null; UI.tip = ''; UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); if (o.mode !== 'lesson') try { UI.hintsOn = localStorage.getItem('vob_hints') !== '0'; } catch (e) { } UI.autoZ = null; UI.mode = o.mode || 'quick'; UI.camp = UI.mode === 'story'; UI.lastHuman = -1; UI.moveN = 0; UI.starN = 0;
   $('#start').hidden = true; $('#rs').hidden = true; $('#tv').hidden = true;
 
-  UI.quick = false; UI.cap = ''; UI.evs = []; UI.beats = []; if (UI.beatSkip) { clearTimeout(UI.beatT); UI.beatSkip = null; $('#beat').classList.remove('on'); } UI.pinTab = null; UI.tab = 'estate'; UI.bump = {}; FEEL.cam = { z: 1, x: 0, y: 0 }; save(); render(); musSync(); sfx('dice'); hintSync(); if (UI.mode === 'quick' && !UI.fast && !QS.get('scn')) showGoal(); else { if (UI.mode !== 'quick') toast(VB.PHASES[0] + ' begins', 1600); turnBanner(); } schedule();
+  UI.quick = false; UI.cap = ''; UI.evs = []; UI.pinTab = null; UI.tab = 'estate'; UI.bump = {}; FEEL.cam = { z: 1, x: 0, y: 0 }; save(); render(); musSync(); sfx('dice'); hintSync(); if (UI.mode === 'quick' && !UI.fast && !QS.get('scn')) showGoal(); else rollTray(); schedule();
 }
-function resume() { try { G = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { G = null; } if (!G) return showTitle(); UI.mode = 'quick'; UI.camp = false; UI.busy = false; $('#start').hidden = true; render(); musSync(); schedule(); }
+function resume() { try { G = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { G = null; } if (!G) return showTitle(); UI.mode = 'quick'; UI.camp = false; UI.busy = false; UI.undo = []; UI.across = null; UI.cap = ''; UI.tab = 'estate'; $('#start').hidden = true; render(); musSync(); schedule(); }
 function marginLine(won) {   /* the words match the gap: never 'close one' after a 50-point loss */
   var vs = G.P.map(function (p) { return p.vp; }), me = vs[0], others = vs.slice(1), ref = won ? Math.max.apply(null, others) : Math.max.apply(null, vs);
   var n = Math.abs(me - ref), set = won ? VSTORY.quickWin : VSTORY.quickLose, k = n <= 8 ? 'close' : n <= 25 ? 'clear' : 'big';
@@ -875,16 +821,16 @@ function showResult() {
 /* ---------------- title + quick setup ---------------- */
 var SET = { n: 2, ai: 'gentle', hot: 0, teams: 0 };
 function showTitle() {
-  clearTimeout(UI.aiT); try { GXT.stop(); } catch (e) { } try { GXST.close(); } catch (e) { } try { GXC.close(); } catch (e) { } GX.close && GX.close();
+  clearTimeout(UI.aiT); UI.moveSeq = (UI.moveSeq || 0) + 1; UI.busy = false; gateOff(); try { GXT.stop(); } catch (e) { } try { GXST.close(); } catch (e) { } try { GXC.close(); } catch (e) { } GX.close && GX.close();
   var st = $('#start'); st.innerHTML = ''; st.hidden = false; $('#rs').hidden = true; $('#tv').hidden = true;
   var c = h('div.tcard');
   c.appendChild(h('h1', { text: 'Vale of Banners' }));
-  c.appendChild(h('p.sub', { text: 'Roll two dice. Grab tiles. Build the best estate.' }));
+  c.appendChild(h('p.sub', { text: 'Fill your estate with tiles. Most points after five seasons wins.' }));
   c.appendChild(h('button.big.btn', { type: 'button', id: 'quickB', 'data-a': 'start', text: '▶ Play', onclick: showSetup }));
-  c.appendChild(h('button.btn.sec', { type: 'button', id: 'storyB', text: ' Story', onclick: storyOpen }));
+  c.appendChild(h('button.btn.sec', { type: 'button', id: 'tutB', 'data-a': 'tut', text: 'Learn to play', onclick: function () { tutStart(); } }));
+  c.appendChild(h('button.btn.alt', { type: 'button', id: 'storyB', text: 'Story', onclick: storyOpen }));
   if (hasSave()) c.appendChild(h('button.btn.alt', { type: 'button', id: 'resumeB', text: 'Continue saved game', onclick: resume }));
-  c.appendChild(h('button.btn.alt', { type: 'button', id: 'tutB', 'data-a': 'tut', text: (tutDone() ? 'Learn to play' : 'New? Learn to play'), onclick: function () { tutStart(); } }));
-  c.appendChild(h('button.btn.alt', { type: 'button', id: 'howB', text: 'How to play', onclick: function () { GX.show('rulesd'); } }));
+  c.appendChild(h('button.btn.alt', { type: 'button', id: 'howB', text: 'Rules', onclick: function () { GX.show('rulesd'); } }));
   st.appendChild(c); try { artApply(st); } catch (e) { } musSync();
 }
 function showSetup() {
@@ -914,13 +860,13 @@ function showSetup() {
 /* ---------------- rules / scores / menu drawers ---------------- */
 var RULES_HTML = '<div class="rules"><h3>How a turn works</h3><ol class="howturn">' +
   '<li>You roll two dice. Each die does one thing.</li>' +
-  '<li><b>Take</b>: drag a die onto the stall with its number.</li>' +
-  '<li><b>Build</b>: drag a stored tile onto a glowing space.</li>' +
+  '<li><b>Take</b>: at the market, tap a tile on the stall with your die\'s number.</li>' +
+  '<li><b>Build</b>: tap a stored tile, then a lit space.</li>' +
   '<li>The space must match the tile colour and a die.</li>' +
   '<li>It must also touch land you already built.</li>' +
   '<li>No match? Drag a worker onto a die: one up or down.</li>' +
   '<li>Both dice used? Tap End turn.</li></ol>' +
-  '<p>You can also tap instead of dragging. Two fingers zoom the estate.</p>' +
+  '<p>You can also drag dice, tiles and workers. Two fingers zoom the estate.</p>' +
   '<h3>Other things a die can do</h3>' +
   '<ul><li><b>Sell</b>: a die sells all your goods with its number. You get points and 1 silver.</li>' +
   '<li><b>Hire</b>: swap any die for 2 workers.</li>' +
@@ -958,7 +904,7 @@ function drawers() {
         S.appendChild(GX.row('Sound', GX.onoff(!UI.mute, function (v) { UI.mute = !v; try { localStorage.setItem('vob_mute', UI.mute ? '1' : '0'); } catch (e) { } musSync(); })));
         S.appendChild(GX.row('Music', [GX.onoff(UI.music, function (v) { UI.music = v; try { localStorage.setItem('vob_music', v ? '1' : '0'); } catch (e) { } musSync(); }), h('button.btn.alt', { type: 'button', text: 'Songs', onclick: function () { try { GXMUS.open(); } catch (e) { } } })], (window.VB_MUSIC || []).length ? null : 'Songs come in a later update.'));
       },
-      speed: function (S) { S.appendChild(GX.row('Step speed', GX.seg([['relaxed', 'Relaxed'], ['fast', 'Fast']], UI.speed, function (v) { UI.speed = v; try { localStorage.setItem('vob_speed', v); } catch (e) { } }, 'Step speed'), 'How long each rival step stays on show.')); },
+      speed: function (S) { S.appendChild(GX.row('Rival steps', GX.seg([['tap', 'Wait for my tap'], ['auto', 'Run on']], UI.speed, function (v) { UI.speed = v; try { localStorage.setItem('vob_speed', v); } catch (e) { } }, 'Rival steps'), 'Each rival step waits for your tap, or runs on by itself.')); },
       help: function (S) { try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn alt' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
       about: { name: 'Vale of Banners', version: '1.0', text: 'A dice and tiles estate game. Temporary tile icons: game-icons.net (Delapouite, Lorc, Skoll, Willdabeast), CC BY 3.0.' }
     });
@@ -976,7 +922,7 @@ function helpInit() {
     }, rules: [{ title: 'Dice', text: 'A die can take, build, sell or hire.' }, { title: 'Regions', text: 'Fill an outlined region. Early pays more.' }] });
     GXH.bulb({ el: '#bulbbtn', suggest: function () {
       if (!myTurn()) return null; var m = hardMove(); if (!m) return null;
-      var tgt = m.k === 'take' || m.k === 'grab' ? $('#mt-' + m.v + '-' + m.slot) : m.k === 'place' ? $('#st-' + m.s) : m.k === 'sell' ? $('#gd-' + m.v) : m.k === 'buy' ? $('#bl-' + m.slot) : m.k === 'end' ? $('#endB') : m.k === 'workers' ? $('#acts .btn') : $('#acts');
+      var tgt = m.k === 'take' || m.k === 'grab' ? $('#mt-' + m.v + '-' + m.slot) : m.k === 'place' ? $('#st-' + m.s) : m.k === 'sell' ? $('#gd-' + m.v) : m.k === 'buy' ? $('#bl-' + m.slot) : m.k === 'end' ? $('#endB') : m.k === 'workers' ? $('#wk' + m.die) || $('#die-' + m.die) : $('#acts');
       return { target: tgt || $('#dock'), why: starWhy(m) || VB.why(G, m) };
     }, rulesFor: helpPhase });
   } catch (e) { console.error(e); }
@@ -1055,10 +1001,12 @@ function boot() {
     setTimeout(function () { toast(/lock/i.test(lab) || n.disabled || n.classList.contains('locked') ? 'Win the previous chapter to open this one' : lab.split(',')[0].trim()); }, 30);
   }, true);
   document.addEventListener('pointerdown', function () { try { GA.unlock(); } catch (e) { } musSync(); }, { once: true });
-  document.addEventListener('pointerdown', function (e) {
-    if (UI.beatSkip) { UI.beatSkip(); return; }   /* any tap closes the card on show and still reaches what is under it */
-    if (typeof G !== 'undefined' && G && !G.over && !isHuman(VB.actor(G)) && !(e.target.closest && e.target.closest('.gx-bar,.gx-drawer,#tv'))) UI.quick = true;
+  document.addEventListener('click', function (e) {   /* not my move: a tap anywhere on the table goes on, and never opens a piece */
+    var t = e.target; if (!G || !$('#start').hidden || tvOpen() || !(UI.gate || !G.over && !isHuman(VB.actor(G)))) return;
+    if (!t.closest || !t.closest('.gx-main') || t.closest('#skipTurnB')) return;
+    e.stopPropagation(); e.preventDefault(); if (UI.gate && Date.now() - UI.gate.at > 250) gateOff();
   }, true);
+  $('#barchips').addEventListener('click', function (e) { var c = e.target.closest('.och'), s = c && +c.getAttribute('data-seat'); if (c && G && s !== UI.view) { e.stopPropagation(); showSeat(s); } }, true);   /* a rival's score opens the rival's estate */
   if (window.GXS && GXS.on) return;   /* a scenario builds its own state */
   G = null; showTitle();
   if (!tutDone() && !hasSave()) { try { var st = GXT.status('vale-of-banners'); if (!st.seen) { $('#tutB') && $('#tutB').classList.add('glow'); } } catch (e) { } }

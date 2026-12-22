@@ -51,7 +51,7 @@
   var ended = function () { return !inFight() || turn() >= 2; };
   var lessons = [
     { id: 'strike', title: 'Strike', rule: 'You have 3 energy each turn. A card costs energy; attacks hurt the foe you tap.', par: 3,
-      goal: 'Defeat the Ooze Drop this turn.',
+      goal: 'Win by beating the top boss. Tap Strikes twice: kill Ooze.',
       setup: function () { stage({ foes: one(24, 8), hand: ['w-strike', 'w-defend', 'w-strike', 'w-defend', 'w-strike'] }); },
       success: function () { return !alive().length; },
       fail: function () { return alive().length && (hero().en === 0 || ended()) ? 'Out of energy and it still stands. You get 3 energy a turn, and Plate Guard spends one without hurting it.' : false; },
@@ -131,7 +131,9 @@
     if (!(window.UI && UI.render && window.GX && window.GXH)) { setTimeout(go, 200); return; }
     // the old dimming walkthrough is retired: every entry point (title, menu, story Guide) opens the lessons
     UI.tutStart = function () { if (UI.camp && UI.campExit) UI.campExit(); try { GX.close(); } catch (e) { } try { GXT.markDone('emberclimb'); } catch (e) { } GXST.picker(); };
-    GXST.init({ game: 'emberclimb', scenarios: lessons, keepClear: ['.hand', '.en', '.hfig', '.tray', '#title h1', '#title p', '#end', '.pots', '.ec-potpop', '.reward', '.gx-bar h1', '#hud', '.w485fl', '#dockt', '#dockmsg'], settled: function () { var g = G(); return !UI.busy && (g.scr !== 'battle' || (g.b && g.b.ph === 'p')); } });
+    GXST.init({ game: 'emberclimb',
+      // phone: while a lesson runs the card sits under the top bar and head.html moves the board down by the same room (see .gxst-play)
+      phoneSlot: function () { if (innerWidth >= 700) return null; var st = GXST.state(), bar = document.querySelector('.gx-bar'); if (!st || st.phase !== 'play') return null; return { left: 6, top: (bar ? bar.getBoundingClientRect().bottom : 52) + 4, width: innerWidth - 12, height: 190 }; }, scenarios: lessons, keepClear: ['.hand', '.en', '.hfig', '.tray', '#title h1', '#title p', '#end', '.pots', '.ec-potpop', '.reward', '.gx-bar h1', '#hud', '.w485fl', '#dockt', '#dockmsg'], settled: function () { var g = G(); return !UI.busy && (g.scr !== 'battle' || (g.b && g.b.ph === 'p')); } });
     window.addEventListener('gxst', function (ev) {
       var t = ev.detail && ev.detail.type;
       if (t === 'close' && L.on && UI.mode === 'game') {

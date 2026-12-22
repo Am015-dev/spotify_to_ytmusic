@@ -38,3 +38,5 @@ html.sk .gxh-a-bottom .gxh-arr{bottom:-14px;transform:rotate(70deg)}
 html.sk .gxh-a-left .gxh-arr{left:-17px;transform:rotate(160deg)}
 html.sk .gxh-a-right .gxh-arr{right:-17px;transform:rotate(-20deg)}
 html:root{--gxt-z:10000}   /* the tutorial layer sits above every game overlay (end scene, round card, skip) */
+.slot.off{opacity:.38}
+html:root{--gxt-dim:rgba(8,4,10,.24)}   /* lesson: the gauges stay readable behind the dim */

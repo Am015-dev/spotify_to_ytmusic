@@ -23,7 +23,7 @@ function newGame(mode, o) {
   if (o.camp) campTwist(o.camp);
   if (mode === 'tutorial') tutStage(G);
   UI.seed = null;
-  UI.mode = mode; UI.cfg = cfg; UI.cards = []; UI.after = []; UI.rec = null; UI.recKey = ''; UI.pop = null; UI.sel = null; UI.fingerSeen = false; UI.passArm = 0; UI.over = null; UI.overShown = false; UI.lastAi = ''; UI.started = true; UI.focus = 0;
+  rivalClear(); UI.snap = null; UI.pvBack = null; UI.pvTab = null; UI.skipRival = false; UI.mode = mode; UI.cfg = cfg; UI.cards = []; UI.after = []; UI.rec = null; UI.recKey = ''; UI.pop = null; UI.sel = null; UI.fingerSeen = false; UI.passArm = 0; UI.over = null; UI.overShown = false; UI.lastAi = ''; UI.started = true; UI.focus = 0;
   UI.holder = hotSeat() ? -1 : -1;
   UI.coach = { level: UI.coach && UI.coach.level || 'full', seen: {} };
   UI.coachOn = false;
@@ -71,9 +71,11 @@ function takeDevice() { const c = UI.cards.shift(); UI.holder = c && c.seat != n
 // ---- driver
 function schedule() {
   clearTimeout(UI.tm); clearTimeout(UI.tr); UI.tm = 0;
-  if (!G || !UI.started || (UI.cards.length && !NET.on)) return;
+  if (UI.hold && UI.hold.g !== G) rivalClear();
+  if (!G || !UI.started || UI.hold || (UI.cards.length && !NET.on)) return;
   if (G.phase === 'over') { if (!UI.overShown) { UI.overShown = true; queueOver(); const w = G.over; snd(G.grim ? (w.win ? 'fanfare' : 'lose') : 'fanfare', { duck: true }); sndMusic(); } return; }
   const a = HB.actor(G), p = G.players[a], hs = humans();
+  if (!p.ai) UI.skipRival = false;
   if (p.ai) { if (!UI.aiRun0) UI.aiRun0 = Date.now(); if (!isClient()) UI.tm = setTimeout(aiStep, ANIM && !aiHurry() ? Math.round(AIDELAY * .4) : 30); return; }
   UI.aiRun0 = 0;
   if (hotSeat() && UI.holder !== a) {
@@ -94,7 +96,7 @@ function aiStep() {
   try { m = HB.AI.choose(G, a); } catch (e) { m = HB.moves(G, a)[0]; console.error('AI error', e); }
   const tok = UI.animTok = (UI.animTok || 0) + 1;
   const go = src => { if (tok !== UI.animTok) return; UI.animBusy = false; UI.aiCap = ''; render(); aiApply(m, a, src); };
-  if (!ANIM) { go(null); return; }
+  if (!ANIM || UI.skipRival) { go(null); return; }
   // R10: a rival run (several steps in a row, e.g. Autumn prepare + triggers, or the whole rest of the year after you finish)
   // never keeps you waiting more than ~3 s: after 1.5 s the remaining steps play at once, without the caption / fly beat
   if (aiHurry()) { UI.animBusy = false; UI.aiCap = ''; go(null); return; }
@@ -128,6 +130,7 @@ function pvBeforeFly(m, go0) {
   const go = () => {
     if (tok !== UI.animTok) return;
     if (want) {
+      if (!UI.pvBack) UI.pvBack = UI.pvTab;
       pvSetTab(want, true);
       if (m.type === 'play') hscrollTo($('#bd .mc[data-id="' + m.card + '"]'));
       else { const k = m.k === 'event' ? (m.e === 'b' ? 'bev' : 'sev') : m.k; const t = $('#bd .tile[data-k="' + k + '"]' + (m.k === 'haven' || m.k === 'journey' ? '' : '[data-i="' + m.i + '"]')); if (t) hscrollTo(t); }
@@ -139,14 +142,51 @@ function pvBeforeFly(m, go0) {
 }
 function aiApply(m, a, src) {
   const n0 = G.logN, pre = sndPre(), fpre = fxPre(a);
+  if (!UI.snap || UI.snap.g !== G || UI.snap.a !== a) UI.snap = rivalSnap(a);
   let r = HB.apply(G, m);
   if (r.ok) sndPost(pre, m, a);
   if (!r.ok) { const ms = HB.moves(G, a); m = ms[0]; r = HB.apply(G, m); }
   const ls = logSince(n0); UI.lastAi = ls.length ? ls[0].replace(/^[^ ]+ /, '') : '';
   GX.recap.push(ls, a);
+  // one whole action = one line; a power's follow-up choices belong to it
+  if (!(G.q && G.q.who === a)) { const s = UI.snap; UI.snap = null;
+    if (rivalWaits()) { UI.hold = { g: G, a, line: rivalLine(s, a, m), m: s.m || m }; UI.aiRun0 = 0; } else rivalBack(700); }
+  else UI.snap.m = UI.snap.m || m;
   afterMove();
   try { fxPost(fpre, m, src); fxLand(m, a, src, seatRect(a)); } catch (e) { console.error(e); }
 }
+// ---- the rival's move, said in one line, held until a tap
+function rivalWaits() { return !!ANIM && AIDELAY >= 600 && !NET.on && !UI.skipRival && !watching(); }
+function rivalSnap(a) { const p = G.players[a]; return { g: G, a, res: Object.assign({}, p.res), hand: p.hand.length, pts: p.pts, city: p.city.map(e => e.id), m: null }; }
+function rivalLine(s, a, m0) {
+  const p = G.players[a], m = s.m || m0, got = [];
+  for (const k of RESK) { const d = p.res[k] - s.res[k]; if (d > 0) got.push('+' + d + ' ' + rname(k, d)); }
+  const dc = p.hand.length - s.hand; if (dc > 0) got.push('+' + dc + (dc > 1 ? ' cards' : ' card'));
+  if (p.pts > s.pts) got.push('+' + (p.pts - s.pts) + (p.pts - s.pts > 1 ? ' points' : ' point'));
+  const built = p.city.find(e => !s.city.includes(e.id));
+  let did;
+  if (m.type === 'prepare') did = 'prepares for ' + SEASN[p.season];
+  else if (m.type === 'pass') did = 'passes and stops';
+  else if (m.type === 'play') did = 'builds ' + cname(m.card);
+  else if (m.type === 'worker') { const k = m.k, where = k === 'basic' ? D.basic[m.i].name : k === 'forest' ? D.forest[G.forest[m.i]].name : k === 'haven' ? 'Barter Burrow' : k === 'journey' ? 'the Long Road' : k === 'dest' ? cname(m.c) : 'an event'; did = 'takes ' + where; }
+  else did = built ? 'builds ' + cname(built.id) : 'uses a power';
+  const words = (p.name + ' ' + did).split(' ').length, tail = [];
+  for (const g of got) { if (words + tail.join(' ').split(' ').filter(Boolean).length + g.split(' ').length > 12) break; tail.push(g); }
+  return p.name + ' ' + did + (tail.length ? ': ' + tail.join(', ') : '') + '.';
+}
+function rivalBack(ms) { const t = UI.pvBack; if (!t) return; UI.pvBack = null; const g = G; setTimeout(() => { if (G === g) pvSetTab(t); }, ms || 0); }
+function rivalClear() { const e = document.getElementById('rivalhold'); if (e) e.remove(); UI.hold = null; }
+function rivalGo(skip) { rivalClear(); UI.skipRival = !!skip; UI.aiRun0 = 0; rivalBack(); render(); schedule(); }
+function rivalShow() {
+  const H = UI.hold; if (!H || H.g !== G) return;
+  const m = H.m; if (m.type === 'worker' && m.k !== 'dest') { const k = m.k === 'event' ? (m.e === 'b' ? 'bev' : 'sev') : m.k; const t = $('#bd .tile[data-k="' + k + '"]' + (m.k === 'haven' || m.k === 'journey' ? '' : '[data-i="' + m.i + '"]')); if (t) t.classList.add('rival-used'); }
+  if (document.getElementById('rivalhold')) return;
+  const skip = h('button', { type: 'button' }, 'Skip to my turn');
+  const o = h('div#rivalhold', h('div.rh', h('p', H.line, h('small', 'Tap to go on')), HB.actor(G) === H.a ? skip : null));
+  o.addEventListener('click', e => { e.stopPropagation(); rivalGo(e.target === skip); });
+  document.body.appendChild(o);
+}
+(function () { const o = render; render = function () { const r = o.apply(this, arguments); if (UI.hold) rivalShow(); else rivalClear(); return r; }; })();
 function afterMove() { save(); render(); sndMusic(); schedule(); if (NET.on) netPush(); }
 function act(m) {
   if (!G || !m) return; const a = HB.actor(G);

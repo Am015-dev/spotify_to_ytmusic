@@ -161,6 +161,16 @@ E.newGame({ np: 2, humans: 0 }); G = ctx.getG();
   ok(/id="undoB"/.test(src) && /<span>Undo<\/span>/.test(src) && /' disabled aria-disabled/.test(src), 'undo: button is labelled "Undo" and disabled (not hidden) when nothing to undo');
   ok((src.match(/undoBtn\(\)/g) || []).length >= 3, 'undo: shown both at pocket choice and while placing'); }
 
+// --- journey settings (optional; a normal game never has them) ---
+{ const play = (o, lvl) => { E.newGame(o); let g, bad = null; while (!(g = ctx.getG()).over && !bad) for (const m of AI.plan(E.seat().ai || lvl || 'normal')) { if (g.over) break; if (!E.apply(m)) bad = 'illegal'; bad = bad || E.check(); } return { g, bad }; };
+  E.newGame({ np: 2, humans: 1 }); ok(ctx.getG().seats.every(s => !('style' in s) && !('skill' in s) && !('aim' in s)), 'a normal game has no journey settings');
+  let r = play({ np: 2, humans: 0, pockets: 3, ai: 'easy' }); ok(!r.bad && r.g.central.length === 3, '3 pockets: a whole game, tokens conserved');
+  const ten = [2, 3, 5, 6, 7, 18, 21, 23, 26, 31]; r = play({ np: 2, humans: 0, animals: ten });
+  ok(!r.bad && [].concat(r.g.row, r.g.deck, ...r.g.seats.map(s => s.done.concat(s.cards.map(c => c.id)))).every(id => ten.includes(id)), 'chosen animals: no other card appears');
+  let a = 0, b = 0; for (let i = 0; i < 12; i++) { r = play({ np: 2, seats: [{ ai: 'normal', style: { fields: 2 } }, { ai: 'normal' }] }); a += E.score(r.g.seats[0]).fields; b += E.score(r.g.seats[1]).fields; }
+  ok(a > b, 'a rival that loves fields scores more of them (' + a + ' to ' + b + ')');
+  const lose = [0, 1].map(k => { let w = 0; for (let i = 0; i < 12; i++) { r = play({ np: 2, seats: [{ ai: 'easy', skill: k }, { ai: 'normal' }] }); w += r.g.result.scores[0].total; } return w; }); ok(lose[1] > lose[0], 'skill 1 scores more than skill 0'); }
+
 const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y) / a.length) : 0;
 console.log(`gauntlet: ${games} games, avg score ${avg(totals)} (min ${Math.min(...totals)} max ${Math.max(...totals)}), avg turns ${avg(lens)}, solo avg ${avg(soloS)}`);
 console.log((fails ? 'FAIL' : 'PASS') + ` rules-test: ${n - fails}/${n} checks`);

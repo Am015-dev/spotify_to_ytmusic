@@ -330,3 +330,11 @@ html .gxst-list{background:linear-gradient(var(--gxst-bg) 30%,rgba(255,250,240,0
   #start[data-v=title] .tbtns{margin-top:0}
 }
 @media (max-width:1023px){#barprompt{margin-right:6px}}
+/* the finished trick waits for a tap: small tag on the table's lower left edge */
+#tapon{position:absolute;left:8px;bottom:8px;z-index:30;min-height:44px;padding:0 12px;border-radius:22px;border:2px solid #0b1f3a;background:var(--gold);color:#2a1d04;font:800 14px/1 var(--font);cursor:pointer}
+/* the winner tag stands where the name label was, so it covers no other name */
+html .tslot .wtag,html #table.row1s .tslot .wtag{top:100%;bottom:auto;margin-top:4px;line-height:1.25}
+html #table.row1s .tslot .wtag{top:auto;bottom:2px;margin:0}
+/* the dev Bug button (bottom left, ?dev=1) must not cover the dock */
+body:has(.gxdev-btn) #dock{padding-left:40px}
+html .tslot .wtag.up,html #table.row1s .tslot .wtag.up{top:auto;bottom:100%;margin:0 0 4px}

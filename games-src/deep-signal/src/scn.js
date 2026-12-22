@@ -26,8 +26,14 @@
     setup: function () { begin({ players: 4, mission: 2, seed: 9 }); toPlay(); clearTimeout(UI.timer); G.turn = G.lead = 0; render(); return wait(400); },
     checks: [{ kind: 'play', name: 'signal sent', snap: function () { return { u: G.commUsed[0] }; }, steps: [{ sel: '#sigB' }, { sel: '#hand .cd.sigok' }], idle: function () { return true; },
       verify: function (b, a) { return !b.u && a.u && !!G.comm[0] || 'no signal'; } }], mut: [{ name: 'signal ignored', js: 'commPos = function(){return null}' }] });
+  var asked = function (o) { begin(Object.assign({ players: 4, mission: 1, seed: 8, deal: TUT_DEAL, taskCards: ['c7'] }, o)); clearTimeout(UI.timer); performMove(G, { t: 'take', i: 0 }, 0); UI.flareAsked = false; flareOffer(); return wait(400); };
+  GXS.add({ id: 'ds-ask', name: 'Card tapped during the flare question', ask: 'Does the table say what to do first?', seed: 8, when: booted, setup: asked,
+    checks: [{ kind: 'tap', sel: '#hand .cd[data-c="c8"]', name: 'it answers', state: function () { return $('#msg').textContent; }, expect: function (b, a) { return /First choose/.test(a) && !$('#zoom').classList.contains('on') || a; } }] });
+  GXS.add({ id: 'ds-flare', name: 'Send a flare', ask: 'Flare, pass left, tap a card', seed: 8, when: booted, setup: asked,
+    checks: [{ kind: 'play', name: 'cards passed', snap: function () { return { f: !!G.flare, h: G.hands[0].join() }; }, steps: [{ sel: '#askp .btn:not(.pri)' }, { sel: '#zrow .btn.pri' }, { sel: '#hand .cd.sigok' }], idle: function () { return !!G.flare; },
+      verify: function (b, a) { return !b.f && a.f && a.h !== b.h && G.hands[0].length === 10 || 'no flare'; } }], mut: [{ name: 'flare ignored', js: 'passFlare = function(){}' }] });
   GXS.add({ id: 'ds-stamp', name: 'Mission complete stamp', ask: 'Does the stamp show clearly?', seed: 3, when: booted,
-    setup: function () { begin({ players: 4, mission: 1, seed: 8, deal: TUT_DEAL, taskCards: ['c7'] }); toPlay(); G.turn = G.lead = 0; UI.fast = false; apply({ t: 'play', c: 'c9' }, 0); return wait(4500); },
+    setup: function () { begin({ players: 4, mission: 1, seed: 8, deal: TUT_DEAL, taskCards: ['c7'] }); toPlay(); G.turn = G.lead = 0; UI.fast = false; AIDELAY = 200; apply({ t: 'play', c: 'c9' }, 0); return wait(3200).then(function () { $('#goB').click(); return wait(1800); }); },
     checks: [{ kind: 'visible', sel: '#stamp.on', name: 'stamp' }, { kind: 'fn', name: 'engine says complete', fn: function () { return G.result && G.result.ok || JSON.stringify(G.result); } }] });
   GXS.add({ id: 'ds-result', name: 'Result screen', ask: 'Can you start the next mission?', seed: 2, when: booted,
     setup: function () { begin({ players: 4, mission: 1, seed: 8, deal: TUT_DEAL, taskCards: ['c7'] }); toPlay(); G.result = { ok: true, why: '' }; G.phase = 'over'; showResult(); return wait(300); },

@@ -1,6 +1,6 @@
 // F2 tap checks by real touch at 375x667: a full bird in the egg question shakes ("Nest full") and never opens the big card;
 // a second tap 100 ms after the question changes is dropped; "Lay all" lays every egg; the rival's turn summary shows and its
-// button opens the rival's board; the score line reads "You N · Fern N" with the real points.
+// tap anywhere goes on (no timer, no buttons); the score line reads "You N · Fern N" with the real points.
 //   node tests/f2-taps.js [stageDir=/tmp/x] [W=375] [H=667]
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -52,9 +52,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const txt = seen ? await p.evaluate(() => document.querySelector('.rvsum').innerText.replace(/\s+/g, ' ')) : '';
   ok('rival summary shown', seen && /Fern played/.test(txt), txt);
   await sleep(1500);
-  ok('summary stays >= 1.5 s', await p.evaluate(() => !!document.querySelector('.rvsum')), '');
-  await tap('.rvsum [data-rv="board"]'); await sleep(700);
-  ok('one tap opens Fern\'s board', await p.evaluate(() => { const d = document.querySelector('#oppd'); return !!d && /Fern/.test(document.body.innerText) && !!document.querySelector('.minirow'); }), '');
+  ok('summary waits (no timer) after 1.5 s', await p.evaluate(() => !!document.querySelector('.rvsum')), '');
+  ok('summary says Tap to go on, no buttons', await p.evaluate(() => { const r = document.querySelector('.rvsum'); return !!r && !!r.querySelector('.rvgo') && !r.querySelector('button'); }), '');
+  await tap('.rvsum'); await sleep(700);
+  ok('one tap goes on: summary gone, no board opened', await p.evaluate(() => !document.querySelector('.rvsum') && document.querySelector('#oppd') && document.querySelector('#oppd').hidden !== false ? false : !document.querySelector('.rvsum')), '');
   ok('no page errors', !errs.length, errs.slice(0, 2).join(' | '));
   R.forEach(r => console.log((r[1] ? 'PASS ' : 'FAIL ') + r[0] + (r[2] ? '  (' + r[2] + ')' : '')));
   const pass = R.every(r => r[1]); console.log((pass ? 'PASS' : 'FAIL') + ' f2-taps ' + W + 'x' + H);

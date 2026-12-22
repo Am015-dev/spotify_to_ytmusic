@@ -17,7 +17,7 @@ var DICE = (function () {
   D.use = function (s, f) { return (D.USE[s] || {})[f] || ''; };
   var PIP = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
   var FT = ['rotateY(0deg)', 'rotateY(180deg)', 'rotateY(90deg)', 'rotateY(-90deg)', 'rotateX(90deg)', 'rotateX(-90deg)'];
-  function still() { try { if (UI.fast || (window.PACE && PACE.mode() === 'instant') || document.documentElement.classList.contains('nofx') || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; } catch (e) { } return false; }
+  function still() { try { if (UI.fast || document.documentElement.classList.contains('nofx') || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; } catch (e) { } return false; }
   function pips(v) { var h = '<span class="pp">'; for (var k = 1; k <= 9; k++) h += '<i' + (PIP[v].indexOf(k) >= 0 ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
   function faceHtml(kind, side, x) { return kind === 'd6' ? pips(x) : ico(FACE_ICON[x], FACE_INK[x] || '#1f1812', 30); }
   function cube(kind, side, x, i, cfg) {

@@ -40,7 +40,7 @@ function installIcons() {
 function cardHTML(id, cls, extra) {
   var c = D.CARDS[id], kind = c.act === 'spec' ? c.spec : c.deck ? 'mkt' : 'own';
   return '<button type="button" class="cd ' + (cls || '') + '" data-card="' + id + '" ' + (extra || '') + ' aria-label="' + esc(c.n + ': ' + cardWhat(c) + '. Scores for ' + godName(c.god)) + '">' +
-    '<span class="nm top ' + kind + '">' + esc(c.n) + '</span>' + icon(cardActIcon(c), 'art') + '<span class="god" title="' + godName(c.god) + '">' + icon(godIcon(c.god)) + '</span></button>';
+    '<span class="nm top ' + kind + '">' + esc(c.n) + '</span>' + icon(cardActIcon(c), 'art') + '<span class="does">' + D.ACTS[c.act].w + '</span><span class="god" title="' + godName(c.god) + '">' + icon(godIcon(c.god)) + '</span></button>';
 }
 function cardWhat(c) {
   if (c.act === 'spec') return 'Your ' + D.GOOD_NAME[c.spec] + ' cities make ' + D.GOOD_NAME[c.spec];
@@ -111,7 +111,7 @@ function buildMap() {
   var img = UI.mosaic || (UI.mosaic = VTART.mosaic(D, 2));
   if (img) el('image', { href: img, x: 0, y: 0, width: VTART.W, height: VTART.H, preserveAspectRatio: 'none' }, svg);
   else el('rect', { x: 0, y: 0, width: VTART.W, height: VTART.H, fill: '#a9c9d6' }, svg);
-  ['routes', 'lbl', 'cities', 'provs', 'cols', 'slots', 'over'].forEach(function (k) { L[k] = el('g', { 'class': 'ly-' + k }, svg); });
+  ['routes', 'cities', 'provs', 'cols', 'slots', 'lbl', 'over'].forEach(function (k) { L[k] = el('g', { 'class': 'ly-' + k }, svg); });
   L.lbl.id = 'lbl';
   D.ROUTES.forEach(function (r) { var g = GEO[r.id], d = 'M' + g.A.x + ' ' + g.A.y + 'Q' + g.cx + ' ' + g.cy + ' ' + g.B.x + ' ' + g.B.y; if (r.t === 'land') el('path', { 'class': 'rtbed', d: d }, L.routes); el('path', { 'class': 'rt ' + r.t, d: d }, L.routes); });
   D.CITIES.forEach(function (c) { var t = el('text', { 'class': 'lab' + (c.id === D.CAPITAL ? ' cap' : ''), x: LPOS[c.id].x, y: LPOS[c.id].y + 5 }, L.lbl); t.textContent = c.n; });
@@ -170,6 +170,7 @@ function renderMap() {
     el('circle', { 'class': 'hit', r: 25 }, g);
     if (tg.city[c.id] && tg.city[c.id].cost) costBadge(g, tg.city[c.id].cost, c);
   });
+  fitLabels();
   // carts and ships: one piece per spot; a pile in a city shows its number
   L.cols.innerHTML = '';
   G.pl.forEach(function (p, pi) {
@@ -235,6 +236,23 @@ function setView(v) {
   UI.view = v;
   $('#map').setAttribute('viewBox', v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + v.w.toFixed(1) + ' ' + v.h.toFixed(1));
   $('#map').classList.toggle('far', k > 1.36);
+  fitLabels();
+}
+// city names stay whole inside the board and clear of the zoom buttons
+function fitLabels() {
+  if (!L.lbl || !UI.view) return;
+  var v = UI.view, b = $('#board').getBoundingClientRect(), z = document.querySelector('.zoom').getBoundingClientRect(), k = v.w / (b.width || 1);
+  var zx0 = v.x + (z.left - b.left) * k, zy0 = v.y + (z.top - b.top) * k, zx1 = v.x + (z.right - b.left) * k, zy1 = v.y + (z.bottom - b.top) * k;
+  function under(x, y, hw, hh) { return z.width && x + hw > zx0 && x - hw < zx1 && y + hh > zy0 && y - hh < zy1; }
+  L.lbl.querySelectorAll('.lab').forEach(function (t, i) {
+    var c = D.CITIES[i], p = LPOS[c.id], hw = t.getComputedTextLength() / 2 + 3, x = Math.max(v.x + hw, Math.min(v.x + v.w - hw, p.x));
+    t.setAttribute('x', x);
+    t.style.visibility = c.x < v.x || c.x > v.x + v.w || under(x, p.y, hw, 10) ? 'hidden' : '';
+  });
+  L.provs.querySelectorAll('.prov').forEach(function (g) {
+    var id = g.getAttribute('data-p'), p = PPOS[id];
+    g.style.visibility = !g.classList.contains('glow') && under(p.x, p.y, g.getBBox().width / 2, 16) ? 'hidden' : '';
+  });
 }
 // how much of the board the action bar covers when it needs two rows
 function freeBox() {
@@ -344,6 +362,9 @@ function renderHand() {
 // cards overlap when the hand is wider than the table edge, but never so far that a name is cut; past that the hand slides sideways
 function fanHand() {
   var hd = $('#hand'), cs = hd.querySelectorAll('.cd'), n = cs.length, pile = hd.querySelector('.pile'); if (!n) return;
+  hd.style.removeProperty('--cw'); hd.classList.remove('fan', 'tight');
+  var room = hd.clientWidth - 8 - (pile ? pile.offsetWidth + 6 : 0), w = Math.floor(room / n);
+  if (w < cs[0].offsetWidth && w >= 52) { hd.style.setProperty('--cw', w + 'px'); hd.classList.add('tight'); return; }   // narrower cards, every name whole
   var cw = cs[0].offsetWidth || 76, step = n < 2 ? cw + 6 : Math.min(cw + 6, (hd.clientWidth - 14 - (pile ? pile.offsetWidth + 6 : 0) - cw) / (n - 1)), min = Math.round(cw * 0.8);
   step = Math.max(min, step); hd.style.setProperty('--step', Math.min(cw, step) + 'px'); hd.classList.toggle('fan', step < cw);
   for (var i = 1; i < n; i++) cs[i].style.marginLeft = (step - cw).toFixed(1) + 'px';
