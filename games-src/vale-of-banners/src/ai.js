@@ -17,7 +17,7 @@
       case 'ship': b = 3.5; break;
       default: b = 2;
     }
-    return b + ((st && st[t.t]) || 0);
+    return b + ((st && st[t.t]) || 0) + (G.rule && G.rule.gift && G.rule.gift[t.t] || 0);
   }
   V.evalSeat = function (G, s) {
     var p = G.P[s], M = V.mapOf(p), r = rem(G), st = STYLE[G.seats[s].style] || null, v = p.vp;
@@ -73,10 +73,12 @@
   V.aiMove = function (G, lvl, ok) {   /* ok(m, all) = only these moves (first game) */
     var s = V.actor(G), M = V.validMoves(G); if (ok) M = M.filter(function (m, i, a) { return ok(m, a); });
     if (!M.length) return null; if (M.length === 1) return M[0];
-    lvl = lvl || G.seats[s].ai || 'normal';
+    var skill = lvl == null && G.seats[s].skill != null ? G.seats[s].skill : null;   /* the journey: one number, 0 = plays loosely, 5 = normal, 10 = hard */
+    lvl = skill == null ? lvl || G.seats[s].ai || 'normal' : skill > 5 && noise(G) < (skill - 5) / 5 ? 'hard' : 'normal';
     if (lvl === 'first') return M[0];
     if (lvl === 'random') return M[Math.floor(V.rnd(G) * M.length)];
     var sc = M.map(function (m) { var c = apply(G, m); return { m: m, c: c, v: settle(c, s) }; });
+    if (skill != null && skill < 5) sc.forEach(function (x) { x.v += noise(G) * (5 - skill) * 3; });
     if (lvl === 'easy') { sc.forEach(function (x) { x.v += noise(G) * 6; }); }
     /* gentle = first-game rival: steady but loose, so following the ★ (one-step best) wins about 2 in 3, and a careful reader can win too */
     if (lvl === 'gentle') {
