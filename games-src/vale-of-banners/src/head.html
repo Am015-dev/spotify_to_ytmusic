@@ -226,7 +226,7 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:130;max-width:min(92vw,460px);background:#2a2014;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;font-size:16px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s}
 #toast.on{opacity:1;visibility:visible}
 #opp{position:absolute}
-#tt{display:flex;align-items:center;gap:8px;height:100%;color:var(--ink);font-size:16px;white-space:nowrap}
+#tt{display:flex;align-items:center;gap:8px;height:100%;box-sizing:border-box;padding:0 8px;border-radius:8px;background:#f3e6c6;color:var(--ink);font-size:16px;white-space:nowrap}
 #tt::before{content:'';flex:0 0 14px;height:22px;background:var(--sc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
 #tt b{overflow:hidden;text-overflow:ellipsis}#tt span{margin-left:auto}
 /* pieces: hex tiles with their name under them, never over the picture */
