@@ -36,22 +36,22 @@
   }
   // b = the hero's Strength: attack numbers on the card show the real damage per hit (before the target's Block / Vulnerable)
   function lines(e, b) {
-    var out = []; b = b || 0;
+    var out = []; b = (b || 0) * SC;
     function one(o) {
       var k = o[0];
       switch (k) {
         case 'dmg': return 'Deal ' + Math.max(0, o[1] + b) + '.'; case 'hit': return 'Deal ' + Math.max(0, o[2] + b) + ' x' + o[1] + '.'; case 'all': return 'Deal ' + Math.max(0, o[1] + b) + ' to ALL.';
         case 'dmgx': return 'Deal ' + o[1] + ' + ' + o[2] + 'x Str.'; case 'bodyslam': return 'Deal damage = Block.';
-        case 'blk': return 'Gain ' + o[1] + ' Block.'; case 'str': return 'Gain ' + o[1] + ' Strength.'; case 'dblStr': return 'Double your Strength.';
+        case 'blk': return 'Gain ' + o[1] + ' Block.'; case 'str': return 'Gain ' + o[1] * SC + ' Strength.'; case 'dblStr': return 'Double your Strength.';
         case 'vuln': return 'Vulnerable ' + o[1] + '.'; case 'weak': return 'Weak ' + o[1] + '.'; case 'weakAll': return 'ALL Weak ' + o[1] + '.';
-        case 'poison': return 'Poison ' + o[1] + '.'; case 'poisonAll': return 'ALL Poison ' + o[1] + '.'; case 'dblPoison': return 'Double its Poison.';
+        case 'poison': return 'Poison ' + o[1] * SC + '.'; case 'poisonAll': return 'ALL Poison ' + o[1] * SC + '.'; case 'dblPoison': return 'Double its Poison.';
         case 'draw': return 'Draw ' + o[1] + '.'; case 'nrg': return 'Gain ' + o[1] + ' energy.'; case 'heal': return 'Heal ' + o[1] + '.'; case 'loss': return 'Lose ' + o[1] + ' HP.';
         case 'shiv': return 'Add ' + o[1] + ' Shivs (' + D.CARDS.shiv.ops[0][1] + '-damage attacks).';
         case 'scry': return 'Scry ' + o[1] + ': see top ' + o[1] + ', discard any.'; case 'mir': return 'Gain ' + o[1] + ' Miracle (spend: +1 energy).'; case 'add': return 'Add ' + o[2] + ' ' + D.CARDS[o[1]].name + '.';
         case 'chan': return 'Channel ' + ({ L: 'Lightning', F: 'Frost', D: 'Dark' })[o[1]] + '.'; case 'chanX': return 'Channel X' + (o[2] ? '+' + o[2] : '') + ' Lightning.';
         case 'evoke2': return 'Evoke first orb twice.'; case 'evokeX': return 'Evoke first orb X' + (o[1] ? '+' + o[1] : '') + ' times.'; case 'focus': return 'Focus ' + o[1] + '.';
         case 'stance': return ({ w: 'Enter Wrath.', c: 'Enter Calm.', n: 'Leave your stance.' })[o[1]];
-        case 'power': return ({ ritual: 'Each turn end: +' + o[2] + ' Strength.', plated: 'Each turn end: +' + o[2] + ' Block.', noxious: 'Each turn start: ALL Poison ' + o[2] + '.', envenom: 'Unblocked attacks Poison ' + o[2] + '.', focus: 'Gain ' + o[2] + ' Focus.', slots: '+' + o[2] + ' orb slots.', reactor: 'Each turn start: Channel Lightning.', afterimg: 'Each card played: ' + o[2] + ' Block.', rush: 'Enter Wrath: draw ' + o[2] + '.', mental: 'Change stance: ' + o[2] + ' Block.', deva: '+' + o[2] + ' energy each turn.' })[o[1]];
+        case 'power': return ({ ritual: 'Each turn end: +' + o[2] * SC + ' Strength.', plated: 'Each turn end: +' + o[2] + ' Block.', noxious: 'Each turn start: ALL Poison ' + o[2] * SC + '.', envenom: 'Unblocked attacks Poison ' + o[2] * SC + '.', focus: 'Gain ' + o[2] + ' Focus.', slots: '+' + o[2] + ' orb slots.', reactor: 'Each turn start: Channel Lightning.', afterimg: 'Each card played: ' + o[2] + ' Block.', rush: 'Enter Wrath: draw ' + o[2] + '.', mental: 'Change stance: ' + o[2] + ' Block.', deva: '+' + o[2] + ' energy each turn.' })[o[1]];
         case 'roll': return null;
       }
       return k;
@@ -546,8 +546,8 @@
     if (d.mhp) say.push('+' + d.mhp + ' max HP.');
     if (d.relic) { var rl = pickRelic('cu'); gainRelic(rl); if (rl && D.RELICS[rl]) say.push('Relic: ' + D.RELICS[rl].name + ' (' + D.RELICS[rl].t + ')'); }
     if (d.curse) { G.hs.forEach(function (h) { h.deck.push(mk(d.curse)); }); say.push('Curse added: ' + nm(d.curse) + '.'); }
-    if (d.card) G.hs.forEach(function (h) { var ch = cardChoices(h, 'm'); h.deck.push(mk(ch[0])); returnCards(h.k, ch.slice(1)); say.push('Gained ' + nm(ch[0]) + '.'); });
-    if (d.rare) G.hs.forEach(function (h) { var rid = drawReward(h.k, 1); h.deck.push(mk(rid)); say.push('Gained rare card ' + nm(rid) + '.'); });
+    if (d.card) G.hs.forEach(function (h) { var ch = cardChoices(h, 'm'); h.deck.push(mk(ch[0])); returnCards(h.k, ch.slice(1)); say.push('Gained ' + nm(ch[0]) + '.'); if (G.evn) (G.evn.got = G.evn.got || []).push(ch[0]); });
+    if (d.rare) G.hs.forEach(function (h) { var rid = drawReward(h.k, 1); h.deck.push(mk(rid)); say.push('Gained rare card ' + nm(rid) + '.'); if (G.evn) (G.evn.got = G.evn.got || []).push(rid); });
     if (d.pot) { var np = 0; for (var pi = 0; pi < d.pot && G.pots.length < G.pslots; pi++) { var pk2 = Object.keys(D.POTIONS); G.pots.push(pk2[ri(pk2.length)]); np++; } if (np) say.push('+' + np + ' potion' + (np > 1 ? 's' : '') + '.'); else say.push('Potion slots full.'); }
     return say.join(' ') || 'Nothing changed.';
   }
