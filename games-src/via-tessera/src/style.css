@@ -122,6 +122,7 @@ body.rivalturn .prow { background: #d9ebe4; }
 #hand .cd:first-child { margin-left: auto; } #hand > :last-child { margin-right: auto; }
 #hand.fan .cd { align-items: flex-start; } #hand.fan .cd > .nm { padding-right: calc(var(--cw) - var(--step) - 2px); } #hand.fan .cd > .art { margin: auto calc((var(--step) - 42px) / 2); width: 38px; } #hand.fan .cd > .god { width: 28px; margin-left: calc((var(--step) - 32px) / 2); }
 #hand .cd.sel { translate: 0 -11px; border-color: var(--terra); box-shadow: 0 0 0 3px var(--gold), 0 6px 10px rgba(0,0,0,.4); z-index: 2; }
+#hand .cd.gap { visibility: hidden; }
 #hand .cd.hint { box-shadow: 0 0 0 3px var(--gold); }
 .pile { flex: none; width: 58px; height: calc(var(--ch) - 8px); margin-left: 6px; border-radius: 8px; border: 2px solid var(--vein); background: var(--wood2); color: var(--cream); font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; } .pile b { font-size: 24px; line-height: 1; }
 
