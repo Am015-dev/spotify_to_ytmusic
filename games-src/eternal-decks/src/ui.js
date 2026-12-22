@@ -298,11 +298,26 @@
     var sk = D.getElementById('b-bulb'); if (sk) { var isSkip = !!(U.busy && G.cur && G.np > 2); sk.classList.toggle('skip', isSkip); sk.setAttribute('aria-label', isSkip ? 'Skip to my turn' : 'Hint'); sk.innerHTML = isSkip ? 'Skip' : BULB; }
     if (U.onRender) U.onRender();
   }
+  // one selected hand card that glows on no row (also not turned): say why it fits no row, then what can be done with it
+  function noRowLine() {
+    var G = U.G, c = hcard(U.sel[0]); if (!c || c.k === 'ab') return null;
+    if (Object.keys(targets().rows).length) return null;
+    var rows = (U.show && U.show.rows) || [0, 1, 2], open = rows.filter(function (r) { return G.rows[r] && !G.rows[r].closed; });
+    var txts = open.map(function (r) { return whyField(c, r); }).filter(Boolean).map(function (w) { return w.txt; });
+    var turn = txts.filter(function (t) { return t.indexOf('Turn the card') === 0; })[0];
+    if (turn) return turn;   // turning the card makes it fit: that reason stays
+    var curse = txts.filter(function (t) { return t.indexOf('Cursed:') === 0; })[0];
+    var why = curse || (txts.length && txts.every(function (t) { return t === txts[0]; }) ? txts[0] : 'Fits no row');
+    var T = targets(), seat = Object.keys(T.seats)[0], gem = moves().some(function (m) { return m.t === 'gem' && m.cards.indexOf(c.id) >= 0; });
+    var can = [T.river && 'the River', seat != null && NAMES[+seat] + ' (give)', gem && 'a Gem'].filter(Boolean);
+    var what = can.length ? 'Use ' + can.join(' or ') + '.' : 'Keep it: pick another card.';
+    return why + '. ' + what;
+  }
   function prompt() {
     var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.ask) return 'Let the others play on by themselves?'; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
     if (U.pend) return { wake: 'Row full! Tap a Sleeper to read it and wake it', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Tap the Sleeper that gets the Gem', stone: 'Put your stone on a row', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
     if (U.sel.length > 1) return 'Tap a glowing Gem recipe';
-    if (U.sel.length) return U.line && U.line() || 'Tap a glowing spot';
+    if (U.sel.length) { var nr = noRowLine(); if (nr) return nr; return U.line && U.line() || 'Tap a glowing spot'; }
     return U.line && U.line() || 'Your turn: tap a card';
   }
   // FLIP: cards, Sleepers and stones travel from where they were; cards that leave the table fly to the used pile

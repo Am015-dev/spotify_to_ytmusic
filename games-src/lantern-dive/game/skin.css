@@ -15,7 +15,6 @@ html.sk-heart #bossbar .hp i.on{opacity:1;filter:none}
 html.sk-air .o2 b::before{content:'';display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:-6px;background:url(media/icon-air.webp) center/contain no-repeat}
 html.sk .gx-bar{box-shadow:inset 0 0 0 100px rgba(5,18,40,.45),0 3px 8px rgba(0,0,0,.45)}
 /* seats: the brass diving-helmet plate behind the diver's name (background only; the name keeps its box) */
-html.sk-seat .seat:not(.drone) .top .nm{background:url(media/ui-seat.webp) center/100% 100% no-repeat;color:#2b1d0c;text-indent:7px;text-shadow:0 1px 0 rgba(255,245,210,.6)}
 /* last paintings: menu rows on the sea-chart strip, coach-bubble pointer as the painted tail (same as Kaiten / Final Approach) */
 html.sk .btn.gxt-menu{border-image:url(media/ui-row-c.webp) 30 fill/12px 12px 12px 7px stretch;text-align:center;color:var(--sk-ink);text-shadow:none}
 html.sk .gxh-arr{pointer-events:none;width:20px;height:14px;border:0;background:url(media/ui-bubble-tail.webp) center/contain no-repeat;transform:rotate(-20deg)}
@@ -26,7 +25,6 @@ body:has(.gxh-bub.on) #prompt{visibility:hidden}
 @media (max-height:620px){.gxh-bub .gxh-tx{padding-right:84px}}
 .jc{white-space:normal;min-height:26px;padding-top:2px;padding-bottom:2px}
 .jc .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;text-overflow:clip}
-.seat .jc{font-size:13px}
 /* UI-BAR 7: one primary button, one Quick game row of segmented buttons */
 .tbtn.res{min-height:56px}.tbtn.story{min-height:84px}
 .tbtns{gap:14px}
@@ -40,9 +38,8 @@ body:has(.gxh-bub.on) #prompt{visibility:hidden}
 @media (min-width:1024px){.gx-bar .gx-ibtn span,.tlink{font-size:16px}}
 @media (min-width:1024px){.tbtn .gxt-menu span,.tbtn span,.tbtn small{font-size:16px!important}}
 /* UI-BAR 1: text sizes */
-.seat .nm,.me .nm,.bdg b,.bdg span{font-size:13px}
 @media (min-width:1024px){
-#barstat,#barstat span,#prompt,.jcard b,.seat .nm,.me .nm,.bdg b,.ll .lt,.rules p,.rules li,.credits-audio,.mrow .lbl,.mbt .btn,.setbody .sm,.setbody .btn,.mrow .btn,.mrow .gxt-menu b,.mrow .gxt-menu span,.mrow.gxh-set span,.btn.gxt-menu b,.btn.gxt-menu span{font-size:16px}
+#barstat,#barstat span,#prompt,.jcard b,.ll .lt,.rules p,.rules li,.credits-audio,.mrow .lbl,.mbt .btn,.setbody .sm,.setbody .btn,.mrow .btn,.mrow .gxt-menu b,.mrow .gxt-menu span,.mrow.gxh-set span,.btn.gxt-menu b,.btn.gxt-menu span{font-size:16px}
 }
 @media (min-width:1024px){.setbody p.sm,.setbody .sm{font-size:16px}}
 /* UI-BAR 8: wide screens get bigger job cards */
@@ -54,10 +51,9 @@ body:has(.gxh-bub.on) #prompt{visibility:hidden}
 @media (max-width:1023px){.gx-bar .gx-ibtn span{display:none}.gx-bar .gx-ibtn{min-width:44px}#barprompt{min-width:0}.gx-bar .gx-sp{display:none}}
 /* UI-BAR 1/8 (owner, desktop): every text >= 16px at >= 1024px wide */
 @media (min-width:1024px){
-.jc,.seat .jc,.jc .t,.seat .jc .t,#lead,#lead span,#pile .pbtn span,#pile,#felttxt,#bossbar b,#bossbar span,.seat .bdg,.seat .bdg b,.me .bdg,.me .bdg b,#mine .bdg,#mine .bdg b,.gx-bar h1,.gx-bar .gx-ibtn span,#netst,#netst .nl{font-size:16px}
-.seat .jc .sm,.jc .sm{width:20px;height:20px}
+.jc,.jc .t,#felttxt,#bossbar b,#bossbar span,.gx-bar h1,.gx-bar .gx-ibtn span,#netst,#netst .nl{font-size:16px}
+.jc .sm{width:20px;height:20px}
 .jc{min-height:30px}
-.seat .nm,.me .nm{font-size:16px}
 }
 @media (min-width:1024px){.gxh-bub{max-width:min(400px,calc(100vw - 16px))}.gxh-bub .gxh-tt,.gxh-bub .gxh-tx,.gxh-bub .gxh-ok,.gxh-bub .gxh-link{font-size:16px}}
 /* W390: story map readability (the shared campaign kit wraps "The Drowned Road" mid-word and clips the act banner text) */
@@ -80,24 +76,9 @@ body:has(.gx-drawer.on) .gxh-bub:not(.gxt-bub),body:has(.gx-drawer.on) .gxh-ring
 .dbox p.lead{font-weight:800;font-size:17px;margin:4px 0 2px}
 
 /* ===== W479 feel pass: readable text, no dark-on-dark, one hand row that shows every card, a centred table on wide screens ===== */
-html .seat:not(.drone) .top .nm,html .me .nm{display:flex;align-items:center;justify-content:center;aspect-ratio:192/72;box-sizing:border-box;padding:0 12px;min-width:64px;font-size:14px;line-height:1.1;text-indent:0!important}
-html:not(.sk-seat) .seat .nm,html:not(.sk-seat) .me .nm{background:#f3e6bf!important;color:#231a10!important;text-shadow:none!important;border-radius:7px}
-html.sk-seat .seat:not(.drone) .top .nm,html.sk-seat .me .nm{background:linear-gradient(#f3e6bf,#f3e6bf) center/calc(100% - 16px) calc(100% - 12px) no-repeat,url(media/ui-seat.webp) center/100% 100% no-repeat!important;color:#140c04!important;text-shadow:none!important;border-radius:0}
-html .seat .bdgs{flex-direction:column;align-items:flex-start;gap:2px}
-html .bdg{font-size:14px;height:22px;line-height:22px;gap:4px;padding:0 7px 0 5px}
-html .bdg .bl{font-size:14px;font-weight:700;color:var(--ink2)}
-html .bdg svg{width:12px;height:14px}
-html .seat .jc,html .jc,html #mine .mjobs .jc,html .jc.me{font-size:14px}
-html .seat .jc{min-height:24px}
-.thk{align-self:center;background:var(--gold);color:#2a1d04;font:800 14px/1.25 var(--font);border-radius:9px;padding:1px 9px;margin-top:2px;white-space:nowrap}
-.tslot .pln{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;background:#f3e6bf;color:#231a10;font:800 14px/1.25 var(--font);padding:1px 9px;border-radius:9px;white-space:nowrap;z-index:3;pointer-events:none;border:2px solid #0b1f3a}
-.wtag{font-size:14px;padding:2px 10px}
-#lead,#lead span{font-size:14px}
+html .jc{font-size:14px}
 #cap small{font-size:14px}
 #toast{font-size:15px}
-.tslot{border-color:rgba(255,255,255,.4)}
-.tslot.turn{border-color:#ffd24a;border-width:3px}
-.tslot:not(.turn):not(:has(.tc)){border-color:transparent}
 #dlg{align-items:center}
 .dbox{max-height:calc(100dvh - 24px);overflow:auto}
 html.ph #handz{padding-bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 10px)}
@@ -109,22 +90,17 @@ html .tbtn small,.tlink,.ttl .tag,.ttl .sub{font-size:15px}
   #bd{left:0;right:0;margin:0 auto;width:min(100%,1180px)}
   .jcard{min-width:240px;min-height:120px;padding:14px 16px 14px 22px}.jcard b{font-size:22px}
   .jcard .dd i{width:12px;height:12px}
-  html .seat .nm,html .me .nm{font-size:16px}
-  .tslot .pln,.thk,.wtag,html .bdg,html .bdg .bl{font-size:16px}
 }
 .gxh-bub .gxh-tt,.gxh-bub .gxh-tx,.gxh-bub .gxh-ok,.gxh-bub .gxh-link,.gxt-bub .gxt-tx,.gxt-bub .gxt-tt{font-size:15px}
 .gxt-menu span,.gxt-menu small,.gxt-menu b{font-size:15px!important}
 .ttl .tag,p.tag{font-size:18px!important;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .qrow .qseg[data-a=play]{background:linear-gradient(180deg,#ffe28a,#e0a31c);color:#2a1d04}
-html .seat .top .nm{flex:0 1 auto;max-width:100%}
-html .seat .jc{width:auto;max-width:100%}
-@media (min-width:1024px){html .seat .bdgs{flex-direction:row;justify-content:flex-start;gap:8px}html .seat .top{gap:8px}}
 @keyframes jgl{50%{box-shadow:0 0 0 6px var(--gold),0 0 30px rgba(255,216,115,.95)}}
 /* W479: nothing under 14px on a phone */
 .ppop,.ppop *,.pcard,.pcard *,#dlg *,#rs *,#start *,#tbub,#tbub *,#tskip,.gxh-bub *,.gxt-bub *,.gx-drawer *,.spill,.gotb,.hc .gotb,#hand .handnote,.kv span,.kv b,.dbox small{font-size:max(14px,1em)!important}
 .gxh-bub .gxh-tx,.gxt-bub .gxh-tx{font-size:15px!important}
 #tskip{font-family:inherit}
-html .bdg b,html .bdg span,html .pbtn span,html .seat .bdg b,html .me .bdg b,html #mine .bdg b{font-size:14px}
+html .pbtn span{font-size:14px}
 /* W479: title hero (3D lantern + painted crew), Brack's face on the guide bubble */
 .hero{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0}
 .herolan{width:150px;height:150px;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
@@ -151,7 +127,7 @@ html.sk .gx-drawer-head button{color:#fff;text-shadow:0 1px 3px #000;font-size:2
 .hc.nudge{animation:nudge .3s}
 @keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (min-width:1024px){
-  .gxc-screen *,.gxh-bd *,#setbody *,.gx-bar .gx-ibtn span,#hintstog span,.bdg b,.bdg span,.seat .nm,.me .nm,.mrow *{font-size:max(16px,1em)!important}
+  .gxc-screen *,.gxh-bd *,#setbody *,.gx-bar .gx-ibtn span,#hintstog span,.mrow *{font-size:max(16px,1em)!important}
 }
 
 html.sk .gx-drawer h3{display:inline-block;background:#f3e6bf;color:#5a3306;padding:1px 10px;border-radius:7px}
@@ -163,10 +139,6 @@ html.sk .gx-drawer-head button.gx-x{background:#0b1f3a!important;border-image:no
 #rstep .rsh{position:fixed;border-radius:12px;box-shadow:0 0 0 3px #f2c14e,0 0 18px 4px rgba(242,193,78,.6);pointer-events:none}
 #rstep .rsb{position:fixed;transform:none;width:min(340px,calc(100vw - 24px));max-width:none;box-sizing:border-box}
 /* R5: signal state in words beside your seat (the green token here is the legend for the green token on the other seats) */
-#mine .sigst{flex:0 1 auto;display:flex;align-items:center;gap:4px;min-width:0;font-size:14px;font-weight:800;color:#bff5d6;white-space:nowrap;line-height:1.1}
-#mine .sigst .tok{width:22px;height:22px;flex:0 0 22px}
-#mine .sigst.used{color:#c3cfdd;opacity:.7}#mine .sigst.used .tok{filter:grayscale(1) brightness(.8)}
-.ph-narrow #mine .sigst .sgt,.ph-short #mine .sigst .sgt{font-size:14px}
 /* R5: while picking a card to signal, the picked card says which token it gets */
 #hand .hc .pkw{position:absolute;left:50%;top:-18px;transform:translateX(-50%);z-index:6;background:#1e8f5a;color:#fff;border:2px solid #bff5d6;border-radius:9px;padding:0 6px;font-size:14px;font-weight:900;line-height:18px;white-space:nowrap;pointer-events:none}
 
@@ -180,31 +152,14 @@ html.sk .gx-drawer-head button.gx-x{background:#0b1f3a!important;border-image:no
   html.sk .gx-bar .gx-ibtn[data-gx] span{color:#1f1408}
 }
 /* G4 review fix: the trick sits on a painted table pad in the middle of the felt (owner art media/ui-trick-pad.webp) */
-#tpad{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:0;border-style:solid;border-color:transparent;border-width:22px;
-  border-image:url(media/ui-trick-pad.webp) 64 fill / 22px stretch;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
-#tpad[hidden]{display:none}
 #slots{position:relative;z-index:1}
-#lead{z-index:2}
-#lead.on{background:rgba(6,20,40,.72);border:1px solid rgba(255,216,115,.45);border-radius:12px;padding:3px 10px}
-#lead.tight span:first-child{display:none}
-#lead.tight{padding:2px 5px;max-width:72px;text-align:center;line-height:1.1}
-#lead.tight span{font-size:13px!important}
 /* R5 feel: a job's own beat */
 .fl.jobok{color:#c9ffe0;text-shadow:0 2px 0 #0b1f3a,0 0 16px #2fd27a}
 .fl.jobbad{color:#ffd6d6;text-shadow:0 2px 0 #0b1f3a,0 0 16px #ff4d4d}
 /* R13: job tag on a hand card someone must win ("Yours" or the owner's name) */
 .hc .jtg{position:absolute;left:1px;top:-13px;background:#fff;color:#0b1f3a;border:2px solid #0b1f3a;border-radius:8px;padding:0 5px;font-size:14px!important;font-weight:900;line-height:17px;pointer-events:none;z-index:3;white-space:nowrap}
-.hc .jtg.me{background:var(--gold);color:#2a1d04}
 /* R13: on phones your own jobs get their own full-width row and wrap, so no job text is ever cut ("Exac 2 i..." at 375 px) */
-@media (max-width:520px){
-#bd:not(.side) #mine{flex-wrap:wrap;row-gap:2px}
-#bd:not(.side) #mine .mjobs{flex:1 1 100%;flex-wrap:wrap;overflow:visible;padding:2px 2px 2px 2px;gap:4px}
-#bd:not(.side) #mine .mjobs:empty{display:none}
-#bd:not(.side) #mine .mjobs .jc{flex:1 1 auto;max-width:100%;min-height:34px}
-#bd:not(.side) #mine .mjobs .jc .t{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal}
-}
 /* R13: a crewmate's job chip wraps instead of clipping at 3 lines ("Exactly three Lanterns") */
-@media (max-width:520px){html .seat .jc .t{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal}html .seat .jc{overflow:visible;height:auto}}
 
 /* QA W659: story Next button label was white on pale art */
 html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-weight:800}
@@ -217,10 +172,7 @@ html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-
   html body #pool .jcard .nocap{width:28px;height:28px}
   html body #pool{align-content:center;justify-content:center}
   html body #felt .btn,html body #bd .btn.alt{min-height:60px;min-width:150px;font-size:22px;padding:10px 28px}
-  html body .seat .bdg,html body .me .bdg,html body #mine .bdg{font-size:16px;height:26px;line-height:26px;padding:0 8px 0 6px}
-  html body .seat .bdg b,html body .me .bdg b,html body #mine .bdg b,html body .bdg span{font-size:16px}
-  html body .seat .jc,html body #mine .mjobs .jc{font-size:16px}
-  html body #felttxt,html body #lead,html body #lead span{font-size:18px}
+  html body #felttxt{font-size:18px}
 }
 
 /* W748r pc layout (>= 1024 px): the table uses the whole width (was capped at 1180 px with black bars), bigger job card and seats */
@@ -229,7 +181,6 @@ html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-
   html body #pool .jcard{min-width:min(420px,40vw);min-height:150px;padding:16px 18px 16px 26px}
   html body #pool .jcard b{font-size:30px}
   html body #pool .jcard .dd i{width:18px;height:18px}
-  html body .seat .nm,html body .me .nm{font-size:18px}
 }
 
 /* W764 job phase fills the centre: big cards when 1-2 jobs are left, taken jobs shown dimmed with their diver; pc seats bigger */
@@ -243,9 +194,6 @@ html body #pool .tjob .tav{width:36px;height:36px;border-radius:50%;overflow:hid
   html body #pool .tjob{min-height:64px;padding:8px 18px 8px 8px}html body #pool .tjob b{font-size:20px}html body #pool .tjob .who{font-size:18px}
   html body #pool .tjob .tav{width:48px;height:48px}
   html body #pool.few .jcard{min-width:min(560px,44%);min-height:200px;padding:20px 22px 20px 30px;gap:14px}html body #pool.few .jcard b{font-size:40px}html body #pool.few .jcard .dd i{width:24px;height:24px}
-  html body .seat .av{width:52px;height:52px}
-  html body #mine .sigst,html body #mine .pbtn,html body #mine .pbtn b{font-size:16px}
-  html body #bd.side #mine{bottom:24px;width:220px}html body #mine .me .av{width:48px;height:48px}
   html body .gxt-menu b,html body .gx-bar .gxst-q{font-size:16px!important}
   html body .gxh-card *{font-size:max(16px,1em)!important}
 }
@@ -268,28 +216,13 @@ html.dk #dock{gap:3px;padding-left:4px;padding-right:4px}html.dk #dock>button,ht
 .sgo .sbtn.big{justify-content:center}
 html:not(.dk) .gx-bar .gxst-q{display:none}   /* top bar keeps 5 buttons max (UI-BAR 4): Lessons is a row in Menu; the phone dock keeps its own */
 .gxst-q.gxst-qfix{display:none}   /* Lessons lives in the bar or dock slot; covered (title, story map) it hides: those screens have their own Lessons button */
-html.dk .gx-bar h1 .tt{display:none}
-body:has(.gxh-bub.on) #mine .sgt{visibility:hidden}   /* on a cramped phone the hint bubble may sit on the signal status line: hide that line while it shows */
+html.dk .gx-bar h1 .tt{display:none}   /* on a cramped phone the hint bubble may sit on the signal status line: hide that line while it shows */
 html.sk .btn.small{border-image-width:14px 20px}   /* cream plate corners scale evenly (30/42 slice): no squeezed button art */
 html.ph-p:not(.dk) .gx-bar #hintstog{display:none}   /* short portrait phone (no dock): Hints toggle is a Menu row, so the one-line prompt is not clipped (UI-BAR 9) */
 /* owner 19 Dec: phone with two rivals: the trick is one row of big cards (ui2 tableGeo row1). Short phone (row1s): seats on two lines,
    the action button sits between the seats, the Last button is an icon in the corner, names sit on the cards' foot */
-html #table.row1s .seat .bl{display:none}
-html #table.row1s .seat .bdgs{flex-direction:row;align-items:center;gap:6px}
-#table.row1s #acts{top:4px;bottom:auto;left:calc(24% + 52px);right:calc(24% + 52px);gap:4px}
-#table.row1s #acts .btn{min-height:44px;padding:0 8px}
-#table.row1s #pile .pbtn span:last-child{display:none}
-#table.row1s .tslot .pln{top:auto;bottom:2px;margin:0;font-size:13px!important;padding:0 6px}
-#table.row1 .tslot{border-color:rgba(255,255,255,.4)}
-html.ph-short #bd:not(.side) #mine{flex-wrap:nowrap}
-html.ph-short #bd:not(.side) #mine .mjobs{flex:1 1 0;flex-wrap:nowrap;min-width:0}
-html.ph-short #mine .sigst .sgt{display:none}
-#table.row1s .tslot .wtag{top:auto;bottom:24px;transform:translateX(-50%)}
 /* owner 19 Dec, PC: empty trick places show faintly with the player's name; the hand keeps a margin from the screen edge; the lesson band is wide and readable */
-.tslot:not(.turn):not(:has(.tc)){border-color:rgba(255,255,255,.22)}
-.tslot .pln.empty{opacity:.85;background:rgba(6,20,40,.8);color:#e8f4ff;border-color:rgba(255,255,255,.3)}
 @media (min-width:1024px){
-  #bd.side #handz{padding-right:24px}
   html .gxst-card.gxst-docked .gxst-goal,html .gxst-card.gxst-docked .gxst-say{font-size:20px;line-height:1.3;margin:10px 16px}
   html .gxst-card.gxst-docked .gxst-hd b{font-size:18px}
   html .gxst-card.gxst-docked .gxst-btn{min-height:48px;font-size:17px;padding:0 16px}
@@ -331,10 +264,9 @@ html .gxst-list{background:linear-gradient(var(--gxst-bg) 30%,rgba(255,250,240,0
 }
 @media (max-width:1023px){#barprompt{margin-right:6px}}
 /* the finished trick waits for a tap: small tag on the table's lower left edge */
-#tapon{position:absolute;left:8px;bottom:8px;z-index:30;min-height:44px;padding:0 12px;border-radius:22px;border:2px solid #0b1f3a;background:var(--gold);color:#2a1d04;font:800 14px/1 var(--font);cursor:pointer}
 /* the winner tag stands where the name label was, so it covers no other name */
-html .tslot .wtag,html #table.row1s .tslot .wtag{top:100%;bottom:auto;margin-top:4px;line-height:1.25}
-html #table.row1s .tslot .wtag{top:auto;bottom:2px;margin:0}
 /* the dev Bug button (bottom left, ?dev=1) must not cover the dock */
 body:has(.gxdev-btn) #dock{padding-left:40px}
-html .tslot .wtag.up,html #table.row1s .tslot .wtag.up{top:auto;bottom:100%;margin:0 0 4px}
+
+/* the result card on a wide screen: as large as the story it tells */
+@media (min-width:1024px){.rsbox{width:min(860px,60vw);padding:20px;gap:12px}#rs .rsbox *{font-size:20px!important}#rs .rsbox .win span,#rs .rsbox .lose span{font-size:28px!important}.rsbox .endart{height:min(30vh,300px)}.rsbox .cbtns .btn{min-height:60px}}

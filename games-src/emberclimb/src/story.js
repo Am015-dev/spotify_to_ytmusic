@@ -70,7 +70,7 @@ window.EC_STORY = {
       target: 'Many enemies: lift an attack, then tap your target.',
       vuln: 'Vulnerable: takes double damage from the next attack.',
       weak: 'Weak: each of its hits deals 8 less damage.',
-      poison: 'Poison hits 8 HP per token each turn. It stays.',
+      poison: 'Poison bites for its number each turn. It stays.',
       strength: 'Strength adds to every hit you make this fight.',
       power: 'A Power card lasts the whole fight. Play it early.',
       exhaust: 'Exhaust cards vanish for the rest of this fight once played.',

@@ -29,6 +29,7 @@
   function answers() {
     var p = G.pend, c = G.cars[p.car];
     if (p.t === 'boost') return [{ answer: 'noboost' }, { answer: 'boost' }];
+    if (p.t === 'adr') return [{ answer: 'stay' }, { answer: 'further' }];
     if (p.t === 'slip') return [{ answer: 'stay' }, { answer: 'slip' }];
     var out = [{ answer: 'keep', idx: [] }], vals = {};
     c.hand.forEach(function (x, j) { if (x !== 'H' && x !== 'X') (vals[x] = vals[x] || []).push(j); });
@@ -38,16 +39,17 @@
   function answer(a) {
     var p = G.pend, ev;
     if (p.t === 'boost') ev = boostChoice(G, a.answer === 'boost');
+    else if (p.t === 'adr') ev = adrChoice(G, a.answer === 'further');
     else if (p.t === 'slip') ev = slipChoice(G, a.answer === 'slip');
     else { ev = discardChoice(G, p.car, a.idx || []); if (typeof ev === 'string') throw new Error('discard refused: ' + ev); }
-    var q = document.querySelector('#panel .slipq'); if (q) q.remove();
+    ghost(null); drawMat({ acts: '' });
     driveResolve(ev);   /* a new driver takes over the round; the one waiting on the buttons retires */
     return { applied: a };
   }
   window.GXDEV_ACT = function (name, args) {
     args = args || {};
     if (name === 'list') return { actions: { legal: 'legal moves of the seat to act: plans [{i, move:{gear, boost, n, idx, cards}}] or, during a react / discard question, answers [{i, move:{answer}}]', move: '{index} or {move}: plan through the UI commit(), or answer the open question', newGame: '{players?: human seats (default 1; the rest are 4 rivals when 1), seed?, pace?: step time factor for bots, 1 = as played}: start a race (startGame)' } };
-    if (name === 'newGame') { if (args.pace) window.AIDELAY = args.pace; var n = Math.max(1, Math.min(4, args.players || 1)); startGame(Object.assign({}, UI.set, { hum: n, opp: n === 1 ? UI.set.opp : 0, seed: args.seed })); return { ok: true, humans: n }; }
+    if (name === 'newGame') { if (args.pace) window.AIDELAY = args.pace; var n = Math.max(1, Math.min(4, args.players || 1)); startGame(Object.assign({}, UI.set, { hum: n, opp: n === 1 ? (args.opp || UI.set.opp) : 0, seed: args.seed })); return { ok: true, humans: n }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
     var s = RR.sideToAct(G), human = s != null && s >= 0 && G.cars[s] && G.cars[s].human;
     if (G.pend && G.phase === 'resolve') {
@@ -61,7 +63,7 @@
       if (G.phase !== 'plan' || !human || UI.busy) throw new Error('not a planning phase (busy or resolving)');
       var L = planMoves(s), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move');
       var c = G.cars[s], idx = args.idx || m.idx; if (!idx) { idx = []; c.hand.forEach(function (x, j) { if (x !== 'H' && idx.length < m.n) idx.push(j); }); }
-      UI.seat = s; UI.gear = m.gear; UI.boost = !!m.boost; UI.sel = idx.slice(); commit();
+      UI.seat = s; UI.gear = m.gear; UI.sel = idx.slice(); commit();
       if (!G.cars[s].plan && G.phase === 'plan' && !UI.busy) throw new Error('plan refused: ' + ($('#msg') ? $('#msg').textContent : ''));
       return { applied: { gear: m.gear, boost: !!m.boost, idx: idx } };
     }

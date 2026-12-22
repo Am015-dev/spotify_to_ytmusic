@@ -1,4 +1,12 @@
-# Vinegrave: pictures (2D only)
+# Vinegrave: pictures
+
+**Since 22 Dec 2026 every picture on the play screen is drawn from code in `src/pics.js`, made for this game** (own work, no outside art, no licence to credit):
+78 card objects, 21 places, 9 hidden ruins (each with its own plants), 15 guardians, 16 idols, 5 goods, 4 travel signs, pawns, markers, temple, chart.
+`node sheet.js <outdir>` draws them all with their names on three pages, to check that a picture shows what it is called.
+The older photo pictures (`games/vinegrave/media`, `free-art`, `temp-art`) stay in the repo but are not used on the table; only the story portraits still are
+(credits in `free-art/CREDITS.md`). The list below is the old slot list, kept for owner pictures.
+
+## Old slot list
 
 Every picture is a named slot. `media/<stem>.webp` fills it with no code change; until then a code-drawn placeholder shows. Manifest: `assets.json`.
 

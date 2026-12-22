@@ -61,49 +61,49 @@
   // ---- the lessons
   var lessons = [
     { id: 'gear', title: 'Gear up', rule: 'Items add to your level: that is your strength, the blue shield. You wear one item per slot, two hands of weapons and ONE Big item.', par: 5,
-      goal: 'First to level 10 wins. Tap items until your blue shield says 7.',
+      goal: 'First to level 10 wins. Tap an item, then your hero, until your blue shield says 7.',
       setup: function () { return stage({ go: function () { lvl(0, 1); ['stompy', 'sneakers', 'bucket', 'buzzsaw', 'boulderitem'].forEach(function (k) { give(0, k); }); } }); },
       success: function () { return did() && pStr(me()) >= 7; },
-      fail: function () { return did() && !me().hand.length && pStr(me()) < 7 ? 'Strength ' + pStr(me()) + '. A slot holds one item and you carry one Big item: the best of each wins.' : false; },
+      fail: function () { return did() && pStr(me()) < 7 && me().hand.every(function (id) { return equipWhy(me(), id) || bigWhy(me(), id); }) ? 'Strength ' + pStr(me()) + '. A slot holds one item and you carry one Big item: the best of each wins.' : false; },
       hints: ['Two cards want the same slot, and two are Big. You can wear only one of each.', { say: 'Wear Stompy, the Bucket and the Buzzsaw. Skip Sneakers and the Boulder.', target: cardEl('stompy') }],
       debrief: 'Level 1 plus 6 from items: your blue shield, your strength, says 7.' },
     { id: 'sell', title: 'Cash in', rule: 'On your turn, outside a fight, sell items worth 1,000 gold for one level. No change is given.', par: 3,
-      goal: 'Sell items for a level.',
+      goal: 'Tap Sell, pick items worth 1,000 gold, gain a level.',
       setup: function () { return stage({ go: function () { lvl(0, 1); ['antler', 'kneepads', 'swash', 'pole'].forEach(function (k) { give(0, k); }); onTop('imp'); } }); },
       success: function () { return did() && me().lvl >= 2; },
       fail: function () { return did() && G.phase !== 'main' && me().lvl < 2 ? 'You moved on without selling. Items worth 1,000 gold buy one level.' : false; },
       hints: ['Tap Sell, pick cards that add up to 1,000 gold or more.', { say: 'Antler and Kneepads are worth 600 each: 1,200 gold.', target: cardEl('antler') }],
       debrief: '1,200 gold: one level. The extra 200 is lost, so pick well.' },
     { id: 'kick', title: 'Kick the door', rule: 'Kick open the door: a monster means a fight. Higher strength wins; a tie goes to the monster. A one-shot potion adds to your side.', par: 3,
-      goal: 'Kick open the door and beat the monster.',
+      goal: 'Tap the door. Potions go on your side. Win the fight.',
       setup: function () { return stage({ run: -3, go: function () { lvl(0, 2); wear(0, 'stompy'); give(0, 'cizzy'); give(0, 'antler'); onTop('slugs'); } }); },
       success: function () { return !!G.out && G.out.won && G.out.who === 0; },
       fail: function () { return lost() && G.out.who === 0 ? 'You tied the monster and ties go to the monster, so you had to run. Play the potion first.' : false; },
       hints: ['You and the monster are equal. A tie is a loss.', { say: 'Tap the potion, then your side of the fight, then Fight.', target: cardEl('cizzy') }],
       debrief: 'Strength above the monster: you win a level and its treasure.' },
     { id: 'run', title: 'Run away', rule: 'When you cannot win, run: roll a die for each monster, 5 or 6 escapes. Fail and its Mishap hits you.', par: 1,
-      goal: 'The monster is too strong. Get away.',
+      goal: 'The monster is too strong. Tap Run to get away.',
       setup: function () { return stage({ run: 1, go: function () { lvl(0, 3); P(0).race.push(inst('elf')); wear(0, 'stompy'); give(0, 'antler'); G.active = 0; startCombat(0, inst('troll'), 'kick'); rollTo(1); } }); },
       success: function () { return !G.cb && !!G.out && !G.out.won && !me().dead && !!G.lastRoll && G.lastRoll.v >= 4; },
       fail: function () { return !G.cb && lost() && (me().dead || !G.lastRoll || G.lastRoll.v < 4 || did()) && did() ? 'The monster caught you and its Mishap hit. Run when you cannot win.' : false; },
       hints: ['Your strength is far below the monster.', { say: 'Tap Run. An Elf gets +1 on the roll.', target: q1('.fbtns .runb') }],
       debrief: 'You rolled well and got away. Better a lost turn than a lost level.' },
     { id: 'help', title: 'Ask for help', rule: 'You may ask one player to help. Their strength adds to yours; you gain the level, they take the treasure you promised.', par: 3,
-      goal: 'Win this fight with a helper.',
+      goal: 'Tap Help, then a rival, and win this fight together.',
       setup: function () { return stage({ run: -3, go: function () { lvl(0, 2); lvl(1, 6); lvl(2, 3); P(1).race.push(inst('elf')); wear(0, 'stompy'); give(0, 'antler'); G.active = 0; startCombat(0, inst('lizards'), 'kick'); } }); },
       success: function () { return !!G.out && G.out.won && G.out.who === 0 && G.out.help === 1; },
       fail: function () { return lost() && G.out.who === 0 ? 'You were too weak alone and had to run. Ask a stronger hero to join you.' : false; },
       hints: ['Morwen is a strong Elf and she helps for free.', { say: 'Tap Help, then Morwen, then Fight.', target: q1('.fbtns .helpb') }],
       debrief: 'Your strength plus hers beat the monster.' },
     { id: 'trouble', title: 'Look for trouble', rule: 'If the door shows no monster, you may fight one from your hand (look for trouble) or loot the room for a card.', par: 3,
-      goal: 'No monster behind the door. Win a fight anyway.',
+      goal: 'Empty room. Tap your monster, then the door, and win.',
       setup: function () { return stage({ go: function () { lvl(0, 4); wear(0, 'stompy'); give(0, 'toads'); give(0, 'antler'); onTop('wizard'); performMove({ act: 'kick' }, 0); } }); },
       success: function () { return !!G.out && G.out.won && G.out.who === 0; },
       fail: function () { return did() && !G.cb && G.phase !== 'after' && !(G.out && G.out.won) ? 'You looted the room and no fight came. Toads were in your hand: a free level.' : false; },
       hints: ['You hold a small monster. A free fight is a free level.', { say: 'Tap Toads, then the door, then Fight.', target: cardEl('toads') }],
       debrief: 'You chose your own fight: a safe monster, a safe level.' },
     { id: 'curse', title: 'Curse a rival', rule: 'Curses can be played on anyone. Play Rotten Luck on a rival to take away a level.', par: 1,
-      goal: 'Knock Morwen down a level.',
+      goal: 'Tap your curse, then Morwen: she loses a level.',
       setup: function () { return stage({ go: function () { lvl(0, 3); lvl(1, 5); lvl(2, 2); give(0, 'hexlvl'); give(0, 'antler'); onTop('imp'); } }); },
       success: function () { return did() && P(1).lvl <= 4; },
       fail: function () { return did() && G.phase !== 'main' && P(1).lvl > 4 ? 'You moved on and Morwen kept her level. Play the curse before you kick.' : false; },
@@ -151,6 +151,7 @@
       if (L.on && G && G.les) { L.n++; if (m && m.act === 'run' && L.run) rollTo(L.run + 4); }
       return ou.apply(this, arguments);
     };
+    var ob = bfMark; bfMark = function () { var r = ob.apply(this, arguments); if (L.on) GXST.place(); return r; };   // a rival seat may just have become the target: the card steps aside
     addEventListener('gxst', function (e) {
       if (e.detail.type === 'close' && L.on) { L.on = 0; window.TUTG = false; UI.pause = false; clearTimeout(window.aiTimer); window.aiTimer = null; if (G && G.les) { G = null; UI.info = true; BF.pick = null; BF.ask = null; try { GXH.hide(); } catch (x) { } render(); } }
     });
@@ -164,12 +165,12 @@
     if (!ready() || typeof refresh !== 'function' || typeof uiAct !== 'function' || typeof aiMove !== 'function') { setTimeout(go, 200); return; }
     hook();
     // phone: the card sits above the table (over the rival seats and the level track), never on the door, your hero or the status line;
-    // in the curse lesson a rival seat is the target, so the card starts under the seats
+    // whenever a rival seat is the target (curse, give away, ask for help) the card starts under the seats
     var slot = function () {
       var st = GXST.state(), bar = document.querySelector('.gx-bar'), mine = document.querySelector('.tbl .mine'), opps = q1('.tbl .opps', '#phopps')();
       if (!document.documentElement.classList.contains('ph') || st.phase === 'picker' || !bar || !mine) return null;
-      var top = (st.id === 'curse' && opps ? opps : bar).getBoundingClientRect().bottom + 2;
-      var score = q1('.arena .sline')();   // in a fight the score must stay in view: the card goes over the header and stops above it
+      var rival = opps && (st.id === 'curse' || G && G.phase === 'charity' || !!opps.querySelector('[data-bfz]')), top = (rival ? opps : bar).getBoundingClientRect().bottom + 2;
+      var score = rival ? null : q1('.arena .sline')();   // in a fight the score must stay in view: the card goes over the header and stops above it
       return { left: 6, top: score ? 4 : top, right: innerWidth - 6, bottom: score ? score.getBoundingClientRect().top - 2 : mine.getBoundingClientRect().top - 2 };
     };
     GXST.init({ game: 'doorkick-dungeon', scenarios: lessons, phoneSlot: slot,

@@ -95,7 +95,10 @@
   // ------------------------------------------------------------ whose turn
   function actor(G) { if (G.phase !== 'play') return -1; if (G.q) return G.q.seat; return G.turn; }
   // ------------------------------------------------------------ legal moves
-  function moves(G) {
+  // G.gate (first game only): 1 = camps and hand, 2 = + the stall, 3 = + ruins, idols, guardians, 4 or none = everything
+  function gated(G, m) { var g = G.gate; if (!g || g >= 4) return true; if (m.t === 'buy') return g >= 2; if (m.t === 'disc' || m.t === 'beat' || m.t === 'idol' || m.t === 'boon') return g >= 3; return m.t !== 'res' && m.t !== 'temple'; }
+  function moves(G) { var all = legalMoves(G); return G.gate && !G.q ? all.filter(function (m) { return gated(G, m); }) : all; }
+  function legalMoves(G) {
     var s = actor(G); if (s < 0) return []; var p = G.p[s], out = [];
     if (G.q) return answers(G, s);
     // free actions

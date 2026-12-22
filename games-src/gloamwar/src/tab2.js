@@ -726,7 +726,7 @@ T2.battle = function () {
 T2.huntTray = function (el, H) {   // the Watch rolls beside the relic: eyes that hit are lit, the corruption it costs below
   var hits = H.rolls.filter(function (v) { return v >= H.need; }).length, dmg = (SIMPLE.hunt && SIMPLE.hunt.dmg) || 0, key = 'h' + G.log.length + H.rolls.join('');
   var row = '<b class="bwho">The Watch <em>' + H.need + (H.need < 6 ? ' or more finds it' : ' finds it') + '</em></b><span class="bdd">' + H.rolls.map(function (v, k) { return T2.pips(v, 'g' + (v >= H.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('');
-  row += '</span>'; var res = '<div class="bres"><span class="bloss d">' + (hits ? 'Found: ' + Math.max(1, dmg) + ' corruption to take' : 'The relic stays hidden') + '</span></div>';
+  row += '</span>'; var res = '<div class="bres"><span class="bloss d">' + (hits ? dmg > 0 ? 'Found: +' + dmg + ' corruption' : 'Found, but no corruption' : 'The relic stays hidden') + '</span></div>';
   el.className = 'on hunt' + (T2.bkey !== key && T2.fx() ? ' fresh' : '');
   el.innerHTML = '<div class="btray' + (T2.tg && T2.tg.wbox ? ' tgt' + (T2.bestTarget === 'wbox' ? ' pulse' : '') : '') + '" id="t2bdice" role="button" tabindex="0" aria-label="The Watch dice"><div class="bdr">' + row + '</div>' + res + '</div>';
   if (T2.bkey !== key) { T2.sfx('rattle'); T2.bkey = key; }
@@ -832,7 +832,7 @@ T2.wireDom = function () {
   var rd = document.getElementById('t2road'); if (rd) tap(rd, function () { if (T2.tg && T2.tg.road) T2.play(T2.tg.road.m); else { T2.sfx('card'); T2.statusZoom(); } });
   var ta = document.getElementById('t2corr'); if (ta) tap(ta, function () { if (T2.tg && T2.tg.taint) T2.play(T2.tg.taint.m); else { T2.sfx('card'); T2.statusZoom(); } });
   var gl = document.getElementById('t2goal'); if (gl) tap(gl, function () { T2.sfx('card'); T2.statusZoom(); });
-  if (mat) mat.querySelectorAll('#t2say').forEach(function (d) { tap(d, function () { if (window.BOOK) BOOK.open(d.getAttribute('data-pg')); else T2.guideZoom(); }); });
+  if (mat && !FG.on()) mat.querySelectorAll('#t2say').forEach(function (d) { tap(d, function () { if (window.BOOK) BOOK.open(d.getAttribute('data-pg')); else T2.guideZoom(); }); });
   var bd = document.getElementById('t2bdice'); if (bd) tap(bd, function () { var tg = T2.tg; if (tg && tg.bdice) { if (tg.bdice.cont) SIMPLE.act('cont'); else T2.play(tg.bdice.m); } else if (tg && tg.wbox) SIMPLE.act('cont'); else T2.shake(bd); });
   bt.querySelectorAll('[data-bt]').forEach(function (d) { tap(d, function () { var o = T2.tg && T2.tg.btok[+d.getAttribute('data-bt')]; if (o) T2.play(o.m); }); });
 };

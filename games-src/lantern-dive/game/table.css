@@ -1,0 +1,120 @@
+/* The crew's wooden table, seen from above. This file owns the table: wood, seats, mat and places, my own strip, the buttons beside my place.
+   Sizes and positions come from tableGeo() in src/ui2.js. The wood runs from the round far end to my own edge of the screen. */
+:root{--wood:#87552f;--brass:#c79a4b;--plate:#3a2112;--cream:#f3e6bf;--planks:repeating-linear-gradient(0deg,rgba(30,12,3,.5) 0 2px,transparent 2px 74px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .22' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .06 0 0 0 0 .02 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23g)'/%3E%3C/svg%3E")}
+#bd>#tbl{position:absolute;z-index:0;left:50%;transform:translateX(-50%);width:calc(var(--tw,100%) + 14px);top:30px;bottom:0;background:var(--planks),var(--wood);border:7px solid var(--brass);border-bottom:0;border-radius:50% 50% 0 0/92px 92px 0 0;box-shadow:0 -6px 22px rgba(0,0,0,.55),inset 0 3px 0 rgba(255,235,190,.35),inset 0 10px 22px rgba(20,8,2,.55)}
+#bd:has(#table.flat)>#tbl,html.ph-short #bd>#tbl{top:0;border-radius:18px 18px 0 0}
+#bd:has(#start:not([hidden]))>#tbl{display:none}
+
+/* the crew along the far edge */
+#opp{position:absolute;inset:0;pointer-events:none}
+#opp>*{pointer-events:auto;position:absolute}
+.seat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:center;cursor:pointer;min-width:0;min-height:44px}
+.seat .av,.me .av{position:relative;flex:0 0 auto;display:block;width:46px;height:46px;border-radius:50%;background:var(--plate);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.av .face{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid var(--plate)}
+.av .face svg{width:100%;height:100%}
+.av .cm{position:absolute;left:-13px;top:-2px;width:25px;height:25px}
+.av .pk{position:absolute;left:-10px;bottom:-2px;width:20px;height:20px;display:block}.av .pk svg,.av .cm svg{width:100%;height:100%}
+.av .pg{position:absolute;left:calc(100% - 8px);top:0;z-index:2}.av .pg .shownw{flex-direction:column}
+.av .pg .spill{border-radius:8px;padding:0 6px;font-weight:800;line-height:1.45;white-space:nowrap;border:1.5px solid #fff}
+.seat .nm,.me .nm{display:block;max-width:100%;padding:0 9px;border-radius:7px;background:var(--plate);color:#fff;font-size:15px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat.act .face,.me.act .face{border-color:#ffd97a}.seat.act .av,.me.act .av{box-shadow:0 0 0 3px #ffd97a,0 3px 8px rgba(0,0,0,.6)}.seat.act .nm,.me.act .nm{background:#ffd97a;color:#2a1800}
+.seat.glow .av,.me.glow .av{animation:seatpick 1.3s ease-in-out infinite}@keyframes seatpick{50%{box-shadow:0 0 0 6px #ffd97a}}
+.seat.pend .face,.me.pend .face{border-style:dashed;border-color:#ffd97a}.seat.rdy .face,.me.rdy .face{border-color:var(--ok)}
+.seat .st{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px}
+.bdg{display:inline-flex;align-items:center}
+.bdg i{display:block;flex:none;box-sizing:border-box;width:13px;height:20px;border-radius:3px;background:repeating-linear-gradient(45deg,#1d5673 0 3px,#17455d 3px 6px);border:1.5px solid #f2ead2;margin-left:-10px;transform-origin:50% 160%}
+.bdg i:first-child{margin-left:0}
+.bdg b{font-size:14px;line-height:1.3;color:#fff;background:var(--plate);border-radius:6px;padding:0 5px;margin-left:2px;z-index:1}
+.bdg.t i{width:22px;height:16px;transform:none;box-shadow:2px 2px 0 #f2ead2,2px 3px 0 1px #17455d}
+.bdg.t b{background:#ffd97a;color:#2a1800}
+.bdg.t.none i{background:none;border:1.5px dashed rgba(255,240,205,.7);box-shadow:none}.bdg.t.none b{background:var(--plate);color:#fff}
+.seat .jobs{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:100%;margin-top:1px}
+.jc{border-color:#4a2c14;box-shadow:0 2px 4px rgba(20,8,2,.45)}
+.seat .jc{width:auto;max-width:100%;min-height:24px;font-size:14px;line-height:1.1;padding:2px 6px 2px 3px;gap:4px;cursor:inherit;overflow:visible}
+.seat .jc .t{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.seat .jc .sm{width:16px;height:16px}
+
+#table.k4 .seat .jc .sm{display:none}#table.k4 .seat .jc{padding-left:6px}#table.k4 .seat .bdg.n i:nth-child(n+3){display:none}#table.k4 .seat .st{gap:5px}
+
+/* the drone's two face-up rows */
+.seat.drone{align-items:stretch;padding:3px 5px 5px;border:2px solid var(--brass);border-radius:12px;background:rgba(40,18,6,.35);cursor:default}
+.seat.drone.act{border-color:#ffd97a;box-shadow:0 0 0 2px #ffd97a}
+.dhead{display:flex;align-items:center;gap:8px;min-height:44px}
+.dseat{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;flex:0 0 auto}
+.dseat .top{display:flex;align-items:center;gap:8px}.drone .av{width:42px;height:42px}
+.dseat .who{display:flex;align-items:center;gap:8px}
+.seat .jobs.dj{flex:1;flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+
+/* the mat and the places on it */
+#tpad{position:absolute;pointer-events:none;z-index:0;border:22px solid transparent;border-image:url(media/ui-trick-pad.webp) 64 fill/22px stretch;filter:drop-shadow(0 6px 10px rgba(20,8,2,.55))}
+#tpad[hidden]{display:none}
+.tslot{position:absolute;transform:translate(-50%,-50%);border-radius:9px;border:2px dashed rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center}
+.tslot:has(.tc){border-color:transparent}
+.tslot.turn{border:3px dashed #ffd24a}
+.tslot .tc{position:absolute;inset:0;border:0;padding:0;background:transparent;margin:0;cursor:default}
+.tslot .tc svg.card{width:100%;height:100%}
+.tslot.winner{box-shadow:0 0 0 4px #ffd24a,0 0 20px 6px rgba(255,216,115,.85)}
+.tslot .pln,.tslot .wtag{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:800 14px/1.25 var(--font);padding:0 8px;border-radius:7px;white-space:nowrap;z-index:3;pointer-events:none;background:var(--cream);color:#231a10}
+.tslot .pln.empty{background:rgba(6,20,40,.85);color:#fff}
+.tslot.turn .pln{background:#ffd97a;color:#2a1800}
+.tslot .wtag{z-index:6;margin-top:7px;padding:1px 10px;background:#ffd97a;color:#2a1800;animation:wtagin .3s ease-out}@keyframes wtagin{from{opacity:0}}
+.wtag i{font-style:normal;margin-left:4px}
+
+/* beside my place: left the colour led and the last trick, right the buttons */
+#lead,#pile{position:absolute;z-index:2;display:flex;align-items:center;justify-content:flex-start;pointer-events:none}
+#lead{visibility:hidden;gap:5px;font-size:15px;font-weight:800;color:#fff;line-height:1.1}
+#lead.on{visibility:visible}#lead span{font-size:15px}#lead span:first-child{flex:0 0 auto}
+#lead.row{justify-content:flex-end}
+#pile>*{pointer-events:auto}#pile.row .pbtn span:last-child{display:none}
+#pile .pbtn{background:var(--plate);border:2px solid var(--brass);color:#fff;border-radius:10px;min-height:44px;padding:0 10px}
+#acts{position:absolute;left:8px;right:8px;bottom:6px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;z-index:6;pointer-events:none}
+#acts .btn{pointer-events:auto;min-height:48px;padding:0 6px;font-size:16px}
+#acts.many .btn{min-width:48px;padding:4px 10px}
+#acts.pocket{gap:4px}#acts.pocket .btn{min-height:44px}
+#tapon{position:absolute;transform:translate(-50%,-50%);z-index:30;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid #fff3cf;background:#ffd97a;color:#2a1800;font:800 15px/1.15 var(--font);cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+
+/* my own edge: my seat, my signal, my jobs, then my hand */
+#mine{flex:0 0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:3px 8px 0;min-height:48px}
+#mine>.me{flex:0 0 auto;display:flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:0;min-height:46px;color:inherit;font:inherit}
+#mine .me .av{width:44px;height:44px}
+#mine .sigst{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:800;color:#fff;white-space:nowrap;background:var(--plate);border-radius:9px;padding:3px 9px 3px 5px}
+#mine .sigst .tok{width:22px;height:22px;flex:0 0 22px}#mine .sigst.used .tok{filter:grayscale(1)}
+#mine .mjobs{flex:1 1 0;display:flex;flex-wrap:wrap;gap:4px;min-width:100px}#mine .mjobs:empty{display:none}
+#mine .mjobs .jc{flex:1 1 auto;width:auto;max-width:100%;min-height:40px;padding:2px 8px 2px 5px;font-size:15px;line-height:1.1}
+#mine .mjobs .jc .t{display:block;white-space:normal;overflow:visible}
+#mine .dnl{width:16px;height:16px;flex:0 0 auto;display:inline-block}
+html.ph-short #mine .sigst .sgt{display:none}html.ph-short #mine .sigst{padding:3px 5px}
+html.ph-short #mine .mjobs .jc{min-height:34px}
+#bd #handz{background:none}
+html.dk #bd #dock{background:none;border-top:0}
+
+/* a phone on its side and very short screens: the crew's names on one line, no arc */
+#table.flat .seat:not(.drone),html.ph-short .seat:not(.drone){display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:6px;row-gap:1px}
+#table.flat .seat:not(.drone) .av,html.ph-short .seat .av{width:38px;height:38px;grid-row:1/3}
+#table.flat .seat .nm,html.ph-short .seat .nm{justify-self:start;font-size:14px;padding:0 6px}
+#table.flat .seat .st,html.ph-short .seat .st{justify-content:flex-start;gap:5px;min-height:20px}
+#table.flat .seat:not(.drone) .jobs,html.ph-short .seat .jobs{grid-column:1/3}
+html.ph-short .seat .bdg.n i:nth-child(n+3),#table.flat .seat .bdg.n i:nth-child(n+3){display:none}
+#bd.side #mine{position:absolute;left:6px;bottom:4px;width:204px;gap:3px 6px;z-index:7;pointer-events:none;padding:0}
+#bd.side #mine>*{pointer-events:auto}#bd.side #mine .mjobs{flex:1 1 100%}
+#bd.side #handz{padding-left:212px}
+
+@media (min-width:1024px){
+  .seat{gap:3px}
+  .seat .av,#mine .me .av{width:68px;height:68px}.av .cm{width:34px;height:34px;left:-20px}.av .pk{width:26px;height:26px;left:-12px}
+  html body .seat .nm,html body .me .nm{font-size:20px;padding:1px 12px}
+  .bdg i{width:17px;height:26px;margin-left:-13px}.bdg.t i{width:30px;height:21px}html body .bdg b{font-size:18px}
+  .seat .st{min-height:32px;gap:14px}
+  .seat .jobs{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}
+  html body .seat .jc,html body #mine .mjobs .jc{font-size:18px;min-height:34px;padding:3px 11px 3px 6px}.seat .jc .sm,#mine .jc .sm{width:22px;height:22px}
+  .tslot .pln,.tslot .wtag{font-size:18px}
+  html body #lead,html body #lead span{font-size:20px}
+  html body #acts.pocket{gap:12px;justify-content:flex-start;padding-left:24px}html body #acts.pocket .btn{min-height:56px;min-width:130px;font-size:20px;padding:4px 22px}
+  html body #bd #acts:not(.many) .btn{min-height:56px;min-width:130px;font-size:20px;padding:4px 22px}html body #bd #acts.many .btn{min-height:56px;min-width:64px;font-size:22px}
+  #tapon{font-size:20px;min-height:56px;padding:0 24px}
+  #pile .pbtn,html body #pile .pbtn span{font-size:18px}#lead,#pile{padding-left:16px}
+  #mine .sigst{font-size:16px}
+  #bd.side #mine{left:calc(50% - var(--tw)/2 + 18px);bottom:20px;width:236px}
+  #bd.side #handz{padding:0 0 0 calc(50% - var(--tw)/2 + 262px);padding-right:calc(50% - var(--tw)/2 + 20px)}
+}
+@media (prefers-reduced-motion:reduce){.seat.glow .av,.me.glow .av,.tslot .wtag{animation:none}}

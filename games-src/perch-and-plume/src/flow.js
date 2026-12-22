@@ -59,7 +59,7 @@ document.addEventListener('click', function (e) {
       UI.sel = UI.sel === i ? null : i; render(); return;
     }
     if (a === 'slot' && UI.sel == null) { toast(slotTip(h, c), 5000, 1); return; }
-    if (a === 'slot' && UI.sel != null) { if (!PP.playInfo(G, UI.view, p.hand[UI.sel], h)) { nope(t, 'Not here'); return; } if (!tutGate({ type: 'tap', what: 'slot', h: h })) return; UI.pend = { i: UI.sel, h: h, k: 0 }; render(); return; }
+    if (a === 'slot' && UI.sel != null) { if (!PP.playInfo(G, UI.view, p.hand[UI.sel], h)) { nope(t, slotWhy(p.hand[UI.sel], h)); return; } if (!tutGate({ type: 'tap', what: 'slot', h: h })) return; UI.pend = { i: UI.sel, h: h, k: 0 }; render(); return; }
     if (a === 'bird') { if (UI.sel != null) nope(t, 'Tap a marked space'); else showCard(p.board[h][c].id, p.board[h][c]); return; }
     if (a === 'tray' && G.tray[i]) { if (UI.sel != null) nope(t, 'Tap a marked space'); else showCard(G.tray[i]); return; }
     return;
@@ -99,6 +99,14 @@ function nope(el, word) {   // a short sideways shake and one word where you tap
   if (!el) return; sfx('tap'); el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); setTimeout(function () { el.classList.remove('nope'); }, 420);
   var r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'nopefx'; d.textContent = word; d.setAttribute('data-volatile', ''); d.setAttribute('role', 'status');
   d.style.left = Math.min(window.innerWidth - 70, Math.max(70, r.left + r.width / 2)) + 'px'; d.style.top = Math.max(56, r.top + 4) + 'px'; document.body.appendChild(d); setTimeout(function () { dropEl(d); }, 1000);
+}
+// why this bird cannot go in this row: the same checks as PP.playInfo, in the same order
+function slotWhy(id, h) {
+  var p = G.pl[UI.view], b = B[id], n = p.board[h].length;
+  if (b.h.indexOf('FGW'[h]) < 0) return 'Lives in the ' + b.h.split('').map(function (x) { return HABW[x].toLowerCase(); }).join(' or ');
+  if (n >= 5) return 'That row is full';
+  var ec = PP.slotCost(n); if (PP.eggsOn(p) < ec) return 'Needs ' + ec + (ec === 1 ? ' egg' : ' eggs') + ' on your birds';
+  return 'Not enough food for this bird';
 }
 // the reason a refused tap gives, by the question that is open now
 function qWhy(Q) { var w = { die: 'Take a food die first', egg: 'Lay the egg on a lit bird', draw: 'Take a bird first', pwTuck: 'Tap a hand card', pwTrade: 'Tap a bird with an egg' }; return w[Q.h] || 'Answer the question first'; }
@@ -297,7 +305,7 @@ function turnBanner(s) {
   var me = isHuman(s), solo = humans().length <= 1, nm = me && solo ? 'Your turn' : G.pl[s].name + "'s turn", cb = G.pl[s].cubes;
   UI.busy = true; UI.show = me || !humans().length && s === UI.view ? null : s; UI.cap = me ? null : nm + ': choosing an action.'; render();
   var fresh = UI.banRound !== G.seed + ':' + G.round; if (me) UI.banRound = G.seed + ':' + G.round;   // the round's goal is said once, when the round starts
-  banner(nm, me ? (fresh ? 'Round ' + (G.round + 1) + ' goal: ' + PP.GOL[G.goals[G.round]].n : cb + (cb === 1 ? ' action' : ' actions') + ' left') : 'Watch the board. Tap for the next step.', me ? 'me' : 'rv', me ? (fresh ? 1800 : 900) : STEP)
+  banner(nm, me ? (fresh ? 'Round ' + (G.round + 1) + ' goal: ' + PP.GOL[G.goals[G.round]].n : cb + (cb === 1 ? ' action' : ' actions') + ' left') : 'Watch the board.', me ? 'me' : 'rv', me ? (fresh ? 1800 : 900) : STEP)
     .then(function () { UI.busy = false; pump(); });
 }
 // the rival's played bird is shown large for a moment, then lands on its mat

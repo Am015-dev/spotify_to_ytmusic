@@ -850,9 +850,7 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 #wht.wht-sl.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(9)) { --cw: 43px; --ch: 60px; }
 #wht.wht-pc .wht-dock > .wht-tray .wht-tok.wht-xtok { max-width: 100%; box-sizing: border-box; }   /* the X-token pill stays inside the right column (its right end was cut by the screen edge at 1912 wide) */
 @media (min-width: 1024px) { html body #wht .wht-tok.wht-xtok small { font-size: 16px !important; } #wht.wht-pc .wht-dock > .wht-tray .wht-tok.wht-xtok { border-radius: 18px; padding: 8px 14px; } }   /* PC: 16px floor beats the shell small-text rule; a rounded box gives the 3-line text its inset */
-/* review r6 "mixed art" (photo, 3D cartoon, oil, engraving in one hand): every card and action picture prints in the same sepia ink as
-   the stand-in plates, on the same paper, so the whole deck reads as one engraved set */
-.wht-cpic img, .wh-cart img, .wht-aart, .wh-cart image, .wh-abody image { filter: grayscale(1) sepia(.9) saturate(.8) contrast(1.22) brightness(.93); }
+/* the card plates are already printed in one brown ink on one paper (all from the same book): no filter */
 .wht-cpic, .wh-cart { background-color: #eadbb8; }
 /* review r6 lesson guide: in a lesson the coach bubble stands next to its target on the table too (it was hidden; a line under the board pointed at blank slots) */
 body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-index: 70; }
@@ -1007,7 +1005,6 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tile b { grid-area: 2 / 1 / 3 / 3; font-size: 14px; line-height: 1.1; } #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tile .wht-tsize { grid-area: 3 / 1 / 4 / 3; font-size: 14px; font-weight: 600; }
 #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray:has(.wht-turnpill, .wht-choicecard, .wht-tile) { flex: 0 0 100%; min-width: 0; box-sizing: border-box; }
 #wht.wht-pc:not(.wht-sl) .wht-dock:has(.wht-turnpill) > .wht-purse { display: none; }
-#wht.wht-pc .wht-pillart { display: none; }   /* the rival's own card row shows the card, ringed */
 #wht.wht-pc .wht-pilltx span { font-size: 16px; }
 #wht.wht-pc:not(.wht-sl) .wht-turnpill { min-height: 120px; }
 #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok.wht-choicecard { flex: 0 0 100%; max-width: none; min-width: 0; min-height: 44px; flex-direction: row; flex-wrap: wrap; column-gap: 5px; row-gap: 0; padding: 3px 6px; border-radius: 10px; font-size: 15px !important; line-height: 1.15; }
@@ -1068,4 +1065,41 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 /* the rival waits for a tap: the way past it is a quiet button under its card */
 #wht .wht-skipme { display: block; margin: 4px auto 0; min-height: 44px; padding: 4px 18px; border: 0; border-radius: 14px; background: rgba(43, 26, 8, .55); color: #fbf1d8; font: 700 15px system-ui, sans-serif; box-shadow: inset 0 0 0 2px #d8c38e; }
 /* one art style: the title scene and the rival's card take the same engraved tint as the cards */
-#wh-title .wh-thero, #wht .wht-pillart { filter: grayscale(1) sepia(.9) saturate(.8) contrast(1.22) brightness(.93); }
+#wh-title .wh-thero { filter: grayscale(1) sepia(.9) saturate(.8) contrast(1.22) brightness(.93); }
+
+/* ---------------------------------------------------------------- whose zoo is this: a name ribbon and a border in the seat's colour on every board (your meadow is green, a rival's is not) */
+.wht-owner { flex: 0 0 auto; padding: 3px 12px 4px; border-radius: 6px; background: var(--sc); color: #fff; font-size: 16px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+#wht .wht-boardwrap.wht-big { border: 4px solid #2f66ab; }
+#wht .wht-rival.wht-big { border: 5px solid var(--sc); background: color-mix(in srgb, var(--sc) 26%, #ecd7b8); box-shadow: 0 14px 26px rgba(0, 0, 0, .55); }
+#wht.wht-solo .wht-boardwrap.wht-big { border: 0; }
+#wht.wht-ph .wht-ptop:has(.wht-owner) .wht-stlab { flex: 0 0 auto; width: auto; }   /* phone: ribbon, word and track share one row */
+#wht.wht-ph .wht-owner { font-size: 14px; padding: 2px 8px; }
+/* laptop: your zoo stays in the middle, every rival's zoo lies large on the left and plays there */
+#wht.wht-pc:not(.wht-sl) { grid-template-columns: clamp(250px, 28vw, 580px) minmax(0, 1fr) clamp(196px, 15.5vw, 300px) !important; }
+#wht.wht-pc.wht-evon:not(.wht-sl) { grid-template-columns: clamp(220px, 24vw, 480px) minmax(0, 1fr) clamp(264px, 24vw, 320px) !important; }
+#wht.wht-pc:not(.wht-sl) .wht-seat { max-height: 520px; border: 4px solid var(--sc); background: color-mix(in srgb, var(--sc) 22%, #ecd7b8); }
+#wht.wht-pc:not(.wht-sl) .wht-seat.wht-seatme { flex: 0 0 auto; grid-template-rows: auto; grid-template-areas: "nm tk"; cursor: default; }
+#wht.wht-pc:not(.wht-sl) .wht-seat.wht-on { transform: none; box-shadow: 0 5px 0 #8f7444; }
+#wht.wht-pc:not(.wht-sl) .wht-seatnm b { padding: 2px 12px 3px; border-radius: 6px; background: var(--sc); color: #fff; font-size: 16px; }
+#wht.wht-pc:not(.wht-sl) .wht-seatnm .wht-seatmk { display: none; }
+#wht.wht-pc:not(.wht-sl) .wht-seat.wht-acting { box-shadow: 0 0 0 5px #ffd75a, 0 12px 22px rgba(0, 0, 0, .55); }
+/* laptop: the one instruction stands right above the action cards, in a box of fixed height */
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-mat { flex: 0 0 auto; margin: 0; }
+#wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { height: 76px; min-height: 76px !important; padding: 6px 8px !important; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px !important; line-height: 1.2; }
+#wht.wht-pc:not(.wht-sl) .wht-pillart { display: block; }   /* the card the rival plays, shown big beside its sentence */
+/* phone, the rival's turn: its board keeps one size through every step; 'Skip to my turn' lies under the card, on one line */
+#wht.wht-ph.wht-wait:has(.wht-turnpill) { --dockR: 230px !important; }
+#wht.wht-ph.wht-short.wht-wait:has(.wht-turnpill) { --dockR: 200px !important; }
+#wht.wht-ph .wht-tray:has(.wht-turnpill) { flex-wrap: wrap; justify-content: center; gap: 6px; }
+#wht.wht-ph .wht-turnpill { flex: 0 0 100%; }
+#wht.wht-ph .wht-skipme { margin: 0; white-space: nowrap; }
+/* a plate keeps its head in view when the card shows only a strip of it */
+.wht-cpic img, .wh-cart img { object-position: 50% 30%; }
+/* small laptop (1366x768): the instruction, the card rows and the pens share the right column without a scroll */
+@media (max-height: 899px) {
+  #wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { height: 62px; min-height: 62px !important; font-size: 16px !important; padding: 0 4px !important; }
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) { gap: 4px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-slot { flex-basis: 34px; height: 34px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile) .wht-purse { min-height: 40px; }
+  #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tile { min-height: 70px; padding: 2px 4px; }
+}
