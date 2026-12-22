@@ -115,7 +115,7 @@ function popKC(n){const use=kcMoves(n);const k=TB.kingdomInfo(n);let who='';for(
 function heraldChips(l){const o=G.pl.filter(p=>p.herald===l);return o.length?o.map(p=>'<span class="hchip" style="--fc:'+fcol(p.seat)+'">'+esc(shortName(p.seat))+'</span>').join(' '):'<em>none yet</em>'}
 function popLoc(l){const s=vs();const L=DD.LOCS[l],V=UI.V;const q=G.q;let h='';
   h+='<p class="lc-r">'+esc(REG[l>>1])+' · reward <b>+'+L[2]+' Influence</b></p>';
-  h+='<p class="lc-x">'+(L[3]?gloss(shortT(L[3])):'Plain Influence only')+'</p>';
+  h+='<p class="lc-x">'+(L[3]&&!taught(['govern','lore','favour'][l]||'kc')?'Its extra gift comes with '+(l===2?'Tactics and Favour':'Autumn')+'.':L[3]?gloss(shortT(L[3])):'Plain Influence only')+'</p>';
   h+='<p class="lc-h"><b>Heralds here:</b> '+heraldChips(l)+'</p>';
   const mk=V.pl.map((p,i)=>p.mk[l]?esc(shortName(i))+' '+p.mk[l]:'').filter(Boolean);if(mk.length)h+='<p class="lc-h"><b>Whisper markers:</b> '+mk.join(', ')+'</p>';
   if(V.loc[l].kc.length)h+='<p class="lc-h"><b>Kingdom Cards here:</b> '+V.loc[l].kc.map(k=>esc(TB.kingdomInfo(k.n).name)+' ('+esc(nameOf(k.o))+')').join(', ')+'</p>';
@@ -154,7 +154,7 @@ function popKingdom(){const V=UI.V;let h='';
 // ---------------------------------------------------------------- the one card (events, pass the device, coach tips, game over)
 function shouldShowEvent(ev){if(ev.t==='clash')return true;if(ev.t==='bids')return true;if(ev.t==='summary')return true;if(ev.t==='news')return wantNews();return false}
 function showEvent(ev){if(ev.t==='news'){showNews(ev);return}UI.card={kind:'event',ev};if(ev.t==='clash'){UI.noAnim=true}}
-function showOver(){if(UI.cfg&&UI.cfg.tutorial)return;try{if(!UI.camp&&UI.mode==='me')localStorage.setItem('tb_fin','1')}catch(e){}if(UI.card&&UI.card.kind==='over')return;UI.card={kind:'over'};clearSave();if(typeof campOver==='function')campOver()}
+function showOver(){if(UI.cfg&&UI.cfg.tutorial)return;try{if(!UI.camp&&UI.mode==='me')localStorage.setItem('tb_fin','1')}catch(e){}if(UI.card&&UI.card.kind==='over')return;if(UI.cfg&&UI.cfg.first)firstDone();UI.card={kind:'over'};clearSave();if(typeof campOver==='function')campOver()}
 const TIPS={bid:['Bids','Every round starts with a secret bid. The highest bid picks a Kingdom Card first. The card you bid then sits under it and cannot fight.'],
   herald:['Heralds','Your Herald is public. Win a region and claim the location where your Herald stands. You gain +1 Influence and take 1 from every rival Herald there.'],
   place:['Hidden cards','You hide one card at each of the three regions. Put big cards where the prize matters and cheap ones elsewhere.'],

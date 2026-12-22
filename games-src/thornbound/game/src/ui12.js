@@ -4,7 +4,7 @@
 // Each step spotlights one thing; only that thing answers; the step moves on only when the game reports that exact action (GXT.act).
 const TUT_GAME='thornbound';
 const tutOn=()=>typeof GXT!=='undefined'&&GXT.active()&&!!(UI.cfg&&UI.cfg.tutorial);
-const tutBtn=cls=>typeof GXT==='undefined'?'':GXT.menuHTML({game:TUT_GAME,first:firstTime(),cls:cls,launch:tutStart});
+const tutBtn=cls=>typeof GXT==='undefined'?'':GXT.menuHTML({game:TUT_GAME,first:false,cls:cls,launch:tutStart});
 // ---------------------------------------------------------------- the script: which card, which region (hand ids are fixed by the seed; names are checked)
 const tutHand=()=>G.pl[0].hand.slice();
 const tutHeir=()=>tutHand().find(id=>cinfo(id).archetype==='heir');
@@ -152,7 +152,10 @@ function tutHold(c){if(typeof GXT==='undefined'||!GXT.active())return false;cons
 function storyOpen(){if(typeof GXC==='undefined')return;
   GXC.open()}
 // Learn to play = the spotlight steps above on a staged one-round game; it ends by handing over a real (guided, 5-round) game. UI.cfg.coachTut=true brings back the old coached game.
-function tutStart(o){if(typeof GXST!=='undefined'&&!NET.on){try{GX.close()}catch(e){}try{GXT.markDone(TUT_GAME)}catch(e){}GXST.picker();return}   // the tutorial is the scenario lessons (lessons.js)
+document.addEventListener('gxst',e=>{try{const n=e.detail&&e.detail.type==='win'&&Object.keys(GXST.state().best).length;if(n&&n>=GXST.state().count)GXT.markDone(TUT_GAME)}catch(x){}});
+// an older version wrote "Done" when the list was only opened: take that back unless every lesson was won
+setTimeout(()=>{try{const L=GXST.state();if(L&&GXT.isDone(TUT_GAME)&&Object.keys(L.best).length<L.count){GXT.reset(TUT_GAME);renderStart()}}catch(e){}},900);
+function tutStart(o){if(typeof GXST!=='undefined'&&!NET.on){try{GX.close()}catch(e){}GXST.picker();return}   // the tutorial is the scenario lessons (lessons.js); it is done when every lesson was won (below)
   if(typeof GXT==='undefined'||window.TB_COACH_TUT){if(window.tbCoachStart)window.tbCoachStart(o);return}
   const pro=!!(o&&o.prologue);
   GXT.start({game:TUT_GAME,steps:tutSteps().map(st=>{const oe=st.onEnter;st.onEnter=function(){if(oe)oe.apply(this,arguments);try{if(window.tbStripPaint)window.tbStripPaint()}catch(e){}};return st}),endTitle:'You know the rules',endText:'Bid, steal, Herald, hide, fight, ties, Autumn, Lore. Now play for real.',
