@@ -47,7 +47,7 @@ TB.field = function (W, H, hy, B, right) {   // right: the defenders stand on th
     var box = function (z) { return '<g transform="translate(' + f1(wx) + ',0) ' + mir + '">' + z + '</g>'; }; h += box(c) + (B.siege || B.shut ? '' : box(front)); front = B.siege || B.shut ? box(front) : ''; }
   for (i = 0; i < 7; i++) h += '<path class="bbd" style="animation-delay:-' + i * 3 + 's" d="M' + f1(W * (.3 + R() * .4)) + ',' + f1(hy * (.3 + R() * .4)) + 'q5,-6 9,0q5,-6 9,0" fill="none" stroke="' + (dark ? '#1b0f18' : '#3a4650') + '" stroke-width="2.2"/>';
   h += '<rect width="' + W + '" height="' + H + '" fill="url(#bgN)"/>';
-  return { back: h, front: front, top: wt, x: wx, w: ww, u: u };
+  var out = { back: h, front: front, top: wt, x: wx, w: ww, u: u }; return window.PC && PC.scenery ? PC.scenery(out, W, H, hy, B) : out;
 };
 // ---------------------------------------------------------------- a battle of mine: the two armies stand face to face on the ground where they fight.
 // My dice lie in my hand and my throw is the order: it attacks, stands, presses on or storms again. T2.bs is the battle on the table (figures, the card I laid down).
@@ -84,7 +84,7 @@ T2.bplace = function (S, W, H, hy, L) {   // ranks on the ground; a garrison sta
 T2.bpc = function (p) { return Math.max(1, Math.min(99, Math.round(p * 100))); };
 T2.bcost = function (x) { x = Math.round(x); return x ? 'costs you about ' + x : 'costs almost nothing'; };
 T2.scene = function (el, B0, R) {
-  var me = T2.me(), pk = window.PH && PH.pick && PH.pick.o.pre, S = T2.bs, B = window.PH && PH.on ? B0 || pk || T2.sceneB(null, R) || S && S.threw && S.B : null; if (!B || B.as !== me && B.ds !== me || !DIR.on()) { T2.bs = null; el._bk = ''; return false; }
+  var me = T2.me(), pk = window.PH && PH.pick && PH.pick.o.pre, S = T2.bs, B = window.PH && PH.on ? B0 || pk || T2.sceneB(null, R) || S && S.threw && S.B : null; if (!B || B.as !== me && B.ds !== me || !DIR.on()) { if (window.PC && PC.fight) PC.fight(null); T2.bs = null; el._bk = ''; return false; }
   var foe = other(me), att = B.as === me, hold = R && R.hold, ask = !hold && T2.myTurn() && !SIMPLE.pending && !DIR.cur && B0 && !(S && S.threw && T2.auto()), open = ask || pk || hold, L = hold || pk ? null : R ? R.B : B0 && B0.last && B0.round > 0 ? B0.last : null, r = REG[B.to], v = VP[r.set] || 0, own = controller(G, B.to), inn = inAt(G, B.to);
   B.shut = B.stage === 'advance' && !!inn && armySide(inn) === B.ds; var ar = bArmies(G, B); if (B.shut) ar = { att: ar.att, def: inn }; var mine = att ? ar.att : ar.def, his = att ? ar.def : ar.att, wide = innerWidth > 899;
   if (!S || S.to !== B.to || pk && S.pk !== pk) S = T2.bs = { to: B.to, pk: pk, me: T2.bfigs(me, mine, bChars(G, B, me)), he: T2.bfigs(foe, his, bChars(G, B, foe)), lost: [0, 0] };
@@ -136,6 +136,7 @@ T2.scene = function (el, B0, R) {
   el.querySelectorAll('[data-bc]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); if (DIR.busy()) return; S.card = b.getAttribute('data-bc'); T2.sfx('card'); render(); }; });
   q('.blaid.me').onclick = open && S.card ? function (e) { e.stopPropagation(); S.card = null; T2.sfx('knock'); render(); } : null;   // take it back into the hand
   if (!el._bs) { el._bs = 1; ['pointerdown', 'pointerup', 'click', 'touchstart'].forEach(function (k) { el.addEventListener(k, function (e) { if (el.querySelector('.bscene')) e.stopPropagation(); }); }); }
+  if (window.PC && PC.fight) PC.fight(el, S);   // ?look=paper: figures of card, the comic page (paper-battle.js)
   T2.bkey = 'scene'; return true;
 };
 T2.BPRICE = {   // every other answer: what it is, and what it costs or saves
@@ -146,6 +147,7 @@ T2.BPRICE = {   // every other answer: what it is, and what it costs or saves
 };
 T2.bhand = function (side, n) {   // my open hand with the dice of this throw in it
   var c = side === 'D' ? ['#2f5fae', '#d9b38c', '#1f4f9a'] : ['#5a1518', '#3a3330', '#8e1b1b'], h = '<svg viewBox="0 0 260 120" aria-hidden="true"><path d="M84,58V26q0,-12 12,-12t12,12V16q0,-12 12,-12t12,12V18q0,-12 12,-12t12,12V28q0,-11 11,-11t11,11V64Q206,88 178,100Q170,110 166,120H96Q78,104 70,86Q40,70 26,48Q22,36 32,34Q42,34 56,52L74,62Q84,66 84,58Z" fill="' + c[1] + '" stroke="#1b130c" stroke-width="4" stroke-linejoin="round"/><path d="M80,76Q130,98 176,74M108,26V56M132,16V54M156,18V56" fill="none" stroke="#1b130c" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M88,104H176L184,122H80Z" fill="' + c[0] + '" stroke="#1b130c" stroke-width="4"/><path d="M90,110H176" stroke="#ffd76a" stroke-width="4"/></svg>', i;
+  if (window.PC && PC.palm) h = PC.palm(side);
   for (i = 0; i < n; i++) h += '<i class="bhd" style="--i:' + (i - (n - 1) / 2) + ';--r:' + ((i * 37) % 30 - 15) + 'deg">' + T2.pips([5, 3, 6, 2, 4][i], side === 'D' ? 'd' : 'g') + '</i>'; return '<span class="bhand">' + h + '</span>';
 };
 T2.bbeat = function (k) {   // 1 my dice fly out of my hand, 2 his come from his side

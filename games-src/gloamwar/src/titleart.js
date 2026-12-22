@@ -39,6 +39,7 @@ var GWART = (function () {
     return s;
   }
   return { paint: function (el) {
+    if (window.PC && PC.backdrop) { if (el) PC.backdrop(el); return; }   // ?look=paper (paper-page.js)
     if (!el || el.querySelector('.gwart')) return; var d = document.createElement('div'); d.className = 'gwart'; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">' + svg() + '</svg>'; el.insertBefore(d, el.firstChild); } };
 })();
