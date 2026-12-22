@@ -34,6 +34,11 @@ function fitStrip(n, W, H, baseW) {
   return { cw, ch, rows: Math.ceil(n / per), per, step: st };
 }
 // the hand and my city can be tucked into one thin bar (tap to raise them again); they stay up whenever a card of mine is a target
+// a played card leaves its place empty while its questions are answered: the others lie still until the turn is over or cards are drawn
+function handPlaces(p) {
+  const S = UI.places, k = G.turn + ':' + p.seat; if (S && S.k === k && p.hand.length && p.hand.every(id => S.ids.includes(id))) return S.ids;
+  UI.places = { k, ids: p.hand.slice() }; return UI.places.ids;
+}
 function handHidden() {
   if (!UI.handHide || !G || G.phase === 'over' || (UI.cfg && UI.cfg.tutorial) || document.documentElement.classList.contains('ph-l')) return false;
   if (innerWidth >= innerHeight) return false;
@@ -812,7 +817,7 @@ function pvRender() {
   }
   city.appendChild(h('div.pv-drop', 'Drop here to build'));
   // ---- my hand: a fan at the bottom; drag a card up to build it, or tap it
-  const hand = v >= 0 ? G.players[v].hand : [], nH = hand.length;
+  const held = v >= 0 ? G.players[v].hand : [], hand = v >= 0 ? handPlaces(G.players[v]) : [], nH = hand.length;
   const hs = h('div.strip.hand.hscroll'); col.appendChild(hs);
   // whole cards side by side, never overlapping (every name readable); more than fit -> the row scrolls sideways
   // phone: when not all fit, a whole number k of cards fills the row exactly (no card half off the edge); the row snaps card by card
@@ -822,14 +827,15 @@ function pvRender() {
   const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? HW : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) : Math.round(cw * 1.22);
   if (mini) ch = 48;
   if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : 30)) + 'px';
-  if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', nH + '/8 ' + (mini ? '▴' : '▾'))));
+  if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', held.length + '/8 ' + (mini ? '▴' : '▾'))));
     hs.lastChild.addEventListener('click', e => { e.stopPropagation(); UI.handOpen = mini ? G.logN : 0; renderBoard(); }); }
   else if (room) hs.classList.add('mini');   // a lesson: name cards only, all in one row (hold one to read it)
-  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + nH + '/8' + (fits ? '' : ' ›') : ''));
+  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/8' + (fits ? '' : ' ›') : ''));
   if (hs.lastChild) { const sc = hs.querySelector('.scount'); const keep = () => { if (sc) sc.style.transform = 'translateX(' + hs.scrollLeft + 'px)'; }; hs.addEventListener('scroll', keep, { passive: true }); requestAnimationFrame(keep); }   // the Hand label stays put while the cards scroll
   const x0 = hx || (fits ? Math.max(4, (W - nH * (cw + gapH) + gapH) / 2) : 8);
   const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : fits ? W - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
   hand.forEach((id, i) => {
+    if (!held.includes(id)) return;
     const tg = 'p:hand:' + id, off = i - (nH - 1) / 2;
     const b = h('button.sc.hc', { 'data-zoom': 'card:' + id, 'data-id': id, type: 'button', 'aria-label': cname(id) + ' (in hand)' }, pvFace(id, { small: true }));
     b.style.cssText = short ? `left:0;top:${20 + i * (ch + gapH)}px;width:${cw}px;height:${ch}px;--dy:0px;z-index:${i + 2}` : `left:${x0 + i * (cw + gapH)}px;width:${cw}px;height:${ch}px;--dy:${fits && tall && !mini && !tiny ? Math.round(off * off * 1.6) : 0}px;z-index:${i + 2}`;
