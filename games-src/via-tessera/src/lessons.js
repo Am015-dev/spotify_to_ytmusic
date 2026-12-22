@@ -23,6 +23,7 @@
     // phones: the lesson starts as a one-line chip (goal + tap to open) so the card never covers the map, the trade sheet or Undo/Trade
     addEventListener('gxst', function (e) {
       var t = e.detail && e.detail.type;
+      if (t === 'start' || t === 'retry') $('#start').hidden = true;
       if (innerWidth < 600 && (t === 'start' || t === 'retry')) setTimeout(function () { var b = document.querySelector('.gxst-card .gxst-ib[aria-label="Minimise"]'); if (b) b.click(); }, 0);
     });
     var seen = '';
@@ -37,7 +38,7 @@
       var t = document.querySelector(st[0]); if (!t || t.contains(e.target) || e.target.contains(t)) return;
       setTimeout(function () { banner(s.no + ' ' + st[1], t); }, 0);
     }, true);
-    addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'win' || t === 'fail') { closeSheet(); hideNote(); showFinger(null); } });
+    addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'win' || t === 'fail') { closeSheet(); hideNote(); showFinger(null); if (t === 'win') { say(''); acts([]); } } });
     // ?lesson=<id>: start that lesson directly (after the page has loaded, so the title screen does not cover it)
     var m = /[?&]lesson=([^&#]+)/.exec(location.search);
     if (m) {

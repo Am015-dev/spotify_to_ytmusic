@@ -1,4 +1,5 @@
 // Onyx Atelier UI: title, board, jewel pyramid, player strips, card sheet, rival turns, hints, patrons, result, rules. (FLAG: none)
+window.GX_WIDE = false;   // Onyx has its own wide layout; the shared zoom pushed my mat off screen for ~1.5 s
 var UI = (function () {
   var E = OE, A = OAI, $ = function (s) { return document.querySelector(s); };
   function an(n) { return (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n; }
@@ -154,7 +155,7 @@ var UI = (function () {
       if (q) { s = q.h === 'wild' ? 'Tap a colour to match' : q.h === 'tok' ? 'Take one more ' + NAME[q.c] : q.h === 'steal' ? "Tap a rival's gem to take" : q.h === 'royal' ? 'Choose a patron' : 'Tap your gems to return ' + q.n; t = t || (q.h === 'disc' ? 'You may hold 10 at most' : q.h === 'steal' ? 'It is the row at the top' : ''); }
       else if (U.mode === 'fav') { s = 'Favour: tap any gem'; t = 'It is yours, and you still get your turn'; }
       else if (U.mode === 'res') { s = 'Gold: tap a jewel to keep'; t = 'You buy it later'; }
-      else if (U.sel.length) { s = U.sel.length < 3 ? 'Add a ringed gem, or Take' : 'Tap Take'; t = gems(U.sel.map(function (c) { return g.board[c]; })); }
+      else if (U.sel.length) { s = U.sel.length < 3 ? 'Add a ringed gem, or Take' : 'Tap Take'; t = U.why || gems(U.sel.map(function (c) { return g.board[c]; })); }
       else if (onlyRefill()) s = 'No moves: refill the tray';
       else { s = 'Your turn: take gems or buy'; t = t || 'Up to 3 gems in a line'; }
     }
@@ -260,7 +261,7 @@ var UI = (function () {
       card: m.t === 'buy' || m.t === 'reserve' ? (m.res !== undefined ? (p ? q('#rival .resb') : $('#resbtn')) : m.deck ? q('.card.back[data-deck="' + m.l + '"]') : q('.card[data-l="' + m.l + '"][data-i="' + m.i + '"]')) : null };
     x.cardR = rectOf(x.card); x.cellR = x.cells.map(rectOf);
     var ev = E.performMove(g, m), id = ++playId; U.actor = undefined;
-    U.sel = []; U.mode = null; U.resGold = null; if (p === 0) U.recap = null;
+    U.sel = []; U.why = null; U.mode = null; U.resGold = null; if (p === 0) U.recap = null;
     if (instant()) { U.say = U.sub = null; U.look = null; render(); U.anim = Promise.resolve(); }
     else { U.anim = show(m, ev, p, x, function () { return id !== playId; }); U.anim.catch(function () { render(); }); }
     save();
@@ -578,19 +579,21 @@ var UI = (function () {
       return;
     }
     if (t.dataset.fav) { if (U.tut && U.tut.noFav) return; U.sel = []; U.resGold = null; U.mode = U.mode === 'fav' ? null : 'fav'; SND.tap(); render(); return; }
-    if (t.id === 'clearbtn') { U.sel = []; U.mode = null; U.resGold = null; render(); return; }
+    if (t.id === 'clearbtn') { U.why = null; U.sel = []; U.mode = null; U.resGold = null; render(); return; }
     if (t.id === 'takebtn') { var run = runFor(U.sel); if (run) act({ t: 'take', cells: run.slice() }); return; }
     if (t.id === 'refillbtn') { if (U.tut && U.tut.allow && !U.tut.allow({ t: 'refill' })) return; return act({ t: 'refill' }); }
     if (t.dataset.cell !== undefined) {
       var s = +t.dataset.cell, tk = g.board[s]; if (!tk) return;
       if (q) { if (q.h === 'tok') act({ t: 'tok', cell: s }); return; }
       if (U.mode === 'fav') { if (tk !== 'o') act({ t: 'fav', cell: s }); return; }
+      if (U.sel.length && U.sel.indexOf(s) < 0 && !cellGlow(s)) { SND.bad(); U.why = tk === 'o' ? 'Gold is never in a line. Cancel to keep a jewel' : U.sel.length > 2 ? '3 is the most. Tap one to drop it' : 'Not in one straight line. Cancel to restart'; status(); return; }
+      U.why = null;
       if (tk === 'o') { if (!canReserve()) { SND.bad(); return; } U.sel = []; if (U.mode === 'res' && U.resGold === s) { U.mode = null; U.resGold = null; } else { U.mode = 'res'; U.resGold = s; } SND.tap(); render(); return; }
       if (U.mode === 'res') { U.mode = null; U.resGold = null; }
       var k = U.sel.indexOf(s);
       if (k >= 0) { U.sel.splice(k, 1); if (U.sel.length && !runFor(U.sel)) U.sel = []; }
       else if (cellGlow(s)) U.sel.push(s);
-      else if (runFor([s])) U.sel = [s];
+      else if (runFor([s])) U.sel = [s];   // nothing chosen yet
       else { SND.bad(); U.recap = NAME[tk] + ' cannot be taken now'; status(); return; }
       SND.tap(); buzz(8); render();
     }
@@ -619,13 +622,14 @@ var UI = (function () {
     var t = $('#title'), sv = LS('oa_save'), seen = LS('oa_seen');
     t.innerHTML = '<div class="hero"><h1>Onyx<br>Atelier</h1><div class="sub">A jeweller\'s duel for two</div><div class="still" aria-hidden="true">' + [12, 58, 41].map(function (id) { return '<div class="' + cardCls(id) + '">' + cardHtml(id) + '</div>'; }).join('') + '<div class="gems">' + ['w', 'u', 'g', 'r', 'k', 'p', 'o'].map(function (k) { return OART.gm(k); }).join('') + '</div></div></div><div class="menu">' +
       (sv ? '<button class="btn pri" data-t="cont">Continue</button>' : '') +
-      '<button class="btn' + (sv ? '' : ' pri') + '" data-t="play">' + (seen ? 'Play' : 'Play<small>First game teaches you</small>') + '</button>' +
+      (seen || sv ? '' : '<button class="btn pri" data-t="learn">Learn to play<small>New here? Start with this</small></button>') +
+      '<button class="btn' + (sv || !seen ? '' : ' pri') + '" data-t="play">Play</button>' +
       '<div class="seg" role="group" aria-label="Rival strength">' + ['easy', 'normal', 'hard'].map(function (l) { return '<button class="btn" data-lv="' + l + '" aria-pressed="' + (U.level === l) + '">' + l[0].toUpperCase() + l.slice(1) + '</button>'; }).join('') + '</div>' +
-      (window.OST ? '<button class="btn" data-t="story">Story</button>' : '') + '<div class="two"><button class="btn" data-t="learn">Learn to play</button><button class="btn" data-t="rules">Rules</button></div></div>';
+      (window.OST ? '<button class="btn" data-t="story">Story</button>' : '') + '<div class="two">' + (seen || sv ? '<button class="btn" data-t="learn">Learn to play</button>' : '') + '<button class="btn" data-t="rules">Rules</button></div></div>';
     t.hidden = false;
     t.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.lv) { U.level = b.dataset.lv; LS('oa_level', U.level); [].forEach.call(t.querySelectorAll('[data-lv]'), function (x) { x.setAttribute('aria-pressed', x === b); }); return; }
-      var a = b.dataset.t; if (a === 'cont') resume(); else if (a === 'play') { if (!seen) startTut(); else newGame(U.level); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'story' && window.OST) OST.open(); };
+      var a = b.dataset.t; if (a === 'cont') resume(); else if (a === 'play') newGame(U.level); else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'story' && window.OST) OST.open(); };
   }
   function boot() {
     OART.mount(); U.level = LS('oa_level') || 'easy'; U.snd = LS('oa_snd') !== '0';
