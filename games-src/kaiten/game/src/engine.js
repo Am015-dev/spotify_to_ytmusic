@@ -11,9 +11,11 @@
 'use strict';
 const KK = g.KK = g.KK || {};
 const DATA = KK.DATA || (typeof require === 'function' ? require('./data.js') : null);
-const TYPES = DATA.types, TIDX = {}, CARD_KEY = [];
+const TYPES = DATA.types.concat(DATA.x1), TIDX = {}, CARD_KEY = [];
 TYPES.forEach((t, i) => { TIDX[t.id] = i; for (let k = 0; k < t.copies; k++) CARD_KEY.push(t.id); });
-const NCARDS = CARD_KEY.length; // 108
+const NALL = CARD_KEY.length, NCARDS = NALL - DATA.x1.copies; // 108 in the base box; ids 108..111 are the x1 bowls
+const deckSize = G => G.soy ? NALL : NCARDS;
+const COLOUR = DATA.colour;
 const T = {}; TYPES.forEach(t => { T[t.id] = t; });
 const key = id => CARD_KEY[id];
 const cname = id => T[CARD_KEY[id]].name;
@@ -22,7 +24,7 @@ const ICONS = { roll1: 1, roll2: 2, roll3: 3 };
 // house rules: the printed values are the defaults; the texts are rewritten from the printed ones
 const DEF = { makiFirst: DATA.makiFirst, makiSecond: DATA.makiSecond, puddingMost: DATA.puddingMost, puddingFewest: DATA.puddingFewest, sun: NIGIRI.egg };
 const TX0 = {}; ['roll1', 'roll2', 'roll3', 'egg', 'pudding'].forEach(k => { TX0[k] = TYPES.find(t => t.id === k).text; });
-const CATS = ['maki', 'tempura', 'sashimi', 'dumpling', 'nigiri', 'wasabi'];
+const CATS = ['maki', 'tempura', 'sashimi', 'dumpling', 'nigiri', 'wasabi', 'soy'];
 const NAMES = ['Ann', 'Bo', 'Cy', 'Di', 'Ed'];
 
 // ---------- rng ----------
@@ -58,11 +60,13 @@ function puddingPoints(counts, np) {
   if ((np === undefined ? n : np) > 2) { const loss = Math.floor(DATA.puddingFewest / low.length); for (const i of low) out[i] -= loss; }
   return out;
 }
+// how many people play: the third table has nobody at it
+const diners = G => G.dummy ? 2 : G.np;
 const dumplingPts = n => DATA.dumplingPts[Math.min(n, 5)];
 function tableCounts(table) {
-  const c = { tempura: 0, sashimi: 0, dumpling: 0, icons: 0, nigiri: 0, wasabiBonus: 0, wasabiUnused: 0, pudding: 0, chop: 0, wasabi: 0 };
-  const used = new Set();
-  for (const e of table) { if (NIGIRI[key(e.id)] && e.w >= 0) used.add(e.w); }
+  const c = { tempura: 0, sashimi: 0, dumpling: 0, icons: 0, nigiri: 0, wasabiBonus: 0, wasabiUnused: 0, pudding: 0, chop: 0, wasabi: 0, soy: 0, colours: 0 };
+  const used = new Set(), cols = new Set();
+  for (const e of table) { cols.add(COLOUR[key(e.id)]); if (key(e.id) === 'soy') c.soy++; if (NIGIRI[key(e.id)] && e.w >= 0) used.add(e.w); }
   for (const e of table) {
     const k = key(e.id);
     if (k === 'tempura') c.tempura++; else if (k === 'sashimi') c.sashimi++; else if (k === 'dumpling') c.dumpling++;
@@ -71,15 +75,18 @@ function tableCounts(table) {
     else if (k === 'wasabi') { c.wasabi++; if (!used.has(e.id)) c.wasabiUnused++; }
     else if (k === 'pudding') c.pudding++; else if (k === 'chop') c.chop++;
   }
+  c.colours = cols.size;
   return c;
 }
 // round scores for every seat from the tables
 function roundScores(G) {
   const cs = G.players.map(p => tableCounts(p.table));
   const mk = makiPoints(cs.map(c => c.icons));
+  const most = Math.max(...cs.map(c => c.colours));   // x1: the bowls compare every counter, with or without a bowl
   return cs.map((c, i) => {
-    const o = { maki: mk[i], tempura: Math.floor(c.tempura / 2) * DATA.tempuraPair, sashimi: Math.floor(c.sashimi / 3) * DATA.sashimiSet, dumpling: dumplingPts(c.dumpling), nigiri: c.nigiri, wasabi: c.wasabiBonus };
-    o.total = o.maki + o.tempura + o.sashimi + o.dumpling + o.nigiri + o.wasabi;
+    const o = { soy: c.colours === most ? c.soy * DATA.x1.pts : 0, maki: mk[i], tempura: Math.floor(c.tempura / 2) * DATA.tempuraPair, sashimi: Math.floor(c.sashimi / 3) * DATA.sashimiSet, dumpling: dumplingPts(c.dumpling), nigiri: c.nigiri, wasabi: c.wasabiBonus };
+    o.total = o.maki + o.tempura + o.sashimi + o.dumpling + o.nigiri + o.wasabi + o.soy;
+    o.colours = c.colours;
     o.icons = c.icons; o.counts = { tempura: c.tempura, sashimi: c.sashimi, dumpling: c.dumpling, nigiri: c.nigiri, wasabiUnused: c.wasabiUnused, pudding: c.pudding };
     return o;
   });
@@ -106,11 +113,12 @@ function newGame(o) {
   if (o.alt) G.alt = o.alt === 2 ? 2 : 1;
   if (typeof o.skill === 'number' && Number.isFinite(o.skill)) G.skill = o.skill;   // computer strength -1..2, read by the AI
   if (o.house) G.house = clone(o.house);
+  if (o.soy) G.soy = 1;
   if (dummy) { G.dummy = 1; G.pile = []; G.ctl = rnd(G, 2); }
   if (o.deals) { G.deals = clone(o.deals); G.len = Math.min(DATA.rounds, G.deals.length); }   // first game only: chosen dishes, one [hand per seat] per round
   for (let i = 0; i < np; i++) G.players.push({ seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, hand: [], table: [], pud: [], pick: null, picked: false, mem: [] });
   if (dummy) Object.assign(G.players[2], { name: 'Third', ai: null, dummy: 1 });
-  for (let i = 0; i < NCARDS; i++) G.deck.push(i);
+  for (let i = 0; i < deckSize(G); i++) G.deck.push(i);
   shuffle(G, G.deck);
   lg(G, 'A new meal begins: ' + (dummy ? '2 diners and a third table' : np + ' diners') + ', 3 rounds.');
   deal(G);
@@ -222,10 +230,10 @@ function endRound(G) {
   G.rs.push(sc.map((s, i) => Object.assign({}, s, { table: snap[i] })));
   if (G.sim) { G.phase = 'simend'; return; }
   const last = G.round === (G.len || DATA.rounds);
-  ev(G, { t: 'score', round: G.round, seats: sc.map((s, i) => ({ seat: i, maki: s.maki, tempura: s.tempura, sashimi: s.sashimi, dumpling: s.dumpling, nigiri: s.nigiri, wasabi: s.wasabi, total: s.total, icons: s.icons, table: snap[i] })) });
+  ev(G, { t: 'score', round: G.round, seats: sc.map((s, i) => ({ seat: i, soy: s.soy, maki: s.maki, tempura: s.tempura, sashimi: s.sashimi, dumpling: s.dumpling, nigiri: s.nigiri, wasabi: s.wasabi, total: s.total, icons: s.icons, table: snap[i] })) });
   G.players.forEach((p, i) => {
     const s = sc[i];
-    lg(G, p.name + ' scores ' + s.total + ' (rolls ' + s.maki + ', prawns ' + s.tempura + ', fish ' + s.sashimi + ', buns ' + s.dumpling + ', nigiri ' + s.nigiri + (s.wasabi ? ' + paste ' + s.wasabi : '') + ').');
+    lg(G, p.name + ' scores ' + s.total + ' (rolls ' + s.maki + ', prawns ' + s.tempura + ', fish ' + s.sashimi + ', buns ' + s.dumpling + ', nigiri ' + s.nigiri + (s.wasabi ? ' + paste ' + s.wasabi : '') + (s.soy ? ', bowls ' + s.soy : '') + ').');
     if (s.maki === 0 && s.icons > 0) use(G, 'makiZero');
     if (s.counts.wasabiUnused) use(G, 'wasabiWasted', s.counts.wasabiUnused);
   });
@@ -241,11 +249,11 @@ function makiHadTie(sc) { const m = {}; let max = 0; for (const s of sc) { m[s.i
 
 function finish(G) {
   G.phase = 'over';
-  const counts = G.players.map(p => p.pud.length), pts = puddingPoints(counts, G.np);
+  const counts = G.players.map(p => p.pud.length), pts = puddingPoints(counts, diners(G));
   const totals = G.players.map((p, i) => G.rs.reduce((a, r) => a + r[i].total, 0) + pts[i]);
   G.final = { pudding: counts, puddingPts: pts, totals };
   if (new Set(counts).size > 1) use(G, 'puddingScored');
-  if (G.np > 2 && Math.min(...counts) !== Math.max(...counts)) use(G, 'puddingPenalty');
+  if (diners(G) > 2 && Math.min(...counts) !== Math.max(...counts)) use(G, 'puddingPenalty');
   // the third table is counted in the races but nobody sits there: it cannot win
   const real = totals.map((t, i) => G.players[i].dummy ? -1e9 : t);
   let best = Math.max(...real), w = real.map((t, i) => t === best ? i : -1).filter(i => i >= 0);
@@ -262,16 +270,16 @@ function finish(G) {
 
 // ---------- reports ----------
 function score(G) {
-  const rounds = G.rs.map((r, ri) => ({ round: ri + 1, seats: r.map(s => ({ maki: s.maki, tempura: s.tempura, sashimi: s.sashimi, dumpling: s.dumpling, nigiri: s.nigiri, wasabi: s.wasabi, total: s.total, icons: s.icons, table: s.table })) }));
+  const rounds = G.rs.map((r, ri) => ({ round: ri + 1, seats: r.map(s => ({ soy: s.soy, maki: s.maki, tempura: s.tempura, sashimi: s.sashimi, dumpling: s.dumpling, nigiri: s.nigiri, wasabi: s.wasabi, total: s.total, icons: s.icons, table: s.table })) }));
   const banked = G.players.map((p, i) => G.rs.reduce((a, r) => a + r[i].total, 0));
   const counts = G.players.map(p => p.pud.length + p.table.filter(e => key(e.id) === 'pudding').length);
   const over = G.phase === 'over';
-  const pts = over ? G.final.puddingPts : puddingPoints(counts, G.np);
+  const pts = over ? G.final.puddingPts : puddingPoints(counts, diners(G));
   let cur = null;
-  if (G.phase === 'pick' && G.players[0].table.length) cur = roundScores(G).map(s => ({ maki: s.maki, tempura: s.tempura, sashimi: s.sashimi, dumpling: s.dumpling, nigiri: s.nigiri, wasabi: s.wasabi, total: s.total, icons: s.icons }));
+  if (G.phase === 'pick' && G.players[0].table.length) cur = roundScores(G).map(s => ({ soy: s.soy, maki: s.maki, tempura: s.tempura, sashimi: s.sashimi, dumpling: s.dumpling, nigiri: s.nigiri, wasabi: s.wasabi, total: s.total, icons: s.icons }));
   const totals = banked.map((b, i) => b + (over ? pts[i] : 0));
   const live = totals.map((b, i) => b + (cur ? cur[i].total : 0));
-  return { cats: CATS, rounds, current: cur, pudding: { counts, pts, final: over }, banked, totals, live, over, winner: G.winner, winners: G.winners };
+  return { cats: G.soy ? CATS : CATS.slice(0, 6), rounds, current: cur, pudding: { counts, pts, final: over }, banked, totals, live, over, winner: G.winner, winners: G.winners };
 }
 
 // ---------- hidden information ----------
@@ -290,11 +298,11 @@ function stripView(G, seat) {
 }
 
 function checkInvariants(G) {
-  const e = [], seen = new Array(NCARDS).fill(0);
-  const mark = (id, w) => { if (!Number.isInteger(id) || id < 0 || id >= NCARDS) e.push('bad card ' + id + ' in ' + w); else seen[id]++; };
+  const N = deckSize(G), e = [], seen = new Array(N).fill(0);
+  const mark = (id, w) => { if (!Number.isInteger(id) || id < 0 || id >= N) e.push('bad card ' + id + ' in ' + w); else seen[id]++; };
   (G.pile || []).forEach(x => mark(x, 'pile')); G.deck.forEach(x => mark(x, 'deck')); G.discard.forEach(x => mark(x, 'discard'));
   for (const p of G.players) { p.hand.forEach(x => mark(x, 'hand')); p.table.forEach(x => mark(x.id, 'table')); p.pud.forEach(x => mark(x, 'pud')); }
-  for (let i = 0; i < NCARDS; i++) if (seen[i] !== 1) e.push('card ' + i + ' appears ' + seen[i] + ' times');
+  for (let i = 0; i < N; i++) if (seen[i] !== 1) e.push('card ' + i + ' appears ' + seen[i] + ' times');
   if (G.phase === 'pick') {
     const n = G.hand - G.turn + 1;
     if (G.dummy && G.pile.length !== n - 1) e.push('third table pile ' + G.pile.length);
@@ -309,7 +317,7 @@ function checkInvariants(G) {
   return e;
 }
 
-Object.assign(KK, { nextSeat, prevSeat, dirOf, isCtl, setHouse, newGame, moves, apply, pending, stripView, score, checkInvariants, clone, NCARDS, TYPES, HAND: DATA.handSize,
+Object.assign(KK, { nextSeat, prevSeat, dirOf, isCtl, setHouse, newGame, moves, apply, pending, stripView, score, checkInvariants, clone, NCARDS, NALL, deckSize, diners, COLOUR, TYPES, HAND: DATA.handSize,
   cardKey: key, cardName: cname, cardType: id => T[CARD_KEY[id]], makiPoints, puddingPoints, dumplingPts, roundScores, tableCounts, placeOrder: orderPick,
   _: { rnd, shuffle, resolve, endRound, hasChop, place, NIGIRI, ICONS, CATS, T } });
 if (typeof module === 'object' && module.exports) module.exports = KK;

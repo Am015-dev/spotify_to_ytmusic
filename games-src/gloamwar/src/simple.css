@@ -43,7 +43,7 @@ body.gws-all #tbar .rb.sall{background:var(--gold2);color:#2a1a05}
 /* calm map: dim regions, plain coloured stacks, numbers and names only where the step is */
 body.gws:not(.gws-all) #map .rg{fill-opacity:.5}
 body.gws:not(.gws-all) #dyn .tok:not(.fx) text,body.gws:not(.gws-all) #dyn .tok:not(.fx) .ico-elite,body.gws:not(.gws-all) #dyn .tok:not(.fx) .ico-leader{display:none}
-body.gws:not(.gws-all) #dyn .tok.ch:not(.fx){display:none}
+body.gws:not(.gws-all):not(.gwp) #dyn .tok.ch:not(.fx){display:none}
 body.gws:not(.gws-all) #dyn .tok:not(.fx){opacity:.82}
 /* battle scene */
 #sscene{position:fixed;inset:0;z-index:60;background:rgba(8,6,4,.72);align-items:center;justify-content:center;padding:12px}

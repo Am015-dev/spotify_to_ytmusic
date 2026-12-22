@@ -4,9 +4,9 @@
 var WHART = (function () {
   var ZONE = { afr: 'Africa', ame: 'Americas', asi: 'Asia', aus: 'Australia', eur: 'Europe' };
   var ICON = { bird: 'ui-cat-bird', herb: 'ui-cat-herbivore', pred: 'ui-cat-predator', prim: 'ui-cat-primate', rept: 'ui-cat-reptile',
-    bear: 'ui-cat-bear', pet: 'ui-cat-pet', afr: 'ui-cont-africa', ame: 'ui-cont-americas', asi: 'ui-cont-asia', aus: 'ui-cont-australia',
+    bear: 'ui-cat-bear', pet: 'ui-cat-pet', sea: 'ui-cat-sea', afr: 'ui-cont-africa', ame: 'ui-cont-americas', asi: 'ui-cont-asia', aus: 'ui-cont-australia',
     eur: 'ui-cont-europe', water: 'ui-req-water', rock: 'ui-req-rock' };
-  var BLD = { kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary' };
+  var BLD = { kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary', tank2: 'ui-tank2', tank5: 'ui-tank5' };
   var made = {};
   function url(stem) {
     if (!stem) return null; if (stem in made) return made[stem];

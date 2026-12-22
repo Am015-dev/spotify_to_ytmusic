@@ -88,30 +88,30 @@
 | Fleet guild: one single city for brown and grey together |  | in | logic-test.js R95 |
 | Coin effects of yellow cards count only when built |  | in | cards-test.js |
 
-### The far-row wonder (small gift card) (2015, off by default): not started
+### The far-row wonder (small gift card) (2015, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Wonder card, 2 points | 1 | 0 | missing | FORUM |
-| Its build cost | 1 | 0 | not public: searched retailer pages, fan database listings, publisher site results: not found | FORUM |
+| Wonder card, 2 points | 1 | 1 | in | BOOK |
+| Its build cost | 1 | 0 | not public: searched the publisher's leaflet (effect and points only, no cost), retailer pages, fan listings; ours has the cost of the nearest wonder, 2 clay 2 glass 1 papyrus | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 12 wonders in the draft pool | adds: 13th wonder joins the pool | missing |  |
-| Only uncovered cards can be taken | exception: When built: take one card from the row farthest from being free, even if covered, and build it free | missing: sources disagree whether that is the top or the bottom row |  |
+| 12 wonders in the draft pool | adds: 13th wonder joins the pool | in | boxes-test.js T1 |
+| Only uncovered cards can be taken | exception: When built: take one card from the row farthest from being free, even if covered, and build it free | in | boxes-test.js T1 |
 
-### The set-aside wonder (small gift card) (2016, off by default): not started
+### The set-aside wonder (small gift card) (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Wonder card, 5 points | 1 | 0 | missing | BOOK |
-| Its build cost | 1 | 0 | not public: the one-page leaflet shows none; searched publisher downloads and fan listings | BOOK |
+| Wonder card, 5 points | 1 | 1 | in | BOOK |
+| Its build cost | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 12 wonders in the pool | adds: One more wonder joins the pool | missing |  |
-| Cards left out in set-up never return | exception: Look at the 3 cards left out of the current Age: build one free, discard one, the rival builds the third free | missing |  |
-| Scoring | adds: 5 points | missing |  |
+| 12 wonders in the pool | adds: One more wonder joins the pool | in | boxes-test.js T2 |
+| Cards left out in set-up never return | exception: Look at the 3 cards left out of the current Age: build one free, discard one, the rival builds the third free | in | boxes-test.js T2 |
+| Scoring | adds: 5 points | in | boxes-test.js T2 |
 
 ### The High Gods (2016, off by default): complete
 
@@ -121,7 +121,7 @@
 | God cards in 5 families of 3 | 15 | 15 | in | BOOK |
 | Open Door card | 1 | 1 | in | BOOK |
 | Great shrine cards (purple) | 5 | 5 | in | BOOK |
-| Wonder cards (Refuge, Playhouse) | 2 | 2 | in | BOOK |
+| Wonder cards (Refuge, Playhouse) | 2 | 2 | in | PHOTO |
 | Family marks (2 per family) | 10 | 10 | in | BOOK |
 | Gift tokens worth 2, 3 and 4 coins off | 3 | 3 | in | LIST |
 | Copy mark | 1 | 1 | in | BOOK |
@@ -176,120 +176,122 @@
 | Loot token effect | exception: Sapper may pick a token on your own side so the rival loses coins | in | boxes-test.js B25 |
 | Barrier | adds: may also be put on your own capital space | in | boxes-test.js B24 |
 
-### Two picture variants of wonders (small gift cards) (2019, off by default): not started
+### Two picture variants of wonders (small gift cards) (2019, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| First alternate picture, same as the 9-point tomb wonder | 1 | 0 | missing: year not confirmed | FORUM |
-| Second alternate picture, same as the library wonder | 1 | 0 | missing: year not confirmed | FORUM |
+| First alternate picture, same as the 9-point tomb wonder | 1 | 1 | in | FORUM |
+| Second alternate picture, same as the library wonder | 1 | 1 | in | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| A wonder card | replaces: Only the picture differs; use in place of or beside the copied wonder | missing: whether both may be in one game: not public |  |
+| A wonder card | replaces: Only the picture differs; takes the place of the copied wonder (whether both may be in one game is not public: the simplest reading) | in | boxes-test.js T4 |
 
-### Playing alone (free print-at-home set) (2020, off by default): not started
+### Playing alone (free print-at-home set) (2020, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Leader cards | 5 | 0 | missing | FORUM |
-| Decision cards | 12 | 0 | missing | FORUM |
-| Leaflet | 1 | 0 | missing | FORUM |
+| Leader cards | 5 | 5 | in | FORUM |
+| Decision cards | 12 | 12 | in | FORUM |
+| Leaflet | 1 | 1 | in | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 2 players | replaces: 1 player against a paper leader | missing |  |
-| Coins at start | replaces: you 7, leader 0 | missing |  |
-| Wonder draft | replaces: 3 drawn: you 2, leader 1; twice. Leader wonders count as already built; only shields, coins, coin loss and token effects apply | missing |  |
-| First player | replaces: Leader opens Age I and chooses to start later Ages when it may | missing |  |
-| Rival turn | replaces: Draw a decision card: it names a direction and up to 3 card colours; leader takes the first match, else the first free card from that side, and builds it free | missing |  |
-| Guild colour | exception: skipped outside Age III | missing |  |
-| Extra turns | adds: a symbol on the decision card matching the leader gives another turn | missing |  |
-| Progress | adds: each leader starts with 1 or 2 fixed tokens; a symbol pair gives another | missing |  |
-| Scoring | adds: as normal; one leader adds 5 points if the game reaches the end of Age III | missing |  |
+| 2 players | replaces: 1 player against a paper leader; with the base game only | in | boxes-test.js S5 S7 |
+| Coins at start | replaces: you 7, leader 0 | in | boxes-test.js S2 |
+| Wonder draft | replaces: 3 drawn: you 2, leader 1; twice. Leader wonders count as already built; only shields, coins, coin loss and token effects apply | in | boxes-test.js S3 S4 |
+| First player | replaces: Leader opens Age I and chooses to start later Ages when it may | in | boxes-test.js S2 S10 |
+| Rival turn | replaces: Draw a decision card: it names a direction and up to 3 card colours; leader takes the first match, else the first free card from that side, and builds it free | in | boxes-test.js S5 S7 |
+| Guild colour | exception: skipped outside Age III | in | boxes-test.js S6 |
+| Extra turns | adds: a symbol on the decision card matching the leader gives another turn | in | boxes-test.js S8 |
+| Progress | adds: each leader starts with 1 or 2 fixed tokens; a symbol pair gives him the first bonus token on the side of his arrow | in | boxes-test.js S2 S9 |
+| Scoring | adds: as normal; one leader adds 5 points if the game reaches the end of Age III | in | boxes-test.js S11 |
+| Which side is left, and two free cards at the same spot | adds: sides seen from the chair of the player; the nearer card first | not public: both public sources name the side but not whose view; the official file needs a login; ours is the simplest reading | boxes-test.js S5 |
+| Coins printed on a leader's starting token | adds: the River Queen starts with the 6 coins of her token | not public: sources say 0 coins and list the tokens, not whether their coins are paid; ours pays them, as the token says | boxes-test.js S2 |
 
-### The Assembly (2020, off by default): not started
+### The Assembly (2020, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Assembly board with 6 halls | 1 | 0 | missing | BOOK |
-| Influence pieces, 12 per player | 24 | 0 | missing | BOOK |
-| Speaker cards (2 left, 3 middle, 2 right) | 7 | 0 | missing | LIST |
-| Plotter cards | 6 | 0 | missing | BOOK |
-| Wonder cards (Plot House, Council Isle) | 2 | 0 | missing | BOOK |
-| Plot cards | 16 | 0 | missing | BOOK |
-| Edict tokens | 16 | 0 | missing | BOOK |
-| Progress tokens (Open Purse, Wide Net) | 2 | 0 | missing | BOOK |
-| Loot tokens with hall actions | 4 | 0 | missing | BOOK |
-| Score pad | 1 | 0 | missing | BOOK |
-| Help card | 1 | 0 | missing | BOOK |
-| Rule book | 1 | 0 | missing | BOOK |
-| Speaker/plotter card back | 1 | 0 | missing | BOOK |
-| Plot card back with preparation space | 1 | 0 | missing | BOOK |
-| Plot 1 claim a plan: take a rival unbuilt wonder; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 2 squeeze: take half the rival coins, rounded up; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 3 seize a civic work: rival blue card to the discard; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 4 seize a market: rival yellow card to the discard; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 5 silence: lock away any progress token (board, rival or box) for the game | 1 | 0 | missing | LIST |
-| Plot 6 sudden rising: 2 shields | 1 | 0 | missing | LIST |
-| Plot 7 back door: take a building from the far end of the structure and build it free; no speaker or plotter cards | 1 | 0 | missing | LIST |
-| Plot 8 raid the box: choose from the cards left out so far (3 / 6 / 9 by Age) and build one free | 1 | 0 | missing | LIST |
-| Plot 9 manoeuvre: place 1 piece, remove 1 rival piece, move 1 piece | 1 | 0 | missing | LIST |
-| Plot 10 spies: look at all boxed progress tokens, take one | 1 | 0 | missing | LIST |
-| Plot 11 upheaval: discard 1 free card of the structure, then may do it again; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 12 skim: gain coins equal to your pieces in the halls; rival loses coins equal to theirs | 1 | 0 | missing | LIST |
-| Plot 13 foreclose: take a rival brown or grey card into your city | 1 | 0 | missing | LIST |
-| Plot 14 forced swap: take a rival blue or green card, give one of yours of the same colour; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 15 inside hand: move an edict under the edict of another hall; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 16 wreck: a rival built wonder goes back to the box; its points and production are lost, coins and shields already received stay | 1 | 0 | missing | LIST |
-| Edicts: each time anyone builds a blue / green / yellow / red card, holder gets 1/2/3 coins by Age | 4 | 0 | missing | LIST |
-| Edicts: one cost symbol ignored for yellow / red / green cards | 3 | 0 | missing | LIST |
-| Edict: wonders 1 resource less | 1 | 0 | missing | BOOK |
-| Edict: coins by Age whenever anyone builds a wonder | 1 | 0 | missing | BOOK |
-| Edicts: bought brown / grey goods 1 coin cheaper, never below 1 | 2 | 0 | missing | LIST |
-| Edict: +2 blue cards when counting hall actions | 1 | 0 | missing | BOOK |
-| Edict: 1 shield while held | 1 | 0 | missing | BOOK |
-| Edict: discarding pays 2 more | 1 | 0 | missing | BOOK |
-| Edict: you may use the rival links | 1 | 0 | missing | BOOK |
-| Edict: recruiting a plotter gives another turn | 1 | 0 | missing | BOOK |
+| Assembly board with 6 halls | 1 | 1 | in | BOOK |
+| Influence pieces, 12 per player | 24 | 24 | in | BOOK |
+| Speaker cards (2 left, 3 middle, 2 right) | 7 | 7 | in | LIST |
+| Plotter cards | 6 | 6 | in | BOOK |
+| Wonder cards (Plot House, Council Isle) | 2 | 2 | in | BOOK |
+| Plot cards | 16 | 16 | in | BOOK |
+| Edict tokens | 16 | 16 | in | BOOK |
+| Progress tokens (Open Purse, Wide Net) | 2 | 2 | in | BOOK |
+| Loot tokens with hall actions | 4 | 4 | in | BOOK |
+| Score pad | 1 | 1 | in | BOOK |
+| Help card | 1 | 1 | in | BOOK |
+| Rule book | 1 | 1 | in | BOOK |
+| Speaker/plotter card back | 1 | 1 | in | BOOK |
+| Plot card back with preparation space | 1 | 1 | in | BOOK |
+| Plot 1 claim a plan: take a rival unbuilt wonder; move 1 piece | 1 | 1 | in | LIST |
+| Plot 2 squeeze: take half the rival coins, rounded up; move 1 piece | 1 | 1 | in | LIST |
+| Plot 3 seize a civic work: rival blue card to the discard; move 1 piece | 1 | 1 | in | LIST |
+| Plot 4 seize a market: rival yellow card to the discard; move 1 piece | 1 | 1 | in | LIST |
+| Plot 5 silence: lock away any progress token (board, rival or box) for the game | 1 | 1 | in | LIST |
+| Plot 6 sudden rising: 2 shields | 1 | 1 | in | LIST |
+| Plot 7 back door: take a building from the far end of the structure and build it free; no speaker or plotter cards | 1 | 1 | in | LIST |
+| Plot 8 raid the box: choose from the cards left out so far (3 / 6 / 9 by Age) and build one free | 1 | 1 | in | LIST |
+| Plot 9 manoeuvre: place 1 piece, remove 1 rival piece, move 1 piece | 1 | 1 | in | LIST |
+| Plot 10 spies: look at all boxed progress tokens, take one | 1 | 1 | in | LIST |
+| Plot 11 upheaval: discard 1 free card of the structure, then may do it again; move 1 piece | 1 | 1 | in | LIST |
+| Plot 12 skim: gain coins equal to your pieces in the halls; rival loses coins equal to theirs | 1 | 1 | in | LIST |
+| Plot 13 foreclose: take a rival brown or grey card into your city | 1 | 1 | in | LIST |
+| Plot 14 forced swap: take a rival blue or green card, give one of yours of the same colour; move 1 piece | 1 | 1 | in | LIST |
+| Plot 15 inside hand: move an edict under the edict of another hall; move 1 piece | 1 | 1 | in | LIST |
+| Plot 16 wreck: a rival built wonder goes back to the box; its points and production are lost, coins and shields already received stay | 1 | 1 | in | LIST |
+| Edicts: each time anyone builds a blue / green / yellow / red card, holder gets 1/2/3 coins by Age | 4 | 4 | in | LIST |
+| Edicts: one cost symbol ignored for yellow / red / green cards | 3 | 3 | in | LIST |
+| Edict: wonders 1 resource less | 1 | 1 | in | BOOK |
+| Edict: coins by Age whenever anyone builds a wonder | 1 | 1 | in | BOOK |
+| Edicts: bought brown / grey goods 1 coin cheaper, never below 1 | 2 | 2 | in | LIST |
+| Edict: +2 blue cards when counting hall actions | 1 | 1 | in | BOOK |
+| Edict: 1 shield while held | 1 | 1 | in | BOOK |
+| Edict: discarding pays 2 more | 1 | 1 | in | BOOK |
+| Edict: you may use the rival links | 1 | 1 | in | BOOK |
+| Edict: recruiting a plotter gives another turn | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Assembly board under the war board; 16 plot cards shuffled; 12 pieces each | missing |  |
-| Age decks of 20 | replaces: 13 speakers and plotters shuffled; 5 added to Age I, 5 to II, 3 to III (25, 25, 23) | missing |  |
-| Structures of 20 | replaces: Age I rows 3,4,5,6,7; Age II 7,6,5,4,3; Age III 2,3,4,5,4,3,2; rows alternate, first face up | missing |  |
-| Edicts | adds: 6 of 16, one per hall, halls 1,3,5 face up, 2,4,6 face down until a piece enters; rest boxed unseen | missing |  |
-| Loot tokens make the rival lose 2 or 5 coins | replaces: No coin loss. First zone token: you place 1 piece. Second zone token: remove 1 rival piece, then may move 1 of yours | missing |  |
-| Recruit | adds: Cost in coins = number of speaker and plotter cards you already have; it can also be discarded or used for a wonder | missing |  |
-| Speaker | adds: 1 / 2 / 3 actions with 0-1 / 2-3 / 4+ blue cards; each action: place a piece in a hall of the printed section, or move one to a neighbouring hall (the one just placed, or twice the same, allowed) | missing |  |
-| Plotter | adds: Either place 1 piece in any hall, or draw 2 plots, keep 1 face down, put the other on top or bottom | missing |  |
-| No pieces left | adds: placing is no longer possible | missing |  |
-| Card actions | adds: Fourth use of a card: slide it face down under a plot to prepare it; free; any card | missing |  |
-| Start of turn | adds: May reveal one prepared plot (one per turn) and then takes the normal turn | missing |  |
-| Hall control | adds: More pieces than the rival: one goes to the control spot and you hold the edict; tie: nobody | missing |  |
-| War edict lost | exception: lose the shield, pawn 1 back; taken over by the rival: 2 back | missing |  |
-| Victory | adds: Holding all 6 halls wins at once | missing |  |
-| Score | adds: Held halls score 1,2,3,3,2,1 points | missing |  |
-| Ties | exception: most blue-card points, then shared | missing |  |
-| 12 wonders, 10 tokens | adds: 14 wonders, 12 tokens in the pools | missing |  |
-| Plot House wonder | adds: on choosing: draw 2 plots as a plotter does; on building: may trigger an unprepared plot, 6 coins, extra turn | missing |  |
-| Council Isle wonder | adds: on choosing: place 1 piece; on building: place 1 and move 1; 3 points | missing |  |
-| Open Purse token | adds: all speakers and plotters recruited free | missing |  |
-| Wide Net token | adds: when a plotter draws plots, keep both | missing |  |
-| Edict moved by a plot | exception: one hall has none (still scores), another has two | missing |  |
-| May the rebuild-from-discard effect take a speaker or plotter | exception: not stated in the leaflet | not public: publisher FAQ page not read |  |
-| With The High Gods: turn order | combination: trigger a plot (optional), then take a card OR activate a god | missing |  |
-| With The High Gods: Age III deck | combination: 17 cards + 3 great shrines + 3 speakers/plotters = 23 | missing |  |
-| With The High Gods: family marks in Age I of the large structure | combination: row 2: places 2 and 4; row 4: places 1, 3 and 6 | missing |  |
-| With The High Gods: gift tokens in Age II of the large structure | combination: row 2: places 1, 3 and 6 | missing |  |
-| With The High Gods: war tokens and the Sapper god | combination: the token applied by the Sapper gives its hall action to the activator | missing |  |
-| With The High Gods: pools | combination: 16 wonders, 15 progress tokens | missing |  |
+| Set-up | adds: Assembly board under the war board; 16 plot cards shuffled; 12 pieces each | in | boxes-test.js C1 |
+| Age decks of 20 | replaces: 13 speakers and plotters shuffled; 5 added to Age I, 5 to II, 3 to III (25, 25, 23) | in | boxes-test.js C1 |
+| Structures of 20 | replaces: Age I rows 3,4,5,6,7; Age II 7,6,5,4,3; Age III 2,3,4,5,4,3,2; rows alternate, first face up | in | boxes-test.js C1 |
+| Edicts | adds: 6 of 16, one per hall, halls 1,3,5 face up, 2,4,6 face down until a piece enters; rest boxed unseen | in | boxes-test.js C2 |
+| Loot tokens make the rival lose 2 or 5 coins | replaces: No coin loss. First zone token: you place 1 piece. Second zone token: remove 1 rival piece, then may move 1 of yours | in | boxes-test.js C14 |
+| Recruit | adds: Cost in coins = number of speaker and plotter cards you already have; it can also be discarded or used for a wonder | in | boxes-test.js C4 |
+| Speaker | adds: 1 / 2 / 3 actions with 0-1 / 2-3 / 4+ blue cards; each action: place a piece in a hall of the printed section, or move one to a neighbouring hall (the one just placed, or twice the same, allowed) | in | boxes-test.js C5 C6 |
+| Plotter | adds: Either place 1 piece in any hall, or draw 2 plots, keep 1 face down, put the other on top or bottom | in | boxes-test.js C7 |
+| No pieces left | adds: placing is no longer possible | in | boxes-test.js C8 |
+| Card actions | adds: Fourth use of a card: slide it face down under a plot to prepare it; free; any card | in | boxes-test.js C9 |
+| Start of turn | adds: May reveal one prepared plot (one per turn) and then takes the normal turn | in | boxes-test.js C10 |
+| Hall control | adds: More pieces than the rival: one goes to the control spot and you hold the edict; tie: nobody | in | boxes-test.js C11 |
+| War edict lost | exception: lose the shield, pawn 1 back; taken over by the rival: 2 back | in | boxes-test.js C13 |
+| Victory | adds: Holding all 6 halls wins at once | in | boxes-test.js C12 |
+| Score | adds: Held halls score 1,2,3,3,2,1 points | in | boxes-test.js C11 |
+| Ties | exception: most blue-card points, then shared | in | boxes-test.js C29 |
+| 12 wonders, 10 tokens | adds: 14 wonders, 12 tokens in the pools | in | boxes-test.js C3 |
+| Plot House wonder | adds: on choosing: draw 2 plots as a plotter does; on building: may trigger an unprepared plot, 6 coins, extra turn | in | boxes-test.js C19 |
+| Council Isle wonder | adds: on choosing: place 1 piece; on building: place 1 and move 1; 3 points | in | boxes-test.js C20 |
+| Open Purse token | adds: all speakers and plotters recruited free | in | boxes-test.js C4 |
+| Wide Net token | adds: when a plotter draws plots, keep both | in | boxes-test.js C21 |
+| Edict moved by a plot | exception: one hall has none (still scores), another has two | in | boxes-test.js C27 |
+| May the rebuild-from-discard effect take a speaker or plotter | exception: not stated in the leaflet | not public: not stated in the leaflet, publisher FAQ page not readable; one public rules engine allows it; ours allows it as the simplest reading (boxes-test.js C28) |  |
+| With The High Gods: turn order | combination: trigger a plot (optional), then take a card OR activate a god | in | boxes-test.js C32 |
+| With The High Gods: Age III deck | combination: 17 cards + 3 great shrines + 3 speakers/plotters = 23 | in | boxes-test.js C30 |
+| With The High Gods: family marks in Age I of the large structure | combination: row 2: places 2 and 4; row 4: places 1, 3 and 6 | in | boxes-test.js C31 |
+| With The High Gods: gift tokens in Age II of the large structure | combination: row 2: places 1, 3 and 6 | in | boxes-test.js C31 |
+| With The High Gods: war tokens and the Sapper god | combination: the token applied by the Sapper gives its hall action to the activator | in | boxes-test.js C33 |
+| With The High Gods: pools | combination: 16 wonders, 15 progress tokens | in | boxes-test.js C30 |
 
-### One extra plot (small gift card, needs The Assembly) (2021, off by default): not started
+### One extra plot (small gift card, needs The Assembly) (2021, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plot card: repeat a plot already revealed, yours or the rival’s | 1 | 0 | missing: exact wording not public; searched publisher shop, fan database and retailer listings | FORUM |
+| Plot card: repeat a plot already revealed, yours or the rival’s | 1 | 1 | in | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 16 plot cards | adds: 17th card joins the plot deck | missing |  |
+| 16 plot cards | adds: 17th card joins the plot deck | in | boxes-test.js T3 |

@@ -22,11 +22,12 @@ function buildRef() {
   sec('Chips and how many exist (216)', true, h('p.sm', 'You start with 4 white 1, 2 white 2, 1 white 3, 1 Marrow, 1 Mossback. Sold-out kinds cannot be bought.'), t1);
   const bk = h('div'); const sets = G ? G.sets : { G: 1, B: 1, R: 1, Y: 1, P: 1 };
   const bookRow = (c, set, active) => { const b = c === 'O' ? D.BOOKS.O[X2ON() ? 1 : 0] : c === 'K' ? D.BOOKS.K[set > 4 ? set : 0] : D.BOOKS[c][set]; const pr = b.price.map((x, i) => (c === 'O' ? [1, 6] : [1, 2, 4])[i] + ': ' + x).join(' · '); return h('div.rcard', chipN(c + '1', 40), h('div.rt', h('b', D.COLORS[c].name + (c === 'O' || c === 'T' || (c === 'K' && !(set > 4)) ? '' : ' · ' + D.SET_NAMES[set]) + ' — ' + b.title + (active ? ' (in this game)' : '')), h('div.sm', 'Costs ' + pr + ' coins'), h('div', b.text))); };
-  bk.appendChild(h('p.sm', 'The books of this game' + (G ? '' : ' (set 1 shown)') + ':')); ['O', 'K', 'G', 'B', 'R', 'Y', 'P'].concat(X2ON() ? ['T'] : []).forEach(c => bk.appendChild(bookRow(c, sets[c] || 1, true)));
+  bk.appendChild(h('p.sm', 'The books of this game' + (G ? '' : ' (set 1 shown)') + ':')); ['O', 'K', 'G', 'B', 'R', 'Y', 'P'].concat(BOXES() ? ['T'] : []).forEach(c => bk.appendChild(bookRow(c, sets[c] || 1, true)));
   sec('Ingredient books in this game', true, bk);
   for (let s = 1; s <= 4; s++) { const d = h('div'); ['G', 'B', 'R', 'Y', 'P'].forEach(c => d.appendChild(bookRow(c, s, G && sets[c] === s))); sec(D.SET_NAMES[s] + ': all five books', false, d); }
   for (let s = 5; s <= 6; s++) { const d = h('div'); ['G', 'B', 'R', 'Y', 'P', 'K'].forEach(c => d.appendChild(bookRow(c, s, G && sets[c] === s))); sec('Hedge Aunts, set ' + (s) + ': six books', false, d); }
   { const d = h('div'); [1, 2].forEach(s => d.appendChild(bookRow('T', s, X2ON() && sets.T === s))); AK.forEach(k => Object.keys(D.X2.aunts[k]).forEach(n => { const a = D.X2.aunts[k][n]; d.appendChild(h('div.rcard', h('span', { html: auntSVG(k, 44) }), h('div.rt', h('b', a.name + ' (' + AKN[k] + ')' + (X2ON() && G.aunts[k] === +n ? ' (in this game)' : '')), h('div', a.text)))); })); sec('Hedge Aunts: the Moonbell and the 12 aunts', false, h('p.sm', 'This box adds 151 chips: ' + Object.keys(D.X2.supply).map(k => keyName(k) + ' ×' + D.X2.supply[k]).join(', ') + '.'), d); }
+  { const d = h('div'); D.X3.patients.forEach(x => d.appendChild(h('div.rcard', h('span', { html: patSVG(x.id, 44) }), h('div.rt', h('b', x.name + (X3ON() && G.patients.indexOf(x.id) >= 0 ? ' (in this game)' : '')), h('div', x.text), h('div.sm', x.glass.map((g, n) => n && g ? n + ': ' + CF.glassLine(x.id, n) : '').filter(Boolean).join(' · ')))))); [3, 4, 5, 6].forEach(s => d.appendChild(bookRow('T', s, X3ON() && sets.T === s))); D.X3.fortune.forEach(c => d.appendChild(h('div.rcard', h('span.rfort.' + c.kind, h('i', c.kind === 'blue' ? 'DAY' : 'NOW')), h('div.rt', h('b', c.name), h('div', c.text))))); sec('Night Distillers: 8 patients, 4 Moonbell books, 3 cards', false, h('p.sm', 'This box adds 30 Moonbells.'), d); }
   const fc = h('div'); D.FORTUNE.forEach(c => fc.appendChild(h('div.rcard', h('span.rfort.' + c.kind, fortImg(c, 'rfimg'), h('i', c.kind === 'blue' ? 'DAY' : 'NOW')), h('div.rt', h('b', c.name + ' (1)'), h('div', c.text)))));
   sec('Fortune cards (24: 11 blue, 13 purple)', false, h('p.sm', 'Blue cards last the whole day. Purple cards happen at once. Yellow or purple options need that stall open. ', h('a', { href: 'cards.html', target: '_blank', rel: 'noopener' }, 'See all 24 fortune paintings')), fc);
   const tt = h('table.reft'); tt.appendChild(h('tr', h('th', 'Space'), h('th', 'Coins'), h('th', 'VP'), h('th', 'Ruby')));
@@ -77,7 +78,7 @@ function renderPrefs() {
 function menuNote(t) { UI.menuNote = t; const n = $('#menunote'); if (n) n.textContent = t; say(t); }   // the toast sits behind an open window, so Save / Load answer inside it
 // ---------- start screens: painted title -> setup (character cards) / online ----------
 const SETCHOICES = [[1, 'Beginner set', 'Easiest to learn. Best for a first game.'], [2, 'Set 2', 'Safe harbour, side pockets, double steps.'], [3, 'Set 3', 'Lucky sevens, pod pushers, roomier pots.'], [4, 'Set 4', 'Ruby treasure, upgrades, stretching roots.'], ['random', 'Random mix', 'Every colour gets a random set 1 to 4.']];
-function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, UI.prefs.aunts ? { aunts: 1 } : {}, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
+function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, UI.prefs.aunts ? { aunts: 1 } : {}, UI.prefs.still ? { still: 1 } : {}, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
 function setNp(n) { const o = optObj(), want = Math.max(1, Math.min(o.aunts ? 4 : 3, n - 1)); const st = o.seats.slice().filter(c => c !== o.me); while (st.length > want) st.pop(); for (let c = 0; c < 5 && st.length < want; c++) if (c !== o.me && st.indexOf(c) < 0) st.push(c); o.seats = st; o.np = st.length + 1; }
 function toggleChar(c) { const o = optObj(); if (c === o.me) return; const st = o.seats.slice(), i = st.indexOf(c); if (i >= 0) { if (st.length > 1) st.splice(i, 1); else { say('At least one other player joins you.'); return; } } else { if (st.length >= (o.aunts ? 4 : 3)) st.shift(); st.push(c); } o.seats = st; o.np = st.length + 1; }
 function setMe(c) { const o = optObj(); if (c === o.me) return; o.me = c; o.seats = o.seats.filter(x => x !== c); for (let k = 0; k < 5 && o.seats.length < Math.max(1, o.np - 1); k++) if (k !== c && o.seats.indexOf(k) < 0) o.seats.push(k); o.np = o.seats.length + 1; }
@@ -109,7 +110,7 @@ function titleEl() {
       h('button.tbtn' + (firstTime() || sv ? '' : '.go'), { 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Play'), h('span', 'against the computer makers')),
       h('div.tsegs', h('div.tseg', h('span.lbl', 'Table for'), npChoices(optObj()).map(v => h('button.chipb' + (optObj().np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': optObj().np === v ? 'true' : 'false' }, String(v)))),
       (() => { const o = optObj(), cur = o.seats.every(c => (o.lvBy[c] || TEMPER[c]) === o.lvBy[o.seats[0]]) ? o.lvBy[o.seats[0]] : ''; return h('div.tseg', h('span.lbl', 'Rivals'), ['easy', 'normal', 'hard'].map(v => h('button.chipb' + (cur === v ? '.on' : ''), { 'data-a': 'lvall', 'data-v': v, type: 'button', 'aria-pressed': cur === v ? 'true' : 'false', 'aria-label': 'Computer makers play ' + v }, v))); })()),
-      h('div.tsegs', h('div.tseg', h('span.lbl', 'Pots'), tubeChips(optObj())), h('div.tseg', h('span.lbl', 'Hedge Aunts'), auntChips(optObj()))),
+      h('div.tsegs', h('div.tseg', h('span.lbl', 'Pots'), tubeChips(optObj())), h('div.tseg', h('span.lbl', 'Add'), boxChips(optObj()))),
       h('div.tsec',
         firstTime() ? null : h('button.tsb', { 'data-lessons-open': '1', type: 'button' }, 'Lessons'),   // never lost after the first visit
         h('button.tsb', { 'data-a': 'play', type: 'button' }, firstTime() ? 'More options' : 'Options'),
@@ -129,7 +130,7 @@ function charCard(c, o) {
 function setupEl() {
   const o = optObj(), ph = isPh(), open = !!UI.cfgOpen;
   const head = h('div.shead', h('button.px.sback', { 'data-a': 'title', type: 'button', 'aria-label': 'Back to the title' }, '‹'), h('h2', 'Who brews at the fair?'));
-  const sum = h('div.ssum', h('div.sfaces', [o.me].concat(o.seats).map(c => h('span', { html: avHTML(c, 64) }))), h('span.sline', tableLine(o) + ' · ' + setChoice(o)[1] + (o.aunts ? ' · Hedge Aunts' : '')), h('button.btn.alt', { 'data-a': 'cfgopen', type: 'button', 'aria-expanded': open ? 'true' : 'false' }, 'Configure'));
+  const sum = h('div.ssum', h('div.sfaces', [o.me].concat(o.seats).map(c => h('span', { html: avHTML(c, 64) }))), h('span.sline', tableLine(o) + ' · ' + setChoice(o)[1] + boxNames(o)), h('button.btn.alt', { 'data-a': 'cfgopen', type: 'button', 'aria-expanded': open ? 'true' : 'false' }, 'Configure'));
   const cfg = h('div.cfg#cfg', { hidden: ph && !open ? true : null, role: ph ? 'dialog' : null, 'aria-label': ph ? 'Configure the table' : null },
     ph ? h('div.cfghead', h('b', 'Configure the table')) : null,
     h('div.seg', h('span.lbl', 'Table for'), npChoices(optObj()).map(v => h('button.chipb' + (o.np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': o.np === v ? 'true' : 'false' }, v))),
@@ -139,6 +140,8 @@ function setupEl() {
     h('p.sm', o.tubes ? 'A second droplet and 12 rewards: rubies, points and chips. For players who know the game.' : 'The plain side, best for a first game.'),
     h('div.seg', h('span.lbl', 'Hedge Aunts'), h('div.setpick', auntChips(o))),
     h('p.sm', o.aunts ? 'Three aunts help you once each. A fifth maker, more books, the Moonbell and bowls for a full pot.' : 'Off. Turn it on for up to 5 makers, more books and three helpful aunts.'),
+    h('div.seg', h('span.lbl', 'Night Distillers'), h('div.setpick', stillChips(o))),
+    h('p.sm', o.still ? 'You treat a patient. Every brew also makes essence, and your patient turns it into help.' : 'Off. For makers who know the game well.'),
     h('div.dgrid', (o.aunts ? [0, 1, 2, 3, 4] : [0, 1, 2, 3]).map(c => charCard(c, o))),
     ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
   const bStart = h('button.sbtn.big', { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the fair'), h('span', 'You against ' + nameList(o.seats.map(c => PN[c]))));
@@ -228,9 +231,11 @@ document.addEventListener('click', ev => {
     case 'gfx': setGfx && setGfx(d.v); renderMenu(); break;
     case 'menu': showStart(); break;
     case 'start': newGame(d.m, optObj()); break;   // W471: Play is always a clean game; Learn to play is the coached one
-    case 'opt': { const o = optObj(); if (d.k === 'np') setNp(+d.v); else if (d.k === 'tubes') o.tubes = +d.v; else if (d.k === 'aunts') setAunts(o, +d.v); else if (d.k === 'sets') o.sets = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
+    case 'opt': { const o = optObj(); if (d.k === 'np') setNp(+d.v); else if (d.k === 'tubes') o.tubes = +d.v; else if (d.k === 'aunts') setAunts(o, +d.v); else if (d.k === 'still') setStill(o, +d.v); else if (d.k === 'sets') o.sets = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
     case 'ownset': { const o = optObj(); o.own = Object.assign(ownSets(o), { [d.c]: +d.v }); renderStart(); break; }
     case 'aunts': auntSheet(); break;
+    case 'patient': patientSheet(); break;
+    case 'lostopen': UI.lostOpen = !UI.lostOpen; render(); break;
     case 'lvall': { const o = optObj(); o.lvBy = Object.assign({}, o.lvBy); [0, 1, 2, 3].forEach(c => { if (c !== o.me) o.lvBy[c] = d.v; }); renderStart(); break; }
     case 'lv': { const o = optObj(); o.lvBy = Object.assign({}, o.lvBy); o.lvBy[+d.c] = d.v; renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
@@ -266,7 +271,7 @@ function applyPhone() {
   let ph = short <= 500 || (window.matchMedia && matchMedia('(pointer:coarse)').matches && short <= 600);
   if (q) ph = q[1] === '1';
   const r = document.documentElement.classList, was = r.contains('ph');
-  const shortP = ph && w < hh && hh < 600; r.toggle('ph', ph); r.toggle('ph-short', shortP); document.documentElement.style.setProperty('--dockh', (shortP ? 168 : 206) + 'px'); r.toggle('ph-p', ph && w < hh); r.toggle('ph-l', ph && w >= hh);
+  const shortP = ph && w < hh && hh < 600; r.toggle('ph', ph); r.toggle('ph-short', shortP); document.documentElement.style.setProperty('--dockh', (shortP ? 168 : 238) + 'px'); r.toggle('ph-p', ph && w < hh); r.toggle('ph-l', ph && w >= hh);
   document.documentElement.style.setProperty('--rail', Math.max(220, Math.min(292, Math.round(w * .33))) + 'px');
   document.documentElement.style.setProperty('--gx-sheet-h', (ph ? 'var(--dockh)' : '46dvh'));
   placePrompt(); if (was !== ph) { if (G && UI.started) render(); const st = $('#start'); if (st && !st.hidden && !(typeof NET !== 'undefined' && NET.on) && UI.sv === 'setup') renderStart(); }

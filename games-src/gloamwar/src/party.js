@@ -6,9 +6,10 @@ function mpSetup(G, n) { G.mp = { n: n, lead: { D: 'D1', G: 'G1' }, step: 0, sea
 function mpSeats(G, s) { return s === 'D' && G.mp.n === 3 ? ['D1'] : [s + '1', s + '2']; }
 function mpOther(G, s) { return mpSeats(G, s).filter(function (x) { return x !== G.mp.lead[s]; })[0] || G.mp.lead[s]; }
 function mpSeatOf(G, k) { if (!NATIONS[k]) return MPCHAR[k] || null; var s = natSide(k); return s === 'D' && G.mp.n === 3 ? 'D1' : s + MPNAT[k]; }
-function mpOwns(G, seat, c) { return (G.mp.own[c] || G.mp.lead[CARD[c].deck[0]]) === seat; }
+function mpOwns(G, seat, c) { return CARD[c].deck[1] === 'P' && CARD[c].deck[0] === seat[0] || (G.mp.own[c] || G.mp.lead[CARD[c].deck[0]]) === seat; }
 function mpHand(G, seat) { return G.hand[seat[0]].filter(function (c) { return mpOwns(G, seat, c); }); }
-function handOf(G, s) { return G.mp && G.mp.me && G.mp.me[0] === s ? mpHand(G, G.mp.me) : G.hand[s] || []; }   // the cards the person at the screen may see
+function handOf(G, s) { return G.phand ? evHand(G, s).concat(G.phand[s] || []) : evHand(G, s); }
+function evHand(G, s) { return G.mp && G.mp.me && G.mp.me[0] === s ? mpHand(G, G.mp.me) : G.hand[s] || []; }   // the cards the person at the screen may see
 function mpLimit(G, seat) { return mpSeats(G, seat[0]).length > 1 ? 4 : 6; }
 function mpLead(G, a) {   // who leads an army: more units, then more elites, then the leading player
   var s = armySide(a || {}), t = {}; if (!s) return null; var se = mpSeats(G, s); if (se.length < 2) return se[0]; se.forEach(function (x) { t[x] = [0, 0]; });

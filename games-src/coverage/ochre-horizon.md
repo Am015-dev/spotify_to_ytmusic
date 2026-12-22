@@ -140,26 +140,26 @@
 | Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | in | boxes-test.js x4: solo: the other aim is a rating of 63 |
 | Use without openers | adds: projects and companies may be used alone | in | boxes-test.js x4: projects and companies without the openers |
 
-### Moon outposts (2018, off by default): not started
+### Moon outposts (2018, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Project cards | 49 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Outpost tiles | 11 | 0 | missing | BOOK |
-| Trade fleets | 8 | 0 | missing | BOOK |
-| Track markers | 8 | 0 | missing | BOOK |
-| Fleet and reference tiles | 2 | 0 | missing | BOOK |
-| Settle standard project | 1 | 0 | missing | BOOK |
+| Project cards | 49 | 49 | in | BOOK |
+| Companies | 5 | 5 | in | BOOK |
+| Outpost tiles | 11 | 11 | in | BOOK |
+| Trade fleets | 8 | 8 | in | BOOK |
+| Track markers | 8 | 8 | in | BOOK |
+| Fleet and reference tiles | 2 | 2 | in | BOOK |
+| Settle standard project | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | missing |  |
-| Closed tiles | adds: three tiles open only when a card can hold their resource | missing |  |
-| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | missing |  |
-| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | missing |  |
-| After production | adds: solar phase: fleets return, markers +1 | missing |  |
-| Solo | exception: mc production -2; draw 4 tiles keep 3 | missing |  |
+| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | in | boxes-test.js x5: set-up: 5 tiles for two |
+| Closed tiles | adds: three tiles open only when a card can hold their resource | in | boxes-test.js x5: a closed tile opens |
+| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | in | boxes-test.js x5: settle: 17 credits, one each, three in all |
+| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | in | boxes-test.js x5: a trade costs 9 credits; every settler is paid once for each cube |
+| After production | adds: solar phase: fleets return, markers +1 | in | boxes-test.js x5: after the harvest the ships come home |
+| Solo | exception: mc production -2; draw 4 tiles keep 3 | in | boxes-test.js x5: alone: credit production -2, four tiles, one goes back |
 
 ### The council (2019, off by default): not started
 

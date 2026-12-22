@@ -114,6 +114,16 @@ const PAGES=[
   ['row',M('icon-act-threat'),'New mornings','Seven more event cards. Some switch off Rest, tidying or skills for a day.'],
   ['row',M('back-default'),'New mystery cards','The chart marks the next new land: one exploring job there digs for 3 treasures.'],
   ['row',act('explore'),'New finds','Bandage and grog help after a throw, the pistol in a fight.']]},
+ {id:'driftwood2',title:'Driftwood: camp and tools',blocks:[
+  ['row',res('shelter'),'Better shelters','With a shelter, the workshop offers one more job for the land under our camp. It stays behind when we move to other land.'],
+  ['row',A('inv-pot'),'Glass','Make Glass first. Eight new tools need it.'],
+  ['row',act('gather'),'Beach, garden and pen','Search the beach once a day. Plains bring herbs that heal. Birds can go into the pen: two give 1 food a day.'],
+  ['line','On The Smoking Mountain we can climb the volcano on days 1 to 3.']]},
+ {id:'driftwood3',title:'Driftwood: people',blocks:[
+  ['row',()=>XFACE('gamer'),'Gamer and Sailor','Two more castaways, with their own skills and life.'],
+  ['row',()=>XFACE('artist'),'The crew','One may come along, or a hunting dog. They make the game easier and do not count as castaways.'],
+  ['row',M('camp-log'),'Traits','Each castaway gets one: something harder, something easier. Tap a castaway to read it.'],
+  ['row',M('camp-whisper'),'Secrets','A trouble or a hope until it is settled. At one table, read only your own.']]},
  scen('marooned','Marooned',[
   ['example',goal('marooned'),'1. Marooned, 12 days.'],
   ['line','Make <b>Fire</b>, and build a <b>signal pile</b> of 15 wood.'],
@@ -156,6 +166,24 @@ const PAGES=[
   ['line','Have a shelter, with roof, palisade and weapon at 1 or more, and all 9 dealt inventions, when a day ends.'],
   ['line','Children arrive on days 7, 9 and 11. They must be fed.'],
   ['line','Book cards spoil crops. Totems are wasteland. Restore land removes a black marker.']]),
+ scen('cages','The Cage Thieves',[
+  ['example',goal('cages'),'Driftwood Box, sheet 10. 10 days.'],
+  ['line','Save 3 hurt animals and have the camp on the first beach when a day ends.'],
+  ['line','Make a <b>Cage</b> (rope, 2 wood) for each. Then send 2 pawns, once a day: a fight of strength 4 without food or fur.'],
+  ['line','Each saved animal eats 1 food a night. If one starves, you lose.'],
+  ['line','Two places are wild rivers. Gathering takes 1 more pawn. New land gives 1 of each thing seen there. Book cards: morale −1.']]),
+ scen('clocks','Yesterday and Today',[
+  ['example',goal('clocks'),'Driftwood Box, sheet 11. 10 days.'],
+  ['line','Odd days are the past: animals come. Even days are the present: it rains, and at the end everyone loses 1 life.'],
+  ['line','Totem lands hold the plants: 1 and 3 if found in the past, 2 and 4 in the present. Gather each in its own time.'],
+  ['line','With all 4, mix the cure on an even day and live to its end.'],
+  ['line','Book cards: a trap in the past, 1 life each in the present. Finds differ too.']]),
+ scen('cove','The Clock and the Crocodile',[
+  ['example',goal('cove'),'Driftwood Box, extra sheet. 6 days.'],
+  ['line','When day 6 ends: a way from camp to the bay, the crocodile in the bay, a spear for each (Friday too), 2 determination each.'],
+  ['line','Lure it: 1 food and a gather job on a land next to it. Nobody gathers where it is.'],
+  ['line','Everyone starts with 5 life lost. No skills, no own inventions. A gather job gives 2. Tidying only lifts morale. Threats do nothing.'],
+  ['line','A secret spell throws any die again, twice.']]),
  {id:'mystery',title:'Mystery cards',blocks:[
   ['line','A search says what counts: treasures, traps or creatures. Other cards are put aside and do not count.'],
   ['step','Turn cards until one counts. A trap or creature strikes at once.'],
@@ -172,7 +200,7 @@ const PAGES=[
   ['line','Four castaways: Carpenter, Cook, Explorer and Soldier. Tap Goal, then <b>All cards</b>, to see everything, with search.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card text and art are ours. Rules and numbers follow a published co-operative survival board game.'],
-  ['line','Six scenarios. Sheet 7 is a licensed bonus and is not offered.'],
+  ['line','Six scenarios, and more in the Driftwood Box. Sheet 7 is a licensed bonus and is not offered.'],
   ['line','You pick who plays under <b>Change</b>. The Soldier is of less use with one or two castaways.'],
   ['line','Healing and moving camp at night are offered to you then.']]}];
 GXR.init({key:'shipwreck-isle',title:'Rules',pages:PAGES,opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},

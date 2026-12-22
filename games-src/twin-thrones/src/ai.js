@@ -2,7 +2,7 @@
 (function () {
   var E = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./engine.js') : TT.E;
   var D = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./data.js') : TT;
-  var PRM = { cw1: 0.55, cw2: 0.1, cardv: 3.1, wv: 6.1, prod12: 2.05, prod3: 0.6, choice: 2.5, sci: 0.86, sci4: 5, sci1: 0.7, mil: 0.3, mil7: 14, sci5: 40, tok: 1.5, yel: 0.7, sellpen: 1.5, topk: 4, h3: 0.5, opp: 0.54, blue: 0, god: 4 };
+  var PRM = { cw1: 0.55, cw2: 0.1, cardv: 3.1, wv: 6.1, prod12: 2.05, prod3: 0.6, choice: 2.5, sci: 0.86, sci4: 5, sci1: 0.7, mil: 0.3, mil7: 14, sci5: 40, tok: 1.5, yel: 0.7, sellpen: 1.5, topk: 4, h3: 0.5, opp: 0.54, blue: 0, god: 4, edict: 1.6, plot: 1.5, ready: 5, steps: 1.2, lone: 1.2 };
   // how a rival of the journey likes to win: a few weights changed while his move is chosen
   var STYLES = { war: { mil: 2.2, mil7: 30 }, science: { sci: 4, sci1: 2.4, sci4: 12, tok: 3 }, wonders: { wv: 10 }, trade: { cw1: 0.8, yel: 2.2 }, civic: { blue: 0.5 } };
   function feat(G, p) {
@@ -17,7 +17,7 @@
     return v;
   }
   function ev(G, p) { if (G.over) return G.winner === p ? 999 : G.winner === 1 - p ? -999 : 0; return feat(G, p) - PRM.opp * feat(G, 1 - p); }
-  function wval(id) { var w = D.BYID[id], n = 0; for (var k in w.cost) n += w.cost[k]; return (w.vp || 0) + 2.2 * (w.again ? 1 : 0) + 1.6 * (w.shields || 0) + (w.coin || 0) / 2 + (w.choice ? 2 : 0) + (w.destroy ? 2 : 0) + (w.steal ? 2 : 0) + (w.library ? 3 : 0) + (w.revive ? 1 : 0) + (w.godcut ? 4 : 0) + (w.ask ? 4 : 0) - 0.5 * n; }
+  function wval(id) { var w = D.BYID[id], n = 0; for (var k in w.cost) n += w.cost[k]; return (w.vp || 0) + 2.2 * (w.again ? 1 : 0) + 1.6 * (w.shields || 0) + (w.coin || 0) / 2 + (w.choice ? 2 : 0) + (w.destroy ? 2 : 0) + (w.steal ? 2 : 0) + (w.library ? 3 : 0) + (w.revive ? 1 : 0) + (w.godcut ? 4 : 0) + (w.ask ? 4 : 0) + (w.pick ? 3 : 0) - 0.5 * n; }
   function tryApply(G, m) { var g = E.clone(G); try { E.apply(g, m); } catch (e) { return null; } return g; }
   // resolve the player's own pending questions greedily (inside a simulation)
   function settle(G, p) {
@@ -54,12 +54,14 @@
       if (G.pend[0].type === 'first') return M.filter(function (m) { return m.who === p; })[0];
       var best = M[0], bs = -1e9; M.forEach(function (m) { var g = tryApply(G, m); var v = g ? ev(g, p) + rng() * 0.01 : -1e9; if (v > bs) { bs = v; best = m; } }); return best;
     }
+    if (G.lead) return alone(G, M, p, level, rng);
     var dn = {}, S = E.mask(G), scored = [], hardG = [], hasBuild = {}; M.forEach(function (m) { if (m.t === 'build') hasBuild[m.i] = 1; });
     M.forEach(function (m) {
       var g = tryApply(S, m); if (!g) return; settle(g, p);
       var v = ev(g, p);
       if (dn[m.i] == null) dn[m.i] = m.i == null ? 0 : 0.45 * denial(S, p, m.i);   // calling a god takes no card away
       v += dn[m.i];
+      if (m.t === 'plot') v += PRM.ready + 0.5;   // it costs no turn: what it does is all gain
       if (m.t === 'discard' && hasBuild[m.i]) v -= PRM.sellpen + 0.15 * Math.max(0, G.players[p].coins - 8);   // do not sell what you can build, least of all while rich
       if (deep(level) && !g.over && E.sideToAct(g) === 1 - p) {
         var worst = 1e9, R = E.validMoves(g);
@@ -93,6 +95,19 @@
     // W492: Easy and Normal slip like a human: sometimes they take a lesser move from their top few (Normal ~2 of 3 vs a sensible new player)
     var sl = slip(level); if (sl && scored.length > 1 && rng() < sl[0]) return scored[1 + Math.floor(rng() * Math.min(sl[1], scored.length - 1))][1];
     return scored[0][1];
+  }
+  // against a leader of the box Playing Alone: he does not choose, so weigh each move by what his twelve decision cards would do next
+  function alone(G, M, p, level, rng) {
+    var S = E.mask(G), out = M.map(function (m) { var g = tryApply(S, m); return [g ? reply(settle(g, p), p, 2) + rng() * 0.05 : -1e9, m]; }).sort(function (a, b) { return b[0] - a[0]; });
+    var sl = slip(level); return sl && out.length > 1 && rng() < sl[0] ? out[1 + Math.floor(rng() * Math.min(sl[1], out.length - 1))][1] : out[0][1];
+  }
+  function reply(g, p, deep) {
+    if (g.over || E.sideToAct(g) !== 1 - p || g.pend.length) return ev(g, p);
+    var sum = 0, memo = {};
+    D.DECISIONS.forEach(function (d, i) {
+      g.lead.deck = [i].concat(g.lead.deck.slice(1)); var m = E.validMoves(g)[0], turn = E.X.goesOn(g, i), k = m.i + ':' + turn; if (!(k in memo)) { var h = tryApply(g, m); memo[k] = h ? (h.over ? ev(h, p) : deep > 1 && turn ? reply(settle(h, 1 - p), p, deep - 1) : ev(settle(h, 1 - p), p)) : ev(g, p); } sum += Math.max(-120, memo[k]);
+    });
+    return sum / D.DECISIONS.length;
   }
   // value of a move for p after its own follow-up choices (token / revive / burn) are settled; used to rate your move
   function value(G, m, p) { var g = tryApply(G, m); if (!g) return null; settle(g, p); return ev(g, p); }

@@ -87,13 +87,15 @@ async function pxTextures() {
   PX.tex.cardGlow = mk(96, 124, (x, w, h) => { x.filter = 'blur(8px)'; x.fillStyle = 'rgba(255,205,70,.95)'; x.beginPath(); x.roundRect ? x.roundRect(14, 14, w - 28, h - 28, 10) : x.rect(14, 14, w - 28, h - 28); x.fill(); });
 }
 function svgImgP(svg) { return pxLoadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); }
+// x1: the colour dot of a dish, on a canvas where the plate is d wide around (cx, cy)
+function pxDot(x, type, cx, cy, d) { if (!soyOn) return; x.beginPath(); x.arc(cx + d * .36, cy - d * .36, Math.max(4, d * .12), 0, Math.PI * 2); x.fillStyle = SOY_TAGS[type.replace('-nigiri', '')]; x.fill(); x.lineWidth = Math.max(1.2, d * .035); x.strokeStyle = '#fffaf0'; x.stroke(); }
 // a dish in the hand, w CSS px wide: only the painted plate (its name is real text on the button, so it stays sharp)
 function pxFace(type, w, on) {
-  const r = Math.min(3, Math.max(PX.res, window.devicePixelRatio || 1)), key = type + '|' + (on || '') + '|' + w + '|' + r;
+  const r = Math.min(3, Math.max(PX.res, window.devicePixelRatio || 1)), key = type + '|' + (on || '') + '|' + w + '|' + r + (soyOn ? '|x1' : '');
   if (PX.tex['f:' + key]) return PX.tex['f:' + key];
   const im = PX.img[type === 'wasabi' && on ? 'wasabi-nigiri' : type]; if (!im) return null;
   const H = Math.round(w * 1.4), c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(H * r); const x = c.getContext('2d'); x.scale(r, r);
-  x.drawImage(im, -w * .04, -w * .04, w * 1.08, w * 1.08);
+  x.drawImage(im, -w * .04, -w * .04, w * 1.08, w * 1.08); pxDot(x, type, w * .5, w * .5, w);
   const tex = PIXI.Texture.from(c); tex.__w = w; PX.tex['f:' + key] = tex; return tex;
 }
 function pxBack(w) {
@@ -230,8 +232,8 @@ function pxPlateObj(key, s) {
 // the painting scaled once to the size it is shown at: smooth plate rims at every size
 function pxDisc(ak, d) {
   const im = PX.img[ak]; if (!im) return PX.tex[ak] || PIXI.Texture.WHITE;
-  const px = Math.min(im.naturalWidth || 384, Math.max(48, Math.ceil(d * 1.12 * PX.res / 12) * 12)), key = 'd:' + ak + '|' + px; if (PX.tex[key]) return PX.tex[key];
-  const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, px, px); return PX.tex[key] = PIXI.Texture.from(c);
+  const px = Math.min(im.naturalWidth || 384, Math.max(48, Math.ceil(d * 1.12 * PX.res / 12) * 12)), key = 'd:' + ak + '|' + px + (soyOn ? '|x1' : ''); if (PX.tex[key]) return PX.tex[key];
+  const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, px, px); pxDot(x, ak, px / 2, px / 2, px * .9); return PX.tex[key] = PIXI.Texture.from(c);
 }
 function pxPlateTex(o) {
   const dis = o.dishes;   // a Seaweed Roll pile: each plate shows its own roll (roll1/2/3), in the order taken

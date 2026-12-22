@@ -93,14 +93,16 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
   };
   V.tileName = function (x) {
     if (!x) return '';
-    if (x.t === 'bld') return V.BLD[x.k].name;
+    if (x.t === 'bld') return (V.BLD[x.k] || V.BOXBLD[x.k]).name;
+    if (x.t === 'dbl') return V.FRUIT[x.a] + ' and ' + V.FRUIT[x.b].toLowerCase(); if (x.t === 'way') return V.WAY.name; if (x.t === 'wild') return 'Turned tile'; if (x.k === 'flock') return V.SWANS.name;
     if (x.t === 'know') return 'Lore: ' + V.KNOWBY[x.k].name;
     if (x.t === 'pas') return x.n + ' ' + V.ANIMALS[x.k];
     return { castle: 'Keep', mine: 'Mine', ship: 'Barge' }[x.t];
   };
   V.tileText = function (x) {
     if (!x) return '';
-    if (x.t === 'bld') return V.BLD[x.k].text + ' A quarter may not hold two of the same Building.';
+    if (x.t === 'dbl') return 'Two trees for your terraces. They fill two places in storage.'; if (x.t === 'way') return V.WAY.text; if (x.t === 'wild') return 'Goes on any colour. It fills the space and does nothing else.'; if (x.k === 'flock') return V.SWANS.text;
+    if (x.t === 'bld') return (V.BLD[x.k] || V.BOXBLD[x.k]).text + ' A quarter may not hold two of the same Building.';
     if (x.t === 'know') return V.KNOWBY[x.k].text;
     if (x.t === 'pas') return V.PAS.text;
     return { castle: V.KEEP.text, mine: V.MINE.text, ship: V.SHIP.text }[x.t];

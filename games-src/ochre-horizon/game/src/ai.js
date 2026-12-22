@@ -26,8 +26,8 @@
     switch (o.op) {
       case 'gain': case 'lose': return n * U.st[o.r]; case 'steal': return n * U.st[o.r] * 1.4; case 'prod': return n * U.pr[o.r] * U.gl;
       case 'temp': case 'oxy': case 'ocean': case 'tr': return n * U.tr; case 'trper': return n * U.tr * OH.perCount(p, o.per);
-      case 'gainper': return n * U.st[o.r] * Math.floor(OH.perCount(p, o.per) / (o.div || 1)); case 'prodper': return n * U.pr[o.r] * U.gl * Math.floor(OH.perCount(p, o.per) / (o.div || 1));
-      case 'draw': return n * 3.5; case 'find': return n * 4.2; case 'sister': return Math.min(n, (OH.SIS_MAX - (OH.G.sister || 0)) / 2) * U.tr; case 'addper': return OH.holders(p, { to: 'any', kind: o.kind, tag: o.tag }, c.id).length ? OH.perCount(p, o.per) * 2 : 0; case 'drop': return -3 * n; case 'rdraw': return -1.5 * n; case 'spend': return -2.5 * n; case 'cashres': return (OH.G.pl[p].res[c.id] || 1) * n * U.st[o.r] * .6; case 'again': return 5; case 'lowprod': return n * 1.4 * U.gl; case 'openers': return 14; case 'playhand': return o.disc ? 14 : 6; case 'freeprize': return OH.G.solo ? 0 : 2.5 * U.vp; case 'look': return o.pay ? 1.8 : o.keep * 4.5; case 'cycle': return 1.2; case 'reveal': return OH.G.pl[p].res[c.id] ? 0 : .09 * (c.vp.n || 1) * U.vp;
+      case 'gainper': if (o.per === 'here') return n * U.st[o.r] * Math.min(o.max || 99, OH.G.pl[p].res[c.id] || 0); return n * U.st[o.r] * Math.floor(OH.perCount(p, o.per) / (o.div || 1)); case 'prodper': return n * U.pr[o.r] * U.gl * Math.floor(OH.perCount(p, o.per) / (o.div || 1));
+      case 'draw': return n * 3.5; case 'find': return n * 4.2; case 'sister': return Math.min(n, (OH.SIS_MAX - (OH.G.sister || 0)) / 2) * U.tr; case 'addper': return OH.holders(p, { to: 'any', kind: o.kind, tag: o.tag }, c.id).length ? OH.perCount(p, o.per) * 2 : 0; case 'drop': return -3 * n; case 'rdraw': return -1.5 * n; case 'spend': return -2.5 * n; case 'cashres': return (OH.G.pl[p].res[c.id] || 1) * n * U.st[o.r] * .6; case 'again': return 5; case 'settle': return 9; case 'fleet': return 4 * U.gl; case 'bonuses': return OH.outposts(p) * 2.5; case 'newtile': return 2; case 'freetrade': return 8; case 'markers': return 2; case 'drawper': return 3.5 * Math.floor(OH.perCount(p, o.per) / (o.div || 1)); case 'lowprod': return n * 1.4 * U.gl; case 'openers': return 14; case 'playhand': return o.disc ? 14 : 6; case 'freeprize': return OH.G.solo ? 0 : 2.5 * U.vp; case 'look': return o.pay ? 1.8 : o.keep * 4.5; case 'cycle': return 1.2; case 'reveal': return OH.G.pl[p].res[c.id] ? 0 : .09 * (c.vp.n || 1) * U.vp;
       case 'useres': return n * res(1.5); case 'take': return n * res(1.5) * 1.3; case 'rcard': return n * 3; case 'rprod': return 3; case 'rres': return n * .7;
       case 'addres': return o.to === 'self' ? n * res(1.5) : o.to === 'played' ? 1.5 : Math.max.apply(null, [0].concat(OH.holders(p, o, c.id).map(function (id) { var h = OH.card(id); return h.vp && h.vp.per === 'res' ? n * U.vp / (h.vp.every || 1) : n * 2.5; })));
       case 'choose': return Math.max.apply(null, o.opts.map(function (l) { return opsVal(l, c, U, p); })); case 'iftags': return opsVal(OH.tagCount(p, o.tag) >= o.n ? o.then : o.other, c, U, p);
@@ -41,7 +41,7 @@
     switch (e.e) {
       case 'disc': return e.n * (e.tag ? OFTEN[e.tag] : 1.9); case 'onTag': return w * [].concat(e.tag).reduce(function (n, t) { return n + OFTEN[t]; }, 0) * (e.event ? .4 : 1) * (e.any ? 1 + (N - 1) * .7 : 1);
       case 'onTile': return w * (e.t === 'ocean' ? .7 : .4) * (e.any ? N === 1 ? 1 : 1.7 : 1); case 'steelVal': return .8 + G.pl[p].prod.steel; case 'tiVal': return .8 + G.pl[p].prod.ti; case 'reqSlack': return e.n * 1.2;
-      case 'onPay': case 'onStd': return w * .5; case 'onBonus': return w * .25; case 'heatAsMc': return .8 + G.pl[p].prod.heat * .2; case 'protect': return N > 1 ? 1 : 0; case 'pays': return e.n * .5; case 'onStep': return w * 1.2; case 'prodGain': return 2; case 'sisterSlack': return 1; case 'onVP': return w * .9;
+      case 'onPay': case 'onStd': return w * .5; case 'onBonus': return w * .25; case 'heatAsMc': return .8 + G.pl[p].prod.heat * .2; case 'protect': return N > 1 ? 1 : 0; case 'pays': return e.n * .5; case 'onStep': return w * 1.2; case 'tradeDisc': return e.n; case 'tradeStep': return e.n * 1.3; case 'newKind': return 1.5; case 'cardPrice': return (3 - e.n) * 1.6; case 'onSettle': return w * .4; case 'heatFrom': return .8; case 'prodGain': return 2; case 'sisterSlack': return 1; case 'onVP': return w * .9;
     }
     return .8;
   }
@@ -63,6 +63,7 @@
     });
     OH.effects(p).forEach(function (x) { v += Math.min(12, effVal(x, G, p, U)) * U.gl * .8; });
     for (r in P.res) if (P.res[r]) { var h = OH.card(r); (h.action || []).forEach(function (a) { var use = a.cost.filter(function (o) { return o.op === 'useres'; })[0]; if (use) v += Math.min(P.res[r] / use.n, U.gl + 1) * opsVal(a.do, h, U, p) * .7; }); if (h.id === 'p059') v += Math.min(2, P.res[r]) * 2; }   // what lies there waits for its step
+    if (G.out) v += OH.outposts(p) * 1.3 * U.gl + ((P.ships || 1) - 1) * 3.5 * U.gl;
     if (P.next) v += P.next.disc ? Math.min(P.next.disc, Math.max.apply(null, [0].concat(P.hand.map(function (id) { return OH.CARDS[id].cost; })))) * .8 : 2;
     if (W.tags) for (r in W.tags) v += Math.min(8, OH.tagCount(p, r)) * W.tags[r] * Math.min(1, U.gl / 3);
     var room = Math.min(1, U.gl / 4), n = 0;
@@ -142,9 +143,10 @@
   // what a head start is worth to me: play it on a copy
   function openerWorth(p, id) { return onCopy(function (G) { var P = G.pl[p], b; P.mc += 40; P.offer = null; G.pl.forEach(function (Q) { Q.openers = []; }); P.openers = [id]; G.phase = 'openers'; G.turn = p; G.pending = null; G.q = []; b = value(G, p); if (!OH.performMove({ t: 'opener', id: id })) return -99; settle(p, 1); return value(G, p) - b; }); }
   function chooseOpeners(p, ids) { return ids.map(function (id) { return { id: id, w: openerWorth(p, id) }; }).sort(function (a, b) { return b.w - a.w; }).slice(0, 2).map(function (x) { return x.id; }); }
-  function chooseBuys(p, ids, budget, level) {
+  function chooseBuys(p, ids, budget, level, price) {
+    price = price || OH.buyPrice(p);
     var hand = OH.G.pl[p].hand.length, out = [];
-    ids.map(function (id) { return { id: id, w: cardWorth(p, id) + (Math.random() - .5) * (level === 'easy' ? 20 : 2) }; }).sort(function (a, b) { return b.w - a.w; }).forEach(function (s) { if (s.w > K.buy + Math.max(0, hand + out.length - 6) * 1.6 && (out.length + 1) * 3 <= budget) out.push(s.id); });
+    ids.map(function (id) { return { id: id, w: cardWorth(p, id) + (Math.random() - .5) * (level === 'easy' ? 20 : 2) }; }).sort(function (a, b) { return b.w - a.w; }).forEach(function (s) { if (s.w > K.buy + price - 3 + Math.max(0, hand + out.length - 6) * 1.6 && (out.length + 1) * price <= budget) out.push(s.id); });
     return out;
   }
   // the plan that fits company and first cards
@@ -165,8 +167,8 @@
       var best = null, bv = -1e9, ho = P.offer.openers && chooseOpeners(p, P.offer.openers);
       P.offer.corps.forEach(function (cid) {
         var C = OH.CORPS[cid], keep = P.plan; P.plan = keep || choosePlan(cid, P.offer.cards);
-        var buys = chooseBuys(p, P.offer.cards, C.mc - 20, level), v = tryMove({ t: 'setup', corp: cid, buy: buys, openers: ho }, p, 1), pl = P.plan; P.plan = keep;
-        if (v > bv) { bv = v; best = { t: 'setup', corp: cid, buy: buys, plan: pl }; if (ho) best.openers = ho; }
+        var buys = chooseBuys(p, P.offer.cards, C.mc - 20, level, OH.buyPrice(p, cid)), back = mv[0].back && (G.out.filter(function (t) { return t.shut; })[0] || G.out[3]).k, v = tryMove({ t: 'setup', corp: cid, buy: buys, openers: ho, back: back }, p, 1), pl = P.plan; P.plan = keep;
+        if (v > bv) { bv = v; best = { t: 'setup', corp: cid, buy: buys, plan: pl }; if (ho) best.openers = ho; if (back) best.back = back; }
       });
       if (!HINT && !P.plan) P.plan = best.plan; delete best.plan;
       return best;
