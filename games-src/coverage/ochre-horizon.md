@@ -1,0 +1,272 @@
+# ochre-horizon: what is in, what is missing (made by scripts/coverage.py)
+
+### The base game (2016, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Project cards, all | 208 | 208 | in: price, tags, requirement, effect, points: data/compare.js (run by rules-test.js) | LIST |
+| One-time (green) cards | 112 | 112 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
+| Lasting (blue) cards | 59 | 59 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
+| Event (red) cards | 37 | 37 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
+| Blue cards with an action | 35 | 35 | in: rules-test.js: 35 cards with an action | LIST |
+| Cards of the corporate block inside the 208 | 71 | 71 | in: data/compare.js (run by rules-test.js); cannot be switched off, see the rules | LIST |
+| Companies | 12 | 12 | in: data/compare.js (run by rules-test.js) | LIST |
+| Beginner company (book: 5 identical cards, one a player) | 1 | 1 | in: rules-test.js: 12 corporations + 1 beginner | BOOK |
+| Game board: map spaces | 61 | 61 | in: rules-test.js: 61 map spaces; all spaces and bonuses compared with LIST on 22 Dec | LIST |
+| Sea-only spaces | 12 | 12 | in: rules-test.js: 12 ocean spaces | BOOK |
+| Volcano spaces, reserved city site, off-planet city spaces | 7 | 7 | in: rules-test.js: 4 named volcanic spaces, 1 reserved, 2 off-map | BOOK |
+| Goals on the board | 5 | 5 | in: rules-test.js: milestones: rating 35, 3 cities | BOOK |
+| Prizes on the board | 5 | 5 | in: rules-test.js: awards: tiles, credit production | BOOK |
+| Sea tiles | 9 | 9 | in: rules-test.js: ocean max 9 | BOOK |
+| City/greenery tiles | 60 | 0 | ours: drawn on screen, no limit | BOOK |
+| Special tiles, each its own picture | 11 | 1 | part: one look for all special tiles (the capital counts and works) | BOOK |
+| Player boards | 5 | 5 | ours: screen mats; production and stock as published; no separate test of the picture | BOOK |
+| Player marker colours | 5 | 5 | ours: digital markers | BOOK |
+| Resource cubes (200) and the 3 big track markers | 203 | 0 | ours: digital numbers and tracks | BOOK |
+| Reference cards | 8 | 0 | ours: replaced by the rules page and the coach | BOOK |
+| First-player marker | 1 | 1 | ours: shown on screen | BOOK |
+| Standard projects (6, incl. selling cards) | 6 | 6 | in: rules-test.js: standard project costs; sell cards | BOOK |
+| Tags (building space power science jovian earth plant microbe animal city event) | 11 | 11 | in: data/compare.js (run by rules-test.js) | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 10 cards each, keep any at 3 each; company gives money and powers |  | in | rules-test.js: setup: cards cost 3 each |
+| Set-up: 2 companies dealt, beginner gets 10 cards free |  | in | rules-test.js: setup: each player offered 2 corps |
+| Rating starts 20, no production in the extended game |  | in | rules-test.js: setup: rating starts at 20 |
+| Temperature -30, oxygen 0, no seas |  | in | rules-test.js: globals start |
+| Generation 1 has no research and no order change |  | in | rules-test.js: after production: research with 4 cards each |
+| First player moves on clockwise each generation |  | in | rules-test.js: turn order runs clockwise |
+| Research: draw 4, buy any at 3, rest discarded; no hand limit |  | in | rules-test.js: research: buying costs 3 each |
+| Action phase: 1 or 2 actions, pass = out for the generation |  | in | rules-test.js: a passed player is skipped |
+| Card requirements (min and max, tags, production, tiles) |  | in | rules-test.js: requirements block play; max requirement |
+| Steel 2 on building, titanium 3 on space, no change given |  | in | rules-test.js: payment: my own mix |
+| Event cards turn face down: their tags stop counting |  | in | rules-test.js: event tags do not count |
+| Blue card action once a generation |  | in | rules-test.js: card action once per round |
+| Standard projects 11/14/18/23/25, city gives 1 mc production, selling 1 each |  | in | rules-test.js: standard project costs |
+| 8 plants -> greenery; 8 heat -> temperature |  | in | rules-test.js: 8 heat -> +1 temperature; 8 plants |
+| Production: energy to heat, mc = production + rating |  | in | rules-test.js: production: energy becomes heat |
+| Credit production may go to -5, no other below 0 |  | in | effects-test.js: production, stock, attacks checks; rules-test.js: negative production needs the production |
+| Each track step gives +1 rating to whoever raised it |  | in | rules-test.js: comet strike raises temp |
+| Full track: no more rating, the card may still be played |  | in | rules-test.js: maxed global: a card that raises it |
+| Track bonuses: -24 and -20 heat production, 0 sea, 8 % oxygen temperature |  | in | rules-test.js: temp bonus; oxygen bonus |
+| Sea only on sea spaces, max 9, owned by nobody |  | in | rules-test.js: oceans only on ocean spaces |
+| City never beside a city (reserved site excepted) |  | in | rules-test.js: cities never next to cities |
+| Greenery beside own tiles if possible, else anywhere; raises oxygen |  | in | rules-test.js: greenery next to your own tile |
+| Placement bonus and 2 mc per neighbouring sea |  | in | rules-test.js: placement bonus paid; each adjacent ocean |
+| Reserved and off-planet spaces only by their card |  | in | rules-test.js: reserved and off-map spaces |
+| A card that cannot place its tile cannot be played |  | in | effects-test.js: reserved site, the two places off the map |
+| Decrease any production: somebody (maybe me) loses the full amount, else unplayable |  | in | rules-test.js: production cut: nobody has it |
+| Remove resources from any player: all, part or nothing, any one player |  | part: ours takes the full amount, always from another player, and cannot be declined | rules-test.js: removing plants with 4 players |
+| Protected resources cannot be taken |  | in | effects-test.js: protected plants, animals and microbes stay |
+| Goals: 8 mc, need it now, one owner, 3 in the game, 5 points |  | in | rules-test.js: milestone: 8 credits |
+| Prizes: 8/14/20, 3 in the game, 5 and 2 points, ties in full, no second at 2 players |  | in | rules-test.js: award with 3 players |
+| Game ends after the generation in which all three are full; production still happens |  | in | rules-test.js: end: all globals maxed |
+| After the end each may still turn plants into greenery, in turn order |  | in | rules-test.js: end: all globals maxed -> final greenery |
+| Score: rating, goals, prizes, 1 per greenery, 1 per greenery beside own city, cards |  | in | rules-test.js: scoring: greenery 1 each |
+| Tie: most mc (full tie shared) |  | in | rules-test.js: tie-break: most credits |
+| Players 1 to 5 |  | in | rules-test.js: 20 random games with 5 player(s) |
+| Variant draft: take 1 of 4, direction alternates, not in generation 1 |  | in | rules-test.js: draft: even generations pass |
+| Variant standard game: no corporate block (137 cards, 10 companies), 1 production of all six |  | missing |  |
+| Solo: rating 14, 14 generations, no goals or prizes, win = planet finished |  | in | rules-test.js: solo: 14 generations exactly |
+| Solo: 2 neutral cities + greeneries placed by the cost numbers of 4 revealed cards |  | part: ours places them at random, not by revealed card costs | rules-test.js: solo: rating 14, two neutral cities |
+| Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
+| Solo: last greenery after generation 14 does not raise oxygen |  | part: ours lets it raise a non-full oxygen track; only matters for a lost game; no test |  |
+
+### Extra cards (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 0 | missing | LIST |
+| Extra opener cards | 11 | 0 | missing | LIST |
+| Extra companies | 10 | 0 | missing | LIST |
+| Tiles for the 3 replacement cards | 3 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
+| Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
+
+### Two more maps (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Map boards | 2 | 0 | missing | BOOK |
+| Goals (5 per map) | 10 | 0 | missing | BOOK |
+| Prizes (5 per map) | 10 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | missing |  |
+| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | missing |  |
+| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | missing |  |
+| Prize order | exception: the highest-rating prize is scored before the others | missing |  |
+
+### The sister planet (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Project cards | 49 | 0 | missing | BOOK |
+| Companies | 5 | 0 | missing | BOOK |
+| Sister board with track and 4 city spaces | 1 | 0 | missing | BOOK |
+| Track marker | 1 | 0 | missing | BOOK |
+| Extra goal and prize tile | 2 | 0 | missing | BOOK |
+| Extra standard project | 1 | 0 | missing | BOOK |
+| New resource (floater) and tag | 2 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Three planet tracks | adds: a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 % | missing |  |
+| End of game | exception: the fourth track does not end the game | missing |  |
+| Standard projects | adds: 15 mc raises the new track | missing |  |
+| 5 goals, 5 prizes, 3 of each | adds: a sixth goal (7 floaters) and prize (most new tags), still 3 | missing |  |
+| Requirement changers | adds: also change the new track's requirements | missing |  |
+| Turn order: production then next generation | adds: solar phase: end check, then the first player raises one track or places a sea for nobody | missing |  |
+| Solo goal | replaces: all four tracks must be full | missing |  |
+| Variants | adds: skip the government step; deal one new company each | missing |  |
+
+### Head start (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Opener cards | 35 | 0 | missing | BOOK |
+| Project cards | 7 | 0 | missing | BOOK |
+| Companies | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 4 openers dealt, keep 2 free, played after companies in player order | missing |  |
+| Wild tag | adds: chosen when used; nothing when played, not for prizes or scoring | missing |  |
+| Solo 14 generations | replaces: 12 generations with openers | missing |  |
+| Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | missing |  |
+| Use without openers | adds: projects and companies may be used alone | missing |  |
+
+### Moon outposts (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Project cards | 49 | 0 | missing | BOOK |
+| Companies | 5 | 0 | missing | BOOK |
+| Outpost tiles | 11 | 0 | missing | BOOK |
+| Trade fleets | 8 | 0 | missing | BOOK |
+| Track markers | 8 | 0 | missing | BOOK |
+| Fleet and reference tiles | 2 | 0 | missing | BOOK |
+| Settle standard project | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | missing |  |
+| Closed tiles | adds: three tiles open only when a card can hold their resource | missing |  |
+| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | missing |  |
+| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | missing |  |
+| After production | adds: solar phase: fleets return, markers +1 | missing |  |
+| Solo | exception: mc production -2; draw 4 tiles keep 3 | missing |  |
+
+### The council (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Event cards | 31 | 0 | missing | BOOK |
+| Project cards | 16 | 0 | missing | BOOK |
+| Companies | 5 | 0 | missing | BOOK |
+| Parties and policy tiles | 6 | 0 | missing | BOOK |
+| Neutral delegates | 14 | 0 | missing | BOOK |
+| Player delegates | 35 | 0 | missing | BOOK |
+| Council board and event board | 2 | 0 | missing | BOOK |
+| Dominance marker | 1 | 0 | missing | BOOK |
+| Rating-goal replacement tile | 1 | 0 | missing | BOOK |
+| Reference cards | 2 | 0 | missing | BOOK |
+| Promo event cards (need x3 and x5) | 5 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party | missing |  |
+| Goal: rating 35 | replaces: rating 26 | missing |  |
+| Actions | adds: lobby a delegate: free from the lobby once, else 5 mc | missing |  |
+| Leader, dominance, chairman | adds: strictly more delegates takes the post | missing |  |
+| Influence | adds: 0-3, changes event results; event counts capped at 5 | missing |  |
+| Ruling policy | adds: each party has an effect or action during action phase | missing |  |
+| Party requirements | adds: card needs that party ruling or 2 delegates of mine there | missing |  |
+| Rating | adds: everyone loses 1 rating each generation | missing |  |
+| After production | adds: council step: rating loss, event, new government and bonus, event cards move | missing |  |
+| First-player placements by events | exception: give no bonus or rating | missing |  |
+| Full track | exception: events cannot lower or raise it | missing |  |
+| Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | missing |  |
+| Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | missing |  |
+
+### Head start, second helping (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Opener cards | 25 | 0 | missing | BOOK |
+| Project cards | 24 | 0 | missing | LIST |
+| Companies | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Needs x4 | adds: only with the openers | missing |  |
+| Openers | exception: may have actions and effects, never count as blue cards | missing |  |
+| Card needs other boxes | adds: leave out or discard and redraw | missing |  |
+| Opener that cannot be done | adds: discard for 15 mc | missing |  |
+| Variant longer start | adds: 3 companies and 6 openers | missing |  |
+
+### The wide plain and the north sea (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Map boards | 2 | 0 | missing | BOOK |
+| Goals | 10 | 0 | missing | BOOK |
+| Prizes | 10 | 0 | missing | BOOK |
+| Extra sea tiles | 2 | 0 | missing | BOOK |
+| Extra city/greenery tiles | 13 | 0 | missing | BOOK |
+| Standard project tile | 1 | 0 | missing | BOOK |
+| Longer sister-planet board | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Planet tracks | replaces: wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33 | missing |  |
+| Track bonuses | replaces: wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22 | missing |  |
+| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
+| Placement bonuses | adds: delegate, energy, any-resource, paid temperature step | missing |  |
+| Volcano and reserved cards | exception: no reserved city; own volcano spaces | missing |  |
+
+### The north flats and the southern heights (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Map boards | 2 | 0 | missing | BOOK |
+| Goals | 10 | 0 | missing | BOOK |
+| Prizes | 10 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
+| Placement bonuses | adds: 2 cards on two sites; an outpost for 5 mc | missing |  |
+| Volcano and reserved cards | exception: flats: no restriction; heights: own volcanoes | missing |  |
+
+### Goals and prizes box (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Goal tiles | 35 | 0 | missing | BOOK |
+| Prize tiles | 35 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | missing |  |
+| With x3 | combination: its goal and prize are still added | missing |  |
+
+### The lone rival (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Rival boards (per map) | 6 | 0 | missing | BOOK |
+| Rival bonus cards | 32 | 0 | missing | BOOK |
+| Rival company cards | 46 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Solo goal and neutral opponent | replaces: a card-driven rival you must outscore | missing |  |
+| Rival turn | adds: action deck from unbought cards and bonus cards; tag tracks, no card text, no production | missing |  |
+| End | replaces: loss at generation 20 (18 with openers); rival scores its mc at a falling rate | missing |  |
+| Difficulty | adds: four levels | missing |  |
+| With x3, x4, x5, x6, x7 | combination: each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet) | missing |  |
