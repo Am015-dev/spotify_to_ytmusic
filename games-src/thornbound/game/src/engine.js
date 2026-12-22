@@ -24,7 +24,8 @@ function lg(t,seat,c,m){G.logN++;const e={i:G.logN,r:G.round,t,s:seat==null?-1:s
 const nm=s=>G.pl[s].name;
 const FN=s=>D.FNAME[G.pl[s].fac];
 // ---------------------------------------------------------------- card data
-function cdef(id){const s=own(id),k=id%100;if(isSim(s))return k>=50?seedDef(k-50):TB.SOLO.CARDS[k];return k<14?D.BASIC[k]:D.SITE[G.pl[s].fac][k-14]}
+function cdef(id){const s=own(id),k=id%100;if(isSim(s))return k>=50?seedDef(TB.solo.seedValue(k-50)):TB.SOLO.CARDS[k];return k<14?D.BASIC[k]:D.SITE[G.pl[s].fac][k-14]}
+const siteCost=id=>TB.solo&&G.sim?TB.solo.cost(cdef(id).lc):cdef(id).lc;
 function cname(id){if(id<0)return 'a hidden card';if(isSim(own(id)))return cdef(id).nm;const k=id%100;return k<14?D.BASICNAMES[G.pl[own(id)].fac][k]:cdef(id).nm}
 const KCD=n=>D.KC[n-1];
 const kname=n=>KCD(n).nm;
@@ -294,8 +295,8 @@ function dropKC(seat,j,occ,dest){const P=G.pl[seat],T=P.ks[j];if(!T)return;P.ks[
 AG.kcBold=d=>{const {seat,kc,occ}=d,P=G.pl[seat];if(occ!=null){toDisc(occ);rmLog(nm(seat)+'\'s bidding card '+cname(occ)+' goes to the Discard Pile. '+kname(kc)+' stays off the board, so nothing is tucked under it.',seat,[occ],'disc',kname(kc))}
   stat('acq:kc'+kc);
   if(kc===4||kc===34){removeFrom(G.klimbo,kc);P.sup.push(kc);lg(nm(seat)+' places '+kname(kc)+' in their Supply.',seat);return}
-  if(kc===7){stat('kc7');removeFrom(G.klimbo,7);G.kdisc.push(7);const lc=P.site.map(id=>cdef(id).lc);if(!lc.length){lg('Beacon Spire finds nothing left on the Site of Power.',seat);return}
-    const mn=Math.min(...lc),c=P.site.filter(id=>cdef(id).lc===mn);
+  if(kc===7){stat('kc7');removeFrom(G.klimbo,7);G.kdisc.push(7);const lc=P.site.map(id=>siteCost(id));if(!lc.length){lg('Beacon Spire finds nothing left on the Site of Power.',seat);return}
+    const mn=Math.min(...lc),c=P.site.filter(id=>siteCost(id)===mn);
     if(c.length===1)buySite(seat,c[0],true);else askPick(seat,'lighthouse','Beacon Spire: choose which cheapest Site of Power card you acquire.',c.map(id=>({k:'c'+id,id,label:cname(id)})),'lighthouse',{});return}
   if(kc===10||kc===43||kc===49){askPick(seat,'placeRegion','Place '+kname(kc)+' on a Region.',[0,1,2].map(r=>({k:'r'+r,r,label:regionName(r)})),'placeRegion',{seat,kc});return}
   if(kc===11){askPick(seat,'placeLoc','Place '+kname(kc)+' on a Location.',[0,1,2,3,4,5].map(l=>({k:'l'+l,loc:l,label:locName(l)+' ('+regionName(l>>1)+')'})),'placeLoc',{seat,kc});return}};
@@ -306,10 +307,10 @@ PICKH.placeLoc=(seat,opt,d)=>{removeFrom(G.klimbo,d.kc);G.loc[opt.loc].kc.push({
 function buySite(seat,id,free){const P=G.pl[seat],d=cdef(id);if(!P.site.includes(id))return;detach(id);stat('site:'+d.id);
   if(d.kind==='hq'){P.hq.push(id);if(d.id==='gth_hq')P.gate=3;lg(nm(seat)+' acquires '+d.nm+' (HQ).',seat,'big')}
   else{toHand(seat,id);lg(nm(seat)+' acquires '+d.nm+(free?' for free':'')+'.',seat,'big');if(d.fx.includes('acqGovern3'))now('acqGovern',{seat,id,i:0})}}
-AG.siteBuy=d=>{const P=G.pl[d.seat];if(!P.site.length||P.lore<=0)return;const mn=Math.min(...P.site.map(id=>cdef(id).lc));if(P.lore<mn)return;
-  const cost={};for(const id of P.site)cost[id]=cdef(id).lc;
+AG.siteBuy=d=>{const P=G.pl[d.seat];if(!P.site.length||P.lore<=0)return;const mn=Math.min(...P.site.map(id=>siteCost(id)));if(P.lore<mn)return;
+  const cost={};for(const id of P.site)cost[id]=siteCost(id);
   askSel(d.seat,'siteBuy','You gained Lore (you have '+P.lore+'). Spend it on Site of Power cards now, or keep it.',P.site.map(id=>({v:id,label:cname(id)+' (cost '+cost[id]+(cdef(id).kind==='hq'?', HQ':'')+')'})),'siteBuy',{},{min:0,max:P.site.length,budget:{cap:P.lore,cost}})};
-SELH.siteBuy=(seat,ch)=>{const P=G.pl[seat];for(const id of ch){const c=cdef(id).lc;if(P.lore<c)continue;P.lore-=c;buySite(seat,id,false)}};
+SELH.siteBuy=(seat,ch)=>{const P=G.pl[seat];for(const id of ch){const c=siteCost(id);if(P.lore<c)continue;P.lore-=c;buySite(seat,id,false)}};
 AG.acqGovern=d=>{const P=G.pl[d.seat];if(d.i>=3)return;const c=COUNCILS[d.i];now('acqGovern',{seat:d.seat,id:d.id,i:d.i+1});
   const el=G.lost.concat(P.disc).filter(id=>own(id)===d.seat&&votesOf(id)>=1);if(!el.length)return;
   askPick(d.seat,'govern3','Govern a Lost or Discard Pile card into the '+councilName(c)+' (or skip).',el.map(id=>({k:'c'+id,id,label:cardLbl(id)+' ('+vtxt(votesOf(id))+')'})).concat([{k:'skip',skip:1,label:'Skip'}]),'govern3',{seat:d.seat,c})};
