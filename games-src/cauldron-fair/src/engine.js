@@ -183,6 +183,13 @@ function moveOf(G, p, chip) {
 // place `chip` (already out of the bag) and run its immediate power. Sets p.q for powers that need a decision, enters the post stage on a pop.
 function placeChip(G, p, chip, how) {
   const f = p.f, eff = effOf(G, chip.c), prev = p.pot[p.pot.length - 1] || null, covered = f.safe > 0;
+  if (how === 'peek') {   // Peek and Pick: placed by its number only; no power runs, and a white over the limit does not explode
+    if (f.safe > 0) f.safe--;
+    chip.pos = Math.min(LASTC, lastPos(p) + chip.v); p.pot.push(chip);
+    ev(G, { t: 'place', seat: p.seat, chip: { i: chip.i, c: chip.c, v: chip.v }, pos: chip.pos, mv: chip.v, how: 'peek', ruby: !!D.RUBY[chip.pos] });
+    use(G, 'place_' + ck(chip)); f.canFlask = chip.c === 'W'; f.frOpen = false; if (chip.c === 'W') f.whites++;
+    return;
+  }
   if (chip.c === 'R' && eff === 'r2') { p.side.push(chip); f.canFlask = false; f.frOpen = false; ev(G, { t: 'side', seat: p.seat, chip: { i: chip.i, c: chip.c, v: chip.v } }); use(G, 'side'); return; }
   if (f.safe > 0) f.safe--;
   const mv = moveOf(G, p, chip); f.dbl = false;
@@ -212,7 +219,7 @@ function explode(G, p, covered) {
 function enterPost(G, p) {
   if (p.st === 'post' || p.st === 'done') return;
   p.st = 'post'; p.postq = [];
-  if (G.fcard === 'doover' && !p.f.doUsed && p.pot.length === 5 && !p.boom) p.postq.push({ h: 'restart' });   // an exploding 5th chip ends the day: no do-over
+  if (G.fcard === 'doover' && !p.f.doUsed && (p.boom ? p.pot.length <= 5 : p.pot.length === 5)) p.postq.push({ h: 'restart' });   // after an explosion with 5 or fewer chips in the pot the do-over is still offered
   if (G.fcard === 'peek' && !p.boom) p.postq.push({ h: 'peek' });
   for (const c of p.side) p.postq.push({ h: 'side', d: { id: c.i } });
   ev(G, { t: 'stop', seat: p.seat, boom: p.boom });
@@ -438,7 +445,7 @@ function H(G, p, m) {
       else if (m.yes !== false) return 'bad choice';
       p.q = null; break;
     }
-    case 'restart': { if (m.yes === true) restart(G, p); else if (m.yes === false) p.q = null; else return 'bad choice'; break; }
+    case 'restart': { if (m.yes === true) { if (p.f.doUsed || p.pot.length > 5) return 'no do-over now'; restart(G, p); } else if (m.yes === false) p.q = null; else return 'bad choice'; break; }
     case 'side': {
       const i = p.side.findIndex(c => c.i === d.id); if (i < 0) return 'no such chip';
       if (m.o === 'place') { const c = p.side.splice(i, 1)[0]; p.q = null; ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, how: 'side' }); lg(G, nm(G, p) + ' adds the ' + nameOf(ck(c)) + ' after the last chip.'); placeChipPost(G, p, c); }
@@ -654,7 +661,7 @@ function runActs(G, p) {
       for (const s of subs) if (s.reduce((x, y) => x + y, 0) <= n && s.every(k => rewardOk(G, k))) sets.push(s);
       if (sets.length > 1) { ask(G, p, 'p2', { sets }); return false; } continue;
     }
-    if (a === 'p3') { p.acts.shift(); let t = 0; for (const c of p.pot) if (c.c === 'P') t += c.pos >= 30 ? 3 : c.pos >= 20 ? 2 : c.pos >= 10 ? 1 : 0; if (t) addVp(G, p, t, 'Deep sigh'); continue; }
+    if (a === 'p3') { p.acts.shift(); let t = 0; for (const c of p.pot) if (c.c === 'P') { const n = D.COINS[c.pos]; t += n >= 30 ? 3 : n >= 20 ? 2 : n >= 10 ? 1 : 0; } if (t) addVp(G, p, t, 'Deep sigh'); continue; }
     if (a === 'p4') {
       p.acts.shift(); const n = count(p.pot, 'P'); const opts = [];
       const levels = [];

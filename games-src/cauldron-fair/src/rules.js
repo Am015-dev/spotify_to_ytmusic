@@ -65,7 +65,7 @@ const PAGES=()=>[
   ['line','Rubies you keep stay with you.']]},
  {id:'rats',title:'The rat stone',blocks:[
   ['row',I('rat'),'A head start','From day 2, if you are behind the leader.'],
-  ['line','A rat tail hangs on the score track after every second point. Count the tails between you and the leader.'],
+  ['line','Rat tails are drawn on the score track, about one every second point. Count the tails between you and the leader.'],
   ['line','Your first chip starts that many spaces beyond the droplet. Tap the rat to use fewer.']]},
  {id:'fortune',title:'Fortune cards',blocks:[
   ['row',card('thick'),'Blue cards','They last the whole day. There are 11.'],

@@ -61,7 +61,7 @@ function powerValue(S, space, pos) {
   if (np) {
     if (pe === 'p1') val += np === 1 ? 1 : np === 2 ? 1 + RW[r] : 2 + DW[r];
     else if (pe === 'p2') val += np === 1 ? 1 + RW[r] + 0.6 : np === 2 ? 3 + DW[r] + 2.2 : 6 + RW[r] + 2 * DW[r] + 3.2;
-    else if (pe === 'p3') { for (const c of S.pot) if (c.c === 'P') val += c.pos >= 30 ? 3 : c.pos >= 20 ? 2 : c.pos >= 10 ? 1 : 0; }
+    else if (pe === 'p3') { for (const c of S.pot) if (c.c === 'P') { const n = D.COINS[c.pos]; val += n >= 30 ? 3 : n >= 20 ? 2 : n >= 10 ? 1 : 0; } }
     else if (pe === 'p4') val += 0.9 * Math.min(np, 3);
   }
   const nk = S.pot.filter(c => c.c === 'K').length; if (nk) val += (G.np === 2 ? 0.55 : 0.5) * (DW[r] * 0.5 + RW[r] * 0.3) * Math.min(nk, 2);
@@ -234,12 +234,14 @@ function choose(G, seat, level) {
       const bagCounts = S.counts;
       return bestBy(legal, m => {
         if (m.idx < 0) { return q.h === 'crow' ? best(withReturn(S, p.hold), dep).v : valueStop(withReturn(S, p.hold)); }
-        const T = withReturn(S, p.hold.filter((c, i) => i !== m.idx)); const chip = p.hold[m.idx]; const U = placeFrom(T, ck(chip));
-        return q.h === 'crow' ? (U.boom ? valueStop(U) : best(U, dep).v) : valueStop(U);
+        const T = withReturn(S, p.hold.filter((c, i) => i !== m.idx)); const chip = p.hold[m.idx];
+        if (q.h === 'peek') return valueStop(peekPlace(T, ck(chip)));
+        const U = placeFrom(T, ck(chip));
+        return U.boom ? valueStop(U) : best(U, dep).v;
       });
     }
     case 'y1': { return legal.find(m => m.yes === true) || legal[0]; }
-    case 'restart': { const S = S0(); const cur = valueStop(S); const base = baselineValue(G, p); return (cur < base - 0.6 ? legal.find(m => m.yes === true) : legal.find(m => m.yes === false)) || legal[0]; }
+    case 'restart': { if (p.boom) return legal.find(m => m.yes === true) || legal[0]; const S = S0(); const cur = valueStop(S); const base = baselineValue(G, p); return (cur < base - 0.6 ? legal.find(m => m.yes === true) : legal.find(m => m.yes === false)) || legal[0]; }
     case 'side': {
       const c = p.side.find(x => x.i === d.id); if (!c) return legal[0]; const S = S0(); const before = valueStop(S);
       const T = cloneSim(S); T.sideMove += c.v; const after = valueStop(T);
@@ -274,6 +276,8 @@ function choose(G, seat, level) {
 }
 function withReturn(S, chips) { const T = cloneSim(S); for (const c of chips) { const k = ck(c); T.counts[k] = (T.counts[k] || 0) + 1; T.n++; } return T; }
 function placeFrom(T, key) { const U = cloneSim(T); U.counts[key] = (U.counts[key] || 0) + 1; U.n++; return drawSim(U, key); }
+// Peek and Pick: the chosen chip only takes its number; no power and no explosion
+function peekPlace(T, key) { const U = cloneSim(T), v = +key.slice(1); U.pot.push({ c: key[0], v, pos: Math.min(LASTC, lastPosS(U) + v) }); if (key[0] === 'W') U.ws += v; U.lastWhite = false; return U; }
 // what a brew from scratch with this bag is worth on average (for the do-over decision)
 const baseCache = {};
 function baselineValue(G, p) {
