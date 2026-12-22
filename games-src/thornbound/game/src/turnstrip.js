@@ -206,10 +206,24 @@ function showGoal(first,asked){if(document.getElementById('tbgoal'))return;if(!a
   b.addEventListener('click',e=>{if(e.target===b||e.target.closest('button'))close()})}
 window.tbShowGoal=showGoal;
 (function(){const o=humanMove;humanMove=function(){const g=document.getElementById('tbgoal'),r=o.apply(this,arguments);if(r&&g)g.remove();return r}})();   // your first move puts the Goal card away
-// ---- every message the game shows (news cards, clash results, round summary) stays for the read time; a tap still skips
+// ---- a rival's step (news card) stays until the player taps (no timer); the other messages (bids, clash, round end) keep their read time; a tap still skips
 (function(){const o=showNews;showNews=function(first){const r=o.apply(this,arguments);const c=UI.card;
-  if(window.ANIM&&c&&c.kind==='news')setTimeout(()=>{if(UI.card!==c)return;const tx=cardMsg(c).t;
+  if(window.ANIM&&c&&c.kind==='news'&&!holdRival(c))setTimeout(()=>{if(UI.card!==c)return;const tx=cardMsg(c).t;
     clearTimeout(UI._nt);UI._nt=setTimeout(()=>{if(UI.card===c&&!(typeof tutHold==='function'&&tutHold(c))){UI.card=null;pump()}},readMs(tx))},0);return r}})();
+// the table-edge hint: a small "Tap to go on" under the board felt while a rival's step waits for the player (pointer-events off, so the tap reaches the board)
+(function(){let h=null;const css=document.createElement('style');css.textContent='#tbgo-hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:4;pointer-events:none;padding:2px 10px;border-radius:10px;background:rgba(42,23,18,.82);color:#f6ecd2;font:700 13px/1.3 "EB Garamond",Georgia,serif;white-space:nowrap}#tbgo-hint[hidden]{display:none}';document.head.appendChild(css);
+  window.tbEdgeHint=function(){try{const bd=document.getElementById('board');if(!bd)return;const c=UI.card,want=!!(G&&UI.started&&!G.over&&holdRival(c)&&!(typeof tutHold==='function'&&tutHold(c))&&!covered());
+    if(!want){if(h)h.hidden=true;return}
+    if(!h||!h.isConnected){h=document.createElement('div');h.id='tbgo-hint';h.setAttribute('data-fa-skip','');h.setAttribute('aria-hidden','true');h.textContent='Tap to go on';bd.appendChild(h)}
+    h.hidden=false}catch(e){}}})();
+(function(){const o=renderAll;renderAll=function(){const r=o.apply(this,arguments);try{if(window.tbEdgeHint)window.tbEdgeHint()}catch(e){}return r}})();
+// a tap anywhere on the table goes on from a rival's step (the step stays until then). Controls keep their own job: buttons, the Skip button and the panels are left alone.
+document.addEventListener('pointerdown',e=>{try{const c=UI.card;if(!G||!UI.started||!c||!holdRival(c))return;if(typeof tutHold==='function'&&tutHold(c))return;
+  const tg=e.target;if(!tg||!tg.closest)return;
+  // the table areas are already handled by the board's own tap rule (ui10.js), so this one only covers what is left: the rest of the page, outside the controls
+  if(tg.closest('#board,.gx-bar #barstat,#rivals,#tbturn,#main,#handw,#cstrip,#spots,#mapbox,.gx-main'))return;
+  if(tg.closest('#ppop,.gx-drawer,#start,#netbox,#tbgoal,#tbcend,.gxh-bub,.gxt-top,.gxt-end,button,[data-a],a,input,select,textarea,label'))return;
+  if(bfSkip()){UI._nc=1;tapRing(e.clientX,e.clientY)}}catch(x){}},true);
 (function(){const o=bfAuto;bfAuto=function(c,ms){if(window.ANIM&&c&&c.ev&&/^(clash|summary|bids)$/.test(c.ev.t)){const tx=cardMsg(c).t;
     ms=Math.max(ms,readMs(tx)*(typeof spd==='function'?spd():1))}return o.call(this,c,ms)}})();
 // ---- the rival's next step waits until its caption has been read (tap the strip to go on)
