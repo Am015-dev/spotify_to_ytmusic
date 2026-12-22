@@ -522,3 +522,13 @@ html.sk #modal .card .btn.big{background-color:#a8431f}
 .endart.win:has(.band)::after{display:none}   /* the cup stood on the hog */
 /* laptop, no game on the table (lesson list): the table fills the screen and the list lies in the middle of it, not in a corner */
 @media (min-width:1200px){.mats:empty{display:none}#hand:empty{visibility:hidden}html body .gxst-card.gxst-picker:not(.gxst-min){left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;translate:-50% -50%}}
+/* the short menu (GX.menuList) and its settings page: flat ground, words on one left edge */
+.gx-menu{display:grid;gap:10px}
+html.sk .menu .gx-mi.gx-mi,.menu .gx-mi.gx-mi{appearance:none;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:8px 20px;border:2px solid #b89a63;border-radius:10px;background:#fbf3de;box-shadow:none;color:#2a1608;font:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer}
+html.sk .menu .gx-mi.gx-mi.go,.menu .gx-mi.gx-mi.go{background:#e9b949;border-color:#2a1608;color:#2a1608}
+html.sk .menu:has(.gx-menu),html.sk .card.card[data-win]{background:#fbf3de padding-box}
+.card[data-win] :is(h2,.raim){text-align:left}.card[data-win] :is(p,li,.dlog){font-size:16px!important;line-height:1.5;color:#2a1608;max-width:29em}.card[data-win] ul:not(.dlog){padding-left:20px}
+@media (min-width:1024px){.card[data-win] :is(p,li,.dlog){font-size:18px!important}}
+html.sk .card.card[data-win]{width:min(94vw,680px);max-width:none;border:3px solid #7a5326;border-image:none;border-radius:14px;padding:20px 24px 30px;filter:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}.card.card[data-win] :is(h3,p){text-align:left}
+html.sk .menu button:not(.opt):not(.gx-mi){background:linear-gradient(rgba(251,243,222,.86),rgba(251,243,222,.86)) content-box,#f6ead2 url(media/ui-row-c.webp) center/cover no-repeat}
+html.sk .menu.mset .opt{color:#2a1608;background:#fbf3de;border:2px solid #b89a63;border-image:none}html.sk .menu.mset .opt[aria-pressed=true]{background:#e9b949;border-color:#2a1608}

@@ -274,6 +274,9 @@ DIR.stage = function (m, byAI, auto) {
     DIR.push({ kind: 'result', side: side, cap: c2, note: p.note, rids: [to], dur: 900 });
     return true;
   }
+  if (byAI && m.t === 'die' && !p.cap && /^(draw|skip)$/.test(m.a)) {   // his small moves are seen too: which die, and what he did with it
+    DIR.push({ kind: 'event', side: side, cap: T2.rival() + (m.a === 'draw' ? ' draws a card' : ' gives a die away'), rids: [], m: m, byAI: byAI, auto: auto, dur: 250, note: '', die: p.die, moves: [] }); return true;
+  }
   var silent = !p.cap || (!p.rids.length && p.pri < 5) || p.battle && !byAI && T2.bs && T2.bs.threw;   // my attack: the field of battle is open already
   if (silent) {   // a die choice or a step nobody needs to watch: it starts the next shot (its actor joins that frame)
     if (byAI && m && (m.from || m.rid)) DIR.carry = [m.from || m.rid]; if (!byAI && !auto && p.cap) DIR.mine = { cap: p.cap, note: p.note, rids: p.rids };   // my own small move rests too: it can still be taken back

@@ -1,6 +1,6 @@
 // playable-test.js: a human-style run through the REAL page at 390x763 (touch, taps only on visible, uncovered UI; no engine shortcuts):
 //   1) fresh profile -> Play -> "Just play" -> brief card -> Quick game played to the result card
-//   2) Story stage 1: Story -> chapter 1 -> Play -> intro scene -> game -> result card of the chapter
+//   2) Journey: map -> stop 1 -> Play -> the opening -> game -> words after it -> result card
 // Also asserts the turn sequence is visible: a banner for each turn, one instruction line, a caption per rival step, a score pop.
 //   node playable-test.js [url=http://localhost:8765/] [WxH=390x763]      Exit code 1 on any problem.
 const PW=require('playwright');const U=require('./uiplay.js');const {sleep,tapSel}=U;
@@ -29,21 +29,19 @@ const probs=[];const note=(m)=>{if(probs.length<40)probs.push(m)};
   if(false&&![...ev.ban].some(t=>/'s turn$/.test(t)&&t!=='Your turn'))note('no rival turn banner was shown');
   if(ev.rivalCap)note('rival play-by-play shown in the instruction line ('+ev.rivalCap+'); decision 8 Nov: rival moves show on the board only');if(!ev.pop)note('no score pop was shown');if(ev.small)note('instruction line under 14px: '+ev.small);
   console.log('quick game:',r.over?'PASS':'FAIL','taps',r.taps,'banners',[...ev.ban].join('|'),'captions',ev.rivalCap,'pops',ev.pop,'end',JSON.stringify(end));
-  // ---- 2) Story stage 1
+  // ---- 2) Journey stop 1
   await p.evaluate(()=>{localStorage.setItem('gxt-short-fuse',JSON.stringify({done:1}));localStorage.setItem('sf_played','1');try{showStart()}catch(e){}});await p.reload();await sleep(1200);
-  await tap('#start [data-a=story]','Story');await sleep(700);
-  const st0=await p.evaluate(()=>({map:!!document.querySelector('.gxc-map-on'),run:typeof GXT!=='undefined'&&GXT.running()}));if(!st0.map)note('Story did not open the chapter map ('+JSON.stringify(st0)+')');
-  await tap('.gxc-node.open','chapter 1 node');await sleep(500);await tap('.gxc-btn.go','chapter Play');await sleep(700);
-  let scenes=0,guard=0;
-  while(guard++<60){if(await p.evaluate(()=>!!document.querySelector('.gxc-scene-on'))){const t=await p.evaluate(()=>document.querySelector('.gxc-sc-text')&&document.querySelector('.gxc-sc-text').textContent);if(t)scenes++;if(!await tapSel(p,'.gxc-scene-on .gxc-btn.go',true,null))break;await sleep(350);continue}
-    if(await p.evaluate(()=>!!document.querySelector('.gxc-boss-on'))){if(!await tapSel(p,'.gxc-boss-on .gxc-btn.go',true,null))break;await sleep(400);continue}break}
-  if(scenes<2)note('Story chapter 1 intro showed '+scenes+' lines');
+  await tap('#start [data-a=story]','Journey');await sleep(700);
+  if(!await p.$('.gxj-call'))note('Journey did not open the map');
+  await tap('.gxj-call .gxj-go','stop 1');await sleep(400);await tap('.gxj-row .gxj-go','stop 1 Play');await sleep(500);
+  const talk=async()=>{let n=0;while(n<40&&await p.$('.gxs-go')){n++;await p.tap('.gxs-go');await sleep(160)}return n};
+  const scenes=await talk();if(scenes<8)note('the opening and stop 1 showed '+scenes+' lines');
   await sleep(500);const brief2=await p.evaluate(()=>!!UI.brief);if(brief2)await tap('[data-a=briefok]','Go');
   const r2=await U.playToEnd(p,{touch:true,maxMs:200000,log:probs});
-  if(!r2.over)note('Story stage 1 did not reach the result: '+JSON.stringify(r2).slice(0,200));
-  await sleep(1500);let res=null;for(let i=0;i<20&&!res;i++){res=await p.evaluate(()=>{const e=document.querySelector('.gxc-res-on');return e?e.textContent.slice(0,80):null});if(!res)await sleep(400)}
-  if(!res){const sc=await p.evaluate(()=>!!document.querySelector('.gxc-scene-on'));if(sc){await tap('.gxc-scene-on .gxc-btn.go','outro');await sleep(900);res=await p.evaluate(()=>{const e=document.querySelector('.gxc-res-on');return e?e.textContent.slice(0,80):null})}}
-  if(!res)note('Story stage 1: no chapter result screen');
-  console.log('story stage 1:',r2.over&&res?'PASS':'FAIL','scenes',scenes,'taps',r2.taps,'result',res);
+  if(!r2.over)note('Journey stop 1 did not reach the result: '+JSON.stringify(r2).slice(0,200));
+  let res=null,after=0;for(let i=0;i<25&&!res;i++){after+=await talk();res=await p.evaluate(()=>{const e=document.querySelector('.gxj-card .who.res,.gxj-card .gxj-who.res');return e?e.closest('.gxj-card').textContent.slice(0,80):null});if(!res)await sleep(400)}
+  if(!after)note('no words after stop 1');
+  if(!res)note('Journey stop 1: no result card');
+  console.log('journey stop 1:',r2.over&&res?'PASS':'FAIL','scenes',scenes,'taps',r2.taps,'result',res);
   fin();
   async function fin(){await b.close();console.log(probs.length?'PROBLEMS '+probs.length+'\n  '+probs.join('\n  '):'PROBLEMS 0');process.exit(probs.length?1:0)}})();

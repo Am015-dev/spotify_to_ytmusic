@@ -65,7 +65,7 @@ async function waitMode() {
   assert.equal(new Set(steps).size, 3, 'one tap, one step: ' + steps); await done(p, 0, 3000); assert.deepEqual(p.errs, []); await p.context().close(); return steps.join(' > ');
 }
 async function menu() {
-  const p = await open('oa-rival-refill'), L = []; await tap(p, '#menubtn'); for (let i = 0; i < 4; i++) { L.push(await p.textContent('[data-a="speed"]')); await tap(p, '[data-a="speed"]'); }
+  const p = await open('oa-rival-refill'), L = []; await tap(p, '#menubtn'); await tap(p, '[data-gx-page=settings]'); for (let i = 0; i < 4; i++) { L.push(await p.textContent('[data-a="speed"]')); await tap(p, '[data-a="speed"]'); }
   assert.deepEqual(L, ['Speed: Calm', 'Speed: Fast', 'Speed: Wait for my tap', 'Speed: Calm']); await p.context().close(); return L.join(', ');
 }
 // leaving in the middle of a replay brings the live game back

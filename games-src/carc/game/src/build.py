@@ -15,6 +15,7 @@ for f in ['gx-scenario.js','scn.js','gx-viewport.js','gx-skin.js','gx-help.js','
 b=b.replace('</body>','<script>\n'+rd('dev.js')+'\n</script>\n<script>\n'+rd(SP+'/shell/gx-devreport.js')+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+b
 out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())
+out = out.replace('<script>', '<script>\nconst GXM={' + re.search(r'^  menuList\(.*?return m\}(?=,$)', rd(SP+'/shell/shell.js'), re.S | re.M).group(0) + '};\n</script>\n<script>', 1)   # the shared short menu alone, without the rest of shell.js
 open('../rampart.html','w',encoding='utf-8').write(out)
 js='\n'.join(re.findall(r'<script>(.*?)</script>',out,re.S))
 open('x.js','w',encoding='utf-8').write(js)

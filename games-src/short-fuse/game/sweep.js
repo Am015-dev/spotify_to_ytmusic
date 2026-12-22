@@ -147,7 +147,7 @@ async function playGame(browser, size, gi, rep, opts) {
   const [W, H] = size, tag = W + 'x' + H + ' g' + gi;
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA, serviceWorkers: 'block' });
   await ctx.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
-  await ctx.addInitScript(() => { try { const ch = {}; for (const id of ['c1','c2','c3','c4','c5','c6','c7','c8','c9']) ch[id] = { beaten: true, stars: 1, best: 1, tries: 1, losses: 0 }; if (location.search.indexOf('x') < 0) localStorage.setItem('gns-campaign-short-fuse', JSON.stringify({ v: 1, ch, unlocked: [], last: 'c1' })); } catch (e) { } });
+  await ctx.addInitScript(() => { try { const ch = {}; for (const id of ['c1','c2','c3','n4','c4','n6','n8','c5','c6','c7','n11','n12','n13','n14','n15','c9','n17','n18','c8']) ch[id] = { beaten: true, stars: 1, best: 1, tries: 1, losses: 0 }; if (location.search.indexOf('x') < 0) localStorage.setItem('gns-campaign-short-fuse', JSON.stringify({ v: 1, ch, unlocked: [], last: 'c1' })); } catch (e) { } });
   let tipsOff = false; const page = await ctx.newPage(); const errs = [], issues = new Set(); const stats = { taps: 0, dead: 0, won: 0, lost: 0 };
   page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
   page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 140)); });
@@ -170,6 +170,7 @@ async function playGame(browser, size, gi, rep, opts) {
     while (Date.now() - t0 < limit) {
       const gx = await page.evaluate(`!!document.querySelector('.gxc.on,.gxc .gxc-screen,[class*=gxc-on]')`);
       const hasGame = await page.evaluate(`typeof G!=='undefined'&&!!G&&UI.started`);
+      if (await page.evaluate(`!!document.querySelector('.gxs-go')`)) { const g = await page.evaluate(`(()=>{const r=document.querySelector('.gxs-go').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`); await tap(page, g[0], g[1]); await sleep(150); continue; }   // the story on the stage
       if (!hasGame || gx) {
         // the story screens: tap the primary button until the game starts
         const b = await page.evaluate(`(()=>{const bs=[...document.querySelectorAll('.gxc button')].filter(e=>{const r=e.getBoundingClientRect();return r.width>3&&r.height>3});const pick=bs.find(e=>/go|fight/.test(e.className))||bs.find(e=>/Start|Fight|Next|Continue|Skip|Play/i.test(e.innerText))||bs[0];if(!pick)return null;const r=pick.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,t:pick.innerText}})()`);

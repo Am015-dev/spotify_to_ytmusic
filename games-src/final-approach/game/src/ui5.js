@@ -24,7 +24,7 @@ function titleEl() {
   return h('div.ttl', bg, h('div.ttl-in', h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Final Approach')), h('p.tag', 'Two seats. Eight dice. One runway.'),
     h('div.tbtns', done ? h('button.tbtn.go', { 'data-a': 'play', type: 'button' }, h('b', 'Play the full flight'), h('span', 'Seven rounds with Ravi')) : tutEl('tbtn.go'),
       h('div.qrow', done ? h('button.qseg', { 'data-a': 'offeryes', type: 'button' }, 'First flight') : h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Full flight'),
-        camp ? h('button.qseg', { 'data-a': 'camp', type: 'button' }, 'Story') : null, h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'), sv ? h('button.qseg', { 'data-a': 'loadsave', type: 'button' }, 'Resume') : null))));
+        camp ? h('button.qseg', { 'data-a': 'camp', type: 'button' }, 'Journey') : null, h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'), sv ? h('button.qseg', { 'data-a': 'loadsave', type: 'button' }, 'Resume') : null))));
 }
 function roleCard(s) {
   const o = optObj(), c = D.crew[s], on = o.role === s;
@@ -93,7 +93,7 @@ document.addEventListener('click', ev => {
     case 'abil': { const o = optObj(), sc = FA.scen(o.scenario); let cur = (o.abil && o.abil.length ? o.abil : suggestAbil(sc)).slice(); const i = cur.indexOf(d.id); if (i >= 0) cur.splice(i, 1); else { cur.push(d.id); if (cur.length > sc.ab) cur.shift(); } o.abil = cur; renderStart(); break; }
     case 'menu': showStart(); break;
     case 'start': newGame(d.m); break;
-    case 'guided': try { GXC.play('c1'); } catch (e) { newGame('guided', { scenario: 'g1', role: 0 }); } break;
+    case 'guided': tutStart(); break;
     case 'rules': GX.show('rulesd'); break;
     case 'save': toast(saveGame() ? 'Flight saved.' : 'Could not save.'); break;
     case 'loadsave': if (!loadSave()) toast('No saved flight.'); break;
