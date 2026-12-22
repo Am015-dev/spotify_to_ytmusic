@@ -1023,8 +1023,7 @@
    "stop": {
     "line": "Ravi's test flight for captain, on the busiest day of the year.",
     "new": "You sit on the right: flaps and two radios are yours, wheels and brakes are Ravi's.",
-    "after": "Ravi has the job. You have said something you should not have.",
-    "also": "Ravi flies as Pilot, you are the Co-pilot."
+    "after": "Ravi has the job. You have said something you should not have."
    },
    "opponent": {
     "cast": "dex",
