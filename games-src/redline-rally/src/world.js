@@ -112,12 +112,31 @@ function drawRoad(o, bridge) {
   /* kerbs on both sides wherever the road bends; none on the inside of a hairpin that is tighter than the road is wide */
   var tight = function (s) { var d = tk.at(s + 40).a - tk.at(s - 40).a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d / 80 * 92; };
   for (i = 0; i < n; i++) if (Math.abs(bend(i / n * L)) > .24) { var j0 = i; while (i < n && Math.abs(bend(i / n * L)) > .2) i++; [-66, 66].forEach(function (w) { for (var a0 = j0; a0 < i; a0++) { if (tight(a0 / n * L) * Math.sign(w) > 1) continue; for (var a1 = a0; a1 < i && tight(a1 / n * L) * Math.sign(w) <= 1;) a1++; line(a0 / n * L, a1 / n * L, w, '#fff2d6', 15); line(a0 / n * L, a1 / n * L, w, '#dd3f28', 15, [20, 20]); a0 = a1; } }); }
+  /* the added circuits: water on the road, gravel on a lane, tunnels with the roof taken off, blue kerbs where two corner lines belong together */
+  var def = TRACKDEFS[tk.id], span = function (g, f) { (g || []).forEach(function (q) { f(q[0] * tk.seg, (q[1] + 1) * tk.seg); }); };
+  span(def.flood, function (a, b) {
+    line(a, b, function (s) { return 5 * Math.sin(s / 23); }, '#2f7f9c', 118); line(a + 6, b - 6, function (s) { return 4 * Math.sin(s / 31) - 4; }, '#4fa9c4', 98);
+    for (var s = a + 12; s < b - 20; s += 17) { var w = (r() - .5) * 84; line(s, s + 12 + r() * 16, w, r() > .4 ? '#a9dfe8' : '#e9fbff', 3); }
+  });
+  var stones = function (a, b, off, w) { line(a, b, off, '#a8713c', w); line(a, b, off, '#c08a4e', w - 14); for (var s = a; s < b - 4; s += 2.2) { var q = tk.at(s), f = off + (r() - .5) * (w - 6), k = 1.6 + r() * 2.6; c.fillStyle = ['#7a4c26', '#e3bd84', '#d39a58', '#8f5f33'][Math.floor(r() * 4)]; c.fillRect(q.x - Math.sin(q.a) * f, q.y + Math.cos(q.a) * f, k * 1.5, k); } };
+  if (def.gravel) { span(def.gravel.both, function (a, b) { stones(a, b, 0, 122); }); span(def.gravel.out, function (a, b) { stones(a, b, 31, 60); }); }
+  span(def.tunnel, function (a, b) {
+    line(a, b, 0, '#4a4358', 150); line(a, b, 0, '#2c2542', 122); [-71, 71].forEach(function (w) { line(a, b, w, '#8d8598', 9); });
+    for (var s = a + tk.seg / 2; s < b; s += tk.seg) { var q = tk.at(s); c.fillStyle = 'rgba(255,224,138,.16)'; c.beginPath(); c.arc(q.x, q.y, 46, 0, 7); c.fill(); [-62, 62].forEach(function (f) { c.fillStyle = '#ffe08a'; c.beginPath(); c.arc(q.x - Math.sin(q.a) * f, q.y + Math.cos(q.a) * f, 5, 0, 7); c.fill(); }); }
+    [a, b].forEach(function (s) { var q = tk.at(s); c.save(); c.translate(q.x, q.y); c.rotate(q.a); for (var m = 0; m < 9; m++) { c.fillStyle = m % 2 ? '#c9b9a4' : '#a8967f'; c.fillRect(-9, -86 + m * 19.2, 18, 18.2); } c.restore(); });
+  });
+  (def.chic || []).forEach(function (q) { var a = (tk.list[q[0]].idx - 1) * tk.seg, b = (tk.list[q[1]].idx + 1) * tk.seg; [-66, 66].forEach(function (w) { line(a, b, w, '#fff2d6', 15); line(a, b, w, '#2f7be0', 15, [20, 20]); }); });
   /* one painted bracket per space and lane: a car stops with its nose at the bar */
   c.strokeStyle = '#fff2d6'; c.lineWidth = 3.4; c.lineCap = 'round';
-  for (i = 0; i < tk.N; i++) for (var ln = 0; ln < 2; ln++) { var q = tk.at((i + 1) * tk.seg - 3), f = ln ? 27 : -27; c.save(); c.translate(q.x - Math.sin(q.a) * f, q.y + Math.cos(q.a) * f); c.rotate(q.a); c.globalAlpha = .8; c.beginPath(); c.moveTo(-17, -20); c.lineTo(0, -20); c.lineTo(0, 20); c.lineTo(-17, 20); c.stroke(); c.restore(); }
+  var bars = function (i) { c.strokeStyle = '#fff2d6'; c.lineWidth = 3.4; c.lineCap = 'round'; for (var ln = 0; ln < 2; ln++) { var q = tk.at((i + 1) * tk.seg - 3), f = ln ? 27 : -27; c.save(); c.translate(q.x - Math.sin(q.a) * f, q.y + Math.cos(q.a) * f); c.rotate(q.a); c.globalAlpha = .8; c.beginPath(); c.moveTo(-17, -20); c.lineTo(0, -20); c.lineTo(0, 20); c.lineTo(-17, 20); c.stroke(); c.restore(); } };
+  for (i = 0; i < tk.N; i++) bars(i);
   /* corner lines and the finish */
   tk.list.forEach(function (k) { var q = tk.at(k.idx * tk.seg); c.save(); c.translate(q.x, q.y); c.rotate(q.a); for (var m = 0; m < 8; m++) { c.fillStyle = m % 2 ? '#fff2d6' : '#dd3f28'; c.fillRect(-7, -64 + m * 16, 14, 16); } c.restore(); });
-  q = tk.at(0); c.save(); c.translate(q.x, q.y); c.rotate(q.a); for (i = 0; i < 10; i++) for (var m = 0; m < 3; m++) { c.fillStyle = (i + m) % 2 ? '#fffaf0' : '#2a2138'; c.fillRect(m * 12.8 - 19, -64 + i * 12.8, 12.8, 12.8); } c.restore();
+  span(def.over, function (a, b) {   /* one road crosses the other on a bridge: its shadow, its deck, its walls */
+    c.lineCap = 'butt'; line(a - 30, b + 30, 16, 'rgba(38,24,72,.42)', 168); line(a - 40, b + 40, 0, '#c99a6a', 158); line(a - 60, b + 60, 0, th.road, 132); c.globalAlpha = .3; line(a - 60, b + 60, ideal, th.ink, 40); c.globalAlpha = 1; [-74, 74].forEach(function (w) { line(a - 40, b + 40, w, '#ffe2ae', 10); });
+    for (var k = Math.floor(a / tk.seg) - 1; k <= b / tk.seg; k++) bars((k + tk.N) % tk.N);
+  });
+  var q = tk.at(0); c.save(); c.translate(q.x, q.y); c.rotate(q.a); for (i = 0; i < 10; i++) for (var m = 0; m < 3; m++) { c.fillStyle = (i + m) % 2 ? '#fffaf0' : '#2a2138'; c.fillRect(m * 12.8 - 19, -64 + i * 12.8, 12.8, 12.8); } c.restore();
   c.restore();
 }
 
@@ -257,6 +276,8 @@ function tk0(o) { return o.tk.seg; }
 function paintWorld(cv, tk, q) {
   var W = WORLD, th = LAND[tk.id] || LAND[TRACKDEFS[tk.id].land] || LAND.sunline; W.id = tk.id; W.flags = []; W.crowd = []; W.boats = []; W.glints = []; W.mills = []; W.gulls = tk.id === 'sunline' ? [1500, 150] : tk.id === 'harbour' ? [1500, 60] : null;
   cv.width = Math.round(W.w * q); cv.height = Math.round(W.h * q); var c = cv.getContext('2d'); c.setTransform(q, 0, 0, q, -W.x0 * q, -W.y0 * q);
-  var o = new Kit(c, tk, th); th.draw(o); o.layShade(); o.stand();
+  var o = new Kit(c, tk, th), guest = TRACKDEFS[tk.id].exp;
+  if (guest) ['house', 'tower'].forEach(function (k) { var f = o[k]; o[k] = function (x, y, w, h) { if (o.clear(x - 6, y - h - 30, x + w + 24, y + 4, 72, 52)) f.apply(o, arguments); }; });   /* a borrowed land: no building on the road */
+  th.draw(o); o.layShade(); o.stand(); if (guest) W.boats = W.boats.filter(function (b) { return o.clear(b.x - 40, b.y - 50, b.x + 40, b.y + 6, 62, 46); });
   W.crowd = W.crowd.filter(function (p) { return p.s === 1 || o.clear(p.x - 2, p.y - 2, p.x + 2, p.y, 68, 47); }).sort(function (a, b) { return a.y - b.y; });
 }

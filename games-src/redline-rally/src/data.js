@@ -81,7 +81,7 @@ var SYMBOLS = [
   ['back', 'Come back', 'May go back on top of your deck after the turn.', 0, 'Comes back.'], ['dig', 'Salvage', 'Pick up to # cards from your discard. Shuffle them into your deck.', 0, 'Salvage #.'],
   ['now', 'Quick play', 'May also be played from your hand after you moved.', 0, 'Quick play.'], ['gas', 'Full gas', '+1 speed for every flip you made this turn. All or nothing.', 0, 'Full gas.']
 ];
-function symText(k, n, long) { var y = SYMBOLS.filter(function (q) { return q[0] === k; })[0]; return y[long ? 2 : 4].replace('#', k === 'lim' && n > 0 ? '+' + n : n).replace('(s)', n === 1 ? '' : 's'); }
+function symText(k, n, long) { var y = SYMBOLS.filter(function (q) { return q[0] === k; })[0]; return y[long ? 2 : 4].replace('#', k === 'lim' && n > 0 ? '+' + n : n).replace('(s)', n === 1 ? '' : 's').replace('1 time more', 'once more'); }
 function cardFull(id, name, fam, f, more) {
   var u = { id: id, sn: FAMSHORT[fam] || FAMILIES[fam], name: name, fam: fam, sp: 0, cool: 0, lim: 0, stress: 0, full: 1 }, k;
   for (k in f) u[k] = f[k]; for (k in more) u[k] = more[k];

@@ -88,7 +88,7 @@ Things and rules: how many are in with the published number and function. A box 
 | sands-of-qamar | The Cutpurses (mini box) | 0 of 3 | 1 of 17 | 17 | 0 | 2 | 0 | incomplete |
 | sands-of-qamar | Wonder Cities | 6 of 32 | 6 of 20 | 9 | 2 | 29 | 0 | incomplete |
 | gloamwar | The base game | 45 of 46 | 87 of 88 | 1 | 1 | 0 | 0 | incomplete |
-| gloamwar | The old oak (small set) | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
+| gloamwar | The old oak (small set) | 2 of 2 | 5 of 6 | 0 | 0 | 1 | 0 | incomplete |
 | gloamwar | Keepers of the lamps | 0 of 14 | 0 of 26 | 0 | 0 | 40 | 0 | not started |
 | gloamwar | The hidden peoples | 0 of 14 | 0 of 17 | 0 | 0 | 30 | 1 | not started |
 | gloamwar | Straight to the Furnace (joke cards) | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
@@ -169,6 +169,13 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
 | perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
 | perch-and-plume | Learner pack | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
+| redline-rally | The base game | 19 of 19 | 46 of 46 | 0 | 0 | 0 | 0 | complete |
+| redline-rally | The rain box | 13 of 16 | 13 of 13 | 3 | 0 | 0 | 0 | incomplete |
+| redline-rally | The tunnel box | 13 of 14 | 12 of 12 | 1 | 0 | 0 | 0 | incomplete |
+| redline-rally | The gravel box | 13 of 13 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
+| redline-rally | The rivals box | 0 of 4 | 0 of 7 | 0 | 0 | 8 | 3 | not started |
+| redline-rally | Promo circuits and cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
 | short-fuse | The base game | 93 of 101 | 34 of 41 | 0 | 11 | 0 | 4 | incomplete |
 | short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Three pencil jobs (68-70) | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
@@ -210,9 +217,9 @@ Things and rules: how many are in with the published number and function. A box 
 | vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
 | via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Two northern maps | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
-| via-tessera | Salt and forum | 0 of 12 | 0 of 14 | 0 | 0 | 26 | 0 | not started |
+| via-tessera | Salt and forum | 12 of 12 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Two western maps | 0 of 5 | 0 of 5 | 0 | 0 | 10 | 0 | not started |
-| via-tessera | Eight more forum tiles | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| via-tessera | Eight more forum tiles | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Great river and bull island | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
 | via-tessera | Partners | 0 of 9 | 0 of 16 | 0 | 0 | 24 | 1 | not started |
 | via-tessera | Fish market | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
@@ -227,7 +234,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
-| wildhaven | The base game | 16 of 37 | 142 of 157 | 24 | 6 | 6 | 0 | incomplete |
+| wildhaven | The base game | 32 of 37 | 161 of 163 | 0 | 6 | 1 | 0 | incomplete |
 | wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
 | wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
 | wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |

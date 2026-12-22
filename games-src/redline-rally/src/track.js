@@ -17,6 +17,7 @@ function buildTrack(id) {
     var idx = Math.round(cum[m.d] / seg); if (idx < 4) idx = 4; while (corners[idx]) idx++; if (idx >= N) return;
     corners[idx] = m.limit; list.push({ idx: idx, limit: m.limit });
   });
+  if (def.cor) { corners = {}; list = def.cor.map(function (q) { corners[q[0]] = q[1]; return { idx: q[0], limit: q[1] }; }); }   /* corner lines given by number, not by the drawing */
   list.sort(function (a, b) { return a.idx - b.idx; });
   var T = { id: id, name: def.name, N: N, L: L, seg: seg, dense: dense, cum: cum, corners: corners, list: list };
   T.at = function (arc) {   /* point + heading at arc length (wraps) */

@@ -32,7 +32,7 @@ function rearBack(G, B) {   // the rearguard stands in its region again
   addArmy(G, B.sortie ? 'IN' : 'A', at, r);
 }
 function newRound(G, B) { B.round++; B.cards = {}; B.stage = 'acard'; G.pend.side = B.as; if (!battleCards(G, B, B.as).length) { B.stage = 'dcard'; G.pend.side = B.ds; if (!battleCards(G, B, B.ds).length) resolveRound(G, B); } }
-function bChars(G, B, side) { var rid = side === B.as && !B.siege && !B.sortie ? B.from : B.to; return charsAt(G, rid, side).filter(function (c) { return (CHARS[c].ld > 0 || c === 'vael') && !(side === B.as && B.rearC && B.rearC.indexOf(c) >= 0); }); }
+function bChars(G, B, side) { var rid = side === B.as && !B.siege && !B.sortie ? B.from : B.to; return charsAt(G, rid, side).filter(function (c) { return (CHARS[c].ld > 0 || c === 'vael' || c === 'oak') && !(side === B.as && B.rearC && B.rearC.indexOf(c) >= 0); }); }
 function battleMoves(G) {
   var B = G.pend.d, s = G.pend.side, out = [];
   if (B.stage === 'choose') { out.push({ t: 'field' }); out.push({ t: 'walls' }); }
