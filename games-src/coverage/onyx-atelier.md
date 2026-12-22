@@ -90,80 +90,82 @@
 | Game ends at once when a condition is met at the end of your turn |  | in | rules-test.js: 'the win is checked at the end of your own turn' |
 | Bag empty and no action possible: the book does not say |  | ours: we let the player pass; base book searched, no rule |  |
 
-### Alternate patron pictures (early-order extra) (2022, art only, no switch): not started
+### Alternate patron pictures (early-order extra) (2022, art only, no switch): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Alternate picture versions of the 4 patron cards (same points and powers) | 4 | 0 | missing: art only; shop listings; publisher page names no promo | LIST |
+| Alternate picture versions of the 4 patron cards (same points and powers) | 4 | 4 | in: our own second picture of each patron: Settings > Patron pictures; art only | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Patron points and powers | replaces: unchanged | missing: pictures only, nothing to code |  |
+| Patron points and powers | replaces: unchanged | in: pictures only, nothing to code | rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' (same data, other picture) |
 
-### The Glassworks (2026, off by default): not started
+### The Glassworks (2026, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Glass tokens (new purple token kind) | 4 | 0 | missing | BOOK |
-| Workshop cards (new card deck) | 17 | 0 | missing | BOOK |
-| Workshop: each glass takes 2 off one fixed colour, up to 2 glass (one card per colour) | 5 | 0 | missing: cost each: 1 glass + 2 of that same colour (LIST) | BOOK |
-| Workshop: up to 2 glass, each takes 1 off any colour | 1 | 0 | missing: cost: 1 glass + 1 blue + 1 black (LIST) | BOOK |
-| Workshop: 2 glass take 3 off one single colour | 1 | 0 | missing: cost: 2 glass + 1 pearl (LIST) | BOOK |
-| Workshop: 1 glass takes 1 off the pearl cost | 1 | 0 | missing: cost: 1 glass + 1 pearl (LIST) | BOOK |
-| Workshop: a Favour takes 2 tokens instead of 1 | 1 | 0 | missing: cost: 2 glass + 1 green + 1 blue (LIST) | BOOK |
-| Workshop: glass + Favour at end of turn gives another turn | 1 | 0 | missing: cost: 2 glass + 1 black + 1 red (LIST) | BOOK |
-| Workshop: glass + Favour at end of turn takes a token from the rival | 1 | 0 | missing: cost: 2 glass + 1 pearl (LIST) | BOOK |
-| Workshop: glass at end of turn buys a patron | 1 | 0 | missing: cost: 3 glass + 1 gold (LIST) | BOOK |
-| Workshop: your glass does not count for the token limit | 1 | 0 | missing: cost: 2 glass + 1 white + 1 pearl (LIST) | BOOK |
-| Workshop: 2 crowns when taken | 1 | 0 | missing: cost: 2 glass + 1 gold (LIST) | BOOK |
-| Workshop: hold 5 kept jewels and keep 2 at once | 1 | 0 | missing: cost: 1 glass + 1 green + 1 pearl (LIST) | BOOK |
-| Workshop: the "take a token" jewel power gives 2 of that colour or any 1 token | 1 | 0 | missing: cost: 1 glass + 1 red + 1 white (LIST) | BOOK |
-| Workshop: 2 glass, look at 3 cards of a deck and keep 1 | 1 | 0 | missing: cost: 2 glass (LIST) | BOOK |
-| New patron cards | 8 | 0 | missing | BOOK |
-| Patron: 2 points, keep a jewel without gold | 1 | 0 | missing | BOOK |
-| Patron: 1 point, win at 9 points in one colour | 1 | 0 | missing | BOOK |
-| Patron: 1 point, win at 9 crowns | 1 | 0 | missing | BOOK |
-| Patron: 1 point, a free workshop card | 1 | 0 | missing | BOOK |
-| Patron: 1 point, up to 4 tokens of one kind | 1 | 0 | missing | BOOK |
-| Patron: 1 point, 2 random tokens from the bag | 1 | 0 | missing | BOOK |
-| Patron: 1 point, take a gold | 1 | 0 | missing | BOOK |
-| Patron: 0 points, any 3 tokens except gold | 1 | 0 | missing | BOOK |
+| Glass tokens (new purple token kind) | 4 | 4 | in: test: test/glass-rules.js '4 glass, 17 workshop cards, 8 patrons' | BOOK |
+| Workshop cards (new card deck) | 17 | 17 | in: test: test/glass-rules.js '4 glass, 17 workshop cards, 8 patrons' | BOOK |
+| Workshop: each glass takes 2 off one fixed colour, up to 2 glass (one card per colour) | 5 | 5 | in: cost each: 1 glass + 2 of that same colour (LIST); test: test/glass-rules.js 'dye: each glass takes 2 of its colour off, up to 2 glass'; cost from one public list only | BOOK |
+| Workshop: up to 2 glass, each takes 1 off any colour | 1 | 1 | in: cost: 1 glass + 1 blue + 1 black (LIST); test: test/glass-rules.js 'mixed dye: 1 off any colour for each glass, same or different'; cost from one public list only | BOOK |
+| Workshop: 2 glass take 3 off one single colour | 1 | 1 | in: cost: 2 glass + 1 pearl (LIST); test: test/glass-rules.js 'deep dye: 2 glass take 3 off one colour'; cost from one public list only | BOOK |
+| Workshop: 1 glass takes 1 off the pearl cost | 1 | 1 | in: cost: 1 glass + 1 pearl (LIST); test: test/glass-rules.js 'milk glass: 1 glass takes 1 pearl off'; cost from one public list only | BOOK |
+| Workshop: a Favour takes 2 tokens instead of 1 | 1 | 1 | in: cost: 2 glass + 1 green + 1 blue (LIST); test: test/glass-rules.js 'double seal: the first Favour takes a second token, never gold'; cost from one public list only | BOOK |
+| Workshop: glass + Favour at end of turn gives another turn | 1 | 1 | in: cost: 2 glass + 1 black + 1 red (LIST); test: test/glass-rules.js 'night lamp: 1 glass and 1 Favour for another turn'; cost from one public list only | BOOK |
+| Workshop: glass + Favour at end of turn takes a token from the rival | 1 | 1 | in: cost: 2 glass + 1 pearl (LIST); test: test/glass-rules.js 'glass hook: a gem, pearl or glass from the rival'; cost from one public list only | BOOK |
+| Workshop: glass at end of turn buys a patron | 1 | 1 | in: cost: 3 glass + 1 gold (LIST); test: test/glass-rules.js 'court mirror: 1 glass for a patron, his place is refilled'; cost from one public list only | BOOK |
+| Workshop: your glass does not count for the token limit | 1 | 1 | in: cost: 2 glass + 1 white + 1 pearl (LIST); test: test/glass-rules.js 'straw crate: my glass does not count for the limit'; cost from one public list only | BOOK |
+| Workshop: 2 crowns when taken | 1 | 1 | in: cost: 2 glass + 1 gold (LIST); test: test/glass-rules.js 'glass crown: 2 crowns at once, a patron can follow'; cost from one public list only | BOOK |
+| Workshop: hold 5 kept jewels and keep 2 at once | 1 | 1 | in: cost: 1 glass + 1 green + 1 pearl (LIST); test: test/glass-rules.js 'show case: one gold keeps up to 2, from any rank or deck'; cost from one public list only | BOOK |
+| Workshop: the "take a token" jewel power gives 2 of that colour or any 1 token | 1 | 1 | in: cost: 1 glass + 1 red + 1 white (LIST); test: test/glass-rules.js 'big lens: any 1 token but gold'; cost from one public list only | BOOK |
+| Workshop: 2 glass, look at 3 cards of a deck and keep 1 | 1 | 1 | in: cost: 2 glass (LIST); test: test/glass-rules.js 'spyglass: the top 3 of one deck'; cost from one public list only | BOOK |
+| New patron cards | 8 | 8 | in: test: test/glass-rules.js 'points and power of the 8 patrons' | BOOK |
+| Patron: 2 points, keep a jewel without gold | 1 | 1 | in: test: test/glass-rules.js 'Collector: keep from any deck or rank' | BOOK |
+| Patron: 1 point, win at 9 points in one colour | 1 | 1 | in: test: test/glass-rules.js 'Painter: his owner wins with 9 points in one colour' | BOOK |
+| Patron: 1 point, win at 9 crowns | 1 | 1 | in: test: test/glass-rules.js 'Regent: his owner wins with 9 crowns' | BOOK |
+| Patron: 1 point, a free workshop card | 1 | 1 | in: test: test/glass-rules.js 'Glazier: a free workshop card' | BOOK |
+| Patron: 1 point, up to 4 tokens of one kind | 1 | 1 | in: test: test/glass-rules.js 'Merchant: up to 4 of one kind' | BOOK |
+| Patron: 1 point, 2 random tokens from the bag | 1 | 1 | in: test: test/glass-rules.js 'Conjurer: up to 2 random tokens' | BOOK |
+| Patron: 1 point, take a gold | 1 | 1 | in: test: test/glass-rules.js 'Miser: 1 gold from the board' | BOOK |
+| Patron: 0 points, any 3 tokens except gold | 1 | 1 | in: test: test/glass-rules.js 'any 3 tokens, anywhere' | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up step 2: jewel cards revealed | adds: also shuffle the 17 workshop cards into a deck above the others and reveal 3 in a row | missing |  |
-| Set-up step 3: 25 tokens all on the board | replaces: 29 tokens (with 4 glass) in the bag; fill the 25 spaces along the spiral; 4 random tokens stay in the bag | missing |  |
-| Set-up step 5: 4 patrons on show | replaces: shuffle all 12, show 4, the other 8 form a patron deck | missing |  |
-| Favour takes 1 gem or pearl | adds: may also take 1 glass | missing |  |
-| Take up to 3 gems or pearls in a line | adds: glass counts as a gem or pearl in the line | missing |  |
-| 3 of one colour gives the rival a Favour | adds: 3 glass tokens taken together also give the rival a Favour | missing |  |
-| Keep a jewel | exception: workshop cards are not jewels and can never be kept | missing |  |
-| Three mandatory actions | adds: a fourth: buy 1 of the 3 face-up workshop cards; pay its cost (always at least 1 glass), tokens to the bag, refill from the workshop deck | missing |  |
-| Gold stands for a gem or pearl | adds: gold also stands for glass | missing |  |
-| Rival power takes a gem or pearl | replaces: may take a glass instead | missing |  |
-| 10-token limit | adds: glass counts, unless a workshop card says otherwise | missing |  |
-| No card can be used again after buying | adds: each workshop card ability once per turn; several different cards in one turn are allowed | missing |  |
-| Price of a jewel or workshop card | adds: while buying, spend glass through your workshop cards for the discounts (1 glass = 2 off one fixed colour, up to 2 glass; 1 off any colour per glass, up to 2; 2 glass = 3 off one colour; 1 glass = 1 pearl off) | missing |  |
-| A Favour takes 1 token | exception: with that workshop card the first Favour of the turn takes 2 tokens; later ones 1 | missing |  |
-| End of turn: token limit, then win check | adds: end-of-turn workshop abilities come first, then the limit, then the win check | missing |  |
-| Another turn only from a jewel or patron | adds: at end of turn: 1 glass + return 1 Favour = another turn | missing |  |
-| Token from the rival only from a power | adds: at end of turn: 1 glass + return 1 Favour = take 1 gem, pearl or glass from the rival | missing |  |
-| Patrons only at 3 and 6 crowns | adds: at end of turn pay 1 glass + 1 per patron you own, take a face-up patron and refill its place from the deck | missing |  |
-| Patrons taken by crowns are not replaced | exception: stays so; only patrons bought through the workshop card are replaced | missing |  |
-| Token limit counts everything | exception: owner of the card ignores their own glass | missing |  |
-| Crowns come only from jewels | adds: one workshop card gives 2 crowns at once; can trigger a patron or a win | missing |  |
-| At most 3 kept jewels; keep 1 per action | exception: owner: up to 5 kept; the keep action may take 2 (1 gold), each from any level or deck | missing |  |
-| Keep only as an action and with gold | adds: at end of turn 2 glass: look at the top 3 of one deck, keep 1, other 2 to the bottom in any order; no gold taken; works with no gold on the board; not when already at the limit | missing |  |
-| "Take a token" power: 1 token of the card colour | replaces: owner takes 2 of that colour, or any 1 gem, pearl or glass | missing |  |
-| New patron: keep a card | adds: keep a card from any deck or level with no gold needed or taken; skip if at the limit | missing |  |
-| New patron: gold | adds: take 1 gold from the board if any; keep no card | missing |  |
-| Win: 10 points in one colour | exception: owner of that patron wins at 9 | missing |  |
-| Win: 10 crowns | exception: owner of that patron wins at 9 | missing |  |
-| New patron: workshop card | adds: take 1 face-up workshop card free (refill), or the top card of the deck free | missing |  |
-| New patron: 4 alike | adds: up to 4 board tokens all of one colour, or all glass, or all pearls; never gold | missing |  |
-| New patron: bag | adds: take up to 2 random tokens from the bag, gold included | missing |  |
-| New patron: any 3 | adds: take up to 3 board tokens of your choice except gold | missing |  |
-| Game end | adds: unchanged apart from the two patron win numbers | missing |  |
-| Workshop deck or patron deck runs out | adds: not stated | not public: book of this box and publisher page searched: no rule |  |
-| A workshop card bought this turn: usable at the end of the same turn? | adds: not stated | not public: book searched: not stated |  |
-| Combination with the alternate patron art | combination: no rule change | missing: art only, no rule; our patrons have their own art |  |
+| Set-up step 2: jewel cards revealed | adds: also shuffle the 17 workshop cards into a deck above the others and reveal 3 in a row | in | test/glass-rules.js 'set-up: 3 workshop cards face up, 14 in the deck' |
+| Set-up step 3: 25 tokens all on the board | replaces: 29 tokens (with 4 glass) in the bag; fill the 25 spaces along the spiral; 4 random tokens stay in the bag | in | test/glass-rules.js 'set-up: 25 spaces filled, 4 random tokens stay in the bag' |
+| Set-up step 5: 4 patrons on show | replaces: shuffle all 12, show 4, the other 8 form a patron deck | in | test/glass-rules.js 'set-up: 4 of 12 patrons on show, 8 in the deck' |
+| Favour takes 1 gem or pearl | adds: may also take 1 glass | in | test/glass-rules.js 'a Favour may take a glass' |
+| Take up to 3 gems or pearls in a line | adds: glass counts as a gem or pearl in the line | in | test/glass-rules.js 'glass counts as a gem in a line' |
+| 3 of one colour gives the rival a Favour | adds: 3 glass tokens taken together also give the rival a Favour | in | test/glass-rules.js '3 glass in one take: the rival gains a Favour' |
+| Keep a jewel | exception: workshop cards are not jewels and can never be kept | in | test/glass-rules.js 'a workshop card can never be kept' |
+| Three mandatory actions | adds: a fourth: buy 1 of the 3 face-up workshop cards; pay its cost (always at least 1 glass), tokens to the bag, refill from the workshop deck | in | test/glass-rules.js 'fourth action: buy a workshop card' |
+| Gold stands for a gem or pearl | adds: gold also stands for glass | in | test/glass-rules.js 'gold stands for glass' |
+| Rival power takes a gem or pearl | replaces: may take a glass instead | in | test/glass-rules.js 'Pinch may take a glass' |
+| 10-token limit | adds: glass counts, unless a workshop card says otherwise | in | test/glass-rules.js 'glass counts for the 10 tokens' |
+| No card can be used again after buying | adds: each workshop card ability once per turn; several different cards in one turn are allowed | in | test/glass-rules.js 'each card works once a turn' |
+| Price of a jewel or workshop card | adds: while buying, spend glass through your workshop cards for the discounts (1 glass = 2 off one fixed colour, up to 2 glass; 1 off any colour per glass, up to 2; 2 glass = 3 off one colour; 1 glass = 1 pearl off) | in | test/glass-rules.js 'several discount cards in one purchase' |
+| A Favour takes 1 token | exception: with that workshop card the first Favour of the turn takes 2 tokens; later ones 1 | in | test/glass-rules.js 'double seal: the first Favour takes a second token, never gold' |
+| End of turn: token limit, then win check | adds: end-of-turn workshop abilities come first, then the limit, then the win check | in | test/glass-rules.js 'workshop first, then the limit' |
+| Another turn only from a jewel or patron | adds: at end of turn: 1 glass + return 1 Favour = another turn | in | test/glass-rules.js 'night lamp: 1 glass and 1 Favour for another turn' |
+| Token from the rival only from a power | adds: at end of turn: 1 glass + return 1 Favour = take 1 gem, pearl or glass from the rival | in | test/glass-rules.js 'glass hook: a gem, pearl or glass from the rival' |
+| Patrons only at 3 and 6 crowns | adds: at end of turn pay 1 glass + 1 per patron you own, take a face-up patron and refill its place from the deck | in | test/glass-rules.js 'one glass more for each patron I have' |
+| Patrons taken by crowns are not replaced | exception: stays so; only patrons bought through the workshop card are replaced | in | test/glass-rules.js 'a patron won with crowns is not replaced' |
+| Token limit counts everything | exception: owner of the card ignores their own glass | in | test/glass-rules.js 'straw crate: my glass does not count for the limit' |
+| Crowns come only from jewels | adds: one workshop card gives 2 crowns at once; can trigger a patron or a win | in | test/glass-rules.js 'glass crown: 2 crowns at once, a patron can follow' |
+| At most 3 kept jewels; keep 1 per action | exception: owner: up to 5 kept; the keep action may take 2 (1 gold), each from any level or deck | in | test/glass-rules.js '5 is the most' |
+| Keep only as an action and with gold | adds: at end of turn 2 glass: look at the top 3 of one deck, keep 1, other 2 to the bottom in any order; no gold taken; works with no gold on the board; not when already at the limit | in | test/glass-rules.js 'keep 1 without gold, the other two under the deck' |
+| "Take a token" power: 1 token of the card colour | replaces: owner takes 2 of that colour, or any 1 gem, pearl or glass | in | test/glass-rules.js 'or 2 of the jewel colour' |
+| New patron: keep a card | adds: keep a card from any deck or level with no gold needed or taken; skip if at the limit | in | test/glass-rules.js 'no gold needed or taken' |
+| New patron: gold | adds: take 1 gold from the board if any; keep no card | in | test/glass-rules.js 'Miser: 1 gold from the board' |
+| Win: 10 points in one colour | exception: owner of that patron wins at 9 | in | test/glass-rules.js 'Painter: his owner wins with 9 points in one colour' |
+| Win: 10 crowns | exception: owner of that patron wins at 9 | in | test/glass-rules.js 'Regent: his owner wins with 9 crowns' |
+| New patron: workshop card | adds: take 1 face-up workshop card free (refill), or the top card of the deck free | in | test/glass-rules.js 'from the row, the place is refilled' |
+| New patron: 4 alike | adds: up to 4 board tokens all of one colour, or all glass, or all pearls; never gold | in | test/glass-rules.js 'Merchant: up to 4 of one kind' |
+| New patron: bag | adds: take up to 2 random tokens from the bag, gold included | in | test/glass-rules.js 'Conjurer: up to 2 random tokens' |
+| New patron: any 3 | adds: take up to 3 board tokens of your choice except gold | in | test/glass-rules.js 'any 3 tokens, anywhere' |
+| Game end | adds: unchanged apart from the two patron win numbers | in | test/glass-rules.js 'nobody else does' |
+| Workshop deck or patron deck runs out | adds: not stated | not public: book of this box and publisher page searched: no rule; a second public summary and one other fan implementation: no rule either. Our choice: the place stays empty | test/glass-rules.js 'empty workshop deck: the place stays empty (our choice)' |
+| A workshop card bought this turn: usable at the end of the same turn? | adds: not stated | not public: book searched: not stated; a second public summary and one other fan implementation: no rule either. Our choice: yes, it is yours | test/glass-rules.js 'a card bought this turn works at the end of it (our choice)' |
+| Combination with the alternate patron art | combination: no rule change | in: art only, no rule; our patrons have their own art | rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' |
+| Bonuses of bought jewels lower the cost of a jewel | adds: they lower a workshop card too ("bought like a jewel") | in: two reviews say bought like jewels; another fan implementation reads it the same way | test/glass-rules.js 'the bonus of my jewels lowers a workshop card too' |
+| Gold stands for glass in a cost | adds: also for the glass an ability asks for | in: public summary: gold can stand in for glass; another fan implementation reads it the same way | test/glass-rules.js 'gold may pay the glass of a discount' |

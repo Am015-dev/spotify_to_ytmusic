@@ -159,8 +159,8 @@ Things and rules: how many are in with the published number and function. A box 
 | ochre-horizon | Goals and prizes box | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
 | ochre-horizon | The lone rival | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | onyx-atelier | The base game | 29 of 29 | 52 of 53 | 0 | 1 | 0 | 0 | incomplete |
-| onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
-| onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
+| onyx-atelier | Alternate patron pictures (early-order extra) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
+| onyx-atelier | The Glassworks | 24 of 24 | 36 of 38 | 0 | 0 | 0 | 2 | incomplete |
 | perch-and-plume | The base game | 55 of 65 | 31 of 42 | 15 | 5 | 1 | 0 | incomplete |
 | perch-and-plume | Old World birds | 0 of 18 | 0 of 31 | 0 | 0 | 47 | 2 | not started |
 | perch-and-plume | Southern Isles | 0 of 18 | 0 of 36 | 0 | 0 | 50 | 4 | not started |
