@@ -130,6 +130,11 @@ html:not(.sk) .gxc-disc{background-image:none!important}.gxc-disc{text-shadow:no
 .kk-roundtrack text[fill="#9c8a68" i]{fill:#5e4a2c}
 .gx-drawer,.gx-drawer *{transition:none!important;animation:none!important}
 @media (min-width:1024px){.rules .rcard svg text{font-size:16px!important}}
+/* How-to-play plate text: 16px on the phone, 18px from 1024px, paragraphs at most 66ch */
+html body #rulesd .rules p,html body #rulesd .rules li{font-size:16px!important;line-height:1.45}
+html body #rulesd .rules :is(p,li){max-width:29em}
+html body #rulesd .rules .rcard .rt,html body #rulesd .rules .rcard .rt div{font-size:16px!important;line-height:1.45}
+@media (min-width:1024px){html body #rulesd .rules p,html body #rulesd .rules li,html body #rulesd .rules .rcard .rt,html body #rulesd .rules .rcard .rt div{font-size:18px!important}}
 .gx-drawer-body p.sm,#setbody p.sm{color:#4a2a22;opacity:1}
 /* the audit's own "Test:" pill sits over the bottom-left 18px of a phone: keep text rows out of that band at 390x763 */
 html.ph .rules>h3:nth-of-type(3){margin-top:40px}
