@@ -49,7 +49,7 @@
 | Steps of the relic and corruption track | 12 | 12 | in | BOOK |
 | Steps of the last road | 5 | 5 | in | BOOK |
 | Boxes for armies too large for a region | 3 | 0 | ours: The badge of a region counts all its figures, so no box is needed | BOOK |
-| Tokens of the leading player (three and four players) | 2 | 0 | missing | BOOK |
+| Tokens of the leading player (three and four players) | 2 | 2 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -132,30 +132,30 @@
 | Last road: from either gate, in the relic phase; Watch and special tiles into the cup |  | in | rules-test.js: the Unlit Road starts at a gate; Watch tiles come back |
 | Last road: a tile for each step; Watch = dice in the box; stop mark; nobody leaves; +1 corruption for standing still |  | in | tools/board-test.js: p. 43; rules-test.js: on the Unlit Road |
 | Win at once: 12 corruption or the Furnace; at the end of the round: 10 points or 4 points; in this order |  | in | rules-test.js: 12 corruption; fifth road step; 10 VP wins; Empire wins at 4 VP |
-| Four players: who holds which nations and champions |  | missing |  |
-| Four players: leading player changes every round and decides relic, watch dice and tiles |  | missing |  |
-| Four players: order of play, other player first, side by side |  | missing |  |
-| Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap |  | missing |  |
-| Four players: only own nations march, fight, rise and step; cards with a player's sign only for him |  | missing |  |
-| Four players: mixed armies, who leads them |  | missing |  |
-| Four players: elites of Cult and Corsairs lead while the hierophant is in play |  | missing |  |
-| Three players: one Empire player, never twice in a row the same nation or army |  | missing |  |
-| Three and four players: who of the winning side has won |  | missing |  |
+| Four players: who holds which nations and champions |  | in | party-test.js: the nations; the champions |
+| Four players: leading player changes every round and decides relic, watch dice and tiles |  | in | party-test.js: the leading player changes every round; the relic phase |
+| Four players: order of play, other player first, side by side |  | in | party-test.js: the other player of the Empire first, then in turn |
+| Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap |  | in | party-test.js: one card from each deck; four in hand; a swap is offered |
+| Four players: only own nations march, fight, rise and step; cards with a player's sign only for him |  | part: The printed sign on each card is not public: our 36 one-player cards follow from the nation or champion the card names | party-test.js: a Levy steps only his own nations; cards for one player |
+| Four players: mixed armies, who leads them |  | in | party-test.js: a mixed army; more than ten |
+| Four players: elites of Cult and Corsairs lead while the hierophant is in play |  | in | party-test.js: with the hierophant the elites of the Corsairs lead too |
+| Three players: one Empire player, never twice in a row the same nation or army |  | in | party-test.js: not the same nation twice running; the same mixed army |
+| Three and four players: who of the winning side has won |  | in | party-test.js: the Court: own conquests minus own losses; equal: both |
 
-### The old oak (small set) (2012, off by default): not started
+### The old oak (small set) (2012, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Hero card: the old oak | 1 | 0 | missing | PHOTO |
-| Figure | 1 | 0 | missing | PHOTO |
+| Hero card: the old oak | 1 | 1 | in | PHOTO |
+| Figure | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Seven heroes and two raised forms | adds: A Levy die brings him into the whispering wood when the raised lamplighter is in play and a hero stands there; level 0, no leadership | missing |  |
-| Only heroes count for card texts | exception: In the wood or a Thrakan region he counts as a hero for event and battle cards | missing |  |
-| Each die of a wood card is rolled once | exception: One miss of any of the three wood cards is rolled again | missing |  |
-| Heroes give +1 die in battle | adds: He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region | missing |  |
-| Level 0 never moves | exception: Level 2 after the first wood card or wood battle half | missing |  |
+| Seven heroes and two raised forms | adds: A Levy die brings him into the whispering wood when the raised lamplighter is in play and a hero stands there; level 0, no leadership | in | oak-test.js: a Levy brings him; level 0, no leadership |
+| Only heroes count for card texts | exception: In the wood or a Thrakan region he counts as a hero for event and battle cards | in | oak-test.js: a companion for cards in the wood and among the Thrakans only |
+| Each die of a wood card is rolled once | exception: One miss of any of the three wood cards is rolled again | in | oak-test.js: one miss is rolled again |
+| Heroes give +1 die in battle | adds: He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region | in | oak-test.js: +1 die against an army among the Thrakans |
+| Level 0 never moves | exception: Level 2 after the first wood card or wood battle half | in | oak-test.js: asleep he does not walk; awake he walks 2; a battle half of the wood wakes him too |
 | The three wood cards | combination: With the hidden peoples: another card for him; the march of the wood or a call of the wood makes him level 2 | missing: His second card: only this sentence is public |  |
 
 ### Keepers of the lamps (2012, off by default): not started
@@ -262,7 +262,7 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Tile for three regions | 1 | 1 | in | BOOK |
-| Walls of the fallen stronghold | 1 | 0 | part: Works in the rules; not yet drawn on the page | BOOK |
+| Walls of the fallen stronghold | 1 | 1 | in | BOOK |
 | City tiles (choice) | 2 | 2 | in | BOOK |
 | Cards that replace, Empire | 4 | 4 | in | BOOK |
 | Cards that replace, Court | 2 | 2 | in | BOOK |

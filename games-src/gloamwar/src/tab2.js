@@ -106,7 +106,7 @@ T2.targets = function () {
     var a = m.a;
     if (a === 'cmove' || a === 'chide') tg.relic = { m: m };
     else if (a === 'csep') { tg.sep = { m: m }; if (!T2.all()) T2.addR(tg, G.F.loc, m, 'hero'); }
-    else if (a === 'charmove') { var hc = COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return isOnMap(G, c) && charTargets(G, c).length; })[0]; if (hc) T2.addR(tg, G.C[hc], m, 'hero'); }
+    else if (a === 'charmove') { var hc = HEROES.filter(function (c) { return isOnMap(G, c) && charTargets(G, c).length; })[0]; if (hc) T2.addR(tg, G.C[hc], m, 'hero'); }
     else if (a === 'nzmove') { var rl = riderList(G)[0]; if (rl) T2.addR(tg, rl.indexOf('c:') === 0 ? G.C[rl.slice(2)] : rl, m, 'hero'); }
     else if (a === 'amove') armiesOf(G, me).forEach(function (r) { if (moveArmyTargets(G, me, r).length) T2.addR(tg, r, m, 'from'); });
     else if (a === 'lmove' || a === 'lattack' || a === 'attack') T2.addR(tg, m.from, m, 'from');
@@ -141,7 +141,7 @@ T2.pendTg = function (tg, ms, p) {
   }
   var mv = uniq(ms.map(function (m) { return m.t === 'cm' ? m.c : 0; })); if (T2.cm && mv.indexOf(T2.cm) < 0) T2.cm = null; if (mv.length === 1) T2.cm = mv[0]; tg.cm = mv;
   if (T2.cm && p.h === 'charmove' && T2.me() === 'D' && window.TR && TR.on()) {   // heroes who stand together may walk together
-    var gs = TR.heroes(COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return G.C[c] === G.C[T2.cm] && mv.indexOf(c) >= 0; }), [T2.cm]); groupTargets(G, gs).forEach(function (r) { T2.addR(tg, r, { t: 'cm', cs: gs.slice(), to: r }, 'go'); }); ms.forEach(function (m) { if (m.t === 'cmdone') tg.die = { m: m }; }); return tg;
+    var gs = TR.heroes(HEROES.filter(function (c) { return G.C[c] === G.C[T2.cm] && mv.indexOf(c) >= 0; }), [T2.cm]); groupTargets(G, gs).forEach(function (r) { T2.addR(tg, r, { t: 'cm', cs: gs.slice(), to: r }, 'go'); }); ms.forEach(function (m) { if (m.t === 'cmdone') tg.die = { m: m }; }); return tg;
   }
   if (mv.length && !T2.cm) mv.forEach(function (c) { T2.addR(tg, G.C[c], { t: 'pickcm', c: c }, 'from'); });
   ms.forEach(function (m) {
@@ -363,7 +363,7 @@ T2.statusZoom = function () {   // the ONE status window (Table view icon): ever
   var nats = '';
   try { nats = NAT_ORDER.map(function (n) { var p = G.pol[n]; return '<span class="nat' + (p.s === 0 ? ' war' : '') + '">' + T2.esc(NATIONS[n].n) + ': ' + (p.s === 0 ? 'at war' : p.s + ' step' + (p.s > 1 ? 's' : '') + ' from war' + (p.a ? '' : ', asleep')) + '</span>'; }).join(''); } catch (e) { }
   var rd = (G.dice[rs] || []).map(function (f, k) { return T2.dieHtml(f, 'r' + ((G.used[rs] || [])[k] ? ' used' : ''), '', 20); }).join('');
-  var hand = (G.hand[me] || []).map(function (cid) { return '<button type="button" class="zcard" data-zc="' + cid + '">' + T2.esc(CARD[cid].n) + '</button>'; }).join('');
+  var hand = handOf(G, me).map(function (cid) { return '<button type="button" class="zcard" data-zc="' + cid + '">' + T2.esc(CARD[cid].n) + '</button>'; }).join('');
   var chd = (window.CAMPAIGN && CAMPAIGN.chapters || []).filter(function (c) { return G.scn && c.id === G.scn.id; })[0];
   var h = '<div class="scard tstat"><p class="sk">Table view</p><h3>' + T2.esc(chd ? 'Chapter ' + T2.chap() + ': ' + chd.title : 'The war') + '</h3>'
     + '<p>' + T2.esc(G.scn && G.scn.goal ? (window.ARC && ARC.goalLine && ARC.goalLine(G)) || G.scn.goal.text : SIMPLE.goal()) + '</p>'
@@ -486,7 +486,7 @@ T2.line = function () {
 // ---------------------------------------------------------------- what just happened: a gold ring on every changed piece, a result line for 3 s
 T2.rings = {};
 T2.sig = function () {
-  var me = T2.me(), o = { r: {}, t: G.F.taint, road: SIMPLE.track().w, goal: T2.goalNum().have, hand: (G.hand[me] || []).length, n: G.log.length };
+  var me = T2.me(), o = { r: {}, t: G.F.taint, road: SIMPLE.track().w, goal: T2.goalNum().have, hand: handOf(G, me).length, n: G.log.length };
   REGIONS.forEach(function (R) { var a = G.A[R.id]; o.r[R.id] = (a ? JSON.stringify(a) : '') + '|' + controller(G, R.id); });
   for (var c in G.C) { var l = G.C[c]; if (REG[l]) o.r[l] += '|' + c; }
   if (REG[G.F.loc] && (me === 'D' || !G.F.hid)) o.r[G.F.loc] += '|F';
