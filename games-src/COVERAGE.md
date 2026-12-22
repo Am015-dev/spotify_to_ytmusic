@@ -170,7 +170,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
 | perch-and-plume | Learner pack | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
 | short-fuse | The base game | 93 of 101 | 34 of 41 | 0 | 11 | 0 | 4 | incomplete |
-| short-fuse | Extra job A: marked reds (job 67) | 1 of 2 | 0 of 5 | 0 | 0 | 6 | 0 | incomplete |
+| short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Three pencil jobs (68-70) | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
 | short-fuse | Pair job for two (71) | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
