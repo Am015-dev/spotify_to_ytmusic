@@ -280,6 +280,7 @@ var WHT = (function () {
     var x;
     if ((x = t.closest('[data-seat]'))) { stop(); var s0 = +x.getAttribute('data-seat'); if (s0 === WHP.seat()) view = 'zoo'; else { view = 'rival'; rseat = s0; } manual = true; sfx('slide'); WHP.render(); return; }
     if ((x = t.closest('[data-zoom]'))) { stop(); WHP.zoom(x.getAttribute('data-zoom')); return; }
+    if (P.next && !t.closest('.wht-skipme,[data-seat],[data-zoom],[data-trk]')) { stop(); sfx('slide'); P.next(); return; }   // the rival waits: a tap anywhere shows its next step
     if (WHP.state().ai && P.alt && P.alt[0] && /^Skip/.test(P.alt[0].label) && !t.closest('[data-tok],[data-hpile],[data-trk],.wht-line,.wh-evopt,[data-hand],[data-disp],[data-deck],[data-xd]')) { stop(); sfx('slide'); P.alt[0].fn(); return; }   // the rival's turn: one tap skips to yours
     if ((x = t.closest('[data-trk]'))) { stop(); sfx('slide'); statusWin(); return; }
     if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
@@ -337,8 +338,10 @@ var WHT = (function () {
     var stt = WHP.state();   // the rival's turn is ALWAYS named in the tray (owner 19 Dec: the board changed with no 'Juniper's turn' label)
     if (!mine && (stt.ai || stt.aiPre) && G.n > 1 && !G.over) { var tw = t && t.seat !== WHP.seat() ? t.seat : (WHP.seat() + 1) % G.n, pill = el('div', 'wht-turnpill'); pill.id = 'wht-turnpill'; pill.setAttribute('role', 'status');
       var pa = stt.ai && stt.aiAct && art(ACTIMG[stt.aiAct], 'wht-pillart'); if (pa) pill.appendChild(pa);
-      var px = el('div', 'wht-pilltx'); px.appendChild(el('b', '', who(G, tw) + "'s turn")); px.appendChild(el('span', '', stt.ai && stt.aiText ? stt.aiText : 'Choosing an action card')); if (stt.ai) px.appendChild(el('small', 'wht-pillskip', 'Tap to skip'));
-      pill.appendChild(px); tr.appendChild(pill); return; }
+      var px = el('div', 'wht-pilltx'); px.appendChild(el('b', '', who(G, tw) + "'s turn")); px.appendChild(el('span', '', stt.ai && stt.aiText ? stt.aiText : 'Choosing an action card')); if (stt.ai) px.appendChild(el('small', 'wht-pillskip', stt.aiTap ? 'Tap to go on' : 'Tap to skip'));
+      pill.appendChild(px); tr.appendChild(pill);
+      if (stt.aiTap) { var sk = el('button', 'wht-skipme', 'Skip to my turn'); sk.type = 'button'; tr.appendChild(sk); }
+      return; }
     if (!mine) return;
     var prim = P.primary;
     if (prim && /deck|Draw|Take cards/.test(prim.label)) { DECK = prim.fn; prim = null; }

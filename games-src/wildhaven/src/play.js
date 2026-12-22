@@ -8,6 +8,7 @@ var WHP = (function () {
   var turbo = function () { return !!window.WH_TURBO; };
   var quiet = function () { return !WHART.motion(); };
   var table = function () { return !!(window.WHT && WHT.on()); };   // tabletop mode: no toasts, banners, pops or ceremony cards (src/table.js)
+  function tapMode() { try { return (localStorage.getItem('wh-speed') || 'tap') === 'tap'; } catch (e) { return true; } }
   function speed() { try { return localStorage.getItem('wh-speed') || 'normal'; } catch (e) { return 'normal'; } }
   function sfx(n) { try { if (window.WHSFX) WHSFX.play(n); } catch (e) { } }
   function top() { return G && G.pend[G.pend.length - 1]; }
@@ -134,7 +135,7 @@ var WHP = (function () {
     var P = { hex: {}, hand: {}, disp: {}, acts: {}, alt: [], choices: [], step: 1 };
     if (!G) return P;
     if (aiWait) { P.step = 3; P.prompt = aiWait.who + "'s move"; P.sub = narrow() || aiWait.plain ? '' : aiWait.text; P.primary = { label: 'Tap to continue', fn: aiWait.go }; P.changed = aiWait.cells;
-      P.alt = [{ label: 'Skip to my turn', fn: function () { skipAI = true; aiWait.go(); } }]; return P; }
+      P.alt = [{ label: 'Skip to my turn', fn: function () { skipAI = true; aiWait.go(); } }]; if (aiWait.tap) P.next = function () { aiWait.go(); }; return P; }
     if (G.over) { P.step = 3; P.prompt = 'The game is over'; P.primary = { label: 'See the result', fn: showEnd }; return P; }
     var t = top(); if (!t) return P;
     if (isAI(t.seat)) { P.step = 3; P.prompt = seatName(t.seat) + ' is playing'; P.primary = { label: 'Continue', fn: runAI }; return P; }
@@ -575,6 +576,7 @@ var WHP = (function () {
     save();
     render();
     var sp = speed(); if (opts.lesson && (sp === 'tap' || sp === 'fast')) sp = 'normal';   // lessons: the rival never asks for a pointless tap
+    if (table() && !turbo() && !skipAI && !opts.lesson && tapMode()) { aiWait.tap = true; render(); return; }   // no timer: each rival step waits for your tap
     if (table() && !turbo() && !skipAI) { if (!aiT0) aiT0 = Date.now(); aiShots++; var ms = WHT.shotMs ? WHT.shotMs(mv) : WHT.aiDelay(); if (ms && (aiShots > 4 || Date.now() - aiT0 + ms > 9000)) ms = 1200; timer = setTimeout(aiWait.go, ms); return; }
     if (turbo() || sp === 'instant' || skipAI) timer = setTimeout(aiWait.go, 0);
     else if (sp === 'slow') timer = setTimeout(aiWait.go, 2200);
@@ -896,7 +898,7 @@ var WHP = (function () {
   return {
     tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     sponsorWhy: sponsorWhy, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
-    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '' }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
+    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '', aiTap: !!(aiWait && aiWait.tap) }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };
 })();
