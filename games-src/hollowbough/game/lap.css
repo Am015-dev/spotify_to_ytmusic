@@ -106,3 +106,5 @@ html[data-mat] #bd.pv.lap .strip.city{background:linear-gradient(rgba(246,232,19
 @media (max-height:790px){#bd.pv.lap .pv-panel:is([data-p=places],[data-p=meadow]) .pv-h{display:none}#bd.pv.lap .strip.hand .hc .pvc-pw{padding-bottom:1px}}
 #bd.pv.lap .hc.glow:not(:hover):not(:focus-visible):not(.sel){z-index:var(--z)!important}   /* a card that can be built never covers its neighbour */
 #bd.pv.lap.lap-s .mc .pvc-cost{gap:0 clamp(2px,calc((100vw - 1366px)*.03 + 2px),8px)}
+/* the lesson list over the title stands in the middle, at a readable size */
+@media (min-width:1000px){html:has(#start:not([hidden])) .gxst-card{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%) scale(1.35)}}
