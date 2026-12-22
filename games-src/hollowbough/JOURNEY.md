@@ -50,7 +50,7 @@ they judge and in what they like to build. Old Grimbeard is the published solo o
 | 13 | n4 | First Snow | Bramble | a shared pantry | start with 1 of each good | goods |
 | 14 | n5 | Full House | Hazel, Fern, Bramble | four at the table | | plain |
 | 15 | c10 | The Regent's Order | Thistle, Quill | two good rivals | start with 8 cards | purple cards |
-| 16 boss | n6 | The Long Night | Old Grimbeard, Ghastly | he sends a worker home | | solo rival |
+| 16 boss | n6 | The Long Night | Old Grimbeard, Gruff (Hard: Ghastly) | coming close is no longer enough | special goals nobody reaches count for nobody | solo rival |
 
 ## Reward
 The map is one great tree. Every stop won puts a house with a lit window into it, so the city comes back while I travel. After each boss I choose what hangs in the tree

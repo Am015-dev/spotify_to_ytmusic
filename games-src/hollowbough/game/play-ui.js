@@ -1,21 +1,24 @@
-// Plays a Quick game and Story stage 1 to the result by REAL touch taps at 390x763 only on visible, uncovered UI.
+// Plays a Quick game and stops of the journey to the result by REAL touch taps at 390x763 only on visible, uncovered UI.
 // Where to tap comes from the game's own hint (UI.rec -> the element the ghost finger points at) and the visible buttons of cards/dialogs;
-// no engine calls make moves. Only the AI pause is shortened (Speed: Fast). Prints only PASS/FAIL.   node play-ui.js [quick|story|both] [390x844,375x667]
+// no engine calls make moves. Only the AI pause is shortened (Speed: Fast). Prints only PASS/FAIL.   node play-ui.js [quick|story|both|stops such as 1,9,16] [390x844,375x667,2048x1146]   (a stop: from the map through the scenes and the game back to the map; wide sizes by mouse)
 // Every 6 taps (and on each new dialog) textcheck.js checks every visible text: contrast >= 4.5:1 and no cut words. Real media are served from games/hollowbough.
 const PW=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})();const textcheck=require('./textcheck.js');
 const fs=require('fs');const html=fs.readFileSync(__dirname+'/hollowbough.html');
 const which=process.argv[2]||'both';const SIZES=(process.argv[3]||'390x844,375x667').split(',').map(z=>z.split('x').map(Number));const GD=__dirname+'/../../../games/hollowbough/';const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function game(b,kind,W,H){const probs=[];const t0=Date.now();
-  const ctx=await b.newContext({viewport:{width:W,height:H},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  const ctx=await b.newContext({viewport:{width:W,height:H},isMobile:W<1000,hasTouch:W<1000,deviceScaleFactor:1});
   await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='gns.test')return r.abort();if(u.pathname==='/')return r.fulfill({status:200,contentType:'text/html',body:html});const f=GD+decodeURIComponent(u.pathname.slice(1));return fs.existsSync(f)?r.fulfill({status:200,path:f}):r.fulfill({status:404,body:''})});
   const p=await ctx.newPage();p.setDefaultTimeout(6000);
   p.on('pageerror',e=>probs.push('page error '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/net::|Failed to load|favicon/.test(m.text()))probs.push('console '+m.text().slice(0,140))});
   await p.goto('https://gns.test/');await sleep(600);await p.evaluate(()=>{localStorage.clear();localStorage.setItem('hb_played','1');localStorage.setItem('hb_offer','1');localStorage.setItem('gxt-hollowbough',JSON.stringify({done:1}))});await p.reload();await sleep(900);
-  const tapEl=async sel=>{const r=await p.evaluate(sel=>{const e=document.querySelector(sel);if(!e)return null;const b=e.getBoundingClientRect();if(b.width<4)return null;const x=b.left+b.width/2,y=b.top+b.height/2;const t=document.elementFromPoint(x,y);return{x,y,ok:!!t&&(e===t||e.contains(t)||t.contains(e))}},sel);if(!r)return false;if(!r.ok){probs.push('covered: '+sel);return false}await p.touchscreen.tap(r.x,r.y);return true};
-  const tapAt=async(x,y)=>p.touchscreen.tap(x,y);
+  const tapEl=async sel=>{const r=await p.evaluate(sel=>{const e=document.querySelector(sel);if(!e)return null;const b=e.getBoundingClientRect();if(b.width<4)return null;const x=b.left+b.width/2,y=b.top+b.height/2;const t=document.elementFromPoint(x,y);return{x,y,ok:!!t&&(e===t||e.contains(t)||t.contains(e))}},sel);if(!r)return false;if(!r.ok){probs.push('covered: '+sel);return false}await tapAt(r.x,r.y);return true};
+  const tapAt=async(x,y)=>W<1000?p.touchscreen.tap(x,y):p.mouse.click(x,y);const stop=+kind||(kind==='story'?1:0);
+  // the story and the map's cards: tap Go on until neither is there
+  const told=async until=>{for(let k=0;k<60;k++){if(await p.evaluate(until))return true;const go=await p.evaluate(()=>{const e=document.querySelector('.gxs-stage')?document.querySelector('.gxs-label button, .gxs-go'):document.querySelector('.hb-pick');return e?(e.className.includes('hb-pick')?'.hb-pick':e.className.split(' ').map(c=>'.'+c).join('')):''});if(go)await tapEl(go);await sleep(280)}return false};
   if(!process.env.REAL)await p.evaluate(()=>{AIDELAY=120});let w0=0,wmax=0,wseason='';
   if(kind==='quick'){await tapEl('[data-a="opt"][data-k="mode"][data-v="vs"], .chipb:has-text("vs computer")').catch(()=>{});await tapEl('[data-start="play"], .sbtn.big');}
-  else{await p.touchscreen.tap(...(await p.evaluate(()=>{const e=[...document.querySelectorAll('.chipb')].find(x=>/Story/.test(x.textContent));const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})));await sleep(300);await tapEl('.sbtn.big');await sleep(900);await tapEl('.gxc-node.open');await sleep(600);}
+  else{if(stop>1){await p.evaluate(n=>{const ch={};CAMPAIGN.chapters.slice(0,n-1).forEach(c=>ch[c.id]={beaten:true,stars:2});localStorage.setItem('gns-campaign-hollowbough',JSON.stringify({v:1,j:1,ch,unlocked:[]}))},stop);await p.reload();await sleep(900);if(!process.env.REAL)await p.evaluate(()=>{AIDELAY=120})}
+    await tapEl('[data-a="story"]');await sleep(700);await tapEl('.gxj-call .gxj-go');await sleep(500);await tapEl('.gxj-row .gxj-go');if(!await told(()=>!!(UI.camp&&G&&UI.started&&document.querySelector('.gxc').hidden)))probs.push('the game did not start after the story')}
   await sleep(1200);let idle=0,taps=0,over=false;const seenT=new Set();
   while(Date.now()-t0<280000){
     const s=await p.evaluate(()=>{
@@ -49,8 +52,9 @@ async function game(b,kind,W,H){const probs=[];const t0=Date.now();
   {const tp=await p.evaluate(textcheck).catch(()=>[]);for(const x of tp)if(!seenT.has(x)){seenT.add(x);probs.push('text(result): '+x)}}
   const fin=await p.evaluate(()=>({over:!!(G&&G.phase==='over'),res:G&&G.over?G.over.scores.map(x=>x.total):null,camp:!!UI.camp}));
   if(!over&&!fin.over)probs.push('no result screen');
+  if(stop&&fin.over){for(let k=0;k<6&&!await p.evaluate(()=>!!document.querySelector('[data-a=campfin]'));k++){await tapEl('#pc .cbtns .btn');await sleep(400)}await tapEl('[data-a=campfin]');if(!await told(()=>!!document.querySelector('.gxj-card h3')&&!document.querySelector('.hb-pick')&&!document.querySelector('.gxs-stage')))probs.push('no way back to the map');else fin.card=await p.evaluate(()=>document.querySelector('.gxj-card h3').textContent)}
   await p.screenshot({path:__dirname+'/../playtest/play-'+kind+'-'+W+'-end.png'});
   const minFz=await p.evaluate(()=>window.__minFz||0).catch(()=>0);if(process.env.REAL&&wmax>4000)probs.push('rival wait '+(wmax/1000).toFixed(1)+'s');
-  console.log((probs.length?'FAIL ':'PASS ')+kind+' minText='+minFz+'px maxWait='+(wmax/1000).toFixed(1)+'s('+wseason+')'+' game by taps '+W+'x'+H+' taps='+taps+' scores='+JSON.stringify(fin.res)+' '+Math.round((Date.now()-t0)/1000)+'s '+probs.slice(0,process.env.ALL?200:12).join(' | '));
+  console.log((probs.length?'FAIL ':'PASS ')+kind+' minText='+minFz+'px maxWait='+(wmax/1000).toFixed(1)+'s('+wseason+')'+' game by taps '+W+'x'+H+' taps='+taps+' scores='+JSON.stringify(fin.res)+(fin.card?' ('+fin.card+')':'')+' '+Math.round((Date.now()-t0)/1000)+'s '+probs.slice(0,process.env.ALL?200:12).join(' | '));
   await ctx.close();return probs.length}
-(async()=>{const b=await PW.chromium.launch();let bad=0;for(const [W,H] of SIZES){if(which!=='story')bad+=await game(b,'quick',W,H);if(which!=='quick')bad+=await game(b,'story',W,H);}await b.close();process.exit(bad?1:0)})();
+(async()=>{const b=await PW.chromium.launch();let bad=0;for(const [W,H] of SIZES){if(/^[\d,]+$/.test(which)){for(const k of which.split(','))bad+=await game(b,k,W,H);continue}if(which!=='story')bad+=await game(b,'quick',W,H);if(which!=='quick')bad+=await game(b,'story',W,H);}await b.close();process.exit(bad?1:0)})();

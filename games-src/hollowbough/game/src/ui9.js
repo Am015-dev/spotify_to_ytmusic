@@ -19,7 +19,6 @@ function campStart(def) {
   if (R) { loadState(R); UI.camp = def; render(); schedule(); return; }
   newGame(s.solo ? 'solo' : 'vs', { camp: Object.assign({}, def, { names: s.rivals.map(campWho) }), np: s.n, levels: s.solo ? null : HBJ.levels(def, def.level), solo: HBJ.solo(def, def.level) || 1 });
   UI.camp = def; UI.coach.level = def.hints ? 'full' : 'off';
-  try { toast('Goal: ' + def.goal.text); } catch (e) { }
 }
 function campFinish() { try { GXC.finish(G); } catch (e) { console.error(e); } }
 function campOpen() { if (typeof GXC === 'undefined') return; try { GX.close(); } catch (e) { } GXC.open(); }
