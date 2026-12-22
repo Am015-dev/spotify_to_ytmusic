@@ -314,7 +314,7 @@ function announce(m,seat){if(!ANIM||!m)return 0;const n=nm(seat);let t='';
     if(TBL.zm&&!me&&UI.zoom!==ow&&ow!==seat){UI.zoom=ow;const c=document.getElementById('crew');if(c)c._s=null;renderTable(UI.V)}
     const vv=m.v===undefined?'?':VNm(m.v)+(m.v2!=null?' or '+VNm(m.v2):'');
     const whose=me?'your':ow===seat?'their own':nm(ow)+"'s";
-    t=m.ks.length>1?`${n} tests ${m.ks.length} of ${whose} wires for ${vv}: one hit is enough.`:`${n} says ${vv} at ${whose} wire: ${factWhy(UI.V,m.st,m.ks[0],m.v)}.`}
+    t=m.ks.length>1?`${n} tests ${m.ks.length} of ${whose} wires for ${vv}: one hit is enough.`:`${n} ${signs()?'signs':'says'} ${vv} at ${whose} wire: ${factWhy(UI.V,m.st,m.ks[0],m.v)}.`}
   else if(m.a==='solo')t=`${n} holds every ${VNm(m.v)} that is left, so ${n} cuts them.`;
   else if(m.a==='eq'||m.a==='item')t=`${n} uses ${keyName(m)}.`;
   if(!t)return 0;const ms=Math.max(1800/(UI.speed||1),plRead(t)*.8);

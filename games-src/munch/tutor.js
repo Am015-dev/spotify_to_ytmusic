@@ -2,7 +2,7 @@
 // The staged game is a real game (engine, board, buttons) with a FIXED deal: three heroes, you (Pip) first, the two computer heroes scripted (tutAI).
 // Each step spotlights one thing; only that thing answers; the step moves on only when the game reports exactly that action (GXT.act).
 //
-// RULES CHECKLIST (read from rules-html.js, hlp.js rules cards and rules-test.js) -> the step that teaches it by doing:
+// RULES CHECKLIST (read from rules.js, hlp.js rules cards and rules-test.js) -> the step that teaches it by doing:
 //   goal: first to level 10, last level only from a monster ........ goal (Next), finale
 //   start: level 1, 4 door + 4 treasure cards, set up before the 1st turn . elf, powers, bucket, ready
 //   races and classes give powers (Elf +1 run; Warrior, Wizard, Thief, Cleric)  elf (do), powers (Next)

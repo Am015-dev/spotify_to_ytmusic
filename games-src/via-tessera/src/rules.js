@@ -1,0 +1,95 @@
+// ===== The rules book (shell/gx-rules.js). Content follows ../rules-notes.md and data.js; at most 90 words a page. =====
+(function () {
+var rIcon = function (n) { return function () { return icon(n); }; }, act = function (k) { return rIcon(D.ACTS[k].icon); }, god = function (n) { return rIcon(n); };
+var good = function (g) { return rIcon(g); };
+// a card exactly as it lies in your hand (a span, so a tap on it does nothing)
+var card = function (id) { return cardHTML(id, '', 'tabindex="-1" style="box-shadow:none"').replace('<button type="button"', '<span').replace('</button>', '</span>').replace(/ data-card="\d+"/, ''); };
+var kind = function (a, deck) { return D.CARDS.filter(function (c) { return c.act === a && (deck == null || c.deck === deck); })[0].id; };
+var face = function (a) { return function () { return card(kind(a)); }; };
+// three Governors (all Sickle) and four regions with a house
+var example = function () {
+  var row = function (h) { return '<div style="display:flex;gap:8px;justify-content:center;align-items:center;margin:4px 0">' + h + '</div>'; };
+  var house = '<span style="display:block;width:40px;height:40px;color:#a8451f">' + icon('house').replace('class="ic ', 'style="width:40px;height:40px" class="ic ') + '</span>';
+  return '<div style="padding:10px 6px">' + row(card(D.START_HAND[2]) + card(D.START_HAND[D.START_HAND.length - 1]) + card(kind('pref', 1))) + row(house + house + house + house) + '</div>';
+};
+var PAGES = [
+ { id: 'win', title: 'How you win', blocks: [
+  ['line', 'Have the <b>most points</b> at the end.'],
+  ['line', 'Every card you own, in your hand or played, scores for the <b>patron</b> printed on it. So buy cards that match how you play.'],
+  ['row', god('sickle'), 'Patron', 'Each one pays for something you do: houses, goods, coins, carts and ships.'],
+  ['row', rIcon('laurel'), 'Laurel', '7 points for whoever ends the game.'],
+  ['line', 'See [[patrons|what each patron pays]].']] },
+ { id: 'turn', title: 'Your turn in steps', blocks: [
+  ['step', '<b>Play one card</b> from your hand.'],
+  ['step', '<b>Do what it says.</b>'],
+  ['step', 'Your played cards pile up face up. Play the <b>Herald</b> to take them all back.'],
+  ['note', 'Everyone starts with the same 7 cards: Herald, Builder, two Governors, Trader, Envoy and Patron. All others, the Settler too, are bought.']] },
+ { id: 'move', title: 'Builder: moving', blocks: [
+  ['example', function () { return '<div style="display:flex;justify-content:center;padding:8px">' + face('arch')() + '</div>'; }, 'The Builder card moves your carts and ships, then builds.'],
+  ['row', rIcon('cart'), 'Cart', 'Uses roads.'],
+  ['row', rIcon('ship'), 'Ship', 'Uses sea lanes.'],
+  ['line', 'You get one step for each cart or ship on the map. Split them as you like. The first step goes onto a line, each next one through a city. You may pass a busy line, but never end on one.']] },
+ { id: 'build', title: 'Builder: houses', blocks: [
+  ['row', rIcon('house'), 'Build', 'In any city at either end of a line where you stand.'],
+  ['row', good('brick'), 'Goods', '1 brick and 1 of the city\'s good. A brick city takes just 1 grain.'],
+  ['row', rIcon('coins'), 'Coins', 'Brick 1, grain 2, tools 3, wine 4, cloth 5, times the houses there after yours.'],
+  ['line', 'One house per city each, any number in a turn. Never in the capital, <b>Caput</b>.']] },
+ { id: 'gov', title: 'Governor and Trader', size: [84, 112], blocks: [
+  ['row', face('pref'), 'Governor', 'Pick a region that shows its good. Every house there makes 1 for its owner, you get 1 extra, and the marker turns to coins. Or take the coins on all turned markers and turn them back.'],
+  ['row', face('merc'), 'Trader', 'Take 3 coins, 5 on a bought Trader. Then buy or sell goods, 2 kinds at most.'],
+  ['table', [['Brick', 'Grain', 'Tools', 'Wine', 'Cloth'], ['3', '4', '5', '6', '7']]]] },
+ { id: 'market', title: 'Patron and Censor', size: [84, 112], blocks: [
+  ['row', face('sen'), 'Patron', 'Buy up to 2 cards from the market.'],
+  ['row', face('cons'), 'Censor', 'Bought card. Buy 1 card, paying only the goods printed on it.'],
+  ['line', 'A card costs its printed goods plus an extra for its slot:'],
+  ['table', [['Slot', 'Extra'], ['1', 'Nothing'], ['2, 3', '1 good you choose'], ['4, 5', '1 cloth'], ['6', '1 good you choose and 1 cloth'], ['7', '2 cloth']]]] },
+ { id: 'copy', title: 'Envoy and Herald', size: [84, 112], blocks: [
+  ['row', face('dipl'), 'Envoy', 'Do what the top card of a rival\'s pile does. Not if the pile is empty or shows an Envoy.'],
+  ['row', face('trib'), 'Herald', 'Take your whole pile back, Herald too: 1 coin per card over 3. Then you may buy 1 cart or ship (1 grain and 1 tools) for Caput.'],
+  ['line', 'Gaps in the market close, and it refills after your turn.']] },
+ { id: 'bought', title: 'Settler and Makers', size: [84, 112], blocks: [
+  ['row', face('colo'), 'Settler', 'New carts or ships, 1 grain and 1 tools each, in Caput or a city with your house. 6 in all. Or take 5 coins plus 1 per cart and ship on the map.'],
+  ['row', face('spec'), 'Makers', 'Potter, Reaper, Tinker, Presser or Dyer: each of your houses in cities of that good makes 1. Only for you.'],
+  ['note', 'Both are bought from the market.']] },
+ { id: 'goods', title: 'Goods and storehouse', blocks: [
+  ['row', good('brick'), 'Brick', 'Price 3.'], ['row', good('food'), 'Grain', 'Price 4.'], ['row', good('tool'), 'Tools', 'Price 5.'], ['row', good('wine'), 'Wine', 'Price 6.'], ['row', good('cloth'), 'Cloth', 'Price 7.'],
+  ['line', '12 spaces, each for one good or one waiting cart or ship. If more arrives than fits, you choose what to keep.']], size: [52, 52] },
+ { id: 'patrons', title: 'What the patrons pay', size: [52, 52], blocks: [
+  ['row', god('hearth'), 'Hearth', '1 per 10 coins. Goods count at price.'],
+  ['row', god('eagle'), 'Eagle', '1 per house outside brick cities, up to 15.'],
+  ['row', god('sickle'), 'Sickle', '1 per region with your house.'],
+  ['row', god('wing'), 'Wing', '2 per kind of good your houses make, up to 10.'],
+  ['row', god('shield'), 'Shield', '2 per cart or ship on the map, up to 12.'],
+  ['row', god('owl'), 'Owl', 'Maker cards only: per house in its good\'s cities, 3 for brick, grain or tools, 4 wine, 5 cloth.'],
+  ['line', 'Value times your cards that show it.']] },
+ { id: 'example', title: 'Counting one patron', blocks: [
+  ['example', example, 'You own 3 Governors, all Sickle cards. Your houses stand in 4 regions.'],
+  ['step', 'Value of Sickle: 4 regions, so 4.'],
+  ['step', 'Times 3 cards: <b>12 points</b>.'],
+  ['line', 'Hearth works the same: 23 coins and 14 in goods make 37, so value 3. With 2 Hearth cards, 6 points.']] },
+ { id: 'end', title: 'The end', blocks: [
+  ['step', 'The game ends when someone <b>buys the last market card</b> or <b>builds their 15th house</b>.'],
+  ['step', 'That player takes the Laurel: <b>7 points</b>.'],
+  ['step', 'Every other player gets one last turn. Then count points.'],
+  ['row', rIcon('laurel'), 'Grand Governor', 'Starts with the last player. It settles a tie. If its holder is not tied, the player it would reach next wins.'],
+  ['row', act('pref'), 'Using it', 'Make a region produce while holding it: 2 bonus goods. Then it passes to the player before you.']] },
+ { id: 'setup', title: 'Setting up', blocks: [
+  ['row', rIcon('house'), '15 houses', 'And 7 cards each.'],
+  ['row', rIcon('cart'), 'Carts and ships', '1 cart and 1 ship in Caput, 2 of each in the storehouse.'],
+  ['row', good('food'), 'Goods', '2 grain, 1 brick, 1 tools, 1 wine, 1 cloth.'],
+  ['row', rIcon('coins'), 'Coins', 'The start player has 5, the next 6, and so on up to 9.'],
+  ['line', 'Every region gets a marker showing its most valuable good. 7 market cards lie face up.']] },
+ { id: 'maps', title: 'Players and maps', blocks: [
+  ['table', [['Players', 'Map', 'Market cards'], ['2', 'Small', '15'], ['3', 'Large, or small', '21'], ['4', 'Large, or small', '26'], ['5', 'Large', '30']]],
+  ['line', 'Small map: 11 regions, 25 cities. Large map: 12 regions, 30 cities.'],
+  ['line', 'Each rival can be the computer, or share one device.']] },
+ { id: 'extra', title: 'Extra rules you may switch on', blocks: [
+  ['row', act('trib'), 'Early scoring', 'Your first Herald counts your points once. When everyone has done it, the best gets 2 coins, the second 1. The points then go back to zero.'],
+  ['row', rIcon('coins'), 'Coins instead of goods', 'Nobody starts with goods. The start player has 25 coins, the next 26, and so on.'],
+  ['line', 'Both are off until you switch them on: title, <b>Boxes and maps</b>.']] },
+ { id: 'about', title: 'About this version', blocks: [
+  ['line', 'Names, pictures and texts are ours.'],
+  ['note', 'Icons by Delapouite, Lorc and Sbed from game-icons.net, CC BY 3.0. Fonts: Cinzel and Alegreya Sans, SIL Open Font License.']] }];
+GXR.init({ key: 'via-tessera', title: 'How to play', pages: PAGES,
+  colors: { paper: '#f7f0e1', ink: '#2a1c12', soft: '#594332', line: '#ddceae', head: '#4a3020', headInk: '#fff8ec', go: '#f0c04e', goInk: '#2a1c12', tile: '#ebdfc8' } });
+})();

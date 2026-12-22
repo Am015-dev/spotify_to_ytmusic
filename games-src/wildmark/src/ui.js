@@ -71,7 +71,7 @@ function tileSvg(tile, x, y, s, rot, opt) {
 function seatHuman(i) { return G && !G.seats[i].ai; }
 function meSeat() { if (!G) return 0; if (UI.humans > 1) return seatHuman(G.cur) ? G.cur : UI.lastHuman || 0; return 0; }
 function newGame(cfg) {
-  UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.aiKey = null; UI.side = null; UI.turn0 = null; UI.showAI = null; UI.ring = null; UI.rivPick = null; UI.pans = {}; UI.whyA = null; UI.rec = UI.last = UI.replay = null;
+  UI.rivLay = null; UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.aiKey = null; UI.side = null; UI.turn0 = null; UI.showAI = null; UI.ring = null; UI.rivPick = null; UI.pans = {}; UI.whyA = null; UI.rec = UI.last = UI.replay = null;
   cfg = Object.assign({ np: 2, ai: 'gentle', humans: 1, seed: null, turns: 20 }, cfg || {});
   var ai = [], names = [];
   for (var i = 0; i < cfg.np; i++) { ai.push(i < cfg.humans ? null : (cfg.lvBy && cfg.lvBy[i]) || cfg.ai); names.push(i < cfg.humans ? (cfg.humans > 1 ? 'Ranger ' + (i + 1) : 'You') : (cfg.names && cfg.names[i]) || WM.RIVALS[(i - cfg.humans) % WM.RIVALS.length]); }
@@ -151,17 +151,19 @@ function replay() {
 }
 function endReplay() { if (!UI.replay) return; G = UI.replay.live; UI.replay = null; }
 function moving() { return ANIM && !UI.fast && !UI.aiSkip && !matchMedia('(prefers-reduced-motion:reduce)').matches; }
-// a piece travels from where it lay (a screen rectangle) to its hex on the board
-function flyTo(html, from, c, size, done) {
-  if (!from || !from.width || !moving()) { done(); return; }
-  var r = $('#board').getBoundingClientRect(), p = pix(c), z = UI.pan, w = size * z.z, d = document.createElement('div'), at = function (x, y, k) { return 'translate(' + (x - w / 2) + 'px,' + (y - w / 2) + 'px) scale(' + k + ')'; };
+// a piece travels from where it lay (a screen rectangle) to its hex in the rival's small valley: my own board never leaves its place
+function flyTo(html, from, c, k, done) {   // k = size as part of a tile
+  var to = $('#rivv .act [data-c="' + c + '"] polygon'); to = to && to.getBoundingClientRect();
+  if (!from || !from.width || !to || !to.width || !moving()) { done(); return; }
+  var w = to.height * k, d = document.createElement('div'), at = function (x, y, k) { return 'translate(' + (x - w / 2) + 'px,' + (y - w / 2) + 'px) scale(' + k + ')'; };
   d.className = 'fly'; d.innerHTML = html; d.style.width = d.style.height = w + 'px'; document.body.appendChild(d);
-  d.animate([{ transform: at(from.left + from.width / 2, from.top + from.height / 2, from.width / w) }, { transform: at(r.left + p[0] * z.z + z.tx, r.top + p[1] * z.z + z.ty, 1) }], { duration: 560, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' });
+  d.animate([{ transform: at(from.left + from.width / 2, from.top + from.height / 2, from.width / w) }, { transform: at(to.left + to.width / 2, to.top + to.height / 2, 1) }], { duration: 560, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' });
   setTimeout(function () { d.remove(); done(); }, 570);
 }
 // the rival's turn: what they take (rest), then tile and animal travel to their valley and score (rest). Tests and hot seat run it straight through.
 function aiStep() {
   if (!G || G.over || !G.seats[G.cur].ai || UI.tutor) return;
+  if (window.GXR && GXR.isOpen()) { UI.aiT = setTimeout(aiStep, 400); return; }
   var nm = G.seats[G.cur].name, seat = G.cur, me = meSeat(), slow = !UI.fast && UI.humans === 1 && UI.mode !== 'tutorial', g = G;
   if (slow && !UI.replay && !UI.rec) { UI.rec = { before: WM.clone(G), moves: [], cells: {}, cols: [], said: [] }; UI.last = null; }
   // Show again takes each move's result from the record: working it out a second time drifted from what really happened
@@ -179,15 +181,14 @@ function aiStep() {
     }, UI.fast ? 10 : Math.round(AIDELAY * 0.8));
     return;
   }
-  UI.aiRun = true;   // the whole rival turn is theirs: no taps reach your market or valley
+  UI.aiRun = true; if (UI.view !== me) { UI.view = me; fitView(true); }   // the whole rival turn is theirs: no taps reach your market or valley
   var key = seat + ':' + G.seats[seat].done; if (UI.aiKey !== key) { UI.aiKey = key; UI.aiSkip = false; }
   var f0 = WM.final(G), mine = UI.side || ''; UI.side = null;
-  var look = function (i) { if (!UI.aiSkip && UI.view !== i) { UI.view = i; render(); fitView(true); } };
   var finish = function () {
-    UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.showAI = null; UI.ring = null; look(me); UI.view = me;
-    if (UI.replay) { if (G.seats[G.cur].ai && UI.replay.i < UI.replay.moves.length) { aiStep(); return; } endReplay(); render(); fitView(true); return; }
+    UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.showAI = null; UI.ring = null; UI.rivLay = null; if (UI.view !== me) { UI.view = me; fitView(true); }
+    if (UI.replay) { if (G.seats[G.cur].ai && UI.replay.i < UI.replay.moves.length) { aiStep(); return; } endReplay(); render(); return; }
     if (UI.rec && !G.seats[G.cur].ai) { UI.last = UI.rec; UI.rec = null; }
-    render(); fitView(true); step();
+    render(); step();
   };
   var move = function () {
     if (G !== g) return;
@@ -200,9 +201,9 @@ function aiStep() {
     rivalStep(nm + (m.t === 'free' ? ' spends an acorn: ' : ' takes ') + an(a) + ' and a ' + terrText(tile) + ' tile', mine, function () {
       var box = function (q, i) { var e = $('#mk ' + q + '[data-i="' + i + '"] svg'); return e && e.getBoundingClientRect(); }, tr = box('.mt', col[0]), kr = box('.mk', col[1]);
       var s0 = pvScore(G.seats[seat].env), ac0 = G.seats[seat].acorns - (m.t === 'free' ? 1 : 0);
-      UI.rivPick = null; put(m); UI.showAI = { text: nm + ' lays the tile', sub: '' }; UI.ring = []; look(seat); render();
-      var mp = next();
-      flyTo(mkTile(G.hold.tile, 30, mp.rot), tr, mp.c, SZ * 2, function () {
+      UI.rivPick = null; put(m); UI.showAI = { text: nm + ' lays the tile', sub: '' }; UI.ring = [];
+      var mp = next(); UI.rivLay = { seat: seat, c: mp.c }; render();
+      flyTo(mkTile(G.hold.tile, 30, mp.rot), tr, mp.c, 1, function () {
         if (G !== g) return;
         put(mp); UI.ring = [mp.c]; sfx('place'); if (G.hold) UI.showAI = { text: nm + ' settles the ' + WM.ANI_NAME[a], sub: '' }; render();
         var m2 = next(), end = function () {
@@ -215,7 +216,7 @@ function aiStep() {
           rivalStep(nm + (d > 0 ? ' scores ' + d : d < 0 ? ' loses ' + -d : ' scores 0') + ', ' + f1[seat].total + ' to your ' + f1[me].total, why.trim(), finish, true);
         };
         if (m2.t !== 'tok') { end(); return; }
-        UI.aiT = setTimeout(function () { flyTo(mkTok(a), kr, m2.c, SZ * 1.24, end); }, moving() ? 700 : 0);
+        UI.aiT = setTimeout(function () { flyTo(mkTok(a), kr, m2.c, 0.62, end); }, moving() ? 700 : 0);
       });
     });
   };
@@ -310,8 +311,8 @@ function confirmPlace() { if (!UI.ghost || !tutOK({ what: 'ok' })) return; act({
 function undoTake() { if (!UI.undo || !tutOK({ what: 'undo' })) return; G = UI.undo; UI.undo = null; UI.ghost = null; sfx('tap'); render(); fitView(); }
 // ---------------------------------------------------------------- pan and zoom
 function boardWH() { var b = $('#board'); return [b.clientWidth || 390, b.clientHeight || 500]; }
-// the part of the board that is free: the name of a rival's valley takes the top band, on wide screens the icons do
-function safeRect() { var wh = boardWH(), top = innerWidth > innerHeight ? $('.gx-bar').getBoundingClientRect().bottom + 4 : UI.view !== meSeat() ? 46 : 8, r = wh[0] - 8; return { l: 8, t: top, r: r, b: Math.max(top + 120, wh[1] - 8), rw: r, zt: 1e9 }; }
+// the part of the board that is free: the name of a rival's valley takes the top band, on a phone on its side the icons do
+function safeRect() { var wh = boardWH(), top = UI.view !== meSeat() ? 46 : innerWidth > innerHeight && innerWidth < 1000 ? $('.gx-bar').getBoundingClientRect().bottom + 4 : 8, r = wh[0] - 8; return { l: 8, t: top, r: r, b: Math.max(top + 120, wh[1] - 8), rw: r, zt: 1e9 }; }
 var HEX_MIN = 44;   // px across: faces read, a finger hits; past that the board pans and edge arrows point to spots outside
 // The camera holds still: a valley keeps its place and size as long as the whole valley and every open spot are in view. now = no glide; force = frame it afresh.
 function fitView(now, force) {
@@ -358,7 +359,18 @@ function nearTarget(x, y) {
   return best ? [best, spot] : null;
 }
 function panTo(c) { var q = pix(c), sr = safeRect(), p = UI.pan; p.tx = (sr.l + sr.r) / 2 - q[0] * p.z; p.ty = (sr.t + sr.b) / 2 - q[1] * p.z; applyPan(); }
-function applyPan() { document.documentElement.classList.toggle('wm-panned', !!UI.userPan); var v = $('#vp'); if (v) v.setAttribute('transform', 'translate(' + UI.pan.tx.toFixed(1) + ',' + UI.pan.ty.toFixed(1) + ') scale(' + UI.pan.z.toFixed(3) + ')'); clearTimeout(UI.eaT); UI.eaT = setTimeout(edgeArrows, 60); }
+function applyPan() { document.documentElement.classList.toggle('wm-panned', !!UI.userPan); var v = $('#vp'); if (v) v.setAttribute('transform', 'translate(' + UI.pan.tx.toFixed(1) + ',' + UI.pan.ty.toFixed(1) + ') scale(' + UI.pan.z.toFixed(3) + ')'); clearTimeout(UI.eaT); UI.eaT = setTimeout(edgeArrows, 60);
+  gbarPlace(); }
+// Turn and Place lie beside the tile, on the side that looks away from the valley: never on a tile I might want to tap
+function gbarPlace() {
+  var gb = $('#gbar'); if (!gb || !UI.ghost || !G || !gb.firstChild) return; var P = UI.pan, q = pix(UI.ghost.c), x = q[0] * P.z + P.tx, y = q[1] * P.z + P.ty, R = SZ * P.z, wh = boardWH(), w = gb.offsetWidth, h = gb.offsetHeight;
+  var env = G.seats[G.cur].env, C = Object.keys(env).map(function (c) { var p = pix(c); return [p[0] * P.z + P.tx, p[1] * P.z + P.ty]; });
+  var best = null; [[x - R - w - 6, y - h / 2], [x + R + 6, y - h / 2], [x - w / 2, y - R - h - 6], [x - w / 2, y + R + 6]].forEach(function (o) {
+    var l = Math.max(4, Math.min(wh[0] - w - 4, o[0])), t = Math.max(4, Math.min(wh[1] - h - 4, o[1])), bad = Math.abs(l - o[0]) + Math.abs(t - o[1]);
+    C.forEach(function (c) { var dx = Math.max(l - c[0], 0, c[0] - l - w), dy = Math.max(t - c[1], 0, c[1] - t - h), d = Math.hypot(dx, dy); if (d < R * 0.86) bad += R - d; });
+    if (!best || bad < best[0] - 0.5) best = [bad, l, t]; });
+  gb.style.left = best[1] + 'px'; gb.style.top = best[2] + 'px';
+}
 function zoomAt(f, cx, cy) { var p = UI.pan, z = Math.max(0.3, Math.min(2.6, p.z * f)); f = z / p.z; p.tx = cx - (cx - p.tx) * f; p.ty = cy - (cy - p.ty) * f; p.z = z; applyPan(); }
 (function wirePan() {
   var pts = {}, start = null, moved = false;
@@ -454,8 +466,8 @@ function renderDock() {
     h += '</div>';
   }
   mk.innerHTML = h;
-  // the buttons: beside the prompt while you choose a pair, in the tray while you hold one
-  var a = '', b = '', me = G.seats[G.cur];
+  // the buttons: beside the prompt while you choose a pair, in the tray while you hold one; on a laptop Turn and Place lie at the tile itself
+  var a = '', b = '', put = '', wide = innerWidth >= 1000, me = G.seats[G.cur];
   if (UI.aiRun) b = UI.showAI && UI.showAI.last ? '' : '<button type="button" class="ab" id="skipB">Skip</button>';
   else if (myTurn()) {
     if (G.stage === 'pick') {
@@ -468,11 +480,14 @@ function renderDock() {
     } else if (G.stage === 'tile') {
       a += '<span class="held">' + mkTile(G.hold.tile, 24, UI.ghost ? UI.ghost.rot : 1) + mkTok(G.hold.tok) + '</span>';
       var turn = UI.ghost && G.hold.tile.t.length > 1;
+      put = (turn ? '<button type="button" class="ab" id="rotB" aria-label="Turn the tile">&#8635; Turn</button>' : '') + (UI.ghost ? '<button type="button" class="ab pri" id="okB">Place</button>' : '');
       if (turn && hintsOn()) a += '<div class="rots" role="group" aria-label="Points for each way to turn it">' + pvSpot(s.env, UI.ghost.c).all.map(function (x) { return '<button type="button" class="rot' + (x.rot === UI.ghost.rot ? ' on' : '') + '" data-rot="' + x.rot + '" aria-pressed="' + (x.rot === UI.ghost.rot ? 'true' : 'false') + '">' + (x.d > 0 ? '+' : x.d < 0 ? '\u2212' : '') + Math.abs(x.d) + '</button>'; }).join('') + '</div>';
-      a += '<span class="btns">' + (UI.undo ? '<button type="button" class="ab" id="undoB">Back</button>' : '') + (turn ? '<button type="button" class="ab" id="rotB" aria-label="Turn the tile">&#8635; Turn</button>' : '') + (UI.ghost ? '<button type="button" class="ab pri" id="okB">Place</button>' : '') + '</span>';
+      a += '<span class="btns">' + (UI.undo ? '<button type="button" class="ab" id="undoB">Back</button>' : '') + (wide ? '' : put) + '</span>';
     } else if (G.stage === 'tok') a += '<span class="held">' + mkTok(G.hold.tok) + '</span><span class="btns"><button type="button" class="ab" id="backB" aria-label="Skip the animal: it goes back to the bag">Skip animal</button></span>';
   }
   if (G.stage !== 'pick') UI.acornMenu = false;
+  var gb = $('#gbar'); if (!gb) { gb = document.createElement('div'); gb.id = 'gbar'; $('#board').appendChild(gb); }
+  gb.innerHTML = wide ? put : '';
   $('#acts').innerHTML = a; $('#tside').innerHTML = b;
   $('#acorn').innerHTML = '<button type="button" class="acn" id="acornCt" aria-label="Acorns: ' + G.seats[UI.view].acorns + '. Tap for what they do">' + mkTok('acorn') + '<b>' + G.seats[UI.view].acorns + '</b></button>';
 }
@@ -514,7 +529,7 @@ function renderTop() {
   $('#terr').setAttribute('aria-label', 'Biggest area of each land' + (rv ? ', your valley then ' + valleyName(ri) : '') + ': open the score sheet');
   $('#seats').innerHTML = G.seats.map(function (s, i) { return '<button type="button" class="seat s' + i + (i === UI.view ? ' on' : '') + (i === G.cur ? ' cur' : '') + '" data-seat="' + i + '" aria-label="' + esc(s.name) + ', ' + fin[i].total + ' points"><i class="dot" aria-hidden="true"></i><span>' + esc(s.name.replace(/^((The|Ward|Elder) )+/, '').split(' ')[0]) + '</span> <b>' + fin[i].total + '</b></button>'; }).join('');
   $('#barstat').innerHTML = '<i>Turn</i> <b>' + Math.min(G.turns, G.seats[G.cur].done + 1) + '/' + G.turns + '</b>';
-  de.classList.toggle('wm-rivmat', !!UI.aiRun || away);
+  de.classList.toggle('wm-rivmat', away); de.classList.toggle('wm-rivrun', !!UI.aiRun);
   $('#vsign').hidden = !away; $('#vsign').textContent = away ? valleyName(UI.view) + ' and numbers' : ''; de.classList.toggle('wm-away', away);
   $('#replayB').hidden = !(UI.last && !UI.replay && myTurn() && G.stage === 'pick' && !UI.lesson);
   var te = $('#toast'); if (te && te.classList.contains('on')) toastPlace(te);
@@ -532,19 +547,21 @@ UI.redraw = function () { if (G) render(); };
 function ringed(seat) { if (seat === meSeat()) return []; return (UI.aiRun ? G.cur === seat || G.last && G.last.seat === seat ? UI.ring : null : UI.last && UI.last.cells[seat]) || []; }
 // PC side panel: each rival's valley
 function rivSvg(seat, ring) {   // a rival's whole valley as one small SVG (new tile + animal ringed)
-  var env = G.seats[seat].env, out = '', x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  var env = G.seats[seat].env, out = '', x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, nx = UI.rivLay && UI.rivLay.seat === seat && !env[UI.rivLay.c] ? UI.rivLay.c : null;
+  if (nx) { var pn = pix(nx); x0 = x1 = pn[0]; y0 = y1 = pn[1]; out += '<g data-c="' + nx + '"><polygon class="plot" points="' + poly(pn[0], pn[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '" fill="#fff6df" stroke="#1f5f8f" stroke-width="4"/></g>'; }
   Object.keys(env).sort(function (a, b) { return WM.pk(a)[1] - WM.pk(b)[1]; }).forEach(function (c) { var x = env[c], p = pix(c), nw = ring.indexOf(c) >= 0;
     x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
-    out += '<g>' + tileSvg(x, p[0], p[1], SZ - 1, x.rot, { tok: x.tok }) + (nw ? '<polygon class="nwr" points="' + poly(p[0], p[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>'; });
+    out += '<g data-c="' + c + '">' + tileSvg(x, p[0], p[1], SZ - 1, x.rot, { tok: x.tok }) + (nw ? '<polygon class="nwr" points="' + poly(p[0], p[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>'; });
   var m = SZ + 4; x0 -= m; y0 -= m; x1 += m; y1 += m;
   return '<svg viewBox="' + x0.toFixed(0) + ' ' + y0.toFixed(0) + ' ' + (x1 - x0).toFixed(0) + ' ' + (y1 - y0).toFixed(0) + '" aria-hidden="true">' + out + '</svg>';
 }
-// wide screens: the valley that is not on the board lies beside it, with its animals; tap it to swap
+// the rivals' valleys, small, at the right edge of a laptop; on a phone the one whose turn it is lies on the tray while he builds. Tap one to see it large
 function rivpRender() {
-  var e = $('#rivv'); if (!e) return; if (!G || innerWidth < 1000 || G.np < 2) { e.innerHTML = ''; return; }
+  var e = $('#rivv'), lay = !!(G && UI.aiRun && UI.rivLay); if (!e) return; document.documentElement.classList.toggle('wm-rivlay', lay);
+  if (!G || innerWidth < 1000 && !lay || G.np < 2) { e.innerHTML = ''; return; }
   var fin = G.over ? G.res : WM.final(G), h = '';
   G.seats.forEach(function (s, i) { if (i === UI.view) return; var L = ringed(i);
-    h += '<button type="button" class="rv1" data-seat="' + i + '"><span class="rvh">' + esc(valleyName(i)) + ' <b>' + fin[i].total + '</b></span>' + rivSvg(i, L) + '</button>'; });
+    h += '<button type="button" class="rv1' + (UI.aiRun && G.cur === i || lay && UI.rivLay.seat === i ? ' act' : '') + '" data-seat="' + i + '"><span class="rvh">' + esc(valleyName(i)) + ' <b>' + fin[i].total + '</b></span>' + rivSvg(i, L) + '</button>'; });
   e.innerHTML = h; e.className = 'n' + (G.np - 1);
 }
 function valleyName(i) { return i === meSeat() ? 'Your valley' : G.seats[i].name + "'s valley"; }
@@ -566,15 +583,6 @@ function cardsHTML() {
   WM.ANI.forEach(function (a) { var C = cinfo(a), st = cset(a); var mine = G ? (G.over ? G.res : WM.final(G))[meSeat()].ani[a] : null; h += '<div class="card"><div class="cart" data-art="card-' + a + '-' + st + '">' + mkTok(a) + '</div><div><h3>' + esc(WM.ANI_NAME[a]) + ': ' + esc(C.title) + (mine != null ? ' <span class="minep">you: ' + mine + '</span>' : '') + '</h3><p>' + esc(C.rule) + '</p>' + patSvg(a) + '<p class="pts">' + (C.pts ? C.pts.slice(1).map(function (p, i) { return (i + 1) + (i + 2 === C.pts.length && C.pts[C.pts.length - 1] !== 13 ? '+' : '') + ': ' + p; }).join(' &middot; ') : a === 'fox' && st === 'a' ? '0 to 5 per fox' : 'Card ' + st.toUpperCase()) + '</p></div></div>'; });
   return h + '</div>';
 }
-var RULES_HTML = '<div class="howturn"><h3>How a turn works</h3><ol><li>Pick one tile and the animal under it.</li><li>Tap a spot to add the tile to your valley.</li><li>Put the animal on a tile that shows it, or skip it (it goes back to the bag, no penalty).</li><li>Animals score by their card; joined terrain scores too.</li><li>After 20 turns the most points wins.</li></ol></div>' +
-  '<h3>Keystones and acorns</h3><p>Keystone tiles (gold rim) have one terrain. An animal on a keystone earns an acorn. Spend an acorn to take any tile with any token, or to replace any tokens in the market. Each acorn left is 1 point at the end.</p>' +
-  '<h3>Crowded market</h3><p>Four matching tokens are replaced at once. With three matching tokens you may replace those three once per turn, for free.</p>' +
-  '<h3>Scoring</h3><p>Each animal scores by its card (below). Each terrain scores 1 point per tile in your largest connected habitat of it (edges must match). The largest habitat of each terrain earns a bonus. 2 players: 2 for the larger, 1 each if tied. 3-4 players: 3 for the largest, 1 for second. A two-way tie for largest scores 2 each, a three- or four-way tie 1 each, and then nobody scores second. A tie for second scores nothing. Solo: 2 for a habitat of 7+.</p>' +
-  '<h3>Solo</h3><p>After each turn the tile and the animal furthest from the stacks (rightmost) leave the game; the rest slide left toward the stacks and new ones fill in at the right.</p>' +
-  '<h3>Ties</h3><p>Most acorns left wins a tie. Still tied after that: the win is shared.</p>' +
-  '<h3>Which cards score</h3><p>Every animal has four scoring cards, A to D. The normal game draws one of the four for each animal. Set "Scoring cards" in the game options to change that: the A cards for a first game, the Family card (groups of 1, 2, 3 or more score 2, 5, 9) or the Middle card (groups of 2, 3, 4 or more score 5, 8, 12). With those two, one card scores all five animals.</p>' +
-  '<h3>The 15 scenarios</h3><p>Each scenario fixes the five cards and sets one to four goals. You pass when you meet all of them, alone or against rivals. You do not have to win.</p>' +
-  '<h3>What is our own</h3><ul><li>The names of the cards and all pictures.</li></ul>';
 // ---------------------------------------------------------------- large view: tap a placed tile (when it is not a target) or hold a market tile/token
 function tileText(t, tok) {
   var h = '<p><b>' + t.t.map(function (x) { return WM.TER_NAME[x]; }).join(' and ') + '</b> tile' + (t.key ? ', a <b>keystone</b>: an animal placed here earns an acorn.' : (t.t.length > 1 ? '. Each half counts for its own terrain; edges must match to join a habitat.' : '.')) + '</p>';
@@ -676,7 +684,7 @@ function showResult() {
 }
 // ---------------------------------------------------------------- title + setup
 function showTitle() {
-  clearTimeout(UI.aiT); UI.aiHold = null; UI.aiRun = false; UI.mode = 'quick'; UI.camp = null; try { GX.close(); } catch (e) { } $('#rs').hidden = true; $('#pass').hidden = true;
+  clearTimeout(UI.aiT); UI.aiHold = null; UI.aiRun = false; UI.rivLay = null; UI.mode = 'quick'; UI.camp = null; try { GX.close(); } catch (e) { } $('#rs').hidden = true; $('#pass').hidden = true;
   var st = $('#start'), sv = loadSave(), c = UI.setup || (UI.setup = { opp: 1, ai: 'gentle', humans: 1, cards: 'mix', scen: scenNext() });
   st.hidden = false; st.classList.toggle('front', UI.sv !== 'setup'); document.documentElement.classList.add('wm-title');
   if (UI.sv === 'setup') {
@@ -771,16 +779,14 @@ function cardWhyRender() {
 }
 document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('#whyX, #whyAll'); if (!t) return; UI.whyA = null; render(); if (t.id === 'whyAll') openCards(); });
 function openCards() { GX.drawer('cardsd', 'Scoring cards', null, false); $('#cardsd .gx-drawer-body').innerHTML = cardsHTML(); artApply($('#cardsd')); GX.show('cardsd'); }
-function fillRules() { var b = $('#rulesd .gx-drawer-body'); if (!b) return; b.innerHTML = RULES_HTML + '<h3>The animal cards</h3>' + cardsHTML(); artApply(b); b.scrollTop = 0; setTimeout(function () { b.scrollTop = 0; }, 0); }   // filled on every open (the drawer body is never empty, so an emptiness test left it blank)
-function openRules() { fillRules(); GX.show('rulesd'); }
+function openRules() { GXR.open(); }
 // ---------------------------------------------------------------- music (silent until files exist)
 function musicSync() { try { if (window.GXMUS) GXMUS.sync(); } catch (e) { } }
 // ---------------------------------------------------------------- boot
 function boot() {
   GX.init({ key: 'wm' });
   var sb = document.createElement('div'); sb.id = 'scoresb'; GX.drawer('scored', 'Scores', sb, true);
-  var rb = document.createElement('div'); GX.drawer('rulesd', 'How to play', rb, false);
-  GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; if (id === 'rulesd') fillRules(); };
+  GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
       menu: function () { return [['Rules', function () { GX.close(); setTimeout(openRules, 50); }], ['Lessons', function () { GX.close(); tutStart(); }],

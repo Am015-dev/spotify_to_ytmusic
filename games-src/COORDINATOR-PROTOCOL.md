@@ -13,7 +13,7 @@ for localhost > play one game by hand (gate F, rule book open) > start what is n
 A worker that asks or hangs is replaced (6.11). Builds and tests: several at once, each about a minute.
 
 ## Workers
-Up to 20, one game and one deliverable each, model by difficulty, brief = playbook chapter 6 + the faults of this game seen by hand, with rule numbers.
+The owner's number is cap and target (now 50, playbook 6.8), one game and one deliverable each, model by difficulty, brief = playbook chapter 6 + the faults of this game seen by hand, with rule numbers.
 Before sending: no order in it may protect something of ours against a published rule (3.5c), and it says what to do when a gate is red (6.11).
 
 ## Before every answer to the owner

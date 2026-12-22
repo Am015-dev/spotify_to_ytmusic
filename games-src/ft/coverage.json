@@ -1,0 +1,1480 @@
+{
+ "slug": "sands-of-qamar",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2014,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Hamlet tiles, blue, value 5",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "logic-test.js 36"
+    },
+    {
+     "what": "Shrine tiles, blue (all values together)",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "logic-test.js 36"
+    },
+    {
+     "what": "Shrine tiles with different values (four of 6, one each of 10, 12, 15)",
+     "published": 7,
+     "ours": 7,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "all 30 tiles counted on the set-up picture, same as ours; no test of the value split"
+    },
+    {
+     "what": "Oasis tiles, red, value 8",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "count tested (logic-test.js 36); no test of the value"
+    },
+    {
+     "what": "Bazaar Stall tiles, red, value 6",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "count tested (logic-test.js 36); no test of the value"
+    },
+    {
+     "what": "Grand Bazaar tiles, red, value 4",
+     "published": 4,
+     "ours": 4,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "count tested (logic-test.js 36); no test of the value"
+    },
+    {
+     "what": "Advisors (yellow people)",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 37"
+    },
+    {
+     "what": "Sages (white people)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 37"
+    },
+    {
+     "what": "Masons (blue people)",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 37"
+    },
+    {
+     "what": "Traders (green people)",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 37"
+    },
+    {
+     "what": "Shadows (red people)",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 37"
+    },
+    {
+     "what": "Camels (two sets of 8, two of 11)",
+     "published": 38,
+     "ours": 38,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 8, 9"
+    },
+    {
+     "what": "Turn markers (2 single, 2 pairs)",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 8, 18"
+    },
+    {
+     "what": "Bid order track",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 17"
+    },
+    {
+     "what": "Palm trees",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 42; rules-test.js palm-and-palace-supply-is-finite"
+    },
+    {
+     "what": "Palaces",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 42"
+    },
+    {
+     "what": "Goods cards: three rare kinds, 2 each",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 38"
+    },
+    {
+     "what": "Goods cards: three middle kinds, 4 each",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 38"
+    },
+    {
+     "what": "Goods cards: three common kinds, 6 each",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 38"
+    },
+    {
+     "what": "Mystic cards",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 38"
+    },
+    {
+     "what": "Djinn cards (points 5 8 6 6 6 4 8 10 8 8 6 6 6 10 4 6 6 6 6 4 8 4, one power each)",
+     "published": 22,
+     "ours": 22,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X23; logic-test.js 97-118"
+    },
+    {
+     "what": "Turn order track (spots)",
+     "published": 9,
+     "ours": 9,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "prices seen on the set-up picture; logic-test.js 11 only checks our own table"
+    },
+    {
+     "what": "Draw bag",
+     "published": 1,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "drawn by the program"
+    },
+    {
+     "what": "Gold coins (48 of value 5, 48 of value 1)",
+     "published": 96,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "coins are a number per player, no coin pieces"
+    },
+    {
+     "what": "Player summary sheets",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "replaced by the in-game rules pages and card text"
+    },
+    {
+     "what": "Score pad",
+     "published": 1,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "result screen adds the score"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Player count 2 to 4; no solo mode and no variants in the book",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "2-4 work; 5 only with an expansion; computer rivals are our own addition; no single test names the range"
+    },
+    {
+     "rule": "Set-up: camels and markers by player count (8 and 1; two players 11 and 2)",
+     "state": "in",
+     "test": "logic-test.js 8, 9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: each player starts with 50 gold",
+     "state": "in",
+     "test": "logic-test.js 7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gold is kept secret until the end",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "coins are open in ours"
+    },
+    {
+     "rule": "Set-up: 30 tiles shuffled into 5 by 6, 12 blue and 18 red",
+     "state": "in",
+     "test": "logic-test.js 1, 2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: 3 random people on every tile",
+     "state": "in",
+     "test": "logic-test.js 4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: markers on the bid order track in random order",
+     "state": "in",
+     "test": "logic-test.js 10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: 9 goods and 3 djinns face up; palms, palaces and gold in the bank",
+     "state": "in",
+     "test": "logic-test.js 5, 6, 9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bidding in bid order; the spot price is paid to the bank at once",
+     "state": "in",
+     "test": "logic-test.js 12, 19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One marker per paid spot; at most 3 on the free spots, the last to bid free plays first of them",
+     "state": "in",
+     "test": "logic-test.js 13, 14, 16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A player who cannot pay for any free spot",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "the book is silent; ours takes the cheapest spot and pays what is left"
+    },
+    {
+     "rule": "Play order: dearest spot first",
+     "state": "in",
+     "test": "logic-test.js 15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn start: marker goes back to the first empty bid order spot",
+     "state": "in",
+     "test": "logic-test.js 17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two players: two markers each, two turns a round, also back to back",
+     "state": "in",
+     "test": "logic-test.js 18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Move: lift all people of one tile and drop one per tile",
+     "state": "in",
+     "test": "logic-test.js 20, 21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Move: no diagonal step, no immediate step back, loops allowed",
+     "state": "in",
+     "test": "logic-test.js 22, 23, 24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Move: last one lands where its colour already is; empty tiles may be passed, not ended on; drop order free",
+     "state": "in",
+     "test": "logic-test.js 25, 26, 27, 28, 29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A move must be made if one is legal",
+     "state": "in",
+     "test": "logic-test.js 30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take all of the last colour; claim the tile if left empty; an owner never changes",
+     "state": "in",
+     "test": "logic-test.js 31, 32, 33, 34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No camels left: no claim",
+     "state": "in",
+     "test": "logic-test.js 35",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The tribe action happens whether or not the tile was claimed",
+     "state": "in",
+     "test": "logic-test.js 36",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Advisors and Sages are kept in front of you",
+     "state": "in",
+     "test": "logic-test.js 37, 38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Traders go back to the bag; take as many cards from the front of the row; no refill yet",
+     "state": "in",
+     "test": "logic-test.js 39, 40, 41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Masons: blue tiles around and including the end tile times Masons; each Mystic spent adds 1",
+     "state": "in",
+     "test": "logic-test.js 42, 43, 44, 45, 46",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shadows: remove one person within one step per Shadow, or a rival's Advisor or Sage; Mystics add range",
+     "state": "in",
+     "test": "logic-test.js 47, 48, 49, 50, 51, 52, 53, 57",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A tile emptied by Shadows is claimed; short of camels the end tile comes first; the second tile gives no action",
+     "state": "in",
+     "test": "logic-test.js 54, 55, 56, 70",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Oasis: a palm must be planted (ignored when none are left)",
+     "state": "in",
+     "test": "logic-test.js 58, 60, 61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hamlet: a palace must be built (ignored when none are left)",
+     "state": "in",
+     "test": "logic-test.js 59, 60, 61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bazaar Stall: may pay 3 for 1 of the first 3 cards",
+     "state": "in",
+     "test": "logic-test.js 62, 63",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Grand Bazaar: may pay 6 for 2 of the first 6; one card left still costs 6",
+     "state": "in",
+     "test": "logic-test.js 64, 65",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shrine: may pay 2 Sages, or 1 Sage and 1 Mystic, for any face-up djinn",
+     "state": "in",
+     "test": "logic-test.js 66, 67, 68",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The end tile's action applies even if not claimed",
+     "state": "in",
+     "test": "logic-test.js 69",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Djinn powers: usable at once; paid powers once a turn, only in your own turn",
+     "state": "in",
+     "test": "logic-test.js 119",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sale at the end of your turn, optional: sets of different goods pay 1 3 7 13 21 30 40 50 60; no Mystics; several sets allowed",
+     "state": "in",
+     "test": "logic-test.js 71, 72, 73, 74, 75, 76, 77",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Clean-up after all turns: refill goods to 9 and djinns to 3; reshuffle discards if a pile is empty",
+     "state": "in",
+     "test": "logic-test.js 78, 79, 80",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: the round in which somebody places the last camel is played out",
+     "state": "in",
+     "test": "logic-test.js 81, 82; rules-test.js game-ends-after-the-round-of-the-last-camel",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: no legal move: only djinn powers from that player on, then score",
+     "state": "in",
+     "test": "logic-test.js 83",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score: gold, Advisors (1 each, +10 per rival with fewer), Sages 2 each, djinns",
+     "state": "in",
+     "test": "logic-test.js 85, 86, 87, 88",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score: tiles you hold, 3 per palm and 5 per palace on them",
+     "state": "in",
+     "test": "logic-test.js 89, 90, 91",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score: goods as sets of different kinds; Mystics nothing",
+     "state": "in",
+     "test": "logic-test.js 92, 93, 94",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Highest total wins; a tie is shared",
+     "state": "in",
+     "test": "logic-test.js 95, 96",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Three more djinns (promo cards)",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Promo djinn A (ours Amir): points on the card",
+     "published": 6,
+     "ours": 5,
+     "state": "part",
+     "source": "LIST",
+     "note": "published 6 (fan database listing), ours 5 marked as a guess; effect tested by X20"
+    },
+    {
+     "what": "Promo djinn B (ours Majlis): bonus per djinn you own, itself included",
+     "published": 5,
+     "ours": 4,
+     "state": "part",
+     "source": "LIST",
+     "note": "published 5, ours 4; X17 asserts 4 and must change"
+    },
+    {
+     "what": "Promo djinn B: points printed on the card",
+     "published": "?",
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "searched shops, fan listings and web search; no card picture found"
+    },
+    {
+     "what": "Promo djinn C (ours Dukkan): points on the card",
+     "published": 0,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "shop picture of the card shows 0, same as ours; no test"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "22 djinns in the deck",
+     "change": "three more djinn cards, each can be shuffled in",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-ext-test.js X16",
+     "source": "LIST"
+    },
+    {
+     "rule": "Nothing extra when Advisors are taken",
+     "change": "holder gets 1 gold when taking Advisors, 2 when a rival does",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-ext-test.js X20",
+     "source": "LIST"
+    },
+    {
+     "rule": "A djinn scores its printed points",
+     "change": "every djinn of the holder, this one included, scores 5 more at the end",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "note": "ours adds 4"
+    },
+    {
+     "rule": "Ending on a market tile affects only the mover",
+     "change": "each time a rival ends a move on a market tile the holder takes the top goods card of the pile",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "PHOTO",
+     "note": "built; only fired in cover.js, no rule test; whether the 4-gold market of x2 counts is not in any text (ours: yes)"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "The Crafters",
+   "year": 2015,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Workshop tiles, blue, value 5",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X5"
+    },
+    {
+     "what": "Chasm tile",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X5"
+    },
+    {
+     "what": "Crafters (purple people)",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X5"
+    },
+    {
+     "what": "Tents for 2-4 players",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X5"
+    },
+    {
+     "what": "Mountains (two per Workshop)",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X6"
+    },
+    {
+     "what": "Precious items worth 5",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X9"
+    },
+    {
+     "what": "Precious items worth 7",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X9"
+    },
+    {
+     "what": "Precious items worth 9",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X9"
+    },
+    {
+     "what": "Magic item: blade",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X9, X26"
+    },
+    {
+     "what": "Magic item: lamp",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X9, X24"
+    },
+    {
+     "what": "Magic item: ring",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X9, X25"
+    },
+    {
+     "what": "Magic item: charm (move a camel)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X9, X27"
+    },
+    {
+     "what": "Magic item: horn",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "rules-ext-test.js X9, X28"
+    },
+    {
+     "what": "4-gold market tiles, red, value 10",
+     "published": 2,
+     "ours": 2,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "count tested (X5), value seen on the publisher tile picture, no test of the value"
+    },
+    {
+     "what": "Magic item: pipe (pull people to a tile)",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test of the effect; playable only before the move, published at any time of your turn"
+    },
+    {
+     "what": "Magic item: rug (long last step)",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test of the effect; see rules"
+    },
+    {
+     "what": "New djinn: more for each precious item (ours Jawhar): points on the card",
+     "published": 6,
+     "ours": 5,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "publisher summary sheet shows 6, ours 5 marked as a guess"
+    },
+    {
+     "what": "New djinn: more for each Crafter (ours San'a): points on the card",
+     "published": 6,
+     "ours": 5,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "publisher summary sheet shows 6, ours 5 marked as a guess"
+    },
+    {
+     "what": "Replaced djinn: protection (ours Sadim): points",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "new text is in engine and card; no test that Crafters are protected"
+    },
+    {
+     "what": "Replaced djinn: keep what Shadows remove (ours Sirra): points",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "new text is in engine; only the base version is tested (logic-test.js 108)"
+    },
+    {
+     "what": "Summary sheets and new score pad",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "in-game rules page and result screen instead"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "2 to 4 players",
+     "change": "unchanged by this box alone",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "five players with this box only (plus the 5th-player pieces of x4) is not offered, see x4"
+    },
+    {
+     "rule": "All 30 tiles in 5 by 6",
+     "change": "10 random base tiles plus the 6 new ones form a shuffled 4 by 4 centre, the other 20 go around: 6 by 6",
+     "kind": "replaces",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; X5 and X6 test size and Workshops in the centre, not the other three new tiles"
+    },
+    {
+     "rule": "3 people on every tile",
+     "change": "Crafters go into the bag; the Chasm stays empty",
+     "kind": "exception",
+     "state": "in",
+     "test": "rules-ext-test.js X5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "(no mountains)",
+     "change": "each Workshop carries 2 mountains on its printed edges; restart if a tile is closed in",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours puts them on two random sides (printed edges not given in text); closed-in tiles are avoided (X6)"
+    },
+    {
+     "rule": "Movement between side by side tiles",
+     "change": "no step across a mountain; mountains ignored for Shadow range, Mason area and tent area",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test of blocked steps or of the ignoring"
+    },
+    {
+     "rule": "(no tent)",
+     "change": "each player gets a tent; a claim uses a camel or the tent",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-ext-test.js X5, X30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A held tile scores its value",
+     "change": "the tent tile also scores 1 per red tile around it, itself included",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-ext-test.js X10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Camels",
+     "change": "the tent counts as a camel in every respect",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "charm, end and scoring treat it so; the red cutpurse of x3 only looks at camels"
+    },
+    {
+     "rule": "Game ends on the last camel",
+     "change": "all camels AND the tent must be placed",
+     "kind": "replaces",
+     "state": "in",
+     "test": "rules-ext-test.js X30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No sixth tribe",
+     "change": "Crafter action: keep them, draw as many items as Crafters taken, keep 1 face down, discard the rest face up",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "(no majority score)",
+     "change": "a Crafter scores 3 if no rival has more, else 2",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-ext-test.js X7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shadows may remove Advisors and Sages",
+     "change": "Crafters too, on the board or in front of a rival",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "(no Workshop)",
+     "change": "Workshop, optional: 1 Crafter or 2 Mystics for the top item",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "Markets sell from the front of the row",
+     "change": "4-gold market, optional: any one card of the row, no refill until clean-up",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "(no magic items)",
+     "change": "a magic item may be played at any time in your turn, even the turn you get it, then is discarded",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "note": "offered in move, tribe, tile and sale steps; pipe only before the move; not while bidding"
+    },
+    {
+     "rule": "(no magic items)",
+     "change": "at most one magic item a turn",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-ext-test.js X29",
+     "source": "LIST"
+    },
+    {
+     "rule": "Steps go to a side by side tile",
+     "change": "rug: the last person may go to any tile except that of the second to last drop; colour rule stays; mountains ignored",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "note": "ours ignores the long last step when checking earlier drops, so some legal rug walks are not offered; no test"
+    },
+    {
+     "rule": "Deck of 22 djinns",
+     "change": "2 new djinns, 2 djinns replaced by new versions (all four show 6)",
+     "kind": "replaces",
+     "state": "part",
+     "test": "",
+     "source": "PHOTO",
+     "note": "the two new ones are 5 in ours"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "The Cutpurses (mini box)",
+   "year": 2015,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Cutpurse cards, one per tribe colour",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "count and colours right; no test of any effect"
+    },
+    {
+     "what": "Points on a cutpurse card (all six)",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "New djinn: immune to cutpurses (ours Hafiz): points on the card",
+     "published": 9,
+     "ours": 5,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "booklet picture shows 9, ours 5 marked as a guess; X21 only reads the source text"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Djinn deck",
+     "change": "one djinn added before shuffling",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-ext-test.js X16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "3 djinns face up",
+     "change": "cutpurse pile beside them, top card face up; without the Crafters remove the purple one",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; X15 tests one face up, not the removal"
+    },
+    {
+     "rule": "Shrine buys a djinn",
+     "change": "instead of a djinn you may buy the face-up cutpurse at the same price; keep it until used",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "Tribe action, then tile action",
+     "change": "right after a tribe action of its colour you may use the cutpurse",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours offers it BEFORE the tribe action"
+    },
+    {
+     "rule": "(no cutpurse)",
+     "change": "never in the turn you bought it; used cards leave the game",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "(no cutpurse)",
+     "change": "effects go clockwise from the player on your left",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours goes by seat number from the first seat"
+    },
+    {
+     "rule": "(no cutpurse)",
+     "change": "green: each rival discards 2 goods cards of their choice; you take 2 of them",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours chooses for the rival (Mystics first); no test"
+    },
+    {
+     "rule": "(no cutpurse)",
+     "change": "gold: each rival discards 1 Advisor; you keep 1",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "(no cutpurse)",
+     "change": "white: each rival discards 1 djinn of their choice; you keep 1",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours takes the rival's cheapest; no test"
+    },
+    {
+     "rule": "A claimed tile never changes owner",
+     "change": "red: each rival takes a camel back from a tile of their choice; you put your camel on one of those tiles",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours picks the lowest tile; tent not counted; no test"
+    },
+    {
+     "rule": "Palms and palaces stay where built",
+     "change": "blue: each rival discards 1 palm or palace from their tiles; you place one of them on any tile you hold",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours picks for both sides and places on a tile you do not hold if you hold none; no test"
+    },
+    {
+     "rule": "(no cutpurse)",
+     "change": "purple: each rival discards 1 item face up; you take 1 face down",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours takes the rival's first item; no test"
+    },
+    {
+     "rule": "(no cutpurse)",
+     "change": "a rival who cannot give all of it gives what they can",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "Clean-up refills goods and djinns",
+     "change": "third step: if no cutpurse is face up, turn one up",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "Djinn points",
+     "change": "unused cutpurses add their points to your djinn points at the end",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Effects on djinns",
+     "change": "cutpurses are not djinns: djinn effects do not apply to them",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "kept in a separate list; no test"
+    },
+    {
+     "rule": "With the Crafters",
+     "change": "the purple cutpurse is in only with the Crafters",
+     "kind": "combination",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Wonder Cities",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Wonder City tiles, blue, value 5",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X11"
+    },
+    {
+     "what": "Wonder City tiles, red, value 5",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X11"
+    },
+    {
+     "what": "Great Lake tile",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X11"
+    },
+    {
+     "what": "Extra people, 3 of each of the five base colours",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X11"
+    },
+    {
+     "what": "Fifth player: camels",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-ext-test.js X3"
+    },
+    {
+     "what": "5-player turn order track (spots)",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "rules-ext-test.js X3"
+    },
+    {
+     "what": "Fifth player: turn marker",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "built; X3 checks camels and track, not the marker"
+    },
+    {
+     "what": "Fifth player: tent",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "built with the Crafters; no test with 5"
+    },
+    {
+     "what": "5-player bid order track",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "what": "Wish cards in all",
+     "published": 22,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish cards: own 2 of one common good (3 kinds), 10 gold",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: hold a Bazaar Stall and a Grand Bazaar, 15",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: 2 palaces on your tiles, 10",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: 2 palms on your tiles, 10",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: hold 3 touching tiles in one straight line, 15",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: hold a corner tile of the board, 10",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: 2 other wish cards fulfilled, 10",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: hold 3 djinns, 15",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: one Mason action worth 15 gold or more, 15",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: keep 5 Advisors, 10",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "five are drawn, one partly covered in the picture: check before building"
+    },
+    {
+     "what": "Wish card: keep 3 Sages, 10",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: hold 2 Shrines, 15",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card (Crafters): hold a Workshop, 10",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card (Crafters): own 3 precious items, 15",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish cards: your Shadows remove a yellow, white or green person, 5 gold",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Wish card: your Shadows remove a red person, 10",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Wish card: your Shadows remove a blue person",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "gold covered in the only picture found: not public"
+    },
+    {
+     "what": "Wish card (Crafters): your Shadows remove a Crafter",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "gold covered in the only picture found: not public"
+    },
+    {
+     "what": "New djinn: gold for pushing and being pushed on the track (card worth 5)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "New djinn: gold for wish cards (card worth 6)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Gold coins of value 5",
+     "published": 42,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "coins are a number"
+    },
+    {
+     "what": "Summary sheet and score pad",
+     "published": 2,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "in-game rules page and result screen instead"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "2 to 4 players",
+     "change": "up to 5; five needs the tracks and pieces of this box plus at least one box that adds tiles",
+     "kind": "adds",
+     "state": "part",
+     "test": "rules-ext-test.js X3",
+     "source": "BOOK",
+     "note": "ours forces this box on for 5; five with only the Crafters tiles is not offered"
+    },
+    {
+     "rule": "Turn order track 18 12 8 5 3 1 0 0 0",
+     "change": "5 players only: 18 12 8 5 5 3 3 1 1 0 0 0",
+     "kind": "replaces",
+     "state": "in",
+     "test": "rules-ext-test.js X3",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Only the free spots are shared",
+     "change": "on the 5-player track the prices 1, 3 and 5 hold two markers: the later bidder pushes the earlier one up and plays first",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "play order is built; no test"
+    },
+    {
+     "rule": "30 tiles in 5 by 6",
+     "change": "without the Crafters: all 36 tiles shuffled into 6 by 6",
+     "kind": "replaces",
+     "state": "in",
+     "test": "rules-ext-test.js X11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "3 people on every tile",
+     "change": "15 more people in the bag; the lake stays empty",
+     "kind": "exception",
+     "state": "in",
+     "test": "rules-ext-test.js X11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "(nothing)",
+     "change": "restart the set-up if any tile is cut off by lake, chasm or mountains",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours only checks while placing mountains; lake or chasm alone can cut a tile off"
+    },
+    {
+     "rule": "(no wish cards)",
+     "change": "set-up: without the Crafters remove the 3 Crafter cards; shuffle; 1 face up on each city",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "(no wish cards)",
+     "change": "ending your move on a city: take its card if it has one; no card, nothing",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Clean-up",
+     "change": "put a new face-up card on every city without one",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "(no wish cards)",
+     "change": "if already met, reveal at once and take the gold; else keep it in hand and reveal when met (action cards: at the moment of the action)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "(no wish cards)",
+     "change": "cards still in hand at the end are discarded: no points, no penalty",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A tile scores its value",
+     "change": "cities: 5 / 20 / 45 / 80 / 125 IN ALL for holding 1 to 5 (each city tile is worth 5 times the number you hold)",
+     "kind": "exception",
+     "state": "in",
+     "test": "rules-ext-test.js X12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "(no cities)",
+     "change": "3 cities count as blue and 2 as red, for Masons and tent only",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "colours built (X11); no test of Masons or tent with them"
+    },
+    {
+     "rule": "A palm scores 3, a palace 5",
+     "change": "doubled on every tile touching the lake, also diagonally (6 and 10)",
+     "kind": "exception",
+     "state": "in",
+     "test": "rules-ext-test.js X13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All tiles can be walked",
+     "change": "the lake cannot be entered or crossed and never holds people",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no movement test"
+    },
+    {
+     "rule": "Deck of djinns",
+     "change": "2 more djinns",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sharing a spot costs nothing to anyone",
+     "change": "the push djinn: 1 gold when you push a rival, 2 when a rival pushes you, on any track, so also with 2 to 4 players",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "(no wish cards)",
+     "change": "the wish djinn: 1 gold for each card you get, 2 for each a rival gets",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With the Crafters: 6 by 6",
+     "change": "30 base and 6 new tiles shuffled, 14 drawn, plus the 6 Crafter tiles: 4 by 5 centre; 22 around: 6 by 7",
+     "kind": "combination",
+     "state": "in",
+     "test": "rules-ext-test.js X14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With the Crafters",
+     "change": "all 22 wish cards used; people of both boxes in the bag; lake and chasm stay empty; a 5th tent is used",
+     "kind": "combination",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "tiles and people built; no wish cards"
+    }
+   ]
+  }
+ ]
+}

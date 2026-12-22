@@ -27,11 +27,15 @@ function newGame(o) {
     F: { loc: ELF_START, prog: 0, hid: true, taint: 0, road: -1, guide: 'orrin', tried: false, moved: 0, declared: false },
     pool: [], drawn: [], spec: { D: [], G: [] }, specIn: [], hb: { g: 0, d: 0 }, retrieved: 0, dice: { D: [], G: [] }, used: { D: [], G: [] }, lamps: { D: 3, G: 0 }, lampUsed: { D: 0, G: 0 },
     deck: {}, hand: { D: [], G: [] }, table: { D: [], G: [] }, disc: [], minionSeen: 0, flags: {}, stats: { battles: 0, hunts: 0, tiles: 0 } };
-  NAT_ORDER.forEach(function (n) { G.pol[n] = { s: NATIONS[n].pol, a: NATIONS[n].act }; G.R[n] = REINF[n].slice(); G.dead[n] = [0, 0, 0]; });
-  Object.keys(SETUP).forEach(function (rid) { G.A[rid] = {}; Object.keys(SETUP[rid]).forEach(function (n) { G.A[rid][n] = SETUP[rid][n].slice(); }); });
+  if (o.x) { var xb = {}; Object.keys(o.x).forEach(function (k) { if (o.x[k]) xb[k] = o.x[k]; }); if (Object.keys(xb).length) G.x = xb; }   // expansion boxes on (no key at all without boxes)
+  useMap(G);
+  var SU = setupOf(G), RI = reinfOf(G);
+  NAT_ORDER.forEach(function (n) { G.pol[n] = { s: NATIONS[n].pol, a: NATIONS[n].act }; G.R[n] = RI[n].slice(); G.dead[n] = [0, 0, 0]; });
+  Object.keys(SU).forEach(function (rid) { G.A[rid] = {}; Object.keys(SU[rid]).forEach(function (n) { G.A[rid][n] = SU[rid][n].slice(); }); });
+  if (G.x && G.x.smithy) G.pol.df.a = true;
   Object.keys(CHARS).forEach(function (c) { G.C[c] = CHARS[c].start; });
   G.pool = HUNT_STD.map(function (t, i) { return { i: i, v: t.v, r: t.r || 0 }; });
-  ['DC', 'DS', 'GC', 'GS'].forEach(function (k) { G.deck[k] = shuffleG(G, CARDS.filter(function (c) { return c.deck === k; }).map(function (c) { return c.id; })); });
+  ['DC', 'DS', 'GC', 'GS'].forEach(function (k) { G.deck[k] = shuffleG(G, deckIds(G, k)); });
   if (o.deal) o.deal(G);
   startTurn(G);
   return G;
@@ -65,7 +69,7 @@ function warDeal(id) {
     for (var k = 0; k < w.hand; k++) ['D', 'G'].forEach(function (s) { drawCard(G, s, s + (k % 2 ? 'S' : 'C')); });
   };
 }
-function sideToAct(G) { return G.pend ? G.pend.side : G.act; }
+function sideToAct(G) { useMap(G); return G.pend ? G.pend.side : G.act; }
 
 // ---------------------------------------------------------------- army helpers
 function units(a) { var u = 0; if (!a) return 0; for (var n in a) u += a[n][0] + a[n][1]; return u; }
@@ -122,7 +126,7 @@ function polStep(G, n, k, why) {
 function attackedNations(G, a, why, rid) { natsIn(a).forEach(function (n) { if (a[n][0] + a[n][1] === 0) return; wake(G, n, why, rid); polStep(G, n, 1, why); }); }
 
 // ---------------------------------------------------------------- victory points
-function vpOf(G, side) { var v = 0; REGIONS.forEach(function (r) { if (!VP[r.set] || !r.nat) return; if (natSide(r.nat) !== side && G.ctl[r.id] === side) v += VP[r.set]; }); return v; }
+function vpOf(G, side) { useMap(G); var v = 0; REGIONS.forEach(function (r) { if (!VP[r.set] || !r.nat) return; if (natSide(r.nat) !== side && G.ctl[r.id] === side) v += VP[r.set]; }); return v; }
 function capture(G, rid, side) {
   if (!isSettle(rid) || controller(G, rid) === side) return;
   G.stats['k' + side] = (G.stats['k' + side] || 0) + 1;   // settlements taken (chapter stars)
@@ -282,7 +286,6 @@ function placeRevealed(G, rid) {   // the revealed Embassy moves; one Watch tile
   G.F.loc = rid; G.F.prog = 0; ev(G, { k: 'company', rid: rid });
   for (var i = 0; i < n && !G.win; i++) { log(G, 'G', 'A stronghold of the Court sees them', 'hunt'); askTile(G, 'strong', 0); }
   if (!G.win) thingWakes(G, from, rid, walked);
-  if (!G.win) thingWakes(G, from, rid, walked);
 }
 function separate(G, cs, to) {
   cs.forEach(function (c) { G.C[c] = to; activateByChar(G, c, to); }); fixGuide(G);
@@ -427,7 +430,7 @@ function riderList(G) { return REGIONS.map(function (r) { return r.id; }).filter
 
 // ---------------------------------------------------------------- moves
 function validMoves(G) {
-  if (G.win) return [];
+  useMap(G); if (G.win) return [];
   var s = sideToAct(G), out = [];
   if (G.pend) return pendMoves(G);
   if (G.phase === 'company') {
@@ -503,7 +506,7 @@ function stackAsk(G) {   // more than 10 units in a region (5 behind walls): the
 function trimOne(G, k, rid, n, u) { var a = G[k][rid]; if (!n) { n = natsIn(a).filter(function (m) { return a[m][0] + a[m][1] > 0; })[0]; u = a[n][0] ? 'r' : 'e'; } var i = u === 'r' ? 0 : 1; a[n][i]--; G.R[n][i]++; clean(G, rid); }
 
 function performMove(G, mv) {   // the move, and what it changed in the race (only when something worth telling happened)
-  if (G.scn) return doMove(G, mv); var n = (G.tale || []).length; if (G.rd == null) G.rd = race(G, 'D') - race(G, 'G'); doMove(G, mv);
+  useMap(G); if (G.scn) return doMove(G, mv); var n = (G.tale || []).length; if (G.rd == null) G.rd = race(G, 'D') - race(G, 'G'); doMove(G, mv);
   if (G.tale && G.tale.length > n) { var d = race(G, 'D') - race(G, 'G'); for (var i = n; i < G.tale.length; i++) G.tale[i].d = Math.round((d - G.rd) * 1000) / 1000 / (G.tale.length - n); G.rd = d; if (G.tale.length > 160) G.tale.splice(0, 40); }
   return G;
 }
@@ -609,16 +612,18 @@ function stepDown(G, a, n) {   // a cataphract becomes a skutatos, taken from th
 
 // ---------------------------------------------------------------- invariants (tests)
 function checkInvariants(G) {
-  var bad = [];
+  useMap(G); var bad = [];
   var tot = {}; NAT_ORDER.forEach(function (n) { tot[n] = [G.R[n][0] + G.dead[n][0], G.R[n][1] + G.dead[n][1], G.R[n][2] + G.dead[n][2]]; });
   ['A', 'IN'].forEach(function (k) { for (var r in G[k]) { if (!REG[r]) bad.push('bad region ' + r); var a = G[k][r]; if (units(a) > 10 && !G.pend) bad.push('stack>10 ' + r); if (k === 'IN' && units(a) > 5 && !G.pend) bad.push('siege>5 ' + r); for (var n in a) for (var i = 0; i < 3; i++) { if (a[n][i] < 0) bad.push('neg ' + r); tot[n][i] += a[n][i]; } } });
   for (var nr in G.N) tot.pt[2] += G.N[nr];
   for (var bp = G.pend; bp; bp = bp.d && bp.d.back) if (bp.h === 'battle' && bp.d.rear) for (var bn in bp.d.rear) for (var bi = 0; bi < 3; bi++) tot[bn][bi] += bp.d.rear[bn][bi];
-  NAT_ORDER.forEach(function (n) { var s = SETUP, e = [0, 0, 0]; for (var r in s) if (s[r][n]) for (var i = 0; i < 3; i++) e[i] += s[r][n][i]; for (var j = 0; j < 3; j++) { e[j] += REINF[n][j]; if (e[j] !== tot[n][j]) bad.push('count ' + n + j + ' ' + tot[n][j] + '!=' + e[j]); } });
+  var SUc = setupOf(G), RIc = reinfOf(G);
+  NAT_ORDER.forEach(function (n) { var s = SUc, e = [0, 0, 0]; for (var r in s) if (s[r][n]) for (var i = 0; i < 3; i++) e[i] += s[r][n][i]; for (var j = 0; j < 3; j++) { e[j] += RIc[n][j]; if (e[j] !== tot[n][j]) bad.push('count ' + n + j + ' ' + tot[n][j] + '!=' + e[j]); } });
   if (G.F.taint < 0 || G.F.taint > 12) bad.push('corruption ' + G.F.taint);
   var h = G.hand.D.length + G.hand.G.length + G.disc.length + G.table.D.length + G.table.G.length + G.deck.DC.length + G.deck.DS.length + G.deck.GC.length + G.deck.GS.length;
   for (var pp = G.pend; pp; pp = pp.d && pp.d.back) if (pp.h === 'battle') { var bc = pp.d.r ? pp.d.r.used : pp.d.cards; h += (bc.att ? 1 : 0) + (bc.def ? 1 : 0); }
-  if (h !== 96) bad.push('cards ' + h);
+  var nCards = ['DC', 'DS', 'GC', 'GS'].reduce(function (t, k) { return t + deckIds(G, k).length; }, 0);
+  if (h !== nCards) bad.push('cards ' + h);
   if (G.pool.length + G.drawn.length + G.specIn.length > 24) bad.push('tiles');
   ['A', 'IN'].forEach(function (k) { for (var r in G[k]) { var sd = {}; for (var n in G[k][r]) sd[natSide(n)] = 1; if (Object.keys(sd).length > 1) bad.push('mixed sides ' + k + ' ' + r); } });
   NAT_ORDER.forEach(function (n) { if (G.pol[n].s < 0 || G.pol[n].s > 3) bad.push('pol ' + n); for (var i = 0; i < 3; i++) if (G.R[n][i] < 0 || G.dead[n][i] < 0) bad.push('reserve<0 ' + n); });
