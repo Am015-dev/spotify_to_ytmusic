@@ -246,42 +246,22 @@ html.ph-w .gxst-inslot :is(.gxst-goal,.gxst-say){font-size:21px}html.ph-w .gxst-
 body:has(.gx-drawer.on) :is(.gxh-bub,.gxh-ring,.gxh-finger){visibility:hidden}
 @media (prefers-reduced-motion:reduce){.die.roll{animation:none}.sw>i,.sw>i::after,.drgghost{transition:none}}
 
-/* ---- the Journey: a drawn sea, text on plain paper only ---- */
-#start.jr{background:var(--deep)}
-.jh{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:calc(6px + var(--sat,0px)) 8px 6px;background:var(--paper);border-bottom:3px solid var(--ink)}
-.jh .bk{min-height:46px;min-width:0;font-size:17px}.jh .wn{display:flex;align-items:center;min-width:0}.jh h1{font-size:22px;text-align:center}
-.jh .wn button{width:44px;height:46px;border:0;background:none;cursor:pointer;flex:none}.jh .wn svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.jh .wn button:disabled{opacity:.2}
-.sea{position:absolute;inset:calc(61px + var(--sat,0px)) 0 calc(163px + var(--sab,0px));overflow:hidden}.seamap{display:block}
-.jf{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:8px 14px calc(12px + var(--sab,0px));background:var(--paper);border-top:3px solid var(--ink);display:flex;flex-direction:column;gap:9px}.jf .bn{min-height:58px;font-size:20px}
-.lvl span{display:none}.lvl small{display:block;text-align:center;font:500 16px/1.2 var(--fb);margin-top:5px}
-.stop{position:absolute;width:0;height:0;padding:0;border:0;background:none;cursor:pointer}
-.stop .d{position:absolute;left:-26px;top:-26px;width:52px;height:52px;box-sizing:border-box;border-radius:50%;border:3px solid var(--ink);background:#fffaf0;display:grid;place-items:center;overflow:hidden}.stop b{font:700 23px/1 var(--fb);color:var(--ink)}
-.stop.won .d{background:var(--lamp)}.stop.shut .d{background:#cdd6d2;border-style:dashed}.stop.shut b{color:#4a5c61}
-.stop.boss .d{left:-34px;top:-34px;width:68px;height:68px}.stop.boss img{position:absolute;inset:0;width:100%;height:100%}.stop.boss b{position:absolute;right:0;bottom:0;left:0;padding:1px 0 5px;background:#fffaf0;font-size:16px;text-align:center}.stop.boss.won b{background:var(--lamp)}.stop.boss.shut img{filter:grayscale(1) brightness(.8)}
-.stop.cur .d{border-color:#f0622d;border-width:5px}
-.stop .n{position:absolute;top:32px;left:0;translate:-50% 0;white-space:nowrap;padding:3px 9px 4px;border-radius:7px;background:var(--paper);border:1.5px solid var(--ink);font:700 16px/1.15 var(--fb);color:var(--ink);display:flex;align-items:center;gap:5px}.stop.boss .n{top:40px}
-.stop:focus-visible{outline:0}.stop:focus-visible .d{outline:4px solid var(--lamp);outline-offset:2px}
-.mk{display:inline-flex;align-items:center;font-style:normal;height:20px}.mk svg{width:19px;height:19px}.mk em{font:700 15px/1 var(--fb);font-style:normal}
-.bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-.05px) rotate(2deg)}}.seamap .spin{animation:spin 9s linear infinite}@keyframes spin{to{rotate:-360deg}}
-.brf h2{font-size:28px;margin:4px 0 10px}.brf .say{display:flex;gap:14px;align-items:center;margin-bottom:12px}.brf .say img{width:96px;height:96px;border-radius:12px;flex:none}.brf .say p{margin:0;font-size:18px;line-height:1.35;text-wrap:pretty}
-.brf dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:0 0 8px}.brf dt{font:400 20px/1.25 var(--fd)}.brf dd{margin:0;font-size:17px}.brf .cr{display:flex;flex-wrap:wrap;gap:4px 14px}.brf .cr span{white-space:nowrap}
+/* ---- the Journey: the shared map and stage (shell/gx-journey.css, gx-story.css) in this game's colours; my cabin is a page like the others ---- */
+.gxc{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;font-family:var(--fb);padding:var(--sat,0px) 0 var(--sab,0px)}.gxc *{box-sizing:border-box}.gxc button{font:inherit;cursor:pointer}.gxc-screen{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;width:100%}
+.gxc.gxj-on{--gxj-card:var(--paper);--gxj-ink:var(--ink);--gxj-dim:var(--ink2);--gxj-line:#dcc99a;--gxj-go:#b23a17;--gxj-road:#d8efe6;--gxj-road-edge:#3f7f88;--gxj-walk:#ffc53d;--gxj-walk-edge:#a8651a;--gxj-ahead:#2f6a75;--gxj-next:#e0512f;--gxj-done:#2b7f88;--gxj-head:#123b47;--gxj-title:var(--fd)}
+.tw-map .gxj-lv{background:#0a2831}.tw-map .gxj-puck.done .rim{fill:#14505a}.tw-map .gxj-puck.done .in{fill:#56aab0}.tw-map h2,.tw-map h3{font-weight:400}.tw-map .gxj-puck ellipse:not(.sh){stroke:var(--ink);stroke-width:2}
+.jlit{display:inline-flex;align-items:flex-end;gap:16px}.jlit img{height:104px;width:auto;border-radius:6px}.jlit img+img{height:84px;max-width:150px;object-fit:contain}
+.tw-stage{--gxs-room:#0c2a33;--gxs-cloth:#7a2f1c;--gxs-cloth2:#652414;--gxs-sky:#6cb0b2;--gxs-paper:var(--paper);--gxs-ink:var(--ink);--gxs-go:#b23a17;--gxs-mark:#a97a24;--gxs-mark-off:#dcc99a;--gxs-font:var(--fb)}
+.tw-stage .gxs-pic{animation:twbob 3.4s ease-in-out infinite}.tw-stage .gxs-actor:nth-child(2) .gxs-pic{animation-delay:-1.3s}@keyframes twbob{50%{transform:translateY(1.6%) rotate(1.2deg)}}
+@media (max-width:899px){.jlit img{height:64px}.jlit img+img{height:52px;max-width:96px}}
 .gf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gf.chart{grid-template-columns:repeat(2,1fr)}.gf button{border:3px solid transparent;border-radius:12px;padding:6px 4px;background:#cfe6df;cursor:pointer;color:var(--ink)}.gf button[aria-pressed=true]{border-color:#c98a00;background:#fff}.gf img{width:78%;display:block;margin:0 auto 4px}.gf img.wide{width:100%;border-radius:6px}.gf img.tall{width:62%;border-radius:6px}.gf span{font:700 16px/1.15 var(--fb)}
 .gf button:disabled{background:#e4d8b6;cursor:default}.gf button:disabled img{filter:brightness(0) opacity(.28)}.gf button:disabled img:is(.wide,.tall){filter:grayscale(1) brightness(.75) opacity(.5)}
 .mdl{display:flex;align-items:center;gap:14px}.mdl img{width:130px;margin:-14px 0 -10px}.mdl p{margin:0}
 .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lg figure{margin:0;text-align:center}.lg img{width:100%;border-radius:12px;background:#cfe6df;display:block}.lg figcaption{font:700 16px/1.2 var(--fb);margin-top:4px}.lg .un img{filter:brightness(0) opacity(.25)}.lg .un figcaption{font-weight:500;color:var(--ink2)}
-.jo h4{display:flex;align-items:center;gap:8px}.jo h4 .mk{height:26px}.jo h4 .mk svg{width:28px;height:28px}.gift{display:flex;align-items:center;gap:12px;margin:6px 0}.gift img{height:64px;width:auto;max-width:112px;flex:none;border-radius:6px}.gift p{margin:0}
 html.ph-p .prompt.jo[data-over]>p{display:block!important}html.ph-p .prompt.jo[data-over] .row .btn:first-child:nth-last-child(2){grid-column:span 2}
 @media (min-width:1000px) and (orientation:landscape){
- .sea{inset:0 500px 0 0}.jh{right:500px;padding:14px 22px;border-bottom:0;background:none}.jh .wn{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:3px 8px}.jh h1{font-size:36px;min-width:9.5em}.jh .bk{min-height:54px;font-size:20px}
- .jp{position:absolute;right:0;top:0;bottom:0;width:500px;box-sizing:border-box;background:var(--paper);border-left:4px solid var(--ink);padding:24px 30px;display:flex;flex-direction:column;gap:18px}.jp .jb{flex:1;min-height:0;overflow:auto}.jp>.bn{min-height:76px;font-size:28px}
- .lvl span{display:block;font:400 22px/1.2 var(--fd);margin-bottom:8px}.lvl small{font-size:18px;text-align:left;margin-top:8px}
- .stop .d{left:-36px;top:-36px;width:72px;height:72px}.stop b{font-size:32px}.stop.boss .d{left:-50px;top:-50px;width:100px;height:100px}.stop.boss b{font-size:21px;padding-bottom:9px}.stop .n{top:44px;font-size:21px;padding:5px 13px 6px}.stop.boss .n{top:58px}.stop.sel .d{outline:5px solid #fff;outline-offset:2px}.mk{height:26px}.mk svg{width:25px;height:25px}.mk em{font-size:18px}
- .brf h2{font-size:40px}.brf .say{align-items:flex-start}.brf .say img{width:124px;height:124px}.brf .say p{font-size:21px}.brf dl{gap:12px 18px}.brf dt{font-size:24px}.brf dd{font-size:20px}
  .pg.cab{max-width:1060px}.gf{grid-template-columns:repeat(6,1fr)}.gf.chart{grid-template-columns:repeat(4,1fr)}.lg{grid-template-columns:repeat(5,1fr)}
- .gift img{height:120px;max-width:210px}
 }
-@media (max-width:374px){.jh h1{font-size:18px}}
-@media (prefers-reduced-motion:reduce){.bob,.seamap .spin{animation:none}}
 body:has(#setd.on) #start{visibility:hidden}
 /* the first game: the one thing a new rule points at */
 .ruled{outline:4px solid var(--lamp);outline-offset:3px;border-radius:14px}

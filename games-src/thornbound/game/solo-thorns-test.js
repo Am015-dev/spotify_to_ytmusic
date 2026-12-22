@@ -144,5 +144,145 @@ const total=G=>co(G).relics+co(G).secrets+co(G).oaths;
   check('Thorn 24: won gives exactly 1 Influence',G.pl[s].inf===1);
 }
 
+// ---- Day and Autumn Thorns (solo.js: dayThorns, autumn, and the question steps).
+TB.solo.init();
+
+// Thorn 3 (Deep Roots): the strongest Bramble card Active next to a Briar gets a token.
+{
+  const G=scene(3,[1,0,0]);
+  TB.test.put(G,100,'up',0);TB.test.put(G,105,'up',0);
+  TB.solo.autumn();
+  check('Thorn 3: the strongest Bramble card in the Region gets a token',I.cm(105).tok===1&&!I.cm(100).tok);
+}
+
+// Thorn 6 (Fresh Shoots): without a tier 3 card in the Clash, a draw goes face-down.
+{
+  const G=scene(6,[1,0,0]);
+  const {s,p}=seats(G);
+  G.pl[s].deck=[];TB.test.put(G,103,'deck');
+  clash(G,0,[s,p],{[s]:[100],[p]:[]});
+  const before=G.reg[0].down.length;
+  TB.solo.day();
+  check('Thorn 6 no tier 3: a card is added face-down and to the Clash',G.reg[0].down.length===before+1&&G.reg[0].down.includes(103)&&G.clash.added.includes(103));
+}
+// Thorn 6 with a tier 3 card (109) in the Clash: nothing is drawn.
+{
+  const G=scene(6,[1,0,0]);
+  const {s,p}=seats(G);
+  G.pl[s].deck=[];TB.test.put(G,103,'deck');
+  clash(G,0,[s,p],{[s]:[109],[p]:[]});
+  const before=G.reg[0].down.length;
+  TB.solo.day();
+  check('Thorn 6 with tier 3: no card is drawn',G.reg[0].down.length===before&&G.pl[s].deck.includes(103));
+}
+
+// Thorn 9 (Torn Coats), enough hand cards: two Active cards in the Region, two hand cards are discarded.
+{
+  const G=scene(9,[1,0,0]);
+  const {s,p}=seats(G);
+  G.pl[p].hand=[];
+  TB.test.put(G,0,'up',0);TB.test.put(G,1,'up',0);
+  clash(G,0,[s,p],{[s]:[],[p]:[0,1]});
+  TB.test.put(G,2,'hand');TB.test.put(G,3,'hand');TB.test.put(G,4,'hand');
+  TB.test.run(G,[['solTorn',{seat:p}]]);
+  check('Thorn 9 enough: the player is asked to discard 2 hand cards',G.q&&G.q.h==='solTorn'&&G.q.min===2&&G.q.max===2);
+  I.SELH.solTorn(p,[2,3],{seat:p,need:2});
+  check('Thorn 9 enough: the chosen hand cards are discarded and nothing more is asked',G.pl[p].disc.includes(2)&&G.pl[p].disc.includes(3)&&G.pl[p].hand.length===1&&!G.ag.some(x=>x.h==='solTorn2'));
+}
+// Thorn 9, too few hand cards: the rest is discarded from the Active cards in the Region.
+{
+  const G=scene(9,[1,0,0]);
+  const {s,p}=seats(G);
+  G.pl[p].hand=[];
+  TB.test.put(G,0,'up',0);TB.test.put(G,1,'up',0);
+  clash(G,0,[s,p],{[s]:[],[p]:[0,1]});
+  TB.test.put(G,4,'hand');
+  TB.test.run(G,[['solTorn',{seat:p}]]);
+  check('Thorn 9 too few: the player is asked to discard the 1 hand card',G.q&&G.q.h==='solTorn'&&G.q.min===1&&G.q.max===1);
+  I.SELH.solTorn(p,[4],{seat:p,need:2});
+  check('Thorn 9 too few: one more Active card is queued',G.ag.some(x=>x.h==='solTorn2'&&x.d.n===1));
+  TB.test.run(G,[['solTorn2',{seat:p,n:1}]]);
+  check('Thorn 9 too few: the player picks one Active card in the Region',G.q&&G.q.h==='solTorn2'&&G.q.max===1);
+  I.SELH.solTorn2(p,[0]);
+  check('Thorn 9 too few: the chosen Active card is discarded',G.pl[p].disc.includes(0)&&!G.reg[0].up.includes(0));
+}
+
+// Thorn 11 (Whispering Leaves): an Active card of the player is sent to the Lost Pile.
+{
+  const G=scene(11,[1,0,0]);
+  const {s,p}=seats(G);
+  TB.test.put(G,0,'up',0);
+  TB.test.run(G,[['sol11',{seat:p,r:0}]]);
+  const mv=TB.moves(G,p).find(m=>m.k==='a0');
+  check('Thorn 11 card: the Active card can be sent to the Lost Pile',!!mv);
+  TB.apply(G,mv);
+  check('Thorn 11 card: the card is in the Lost Pile',G.lost.includes(0));
+}
+// Thorn 11 Council: no Active card, a Council card is discarded.
+{
+  const G=scene(11,[1,0,0]);
+  const {s,p}=seats(G);
+  G.council.relics=[];G.council.secrets=[];G.council.oaths=[];
+  TB.test.put(G,5,'council','relics');
+  TB.test.run(G,[['sol11',{seat:p,r:0}]]);
+  const mv=TB.moves(G,p).find(m=>m.k==='k5');
+  check('Thorn 11 Council: the Council card can be discarded',!!mv);
+  TB.apply(G,mv);
+  check('Thorn 11 Council: the card leaves the Council',!G.council.relics.includes(5)&&G.pl[p].disc.includes(5));
+}
+// Thorn 11 nothing: no card to choose, the Bramble gains 2 Influence.
+{
+  const G=scene(11,[1,0,0]);
+  const {s,p}=seats(G);
+  G.council.relics=[];G.council.secrets=[];G.council.oaths=[];
+  G.pl[s].inf=0;
+  TB.test.run(G,[['sol11',{seat:p,r:0}]]);
+  check('Thorn 11 nothing: the Bramble gains 2 Influence',G.pl[s].inf===2&&!G.q);
+}
+
+// Thorn 14 (Morning Dew): with an Active Bramble card next to a Briar, it gains 3 Lore.
+{
+  const G=scene(14,[1,0,0]);
+  const {s,p}=seats(G);
+  TB.test.put(G,100,'up',0);
+  G.pl[s].site=[];G.pl[s].lore=0;
+  TB.solo.autumn();
+  check('Thorn 14: the Bramble gains 3 Lore',G.pl[s].lore===3);
+}
+
+// Thorn 15 (Black Night): the player's Active card in the Region goes to the Lost Pile.
+{
+  const G=scene(15,[1,0,0]);
+  const {s,p}=seats(G);
+  TB.test.put(G,0,'up',0);
+  TB.solo.autumn();
+  check('Thorn 15: a step is queued for the player in the Region',G.ag.some(x=>x.h==='sol15'&&x.d.seat===p&&x.d.r===0));
+  TB.test.run(G,[['sol15',{seat:p,r:0}]]);
+  check('Thorn 15: the player is asked which card goes to the Lost Pile',G.q&&G.q.t==='pick');
+  TB.apply(G,TB.moves(G,p).find(m=>m.k==='c0'));
+  check('Thorn 15: the chosen card is in the Lost Pile',G.lost.includes(0));
+}
+
+// Thorn 20 (Swallowed): the player's Clash cards of Strength 4 or less go to the Lost Pile.
+{
+  const G=scene(20,[1,0,0]);
+  const {s,p}=seats(G);
+  clash(G,0,[s,p],{[s]:[100],[p]:[2,12]});
+  TB.solo.day();
+  check('Thorn 20: the weak card (Strength 1) goes to the Lost Pile',G.lost.includes(2));
+  check('Thorn 20: the strong card (Strength 9) stays',!G.lost.includes(12));
+}
+
+// Thorns 5, 3 and 14 open at once: Tall Growth (main), Deep Roots and Morning Dew (side).
+{
+  const G=scene(5,[1,0,0]);
+  const {s,p}=seats(G);
+  G.sim.side=[3,14];
+  TB.test.put(G,100,'up',0);TB.test.put(G,105,'up',0);
+  G.pl[s].site=[];G.pl[s].lore=0;
+  TB.solo.autumn();
+  check('Thorns 5, 3, 14 open: the strongest card gets a token and the Bramble gains 3 Lore',I.cm(105).tok===1&&!I.cm(100).tok&&G.pl[s].lore===3);
+}
+
 console.log(pass+' passed, '+fail+' failed');
 process.exit(fail?1:0);

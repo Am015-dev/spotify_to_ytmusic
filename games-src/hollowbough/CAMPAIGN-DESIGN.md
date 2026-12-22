@@ -1,3 +1,5 @@
+> Replaced on 22 Dec 2026 by the journey: see `JOURNEY.md`. Kept as history.
+
 # Hollowbough campaign: The Long Winter of Hollowbough
 
 ## Premise

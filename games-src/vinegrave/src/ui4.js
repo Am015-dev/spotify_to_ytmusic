@@ -1,4 +1,4 @@
-// ===================== part 4: the first game, the card after each round, Story (gx-campaign), boot =====================
+// ===================== part 9 (last: it starts the page): the first game, the card after each round, Story (gx-campaign), boot =====================
 /* The first game IS the full game on the full table against a gentle rival. Nothing is hidden or locked: a round only decides what is explained. Saved in its own slot. */
 const STAGE = {
   1: { tip: 'Most points after 5 rounds wins. What you can go for is lit.' },
