@@ -117,9 +117,9 @@ Things and rules: how many are in with the published number and function. A box 
 | meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
 | meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
 | meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
-| meadowfold | Three-colour habitats (mini expansion) | 0 of 5 | 0 of 5 | 0 | 0 | 9 | 1 | not started |
+| meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 4 of 5 | 0 | 2 | 1 | 0 | incomplete |
 | meadowfold | Refuge tiles (module) | 0 of 5 | 0 of 16 | 0 | 0 | 18 | 3 | not started |
-| meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
+| meadowfold | New valleys, sides C and D (module) | 4 of 5 | 9 of 11 | 0 | 2 | 1 | 0 | incomplete |
 | meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
 | meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | doorkick-dungeon | The base box | 5 of 15 | 196 of 214 | 25 | 0 | 3 | 0 | incomplete |
