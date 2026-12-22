@@ -931,5 +931,28 @@ html body:not(.tutlite) .a4{min-height:48px}html body:not(.idle4):not(.tutlite) 
 html body #feeder .die{height:auto!important;padding:2px!important}html body #feeder .die .fi{width:28px!important;height:28px!important}html body #feeder .die small{display:none}
 .row .ri{display:none!important}}
 .dr .minirow .rl.hF{background:var(--rowF)}.dr .minirow .rl.hG{background:var(--rowG)}.dr .minirow .rl.hW{background:var(--rowW)}
+/* ===== laptop hand: every card on the table under the mat; the space you may use, and the one you chose, are marked ===== */
+@media (min-width:1100px) and (min-height:600px){
+html:root{--gx-dock-w:clamp(340px,26vw,440px)}
+html body #bd{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+html body #bd>#side{grid-row:4/6}
+html body #bd>#hand{grid-column:2;grid-row:5;gap:10px;padding:2px;min-width:0;min-height:0;height:clamp(250px,44vh,340px);align-items:stretch}
+html body #bd>#hand .bc.big{flex:1 1 0;min-width:190px;max-width:270px;width:auto;height:auto;min-height:0;display:flex;flex-direction:column}
+html body #bd>#hand .bc.big .bk-pic{flex:1 1 0;min-height:30px;height:auto}
+html body #bd>#hand .bc.big .bk-body{flex:0 0 auto;padding:4px 8px 6px;gap:3px}
+html body #bd>#hand .bc.big .bk-hd{gap:4px}
+html body #bd>#hand .bc.big .bk-cost{flex-wrap:nowrap;gap:6px}
+html body #bd>#hand .bc.big .bk-nm{font-size:17px;line-height:1.1}
+html body #bd>#hand .bc.big .vpb small{display:none}
+html body #bd>#hand .bc.big .bk-pw{font-size:16px;line-height:1.2;margin:0;padding:3px 5px}
+html body #bd>#hand .bc.big .bk-st{font-size:16px;line-height:1.2;margin-top:auto;padding:3px 6px}
+html body #bd>#hand .bc.big.sel{outline:4px solid #e0a948;outline-offset:-4px;transform:none}
+html body #bd>#hand .empty{color:var(--paper)}
+html body #dockbody>#hpg{display:none}
+html body #mat:has(.slot[data-legal]) .slot:not([data-legal]):not(:has(.bc)){filter:brightness(.6) saturate(.5)}
+html body #mat .slot[data-legal]{outline:5px solid #e08a12;outline-offset:-5px;background:#ffe7a3}
+html body #mat .slot.pend{outline-color:#1f6b34;background:#d6f0c4}
+html body #mat .slot.pend::after{content:"Your bird goes here";font-size:18px;font-weight:800;color:#153d20;text-align:center}
+}
 </style>
 </head>
