@@ -85,7 +85,6 @@ async function run(size, base) {
     for (let i = 0; i < 80; i++) {
       await tick(p, 400);
       const s = await st(); await emptyBub(s.id + ' ' + s.phase); if (s.phase === 'win' || s.phase === 'fail') return s;
-      const s = await st(); if (s.phase === 'win' || s.phase === 'fail') return s;
       const q = await p.evaluate(() => ({ ph: G.phase, cur: G.cur, atk: G.atk && G.atk.step, ad: G.atk && G.atk.d, r: G.round, ev: ship('s1').evade, hp: ship('s1').sh + '/' + ship('s1').dmg.length, dice: G.atk && G.atk.dice.join(), def: G.atk && G.atk.def.join() }));
       if (process.env.DEBUG) console.log('  q', JSON.stringify(q));
       const sig = JSON.stringify(q); if (sig === last) same++; else { same = 0; last = sig; }

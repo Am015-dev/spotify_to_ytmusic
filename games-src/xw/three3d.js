@@ -158,18 +158,19 @@ function playMat(){const g=new THREE.Group();const M=91.4;
         float tick=0.;if(edge<1.4){float along=(p.x<1.4||p.x>M-1.4)?p.y:p.x;tick=line(along/10.+.5,.05)*(1.-smoothstep(.2,1.4,edge));}
         float vig=1.-.45*smoothstep(.3,.75,length(q-.5));
         vec3 c=(neb+vec3(.85,.9,1.)*(star*.75+big*1.1))*vig+cg*(border*.6+tick*.5);
+        c+=cg*.035*max(line(p.x/10.+.5,.012),line(p.y/10.+.5,.012));
         float z0=smoothstep(10.2,9.6,p.y),z1=smoothstep(10.2,9.6,M-p.y);
-        c+=c0*(z0*.07+smoothstep(.5,0.,abs(p.y-10.))*.55);
-        c+=c1*(z1*.07+smoothstep(.5,0.,abs(M-p.y-10.))*.55);
+        c+=c0*(z0*.02+smoothstep(.3,0.,abs(p.y-10.))*.3);
+        c+=c1*(z1*.02+smoothstep(.3,0.,abs(M-p.y-10.))*.3);
         gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}`});
   grid.extensions={derivatives:true};
   const gp=new THREE.Mesh(new THREE.PlaneGeometry(M,M),grid);gp.rotation.x=-Math.PI/2;gp.position.set(0,.015,0);
   // PlaneGeometry is centred: shift its positions so vP runs 0..M along x and 0..M from the far edge (board y = MAT - z)
   gp.geometry.translate(M/2,M/2,0);gp.position.set(0,.015,M);gp.renderOrder=-1;g.add(gp);
   // glowing frame bars and corner emitters
-  const fm=new THREE.MeshStandardMaterial({color:0x2c3550,roughness:.3,metalness:.9,emissive:0x2f7fd0,emissiveIntensity:.9});
+  const fm=new THREE.MeshStandardMaterial({color:0x3c445c,roughness:.6,metalness:.4,emissive:0x141c30,emissiveIntensity:.5});
   const cm=new THREE.MeshStandardMaterial({color:0x4a3f2c,roughness:.25,metalness:1,emissive:0xffb35a,emissiveIntensity:.6});
-  for(const [x,z,w,d] of [[M/2,-.6,M+1.2,.35],[M/2,M+.6,M+1.2,.35],[-.6,M/2,.35,M+1.2],[M+.6,M/2,.35,M+1.2]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.35,d),fm);b.position.set(x,.05,z);g.add(b)}
+  for(const [x,z,w,d] of [[M/2,-1.1,M+3.4,1.6],[M/2,M+1.1,M+3.4,1.6],[-1.1,M/2,1.6,M+3.4],[M+1.1,M/2,1.6,M+3.4]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.9,d),fm);b.position.set(x,.05,z);g.add(b)}
   for(const [x,z] of [[0,0],[M,0],[0,M],[M,M]]){const e=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.4,.9,6),cm);e.position.set(x+(x?.6:-.6),.2,z+(z?.6:-.6));g.add(e);const l=glow(0xffc070,5,.55);l.position.set(e.position.x,1.1,e.position.z);g.add(l)}
   return g}
 function setMatColors(){if(!V3.gridMat||!G||!G.fac)return;const c=k=>new THREE.Color(FACCOL[FACTIONS[G.fac[k]].col].eng);V3.gridMat.uniforms.c0.value=c(0);V3.gridMat.uniforms.c1.value=c(1)}
@@ -367,10 +368,10 @@ function shipMesh(s){const g=new THREE.Group();const b=S3(B(s));const fc=FACCOL[
   const acr=new THREE.MeshPhysicalMaterial({color:0xcfe6ff,roughness:.05,metalness:0,transparent:true,opacity:.28,clearcoat:1,envMapIntensity:2,depthWrite:false});
   const sock=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.3,16),plastic);sock.position.y=.66;g.add(sock);
   const peg=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,3.2,12),acr);peg.position.y=2.2;g.add(peg);
-  const T=SHIPS[s.type];const gk=glbOn()&&GLBS[T.model]&&V3.glbR[T.model];const mdl=gk?gk.clone(true):(MODELS[T.model]||MODELS.lance)(fc);mdl.position.y=3.6;const k=(s.base==='L'?2.1:2.3)*2*(T.scale||1);/* twice real size so ships read on a phone; miniatures overhang their bases, like the real ones */mdl.scale.multiplyScalar(k);g.add(mdl);
+  const T=SHIPS[s.type];const gk=glbOn()&&GLBS[T.model]&&V3.glbR[T.model];const mdl=gk?gk.clone(true):(MODELS[T.model]||MODELS.lance)(fc);mdl.position.y=3.6;const k=(s.base==='L'?2.1:2.3)*1.1*(T.scale||1);/* close to real size: the printed base, the rocks and the other ships stay visible around it (loop3D enlarges it only when the whole mat is in view) */mdl.scale.multiplyScalar(k);g.add(mdl);
   const pick=new THREE.Mesh(new THREE.BoxGeometry(Math.max(b,5),5,Math.max(b,5)),new THREE.MeshBasicMaterial({visible:false}));pick.position.y=2;pick.userData.ship=s.id;g.add(pick);
   const bs=new THREE.Box3().setFromObject(mdl);const sz=bs.getSize(new THREE.Vector3());
-  const shield=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),shieldMat());shield.scale.set(sz.x*.62+.6,Math.max(1.6,sz.y*.9+.8),sz.z*.62+.6);shield.position.y=3.6;shield.renderOrder=5;g.add(shield);
+  const shield=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),shieldMat());shield.scale.set(b*1.05,b*.7,b*1.05);shield.position.y=3.6;shield.renderOrder=5;g.add(shield);
   g.userData={mdl,shield,pick,rim,rimC,blob,bob:Math.random()*6,sel:0};return g}
 // ---- asteroids: an icosphere displaced by fbm with sculpted impact craters (bowls with raised rims), keeping the rule footprint; PBR rock ----
 function mergeVerts(g){const P=g.attributes.position;const map=new Map(),pos=[],idx=[];for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);const key=Math.round(x*1e4)+','+Math.round(y*1e4)+','+Math.round(z*1e4);let k=map.get(key);if(k===undefined){k=pos.length/3;map.set(key,k);pos.push(x,y,z)}idx.push(k)}
@@ -397,22 +398,22 @@ function rockMesh(o,idx){const seed=Math.round(o.x*7+o.y*13)+idx*101;const gr=gl
 function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine==='function')sndEngine(on)}
 // ---- sync the scene with G ----
 function sync3D(){if(!V3.on||!G)return;if(PH)PH.wake();
-  if(V3.gid!==G.seed+':'+G.ships.length+':'+G.rocks.length){V3.gid=G.seed+':'+G.ships.length+':'+G.rocks.length;for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>{V3.root.remove(r);V3.root.remove(r.userData.pebbles)});V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
+  if(V3.gid!==G.seed+':'+G.ships.length+':'+G.rocks.length){V3.gid=G.seed+':'+G.ships.length+':'+G.rocks.length;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>{V3.root.remove(r);V3.root.remove(r.userData.pebbles)});V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
     G.rocks.forEach((o,i)=>{const m=rockMesh(o,i);V3.root.add(m);m.userData.pebbles.visible=V3.q!=='low';V3.root.add(m.userData.pebbles);V3.rocks.push(m)})}
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
   for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
     // phone portrait (R5 review): ships read bigger and brighter on the small board: x1.35 and a soft side-coloured glow under each
-    {const R0=document.documentElement,php=R0.classList.contains('ph-p')&&!R0.classList.contains('ph-big');m.scale.setScalar(php?1.35:1);
-     if(!m.userData.halo){const h=glow(s.side?0xff6070:0x70d8ff,S3(B(s))*2.6,.5);h.position.y=1.2;h.renderOrder=-1;m.add(h);m.userData.halo=h}m.userData.halo.visible=php&&s.alive}
-    m.visible=s.alive||(V3.anim[s.id]&&V3.anim[s.id].boom)||false;if(!V3.anim[s.id]){m.position.copy(W(s.x,s.y));m.rotation.y=s.h}}
+    {const R0=document.documentElement,php=R0.classList.contains('ph-p')&&!R0.classList.contains('ph-big');
+     if(!m.userData.halo){const h=glow(s.side?0xff6070:0x70d8ff,S3(B(s))*2.2,.28);h.position.y=1.2;h.renderOrder=-1;m.add(h);m.userData.halo=h}m.userData.halo.visible=php&&s.alive}
+    m.visible=s.alive||(V3.anim[s.id]&&V3.anim[s.id].boom)||!!(V3.keep&&V3.keep[s.id]);if(!V3.anim[s.id]){m.position.copy(W(s.x,s.y));m.rotation.y=s.h}}
   drainFx();drawGuides();tags3D()}
 // hits land when the bolt arrives: effects on a ship that was just shot at are delayed until then
 function at(id,fn){const t=V3.hitAt[id]||0,now=performance.now();if(t>now)V3.later.push({t,fn});else fn()}
 function drainFx(){while(UI.fx.length){const f=UI.fx.shift();const m=V3.ships[f.id];
     if(f.k==='move'&&m){V3.anim[f.id]={path:f.path,t0:performance.now(),dur:Math.max(1,f.dur)};sfx(f.roll?'roll':'engine')}
     else if(f.k==='shot'){const a=V3.ships[f.a],d=V3.ships[f.d];if(a&&d)bolt(a,d,f.ion?'I':f.w,f.d);}
-    else if(f.k==='shield'&&m){sfx('shield');at(f.id,()=>{const u=m.userData.shield.material.uniforms;u.amp.value=1;const src=V3.lastFrom&&V3.lastFrom[f.id];if(src){const l=m.worldToLocal(src.clone());l.y-=3.6;u.hit.value.copy(l.lengthSq()?l.normalize():new THREE.Vector3(1,0,0))}})}
+    else if(f.k==='shield'&&m){sfx('shield');at(f.id,()=>{const u=m.userData.shield.material.uniforms;u.amp.value=.6;const src=V3.lastFrom&&V3.lastFrom[f.id];if(src){const l=m.worldToLocal(src.clone());l.y-=3.6;u.hit.value.copy(l.lengthSq()?l.normalize():new THREE.Vector3(1,0,0))}})}
     else if(f.k==='hull'&&m){at(f.id,()=>{sparks(m.position,0xffb060,22);debris(m,5,.6);V3.shake=Math.max(V3.shake,.5);sfx('hull');pop(m,'-'+f.n,'hurt')})}
     else if(f.k==='crit'&&m){at(f.id,()=>{sparks(m.position,0xff4020,40);debris(m,9,.8);flash(m.position.clone().setY(3.6),0xff8040,9,.4);V3.shake=1;sfx('crit');pop(m,'CRIT!','crit')})}
     else if(f.k==='boom'&&m){const id=f.id;const t=Math.max(performance.now(),V3.hitAt[id]||0);V3.anim[id]={boom:true,t0:t,dur:1400};at(id,()=>{boom(m);sfx('boom')})}
@@ -479,8 +480,8 @@ function arcFan(s,arc,rmax,col){const g=new THREE.Group();const b=B(s);const mk=
   const span=arc==='T'?Math.PI:Math.PI/4;
   for(let r=3;r>=1;r--){if(r>rmax)continue;const pts=mk(r,span,s.h);const v=[],uv=[];for(let i=1;i<pts.length-1;i++){v.push(pts[0].x,pts[0].y,pts[0].z,pts[i].x,pts[i].y,pts[i].z,pts[i+1].x,pts[i+1].y,pts[i+1].z);uv.push(0,0,1,0,1,0)}
     const shp=new THREE.BufferGeometry();shp.setAttribute('position',new THREE.Float32BufferAttribute(v,3));shp.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-    g.add(new THREE.Mesh(shp,new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},op:{value:.05+.035*(4-r)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:'uniform vec3 col;uniform float op;varying vec2 vUv;void main(){float a=op*(.5+.5*vUv.x)+pow(vUv.x,18.)*.35;gl_FragColor=vec4(col*a,1.);\n#include <colorspace_fragment>\n}'})));
+    g.add(new THREE.Mesh(shp,new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},op:{value:.014+.012*(4-r)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:'uniform vec3 col;uniform float op;varying vec2 vUv;void main(){float a=op*(.5+.5*vUv.x)+pow(vUv.x,40.)*.12;gl_FragColor=vec4(col*a,1.);\n#include <colorspace_fragment>\n}'})));
     g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.slice(1)),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false})))}
   const e=mk(3,span,s.h);g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([e[1],e[0],e[e.length-1]]),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false})));return g}
 // an animated dashed laser line for firing lanes
@@ -488,13 +489,14 @@ function laneMesh(a,b,col){const d=b.clone().sub(a);const L=d.length();const g=n
   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 col;uniform float t,L;varying vec2 vUv;void main(){float e=1.-abs(vUv.y-.5)*2.;float dash=step(.45,fract(vUv.x*L*.6-t*1.5));float a=(pow(e,3.)*.9+pow(e,12.)*.8)*(.35+.65*dash);gl_FragColor=vec4(col*a*1.6,1.);\n#include <colorspace_fragment>\n}'}));
   m.position.copy(a);m.rotation.y=-Math.atan2(d.z,d.x);return m}
 function drawGuides(){clearGuides();if(!G)return;const sel=UI.sel&&ship(UI.sel);
-  if(G.phase==='plan'&&sel&&sel.alive&&myPlanShip(sel)&&!(typeof sumPending==='function'&&sumPending())){const b=B(sel);const show=UI.hoverDial!=null?[UI.hoverDial]:UI.draft&&UI.draft[sel.id]!=null?[UI.draft[sel.id]]:sel.dial!=null&&sel.dial!=='set'?[sel.dial]:[];
+  if(G.phase==='plan'&&sel&&sel.alive&&!(typeof BF!=='undefined'&&BF.wave)&&myPlanShip(sel)&&!(typeof sumPending==='function'&&sumPending())){const b=B(sel);const show=UI.hoverDial!=null?[UI.hoverDial]:UI.draft&&UI.draft[sel.id]!=null?[UI.draft[sel.id]]:sel.dial!=null&&sel.dial!=='set'?[sel.dial]:[];
     // phones: no fan of every maneuver over the mat (testers found it a jumble); show the suggested one until the player picks
     if(!show.length&&typeof PHN!=='undefined'&&PHN.on&&UI.hints&&typeof suggestDial==='function')show.push(suggestDial(sel));
     dialOf(sel).forEach((m,i)=>{if(show.length&&!show.includes(i))return;const col=m.c==='r'?0xff4a4a:m.c==='g'?0x4aff8a:0xdfe8ff;const tp=tplPoints(sel,b,m,4);V3.guide.add(ribbon(tp,col,show.length?.85:.2));
       const fp=finalPose(sel,b,m);V3.guide.add(outline(fp,b,col,show.length?.95:.25))});
     if(!show.length&&UI.hints&&typeof suggestDial==='function'){const sg=suggestDial(sel);V3.guide.add(outline(finalPose(sel,b,dialOf(sel)[sg]),b,0x7fd4ff,.95))}}
-  if(sel&&sel.alive&&(G.phase==='target'||G.phase==='action'||UI.showArcs))V3.guide.add(arcFan(sel,sel.arc,3,sel.side===0?0xffa24f:0xff4f6a));
+  {const who=G.phase==='target'||G.phase==='action'?ship(G.cur):UI.showArcs?sel:null;/* the firing arc of the ship whose turn it is, never of the one last tapped */
+    if(who&&who.alive&&(UI.showArcs||humanTurn())&&!(typeof BF!=='undefined'&&BF.wave))V3.guide.add(arcFan(who,who.arc,3,who.side===0?0xffa24f:0xff4f6a))}
   if(G.phase==='action'&&sel&&G.cur===sel.id&&UI.hoverAct){const a=actionsFor(sel).find(x=>x.a===UI.hoverAct.a);if(a&&a.opts)a.opts.forEach((o,i)=>{if(UI.hoverAct.i!=null&&UI.hoverAct.i!==i)return;V3.guide.add(outline(o.p,B(sel),0x66ddff,.9))})}
   if(G.phase==='ask'&&G.q)G.q.opts.forEach((o,i)=>{if(!o.p)return;const on=UI.hoverAct&&UI.hoverAct.a==='Q'&&UI.hoverAct.i===i;V3.guide.add(outline(o.p,o.b||40,0x66ddff,on?.95:.35))});
   if(G.phase==='target'&&G.cur){const s=ship(G.cur);for(const w of weaponsFor(s))for(const t of w.targets){V3.guide.add(laneMesh(W(t.q.x,t.q.y,2),W(t.p.x,t.p.y,2),t.obstructed?0xffcc55:0xff5566))}}}
@@ -502,9 +504,9 @@ function myPlanShip(s){return G.phase==='plan'&&isHuman(s.side)&&s.side===planSi
 // ---- labels ----
 function tags3D(){const box=document.getElementById('tags');if(!box)return;for(const s of G.ships){let el=V3.labels[s.id];if(!el){el=V3.labels[s.id]=document.createElement('div');el.className='tag s'+s.side;box.appendChild(el)}
     if(!s.alive){el.style.display='none';continue}const hp=s.hull-hullDmg(s);
-    el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">♥${hp}</em>${s.shMax?` <em class="sh" title="shields left">◈${s.sh}</em>`:''}${s.stress?` <em class="st">!${s.stress}</em>`:''}${s.focus?' <em class="f">◉</em>':''}${s.evade?' <em class="e">✦</em>':''}${[s.tl,s.tl2].filter(x=>x&&ship(x)).map(x=>` <em class="l">⌖${esc(ship(x).name.split(' ')[0])}</em>`).join('')}${s.ion?' <em class="io">ion</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
+    el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
     el.classList.toggle('on',G.cur===s.id&&G.phase!=='plan');el.classList.toggle('sel',UI.sel===s.id);
-    const tg=G.phase==='target'&&G.cur&&typeof humanTurn==='function'&&humanTurn()&&weaponsFor(ship(G.cur)).some(w=>w.targets.some(t=>t.id===s.id));el.classList.toggle('tgt',!!tg);if(tg)el.insertAdjacentHTML('beforeend','<em class="tgl">can be shot</em>')}}
+    const tg=G.phase==='target'&&G.cur&&typeof humanTurn==='function'&&humanTurn()&&weaponsFor(ship(G.cur)).some(w=>w.targets.some(t=>t.id===s.id));el.classList.toggle('tgt',!!tg);}}
 // ---- camera: drag to orbit, right-drag or two fingers to pan, wheel/pinch to zoom ----
 function bindCamera(cv){const P={};cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);P[e.pointerId]={x:e.clientX,y:e.clientY,b:e.button,x0:e.clientX,y0:e.clientY,t:performance.now()}});
   cv.addEventListener('pointermove',e=>{const p=P[e.pointerId];if(!p)return;const ids=Object.keys(P);const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;const C=V3.cam;V3.ez=null;
@@ -594,13 +596,7 @@ function dieMesh(kind,face){const col=kind==='atk'?['#e1283c','#7a0a18','#fff4ea
   const others=kind==='atk'?['hit','focus','crit','blank','hit','blank','focus']:['evade','focus','blank','evade','blank','focus','evade'];let oi=0;const mats=[];
   for(let f=0;f<8;f++){const T=dieFaceTex(kind,f===front?face:others[oi++],col);mats.push(new THREE.MeshPhysicalMaterial({map:T.map,normalMap:T.nor,normalScale:new THREE.Vector2(1.4,1.4),roughness:.22,metalness:0,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.2}));g.addGroup(f*3,3,f)}
   return new THREE.Mesh(g,mats)}
-function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=true;if(V3.soft&&!V3.pinned)return;/* software GL: each readback blocks ~0.25 s and delays the first taps; the SVG dice stay */const cssR=[],urls=[];const dcam=new THREE.PerspectiveCamera(30,1,.1,50);
-  // find which octahedron face looks at the camera and orient the die so that face is face 0
-  for(const kind of ['atk','def'])for(const face of ['hit','crit','focus','evade','blank']){if(kind==='atk'&&face==='evade'||kind==='def'&&(face==='hit'||face==='crit'))continue;const m=dieMesh(kind,face);
-    m.rotation.set(-.12,.22,.05);dcam.position.set(0,.3,4.4);dcam.lookAt(0,0,0);const url=portrait(m,dcam,112);m.geometry.dispose();[].concat(m.material).forEach(q=>{q.map.dispose();q.normalMap.dispose();q.dispose()});cssR.push(`.dice3d .die.${kind}.${face}{background-image:url(${url})}`);urls.push(url)}
-  const st=document.createElement('style');st.id='dice3d';st.textContent=cssR.join('\n');document.head.appendChild(st);
-  // decode every face first and keep the images referenced, so a re-rendered dice row never paints blank; the SVG dice stay until then
-  V3.diceImgs=urls.map(u=>{const im=new Image();im.src=u;return im});Promise.all(V3.diceImgs.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>document.body.classList.add('dice3d'));
+function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=true;if(V3.soft&&!V3.pinned)return;/* software GL: each readback blocks ~0.25 s and delays the first taps */
   // ship art for the pilot cards (one per model and faction colour set)
   V3.art={};const scam=new THREE.PerspectiveCamera(28,1,.1,80);scam.position.set(4.2,3.4,8.2);scam.lookAt(0,-.2,0);
   const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1,2])todo.push([t,col])}
@@ -616,9 +612,11 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;
   if(V3.gas&&!reduce)V3.gas.children.forEach(s=>s.material.rotation+=s.userData.spin*dt);if(V3.planet)V3.planet.rotation.y+=dt*.004;
   for(let i=V3.later.length-1;i>=0;i--){if(now>=V3.later[i].t){const f=V3.later[i].fn;V3.later.splice(i,1);try{f()}catch(e){}}}
   const cur=G&&G.cur,sel=typeof UI!=='undefined'?UI.sel:null;let nMove=0,easing=false;
+  // a miniature never gets smaller than about 46 px on screen, however far the camera is (its base keeps the true size)
+  const mini=(()=>{const h=V3.h||600,u=h/(2*Math.max(1,V3.camera.position.distanceTo(_v.set(V3.cam.tx,0,V3.cam.tz)))*Math.tan(V3.camera.fov*Math.PI/360));return Math.max(1,Math.min(2.2,46/(u*7)))})();
   for(const id in V3.ships){const m=V3.ships[id],a=V3.anim[id];const s=G?ship(id):null;const U=m.userData;// G is null in an online lobby between battles
     if(a&&a.boom){if(now<a.t0)continue;const k=(now-a.t0)/a.dur;U.mdl.scale.multiplyScalar(.95);U.mdl.rotation.x+=dt*6;U.mdl.rotation.z+=dt*3;if(k>.25)U.mdl.visible=false;if(k>=1){m.visible=false;delete V3.anim[id]}continue}
-    let moving=false;if(a&&a.path)nMove++;
+    if(U.mk0==null&&U.mdl)U.mk0=U.mdl.scale.x;if(U.mdl)U.mdl.scale.setScalar(U.mk0*mini);let moving=false;if(a&&a.path)nMove++;
     if(a&&a.path&&a.path.length<2){delete V3.anim[id]}
     else if(a&&a.path){moving=true;const k=Math.min(1,(now-a.t0)/a.dur),u=ease(k)*(a.path.length-1),i=Math.min(a.path.length-2,Math.floor(u)),f=u-i,p=a.path[i],q=a.path[i+1]||p;
       m.position.copy(W(p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f));let dh=normA(q.h-p.h);m.rotation.y=p.h+dh*f;if(U.mdl)U.mdl.rotation.x=-dh*2*Math.sin(k*Math.PI);
@@ -652,7 +650,10 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;
   const anyAnim=Object.keys(V3.anim).length>0;
   V3.busy=!!(anyAnim||easing||V3.fxq.length||V3.later.length||V3.ez||V3.drag||V3.shake>0||V3.flashT>0||PH&&PH.testing);
   engineBed(nMove>0);
-  const L=[];for(const s of (G?G.ships:[])){const el=V3.labels[s.id],m=V3.ships[s.id];if(el&&m&&s.alive){{const low=document.documentElement.classList.contains('bf')&&V3.view==='top';placeEl(el,m.position.clone().add(low?new THREE.Vector3(0,.5,S3(B(s))*.98*(Math.cos(V3.cam.yaw||0)<0?-1:1)):new THREE.Vector3(0,8.4,0)))}if(el.style.display!=='none')L.push({el,x:parseFloat(el.style.left),y:parseFloat(el.style.top),w:el.offsetWidth,h:el.offsetHeight})}}
+  const L=[];for(const s of (G?G.ships:[])){const el=V3.labels[s.id],m=V3.ships[s.id];if(el&&m&&s.alive){{const low=document.documentElement.classList.contains('bf')&&V3.view==='top';placeEl(el,m.position.clone().add(low?new THREE.Vector3(0,.5,S3(B(s))*.98*(Math.cos(V3.cam.yaw||0)<0?-1:1)):new THREE.Vector3(0,8.4,0)));
+      // a plate never lies on the ship next door: with another ship close below, it moves to the far side of its own ship
+      if(low){const W0=V3.r.domElement,P=o=>{const q=V3.ships[o.id].position.clone().project(V3.camera);return [(q.x+1)/2*W0.clientWidth,(1-q.y)/2*W0.clientHeight]},c=P(s),tY=parseFloat(el.style.top),w=el.offsetWidth/2+22,h=el.offsetHeight;
+        const on=y=>G.ships.some(o=>{if(o===s||!o.alive||!V3.ships[o.id])return false;const q=P(o);return Math.abs(q[0]-c[0])<w&&q[1]>y-46&&q[1]<y+h+46});if(on(tY)){const up=2*c[1]-tY-h;if(up>52&&!on(up))el.style.top=up+'px';else{const r=tY-c[1]+w-10,x=c[0]+r+w>W0.clientWidth?c[0]-r:c[0]+r;el.style.left=x+'px';el.style.top=Math.max(52,c[1]-h/2)+'px'}}}}if(el.style.display!=='none')L.push({el,x:parseFloat(el.style.left),y:parseFloat(el.style.top),w:el.offsetWidth,h:el.offsetHeight})}}
   // name tags that would collide stack upwards instead of overlapping
   // tags never sit under the score strip / legend at the top of the board: one that would is moved just below them
   let SB=null;try{const cr=V3.r.domElement.getBoundingClientRect();const bt=[document.getElementById('bftop'),document.querySelector('#bf .bfleg')].filter(e=>e&&e.offsetHeight&&!e.hidden).map(e=>e.getBoundingClientRect());if(bt.length)SB={l:Math.min(...bt.map(r=>r.left))-cr.left,r:Math.max(...bt.map(r=>r.right))-cr.left,b:Math.max(...bt.map(r=>r.bottom))-cr.top}}catch(e){}

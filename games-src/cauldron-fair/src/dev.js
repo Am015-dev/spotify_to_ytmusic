@@ -16,13 +16,15 @@
   function legal() {
     if (typeof G === 'undefined' || !G || G.phase === 'over') return [];
     var me = viewSeat(); if (me < 0) return [];
-    return CF.moves(G, me).map(function (m, i) { return { i: i, move: m }; });
+    var L = CF.moves(G, me).map(function (m, i) { return { i: i, move: m }; });
+    if (!L.length && document.querySelector('#acts .hurryb:not([disabled])')) L.push({ i: 0, move: { t: 'hurry' } });   // while a rival brews the player's one action is the Speed up button
+    return L;
   }
   window.GXDEV_ACT = function (name, args) {
     args = args || {};
     if (name === 'list') return { actions: { legal: 'legal moves of the human seat: [{i, move}] (CF.moves)', move: '{index} or {move}: apply through act() (the UI click path)', newGame: '{players?, seed?}: start a real game vs the computer (like the title Play button)' } };
     if (name === 'legal') return legal();
-    if (name === 'move') { var L = legal(), m = args.move || (L[args.index] && L[args.index].move); if (!m) throw new Error('no such legal move'); if (!act(m)) throw new Error('move refused'); return { applied: m }; }
+    if (name === 'move') { var L = legal(), m = args.move || (L[args.index] && L[args.index].move); if (!m) throw new Error('no such legal move'); if (m.t === 'hurry') { document.querySelector('#acts .hurryb').click(); return { applied: m }; } if (!act(m)) throw new Error('move refused'); return { applied: m }; }
     if (name === 'newGame') { if (args.seed !== undefined) UI.seed = args.seed; newGame('vs', args.players ? { np: args.players } : {}); return { ok: true }; }
     throw new Error('unknown action ' + name + ' (try list)');
   };
