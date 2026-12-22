@@ -48,9 +48,9 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | emberclimb | boards | 3 acts | act 1 | acts 2 and 3, token mix | NOTES | not looked for | small |
 | tidewake | leviathan tiles | 10 | the form (4 steps + 1 turn each) | the arrows of all 10 | searched again, only the form is described | no | small, needs a real box |
 | tidewake | current tiles | 56 | 35 different ones (every possible one) | which 21 are doubled | proven by arithmetic; doubles not found | no | small, needs a real box |
-| wildmark | land tiles | 85 | land kinds: 25 single, 6 per pair | animals on the tiles, all 85 | DATA: at most 52 of 85 agree, by chance | yes, complete | small |
-| wildmark | starters | 5 | 0 | 5 | DATA | yes, complete | small |
-| wildmark | scoring cards | 20 (A to D) | 5 (A) | 0 known; 15 "?" | A from MEM; B to D not checked | yes | small check |
+| wildmark | land tiles | 85 | 85 | 0 (2 peak + marsh tiles from one source only) | DATA, two transcriptions; fixed 22 Dec | yes, complete | none |
+| wildmark | starters | 5 | 5 | 0 | rule book pictures; fixed 22 Dec | yes, complete | none |
+| wildmark | scoring cards | 20 (A to D) | 20 | 0 | photos of the printed cards and rule book; salmon D fixed 22 Dec | yes | none |
 | redline-rally | garage cards | 48 kinds | 41 by our notes | 7 (marked `pub:0`) | DATA against a second list: only 25 of 48 have the same function there. That list is a later printing, so this may be the edition | yes | small |
 | redline-rally | season events | 10 | 5 | 5: e2 (rule half right), e5, e6, e8, e10; set-up numbers partly | DATA, all 10 | yes, complete | small |
 | redline-rally | circuits | 4 | length, laps and limits of all 4 | corner spacing of 3 | DATA: the first is right to the space | yes, all 4 | small |
@@ -113,7 +113,7 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 |---|---|
 | 0 to 10 % | ochre-horizon cards, wickdeep content, perch-and-plume birds, vinegrave cards and places |
 | 40 to 75 % | emberclimb as a whole (cards 74 %, relics 58 %, foes 28 %, events 26 %, blessings 10 %), redline-rally (advanced half) |
-| all but one group | eternal-decks (deck contents), wildmark (animals on tiles), wildhaven (map layouts), tidewake (monster arrows) |
+| all but one group | eternal-decks (deck contents), wildhaven (map layouts), tidewake (monster arrows) |
 | 95 % and more | all others, as far as checked |
 
 ## 6. Order of work

@@ -15,7 +15,7 @@ eq(sc([[1, 0, 'elk'], [0, -1, 'elk'], [2, -2, 'elk'], [1, -2, 'elk'], [2, -1, 'e
 eq(sc([[1, 0, 'elk'], [-1, 0, 'elk']], 'elk', 'd'), 4, 'elk D: a gap in the ring = two formations');
 eq(sc([[1, 0, 'elk'], [1, -1, 'elk'], [-1, 0, 'elk'], [-1, 1, 'elk']], 'elk', 'd'), 10, 'elk D: two separate pairs on one ring');
 eq(sizes('salmon', 'b', [1, 2, 3, 4, 5, 6]), [2, 4, 9, 11, 17, 17], 'salmon B'); eq(sizes('salmon', 'c', [1, 2, 3, 4, 5, 6]), [0, 0, 10, 12, 15, 15], 'salmon C');
-eq(sizes('salmon', 'd', [1, 2, 3]), [1, 2, 3], 'salmon D has no smallest run'); eq(sc([...row('salmon', 2), [0, 1, 'bear'], [2, 0, 'bear']], 'salmon', 'd'), 4, 'salmon D +1 per neighbour');
+eq(sizes('salmon', 'd', [1, 2, 3]), [0, 0, 3], 'salmon D needs runs of 3+'); eq(sc([...row('salmon', 3), [0, 1, 'bear'], [3, 0, 'bear']], 'salmon', 'd'), 5, 'salmon D +1 per neighbour');
 const lone = k => Array.from({ length: k }, (_, i) => [i * 2, 0, 'hawk']); eq([1, 2, 3, 4, 5, 6, 7, 8].map(k => sc(lone(k), 'hawk', 'b')), [0, 5, 9, 12, 16, 20, 24, 28], 'hawk B, across empty spaces');
 eq(sc([[0, 0, 'hawk'], [1, 1, 'hawk']], 'hawk', 'b'), 0, 'hawk B: no straight line'); eq([2, 3, 4].map(k => sc(lone(k), 'hawk', 'c')), [3, 6, 9], 'hawk C: a hawk blocks the line, a gap does not');
 eq(sc([[0, 0, 'hawk'], [1, 0, 'fox'], [3, 0, 'bear'], [5, 0, 'hawk']], 'hawk', 'd'), 7, 'hawk D: 2 kinds, with a gap'); eq(sc(lone(2), 'hawk', 'd'), 0, 'hawk D: nobody between');

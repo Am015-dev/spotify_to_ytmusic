@@ -574,7 +574,7 @@ var RULES_HTML = '<div class="howturn"><h3>How a turn works</h3><ol><li>Pick one
   '<h3>Ties</h3><p>Most acorns left wins a tie. Still tied after that: the win is shared.</p>' +
   '<h3>Which cards score</h3><p>Every animal has four scoring cards, A to D. The normal game draws one of the four for each animal. Set "Scoring cards" in the game options to change that: the A cards for a first game, the Family card (groups of 1, 2, 3 or more score 2, 5, 9) or the Middle card (groups of 2, 3, 4 or more score 5, 8, 12). With those two, one card scores all five animals.</p>' +
   '<h3>The 15 scenarios</h3><p>Each scenario fixes the five cards and sets one to four goals. You pass when you meet all of them, alone or against rivals. You do not have to win.</p>' +
-  '<h3>What is our own</h3><ul><li>Which animals live on which tile, and the starting tiles. The numbers of tiles, lands and tokens are the published ones.</li><li>The names of the cards and all pictures.</li></ul>';
+  '<h3>What is our own</h3><ul><li>The names of the cards and all pictures.</li></ul>';
 // ---------------------------------------------------------------- large view: tap a placed tile (when it is not a target) or hold a market tile/token
 function tileText(t, tok) {
   var h = '<p><b>' + t.t.map(function (x) { return WM.TER_NAME[x]; }).join(' and ') + '</b> tile' + (t.key ? ', a <b>keystone</b>: an animal placed here earns an acorn.' : (t.t.length > 1 ? '. Each half counts for its own terrain; edges must match to join a habitat.' : '.')) + '</p>';
