@@ -9,7 +9,7 @@ cards (set A), habitats with majority bonuses, solo mode. Branch `shelf/W343-wil
 - Board-first play: tap a market column, glowing spots on the map, ghost tile, Turn / Place / Back, glowing token targets,
   Return token. Scoring pop + the pattern lights up (centrepiece). Pan (drag), pinch, wheel zoom, +/-/fit buttons, auto-fit.
 - Acorns: free pick (any tile + any token), replace any tokens. Sweep 3 button. Four-of-a-kind sweeps itself.
-- Story (`campaign.json`, `CAMPAIGN-DESIGN.md`): 3 acts, 10 chapters, 3 bosses, twists boss-acorns / short-season / no-sweep.
+- Journey: `JOURNEY.md` (20 stops, map, scenes, Pocket's bag, win rates).
   Tutorial runs as the Story prologue until finished once.
 - Help: coach bubble per phase (first time), lightbulb = hard-AI suggestion + rules cards, Rules drawer, Scores drawer, Menu
   (GX.settings), synth sfx + mute, music slots via gx-music (silent until games/wildmark/music/*.mp3 exist).

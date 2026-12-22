@@ -72,15 +72,18 @@ function drawer(title, html) {
   d.onclick = function (e) { if (e.target === d) d.hidden = true; };
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('#drawer').hidden) $('#drawer').hidden = true; else if (UI.sheet && $('#sheet [data-x]')) closeSheet(); } });
-function showMenu() {
-  drawer('Menu', '<div class="seg"><button type="button" id="mh" aria-pressed="' + UI.hints + '">Hints ' + (UI.hints ? 'on' : 'off') + '</button><button type="button" id="ms" aria-pressed="' + !UI.mute + '">Sound ' + (UI.mute ? 'off' : 'on') + '</button></div>' +
-    '<button type="button" class="btn alt" id="mspd">Speed: ' + (UI.speed === 'run' ? 'Run on' : 'Wait for tap') + '</button><button type="button" class="btn alt" id="mrules">How to play</button><button type="button" class="btn alt" id="mcards">Every card</button><button type="button" class="btn alt" id="mscore">Score so far</button><button type="button" class="btn alt" id="mlog">What happened</button>' +
-    '<button type="button" class="btn alt" id="mnew">New game</button><button type="button" class="btn alt" id="mcred">Credits</button>');
-  $('#mh').onclick = function () { UI.hints = !UI.hints; UI.learn = UI.hints && UI.learn; LS.set('hints', UI.hints ? '1' : '0'); render(); showMenu(); };
-  $('#ms').onclick = function () { UI.mute = !UI.mute; LS.set('mute', UI.mute ? '1' : '0'); showMenu(); };
-  $('#mspd').onclick = function () { UI.speed = UI.speed === 'run' ? 'tap' : 'run'; LS.set('speed', UI.speed); if (UI.speed === 'run' && UI._tapw) { UI._tapw = false; hurry(); } showMenu(); };
-  $('#mrules').onclick = showRules; $('#mcards').onclick = showCards; $('#mlog').onclick = showLog; $('#mcred').onclick = showCredits; $('#mscore').onclick = showScoreNow;
-  $('#mnew').onclick = function () { $('#drawer').hidden = true; showTitle(); };
+function showMenu(set) {   // two pages: the short menu, and behind it the switches
+  if (set !== true) {
+    drawer('Menu', '');
+    $('#drawer .panel').appendChild(GXM.menuList([['How to play', showRules], ['What happened', showLog], ['Score so far', showScoreNow], ['New game', function () { $('#drawer').hidden = true; showTitle(); }]], function () { showMenu(true); }, function () { $('#drawer').hidden = true; }));
+    return;
+  }
+  drawer('Settings', '<button type="button" class="btn alt" id="mback">Back to the menu</button><div class="seg"><button type="button" id="mh" aria-pressed="' + UI.hints + '">Hints ' + (UI.hints ? 'on' : 'off') + '</button><button type="button" id="ms" aria-pressed="' + !UI.mute + '">Sound ' + (UI.mute ? 'off' : 'on') + '</button></div>' +
+    '<button type="button" class="btn alt" id="mspd">Speed: ' + (UI.speed === 'run' ? 'Run on' : 'Wait for tap') + '</button><button type="button" class="btn alt" id="mcards">Every card</button><button type="button" class="btn alt" id="mcred">Credits</button>');
+  $('#mh').onclick = function () { UI.hints = !UI.hints; UI.learn = UI.hints && UI.learn; LS.set('hints', UI.hints ? '1' : '0'); render(); showMenu(true); };
+  $('#ms').onclick = function () { UI.mute = !UI.mute; LS.set('mute', UI.mute ? '1' : '0'); showMenu(true); };
+  $('#mspd').onclick = function () { UI.speed = UI.speed === 'run' ? 'tap' : 'run'; LS.set('speed', UI.speed); if (UI.speed === 'run' && UI._tapw) { UI._tapw = false; hurry(); } showMenu(true); };
+  $('#mback').onclick = showMenu; $('#mcards').onclick = showCards; $('#mcred').onclick = showCredits;
 }
 function showScoreNow() { if (G) drawer('Points so far', scoreTable()); }
 // Goals: every source of points for everybody, with the price of the next step (sources() is in points.js)

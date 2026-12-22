@@ -557,17 +557,23 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     U.hl = ids.map(function (id) { return '[data-hand="' + id + '"]'; }).concat(m.t === 'field' ? ['[data-plaque="' + m.row + '"]'] : m.t === 'gem' ? ['[data-rec="' + m.rec + '"]'] : m.t === 'river' ? ['.plaque.river'] : m.t === 'give' ? ['[data-seat="' + m.to + '"]'] : []); render();
   }
   U.hint = hint;
-  function menuWin() {
-    var w = win('<h3>Menu</h3><div class="mrow"><span>New game, same level: players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
+  function menuWin(set) {   // two pages: the short menu, and behind it the choices
+    if (!set) {
+      var m = win('<h3>Menu</h3>');
+      m.querySelector('.win').appendChild(GXM.menuList([['How to play', rulesWin], ['New game', function () { closeWin(); newGame(U.players); }, true]].concat(window.EDJ ? [['Leave to the title screen', function () { closeWin(); EDJ.home(); }]] : []), function () { menuWin(true); }, closeWin));
+      return;
+    }
+    var w = win('<h3>Settings</h3><button class="btn" data-back="1">Back to the menu</button><div class="mrow"><span>New game, same level: players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
 '<div class="mrow"><span>Teammates’ moves</span><span><button class="btn" data-auto="0" aria-pressed="' + !U.auto + '">I tap</button><button class="btn" data-auto="1" aria-pressed="' + !!U.auto + '">On their own</button></span></div>' +
       '<div class="mrow"><span>Sound</span><span><button class="btn" data-snd="1" aria-pressed="' + U.sound + '">On</button><button class="btn" data-snd="0" aria-pressed="' + !U.sound + '">Off</button></span></div>' +
       (window.EDJ ? '<div class="mrow"><span>First game, Journey</span><span><button class="btn" data-home="1">Title screen</button></span></div>' : ''));
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.home) { closeWin(); EDJ.home(); return; }
+      if (b.dataset.back) return menuWin();
       if (b.dataset.new) { closeWin(); newGame(+b.dataset.new); }
-      if (b.dataset.auto) { U.auto = b.dataset.auto === '1'; lsSet('ed2-auto', b.dataset.auto); closeWin(); if (U.auto && U.rest && U.skip) U.skip(); }
-      if (b.dataset.snd) { U.sound = b.dataset.snd === '1'; lsSet('ed2-snd', U.sound ? 1 : 0); closeWin(); }
+      if (b.dataset.auto) { U.auto = b.dataset.auto === '1'; lsSet('ed2-auto', b.dataset.auto); menuWin(true); if (U.auto && U.rest && U.skip) U.skip(); }
+      if (b.dataset.snd) { U.sound = b.dataset.snd === '1'; lsSet('ed2-snd', U.sound ? 1 : 0); menuWin(true); }
     });
   }
   function rulesWin() {

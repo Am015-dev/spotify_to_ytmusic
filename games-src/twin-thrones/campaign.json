@@ -78,7 +78,7 @@
    "stop": {
     "line": "He takes whatever is nearest.",
     "new": "Four wonders lie ready for each city.",
-    "after": "You have more than eleven. That is called many."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Pell",
@@ -157,7 +157,7 @@
    "stop": {
     "line": "He goes for wonders.",
     "new": "Choose your four wonders, in turn with the rival.",
-    "after": "Hm. Good corners."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Orrin",
@@ -222,7 +222,7 @@
    "stop": {
     "line": "He goes for coins and yellow cards.",
     "new": "Both cities start with 12 coins.",
-    "after": "You will need a flag soon, I can feel it!"
+    "after": "The Blue Hill and the Red River each have a new tower."
    },
    "opponent": {
     "name": "Maro",
@@ -290,7 +290,7 @@
    "stop": {
     "line": "She goes for blue cards.",
     "new": "All cards lie face up.",
-    "after": "First, well played. Second, I never said that."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Queen Seren",
@@ -358,7 +358,7 @@
    "stop": {
     "line": "He raises his wonders early.",
     "new": "Seven wonders fit. The eighth is never raised.",
-    "after": "Look at that hill. It was a meadow when I was a boy."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Orrin",
@@ -425,7 +425,7 @@
    "stop": {
     "line": "He goes for coins and yellow cards.",
     "new": "Both cities start with 3 coins.",
-    "after": "You count your change twice. Like a queen I know."
+    "after": "The Blue Hill and the Red River each have a new tower."
    },
    "opponent": {
     "name": "Maro",
@@ -493,7 +493,7 @@
    "stop": {
     "line": "He goes for red cards.",
     "new": "The war pawn takes 4 coins, then 8, from the city it reaches.",
-    "after": "You may pass. Slowly. On the left."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Warden Brannoc",
@@ -564,7 +564,7 @@
    "stop": {
     "line": "She goes for blue cards.",
     "new": "Every card sold brings 2 coins more.",
-    "after": "When I was six, my father told me one number every evening."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Queen Seren",
@@ -632,7 +632,7 @@
    "stop": {
     "line": "He goes for red cards.",
     "new": "The goal: the war pawn must end on his half.",
-    "after": "You pushed me right back to your side."
+    "after": "The Blue Hill and the Red River each have a new tower."
    },
    "opponent": {
     "name": "Pell",
@@ -697,7 +697,7 @@
    "stop": {
     "line": "He wants to push the war pawn to your gate.",
     "new": "Watch the war track: nine steps end the game at once.",
-    "after": "Pushed back. Me! I have no voice left."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "General Kest",
@@ -764,7 +764,7 @@
    "stop": {
     "line": "He goes for red cards.",
     "new": "Every card stays face down until it is free.",
-    "after": "Fine cows. Pass."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "General Kest",
@@ -832,7 +832,7 @@
    "stop": {
     "line": "He goes for coins and yellow cards.",
     "new": "Only four wonders fit in the whole game.",
-    "after": "One city did buy a flag. Once. In yellow."
+    "after": "The Blue Hill and the Red River each have a new tower."
    },
    "opponent": {
     "name": "Maro",
@@ -900,7 +900,7 @@
    "stop": {
     "line": "She goes for blue cards.",
     "new": "The Code of Law is always among the science bonuses.",
-    "after": "First, I lost. Second, I did not mind. That worries me."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Queen Seren",
@@ -968,7 +968,7 @@
    "stop": {
     "line": "He goes for green cards.",
     "new": "Age I and Age II swap their shapes.",
-    "after": "It has a lock! What can numbers do, run away?"
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Pell",
@@ -1036,7 +1036,7 @@
    "stop": {
     "line": "She collects different symbols.",
     "new": "Watch her symbols: six different ones end the game at once.",
-    "after": "What is a number worth that nobody may read?"
+    "after": "The Blue Hill and the Red River each have a new tower."
    },
    "opponent": {
     "name": "Sevra the Sage",
@@ -1106,7 +1106,7 @@
    "stop": {
     "line": "He goes for red cards.",
     "new": "Both cities start with no coins.",
-    "after": "A whole army could hide here."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "General Kest",
@@ -1174,7 +1174,7 @@
    "stop": {
     "line": "He goes for wonders.",
     "new": "Every age has the shape of Age III.",
-    "after": "Three hundred years of wind, and not one crack."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Orrin",
@@ -1242,7 +1242,7 @@
    "stop": {
     "line": "She plays every way at once.",
     "new": "No sudden end: war and symbols cannot end the game.",
-    "after": "You are ahead. I have never written that before."
+    "after": "The Blue Hill and the Red River each have a new tower."
    },
    "opponent": {
     "name": "Ione the Scribe",
@@ -1310,7 +1310,7 @@
    "stop": {
     "line": "She plays every way, and well.",
     "new": "All eight wonders may be raised.",
-    "after": "First, you are better. Second, that makes me one behind."
+    "after": "The Blue Hill and the Red River each have a new house."
    },
    "opponent": {
     "name": "Queen Seren",
@@ -1378,7 +1378,7 @@
    "stop": {
     "line": "He takes whichever road you leave open.",
     "new": "Nothing new. The plain game, against the best.",
-    "after": "I have lost. I have LOST!"
+    "after": "The Quiet City builds again."
    },
    "opponent": {
     "name": "King Vael",

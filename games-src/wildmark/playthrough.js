@@ -1,5 +1,5 @@
-// Plays like a player with real taps: (1) a full 20-turn game to the result screen, (2) the tutorial start to finish, (3) Story chapters 1-2 started
-// and played to the result (chapter 1 solo, chapter 2 vs Pip). Phone 390x763 (touch) and PC 1440x860 (mouse). node playthrough.js [rounds=1]
+// Plays like a player with real taps: (1) a full 20-turn game to the result screen, (2) the tutorial start to finish.
+// The journey: journey-play.js. Phone 390x763 (touch) and PC 1440x860 (mouse). node playthrough.js [rounds=1]
 const { chromium } = require('playwright'); const { humanTurn, EXE } = require('./smoke.js');
 const URL = 'file://' + __dirname + '/wildmark.html';
 (async () => {
@@ -31,24 +31,6 @@ const URL = 'file://' + __dirname + '/wildmark.html';
       const ts = await p.evaluate(() => GXT.state());
       await p.screenshot({ path: `shots/tutend-${name}.png` });
       if (ts.phase === 'end' || !ts.active) log(name, 'PASS tutorial', n, 'actions'); else { fails++; log(name, 'FAIL tutorial stuck at', ts.id, ts.phase); }
-      // leave the tutorial end screen with its first button (Play / Story)
-      const eb = p.locator('.gxt-end .gxt-b').first(); if (await eb.count()) { touch ? await eb.tap() : await eb.click(); }
-      // 3) story chapters 1 and 2
-      for (const id of ['c1', 'c2']) {
-        await p.evaluate(() => { UI.sv = 'title'; showTitle(); });
-        await tap('#storyB'); await p.waitForTimeout(400);
-        await p.screenshot({ path: `shots/map-${name}.png` });
-        await p.evaluate(i => GXC.play(i), id); await p.waitForTimeout(300); await p.locator('.gxc button:visible').filter({ hasText: /skip|start|fight/i }).first().waitFor({ timeout: 5000 }).catch(() => {});
-        for (let k = 0; k < 6; k++) { const s = p.locator('.gxc button:visible').filter({ hasText: /skip|start|play|begin|continue|let|fight/i }).first(); if (!(await s.count())) break; touch ? await s.tap() : await s.click(); await p.waitForTimeout(300); if (await p.evaluate(() => !!(window.G && UI.mode === 'camp' && document.querySelector('.gxc') == null || (window.G && UI.mode === 'camp' && G.seats[0].done === 0 && !document.querySelector('.gxc:not([hidden])'))))) break; }
-        await p.waitForFunction(() => UI.mode === 'camp' && G && !G.over, null, { timeout: 10000 });
-        await p.screenshot({ path: `shots/story-${id}-${name}.png` });
-        for (let t = 0; t < 20; t++) await humanTurn(p, tap, true);
-        await p.waitForSelector('#campCont', { timeout: 30000 }); await tap('#campCont'); await p.waitForTimeout(600);
-        await p.screenshot({ path: `shots/story-${id}-res-${name}.png` });
-        const pr = await p.evaluate(i => JSON.stringify(GXC.progress().ch[i] || {}), id);
-        log(name, 'PASS story', id, 'score', await p.evaluate(() => G.res[0].total), pr);
-        for (let k = 0; k < 4; k++) { const s = p.locator('.gxc button:visible').filter({ hasText: /continue|map|skip|back|ok/i }).first(); if (!(await s.count())) break; touch ? await s.tap() : await s.click(); await p.waitForTimeout(300); }
-      }
     } catch (e) { fails++; log(name, 'FAIL', e.message.split('\n')[0]); await p.screenshot({ path: `shots/fail-${name}.png` }); }
     log(name, 'errors', errs.length, errs.slice(0, 3).join(' | ')); if (errs.length) fails++;
     await ctx.close();

@@ -233,8 +233,11 @@ function gameAct(ds,side){if(!G)return null;
     let r=null;for(const id of ids)r=performMove({act:'dial',ship:id,m:ds.dials[id]},side);return r}
   return null}
 const ICON_PAUSE='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>',ICON_PLAY='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>';
-function toggleMenu(open){const m=$('more'),b=document.querySelector('[data-a="menu"]');if(!m)return;const on=open!=null?open:!m.classList.contains('open');m.classList.toggle('open',on);if(b)b.setAttribute('aria-expanded',String(on))}
-document.addEventListener('click',e=>{const m=$('more');if(m&&m.classList.contains('open')&&!e.target.closest('[data-a="menu"]')&&(!e.target.closest('#more')||e.target.closest('button')))setTimeout(()=>toggleMenu(false),0)},true);
+function toggleMenu(open){const m=$('more'),b=document.querySelector('[data-a="menu"]');if(!m)return;const on=open!=null?open:!m.classList.contains('open');m.classList.toggle('open',on);m.classList.remove('set');
+  if(!m.querySelector('.gx-menu')){const bk=document.createElement('button');bk.type='button';bk.className='btn gx-set-back';bk.textContent='Back to the menu';bk.addEventListener('click',()=>m.classList.remove('set'));
+    m.prepend(GX.menuList([['How to play','rules'],['Battle log',()=>GX.show('d-log')],['New game','new']],()=>m.classList.add('set'),()=>toggleMenu(false)),bk)}
+  if(b)b.setAttribute('aria-expanded',String(on))}
+document.addEventListener('click',e=>{const m=$('more');if(m&&m.classList.contains('open')&&!e.target.closest('[data-a="menu"]')&&(!e.target.closest('#more')||e.target.closest('button:not([data-gx-page],.gx-set-back,[data-gxh],[data-a=snd],[data-a=mus],[data-a=speed],[data-a=pause],[data-a=gfx])')))setTimeout(()=>toggleMenu(false),0)},true);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-act],[data-dial],[data-sel],[data-start],[data-mode],[data-size],[data-lvl],[data-exk],[data-ship]');if(!t)return;const ds=t.dataset;if(t.disabled)return;if(typeof tutOn==='function'&&tutOn()&&!tutGate({what:'ui',act:ds.act,k:ds.k,a:ds.a,w:ds.w,a2:ds.a2}))return;sfx('click');
   if(ds.mode){UI.mode=ds.mode;render();return}if(ds.size){UI.size=ds.size;saveSetup();render();return}if(ds.lvl){UI.lvl=ds.lvl;saveSetup();render();return}
   if(ds.exk){UI.ex[ds.exk]=!UI.ex[ds.exk];saveSetup();render();return}

@@ -62,6 +62,7 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 20:55 | nebula-aces rules (laptop) | "Rules are unreadable and misaligned, use the crush kings menu style so it is more readable and easy to follow with nav buttons to jump" | one rules book for all games (shell/gx-rules.js): contents, one short page at a time, pictures, Next |
 | 22 Dec 20:42 | all games | "update the playbook on the mistakes (eyes jump around is restrictive)" | M24, M25, 4.4c, gate D |
 | 22 Dec 20:42 | emberclimb | "Tavern look, yes" | tavern table is the look of the game; ?look=old only until the old styles are deleted |
 | 22 Dec 20:35 | perch-and-plume (comic look) | "looks better but the gameplay and tutorials are bad, are very difficult to follow. It is not going like a real board game, it is very badly placed" | a new look is not a new table: order, turn flow and lesson are their own task, done and played BEFORE the look |
