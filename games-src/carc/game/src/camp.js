@@ -52,8 +52,19 @@ function campMigrate(){try{const K='gns-campaign-rampart',raw=localStorage.getIt
 
 function campInit(){if(typeof GXC==='undefined'||typeof window==='undefined'||!window.CAMPAIGN)return;
   campMigrate();
+  // the story stage (shell/gx-story.js, CAMPAIGN.md 6): only when the kit and the words are there
+  let storyHooks={};
+  if(typeof GXStory!=='undefined'&&window.JSTORY){
+    GXStory.init({story:window.JSTORY,theme:'vm-stage',
+      figures:name=>{const id=name==='you'?'garnet':name;return CAMP_W[id]?{src:'media/fig-'+id+'.webp',box:[CAMP_W[id],400],hand:[CAMP_W[id]*.84,215],size:window.innerWidth<600?.88:1.12}:undefined},
+      things:name=>RV_STAGE.prop[name]?{svg:RV_STAGE.prop[name]}:undefined,
+      backdrops:name=>{if(!RV_STAGE.back[name])return undefined;const W=Math.round(600*Math.max(.62,Math.min(2.6,innerWidth/(innerHeight*.74))));return {box:[W,600],svg:RV_STAGE.back[name](W)}},
+      colours:{you:'#8e2f22',tamsin:'#4f6a34',hob:'#8a5f1f',isolde:'#7a4672',baron:'#33303c',wren:'#7a5230',mabry:'#5d6b2a',quill:'#665079',ferro:'#2f5570',dulcie:'#8a4a2a',ostrand:'#24468a',corvin:'#2e2a30'}});
+    const story=GXStory.hooks({how:()=>{const m=campMetrics(G).margin;return m<=5?'close':m>=25?'big':''}});
+    storyHooks={beforeStop:story.beforeStop,afterStop:story.afterStop};
+  }
   GXC.init({game:'rampart',artBase:'media/',headButtons:()=>{const b=document.createElement('button');b.type='button';b.className='gxc-ib';b.textContent='Tutorial';b.setAttribute('aria-label','Replay the tutorial');b.addEventListener('click',()=>{GXC.close();tutStart()});return [b]},data:window.CAMPAIGN,startChapter:campStart,isWon:campIsWon,metrics:campMetrics,
-    journey:Object.assign({},window.VM_PLACE,campHooks),
+    journey:Object.assign({},window.VM_PLACE,campHooks,storyHooks),
     onExit:()=>{UI.camp=null;campSetFresh(-1);showStart()},scores:g=>g.pl.map(p=>p.score),
     seats:g=>g.pl.map((p,i)=>({name:p.human?'You':p.nm,me:p.human,ai:p.human?undefined:p.lv}))})}
 campInit();
