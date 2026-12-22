@@ -70,6 +70,14 @@ Things and rules: how many are in with the published number and function. A box 
 | emberclimb | The base game | 44 of 58 | 100 of 131 | 41 | 4 | 0 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
+| eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: levels, Keys and stage B | 4 of 5 | 9 of 22 | 1 | 0 | 13 | 0 | incomplete |
+| eternal-decks | Base box: stage C | 0 of 2 | 0 of 8 | 0 | 0 | 10 | 0 | not started |
+| eternal-decks | Base box: stage D | 0 of 6 | 0 of 14 | 0 | 0 | 20 | 0 | not started |
+| eternal-decks | Base box: stage E | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
+| eternal-decks | Base box: stage F | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| eternal-decks | Base box: Dusk versions of A to E | 0 of 2 | 0 of 5 | 0 | 0 | 7 | 0 | not started |
+| eternal-decks | Base box: Practice, Solo, story, titles | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
 | final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
 | final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
