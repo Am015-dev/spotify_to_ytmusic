@@ -5,6 +5,6 @@ Fixed: a continued game stayed stamp-size on the laptop; on the phone two "3 mor
 Fixed: on the laptop up to eight circles hid the new tile, it is now held up larger; the lesson list lies in the middle of a full table; the picture on the "Chapter won" page was missing; orange corners behind the story buttons; the end count names banners.
 Rival, 80 games each: random play against Normal wins 0 %, always the hint 48 %. Easy was asleep (random won 35 %), now 9 %; a half-good beginner still beats it 86 % (60 games).
 Left: the story map is the old chapter map (3.9). The menu has 12 entries (4.10). Phone: the view still zooms in close when a follower is placed. Play asks "New here?" once on the first visit.
-Not played: lessons 3 to 7, story chapters 2 to 10. The rules were checked against the public summary in rules-notes.md, not a printed book.
+Not played: lessons 3 to 7, story chapters 2 to 10. scn tests menu, rv-board, rv-zoom and rv-buttons were red before and are red the same way. The rules were checked against the public summary in rules-notes.md, not a printed book.
 prepush-gate.sh: GATE PASS rampart-and-vine (total 0)
 build-all.py: PASS rampart-and-vine, 1/1 PASS; staged, nothing deployed

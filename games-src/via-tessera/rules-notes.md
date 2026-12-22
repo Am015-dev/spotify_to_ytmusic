@@ -97,5 +97,5 @@ and a horizontally scrolling hand.
 - Random play against Normal: 0 of 63. Easy against Normal: 14 of 54.
 - Plans (two Normal players, each leaning on its own sources): regions and houses v makers 25-19, regions v ships 19-15, makers v ships 20-35;
   average points at most 4 apart.
-- Open: with 2 players the start player wins about 6 of 10 (85 of 139, Normal). It is the published rule, so nothing was changed.
-- Open: Hard is no stronger than Normal (21 of 43).
+- With 2 players the start player wins somewhat more often (85 of 139 Normal v Normal; 199 of 354 Hard v Normal). It is the published rule, so nothing was changed; who starts is drawn by lot in every game.
+- Hard plays its two best cards on in its head for two more turns (22 Dec, evening): it beats Normal 261 of 354. Before it was no stronger (21 of 43).

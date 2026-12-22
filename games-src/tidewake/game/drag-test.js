@@ -17,7 +17,7 @@ let drags=0,fails=0,glow=0;const t0=Date.now();
 while(Date.now()-t0<180000){
   const st=await p.evaluate(()=>({over:!!G.over,me:sideToAct(),busy:UI.busy,ph:G.phase,q:!!G.q,alive:G.ships[0].alive}));
   if(st.over||!st.alive){console.log("end",JSON.stringify(st));break}
-  for(const s of ['[data-a=roll]','[data-a=sunkok]','[data-ph=dismiss]','[data-a=q]','.gxh-btn:has-text("Got it")'])if(await tapEl(s))await p.waitForTimeout(200);
+  for(const s of ['[data-a=roll]','[data-a=sunkok]','[data-ph=dismiss]','.rlmore:not([open]) summary','[data-a=q]','.gxh-btn:has-text("Got it")'])if(await tapEl(s))await p.waitForTimeout(200);
   if(st.busy||st.me!==0){await p.waitForTimeout(250);continue}
   if(st.ph==='setup'){await tapEl('[data-a=startmark]');await p.waitForTimeout(400);continue}
   // pick a tile and rotation that is legal, by tapping (tap = select/turn), then drag that tile
