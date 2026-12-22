@@ -26,8 +26,9 @@ Tests: `node logic-test.js`, `node rules-test.js`, `node table-test.js` (first g
 
 Open: the Journey still opens the shared chapter map, not a place of its own (3.9). Frame rate was measured without a graphics chip only; look at it on his phone.
 
-## Full rules in the engine (22 Dec, gate A)
-Done and tested, no screens yet: garage, weather and road signs, automated rivals, season, four full circuits. NEW-PARTS.md is the interface for the drawing. rules-notes.md has the table published / before / now / source.
-engine.js from "THE FULL RULES" down is a second turn (fullReveal to fullEnd); newGame goes there only when a new option is set. The four circuits already stand in the track menu.
-Run `node golden-test.js` after every engine change, and `node full-test.js 640 1/4` to `4/4` side by side.
-Next: wait for the new table on the branch, then wire the screens in its style, give the new content its art slots, delete the old house versions (list at the end of NEW-PARTS.md).
+## The full race and the season (22 Dec, gate A)
+Rules: engine.js from "THE FULL RULES" down (fullReveal to fullEnd), only when a new option is set; the basic race never goes there. Table published / before / now / source: rules-notes.md. Interface: NEW-PARTS.md.
+Screens: src/full.js (event sheet, garage, swap, reactions, zones and signs on the road, season). Hooks: startGame, driveResolve, playEvents, showCards, buildMap. Title: Full race, Season. The old six cards, weathers and championship are gone; two journey races (c5, c8) use the regular garage instead.
+The four long circuits borrow a land (`land` in TRACKDEFS); stands and pits look for free ground there (room() in world.js). Each deserves its own land.
+Tests: `node golden-test.js` (basic race unchanged) after every engine change; `node full-test.js 640 1/4` to `4/4` side by side; `node full-table-test.js` (a season race by real taps, both sizes).
+Open: journey races c5 and c8 not measured again with the new garage; on the Riviera a few palms stand on the road edge and a boat can pass before a sign; no pictures for events, sponsors and the rivals' card; reading a card on the phone happens when you lay it; pass-and-play with the full race not filmed.

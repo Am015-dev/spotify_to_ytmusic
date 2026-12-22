@@ -20,10 +20,10 @@ A bird-collecting engine-building card game for 1-5 players (solo against an aut
 - Final score: bird points + bonus cards + round goals + 1 per egg + 1 per cached food + 1 per tucked card. Tie: most leftover food.
 
 ## Guessed / simplified (say so to the owner)
-- Roster: 120 original birds built from 40 species types (`gen-data.py`); costs 1-3 food, points 0-9, egg limits 1-6, wing sizes,
-  nests (bowl, cavity, ground, platform, star = any). Powers are from a set of 26 types true to the design's colours, not copies of real cards.
-- Goals: 12 original goal tiles, green-side (competitive) scoring only; solo with no rival uses 1 point per item up to 5.
-- Bonus cards: 18 original ones with tiered or per-bird scoring.
+- Roster: 170 original birds: 120 built from 40 species types and 50 more, one species each (`gen-data.py`); costs 1-3 food, points 0-9, egg limits 1-6, wing sizes,
+  nests (bowl, cavity, ground, platform, star = any). Powers come from 41 kinds; every card is our own design, not a copy of a published card.
+- Goals: 8 double-sided tiles (16 goals); both goal boards (race, or 1 point per item up to 5) in the quick-game options.
+- Bonus cards: 26 original ones with tiered or per-bird scoring.
 - Rival Flock (solo), the original solo structure (F1, 20 Nov 2026): 10 action cards (+1 expert card on hard), 4 round sections each,
   one card per turn, only the current round's section counts; one card leaves after each of rounds 1-3; you always go first. Play = the
   highest tray bird that fits its bonus card (face up) or a hidden deck bird; draw = discard the whole tray, keep a hidden bird; food =
@@ -48,3 +48,23 @@ Sources (read only, nothing copied): the extracted text of the official base rul
 | scoring and tie | birds, bonus, goals, eggs, cached food, tucked cards; tie = most unused food | same |
 | row yields per column | shown only in the player-mat art (forest 1,1,2,2,3,3; grassland 2,2,3,3,4,4; wetland 1,1,2,2,3,3, bonus on the 2nd/4th/6th space) | same, from the mat as remembered; not stated in the text |
 | roster | 170 birds, 26 bonus cards; costs up to 3 food; points 0-9; egg limits 0-6 | 120 birds and 18 bonus cards (the brief's size); costs 1-3; points 0-9; egg limits 1-6; power colours brown / white / pink and their trigger timing match |
+
+## Gate A, 22 Dec 2026: published / before / now
+Our cards are our own designs. We matched the published totals and kinds of effect; no published card list was copied, and we did not compare card by card.
+| | published | ours before | ours now | source kind |
+|---|---|---|---|---|
+| bird cards | 170 | 120 | 170 | publisher page, library packing list (search summaries, 22 Dec) |
+| bonus cards | 26 | 18 | 26 | same |
+| round goals | 8 double-sided tiles, side by chance | 12 single goals, two of one family barred (our invention) | 8 double tiles, 16 goals, side by chance | rulebook summary |
+| kinds of bird power | about 50 (audit's estimate) | 26 | 41 | audit list RULES-AUDIT-B |
+| nest bonus cards | count birds with that nest, 4 and 7 points | 1 point per bird that also had an egg | 4 birds 4 points, 6 birds 7 | audit list |
+| friendlier goal board | 1 point per item | offered, but the choice was never passed to the game | works, also after Play again | rulebook summary; the limit of 5 is from the audit, not confirmed again |
+
+The 15 new kinds: move (last bird of a row), repeat a power in the row, copy the next player's power, everyone takes a die, fewest birds gain, swap a food,
+egg for 1 or 2 food, pay a food to tuck 2, turn up players + 1 cards and pick, draw 2 and discard 1 at the end of the turn, everyone lays on a nest type,
+lay on any bird, one of two foods, any 1 die, watch a rival's hunt (pink).
+
+Ours, not published: every bird's name, cost, points, nest, eggs, wings and which power it has; the names of all bonus cards; the word groups of the 4 name cards
+(colour, plant, light and weather, landscape); the point steps of the 8 added bonus cards; how the 16 goals are paired on tiles.
+Not verified: how many birds of each power colour or nest the published game has; the remaining kinds of power (about 9) are not in.
+The solo rival has no birds, food or hand: it is left out of "everyone" and "fewest" powers, removes the best card when cards are picked, and cannot be copied.

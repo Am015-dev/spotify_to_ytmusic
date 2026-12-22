@@ -131,7 +131,7 @@ function showRules() {
     god('shield', '2 points per cart or ship on the map (up to 12).') +
     god('owl', 'Maker cards only: points per house in cities of its good: brick 3, grain 3, tools 3, wine 4, cloth 5.') + '</ul>' +
     '<h3>9. Grand Governor</h3><p>Starts with the last player. Whoever makes a region produce while holding it gets 2 bonus goods, then passes it to the player before them. It also wins a tie; if its holder is not in the tie, the one it would reach next wins.</p>' +
-    '<h3>10. Players and maps</h3><p>2 players: the small map (11 regions, 25 cities) and 15 market cards. 3 to 5 players: the large map (12 regions, 30 cities) and 21, 26 or 30 cards. With 3 or 4 you may pick the small map. The start player has 5 coins, the next 6, and so on.</p><p class="small">Not certain: the tax coins of brick and wine and the goods of the five D cities on the large map are our best reading. Left out: the optional early scoring for a first game.</p></div>');
+    '<h3>10. Players and maps</h3><p>2 players: the small map (11 regions, 25 cities) and 15 market cards. 3 to 5 players: the large map (12 regions, 30 cities) and 21, 26 or 30 cards. With 3 or 4 you may pick the small map. The start player has 5 coins, the next 6, and so on.</p><p class="small">Not certain: the tax coins of brick and wine and the goods of the five D cities on the large map are our best reading. Left out: the optional early scoring for a first game, and the published expansions with other maps. Names, pictures and texts are ours.</p></div>');
 }
 function actRule(k) {
   return { arch: 'move your carts and ships as many steps as you have on the map, then build houses.',

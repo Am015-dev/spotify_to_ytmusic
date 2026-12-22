@@ -72,6 +72,7 @@ document.addEventListener('click', function (e) {
     case 'draw': if (a === 'tray') m2 = pick(function (m) { return m.t === 'tray' && m.i === i; }); if (t.id === 'deckb') m2 = pick(function (m) { return m.t === 'deck'; }); break;
     case 'bonus': if (a === 'hand') m2 = pick(function (m) { return m.yes && m.i === i; }); if (a === 'bird') m2 = pick(function (m) { return m.yes && m.h === h && m.c === c; }); break;
     case 'pwTuck': if (a === 'hand') m2 = pick(function (m) { return m.t === 'tuck' && m.i === i; }); break;
+    case 'toss': if (a === 'hand') m2 = pick(function (m) { return m.t === 'toss' && m.i === i; }); break;
     case 'pwTrade': if (a === 'bird') m2 = pick(function (m) { return m.t === 'trade' && m.h === h && m.c === c; }); break;
     case 'play2':
       if (a === 'hand' && legal.some(function (m) { return m.t === 'play' && m.i === i; })) { UI.sel = UI.sel === i ? null : i; render(); return; }
@@ -109,7 +110,7 @@ function slotWhy(id, h) {
   return 'Not enough food for this bird';
 }
 // the reason a refused tap gives, by the question that is open now
-function qWhy(Q) { var w = { die: 'Take a food die first', egg: 'Lay the egg on a lit bird', draw: 'Take a bird first', pwTuck: 'Tap a hand card', pwTrade: 'Tap a bird with an egg' }; return w[Q.h] || 'Answer the question first'; }
+function qWhy(Q) { var w = { die: 'Take a food die first', egg: 'Lay the egg on a lit bird', draw: 'Take a bird first', pwTuck: 'Tap a hand card', toss: 'Tap a hand card', pwTrade: 'Tap a bird with an egg' }; return w[Q.h] || 'Answer the question first'; }
 function eggWhy(h, c) { var st = G.pl[UI.view].board[h] && G.pl[UI.view].board[h][c]; if (!st) return 'Lay the egg on a lit bird'; return st.eggs >= B[st.id].e ? 'Nest full' : 'Lay the egg on a lit bird'; }
 // "Lay all on best": the next egg goes where Best would put it (the hint; with hints off the same quick choice the computer makes)
 function eggPick() {
@@ -175,7 +176,7 @@ function showStep(e) {   // the change this step made, copied from the real stat
   if (!UI.pre) return;
   var now = G.pl[e.seat].board, was = UI.pre.board[e.seat], s = now[e.h][e.c]; if (s) was[e.h][e.c] = PP.clone(s);
   if (e.k === 'play') was.forEach(function (r, h) { r.forEach(function (x, c) { if (x && now[h][c]) x.eggs = Math.min(x.eggs, now[h][c].eggs); }); });   // eggs paid leave the nests
-  if (e.egg > 1) UI.pre.board[e.seat] = PP.clone(now);
+  if (e.egg > 1 || e.moved) UI.pre.board[e.seat] = PP.clone(now);
   UI.pre.food[e.seat] = PP.clone(G.pl[e.seat].food); drawMat();
 }
 function lit(el) { if (el) { el.classList.remove('firing'); void el.offsetWidth; el.classList.add('firing'); } return el; }
@@ -228,6 +229,7 @@ function playFx(list, actor) {
           }).then(function () { if (die && UI.pre) { UI.pre.feeder.splice(e.die, 1); UI.pre.food[e.seat] = PP.clone(G.pl[e.seat].food); renderMid(); drawMat(); } });
         }
         case 'card': {
+          if (e.from === 'fan') { caption(who + (mine ? ' take ' : ' takes ') + B[e.id].n + '.'); return wait(aMs(mine ? 750 : STEP)); }
           var id = e.from === 'tray' && UI.pre ? UI.pre.tray[e.i] : null, src = id ? lit($('.bc[data-a="tray"][data-i="' + e.i + '"]')) : lit($('#deckb'));
           sfx('act'); caption(who + (mine ? ' take ' : ' takes ') + (id ? B[id].n + ' from the tray.' : '1 bird from the deck.'));
           return wait(mine ? 0 : aMs(500)).then(function () {
@@ -374,7 +376,7 @@ function stopTimers() { try { coachHide(); COACH.on = false; } catch (e) { } $$(
 // o: {seats:[{name,kind,lvl}], mode, seed, twist, camp, hands, cubes, rounds, tutorial}
 function startGame(o) {
   stopTimers();
-  G = PP.newGame({ seats: o.seats, seed: o.seed, twist: o.twist, hands: o.hands, cubes: o.cubes, rounds: o.rounds, tutorial: o.tutorial, goals: o.goals, first: o.first });
+  G = PP.newGame({ seats: o.seats, seed: o.seed, twist: o.twist, hands: o.hands, cubes: o.cubes, rounds: o.rounds, tutorial: o.tutorial, goals: o.goals, goalSide: o.goalSide, first: o.first });
   if (o.prep) o.prep(G);
   G.pl.forEach(function (p, i) { p.face = o.seats[i].face || (p.kind === 'human' ? 'you' : null); });
   UI.first = firstTime(); UI.mode = o.mode || 'vs'; UI.camp = o.camp || null; UI.sel = null; UI.pend = null; UI.gsDie = null; UI.view = Math.max(0, humans()[0] || 0); UI.started = Date.now();

@@ -2,19 +2,19 @@
 (function () {
   if (!window.GXS) return;
   var booted = function () { return typeof G !== 'undefined' && typeof startGame === 'function' && typeof UI !== 'undefined'; };
-  function begin(o, tab) { UI.fast = true; startGame(Object.assign({ n: 2, ai: 'normal' }, o)); UI.tab = tab || 'estate'; UI.pinTab = UI.tab; render(); }   /* phone portrait: one view at a time; each scenario opens the view it tests */
+  function begin(o) { UI.fast = true; startGame(Object.assign({ n: 2, ai: 'normal' }, o)); }
   GXS.glowSel = 'body:not(:has(#tv:not([hidden]))) .glow,#tv:not([hidden]) .acts .btn';   /* under an open card the board is covered: the card's own buttons are the live targets */
-  GXS.boardOpen = function () { if (!booted()) return; UI.fast = false; startGame({ n: 2, ai: 'normal', seed: 4 }); var gb = document.getElementById('goalB'); if (gb) gb.click(); };   /* the play screen, not the goal card lying over the score bar */
+  GXS.boardOpen = function () { if (!booted()) return; UI.fast = false; startGame({ n: 2, ai: 'normal', seed: 4 }); };
   GXS.add({
-    id: 'vb-board', name: 'Turn: take a tile', ask: 'Tap a glowing stall tile, then Take', seed: 5, when: booted,
-    setup: function () { begin({ seed: 5 }, 'market'); return new Promise(function (r) { setTimeout(r, 400); }); },
+    id: 'vb-board', name: 'Turn: take a tile', ask: 'Take a die in your hand, then touch a lit tile', seed: 5, when: booted,
+    setup: function () { begin({ seed: 5 }); return new Promise(function (r) { setTimeout(r, 400); }); },
     checks: [
       { kind: 'visible', sel: '#dicerow .die', name: 'a die' },
-      { kind: 'eq', name: 'estate built (one tab away on phone)', a: function () { return document.querySelectorAll('#es .cell').length; }, b: function () { return VB.CELLS.length; } },
+      { kind: 'eq', name: 'estate built', a: function () { return document.querySelectorAll('#es .cell').length; }, b: function () { return VB.CELLS.length; } },
       { kind: 'visible', sel: '#mk .stall', name: 'market' },
       { kind: 'eq', name: 'silver shown', a: function () { return +document.getElementById('r-silver').textContent.replace(/\D/g, ''); }, b: function () { return G.P[0].silver; } },
       { kind: 'play', name: 'take a tile', snap: function () { return G.P[0].store.length; },
-        steps: [{ sel: '#mk .glow' }, { sel: '#tv .acts .btn', after: 200 }], idle: function () { return !UI.busy; },
+        steps: [{ sel: '#die-0' }, { sel: '#mk .stall.on .tilebtn.glow', after: 200 }], idle: function () { return !UI.busy; },
         verify: function (b, a) { return a === b + 1 || 'storage ' + b + ' -> ' + a; } }
     ]
   });

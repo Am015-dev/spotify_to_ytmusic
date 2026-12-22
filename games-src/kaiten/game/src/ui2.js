@@ -102,7 +102,7 @@ function seatSig(s, tab, info, pcs, isMe, dm) {
   return [s, isMe ? 1 : 0, UI.chg ? [...UI.chg].filter(x => x.startsWith(s + '|')).join(',') : '', totalOf(s, info), info.rs.map(r => r.icons).join('/'), tab[s].map(e => e.id + ':' + e.w).join(','), pcs.join('/'), sl, lnd, dm.av, dm.shw, dm.sl, dm.pd, dm.cmp ? 1 : 0, dm.wrap ? 1 : 0, dm.tight ? 1 : 0, newsSig(s), G.phase === 'over' && (G.winners || []).indexOf(s) >= 0 && (UI.overShown || (UI.fz && UI.fz.crown)) ? 'W' : '', p.name, p.ai || '', G.phase === 'pick' && !p.picked && !UI.fz ? 'c' : '', s === viewSeat() ? 'v' + (twinReady() ? 't' + (UI.twin ? 1 : 0) : '') : '', G.phase].join('|');
 }
 function seatEl(s, tab, info, pcs, isMe, dm) {
-  const p = G.players[s], col = pcol(s), picking = G.phase === 'pick' && !p.picked && !UI.fz;
+  const p = G.players[s], col = pcol(s), picking = G.phase === 'pick' && !p.picked && !p.dummy && !UI.fz;
   const gs = groupsOf(s, tab, info), total = totalOf(s, info);
   const el = h('section.seat' + (isMe ? '.me' : '') + (picking ? '.choose' : '') + (dm.wrap ? '.wrap' : '') + (dm.tight ? '.tight' : '') + (dm.sl ? '' : '.cnt') + (dm.cmp ? '.low' : ''), { 'data-seat': s, 'aria-label': p.name + (p.ai ? ', computer' : '') + ', ' + total + ' points' });
   el.style.setProperty('--pd', dm.pd + 'px'); el.style.setProperty('--shw', dm.shw + 'px'); el.style.setProperty('--av', dm.av + 'px'); el.style.setProperty('--sl', dm.sl + 'px'); el.style.setProperty('--ctr', counterURL(s)); { const c = pcol(s).name, t = { Mina: ['red', 1], Taro: ['teal', 1], Odile: ['gold', 0], Kofi: ['purple', 1], Pip: ['green', 0] }[c]; if (t) { el.style.setProperty('--nt', 'url(media/ui-nametag-' + t[0] + '.webp)'); el.style.setProperty('--nti', t[1] ? '#fff' : '#3a1a10'); el.style.setProperty('--nto', t[1] ? 'linear-gradient(rgba(30,10,0,.45),rgba(30,10,0,.45))' : 'none'); } }
@@ -165,6 +165,7 @@ function slotEl(s, sl, cmp) {
   }
   if (UI.fz) { box.className = 'sbox'; }
   else if (G.phase === 'pick' && p.picked) { cover(); if (!cmp) wrap.appendChild(h('span.st.rd', 'ready')); }
+  else if (G.phase === 'pick' && p.dummy) { box.className = 'sbox empty'; if (!cmp) wrap.appendChild(h('span.st', G.pile.length + ' left')); }
   else if (G.phase === 'pick') { box.className = 'sbox empty' + (s === viewSeat() ? ' mine' : ''); if (!cmp && s !== viewSeat()) wrap.appendChild(h('span.st', 'picking')); box.setAttribute('aria-label', p.name + ' is choosing'); }
   else box.className = 'sbox';
   return wrap;
@@ -174,7 +175,7 @@ function beltWidth() { return boardSize().w; }
 function renderBelt() {
   const belt = $('#belt'); if (!belt) return;
   const v = viewSeat(), f = focusSeat(), np = G.np, ph = isPh();
-  const next = (f + 1) % np, prev = (f + np - 1) % np;
+  const next = KK.nextSeat(G, f), prev = KK.prevSeat(G, f);
   $('#beltTo').textContent = '◀ passes to ' + pname(next);
   $('#beltFrom').textContent = 'from ' + pname(prev) + ' ◀';
   const sl = belt.scrollLeft;
@@ -204,14 +205,14 @@ function renderBelt() {
     if (id < 0) { const key = 'b' + k, sg = 'b' + hw; const o = oldC.get(key); if (o && o.dataset.sg === sg && !enter) { frag.push(o); return; } const b = h('div.hc.back', { 'data-up': '0', 'aria-hidden': 'true' }); b.style.setProperty('--k', k); b.appendChild(backN(hw)); if (enter) b.classList.add('ent-' + enter); b.dataset.rk = key; b.dataset.sg = sg; frag.push(b); return; }
     const idx = hp && !UI.fz ? hp.hand.indexOf(id) : -1;
     const ty = tkey(id), selPos = UI.sel.indexOf(idx);
-    const g = UI.prefs.hint && can ? gainOf(v, [id]) : null, tg = g != null ? handTag(v, ty, g) : null;
-    const key = 'c' + id, sg = [id, idx, selPos, rec.indexOf(id) >= 0 ? 1 : 0, can ? 1 : 0, tg && tg.join('/'), UI.twin ? 1 : 0, hw, UI.prefs.tap2 ? 1 : 0].join('|');
+    const g = UI.prefs.hint && can && !giving() ? gainOf(v, [id]) : null, tg = g != null ? handTag(v, ty, g) : null;
+    const key = 'c' + id, sg = [id, idx, selPos, rec.indexOf(id) >= 0 ? 1 : 0, can ? 1 : 0, tg && tg.join('/'), UI.twin ? 1 : 0, serving() ? 1 : 0, giving() ? 1 : 0, hw, UI.prefs.tap2 ? 1 : 0].join('|');
     const o = oldC.get(key); if (o && o.dataset.sg === sg && !enter) { frag.push(o); return; }
     const b = h('button.hc' + (selPos >= 0 ? '.sel' : '') + (rec.indexOf(id) >= 0 ? '.rec' : '') + (can ? '' : '.locked'), { type: 'button', 'data-a': 'hcard', 'data-i': idx, 'data-id': id, 'data-owner': v, 'data-up': '1', 'aria-pressed': selPos >= 0 ? 'true' : 'false', 'aria-label': TY[ty].name + '. ' + TY[ty].ruleText + (can ? (UI.prefs.grab1 === false ? '. Tap to lift it' + (selPos >= 0 ? (UI.prefs.tap2 ? ', tap again to serve' : ', then press Serve') : '') : '. Tap to grab it') : '') });
     b.style.setProperty('--k', k);
     b.appendChild(cardNode(ty, hw)); b.appendChild(h('span.hl', ICONS[ty] ? String(ICONS[ty]) : TY[ty].l[0], h('br'), ICONS[ty] ? (ICONS[ty] === 1 ? 'Roll' : 'Rolls') : TY[ty].l[1])); if (ICONS[ty]) b.appendChild(h('span.rc', { title: 'Counts as ' + ICONS[ty] + ' in the roll race' }, String(ICONS[ty])));
     if (tg) b.appendChild(h('span.gn' + (g > 0 ? '' : '.z'), h('b', tg[0]), h('small', tg[1])));
-    if (UI.twin && selPos >= 0) b.appendChild(h('span.pn', String(selPos + 1)));
+    if ((UI.twin || serving()) && selPos >= 0) b.appendChild(h('span.pn', String(selPos + 1)));
     if (enter) b.classList.add('ent-' + enter);
     b.dataset.rk = key; b.dataset.sg = sg;
     frag.push(b);
@@ -256,6 +257,7 @@ function promptText() {
   if (v >= 0 && G.players[v].picked) return sayT('wait');
   if (v >= 0) {
     const nm = hotSeat() ? pname(v) + ': ' : '';
+    if (serving()) return (nm ? pname(v) : 'You') + (giving() ? '|Now tap one dish for the third table.' : UI.twin ? '|Tap two dishes for yourself.' : '|Tap a dish for yourself, then one for the third table.');
     if (UI.twin) return nm ? nm + (UI.sel.length ? 'Now tap a second dish' : 'Twin Sticks: tap two dishes') : sayT(UI.sel.length ? 'twin2' : 'twin');
     if (UI.sel.length && UI.prefs.grab1 === false) return nm ? nm + (UI.prefs.tap2 ? 'Tap it again to serve' : 'Press Serve to grab it') : sayT('tap2');
     return nm ? nm + 'Tap a dish to grab it' : fgOn() && canPick() ? '|' + FG.line : sayT('mine');

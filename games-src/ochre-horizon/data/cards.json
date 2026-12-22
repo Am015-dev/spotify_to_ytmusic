@@ -379,7 +379,7 @@
     "n": 3
    }
   ],
-  "text": "+3 titanium production.",
+  "text": "+3 titanium production. Worth 1 point.",
   "vp": 1
  },
  {
@@ -538,7 +538,7 @@
    }
   ],
   "vp": 1,
-  "text": "+3 plant production."
+  "text": "+3 plant production. Worth 1 point."
  },
  {
   "id": "p025",
@@ -598,7 +598,7 @@
     "n": 1
    }
   ],
-  "text": "+2 energy production. +1 credit production.",
+  "text": "+2 energy production. +1 credit production. Worth 1 point.",
   "vp": 1
  },
  {
@@ -675,7 +675,7 @@
    }
   ],
   "flavor": "Pocket sun, mind the lid.",
-  "text": "+4 energy production.",
+  "text": "+4 energy production. Worth 1 point.",
   "vp": 1
  },
  {
@@ -874,7 +874,7 @@
     "n": -1
    }
   ],
-  "text": "Raise oxygen 2 steps. -1 energy production.",
+  "text": "Raise oxygen 2 steps. -1 energy production. Costs you 1 point at the end.",
   "vp": -1
  },
  {
@@ -902,7 +902,7 @@
     "n": -1
    }
   ],
-  "text": "Place a city. +2 credit production. -1 energy production.",
+  "text": "Place a city. +2 credit production. -1 energy production. Costs you 1 point at the end.",
   "vp": -1
  },
  {
@@ -950,7 +950,7 @@
    }
   ],
   "vp": 1,
-  "text": "Place a city on Lantern Moon Port, off the map. +1 titanium production."
+  "text": "Place a city on Lantern Moon Port, off the map. +1 titanium production. Worth 1 point."
  },
  {
   "id": "p044",
@@ -1011,7 +1011,7 @@
    }
   ],
   "vp": 1,
-  "text": "Place a greenery. +1 plant production."
+  "text": "Place a greenery. +1 plant production. Worth 1 point."
  },
  {
   "id": "p046",
@@ -1088,7 +1088,7 @@
     "n": -1
    }
   ],
-  "text": "Place a city. +3 credit production. -1 energy production.",
+  "text": "Place a city. +3 credit production. -1 energy production. Costs you 1 point at the end.",
   "vp": -1
  },
  {
@@ -1118,7 +1118,7 @@
    }
   ],
   "vp": 1,
-  "text": "Place a city next to a tile of yours. +2 credit production. Gain 2 steel."
+  "text": "Place a city next to a tile of yours. +2 credit production. Gain 2 steel. Worth 1 point."
  },
  {
   "id": "p050",
@@ -1135,7 +1135,7 @@
    }
   ],
   "vp": 2,
-  "text": "Place a special tile."
+  "text": "Place a special tile. Worth 2 points."
  },
  {
   "id": "p051",
@@ -1151,7 +1151,7 @@
    }
   ],
   "vp": 2,
-  "text": "Gain 4 credits."
+  "text": "Gain 4 credits. Worth 2 points."
  },
  {
   "id": "p052",
@@ -1173,7 +1173,7 @@
    }
   ],
   "vp": 3,
-  "text": "Place a special tile. +1 credit production."
+  "text": "Place a special tile. +1 credit production. Worth 3 points."
  },
  {
   "id": "p053",
@@ -1192,7 +1192,7 @@
    }
   ],
   "vp": 2,
-  "text": "+1 credit production."
+  "text": "+1 credit production. Worth 2 points."
  },
  {
   "id": "p054",
@@ -1209,7 +1209,7 @@
   },
   "play": [],
   "vp": 2,
-  "text": "Worth 2 points at the end."
+  "text": "Worth 2 points."
  },
  {
   "id": "p055",
@@ -1228,7 +1228,7 @@
    }
   ],
   "vp": 2,
-  "text": "Gain 3 credits."
+  "text": "Gain 3 credits. Worth 2 points."
  },
  {
   "id": "p056",
@@ -1300,7 +1300,7 @@
    }
   ],
   "vp": 3,
-  "text": "Place a special tile. Gain 3 steel."
+  "text": "Place a special tile. Gain 3 steel. Worth 3 points."
  },
  {
   "id": "p059",
@@ -1324,7 +1324,7 @@
    }
   ],
   "vp": 2,
-  "text": "Place a city on the Rift City Site. +2 credit production."
+  "text": "Place a city on the Rift City Site. +2 credit production. Worth 2 points."
  },
  {
   "id": "p060",
@@ -1573,7 +1573,7 @@
     "n": 3
    }
   ],
-  "text": "+3 credit production.",
+  "text": "+3 credit production. Worth 1 point.",
   "vp": 1
  },
  {
@@ -1623,7 +1623,7 @@
     "n": 3
    }
   ],
-  "text": "Draw 3 cards.",
+  "text": "Draw 3 cards. Worth 1 point.",
   "vp": 1
  },
  {
@@ -1654,7 +1654,7 @@
     "jovian": 1
    }
   },
-  "text": "Place a city on Far-Moon Habitat, off the map. +2 credit production."
+  "text": "Place a city on Far-Moon Habitat, off the map. +2 credit production. Worth 1 point."
  },
  {
   "id": "p075",
@@ -1708,7 +1708,7 @@
    }
   },
   "vp": 1,
-  "text": "+3 energy production."
+  "text": "+3 energy production. Worth 1 point."
  },
  {
   "id": "p077",
@@ -1727,7 +1727,7 @@
    }
   ],
   "vp": 1,
-  "text": "+3 credit production."
+  "text": "+3 credit production. Worth 1 point."
  },
  {
   "id": "p078",
@@ -1801,7 +1801,7 @@
    }
   ],
   "vp": 2,
-  "text": "+2 energy production."
+  "text": "+2 energy production. Worth 2 points."
  },
  {
   "id": "p081",
@@ -1896,7 +1896,7 @@
   ],
   "vp": 1,
   "flavor": "Rust turns to green.",
-  "text": "+1 plant production."
+  "text": "+1 plant production. Worth 1 point."
  },
  {
   "id": "p085",
@@ -1925,7 +1925,7 @@
     "min": -20
    }
   },
-  "text": "+1 plant production. Gain 3 plants."
+  "text": "+1 plant production. Gain 3 plants. Worth 1 point."
  },
  {
   "id": "p086",
@@ -1953,7 +1953,7 @@
    }
   ],
   "vp": 1,
-  "text": "+2 credit production. +1 plant production."
+  "text": "+2 credit production. +1 plant production. Worth 1 point."
  },
  {
   "id": "p087",
@@ -1982,7 +1982,7 @@
    }
   ],
   "vp": 2,
-  "text": "+2 plant production. +2 credit production."
+  "text": "+2 plant production. +2 credit production. Worth 2 points."
  },
  {
   "id": "p088",
@@ -2003,7 +2003,7 @@
    }
   ],
   "vp": 1,
-  "text": "+2 plant production."
+  "text": "+2 plant production. Worth 1 point."
  },
  {
   "id": "p089",
@@ -2029,7 +2029,7 @@
    }
   ],
   "vp": 1,
-  "text": "+1 plant production. +1 heat production."
+  "text": "+1 plant production. +1 heat production. Worth 1 point."
  },
  {
   "id": "p090",
@@ -2052,7 +2052,7 @@
    }
   ],
   "vp": 1,
-  "text": "+2 credit production."
+  "text": "+2 credit production. Worth 1 point."
  },
  {
   "id": "p091",
@@ -2075,7 +2075,7 @@
    }
   ],
   "vp": 1,
-  "text": "+1 plant production."
+  "text": "+1 plant production. Worth 1 point."
  },
  {
   "id": "p092",
@@ -2099,7 +2099,7 @@
   ],
   "vp": 2,
   "flavor": "They like it sparse.",
-  "text": "+2 credit production."
+  "text": "+2 credit production. Worth 2 points."
  },
  {
   "id": "p093",
@@ -2125,7 +2125,7 @@
    }
   ],
   "vp": 1,
-  "text": "+1 plant production. Gain 2 plants."
+  "text": "+1 plant production. Gain 2 plants. Worth 1 point."
  },
  {
   "id": "p094",
@@ -2146,7 +2146,7 @@
    }
   ],
   "flavor": "Pay later, laugh now.",
-  "text": "-2 credit production. Gain 22 credits.",
+  "text": "-2 credit production. Gain 22 credits. Costs you 1 point at the end.",
   "vp": -1
  },
  {
@@ -2200,7 +2200,7 @@
    }
   ],
   "vp": 1,
-  "text": "Place a special tile. +2 energy production. +1 steel production."
+  "text": "Place a special tile. +2 energy production. +1 steel production. Worth 1 point."
  },
  {
   "id": "p097",
@@ -2932,7 +2932,7 @@
     "science": 1
    }
   },
-  "text": "Add 1 science to this card. Action: take 1 science from here to draw 1 card."
+  "text": "Add 1 science to this card. Action: take 1 science from here to draw 1 card. Worth 1 point."
  },
  {
   "id": "p117",
@@ -3022,7 +3022,7 @@
     "tag": "space"
    }
   ],
-  "text": "Your space cards cost 2 less.",
+  "text": "Your space cards cost 2 less. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3059,7 +3059,7 @@
     "tag": "science"
    }
   ],
-  "text": "Your science cards cost 2 less.",
+  "text": "Your science cards cost 2 less. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3112,7 +3112,7 @@
     "n": 1
    }
   ],
-  "text": "Your titanium is worth 1 more.",
+  "text": "Your titanium is worth 1 more. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3148,7 +3148,7 @@
    }
   ],
   "flavor": "Minor print, major relief.",
-  "text": "Planet requirements may be 2 steps off for you.",
+  "text": "Planet requirements may be 2 steps off for you. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3166,7 +3166,7 @@
     "n": 7
    }
   ],
-  "text": "A greenery costs you 7 plants.",
+  "text": "A greenery costs you 7 plants. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3276,7 +3276,7 @@
     ]
    }
   ],
-  "text": "Each time you place a greenery: gain 2 credits.",
+  "text": "Each time you place a greenery: gain 2 credits. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3299,7 +3299,7 @@
     ]
    }
   ],
-  "text": "Each time you play a card costing 20 or more: gain 4 credits.",
+  "text": "Each time you play a card costing 20 or more: gain 4 credits. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3325,7 +3325,7 @@
    }
   ],
   "vp": 1,
-  "text": "Each time you play a jovian tag: gain 2 credits."
+  "text": "Each time you play a jovian tag: gain 2 credits. Worth 1 point."
  },
  {
   "id": "p135",
@@ -3380,7 +3380,7 @@
     ]
    }
   ],
-  "text": "Action: pay 2 energy to gain 4 steel.",
+  "text": "Action: pay 2 energy to gain 4 steel. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3411,7 +3411,7 @@
     ]
    }
   ],
-  "text": "Action: pay 4 heat to gain 6 credits.",
+  "text": "Action: pay 4 heat to gain 6 credits. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3506,7 +3506,7 @@
     "science": 2
    }
   },
-  "text": "Action: pay 3 energy to raise the temperature 1 step.",
+  "text": "Action: pay 3 energy to raise the temperature 1 step. Worth 1 point.",
   "vp": 1
  },
  {
@@ -3541,7 +3541,7 @@
     "science": 2
    }
   },
-  "text": "Action: pay 4 energy to place an ocean."
+  "text": "Action: pay 4 energy to place an ocean. Worth 1 point."
  },
  {
   "id": "p142",
@@ -3612,7 +3612,7 @@
    }
   ],
   "vp": 1,
-  "text": "Place a special tile with no tile next to it. Action: gain 2 credits."
+  "text": "Place a special tile with no tile next to it. Action: gain 2 credits. Worth 1 point."
  },
  {
   "id": "p144",
@@ -3643,7 +3643,7 @@
    }
   ],
   "vp": 1,
-  "text": "Action: gain 2 credits and gain 1 plant."
+  "text": "Action: gain 2 credits and gain 1 plant. Worth 1 point."
  },
  {
   "id": "p145",
@@ -3738,7 +3738,7 @@
     "n": 1
    }
   ],
-  "text": "Place an ocean.",
+  "text": "Place an ocean. Costs you 1 point at the end.",
   "vp": -1
  },
  {
@@ -3888,7 +3888,7 @@
    }
   ],
   "vp": 1,
-  "text": "Place 2 oceans. One player you choose loses 1 credit production."
+  "text": "Place 2 oceans. One player you choose loses 1 credit production. Worth 1 point."
  },
  {
   "id": "p157",
@@ -3981,7 +3981,7 @@
     "n": 1
    }
   ],
-  "text": "One player you choose loses 3 steel production. One player you choose loses 1 titanium production.",
+  "text": "One player you choose loses 3 steel production. One player you choose loses 1 titanium production. Costs you 1 point at the end.",
   "vp": -1
  },
  {
@@ -4054,7 +4054,7 @@
     "n": 3
    }
   ],
-  "text": "Draw 3 cards.",
+  "text": "Draw 3 cards. Worth 1 point.",
   "vp": 1
  },
  {
@@ -4076,7 +4076,7 @@
    }
   ],
   "vp": 1,
-  "text": "Place an ocean. Raise the temperature 1 step."
+  "text": "Place an ocean. Raise the temperature 1 step. Worth 1 point."
  },
  {
   "id": "p166",
@@ -4286,7 +4286,7 @@
    }
   ],
   "vp": 1,
-  "text": "Raise the temperature 2 steps. Gain 2 titanium."
+  "text": "Raise the temperature 2 steps. Gain 2 titanium. Worth 1 point."
  },
  {
   "id": "p175",
@@ -4304,7 +4304,7 @@
    }
   ],
   "vp": 1,
-  "text": "Gain 10 credits."
+  "text": "Gain 10 credits. Worth 1 point."
  },
  {
   "id": "p176",
@@ -4486,7 +4486,7 @@
    }
   ],
   "vp": 1,
-  "text": "Gain 1 steel."
+  "text": "Gain 1 steel. Worth 1 point."
  },
  {
   "id": "p185",
@@ -4634,7 +4634,7 @@
    }
   ],
   "vp": 1,
-  "text": "Gain 2 energy."
+  "text": "Gain 2 energy. Worth 1 point."
  },
  {
   "id": "p192",
@@ -4674,7 +4674,7 @@
    }
   ],
   "vp": 1,
-  "text": "Gain 2 credits."
+  "text": "Gain 2 credits. Worth 1 point."
  },
  {
   "id": "p194",
@@ -4798,7 +4798,7 @@
   ],
   "vp": 1,
   "flavor": "Someone stacked these for luck.",
-  "text": "Gain 1 steel."
+  "text": "Gain 1 steel. Worth 1 point."
  },
  {
   "id": "p199",
@@ -4859,7 +4859,7 @@
    }
   ],
   "vp": 1,
-  "text": "Gain 1 steel."
+  "text": "Gain 1 steel. Worth 1 point."
  },
  {
   "id": "p202",
@@ -4983,7 +4983,7 @@
    }
   ],
   "vp": 1,
-  "text": "Gain 2 credits."
+  "text": "Gain 2 credits. Worth 1 point."
  },
  {
   "id": "p207",
@@ -5001,7 +5001,7 @@
    }
   ],
   "vp": 1,
-  "text": "Gain 2 credits."
+  "text": "Gain 2 credits. Worth 1 point."
  },
  {
   "id": "p208",
