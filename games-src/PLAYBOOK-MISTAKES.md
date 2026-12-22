@@ -219,11 +219,11 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
 | stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
 | kaiten-kitchen | 5 8 6 8 7 8 | 5 8 6 8 6 5 | lesson is 27 forced taps: staged first game in work |
-| tidewake | 6 7 8 7 7 7 | - | owner: look rejected; look + journey in work |
+| tidewake | 6 7 8 8 8 8 | 6 7 8 8 8 8 | new look and journey; owner's retest; "Safest" button plays the game, lessons: in work |
 | wildmark | 6 8 8 8 8 7 | 6 8 8 8 8 8 | matches Meadowfold; tray tiles shrink late on the phone: in work |
 | wickdeep | 5 7 6 7 8 7 | 5 7 6 7 8 7 | first room is six taps without a decision: in work |
 | wildhaven | 7 6 7 5 6 7 | 7 6 6 5 6 6 | round 2 |
-| doorkick-dungeon | 5 7 4 7 7 6 | 5 7 4 8 7 5 | round 2 |
+| doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | five expansions in; portal texts, cut powers: in work |
 | emberclimb | 4 7 7 7 7 7 | 4 7 7 7 6 6 | round 2 |
 | nebula-aces | 6 6 5 5 6 6 | 6 6 5 5 6 5 | ships cannot be seen, camera moves by itself: in work |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
@@ -236,7 +236,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | shipwreck-isle | 6 7 6 7 6 5 | 6 7 6 7 7 7 | owner NO (22 Dec); scores are of the build before the redesign in work |
 | vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
 | final-approach | 5 7 7 7 7 5 | 5 7 7 8 7 5 | lessons and full flight in work |
-| lantern-dive | 5 6 5 6 6 6 | - | takes over deep-signal's table and lesson |
+| lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:
