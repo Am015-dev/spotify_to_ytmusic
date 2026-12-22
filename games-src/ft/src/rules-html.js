@@ -49,12 +49,12 @@ const RULES_HTML=`<div class="rules">
 <li>Advisor ties give no +10. You may sell several sets in one turn. At the end, goods score as your best sets.</li>
 <li>Goods and djinns refill only after everyone has played. A djinn power works once per turn, from the turn you get it.</li>
 <li>Equal final scores share the win.</li>
-<li>Different from the printed game: everyone’s coins are open, and the Wonder Cities whim cards are left out.</li></ul>
+<li>Different from the printed game: everyone’s coins are open, a bidder who can pay for no free place takes the cheapest one and pays what is left, and the Wonder Cities whim cards are left out. In the journey some stops change the start (extra coins, fewer camels); each stop says so.</li></ul>
 <h3>Learn more: the expansions</h3>
 <ul><li><b>The Crafters</b>: 6×6 board. 3 Workshops (pay 1 Crafter or 2 Mystics for an item), 2 Spice Exchanges (4 coins for any face-up good), 1 Ravine nobody may cross, 2 mountains beside each Workshop. Your tent claims a tile: it scores the tile plus 1 per red tile around it. Precious items score 5, 7 or 9; magic items are one-shot powers.</li>
 <li><b>Wonder Cities</b>: 6×6 board (6×7 with the Crafters). 5 Wonder Cities: holding 1 to 5 scores 5, 20, 45, 80 or 125 on top of the tiles. Palms and palaces beside the Great Lake score double.</li>
 <li><b>Cutpurses</b>: one face-up cutpurse; hire it at a Shrine like a djinn. When you later take its colour, every rival gives something up and you keep the best.</li>
-<li><b>Djinns</b>: 22 in the base game, 3 promos, 2 with the Crafters, 1 with the Cutpurses (28 in all). Each card says its points and power: see Djinns in the top bar.</li></ul>
+<li><b>Djinns</b>: 22 in the base game, 3 promos, 2 with the Crafters, 1 with the Cutpurses (28 in all). Each card says its points and power: see Menu, Cards and pieces.</li></ul>
 <h3>Expansions (switch them on at the start)</h3>
 <ul>
 <li><b>The Crafters</b>: adds purple Crafters, Workshops, Spice Exchanges, a Ravine and a tent each. The player with the most Crafters scores 3 for each, everyone else 2. Precious items score points; magic items are one-shot powers.</li>
@@ -62,7 +62,7 @@ const RULES_HTML=`<div class="rules">
 <li><b>Cutpurses</b>: hire a cutpurse at a Shrine; it later makes rivals give something up.</li>
 <li><b>Promo djinns</b>: three extra djinns join the deck.</li>
 </ul>
-<p class="muted small">Tip: tap the glowing tiles. The status line says what the game needs.</p>
+<p class="muted small">Tip: touch anything on the table to read what it is.</p>
 <h3>Credits</h3>
 <section class="credits-audio">
 <h4>Audio</h4>

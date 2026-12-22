@@ -1,242 +1,135 @@
-/* ---------- Table pieces (owner, 1 Dec): a calm readable tile face, big pawns in stacks, raised tokens, info card, legend. Sizes come from pieces.js (ptFit) as vars on #grid. Loaded last. ---------- */
-/* tribe glyph on every pawn, so colour is never the only cue */
-html.sk-meeple #grid .mp::before,html.sk-meeple #tinfo .mp::before,html.sk-meeple #pleg .mp::before,html.sk-meeple #chz .mp::before{display:block;content:'';position:absolute;left:50%;top:60%;width:52%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;z-index:1;background:var(--gly) center/100% 100% no-repeat;filter:drop-shadow(0 0 1px rgba(255,248,225,.9))}
-.mp[data-c=vizier]{--gly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.3' fill='%232a1608'/%3E%3Cpath d='M4.5 14.5V7l3.2 3L10 4.8l2.3 5.2 3.2-3v7.5z' fill='%23fff'/%3E%3C/svg%3E")}
-.mp[data-c=elder]{--gly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.3' fill='%232a1608'/%3E%3Cpath d='M12.5 4.2a6 6 0 1 0 3.4 10.2 5 5 0 1 1-3.4-10.2z' fill='%23fff'/%3E%3C/svg%3E")}
-.mp[data-c=merchant]{--gly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.3' fill='%232a1608'/%3E%3Cpath d='M10 3.6l5.6 6.4-5.6 6.4-5.6-6.4z' fill='%23fff'/%3E%3C/svg%3E")}
-.mp[data-c=builder]{--gly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.3' fill='%232a1608'/%3E%3Cpath d='M5.2 5.2h9.6v9.6H5.2z' fill='%23fff'/%3E%3C/svg%3E")}
-.mp[data-c=assassin]{--gly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.3' fill='%232a1608'/%3E%3Cpath d='M10 2.8l1.9 8.4h-1v2.4h2.2v1.5h-2.2v2.3H9.1v-2.3H6.9v-1.5h2.2v-2.4h-1z' fill='%23fff'/%3E%3C/svg%3E")}
-.mp[data-c=artisan]{--gly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.3' fill='%232a1608'/%3E%3Cpath d='M10 3.4l1.9 4.4 4.7.4-3.6 3.1 1.1 4.6L10 13.4l-4.1 2.5L7 11.3 3.4 8.2l4.7-.4z' fill='%23fff'/%3E%3C/svg%3E")}
-
-/* ---------- tile face ---------- */
-html body #bd #grid .tile{border-radius:10px;overflow:visible;transition:transform .14s ease-out,box-shadow .14s ease-out;
-  box-shadow:inset 0 0 0 999px rgba(246,236,214,.48),0 2px 3px rgba(30,15,5,.45)}
-html body #bd #grid .tile.blue{box-shadow:inset 0 0 0 999px rgba(232,240,246,.36),0 2px 3px rgba(30,15,5,.45)}
-html body #bd #grid .tile .ti,html body #bd #grid .tile .tc{display:none!important}
-html.sk-pl body #bd #grid .tile:not(.blk)::before{display:none}
-/* value: solid disc, top right */
-html body #bd #grid .tile .tv{position:absolute!important;top:3px!important;right:3px!important;bottom:auto!important;left:auto!important;box-sizing:border-box;min-width:var(--tvs)!important;width:auto;height:var(--tvs)!important;padding:0 3px!important;
-  border-radius:calc(var(--tvs)/2)!important;border:2px solid #e2b84a!important;background:#2a1500!important;color:#fff3c8!important;font:900 var(--tvf)/calc(var(--tvs) - 4px) var(--ff-b,system-ui)!important;font-size:var(--tvf)!important;line-height:calc(var(--tvs) - 4px)!important;
-  letter-spacing:0!important;text-align:center;text-shadow:none!important;z-index:6;box-shadow:0 1px 2px rgba(0,0,0,.5)}
-html body #bd #grid .tile .tv::before{display:none!important}
-/* name: a solid plate along the bottom */
-html body #bd #grid .tile .tn{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;margin:0!important;height:var(--tnh);box-sizing:border-box;padding:0 4px!important;
-  border-radius:0 0 9px 9px!important;background:rgba(255,248,230,.97)!important;box-shadow:none!important;color:#2a1608!important;font:800 var(--tnf)/var(--tnh) var(--ff-b,system-ui)!important;font-size:var(--tnf)!important;line-height:var(--tnh)!important;
-  letter-spacing:0!important;text-align:center!important;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis!important;max-width:none!important;z-index:5}
-html body #bd #grid .tile.blue .tn{background:rgba(238,245,250,.97)!important}
-/* people: stacks in the middle band */
-html body #bd #grid .tile .ms{position:absolute!important;left:2px!important;right:2px!important;top:var(--mst,var(--tth))!important;bottom:var(--tnh)!important;padding:0 0 1px!important;margin:0;display:flex!important;flex-wrap:wrap;justify-content:center!important;align-content:center!important;align-items:flex-end;gap:2px 7px!important;overflow:visible!important;z-index:4}
-html body #bd #grid .tile .ms .mg{position:relative;display:inline-flex!important;align-items:flex-end;height:auto!important;padding:0 2px 0 0!important;gap:0!important;background:none!important;box-shadow:none!important;border-radius:0}
-html body #bd #grid .tile .ms .mp{--ms:var(--pms)!important;--k:1!important;filter:drop-shadow(0 1.5px 1px rgba(25,12,4,.8))!important}
-html body #bd #grid .tile .ms .mg .mp+.mp{margin-left:calc(var(--pms) * -.62)}
-html body #bd #grid .tile.pt-t1 .ms .mp{--ms:calc(var(--pms) * .9)!important}
-html body #bd #grid .tile.pt-t2 .ms .mp{--ms:calc(var(--pms) * .76)!important}
-html body #bd #grid .tile.pt-t3 .ms .mp{--ms:calc(var(--pms) * .64)!important}html body #bd #grid .tile.pt-t4 .ms .mp{--ms:calc(var(--pms) * .54)!important}html body #bd #grid .tile.pt-t5 .ms .mp{--ms:calc(var(--pms) * .44)!important}html body #bd #grid .tile.pt-t5 .ms .mg b{margin-left:-6px}
-/* crowded tiles: the ×N badge takes its own room beside its stack (in flow), so it never covers the next tribe's pawn */
-html body #bd #grid .tile[class*=pt-t] .ms .mg b{position:relative!important;right:auto!important;bottom:auto!important;margin-left:calc(var(--pms) * -.1);align-self:flex-end}
-html body #bd #grid .tile[class*=pt-t] .ms{column-gap:3px!important;flex-wrap:nowrap!important;align-content:flex-end!important}   /* one row (its width is measured by ptFit); small pawns sit down on the name plate, clear of the value disc */
-html body #bd #grid .tile .ms .mg b{position:absolute!important;right:-10px!important;bottom:-1px!important;top:auto!important;left:auto!important;min-width:calc(var(--pbf) + 7px);height:calc(var(--pbf) + 6px);box-sizing:border-box;padding:0 3px!important;border-radius:99px;
-  background:#2a1608!important;border:1.5px solid #fff3d0!important;color:#fff!important;font:900 var(--pbf)/calc(var(--pbf) + 3px) var(--ff-b,system-ui)!important;font-size:var(--pbf)!important;letter-spacing:0!important;text-align:center;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.5)}
-html body #bd #grid .tile .ms>.mp.h{margin:0 1px;transform:translateY(-3px)}
-/* claimed: owner frame + a big camel token top left */
-html body #bd #grid .tile.owned{box-shadow:inset 0 0 0 4px var(--oc),inset 0 0 0 999px rgba(246,236,214,.48),0 2px 3px rgba(30,15,5,.45)}
-html body #bd #grid .tile .ob{position:absolute!important;left:3px!important;top:3px!important;right:auto!important;bottom:auto!important;width:var(--cam)!important;height:var(--cam)!important;padding:0!important;margin:0;display:grid!important;place-items:center;
-  border-radius:50%;background:#fff8e6!important;box-shadow:0 0 0 3px var(--pc),0 2px 3px rgba(0,0,0,.55)!important;font-size:0!important;color:transparent!important;line-height:0!important;z-index:6;overflow:hidden}
-html body #bd #grid .tile .ob .bm{width:100%!important;height:100%!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:0}
-html body #bd #grid .tile .ob .pic{width:82%;height:82%;object-fit:contain}
-/* palms and palaces: raised round tokens beside the camel, with their points */
-html body #bd #grid .tile .bms{position:absolute!important;top:3px!important;bottom:auto!important;left:3px!important;right:auto!important;display:flex!important;gap:3px!important;justify-content:flex-start!important;z-index:7}
-html body #bd #grid .tile.owned .bms{left:calc(var(--cam) + 9px)!important}
-html body #bd #grid .tile .bms .bm{width:var(--tok)!important;height:var(--tok)!important;border:2px solid #fff3d0!important;background:radial-gradient(circle at 35% 30%,#fffaf0,#e9d3a6)!important;box-shadow:0 2px 0 #7a5420,0 3px 4px rgba(0,0,0,.5)!important;font-size:0}
-html body #bd #grid .tile .bms .bm .pic{width:84%;height:84%;object-fit:contain}
-html body #bd #grid .tile .bms .bm::after{position:absolute;right:-6px;bottom:-5px;padding:0 2px;border-radius:6px;background:#1f6a2a;color:#fff;font:900 var(--tkf,13px)/1.1 var(--ff-b,system-ui);box-shadow:0 1px 2px rgba(0,0,0,.5)}
-html body #bd #grid .tile .bms .bm.palm::after{content:'+3'}html body #bd #grid .tile .bms .bm.pal::after{content:'+5'}
-html body #bd #grid .tile .bms .bm small{display:none}
-/* hint route number: top centre, so it never hides the camel or the value */
-html body #bd #grid .tile .f3num{left:50%!important;top:2px!important;transform:translateX(-50%)}
-/* states: legal now = glowing ring; lifted = raised with a shadow; impassable = hatched */
-@keyframes ptGlow{0%,100%{box-shadow:inset 0 0 0 999px rgba(255,250,232,.22),0 0 0 3px #ffd34d,0 0 9px 3px rgba(255,200,60,.8)}50%{box-shadow:inset 0 0 0 999px rgba(255,250,232,.22),0 0 0 3px #fff1a8,0 0 16px 6px rgba(255,200,60,.95)}}
-html body #bd #grid .tile.glow{outline:0!important;animation:ptGlow 1.3s ease-in-out infinite!important;z-index:3;cursor:pointer}
-html body #bd #grid .tile.cur{transform:translateY(-5px) scale(1.04);z-index:5;box-shadow:inset 0 0 0 999px rgba(255,250,232,.2),0 0 0 3px #fff,0 10px 14px rgba(20,8,0,.55)!important}
-html body #bd #grid .tile.blk{box-shadow:inset 0 0 0 999px rgba(60,40,25,.25)}
-html.sk-pl body #bd #grid .tile.blk::before,html body #bd #grid .tile.blk::before{content:'';display:block;position:absolute;inset:0;width:auto;height:auto;border-radius:10px;z-index:1;background:repeating-linear-gradient(45deg,rgba(40,20,5,.45) 0 5px,transparent 5px 11px)!important;filter:none}
-@media (hover:hover){html body #bd #grid .tile:not(.blk):hover{transform:translateY(-2px);z-index:4}}
-@media (prefers-reduced-motion:reduce){html body #bd #grid .tile{transition:none}html body #bd #grid .tile.glow{animation:none!important;box-shadow:0 0 0 3px #ffd34d,0 0 10px 3px rgba(255,200,60,.85)}html body #bd #grid .tile.cur,html body #bd #grid .tile:hover{transform:none}}
-
-/* ---------- info card and legend ---------- */
-#tinfo{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(20,10,4,.55);padding:16px}
-.ti-card,.pl-card{position:relative;box-sizing:border-box;width:min(380px,100%);max-height:calc(100% - 8px);overflow:auto;background:#fff8ea;color:#2a1608;border-radius:14px;border:2px solid #b8862f;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:0 16px 14px;font:500 15px/1.35 var(--ff-b,system-ui)}
-.ti-art{height:120px;margin:0 -16px;border-radius:12px 12px 0 0;background:#d9c49a center/cover no-repeat;position:relative}
-.ti-v{position:absolute;right:12px;bottom:-18px;min-width:40px;height:40px;border-radius:20px;background:#2a1500;border:3px solid #e2b84a;color:#fff3c8;font:900 20px/34px var(--ff-b,system-ui);text-align:center}
-.ti-card h3,.pl-card h3{margin:14px 0 6px;font:800 21px/1.2 var(--ff-h,inherit);color:#2a1608}
-.ti-card h4{margin:10px 0 4px;font:800 14px/1.2 var(--ff-b,system-ui);text-transform:uppercase;letter-spacing:.04em;color:#7a4a14}
-.ti-card p{margin:4px 0}.ti-now{font-weight:800;color:#1f6a2a}
-.ti-x,.pl-x{position:absolute;right:8px;top:8px;z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:#fff8ea;color:#2a1608;font:700 26px/44px system-ui;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer}
-.ti-own{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.ti-cam,.pl-tok{display:inline-grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#fff8e6;box-shadow:0 0 0 3px var(--pc,#6b5a3a),0 2px 3px rgba(0,0,0,.4)}
-.ti-cam img,.pl-tok img{width:82%;height:82%;object-fit:contain}.ti-tk{width:26px;height:26px;object-fit:contain;vertical-align:-7px}
-.ti-ppl,.pl-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ti-ppl li,.pl-card li{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center}
-.ti-ppl li .mp,.pl-card li .mp,.pl-card li .pl-tok{grid-row:1/3;justify-self:center}
-.ti-ppl li b,.pl-card li b{font-weight:800;font-size:16px}.ti-ppl li span,.pl-card li span{font-size:14px;line-height:1.3;color:#4a2e14}
-#tinfo .mp.lg,#pleg .mp.lg{--ms:30px!important;--k:1}
-#pleg{position:fixed;z-index:8500;left:50%;top:calc(var(--vvt,0px) + 64px);transform:translateX(-50%);width:min(400px,calc(100vw - 24px))}
-#pleg .pl-card{width:100%;max-height:calc(100vh - 140px);padding-top:2px}.pl-tip{margin:10px 0 0;font-size:14px;font-weight:700;color:#7a4a14}
-.plegb{flex:0 0 auto;width:30px;height:30px;margin-left:8px;border-radius:15px;border:2px solid #b8862f;background:#fff8ea;color:#2a1608;font:italic 900 17px/26px Georgia,serif;cursor:pointer;vertical-align:middle;padding:0;position:relative}
-.plegb::after{content:'';position:absolute;inset:-8px}
-@media (min-width:1024px){.plegb{width:34px;height:34px;font-size:19px;line-height:30px}}
-@media (min-width:1024px){.ti-ppl li span,.pl-card li span,.ti-card p,.pl-tip{font-size:16px}.ti-card,.pl-card{width:min(420px,100%)}#pleg{width:420px}}
-
-/* ---------- PC: the board is the hero on a cloth table; players left, market right, prompt + actions under the board ---------- */
-@media (min-width:900px){
- html.land body #bd.gx-board,html.land body.jr #bd.gx-board{display:grid!important;grid-template-columns:minmax(220px,20%) minmax(0,1fr) minmax(240px,22%)!important;
-  grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto!important;column-gap:14px!important;row-gap:8px!important;padding:8px 12px 8px!important;box-sizing:border-box;
-  grid-template-areas:"seats gw mkt" "trk gw mkt" "trk2 gw mkt" "jc gw mkt" "bidt gw mkt" "mine line what" "mine acts cleg"!important}
- html.land body #bd #seats{grid-area:seats!important;display:flex!important;flex-direction:column;gap:8px;align-self:start;width:auto!important}
- html.land body #bd #seats .sch{flex:0 0 auto}
- html.land body #bd #trk{grid-area:trk!important}html.land body #bd #trk2{grid-area:trk2!important}
- html.land body #bd #jcoach{grid-area:jc!important;align-self:start}
- html.land body #bd #whatbtn{grid-area:what!important;justify-self:stretch}
- html.land body #bd #gw{grid-area:gw!important;align-self:stretch;justify-self:stretch;min-height:0;min-width:0;padding:12px;border-radius:18px;box-sizing:border-box;
-  background:radial-gradient(ellipse at 50% 40%,#7a2f22 0%,#5a2018 55%,#3a140f 100%);box-shadow:inset 0 0 0 3px #c99a4a,inset 0 0 0 7px #4a1a10,inset 0 0 40px rgba(0,0,0,.55),0 6px 18px rgba(20,8,2,.55)}
- html.land body #bd #line{grid-area:line!important;justify-self:center;align-self:center;width:auto!important;max-width:100%;font-size:18px!important;min-height:44px;display:flex!important;align-items:center;justify-content:center;gap:8px}
- html.land body #bd #acts,html.land body:not(.lesson) #bd #acts{grid-area:acts!important;grid-row:7/8!important;grid-column:2/3!important;margin-top:0!important;position:static!important;transform:none!important;inset:auto!important;justify-self:center;align-self:start;width:auto!important;max-width:100%;display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px}
- html.land body #bd #mkt{grid-area:mkt!important;align-self:start;overflow:auto;max-height:100%}
- html.land body #bd #mine{grid-area:mine!important;align-self:start;overflow:auto;max-height:100%}
- html.land.m-bid body:not(.lesson) #bd #acts{grid-row:5/6!important;grid-column:1/2!important;justify-self:stretch;align-self:start}
- html.land body #bd #cleg{grid-area:cleg!important;align-self:start}
- #pleg{left:auto;right:12px;transform:none;top:calc(var(--vvt,0px) + 64px);width:min(22vw,400px)}
-}
-/* Journey stage 1: PC opens the card once with its own close button (tap outside closes); phones only pulse the 'i' chip, so tiles are never covered */
-.plegb.pulse{animation:plegp 1.1s ease-in-out 4}@keyframes plegp{50%{box-shadow:0 0 0 7px rgba(255,200,80,.6)}}
-@media (max-width:899px){html body #bd #line{position:relative;padding-left:40px!important}html body #bd #line .plegb{position:absolute;left:6px;top:50%;margin:-15px 0 0}}
-/* ---------- feel (under 300 ms; off with reduce motion) ---------- */
-@keyframes ptThump{0%{transform:translateY(-16px) scale(1.5);opacity:.2}60%{transform:translateY(0) scale(.92);opacity:1}100%{transform:none}}
-html body #bd #grid .tile.cflash .ob{animation:ptThump .28s cubic-bezier(.3,.7,.4,1) 1 both;animation-delay:calc(var(--cf,800ms) - 800ms)}
-@keyframes ptHop{0%,100%{transform:none}45%{transform:translateY(-7px)}}
-html body #bd #grid .tile .ms.pthop{animation:ptHop .24s ease-out 1}
-@keyframes ptLift{0%{transform:translateY(0)}60%{transform:translateY(-8px)}100%{transform:translateY(-3px)}}
-html body #bd #grid .tile .ms>.mp.h{animation:ptLift .22s ease-out 1 both!important}
-@media (prefers-reduced-motion:reduce){html body #bd #grid .tile.cflash .ob,html body #bd #grid .tile .ms.pthop,html body #bd #grid .tile .ms>.mp.h{animation:none!important}}
-/* tiny tiles (the board behind the bid window on a short phone): value and people only */
-html body #bd #grid.ptmini .tile .tn{display:none!important}
-html body #bd #grid.ptmini .tile .ms{top:2px!important;bottom:2px!important;left:1px!important;right:calc(var(--tvs) - 2px)!important;gap:1px 6px!important}
-html body #bd #grid.ptmini .tile.tv2 .ms{right:calc(var(--tvs) + 10px)!important}   /* a 2-digit value badge is wider than --tvs: keep the pawns clear of it */
-html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
-/* polish1 (PC): top-right buttons are light-on-solid plates with a text label, not dark icons on the ornament */
-@media (min-width:701px){html body .gx-bar .gx-ibtn{border-image:none!important;border:2px solid #e8c27a;border-radius:10px;background:#2a1608;color:#fff6dc;flex-direction:row;gap:6px;min-height:40px;padding:2px 10px}
- html.land body .gx-bar .gx-ibtn>span{display:inline!important;font:700 14px/1 var(--gx-body,system-ui);color:#fff6dc}
- html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
- html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
-@media (min-width:1024px){html.land body .gx-bar .gx-ibtn>span{font-size:16px!important}html body .gxst-q{font-size:16px!important}}   /* PC: bar labels and Lessons >= 16 px */
-html body .gx-bar .gxst-q,html body .gxst-q.gxst-qfix{display:none!important}   /* UI-BAR 4: at most 5 bar buttons on every size; Lessons stays in Menu > Learn to play and on the start screen */
-@media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}html.skipon body #bd #line{min-height:44px;box-sizing:border-box;align-items:center}}   /* the 44 px Skip sits inside the line, not over the track below */
-/* ---------- clarity (player review, 1 Dec) ---------- */
-/* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
-html.chzon body #bd #grid .tile:not(.chzanc):not(.blk){filter:saturate(.35) brightness(.55)!important}
-html.chzon body #bd #grid .tile.chzanc{filter:none!important;opacity:1!important;z-index:6;outline:4px solid #ffd34d!important;outline-offset:-4px;box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(255,211,77,.5),0 0 24px 8px rgba(255,190,40,.85)!important;animation:chzring 1s ease-in-out infinite alternate}
-@keyframes chzring{to{box-shadow:0 0 0 3px #fff,0 0 0 12px rgba(255,211,77,.25),0 0 32px 12px rgba(255,190,40,.6)}}
-@media (prefers-reduced-motion:reduce){html.chzon body #bd #grid .tile.chzanc{animation:none}}
-/* the claim note: short, fades fast; the first one carries the ring legend on a second line */
-#cnote.two{white-space:pre;font-size:13px}@media (min-width:1024px){#cnote,#cnote.two{font-size:16px}}   /* UI-BAR 1: 16 px on wide screens */
-/* turn-order sheet after your bid: one row of small chips */
-html.bidmin:not(.land) body #bd #whead{min-height:0}
-html.bidmin:not(.land) body #bd #acts{padding:4px!important}
-html.bidmin:not(.land) body #bd .bidt,html.bidmin:not(.land) body #bd .bidt:has(> .spot:nth-child(10)){grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:3px!important}
-html.bidmin:not(.land) body #bd .bidt .spot,html.bidmin:not(.land) body #bd .bidt .sp-b{min-height:40px!important;height:40px!important}
-html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #bd .bidt .sp-b .spc{font-size:14px!important}
-.gxh-card .gxh-rx{white-space:pre-line}
-@media (min-width:1024px){html body .gxc-sc-text{font-size:21px!important;line-height:1.35!important}html body .gxc-sc-name{font-size:20px!important}}   /* PC story bubble reads at arm's length */
-html body #bd #grid .tile .mp,html body #bd #grid .tile .mg,html body #bd #grid .tile .mg b{pointer-events:none}   /* a pawn that pokes past its tile (lifted hand, crowded stack) never takes the tap meant for the tile under the finger */
-html body #bd #grid .tile.owned .ms{transform:none!important}   /* the old 6 px nudge pushed a claimed tile's people into its name plate */
-html body #bd #grid .tile[class*=pt-t] .ms{justify-content:flex-start!important}html body #bd #grid .tile.pt-t4 .ms,html body #bd #grid .tile.pt-t5 .ms{column-gap:1px!important}   /* crowded: start at the left edge so any spill is measurable (centred, it spilled out both sides) */
-/* 5 tribes on one tile cannot fit one row: two rows over the tile's whole height, real stacked pawns (as on a board) and no count chips (long-press lists the counts) */
-html body #bd #grid .tile.pt-t6 .ms{flex-wrap:wrap!important;top:2px!important;align-content:flex-end!important;row-gap:1px!important;column-gap:4px!important;justify-content:center!important}
-html body #bd #grid .tile.pt-t6 .ms .mp{--ms:calc(var(--pms) * .62)!important}html body #bd #grid .tile.pt-t6 .ms .mg .mp+.mp{display:inline-block!important;margin-left:calc(var(--pms) * -.3)!important}html body #bd #grid .tile.pt-t6 .ms .mg b{display:none!important}
-/* micro board (a sheet took most of the phone): value discs and camels shrink to the cell, pawns wait until the sheet closes */
-html body #bd #grid.ptmicro .tile .ms,html body #bd #grid.ptmicro .tile .tn,html body #bd #grid.ptmicro .tile .tk{display:none!important}
-html body #bd #grid.ptmicro .tile .tv{top:50%!important;right:50%!important;transform:translate(50%,-50%)!important}html body #bd #grid.ptmicro .tile .ob{left:1px!important;top:1px!important}
-html body #bd #grid .tile.pt-t7 .ms .mp{--ms:calc(var(--pms) * .5)!important}html body #bd #grid .tile.pt-t7 .ms>.mp.h{margin:0 -1px!important;transform:none!important}html body #bd #grid .tile.pt-t7 .ms{column-gap:2px!important;row-gap:0!important}   /* 10+ people plus your lifted hand */
-/* player mats (owner, 19 Dec: "the gamer needs to remember the tokens"): every held token as its piece + count, on every screen size */
-#seats .sch .s3.tray{display:flex!important;flex-wrap:wrap;gap:3px 4px;min-height:24px;margin-top:2px;padding:2px 3px;border-radius:7px;background:linear-gradient(#e9d6ad,#dcc293);box-shadow:inset 0 1px 3px rgba(70,40,10,.45);white-space:normal;align-items:center}
-.tray .tk{display:inline-flex;align-items:center;gap:1px;height:22px;padding:0 4px 0 1px;border-radius:6px;background:#fffaf0;box-shadow:0 1px 0 #b8955a,0 2px 3px rgba(60,30,10,.35);font:800 13px/1 var(--ff-b,system-ui);color:#2b1a10}
-.tray .tk .pic{width:20px;height:20px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(40,20,5,.5))}
-.tray .tk[data-k^="g-"]{background:#fff3d6}.tray .tk[data-k="djinn"]{background:#efe4ff}
-.tray .tk.none{background:none;box-shadow:none;font-weight:600;color:#5a3a1a;padding:0 4px}
-.tray .tk.up{animation:tkup .7s cubic-bezier(.2,1.6,.4,1)}
-@keyframes tkup{0%{transform:translateY(-14px) scale(1.5);box-shadow:0 0 0 3px #ffcf5a}100%{transform:none}}
-@media (min-width:1024px){.tray .tk{height:28px;font-size:16px}.tray .tk .pic{width:26px;height:26px}}
-#seats[data-n="4"] .tray .tk,#seats[data-n="5"] .tray .tk{padding:0 2px 0 0;gap:0}
-#seats[data-n="4"] .tray .tk .pic,#seats[data-n="5"] .tray .tk .pic{width:16px;height:16px}
-/* each player's flag stays on the tile they last played, so nobody has to remember the rival's move */
-.tile .lastmk{position:absolute;left:calc(3px + var(--o,0)*13px);bottom:3px;width:12px;height:16px;z-index:3;pointer-events:none;background:var(--pc);clip-path:polygon(0 0,100% 20%,22% 42%,22% 100%,0 100%);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px 1px rgba(0,0,0,.7))}
-@media (prefers-reduced-motion:reduce){.tray .tk.up{animation:none}}
-@media (max-width:700px){.tray .tk{height:21px;padding:0 3px 0 0;gap:0}.tray .tk .pic{width:19px;height:19px}#seats .sch .s3.tray{gap:2px 3px;min-height:23px}.tile .lastmk{width:14px;height:19px;left:calc(2px + var(--o,0)*15px)}}
-
-/* ---------- the shared supply is a tray on the table (owner, 19 Dec part 2): red felt in a brass-edged wood frame, cards in slots, piles with counts ---------- */
-html body #bd #mkt{background:radial-gradient(130% 90% at 50% 0%,#86352a 0%,#5f2119 58%,#43150f 100%)!important;border:3px solid #c99a4a;border-radius:14px;padding:8px 10px 10px;box-sizing:border-box;
-  box-shadow:inset 0 0 0 2px #4a2410,inset 0 8px 20px rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.45);gap:6px}
-html body #bd #mkt .mcap{margin:2px 2px 0;font:800 13px/1.1 var(--ff-b,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#ffe6ad;text-shadow:0 1px 1px #000}
-html body #bd #mkt .mrow,html body #bd #mkt .drow{gap:6px!important}
-/* goods: a card in its slot, art filling it, the name on a plate at the foot */
-html body #bd #mkt .mcard:not(.empty){background:var(--gi) center 30%/82% auto no-repeat,url(media/ui-goods-card.webp) center/cover no-repeat,#f6e7c4!important;border:2px solid #f3d58a!important;border-radius:8px!important;box-shadow:0 3px 6px rgba(0,0,0,.5)!important;
-  flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important;padding:0!important;overflow:hidden;transition:transform .15s ease-out}
-html body #bd #mkt .mcard:not(.empty) .mi{display:none!important}
-html body #bd #mkt .mcard:not(.empty) .mn{display:block!important;width:auto!important;flex:none!important;margin:0!important;border-radius:0!important;padding:2px 2px!important;text-align:center!important;background:rgba(255,246,220,.94)!important}
-html body #bd #mkt .mcard.empty{background:rgba(0,0,0,.28)!important;border:2px dashed rgba(255,214,140,.45)!important;border-radius:8px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)!important}
-html body #bd #mkt .mcard.sel{transform:translateY(-5px);box-shadow:0 0 0 3px #ffcf5a,0 6px 10px rgba(0,0,0,.5)!important}
-html body #bd #mkt .mcard.mtake{border-color:#7fe08a!important}
-/* draw piles: a stack of backs with the count on it */
-html body #bd #mkt .deckback{flex-direction:column;gap:3px;color:#ffe6ad;min-height:0}
-html body #bd #mkt .deckback i{box-shadow:2px 2px 0 #3a1c0c,4px 4px 0 #5a2e14,6px 6px 0 #3a1c0c,0 6px 10px rgba(0,0,0,.5);border-color:#f3d58a}
-html body #bd #mkt .deckback b::after{content:' left';font-weight:700}
-/* the palm and palace supply */
-html body #bd #mkt .msup{display:flex;gap:10px}
-html body #bd #mkt .spile{flex:1 1 0;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:10px;background:rgba(0,0,0,.25);box-shadow:inset 0 2px 5px rgba(0,0,0,.45);color:#ffe6ad;font:800 14px/1 var(--ff-b,system-ui)}
-html body #bd #mkt .spile .sst{position:relative;width:34px;height:34px;flex:none}
-html body #bd #mkt .spile .sst img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6)) drop-shadow(0 calc(var(--n)*-2px) 0 rgba(0,0,0,.25))}
-html body #bd #mkt .spile b{font-size:18px;background:#fff6dc;color:#3b1c0e;border-radius:8px;padding:2px 6px}
-html body #bd #mkt .spile small{font-size:13px;font-weight:700}
-/* wide screens: real cards at a card's shape */
-html.land body #bd #mkt .mrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-html.land body #bd #mkt .mcard,html.land body #bd #mkt .deckback{height:auto!important;aspect-ratio:4/5}
-html.land body #bd #mkt .mrow .deckback i,html.land body #bd #mkt .drow .deckback i{width:62%;height:auto;aspect-ratio:3/4}
-html.land body #bd #mkt .drow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;flex-direction:row!important}
-html.land body #bd #mkt .dcard{height:auto!important;aspect-ratio:4/5;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0;position:relative;overflow:hidden;border-radius:8px;
-  background:linear-gradient(transparent 45%,rgba(30,14,50,.92)),var(--dj) center 20%/cover no-repeat,#3f2766!important;box-shadow:0 3px 6px rgba(0,0,0,.5)}
-html.land body #bd #mkt .dcard b{display:block;text-align:center;padding:2px 2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.land body #bd #mkt .dcard .dv{position:absolute;top:4px;right:4px}html.land body #bd #mkt .dcard .dinfo{position:absolute;top:4px;left:4px}
-html.land body #bd #mkt .dcard.th{background:linear-gradient(transparent 45%,rgba(20,20,20,.9)),#2b2b2b!important}html.land body #bd #mkt .dcard.th .thi{flex:1;background:var(--ti) center/contain no-repeat}
-/* phones: the market window keeps its rows, the cards carry their art */
-html:not(.land) body #bd #mkt .mcard:not(.empty){min-height:52px}
-html:not(.land) body #bd #mkt .dcard{background:linear-gradient(90deg,rgba(63,39,102,.96) 55%,rgba(63,39,102,.3)),var(--dj) right 30%/50% auto no-repeat,#3f2766!important}
-/* the flights */
-#fx .fl.coin img{width:26px;height:26px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
-#fx .fl.card .fdj{display:block;width:44px;height:55px;border-radius:6px;background:center 20%/cover no-repeat #3f2766;border:2px solid #f3d58a;box-shadow:0 4px 10px rgba(0,0,0,.5)}
-/* last move, phone only (the side dock lists the last moves on a wide screen) */
-#lastmv{display:flex;align-items:center;gap:6px;margin:2px 4px;padding:3px 10px;border-radius:999px;background:rgba(255,246,220,.94);color:#3b1c0e;font:700 13px/1.25 var(--ff-b,system-ui);box-shadow:0 1px 3px rgba(0,0,0,.35);min-width:0}
-#lastmv[hidden],html.land #lastmv{display:none}
-#lastmv i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #3b1c0e}#lastmv span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#lastmv.new{animation:lmin .35s ease-out}@keyframes lmin{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){#lastmv.new{animation:none}html body #bd #mkt .mcard:not(.empty){transition:none}}
-html.w-bid #lastmv,html.w-mkt #lastmv,html.w-dj #lastmv{display:none}
-html.w-mkt:not(.land) #mkt .mcap.cdrow,html.w-dj:not(.land) #mkt .mcap.cmrow{display:none}
-html.w-mkt:not(.land) body #bd #mkt,html.w-dj:not(.land) body #bd #mkt{border:2px solid #c99a4a!important;border-top:0!important}
-
-/* opaque tile base under the art (also the fallback while the image loads) */
-html body #bd #grid .tile{background-color:#e9d6ad}
-
-/* G3 critic fixes (20 Dec): phase strip cue, legal-tile highlight, phone piece legibility */
-html body .trk i{font-size:14px!important;padding:3px 6px;border-radius:999px;line-height:1.2}
-html body .trk i.on{background:#8a2a0c;color:#fff;text-decoration:none;padding:3px 11px;font-weight:900}
-html body .trk .trk-w.me{background:#ffd45a;color:#2a1608;border:2px solid #8a2a0c;border-radius:999px;padding:1px 10px;font-weight:900;text-decoration:none}
-html body .trk .trk-w.me::before{content:'\25B6\00a0'}
-html body .trk{min-height:30px}
-@media (min-width:1024px){html body .trk i,html body .trk .trk-w{font-size:16px!important}}
-/* legal tiles: a thick gold ring; every other tile steps back */
-html body #bd #grid .tile.glow{box-shadow:0 0 0 4px #ffd34d,0 0 0 6px #5a2a08,0 0 14px 5px rgba(255,200,60,.9)!important}
-html body #bd #grid.dim .tile:not(.glow):not(.blk){opacity:.72!important;filter:saturate(.4) brightness(.8)!important}
-html body #bd #grid.dim .tile.blue:not(.glow){box-shadow:none!important}
-@media (max-width:1023px){
- #cnote{padding:1px 10px;border-width:2px;font-size:14px}
-}
+/* ===== Sands of Qamar: a plain sand-coloured table. One family for phone and laptop. ===== */
+:root{color-scheme:light;--ink:#33291c;--soft:#54452f;--paper:#fffaf0;--sand:#ecdcb9;--sand2:#dcc597;--edge:#a98755;--line:#d9c49c;--go:#a83c28;--pick:#ffc22e;--foe:#1f5f8f;--blue:#2558a6;--red:#b0432b;--good:#22683a;
+ --gx-bg:var(--sand);--gx-panel:var(--paper);--gx-ink:var(--ink);--gx-line:var(--line);--gx-accent:var(--go);--gx-bar-h:44px;--gx-radius:16px;
+ --ff:'Alegreya Sans','Segoe UI',system-ui,sans-serif;--fh:'Reem Kufi','Trebuchet MS',sans-serif;--fs:16px;--g:4px;--tw:70px;--th:66px;--sh:0 1px 2px rgba(80,50,15,.25),0 3px 8px rgba(80,50,15,.14)}
+[hidden]{display:none!important}*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}body{margin:0;font-variant-numeric:lining-nums;background:var(--sand);color:var(--ink);font:500 var(--fs)/1.25 var(--ff);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit}button:focus-visible,.tile:focus-visible{outline:3px solid var(--foe);outline-offset:2px}h1,h2,h3{font-family:var(--fh);font-weight:700;margin:0;line-height:1.15}p{margin:0}
+::selection{background:var(--pick)}
+.pc{width:1.5em;height:1.5em;object-fit:contain;flex:none}.mk{width:30px;height:30px;border-radius:50%;flex:none}.face{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 15%;flex:none;background:var(--sand2)}
+.btn{appearance:none;border:1.5px solid var(--edge);background:var(--paper);border-radius:11px;min-height:44px;padding:4px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.1}
+.btn small{font-size:14px;font-weight:500}.btn.go{background:var(--go);border-color:var(--go);color:#fff}.btn.quiet{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
+.btn:hover{border-color:var(--go)}.btn:disabled{opacity:.55;cursor:default}.btn.sm{min-height:44px;padding:2px 10px}
+.vp{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 8px;border-radius:14px;background:var(--ink);color:#fff;font:700 16px var(--ff);vertical-align:middle}
+/* pawns: a solid piece, a sign on its chest */
+.pw{position:relative;display:inline-block;width:var(--pw,26px);height:calc(var(--pw,26px)*1.19);flex:none;filter:drop-shadow(0 1px 1px rgba(50,30,5,.55))}.pw img{width:100%;height:100%;object-fit:contain;display:block}
+.pw svg{position:absolute;left:24%;top:42%;width:52%;fill:#fff}.pw[data-c=vizier] svg,.pw[data-c=elder] svg{fill:#33291c}
+/* bar */
+.gx-app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--sand)}
+#bar{display:flex;align-items:center;gap:8px;min-height:calc(44px + var(--sat,0px));padding:var(--sat,0px) 8px 0;flex:none}#bar h1{font-size:20px;white-space:nowrap}#round{white-space:nowrap;font-weight:700}#round b{color:var(--go)}.sp{flex:1}
+#bar .ib{appearance:none;border:0;background:none;min-height:44px;min-width:44px;padding:0 10px;font-weight:700;cursor:pointer;border-radius:10px}#bar .ib:hover{background:var(--sand2)}
+#goal{appearance:none;border:0;background:none;text-align:left;min-height:44px;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}#goal:empty,body:not(.jr) .jo{display:none}
+/* the table */
+#tbl{flex:1;min-height:0;display:grid;gap:var(--g);padding:0 var(--g) calc(var(--g) + var(--sab,0px));position:relative}
+.nogame #tbl,.nogame #bar{visibility:hidden}
+#bwrap{grid-area:board;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}#brd{position:relative}
+#grid{display:grid;grid-template-columns:repeat(var(--C),var(--tw));grid-auto-rows:var(--th);gap:var(--tg,3px)}
+#way{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}#way .w1{fill:none;stroke:#fffaf0;stroke-width:9;stroke-linejoin:round;stroke-linecap:round;opacity:.95}#way .w2{fill:none;stroke:var(--go);stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round}#way circle{fill:var(--go);stroke:#fffaf0;stroke-width:2.500}
+.tile{position:relative;border-radius:9px;background:#f7ecd0;cursor:pointer;box-shadow:var(--sh);overflow:visible;outline-offset:-1px}
+.tile .land{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:9px;filter:saturate(.8);opacity:.62}
+.tile::after{content:'';position:absolute;inset:0;border-radius:9px;box-shadow:inset 0 0 0 2px rgba(110,75,30,.45);pointer-events:none}
+.tile.held::after{box-shadow:inset 0 0 0 5px var(--oc)}
+.val{position:absolute;right:3px;top:3px;min-width:24px;height:24px;padding:0 4px;border-radius:12px;font-weight:800;font-size:16px;line-height:24px;text-align:center;color:#fff;background:var(--red);z-index:1}.blue .val{background:var(--blue)}
+.does{position:absolute;left:3px;top:3px;height:24px;min-width:24px;padding:0 2px;border-radius:12px;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:1}.does .pc{width:20px;height:20px}.does .pc+.pc{margin-left:-7px}
+.ppl{position:absolute;left:2px;right:2px;bottom:4px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:0 1px;--pw:calc(var(--tw)*.29);z-index:2}.ppl[data-n="4"]{--pw:calc(var(--tw)*.215)}.ppl[data-n="5"],.ppl[data-n="6"]{--pw:calc(var(--tw)*.2);padding:0 14%}.ppl[data-n="7"]{--pw:calc(var(--tw)*.23)}
+.pn{position:relative;display:inline-flex}.pn b{position:absolute;right:-3px;bottom:-3px;background:var(--ink);color:#fff;border-radius:9px;min-width:18px;height:18px;font-size:14px;line-height:18px;text-align:center}
+.pw.up{transform:translateY(-22%) scale(1.12);filter:drop-shadow(0 7px 4px rgba(50,30,5,.5))}
+.own{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:var(--sh);z-index:1}.ppl:not([data-n="0"])~.own{left:3px;top:3px;width:34%;transform:none;z-index:2}
+.built{position:absolute;right:2px;bottom:2px;display:flex;align-items:center;z-index:2;background:rgba(255,250,240,.94);border-radius:10px;padding:0 2px}.built .pc{width:calc(var(--tw)*.27);height:calc(var(--tw)*.27)}.built b{padding:0 3px}.ppl:not([data-n="0"])~.built{bottom:auto;top:30px}
+.blk{cursor:default}.wr::before,.wb::before{content:'';position:absolute;z-index:4;background:#5b3d20;border-radius:4px}.wr::before{right:-6px;top:4%;bottom:4%;width:9px}.wb::before{bottom:-6px;left:4%;right:4%;height:9px}
+.tile.soft::after{box-shadow:inset 0 0 0 3px #fff3c9,0 0 0 1px rgba(120,80,20,.35)}.tile.soft.held::after{box-shadow:inset 0 0 0 5px var(--oc),inset 0 0 0 7px #fff3c9}
+.tile.lit::after,.tile.from::after{box-shadow:inset 0 0 0 4px var(--pick),0 0 0 2px #7a4d06}.tile.from{transform:translateY(-3px)}.tile.sel::after{box-shadow:inset 0 0 0 5px var(--go),0 0 0 2px var(--paper)}
+.tile.dim .land{opacity:.3}.tile.dim .ppl,.tile.dim .val,.tile.dim .does{opacity:.75}
+.tile.ring::before{content:'';position:absolute;inset:-3px;border:3px dashed var(--foe);border-radius:11px;z-index:3;pointer-events:none}
+.flag{position:absolute;left:50%;top:33%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:2px;height:27px;padding:0 6px;border-radius:9px;background:var(--paper);border:2px solid var(--go);white-space:nowrap;box-shadow:var(--sh)}.flag b{font-size:17px;font-weight:800;color:var(--go)}.flag i:not(.pw){font-style:normal;font-weight:700}.flag .pc{width:21px;height:21px}.flag .pw{--pw:15px}
+.flag.idea{background:var(--go)}.flag.idea b{color:#fff}.flag.on{background:var(--go)}.flag.on b,.flag.on i{color:#fff}
+/* zones */
+.zone{background:var(--paper);border-radius:12px;box-shadow:var(--sh);padding:8px 10px;min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}.zone header{display:flex;align-items:center;gap:10px;flex:none}.zone h2{font-size:20px;flex:1}
+.deck{position:relative;display:inline-flex}.deck .pc{width:32px;height:42px;object-fit:cover;border-radius:4px}.deck b{position:absolute;inset:auto 0 2px;text-align:center;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.path{display:flex;flex-wrap:nowrap;align-items:center;position:relative;justify-content:space-between}.path::before{content:'';position:absolute;left:14px;right:14px;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--sand2)}
+.stone{appearance:none;position:relative;width:42px;height:46px;border-radius:46%;border:2px solid var(--edge);background:#f6e9cd;font-weight:800;font-size:18px;padding:0;cursor:pointer;flex:0 1 auto}.stone.has b{position:absolute;right:-4px;top:-7px;font-size:14px;background:var(--ink);color:#fff;border-radius:8px;padding:0 4px;z-index:1}
+.stone .mk{width:100%;height:auto;display:block}.stone.lit{border-color:#7a4d06;background:var(--pick)}.stone.done{opacity:.5}.stone.now{box-shadow:0 0 0 4px var(--pick)}
+.q{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.note{color:var(--soft)}
+.goods{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;grid-template-rows:auto 1fr auto 1fr 1fr;flex:1;min-height:0}.band{grid-column:1/-1;font-weight:700;padding:1px 6px;border-radius:7px;background:#f2d9a3}.band.b3{order:0}.good.g3{order:1}.band.b6{order:2}.good.g6{order:3}.good{order:4}
+.good{appearance:none;border:1.5px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:3px;min-height:0;min-width:0;cursor:pointer;font-weight:700;overflow:hidden}.good .pc{width:auto;height:auto;flex:1 1 0;min-height:0;max-width:92%}.good.g3{border-color:#c98f2c}.good.lit{border:3px solid #7a4d06;box-shadow:inset 0 0 0 3px var(--pick)}.good.on{background:var(--pick)}.good.none{background:none;border-style:dashed;cursor:default}
+.djs{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}.dj{flex:1 1 0;min-height:0;display:flex;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.dj.lit{border:3px solid #7a4d06;box-shadow:inset 0 0 0 3px var(--pick)}
+.djp{appearance:none;border:0;padding:0;background:#22345c;flex:0 0 38%;cursor:pointer;min-width:0}.djp img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}.th .djp{background:var(--sand2)}.th .djp img{object-fit:contain}
+.djt{flex:1;min-width:0;padding:6px 8px 6px 0;display:flex;flex-direction:column;gap:3px;justify-content:center}.djt h3{font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:6px}.use{display:flex;align-items:center;gap:3px;color:var(--soft);--pw:17px}.use em{font-style:normal;padding:0 3px}.use .pc{width:22px;height:22px}.pay{display:flex;flex-wrap:wrap;gap:6px}.gap{color:var(--soft);padding:6px}
+#piles{display:flex;gap:8px;grid-area:piles;min-width:0}.pile{appearance:none;flex:1;border:0;background:var(--paper);border-radius:12px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:44px;padding:4px 8px}.pile .pc{width:36px;height:36px}.pile b{font-size:20px}
+/* mats */
+#foes{grid-area:foes;display:flex;gap:var(--g);min-width:0}#mine{grid-area:mine;min-width:0}
+.mat{flex:1;min-width:0;background:var(--paper);border-radius:12px;box-shadow:var(--sh);display:flex;align-items:center;gap:4px 14px;padding:3px 8px;border-left:6px solid var(--pc);overflow:hidden}.mat.act{box-shadow:0 0 0 3px var(--pick),var(--sh)}
+.who{appearance:none;border:0;background:none;display:flex;align-items:center;gap:7px;padding:0;text-align:left;cursor:pointer;min-height:44px;flex:none}.who span{display:flex;flex-direction:column;line-height:1.05}.tot{font-weight:800;font-size:18px;white-space:nowrap}.tot em{font-style:normal;font-weight:500;font-size:14px}
+.base{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}.cnt{appearance:none;border:0;background:none;display:inline-flex;align-items:center;gap:3px;padding:0;font-weight:800;white-space:nowrap;--pw:20px}.cnt em{font-style:normal;font-weight:500}.cnt.zero .pw{opacity:.45}.cnt.zero b{color:#7a684d}.cnt.lit{background:var(--pick);border-radius:9px;padding:4px 8px;min-height:44px;cursor:pointer;opacity:1}
+.gs,.ds{display:flex;align-items:center;gap:8px;min-width:0}.set{display:flex;align-items:center}.set>b{margin-left:8px;white-space:nowrap}.sg{appearance:none;width:52px;height:64px;border:1.5px solid var(--edge);border-radius:8px;background:#fff;margin-right:-10px;padding:3px;cursor:pointer;box-shadow:var(--sh)}.sg .pc{width:100%;height:100%}.sg.on{background:var(--pick);transform:translateY(-6px)}.set.sm{flex-wrap:wrap}.set.sm>b{margin:0 5px 0 0}
+.mini{appearance:none;border:1.5px solid var(--edge);border-radius:8px;padding:0;width:44px;height:44px;overflow:hidden;background:#fff;cursor:pointer;flex:none}.mini img{width:100%;height:100%;object-fit:cover}.mini.lit{box-shadow:0 0 0 3px var(--pick)}
+.mdj{display:flex;gap:8px;align-items:stretch;border:1.5px solid var(--edge);border-radius:10px;overflow:hidden;background:#fff;flex:0 1 300px;min-width:210px}.mdj .djp{flex:0 0 84px}.mdj>span{padding:4px 8px 4px 0;display:flex;flex-direction:column;justify-content:center;gap:2px}.mdj small{font-size:16px;line-height:1.1}.mdj.lit{box-shadow:0 0 0 3px var(--pick)}.hint{color:var(--soft)}
+/* the one line */
+#tray{grid-area:tray;background:var(--paper);border-radius:12px;box-shadow:var(--sh);padding:5px 8px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;overflow:hidden}
+.say{display:flex;align-items:center;gap:8px;min-width:0}.say p{flex:1;min-width:0;line-height:1.15}.pts{font:800 22px var(--ff);color:var(--good);white-space:nowrap}.pts small{font-size:14px;font-weight:500;color:var(--soft)}.tag{background:var(--foe);color:#fff;border-radius:8px;padding:2px 8px}
+.btns{display:flex;gap:6px;align-items:center;min-width:0;overflow-x:auto;scrollbar-width:none;padding:1px}.btns .btn{flex:none}.btns .path{flex:1}.hand{display:inline-flex;gap:5px}.hp{appearance:none;position:relative;width:44px;height:44px;border:2px solid var(--edge);border-radius:10px;background:#fff;padding:0;display:grid;place-items:center;cursor:pointer;flex:none;--pw:27px}.hp.on{background:var(--pick);border-color:#7a4d06}.hp b{position:absolute;right:2px;bottom:0;font-size:14px}.hp .pc{width:34px;height:34px}.btn.pick{--pw:26px}
+/* phone and small windows */
+#edges{grid-area:edges;display:flex;gap:var(--g)}#edges button{appearance:none;flex:1 1 0;min-width:0;border:1.5px solid var(--edge);background:var(--paper);border-radius:11px;padding:2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;overflow:hidden}#edges button.lit{box-shadow:inset 0 0 0 3px var(--pick)}#edges span{display:flex;gap:2px;height:30px;align-items:center}#edges .pc,#edges .mk{width:27px;height:27px}#edges .por{width:36px;height:29px;object-fit:cover;object-position:50% 15%;border-radius:5px}#edges b{line-height:1;font-size:16px}#edges .mk.done{opacity:.45}#edges .mk.now{box-shadow:0 0 0 2px var(--pick)}
+html:not([data-mode=pc]) .zone{position:absolute;z-index:20;left:var(--g);right:var(--g);top:0;display:none;box-shadow:0 8px 30px rgba(60,35,5,.45)}
+html:not([data-mode=pc]) #piles{display:none}
+body[data-sheet=bids] #bids,body[data-sheet=market] #market,body[data-sheet=djinns] #djinns{display:flex!important}
+.back{appearance:none;border:0;background:var(--ink);color:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer;flex:none}
+html[data-mode=ph] #tbl{grid-template:"foes" 46px "board" minmax(0,1fr) "edges" 52px "mine" 46px "tray" 98px/minmax(0,1fr)}html[data-mode=ph] .zone{bottom:calc(98px + 46px + var(--g)*3 + var(--sab,0px))}
+html[data-mode=ph] #bar h1{display:none}html[data-mode=ph] .mat{gap:2px 8px;padding:0 6px;height:46px}html[data-mode=ph] .base{flex-wrap:nowrap;gap:6px;--p:0}html[data-mode=ph] .mat .pc,html[data-mode=ph] .mat .cnt .pc{width:20px;height:20px}html[data-mode=ph] .cnt{--pw:16px;gap:1px}html[data-mode=ph] .face{width:32px;height:32px}html[data-mode=ph] .tot em{display:none}html[data-mode=ph] .who strong{font-size:15px}
+html[data-mode=ph] .cnt.lit{min-height:38px;padding:2px 6px}html[data-mode=ph] .mat .gs{overflow:hidden}html[data-mode=ph] .mat .mini{width:34px;height:34px}
+html[data-mode=ph] #foes:not([data-n="1"]) .cnt:not([data-k=coin]):not([data-k=camel]):not(.lit),html[data-mode=ph] #foes:not([data-n="1"]) .gs,html[data-mode=ph] #foes:not([data-n="1"]) .ds{display:none}html[data-mode=ph] #foes:not([data-n="1"]) .face{display:none}html[data-mode=ph] #foes[data-n="4"] .cnt[data-k=coin]{display:none}
+html[data-mode=ph] .stone{width:40px;height:42px;flex:0 0 40px}html[data-mode=ph] #bids .stone{height:48px}
+html[data-mode=side] #tbl{grid-template:"board foes" auto "board edges" 50px "board mine" 46px "board tray" minmax(0,1fr)/minmax(0,1.25fr) minmax(330px,1fr)}html[data-mode=side] .zone{bottom:var(--g);left:auto;width:min(620px,96%)}html[data-mode=side] #foes{flex-wrap:wrap}html[data-mode=side] .mat{height:46px;padding:0 6px;gap:2px 8px;flex:1 1 46%}html[data-mode=side] .base{flex-wrap:nowrap;gap:6px}html[data-mode=side] .cnt{--pw:16px;gap:1px}html[data-mode=side] .cnt .pc{width:20px;height:20px}html[data-mode=side] .face{width:32px;height:32px}html[data-mode=side] .tot em{display:none}html[data-mode=side] #foes:not([data-n="1"]) .cnt:not([data-k=coin]):not(.lit),html[data-mode=side] #foes:not([data-n="1"]) .gs{display:none}html[data-mode=side] #tbl{overflow:hidden}html[data-mode=side] .btns{flex-wrap:wrap}html[data-mode=side] .stone{width:36px}
+/* laptop: everything at once */
+html[data-mode=pc]{--fs:17px;--g:8px;--tg:6px;--bw:700px}html[data-mode=pc] #edges,html[data-mode=pc] .back{display:none}
+html[data-mode=pc] #tbl{grid-template:"foes foes foes" 74px "bids board djinns" auto "market board djinns" minmax(0,1fr) "market tray piles" 66px "mine mine mine" 132px/minmax(0,1fr) var(--cw,calc(var(--bw) + 8px)) minmax(0,1fr)}
+html[data-mode=pc]{--cw:min(48vw,calc((100vh - 370px)*1.36))}
+#bids{grid-area:bids}#market{grid-area:market}#djinns{grid-area:djinns}
+html[data-mode=pc] #tray{flex-direction:row;align-items:center;padding:6px 12px;gap:12px;font-size:19px}html[data-mode=pc] .say{flex:1}html[data-mode=pc] .btns{flex:none;overflow:visible}html[data-mode=pc] .tag{font-size:16px}
+html[data-mode=pc] .mat{padding:4px 14px;height:100%;gap:4px 26px}html[data-mode=pc] .cnt{font-size:20px;--pw:26px;gap:5px}html[data-mode=pc] .cnt em{font-size:16px}html[data-mode=pc] .cnt .pc{width:32px;height:32px}html[data-mode=pc] .base{gap:4px 18px}html[data-mode=pc] .face{width:52px;height:52px}html[data-mode=pc] .tot{font-size:22px}html[data-mode=pc] .tot em{font-size:16px}html[data-mode=pc] #foes .set.sm .pc{width:36px;height:36px}html[data-mode=pc] #foes .mini{width:64px;height:52px}
+html[data-mode=pc] .mat.big .base{flex:0 0 auto;max-width:330px}html[data-mode=pc] .mat.big .face{width:72px;height:72px}html[data-mode=pc] .mat.big .tot{font-size:30px}html[data-mode=pc] .mat.big .gs{gap:22px;overflow-x:auto;padding:8px 14px 8px 0}html[data-mode=pc] .mat.big .ds{flex:1;align-items:stretch;height:100%;padding:4px;overflow-x:auto}html[data-mode=pc] .mat.big .mini{height:auto;width:78px}
+html[data-mode=pc] .path{gap:4px;padding:8px 2px 2px}html[data-mode=pc] .stone{width:clamp(38px,2.9vw,60px);height:clamp(44px,3.2vw,66px);font-size:22px}
+html[data-mode=pc] .val{min-width:30px;height:30px;line-height:30px;border-radius:15px;font-size:19px}html[data-mode=pc] .does{height:30px;min-width:30px;border-radius:15px}html[data-mode=pc] .does .pc{width:26px;height:26px}html[data-mode=pc] .ppl{bottom:7px}html[data-mode=pc] .ppl{--pw:calc(var(--th)*.28)}html[data-mode=pc] .ppl[data-n="4"],html[data-mode=pc] .ppl[data-n="5"],html[data-mode=pc] .ppl[data-n="6"]{--pw:calc(var(--th)*.22)}html[data-mode=pc] .flag{height:34px;top:30%}html[data-mode=pc] .flag b{font-size:20px}html[data-mode=pc] .flag .pw{--pw:19px}html[data-mode=pc] .flag .pc{width:26px;height:26px}html[data-mode=pc] .ppl:not([data-n="0"])~.built{top:36px}
+html[data-mode=pc] .stone.has b,html[data-mode=pc] .pn b,html[data-mode=pc] .hp b,html[data-mode=pc] .btn small,html[data-mode=pc] .pts small{font-size:16px}
+@media (min-width:1700px){html[data-mode=pc]{--fs:19px}html[data-mode=pc] .zone h2,html[data-mode=pc] .djt h3{font-size:25px}html[data-mode=pc] .zone{padding:12px 16px;gap:9px}html[data-mode=pc] #tray{font-size:22px}html[data-mode=pc] #tbl{grid-template-rows:84px auto minmax(0,1fr) 78px 158px}html[data-mode=pc]{--cw:min(48vw,calc((100vh - 420px)*1.34))}html[data-mode=pc] .djt{gap:7px}html[data-mode=pc] .use{--pw:22px}html[data-mode=pc] .use .pc{width:28px;height:28px}html[data-mode=pc] .sg{width:66px;height:80px}html[data-mode=pc] .mat.big .base{max-width:420px}html[data-mode=pc] .cnt{font-size:23px}html[data-mode=pc] .dj .vp{font-size:20px;height:34px;min-width:40px;border-radius:17px}}
+@media (max-width:1699px) and (max-height:900px){html[data-mode=pc] .djt h3{font-size:18px}html[data-mode=pc] .djt{gap:1px}html[data-mode=pc] #djinns .note{display:none}html[data-mode=pc] .stone{height:42px}html[data-mode=pc] #tbl{grid-template-rows:60px auto minmax(0,1fr) 72px 108px}html[data-mode=pc]{--cw:min(48vw,calc((100vh - 338px)*1.36))}html[data-mode=pc] .q{display:none}html[data-mode=pc] .dj .vp{height:24px}html[data-mode=pc]{--fs:16px}html[data-mode=pc] .face{width:44px;height:44px}html[data-mode=pc] #market{padding:6px 8px}html[data-mode=pc] .deck .pc{height:32px}}
+/* things that travel */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.fly{position:absolute;display:grid;place-items:center;--pw:80%}.fly .pw{width:80%;height:95%}.fly .pc,.fly .fdj{width:100%;height:100%;object-fit:contain;border-radius:8px}.pop{position:absolute;font:800 26px var(--ff);animation:pop 1.8s ease-out both;background:var(--paper);border-radius:10px;padding:0 8px;box-shadow:var(--sh)}.pop.up{color:var(--good)}.pop.down{color:#8c2f1c}@keyframes pop{0%{transform:translateY(8px) scale(.7)}18%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+#toast{position:fixed;left:50%;bottom:calc(112px + var(--sab,0px));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;z-index:70;max-width:min(92vw,520px);text-align:center;font-weight:700}html[data-mode=pc] #toast{bottom:260px}
+/* explanations and windows */
+#info{position:fixed;inset:0;background:rgba(60,40,12,.42);z-index:80;display:grid;place-items:center;padding:12px}#info .card{position:relative;background:var(--paper);border-radius:16px;padding:16px;display:flex;flex-wrap:wrap;gap:14px;max-width:640px;width:100%;max-height:92vh;overflow:auto;font-size:18px}#info .card>div:last-child{flex:1 1 240px;display:grid;gap:8px;align-content:start}#info h2{font-size:24px;padding-right:44px}#info .x{appearance:none;position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:var(--sand);font-size:26px;cursor:pointer;z-index:2}.ip{width:110px;height:110px;--pw:80px}.ip img{width:100%;height:100%;object-fit:contain;border-radius:10px}.ip.wide{width:min(100%,280px);height:auto}.ip.wide img{height:auto}.row{display:inline-flex;gap:3px;--pw:26px;vertical-align:middle}
+.fullmat .mat{flex-wrap:wrap;height:auto!important;padding:10px}.fullmat .gs,.fullmat .ds{flex-wrap:wrap;overflow:visible!important}.fullmat .base{flex-wrap:wrap!important;max-width:none!important}.fullmat .cnt{font-size:18px}.sum{display:flex;flex-wrap:wrap;gap:4px 16px}
+.gx-drawer{background:var(--paper);color:var(--ink);font-size:17px}.gx-drawer-head h2{font-size:22px}.gx-drawer-head .gx-x{background:var(--sand);border-radius:50%}.gx-drawer h3{font-size:19px;margin:14px 0 6px}.gx-drawer li{margin:3px 0}#menubody{display:grid;gap:8px;align-content:start}#menubody .btn{justify-content:flex-start;min-height:52px;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{appearance:none;border:1.5px solid var(--edge);background:#fff;border-radius:10px;min-height:44px;min-width:48px;padding:0 14px;font-weight:700;cursor:pointer}.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ref{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;--pw:38px}.ref p{display:flex;gap:10px;align-items:center}.ref img:not(.pw img){width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none}.ref .pc{object-fit:contain!important}.m3{display:flex;flex-wrap:wrap}.m3 figure{margin:0;text-align:center;text-transform:capitalize}#refbody .djs,#modal .djs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}#refbody .dj,#modal .dj{min-height:130px}.log{list-style:none;padding:0;margin:0}.log .hd{font-weight:800;margin-top:10px}
+.mtop,.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}.mchip{appearance:none;border:1.5px solid var(--edge);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;cursor:pointer}.mchip.on{background:var(--ink);color:#fff}.mrow2 h5{font-size:17px;margin:12px 0 0}
+#modal{position:fixed;inset:0;z-index:50;overflow:auto;display:grid;place-items:center;padding:12px;background:rgba(70,45,12,.45)}#modal[data-k=start],#modal[data-k=setup],#modal[data-k=journey],#modal[data-k=jcamp],#modal[data-k=jtro],#modal[data-k=lobby]{background:#d9a765 url(media/title.webp) center/cover}@media (orientation:portrait){#modal[data-k=start],#modal[data-k=setup],#modal[data-k=journey],#modal[data-k=jcamp],#modal[data-k=jtro],#modal[data-k=lobby]{background-image:url(media/title-phone.webp)}}
+.mbox{background:var(--paper);border-radius:18px;padding:20px;width:min(560px,100%);box-shadow:0 18px 50px rgba(50,25,0,.4);font-size:17px}.mbox h2{font-size:26px;margin-bottom:8px}.mbox h3{font-size:19px;margin:14px 0 6px}.start{text-align:center;width:min(440px,100%)}.start h1{font-size:38px;margin-bottom:8px}.start .acts{flex-direction:column}.start .acts .btn{min-height:56px;font-size:21px}.start .small2{margin-top:10px;display:flex;flex-direction:column;align-items:center}.lamp3d{height:0}.lamp3d:has(canvas){height:120px;margin-top:-6px}.lamp3d canvas{width:130px;height:130px}
+.seatrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.seatrow .pc{width:36px;height:36px}.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:24px;height:24px;accent-color:var(--go)}
+.netrow{display:flex;gap:8px;margin:8px 0}.netrow input{flex:1;min-width:0;min-height:44px;font:inherit;border:1.5px solid var(--edge);border-radius:10px;padding:0 10px;background:#fff;color:var(--ink);user-select:text}.exd{margin-top:14px}.exd summary{min-height:44px;cursor:pointer;display:flex;align-items:center;gap:6px}.code{font-family:ui-monospace,monospace}.plist{padding:0;list-style:none}.lobby{position:relative}.lobx{position:absolute;right:8px;top:8px}
+.over{text-align:center;width:min(620px,100%)}.endart{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px}.over .acts{justify-content:center}.score{border-collapse:collapse;margin:12px auto 0;min-width:min(100%,360px)}.score th,.score td{padding:3px 14px;text-align:center}.score tbody th{text-align:left;font-weight:500}.score .best{font-weight:800}.score .s-total th,.score .s-total td{border-top:2px solid var(--edge);font-weight:800;font-size:22px}
+.jmap,.jcamp,.jtro{width:min(760px,100%)}.jhead{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:center}.jhead h2{margin:0}.jhead .btn{font-size:24px}.jmap::before{content:'';display:block;height:110px;margin:-20px -20px 12px;border-radius:18px 18px 0 0;background:var(--jpic) center/cover}.jbank{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}.jbank img,.jtrl img{width:26px;height:26px;vertical-align:middle;object-fit:contain}.jgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.jnode{appearance:none;aspect-ratio:1;min-width:0;border:2px solid var(--edge);border-radius:50%;background:#fff;font-weight:800;font-size:18px;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.jnode:disabled{opacity:.45}.jnode.done{background:#f6e2ae}.jnode.boss{border-radius:14px;font-size:16px}.jnode.on{background:var(--go);color:#fff;border-color:var(--go)}.jstars{display:flex}.jstars img{width:12px;height:12px}.jcard{margin-top:12px;border-top:2px solid var(--line);padding-top:10px;display:grid;gap:5px}.jcard small{font:500 16px var(--ff)}.jgoal{font-weight:800;font-size:20px}.jtw{margin:0;padding-left:20px}
+.jperks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.jperk{border:1.5px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:4px}.jperk.on{background:#f6e2ae}.jskins{display:flex;flex-wrap:wrap;gap:6px}.jtrl{padding:0;list-style:none}
+#gxse{--gxse-bg:#fffaf0;--gxse-ink:#33291c;--gxse-dim:#54452f;--gxse-go:#a83c28;--gxse-goink:#fff;background:var(--sand)!important;font-family:var(--ff)!important;font-size:17px!important}#gxse .gxse-ban small,#gxse .gxse-ban h2,#gxse .gxse-ban p{text-shadow:none;color:var(--ink)}#gxse .gxse-ban.art{background:var(--gxse-art) center/cover;min-height:110px;padding:0}#gxse .gxse-ban>*{background:var(--paper);margin:0;padding:2px 12px}#gxse .gxse-stars li,#gxse .gxse-strip{background:#f4e7c9}#gxse .gxse-rew b,#gxse .gxse-rew em{color:var(--go)}#gxse .gxse-st svg{fill:#cdb78a}#gxse li.on .gxse-st svg,#gxse li.can .gxse-st svg{fill:#d69414}
+@media (prefers-reduced-motion:reduce){.pop{animation-duration:.01s}}
+.vp i{font-style:normal;font-weight:500}
+@media (max-height:690px){html[data-mode=ph] #tbl{grid-template-rows:42px minmax(0,1fr) 48px 42px 92px}html[data-mode=ph] .mat{height:42px}html[data-mode=ph] .who{min-height:40px}html[data-mode=ph] #bar{min-height:40px}html[data-mode=ph] #bar .ib{min-height:40px}html[data-mode=ph] .zone{bottom:calc(92px + 42px + var(--g)*3 + var(--sab,0px))}}
+@media (max-width:1699px){html[data-mode=pc] #tray{font-size:17px;padding:4px 8px;gap:8px}html[data-mode=pc] #tray .btn{padding:4px 10px}html[data-mode=pc] #tray .pts{font-size:20px}}
+.sg:last-of-type{margin-right:0}.pile em{font-style:normal}@media (max-width:1699px){.pile em{display:none}}
+html[data-mode=pc] .set.many .sg{width:50px;height:62px;margin-right:-24px}html[data-mode=pc] .set.many .sg:last-of-type{margin-right:0}html[data-mode=pc] .mat.big .gs{flex:0 1 auto}html[data-mode=pc] .mat.big .ds{flex:1 1 auto}
+.mdj.tight{min-width:0;flex:0 1 auto}.mdj.tight small{display:none}html[data-mode=pc] .mat.big .mdj.tight .djp{flex-basis:64px}
+html[data-mode=pc] #foes:not([data-n="1"]) .base{flex-wrap:nowrap;gap:4px 10px}html[data-mode=pc] #foes:not([data-n="1"]) .mat{gap:12px;padding:4px 8px}html[data-mode=pc] #foes:not([data-n="1"]) .cnt{gap:2px;font-size:18px}html[data-mode=pc] #foes:not([data-n="1"]) .cnt .pc{width:26px;height:26px}html[data-mode=pc] #foes[data-n="3"] .gs,html[data-mode=pc] #foes[data-n="4"] .gs{display:none}
+@media (max-width:1699px){html[data-mode=pc] #foes:not([data-n="1"]) .mini{width:44px;height:44px}html[data-mode=pc] #foes[data-n="4"] .ds{display:none}html[data-mode=pc] #foes[data-n="4"] .face{display:none}html[data-mode=pc] #foes[data-n="4"] .base{gap:4px 6px}}
+html[data-mode=ph] .path{gap:2px}html[data-mode=ph] .stone{flex:0 1 40px;min-width:28px}.optl{display:grid;gap:8px}.optl .btn{justify-content:flex-start;text-align:left;min-height:60px}.optl .pc{width:44px;height:44px}
+html:not([data-mode=pc]) .dj{flex:1 0 auto;min-height:128px}html:not([data-mode=pc]) .djp{flex-basis:34%}@media (max-width:1699px){html[data-mode=pc] #tray{font-size:16px}html[data-mode=pc] .say p{line-height:1.08}}
+.gs.has{appearance:none;border:1.5px solid var(--line);background:none;border-radius:9px;min-height:36px;padding:0 5px;gap:2px;margin-left:auto;cursor:pointer;font-weight:800}html[data-mode=ph] .mat{justify-content:flex-start}
+.gs.has.lit{box-shadow:0 0 0 3px var(--pick)}
+@media (max-width:1699px){html[data-mode=pc] .pay{gap:3px}html[data-mode=pc] .pay .btn{min-height:32px;padding:1px 9px}}@media (max-height:420px){html[data-mode=side] #bar{min-height:38px}html[data-mode=side] #bar .ib{min-height:38px}}
+.btns .path{min-width:0;padding-top:7px}.btns:has(.path){overflow:visible}.set>b{flex:none}.mdj.tight strong,.mdj .btn{white-space:nowrap}html[data-mode=pc] .mat.big .gs{flex:0 0 auto;max-width:62%}
+@media (max-width:1699px){html[data-mode=pc] .mat{gap:4px 18px}html[data-mode=pc] .mat.big .base{gap:2px 12px;max-width:300px}html[data-mode=pc] .mat.big .mdj .btn{min-height:36px;padding:1px 9px}html[data-mode=pc] .mat.big .mdj.tight .djp{flex-basis:52px}}
+html[data-mode=ph] #goal b{display:none}#gxse .gxse-body small,#gxse .gxse-goal small{color:var(--soft)!important}#gxse .gxse-strip li:not(.cur):not(.done):not(.next)>*{background:#dcc597!important;color:var(--ink)!important}
+@media (max-height:690px){html[data-mode=ph] #tray{padding:3px 8px;gap:2px}html[data-mode=ph] #tray .face{width:30px;height:30px}html[data-mode=ph] #tray .stone{height:38px}html[data-mode=ph] #tray .path{padding-top:6px}}
+.pp{display:inline-flex;align-items:center;--pw:20px;gap:1px}.pp .pc{width:24px;height:24px}@media (max-width:1699px){html[data-mode=pc] .dj.lit .djp{flex-basis:27%}html[data-mode=pc] .dj.lit .btn{font-size:16px;padding:1px 6px;gap:3px}}
+.mdj.tight{flex:0 0 auto!important}.mdj.lit{order:-1}html[data-mode=pc] .mat.big .gs{max-width:56%}@media (max-width:1699px){html[data-mode=pc] .mat.big .ds{gap:6px}}
+.set>b i{font-style:normal}html[data-mode=pc] .crowd .gs{gap:12px!important;max-width:none!important}html[data-mode=pc] .crowd .set>b i{display:none}html[data-mode=pc] .crowd .set>b::before{content:"= "}html[data-mode=pc] .crowd .set .sg{width:42px;height:54px;margin-right:-24px}html[data-mode=pc] .crowd .set .sg:last-of-type{margin-right:0}
+.crowd .mdj:not(.lit)>span strong{font-size:0}.crowd .mdj:not(.lit)>span{padding:0 5px 0 0}.crowd .mdj{gap:4px}@media (min-width:1700px){html[data-mode=pc] .crowd .set .sg{width:56px;height:70px;margin-right:-30px}}
