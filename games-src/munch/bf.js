@@ -7,6 +7,7 @@ const BF={pick:null,drag:null,eat:0,snap:null,rev:null,kicking:false,fing:null,
 function bfZone(m,me){const c=m.card!=null?cd(m.card):null;const cb=G.cb;const inMine=cb&&(cb.who===me||cb.help===me);
   switch(m.act){
     case 'equip':case 'unequip':case 'use':case 'cheat':return 'hero';
+    case 'arrow':return m.tgt==='p'?'fh':'ms';case 'shadow':return 'p'+m.tgt;
     case 'berserk':case 'turn':case 'flight':case 'phantom':return cb?'fh':'hero';
     case 'enthrall':return 'p'+m.tgt;
     case 'trouble':case 'resurrect':return 'door';
@@ -16,13 +17,13 @@ function bfZone(m,me){const c=m.card!=null?cd(m.card):null;const cb=G.cb;const i
     case 'join':return 'ms';
     case 'bribe':return 'm'+m.tgt;
     case 'play':
-      if(c.sp==='portal')return 'door';if(c.sp==='coward')return 'fh';if(m.tgt==='p')return 'fh';if(m.tgt==='m')return 'ms';if(c.sp==='wander')return 'ms';
+      if(isB(c)||c.sp==='cheat')return 'hero';if(c.sp==='portal')return 'door';if(c.sp==='coward')return 'fh';if(m.tgt==='p')return 'fh';if(m.tgt==='m')return 'ms';if(c.sp==='wander')return 'ms';
       if(typeof m.tgt==='number'){if(cb&&cb.mons[m.tgt]&&(c.t==='enh'||c.t==='oneshot'||['illusion','mate','garlic'].includes(c.sp)))return 'm'+m.tgt;return m.tgt===me?'hero':'p'+m.tgt}
       return 'hero'}
   return null}
 // self-harm moves (curse yourself, boost your own monster) never glow; they stay in the card's details pop-up
 const bfHarm=m=>/yourself!|against yourself|helps a rival/.test(moveLabel(m));
-const BFSIDE=['berserk','turn','flight','toss','drop'];
+const BFSIDE=['lift','berserk','turn','flight','toss','drop'];
 function bfMoves(me,id){if(me<0||!G||G.winner)return [];return cardMoves(me,id).filter(m=>m.act!=='sell'&&!bfHarm(m)).map(m=>({m,z:bfZone(m,me)})).filter(x=>x.z&&!(x.z[0]==='p'&&+x.z.slice(1)>=G.pl.length)).sort((a,b)=>BFSIDE.includes(a.m.act)-BFSIDE.includes(b.m.act))}
 function bfEls(z){const q=s=>[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length);   // only targets on screen (the readable layout hides the duplicate fight badges)
   if(z==='hero')return q('.bfbig,.mine .top,.mine .gear');if(z==='fh'){const me=viewSeat();const cb=G.cb;return q('.arena .score.hero'+(cb&&(cb.who===me||cb.help===me)?',.mine .top,.mine .gear':''))}if(z==='ms')return q('.arena .score.mons,.arena .row.mons .mon');
@@ -32,13 +33,13 @@ function bfEls(z){const q=s=>[...document.querySelectorAll(s)].filter(e=>e.getCl
 // a hyphenated name counts as two words (the 8-word rule counts "Off-Key" as two)
 const bfCap=(t,n)=>{const w=String(t).split(/\s+/),k=x=>x.split(/[-–—]+/).filter(Boolean).length||1;let tot=0;w.forEach(x=>tot+=k(x));if(tot<=n)return String(t);let c=0,i=0;while(i<w.length&&c+k(w[i])<=n-1){c+=k(w[i]);i++}return w.slice(0,i).join(' ')+'…'};
 const bfShort=t=>{t=String(t).replace(/<[^>]+>/g,'').replace(/ \(.*\)$/,'');return t.length>26?t.slice(0,25)+'…':t};
-function bfMark(){if(typeof rdLift==='function')setTimeout(rdLift,0);document.querySelectorAll('[data-bfz]').forEach(e=>{e.removeAttribute('data-bfz');e.removeAttribute('data-bfl');e.classList.remove('bf-tgt','bf-over')});
+function bfMark(){document.querySelectorAll('.askf').forEach(x=>x.remove());if(typeof rdLift==='function')setTimeout(rdLift,0);document.querySelectorAll('[data-bfz]').forEach(e=>{e.removeAttribute('data-bfz');e.removeAttribute('data-bfl');e.classList.remove('bf-tgt','bf-over')});
   document.querySelectorAll('.bf-picked').forEach(e=>e.classList.remove('bf-picked'));document.documentElement.classList.remove('bf-holding');
-  if(BF.ask){const me=viewSeat();const asks=me>=0&&!G.q?validMoves(me).filter(m=>m.act==='ask'):[];if(!asks.length){BF.ask=null}else{document.documentElement.classList.add('bf-holding');
-    const offs=helpOffers(me);BF.askN={};for(const o of offs){const ns=asks.filter(m=>m.tgt===o.i).map(m=>m.opt);BF.askN[o.i]=o.yes!=null?o.yes:Math.max(...ns);
+  if(BF.ask){const me=viewSeat();const asks=me>=0&&!G.q?validMoves(me).filter(m=>m.act===askAct()):[];if(!asks.length){BF.ask=null;UI.askFirst=false}else{document.documentElement.classList.add('bf-holding');
+    const offs=helpOffers(me,askAct());BF.askN={};for(const o of offs){const ns=asks.filter(m=>m.tgt===o.i).map(m=>m.opt);BF.askN[o.i]=o.yes!=null?o.yes:Math.max(...ns);
       const lab=o.yes!=null?`+${o.str} ✓ yes`:o.wins?`+${o.str} (will say no)`:`+${o.str} not enough`;
       bfEls('p'+o.i).forEach(e=>{e.dataset.bfz='ask'+o.i;e.classList.add('bf-tgt');e.dataset.bfl=lab})}
-    bfSay('Tap a rival to ask for help');return}}
+    bfSay('Tap a rival to ask for help');const row=document.querySelector('#prompt .fbtns')||document.querySelector('#prompt');if(row&&validMoves(me).some(m=>m.act==='ask2'))row.insertAdjacentHTML('beforeend',`<div class="acts askf">${firstBtn()}</div>`);return}}
   const id=BF.drag?BF.drag.id:BF.pick;const back=()=>{const t=bfNow(viewSeat());if(t)bfSay(t)};if(id==null){back();return}const me=viewSeat();const ms=bfMoves(me,id);if(!ms.length){BF.pick=null;back();return}
   document.documentElement.classList.add('bf-holding');document.querySelectorAll(`.mine [data-card="${id}"]`).forEach(e=>e.classList.add('bf-picked'));
   const seen={};for(const x of ms){if(seen[x.z])continue;seen[x.z]=1;const lab=x.m.act==='trouble'?'Fight it':x.m.card!=null&&cd(x.m.card).sp==='portal'?'Open it':ms.filter(y=>y.z===x.z).length>1?bfShort(moveLabel(x.m)).replace(/ .*/,'')+'…':bfShort(moveLabel(x.m));
@@ -47,7 +48,7 @@ function bfMark(){if(typeof rdLift==='function')setTimeout(rdLift,0);document.qu
 // where the picked card goes and what that does, in whole words
 function bfAim(id,ms){const c=cd(id),m=ms[0].m,z=ms[0].z;
   if(ms.some(x=>x.z!==z&&!BFSIDE.includes(x.m.act))&&z[0]!=='p')return ['the side','help it'];
-  if(m.act==='trouble')return ['the door','fight it'];if(m.act==='resurrect')return ['the door','use the last discard'];if(c.sp==='portal')return ['the door','open the portal'];if(m.act==='phantom')return ['your hero',`add its level (+${c.lvl})`];if(m.act==='enthrall')return ['a rival','sing for help'];if(c.steed)return ['your hero','ride it'];if(c.sp==='poach')return ['a rival','take their hireling'];
+  if(isB(c))return ['your hero','fix it to a card'];if(m.act==='arrow')return ['a side','shoot an arrow'];if(m.act==='shadow')return ['a rival','steal a card'];if(m.act==='trouble')return ['the door','fight it'];if(m.act==='resurrect')return ['the door','use the last discard'];if(c.sp==='portal')return ['the door','open the portal'];if(m.act==='phantom')return ['your hero',`add its level (+${c.lvl})`];if(m.act==='enthrall')return ['a rival','sing for help'];if(c.steed)return ['your hero','ride it'];if(c.sp==='poach')return ['a rival','take their hireling'];
   if(z==='hero')return ['your hero',c.t==='item'?'wear it':c.t==='race'||c.t==='class'?'become '+c.n:c.t==='level'?'go up a level':'use it'];
   if(z[0]==='p')return ['a rival',c.t==='curse'?'curse them':m.act==='give'?'give it':m.act==='backstab'?'backstab them':m.act==='steal'?'steal it':c.t==='level'?'give a level':'use it'];
   if(z==='disc')return ['the discard pile','throw it away'];return [z==='fh'?'the heroes':'the monster',m.act==='toss'?'throw it away':'use it']}
@@ -177,8 +178,8 @@ function bfTeach(me){bfFinger(null);return;if(!G||!G.learn||me<0||G.winner||side
   bfFinger(null)}
 // ---- one short line for "what to do now" (≤ 8 words) ----
 // the first time a new kind of card is in your hand, the one guidance line explains it (while you have a legal move with it)
-const XTELL={orc:'Orc: hit by a curse? Lose a level instead.',gnome:'Gnome: in a fight, add the level of a monster card.',bard:'Bard: pay a card, roll higher, a rival helps free.',ranger:'Ranger: pay cards to ride a monster, not fight it.',steed:'Steed: put it on your hero, its bonus always counts.',gear:'Steed gear: counts only while you ride a steed.',hire:'Hireling: hire it. It can take the fall for you once.',portal:'Portal: put it on the door for a new dungeon.',dungeon:'The big card is a rule for everybody. Tap it.'};
-const xKind=c=>!c.x3?'':c.t==='race'?c.race:c.t==='class'?c.cls:c.steed?'steed':c.gear?'gear':c.sp==='hire'?'hire':c.sp==='portal'?'portal':'';
+const XTELL={orc:'Orc: hit by a curse? Lose a level instead.',gnome:'Gnome: a monster card adds its level.',bard:'Bard: roll higher, a rival helps free.',ranger:'Ranger: pay cards to ride a monster.',steed:'Steed: put it on your hero.',gear:'Steed booster: put it on the steed you ride.',boost:'Booster: fix it to one of your items.',hire:'Hireling: takes the fall for you, once.',portal:'Portal: put it on the door.',dungeon:'The big card rules everybody. Tap it.'};
+const xKind=c=>!c.x3?'':c.t==='race'?c.race:c.t==='class'?c.cls:c.steed?'steed':c.gear?'gear':c.att?'boost':c.sp==='hire'?'hire':c.sp==='portal'?'portal':'';
 function xTell(me){if(!UI.xk||UI.xk.gid!==G.gid)UI.xk={gid:G.gid,told:{},cur:null};const K=UI.xk;if(K.cur&&K.cur.ln!==G.ln){K.told[K.cur.k]=1;K.cur=null}
   const live=!!G&&!G.winner&&['setup','main','post'].includes(G.phase)&&me>=0&&sideToAct()===me&&P(me).human&&!G.q&&!PB.cur&&!G.les&&!G.tut&&!(typeof tutOn==='function'&&tutOn());
   if(!live)return null;if(K.cur)return K.cur;const vm=validMoves(me);let k=null,x3=null;
@@ -207,7 +208,7 @@ function bfAv(p,cls){const kind=classes(p)[0]||(races(p)[0]==='halfling'?'half':
       return `<button class="bfdoor" data-a="bfkick" aria-label="Kick open the door"><span class="bfdi">${typeof cardBack==='function'?cardBack('door'):''}</span><span class="bfkick">KICK!</span><span class="bfboot" aria-hidden="true">🥾</span></button>`}
     if(G&&!G.cb&&G.phase==='setup'&&(me>=0&&P(me).human||G.mode==='ai'||me<0||curPl().i!==me)){const mineS=me>=0&&P(me).human&&sideToAct()===me;const p=mineS?P(me):curPl();UI.arRes=40;return `<div class="bfstage"><div class="bfbig" style="--c:${PCOL[p.i]}">${bfAv(p,'bfbav')}<b class="bfbstr">${pStr(p)}</b><span class="bfblv">${p.lvl}</span></div>${mineS?'':`<div class="bfcap">${esc(p.nm.split(/[ ,]/)[0])} gears up…</div>`}</div>`}
     if(G&&!G.cb&&G.kicked!=null&&G.phase!=='main'&&!(G.out&&G.out.turn===G.turn&&['after','post','charity'].includes(G.phase))){const c=cd(G.kicked);const a=curPl();const y=isMe(a.i);UI.arRes=132;
-      return `<div class="bfstage"><div class="bfcap">${y?'You':esc(a.nm)} found:</div><div class="row">${cardHTML(G.kicked,{})}</div><div class="bfcap sm">${G.q&&G.q.kind==='wild'?'Ride it, or fight it?':c.sp==='portal'?'A portal! It opened at once':c.sp==='divine'?'It worked at once':c.t==='curse'?'A curse! It hit '+(y?'you':esc(a.nm)):'It went into '+(y?'your':esc(a.nm)+'’s')+' hand'}</div></div>${rollHTML()}`}
+      return `<div class="bfstage"><div class="bfcap">${y?'You':esc(a.nm)} found:</div><div class="row">${cardHTML(G.kicked,{})}${G.kick2!=null?cardHTML(G.kick2,{}):''}</div><div class="bfcap sm">${G.q&&G.q.kind==='wild'?'Ride it, or fight it?':c.sp==='portal'?'A portal! It opened at once':c.sp==='divine'?'It worked at once':c.t==='curse'?'A curse! It hit '+(y?'you':esc(a.nm)):'It went into '+(y?'your':esc(a.nm)+'’s')+' hand'}</div></div>${rollHTML()}`}
     if(G&&!G.cb&&(G.phase==='main'||G.phase==='window')&&G.kicked==null){const a=curPl();UI.arRes=40;return `<div class="bfstage"><div class="bfdoor small" aria-hidden="true"><span class="bfdi">${typeof cardBack==='function'?cardBack('door'):''}</span></div><div class="bfcap">${isMe(a.i)?'Your':esc(a.nm)+'’s'} door</div></div>${rollHTML()}`}
     return _arena.apply(this,arguments)};
   const _mine=mineHTML;mineHTML=function(me){const h=_mine(me);if(me<0||!G.pl[me])return h;const p=P(me);const av=bfAv(p,'bfav');
@@ -228,8 +229,9 @@ function bfAfter(S){if(!G){BF.snap=null;BF.pick=null;bfFinger(null);return}
 document.addEventListener('click',e=>{if(Date.now()<BF.eat){e.stopPropagation();e.preventDefault();return}
   const t=e.target;if(!G)return;const k=t.closest('[data-a="bfkick"]')||(()=>{const b=t.closest('[data-mv]');try{return b&&JSON.parse(b.dataset.mv).act==='kick'?b:null}catch(x){return null}})();
   if(k){e.stopPropagation();e.preventDefault();BF.pick=null;bfKick();return}
+  if(BF.ask&&t.closest('[data-a="askfirst"]')){e.stopPropagation();e.preventDefault();UI.askFirst=!UI.askFirst;bfMark();return}
   if(BF.ask&&!t.closest('#bulbbtn')){const z=t.closest('[data-bfz^="ask"]');e.stopPropagation();e.preventDefault();BF.ask=null;
-    if(z){const i=+z.dataset.bfz.slice(3);const n=BF.askN&&BF.askN[i];if(n!=null){uiAct({act:'ask',tgt:i,opt:n});return}}bfMark();return}
+    if(z){const i=+z.dataset.bfz.slice(3);const n=BF.askN&&BF.askN[i];if(n!=null){const a=askAct();UI.askFirst=false;uiAct({act:a,tgt:i,opt:n});return}}bfMark();return}
   const am=t.closest('[data-a="askmenu"]');if(am){const me=viewSeat();const asks=me>=0?validMoves(me).filter(m=>m.act==='ask'):[];
     if(asks.length&&!asks.some(m=>P(m.tgt).human)){e.stopPropagation();e.preventDefault();BF.pick=null;BF.ask=true;bfFinger(null);bfMark();return}}
   if(BF.pick!=null&&!t.closest('#bulbbtn')){const z=t.closest('[data-bfz]');if(z){e.stopPropagation();e.preventDefault();bfDrop(BF.pick,z.dataset.bfz,null);return}
@@ -273,7 +275,7 @@ autoNoteHTML=function(){const a=UI.autoNote;if(!a||!G)return '';if(!a.at)a.at=Da
 (function(){if(UI.lvl||/jsdom/i.test(navigator.userAgent||''))return;let first=true;try{first=!localStorage.getItem('dkd_learned')&&!localStorage.getItem('dkd_bf')}catch(e){}if(first){UI.lvl='easy';if(!G)render()}})();
 // ---------------------------------------------------------------- the Goal card: one sentence on how to win, three on how to climb.
 // Opens at the start of the first game on this device and whenever the level strip at the top is tapped. Any tap closes it (it never times out).
-const GOAL_TXT={get win(){return `Be the first hero to reach level ${R.WIN}.`},get pts(){return ['Beat a monster: go up a level (big ones give 2).',`Sell ${sellMin().toLocaleString('en')} gold of items: go up a level.`,`Level ${R.WIN} only comes from beating a monster.`]}};
+const GOAL_TXT={get win(){return `Be the first hero to reach level ${R.WIN}.`},get pts(){return ['Beat a monster: go up a level (big ones give 2).',`Sell ${sellMin().toLocaleString('en')} gold of items: go up a level.`,ep()?`Levels ${R.CAPL+1} and ${R.WIN} only come from beating monsters.`:`Level ${R.WIN} only comes from beating a monster.`]}};
 function dkGoal(){if(document.getElementById('dkgoal'))return;const o=document.createElement('div');o.id='dkgoal';o.setAttribute('role','dialog');o.setAttribute('aria-label','How to win');
   const me=typeof viewSeat==='function'&&G?viewSeat():-1;const lv=me>=0&&G.pl[me]?G.pl[me].lvl:1;
   o.innerHTML=`<div class="dkg paper"><p class="dkgk">How to win</p><p class="dkgw">${GOAL_TXT.win}</p><ul>${GOAL_TXT.pts.map(t=>`<li>${t}</li>`).join('')}</ul><p class="dkgy">You are level <b>${lv}</b> of ${R.WIN}</p><button class="btn primary" type="button">Got it</button></div>`;

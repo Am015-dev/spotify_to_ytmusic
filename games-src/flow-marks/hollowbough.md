@@ -55,65 +55,65 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | Frog ambassadors (9 colours) | 9 |  | missing |
-| **FLOW** | New worker sets | 4 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | River board | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Board overlays for great works | 2 | board or map, 5:3 (Flow 16:9) | missing |
-| ? | Pearls | 25 |  | missing |
-| **FLOW** | Point tokens (24 of 3, 32 of 1) | 56 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | River destination cards (6 citizens, 6 places; 4 in play) | 12 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Free river spot | 1 |  | missing |
-| **FLOW** | Keepsake cards | 12 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Great work models | 4 |  | missing |
-| **FLOW** | New deck cards | 20 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New special events | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | New forest places | 4 |  | missing |
-| **FLOW** | X4 keepsake 1: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters | 1 | tile, 1:1 (Flow 1:1) | missing |
-| ? | X4 keepsake 2: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler | 1 |  | missing |
-| **FLOW** | X4 keepsake 3: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 keepsake 4: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 keepsake 5: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings | 1 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | X4 keepsake 6: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 keepsake 7: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 keepsake 8: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 keepsake 9: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts |  |  | missing |
-| no picture | X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts |  |  | missing |
-| no picture | X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts |  |  | missing |
-| **FLOW** | X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Forest place A: 2 pebbles and 1 card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Forest place B: 1 resin + 1 pebble, or draw 4 | 1 |  | missing |
-| **FLOW** | Forest place C: 1 berry, 1 pebble, 1 card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| ? | Frog ambassadors (9 colours) | 9 |  | ours |
+| **FLOW** | New worker sets | 4 | figure (3D source), 1:1 (Flow 1:1) | ours |
+| **FLOW** | River board | 1 | board or map, 5:3 (Flow 16:9) | ours |
+| **FLOW** | Board overlays for great works | 2 | board or map, 5:3 (Flow 16:9) | ours |
+| ? | Pearls | 25 |  | ours |
+| **FLOW** | Point tokens (24 of 3, 32 of 1) | 56 | token picture, 1:1 (Flow 1:1) | ours |
+| **FLOW** | River destination cards (6 citizens, 6 places; 4 in play) | 12 | card picture, 5:7 (Flow 3:4) | ours |
+| ? | Free river spot | 1 |  | ours |
+| **FLOW** | Keepsake cards | 12 | card picture, 5:7 (Flow 3:4) | ours |
+| ? | Great work models | 4 |  | ours |
+| **FLOW** | New deck cards | 20 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | New special events | 6 | card picture, 5:7 (Flow 3:4) | ours |
+| ? | New forest places | 4 |  | ours |
+| **FLOW** | X4 keepsake 1: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters | 1 | tile, 1:1 (Flow 1:1) | ours |
+| ? | X4 keepsake 2: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler | 1 |  | ours |
+| **FLOW** | X4 keepsake 3: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 keepsake 4: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 keepsake 5: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings | 1 | tile, 1:1 (Flow 1:1) | ours |
+| **FLOW** | X4 keepsake 6: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count) | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 keepsake 7: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5 | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 keepsake 8: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5 | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 keepsake 9: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| no picture | X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts |  |  | ours |
+| no picture | X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts |  |  | ours |
+| no picture | X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts |  |  | ours |
+| **FLOW** | X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Forest place A: 2 pebbles and 1 card | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| ? | Forest place B: 1 resin + 1 pebble, or draw 4 | 1 |  | ours |
+| **FLOW** | Forest place C: 1 berry, 1 pebble, 1 card | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good | 1 | card picture, 5:7 (Flow 3:4) | ours |
 
 ## x5: River box extras
 
@@ -182,67 +182,71 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x7: The mountain box
 
-50 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 18. Pictures in: 0. Prompt cards: `exp-x7-bell_foundry`, `exp-x7-cairn_marmot`, `exp-x7-herb_terrace`, `exp-x7-ledge_amber_vein`, `exp-x7-ledge_cloud_library`, `exp-x7-ledge_crystal_nook`, `exp-x7-ledge_eagle_window`, `exp-x7-ledge_echo_wall`, `exp-x7-ledge_goat_gate`, `exp-x7-ledge_porter`, `exp-x7-ledge_postbox_rock`, `exp-x7-ledge_slate_step`, `exp-x7-ledge_sunny_bench`, `exp-x7-ledge_thyme_shelf`, `exp-x7-ledge_warm_hut`, `exp-x7-ledge_windbent_pine`, `exp-x7-rope_bridge`, `exp-x7-weather_hare`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Mountain board | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Weather cards (3 per season) | 12 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Find cards (11 per area) | 33 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Great beast figures | 5 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Home map tiles | 6 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Map tiles | 24 | board or map, 5:3 (Flow 16:9) | missing |
-| ? | Traveller rabbits | 15 |  | missing |
-| **FLOW** | 3-point tokens | 12 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Fox workers | 6 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | Frog ambassador | 1 |  | missing |
-| ? | Saddles (1 spare) | 6 |  | missing |
-| **FLOW** | Cost and points of each of the 24 map tiles | 24 | board or map, 5:3 (Flow 16:9) | not public |
-| **FLOW** | Weather (winter): 1 good less from a forest place (not cards) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Weather (winter): 1 extra good to play a card from hand; free plays stay free | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Weather (winter): no forest places (Lizard own places still open) | 1 |  | missing |
-| **FLOW** | Weather (spring): 1 good or card less at basic places | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Weather (spring): buildings cost 1 extra good even with a card ability | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Weather (spring): after each card played into your city discard 1 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Weather (summer): green cards do not fire when played | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Weather (summer): critters cost 1 extra berry even with an ability |  |  | missing |
-| ? | Weather (summer): no playing from the Meadow (drawing into hand is fine) | 1 |  | missing |
-| **FLOW** | Weather (autumn): each Meadow card costs 1 extra good | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Weather (autumn): after a basic or forest visit discard 1 | 1 |  | missing |
-| **FLOW** | Weather (autumn): at autumn Prepare one worker stays on the card for good | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 1: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 2: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 3: 4 pts with 3 purple cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 4: each berry gained draws 1 card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 5: 4 pts with 4 green cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 6: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 7: 4 pts with 3 travelers | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 8: 4 pts with 3 governance cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 9: may stay out at Prepare to use its place again, plus 1 card and 1 good | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 10: 4 pts with 3 destination cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (foothills) 11: tuck up to 3 critters; later play one for 2 fewer berries | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 1: worker spot: 5 berries | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 2: 4 pts if you pay every map of your expedition | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 4: move a deployed worker here and use the place it left; counts as your action; 1 worker | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 5: if no berry from its placing, 1 berry per good gained there, max 3 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 6: on a purple card of yours: goods equal to its base points | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 7: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 8: worker spot: 3 goods of twig, resin, pebble | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 9: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 10: ignores exclusive places (incl. destinations, forest, journey); not an achieved event | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (peaks) 11: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 1: name a critter, search the deck, take it even over the limit; shuffle | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 2: same for a building | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 3: 6 pts, -1 per purple card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 4: 4 pts with 2 events | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 5: 6, -1 per 2 green cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 6: 1 pt per journey point, max 7 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 7: 6, -1 per traveler | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 9: 6, -1 per destination card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 10: 6, -1 per governance card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X7 find card (ridge) 11: goes last; discard 6 cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| no picture | Mountain board |  |  | ours |
+| no picture | Weather cards (3 per season) |  |  | ours |
+| no picture | Find cards (11 per area) |  |  | ours |
+| no picture | Great beast figures |  |  | ours |
+| no picture | Home map tiles |  |  | ours |
+| no picture | Map tiles |  |  | ours |
+| no picture | Traveller rabbits |  |  | ours |
+| no picture | 3-point tokens |  |  | ours |
+| no picture | Fox workers |  |  | ours |
+| no picture | Frog ambassador |  |  | ours |
+| no picture | Saddles (1 spare) |  |  | ours |
+| no picture | Cost and points of each of the 24 map tiles |  |  | ours |
+| no picture | Weather (winter): 1 good less from a forest place (not cards) |  |  | ours |
+| no picture | Weather (winter): 1 extra good to play a card from hand; free plays stay free |  |  | ours |
+| no picture | Weather (winter): no forest places (Lizard own places still open) |  |  | ours |
+| no picture | Weather (spring): 1 good or card less at basic places |  |  | ours |
+| no picture | Weather (spring): buildings cost 1 extra good even with a card ability |  |  | ours |
+| no picture | Weather (spring): after each card played into your city discard 1 |  |  | ours |
+| no picture | Weather (summer): green cards do not fire when played |  |  | ours |
+| no picture | Weather (summer): critters cost 1 extra berry even with an ability |  |  | ours |
+| no picture | Weather (summer): no playing from the Meadow (drawing into hand is fine) |  |  | ours |
+| no picture | Weather (autumn): each Meadow card costs 1 extra good |  |  | ours |
+| no picture | Weather (autumn): after a basic or forest visit discard 1 |  |  | ours |
+| no picture | Weather (autumn): at autumn Prepare one worker stays on the card for good |  |  | ours |
+| no picture | X7 find card (foothills) 1: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit |  |  | ours |
+| no picture | X7 find card (foothills) 2: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token |  |  | ours |
+| no picture | X7 find card (foothills) 3: 4 pts with 3 purple cards |  |  | ours |
+| no picture | X7 find card (foothills) 4: each berry gained draws 1 card |  |  | ours |
+| no picture | X7 find card (foothills) 5: 4 pts with 4 green cards |  |  | ours |
+| no picture | X7 find card (foothills) 6: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token |  |  | ours |
+| no picture | X7 find card (foothills) 7: 4 pts with 3 travelers |  |  | ours |
+| no picture | X7 find card (foothills) 8: 4 pts with 3 governance cards |  |  | ours |
+| no picture | X7 find card (foothills) 9: may stay out at Prepare to use its place again, plus 1 card and 1 good |  |  | ours |
+| no picture | X7 find card (foothills) 10: 4 pts with 3 destination cards |  |  | ours |
+| no picture | X7 find card (foothills) 11: tuck up to 3 critters; later play one for 2 fewer berries |  |  | ours |
+| no picture | X7 find card (peaks) 1: worker spot: 5 berries |  |  | ours |
+| no picture | X7 find card (peaks) 2: 4 pts if you pay every map of your expedition |  |  | ours |
+| no picture | X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens |  |  | ours |
+| no picture | X7 find card (peaks) 4: move a deployed worker here and use the place it left; counts as your action; 1 worker |  |  | ours |
+| no picture | X7 find card (peaks) 5: if no berry from its placing, 1 berry per good gained there, max 3 |  |  | ours |
+| no picture | X7 find card (peaks) 6: on a purple card of yours: goods equal to its base points |  |  | ours |
+| no picture | X7 find card (peaks) 7: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token |  |  | ours |
+| no picture | X7 find card (peaks) 8: worker spot: 3 goods of twig, resin, pebble |  |  | ours |
+| no picture | X7 find card (peaks) 9: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play |  |  | ours |
+| no picture | X7 find card (peaks) 10: ignores exclusive places (incl. destinations, forest, journey); not an achieved event |  |  | ours |
+| no picture | X7 find card (peaks) 11: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo |  |  | ours |
+| no picture | X7 find card (ridge) 1: name a critter, search the deck, take it even over the limit; shuffle |  |  | ours |
+| no picture | X7 find card (ridge) 2: same for a building |  |  | ours |
+| no picture | X7 find card (ridge) 3: 6 pts, -1 per purple card |  |  | ours |
+| no picture | X7 find card (ridge) 4: 4 pts with 2 events |  |  | ours |
+| no picture | X7 find card (ridge) 5: 6, -1 per 2 green cards |  |  | ours |
+| no picture | X7 find card (ridge) 6: 1 pt per journey point, max 7 |  |  | ours |
+| no picture | X7 find card (ridge) 7: 6, -1 per traveler |  |  | ours |
+| no picture | X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods |  |  | ours |
+| no picture | X7 find card (ridge) 9: 6, -1 per destination card |  |  | ours |
+| no picture | X7 find card (ridge) 10: 6, -1 per governance card |  |  | ours |
+| no picture | X7 find card (ridge) 11: goes last; discard 6 cards |  |  | ours |
+| **FLOW** | Ours: city cards, 6 kinds | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: ledges, 8 of 12 in play | 0 | tile, 1:1 (Flow 1:1) | ours |
+| no picture | Ours: skies, 4 of 7 in play |  |  | ours |
+| no picture | Ours: songs, players + 2 in play |  |  | ours |
 
 ## x8: Mountain box extras
 
