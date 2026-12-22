@@ -1,5 +1,9 @@
 # Deep Signal HANDOFF (W352)
 
+22 Dec: the table and the lesson were redrawn, see TURN.md (it wins over the lines below on layout, tutorial steps and pace). Films before and
+after: film/. The trick rests until a tap (Menu > After each trick can make it run on). Crew faces for Bram, Kito and the drone are drawn in art.js.
+The flare never worked before this (two functions called doFlare); scenarios ds-flare and ds-ask guard it. Status: please retest (owner).
+
 Shelf slug `deep-signal`, folder `games-src/deep-signal/`, branch `shelf/W352-deep-signal` (not deployed).
 
 ## What plays

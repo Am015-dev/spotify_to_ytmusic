@@ -12,7 +12,7 @@ const url = process.argv[2];
     const gxcBtn = async re => { const ls = p.locator('.gxc-btn:visible'); const n = await ls.count(); for (let i = 0; i < n; i++) { const t = (await ls.nth(i).innerText()).trim(); if (re.test(t)) { await pt(ls.nth(i)); return t; } } return null; };
     const through = async () => { for (let i = 0; i < 20; i++) { await p.waitForTimeout(300); const t = await gxcBtn(/^(Play|Play again|Skip|Next|Fight)$/); if (!t) { if (!(await p.locator('.gxc-screen:visible').count())) return true; } } return false; };
     const tut = async () => { for (let i = 0; i < 300; i++) { await p.waitForTimeout(150); const st = await p.evaluate(() => GXT.state().phase === 'end' ? 'end' : GXT.active() && GXT.current() ? GXT.current().id : 'off'); if (st === 'end') return true; if (st === 'off') return false;
-      if (await p.locator('.gxt-next:visible').count()) { await pt('.gxt-next'); continue; } if (st === 'task') await pt('#pool .tcard'); if (st === 'lead') await pt('#hand .cd[data-c="c9"]'); } return false; };
+      if (st === 'lead') await pt('#hand .cd[data-c="c9"]'); if (st === 'sig') await pt('#seat1 .sgrow'); if (st === 'choice') await pt('#hand .cd[data-c="t3"]'); if (st === 'won' || st === 'after') await pt('#chart'); } return false; };
     const play = async () => { for (let i = 0; i < 900; i++) { if (await p.evaluate(() => !!(G.result && UI.ended))) return p.evaluate(() => G.result.ok); 
         if (await p.locator('.gxh-bub button:visible').count()) { await pt('.gxh-bub button'); continue; }
         if (await p.locator('#pool .tcard.legal').count()) { await pt('#pool .tcard', await p.evaluate(() => AIX.draftPick(G, G.draftTurn))); continue; }
@@ -22,10 +22,10 @@ const url = process.argv[2];
         await p.waitForTimeout(80); } return null; };
     await pt('#storyB'); await p.waitForTimeout(500);
     await pt('.gxc-node.next'); await p.waitForTimeout(300); const ok1 = await through();
-    const t1 = ok1 && await tut(); await p.waitForTimeout(700); await pt('.gxt-endc button, .gxt-dlg button'); await p.waitForTimeout(1200);
+    const t1 = ok1 && await tut(); await p.waitForTimeout(700); await pt('.gxt-endc button, .gxt-dlg button'); await p.waitForTimeout(300); const r1 = await play(); await p.waitForTimeout(1500);   // Play on: the rest of mission 1 on the same table
     await p.screenshot({ path: `shots/story-${nm}-1.png` });
     for (let i = 0; i < 6; i++) { if (await p.locator('.gxc-node:visible').count()) break; await gxcBtn(/Continue|Map|Skip|Next/); await p.waitForTimeout(400); }
-    const s1 = await p.evaluate(() => GXC.progress().ch.m1); console.log(nm, 'story 1 (tutorial)', t1 && s1 && s1.beaten ? 'PASS' : 'FAIL', JSON.stringify(s1)); if (!(t1 && s1 && s1.beaten)) fails++;
+    const s1 = await p.evaluate(() => GXC.progress().ch.m1); console.log(nm, 'story 1 (tutorial)', t1 && r1 != null && s1 ? 'PASS (' + (r1 ? 'won' : 'lost') + ')' : 'FAIL', JSON.stringify(s1)); if (!t1 || r1 == null || !s1 || !!s1.beaten !== r1) fails++;
     await pt('.gxc-node.next'); await p.waitForTimeout(300); const ok2 = await through(); const r2 = ok2 ? await play() : null;
     await p.waitForTimeout(2500); await p.screenshot({ path: `shots/story-${nm}-2.png` });
     for (let i = 0; i < 6; i++) { if (await p.locator('.gxc-node:visible').count()) break; await gxcBtn(/Continue|Map|Skip|Next/); await p.waitForTimeout(400); }
