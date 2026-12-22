@@ -125,15 +125,9 @@ window.JY = JY;
     if (G.rx.pat[s] != null) return {};
     var set = {}; swMap(R.pat.cells).forEach(function (i) { set[i] = 1; }); return set;
   }
-  // pcol survives negative numbers (no cloth for them: a plain cloth 0)
-  var pcol0 = pcol;
-  pcol = function (pid) { if (typeof pid !== 'number' || pid < 0) return pcol0(0); return pcol0(pid); };
-
   // the quilt: -2 squares get class off, pattern squares not covered yet class pat, rain squares class wet
-  var quiltEl0 = quiltEl;
-  quiltEl = function (seat, cls) {
-    var q = quiltEl0(seat, cls);
-    if (!G || !G.board || !G.board[seat]) return q;
+  function quilt(q, seat) { // called at the end of quiltEl (ui1)
+    if (!G.rule) return;
     var qs = q.querySelectorAll('.qc'), pat = patCells(seat), wet = wetCells(seat);
     for (var i = 0; i < 81 && i < qs.length; i++) {
       var c = qs[i], v = G.board[seat][i];
@@ -141,32 +135,18 @@ window.JY = JY;
       if (pat[i] && (v === -1 || v === 99)) c.classList.add('pat');
       if (wet[i] && v === -1) c.classList.add('wet');   // still empty: the rain has not passed yet
     }
-    return q;
-  };
+  }
 
-  // after each move: one label over the quilt for the newest event
-  var afterMove0 = afterMove;
-  afterMove = function () {
-    try {
-      var n = (G && G.ev) ? notesFor(G.ev) : [];
-      if (n.length) note(n[n.length - 1]);
-    } catch (e) { }
-    afterMove0();
-  };
-  window.JYNOTE = note;
+  function told() { if (!G || !G.ev || !UI.camp) return; var n = notesFor(G.ev); if (n.length) note(n[n.length - 1]); } // called by afterMove (ui2): one label for the newest event
+  window.JYNOTE = note; JY.quilt = quilt; JY.told = told;
 })();
 
 // ---------- step 5: the tool in my bag, and the saved journey game (wraps the page's functions; ES5)
 (function () {
   'use strict';
-  // after every move a journey game is saved under sw_jgame; the page's own save (sw_save) never runs for a stop
-  var saveGame0 = saveGame;
-  saveGame = function () { if (UI.camp && typeof UI.camp.jy === 'number') return JY.saveNow(); return saveGame0(); };
-
   // the tool in my bag lies beside the quilt (on the laptop beside Advance's row): shown on my turn, dim when it cannot be used now
-  var render0 = render;
-  render = function (fit) {
-    render0(fit); var old = $('#jytool'); if (old) old.remove();
+  JY.bag = function () { // called at the end of render (ui1)
+    var old = $('#jytool'); if (old) old.remove();
     if (!G || G.over || !UI.camp || !G.tool || !G.tool[0] || UI.sel >= 0 || G.pend || !isHuman(swWho(G)) || UI.peek >= 0) return;
     var id = G.tool[0], it = JOURNEY.tools.filter(function (x) { return x.id === id; })[0];
     $('#bd').appendChild(h('button#jytool' + (swToolOk(G, 0) ? '' : '.dim'), { type: 'button', 'data-a': 'jytool', 'data-tool': id, 'aria-label': it.name, 'aria-disabled': swToolOk(G, 0) ? null : 'true' }, h('img', { src: CLOTH.url(it.art, 40), alt: '' }), h('span', it.name.split(' ').pop())));
@@ -183,8 +163,8 @@ window.JY = JY;
   // why a tool cannot be used now (the dim button says it on tap)
   function whyNot(id) {
     if (!G || G.over || G.pend || G.arm) return 'Not now: wait for your turn.';
-    if (id === 'square') return G.btn[0] < 3 ? 'Too few buttons: the spare square costs 3.' : 'No empty square to sew on.';
-    if (id === 'basket') return G.btn[0] < 1 ? 'Too few buttons: the basket costs 1.' : 'Nothing to move: the basket needs a full ring.';
+    if (id === 'square') return G.btn[0] < 2 ? 'Too few buttons: the spare square costs 2.' : 'No empty square to sew on.';
+    if (id === 'basket') return G.btn[0] < 2 ? 'Too few buttons: the basket costs 2.' : 'Nothing to move: the basket needs a full ring.';
     if (id === 'thimble' || id === 'needle') return 'Nothing to buy: no patch you could pay or fit.';
     return 'Not now.';
   }

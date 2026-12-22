@@ -133,7 +133,7 @@ var JYS = (function () {
   // the end of a stop, over the map. r = result of JYC.finish, sc = swStats of my quilt
   function end(i, r, sc, nick) {
     var walkedNew = r.first; map(walkedNew); var st = prog(), last = i === N - 1, box = win('jy-end'), nx = i + 1, leave = function (then) { box.close(); if (walkedNew) { walkedNew = false; sew(then); } else if (then) then(); }; closeX(box, function () { leave(); });
-    box.appendChild(mk('h2', null, r.won ? 'You win by ' + sc.margin : sc.margin ? nick + ' wins by ' + -sc.margin : 'A draw: ' + nick + ' got home first')); box.appendChild(mk('p', null, 'You ' + sc.score + ', ' + nick + ' ' + (sc.score - sc.margin)));
+    box.appendChild(mk('h2', null, r.won ? sc.margin ? 'You win by ' + sc.margin : 'You win: a tie, and you were home first' : sc.margin ? nick + ' wins by ' + -sc.margin : 'A tie, and ' + nick + ' was home first')); box.appendChild(mk('p', null, 'You ' + sc.score + ', ' + nick + ' ' + (sc.score - sc.margin)));
     if (last && r.won) { var q = mk('canvas'); drawQuilt(st, q, Math.min(420, innerWidth - 110)); box.appendChild(q); box.appendChild(mk('p', null, JYC.count(st) === N ? 'The quilt is whole again.' : 'The way is walked. ' + (N - JYC.count(st)) + ' pieces still wait for you.')); }
     else {
       var w = mk('div', 'jy-piece' + (r.won ? ' won' : '')), px = 132, bl = STORY.block(sid(i), px); if (bl.style) bl.style.width = bl.style.height = px + 'px'; w.appendChild(bl);

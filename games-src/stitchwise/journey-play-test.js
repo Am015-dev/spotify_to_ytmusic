@@ -35,10 +35,10 @@ const OUT = process.env.OUT; const t0 = Date.now(); let taps = 0;
     if (!await pg.evaluate(() => ghostOk())) { await tap('[data-a=cancel]'); await tap('[data-a=adv]'); continue; } await tap('[data-a=sew]');
   }
   const res = await pg.evaluate(() => ({ won: swWinner(G) === 0, me: swScore(G, 0).total, he: swScore(G, 1).total, chk: swCheck(G) })); if (res.chk) throw new Error(res.chk);
-  await pg.waitForSelector('#rs .rvban.on', { timeout: 9000 }); await shot('judging'); await tap('#rs button', 'Continue'); await skip(); await pg.waitForSelector('#jymap .jy-end'); await pg.waitForTimeout(300); await shot('end');
+  await pg.waitForFunction(() => document.querySelector('#rvrest') || document.querySelector('#rs .rvban.on'), null, { timeout: 15000 }); if (await pg.$('#rvrest')) await tap('#rvrest'); await pg.waitForSelector('#rs .rvban.on', { timeout: 15000 }); await shot('judging'); await tap('#rs button', 'Continue'); await skip(); await pg.waitForSelector('#jymap .jy-end'); await pg.waitForTimeout(300); await shot('end');
   const txt = await pg.$eval('#jymap .jy-end h2', e => e.textContent), st = await pg.evaluate(i => JY.progress().done[i], STOP - 1);
   if (/You win/.test(txt) !== res.won || (st.w >= 0) !== res.won) throw new Error('end card says "' + txt + '", engine says won ' + res.won);
-  await tap('#jymap .jy-end .jy-btn.go'); if (res.won && STOP < 30) { await pg.waitForFunction(n => { const h = document.querySelector('#jymap .jy-stopcard small'); return h && h.textContent.startsWith('Stop ' + n); }, STOP + 1, { timeout: 9000 }); await shot('next'); } else if (!res.won) await pg.waitForFunction(() => G && !G.over);
+  if (res.won && STOP === 30) await tap('#jymap .jy-end .jy-btn', 'Map'); else await tap('#jymap .jy-end .jy-btn.go'); if (res.won && STOP < 30) { await pg.waitForFunction(n => { const h = document.querySelector('#jymap .jy-stopcard small'); return h && h.textContent.startsWith('Stop ' + n); }, STOP + 1, { timeout: 9000 }); await shot('next'); } else if (!res.won) await pg.waitForFunction(() => G && !G.over);
   if (errs.length) throw new Error('page errors: ' + errs.join(' | '));
   console.log('PASS stop ' + STOP + ' at ' + w + 'x' + hh + ' (' + LOOK + '): ' + (res.won ? 'won ' : 'lost ') + res.me + ' : ' + res.he + ', ' + n + ' turns of mine, ' + taps + ' taps, ' + Math.round((Date.now() - t0) / 1000) + ' s'); await b.close();
 })().catch(e => { console.log('FAIL stop ' + STOP + ' at ' + w + 'x' + hh + ': ' + e.message); process.exit(1); });

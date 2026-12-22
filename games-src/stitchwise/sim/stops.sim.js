@@ -110,7 +110,7 @@ function rpad(s, n) { s = String(s); return s.length >= n ? s : ' '.repeat(n - s
 
 async function report(games) {
   const tasks = [];
-  for (let i = 0; i < NSTOP; i++) for (let lvl = 0; lvl < 3; lvl++) tasks.push({ type: 'report', i, lvl, games });
+  for (let i = 0; i < NSTOP; i++) if (!process.env.ONLY || process.env.ONLY.split(',').includes(String(i + 1))) for (let lvl = 0; lvl < 3; lvl++) tasks.push({ type: 'report', i, lvl, games });
   const rows = await runPool(tasks);
   const lines = [];
   lines.push(`Stitchwise stops: ${games} games per cell, seed-fixed. plain = {n:9,g:.08,r:0,l:.3}; hint = 'hard'. Rival = aiSkill(k, style).`);
@@ -123,7 +123,7 @@ async function report(games) {
   lines.push(`games stopped at the turn cap (counted as losses): ${stuck}`);
   const text = lines.join('\n') + '\n';
   process.stdout.write(text);
-  fs.writeFileSync(LAST, text);
+  if (!process.env.ONLY) fs.writeFileSync(LAST, text);
 }
 
 async function tune(games) {
