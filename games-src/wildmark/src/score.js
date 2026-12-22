@@ -45,8 +45,15 @@ function pvCardLine(a, seat) {
   var s = G.seats[seat], w = pvDesc(s.env, a), v = WM.scoreAnimal(s.env, a, null, G.cards && G.cards[a]), who = seat === meSeat() ? 'you have' : s.name + ' has';
   return ({ bear: 'Bears', elk: 'Elk', salmon: 'Salmon', hawk: 'Hawks', fox: 'Foxes' })[a] + ': ' + who + ' ' + w.text + ' = ' + pvPl(v, 'point', 'points') + (pvSetA(a) ? ' (' + PV_TABLE[a] + ')' : ' (' + cinfo(a).rule + ')');
 }
-var PV_SHORT = { bear: 'Bear pair', elk: 'Elk line', salmon: 'Salmon run', hawk: 'lone Hawk', fox: 'Fox neighbours' };
-function pvPop(p) { return p.slice(0, 2).map(function (x) { return (x.d > 0 ? '+' : '') + x.d + ' ' + (x.a ? (pvSetA(x.a) ? PV_SHORT[x.a] : WM.ANI_NAME[x.a]) : x.t ? WM.TER_NAME[x.t].toLowerCase() : 'acorn'); }).join(', '); }
+function pvShort(x) { return x.a ? (pvSetA(x.a) ? { bear: 'bear pair', elk: 'elk line', salmon: 'salmon run', hawk: 'lone hawk', fox: 'fox friends' }[x.a] : WM.ANI_NAME[x.a]) : x.t ? WM.TER_NAME[x.t].toLowerCase() : 'acorn'; }
+// "+4: makes a first Bear pair"
+function pvReason(pv) { return (pv.d > 0 ? '+' : pv.d < 0 ? '\u2212' : '') + (pv.d ? Math.abs(pv.d) + ': ' + (pv.d < 0 ? pvNegWhy(pv.parts) : pv.parts.slice(0, 2).map(function (x) { return (x.why || x.label).replace(/ \(.*\)$/, ''); }).join(', ')) : 'No points here now.'); }
+// what one more step on this animal's card is worth
+function pvNext(a, seat) {
+  var P = WM.CARDS[a].pts, n = pvDesc(G.seats[seat].env, a).n; if (!pvSetA(a)) return ''; if (a === 'fox') return 'Each new kind beside a fox: +1'; if (n + 1 >= P.length) return 'That is the top value';
+  return ({ bear: 'One more pair', elk: n ? 'A longer line' : 'A first elk', salmon: n ? 'A longer run' : 'A first salmon', hawk: 'One more lone hawk' })[a] + ': +' + (P[n + 1] - P[n]);
+}
+function pvPop(p, n) { return p.slice(0, n || 2).map(function (x) { return (x.d > 0 ? '+' : '\u2212') + Math.abs(x.d) + ' ' + pvShort(x); }).join(', '); }
 function pvSum(p) { return p.reduce(function (n, x) { return n + x.d; }, 0); }
 function pvText(p) { return p.length ? p.map(function (x) { return x.label; }).join(', ') : 'no points now'; }
 // cells to light for a part (the pattern the move completes, or the habitat it grows)
@@ -76,25 +83,43 @@ function pvTok(env, c, a) {
 }
 // best gain of one market pair: best tile spot + rotation, plus the best spot for its animal (the new tile included)
 function pvPair(env, tile, tok) {
-  var spots = WM.spots(env), tokBest = 0;
-  WM.tokSpots(env, tok).forEach(function (c) { tokBest = Math.max(tokBest, pvTok(env, c, tok).d); });
-  var best = { d: -99 };
+  var spots = WM.spots(env), tokBest = 0, tokC = null, best = { d: -99 };
+  WM.tokSpots(env, tok).forEach(function (c) { var d = pvTok(env, c, tok).d; if (d > tokBest) { tokBest = d; tokC = c; } });
   spots.forEach(function (c) {
     WM.rots(tile).forEach(function (r) {
-      var t = pvTile(env, tile, c, r), d = t.d + tokBest;
-      if (tile.a.indexOf(tok) >= 0) { env[c] = { id: tile.id, t: tile.t.slice(), a: tile.a.slice(), key: !!tile.key, rot: r, tok: null }; d = Math.max(d, t.d + pvTok(env, c, tok).d); delete env[c]; }
-      if (d > best.d) best = { d: d, c: c, rot: r };
+      var t = pvTile(env, tile, c, r), d = t.d + tokBest, k = tokC;
+      if (tile.a.indexOf(tok) >= 0) { env[c] = { id: tile.id, t: tile.t.slice(), a: tile.a.slice(), key: !!tile.key, rot: r, tok: null }; var dk = pvTok(env, c, tok).d; if (dk > tokBest) { d = t.d + dk; k = c; } delete env[c]; }
+      if (d > best.d) best = { d: d, c: c, rot: r, k: k };
     });
   });
+  if (best.c == null) return { d: 0, why: '', next: { d: 0 } };
+  // play it for a moment: the biggest reason, and the best single animal it leaves for next turn
+  var s0 = pvScore(env), x = env[best.c] = { id: tile.id, t: tile.t.slice(), a: tile.a.slice(), key: !!tile.key, rot: best.rot, tok: null }, home = best.k != null ? env[best.k] : null;
+  if (home) home.tok = tok;
+  var p = pvParts(s0, pvScore(env)); if (home && home.key) p.push({ d: 1 });
+  best.why = p.length && p[0].d > 0 ? pvShort(p[0]) : 'room to grow'; best.next = { d: 0, a: tok };
+  WM.ANI.forEach(function (a) { WM.tokSpots(env, a).forEach(function (c) { var d = pvTok(env, c, a).d; if (d > best.next.d) best.next = { d: d, a: a }; }); });
+  if (home) home.tok = null; delete env[best.c];
   if (best.d < 0) best.d = 0;
   return best;
 }
 // gains for the 4 market pairs (memoised per market + valley state)
-function pvMarket() {
-  var s = G.seats[G.cur], key = JSON.stringify([G.market.tiles.map(function (t) { return t && t.id; }), G.market.toks, Object.keys(s.env).length, G.cur, G.logN, s.done]);
-  if (PV.memo && PV.memo.key === key) return PV.memo.v;
-  var v = G.market.tiles.map(function (t, i) { var k = G.market.toks[i]; return t && k ? pvPair(s.env, t, k).d : null; });
-  PV.memo = { key: key, v: v }; return v;
+function pvPairs() {
+  var s = G.seats[G.cur], key = JSON.stringify([G.seed, G.market.tiles.map(function (t) { return t && t.id; }), G.market.toks, Object.keys(s.env).length, G.cur, G.logN, s.done]);
+  if (!PV.memo || PV.memo.key !== key) PV.memo = { key: key, p: G.market.tiles.map(function (t, i) { var k = G.market.toks[i]; return t && k ? pvPair(s.env, t, k) : null; }) };
+  return PV.memo.p;
+}
+function pvMarket() { return pvPairs().map(function (x) { return x && x.d; }); }
+// the two pairs worth arguing about: the most points now, and the one that is best counted together with next turn
+function pvOptions() {
+  var p = pvPairs(), b = pvBestCol(pvMarket()), l = -1, both = function (i) { return p[i].d + p[i].next.d; };
+  p.forEach(function (x, i) { if (x && i !== b && (l < 0 || both(i) > both(l))) l = i; });
+  return { p: p, best: b, other: l, grows: l >= 0 && p[l].next.d > p[b].next.d };
+}
+function pickHint() {
+  var o = pvOptions(); if (o.other < 0) return '';
+  var nm = function (i) { return WM.ANI_NAME[G.market.toks[i]] + (G.market.toks[o.best] === G.market.toks[o.other] ? ' with ' + WM.TER_NAME[G.market.tiles[i].t[0]].toLowerCase() : ''); }, a = o.p[o.best], z = o.p[o.other];
+  return 'Most now: ' + nm(o.best) + ', +' + a.d + '. ' + (o.grows ? 'More next turn: ' : 'Close: ') + nm(o.other) + '.';
 }
 function pvBestCol(v) { var b = -1; v.forEach(function (x, i) { if (x != null && (b < 0 || x > v[b])) b = i; }); return b; }
 // ---- the turn verdict: remembered at the pick, told after the animal step
@@ -104,7 +129,6 @@ function pvTurnStart(m) {
   try { var pl = WM.AI.plan(WM.clone(G), 'hard'); sol = pl.pick.t === 'take' ? pl.pick.i : pl.pick.ti; } catch (e) { }
   var ci = m.t === 'take' ? m.i : m.ti;
   var names = G.market.toks.map(function (k) { return k ? WM.ANI_NAME[k] : ''; });
-  UI.rivalMsg = null;
   PV.turn = { v: v, best: b >= 0 ? v[b] : 0, bestI: b, sol: sol, chosen: ci, s0: pvScore(s.env), ac0: s.acorns + (m.t === 'free' ? 1 : 0), seat: G.cur, names: names };
 }
 function pvColName(i) { var t = G.market.tiles[i], k = G.market.toks[i]; return 'column ' + (i + 1) + (k ? ' (' + WM.ANI_NAME[k] + ')' : ''); }
@@ -122,14 +146,11 @@ function pvTurnEnd() {
   var text = pts + ' this turn' + (p.length ? ': ' + why : '') + '. ' + verdict;
   var short = pts + ' · ' + (tag === 'good' ? 'Good move' : tag === 'okay' ? 'Okay move' : 'Poor move') + (alt && T.best > got ? ': ' + T.names[T.bestI] + ' column was +' + T.best : '');
   var V = UI.verdict = { tag: tag, text: text, short: short, at: Date.now(), at0: Date.now() };   // a one-line toast that fades: the full sentence goes to the help log
-  if (typeof helper === 'function') helper('verdict', function () { if (UI.verdict !== V) return; V.at = Date.now(); UI.vdOn = 1; pvStrip(null); }, VD_MS, function () { UI.vdOn = 0; if (G) pvStrip(myTurn() && (G.stage === 'tile' || G.stage === 'tok') ? pvNow() : null); }, 6000);   // F3: waits its turn in the one-helper queue
+  if (G.np < 2) toast(short, VD_MS);
   if (window.GXH && GXH.log) try { GXH.log(text); } catch (e) { }
   return UI.verdict;
 }
-function pvVerdictHTML() { var v = UI.verdict; if (!v || !G || G.over) return ''; return '<div id="verdict" class="vd ' + v.tag + '" role="status" style="animation-delay:-' + Math.max(0, Date.now() - (v.at || Date.now())) + 'ms"><b>' + (v.tag === 'good' ? '&#9733;' : v.tag === 'okay' ? '&#9679;' : '&#9888;') + '</b><span title="' + esc(v.text) + '">' + esc(v.short || v.text) + '</span></div>'; }
 var VD_MS = 3200;   // how long the verdict toast stays before it fades
-// the rival's caption joins the verdict strip (one message box at a time, no toast); cleared when you pick
-function rivalNote(t) { UI.rivalMsg = t; if (typeof toast === 'function') toast(t, 2200); }
 // ---- map previews: the ghost tile (tap a spot) or the spot / animal target under the mouse
 // matching edges the held tile would join at c, turned rot
 function edgeFit(env, c, tile, rot) { var cell = { t: tile.t, rot: rot }, v = 0; WM.nb(c).forEach(function (n, d) { if (env[n] && WM.edgeT(env[n], (d + 3) % 6) === WM.edgeT(cell, d)) v++; }); return v; }
@@ -156,20 +177,6 @@ function pvBadge(x, y, d, c, spot, ghost, best) {
 // F3: why a ringed tile shows a red number: "breaks your Salmon run" (the biggest loss)
 var PV_NEG = { bear: 'breaks your Bear pair', elk: 'breaks your Elk line', salmon: 'breaks your Salmon run', hawk: 'your Hawk is no longer alone', fox: 'your Fox loses a neighbour' };
 function pvNegWhy(parts) { var w = null; (parts || []).forEach(function (x) { if (x.d < 0 && (!w || x.d < w.d)) w = x; }); return w ? (w.a && pvSetA(w.a) ? PV_NEG[w.a] : w.a ? 'costs ' + WM.ANI_NAME[w.a] + ' card points' : w.why) : 'loses points'; }
-// the one preview / verdict strip above the instruction line
-function pvStrip(pv) {
-  var e = $('#pv'); if (!e) { e = document.createElement('div'); e.id = 'pv'; e.setAttribute('aria-live', 'polite'); $('#board').appendChild(e); }
-  var h = '';
-  if (!hintsOn() || UI.tut) { e.innerHTML = ''; e.hidden = true; $('#board').classList.remove('pvon'); return; }   // the guided tutorial keeps one sentence on screen: Rowan's
-  var ng = UI.negT && myTurn() && (G.stage === 'tok' || (G.stage === 'tile' && UI.ghost)) ? UI.negT : null;
-  if (ng) h = '<div class="vd poor neg"><b>−' + Math.abs(ng.d) + '</b><span>' + esc(pvNegWhy(ng.parts)) + '</span></div>';   // F3: a red number on a ringed tile always says why, in one line
-  else if (pv) h = '<div class="vd ' + (pv.d > 0 ? 'good' : pv.d < 0 ? 'poor' : 'okay') + '"><b>' + (pv.d > 0 ? '+' : '') + pv.d + '</b><span>' + esc(pv.what + ': ' + pvText(pv.parts)) + '</span></div>';
-  else if (UI.verdict && UI.vdOn && !G.over && !(myTurn() && G.stage !== 'pick')) h = pvVerdictHTML();   // F3: shown only while the helper queue gives it the floor (the rival's news goes on the instruction line)
-  e.innerHTML = h; e.hidden = !h; $('#board').classList.toggle('pvon', !!h);   // R107: one helper at a time: while the preview / verdict strip shows, the step line and any toast step aside
-  if (h && pv) { var tt = $('#toast'); if (tt) tt.classList.remove('on'); }
-  var ln = $('#line'), lh = ln && getComputedStyle(ln).display !== 'none' ? ln.offsetHeight : 0; e.style.bottom = (lh ? lh + 18 : 10) + 'px';   // sits just above the instruction line
-  var te = $('#toast'); if (te && te.classList.contains('on')) toastPlace(te);
-}
 // mouse: hovering a spot or an animal target previews it (touch: the badges on every spot and the ghost tile do the same)
 (function () {
   document.addEventListener('pointerover', function (e) {
@@ -193,7 +200,7 @@ function goalShow() {
 }
 document.addEventListener('pointerdown', function (ev) { var e = $('#goal'); if (!e || e.hidden) return; document.documentElement.classList.remove('wm-goal'); if (ev.target.closest && ev.target.closest('.gcard') && ev.target.id !== 'goalGo') return; e.hidden = true; if (ev.target.id === 'goalGo') goalShow.eat = Date.now() + 700; }, true);
 document.addEventListener('click', function (ev) { if (goalShow.eat && Date.now() < goalShow.eat) { goalShow.eat = 0; ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);   // Start closes the card and does nothing else (no tap on the tile under it)   // never blocks: any tap outside the card (or Start) closes it and still acts
-document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('#hintsB'); if (!b) return; UI.prefs.hints = hintsOn() ? 0 : 1; savePrefs(); sfx('tap'); if (G) { render(); fitView(false, true); } else hintsSync(); });
+function hintsFlip() { UI.prefs.hints = hintsOn() ? 0 : 1; savePrefs(); sfx('tap'); if (G) render(); else hintsSync(); }
 
 // G5: the acorn counter is a button (touch has no hover title): one line on what acorns do
 document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('#acornCt'); if (!b || !G) return; sfx('tap'); var e = $('#toast'); e.textContent = 'Acorns: 1 point each at the end. Before you pick, spend one to take any tile with any animal, or to replace market animals.'; toastPlace(e); e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 4200); });
