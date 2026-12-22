@@ -137,18 +137,16 @@ html:has(#whyp:not([hidden])) :is(#trow,#mk,#acts){visibility:hidden}   /* what 
 .tbox,.rbox,.pbox,.gcard{padding:18px;display:flex;flex-direction:column;gap:10px}
 .rbox.hasart{background-image:none!important}
 .tcard{overflow:hidden}
-.tban{height:clamp(110px,24dvh,240px);overflow:hidden;background-position:center 62%!important}.tban svg{width:100%;height:100%;display:block}.tban.hasart svg{display:none}
-.ttop{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px 4px;text-align:left}
-.tlogo{flex:0 0 56px;height:56px}.tlogo svg{width:56px;height:56px;display:block}.tlogo.hasart svg{display:none}
-.logo{margin:0;font-size:38px;line-height:1.05;font-weight:800}.tag{margin:0;color:var(--soft)}
-.tbot{display:flex;flex-direction:column;gap:10px;padding:10px 16px 16px}
+.tban{height:clamp(130px,24dvh,240px);margin:10px 10px 6px;padding:8px;box-sizing:border-box;border-radius:10px;background:var(--planks)}.tban svg{width:100%;height:100%;display:block}
+.logo{margin:0;font-size:38px;line-height:1.05;font-weight:800}.tag{margin:0;padding:0 12px;color:var(--soft)}
+.tbot{display:flex;flex-direction:column;gap:10px;padding:10px 16px 12px}
+.tlink{min-height:44px;border:0;background:none;color:var(--soft);font-weight:700;cursor:pointer}
 .big{width:100%;min-height:56px;padding:6px 14px;border:2px solid #fff;border-radius:12px;box-shadow:var(--sh);font-size:20px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
-.big small{font-size:16px;font-weight:400}.tbot .big{order:-1}
+.big small{font-size:16px;font-weight:400}
 html body .tbot .gxt-menu{display:flex;flex-direction:column;line-height:1.15;background:var(--paper);color:var(--ink);border:2px solid #cdb389;box-shadow:none}.gxt-menu span{font-size:16px;font-weight:400}
 .ab.wide{width:100%}
-.tsize{display:flex;align-items:center;justify-content:center;gap:8px}
-.tsz,.sg{min-width:48px;min-height:46px;padding:0 8px;background:var(--paper);border:2px solid #cdb389;border-radius:10px;font-weight:700;cursor:pointer}
-.tsz.on,.sg.on{background:var(--pick);border-color:var(--edge)}
+.sg{min-width:48px;min-height:46px;padding:0 8px;background:var(--paper);border:2px solid #cdb389;border-radius:10px;font-weight:700;cursor:pointer}
+.sg.on{background:var(--pick);border-color:var(--edge)}
 .trow{display:flex;gap:8px}.trow .ab{flex:1 1 0;min-width:0;flex-direction:column;padding:4px 6px;line-height:1.15}.trow small{font-size:14px;font-weight:400}
 .lbl{text-align:left;margin-top:2px;font-weight:700}.seg{display:flex;gap:6px}.sg{flex:1 1 0;min-width:0}.sum{margin:4px 0}
 #goal{position:fixed;inset:0;z-index:32;display:flex;padding:16px;background:rgba(60,35,10,.35)}
@@ -235,6 +233,7 @@ html.wm-clean #cards .ladder,html.wm-clean #bulbbtn{display:none}
   html:has(#whyp:not([hidden])) :is(#trow,#mk,#acts){visibility:visible}html:has(#whyp:not([hidden])) :is(#rivv,#terr){visibility:hidden}
   html.wm-les #lslot{height:240px}
   .rbox{width:min(680px,100%)}.logo{font-size:48px}
+  .tcard{width:min(880px,100%)}.tban{height:clamp(220px,40vh,460px)}.tcard .logo{font-size:72px}.tcard .tag{font-size:20px}.tcard .big,.tcard .tbot .ab{min-height:68px;font-size:22px}.tcard .big small,.tcard .trow small{font-size:17px}.tlink{font-size:18px}
   #edgea .ea small{font-size:16px}
 }
 @media (min-width:1000px) and (max-width:1599px){.ccf{display:none}.cc{gap:4px 2px;padding:6px}.cc b{font-size:20px}.ccp svg{height:64px}#info{gap:8px}#cards{gap:6px}.ladder i{line-height:22px}#terr{gap:6px}}
