@@ -10,12 +10,14 @@ function diceOdds(dt){const n=(f,x)=>DICE[dt+'-'+f].filter(y=>y===x).length;retu
 // log and card text in table words: a wound is a lost life
 function plain(t){return String(t).replace(/\badd a (rain cloud|snow cloud|storm) to this round’s weather/gi,'a $1 comes in the evening').replace(/\badd the hungry-animals die to this round’s weather/gi,'hungry animals may come in the evening').replace(/\bthis round\b/g,'today').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()
   .replace(/\btakes? (\d+) (?:more )?wounds?(?: \(([^)]*)\))?/g,(m,n,w)=>`${/^take /.test(m)?'lose':'loses'} ${n} life${w?': '+w:''}`)
-  .replace(/\beveryone lose\b/gi,x=>x+'s').replace(/\bheals? (\d+) wounds?/g,'gets $1 life back').replace(/\b(\d+) wounds?\b/g,'$1 life').replace(/\bthe acting character gains? (\d+) +determination/gi,'$1 determination for that person').replace(/\bthe acting character\b/gi,'whoever does it')
+  .replace(/\beveryone lose\b/gi,x=>x+'s').replace(/\bheal(s?) (\d+) wounds?/g,(m,s,n)=>`get${s} ${n} life back`).replace(/\b(parrot|fish|wood) source\b/g,(m,k)=>({parrot:'bird',fish:'fishing',wood:'wood'})[k]+' spot').replace(/\binvention (ideas?)\b/g,'tool $1').replace(/\bthe invention deck\b/g,'the unused pile').replace(/\b(\d+) wounds?\b/g,'$1 life').replace(/\bthe acting character gains? (\d+) +determination/gi,'$1 determination for that person').replace(/\bthe acting character\b/gi,'whoever does it')
   .replace(/^Done for tonight$/,'No, keep what we have').replace(/^Night: treat the wounded\?/,'Night. Care for the wounded?').replace(/^Leave it \(discard the card\)/,'Leave it').replace(/\(the card goes into the event deck: (“[^”]+”) may strike later\)/,'But later it may come back as $1.')
   .replace(/\breroll the (wound|success|adventure) die\b/gi,(m,d)=>`throw the ${{wound:'hurt',success:'work',adventure:'surprise'}[d.toLowerCase()]} die again`)
   .replace(/ \(arrives after the actions\)/,'').replace(/ \(usable after the actions\)/,'').replace(/ at place \d+/g,'').replace(/^New land:? ?/,'New land: ').replace(/;/g,',').replace(/\bnon-perishable food\b/g,'dry food').replace(/, we get (?=\d)/g,' and ')}
 const resW=(k,n)=>`${n} ${({food:'food',pfood:'dry food',wood:'wood',fur:'fur'})[k]}`;
 const costW=c=>Object.entries(c).filter(([,v])=>v).map(([k,v])=>resW(k,v)).join(' and ');
+// the last day of the game, or of the story chapter
+const lastDay=()=>{const v=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;return v&&(v.byDay||v.surviveDays)||G.rounds};
 const eaters=()=>living().filter(c=>!c.out);
 // ---------- why a place is closed, and what opens it ----------
 const itemN=n=>/[^s]s$/.test(n)?n:/^[AEIOU]/.test(n)?'an '+n:'a '+n;
@@ -67,6 +69,7 @@ function jobWords(type,tgt,alt){const a=findAct(type,tgt)||{id:-1,type,tgt,alt:a
   return {name:jobName(type,tgt),gives:givesWords(type,tgt,a.alt),cost,why:why?whyWords(why,type,tgt):'',lines:l,need:n.need,max:n.max,roll:n.roll,act:a.id>=0?a:null}}
 // ---------- a morning card in plain words: what happens now, what we can do about it, what if we leave it ----------
 const sent=t=>cap(t.replace(/\.?$/,'.'));
+const NOHARM='Nothing more happens.';
 function cardTold(k,late){const c=CARD[k];
   // what depends on our tools, our weapon or an injury is settled now: say only what really happens
   const real=o=>(o||[]).flatMap(x=>x[0]==='ifItem'?real(has(x[1])?x[2]:x[3]):x[0]==='ifWeapon'?real(G.weapon>=x[1]?x[2]:x[3]):x[0]==='spw'?(G.chars.some(p=>!p.dead&&p.sp&&p.sp[x[1]])&&real(x[2]).length?[[x[0],x[1],real(x[2])]]:[]):[x]);
@@ -79,7 +82,7 @@ function cardTold(k,late){const c=CARD[k];
   const th=c.th,r=th.req||{},one=th.pw==='1-2';const alts=r.alt||[r];const got=o=>(o.items||[]).every(x=>has(x)&&!G.itemsAway)&&(!o.weapon||G.weapon>=o.weapon)&&Object.entries(o.res||{}).every(([x,m])=>(x==='food'?food():G.res[x])>=m);
   const need=reqText(r),gain=o=>say(o).join(' and ')||'the trouble is gone';
   t.job=th.n;t.can=`${th.n} (${one?'1 or 2 pawns':pl(th.pw,'pawn')}${need?', needs '+need+(alts.some(got)?': we have it':': we do not have it yet'):''}). ${one?`With 1 pawn ${gain(th.rw1)}; with 2, ${gain(th.rw2)}.`:sent(gain(th.rw))}`;
-  const lv=say(c.te);t.leave=lv.length?sent(lv.join('; ')):'Nothing more happens.';return t}
+  const lv=say(c.te);t.leave=lv.length?sent(lv.join('; ')):NOHARM;return t}
 // ---------- tonight: what will happen with the plan as it lies on the table now ----------
 // st: bad (it will hurt), maybe (dice decide), ok (covered). id: the place that would change it.
 function jobSure(a){const n=actNeed(a);return a.pw.length>=n.need&&(!n.roll||a.pw.length>=n.max)?1:a.pw.length>=n.need?diceOdds(dtype(a)).s/6:0}
@@ -99,9 +102,11 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
     else add('sky',lo-roof<=0&&!snow?'maybe':'bad',`${sky} tonight${roof?`, roof ${roof}`:', no roof'}: ${over?`up to ${over} food and ${over} wood spoil`:''}${snow?`${over?', ':''}${snow} wood burns for warmth`:''}.${miss?' What is missing costs life.':''}`,Math.min(miss,over||snow)*all*.5,'b_roof')}
   const need=n+(G.night.food||0)*all,own=food();let sure=0,may=0;for(const a of G.plan.acts){let f=0;if(a.type==='gather'){const s=srcs(a.tgt.pos).find(x=>x.i===a.tgt.i);if(s&&s.s!=='wood')f=gatherYield(a.tgt.pos,a.tgt.i)}if(a.type==='threat'&&G.ev.threat[a.tgt]){const th=CARD[G.ev.threat[a.tgt]].th;f=foodIn(th.pw==='1-2'?(a.pw.length>=2?th.rw2:th.rw1):th.rw)}if(a.type==='hunt'&&a.pw.length>=2)f=2;if(!f||!a.pw.length)continue;const p=jobSure(a);if(p===1)sure+=f;else if(p)may+=f}
   const rot=Math.min(own+sure,Math.max(0,lo-roof)),have=own+sure-committed().food-rot;
-  if(have>=need)add('food','ok',`Food: we eat ${need} of our ${have}.`);
+  const rotHi=Math.min(own+sure,Math.max(0,hi-roof));
+  if(have>=need&&have+rot-rotHi<need)add('food','maybe',`Food for all only if no second cloud comes: the weather may spoil ${rotHi}.`,0,'food');
+  else if(have>=need)add('food','ok',`Food: we eat ${need} of our ${have}.`);
   else if(have+may>=need)add('food','maybe',`Food for all only if the dice help. We have ${have} of ${need}.`,2*(need-have)*.4,'food');
-  else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}${rot?` (rain spoils ${rot} first)`:''}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
+  else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}${rot?` (the weather spoils ${rot} first)`:''}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
   if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe','Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
   if(G.wx.storm){const pal=G.camp.pal+planned(a=>a.type==='build'&&a.tgt.k==='pal'&&jobSure(a)===1).length,h=Math.max(0,G.wx.storm-pal);add('storm',h?'bad':'ok',h?`Storm tonight, palisade ${pal}: each loses ${h} life.`:'Storm tonight: our palisade holds.',h*all,'b_pal')}
   if(G.night.wound)add('bad','bad',`A bad night: each loses ${G.night.wound} life.`,G.night.wound*all);
@@ -109,10 +114,10 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   if(G.scen==='stranded'&&!G.sc.rescued&&!planned(a=>a.type==='special'&&a.tgt==='ada'&&jobSure(a)===1).length)add('ada','bad',`Ada loses 2 life on her rock. She has ${CHARS.ada.die-G.sc.ada}.`,0,'sp_ada');
   if(G.sc.kids){const s=have-need;if(s<G.sc.kids)add('kids','bad',`The children need ${G.sc.kids} food too, or we lose the game.`,9,'food')}
   if(SC().tonight)SC().tonight(add);
-  const t0=G.ev.threat[0];if(t0&&G.ev.threat[1]&&!planned(a=>a.type==='threat'&&a.tgt===0&&jobSure(a)===1).length&&CARD[t0].te.length&&opsValue(CARD[t0].te)<0)add('card','bad',`“${CARD[t0].n}” strikes at dawn: ${plain(opsText(CARD[t0].te)).replace(/^./,x=>x.toLowerCase())}`,0,'t0');
+  const t0=G.ev.threat[0];if(t0&&G.ev.threat[1]&&!planned(a=>a.type==='threat'&&a.tgt===0&&jobSure(a)===1).length&&opsValue(CARD[t0].te)<0&&cardTold(t0).leave!==NOHARM)add('card','bad',`“${CARD[t0].n}” strikes at dawn: ${plain(opsText(CARD[t0].te)).replace(/^./,x=>x.toLowerCase()).replace(/\btonight\b/g,'tomorrow night')}`,0,'t0');
   if(G.ev.wait){const B=BEAST[G.ev.wait],w=G.weapon+planned(a=>a.type==='build'&&a.tgt.k==='weapon'&&jobSure(a)===1).length,h=Math.max(0,B.str-w);add('beast',h?'bad':'ok',h?`At dawn a ${B.n.toLowerCase()} attacks: strength ${B.str}, our weapon ${w}. ${h} life lost.`:`At dawn a ${B.n.toLowerCase()} attacks. Our weapon is enough.`,h,'b_weapon')}
   const rank={bad:0,maybe:1,ok:2};o.sort((a,b)=>rank[a.st]-rank[b.st]||b.life-a.life);
-  return {items:o,life:o.filter(x=>x.st==='bad').reduce((s,x)=>s+Math.ceil(x.life),0)}}
+  return {items:o,more:o.some(x=>x.st==='maybe'||x.k==='sky'&&x.st==='bad'),life:o.filter(x=>x.st==='bad').reduce((s,x)=>s+Math.ceil(x.life),0)}}
 // ---------- what holds a castaway back today, and what still waits for them ----------
 function todayOf(c){const o=[];if(c.dead)return o;if(c.pawnMinus)o.push('Only 1 pawn today: a card or an old injury.');if(c.only)o.push(`Today only: ${c.only.map(x=>TNAME[x].toLowerCase()).join(', ')}.`);if(c.noSkills&&!c.npc)o.push('No skills today: a card forbids it.');if(c.pmNext)o.push('Tomorrow only 1 pawn.');
   const s=Object.keys(c.sp||{}).filter(k=>c.sp[k]);if(s.length)o.push(`Injury: ${s.join(', ')}. A later card can make it hurt again; Medicine helps.`);return o}
@@ -126,15 +131,15 @@ function soon(){const r=G.round,R=G.rounds,tb=wxTab(),bad=x=>(tb[x]||[]).filter(
   function soonGoal(){const cg=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(cg&&(cg.byDay||cg.surviveDays))return `${days((cg.byDay||cg.surviveDays)-r+1)} for this chapter.`;switch(G.scen){
     case 'marooned':{const st=5-PILE_CUM.filter(c=>c<=G.sc.pile).length;
       if(!has('fire')){const l=R-r-(explored().has('mountains')?0:1);return explored().has('mountains')?`${days(l)} to make fire. No fire, no rescue.`:`${days(l)} to find mountains: no fire without them.`}
-      if(st){const l=R-r-st+1;return l<=0?`The pile needs ${pl(st,'day')} and we have ${R-r+1}.`:`The pile takes ${pl(st,'more day')}: start within ${pl(l,'day')}.`}
+      if(st){const l=R-r-st+1;return l<=0?`The pile needs ${pl(st,'day')} and we have ${R-r+1}.`:`The pile takes ${pl(st,'more day')}: ${G.sc.pile?'go on':'start'} within ${pl(l,'day')}.`}
       return r<10?`All is ready. Stay alive until day 10.`:'All is ready. The ship can come today.'}
     case 'hexed':{const l=5-G.sc.crosses.length;return `${pl(l,'cross','crosses')} to go, ${pl(R-r+1,'day')} left. Each costs 2 wood.`}
     case 'stranded':return G.sc.rescued?`${pl(R-r+1,'day')} to build the Lifeboat: 6 wood, 4 fur, rope, knife.`:`${pl(Math.ceil((CHARS.ada.die-G.sc.ada)/2),'night')} until Ada dies on the rock.`;
     case 'settlers':{const k=[7,9,11].find(d=>d>r);return k?`A child comes ${k===r+1?'tomorrow':'on day '+k}: 1 more food a night.`:`${pl(R-r+1,'day')} left to finish our home.`}}return ''}}
 // ---------- the goal, with what is done ----------
-const GOALP={marooned:'media/title.webp',hexed:'media/camp-altar.webp',stranded:'media/camp-ada.webp',settlers:'media/table-homestead.webp',volcano:'media/goal-volcano.webp',raiders:'media/goal-raiders.webp'};
+const GOALP={marooned:'media/title.webp',hexed:'media/camp-altar.webp',stranded:'media/camp-ada.webp',settlers:'art/inv-fireplace.webp',volcano:'media/goal-volcano.webp',raiders:'media/goal-raiders.webp'};
 const GOAL1={marooned:'Make a fire and a pile of 15 wood, and a ship will see us on day 10, 11 or 12.',hexed:'The island is cursed. Raise five crosses on five different places within 10 days.',stranded:'Ada sits on a rock in the sea. Fetch her with a raft, then sail home in a lifeboat, within 8 days.',settlers:'No ship will come. Build a home with roof, palisade, weapon and nine tools before day 12 ends.',raiders:'Raiders hunt us. On day 4 we find their fort. Burn their villages to make it weaker, then burn the fort before day 9 ends.',volcano:'The mountain wakes up. Explore the lands and shrines, then sail away in a skiff before day 8 ends. From day 4 lava takes the island.'};
-function goalWords(){if(G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom')return plain(G.cmp.goal.text);switch(G.scen){
+function goalWords(){if(G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom')return [plain(G.cmp.goal.text)].concat(campParts().filter(p=>p[0]!=='day').map(([l,h,n])=>`${cap(l)}: ${n===true?h?'done':'not yet':h+' of '+n}.`)).join(' ');switch(G.scen){
   case 'marooned':return `Fire: ${has('fire')?'burning':'not yet'}. Signal pile: ${G.sc.pile} of 15 wood.`;case 'hexed':return `Crosses: ${G.sc.crosses.length} of 5.`;
   case 'stranded':return `Ada: ${G.sc.rescued?'with us':'on the rock'}. Lifeboat: ${has('lifeboat')?'ready':'not yet'}.`;
   case 'settlers':return `Tools ${G.sc.goals.filter(has).length} of ${G.sc.goals.length}, roof ${G.camp.roof}, palisade ${G.camp.pal}, weapon ${G.weapon}.`;

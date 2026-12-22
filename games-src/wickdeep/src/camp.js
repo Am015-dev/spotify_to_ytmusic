@@ -48,9 +48,10 @@
   C.buy = function (c, h, id) { var why = C.canBuy(c, h, id); if (why) return why; h.gold -= D.ITEM_BY[id].cost; h.items.push(id); return ''; };
   C.sell = function (c, h, id) { var i = h.items.indexOf(id); if (i < 0) return; h.items.splice(i, 1); h.gold += Math.floor(D.ITEM_BY[id].cost / 2); };
   C.available = function (c) { return c.unlocked.filter(function (id) { return !c.done[id]; }); };
-  C.goalsFor = function (seed) {   // two goals to choose from
-    var n = D.GOAL.length, a = seed % n, b = (a + 1 + (Math.floor(seed / n) % (n - 1))) % n;
-    return [D.GOAL[a].id, D.GOAL[b].id];
+  C.goalsFor = function (seed, bad) {   // two goals to choose from; bad = goal ids that cannot be met here, each dealt one is replaced by the next goal in D.GOAL
+    var n = D.GOAL.length, a = seed % n, b = (a + 1 + (Math.floor(seed / n) % (n - 1))) % n, ids = [D.GOAL[a].id, D.GOAL[b].id];
+    if (bad) ids.forEach(function (id, i) { if (bad.indexOf(id) < 0) return; var j = D.GOAL.findIndex(function (x) { return x.id === id; }); for (var k = 1; k < n; k++) { var x = D.GOAL[(j + k) % n].id; if (bad.indexOf(x) < 0 && x !== ids[1 - i]) { ids[i] = x; break; } } });
+    return ids;
   };
   C.partyFor = function (c, goals) {
     return c.party.map(function (h, i) { return { cls: h.cls, lvl: C.lvl(h), cards: h.hand.slice(), perks: h.perks.slice(), items: h.items.slice(), goal: goals ? goals[i] : null }; });

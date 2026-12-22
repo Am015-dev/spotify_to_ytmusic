@@ -25,7 +25,7 @@ for d in (os.path.join(D, 'music'), os.path.join(SP, '..', 'games', 'emberclimb'
 vid = set()   # boss intro videos (games/emberclimb/media/boss-<id>.mp4, owner art from owner-art/install.py)
 for d in (os.path.join(D, 'media'), os.path.join(SP, '..', 'games', 'emberclimb', 'media')):
     if os.path.isdir(d): vid |= {os.path.splitext(f)[0] for f in os.listdir(d) if f.endswith('.mp4')}
-out = rd(os.path.join(S, 'head.html')).replace('/*SHELLCSS*/', shellcss) + rd(os.path.join(S, 'body.html'))
+out = rd(os.path.join(S, 'head.html')).replace('/*SHELLCSS*/', shellcss).replace('/*CARDSCSS*/', rd(os.path.join(S, 'cards.css'))) + rd(os.path.join(S, 'body.html'))
 out = out.replace('/*DEV*/', rd(os.path.join(S, 'dev.js'))).replace('/*DEVREPORT*/', sh('shell', 'gx-devreport.js'))
 out = out.replace('/*ASSETS*/', 'window.ASSETS=' + json.dumps({'items': [{k: x[k] for k in ('stem', 'kind', 'alpha') if k in x} for x in json.loads(assets)['items']]}, separators=(',', ':')) + ';window.MEDIA_PRESENT=' + json.dumps(sorted(present)) + ';window.MEDIA_VIDEO=' + json.dumps(sorted(vid)) + ';').replace('/*CORE*/', core.replace('</script', '<\\/script')).replace('/*GXSCN*/', gxs.replace('</script', '<\\/script')).replace('/*SCN*/', scn.replace('</script', '<\\/script')).replace('/*UI*/', (rd(os.path.join(S, 'story.js')) + '\n' + ui).replace('</script', '<\\/script')).replace('/*SOUND*/', 'window.MUSIC_PRESENT=' + json.dumps(sorted(mus)) + ';' + sound).replace('/*HELP*/', rd(os.path.join(S, 'help.js'))).replace('/*TUTOR*/', tutor).replace('/*CAMP*/', 'window.CAMPAIGN=' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'))), separators=(',', ':')) + ';' + camp)
 import base64   # shelf menu faces (same block build-all injects; id gx-menu keeps it idempotent)

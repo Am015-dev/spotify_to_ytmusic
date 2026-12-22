@@ -86,17 +86,17 @@
     "aiStyle": "plain"
    },
    "setup": {
-    "tutorial": true
+    "heroes": ["w"], "floors": 1, "boss": "gnawer", "hpPct": 100
    },
    "twist": null,
    "goal": {
-    "type": "custom",
+    "type": "win",
     "value": null,
-    "text": "Finish the guided first fight."
+    "text": "Win a fight on the stairs, then beat the Gnawer at the gate."
    },
    "stars": [
     {
-     "text": "Finish the guide",
+     "text": "Win",
      "test": {
       "k": "won"
      }
@@ -124,7 +124,7 @@
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The guide repeats more slowly."
+    "text": "Double HP for you, and foes have less HP."
    }
   },
   {
