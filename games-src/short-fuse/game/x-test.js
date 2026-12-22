@@ -59,6 +59,17 @@ R('70: a full pair gives its cutter one more link, a bonus one extra, a cup beco
   seven();const b=SH.linkMap.bonus.find(r=>SH.linkMap.cells[r].includes(3));S().link[b]=1;tk([b,1-SH.linkMap.cells[b].indexOf(3)]);must(dual(1,B(3,1),3));ans(()=>true);exp(X.G.q.kind,'drawLink','extra link');ans(()=>true);exp(sum(S().link),3);
   seven();const c=SH.linkMap.cup.find(r=>SH.linkMap.cells[r].includes(6));S().link[c]=1;tk([c,1-SH.linkMap.cells[c].indexOf(6)]);must(dual(1,B(6,1),6));exp(S().cups,1)});
 R('70: all four at once need both boxes linked',()=>{game(70,4);S().link=Array(13).fill(0);S().link[0]=1;rig([[B(6),B(6,1),B(6,2),B(6,3)],[B(1)],[B(12)],[B(10)]]);act(0);no({a:'solo',v:6});S().link[1]=1;must({a:'solo',v:6});exp([S().t[0][1],S().t[1][0]],[1,1])});
+// ===== x3 =====
+BOX='x3';
+const at=()=>X.G.ms.heart.at;const pair=(w,h)=>{game(71,2);rig(w);at().splice(0,2,...h);act(0)};
+R('Job 71 is for exactly two players, two stands each',()=>{exp(X.MISSIONS[71].pl,[2]);for(const np of [3,4,5]){let threw=0;try{start(71,np)}catch(e){threw=1}exp(threw,1,np+' players')}start(71,2);exp(X.G.st.map(s=>s.pos).sort(),[0,0,1,1])});
+R('48 blue, 1 red, 4 yellow: one yellow on every stand',()=>{for(let s=1;s<9;s++){start(71,2,{seed:s});exp([sum(col('b')),sum(col('r')),col('y')],[48,1,[1,1,1,1]]);clean()}});
+R('Each player puts a heart beside one of their own two stands before the first turn',()=>{start(71,2);for(const w of [0,1]){const q=X.G.q;exp([q.kind,q.who],['heartPlace',w]);exp(q.opts.map(o=>X.G.st[o.d.si].pos),[w,w]);must({a:'q',i:1},w)}exp(at(),[1,3])});
+R('Gear: one random card, or for a couple the digits of the years together',()=>{const eq=y=>{start(71,2,y?{years:y}:{});return X.G.eq.map(e=>e.id)};exp(eq(0).length,1);yes(new Set([1,2,3,4,5,6].map(s=>{start(71,2,{seed:s});return X.G.eq[0].id})).size>1,'always the same card');exp(eq(5),['eq5']);exp(eq(12),['eq1','eq2']);clean()});
+R('A zero or the same digit twice: the second card is a free choice',()=>{for(const y of [10,33]){start(71,2,{years:y});exp(X.G.eq.map(e=>e.id),['eq'+(y===10?1:3)]);exp([X.G.q.kind,X.G.q.who],['heartGear',0]);const o=X.G.q.opts.map(x=>x.d.id);yes(!o.includes(X.G.eq[0].id)&&o.length===11,'choices '+o);ans(x=>x.d.id==='eq6');exp(X.G.eq.map(e=>e.id)[1],'eq6');clean()}});
+R('You may only point at the partner stand with the heart; your own wire may come from either of your stands',()=>{pair([[B(4)],[B(7)],[B(4,1),B(7,1)],[B(4,2),B(7,2)]],[0,3]);no(dual(2,B(4,1),4));no(dual(2,B(7,1),7));must(dual(3,B(7,2),7));exp(sl(1)[0].cut,1);pair([[B(4)],[B(7)],[B(4,1),B(7,1)],[B(4,2),B(7,2)]],[0,3]);must(dual(3,B(4,2),4));exp(sl(0)[0].cut,1)});
+R('Probes obey the heart as well',()=>{pair([[B(4)],[B(7)],[B(4,1),B(7,1)],[B(4,2),B(7,2)]],[0,3]);X.G.seats[0].ch='ch_captain';X.G.seats[0].chUsed=0;no({a:'dual',st:2,ks:[0,1],v:4,tool:'dd'});must({a:'dual',st:3,ks:[0,1],v:4,tool:'dd'})});
+R('At the end of your turn you may move your own heart to your other stand, or leave it',()=>{for(const mv of [0,1]){pair([[B(4),B(5)],[B(7)],[B(4,1),B(7,1)],[B(5,1),B(7,2)]],[0,2]);must(dual(2,B(4,1),4));exp([X.G.q.kind,X.G.q.who],['heartMove',0]);must({a:'q',i:mv},0);exp(at(),[mv,2])}});
 // ---------- runner ----------
 const only=process.argv[2];let ok=0,bad=0;for(const t of T){if(only&&t.b!==only)continue;try{t.fn();ok++}catch(e){bad++;console.log('FAIL '+t.n+' '+t.name+': '+e.message)}}
 console.log(`x-test: ${ok} pass, ${bad} fail`);if(process.argv.includes('--list'))T.forEach(t=>console.log(t.n,t.name));process.exit(bad?1:0);

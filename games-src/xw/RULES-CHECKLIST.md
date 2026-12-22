@@ -78,7 +78,7 @@ overrule them:
 39. Edge test is exact: ending with the base edge 1 mm inside the table is fine, 2 mm outside destroys the ship.
 40. A ship destroyed by an asteroid hit is removed at once (its damage cards go to the discard pile) and takes no further part in the round.
 41. Asteroid: a ship whose template or final position overlaps an asteroid rolls ONE attack die: hit = 1 damage, crit = 1 critical damage (faceup), else nothing.
-42. Overlapping several asteroids in one maneuver still costs only ONE attack die (1 damage, not 3).
+42. Overlapping several asteroids in one maneuver costs one attack die for EACH of them, nearest first; it stops when the ship is destroyed.
 43. A ship that overlapped an asteroid skips its Perform Action step.
 44. A ship that ends its move on top of an asteroid cannot attack that round.
 
@@ -143,7 +143,7 @@ overrule them:
 86. Destroyed ships are removed and their damage cards go to the discard pile; locks on them are gone.
 87. When the damage deck runs out, the discard pile is shuffled into a new deck.
 88. Hull Rupture card: counts 2 damage and a faceup 1-damage ship dies with 2 more cards worth.
-89. Flash Blindness: the next time the ship attacks it cannot modify its attack dice (no focus, no rerolls); the card is then flipped facedown.
+89. Flash Blindness: the next time the ship attacks it rolls no attack dice; the card is then flipped facedown.
 90. Cockpit Fire: at the start of each Combat phase roll an attack die; a hit deals 1 damage (the faceup card itself counts 1, so hull 3 -> 1 left).
 91. Shattered Canopy: from the round after it is dealt, the ship's pilot skill counts as 0.
 92. Engine Stutter: all turn maneuvers count as red.
@@ -171,13 +171,13 @@ overrule them:
 ## Win
 
 110. The game ends when all ships of one side are destroyed; the other side wins.
-111. If the last ships of both sides are destroyed simultaneously, the player with initiative wins (tie-break rule used by this adaptation).
+111. If the last ships of both sides are destroyed simultaneously, the game is a draw.
 112. The game continues while both sides still have a surviving ship.
 
 ## Ability
 
 113. Kael Varro (hero pilot): when defending, may change 1 focus result to an evade (without a focus token).
-114. Tomas Brink: other friendly ships at range 1 of him cannot be attacked if the attacker could attack him instead.
+114. Tomas Brink, once per game from the start of combat: for that round friends at range 1 cannot be attacked by an attacker that could attack him instead; no guard, no protection; no second use.
 115. "Knifepoint": when attacking at range 1 roll 1 additional attack die.
 116. "Hex": when defending, attackers cannot spend focus tokens or reroll attack dice.
 117. "Nightjar": after flying a green maneuver may take a free focus action.
@@ -191,5 +191,5 @@ overrule them:
 
 ## Expansion
 
-125. Ion token: an ionised small ship does not use its dial; it flies a white straight 1, loses the token, and takes no action.
+125. Ion token: an ionised small ship does not use its dial; it flies a white straight 1, loses the token, then takes its action as normal.
 126. A large ship needs 2 ion tokens to be ionised.

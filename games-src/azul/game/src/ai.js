@@ -25,6 +25,7 @@ function bestCell(S,p,r,col){// best legal space for glaze col (or prisms only) 
   let best=-1,bv=-1e9;for(let c=0;c<5;c++){if(p.wall[r][c]>=0)continue;
     if(!S.ex.gray){if(col>=0&&c!==WALLCOL(col,r))continue}
     else if(col>=0&&p.wall.some(row=>eff(row[c])===col))continue;
+    if(col>=0&&printAt(r,c)>=0&&printAt(r,c)!==col)continue;
     let v=cellValue(S,p,r,c,col);if(S.ex.gray&&col>=0)v+=(c===WALLCOL(col,r)?.6:0)+colFreedom(p,c,col)*.15;if(v>bv){bv=v;best=c}}return {c:best,v:bv}}
 function colFreedom(p,c,col){let f=0;for(let k=0;k<5;k++)if(k!==col&&!p.wall.some(row=>eff(row[c])===k))f++;return f}
 function lineTerm(S,p,r,L,near){const n=L.length;if(!n)return 0;const lc=lineColour(L);const b=bestCell(S,p,r,lc);

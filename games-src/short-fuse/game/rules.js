@@ -91,6 +91,12 @@ const PAGES=[
   ['row',I('order'),'69, Left to Right','Cut only the first open number of a row. A full row opens a break cup.'],
   ['row',I('map'),'70, Loose Ends','Cut only numbers linked to the start. A full pair gives one more link.'],
   ['line','<b>Break cup:</b> pass your turn and name who goes next. Nothing fits and no cup? A step burns.']]},
+ {id:'x3',on:()=>xOn('x3'),title:'Extra: two hearts',blocks:[
+  ['line','Job 71, for exactly two players. 48 blue, one red, and one yellow dealt to every stand.'],
+  ['row',H('tap'),'Your heart','It lies beside one of your two stands. Your partner may only point there.'],
+  ['row',H('cut'),'Your own wire','It may come from either of your stands.'],
+  ['row',H('turn'),'After your turn','You may move your own heart. No talking about it.'],
+  ['row',H('gear'),'Gear','One random card. A couple uses its years together: 5 years is card 5, 12 years is cards 1 and 2. A zero or a double digit: the second card is your choice.']]},
  {id:'words',title:'Words used here',blocks:[
   ['table',[['Word','Means'],['Stand','Your rack of wires'],['Foreman ★','Takes the first turn'],['Tag','Put an info token before a wire'],['Gear','Equipment cards'],['Personal tool','The tool on your crew card'],['Validation token','That value is finished']]]]},
  {id:'page',title:'On this page',blocks:[
