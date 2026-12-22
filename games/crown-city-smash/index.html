@@ -67,23 +67,7 @@ header .btn{background:#fff;color:#1a1320}
 .rolls{display:flex;gap:.35rem;align-items:center;margin-top:.55rem;font-weight:800}
 .pip{width:14px;height:14px;border-radius:50%;border:2px solid #1a1320;background:var(--yellow)}
 .pip.used{background:transparent}
-.market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-.pc{border:3px solid #1a1320;border-radius:12px;background:#fffdf5;color:#1a1320;display:flex;flex-direction:column;overflow:hidden;box-shadow:3px 3px 0 var(--shadow);min-height:168px}
-.pc .hd{display:flex;align-items:center;gap:.3rem;padding:.25rem .35rem;background:var(--purple);color:#fff;border-bottom:3px solid #1a1320}
-.pc.D .hd{background:var(--red)}
-.pc .cost{flex:none;width:28px;height:28px;border-radius:50%;background:var(--energy);border:2.5px solid #1a1320;color:#fff;display:flex;align-items:center;justify-content:center;font:1.1rem/1 Bangers,Impact,sans-serif}
-.pc .nm{font:1.02rem/1 Bangers,Impact,sans-serif;letter-spacing:.03em}
-.pc .ty{font:.7rem/1 Bangers,Impact,sans-serif;letter-spacing:.08em;padding:.12rem .35rem;background:#1a1320;color:#fff;align-self:flex-start;margin:.3rem .35rem 0;border-radius:4px}
-.pc p{margin:.25rem .4rem .3rem;font-size:.8rem;line-height:1.25;flex:1}
-.pc .buy{margin:0 .35rem .35rem;padding:.2rem;font-size:.85rem}
-.mine{display:flex;flex-direction:column;gap:.35rem}
-.mc{border:2.5px solid #1a1320;border-radius:9px;padding:.25rem .5rem;background:#fffdf5;color:#1a1320;font-size:.85rem}
-.mc b{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:1.02rem;letter-spacing:.03em;color:var(--purple)}
-.legend{display:grid;grid-template-columns:34px 1fr;gap:.3rem .5rem;align-items:center;font-size:.86rem}
-.legend svg{width:30px;height:30px;border:2px solid #1a1320;border-radius:7px;background:#fffdf5}
-#log{max-height:230px;overflow:auto;font-size:.86rem;margin:0;padding-left:1.1rem}
-#log li{margin:.12rem 0}
-#log li.me{font-weight:900}
+
 .hidden{display:none!important}
 #modal{position:fixed;inset:0;background:rgba(26,19,32,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .dlg{background:var(--card);border:4px solid #1a1320;border-radius:18px;box-shadow:8px 8px 0 #1a1320;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:1rem 1.2rem}
@@ -94,17 +78,10 @@ header .btn{background:#fff;color:#1a1320}
 .row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0}
 .row .btn{padding:.25rem .6rem}
 .row .btn.on{background:var(--yellow);color:#1a1320}
-.monpick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem}
-.monpick button{border:3px solid #1a1320;border-radius:12px;background:#fffdf5;padding:.2rem;box-shadow:3px 3px 0 var(--shadow)}
-.monpick button.on{background:var(--yellow)}
-.monpick svg{width:100%;height:auto;display:block}
-.monpick span{display:block;font:.85rem/1 Bangers,Impact,sans-serif;letter-spacing:.04em;color:#1a1320;padding-bottom:.15rem}
-@media (max-width:560px){.monpick{grid-template-columns:repeat(3,minmax(0,1fr))}.market{grid-template-columns:1fr}.pc{min-height:0}}
 .hl{outline:5px solid var(--blue)!important;outline-offset:3px;position:relative;z-index:5}
 #coach{border-color:var(--blue)}
 #coach h3{color:var(--blue)}
-.rules h3{margin:.8rem 0 .2rem;font-size:1.35rem;color:var(--purple)}
-.rules p,.rules li{font-size:.93rem}
+
 g.seat{cursor:pointer}
 .score{display:none}
 @media (max-width:700px){.score{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-top:.6rem}
@@ -136,18 +113,11 @@ g.seat{cursor:pointer}
 .die.sm{width:40px;height:40px;border-width:2.5px;box-shadow:2px 2px 0 var(--shadow)}
 .die.sm svg{width:28px;height:28px}
 .mdice{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .5rem}
-.pc.C .hd{background:var(--blue)}
-.pc .hd .cicon{margin-left:auto;flex:none}
+
 .cicon{width:26px;height:26px;display:block;background:#fffdf5;border:2px solid #1a1320;border-radius:7px}
-.pc.sugg{outline:4px solid var(--yellow);outline-offset:2px;position:relative}
-.pc.sugg::before{content:"SUGGESTED";position:absolute;top:-11px;right:8px;background:#1a1320;color:var(--yellow);font:11px/1 Bangers,Impact,sans-serif;letter-spacing:.08em;padding:3px 6px;border-radius:5px;z-index:1}
-.pc{overflow:visible}
-.mc.C b{color:var(--blue)} .mc.E b{color:#23874f} .mc.M{background:#ffe3f2} .mc.M b{color:#b0306f}
-.mc.hand{border-style:dashed}
-.mc i{font-size:.75rem;color:#7b6c80}
+
 .pass{background:var(--yellow);color:#1a1320;border:2.5px solid #1a1320;border-radius:9px;padding:.3rem .6rem;font-weight:900}
-.monpick{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
-.pc .hd{border-radius:9px 9px 0 0}
+
 /* v3: 3D stage */
 .stage{display:none;position:relative;width:100%;border:4px solid #1a1320;border-radius:14px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;background:#2b1055}
 body.three .stage{display:block}
@@ -175,19 +145,11 @@ body.three #banner{top:12px}
 @media (max-width:1560px){header .sub{display:none}}
 header .btn{padding:.3rem .65rem}
 /* v5: expansions + UX */
-.exps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.4rem;margin:.2rem 0 .5rem}
-.ex{border:2.5px solid #1a1320;border-radius:10px;background:#fffdf5;color:#1a1320;text-align:left;padding:.3rem .5rem;box-shadow:2px 2px 0 var(--shadow)}
-.ex b{display:block;font-size:.86rem}.ex small{display:block;font-size:.72rem;color:#5b4d60;line-height:1.2}
-.ex.on{background:#d9f5e3;border-color:#1f9d5c}
+
 .btn.mini{padding:.05rem .45rem;font-size:.75rem;margin-left:.3rem}
 .die.sugg{outline:3px dashed #3a86ff;outline-offset:2px}
 .die.sp-b{background:linear-gradient(160deg,#ffd0d0,#ff8f8f)}.die.sp-b.kept{background:linear-gradient(160deg,#fff4a8,#ffd23f)}
 .die.sp-f{background:linear-gradient(160deg,#fff2c4,#f4c95d)}.die.sp-f.kept{background:linear-gradient(160deg,#fff4a8,#ffd23f)}
-.mc.K{background:#efe3ff}.mc.K b{color:#6a2fc2}.mc.T b{color:#b35c00}.mc.W b{color:#b0306f}.mc.B{background:#ffe0e0}.mc.B b{color:#c1121f}
-table.stats{width:100%;border-collapse:collapse;font-size:.86rem;margin:.4rem 0}
-table.stats th,table.stats td{border-bottom:2px solid #1a1320;padding:.25rem .3rem;text-align:center}
-table.stats td:first-child,table.stats th:first-child{text-align:left}
-table.stats tr.win{background:var(--yellow);color:#1a1320}
 
 /* v6: online */
 .online{border:2.5px dashed #1a1320;border-radius:12px;padding:.45rem .6rem;margin:.6rem 0;background:#eef6ff;color:#1a1320}
@@ -361,27 +323,13 @@ body.three #banner{top:auto}
 #youbox b.t{font:1.1rem/1 Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em}
 #youbox .btn{padding:.1rem .5rem;font-size:.8rem;min-height:36px;margin-left:.3rem}
 /* popups (drawers) */
-.gx-drawer{border:4px solid #1a1320;box-shadow:8px 8px 0 #1a1320}
-.gx-drawer-head{border-bottom:3px solid #1a1320}
-.gx-drawer-head h2{font-size:1.5rem;line-height:1;color:var(--red)}
-.gx-drawer #log{max-height:none;font-size:.9rem}
-.gx-drawer .market{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-.gx-drawer .rules h3{margin:.8rem 0 .2rem}
-.gx-drawer h3{font-size:1.35rem;color:var(--purple);margin:.9rem 0 .3rem}
-.gx-drawer .score{display:flex;flex-direction:column;gap:.6rem;margin:0}
-.mon{border:3px solid #1a1320;border-radius:12px;background:#fffdf5;color:#1a1320;overflow:hidden;box-shadow:3px 3px 0 var(--shadow)}
-.mon>b{display:flex;gap:.4rem;align-items:center;padding:.2rem .5rem;font:1.15rem/1.1 Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em;border-bottom:2.5px solid #1a1320}
-.mon>b i{font:italic 800 .75rem Nunito,sans-serif;background:#1a1320;color:#ffd23f;padding:0 .3rem;border-radius:4px}
-.mon .st2{padding:.25rem .5rem;font-weight:900}
-.mon .mine{padding:0 .5rem .5rem}
-.mon.on{outline:4px solid var(--yellow);outline-offset:2px}.mon.ko{opacity:.55}
-.mon.flash{animation:monflash 1.2s ease-out}
+
 @keyframes monflash{0%{outline:6px solid var(--blue)}100%{outline:6px solid transparent}}
 /* modal dialogs that stay (start screen, lobby, game over) fit the viewport */
 #modal{z-index:60}
 /* a drawer opened from the title (Rules) sits above the title modal; its scrim sits between them */
 .gx-scrim.on{z-index:60}
-.gx-drawer.on{z-index:61}
+
 .dlg{max-height:calc(100dvh - 32px)}
 /* the old phone bottom bar is replaced by the dock */
 #dock{display:none!important}
@@ -435,49 +383,34 @@ header.gx-bar [data-gx="dr-menu"]{font-size:1.15rem;min-width:44px}
 .intro .you svg{width:54px;height:54px;flex:0 0 54px}
 .chip{display:inline-block;font:900 .62rem/1.3 Nunito,sans-serif;letter-spacing:.04em;border:1.5px solid #1a1320;border-radius:5px;padding:0 .3rem;vertical-align:middle;background:#fff;color:#1a1320}
 .chip.cD{background:#ffd8cc}.chip.cK{background:#d6f5df}.chip.cC{background:#e8dcff}.chip.cU{background:#ffe9a8}
-.bm .btn[disabled],.pc .btn.buy[disabled]{font-size:.72rem;line-height:1.1;white-space:normal;max-width:150px}
-#log{padding-left:2.6rem}
-#log li.news b{display:block;font:1.02rem/1.1 Bangers,Impact,sans-serif;letter-spacing:.04em}
-#log li.news small{display:block;color:#6b5c70}
-.menu{display:flex;flex-direction:column;gap:.45rem}
-.menu .mrow{text-align:left;justify-content:flex-start;display:block;width:100%}
-.menu .mrow small{display:block}
+.bm .btn[disabled]{font-size:.72rem;line-height:1.1;white-space:normal;max-width:150px}
+
 .dlg.start .lede{font-size:1.02rem;line-height:1.45}.dlg.start .lede b{display:inline;white-space:nowrap}
 .dlg.start .btn.big{font-size:1.25rem;width:100%}
-.dlg.start details.custom{border:2.5px dashed #1a1320;border-radius:10px;padding:.35rem .6rem;margin:.5rem 0}
-.dlg.start details.custom summary{cursor:pointer;font-weight:900;min-height:36px;display:flex;align-items:center;gap:.4rem}
-.dlg.paper{background:#f7f1e1;color:#1a1320;font-family:Georgia,'Times New Roman',serif}
-.dlg.paper .mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px double #1a1320;padding-bottom:.25rem;font-size:.75rem;gap:.5rem}
-.dlg.paper .mast b{font:1.5rem/1 'Times New Roman',Georgia,serif;letter-spacing:.06em;text-align:center}
-.dlg.paper .hl1{font:2rem/1.02 Bangers,Impact,sans-serif;letter-spacing:.03em;color:#1a1320;margin:.5rem 0 .2rem}
-.dlg.paper .deck{font-style:italic;margin:.1rem 0 .5rem}
-.dlg.paper .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;border-top:1.5px solid #1a1320;border-bottom:1.5px solid #1a1320;padding:.4rem 0;margin-bottom:.5rem}
-.dlg.paper h4{margin:0 0 .15rem;font:900 .8rem Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em}
-.dlg.paper .cols p{margin:0;font-size:.9rem}
-@media (max-width:700px){.dlg.paper .hl1{font-size:1.45rem}.dlg.paper .mast b{font-size:1.05rem}#moment b{font-size:1.3rem}.gx-dock-head .advb{font-size:.72rem;padding:.1rem .35rem}}
-#log li:not(.news){font-weight:600;color:#6b5c70;font-size:.82rem}#log li.me:not(.news){color:#1a1320}
+
+@media (max-width:700px){#moment b{font-size:1.3rem}.gx-dock-head .advb{font-size:.72rem;padding:.1rem .35rem}}
+
 @media (max-width:560px){header.gx-bar h1{display:none}header.gx-bar{gap:4px}}
 @media (max-width:560px){header.gx-bar{gap:3px;padding-left:6px}header.gx-bar .gx-ibtn.btn{font-size:.72rem;padding:.1rem .3rem;min-width:36px;border-width:2.5px}}
-.dlg.paper table.stats{width:100%;font-size:.85rem}@media (max-width:560px){.dlg.paper table.stats{font-size:.72rem}.dlg.paper table.stats th:nth-child(n+7),.dlg.paper table.stats td:nth-child(n+7){display:none}}
+
 /* menu test v2: bare text sits 8px+ inside the column of the framed rows (monster picker, buttons) */
-.dlg.start>h2,.dlg.start>p,.dlg.start>details.custom{padding-inline:10px}
-details.custom:not([open])>*:not(summary){display:none}
+.dlg.start>h2,.dlg.start>p{padding-inline:10px}
+
 .dlg.start .acts .btn{margin-inline:-14px;width:calc(100% + 28px)}
-.dlg.start>h2,.dlg.start>p,.dlg.start>details.custom{padding-inline:24px}
+.dlg.start>h2,.dlg.start>p{padding-inline:24px}
 /* UI-BAR 1/6: text floor in panels and dock; panels fit their content */
 :root{--minfs:13px}@media (min-width:1024px){:root{--minfs:16px}}
-html body :is(.gx-drawer,.gx-dock){font-size:max(var(--minfs),1rem)}
-html body :is(.gx-drawer,.gx-dock) :is(small,.small,.muted,.chip,li,b,span,p,td,th,div,button,label){font-size:max(var(--minfs),1em)}
-html body .gx-drawer{height:auto;bottom:auto;max-height:calc(100dvh - var(--gx-bar-h,56px) - 16px)}
-@media (max-width:999px){html body .gx-drawer{height:auto;bottom:0;max-height:88dvh}}
-html body :is(#log li,#log small,.gx-dock .btn,.gx-dock .banner,#banner,#banner *,#youbox,.gx-drawer i,.gx-drawer em){font-size:max(var(--minfs),1em)!important}
-html body .gx-drawer-head{height:56px;box-sizing:border-box}html body .gx-drawer-head .gx-x{font-size:1.5rem;line-height:1}
+html body .gx-dock{font-size:max(var(--minfs),1rem)}
+html body .gx-dock :is(small,.small,.muted,.chip,li,b,span,p,td,th,div,button,label){font-size:max(var(--minfs),1em)}
+
+html body :is(.gx-dock .btn,.gx-dock .banner,#banner,#banner *,#youbox){font-size:max(var(--minfs),1em)!important}
+
 .die{min-width:44px;min-height:44px}
 /* W666 HUD (PC): a slim bar of round icon buttons, the board fills the screen, the side panel opens only when pinned */
 html:not(.ph) header.gx-bar .gx-ibtn{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;justify-content:center;flex:0 0 auto}
 html:not(.ph) header.gx-bar .gx-ibtn .ico{width:22px;height:22px;margin:0}
 html:not(.ph) .gx-reopen{display:none!important}
-html:not(.ph) .gx-drawer-head .gx-x{min-width:44px;min-height:44px}
+
 #bpc{display:none}
 html:not(.ph) #bpc{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;max-width:calc(100% - 24px)}
 html:not(.ph) #bpc[hidden],#bpcln[hidden]{display:none}
@@ -487,8 +420,7 @@ html:not(.ph) #bpc[hidden],#bpcln[hidden]{display:none}
 html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing{visibility:visible;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));max-height:62vh;z-index:30;border:4px solid #1a1320;border-radius:16px;box-shadow:8px 8px 0 #1a1320;overflow:auto}
 html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing .gx-dock-head,html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing #dockbody>:not(#choice){display:none}
 /* 19 Dec: Customise label on its own line, the description under it at full width (no lone arrow, no squeezed column) */
-.dlg.start details.custom summary{flex-wrap:wrap;row-gap:2px}
-.dlg.start details.custom summary span.small{flex:1 0 100%;white-space:normal}
+
 
 /* ===== v10 polish: dusk neon chrome, printed card frames, enamel buttons, resin dice (visual only) ===== */
 :root{--hl:rgba(255,255,255,.55);--hl0:rgba(255,255,255,0);--lo:rgba(11,20,33,.07);--drop:0 10px 24px rgba(11,20,33,.18);
@@ -514,14 +446,10 @@ header.gx-bar .gx-ibtn[aria-expanded="true"]{background-color:#ffd23f;box-shadow
 .btn.primary{background-color:#ffd23f;background-image:linear-gradient(180deg,#fff2a8 0%,rgba(255,236,150,0) 50%,rgba(200,120,0,.22) 100%)}
 .btn.danger{background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 55%,rgba(0,0,0,.15))}
 /* panels: layered paper with a soft drop */
-.box,.dlg,.gx-drawer{background-image:linear-gradient(180deg,var(--hl) 0%,var(--hl0) 38%),var(--paperTex)}
+.box,.dlg{background-image:linear-gradient(180deg,var(--hl) 0%,var(--hl0) 38%),var(--paperTex)}
 .gx-dock .box{box-shadow:inset 0 1px 0 var(--hl),4px 4px 0 var(--shadow),var(--drop)}
 .gx-dock{background-image:var(--paperTex);box-shadow:inset 6px 0 14px -8px rgba(11,20,33,.35)}
 .gx-dock-head{background-image:linear-gradient(180deg,var(--hl),var(--hl0))}
-.gx-drawer-head{background:var(--dusk);color:#fff;border-radius:calc(var(--gx-radius) - 4px) calc(var(--gx-radius) - 4px) 0 0;border-bottom:3px solid #120a1f;box-shadow:0 2px 0 var(--neon)}
-.gx-drawer-head h2{color:#ffe36a;text-shadow:0 0 8px rgba(255,79,160,.8),2px 2px 0 #2a0f2e}
-.gx-drawer-head .gx-x{background:#fff8ea;color:#1a1320;border:2.5px solid #120a1f;border-radius:10px;box-shadow:2px 2px 0 #120a1f;min-width:40px;min-height:40px;font-size:1.3rem;line-height:1}
-.gx-drawer-head .gx-x:hover{background:#ffd23f}
 
 .gx-scrim{transition:opacity .22s ease}
 .dlg{box-shadow:8px 8px 0 #1a1320,0 24px 60px rgba(0,0,0,.45)}
@@ -536,33 +464,10 @@ header.gx-bar .gx-ibtn[aria-expanded="true"]{background-color:#ffd23f;box-shadow
 .pip{background:radial-gradient(circle at 35% 30%,#fff3a8,#ffd23f 55%,#e0a000);box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
 .pip.used{background:transparent;box-shadow:none}
 /* ---- power cards: printed frame, title bar, cost gem, art window, type line, text box ---- */
-.pc{--f1:#8f55e0;--f2:#5a2aa8;--art1:#e6d4ff;--art2:#8a5ad8;position:relative;border:0;border-radius:14px;padding:5px;min-height:0;overflow:visible;color:#1a1320;
-  background:linear-gradient(160deg,var(--f1),var(--f2));box-shadow:0 0 0 2.5px #1a1320,4px 5px 0 2px var(--shadow),var(--drop)}
-.pc.D{--f1:#ef5a4c;--f2:#a8202e;--art1:#ffe0cf;--art2:#e0503e}
-.pc.C{--f1:#4a9bff;--f2:#1e4fb0;--art1:#d8ecff;--art2:#3f7fe0}
-.pc>*{position:relative}
-.pc .hd{display:flex;align-items:center;gap:.4rem;padding:.3rem .35rem .3rem .55rem;margin:0;background:linear-gradient(180deg,#2c2138,#16101d);color:#fff6dc;border:0;border-radius:9px 9px 3px 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.4)}
-.pc .hd .nm{flex:1;min-width:0;font:1.06rem/1.05 Bangers,Impact,"Arial Black",sans-serif;letter-spacing:.04em;text-shadow:0 1px 0 #000}
-.pc .cost{order:2;flex:none;width:30px;height:32px;border:0;border-radius:0;background:none;display:grid;place-items:center;color:#fff;font:1.15rem/1 Bangers,Impact,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.6);position:relative;z-index:0}
-.pc .cost::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#9dffc8,#1fae6a 55%,#0b6b3e);box-shadow:inset 0 0 0 2px #0a3f24}
-.pc .cost::after{content:"";position:absolute;left:7px;top:4px;width:9px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);z-index:-1}
-.pc .art{height:74px;margin:4px 0 0;border-radius:3px;display:grid;place-items:center;overflow:hidden;
-  background:radial-gradient(circle at 50% 120%,rgba(255,255,255,.0) 30%,rgba(0,0,0,.28) 100%),
-    radial-gradient(rgba(11,20,33,.18) 1px,transparent 1.3px) 0 0/6px 6px,
-    linear-gradient(180deg,var(--art1),var(--art2));box-shadow:inset 0 0 0 2px rgba(11,20,33,.75),inset 0 6px 12px rgba(0,0,0,.2)}
-.pc .art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;opacity:.5;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' preserveAspectRatio='none'%3E%3Cpath d='M0 22V10h8V4h7v7h6V0h9v22h5V8h8v14h5V5h7v7h5v10h7V9h6V2h8v20h6V11h9v11z' fill='%231a1320'/%3E%3C/svg%3E") repeat-x bottom/120px 22px}
-.pc .art .cicon{width:54px;height:54px;margin:0;filter:drop-shadow(0 3px 0 rgba(11,20,33,.35)) drop-shadow(0 0 10px rgba(255,255,255,.6));position:relative;z-index:1}
-.pc .ty{display:block;align-self:stretch;margin:4px 0 0;padding:.22rem .5rem;border-radius:3px;background:linear-gradient(180deg,#2c2138,#16101d);color:#ffe9a8;font:.72rem/1 Bangers,Impact,sans-serif;letter-spacing:.1em;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
-.pc .ty .chip{background:none;border:0;color:inherit;padding:0;font:inherit}
-.pc p{margin:4px 0 0;padding:.4rem .5rem;flex:1;font-size:.8rem;line-height:1.28;border-radius:3px 3px 9px 9px;background-color:#fffaf0;background-image:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 40%),var(--paperTex);box-shadow:inset 0 0 0 1.5px rgba(11,20,33,.5)}
-.pc .buy{margin:5px 0 0;width:100%}
-.pc.sugg{outline:0;box-shadow:0 0 0 2.5px #1a1320,0 0 0 5px #ffd23f,0 0 22px rgba(255,210,63,.7),4px 5px 0 4px var(--shadow)}
-.pc.sugg::before{top:-12px;right:10px;z-index:3}
-.gx-drawer .market{gap:.8rem}
+
 /* compact rows and owned cards get the same printed trim */
-.bm,.mc{background-image:linear-gradient(90deg,var(--mcS,#8f55e0) 0 5px,transparent 5px),linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 50%),var(--paperTex);padding-left:.7rem;box-shadow:2px 2px 0 var(--shadow)}
-.bm.D,.mc.D{--mcS:#e0503e}.bm.C,.mc.C{--mcS:#3f7fe0}.mc.E{--mcS:#23874f}.mc.M{--mcS:#e45aa0}.mc.T{--mcS:#e08a00}.mc.W{--mcS:#b0306f}.mc.B{--mcS:#c1121f}
+.bm{background-image:linear-gradient(90deg,var(--mcS,#8f55e0) 0 5px,transparent 5px),linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 50%),var(--paperTex);padding-left:.7rem;box-shadow:2px 2px 0 var(--shadow)}
+.bm.D{--mcS:#e0503e}.bm.C{--mcS:#3f7fe0}
 .bm .cost{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0;border-radius:0;background:linear-gradient(160deg,#9dffc8,#1fae6a 55%,#0b6b3e);height:32px}
 /* name plates and the round chip on the board */
 .tag{background:linear-gradient(180deg,#fffdf7,#f1e4cf);box-shadow:inset 0 1px 0 #fff,3px 3px 0 #1a1320,0 6px 14px rgba(0,0,0,.35)}
@@ -570,13 +475,9 @@ header.gx-bar .gx-ibtn[aria-expanded="true"]{background-color:#ffd23f;box-shadow
 #hud{background:linear-gradient(180deg,rgba(40,20,60,.9),rgba(16,8,26,.9));border:2px solid #ffd23f;box-shadow:0 0 12px rgba(255,210,63,.35),inset 0 1px 0 rgba(255,255,255,.12)}
 .pop{text-shadow:3px 3px 0 #1a1320,0 0 16px rgba(255,255,255,.35)}
 .gx-board{background:radial-gradient(ellipse at 50% 20%,#4a1f6a,#1b0f2e 70%)}
-.monpick button{background-image:linear-gradient(180deg,var(--hl),var(--hl0) 50%,var(--lo));transition:transform .1s ease,box-shadow .12s}
-.monpick button:hover{filter:brightness(1.08)}
-.mon{box-shadow:3px 3px 0 var(--shadow),var(--drop)}
-@media (prefers-reduced-motion:reduce){#modal .dlg{animation:none}.gx-drawer{transition:none}}
-.pc .art .cicon{background:none!important;border:0!important;border-radius:0;box-shadow:none;padding:0}
-.monpick img.mp3{width:100%;height:auto;aspect-ratio:132/136;object-fit:contain;display:block;filter:drop-shadow(0 3px 3px rgba(11,20,33,.35))}
-.monpick button{background-image:radial-gradient(circle at 50% 38%,rgba(255,255,255,.9),rgba(255,255,255,0) 62%),linear-gradient(180deg,var(--hl),var(--hl0) 50%,var(--lo))}
+
+@media (prefers-reduced-motion:reduce){#modal .dlg{animation:none}}
+
 
 /* ===== Phone layout (html.ph): the city is the board; one control zone next to it; one pop-up at a time. Every rule starts with html.ph ===== */
 #pchips,#pshop,#pcx{display:none}
@@ -670,19 +571,7 @@ html.ph .pcx-h .gx-x{background:#fff8ea;color:var(--pk);border:2.5px solid #120a
 html.ph .pcx-h .sweep{min-height:44px;padding:0 8px;font-size:13px;white-space:nowrap;line-height:1.1}
 html.ph .pcx-b{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 10px 10px}
 html.ph .pcx-sub{margin:2px 0 6px;font-size:13px;line-height:1.25}
-html.ph .pcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;border:3px solid var(--pk);border-radius:12px;background:#fffdf5;color:var(--pk);padding:4px 6px;margin:0 0 6px;box-shadow:2px 2px 0 var(--shadow)}
-html.ph .pcard.sugg{outline:3px solid var(--yellow);outline-offset:1px}
-html.ph .pcard .pcc{position:relative;width:54px;height:54px;border-radius:8px;background:#e6d4ff;display:grid;place-items:center;overflow:hidden}
-html.ph .pcard.D .pcc{background:#ffe0cf}html.ph .pcard.C .pcc{background:#d8ecff}
-html.ph .pcard .art{width:42px;height:42px;display:block}html.ph .pcard .art svg{width:100%;height:100%}
-html.ph .pcard .cost{position:absolute;left:1px;top:1px;width:24px;height:24px;border-radius:50%;background:var(--energy,#1f9d5c);border:2px solid var(--pk);color:#fff;display:grid;place-items:center;font:15px/1 Bangers,Impact,sans-serif;z-index:1}
-html.ph .pcard .pct b{display:block;font:400 16.5px/1.05 Bangers,Impact,sans-serif;letter-spacing:.03em}
-html.ph .pcard .pct .rec{font:900 13px/1 Nunito,sans-serif;font-style:normal;background:var(--pk);color:#ffd23f;border-radius:4px;padding:1px 4px;vertical-align:2px}
-html.ph .pcard .pct p{margin:2px 0 0;font-size:13px;line-height:1.25}
-html.ph .pcard .pct .why{color:#5a2aa8}
-html.ph .pcard .btn{min-width:64px;min-height:48px;padding:2px 8px;font-size:15px;white-space:normal;max-width:96px;line-height:1.1}
-html.ph .pcard .btn[disabled]{font-size:13px}
-html.ph .monwrap .mon{margin:0}html.ph .monwrap .mon .mc{font-size:13px}
+
 html.ph .banwrap{font-size:14px;line-height:1.35}html.ph .banwrap .because{display:block;font-size:13px;margin-top:6px}
 html.ph #moment{position:fixed;left:8px;right:8px;top:calc(var(--sat,0px) + var(--ph-bar,48px) + 6px);z-index:30;pointer-events:none;padding:.25rem .5rem;margin:0}
 html.ph #moment b{font-size:1.1rem}
@@ -713,19 +602,17 @@ html.ph-l #pchips .pchip{min-height:44px}
 html.ph-l #preview{margin-top:4px;max-height:none}
 html.ph-l #dice{gap:8px 6px}
 /* draweres (Yours, Monsters, Log, Menu, Rules): bottom sheets, as before, but never taller than the screen */
-html.ph .gx-drawer{max-height:calc(100dvh - var(--ph-bar,48px));height:auto}
-html.ph-l .gx-drawer{height:auto;max-height:calc(100dvh - 12px)}
+
 html.ph .gx-x{min-width:44px;min-height:44px}
-html.ph .gx-drawer-head h2{font-size:1.35rem}
+
 html.ph .dlg{max-height:calc(100dvh - 20px);overflow:auto}
 html.ph .dlg .btn,html.ph .dlg button,html.ph .dlg summary{min-height:44px}
 html.ph .dlg .btn.mini{min-width:44px;padding:.2rem .6rem;font-size:13px}
 html.ph #choice .recchip{font-size:13px}
 html.ph .chip{font-size:13px;line-height:1.35}
-html.ph .mon>b i,html.ph .mon .mc i,html.ph .mc i{font-size:14px}
-html.ph .mon .st2,html.ph .mon .small{font-size:13px}
+
 html.ph-l #moment{right:auto;left:calc(var(--sal,0px) + 8px);width:calc(var(--ph-bw,50vw) - 16px);top:calc(var(--sat,0px) + 8px)}
-html.ph .pcard .pct .why b{display:inline;font:900 13px/1.25 Nunito,sans-serif;letter-spacing:0}
+
 html.ph .ptile b{overflow-wrap:anywhere}
 html.ph header.gx-bar .pzb.paused::before{content:"▶";font-size:20px;line-height:1}
 
@@ -786,8 +673,7 @@ html.ph #choice .acts:has(> .btn:nth-of-type(5)){position:static;margin-bottom:0
 @media (min-height:641px) and (max-height:700px){html.ph-p .gx-dock[data-xa] #preview{height:1.5em;max-height:1.5em}}
 @media (min-height:641px) and (max-height:700px){html.ph-p .gx-dock[data-xa] #dice{padding-top:0}html.ph-p .gx-dock[data-xa]{gap:3px}}
 @media (max-height:620px){html.ph .dlg.start .acts:has(>.btn.primary){position:static;margin:.4rem 0;padding:0;background:none}}
-html.ph-p #dr-menu{height:88dvh}
-html.ph-p #dr-mons{height:88dvh}
+
 /* G7: names get the full chip width: the crown and the card count sit on the chip's top edge, not in the name line */
 html.ph .pchip.hasn b{padding-right:0}
 html.ph header.gx-bar .pchip b{letter-spacing:0}
@@ -974,17 +860,10 @@ html.ph-p #bfrace b.h{color:#ff8a8a}
 html.ph-p #bfrace .l{color:#c9f0ff;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:379px){html.ph-p #bfrace{font-size:14px;gap:6px;padding:0 8px}html.ph-p #bfrace b{font-size:17px}}
 /* W467: result table on a phone: four columns at 15px, names in ink with a colour dot (coloured names on cream were unreadable) */
-@media (max-width:560px){
-  html .dlg.paper table.stats{font-size:15px}
-  html .dlg.paper table.stats th{font-size:14px}
-  html .dlg.paper table.stats th:nth-child(n+5),html .dlg.paper table.stats td:nth-child(n+5){display:none}
-  html .dlg.paper table.stats td b{color:#1a1320!important;-webkit-text-stroke:0!important}
-  html .dlg.paper .mast span,html .dlg.paper .cols p{font-size:14px}
-}
 html.ph-p header.gx-bar .pchip span em::first-letter{font-size:11px;letter-spacing:0}
 
 /* W467 round 2: phone text floor 14px (drawers, choices, monster cards); the crown icon hides its emoji text instead of a 0px font */
-:is(html.ph .small,html.ph small,html.ph .st2,html.ph .mc,html.ph .muted,html.ph #choice p,html.ph .pchip i,html.ph .pcard small):not(.menu *):not(#title *){font-size:max(14px,1em)!important}
+:is(html.ph .small,html.ph small,html.ph .muted,html.ph #choice p,html.ph .pchip i):not(.menu *):not(#title *){font-size:max(14px,1em)!important}
 html.sk-crown .crn,html.sk-crown .pchip .crn{font-size:0!important;line-height:15px;overflow:hidden;white-space:nowrap;color:transparent}
 /* Play with Hints off is clean on desktop too: the side panel's tips show only with Hints on */
 html:not(.pp-hints) #pmsg,html.cc-tut #pmsg{display:none}
@@ -997,9 +876,7 @@ html.ph .pchip.ko span,html.ph .pchip span{font-size:max(14px,1em)!important}
 svg#map text{opacity:1!important;paint-order:stroke fill;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}
 svg#map text[fill="#fff"],svg#map text[fill="#ffd23f"],svg#map text[fill="#4cff9f"],svg#map text[fill="#fff3cf"],svg#map text[fill="#e0c3ff"],svg#map text[fill="#4cc9f0"],svg#map text[fill="#ffb3a7"],svg#map text[fill="#f2e4c9"],svg#map text[fill="#2ec27e"],svg#map text[fill="#f4a300"],svg#map text[fill="#e63946"],svg#map text[fill="#ff5a5f"],svg#map text[fill="#3a86ff"]{stroke:#1a1320}
 /* menu rows on the painted skin: text sits on a solid plate, toggles are ink on cream */
-html.sk .menu .btn.mrow>span,html.sk .menu .btn.mrow>small,html.sk .menu .btn>small,html.sk .menu .btn>span,html.sk #gxhset .mrow>span{background:#1a1320;border-radius:6px;padding:0 5px;color:#fff7dd}
-.menu .mrow span .btn{background:#fff7dd!important;color:#1a1320!important;text-shadow:none!important}
-html.sk #gxhset .btn{color:#fff7dd!important;text-shadow:0 0 3px #000,0 0 3px #000!important}
+
 /* action buttons: the count under the label gets the same dark plate as the label */
 html.sk #pacts .btn .bl{background:rgba(50,14,0,.85)}
 html.sk #pacts .btn small{background:rgba(50,14,0,.85);border-radius:6px;padding:0 6px;color:#fff;text-shadow:none}
@@ -1008,7 +885,7 @@ html.ph .pchip span em{background:#fffdf5!important}
 html:not(.pp-hints) .gxh-bub:not(#arttail *):not(#arttail):not(.gxt-bub),html:not(.pp-hints) .gxh-tt:not(#arttail *):not(.gxt-bub *){display:none!important}
 html.gxt-on #bline,html.gxt-on #pppreview{display:none!important}   /* the guided tutorial: its bubble is the one sentence on screen */
 /* desktop: secondary text 16px */
-html:not(.ph) :is(.menu .btn small,#title small,details.custom .small,#modal p.small,.gxc-act small){font-size:16px!important}
+html:not(.ph) :is(#title small,#modal p.small,.gxc-act small){font-size:16px!important}
 /* campaign header art at its natural scale (it was stretched 2-3x) */
 .gxc .gxc-head{background-size:auto 88px!important;background-repeat:repeat-x!important;background-position:center bottom!important}
 html.sk #pacts .btn{color:#fff}
@@ -1017,8 +894,8 @@ html:not(.ph) #obact #pacts .btn,html:not(.ph) #pacts .btn{text-shadow:0 0 4px #
 #dockbody #banner b{color:#1a1320}
 html.ph .pchip span em{font-variant-emoji:text}
 html:not(.ph) .btn small{font-size:16px!important}
-.menu,.menu *,#title .btn span,.pchip em{font-variant-emoji:text}
-.menu .mrow span .btn,html.sk #gxhset .btn{border-image-source:none!important;border-color:#1a1320!important;background:#fff7dd!important;color:#1a1320!important;text-shadow:none!important}
+#title .btn span,.pchip em{font-variant-emoji:text}
+
 /* W467 desktop: goal card, preview line and panel title readable at 1440 */
 html:not(.ph) #choice .intro .goal .aim{font-size:20px;font-weight:800;margin:4px 0 8px}
 html:not(.ph) #choice .intro .goal .how{margin:0;padding:0 0 0 4px;list-style:none;display:grid;gap:6px}
@@ -1036,6 +913,7 @@ html:not(.ph) .gx-dock-head .gx-dt{background:rgba(11,20,33,.88);color:#fff7dd;b
 #ccres .face img,#ccres .face svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
 #ccres h2{margin:0 0 6px;font:400 34px/1 Bangers,Impact,sans-serif;letter-spacing:.04em;color:#c4241b}
 #ccres .why{margin:0 0 8px;font:800 17px/1.3 Nunito,sans-serif}
+
 #ccres .mine{margin:0 0 14px;font:700 17px/1.3 Nunito,sans-serif}
 #ccres .mine b{font:400 24px/1 Bangers,Impact,sans-serif;color:#a86f00}
 #ccres .acts{display:grid;gap:10px}
@@ -1043,11 +921,12 @@ html:not(.ph) .gx-dock-head .gx-dt{background:rgba(11,20,33,.88);color:#fff7dd;b
 @keyframes ccresIn{from{transform:translateY(16px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#ccres .ccres-card{animation:none}}
 html.cc-over .bfly,html.cc-over #ob #dicewrap,html.cc-over #ob #pacts,html.cc-over #bko,html.cc-over #bline,html.cc-over #dicewrap,html.cc-over #pacts{visibility:hidden!important}
+
 #ccres .mine{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:baseline;gap:6px;flex-wrap:nowrap;white-space:nowrap;text-align:center}
 #ccres .mine b,#ccres .mine span{display:inline!important;margin:0}
 /* flying dice and tokens are motion only: their numbers are painted (generated content), never readable text that could cover the tray */
 .bfly i.gt{font-style:normal}.bfly i.gt::before{content:attr(data-t)}
-html.ph .dlg.paper h4{font-size:15px}
+
 html.ph .chip,html.ph span.chip{font-size:max(14px,1em)!important}
 /* W467 polish: on PC the result card sits low on the board, no dark veil, so the winner and the standings stay in view */
 html:not(.ph) #ccres{place-items:end center;background:none;padding:0 16px 22px;pointer-events:none}
@@ -1055,6 +934,7 @@ html:not(.ph) #ccres .ccres-card{pointer-events:auto;width:min(560px,100%);displ
 html:not(.ph) #ccres .face{grid-area:face;width:96px;height:96px;margin:0;align-self:center}
 html:not(.ph) #ccres h2{grid-area:h;font-size:32px}
 html:not(.ph) #ccres .why{grid-area:why}
+
 html:not(.ph) #ccres .mine{grid-area:mine;justify-content:flex-start!important}
 html:not(.ph) #ccres .acts{grid-area:acts;grid-template-columns:1fr 1fr;margin-top:10px}
 /* W467 polish: evolution choices show their owner picture */
@@ -1160,6 +1040,7 @@ html.ph #ob #obown{top:48px}
 #ob .obbig h3{margin:8px 0 2px;font:400 26px/1 Bangers,Impact,sans-serif;letter-spacing:.04em}
 #ob .obbig p{margin:4px 0 0;font-size:15px;line-height:1.3}
 #ob .obbig .ty{margin:2px 0 0}
+
 #ob .obbig .ex{font-weight:800;color:#a3281d}
 #ob .obbig .cost{position:absolute;left:-10px;top:-12px;width:44px;height:44px;border-radius:50%;background:#1f9d5c;border:3px solid #1a1320;color:#fff;font:400 27px/38px Bangers,Impact,sans-serif;text-align:center;display:block}
 /* a question (Stay or yield, ...) opens in the middle of the board */
@@ -1316,9 +1197,9 @@ html.sk .gxc-sc-text::before{content:'';position:absolute;inset:-6px 0;z-index:-
 /* Crown City Smash skin (facelift): painted kit wired by gx-skin.css/js (dark panels); Crown-specific selectors live here. */
 html.sk{--sk-ink:#f3e9ff;--sk-cream:#fbefd6}
 /* light ink + dark glass inside every painted panel */
-html.sk #modal .dlg:not(.paper),html.sk .gx-drawer,html.sk .gx-dock-head{--ink:#f3e9ff;--ink2:#e6d9f2;--muted:#cdbddb;--card:rgba(22,8,50,.62);--paper:#2a1650;color:#f3e9ff}
-html.sk .gx-drawer h3,html.sk #modal .dlg:not(.paper) h3{color:#ffd9f0}
-html.sk .gx-drawer-head h2{color:#ffe36a;text-shadow:0 2px 3px rgba(0,0,0,.7)}
+html.sk #modal .dlg:not(.paper),html.sk .gx-dock-head{--ink:#f3e9ff;--ink2:#e6d9f2;--muted:#cdbddb;--card:rgba(22,8,50,.62);--paper:#2a1650;color:#f3e9ff}
+html.sk #modal .dlg:not(.paper) h3{color:#ffd9f0}
+
 /* top bar */
 html.sk header.gx-bar{background:url(media/ui-topbar.webp) left center/auto 100% repeat-x #241048;border-bottom-color:transparent;box-shadow:0 3px 8px rgba(0,0,0,.5)}
 html.sk header.gx-bar::before{display:none}
@@ -1328,15 +1209,15 @@ html.sk header.gx-bar .gx-ibtn.btn:hover:not([disabled]){box-shadow:none;filter:
 html.sk header.gx-bar .gx-ibtn[aria-expanded="true"]{background:none;box-shadow:none;filter:drop-shadow(0 0 7px #ffd36a)}
 html.sk.ph header.gx-bar .gx-ibtn.btn{border-style:solid;border-color:transparent;border-image:url(media/ui-iconbtn.webp) 34 fill/10px stretch;width:44px;height:44px;color:#2a1650;text-shadow:none}
 html.sk header.gx-bar .gx-ibtn .ico,html.sk header.gx-bar .gx-ibtn .pz{filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
-html.sk .gx-drawer-head .gx-x{background:none;border:0;box-shadow:none;color:var(--sk-cream);font-size:1.8rem}
+
 html.sk header.gx-bar h1{-webkit-text-stroke:0;text-shadow:0 2px 3px rgba(0,0,0,.75),0 0 10px rgba(255,79,160,.5)}
 /* panels: dialogs over the table + the dock boxes */
 html.sk #modal .dlg:not(.paper){background:none;border-style:solid;border-color:transparent;border-image:url(media/ui-panel-c.webp) 100 fill/34px stretch;border-radius:0;box-shadow:none;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
-html.sk #modal .dlg.paper{box-shadow:0 14px 26px rgba(0,0,0,.55)}
+
 html.sk #modal .dlg h2{color:#ffe36a;text-shadow:0 2px 3px rgba(0,0,0,.6)}
 html.sk .cc-hero{margin:-6px -12px 6px;border-radius:6px;background:var(--cc-title,none) center/cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 html.sk .cc-endart{margin:-6px -14px 6px}
-html.sk .dlg.start details.custom{border:2px dashed rgba(243,233,255,.45);background:rgba(20,8,48,.35)}
+
 html.sk .gx-dock{background:none}
 html.sk .gx-dock-head{background:url(media/ui-drawer-head.webp) center/auto 100% repeat-x #3a1a60;border-bottom:0;box-shadow:0 2px 5px rgba(0,0,0,.4)}
 html.sk .gx-dock-head .gx-dt{color:#ffe36a;text-shadow:0 2px 3px rgba(0,0,0,.7)}
@@ -1355,15 +1236,14 @@ html.sk .btn.on{filter:drop-shadow(0 0 5px #ffcf5a) drop-shadow(0 2px 2px rgba(0
 html.sk .btn.primary:not([disabled]){animation:nudge 1.8s ease-in-out infinite}
 html.sk .btn.rec:not(.primary){outline:0;filter:drop-shadow(0 0 6px #ffd23f) drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 html.sk .btn.mini{border-image-width:10px 14px}
-html.sk .pcard .btn,html.sk .pc .btn,html.sk .bm .btn,html.sk #buymini h3 .btn,html.sk #youbox .btn,html.sk .btn.buy{border-image-width:11px 16px}
+html.sk .bm .btn,html.sk #buymini h3 .btn,html.sk #youbox .btn,html.sk .btn.buy{border-image-width:11px 16px}
 html.sk .gx-reopen.btn{color:#f6ecff;border-image-source:url(media/ui-button-power-c.webp)}
 /* menu rows */
-html.sk .btn.mrow{border-style:solid;border-color:transparent;border-image:url(media/ui-row-c.webp) 30 fill/12px stretch;color:#f3e9ff;text-align:left;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-html.sk .btn.mrow small{color:#d7c6e8;opacity:1}
+
 /* story map / chapter sheet inherit dark ink from gx-skin; keep chip text readable */
 /* fixes after first look */
 html.sk .btn:focus-visible,html.sk header.gx-bar .gx-ibtn:focus-visible{outline:none;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ffd36a)}
-html.sk .gx-drawer-head h2{font-size:1.5rem}
+
 html.sk.ph .dlg .acts:has(>.btn.primary){background:linear-gradient(rgba(30,10,70,0),rgba(30,10,70,.9) 16px)}
 html.sk .gxh-set button,html.sk .gxh-set button.btn{background:none;color:#2a1650}
 html.sk .gxh-set button[aria-pressed=true]{background:none;border-image-source:url(media/ui-button-go-c.webp);color:#fff8ec;text-shadow:0 1px 2px rgba(0,0,0,.65)}
@@ -1381,18 +1261,11 @@ html.sk .cc-endart,html.sk .cc-hero{pointer-events:none}
 
 /* ---- painted power-card pictures (media/pc-*.webp): fill the art window; name/cost/text stay on the dark plate and paper below ---- */
 .cpic{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#e6d4ff}
-.pc .art:has(.cpic){height:auto;aspect-ratio:360/220;position:relative}
-.pc .art:has(.cpic)::after{display:none}
-.pc .art .cpic{position:absolute;inset:0;z-index:1}
-html.ph .pcard .pcc:has(.cpic){width:92px;height:56px}
-html.ph .pcard .art:has(.cpic){width:100%;height:100%}
-html.ph .pcard .art .cpic{border-radius:6px}
-html.ph .pcard .pcc .cost{text-shadow:0 1px 2px #000}
+
 html.ph .ptile.bcard .art:has(.cpic){width:100%;height:50px;border-radius:6px;overflow:hidden;border:2px solid #1a1320;box-sizing:border-box}
 .bfly .bcard-fly:has(.cpic){padding:0;overflow:hidden}
 .bfly .bcard-fly .cpic{width:100%;height:100%}
-.mc .cthumb{float:left;width:52px;height:32px;margin:0 7px 2px 0;border-radius:5px;border:2px solid #1a1320;box-sizing:border-box;box-shadow:1px 1px 0 var(--shadow)}
-.mc:has(.cthumb)::after{content:"";display:block;clear:both}
+
 /* stat pick-ups that fly to the chips wear the painted icons (the glyph stays in the DOM, just hidden) */
 .bfly .btok.star{background:url(models/token-star@512.webp) center/contain no-repeat;border:0;color:transparent;font-size:14px;overflow:hidden;text-indent:60px;white-space:nowrap}
 .bfly .btok.en{background:url(models/token-energy@512.webp) center/contain no-repeat;border:0;color:transparent;font-size:0}
@@ -1430,8 +1303,8 @@ html.sk-tail .gxh-a-right .gxh-arr{right:-20px;transform:rotate(-90deg)}
 /* menu test v2: text starts inside the painted frames (border-width + padding >= border-image-width on every side) */
 html.sk #modal .dlg:not(.paper){border-width:16px;border-image-width:16px;padding:.6rem 12px}
 html.sk .btn,html.sk .btn.cons,html.sk .btn.evo,html.sk .btn.big,html.sk .btn.primary,html.sk .btn.camp,html.sk .btn.on{border-width:8px 10px;border-image-width:8px 10px;padding:0 4px}
-html.sk .btn.mini,html.sk .pcard .btn,html.sk .pc .btn,html.sk .bm .btn,html.sk #buymini h3 .btn,html.sk #youbox .btn,html.sk .btn.buy{border-width:6px 9px;border-image-width:6px 9px;padding:0 1px}
-html.sk .btn.mrow{border-width:8px;border-image-width:8px;padding:1.08px 8.6px}
+html.sk .btn.mini,html.sk .bm .btn,html.sk #buymini h3 .btn,html.sk #youbox .btn,html.sk .btn.buy{border-width:6px 9px;border-image-width:6px 9px;padding:0 1px}
+
 /* UI-BAR 2/9: text sits inside the painted frame, never on it */
 html.sk header.gx-bar .gx-ibtn.btn{border-image-width:10px 14px;padding-inline:14px}
 html.sk.ph header.gx-bar .gx-ibtn.btn{padding-inline:0}
@@ -1952,13 +1825,13 @@ html.ph .pchip em,html.ph-p header.gx-bar .pchip span em{font-size:14px}
 
 .pchip{cursor:pointer;font-family:Nunito,sans-serif;-webkit-tap-highlight-color:transparent}
 /* title: the tutorial offer is a secondary button, Play now is the one big primary */
-.menu .gxt-menu.tutmini,.dlg .gxt-menu,.dlg [data-gxt-open]{font-size:16px}
+.dlg .gxt-menu,.dlg [data-gxt-open]{font-size:16px}
 .dlg .gxt-menu.gxt-first{font-size:16px}
 /* contrast: the big orange button carries white text, so the orange is darker (>= 4.5:1) */
 .dlg .btn.primary.big,.dlg [data-start="solo"]{background-color:#a82f05}
 .dlg .btn.primary.big small,.dlg [data-start="solo"] small{color:#fff}
 /* desktop: shared kit text is 16px or more */
-@media (min-width:1024px){.gxc-lab,.gxh-tt,.gxh-tx,.gxc-act b,.gxc-act small,.gx-ibtn,.dlg .small,details.custom summary span,.acts .btn small{font-size:16px}}
+@media (min-width:1024px){.gxc-lab,.gxh-tt,.gxh-tx,.gxc-act b,.gxc-act small,.gx-ibtn,.dlg .small,.acts .btn small{font-size:16px}}
 /* audit round 2: title button texts >= 14px with a dark backing, desktop kit text 16px, desktop SVG board text 16px */
 html .dlg .acts .btn span,html .dlg .acts .btn small{font-size:14px}
 html.sk .dlg .acts .btn.primary span,html.sk .dlg .acts .btn.primary small{background:rgba(70,20,0,.72);border-radius:6px;padding:1px 6px;display:inline-block}
@@ -2049,9 +1922,9 @@ html.pp-hints header.gx-bar #bulbbtn{box-shadow:0 0 0 3px #ffd23f,0 0 16px 4px r
 #ppcoach ul.ppaim li::before{content:'';position:absolute;left:3px;top:.42em;width:8px;height:8px;border-radius:50%;background:#e8762b;box-shadow:0 0 0 2px #1a1320}
 
 /* R3: top bar keeps 4 icons (hint, log, rules, menu); Monsters, Cards, panel pin and Lessons live in the Menu. Lessons pill only on the title card. */
-header.gx-bar [data-gx="dr-mons"],header.gx-bar [data-gx="dr-market"],header.gx-bar [data-gx="dock"],header.gx-bar .gxst-q{display:none!important}
+header.gx-bar [data-gx="dr-mons"],header.gx-bar [data-gx="dock"],header.gx-bar .gxst-q{display:none!important}
 html .gxst-q.gxst-qfix{display:none!important}
-html.ph .ccs-pcrow,html.ph #menuwrap .mrow:not([data-bfm])[data-gx="dr-mine"],html.ph #menuwrap .mrow:not([data-bfm])[data-gx="dr-mons"]{display:none!important}
+
 /* R3: 16px floor on wide screens (UI-BAR 1) */
 @media (min-width:1024px){
   #tags .tag em,#tags .tag i,#tags .tag b,#tags .tag span,#hud,#hud b,.ptile.bcard b,.ptile.bcard small,#pppop li,#pppop p,#pppop .chip,
@@ -2069,7 +1942,6 @@ html:not(.ph) .gx-dock.choosing #dicewrap,html:not(.ph) .gx-dock.choosing #previ
 html:not(.ph) body:not(.three) #ob #dicewrap{width:auto}
 /* R3: 2D board on desktop: the map stops above the shop row, so the monster cards are never under the shop cards */
 @media (min-width:900px){html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - 190px)}}
-@media (min-width:1024px){.gx-drawer .small,.gx-drawer .muted,.gx-drawer small,.gx-drawer p,.gx-drawer li,.gx-drawer .mc,.gx-drawer .st2{font-size:max(16px,1em)!important}}
 @media (min-width:1600px){html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - 270px)}}
 header.gx-bar #bulbbtn svg{width:22px;height:22px}
 @media (min-width:700px){header.gx-bar .gx-ibtn svg,header.gx-bar #bulbbtn svg{width:16px;height:16px}}
@@ -2122,8 +1994,7 @@ html:not(.ph) .dlg.start>.acts .btn.primary{background:#b33816!important;color:#
 html:not(.ph) .dlg.start>.acts .btn.primary:hover{background:#c8401a!important}
 html:not(.ph) .dlg.start>.acts .btn small,html:not(.ph) .dlg.start>.acts .btn span{font-size:18px!important;color:inherit;opacity:1}
 html:not(.ph) .dlg.start>.acts .btn.primary small{background:none;color:#fff3d6}
-html:not(.ph) .dlg.start>details.custom{margin:16px 0 8px;padding:6px 14px}
-html:not(.ph) #modal .dlg.start details.custom summary,html:not(.ph) #modal .dlg.start details.custom summary span.small{font-size:19px!important;color:#f6efff;opacity:1}
+
 html:not(.ph) #modal .dlg.start>p.small{font-size:18px!important;color:#d9cdea;padding:0;margin:10px 0 0}
 
 /* ---- every other painted dialog / story scene: frame art kept, the purple fill no longer stretched; bigger text ---- */
@@ -2204,8 +2075,8 @@ html:not(.ph) body #ob #dicewrap #preview{font-size:20px!important;line-height:1
 /* G3: button sub-text on a dark pill (contrast >= 4.5), disabled buttons stay readable, Need-N labels >= 13px (16px on PC) */
 html #ob #pacts .btn small{background:rgba(20,10,40,.88);color:#fff;border-radius:6px;padding:1px 8px;display:inline-block;opacity:1;font-size:max(13px,.8em)}
 html #ob #pacts .btn[disabled]{opacity:.88}
-html .bm .btn[disabled],html .pc .btn.buy[disabled]{font-size:13px;line-height:1.15;max-width:none}
-@media (min-width:1024px){html:not(.ph) .bm .btn[disabled],html:not(.ph) .pc .btn.buy[disabled]{font-size:16px}}
+html .bm .btn[disabled]{font-size:13px;line-height:1.15;max-width:none}
+@media (min-width:1024px){html:not(.ph) .bm .btn[disabled]{font-size:16px}}
 /* G3 round 2: hint line >= 20px on PC, one colour, readable pair note */
 @media (min-width:1024px){html:not(.ph) #bpcln{font-size:20px!important;padding:6px 18px}html:not(.ph) #ob #preview .pairnote{color:inherit;font-weight:800}}
 /* the dice line sits over the whole dice + buttons group, not only over the dice */
@@ -2213,7 +2084,7 @@ html .bm .btn[disabled],html .pc .btn.buy[disabled]{font-size:13px;line-height:1
 /* my bought cards lie beside the score list, not under it */
 html:not(.ph) #ob #obown{left:252px;right:auto;top:16px;max-width:300px}html:not(.ph) #ob .obo{width:92px}
 /* the result: dark ink on the newspaper, no empty tray on the table */
-html .dlg.paper.paper h2.hl1{color:#1a1320!important;text-shadow:none!important}
+
 html.cc-over:not(.ph) #ob #obact{display:none}
 
 /* ===== Phone look (owner 21 Dec: "the purple with dark font is restrictive"). Loaded last by build.py, phones only (html.ph).
@@ -2275,39 +2146,24 @@ html.sk.ph.ph .dlg.start>.acts .btn{width:100%;margin:0;min-height:56px;font-siz
 html.sk.ph.ph .dlg.start>.acts .btn.primary{order:-1;min-height:70px}
 html.sk.ph.ph .dlg.start>.acts .btn.primary span{font-size:22px!important}
 html.sk.ph.ph .dlg.start>.acts .btn :is(span,small){background:none;font-size:15px!important}
-html.sk.ph.ph .dlg.start details.custom{border:0;border-top:1px solid rgba(31,23,48,.2);border-radius:0;background:none;margin:12px 0 0;padding:4px 0 0}
+
 html.ph.ph.ph .dlg.start>p.small{padding:0;margin:10px 0 0}
-html.ph.ph.ph .dlg.start>details.custom+.acts{margin-top:10px!important}
-html.ph.ph.ph .dlg.start details.custom summary{min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink);font-weight:700}
+
 html.ph.ph.ph .dlg.start p.small.muted,html.ph.ph.ph .dlg .muted{color:var(--muted)!important}
 html.ph.ph.ph:has(.dlg.start) header.gx-bar{visibility:hidden}
 
 /* ---- every panel and drawer: paper inside the painted metal frame's place, ink text, a plain heading ---- */
-html.sk.ph.ph .gx-drawer,html.sk.ph.ph #modal .dlg:not(.paper),html.sk.ph.ph .gxc-sheet,html.sk.ph.ph .gxc-scene,html.sk.ph.ph .gxc-boss,html.sk.ph.ph .gxc-res{--ink:#1f1730;--ink2:#43385a;--muted:#5b5070;--card:#fffdf6;--paper:#fff6e0;--gxc-ink:#1f1730;--gxc-dim:#43385a;
+html.sk.ph.ph #modal .dlg:not(.paper),html.sk.ph.ph .gxc-sheet,html.sk.ph.ph .gxc-scene,html.sk.ph.ph .gxc-boss,html.sk.ph.ph .gxc-res{--ink:#1f1730;--ink2:#43385a;--muted:#5b5070;--card:#fffdf6;--paper:#fff6e0;--gxc-ink:#1f1730;--gxc-dim:#43385a;
   border:2px solid #1f1730;border-image:none;border-radius:18px;background:#fff6e0;color:#1f1730;filter:none;box-shadow:0 14px 34px rgba(31,23,48,.5)}
-html.ph.ph.ph .gx-drawer{padding:0;overflow:hidden;border:2px solid #1f1730}
-html.ph-p.ph.ph.ph .gx-drawer{border-radius:18px 18px 0 0;border-width:2px 0 0;padding-bottom:var(--sab,0px)}
-html.sk.ph.ph .gx-drawer-head{background:#fff6e0;border-bottom:2px solid rgba(31,23,48,.16);border-radius:16px 16px 0 0;box-shadow:none;color:#1f1730;padding:8px 12px 8px 16px}
-html.sk.ph.ph .gx-drawer-head h2,html.sk.ph.ph .gx-drawer h3,html.sk.ph.ph #modal .dlg h2,html.sk.ph.ph #modal .dlg h3{color:#1f1730;text-shadow:none;-webkit-text-stroke:0}
-html.sk.ph.ph .gx-drawer-head h2{font-size:22px}
-html.sk.ph.ph .gx-drawer-head .gx-x{color:#1f1730;background:none;filter:none;text-shadow:none}
-html.ph.ph.ph .gx-drawer-body{padding:12px 16px 20px}
-html.ph.ph.ph .gx-drawer .log,html.ph.ph.ph .gx-drawer :is(ol,ul) li *{color:#43385a}
-html.ph.ph.ph #gxhset .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-html.sk.ph.ph .btn.mrow{border-image-source:url(media/ui-button-cream-c.webp);border-image-slice:30 42 fill;border-image-width:8px 12px;color:var(--ink);text-shadow:none;text-align:left}
-html.ph.ph.ph.ph .btn.mrow{border-width:8px 12px;border-style:solid;padding:2px 8px;font-size:17px;font-weight:700}
-html.sk.ph.ph .menu .btn.mrow>span,html.sk.ph.ph .menu .btn.mrow>small,html.sk.ph.ph .menu .btn>small,html.sk.ph.ph .menu .btn>span,html.sk.ph.ph #gxhset .mrow>span{background:none;color:var(--ink2);padding:0;border-radius:0}
-html.sk.ph.ph #gxhset,html.sk.ph.ph #gxhset *{color:var(--ink)!important;text-shadow:none!important;background-color:transparent}
-html.sk.ph.ph #gxhset .btn{border:2px solid var(--line)!important;border-radius:10px;min-height:44px;background:var(--card)!important}
-html.sk.ph.ph #gxhset .btn[aria-pressed=true]{background:var(--go)!important}
-html.ph.ph.ph .gx-drawer :is(li,p,small,.small,.muted):not(.btn *):not(.chip):not(.mc *){color:inherit;opacity:1}
+
+html.sk.ph.ph #modal .dlg h2,html.sk.ph.ph #modal .dlg h3{color:#1f1730;text-shadow:none;-webkit-text-stroke:0}
+
 html.ph.ph.ph .dlg .acts:has(>.btn.primary),html.sk.ph.ph .dlg .acts:has(>.btn.primary){background:none}
 /* the shop pop-up shares the same head */
 html.ph.ph.ph #pcx{background:var(--paper)}
 html.ph.ph.ph .pcx-h{background:var(--paper);border-bottom:2px solid rgba(31,23,48,.16);border-top:2px solid var(--line)}
 html.ph.ph.ph .pcx-h b{color:var(--ink);text-shadow:none;font-weight:700}
 html.ph.ph.ph .pcx-h .gx-x{border-width:2px;background:var(--card);color:var(--ink)}
-html.ph.ph.ph .pcard b,html.ph.ph.ph .mon>b{font-weight:700}
 
 /* ---- "You are X": the monster is the hero of the sheet ---- */
 html.ph.ph.ph #ob #obmid #choice{border:2px solid var(--line);border-radius:20px;background:#fff6e0;color:var(--ink);box-shadow:0 10px 30px rgba(31,23,48,.5);padding:14px 16px 16px;scrollbar-width:none}
@@ -2363,6 +2219,7 @@ html.ph.ph.ph #ob .obc.ok{box-shadow:0 0 0 3px #12a150,var(--lift)}
 html.ph.ph.ph #ob .obc b{font-size:15px;font-weight:700;letter-spacing:-.1px}
 html.ph-p.ph.ph #ob .obc .fx{display:block;font-size:14px;font-weight:400;line-height:1.15;-webkit-line-clamp:none;overflow:visible}
 html.ph.ph.ph #ob .obbig,html.ph.ph.ph #ob .obbig:is(.K,.D,.C){border-width:2px;background:var(--paper);box-shadow:0 10px 26px rgba(31,23,48,.5);padding:12px 14px}
+
 html.ph.ph.ph #ob .obbig .ex{border:0;background:none;box-shadow:none;padding:0;color:#a3281d;font-weight:700}
 html.ph.ph.ph #ob .obbig .obbtns .btn{border-image:none;filter:none;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
 html.ph.ph.ph #ob .obbig .obbtns .obbuy{background:var(--go)}
@@ -2425,11 +2282,10 @@ html.sk.ph-l.ph.ph .gx-dock .gx-dock-head{background:var(--paper);border-radius:
 html.sk.ph-l.ph.ph .gx-dock-head .gx-dt{background:none;color:var(--ink);text-shadow:none;font-weight:700}
 
 /* bare text lines up with the text inside the framed rows */
-html.ph.ph.ph .dlg.start details.custom summary,html.ph.ph.ph .dlg.start>p.small,html.ph.ph.ph #gxhset .mrow{padding-left:12px;padding-right:12px}
-html.ph.ph.ph .gx-drawer-head{padding:8px 12px 8px 28px;border-bottom:2px solid rgba(31,23,48,.16)}
-html.ph.ph.ph .gx-drawer-head h2{font-size:22px}
+html.ph.ph.ph .dlg.start>p.small{padding-left:12px;padding-right:12px}
+
 html.ph.ph.ph .gxc-act small{padding:0 30px}
-html.ph.ph.ph.ph #gxhset .btn{padding:0 12px;min-width:44px;border-width:2px;border-style:solid}
+
 /* 22 Dec faults: "You" on my monster and chip; the rival's step waits for a tap */
 html.ph .bm.you,html.ph .bm.who{background:#fffdf6;color:#1a1320;border:2px solid #1a1320;border-radius:8px;padding:2px 8px;font:900 14px/1.2 Nunito,sans-serif;white-space:nowrap}
 html.ph .bm.you{background:#ffd23f}
@@ -2458,6 +2314,176 @@ html:not(.ph) #fgline{top:72px;font-size:22px;padding:12px 26px;max-width:900px}
 #fgend .acts .btn{flex:1;min-height:52px;margin:0;font-size:18px}
 html:not(.ph) #fgend{align-items:center}
 html:not(.ph) #fgend .fgcard{padding:28px 34px;font-size:20px}
+
+/* ===== The reading pages: menu, settings, rules, log, cards, monsters, options, result (owner 22 Dec: "unreadable, font colours, alignment").
+   A comic page: flat cream ground, ink letters, a yellow caption strip on top. No picture, texture, glow or shadow behind text.
+   One face, four sizes: --t1 page name, --t2 heading, --t3 body, --t4 small. One left edge: --pad. Ink on cream 15:1, --soft on cream 8:1. ===== */
+:root{--cream:#fff6e0;--sheet:#fffdf6;--ink0:#1f1730;--soft:#3d3352;--rule:#d9cba6;--sun:#ffd23f;--t1:28px;--t2:22px;--t3:18px;--t4:16px;--pad:28px}
+html.ph{--t1:22px;--t2:19px;--t3:16px;--t4:15px;--pad:16px}
+html body .gx-drawer.gx-drawer.gx-drawer{padding:0;overflow:hidden;box-sizing:border-box;height:auto;bottom:auto;width:min(620px,calc(100vw - 16px));max-height:calc(100dvh - var(--gx-bar-h,56px) - 24px);
+  background:var(--cream);border:3px solid var(--ink0);border-image:none;border-radius:16px;box-shadow:0 14px 30px rgba(10,4,24,.5);filter:none;color:var(--ink0);color-scheme:light;font-size:var(--t3);font-weight:400}
+html body .gx-drawer.on{z-index:61}
+html.ph body .gx-drawer.gx-drawer.gx-drawer{width:auto;top:auto;bottom:0;border-width:3px 0 0;border-radius:18px 18px 0 0;max-height:calc(100dvh - var(--ph-bar,48px) - 12px);padding-bottom:var(--sab,0px)}
+html body .gx-drawer.gx-drawer .gx-drawer-head{height:auto;min-height:60px;padding:6px 10px 6px var(--pad);background:var(--sun);border:0;border-bottom:3px solid var(--ink0);border-radius:0;box-shadow:none;color:var(--ink0)}
+html.ph body .gx-drawer.gx-drawer .gx-drawer-head{min-height:52px;padding-block:2px}
+html body .gx-drawer.gx-drawer .gx-drawer-head .gx-x{width:48px;height:48px;color:var(--ink0);background:none;border:0;box-shadow:none;text-shadow:none;font-size:30px;line-height:1}
+html body .gx-drawer.gx-drawer .gx-drawer-body{padding:20px var(--pad) 28px;scrollbar-color:var(--soft) transparent}
+html body :is(.gx-drawer.gx-drawer,.dlg.paper,.dlg.start details.custom) :is(h2,h3,h4){font-family:var(--gx-body)!important;font-weight:700;letter-spacing:0;text-transform:none;text-shadow:none;-webkit-text-stroke:0;color:var(--ink0)!important;text-wrap:balance}
+html body .gx-drawer.gx-drawer .gx-drawer-head h2{font-size:var(--t1);line-height:1.15}
+html body :is(.gx-drawer.gx-drawer,.dlg.start details.custom) h3{font-size:var(--t2);line-height:1.25;margin:0 0 10px}
+html body .gx-drawer.gx-drawer h4{font-size:var(--t3);line-height:1.4;margin:20px 0 2px}
+html body .gx-drawer.gx-drawer.gx-drawer :is(p,li,dt,dd,td,button b,div b){font-size:var(--t3)!important;line-height:1.5;color:inherit}
+html body .gx-drawer.gx-drawer.gx-drawer :is(small,p.k,i){font-size:var(--t4)!important;font-style:normal;color:var(--soft)}
+.pn-none{margin:0;color:var(--soft)}
+#log :focus-visible,.gx-drawer button:focus-visible,.pb:focus-visible,.pn-seg button:focus-visible{outline:3px solid #1b63c9!important;outline-offset:2px}
+
+/* ---- one button and one choice, used on every page ---- */
+.pb{appearance:none;box-sizing:border-box;min-height:48px;padding:8px 18px;border:2px solid var(--ink0);border-radius:10px;background:var(--sheet);color:var(--ink0);font:700 var(--t3)/1.3 var(--gx-body);text-align:left;cursor:pointer}
+.pb b,.pb small{display:block}.pb small{font-weight:400;font-size:var(--t4);color:var(--soft)}
+.pb.go{background:var(--sun)}.pb.go small{color:var(--ink0)}
+.pb:hover:not([disabled]){background:#ffe9b0}.pb.go:hover{background:#ffc91c}
+.pb[disabled]{border-color:var(--rule);background:none;color:var(--soft);cursor:default}
+.pn-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--rule)}
+h3+.pn-row{border-top:0;padding-top:2px}
+.pn-row>div{flex:1 1 0;min-width:0;max-width:34em}.pn-row b{display:block}
+html body .pn-row.pn-row.pn-row p{margin:0;font-size:var(--t4)!important;line-height:1.4;color:var(--soft)!important}
+.pn-seg{display:inline-flex;flex:none;border:2px solid var(--ink0);border-radius:10px;overflow:hidden;background:var(--sheet)}
+.pn-seg button{appearance:none;box-sizing:border-box;min-height:44px;min-width:52px;padding:4px 14px;border:0;border-left:1px solid var(--rule);border-radius:0;background:none;color:var(--ink0);font:400 var(--t4)/1.2 var(--gx-body);cursor:pointer}
+.pn-seg button:first-child{border-left:0}.pn-seg button[aria-pressed=true]{background:var(--sun);font-weight:700}
+html.ph .pn-row{gap:12px}html.ph .pn-row:has(.pn-seg button:nth-child(3)),html.ph .pn-row:has([data-set^="order"]){flex-direction:column;align-items:stretch;gap:8px}
+html.ph .pn-row:has(.pn-seg button:nth-child(3)) .pn-seg button,html.ph .pn-row:has([data-set^="order"]) .pn-seg button{flex:1;min-width:0;padding-inline:6px}
+html.ph .pn-row:has(.pn-seg button:nth-child(3))>div,html.ph .pn-row:has([data-set^="order"])>div{flex:none}
+#settings section+section{margin-top:28px}
+
+/* ---- menu ---- */
+html body #dr-menu.gx-drawer.gx-drawer.gx-drawer:not(.ph *){width:min(440px,calc(100vw - 16px))}
+html.ph body #dr-menu.gx-drawer.gx-drawer.gx-drawer{width:auto}
+.pn-menu{display:grid;gap:12px}.pn-menu .pb{width:100%;min-height:68px;padding:8px 20px}
+html.ph .pn-menu{gap:10px}html.ph .pn-menu .pb{min-height:60px}
+
+/* ---- log: picture and name, then icon, number, words in three columns ---- */
+#log h3:not(:first-child){margin-top:28px}
+.pn-turn{padding:12px 0 14px;border-top:1px solid var(--rule)}h3+.pn-turn{border-top:0;padding-top:0}
+.pn-head{display:flex;align-items:center;gap:12px}
+.pn-face{flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:3px solid var(--mc);background:var(--sheet);overflow:hidden}
+.pn-face :is(img,svg){display:block;width:100%;height:100%;object-fit:contain}
+.pn-mon{color:color-mix(in srgb,var(--mc) 30%,var(--ink0))}
+html body .gx-drawer.gx-drawer.gx-drawer .pn-head .pn-mon{font-size:20px!important;color:color-mix(in srgb,var(--mc) 30%,var(--ink0))}
+html.ph body .gx-drawer.gx-drawer.gx-drawer .pn-head .pn-mon{font-size:18px!important}
+.pn-mon i{font-weight:400}
+.pn-turn ul{list-style:none;margin:4px 0 0 56px;padding:0}
+.pn-turn li{display:grid;grid-template-columns:26px 3.2em minmax(0,1fr);align-items:baseline;padding:3px 0;margin:0}
+.pn-turn .ic{align-self:center;width:22px;height:22px}.pn-turn .ic svg{display:block;width:100%;height:100%}
+.pn-turn .num{font-weight:700;font-variant-numeric:tabular-nums lining-nums;text-align:right;padding-right:14px;white-space:nowrap}
+
+/* ---- how to play: contents left, one page right ---- */
+html:not(.ph) body #dr-rules.gx-drawer.gx-drawer.gx-drawer{width:min(960px,calc(100vw - 16px))}
+#dr-rules.gx-drawer.gx-drawer .gx-drawer-body{padding:0!important}
+.pn-rules{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:min(720px,70dvh)}
+.pn-index{grid-row:1/3;padding:18px 0;border-right:1px solid var(--rule)}
+.pn-index button{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:8px 16px 8px var(--pad);border:0;background:none;color:var(--ink0);font:400 var(--t3)/1.3 var(--gx-body);text-align:left;cursor:pointer}
+.pn-index button:hover{background:#ffeec2}.pn-index [aria-current]{background:var(--sun)!important;font-weight:700}
+.pn-rules article{box-sizing:border-box;max-width:calc(29em + 72px);padding:26px 36px 16px}
+html body .gx-drawer.gx-drawer .pn-rules article h3{font-size:26px;margin:0 0 12px}
+.pn-rules article p{margin:0 0 10px;text-wrap:pretty}
+html body .gx-drawer.gx-drawer.gx-drawer article p.lead{font-size:20px!important}
+.pn-rules .faces{list-style:none;margin:10px 0 0;padding:0}
+.pn-rules .faces li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center;padding:8px 0;margin:0}.pn-rules .faces p{margin:0}
+.pn-rules .die{width:56px;height:56px;box-sizing:border-box;padding:6px;border:3px solid var(--ink0);border-radius:12px;background:#fff;box-shadow:none;transform:none}.pn-rules .die svg{width:100%;height:100%}
+.pn-rules .steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.pn-rules .steps li{counter-increment:s;position:relative;padding:0 0 16px 48px;margin:0}
+.pn-rules .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--ink0);color:var(--cream);font-weight:700;line-height:32px;text-align:center}
+.pn-rules dl{margin:8px 0 0}.pn-rules dt{font-weight:700;margin-top:10px}.pn-rules dd{margin:0}
+.pn-rules dl.keys{display:grid;grid-template-columns:5em 1fr;row-gap:6px}.pn-rules .keys dt{margin:0}
+.pn-rules footer{align-self:end;display:flex;justify-content:space-between;gap:12px;padding:12px 36px 24px}.pn-rules footer .idxb{display:none}
+html.ph .pn-rules:not(.idx) .pn-index{display:none}
+html.ph .pn-index{border:0;padding:8px 0 16px}html.ph .pn-index button{min-height:48px;border-bottom:1px solid var(--rule)}
+html.ph .pn-rules article{padding:18px var(--pad) 12px}html.ph body .gx-drawer.gx-drawer .pn-rules article h3{font-size:22px}html.ph body .gx-drawer.gx-drawer.gx-drawer article p.lead{font-size:18px!important}
+html.ph .pn-rules .die{width:48px;height:48px}html.ph .pn-rules .faces li{grid-template-columns:48px minmax(0,1fr);gap:14px;padding:6px 0}
+html.ph .pn-rules footer{position:sticky;bottom:0;padding:10px var(--pad);gap:8px;background:var(--cream);border-top:1px solid var(--rule)}html.ph .pn-rules footer .idxb{display:block}
+html.ph .pn-rules footer .pb{padding:6px 12px;min-height:46px}html.ph .pn-rules footer .go{flex:1;text-align:center}html.ph .pn-rules footer span{display:none}
+
+/* ---- cards ---- */
+html:not(.ph) body #dr-market.gx-drawer.gx-drawer.gx-drawer{width:min(1000px,calc(100vw - 16px))}
+#market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pn-pic{display:block;box-sizing:border-box;object-fit:cover;aspect-ratio:360/220;height:auto;border:2px solid var(--ink0);border-radius:10px;background:var(--sheet)}
+.pn-sale{display:grid;grid-template-rows:auto auto auto 1fr auto;align-content:start}
+.pn-sale .pn-pic{width:100%}.pn-sale h3{margin:12px 0 0!important}.pn-sale p{margin:4px 0 14px}
+.pn-sale .k{display:flex;align-items:center;gap:14px;margin:2px 0 4px}
+.pn-cost{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:20px;color:var(--ink0)}.pn-cost svg{width:22px;height:22px}
+.pn-sale .pb{text-align:center}
+.pn-note{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--rule)}
+html.ph #market{grid-template-columns:1fr;gap:0}
+html.ph .pn-sale{grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:14px;padding:14px 0;border-top:1px solid var(--rule)}html.ph .pn-sale:first-child{border:0;padding-top:0}
+html.ph .pn-sale .pn-pic{grid-row:1/5;align-self:start}html.ph .pn-sale>:not(.pn-pic){grid-column:2}html.ph .pn-sale h3{margin:0!important}html.ph .pn-sale p{margin:2px 0 8px}
+.pn-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--rule)}.pn-card:first-child{border-top:0;padding-top:0}
+.pn-card.info{grid-template-columns:1fr}.pn-card .pn-pic{width:132px}.pn-card b,.pn-card i{display:block}.pn-card p{margin:2px 0 0}
+html body .gx-drawer.gx-drawer.gx-drawer .pn-card b{font-size:20px!important;line-height:1.25}
+html.ph .pn-card{grid-template-columns:92px minmax(0,1fr);gap:14px}html.ph .pn-card .pn-pic{width:92px}html.ph .pn-card.info{grid-template-columns:1fr}html.ph body .gx-drawer.gx-drawer.gx-drawer .pn-card b{font-size:17px!important}
+.pn-monster{padding:20px 0;border-top:3px solid var(--ink0)}.pn-monster:first-child{border-top:0;padding-top:0}
+.pn-monster .where{margin-left:auto;color:var(--soft)}.pn-monster.ko .pn-head{opacity:.75}
+.pn-monster .stats{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0;font-weight:700}.pn-monster .stats span{display:inline-flex;align-items:center;gap:6px}.pn-monster .stats svg{width:22px;height:22px}
+.pn-monster .pn-card{border-top:1px solid var(--rule);padding-top:14px}
+
+/* ---- the race line of the phone also opens the cards and the log ---- */
+html.ph-p #bfrace button{pointer-events:auto;flex:none;min-width:52px;min-height:44px;padding:0 10px;border:2px solid var(--ink0);border-radius:10px;background:var(--sheet);color:var(--ink0);font:700 16px/1 var(--gx-body);cursor:pointer}
+html.ph.ph-p .gx-dock #bfrace:not([hidden]){gap:8px;padding-inline:12px 8px}
+html.ph-p #bfrace .l{flex:1;text-align:center;white-space:nowrap}
+
+/* ---- options on the start screen ---- */
+html body .dlg.start.start details.custom.custom{margin:14px 0 0;padding:0;border:2px solid var(--ink0);border-radius:12px;background:var(--cream);color:var(--ink0);color-scheme:light;font-size:var(--t3);font-weight:400}
+.dlg.start details.custom>summary{display:block;padding:10px var(--pad);cursor:pointer;list-style:none;position:relative;color:var(--ink0)}
+.dlg.start details.custom>summary::-webkit-details-marker{display:none}
+.dlg.start details.custom>summary::after{content:'';position:absolute;right:24px;top:50%;width:10px;height:10px;border:solid var(--ink0);border-width:0 3px 3px 0;transform:translateY(-75%) rotate(45deg)}
+.dlg.start details.custom[open]>summary{border-bottom:2px solid var(--ink0)}.dlg.start details.custom[open]>summary::after{transform:translateY(-25%) rotate(225deg)}
+.dlg.start details.custom>summary :is(b,small){display:block;color:var(--ink0)}html body .dlg.start.start details.custom>summary b{font-size:var(--t2)!important}html body .dlg.start.start details.custom>summary small{font-size:var(--t4)!important;color:var(--soft);opacity:1;font-weight:400}
+.dlg.start details.custom section{padding:20px var(--pad) 4px}.dlg.start details.custom section+section{border-top:1px solid var(--rule)}.dlg.start details.custom section:last-child{padding-bottom:24px}
+html body .dlg.start.start details.custom :is(p,.small,.muted){font-size:var(--t4)!important;line-height:1.45;color:var(--soft)!important}
+.pn-help{margin:8px 0 12px}
+.monpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.monpick button{box-sizing:border-box;padding:6px 4px 8px;border:2px solid var(--ink0);border-radius:10px;background:var(--sheet);color:var(--ink0);cursor:pointer;text-align:center}
+.monpick button.on{background:var(--sun);box-shadow:0 0 0 2px var(--ink0)}
+.monpick :is(img,svg){display:block;width:76px;height:76px;margin:0 auto 4px;object-fit:contain}.monpick span{display:block;font:700 var(--t4)/1.2 var(--gx-body)}
+.pn-ways{display:grid;gap:12px}
+.dlg.start .online{margin:14px 0 0;padding:0;border:0;background:none;color:var(--ink0)}.dlg.start .online>:is(b,span){display:block}
+.dlg.start .online .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 0}
+.dlg.start .online :is(input,.btn){box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:6px 14px;border:2px solid var(--ink0);border-image:none;border-radius:10px;background:var(--sheet);color:var(--ink0);filter:none;box-shadow:none;font:700 var(--t4)/1.3 var(--gx-body);text-align:left}
+.dlg.start .online input{font-weight:400}.dlg.start .online input::placeholder{color:var(--soft);opacity:1}
+
+/* ---- result ---- */
+html body #modal .dlg.paper.paper{box-sizing:border-box;width:min(880px,calc(100vw - 16px));max-width:none;padding:0 0 28px;border:3px solid var(--ink0);border-radius:16px;background:var(--cream);color:var(--ink0);color-scheme:light;font:400 var(--t3)/1.5 var(--gx-body)}
+html body #modal .dlg.paper.paper>:not(.cc-endart){margin-left:var(--pad);margin-right:var(--pad)}
+html body #modal .dlg.paper.paper .cc-endart{margin:0 0 20px;height:170px;border-radius:0;border-bottom:3px solid var(--ink0);-webkit-mask-image:none;mask-image:none}
+html.ph body #modal .dlg.paper.paper .cc-endart{height:92px;margin-bottom:14px}
+html body #modal .dlg.paper.paper h2.hl1{margin-top:0;margin-bottom:4px;font-size:32px;line-height:1.15}html.ph body #modal .dlg.paper.paper h2.hl1{font-size:24px}
+html body #modal .dlg.paper.paper :is(p,dt,dd,th,td){font-size:var(--t3)!important;color:var(--ink0)}
+.dlg.paper .deck{margin-top:0;margin-bottom:16px}
+.pn-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 24px;margin-top:0;margin-bottom:18px}.pn-facts dt{color:var(--soft)!important}.pn-facts dd{margin:0;font-weight:700}
+html.ph .pn-facts{column-gap:14px}
+.dlg.paper table.stats{width:calc(100% - 2*var(--pad));border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+.dlg.paper .stats :is(th,td){padding:6px 8px;text-align:right;border-bottom:1px solid var(--rule)}html body #modal .dlg.paper.paper .stats th{font-size:var(--t4)!important;font-weight:400;color:var(--soft);border-bottom:2px solid var(--ink0)}
+.dlg.paper .stats :is(th,td):first-child{text-align:left}.dlg.paper .stats .who{text-align:left}.dlg.paper .stats td.who>span{display:flex;align-items:center;gap:10px}
+.dlg.paper .stats .win td{background:var(--sun);font-weight:700}.dlg.paper .stats .pn-face{display:block;width:36px;height:36px}.dlg.paper .stats .win .pn-mon{color:var(--ink0)}
+html.ph .dlg.paper .stats :is(th,td):nth-child(n+5){display:none}
+html body #modal .dlg.paper.paper .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;margin-bottom:0;padding:0;position:static;background:none}html body #modal .dlg.paper .acts .pb{text-align:center;min-height:56px}
+html.ph body #dr-rules.gx-drawer.gx-drawer.gx-drawer{height:calc(100dvh - var(--ph-bar,48px) - 12px)}   /* one height for every page: the buttons stay under the thumb */
+html.ph .pn-rules{min-height:100%;display:flex;flex-direction:column}html.ph .pn-rules footer{align-self:stretch;margin-top:auto}
+
+/* ---- the pop-ups of the phone (cards for sale, one monster, what just happened): the same page ---- */
+html.ph.ph.ph .gx-dock #pcx{background:var(--cream);color:var(--ink0);border:0;border-top:3px solid var(--ink0);border-radius:18px 18px 0 0;overflow:hidden;font-size:var(--t3);font-weight:400;line-height:1.5}
+html.ph.ph.ph .gx-dock .pcx-h{min-height:52px;padding:2px 8px 2px var(--pad);background:var(--sun);border:0;border-bottom:3px solid var(--ink0)}
+html.ph.ph.ph .gx-dock .pcx-h b{font:700 var(--t1)/1.15 var(--gx-body);letter-spacing:0;color:var(--ink0);text-shadow:none}
+html.ph.ph.ph .gx-dock .pcx-h .gx-x{width:48px;height:48px;border:0;background:none;box-shadow:none;color:var(--ink0);font-size:30px;font-weight:400}
+html.ph.ph.ph .gx-dock .pcx-h .sweep{min-height:44px;padding:4px 10px;font-size:var(--t4);white-space:nowrap}
+html.ph.ph.ph .gx-dock .pcx-b{padding:14px var(--pad) 24px;scrollbar-color:var(--soft) transparent}
+html.ph.ph.ph .gx-dock .pcx-b :is(p,li,.bo,.because){font-size:var(--t3)!important;line-height:1.5;color:var(--ink0)}
+html.ph.ph.ph .gx-dock .pcx-b :is(p.k,i){font-size:var(--t4)!important;font-style:normal;color:var(--soft)}
+html.ph.ph.ph .gx-dock .pcx-b h3{font-family:var(--gx-body)!important;font-size:var(--t2);line-height:1.25;letter-spacing:0;color:var(--ink0);text-transform:none}
+html.ph.ph.ph .gx-dock .pcx-b .pn-card b{font-size:17px}html.ph.ph.ph .gx-dock .pcx-b .pn-head .pn-mon{font-size:18px}
+html.ph .pcx-sub{margin:0 0 12px}html.ph .pcx-b .pn-monster{padding:0;border:0}
+html.ph-p .gx-dock[data-card="pop"].gx-dock #pcx{top:calc(var(--sat,0px) + var(--ph-bar,52px) + 76px)}   /* a page to read needs the height; the strip above still closes it */
+.dlg.start details.custom:not([open])>:not(summary){display:none}
+html body #dr-menu.gx-drawer.gx-drawer .gx-drawer-head{padding-left:calc(var(--pad) + 22px)}   /* the page name stands over the words on the buttons */
 
 </style>
 <script>
@@ -2671,11 +2697,11 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   <span class="gx-sp"></span>
   <button class="gx-ibtn btn" data-gx="dr-mons" title="Monsters: every rival's cards and stats" aria-label="Players"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="7" cy="7.5" r="2.6"/><path d="M2.8 16c.4-2.6 2.1-4 4.2-4s3.8 1.4 4.2 4"/><circle cx="13.6" cy="6.6" r="2.2"/><path d="M12.6 11.3c2.3-.3 4.2 1 4.7 3.8"/></g></svg></button>
   <button class="gx-ibtn btn" data-gx="dr-market" title="Power cards for sale" aria-label="Cards for sale"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="9" height="13" rx="1.6" transform="rotate(-12 7.5 10.5)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><rect x="8" y="3" width="9" height="13" rx="1.6" fill="currentColor" opacity=".25"/><rect x="8" y="3" width="9" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M12.5 6.5l-1.6 2.9h2.2l-1.3 2.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
-  <button class="gx-ibtn btn" data-gx="dr-log" title="The Crown City chronicle (what happened)" aria-label="Log"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="12" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 7h2v8a1.5 1.5 0 0 1-3 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 7h6M6 10h6M6 13h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+  <button class="gx-ibtn btn" data-gx="dr-log" title="What happened" aria-label="Log"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="12" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 7h2v8a1.5 1.5 0 0 1-3 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 7h6M6 10h6M6 13h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
   <button class="gx-ibtn btn" data-gx="dr-rules" title="Rules and dice faces" aria-label="Rules"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M7.8 8a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.3M10 14.4v.1"/></g></svg></button>
   <button class="gx-ibtn gxh-bulb" id="bulbbtn" data-help type="button" aria-label="Hint"></button>
   <button class="gx-ibtn btn gx-pin" data-gx="dock" title="Pin the turn panel to the side" aria-label="Turn panel"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="14" height="12" rx="1.6"/><path d="M12.2 4v12"/></g></svg></button>
-  <button class="gx-ibtn btn" data-gx="dr-menu" title="Rules, tips, sound, speed, new game" aria-label="Menu"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+  <button class="gx-ibtn btn" data-gx="dr-menu" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
 </header>
 <div class="gx-main">
   <main class="gx-board" aria-label="The city arena" data-board>
@@ -2696,31 +2722,20 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
 </div>
 </div>
 <div id="drawers" hidden>
-  <div id="marketwrap"><div id="market" class="market"></div></div>
-  <div id="minewrap"><div id="mine" class="mine"></div></div>
-  <div id="monswrap"><div id="score" class="score"></div></div>
-  <div id="logwrap"><ol id="log"></ol></div>
-  <div id="menuwrap"><div class="menu">
-    <button class="btn mrow ccs-pcrow" data-gx="dr-market">🃏 Cards for sale<small>Every card in the shop, with its full text</small></button>
-    <button class="btn mrow" data-lessons="1">Practise one rule<small>Ten short lessons</small></button>
-    <button class="btn mrow" data-gx="dr-mine" id="minebtn">🃏 Your cards<small>Cards, evolutions and tokens you hold</small></button>
-    <button class="btn mrow" data-gx="dr-mons"> Monsters<small>Every monster's cards and stats</small></button>
-    <button class="btn mrow" data-a="pause" id="pausebtn"><span>⏸ Pause the computer</span></button>
-    <button class="btn mrow" data-gx="dr-rules">❓ Rules<small>How to play and what each dice face does</small></button>
-    <div id="gxhset"></div>
-    <div id="gxtset"></div>
-    <button class="btn mrow" data-a="speed" id="speedbtn">⏩ Normal<small>Rivals wait for your tap</small></button>
-    <button class="btn mrow" data-a="order" id="orderbtn">↕ Dice order: Ask me when it matters<small>Hearts or claws first: your pick when a rival can strike back</small></button>
-    <button class="btn mrow" data-a="hints" id="hintbtn">Outlines On<small>Blue dashed outlines on the dice worth keeping</small></button>
-    <button class="btn mrow" data-a="snd" id="sndbtn">Sound</button>
-    <button class="btn mrow" data-a="mus" id="musbtn">Music on</button>
-    <button class="btn mrow" data-a="musicpick" id="songbtn"> Songs</button>
-    <button class="btn mrow" data-a="gfx" id="gfxbtn">Graphics<small>High: bloom and soft shadows. Low: fastest (tap to change)</small></button>
-    <button type="button" class="btn mrow" data-perfhud="show" aria-pressed="false">Show speed</button>
-    <button type="button" class="btn mrow" data-perfhud="test">Test speed</button>
-    <button class="btn mrow" data-a="new">🆕 New game<small>Back to the start screen</small></button>
-  </div></div>
-  <div id="ruleswrap"><div id="rulesbody" class="rules"></div><h3>Dice faces</h3><div id="legend" class="legend"></div></div>
+  <div id="marketwrap"><div id="market"></div></div>
+  <div id="minewrap"><div id="mine"></div></div>
+  <div id="monswrap"><div id="score"></div></div>
+  <div id="logwrap"><div id="log"></div></div>
+  <div id="menuwrap" class="pn-menu">
+    <button class="pb go" data-gx="close"><b>Continue</b><small>Back to the table</small></button>
+    <button class="pb" data-gx="dr-rules"><b>Rules</b><small>How to win, the dice, your turn</small></button>
+    <button class="pb" data-lessons="1"><b>Lessons</b><small>Ten short ones, one rule each</small></button>
+    <button class="pb" data-gx="dr-settings"><b>Settings</b><small>Speed, hints, sound, picture</small></button>
+    <button class="pb" data-restart="1"><b>New game</b><small>Same rules, same rivals</small></button>
+    <button class="pb" data-a="new"><b>Leave</b><small>To the start screen, your game is kept</small></button>
+  </div>
+  <div id="settings"></div>
+  <div id="ruleswrap"><div id="rulesbody"></div></div>
 </div>
 <div id="modal" class="hidden"></div>
 <script>
@@ -5829,7 +5844,7 @@ const mbOn=()=>G.xp!=='base';
 const scarab=()=>G.scarab>=0&&G.pl[G.scarab]&&G.pl[G.scarab].alive?G.scarab:-1;
 function costOf(p,id){const b=base(id);if(has(p,'cosmic'))cov('card:cosmic');if(has(p,'w_lair'))cov('wick:lair');if(curseOn('k_offer'))cov('curse:offer');let c=CARDS[b].c-has(p,'cosmic')-has(p,'w_lair')+(curseOn('k_offer')?2:0);if(b==='m_nobrain')c+=2*p.mb;
   if(G.tf&&G.tf.hungry&&p.i===G.active&&!G.tf.bought)c-=3;return Math.max(0,c)}
-function lg(s,t){G.lseq=(G.lseq||0)+1;G.log.unshift({s,t,n:G.lseq});if(G.log.length>400)G.log.length=400}
+function lg(s,t){G.lseq=(G.lseq||0)+1;G.log.unshift({s,t,n:G.lseq,r:G.turn,a:G.active});if(G.log.length>400)G.log.length=400}
 function fx(i,t,c){(UI.fx[i]=UI.fx[i]||[]).push({t,c});if(UI.fx[i].length>30)UI.fx[i].splice(0,10);if(typeof SND!=='undefined'&&G&&G.pl[i])SND.pitch=[1,.8,1.15,.7,1.3,.9,1.05,.85,1.2][G.pl[i].m]||1;fxSound(t,c)}
 function fxSound(t,c){if(typeof sfx!=='function')return;if(/K\.O\./.test(t))sfx('ko');else if(/brainjack|jacked/i.test(t))sfx('brainjack');else if(/EVOLVE|HATCH/.test(t))sfx('evolve');else if(t==='YIELD')sfx('whoosh');else if(c==='hurt'){sfx('hurt');if(parseInt(t.slice(1))>=2)sfx('roar')}else if(c==='heal')sfx('heal');else if(c==='star')sfx('star');else if(c==='energy')sfx('energy')}
 function snd(n){if(typeof sfx==='function')sfx(n)}
@@ -7159,11 +7174,8 @@ const GFXKEY='ccs_gfx';
 const PH=typeof PerfHUD!=='undefined'?PerfHUD:null;
 function gfxPref(){try{return localStorage.getItem(GFXKEY)||'auto'}catch(e){return 'auto'}}
 function gfxAuto(){if(V3.soft)return 'low';const w=Math.min(window.innerWidth||1366,(window.screen&&screen.width)||9999);return (w<820||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||''))?'medium':'high'}
-function gfxLabel(){const b=document.getElementById('gfxbtn');if(!b)return;const p=gfxPref();const cur=V3.on?V3.q:(p==='auto'?gfxAuto():p);const cap=s=>s[0].toUpperCase()+s.slice(1);
-  b.innerHTML=`${GFX_ICON} Graphics: ${p==='auto'?'Auto ('+cap(cur)+')':cap(p)}${V3.on&&p!=='auto'&&cur!==p?' → '+cap(cur):''}<small>High: bloom and soft shadows. Low: fastest (tap to change)</small>`}
-const GFX_ICON='<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 11l3-3 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function cycleGfx(){const order=['auto','high','medium','low'];const n=order[(order.indexOf(gfxPref())+1)%order.length];try{localStorage.setItem(GFXKEY,n)}catch(e){}
-  if(PH)PH.hitch();if(V3.on)setQuality(n==='auto'?gfxAuto():n);gfxLabel()}
+function setGfx(n){try{localStorage.setItem(GFXKEY,n)}catch(e){}
+  if(PH)PH.hitch();if(V3.on)setQuality(n==='auto'?gfxAuto():n)}
 function urlGfx(){try{const m=/[?&]gfx=(high|medium|low)/.exec(location.search||'');return m?m[1]:null}catch(e){return null}}
 function init3D(){
   if(!window.THREE||/jsdom/i.test(navigator.userAgent))return false;
@@ -7187,7 +7199,7 @@ function init3D(){
   cv.addEventListener('click',onClick3D);cv.addEventListener('pointermove',onMove3D);cv.addEventListener('pointerleave',()=>{V3.hover=-1;cv.style.cursor=''});
   const u=urlGfx();V3.pinned=!!u;const p=gfxPref();setQuality(u||(p==='auto'?gfxAuto():p));
   const ro=new ResizeObserver(resize3D);ro.observe(cv.parentElement);resize3D();
-  V3.on=true;document.body.classList.add('three');gfxLabel();
+  V3.on=true;document.body.classList.add('three');
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{makeFaceMats();V3.dice.forEach((d,k)=>{if(G&&G.dice[k])setDieFace(d,G.dice[k],true)});refreshSigns()}catch(e){}});
   if(!V3.soft||V3.pinned)setTimeout(makePortraits,1200);
   V3.clock=new THREE.Clock();perfHooks();(PH?PH.raf:requestAnimationFrame)(loop3D);
@@ -7248,7 +7260,7 @@ function setQuality(q){if(!['high','medium','low'].includes(q))q='high';const r=
     V3.scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})}
   applyEnv(V3.scene);if(V3.faceMats)Object.values(V3.faceMats).forEach(envMat);
   V3.post=q==='high'&&r.capabilities.isWebGL2;if(!V3.post&&V3.P){disposePost()}
-  if(V3.r.domElement.parentElement)resize3D();gfxLabel();if(V3.scene&&V3.towerSlots)setTimeout(glbUseAll,V3.glbLate?0:500);V3.glbLate=1}
+  if(V3.r.domElement.parentElement)resize3D();if(V3.scene&&V3.towerSlots)setTimeout(glbUseAll,V3.glbLate?0:500);V3.glbLate=1}
 // image-based lighting: every PBR material on High, only the hero pieces (figures, dice, brass, water) on Medium, none on Low
 function envMat(m){if(!m||!(m.isMeshStandardMaterial)||!V3.env)return;const want=V3.q==='high'||(V3.q==='medium'&&m.userData.hero)?V3.env:null;if(m.envMap!==want){m.envMap=want;m.needsUpdate=true}}
 function applyEnv(root){root.traverse(o=>{if(o.material)[].concat(o.material).forEach(envMat)})}
@@ -8337,9 +8349,8 @@ function musicTick(){const c=SND.ctx;if(!c||c.state!=='running')return;if(GAOK&&
     noise(.03,{f:8000,q:1,v:k%2?.08:.14,at,bus:SND.musBus});
     if(k===0&&SND.beat%64===0)[220,261.6,329.6].forEach(f=>tone(f,step*14,{type:'triangle',v:.05,at,bus:SND.musBus,a:.4}));
     SND.nextT+=step;SND.beat++}}
-function toggleSound(){SND.on=!SND.on;try{localStorage.setItem('ccs_snd',SND.on?'1':'0')}catch(e){}audioInit();if(SND.master)SND.master.gain.value=SND.on?SND.vol:0;gaSync();if(SND.on&&SND.music)musicStart();if(SND.on)sfx('click');soundBtns()}
-function toggleMusic(){SND.music=!SND.music;try{localStorage.setItem('ccs_mus',SND.music?'1':'0')}catch(e){}gaSync();if(SND.music){audioInit();musicStart()}else musicStop();soundBtns()}
-function soundBtns(){const a=document.getElementById('sndbtn'),b=document.getElementById('musbtn');if(a)a.textContent=SND.on?'Sound':'Muted';if(b)b.textContent=SND.music?'Music on':'Music off'}
+function toggleSound(){SND.on=!SND.on;try{localStorage.setItem('ccs_snd',SND.on?'1':'0')}catch(e){}audioInit();if(SND.master)SND.master.gain.value=SND.on?SND.vol:0;gaSync();if(SND.on&&SND.music)musicStart();if(SND.on)sfx('click')}
+function toggleMusic(){SND.music=!SND.music;try{localStorage.setItem('ccs_mus',SND.music?'1':'0')}catch(e){}gaSync();if(SND.music){audioInit();musicStart()}else musicStop()}
 
 </script>
 <script>
@@ -8588,7 +8599,7 @@ function storyScan(){if(!G)return;if(UI.sgid!==G.gid){UI.sgid=G.gid;UI.lseen=0;U
     if(me>=0&&l.s!==me&&l.s>=0){const m=l.t.match(/ smashes (.+)\.$/);if(m){const r=new RegExp(myName+' \\(−(\\d+)');const d=m[1].match(r);if(d){UI.riv[l.s]=(UI.riv[l.s]||0)+ +d[1];
       if(UI.riv[l.s]>=4&&!UI.rivSaid[l.s]){UI.rivSaid[l.s]=1;UI.news.push(` RIVALRY: ${UP(mname(G.pl[l.s]))} HAS SMASHED YOU FOR ${UI.riv[l.s]} ♥. PAYBACK TIME?`)}}}}
     if(me>=0&&l.s===me&&h){const x=l.t;let sc=0;const st=[...x.matchAll(/(\d+)★ from/g)].reduce((a,y)=>a+ +y[1],0);sc+=st*2;const dm=[...x.matchAll(/\(−(\d+)/g)].reduce((a,y)=>a+ +y[1],0);if(/ smashes /.test(x))sc+=dm*1.3;if(/BRAINJACKS/.test(x))sc+=4;if(/STORMS DOWNTOWN/.test(h))sc+=2;
-      if(sc>0&&(!UI.best||sc>UI.best.sc))UI.best={sc,h,r:G.turn}}
+      if(sc>0&&(!UI.best||sc>UI.best.sc))UI.best={sc,h:logRows(l,l.s).map(x=>(x.num?x.num+' ':'')+x.t.charAt(0).toLowerCase()+x.t.slice(1)).join(', '),r:G.turn}}
     if(/ is knocked out!$/.test(l.t)&&G.pl[l.s]){const left=G.pl.filter(q=>q.alive).length;UI.moment={h:` ${UP(mname(G.pl[l.s]))} IS DOWN!`,s:left>1?`${left} monsters left in Crown City.`:'The dust settles…',c:MONS[G.pl[l.s].m].c};clearTimeout(UI.momT);UI.momT=setTimeout(()=>{UI.moment=null;if(G)renderPanel()},ANIM?4200:1)}}
   if(!G.winner)G.pl.forEach(q=>{if(!q.alive)return;for(const th of [15,18]){const k=q.i+':'+th;if(q.vp>=th&&!UI.near[k]){UI.near[k]=1;UI.near[q.i+':15']=1;
       UI.news.push(q.i===me?`⭐ YOU HAVE ${q.vp} ★: ${Math.max(1,20-q.vp)} MORE AND THE CROWN IS YOURS`:` ${UP(mname(q))} HAS ${q.vp} ★. ONE MORE GOOD TURN AND CROWN CITY BOWS TO IT`);break}}});
@@ -8669,18 +8680,14 @@ function renderAdvice(){const el=document.getElementById('advice');if(!el)return
 function placeOf(){const me=meSeat();const w=G.winner&&G.winner!=='draw'?+G.winner.slice(1)-1:-1;
   const order=G.pl.slice().sort((a,b)=>(b.i===w)-(a.i===w)||b.alive-a.alive||b.vp-a.vp||b.hp-a.hp);return {order,me,w}}
 function statsHTML(){const {order,me,w}=placeOf();const W=w>=0?G.pl[w]:null;const ord=n=>n+(['th','st','nd','rd'][n%10>3||Math.floor(n%100/10)===1?0:n%10]);
-  const head=W?(W.i===me?`${UP(mname(W))} (THAT'S YOU!) CROWNED KING OF CROWN CITY`:`${UP(mname(W))} CROWNED KING OF CROWN CITY`):'CITY IN RUINS: NO MONSTER LEFT STANDING';
+  const head=W?(W.i===me?`You win! ${mname(W)} is king of Crown City`:`${mname(W)} is king of Crown City`):'The city is in ruins: no monster is left standing';
   const myPlace=me>=0?order.findIndex(q=>q.i===me)+1:0;const nem=me>=0?Object.entries(UI.riv||{}).sort((a,b)=>b[1]-a[1])[0]:null;
-  const rows=order.map((p,k)=>{const s=p.stats||{};return `<tr class="${p.i===w?'win':''}"><td>${ord(k+1)}</td><td><b style="border-bottom:4px solid ${MONS[p.m].c}">${esc(mname(p))}</b>${p.i===me?' (you)':''}</td><td>${p.alive?'♥'+p.hp:'K.O.'}</td><td>★${p.vp}</td><td>${s.dmg||0}</td><td>${s.kos||0}</td><td>${s.cards||0}</td><td>${s.city||0}</td></tr>`}).join('');
-  return `<div class="dlg paper" role="dialog" aria-modal="true"><div class="mast"><span>Round ${G.turn}</span><b>THE CROWN CITY CLARION</b><span>Late edition</span></div>
-  <h2 class="hl1">${esc(head)}</h2><p class="deck">${esc(G.winText)}</p>
-  <div class="cols">${me>=0?`<div><h4>Your result</h4><p><b>${myPlace?ord(myPlace):''} of ${G.pl.length}</b> as ${esc(mname(G.pl[me]))}.${myPlace===1?' The city is yours!':G.pl[me].alive?' You survived the rampage.':' You went down fighting.'}</p></div>`:''}
-   <div><h4>${me>=0?'Your best moment'+(UI.best?' · round '+UI.best.r:''):'Headline of the day'}</h4><p>${esc(me>=0?(UI.best?UI.best.h:'You kept your head down this time.'):((UI.news||[]).filter(x=>/|/.test(x)).pop()||'A quiet day, by monster standards.'))}</p></div>
-   ${nem&&nem[1]>0?`<div><h4>Your nemesis</h4><p>${esc(mname(G.pl[nem[0]]))} smashed you for ${plu(nem[1],'heart')}.</p></div>`:''}</div>
-  <table class="stats"><tr><th></th><th>Monster</th><th>Hearts</th><th>Stars</th><th>Claw damage</th><th>K.O.s</th><th>Cards</th><th>Turns in city</th></tr>${rows}</table>
-  <div class="acts"><button class="btn primary" data-a="new">Play again</button><button class="btn" data-a="closestats">Look at the city</button></div></div>`}
-// sound buttons in the ⚙ menu keep their explanation
-function soundBtns(){const a=document.getElementById('sndbtn'),b=document.getElementById('musbtn');if(a)a.innerHTML=(SND.on?' Sound on':' Sound off')+'<small>Dice, smashes and cheers</small>';if(b)b.innerHTML=(SND.music?' Music on':' Music off')+'<small>Background music</small>'}
+  const c=x=>`<td>${x}</td>`,rows=order.map((p,k)=>{const s=p.stats||{};return `<tr class="${p.i===w?'win':''}"><td>${k+1}</td><td class="who"><span>${pnFace(p.i)}</span></td>${c(p.vp)}${c(p.alive?p.hp:'out')}${c(s.dmg||0)}${c(s.kos||0)}${c(s.cards||0)}${c(s.city||0)}</tr>`}).join('');
+  const best=me>=0?(UI.best?`Round ${UI.best.r}: ${UI.best.h}.`:'A quiet game: no big turn this time.'):'';
+  return `<div class="dlg paper" role="dialog" aria-modal="true"><h2 class="hl1">${esc(head)}</h2><p class="deck">${esc(G.winText)} The game took ${G.turn} rounds.</p>
+  ${me>=0?`<dl class="pn-facts"><dt>Your place</dt><dd>${ord(myPlace)} of ${G.pl.length}${myPlace===1?'':G.pl[me].alive?', still standing':', knocked out'}</dd><dt>Best turn</dt><dd>${esc(best)}</dd>${nem&&nem[1]>0?`<dt>Hit you most</dt><dd>${esc(mname(G.pl[nem[0]]))}, for ${plu(nem[1],'heart')}</dd>`:''}</dl>`:''}
+  <table class="stats"><tr><th>Place</th><th class="who">Monster</th><th>Stars</th><th>Hearts</th><th>Damage</th><th>K.O.</th><th>Cards</th><th>City turns</th></tr>${rows}</table>
+  <div class="acts"><button class="pb go" data-a="new"><b>Play again</b></button><button class="pb" data-a="closestats"><b>Look at the city</b></button></div></div>`}
 
 // ---------- "While you waited": what the computer turns did, shown when your turn starts ----------
 // Snapshot ♥ ★ ⚡ and the log position when the first computer turn after yours begins; at your next turn the result
@@ -8703,6 +8710,139 @@ function recapHTML(){const me=recapMe();if(me<0||!RECAP.snap)return '';
   if(me>=0&&G&&!G.winner&&G.active===me&&RECAP.snap){const h=recapHTML();RECAP.snap=null;if(h){UI.banner=h;try{render()}catch(e){}}}
   return r}}
 {const _ng=newGame;newGame=function(){RECAP.snap=null;return _ng.apply(this,arguments)}}
+
+</script>
+<script>
+// ===== The reading pages: log, how to play, settings (owner 22 Dec: "unreadable"). Look: panels.css. One text face, one plain ground, one left edge. =====
+// ---- icons: the same drawings as on the dice ----
+const PN_IC={star:'<svg viewBox="0 0 60 60"><path d="M30 3 L37 20 L56 21 L42 33 L47 52 L30 42 L13 52 L18 33 L4 21 L23 20 Z" fill="#ffd23f" stroke="#1a1320" stroke-width="4" stroke-linejoin="round"/></svg>',
+  crown:'<svg viewBox="0 0 60 60"><path d="M8 46V18l13 12 9-18 9 18 13-12v28z" fill="#ffd23f" stroke="#1a1320" stroke-width="4" stroke-linejoin="round"/></svg>',
+  card:'<svg viewBox="0 0 60 60"><rect x="13" y="4" width="34" height="52" rx="6" fill="#fffdf6" stroke="#1a1320" stroke-width="4"/><path d="M32 14L21 33h8l-3 14 13-20h-8z" fill="#2ec27e" stroke="#1a1320" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+  out:'<svg viewBox="0 0 60 60"><path d="M6 30h38M30 14l16 16-16 16" fill="none" stroke="#1a1320" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ko:'<svg viewBox="0 0 60 60"><path d="M12 12l36 36M48 12L12 48" fill="none" stroke="#b3202c" stroke-width="9" stroke-linecap="round"/></svg>',
+  dot:'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="8" fill="#1a1320"/></svg>'};
+const pnIcon=k=>PN_IC[k]||faceSVG(k);
+// ---- the log: one line per event; the dice line is split into what it gave ----
+const N_WORD=['no','one','two','three','four','five','six','seven','eight'];
+function logRows(l,actor){const q=l.s>=0?G.pl[l.s]:null,nm=q?mname(q):'';let t=String(l.t).trim(),m;const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const row=(ic,num,s)=>({ic,num,t:cap(s)});
+  if(/ rolls 6 dice\.$/.test(t))return [];
+  if(q&&(m=t.match(/ resolves( the stolen dice)?: (.+)\.$/)))return m[2].split(/, (?![^“]*”)/).reduce((o,x)=>{let k;
+    if(k=x.match(/^(\d+)★ from (\d+)×(\d)$/))o.push(row('star','+'+k[1],`${N_WORD[k[2]]||k[2]} ${k[3]}s`));
+    else if(k=x.match(/^(\d+)★ (.+)$/))o.push(row('star','+'+k[1],k[2]));
+    else if(k=x.match(/^(\d+)⚡$/)){if(+k[1])o.push(row('E','+'+k[1],'energy'))}
+    else if(k=x.match(/^healed (\d+)♥$/)){if(+k[1])o.push(row('H','+'+k[1],'healed'))}
+    else if(/^smashes |^\S+( \S+)? −\d+$/.test(x)){}   // the hit has its own line in the log
+    else if(x==='claws hit nobody')o.push(row('C','0','claws hit nobody'));
+    else o.push(row('dot','',x));return o},[]);
+  if(q&&(m=t.match(/ smashes (.+)\.$/))){const by={};m[1].split(', ').forEach(x=>{const k=x.match(/^(.+) \(−(\d+)( fire)?\)$/);if(k)(by[k[2]+(k[3]||'')]=by[k[2]+(k[3]||'')]||[]).push(k[1])});
+    return Object.entries(by).map(([d,w])=>row('C',parseInt(d)?'−'+parseInt(d):'0',`${/fire/.test(d)?'fire burns':'hits'} ${w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0]}`))}
+  // everything else: the sentence without its actor when the actor heads the group, its gain in the number column
+  if(q&&t.startsWith(nm+' '))t=l.s===actor?t.slice(nm.length+1):t;else if(q&&t.startsWith(nm+"'s ")&&l.s===actor)t=t.slice(nm.length+3);
+  t=t.replace(/\.$/,'').replace(/\b[A-Z]{4,}\b/g,x=>x[0]+x.slice(1).toLowerCase());let num='',ic='dot';
+  if(m=t.match(/ \(?(?:and gains |\+)(\d+) (star|energy|heart)s?\)?$/)){num='+'+m[1];ic={star:'star',energy:'E',heart:'H'}[m[2]];t=t.slice(0,m.index)}
+  if(/ into (Downtown|the Harbor)$|^starts in (Downtown|the Harbor)$/.test(t)){ic='crown';t=t.replace(/^(storms|dashes|wades|marches) into/,'moves into').replace(/^starts in/,'starts the turn in');if(num)num+=' ★'}
+  else if(/yields and flees the city$/.test(t)){ic='out';t=t.replace('yields and flees','yields and leaves')}
+  else if(/ is knocked out!$|^is knocked out!$/.test(t)){ic='ko';t=t.replace('!','')}
+  else if(/^Brainjacks /.test(t))t=t.replace('resolves its dice','uses its dice');
+  else if(/buys? /.test(t))ic='card';
+  else if(t===String(G.winText||'').replace(/\.$/,''))ic='crown';
+  return [row(ic,num,t)]}
+// turns, newest first: [{r, a, rows}]; a = the monster whose turn it was (-1 = the start of the game, or an old save)
+function logTurns(){const out=[];for(let i=G.log.length-1;i>=0;i--){const l=G.log[i],pre=l.s<0&&!out.some(g=>g.a>=0),a=l.a===undefined||pre?-1:l.a,r=pre?0:l.r||0;let g=out[out.length-1];
+    if(!g||g.r!==r||g.a!==a)out.push(g={r,a,rows:[]});const R=logRows(l,a);
+    if(/ rolls \d+ dice\.$/.test(l.t))g.at=g.rows.length;
+    if(g.at!==undefined&&/ resolves( the stolen dice)?: /.test(l.t)){g.rows.splice(g.at,0,...R);g.at=undefined}else g.rows.push(...R)}   // the dice line is logged last: what the dice gave comes before what followed from it
+  return out.filter(g=>g.rows.length).reverse()}
+function pnFace(k){const p=G.pl[k],me=k===meSeat();return `<span class="pn-face" style="--mc:${MONS[p.m].c}">${monFace(p.m)}</span><b class="pn-mon" style="--mc:${MONS[p.m].c}">${esc(mname(p))}${me?' <i>you</i>':''}</b>`}
+function logHTML(){if(!G)return '<p class="pn-none">Nothing has happened yet.</p>';let r=null;
+  return logTurns().slice(0,40).map(g=>{const h=g.r!==r?`<h3>${g.r?'Round '+g.r:'Start of the game'}</h3>`:'';r=g.r;
+    return h+`<section class="pn-turn">${g.a>=0?`<div class="pn-head">${pnFace(g.a)}</div>`:''}<ul>${g.rows.map(x=>`<li><span class="ic" aria-hidden="true">${pnIcon(x.ic)}</span><span class="num">${x.num}</span><span class="tx">${esc(x.t)}</span></li>`).join('')}</ul></section>`}).join('')}
+
+// ---- how to play: one page per subject; an expansion has its page only when it is in play (before a game: when it is switched on) ----
+const ruleOn=k=>k==='xp'?(G&&!UI.info?G.xp:UI.xp)!=='base':G&&!UI.info?(k==='evo'?!!G.evoOn:exOn(k)):k==='evo'?UI.evo:!!UI.ex[k]&&(k!=='duo'||UI.n===2);
+const pnFaceRow=(f,h,t)=>`<li><span class="die" aria-hidden="true">${faceSVG(f)}</span><div><b>${h}</b><p>${t}</p></div></li>`;
+const pnExtra={
+  cult:'<p>Resolve four of a kind to gain a cultist. You can gain one for each face.</p><p>Spend one on your turn for a heart, an energy or an extra reroll.</p>',
+  tower:'<p>Be in the city already, then resolve four 1s to climb one level of the Spire.</p><p>Levels 1 and 2 give hearts and energy each turn. Reaching the top wins at once.</p>',
+  bers:'<p>Resolve four claws to go on a rampage. You then roll the rampage die as well.</p><p>Healing with hearts calms you down.</p>',
+  wick:'<p>Each three 1s gives 2 menace. Each three 2s gives 1. The gauge stops at 10.</p><p>At 3, 6 and 10 menace you take a menace tile.</p>',
+  cost:'<p>Everyone starts in a costume with a power.</p><p>Smash a monster with three or more claws to buy its costume off its back.</p>',
+  curse:'<p>A curse changes the rules for everyone.</p><p>The Omen Die can swap the curse, punish you or bless you. The Brass Beetle protects its holder from some curses.</p>',
+  duo:'<p>With only two monsters the city pays energy, not stars.</p><p>Moving in gives 1 energy instead of 1 star. Starting your turn there gives 1 energy instead of 2 stars.</p>',
+  evo:'<p>Each monster has 8 evolutions of its own. You start with one of two, and only you can see it.</p><p>Whenever you resolve three or more hearts, even in the city, look at two more and keep one.</p><h4>Two kinds</h4><p><b>Permanent</b> ones stay in play. <b>Temporary</b> ones are used once.</p><p>Some are played from your hand at a special moment. You are asked when you can.</p>'};
+const RULE_PAGES=()=>{const goal=G&&!UI.info?GOAL():20;return [
+ {id:'win',h:'How you win',x:`<p class="lead">Be the first to <b>${goal} stars</b> and survive your turn, or be the last monster standing.</p>
+  <p>If everyone falls at once, nobody wins.</p><h4>What the dice give you</h4><ul class="faces">
+  ${pnFaceRow('1','Three 1s: 1 star','Each extra 1 adds 1 star.')}${pnFaceRow('2','Three 2s: 2 stars','Each extra 2 adds 1 star.')}${pnFaceRow('3','Three 3s: 3 stars','Each extra 3 adds 1 star.')}
+  ${pnFaceRow('E','Energy: 1 each','You buy power cards with it.')}${pnFaceRow('C','Claw: 1 damage each','From the city you hit everyone outside. From outside you hit the city.')}${pnFaceRow('H','Heart: heals 1 each','Up to 10 hearts, and not while you are in the city.')}</ul>`},
+ {id:'turn',h:'Your turn',x:`<ol class="steps">
+  <li><b>Roll.</b> Throw all six dice. Tap the ones you want to keep and roll the rest again, up to twice. You may reroll dice you kept earlier.</li>
+  <li><b>Smash.</b> Tap SMASH! to use the dice: stars, energy, hearts and claws.</li>
+  <li><b>The city.</b> If Downtown is empty, you must move in. That gives 1 star.</li>
+  <li><b>Buy.</b> Spend energy on power cards, or save it for later.</li>
+  <li><b>End.</b> Tap End turn. Effects for the end of your turn happen, then the next monster goes.</li></ol>`},
+ {id:'city',h:'The city',x:`<p>The crown marks the monster in Downtown.</p><h4>Why go in</h4><p>Moving in gives 1 star. Starting your turn there gives 2 stars. Your claws hit every monster outside.</p>
+  <h4>Why get out</h4><p>Hearts do not heal you there, and everyone outside is hitting you.</p>
+  <h4>Yield</h4><p>When claw dice hit you in the city, you may yield. You still take the damage, and the monster that hit you moves in.</p>
+  <h4>The Harbor</h4><p>With 5 or 6 monsters the Harbor is a second place in the city. You move there when Downtown is taken and the Harbor is empty. It closes when only four monsters are left.</p>`},
+ {id:'cards',h:'Power cards',x:`<p>Three cards are for sale. Pay their price in energy after you use your dice.</p>
+  <h4>Three kinds</h4><p><b>One-shot</b> cards happen at once.</p><p><b>Permanent</b> cards stay with you.</p><p><b>Save for later</b> cards wait for their moment.</p>
+  <h4>New cards</h4><p>For 2 energy, throw away the three cards for sale and deal three fresh ones.</p>`},
+ {id:'xp',h:'Brainjack',on:'xp',x:`<p>Every monster starts with 1 Brainjack token.</p><h4>Steal a roll</h4><p>When another monster finishes rolling, you may spend a token and use its dice as if they were yours. You then move and buy as usual. The other monster rolls again from the start.</p>
+  <h4>Cards with a keyword</h4><p>You keep these cards until their moment, use them once, then discard them. You are asked when you can use one.</p><dl>${Object.entries(KWHELP).map(([k,v])=>`<dt>${KWN[k]}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+  <h4>Two ways to play</h4><p>The Taster mixes the 24 new cards into the classic deck. The Full Set uses only the new cards.</p>`},
+ ...EXPS.map(e=>({id:e.k,h:e.n,on:e.k,x:pnExtra[e.k]||`<p>${esc(e.d)}</p>`})),
+ {id:'cases',h:'Special cases',x:`<h4>Who starts</h4><p>The first player is picked at random, not by a dice roll-off.</p><h4>When the win counts</h4><p>The stars are checked when the active monster ends its turn. It must survive the turn.</p>
+  <h4>Order of the dice</h4><p>Stars and energy come first. When a monster you hit can strike back, you are asked whether hearts or claws come next. Settings can ask you every time.</p>
+  <h4>Unclear cards</h4><p>Where the text of an expansion card was unclear, one reading is used for everybody.</p>`},
+ {id:'online',h:'Online and keys',x:`<h4>Play online</h4><p>Under Options on the start screen, press Host a game and share the invite code. Friends open the same page, type the code and press Join a game.</p>
+  <p>The page of the host runs the game. If the host leaves, the player in the lowest seat takes over. At worst the current roll is played again.</p><p>The computer fills empty seats and plays for anyone who drops out until they come back.</p>
+  <h4>Keys</h4><dl class="keys"><dt>R</dt><dd>Reroll</dd><dt>Space</dt><dd>Use the dice, or end the turn</dd><dt>1 to 8</dt><dd>Keep a die</dd><dt>H</dt><dd>Suggest dice</dd><dt>P</dt><dd>Pause the computer</dd></dl>`},
+ {id:'about',h:'About this version',x:`<p>All 66 classic cards, the 24 Brainjack cards, 72 evolutions, 12 costumes, 24 curses and 10 menace tiles follow the published cards.</p>
+  <p>Names, pictures, card wording and the Journey are ours. A Journey stop may add its own rule. The card of the stop says so.</p><p>Extra monsters sold on their own and promo cards are left out.</p>`}
+ ].filter(p=>!p.on||ruleOn(p.on))};
+let RULE_AT='win';
+function rulesHTML(){const P=RULE_PAGES(),i=Math.max(0,P.findIndex(p=>p.id===RULE_AT)),p=P[i],nx=P[i+1],pv=P[i-1];
+  const list=`<nav class="pn-index" aria-label="Contents">${P.map(q=>`<button type="button" data-rule="${q.id}" ${q===p&&RULE_AT!=='index'?'aria-current="page"':''}>${esc(q.h)}</button>`).join('')}</nav>`;
+  if(RULE_AT==='index')return `<div class="pn-rules idx">${list}</div>`;
+  return `<div class="pn-rules">${list}<article><h3>${esc(p.h)}</h3>${p.x}</article>
+   <footer>${pv?`<button type="button" class="pb" data-rule="${pv.id}">Back</button>`:'<span></span>'}<button type="button" class="pb idxb" data-rule="index">Contents</button>${nx?`<button type="button" class="pb go" data-rule="${nx.id}">Next: ${esc(nx.h)}</button>`:'<button type="button" class="pb go" data-gx="close">Back to the game</button>'}</footer></div>`}
+
+// ---- settings: every row is label left, choice right, and every choice is the same control ----
+const pnSeg=(label,help,key,now,opts)=>`<div class="pn-row" role="group" aria-label="${esc(label)}"><div><b>${label}</b>${help?`<p>${help}</p>`:''}</div><span class="pn-seg">${opts.map(([v,l])=>`<button type="button" data-set="${key}:${v}" aria-pressed="${String(v)===String(now)}">${l}</button>`).join('')}</span></div>`;
+const pnOnOff=(label,help,key,on)=>pnSeg(label,help,key,on?1:0,[[1,'On'],[0,'Off']]);
+function settingsHTML(){const dev=/[?&]dev=1/.test(location.search);
+  return `<section><h3>Play</h3>
+   ${pnSeg('Speed of the rivals',UI.speed===2?'They play on by themselves.':'They wait for your tap after a turn.','speed',UI.speed,[[0,'Slow'],[1,'Normal'],[2,'Fast']])}
+   ${pnOnOff('Pause the rivals','','pause',UI.paused)}
+   ${pnSeg('Hearts or claws first','You choose the order of your dice.','order',UI.order==='ask'?'ask':'auto',[['auto','When it matters'],['ask','Every time']])}
+   ${pnOnOff('Hints','Marks good dice and cards. The bulb on the table is the same switch.','hints',PPH.on)}</section>
+  <section><h3>Sound</h3>${pnOnOff('Sound','Dice, smashes and cheers.','snd',SND.on)}${pnOnOff('Music','','mus',SND.music)}${pnSeg('Songs','','songs','',[['1','Choose']])}</section>
+  <section><h3>Picture</h3>${pnSeg('Graphics','High looks best. Low runs fastest.','gfx',gfxPref(),[['auto','Auto'],['high','High'],['medium','Medium'],['low','Low']])}</section>
+  ${dev?'<section><h3>For testing</h3><div class="pn-row"><div><b>Speed display</b></div><span class="pn-seg"><button type="button" data-perfhud="show">Show speed</button><button type="button" data-perfhud="test">Test speed</button></span></div></section>':''}`}
+function renderSettings(){const e=document.getElementById('settings');if(!e)return;const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.set;e.innerHTML=settingsHTML();if(f){const b=e.querySelector(`[data-set="${f}"]`);if(b)b.focus({preventScroll:true})}}
+function setOption(k,v){
+  if(k==='speed')setSpeed(+v);
+  else if(k==='pause'){UI.paused=v==='1';render();schedule()}
+  else if(k==='order')UI.order=v;
+  else if(k==='hints'){if(PPH.on!==(v==='1'))document.getElementById('bulbbtn').click()}
+  else if(k==='snd'){if(SND.on!==(v==='1'))toggleSound()}
+  else if(k==='mus'){if(SND.music!==(v==='1'))toggleMusic()}
+  else if(k==='songs'){GXMUS.open();return}
+  else if(k==='gfx')setGfx(v);
+  renderSettings()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-set],[data-rule],[data-restart]');if(!t)return;
+  if(t.dataset.set){const i=t.dataset.set.indexOf(':');setOption(t.dataset.set.slice(0,i),t.dataset.set.slice(i+1));return}
+  if(t.dataset.rule){RULE_AT=t.dataset.rule;const b=document.getElementById('rulesbody');b.innerHTML=rulesHTML();b.closest('.gx-drawer-body').scrollTop=0;const h=b.querySelector('[aria-current]');if(h&&h.offsetParent)h.focus({preventScroll:true});return}
+  // New game: the second tap does it, one slip must not end a good game
+  if(!t.dataset.sure&&G&&!G.winner&&!UI.info){t.dataset.sure='1';t.querySelector('b').textContent='Tap again to start over';t.querySelector('small').textContent='This game will be gone';return}
+  resetMenu();GX.close();
+  if(UI.camp)campStart(UI.camp);else if(NET.on||!G||G.first)toTitle();else freshGame(G.mode)});
+function resetMenu(){const t=document.querySelector('[data-restart]');if(t){delete t.dataset.sure;t.querySelector('b').textContent='New game';t.querySelector('small').textContent='Same rules, same rivals'}}
+// ---- a card with its picture, used for what I own and what the rivals own ----
+const PN_KIND={K:'Permanent',D:'One-shot',C:'Save for later',U:'Costume'};
+const pnCard=(id,name,kind,text)=>`<div class="pn-card">${cardPic(id,'pn-pic')||'<span class="pn-pic"></span>'}<div><b>${esc(name)}</b>${kind?`<i>${esc(kind)}</i>`:''}<p>${esc(text)}</p></div></div>`;
 
 </script>
 <script>
@@ -8759,45 +8899,42 @@ function renderPanel(){
   ro.innerHTML=G.phase==='roll'?`Rolls left: ${Array.from({length:Math.max(G.rolls,rerollsOf(p))},(_,k)=>`<span class="pip ${k<G.rolls?'':'used'}"></span>`).join('')}`:'<span class="muted small">Dice resolved.</span>';
   pv.innerHTML=G.phase==='roll'&&G.dice.length?`<b>${humanTurn()?'If you smash now':'These dice give'}:</b> ${esc(scoreDice(p,G.dice).text)}.${humanTurn()?pairNote(G.dice):''}`:'';
   const buyPh=humanTurn()&&G.phase==="buy";const sg=buyPh?suggestCard(p):-1;
-  document.getElementById('market').innerHTML=G.market.map((id,k)=>{const C=CARDS[base(id)];const c=costOf(p,id);return `<div class="pc ${C.t} ${k===sg?'sugg':''}"><div class="hd"><span class="nm">${esc(C.n)}</span><span class="cost" aria-label="costs ${c} energy">${c}</span></div><div class="art" aria-hidden="true">${cardIcon(id)}</div><span class="ty">${chipOf(C)}${C.kw?' · '+C.kw.toUpperCase():''}</span><p>${cx(C.x)}</p>${buyPh?`<button class="btn buy ${canBuy(p,k)?'primary':''}" data-card="${k}" ${canBuy(p,k)?'':'disabled'}>${esc(buyLabel(p,k))}</button>`:''}</div>`}).join('')+`<p class="small muted" style="grid-column:1/-1;margin:.2rem 0 0"><i class="cc-back" aria-hidden="true"></i>${G.deck.length} cards in the deck. <b>ONE-SHOT</b> cards happen at once. <b>PERMANENT</b> cards stay with you. <b>SAVE FOR LATER</b> cards wait until their moment (you get a pop-up).</p>`;
+  document.getElementById('market').innerHTML=G.market.map((id,k)=>{const C=CARDS[base(id)],c=costOf(p,id),ok=canBuy(p,k);return `<div class="pn-sale ${k===sg?'sugg':''}">${cardPic(id,'pn-pic')||`<span class="pn-pic">${cardIcon(id)}</span>`}<h3>${esc(C.n)}</h3><p class="k"><span class="pn-cost" aria-label="costs ${c} energy">${pnIcon('E')}${c}</span><span>${PN_KIND[C.t]||'Card'}${C.kw?', '+esc(C.kw):''}</span></p><p>${esc(C.x)}</p>${buyPh?`<button class="pb ${ok?'go':''}" data-card="${k}" ${ok?'':'disabled'}>${esc(buyLabel(p,k))}</button>`:''}</div>`}).join('')+`<p class="pn-note"><i class="cc-back" aria-hidden="true"></i>${G.deck.length} cards are left in the deck. How each kind works: Rules, Power cards.</p>`;
   renderBuyMini(p,buyPh,sg);
   const who2=me||p;
-  const tk=who2.tok||{};const list=[...who2.cards.map(id=>{const C=CARDS[base(id)];const b=base(id);return `<div class="mc ${C.t}">${cardPic(id,'cthumb')}<b>${esc(C.n)}</b>${C.t==='C'?` <i>consumable · ${esc(C.kw)}</i>`:''}${b==='smoke'?` (${tk.smoke} puffs)`:''}${b==='cell'?` (${tk.cell} energy on it)`:''}${b==='mimic'&&tk.mim?` (copying ${esc(CN(tk.mim.id))})`:''}${(tk.ufo||[]).includes(id)?' ':''}<br>${cx(C.x)}</div>`}),
-    ...who2.evo.map(e=>`<div class="mc E">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>${EVO[e].t==='P'?'permanent':'temporary'} evolution in play</i>${e===18&&tk.icy?` (copying ${esc(evoName(tk.icy.e))})`:''}${e===24?` (${tk.adapt} tokens)`:''}<br>${esc(evoText(e))}</div>`),
-    ...(who2===me||!me||G.mode==='hot'||G.mode==='ai'?who2.hand.map(e=>`<div class="mc E hand">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>in hand (${EVO[e].t==='P'?'permanent':'temporary'}${EVO[e].kw?', '+EVO[e].kw:''})</i><br>${esc(evoText(e))}</div>`):[])];
-  if(tk.poison||tk.shrink)list.unshift(`<div class="mc B"><b>${tk.poison?' Poison tokens: '+tk.poison+' ':''}${tk.shrink?' Shrink tokens: '+tk.shrink:''}</b><br>Poison: lose 1 heart per token at the end of your turn. Shrink: roll 1 die fewer per token. A heart die outside the city can remove one token.</div>`);
-  if(G.frz&&G.frz.t===who2.i)list.unshift(`<div class="mc E"><b>❄ ${esc(evoName(11))}</b> from ${esc(mname(P(G.frz.o)))}${G.tf&&G.tf.void&&G.active===who2.i?`: your ${esc(fname(G.tf.void))} faces do nothing this turn`:''}</div>`);
-  if(exOn('curse'))list.unshift(`<div class="mc K"><b>𓂀 Curse: ${esc(CURSES[G.curse].n)}</b><br>${cx(CURSES[G.curse].x)}<br><i>Ankh: ${esc(CURSES[G.curse].a)} Snake: ${esc(CURSES[G.curse].s)}</i><br> Brass Beetle: <b>${scarab()>=0?esc(mname(P(scarab()))):'nobody'}</b></div>`);
-  if(exOn('tower'))list.unshift(`<div class="mc T"><b> Crown Spire levels: ${G.tower.map((o,l)=>`${l+1}: ${o<0?'free':esc(mname(P(o)))}`).join(' · ')}</b><br>Already in the city, resolve four 1s to climb one level. Reaching level 3 wins.</div>`);
-  if(exOn('wick'))list.unshift(`<div class="mc W"><b> Menace: ${who2.wk}/10</b> (tiles at 3, 6 and 10)</div>`);
-  if(exOn('bers')&&who2.tok.berserk)list.unshift(`<div class="mc B"><b> RAMPAGE!</b><br>You roll the rampage die. Heal with hearts to calm down.</div>`);
-  if(exOn('cult'))list.unshift(`<div class="mc M"><b> Cultists: ${who2.cult}</b><br>Four of a kind gains one (per face). Spend one on your turn for a heart, an energy or a reroll.</div>`);
-  if(mbOn())list.unshift(`<div class="mc M"><b> Brainjack tokens: ${who2.mb}</b><br>When another monster finishes rolling, spend one to resolve its dice as yours and take its Enter and Buy steps; it then rolls again.</div>`);
-  document.getElementById('mine').innerHTML=list.length?list.join(''):'<span class="muted small">No cards yet. Buy them with energy after rolling.</span>';
-  const dm=document.getElementById('dr-mine');if(dm)dm.querySelector('h2').textContent=me?`Your cards (${mname(me)})`:`${mname(who2)}'s cards`;
+  const tk=who2.tok||{};const list=[...who2.cards.map(id=>{const C=CARDS[base(id)],b=base(id);return pnCard(id,C.n,[PN_KIND[C.t]+(C.kw?', '+C.kw:''),b==='smoke'?tk.smoke+' puffs left':'',b==='cell'?tk.cell+' energy on it':'',b==='mimic'&&tk.mim?'copies '+CN(tk.mim.id):''].filter(Boolean).join(' · '),C.x)}),
+    ...who2.evo.map(e=>pnCard(e,evoName(e),[(EVO[e].t==='P'?'Permanent':'Temporary')+' evolution, in play',e===18&&tk.icy?'copies '+evoName(tk.icy.e):'',e===24?tk.adapt+' tokens':''].filter(Boolean).join(' · '),evoText(e))),
+    ...(who2===me||!me||G.mode==='hot'||G.mode==='ai'?who2.hand.map(e=>pnCard(e,evoName(e),(EVO[e].t==='P'?'Permanent':'Temporary')+' evolution, in your hand'+(EVO[e].kw?', '+EVO[e].kw:''),evoText(e))):[])];
+  const info=(on,h,t)=>{if(on)list.unshift(`<div class="pn-card info"><div><b>${esc(h)}</b><p>${esc(t)}</p></div></div>`)};
+  info(tk.shrink,`Shrink tokens: ${tk.shrink}`,'You roll 1 die fewer for each. A heart die outside the city can remove one.');
+  info(tk.poison,`Poison tokens: ${tk.poison}`,'You lose 1 heart for each at the end of your turn. A heart die outside the city can remove one.');
+  if(G.frz&&G.frz.t===who2.i)info(1,evoName(11),`From ${mname(P(G.frz.o))}${G.tf&&G.tf.void&&G.active===who2.i?`: your ${fname(G.tf.void)} faces do nothing this turn.`:'.'}`);
+  if(exOn('curse'))info(1,`Curse: ${CURSES[G.curse].n}`,`${CURSES[G.curse].x} Ankh: ${CURSES[G.curse].a} Snake: ${CURSES[G.curse].s} Brass Beetle: ${scarab()>=0?mname(P(scarab())):'nobody'}.`);
+  if(exOn('tower'))info(1,`The Spire: ${G.tower.map((o,l)=>`level ${l+1} ${o<0?'free':mname(P(o))}`).join(', ')}`,'In the city already, resolve four 1s to climb one level. Level 3 wins.');
+  if(exOn('wick'))info(1,`Menace: ${who2.wk} of 10`,'You take a tile at 3, 6 and 10.');
+  info(exOn('bers')&&who2.tok.berserk,'Rampage','You roll the rampage die. Heal with hearts to calm down.');
+  if(exOn('cult'))info(1,`Cultists: ${who2.cult}`,'Four of a kind gains one for each face. Spend one on your turn for a heart, an energy or a reroll.');
+  if(mbOn())info(1,`Brainjack tokens: ${who2.mb}`,'When another monster finishes rolling, spend one to use its dice as yours. It then rolls again.');
+  document.getElementById('mine').innerHTML=list.length?list.join(''):'<p class="pn-none">No cards yet. Buy them with energy after you use your dice.</p>';
+  const dm=document.getElementById('dr-mine');if(dm)dm.querySelector('h2').textContent=me?'Your cards':`Cards of ${mname(who2)}`;
   const yb=document.getElementById('youbox');yb.classList.remove('hidden');
   yb.innerHTML=`<b class="t" style="color:#fff7dd;border-bottom:3px solid ${MONS[who2.m].c}">${esc(mname(who2))}</b> ${me?'(you)':''} <b>♥${who2.hp} ★${who2.vp} ⚡${who2.en}${mbOn()?' '+who2.mb:''}</b>${exIcons(who2)} · ${who2.cards.length} card${who2.cards.length===1?'':'s'}${who2.evo.length||who2.hand.length?` ·  ${who2.evo.length} in play, ${who2.hand.length} in hand`:''}<button class="btn" data-gx="dr-mine"> Details</button>`;
-  const L=document.getElementById('log');L.innerHTML=G.log.slice(0,80).map(l=>{const h=headline(l);return `<li class="${l.s>=0&&G.pl[l.s]&&G.pl[l.s].human&&G.mode==='solo'?'me':''}${h?' news':''}">${h?`<b>${esc(h)}</b><small>${esc(l.t)}</small>`:esc(l.t)}</li>`}).join('');
+  if(GX.open==='dr-log')document.getElementById('log').innerHTML=logHTML();
 }
 function renderBuyMini(p,buyPh,sg){const el=document.getElementById('buymini');
   if(!G||G.winner||G.phase!=='buy'||!G.market.length){el.classList.add('hidden');el.innerHTML='';return}el.classList.remove('hidden');
   el.innerHTML=`<h3>Cards for sale <button class="btn" data-gx="dr-market">🃏 Full view</button></h3>`+G.market.map((id,k)=>{const C=CARDS[base(id)];const c=costOf(p,id);
     return `<div class="bm ${C.t} ${k===sg?'sugg':''}"><span class="cost">${c}</span><span class="nm">${esc(C.n)} ${chipOf(C)}${C.kw?`<i>${esc(C.kw)}</i>`:''}</span>${buyPh?`<button class="btn ${canBuy(p,k)?'primary':''}" data-card="${k}" ${canBuy(p,k)?'':'disabled'} aria-label="Buy ${esc(C.n)}">${esc(buyLabel(p,k))}</button>`:'<span></span>'}<p>${cx(C.x)}</p></div>`}).join('')}
 // every monster's details (popup); the plates on the board show the short version
-function monDetail(p){const k=p.i;const hidden=(G.mode==='solo'||G.mode==='net')&&!(NET.on?k===NET.mySeat:p.human);
-  const cards=p.cards.map(id=>{const C=CARDS[base(id)];return `<div class="mc ${C.t}">${cardPic(id,'cthumb')}<b>${esc(C.n)}</b>${C.t==='C'?` <i>consumable · ${esc(C.kw)}</i>`:''}<br>${cx(C.x)}</div>`});
-  const evo=p.evo.map(e=>`<div class="mc E">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>evolution in play</i><br>${esc(evoText(e))}</div>`);
-  const hand=p.hand.length?(hidden?[`<div class="mc E hand"><b> ${p.hand.length} evolution card${p.hand.length===1?'':'s'} in hand</b> <i>hidden</i></div>`]:p.hand.map(e=>`<div class="mc E hand">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>in hand</i><br>${esc(evoText(e))}</div>`)):[];
-  const all=[...cards,...evo,...hand];
-  return `<div class="mon ${p.i===G.active&&!G.winner?'on':''} ${p.alive?'':'ko'}" id="mon-${k}"><b style="border-top:8px solid ${MONS[p.m].c}">${inCity(p.i)?'<i class="crn"></i> ':''}${esc(mname(p))}${(G.mode==='solo'&&p.human)||(NET.on&&k===NET.mySeat)?' <i>you</i>':''}${pname(p)?' <i>'+esc(pname(p))+'</i>':''}</b>
-    <div class="st2">${p.alive?`♥${p.hp}/${maxhp(p)} ★${p.vp} ⚡${p.en}${mbOn()?' '+p.mb:''}${exIcons(p)} · ${esc(where(p.i))}`:'Knocked out'}</div>
-    <div class="small muted" style="padding:0 .5rem .3rem">${esc(MONS[p.m].d)}</div><div class="mine">${all.length?all.join(''):'<span class="muted small">No cards.</span>'}</div></div>`}
-function renderScore(){const el=document.getElementById('score');if(!G){el.innerHTML='<p class="muted">No game yet.</p>';return}
+function monDetail(p){const k=p.i,me=(G.mode==='solo'&&p.human)||(NET.on&&k===NET.mySeat),hidden=G.mode==='hot'?k!==G.active:(G.mode==='solo'||G.mode==='net')&&!(NET.on?k===NET.mySeat:p.human);   // one shared screen: only the monster on turn sees its hand
+  const all=[...p.cards.map(id=>{const C=CARDS[base(id)];return pnCard(id,C.n,PN_KIND[C.t]+(C.kw?', '+C.kw:''),C.x)}),...p.evo.map(e=>pnCard(e,evoName(e),'Evolution in play',evoText(e))),
+    ...(hidden?(p.hand.length?[`<p class="pn-none">${p.hand.length} secret evolution${p.hand.length===1?'':'s'} in hand.</p>`]:[]):p.hand.map(e=>pnCard(e,evoName(e),'Evolution in hand',evoText(e))))];
+  const n=(ic,v,l)=>`<span aria-label="${v} ${l}">${pnIcon(ic)}${v}</span>`;
+  return `<section class="pn-monster ${p.i===G.active&&!G.winner?'on':''} ${p.alive?'':'ko'}" id="mon-${k}"><div class="pn-head">${pnFace(k)}${pname(p)?`<i>${esc(pname(p))}</i>`:''}<span class="where">${p.alive?(inCity(k)?'In ':'')+esc(inCity(k)?where(k):'Outside the city'):'Knocked out'}</span></div>
+    ${p.alive?`<p class="stats">${n('star',p.vp,'stars')}${n('H',p.hp+' of '+maxhp(p),'hearts')}${n('E',p.en,'energy')}${mbOn()?`<span>Brainjack ${p.mb}</span>`:''}</p>`:''}
+    ${all.length?all.join(''):'<p class="pn-none">No cards.</p>'}</section>`}
+function renderScore(){const el=document.getElementById('score');if(!G){el.innerHTML='<p class="pn-none">No game yet.</p>';return}
   el.innerHTML=G.pl.map(monDetail).join('')}
-function renderLegend(){document.getElementById('legend').innerHTML=[
-  ['1','Three 1s score 1 star; each extra 1 adds 1 more.'],['2','Three 2s score 2 stars, +1 per extra.'],['3','Three 3s score 3 stars, +1 per extra.'],
-  ['E','Energy: 1 each. Spend it on power cards.'],['C','Claw: 1 damage each. From the city you hit everyone outside; from outside you hit the city.'],['H','Heart: heal 1 each (not while in the city). Three hearts also draw an evolution when evolutions are on.']]
-  .map(([f,t])=>faceSVG(f)+`<span>${t}</span>`).join('')}
 
 // ---------- modal ----------
 // The title is drawn once, by the TITLE_READY=true;render() line at the end of dev.js, after every game script has defined its buttons.
@@ -8823,6 +8960,7 @@ const exOnSetup=e=>e.k==='evo'?UI.evo:!!UI.ex[e.k];
 function extrasLine(){const chip=(on,at,n,c)=>`<button class="xt ${on?'on':''}" ${at} aria-pressed="${on}"><b>${esc(n)}</b><small>${esc(c)}</small></button>`;
   const L=EXPS.filter(e=>!e.two||UI.n===2);
   return `<div class="xts" role="group" aria-label="Extras of the box"><p>Extras: tap to add</p>${chip(UI.xp!=='base',`data-xp="${UI.xp==='base'?'trial':'base'}"`,'Brainjack','24 cards')}${L.map(e=>chip(exOnSetup(e),`data-exk="${e.k}"`,e.n,e.k==='evo'?`${UI.xp==='base'?48:72} cards`:e.c)).join('')}</div>`}
+const opt=(l,h,k,now,o)=>pnSeg(l,h,k,now,o).replace(/data-set="(\w+):([^"]*)"/g,'data-$1="$2"');   // the setup reads data-n, data-lvl, data-xp
 function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try{localStorage.removeItem(SAVE)}catch(e){}}const xp=UI.xp;
   const pool=MONS.map((M,k)=>k).filter(k=>xp!=='base'||k<6);if(!pool.includes(UI.mon))UI.mon=0;
   const xpn={base:'classic rules',trial:'Brainjack Taster',exp:'Brainjack Full Set'}[xp];const lv={easy:'Easy',normal:'Normal',hard:'Hard'}[UI.lvl]||'Normal';
@@ -8834,54 +8972,34 @@ function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try
     ${campStartBtn()}
    </div>
    ${extrasLine()}
-   <details class="custom" ${UI.custOpen?'open':''}><summary>Options ▸ <span class="small muted">rules, expansions, players, other ways to play</span></summary>
-   <p style="margin:.3rem 0 .2rem"><b>Your monster</b> <span class="small muted">(tap to choose)</span></p>
-   <div class="monpick">${pool.map(k=>`<button class="${UI.mon===k?'on':''}" data-mon="${k}" title="${esc(MONS[k].d)}">${monPic(k)}<span>${esc(MONS[k].n)}${MONS[k].x?' ':''}</span></button>`).join('')}</div>
-   <p class="small muted" style="margin:.2rem 0">${esc(MONS[UI.mon].n)}: ${esc(MONS[UI.mon].d)}.</p>
-
-   <div class="row"><b>Game:</b>${[['base','Classic'],['trial','Brainjack Taster'],['exp','Brainjack Full Set']].map(([k,l])=>`<button class="btn ${xp===k?'on':''}" data-xp="${k}">${l}</button>`).join('')}</div>
-   <p class="small muted" style="margin:.1rem 0 .3rem">${xp==='base'?'The classic game: best for a first game.':xp==='trial'?'Adds Brainjack tokens (steal another monster\'s roll), 3 new monsters and 24 new cards shuffled into the classic deck.':'Brainjack tokens and 3 new monsters, playing with only the 24 new cards.'}</p>
-   <p style="margin:.35rem 0 .15rem"><b>Expansions</b> <span class="small muted">(tap to switch on or off)</span> <button class="btn mini" data-preset="none">None</button><button class="btn mini" data-preset="all">All</button></p>
-   <div class="exps">${EXPS.filter(e=>!e.two||UI.n===2).map(e=>{const on=exOnSetup(e);return `<button class="ex ${on?'on':''}" data-exk="${e.k}"><b>${on?'✔':'＋'} ${esc(e.n)}</b><small>${esc(e.d)}</small></button>`}).join('')}</div>
-   <div class="row"><b>Computer skill:</b>${[['easy','Easy'],['normal','Normal'],['hard','Hard']].map(([k,l])=>`<button class="btn ${UI.lvl===k?'on':''}" data-lvl="${k}">${l}</button>`).join('')}<span class="small muted">${UI.lvl==='hard'?'Thinks ahead about every reroll.':UI.lvl==='easy'?'Makes mistakes. Good for learning.':'A solid, fair opponent.'}</span></div>
-   <div class="row"><b>Monsters:</b>${[2,3,4,5,6].map(k=>`<button class="btn ${UI.n===k?'on':''}" data-n="${k}">${k}</button>`).join('')}<span class="small muted">The Harbor (a second city space) opens with 5–6.</span></div>
-   <div class="acts" style="margin-top:.6rem">
-    <button class="btn" data-start="hot">Everyone on one screen<small>${UI.n} players take turns on this device.</small></button>
-    <button class="btn" data-start="ai">Watch the computer play<small>A quick way to see the rules in action.</small></button>
-   </div>${onlineBlock()}</details>
+   <details class="custom" ${UI.custOpen?'open':''}><summary><b>Options</b><small>Monster, players, extras, online</small></summary>
+   <section><h3>Your monster</h3><div class="monpick">${pool.map(k=>`<button class="${UI.mon===k?'on':''}" data-mon="${k}" aria-pressed="${UI.mon===k}" title="${esc(MONS[k].d)}">${monPic(k)}<span>${esc(MONS[k].n)}</span></button>`).join('')}</div>
+   <p class="pn-help">${esc(MONS[UI.mon].n)}: ${esc(MONS[UI.mon].d)}.</p></section>
+   <section><h3>Table</h3>
+   ${opt('Monsters',UI.n>4?'The Harbor is open: a second place in the city.':'','n',UI.n,[2,3,4,5,6].map(k=>[k,k]))}
+   ${opt('Rivals',UI.lvl==='hard'?'They think ahead about every reroll.':UI.lvl==='easy'?'They make mistakes. Good for learning.':'Solid and fair.','lvl',UI.lvl,[['easy','Easy'],['normal','Normal'],['hard','Hard']])}
+   ${opt('Cards',xp==='base'?'The classic deck. Best for a first game.':xp==='trial'?'Brainjack tokens, 3 new monsters and 24 new cards mixed into the classic deck.':'Brainjack tokens, 3 new monsters and only the 24 new cards.','xp',xp,[['base','Classic'],['trial','Taster'],['exp','Full set']])}</section>
+   <section><h3>Extras</h3>${EXPS.filter(e=>!e.two||UI.n===2).map(e=>{const on=exOnSetup(e);return `<div class="pn-row" role="group" aria-label="${esc(e.n)}"><div><b>${esc(e.n)}</b><p>${esc(e.d)}</p></div><span class="pn-seg">${[['On',on],['Off',!on]].map(([l,s])=>`<button type="button" ${s?'':`data-exk="${e.k}"`} aria-pressed="${s}">${l}</button>`).join('')}</span></div>`}).join('')}
+   <div class="pn-row"><div><b>All extras</b></div><span class="pn-seg"><button type="button" data-preset="all">All on</button><button type="button" data-preset="none">All off</button></span></div></section>
+   <section><h3>Other ways to play</h3><div class="pn-ways">
+    <button class="pb" data-start="hot"><b>Everyone on one screen</b><small>${UI.n} players take turns here</small></button>
+    <button class="pb" data-start="ai"><b>Watch the computer play</b><small>See the rules in action</small></button>
+   </div>${onlineBlock()}</section></details>
    <div class="acts" style="margin:.5rem 0">
     <button class="btn" data-gx="dr-rules"><b>Rules</b><small>How to play and what each dice face does</small></button>
     ${saved&&!saved.winner&&saved.pl?`<button class="btn" data-start="load">Continue saved game<small>Round ${saved.turn}, ${saved.pl.length} monsters</small></button>`:''}
    </div>
    <p class="small muted">The names, card text and art are original, for copyright reasons. The rules follow the published rulebook.</p></div>`}
-function rulesHTML(){return `<div>
-  <h3>How a turn works</h3><ol class="hat"><li>Roll the dice, up to 3 times.</li><li>Tap dice to keep them. Roll the rest.</li><li>Tap SMASH! to use the dice.</li><li>Buy a power card with ⚡, or skip.</li><li>Tap End turn.</li></ol>
-  <h3>Your turn in 5 steps</h3><ol><li><b>Roll</b> all dice. Keep any dice you like and reroll the rest, up to twice. You can reroll dice you kept earlier.</li>
-  <li><b>Resolve</b>: three of a kind of 1, 2 or 3 scores that many stars, and each extra matching die adds 1. Energy gives 1 each. Hearts heal 1 each, but only outside the city (max 10). Claws smash.</li>
-  <li><b>City</b>: from the city (Downtown or the Harbor) your claws hit every monster outside. From outside, they hit every monster in the city. When smashed by dice, a city monster may <b>yield</b>. It still takes the damage, and the smasher moves in. If Downtown is empty, you must move in (+1 star). With 5–6 monsters, if Downtown is taken and the Harbor is empty, you move into the Harbor.</li>
-  <li><b>Buy</b> power cards with energy. <b>New cards (2 ⚡)</b> throws the three cards for sale away and deals three fresh ones. <b>ONE-SHOT</b> cards happen at once, <b>PERMANENT</b> cards stay with you, <b>SAVE FOR LATER</b> cards wait for their moment.</li>
-  <li><b>End of turn</b> effects happen, then the next monster goes.</li></ol>
-  <h3>The city</h3><p>The crown marks the monster in Downtown. Starting your turn in the city scores 2 stars. You cannot heal with hearts there, and everyone outside is hitting you. When only four monsters remain, the Harbor closes.</p>
-  <h3>Brainjack expansion</h3><ul><li><b>Brainjack tokens</b>: every monster starts with 1. When another monster finishes rolling, you may spend one to resolve its dice as if they were yours. You then do your own Enter and Buy steps, and the Brainjacked monster rolls again from scratch.</li>
-  <li><b>Consumable</b> cards: you keep them until the moment their keyword applies, use them once, then discard them. You are asked automatically when you can use one.</li>
-  <li><b>Keywords</b>: ${Object.entries(KWHELP).map(([k,v])=>`<b>${KWN[k].toUpperCase()}</b>: ${esc(v)}`).join(' ')}</li>
-  <li><b>Evolutions</b> (optional): each monster has 8. Start with one of two; whenever you resolve three or more hearts (even in the city), look at two more and keep one. <b>Permanent</b> ones stay in play; <b>temporary</b> ones are used once. Some are played from your hand at a special moment: you get a pop-up when you can.</li>
-  <li><b>Taster</b> mixes the 24 new cards into the classic deck. <b>Full Set</b> uses only the new cards.</li></ul>
-  <h3>More expansions (switch them on at the start)</h3><ul>${EXPS.filter(e=>e.k!=='evo').map(e=>`<li><b>${esc(e.n)}</b>: ${esc(e.d)}</li>`).join('')}</ul>
-  <h3>Online play</h3><p class="small">On the start screen press <b>Host a game</b> and share the invite code. Friends open this same page (share it with them as Contributors or Editors first), type the code and press <b>Join a game</b>. The host's page runs the game. If the host leaves, the player in the lowest seat takes over automatically from the last calm moment (at worst, the current roll is replayed). Empty seats are filled with computer monsters, and if someone drops out the computer takes over their monster until they come back.</p>
-  <h3>Keyboard shortcuts</h3><p class="small"><b>R</b> reroll · <b>Space</b> resolve / end turn · <b>1–8</b> keep a die · <b>H</b> suggest dice · <b>P</b> pause the computer</p>
-  <h3>Winning</h3><p>Reach <b>20 stars</b> and survive your turn, or be the last monster standing. If everyone falls at once, nobody wins.</p>
-  <h3>About this version</h3><p class="small">All 66 classic cards, the 24 Brainjack cards, 72 evolutions, 12 costumes, 24 curses and 10 menace tiles follow the published cards, with new names and wording.</p>
-  <h3>House rules (kept on purpose)</h3><ul class="hat"><li>The first player is picked at random, not by a dice roll-off.</li><li>The 20-star win is checked when the active monster ends its turn; it must survive the turn.</li><li>Dice order: stars and energy come first. Hearts or claws next is your pick: you are asked when a monster you hit can strike back. Menu, Dice order, asks every time.</li><li>Evolutions: keep 1 of 2 cards at the start; resolving 3 hearts shows 2 and keeps 1.</li><li>Where an expansion card’s text was unclear, one reading is used (listed in rules-notes.md).</li></ul>
-  <h3>What is ours or left out</h3><p class="small">Names, pictures, card wording and the Journey are ours. Journey chapters may add their own rule; the chapter card says it. Extra monsters sold on their own and promo cards are left out.</p>
-  <div class="acts"><button class="btn primary" data-gx="close">Got it</button></div></div>`}
 
 function render(){if(isHost())netPush();if(G&&G.winner&&UI.wonSnd!==G.gid){UI.wonSnd=G.gid;snd('win');try{const me=G.pl.find(q=>q.human);if(G.mode==='solo'&&me&&G.winner==='P'+(me.i+1)&&!G.tut)localStorage.setItem('ccs_won','1')}catch(e){}if(ANIM){UI.statsT=setTimeout(()=>{UI.stats=true;render()},2600)}}if(V3.on)sync3D();else renderMap();renderScore();renderPanel();renderModal();
   if(window.GX&&GX.app&&G&&!G.winner&&!UI.info&&humanTurn()&&UI.dockTurn!==G.tid+':'+G.active){UI.dockTurn=G.tid+':'+G.active;GX.showDock()}
   try{if(typeof ppAfter==='function')ppAfter()}catch(e){}if(typeof FG!=='undefined')FG.paint()}
-const ORDERHTML=()=>'↕ Dice order: '+(UI.order==='ask'?'Ask me every time':'Ask me when it matters')+'<small>Hearts or claws first: your pick when a rival can strike back</small>';
 const SPEEDS=[['slow',1300],['normal',650],['fast',260]];
-function setSpeed(k){UI.speed=k;AIDELAY=SPEEDS[k][1];const b=document.getElementById('speedbtn');if(b)b.innerHTML='⏩ Speed: '+SPEEDS[k][0][0].toUpperCase()+SPEEDS[k][0].slice(1)+'<small>'+(k===2?'Rivals run on by themselves':'Rivals wait for your tap')+' (tap to change)</small>';try{localStorage.setItem('ccs_speed',k)}catch(e){}}
+function setSpeed(k){UI.speed=k;AIDELAY=SPEEDS[k][1];try{localStorage.setItem('ccs_speed',k)}catch(e){}}
+
+function freshGame(k){UI.info=false;let toured=false;try{toured=!!localStorage.getItem(TOUR);localStorage.setItem(TOUR,'1')}catch(x){}UI.firstGame=!toured&&k==='solo';newbieLvl();UI.intro=true;UI.adv=false;UI.coach=-1;UI.freeze=false;UI.tour=false;UI.tipSeen={};newGame(k)}
+function toTitle(){if(NET.on){UI.stats=false;if(isHost()){G=null;NET.inLobby=true;netPush(true)}else NET.inLobby=true;render();return}
+  UI.info=true;UI.choice=null;UI.intro=false;UI.coach=-1;UI.adv=false;if(GX.open)GX.close();render()}
 
 // ---------- events ----------
 document.addEventListener('click',e=>{
@@ -8897,14 +9015,13 @@ document.addEventListener('click',e=>{
   if(ds.lvl){UI.lvl=ds.lvl;UI.lvlUser=true;saveSetup();render();return}
   if(ds.start){const k=ds.start;UI.info=false;
     if(k==='load'){G=load();if(!saveOK(G)){G=null;try{localStorage.removeItem(SAVE)}catch(e){}render();return}if(!G.gid)G.gid=Math.random();G.xq=G.xq||[];G.log=G.log||[];G.tf=Object.assign(tfBase(),G.tf||{});G.disc=G.disc||[];G.curseDeck=G.curseDeck||[];G.curseDisc=G.curseDisc||[];G.tower=G.tower||[-1,-1,-1];G.pl.forEach(q=>{q.tok=q.tok||{};q.hand=q.hand||[];q.edeck=q.edeck||[];q.edisc=q.edisc||[];q.mb=q.mb||0;q.cult=q.cult||0;q.wk=q.wk||0;q.dmod=q.dmod||0;q.stats=q.stats||{dmg:0,stars:0,cards:0,city:0,kos:0}});G.revealed=G.revealed||[];UI.choice=null;UI.busy=false;UI.pending=null;UI.fx={};if(G.phase==='start')G.dice=[];if(G.phase==='end'){G.phase='buy';G.step=4}if(G.phase==='resolve'||G.phase==='start'){G.phase='roll';G.step=1}fixRoll();refresh()}
-    else{let toured=false;try{toured=!!localStorage.getItem(TOUR);localStorage.setItem(TOUR,'1')}catch(x){}UI.firstGame=!toured&&k==='solo';newbieLvl();UI.intro=true;UI.adv=false;UI.coach=-1;UI.freeze=false;UI.tour=false;UI.tipSeen={};newGame(k)}return}
+    else freshGame(k);return}
   if(ds.tour){tourClick(ds.tour);return}
   if(ds.emo){sendEmote(ds.emo);return}
   if(ds.a==='story'){UI.intro=false;render();if(typeof schedule==='function')schedule();return}
   if(ds.a==='advise'){UI.adv=!UI.adv;renderAdvice();return}
   if(ds.a){if(ds.a==='nethost'){netJoin('host',newCode());return}if(ds.a==='netjoin'){const v=(document.getElementById('joincode')||{}).value;netJoin('client',v);return}if(ds.a==='netstart'){netStart();return}if(ds.a==='netleave'){netLeave();return}if(ds.a==='netcopy'){netCopy();return}
-    if(ds.a==='new'&&NET.on){UI.stats=false;if(isHost()){G=null;NET.inLobby=true;netPush(true)}else NET.inLobby=true;render();return}
-    if(ds.a==='new'){UI.info=true;UI.choice=null;UI.intro=false;UI.coach=-1;UI.adv=false;if(GX.open)GX.close();render()}else if(ds.a==='rules'){GX.show('dr-rules')}else if(ds.a==='speed')setSpeed((UI.speed+1)%3);else if(ds.a==='order'){UI.order=UI.order==='ask'?'auto':'ask';const ob=document.getElementById('orderbtn');if(ob)ob.innerHTML=ORDERHTML()}else if(ds.a==='snd')toggleSound();else if(ds.a==='pause'){UI.paused=!UI.paused;const b=document.getElementById('pausebtn');if(b)b.innerHTML=UI.paused?'<span>▶ Resume</span>':PAUSEHTML;render();schedule()}else if(ds.a==='closestats'){UI.stats=false;render()}else if(ds.a==='hints'){UI.hints=!UI.hints;const b=document.getElementById('hintbtn');if(b)b.innerHTML='Dice outlines: '+(UI.hints?'on':'off')+'<small>Blue dashed outlines on the dice worth keeping</small>';render()}else if(ds.a==='mus')toggleMusic();else if(ds.a==='gfx'&&typeof cycleGfx==='function')cycleGfx();return}
+    if(ds.a==='new'){toTitle()}else if(ds.a==='rules'){GX.show('dr-rules')}else if(ds.a==='closestats'){UI.stats=false;render()}return}
   if(t.classList.contains('seat')&&G){seatInfo(+ds.seat);return}
   if(ds.act==='again'&&NET.on){t.dataset.a='new';document.querySelector('[data-a="new"]')&&0;UI.stats=false;if(isHost()){G=null;NET.inLobby=true;netPush(true)}else NET.inLobby=true;render();return}
   if(UI.intro&&ds.act&&!NET.on)UI.intro=false;
@@ -8931,7 +9048,7 @@ function gameAct(ds,seat){if(G&&G.first&&!FG.act(ds))return;
   }}
 document.addEventListener('keydown',e=>{
   if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
-  if(e.key==='p'||e.key==='P'){document.querySelector('[data-a="pause"]')?.click();return}
+  if(e.key==='p'||e.key==='P'){setOption('pause',UI.paused?'0':'1');return}
   if(!G||G.winner||UI.choice||UI.info||UI.rules||UI.intro||!humanTurn())return;const click=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){b.click();e.preventDefault()}};
   if(G.phase==='roll'){if(e.key==='r'||e.key==='R')click('[data-act="reroll"]');else if(e.key===' '||e.key==='Enter')click('[data-act="resolve"]');else if(e.key==='h'||e.key==='H')click('[data-act="hint"]');else if(/^[1-9]$/.test(e.key))click(`[data-die="${+e.key-1}"]`)}
   else if(G.phase==='buy'&&(e.key===' '||e.key==='Enter'||e.key==='e'||e.key==='E'))click('[data-act="end"]')});
@@ -8951,27 +9068,26 @@ GX.init({key:'ccs'});
 GX.drawer('dr-market','Power cards for sale',document.getElementById('marketwrap'),true);
 GX.drawer('dr-mine','Your cards',document.getElementById('minewrap'));
 GX.drawer('dr-mons','Monsters',document.getElementById('monswrap'));
-GX.drawer('dr-log','The Crown City Clarion',document.getElementById('logwrap'));
+GX.drawer('dr-log','What happened',document.getElementById('logwrap'));
 GX.drawer('dr-rules','How to play',document.getElementById('ruleswrap'),true);
 GX.drawer('dr-menu','Menu',document.getElementById('menuwrap'));
-const PAUSEHTML=(document.getElementById('pausebtn')||{}).innerHTML||'Pause';
-document.getElementById('rulesbody').innerHTML=rulesHTML();
+GX.drawer('dr-settings','Settings',document.getElementById('settings'));
 // reading the rules pauses the computer, as the old rules dialog did
-GX.onShow=id=>{const was=UI.rules;UI.rules=id==='dr-rules';if(was&&!UI.rules&&typeof schedule==='function')schedule()};
+GX.onShow=id=>{const was=UI.rules;UI.rules=id==='dr-rules';
+  if(id==='dr-rules')document.getElementById('rulesbody').innerHTML=rulesHTML();else if(id==='dr-log')document.getElementById('log').innerHTML=logHTML();else if(id==='dr-settings')renderSettings();else if(id==='dr-menu')resetMenu();
+  if(was&&!UI.rules&&typeof schedule==='function')schedule()};
 GX.onClose=id=>{if(id==='dr-rules'){UI.rules=false;if(typeof schedule==='function')schedule()}};
 // ---- 3D start-up that can never block the menu (iPhone: a slow or failing GPU must not stop the game) ----
 // The menu is drawn first; 3D starts after the first paint (or at once when a game starts). If it throws, is missing or the
 // GPU is lost later, the game drops to the flat 2D board and goes on.
 const BOOT3={done:false};
-function flat3(why){try{if(V3.r){try{V3.r.dispose()}catch(_){}try{V3.r.forceContextLoss()}catch(_){}}}catch(_){}V3.on=false;document.body.classList.remove('three');document.body.classList.add('flat3');console.warn('3D off, flat board:',why);try{gfxLabel()}catch(_){}try{render()}catch(e){console.error(e)}}
+function flat3(why){try{if(V3.r){try{V3.r.dispose()}catch(_){}try{V3.r.forceContextLoss()}catch(_){}}}catch(_){}V3.on=false;document.body.classList.remove('three');document.body.classList.add('flat3');console.warn('3D off, flat board:',why);try{render()}catch(e){console.error(e)}}
 function boot3D(){if(BOOT3.done)return;BOOT3.done=true;let ok=false;
   try{ok=init3D()}catch(e){console.warn('3D init failed',e);flat3('init failed');return}
   if(ok){const cv3=document.getElementById('c3');if(cv3)cv3.addEventListener('webglcontextlost',e=>{e.preventDefault();flat3('context lost')},false)}
-  try{if(typeof gfxLabel==='function')gfxLabel()}catch(_){}try{render()}catch(e){console.error(e)}}
+  try{render()}catch(e){console.error(e)}}
 {const _ng=newGame;newGame=function(){try{boot3D()}catch(e){}return _ng.apply(this,arguments)}}
-if(typeof soundBtns==='function')soundBtns();if(typeof gfxLabel==='function')gfxLabel();
-{const b=document.getElementById('speedbtn');if(b&&!/Speed/.test(b.textContent))b.innerHTML='⏩ Speed: '+SPEEDS[UI.speed][0][0].toUpperCase()+SPEEDS[UI.speed][0].slice(1)+'<small>How fast the computer plays (tap to change)</small>';const h=document.getElementById('hintbtn');if(h)h.innerHTML='Dice outlines: '+(UI.hints?'on':'off')+'<small>Blue dashed outlines on the dice worth keeping</small>'}
-renderLegend();render();
+render();
 {const go=()=>setTimeout(boot3D,40);if(window.requestAnimationFrame)requestAnimationFrame(go);else go();setTimeout(boot3D,2500);window.addEventListener('load',()=>boot3D())}
 
 </script>
@@ -9011,15 +9127,14 @@ setInterval(()=>{try{if(phOn()&&typeof V3!=='undefined'&&V3.cam&&V3.r&&Math.abs(
 window.phNearMon=function(ev){if(!V3.cam||!V3.mons)return -1;const r=ev.target.getBoundingClientRect();let best=-1,bd=44;
   V3.mons.forEach((o,k)=>{const v=o.g.position.clone().add(new THREE.Vector3(0,2.2,0)).project(V3.cam);const x=r.left+(v.x+1)/2*r.width,y=r.top+(1-v.y)/2*r.height;const d=Math.hypot(ev.clientX-x,ev.clientY-y);if(d<bd){bd=d;best=k}});return best};
 // ---- small helpers ----
-const phAria={'dr-market':'Cards for sale','dr-mine':'Your cards','dr-mons':'All monsters','dr-log':'Chronicle: what happened','dr-menu':'Menu: rules, sound, speed, new game'};
+const phAria={'dr-market':'Cards for sale','dr-mine':'Your cards','dr-mons':'All monsters','dr-log':'What happened','dr-menu':'Menu'};
 function phLabels(){for(const b of document.querySelectorAll('header.gx-bar [data-gx]'))b.setAttribute('aria-label',phAria[b.dataset.gx]||b.title||'Menu');
-  const p=$ph('pausebtn');if(p){p.setAttribute('aria-label',UI.paused?'Resume the computer':'Pause the computer');p.classList.toggle('paused',!!UI.paused)}
   const a=$ph('advbtn');if(a)a.setAttribute('aria-label','What should I do now, and why?');
   const k=document.querySelector('.gx-dock-head [data-gx="dock"]');if(k)k.setAttribute('aria-label','Hide panel')}
 function phBuild(){const dk=document.querySelector('.gx-dock');if(!dk||$ph('pchips'))return;
   const mk=(id,tag,cls)=>{const e=document.createElement(tag||'div');e.id=id;if(cls)e.className=cls;dk.appendChild(e);return e};
   mk('pchips').classList.add('gx-pills');if(!$ph('pshop'))mk('pshop');mk('pfeed').setAttribute('aria-live','polite');const pc=mk('pcx','section','box');pc.setAttribute('role','dialog');pc.setAttribute('aria-label','Details');
-  pc.innerHTML='<div class="pcx-h"><b id="pcxt"></b><span id="pcxa"></span><button class="gx-x" data-ph="close" aria-label="Close">×</button></div><div class="pcx-b" id="pcxb"></div>';
+  pc.innerHTML='<div class="pcx-h"><b id="pcxt"></b><span id="pcxa"></span><button class="gx-x" data-ph="close" aria-label="Close">×</button></div><div class="pcx-b nocut" id="pcxb"></div>';
   phLabels()}
 // ---- monster chips ----
 function phChips(){const el=$ph('pchips');if(!el)return;if(!G){el.innerHTML='';return}
@@ -9034,21 +9149,16 @@ function phTiles(){const el=$ph('pshop');if(!el)return;if(!phShopOK()||!G.market
   el.innerHTML=G.market.map((id,k)=>{const C=CARDS[base(id)],c=costOf(p,id),ok=canBuy(p,k);return `<button class="ptile ${k===sg?'sugg':''} ${ok?'ok':'no'}" data-shop="${k}" aria-label="${esc(C.n)}, costs ${c} energy${k===sg?', recommended':''}${ok?'':', not affordable'}. Tap to open the shop."><span class="cost">${c}</span><b>${esc(C.n)}</b>${k===sg?'<i class="star">★</i>':''}</button>`}).join('')}
 function phShopBody(){const me=meSeat();const buyPh=phShopOK();const pl=buyPh||me<0?cur():G.pl[me];const sg=buyPh?suggestCard(pl):-1;
   const adv=buyPh&&sg>=0?advise():null;
-  let h=`<p class="pcx-sub">${buyPh?`You have <b>${pl.en} ⚡</b>. ${sg>=0?'The starred card is our pick.':'Nothing here is a great buy: saving ⚡ is fine.'}`:`<i class="cc-back" aria-hidden="true"></i>${G.deck.length} cards in the deck. You can buy in step 4 of your turn.`}</p>`;
+  let h=`<p class="pcx-sub">${buyPh?`You have <b>${pl.en} ⚡</b>. ${sg>=0?'One card is our pick, the reason stands below it.':'Nothing here is a great buy: saving ⚡ is fine.'}`:`<i class="cc-back" aria-hidden="true"></i>${G.deck.length} cards in the deck. You can buy in step 4 of your turn.`}</p>`;
   h+=G.market.map((id,k)=>{const C=CARDS[base(id)],c=costOf(pl,id),ok=buyPh&&canBuy(pl,k);
-    return `<div class="pcard ${C.t} ${k===sg?'sugg':''}"><div class="pcc"><span class="cost" aria-label="costs ${c} energy">${c}</span><span class="art" aria-hidden="true">${cardIcon(id)}</span></div><div class="pct"><b>${k===sg?'<em class="rec">★ Recommended</em> ':''}${esc(C.n)}</b><span class="ty">${chipOf(C)}${C.kw?' · '+esc(C.kw.toUpperCase()):''}</span><p>${cx(C.x)}</p>${k===sg&&adv?`<p class="why"><b>Why:</b> ${esc(adv.w.replace(C.x,'').trim()||adv.w)}</p>`:''}</div>${buyPh?`<button class="btn buy ${ok?'primary':''}" data-card="${k}" ${ok?'':'disabled'} aria-label="${ok?'Buy':'Cannot buy'} ${esc(C.n)}">${esc(buyLabel(pl,k))}</button>`:''}</div>`}).join('');return h}
+    return `<div class="pcard pn-sale ${k===sg?'sugg':''}">${cardPic(id,'pn-pic')||`<span class="pn-pic">${cardIcon(id)}</span>`}<h3>${esc(C.n)}</h3><p class="k"><span class="pn-cost" aria-label="costs ${c} energy">${pnIcon('E')}${c}</span><span>${PN_KIND[C.t]||'Card'}${C.kw?', '+esc(C.kw):''}</span></p><p>${esc(C.x)}</p>${k===sg&&adv?`<p><b>Our pick.</b> ${esc(adv.w.replace(C.x,'').trim()||adv.w)}</p>`:''}${buyPh?`<button class="pb ${ok?'go':''}" data-card="${k}" ${ok?'':'disabled'} aria-label="${ok?'Buy':'Cannot buy'} ${esc(C.n)}">${esc(buyLabel(pl,k))}</button>`:''}</div>`}).join('');return h}
 // ---- one pop-up at a time: shop, monster info, the result line ----
 function phPop(kind,arg){PHN.pop=kind;PHN.arg=arg;phRender();const b=$ph('pcxb');if(b)b.scrollTop=0}
 function phClose(){if(!PHN.pop)return false;PHN.pop=null;phRender();return true}
 function phPopHTML(){if(!G||UI.info){PHN.pop=null;return null}
-  if(PHN.pop==='shop'){const buyPh=phShopOK();return {t:'🃏 Shop',a:buyPh?`<button class="btn sweep" data-act="sweep" ${cur().en<2?'disabled':''}>New cards · 2 ⚡</button>`:'',b:phShopBody()}}
+  if(PHN.pop==='shop'){const buyPh=phShopOK();return {t:'Cards for sale',a:buyPh?`<button class="pb sweep" data-act="sweep" ${cur().en<2?'disabled':''}>New cards · 2 ⚡</button>`:'',b:phShopBody()}}
   if(PHN.pop==='mon'){const p=G.pl[PHN.arg];if(!p){PHN.pop=null;return null}
-    let h=monDetail(p).replace(/ id="mon-\d+"/,'');
-    {const tmp=document.createElement('div');tmp.innerHTML=h;const hands=[...tmp.querySelectorAll('.mc.hand')];hands.forEach(e=>e.dataset.owner=String(p.i));
-     // hot-seat: only the monster whose turn it is may see its hand (the device is shared)
-     if(G.mode==='hot'&&p.i!==G.active&&hands.length&&p.hand.length){hands.forEach((e,j)=>{if(j)e.remove()});const e0=hands[0];e0.innerHTML=`<b> ${p.hand.length} evolution card${p.hand.length===1?'':'s'} in hand</b> <i>hidden</i>`}
-     h=tmp.innerHTML}
-    return {t:`${MONS[p.m].n}${p.i===G.active&&!G.winner?' · its turn':''}`,a:'',b:`<div class="monwrap">${h}</div>`}}
+    return {t:`${MONS[p.m].n}${p.i===G.active&&!G.winner?(p.i===meSeat()?' · your turn':' · its turn'):''}`,a:'',b:monDetail(p).replace(/ id="mon-\d+"/,'')}}
   if(PHN.pop==='banner'){return {t:'What just happened',a:'',b:`<div class="banwrap">${UI.banner||''}</div>`}}
   return null}
 function phSeatInfo(k){if(!G||UI.info)return;if(UI.choice)return;phPop('mon',k)}
@@ -9144,10 +9254,7 @@ function bfBuild(){if($bf('bfx'))return;const fx=document.createElement('div');f
     const mk=document.createElement('div');mk.id='bmarks';mk.setAttribute('aria-hidden','true');b.appendChild(mk);
     const tp=document.createElement('div');tp.id='btip';tp.setAttribute('aria-live','polite');b.appendChild(tp)}
   const f=document.createElement('div');f.id='bfinger';f.setAttribute('aria-hidden','true');f.innerHTML='<i></i>';document.body.appendChild(f);
-  // the score strip lives in the top bar; the menu gets the rows the hidden bar buttons used to open
-
-  const menu=document.querySelector('#menuwrap .menu');if(menu&&!menu.querySelector('[data-bfm]')){const rows=[['dr-market','🃏 Cards for sale','Every card in the shop, with its full text'],['dr-mine',' Your cards','What you own and what it does'],['dr-mons',' Monsters','Every monster’s cards and stats'],['dr-log',' What happened','Every event, newest first']];
-    menu.insertAdjacentHTML('afterbegin',rows.map(([g,t,s])=>`<button class="btn mrow" data-gx="${g}" data-bfm="1">${t}<small>${s}</small></button>`).join(''))}}
+}
 // ---- the one line on the board ----
 function bfOut(){if(!G||G.winner||G.mode!=='solo')return false;const me=meSeat();return me>=0&&!G.pl[me].alive}
 function bfLineText(){return typeof ppLine==='function'?ppLine(bfLineText0()):bfLineText0()}
@@ -9315,7 +9422,7 @@ function bfRace(){const dk=document.querySelector('.gx-dock');if(!dk)return;let 
   if(!G||PHONE.land){el.hidden=true;return}el.hidden=false;
   const me=meSeat(),live=G.pl.filter(q=>q.alive),top=live.slice().sort((a,b)=>b.vp-a.vp)[0],mine=me>=0?G.pl[me]:null;
   let who='';const wq=typeof G.winner==='string'&&/^P\d+$/.test(G.winner)?G.pl[+G.winner.slice(1)-1]:null;if(G.winner)who=wq?(wq===mine?'You win!':`${esc(mname(wq))} wins`):'Nobody wins';else if(top&&top.vp>0){const tie=live.filter(q=>q.vp===top.vp).length>1;who=tie?`Tied at ${top.vp} ★`:top===mine?` You lead`:` ${esc(mname(top))} <b>${top.vp} ★</b>`}
-  const html=`<span class="g">Goal <b>${GOAL()} ★</b></span>${mine?`<span class="y">You <b>${mine.vp} ★</b></span>`:''}${who?`<span class="l">${who}</span>`:''}`;
+  const html=`${mine?`<span class="y">You <b>${mine.vp}/${GOAL()} ★</b></span>`:`<span class="g">Goal <b>${GOAL()} ★</b></span>`}${who?`<span class="l">${who}</span>`:''}<button type="button" data-gx="dr-market" aria-label="Cards for sale">Cards</button><button type="button" data-gx="dr-log" aria-label="What happened">Log</button>`;
   if(el.innerHTML!==html)el.innerHTML=html}
 // ---- wiring ----
 {const _pr=phRender;phRender=function(){_pr.apply(this,arguments);try{bfRender()}catch(e){console.error(e)}};
@@ -10041,7 +10148,6 @@ function hlpSuggest(){
   GXH.bulb({el:'#bulbbtn',suggest:hlpSuggest,rulesFor:hlpPhase});
   /* the dock scrolls (short desktop frames): a coach bubble is fixed to the screen, so lay it out again after any scroll, or it ends up on top of Reroll / Resolve */
   {let _t=0;document.addEventListener('scroll',()=>{clearTimeout(_t);_t=setTimeout(()=>{try{GXH.relayout()}catch(e){}},50)},true)}
-  const set=document.getElementById('gxhset');if(set)set.innerHTML=GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'});
   const _pr=phRender;phRender=function(){const r=_pr.apply(this,arguments);try{if(G)GXH.phase(GX&&GX.open?null:hlpPhase())}catch(e){console.error(e)}return r};
   const _r=render;render=function(){const r=_r.apply(this,arguments);try{GXH.phase(GX&&GX.open?null:hlpPhase())}catch(e){console.error(e)}return r};
 }
@@ -10301,8 +10407,7 @@ function tutSetup(){document.documentElement.classList.add('gxt-on');try{GXH.hid
 function tutLeave(){try{if(typeof ppCoachStop==='function')ppCoachStop()}catch(e){}document.documentElement.classList.remove('gxt-on');if(TUT.hints!==undefined){UI.hints=TUT.hints;TUT.hints=undefined}TUT.hold=false;TUT.script=[];clearTimeout(UI.statsT);UI.pending=false;UI.busy=false;UI.choice=null;UI.intro=false;
   try{GXH.hide()}catch(e){}try{const f=document.getElementById('bfinger');if(f)f.classList.remove('on')}catch(e){}
   G=null;UI.info=true;try{if(typeof BF!=='undefined')BF.sel=-1}catch(e){}render();tutMenus()}
-function tutMenus(){const s=document.getElementById('gxtset');if(s)s.innerHTML=tutBtn('btn mrow');
-  document.querySelectorAll('[data-gxt-slot]').forEach(e=>{e.innerHTML=tutBtn(e.dataset.gxtSlot||'btn')})}
+function tutMenus(){document.querySelectorAll('[data-gxt-slot]').forEach(e=>{e.innerHTML=tutBtn(e.dataset.gxtSlot||'btn')})}
 // Story starts with the tutorial (Chapter 0) the first time; afterwards it opens the chapter map
 function storyOpen(){if(typeof GXC==='undefined')return;
   GXC.open()}
@@ -10608,7 +10713,7 @@ function storyOpen(){if(typeof GXC==='undefined')return;
 })();
 
 /* R3: Menu > Lessons (the floating pill is hidden during play) */
-document.addEventListener('click', function (e) { const t = e.target.closest && e.target.closest('[data-lessons]'); if (!t || typeof GXST === 'undefined') return; try { if (window.GX && GX.close) GX.close() } catch (x) { } GXST.picker() });
+document.addEventListener('click', function (e) { const t = e.target.closest && e.target.closest('[data-lessons]'); if (!t || typeof GXST === 'undefined') return; GX.close(); GXST.picker() });
 
 </script>
 <script>
