@@ -238,13 +238,5 @@ html body #bd #grid .tile.glow{box-shadow:0 0 0 4px #ffd34d,0 0 0 6px #5a2a08,0 
 html body #bd #grid.dim .tile:not(.glow):not(.blk){opacity:.72!important;filter:saturate(.4) brightness(.8)!important}
 html body #bd #grid.dim .tile.blue:not(.glow){box-shadow:none!important}
 @media (max-width:1023px){
- /* phone: each people-group is ONE 22px class badge + a count (no 10px glyphs on tiny meeples) */
- html body #bd #grid#grid .tile .ms .mp{--ms:18px!important;--k:1!important;width:18px!important;height:18px!important;margin:0!important;filter:none!important}
- html body #bd #grid#grid .tile .ms .mg .mp+.mp{display:none!important}
- html body #bd #grid#grid .tile .ms .mp::after{display:none!important}
- html body #bd #grid#grid .tile .ms .mp::before{display:block!important;content:'';left:50%;top:50%;width:100%;height:100%;box-shadow:0 0 0 2px var(--mc),0 0 0 3px #fff8e0}
- html body #bd #grid#grid .tile .ms .mg{margin:0 6px 0 4px}
- html body #bd #grid#grid .tile .ms .mg b{display:flex!important;align-items:center;justify-content:center;position:absolute!important;left:-7px!important;right:auto!important;bottom:-5px!important;margin:0!important;font-size:13px!important;line-height:15px!important;min-width:18px!important;height:18px!important}
- html body #bd #grid#grid .tile .ms{gap:4px 4px!important}
  #cnote{padding:1px 10px;border-width:2px;font-size:14px}
 }

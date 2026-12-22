@@ -20,8 +20,8 @@
   var NILE = [[31.2, 30], [31.3, 28], [32.5, 25]];
   function path(ctx, pts) { ctx.beginPath(); pts.forEach(function (p, i) { var q = pj(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); }
   // region tints (muted mosaic stones), one per region in data order
-  var TINT = ['#c9b48a', '#d8a86f', '#d9b27a', '#b9ad7e', '#e0b98a', '#d7a066', '#c4aa7a', '#e3c49a', '#dfb37c', '#d5a777', '#cfae80', '#e2bf86'];
-  var SEA = ['#1f4e8c', '#24589a', '#2a62a6', '#1b467f', '#2f6db0', '#22508f'];
+  var TINT = ['#cfe0b4', '#f0dcae', '#eec6a4', '#d6dfae', '#f3cfc0', '#e9d59c', '#d9d3ea', '#cde3c2', '#f0cda0', '#dcd0e6', '#f1d6c4', '#e6dc9e'];
+  var SEA = ['#9cc4d2'];
   function hash(i, j, k) { var h = (i * 73856093) ^ (j * 19349663) ^ (k * 83492791); h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
   function shade(hex, f) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; var c = function (x) { return Math.max(0, Math.min(255, Math.round(x * f))); }; return 'rgb(' + c(r) + ',' + c(g) + ',' + c(b) + ')'; }
   window.VTART = {
@@ -41,31 +41,28 @@
       // 2. regions: nearest city (within reach) tints the land
       var cities = D.CITIES.filter(function (c) { return c.p; }), pidx = {}; D.PROVS.forEach(function (p, i) { pidx[p.id] = i; });
       var region = function (x, y) { var best = -1, bd = 95 * 95; cities.forEach(function (c) { var d = (c.x - x) * (c.x - x) + (c.y - y) * (c.y - y); if (d < bd) { bd = d; best = pidx[c.p]; } }); return best; };
-      ctx.fillStyle = '#4a3a2c'; ctx.fillRect(0, 0, cv.width, cv.height);   // grout
-      var S = 9, nx = Math.ceil(W / S), ny = Math.ceil(H / S), cell = [];
+      
+      var S = 6, nx = Math.ceil(W / S), ny = Math.ceil(H / S), cell = [];
       for (var j = 0; j < ny; j++) { cell[j] = []; for (var i = 0; i < nx; i++) { var cx = i * S + S / 2, cy = j * S + S / 2; cell[j][i] = land(cx, cy) ? 1 + region(cx, cy) + 1 : 0; } }
       for (var j2 = 0; j2 < ny; j2++) for (var i2 = 0; i2 < nx; i2++) {
-        var v = cell[j2][i2], r1 = hash(i2, j2, 1), r2 = hash(i2, j2, 2), r3 = hash(i2, j2, 3), col;
+        var v = cell[j2][i2], r1 = hash(i2, j2, 1), col;
         var coast = false, border = false;
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var row = cell[j2 + d[1]]; if (!row) return; var w = row[i2 + d[0]]; if (w == null) return; if ((w === 0) !== (v === 0)) coast = true; else if (v && w && w !== v) border = true; });
-        if (v === 0) col = coast ? shade('#d9e6ee', 0.92 + r1 * 0.12) : shade(SEA[(r1 * SEA.length) | 0], 0.9 + r2 * 0.2);
-        else if (coast) col = shade('#6b4a2e', 0.85 + r1 * 0.3);
-        else if (border) col = shade('#8a5a36', 0.9 + r1 * 0.2);
-        else col = shade(v >= 2 ? TINT[(v - 2) % TINT.length] : '#d8c7a0', 0.86 + r1 * 0.22);
-        var jx = (r2 - 0.5) * 1.6, jy = (r3 - 0.5) * 1.6, g = 1.1, x0 = (i2 * S + g + jx) * scale, y0 = (j2 * S + g + jy) * scale, sz = (S - 2 * g) * scale;
-        ctx.fillStyle = col; ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(x0, y0, sz, sz, 1.6 * scale); else ctx.rect(x0, y0, sz, sz);
-        ctx.fill();
-        // a glint on each tile: light from the top left, like glazed stone
-        ctx.fillStyle = 'rgba(255,255,255,' + (0.06 + r1 * 0.08) + ')'; ctx.fillRect(x0 + scale, y0 + scale, sz * 0.45, sz * 0.18);
+        // calm stones: neighbours differ by a breath and the grout is only a shade darker, so the pieces are the loudest thing on the board
+        if (v === 0) col = shade(coast ? '#c3dde4' : SEA[0], 0.98 + r1 * 0.04);
+        else if (coast) col = shade('#a98a62', 0.97 + r1 * 0.06);
+        else if (border) col = shade('#d9bf92', 0.98 + r1 * 0.04);
+        else col = shade(v >= 2 ? TINT[(v - 2) % TINT.length] : '#eadfc6', 0.98 + r1 * 0.04);
+        ctx.fillStyle = col; ctx.fillRect(i2 * S * scale, j2 * S * scale, S * scale, S * scale);
+        ctx.fillStyle = 'rgba(70,50,30,.07)'; ctx.fillRect(i2 * S * scale, j2 * S * scale, S * scale, scale); ctx.fillRect(i2 * S * scale, j2 * S * scale, scale, S * scale);
       }
       // the Nile in blue tesserae
-      ctx.strokeStyle = '#2a62a6'; ctx.lineWidth = 3 * scale; ctx.setLineDash([4 * scale, 2 * scale]); ctx.beginPath(); NILE.forEach(function (p, i) { var q = pj(p); i ? ctx.lineTo(q[0] * scale, q[1] * scale) : ctx.moveTo(q[0] * scale, q[1] * scale); }); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#7fb0c2'; ctx.lineWidth = 3 * scale; ctx.setLineDash([4 * scale, 2 * scale]); ctx.beginPath(); NILE.forEach(function (p, i) { var q = pj(p); i ? ctx.lineTo(q[0] * scale, q[1] * scale) : ctx.moveTo(q[0] * scale, q[1] * scale); }); ctx.stroke(); ctx.setLineDash([]);
       // border: two rows of dark and cream tesserae with a red key stone every few tiles
       for (var k = 0; k < Math.ceil((W + H) * 2 / 10); k++) {
         var t = k * 10, x, y;
         if (t < W) { x = t; y = 0; } else if (t < W + H) { x = W - 10; y = t - W; } else if (t < 2 * W + H) { x = W - (t - W - H) - 10; y = H - 10; } else { x = 0; y = H - (t - 2 * W - H) - 10; }
-        ctx.fillStyle = k % 6 === 0 ? '#a8322a' : (k % 2 ? '#2b2018' : '#efe4cc'); ctx.fillRect((x + 1) * scale, (y + 1) * scale, 8 * scale, 8 * scale);
+        ctx.fillStyle = k % 6 === 0 ? '#a8451f' : (k % 2 ? '#6b4a2e' : '#efe4cc'); ctx.fillRect((x + 1) * scale, (y + 1) * scale, 8 * scale, 8 * scale);
       }
       try { return cv.toDataURL('image/jpeg', 0.86); } catch (e) { return null; }
     },
