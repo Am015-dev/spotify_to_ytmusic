@@ -214,7 +214,7 @@ document.addEventListener('pointerup',()=>{if(UI._nc){UI._nc=0;UI._ncT=Date.now(
 document.addEventListener('click',e=>{if(UI._ncT&&Date.now()<UI._ncT){UI._ncT=0;e.stopPropagation();e.preventDefault()}},true);
 const learnKey=()=>G&&G.q?(G.q.t==='menu'?'menu':G.q.kind):'';
 function lsGetJ(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}}
-function fingerWanted(kind){if(isGuided()||UI.camp||UI.guide==='full')return true;return !(lsGetJ('tb_fl')[kind]>=1)}
+function fingerWanted(kind){if(UI.cfg&&UI.cfg.first&&UI.guide!=='full')return !(lsGetJ('tb_fl')[kind]>=1);if(isGuided()||UI.camp||UI.guide==='full')return true;return !(lsGetJ('tb_fl')[kind]>=1)}
 (function(){const o=humanMove;humanMove=function(k){const kind=learnKey();const r=o(k);if(r&&kind){try{const L=lsGetJ('tb_fl');L[kind]=(L[kind]||0)+1;localStorage.setItem('tb_fl',JSON.stringify(L))}catch(e){}}return r}})();
 function ctr(r){return r?{x:r.left+r.width/2,y:r.top+r.height/2}:null}
 // planFor(M,rm): where the move rm is made on the board: {from,to} points (from = the card to pick up first), fromR/toR rects, key. Used by the ghost finger and by the lightbulb.
@@ -248,7 +248,8 @@ function bfAfter(){bfFinger();if(typeof hlpAfter==='function')hlpAfter()}
 // the computer acts at a watchable pace (about 0.6 s per move; tap to skip narration)
 // Royal Audit asks only when it changes who picks first (your bid already first: using it would only waste it)
 function edictPointless(){try{if(!G.q||G.q.kind!=='edict')return false;const s=G.q.seats[0],b=G.bstr||[];return G.order.filter(x=>G.pl[x].bid!=null).sort((a,c)=>b[c]-b[a]||G.order.indexOf(a)-G.order.indexOf(c))[0]===s}catch(e){return false}}
-function autoSkip(h){if(!NET.on&&!hotSeat()&&G&&G.q&&G.q.kind==='edict'&&edictPointless()){const no=legal(h).find(m=>m.yes===0);if(no)return humanMoveAuto(no.k)}
+function autoSkip(h){{const L=legal(h),off=offAnswer(L);if(off)return humanMoveAuto(off.k)}
+  if(!NET.on&&!hotSeat()&&G&&G.q&&G.q.kind==='edict'&&edictPointless()){const no=legal(h).find(m=>m.yes===0);if(no)return humanMoveAuto(no.k)}
   if(NET.on||hotSeat()||!G||!G.q||G.q.t!=='menu')return false;
   const mv=legal(h);const acts=visibleActs(mv).filter(m=>m.t==='act');const d=mv.find(m=>m.t==='done');if(!d||acts.length)return false;
   return humanMoveAuto(d.k)}
