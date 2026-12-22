@@ -16,6 +16,15 @@ for(const set of ['wy','kr','tw']){
     const fs2=g.spots.slice(X.TT[t].C.length+X.TT[t].R.length,X.TT[t].C.length+X.TT[t].R.length+X.TT[t].F.length);
     for(let i=0;i<fs2.length;i++)for(let j=i+1;j<fs2.length;j++)check(dist(fs2[i],fs2[j])>=14,`${d.id} follower spots ${i},${j} only ${dist(fs2[i],fs2[j]).toFixed(1)} apart`);
     check(typeof svg==='string'&&svg.length>0,`${d.id} empty svg`);
+    // marks: one per flag, away from the follower spots and inside the tile
+    const want=['vol','wyr','gate','lady','base'].filter(k=>k==='base'?d.base!=null:k==='lady'?d.lady!=null:!!d[k]);
+    const got=(g.marks||[]).map(m=>m.k);
+    check(want.every(k=>got.includes(k))&&got.length===want.length,`${d.id} marks ${got} want ${want}`);
+    for(const m of g.marks||[]){
+      check(m.x>=8&&m.x<=92&&m.y>=8&&m.y<=92,`${d.id} mark ${m.k} at ${m.x},${m.y} outside 8..92`);
+      // the 'm' base is fixed at the centre by the spec, so the spacing rule does not apply to it
+      if(m.k!=='base'||m.x!==50||m.y!==50)g.spots.forEach((p,i)=>check(dist([m.x,m.y],p)>=13,`${d.id} mark ${m.k} ${dist([m.x,m.y],p).toFixed(1)} from follower spot ${i}`));
+    }
   });
   check(n===COUNT[set],`set ${set} has ${n} tiles, want ${COUNT[set]}`);
 }

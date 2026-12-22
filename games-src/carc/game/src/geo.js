@@ -36,13 +36,22 @@ const GEO_FIX={
   TB_CcCc_w:{cornerC:[38,38]},
   TB_CCc_c:{bandB:64},TB_CCc_w:{bandB:64},
   WY_CcFF_l:{hedges:[[[53,47],[0,100]]]},KR_CcRR:{hedges:[[[53,47],[0,100]]]},TW_CcRF:{hedges:[[[53,47],[0,100]]]},TW_CRr:{ctrl:{0:[50,6]}},
-  KR_CcCc:{bandT:36,bandB:64},
+  KR_CcCc:{bandT:41,bandB:59},WY_CcCc_l:{cornerC:[38,38]},
+  WY_C_v:{mark:[24,52]},WY_CC_v:{mark:[26,46]},WY_F_v:{mark:[50,26]},WY_Rr_v:{mark:[30,24]},WY_RFr_v:{mark:[24,24]},WY_C_w:{mark:[20,56]},WY_RrC_w:{mark:[84,78]},WY_RrC_g:{mark:[84,78]},WY_CRr_w:{mark:[18,78]},WY_CRr_g:{mark:[18,78]},WY_CRcR_w:{mark:[86,80]},WY_CcRr_g:{mark:[72,50]},TW_C:{mark:[78,60]},TW_RrC:{mark:[82,78]},TW_CC:{mark:[18,82]},TW_Cc:{mark:[18,46]},   // marks placed by hand
 };
 const EDGE_HALF=[[25,1],[75,1],[99,25],[99,75],[75,99],[25,99],[1,75],[1,25]];
 // the garden lies in a field, as far as it can from the follower spots, so that both circles can be tapped
 function gardenSpot(g,segs){const N=GRID,own=q=>g.lab[q]===-1;let best=[50,50],bv=-1e9;
   for(let j=5;j<N-5;j++)for(let i=5;i<N-5;i++){if(!own(j*N+i))continue;let room=0;for(let k=0;k<12;k++){const a=k*Math.PI/6;if(own(Math.round(j+Math.sin(a)*4)*N+Math.round(i+Math.cos(a)*5)))room++}
     const x=(i+.5)*100/N,y=(j+.5)*100/N;let far=99;g.spots.forEach((p,l)=>{if(segs[l]&&segs[l].ty!=='G')far=Math.min(far,Math.hypot(p[0]-x,p[1]-y))});const v=room*4+Math.min(34,far)-Math.max(0,20-Math.min(x,y,100-x,100-y))*1.5;if(v>bv){bv=v;best=[x,y]}}return best}
+// a mark (vol, wyr, gate, lady, base) goes where a circle of radius rad lies inside its own cells as far as possible, away from the follower spots
+function cellAt(x,y){return Math.min(GRID-1,Math.max(0,Math.floor(y*GRID/100)))*GRID+Math.min(GRID-1,Math.max(0,Math.floor(x*GRID/100)))}
+function roomAt(own,x,y,rad){let r=0;for(let k=0;k<12;k++){const a=k*Math.PI/6;if(own(cellAt(x+Math.cos(a)*rad,y+Math.sin(a)*rad)))r++}return r}
+function markSpot(g,own,rad,avoid){const N=GRID,cs=100/N;let best=[50,50],bv=-1e9;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(!own(j*N+i))continue;const x=(i+.5)*cs,y=(j+.5)*cs;if(x<rad+4||y<rad+4||x>100-rad-4||y>100-rad-4)continue;
+    const room=roomAt(own,x,y,rad);let far=99;for(const p of g.spots)far=Math.min(far,Math.hypot(p[0]-x,p[1]-y));for(const p of avoid)far=Math.min(far,Math.hypot(p[0]-x,p[1]-y));
+    const v=room*6+Math.min(far,24)*3+(far>=24?30:0);if(v>bv){bv=v;best=[x,y]}}
+  return best}
 function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t],segs=tileSegs(t),fix=GEO_FIX[d.id]||{};
   const nC=d.C.length,nR=d.R.length,nF=d.F.length;const ctx={capD:nC>1?24:26,c3D:30,bandT:32,bandB:68,cornerC:45};if(fix.bandB)ctx.bandB=fix.bandB;if(fix.bandT)ctx.bandT=fix.bandT;
   const g={towns:[],roads:[],rivers:[],ponds:[],hubs:[],hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
@@ -108,6 +117,18 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t],segs=tileSegs(t),fix=
   g.roads.forEach(R=>{if(!R.inn)return;const m=along(R.pts,.62),a=along(R.pts,.55),b=along(R.pts,.7);let nx=-(b[1]-a[1]),ny=b[0]-a[0];const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;
     let best=null,bs=-1;for(const sg of [1,-1]){const x=m[0]+nx*sg*17,y=m[1]+ny*sg*17;if(x<8||y<8||x>92||y>92)continue;const q=lab[cell(x,y)];const sc=q===-1?10-Math.hypot(x-50,y-50)/10:0;if(sc>bs){bs=sc;best=[x,y]}}
     g.inns.push({x:(best||[m[0]+nx*14,m[1]+ny*14])[0],y:(best||[m[0]+nx*14,m[1]+ny*14])[1],road:R.seg})});
+  // ---- marks of the expansion tiles: each on its own area, kept 24 from the follower spots (when it can) and from the other marks
+  const MK=[];g.marks=MK;
+  const sizes=new Map();for(let s=0;s<N*N;s++)if(comp[s]>=0)sizes.set(comp[s],(sizes.get(comp[s])||0)+1);
+  let bigC=-1,bigS=0;for(const [c,n] of sizes)if(n>bigS){bigS=n;bigC=c}
+  const avoidPts=()=>MK.map(m=>[m.x,m.y]);
+  const put=(k,p)=>{p=fix.mark||p;MK.push({k,x:Math.round(p[0]*10)/10,y:Math.round(p[1]*10)/10})};
+  const fieldOr=rad=>{if(bigC>=0){const own=q=>comp[q]===bigC,p=markSpot(g,own,rad,avoidPts());if(roomAt(own,p[0],p[1],rad)===12)return p}return markSpot(g,q=>lab[q]>=0,rad,avoidPts())};
+  if(d.vol)put('vol',d.R.some(r=>r.e.length===1)?[50,50]:fieldOr(12));
+  if(d.wyr)put('wyr',fieldOr(9));
+  if(d.gate)put('gate',fieldOr(10));
+  if(d.lady!=null)put('lady',markSpot(g,q=>lab[q]===d.lady,8,avoidPts()));
+  if(d.base!=null){const b=d.base;let p;if(b==='m')p=[50,50];else if(b==='c0')p=markSpot(g,q=>lab[q]===0,10,avoidPts());else{const fc=g.fieldComp[+b[1]];p=markSpot(g,q=>fc>=0&&comp[q]===fc,10,avoidPts())}put('base',p)}
   return GEO[t]=g}
 function r2len(R){return lineLen(R.pts)}
 // ---------- SVG painter (catalogue, 2D board, dock preview) ----------
@@ -141,13 +162,20 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
   if(g.mon)s+=`<circle cx="${g.mon.x}" cy="${g.mon.y}" r="${g.mon.r*1.75}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/>${roof(g.mon.x,g.mon.y,38,14,90,['#6f86a6','#4d6484'])}${roof(g.mon.x,g.mon.y-3,32,12,0,['#6f86a6','#4d6484'])}<rect x="${g.mon.x-7}" y="${g.mon.y-10}" width="14" height="14" fill="#f6ecd4" stroke="#43200f" stroke-width="1"/><path d="M${g.mon.x} ${g.mon.y-8}v10M${g.mon.x-4} ${g.mon.y-5}h8" stroke="#8e3a1c" stroke-width="2.4"/>`;
   for(const I of g.inns)s+=`<ellipse cx="${I.x}" cy="${I.y}" rx="7" ry="5" fill="${PAL.river}"/>${roof(I.x+6,I.y-6,12,8,0,ROOFS[2])}`;
   d.C.forEach((c,i)=>{const sp=g.spots[i];if(c.cat)s+=`<path d="M${sp[0]-6} ${sp[1]+6}V${sp[1]-3}L${sp[0]} ${sp[1]-11}L${sp[0]+6} ${sp[1]-3}V${sp[1]+6}Z" fill="#f4ecdc" stroke="#6b4b2a"/>`;
-    if(c.p)s+=`<path d="M${sp[0]+7} ${sp[1]-17}h13v9l-6.5 5l-6.5-5z" fill="#23509f" stroke="#ffd76a" stroke-width="1.8"/><path d="M${sp[0]+13.5} ${sp[1]-15}v8M${sp[0]+10} ${sp[1]-12}h7" stroke="#ffd76a" stroke-width="1.7"/>`;
+     if(c.p){const bn=`<path d="M${sp[0]+7} ${sp[1]-17}h13v9l-6.5 5l-6.5-5z" fill="#23509f" stroke="#ffd76a" stroke-width="1.8"/><path d="M${sp[0]+13.5} ${sp[1]-15}v8M${sp[0]+10} ${sp[1]-12}h7" stroke="#ffd76a" stroke-width="1.7"/>`;s+=bn;if(c.p===2)s+=`<g transform="translate(-14 0)">${bn}</g>`}
     if(c.g)s+=`<path transform="translate(${sp[0]-12} ${sp[1]+8})" d="${GOODS_SH[c.g]}" fill="${GOODS_COL[c.g]}" stroke="#fff3dc" stroke-width="1.5"/>`});
   if(g.gar){const [x,y]=g.gar;s+=`<rect x="${x-10}" y="${y-8}" width="20" height="16" rx="3" fill="${TX('garden','#6e9a3c')}" stroke="#3f5f22" stroke-width="2"/><path d="M${x} ${y-7}v14M${x-9} ${y}h18" stroke="#e9d9a8" stroke-width="2"/>`;   // four beds and a cross of paths
     [[-5,-4,'#d9476a'],[5,-4,'#f0c23c'],[-5,4,'#8d62c9'],[5,4,'#f2f0e4']].forEach(([a,b,c])=>{s+=`<circle cx="${x+a}" cy="${y+b}" r="2.3" fill="${c}" stroke="#2f4a1c" stroke-width=".8"/>`})}
-  
+  for(const M of g.marks)s+=markSVG(M.k,M.x,M.y);
   if(opt.spots)g.spots.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#000" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-size="5" text-anchor="middle">${i}</text>`});
   return s}
+// marks of the expansion tiles, painted like the priory, taverns and banners: dark #43200f outline, warm colours, soft shadow
+function markSVG(k,x,y){const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#22150a" opacity=".3"/>`;const O='#43200f';
+  if(k==='vol')return sh(x+2,y+9,19,4)+`<path d="M${x-17} ${y+8}Q${x-8} ${y-6} ${x-3} ${y-10}L${x+3} ${y-10}Q${x+8} ${y-6} ${x+17} ${y+8}Z" fill="#5d554e" stroke="${O}" stroke-width=".9"/>`+`<path d="M${x-14} ${y+8}L${x-6} ${y-3}L${x-2} ${y+1}L${x+3} ${y-7}L${x+14} ${y+8}Z" fill="#7d746b" stroke="${O}" stroke-width=".7"/>`+`<path d="M${x-5} ${y-4}L${x} ${y-9}L${x+5} ${y-4}L${x+1} ${y-2}Z" fill="#a39a8f"/>`+`<ellipse cx="${x}" cy="${y-9}" rx="5" ry="2.4" fill="#ff7a2a" stroke="${O}" stroke-width=".7"/><ellipse cx="${x}" cy="${y-9.3}" rx="2.4" ry="1.1" fill="#ffd05a"/>`+`<circle cx="${x-6}" cy="${y-17}" r="1.2" fill="#ffd05a"/><circle cx="${x}" cy="${y-21}" r="1.4" fill="#ffd05a"/><circle cx="${x+6}" cy="${y-17}" r="1.2" fill="#ffd05a"/>`;
+  if(k==='wyr')return sh(x+1.5,y+9,9,3)+`<circle cx="${x}" cy="${y}" r="9" fill="#f6ead0" stroke="#7a1f1f" stroke-width="1.6"/><path d="M${x-6} ${y+5}C${x-8} ${y} ${x-2} ${y-6} ${x+2} ${y-2}S${x+6} ${y+4} ${x+1} ${y+3}S${x-2} ${y+6} ${x-6} ${y+5}ZM${x+1} ${y-2}L${x+7} ${y-7}L${x+5} ${y-1}L${x+9} ${y-3}L${x+3} ${y+1}Z" fill="#a3262a"/>`;
+  if(k==='gate')return sh(x+1,y+10,10,3)+`<path d="M${x-9} ${y+10}V${y-2}A9 9 0 0 1 ${x+9} ${y-2}V${y+10}Z" fill="#b9b0a2" stroke="${O}" stroke-width="1"/><ellipse cx="${x}" cy="${y+2}" rx="5.5" ry="6.5" fill="#7b5bd6"/><path d="M${x-3} ${y+4}Q${x} ${y-1} ${x+3} ${y+1}Q${x+1} ${y+5} ${x-2} ${y+4}" fill="none" stroke="#c9b6ff" stroke-width="1.3"/>`;
+  if(k==='lady')return sh(x+1,y+10,9,2.5)+`<path d="M${x-7.5} ${y+8.5}V${y-8}H${x-3}V${y-5}H${x+3}V${y-8}H${x+7.5}V${y+8.5}Z" fill="#f6ead0" stroke="${O}" stroke-width="1.2"/><path d="M${x-5} ${y+8}L${x-2} ${y+3}H${x+2}L${x+5} ${y+8}Z" fill="#a3324a"/><circle cx="${x}" cy="${y+1}" r="2.8" fill="#f2cfa6"/><path d="M${x-3.5} ${y+1}Q${x} ${y-5} ${x+3.5} ${y+1}Z" fill="#f0c23c"/>`;
+  return sh(x+2,y+11,12,3)+`<rect x="${x-10}" y="${y-10}" width="20" height="20" fill="#c9bda5" stroke="${O}" stroke-width="1"/><path d="M${x-10} ${y-3}H${x+10}M${x-10} ${y+4}H${x+10}M${x-3} ${y-10}V${y-3}M${x+4} ${y+4}V${y+10}" stroke="${O}" stroke-width=".6" fill="none"/><rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#4a4038"/>`}
 const GOODS_SH={wine:'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0',grain:'M-3-6h6l-1.5 3l5 9h-13l5-9z',cloth:'M-6-5h12v10h-12z'};
 const GOODS_COL={wine:'#7a1f3d',grain:'#e3b23c',cloth:'#3f6fb5'};
 if(typeof module!=='undefined')module.exports={};
