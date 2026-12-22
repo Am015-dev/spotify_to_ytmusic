@@ -14,27 +14,76 @@ Shared design (every step keeps to it):
 - D.FNAME/FSHORT/FCOLOR/FBLURB/TACTICS/FAVOUR get a 'bramble' entry in solo-data's loader or data.js; D.FACTIONS stays the four player factions.
 
 # Thornbound solo engine
-## 1 The Bramble plays a whole standard game
-files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/src/solo-data.js, games-src/thornbound/game/build.py, games-src/thornbound/game/src/body.html, games-src/thornbound/game/solo-test.js
+## 1 The seat and the set-up
+files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
 difficulty: hard
 kind: change
-do: Build rules S1 to S6 of SOLO-RULES.md (not S6.7, not S7, not S8) with the shared design at the top of this file. The 24 Thorns are revealed, placed as Briars and cleaned up, but their texts are step 2; only Thorn 22 and the Favour's extra Thorn work already.
- - newGame({players:[one player],sim:{...}}): when there is one player, or opts.sim is given, add the Bramble as the last seat with G.sim. The old stand-in (a computer seat named Sim with a player faction) goes away. order: the Bramble first, then the players shuffled as before.
- - bidPlace: after the players' question the Bramble puts its top seed as P.bid. bidNext for it: Will card, steal or take, slot, suit bonus. Heralds: its turn sets herald=2*r+(arrow R?1:0). placeCards: it puts its three cards after the players answered. menus spring: Root card, Briars, Supporters. clashOrder: Root order when it is last.
- - winning: its own Location by the arrow, heraldRw with the relics tokens, then its own Location Reward (Toll Bridge still pays its owner). cvotes for it = G.sim.co. Autumn order S5. Winter S6. endGame: no Site bonus for it.
- - Abilities of players that hit it: Bell Tower and Purge the Benches clear its tokens of that Council, Steward's Seal lists each token, Work Stoppage and hand effects take its deck top (S1.8), Spyglass, False Orders, Lure Song, Reed Ambush, True Ledger, Mask Maker (its Favour: one more Thorn) work on it.
- - Wishing Well for the Bramble asks the player twice: 'the top of my Deck' or a hand card (question kind 'solWell').
- - invariants, stripView, poison: 20 cards and 10 Supporters for its seat. A player may see: tier of its face-down and deck cards (view field sim.tiers by position: down cards per region, next deck cards none), the back of the next Will and Root card (sim.nextWill suit+region, sim.nextRoot region), open cards, tokens, number of seeds. Not visible: deck order, seeds left in order, mark, site cards, briar deck, thorn under a Briar.
- - solo-test.js in the style of rules-test.js (own test() helper, exit code 1 on a failure): at least one test for every rule S1.1 to S6.6, named with its number, and 40 whole computer games (computer player against the Bramble, TB.invariants empty after every move, seeds 1-40, under 60 seconds).
- - build.py SRC and body.html load solo-data.js after data.js and solo.js after engine.js.
-done-when: `node games-src/thornbound/game/solo-test.js` and `node games-src/thornbound/game/rules-test.js` and `node games-src/thornbound/logic-test.js` and `node games-src/thornbound/game/hidden-test.js 12`
-dont: touch ui files, journey files, rules-book files; change any rule of the game without the Bramble
+do: Only S1 and the seat; no Bramble turns yet.
+ - solo-test.js: copy the small test helper and scene helpers from the top of rules-test.js (lines 1-60), load data.js, solo-data.js, engine.js, solo.js, ai.js.
+ - engine.js newGame (139-168): one player, or opts.sim: the Bramble is the last seat {seat,name:TB.SOLO.SHORT,ai:'bramble',fac:'bramble',...} and G.sim is filled by TB.solo.setup(o) for S1.1-S1.5; the old stand-in line for one player goes. Its order place is first, the players follow shuffled (S1.6). For all other games G.sim=null and no extra rng call.
+ - engine.js: const isSim=s=>!!G.sim&&G.sim.s===s. cdef (25), cname (26), holds (34), kcLeave (278), toHand/toDisc/toLost/toBurn/toDeckTop/toDeckBottom (82-87, seeds), drawUp and drawN (nothing for it), menus (333), askPick/askSel/askYN (109-121) as in the shared design. ai.js cd() (19) must know its cards.
+ - invariants (800-822): 20 cards k 0..19 minus those that left the game (put them in G.burned), 10 Supporters, no hand-size check; seeds: 8 in seeds+used+mark+bid+occupying.
+ - stripView (765) and poison (780): what S/shared design says a player may see: G.sim.tiers={down:[[tier..] per region],next:[tiers of the next 3 deck cards]}, G.sim.nextWill={r,suit}, G.sim.nextRoot=region; will, root, deck, seeds, mark and site become counts or zeros.
+ - solo.js: skeleton with TB.solo={setup,pick,sel,menu}; data for 'bramble' in D.FNAME, FSHORT, FCOLOR, FBLURB, TACTICS ([]), FAVOUR, BASICNAMES.
+ - tests S1.1 to S1.9.
+done-when: `node games-src/thornbound/game/solo-test.js` and `node games-src/thornbound/game/rules-test.js`
+dont: touch ui files, journey files, rules-book files; change anything in a game without the Bramble; read whole files (use the line numbers); run other tests
 
-## 2 The 24 Thorns
+## 2 Spring: bid, Kingdom Cards
 files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
 difficulty: hard
 kind: change
 needs: 1
+do: S3.1 to S3.7 in solo.js with hooks in engine.js: bidPlace (226) P.bid=seed after the players' question is built, bidStrOf (229) works through cdef, bidNext (245): for it call TB.solo.bid(). Will card open as G.sim.cw. Stealing uses the same steps as PICKH.bidRes steal (occupier to its owner's hand, kcLeave, Knife Guild payment) and Ward Towers +5 on the occupier. Bonuses S3.6; lore through TB.solo.lore(n) which buys Site cards at 3 (S5.5). A player who steals from it (canSteal 240) needs more than the seed; then the seed is used.
+ - tests S3.1 to S3.7, each with a built scene (set G.sim.will, seeds and road by hand).
+done-when: `node games-src/thornbound/game/solo-test.js` and `node games-src/thornbound/game/rules-test.js`
+dont: touch ui files, journey files, rules-book files; change anything in a game without the Bramble; read whole files (use the line numbers); run other tests
+
+## 3 Spring: Herald, cards, Root card, Briars, Supporters
+files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
+difficulty: hard
+kind: change
+needs: 2
+do: S2.1, S3.8 to S3.12, S4.1. Hooks: startYear (214) reveals Thorns, heralds (308), placeCards (322) its three cards after the players' questions are answered, its spring turn in menus (333), clashOrder (339). Thorn 22 reveals one more. No other Thorn text yet.
+ - tests S2.1, S3.8 to S3.12, S4.1.
+done-when: `node games-src/thornbound/game/solo-test.js` and `node games-src/thornbound/game/rules-test.js`
+dont: touch ui files, journey files, rules-book files; change anything in a game without the Bramble; read whole files (use the line numbers); run other tests
+
+## 4 Summer: Clash, ties, its rewards
+files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
+difficulty: hard
+kind: change
+needs: 3
+do: S4.2 to S4.6. Its card texts: Leaf Rustle (fx brRustle), Hollow Log (brLog), Nettle Child (agentDrawback exists). Hooks: menus day (333), added cards go through c.added like Ambush, tieAsk (409) it always plays its deck top, preRewards/location (416-430) for it: Location by the arrow, heraldRw (456) with the relics tokens (S4.4), its own Location Rewards S4.5 in solo.js; Toll Bridge (434) still pays its owner. Question kind solWell: two picks, k 'deck' or 'c'+id.
+ - tests S4.2 to S4.6, one for each of the six Locations.
+done-when: `node games-src/thornbound/game/solo-test.js` and `node games-src/thornbound/game/rules-test.js`
+dont: touch ui files, journey files, rules-book files; change anything in a game without the Bramble; read whole files (use the line numbers); run other tests
+
+## 5 Autumn, Winter, end, whole games
+files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
+difficulty: hard
+kind: change
+needs: 4
+do: S5 and S6.1 to S6.6. cvotes (133) for it = G.sim.co[c]. Root Ram (brRam). Autumn order: texts, Govern, secrets, oaths, Journey. cleanup (747): 3 Supporters home. endGame (758): no Site bonus for it. ai.js: the computer players must not crash on its seat (hand empty, no faction site).
+ - tests S5.1 to S6.6 and 40 whole games, computer player (level normal, all four factions in turn) against the Bramble, seeds 1-40, TB.invariants empty after every move, under 60 seconds. Print its win rate.
+done-when: `node games-src/thornbound/game/solo-test.js` and `node games-src/thornbound/game/rules-test.js`
+dont: touch ui files, journey files, rules-book files; change anything in a game without the Bramble; read whole files (use the line numbers); run other tests
+
+## 6 What players do to it
+files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
+difficulty: hard
+kind: change
+needs: 5
+do: S1.8, S5.6 and the shared design for every card and Tactic of players that names a rival: Bell Tower (toCouncilFrom 450) and Purge the Benches (nob_t4, 700) clear its tokens; Steward's Seal (kc 24, 730) offers each token; Work Stoppage and Tavern Gossip hit its deck top; Melee Trial it plays its deck top; True Ledger returns its cards to its deck top; Lure Song and Rising Waters, Spyglass, False Orders, Reed Ambush, Mask Maker (its Favour: one more Thorn), Royal Audit.
+ - one test for each of these.
+done-when: `node games-src/thornbound/game/solo-test.js` and `node games-src/thornbound/game/rules-test.js`
+dont: touch ui files, journey files, rules-book files; change anything in a game without the Bramble; read whole files (use the line numbers); run other tests
+
+## 7 The 24 Thorns
+files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
+difficulty: hard
+kind: change
+needs: 6
 do: Every Thorn text in TB.SOLO.THORNS works while it is the Main or a Side Thorn, in Regions with a Briar, in every Clash there. Several stack. Details:
  - 1,2,24 in eff() for Bramble cards in a Briar Region (24: a flag so the card also counts as a Follower for nightMarks and all Follower checks). 16 in eff() for players' printed inv and res. 5,10 in clashStrength (once per Clash). 7,19 in the menu generators of players (command's card lies in that Region).
  - 3 before 14 before any Rally of its cards; cards with a token from 3 are not rallied this Round. 14 once in all. 15 and 11: each player chooses per Briar Region (question kinds 'sol15','sol11'); moving to the Lost Pile is not Elimination, inv and res do not help.
@@ -46,11 +95,11 @@ do: Every Thorn text in TB.SOLO.THORNS works while it is the Main or a Side Thor
 done-when: `node games-src/thornbound/game/solo-test.js` and `node games-src/thornbound/game/rules-test.js`
 dont: touch ui files
 
-## 3 Grafts, ready-made opponents, trophies, set-up variants, more players
+## 8 Grafts, ready-made opponents, trophies, set-up variants, more players
 files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
 difficulty: hard
 kind: change
-needs: 2
+needs: 7
 do: Rules S6.7, S7 and S8.
  - newGame opts.sim: `{preset:id}` or `{grafts:['1a',...],thorns:[n,...],adv:[k,...],x4:n,sab:n}` or `{random:n}` (n random grafts, one side each), plus mode. G.sim.bite = grafts + S7.4 (for a preset its printed bite), graft 4 adds x4 (a: minus x4 and the player starts with x4 Influence; b: plus x4 and it starts with 2*x4), 16a: Spring action, used Tactic ready again, cache+=2 and bite-=2; 16b: sab random Tactics start used, bite+=2*sab.
  - every graft side works as its text in TB.SOLO.GRAFTS says; 11 on each reshuffle of its deck; 17-19, 22 in eff/clashStrength; 28 once for each Night step or effect with an Elimination (28a question kind 'sol28', 28b by the suit of the top wish: relics 1 Influence, secrets 1 Lore, oaths both); 23b and Thorn 12 multiply; 12 gates: 3 random different Locations.
