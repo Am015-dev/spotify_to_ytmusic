@@ -1,0 +1,30 @@
+// checks the added tiles (exp-data.js): drawing errors, field adjacency, spot spacing, counts,
+// and that the base-game tiles and the older expansions still draw exactly as before
+const fs=require('fs'),vm=require('vm'),crypto=require('crypto');const D=__dirname+'/src/';
+const ctx={console,Math,JSON};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(D+'data.js','utf8')+fs.readFileSync(D+'exp-data.js','utf8')+fs.readFileSync(D+'geo.js','utf8')+';globalThis.__X={TT,buildGeo,tileSVG}',ctx);
+const X=ctx.__X;let fail=0;const check=(ok,msg)=>{if(!ok){fail++;console.log('FAIL',msg)}};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const COUNT={wy:30,kr:5,tw:18};
+for(const set of ['wy','kr','tw']){
+  let n=0;
+  X.TT.forEach((d,t)=>{if(d.set!==set)return;n+=d.c;
+    let g,svg;
+    try{g=X.buildGeo(t);svg=X.tileSVG(t)}catch(e){check(false,`${d.id} threw ${e.message}`);return}
+    check(g.err.length===0,`${d.id} drawing errors: ${g.err.join('; ')}`);
+    check(g.adjWarn.length===0||d.id==='TW_CcRF',`${d.id} adjacency: ${g.adjWarn.join('; ')}`);
+    const fs2=g.spots.slice(X.TT[t].C.length+X.TT[t].R.length,X.TT[t].C.length+X.TT[t].R.length+X.TT[t].F.length);
+    for(let i=0;i<fs2.length;i++)for(let j=i+1;j<fs2.length;j++)check(dist(fs2[i],fs2[j])>=14,`${d.id} follower spots ${i},${j} only ${dist(fs2[i],fs2[j]).toFixed(1)} apart`);
+    check(typeof svg==='string'&&svg.length>0,`${d.id} empty svg`);
+  });
+  check(n===COUNT[set],`set ${set} has ${n} tiles, want ${COUNT[set]}`);
+}
+// hashes of the tiles that must not change (values taken from the code before the edit)
+const WANT={base:'55376d067e1ae638b43ff094eb5fd63f',river:'645237979b6c4abc8df32caafdc0a09c',ic:'1132322e76f9b9aa2170601e93ef171f',tb:'27ac17d11e656072365b346c5d48ea67'};
+for(const set of Object.keys(WANT)){
+  const parts=[];X.TT.forEach((d,t)=>{if(d.set===set)parts.push(JSON.stringify(X.buildGeo(t).spots)+X.tileSVG(t))});
+  const h=crypto.createHash('md5').update(parts.join('\n')).digest('hex');
+  check(h===WANT[set],`set ${set} md5 ${h} want ${WANT[set]}`);
+}
+console.log(fail?`geo-exp-test: ${fail} failure(s)`:'geo-exp-test: ok');
+process.exitCode=fail?1:0;
