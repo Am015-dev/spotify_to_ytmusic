@@ -7,6 +7,7 @@ VTD.GOOD_NAME = { brick: 'brick', food: 'grain', tool: 'tools', wine: 'wine', cl
 VTD.PRICE = { brick: 3, food: 4, tool: 5, wine: 6, cloth: 7 };      // storehouse roof prices: buy and sell
 VTD.CITY_COIN = { brick: 1, food: 2, tool: 3, wine: 4, cloth: 5 };  // building coins per house already there + this one
 VTD.BONUS_COIN = { brick: 2, food: 2, tool: 2, wine: 2, cloth: 1 }; // coin side of the region markers: every good 2 coins, only cloth 1 (said in so many words in the rule book of the salt box)
+VTD.MARKERS = { brick: 3, food: 6, tool: 6, wine: 5, cloth: 4 };   // all 24 region markers in the box
 VTD.RICH_COINS = [25, 26, 27, 28, 29];   // "start with coins, no goods" option, in turn order
 VTD.SLOTS = 12; VTD.HOUSES = 15; VTD.DISPLAY = 7; VTD.TRADE_KINDS = 2; VTD.TRIBUNE_FREE = 3; VTD.COLONIST_COINS = 5; VTD.MERCATOR_COINS = 3;
 VTD.LAUREL_VP = 7; VTD.EAGLE_MAX = 15;
@@ -77,7 +78,8 @@ VTD.mapsFor = function (np) {   // first = the normal one; then the maps of the 
 };
 VTD.mapName = function (id) { return VTD.MAP_NAME[id] || VTD.MAPS[id].n; };
 // CAPITAL = the town nobody builds in; START = where new carts (L) and ships (S) come into play
-VTD.useMap = function (id) { var m = VTD.MAPS[id], cap = m.CITIES.filter(function (c) { return !c.L; }).map(function (c) { return c.id; }); VTD.CAPITAL = cap[0]; VTD.START = m.START || { L: [cap[0]], S: [cap[0]] }; VTD.map = id; VTD.PROVS = m.PROVS; VTD.CITIES = m.CITIES; VTD.ROUTES = m.ROUTES; };
+// M = the map itself, with its own rules: share (any number of ships on one lane), shipSteps, forts
+VTD.useMap = function (id) { var m = VTD.MAPS[id], cap = m.CITIES.filter(function (c) { return !c.L; }).map(function (c) { return c.id; }); VTD.CAPITAL = cap[0]; VTD.START = m.START || { L: [cap[0]], S: [cap[0]] }; VTD.map = id; VTD.M = m; VTD.PROVS = m.PROVS; VTD.CITIES = m.CITIES; VTD.ROUTES = m.ROUTES; };
 VTD.useMap('small');
 root.VTD = VTD;
 if (typeof module !== 'undefined') module.exports = VTD;
