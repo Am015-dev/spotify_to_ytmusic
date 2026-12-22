@@ -274,7 +274,7 @@ var WH = (function () {
   function newGame(o) {
     o = o || {};
     var n = o.players || (o.seats ? o.seats.length : 2), solo = n === 1;
-    var G = { v: 1, n: n, solo: solo, seed: o.seed || 1, rng: ((o.seed || 1) * 7919 + 13) % 2147483647 || 1, turn: 0, cur: 0, pend: [], log: [], over: false,
+    var G = { v: 1, n: n, solo: solo, seed: o.seed || 1, rng: ((o.seed || 1) * 7919 + 13) % 2147483647 || 1, turn: 0, cur: solo ? 0 : o.first || 0, pend: [], log: [], over: false,
       brk: 0, brkMax: solo ? 0 : D.breakLen[String(n)], breakBy: null, breaks: 0, tenDone: false, endLeft: -1, endBy: null,
       seats: [], deck: [], disc: [], disp: [], finDeck: [], base: [], played: [], slots: {}, zoosAv: CONTS.slice(), unisAv: ['u1', 'u2', 'u3'],
       pl: [], tasks: {}, don: 0, donBlocked: 0, tiles: {}, soloRound: 0, soloLeft: 0, winner: null, result: null, diff: o.solo || 'normal' };
@@ -288,7 +288,7 @@ var WH = (function () {
     G.base.forEach(function (id, j) { G.slots[id] = [null, null, null]; if (n === 2) G.slots[id][j] = -1; });
     var maps = o.maps || [];
     for (i = 0; i < n; i++) {
-      var p = { seat: i, map: maps[i] || o.map || 'A', bld: [], got: {}, full: false, money: 25, x: 0, appeal: solo ? ({ easy: 20, normal: 20, hard: 10, expert: 0 }[o.solo] != null ? { easy: 20, normal: 20, hard: 10, expert: 0 }[o.solo] : 20) : i, cons: 0, rep: 1,
+      var p = { seat: i, map: maps[i] || o.map || 'A', bld: [], got: {}, full: false, money: 25, x: 0, appeal: solo ? ({ easy: 20, normal: 20, hard: 10, expert: 0 }[o.solo] != null ? { easy: 20, normal: 20, hard: 10, expert: 0 }[o.solo] : 20) : (i - (o.first || 0) + n) % n, cons: 0, rep: 1,
         slots: ['animals'].concat(shuffle(G, ['build', 'cards', 'assoc', 'sponsors'])), up: {}, upNext: {}, hand: [], zoo: [], spons: [], tuck: {}, partners: [], unis: [],
         wTotal: 1, wFree: 1, left: D.maps.filter(function (m) { return m.id === (maps[i] || o.map || 'A'); })[0].left.slice(), leftUsed: [false, false, false, false, false, false, false],
         supports: 0, supported: [], finals: [], mult: {}, venom: {}, constr: {}, repDone: {}, spTok: {}, waza: null, handLimit: 3, released: 0 };

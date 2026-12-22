@@ -52,7 +52,7 @@
       if (!G.cars[G.pend.car].human) return name === 'legal' ? [] : (function () { throw new Error('a computer car is choosing'); })();
       var A = answers();
       if (name === 'legal') return A.map(function (m, i) { return { i: i, move: m }; });
-      if (name === 'move') { var a = args.move || A[args.index]; if (!a || !a.answer) throw new Error('no such answer'); return answer(a); }
+      if (name === 'move') { var a = args.move || A[args.index]; if (!a || a.answer == null) throw new Error('no such answer'); return answer(a); }
     }
     if (name === 'legal') return G.phase !== 'plan' || UI.busy || !human ? [] : planMoves(s).map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') {

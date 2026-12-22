@@ -11,12 +11,12 @@ var FIRST = [
   { n: 3, hide: { disc: 1 }, opp: 2, track: 'canyon',
     say: function (r) { return r === 1 ? 'Kit and Juno race you to the finish line.' : gapLine() + ' Stop right behind a car to slipstream.'; },
     setup: function (G) { G.noAdr = true; ['Kit Marlow', 'Juno Vega'].forEach(function (n, k) { G.cars[k + 1].name = n; }); G.cars.forEach(function (c, i) { c.pos = i < 2 ? 38 : 37; c.spot = i % 2; c.gear = 2; deal(G, c, null, 6); }); this.goal = 0; },
-    done: function (G) { var k = rankList(G).indexOf(0) + 1; return ['You finished ' + ord(k), k === 1 ? 'You were first over the line.' : 'Spend more heat before the line: it is worth nothing after.', 'Next: your first race. Three rivals, all cards, one whole lap.']; } },
+    done: function (G) { var k = rankList(G).indexOf(0) + 1; return ['You finished ' + ord(k), k === 1 ? 'You were first over the line.' : G.cars[0].eng > 1 ? 'You still had ' + G.cars[0].eng + ' heat. It is worth nothing after the line.' : 'A close race. Every slipstream counts.', 'Next: your first race. Three rivals, all cards, one whole lap.']; } },
   { n: 4, hide: {}, opp: 3, track: 'canyon', sup: true,
     say: function (r) { return r === 1 ? 'One lap, first over the line. New: 0, 5 and Stress cards.' : gapLine() + ' ' + (newRule(G.cars[0]) || 'Choose your gear.'); }, setup: function () { this.goal = 0; } }
 ];
 function noStress(c) { c.hand = c.hand.filter(function (x) { return x !== 'X'; }); c.deck = c.deck.filter(function (x) { return x !== 'X'; }); c.disc = c.disc.filter(function (x) { return x !== 'X'; }); draw(G, c, HAND); }
-function solo(G) { G.cars.length = 1; }
+function solo(G) { G.cars.length = 1; G.cars[0].spot = 0; }
 function deal(G, c, hand, eng) {   /* only speed cards and heat; the given hand first */
   var d = []; ['1', '2', '3', '4'].forEach(function (x) { d.push(x, x, x); }); for (var k = eng; k < ENGINE0 && eng; k++) d.push('H');
   c.hand = []; (hand || []).forEach(function (x) { var j = d.indexOf(x); if (j >= 0) c.hand.push(d.splice(j, 1)[0]); }); c.eng = eng; c.disc = []; c.deck = shuffle(G, d); draw(G, c, HAND);

@@ -77,7 +77,7 @@ function startResolve(G) {
 }
 function curCar(G) { return G.phase === 'resolve' && G.ri < G.order.length ? G.cars[G.order[G.ri]] : null; }
 
-/* returns events; may set G.pend = {t:'slip', car, from, L0, L1} (human choice): then call slipChoice() */
+/* one car's whole turn, front car first. Returns events; stops with G.pend when a person has to choose (see THE FULL RULES) */
 function resolveNext(G) {
   if (G.pend || G.phase !== 'resolve') return [];
   var ev = [];
@@ -139,7 +139,7 @@ function validMoves(G, ci) {   /* every legal (gear, boost) with the playable ca
 function sideToAct(G) { if (G.phase === 'plan') return needPlans(G)[0]; if (G.pend) return G.pend.car; var c = curCar(G); return c ? c.i : -1; }
 
 /* ===== THE FULL RULES: garage, weather, road signs, automated rivals, season (published rules, see rules-notes.md) =====
-   newGame hands over to fullGame when one of these options is set; the basic race above never comes here.
+   Every race runs through here; G.full only says that garage, weather, road signs, automated rivals or an event are in it.
    A turn: reveal (choose speeds of brake cards) -> move -> react in ANY order (fullDo) -> slipstream (how far) -> corners -> discard -> come-back cards -> draw.
    Questions (G.pend.t): 'value' 'react' 'slip' 'disc' 'back'. Answers: fullValue, fullDo, fullSlip, discardChoice, fullBack; slipChoice(G) answers any of them like a computer. */
 function isFull(o) { return !!(o.garage || o.weather || o.road || o.legends || o.event); }

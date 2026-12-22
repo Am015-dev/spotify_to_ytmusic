@@ -55,6 +55,20 @@ BOOK = the publisher's basic rule booklet, version 1.1, read in full on 22 Dec 2
 | Cars that finished leave at the end of the round (p. 7) | the same | same |
 | The race goes on until all are in. Help for the last cars goes by the number of cars that started (p. 7) | the same. Once I am home the rivals drive on by the same rules, but I see only the result | same |
 
+## How long and how strong (simulated on the real circuits, `node sim-race.js check`)
+| | |
+|---|---|
+| Red Canyon, 2 laps, 4 cars | winner after 18.6 rounds, last car after 20 |
+| The others | 63 spaces x 2: 15.4 rounds, 60 x 2: 19.6, 54 x 3: 21.6 |
+| On the clock | 15 to 23 s a round after Ready at the calm pace: about 6 minutes of driving, 8 to 13 with choosing. No race was shortened |
+| Gears 1, 2, 3, 4 in % of all turns | careful person 23, 37, 33, 6; normal rivals 15, 37, 33, 15. On the 63-space circuit gear 4 alone is 24 to 26 |
+| Careful person against 3 normal rivals (fair 25 %) | 28 % |
+| Against 5 normal rivals (fair 17 %) | 17 % |
+| Against 3 easy / 3 hard rivals | 72 % / 14 % |
+| Random legal play | 0 % |
+| Always the hint | 44 % |
+The careful person is a small player written apart from the rivals' code: it looks one corner ahead and pays for speed when it is worth it.
+
 ## What the book does not say, or what is ours
 - Names, drawings, drivers. The three short circuits.
 - The spaces between the corners are counted on the printed board for the first circuit only; on the other three they are ours.
@@ -91,5 +105,5 @@ Not verified: the 7 kinds above, copies per road sign, 8 rival cards, corner spa
 Reading of our own where the booklet is silent: an automated rival uses the corner limit with its road sign; it takes one of the three places of event e1 but no card.
 
 Tests: full-test.js (published rules, each kind in 3 games, whole races and seasons), golden-test.js (60 basic races, unchanged event for event). Run of 22 Dec: 960 races, 0 stuck, 0 broken counts.
-Rounds until the last car is home: 69 spaces 23.6 (18-38), 63: 21.5 (15-36), 60: 24.8 (20-38), 54 x 3: 29.8 (21-56), season race about 20 (14-31).
+Rounds and win rates: see "How long and how strong" above.
 Hard drivers against automated rivals, 3 against 3, 48 races: about 50 % each. Mixed drivers against them: the rivals win 340 where 167 would be fair, so easy and normal drivers are weaker than they are. Random taps: 0 of 64.
