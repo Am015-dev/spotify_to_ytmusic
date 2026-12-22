@@ -26,7 +26,9 @@ function startBattle(G, s, from, to, u, o) {
 }
 function addTo(a, b) { for (var n in b) { var x = a[n] || (a[n] = [0, 0, 0]); for (var i = 0; i < 3; i++) x[i] += b[n][i]; } }
 function rearBack(G, B) {   // the rearguard stands in its region again
-  var r = B.rear; B.rear = {}; B.rearC = []; if (r && Object.keys(r).length) addArmy(G, B.sortie ? 'IN' : 'A', B.sortie || B.siege ? B.to : B.from, r);
+  var r = B.rear, at = B.sortie || B.siege ? B.to : B.from, x = G.A[at]; B.rear = {}; B.rearC = []; if (!r || !Object.keys(r).length) return;
+  if (B.as === 'D' && !B.sortie && x && x.pt && !units(x)) { G.N[at] = (G.N[at] || 0) + x.pt[2]; delete G.A[at]; }   // Wraiths beside an Empire army whose attackers all fell: the region is not theirs, the rearguard still holds it
+  addArmy(G, B.sortie ? 'IN' : 'A', at, r);
 }
 function newRound(G, B) { B.round++; B.cards = {}; B.stage = 'acard'; G.pend.side = B.as; if (!battleCards(G, B, B.as).length) { B.stage = 'dcard'; G.pend.side = B.ds; if (!battleCards(G, B, B.ds).length) resolveRound(G, B); } }
 function bChars(G, B, side) { var rid = side === B.as && !B.siege && !B.sortie ? B.from : B.to; return charsAt(G, rid, side).filter(function (c) { return (CHARS[c].ld > 0 || c === 'vael') && !(side === B.as && B.rearC && B.rearC.indexOf(c) >= 0); }); }
