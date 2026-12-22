@@ -95,9 +95,9 @@ function roundFx(r, info) {
 // the ghost finger shows the move on the first round of a first flight (and on the guided flight), later only after the Hint button
 function hintsOn() { return !!G && !G.result && (!!(tutGame() && UI.ff && UI.ff.help) || !!(UI.prefs && UI.prefs.hints) || UI.mode === 'guided'); }   // the ghost finger is a Hint (Addendum 7)
 function ghostPlan() {
-  const v = actSeat(); if (!hintsOn() || typeof v !== 'number' || v < 0 || !mayAct(v) || G.phase !== 'place' || G.pend || G.turn !== v || UI.dragging) return null;
+  const v = actSeat(); if (UI.askWhy || !hintsOn() || typeof v !== 'number' || v < 0 || !mayAct(v) || G.phase !== 'place' || G.pend || G.turn !== v || UI.dragging) return null;
   const key = G.sid + ':' + G.seed + ':' + G.round + ':' + Object.keys(G.slots).length + ':' + (UI.mode || '');
-  if (UI.gk !== key) { UI.gk = key; UI.gm = null; try { const m = FA.AI.move(G, v, 'normal', { noMC: true }); if (m && m.t === 'place' && typeof m.d === 'number') UI.gm = m; } catch (e) { } }
+  if (UI.gk !== key) { UI.gk = key; UI.gm = null; try { const p = hlpPlan(), m = p && p.m; if (m && m.t === 'place' && typeof m.d === 'number' && !m.c) UI.gm = m; } catch (e) { } }
   return UI.gm && !G.dice[v][UI.gm.d].u ? { v, m: UI.gm } : null;
 }
 function drawGhost() {
@@ -141,8 +141,6 @@ function drawGhost() {
 function phPost() {
   const R = document.documentElement.classList; if (!G) return;
   fxLayer(); drawGhost(); ffRing();
-  const ac = $('#acts'), si = $('#selinfo');
-  if (isPh() && ac && si) { const cof = si.querySelector('.cof'); if (cof) ac.insertBefore(cof, ac.firstChild); }
   if (GX && (GX.open === 'crewd' || GX.open === 'logd')) { try { renderDrawers(); } catch (e) { } }
   R.toggle('fabrief', G.phase === 'brief' && !G.result);
   try { hlpAfter(); } catch (e) { console.error(e); }
