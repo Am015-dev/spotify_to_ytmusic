@@ -146,7 +146,7 @@ function mine() {
 var idleT = 0;
 function myLine() {
   var G = OH.G, alone = OH.others(0).every(function (p) { return G.pl[p].passed; }), b = [], tell = UI.fg ? fgLine() : null, last = UI.steps.length;
-  if (UI.undo.length) b.push(['undo', A.gl('undo').replace('class="gl"', 'width="22" height="22"'), '', 'Undo']); else if (last && !UI.fg) b.push(['again', 'Show again', '']);
+  if (UI.undo.length) b.push(['undo', A.gl('undo').replace('class="gl"', 'width="22" height="22"'), '', 'Undo']); else if (last && !UI.fg) b.push(['again', L.wide ? 'Show again' : 'Again', '', 'Show the rival\'s move again']);
   b.push(['hint', A.gl('bulb').replace('class="gl"', 'width="22" height="22"'), '', 'Ask for an idea']); b.push(G.acts && !alone ? ['end', 'End turn', 'go'] : ['pass', 'Pass', '']);
   setLine(UI.note || tell || (alone && !G.solo ? 'The others have passed: go on, or pass.' : G.acts ? 'One more action, or end your turn.' : 'Your turn. ' + stake()), b, UI.note || tell ? '' : G.acts ? stake() : summary() || 'Take 1 or 2 actions.'); UI.note = '';
   if (UI.fg) fgIdle();
