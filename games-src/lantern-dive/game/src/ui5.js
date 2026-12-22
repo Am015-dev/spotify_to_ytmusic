@@ -10,10 +10,11 @@ function buildRules() {
   sec('The cards', h('p', '40 cards: Coral, Tide, Kelp and Sunstar, numbered 1 to 9, plus Lanterns 1 to 4. Lanterns beat every colour. With 3 divers, one has 14 cards and one card is never played. 4 divers play 10 tricks. 5 divers play 8.'));
   sec('A trick', ul(['The leader plays any card. Everyone must follow its colour if they can. Lanterns count as a colour. If you cannot follow, play anything.', 'A Lantern beats every colour. The highest Lantern wins. With no Lantern, the highest card of the led colour wins.', 'You are never forced to win.', 'Tap Last trick to see the previous trick. Only that one.']));
   sec('Signals', ul(['Once per dive, each diver may show one colour card. It must be their highest, lowest or only card of that colour. The token says which: top, bottom or middle.', 'You cannot show Lanterns. Signal between tricks only. The mark stays, even if it stops being true.', 'Murky water: the shown card gets no mark. Deep narcosis: tokens share a pool, two fewer than divers. Anyone may use one between tricks. Unknown waters: draw a colour card first. 1-3 normal, 4-6 murky, 7-9 narcosis.']));
-  sec('Jobs', ul(['A job is done when it is met and cannot fail. A job breaks when it cannot be met.', 'Three jobs compare your tricks with the Captain\'s. The Captain cannot take them.', 'If both "first trick" and "first two tricks" are out and nobody can take both, swap one for a job of the same value.']));
+  sec('Jobs', ul(['A job is done when it is met and cannot fail. A job breaks when it cannot be met.', 'Three jobs compare your tricks with the Captain\'s. The Captain cannot take them.', 'If both "first trick" and "first two tricks" are out and nobody can take both, the one drawn last is swapped for a job of the same value. Pairs that are only hard stay on the table.']));
   sec('The distress flare', h('p', 'Before signals, the team may light the flare. Everyone passes one colour card left, or everyone right. It stays lit until the dive is won. The logbook counts one extra attempt. You may pass again each attempt.'));
-  sec('Special dives', ul(['Captain\'s call (dives 10, 13): the Captain takes all jobs or hands them to a willing diver. If handed over, signal before the first trick.', 'One diver takes all jobs. Dive 6: team vote. Dives 14, 15, 16: volunteer in turn, yes or no. Dive 26: two volunteers.', 'Open briefing (dives 17, 28-31, deep dives): talk about jobs. Never about cards.', 'Some dives add limits. Examples: no holding two more 9s than another diver, or never leading Coral. Each dive shows its rule when it starts.', 'Clock dives (14, 15, 16, 26): beat the clock, or skip it and use the other rule shown. Turn the clock on in setup.']));
+  sec('Special dives', ul(['Captain\'s call (dives 10, 13): the Captain takes all jobs or hands them to a willing diver. If handed over, signal before the first trick.', 'One diver takes all jobs. Dive 6: team vote. Dives 14, 15, 16: volunteer in turn, yes or no. Dive 26: two volunteers.', 'Open briefing (dives 17, 28-31, deep dives): talk about jobs, never about cards. Your partners say which jobs they would like. Tap a job to say so yourself, or to ask a partner to take it.', 'Dives 8, 12, 21, 23 and 27 have no job cards. One rule must hold until the last trick.', 'Some dives add limits. Examples: no holding two more 9s than another diver, or never leading Coral. Each dive shows its rule when it starts.', 'Clock dives (14, 15, 16, 26): beat the clock, or skip it and use the other rule shown. Turn the clock on in setup.']));
   sec('Two divers and the drone', h('p', 'With two divers, a drone joins as a third player. Its 14 cards lie in two rows: 7 face up, 7 face down. The Captain takes its jobs and plays its face-up cards. A face-down card turns up after the card on top is played.'));
+  sec('What is ours', h('p', 'The rules, the 40 cards, the 96 jobs and the 32 dives follow the published game. Ours: the names, texts and pictures, the story, and the Descent with its bosses. Computer partners talk in a few set phrases. One dive number, dive 3, differs between our two sources: we use 3, one source says 4.'));
   sec('On your phone', ul(['Tap a card to lift it. Tap again, or press Play, to play it. Dim cards are blocked. Tap a diver or job for details.', 'The bottom panel says what to do now. The Hint button suggests a card and why.', 'Hot-seat: a screen hides hands between turns. Online: you see only your own cards. There is no chat, only signals and emotes.']));
   return root;
 }
@@ -31,8 +32,8 @@ function buildRef() {
     const l = h('div.jlist'); TASKS.forEach(t => l.append(h('div.jr', h('span.nn', t.id + 1), h('span', { style: 'flex:1' }, t.t + (t.cap ? '' : ' (not for the Captain)')), h('span.dd', t.d.join(' / '))))); root.append(l);
   } else if (tab === 'dives') {
     const p = Prog.load(); const l = h('div.jlist');
-    D.missions.forEach(m => l.append(h('div.jr', h('span.nn', m.id), h('span', { style: 'flex:1' }, h('b', m.name), ' ', m.sel === 'fixed' ? 'Four fixed jobs.' : 'Difficulty ' + (m.timer && m.timer.altD ? m.d + ' (' + m.timer.altD + ' without the clock)' : m.d) + (m.guess ? '*' : '') + '.', m.rule ? h('div.sm', m.rule) : null), h('span.dd', p.done[m.id] ? p.done[m.id] + ' att.' : ''))));
-    root.append(l, h('p.sm', '* This difficulty number is unconfirmed.'), h('p.sm', D.deep.note));
+    D.missions.forEach(m => l.append(h('div.jr', h('span.nn', m.id), h('span', { style: 'flex:1' }, h('b', m.name), ' ', D.sizeText(m) + (m.timer && m.timer.altD ? ' (' + m.timer.altD + ' without the clock)' : '') + '.', m.rule ? h('div.sm', m.rule) : null), h('span.dd', p.done[m.id] ? p.done[m.id] + ' att.' : ''))));
+    root.append(l, h('p.sm', D.deep.note));
   } else {
     root.append(h('div.rcard', h('span', { style: 'width:56px;display:block', html: KIT.pingSVG({ size: 56 }) }), h('div.rt', h('b', 'Signal token (one per diver)'), h('div', 'Placed on a shown card. Top is highest, middle is only, bottom is lowest. Green is ready, red is spent.'))));
     root.append(h('div.rcard', h('span', { style: 'width:56px;display:block', html: KIT.pingSVG({ size: 56, spent: true }) }), h('div.rt', h('b', 'Spent signal'), h('div', 'Red after use. In murky water it sits beside the card.'))));
@@ -87,7 +88,7 @@ function firstTime() { try { return !Object.keys(Prog.load().done || {}).length 
 function logoSVG() { return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#0e2146" stroke="#ffd873" stroke-width="1.4"/><circle cx="13" cy="9" r="4.4" fill="#ffe9a6" stroke="#0b1f3a" stroke-width="1"/><path d="M13 13.4C13 16 10 16 8 19" fill="none" stroke="#ffd873" stroke-width="1.6" stroke-linecap="round"/></svg>'; }
 function missionLine(o) {
   const kind = o.kind || 'log';
-  if (kind === 'log') { const m = D.missions[(o.mission | 0) - 1] || D.missions[0]; return 'Dive ' + m.id + ': ' + m.name + (m.sel === 'fixed' ? '' : ' · difficulty ' + m.d); }
+  if (kind === 'log') { const m = D.missions[(o.mission | 0) - 1] || D.missions[0]; return 'Dive ' + m.id + ': ' + m.name + (m.sel === 'fixed' ? '' : ' · ' + D.sizeText(m).toLowerCase()); }
   if (kind === 'free') return 'Free dive · difficulty ' + o.d;
   if (kind === 'job') return 'Job practice · ' + TASKS[Math.max(0, Math.min(95, (o.job | 0) - 1))].s;
   return 'Deep dive · difficulty ' + o.deep;
@@ -148,7 +149,7 @@ function diveCfg(o) {
   if (kind === 'log') {
     const cur = Math.min(32, o.mission | 0 || p.cur || 1);
     out.push(h('p.ssub', missionLine(Object.assign({}, o, { mission: cur }))));
-    const g = h('div.lgrid'); D.missions.forEach(m => { const dn = p.done[m.id], lock = m.id > Math.max(p.cur, 1) + 0 && false; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', m.id + '. ' + m.name), h('span', (m.sel === 'fixed' ? 'Fixed jobs' : 'Difficulty ' + m.d) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? 'timed' : ({ murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' }[m.cmt] || m.cmt)) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[m.id] ? h('span.at', p.tries[m.id] + ' failed') : null))); });
+    const g = h('div.lgrid'); D.missions.forEach(m => { const dn = p.done[m.id], lock = m.id > Math.max(p.cur, 1) + 0 && false; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', m.id + '. ' + m.name), h('span', D.sizeText(m) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? 'timed' : ({ murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' }[m.cmt] || m.cmt)) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[m.id] ? h('span.at', p.tries[m.id] + ' failed') : null))); });
     out.push(g);
     if (m32done(p)) out.push(h('p.sm', 'All 32 dives logged. Deep Dive starts at difficulty 18.'));
   } else if (kind === 'free') {
@@ -211,6 +212,8 @@ document.addEventListener('click', ev => {
     case 'ready': UI.preReady = true; render(); schedule(); break;
     case 'nosig': { const m = myMoves().find(x => x.t === 'nosig'); if (m && canAct()) doMove(m); break; }
     case 'pool': openJob(+d.i); break;
+    case 'wish': doMove({ t: 'wish', i: +d.i, w: +d.v }); UI.dlg = null; drawDlg(); break;
+    case 'askjob': { const i = +d.i, s = +d.v, w = LD.AI.answer(G, s, i); G.tasks[i]['asked' + s] = 1; commit(s, { t: 'wish', i, w }); toast(G.players[s].name + (w === 2 ? ': yes, I take that one.' : ': rather not, that is hard for me.')); drawDlg(); break; }
     case 'takejob': { UI.dlg = null; drawDlg(); takeJob(+d.i); schedule(); break; }
     case 'jobback': dlgOk(); break;
     case 'pingc': tapPing(+d.id); break;
