@@ -14,6 +14,10 @@ Things and rules: how many are in with the published number and function. A box 
 | emberclimb | The base game | 41 of 58 | 75 of 131 | 48 | 4 | 21 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
+| final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
+| final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
+| final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
+| final-approach | Rough Air | 0 of 42 | 0 of 23 | 0 | 0 | 63 | 2 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 27 of 31 | 1 | 3 | 0 | 1 | incomplete |
 | kaiten-kitchen | Dipping Bowl promo | 0 of 1 | 0 of 10 | 0 | 0 | 6 | 5 | not started |
 | lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
@@ -21,12 +25,26 @@ Things and rules: how many are in with the published number and function. A box 
 | onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
+| short-fuse | The base game | 82 of 101 | 31 of 41 | 16 | 9 | 0 | 4 | incomplete |
+| short-fuse | Extra job A: marked reds (job 67) | 1 of 2 | 0 of 5 | 0 | 0 | 6 | 0 | incomplete |
+| short-fuse | Three pencil jobs (68-70) | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| short-fuse | Pair job for two (71) | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
+| short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
+| short-fuse | Upright wires and end wires kit | 0 of 19 | 0 of 15 | 0 | 0 | 23 | 11 | not started |
 | stitchwise | The base game | 9 of 16 | 21 of 23 | 3 | 6 | 0 | 0 | incomplete |
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | stitchwise | The small ribbon card (promo) | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
 | stitchwise | The paper rival (solo cards) | 0 of 6 | 0 of 27 | 0 | 0 | 30 | 3 | not started |
 | tidewake | The base game | 4 of 8 | 26 of 31 | 5 | 2 | 0 | 2 | incomplete |
 | tidewake | Deepwater Perils | 4 of 6 | 27 of 37 | 10 | 0 | 1 | 1 | incomplete |
+| twin-thrones | The base game | 10 of 32 | 42 of 48 | 23 | 4 | 1 | 0 | incomplete |
+| twin-thrones | The far-row wonder (small gift card) | 0 of 2 | 0 of 2 | 0 | 0 | 3 | 1 | not started |
+| twin-thrones | The set-aside wonder (small gift card) | 0 of 2 | 0 of 3 | 0 | 0 | 4 | 1 | not started |
+| twin-thrones | The High Gods | 0 of 31 | 0 of 24 | 0 | 0 | 55 | 0 | not started |
+| twin-thrones | Two picture variants of wonders (small gift cards) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
+| twin-thrones | The Assembly | 0 of 40 | 0 of 29 | 0 | 0 | 68 | 1 | not started |
+| twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 
 ## sunglaze
 
@@ -443,6 +461,221 @@ Things and rules: how many are in with the published number and function. A box 
 | Mixing old and new heroes in one party; use with the crowdfunding extras | combination: not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
 
 
+## final-approach
+
+### The base game (2023, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Control panel | 1 | 1 | in: test: rules-test.js colours / values | BOOK |
+| Pilot dice (blue) | 4 | 4 | in: test: rules-test.js setup | BOOK |
+| Co-pilot dice (orange) | 4 | 4 | in: test: rules-test.js setup | BOOK |
+| Player screens (hidden dice) | 2 | 2 | in: test: rules-test.js hidden information; hidden-test.js | BOOK |
+| Axis disc | 1 | 1 | in: test: rules-test.js axis | BOOK |
+| Aerodynamics markers | 2 | 2 | in: test: rules-test.js engines | BOOK |
+| Brake marker | 1 | 1 | in: test: rules-test.js brakes | BOOK |
+| Switches (3 gear, 4 flaps, 3 brakes) | 10 | 10 | in: test: rules-test.js landing gear / flaps / brakes | BOOK |
+| Coffee tokens | 3 | 3 | in: test: rules-test.js concentration | BOOK |
+| Reroll tokens (2 basic + 1 module) | 3 | 3 | in: test: rules-test.js reroll: mastery (3 in total) | LIST |
+| Plane tokens | 12 | 12 | in: test: rules-test.js traffic: no plane left | BOOK |
+| Traffic die | 1 | 1 | in: test: rules-test.js traffic: dice results | LIST |
+| Altitude track, two sides | 1 | 1 | in: test: rules-test.js altitude | LIST |
+| Approach strips (double-sided; 11 airports, 21 flight sides used here) | 11 | 11 | part: space-by-space planes, traffic icons and tabs come from a second-hand digital copy, never compared with the printed strips; tests check totals and shape only | LIST |
+| Flight booklets (rules pages) | 2 | 1 | ours: replaced by in-game help cards, coach and tutorial in our own words | BOOK |
+| Record of flights landed (tick on the scenario) | 1 | 1 | part: tick in the flight picker (ui3.js / ui5.js); no test | BOOK |
+| Module: fuel track and marker (start 20) | 1 | 1 | in: test: rules-test.js fuel watch | BOOK |
+| Module: fuel leak (uses the fuel track, space blocked) | 1 | 1 | in: test: rules-test.js fuel leak | BOOK |
+| Module: tail wind dial and marker | 1 | 1 | in: test: rules-test.js wind (3 tests) | BOOK |
+| Module: trainee board | 1 | 1 | in: test: rules-test.js trainee | BOOK |
+| Trainee tokens (values 1 to 6) | 6 | 6 | in: test: rules-test.js trainee: six tokens | LIST |
+| Module: icy-runway brake board (columns 2,3,4,5) | 1 | 1 | in: test: rules-test.js icy runway (3 tests) | BOOK |
+| Module: real-time timer, 60 s (no component) | 1 | 1 | in: test: rules-test.js against the clock | BOOK |
+| Approach effect: traffic die icons | 1 | 1 | in: test: rules-test.js traffic | BOOK |
+| Approach effect: corridor turns | 1 | 1 | in: test: rules-test.js tabs | BOOK |
+| Ability card: Second Look (first player rerolls one die each round) | 1 | 1 | in: test: rules-test.js second look | BOOK |
+| Ability card: Flip Side (once per game, turn a die over) | 1 | 1 | in: test: rules-test.js flip side | BOOK |
+| Ability card: Twin Thrust (equal engine dice give a reroll) | 1 | 1 | in: test: rules-test.js twin thrust / steady hands | BOOK |
+| Ability card: Steady Hands (equal axis dice give a coffee) | 1 | 1 | in: test: rules-test.js twin thrust / steady hands | BOOK |
+| Ability card: Cross-Check (gear + flaps die: roll traffic die as extra die) | 1 | 1 | in: test: rules-test.js cross-check | BOOK |
+| Ability card: Hand-Over (swap one die each, once a round) | 1 | 1 | in: test: rules-test.js hand-over | BOOK |
+| Flight g1 Port Alder (green): modules none; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight g2 Foxmere (green): modules none; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight g3 Seabright (green): modules none; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight g4 Lake Orrin (green): modules fuel; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight g5 Grand Crossing (green): modules trainee; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight g6 Castlemoor (green): modules fuel; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight y1 Foxmere (yellow): modules trainee; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight y2 Bowlrock (yellow): modules fuel; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight y3 Palmreach (yellow): modules wind; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight y4 Frostmere (yellow): modules ice; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight y5 Castlemoor (yellow): modules leak; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight y6 Twin Spires (yellow): modules fuel; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight y7 Grand Crossing (yellow): modules leak; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight r1 Cloudspire (red): modules fuel + real time; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight r2 Seabright (red): modules trainee; ability cards 1 | 1 | 1 | part: flight card shows trainee + 1 ability only; our data.js also gives it the fuel module (remove "kero" from r2) | BOOK |
+| Flight r3 Palmreach (red): modules wind + leak; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight r4 Lake Orrin (red): modules leak + ice; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight r5 Bowlrock (red): modules fuel + wind; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight b1 Frostmere (black): modules wind + ice; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight b2 Twin Spires (black): modules fuel + real time; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+| Flight b3 Cloudspire (black): modules fuel + real time; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: axis level, switches unset, blue marker 4/5, orange 8/9, brake left of 2, altitude 6000, traffic planes placed per space |  | in | rules-test.js: setup: starter airport numbers |
+| Two players, Pilot blue, Co-pilot orange, win or lose together |  | in | rules-test.js: setup / colours |
+| Before each round talk strategy, never dice values; silent after rolling |  | ours: talk is a list of preset phrases (online and computer play) | rules-test.js: briefing: preset phrases |
+| Both roll 4 dice behind screens |  | in | rules-test.js: setup: dice are rolled only when both crew are ready |
+| Reroll token on the altitude row goes to supply; spend any time, each player rerolls any unplaced dice once |  | in | rules-test.js: reroll (4 tests) |
+| Alternate one die at a time; first player given by the altitude row |  | in | rules-test.js: turns |
+| Colour and number limits of each space; one die per space |  | in | rules-test.js: colours / values / refusals |
+| Axis and engines mandatory every round, else loss |  | in | rules-test.js: axis: both axis and both engine dice |
+| Axis turns by the difference toward the higher die, never resets |  | in | rules-test.js: axis (2 tests) |
+| Axis reaching the X (3) is a spin: loss |  | in | rules-test.js: axis: a total tilt of 3 |
+| Engines: below blue 0, between 1, above orange 2 spaces |  | in | rules-test.js: engines: 0 / 1 / 2 spaces |
+| Leaving a space with planes is a collision (arriving is not) |  | in | rules-test.js: approach: leaving a space |
+| Advancing past the airport is an overshoot |  | in | rules-test.js: approach: moving past the airport |
+| Radio: pilot 1 space, co-pilot 2; die value counts from current space, remove one plane; no plane no effect |  | in | rules-test.js: radio (2 tests) |
+| Landing gear: pilot, 1/2 3/4 5/6 any order; blue marker +1 first time only |  | in | rules-test.js: landing gear |
+| Flaps: co-pilot, 1/2 2/3 4/5 5/6 in order; orange marker +1 |  | in | rules-test.js: flaps |
+| Concentration: any die, gain coffee, maximum 3 |  | in | rules-test.js: concentration |
+| Coffee: +1 or -1 per token, stays 1..6, either player, tokens carry over |  | in | rules-test.js: coffee (2 tests) |
+| Brakes: pilot, exactly 2 then 4 then 6; marker moves; matter only in last round |  | in | rules-test.js: brakes |
+| End of round: altitude down one, dice back, 7 rounds |  | in | rules-test.js: altitude / end of round |
+| Airport reached early: holding pattern, engines must advance 0 |  | in | rules-test.js: approach: overshoot; reaching it early |
+| Last altitude row without being at the airport: crash |  | in | rules-test.js: end of round: crash short |
+| Last round: engine total compared with brakes when the second engine die lands; brakes at least 2 |  | in: we accept speed equal to the last brake number (marker stands past it) | rules-test.js: final round (3 tests) |
+| Win: no planes on track, all gear and flaps green, axis level, speed below brake marker |  | in | rules-test.js: landing: all of A/B/C/D |
+| Choose a flight; use its strip, its modules, and the given number of ability cards chosen freely |  | in | rules-test.js: ability cards in newGame; data |
+| Traffic die: roll once per icon on the current space at round start; plane placed that many spaces ahead (own = 1), clamped to the airport; no roll for spaces flown through; none if supply empty |  | in | rules-test.js: traffic (2 tests) |
+| Turns: leaving a marked space needs the axis in a shown position (both spaces of a double step); not checked at 0 |  | in | rules-test.js: tabs (2 tests) |
+| Fuel: start 20, a die on the space burns its value, unused round burns 6, running out loses (also in last round) |  | in | rules-test.js: fuel watch |
+| Fuel leak: no fuel space; burn engine difference + 1 |  | in | rules-test.js: fuel leak |
+| Wind: modifier added to engine total every round; after the axis step the marker turns as far as the axis is off level |  | in: printed ring values and start not compared with the component | rules-test.js: wind (3 tests) |
+| Trainee: die of own colour, value different from next token; token placed like a die (not on concentration, no coffee); all six before the end |  | in | rules-test.js: trainee (3 tests) |
+| Icy runway: both spaces of the next column with that number in one round; lone die lost; marker past 5 needed; speed below marker |  | in | rules-test.js: icy runway (3 tests) |
+| Real time: 60 s from rolling; unplaced dice ignored; missing axis/engine loses |  | in: our timer pauses on hand-over screens and computer turns | rules-test.js: against the clock |
+| Ability Second Look, Flip Side, Twin Thrust, Steady Hands, Cross-Check, Hand-Over effects |  | in | rules-test.js: six ability tests |
+| A die with no legal space (books silent) |  | ours: our ruling: thrown away as the turn | rules-test.js: no legal place |
+| Player count: exactly 2; no solo mode in the box |  | ours: we add a computer crew mate (easy, normal, hard), pass-the-device and online play | logic-test.js |
+
+### Postcard airports (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Printable promo airport strips (double-sided) | 7 | 0 | missing | PHOTO |
+| Flight x1 P1 (yellow): ice; ability cards 2 | 1 | 0 | missing | PHOTO |
+| Flight x1 P1 (black): fuel + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x1 P2 (yellow): leak; ability cards 2 | 1 | 0 | missing | PHOTO |
+| Flight x1 P2 (black): real time + leak; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x1 P3 (yellow): wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Flight x1 P3 (red): fuel + wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Flight x1 P4 (red): head wind + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x1 P4 (black): head wind + ice + fuel + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Flight x1 P5 (yellow): ice; engines unusable; ability cards 2 | 1 | 0 | missing | PHOTO |
+| Flight x1 P5 (black): ice; engines unusable; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x1 P6 (green): leak; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Flight x1 P6 (red): fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x1 P7 (yellow): wind; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Flight x1 P7 (red): wind, start at 5000; ability cards 2 | 1 | 0 | missing | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base flight uses a strip from the box | adds: adds 7 airport strips and 14 flights built from base modules | missing |  |
+| Wind is a tail wind | replaces: head wind: the wind ring is set up upside down (P4) | missing |  |
+| Start at 6000 ft with a reroll token | exception: P7 red starts at 5000 ft, so no starting reroll and one round less | missing |  |
+| Engines are mandatory and move the plane | replaces: P5: engine spaces blocked, each player rolls 4 and plays 3, track and altitude each advance 1 at the end of every round, icy-runway brakes used | missing |  |
+
+### Return visits (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Remix flights on box strips | 4 | 0 | missing | PHOTO |
+| Flight x2 Port Alder (red): ice + trainee; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x2 Foxmere (red): no module; 1 extra plane on space 1; start at 5000; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x2 Castlemoor (red): fuel + wind; extra plane on spaces 1 and 2; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x2 Grand Crossing (black): fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| A flight fixes strip, altitude side, modules and ability count | adds: box strips are reused with other modules and altitude side | missing |  |
+| Planes are only those printed on the strip | adds: set-up may add planes to named spaces | missing |  |
+| Altitude starts at 6000 | exception: one flight starts at 5000 (no starting reroll) | missing |  |
+
+### Rough Air (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Approach strips (double-sided) | 10 | 0 | missing | BOOK |
+| Altitude tracks A to D (2 double-sided strips) | 2 | 0 | missing | BOOK |
+| Alarm board | 1 | 0 | missing | BOOK |
+| Alarm token: flaps (reset with a blue 4) | 1 | 0 | missing | PHOTO |
+| Alarm token: co-pilot radio (reset with a blue 6) | 1 | 0 | missing | PHOTO |
+| Alarm token: concentration (reset with a 1, either colour) | 1 | 0 | missing | PHOTO |
+| Alarm token: landing gear (reset with an orange 3) | 1 | 0 | missing | PHOTO |
+| Alarm token: brakes (orange die; number hidden in the picture) | 1 | 0 | missing | PHOTO |
+| Alarm token: pilot radio (reset with an orange 5) | 1 | 0 | missing | PHOTO |
+| Penguin tokens (stand in for planes) | 6 | 0 | missing | BOOK |
+| Spare switches | 2 | 0 | missing | BOOK |
+| New special ability cards | 0 | 0 | missing: none in this box; the base six are reused | BOOK |
+| Module: alarms | 1 | 0 | missing | PHOTO |
+| Module: turbulence | 1 | 0 | missing | PHOTO |
+| Module: bad visibility | 1 | 0 | missing | PHOTO |
+| Module: turbulence + bad visibility together | 1 | 0 | missing | PHOTO |
+| Module: total trust | 1 | 0 | missing | PHOTO |
+| Module: engines out (glide) | 1 | 0 | missing | PHOTO |
+| Module: landing gear stuck | 1 | 0 | missing | PHOTO |
+| Module: head wind | 1 | 0 | missing | PHOTO |
+| Module: penguins on the strip | 1 | 0 | missing | PHOTO |
+| Module: start at 5000 ft | 1 | 0 | missing | PHOTO |
+| Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q2 (green): alarms; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q3 (green): altitude track A; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q8 (yellow): track A + leak; ability cards 2 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q2 (red): track C + alarms; ability cards 2 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q8 (red): track C + leak + real time; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q3 (red): track C + wind; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q4 (black): alarms; ability cards 2 | 1 | 0 | missing | PHOTO |
+| Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base panel only | adds: set-up with alarms: alarm board beside the panel, the 6 tokens shuffled face down | missing |  |
+| Every action space is usable | exception: alarm symbol on the current space at round start: flip one token; that action is off until reset; a die put on it does nothing | missing |  |
+| A die goes on a panel space | adds: a die of the right colour and number on an open alarm token removes token and die for the round; the action works again | missing |  |
+| No token left to flip | exception: nothing happens | missing |  |
+| Landing conditions | exception: active alarms do not stop a landing | missing |  |
+| Concentration makes coffee | exception: with the concentration alarm no new coffee; held coffee still usable | missing |  |
+| Strategy talk before every round | removes: total trust: if its symbol is on the current space at round end, the next round has no talk, just roll | missing |  |
+| Standard altitude track | replaces: track A, B, C or D replaces it; its symbols switch turbulence or bad visibility on for that round | missing |  |
+| Dice stay as rolled | adds: turbulence: after every die placed on an action, reroll all your remaining dice | missing |  |
+| All 4 dice are rolled at once | replaces: bad visibility: roll only 2, keep 2 aside; after each of your next two placements roll one aside die into your hand, the other keeps its value; never more than 2 to choose from | missing |  |
+| Turbulence and bad visibility separately | combination: both in one round: the 2-dice rule, and each time a new die comes in, roll both held dice | missing |  |
+| Start at 6000 with a reroll token | removes: start at 5000: no starting reroll, one round less | missing |  |
+| Axis and engines are both mandatory | removes: engines out: two face-down tokens block the engine spaces; engines no longer mandatory | missing |  |
+| All 4 dice are placed | exception: engines out: roll 4, place only 3 | missing |  |
+| The engine total moves the plane | replaces: engines out: approach and altitude tracks each advance 1 at the end of every round | missing |  |
+| Normal brakes | replaces: engines out flights use the icy-runway brake board as an emergency brake | missing |  |
+| Gear is deployed to land | removes: stuck gear: 3 face-down tokens block the gear spaces, blue marker stays at 5, gear is not a landing condition, brakes used as normal | missing |  |
+| All alarm tokens are in play | combination: stuck gear: only the two blue-die tokens and the concentration token; other 3 out | missing |  |
+| Tail wind | replaces: head wind: wind module turned the other way, arrows down | missing |  |
+| Planes on the approach strip | replaces: one airport uses penguin tokens instead of plane tokens (same rules) | missing |  |
+| The box flights | adds: 20 new flights on 10 new airports: green 3, yellow 6, red 6, black 5 | missing |  |
+| Rounds with symbols on altitude tracks A to D, and their reroll rows | replaces: which rounds carry turbulence / bad visibility | not public: searched: expansion rules PDF, publisher product page, web search |  |
+| Approach strip contents of the 10 new airports | adds: planes, traffic icons, turns, alarm and total trust symbols | not public: searched: expansion rules PDF, publisher product page, web search |  |
+
+
 ## kaiten-kitchen
 
 ### The base game (2013, always): incomplete
@@ -811,6 +1044,284 @@ Things and rules: how many are in with the published number and function. A box 
 | Combination with the alternate patron art | combination: no rule change | missing: art only, no rule; our patrons have their own art |  |
 
 
+## short-fuse
+
+### The base game (2024, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Blue wires (values 1-12, four each) | 48 | 48 | in: test logic-test.js R1 | BOOK |
+| Red wires (1.5 to 11.5) | 11 | 11 | in: test logic-test.js R1 R2 | BOOK |
+| Yellow wires (1.1 to 11.1) | 11 | 11 | in: test logic-test.js R1 R2 | BOOK |
+| Board | 1 | 1 | in: test logic-test.js R23 (dial on it) | BOOK |
+| Detonator dial | 1 | 1 | in: test logic-test.js R23 R66 | BOOK |
+| Wire stands | 5 | 5 | in: test logic-test.js R11 | BOOK |
+| Info tokens (2 per value 1-12, 2 yellow) | 26 | 26 | in: test logic-test.js R4 | BOOK |
+| Validation tokens | 12 | 12 | in: test logic-test.js R59 R61 | BOOK |
+| Markers (4 yellow, 3 red, blank side and question side) | 7 | 7 | in: test logic-test.js R15 R16 | BOOK |
+| Equal tag | 1 | 1 | in: test logic-test.js R75 R76 | BOOK |
+| Not-equal tag | 1 | 1 | in: test logic-test.js R73 R76 | BOOK |
+| Equipment cards, base values 1-12 | 12 | 12 | in: test logic-test.js R5 R73-R98 | BOOK |
+| Equipment: extra card opened by a yellow pair | 1 | 1 | in: test logic-test.js R99 R100 | PHOTO |
+| Equipment: double-number cards (2, 3, 9, 10, 11) | 5 | 5 | in: test logic-test.js R101-R107 | PHOTO |
+| Character cards in the open box (captain + 4) | 5 | 5 | in: test logic-test.js R6 | BOOK |
+| Character cards from a sealed box (other personal tools) | 4 | 4 | in: test logic-test.js R124-R128 | PHOTO |
+| Constraint cards A-L | 12 | 12 | in: test logic-test.js R129-R140 | PHOTO |
+| Challenge cards 1-10 | 10 | 10 | in: test logic-test.js R142-R157 | PHOTO |
+| Number cards 1-12 | 12 | 12 | in: test game/rules-test.js 9, 15, 26, 47 | PHOTO |
+| Order card (two sides: need 2 / need 4) | 1 | 1 | in: test game/rules-test.js 9 and 16 | PHOTO |
+| Robot standee | 1 | 1 | in: test game/rules-test.js 43, 53, 59 | PHOTO |
+| Hero standee (last job) | 1 | 1 | in: test game/rules-test.js 66 | BOOK |
+| Two-floor bunker card | 1 | 1 | in: test game/rules-test.js 66 | PHOTO |
+| Unsorted-wire X tokens | not public | as needed | not public: count not printed; searched rule book and card scans. Behaviour built (test game/rules-test.js 20, 35) | PHOTO |
+| Even/odd tokens | not public | as needed | not public: count not printed; same search. Behaviour built (test game/rules-test.js 21) | PHOTO |
+| x1/x2/x3 count tokens | not public | as needed | not public: count not printed; same search. Behaviour built (test game/rules-test.js 24) | PHOTO |
+| Oxygen tokens | not public | as needed | not public: count not printed; job cards imply at least 30. Behaviour built (test game/rules-test.js 44, 49, 63) | PHOTO |
+| Mission cards in the open box (1-8) | 8 | 8 | in: test logic-test.js R7; per job rows below | BOOK |
+| Mission cards in sealed boxes (9-66) | 58 | 58 | in: test game/rules-test.js job scenarios (all but 25); per job rows below | PHOTO |
+| Sealed surprise boxes | 5 | 0 | ours: no boxes to open: cards and tools arrive by job number (9, 31, 55) | BOOK |
+| Rule stickers (spots A, B, C in the rule book) | 3 | 3 | part: all three effects built; B and A tested (R100, R124); no test that double cards stay out before job 55 | PHOTO |
+| Resealable bags | 8 | 0 | ours: storage only, nothing to simulate | BOOK |
+| Rule book | 1 | 1 | ours: our own rules pages (game/rules.js), own words | BOOK |
+| Audio tracks of the sound jobs (19, 30, 42, 54, 66) | 5 | 0 | ours: our own timed text prompts, taken from a machine transcription of moderate accuracy | PHOTO |
+| Job 1: Boot Camp I | 1 | 1 | in: test logic-test.js R12 | PHOTO |
+| Job 2: Boot Camp II | 1 | 1 | in: test logic-test.js R13 | PHOTO |
+| Job 3: Boot Camp III | 1 | 1 | in: test logic-test.js R14 | PHOTO |
+| Job 4: Field Day One | 1 | 1 | in: test logic-test.js R15 | PHOTO |
+| Job 5: Field Day Two | 1 | 1 | part: no test of its wire mix (R7 only starts it at 2-5 players) | PHOTO |
+| Job 6: Field Day Three | 1 | 1 | part: no test of its wire mix (R7 only starts it at 2-5 players) | PHOTO |
+| Job 7: Last Lesson | 1 | 1 | part: no test of its wire mix (R7 only starts it at 2-5 players) | PHOTO |
+| Job 8: Graduation | 1 | 1 | in: test logic-test.js R16 | PHOTO |
+| Job 9: Pecking Order | 1 | 1 | in: test game/rules-test.js job 9 | PHOTO |
+| Job 10: No Coffee Today | 1 | 1 | in: test game/rules-test.js job 10; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 11: Colourblind | 1 | 1 | in: test game/rules-test.js job 11 | PHOTO |
+| Job 12: Paperwork | 1 | 1 | in: test game/rules-test.js job 12 | PHOTO |
+| Job 13: Triple Trouble | 1 | 1 | in: test game/rules-test.js job 13; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 14: The Rookie | 1 | 1 | in: test game/rules-test.js job 14; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 15: Garbled Orders | 1 | 1 | in: test game/rules-test.js job 15; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 16: Same Again | 1 | 1 | in: test game/rules-test.js job 16 | PHOTO |
+| Job 17: Fibber | 1 | 1 | in: test game/rules-test.js job 17 | PHOTO |
+| Job 18: Searchlight | 1 | 1 | in: test game/rules-test.js job 18; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 19: Cave Lair | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription | PHOTO |
+| Job 20: Odd One Out | 1 | 1 | in: test game/rules-test.js job 20 | PHOTO |
+| Job 21: Even Stevens | 1 | 1 | in: test game/rules-test.js job 21; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 22: Ruled Out | 1 | 1 | in: test game/rules-test.js job 22 | PHOTO |
+| Job 23: Small Town | 1 | 1 | in: test game/rules-test.js job 23; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 24: Head Count | 1 | 1 | in: test game/rules-test.js job 24; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 25: Big Ears | 1 | 1 | part: no test; the "no numbers out loud" rule has nothing to enforce on screen | PHOTO |
+| Job 26: Dwindling Options | 1 | 1 | in: test game/rules-test.js job 26; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 27: Putty | 1 | 1 | in: test game/rules-test.js job 27 | PHOTO |
+| Job 28: Butterfingers | 1 | 1 | in: test game/rules-test.js job 28 | PHOTO |
+| Job 29: Read My Mind | 1 | 1 | in: test game/rules-test.js job 29 | PHOTO |
+| Job 30: No Brakes | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription | PHOTO |
+| Job 31: Handicap | 1 | 1 | in: test game/rules-test.js job 31 | PHOTO |
+| Job 32: Clown Tricks | 1 | 1 | in: test game/rules-test.js job 32 | PHOTO |
+| Job 33: High Roller | 1 | 1 | in: test game/rules-test.js job 33 | PHOTO |
+| Job 34: Mole Hunt | 1 | 1 | in: test game/rules-test.js job 34 | PHOTO |
+| Job 35: Hard-Wired | 1 | 1 | in: test game/rules-test.js job 35 | PHOTO |
+| Job 36: Beach Panic | 1 | 1 | in: test game/rules-test.js job 36 | PHOTO |
+| Job 37: Moving Goalposts | 1 | 1 | in: test game/rules-test.js job 37 | PHOTO |
+| Job 38: Blind Spot | 1 | 1 | in: test game/rules-test.js job 38; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 39: The Noble Four | 1 | 1 | in: test game/rules-test.js job 39; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 40: Tower Block | 1 | 1 | in: test game/rules-test.js job 40 | PHOTO |
+| Job 41: Snare Tango | 1 | 1 | in: test game/rules-test.js job 41; 41 also fuse start; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 42: Big Top | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription | PHOTO |
+| Job 43: Robo-Pal | 1 | 1 | in: test game/rules-test.js job 43; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 44: Deep Dive | 1 | 1 | in: test game/rules-test.js job 44; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 45: Volunteers | 1 | 1 | in: test game/rules-test.js job 45; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 46: Lucky Sevens | 1 | 1 | in: test game/rules-test.js job 46; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 47: Mental Math | 1 | 1 | in: test game/rules-test.js job 47; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 48: Yellow Trio | 1 | 1 | in: test game/rules-test.js job 48; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 49: Bottle Post | 1 | 1 | in: test game/rules-test.js job 49; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 50: Lights Out | 1 | 1 | in: test game/rules-test.js job 50 | PHOTO |
+| Job 51: Yes, Boss! | 1 | 1 | in: test game/rules-test.js job 51 | PHOTO |
+| Job 52: Two-Faced | 1 | 1 | in: test game/rules-test.js job 52; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 53: Robo-Rogue | 1 | 1 | in: test game/rules-test.js job 53; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 54: Red Tide | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription; music-only stretches unknown | PHOTO |
+| Job 55: Dare Board | 1 | 1 | in: test game/rules-test.js job 55 | PHOTO |
+| Job 56: Haywire | 1 | 1 | in: test game/rules-test.js job 56; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 57: Self-Destruct | 1 | 1 | in: test game/rules-test.js job 57; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 58: Probe Party | 1 | 1 | in: test game/rules-test.js job 58 | PHOTO |
+| Job 59: Robot Guide | 1 | 1 | in: test game/rules-test.js job 59; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 60: Dare Board Again | 1 | 1 | in: test game/rules-test.js job 60 | PHOTO |
+| Job 61: Pass It On | 1 | 1 | in: test game/rules-test.js job 61; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 62: Meteor Run | 1 | 1 | in: test game/rules-test.js job 62 | PHOTO |
+| Job 63: Unsinkable | 1 | 1 | in: test game/rules-test.js job 63 | PHOTO |
+| Job 64: Double Haywire | 1 | 1 | in: test game/rules-test.js job 64; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 65: Hot Potato | 1 | 1 | in: test game/rules-test.js job 65; holds our reading of a point the card leaves open (missions.json gaps) | PHOTO |
+| Job 66: Bunker Showdown | 1 | 1 | part: timed text prompts in place of the sound track; timing from machine transcription | PHOTO |
+| Per-job two-player wire mixes and removed equipment | not public | built | part: built from the card scans (MISSION_SETUP); no test compares every job with the card | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Players 2 to 5 |  | in | logic-test.js R7 |
+| Stands: 2 players take two each; 3 players: captain two, others one; 4-5 one each |  | in | logic-test.js R8 R9 R10 |
+| Two stands count as one hand (cuts, opening token) |  | in | logic-test.js R20 R55 |
+| Training jobs 1-3 use only low blue values and limited red/yellow ranges |  | in | logic-test.js R12 R13 R14 |
+| Red/yellow "exactly N": values shown with markers |  | in | logic-test.js R15 |
+| Red/yellow "N of M": candidates marked with ?, rest set aside unseen |  | in | logic-test.js R16 |
+| Deal as evenly as possible, each stand sorted ascending; decimals only sort |  | in | logic-test.js R17 R19 |
+| Who gets the extra wires of an uneven deal |  | ours: book does not say; ours: turn order from the captain | logic-test.js R18 |
+| One equipment card per player (none in jobs 1-2) |  | in | logic-test.js R21 R22 |
+| Dial starts according to the player count |  | in | logic-test.js R23 |
+| Captain takes the captain card, the others choose a character |  | in | logic-test.js R24 |
+| Opening info: captain first, clockwise, one token on an own blue wire, never yellow |  | in | logic-test.js R25 R26 |
+| Captain role passes left before each new job or retry |  | in | logic-test.js R27 |
+| One action per turn, clockwise |  | in | logic-test.js R28 R29 |
+| A player with no wires is skipped |  | in | logic-test.js R30 |
+| Dual cut: name a value you hold, point at one teammate wire |  | in | logic-test.js R35 R37 R38 |
+| Dual cut success: both wires cut, stay in place; actor picks which own wire |  | in | logic-test.js R39 R40 R41 |
+| Dual cut miss: dial advances, true token placed; own wire stays secret |  | in | logic-test.js R42 R45 |
+| Pointing at a red wire in a dual cut: bomb explodes |  | in | logic-test.js R36 R44 |
+| A wrong guess on purpose is allowed |  | in | logic-test.js R46 |
+| Naming a value you do not hold (official answer: house penalty) |  | ours: we forbid the call | logic-test.js R35 |
+| Info tokens run short (official answer) |  | part: engine takes tokens from a supply; no test of the empty-supply case |  |
+| Solo cut only if you hold all remaining copies: 4, or the last 2; never 3 |  | in | logic-test.js R51 R52 R53 R54 |
+| Reveal own red wires when nothing else is left |  | in: made automatic at turn start | logic-test.js R31 R32 R33 |
+| Yellow: cut like blue under one shared value; miss shows yellow token |  | in | logic-test.js R43 R47 R48 R56 |
+| Validation token when all four of a value are cut |  | in | logic-test.js R59 R60 R61 |
+| Win: all stands empty |  | in | logic-test.js R62 R34 |
+| Lose: red cut or dial reaches the end; N-1 misses survived |  | in | logic-test.js R49 R63 R64 R65 |
+| Equipment unlocks on the first two cut wires of its value; once per job |  | in | logic-test.js R67 R68 R69 |
+| Equipment usable by anyone at any time unless the card says otherwise; several in a row |  | in | logic-test.js R70 R71 R72 |
+| Value-probe card (two values) combines with two-, three-wire or whole-stand probe |  | part: two-wire pairing tested; no test with the three-wire or whole-stand probe | logic-test.js R108 |
+| Character tool once per job; recharge card can restore |  | in | logic-test.js R122 R88 R114 |
+| Two-wire probe: either wire may match; holder picks if both do |  | in | logic-test.js R115 R116 |
+| Two-wire probe miss: one token on one of the two |  | in | logic-test.js R117 |
+| Two-wire probe with one red is safe; two reds explode; never yellow |  | in | logic-test.js R118 R119 R120 R121 |
+| Red handling and miss token for three-wire and whole-stand probes |  | part: our extension of the two-wire ruling | logic-test.js R111 R112 |
+| No talking about hands, memory or guesses; tactics and reminders allowed |  | part: no test; no chat on screen, computer players use only public facts (game/hidden-test.js) |  |
+| Jobs may be played in any order (recommended in order); retry after failure with a new deal |  | part: no test of free job choice | logic-test.js R27 |
+| Open the next sealed box after clearing the last job of the one before |  | ours: no sealed boxes on screen; unlocks follow job numbers |  |
+| Sound jobs can be played with the recording (web code on the card) |  | ours: our own text prompts; see jobs 19, 30, 42, 54, 66 |  |
+| Solo play (not in the rule book) |  | ours: computer teammates fill empty seats; a one-person variant is mentioned by listings only |  |
+
+### Extra job A: marked reds (job 67) (2024, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Job card 67 | 1 | 0 | missing | BOOK |
+| New pieces needed (base pieces only) | 0 | 0 | in: no new pieces; nothing to build. test logic-test.js R1 | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: wires of one job are dealt from one shuffled pool | replaces: All 48 blue, no yellow, and 2 red per stand (8 or 10) dealt face down, exactly two to each stand, before sorting | missing |  |
+| Board markers show which reds are in play | removes: No red markers go on the board | missing |  |
+| Info tokens start in the supply | adds: Each owner lays beside each stand the number tokens matching the whole-number part of the two reds on it (red 2.5 gives a 2) | missing |  |
+| Opening info token per player | exception: Still placed, chosen from the tokens left in the supply | missing |  |
+| A miss or the note card places a token | exception: If no token of that value is left, the value is said aloud and no token is placed | missing |  |
+
+### Three pencil jobs (68-70) (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Job cards 68, 69, 70 | 3 | 0 | missing | BOOK |
+| Tracking sheet for job 68 (13 two-box rows) | 1 | 0 | missing | BOOK |
+| Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups) | 1 | 0 | missing | BOOK |
+| Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links) | 1 | 0 | missing | BOOK |
+| Pencil (players supply) | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 68 set-up: wire mix | adds: 1 red, 4 yellow; a shared grid of 13 rows of two boxes (each blue value twice, two boxes for yellow pairs) | missing |  |
+| 68: a cut has no side effect | adds: After each cut pair, one box of that value must be ticked (cutter chooses which); a four-wire solo ticks both | missing |  |
+| 68: the dial moves only on misses | adds: A completed row forces its printed effect: 6 rows push the dial on one step, 6 pull it back one, 1 row does nothing | missing |  |
+| 68: the dial may not be turned past its start by the rewind card | replaces: Being pushed back past the starting space also loses (as does reaching the end) | missing |  |
+| 69 set-up: wire mix | adds: 1 red, 2 yellow; five rows of five boxes holding each blue pair once or twice and the yellow pair | missing |  |
+| Any value you hold may be cut | exception: 69: only a value that is the left-most unticked box of some row may be cut | missing |  |
+| 69: solo cut | exception: A four-wire solo ticks both boxes even if only one is open; at least one must be open | missing |  |
+| 69: finishing a row | adds: Makes one break cup usable; one cup is usable from the start | missing |  |
+| 69/70: you must act | adds: At the start of your turn you may spend a usable cup to pass and name the next player; with no legal cut and no cup the dial advances 1 | missing |  |
+| 70 set-up | adds: 1 red, 4 yellow; a map of 13 two-box nodes around a start square. After the opening tokens, the first player and the next two each draw one link from the start to a node | missing |  |
+| Any value you hold may be cut | exception: 70: only values written in a node linked to the start (directly or through finished nodes); order inside a node is free | missing |  |
+| 70: finishing a node | adds: The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link | missing |  |
+| 70: solo cut of four | exception: Both boxes of that value must be reachable | missing |  |
+
+### Pair job for two (71) (2025, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Job card 71 | 1 | 0 | missing | BOOK |
+| Heart-shaped position tokens | 2 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 2 to 5 players | replaces: Exactly 2 players (two stands each) | missing |  |
+| Wire mix and deal | replaces: All blue, 1 red, 4 yellow; the yellows are dealt first, one face down to each stand | missing |  |
+| Set-up | adds: Each player puts their token beside one of their own stands | missing |  |
+| Equipment count equals player count | replaces: A real couple takes 1 or 2 cards picked by the digits of their years together (0 or a repeated digit: free choice of the second); others take 1 at random | missing |  |
+| Dual cut may target any teammate wire | exception: Only a wire on the partner stand that carries the partner token; your own matching wire may come from either stand | missing |  |
+| End of turn | adds: You may move your own token to your other stand, without any communication | missing |  |
+| Misses | adds: If you notice you cut on a stand without the token, the dial advances 1 | missing |  |
+
+### Big crowd job (12-30 players, print-and-play) (2025, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Instruction sheets (coordinator) | 1 | 0 | missing | BOOK |
+| Job card (printed once per table plus one) | 4 | 0 | missing | BOOK |
+| Value fuse cards, one per value 1-12 | 12 | 0 | missing | BOOK |
+| Two-value wire cards | 18 | 0 | missing | BOOK |
+| Shared dial with an end mark on both sides | 1 | 0 | missing | BOOK |
+| Small markers per table, one per value (players supply) | 12 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 2 to 5 players at one table | replaces: 12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together | missing |  |
+| Each table has its own dial | replaces: One shared dial starting at a printed start space; every miss at any table advances it | missing |  |
+| Set-up per table | exception: Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn | missing |  |
+| Equipment in play | adds: In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards | missing |  |
+| Card unlock | adds: A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice) | missing |  |
+| Two-value card effect | adds: Any time: move the shared dial one step, either way | missing |  |
+| Fuse card effect | adds: When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker | missing |  |
+| Cutting the second pair of a value | adds: At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1 | missing |  |
+| Difficulty | adds: First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table | missing |  |
+| Lose on red or dial end | replaces: No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on | missing |  |
+| Win/lose | replaces: Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor | missing |  |
+
+### Upright wires and end wires kit (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Replacement upright wire tiles, blue | 48 | 0 | missing | BOOK |
+| Replacement upright wire tiles, red | 11 | 0 | missing | BOOK |
+| Replacement upright wire tiles, yellow | 11 | 0 | missing | BOOK |
+| End wires (one sorts as 0, one as 13) | 2 | 0 | missing | BOOK |
+| Draw bags (red, yellow, black) | 3 | 0 | missing | BOOK |
+| New job cards | 11 | 0 | missing | BOOK |
+| Rule and job booklet | 1 | 0 | missing | BOOK |
+| Score sheet | 1 | 0 | missing: one shop list only | LIST |
+| Kit job 1 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 2 of 11 (end wires must be a player's last cut) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 3 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 4 of 11 (an orphan wire exists; dual or solo cuts allowed) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 5 of 11 (some wires lie over others) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 6 of 11 (holder of both end wires solo cuts them last) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 7 of 11 (columns of wires; both end wires solo cut last) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 8 of 11 (nothing published) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 9 of 11 (an end wire copies a blue value) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 10 of 11 (wires stand or lie down) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 11 of 11 (two towers of wires) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Wires sit in plastic stands | replaces: Tiles stand upright in a row on the table; "stand" means such a row (two rows for a two-stand player) | missing |  |
+| Mission reds/yellows are drawn from the face-down pile | adds: Bags hold the extra wires; they are mixed in the black bag before dealing | missing |  |
+| Sorting uses blue numbers and decimals | adds: End wires sort as 0 (far left) and 13 (far right) | missing |  |
+| Wire values: 1-12, red, yellow | adds: Once play starts both end wires share one value of their own and must be cut together | missing |  |
+| Jobs 1-66 (optional spice, level 1) | combination: End wires may be added; they act like blue, but a miss on one places no token: the holder just says it is an end wire | missing |  |
+| Jobs 1-66 (optional spice, level 2) | combination: As level 1, and naming a wrong value on an end wire explodes, like red | missing |  |
+| Some jobs | exception: Jobs with very special rules do not allow the added end wires (list not public) | missing |  |
+| Multi-wire probes | exception: May search for an end wire. Aimed with another value at only end and red wires: owner says end wire (level 1) or boom (level 2) | missing |  |
+| Note card (4) | exception: May not be used on an end wire | missing |  |
+| Sweep card (8) | exception: Asks only blue 1-12, never end wires | missing |  |
+| Damper card (9) | adds: Also prevents the explosion from a wrong call on an end wire (level 2 or jobs where that explodes) | missing |  |
+| Swap card (2) and hook card (11-11) | combination: Official answers for kit jobs 1, 3 and 4: end wires may be moved by them | missing |  |
+| Upright/lying wires (kit job 10) | exception: Probes only point at standing wires; moved wires keep their posture; vaporiser (10-10) cuts lying ones too | missing |  |
+| Two towers (kit job 11) | exception: Equipment cannot be used on tower wires | missing |  |
+| Order of play | adds: No need to finish jobs 1-66 before the kit jobs | missing |  |
+
+
 ## stitchwise
 
 ### The base game (2014, always): incomplete
@@ -1028,3 +1539,300 @@ Things and rules: how many are in with the published number and function. A box 
 | Cannon against wave or maelstrom | combination: cannons hit leviathans only | part: built; no test |  |
 | Cannon and gate both in hand | combination: either may save a ship | part: no test |  |
 | Solo with cannons and gate | combination: a published solo variant adds both | part: switches can be on in solo; no preset, no test; details not public |  |
+
+
+## twin-thrones
+
+### The base game (2015, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Age I brown cards (raw goods) | 6 | 6 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age I grey cards (made goods) | 2 | 2 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age I blue cards (civic) | 3 | 3 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age I green cards (learning) | 4 | 4 | part: points, symbols, two coin costs tested (R115); goods costs of the other two have no test | LIST |
+| Age I yellow cards (trade) | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age I red cards (war) | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age II brown cards | 3 | 3 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age II grey cards | 2 | 2 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age II blue cards | 5 | 5 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age II green cards: cost, points, symbol, link | 4 | 4 | in | LIST |
+| Age II yellow cards | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age II red cards | 5 | 5 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age III blue cards | 6 | 6 | part: 3 costs tested (R124); 3 blue costs have no test | LIST |
+| Age III green cards: cost, points, symbol | 4 | 4 | in | LIST |
+| Age III yellow cards: coin effect and points | 5 | 5 | part: coin effects tested (R45-49); only 2 of 5 costs tested (R122) | LIST |
+| Age III red cards | 5 | 5 | part: 4 costs tested (R123); one has no test | LIST |
+| Guild cards: coin and point effect | 7 | 7 | in | BOOK |
+| Guild cards: build cost | 7 | 7 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Wonder cards: effect | 12 | 12 | in | BOOK |
+| Wonder cards: build cost | 12 | 12 | part: all 12 match the published list (compared 22 Dec); 6 have no cost assert (archive, barrow, riddle, orchard, merchant road, titan by resources) | LIST |
+| Progress tokens: effects | 10 | 10 | in | BOOK |
+| Military loot tokens (two of 2 coins, two of 5) | 4 | 4 | in | BOOK |
+| Conflict pawn | 1 | 1 | in | BOOK |
+| War board: 19 spaces, scoring zones, token places | 1 | 1 | in | BOOK |
+| Coins (14 of value 1, 10 of 3, 7 of 6 = 31) | 31 | 0 | ours: shown as a number per city, no limited supply of pieces | BOOK |
+| Score pad | 1 | 1 | in | BOOK |
+| Card backs: Age I, II, III and a separate guild back | 4 | 3 | part: guild cards use the Age III back, so a face-down guild cannot be told apart on the table; in the published game it can | BOOK |
+| Rule book | 1 | 1 | part: in-game rules page; no test compares it with the rules | BOOK |
+| Help sheet (symbols and the three layouts) | 1 | 1 | part: card list and rules page; no test | BOOK |
+| Player count: exactly 2 | 2 | 2 | in | BOOK |
+| Play modes: against computer, two on one device, watch | 0 | 3 | ours: the box has only two-player; computer levels are our own | BOOK |
+| Journey (ten stops with own rule changes) and ten practice lessons | 0 | 2 | ours: our own content, not in any box; tests journey-rules-test.js, lessons-test.js | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Board between the players, pawn on the middle space |  | in | logic-test.js R44 |
+| 4 loot tokens laid on their places |  | in | logic-test.js R44 R55 |
+| 10 progress tokens shuffled: 5 face up, rest back in the box |  | in | logic-test.js R43 |
+| Each player takes 7 coins |  | in | logic-test.js R1 |
+| A first player is chosen |  | in: ours is random | logic-test.js R14 R15 |
+| 12 wonders shuffled; 4 shown; first takes 1, second 2, first the last; then 4 more, second player first |  | in | logic-test.js R2 R3 R4 R5 R16 |
+| First game: fixed set of 4 wonders each instead of the draft |  | ours: our first game uses a different fixed split (first.js): mine sky-tomb, stone-riddle, moon-grove, terraced-orchard; published has lighthouse and statue instead of riddle and orchard |  |
+| 3 cards of each Age returned to the box unseen |  | in | logic-test.js R8 |
+| 3 of 7 guilds drawn into the Age III deck |  | in | logic-test.js R9 |
+| Each Age lays 20 cards in its own structure, some face up, some face down |  | in | logic-test.js R10 R11 R12 R13 |
+| Only a card that nothing covers may be taken |  | in | logic-test.js R17 R18 |
+| Newly uncovered face-down cards are turned after the turn |  | in | logic-test.js R19 |
+| On a turn: build the card, discard it for coins, or use it for a wonder |  | in | logic-test.js R20 R24 R26 |
+| Free cards cost nothing; coin costs go to the bank |  | in | logic-test.js R20 R21 R36 R37 |
+| Resources are not used up; own production counts every turn |  | in | logic-test.js R29 |
+| Missing resource costs 2 + the number the rival makes on brown and grey cards; no limit on how many are bought |  | in | logic-test.js R30 R36 |
+| Yellow and wonder production do not raise the price |  | in | logic-test.js R31 |
+| Depot and customs cards fix a price at 1 |  | in | logic-test.js R32 R33 |
+| A card or wonder with a choice gives one unit a turn |  | in | logic-test.js R34 R35 |
+| Linked card: owning the symbol makes it free |  | in | logic-test.js R27 R28 R121 |
+| Discard: 2 coins + 1 per own yellow card |  | in | logic-test.js R23 |
+| The discard pile may be looked through at any time |  | missing: only visible inside the rebuild picker |  |
+| Wonder: pay the wonder cost, the card goes face down under it and has no effect |  | in | logic-test.js R24 |
+| Only 7 wonders in the game; the eighth goes back to the box |  | in | logic-test.js R25 |
+| Extra turn starts after uncovered cards are turned |  | in | logic-test.js R92 |
+| Extra turn earned on the last card of an Age is lost |  | in | logic-test.js R93 |
+| An Age ends when all 20 cards are gone |  | in | logic-test.js R93 R106 |
+| Weaker military chooses who starts; pawn in the middle: who played last |  | in | logic-test.js R103 R104 R105 R106 |
+| Each shield moves the pawn 1 space towards the rival |  | in | logic-test.js R50 R51 |
+| Entering a zone: apply its token once, then it leaves the game |  | in | logic-test.js R52 R53 R55 R56 R57 |
+| Loot takes all coins if the loser has too few |  | in | logic-test.js R54 |
+| Pawn on the rival capital wins at once |  | in | logic-test.js R58 |
+| A pair of equal symbols: take one face-up progress token |  | in | logic-test.js R62 R63 R64 R65 |
+| 6 different symbols of 7 wins at once (the law token counts) |  | in | logic-test.js R66 R67 R68 R69 |
+| Game ends at once on a supremacy, else after Age III |  | in | logic-test.js R107 R112 |
+| Score: war zone 0/2/5/10, cards, wonders, progress, 1 per 3 coins |  | in | logic-test.js R61 R108 R109 |
+| Tie: most blue-card points; still tied: shared |  | in | logic-test.js R110 R111 |
+| Rival coin loss by wonder and loot goes to the bank |  | in | logic-test.js R90 R52 |
+| Trade-cost discounts do not change that the open-trade token gives the money actually paid |  | in | logic-test.js R38 R39 |
+| War token: only red cards built afterwards, not wonders |  | in | logic-test.js R59 R60 |
+| Play-again token does not stack on a wonder that already has it |  | part: engine has one again flag; no test for the double case | logic-test.js R76 |
+| Destroyed cards go to the discard pile |  | in | logic-test.js R87 |
+| Cards returned to the box in set-up are not part of the discard pile |  | part: engine keeps them outside the discard list; no test |  |
+| Rebuild wonder: any card in the discard pile, built free |  | in | logic-test.js R83 R84 |
+| Library wonder: 3 of the boxed tokens, one is played, two go back |  | in | logic-test.js R82 |
+| Guild coins once when built; points at the end; the city with most may differ between the two |  | part: no test for the two moments picking different cities | logic-test.js R94 R100 R101 |
+| Fleet guild: one single city for brown and grey together |  | in | logic-test.js R95 |
+| Coin effects of yellow cards count only when built |  | part: engine pays in gainCard only; no test that nothing is paid later |  |
+
+### The far-row wonder (small gift card) (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Wonder card, 2 points | 1 | 0 | missing | FORUM |
+| Its build cost | 1 | 0 | not public: searched retailer pages, fan database listings, publisher site results: not found | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 12 wonders in the draft pool | adds: 13th wonder joins the pool | missing |  |
+| Only uncovered cards can be taken | exception: When built: take one card from the row farthest from being free, even if covered, and build it free | missing: sources disagree whether that is the top or the bottom row |  |
+
+### The set-aside wonder (small gift card) (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Wonder card, 5 points | 1 | 0 | missing | BOOK |
+| Its build cost | 1 | 0 | not public: the one-page leaflet shows none; searched publisher downloads and fan listings | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 12 wonders in the pool | adds: One more wonder joins the pool | missing |  |
+| Cards left out in set-up never return | exception: Look at the 3 cards left out of the current Age: build one free, discard one, the rival builds the third free | missing |  |
+| Scoring | adds: 5 points | missing |  |
+
+### The High Gods (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Upper board with 6 god places, two prices each | 1 | 0 | missing | BOOK |
+| God cards in 5 families of 3 | 15 | 0 | missing | BOOK |
+| Open Door card | 1 | 0 | missing | BOOK |
+| Great shrine cards (purple) | 5 | 0 | missing | BOOK |
+| Wonder cards (Refuge, Playhouse) | 2 | 0 | missing | BOOK |
+| Family marks (2 per family) | 10 | 0 | missing | BOOK |
+| Gift tokens worth 2, 3 and 4 coins off | 3 | 0 | missing | LIST |
+| Copy mark | 1 | 0 | missing | BOOK |
+| Barrier pawn | 1 | 0 | missing | BOOK |
+| Progress tokens (Inner Rite, Siege Craft, Shortcut Craft) | 3 | 0 | missing | BOOK |
+| Score pad | 1 | 0 | missing | BOOK |
+| Rule book | 1 | 0 | missing | BOOK |
+| Help card | 1 | 0 | missing | BOOK |
+| God learning: the Archivist: on reveal, 2 unused progress tokens are put on it; on activation take one, the other returns to the box | 1 | 0 | missing | BOOK |
+| God learning: the Star Lady: gives the law symbol | 1 | 0 | missing | BOOK |
+| God learning: the Copyist: put the copy mark on a rival green card; counts as that symbol for you | 1 | 0 | missing | BOOK |
+| God trade: the Hoard Keeper: 7 bank coins on the card, safe from loss, spendable; each left is 1 point | 1 | 0 | missing | BOOK |
+| God trade: the Taker: take a rival brown or grey card into your city | 1 | 0 | missing | BOOK |
+| God trade: the Gold Giver: 12 coins | 1 | 0 | missing | BOOK |
+| God civic: the Fair One: 9 points | 1 | 0 | missing | BOOK |
+| God civic: the Finder: look through the discard pile, build one card free | 1 | 0 | missing | BOOK |
+| God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it | 1 | 0 | missing | BOOK |
+| God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again | 1 | 0 | missing | BOOK |
+| God works: the Mender: build one of your wonders free using a card from the discard pile | 1 | 0 | missing | BOOK |
+| God works: the Claimant: take a rival unbuilt wonder | 1 | 0 | missing | BOOK |
+| God war: the Spear: 2 shields | 1 | 0 | missing | BOOK |
+| God war: the Sentinel: place the barrier pawn on any space; the conflict pawn stops on entering it, then the barrier is gone | 1 | 0 | missing | BOOK |
+| God war: the Sapper: discard one loot token unused, then apply and discard another (either side) | 1 | 0 | missing | BOOK |
+| Great shrine costs (5 cards) | 5 | 0 | missing | LIST |
+| Card backs: 5 god families | 5 | 0 | missing | BOOK |
+| Great shrine back (same style as guild back) | 1 | 0 | missing | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Upper board placed; 5 family decks shuffled; open door, gift tokens, copy mark, barrier set aside | missing |  |
+| Age I structure | adds: 5 of 10 family marks, random, on 5 face-down places (2 in row 2: 1st and 3rd; 3 in row 4: 1st, 3rd, 5th), then shown; other 5 boxed | missing |  |
+| Turning a face-down card | adds: If it holds a mark or gift, you take the token first | missing |  |
+| Taking a family mark | adds: Draw 2 gods of that family, place one face down on any empty god place, put the other back on top of its deck | missing |  |
+| Age II set-up | adds: Open door goes face up on the empty place; all gods are shown; 3 gift tokens on row 2 of the structure (1st, 3rd, 5th) then shown | missing |  |
+| Three actions on a turn | adds: Fourth from Age II: activate a god; no card is taken from the structure | missing |  |
+| God price | adds: Places cost you 3,4,5,6,7,8 from your end; the rival pays the mirror (8..3). Pay in coins and/or gift tokens; gift tokens are used once, no change given | missing |  |
+| Open door price and effect | adds: Twice its place; show the top god of all 5 decks, activate one free, put the others back face down | missing |  |
+| Activating with no possible effect | adds: Allowed | missing |  |
+| Age III deck: 17 cards + 3 guilds | replaces: All guilds boxed; 17 cards + 3 of 5 great shrines, unseen | missing |  |
+| Guild coins and points | replaces: No guilds; great shrines score 5 / 12 / 21 points for 1 / 2 / 3 built | missing |  |
+| Free by link | adds: A family mark you hold builds the great shrine of that family free; the mark is kept | missing |  |
+| 12 wonders, 10 progress tokens | adds: 14 wonders and 13 tokens in the pools | missing |  |
+| Refuge wonder | adds: god prices 2 coins lower for you; extra turn | missing |  |
+| Playhouse wonder | adds: see all gods of one family deck, activate one free, stack the rest in any order; 2 points | missing |  |
+| Inner Rite token | adds: 2 points per family mark and gift token you still hold | missing |  |
+| Siege Craft token | adds: rival loses 1 coin per space you push the pawn forward | missing |  |
+| Shortcut Craft token | exception: build any card that shows a link symbol in its cost for 1 coin; does not count as a link (no city-planning coins) | missing |  |
+| Only 7 wonders | exception: Still 7 in all, also after a claim or unmaking; a player may own more than 4; the boxed 8th never returns | missing |  |
+| Open Door or Playhouse shows the Archivist but it is not chosen | exception: its 2 tokens go back to the box | missing |  |
+| Science pairs | adds: Copied and star symbols count like any symbol, also for pairs | missing |  |
+| Score | adds: God points added; score pad line | missing |  |
+| Loot token effect | exception: Sapper may pick a token on your own side so the rival loses coins | missing |  |
+| Barrier | adds: may also be put on your own capital space | missing |  |
+
+### Two picture variants of wonders (small gift cards) (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| First alternate picture, same as the 9-point tomb wonder | 1 | 0 | missing: year not confirmed | FORUM |
+| Second alternate picture, same as the library wonder | 1 | 0 | missing: year not confirmed | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| A wonder card | replaces: Only the picture differs; use in place of or beside the copied wonder | missing: whether both may be in one game: not public |  |
+
+### Playing alone (free print-at-home set) (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Leader cards | 5 | 0 | missing | FORUM |
+| Decision cards | 12 | 0 | missing | FORUM |
+| Leaflet | 1 | 0 | missing | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 2 players | replaces: 1 player against a paper leader | missing |  |
+| Coins at start | replaces: you 7, leader 0 | missing |  |
+| Wonder draft | replaces: 3 drawn: you 2, leader 1; twice. Leader wonders count as already built; only shields, coins, coin loss and token effects apply | missing |  |
+| First player | replaces: Leader opens Age I and chooses to start later Ages when it may | missing |  |
+| Rival turn | replaces: Draw a decision card: it names a direction and up to 3 card colours; leader takes the first match, else the first free card from that side, and builds it free | missing |  |
+| Guild colour | exception: skipped outside Age III | missing |  |
+| Extra turns | adds: a symbol on the decision card matching the leader gives another turn | missing |  |
+| Progress | adds: each leader starts with 1 or 2 fixed tokens; a symbol pair gives another | missing |  |
+| Scoring | adds: as normal; one leader adds 5 points if the game reaches the end of Age III | missing |  |
+
+### The Assembly (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Assembly board with 6 halls | 1 | 0 | missing | BOOK |
+| Influence pieces, 12 per player | 24 | 0 | missing | BOOK |
+| Speaker cards (2 left, 3 middle, 2 right) | 7 | 0 | missing | LIST |
+| Plotter cards | 6 | 0 | missing | BOOK |
+| Wonder cards (Plot House, Council Isle) | 2 | 0 | missing | BOOK |
+| Plot cards | 16 | 0 | missing | BOOK |
+| Edict tokens | 16 | 0 | missing | BOOK |
+| Progress tokens (Open Purse, Wide Net) | 2 | 0 | missing | BOOK |
+| Loot tokens with hall actions | 4 | 0 | missing | BOOK |
+| Score pad | 1 | 0 | missing | BOOK |
+| Help card | 1 | 0 | missing | BOOK |
+| Rule book | 1 | 0 | missing | BOOK |
+| Speaker/plotter card back | 1 | 0 | missing | BOOK |
+| Plot card back with preparation space | 1 | 0 | missing | BOOK |
+| Plot 1 claim a plan: take a rival unbuilt wonder; move 1 piece | 1 | 0 | missing | LIST |
+| Plot 2 squeeze: take half the rival coins, rounded up; move 1 piece | 1 | 0 | missing | LIST |
+| Plot 3 seize a civic work: rival blue card to the discard; move 1 piece | 1 | 0 | missing | LIST |
+| Plot 4 seize a market: rival yellow card to the discard; move 1 piece | 1 | 0 | missing | LIST |
+| Plot 5 silence: lock away any progress token (board, rival or box) for the game | 1 | 0 | missing | LIST |
+| Plot 6 sudden rising: 2 shields | 1 | 0 | missing | LIST |
+| Plot 7 back door: take a building from the far end of the structure and build it free; no speaker or plotter cards | 1 | 0 | missing | LIST |
+| Plot 8 raid the box: choose from the cards left out so far (3 / 6 / 9 by Age) and build one free | 1 | 0 | missing | LIST |
+| Plot 9 manoeuvre: place 1 piece, remove 1 rival piece, move 1 piece | 1 | 0 | missing | LIST |
+| Plot 10 spies: look at all boxed progress tokens, take one | 1 | 0 | missing | LIST |
+| Plot 11 upheaval: discard 1 free card of the structure, then may do it again; move 1 piece | 1 | 0 | missing | LIST |
+| Plot 12 skim: gain coins equal to your pieces in the halls; rival loses coins equal to theirs | 1 | 0 | missing | LIST |
+| Plot 13 foreclose: take a rival brown or grey card into your city | 1 | 0 | missing | LIST |
+| Plot 14 forced swap: take a rival blue or green card, give one of yours of the same colour; move 1 piece | 1 | 0 | missing | LIST |
+| Plot 15 inside hand: move an edict under the edict of another hall; move 1 piece | 1 | 0 | missing | LIST |
+| Plot 16 wreck: a rival built wonder goes back to the box; its points and production are lost, coins and shields already received stay | 1 | 0 | missing | LIST |
+| Edicts: each time anyone builds a blue / green / yellow / red card, holder gets 1/2/3 coins by Age | 4 | 0 | missing | LIST |
+| Edicts: one cost symbol ignored for yellow / red / green cards | 3 | 0 | missing | LIST |
+| Edict: wonders 1 resource less | 1 | 0 | missing | BOOK |
+| Edict: coins by Age whenever anyone builds a wonder | 1 | 0 | missing | BOOK |
+| Edicts: bought brown / grey goods 1 coin cheaper, never below 1 | 2 | 0 | missing | LIST |
+| Edict: +2 blue cards when counting hall actions | 1 | 0 | missing | BOOK |
+| Edict: 1 shield while held | 1 | 0 | missing | BOOK |
+| Edict: discarding pays 2 more | 1 | 0 | missing | BOOK |
+| Edict: you may use the rival links | 1 | 0 | missing | BOOK |
+| Edict: recruiting a plotter gives another turn | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Assembly board under the war board; 16 plot cards shuffled; 12 pieces each | missing |  |
+| Age decks of 20 | replaces: 13 speakers and plotters shuffled; 5 added to Age I, 5 to II, 3 to III (25, 25, 23) | missing |  |
+| Structures of 20 | replaces: Age I rows 3,4,5,6,7; Age II 7,6,5,4,3; Age III 2,3,4,5,4,3,2; rows alternate, first face up | missing |  |
+| Edicts | adds: 6 of 16, one per hall, halls 1,3,5 face up, 2,4,6 face down until a piece enters; rest boxed unseen | missing |  |
+| Loot tokens make the rival lose 2 or 5 coins | replaces: No coin loss. First zone token: you place 1 piece. Second zone token: remove 1 rival piece, then may move 1 of yours | missing |  |
+| Recruit | adds: Cost in coins = number of speaker and plotter cards you already have; it can also be discarded or used for a wonder | missing |  |
+| Speaker | adds: 1 / 2 / 3 actions with 0-1 / 2-3 / 4+ blue cards; each action: place a piece in a hall of the printed section, or move one to a neighbouring hall (the one just placed, or twice the same, allowed) | missing |  |
+| Plotter | adds: Either place 1 piece in any hall, or draw 2 plots, keep 1 face down, put the other on top or bottom | missing |  |
+| No pieces left | adds: placing is no longer possible | missing |  |
+| Card actions | adds: Fourth use of a card: slide it face down under a plot to prepare it; free; any card | missing |  |
+| Start of turn | adds: May reveal one prepared plot (one per turn) and then takes the normal turn | missing |  |
+| Hall control | adds: More pieces than the rival: one goes to the control spot and you hold the edict; tie: nobody | missing |  |
+| War edict lost | exception: lose the shield, pawn 1 back; taken over by the rival: 2 back | missing |  |
+| Victory | adds: Holding all 6 halls wins at once | missing |  |
+| Score | adds: Held halls score 1,2,3,3,2,1 points | missing |  |
+| Ties | exception: most blue-card points, then shared | missing |  |
+| 12 wonders, 10 tokens | adds: 14 wonders, 12 tokens in the pools | missing |  |
+| Plot House wonder | adds: on choosing: draw 2 plots as a plotter does; on building: may trigger an unprepared plot, 6 coins, extra turn | missing |  |
+| Council Isle wonder | adds: on choosing: place 1 piece; on building: place 1 and move 1; 3 points | missing |  |
+| Open Purse token | adds: all speakers and plotters recruited free | missing |  |
+| Wide Net token | adds: when a plotter draws plots, keep both | missing |  |
+| Edict moved by a plot | exception: one hall has none (still scores), another has two | missing |  |
+| May the rebuild-from-discard effect take a speaker or plotter | exception: not stated in the leaflet | not public: publisher FAQ page not read |  |
+| With The High Gods: turn order | combination: trigger a plot (optional), then take a card OR activate a god | missing |  |
+| With The High Gods: Age III deck | combination: 17 cards + 3 great shrines + 3 speakers/plotters = 23 | missing |  |
+| With The High Gods: family marks in Age I of the large structure | combination: row 2: places 2 and 4; row 4: places 1, 3 and 6 | missing |  |
+| With The High Gods: gift tokens in Age II of the large structure | combination: row 2: places 1, 3 and 6 | missing |  |
+| With The High Gods: war tokens and the Sapper god | combination: the token applied by the Sapper gives its hall action to the activator | missing |  |
+| With The High Gods: pools | combination: 16 wonders, 15 progress tokens | missing |  |
+
+### One extra plot (small gift card, needs The Assembly) (2021, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Plot card: repeat a plot already revealed, yours or the rival’s | 1 | 0 | missing: exact wording not public; searched publisher shop, fan database and retailer listings | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 16 plot cards | adds: 17th card joins the plot deck | missing |  |
