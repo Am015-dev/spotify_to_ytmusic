@@ -37,11 +37,11 @@ html body.gwp #t2rim .dkfoe .t2d { width: 26px !important; height: 26px !importa
 html body.gwp #phSheet { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: var(--e); border-top: 2px solid var(--ln); color: var(--f); font: 16px/1.3 var(--ui); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px calc(12px + var(--sab, 0px)); }
 html body.gwp #t2mat { position: static !important; width: auto; max-width: none; padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; flex: 0 0 auto; } html body.gwp #t2mat::before, html body.gwp #t2mat::after { content: none !important; }
 html body.gwp #t2mat .t2say { display: block !important; min-height: 0 !important; margin: 0; padding: 0; border: 0; font: 700 18px/22px var(--ui) !important; color: #ffe9a8 !important; text-align: left; text-decoration: none; text-shadow: none; }
-#dkAim { display: block; margin: 0; padding: 0; border: 0; background: none; color: var(--f); font: 15px/1.25 var(--ui); text-align: left; } #dkAim[hidden] { display: none; } #dkAim:disabled { cursor: default; color: var(--f); opacity: 1; } #dkAim b { color: var(--au); }
+#dkAim { display: block; width: 100%; align-self: stretch; margin: 0; padding: 0; border: 0; background: none; color: var(--f); font: 15px/1.25 var(--ui); text-align: left; } #dkAim[hidden] { display: none; } #dkAim:disabled { cursor: default; color: var(--f); opacity: 1; } #dkAim b { color: var(--au); }
 /* my dice: they lie here until I use them */
 html body.gwp #t2tray { display: flex !important; flex: 0 0 auto; flex-direction: column; min-height: 0 !important; max-height: none !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; gap: 6px; }
 html body.gwp #t2tray::before, html body.gwp #t2tray::after, html body.gwp #t2tray .t2dice::before, html body.gwp #t2tray .t2dice::after { content: none !important; }
-html body.gwp #t2tray .t2cards, html body.gwp #t2tray #t2dish, html body.gwp #t2tray .t2fate, html body.gwp #t2tray .t2toks { display: none !important; }   /* cards lie in my hand, the choices beside the dice */
+html body.gwp #t2tray .t2cards, html body.gwp #t2tray #t2dish, html body.gwp #t2tray .t2toks { display: none !important; }   /* cards lie in my hand, the choices beside the dice */
 html body.gwp #t2tray .t2dice { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: 10px; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; animation: none !important; }
 html body.gwp #t2tray .t2dd { display: flex; flex: 0 1 auto; flex-wrap: nowrap; gap: 10px; }
 html body.gwp #t2tray .t2d:is([data-i], .blank) { position: relative; overflow: visible; width: 52px !important; height: 52px !important; flex: 0 0 52px; margin: 0 0 20px; } html body.gwp #t2tray .t2d.blank { margin: 0; }
@@ -52,7 +52,10 @@ html body.gwp #t2tray #t2roll { align-items: center; cursor: pointer; } html bod
 html body.gwp #t2tray .t2done { flex: 0 0 auto; min-height: 48px; padding: 0 18px; margin: 0; border: 0; border-radius: 10px; background: #e8b63c; color: #2a1606; font: 700 17px/1 var(--ui); box-shadow: none; }
 html body.gwp #t2tray .t2rvrow:not(.show) { display: none !important; } #t2tray .t2rvrow.show { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; min-height: 0; }
 #t2tray .t2rvrow.show .t2rvl { font: 700 16px/1.2 var(--ui); color: var(--f); } html body.gwp #t2tray .t2rvrow.show .t2d { width: 36px !important; height: 36px !important; } #t2tray .t2rvrow.show .t2d svg { width: 24px !important; height: 24px !important; }
-#t2tray .t2rvrow.cast .t2d { animation: t2tumble .85s cubic-bezier(.2, .8, .3, 1) both; }
+html body.gwp #t2tray .t2rvrow.big { display: none !important; }   /* the rival's dice lie at the far edge */
+.dkfoe .rd.cast .t2d { animation: t2tumble .85s cubic-bezier(.2, .8, .3, 1) both; }
+html body.gwp #t2tray .t2fate { flex: 0 0 48px; width: 48px; height: 64px; display: grid; place-items: center; border: 2px solid #f6ead0; border-radius: 7px; background: #5b2a6e; cursor: pointer; }
+#dkObj .sm { display: none; }
 /* at most four choices */
 #twActs { display: flex; flex-wrap: wrap; gap: 8px; } #twActs[hidden] { display: none; }
 #twActs .twr { display: flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; padding: 5px 14px; border: 1px solid var(--ln); border-radius: 10px; background: #f1e2bd; color: #24180e; text-align: left; }
@@ -80,6 +83,7 @@ html body.gwp #dkLast:not([hidden]) { display: flex; position: absolute; z-index
 
 /* ---------------------------------------------------------------- a wide screen: the whole table at once */
 @media (orientation: landscape) {
+  #twActs .twt em, #twActs .odds, #t2tray .fgse, .phdie em { font-size: 16px !important; }
   html body.gwp #board #t2rim { display: flex !important; align-items: center; gap: 34px !important; height: 62px !important; padding: 0 116px 0 66px !important; }
   html body.gwp #t2top .t2i { top: 9px; } html body.gwp #t2rules { left: auto; right: 60px; top: 9px !important; bottom: auto; }
   .dkfoe { gap: 16px; } .dktr { flex: 1; gap: 14px; } html body.gwp #t2rim .t2tr { grid-template: auto auto / auto 1fr; column-gap: 10px; text-align: left; } html body.gwp #t2rim .t2tr em { font-size: 16px !important; } html body.gwp #t2rim .t2tr .tn { font-size: 18px !important; } #t2rim .phbar { grid-column: 1 / 3; }
@@ -104,30 +108,33 @@ html body.gwp #dkLast:not([hidden]) { display: flex; position: absolute; z-index
 }
 /* ---------------------------------------------------------------- a phone: one front of the map, my things in one row */
 @media (orientation: portrait) {
+  #dkObj .lg { display: none; } #dkObj .sm { display: inline; }
   body.dkfull :is(#phShot, #dkAim) { order: 1; } html body.gwp.dkfull #t2tray { order: 2; } body.dkfull #twActs { order: 3; } body.dkfull #phFoot { order: 4; } body.dkfull #dkObj { order: 9; } html body.gwp.dirshot #phFoot { min-height: 40px; } body.dkfull #phFoot button { min-height: 40px; }
-  .dkfoe { justify-content: space-between; gap: 6px; margin: 4px -50px -1px; padding: 0 0; min-height: 32px; } html body.gwp #board #t2rim { display: flex !important; flex-direction: column-reverse !important; } .dkrv, .dkht { min-height: 32px; gap: 5px; font-size: 14px; } .dkfoe .nc { display: none; } .dkfoe .rd { gap: 2px; } .dkht { padding: 0 6px; }
+  .phdie em { display: none; } .dkfoe { justify-content: space-between; gap: 6px; margin: 4px -50px -1px; padding: 0 0; min-height: 32px; } html body.gwp #board #t2rim { display: flex !important; flex-direction: column-reverse !important; } .dkrv, .dkht { min-height: 32px; gap: 5px; font-size: 14px; } .dkfoe .nc { display: none; } .dkfoe .rd { gap: 2px; } .dkht { padding: 0 6px; }
   html body.gwp #t2rim .dkfoe .t2d { width: 22px !important; height: 22px !important; } .dkfoe .t2d svg { width: 15px !important; height: 15px !important; } #t2rim .tn i { display: none; } body.fgst .dkfoe { display: none; }
   html body.gwp.dkfull #phSheet { height: calc(236px + var(--sab, 0px)); } body.dkfull #dkObj { margin-top: auto; gap: 6px; }
-  #dkObj .ob { flex: 1 1 0; height: 54px; padding: 4px 6px; border-radius: 8px; background: #3d2814; overflow: hidden; } #dkObj .ob.tgt { box-shadow: inset 0 0 0 3px var(--au); } #dkObj h4 { font-size: 14px; } #dkObj p, .decks { display: none; } .nats h4 span { display: none; }
+  #dkObj .ob { flex: 1 1 0; height: 48px; padding: 2px 6px; border-radius: 8px; background: #3d2814; overflow: hidden; } #dkObj .ob.tgt { box-shadow: inset 0 0 0 3px var(--au); } #dkObj h4 { font-size: 14px; } #dkObj p, .decks { display: none; } .nats h4 span { display: none; }
   .fan { display: flex; margin-top: 3px; } .hc { width: 26px; height: 26px; border-radius: 4px; margin-right: -4px; box-shadow: 0 0 0 1px #2a1a0e; overflow: hidden; pointer-events: none; } .hc i { height: 26px; } .hc b { display: none; }
-  html body.gwp.dkfull #phSheet #twActs.lone { display: block; position: absolute; right: 12px; top: 5px; } html body.gwp.dkfull #phSheet #twActs.lone .twr { min-height: 30px; padding: 0 14px; position: relative; } #twActs.lone em { display: none !important; } #twActs.lone .twr::after { content: ''; position: absolute; inset: -7px; }
+  html body.gwp.dkfull #phSheet #twActs.lone { display: block; position: absolute; z-index: 3; right: 12px; top: 5px; } html body.gwp.dkfull #phSheet #twActs.lone .twr { min-height: 30px; padding: 0 14px; position: relative; } #twActs.lone em { display: none !important; } #twActs.lone .twr::after { content: ''; position: absolute; inset: -7px; }
   .hts { display: flex; margin-top: 3px; } .hts .ht { width: 24px; height: 24px; margin-right: -10px; border-width: 1px; } .hts .ht svg { width: 14px; height: 14px; }
   .nats { flex-grow: 1.2 !important; } .nats .road { margin-top: 3px; } .nats .st { flex: 1; height: 24px; display: block; position: relative; } .nats .st em { display: none; } .nats .st > span { flex-wrap: nowrap; height: 24px; align-items: center; gap: 0; } .nats .nt { width: 11px; height: 11px; border-width: 1px; margin-right: -2px; } .nats .nt svg { display: none; }
-  body.dkfull #twActs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } body.dkfull #twActs[hidden] { display: none; } body.dkfull #twActs .twr { padding: 3px 9px; min-height: 46px; gap: 7px; } body.dkfull #twActs .twt b { font-size: 16px; } body.dkfull #twActs .twt em { font-size: 14px; line-height: 1.1; } body.dkfull #phSheet[data-n="1"] #twActs { grid-template-columns: 1fr; }
-  body.dkfull #phSheet:is([data-n="3"], [data-n="4"]) #dkAim, html body.gwp.dkfull #phSheet { gap: 6px; padding: 8px 12px calc(8px + var(--sab, 0px)); } 
+  body.dkfull #twActs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } body.dkfull #twActs[hidden] { display: none; } body.dkfull #twActs .twr { padding: 3px 9px; min-height: 44px; gap: 7px; } body.dkfull #twActs .twt b { font-size: 16px; } body.dkfull #twActs .twt em { font-size: 14px; line-height: 1.1; } body.dkfull #phSheet[data-n="1"] #twActs { grid-template-columns: 1fr; }
+  html body.gwp.dkfull:not(.dirshot) #phSheet[data-mode=ask]:is([data-n="3"], [data-n="4"]) #t2tray { display: none !important; } html body.gwp.dkfull #phSheet { gap: 6px; padding: 8px 12px calc(8px + var(--sab, 0px)); } 
   body.dkfull:not(.dirshot) #phSheet[data-mode=dice]:not([data-n="0"]) #dkAim { display: none; } html body.gwp.dkfull #phSheet[data-n="0"] #dkAim:not([hidden]) { display: block; }
-  html body.gwp.dkfull #phSheet[data-mode=dice]:is([data-n="3"], [data-n="4"]) #t2tray .t2d[data-i], html body.gwp.dkfull #phSheet[data-mode=dice]:is([data-n="3"], [data-n="4"]) #t2tray .t2lamp { width: 30px !important; height: 30px !important; flex-basis: 30px; margin: 0 !important; } html body.gwp.dkfull #phSheet:is([data-n="3"], [data-n="4"]) #t2tray :is(.t2d, .t2lamp) svg { width: 20px !important; height: 20px !important; } html body.gwp.dkfull #phSheet[data-mode=dice]:is([data-n="3"], [data-n="4"]) #t2tray :is(.t2d, .t2lamp)::after { content: none; }
+  html body.gwp.dkfull #phSheet:is([data-mode=dice]:is([data-n="3"], [data-n="4"]), [data-mode=pick]) #t2tray .t2d[data-i], html body.gwp.dkfull #phSheet:is([data-mode=dice]:is([data-n="3"], [data-n="4"]), [data-mode=pick]) #t2tray .t2lamp { width: 30px !important; height: 30px !important; flex-basis: 30px; margin: 0 !important; } html body.gwp.dkfull #phSheet:is([data-n="3"], [data-n="4"], [data-mode=pick]) #t2tray :is(.t2d, .t2lamp) svg { width: 20px !important; height: 20px !important; } html body.gwp.dkfull #phSheet:is([data-mode=dice]:is([data-n="3"], [data-n="4"]), [data-mode=pick]) #t2tray :is(.t2d, .t2lamp)::after { content: none; }
   html body.gwp.dkfull:not(.dirshot) #t2tray .t2rvrow.show .t2d { width: 30px !important; height: 30px !important; } html body.gwp.dkfull:not(.dirshot) #t2tray .t2rvrow.show .t2rvl { font-size: 14px; }
   html body.gwp #phMini { display: block; position: absolute; z-index: 5; left: 8px; bottom: calc(var(--shh, 0px) + 10px); width: 62px; height: 87px; padding: 3px; border: 2px solid #c9a24a; border-radius: 8px; background: #2a5468; cursor: pointer; } #phMini svg { display: block; width: 100%; height: 100%; }
   html body.gwp.dkfull #t2rules { left: 78px; } html body.gwp #dkLast { left: 8px; right: 8px; top: calc(96px + var(--sat, 0px)); min-height: 44px; font-size: 14px; justify-content: space-between; }
   body.fgst #phSheet { border-radius: 14px 14px 0 0; } body.fgst #twActs { flex-direction: column; } body.fgst #phSheet > #twActs .twt { flex: 1; } html body.gwp.fgst #t2tray .t2d:is([data-i], .blank) { width: 44px !important; height: 44px !important; flex-basis: 44px; margin-bottom: 0; } html body.gwp.fgst #t2tray .t2d[data-i]::after { content: none; }
 }
+body:has(#t2bt.on) :is(#phMini, #t2rules) { visibility: hidden; }
 body.dkwhole :is(#phSheet, #t2rules, #dkLast) { visibility: hidden; } body.dkwhole #phMini { width: auto !important; height: 48px !important; bottom: 12px !important; right: 8px; } body.dkwhole #phMini svg { display: none !important; } body.dkwhole #phMini::after { content: 'Tap a place to go there, or here to go back'; font: 700 16px/40px var(--ui); color: var(--f); }
 body.dkwhole #phMini { background: var(--e); }
 
 /* ---------------------------------------------------------------- lit places on the map */
 #gwD path { fill: #1a0f06; fill-opacity: .34; } html body.gwp #t2L .t2g { stroke-width: 5; fill: rgba(255, 215, 106, .14); stroke: var(--au); stroke-dasharray: none; fill-opacity: 1; } html body.gwp #t2L .t2g.atk { fill: rgba(224, 60, 45, .34); stroke: #ff6a52; } html body.gwp #t2L .t2g.home { stroke: #fff; stroke-width: 6; fill: none; } html body.gwp #t2L .t2g.poor { fill: none; stroke: #e9d8b4; stroke-width: 2.5; } html body.gwp #t2L .t2g.pulse { animation: none; }
 #gwB .bg rect { fill: #fff3d2; } #gwB text { text-anchor: middle; font: 700 15px var(--ui, sans-serif); fill: #24180e; } #gwB .good rect { fill: var(--au); } #gwB .atk rect { fill: #b0261e; } #gwB .atk text { fill: #fff; } #gwB .poor rect { fill: #4a3a28; } #gwB .poor text { fill: #f6ead0; }
+body.dirshot #t2L .t2g { display: none; }
 #gwK path { fill: none; stroke: #fff; stroke-width: 5; stroke-dasharray: 14 9; stroke-linejoin: round; }
 html body.gwp #map #company > .ts { transform: scale(var(--ts, 1)); } html body.gwp #t2bt .btoks { display: none; }
 /* the chosen place on the map: everything else steps back */
@@ -144,7 +151,7 @@ html body.gwp #map .terr { opacity: .34; } html body.gwp #map .lkpaper { opacity
 #gwN rect { fill: rgba(250, 241, 214, .92); } #gwN text { fill: #24180e; text-anchor: middle; font-family: 'Alegreya Sans', sans-serif; font-weight: 700; }
 #gwN .goal rect { fill: #ffd24a; } #gwN .goal path { fill: #9c1c1c; } #gwN .goal.ok path { fill: #1f4f9a; }
 html body.gwp #map .tok.off { visibility: visible; } html body.gwp #t2M .t2arrow, html body.gwp #t2R { display: none; }
-#gwN .nm.cut, #gwN .nm.dup, #map .tok .plq.cut text { visibility: hidden; } #map #tbtrail { display: none; }
+#gwN .nm.cut, #map .tok .plq.cut text { visibility: hidden; } #map #tbtrail { display: none; }
 /* one die: same cube, one ink. Ivory + navy = Empire, crimson + ivory = Night Court, on the tray, in lists, in battle, in windows */
 .t2d, .t2p { --body: linear-gradient(150deg, #fffaf0, #ead9b4); --ink: #1d2f5a; } .t2d.r, .t2p.g, body.meG .t2d:not(.r), .t2hd { --body: linear-gradient(150deg, #a5281f, #6d120d); --ink: #fff3dc; } body.meG .t2d.r { --body: linear-gradient(150deg, #fffaf0, #ead9b4); --ink: #1d2f5a; }
 :is(.t2d, .t2p, .t2hd):not(#_):not(#_) { background: var(--body) !important; border: 0 !important; border-radius: 22% !important; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .6), 0 3px 5px rgba(0, 0, 0, .5) !important; }
@@ -192,5 +199,5 @@ html body.gwp #t2M .t2arrow, html body.gwp.dirshot #t2R { display: none; }   /* 
 #fgGoal { font: 700 16px/1.3 var(--ui); color: var(--f); } #fgNote { margin: 0; font: 16px/1.3 var(--ui); color: #ffe9a8; } #fgGoal[hidden], #fgNote[hidden] { display: none; } #fgGoal { order: -1; } #fgNote { order: 5; }
 body.fgst #twActs .twt { flex: 1; } body.fgst #twActs .twt b { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } body.fgst #twActs .twr { padding: 9px 12px; }
 @media (orientation: landscape) { html body.gwp.fgst #phSheet { height: 196px; grid-template: auto auto minmax(0, 1fr) auto / auto minmax(0, 1fr); } body.fgst #fgGoal { grid-area: 1 / 2; font-size: 18px; } html body.gwp.fgst #t2mat { grid-area: 2 / 2 !important; } body.fgst :is(#twActs, #phShot, #dkAim) { grid-area: 3 / 2; } body.fgst #twActs { flex-wrap: nowrap; } body.fgst #twActs .twr { flex: 1 1 0; } body.fgst #fgNote { grid-area: 4 / 2; } body.fgst #t2tray { grid-area: 1 / 1 / 5 / 2 !important; } body.fgst #phFoot { grid-area: 4 / 2; } }
-body.fgst #t2L .t2veil { fill: #b9ad86; fill-opacity: .82; stroke: #a3966c; stroke-width: 1.5; } body.fgst :is(#phMini, #t2view) { display: none !important; }
+body.fgst #t2L .t2veil { fill: #c6b98c; fill-opacity: .44; stroke: #75684a; stroke-width: 2; } body.fgst :is(#phMini, #t2view) { display: none !important; }
 #t2tray .fgse { display: inline-flex; align-items: center; gap: 5px; font: 700 15px/1.2 var(--ui); color: var(--f); } html body.gwp #t2tray .t2dice .fgse .t2d { display: grid !important; place-items: center; width: 26px !important; height: 26px !important; flex: 0 0 26px; margin: 0; opacity: 1 !important; } html body.gwp #t2tray .fgse .t2d.r:not(#_) svg { width: 18px !important; height: 18px !important; }

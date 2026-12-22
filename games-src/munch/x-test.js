@@ -85,7 +85,11 @@ const T=[
 ['Scroll Room: wear anything, off again on leaving','start("e");dungeon("scroll");const id=give(0,"mace");go("play",0);const a=P(0).eq[0].on;dungeon("wind");return a&&!P(0).eq[0].on'],
 ['Goblin Office: 700 gold buys a level','start("e");dungeon("office");const id=give(0,"flipflops");const ok=performMove({act:"sell",cards:String(id)},0).success;return ok&&P(0).lvl===4'],
 ['Party Room: the helper goes up too, never to 10','start("e");dungeon("party");P(1).lvl=9;P(2).lvl=5;fight(0,"imp");G.cb.help=2;win();const a=P(2).lvl;fight(0,"rooster");G.cb.help=1;win();return a===6&&P(1).lvl===9'],
-['Spring Wall Room: nobody can help','start("e");dungeon("spring");fight(0,"horde");return !can("ask",0)']];
+['Spring Wall Room: nobody can help','start("e");dungeon("spring");fight(0,"horde");return !can("ask",0)'],
+['new cards come early: every hero opens with one','for(const s of ["a","b","c","d","e","abcde"])for(let sd=1;sd<=60;sd++){setSeed(sd);DEFEX={};s.split("").forEach(e=>DEFEX[e]=true);newGame("ai",3);for(const p of G.pl)if(!p.hand.some(id=>cd(id).x3))return false}return true'],
+['new cards come early: the next six door cards hold every switched-on expansion','for(const s of ["a","b","c","d","e","abcde"])for(let sd=1;sd<=60;sd++){setSeed(sd);DEFEX={};s.split("").forEach(e=>DEFEX[e]=true);newGame("ai",3);const nx=G.door.slice(-6).map(id=>cd(id).x3);for(const e of s.split(""))if(!nx.includes(e))return false}return true'],
+['new cards come early: no card lost or doubled in the deal','for(const s of ["a","b","c","d","e","abcde"])for(let sd=1;sd<=60;sd++){setSeed(sd);DEFEX={};s.split("").forEach(e=>DEFEX[e]=true);newGame("ai",3);const ids=[...G.door,...G.tr,...G.dd,...G.td,...G.pl.flatMap(p=>p.hand)].sort((a,b)=>a-b),all=Object.keys(G.C).map(Number).sort((a,b)=>a-b);if(ids.length!==all.length||ids.some((x,i)=>x!==all[i]))return false}return true'],
+['all switches off: no card has an expansion mark','for(let sd=1;sd<=60;sd++){setSeed(sd);DEFEX={};newGame("ai",3);if(Object.keys(G.C).some(id=>cd(id).x3))return false}return true']];
 let ok=0,bad=0;for(const [n,js] of T){let r;try{r=run(`(function(){${js}})()`)}catch(e){r='ERROR '+e.message}if(r===true)ok++;else{bad++;console.log('FAIL',n,r)}}
 console.log(`expansion rules: ${ok} pass, ${bad} fail; console errors ${errs.length}`,[...new Set(errs)].slice(0,3));errs.length=0;
 if(process.argv[2]==='force'){const out=JSON.parse(run(`(function(){const all='abcde',o={n:0,prob:[],never:[]};const ks=CARDS.filter(c=>c.x3).map(c=>c.k);

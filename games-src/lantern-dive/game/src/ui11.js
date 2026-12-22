@@ -28,7 +28,7 @@ const hhull = (sel) => () => {
   return { getBoundingClientRect: () => box };
 };
 const HLP_STEPS = {
-  jobs: { target: () => hhull('#pool .jcard.glow')() || hfirst('#acts .btn')(), title: 'Pick a job', text: 'Tap a glowing job card.', pic: () => HP.job() },
+  jobs: { target: () => hhull('#pool .jcard.glow')() || hfirst('#acts .btn')(), title: 'Pick a job', text: 'Tap a glowing job card, then Take this job.', pic: () => HP.job() },
   jobsAsk: { target: hfirst('#acts .btn.go', '#acts .btn'), title: 'Your choice', text: 'Tap a button below. Each one says what happens next.', pic: () => HP.job() },
   vote: { target: hfirst('.seat.glow', '.me.glow'), title: 'Vote for a diver', text: 'Tap the diver who takes every job. You may pick yourself.', pic: () => HP.vote() },
   flare: { target: hfirst('#acts [data-a=dist]'), title: 'Distress flare?', text: 'Optional. Pass cards to a neighbour, or skip.', pic: () => HP.flare() },

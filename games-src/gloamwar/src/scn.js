@@ -25,7 +25,7 @@
   var budgetC = { kind: 'fn', name: '4 icons + 1 sentence (4-10 words)', fn: budget };
   var sayPh = function (k) { return { kind: 'fn', name: 'the one sentence names the ' + k + ' phase', fn: function () { var s = document.querySelector('#t2mat .t2say'); return s && s.getAttribute('data-ph') === k && s.getAttribute('data-ph') === T2.STEPS[T2.phase().i][0] || 'sentence phase ' + (s && s.getAttribute('data-ph')); } }; };
   var noInd = { kind: 'fn', name: 'no counters, pills, phase strip or seat token', fn: function () { return !shown('.t2pl, .t2seat, .t2steps, .t2st, #t2edge .t2ed, .t2rcp, #t2tray .dw, .bhd, .bneed').length || 'indicator visible'; } };
-  function diceTab() { if (window.PH && PH.on) { PH.tab = 'dice'; render(); } }   // phone: the dice are one of the sheet's three tabs
+  function diceTab() { }
   function actNow() { SIMPLE.pending = null; UI.hold = false; T2.sel = -1; T2.from = null; SIMPLE.cur = SIMPLE.decide(); render(); }
   function liftUse(a) { var me = UI.side, m = validMoves(G).filter(function (x) { return x.t === 'die' && x.a === a && !x.as; })[0]; if (m) { T2.sel = m.i; render(); return m.i; } return -1; }
   function liftFace(f) { var me = UI.side, i = G.dice[me].findIndex(function (x, k) { return x === f && !G.used[me][k]; }); if (i >= 0) { T2.sel = i; render(); } return i; }

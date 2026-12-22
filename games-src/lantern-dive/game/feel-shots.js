@@ -27,7 +27,7 @@ async function tap(p, sel, filter) {
       if (s.ph === 'play' && !s.must && s.busy && !shots.rival && s.tr >= 1) { await sleep(500); await p.screenshot({ path: sh('6-rival-turn') }); shots.rival = 1; }
       let a = false;
       if (s.must && !s.busy) {
-        if (s.ph === 'assign') a = await tap(p, '.jcard.glow');
+        if (s.ph === 'assign') a = (await tap(p, '[data-a=takejob]')) || (await tap(p, '.jcard.glow'));
         else if (s.ph === 'distress') a = await tap(p, '#acts button', 'No flare|No|Skip');
         else if (s.ph === 'signal') a = await tap(p, '#acts button', 'No signal');
         else if (s.ph === 'predict') a = await tap(p, '#acts button');

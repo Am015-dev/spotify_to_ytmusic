@@ -397,17 +397,18 @@
         "mission": 8,
         "players": 3,
         "level": "normal",
-        "seed": null
+        "seed": null,
+        "clues": 2
       },
       "twist": {
         "id": "quiet-start",
         "param": 1,
-        "text": "Boss rule: the computer crew keeps its opening tokens to itself."
+        "text": "Boss rule: each crewmate shows one wire fewer than you."
       },
       "goal": {
         "type": "mission",
         "value": 8,
-        "text": "Clear Job 8 (Graduation): all 48 blues plus the red and yellow candidates."
+        "text": "Clear Job 8 (Graduation): all 48 blues plus the red and yellow candidates. You show three wires first, each crewmate two."
       },
       "hints": true,
       "stars": [
@@ -497,13 +498,14 @@
         "mission": 11,
         "players": 3,
         "level": "normal",
-        "seed": null
+        "seed": null,
+        "clues": 1
       },
       "twist": null,
       "goal": {
         "type": "mission",
         "value": 11,
-        "text": "Clear Job 11 (Colourblind): never cut one of the four painted wires early."
+        "text": "Clear Job 11 (Colourblind): never cut one of the four painted wires early. Everyone shows two wires first."
       },
       "hints": false,
       "stars": [
@@ -592,13 +594,14 @@
         "mission": 17,
         "players": 3,
         "level": "normal",
-        "seed": null
+        "seed": null,
+        "clues": 1
       },
       "twist": null,
       "goal": {
         "type": "mission",
         "value": 17,
-        "text": "Clear Job 17 (Fibber): read the fibber's false tokens as 'not this value'."
+        "text": "Clear Job 17 (Fibber): read the fibber's false tokens as 'not this value'. Everyone shows two wires first."
       },
       "hints": false,
       "stars": [
@@ -687,7 +690,8 @@
         "mission": 34,
         "players": 3,
         "level": "normal",
-        "seed": null
+        "seed": null,
+        "clues": 1
       },
       "twist": {
         "id": "lean-kit",
@@ -697,7 +701,7 @@
       "goal": {
         "type": "mission",
         "value": 34,
-        "text": "Clear Job 34 (Mole Hunt): defuse the device while the weak link hides among you."
+        "text": "Clear Job 34 (Mole Hunt): defuse the device while the weak link hides among you. Everyone shows two wires first."
       },
       "hints": false,
       "stars": [
@@ -787,13 +791,14 @@
         "mission": 46,
         "players": 3,
         "level": "normal",
-        "seed": null
+        "seed": null,
+        "clues": 1
       },
       "twist": null,
       "goal": {
         "type": "mission",
         "value": 46,
-        "text": "Clear Job 46 (Lucky Sevens): cut every other wire, then all four 7s together."
+        "text": "Clear Job 46 (Lucky Sevens): cut every other wire, then all four 7s together. Everyone shows two wires first."
       },
       "hints": false,
       "stars": [
@@ -882,13 +887,14 @@
         "mission": 38,
         "players": 3,
         "level": "normal",
-        "seed": null
+        "seed": null,
+        "clues": 1
       },
       "twist": null,
       "goal": {
         "type": "mission",
         "value": 38,
-        "text": "Clear Job 38 (Blind Spot): the foreman cuts the wire they cannot see."
+        "text": "Clear Job 38 (Blind Spot): the foreman cuts the wire they cannot see. Everyone shows two wires first."
       },
       "hints": false,
       "stars": [
@@ -985,7 +991,8 @@
         "mission": 57,
         "players": 5,
         "level": "normal",
-        "seed": null
+        "seed": null,
+        "clues": 1
       },
       "twist": {
         "id": "short-fuse",
@@ -995,7 +1002,7 @@
       "goal": {
         "type": "mission",
         "value": 57,
-        "text": "Clear Job 57 (Self-Destruct) with a fuse 1 step shorter than usual."
+        "text": "Clear Job 57 (Self-Destruct) with a fuse 1 step shorter than usual. Everyone shows two wires first."
       },
       "hints": false,
       "stars": [

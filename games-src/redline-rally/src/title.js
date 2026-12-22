@@ -20,9 +20,9 @@ function raceSheet() {
   var s = UI.set; if (s.hum + s.opp > 6) s.opp = 6 - s.hum; if (s.hum + s.opp < 2) s.opp = 1;
   var seg = function (lbl, key, items) { return '<div class="lbl">' + lbl + '</div><div class="seg">' + items.map(function (it) { return '<button data-k="' + key + '" data-v=\'' + JSON.stringify(it[0]) + '\'' + (s[key] === it[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + it[1] + (it[2] ? '<small>' + it[2] + '</small>' : '') + '</button>'; }).join('') + '</div>'; }, num = function (a) { return a.map(function (n) { return [n, String(n)]; }); };
   var y = $('.sheet') ? $('.sheet').scrollTop : 0;
-  sheet('<h2>Your race</h2>' + seg('Track', 'track', Object.keys(TRACKDEFS).filter(function (k) { return !TRACKDEFS[k].hidden; }).map(function (k) { return [k, esc(TRACKDEFS[k].name), esc(TRACKDEFS[k].blurb)]; })) + seg('Laps', 'laps', num([1, 2, 3])) + seg('Rivals', 'opp', num([0, 1, 2, 3, 4, 5].filter(function (n) { return n + s.hum <= 6 && n + s.hum >= 2; }))) + seg('Rivals drive', 'diff', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']]) + seg('People at this screen', 'hum', num([1, 2, 3])) +
+  sheet('<h2>Your race</h2>' + seg('Track', 'track', Object.keys(TRACKDEFS).filter(function (k) { return !TRACKDEFS[k].hidden; }).map(function (k) { return [k, esc(TRACKDEFS[k].name), esc(TRACKDEFS[k].blurb)]; })) + seg('Laps', 'laps', num([1, 2, 3])) + seg('Rivals', 'opp', num([1, 2, 3, 4])) + seg('Rivals drive', 'diff', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']]) + seg('People at this screen', 'hum', num([1, 2, 3])) +
     seg('0 and 5 cards', 'sup', [[true, 'With', 'as in the full game'], [false, 'Without']]) + seg('Garage cards', 'upg', [[false, 'Without'], [true, 'With', 'pick 3 before the race']]) + seg('Weather', 'wx', WX_IDS.map(function (w) { return [w, esc(WEATHER[w].name)]; })) + '<div class="col"><button class="btn go" id="raceB">Start this race</button><button class="btn" id="champB">Championship<small>three tracks, points for each place</small></button></div>');
-  $('.sheet').scrollTop = y; document.querySelectorAll('.seg button').forEach(function (b) { b.onclick = function () { s[b.dataset.k] = JSON.parse(b.dataset.v); lsSet('rr_set2', JSON.stringify(s)); raceSheet(); }; });
+  $('.sheet').scrollTop = y; document.querySelectorAll('.seg button').forEach(function (b) { b.onclick = function () { s[b.dataset.k] = JSON.parse(b.dataset.v); lsSet('rr_set3', JSON.stringify(s)); raceSheet(); }; });
   $('#raceB').onclick = function () { startGame(); }; $('#champB').onclick = function () { champStart(false); };
 }
 function menu() {
@@ -31,7 +31,7 @@ function menu() {
 }
 function settings() {
   sheet('<h2>Settings</h2><div class="lbl">Rivals\' moves</div><div class="seg">' + Object.keys(SPEEDS).map(function (k) { return '<button data-s="' + k + '"' + (UI.set.speed === k ? ' class="on"' : '') + '>' + SPEEDS[k].n + '</button>'; }).join('') + '</div><div class="lbl">Sound</div><div class="seg"><button data-snd id="sndT">' + sndLabel() + '</button></div><p>A tap on the track always hurries the car that is moving.</p>');
-  document.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { UI.set.speed = b.dataset.s; lsSet('rr_set2', JSON.stringify(UI.set)); settings(); }; }); $('#sndT').onclick = function () { setSound(!SND.on); };
+  document.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { UI.set.speed = b.dataset.s; lsSet('rr_set3', JSON.stringify(UI.set)); settings(); }; }); $('#sndT').onclick = function () { setSound(!SND.on); };
 }
 function howTo() {
   var ex = function (a) { return '<div style="display:flex;gap:6px;margin:6px 0;--cw:44px">' + a.map(function (x) { return card(x); }).join('') + '</div>'; };
@@ -68,7 +68,7 @@ function champLoad() { try { return JSON.parse(lsGet('rr_champ') || 'null'); } c
 function champSave(ch) { lsSet('rr_champ', ch ? JSON.stringify(ch) : ''); }
 function champStart(fresh) {
   var ch = fresh ? null : champLoad(); if (ch && champOver(ch)) ch = null; var s = UI.set;
-  startGame({ track: CHAMP_TRACKS[ch ? ch.race : 0], laps: s.laps, opp: ch ? ch.rows.length - 1 : Math.max(1, Math.min(5, s.opp)), hum: 1, diff: s.diff, upg: false, wx: s.wx, sup: s.sup, champ: true });
+  startGame({ track: CHAMP_TRACKS[ch ? ch.race : 0], laps: s.laps, opp: ch ? ch.rows.length - 1 : s.opp, hum: 1, diff: s.diff, upg: false, wx: s.wx, sup: s.sup, champ: true });
   if (!ch) { ch = champNew(G.cars.map(function (c) { return c.name; })); ch.rows.forEach(function (r, i) { r.drv = G.cars[i].drv; }); champSave(ch); } else { G.cars.forEach(function (c, i) { var r = ch.rows[i]; if (r) { c.name = r.name; c.drv = r.drv; } }); drawRivals(); }
   UI.champ = ch;
 }
@@ -79,7 +79,7 @@ function champResult() {
 }
 
 function boot() {
-  try { var s = JSON.parse(lsGet('rr_set2') || 'null'); if (s) for (var k in s) UI.set[k] = s[k]; } catch (e) { } if (!TRACKDEFS[UI.set.track]) UI.set.track = 'sunline'; if (!SPEEDS[UI.set.speed]) UI.set.speed = 'calm';
+  try { var s = JSON.parse(lsGet('rr_set3') || 'null'), old = !s && JSON.parse(lsGet('rr_set2') || 'null'); if (old) { delete old.opp; s = old; } if (s) for (var k in s) UI.set[k] = s[k]; } catch (e) { } UI.set.opp = Math.max(1, Math.min(4, +UI.set.opp || 2)); if (!TRACKDEFS[UI.set.track]) UI.set.track = 'sunline'; if (!SPEEDS[UI.set.speed]) UI.set.speed = 'calm';
   GX.init({ key: 'rr' }); soundBoot(); var q = new URLSearchParams(location.search); if (q.get('seed')) UI.seedArg = +q.get('seed');
   $('#menuB').onclick = menu; $('#skipB').onclick = function () { firstGame(UI.stage.n + 1); };
   $('#mapB').onclick = function () { UI.whole = !UI.whole; $('#mapB').textContent = UI.whole ? 'My car' : 'Whole track'; if (UI.whole) setCam(wholeCam(), 600); else lookAtMe(); };
