@@ -32,7 +32,7 @@ function flipItem(l0){const L=G.log.filter(e=>e.i>l0&&/ reveals .*\(\d+\)/.test(
 function newsItem(e,human,me){const t=e.t,m=e.m||{};
   if(/^(Strength in |Clash [IV]+: |The Thornbound Throne begins|Round \d+ of \d+ begins)/.test(t)||/ reveals /.test(t)||/ bids .*\(Strength/.test(t)||/ wins the Clash in |^Tie in /.test(t))return null;   // the flip and the Clash itself tell these
   if(m.k==='rm'&&m.why==='Winter'||m.k==='supp')return null;            // listed on the end-of-round card
-  if(m.k==='tally')return null;
+  if(m.k==='tally'||/ takes their bidding card back\.$| occupies .* with |^Great Road discards /.test(t))return null;   // housekeeping: seen on the table, not told
   const mine=touchesMe(e,me);
   if(human&&e.s===me&&!['inf','steal','elim','kcsteal','inv'].includes(m.k))return null;   // your own plain choices are not narrated back to you
   const big=me>=0&&(mine&&BIGK.includes(m.k)||(m.k==='tac'||m.k==='fav'||m.k==='kcsteal')&&e.s!==me)||m.k==='elim'&&UI.mode==='watch';
@@ -53,12 +53,13 @@ function netNews(l0){if(!wantNews()||!G)return;const me=vs();for(const e of G.lo
 function infK(it){return it.m&&(it.m.k==='inf'||it.m.k==='steal')}
 function showNews(first){const items=[first];if(first.big&&infK(first)){while(UI.evq.length&&items.length<4){const n=UI.evq[0];if(n.t!=='news'||!n.big||!infK(n))break;items.push(UI.evq.shift())}}
   const c={kind:'news',items,big:first.big,lab:first.lab,id:(UI._nid=(UI._nid||0)+1)};UI.card=c;
+  const s0=first.s;if(!NET.on&&vs()>=0&&s0!==vs()&&(s0!=null&&s0>=0||first.lab==='Rivals'))UI.turnLog.push({items:items.slice(),G:JSON.parse(JSON.stringify(G))});
   try{if(ANIM)for(const x of items){const m=x.m;if(m&&m.k==='inf'&&m.n){const r=seatPopRect(m.s);if(r)bfPopAt(r,(m.n>0?'+':'\u2212')+Math.abs(m.n),fcol(m.s),m.s)}}}catch(e){}
   const dur=newsDur(c);
   clearTimeout(UI._nt);if(!holdRival(c))UI._nt=setTimeout(()=>{if(UI.card===c&&!(typeof tutHold==='function'&&tutHold(c))){UI.card=null;pump()}},dur)}
-// owner rule: a rival's step (a news card whose actor is a computer) stays until the player taps; no timer. Bid, clash and flip cards keep their own pacing.
+// Menu > Rival's moves > Wait for my tap: a rival's step (a news card whose actor is a computer) stays until the player taps. Calm and Fast run on the timer.
 function holdRival(c){try{if(!ANIM||UI.rush||!c||c.kind!=='news'||!c.items||!c.items.length)return false;const me=vs();if(me<0)return false;   // watch mode has no player to tap: its timer stays
-  if(c.items.some(x=>x.flip||x.k==='flip'))return false;const s=c.items[0].s;return s!=null&&s>=0&&s!==me}catch(e){return false}}
+  if(UI.pace!=='tap')return false;if(c.items.some(x=>x.flip||x.k==='flip'))return false;const s=c.items[0].s;return s!=null&&s>=0&&s!==me}catch(e){return false}}
 // how long a news card stays (only used when it is not a rival's step): short for plain moves, longer when it changes Influence or your Clash (a tap always skips)
 function newsDur(c){const sp=Math.max(1,Math.min(UI.speed||1,4))*(UI.rush?3:1);if(c.big)return 1800/sp;const k=c.items.some(x=>x.keep);return Math.max(k?1300:1200,900+200*c.items.length)/sp}   // one readable step is about 1.2 s; a tap on 'Skip all' plays the rest at once
 function newsOk(){const c=UI.card;if(!c||c.kind!=='news')return;clearTimeout(UI._nt);UI.card=null;
@@ -70,7 +71,7 @@ function newsHead(it,items){const me=vs();if(items&&items.length>1&&items.every(
   const m=it.m||{};if(m.k==='inf')return (m.n>0?'+':'−')+Math.abs(m.n)+' Influence';if(m.k==='steal')return m.v===me?'−'+m.n+' Influence: stolen':'+'+m.n+' Influence: stolen';return NEWSHEAD[m.k]||'What happened'}
 // every score change is told with its cause, one short line: "Court +4: claims Broken Shield +2, Herald on Ash Heap +1, ..."
 function infWhy(m){const w=String(m.why||''),d=String(m.detail||'');if(LOCN.includes(w))return 'claims '+w;if(w==='Herald Reward')return d?d.replace(/^their Herald stands on /,'Herald on '):'its Herald’s location';
-  if(w==='Purse Council')return 'cashes in Council votes';if(/^Horn Call/.test(w))return 'most Supporters in '+(d.replace(/^most Supporters in /,'')||'a region');if(/Leftover Lore/.test(w))return 'leftover Lore';
+  if(w==='Purse Council')return 'Council votes turned into Influence';if(/^Big Crowd/.test(w))return 'most Supporters in '+(d.replace(/^most Supporters in /,'')||'a region');if(/Leftover Lore/.test(w))return 'leftover Lore';
   return plain(w)+(d?' ('+d+')':'')}
 function infLine(items){const by={},order=[];const me=vs();let any=false;
   for(const x of items){const m=x.m;if(!m)continue;if(m.k==='inf'){any=true;const s=m.s;if(!by[s]){by[s]=[];order.push(s)}by[s].push({n:m.n,w:infWhy(m)})}
@@ -79,6 +80,21 @@ function infLine(items){const by={},order=[];const me=vs();let any=false;
   return order.map(s=>{const L=by[s],tot=L.reduce((a,b)=>a+b.n,0);const nm=s===me?'You':sideName(s);
     const sh=w=>w.replace(/^claims /,'').replace(/^Herald on .*/,'Herald').replace(/^most Supporters in .*/,'most Supporters');const why=L.length===1?L[0].w:L.map(y=>sh(y.w)).join(', ');
     return nm+' '+(tot>=0?'+':'−')+Math.abs(tot)+': '+why}).join(' · ')+'.'}
+// ---------------------------------------------------------------- the rival's turn stays readable: what he changed is ringed until my next move, and "Show again" plays it once more on a copy of the table
+function turnMark(){UI.turnLog=[];UI.turnBase=G&&!NET.on?JSON.parse(JSON.stringify(G)):null}
+const canReplay=()=>!!(G&&!G.over&&!NET.on&&!UI.card&&!UI.replay&&UI.turnBase&&UI.turnLog.length&&viewSeatForQ()!=null);
+const replayTable=X=>{G=JSON.parse(JSON.stringify(X));UI.clashRes={};for(const r in UI.replay.cr)if(G.reg[r].done)UI.clashRes[r]=UI.replay.cr[r]};
+function replayTurn(){if(!canReplay())return;closePop(true);UI.hand=null;UI.replay={live:G,list:UI.turnLog.slice(),i:0,cr:UI.clashRes};replayTable(UI.turnBase);renderAll();clearTimeout(UI._nt);UI._nt=setTimeout(replayNext,ANIM?700:0)}
+function replayNext(){const R=UI.replay;if(!R)return;clearTimeout(UI._nt);if(R.i>=R.list.length){replayEnd();return}
+  const e=R.list[R.i++],c={kind:'news',items:e.items,big:false,again:1,id:(UI._nid=(UI._nid||0)+1)};replayTable(e.G);UI.card=c;renderAll();
+  if(!holdRival(c))UI._nt=setTimeout(()=>{if(UI.card===c)replayNext()},ANIM?tbReadMs(e.items[0].text):0)}
+function replayEnd(quiet){const R=UI.replay;if(!R)return;clearTimeout(UI._nt);G=R.live;UI.clashRes=R.cr;UI.replay=null;UI.card=null;MAP.slotDirty=true;if(!quiet)pump()}
+// what the rivals changed since my last move: {loc:[[place,seat]],slot:[[region,seat]],kc:[cards],inf:{seat:change}}
+function rivalMarks(){const o={loc:[],slot:[],kc:[],inf:{}},B=UI.turnBase,me=vs();if(!B||!G||NET.on||me<0||UI.card||UI.replay||viewSeatForQ()==null||B.round!==G.round)return o;
+  const n=(X,r,s)=>X.reg[r].down.concat(X.reg[r].up).filter(id=>ownerOf(id)===s).length+X.pl[s].supp.r[r]+X.pl[s].supp.x[r];
+  G.pl.forEach((p,s)=>{const b=B.pl[s],d=p.inf-b.inf;if(s===me){if(d<0)o.inf[s]=d;return}if(d)o.inf[s]=d;if(p.herald>=0&&p.herald!==b.herald)o.loc.push([p.herald,s]);
+    for(let r=0;r<3;r++)if(n(G,r,s)>n(B,r,s))o.slot.push([r,s]);
+    for(const k of p.ks)if(k&&!b.ks.some(x=>x&&x.kc===k.kc))o.kc.push(k.kc)});return o}
 function renderNews(){const el=$('#news');if(el&&!el.hidden){el.hidden=true;el.innerHTML=''}}
 // ---------------------------------------------------------------- previews: what the Night step and the tally give if nobody else acts
 function preview(V){try{return TB.clashPreview(V||UI.V)}catch(e){return null}}

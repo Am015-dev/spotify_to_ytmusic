@@ -11,7 +11,7 @@ const STEP_HELP=[
  'Spring, Actions. In turn order you may use Spring abilities. One example: send Supporters (+1 Strength each) to a region. Skip it if you have nothing to do.',
  'Summer, Clashes. Regions are resolved one by one. Cards are revealed and Day and Night abilities fire. The strongest total wins. It claims one of the region\'s two locations.',
  'Autumn. Once each, you may Govern and Journey. Govern: move a hand card with votes into a Council. Journey: spend a hand card for Lore. Lore buys Site of Power cards. You may also use Autumn abilities.',
- 'Winter. Heralds go home and Supporters are lost. Played cards go to the discard pile. The next round starts. Running out of deck shrinks your hand size (Attrition).'];
+ 'Winter. Heralds go home and Supporters are lost. Played cards go to the discard pile. The next round starts. An empty deck makes your hand one card smaller.'];
 const KIND_NAME={bid:'Choose your bid',bidRes:'Use your bid',herald:'Place your Herald',place:'Hide your cards',clashOrder:'Order the Clashes',location:'Claim a location',tie:'A tie!'};
 // ---------------------------------------------------------------- top bar status chip
 // the one round number the header and the board both show (a round-end summary still shows the round that just ended)
@@ -132,7 +132,7 @@ function recBtnText(m){const k=G.q.kind;if(!m)return '';
   // the same power offered several ways: the button says which one (it matches the Suggested row)
   const t=m.label.replace(/:.*$/,''),vq=viewSeatForQ();if(G.q.t==='menu'&&vq!=null&&legal(vq).filter(x=>x.t==='act'&&(x.label||'').replace(/:.*$/,'')===t).length>1)return m.label.replace(/\.$/,'');
   return m.label.replace(/\s*\([^)]*\)\s*$/,'').replace(/:.*$/,'')}
-function doneText(){const ph=menuPhase(G.q);return ph==='Spring'?'Done with Spring':ph==='Day'?'Done: fight the Clash':ph==='Autumn'?'Done with Autumn':'Done'}
+function doneText(){const ph=menuPhase(G.q);return ph==='Spring'?'Go to the Clashes':ph==='Day'?'Count the Clash':ph==='Autumn'?'End the round':'Done'}
 function renderMain(){const el=$('#main'),ft=$('#act');if(!el||!ft)return;const q=G.q;
   const qk=(q?q.kind+'|'+q.title+'|'+G.logN:'')+'|'+(UI.card?UI.card.kind:'');
   const set=(h,f,sheet)=>{if(el.innerHTML!==h)el.innerHTML=h;el.classList.toggle('on',!!sheet&&!!h);const had=!!f;f=f||bidRoadHTML();if(ft._h!==f){ft._h=f;ft.innerHTML=f}ft.classList.toggle('has',had);if(UI._qk!==qk){UI._qk=qk;el.scrollTop=0;UI.sheetOpen=false;UI.ord=[]}moreCue()};
@@ -175,7 +175,7 @@ function renderMain(){const el=$('#main'),ft=$('#act');if(!el||!ft)return;const 
 function moreCue(){const el=$('#main');if(!el)return;const on=el.scrollHeight>el.clientHeight+8&&el.scrollTop+el.clientHeight<el.scrollHeight-8;el.classList.toggle('more-below',on)}
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='main')moreCue()},true);
 function menuTitle(q){const ph=menuPhase(q);if(ph==='Day')return G.clash?'Before the Clash in '+REG[G.clash.r]:'Day';return ph?'Your options this '+ph:'Your options'}
-const QNAME={discardPick:'Discard a card',discardDown:'Too many cards',applause:'Set the turn order',flank:'Flank',castle:'Govern',wilderness:'Journey',siteBuy:'Spend Lore',ossuary:'Ash Heap bonus',shrine:'Wishing Well bonus',harvest:'The Favour',rally:'Rally',retreat:'Retreat',ambushCard:'Ambush',occupier:'Choose the occupier',slot:'Choose a slot',placeRegion:'Choose a region',placeLoc:'Choose a location',journeyDest:'Journey',brine:'Mud Recovery',edict:'A Tactic',relics:'Purse Council',order:'Turn order'};
+const QNAME={discardPick:'Discard a card',discardDown:'Too many cards',applause:'Set the turn order',flank:'Flank',castle:'Govern',wilderness:'Journey',siteBuy:'Spend Lore',ossuary:'Ash Heap bonus',shrine:'Wishing Well bonus',harvest:'The Favour',rally:'Rally',retreat:'Retreat',ambushCard:'Ambush',occupier:'Choose the occupier',slot:'Choose a slot',placeRegion:'Choose a region',placeLoc:'Choose a location',journeyDest:'Journey',brine:'Cards Come Home',edict:'A Tactic',relics:'Purse Council',order:'Turn order'};
 function titleOf(q){if(q.t==='menu'){const ph=menuPhase(q);return ph?ph+' actions':'Your actions'}if(QNAME[q.kind])return QNAME[q.kind];const t=(q.title||'').replace(/^[^:]*:\s*/,'');return t.length>28?'Your choice':t}
 function promptText(q,s){const t=q.title||'';
   switch(q.kind){case 'bid':return 'Pick a secret bid';
