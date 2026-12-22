@@ -1,6 +1,13 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
+## 22 Dec 18:45 UTC
+- Publish run of the seven games started 18:36 (output: DEPLOYS.md when done).
+- READY by their workers, seen by me only as pictures: kaiten-kitchen (good), thornbound, wickdeep, via-tessera, wildmark, cauldron-fair, doorkick-dungeon, tidewake (random play wins 17 to 22 %, over
+  the limit), nine sleepers + twin-thrones + shipwreck + vale (first game being changed). Not ready in my view: perch (powers), wildhaven (own maps), hollowbough (laptop): workers since 18:43.
+- Since 18:43: readable panels (crown first, then all games). Local agent: BOARD-AND-CARDS.md (3.5d for all games); BOXES.md is written, check and commit.
+- Hoardbreakers: BOX-CHECK.md; two workers (decks+powers; villains+chambers+adventures) beside the paper worker.
+
 ## 22 Dec 18:27 UTC
 - **Basileia gate A was never true:** map, heroes and 96 cards were ours. Two workers since 18:33: real map + rules + computer player; real heroes + cards. The order-and-clarity worker was stopped
   (had only read): start it again on the new map. The paper art worker goes on.

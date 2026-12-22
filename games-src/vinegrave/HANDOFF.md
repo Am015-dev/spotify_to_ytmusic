@@ -1,3 +1,10 @@
+# 22 Dec 2026, night: first game = the whole table, the aim on the table, both sides of the board (owner's 3rd no: "what is the aim, rules and assets missing, unfair")
+- First game: no G.gate any more. `startFirst` = full game, seed 21, level `gentle` (ai.js LV: a combination is missed in 3 turns of 10). STAGE in ui4.js only explains. `node first-test.js` = is it fair.
+- `goals()` / `renderGoals()` in ui1.js: three notes (ruin, climb, stall or the guardian beside me), price in real tokens; `lit` = the same things on the board. Phone: they share the strip with the points (`UI.face`, star button).
+- `whyLine()` = the line after my move. `note1()` in ui2.js = the rival's gains, each with its source. `roundCard()` = what the round gave, in every game against computers; `G.mark` = points when the round began.
+- Two boards: `V.BOARDS`, read through `V.bd(G)`; `newGame({side: 2})`; G.rescue, G.seven, G.gone. Seven cards look at a stack (questions look, back, dug, buy with d.top).
+- Narrow tall window (half a laptop screen): the hand has its own row (end of style.css). A phone held sideways (720x403) is still unplayable: board overlaps.
+
 # 22 Dec 2026, evening: gate C, a place and not a form
 - Title: `titleScene(w, h, crowd)` at the end of pics.js draws island, camp and explorers for the size of the window; signs are the same buttons; "Change rivals" opens a note.
 - My side: `PIC.heap` (bowls), `PIC.camp`, `renderAim` = the field journal (two pages on the laptop, a strip on the phone; a red ring = who is ahead), `slotsOf` = a card keeps its place in the fan for the round.
