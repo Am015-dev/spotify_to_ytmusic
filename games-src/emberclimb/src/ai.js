@@ -1,7 +1,7 @@
 // Bot used by the tests, the balance benches and "Auto turn". It reads only what a player sees. The foes' own play is the printed patterns in engine.js.
 (function () {
   var D = EC.D, E = EC.E;
-  function threat(G, hi) { var t = 0; G.b.en.forEach(function (e, i) { if (!e.dead && e.intent && e.intent.atk && (e.intent.all || e.intent.tg === hi)) t += E.previewHit(i, hi) * (e.intent.hits || 1); }); return t; }
+  function threat(G, hi) { var t = 0; G.b.en.forEach(function (e, i) { if (!e.dead && e.intent && e.intent.atk && (e.intent.all || e.intent.tg === hi)) t += E.previewHit(i, hi) * (e.intent.hits || 1) + (e.intent.then ? e.intent.then.atk : 0); }); return t; }
   function num(v) { return typeof v === 'number' ? v : (v.n || 0) + (v.m || 1); }
   function junk(id) { var d = D.CARDS[id]; return d.type === 'X' || d.type === 'C'; }
   // worth of one op now: need = damage not blocked yet

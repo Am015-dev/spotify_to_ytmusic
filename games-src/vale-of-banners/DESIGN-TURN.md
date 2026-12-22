@@ -30,5 +30,8 @@ LAPTOP 2048x1085                                                   PHONE 402x724
 Rival: his dice lie open and mark the stalls they can reach; a small banner marks the tile he would take if I leave it. His turn is played on
 his own table (laptop: his estate at the side, phone: his estate comes to the middle), one move after the other.
 
-First game: src/first.js. Three short seasons of one game (take, build, close a field; castle and workers; goods, barge, animals), then the full
-game. The ten one-rule lessons are in Rules > Practise one rule.
+First game: src/first.js. One whole real game for two against the easy neighbour (changed 22 Dec, playbook 2.3): five seasons of five rounds, every tile, crate,
+worker, the back lane, the colour race and the neighbour's estate from the first second. Only the first roll is kind: it can close a field at once. The first
+line is the aim, with everything that gives points ringed in gold. Season 1 explains take, build, close a field; season 2 the keep and the workers; season 3 crates,
+barge, animals, back lane, lore. The back lane, crates and workers are a little quieter in season 1 and say what they are when touched. "I know this" only stops
+the explaining. The seasons 4 and 5 are played without tips, then the normal result. The ten one-rule lessons are in Rules > Practise one rule.

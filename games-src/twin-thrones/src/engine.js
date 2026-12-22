@@ -15,16 +15,6 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     var G = { rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) | 0, age: 0, turn: 0, phase: 'draft', over: false, winner: null, reason: '', pend: [], ev: [], log: [], again: false, lastTaker: 0,
       players: [0, 1].map(function () { return { coins: 7, cards: [], wonders: [], tokens: [], pairs: [] }; }),
       mil: 0, loot: [[0, 0], [0, 0]], discard: [], pyr: [], decks: {}, tokensUp: [], tokensBox: [], draft: { n: 0, avail: [], pool: [] }, built: 0 };
-    if (o.deal) {
-      var dl = o.deal;
-      G.layout = JSON.parse(JSON.stringify(dl.layout));
-      [1, 2, 3].forEach(function (a) { G.decks[a] = dl.decks[a].slice(); });
-      G.tokensUp = dl.tokens.slice(); G.tokensBox = D.TOKENS.map(function (t) { return t.id; }).filter(function (id) { return dl.tokens.indexOf(id) < 0; });
-      G.phase = 'play'; G.draft = { n: 8, avail: [], pool: [] };
-      G.firstSeat = o.first != null ? o.first : rnd(G) < 0.5 ? 0 : 1;
-      startAge(G, 1); G.turn = G.firstSeat | 0; G.ev = [];
-      return G;
-    }
     var wl = shuffle(G, D.WONDERS.map(function (w) { return w.id; })).slice(0, 8);
     G.draft.pool = wl; G.draft.avail = wl.slice(0, 4);
     var tk = shuffle(G, D.TOKENS.map(function (t) { return t.id; }));
@@ -34,6 +24,10 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     var gl = shuffle(G, D.CARDS.filter(function (c) { return c.col === 'purple'; }).map(function (c) { return c.id; })).slice(0, 3);
     G.decks[3] = shuffle(G, a3.concat(gl));
     G.firstSeat = o.first != null ? o.first : rnd(G) < 0.5 ? 0 : 1; // random first player: picks the first wonder and opens Age I (W492)
+    if (o.wonders) {   // the first game: both cities get four fixed wonders instead of the draft; everything else is the normal set-up
+      G.players.forEach(function (P, p) { P.wonders = o.wonders[p].map(function (id) { return { id: id, card: null }; }); });
+      G.phase = 'play'; G.draft = { n: 8, avail: [], pool: [] }; startAge(G, 1); G.turn = G.firstSeat | 0; G.ev = [];
+    }
     return G;
   }
   function sideToAct(G) {

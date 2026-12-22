@@ -1,7 +1,7 @@
-// Each power kind added in December forced into 3 games (its birds start on the table), then plain games: no stuck game, no broken state.
+// Each power kind of the deck forced into 3 games (its birds start on the table), then plain games: no stuck game, no broken state.
 //   node tests/new-powers.js [plain games=60] [first seed=1]
 const PP = require('../src/engine.js'), AI = require('../src/ai.js'), D = PP.DATA;
-const N = process.argv[2] ? +process.argv[2] : 60, S0 = +process.argv[3] || 1, KINDS = [...new Set(D.birds.slice(120).map(b => b.pw).filter(Boolean))];
+const N = process.argv[2] ? +process.argv[2] : 60, S0 = +process.argv[3] || 1, KINDS = [...new Set(D.birds.map(b => b.pw).filter(Boolean))];
 let bad = 0, turns = [], score = [], first = 0, played = 0; const fired = {};
 function play(seed, n, kind, solo) {
   const seats = Array.from({ length: n }, (_, i) => solo && i ? { name: 'Flock', kind: 'automa', lvl: 'normal' } : { name: 'P' + i, kind: 'ai', lvl: ['easy', 'normal'][(seed + i) % 2] });
