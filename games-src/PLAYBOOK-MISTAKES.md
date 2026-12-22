@@ -7,6 +7,7 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | doorkick-dungeon | "include the 5 expansions, for now use the same assets"; he will make new pictures later | 4.13 |
 | 22 Dec | **sunglaze** | **"plays well"**; improve the storyline, a fair market, replayability | 3.9, 3.10, 3.11 |
 | 22 Dec | vinegrave | "design is awful, what are these shitty images? gameplay is horrible" (old sepia photos, all alike) | redesign; 4.12b |
 | 22 Dec | redline-rally | "does not feel like the real boardgame, design and gameplay is very confusing" (3rd rejection; our review gave it 7 to 9) | redesign (1.1); 4.0, 6.3b |
@@ -141,6 +142,8 @@ Hide the text: it must still look like people at a table.
 4.10 Menu: at most 6 entries (Continue, Rules, Lessons, Settings, New game, Leave). Settings on their own page. Nothing for developers in it.
     Title: one clear way to play, one to learn, one journey. Not a form of boxes.
 4.11 Text never lies on a picture, a texture or a smear: solid calm ground, always.
+4.13 New content without new pictures: name the new card after what an existing picture shows, give it its own empty art slot, and write
+    the owner a list of slots with ready prompts, so he can drop pictures in later without code changes.
 4.12b No old photographs or engravings cropped into tiles. One family of clear drawings; no two places or cards look alike.
 4.12 The picture is the thing it is named after (22 Dec: the first animal, a "wombat", was a beaver).
 
