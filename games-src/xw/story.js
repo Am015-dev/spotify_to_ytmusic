@@ -1,5 +1,5 @@
 // ---------- story and guidance texts: bios, briefing, radio chatter, sorties, crit explanations (no rules here) ----------
-const FACTION_BIO=['Tough, shielded ships flown by veterans.','Swarms of fast, unshielded fighters.','Hired guns in patched-up ships: unpredictable.'];
+const FACTION_BIO=['Tough, shielded ships flown by veterans.','Swarms of fast, unshielded fighters.'];
 const SHIP_BIO={lancer:'a sturdy, shielded Lancer heavy fighter',talon:'a fast Talon light fighter with no shields',anvil:'a slow, armoured Anvil bomber',talonx:'a shielded Talon Prime',
   needle:'a nimble Needle interceptor',razor:'a hard-hitting Razor interceptor',hauler:'a big Longhaul freighter with a turret',warden:'a Warden gunship with a rear arc',
   keel:'a heavily shielded Keel strike fighter',kestrel:'a Kestrel courier with a turret',maul:'a Talon Maul bomber loaded with ordnance',herald:'a heavy Herald shuttle'};

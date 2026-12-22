@@ -177,14 +177,14 @@ function dropBomb(s,u){const U=UPGRADES[u.id];mark('bomb:'+u.id);u.gone=true;con
   G.bombs.push(t);lg(s.side,`${sname(s)} drops a ${U.bomb==='quake'?'quake charge':U.bomb==='plasma'?'plasma bomb':'contact mine'}.`);fx('bomb',{b:t.id})}
 const BOMB_R=12;
 function bombPoly(t){const out=[];for(let i=0;i<8;i++){const a=i/8*2*Math.PI;out.push(V(t.x+Math.cos(a)*BOMB_R,t.y+Math.sin(a)*BOMB_R))}return out}
-function detonateBombs(){for(const t of G.bombs.filter(t=>t.k==='quake'||t.k==='plasma')){lg(t.by,`The ${t.k==='quake'?'quake charge':'plasma bomb'} detonates!`);fx('blast',{x:t.x,y:t.y});
-    for(const s of alive()){const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d<=RANGE){if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);dealDamage(s,1,0,null)}else{lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null)}}}}
-  G.bombs=G.bombs.filter(t=>t.k==='mine')}
-function checkMines(s,tp){for(const t of G.bombs.filter(t=>t.k==='mine')){const P=bombPoly(t);const hit=polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2);
-    if(hit&&s.alive){mark('mine');const d=rollN(ATK_FACES,3);lg(s.side,`${sname(s)} triggers a contact mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null)}}}
+function detonateBombs(k){seqEach(G.bombs.filter(t=>t.k==='quake'||t.k==='plasma'),(t,next)=>{lg(t.by,`The ${t.k==='quake'?'quake charge':'plasma bomb'} detonates!`);fx('blast',{x:t.x,y:t.y});
+    seqEach(alive(),(s,nx)=>{const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d>RANGE)return nx();if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);return dealDamage(s,1,0,null,nx)}lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null,nx)},next)},
+  ()=>{G.bombs=G.bombs.filter(t=>t.k==='mine');G.phase='combat';k()})}
+function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>t.k==='mine'),(t,nx)=>{const P=bombPoly(t);const hit=polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2);
+    if(hit&&s.alive){mark('mine');const d=rollN(ATK_FACES,3);lg(s.side,`${sname(s)} triggers a contact mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null,nx)}nx()},k)}
 // ---- after a maneuver ----
-function exAfterMove(s,m,bumpedInto,tp){checkMines(s,tp);
-  if(bumpedInto&&bumpedInto.side!==s.side&&up(bumpedInto,'m_apl')&&s.alive){mark('apl');const f=ATK_FACES[rnd(8)];lg(bumpedInto.side,`${sname(bumpedInto)}'s rear sweep lasers fire: ${f}.`);if(f==='hit'||f==='crit')dealDamage(s,1,0,bumpedInto)}}
+function exAfterMove(s,m,bumpedInto,tp,k){checkMines(s,tp,()=>{
+  if(bumpedInto&&bumpedInto.side!==s.side&&up(bumpedInto,'m_apl')&&s.alive){mark('apl');const f=ATK_FACES[rnd(8)];lg(bumpedInto.side,`${sname(bumpedInto)}'s rear sweep lasers fire: ${f}.`);if(f==='hit'||f==='crit')return dealDamage(s,1,0,bumpedInto,k)}k()})}
 // Lark Castellan: after a green maneuver another friendly ship at range 1 may take 1 free action from its own action bar [#12]
 function exLark(s,green,k){if(!green||!pilotHas(s,'lark'))return k();const bar=o=>a=>BAR.includes(a.a)&&onBar(o,a.a);const fr=friendsOf(s).filter(o=>within(o,s,1)&&freeActs(o,bar(o)).length);if(!fr.length)return k();
   const go=o=>{if(!o)return k();mark('lark');lg(s.side,`${sname(s)} calls ${sname(o)} to action.`);offerFree(o,bar(o),'lark',`${o.name}: free action`,`${s.name} lets ${o.name} take 1 free action from its action bar.`,()=>k())};
@@ -212,10 +212,10 @@ function exDoAction(s,act,arg,rec,k){
     drop(ls.sort((a,b)=>psOf(b)-psOf(a))[0]);return true}
   // Hairpin (Daredevil): a white turn 1, a stress token, and 2 attack dice against itself without the boost icon (Engine Upgrade counts) [#20]
   if(act==='DD'){const o=[-1,1].map(d=>({s:1,t:'T',d,c:'w'}))[arg];if(!o)return false;rec();mark('hairpin');lg(s.side,`${sname(s)} pulls a hairpin turn.`);
-    executeMove(s,o,()=>{if(s.alive){addStress(s);if(!onBar(s,'BO')&&s.alive){const d=rollN(ATK_FACES,2);lg(s.side,`${sname(s)} strains its frame: ${diceText(d)}.`);dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null)}}k()});return true}
+    executeMove(s,o,()=>{if(s.alive){addStress(s);if(!onBar(s,'BO')&&s.alive){const d=rollN(ATK_FACES,2);lg(s.side,`${sname(s)} strains its frame: ${diceText(d)}.`);return dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null,k)}}k()});return true}
   if(act==='EX'){rec();s.flags.allin=true;lg(s.side,`${sname(s)} goes all-in: +1 attack, -1 agility this round.`);k();return true}
   if(act==='PM'){rec();dropBomb(s,s.ups.find(u=>u.id==='u_mines'&&!u.gone));G.bombs[G.bombs.length-1].k='mine';k();return true}
-  if(act==='SB'){const t=ship(arg);if(!t)return false;rec();mark('sab');const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} sabotages ${sname(t)} (${f}).`);if(f==='hit'||f==='crit'){const down=t.dmg.filter(x=>!x.up);const x=down[rnd(down.length)];if(x){x.up=true;x.r=G.round;lg(t.side,`${sname(t)}: ${DAMAGE[x.c].n} flips faceup.`);critNow(t,x);if(t.alive&&hullDmg(t)>=t.hull)destroy(t,`${sname(t)} is destroyed!`)}}k();return true}
+  if(act==='SB'){const t=ship(arg);if(!t)return false;rec();mark('sab');const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} sabotages ${sname(t)} (${f}).`);if(f==='hit'||f==='crit'){const down=t.dmg.filter(x=>!x.up);const x=down[rnd(down.length)];if(x){x.up=true;x.r=G.round;lg(t.side,`${sname(t)}: ${DAMAGE[x.c].n} flips faceup.`);critNow(t,x,true,()=>{if(t.alive&&hullDmg(t)>=t.hull)destroy(t,`${sname(t)} is destroyed!`);k()});return true}}k();return true}
   return false}
 function aiWantsRedline(s){return enemiesOf(s).some(e=>within(e,s,3))}
 // ---- start of combat: Quill Marren, Pack Tactics, Kellan Stroud, Colonel Varek [#29] ----
@@ -309,8 +309,8 @@ function exPreview(A){const s=ship(A.a),U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wp
 // ---- after an attack: automatic effects, the second Swarm Missiles attack, then the optional ones (Tracking Computer, Inquisitor Vell,
 // Tarn Vessor's free move) and finally a gunner's bonus attack [H: order among "after attacking" effects]
 function exAfterAttack(s,d,A){const U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{};const hit=!!A.hit;
+  const splash=nx=>{if(!(U.splash&&hit))return nx();mark('splash');seqEach(alive().filter(o=>o!==d&&within(o,d,1)),(o,n2)=>{lg(o.side,`${sname(o)} is caught in the missile burst: 1 damage.`);dealDamage(o,1,0,s,n2)},nx)};
   if(pilotHas(s,'kira')&&A.critCancelled&&d.alive){mark('kira');addStress(d);lg(s.side,`${sname(s)} rattles ${sname(d)}: 1 stress.`)}
-  if(U.splash&&hit){mark('splash');for(const o of alive().filter(o=>o!==d&&within(o,d,1))){lg(o.side,`${sname(o)} is caught in the missile burst: 1 damage.`);dealDamage(o,1,0,s)}}
   if(hit&&up(d,'m_stealth')){mark('stealth');useUp(d,'m_stealth');lg(d.side,`${sname(d)}'s stealth device burns out.`)}
   const relock=nx=>{if(!(A.lockSpent&&up(s,'u_relock')&&d.alive&&s.alive))return nx();const f=DEF_FACES[rnd(8)];lg(s.side,`${sname(s)}'s mech "Relock" rolls ${f}.`);if(f!=='evade')return nx();mark('relock');lg(s.side,`${sname(s)} locks ${sname(d)} again.`);acquireLock(s,d,nx)};
   const twice=nx=>{if(!(U.twice&&!A.second&&d.alive&&s.alive))return nx();mark('twice');G.atk=null;G.again=true;s.fired=false;G.phase='target';G.cur=s.id;
@@ -327,7 +327,7 @@ function exAfterAttack(s,d,A){const U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{}
   // Tail Gunner / Sable Rook (gunner crew cards): after an attack that misses, an optional primary attack against any legal target [#4]
   const gunner=nx=>{if(!(!hit&&!s.flags.gunned&&(up(s,'u_tailgun')||up(s,'u_rook'))&&s.alive))return nx();G.bonus={id:s.id};
     if(!weaponsFor(s).some(w=>w.k==='P')){G.bonus=null;return nx()}s.flags.gunned=true;s.flags.gunnerFocus=up(s,'u_rook');mark('gunner');s.fired=false;G.atk=null;G.phase='target';G.cur=s.id;lg(s.side,`${sname(s)}'s gunner may take a bonus primary attack.`);refresh()};
-  relock(()=>twice(()=>track(()=>vell(()=>tarn(()=>gunner(()=>flushStress(()=>afterAttackDone(s))))))))}
+  splash(()=>relock(()=>twice(()=>track(()=>vell(()=>tarn(()=>gunner(()=>flushStress(()=>afterAttackDone(s)))))))))}
 // ---- damage cards ----
 function exKeepFocus(s){return up(s,'t_kite')}
 // Mech "Scrapper": in the end phase the owner may flip 1 faceup Ship-trait card facedown [#29]

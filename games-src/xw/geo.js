@@ -23,11 +23,11 @@ function poseAt(p0,B,m,q){const L=tplLen(m);
 function finalPose(p0,B,m){const e=poseAt(p0,B,m,B+tplLen(m));if(m.t==='K')e.h+=Math.PI;e.h=normA(e.h);return e}
 // sampled template centreline (for obstacle checks and drawing)
 function tplPoints(p0,B,m,step){step=step||4;const L=tplLen(m),out=[];for(let u=0;u<=L+1e-6;u+=step)out.push(tplAt(p0,B,m,Math.min(u,L)));return out}
-// barrel roll: the speed-1 straight template against the side [G5][4.5]. Small base: the template's short end touches the side (centre moves 40+40 mm)
+// barrel roll: the speed-1 straight template against the side, stopping anywhere along it (every whole millimetre) [G5][4.5]. Small base: the template's short end touches the side (centre moves 40+40 mm)
 // and the ship may slide up to +-10 mm fore/aft; large base: the template's long edge touches the side (centre moves 80+20 mm), slide up to +-20 mm.
 // off = fore/aft offset of the ship in mm (positive = forward)
 function rollPose(p0,B,dir,off){const big=B>60,side=dir<0?1:-1,d=big?B+TPL_W:B+GEO.straight;const c=add(p0,mul(leftOf(p0.h),d*side));return {x:c.x+Math.cos(p0.h)*off,y:c.y+Math.sin(p0.h)*off,h:p0.h}}
-function rollOffsets(B){const w=B>60?(B/2-GEO.straight/2):(B/2-TPL_W/2);return [w,w/2,0,-w/2,-w]}
+function rollOffsets(B){const w=B>60?(B/2-GEO.straight/2):(B/2-TPL_W/2);return Array.from({length:2*w+1},(_,i)=>w-i)}
 // ---- polygons ----
 function polyOverlap(A,Bp){for(const P of [A,Bp]){for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],n=V(a.y-b.y,b.x-a.x);let mnA=1e9,mxA=-1e9,mnB=1e9,mxB=-1e9;
   for(const q of A){const v=dot(q,n);mnA=Math.min(mnA,v);mxA=Math.max(mxA,v)}for(const q of Bp){const v=dot(q,n);mnB=Math.min(mnB,v);mxB=Math.max(mxB,v)}if(mxA<mnB-1e-6||mxB<mnA-1e-6)return false}}return true}

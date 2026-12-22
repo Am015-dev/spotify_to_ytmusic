@@ -104,8 +104,9 @@ function applyNet(o){NET.lastRx=Date.now();NET.hostGone=false;
   render()}
 // client -> host: a small, flat action message
 function netClean(d){if(!d||typeof d!=='object'||typeof d.act!=='string')return null;const act=d.act.slice(0,12);
-  if(!['ask','damod','action','fire','amod','dmod','dials','autoplace','hi'].includes(act))return null;const ds={act};
+  if(!['place','ask','damod','action','fire','amod','dmod','dials','autoplace','hi'].includes(act))return null;const ds={act};
   for(const k of ['k','a2','arg','w','t']){const v=d[k];if(v==null)continue;if(typeof v!=='string'&&typeof v!=='number')return null;ds[k]=String(v).slice(0,24)}
+  if(act==='place'){for(const k of ['x','y','h']){if(!Number.isFinite(d[k]))return null;ds[k]=d[k]}return ds}
   if(act==='dials'){const src=d.dials;if(!src||typeof src!=='object'||Array.isArray(src))return null;const ks=Object.keys(src);if(!ks.length||ks.length>12)return null;ds.dials={};
     for(const id of ks){const v=src[id];if(!/^s\d{1,3}$/.test(id)||!Number.isInteger(v)||v<0||v>40)return null;ds.dials[id]=v}}
   return ds}
@@ -113,7 +114,7 @@ function netSend(ds){if(!NET.room)return;const d=netClean(ds);if(!d)return;const
 function onNetAct(msg){if(!isHost()||!G||NET.inLobby)return;let seat=G.players.findIndex(p=>p.peer===msg.peer&&p.human&&!p.host);
   if(seat<0){const k=G.players.findIndex(p=>p.away&&!p.host&&(p.peer===msg.peer||(msg.by&&p.uid===msg.by)));if(k>=0)netReclaim(k,msg.peer);else NET.rej++;return}
   const ds=netClean(msg.data);if(!ds){NET.rej++;return}if(ds.act==='hi')return;let r=null;
-  if(ds.act==='autoplace'){let guard=0;while(G&&G.phase==='ask'&&G.q&&G.q.side===seat&&['rock','deploy'].includes(G.q.key)&&guard++<40){const kid=G.q.kid;r=performMove({act:'ask',k:recOpt(G.q).o.k},seat);if(!r.success||(G.q&&G.q.kid===kid))break}}
+  if(ds.act==='autoplace'){let guard=0;while(G&&G.phase==='ask'&&G.q&&G.q.side===seat&&['rock','deploy','sat','disabled'].includes(G.q.key)&&guard++<40){const kid=G.q.kid;r=performMove({act:'ask',k:recOpt(G.q).o.k},seat);if(!r.success||(G.q&&G.q.kid===kid))break}}
   else r=gameAct(ds,seat);
   if(r&&r.success)NET.acc++;else{NET.rej++;NET.why.push([ds.act,G.phase,r&&r.error?r.error.slice(0,90):'no move'].join(' | '));if(NET.why.length>20)NET.why.shift()}render();netPush()}
 // ---- every render: push the state (host), play "your turn", draw the connection line ----

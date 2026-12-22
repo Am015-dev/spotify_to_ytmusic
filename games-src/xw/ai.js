@@ -9,10 +9,10 @@ function threatTo(att,atkPose,def,defPose){const r=arcReach(atkPose,B(att),defPo
   const n=att.atk+(rg===1?1:0),m=def.agi+(rg===3?1:0);return expDmg(n,m,true,true)}
 function remaining(s){return s.hull-hullDmg(s)+s.sh}
 // plausible maneuvers an enemy might fly: weighted toward white/green mid speeds, and away from edges
-function enemyGuess(e,k){const d=dialOf(e).map((m,i)=>({m,i}));const w=d.map(o=>{let x=o.m.c==='r'?(e.stress?0:.35):o.m.c==='g'?1.3:1;x*=o.m.s===2||o.m.s===3?1.4:1;const p=finalPose(e,B(e),o.m);if(offBoard(p,B(e)))x*=.02;return x});
+function enemyGuess(e,k){if(e.token)return Array(k).fill(finalPose(e,B(e),dialOf(e)[0]));const d=dialOf(e).map((m,i)=>({m,i}));const w=d.map(o=>{let x=o.m.c==='r'?(e.stress?0:.35):o.m.c==='g'?1.3:1;x*=o.m.s===2||o.m.s===3?1.4:1;const p=finalPose(e,B(e),o.m);if(offBoard(p,B(e)))x*=.02;return x});
   const out=[];for(let j=0;j<k;j++){let r=rnd(1000)/1000*w.reduce((a,b)=>a+b,0);let pick=d[0];for(let i=0;i<d.length;i++){r-=w[i];if(r<=0){pick=d[i];break}}out.push(finalPose(e,B(e),pick.m))}return out}
 function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
-  if(offBoard(p,b))return -1000;
+  if(offBoard(p,b))return G.ms&&msFleeOK(s,p)?1000:-1000;
   if(G.rocks.some(o=>polyOverlap(corners(p,b),rockPoly(o))))sc-=9;
   else{const tp=tplPoints(s,b,m,6);if(G.rocks.some(o=>{const R=rockPoly(o);return tp.some(q=>polyPointDist(q,R)<=TPL_W/2)}))sc-=4.5}
   for(const f of friends)if(polyOverlap(corners(p,b),corners(f.p,B(f.s))))sc-=f.now?7:4;// wingmen still sitting where we'll end, or ending there first
@@ -23,10 +23,13 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
   // reward shots, fear return fire less than we value our own; flanking (a shot with no return fire) is the ideal
   sc+=off*AIW.off-def*(AIW.def+(remaining(s)<=2?.8:0))*(1-AIW.tough*Math.min(1,remaining(s)/6));if(off>.3&&def<.15)sc+=1.2;
   if(near>330)sc-=(near-330)/60;if(lv.chase)sc-=Math.min(near,600)*lv.chase;// first-game rival: always closes on you, so the fight never drifts apart
-  if(lv.noise)sc+=(rnd(1000)/1000-.5)*lv.noise*2;return sc}
-function aiPlan(k){const lv=LV[G.players[k].lvl]||LV.normal;const mine=alive().filter(s=>s.side===k).sort((a,b)=>psOf(a)-psOf(b));
+  if(G.ms)sc+=msGoal(s,p,m);if(lv.noise)sc+=(rnd(1000)/1000-.5)*lv.noise*2;return sc}
+// a computer ship may start turned up to 45 degrees: it takes the facing with the fewest opening moves into a rock
+function aiTurnStart(s){const h0=s.h,hits=h=>{const at=Object.assign({},s,{h});return dialOf(s).filter(m=>{const p=finalPose(at,B(s),m);return offBoard(p,B(s))||G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tplPoints(at,B(s),m,6).some(q=>polyPointDist(q,R)<=TPL_W/2)})}).length};
+  let best=h0,bv=hits(h0);for(const d of [15,-15,30,-30,45,-45]){const h=h0+d*Math.PI/180;const P=corners({x:s.x,y:s.y,h},B(s)),y0=s.side===0?RANGE:MAT-RANGE;if(!G.close&&P.some(c=>s.side===0?c.y>y0||c.y<0:c.y<y0||c.y>MAT))continue;if(G.ships.some(o=>o!==s&&polyOverlap(P,corners(o,B(o)))))continue;const v=hits(h)+Math.abs(d)/60;if(v<bv-1){bv=v;best=h}}s.h=normA(best)}
+function aiPlan(k){const lv=LV[G.players[k].lvl]||LV.normal;const mine=alive().filter(s=>s.side===k&&!s.token).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
   const enemyPoses=enemiesOf(mine[0]||{side:k}).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
-  for(const s of mine){const opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(s,B(s),m)}));let best=null,bv=-1e9;
+  for(const s of mine){const opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(s,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
     // wingmen that move after this ship are still at their start positions when it arrives
     const avoid=friends.concat(mine.filter(f=>f!==s&&f.dial==null&&psOf(f)>=psOf(s)).map(f=>({s:f,p:{x:f.x,y:f.y,h:f.h},now:true})));
     for(const o of opts){let v=scorePose(s,o.p,exColor(s,o.m),enemyPoses,avoid,lv);
@@ -40,6 +43,8 @@ function aiPickForcedWhite(s,wh){const enemyPoses=enemiesOf(s).map(e=>[e,[{x:e.x
 // where an enemy will be: its revealed spotter-read dial if it has not moved yet, else where it is
 function aiPose(side,e){if(!e.moved){const sp=alive().find(o=>o.side===side&&o.flags.peek&&o.flags.peek.id===e.id);if(sp)return finalPose(e,B(e),dialOf(e)[sp.flags.peek.m])}return {x:e.x,y:e.y,h:e.h}}
 // the action-step choice; acts restricts it (free actions), otherwise every legal action
+// a barrel roll may stop at any millimetre; the computer weighs five stops per side
+function aiOpts(s,a){const st=s.base==='L'?10:5;return (a.opts||[]).map((o,i)=>[o,i]).filter(([o])=>o.sh==null||o.sh%st===0)}
 function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip'];const lv=LV[G.players[s.side].lvl]||LV.normal;
   if(lv===LV.easy&&rnd(3)===0){const a=acts[rnd(acts.length)];return [a.a,a.targets?a.targets[0]:a.opts?0:undefined]}
   const here={x:s.x,y:s.y,h:s.h};const EP=e=>aiPose(s.side,e);const shots=enemiesOf(s).filter(e=>{const r=arcReach(s,B(s),EP(e),B(e),s.arc);return r&&rangeOf(r.d)<=3});
@@ -47,10 +52,11 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   // a barrel roll or boost that turns no-shot into a shot, or dodges out of danger
   const moveActs=acts.filter(a=>a.a==='BR'||a.a==='BO'||a.a==='EH'||a.a==='DD').map(a=>a.a==='DD'?Object.assign({},a,{opts:a.opts.map(o=>({p:finalPose(s,B(s),o.m)}))}):a);let bestMove=null,bm=0;
   const base=enemiesOf(s).reduce((t,e)=>t+threatTo(s,here,e,EP(e))*2-threatTo(e,EP(e),s,here)*1.5,0);
-  for(const a of moveActs)a.opts.forEach((o,i)=>{const p=o.p;let gain=0;for(const e of enemiesOf(s)){gain+=threatTo(s,p,e,EP(e))*2-threatTo(e,EP(e),s,p)*1.5}
+  for(const a of moveActs)aiOpts(s,a).forEach(([o,i])=>{const p=o.p;let gain=0;for(const e of enemiesOf(s)){gain+=threatTo(s,p,e,EP(e))*2-threatTo(e,EP(e),s,p)*1.5}
     const pen=a.a==='DD'?(onBar(s,'BO')?.6:1.6):(a.a==='EH'&&!onBar(s,'BR')?.6:0);if(gain-base-pen>bm+.3){bm=gain-base-pen;bestMove=[a.a,i]}});
   if(bestMove&&(!shots.length||bm>1.2))return bestMove;
   const has=k=>acts.find(a=>a.a===k);
+  if(has('PR')&&enemiesOf(envoy()).some(e=>threatTo(e,EP(e),envoy(),envoy())>0))return ['PR'];
   const special=acts.find(a=>['PA','EX','SL'].includes(a.a));if(special&&special.a==='EX'&&shots.length)return ['EX'];if(special&&special.a==='SL')return ['SL',special.targets[0]];if(special&&special.a==='PA'&&!shots.length)return ['PA'];
   if(acts.find(a=>a.a==='PM')&&enemiesOf(s).some(e=>within(e,s,2)))return ['PM'];
   const sab=acts.find(a=>a.a==='SB');if(sab&&!shots.length)return ['SB',sab.targets[0]];
@@ -63,7 +69,7 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
 // a free action someone offers this ship; null declines
 function aiFree(s,acts,why){if(why==='tarn'){// after attacking: only move if it gets clearly safer or lines up a better position
     const here={x:s.x,y:s.y,h:s.h};const v=p=>enemiesOf(s).reduce((t,e)=>t-threatTo(e,e,s,p),0);let best=null,bv=v(here)+.2;
-    for(const a of acts)(a.opts||[]).forEach((o,i)=>{const x=v(o.p);if(x>bv){bv=x;best=[a.a,i]}});return best}
+    for(const a of acts)aiOpts(s,a).forEach(([o,i])=>{const x=v(o.p||finalPose(s,B(s),o.m));if(x>bv){bv=x;best=[a.a,i]}});return best}
   const c=aiAction(s,acts);return c[0]==='skip'?null:c}
 // which friend gets something: prefer one that has a shot and hasn't fired, then one without focus
 function aiPickFriend(fr){const sc=o=>(enemiesOf(o).some(e=>{const r=arcReach(o,B(o),e,B(e),o.arc);return r&&rangeOf(r.d)<=3})?2:0)+(o.fired?0:1)+(o.focus?0:1)+(o.stress?-5:0);return fr.slice().sort((a,b)=>sc(b)-sc(a))[0]||null}
@@ -80,9 +86,9 @@ function aiRerollAtk(s,pool,max){const A=G.atk,d=ship(A.d);const canF=(s.focus>0
   const bad=i=>A.dice[i]==='blank'||(A.dice[i]==='focus'&&!canF);return pool.filter(bad).sort((a,b)=>(A.dice[a]==='blank'?0:1)-(A.dice[b]==='blank'?0:1)).slice(0,max)}
 function aiRerollDef(d,pool){const A=G.atk;const b=pool.find(i=>A.def[i]==='blank');if(b!=null)return [b];const f=pool.find(i=>A.def[i]==='focus');if(f!=null&&!d.focus)return [f];return []}
 function aiSlipDie(pool){const A=G.atk;const c=pool.find(i=>A.dice[i]==='crit');if(c!=null)return [c];const h=pool.find(i=>A.dice[i]==='hit');return [h!=null?h:pool[0]]}
-function aiTarget(s){const ws=weaponsFor(s);if(!ws.length)return ['skip'];let best=null,bv=0;
+function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length)return ['scan',c[0]]}const ws=weaponsFor(s);if(!ws.length)return ['skip'];let best=null,bv=0;
   for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);
-    let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(v>=remaining(d))v+=3;v*=1+d.cost/60;if(w.k!=='P')v-=.4;// keep one-shot weapons for good shots
+    let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(v>=remaining(d))v+=3;v*=(1+d.cost/60)*(G.ms?msTargetWorth(s,d):1);if(w.k!=='P')v-=.4;// keep one-shot weapons for good shots
     if(v>bv){bv=v;best=[w.k,t.id]}}
   return best||['skip']}
 function aiAmod(){const A=G.atk,s=ship(A.a);const mods=atkMods();const has=k=>mods.find(m=>m.k===k);
