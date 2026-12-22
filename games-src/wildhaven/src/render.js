@@ -27,6 +27,7 @@ var WHR = (function () {
     up: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e0a93b" stroke="#6b4b0e" stroke-width="1.6"/><path d="M12 6.5l5.5 6h-3.5v5h-4v-5H6.5z" fill="#2b2418"/></svg>',
     rock: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#9a8f84" stroke="#3f3a34" stroke-width="1.8"/><circle cx="10" cy="11" r="2.4" fill="#6d645a"/><circle cx="14.5" cy="14.5" r="2" fill="#6d645a"/></svg>',
     water: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#5aa7d8" stroke="#1d4f73" stroke-width="1.8"/><path d="M7 12c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg>',
+    zoo: '<svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12h-6v-6a3 3 0 0 0-6 0v6z" fill="#8a5aa8" stroke="#3d2350" stroke-width="1.4"/></svg>',
     hexz: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#8fc46a" stroke="#2f5a1f" stroke-width="1.8"/></svg>',
     inc: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.5" fill="#e7b33c" stroke="#7a5310" stroke-width="1.6"/><path d="M17.5 11V3.5M14.3 6.7l3.2-3.2 3.2 3.2" stroke="#2b2418" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
@@ -46,6 +47,21 @@ var WHR = (function () {
   }
 
   // ------------------------------------------------------------------ card faces
+  // the conditions printed on a card, each with what I have now (null outside a game): the same list on the small and the large card
+  var REQN = { pz: 'Partner zoo', rep: 'Reputation', appeal: 'Appeal', a2: 'Animals card upgraded', s2: 'Sponsors card upgraded' }, REQI = { pz: 'zoo', rep: 'rep', appeal: 'appeal', a2: 'up', s2: 'up' };
+  function reqs(id, G, seat) {
+    var r = (CARD[id] || {}).req || {}, p = G && G.pl[seat], c = p && WH.icons(G, seat);
+    return Object.keys(r).map(function (k) {
+      var have = !p ? null : k === 'a2' ? +!!p.up.animals : k === 's2' ? +!!p.up.sponsors : k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : k === 'appeal' ? p.appeal : c[k] || 0;
+      return { k: k, need: r[k], have: have, name: REQN[k] || iconName(k), ic: function () { return REQI[k] ? ic(REQI[k]) : picIcon(k); }, flag: k === 'a2' || k === 's2' };
+    });
+  }
+  function reqChips(id, G, seat) {   // small card: picture and number, red until I have it
+    var l = reqs(id, G, seat), a = CARD[id] || {}, w = el('span', 'wh-needs'); if (!l.length && !a.rock && !a.water) return null;
+    ['rock', 'water'].forEach(function (k) { if (a[k]) l.push({ need: a[k], have: null, name: k + ' beside the pen', ic: function () { return ic(k); } }); });
+    l.forEach(function (q) { var x = el('i', q.have != null && q.have < q.need ? 'wh-nono' : ''); x.appendChild(q.ic()); if (!q.flag) x.appendChild(document.createTextNode(q.need)); w.appendChild(x); });
+    w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'needs ' + l.map(function (q) { return q.flag ? q.name : q.need + ' ' + q.name; }).join(', ')); return w;
+  }
   function card(id, o) {
     o = o || {};
     var c = CARD[id] || {}, type = c.type || (/^a/.test(id) ? 'animal' : /^s/.test(id) ? 'sponsor' : /^p/.test(id) ? 'project' : 'other');
@@ -78,6 +94,7 @@ var WHR = (function () {
       (c.slots || []).forEach(function (s) { row.appendChild(el('span', 'wh-req', s.need + ' : +' + s.cp)); });
     }
     if (!o.mini) e.appendChild(row);
+    if (o.big) reqs(id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q.have != null && q.have < q.need ? ' wh-nono' : '')); x.appendChild(q.ic()); x.appendChild(document.createTextNode('Needs ' + (q.flag ? 'your ' + q.name : q.need + ' ' + q.name) + (q.have == null || q.flag ? '' : ' (you have ' + q.have + ')'))); e.appendChild(x); });
     if (!o.mini && !o.dock && c.text) {   /* phone dock cards: no rules text (the i button reads it big) */
  var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }
     var gain = el('div', 'wh-gain');
@@ -481,8 +498,8 @@ var WHR = (function () {
       case 'sell': return 'Sell ' + nm(mv.c);
       case 'dock': return 'Sell ' + nm(mv.c) + ' for 3 money';
       case 'keepOf': return 'Keep ' + nm(mv.c);
-      case 'digDisp': return 'Take ' + nm(G.disp[mv.i]);
-      case 'digHand': return 'Swap ' + nm(mv.c);
+      case 'digDisp': return 'Throw away ' + nm(G.disp[mv.i]) + ' and refill the display';
+      case 'digHand': return 'Swap ' + nm(mv.c) + ' for a new card';
       case 'moveIn': return 'Move in ' + nm(mv.c);
       case 'assert': return 'Claim ' + nm(mv.p);
       case 'trance': return 'Copy ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival') + "'s " + actName(mv.a);
@@ -506,6 +523,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

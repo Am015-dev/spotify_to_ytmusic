@@ -31,9 +31,9 @@ function visibleActs(mv){return mv.filter(m=>m.t!=='act'||(taught(actKind(m.a))&
 function wantNews(){return !!ANIM&&!UI.noNews}
 function touchesMe(e,me){if(me<0)return false;const m=e.m;if(!m)return e.s===me;if(m.s===me||m.v===me)return true;if(m.ids&&m.ids.some(id=>ownerOf(id)===me))return true;return false}
 const BIGK=['inf','steal','elim','kcsteal','rm','inv','tac','fav'];
-// Royal Audit halves every other bid: say what the numbers became
+// Royal Audit sets every other bid to 0: say what the numbers became
 function auditLine(s){const me=vs();return (s===me?'You play':sideName(s)+' plays')+' Royal Audit. '+G.pl.map((p,i)=>i===s||p.bid==null?'':(i===me?'Your ':sideName(i)+'\u2019s ')+cinfo(p.bid).strength+' counts as '+G.bstr[i]).filter(Boolean).join(', ')+'.'}
-// your revealed bid counts differently from the number printed on it (Royal Audit halves it, Ward Towers adds 3)
+// your revealed bid counts differently from the number printed on it (Royal Audit sets it to 0, Ward Towers adds 5)
 function bidNote(){const me=vs();if(me<0||!G||!G.bidRev||!G.bstr)return null;const b=G.pl[me].bid;if(b==null||b<0)return null;const pr=cinfo(b).strength,v=G.bstr[me];return v==null||v<0||v===pr?null:{pr,v,why:v>pr?'Towers':'Audit'}}
 // cards turned up for a Clash: one caption with every side's card and its number
 function flipItem(l0){const L=G.log.filter(e=>e.i>l0&&/ reveals .*\(\d+\)/.test(e.t)&&!/reveals their hand/.test(e.t));if(!L.length||!G.clash)return null;const me=vs(),nums=e=>(e.t.match(/\((\d+)\)/g)||[]).map(x=>+x.slice(1,-1)),vals={};for(const e of L)vals[e.s]=nums(e);
@@ -187,9 +187,9 @@ function adviseDay(s,mv){const me=s;const P0=preview();if(!P0)return null;const 
   const fl=acts.find(m=>m.a==='cmd:flank'||m.a==='t:cln_t2');if(fl&&o0===0&&[0,1,2].some(r=>r!==G.clash.r&&!G.reg[r].done))return {m:fl,why:'You cannot win here ('+vsTxt(P0)+'). Flank moves the card to a region yet to fight. It still counts there.'};
   return done?{m:done,why:'Nothing you can do here changes the result ('+vsTxt(P0)+').',P:P0}:null}
 // ---------------------------------------------------------------- confirm sheet: anything that resolves at once and can hurt shows "your N vs their M" first
-function stealPreview(s,m){const P=G.pl[s],V=G.pl[m.s2],T=V.ks[m.j];if(!T)return '';const bid=G.bstr[s],crew=G.pl[s].ks.some(x=>x&&x.kc===9)?2:0;const theirs=cinfo(T.occ).strength+(V.ks.some(x=>x&&x.kc===5)?3:0);
-  const zero=P.bid!=null&&cinfo(P.bid).text&&/treat the Occupying card's Strength as 0/.test(cinfo(P.bid).text);
-  return 'Your bid '+bid+(crew?' + 2 (Knife Guild) = '+(bid+crew):'')+' vs their '+esc(cinfo(T.occ).name)+' '+(zero?'0 (your card ignores it)':theirs)+': you take '+esc(TB.kingdomInfo(T.kc).name)+'. Their '+esc(cinfo(T.occ).name)+' goes back to their hand. Your bid card is tucked under it.'}
+function stealPreview(s,m){const P=G.pl[s],V=G.pl[m.s2],T=V.ks[m.j];if(!T)return '';const bid=G.bstr[s],crew=G.pl[s].ks.some(x=>x&&x.kc===9)?3:0;const theirs=cinfo(T.occ).strength+(V.ks.some(x=>x&&x.kc===5)?5:0);
+  const zero=P.bid!=null&&(cinfo(P.bid).fx||[]).includes('steal0');
+  return 'Your bid '+bid+(crew?' + 3 (Knife Guild) = '+(bid+crew):'')+' vs their '+esc(cinfo(T.occ).name)+' '+(zero?'0 (your card ignores it)':theirs)+': you take '+esc(TB.kingdomInfo(T.kc).name)+'. Their '+esc(cinfo(T.occ).name)+' goes back to their hand. Your bid card is tucked under it.'}
 function confirmHTML(k){const s=viewSeatForQ();if(s==null)return '';const m=legal(s).find(x=>x.k===k);if(!m)return '';let body='';
   if(m.t==='take'){const K=TB.kingdomInfo(m.kc);return popShell(esc(K.name),'<div class="cf"><p class="cf-p">'+gloss(K.text)+'</p><div class="pp-act"><button class="btn pri" data-a="mv" data-k="'+esc(k)+'">Take this card</button><button class="btn" data-a="pclose">Look at others</button></div></div>','cf-b')}
   if(m.t==='steal')body='<p class="cf-p">'+stealPreview(s,m)+'</p>';
