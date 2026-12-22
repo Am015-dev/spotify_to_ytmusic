@@ -49,8 +49,20 @@ document.addEventListener('click', function (e) {
 });
 addEventListener('resize', function () { if ($('.aimtag')) aimTags(); });
 // ---------------- when a thing matters for the first time
+// a new thing of an add-on box, the first time it is on the table before me (once ever, also outside the first game)
+var BOXTIPS = [
+  ['nectar', function () { return G.box.x2; }, '#foods .fp[data-f="nectar"]', 'Nectar pays for any food. It is lost when the round ends.'],
+  ['mats', function () { return PP.mat2(G); }, '#mat .mr[data-h="0"] .sp.first', 'New mats: other gains, and other trades.'],
+  ['nec3', function () { return G.box.x2 && G.pl[UI.view].nec && G.pl[UI.view].nec.some(Boolean); }, '#mat .nq', 'Spent nectar lies by its row. Most there: 5 points at the end.'],
+  ['teal', function () { return G.pl[UI.view].hand.some(function (id) { return PP.power(id).col === 'teal'; }); }, '#hand .bird[data-col="teal"]', 'The hourglass: this bird works when each round ends.'],
+  ['yellow', function () { return G.pl[UI.view].hand.some(function (id) { return PP.power(id).col === 'yellow'; }); }, '#hand .bird[data-col="yellow"]', 'This bird works once, at the end of the game.'],
+  ['over', function () { return G.pl[UI.view].hand.some(function (id) { return overFor(id).length; }); }, '#hand .bird.can', 'Some birds may be laid on top of one of yours.']];
+function boxTip() {
+  if (!G || !G.box || UI.fast || !myTurn() || G.q || panelUp() || $('.tip')) return; var K = 'pp-boxtips', T = {}; try { T = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { }
+  BOXTIPS.some(function (x) { if (T[x[0]] || !x[1]() || !tip($(x[2]), x[3], x[0])) return false; T[x[0]] = 1; try { localStorage.setItem(K, JSON.stringify(T)); } catch (e) { } return true; });
+}
 function coachTurn() {   // my turn begins
-  if (!coachOn()) return; UI.tipsT = 0; clearTimeout(UI.idleT);
+  boxTip(); if (!coachOn()) return; UI.tipsT = 0; clearTimeout(UI.idleT);
   var me = UI.view, p = G.pl[me], n = p.cubes, T = UI.told || {}, rows = [0, 1, 2], eggs = PP.eggsOn(p), row = rows.filter(function (h) { return p.board[h].length >= 1 && p.board[h].length < 5; })[0];
   var star = $('#hand .bird.star,#shop .bird.star'), pw = rows.filter(function (h) { return p.board[h].some(function (x) { return PP.power(x.id).col === 'brown'; }); })[0];
   if (!T.cubes) tell('cubes', $('#heap'), 'Each cube is one turn. You have ' + n + ' this round.');
