@@ -9,7 +9,7 @@ SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.j
        'icons.js': os.path.join(S, 'icons.js'), 'names.js': os.path.join(S, 'names.js'), 'map.js': os.path.join(S, 'map.js'), 'data.js': os.path.join(S, 'data.js'), 'cards.js': os.path.join(S, 'cards.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'combat.js': os.path.join(S, 'combat.js'), 'effects.js': os.path.join(S, 'effects.js'), 'ai.js': os.path.join(S, 'ai.js'),
        'titleart.js': os.path.join(S, 'titleart.js'), 'mapview.js': os.path.join(S, 'mapview.js'), 'ui.js': os.path.join(S, 'ui.js'), 'dice.js': os.path.join(S, 'dice.js'), 'sheets.js': os.path.join(S, 'sheets.js'), 'guide.js': os.path.join(S, 'guide.js'), 'tutor.js': os.path.join(S, 'tutor.js'),
-       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'), 'simple.js': os.path.join(S, 'simple.js'), 'pace.js': os.path.join(S, 'pace.js'), 'table.js': os.path.join(S, 'table.js'), 'arc.js': os.path.join(S, 'arc.js'),
+       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'), 'simple.js': os.path.join(S, 'simple.js'), 'pace.js': os.path.join(S, 'pace.js'), 'table.js': os.path.join(S, 'table.js'), 'cardart.js': os.path.join(S, 'cardart.js'), 'arc.js': os.path.join(S, 'arc.js'),
        'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'campaign.js': os.path.join(S, 'campaign.js'), 'story.js': os.path.join(S, 'story.js'), 'stages.js': os.path.join(S, 'stages.js'), 'tab2.js': os.path.join(S, 'tab2.js'), 'book.js': os.path.join(S, 'book.js'), 'drag.js': os.path.join(S, 'drag.js'), 'director.js': os.path.join(S, 'director.js'), 'desk.js': os.path.join(S, 'desk.js'), 'first.js': os.path.join(S, 'first.js')}
 font = lambda fam, f: "@font-face{font-family:'%s';font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, base64.b64encode(open(os.path.join(S, f), 'rb').read()).decode())
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-menu.css', 'gx-scenario-tutor.css', 'gx-campaign.css'))
@@ -27,7 +27,7 @@ body = rd(os.path.join(S, 'body.html'))
 gwimg = {k: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, k + '.webp'), 'rb').read()).decode() for k in ('terrain',)}
 cardimg = {os.path.splitext(f)[0]: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, 'cards', f), 'rb').read()).decode() for f in sorted(os.listdir(os.path.join(GA, 'cards'))) if f.endswith('.webp')}   # card pictures, one copy each
 cardart = json.load(open(os.path.join(D, 'card-art.json'), encoding='utf-8'))
-cardart.update({cid: 'own-' + cid for cid in cardart if 'own-' + cid in cardimg})   # owner card art (ART-HOWTO.md): src/art/cards/own-<card id>.webp replaces the borrowed picture
+cardart.update({k[4:]: k for k in cardimg if k.startswith('own-')})   # owner card art (ART-HOWTO.md): src/art/cards/own-<card id>.webp replaces the borrowed picture
 cardart = {cid: os.path.splitext(os.path.basename(p))[0] for cid, p in cardart.items()}   # card id -> picture stem
 assert all(s in cardimg for s in cardart.values()), 'card picture missing: run tools/card-art.py'
 SA = os.path.join(GA, 'story')   # story art slots (ASSET-SLOTS.md): src/art/story/<slot>.webp, embedded when present

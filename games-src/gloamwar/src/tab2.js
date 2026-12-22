@@ -159,7 +159,7 @@ T2.pendTg = function (tg, ms, p) {
   return tg;
 };
 T2.BTOK = { field: ['Fight', 'swords'], walls: ['Walls', 'strong'], cont: ['Fight on', 'swords'], cease: ['Stop', 'broken'], stand: ['Stand', 'shield'], stop: ['Stop', 'broken'], extend: ['Press', 'swords'], stay: ['Stay', 'shield'], adv: ['Advance', 'army'] };
-T2.CAS = { r: ['Lose 1 skutatos', 'army', 'One foot soldier fewer'], e: ['1 cataphract becomes a skutatos', 'shield', 'He loses horse and mail, but lives'], E: ['Lose 1 cataphract', 'broken', 'He takes both hits'] };
+T2.CAS = { r: ['Lose 1 skutatos', 'army', 'One foot soldier fewer'], e: ['Unhorse 1 cataphract', 'shield', 'He fights on as a skutatos'], E: ['Lose 1 cataphract', 'broken', 'He takes both hits'] };
 T2.battleTg = function (tg, ms) {
   ms.forEach(function (m) {
     if (m.t === 'bcard') { if (m.c && T2.has('cards')) tg.card[m.c] = { m: m, battle: 1 }; else tg.bdice = { m: m }; }
