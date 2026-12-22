@@ -40,14 +40,16 @@
     var G = { v: 2, rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, n: n, nPhases: o.phases || 5, phase: 0, round: 0,
       seats: [], P: [], depots: {}, goodsAt: {}, black: [], bag: {}, bagB: [], gbag: [], rg: [], white: 1, order: [], ti: 0, pend: [], arrc: 0,
       colTaken: {}, over: false, log: [], noBlack: !!o.noBlack, turn: 0, seq: 0, winner: null, solo: n === 1, teams: teams, sameMap: !!o.sameMap };
+    var R = G.rule = o.rule || {};   /* one stop of the journey: {goods, silver, workers: what everybody starts with; gift: {colour: points per tile built}; mine, sale: silver; lane: price; lore: [ids that come up first]} */
     if (o.rounds && o.rounds < 5) G.nRounds = o.rounds;   /* short coached game: fewer rounds per season */
     G.seed0 = G.rs;
     for (var i = 0; i < n; i++) {
       var s = (o.seats && o.seats[i]) || {};
-      G.seats.push({ name: s.name || (i === 0 ? 'You' : V.SEATNAME[i]), human: s.human != null ? !!s.human : i === 0, ai: s.ai || 'normal', style: s.style || null });
+      G.seats.push({ name: s.name || (i === 0 ? 'You' : V.SEATNAME[i]), human: s.human != null ? !!s.human : i === 0, ai: s.ai || 'normal', style: s.style || null, skill: s.skill });
     }
     var maps = seatMaps(G, o.map || 1);
     var all = shuffle(G, V.pool()); Object.keys(V.COLNAME).forEach(function (c) { G.bag[c] = all.filter(function (x) { return !x.b && x.t === c; }); }); G.bagB = shuffle(G, all.filter(function (x) { return x.b; }));   /* black-backed tiles feed only the back lane */
+    if (R.lore) [G.bag.know, G.bagB].forEach(function (b) { var known = function (x) { return x.t !== 'know' || R.lore.indexOf(x.k) >= 0; }; b.splice.apply(b, [0, b.length].concat(b.filter(function (x) { return !known(x); }), b.filter(known))); });   /* dealt from the end: the lore of later stops lies at the bottom */
     for (var g = 1; g <= 6; g++) for (var k = 0; k < 7; k++) G.gbag.push(g);
     shuffle(G, G.gbag);
     var first = []; for (i = 0; i < n; i++) first.push(i); shuffle(G, first);
@@ -56,10 +58,10 @@
       var ks = V.mapOf(p).KEEPS; p.home = i === 0 && ks.indexOf(o.keep) >= 0 ? o.keep : V.mapOf(p).HOME;
       var hk = G.bag.castle.pop(); hk.home = true; p.estate[p.home] = hk;   /* the start keep is one of the 16 */
       if (n === 1) p.nolim = true;   /* solo: no limit on goods kinds */
-      for (k = 0; k < 3; k++) addGoods(p, G.gbag.pop());
+      p.lane = R.lane || 2; for (k = 0; k < (R.goods || 3); k++) { var cr = G.gbag.pop(); if (!addGoods(p, cr)) { G.gbag.unshift(cr); k--; } }
       G.P.push(p);
     }
-    first.forEach(function (seat, k) { G.P[seat].workers = k + 1; G.P[seat].arr = n - k; });
+    first.forEach(function (seat, k) { G.P[seat].workers = R.workers || k + 1; G.P[seat].arr = n - k; if (R.silver) G.P[seat].silver = R.silver; });
     if (n === 1) G.P[0].workers = 2;   /* solo: 1 silver, 2 workers, 3 goods */
     if (teams) [[0, 2], [1, 3]].forEach(function (tm) {   /* 2 v 2: partners share one pool of silver, workers and goods */
       var a = G.P[tm[0]], b = G.P[tm[1]]; a.silver += b.silver; a.workers += b.workers; a.nolim = b.nolim = true;
@@ -114,7 +116,7 @@
     if (p.know['wk2']) d = Math.ceil(d / 2);
     return d;
   };
-  V.blackCost = function () { return 2; };
+  V.blackCost = function (p) { return p && p.lane || 2; };
   V.buyTile = function (G, m) { return m.v ? G.depots[m.v][m.slot] : G.black[m.slot]; };   /* v = a numbered stall (Market Pass), none = the back lane */
   V.goodsTypes = function (p) { return Object.keys(p.goods).filter(function (k) { return p.goods[k] > 0; }).map(Number); };
   function hasBuilt(p, i) { return !!p.estate[i]; }
@@ -258,6 +260,7 @@
     var p = G.P[s], CELLS = V.mapOf(p).CELLS, c = CELLS[ci]; p.estate[ci] = t;
     ev.push({ e: 'place', p: s, tile: t, cell: ci, chain: !!chained });
     if (chained) p.stat.chain++;
+    if (G.rule && G.rule.gift && G.rule.gift[t.t]) score(G, s, G.rule.gift[t.t], 'gift', ci, ev);
     /* region complete */
     var reg = V.mapOf(p).REGIONS[c.reg];
     if (!p.regDone[reg.id] && reg.cells.every(function (x) { return p.estate[x]; })) {
@@ -296,7 +299,7 @@
   function sell(G, s, g, ev) {
     var p = G.P[s], cnt = p.goods[g] || 0; if (!cnt) return;
     p.goods[g] = 0; delete p.goods[g]; p.sold += cnt; p.kinds[g] = 1; p.stat.sales++;
-    var sil = 1 + (p.know['saleSil'] ? 1 : 0); p.silver += sil;
+    var sil = 1 + (p.know['saleSil'] ? 1 : 0) + (G.rule && G.rule.sale || 0); p.silver += sil;
     ev.push({ e: 'sell', p: s, g: g, n: cnt }); ev.push({ e: 'silver', p: s, n: sil });
     score(G, s, V.saleVP(G, p, cnt), 'goods', null, ev);
     if (p.know['saleWk']) { p.workers++; ev.push({ e: 'workers', p: s, n: 1 }); }
@@ -309,7 +312,7 @@
     /* season end: mines */
     G.P.forEach(function (p) {
       var mines = 0; for (var k in p.estate) if (p.estate[k].t === 'mine') mines++;
-      p.silver += mines; if (p.know['mineWk']) p.workers += mines;
+      p.silver += mines * (G.rule && G.rule.mine || 1); if (p.know['mineWk']) p.workers += mines;
     });
     G.log.push({ k: 'season', phase: G.phase });
     G.phase++;

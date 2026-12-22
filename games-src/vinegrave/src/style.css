@@ -208,7 +208,6 @@ html:root body .gx-app .gx-dock{background:var(--tray);border-radius:18px 18px 0
 .mlist{display:grid;gap:12px;padding:6px 4px}.mlist .btn{min-height:52px;font-size:18px}
 .loglist div{padding:5px 0;border-bottom:1px solid var(--line)}
 .refc{width:150px;height:210px}
-.gxc{background:#cfe6c0!important}.gxc-ib{color:var(--ink)!important;background:var(--paper)!important;border-color:var(--line)!important}.gxc-htitle{text-shadow:none!important}
 /* ---- phone ---- */
 @media (max-width:759px){
   #stall{display:none}
@@ -371,6 +370,17 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 .qb{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 @media (min-width:760px){#qbox .cds{display:flex;flex-wrap:wrap;gap:12px}#qbox .cds .cd{width:150px;height:212px;flex:0 0 150px}#qbox .cds .cd .pic{height:92px}}
 @media (max-width:759px){.gotc{display:none}}
+/* ---- the journey: the kit's map in the colours of the island ---- */
+.gxc.gxj-on{--gxj-card:#fffaf0;--gxj-ink:#3f2f22;--gxj-dim:#6a5646;--gxj-line:#e3d3b6;--gxj-go:#b3472f;--gxj-road:#f3dfae;--gxj-road-edge:#a98149;--gxj-walk:#dc5844;--gxj-walk-edge:#8d2f24;--gxj-ahead:#b98c4c;--gxj-next:#dc5844;--gxj-done:#559c48;--gxj-head:#5e3f22}
+.gxj-on .gxj-lv{background:#432b15}.gxj-on .gxj-lv button[aria-pressed=true]{background:var(--gold)}
+.cfinds{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;margin:0 0 16px}
+.cfinds span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:96px;text-align:center;line-height:1.1;font-size:17px;color:var(--soft)}
+.cfinds svg{height:66px;margin-bottom:4px}.cfinds .on{color:var(--ink)}
+@media (max-width:899px){.cfinds{grid-template-columns:repeat(3,1fr)}.cfinds span{font-size:16px;min-height:66px}.cfinds svg{height:46px}}
+#barstat .td{white-space:nowrap;margin-left:7px;padding-left:7px;border-left:2px solid var(--line)}#barstat .td svg{width:17px;height:15px;vertical-align:-2px;margin-right:3px}#barstat .td.done{color:#2f6d2f}
+.goal.today{box-shadow:0 0 0 3px var(--gold),var(--sh)}
+@media (max-width:759px){#barstat{padding:8px 6px}#barstat .td{margin-left:3px;padding-left:4px;border-left-width:1px}#barstat .td svg{margin-right:1px;width:14px}}
+:root{--gxs-room:#5e3f22;--gxs-cloth:#b3472f;--gxs-cloth2:#97391f;--gxs-sky:#a9dcf0;--gxs-paper:#fffaf0;--gxs-ink:#3f2f22;--gxs-go:#b3472f;--gxs-mark:#b3472f;--gxs-mark-off:#e3d3b6;--gxs-font:inherit}
 /* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
-#rulesd .rules :is(p,li){max-width:29em}#prefd .gx-row-l small{font-size:16px!important}
+#prefd .gx-row-l small{font-size:16px!important}
 #prefd :is([aria-pressed=true],[aria-checked=true]):is(button){background:#f0c04a;color:#241a12;box-shadow:inset 0 0 0 2px #241a12}

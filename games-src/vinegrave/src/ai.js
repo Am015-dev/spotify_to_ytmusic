@@ -67,8 +67,10 @@
   }
   // gentle = the first game: in 3 turns of 10 no combination is seen, so the rival has steady scores and seldom runs away
   var LV = { hint: { d: 3, noise: 0 }, novice: { d: 0, noise: 6 }, gentle: { d: 1, noise: 4, dull: 0.3 }, easy: { d: 1, noise: 3.2 }, normal: { d: 3, noise: 0.6 }, hard: { d: 4, noise: 0, deep: 5 } };
+  // the rivals of the journey: 'j0' to 'j100'. j0 sees no combination, j50 is the Easy rival, above it they look further and judge better
+  function dial(x) { return x <= 50 ? { d: 1, noise: 6 - x * 0.056, dull: 1 - x / 50 } : { d: x < 75 ? 2 : 3, noise: 3.2 - (x - 50) * 0.052 }; }
   function choose(G, lvl, style) {
-    var s = VG.actor(G); if (s < 0) return null; var L = LV[lvl] || LV.normal, w = style && typeof style === 'object' ? style : wOf(style || G.p[s].style, G.side), H = blind(G, s); H.rng = (G.rng ^ 0x9e3779b9) >>> 0;
+    var s = VG.actor(G); if (s < 0) return null; var L = LV[lvl] || (/^j\d+$/.test(lvl) ? dial(+lvl.slice(1)) : LV.normal), w = style && typeof style === 'object' ? style : wOf(style || G.p[s].style, G.side), H = blind(G, s); H.rng = (G.rng ^ 0x9e3779b9) >>> 0;
     if (G.q) return pickAnswer(H, s, w); var out = think(H, s, w, L.dull && VG.rng(H) < L.dull ? 0 : L.d, L.d > 3 ? 260 : 150); if (!out.length) return { t: 'pass' };
     if (L.deep) out.slice(0, L.deep).forEach(function (o) { o.v += 0.55 * (tail(H, s, w, o.seq) - o.v); });   // hard: play the round on alone after each of the best turns
     if (L.noise) out.forEach(function (o) { o.v += (VG.rng(H) - 0.5) * 2 * L.noise * (o.m.t === 'pass' ? 0.3 : 1); });

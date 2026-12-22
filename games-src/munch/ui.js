@@ -52,7 +52,7 @@ function cardHTML(id,o){o=o||{};const c=cd(id);const cls=['card',c.d==='door'?'d
 function modalArt(k){const m=$('#modal');if(!m)return;['title','win','lose'].forEach(n=>m.classList.toggle('art-'+n,k===n))}
 function render(){const root=$('#app');if(!root)return;syncMenu();if(typeof netRender==='function')netRender();
   document.documentElement.classList.toggle('dk-title',!G);
-  if(!G){if(typeof musicSync==='function')musicSync();setHTML(root,'');setHTML($('#side'),'<div id="prompt"><p>Set up a game to start.</p></div>');$('#docktitle').textContent='Doorkick Dungeon';const sc0=$('#modal .dlg'),st0=sc0?sc0.scrollTop:0;setHTML($('#modal'),startHTML());const sc1=$('#modal .dlg');if(sc1&&UI.quick)sc1.scrollTop=st0;$('#modal').hidden=false;modalArt('title');if(GX.open&&GX.open!=='dkRules'&&GX.open!=='dkNet')GX.close();return}
+  if(!G){if(typeof musicSync==='function')musicSync();setHTML(root,'');setHTML($('#side'),'<div id="prompt"><p>Set up a game to start.</p></div>');$('#docktitle').textContent='Doorkick Dungeon';const sc0=$('#modal .dlg'),st0=sc0?sc0.scrollTop:0;setHTML($('#modal'),startHTML());const sc1=$('#modal .dlg');if(sc1&&UI.quick)sc1.scrollTop=st0;$('#modal').hidden=false;modalArt('title');if(GX.open&&GX.open!=='dkNet')GX.close();return}
   scanLog();if(typeof musicSync==='function')musicSync();const me=viewSeat();sinceTrack(me);const s=sideToAct();if(UI.sell&&!(me>=0&&validMoves(me).some(m=>m.act==='sell')))UI.sell=null;
   if(UI.menu&&UI.menu.ask&&!(me>=0&&validMoves(me).some(m=>m.act==='ask')))UI.menu=null;
   // hot-seat: hide the hand while the device passes between human players
@@ -83,7 +83,7 @@ function expireFx(){if(!G)return;const now=Date.now();if(UI.toast&&UI.toast.unti
 // only touch the DOM when the markup really changed (a click in flight keeps its button)
 function setHTML(el,h){if(!el)return;h=emo(h);if(el._h===h)return;el._h=h;el.innerHTML=h}
 function syncMenu(){const b=$('#dkMenuBody');if(!b)return;const so=typeof SND!=='undefined'?SND.on:true,mu=typeof SND!=='undefined'?SND.music:true;const sp=UI.speed<1?'slow':UI.speed>1?'fast':'normal';
-  GX.short('dkMenu',b,()=>[['How to play',()=>GX.show('dkRules')],['Diary',()=>GX.show('dkLog')],['New game','new']],()=>{b.innerHTML=`<div class="menu">${typeof tutBtn==='function'?tutBtn('btn'):''}<button class="btn" data-a="snd">${ic(so?'sound':'mute')} Sound effects: ${so?'on':'off'}</button><button class="btn" data-a="mus">${ic('music')} Music: ${mu?'on':'off'}</button><button class="btn" data-a="music">${ic('music')} Pick the songs…</button><button class="btn" data-a="speed">${ic(sp)} Rivals’ turns: ${sp==='normal'?'one stop after each':sp==='slow'?'play on, slowly':'play on by themselves'}</button><button class="btn" data-a="pause">${ic(UI.pause?'play':'pause')} ${UI.pause?'Resume':'Pause'} the computer</button>${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'}):''}<button class="btn" data-a="gfx">${ic('gem')} Graphics: ${typeof GFX!=='undefined'?GFX.name():'High'}</button>${typeof PerfHUD!=='undefined'?PerfHUD.buttonsHTML('btn'):''}</div>`})}
+  GX.short('dkMenu',b,()=>[['How to play',()=>{GX.close();GXR.open()}],['Diary',()=>GX.show('dkLog')],['New game','new']],()=>{b.innerHTML=`<div class="menu">${typeof tutBtn==='function'?tutBtn('btn'):''}<button class="btn" data-a="snd">${ic(so?'sound':'mute')} Sound effects: ${so?'on':'off'}</button><button class="btn" data-a="mus">${ic('music')} Music: ${mu?'on':'off'}</button><button class="btn" data-a="music">${ic('music')} Pick the songs…</button><button class="btn" data-a="speed">${ic(sp)} Rivals’ turns: ${sp==='normal'?'one stop after each':sp==='slow'?'play on, slowly':'play on by themselves'}</button><button class="btn" data-a="pause">${ic(UI.pause?'play':'pause')} ${UI.pause?'Resume':'Pause'} the computer</button>${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'}):''}<button class="btn" data-a="gfx">${ic('gem')} Graphics: ${typeof GFX!=='undefined'?GFX.name():'High'}</button>${typeof PerfHUD!=='undefined'?PerfHUD.buttonsHTML('btn'):''}</div>`})}
 function syncGfxBtn(){const g=$('#gfxbtn');if(g&&typeof GFX!=='undefined')g.innerHTML=`${ic('gem')} ${GFX.name()}`;syncMenu()}
 function dockTitle(me){const s=sideToAct();if(G.winner)return 'Game over';if(s<0)return 'Turn '+G.turn;const p=P(s);return (s===me&&p.human?'Your move':p.human?p.nm+'’s move':p.nm+' is thinking…')+' · turn '+G.turn}
 function recentHTML(){if(!G||!G.log.length||PB.cur)return '';const me=viewSeat();const told=typeof sinceHTML==='function'&&sinceHTML(me);
@@ -296,7 +296,6 @@ function xCount(k){return CARDS.filter(c=>c.x3===k).reduce((s,c)=>s+(c.cp||1),0)
 function exAllOn(){return EXPS.length>0&&EXPS.every(e=>DEFEX[e.k])}
 function quickSum(){const n=UI.n||DEFN,m=EXPS.filter(e=>DEFEX[e.k]).length;return `${n} heroes, ${m?m===1?'1 expansion':m+' expansions':'no expansions'}`}
 function exFirst(k){if(!DEFEX[k])return '';let s={};try{s=JSON.parse(localStorage.getItem('dkd_exseen')||'{}');if(s[k])return '';s[k]=1;localStorage.setItem('dkd_exseen',JSON.stringify(s))}catch(e){}return EXTIP[k]}
-function rulesHTML(){return p2Legend()+RULES_HTML}
 // ---- input ----
 function uiAct(m){p2Flush();if(UI.lessonNow){learnDone(UI.lessonNow);UI.lessonNow=null}const me=viewSeat();const s=m.seat!=null?m.seat:me;UI.menu=null;if(m.act==='sell')UI.sell=null;if(G&&G.mode==='net'&&typeof netAct==='function'){netAct(m);render();return}const ok=gameAct(m,s);if(!ok)render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-mv],[data-a],[data-card],[data-start],[data-set],[data-opp]');if(!t)return;
@@ -320,7 +319,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mv],[data-
   if(a==='sellx'){UI.sell=null;render();return}
   if(a==='sellone'){const me=viewSeat();if(me>=0&&sellable(P(me)).includes(+t.dataset.id)){UI.sell=[+t.dataset.id];UI.menu=null;UI.zoom=null;if(GX.open==='dkCard')GX.close();render()}return}
   if(a==='iam'){UI.lastSeat=UI.pass;UI.pass=null;render();return}
-  if(a==='rules'){GX.show('dkRules');return}
+  if(a==='rules'){GXR.open();return}
   if(a==='new'){G=null;UI.info=true;UI.menu=null;UI.zoom=null;UI.sell=null;GX.close();render();return}
   if(a==='load'){try{G=JSON.parse(localStorage.getItem(SAVE));UI.pass=null;UI.lastSeat=-1;refresh()}catch(e){G=null;render()}return}
   if(a==='gfx'&&typeof GFX!=='undefined'){GFX.cycle();syncGfxBtn();return}
@@ -362,7 +361,6 @@ GX.drawer('dkOpp','Rivals: gear and cards',$('#dkOppBody'),true);
 GX.drawer('dkCard','Card',$('#dkCardBody'));
 GX.drawer('dkDun','Dungeon',$('#dkDunBody'));
 GX.drawer('dkTrade','Trade items',$('#dkTradeBody'));
-GX.drawer('dkRules','How to play',$('#dkRulesBody'),true);$('#dkRulesBody').innerHTML=rulesHTML();
 GX.drawer('dkMenu','Menu',$('#dkMenuBody'));
 GX.drawer('dkMusic','Music',$('#dkMusicBody'));
 function renderMusic(){const b=$('#dkMusicBody');if(!b||typeof MSLOTS==='undefined')return;const on=SND.music;let vol=.5;try{vol=GA.state().musVol}catch(e){}

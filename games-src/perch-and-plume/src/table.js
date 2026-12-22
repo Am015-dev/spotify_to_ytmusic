@@ -61,7 +61,7 @@ function handOrder(seat, ids) {
 
 // ---------------- pieces
 var CUBEC = [['#e9604c', '#ff9a80'], ['#3f8fe8', '#8cc2fb'], ['#8e5bd0', '#c3a1ee'], ['#3aa564', '#8dd6a6'], ['#e58a1f', '#ffc471']];
-function cube(seat, cls) { var c = CUBEC[seat % 5]; return '<i class="cb ' + (cls || '') + '">' + cSVG(CK.p('M16 3 L28 9.500 V22.500 L16 29 L4 22.500 V9.500Z', c[0]) + CK.p('M16 3 L28 9.500 L16 16 L4 9.500Z', c[1]) + CK.l('M16 16 V29', 2.6), '0 0 32 32') + '</i>'; }
+function cube(seat, cls) { var c = CUBEC[seat % 5]; return '<i class="qube ' + (cls || '') + '">' + cSVG(CK.p('M16 3 L28 9.500 V22.500 L16 29 L4 22.500 V9.500Z', c[0]) + CK.p('M16 3 L28 9.500 L16 16 L4 9.500Z', c[1]) + CK.l('M16 16 V29', 2.6), '0 0 32 32') + '</i>'; }
 function cubes(seat, n) { var h = ''; for (var i = 0; i < n; i++) h += cube(seat); return h; }
 function portraitHTML(face) { return '<span class="art pbird">' + PP_PLACE.face(face) + '</span>'; }   // every player is a bird of the game: the same one walks the journey map
 function backs(n) { return '<i class="cardback"></i><b>' + n + '</b>'; }
@@ -111,7 +111,7 @@ function render() {
   if (!G) return;
   layTable();
   var s = S(), me = UI.view; syncDice(s.feeder);
-  $('#rnd').textContent = 'Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + ': ' + (s.phase === 'over' ? 'the end' : UI.need === 'goals' ? 'is over' : UI.rvOn && !myTurn() ? G.pl[UI.rv].name + ' plays' : 'your turn');
+  $('#rnd').textContent = 'Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + (UI.counting ? ' is over' : ': ') + (UI.counting ? '' : s.phase === 'over' ? 'the end' : UI.rvOn && !myTurn() ? G.pl[UI.rv].name + ' plays' : 'your turn');
   drawFeeder(s); drawShop(s); drawRivals(s); drawGoals(s); drawPad(s); drawMine(s, me); drawMat(s, me); drawHand(s, me); drawLine(); drawTabs(s); lightUp(s);
   try { coachLook(); } catch (e) { }
 }
@@ -135,7 +135,7 @@ function drawRivals(s) {
   else h += '<div class="rm">' + [0, 1, 2].map(function (r) {
     var here = UI.cube && UI.cube.seat === i && UI.cube.h === r ? UI.cube.c : null, n = p.spent[r] - (here != null && here >= 0 ? 1 : 0);
     return '<div class="rr" data-h="' + r + '"><i class="ri">' + actIcon(ACTS[r]) + '<span class="rn">' + (n > 0 ? cube(i) + (n > 1 ? '<b>' + n + '</b>' : '') : '') + '</span></i>' + [0, 1, 2, 3, 4].map(function (c) {
-      var x = p.board[r][c], cb = here === c ? cube(i, 'stand') : '';
+      var x = p.board[r][c], cb = here === c ? cube(i, 'qstand') : '';
       return x ? '<div class="rb' + (m[r + ':' + c] ? ' new' : '') + '" data-a="oppb" data-s="' + i + '" data-h="' + r + '" data-c="' + c + '" role="button" tabindex="0" aria-label="' + esc(B[x.id].n + ', ' + B[x.id].p + ' points, ' + x.eggs + ' eggs') + '">' + artHTML('bird-' + x.id) + '<b>' + B[x.id].p + '</b>' +
         (x.eggs ? '<em>' + eggIcon('', eggCol(x.id)) + x.eggs + '</em>' : '') + (x.cache + x.tuck ? '<u>+' + (x.cache + x.tuck) + '</u>' : '') + cb + '</div>' : '<div class="rb free" data-h="' + r + '" data-c="' + c + '">' + (c === p.board[r].length ? '<small>' + PP.YIELD[r][c] + '</small>' : '') + cb + '</div>'; }).join('') + '</div>'; }).join('') + '</div>';
   setH(el, h + '<div class="rl"><span id="rvline" role="status" aria-live="polite">' + esc(UI.rvcap[i] || (p.auto ? 'Plays from a pile of action cards.' : esc(q.name) + ' collects birds too.')) + '</span>' + (UI.last && UI.last.seat === i && !UI.rvOn && G.phase === 'play' ? '<button type="button" class="btn sm" data-a="again">Show again</button>' : '') + (UI.rvOn && !UI.fast ? '<button type="button" class="btn sm" data-a="skiprv">Skip</button>' : '') + '</div>');
@@ -143,13 +143,13 @@ function drawRivals(s) {
 // the goal board: a line per round; the 1st and 2nd place hold a cube once counted, before that the faces of those who would stand there now
 function drawGoals(s) {
   var N = G.pl.length, blue = G.goalSide === 'blue', camp = UI.camp && UI.camp.goal ? campGoalLive(G, UI.camp) : null, th = ['1st', '2nd', '3rd'];
-  setH($('#goals'), '<div class="gh"><b>Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + '</b><span>Goals</span></div>' + (camp ? '<div class="gc' + (camp.met ? ' met' : '') + '"><b>Chapter goal</b><span>' + esc(camp.label) + ': ' + esc(camp.cur) + '</span></div>' : '') +
+  setH($('#goals'), '<div class="gh"><b>Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + '</b><span>Goals</span></div>' + (camp ? '<div class="gc' + (camp.met ? ' met' : '') + '"><b>Chapter goal</b><span>' + esc(camp.label) + ': ' + esc(camp.cur) + (camp.met ? ', met' : '') + '</span></div>' : '') +
     G.goals.map(function (gid, r) {
       var res = s.gres[r], now = r === s.round && s.phase !== 'over', cnt = res ? res.cnt : s.pl.map(function (p) { return p.gc[r]; }), pts = PP.GOALPTS[Math.min(r, 3)];
       var place = function (k) { return G.pl.map(function (p, i) { return i; }).filter(function (i) { return cnt[i] > 0 && cnt.filter(function (x) { return x > cnt[i]; }).length === k; }); };
       return '<div class="gr' + (now ? ' now' : '') + (res ? ' done' : '') + '" data-r="' + r + '" data-gx="goalsd" role="button" tabindex="0"><i>' + (r + 1) + '</i><div class="gtx"><b>' + esc(PP.GOL[gid].n) + '</b><span>' + (blue ? 'each 1 point, up to 5' : 'most: ' + pts[0] + ' points, second: ' + pts[1]) + '</span></div>' +
         '<div class="gp">' + (blue ? G.pl.map(function (p, i) { return '<span class="pl"><small>' + esc(whoIs(i)) + '</small><b>' + Math.min(5, cnt[i]) + '</b></span>'; }).join('') : (N > 2 ? [0, 1, 2] : [0, 1]).map(function (k) {
-          return '<span class="pl p' + k + '"><small>' + th[k] + '</small><span class="pt">' + place(k).map(function (i) { return res ? cube(i) : '<u class="' + (i === UI.view ? 'me' : '') + '">' + esc(whoIs(i)) + ' ' + cnt[i] + '</u>'; }).join('') + '</span></span>'; }).join('')) + '</div></div>';
+          return '<span class="pl p' + k + '"><small>' + th[k] + '</small><small class="wp">+' + pts[k] + '</small><span class="pt">' + place(k).map(function (i) { return res ? cube(i) : '<u class="' + (i === UI.view ? 'me' : '') + '">' + esc(whoIs(i)) + ' ' + cnt[i] + '</u>'; }).join('') + '</span></span>'; }).join('')) + '</div></div>';
     }).join(''));
 }
 // the score pad: the six sources of points, one column for each player
@@ -166,11 +166,11 @@ function bonusHTML() {   // my bonus cards, face up at my edge
 function drawMine(s, me) {
   var p = s.pl[me], n = heapOf(s, me), pay = payNow(), eggs = p.score.eggs;
   setH($('#mine'), '<div class="mi me0">' + portraitHTML(G.pl[me].face) + '<b>' + esc(whoIs(me)) + '</b><em data-a="mysc" role="button" tabindex="0">' + p.score.total + '</em></div>' +
-    '<div class="mi heap" id="heap" data-a="heap" role="button" tabindex="0" aria-label="' + n + ' cubes, one for each turn left"><span class="hc">' + cubes(me, n) + '</span><span class="hl"><b>' + n + '</b> ' + (n === 1 ? 'turn' : 'turns') + '<em> left</em></span></div>' +
+    '<div class="mi heap" id="heap" data-a="heap" role="button" tabindex="0" aria-label="' + n + ' cubes, one for each turn left"><span class="hc">' + cubes(me, n) + '</span><span class="cnt"><b>' + n + '</b> ' + (n === 1 ? 'turn' : 'turns') + '<em> left</em></span></div>' +
     '<div class="mi foods" id="foods">' + PP.FOODS.map(function (f) {   // every food has its own place, also when there is none
       var k = p.food[f], up = pay ? pay[f] || 0 : 0, h = ''; for (var i = 0; i < Math.min(k, 5); i++) h += '<i class="' + (i >= Math.min(k, 5) - up ? 'up' : '') + '">' + foodIcon(f) + '</i>';
       return '<button type="button" class="fp' + (k ? '' : ' no') + '" data-a="fd" data-f="' + f + '" aria-label="' + k + ' ' + f + '"><span>' + (h || '<i>' + foodIcon(f) + '</i>') + '</span><b>' + k + '</b><em>' + f + '</em></button>'; }).join('') + '</div>' +
-    '<div class="mi ebox" id="ebox" data-a="ebox" role="button" tabindex="0">' + EGGBOX + '<span class="hl"><b>' + eggs + '</b> ' + (eggs === 1 ? 'egg' : 'eggs') + '<em> in my nests</em></span></div>' + bonusHTML());
+    '<div class="mi ebox" id="ebox" data-a="ebox" role="button" tabindex="0">' + EGGBOX + '<span class="cnt"><b>' + eggs + '</b> ' + (eggs === 1 ? 'egg' : 'eggs') + '<em> in my nests</em></span></div>' + bonusHTML());
 }
 var EGGBOX = cSVG(CK.p('M6 34 L10 22 H70 L74 34Z', '#d9c7ae') + ['#bfe8f7', '#ffe39c', '#ffc9d6'].map(function (c, i) { return '<path d="M' + (22 + i * 18) + ' 8 q8 0 8 14 h-16 q0 -14 8 -14Z" fill="' + c + '"/>'; }).join('') + CK.p('M4 32 H76 L72 48 H8Z', '#c9b192') + CK.l('M28 34 V46 M52 34 V46', 2.4), '0 0 80 52', 'box');
 function drawMat(s, me) {
@@ -181,9 +181,9 @@ function drawMat(s, me) {
     setH($('#mat .mhd[data-h="' + r + '"]'), actIcon(ACTS[r]) + '<b>' + cap1(HABN[r]) + '</b><span class="us">' + cubes(me, k) + '</span>');
     var order = {}; if (use) for (var c0 = n - 1; c0 >= 0; c0--) if (PP.power(row[c0].id).col === 'brown') order[c0] = ++ord;
     for (var c = 0; c < 6; c++) {
-      var cel = cellEl(r, c), x = row[c], w = stand === c ? cube(me, 'stand') : use && c === n ? cube(me, 'pale') : '';
+      var cel = cellEl(r, c), x = row[c], w = stand === c ? cube(me, 'qstand') : use && c === n ? cube(me, 'pale') : '';
       if (x) setH(cel, lodger(x, 'data-a="bird" data-h="' + r + '" data-c="' + c + '"', (UI.sel && UI.sel.eggs || []).some(function (e) { return e[0] === r && e[1] === c; }) ? 'pays' : '', (order[c] ? '<em class="od">' + order[c] + '</em>' : '') + w));
-      else if (c < 5 && pv && pv.k === 'card' && pv.h === r && c === n) setH(cel, '<div class="ghost">' + lodger({ id: pv.id, eggs: 0, cache: 0, tuck: 0 }, 'data-a="slot" data-h="' + r + '" data-c="' + c + '"') + '</div>');
+      else if (c < 5 && pv && pv.k === 'card' && pv.h === r && c === n) setH(cel, '<div class="palebird">' + lodger({ id: pv.id, eggs: 0, cache: 0, tuck: 0 }, 'data-a="slot" data-h="' + r + '" data-c="' + c + '"') + '</div>');
       else setH(cel, '<div class="sp' + (c === n ? ' first' : '') + '" data-a="slot" data-h="' + r + '" data-c="' + c + '">' + gainHTML(r, c) + w + '</div>');
     }
   }

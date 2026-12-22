@@ -11,11 +11,14 @@ if (process.argv[2] === 'check') {
     bad.forEach(x => console.log('FAIL', x[1])); console.log(bad.length ? 'FAIL sim-race' : 'PASS sim-race'); process.exit(bad.length ? 1 : 0);
   })(); return;
 }
-if (process.argv[2] === 'journey' && !process.env.CH) {   // node sim-race.js journey [races] [c6,c9]: how often a careful person reaches the goal of each journey race. Limits: act 3 and the boss of act 2 40 to 60 %. EASY=1: the easier offer after two losses, no limits
-  const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8')).chapters, ids = process.argv[4] ? process.argv[4].split(',') : C.map(c => c.id), n = process.argv[3] || 500;   // 200 races swing by 3 points
-  const one = id => new Promise((ok, no) => require('child_process').execFile(process.execPath, [__filename, 'journey', n], { env: Object.assign({}, process.env, { CH: id }) }, (e, out) => { if (e) return no(e); process.stdout.write(out); ok([id, +out.match(/goal (\d+)%/)[1]]); }));
-  (async () => { const q = ids.slice(), res = []; await Promise.all([1, 2, 3, 4].map(async () => { while (q.length) res.push(await one(q.shift())); }));
-    const bad = process.env.EASY ? [] : res.filter(r => +r[0].slice(1) > 5 && (r[1] < 40 || r[1] > 60)); bad.forEach(r => console.log('FAIL', r[0], r[1] + '%, not 40 to 60')); console.log(bad.length ? 'FAIL journey' : 'PASS journey'); process.exit(bad.length ? 1 : 0); })(); return;
+if (process.argv[2] === 'journey' && !process.env.CH) {   // node sim-race.js journey [races=300] [c6,n1 | all] [easy,medium,hard]: how often a careful beginner reaches the goal of each stop. EASY=1: the easier offer after two losses
+  // Medium: region 1 70 to 85 %, last boss 35 to 45, neighbours at most 10 apart, Easy above and Hard below it at every stop. 300 races swing by about 3 points
+  const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8')).chapters, all = C.map(c => c.id), ids = process.argv[4] && process.argv[4] !== 'all' ? process.argv[4].split(',') : all, n = process.argv[3] || 300, LV = (process.argv[5] || 'easy,medium,hard').split(',');
+  const one = (id, lv) => new Promise((ok, no) => require('child_process').execFile(process.execPath, [__filename, 'journey', n], { env: Object.assign({}, process.env, { CH: id, LEVEL: lv }) }, (e, out) => { if (e) return no(e); if (process.env.V) process.stdout.write(lv + ' ' + out); ok({ g: +out.match(/goal (\d+)%/)[1], r: out.match(/rounds ([\d.]+)/)[1] }); }));
+  (async () => { const q = ids.flatMap(id => LV.map(lv => [id, lv])), res = {}; await Promise.all([...Array(Math.min(6, require('os').cpus().length))].map(async () => { for (let j; (j = q.shift());) res[j.join()] = await one(...j); }));
+    const bad = []; console.log('| Stop | ' + LV.join(' | ') + ' | rounds |\n|' + '---|'.repeat(LV.length + 2)); ids.forEach(id => console.log('| ' + (all.indexOf(id) + 1) + ' ' + id + ' | ' + LV.map(l => res[id + ',' + l].g + ' %').join(' | ') + ' | ' + res[id + ',' + LV[0]].r + ' |'));
+    const m = id => (res[id + ',medium'] || {}).g; if (LV.includes('medium') && !process.env.EASY) ids.forEach((id, k) => { const i = all.indexOf(id), v = m(id), w = i && m(all[i - 1]); if (C[i].act === 1 && (v < 70 || v > 85)) bad.push(id + ' ' + v + ' %, not 70 to 85'); if (i === all.length - 1 && (v < 35 || v > 45)) bad.push(id + ' ' + v + ' %, not 35 to 45'); if (w && Math.abs(v - w) > 10) bad.push(id + ' ' + v + ' % after ' + w + ' %'); if (LV.length === 3 && !(res[id + ',easy'].g > v && v > res[id + ',hard'].g)) bad.push(id + ' levels not in order'); });
+    bad.forEach(x => console.log('FAIL', x)); console.log(bad.length ? 'FAIL journey' : 'PASS journey'); process.exit(bad.length ? 1 : 0); })(); return;
 }
 const DIR = process.env.DIR || __dirname, X = vm.createContext({ console, Math, Date, JSON });
 ['data', 'track', 'engine', 'ai'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DIR, 'src', f + '.js'), 'utf8'), X, { filename: f }));
@@ -54,10 +57,17 @@ function race(me, seed, o) {
 }
 if (process.env.CH) {   // one journey race, set up as camp.js does. OV='{"opp":3,"diff":"normal"}' tries other settings
   const d = JSON.parse(fs.readFileSync(path.join(DIR, 'campaign.json'), 'utf8')).chapters.find(c => c.id === process.env.CH); if (process.env.EASY) { d.twist = null; d.opponent.aiLevel = d.easier.aiLevel; Object.assign(d.setup, d.easier.setup); }
+  // Chapter setup (all optional, old chapters have none of them): mix = {easy, medium, hard} strings, first letter = the rival of the stop (LEVEL picks the set, default medium);
+  // weather, road (signs), event, garage ('regular' | 'all'), kitSet and kit (true: the human brings g8, g13, g4). Styles are always on.
+  // goal = {place: k} or {beat: driverId} (finish in front of that driver); old chapters: goal.value = place.
   const tw = d.twist && d.twist.id, q = Object.assign({}, d.setup, { diff: d.setup.field || d.opponent.aiLevel, lvl: d.opponent.aiLevel }, JSON.parse(process.env.OV || '{}'));
-  const o = { track: q.track, laps: q.laps, n: q.opp + 1, diff: q.diff, rival: { drv: d.opponent.cast, lvl: q.lvl }, climit: tw === 'tight' ? d.twist.param : 0, lowheat: tw === 'lowheat', garage: q.upg ? 'regular' : undefined }, n = +process.argv[3], cars = q.opp + 1;
+  const LEVEL = process.env.LEVEL || 'medium', mix = q.mix ? (q.mix[LEVEL] != null ? q.mix[LEVEL] : q.mix.medium) : undefined, goal = d.goal || {}, beat = goal.beat || null, place = goal.place || (beat ? 0 : goal.value);
+  const o = { track: q.track, laps: q.laps, n: q.opp + 1, diff: q.diff, rival: { drv: d.opponent.cast, lvl: q.lvl, without: d.opponent.cast === 'bex' ? '' : 'bex' }, climit: tw === 'tight' ? d.twist.param : 0, lowheat: tw === 'lowheat', garage: q.garage || (q.upg ? 'regular' : undefined), styles: true,
+    mix, weather: q.weather || undefined, road: q.road || undefined, event: q.event || undefined, kitSet: q.kitSet || undefined, kit: q.kit ? ['g8', 'g13', 'g4'] : undefined }, n = +process.argv[3], cars = q.opp + 1;
+  const hit = r => { if (!beat) return r.place <= place; const b = r.G.cars.find(c => c.i && c.drv === beat); if (!b) throw Error('goal: no driver ' + beat + ' in ' + d.id); return r.G.rank.indexOf(0) < r.G.rank.indexOf(b.i); };
+  const label = beat ? 'in front of ' + beat : 'top ' + place;
   for (const me of (process.env.ME || 'sense').split(',')) { const R = []; for (let i = 0; i < n; i++) R.push(race(me, 7000 + i, o)); const top = k => Math.round(100 * R.filter(r => r.place <= k).length / n), av = f => (R.reduce((a, r) => a + f(r), 0) / n).toFixed(1);
-    console.log(`${d.id} ${o.track} x${o.laps}, ${cars} cars ${q.lvl}/${q.diff} ${tw || ''} ${me}: goal ${top(d.goal.value)}% (top ${d.goal.value}); top 1..${cars}: ${[...Array(cars)].map((_, k) => top(k + 1)).join(' ')}; heat ${av(r => r.G.cars[0].stats.heat)}, spins ${av(r => r.G.cars[0].stats.spins)}, rounds ${av(r => r.mine)}`); }
+    console.log(`${d.id} ${o.track} x${o.laps}, ${cars} cars ${q.lvl}/${q.diff} ${mix ? 'mix ' + mix + ' ' : ''}${tw || ''} ${me}: goal ${Math.round(100 * R.filter(hit).length / n)}% (${label}); top 1..${cars}: ${[...Array(cars)].map((_, k) => top(k + 1)).join(' ')}; heat ${av(r => r.G.cars[0].stats.heat)}, spins ${av(r => r.G.cars[0].stats.spins)}, rounds ${av(r => r.mine)}`); }
   return;
 }
 for (const me of (process.env.ME || 'sense,random,hint').split(',')) {
