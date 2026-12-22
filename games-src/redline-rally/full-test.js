@@ -25,9 +25,13 @@ T('6 weathers', Object.keys(X.WEATHERS).length, 6); T('12 road signs', Object.ke
 T('seasons of 3, 3 and 4', [1, 2, 3].map(s => X.EVENTS.filter(e => e.season === s).length), [3, 3, 4]);
 T('season circuits', X.EVENTS.map(e => e.track), ['moor', 'canyon', 'lagoon', 'lagoon', 'moor', 'riviera', 'canyon', 'moor', 'riviera', 'lagoon']);
 T('circuit lengths, laps, limits', ['canyon', 'moor', 'riviera', 'lagoon'].map(t => [X.TK[t].N, X.TRACKDEFS[t].laps, X.TK[t].list.map(q => q.limit)]), [[69, 2, [7, 3, 3, 2]], [63, 2, [10, 6, 5, 4, 3]], [60, 2, [5, 2, 4, 3, 4]], [54, 3, [5, 2, 3]]]);
-T('first circuit, corner spacing', X.TK.canyon.list.map(q => q.idx), [12, 33, 49, 57]);
+T('corner lines on their published spaces', ['canyon', 'moor', 'riviera', 'lagoon'].map(t => X.TK[t].list.map(q => q.idx)), [[12, 33, 49, 57], [15, 30, 37, 43, 48], [12, 20, 27, 39, 47], [10, 19, 26]]);
+T('rival lines on their published spaces', ['canyon', 'moor', 'riviera', 'lagoon'].map(t => X.TK[t].list.map((q, i) => q.idx - X.TRACKDEFS[t].legs[i])), [[2, 27, 43, 52], [2, 21, 30, 37, 43], [4, 15, 20, 33, 40], [2, 14, 20]]);
+T('events: sponsor cards at the start, press corners', X.EVENTS.map(e => [e.spon].concat(e.press)), [[2, 0], [1, 1], [1, 2], [2, 1], [1, 2, 4], [1, 2], [3, 0], [1, 1, 3], [1, 3], [0, 0]]);
+{ const u = n => { const g = X.GARAGE.find(q => q[0] === n); return [g[1], g[2]]; };   /* the seven that were ours until 22 Dec */
+  T('garage 6 15 16 29 32 41 48 as published', [6, 15, 16, 29, 32, 41, 48].map(u), [['body', { sp: 1, calm: 3 }], ['rev', { sp: 2, slip: 2 }], ['rev', { sp: 3, slip: 2 }], ['rev', { plus: 1, slip: 3 }], ['spring', { sp: 2, back: 1, calm: 1 }], ['tyre', { plus: 1, lim: 1, slip: 1, cool: 1 }], ['heat', { hot: 1 }]]); }
 T('points', X.CHAMP_PTS, [9, 6, 4, 3, 2, 1]);
-X.LEGEND_CARDS.forEach((r, i) => T('rival card ' + (i + 1) + ' has one of the two printed number rows', [[10, 11, 15, 16, 17, 18], [11, 13, 14, 15, 16, 18]].some(w => J(w) === J(r.map(q => q[1]).sort((a, b) => a - b))), true));
+X.LEGEND_CARDS.forEach((r, i) => T('rival card ' + (i + 1) + ': six colours, numbers 0 to 3, six different top speeds from 10 to 19', [r.length, r.every(q => q[0] >= 0 && q[0] <= 3 && q[1] >= 10 && q[1] <= 19), new Set(r.map(q => q[1])).size], [6, true, 6]));
 
 /* ---- symbols ---- */
 let t = turn({ cards: f(1), deck: ['2', '2', 'H', '3'].concat([]) }); T('flip adds the speed card', [t.c.pl2.speed, t.c.pos], [7, 7]);
@@ -91,21 +95,33 @@ t = turn({ cards: ['4', '4', '4'], pos: 31, event: 'e7', press: [33], eng: 1 });
 t = turn({ cards: f('s5'), event: 'e1' }); X.fullDo(t.G, 'end'); T('a sponsor card leaves the race when played', [t.G.spon.used.includes('s5'), all(t.c).includes('u:s5')], [true, false]);
 /* ---- automated rivals: the booklet's own example: limit 3, line 6 before the corner at 33 ---- */
 const rival = (col, pos, card) => { const G = X.newGame({ track: 'canyon', n: 1, humans: 1, legends: 5, seed: 1, sup: false }); G.cars.forEach((c, i) => { c.pos = 60 - i; }); const c = G.cars[col] || G.cars[1]; const L = Object.assign(c, { col, pos, legend: true }); G.leg = { deck: [card], card: null, round: 0 }; G.phase = 'resolve'; G.order = [L.i]; G.ri = 0; X.resolveNext(G); return L.pos; };
-T('rivals: green clears it with 5', rival(2, 30, 1), 35); T('rivals: red stays short with 4', rival(1 - 1 + 0, 27, 1), 31); T('rivals: blue stops on corner space 3', rival(1, 25, 1), 29); T('rivals: yellow drives its top speed 11', rival(3, 19, 1), 30);
-{ const G = X.newGame({ track: 'moor', n: 1, humans: 1, legends: 1, seed: 1, sup: false }), L = G.cars[1]; G.cars[0].pos = 0; L.pos = 37; L.col = 5; G.leg = { deck: [1], card: null, round: 0 }; G.phase = 'resolve'; G.order = [1]; G.ri = 0; X.resolveNext(G); T('rivals never cross two corner lines', L.pos, 42); }
+T('rivals: green clears it with 5', rival(2, 30, 0), 35); T('rivals: red stays short with 4', rival(0, 27, 0), 31); T('rivals: blue stops on corner space 3', rival(1, 25, 0), 29); T('rivals: yellow drives its top speed 11', rival(3, 19, 0), 30);
+{ const G = X.newGame({ track: 'moor', n: 1, humans: 1, legends: 1, seed: 1, sup: false }), L = G.cars[1]; G.cars[0].pos = 0; L.pos = 42; L.col = 5; G.leg = { deck: [0], card: null, round: 0 }; G.phase = 'resolve'; G.order = [1]; G.ri = 0; X.resolveNext(G); T('rivals never cross two corner lines', L.pos, 47); }
 { const G = X.newGame({ track: 'canyon', n: 3, humans: 0, legends: 3, seed: 4 }); T('six cars; rivals count for the last-place bonus but get none', [G.cars.length, (G.cars.forEach((c, i) => { c.pos = 10 - i; }), X.adrenalineFor(G))], [6, []]); }
 /* ---- the garage draft ---- */
 { const G = X.newGame({ track: 'canyon', n: 4, humans: 4, garage: 'regular', seed: 5 }), back = G.grid.slice().reverse(), seen = [], m = []; for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { if (!i) m.push(G.garage.market.length); const ci = X.garageTurn(G); seen.push(ci); if (!i && !r) { T('not your turn', X.garagePick(G, (ci + 1) % 4, G.garage.market[0]), 'turn'); T('not on the table', X.garagePick(G, ci, 'g48'), 'pick'); } X.garagePick(G, ci, G.garage.market[0]); }
   T('draft: back to front, front to back, back to front', seen, back.concat(G.grid, back)); T('market: one per driver + 3', m, [7, 7, 7]); T('three cards each, no start cards, hand 7', [G.drafting, G.cars.map(c => c.upg.length), G.cars[0].sup.length, G.cars[0].hand.length], [false, [3, 3, 3, 3], 0, 7]); }
 /* ---- season ---- */
-{ const ch = X.seasonNew({ season: 1, n: 4, humans: 4, seed: 6 }); let G = X.seasonRace(ch, {}); T('season race: weather, a sign per corner, press, event', [!!G.weather, Object.keys(G.roads).length, G.press, G.event], [true, 5, [16], 'e1']);
+{ const ch = X.seasonNew({ season: 1, n: 4, humans: 4, seed: 6 }); let G = X.seasonRace(ch, {}); T('season race: weather, a sign per corner, press, event', [!!G.weather, Object.keys(G.roads).length, G.press, G.event], [true, 5, [15], 'e1']);
   const last = G.grid[3]; for (let i = 0; i < 4; i++) X.garagePick(G, X.garageTurn(G), G.garage.market[0]); T('one pick, then the last on the grid may swap', [G.garage.swap, X.garageTurn(G), G.garage.market.length], [true, last, 3]);
   const a = G.cars[last].upg[0], b = G.garage.market[1]; X.garageSwap(G, last, a, b); T('swapped; leftovers back in the pile', [G.cars[last].upg, G.garage.pile.length, G.garage.pile.includes(a)], [[b], 30, true]);
   T('2 sponsor cards are part of the hand of 7', G.cars.map(c => [c.hand.length, c.hand.filter(x => x[2] === 's').length]), [[7, 2], [7, 2], [7, 2], [7, 2]]);
   G.rank = [2, 0, 1, 3]; X.seasonAward(ch, G); G = X.seasonRace(ch, {}); T('next grid by points, cards and unused sponsors kept', [G.grid, G.cars.map(c => c.upg.length), G.cars[0].spon0.length, G.event], [[2, 0, 1, 3], [1, 1, 1, 1], 2, 'e2']);
   const nx = X.seasonNext(ch, 2, {}); T('new season: one card kept, points start again', [nx.rows.map(r => r.upg.length), nx.rows.map(r => r.pts), nx.rows[2].before, nx.pool.length], [[1, 1, 1, 1], [0, 0, 0, 0], 9, 30]); }
 const ev = id => X.newGame({ event: id, garage: 'regular', n: 3, humans: 0, seed: 9 });
-T('strike: one lap less', ev('e3').laps, 2); T('bigger engines', ev('e4').cars[0].eng, 7); T('three sponsor cards', ev('e7').cars[0].stats.spon, 3); T('radio: hand of 8', ev('e8').cars[0].hand.length, 8); { const c = ev('e9').cars[0]; T('safety: 2 heat, 1 stress less, hand 6', [c.eng, cnt(all(c), 'X'), c.hand.length], [4, 2, 6]); }
+T('strike: one lap less', ev('e3').laps, 2); T('bigger engines', ev('e4').cars[0].eng, 7); T('three sponsor cards', ev('e7').cars[0].stats.spon, 3); T('full house: one lap more, hand of 8', [ev('e5').laps, ev('e5').cars[0].hand.length], [3, 8]); T('final show: 1 stress more, no sponsor card', [cnt(all(ev('e10').cars[0]), 'X'), ev('e10').cars[0].stats.spon], [4, 0]); { const c = ev('e9').cars[0]; T('safety: 2 heat, 1 stress less, hand 6', [c.eng, cnt(all(c), 'X'), c.hand.length], [4, 2, 6]); }
+
+/* ---- event rules during a race ---- */
+const spon = q => { const n0 = q.c.stats.spon; while (q.G.pend && ['react', 'slip'].includes(q.G.pend.t)) q.G.pend.t === 'slip' ? X.fullSlip(q.G, 0) : X.fullDo(q.G, 'end'); return q.c.stats.spon - n0; };
+{ const go = (...cards) => spon(turn({ cards, pos: 14, event: 'e2', deck: Array(30).fill('1') })); T('record: speed 15 gets a card, 14 does not', [go('4', '4', '4', '3'), go('4', '4', '4', '2')], [1, 0]);
+  const q = turn({ cards: ['4', '4', '4', '3'], pos: 14, event: 'e2', deck: Array(30).fill('1') }); spon(q); q.G.pend = null; q.G.phase = 'resolve'; q.G.ri = 0; q.c.pos = 14; q.c.gear = 4; q.c.eng = 6; q.c.plan = { gear: 4, cards: ['4', '4', '4', '3'], boost: false }; X.resolveNext(q.G); T('record: every time, not only the first', spon(q), 1); }
+{ const go = (n, cards) => { const G = X.newGame({ event: 'e8', garage: 'deal', n: 5, humans: 1, seed: 3 }), c = G.cars[0]; G.roads = G.weather = null; G.cars.forEach((k, i) => { k.pos = i && i <= n ? 2 + (i >> 1) : 50; }); c.pos = 0; c.hand = []; c.deck = Array(20).fill('1'); c.disc = []; c.eng = 6; c.gear = cards.length; c.plan = { gear: cards.length, cards, boost: false }; G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = []; X.resolveNext(G); return spon({ G, c }); };
+  T('radio: passing 3 cars gets a card, 2 does not, stopping among them does not', [go(3, ['4', '4']), go(2, ['4', '4']), go(3, ['3'])], [1, 0, 0]); }
+{ const q = turn({ cards: ['4', '4', '4'], pos: 5, track: 'lagoon', event: 'e10', n: 3, eng: 0 }); X.fullDo(q.G, 'end'); const { G, c } = q;   /* speed 12 in a 5 corner, engine empty */
+  T('final show: a spin ends the race: off the track, no question left, last place', [!!c.out, c.fin, X.gone(G, c), G.pend, X.rankList(G)[2]], [true, 1, true, null, 0]);
+  const ch = X.seasonNew({ season: 3, n: 3, humans: 1, seed: 2 }); ch.race = 3; const R = X.seasonRace(ch, {}); R.cars[0].out = 1; R.rank = [1, 2, 0]; X.seasonAward(ch, R); T('final show: 0 points', ch.rows.map(r => r.pts), [0, 9, 6]); }
+{ const ch = X.seasonNew({ season: 2, n: 4, humans: 4, seed: 2 }); ch.race = 2; const R = X.seasonRace(ch, {}); R.rank = [0, 1, 2, 3]; X.seasonAward(ch, R); T('jury: 1 point more for the first three', ch.rows.map(r => r.pts), [10, 7, 5, 3]); }
+{ const ch = X.seasonNew({ season: 2, n: 3, humans: 1, seed: 2 }); ch.pool = ch.pool.concat('g48', 'g41'); ch.rows[0].upg = ['g48', 'g15']; ch.race = 1; const G = X.seasonRace(JSON.parse(J(ch)), {}); while (G.drafting) G.garage.swap ? X.garageSwap(G, X.garageTurn(G), null) : X.garagePick(G, X.garageTurn(G), G.garage.market[0]); T('a season saved before 22 Dec still races', X.checkInvariants(G), []); }
 
 /* ---- whole races ---- */
 function race(o, force) {
@@ -128,7 +144,7 @@ function force(id, G) {
   else if (!c.hand.includes(x)) { const d = G.spon.deck, k = d.indexOf(id); if (k >= 0) d.splice(k, 1); else { const o = G.cars.find(q => all(q).includes(x)); [o.hand, o.deck, o.disc].some(a => { const w = a.indexOf(x); if (w >= 0) a.splice(w, 1); return w >= 0; }); } } else c.hand.splice(c.hand.indexOf(x), 1);
   c.plan = { gear: 1, cards: [x], boost: false };
 }
-if (sh === 1) X.GARAGE.map(q => 'g' + q[0]).filter(id => id !== 'g17').concat(X.SPONSOR.map(q => q[0])).forEach((id, i) => { for (let k = 0; k < 3; k++) {
+if (sh === 1) X.GARAGE.map(q => 'g' + q[0]).filter(id => !X.UPG[id].hot).concat(X.SPONSOR.map(q => q[0])).forEach((id, i) => { for (let k = 0; k < 3; k++) {
   const r = race({ track: ['canyon', 'moor', 'riviera', 'lagoon'][(i + k) % 4], laps: 1, n: 3, humans: k === 2 ? 1 : 0, garage: 'all', event: id[0] === 's' ? 'e1' : null, weather: true, road: true, seed: 900 + i * 3 + k }, G => force(id, G));
   T(`card ${id} played in game ${k + 1}`, [r.stuck, r.bad], [false, null]); } });
 for (let i = sh - 1; i < N; i += of) {

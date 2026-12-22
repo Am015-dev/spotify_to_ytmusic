@@ -1,6 +1,6 @@
 # Gloamwar: rules notes
 
-Gloamwar copies the rules and component structure of the top-ranked two-player epic fantasy war game (second edition). Everything creative is our own: the world, map geography, nations, characters and their abilities, and all 96 event cards. Sources: the official second-edition rulebook text and the official action-dice reference sheet (read for mechanics only; nothing copied). Marks: **[unverified]** = could not be confirmed from text, chosen from memory and logged here.
+Gloamwar copies the rules and component structure of the top-ranked two-player epic fantasy war game (second edition). Names, sentences and pictures are our own. Since 22 Dec the 96 event cards, the companions and the minions do what the published ones do (CARDS.md lists each with its source); before that their functions were our inventions. Sources: the official second-edition rulebook text and the official action-dice reference sheet (read for mechanics only; nothing copied). Marks: **[unverified]** = could not be confirmed from text, chosen from memory and logged here.
 
 ## Sides and goal
 - Two sides: the **Dawn League** (5 nations) against **the Gloam** (3 nations).
@@ -30,7 +30,7 @@ Gloamwar copies the rules and component structure of the top-ranked two-player e
 
 ## Armies and battle
 - Stack limit 10 units; behind stronghold walls 5. Dawn losses are gone for good; Gloam losses return to reserves.
-- Battle dice: one per unit up to 5, hit on 5+ (natural 1 misses, natural 6 hits). Leaders and character leadership re-roll misses up to 5. Each round both sides may play one card for its combat half (initiative order, defender first on ties).
+- Battle dice: one per unit up to 5, hit on 5+ (natural 1 misses, natural 6 hits). Leaders and character leadership re-roll misses up to 5. Each round both sides may play one card for its combat half, if its condition holds. The halves work in the order of their initiative number (0 to 7, low first, defender first on ties), each at its own moment: before the roll, at the roll, the re-roll, the losses or after them.
 - Cities and fortifications: attacker needs 6s in round 1. A stronghold's defenders may fall back behind the walls before a round (the attack ends; the attacker may move in and lay siege). Storming the walls: attacker hits on 6, one round only unless the attacker turns an elite into a regular to press on. Sortie: the garrison attacks the besiegers as a field battle.
 - Each side chooses its casualties, attacker first: one hit removes a regular or turns an elite into a regular; two hits may remove an elite (loss tokens beside the battle; offered only when the army has both regulars and elites). Leaders and characters die with their last unit. After each round the attacker may stop; if not, the defender may retreat to a free neighbour. A winner may advance; entering an enemy settlement captures it.
 
@@ -42,9 +42,21 @@ Gloamwar copies the rules and component structure of the top-ranked two-player e
 - Ashen Road: no hunt roll, every move draws a tile, a stop tile blocks the step, 5 steps to the Kiln. Companions cannot leave there.
 - When no companions remain the Hollow Wretch joins as guide.
 
-## Characters (our own designs, same levels and leadership as the original's)
+## Characters (published levels, leadership, guide gifts and entry rules; names ours; heroes-test.js; CARDS.md has each gift)
 - Orrin (3/1), Kestrel (3/1), Darian (2/1), Sylwen (2/1), Brokk (2/1), Pell (1/1), Hobb (1/1); Kestrel Crowned (3/2), Orrin the Kindled (3/1), the Hollow Wretch (0/0).
-- Minions: Vael the Brass Magus (never leaves Corvel Tower), the Wraith-Marshal (flies like a Gloamrider), the Voice of the Throne (moves 3). Each adds a Gloam die. Entry conditions are ours, in the spirit of the original.
+- Minions: Vael the Brass Magus (never leaves Corvel Tower), the Wraith-Marshal (flies like a Gloamrider), the Voice of the Throne (moves 3). Each adds a Gloam die. The entry conditions are the published ones, moved to our places.
+
+## Cards and heroes: published, before, now (22 Dec 2026)
+| What | Published | Before | Now | Source |
+|---|---|---|---|---|
+| Functions of the 96 cards | 4 decks of 24 | 12 had a published function, 84 were inventions | 96 published functions | full text list of the special edition, checked against the second edition's rule book and questions and answers where they speak |
+| Types in the strategy decks | Empire side 8 army, 16 muster; other side 11 army, 13 muster | 12 and 12 in both | 8 and 16; 11 and 13 | same list |
+| Battle halves | initiative 0 to 7, own conditions, own moment in the round | initiative 1 to 9, ours | published | same list |
+| Cards that stay on the table | 14 | 9 | 14 (4 + 3 + 5 + 2) | same list |
+| Watch tiles from cards | 4 + 4 with their own numbers | our numbers | published | list and rule book |
+| Companions, two upgrades, last guide, minions | levels, leadership, guide gift, own gift, entry | levels right, gifts ours | published | one-page overview of the second edition, rule book |
+
+Not verified: no public list of the second edition itself with all card texts was found, so single words may differ from it. Where a card names a place, the region with the same role on our board stands in (table `AT` in src/cards.js).
 
 ## Simplified on purpose (each one checked against the original in REAL-GAME-DIFF.md, 11 Dec)
 - Casualty choice is per kind (regular / elite steps down / elite for two hits); the nation that loses the figure is the one with most of that kind. The kind is the real decision; the nation rarely matters and asking would add a token per nation.

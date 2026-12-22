@@ -1,10 +1,12 @@
-READY
-Played by a tap script on the real screen, 40 or so pictures looked at, not by hand tap by tap: first game to its end (402x724); full game to its end at 402x724, 375x667, 1366x768 and 2048x1085; story stage 1 to its end (2048x1085). No error, no dead tap.
-Fixed: the player now chooses which food pays and whose eggs (one choice is preselected, a tap changes it; also by tapping the birds on the mat). Every bird shows in its picture; badges no longer hide it.
-Fixed: laptop starting hand is five cards side by side; "Play: the full game" on the title (was "Quick game", though it is the full game); result lists every source, so the lines add up; question text no longer squeezed; food names no longer overlap at 1366x768.
-Rival, 200 games each: random play wins 3 % against Normal (14 % against Easy), the hint 49 % against Normal.
-Left: the story map is still the shared dotted map the owner called ugly (3.9). About 9 kinds of bird power of the printed game are not in. In the first game the phone's rows are low, birds are small there. The laptop's side panel is half empty.
-Left, old tests: tests/first-tap.js times out, before my changes too; hint-gate.js still asks the hint to win 70 %, against rule 3.13.
-After the last full games only the size of the laptop starting hand changed; checked by the gate, not by another full game.
-build-all: PASS perch-and-plume, 1/1 PASS (picture check not red)
-prepush-gate: GATE PASS perch-and-plume, total 0
+NOT READY: build-all stops at its guard, because src/comic.js and src/toon.js (the comic look, another worker, d6f6f541, 22 Dec) re-define functions of other files
+Played to the result page by a script that clicks or taps the real things (no dead click): full game at 2048x1146, 402x724, 375x667; three players at 1638x917; solo at 1366x768; first game at 402x724 and 2048x1085; story stop 1 at 402x724. About 25 pictures looked at; no person has played it since the change.
+Cards: the 170 birds, 26 bonus cards and 16 goals now follow the published deck by count (tests/deck-mix.js, 0 differences): 36 kinds of power. Built: gain food or tuck when a rival plays a bird, store a gathered rodent, lay on a nest type when a rival lays, repeat a hunt, keep or store, food of two kinds, draw and discard 1, second bird in the same row, cards for all when played. 8 kinds we had invented are out. Table in rules-notes.md.
+Laptop: one desk instead of the empty panel: feeder house, birds for sale with cost and power, my mat in the middle, my hand as a fan, the rival's mat with its real cards, goal plaques, a notebook page. All 170 cards fit at three laptop sizes (tests/desk-fit.js).
+Story: a drawn journey map (wood, saltmarsh, high meadows), Easy / Medium / Hard, 10 stops; 128 of 128 tap checks at four sizes. The random museum faces are gone: every player is a bird of the game.
+Payment: which food and whose egg is my choice, proven by clicks at three sizes (tests/pay-choice.js).
+Fair, 200 games each: random play wins 2 % against Normal, 10 % against Easy; the hint 33 % against Normal. Journey stops on Medium, played by the Normal computer: 60 to 75 % in the wood, 20 to 45 % in the marsh, 8 % at the last boss (as hard as before).
+Left: a row's trade is asked before the row's gain, the book has it after. The solo rival's action cards are ours. Bonus words (colour, plant, sky, place) are ours, a few birds fewer than published (57/36/21/35 against 58/40/19/37).
+Left, old tests, red before this work too: first-tap, fast-taps, hand-names, one line of f2-taps, hint-gate (asks the hint to win 70 %, against 3.13), smoke, and the walkers of the old tutorial.
+Pictures: -title.jpg, -play.jpg, -map.jpg.
+build-all: PASS 1/1 at 2869650c, before the comic look was merged (phone check skipped by the script); GUARD FAILED since
+prepush-gate: GATE PASS, total 0 at 2869650c; now BUILD FAILED by the same guard. The merged page itself, normal look: gate-wide total 0
