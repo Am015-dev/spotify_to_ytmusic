@@ -9,7 +9,8 @@ cast = {
  "tobias": {"name": "Tobias", "portrait": "portrait-tobias.webp", "emoji": "📷", "color": "#3f8193"},
  "corvin": {"name": "Corvin Ashdown", "portrait": "portrait-corvin.webp", "emoji": "🐦‍⬛", "color": "#2a2a33"},
  "delphine": {"name": "Delphine Reedly", "portrait": "portrait-delphine.webp", "emoji": "🎣", "color": "#2f6f8f"},
- "barnaby": {"name": "Lord Barnaby Quill", "portrait": "portrait-barnaby.webp", "emoji": "🧐", "color": "#7a5a32"}}
+ "barnaby": {"name": "Lord Barnaby Quill", "portrait": "portrait-barnaby.webp", "emoji": "🧐", "color": "#7a5a32"},
+ "flock": {"name": "Rival Flock", "portrait": "portrait-corvin.webp", "emoji": "🐦", "color": "#3f4a5a"}}
 def opp(c, lvl, pers, taunt=None, praise=None, style="standard"):
     o = {"name": cast[c]["name"], "portrait": cast[c]["portrait"], "emoji": cast[c]["emoji"], "cast": c, "personality": pers, "aiLevel": lvl, "aiStyle": style}
     if taunt: o["taunt"] = taunt; o["praise"] = praise
@@ -52,11 +53,11 @@ CH = [
       opponent=opp("tobias", "normal", "Calm. Collects big birds slowly."), setup={"players": 2}, twist={"id": "lean-start", "param": 2, "text": "Twist: you start with 2 fewer food."},
       goal={"type": "win", "value": None, "text": "Win the year."}, stars=stars({"text": "Score 50 or more", "test": {"k": "score", "op": ">=", "v": 50}}, {"text": "Play 10 or more birds", "test": {"k": "birds", "op": ">=", "v": 10}})),
  dict(id="c7", act=2, title="Delphine's Fish Run", boss=True,
-      intro=[["ottilie", "Delphine Reedly runs the marsh like a fishing fleet."], ["delphine", "My forest already has a feeder bird working. You'll need more than luck."]],
+      intro=[["ottilie", "Delphine Reedly runs the marsh like a fishing fleet."], ["delphine", "My baskets are full before you even wake. You'll need more than luck."]],
       outro=[["delphine", "The tide turned. Fair winds, naturalist."], ["ottilie", "Autumn now. The high meadows, and Lord Quill's collection."]],
       opponent=opp("delphine", "normal", "Efficient. Builds a food engine early.", "The marsh rewards the prepared.", "You out-fished me. Well done."),
-      setup={"players": 2}, twist={"id": "boss-bird", "param": 1, "text": "Boss rule: Delphine starts with a feeder bird in her forest."},
-      goal={"type": "margin", "value": 5, "text": "Win by 5 points or more."}, stars=stars({"text": "Score 60 or more", "test": {"k": "score", "op": ">=", "v": 60}}, {"text": "Win by 15 or more", "test": {"k": "margin", "op": ">=", "v": 15}})),
+      setup={"players": 2}, twist={"id": "boss-food", "param": 3, "text": "Boss rule: Delphine starts with 3 more food."},
+      goal={"type": "win", "value": None, "text": "Win the year."}, stars=stars({"text": "Score 60 or more", "test": {"k": "score", "op": ">=", "v": 60}}, {"text": "Win by 5 or more", "test": {"k": "margin", "op": ">=", "v": 5}})),
  dict(id="c8", act=3, title="Wind on the Heath", boss=False,
       intro=[["ottilie", "Autumn on the High Meadows. The rivals play their best now."], ["corvin", "I've learned a few tricks since spring. Have you?"]],
       outro=[["corvin", "Again? Fine. But Lord Quill won't be so kind."]],
@@ -65,7 +66,7 @@ CH = [
  dict(id="c9", act=3, title="The Rival Flock", boss=False,
       intro=[["ottilie", "No people today: just the Rival Flock, wild birds that take dice and race you for goals."], ["ottilie", "Beat their count over the whole year."]],
       outro=[["ottilie", "Even the wild flock bowed to your notebook."]],
-      opponent=opp("tobias", "hard", "The wild flock: steady, takes dice, lays eggs."), setup={"players": 2, "solo": True}, twist=None,
+      opponent=opp("flock", "normal", "The wild flock: steady, takes dice, lays eggs."), setup={"players": 2, "solo": True}, twist=None,
       goal={"type": "win", "value": None, "text": "Beat the Rival Flock."}, stars=stars({"text": "Score 60 or more", "test": {"k": "score", "op": ">=", "v": 60}}, {"text": "Win by 10 or more", "test": {"k": "margin", "op": ">=", "v": 10}})),
  dict(id="c10", act=3, title="The Quill Collection", boss=True,
       intro=[["ottilie", "Lord Barnaby Quill has won the County Notebook nine years running."], ["barnaby", "Three extra birds in hand, a seat at my table, and Mags keeping score. Charming."], ["mags", "I'm only here for the cake, dear."]],
@@ -74,6 +75,19 @@ CH = [
       setup={"players": 3, "extra": [{"name": "Mags", "face": "mags", "lvl": "hard"}]}, twist={"id": "boss-cards", "param": 3, "text": "Boss rule: Lord Quill starts with 3 extra birds in hand."},
       goal={"type": "win", "value": None, "text": "Win the County Notebook."}, stars=stars({"text": "Score 65 or more", "test": {"k": "score", "op": ">=", "v": 65}}, {"text": "Win by 10 or more", "test": {"k": "margin", "op": ">=", "v": 10}})),
 ]
+# the journey map's card of each stop (shell/gx-journey.js): who is there, what is new, what comes after
+STOPS = {
+ "c1": ("Spring, and your notebook is empty. Pip next door wants to fill his first.", "The whole game: birds, food, eggs and cards.", "Your first pages are full. Pip asks to come along."),
+ "c2": ("A full forest feeds everything. Pip races you to the feeder.", "One long row: three birds in your forest.", "The woods are loud with your birds."),
+ "c3": ("Corvin Ashdown collects eggs and gives none back.", "Boss: Corvin starts 4 points ahead.", "Corvin opens the gate to the marsh."),
+ "c4": ("Mags sorted post for thirty years. She counts everything twice.", "Mags chases the round goals. Keep an eye on them.", "Mags waves you on along the boardwalk."),
+ "c5": ("Tobias only wants photographs, he says. Now two rivals share one feeder.", "Three players.", "Tobias has a picture of you winning."),
+ "c6": ("A storm took the stores. Tobias still has dry socks.", "You start with 2 fewer food.", "The sky clears, and the pantry fills again."),
+ "c7": ("Delphine Reedly runs the marsh like a fishing fleet. The ferry is hers.", "Boss: Delphine starts with 3 more food.", "Delphine rows you across to the meadows."),
+ "c8": ("Corvin is back, and he has learned from spring.", "A sharper Corvin who plans every egg.", "Corvin tips his hat and walks home."),
+ "c9": ("Nobody to talk to up here. A wild flock races you to the feeder.", "The Rival Flock plays by its own cards.", "The flock settles on your fence."),
+ "c10": ("Lord Quill has won the County Notebook nine years running. Mags plays too.", "Boss: Quill starts with 3 extra birds in hand.", "The County Notebook has your name in it."),
+}
 chapters = []
 for c in CH:
     d = dict(c); d["intro"] = [{"who": w, "text": t} for w, t in c["intro"]]; d["outro"] = [{"who": w, "text": t} for w, t in c["outro"]]
@@ -83,8 +97,9 @@ for c in CH:
     d["unlock"] = [{"type": "portrait", "id": c["opponent"]["cast"], "text": c["opponent"]["name"] + "'s portrait"}] if c["boss"] else []
     if c["id"] == "c3": d["unlock"].append({"type": "act", "id": "2", "text": "Act 2: Summer on the Saltmarsh"})
     if c["id"] == "c7": d["unlock"].append({"type": "act", "id": "3", "text": "Act 3: Autumn on the High Meadows"})
+    d["stop"] = dict(zip(("line", "new", "after"), STOPS[c["id"]])); d["setup"]["n"] = d["setup"]["players"]
     chapters.append(d)
-camp = {"game": "perch-and-plume", "title": "A Naturalist's Year", "version": 1, "cast": cast,
+camp = {"game": "perch-and-plume", "title": "A Naturalist's Year", "version": 1, "journey": True, "cast": cast,
         "acts": [{"act": 1, "title": "Spring in the Larchwood", "blurb": "Learn the rows and start your engine."},
                  {"act": 2, "title": "Summer on the Saltmarsh", "blurb": "Sharper rivals and round goals that matter."},
                  {"act": 3, "title": "Autumn on the High Meadows", "blurb": "The best collectors, playing their best."}],
