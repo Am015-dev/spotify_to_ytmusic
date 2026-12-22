@@ -47,8 +47,9 @@ const RULES_HTML=`
 <li><b>Steeds</b> (U, W): one each. A steed is a Big item that carries itself. Its run bonus replaces yours. Behind a door you may fight it instead: level twice its bonus, 1 level, 1 treasure.</li>
 <li><b>Hirelings</b> (U, W): one each, played any time. If you lose a fight, a hireling can take the fall: discard it and you get away.</li>
 <li><b>Ranger</b> (W): instead of fighting a monster, discard as many cards as it has treasures. It becomes your steed, with that number as its bonus. No level, no treasure.</li>
+<li><b>Boosters</b> (O, S, U, W): names that start with “…”. They count only while you wear a weapon, armor or headgear, whichever the card says. Change it, and the booster moves on to the new one.</li>
 <li><b>Dungeons</b> (C): the big card beside the door is a rule for everybody. A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight. Four cards from your hand also buy a new dungeon.</li>
 </ul>
-<p class="small muted">Left out: more than one dungeon at a time, cards that enhance one item, and hirelings who carry items themselves.</p>
+<p class="small muted">Left out: more than one dungeon at a time, and hirelings who carry items themselves.</p>
 <p class="small muted">A half-blood card lets you have two races, and a double-class card two classes. Curses can be played on anyone: here that's on your turn, during fights, or when someone else's turn starts. Names, card texts and art in this game are original. The rules follow the real card game.</p>
 `;
