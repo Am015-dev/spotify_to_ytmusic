@@ -194,7 +194,12 @@ html body .win.small { font-size: 18px !important; }
 .btn[aria-pressed=true] { background: #7a5532; color: #fff; }
 .btn.big { display: block; margin: 14px auto 0; font-size: 20px; padding: 0 26px; background: #2c8048; color: #fff; border-color: #1d5a32; }
 .mrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #d8c9a8; flex-wrap: wrap; }
-.rules p { font-size: 18px; }
+/* in the rules book (gx-rules) the cards and Sleepers keep their own ink */
+#gxr#gxr .card .num { color: var(--dk); }
+#gxr#gxr .card .num, #gxr#gxr .eternal .curse b, #gxr#gxr .plaque .rt { text-align: center; }
+#gxr#gxr .eternal .curse { color: var(--dk); }
+#gxr#gxr .plaque { color: #fff3d8; justify-content: center; }
+#gxr#gxr .plaque svg { width: 26px; height: 26px; fill: currentColor; }
 .btn.sq { width: 48px; padding: 0; }
 
 /* refusals: the table shows why */
