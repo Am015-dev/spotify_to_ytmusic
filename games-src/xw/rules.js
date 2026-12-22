@@ -145,6 +145,12 @@ const PAGES=[
   ['heading','What changes'],['line','A card can cost less than nothing: it makes your squad cheaper.'],
   ['line','<b>Delay Circuit</b> sets pilot skill to 0 while ships move. In combat the ship has its own skill again.'],
   ['line','If two cards set a pilot skill, the latest one counts.']]},
+ {id:'x9',title:'Expansion: Heavy movers',size:[112,56],blocks:[
+  ['row',pic('drifter'),'Drifter','Free Compact. Large, with a turret, and it can barrel roll.'],
+  ['row',pic('anvilhead'),'Anvilhead','Iron Armada. Large, 12 hull, a turret, and no defense dice.'],
+  ['heading','What changes'],['line','<b>Mirel Sandoz</b> flies through rocks without harm. On a rock she still cannot shoot, unless Gunner Steadfast is aboard.'],
+  ['line','Ships never block a shot. A large ship with <b>Interposing Bulk</b> does: the defender rolls 1 more die.'],
+  ['line','<b>Open Road</b> lets a Drifter fire its cannon in every direction, but not its primary weapon.']]},
  {id:'modes',title:'Squads and teams',blocks:[
   ['heading','Build your own squad'],['line','In Options choose <b>Custom squads</b>. You have 100 points. A named pilot or crew member may be in it once.'],
   ['heading','Upgrades'],['line','A pilot shows which kinds it can carry. Every ship has room for one modification.'],
