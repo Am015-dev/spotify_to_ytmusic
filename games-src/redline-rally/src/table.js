@@ -186,6 +186,9 @@ function lookAt(a, b, ms) {   /* a car on space a will drive to b. Before it sta
   if (isWide() || UI.whole) return Promise.resolve(); var pts = stretch(a, Math.max(a, b)); if (pts.every(function (q) { return seen(q, 26); })) return Promise.resolve();
   if (ms) return setCam(frameOf(pts, pts[pts.length - 1]), ms); return seen(pts[0], 12) && !fits(pts) ? Promise.resolve() : setCam(frameOf(pts, pts[0]), 700);
 }
+function peek(a, b) {   /* before a move: show as far towards b as the view allows, my car (at a) stays on screen */
+  if (isWide() || UI.whole) return Promise.resolve(); var pts = stretch(a, Math.max(a, b)); return pts.every(function (q) { return seen(q, 26); }) ? Promise.resolve() : setCam(frameOf(pts, pts[0]), 500);
+}
 function fits(pts) { var x = pts.map(function (p) { return p.x; }), y = pts.map(function (p) { return p.y; }), s = zoom(); return (Math.max.apply(null, x) - Math.min.apply(null, x)) * s < MAP.W - 60 && (Math.max.apply(null, y) - Math.min.apply(null, y)) * s < MAP.H - 60; }
 function nextCorner(pos) { var tk = T(G), N = tk.N; for (var d = 1; d <= N; d++) { var l = tk.corners[(pos + d) % N]; if (l) return { d: d, limit: climit(G, l), p: pos + d }; } return null; }
 
