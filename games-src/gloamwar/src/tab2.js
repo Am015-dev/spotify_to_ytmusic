@@ -759,6 +759,7 @@ T2.elOf = function (bt) {   // the table object that holds a target key
   if (bt.indexOf('die') === 0 && bt !== 'die') return document.querySelector('#t2tray .t2d[data-i="' + bt.slice(3) + '"]');
   if (bt.indexOf('r:') === 0) return document.getElementById('rg-' + bt.slice(2));
   if (bt === 'hd') return document.querySelector('#t2tray .t2hd'); if (bt === 'wb2') return document.getElementById('t2wbox');
+  if (bt === 'relic' && G.phase === 'company') return document.querySelector('#twActs .gold');
   var m = { relic: '#company', dish: '#t2dish', die: '#t2dish', cup: SIMPLE.pending === 'roll' ? '#t2roll' : '#t2cup', seat: '#t2dish', fate: '#t2fate', road: '#t2road', taint: '#t2corr', bdice: '#t2bdice', wbox: '#t2bdice', lamp: '#t2tray [data-lamp]' }[bt];
   if (m) return document.querySelector(m);
   if (bt.indexOf('card') === 0) return document.querySelector('#t2tray .t2card[data-c="' + bt.slice(4) + '"]');

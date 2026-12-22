@@ -26,10 +26,10 @@
 const TUT_GAME='crown-city-smash';
 const TUT={script:[],hold:false,feed:false,frame:null,ends:0};
 const tutOn=()=>typeof GXT!=='undefined'&&GXT.active()&&!!(G&&G.tut);
-const tutBtn=cls=>typeof GXT==='undefined'?'':GXT.menuHTML({game:TUT_GAME,first:tutFirst(),cls:cls,launch:tutStart});
+const tutBtn=cls=>typeof GXT==='undefined'?'':GXT.menuHTML({game:TUT_GAME,first:tutFirst(),cls:cls,launch:tutStart}).replace(/<b>.*<\/button>/,()=>{const w=learnWords();return `<b>${w[0]}</b><span>${w[1]}</span></button>`});   // the words live in first.js
 // the intro card of a first game offers it once more (a Play tap sets the 'played' flag first, so this reads the first-game flag instead)
 const tutOffer=()=>{try{return !!(typeof GXT!=='undefined'&&G&&!G.tut&&UI.firstGame&&!GXT.status(TUT_GAME).seen)}catch(e){return false}};
-const tutMini=()=>typeof GXT==='undefined'?'':GXT.menuHTML({game:TUT_GAME,first:true,cls:'btn tutmini',launch:tutStart,sub:false});
+const tutMini=()=>typeof GXT==='undefined'?'':GXT.menuHTML({game:TUT_GAME,first:true,cls:'btn tutmini',launch:tutStart,sub:false}).replace(/<b>.*<\/b>/,'<b>New here? Play the first game</b>');
 function tutFirst(){try{return !localStorage.getItem(TOUR)&&!GXT.status(TUT_GAME).seen}catch(e){return false}}
 // ---------------------------------------------------------------- the staged game
 // Dice throws in order. A frame is the list of faces for the dice thrown (the whole six at the start of a turn, the unkept ones on a reroll).
@@ -157,7 +157,7 @@ function tutSteps(){
   return S}
 // ---------------------------------------------------------------- start, leave, hooks
 function tutRelease(){TUT.hold=false;try{schedule()}catch(e){}}
-function tutStart(o){if(window.GXST){try{GXH.hide()}catch(e){}let fresh=false;try{fresh=!GXT.status(TUT_GAME).done;GXT.markDone(TUT_GAME)}catch(e){}if(fresh)GXST.start(0);else GXST.picker();return}tutStartScripted(o)}   // the dimming guided game is retired: the tutorial is the scenario lessons (lessons.js)   // the guided first game: one sentence and one highlighted tap per step, then a real game
+function tutStart(){try{GXH.hide()}catch(e){}FG.go()}   // Learn = the staged first game (first.js); the one-rule lessons (lessons.js) are in the menu; the scripted tour below is retired
 function tutStartScripted(o){if(typeof GXT==='undefined')return;const pro=!!(o&&o.prologue),first=window.CAMPAIGN&&window.CAMPAIGN.chapters&&window.CAMPAIGN.chapters[0];
   GXT.start({game:TUT_GAME,steps:tutSteps(),story:!!(window.CAMPAIGN&&typeof GXC!=='undefined'),
     endTitle:'You know the rules',endText:pro?'Now the Story begins.':'Now a real game.',
@@ -200,4 +200,4 @@ function storyOpen(){if(typeof GXC==='undefined')return;
     if(!GXT.act({type:'tap',what,k}))return;
     UI._tutIn=1;try{return _bt.apply(this,arguments)}finally{UI._tutIn=0}}
   return _bt.apply(this,arguments)}})();
-tutMenus();
+// the menu's Learn row is written with the title, once, at the end of dev.js
