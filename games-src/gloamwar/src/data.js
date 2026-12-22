@@ -57,3 +57,19 @@ var VP = { city: 1, strong: 2 }, VPWIN = { G: 10, D: 4 }, TAINT_MAX = 12, TURN_L
 REGIONS.forEach(function (r) { if (NAMES.regions[r.id]) r.n = NAMES.regions[r.id]; });
 var REG = {}; REGIONS.forEach(function (r) { REG[r.id] = r; });
 var ELF_START = 'lanternvale';
+// short wars: our own starting positions in the middle of a war (the rules are the full rules). A replaces SETUP, C = companions/minions placed away from the Relic, lost = units already gone (to G.dead).
+var WARS = [
+  { id: 'gold', n: 'The Golden City besieged', line: 'The Court is at the gates of Chrysopolis. The relic hides near Argyra.', loc: 'dunridge', taint: 3, hand: 2, lamps: { D: 2, G: 1 }, minionSeen: 1,
+    C: { kestrel: 'citadel', darian: 'shieldkeep', brokk: 'hammerdeep', vael: 'corvel' },
+    pol: { pt: [0, 1], cv: [0, 1], sh: [0, 1], au: [0, 1], va: [0, 1], hl: [1, 1], gr: [0, 1], df: [0, 1] },
+    ctl: { lanternvale: 'G', brinemouth: 'G', brightwater: 'G', hallowmead: 'G' },
+    A: {
+      citadel: { au: [3, 2, 1] }, crossing: { au: [2, 0, 0] }, seawatch: { au: [3, 3, 1] }, shieldkeep: { va: [2, 1, 1] }, fords: { va: [1, 1, 0] },
+      silverbough: { gr: [1, 3, 1] }, lanternvale: { pt: [4, 0, 0] }, oakthrone: { gr: [1, 1, 1], df: [1, 1, 1] }, sailhaven: { gr: [1, 0, 0] },
+      hammerdeep: { df: [2, 1, 1] }, ironreach: { df: [1, 0, 0] }, thistledown: { hl: [2, 0, 1] }, kettlecross: { hl: [1, 0, 0] }, northmarch: { hl: [0, 1, 0] },
+      wraithpass: { pt: [5, 1, 1] }, blackgate: { pt: [4, 0, 1] }, gallowmere: { pt: [5, 1, 1] }, hollowdeep: { pt: [1, 0, 0] }, cragmaw: { pt: [1, 0, 0] },
+      spire: { pt: [3, 1, 1] }, cinderplain: { pt: [2, 0, 0] }, ashfields: { pt: [1, 0, 0] },
+      brinemouth: { sh: [3, 1, 0] }, saltfang: { sh: [1, 0, 0] }, dunesreach: { sh: [2, 0, 0] }, khazmar: { sh: [2, 1, 0] }, redsand: { sh: [2, 1, 0] }, steppegate: { sh: [1, 0, 0] }, brightwater: { sh: [4, 1, 0] },
+      corvel: { cv: [3, 1, 0] }, hallowmead: { cv: [3, 1, 0] }, sbrass: { cv: [1, 0, 0] } },
+    lost: { au: [2, 0, 0], hl: [2, 1, 0], va: [2, 0, 0], gr: [1, 1, 0] } }
+];

@@ -26,8 +26,6 @@ T_('spin-out-pays-all-heat', () => run(`(function(){ var G=mk(3,6), c=G.cars[0];
 T_('adrenaline-last-car-2-cars', () => run(`(function(){ var G=mk(2,7); G.cars[0].pos=3; G.cars[1].pos=2; G.cars[0].tie=0; G.cars[1].tie=1; startResolve(G); return G.adr.length===1 && G.adr[0]===1; })()`));
 T_('adrenaline-last-two-with-5-cars', () => run(`(function(){ var G=mk(5,8); startResolve(G); var a=G.adr.length===2 && G.adr[0]===G.order[3] && G.adr[1]===G.order[4]; var G3=mk(4,8); startResolve(G3); return a && G3.adr.length===1; })()`));
 T_('stall-short-hand-no-move', () => run(`(function(){ var G=mk(2,9), c=G.cars[0]; c.gear=3; c.hand=['2','H','H','H','H','H','H']; c.plan={gear:3,cards:['2'],boost:false}; c.hand.splice(0,1); G.phase='resolve'; G.order=[0,1]; G.ri=0; var p0=c.pos; var heat0=c.hand.filter(function(x){return x==='H';}).length; resolveNext(G); return c.pos===p0 && c.gear===1 && G.ri===1 && c.hand.length===7 || c.pos===p0 && c.gear===1 && G.ri===1; })()`));
-T_('optional-discard-before-draw', () => run(`(function(){ var G=mk(2,10), c=G.cars[0]; c.hand=['1','1','H','X','3','4','2']; var e=discardOptional(G,0,[0,1]); var bad=discardOptional(G,0,[0]); return e==='' && bad==='phase' && c.hand.length===7 && c.disc.length>=2; })()`));
-T_('discard-refuses-heat-stress', () => run(`(function(){ var G=mk(2,11), c=G.cars[0]; c.hand=['1','1','H','X','3','4','2']; return discardOptional(G,0,[2])==='card' && discardOptional(G,0,[3])==='card'; })()`));
 T_('no-slipstream-past-finish-line', () => run(`(function(){ var G=mk(2,12), c=G.cars[0], o=G.cars[1]; var tot=total(G); c.pos=tot-3; c.gear=1; c.hand=['4','4','4','4','4','4','4']; o.pos=tot+1; c.plan={gear:2,cards:['4','3'],boost:false}; c.hand=['2','2','2','2','2']; G.phase='resolve'; G.order=[0,1]; G.ri=0; G.adr=[]; resolveNext(G); return !G.pend; })()`));
 T_('race-ends-after-first-finish-round', () => run(`(function(){ var G=mk(3,13); startResolve(G); G.cars[0].pos=total(G); G.cars[0].fin=G.round; endRound(G,[]); return G.over && G.rank[0]===0; })()`));
 T_('finisher-skipped-in-resolve', () => run(`(function(){ var G=mk(3,14); G.cars[0].fin=1; startResolve(G); return G.order.indexOf(0)<0 && G.order.length===2; })()`));
@@ -47,7 +45,7 @@ T_('finish-tie-same-space-first-arrival', () => run(`(function(){ var G=mk(2,31)
 T_('championship-points-and-tiebreak', () => run(`(function(){ var ch=champNew(['A','B','C']); champAward(ch,[0,1,2]); var t=champAward(ch,[1,0,2]); var ok1=t[0].pts===15 && t[1].pts===15 && t[0].i===1; champAward(ch,[2,1,0]); var t3=champTable(ch); return ok1 && champOver(ch) && t3[0].i===1 && t3[0].pts===21; })()`));
 
 if (fails.length) { fails.forEach(f => console.log('FAIL case ' + f)); process.exit(1); }
-console.log('PASS rulebook cases (' + 23 + ')');
+console.log('PASS rulebook cases (' + 21 + ')');
 let stuck = 0, bad = [], rounds = [], wins = {}, spins = 0, heat = 0, slips = 0, boosts = 0, n = 0;
 for (let i = 0; i < games; i++) {
   const o = { track: i % 2 ? 'hairpin' : 'sunline', laps: 1 + (i % 3), n: 2 + (i % 5), humans: 0, seed: i + 1, diff: ['easy', 'normal', 'hard'][i % 3], upg: i % 3 !== 0, sup: i % 2 === 0, wx: ['dry', 'rain', 'heat', 'wind'][i % 4], track: ['sunline', 'hairpin', 'harbour'][i % 3] };

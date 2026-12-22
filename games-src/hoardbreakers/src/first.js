@@ -10,7 +10,7 @@ F.newGame = function (seed) { var G = E.newGame({ seed: seed || 1 + Date.now() %
     var rest = G.stack.filter(function (t) { return ['bell', 't11', 't14', 't03', 't01', 't13', 't09'].indexOf(t) < 0; }); G.stack = ['t11', 't14', 't03', 't01', 't13', 't09', 'bell'].concat(rest); } }); G.hide = F.HIDE.slice(); return G; };
 // called when a hero's turn begins or a monster falls; answers with the line that ends the stage, or null
 F.check = function (G) { var t = G.tut; if (!t || G.over) return null;
-  if (t.stage === 1 && !G.mons.length) { t.stage = 2; delete t.shut; delete t.alone; delete t.noloot; G.hide = ['grit', 'again', 'lunch']; return { nm: 'Beyond the edge', did: 'The viper is beaten. You lost ' + (E.maxhp(G.heroes[0]) - G.heroes[0].hp) + ' hit points.', now: 'Marit comes along. New: the dark.' }; }
+  if (t.stage === 1 && !G.mons.length) { t.stage = 2; delete t.shut; delete t.alone; delete t.noloot; G.hide = ['grit', 'again', 'lunch']; return { nm: 'Beyond the edge', did: 'The viper is beaten. You lost ' + (E.maxhp(G.heroes[0]) - G.heroes[0].hp) + ' hit points.', now: 'Anselm comes along. New: the dark.' }; }
   if (t.stage === 2 && G.stat.tiles >= 2 && G.cur === 0 && G.phase === 'hero' && !G.act.mv && !G.act.atk) { t.stage = 3; delete t.quiet; G.hide = []; var b = Object.keys(G.stat.beat).reduce(function (a, k) { return a + G.stat.beat[k]; }, 0); return { nm: 'The mountain wakes', did: 'Two tiles found, ' + b + ' monster' + (b === 1 ? '' : 's') + ' beaten.', now: 'New: encounters, and your once-only cards.' }; }
   return null; };
 // rules, each once, when it first matters: at = what is pointed at

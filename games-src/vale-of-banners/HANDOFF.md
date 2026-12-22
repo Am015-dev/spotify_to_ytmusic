@@ -3,6 +3,13 @@
 Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, folder `games-src/vale-of-banners/`. Build: `python3 build.py`
 (one self-contained html, ~350 KB). Added to `GAMES` + `SWEEPS` in `scripts/build-all.py` and to `scripts/modmap.py`.
 
+## 22 Dec 2026: gate A, the published game (table in rules-notes.md)
+- `V.MAPS` = nine estates; a player's own is `VB.mapOf(p)` (`p.map`, `p.home`). `VB.CELLS / REGIONS / HOME` are estate 1 only: position and die number are the
+  same on all nine, colour and region are not. `V.STALLS` = printed stall colours. Saves are version 2, older ones are dropped.
+- Lore pictures: `free-art/lore-tiles.py` writes `tile-know-k1..k26` (new names, so the live page keeps its old ones until a deploy); already in games/.../media.
+  The other new bases of the block below still have to be copied with the next deploy.
+- Tests: `logic-test.js` (208 published rules), `rules-test.js`, `tools/rules-sim.js mix 0-5 | lore | levels | styles`.
+
 ## 22 Dec 2026: the phone turn is redesigned (read this first; it replaces every older layout note below)
 - DESIGN-TURN.md = the drawing. Strip, one big place (my estate, or the market I walk to), my mat, one line, one dice tray, two buttons.
 - Gone: view tabs, second dice row, turn banner, round and "turn over" cards, peek card, chain bar, star line, toast lane.
@@ -18,7 +25,7 @@ Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, fold
 ## What plays
 - Full rules: 5 seasons x 5 rounds, 2 dice each, take / build / sell / workers, workers bend dice (6<->1 wraps), back lane for silver,
   Keeps (free action), Mines, 26 Lore tiles, 8 Buildings (no duplicate per quarter), Pastures, Barges + banner track, region and colour
-  scoring by season, white die places the round's goods, end scoring. Our own estate map. Details: `rules-notes.md` (confirmed vs guessed).
+  scoring by season, white die places the round's goods, end scoring. Nine estates. Details: `rules-notes.md` (confirmed vs guessed).
 - Centrepiece: the chain turn. Moot Hall (and Keeps) open a free build at once; each chained tile flies in, a gold ribbon links it to the
   last one, "Chain xN" pops and the dock shows the chain banner.
 - 2-4 players, 1-3 computer stewards (easy / normal / hard) and hot-seat friends.
