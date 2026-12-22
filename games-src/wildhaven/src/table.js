@@ -25,6 +25,7 @@ var WHT = (function () {
     if (G.scn && window.WH_SCEN) { try { var gl = WH_SCEN.goal(G, G.scn.id); if (gl) { var gt = gl.text || (WH_SCEN.chap(G.scn.id) || { goal: {} }).goal.text || ''; w.appendChild(el('h3', '', 'Your goal')); w.appendChild(el('p', '', gt + ' (' + gl.progressText + ')')); } } catch (e) { } }
     // (the numbers are listed once, with their icons, below: no duplicate text line)
     if (window.WHM) w.appendChild(WHM.board(G, H, WHP.plan()));
+    if (WHM.full(G) && p.finals.length) { w.appendChild(el('h3', '', 'Your secret goals')); w.appendChild(WHM.goals(G)); }
     var mi = window.WHR && WHR.mapInfo(p.map); if (mi) { w.appendChild(el('h3', '', 'Your zoo map: ' + mi.name)); w.appendChild(el('p', '', mi.text)); }
     if (window.WHR) { w.appendChild(WHR.tracks(G, H, false)); w.appendChild(el('h3', '', 'Your hand (' + p.hand.length + ')')); var hh = el('div', 'wh-tvhand'); p.hand.forEach(function (c) { var b = el('button', 'wh-tvc', nm(c)); b.type = 'button'; b.setAttribute('data-zoom', c); hh.appendChild(b); }); w.appendChild(hh);
       for (var s2 = 0; s2 < G.n; s2++) if (s2 !== H) { w.appendChild(el('h3', '', who(G, s2) + "'s zoo")); w.appendChild(el('p', '', 'Money ' + G.pl[s2].money + ' · Appeal ' + G.pl[s2].appeal + ' · Conservation ' + G.pl[s2].cons + ' · Cards in hand ' + G.pl[s2].hand.length)); var om = el('div', 'wh-oppmap'); om.appendChild(WHR.map(G, s2, {})); w.appendChild(om); }
@@ -203,6 +204,8 @@ var WHT = (function () {
     mk('hand', 'hand', R.dock); mk('tray', 'tray', R.dock);
     R.purse = el('button', 'wht-purse'); R.purse.type = 'button'; R.purse.setAttribute('data-trk', '1'); R.dock.appendChild(R.purse);   // your money as a coin stack (tap = Table view)
     R.hpile = el('button', 'wht-hpile'); R.hpile.type = 'button'; R.hpile.setAttribute('data-hpile', '1'); R.dock.appendChild(R.hpile);   // phone: your hand lies beside the action cards
+    R.goalb = el('button', 'wht-goalb'); R.goalb.type = 'button'; R.goalb.setAttribute('data-goals', '1'); R.dock.appendChild(R.goalb);   // phone: my two secret goals, one touch away
+    R.goals = el('div', 'wht-goals'); $('.gx-bar').insertBefore(R.goals, $('.gx-bar .gx-sp'));   // laptop: they lie open along the table edge
     var app = $('.gx-app'); app.insertBefore(root, $('.gx-main'));
     root.addEventListener('click', onTap, true);
     var lp = null; root.addEventListener('pointerdown', function (e) { var c = e.target.closest && e.target.closest('.wht-card[data-k^="c-"]'); clearTimeout(lp); if (!c) return; lp = setTimeout(function () { lp = 'done'; WHP.zoom(c.getAttribute('data-k').slice(2)); }, 520); }, true);
@@ -288,6 +291,7 @@ var WHT = (function () {
     if ((x = t.closest('[data-zoom]'))) { stop(); WHP.zoom(x.getAttribute('data-zoom')); return; }
     if (P.next && !t.closest('.wht-skipme,[data-seat],[data-zoom],[data-trk]')) { stop(); sfx('slide'); P.next(); return; }   // the rival waits: a tap anywhere shows its next step
     if (WHP.state().ai && P.alt && P.alt[0] && /^Skip/.test(P.alt[0].label) && !t.closest('[data-tok],[data-hpile],[data-trk],.wht-line,.wh-evopt,[data-hand],[data-disp],[data-deck],[data-xd]')) { stop(); sfx('slide'); P.alt[0].fn(); return; }   // the rival's turn: one tap skips to yours
+    if (t.closest('[data-goals]')) { stop(); sfx('slide'); WHM.goalsWin(); return; }
     if ((x = t.closest('[data-trk]'))) { stop(); sfx('slide'); statusWin(); return; }
     if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
     if ((x = t.closest('[data-hpile]'))) { stop(); peek = !peek; sfx('slide'); WHP.render(); return; }
@@ -451,9 +455,11 @@ var WHT = (function () {
     parts.top.innerHTML = ''; parts.bot.innerHTML = '';
     host.style.setProperty('--sc', SEATC[seat]);
     if (G.n > 1) { var plate = el('div', 'wht-owner', parkName(G, seat)); plate.setAttribute('data-k', 'plate-' + seat); parts.top.appendChild(plate); }   // whose park this is, always printed on it
-    var tA = strack(G, seat, 'appeal', num); tA.setAttribute('data-trk', '1'); parts.top.appendChild(tA);
+    var full = num && WHM.full(G);   // a full game: the shared race track lies on the board in front of you
+    if (full) { var rc = WHM.race(G); rc.setAttribute('data-trk', '1'); parts.top.appendChild(rc); }
+    else { var tA = strack(G, seat, 'appeal', num); tA.setAttribute('data-trk', '1'); parts.top.appendChild(tA); }
     if (!DIET) parts.bot.appendChild(coins(p.money, 'coins-' + seat, !num));
-    if (feat(G, 'conservation') || p.cons > 0 || !G.scn) { var tC = strack(G, seat, 'cons', num); tC.setAttribute('data-trk', '1'); parts.bot.appendChild(tC); }
+    if (!full && (feat(G, 'conservation') || p.cons > 0 || !G.scn)) { var tC = strack(G, seat, 'cons', num); tC.setAttribute('data-trk', '1'); parts.bot.appendChild(tC); }
     if (!DIET && (feat(G, 'assoc') || p.rep > 1)) parts.bot.appendChild(repShield(G, seat, num));
     if (me && (DIET ? !!(P && P.xstep) : (p.x > 0 || feat(G, 'upgrades')))) {
       var xt = el('div', 'wht-xtray'); xt.setAttribute('aria-label', p.x + ' X-tokens');
@@ -1000,7 +1006,7 @@ var WHT = (function () {
     var handNeeded = !!(Object.keys(P.hand).length || (t && t.k === 'keep') || P.selCard || (t && /^(drop|handLimit)$/.test(t.k) && mine));
     var stepNow = stepOf(G);
     if (mine && t && /^(sponsors|okapi)$/.test(t.k) && G.pl[H].hand.length) handNeeded = true;   // the cards you are asked about are always on the table
-    var nh = G.pl[H].hand.length, showPile = ph && !handNeeded && (R.tray.hidden || (t && t.k === 'turn')) && !mkt && nh > 0 && stepNow !== 'do';
+    var U0 = WHP.ui(), nh = G.pl[H].hand.length, showPile = ph && !handNeeded && (R.tray.hidden || (t && t.k === 'turn')) && !mkt && nh > 0 && stepNow !== 'do';
     var glance = showPile && !(P && P.xpick) && t && t.k === 'turn';   // choosing an action card: your cards lie face up under the five, so the choice is not blind
     if (glance) showPile = false;
     root.classList.toggle('wht-glancehand', !!glance);
@@ -1008,6 +1014,8 @@ var WHT = (function () {
     var Hm = G.pl[H].money; R.purse.innerHTML = ''; R.purse.appendChild(coins(Hm, 'coins-' + H)); R.purse.appendChild(el('span', 'wht-hplab', 'Money')); R.purse.setAttribute('aria-label', 'Your money: ' + Hm + ' coins (tap: Table view)'); R.purse.hidden = !!(ph && ((handNeeded && !showPile) || R.tray.querySelector('.wht-tile, .wht-choicecard')));   // never alone on a row above a tile or choice row
     R.hpile.hidden = !showPile; R.hpile.innerHTML = ''; R.hpile.classList.toggle('wht-peek', peek);
     R.hpile.setAttribute('aria-label', peek ? 'Put your hand down (show the action cards)' : 'Your hand: ' + nh + ' cards (tap to look)');
+    var gls = WHM.full(G) && G.pl[H].finals.length; R.goals.innerHTML = ''; R.goals.hidden = ph || !pcBig() || !gls; if (!R.goals.hidden) R.goals.appendChild(WHM.goals(G));
+    R.goalb.hidden = !(ph && gls && t && t.k === 'turn' && mine && !U0.act); R.goalb.textContent = gls > 1 ? '2 secret goals' : 'Secret goal';
     if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Close' : nh + (nh === 1 ? ' card' : ' cards'))); }   // owner 19 Dec: unlabeled counters
     if (peek) handNeeded = true;
     // phone dock: action cards on the pick step; the hand, the supply or the choices while you do it
