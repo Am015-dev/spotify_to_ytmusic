@@ -8,19 +8,21 @@ function startGame(mode, o) {
   if (o.setup) o.setup(G); enterGame(); return G;
 }
 function enterGame() {
-  ['#start', '#rs', '#pass', '#stagec', '#fx'].forEach(s => { $(s).hidden = true; }); Object.assign(UI, { endTip: '', started: true, busy: false, sel: null, undo: [], seen: [], chain: [], auto: null, batch: null, scale: 1, want: {}, intent: {}, rung: {}, lastR: '', tip: '', showing: null, stall: false, skip: false, rivalOn: false, fresh: null });
-  try { GX.close(); } catch (e) { } if (UI.mode === 'first') firstEnter(); else if (UI.camp && UI.camp.goal) UI.tip = 'Goal: ' + UI.camp.goal.text; else if (G.turns < G.np) UI.tip = 'Climb, idols, guardians, cards: most points after ' + G.rounds + ' rounds wins.';
+  ['#start', '#rs', '#pass', '#stagec', '#fx'].forEach(s => { $(s).hidden = true; }); Object.assign(UI, { endTip: '', started: true, busy: false, sel: null, undo: [], seen: [], chain: [], auto: null, batch: null, scale: 1, want: {}, intent: {}, rung: {}, got: null, slots: null, lastR: '', tip: '', showing: null, stall: false, skip: false, rivalOn: false, fresh: null });
+  try { GX.close(); } catch (e) { } if (UI.mode === 'first') firstEnter(); else if (UI.camp && UI.camp.goal) UI.tip = 'Goal: ' + UI.camp.goal.text; else if (G.turns < G.np) UI.tip = 'Most points after ' + G.rounds + ' rounds wins. Your journal shows how.';
   CH.w = 0; render(); musicSync(); goOn();
 }
 function showTitle() {
   clearTimeout(wait.t); wait.fn = null; UI.busy = false; UI.rivalOn = false; UI.camp = null; closeSlip(); fxHide(); $('#stagec').hidden = true; const o = UI.opts, done = !!UI.prefs.firstDone, sf = hasSave(FIRSTKEY), sv = hasSave(), st = $('#start');
   const crew = o.hot ? Math.max(2, o.opp + 1) + ' friends, one device' : o.opp === 0 ? 'alone against a rival crew' : o.opp + (o.opp === 1 ? ' rival, ' : ' rivals, ') + o.lvl;
   const play = `<button type="button" class="btn${done ? ' go' : ''}" data-a="start">Play<small>${esc(crew)}</small></button>`, first = `<button type="button" class="btn${done ? '' : ' go'}" data-a="first">${sf ? 'Go on with your first game' : 'First game'}<small>learn while you play, round by round</small></button>`;
-  st.innerHTML = `<div class="tbox"><div class="tpic" aria-hidden="true">${PIC.site('c-cove')}${PIC.temple()}${PIC.site('c-wreck')}</div><h1 class="logo">Vinegrave</h1><p class="tag2">Gather goods, then spend them on something big: a step to the temple, a guardian, an idol, a strong card. Each is worth points, and most points after five rounds wins.</p>
-    <div class="tbtns">${sv ? '<button type="button" class="btn" data-a="loadsave">Continue<small>your last game</small></button>' : ''}${done ? play + first : first + play}<button type="button" class="btn" data-a="story">Story<small>${esc(campLine() || '10 stages')}</small></button></div>
-    <button type="button" class="link" data-a="tset" aria-expanded="${!!UI.tset}">Change rivals</button>
-    <div class="tsets" ${UI.tset ? '' : 'hidden'}><div class="seg">${[[1, '1 rival'], [2, '2'], [3, '3'], [0, 'Alone']].map(([v, l]) => `<button type="button" class="chipb${o.opp === v && !o.hot ? ' on' : ''}" data-a="opt" data-k="opp" data-v="${v}" aria-pressed="${o.opp === v && !o.hot}">${l}</button>`).join('')}<button type="button" class="chipb${o.hot ? ' on' : ''}" data-a="opt" data-k="hot" data-v="${o.hot ? 0 : 1}" aria-pressed="${!!o.hot}">Friends</button></div>
-    <div class="seg">${['easy', 'normal', 'hard'].map(v => `<button type="button" class="chipb${o.lvl === v ? ' on' : ''}" data-a="opt" data-k="lvl" data-v="${v}" aria-pressed="${o.lvl === v}">${cap1(v)}</button>`).join('')}</div></div></div>`;
+  const w = innerWidth, h = innerHeight, crowd = o.hot ? Math.max(2, o.opp + 1) : 1 + o.opp;
+  st.innerHTML = `<div class="tland" aria-hidden="true">${titleScene(w, h, crowd)}</div>
+    <div class="tcloth"><h1 class="logo">Vinegrave</h1><p>Five rounds on a wild island. Most points wins: the climb, idols, guardians and cards.</p></div>
+    <div class="tpost"><div class="tbtns">${sv ? '<button type="button" class="btn" data-a="loadsave">Continue<small>your last game</small></button>' : ''}${done ? play + first : first + play}<button type="button" class="btn" data-a="story">Story<small>${esc(campLine() || '10 stages')}</small></button></div></div>
+    <button type="button" class="ttag" data-a="tset" aria-expanded="${!!UI.tset}">Change rivals</button>
+    <div class="tsets" ${UI.tset ? '' : 'hidden'}><b>Who comes along?</b><div class="seg">${[[1, '1 rival'], [2, '2'], [3, '3'], [0, 'Alone']].map(([v, l]) => `<button type="button" class="chipb${o.opp === v && !o.hot ? ' on' : ''}" data-a="opt" data-k="opp" data-v="${v}" aria-pressed="${o.opp === v && !o.hot}">${l}</button>`).join('')}<button type="button" class="chipb${o.hot ? ' on' : ''}" data-a="opt" data-k="hot" data-v="${o.hot ? 0 : 1}" aria-pressed="${!!o.hot}">Friends</button></div>
+    <div class="seg">${['easy', 'normal', 'hard'].map(v => `<button type="button" class="chipb${o.lvl === v ? ' on' : ''}" data-a="opt" data-k="lvl" data-v="${v}" aria-pressed="${o.lvl === v}">${cap1(v)}</button>`).join('')}</div><button type="button" class="btn" data-a="tset">Done</button></div>`;
   st.hidden = false; musicSync();
 }
 UIACT.tset = () => { UI.tset = !UI.tset; showTitle(); };
