@@ -1387,8 +1387,8 @@
      "rule": "With x9",
      "change": "The sprite does not protect from capture; the wyrm eats a tower guard",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x9-test.js",
      "source": "BOOK"
     },
     {
@@ -1499,28 +1499,31 @@
    "id": "x9",
    "name": "Watch keeps and hostages",
    "year": 2006,
-   "switch": "off by default",
+   "switch": "off by default (More players and boxes)",
    "items": [
     {
      "what": "Land tiles with a tower base",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "note": "faces read from public pictures; x9-test.js"
     },
     {
      "what": "Tower floors",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 30,
+     "state": "in",
+     "source": "BOOK",
+     "note": "shared out by number of players (2 x 10, 3 x 9, 4 x 7, 5 x 6, 6 x 5), at most 30; x9-test.js"
     },
     {
      "what": "Tile-dispenser tower",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the tile pile with its number at the top of the screen does this job"
     }
    ],
    "rules": [
@@ -1528,41 +1531,42 @@
      "rule": "Set-up",
      "change": "Floors each: 10 (2 players), 9 (3), 7 (4), 6 (5), 5 (6)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x9-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Place a follower",
      "change": "Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x9-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Followers stay until scoring",
      "change": "After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x9-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Score",
      "change": "Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x9-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x2/x11/abbot",
      "change": "Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "x9-test.js",
+     "source": "BOOK",
+     "note": "champion on a tower, abbot and champion can be taken, mason and hog not: in; cart, reeve and granary come with x11, keeps with x17"
     },
     {
      "rule": "With x41",

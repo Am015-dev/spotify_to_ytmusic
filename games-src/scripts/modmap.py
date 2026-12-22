@@ -208,6 +208,8 @@ def resolve(name, build_dir, family):
 
 def ui_parts(build_dir, build_text):
     """Numbered ui1..uiN.js parts the build joins into ui.js (same order and limits as the build)."""
+    named = re.search(r"^parts\s*=\s*\[([^\]]*ui\d+\.js[^\]]*)\]", build_text, re.M)   # an explicit list: exactly those files, in that order
+    if named: return [build_dir / "src" / n for n in re.findall(r"""['"]([\w.\-]+\.js)['"]""", named.group(1))]
     if "ui%d" not in build_text and "ui\\d" not in build_text: return None
     for d in (build_dir / "src", build_dir):
         parts = [p for p in d.glob("ui[0-9]*.js") if re.fullmatch(r"ui\d+\.js", p.name)]
