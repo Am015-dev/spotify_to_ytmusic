@@ -180,6 +180,7 @@ function bfFly(fromR, toEl, key, size) {
   catch (x) { e.remove(); toEl.style.visibility = ''; }
 }
 function shopToggle(key) {
+  { const me = mineP(); if (me && me.q && me.q.h === 'shop' && me.q.d.one && UI.shopSel && UI.shopSel.indexOf(key) < 0) UI.shopSel = []; }   // one chip only: a new pick replaces the old one
   const c = key[0]; let sel = UI.shopSel.slice(); const i = sel.indexOf(key), adding = i < 0;
   const src = document.querySelector('#rs .tok[data-k="' + key + '"] svg'), fromR = src ? src.getBoundingClientRect() : null;
   if (i >= 0) sel.splice(i, 1); else { sel = sel.filter(k => k[0] !== c); sel.push(key); if (sel.length > 2) sel.shift(); }

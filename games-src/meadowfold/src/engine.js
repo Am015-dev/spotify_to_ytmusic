@@ -27,7 +27,7 @@ var E = (function () {
   function bagCount() { var t = 0; MF.COLS.forEach(function (x) { t += G.bag[x]; }); return t; }
   function log(s) { G.log.push(s); if (G.log.length > 60) G.log.shift(); }
 
-  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], three, side:'A'|'B'|'C'|'D', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
+  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], three, refuge, side:'A'|'B'|'C'|'D', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
   function newGame(o) {
     o = o || {};
     var np = o.np || 2, seats = [];
@@ -42,22 +42,36 @@ var E = (function () {
     var nsp = G.solo ? 3 : (o.pockets || 5);
     for (i = 0; i < nsp; i++) G.central.push(draw(3));
     var ids = o.animals ? o.animals.slice() : MF.CARDS.map(function (c) { return c.id; }), add = function (L) { L.forEach(function (c) { ids.push(c.id); }); };
-    ['three'].forEach(function (x) { if (o[x]) (G.ex = G.ex || {})[x] = true; });
+    ['three', 'refuge'].forEach(function (x) { if (o[x]) (G.ex = G.ex || {})[x] = true; });
     if (on('three')) add(MF.THREE);
     G.deck = shuffle(ids);
     G.row = G.deck.splice(0, G.solo ? 3 : 5);
     if (G.spirits) { var sp = shuffle(MF.SPIRITS.map(function (c) { return c.id; })); seats.forEach(function (s) { s.offer = sp.splice(0, 2); }); }
+    if (on('refuge')) { var rp = shuffle(MF.REFUGE.map(function (r) { return r.id; })); G.refuge = { side: rp.splice(0, 2), pile: rp }; seats.forEach(function (s) { s.ref = []; }); }
     startTurn();
     return G;
   }
   function startTurn() { G.turn = { took: -1, hand: [], tookCard: false, swapped: false, placed: [] }; }
   function seat() { return G.seats[G.cur]; }
-  function active(s) { return s.cards.length + (s.spirit && !s.spirit.placed ? 1 : 0); }
+  function active(s) { return s.cards.length + (s.spirit && !s.spirit.placed ? 1 : 0) + (s.ref || []).filter(function (r) { return !r.done; }).length; }
   function empties(s) { var C = cells(G.side), n = 0; C.list.forEach(function (k) { if (!(s.board[k] || []).length) n++; }); return n; }
 
   // ---- stacking ----
+  // refuges: s.ref = [{id, k: its hex once the first token that is not allowed otherwise lies there, done, cubes: [animal cards]}]
+  function tile(id) { return MF.REFUGE[id - 1]; }
+  function refAt(s, k) { return s.ref ? s.ref.filter(function (r) { return r.k === k; })[0] || null : null; }
+  function refOpen(s, k, col) {   // the held tile whose special stack would begin with this token on this hex
+    var st = s.board[k] || [], h = st.length; if (!s.ref || !h || h > 3) return null;
+    return s.ref.filter(function (r) { var t = tile(r.id).st; return !r.k && !r.done && t[h] === col && st.every(function (c, i) { return c === t[i]; }); })[0] || null;
+  }
+  function refTiles() { return G.refuge ? [G.refuge.pile[0], G.refuge.side[0], G.refuge.side[1]] : []; }   // the 3 on view: top of the pile and 2 beside it
+  function colour(id) { return card(id).pat.filter(function (p) { return p.cube; })[0].n.replace(/\d/, '').replace('tree', 'leaf'); }
   function canStack(s, k, col) {
     if (s.cubes[k]) return false;
+    var r = refAt(s, k); if (r) return !r.done && tile(r.id).st[(s.board[k] || []).length] === col;
+    return plain(s, k, col) || !!refOpen(s, k, col);
+  }
+  function plain(s, k, col) {   // the base rules of stacking
     var st = s.board[k] || [], h = st.length, top = st[h - 1];
     if (!h) return true;
     if (col === 'water' || col === 'field') return false;
@@ -112,6 +126,8 @@ var E = (function () {
       for (var i = 0; i < pat.length && L[x.ks[i]] === pat[i].n; i++);
       if (i === pat.length) out[x.tgt] = x.ks.slice();
     }
+    // the last cube of a card may go on a finished refuge that has the card's colour, habitat or not
+    if (s.ref && s.cards.some(function (c) { return c.id === id && c.left === 1; })) s.ref.forEach(function (r) { if (r.done && tile(r.id).cols.indexOf(colour(id)) > -1) out[r.k] = [r.k]; });
     return out;
   }
 
@@ -129,6 +145,7 @@ var E = (function () {
     if (T.took < 0) G.central.forEach(function (sp, i) { if (sp.length) out.push({ t: 'take', i: i }); });
     T.hand.forEach(function (c, h) { if (T.hand.indexOf(c) !== h) return; spots(s, c).forEach(function (k) { out.push({ t: 'place', h: h, k: k }); }); });
     if (!T.tookCard && !T.swapped && active(s) < 4) G.row.forEach(function (id, i) { out.push({ t: 'card', i: i }); });
+    if (G.refuge && !T.tookRefuge && active(s) < 4) refTiles().forEach(function (id, i) { if (id) out.push({ t: 'refuge', i: i }); });
     if (G.solo && !T.tookCard && !T.swapped && G.deck.length) G.row.forEach(function (id, i) { out.push({ t: 'swap', i: i }); });
     out = out.concat(cubeMoves());
     if (T.took >= 0 && !T.hand.length) out.push({ t: 'end' });
@@ -147,12 +164,13 @@ var E = (function () {
     if (m.t === 'spirit') { var id = s.offer[m.i]; s.spirit = { id: id, placed: false }; s.offer = null; log(s.name + ' keeps ' + card(id).name + '.'); return true; }
     var verb = s.name === 'You' ? 'take' : 'takes';
     if (m.t === 'take') { T.took = m.i; T.hand = G.central[m.i]; G.central[m.i] = []; log(s.name + ' ' + verb + ' pocket ' + (m.i + 1) + '.'); return true; }
-    if (m.t === 'place') { var c = T.hand.splice(m.h, 1)[0]; (s.board[m.k] = s.board[m.k] || []).push(c); T.placed.push(m.k); return true; }
+    if (m.t === 'place') { var c = T.hand.splice(m.h, 1)[0], rf = refAt(s, m.k); if (!rf && s.ref && !plain(s, m.k, c)) { rf = refOpen(s, m.k, c); rf.k = m.k; } (s.board[m.k] = s.board[m.k] || []).push(c); T.placed.push(m.k); if (rf && s.board[m.k].length === 4) { rf.done = true; log(s.name + (s.name === 'You' ? ' finish ' : ' finishes ') + tile(rf.id).name + '.'); } return true; }
+    if (m.t === 'refuge') { var rid = m.i ? G.refuge.side[m.i - 1] : G.refuge.pile.shift(); if (m.i) G.refuge.side[m.i - 1] = null; s.ref.push({ id: rid, k: null, done: false, cubes: [] }); T.tookRefuge = true; log(s.name + ' ' + verb + ' ' + tile(rid).name + '.'); return true; }
     if (m.t === 'card') { var cid = G.row.splice(m.i, 1)[0]; s.cards.push({ id: cid, left: card(cid).pts.length }); T.tookCard = true; log(s.name + ' ' + verb + ' ' + card(cid).name + '.'); return true; }
     if (m.t === 'swap') { G.row.splice(m.i, 1); G.row.splice(m.i, 0, G.deck.shift()); T.swapped = true; return true; }
     if (m.t === 'cube') {
       if (m.ci === 'S') { s.cubes[m.k] = 'S' + s.spirit.id; s.spirit.placed = true; log(s.name + ' settles ' + card(s.spirit.id).name + '.'); return true; }
-      var cc = s.cards[m.ci]; s.cubes[m.k] = cc.id; cc.left--;
+      var cc = s.cards[m.ci], rc = refAt(s, m.k); if (rc) rc.cubes.push(cc.id); else s.cubes[m.k] = cc.id; cc.left--;
       if (!cc.left) { s.done.push(cc.id); s.cards.splice(m.ci, 1); log(s.name + ' completes ' + card(cc.id).name + '.'); }
       return true;
     }
@@ -167,6 +185,7 @@ var E = (function () {
       for (var i = 0; i < 3; i++) { if (!bagCount()) { G.last = true; break; } G.central[i] = draw(3); }
     } else { if (!bagCount()) G.last = true; else G.central[T.took] = draw(3); }
     while (G.row.length < (G.solo ? 3 : 5) && G.deck.length) G.row.push(G.deck.shift());
+    if (G.refuge) G.refuge.side.forEach(function (x, i) { if (!x && G.refuge.pile.length) G.refuge.side[i] = G.refuge.pile.shift(); });
     if (empties(s) <= 2) G.last = true;
     G.cur = (G.cur + 1) % G.np;
     if (G.cur === G.first) G.round++;
@@ -182,12 +201,13 @@ var E = (function () {
   }
   function top(s, k) { var st = s.board[k] || []; return st[st.length - 1]; }
   function isBuild(s, k) { var st = s.board[k] || []; return st.length === 2 && st[1] === 'build'; }
-  function treeH(s, k) { return top(s, k) === 'leaf' ? s.board[k].length : 0; }
-  function mountH(s, k) { return top(s, k) === 'mount' ? s.board[k].length : 0; }
+  function land(s, k) { return refAt(s, k) ? null : top(s, k); }   // a refuge is no river, mountain, field or tree; only its neighbours see its top token
+  function treeH(s, k) { return land(s, k) === 'leaf' ? s.board[k].length : 0; }
+  function mountH(s, k) { return land(s, k) === 'mount' ? s.board[k].length : 0; }
   // side D: a hex is dry until water lies next to it
-  function dry(s, k) { var F = (MF.FRESH || {})[G.side]; return !!F && !F[k] && !nb(G.side, k).some(function (y) { return top(s, y) === 'water'; }); }
+  function dry(s, k) { var F = (MF.FRESH || {})[G.side]; return !!F && !F[k] && !nb(G.side, k).some(function (y) { return land(s, y) === 'water'; }); }
   function river(s) {
-    var best = 0, W = function (k) { return top(s, k) === 'water'; };
+    var best = 0, W = function (k) { return land(s, k) === 'water'; };
     groups(s, W).forEach(function (g) {
       g.forEach(function (a) { var d = {}, q = [a]; d[a] = 1; while (q.length) { var x = q.shift(); if (d[x] > best) best = d[x]; nb(G.side, x).forEach(function (y) { if (W(y) && !d[y]) { d[y] = d[x] + 1; q.push(y); } }); } });
     });
@@ -201,18 +221,20 @@ var E = (function () {
       var m = mountH(s, k); if (m && nb(G.side, k).some(function (y) { return mountH(s, y) > 0; })) o.mounts += [0, 1, 3, 7][m];
       if (isBuild(s, k)) { var cols = {}; nb(G.side, k).forEach(function (y) { var tp = top(s, y); if (tp) cols[tp] = 1; }); if (Object.keys(cols).length >= (city ? 4 : 3)) o.builds += city ? 8 : 5; }
     });
-    o.fields = (D ? 6 : 5) * groups(s, function (k) { return top(s, k) === 'field'; }).filter(function (g) { return g.length >= 2 && (!D || g.some(function (k) { return !dry(s, k); })); }).length;
+    o.fields = (D ? 6 : 5) * groups(s, function (k) { return land(s, k) === 'field'; }).filter(function (g) { return g.length >= 2 && (!D || g.some(function (k) { return !dry(s, k); })); }).length;
     if (G.side !== 'B') { o.river = river(s); o.water = riverPts(o.river); }
-    else { o.islands = Math.max(1, groups(s, function (k) { return top(s, k) !== 'water'; }).length); o.water = 5 * o.islands; }
+    else { o.islands = Math.max(1, groups(s, function (k) { return land(s, k) !== 'water'; }).length); o.water = 5 * o.islands; }
     s.cards.concat(s.done.map(function (id) { return { id: id, left: 0 }; })).forEach(function (c) { var p = card(c.id).pts, n = p.length - c.left; if (n > 0) o.animals += p[n - 1]; });
     if (s.spirit && s.spirit.placed) o.spirit = spiritPts(s, s.spirit.id);
-    o.total = o.trees + o.mounts + o.fields + o.builds + o.water + o.animals + o.spirit;
+    if (s.ref) { o.refuge = 0; s.ref.forEach(function (r) { if (r.done) o.refuge += refPts(s, r); }); }
+    o.total = o.trees + o.mounts + o.fields + o.builds + o.water + o.animals + o.spirit + (o.refuge || 0);
     return o;
   }
+  function refPts(s, r) { var C = tile(r.id).cols; return 3 * nb(G.side, r.k).filter(function (y) { return C.indexOf(top(s, y)) > -1; }).length; }   // 3 for each neighbour whose top token has one of its 2 colours
   function cardPts(c) { var p = card(c.id).pts, n = p.length - c.left; return n > 0 ? p[n - 1] : 0; }
   function spiritPts(s, id) {
     var C = cells(G.side), k = card(id).sc, n = 0;
-    var F = function (x) { return top(s, x) === 'field'; }, W = function (x) { return top(s, x) === 'water'; }, B = function (x) { return isBuild(s, x); };
+    var F = function (x) { return land(s, x) === 'field'; }, W = function (x) { return land(s, x) === 'water'; }, B = function (x) { return isBuild(s, x); };
     if (k === 'fieldsBig') groups(s, F).forEach(function (g) { n += g.length >= 3 ? 10 : 2; });
     if (k === 'fieldsAll') n = 5 * groups(s, F).length;
     if (k === 'buildGroups') n = 4 * groups(s, B).length;
@@ -228,7 +250,7 @@ var E = (function () {
     });
     return n;
   }
-  function cubesPlaced(s) { return Object.keys(s.cubes).filter(function (k) { return typeof s.cubes[k] === 'number'; }).length; }
+  function cubesPlaced(s) { return Object.keys(s.cubes).filter(function (k) { return typeof s.cubes[k] === 'number'; }).length + (s.ref || []).reduce(function (a, r) { return a + r.cubes.length; }, 0); }
   function suns(sc) {
     var n = 0; MF.SUNS.forEach(function (t) { if (sc.total >= t[0]) n = t[1]; });
     var s = G.seats[0], bonus = (G.side === 'A' ? 1 : 0);
@@ -247,12 +269,13 @@ var E = (function () {
     var n = bagCount() + G.box; G.central.forEach(function (sp) { n += sp.length; }); n += G.turn.hand.length;
     G.seats.forEach(function (s) { Object.keys(s.board).forEach(function (k) { n += s.board[k].length; }); });
     if (n !== 120) return 'token count ' + n;
+    if (G.refuge) { var all = G.refuge.pile.concat(G.refuge.side.filter(Boolean)); G.seats.forEach(function (s) { s.ref.forEach(function (r) { all.push(r.id); }); }); if (all.length !== 10 || all.some(function (x, i) { return all.indexOf(x) !== i; })) return 'refuge tiles'; }
     for (var i = 0; i < G.seats.length; i++) { var s = G.seats[i];
-      if (s.cards.length + (s.spirit && !s.spirit.placed ? 1 : 0) > 4) return 'card limit';
-      for (var k in s.board) { var st = s.board[k], ok = true, tmp = { board: {}, cubes: {} }; tmp.board[k] = []; st.forEach(function (c) { if (!canStack(tmp, k, c)) ok = false; tmp.board[k].push(c); }); if (!ok) return 'bad stack ' + k + ' ' + st; }
+      if (active(s) > 4) return 'card limit';
+      for (var k in s.board) { var rf = refAt(s, k); if (rf) { if (rf.done !== (s.board[k].length === 4) || s.cubes[k] || !s.board[k].every(function (c, j) { return c === tile(rf.id).st[j]; })) return 'bad refuge ' + k; continue; } var st = s.board[k], ok = true, tmp = { board: {}, cubes: {} }; tmp.board[k] = []; st.forEach(function (c) { if (!canStack(tmp, k, c)) ok = false; tmp.board[k].push(c); }); if (!ok) return 'bad stack ' + k + ' ' + st; }
     }
     return null;
   }
-  return { on: on, newGame: newGame, moves: moves, cubeMoves: cubeMoves, apply: apply, legal: legal, score: score, cardPts: cardPts, spiritPts: spiritPts, cubeSpots: cubeSpots, canStack: canStack, spots: spots, shows: shows,
+  return { tile: tile, refAt: refAt, refOpen: refOpen, refTiles: refTiles, refPts: refPts, colour: colour, plain: plain, on: on, newGame: newGame, moves: moves, cubeMoves: cubeMoves, apply: apply, legal: legal, score: score, cardPts: cardPts, spiritPts: spiritPts, cubeSpots: cubeSpots, canStack: canStack, spots: spots, shows: shows,
     cells: cells, nb: nb, step: step, ways: ways, labels: labels, card: card, seat: seat, active: active, empties: empties, bagCount: bagCount, river: river, dry: dry, riverPts: riverPts, suns: suns, check: check, cubesPlaced: cubesPlaced, DIRS: DIRS };
 })();
