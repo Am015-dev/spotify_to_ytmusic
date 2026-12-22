@@ -7,9 +7,10 @@ Proof: `proof/paper/` (sheet.jpg = old beside new). The prompts of the older pai
 ## How it is made
 - `src/paper.js` the scissors: pens (`P` straight cuts, `B` soft cuts, `E` disc, `L` strip, `D` path, `G` moved and turned, `Zm` scaled, `M` mirrored), the glue, and the drawer:
   `PC.def(name, drawing, size)` once, `PC.img(name, ...)` wherever it is shown. What the screen asks for is cut first, the rest in the pauses, 12 ms at a time.
-- `src/paper-folk.js` the peoples. `src/paper-land.js` trees, mountains, cities, sea. `src/paper-map.js` the board. `src/paper-battle.js` the field, my hand, the comic page. `src/paper.css` the rest.
+- `src/paper-folk.js` the peoples. `src/paper-land.js` trees, mountains, cities, sea. `src/paper-map.js` the board. `src/paper-battle.js` the field, my hand, the comic page.
+  `src/paper-page.js` title, victory, defeat and the cut letters. `src/paper-lead.js` thirteen leaders, their faces and posters. `src/paper-cards.js` card pictures. `src/paper.css` the rest.
 - Marks on a piece: `h` height over the piece behind (0 = printed flat), `f` a fold (right side in the shade), `t` torn edge, `a` opacity.
-- table.js, land.js and battle.js ask `window.PC` at the top of the function that owns the thing (`PC.figure plaque stand city land scenery fight palm`). Where a piece stands, what is written on it
+- table.js, land.js and battle.js ask `window.PC` at the top of the function that owns the thing (`PC.figure plaque stand city land scenery fight palm backdrop theEnd leader leaders face whenCut`). Where a piece stands, what is written on it
   and every rule stays with them. No layer file that re-defines their functions: guard.py refuses it, rightly.
 
 ## Rules
@@ -22,12 +23,18 @@ Proof: `proof/paper/` (sheet.jpg = old beside new). The prompts of the older pai
 - Every people builds its own way: gold domes, white walls with green cones, grey towers with a chimney, thatch and a windmill, brown halls and a yurt, teal onions, black walls with red spires, a tower with a lamp.
 - Stand of a piece: blue card = Empire, wine red = Night Court, gold = relic. Shield, diamond and ticket keep their shapes from table.js.
 
+## Cards and leaders
+- A card scene is one line of words in `cardart.js` (`night|b:fort 60 104 1.5 #3f6b3a|f:archer 130 110 1.6`). paper-cards.js builds the same line as a stage of card: change the line, both looks follow.
+- The 36 cards with a picture of the owner keep it, in every look. They are painted, not cut: he decides whether they get a paper picture (say the card ids).
+- A leader has one shape and one joke; name and power are read from `CHARS`. A tap on the face in the hero window opens the poster. The jokes stand in `WHO`.
+
 ## The comic
 - People are funny without a word: posture, size of a hat, what they carry. They never look at the player for applause.
 - A big moment is one page: two halves torn by a jagged white gap, speed lines, one figure a side in a proud pose, fully dressed, behind it the army **in its true number**, a sound word of cut letters, one dry line of 12 words at most.
 - The line is true (numbers, who attacks, walls or field). The threat stays real: no enemy is stupid, only vain.
 - The page never hides information: place, odds and troop numbers lie above it. It goes by a tap, by itself after 3.2 s, and at once when dice lie on the ground or a question is asked.
 - Speed lines are uneven strips of the ground's own colour. Never even red and white rays round a disc.
+- One page for one place in one round, also when the odds are only looked at.
 - No text in pictures except the sound word (letters `AB` in paper-battle.js). No emoji, no photo, no other brand's look.
 
 ## Drawer (`PC.C`)
