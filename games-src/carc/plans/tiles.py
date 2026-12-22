@@ -69,6 +69,8 @@ for l in T.strip().split('\n'):
         if t.startswith('in'): o['F'].append({'h': [], 'ac': [int(x) for x in t[2:]], 'in': 1}); continue
         h = [int(x) for x in t]
         o['F'].append({'h': h, 'ac': [k for k, d in enumerate(o['C']) if any(q in h for sd in d['e'] for q in ((2*sd+7) % 8, (2*sd+2) % 8))]})
+    if i in ('KR_CcRR', 'TW_CcRF'):   # the corner town reaches the far corner of the tile, so every field beside a lane touches it
+        for f in o['F']: f['ac'] = [0]
     for q in fl.split():
         k, v = q.split('='); o[k] = int(v) if v.isdigit() else v
     # checks: every side in exactly one piece, every free half edge in exactly one field
