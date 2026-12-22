@@ -29,7 +29,7 @@ const MODE = process.argv[2] || 'both', SHOTS = path.join(__dirname, '..', 'shot
       const cb = await byText('[class*="gxc"] button', /^(Play|Start|Begin|Next|Continue)\b/i);
       if (cb && (s.mode === 'title' || s.scr === 'over' || !s.scr)) { await T(cb); continue; }
       if (s.mode === 'title') {
-        if (label === 'quick') { if (await pg.$('#play')) await T('#play'); else { const q = await byText('#title button', /^Quick game/); if (q) await T(q); } }
+        if (label === 'quick') { if (await pg.$('#play')) await T('#play'); else { const q = await byText('#title button', /^Play$/); if (q) await T(q); } }
         else if (!cb) { const nx = await pg.$('.gxc-node.next'); if (nx) await T(nx); else await T('#story'); }
         continue;
       }

@@ -48,7 +48,7 @@
     var tables = owned('table'), backs = owned('cardback');
     var fs = U.first.saved();
     var first = '<button type="button" class="edj-b ' + (learned ? 'sec' : 'pri') + '" data-go="first">First game<small>' + (fs ? 'Go on at stage ' + fs + ' of 4' : 'A real game in 4 short stages') + '</small></button>';
-    var quick = '<button type="button" class="edj-b ' + (learned ? 'pri' : 'sec') + '" data-go="quick">Quick game<small>' + (U.players || 4) + ' players, ' + { beginner: 'Beginner', standard: 'Standard', expert: 'Expert' }[U.level] + (U.gentle ? ', gentle rows' : '') + '</small></button>';
+    var quick = '<button type="button" class="edj-b ' + (learned ? 'pri' : 'sec') + '" data-go="quick">Play<small>The full game: ' + (U.players || 2) + ' players, ' + { beginner: 'Beginner', standard: 'Standard', expert: 'Expert' }[U.level] + (U.gentle ? ', gentle rows' : '') + '</small></button>';
     var jour = '<button type="button" class="edj-b sec" data-go="journey">Journey<small>9 nights, each harder, with rewards</small></button>';
     TT.innerHTML = '<div class="edj-in"><div class="edj-hero"><div class="edj-fan" aria-hidden="true">' + [N(4, 'blue'), N(7, 'red'), N(9, 'yellow')].map(function (c) { return U.cardHTML(c, 0, 0, 84, 116, { cls: 'fan' }).replace('data-cid', 'data-z'); }).join('') + '</div>' +
       '<h1>Nine Sleepers</h1><p class="edj-tag">Together, win 4 stars before anyone is stuck without a move.</p></div><div class="edj-go">' +
@@ -62,7 +62,7 @@
   }
   function quick() { hideTitle(); U.newGame(U.players); if (U.G.cur !== 0) U.runAI(); }
   function setup() {   // quick game: players, level, gentle rows
-    var w = U.h.win('<h3>Quick game</h3><p>Players</p>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], U.players || 4) + '<p>Level</p>' + seg('lv', [['beginner', 'Beginner'], ['standard', 'Standard'], ['expert', 'Expert']], U.level) +
+    var w = U.h.win('<h3>Players and level</h3><p>Players</p>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], U.players || 2) + '<p>Level</p>' + seg('lv', [['beginner', 'Beginner'], ['standard', 'Standard'], ['expert', 'Expert']], U.level) +
       '<p class="edj-how">' + { beginner: 'The three rows always keep their rule.', standard: 'The bottom row changes its rule each time a Sleeper wakes there.', expert: 'The middle and the bottom row change their rules.' }[U.level] + '</p><p>Rows</p>' + seg('gentle', [['0', 'Full length'], ['1', 'Gentle: 1 shorter']], U.gentle ? 1 : 0) + '<button type="button" class="btn big" data-go="quick">Play</button>', 'small setup');
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var d = b.dataset;

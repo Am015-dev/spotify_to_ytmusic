@@ -55,6 +55,9 @@ The original publisher's official PDFs and the board-game catalogue site were bl
 3. **Deployment:** ships are placed one at a time in ascending pilot skill, the initiative player first on ties, each entirely within range 1 of its own edge.
    - A player may put a ship anywhere in the zone, facing any way. The computer uses evenly spaced spots and may turn up to 45° to miss a rock.
 
+- **What the title starts (22 Dec):** "First game" is the learning duel (1 heavy fighter against 2 light fighters, no upgrades, normal start distance, Easy rival). "Play" is 100 points a side with ready squadrons [ours: which pilots] (4 against 7), 6 asteroids, start zones, Normal rival.
+- **100-point games end (sim100.js, 200 games, Normal against Normal):** none unfinished; median 10 rounds, 90 % within 17, longest 23; wins 41.5 % Free Compact, 58.5 % Iron Armada.
+
 ## Maneuvers
 - **[R4] Stress:** a stressed ship can't perform actions, not even free ones. If it reveals a red maneuver, the opponent picks any non-red maneuver on its dial: a human opponent is asked; the computer picks the one that is worst for that ship.
   - **Order at reveal [H]:** the ship's own "when you reveal" choices (bomb drop, bank switch, Navigator, Adrenaline Rush) come first, then the stressed-red check on the result. So a stressed ship can use Adrenaline Rush on a red maneuver, as the card is usually played.

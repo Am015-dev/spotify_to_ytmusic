@@ -34,7 +34,7 @@ html.desk #tbturn .tbt-again{width:auto;padding:0 12px;font-size:16px}
 #tbgoal button:focus-visible,#tbturn button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){#tbgoal .gc{animation:tbgin .3s ease-out}@keyframes tbgin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}
 #tbturn .tbt-face{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--c,#8e5bb5);border:2px solid #f0c860}
-#tbturn .tbt-skip{flex:0 0 auto;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #b98a3a;background:transparent;color:#f6ecd2;font:700 14px 'EB Garamond',Georgia,serif}
+#tbturn .tbt-skip{flex:0 0 auto;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #b98a3a;background:transparent;color:#f6ecd2;font:700 14px 'TB Body','EB Garamond',Georgia,serif}
 #tbturn.voice{background:#2a1838}
 #tbturn.pulse .tbt-chip{animation:tbtp .45s ease-out}
 @keyframes tbtp{0%{transform:scale(.8);opacity:.3}100%{transform:scale(1);opacity:1}}
@@ -154,7 +154,7 @@ window.tbResultLine=resultLine;
 (function(){const o=newGame;newGame=function(mode,opt){const r=o.apply(this,arguments);
   try{clearVoice();if(mode==='first')firstCard();else if(mode!=='tutorial'&&!(UI.camp)&&!(UI.cfg&&UI.cfg.tutorial)&&UI.mode==='me'&&window.ANIM&&!NET.on)showGoal()}catch(e){}return r}})();
 (function(){const o=renderCard;renderCard=function(){const r=o.apply(this,arguments);
-  try{const c=UI.card,pc=document.getElementById('pc');if(c&&c.kind==='over'&&pc&&!pc.querySelector('.tbq')&&!(UI.camp)){const t=resultLine();const sc=pc.querySelector('.cd-sc');if(t&&sc){const p=document.createElement('p');p.className='tbq';p.style.cssText='font:700 16px/1.3 "EB Garamond",Georgia,serif;margin:6px 0 10px;color:inherit';p.textContent=t;sc.insertBefore(p,sc.firstChild)}}}catch(e){}
+  try{const c=UI.card,pc=document.getElementById('pc');if(c&&c.kind==='over'&&pc&&!pc.querySelector('.tbq')&&!(UI.camp)){const t=resultLine();const sc=pc.querySelector('.cd-sc');if(t&&sc){const p=document.createElement('p');p.className='tbq';p.style.cssText='font:700 16px/1.3 "TB Body","EB Garamond",Georgia,serif;margin:6px 0 10px;color:inherit';p.textContent=t;sc.insertBefore(p,sc.firstChild)}}}catch(e){}
   return r}})();
 
 // ---- coached first game (replaces the forced tap steps): real game, free moves, the guide speaks when a rule first matters
