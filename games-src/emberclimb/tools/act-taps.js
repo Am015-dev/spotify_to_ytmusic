@@ -1,5 +1,5 @@
 // Whole acts by real taps: the planning player of ../bot.js chooses each move on a copy of the table, this file only TAPS it (visible, uncovered things; tap-lib checks).
-// Stops when the act is beaten or the climb is over. Run: [VW=402 VH=724] [ACT=1] [SEED0=0] [TRIES=6] [OUT=dir] node tools/act-taps.js   (PC=1: mouse, no touch)
+// Stops when the act is beaten or the climb is over. Run: [VW=402 VH=724] [ACT=1] [SEED0=0] [TRIES=6] [OUT=dir] [FIRST=1: the big button "First game", on Easy with the coach] node tools/act-taps.js   (PC=1: mouse, no touch)
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { serve, sleep, tap } = require('./tap-lib'), bot = require('../bot.js'), { E, D } = require('../core.js');
 const V = process.env, VW = +(V.VW || 402), VH = +(V.VH || 724), PC = !!V.PC, ACT = +(V.ACT || 1), OUT = V.OUT || path.join(__dirname, '..', 'shots', 'act-taps-' + VW); fs.mkdirSync(OUT, { recursive: true });
 (async () => {
@@ -13,10 +13,10 @@ const V = process.env, VW = +(V.VW || 402), VH = +(V.VH || 724), PC = !!V.PC, AC
     const b = G.b;
     switch (m.t) {
       case 'go': return T(await nth('#map .node', m.n));
-      case 'play': { const c = '.hand .card[data-c="' + m.c + '"]'; if (!(await pg.$(c + '.sel')) && !(await T(c))) return false; await sleep(120); return m.e != null ? T('[data-w="e' + m.e + '"]') : T('.hand .card.sel'); }
+      case 'play': { const c = '.hand .card[data-c="' + m.c + '"]'; if (!(await pg.$(c + '.sel')) && !(await T(c))) { const v = await pg.evaluate(q => { const e = document.querySelector(q), r = e && e.getBoundingClientRect(); if (!r) return null; const x = r.left + 14, y = r.top + r.height * .6; return e.contains(document.elementFromPoint(x, y)) ? [x, y] : null; }, c); if (!v) return false; if (PC) await pg.mouse.click(...v); else await pg.touchscreen.tap(...v); taps++; } /* many cards lie on each other: the free strip on the left is what a finger takes */ await sleep(120); return m.e != null ? T('[data-w="e' + m.e + '"]') : T('.hand .card.sel'); }
       case 'shiv': if (!(await T('#shiv'))) return false; if (b.en.filter(e => !e.dead).length > 1) return T('[data-w="e' + m.e + '"]'); return true;
       case 'mir': return T('#mir'); case 'cube': return T('#cube'); case 'end': return T('#end');
-      case 'use': { const nm = D.RELICS[m.r].name; if (!(await pg.$('#relic-use')) && !(await T(await pg.$('.w485r[aria-label^="' + nm + ':"]') || await txt('.pcinfo .rl', new RegExp('^' + nm))))) return false; await sleep(150); return T(await pg.$('#relic-use') || await txt('button', /^Use/)); }
+      case 'use': { if (!(await pg.$('#relic-use')) && !(await T(await pg.$('.tvr[data-r="' + m.r + '"]')))) return false; await sleep(150); return T(await pg.$('#relic-use') || await txt('button', /^Use/)); }
       case 'pw': return T(await txt('button.pwc', /^Use/));
       case 'pot': if (!(await pg.$('.ec-potpop')) && !(await T(await nth('.pots .pot', m.p)))) return false; await sleep(150); return T(await nth('.ec-potpop .potdrink', m.e != null && b ? b.en.map((e, i) => i).filter(i => !b.en[i].dead).indexOf(m.e) : 0));
       case 'dm': return m.ok ? T('#die-ok') : T(m.n ? await txt('.dw .dset', new RegExp('^' + m.n + '$')) : await pg.$('.dw .pkrow:last-of-type button'));
@@ -30,16 +30,15 @@ const V = process.env, VW = +(V.VW || 402), VH = +(V.VH || 724), PC = !!V.PC, AC
       case 'swap': return T('[data-w="h' + m.h + '"]');
     } return false;
   }
-  let res = '';
+  let res = ''; const tips = new Set();
   for (let run = +(V.SEED0 || 0); run < +(V.SEED0 || 0) + +(V.TRIES || 6) && !bad; run++) {
-    await pg.goto(base); await pg.waitForSelector('#title'); await pg.evaluate(() => { localStorage.clear(); try { GXT.markDone('emberclimb'); } catch (e) { } }); await pg.goto(base); await pg.waitForSelector('#title'); await snap('title');
+    await pg.goto(base); await pg.waitForSelector('#title'); await pg.evaluate(() => { localStorage.clear();  }); await pg.goto(base); await pg.waitForSelector('#title'); await snap('title');
     let r = bot.rng(run * 31 + 5), q = [], same = 0, last = '', t0 = Date.now(), from = taps; res = ''; const rooms = [];
     for (let i = 0; i < 9000; i++) {
       await sleep(60); const s = await S(); if (s.inv) { console.log('FAIL invariants', s.inv); bad++; break; }
       if (s.G + s.ov + s.mode === last) same++; else { if (Date.now() - t0 > 6000) { slow++; console.log('  waited', Date.now() - t0, 'ms'); } same = 0; t0 = Date.now(); } last = s.G + s.ov + s.mode;
       if (same > 120 && Date.now() - t0 > 60000) { await pg.screenshot({ path: path.join(OUT, 'stuck.png') }); const G = JSON.parse(s.G || '{}'); console.log('FAIL stuck', s.mode, s.ov, G.scr, JSON.stringify(q[0] || null), skip, JSON.stringify(G.b && { pk: G.b.pk, ph: G.b.ph, ei: G.b.ei, oi: G.b.oi, ord: G.b.ord, en: G.b.en.map(e => [e.id, e.hp, e.dead]) }), await pg.evaluate(() => JSON.stringify([UI.busy, UI.rolling, UI.phaseE, UI.actor, UI.cap, UI.fxEnd - Date.now()]))); bad++; break; }
-      const goal = await pg.$('.ec-goal button'); if (goal && await goal.isVisible()) { await T(goal); continue; }
-      if (s.mode === 'title') { const b = await pg.$('#play') || await txt('#title button', /^Play$/); if (b) await T(b); continue; }
+      if (s.mode === 'title') { const b = await pg.$('#play') || await pg.$(V.FIRST ? '#firstT' : '#playT'); if (b) await T(b); continue; }
       const G = JSON.parse(s.G); E.set(G); if (G.act > ACT) { res = 'WON act ' + ACT; await snap('act-beaten'); break; } if (G.scr === 'over') { await snap('over-run' + run); res = (G.won ? 'WON the climb' : 'fell') + ' in act ' + G.act + ' floor ' + G.floor + ' to ' + G.killer; break; }
       if (s.busy || (G.b && G.b.ph !== 'p')) continue;
       if (s.ov) { const x = await pg.$('.ov .x'); if (x) await T(x); continue; }
@@ -47,6 +46,7 @@ const V = process.env, VW = +(V.VW || 402), VH = +(V.VH || 724), PC = !!V.PC, AC
       if (G.scr === 'battle') { const key = G.b.turn + ':' + G.hs.map(h => h.draw.length + '/' + h.hand.length).join(); if (!q.length || q.key !== key || same > 20) { q = bot.plan(r, 60).slice(); if (!q.length) q = [E.aiMove(r)]; } }
       else q = [bot.build(r, 5)];
       E.set(G); const m = q[0]; if (!m) continue; if (G.scr === 'map' && m.t === 'go') rooms.push(G.map[m.n].t);
+      if (V.FIRST) { const tip = await pg.evaluate(() => UI.tipShown()); if (tip && !tips.has(tip)) { tips.add(tip); console.log('  coach:', tip, '(' + tip.split(/\s+/).length + ' words)'); } }
       if (!(await doMove(m, G))) { await sleep(150); if (same < 2) continue; }
       for (let k = 0; k < 20; k++) { const t = await S(); if (t.G !== s.G) { const g2 = JSON.parse(t.G); q.shift(); q.key = g2.b ? g2.b.turn + ':' + g2.hs.map(h => h.draw.length + '/' + h.hand.length).join() : ''; if (!g2.b || (G.b && g2.b.turn !== G.b.turn)) q = []; else { E.set(G); E.performMove(m); const g3 = E.G(); if (JSON.stringify(g3.hs) !== JSON.stringify(g2.hs)) q = []; } break; } await sleep(50); }
     }
