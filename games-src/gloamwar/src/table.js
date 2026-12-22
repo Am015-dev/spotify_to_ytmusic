@@ -79,6 +79,7 @@ TB.defs = function () {   // one <g> per figure in the map's <defs>, used by eve
     var u = TB.slotUrl('fig-' + k), b = SLOTBOX[k] || [-20, -60, 40, 60];
     h += '<g id="fg-' + k + '"><ellipse cx="' + (b[2] * .18).toFixed(1) + '" cy="1" rx="' + (b[2] * .5).toFixed(1) + '" ry="' + (b[2] * .17).toFixed(1) + '" fill="#140a04" opacity=".55"/>' + (u ? '<image href="' + u + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMax meet"/>' : FIGS[k]) + '</g>';
   });
+  if (window.PC && PC.leaders) h += PC.leaders();
   d.innerHTML = h;
 };
 TB.probe = function () {   // a listed slot whose file fails to load falls back to the drawn figure
@@ -127,7 +128,7 @@ charBadges = function (G, rid, list) {   // heroes and minions: the same standee
   list.forEach(function (c, i) {
     var d = CHARS[c], sd = d.side === 'G' ? 'G' : 'D', x = r0.x - 30 + (i % 3) * 30, y = r0.y - 14 - Math.floor(i / 3) * 30;
     s += '<g class="tok ch tbf" data-rid="' + rid + '" data-tap="c:' + c + '" transform="translate(' + x + ',' + y + ')"><circle class="hit" cy="-14" r="30"/><g class="tc ' + (sd === 'G' ? 'ico-minion' : 'ico-hero') + '"><g class="figs" transform="scale(.8)">' + TB.base(SIDECOL[sd]) +
-      '<g class="fig f-lead"><g class="up"><g class="br"><use href="#fg-' + (sd === 'G' ? 'minion' : 'hero') + '" style="color:' + (sd === 'G' ? '#8a1c1c' : '#e9e4d6') + '"/></g></g></g>' + TB.plq(sd, icoPath(d.icon, 0, 0, 18, '#fff')) + '</g></g></g>';
+      '<g class="fig f-lead"><g class="up"><g class="br"><use href="#fg-' + (window.PC && PC.leader && PC.leader(c) || (sd === 'G' ? 'minion' : 'hero')) + '" style="color:' + (sd === 'G' ? '#8a1c1c' : '#e9e4d6') + '"/></g></g></g>' + TB.plq(sd, icoPath(d.icon, 0, 0, 18, '#fff')) + '</g></g></g>';
   });
   return s;
 };

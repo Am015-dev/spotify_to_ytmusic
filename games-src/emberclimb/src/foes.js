@@ -124,6 +124,7 @@
     eg: { 1: 2, 2: 2, 3: 3, 4: 0 }, bg: 3
   };
   // foes, cards, events and relics of older versions, for saved games: old id -> the one that took its place
-  EC.GONE = { 'shield-imp': 'fat-imp', 'night-crawler-b': 'night-crawler', 'cinder-hound': 'ash-imp', 'ash-wisp': 'lamp-soul', 'old-gnawer': 'gnawer' };
+  EC.GONE = { 'shield-imp': 'fat-imp', 'night-crawler-b': 'night-crawler', 'cinder-hound': 'ash-imp', 'ash-wisp': 'lamp-soul', 'old-gnawer': 'gnawer', 'n-bandage': 'n-half-there', 'n-panic-button': 'n-full-head', 'n-secret': 'n-empty-hands',
+    'peddler-summit': 'wandering-tinker', ambush: 'sudden-fight', hunted: 'sudden-fight', 'thin-ice': 'three-doors', 'cold-camp': 'bone-fire', 'tax-man': 'masked-gang', 'false-fire': 'ash-library', 'rotten-stair': 'wind-wheel', 'empty-throne': 'white-tomb', 'last-toll': 'toll-gate' };
   EC.FOES = { ENEMIES: F, ENC: ENC, IMPS: IMPS };
 })();
