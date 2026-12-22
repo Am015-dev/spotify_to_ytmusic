@@ -331,7 +331,7 @@ function renderEstate(box, seat, s) {
   if (mine) litBy('place').forEach(function (m) { glow[m.cell] = 1; });
   VB.mapOf(p).CELLS.forEach(function (c) {
     var xy = cellXY(c, S, W, HH), t = p.estate[c.i], near = c.nb.some(function (n) { return p.estate[n]; }), hide = later && !t && later.indexOf(c.col) < 0;
-    var b = h((box ? 'div.cell' : 'button.cell') + (t ? '.built' : near ? '.near' : '.afar') + (hide ? '.later' : '') + (his.indexOf(c.i) >= 0 ? '.rvm' : '') + (glow[c.i] ? '.glow' : ''), { type: box ? null : 'button', id: box ? (xid ? 'xec-' + c.i : null) : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': (t ? VB.tileName(t) : 'Empty ' + VB.COLNAME[c.col] + ' space, number ' + c.num) + (glow[c.i] ? ', build here' : '') });
+    var b = h((box ? 'div.cell' : 'button.cell') + '.c-' + c.col + (t ? '.built' : near ? '.near' : '.afar') + (hide ? '.later' : '') + (his.indexOf(c.i) >= 0 ? '.rvm' : '') + (glow[c.i] ? '.glow' : ''), { type: box ? null : 'button', id: box ? (xid ? 'xec-' + c.i : null) : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': 'Space ' + (c.i + 1) + ': ' + (t ? VB.tileName(t) : 'empty ' + VB.colWord(c.col) + ', number ' + c.num) + (glow[c.i] ? ', build here' : '') });
     b.appendChild(t ? hexEl(t) : hexEl(null, { col: c.col })); if (!hide) b.appendChild(h('span.num', { text: c.num }));
     if (!box) b.addEventListener('click', function () { tapCell(c.i); });
     host.appendChild(b);

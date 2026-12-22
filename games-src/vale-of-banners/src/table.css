@@ -44,9 +44,8 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .crate b{min-width:16px;height:16px;margin:0 -4px -3px 0;border-radius:5px;background:#fbf6ea;color:#1d140a;font-size:14px;line-height:16px;text-align:center;box-shadow:0 0 0 1px #2a2014}
 .coin{display:inline-block;width:24px;height:24px;border-radius:50%;background:#c9ced4 center/contain no-repeat;flex:none}
 .md{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;box-sizing:border-box;border-radius:5px;background:#fbf6ea;border:3px solid var(--sc);color:#1d140a;font-style:normal;font-weight:900;font-size:14px;line-height:1;flex:none}
-.wish{position:absolute;right:2px;top:0;width:18px;height:28px;background:var(--sc);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));pointer-events:none;animation:flagin .4s ease-out 1}
+.wish{position:absolute;right:2px;top:0;width:18px;height:28px;background:var(--sc);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));pointer-events:none}
 .wish::before{content:'';position:absolute;inset:3px 3px 12px;background:#fff;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
-@keyframes flagin{0%{transform:scaleY(0);transform-origin:top}100%{transform:none}}
 
 /* ---- lit / quiet ---- */
 .glow{z-index:4}.cell.glow{z-index:1;cursor:pointer}
@@ -102,14 +101,14 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .cell .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(24px,calc(var(--hex)*.46));height:max(24px,calc(var(--hex)*.46));display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fbf6ea;color:#1d140a;font-weight:800;font-size:max(16px,calc(var(--hex)*.32));box-shadow:0 1px 2px rgba(0,0,0,.4);z-index:3}
 .cell.built .num{display:none}
 /* numbers only shout where I can build: next to my land. The rest of the land rests */
-.cell.afar .num{background:none;box-shadow:none;color:#2a2014;opacity:.62;font-size:max(14px,calc(var(--hex)*.22))}
-.cell.afar .hx{filter:saturate(.55) brightness(1.12)}.cell.near .hx{filter:saturate(1.1)}
+.cell.afar .num{background:none;box-shadow:none;color:#1d140a;font-size:max(14px,calc(var(--hex)*.22))}
+.cell.afar .hx{filter:saturate(.55) brightness(1.15)}.cell.afar.c-castle .num,.cell.afar.c-mine .num{color:#fff}.cell.afar.c-castle .hx,.cell.afar.c-mine .hx{filter:saturate(.7) brightness(.85)}.cell.near .hx{filter:saturate(1.1)}
 .cell.later .hx{filter:grayscale(.85) brightness(1.25);opacity:.45}
 .cell.glow .num{background:var(--lit);color:#fff;animation:litnum 1.4s ease-in-out infinite}.cell.glow .hx{filter:brightness(1.2) saturate(1.3)!important}
 @keyframes litnum{50%{box-shadow:0 0 0 calc(var(--hex)*.09) rgba(194,65,12,.35)}}
 .inhand #es .cell:not(.glow):not(.built){opacity:.5}
 .cell.fmark .hx{filter:brightness(1.25) saturate(1.4)!important}
-.minies .cell{width:calc(var(--hex) + 1px);height:calc(var(--hex)*.866)}.minies .num{min-width:0;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font-size:14px!important;opacity:.75}
+.minies .cell{width:calc(var(--hex) + 1px);height:calc(var(--hex)*.866)}.minies .num{min-width:0;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font-size:14px!important}.minies .c-ship:not(.built) .hx{filter:saturate(.5) brightness(1.4)}.minies .c-castle .num,.minies .c-mine .num{color:#fff!important}
 .minies .cell.aipick .num{background:var(--lit)!important;padding:1px 6px;opacity:1}
 .ftag{position:absolute;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:4px;background:#fffdf4;color:#1d140a;border-radius:9px;padding:0 6px;font-size:14px;line-height:19px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(40,25,5,.55)}
 .ftag i{font-style:normal;color:#4a3a22}.ftag.one{background:var(--gold)}
@@ -171,10 +170,10 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .sideon #againB{min-height:32px;position:relative;font-size:16px!important}.sideon #againB::after{content:'';position:absolute;inset:-8px 0}.sideon #prompt{font-size:22px;min-height:0;box-sizing:border-box;height:100%;background:#f3e6c6;border-radius:12px;padding:8px 14px}
 .sideon #store{--hex:60px}.sideon #store .slot{min-height:92px;min-width:120px}.sideon #goods{min-width:230px;gap:14px}.sideon .gbtn .crate{width:48px;height:48px}
 .sideon .res{min-height:92px;padding:0 16px;flex-direction:column}.sideon .rw{font-size:16px}.sideon .rw b{font-size:24px}.sideon .coin{width:32px;height:32px}.sideon .res i svg{width:34px;height:34px}
-.sideon #acts{flex-direction:column;width:190px;justify-content:center;align-self:stretch}.sideon #acts .btn{min-height:56px;font-size:20px!important}
+.sideon #acts{display:grid;grid-template-rows:1fr 1fr;width:190px;align-self:stretch}.sideon #acts>*{grid-row:2}.sideon #acts>#undoB{grid-row:1}.sideon #acts .btn{min-height:56px;font-size:20px!important}
 .sideon :is(.gw,.tip,.sth,.crate b,.lab .tlab,.stripb,.gchip){font-size:16px}
 .sideon #tt{font-size:20px;height:44px}.sideon .seas{height:32px;font-size:16px;padding:0 10px}.sideon .rds u{width:11px;height:11px}.sideon .stripb{min-height:36px}
-@media (min-width:1000px) and (max-height:900px){.sideon .die{width:78px;height:78px;font-size:44px;border-radius:18px;border-width:5px}.sideon .die.used{width:60px;height:60px}.sideon .step{width:44px;height:54px;font-size:28px!important}.sideon #store{--hex:44px}.sideon #store .slot{min-height:70px;min-width:84px}.sideon .res{min-height:70px;padding:0 9px}.sideon .gbtn .crate{width:36px;height:36px}.sideon #goods{min-width:150px;gap:4px}.sideon #dockbody{padding:6px 10px 8px;gap:6px 10px;grid-template-rows:36px 80px}.sideon #prompt{font-size:18px;padding:5px 12px}.sideon #acts{width:130px}.sideon #acts .btn{min-height:46px;font-size:17px!important}.sideon #dicerow{gap:8px;min-width:366px}}
+@media (min-width:1000px) and (max-width:1800px),(min-width:1000px) and (max-height:900px){.sideon .die{width:78px;height:78px;font-size:44px;border-radius:18px;border-width:5px}.sideon .die.used{width:60px;height:60px}.sideon .step{width:44px;height:54px;font-size:28px!important}.sideon #store{--hex:44px}.sideon #store .slot{min-height:70px;min-width:84px}.sideon .res{min-height:70px;padding:0 9px}.sideon .gbtn .crate{width:36px;height:36px}.sideon #goods{min-width:150px;gap:4px}.sideon #dockbody{padding:6px 10px 8px;gap:6px 10px;grid-template-rows:36px 80px}.sideon #prompt{font-size:18px;padding:5px 12px}.sideon #acts{width:130px}.sideon #acts .btn{min-height:46px;font-size:17px!important}.sideon #dicerow{gap:8px;min-width:366px}}
 @media (max-width:999px) and (orientation:landscape){.gx-main{grid-template-columns:minmax(0,1fr) clamp(280px,38vw,360px)!important;grid-template-rows:minmax(0,1fr)!important}#dockbody{align-content:center;grid-template-rows:none}.block .tlab{font-size:14px}.block .sth{min-height:26px}.block .pip{width:22px;height:22px;font-size:15px}}
 @media (max-width:999px) and (orientation:landscape) and (max-height:560px){#store{--hex:32px}#store .slot{min-height:54px}.gbtn{min-height:44px}.gbtn .crate{width:28px;height:28px}#dockbody{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"mat mat" "say say" "dice dice" "res acts"}#prompt{font-size:16px}.die{width:48px;height:48px}.block .stall::before{height:5px}.block .lane .sth{min-height:20px}}
 
