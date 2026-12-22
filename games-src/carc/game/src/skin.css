@@ -408,7 +408,7 @@ html #htile.mine,html .fglow{animation:none}
 /* pieces */
 .mp{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 2px 1px rgba(20,10,0,.65))}
 .mp::after{content:'';position:absolute;inset:-6px}
-.mp.set{animation:none}
+.mp.set{animation:none}.mp.homing,.mp.gone{pointer-events:none}
 .pc img,.flyer img{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 .lie .pc{transform:rotate(-90deg)}
 .fglow{z-index:4;background:#fff6dc!important;box-shadow:0 3px 5px rgba(20,10,0,.55)}.mp.dim{opacity:.3}
@@ -497,3 +497,5 @@ html.sk #modal .card .btn.big{background-color:#a8431f}
 }
 /* no turn yet: no empty banner (lesson list over a bare table) */
 #status:empty{display:none!important}
+/* the camera is moved by script: a blanket transition rule must not make it lag behind its own numbers */
+#world,#ov>*:not(.pop):not(.homing){transition:none!important}
