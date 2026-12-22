@@ -6,7 +6,7 @@ function isSpeed(c) { return c >= '1' && c <= '4'; }
 
 function newGame(o) {
   o = o || {}; if (isFull(o)) return fullGame(o); var trk = TK[o.track || 'sunline'], n = Math.max(2, Math.min(6, o.n || 5));
-  var G = { v: 1, track: trk.id, laps: o.laps || 2, rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, cars: [], round: 1, phase: 'plan', pend: null, order: [], ri: 0, adr: [], tick: 0, over: false, rank: [], finN: 0, diff: o.diff || 'normal', hot: o.humans > 1, upg: !!o.upg, drafting: false, pool: null, cl: o.climit || 0, cmp: o.cmp || null, wx: WEATHER[o.wx] ? o.wx : 'dry', sup: !!o.sup };
+  var G = { v: 1, track: trk.id, laps: o.laps || 2, rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, cars: [], round: 1, phase: 'plan', pend: null, order: [], ri: 0, adr: [], tick: 0, over: false, rank: [], finN: 0, diff: o.diff || 'normal', hot: o.humans > 1, drafting: false, cl: o.climit || 0, cmp: o.cmp || null, sup: !!o.sup };
   var humans = Math.max(0, Math.min(n, o.humans == null ? 1 : o.humans));
   var di = []; for (var d = 0; d < DRIVERS.length; d++) di.push(d); shuffle(G, di);
   var tot = n;
@@ -22,34 +22,12 @@ function newGame(o) {
   grid.forEach(function (ci, k) { G.cars[ci].pos = Math.ceil(tot / 2) - 1 - Math.floor(k / 2); G.cars[ci].tie = k; });
   G.tick = tot;
   if (o.lowheat) G.cars.forEach(function (c) { if (c.human) { c.eng = ENGINE0 - 2; c.disc.push('H', 'H'); } });   /* campaign twist: you start with 4 heat, 2 heat cards already in the discard */
-  if (WEATHER[G.wx].eng) G.cars.forEach(function (c) { for (var w = 0; w < -WEATHER[G.wx].eng && c.eng > 0; w++) { c.eng--; c.disc.push('H'); } });   /* heatwave */
-  if (G.upg) {   /* upgrade draft: humans pick first (the UI calls draftPick / draftDone), then the computer drivers, then the decks are shuffled and dealt */
-    G.pool = {}; UPG_IDS.forEach(function (id) { G.pool[id] = UPG_COPIES; });
-    if (humans > 0) { G.drafting = true; return G; }
-    draftDone(G); return G;
-  }
   G.cars.forEach(function (c) { draw(G, c, HAND); });
   return G;
 }
-function draftPick(G, ci, id) {
-  var c = G.cars[ci]; if (!G.drafting || !G.pool || !(G.pool[id] > 0) || c.upg.length >= DRAFT_PICKS) return 'pick';
-  G.pool[id]--; c.upg.push(id); return '';
-}
-function aiDraft(G, c) {
-  var W = { rocket: 3, tuned: 2.6, grip: 2.2, coolant: 2, brakes: 1.7, pit: 1 }, noise = G.diff === 'easy' ? 3 : G.diff === 'hard' ? 0.2 : 1.2;
-  while (c.upg.length < DRAFT_PICKS) {
-    var best = null; UPG_IDS.forEach(function (id) { if (G.pool[id] < 1) return; var s = W[id] - (c.upg.indexOf(id) >= 0 ? 1.5 : 0) + rnd(G) * noise; if (!best || s > best.s) best = { s: s, id: id }; });
-    if (!best) return; G.pool[best.id]--; c.upg.push(best.id);
-  }
-}
-function draftDone(G) {   /* computer picks, then every deck gets its upgrades, is shuffled and a hand is dealt */
-  G.drafting = false;
-  G.cars.forEach(function (c) { if (!c.human) aiDraft(G, c); });
-  G.cars.forEach(function (c) { c.deck = shuffle(G, c.deck.concat(c.upg.map(function (id) { return 'u:' + id; }))); c.hand = []; draw(G, c, HAND); });
-}
 function T(G) { return TK[G.track]; }
-function climit(G, l) { var w = G.wx ? WEATHER[G.wx].cl : 0; return Math.max(1, l + (G.cl || 0) + (l > 2 ? w : 0)); }   /* campaign twist + weather (rain never takes a corner below 2) */   /* campaign twist: corner limits shifted for the whole chapter */
-function slipN(G) { return WEATHER[G.wx || 'dry'].slip; }
+function climit(G, l) { return Math.max(1, l + (G.cl || 0)); }   /* campaign twist: corner limits shifted for the whole race */
+var SLIP = 2;
 function total(G) { return G.laps * T(G).N; }
 
 /* ---- deck handling ---- */
@@ -142,25 +120,23 @@ function resolveNext(G) {
   if (pl.gear !== c.gear) { cost = Math.abs(pl.gear - c.gear) === 2 ? 1 : 0; c.eng -= cost; for (var i = 0; i < cost; i++) c.disc.push('H'); c.stats.heat += cost; ev.push({ t: 'shift', car: c.i, from: c.gear, to: pl.gear, cost: cost }); c.gear = pl.gear; }
   if (G.full) return ev.concat(fullReveal(G, c));
   /* 3 play the cards */
-  var speed = 0, shown = [], lim = 0, coolX = 0, addX = 0;
-  pl.cards.forEach(function (x) { var u = upgId(x); if (u) { var ud = UPG[u]; speed += ud.sp; lim += ud.lim; coolX += ud.cool; addX += ud.stress; shown.push({ card: x, v: ud.sp, upg: u }); } else if (x === 'X') { var fl = []; var v = flipSpeed(G, c, fl); speed += v; shown.push({ card: 'X', flips: fl, v: v }); } else { speed += +x; shown.push({ card: x, v: +x }); } });
+  var speed = 0, shown = [], lim = 0;
+  pl.cards.forEach(function (x) { var u = upgId(x); if (u) { var ud = UPG[u]; speed += ud.sp; shown.push({ card: x, v: ud.sp, upg: u }); } else if (x === 'X') { var fl = []; var v = flipSpeed(G, c, fl); speed += v; shown.push({ card: 'X', flips: fl, v: v }); } else { speed += +x; shown.push({ card: x, v: +x }); } });
   ev.push({ t: 'play', car: c.i, cards: shown, speed: speed });
-  if (coolX) { var m2 = 0; for (var j2 = c.hand.length - 1; j2 >= 0 && m2 < coolX; j2--) if (c.hand[j2] === 'H') { c.hand.splice(j2, 1); c.eng++; m2++; } if (m2) ev.push({ t: 'cool', car: c.i, n: m2 }); }
   /* 4 react: cooldown (heat cards in hand go back to the engine), then boost */
   var cool = COOL[c.gear] + (G.adr.indexOf(c.i) >= 0 ? 1 : 0), moved = 0;
   for (var j = c.hand.length - 1; j >= 0 && moved < cool; j--) if (c.hand[j] === 'H') { c.hand.splice(j, 1); c.eng++; moved++; }
   if (moved) ev.push({ t: 'cool', car: c.i, n: moved });
-  c.pl2 = { speed: speed, from: from, lim: lim, addX: addX };
+  c.pl2 = { speed: speed, from: from, lim: lim };
   /* boost is decided in the react step, after the cards are revealed: a human is asked now (G.pend boost -> boostChoice) */
   if (c.human && c.eng >= 1) { G.pend = { t: 'boost', car: c.i, speed: speed }; return ev; }
   return ev.concat(afterReact(G, c, aiBoost(G, c)));   /* computer boost: decided now, in its own react step, from its revealed speed */
 }
 function boostChoice(G, use) { var p = G.pend; if (!p || p.t !== 'boost') return []; G.pend = null; return afterReact(G, G.cars[p.car], !!use); }
 function afterReact(G, c, boost) {   /* react step: boost, played cards to the discard, then the adrenaline question (a human) or the automatic rule (a computer car) */
-  var ev = [], pl = c.plan, q = c.pl2, speed = q.speed, from = q.from, lim = q.lim, addX = q.addX;
+  var ev = [], pl = c.plan, q = c.pl2, speed = q.speed, from = q.from, lim = q.lim;
   if (boost && c.eng >= 1) { c.eng--; c.disc.push('H'); c.stats.heat++; c.stats.boosts++; var fb = []; var bv = flipSpeed(G, c, fb); speed += bv; ev.push({ t: 'boost', car: c.i, flips: fb, add: bv, speed: speed }); }
   c.disc = c.disc.concat(pl.cards);   /* played cards reach the discard only now: a boost flip must not reshuffle them into the deck */
-  for (var sx = 0; sx < addX; sx++) c.disc.push('X');
   c.pl2 = { speed: speed, from: from, lim: lim };   /* JSON-safe state for the adrenaline answer (adrChoice) */
   if (G.adr.indexOf(c.i) < 0) return ev.concat(afterAdr(G, c, speed));
   if (c.human) { G.pend = { t: 'adr', car: c.i, speed: speed }; return ev; }   /* the +1 speed is optional for a human: adrChoice(G, use) */
@@ -181,7 +157,7 @@ function afterAdr(G, c, speed) {   /* landing, move, slipstream offer. speed is 
   var L0 = landing(G, c, from + speed);
   c.pl2 = { speed: speed, from: from, L0: L0, lim: lim };
   /* 5 slipstream offer */
-  var L1 = L0 + slipN(G) >= total(G) ? L0 : landing(G, c, L0 + slipN(G)), N = T(G).N;   /* slipstream may not carry a car across the finish line */
+  var L1 = L0 + SLIP >= total(G) ? L0 : landing(G, c, L0 + SLIP), N = T(G).N;   /* slipstream may not carry a car across the finish line */
   var near = L1 > L0 && G.cars.some(function (o) { return o !== c && !gone(G, o) && (o.pos % N === L0 % N || o.pos % N === (L0 + 1) % N); });
   ev.push({ t: 'move', car: c.i, from: from, to: L0 });
   if (near) {
@@ -198,7 +174,7 @@ function slipChoice(G, use) {   /* answers a slipstream question; any other pend
 }
 function finishMove(G, c, slip, evSoFar) {
   var ev = [], q = c.pl2, from = q.from, speed = q.speed, L = q.L0;
-  if (slip) { L = landing(G, c, q.L0 + slipN(G)); ev.push({ t: 'slip', car: c.i, from: q.L0, to: L }); c.stats.slips++; }
+  if (slip) { L = landing(G, c, q.L0 + SLIP); ev.push({ t: 'slip', car: c.i, from: q.L0, to: L }); c.stats.slips++; }
   /* corners crossed on the way, in order */
   var ks = cornersIn(G, from, L), spun = false;
   for (var i = 0; i < ks.length && !spun; i++) {
@@ -272,15 +248,6 @@ function validMoves(G, ci) {   /* every legal (gear, boost) with the playable ca
 }
 function sideToAct(G) { if (G.phase === 'plan') return needPlans(G)[0]; if (G.pend) return G.pend.car; var c = curCar(G); return c ? c.i : -1; }
 
-/* ---- championship (HOUSE VALUES: CHAMP_PTS per place; ties on points: more wins, then the better place in the last race) ---- */
-function champNew(names) { return { race: 0, tracks: CHAMP_TRACKS.slice(), rows: names.map(function (n, i) { return { i: i, name: n, pts: 0, wins: 0, last: 99, res: [] }; }) }; }
-function champAward(ch, rank) {   /* rank = car ids best first (G.rank); car id = row index */
-  rank.forEach(function (ci, k) { var r = ch.rows[ci]; if (!r) return; r.pts += CHAMP_PTS[k] || 0; if (k === 0) r.wins++; r.last = k + 1; r.res.push(k + 1); });
-  ch.race++; return champTable(ch);
-}
-function champTable(ch) { return ch.rows.slice().sort(function (a, b) { return (b.pts - a.pts) || (b.wins - a.wins) || (a.last - b.last) || (a.i - b.i); }); }
-function champOver(ch) { return ch.race >= ch.tracks.length; }
-
 /* ===== THE FULL RULES: garage, weather, road signs, automated rivals, season (published rules, see rules-notes.md) =====
    newGame hands over to fullGame when one of these options is set; the basic race above never comes here.
    A turn: reveal (choose speeds of brake cards) -> move -> react in ANY order (fullDo) -> slipstream (how far) -> corners -> discard -> come-back cards -> draw.
@@ -297,7 +264,7 @@ function fullGame(o) {
   var e = o.event ? EVENTS.filter(function (x) { return x.id === o.event; })[0] : null, fx = e ? e.fx : {}, ch = o.season || null, id = e ? e.track : o.track || 'canyon', def = TRACKDEFS[id];
   var nl = Math.max(0, Math.min(5, o.legends | 0)), n = Math.max(nl ? 1 : 2, Math.min(6 - nl, o.n || 5)), tot = n + nl, humans = Math.max(0, Math.min(n, o.humans == null ? 1 : o.humans)), i, k;
   var G = { v: 1, full: true, track: id, laps: Math.max(1, (o.laps || def.laps || 2) + (fx.laps || 0)), rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, cars: [], round: 1, phase: 'plan', pend: null, order: [], ri: 0, adr: [], tick: tot, over: false, rank: [], finN: 0,
-    diff: o.diff || 'normal', hot: humans > 1, upg: false, drafting: false, pool: null, cl: 0, cmp: null, wx: 'dry', sup: false, hand: HAND + (fx.hand || 0), event: e ? e.id : null, press: e ? e.press.map(function (q) { return TK[id].list[q].idx; }) : [], legTop: o.legTop | 0, got: {} };
+    diff: o.diff || 'normal', hot: humans > 1, drafting: false, cl: o.climit || 0, cmp: o.cmp || null, sup: false, hand: HAND + (fx.hand || 0), event: e ? e.id : null, press: e ? e.press.map(function (q) { return TK[id].list[q].idx; }) : [], legTop: o.legTop | 0, got: {} };
   var di = []; for (i = 0; i < DRIVERS.length; i++) di.push(i); shuffle(G, di);
   for (i = 0; i < tot; i++) {
     var row = ch ? ch.rows[i] : null, L = i >= n, dr = row ? DRIVERS.filter(function (d) { return d.id === row.drv; })[0] : DRIVERS[i < humans ? i : di[i % 6]];
@@ -502,7 +469,7 @@ function cardsRange(G, c, cards) {   /* for the preview while planning: lowest a
 }
 function legendTurn(G, c) {   /* automated rival: one card a round for all of them. Past the rival line it takes the corner, before it it drives up to the corner */
   var ev = [], g = G.leg, a = c.pos, tk = T(G), end = total(G), p = a + 1, q, k;
-  if (g.round !== G.round) { if (!g.deck.length) g.deck = shuffle(G, LEGEND_CARDS.map(function (x, i) { return i; })); g.card = g.deck.pop(); g.round = G.round; ev.push({ t: 'legcard', card: g.card }); }
+  if (g.round !== G.round) { if (!g.deck.length) g.deck = shuffle(G, LEGEND_CARDS.map(function (x, i) { return i; })); g.card = g.deck.pop(); g.round = G.round; ev.push({ t: 'legcard', car: c.i, card: g.card }); }
   var d = LEGEND_CARDS[g.card][c.col], top = d[1] + G.legTop, next = cornersIn(G, a, a + 2 * tk.N)[0], to, way = 'top';
   if (!next) to = a + top;
   else {
@@ -530,7 +497,7 @@ function seasonNew(o) {   /* o: season 1 | 2 | 3 | 'own', n drivers, humans, leg
   for (var i = 0; i < n + nl; i++) { var d = i < hum ? DRIVERS[i] : di[i - hum]; rows.push({ i: i, name: i < n ? d.name : LEGEND_NAMES[i - n], drv: i < n ? d.id : 'legend' + (i - n), human: i < hum, legend: i >= n, pts: 0, wins: 0, last: 99, res: [], upg: [], spon: [], before: 0 }); }
   return { full: 1, season: o.season || 1, set: o.set || 'regular', events: ids, race: 0, n: n, humans: hum, legends: nl, rows: rows, pool: garageCards(o.set || 'regular'), rs: S.rs };
 }
-function seasonRace(ch, o) { ch.rs = (ch.rs + 7919) >>> 0; o = o || {}; return newGame({ event: ch.events[ch.race], season: ch, garage: ch.set, weather: true, road: true, legends: ch.legends, legTop: o.legTop, n: ch.n, humans: ch.humans, diff: o.diff, seed: o.seed != null ? o.seed : ch.rs }); }
+function seasonRace(ch, o) { o = o || {}; return newGame({ event: ch.events[ch.race], season: ch, garage: ch.set, weather: true, road: true, legends: ch.legends, legTop: o.legTop, n: ch.n, humans: ch.humans, diff: o.diff, seed: o.seed != null ? o.seed : (ch.rs + ch.race * 7919) >>> 0 }); }
 function seasonAward(ch, G) {   /* points, then what the drivers keep: garage cards and unused sponsor cards */
   var fx = EVENTS.filter(function (e) { return e.id === G.event; })[0].fx;
   G.rank.forEach(function (ci, k) { var r = ch.rows[ci], c = G.cars[ci]; r.pts += (CHAMP_PTS[k] || 0) + (k === 0 ? fx.win || 0 : 0); if (!k) r.wins++; r.last = k + 1; r.res.push(k + 1); r.upg = c.upg.slice(); r.spon = c.deck.concat(c.disc, c.hand).map(upgId).filter(function (u) { return u && UPG[u].once; }); });

@@ -4,15 +4,15 @@ Made by `check-assets.py` (re-run after changing the roster, campaign or assets)
 
 | required | in assets.json | prompted | delivered | gaps |
 |---|---|---|---|---|
-| 186 | 186 | 186 | 7 | 0 |
+| 248 | 248 | 248 | 186 | 0 |
 
 ## By group
 
 | group | required | prompted |
 |---|---|---|
-| bird card | 120 | 120 |
-| bonus card | 18 | 18 |
-| round goal tile | 12 | 12 |
+| bird card | 170 | 170 |
+| bonus card | 26 | 26 |
+| round goal tile | 16 | 16 |
 | food token / die face | 7 | 7 |
 | nest icon | 5 | 5 |
 | token | 1 | 1 |

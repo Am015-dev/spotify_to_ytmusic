@@ -48,7 +48,7 @@ function restartGame() {
   if (UI.mode === 'tutfree') { quickStart(); return; }   // after the guided year, Play again is a real quick game
   if (!G || UI.mode === 'tutorial') { tutStart(); return; }
   if (UI.camp) { campStart(UI.camp); return; }
-  startGame({ seats: G.pl.map(function (p) { return { name: p.name, kind: p.kind, lvl: p.lvl, face: p.face }; }), mode: UI.mode });
+  startGame({ seats: G.pl.map(function (p) { return { name: p.name, kind: p.kind, lvl: p.lvl, face: p.face }; }), mode: UI.mode, goalSide: G.goalSide });
 }
 function quickStart() {
   var seats = [{ name: 'You', kind: 'human', face: 'you' }];
@@ -128,14 +128,14 @@ var RULES = [
   ['Trades on the board', 'Every second space in a row offers a trade: a card for 1 more food, a food for 1 more egg, or an egg for 1 more card.'],
   ['Playing a bird', 'Pay its food (any 2 food can stand in for 1) and put it in the leftmost empty space of a habitat it lives in. Spaces 2 and 3 cost 1 egg, spaces 4 and 5 cost 2 eggs.'],
   ['Powers', 'Brown powers fire every time you use that row, one by one from right to left. White powers fire once when the bird is played. Pink powers react to other players between your turns.'],
-  ['End of round', 'The round goal is scored: most items gets the most points (4/1/0 in round 1 up to 7/4/3 in round 4); ties share. The tray is refreshed and the first player passes on.'],
+  ['End of round', 'The round goal is scored: most items gets the most points (4/1/0 in round 1 up to 7/4/3 in round 4); ties share. On the friendlier goal board (Quick game, Round goals) each item is 1 point, at most 5. The tray is refreshed and the first player passes on.'],
   ['Solo: the Rival Flock', 'You always go first. Each Flock turn turns one card; only this round\'s part counts. Play: it keeps the best tray bird that fits its bonus card, or a hidden bird. Draw: it clears the tray and keeps a hidden bird. Food: it removes every die of one food. Eggs: 1 point each. Goal cubes add to its base count. Its pink icon fires all your pink powers. Hidden birds score 3, 4 or 5 (easy, normal, hard); its bonus card scores nothing.'],
   ['End of the year', 'After round 4, add up card points, bonus cards, goals, eggs, cached food and tucked cards. Ties go to the most leftover food.']
 ];
 function rulesBody() {
   var d = document.createElement('div'); d.className = 'dr';
   d.innerHTML = '<h3>How a turn works</h3><ol class="howturn"><li>On your turn you do ONE thing.</li><li>Play a bird from your hand into a row (pay the food on the card).</li><li>Or tap a row button: forest = food, grassland = eggs, wetland = cards.</li><li>Every bird in that row then uses its power, right to left.</li><li>After 4 rounds, most points wins: birds, bonus cards, goals, eggs, cached food, tucked cards.</li></ol>' + RULES.map(function (r) { return '<h3>' + r[0] + '</h3><p>' + r[1] + '</p>'; }).join('') +
-    '<h3>Simplified on purpose</h3><ul><li>Food and eggs you pay for a bird are picked for you (cheapest first).</li><li>Brown powers are optional: you are asked when one also helps others; one that only helps you fires by itself.</li><li>120 birds, 18 bonus cards and 12 goals, all original.</li><li>A row\'s trade (card for food, food for egg, egg for card) is offered before the row\'s gain, not after.</li><li>Row yields: forest and wetland 1,1,2,2,3,3; grassland 2,2,3,3,4,4; a trade on every second space.</li><li>The round goals all differ, except that two may be about nests.</li><li>When the feeder dice all match and a power wants a food that is not there, the dice are rerolled for you.</li></ul>' +
+    '<h3>Simplified on purpose</h3><ul><li>Food and eggs you pay for a bird are picked for you (cheapest first).</li><li>Brown powers are optional: you are asked when one also helps others; one that only helps you fires by itself.</li><li>170 birds, 26 bonus cards and 16 round goals on 8 double tiles: the numbers of the printed game this follows. The birds, their values and the card names are our own; so are the values of the last 50 birds and 8 bonus cards.</li><li>A row\'s trade (card for food, food for egg, egg for card) is offered before the row\'s gain, not after.</li><li>Row yields: forest and wetland 1,1,2,2,3,3; grassland 2,2,3,3,4,4; a trade on every second space.</li><li>When the feeder dice all match and a power wants a food that is not there, the dice are rerolled for you.</li></ul>' +
     '<h3>Row actions by birds in the row</h3><p>Forest food: 1, 1+trade, 2, 2+trade, 3, 3+trade. Grassland eggs: 2, 2+trade, 3, 3+trade, 4, 4+trade. Wetland cards: 1, 1+trade, 2, 2+trade, 3, 3+trade.</p>' +
     '<div class="tmenu" style="margin:10px 0"><button type="button" class="btn" id="rtut">Play the tutorial</button><button type="button" class="btn" id="rref">All cards</button></div>';
   setTimeout(function () { var t = $('#rtut', d); if (t) t.onclick = function () { GX.close(); tutStart(); }; var r = $('#rref', d); if (r) r.onclick = function () { GX.close(); try { GX.refOpen(); } catch (e) { } }; }, 0);
@@ -145,11 +145,11 @@ function goalsBody() {
   var d = document.createElement('div'); d.className = 'dr';
   if (!G) { d.innerHTML = '<p>Start a game to see its round goals.</p>'; return d; }
   var me = UI.view, p = G.pl[me];
-  d.innerHTML = '<h3>Round goals</h3><p class="gnote">Each goal counts only what its name says (a nest goal: eggs on that nest type only). Most gets the most points.</p>' + G.goals.map(function (gid, r) {
+  d.innerHTML = '<h3>Round goals</h3><p class="gnote">Each goal counts only what its name says (a nest with an egg, or the eggs in such nests). ' + (G.goalSide === 'blue' ? '1 point each, at most 5.' : 'Most gets the most points.') + '</p>' + G.goals.map(function (gid, r) {
     var res = G.gres[r], cur = r === G.round && G.phase !== 'over';
     var detail = res ? res.pts.map(function (v, i) { return G.pl[i].name + ' ' + v; }).join(', ') : 'Now: ' + G.pl.map(function (q, i) { return q.name + ' ' + PP.goalCount(G, i, gid); }).join(', ');
-    return '<div class="gl' + (cur ? ' now' : '') + '"><span>Round ' + (r + 1) + ': ' + esc(PP.GOL[gid].n) + '<br><small>' + PP.GOALPTS[Math.min(r, 3)].join('/') + ' pts · ' + esc(detail) + '</small></span></div>';
-  }).join('') + '<h3>Your bonus cards</h3>' + p.bonus.map(function (id) { var bc = PP.BON[id], s = PP.bonusScore(p, id); return '<div class="gl"><span><b>' + esc(bc.n) + '</b>: ' + esc(bc.txt) + '<br><small>' + bonusTiers(bc) + ' · now ' + s.n + ' birds = ' + s.pts + ' pts</small></span></div>'; }).join('') +
+    return '<div class="gl' + (cur ? ' now' : '') + '"><span>Round ' + (r + 1) + ': ' + esc(PP.GOL[gid].n) + '<br><small>' + (G.goalSide === 'blue' ? '1 each, max 5' : PP.GOALPTS[Math.min(r, 3)].join('/')) + ' pts · ' + esc(detail) + '</small></span></div>';
+  }).join('') + '<h3>Your bonus cards</h3>' + p.bonus.map(function (id) { var bc = PP.BON[id], s = PP.bonusScore(p, id); return '<div class="gl"><span><b>' + esc(bc.n) + '</b>: ' + esc(bc.txt) + '<br><small>' + bonusTiers(bc) + ' · now ' + s.n + ' counted = ' + s.pts + ' pts</small></span></div>'; }).join('') +
     '<h3>Score so far</h3>' + G.pl.map(function (q, i) { var s = PP.scoreOf(G, i); return '<div class="gl"><span>' + esc(q.name) + '</span><b>' + s.total + '</b></div>'; }).join('');
   return d;
 }

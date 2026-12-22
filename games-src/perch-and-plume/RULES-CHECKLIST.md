@@ -116,74 +116,113 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 89. [APP] Draw power: draw 1 card from the deck.
 90. [APP] Everyone-gains power: all players gain 1 of the food from the supply.
 91. [APP] Everyone-draws power: all players draw 1 card.
-92. [APP] Trade power: discard 1 egg from ANOTHER of your birds to draw 2 cards.
+92. [APP] Brown powers are optional: skipping an everyone-draws power gives nobody a card.
+93. [APP] Trade power: discard 1 egg from ANOTHER of your birds to draw 2 cards.
 
 ## When-played powers (white)
 
-93. [APP] Draw-on-play power draws the printed number of cards.
-94. [APP] Food-on-play power gains the printed food from the supply.
-95. [APP] Lay-on-play power lays the printed number of eggs on this bird (capped by its limit).
-96. [APP] Lay-on-nest-on-play power lays 1 egg on each of your birds with that nest (including itself).
-97. [APP] Bonus-on-play power: draw 2 bonus cards, keep 1, discard the other.
-98. [APP] Feeder-on-play power: gain every die of that food in the feeder.
-99. [APP] Play-a-second-bird power: may immediately play another bird in the named habitat, paying its normal food and egg cost.
-100. [APP] The second bird of a play-a-second-bird power may also trigger its own when-played power.
+94. [APP] Draw-on-play power draws the printed number of cards.
+95. [APP] Food-on-play power gains the printed food from the supply.
+96. [APP] Lay-on-play power lays the printed number of eggs on this bird (capped by its limit).
+97. [APP] Lay-on-nest-on-play power lays 1 egg on each of your birds with that nest (including itself).
+98. [APP] Bonus-on-play power: draw 2 bonus cards, keep 1, discard the other.
+99. [APP] Feeder-on-play power: gain every die of that food in the feeder.
+100. [APP] Play-a-second-bird power: may immediately play another bird in the named habitat, paying its normal food and egg cost.
+101. [APP] The second bird of a play-a-second-bird power may also trigger its own when-played power.
 
 ## Between-turns powers (pink)
 
-101. [RB] Pink "another player lays eggs": when an opponent takes the lay-eggs action, lay 1 egg on this bird.
-102. [RB] Pink "another player gains food": when an opponent takes the gain-food action, gain 1 food from the supply.
-103. [RB] Pink "another player plays a bird in a habitat": tuck the top deck card when they play in that habitat, not in another.
-104. [RB] A pink power never fires on its owner's own action.
-105. [RB] A pink power can be used only once between its owner's turns: a second trigger by another opponent in the same interval does nothing.
-106. [RB] Each pink bird has its own once-between-turns use: two pink birds on one mat both fire for the same opponent action.
-107. [RB] The pink allowance renews at the start of its owner's next turn.
+102. [RB] Pink "another player lays eggs": when an opponent takes the lay-eggs action, lay 1 egg on this bird.
+103. [RB] Pink "another player gains food": when an opponent takes the gain-food action, gain 1 food from the supply.
+104. [RB] Pink "another player plays a bird in a habitat": tuck the top deck card when they play in that habitat, not in another.
+105. [RB] A pink power never fires on its owner's own action.
+106. [RB] A pink power can be used only once between its owner's turns: a second trigger by another opponent in the same interval does nothing.
+107. [RB] Each pink bird has its own once-between-turns use: two pink birds on one mat both fire for the same opponent action.
+108. [RB] The pink allowance renews at the start of its owner's next turn.
 
 ## End of round
 
-108. [RB] The round ends when every player has used all cubes; the next round starts with 7 cubes each (then 6, then 5).
-109. [RB] At round end all face-up tray cards are discarded and the tray is restocked with 3 new cards.
-110. [RB] The first-player token passes to the next player clockwise.
-111. [RB] The end-of-round goal is scored for the round just finished.
-112. [RB] The game ends after round 4: the phase is "over" and a final score exists.
+109. [RB] The round ends when every player has used all cubes; the next round starts with 7 cubes each (then 6, then 5).
+110. [RB] At round end all face-up tray cards are discarded and the tray is restocked with 3 new cards.
+111. [RB] The first-player token passes to the next player clockwise.
+112. [RB] The end-of-round goal is scored for the round just finished.
+113. [RB] The game ends after round 4: the phase is "over" and a final score exists.
 
 ## End-of-round goals
 
-113. [RB] Round 1 goal (green side): 1st 4, 2nd 1, 3rd 0.
-114. [RB] Round 2 goal: 1st 5, 2nd 2, 3rd 1.
-115. [RB] Round 3 goal: 1st 6, 2nd 3, 3rd 2.
-116. [RB] Round 4 goal: 1st 7, 2nd 4, 3rd 3.
-117. [RB] Tie for 1st: add the points of the tied places, divide by the tied players, round down; the next place is not awarded (5+2)/2 = 3 in round 2.
-118. [RB] Tie for 1st in round 1: (4+1)/2 = 2 each; the third player gets nothing.
-119. [RB] Three-way tie in round 1: (4+1+0)/3 = 1 each.
-120. [RB] Tie for 2nd: the tied players share places 2 and 3, (2+1)/2 = 1 in round 2.
-121. [RB] A player with none of the targeted item scores nothing, even if that would be a place (only one player has a bird: 2nd place is empty).
-122. [RB] Players with 0 of the item score 0 and do not take a place; a lone scorer in round 2 gets 5.
-123. [RB] Blue side: 1 point per targeted item, maximum 5, in every round.
-124. [RB] Goal "birds in a habitat" counts the birds in that row.
-125. [RB] Goal "eggs in a habitat" counts eggs on that row's birds only.
-126. [RB] Goal "nests with an egg": counts birds of that nest type holding at least 1 egg; star nests count as every type; birds with no egg do not count.
-127. [RB] Goal "sets of eggs": the number of complete sets, one egg in each of the three habitats = the smallest egg count over the rows.
-128. [RB] Goal "total birds" counts all birds across the three habitats.
+114. [RB] Round 1 goal (green side): 1st 4, 2nd 1, 3rd 0.
+115. [RB] Round 2 goal: 1st 5, 2nd 2, 3rd 1.
+116. [RB] Round 3 goal: 1st 6, 2nd 3, 3rd 2.
+117. [RB] Round 4 goal: 1st 7, 2nd 4, 3rd 3.
+118. [RB] Tie for 1st: add the points of the tied places, divide by the tied players, round down; the next place is not awarded (5+2)/2 = 3 in round 2.
+119. [RB] Tie for 1st in round 1: (4+1)/2 = 2 each; the third player gets nothing.
+120. [RB] Three-way tie in round 1: (4+1+0)/3 = 1 each.
+121. [RB] Tie for 2nd: the tied players share places 2 and 3, (2+1)/2 = 1 in round 2.
+122. [RB] A player with none of the targeted item scores nothing, even if that would be a place (only one player has a bird: 2nd place is empty).
+123. [RB] Players with 0 of the item score 0 and do not take a place; a lone scorer in round 2 gets 5.
+124. [RB] Blue side: 1 point per targeted item, maximum 5, in every round.
+125. [RB] Goal "birds in a habitat" counts the birds in that row.
+126. [RB] Goal "eggs in a habitat" counts eggs on that row's birds only.
+127. [RB] Goal "nests with an egg": counts birds of that nest type holding at least 1 egg; star nests count as every type; birds with no egg do not count.
+128. [RB] Goal "sets of eggs": the number of complete sets, one egg in each of the three habitats = the smallest egg count over the rows.
+129. [RB] Goal "total birds" counts all birds across the three habitats.
 
 ## Bonus cards
 
-129. [APP] A tiered bonus card scores its tier points only when the count reaches the tier (4 small birds = 3, 6 = 7, 3 = 0).
-130. [APP] A per-bird bonus card scores a fixed amount for each qualifying bird (birds worth 3 points or less, 1 each).
-131. [APP] Eating-based bonus cards count birds whose food cost includes that food, wild and either-or slots counted per printed symbol.
-132. [APP] Habitat-only bonus cards count birds that live in only that habitat (a two-habitat bird does not count).
-133. [APP] Egg-count bonus cards (birds holding 4 or more eggs) count birds with at least that many eggs, 3 points each.
-134. [APP] A bonus card is scored only at game end and is included in the final total.
+130. [APP] A tiered bonus card scores its tier points only when the count reaches the tier (4 small birds = 3, 6 = 7, 3 = 0).
+131. [APP] A per-bird bonus card scores a fixed amount for each qualifying bird (birds worth 3 points or less, 1 each).
+132. [APP] Eating-based bonus cards count birds whose food cost includes that food, wild and either-or slots counted per printed symbol.
+133. [APP] Habitat-only bonus cards count birds that live in only that habitat (a two-habitat bird does not count).
+134. [APP] Egg-count bonus cards (birds holding 4 or more eggs) count birds with at least that many eggs, 3 points each.
+135. [APP] A bonus card is scored only at game end and is included in the final total.
 
 ## Final scoring and ties
 
-135. [RB] Final score = bird points + bonus cards + round goals + 1 per egg + 1 per cached food + 1 per tucked card.
-136. [RB] Unused food tokens next to the mat are worth nothing.
-137. [RB] The player with the most points wins.
-138. [RB] Tie on points: the player with the most unused food tokens wins.
-139. [RB] Tie on points and food: the players share the victory.
+136. [RB] Final score = bird points + bonus cards + round goals + 1 per egg + 1 per cached food + 1 per tucked card.
+137. [RB] Unused food tokens next to the mat are worth nothing.
+138. [RB] The player with the most points wins.
+139. [RB] Tie on points: the player with the most unused food tokens wins.
+140. [RB] Tie on points and food: the players share the victory.
+
+## Solo: the Rival Flock (original solo rules)
+
+141. [SOLO] You always go first, every round.
+142. [SOLO] The Flock takes one turn per action, like you (8/7/6/5), and one of its cards leaves after each of rounds 1-3.
+143. [SOLO] Its bonus card is drawn before yours and never judges eggs.
+144. [SOLO] Hidden birds score 3, 4 or 5 points by level; eggs 1 point each; its bonus card scores nothing.
+145. [SOLO] Its goal count = base value + cubes; birds-in-a-row goal never above 5.
+
+## More bird powers (December): one state, one use, one exact result each
+
+146. [APP] Move: the last bird of a row may move to another habitat it lives in; a bird that is not last stays.
+147. [APP] Repeat: another brown power in the row is used once more, on that bird.
+148. [APP] Copy: a brown power of the player after you works for your own bird.
+149. [APP] Copying birds never copy each other.
+150. [APP] Everyone takes 1 die, starting with the player you choose.
+151. [APP] Fewest birds in a habitat: every player tied for fewest gains.
+152. [APP] Swap: 1 food out, 1 different food in.
+153. [APP] Egg for food: 1 egg from another bird gives any 2 food (or 1, as printed).
+154. [APP] Pay 1 food: tuck 2 cards from the deck. Without that food nothing is asked.
+155. [APP] Draw one more card than players: all pick 1 in turn order, you also get the last.
+156. [APP] Draw 2 now, discard 1 when the turn ends; the discard is asked before the next player starts.
+157. [APP] Everyone lays 1 egg on the named nest type, you lay 1 more.
+158. [APP] A player with no free nest of the named type is passed over, never stuck.
+159. [APP] Lay 1 egg on any bird of yours.
+160. [APP] Gain 1 of the two printed foods.
+161. [APP] Take any 1 die from the feeder.
+162. [APP] Between turns: when a rival's hunt succeeds, take 1 die; once.
+163. [APP] Every new power that repeats is brown and fires when its row is used; the hunt watcher is pink.
+
+## Content counts and the added scoring cards
+
+164. [RB] 170 bird cards, 26 bonus cards, 8 double-sided goal tiles.
+165. [RB] The 4 round goals come from 4 different tiles, so never both sides of one tile; both sides are used.
+166. [RB] Nest bonus cards count birds with that nest (star nests too), with or without eggs: 4 birds 4 points, 6 birds 7.
+167. [RB] Eggs-in-nest goals count every egg in that nest type.
+168. [RB] Friendlier goal board: 1 point per item, at most 5.
+169. [RB] The shortest row, cards in hand, any-food costs, one-food costs and name cards count what they say.
 
 ## Not testable here (known size differences, see rules-notes.md)
 
-- Roster: the original has 170 birds and 26 bonus cards; this game has 120 original birds and 18 bonus cards, and fewer power types. Goals are 12 tiles.
-- The solo rival follows the original solo rules (structure, actions, scoring, difficulty); card faces are this game's own.
+- Roster: 170 birds, 26 bonus cards and 8 double goal tiles, as published; the cards themselves are our own, not the published list.
+- The solo rival is a simplified automa, not the original solo rules.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-runnable: writes src/data.js (the 120-bird roster, bonus cards, round goals) from the tables below. Original names only.
+"""Re-runnable: writes src/data.js (the 170-bird roster, bonus cards, round goals) from the tables below. Original names only.
    python3 games-src/perch-and-plume/gen-data.py"""
 import json, pathlib, random
 D = pathlib.Path(__file__).resolve().parent
@@ -74,16 +74,52 @@ for bi, (base, hab, diet, nest, er, wr, pows, bias) in enumerate(BASES):
         if pw:
             parts = pw.split(":"); kind = parts[0]; x = parts[1:] if len(parts) > 1 else []
         birds.append({"id": "", "n": nm(base), "h": h, "c": cost, "p": pts, "nest": nest, "e": eggs, "ws": ws, "pw": kind, "x": x or []})
+# 50 further birds, one new species each (its drawing: src/birdkit.js, by species word). Designed by us; no published card list was used.
+# (name, habitats, food, points, nest, eggs, wings cm, power)
+NEW = [
+ ("Mist Cuckoo", "FG", "grub", 3, "bowl", 3, 42, "roam"), ("Dune Stork", "GW", "fish grub *", 6, "platform", 2, 178, "roam"),
+ ("Marsh Blackbird", "GW", "seed|grub", 2, "bowl", 3, 33, "roam"), ("Brook Wagtail", "FGW", "grub", 1, "cavity", 4, 27, "roam"),
+ ("Clover Mockingbird", "FG", "grub berry", 4, "bowl", 3, 35, "echo"), ("Briar Catbird", "F", "berry", 2, "bowl", 3, 28, "echo"),
+ ("Frost Magpie", "FG", "* *", 4, "star", 3, 60, "mimic:F"), ("Harbour Grackle", "GW", "* seed", 3, "platform", 3, 44, "mimic:W"),
+ ("Storm Raven", "FGW", "rodent * *", 5, "platform", 3, 125, "mimic:G"), ("Wisp Starling", "G", "*", 1, "cavity", 4, 39, "mimic:G"),
+ ("Sun Hummingbird", "FG", "grub|berry", 3, "bowl", 2, 11, "share"), ("Willow Phoebe", "F", "grub", 2, "platform", 4, 27, "share"),
+ ("Pebble Turnstone", "W", "grub seed", 3, "ground", 3, 53, "share"),
+ ("Hazel Grosbeak", "F", "seed berry", 4, "bowl", 3, 32, "fewest:F:berry"), ("Meadow Bobolink", "G", "seed", 3, "ground", 4, 28, "fewest:G:seed"),
+ ("Larch Turkey", "FG", "seed berry *", 7, "ground", 5, 135, "fewest:F:grub"), ("Tidal Stilt", "W", "grub", 3, "ground", 3, 73, "fewest:W:card"),
+ ("Fern Parakeet", "F", "seed berry", 3, "cavity", 4, 52, "swap"), ("Harbour Gull", "W", "*", 2, "star", 3, 122, "swap"),
+ ("Quarry Roadrunner", "G", "rodent|grub grub", 5, "platform", 3, 56, "eggFood:1"), ("Dawn Goose", "GW", "seed seed", 4, "ground", 5, 145, "eggFood:1"),
+ ("Copper Pheasant", "G", "seed *", 3, "ground", 6, 74, "eggFood:2"), ("Pine Grouse", "F", "seed berry", 4, "ground", 5, 68, "eggFood:1"),
+ ("Tidal Puffin", "W", "fish", 4, "cavity", 2, 58, "eggFood:2"),
+ ("Frost Swan", "W", "seed seed *", 7, "platform", 3, 205, "payTuck:seed"), ("Harbour Pelican", "W", "fish fish", 5, "platform", 2, 215, "payTuck:fish"),
+ ("Slate Pintail", "W", "seed", 2, "ground", 5, 86, "payTuck:seed"),
+ ("Dawn Spoonbill", "W", "fish grub seed", 6, "platform", 2, 127, "fan"), ("Brook Avocet", "W", "grub grub", 4, "ground", 3, 72, "fan"),
+ ("Dune Curlew", "GW", "grub grub", 4, "ground", 3, 88, "sift"), ("Lantern Merganser", "W", "fish *", 4, "cavity", 5, 64, "sift"),
+ ("Storm Dipper", "W", "grub", 2, "star", 4, 28, "sift"), ("Sedge Snipe", "W", "grub seed", 4, "ground", 3, 43, "sift"),
+ ("Ember Cardinal", "F", "seed berry", 3, "bowl", 4, 31, "layAll:bowl"), ("Ridge Partridge", "G", "seed grub", 3, "ground", 6, 49, "layAll:ground"),
+ ("Frost Chickadee", "F", "seed", 1, "cavity", 5, 20, "layAll:cavity"), ("Quarry Cormorant", "W", "fish *", 4, "platform", 4, 132, "layAll:platform"),
+ ("Sun Robin", "FG", "grub berry", 2, "star", 4, 37, "layAny"), ("Dawn Bluebird", "G", "grub berry", 3, "cavity", 4, 32, "layAny"),
+ ("Smoke Titmouse", "F", "seed grub", 2, "cavity", 5, 24, "layAny"), ("Umber Woodcock", "FG", "grub grub", 4, "ground", 4, 46, "layAny"),
+ ("Dusk Flycatcher", "F", "grub", 2, "cavity", 3, 34, "either:grub:berry"), ("Amber Hoopoe", "G", "grub", 2, "cavity", 4, 45, "either:grub:seed"),
+ ("Mist Loon", "W", "fish fish", 6, "ground", 2, 119, "either:fish:grub"), ("Rust Ibis", "W", "fish|grub seed", 4, "platform", 3, 94, "either:fish:seed"),
+ ("Smoke Nightjar", "FG", "grub grub", 4, "ground", 2, 56, "pickF"), ("Brook Osprey", "W", "fish fish", 5, "platform", 3, 158, "pickF"),
+ ("Ridge Vulture", "FGW", "", 1, "star", 2, 172, "pHunt"), ("Quarry Falcon", "G", "rodent rodent", 5, "platform", 3, 104, "pHunt"),
+ ("Ridge Eagle", "FGW", "rodent rodent rodent", 9, "platform", 2, 204, None),
+]
+for n, h, c, p, nest, e, ws, pw in NEW:
+    kind, *x = pw.split(":") if pw else [None]
+    birds.append({"id": "", "n": n, "h": h, "c": c.split(), "p": p, "nest": nest, "e": e, "ws": ws, "pw": kind, "x": x})
+assert len(birds) == 170 and len({b["n"].split(" ")[-1] for b in birds[120:]} | {b[0] for b in BASES}) == 90   # every new bird is a species of its own
 for b in birds:
     b["id"] = b["n"].lower().replace(" ", "-")
 assert len({b["id"] for b in birds}) == len(birds)
+def word(i, n, what, w): return (i, n, "Birds named after " + what + ": " + ", ".join(w), {"t": "word", "w": w}, [[3, 3], [5, 7]])
 BONUS = [
  ("small-wings", "Little Wings", "Birds with wings under 30 cm across", {"t": "ws", "lt": 30}, [[4, 3], [6, 7]]),
  ("big-wings", "Broad Wings", "Birds with wings over 65 cm across", {"t": "ws", "gt": 65}, [[4, 3], [6, 7]]),
- ("bowl-keeper", "Bowl Keeper", "Bowl-nest birds holding at least 1 egg", {"t": "nestEgg", "n": "bowl"}, "1"),
- ("hollow-keeper", "Hollow Keeper", "Cavity-nest birds holding at least 1 egg", {"t": "nestEgg", "n": "cavity"}, "1"),
- ("ground-keeper", "Ground Keeper", "Ground-nest birds holding at least 1 egg", {"t": "nestEgg", "n": "ground"}, "1"),
- ("ledge-keeper", "Ledge Keeper", "Platform-nest birds holding at least 1 egg", {"t": "nestEgg", "n": "platform"}, "1"),
+ ("bowl-keeper", "Bowl Keeper", "Birds with a bowl nest", {"t": "nest", "n": "bowl"}, [[4, 4], [6, 7]]),
+ ("hollow-keeper", "Hollow Keeper", "Birds with a cavity nest", {"t": "nest", "n": "cavity"}, [[4, 4], [6, 7]]),
+ ("ground-keeper", "Ground Keeper", "Birds with a ground nest", {"t": "nest", "n": "ground"}, [[4, 4], [6, 7]]),
+ ("ledge-keeper", "Ledge Keeper", "Birds with a platform nest", {"t": "nest", "n": "platform"}, [[4, 4], [6, 7]]),
  ("angler", "River Angler", "Birds that eat fish", {"t": "eats", "f": "fish"}, [[2, 3], [4, 8]]),
  ("seed-saver", "Seed Saver", "Birds that eat seed", {"t": "eats", "f": "seed"}, [[2, 3], [4, 8]]),
  ("mouser", "Field Mouser", "Birds that eat rodents", {"t": "eats", "f": "rodent"}, [[2, 3], [4, 8]]),
@@ -95,7 +131,15 @@ BONUS = [
  ("bargain", "Bargain Watcher", "Birds worth 3 points or less", {"t": "pts", "le": 3}, "1"),
  ("brood", "Full Nests", "Birds holding 4 or more eggs", {"t": "eggs", "ge": 4}, "3"),
  ("hoarder", "Pantry Keeper", "Birds whose power caches food", {"t": "power", "k": ["cacheS", "cacheF", "huntDie"]}, [[2, 3], [4, 7]]),
- ("flock-friend", "Flock Friend", "Birds whose power tucks cards", {"t": "power", "k": ["tuckDraw", "tuckEgg", "tuckFood", "flock", "hunt", "pTuck"]}, [[2, 3], [4, 7]]),
+ ("flock-friend", "Flock Friend", "Birds whose power tucks cards", {"t": "power", "k": ["tuckDraw", "tuckEgg", "tuckFood", "flock", "hunt", "pTuck", "payTuck"]}, [[2, 3], [4, 7]]),
+ ("even-rows", "Even Rows", "Birds in your shortest row", {"t": "rows"}, "2"),
+ ("sketchbook", "Full Sketchbook", "Bird cards still in your hand at the end", {"t": "hand"}, [[4, 3], [7, 7]]),
+ ("anything-goes", "Anything Goes", "Birds with an any-food space in their cost", {"t": "wild"}, "2"),
+ ("one-dish", "One Dish", "Birds that need exactly 1 food", {"t": "single"}, [[3, 3], [5, 7]]),
+ word("paintbox", "Paintbox", "a colour", ["Amber", "Copper", "Cobalt", "Gilded", "Rust", "Russet", "Saffron", "Silver", "Slate", "Umber"]),
+ word("herbarium", "Herbarium", "a plant", ["Bramble", "Briar", "Clover", "Fern", "Hazel", "Juniper", "Larch", "Moss", "Nettle", "Pine", "Sedge", "Sorrel", "Thistle", "Willow", "Rush"]),
+ word("sky-diary", "Sky Diary", "light or weather", ["Dawn", "Dusk", "Frost", "Mist", "Storm", "Sun"]),
+ word("map-maker", "Map Maker", "a landscape", ["Marsh", "Meadow", "Tidal", "Harbour", "Ridge", "Brook", "Quarry", "Dune"]),
 ]
 GOALS = [
  ("birds-F", "Birds in your forest", {"t": "birds", "h": 0}), ("birds-G", "Birds in your grassland", {"t": "birds", "h": 1}), ("birds-W", "Birds in your wetland", {"t": "birds", "h": 2}),
@@ -103,9 +147,16 @@ GOALS = [
  ("nest-bowl", "Bowl nests with an egg", {"t": "nestEgg", "n": "bowl"}), ("nest-cavity", "Cavity nests with an egg", {"t": "nestEgg", "n": "cavity"}),
  ("nest-ground", "Ground nests with an egg", {"t": "nestEgg", "n": "ground"}), ("nest-platform", "Platform nests with an egg", {"t": "nestEgg", "n": "platform"}),
  ("sets", "Full egg sets (1 per row)", {"t": "sets"}), ("total", "Birds in play", {"t": "total"}),
+ ("eggs-bowl", "Eggs in bowl nests", {"t": "eggsNest", "n": "bowl"}), ("eggs-cavity", "Eggs in cavity nests", {"t": "eggsNest", "n": "cavity"}),
+ ("eggs-ground", "Eggs in ground nests", {"t": "eggsNest", "n": "ground"}), ("eggs-platform", "Eggs in platform nests", {"t": "eggsNest", "n": "platform"}),
 ]
-out = {"birds": birds, "bonus": [dict(id=a, n=b, txt=c, test=d, sc=e) for a, b, c, d, e in BONUS], "goals": [dict(id=a, n=b, test=c) for a, b, c in GOALS]}
-js = "// GENERATED by gen-data.py (do not edit by hand): 120 original birds, bonus cards, round goals.\nvar PP_DATA = " + json.dumps(out, separators=(",", ":")) + ";\nif (typeof module !== 'undefined') module.exports = PP_DATA;\n"
+# 8 double-sided goal tiles: a game uses 4 tiles, each on a random side
+TILES = [["birds-F", "eggs-F"], ["birds-G", "eggs-G"], ["birds-W", "eggs-W"], ["nest-bowl", "eggs-bowl"], ["nest-cavity", "eggs-cavity"], ["nest-ground", "eggs-ground"], ["nest-platform", "eggs-platform"], ["sets", "total"]]
+assert sorted(sum(TILES, [])) == sorted(g[0] for g in GOALS) and len(BONUS) == 26
+out = {"birds": birds, "bonus": [dict(id=a, n=b, txt=c, test=d, sc=e) for a, b, c, d, e in BONUS], "goals": [dict(id=a, n=b, test=c) for a, b, c in GOALS], "tiles": TILES}
+js = "// GENERATED by gen-data.py (do not edit by hand): 170 original birds, bonus cards, round goals.\nvar PP_DATA = " + json.dumps(out, separators=(",", ":")) + ";\nif (typeof module !== 'undefined') module.exports = PP_DATA;\n"
 (D / "src" / "data.js").write_text(js)
 from collections import Counter
 print("birds", len(birds), "powers", Counter(b["pw"] for b in birds).most_common(8), "pts avg", sum(b["p"] for b in birds) / len(birds))
+for t in BONUS[-6:]:
+    k = t[3]; print(t[0], sum(1 for b in birds if (k["t"] == "wild" and "*" in b["c"]) or (k["t"] == "single" and len(b["c"]) == 1) or (k["t"] == "word" and b["n"].split(" ")[0] in k["w"])))
