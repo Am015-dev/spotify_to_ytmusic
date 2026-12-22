@@ -7,5 +7,5 @@ Fixed, layout: his picture (hand as strips) comes from a narrow tall window, for
 Rival, against Normal: random play wins 0 %, always the hint 47 %, the three plans 41 to 53 % (near shore) and 51 to 59 % (far shore).
 Left: a phone held sideways is unplayable (board overlaps). Which effects most cards, places, guardians and idols carry is still ours. On the phone the climb slip is long and scrolls.
 Not played: story stages to their end, friends on one device; alone and 3 or 4 players only by computer players.
-prepush-gate.sh: GATE PASS vinegrave (total 0)
+prepush-gate.sh: GATE PASS vinegrave (total 0) on the final code; the deal is random: 1 run of 5 gave total 7, "covered": the board lies behind the open question "Drop a card for good", as before today
 build-all.py: PASS vinegrave, 1/1 PASS; staged, nothing deployed

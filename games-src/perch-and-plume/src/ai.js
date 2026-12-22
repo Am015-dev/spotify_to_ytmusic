@@ -6,7 +6,7 @@
   'use strict';
   var PP = root.PP || require('./engine.js');
   var B = PP.B, FOODS = PP.FOODS;
-  var PWV = { gainF: .75, gainS: .9, cacheS: 1, cacheF: .8, tuckDraw: .9, tuckEgg: 1.1, tuckFood: 1, flock: 1, laySelf: .9, layNest: 1.4, draw1: .55, hunt: .5, huntDie: .45, allFood: .6, allDraw: .4, trade: .5, roam: .15, echo: .8, mimic: .7, share: .45, fewest: .45, swap: .3, eggFood: .3, payTuck: .9, fan: 1, sift: .75, layAll: 1.5, layAny: 1, either: .95, pickF: .85 };
+  var PWV = { gainF: .75, gainS: .9, cacheS: 1, cacheF: .8, tuckDraw: .95, tuckEgg: 1.1, tuckFood: 1, laySelf: .9, draw1: .6, hunt: .5, huntDie: .45, allFood: .6, allDraw: .4, trade: .5, roam: .15, echo: .8, share: .45, fewest: .45, swap: .3, eggFood: .3, payTuck: .9, sift: .6, layAll: 1.5, layAny: 1 };
   var AIW = { eng: .6, row: .25, kk: 2.5 }, EASY_RND = .3;   // hard's tuned weights (tuned by ai-gate duels)
   function turnsLeft(G, seat) { var t = G.pl[seat].cubes; for (var r = G.round + 1; r < G.rounds; r++) t += G.cubes[r]; return t; }
   function need(G, seat) {   // how much each food is wanted by the birds in hand (missing food weighs more)
@@ -34,7 +34,7 @@
     var kk = Math.max(1, Math.floor(T / (lvl === 'hard' ? AIW.kk : 3.5)));
     hv.forEach(function (x, k) { v += x * wR * (k < kk ? 1 : .12); });
     // brown engine: each row is used about a third of the remaining turns
-    PP.birds(p).forEach(function (x) { var pw = PP.power(x.s.id); if (pw.col === 'brown') { var pv = PWV[pw.k] || .5; if (pw.k === 'laySelf' && x.s.eggs >= x.b.e) pv = .1; v += pv * T * (lvl === 'hard' ? AIW.eng : lvl === 'easy' ? .1 : .3); } if (pw.col === 'pink') v += .35 * Math.min(T, 8); });
+    PP.birds(p).forEach(function (x) { var pw = PP.power(x.s.id); if (pw.col === 'brown') { var pv = PWV[pw.k] || .5; if (pw.k === 'laySelf' && x.s.eggs >= x.b.e) pv = .1; if (pw.k === 'echo' && p.board[x.h].length < 2) pv = .2; v += pv * T * (lvl === 'hard' ? AIW.eng : lvl === 'easy' ? .1 : .3); } if (pw.col === 'pink') v += .35 * Math.min(T, 8); });
     // row strength: a longer row gives a bigger action
     [0, 1, 2].forEach(function (h) { var y = PP.rowYield(p, h); v += (y.n - (h === 1 ? 2 : 1)) * T * (lvl === 'hard' ? AIW.row : lvl === 'easy' ? .04 : .12); });
     // round goal (current round, weighted by how close the scoring is)
@@ -86,8 +86,8 @@
       }
       case 'pwMay': {
         var foes = G.pl.some(function (x, i) { return i !== seat && !x.auto; });
-        if (q.d.k === 'payTuck') return { t: p.food[PP.power(q.d.as || q.d.id).x[0]] > 1 || T < 5 || need(G, seat)[PP.power(q.d.as || q.d.id).x[0]] < .7 ? 'use' : 'skip' };
-        if (q.d.k === 'fewest' && foes) { var hh = 'FGW'.indexOf(PP.power(q.d.as || q.d.id).x[0]), mn = Math.min.apply(null, G.pl.map(function (x) { return x.auto ? 9 : x.board[hh].length; })); return { t: p.board[hh].length === mn ? 'use' : 'skip' }; }
+        if (q.d.k === 'payTuck') return { t: p.food[PP.power(q.d.id).x[0]] > 1 || T < 5 || need(G, seat)[PP.power(q.d.id).x[0]] < .7 ? 'use' : 'skip' };
+        if (q.d.k === 'fewest' && foes) { var hh = 'FGW'.indexOf(PP.power(q.d.id).x[0]), mn = Math.min.apply(null, G.pl.map(function (x) { return x.auto ? 9 : x.board[hh].length; })); return { t: p.board[hh].length === mn ? 'use' : 'skip' }; }
         return { t: 'use' };
       }
       case 'pwGive': {
@@ -95,6 +95,7 @@
         return top > ng[gv.f] + .1 ? gv : { t: 'skip' };
       }
       case 'pwGain': { var nn = need(G, seat); return best(mv, function (m) { return nn[m.f]; }); }
+      case 'pwStore': return { t: T > 4 && !p.food[q.d.f] && need(G, seat)[q.d.f] > .6 ? 'keepf' : 'store' };
       case 'pwStart': return mv.find(function (m) { return m.s === seat; }) || { t: 'skip' };
       case 'pwPick': return best(mv, function (m) { return cardVal(G, seat, q.d.opts[m.i], T) + B[q.d.opts[m.i]].p * .01; });
       case 'pwMove': return best(mv.filter(function (m) { return m.t === 'move'; }).concat([{ t: 'skip' }]), function (m) { return m.t === 'skip' ? p.board[q.d.h].length - .5 : p.board[m.h].length; });
