@@ -169,6 +169,15 @@ function rollout(G, p, keys, seed, rd) {
   return valueStop(S);
 }
 
+// the test tubes: what the next k steps there pay (a chip counts from the next day on), and the better home for n droplet steps
+function tubeVal(G, p, k) {
+  let v = 0; const r = G.round - 1, last = G.round === CF.lastOf(G);
+  for (let i = p.tube + 1; i <= p.tube + k; i++) { const t = D.TUBES[i]; v += t === 'ruby' ? RW[r] : t.slice(0, 2) === 'vp' ? +t[2] : last && G.phase !== 'prep' ? 0 : chipUtil(G, p, t, 'normal') / 7.5; v += r < 8 ? TUBE_AHEAD : 0; }   // each step also brings the richer glasses nearer
+  return v;
+}
+AI.TUBE_AHEAD = 0.8; let TUBE_AHEAD = AI.TUBE_AHEAD; AI.setTubeAhead = x => { TUBE_AHEAD = x; };
+function stepVal(G, p) { const r = G.round - 1; return G.opts.tubes && p.tube < D.TUBES.length - 1 ? Math.max(DW[r], tubeVal(G, p, 1)) : DW[r]; }
+
 // ---------- the choosing ----------
 function sigOf(m) { const o = {}; for (const k of Object.keys(m)) if (k !== 'label') o[k] = m[k]; return JSON.stringify(o); }
 function pickMove(G, seat, want) {
@@ -217,7 +226,8 @@ function choose(G, seat, level) {
     case 'clear': return bestBy(legal, m => m.o === 'vp' ? 4 : (G.round <= 3 ? 4.6 : 2.2));
     case 'bribe': { const spaceV = 0.3 + CW[r] * 0.9; return bestBy(legal, m => m.n * (RW[r] - 0 * spaceV) - m.n * spaceV * 0.6 * 0 + (m.n ? 0 : 0) + (RW[r] > spaceV ? m.n : -m.n * 0.01)); }
     case 'bounty': return bestBy(legal, m => m.o === 'vp' ? (p.ratTails || 0) : chipVal(G, p, m.o, LV.base));
-    case 'fork': return bestBy(legal, m => m.o === 'drop' ? 2 * DW[r] : chipVal(G, p, m.o, LV.base) * 1.2);
+    case 'tube': case 'tubep': return bestBy(legal, m => tubeVal(G, p, m.k) + (d.n - m.k) * (p.droplet < LASTC ? DW[r] : 0));
+    case 'fork': return bestBy(legal, m => m.o === 'drop' ? 2 * stepVal(G, p) : chipVal(G, p, m.o, LV.base) * 1.2);
     case 'haggle': return bestBy(legal, m => m.idx < 0 ? 0 : chipVal(G, p, p.hold[m.idx].c + (CF.upgrades(G, p.hold, true).find(u => u.idx === m.idx).to.slice(1)), LV.base) - chipVal(G, p, ck(p.hold[m.idx]), LV.base) - (p.hold[m.idx].c === 'W' ? 5 : 0));
     case 'crow': case 'peek': {
       const S = S0(); S.counts = Object.assign({}, S.counts); const dep = Math.max(depth - 1, 0);
@@ -237,8 +247,8 @@ function choose(G, seat, level) {
     }
     case 'gift': return bestBy(legal, m => chipVal(G, p, m.o, LV.base));
     case 'g2': return bestBy(legal, m => m.o === '' ? -1 : chipVal(G, p, m.o, LV.base));
-    case 'g4': return bestBy(legal, m => m.n * (DW[r] - 2 * RW[r] * 0.5 - 0.2 * 0) * (DW[r] > RW[r] * 1.2 ? 1 : -1) - 0.0001 * m.n);
-    case 'p1': return bestBy(legal, m => m.k === 1 ? 1 : m.k === 2 ? 1 + RW[r] : 2 + DW[r]);
+    case 'g4': return bestBy(legal, m => m.n * (stepVal(G, p) - 2 * RW[r] * 0.5 - 0.2 * 0) * (stepVal(G, p) > RW[r] * 1.2 ? 1 : -1) - 0.0001 * m.n);
+    case 'p1': return bestBy(legal, m => m.k === 1 ? 1 : m.k === 2 ? 1 + RW[r] : 2 + stepVal(G, p));
     case 'g3': { const D0 = CF.DATA, s0 = p.res.space, s1 = Math.min(d.to + 1, D0.SPOON); return legal.find(m => m.yes === ((D0.COINS[s1] - D0.COINS[s0]) * CW[r] + (D0.VP[s1] - D0.VP[s0]) > RW[r])) || legal[0]; }
     case 'p2': return bestBy(legal, m => m.set.reduce((a, k) => a + (k === 1 ? 1 + RW[r] + 0.6 : k === 2 ? 3 + DW[r] + 2.2 : 6 + RW[r] + 2 * DW[r] + 3.2), 0));
     case 'p4': return bestBy(legal, m => m.from === '' ? 0 : chipVal(G, p, m.to, LV.base) - chipVal(G, p, m.from, LV.base) + 0.3);
@@ -251,7 +261,7 @@ function choose(G, seat, level) {
     case 'ruby': {
       const rub = p.rubies, mx = Math.floor(rub / 2); let want = { drop: 0, flask: false };
       if (G.round <= 8) {
-        let n = mx; let fl = false; const dropVal = DW[r];
+        let n = mx; let fl = false; const dropVal = stepVal(G, p);
         if (!p.flask && mx >= 1 && FV[r] > 0.9) { fl = true; n -= 1; }
         let dr = 0; if (dropVal > 1.0 + 0.0) dr = n;
         if (easy) { dr = Math.min(dr, 1); }

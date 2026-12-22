@@ -37,7 +37,7 @@ var BOOKS = {
   G: {
     1: { price: [4, 8, 14], eff: 'g1', title: 'Ruby moss', text: 'After the brew, check your last two chips. Take 1 ruby per green chip there. Its number does not matter.' },
     2: { price: [6, 11, 18], eff: 'g2', title: 'Gift moss', text: 'After the brew, check your last two chips. Each green chip there gives a free chip. Green 1: an orange 1. Green 2: a blue 1 or a red 1. Green 4: a yellow 1 or a purple 1. That book must be out already.' },
-    3: { price: [6, 11, 18], eff: 'g3', title: 'Lucky-seven moss', text: 'After the brew, are your white chips exactly 7? Add up your green chips. Slide your last chip forward that many spaces.' },
+    3: { price: [6, 11, 21], eff: 'g3', title: 'Lucky-seven moss', text: 'After the brew, are your white chips exactly 7? Add up your green chips. Slide your last chip forward that many spaces.' },
     4: { price: [4, 8, 14], eff: 'g4', title: 'Drip moss', text: 'After the brew, check your last two chips. Per green chip there, pay 1 ruby to move your droplet.' }
   },
   B: {
@@ -96,6 +96,8 @@ var FORTUNE = [
 ];
 
 // ---- bonus die: six faces (one repeated; which one is repeated is a guess, see rules-notes)
+// the test-tube side of the pots (an option): a second droplet starts on glass 0; every step gives what the next glass shows, at once
+var TUBES = ['', 'ruby', 'vp1', 'B1', 'vp2', 'K1', 'vp2', 'R2', 'vp3', 'P1', 'vp3', 'Y4', 'vp4'];
 var DIE = ['vp1', 'vp1', 'vp2', 'ruby', 'drop', 'orange'];   // guessed: the rules list five outcomes for six faces; the fan tool repeats 1 VP
 var DIE_TEXT = { vp1: '1 victory point', vp2: '2 victory points', ruby: '1 ruby', drop: 'droplet one space', orange: 'a Marrow chip in your bag' };
 
@@ -111,7 +113,7 @@ CF.DATA = {
   game: 'Cauldron Fair', rounds: 9, limit: 7, maxPlayers: 4, LAST_CHIP: 52, SPOON: 53, TRACK_LEN: 54,
   COINS: COINS, VP: VP, RUBY: RUBY, RUBY_AT: RUBY_AT,
   COLORS: COLORS, SUPPLY: SUPPLY, START_BAG: START_BAG, SHOP_COLORS: SHOP_COLORS, BOOK_ROUND: BOOK_ROUND,
-  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, CHARS: CHARS,
+  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, CHARS: CHARS,
   startRubies: 1, dropletCost: 2, flaskCost: 2, endCoinsPerVp: 5, endRubiesPerVp: 2, extraWhiteRound: 6,
   rubySpend: 2,
   // rat tails hang on the scoring track after every even number (after 0, 2, 4, ...): between marker positions e and e+1.

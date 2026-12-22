@@ -108,7 +108,7 @@ test('bought chips go into the bag for the next round; all drawn chips return to
 });
 test('prices follow the book set in play (blue 1-chip: 5 / 5 / 4 / 5)', () => {
   const o = [1, 2, 3, 4].map(s => CF.price(T.game(2, { sets: s }), 'B', 1)); eq(o, [5, 5, 4, 5]);
-  eq([1, 2, 3, 4].map(s => CF.price(T.game(2, { sets: s }), 'G', 4)), [14, 18, 18, 14]); eq([1, 2, 3, 4].map(s => CF.price(T.game(2, { sets: s }), 'P', 1)), [9, 12, 10, 11]);
+  eq([1, 2, 3, 4].map(s => CF.price(T.game(2, { sets: s }), 'G', 4)), [14, 18, 21, 14]); eq([1, 2, 3, 4].map(s => CF.price(T.game(2, { sets: s }), 'P', 1)), [9, 12, 10, 11]);
   eq([1, 2, 3, 4].map(s => CF.price(T.game(2, { sets: s }), 'R', 2)), [10, 8, 9, 11]); eq([1, 2, 3, 4].map(s => CF.price(T.game(2, { sets: s }), 'Y', 4)), [18, 19, 18, 18]); eq([CF.price(T.game(2), 'O', 1), CF.price(T.game(2), 'K', 1)], [3, 10]);
 });
 test('rubies: 2 buy a droplet step (repeatable) or refill an empty flask', () => {
@@ -393,6 +393,31 @@ test('upgrade does not touch the current round: the swapped chip stays in the ca
   const G = T.game(2, { setObj: SET('P', 4), round: 3 }); play(G, ['G1', 'P1']); T.stop(G, 0); T.stopOthers(G, 0); const n0 = P(G, 0).pot.length, g2 = G.supply.G2, g1 = G.supply.G1;
   T.answer(G, 0, { from: 'G1', to: 'G2' }); eq(P(G, 0).pot.length, n0, 'pot unchanged'); yes(P(G, 0).pot.some(c => c.c === 'G' && c.v === 1), 'old chip still in the cauldron'); T.inv(G);
   T.finish(G); eq(P(G, 0).bag.filter(c => c.c === 'G' && c.v === 1).length, 0, 'the swapped chip is gone'); eq(G.supply.G1, g1 + 1); eq(G.supply.G2, g2 - 1); T.inv(G);
+});
+// ---- the test-tube side of the pots (published row: ruby, 1, blue 1, 2, black 1, 2, red 2, 3, purple 1, 3, yellow 4, 4)
+const tubesGame = (np, o) => { const G = T.game(np, o); G.opts.tubes = true; return G; };
+test('tubes: the row has the 12 published rewards', () => eq(D.TUBES, ['', 'ruby', 'vp1', 'B1', 'vp2', 'K1', 'vp2', 'R2', 'vp3', 'P1', 'vp3', 'Y4', 'vp4']));
+test('tubes: off = a droplet step moves the pot droplet at once, nothing is asked', () => { const G = T.game(2); G.round = 2; G.force = 'slide'; CF._.startRound(G); eq(P(G, 0).droplet, 1); eq(P(G, 0).q, null); });
+test('tubes: a fortune step asks which droplet moves; the tube gives its reward at once', () => {
+  const G = tubesGame(2); G.round = 2; G.force = 'slide'; CF._.startRound(G); CF._.adv(G); eq(P(G, 0).q.h, 'tubep'); const r = P(G, 0).rubies;
+  T.answer(G, 0, { k: 1 }); eq([P(G, 0).droplet, P(G, 0).tube, P(G, 0).rubies], [0, 1, r + 1]); T.answer(G, 1, { k: 0 }); eq([P(G, 1).droplet, P(G, 1).tube], [1, 0]); eq(G.phase, 'brew'); T.inv(G);
+});
+test('tubes: every glass pays what it shows; a chip goes to the bag', () => {
+  const G = tubesGame(2); G.round = 4; const p = P(G, 0); let v = p.vp, r = p.rubies; const bag = k => p.bag.filter(c => c.c + c.v === k).length;
+  for (let i = 1; i <= 12; i++) { const k = D.TUBES[i], n0 = /^[A-Z]/.test(k) ? bag(k) : 0; G.force = 'slide'; CF._.startRound(G); CF._.adv(G); T.answer(G, 0, { k: 1 }); T.answer(G, 1, { k: 0 }); eq(p.tube, i);
+    if (k === 'ruby') r++; else if (/^vp/.test(k)) v += +k[2]; else eq(bag(k), n0 + 1, k); eq([p.vp, p.rubies], [v, r], 'glass ' + i); T.inv(G); }
+  G.force = 'slide'; CF._.startRound(G); CF._.adv(G); eq(p.q, null, 'the rack is done: steps go to the pot again'); eq(p.droplet, 1);
+});
+test('tubes: 4 rubies = 2 steps, split between pot and tubes as you like', () => {
+  const G = tubesGame(2, { rubies: 4 }); T.stopOthers(G, 0); T.order(G, 0, ['O1']); T.draw(G, 0); T.stop(G, 0); let asked = 0;
+  T.finish(G, (s, q, ms) => { if (s !== 0) return; if (q.h === 'ruby') return ms.find(m => m.drop === 2 && !m.flask); if (q.h === 'tube') { asked = q.d.n; eq(ms.map(m => m.k), [0, 1, 2]); return ms[1]; } });
+  eq(asked, 2); eq([P(G, 0).droplet, P(G, 0).tube], [1, 1]); T.inv(G);
+});
+test('tubes: a step from a black chip is placed before the next power, and the pot can still explode', () => {
+  const G = tubesGame(2, { round: 3 }); T.order(G, 0, ['K1', 'W3', 'W3', 'W2']); for (let i = 0; i < 4; i++) T.draw(G, 0); eq(P(G, 0).boom, true); T.stopOthers(G, 0); eq(P(G, 0).q.h, 'tube'); T.answer(G, 0, { k: 1 }); eq(P(G, 0).tube, 1); T.finish(G); T.inv(G);
+});
+test('a droplet step from the fortune card also carries the rat stone along (the rats are counted after the card)', () => {
+  const G = T.game(2, { vp: [0, 10] }); G.round = 2; G.force = 'slide'; CF._.startRound(G); eq(P(G, 0).rat - P(G, 0).droplet, P(G, 0).ratTails);
 });
 let pass = 0, fail = 0;
 for (const [n, f] of tests) { try { f(); pass++; console.log('PASS ' + n); } catch (e) { fail++; console.log('FAIL ' + n + '\n     ' + (e.message || e).split('\n')[0]); } }
