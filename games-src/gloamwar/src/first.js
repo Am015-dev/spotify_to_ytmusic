@@ -14,6 +14,10 @@ FG.pct = function (p) { return Math.round(p * 100) + ' in 100'; };
 FG.troops = function (n) { return n + (n === 1 ? ' troop' : ' troops'); };
 FG.foesNear = function (rid) { var f = 0; adj(rid).forEach(function (x) { var a = armyAt(G, x, other(T2.me())); if (a) f += units(a); }); return f; };
 FG.nearFoe = function (rid) { var b = null; Object.keys(G.A).forEach(function (r) { if (!armyAt(G, r, other(T2.me()))) return; var d = DIST[r][rid]; if (!b || d < b[0]) b = [d, units(G.A[r])]; }); return b && b[0] <= 3 ? ' ' + b[1] + (b[1] === 1 ? ' enemy is ' : ' enemies are ') + (b[0] - 1) + (b[0] === 2 ? ' march' : ' marches') + ' away from it.' : ''; };
+FG.threat = function (c, rid) {   // what a rival move means for the city I hold
+  var a = armyAt(c, rid, 'D'), n = a ? units(a) : 0, near = adj(rid).reduce(function (t, x) { var e = armyAt(c, x, 'G'); return t + (e ? units(e) : 0); }, 0); if (controller(c, rid) !== 'D') return '';
+  return near ? near + (near === 1 ? ' raider stands' : ' raiders stand') + ' next to ' + rn(rid) + ', you have ' + n + ' there.' : rn(rid) + ' is not in reach yet.';
+};
 FG.wins = function (o) {   // how often this attack destroys or drives off the enemy: the engine fights it 60 times on a copy
   var w = 0, n = 60, s = T2.me(); for (var i = 0; i < n; i++) { var c = STAGES.copy(G); c.rs = (G.rs + i * 7919 + 5) | 0; o.seq.forEach(function (m) { if (!c.win) performMove(c, m); }); STAGES.settle(c); if (!armyAt(c, o.to, other(s))) w++; } return w / n;
 };
@@ -82,10 +86,10 @@ FG.at4 = function () { return ls('gw-first') === 4; };
 FG.note = function () { if (!TW.mine()) return ''; var n = FG.NOTES.filter(function (x) { return x[1]() && (!FG.told[x[0]] || FG.told[x[0]] === G.turn); })[0]; if (!n) return ''; FG.told[n[0]] = G.turn; return n[2]; };
 FG.words = function (sh) {   // who I am and what I want stays on the sheet; under it the one new rule
   var g = T2.el('fgGoal', 'div', sh), n = T2.el('fgNote', 'p', sh), t = FG.on() ? FG.T[G.st.k].goal : G.scn ? '' : T2.me() === 'D' ? 'You are the Empire. Bring the relic to the Furnace, or take 4 city points.' : 'You are the Night Court. Corrupt the relic to 12, or take 10 city points.', x = FG.note(); if (n._h !== x) { n._h = x; n.textContent = x; }
-  if (g._h !== t) { g._h = t; g.textContent = t; } var sm = !PH.wide(), first = G.turn === 1 && (!TW.mine() || TW.left('D') === (G.dice.D || []).length); if (sm && !FG.on() && G.phase === 'act') first = false; g.hidden = !t || sm && !first; n.hidden = !x || !!PH.pick || sm && first;
+  if (g._h !== t) { g._h = t; g.textContent = t; } var sm = !PH.wide(), first = G.turn === 1 && !(G.used[T2.me()] || []).some(function (u) { return u; }); if (sm && !FG.on() && G.phase === 'act') first = false; g.hidden = !t || sm && !first; n.hidden = !x || !!PH.pick || sm && first;
 };
 FG.searchers = function () {   // the Watch dice that hunt the relic lie beside mine
-  var t = document.querySelector('#t2tray .t2dice:not(#t2roll)'); if (!t || !FG.on() || !FG.d().path || !G.hb.g || !TW.mine() || t.querySelector('.fgse')) return;
+  var t = document.querySelector('#t2tray .t2dice:not(#t2roll)'); if (!t || !FG.on() || !FG.d().path || !G.hb.g || !TW.mine() || DIR.busy() || t.querySelector('.fgse')) return;
   var e = document.createElement('span'), h = ''; for (var i = 0; i < Math.min(5, G.hb.g); i++) h += T2.dieHtml('Y', 'r', '', 22); e.className = 'fgse'; e.innerHTML = 'Watch' + h; t.appendChild(e);
 };
 FG.named = function (rid) { return FG.on() && ((FG.d().path || []).indexOf(rid) >= 0 || !!(G.A[rid] && units(G.A[rid]))); };
@@ -95,7 +99,8 @@ FG.corner = function () {
   core.forEach(function (r) { on[r] = 1; adj(r).forEach(function (x) { on[x] = 1; }); }); return on;
 };
 FG.clamp = function (c) { var V = PH.view(), u = PH.box(Object.keys(FG.corner())); c.tx = Math.max(V.l + V.w * .3 - u.r * c.k, Math.min(V.r - V.w * .3 - u.l * c.k, c.tx)); c.ty = Math.max(V.t + V.h * .3 - u.b * c.k, Math.min(V.b - V.h * .3 - u.t * c.k, c.ty)); return c; };   // the corner stays in sight; the bare table around it may show
-FG.cam = function () { if (!PH.on) return null; var d = FG.d(), r = (d.path || []).concat(d.goal.rids || [], Object.keys(d.armies)); if (!d.path) r.push('hazelbarrow', 'redheath'); return PH.cam(r, PH.wide() ? .9 : .84, .2, PH.wide() ? 1.9 : 1.3); };
+FG.cam = function () { if (!PH.on) return null; var d = FG.d(), r = (d.path || []).concat(d.goal.rids || [], Object.keys(d.armies)); if (!d.path) r.push('hazelbarrow', 'redheath'); var v0 = PH.view, V = v0(); if (!PH.wide()) { V.b = V.t + (innerHeight - V.t) * .43; V.h = V.b - V.t; V.cy = (V.t + V.b) / 2; }   // the phone's map keeps one size and place while the sheet grows and shrinks
+  PH.view = function () { return V; }; try { return PH.cam(r, PH.wide() ? .9 : .84, .2, PH.wide() ? 1.9 : 1.3); } finally { PH.view = v0; } };
 FG.spot = function (rid) { var r = REG[rid]; return r.set ? [r.x + 26, r.y - 20] : [r.x - 24, r.y - 4]; };
 FG.veil = function () {   // buildings outside the corner are not on the table (their roofs stood out above the cover)
   var on = FG.on() ? FG.corner() : null; document.querySelectorAll('#map [data-tap^="s:"]').forEach(function (e) { var v = on && !on[e.getAttribute('data-tap').slice(2)] ? 'none' : ''; if (e.style.display !== v) e.style.display = v; });
@@ -145,6 +150,9 @@ FG.title = function () {
   var st = function (o, k, f) { var old = o[k]; o[k] = function () { return FG.on() ? f.apply(this, [old, this].concat([].slice.call(arguments))) : old.apply(this, arguments); }; };
   st(SIMPLE, 'cats', function () { return { lantern: 1, attack: 1, march: 1 }; });
   st(T2, 'small', function () { return true; }); st(T2, 'inPlay', FG.corner); st(T2, 'core', FG.corner); st(T2, 'faceInPlay', function () { return true; }); st(T2, 'inPlayMove', function () { return true; });
+  var small = function () { return G.pend && G.pend.h !== 'battle' && !SIMPLE.pending; };   // the small steps of my order run by themselves: nothing to tap, nothing glows
+  st(T2, 'targets', function (old) { return small() ? { r: {}, deck: {}, card: {}, nat: {}, watch: {}, btok: [], n: 0 } : old.call(T2); });
+  st(T2, 'trayHtml', function (old) { return small() && !DIR.cur ? '' : old.call(T2); });
   st(T2, 'ghost', function () { var g = document.getElementById('t2ghost'); if (g) g.className = ''; }); st(T2, 'best', function () { return null; });
   st(DIR, 'homeCam', FG.cam); st(DIR, 'frame', FG.cam); st(PH, 'look', function () { }); st(DIR, 'homeRids', function () { return Object.keys(FG.d().armies).concat(FG.d().path || []); });
   st(SIMPLE, 'decide', function (old) {
@@ -180,7 +188,7 @@ FG.title = function () {
   st(DIR, 'why', function (_o, _t, c, evs, side) {
     var out = [], d = FG.d(), dm = c.pend && c.pend.h === 'damage' ? c.pend.d : null, t1 = c.F.taint + (dm ? dm.dmg : 0); if (d.max && t1 !== G.F.taint) out.push('Corruption ' + G.F.taint + ' to ' + Math.min(d.max + 1, t1) + ' of ' + (d.max + 1) + '.');
     if (d.path && c.st && STAGES.walked(c) > STAGES.walked(G)) out.push('Step ' + STAGES.walked(c) + ' of 4 done.'); if (G.F.hid && (!c.F.hid || c.pend && c.pend.h === 'reveal' || dm && dm.reveal)) out.push('They saw it: hide before you walk on.');
-    var m = side === 'D' ? null : DIR.on2(c, function () { return PACE.mean({ side: side, evs: evs }); }); if (m && m.why) out.push(m.why); return out.join(' ');
+    if (side !== 'D' && d.goal.rids) { var x = FG.threat(c, d.goal.rids[0]); if (x && evs.some(function (e) { return e.k === 'move'; })) out.push(x); } return out.join(' ');
   });
   var pv = DIR.preview; DIR.preview = function () { var p = pv.apply(this, arguments); if (p && FG.on() && p.hunt && FG.d().path) p.rids = [STAGES.at(p.c)]; if (p && FG.on() && p.c.win) { var w = p.c.win.side === 'D'; p.cap = w ? FG.T[G.st.k].win + '!' : 'This stage is lost'; p.note = FG.why(p.c); } return p; };
   var sr = showResult; showResult = function () { return FG.on() ? FG.over() : sr.apply(this, arguments); };
@@ -194,5 +202,6 @@ FG.title = function () {
   var pt = T2.paint; T2.paint = function () { var r = pt.apply(this, arguments); document.body.classList.toggle('fgst', FG.on()); FG.road(); FG.veil(); FG.searchers(); return r; };
   var cq = T2.caption; T2.caption = function () { if (!FG.on() && TW.mine() && T2.sel < 0 && !T2.lamp && !PH.pick && PH.mode() === 'dice' && !DIR.cap) { var n = PH.left(); return 'Your turn: what is your order? ' + n + (n === 1 ? ' die left' : ' dice left'); } return cq.apply(this, arguments); };
   var sh = showTitle; showTitle = function () { sh.apply(this, arguments); document.body.classList.remove('fgst'); FG.title(); };
+  var q = location.search.match(/[?&]stage=([1-4])/); if (q) { ls('gw-first', +q[1]); ls('gw-save', null); }   // ?stage=3 opens there (films, retests)
   addEventListener('load', FG.title);
 })();

@@ -23,6 +23,7 @@ function race(levels, seed, human) {   /* human: car 0 is a player who taps Sugg
     X.startResolve(G);
     let guard = 0; while (G.phase === 'resolve' && guard++ < 500) {
       const q = G.pend; if (!q) { X.resolveNext(G); continue; }
+      if (q.t === 'adr') { X.slipChoice(G, false); continue; }   /* the +1 for being last: the automatic rule */
       if (q.t === 'boost') { const c = G.cars[q.car], N = X.T(G).N; let near = false; for (let d = 1; d <= 8; d++) if (X.T(G).corners[(c.pos + q.speed + d) % N]) near = true; X.boostChoice(G, NAIVE ? c.eng >= 5 && !near : X.suggestBoost(G, c)); } else if (q.t === 'slip') X.slipChoice(G, X.suggestSlip(G, G.cars[q.car])); else X.discardChoice(G, q.car, []);
     }
   }

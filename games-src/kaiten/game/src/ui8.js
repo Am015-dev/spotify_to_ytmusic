@@ -169,7 +169,20 @@ async function stageReveal(picks, tok, before, after) {
     UI.fz.tables = t1; UI.land = new Set(pk.cards.map(c => s + '|' + keyOfCard(c)));
     render(); snd('clink'); await hold(300); if (tok !== UI.seq) return stageClear();
   }
+  // the rivals' dishes are on their trays: the table waits for a tap (Menu > Speed > Fast plays on by itself)
+  if (picks.some(p => p.seat !== viewSeat()) && viewSeat() >= 0 && !hotSeat() && !NET.on && UI.mode !== 'tutorial' && AIDELAY > 150 && !(window.GXST && GXST.active())) await tapToGoOn(st, tok);
+  if (tok !== UI.seq) return stageClear();
   markCur(null);
+}
+// a tap anywhere goes on; the top bar, menus and drawers keep working while the table waits
+function tapToGoOn(st, tok) {
+  st.appendChild(h('button.goon', { type: 'button' }, 'Tap to go on'));
+  return new Promise(res => {
+    const done = () => { clearInterval(iv); document.removeEventListener('click', on, true); const b = st.querySelector('.goon'); if (b) b.remove(); res(); };
+    const on = e => { if (!e.target.closest || !e.target.closest('#bd')) return; e.stopPropagation(); e.preventDefault(); done(); };
+    const iv = setInterval(() => { if (tok !== UI.seq || AIDELAY <= 150) done(); }, 200);
+    document.addEventListener('click', on, true);
+  });
 }
 // ---- the hands pass along the belt, in two steps: yours goes to the next diner, then the previous diner's hand comes to you.
 // A hand nobody may see is drawn like every other hidden dish: under a cover, with the number of dishes on it.

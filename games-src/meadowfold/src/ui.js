@@ -673,6 +673,7 @@ var RULES_HTML = '<h3>Goal</h3><p>Build the best valley. Shape landscapes, then 
   '<h3>Scoring</h3><ul><li>Trees: 1 / 3 / 7 by height.</li><li>Mountains: 1 / 3 / 7, only next to another mountain.</li><li>Fields: 5 per group of 2 or more.</li><li>Buildings: 5 if 3+ different colours touch it.</li><li>Side A river: longest line of water: 2/5/8/11/15 for 2-6, +4 each after.</li><li>Side B islands: 5 per land area split by water.</li><li>Animal cards: the highest number uncovered.</li><li>Spirit: its bonus, if you settled it.</li></ul>' +
   '<h3>End</h3><p>When the pouch can\'t refill a pocket, or someone has 2 or fewer empty hexes after their turn, finish the round. Tie: most animals settled.</p>' +
   '<h3>Solo</h3><p>3 pockets, 3 cards. After each turn the other 2 pockets go to the box. No card taken? You may swap one. Earn suns: 40/70/90/110/130/140/150/160 points = 1-8 suns, +1 for side A, +2 with no spirit, +1 for a group spirit.</p>' +
+  '<h3>Journey</h3><p>Every stop is this full game. Goals come on top of the rules. Two house rules exist, and the stop\'s card names them: 3 pockets (stop 9) and a chosen set of animals (stops 2 and 12).</p>' +
   '<h3>Every card</h3><div class="allc" id="allc"></div>';
 function fillRules() { var b = $('#rulesb'); if (!b) return; if (!b.dataset.f) { b.innerHTML = RULES_HTML; b.dataset.f = 1; } var a = $('#allc'); if (a && G && !a.dataset.f) { a.innerHTML = MF.CARDS.concat(MF.SPIRITS).map(function (c) { return cardHTML(c.id, {}); }).join(''); a.dataset.f = 1; } }
 

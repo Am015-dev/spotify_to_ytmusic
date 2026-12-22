@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Shipwreck Isle: the plan screen, drawn before code</title>
+<style>
+body{margin:0;padding:24px;background:#e9e4d8;color:#46362a;font:16px/1.3 Inter,system-ui,sans-serif;display:flex;gap:32px;align-items:flex-start}
+h2{margin:0 0 8px;font-size:18px}.f{background:#bfe0da;position:relative;border:2px solid #46362a;border-radius:10px;overflow:hidden}
+.b{position:absolute;background:#fffaf0;border:1.5px solid #a08a70;border-radius:10px;padding:6px 8px;box-sizing:border-box;font-size:12px;overflow:hidden}
+.b b{display:block;font-size:13px}.x{border-style:dashed;color:#7a6858}.l{border:3px solid #2f8f6b}.h{position:absolute;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#7fae7a;display:grid;place-content:center;text-align:center;font-size:11px;color:#fff}
+.h.g{background:#dfeee9;color:#46362a}.h.n{background:#c9dcd6;color:#667}
+.n{position:absolute;font-size:12px;color:#8a2f1b;font-weight:700}ol{max-width:1500px}
+</style>
+<div><h2>Laptop 2048x1085 (drawn at half size)</h2><div class="f" style="width:1024px;height:542px">
+<div class="b" style="left:8px;top:8px;width:470px;height:62px"><b>Tonight</b>No shelter: each loses 1 life &nbsp;|&nbsp; Food for both &#10003;</div>
+<div class="b" style="left:484px;top:8px;width:210px;height:62px"><b>Soon</b>5 days left to find mountains: no fire without them</div>
+<div class="b" style="left:700px;top:8px;width:270px;height:62px"><b>Goal, day 1 of 12</b>Fire and 15 wood on the pile. Pile 0 of 15</div>
+<div class="b" style="left:976px;top:8px;width:40px;height:40px">Menu</div>
+<div id="isl"></div>
+<div class="b l" style="left:590px;top:78px;width:426px;height:344px;background:#f3e3c2"><b>Our camp: food 3, dry food 0, wood 3, fur 0</b></div>
+<div id="cmp"></div>
+<div class="b" style="left:8px;top:430px;width:560px;height:104px"><b>Carpenter 13 life, 2 pawns &nbsp; Cook 14 life, 2 pawns &nbsp; Friday 1 pawn &nbsp; Dog</b>pick up a pawn: the places it can go light up and say what they give</div>
+<div class="b" style="left:576px;top:430px;width:300px;height:104px"><b>Ideas: Safe / Bold / For the goal</b>"Two build the shelter, two explore. Nobody gathers wood." Shows ghost pawns.</div>
+<div class="b l" style="left:884px;top:430px;width:132px;height:104px;background:#b5503c;color:#fff"><b>Start the day</b>5 pawns still free</div>
+</div>
+<ol><li>One strip tells the story. "Tonight" is live: every pawn I put down changes it.</li>
+<li>Pick up a pawn, every place it can go lights up and says: what it gives, what it costs, the risk in words, what a second pawn changes.</li>
+<li>Impossible places stay, dashed, with their reason. Tap: the reason and what helps.</li>
+<li>Start the day: the same table plays it. Pawn walks, dice at the place, one line, goods fly to the camp, wounds to the person. Then the night. Then one line about the day.</li></ol></div>
+<div><h2>Phone 402x724</h2><div class="f" style="width:402px;height:724px">
+<div class="b" style="left:6px;top:6px;width:390px;height:92px"><b>Tonight: no shelter, each loses 1 life</b>Soon: 5 days left to find mountains<br>Goal: fire and wood 0 of 15, day 1 of 12</div>
+<div id="isp"></div>
+<div class="b" style="left:6px;top:392px;width:188px;height:36px;border-width:3px"><b>Island</b></div><div class="b" style="left:200px;top:392px;width:196px;height:36px"><b>Camp (swipe)</b></div>
+<div class="b l" style="left:6px;top:434px;width:390px;height:108px"><b>Explore this jungle</b>Finds new land. Costs nothing.<br>1 pawn: probably works, 5 in 6; may get hurt, 3 in 6<br>2 pawns: sure</div>
+<div class="b" style="left:6px;top:548px;width:390px;height:114px"><b>Pawns: Carpenter 2, Cook 2, Friday 1</b>always here, under the thumb</div>
+<div class="b" style="left:6px;top:668px;width:120px;height:48px"><b>Ideas</b></div>
+<div class="b l" style="left:132px;top:668px;width:264px;height:48px;background:#b5503c;color:#fff"><b>Start the day (5 pawns free)</b></div>
+</div><p>The camp page has the same frame: three rows of four pictures in place of the island.</p></div>
+<script>
+const M=[[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[.5,2],[1.5,2],[2.5,2],[3.5,2],[1,3],[2,3],[3,3]],lit=[2,6,11];
+const isl=(id,X,Y,R)=>{const W=R*1.732;document.getElementById(id).innerHTML=M.map(([q,r],i)=>`<div class="h ${i==7?'':lit.includes(i)?'g':'n'}" style="left:${X+q*W}px;top:${Y+r*R*1.5}px;width:${W-4}px;height:${R*2-4}px">${i==7?'Beach<br>our camp':lit.includes(i)?'Explore<br>1: 5 in 6<br>2: sure':'jungle'}</div>`).join('')};
+isl('isl',22,78,62);isl('isp',6,104,44);
+const C=[['Shelter','2 wood',1],['Roof','needs a shelter',0],['Palisade','needs a shelter',0],['Weapon','1 wood',1],['Fire','needs mountains',0],['Signal pile','1 wood today',1],['Workshop','2 things possible',1],['Hunt','no tracks yet',0],['Tidy the camp','+1 mood',1],['Rest','nobody is hurt',0],['Open the crates','food, 1 pawn',1],['No card','from day 2',0]];
+document.getElementById('cmp').innerHTML=C.map(([a,b,k],i)=>`<div class="b ${k?'l':'x'}" style="left:${598+i%4*103}px;top:${106+(i/4|0)*103}px;width:99px;height:97px"><b>${a}</b>${b}</div>`).join('');
+</script>
