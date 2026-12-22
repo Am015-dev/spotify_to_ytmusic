@@ -518,7 +518,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     if (t.id === 'b-rules') return GXR.open();
     if (t.id === 'b-bulb') { if (U.busy && U.G.np > 2) { U.fast = true; if (U.skip) U.skip(); } else hint(); return; }
     if (t.dataset.own && !(U.pend && U.pend.k === 'gemTo')) return X() && X().sheet('own');
-    if (t.dataset.sx && !(t.dataset.sx === 'bstage' && targets().bstage)) return X() && X().sheet(t.dataset.sx);
+    if (t.dataset.sx && !(t.dataset.sx === 'bstage' && targets().bstage) && !(t.dataset.rec && targets().recs[t.dataset.rec])) return X() && X().sheet(t.dataset.sx);
     if (U.busy) { if (U.info(t)) return; if (U.skip) U.skip(); return; }   // others play: a piece opens its sheet, any other tap goes on
     if (U.tip) U.tip = U.hl = null;
     var G = U.G, d = t.dataset, M = moves(), sel = U.sel; U.why = null; clearTimeout(U.whyT);
