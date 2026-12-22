@@ -29,7 +29,7 @@
     var np = Math.max(1, Math.min(4, o.np || 2)), seed = o.seed != null ? o.seed : Math.floor(Math.random() * 1e9);
     var G = { v: 1, seed: seed, rs: seed | 0, np: np, solo: np === 1, turns: o.turns || 20, cur: 0, phase: 'pick', stage: 'pick', round: 1, log: [], logN: 0,
       bag: { bear: 20, elk: 20, salmon: 20, hawk: 20, fox: 20 }, seats: [], market: { tiles: [], toks: [] }, hold: null, used3: false, acornPool: 25, over: false, winner: -1, res: null,
-      opts: { no3: !!o.no3, noAcornHuman: !!o.noAcornHuman }, cards: o.cards || null, tw: o.twist || null, lastScore: null };
+      opts: { no3: !!o.no3, noAcornHuman: !!o.noAcornHuman }, cards: o.scen ? W.scenCards(o.scen) : o.cards === 'mix' ? W.drawCards(rnd.bind(null, { rs: seed ^ 0x5BD1E995 })) : o.cards || null, scen: o.scen || 0, tw: o.twist || null, lastScore: null };
     var names = o.names || [];
     var st = shuffle(G, [0, 1, 2, 3, 4]);
     for (var s = 0; s < np; s++) {

@@ -76,9 +76,7 @@ function newGame(cfg) {
   var ai = [], names = [];
   for (var i = 0; i < cfg.np; i++) { ai.push(i < cfg.humans ? null : (cfg.lvBy && cfg.lvBy[i]) || cfg.ai); names.push(i < cfg.humans ? (cfg.humans > 1 ? 'Ranger ' + (i + 1) : 'You') : (cfg.names && cfg.names[i]) || WM.RIVALS[(i - cfg.humans) % WM.RIVALS.length]); }
   if (cfg.humans === 1) names[0] = 'You';
-  if (UI.mode === 'quick' && cfg.cards) { UI.prefs.variant = cfg.cards === 'mix' ? 1 : 0; savePrefs(); }   // Story follows the same switch
-  var cards = cfg.cards === 'mix' ? (function () { var o = {}; WM.ANI.forEach(function (a) { o[a] = 'abcd'[1 + Math.floor(Math.random() * 3)]; }); return o; })() : (cfg.cards && typeof cfg.cards === 'object' ? cfg.cards : null);
-  G = WM.newGame({ np: cfg.np, seed: cfg.seed, ai: ai, names: names, turns: cfg.turns, acorns: cfg.acorns, no3: cfg.no3, cards: cards });
+  G = WM.newGame({ np: cfg.np, seed: cfg.seed, ai: ai, names: names, turns: cfg.turns, acorns: cfg.acorns, no3: cfg.no3, cards: cfg.cards === 'a' ? null : cfg.cards, scen: cfg.scen });
   UI.aiHold = null; UI.aiRun = false; UI.cfg = cfg; UI.humans = cfg.humans; UI.view = 0; UI.lastHuman = 0; UI.ghost = null; UI.free = null; UI.wipe = null; UI.undo = null; UI.lit = null; UI.userPan = 0; UI.passed = -1;
   $('#start').hidden = true; document.documentElement.classList.remove('wm-title'); $('#rs').hidden = true; try { GX.close(); } catch (e) { }
   fitView(true); render(); step(); save(); musicSync(); goalShow();
@@ -413,7 +411,7 @@ function drawMap() {
   if (UI.tut && typeof tutDraw === 'function') tutDraw();   // the guided tutorial's glow survives map-only redraws
 }
 function mkTile(t, s, rot) { var w = s * SQ3, h = s * 2; return '<svg viewBox="' + (-w / 2 - 2) + ' ' + (-h / 2 - 2) + ' ' + (w + 4) + ' ' + (h + 4 + s * 0.2) + '" aria-hidden="true">' + terrainDefs() + tileSvg(t, 0, 0, s, t.t.length > 1 ? (rot == null ? 1 : rot) : 0) + '</svg>'; }
-// pattern picture for an animal card (first set only): a small hex cluster showing a scoring shape, tokens drawn as on the map
+// pattern picture for an animal card: a small hex cluster showing a scoring shape, tokens drawn as on the map
 var PAT = {
   bear: [[0, 0, 'bear'], [1, 0, 'bear'], [-1, 1, 0], [0, 1, 0], [2, -1, 0], [1, -1, 0]],
   elk: [[-1, 0, 'elk'], [0, 0, 'elk'], [1, 0, 'elk'], [-1, 1, 0], [0, -1, 0], [1, -1, 0]],
@@ -421,10 +419,22 @@ var PAT = {
   hawk: [[-1, 0, 'hawk'], [1, -1, 'hawk'], [0, 1, 'hawk'], [0, 0, 0], [1, 0, 0], [-1, 1, 0]],
   fox: [[0, 0, 'fox'], [1, 0, 'bear'], [0, -1, 'elk'], [-1, 1, 'salmon'], [-1, 0, 0], [1, -1, 0], [0, 1, 0]]
 };
+// the same for cards B, C, D and the two shared cards (b = bear, e = elk, s = salmon, h = hawk, x = fox, . = an empty space, ? = the animal itself)
+var PATX = {
+  bearb: '0,0b 1,0b 0,1b 1,1. 1,-1.', bearc: '-1,0b 1,0b 1,-1b 0,0. 0,-1. 0,1.', beard: '0,0b 1,0b 0,1b 1,-1b -1,1. 2,-1.',
+  elkb: '0,0e 1,0e 1,-1e 0,1e -1,1. 2,-1.', elkc: '-1,1e 0,0e 1,0e 1,-1e 0,1e -1,0. 2,-1.', elkd: '0,0. 1,0e 1,-1e 0,-1e 0,1e -1,0. -1,1.',
+  salmonb: '-1,1s 0,0s 1,0s 2,-1s 0,1. 1,-1.', salmonc: '-1,0s 0,0s 1,-1s 0,1. 0,-1. 1,0.', salmond: '-1,0s 0,0s 1,-1s 0,1b 1,0x 0,-1.',
+  hawkb: '-1,0h 1,0h 0,0. 0,1. 1,-1.', hawkc: '0,0h 2,0h 0,2h 1,0. 0,1. 1,1.', hawkd: '-1,0h 0,0b 1,0e 2,0h 0,1. 1,-1.',
+  foxb: '0,0x 1,0b -1,0b 0,-1e 0,1e 1,-1. -1,1.', foxc: '0,0x 1,0s 0,-1s -1,1s 1,-1. -1,0. 0,1.', foxd: '0,0x 1,0x 0,1b 1,-1b -1,0e 2,0e 0,-1. 1,1.',
+  f: '0,0? 1,0? 0,1? 1,-1. -1,1. 1,1.', i: '0,0? 1,0? 0,1? 1,-1? -1,1. 2,-1.'
+};
+function patOf(a) {
+  var s = cset(a), t = s === 'a' ? null : PATX[a + s] || PATX[s], K = { b: 'bear', e: 'elk', s: 'salmon', h: 'hawk', x: 'fox', '?': a };
+  return t ? t.split(' ').map(function (c) { var p = c.slice(0, -1).split(','); return [+p[0], +p[1], K[c.slice(-1)] || 0]; }) : PAT[a];
+}
 function patSvg(a) {
-  if (cset(a) !== 'a' || !PAT[a]) return '';
   var s = 13, out = '', xs = [], ys = [];
-  PAT[a].forEach(function (c) { var x = s * SQ3 * (c[0] + c[1] / 2), y = s * 1.5 * c[1]; xs.push(x); ys.push(y);
+  patOf(a).forEach(function (c) { var x = s * SQ3 * (c[0] + c[1] / 2), y = s * 1.5 * c[1]; xs.push(x); ys.push(y);
     out += '<polygon points="' + poly(x, y, s - 0.6, [0, 1, 2, 3, 4, 5]) + '" fill="' + (c[2] ? 'rgba(243,234,210,.9)' : 'rgba(120,140,110,.22)') + '" stroke="rgba(20,30,20,.55)" stroke-width="1"/>';
     if (c[2]) out += tokenSvg(c[2], x, y, s * 0.62); });
   var x0 = Math.min.apply(null, xs) - s, x1 = Math.max.apply(null, xs) + s, y0 = Math.min.apply(null, ys) - s, y1 = Math.max.apply(null, ys) + s;
@@ -498,6 +508,8 @@ function renderTop() {
   var me = meSeat(), fin = G.over ? G.res : WM.final(G), sc = fin[UI.view], ri = rivalOf(me), rv = ri >= 0 ? fin[ri] : null, h = '', away = UI.view !== me, de = document.documentElement;
   WM.ANI.forEach(function (a) { h += '<button type="button" class="cc" data-card="' + a + '" aria-label="' + esc(WM.ANI_NAME[a] + ': ' + cinfo(a).title + ', ' + (away ? G.seats[UI.view].name : 'you') + ' ' + sc.ani[a]) + ' points. Tap for how it scores"><span class="ccf">' + mkTok(a) + '</span><span class="ccn">' + esc(WM.ANI_NAME[a]) + '</span><b>' + sc.ani[a] + '</b><span class="ccp">' + patSvg(a) + '</span>' + ladder(a, UI.view) + '</button>'; });
   $('#cards').innerHTML = h;
+  var sb = $('#scenb'); if (G.scen && !sb) { sb = document.createElement('button'); sb.type = 'button'; sb.id = 'scenb'; sb.className = 'ab'; $('#board').appendChild(sb); }
+  if (sb) { sb.hidden = !G.scen || G.over; if (G.scen) { var sl = WM.scenCheck(G, me); sb.textContent = 'Goals ' + sl.filter(function (x) { return x.ok; }).length + ' of ' + sl.length; } }
   $('#terr').innerHTML = WM.TER.map(function (t) { return '<span class="tc"><span class="tn"><i class="ti" style="background:' + terCol(t) + '"></i>' + WM.TER_NAME[t] + '</span><b>' + fin[me].hab[t] + '</b>' + (rv ? '<i class="rv">' + rv.hab[t] + '</i>' : '') + '</span>'; }).join('');
   $('#terr').setAttribute('aria-label', 'Biggest area of each land' + (rv ? ', your valley then ' + valleyName(ri) : '') + ': open the score sheet');
   $('#seats').innerHTML = G.seats.map(function (s, i) { return '<button type="button" class="seat s' + i + (i === UI.view ? ' on' : '') + (i === G.cur ? ' cur' : '') + '" data-seat="' + i + '" aria-label="' + esc(s.name) + ', ' + fin[i].total + ' points"><i class="dot" aria-hidden="true"></i><span>' + esc(s.name.replace(/^((The|Ward|Elder) )+/, '').split(' ')[0]) + '</span> <b>' + fin[i].total + '</b></button>'; }).join('');
@@ -560,7 +572,9 @@ var RULES_HTML = '<div class="howturn"><h3>How a turn works</h3><ol><li>Pick one
   '<h3>Scoring</h3><p>Each animal scores by its card (below). Each terrain scores 1 point per tile in your largest connected habitat of it (edges must match). The largest habitat of each terrain earns a bonus. 2 players: 2 for the larger, 1 each if tied. 3-4 players: 3 for the largest, 1 for second. A two-way tie for largest scores 2 each, a three- or four-way tie 1 each, and then nobody scores second. A tie for second scores nothing. Solo: 2 for a habitat of 7+.</p>' +
   '<h3>Solo</h3><p>After each turn the tile and the animal furthest from the stacks (rightmost) leave the game; the rest slide left toward the stacks and new ones fill in at the right.</p>' +
   '<h3>Ties</h3><p>Most acorns left wins a tie. Still tied after that: the win is shared.</p>' +
-  '<h3>Simplified on purpose</h3><ul><li>The animals on each tile and the starting tiles are our own balanced set.</li><li>Variant cards (B, C, D) are off unless you switch them on.</li></ul>';
+  '<h3>Which cards score</h3><p>Every animal has four scoring cards, A to D. The normal game draws one of the four for each animal. Set "Scoring cards" in the game options to change that: the A cards for a first game, the Family card (groups of 1, 2, 3 or more score 2, 5, 9) or the Middle card (groups of 2, 3, 4 or more score 5, 8, 12). With those two, one card scores all five animals.</p>' +
+  '<h3>The 15 scenarios</h3><p>Each scenario fixes the five cards and sets one to four goals. You pass when you meet all of them, alone or against rivals. You do not have to win.</p>' +
+  '<h3>What is our own</h3><ul><li>Which animals live on which tile, and the starting tiles. The numbers of tiles, lands and tokens are the published ones.</li><li>The names of the cards and all pictures.</li></ul>';
 // ---------------------------------------------------------------- large view: tap a placed tile (when it is not a target) or hold a market tile/token
 function tileText(t, tok) {
   var h = '<p><b>' + t.t.map(function (x) { return WM.TER_NAME[x]; }).join(' and ') + '</b> tile' + (t.key ? ', a <b>keystone</b>: an animal placed here earns an acorn.' : (t.t.length > 1 ? '. Each half counts for its own terrain; edges must match to join a habitat.' : '.')) + '</p>';
@@ -645,34 +659,39 @@ function marginLine(sc) {   // who won, by how much
   var o = sc.map(function (x, i) { return i === G.winner ? -1 : x.total; }), d = sc[G.winner].total - Math.max.apply(null, o);
   return '<p class="rmargin">' + (d > 0 ? 'Won by ' + d + ' point' + (d === 1 ? '' : 's') + '.' : 'Won on the acorn tiebreak.') + '</p>';
 }
+function scenHTML(l) {   // the goals of a scenario with where you stand; need null = a thing that must not happen
+  return '<ul class="sgoals live">' + l.map(function (x) { return '<li class="' + (x.ok ? 'ok' : 'no') + '"><i aria-label="' + (x.ok ? 'met' : 'open') + '">' + (x.ok ? '\u2713' : '\u2013') + '</i><span>' + esc(x.text) + '</span><b>' + (x.need === null ? x.now ? x.now + ' wrong' : '' : x.now + ' of ' + x.need) + '</b></li>'; }).join('') + '</ul>';
+}
 function showResult() {
   if (!G || !G.over || UI.resultShown === G.seed + ':' + G.logN) return; UI.resultShown = G.seed + ':' + G.logN;
   sfx('end'); save(); musicSync(); $('#toast').classList.remove('on');
   var sc = G.res, me = 0, title;
   if (G.solo) { var best = UI.prefs.best || 0; title = 'You scored ' + sc[0].total + (UI.mode === 'quick' && sc[0].total > best ? ': new best!' : best ? ' (best ' + best + ')' : ''); if (UI.mode === 'quick' && sc[0].total > best) { UI.prefs.best = sc[0].total; savePrefs(); } } else if (G.winner === -2) title = 'A shared win'; else title = (G.winner === me && UI.humans === 1 ? 'You win!' : G.seats[G.winner].name + ' wins!');
-  var rs = $('#rs'); rs.hidden = false;
+  var rs = $('#rs'), sg = G.scen ? WM.scenCheck(G, 0) : null, pass = sg && sg.every(function (x) { return x.ok; }); rs.hidden = false;
+  if (sg) { title = 'Scenario ' + G.scen + (pass ? ' passed!' : ': not yet'); if (pass) { UI.prefs.scen = UI.prefs.scen || {}; UI.prefs.scen[G.scen] = 1; savePrefs(); } }
   var camp = UI.mode === 'camp' && window.GXC && GXC.active();
-  rs.innerHTML = '<div class="rbox" data-art="' + (G.winner === 0 || G.solo ? 'result-win' : 'result-lose') + '"><h2 class="rbig">' + esc(title) + '</h2>' + marginLine(sc) + standHTML(sc, me) + quickLine() + (typeof coachFinalHTML === 'function' ? coachFinalHTML() : '') + whyLine(sc, me) + '<div class="rbtn">' + (camp ? '<button type="button" class="big" id="campCont">Continue</button>' : '<button type="button" class="big" id="againB">Play again</button><button type="button" class="ab" id="titleB">Menu</button>') + '</div><details class="rdet"><summary>Details: how each point was won</summary>' + scoresHTML() + '</details></div>';
+  rs.innerHTML = '<div class="rbox" data-art="' + ((sg ? pass : G.winner === 0 || G.solo) ? 'result-win' : 'result-lose') + '"><h2 class="rbig">' + esc(title) + '</h2>' + (sg ? scenHTML(sg) : '') + marginLine(sc) + standHTML(sc, me) + quickLine() + (typeof coachFinalHTML === 'function' ? coachFinalHTML() : '') + whyLine(sc, me) + '<div class="rbtn">' + (camp ? '<button type="button" class="big" id="campCont">Continue</button>' : (pass && G.scen < 15 ? '<button type="button" class="big" id="nextB">Next scenario</button>' : '') + '<button type="button" class="' + (pass && G.scen < 15 ? 'ab' : 'big') + '" id="againB">Play again</button><button type="button" class="ab" id="titleB">Menu</button>') + '</div><details class="rdet"><summary>Details: how each point was won</summary>' + scoresHTML() + '</details></div>';
   try { if (!camp && window.GNS && GNS.result) GNS.result({ game: 'wildmark', mode: UI.mode === 'tutorial' || UI.mode === 'coach' ? 'tutorial' : G.solo ? 'solo' : 'vs', seats: G.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.ai || undefined }; }), winner: G.winner, scores: sc.map(function (x) { return x.total; }), turns: G.turns }); } catch (e) { }
   if (typeof coachEnd === 'function') coachEnd();
 }
 // ---------------------------------------------------------------- title + setup
 function showTitle() {
   clearTimeout(UI.aiT); UI.aiHold = null; UI.aiRun = false; UI.mode = 'quick'; UI.camp = null; try { GX.close(); } catch (e) { } $('#rs').hidden = true; $('#pass').hidden = true;
-  var st = $('#start'), sv = loadSave(), c = UI.setup || (UI.setup = { opp: 1, ai: 'gentle', humans: 1 });
+  var st = $('#start'), sv = loadSave(), c = UI.setup || (UI.setup = { opp: 1, ai: 'gentle', humans: 1, cards: 'mix', scen: scenNext() });
   st.hidden = false; st.classList.toggle('front', UI.sv !== 'setup'); document.documentElement.classList.add('wm-title');
   if (UI.sv === 'setup') {
     var seg = function (id, list, cur) { return '<div class="seg" data-k="' + id + '">' + list.map(function (o) { return '<button type="button" class="sg' + (o[0] === cur ? ' on' : '') + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
-    st.innerHTML = '<div class="tbox"><h1 class="logo">Wildmark</h1><div class="lbl">Rival rangers</div>' + seg('opp', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], c.opp) +
+    st.innerHTML = '<div class="tbox"><h1 class="logo">Wildmark</h1>' +
+      '<div class="lbl">Scoring cards</div>' + seg('cards', [['mix', 'Drawn'], ['a', 'First game'], ['f', 'Family'], ['i', 'Middle'], ['scen', 'Scenario']], c.cards).replace('class="seg"', 'class="seg five"') + scenPick(c) +
+      '<div class="lbl">Rival rangers</div>' + seg('opp', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], c.opp) +
       '<div class="lbl">Rival skill</div>' + seg('ai', [['gentle', 'Gentle'], ['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], c.ai) +
       '<div class="lbl">Players on this device</div>' + seg('humans', [[1, '1'], [2, '2'], [3, '3'], [4, '4']], c.humans) +
-      '<div class="lbl">Variant cards B-D</div>' + seg('cards', [['a', 'Off'], ['mix', 'On']], c.cards || 'a') +
       '<p class="sum">' + esc(setupSum(c)) + '</p><button type="button" class="big" id="goB">Start</button><button type="button" class="ab" id="backT">Back</button></div>';
     return;
   }
   var p = window.GXC ? GXC.progress() : null, n = p && window.CAMPAIGN ? CAMPAIGN.chapters.filter(function (x) { return p.ch[x.id] && p.ch[x.id].beaten; }).length : 0;
   var tb = c.opp + c.humans < 2 ? 1 : c.opp + c.humans;   // "Table for": 1 = solo, 2-4 = you + rivals
-  var rv = tb === 1 ? 'solo' : (tb - 1) + ' ' + c.ai + ' rival' + (tb > 2 ? 's' : '');
+  var rv = tb === 1 ? 'solo' : (tb - 1) + ' ' + c.ai + ' rival' + (tb > 2 ? 's' : '') + ', ' + ({ mix: 'drawn cards', a: 'first-game cards', f: 'Family card', i: 'Middle card', scen: 'scenario ' + c.scen })[c.cards];
   st.innerHTML = '<div class="tcard"><div class="tban">' + titleTiles() + '</div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p>' +
     '<div class="tbot">' +
     (sv ? '<button type="button" class="ab wide tres" id="resumeB">Resume game</button>' : '') +
@@ -688,7 +707,16 @@ function titleTiles() {
     at(['forest'], ['bear'], 'bear', 0, 0, 0) + at(['river', 'meadow'], ['salmon'], 'salmon', 1, 0, 1) + at(['peak'], ['hawk'], 'hawk', 2, 0, 0) +
     at(['meadow', 'marsh'], ['fox'], 'fox', 0, 1, 2) + at(['forest', 'river'], ['elk'], 'elk', 1, 1, 4) + '</svg>';
 }
-function setupSum(c) { return (c.cards === 'mix' ? 'Variant cards B-D. ' : '') + (c.opp === 0 && c.humans === 1 ? 'Solo: 20 turns, beat your best score.' : (c.humans > 1 ? c.humans + ' players on this device' : 'You') + (c.opp ? ' vs ' + c.opp + ' ' + c.ai + ' rival' + (c.opp > 1 ? 's' : '') : '') + ', 20 turns each.'); }
+var CARD_SUM = { mix: 'One of four cards is drawn for each animal.', a: 'The A cards: the easiest set to learn.', f: 'One card for all animals: any group of 1, 2 or 3+ scores 2, 5, 9.', i: 'One card for all animals: a group of 2, 3 or 4+ scores 5, 8, 12.' };
+function scenNext() { var d = UI.prefs.scen || {}; for (var i = 1; i < 15; i++) if (!d[i]) return i; return 15; }
+function scenGoals(n) { var g = WM.newGame({ np: 1, seed: 1, scen: n }); return WM.scenCheck(g, 0).map(function (x) { return x.text; }); }
+function scenPick(c) {   // the 15 scenarios: numbers to choose from, passed ones ticked, and what the chosen one asks
+  if (c.cards !== 'scen') return '<p class="sum">' + esc(CARD_SUM[c.cards]) + '</p>';
+  var d = UI.prefs.scen || {}, h = '<div class="scens" role="group" aria-label="Scenario">';
+  for (var i = 1; i <= 15; i++) h += '<button type="button" class="sc' + (i === c.scen ? ' on' : '') + '" data-n="' + i + '" aria-pressed="' + (i === c.scen) + '" aria-label="Scenario ' + i + (d[i] ? ', passed' : '') + '">' + i + (d[i] ? '<i>\u2713</i>' : '') + '</button>';
+  return h + '</div><ul class="sgoals">' + scenGoals(c.scen).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+}
+function setupSum(c) { return (c.opp === 0 && c.humans === 1 ? 'Solo: 20 turns, beat your best score.' : (c.humans > 1 ? c.humans + ' players on this device' : 'You') + (c.opp ? ' vs ' + c.opp + ' ' + c.ai + ' rival' + (c.opp > 1 ? 's' : '') : '') + ', 20 turns each.'); }
 // ---------------------------------------------------------------- events
 document.addEventListener('click', function (e) {
   var t = e.target.closest && e.target.closest('button'); if (!t) return;
@@ -696,6 +724,8 @@ document.addEventListener('click', function (e) {
   if (t.classList.contains('mt')) return onMarket('t', +t.dataset.i);
   if (t.classList.contains('mk')) return onMarket('k', +t.dataset.i);
   if (t.classList.contains('rot') && t.parentNode.classList.contains('rots')) return setRot(+t.dataset.rot);
+  if (t.classList.contains('sc')) { UI.setup.scen = +t.dataset.n; showTitle(); return; }
+  if (t.id === 'scenb') { goalShow(1); return; }
   if (t.classList.contains('sg')) { var k = t.parentNode.dataset.k, v = t.dataset.v; UI.setup[k] = k === 'ai' || k === 'cards' ? v : +v; if (UI.setup.humans + UI.setup.opp > 4) UI.setup.opp = 4 - UI.setup.humans; if (UI.setup.humans + UI.setup.opp < 1) UI.setup.opp = 0; showTitle(); return; }
   if (t.classList.contains('ea')) { panTo(t.dataset.c); return; }
   if (t.classList.contains('cc')) { cardWhy(t.getAttribute('data-card')); return; }
@@ -706,7 +736,8 @@ document.addEventListener('click', function (e) {
     case 'backT': UI.sv = 'title'; showTitle(); break;
     case 'howB': openRules(); break;
     case 'resumeB': resume(); break;
-    case 'playB': UI.setup.humans = 1; case 'goB': UI.sv = 'title'; UI.mode = 'quick'; UI.prefs.played = 1; savePrefs(); var c = UI.setup; newGame({ np: c.humans + c.opp, humans: c.humans, ai: c.ai, cards: c.cards || 'a' }); break;
+    case 'playB': UI.setup.humans = 1; case 'goB': UI.sv = 'title'; UI.mode = 'quick'; UI.prefs.played = 1; savePrefs(); var c = UI.setup; newGame({ np: c.humans + c.opp, humans: c.humans, ai: c.ai, cards: c.cards, scen: c.cards === 'scen' ? c.scen : 0 }); break;
+    case 'nextB': UI.setup.scen = UI.cfg.scen + 1; newGame(Object.assign({}, UI.cfg, { seed: null, scen: UI.cfg.scen + 1 })); break;
     case 'againB': if (UI.mode === 'quick' && UI.cfg) newGame(Object.assign({}, UI.cfg, { seed: null })); else showTitle(); break;
     case 'titleB': UI.sv = 'title'; showTitle(); break;
     case 'campCont': $('#rs').hidden = true; try { GXC.finish(G); } catch (er) { console.error(er); } break;
@@ -735,7 +766,7 @@ function cardWhyRender() {
   if (rl.indexOf(' (') > 0) rl = rl.slice(0, rl.indexOf(' ('));
   var ml = pvCardLine(a, UI.view); if (ml.indexOf(' (') > 0) ml = ml.slice(0, ml.indexOf(' ('));   // rule and table sit just above: one short line each
   var nx = pvNext(a, UI.view);
-  e.innerHTML = '<div class="wpat">' + (patSvg(a) || mkTok(a)) + '</div><div class="wtx"><h3>' + esc(WM.ANI_NAME[a] + ': ' + C.title) + '</h3><p>' + esc(C.rule) + '</p>' + ladder(a, UI.view) + '<p class="wl me">' + esc(ml) + (nx ? '. ' + esc(nx) : '') + '</p>' + (rl ? '<p class="wl riv">' + esc(rl) + '</p>' : '') + '<button type="button" class="ab" id="whyAll">All cards</button></div><button type="button" class="cx" id="whyX" aria-label="Close">&times;</button>';
+  e.innerHTML = '<div class="wpat">' + (patSvg(a) || mkTok(a)) + '</div><div class="wtx"><h3>' + esc(WM.ANI_NAME[a] + ': ' + C.title) + '</h3><p>' + esc(C.rule) + '</p>' + (pvSetA(a) ? ladder(a, UI.view) : '') + '<p class="wl me">' + esc(ml) + (nx ? '. ' + esc(nx) : '') + '</p>' + (rl ? '<p class="wl riv">' + esc(rl) + '</p>' : '') + '<button type="button" class="ab" id="whyAll">All cards</button></div><button type="button" class="cx" id="whyX" aria-label="Close">&times;</button>';
   e.hidden = false; $$('.cc').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-card') === a); });
 }
 document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('#whyX, #whyAll'); if (!t) return; UI.whyA = null; render(); if (t.id === 'whyAll') openCards(); });
