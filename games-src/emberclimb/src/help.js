@@ -22,7 +22,7 @@
     { title: 'Reward decks', text: 'Each hero has an own deck of cards to win: 381 cards in all.\nCards you do not take go under the deck.\nA Gilded Token in that deck turns into a rare card.\nBosses show 3 rare cards.', pic: svg('reward') },
     { title: 'Blessing', text: 'Each climb starts with a gift and a choice of three.\nEvery hero gets an own blessing card.', pic: svg('event') },
     { title: 'Three keys', text: 'Only for the finale. Collect all three before the end of act 3.\nRed: do nothing at a campfire.\nBlue: take no relic from an elite or a treasure.\nGreen: beat the burning elite.', pic: svg('boss') },
-    { title: 'Ascension', text: '13 levels, each makes the climb harder in one more way.\nFind them under Quick game, Ascension.\nThe unlock sheet is there too. Nothing is locked unless you want it.', pic: svg('climb') },
+    { title: 'Ascension', text: '13 levels, each makes the climb harder in one more way.\nFind them under Play, Ascension.\nThe unlock sheet is there too. Nothing is locked unless you want it.', pic: svg('climb') },
     { phase: 'map', title: 'Pick a room', text: 'Glowing rooms are your next step. Fights give cards, campfires heal, shops sell, ? rooms are events.', pic: svg('map') },
     { phase: 'map', title: 'The boss', text: 'The crown room at the top is the boss. Beat it to win the climb.', pic: svg('boss') },
     { phase: 'battle', title: 'Play cards', text: 'Tap a card once to lift it, again to play it. Pick a target if asked. You have 3 energy a turn. The number on your health track is your HP.', pic: svg('turn') },

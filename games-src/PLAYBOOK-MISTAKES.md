@@ -58,6 +58,7 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 17:37 | hoardbreakers (hero choice, laptop) | "very ugly designs. maybe more paper craft style?" (flat cartoon figures with thick outlines) | paper craft: two real screens first behind ?look=paper, then the rest after his yes |
 | 22 Dec 17:27 | vinegrave (First game, laptop) | "gamers are confused. What is the aim of the game? Comply with the playbook. Make sure it plays like the board game. Currently a lot of the rules and assets are missing. UNPLAYABLE UNFAIR" | 2.3, 2.3b; own worker; same check in every game with a staged first game |
 | 22 Dec | gloamwar (Basileia) | sent a photo of a rich table of a sister game; "no, keep it (the two-player war game), do not waste my time" | the original stays; the photo is a picture of how full and rich a table looks (4.14) |
 | 22 Dec | redline-rally | "plays better but still has gameplay issues, it does not play like the board game, the rules do not apply well" (5th no; Play started a circuit of our own, reactions were three questions) | 3.5c; REVIEWS/suite-22dec/POSTMORTEM-REDLINE.md |
@@ -373,7 +374,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work. 22 of 61 map spaces not the printed ones (3.5c): in work |
-| hoardbreakers | - | - | NEW, first adventure playable; coordinator played: stage 1 and 2 on the phone, 3 turns of the full game on the laptop (gate F: yes for the slice); owner's word next. To do: the Try Again card covers the monster it is about; cards at the phone's right edge are cut |
+| hoardbreakers | - | - | plays well (owner), LOOK rejected twice; paper craft in work, two screens first. 13 adventures playable by taps (worker says). Not to be published in the old look |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:

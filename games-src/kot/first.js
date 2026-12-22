@@ -57,7 +57,7 @@ const FG = (function () {
 
   // ---- the one line: a rule when it first matters, help after 8 quiet seconds, else what the game says itself
   const RULE = {
-    three: ['Keep three alike to score. First to 20 stars wins.', () => pairSel()],
+    three: ['Tap dice to keep them. Three alike score. 20 stars win.', () => pairSel()],
     city: ['You took Downtown: +1 star now, +2 each turn you start here.', () => '#pacts [data-act="end"]'],
     heart: [() => inCity(cur().i) ? 'Hearts never heal in Downtown. Yield later to heal outside.' : 'Each heart die heals one heart, but never in Downtown.', () => dieSel(d => d.f === 'H')],
     cards: ['Energy buys cards, and a card can bend a rule. Tap one.', () => '#pshop [data-shop]'],

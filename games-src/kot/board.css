@@ -220,7 +220,7 @@ html:not(.ph) #choice .intro .goal .how{margin:0;padding:0 0 0 4px;list-style:no
 html:not(.ph) #choice .intro .goal .how li{position:relative;padding-left:22px;font-size:17px;line-height:1.35}
 html:not(.ph) #choice .intro .goal .how li::before{content:'';position:absolute;left:4px;top:.45em;width:10px;height:10px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 2px #1a1320}
 html:not(.ph) #choice .intro .you span{font-size:18px}
-html:not(.ph) #ob #preview{font-size:16px}
+html:not(.ph) #ob #preview{font-size:16px;text-wrap:balance}
 html:not(.ph) .gx-dock-head .gx-dt{background:rgba(11,20,33,.88);color:#fff7dd;border-radius:8px;padding:3px 8px}
 
 /* W467 R6: result card over the board; dice, buttons and flying dice step aside */

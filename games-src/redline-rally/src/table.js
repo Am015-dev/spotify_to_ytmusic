@@ -58,19 +58,34 @@ function drawMat(o) {
   if (was && !noAnim()) { fill = st.querySelector('.thermo i'); var to = fill && fill.style.height; if (fill && to !== was) fill.animate([{ height: was }, { height: to }], { duration: 500, easing: 'ease-out' }); }
   $('#table').innerHTML = o.cards || placesHtml(v, n); $('#acts').innerHTML = o.acts || ''; $('#mat').classList.toggle('noheat', !!noH); $('#foot').classList.toggle('done', !o.opts && !n);
 }
+/* a card that leaves my hand leaves its place empty: the others lie still until cards are drawn or a new turn begins (UI.places = null) */
+function handPlaces(H) {
+  var P = UI.places, at, k = 0; if (P && P.seat === UI.seat) {
+    if (UI.lost) { at = []; P.ids.forEach(function (x, i) { if (x != null) at.push(i); }); UI.lost.forEach(function (j) { P.ids[at[j]] = null; }); }
+    P.ids = P.ids.map(function (x) { return x != null && x === H[k] ? (k++, x) : null; });
+  }
+  UI.lost = null; if (!P || P.seat !== UI.seat || k < H.length) UI.places = P = { seat: UI.seat, ids: H.slice() }; return P.ids;
+}
 function drawHand(o) {   /* o: {sel: indexes lying in front of me (choosing) or raised (throwing away), raise, dead(x)} */
-  o = o || {}; var v = UI.vis[UI.seat], sel = o.sel || [], h = '', n = 0;
-  (v.hand || []).forEach(function (x, j) {
-    if (sel.indexOf(j) >= 0 && !o.raise) return; n++;
+  o = o || {}; var v = UI.vis[UI.seat], sel = o.sel || [], h = '', j = -1, ids = handPlaces(v.hand || []);
+  ids.forEach(function (x) {
+    if (x != null) j++; if (x == null || (sel.indexOf(j) >= 0 && !o.raise)) { h += '<span class="gap"></span>'; return; }
     h += '<button class="cd ' + cardKind(x) + (o.live ? (x === 'H' || (o.raise && x === 'X') ? ' dead' : '') : ' still') + (sel.indexOf(j) >= 0 ? ' up' : '') + (o.hint && o.hint.indexOf(j) >= 0 ? ' hint' : '') + '" data-i="' + j + '" aria-label="' + esc(cardText(x)) + '">' + cardFace(x) + '</button>';
   });
-  $('#hand').style.setProperty('--n', Math.max(7, n)); $('#hand').innerHTML = h;
+  $('#hand').style.setProperty('--n', Math.max(7, ids.length)); $('#hand').innerHTML = h;
 }
 function say(t, cls) { var m = $('#msg'); if (m.textContent !== t) m.textContent = t; m.className = cls || ''; }
 
+/* the places as the cars stand on the table now; the engine may already be further in the round */
+function seenRank() {
+  var r = rankList(G), end = total(G), V = UI.vis;
+  return r.slice().sort(function (a, b) { var x = V[a], y = V[b]; return (x.p >= end && y.p >= end ? 0 : Math.round(y.p) - Math.round(x.p) || Math.round(x.lane || 0) - Math.round(y.lane || 0)) || r.indexOf(a) - r.indexOf(b); });
+}
+function ranks() { var k = seenRank().join(); if (k !== UI.rankK) { UI.rankK = k; drawRivals(); where(); } }
+
 /* ---------- the rivals: people at the edge of the place. Built once, then only what changes is touched ---------- */
 function drawRivals() {
-  if (!G) return; var R = G.cars.filter(function (c) { return c.i !== UI.seat; }), key = UI.seat + ':' + UI.rtok0 + ':' + R.map(function (c) { return c.i + c.name; }).join(), noH = UI.stage && UI.stage.hide.heat, rank = rankList(G);
+  if (!G) return; var R = G.cars.filter(function (c) { return c.i !== UI.seat; }), key = UI.seat + ':' + UI.rtok0 + ':' + R.map(function (c) { return c.i + c.name; }).join(), noH = UI.stage && UI.stage.hide.heat, rank = seenRank();
   if ($('#rivals')._k !== key) {
     $('#rivals')._k = key; var h = [[], []]; R.forEach(function (c, k) { h[k % 2].push('<button class="rm' + (c.legend ? ' auto' : '') + '" id="m' + c.i + '" data-car="' + c.i + '" style="--cc:' + COLS[c.col].hex + '"><span class="por">' + face(c.drv, COLS[c.col].hex) + '</span><b class="who">' + esc(nameOf(c.i)) + '</b><span class="mini"><span class="knob"></span>' + (c.legend ? '' : '<span class="tw"></span>') + '</span><i class="rk"></i><span class="places"></span></button>'); });
     $('#riv0').innerHTML = h[0].join(''); $('#riv1').innerHTML = h[1].join(''); $('#game').classList.toggle('solo', !R.length);
@@ -221,9 +236,9 @@ function follow(i) {   /* phone: the camera may not run ahead of my moving car *
 }
 /* the car drives along the road, one even move */
 function drive(i, to, ms) {
-  var v = UI.vis[i], from = v.p, l0 = v.lane || 0, l1 = laneFor(i, to), D = Math.abs(to - from); if (noAnim() || !D) { v.p = to; v.lane = l1; placeCar(i); return Promise.resolve(); }
+  var v = UI.vis[i], from = v.p, l0 = v.lane || 0, l1 = laneFor(i, to), D = Math.abs(to - from); if (noAnim() || !D) { v.p = to; v.lane = l1; placeCar(i); ranks(); return Promise.resolve(); }
   v.dest = to; v.destLane = l1; return new Promise(function (res) { var x = 0, t = performance.now(), tick = 0; (function f() {
     var n = performance.now(), p0 = v.p, dt = n - t; x = Math.min(1, x + dt / (ms * paceK())); t = n; var e = x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x); v.p = from + (to - from) * e; v.lane = l0 + (l1 - l0) * Math.min(1, e * 1.5); if (dt > 0) v.spd = (v.p - p0) / dt;   /* spaces per ms: leaning, dust and exhaust follow it */
     if (Math.floor(e * D) > tick) { tick = Math.floor(e * D); if (i === UI.seat) sfx('tick'); }
-    if (x >= 1) { v.p = to; v.lane = l1; v.spd = 0; delete v.dest; } placeCar(i, x < 1); if (i === UI.seat) follow(i); if (x < 1) requestAnimationFrame(f); else res(); })(); });
+    if (x >= 1) { v.p = to; v.lane = l1; v.spd = 0; delete v.dest; } placeCar(i, x < 1); ranks(); if (i === UI.seat) follow(i); if (x < 1) requestAnimationFrame(f); else res(); })(); });
 }

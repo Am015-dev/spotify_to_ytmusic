@@ -20,7 +20,7 @@ function visSync(i) { var c = G.cars[i], v = UI.vis[i]; v.eng = c.eng; v.gear = 
 function startGame(o) {
   var s = o || UI.set; UI.stage = (o && o.stage) || null; UI.season = (o && o.season) || null; if (!(o && o.cmp)) UI.cmpDef = null;
   if (s.upg) s = Object.assign({}, s, { full: true, garage: 'regular', n: s.hum + s.opp, humans: s.hum });   /* a journey race with garage cards */
-  G = UI.season ? seasonRace(UI.season, { diff: s.diff, legTop: s.legTop, seed: s.seed }) : s.full ? newGame(Object.assign({}, s, { seed: s.seed != null ? s.seed : UI.seedArg })) : newGame({ track: s.track, laps: s.laps || undefined, n: s.hum + s.opp, humans: s.hum, diff: s.diff, seed: o && o.seed != null ? o.seed : UI.seedArg, climit: s.climit, lowheat: s.lowheat, cmp: s.cmp, sup: s.sup !== false });
+  G = UI.season ? seasonRace(UI.season, { diff: s.diff, legTop: s.legTop, seed: s.seed }) : s.full ? newGame(Object.assign({}, s, { seed: s.seed != null ? s.seed : UI.seedArg })) : newGame({ track: s.track, laps: s.laps || undefined, n: s.hum + s.opp, humans: s.hum, diff: s.diff, seed: o && o.seed != null ? o.seed : UI.seedArg, climit: s.climit, lowheat: s.lowheat, cmp: s.cmp, rival: s.rival, sup: s.sup !== false });
   if (s.hum === 1) { G.cars[0].name = 'You'; G.cars[0].drv = ''; }
   if (UI.stage && UI.stage.setup) UI.stage.setup(G);
   window.G = G; UI.seat = 0; UI.sel = []; UI.busy = false; UI.asking = false; UI.act = -1; UI.whole = false; UI.rtok = (UI.rtok || 0) + 1; UI.rtok0 = UI.rtok; UI.last = null; UI.line = '';
@@ -32,9 +32,9 @@ function startGame(o) {
 function freshVis() { UI.vis = G.cars.map(function (c) { return { p: c.pos, lane: 0, cards: [] }; }); G.cars.forEach(function (c) { visSync(c.i); }); G.cars.slice().sort(function (a, b) { return a.tie - b.tie; }).forEach(function (c) { UI.vis[c.i].lane = 0; }); lanes(); }
 function lanes() { G.cars.forEach(function (c) { UI.vis[c.i].lane = c.spot || 0; }); }
 function where() {
-  if (!G) return; var c = G.cars[UI.seat], rk = rankList(G).indexOf(c.i) + 1;
+  if (!G) return; var c = G.cars[UI.seat], rk = seenRank().indexOf(c.i) + 1;
   var wb = $('#wxB'); wb.hidden = !G.full; if (G.full) wb.textContent = G.weather ? WEATHERS[G.weather].name : 'This race';
-  $('#where').innerHTML = UI.stage ? '<b>First game</b> ' + UI.stage.n + ' of 4' : '<b>' + (G.hot ? esc(nameOf(c.i)) : 'You') + ' ' + ord(rk) + '</b> of ' + G.cars.length + (G.laps > 1 ? ', lap ' + Math.max(1, Math.min(G.laps, Math.floor(c.pos / T(G).N) + 1)) + ' of ' + G.laps : '');
+  $('#where').innerHTML = UI.stage ? '<b>First game</b> ' + UI.stage.n + ' of 4' : '<b>' + (G.hot ? esc(nameOf(c.i)) : 'You') + ' ' + ord(rk) + '</b> of ' + G.cars.length + (G.laps > 1 ? ', lap ' + Math.max(1, Math.min(G.laps, Math.floor(Math.round(UI.vis[c.i].p) / T(G).N) + 1)) + ' of ' + G.laps : '');
 }
 function gapLine() {   /* where I am and why it matters, in one short line */
   var rk = rankList(G).filter(function (i) { return !gone(G, G.cars[i]); }), me = G.cars[UI.seat], k = rk.indexOf(me.i), all = rankList(G).indexOf(me.i) + 1; if (rk.length < 2) return '';
@@ -48,7 +48,7 @@ function planFor(ci) {
   if (ci == null) return startRound();
   commitRivals(G);   /* rivals fix their gear and cards now, face down, before they could see mine */
   G.cars.forEach(function (c) { var v = UI.vis[c.i]; v.ready = !c.human && !c.legend && !!c.plan && !UI.stage; });
-  UI.seat = ci; UI.sel = []; UI.gear = G.cars[ci].gear; UI.busy = false; UI.act = -1; UI.hint = null; UI.touched = 0; visSync(ci); ringCar(ci); UI.vis.forEach(function (v) { v.mood = ''; }); ghost(null); setTags([]); drawRivals();
+  UI.seat = ci; UI.sel = []; UI.places = UI.lost = null; UI.gear = G.cars[ci].gear; UI.busy = false; UI.act = -1; UI.hint = null; UI.touched = 0; visSync(ci); ringCar(ci); UI.vis.forEach(function (v) { v.mood = ''; }); ghost(null); setTags([]); drawRivals();
   $('#game').classList.remove('moving'); if (UI.last && !UI.stage && !G.hot) sideB('Show again', replay); else $('#againB').hidden = true;
   if (G.hot) { say(''); $('#hand').innerHTML = ''; sheet('<h2>Pass to ' + esc(G.cars[ci].name) + '</h2><p>Only you may see this hand.</p><div class="col"><button class="btn go" id="rdy">Show my cards</button></div>', true); $('#rdy').onclick = function () { closeModal(); drawPlan(); lookAtMe(); }; return; }
   drawPlan(); lookAtMe(G.round === 1);
@@ -129,7 +129,7 @@ function dragCard(b, act) {   /* drag the card onto the mat, or tap it */
 function commit() {
   if (window.RRL && window.GXST && GXST.active()) RRL.n++;
   var c = G.cars[UI.seat], e = submitPlan(G, c.i, { gear: UI.gear, idx: UI.sel.slice(), boost: false }); if (e) { UI.note = 'Lay the cards your gear asks for.'; return drawPlan(); }
-  clearTimeout(UI.idle); sfx('go'); UI.vis[c.i].hand = c.hand.slice(); var nx = needPlans(G)[0]; if (nx != null) planFor(nx); else startRound();
+  clearTimeout(UI.idle); sfx('go'); UI.vis[c.i].hand = c.hand.slice(); UI.lost = UI.sel; var nx = needPlans(G)[0]; if (nx != null) planFor(nx); else startRound();
 }
 
 /* ================= the round ================= */

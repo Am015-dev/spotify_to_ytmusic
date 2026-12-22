@@ -19,7 +19,6 @@
   if (!window.EC_STORY_ALL) {
     var CA = window.CAMPAIGN;
     CA.chapters = CA.chapters.filter(function (c) { return c.act === 1; });
-    CA.acts = CA.acts.map(function (a) { return a.act === 1 ? Object.assign({}, a, { blurb: a.blurb + ' More chapters are coming soon.' }) : a; });
   }
   // story text comes from src/story.js (EC_STORY): chapter intros and win outros replace campaign.json's lines; loss outros and boss lines are added here
   var ST = (window.EC_STORY || {}).chapters || {}, L = function (a) { return (a || []).map(function (x) { return { who: x[0], text: x[1] }; }); };
