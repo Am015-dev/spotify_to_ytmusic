@@ -78,9 +78,8 @@ function renderMenu() {
 }
 // ---------- start screens: painted title -> setup (dive, crew) / online ----------
 const SEAT_ORDER = [0, 1, 2, 3];
-// the first real dive (R5): dive 1 is the guided dive (one job, over in two tricks), so a new logbook starts on dive 3, a full dive with several jobs.
-// Dives 1 and 2 stay one tap away in the logbook grid.
-function startDive() { const p = Prog.load(); return p.cur <= 1 && !p.done[1] && !p.done[2] ? 3 : Math.min(32, p.cur || 1); }
+// a new logbook opens on dive 1, like the printed one
+function startDive() { return Math.min(32, Prog.load().cur || 1); }
 function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { mission: startDive(), lv: DEF.lv.slice(), seats: DEF.seats.slice() }); if (!Array.isArray(o.seats)) o.seats = chefsFor(o.np || 4, o).slice(1); if (!o.lv) o.lv = DEF.lv.slice(); o.np = o.seats.length + 1; return o; }
 function setNp(n) { const o = optObj(), want = Math.max(1, Math.min(4, n - 1)); const st = o.seats.slice(); while (st.length > want) st.pop(); for (const c of SEAT_ORDER) { if (st.length >= want) break; if (st.indexOf(c) < 0) st.push(c); } o.seats = st; o.np = st.length + 1; }
 function toggleChef(c) { const o = optObj(), st = o.seats.slice(), i = st.indexOf(c); if (i >= 0) { if (st.length > 1) st.splice(i, 1); else { toast('You need at least one other diver.'); return; } } else if (st.length < 4) st.push(c); o.seats = st; o.np = st.length + 1; }

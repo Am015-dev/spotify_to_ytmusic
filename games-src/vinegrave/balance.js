@@ -9,7 +9,7 @@ function mover(kind) {
   return G => VAI.choose(G, 'normal', kind);
 }
 function game(kind, g, W) {
-  const me = g % 2, G = VG.newGame({ np: 2, seed: 9000 + g, seats: [{ name: 'A', style: 'mixed' }, { name: 'B', style: 'mixed' }] }), a = mover(kind), b = mover('normal'); let n = 0;
+  const me = g % 2, G = VG.newGame({ np: 2, side: +process.env.SIDE || 1, seed: 9000 + g, seats: [{ name: 'A', style: 'mixed' }, { name: 'B', style: 'mixed' }] }), a = mover(kind), b = mover('normal'); let n = 0;
   while (G.phase === 'play' && n++ < 900) { const s = VG.actor(G); let m = (s === me ? a : b)(G); if (!VG.apply(G, m).ok) throw new Error('illegal ' + JSON.stringify(m)); }
   const S = VG.score(G, me), R = VG.score(G, 1 - me), p = G.p[me]; return { win: G.winner === me ? 1 : G.winner === -1 ? .5 : 0, S, opp: R.total, glass: p.glass, note: p.note, guards: p.guards.length, found: p.found, helpers: p.helpers.length, bought: p.deck.concat(p.play, p.hand).filter(i => V.CARDS[i].cost).length, turns: G.turns / 2, over: G.phase };
 }

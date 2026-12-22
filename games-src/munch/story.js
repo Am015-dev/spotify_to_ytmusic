@@ -32,7 +32,7 @@ function storyRec(act,seat){if(PB.rec||PB.sim||PB.skip||!p2Anim()||!G||G.mode===
       fr=p2Cut(fr,own);if(fr.length){fr[fr.length-1].fx=1e18;PB.gid=G.gid;PB.q.push(...fr);UI.busy=1}}}
   return r}
 // ---- a rival's turn: up to three key events play by themselves, the rest is only counted, then ONE summary waits (f.w) ----
-const P2KEY=/ finds .+\(level \d+\)\.$| goes looking for trouble | is hit by a curse| defeats | sees off | gets away| caught!$|^💀|^New dungeon: | tames /;
+const P2KEY=/ finds .+\(level \d+\)\.$| goes looking for trouble | is hit by a curse| defeats | sees off | gets away| caught!$|^💀|^New dungeon: | tames | agrees: | says no and keeps /;
 const P2HURT=/ curses | backstabs | steals | borrows | now has to fight| tougher with | for the monsters\./,P2LOSS=/ loses | is left without | becomes | is now | drops to | trampled|^💀/;
 const p2Named=(t,i)=>i>=0&&new RegExp(`(^|[^\\w])${G.pl[i].nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?!\\w)`).test(t);
 // did this line do something to the player? (a rival's card on them, or what they lost by it)

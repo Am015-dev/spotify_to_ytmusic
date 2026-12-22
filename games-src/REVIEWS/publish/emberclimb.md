@@ -1,0 +1,10 @@
+READY
+Played to the end by real taps (a planning bot chose most moves, taps carried them out, I looked at the pictures of each new kind of screen): Play on the real rules, phone, one hero: beat the bosses of acts 1 and 2, fell in act 3 (458 taps); Play on Easy, laptop: fell at the act 2 boss (451 taps); story chapter 1, phone: won, chapter 2 opens. Lessons 1 to 4 by hand on the phone, all 10 by the lesson test at 402x874 and 1366x768. Two heroes at both sizes, not to the end.
+"Damage without a reason": every hit already names its reason, but any lesson switched all movement off for the rest of the visit, so foes hit unseen. Fixed.
+"A computer game, not a table": health cubes, mats, one die and the map board were in; now every card on every screen looks like the card in the hand, and two heroes on the phone see their foes' pictures (they were bare strips).
+Act 1: 25 to 50 % was a bot that takes cards by rarity. One that builds its deck on purpose beats act 1 in 75 % (warrior), 50 % (rogue), 83 % (automaton) of 12 games each on the real rules; the monk 0 of 8. Random play 0 of 320. No rule changed.
+Also fixed: Next was cut off in How to play; story chapter 1 could not be won, so the story stopped there; the speed menu did nothing; "Quick game" is now Play (3.5c); Lightning asks for its target; a crash with Shivs; Curse names unreadable; tiny cards at the laptop campfire and shop; Lessons button lay over the result.
+Left: no bot has won all three acts on the real rules; the monk is the hardest to start with; story is 3 chapters on the old chapter map; the title painting is shared with another game on the shelf; 350 card pictures are borrowed.
+Left: cards left in the hand move when one is played (the other worker's task); hand-still.js reports "no turn of mine was reached" here, so that is not measured.
+prepush-gate: GATE PASS emberclimb (total 0).
+build-all (without --deploy): PASS emberclimb, 1/1 PASS. That run contains neither the phone-check nor the picture check: both NOT run. Title, setup and card screens changed, so expect the picture check to ask for the owner.
