@@ -1,4 +1,4 @@
-// ui3: title, setup, rules drawer, patch pictures, menu, result screen
+// ui3: title, setup, patch pictures, menu, result screen (rules: rules.js)
 function logoHtml() { var cols = ['#c0527a', '#e0a82e', '#2a8a80', '#4a86b8', '#c8553d', '#6b8e4e', '#8a5ba6', '#d98a3d', '#3f6fa0', '#b0486a']; var s = ''; for (var i = 0; i < 10; i++) s += '<i style="background:' + cols[(i * 3) % 10] + '"></i>'; return '<div class="qlogo">' + s + '</div>'; }
 function firstTime() { try { return !localStorage.getItem('sw_seen'); } catch (e) { return true; } }
 // two looks, the owner keeps both (22 Dec): the choice loads the page again, a running quick game is saved and waits under Continue
@@ -50,18 +50,6 @@ function buildPatchList() {
   (live ? G.ring.map(function (_, k) { return PATCHES[G.ring[(G.start + k) % L]]; }) : PATCHES).forEach(function (p) { var b = h('button', { type: 'button', 'aria-label': p.name }, patchShape(p.id, '', 9), h('div.meta', { style: 'display:flex;gap:6px;font-weight:700;font-size:14px', html: facts(p) })); b.onclick = function () { showPatch(p.id); }; g.appendChild(b); });
   var w = h('div', h('p.sub', { style: 'font-size:.9rem' }, live ? 'Patches in sale order: the first 3 are for sale now, the rest come up as the spool moves. Tap one to see it large.' : 'All 33 patches, in every game. Tap one to see it large. Icons: cost in buttons, time, buttons it earns at each button spot.'), g); GX.drawer('patchd', 'All patches', w, true); var dr = $('#patchd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(w); if (FAB) FAB.circle();
 }
-function rulesHtml() {
-  return '<div class="rules"><h3>How a turn works</h3><ol class="howturn"><li>The player further back on the track takes the turn.</li><li>Tap a glowing patch, drag it onto your quilt, tap Sew it on.</li><li>You pay its buttons and your token moves its time.</li><li>Or tap Advance: jump past your rival, +1 button per space.</li><li>At the end: buttons minus 2 per empty square. Most wins.</li></ol><h3>The goal</h3><p>Finish with the most points. Points are your buttons, plus 7 if you complete a 7×7 square on your quilt, minus 2 for every empty square.</p>' +
-    '<h3>On your turn, choose one</h3><ul><li><b>Sew a patch.</b> Look at the three patches just past the neutral marker. Pay the button cost, place it on your quilt (turn and flip it freely, no overlaps), then move your time token forward by its time cost.</li><li><b>Advance.</b> Move your time token to the space right in front of your opponent’s and take 1 button for every space you moved.</li></ul>' +
-    '<h3>Who goes next?</h3><p>The token further back on the track plays. If both are on the same space, the one on top (who arrived last) plays. So a slow, big patch can give your opponent several turns in a row.</p>' +
-    '<h3>Gold spots (income)</h3><p>When your token passes a gold button spot, you earn one button for every button printed on the patches on your quilt. Cheap patches with buttons on them early are an engine.</p>' +
-    '<h3>Leather patches</h3><p>Five brown spaces on the track each hold a free 1×1 leather patch. The first player to pass one sews it on immediately, anywhere empty.</p>' +
-    '<h3>The 7×7 bonus</h3><p>The first player to fill a full 7×7 block of squares earns 7 bonus points.</p>' +
-    '<h3>The end</h3><p>The game ends when both tokens reach the last space. Highest score wins; on a tie, whoever reached the end first.</p>' +
-    '<h3>Good to know</h3><ul><li>Seat 1 (you, in Story and the tutorial) starts; in Play the first player is random.</li><li>A free leather patch is skipped if your quilt has no empty square left.</li></ul><h3>What is ours</h3><p>Everything of the box is in: 33 patches, 5 leather patches, the 7×7 bonus. Shapes, costs, times and buttons follow public lists of the real patches. Names, pictures and story are ours.</p>' +
-    '<h3>Tips</h3><ul><li>Gaps of 1 or 2 squares are hard to fill later: keep the edges tidy.</li><li>Time is your real currency. A cheap patch that takes little time is often better than a big one.</li><li>Advance when you are short of buttons, or to get the next turn.</li></ul></div>';
-}
-function buildRules() { var w = h('div', { html: rulesHtml() }); var rb = h('button.btn.alt', { type: 'button', style: 'margin-top:8px' }, 'Replay the tutorial'); rb.onclick = function () { GX.close(); tutStart(); }; w.appendChild(rb); GX.drawer('rulesd', 'How to play', w); var dr = $('#rulesd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(w); }
 function buildMenu() {
   var btn = function (txt, f, cls) { var b = h('button.btn.alt.sm' + (cls || ''), { type: 'button' }, txt); b.onclick = f; return b; };
   GX.settings({ id: 'setd', title: 'Menu',
