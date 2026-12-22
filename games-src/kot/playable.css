@@ -45,13 +45,13 @@ html.ph .pchip em,html.ph-p header.gx-bar .pchip span em{font-size:14px}
 
 .pchip{cursor:pointer;font-family:Nunito,sans-serif;-webkit-tap-highlight-color:transparent}
 /* title: the tutorial offer is a secondary button, Play now is the one big primary */
-.menu .gxt-menu.tutmini,.dlg .gxt-menu,.dlg [data-gxt-open]{font-size:16px}
+.dlg .gxt-menu,.dlg [data-gxt-open]{font-size:16px}
 .dlg .gxt-menu.gxt-first{font-size:16px}
 /* contrast: the big orange button carries white text, so the orange is darker (>= 4.5:1) */
 .dlg .btn.primary.big,.dlg [data-start="solo"]{background-color:#a82f05}
 .dlg .btn.primary.big small,.dlg [data-start="solo"] small{color:#fff}
 /* desktop: shared kit text is 16px or more */
-@media (min-width:1024px){.gxc-lab,.gxh-tt,.gxh-tx,.gxc-act b,.gxc-act small,.gx-ibtn,.dlg .small,details.custom summary span,.acts .btn small{font-size:16px}}
+@media (min-width:1024px){.gxc-lab,.gxh-tt,.gxh-tx,.gxc-act b,.gxc-act small,.gx-ibtn,.dlg .small,.acts .btn small{font-size:16px}}
 /* audit round 2: title button texts >= 14px with a dark backing, desktop kit text 16px, desktop SVG board text 16px */
 html .dlg .acts .btn span,html .dlg .acts .btn small{font-size:14px}
 html.sk .dlg .acts .btn.primary span,html.sk .dlg .acts .btn.primary small{background:rgba(70,20,0,.72);border-radius:6px;padding:1px 6px;display:inline-block}
@@ -142,9 +142,9 @@ html.pp-hints header.gx-bar #bulbbtn{box-shadow:0 0 0 3px #ffd23f,0 0 16px 4px r
 #ppcoach ul.ppaim li::before{content:'';position:absolute;left:3px;top:.42em;width:8px;height:8px;border-radius:50%;background:#e8762b;box-shadow:0 0 0 2px #1a1320}
 
 /* R3: top bar keeps 4 icons (hint, log, rules, menu); Monsters, Cards, panel pin and Lessons live in the Menu. Lessons pill only on the title card. */
-header.gx-bar [data-gx="dr-mons"],header.gx-bar [data-gx="dr-market"],header.gx-bar [data-gx="dock"],header.gx-bar .gxst-q{display:none!important}
+header.gx-bar [data-gx="dr-mons"],header.gx-bar [data-gx="dock"],header.gx-bar .gxst-q{display:none!important}
 html .gxst-q.gxst-qfix{display:none!important}
-html.ph .ccs-pcrow,html.ph #menuwrap .mrow:not([data-bfm])[data-gx="dr-mine"],html.ph #menuwrap .mrow:not([data-bfm])[data-gx="dr-mons"]{display:none!important}
+
 /* R3: 16px floor on wide screens (UI-BAR 1) */
 @media (min-width:1024px){
   #tags .tag em,#tags .tag i,#tags .tag b,#tags .tag span,#hud,#hud b,.ptile.bcard b,.ptile.bcard small,#pppop li,#pppop p,#pppop .chip,
@@ -162,7 +162,6 @@ html:not(.ph) .gx-dock.choosing #dicewrap,html:not(.ph) .gx-dock.choosing #previ
 html:not(.ph) body:not(.three) #ob #dicewrap{width:auto}
 /* R3: 2D board on desktop: the map stops above the shop row, so the monster cards are never under the shop cards */
 @media (min-width:900px){html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - 190px)}}
-@media (min-width:1024px){.gx-drawer .small,.gx-drawer .muted,.gx-drawer small,.gx-drawer p,.gx-drawer li,.gx-drawer .mc,.gx-drawer .st2{font-size:max(16px,1em)!important}}
 @media (min-width:1600px){html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - 270px)}}
 header.gx-bar #bulbbtn svg{width:22px;height:22px}
 @media (min-width:700px){header.gx-bar .gx-ibtn svg,header.gx-bar #bulbbtn svg{width:16px;height:16px}}

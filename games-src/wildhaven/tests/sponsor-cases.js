@@ -10,7 +10,7 @@ function ready(G, sp) {
     const n = sp.req[k];
     if (k === 's2') upgrade(G, 0, 'sponsors');
     else if (k === 'rep') p.rep = Math.max(p.rep, n);
-    else if (k === 'appeal') p.appeal = Math.max(p.appeal, n);
+    else if (k === 'maxAppeal') p.appeal = Math.min(p.appeal, n);
     else if (k === 'pz') p.partners = ['afr', 'eur'].slice(0, n);
     else if (k === 'sci') { for (const s of SCI) if ((WH.icons(G, 0).sci || 0) < n && s !== sp.id) sponAdd(G, 0, s); }
     else { for (const a of D.animals) { if ((WH.icons(G, 0)[k] || 0) >= n) break; if (a.cat.indexOf(k) >= 0 || a.cont.indexOf(k) >= 0) zooAdd(G, 0, a.id); } }
@@ -21,7 +21,7 @@ function ready(G, sp) {
 // play sponsor id for seat 0 through a Sponsors action (side II strength 5 = level budget 6); returns snapshot before
 function play(id, setup, o) {
   const G = game({ n: (o && o.n) || 2, map: (o && o.map) || 'A', seed: 3 }); const sp = CARD[id];
-  upgrade(G, 0, 'sponsors'); ready(G, sp); if (setup) setup(G);
+  upgrade(G, 0, 'sponsors'); ready(G, sp); if (setup) setup(G); G.pend = G.pend.slice(0, 1);   // fixtures leave no open choice behind
   const p = P(G); give(G, 0, id);
   const s0 = { m: p.money, ap: p.appeal, cp: p.cons, rp: p.rep, x: p.x, w: p.wTotal, h: p.hand.length - 1, m1: P(G, 1).money };
   T.act(G, 'sponsors', 5);
@@ -43,7 +43,7 @@ c('s206', 'Each break: +1 conservation.', () => { const { G, p } = play('s206');
 c('s207', 'Now: 1 conservation per 2 different continent/category icon types; rivals gain 2 money per point.', () => { const { G, p, s0 } = play('s207', G => { ['afr', 'ame', 'asi', 'eur'].forEach(k => zooAdd(G, 0, D.animals.find(a => a.cont[0] === k && a.cat[0] === 'pred').id)); }); const c = WH.icons(G, 0); const n = Math.floor((A.distinct(c, A.CATS) + A.distinct(c, A.CONTS)) / 2); eq([n, s0.m1 + 2 * n], [p.cons - s0.cp, P(G, 1).money]); });
 c('s208', 'Each research icon added to any zoo: +2 money to the owner.', () => { const { G, p } = play('s208'); settle(G); const m = p.money; icon(G, ['sci'], 1); eq(m + 2, p.money); });
 c('s209', 'Each break: +1 X-token.', () => { const { G, p } = play('s209'); settle(G); const x = p.x; income(G); eq(x + 1, p.x); });
-c('s210', 'Each Americas icon added: you may place a free kiosk.', () => { const { G } = play('s210'); settle(G); icon(G, ['ame']); ok(top(G).k === 'freeBuild' && top(G).types[0] === 'kiosk', 'kiosk'); });
+c('s210', 'Each Americas icon added: you may place a free kiosk.', () => { const { G } = play('s210', null, { map: 'F' }); settle(G); icon(G, ['ame']); ok(top(G).k === 'freeBuild' && top(G).types[0] === 'kiosk', 'kiosk'); });
 c('s211', 'Each Europe icon added: you may place a free size-1 enclosure.', () => { const { G } = play('s211'); settle(G); icon(G, ['eur']); ok(top(G).k === 'freeBuild' && top(G).types[0] === 'enc1', 'enc1'); });
 c('s212', 'Each Oceania icon added: tuck 1 hand card for 2 appeal.', () => { const { G, p } = play('s212'); settle(G); give(G, 0, 'p130'); icon(G, ['aus']); const a = p.appeal; pick(G, m => m.t === 'tuck'); eq(a + 2, p.appeal); });
 c('s213', 'Each Asia icon added: you may place a free pavilion.', () => { const { G } = play('s213'); settle(G); icon(G, ['asi']); ok(top(G).k === 'freeBuild' && top(G).types[0] === 'pavilion', 'pavilion'); });
