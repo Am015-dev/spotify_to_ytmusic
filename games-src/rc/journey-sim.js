@@ -17,7 +17,7 @@ function runOne(t){
     let steps=0;
     while(!X.G.over&&steps++<400){
       if(X.G.q){X.answer(X.aiChoose(X.G.q.title,X.G.q.opts,X.G.chars[X.G.q.who],X.G.q)||0);continue}
-      if(X.planOpen()){X.aiPlanBest();const e=X.startActions();if(e){err='plan: '+e;break}}
+      if(X.planOpen()){X.aiPlanBest();if(X.G.over)break;const e=X.startActions();if(e){err='plan: '+e;break}}
     }
   }catch(e){err=e.message}
   const G=X&&X.G;
