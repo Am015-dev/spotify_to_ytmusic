@@ -246,8 +246,8 @@ Things and rules: how many are in with the published number and function. A box 
 | wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | Waymarks (the big box) | 0 of 11 | 0 of 31 | 0 | 0 | 42 | 0 | not started |
 | wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
-| nebula-aces | The base game | 11 of 14 | 32 of 46 | 14 | 1 | 0 | 2 | incomplete |
-| nebula-aces | Wave 1 | 0 of 13 | 0 of 3 | 15 | 0 | 0 | 1 | incomplete |
+| nebula-aces | The base game | 12 of 14 | 36 of 46 | 9 | 1 | 0 | 2 | incomplete |
+| nebula-aces | Wave 1 | 0 of 13 | 1 of 3 | 14 | 0 | 0 | 1 | incomplete |
 | nebula-aces | Wave 2 | 0 of 16 | 0 of 7 | 22 | 0 | 0 | 1 | incomplete |
 | nebula-aces | Wave 3 | 0 of 18 | 0 of 3 | 20 | 0 | 0 | 1 | incomplete |
 | nebula-aces | Armada aces pack | 0 of 7 | 0 of 1 | 0 | 0 | 7 | 1 | not started |
