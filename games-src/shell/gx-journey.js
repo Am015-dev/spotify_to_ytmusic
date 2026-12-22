@@ -191,6 +191,7 @@
         '<p class="gxj-line">' + esc(r.won ? c.stop.after : (c.boss || c.setup.n < 3 ? c.opponent.name + ' keeps' : 'The rivals keep') + ' the road closed for now.') + '</p><dl>' + (r.won ? '' : '<dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd>') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + (r.won && more.length ? '<dt>Next time</dt><dd>' + esc(cap(more.join(', '))) + '.</dd>' : '') + '</dl>';
       var b = r.won ? [btn('gxj-go', last ? 'See the map' : 'On to stop ' + n, pick(last ? 'map' : 'next'))] : [btn('gxj-go', 'Try again', pick('retry'))];
       if (!r.won && r.losses >= 2) b.push(btn('gxj-sec', 'Easier game', pick('easier')));
+      if (!r.won && r.losses >= 2 && J().goOn && !last) b.push(btn('gxj-sec', 'Go on', pick('skip')));   // opt-in: the road goes on, this stop earns nothing
       if (!last || !r.won) b.push(btn('gxj-sec', 'Map', pick('map')));
       sheet(r.won ? 'Stop done' : 'Stop lost', h, b);
     });

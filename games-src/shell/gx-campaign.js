@@ -391,7 +391,7 @@
     var stars = over.stars != null ? Math.min(over.stars, def.maxStars || 3) : countStars(G, def, won);
     var st = rec(def.id), first = won && !st.beaten;
     if (won && stars >= (st.stars || 0)) st.got = starFlags(G, def, won, stars);   // which lines the best run earned, not just how many
-    if (won) { st.beaten = true; st.stars = Math.max(st.stars || 0, stars); if (def.easy) st.easy = true; st.losses = 0; }
+    if (won) { st.beaten = true; st.stars = Math.max(st.stars || 0, stars); if (def.easy) st.easy = true; st.losses = 0; delete st.skipped; }
     else st.losses = (st.losses || 0) + 1;
     var unl = first ? (byId(def.id).unlock || []) : [];
     unl.forEach(function (u) { var k = u.type + ':' + (u.id || u.text); if (P.unlocked.indexOf(k) < 0) P.unlocked.push(k); });
@@ -410,6 +410,7 @@
     save(); CUR = null;
     var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first, got: starFlags(G, def, won, stars) };
     if (journey()) return root.GXJ.result(res).then(function (pick) {
+      if (pick === 'skip') { st.beaten = true; st.skipped = true; save(); pick = 'next'; }
       if (pick === 'retry' || pick === 'easier') root.GXJ.play(def.id, { easy: pick === 'easier' });
       else { GXC.open(); if (pick === 'next' && nxt) root.GXJ.card(nxt); }
       return res;

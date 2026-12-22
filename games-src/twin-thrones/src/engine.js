@@ -10,6 +10,10 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
   function other(p) { return 1 - p; }
   function C(id) { return D.BYID[id]; }
 
+  // o.rule: an own rule of a journey stop, the same for both players (JOURNEY.md). coins N | open | dark | sell +N | loot [a, b] | cap N | law | noSudden | swap | stairs | deal
+  function rule(G) { return G.rule || {}; }
+  function cap(G) { return rule(G).cap || 7; }   // how many wonders fit in the game
+
   function newGame(o) {
     o = o || {};
     var G = { rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) | 0, age: 0, turn: 0, phase: 'draft', over: false, winner: null, reason: '', pend: [], ev: [], log: [], again: false, lastTaker: 0,
@@ -23,6 +27,14 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     var a3 = shuffle(G, D.CARDS.filter(function (c) { return c.age === 3 && c.col !== 'purple'; }).map(function (c) { return c.id; })).slice(0, 17);
     var gl = shuffle(G, D.CARDS.filter(function (c) { return c.col === 'purple'; }).map(function (c) { return c.id; })).slice(0, 3);
     G.decks[3] = shuffle(G, a3.concat(gl));
+    if (o.rule) {
+      var R = G.rule = clone(o.rule), Y = D.LAYOUT, L = G.tokensUp, B = G.tokensBox;
+      if (R.coins != null) G.players.forEach(function (P) { P.coins = R.coins; });
+      if (R.swap) G.layout = { 1: Y[2], 2: Y[1], 3: Y[3] };
+      if (R.stairs) G.layout = { 1: Y[3], 2: Y[3], 3: Y[3] };
+      if (R.law && L.indexOf('t-law') < 0) { B[B.indexOf('t-law')] = L[4]; L[4] = 't-law'; }
+      if (R.deal) o.wonders = [wl.slice(0, 4), wl.slice(4, 8)];
+    }
     G.firstSeat = o.first != null ? o.first : rnd(G) < 0.5 ? 0 : 1; // random first player: picks the first wonder and opens Age I (W492)
     if (o.wonders) {   // the first game: both cities get four fixed wonders instead of the draft; everything else is the normal set-up
       G.players.forEach(function (P, p) { P.wonders = o.wonders[p].map(function (id) { return { id: id, card: null }; }); });
@@ -91,7 +103,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     return { ok: f.coins <= G.players[p].coins, chain: false, coins: f.coins, trade: f.trade };
   }
   function wonderInfo(G, p, w) { var f = payFor(G, p, C(w).cost, 'wonder'); return { ok: f.coins <= G.players[p].coins, coins: f.coins, trade: f.trade }; }
-  function discardGain(G, p) { return 2 + count(G, p, 'yellow'); }
+  function discardGain(G, p) { return 2 + (rule(G).sell || 0) + count(G, p, 'yellow'); }
 
   // ---- pyramid
   function covered(G, cell) {
@@ -101,6 +113,8 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
   function startAge(G, a) {
     G.age = a; G.pyr = []; var ids = G.decks[a].slice(), n = 0;
     (G.layout || D.LAYOUT)[a].forEach(function (row, r) { row.xs.forEach(function (x) { G.pyr.push({ i: n, r: r, x: x, id: ids[n], up: row.up ? 1 : 0, taken: 0 }); n++; }); });
+    if (rule(G).open) G.pyr.forEach(function (c) { c.up = 1; });
+    if (rule(G).dark) G.pyr.forEach(function (c) { c.up = covered(G, c) ? 0 : 1; });
     G.ev.push({ t: 'age', age: a });
   }
   // ---- effects
@@ -108,10 +122,11 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     G.ev.push({ t: 'mil', p: p, n: n });
     G.mil = Math.max(-9, Math.min(9, G.mil + (p === 0 ? n : -n)));
     var d = p === 0 ? G.mil : -G.mil;
-    [[3, 2], [6, 5]].forEach(function (z, i) {
+    var lt = rule(G).loot || [2, 5];
+    [[3, lt[0]], [6, lt[1]]].forEach(function (z, i) {
       if (d >= z[0] && !G.loot[p][i]) { G.loot[p][i] = 1; var o = other(p), lost = Math.min(z[1], G.players[o].coins); G.players[o].coins -= lost; G.ev.push({ t: 'loot', p: o, n: lost }); }
     });
-    if (d >= 9) win(G, p, 'military');
+    if (d >= 9 && !rule(G).noSudden) win(G, p, 'military');
   }
   function win(G, p, why) { if (G.over) return; G.over = true; G.winner = p; G.reason = why; G.ev.push({ t: 'end', winner: p, reason: why }); }
   function addCoins(G, p, n) { G.players[p].coins = Math.max(0, G.players[p].coins + n); }
@@ -120,7 +135,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     if (sym && m[sym] === 2 && P.pairs.indexOf(sym) < 0 && sym !== 'law') {
       P.pairs.push(sym); if (G.tokensUp.length) G.pend.push({ type: 'token', pl: p, from: 'up' });
     }
-    if (Object.keys(m).length >= 6) win(G, p, 'science');
+    if (Object.keys(m).length >= 6 && !rule(G).noSudden) win(G, p, 'science');
   }
   function gainCard(G, p, c, chain) {
     G.players[p].cards.push(c.id);
@@ -191,7 +206,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
       if (cell.id == null) return; var c = C(cell.id);
       if (buildInfo(G, p, c).ok) M.push({ t: 'build', i: cell.i });
       M.push({ t: 'discard', i: cell.i });
-      if (G.built < 7) P.wonders.forEach(function (w) { if (!w.card && wonderInfo(G, p, w.id).ok) M.push({ t: 'wonder', i: cell.i, w: w.id }); });
+      if (G.built < cap(G)) P.wonders.forEach(function (w) { if (!w.card && wonderInfo(G, p, w.id).ok) M.push({ t: 'wonder', i: cell.i, w: w.id }); });
     });
     return M;
   }
@@ -232,7 +247,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
       addCoins(G, p, -bi.coins); if (bi.trade && hasTok(G, other(p), 't-economy')) addCoins(G, other(p), bi.trade);
       G.ev.push({ t: 'build', p: p, id: c.id, i: m.i, paid: bi.coins, chain: bi.chain }); takeCell(G, m.i); gainCard(G, p, c, bi.chain);
     } else if (m.t === 'wonder') {
-      var wi = wonderInfo(G, p, m.w); if (!wi.ok || G.built >= 7) throw new Error('cannot wonder');
+      var wi = wonderInfo(G, p, m.w); if (!wi.ok || G.built >= cap(G)) throw new Error('cannot wonder');
       var w = P.wonders.filter(function (x) { return x.id === m.w; })[0]; if (!w || w.card) throw new Error('bad wonder');
       addCoins(G, p, -wi.coins); if (wi.trade && hasTok(G, other(p), 't-economy')) addCoins(G, other(p), wi.trade);
       w.card = c.id; G.built++; takeCell(G, m.i); G.ev.push({ t: 'wonder', p: p, w: m.w, id: c.id, i: m.i, paid: wi.coins });
@@ -244,7 +259,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
       if (d.destroy && !G.over) { var lst = G.players[other(p)].cards.filter(function (id) { return C(id).col === d.destroy; }); if (lst.length) G.pend.push({ type: 'destroy', pl: p, list: lst }); }
       if (d.revive && G.discard.length && !G.over) G.pend.push({ type: 'revive', pl: p });
       if (d.library && !G.over && G.tokensBox.length) { var lib = shuffle(G, G.tokensBox).slice(0, 3); G.pend.push({ type: 'token', pl: p, from: 'lib', list: lib }); }
-      if (G.built >= 7) { G.ev.push({ t: 'wondersClosed' }); }
+      if (G.built >= cap(G)) { G.ev.push({ t: 'wondersClosed' }); }
     } else throw new Error('bad move ' + m.t);
     endMove(G, again); return G;
   }
@@ -258,11 +273,11 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     G.discard.forEach(function (id) { see(id, 'disc'); }); G.pyr.forEach(function (c) { if (c.taken && c.id != null) { } });
     var tk = {}; G.players.forEach(function (P) { P.tokens.forEach(function (t) { if (tk[t]) e.push('dup token ' + t); tk[t] = 1; }); });
     G.tokensUp.forEach(function (t) { if (tk[t]) e.push('token both'); });
-    if (Math.abs(G.mil) > 9) e.push('mil range'); if (G.built > 7) e.push('wonders>7');
+    if (Math.abs(G.mil) > 9) e.push('mil range'); if (G.built > cap(G)) e.push('wonders>7');
     if (G.phase === 'play' && !G.over && !G.pend.length && sideToAct(G) != null && !validMoves(G).length) e.push('stuck');
     return e;
   }
   TT.E = { newGame: newGame, clone: clone, sideToAct: sideToAct, validMoves: validMoves, apply: apply, performMove: function (G, m) { return apply(G, m); }, mask: mask, score: score, buildInfo: buildInfo, wonderInfo: wonderInfo, discardGain: discardGain, available: available, covered: covered,
-    count: count, fixedProd: fixedProd, choiceProd: choiceProd, sciCounts: sciCounts, ownsSym: ownsSym, hasTok: hasTok, builtWonders: builtWonders, checkInvariants: checkInvariants, other: other, C: C, milVP: milVP, guildCount: guildCount, unitPrice: unitPrice, payFor: payFor, rnd: rnd };
+    count: count, fixedProd: fixedProd, choiceProd: choiceProd, sciCounts: sciCounts, ownsSym: ownsSym, hasTok: hasTok, builtWonders: builtWonders, checkInvariants: checkInvariants, other: other, C: C, milVP: milVP, guildCount: guildCount, cap: cap, unitPrice: unitPrice, payFor: payFor, rnd: rnd };
   if (typeof module !== 'undefined') module.exports = TT.E;
 })();
