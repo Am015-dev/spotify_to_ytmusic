@@ -1,11 +1,11 @@
 // Plays the full game with real taps on what is lit, writes every step (picture + words) to outdir. After build.py:
-// node tools/table-play.js WxH outdir maxTurn seed [D|G]   (WAR=gold|long, LV=normal, LIM=seconds, SHOTS=n, CK=clock). Exit 1 on a page error or a dead end; log.txt marks text that is too small (TINY) or sticks out (OVER).
+// node tools/table-play.js WxH outdir maxTurn seed [D|G]   (WAR=gold|long|first, LV=normal, LIM=seconds, SHOTS=n, CK=clock). Exit 1 on a page error or a dead end; log.txt marks text that is too small (TINY) or sticks out (OVER).
 const { chromium } = require('playwright'), fs=require('fs');
 (async()=>{const [z,out,mt,seed,side]=process.argv.slice(2);const [w,h]=z.split('x').map(Number);fs.mkdirSync(out,{recursive:true});
 const b=await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium')?{executablePath:'/opt/pw-browsers/chromium'}:{});const c=await b.newContext(w<700?{viewport:{width:w,height:h},isMobile:true,hasTouch:true}:{viewport:{width:w,height:h}});const p=await c.newPage();
 let bad=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message,(e.stack||'').split('\n').slice(1,5).join('|'))});
 await p.goto('file://'+require('path').join(__dirname,'..','gloamwar.html')+'?dirclock='+(process.env.CK||6));await p.waitForTimeout(700);
-await p.evaluate(([s,sd,wr,lv])=>{localStorage.setItem('gw-first','4');startGame({side:sd||'D',level:lv,seed:+s,war:wr==='long'?null:wr})},[seed||5,side,process.env.WAR||'gold',process.env.LV||'normal']);
+await p.evaluate(([s,sd,wr,lv])=>{if(wr==='first'){const o=startGame;startGame=x=>{x.seed=+s;o(x)};FG.start();startGame=o;return}startGame({side:sd||'D',level:lv,seed:+s,war:wr==='long'?null:wr})},[seed||5,side,process.env.WAR||'gold',process.env.LV||'normal']);
 let taps=0,last='',n=0,t0=Date.now(),idle=0,rnd=+(seed||5)*7+1;const R=()=>(rnd=(rnd*1103515245+12345)&0x7fffffff)/0x7fffffff;
 const log=[];const QK=process.env.SHOTS==='0',T0=Date.now(),LIM=+(process.env.LIM||55)*1000;
 while(Date.now()-T0<LIM){

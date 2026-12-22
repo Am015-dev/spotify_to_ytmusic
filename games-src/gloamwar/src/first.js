@@ -21,8 +21,8 @@ FG.NOTES = [   // id, when it matters, the line (at most 12 words). The first th
 ];
 FG.note = function () {
   if (!FG.on() || T2.me() !== 'D' || !T2.myTurn() || G.pend || SIMPLE.pending || DIR.busy() || PH.pick) return '';
-  var F = G.first, t = F.told, n = FG.NOTES.filter(function (x) { return (!t[x[0]] || t[x[0]] === G.turn || x[0] === 'sum') && x[1](); })[0]; if (!n) return '';
-  if (n[0] !== 'sum' && !t[n[0]]) { if (Object.keys(t).filter(function (k) { return t[k] === G.turn; }).length >= 2 + (G.turn === 1)) return ''; t[n[0]] = G.turn; }   // round 1 also says the aim
+  var F = G.first, t = F.told, k = G.log.length, n = FG.NOTES.filter(function (x) { return (!t[x[0]] || F.last === x[0] && F.at === k) && x[1](); })[0]; if (!n) return '';
+  if (!t[n[0]] || n[0] === 'sum') { if (n[0] !== 'sum' && Object.keys(t).filter(function (q) { return t[q] === G.turn; }).length >= 2 + (G.turn === 1)) return ''; if (n[0] !== 'sum') t[n[0]] = G.turn; F.last = n[0]; F.at = k; }   // round 1 also says the aim; a line stays until something happens
   return typeof n[2] === 'function' ? n[2]() : n[2];
 };
 FG.sum = function () {   // what the last round changed, said once at the start of the next
