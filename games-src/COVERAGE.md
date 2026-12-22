@@ -104,7 +104,7 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 78 | 0 | 0 | not started |
 | hollowbough | River box extras | 0 of 5 | 0 of 1 | 0 | 0 | 5 | 1 | not started |
 | hollowbough | The jubilee box | 0 of 46 | 0 of 19 | 0 | 0 | 63 | 2 | not started |
-| hollowbough | The mountain box | 0 of 57 | 0 of 13 | 0 | 0 | 69 | 1 | not started |
+| hollowbough | The mountain box | 0 of 61 | 0 of 22 | 0 | 83 | 0 | 0 | not started |
 | hollowbough | Mountain box extras | 0 of 6 | 0 of 1 | 0 | 0 | 6 | 1 | not started |
 | hollowbough | The railway box | 0 of 89 | 0 of 19 | 0 | 0 | 107 | 1 | not started |
 | hollowbough | The misty wood box | 0 of 92 | 0 of 28 | 0 | 0 | 117 | 3 | not started |

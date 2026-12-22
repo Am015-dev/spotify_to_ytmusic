@@ -107,7 +107,25 @@
   "float_snail_carousel": "water_float_snail_carousel",
   "float_amber_whale": "water_float_amber_whale",
   "float_stone_choir": "water_float_stone_choir",
-  "float_kite_garden": "water_float_kite_garden"
+  "float_kite_garden": "water_float_kite_garden",
+  "rope_bridge": "ridge_rope_bridge",
+  "ledge_porter": "ridge_ledge_porter",
+  "herb_terrace": "ridge_herb_terrace",
+  "weather_hare": "ridge_weather_hare",
+  "bell_foundry": "ridge_bell_foundry",
+  "cairn_marmot": "ridge_cairn_marmot",
+  "ledge_thyme_shelf": "ridge_ledge_thyme_shelf",
+  "ledge_slate_step": "ridge_ledge_slate_step",
+  "ledge_windbent_pine": "ridge_ledge_windbent_pine",
+  "ledge_postbox_rock": "ridge_ledge_postbox_rock",
+  "ledge_goat_gate": "ridge_ledge_goat_gate",
+  "ledge_sunny_bench": "ridge_ledge_sunny_bench",
+  "ledge_echo_wall": "ridge_ledge_echo_wall",
+  "ledge_cloud_library": "ridge_ledge_cloud_library",
+  "ledge_crystal_nook": "ridge_ledge_crystal_nook",
+  "ledge_eagle_window": "ridge_ledge_eagle_window",
+  "ledge_amber_vein": "ridge_ledge_amber_vein",
+  "ledge_warm_hut": "ridge_ledge_warm_hut"
  },
  "size": {
   "master_lathwright": [
