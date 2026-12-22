@@ -113,4 +113,14 @@ Running workers: at +3 min look once for a permission prompt; before archiving c
 stops after 2 h or a restart, check it before asking the owner to test; deploy is blocked for the coordinator: say it once.
 
 ## 7. Suite scores
-PENDING: film review of 22 Dec.
+Film review of 22 Dec, phone 402x724, 0-10 (5 = a stranger struggles, 7 = fine). Faults per game: REVIEWS/suite-22dec/. Nothing here was
+played to the end. PENDING: groups 1-3.
+| Game | Tutorial | Gameplay | Pacing | Pieces | Feel | Layout |
+|---|---|---|---|---|---|---|
+| thornbound | 5 | 5 | 6 | 4 | 8 | 5 |
+| hollowbough | 5 | 7 | 5 | 8 | 9 | 6 |
+| stitchwise | 8 | 6 | 7 | 8 | 7 | 6 |
+| vinegrave | 6 | 7 | 6 | 6 | 6 | 5 |
+| final-approach | 7 | 7 | 8 | 6 | 8 | 6 |
+| lantern-dive | 5 | 6 | 5 | 6 | 6 | 6 |
+| deep-signal | 5 | 6 | 7 | 7 | 4 | 5 |
