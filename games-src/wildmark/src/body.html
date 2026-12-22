@@ -12,12 +12,13 @@
     <div id="cards" role="group" aria-label="Animals: points and how they score"></div>
     <div id="corner"><div id="acorn"></div><span id="barstat"></span></div>
     <button type="button" id="terr" data-gx="scored"></button>
+    <button type="button" id="ways" data-act="ways" aria-label="Waymarks: open cards" hidden></button>
     <div id="rivv"></div>
   </section>
   <main class="gx-board" id="board" aria-label="The valley" data-board>
     <svg id="map" role="img" aria-label="Hex map of the valley"></svg>
     <div id="vsign" hidden></div>
-    <button type="button" id="replayB" class="ab" hidden>Show again</button>
+    <div id="chips"><button type="button" id="replayB" class="ab" hidden>Show again</button><button type="button" id="wayB" class="ab" data-act="ways" hidden></button><button type="button" id="limB" class="ab" data-act="lims" hidden></button><div id="rowV" hidden></div></div>
     <button type="button" id="fitB" class="ab" aria-label="Show the whole valley">Show all</button>
   </main>
   <aside class="gx-dock" id="dock" aria-label="Your tray">
@@ -49,11 +50,14 @@
 <script src="engine.js"></script>
 <script src="cards.js"></script>
 <script src="scenarios.js"></script>
+<script src="waymarks.js"></script>
+<script src="goals.js"></script>
 <script src="ai.js"></script>
 <script src="faces.js"></script>
 <script src="art.js"></script>
 <script src="ui.js"></script>
 <script src="score.js"></script>
+<script src="extras.js"></script>
 <script src="help.js"></script>
 <script src="tutor.js"></script>
 <script src="figures.js"></script>
