@@ -105,7 +105,7 @@ function tutSteps() {
     { id: 'choose', target: tq('#rs .dpick.dpc'),
       wait: { type: 'tap', match: a => a.what === 'mv' && a.m.t === 'de' && a.m.o === 'buy' }, ready: () => !!(UI.rsOpen && !STG.run && tp().q && tp().q.h === 'de' && document.querySelector('#rs .dpick.dpc')) },
     { id: 'shops', target: tq('#rs .stall.cG'), wait: null, ready: shop('#rs .stall.cG') },
-    { id: 'buy', target: tq('#rs .tok[data-k="B1"]'),
+    { id: 'buy', target: tfirst('#rs .sbuy[data-k="B1"]', '#rs .tok[data-k="B1"]'),
       wait: { type: 'tap', match: a => a.what === 'shopsel' && a.k === 'B1' }, ready: shop('#rs .tok[data-k="B1"]') },
     { id: 'droplet', target: tq('#rs .rbt.rdrop'),
       wait: { type: 'tap', match: a => a.what === 'rubysel' && a.k === '1' }, ready: shop('#rs .rbt.rdrop:not([disabled])') },

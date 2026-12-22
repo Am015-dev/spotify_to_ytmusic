@@ -189,7 +189,7 @@ p('hexgust','wind','doors','Whirlwind Ride','Everyone draws a door card. Then a 
 // ---- the dungeon deck (18). x = the rule in one sentence; tag = what the table shows where it matters. ----
 const DUNS=[
  {k:'barrel',n:'The Barrel Cellar',pic:'m:back-cellar-oak',big:1,tag:'+1 Big item',x:'Everyone may carry one extra Big item.',pub:1},
- {k:'bones',n:'The Hall of Bones',pic:'m:back-crypt-bone',undead:1,tag:'all undead',x:'Every monster is undead.',pub:1},
+ {k:'bones',n:'The Hall of Bones',pic:'m:back-crypt-bone',undead:1,tag:'all undead',x:'Every monster is undead: Clerics get +3 a card, any undead may join.',pub:1},
  {k:'brass',n:'The Brass Corridor',pic:'m:back-corridor-brass',guests:1,tag:'monsters may join',x:'Anyone may add a monster from their hand to any fight.',pub:1},
  {k:'vault',n:'The Golden Vault',pic:'m:table-golden-vault',tr:1,tag:'+1 treasure',x:'Every won fight gives 1 extra treasure.',pub:1},
  {k:'slab',n:'The Cold Stone Floor',pic:'m:table-vault-stone',mon:-2,tag:'monsters -2',x:'Every monster is 2 weaker.',pub:1},
@@ -199,7 +199,7 @@ const DUNS=[
  {k:'wind',n:'The Windy Passage',pic:'hexgust',run:1,tag:'+1 to run',x:'Everyone has +1 to run away.'},
  {k:'beetle',n:'The Beetle Floor',pic:'l2',kill:1,tag:'levels only from kills',x:'You only go up levels by killing monsters.',pub:2},
  {k:'mirror',n:'The Mirror Gallery',pic:'hexsex',enter:'sex',leave:'sex',tag:'sexes swapped',x:'Everyone changes sex, and back again on the way out.',pub:1},
- {k:'tree',n:'The Old Family Tree',pic:'hexrace',elf:1,tag:'all are Elves',x:'Everyone is also an Elf.',pub:2},
+ {k:'tree',n:'The Old Family Tree',pic:'hexrace',elf:1,tag:'all are Elves',x:'Everyone is also an Elf: +1 to run, +1 level for helping a kill.',pub:2},
  {k:'chest',n:'The Greedy Chest',pic:'hexbig',enter:'dwarf',stingy:1,tag:'no charity',x:'No charity: extra cards are thrown away. Dwarves go up a level on the way in.',pub:1},
  {k:'smoke',n:'The Purple Smoke Room',pic:'mirrors',curse:1,tag:'curses hit all',x:'A curse on one hero hits every hero.',pub:2},
  {k:'scroll',n:'The Scroll Room',pic:'loophole',free:1,tag:'wear anything',x:'Wear any item: race, class and sex don’t matter.',pub:1},

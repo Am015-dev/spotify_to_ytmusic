@@ -101,10 +101,15 @@ function stgRow(d, v, anim) {
   return row;
 }
 // ---------- the sequence ----------
-function stgAbort() { STG.run = false; STG.tm.forEach(clearTimeout); STG.iv.forEach(clearInterval); STG.tm = []; STG.iv = []; $$('.dfly').forEach(e => e.remove()); }
+function stgAbort() { STG.run = false; STG.hold = 0; STG.tm.forEach(clearTimeout); STG.iv.forEach(clearInterval); STG.tm = []; STG.iv = []; $$('.dfly').forEach(e => e.remove()); }
 function stgFinish() {
-  if (!STG.run) return; stgAbort(); STG.dirty = false; renderReport();
+  if (!STG.run) return; stgAbort(); STG.dirty = false;
+  const v = viewSeat(), q = v >= 0 && G.players[v].q, r = STG.round;
+  if (q && (q.h === 'shop' || q.h === 'ruby') && G.rep && G.rep.round === r) { STG.hold = r; STG.tm.push(setTimeout(stgRelease, 3600)); }
+  renderReport();
+  const box = STG.hold === r && document.querySelector('#rs .rsbox'); if (box) box.addEventListener('pointerdown', e => { if (e.isTrusted) setTimeout(stgRelease, 0); });
 }
+function stgRelease() { if (!STG.hold) return; STG.hold = 0; if (UI.rsOpen && UI.rsMode === 'report') renderReport(); }
 function stgFlyTo(fromEl, toEl, html, cls, ms, delay, after) {
   const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect(); const e = h('div.dfly' + (cls ? '.' + cls : ''), { html, 'aria-hidden': 'true' }); document.body.appendChild(e);
   const w = e.offsetWidth, hh = e.offsetHeight, x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - hh / 2, x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - hh / 2;
@@ -177,7 +182,8 @@ function stageDecision(me, myq, R, hotPriv) {   // -> { body, kind }
 }
 function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
   const ds = hotPriv ? [] : G.players.map(p => stgData(p, R)).filter(Boolean);
-  const dec = !!myq && !hotShared && !play;      // while the sequence plays the choices wait
+  const hold = STG.hold === R.round;
+  const dec = !!myq && !hotShared && !play && !hold;      // while the sequence plays, and while its totals are read, the choices wait
   UI.rsFoot = null;
   const sd = dec ? stageDecision(me, myq, R, hotPriv) : null, kind = sd ? sd.kind : 'tally';
   const box = h('div.rsbox.fix.stg.stg-' + kind, { role: 'dialog', 'aria-label': 'Day ' + R.round });
@@ -194,7 +200,7 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
   const foot = h('div.rsfoot');
   const done = G.phase !== 'eval' && !myq && !hotShared;
   const next = G.phase === 'over' ? 'See the final scores' : 'On to day ' + G.round;
-  if (play) { foot.hidden = true; }
+  if (play || hold) { foot.hidden = true; }
   else if (UI.rsFoot) UI.rsFoot.forEach(e => foot.appendChild(e));
   else if (hotShared) foot.appendChild(h('div.cbtns', h('button.btn.go', { 'data-a': 'hotgo', type: 'button' }, 'Next: private choices')));
   else {
@@ -209,10 +215,10 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
 }
 // ---------- the market stall ----------
 // what each stall's chip does, in plain words short enough for a 375px phone (tap a chip for the full text)
-const STALL_DO = { none: 'No power, cheapest', black: 'Most moths: droplet', g1: 'In last 2: a ruby', g2: 'In last 2: free chip', g3: 'Whites at 7: slide on', g4: 'In last 2: buy droplet',
+const STALL_DO = { none: 'No power, cheapest', black: 'Most moths: drop moves', g1: 'Last two chips: ruby', g2: 'Last two: free chip', g3: 'Whites at 7: go on', g4: 'Last two: buy a drop',
   b1: 'Peek, then pick one', b2: 'Shields next chips', b3: 'On a ruby: +1 ruby', b4: 'On a ruby: points', r1: '+1 after an orange', r2: 'Set aside, add later', r3: 'After a white: jumps', r4: 'White 1s move 2',
-  y1: 'After a white: undo it', y2: 'Next chip moves ×2', y3: 'Raises your limit', y4: 'Moves extra spaces', p1: 'Points at the count', p2: 'Trade in for prizes', p3: 'Far out: points', p4: 'Upgrades a chip' };
-const STALL_DO3 = { none: 'Cheapest', black: 'Moth: droplet', g1: 'Last 2: ruby', g2: 'Last 2: chip', g3: 'Slide on at 7', g4: 'Last 2: droplet', b1: 'Peek, then pick', b2: 'Shields chips', b3: 'On ruby: +1', b4: 'On ruby: points', r1: '+1 after orange', r2: 'Set aside', r3: 'Jumps after white', r4: 'White 1s go 2', y1: 'Undo a white', y2: 'Next chip x2', y3: 'Raises limit', y4: 'Moves extra', p1: 'Points at count', p2: 'Trade for prizes', p3: 'Far out: points', p4: 'Upgrades a chip' };   // R28: the 3-column stalls say it in fewer words, never cut by an ellipsis
+  y1: 'Removes a white', y2: 'Next chip moves ×2', y3: 'Whites may reach 8+', y4: 'Moves extra spaces', p1: 'Day-end bonus', p2: 'Trade in for prizes', p3: 'Far along: points', p4: 'Upgrades a chip' };
+const STALL_DO3 = { none: 'Cheapest', black: 'Moths: drop', g1: 'Late: ruby', g2: 'Late: chip', g3: 'Go on at 7', g4: 'Late: drop', b1: 'Peek, then pick', b2: 'Shields chips', b3: 'On ruby: +1', b4: 'On ruby: points', r1: '+1 after orange', r2: 'Set aside', r3: 'Jumps after white', r4: 'White 1s go 2', y1: 'Removes a white', y2: 'Next chip x2', y3: 'More whites ok', y4: 'Moves extra', p1: 'Day-end bonus', p2: 'Trade for prizes', p3: 'Far: points', p4: 'Upgrades a chip' };   // R28: the 3-column stalls say it in fewer words, never cut by an ellipsis
 function marketEl(p, q) {
   const wrap = h('div.mkt'); const coins = q.d.coins, sel = UI.shopSel = (UI.shopSel || []).filter(k => G.supply[k] > 0);
   const cost = sel.reduce((a, k) => a + CF.price(G, k[0], +k.slice(1)), 0);
@@ -228,7 +234,7 @@ function marketEl(p, q) {
       if (c === 'W' || (c === 'O' && val !== 1)) return; const key = c + val, price = CF.price(G, c, val), left = G.supply[key];
       const on = sel.indexOf(key) >= 0; const others = sel.filter(k => k[0] !== c).reduce((a, k) => a + CF.price(G, k[0], +k.slice(1)), 0);
       const dis = !out || left < 1 || price + others > coins;
-      row.appendChild(h('div.tokw', { 'data-lp': 'chip:' + key }, h('button.tok' + (on ? '.on' : '') + (dis && !on ? '' : '.tglow'), { 'data-a': 'shopsel', 'data-k': key, type: 'button', disabled: dis && !on ? true : null, 'aria-pressed': on ? 'true' : 'false', 'aria-label': keyName(key) + ' for ' + price + ' coins' + (left < 1 ? ', sold out' : '') },
+      row.appendChild(h('div.tokw', { 'data-lp': 'chip:' + key }, h('button.tok' + (on ? '.on' : '') + (dis && !on ? '.no' : '.tglow') + (UI.shopPick === key ? '.pick' : ''), { 'data-a': 'shopinfo', 'data-k': key, type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': keyName(key) + ' for ' + price + ' coins' + (left < 1 ? ', sold out' : '') },
         chipN(key, 44), h('span.pc', h('span', { html: ico('coin', 13) }), left < 1 ? '—' : price))));
     });
     st.appendChild(row); stalls.appendChild(st);
@@ -240,9 +246,18 @@ function marketEl(p, q) {
   requestAnimationFrame(() => { smoreUpd(stalls, more); stFit(stalls); smoreUpd(stalls, more); });
   // a tap on a chip the scroll edge cuts still buys it, and the stall slides fully into view
   stalls.addEventListener('click', ev => { const b = ev.target.closest('.tok,.rbt'), sx = ev.target.closest('.stall,.rbar'); if ((b && b.classList.contains('tcut')) || (!b && sx && sx.querySelector('.tout'))) { const s = sx; if (s) setTimeout(() => { const ns = s.isConnected ? s : null; if (ns) ns.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 0); } });
-  { const k = sel[sel.length - 1], bk = k ? (k[0] === 'O' ? D.BOOKS.O[0] : k[0] === 'K' ? D.BOOKS.K[0] : D.BOOKS[k[0]][G.sets[k[0]]]) : null;
+  { const k = UI.shopPick, bk = k ? (k[0] === 'O' ? D.BOOKS.O[0] : k[0] === 'K' ? D.BOOKS.K[0] : D.BOOKS[k[0]][G.sets[k[0]]]) : null;
     const ri = UI.shopInfo && UI.rubyShown ? RUBY_INFO[UI.shopInfo] : null;
-    wrap.appendChild(h('div.sinfo', ri ? h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1)) : bk ? h('span', h('b', keyName(k) + ': '), bk.text) : 'Tap a chip to see what it does. Buy up to 2, different colours.')); }
+    let line = 'Tap a chip to see what it does. Buy up to 2, different colours.', buy = null;
+    if (ri) line = h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1));
+    else if (bk) {
+      const price = CF.price(G, k[0], +k.slice(1)), on = sel.indexOf(k) >= 0, rest = sel.filter(x => x[0] !== k[0]).reduce((a, x) => a + CF.price(G, x[0], +x.slice(1)), 0);
+      const why = on ? '' : !CF.bookOut(G, k[0]) ? 'On sale from day ' + D.BOOK_ROUND[k[0]] + '.' : G.supply[k] < 1 ? 'Sold out.' : price + rest > coins ? 'Costs ' + price + ', you have ' + (coins - rest) + ' coins.' : '';
+      line = h('span', h('b', keyName(k) + ': '), bk.text);
+      buy = why ? h('b.swhy', why) : h('button.btn.go.sbuy', { 'data-a': 'shopsel', 'data-k': k, type: 'button' }, on ? 'Put it back' : 'Buy for ' + price);
+    }
+    if (UI.noBuyWarn === G.round && !sel.length) line = h('b', 'You have ' + coins + ' coins and no chip. Coins do not carry over: tap again to leave.');
+    wrap.appendChild(h('div.sinfo' + (buy ? '.act' : ''), h('span.stx', line), buy)); }
   const bagArt = KIT.ART.bag ? h('img.sbimg', { src: KIT.ART.bag, alt: '' }) : h('span.sbimg', { html: ico('bag', 56) });
   const bagz = h('div.shopbag', { 'aria-label': 'Your bag' }, bagArt, h('div.sbin', sel.length ? sel.map(k => h('button.sbc', { 'data-a': 'shopsel', 'data-k': k, type: 'button', 'aria-label': 'Take ' + keyName(k) + ' out again' }, chipN(k, 40))) : h('span.sbe', { html: ico('bag', 22) })));
   UI.rsFoot = [h('div.shopfoot', bagz, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()))];

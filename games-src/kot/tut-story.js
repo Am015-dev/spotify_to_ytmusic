@@ -64,5 +64,5 @@ const COACH_TIPS = [
 const COACH_LATER = [
   ['harbor', 'With 5-6 monsters, a second city space opens.'],
   ['tie', 'Two monsters reach the goal at once? The active one wins.'],
-  ['omen', 'More options (evolutions, curses, Tower) live in Customise.'],
+  ['omen', 'More options (evolutions, curses, Tower) live in Options.'],
   ['extra-turn', 'Some cards give an extra turn right after yours.']];
