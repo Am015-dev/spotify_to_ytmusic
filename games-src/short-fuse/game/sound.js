@@ -28,6 +28,7 @@ const SND_MAP={
   scanner:{s:'scanner',vol:.75},
   radar:{s:'radar',vol:.7},
   alarm:{s:'alarm',vol:.8,duck:true},
+  drip:{s:null},bubbles:{s:null},whip:{s:null},boing:{s:null},thunder:{s:null},horn:{s:null},   // cues of the told jobs (synth)
   sting_win:{s:'sting_win',vol:1,duck:true,jitter:0},
   sting_lose:{s:'sting_lose',vol:1,duck:true,jitter:0}
 };
@@ -81,6 +82,12 @@ function sfx(name,o){o=o||{};if(!SND.on)return;const m=SND_MAP[name];const now=p
   case 'scanner':tone(600,1,{type:'sine',to:1500,v:.07,at});break;
   case 'radar':tone(1250,.8,{type:'sine',v:.12,a:.005,at});break;
   case 'alarm':for(let k=0;k<4;k++)tone(k%2?660:880,.24,{type:'square',v:.08,lp:2400,at:at+k*.25});break;
+  case 'drip':for(let k=0;k<3;k++)tone(900-k*120,.12,{type:'sine',to:300,v:.14,at:at+k*.22});noise(.9,{ft:'lowpass',f:700,v:.12,a:.2,at:at+.5});break;
+  case 'bubbles':for(let k=0;k<6;k++)tone(260+k*70,.1,{type:'sine',to:520+k*90,v:.12,at:at+k*.09});break;
+  case 'whip':noise(.16,{ft:'highpass',f:800,fto:5000,v:.12,a:.12,at});noise(.06,{ft:'highpass',f:3500,v:.6,a:.002,at:at+.17});break;
+  case 'boing':tone(150,.5,{type:'triangle',to:520,v:.25,at});tone(300,.35,{type:'triangle',to:120,v:.18,at:at+.4});break;
+  case 'thunder':noise(1.8,{ft:'lowpass',f:420,fto:70,v:.7,a:.05,at});break;
+  case 'horn':for(let k=0;k<2;k++){tone(311,.28,{type:'sawtooth',v:.14,lp:1400,at:at+k*.36});tone(392,.28,{type:'sawtooth',v:.12,lp:1400,at:at+k*.36})}break;
   case 'sting_win':[784,988,1175,1568].forEach((f,k)=>tone(f,.18,{type:'triangle',v:.12,at:at+k*.08}));break;
   case 'sting_lose':[392,370,349].forEach((f,k)=>tone(f,.35,{type:'sawtooth',v:.1,lp:1000,at:at+k*.3}));break;
   }}catch(e){}}
@@ -128,3 +135,15 @@ function toggleSound(){SND.on=!SND.on;try{localStorage.setItem('sf_snd',SND.on?'
 function toggleMusic(){SND.music=!SND.music;try{localStorage.setItem('sf_mus',SND.music?'1':'0')}catch(e){}if(window.GA)GA.setMusic(SND.music);if(SND.music){audioInit();MUS.cur=null;if(SND.wantMusic!==0)musSync()}else{const w=SND.wantMusic;musicStop(.6);SND.wantMusic=w}}
 // GA shares the synth's AudioContext (created on the first gesture only), so nothing plays before the player touches the page.
 if(window.GA&&typeof GA_DATA!=='undefined'){GA.init({sfx:GA_DATA.sfx,music:GA_DATA.music,key:'sf',sfxVol:.8,musVol:.45,duck:['boom','phew','win','lose','alarm','sting_win','sting_lose'],ctx:()=>{audioInit();return SND.ctx}});GA.setSfx(SND.on);GA.setMusic(SND.music)}
+// ---------- the told jobs (19, 30, 42, 54, 66): every announcement has its own sound, is spoken by the device's voice and stands on a card.
+// The clock and the crew wait until it is told (narration never counts). No voice on the device, or sound off: cue and card, at reading speed.
+const TOLD={who:{19:['The Clockmaker',.5,.9],30:['Dispatch',1,1.12],42:['Ringmaster',1.25,1],54:['Sub radio',.8,.95],66:['Headset',.95,1.1]},on:0};
+function toldCue(n,t){for(const [r,c] of [[/leak|water/i,'drip'],[/bottle|transfer|breath/i,'bubbles'],[/tamer/i,'whip'],[/magician/i,'gadget'],[/juggler/i,'flip'],[/knife/i,'cut'],[/trampoline/i,'boing'],[/cloud/i,'thunder'],[/cheat|laser/i,'alarm'],[/ten\.\.\.|seconds left|twenty seconds/i,'tick_last']])if(r.test(t))return c;return n===30?'horn':'radar'}
+function toldStop(){const c=document.getElementById('told');if(c)c.hidden=true;if(TOLD.on){TOLD.on=0;try{speechSynthesis.cancel()}catch(e){}}}
+function tellJob(n,t){const W=TOLD.who[n],c=document.getElementById('told');if(!W||!c)return 0;toldStop();
+  sfx(toldCue(n,t));c.innerHTML='<b>'+esc(W[0])+'</b><span>'+esc(t)+'</span>';c.hidden=false;const id=TOLD.id=(TOLD.id||0)+1,read=plRead(t);let ms=read;
+  const done=()=>{if(TOLD.id!==id)return;TOLD.on=0;UI.holdUntil=Date.now();c.hidden=true};
+  const SS=window.speechSynthesis;let v=null;try{if(SND.on&&SS){const L=SS.getVoices();v=L.find(x=>/^en/i.test(x.lang)&&x.localService)||L.find(x=>/^en/i.test(x.lang))}}catch(e){}
+  if(v)try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.pitch=W[1];u.rate=W[2];u.volume=Math.min(1,SND.vol+.3);const t0=Date.now();u.onend=u.onerror=()=>setTimeout(done,Math.max(0,t0+Math.min(read,2500)-Date.now()));TOLD.on=1;TOLD.u=u;SS.speak(u);
+    ms=Math.max(read,t.split(/\s+/).length*620+2500)}catch(e){TOLD.on=0}   // the longest wait: a voice that never reports its end cannot stop the job
+  setTimeout(done,ms);return ms}
