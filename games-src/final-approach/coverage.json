@@ -112,12 +112,36 @@
      "note": "test: rules-test.js altitude"
     },
     {
-     "what": "Approach strips (double-sided; 11 airports, 21 flight sides used here)",
+     "what": "Approach strips (11 double-sided; 21 flight sides)",
      "published": 11,
      "ours": 11,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "space-by-space planes, traffic icons and tabs come from a second-hand digital copy, never compared with the printed strips; tests check totals and shape only"
+     "note": "test: rules-test.js track shapes and totals"
+    },
+    {
+     "what": "Strip sides compared space by space with printed pictures (pad-g, bwr-y)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "every plane, traffic icon and corridor tab is equal"
+    },
+    {
+     "what": "Strip sides compared as far as the pictures show them (gcx-g, plm-r, cas-g, sea-r)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "only part of each side is visible in public pictures; every visible space is equal"
+    },
+    {
+     "what": "Strip sides with no public picture",
+     "published": 15,
+     "ours": 15,
+     "state": "not public",
+     "source": "LIST",
+     "note": "numbers come from a second-hand digital copy; searched: both rule books, publisher pictures, print sheets, reviews. No contradiction found in the six sides that could be compared"
     },
     {
      "what": "Flight booklets (rules pages)",
@@ -131,9 +155,9 @@
      "what": "Record of flights landed (tick on the scenario)",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "tick in the flight picker (ui3.js / ui5.js); no test"
+     "note": "tick in the flight picker; test: boxes-tap.js (won base flight and won box flight, kept apart, after a reload)"
     },
     {
      "what": "Module: fuel track and marker (start 20)",
@@ -368,12 +392,12 @@
      "note": "test: rules-test.js data: module and ability counts"
     },
     {
-     "what": "Flight r2 Seabright (red): modules trainee; ability cards 1",
+     "what": "Flight r2 Seabright (red): modules fuel + trainee; ability cards 1",
      "published": 1,
      "ours": 1,
-     "state": "part",
-     "source": "BOOK",
-     "note": "flight card shows trainee + 1 ability only; our data.js also gives it the fuel module (remove \"kero\" from r2)"
+     "state": "in",
+     "source": "FORUM",
+     "note": "corrected by the publisher from the second printing on: fuel module added, one plane less at the airport (ours: 1). The first printing of the flight card shows trainee only. test: boxes-test.js"
     },
     {
      "what": "Flight r3 Palmreach (red): modules wind + leak; ability cards 2",
@@ -651,114 +675,129 @@
   },
   {
    "id": "x1",
-   "name": "Postcard airports",
+   "name": "Postcard Airports",
    "year": 2023,
    "switch": "off by default",
    "items": [
     {
      "what": "Printable promo airport strips (double-sided)",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P1 (yellow): ice; ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P1 (black): fuel + ice; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P2 (yellow): leak; ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P2 (black): real time + leak; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P3 (yellow): wind + trainee; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P3 (red): fuel + wind + trainee; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P4 (red): head wind + ice; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P4 (black): head wind + ice + fuel + trainee; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P5 (yellow): ice; engines unusable; ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P5 (black): ice; engines unusable; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P6 (green): leak; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P6 (red): fuel; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P7 (yellow): wind; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     },
     {
      "what": "Flight x1 P7 (red): wind, start at 5000; ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read space by space from the printable sheet; test: boxes-test.js"
     }
    ],
    "rules": [
@@ -766,35 +805,36 @@
      "rule": "Base flight uses a strip from the box",
      "change": "adds 7 airport strips and 14 flights built from base modules",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x1: 7 airports, 14 flights",
      "source": "BOOK"
     },
     {
      "rule": "Wind is a tail wind",
      "change": "head wind: the wind ring is set up upside down (P4)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x1 head wind",
      "source": "BOOK"
     },
     {
      "rule": "Start at 6000 ft with a reroll token",
      "change": "P7 red starts at 5000 ft, so no starting reroll and one round less",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x1 start at 5000",
      "source": "BOOK"
     },
     {
      "rule": "Engines are mandatory and move the plane",
      "change": "P5: engine spaces blocked, each player rolls 4 and plays 3, track and altitude each advance 1 at the end of every round, icy-runway brakes used",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x1 engines out (4 tests)",
      "source": "PHOTO"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x2",
@@ -921,7 +961,7 @@
      "source": "PHOTO"
     },
     {
-     "what": "Alarm token: brakes (orange die; number hidden in the picture)",
+     "what": "Alarm token: brakes (reset with an orange 2)",
      "published": 1,
      "ours": 0,
      "state": "missing",

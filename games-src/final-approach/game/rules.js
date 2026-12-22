@@ -8,10 +8,13 @@
   const line = list => () => strip(list.length * 68 - 4, list.map((s, i) => put(HP[s[0]](s[1], s[2]), i * 68)).join(''));
   // a worked example's dice, not blown up to the full page
   const small = list => () => strip(330, list.map((x, i) => put(HP[x[0]](x[1], x[2]), i * 72)).join(''));
-  const rowsOf = (from, to) => FD.scenarios.filter(s => !s.lad && s.col === from).slice(to[0], to[1]).map(s => {
-    const t = FD.tracks[s.trk], x = [t.size + ' spaces', t.sp.reduce((a, v) => a + v[0], 0) + ' planes'].concat(s.mods.map(m => FD.mods[m].name), t.sp.some(v => v[1]) ? [FD.mods.traffic.name] : [], t.sp.some(v => v[2]) ? [FD.mods.turns.name] : [], s.ab ? [s.ab + (s.ab > 1 ? ' cards' : ' card')] : []);
+  const rowOf = s => {
+    const t = FD.tracks[s.trk], x = [t.size + ' spaces', t.sp.reduce((a, v) => a + v[0], 0) + ' planes'].concat(s.mods.map(m => FD.mods[m].name), t.sp.some(v => v[1]) ? [FD.mods.traffic.name] : [], t.sp.some(v => v[2]) ? [FD.mods.turns.name] : [], s.ab ? [s.ab + (s.ab > 1 ? ' cards' : ' card')] : [], s.start ? ['starts at ' + s.start + ' feet'] : []);
     return [FD.airports[s.ap].name + ': ' + s.title, x.join(', ')];
-  });
+  };
+  const rowsOf = (from, to) => FD.scenarios.filter(s => !s.lad && s.col === from).slice(to[0], to[1]).map(rowOf);
+  const boxRows = (id, from, to) => FA.BOXES.find(b => b.id === id).scenarios.slice(from, to).map(rowOf);
+  const boxFlights = (id, n, title, from, to) => ({ id: id + 'f' + n, title, blocks: [['table', [['Flight', 'What it has']].concat(boxRows(id, from, to))]] });
   const flights = (id, title, col, from, to) => ({ id, title, blocks: [['table', [['Flight', 'What it has']].concat(rowsOf(col, [from, to]))]] });
   const WIDE = [132, 64];
   const PAGES = () => [
@@ -151,15 +154,22 @@
     flights('green', 'Routine landings 1', 'green', 0, 3), flights('green2', 'Routine landings 2', 'green', 3, 6),
     flights('yellow', 'Exceptional conditions 1', 'yellow', 0, 4), flights('yellow2', 'Exceptional conditions 2', 'yellow', 4, 7),
     flights('red', 'Elite pilots only 1', 'red', 0, 3), flights('red2', 'Elite pilots only 2', 'red', 3, 5), flights('black', 'Heroic landings', 'black', 0, 3),
+    { id: 'x1', title: 'Box: Postcard Airports', blocks: [
+      ['line', 'Switch it on under <b>More boxes</b> when you choose a flight.'],
+      ['row', hp('stop'), FD.mods.glide.name, 'Nobody uses the engines. Each of you rolls 4 dice and places 3. After every round the plane glides 1 space: tabs and planes count as always.'],
+      ['line', 'You land without a speed, but all four icy columns must be done.'],
+      ['row', hp('gauge'), FD.mods.head.name, 'The wind dial starts at −3 and lowers your speed. The tilt turns it as usual.'],
+      ['line', 'A flight that starts at 5000 feet has one round less and no reroll token at the start.']] },
+    boxFlights('x1', 1, 'Postcard flights 1', 0, 5), boxFlights('x1', 2, 'Postcard flights 2', 5, 10), boxFlights('x1', 3, 'Postcard flights 3', 10, 14),
     { id: 'journey', title: 'First flight and Journey', blocks: [
       ['line', '<b>First flight</b> teaches as you play, in four rounds.'],
       ['line', '<b>Journey</b> is our story of the 21 flights in order, one stop each.'],
       ['line', 'A stop may have its own rule, for both seats. The card says it before you fly.'],
       ['line', 'Help from the ground may be on offer. The normal game never changes.']] },
     { id: 'about', title: 'About this version', blocks: [
-      ['line', 'All 11 airports and 21 flights are in. The newer expansion is not included.'],
+      ['line', 'All 11 airports and 21 flights are in. More boxes bring more flights.'],
       ['line', 'On a real table you may talk freely before the dice. Here you pick set phrases.'],
-      ['line', 'The planes, traffic and turns on each strip could not be checked against the real strips.'],
+      ['line', 'Two strips are checked space by space against the real ones, four in part. The others we could not check.'],
       ['line', 'Trainee tokens are placed at once: our reading.'],
       ['line', 'Names, pictures and story are ours.']] }
   ];

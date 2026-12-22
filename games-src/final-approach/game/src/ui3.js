@@ -14,7 +14,7 @@ function newGame(mode, o) {
   G = FA.newGame(Object.assign({ scenario: sc.id, seed, abil: mode === 'guided' ? [] : abil, names, ai, lad: mode === 'vs' ? (cfg.lad || 0) : 0 }, cfg.tutorial ? TUT_SETUP : {}));
   if (mode === 'guided') { G.script = GUIDED_SCRIPT.slice(); }
   if (o.camp) campSetup(G, o.camp);
-  UI.mode = mode; UI.seat = mode === 'guided' ? 0 : cfg.role; UI.holder = mode === 'hot' ? -1 : UI.seat; UI.started = true; UI.sel = -1; UI.cof = 0; UI.hint = null; UI.over = null; UI.overShown = false; UI.rrm = [false, false, false, false];
+  UI.mode = mode; UI.seat = mode === 'guided' ? 0 : cfg.role; UI.holder = mode === 'hot' ? -1 : UI.seat; UI.started = true; UI.sel = -1; UI.cof = 0; UI.hint = null; UI.warnK = null; UI.flash = null; UI.over = null; UI.overShown = false; UI.rrm = [false, false, false, false];
   UI.coach = { level: o.tipsOff ? 'off' : mode === 'guided' ? 'full' : (UI.prefs.guide || 'off'), seen: {}, tip: '', queue: [] }; UI.lastPlace = null; UI.rt = G.mods.real ? { left: 60000, last: 0 } : null;
   const st = $('#start'); if (st) st.hidden = true; closeRS(); try { GX.close(); } catch (e) { } closePass(); hideRecap();
   { const pc = $('#pc'); if (pc) { pc.hidden = true; pc.innerHTML = ''; } }   // a tip left over from the last flight
@@ -26,6 +26,7 @@ function suggestAbil(sc) { const order = ['mastery', 'control', 'antic', 'togeth
 // ---- applying a move (every route goes through here: a human tap, the computer, a remote player)
 function commit(seat, m) {
   if (!G || G.result) return false;
+  if (UI.warnK) { UI.warnK = null; UI.flash = null; }   // "This ends the flight" was about the table before this move
   const was = { round: G.round, phase: G.phase, slots: Object.assign({}, G.slots), axis: G.pl.axis, pos: G.pl.pos, planes: FA.planesOnTrack(G), sw: JSON.stringify(G.pl.sw) };
   UI.lastPlace = m.t === 'place' ? { seat, to: m.to, d: m.d } : null;
   let chip = null; UI.lastWhy = ''; if (m.t === 'place') { try { chip = aiChip(m, seat); UI.lastWhy = chip || ''; } catch (e) { } } if (G.ai[seat]) chip = null;   // the rival's reason goes on its banner (ui8 tbAfter), not a second chip

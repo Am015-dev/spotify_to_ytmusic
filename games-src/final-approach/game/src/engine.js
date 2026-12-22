@@ -12,6 +12,7 @@
 'use strict';
 const FA = g.FA = g.FA || {};
 const D = FA.DATA || (typeof require === 'function' ? require('./data.js') : null);
+if (!FA.BOXES && typeof require === 'function') require('./boxes.js');
 
 // ---------- rng ----------
 function rnd(G, n) { let t = (G.rng = (G.rng + 0x6D2B79F5) | 0); t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return Math.floor(((t ^ t >>> 14) >>> 0) / 4294967296 * n); }
@@ -40,7 +41,7 @@ defSlot('ke', { s: null, grp: 'kero', ix: 0 });
 defSlot('in0', { s: 0, grp: 'intern', ix: 0 }); defSlot('in1', { s: 1, grp: 'intern', ix: 1 });
 const ALLKEYS = Object.keys(SLOT);
 function slotKeys(mods) {
-  const o = ['ax0', 'ax1', 'en0', 'en1', 'ra0', 'ra1', 'ra2', 'lg0', 'lg1', 'lg2', 'fl0', 'fl1', 'fl2', 'fl3'];
+  const o = ['ax0', 'ax1'].concat(mods.glide ? [] : ['en0', 'en1'], ['ra0', 'ra1', 'ra2', 'lg0', 'lg1', 'lg2', 'fl0', 'fl1', 'fl2', 'fl3']);
   if (mods.ice) for (let i = 0; i < 4; i++) o.push('it' + i, 'ib' + i); else o.push('br0', 'br1', 'br2');
   o.push('co0', 'co1', 'co2');
   if (mods.kero) o.push('ke');
@@ -64,7 +65,7 @@ function ladKeys(lad, mods) {
   return o;
 }
 // ---------- scenario helpers ----------
-const scen = id => D.scenarios.find(s => s.id === id) || (D.tutorials || []).find(s => s.id === id);
+const scen = id => D.scenarios.find(s => s.id === id) || (D.tutorials || []).find(s => s.id === id) || [].concat(...(FA.BOXES || []).map(b => b.scenarios)).find(s => s.id === id);
 const track = G => D.tracks[G.tk];
 const spinAt = G => G.spinAt || 3;   // the tilt that ends the flight; one stop of the journey is stricter (G.spinAt = 2)
 const altRow = G => D.alt[G.alt][G.round + G.row0];
@@ -78,6 +79,8 @@ const brakeVal = G => G.autoBrake ? G.autoBrake : G.mods.ice ? [0].concat(D.iceB
 const windMod = G => G.mods.wind ? D.windMod[G.pl.wind] : 0;
 const planesOnTrack = G => { let n = 0; for (const x of G.planes) n += x; return n; };
 const unusedDice = (G, s) => { const o = []; for (let i = 0; i < 4; i++) if (!G.dice[s][i].u) o.push(i); return o; };
+// dice this seat can still place this round (engines out: 3 of the 4, the last one is set aside)
+const leftDice = (G, s) => { const n = unusedDice(G, s).length; return G.mods.glide && n ? n - 1 : n; };
 const hasModsTabs = G => track(G).sp.some(s => s[2]);
 function rrOnTrack(G) { let n = 0; const rows = D.alt[G.alt]; for (let r = G.round + G.row0 + 1; r < rows.length; r++) if (rows[r][2]) n++; return n; }
 const rrReserve = G => D.rerollTotal - G.rrHand - rrOnTrack(G);
@@ -92,11 +95,13 @@ function newGame(o) {
   const seed = (o.seed === undefined ? Date.now() : o.seed) | 0;
   const mods = { kero: sc.mods.includes('kero'), leak: sc.mods.includes('leak'), wind: sc.mods.includes('wind'), intern: sc.mods.includes('intern'), ice: sc.mods.includes('ice'), real: sc.mods.includes('real') };
   mods.fuel = mods.kero || mods.leak;
+  for (const m of ['head', 'glide']) if (sc.mods.includes(m)) mods[m] = true;   // the add-on boxes (boxes.js)
+  if (mods.head) mods.wind = true;
   const tr = D.tracks[sc.trk];
   mods.tabs = tr.sp.some(s => s[2]); mods.traffic = tr.sp.some(s => s[1] > 0);
-  const G = { v: 1, seed, rng: seed, sid: sc.id, tk: sc.trk, alt: sc.alt, row0: lad ? 0 : Math.max(0, Math.min(D.rounds - 2, o.row0 | 0)), mods, abil: lad ? [] : cleanAbil(o.abil, sc), lad, open: !!lad, nd: lad ? LADND[lad] : 4, autoBrake: lad >= 2 && lad <= 4 ? 6 : 0, names: (o.names || ['Captain Marlow', 'First Officer Okoro']).slice(0, 2), ai: o.ai ? o.ai.slice(0, 2) : [null, null],
+  const G = { v: 1, seed, rng: seed, sid: sc.id, tk: sc.trk, alt: sc.alt, row0: lad ? 0 : Math.max(sc.start ? D.alt[sc.alt].findIndex(r => r[0] === sc.start) : 0, Math.min(D.rounds - 2, o.row0 | 0)), mods, abil: lad ? [] : cleanAbil(o.abil, sc), lad, open: !!lad, nd: lad ? LADND[lad] : 4, autoBrake: lad >= 2 && lad <= 4 ? 6 : 0, names: (o.names || ['Captain Marlow', 'First Officer Okoro']).slice(0, 2), ai: o.ai ? o.ai.slice(0, 2) : [null, null],
     round: 0, phase: 'brief', first: 0, turn: 0, ready: [false, false], say: [[], []],
-    pl: { axis: 0, aeroB: 4, aeroO: 8, pos: 1, kero: D.keroStart, wind: D.windStart, ice: 0, sw: { lg: [0, 0, 0], fl: [0, 0, 0, 0], br: [0, 0, 0] } },
+    pl: { axis: 0, aeroB: 4, aeroO: 8, pos: 1, kero: D.keroStart, wind: mods.head ? 0 : D.windStart, ice: 0, sw: { lg: [0, 0, 0], fl: [0, 0, 0, 0], br: [0, 0, 0] } },
     planes: tr.sp.map(s => s[0]), coffee: 0, rrHand: 0, rrTaken: -1,
     dice: [[], []], slots: {}, keys: lad ? ladKeys(lad, mods) : slotKeys(mods), pend: null, fl: { antic: false, sync: false, wt: false, keroUsed: false }, adaptUsed: [false, false],
     intern: [], internUsed: 0, speed: -1, landSpeed: -1, landBrake: -1, result: null, log: [], logN: 0, events: [], evN: 0, used: {}, nolog: false };
@@ -170,9 +175,13 @@ function ladSweep(G) {
     lg(G, (s === 0 ? 'Pilot' : 'Co-pilot') + ' keeps the spare dice in the box.');
   }
 }
+// engines out: each seat rolls 4 dice and places 3; the last one is set aside by itself
+function glideSweep(G) {
+  for (let s = 0; s < 2; s++) { const un = unusedDice(G, s); if (un.length !== 1) continue; G.dice[s][un[0]].u = true; ev(G, { t: 'toss', seat: s, d: un[0], auto: true }); lg(G, (s === 0 ? 'Pilot' : 'Co-pilot') + ' has placed three dice; the fourth stays out.'); use(G, 'spare'); }
+}
 function nextTurn(G, from) {
   if (G.pend || G.result) return;
-  ladSweep(G);
+  ladSweep(G); if (G.mods.glide) glideSweep(G);
   const a = unusedDice(G, 0).length, b = unusedDice(G, 1).length;
   if (!a && !b) { endRound(G); return; }
   const other = 1 - from;
@@ -187,6 +196,7 @@ function landingChecks(G) {
   const c = { planes: planesOnTrack(G) === 0, gear: G.pl.sw.lg.every(x => x), flaps: G.pl.sw.fl.every(x => x), axis: G.pl.axis === 0, speed: G.landSpeed >= 0 && slowOk(G, G.landSpeed) };
   if (G.mods.intern) c.intern = G.intern.length === 0;
   if (G.mods.ice) c.ice = G.pl.ice === 4;
+  if (G.mods.glide) delete c.speed;
   if (G.lad && LADCHK[G.lad]) for (const k of Object.keys(c)) if (!LADCHK[G.lad].includes(k)) delete c[k];
   return c;
 }
@@ -218,13 +228,14 @@ function endRound(G) {
   ev(G, { t: 'endround' });
   if (isFinal(G)) {
     const c = landingChecks(G), ok = Object.values(c).every(Boolean);
-    const br = brakeVal(G), why = ok ? 'landed' : !c.speed ? 'speed' : 'checks', msg = ok ? 'Landed! The passengers applaud.' : !c.speed ? (br < 2 ? 'No brakes were set: the plane cannot stop.' : 'Too fast: speed ' + G.landSpeed + ' is above the brakes (' + (G.landBrake >= 0 ? G.landBrake : br) + ').') : 'The landing failed.';
+    const br = brakeVal(G), why = ok ? 'landed' : c.speed === false ? 'speed' : 'checks', msg = ok ? 'Landed! The passengers applaud.' : c.speed === false ? (br < 2 ? 'No brakes were set: the plane cannot stop.' : 'Too fast: speed ' + G.landSpeed + ' is above the brakes (' + (G.landBrake >= 0 ? G.landBrake : br) + ').') : 'The landing failed.';
     G.result = { win: ok, why, msg, checks: c }; G.phase = 'over';
     ev(G, { t: ok ? 'win' : 'lose', why: G.result.why, msg: G.result.msg, checks: c }); lg(G, ok ? 'LANDED.' : 'LOST: the landing failed (' + Object.keys(c).filter(k => !c[k]).join(', ') + ').'); use(G, ok ? 'win' : why === 'speed' ? 'lose_speed' : 'lose_checks');
     return;
   }
+  if (G.mods.glide) { ev(G, { t: 'glide' }); lg(G, 'No engines: the plane glides one space.'); if (!advance(G, 1)) return; }
   G.round++;
-  if (isFinal(G) && G.pl.pos < track(G).sp.length && G.keys.includes('en0')) { lose(G, 'short', 'The plane reached the last altitude before reaching the airport.'); return; }
+  if (isFinal(G) && G.pl.pos < track(G).sp.length && (G.keys.includes('en0') || G.mods.glide)) { lose(G, 'short', 'The plane reached the last altitude before reaching the airport.'); return; }
   startRound(G);
 }
 
@@ -340,7 +351,7 @@ function validMoves(G, seat) {
   const out = [];
   if (!G || G.result || (seat !== 0 && seat !== 1)) return out;
   if (G.phase === 'brief') {
-    if (!G.ready[seat]) { out.push({ t: 'ready' }); if (!G.mute) for (const c of SAYS) if (!G.say[seat].includes(c) && G.say[seat].length < 3) out.push({ t: 'say', c }); }
+    if (!G.ready[seat]) { out.push({ t: 'ready' }); if (!G.mute) for (const c of SAYS) if (!(G.mods.glide && /^(adv|slow)/.test(c)) && !G.say[seat].includes(c) && G.say[seat].length < 3) out.push({ t: 'say', c }); }
     return out;
   }
   if (G.phase !== 'place') return out;
@@ -504,7 +515,7 @@ function toText(G, seat) {
 function checklist(G) {
   const size = track(G).sp.length, br = brakeVal(G), fin = isFinal(G), out = [], eng = G.keys.includes('en0');
   out.push({ k: 'axis', ok: G.pl.axis === 0, n: G.pl.axis });
-  if (eng) out.push({ k: 'air', ok: G.pl.pos >= size, n: size - G.pl.pos });
+  if (eng || G.mods.glide) out.push({ k: 'air', ok: G.pl.pos >= size, n: size - G.pl.pos });
   if (eng) { const lb = fin && G.landBrake >= 0 ? G.landBrake : br; out.push({ k: 'speed', ok: lb >= 2 && !(fin && G.landSpeed >= 0 && !slowOk(G, G.landSpeed)), n: lb }); }
   out.push({ k: 'planes', ok: planesOnTrack(G) === 0, n: planesOnTrack(G) });
   out.push({ k: 'gear', ok: G.pl.sw.lg.every(x => x), n: G.pl.sw.lg.reduce((a, x) => a + x, 0) });
@@ -515,7 +526,7 @@ function checklist(G) {
   return allow ? out.filter(x => allow.includes(x.k)) : out;
 }
 
-Object.assign(FA, { spinAt, groundHelp, slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, rrReserve, landingChecks, niceSlot,
+Object.assign(FA, { spinAt, groundHelp, slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, leftDice, rrReserve, landingChecks, niceSlot,
   _: { startRound, rollDice, endRound, lose, advance, applyEffect, afterAxis, afterEngines, nextTurn, removePlane, ALLKEYS } });
 if (typeof module === 'object' && module.exports) module.exports = FA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

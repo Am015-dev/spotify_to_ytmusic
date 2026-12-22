@@ -80,3 +80,10 @@ html:not(.ph) #acts:empty{display:none}
 }
 /* laptop: the landing goals are readable and clear of the screen's edge */
 html:not(.ph) #goal{padding:0 0 6px 8px;margin-top:-8px}html:not(.ph) #goal .ckrow{gap:3px 6px;padding-top:0}html:not(.ph) #goal .ck{height:28px;padding:0 8px}html:not(.ph) #goal .ck,html:not(.ph) #goal .ck *{font-size:16px}
+/* the add-on boxes: switches and marks in the flight picker, spaces closed by a rule of the flight */
+.bxb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:12px;padding:7px 12px}.bxb b{font-size:15px}.bxb span{font-size:13px;font-weight:600}
+.bxm{align-self:flex-start;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#7a3b6b;border-radius:6px;padding:1px 6px}
+.shutx{position:absolute;display:grid;place-items:center;border:3px solid #14202c;border-radius:16px;background:repeating-linear-gradient(45deg,#39434c 0 9px,#2b343c 9px 18px);cursor:help;padding:0}
+.shutx i{display:grid;place-items:center;width:52%;height:66%;border-radius:8px;border:2px solid #14202c;background:#6fae3f;color:#14202c;font:900 calc(var(--u)*.5)/1 system-ui,sans-serif}
+.gstrip.chk .ckrow:has(.ck:nth-child(7)),html.ph .gstrip.chk .ckrow:has(.ck:nth-child(7)){grid-template-columns:repeat(4,1fr);gap:4px}
+.badge.gld{display:grid;place-items:center;text-align:center;font-weight:900}

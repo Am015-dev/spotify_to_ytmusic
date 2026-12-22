@@ -74,6 +74,12 @@ function saveGame() { try { if (G && !G.result && UI.mode !== 'net' && !(UI.cfg 
 function hasSave() { try { return !!localStorage.getItem('fa_save'); } catch (e) { return false; } }
 function clearSave() { try { localStorage.removeItem('fa_save'); } catch (e) { } }
 // ---------- derived numbers for the panel ----------
+// the add-on boxes (boxes.js): off by default, the choice is remembered; every list of flights on the screen comes from here
+const boxOn = id => !!(UI.prefs.boxes && UI.prefs.boxes[id]);
+const boxesOn = () => FA.BOXES.filter(b => boxOn(b.id));
+const flightList = () => D.scenarios.concat(...boxesOn().map(b => b.scenarios));
+const boxMark = s => s.box ? h('i.bxm', FA.BOXES.find(b => b.id === s.box).name) : null;
+const flies = () => G.keys.includes('en0') || !!G.mods.glide;   // the approach strip is in play
 const trackOf = () => D.tracks[G.tk];
 const scenOf = () => FA.scen(G.sid);
 function altRows() { return D.alt[G.alt]; }

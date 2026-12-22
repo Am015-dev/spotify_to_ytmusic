@@ -17,9 +17,12 @@
 | Plane tokens | 12 | 12 | in: test: rules-test.js traffic: no plane left | BOOK |
 | Traffic die | 1 | 1 | in: test: rules-test.js traffic: dice results | LIST |
 | Altitude track, two sides | 1 | 1 | in: test: rules-test.js altitude | LIST |
-| Approach strips (double-sided; 11 airports, 21 flight sides used here) | 11 | 11 | part: space-by-space planes, traffic icons and tabs come from a second-hand digital copy, never compared with the printed strips; tests check totals and shape only | LIST |
+| Approach strips (11 double-sided; 21 flight sides) | 11 | 11 | in: test: rules-test.js track shapes and totals | LIST |
+| Strip sides compared space by space with printed pictures (pad-g, bwr-y) | 2 | 2 | in: every plane, traffic icon and corridor tab is equal | PHOTO |
+| Strip sides compared as far as the pictures show them (gcx-g, plm-r, cas-g, sea-r) | 4 | 4 | in: only part of each side is visible in public pictures; every visible space is equal | PHOTO |
+| Strip sides with no public picture | 15 | 15 | not public: numbers come from a second-hand digital copy; searched: both rule books, publisher pictures, print sheets, reviews. No contradiction found in the six sides that could be compared | LIST |
 | Flight booklets (rules pages) | 2 | 1 | ours: replaced by in-game help cards, coach and tutorial in our own words | BOOK |
-| Record of flights landed (tick on the scenario) | 1 | 1 | part: tick in the flight picker (ui3.js / ui5.js); no test | BOOK |
+| Record of flights landed (tick on the scenario) | 1 | 1 | in: tick in the flight picker; test: boxes-tap.js (won base flight and won box flight, kept apart, after a reload) | BOOK |
 | Module: fuel track and marker (start 20) | 1 | 1 | in: test: rules-test.js fuel watch | BOOK |
 | Module: fuel leak (uses the fuel track, space blocked) | 1 | 1 | in: test: rules-test.js fuel leak | BOOK |
 | Module: tail wind dial and marker | 1 | 1 | in: test: rules-test.js wind (3 tests) | BOOK |
@@ -49,7 +52,7 @@
 | Flight y6 Twin Spires (yellow): modules fuel; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
 | Flight y7 Grand Crossing (yellow): modules leak; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
 | Flight r1 Cloudspire (red): modules fuel + real time; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight r2 Seabright (red): modules trainee; ability cards 1 | 1 | 1 | part: flight card shows trainee + 1 ability only; our data.js also gives it the fuel module (remove "kero" from r2) | BOOK |
+| Flight r2 Seabright (red): modules fuel + trainee; ability cards 1 | 1 | 1 | in: corrected by the publisher from the second printing on: fuel module added, one plane less at the airport (ours: 1). The first printing of the flight card shows trainee only. test: boxes-test.js | FORUM |
 | Flight r3 Palmreach (red): modules wind + leak; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
 | Flight r4 Lake Orrin (red): modules leak + ice; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
 | Flight r5 Bowlrock (red): modules fuel + wind; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
@@ -96,32 +99,32 @@
 | A die with no legal space (books silent) |  | ours: our ruling: thrown away as the turn | rules-test.js: no legal place |
 | Player count: exactly 2; no solo mode in the box |  | ours: we add a computer crew mate (easy, normal, hard), pass-the-device and online play | logic-test.js |
 
-### Postcard airports (2023, off by default): not started
+### Postcard Airports (2023, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Printable promo airport strips (double-sided) | 7 | 0 | missing | PHOTO |
-| Flight x1 P1 (yellow): ice; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x1 P1 (black): fuel + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P2 (yellow): leak; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x1 P2 (black): real time + leak; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P3 (yellow): wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P3 (red): fuel + wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P4 (red): head wind + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P4 (black): head wind + ice + fuel + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P5 (yellow): ice; engines unusable; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x1 P5 (black): ice; engines unusable; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P6 (green): leak; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P6 (red): fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P7 (yellow): wind; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P7 (red): wind, start at 5000; ability cards 2 | 1 | 0 | missing | PHOTO |
+| Printable promo airport strips (double-sided) | 7 | 7 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P1 (yellow): ice; ability cards 2 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P1 (black): fuel + ice; ability cards 1 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P2 (yellow): leak; ability cards 2 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P2 (black): real time + leak; ability cards 1 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P3 (yellow): wind + trainee; ability cards 0 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P3 (red): fuel + wind + trainee; ability cards 0 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P4 (red): head wind + ice; ability cards 1 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P4 (black): head wind + ice + fuel + trainee; ability cards 0 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P5 (yellow): ice; engines unusable; ability cards 2 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P5 (black): ice; engines unusable; ability cards 1 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P6 (green): leak; ability cards 0 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P6 (red): fuel; ability cards 1 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P7 (yellow): wind; ability cards 0 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Flight x1 P7 (red): wind, start at 5000; ability cards 2 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base flight uses a strip from the box | adds: adds 7 airport strips and 14 flights built from base modules | missing |  |
-| Wind is a tail wind | replaces: head wind: the wind ring is set up upside down (P4) | missing |  |
-| Start at 6000 ft with a reroll token | exception: P7 red starts at 5000 ft, so no starting reroll and one round less | missing |  |
-| Engines are mandatory and move the plane | replaces: P5: engine spaces blocked, each player rolls 4 and plays 3, track and altitude each advance 1 at the end of every round, icy-runway brakes used | missing |  |
+| Base flight uses a strip from the box | adds: adds 7 airport strips and 14 flights built from base modules | in | boxes-test.js x1: 7 airports, 14 flights |
+| Wind is a tail wind | replaces: head wind: the wind ring is set up upside down (P4) | in | boxes-test.js x1 head wind |
+| Start at 6000 ft with a reroll token | exception: P7 red starts at 5000 ft, so no starting reroll and one round less | in | boxes-test.js x1 start at 5000 |
+| Engines are mandatory and move the plane | replaces: P5: engine spaces blocked, each player rolls 4 and plays 3, track and altitude each advance 1 at the end of every round, icy-runway brakes used | in | boxes-test.js x1 engines out (4 tests) |
 
 ### Return visits (2024, off by default): not started
 
@@ -150,7 +153,7 @@
 | Alarm token: co-pilot radio (reset with a blue 6) | 1 | 0 | missing | PHOTO |
 | Alarm token: concentration (reset with a 1, either colour) | 1 | 0 | missing | PHOTO |
 | Alarm token: landing gear (reset with an orange 3) | 1 | 0 | missing | PHOTO |
-| Alarm token: brakes (orange die; number hidden in the picture) | 1 | 0 | missing | PHOTO |
+| Alarm token: brakes (reset with an orange 2) | 1 | 0 | missing | PHOTO |
 | Alarm token: pilot radio (reset with an orange 5) | 1 | 0 | missing | PHOTO |
 | Penguin tokens (stand in for planes) | 6 | 0 | missing | BOOK |
 | Spare switches | 2 | 0 | missing | BOOK |

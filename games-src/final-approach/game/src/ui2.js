@@ -21,9 +21,12 @@ const ICO = {
 };
 const icoEl = grp => h('i.ic', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24">' + (ICO[grp] || '') + '</svg>' });
 // mandatory spaces of seat a that are still empty, and how many dice it has left: warn before a missing Axis / Engine die loses the flight
-function mandInfo(a) { if (!G || typeof a !== 'number' || a < 0 || G.phase !== 'place' || G.result) return null; const need = ['ax' + a, 'en' + a].filter(k => G.keys.includes(k) && !G.slots[k]), left = FA.unusedDice(G, a).length; return { need, left, tight: need.length > 0 && left > 0 && left <= need.length, lost: need.length > left }; }
+function mandInfo(a) { if (!G || typeof a !== 'number' || a < 0 || G.phase !== 'place' || G.result) return null; const need = ['ax' + a, 'en' + a].filter(k => G.keys.includes(k) && !G.slots[k]), left = FA.leftDice(G, a); return { need, left, tight: need.length > 0 && left > 0 && left <= need.length, lost: need.length > left }; }
 const needNames = need => need.map(k => FA.SLOT[k].grp === 'axis' ? 'Axis' : 'Engines').join(' and ');
 const SLOTWORD = { axis: 'Axis', engines: 'Engines', radio: 'Radio', gear: 'Gear', flaps: 'Flap', brakes: 'Brake', conc: 'Coffee', kero: 'Fuel', intern: 'Trainee', ice: 'Ice' };   // the word on each empty slot
+// a space closed by a rule of this flight: it stays on the panel under a crossed trainee token, a tap says why
+const CLOSED = { glide: 'Engines out: the plane glides 1 space a round.' };
+const shutSlot = (k, q) => css(h('button.shutx', { style: '--u:' + Math.round(q.w) + 'px', type: 'button', 'data-a': 'closed', 'data-k': k, 'aria-label': CLOSED[k] }, h('i', '×')), q);
 const GROUPS = [['gMain', 'Fill both every round', 'm', 'ax0'], ['gGear', 'Landing gear', 'p', 'lg0'], ['gBrakes', 'Brakes', 'p', 'br0'], ['gFlaps', 'Flaps', 'c', 'fl0'], ['gRadio', 'Radio', 'n', 'ra0'], ['gCoffee', 'Coffee', 'n', 'co0'], ['gIntern', 'Trainee', 'n', 'in0'], ['gFuel', 'Fuel', 'n', 'ke'], ['gWind', 'Wind', 'n', '']];   // card, title, colour, one of its spaces
 const SLOTLAB = k => { const S = FA.SLOT[k]; if (S.grp === 'gear' || S.grp === 'flaps') return S.vals.join('-'); if (S.grp === 'brakes' || S.grp === 'ice') return String(S.vals[0]); return ''; };
 function selectedLegal() {
@@ -50,7 +53,7 @@ function render() {
   pz.innerHTML = '';
   const dieSz = Math.max(30, Math.min(LY.k * 72, 80));
   // ---- approach window: the plane picture (tilt, gear, flaps, runway, planes ahead) with the approach strip along its bottom; chapter 1 has no strip
-  { const eng = G.keys.includes('en0'), inH = r.appr.h - 4, scene = inH >= 92, stripH = !eng ? 0 : scene ? Math.round(Math.max(44, Math.min(60, inH * .3))) : inH, hz = scene ? .44 : .62;
+  { const eng = flies(), inH = r.appr.h - 4, scene = inH >= 92, stripH = !eng ? 0 : scene ? Math.round(Math.max(44, Math.min(60, inH * .3))) : inH, hz = scene ? .44 : .62;
     const w = css(h('div.w.appr' + (eng ? '' : '.nostrip') + (scene ? '.scene' : ''), { 'aria-label': 'Approach track', 'data-hz': hz }, h('span.tl', 'Approach')), r.appr), cw = Math.max(Math.min((r.appr.w - 4) / size, 130), 46), tot = cw * size;
     if (G.lad || scene) w.appendChild(h('div', { html: sceneHTML(r.appr.w - 4, inH, stripH, hz) }).firstChild);
     if (eng) {
@@ -78,7 +81,7 @@ function render() {
       const tt = G.result ? '' : G.phase === 'brief' ? fw(R[1]) + ' first' : who(G.turn) === 'You' ? 'Your turn' : name(G.turn) + "'s turn";
       w.appendChild(h('div.altnow', h('b', 'R' + (G.round + 1) + '/' + n + ' · ' + R[0] + ' ft'), tm, tt ? h('span.fp.' + ((G.phase === 'brief' ? R[1] : G.turn) ? 'c' : 'p'), tt) : null));
       const dots = h('div.altdots.ftk', { 'aria-label': 'Dice left: ' + [0, 1].map(s => name(s) + ' ' + FA.unusedDice(G, s).length).join(', ') });
-      for (const s of [0, 1]) { const left = G.phase === 'brief' ? 4 : FA.unusedDice(G, s).length; for (let i = 0; i < G.dice[s].length; i++) dots.appendChild(h('i.dk.' + (s ? 'c' : 'p') + (i < left ? '.on' : ''), '')); if (!s) dots.appendChild(h('i.dsep', '')); }
+      for (const s of [0, 1]) { const left = G.phase === 'brief' ? 4 : FA.leftDice(G, s); for (let i = 0; i < G.dice[s].length; i++) dots.appendChild(h('i.dk.' + (s ? 'c' : 'p') + (i < left ? '.on' : ''), '')); if (!s) dots.appendChild(h('i.dsep', '')); }
       w.appendChild(dots);
     } else {
       const cw = r.alt.w / n;
@@ -89,7 +92,7 @@ function render() {
   { const done = ['ax0', 'ax1', 'en0', 'en1'].filter(k => G.keys.includes(k) && G.slots[k]).length, P = LY.mode === 'P', tl = n => Math.round(Math.max(14, Math.min(26, 17 * LY.k * (P ? 1.7 : 1.05)))) + 'px';
     for (const [g, t, c, k] of GROUPS) { const q = r[g]; if (!q) continue; const lock = ffLock(k), later = G.lad && k && !G.keys.includes(k) ? { lg0: 4, fl0: 4, br0: 5, ra0: 3, co0: 6 }[k] || 0 : 0, n = h('div.grp.' + c + (lock || later ? '.shut' : '') + (g === 'gMain' && done === 4 ? '.full' : ''), { 'data-g': g, style: 'font-size:' + tl() }); if (g === 'gBrakes') pz.style.setProperty('--gt', tl());
       if (g === 'gMain' && P) { for (const [w, d] of [['Axis', r.dial], ['Engines', r.gauge]]) n.appendChild(h('b.gh2', { style: 'left:' + (d.x + d.w / 2 - q.x) + 'px' }, w)); n.appendChild(h('span.gt.mid', 'Every round')); }
-      else n.appendChild(h('span.gt', g === 'gMain' && !G.keys.includes('en0') ? 'Fill it every round' : t));
+      else n.appendChild(h('span.gt', g === 'gMain' && !G.keys.includes('en0') ? 'Fill the Axis every round' : g === 'gWind' && G.mods.head ? 'Head wind ↓' : t));
       if (later) n.appendChild(h('span.gshut', 'Opens at stop ' + later));
       if (lock) { n.setAttribute('role', 'button'); n.dataset.a = 'shut'; n.dataset.n = t; n.dataset.r = lock; n.appendChild(h('span.gshut', 'Opens in round ' + lock)); }
       pz.appendChild(css(n, q)); } }
@@ -111,6 +114,7 @@ function render() {
   { const a = G.pl.axis, dl = h('div.dial.axd', { 'aria-label': 'Axis: ' + (a === 0 ? 'level' : Math.abs(a) + ' toward the ' + (a < 0 ? 'pilot' : 'co-pilot')) }, h('i', { style: 'transform:rotate(' + (a * 24) + 'deg)' + (UI.axA && Date.now() - UI.axA.t0 < 900 ? ';animation:axtilt .9s cubic-bezier(.3,1.5,.5,1) both;animation-delay:-' + (Date.now() - UI.axA.t0) + 'ms;--af:' + (UI.axA.from * 24) + 'deg;--at:' + (UI.axA.to * 24) + 'deg' : '') }), h('span', { style: 'position:relative;margin-top:44%' }, a === 0 ? 'level' : Math.abs(a) + (a < 0 ? ' left' : ' right')));
     pz.appendChild(css(dl, r.dial));
     // speed gauge: the blue marker (up to it the plane stays) and the orange marker (up to it one space, above it two) in their own corners, clear of the needles
+    if (G.mods.glide) { for (const k of ['en0', 'en1']) pz.appendChild(shutSlot('glide', r[k])); if (r.gauge) pz.appendChild(css(h('div.badge.gld', { 'aria-label': 'The plane glides 1 space after every round' }, h('span', LY.mode === 'P' ? 'Glide 1' : 'Glides 1 space')), r.gauge)); }
     if (r.gauge && G.keys.includes('en0')) pz.appendChild(css(h('div.gau', { 'data-b': G.pl.aeroB, 'data-o': G.pl.aeroO, 'data-s': UI.gSpd || 0, 'aria-label': 'Speed gauge: engine sum up to ' + G.pl.aeroB + ' stays, up to ' + G.pl.aeroO + ' moves one space, more moves two' + (G.speed >= 0 ? '; last speed ' + G.speed : '') }, h('span.mk.b', { title: 'Blue marker: a sum up to this stays put' }, '≤' + G.pl.aeroB), h('span.mk.o', { title: 'Orange marker: up to this moves 1, above moves 2' }, '≤' + G.pl.aeroO)), r.gauge));
     const bv = FA.brakeVal(G);
     if (r.brk && !ffLock('br0') && (G.keys.includes('br0') || G.mods.ice)) pz.appendChild(css(h('div.badge.brk', { 'aria-label': 'Brake value ' + bv + ': the landing speed may be at most this, checked when the second engine die is placed' }, h('span', bv ? 'Stops speed ' + bv : 'None set')), r.brk));
@@ -192,7 +196,7 @@ function dispPos() { return UI.hold && UI.hold.until > Date.now() ? UI.hold.pos 
 function showRecap(r, info) { roundFx(r, info || {}); }
 function hideRecap() { const el = $('#recap'); if (el) { el.hidden = true; el.innerHTML = ''; } UI.recapR = null; clearTimeout(UI.recapT); }
 // ---------- the dock: what to do now ----------
-function promptText() { return phPrompt(); }
+function promptText() { const t = phPrompt(); return UI.askWhy && isPh() ? UI.askWhy : t; }   // the phone has no preview row: the advice and its reason take the guide line's place
 function renderDock() {
   const v = actSeat(), pr = promptText(), mine = typeof v === 'number' && v >= 0 && mayAct(v) && FA.pending(G).includes(v);
   const p = $('#prompt'); if (p) { p.textContent = pr; p.className = (mine ? 'mine' : '') + (tutGame() && UI.ff && UI.ff.cur && pr === UI.ff.cur[1] ? ' coach' : ''); } const bp = $('#barprompt'); if (bp) { bp.textContent = pr; }
@@ -226,10 +230,15 @@ function renderDock() {
     }
   }
   // actions
-  const ac = $('#acts'); if (ac) { ac.innerHTML = ''; ac.appendChild(actions(v)); const cof = isPh() && si && si.querySelector('.cof'); if (cof) ac.insertBefore(cof, ac.firstChild);   // phone: the coffee stepper sits in the button row, also when only the dock is drawn again
+  const ac = $('#acts'); if (ac) { ac.innerHTML = ''; ac.appendChild(actions(v));
+    // "What should I do?" on every turn of yours, not only with Hints on
+    if (mine && G.phase === 'place' && !G.result && (G.pend ? G.pend.h === 'rr' && !G.pend.d.m[v] : G.turn === v)) ac.appendChild(h('button.btn.ask', { type: 'button', 'data-a': 'ask' }, 'What should I do?'));
+    const cof = isPh() && si && si.querySelector('.cof'); if (cof) ac.insertBefore(cof, ac.firstChild);   // phone: the coffee stepper sits in the button row, also when only the dock is drawn again
    
   }
   renderCheat(); fitDock();
+  // the prompt never cuts off with "...": it shrinks to 15 / 14 px, then wraps onto two 16 px lines inside the same 32 px row
+  { const pr = $('#prompt'); if (pr && isPh()) { pr.classList.remove('p2'); pr.style.fontSize = ''; const over = () => pr.scrollWidth > pr.clientWidth + 1; if (over()) { pr.style.fontSize = '15px'; if (over()) { pr.style.fontSize = ''; pr.classList.add('p2'); } } } }
 }
 const shortPh = () => isPh() && document.documentElement.classList.contains('ph-p') && !!window.matchMedia && matchMedia('(max-height:620px)').matches;
 function fitDock() {
