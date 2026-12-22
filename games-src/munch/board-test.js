@@ -19,7 +19,7 @@ for(const [name,W,H] of SIZES)for(const cs of ['light','dark']){if(cs==='dark'&&
   // the start dialog must fit
   const dl=await p.evaluate(()=>{const r=document.querySelector('#modal .dlg').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+.5});if(!dl)bad.push('start dialog does not fit');
   // rules from the start screen: popup over the start dialog, close with ✕
-  await p.click('#modal [data-a="rules"]');await p.waitForTimeout(300);if(!await p.isVisible('#dkRules'))bad.push('rules popup did not open');await p.click('#dkRules .gx-x');await p.waitForTimeout(300);
+  await p.click('#modal [data-a="rules"]');await p.waitForTimeout(300);if(!await p.isVisible('#gxr h2'))bad.push('rules popup did not open');await p.click('#gxr .gxr-x');await p.waitForTimeout(300);
   await p.evaluate(()=>{setSeed(21);AIDELAY=60});await p.click('#modal [data-start="F"]');await p.waitForTimeout(400);
   let r1=await check('game start');const heights=[r0.sh,r1.sh];let sawChoice=false,sawMid=false,clicks=0,popDone=false,turn0=await p.evaluate(()=>G.turn);
   for(let i=0;i<400&&clicks<40;i++){await p.waitForTimeout(90);
@@ -32,11 +32,11 @@ for(const [name,W,H] of SIZES)for(const cs of ['light','dark']){if(cs==='dark'&&
     if(!sawChoice&&(st.cb||clicks>2)){await p.waitForTimeout(600);await check('choice');await shot('choice');sawChoice=true}
     if(!popDone&&clicks>=2){popDone=true;
       // every popup: open, check it fits, close with ✕; open again, close with Esc
-      const pops=[['dkLog','[data-gx="dkLog"]'],['dkOpp','.opps .opp'],['dkRules','.gx-bar [data-gx="dkRules"]'],['dkCard','.hand [data-card]']];
+      const pops=[['dkLog','[data-gx="dkLog"]'],['dkOpp','.opps .opp'],['dkCard','.hand [data-card]']];
       for(const [id,sel] of pops){for(const how of ['x','esc']){const el=await p.$(sel);if(!el){bad.push('no opener for '+id);continue}await el.click();await p.waitForFunction(id=>{const d=document.getElementById(id);return d&&d.classList.contains('on')&&getComputedStyle(d).transform==='none'},id,{timeout:10000}).catch(()=>{});await p.waitForTimeout(60);
         const vis=await p.evaluate(id=>{const d=document.getElementById(id);const r=d.getBoundingClientRect();return {r:[r.left,r.top,r.right,r.bottom].map(Math.round).join(','),on:d.classList.contains('on'),fit:r.top>=0&&r.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,sh:document.documentElement.scrollHeight<=innerHeight}},id);
         if(!vis.on)bad.push(id+' did not open');if(!vis.fit)bad.push(id+' does not fit '+vis.r);if(!vis.sh)bad.push(id+' makes the page scroll');
-        if(how==='x'&&id!=='dkRules')await shot('popup-'+id);
+        if(how==='x')await shot('popup-'+id);
         if(how==='x')await p.click(`#${id} .gx-x`);else await p.keyboard.press('Escape');await p.waitForTimeout(320);
         const closed=await p.evaluate(id=>!document.getElementById(id).classList.contains('on')&&!document.querySelector('.gx-scrim.on'),id);if(!closed)bad.push(id+' did not close with '+how)}}
       // collapse and reopen the dock

@@ -1,0 +1,136 @@
+// The rules book (shell/gx-rules.js). Follows rules-notes.md, engine.js and cards.js. Pictures are the game's own card art, pieces and help icons.
+(function(){
+const def=f=>CARDS.find(f),art=k=>()=>{const c=def(c=>c.k===k)||def(c=>c.race===k||c.cls===k);return c?svgArt(c,c.k):''};
+const back=k=>()=>cardBack(k),H=(k,a)=>()=>HP[k](a),coin=n=>()=>HP.coin(String(n)),sh=(n,m)=>`<b class="tks${m?' mon':''}">${n}</b>`;
+// the worked example: a real fight with real cards
+const exFight=()=>{const one=(k,t)=>`<span style="display:grid;justify-items:center;gap:4px;width:74px"><span style="width:74px;height:74px">${art(k)().replace('<img','<img style="width:74px;height:74px;object-fit:contain"')}</span><span style="font-size:13px;font-weight:700;text-align:center;line-height:1.2">${t}</span></span>`;
+  return `<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:8px;padding:10px">${one('stompy','Stompy Boots +2')}${one('bucket','Brave Bucket +1')}${one('fizz','Doom Potion +5')}<b style="align-self:center">vs</b>${one('troll','Forum Troll, level 10')}</div>`};
+const PAGES=[
+ {id:'win',size:[88,88],title:'How you win',blocks:[
+  ['row',coin(10),'Reach level 10','Be the first hero there.'],
+  ['row',art('troll'),'Kill for the last level','You can only gain level 10 by killing a monster. A few special cards are exceptions.'],
+  ['row',art('favor'),'Heavenly Favor','It may also give Clerics the last level.'],
+  ['line','Selling items and go-up-a-level cards stop at level 9.']]},
+ {id:'pieces',title:'The pieces',blocks:[
+  ['row',coin(3),'Gold coin','A hero’s level.'],
+  ['row',sh(5),'Blue shield','A hero’s strength, or what an item adds to it.'],
+  ['row',sh(8,1),'Red shield','A monster’s strength, or what a boost adds.'],
+  ['row',H('die',5),'Die','Roll 5 or more to run away.'],
+  ['row',back('door'),'Door cards','Monsters, curses, races, classes and more.'],
+  ['row',back('tr'),'Treasure cards','Items, one-shot potions and level cards.']]},
+ {id:'turn',title:'Your turn in steps',blocks:[
+  ['step','<b>Get ready.</b> [[ready|Play, wear, sell or trade]].'],
+  ['step','<b>Kick open the door.</b> See [[door|what is behind it]].'],
+  ['step','<b>No monster?</b> [[nofight|Look for trouble or loot]].'],
+  ['step','<b>Tidy up</b> and tap <b>End turn</b>.'],
+  ['step','<b>Charity.</b> [[nofight|Give away extra cards.]]'],
+  ['note','A lightbulb button suggests a move when you want help.']]},
+ {id:'ready',size:[88,88],title:'Get ready',blocks:[
+  ['row',art('elf'),'Play cards','Play races, classes and items from your hand.'],
+  ['row',art('stompy'),'Change what you wear','Only on your own turn, outside a fight.'],
+  ['row',H('coin','1000'),'Sell items','Items worth 1,000 gold in one go buy one level. No change is given. Never to level 10.'],
+  ['row',H('gift'),'Trade','Swap or give an item on the table: tap <b>Trade</b>. Rivals can say no.'],
+  ['note','Then tap <b>Kick open the door</b>.']]},
+ {id:'door',size:[88,88],title:'Kick open the door',blocks:[
+  ['line','Turn over the top door card.'],
+  ['row',art('horde'),'A monster','You must [[fight|fight it]].'],
+  ['row',art('hexlvl'),'A curse','It hits you at once.'],
+  ['row',art('elf'),'Anything else','It goes into your hand.']]},
+ {id:'nofight',size:[88,88],title:'No fight? And charity',blocks:[
+  ['line','If you did not fight a monster, choose one:'],
+  ['row',art('inferno'),'Look for trouble','Fight a monster from your own hand.'],
+  ['row',back('door'),'Loot the room','Draw a door card face down, into your hand.'],
+  ['heading','Charity'],
+  ['row',H('hand'),'More than 5 cards','Dwarves may hold 6. Extras go to the lowest-level player. If that is you, discard them.']]},
+ {id:'fight',title:'Fighting',blocks:[
+  ['row',sh(9),'Your strength','Your level plus the bonuses of the items you wear, plus anything you play.'],
+  ['row',sh(8,1),'Monster strength','Its level plus any boosts. Several monsters are fought together.'],
+  ['line','You win if your strength is <b>higher</b>. A tie goes to the monster, unless you are a Warrior.'],
+  ['line','Leading? Tap <b>Fight!</b> Every other player then gets one more chance to play something.'],
+  ['note','Behind? [[join|Play a card]], [[help|ask for help]] or [[run|run away]].']]},
+ {id:'join',size:[88,88],title:'Anyone can join in',blocks:[
+  ['row',art('fizz'),'One-shot items','Potions and the like. They add to either side.'],
+  ['row',art('primordial'),'Monster boosts','They make a monster tougher or weaker.'],
+  ['row',art('uninvited'),'Wandering monsters','They add another monster to the fight.'],
+  ['row',art('hexlvl'),'Curses','They can be played on anyone: on your turn, during fights, or when someone else’s turn starts.'],
+  ['note','Watching a rival fight? Play a glowing card, or tap <b>Let it be</b>.']]},
+ {id:'help',title:'Asking for help',blocks:[
+  ['row',H('help'),'One helper','Ask one player, and promise them some of the treasure.'],
+  ['row',sh(14),'Strengths add up','Their strength is added to yours.'],
+  ['row',H('chest'),'Sharing','You gain the levels. The helper takes the promised treasures first.'],
+  ['line','An Elf helper also gains a level per monster killed, but never the winning level.'],
+  ['note','If you run away, your helper has to run too.']]},
+ {id:'example',title:'One fight',blocks:[
+  ['example',exFight,'You are level 4. You wear Stompy Boots and the Brave Bucket. A Forum Troll is behind the door.'],
+  ['step','Your strength: 4 + 2 + 1 = <b>7</b>. The Troll has 10, so you are losing.'],
+  ['step','You play the Fizzing Doom Potion: 7 + 5 = <b>12</b>.'],
+  ['step','12 beats 10. You win.'],
+  ['step','You go up to level 5 and draw the Troll’s 3 treasures.']]},
+ {id:'run',title:'Winning and running',blocks:[
+  ['row',H('level'),'You win','Gain a level per monster (some big ones give 2) and draw the treasures shown.'],
+  ['row',H('die',5),'You run away','Roll a die for each monster. On 5 or 6 you get away.'],
+  ['row',H('curse'),'You are caught','That monster’s <b>Mishap</b> happens to you.'],
+  ['line','Some monsters will not chase low levels. Items, powers and curses can change the roll.'],
+  ['note','Fleeing gives no reward.']]},
+ {id:'death',title:'Death',blocks:[
+  ['row',coin(5),'You keep','Your level, race, class and curses.'],
+  ['row',H('chest'),'You lose','Everything else. Starting with the highest level, the other players each take one card from your body. The rest is discarded.'],
+  ['row',back('door'),'You come back','On your next turn, with 4 new cards from each deck.']]},
+ {id:'items',size:[88,88],title:'Items',blocks:[
+  ['row',art('bucket'),'Headgear','Wear 1.'],
+  ['row',art('jerkin'),'Armor','Wear 1.'],
+  ['row',art('stompy'),'Footgear','Wear 1.'],
+  ['row',art('rascal'),'Two hands','Items that need hands share your 2.'],
+  ['row',art('buzzsaw'),'Big items','Only 1 at a time. Dwarves can have any number.'],
+  ['line','Items you cannot use are carried and give no bonus.'],
+  ['note','You can only change what you wear on your own turn, outside a fight.']]},
+ {id:'races',size:[88,88],title:'Races',blocks:[
+  ['line','You start as a human with no class.'],
+  ['row',art('elf'),'Elf','+1 to run away. +1 level for each monster you help someone kill.'],
+  ['row',art('dwarf'),'Dwarf','Any number of Big items, and a 6-card hand.'],
+  ['row',art('halfling'),'Halfling','Once a turn, sell one item for double. But -1 to run away.'],
+  ['row',art('mixed'),'Mixed Heritage','Two races. With one race you get its perks and no drawbacks.']]},
+ {id:'classes',size:[88,88],title:'Warrior and Wizard',blocks:[
+  ['row',art('warrior'),'Warrior','You win ties. In a fight, discard up to 3 cards for +1 each.'],
+  ['row',art('wizard'),'Wizard','Discard up to 3 cards for +1 each to run away. Or discard your whole hand (3 cards or more) to charm one monster away and keep its treasure.'],
+  ['row',art('double'),'Double Major','Two classes. With one class you get its perks and no drawbacks.']]},
+ {id:'classes2',size:[88,88],title:'Thief and Cleric',blocks:[
+  ['row',art('thief'),'Thief','Discard a card to give a fighter -2, once per victim per fight. Or discard one to steal a small item: roll 4 or more, else lose a level.'],
+  ['row',art('cleric'),'Cleric','Discard up to 3 cards for +3 each against undead. Or, instead of kicking the door, take the top discarded door card, then discard one.']]},
+ {id:'setup',title:'Setting up',blocks:[
+  ['row',coin(1),'Everyone starts','A level 1 human with no class.'],
+  ['row',back('door'),'4 door cards','Dealt to each hero.'],
+  ['row',back('tr'),'4 treasure cards','Dealt to each hero.'],
+  ['line','Before the first turn you may play any races, classes and items from your hand. Then tap <b>Ready</b>.'],
+  ['note','3 to 6 heroes. Choose computer skill and expansions under <b>Play</b>.']]},
+ {id:'exp',title:'Expansions',blocks:[
+  ['line','Each one is a switch under Play. Their cards carry a coloured letter.'],
+  ['table',[['Expansion','Letter','Brings'],['Orcs at the Door','O','[[orc|Orcs]], monsters, items'],['Songs and Small Folk','S','[[orc|Gnomes, Bards]]'],['Saddle Up','U','[[ride|Steeds, hirelings]]'],['Wild Things','W','[[ride|Rangers]], steeds'],['Shifting Cellars','C','[[dungeon|Dungeons, portals]]']]],
+  ['line','With a switch on, every hero starts with at least one new door card. The first doors (two for each hero) hold new cards from every expansion that is on.'],
+  ['note','Rivals get the same deal. After that the deck is an ordinary shuffle.']]},
+ {id:'orc',size:[88,88],title:'Orc, Gnome and Bard',blocks:[
+  ['row',art('orc'),'Orc (O)','When a curse hits you, you may lose a level instead, but not at level 1. Beat a monster alone by more than 10 for one extra level.'],
+  ['row',art('gnome'),'Gnome (S)','Alone in a fight, play a monster from your hand as an illusion and add its level. Items starting with G or N give +1. Monsters take you for a Halfling. The Sniffer never catches you.'],
+  ['row',art('bard'),'Bard (S)','See [[bard|the Bard’s song]].']]},
+ {id:'bard',size:[88,88],title:'The Bard',blocks:[
+  ['row',art('bard'),'Charm a helper','In your own fight, discard a card and pick a rival. Both roll. Roll higher and they must help for free, but never for the winning level.'],
+  ['row',H('chest'),'Lucky treasure','When you win on your turn, draw 1 extra treasure, then throw one back.']]},
+ {id:'ride',size:[88,88],title:'Steeds, hirelings, Ranger',blocks:[
+  ['row',def(c=>c.steed)?()=>svgArt(def(c=>c.steed),def(c=>c.steed).k):H('run'),'Steeds (U, W)','One each. A Big item that carries itself. Its run bonus replaces yours. Behind a door you may fight it instead: level twice its bonus, 1 level, 1 treasure.'],
+  ['row',art('porter'),'Hirelings (U, W)','One each, played any time. If you lose a fight, one can take the fall: discard it and you get away.'],
+  ['row',art('ranger'),'Ranger (W)','Discard as many cards as a monster has treasures. It becomes your steed, with that bonus. No level, no treasure.']]},
+ {id:'dungeon',title:'Boosters and dungeons',blocks:[
+  ['heading','Boosters (O, S, U, W)'],
+  ['line','Names that start with “…”. They count only while you wear a weapon, armor or headgear, whichever the card says. Change it, and the booster moves to the new one.'],
+  ['heading','Dungeons (C)'],
+  ['line','The big card beside the door is a rule for everybody.'],
+  ['line','A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight.'],
+  ['line','Four cards from your hand also buy a new dungeon.']]},
+ {id:'about',title:'About this version',blocks:[
+  ['line','Names, card texts and art are our own. The rules follow the card game it is based on.'],
+  ['line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'],
+  ['line','The helper takes the promised treasures first. Out of turn you play in set moments: fights, and before a rival kicks the door.'],
+  ['line','Left out: listening at the door, shared victory, more than one dungeon at a time, and hirelings who carry items.']]}];
+GXR.init({key:'doorkick-dungeon',title:'How to play',pages:PAGES,drawer:'dkRules',opens:'[data-a="rules"]',onClose:()=>schedule(),
+  colors:{paper:'#f8f0dc',ink:'#2a1a0a',soft:'#553d22',line:'#d8c49a',head:'#3a2210',headInk:'#fbf1d2',go:'#7a1f31',goInk:'#fff6dc',tile:'#efe0bd'}});
+})();
