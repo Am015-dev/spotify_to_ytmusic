@@ -1,5 +1,5 @@
 # New parts for the table (full rules, 22 Dec 2026)
-The engine for all of this is on the branch and tested; no screen shows it yet. This is the list for the drawing. The basic race is unchanged and stays the default first game.
+The engine and first screens for all of this are on the branch (src/full.js, in the style of the race-day table). This is the list for whoever draws it further. The basic race is unchanged and stays the default first game.
 Everything below is read from `src/data.js` (UPG, SYMBOLS, WEATHERS, ROADS, LEGEND_CARDS, EVENTS): draw from the data, do not copy texts into the drawing code.
 
 ## Start a race
@@ -171,9 +171,6 @@ Screens: season start (the races as a row), event card before each race, one gar
 
 Press corner (`G.press` = corner spaces): reporters stand there. Tap: "Cross this corner by slipstream, or 2 or more above its limit: get a sponsor card. Not if you spin."
 
-## Pictures needed (none yet, none reused silently)
-12 garage families, 5 sponsor cards, 6 weather tokens, 6 road signs, reporters, 10 event cards, back of the rivals' card, helmet. Each gets its own empty slot in assets.json when its screen is drawn.
-
-## When the screens are wired, delete the old house versions (only the old menu still uses them)
-data.js: the six cards coolant to tuned, UPG_IDS, DRAFT_PICKS, UPG_COPIES, WEATHER, WX_IDS, CHAMP_TRACKS. engine.js: draftPick, aiDraft, draftDone, champNew to champOver, the wx and upg options. title.js: "Garage cards", "Weather",
-champStart, champResult, runDraft, and the lines under "Our own additions". Tests R64 and the weather and championship lines of rules-test.js go with them.
+## Pictures
+Drawn in code in the kit of art.js: 11 garage families (the heat card uses the Heat picture; sponsor cards use the family picture with a gold edge). Signs, press camera and rival lines: fullMap() in full.js.
+No picture of their own yet: 10 event cards, 6 weather tokens (light and rain or snow over the land only), the rivals' card, the 5 sponsor firms. No slot in assets.json yet either.

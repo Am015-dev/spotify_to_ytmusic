@@ -239,6 +239,7 @@ const isPass = m => m.type === 'pass';
 // passing is only chosen when every other move makes things clearly worse
 function fixPass(ranks, W0, seat) {
   const pi = ranks.findIndex(r => isPass(r.m)); if (pi < 0) return;
+  if (W0.players[seat].season < 3 && ranks.length > 1) { ranks[pi].v = -1e9; return; }   // allowed by the rule book, never sensible: the best seasons are still to come
   let best = -1e9; ranks.forEach((r, i) => { if (i !== pi && r.v > best) best = r.v; });
   const base = V(W0, seat);
   const prep = ranks.some(r => r.m.type === 'prepare');
@@ -250,7 +251,7 @@ function chooseEasy(G, seat, rng) {
   const ms = HB.moves(G, seat);
   if (ms.length === 1) return ms[0];
   if (G.q) return ms[Math.floor(rng() * ms.length)];
-  const w = ms.map(m => m.type === 'prepare' ? 4 : m.type === 'play' ? (m.how === 'occupy' ? 3 : 2) : m.type === 'worker' ? 1 : 0.01);
+  const w = ms.map(m => m.type === 'prepare' ? 4 : m.type === 'play' ? (m.how === 'occupy' ? 3 : 2) : m.type === 'worker' ? 1 : G.players[seat].season < 3 ? 0 : 0.01);
   let tot = 0; for (const x of w) tot += x; let r = rng() * tot;
   for (let i = 0; i < ms.length; i++) { r -= w[i]; if (r <= 0) return ms[i]; }
   return ms[ms.length - 1];

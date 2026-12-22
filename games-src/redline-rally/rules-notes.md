@@ -40,7 +40,7 @@ Checked against the official rulebook as I know it (from memory, no rulebook tex
 
 Result: 0 numbers changed, 15 verified, 3 unsure (rows 13, 15 and 18). The data and engine are unchanged for these rows; rules-test.js still passes (240 games, 0 invariant failures).
 
-## Upgrades mode (round 2, own design, default off; replaced in the engine on 22 Dec by the garage below, goes when the new screens are wired)
+## Upgrades mode (round 2, own design, default off; removed on 22 Dec, see the garage below)
 Setup screen "Upgrades: Off / On". On: before the race each human drafts 3 upgrade cards one at a time from a shared pool (4 copies of each of 6), then the computer drivers pick 3 each. The picks are shuffled into that driver's deck; an upgrade is played like a speed card (it counts toward the gear's card count) and adds its own bonus. The six cards (names and numbers are this game's own): Coolant Line (speed 1, cools 2 more heat), Pit Crew (speed 0, cools 3), Grip Tyres (speed 2, corner limits +1 this move), Big Brakes (speed 1, limits +2), Rocket Pack (speed 5, adds a stress card to your discard), Tuned Engine (speed 3, cools 1). The count of upgrade cards per driver is checked as an invariant. Upgrades are not part of the official numbers above.
 
 ## Left out
@@ -88,7 +88,7 @@ Boost is not asked when even the smallest flip (1) would spin you (no real choic
 | No slipstream over the finish line | right | unchanged | logic-test |
 | Too few playable cards: no move, gear 1 | right, matches a public summary | unchanged | logic-test |
 Read in public summaries: too few cards, gear steps, boost once a turn. NOT found in one that day, taken from the brief: the bonus for being last, the flips, the finish line.
-Differences left: Stress and Heat supply is unlimited, tracks are our own, weather, garage cards and championship points use house values.
+Differences left in the basic race: Stress and Heat supply is unlimited. The rest: gate A below.
 In the first game a part leaves out the rules it has not told yet (first.js); part 4 is the full race.
 
 ## Gate A, 22 Dec 2026: the advanced half of the box
@@ -113,9 +113,9 @@ summaries (the pages themselves refused an automated reader). PAGE = a public ar
 | Event rules | none | 6 published (e1 e3 e4 e7 e9, and that e2 is a speed record); e2's exact rule, e5 e6 e8 e10 ours. Setup numbers published for e1 only. Which race e3 and e9 belong to is our reading | BOOK, LIST |
 | One new garage card per race, last on the grid may swap, grid by points, unused sponsor cards stay, one card kept for the next season | none | as published | BOOK |
 | 35 sponsor cards, 5 kinds, 7 of each, one use; press corner | none | as published, firms ours | BOOK, LIST |
-| Points 9 6 4 3 2 1; level: better place in the last race | same points, wins first | as published (in the season; the old championship until it is replaced) | BOOK |
+| Points 9 6 4 3 2 1; level: better place in the last race | same points, wins first | as published | BOOK |
 | 37 stress cards in the box | unlimited | 37 in every race with a new part; unlimited in the basic race | LIST, PAGE |
-| Up to 6 cars | 5 in the menu | engine 6; menu when the screens are wired | BOOK |
+| Up to 6 cars | 5 in the menu | 6 | BOOK |
 | Start cards 0, 5 and one heat | same, called house values | confirmed | BOOK, PAGE |
 Not verified: the 7 kinds above, copies per road sign, 8 rival cards, corner spacing of three circuits, five event rules, and the corner limit order of the 63-space circuit (taken as listed).
 Reading of our own where the booklet is silent: an automated rival uses the corner limit with its road sign; it takes one of the three places of event e1 but no card.
