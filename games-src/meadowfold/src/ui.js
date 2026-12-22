@@ -39,7 +39,7 @@ function newGame(o) {
 }
 function firstHuman() { for (var i = 0; i < G.np; i++) if (!G.seats[i].ai) return i; return 0; }
 function humans() { return G.seats.filter(function (s) { return !s.ai; }).length; }
-function hideOverlays() { ['#start', '#rs', '#pass'].forEach(function (s) { var e = $(s); if (e) e.hidden = true; }); try { GX.close(); } catch (e) { } }
+function hideOverlays() { ['#start', '#rs', '#pass', '#jy'].forEach(function (s) { var e = $(s); if (e) e.hidden = true; }); try { GX.close(); } catch (e) { } if (window.JY) JY.home(); }
 function nextActor() {
   if (!G || G.over) { if (G && G.over) setTimeout(showResults, UI.fast ? 0 : 500); return; }
   var s = E.seat();
@@ -154,7 +154,7 @@ function buzz(p) { try { if (GX.buzz) GX.buzz(p); } catch (e) { } }
 window.addEventListener('resize', function () { if (G) render(); });
 function render() {
   if (!G) return;
-  renderBar(); renderCentral(); renderEnd(); renderMap(); renderRail(); renderScorep(); renderDock(); renderLine(); placeRail();
+  renderBar(); renderCentral(); renderEnd(); if (window.JY) JY.strip(); renderMap(); renderRail(); renderScorep(); renderDock(); renderLine(); placeRail();
   if (window.tutRender) tutRender();
 }
 // phones: the three panel buttons sit in a column beside the valley (not in the top row); wide screens keep the right-hand rail
@@ -248,6 +248,7 @@ function valleySVG(s, o) {
   var h = ART.defs(f);
   h += '<g filter="url(#' + f + 'sh2)">' + C.list.map(function (k) { var xy = hexXY(k, r); return '<polygon points="' + ART.hexPts(xy[0], xy[1] + 8, r + 9) + '" class="edge"/>'; }).join('') + '</g>';
   h += '<g>' + C.list.map(function (k) { var xy = hexXY(k, r); return '<polygon points="' + ART.hexPts(xy[0], xy[1], r + 9) + '" class="plate"/>'; }).join('') + '</g>';
+  var gh = '';   // the +N pills: drawn after every hex so no token covers them
   C.list.slice().sort(function (a, b) { return hexXY(a, r)[1] - hexXY(b, r)[1]; }).forEach(function (k) {
     var xy = hexXY(k, r), st = s.board[k] || [], g = glow[k], cls = 'hx' + (g ? (o.still ? ' fitk' : ' glow') + (g === 2 ? ' home' : '') : '') + (o.flash === k ? ' land' : '') + (o.aim === k ? ' aim' : '') + (hp && hp.k === k ? ' hint' : '') + (plan[k] ? ' plan' : '');
     h += '<g class="' + cls + '"' + (o.still ? '' : ' data-k="' + k + '"') + (plan[k] ? ' data-need="' + esc(plan[k].t) + '"' : '') + (g && !o.still ? ' data-legal="1"' : '') + '>';
@@ -258,11 +259,11 @@ function valleySVG(s, o) {
     h += ART.terrain(st, xy[0], xy[1], r, f, false, o.z);
     if (s.cubes[k]) { var cv = s.cubes[k], an = typeof cv === 'number' ? E.card(cv).an : E.card(+String(cv).slice(1)).an; h += '<g class="cub">' + ART.cube(an, xy[0], ART.topY(st, xy[1], r), r * .9, typeof cv === 'number' ? '#ffe3b3' : '#e6d3fb', f) + '</g>'; }
     if (plan[k]) h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 4) + '" class="pring"/>';
-    if (g && gain[k]) h += '<g class="gain" transform="translate(' + xy[0] + ',' + (xy[1] + r * .5) + ') scale(' + (o.z || 1) + ') translate(' + -xy[0] + ',' + -(xy[1] + r * .5) + ')"><rect x="' + (xy[0] - 18) + '" y="' + (xy[1] + r * .3) + '" width="36" height="22" rx="11"/><text x="' + xy[0] + '" y="' + (xy[1] + r * .3 + 16.5) + '">' + (gain[k] > 0 ? '+' + gain[k] : '\u2212' + (-gain[k])) + '</text></g>';
     if (g === 2 && o.ghost) h += '<g class="ghost">' + ART.animal(o.ghost, xy[0], ART.topY(st, xy[1], r) - r * .05, r * .62, '#6b4e3a', f) + '</g>';
     h += '</g>';
+    if (g && gain[k]) { var cy = st.length ? xy[1] + r * .87 : xy[1] + r * .3 + 11; gh += '<g class="gain" transform="translate(' + xy[0] + ',' + cy + ') scale(' + (o.z || 1) + ') translate(' + -xy[0] + ',' + -cy + ')"><rect x="' + (xy[0] - 18) + '" y="' + (cy - 11) + '" width="36" height="22" rx="11"/><text x="' + xy[0] + '" y="' + (cy + 5.5) + '">' + (gain[k] > 0 ? '+' + gain[k] : '\u2212' + (-gain[k])) + '</text></g>'; }
   });
-  return { vb: (-pad) + ' ' + (-pad - top) + ' ' + W + ' ' + H, html: h };
+  return { vb: (-pad) + ' ' + (-pad - top) + ' ' + W + ' ' + H, html: h + gh };
 }
 function renderMap() {
   var s = G.seats[UI.view], svg = $('#map');
@@ -337,9 +338,16 @@ function gainText(ex) { return ex.slice().sort(function (x, y) { return Math.abs
 function flyGains(s, si, k, ex, svgSel, wait) {
   if (!moving()) return;
   var d = ex.reduce(function (t, e) { return t + e.d; }, 0), p = hexScreen(k, svgSel), tgt = $('.pill[data-seat="' + si + '"] b'); if (!d || !p || !tgt) return;
+  // start over a free neighbour: up, upper right, upper left, lower right, lower left, down (centres sqrt(3)*r apart, board units)
+  var C = E.cells(G.side), r = 40, xy = hexXY(k, r), at = function (o) { var x = xy[0] + o[0], y = xy[1] + o[1]; return C.list.filter(function (q) { var h2 = hexXY(q, r); return Math.abs(h2[0] - x) < .5 && Math.abs(h2[1] - y) < .5; })[0]; };
+  var nb = [[0, -R3 * r], [1.5 * r, -R3 * r / 2], [-1.5 * r, -R3 * r / 2], [1.5 * r, R3 * r / 2], [-1.5 * r, R3 * r / 2], [0, R3 * r]].filter(function (o) { var q = at(o); return !q || !(s.board[q] || []).length; });
+  var o = nb.length ? nb[0] : [0, -R3 * r], x = Math.min(Math.max(p[0] + o[0] * p[2], 24), innerWidth - 24), y = Math.min(Math.max(p[1] + o[1] * p[2], 24), innerHeight - 24);
   var tb = tgt.getBoundingClientRect(), e = document.createElement('div'); e.className = 'flyn' + (d < 0 ? ' neg' : '') + (s.ai ? ' rv' : ''); e.textContent = (d > 0 ? '+' : '\u2212') + Math.abs(d);
-  e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; e.style.setProperty('--dx', (tb.left + tb.width / 2 - p[0]) + 'px'); e.style.setProperty('--dy', (tb.top + tb.height / 2 - p[1]) + 'px'); e.style.animationDelay = wait + 'ms';
-  document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1300 + wait);
+  e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.animationDelay = wait + 'ms';
+  document.body.appendChild(e);
+  // the bubble rests lifted 130% of its height (mffly): anchor it so that resting centre is (x, y)
+  var top = y + e.offsetHeight * .8; e.style.top = top + 'px'; e.style.setProperty('--dx', (tb.left + tb.width / 2 - x) + 'px'); e.style.setProperty('--dy', (tb.top + tb.height / 2 - top) + 'px');
+  setTimeout(function () { e.remove(); }, 1300 + wait);
 }
 // ---------- planning: how far a card is from your valley ----------
 function needFor(st, n, cube) {   // tokens to add so this hex shows n, or null if it can't any more
@@ -437,7 +445,7 @@ function renderStrip(rowH, mineH, rowL, mineL) {   // the cards on the table; ph
   var ready = myTurn() && !row ? false : myTurn() && E.moves().some(function (m) { return m.t === 'cube'; });
   sp.innerHTML = (foe ? '<div class="shead foe"><b>' + (row ? 'Animals to invite' : esc(vs.name) + '\'s valley and cards') + '</b>' + (UI.busy || E.seat().ai ? '' : '<button type="button" class="btn" id="backB">Back to mine</button>') + '</div>' :
     '<div class="shead" role="tablist">' + tab('row', 'Animals') + tab('mine', 'My cards <em' + (ready ? ' class="rd"' : '') + '>' + (ready ? 'Ready' : E.active(vs) + '/4') + '</em>') + '<button type="button" class="tab sc" data-pp="score" aria-expanded="false">Scoring</button></div>') +
-    '<div class="srow">' + items.slice(UI.sp * 2, UI.sp * 2 + 2).join('') + (n > 1 ? '<button type="button" class="spg" id="spNext" aria-label="More cards, page ' + (UI.sp + 1) + ' of ' + n + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><b>' + (UI.sp + 1) + '/' + n + '</b></button>' : '') + '</div>';
+    '<div class="srow">' + items.slice(UI.sp * 2, UI.sp * 2 + 2).join('') + (n > 1 && row ? '<button type="button" class="spg all" id="spAll" aria-label="Compare all ' + items.length + ' animals"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><b>All ' + items.length + '</b></button>' : n > 1 ? '<button type="button" class="spg" id="spNext" aria-label="More cards, page ' + (UI.sp + 1) + ' of ' + n + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><b>' + (UI.sp + 1) + '/' + n + '</b></button>' : '') + '</div>';
 }
 function renderDock() {
   var T = G.turn, s = G.seats[UI.view], mine = myTurn(), h = '', cs = E.seat(), both = false, HM = UI.look || UI.hintMove;
@@ -508,6 +516,7 @@ function onTap(e) {
   var p = t.closest('[data-pocket]'); if (p) { if (myTurn()) act({ t: 'take', i: +p.dataset.pocket }); return; }
   var ht = t.closest('[data-h]'); if (ht && myTurn()) { UI.sel = { kind: 'tok', h: +ht.dataset.h }; SND.card(); render(); return; }
   var tb = t.closest('[data-tab]'); if (tb) { var same = UI.tab === tb.dataset.tab; UI.tab = tb.dataset.tab; UI.sp = 0; render(); if (same) bump('[data-tab="' + UI.tab + '"]'); return; }
+  if (t.closest('#spAll')) { openPanel('dock', 'row'); return; }   // every offered animal side by side
   if (t.closest('#spNext')) { UI.sp = (UI.sp || 0) + 1; render(); return; }
   var rw = t.closest('[data-row]'); if (rw) { bigCard(+rw.dataset.row); return; }
   var ci = t.closest('[data-ci]'); if (ci && myTurn()) { var v = ci.dataset.ci === 'S' ? 'S' : +ci.dataset.ci; UI.sel = (UI.sel && UI.sel.kind === 'card' && UI.sel.ci === v) ? null : { kind: 'card', ci: v }; if (UI.sel && UI.pp === 'dock') { UI.pp = null; document.documentElement.removeAttribute('data-pp'); syncPanels(); } render(); if (UI.sel && !$$('#map .glow').length) { var pl = planFor(G.seats[UI.view], ci.dataset.ci === 'S' ? G.seats[UI.view].spirit.id : G.seats[UI.view].cards[v].id); toast(pl ? 'Needs ' + planText(pl) + '. The faded tokens show where.' : 'This habitat no longer fits.'); } return; }
@@ -621,7 +630,7 @@ function hint() {
   UI.hintMove = m;
   if (m.t === 'place') UI.sel = { kind: 'tok', h: m.h };
   if (m.t === 'cube') { UI.sel = { kind: 'card', ci: m.ci }; UI.tab = 'mine'; }
-  if (m.t === 'card') UI.tab = 'row';
+  if (m.t === 'card') { UI.tab = 'row'; UI.sp = m.i >> 1; }   // the hinted card is on screen
   render();
   toast({ take: 'Try the glowing pocket.', place: 'Try the glowing hex.', card: 'Invite the glowing animal.', cube: 'Settle the animal on the glowing hex.' }[m.t]);
 }
@@ -642,6 +651,7 @@ function whyWin() {   // one line: where the game was won or lost
 }
 function showResults() {
   if (!G || !G.over || !G.result) return;
+  if (window.JY) { JY.housed(); if (UI.mode === 'journey') return JY.result(); }
   var endEl = $('#endw'); if (endEl) endEl.hidden = true;   // no stale countdown pill behind the result panel
   var R = G.result, win = R.winners, me = firstHuman(), t;
   if (G.solo) t = R.suns.total + ' sun' + (R.suns.total === 1 ? '' : 's') + '!';
@@ -678,7 +688,7 @@ function showTitle() {
     ART.cube('heron', 104, 146, 34, null, 't') + ART.cube('fox', 186, 150, 34, null, 't') + '</svg>';
   var seg = function (name, vals, cur) { return '<div class="seg" role="group" aria-label="' + name + '">' + vals.map(function (v) { return '<button type="button" data-set="' + name + '" data-v="' + v[0] + '" class="' + (String(cur) === String(v[0]) ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div>'; };
   st.innerHTML = '<div class="tcard">' + deco + '<h1>Meadowfold</h1><p class="sub">Build a valley. Invite its animals.</p>' +
-    '<div class="tbtns"><button type="button" class="btn primary big" id="tutB">Learn to play (2 min)</button>' + (hasSave ? '<button type="button" class="btn big" id="resB">Continue game</button>' : '') + '<button type="button" class="btn big" id="goB">Play now</button></div>' +
+    '<div class="tbtns"><button type="button" class="btn primary big" id="tutB">Learn to play (2 min)</button>' + (hasSave ? '<button type="button" class="btn big" id="resB">Continue game</button>' : '') + '<div class="twob"><button type="button" class="btn big" id="goB">Play now</button>' + (window.JY ? '<button type="button" class="btn big" id="joB">Journey<small>' + JY.where() + '</small></button>' : '') + '</div></div>' +
     '<details class="opts"' + (UI.optOpen ? ' open' : '') + '><summary>Game options: ' + esc(optSum(c)) + '</summary><div class="setup"><label>Players</label>' + seg('mode', [['quick', 'Vs computer'], ['solo', 'Solo'], ['hot', 'Pass & play']], c.mode) +
     (c.mode === 'quick' ? '<label>Computer</label>' + seg('ai', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], c.ai) + '<label>Rivals</label>' + seg('np', [[2, '1'], [3, '2'], [4, '3']], c.np) : '') +
     (c.mode === 'hot' ? '<label>Players</label>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], c.np) : '') +
@@ -687,6 +697,7 @@ function showTitle() {
     '</div></details></div>';
   $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; showTitle(); if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
   $('#goB').onclick = function () { startFromSetup(); };
+  if (window.JY) $('#joB').onclick = function () { JY.map(); };
   $('#tutB').onclick = function () { if (window.GXST) GXST.picker(); };
   var rb = $('#resB'); if (rb) rb.onclick = function () { if (!load()) newGame(); };
 }
@@ -698,8 +709,9 @@ function startFromSetup() {
   var names = ['You', 'Wren', 'Basil', 'Juniper'];
   return newGame({ np: c.np, humans: 1, ai: c.ai, side: c.side, spirits: c.spirits, seats: names.slice(0, c.np).map(function (n, i) { return { name: c.np === 2 && i ? 'Rival' : n, ai: i ? c.ai : null }; }) });
 }
-function save() { if (!G || G.over || UI.mode === 'tut' || UI.fast) return; try { localStorage.setItem('mf_save', JSON.stringify({ G: G, cfg: UI.cfg, mode: UI.mode })); } catch (e) { } }
-function load() { try { var d = JSON.parse(localStorage.getItem('mf_save')); if (!d || !d.G) return false; G = d.G; UI.cfg = d.cfg; UI.mode = d.mode; UI.undo = []; UI.sel = null; hideOverlays(); document.documentElement.classList.add('mf-play'); UI.view = firstHuman(); render(); nextActor(); return true; } catch (e) { return false; } }
+function saveKey(m) { return m === 'journey' ? 'mf_save_j' : 'mf_save'; }   // a journey game never overwrites a normal one
+function save() { if (!G || G.over || UI.mode === 'tut' || UI.fast) return; try { localStorage.setItem(saveKey(UI.mode), JSON.stringify({ G: G, cfg: UI.cfg, mode: UI.mode })); } catch (e) { } }
+function load(mode) { try { var d = JSON.parse(localStorage.getItem(saveKey(mode))); if (!d || !d.G) return false; G = d.G; UI.cfg = d.cfg; UI.mode = d.mode; UI.undo = []; UI.sel = null; hideOverlays(); document.documentElement.classList.add('mf-play'); UI.view = firstHuman(); render(); nextActor(); return true; } catch (e) { return false; } }
 
 // ---------- boot ----------
 function boot() {

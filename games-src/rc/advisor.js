@@ -157,8 +157,12 @@ function suggestCore(keep){const hs=G.chars.filter(c=>c.human&&!c.dead).map(c=>c
   for(const c of living())if(c.human&&nearDeath(c)&&!restPlanned(c.i)){const p=humanFree().find(q=>q.c===c.i)||allPawns().find(q=>q.c===c.i);if(p&&!placeWhy(p.id,'rest',null)||p&&placedIds().has(p.id)){const snap=JSON.stringify(G.plan);unplace(p.id);if(place(p.id,'rest',null))G.plan=JSON.parse(snap)}}
   if(!planLegal()&&!keep){clearPlan(hs);aiPlan(hs.concat(G.chars.filter(c=>c.npc).map(c=>c.i)))}
   return {lines,why:whyBy}}
-function suggestPlan(){if(!planOpen())return '';const L=(typeof ADVLOOK!=='undefined'?ADVLOOK:G.learn)?lookSuggest():null;if(L){UI.sugWhy=L.why;refresh();return L.lines.join('\n')}
-  const r=suggestCore(false);UI.sugWhy=r.why;refresh();return r.lines.join('\n')}
+// jobs the player has already given: pawn id -> job
+function myPlaced(hs){const o={};for(const a of G.plan.acts)for(const id of a.pw){const p=pawnInfo(id);if(p&&(p.c==null||hs.includes(p.c)))o[id]=JSON.stringify([a.type,a.tgt])}return o}
+function keptMine(m){const now={};for(const a of G.plan.acts)for(const id of a.pw)now[id]=JSON.stringify([a.type,a.tgt]);return Object.keys(m).every(id=>now[id]===m[id])}
+function suggestPlan(){if(!planOpen())return '';const L=(typeof ADVLOOK!=='undefined'?ADVLOOK:G.learn)?lookSuggest():null;if(L){UI.sugMoved=false;UI.sugWhy=L.why;refresh();return L.lines.join('\n')}
+  // the pawns you placed yourself stay where they are: only the free ones get a job. Only when no legal plan keeps them there is the day planned afresh (UI.sugMoved: the toast says so)
+  const mine=myPlaced(G.chars.filter(c=>c.human&&!c.dead).map(c=>c.i)),keep=Object.keys(mine).length>0,snap=JSON.stringify(G.plan);UI.sugMoved=false;let r=suggestCore(keep);if(keep&&(!keptMine(mine)||!planLegal())){G.plan=JSON.parse(snap);r=suggestCore(false);UI.sugMoved=true}UI.sugWhy=r.why;refresh();return r.lines.join('\n')}
 // ----------  Suggest looks ahead: several whole plans (each priority first, the greedy plan, the computer's), each with or without wood on the
 // signal pile, are played out to the next morning a few times on reshuffled decks (the real engine, on a copy); the plan that keeps everyone
 // healthiest and the rescue on schedule wins. Only the plan comes back: nothing of the trial runs is kept.
@@ -178,9 +182,9 @@ function advSim(json,seed){const keep=G;let sc=-1e9;try{G=JSON.parse(json);G.rng
 function lookSuggest(){if(UI.sim||typeof stateScore!=='function')return null;const hs=G.chars.filter(c=>c.human&&!c.dead).map(c=>c.i);if(!hs.length)return null;
   const base=JSON.stringify(G),fx0=UI.fx.length,la=UI.lastAct,busy=UI.recBusy;const before0=new Set();
   {const g0=JSON.parse(base);for(const a of g0.plan.acts)for(const id of a.pw){const q=(()=>{const k=G;G=g0;const r=pawnInfo(id);G=k;return r})();if(q&&(q.c==null||!hs.includes(q.c)))before0.add(id)}}
-  const cands=[];const seen=new Set();let pileMax=0;
+  const mine=myPlaced(hs);const cands=[];const seen=new Set();let pileMax=0;
   UI.sim=1;UI.recBusy=1;const mr=Math.random;let rs=(G.seed*7+G.round*104729+G.logN)>>>0;Math.random=()=>{rs=(rs*1664525+1013904223)>>>0;return rs/4294967296};
-  try{clearPlan(hs);const cleared=JSON.stringify(G);
+  try{if(!Object.keys(mine).length)clearPlan(hs);const cleared=JSON.stringify(G);
     if(G.scen==='marooned'){const room=SCEN.marooned.pileRoom();pileMax=Math.max(0,Math.min(room,G.res.wood-committed().wood))}
     const piles=[0];if(pileMax>0)piles.push(pileMax);if(pileMax>2)piles.push(Math.ceil(pileMax/2));
     const open=priorities().filter(p=>!p.done&&p.act).slice(0,6);
@@ -189,7 +193,7 @@ function lookSuggest(){if(UI.sim||typeof stateScore!=='function')return null;con
       try{if(kd.k==='greedy')suggestCore(true);
         else if(kd.k==='first'){const p=priorities().filter(q=>!q.done&&q.act)[kd.i];if(!p)continue;if(doJob(p.act.type,p.act.tgt,p.act.alt,p.lead))continue;suggestCore(true)}
         else{AIW.noise=kd.n;aiPlan(hs.concat(G.chars.filter(c=>c.npc).map(c=>c.i)));AIW.noise=0}}catch(e){AIW.noise=0;continue}
-      if(!planLegal())continue;
+      if(!planLegal()||!keptMine(mine))continue;
       // the hard rule still holds: anyone close to death rests
       if(living().some(c=>c.human&&nearDeath(c)&&!restPlanned(c.i)&&!placeWhy((allPawns().find(q=>q.c===c.i)||{}).id,'rest',null)))continue;
       const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length]))+'|'+G.sc.pile;if(seen.has(key))continue;seen.add(key);cands.push({js:JSON.stringify(G),pn,kd})}

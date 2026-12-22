@@ -58,15 +58,19 @@ async function run(size, base) {
   const emptyBub = async where => { const e = await p.evaluate(() => [...document.querySelectorAll('#na-coach, .gxh-bub, .gxt-bub, .gxst-card, .gxst-card p')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 8 && r.height > 8 && c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > 0.05 && !e.closest('[hidden]') && !(e.innerText || '').trim(); }).map(e => (e.id ? '#' + e.id : '.' + String(e.className).split(' ')[0]))); e.forEach(x => empties.add(x + ' @' + where)); };
   const phase = () => p.evaluate(() => ({ g: GXST.state().phase, ph: G.phase, r: G.round, bf: !!document.querySelector('#bfdial:not([hidden])') }));
   // fly the lesson with the given move spec; returns when the card says win or fail
+  // the card's goal text at each step of the aim lesson (filled by fly)
+  const goalNow = () => p.evaluate(() => { const g = document.querySelector('.gxst-goal'); return g ? g.textContent.trim() : ''; });
+  const goalAt = {};
   async function fly(sp) {
     await tick(p, 600);
     const until = async (f, n) => { for (let i = 0; i < (n || 12); i++) { if (await p.evaluate(f)) return true; await tick(p, 300); } return false; };
-    for (let tries = 0; tries < 6; tries++) {
+    for (let tries = 0; tries < 40; tries++) {   // the ring is placed by the board's next repaint, which this test slows to one in 2500 game ms: wait for it
       if (await p.evaluate(() => !!document.querySelector('#bfdial:not([hidden]) .ditem'))) break;
       if (await rectOf('.bfring.need')) await tap('.bfring.need', 'ship ring');
       await tick(p, 400);
     }
     await until(() => !!document.querySelector('#bfdial:not([hidden]) .ditem'));
+    if (!goalAt.dial) goalAt.dial = await goalNow();
     if (sp.dial) {
       const k = await p.evaluate(d => { const s = ship('s1'); const ix = dialOf(s).findIndex(m => m.s === d[0] && m.t === d[1] && (d[2] == null || m.d === d[2])); return BF.dlist.findIndex(o => o.i === ix); }, sp.dial);
       if (k < 0) { ok(false, 'dial item for ' + sp.dial + ' is on the wheel'); return; }
@@ -92,7 +96,7 @@ async function run(size, base) {
       if (await rectOf('#bftap span')) { await tap('#bftap span', 'go on'); same = 0; continue; }   // a rival step waits for the player's tap
       if (q.ph === 'plan' && q.r >= 2) return await st();
       if (q.cur && q.cur !== 's1' && q.ph !== 'amod' && q.ph !== 'dmod') continue;
-      if (q.ph === 'action') { const a = sp.act; if (a && await tap('.bfact[data-bfa="' + a + '"]', 'action ' + a, 6)) { } else if (a && (did.aw = (did.aw || 0) + 1) < 8) { } else await tap('.bfact[data-bfa="skip"]', 'skip action'); continue; }
+      if (q.ph === 'action') { if (!goalAt.act) goalAt.act = await goalNow(); const a = sp.act; if (a && await tap('.bfact[data-bfa="' + a + '"]', 'action ' + a, 6)) { } else if (a && (did.aw = (did.aw || 0) + 1) < 8) { } else await tap('.bfact[data-bfa="skip"]', 'skip action'); continue; }
       if (q.ph === 'target') { if (sp.fire === false) await tap('[data-act="fire"][data-w="skip"]', 'hold fire', 4); else if (!(await tap('.bftgt', 'target', 14))) await tap('[data-act="fire"][data-w="skip"]', 'hold fire'); continue; }
       if (q.ph === 'amod' && q.cur === 's1') {
         if (sp.spend === 'focus' && !did.spend && await tap('[data-act="amod"][data-k="focus"]', 'use focus', 4)) { did.spend = 1; continue; }
@@ -150,7 +154,9 @@ async function run(size, base) {
     for (let i = 0; i < 8 && s.overlap; i++) { await tick(p, 300); s = await st(); }   // the card moves off the target once the board settles: wait on the state
     ok(!s.overlap, size + ' ' + id + ': card does not cover the hinted target');
     await p.evaluate(() => { GXST.retry && GXST.retry(); }); await tick(p, 1500);
+    if (id === 'aim') { for (const k of Object.keys(goalAt)) delete goalAt[k]; goalAt.start = await goalNow(); }
     const res = await fly(sv);
+    if (id === 'aim') ok(!!goalAt.start && !!goalAt.dial && !!goalAt.act && goalAt.start !== goalAt.dial && goalAt.dial !== goalAt.act && goalAt.start !== goalAt.act, size + ' aim: goal text changes at start, dial open and action (' + [goalAt.start, goalAt.dial, goalAt.act].join(' | ') + ')');
     if (process.env.DEBUG) console.log('  shots', JSON.stringify(await p.evaluate(() => NBL.shots)));
     if (SHOTS && res) await p.screenshot({ path: path.join(SHOTS, size + '-' + id + '-win.png') });
     await emptyBub(id + ' end');

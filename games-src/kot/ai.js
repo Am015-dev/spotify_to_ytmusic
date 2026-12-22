@@ -180,7 +180,18 @@ function aiEvoToPlay(p){for(let k=0;k<p.hand.length;k++){if(!evoUsable(p,k))cont
   return -1}
 function aiStep(){
   if(!G||G.winner||UI.choice||UI.busy)return;if(typeof NET!=='undefined'&&NET.on&&NET.role==='client')return;const p=cur();if(p.human)return;
+  if(G.phase==='buy'&&aiWait(p))return;
   if(G.phase==='roll')aiRollStep(p);else if(G.phase==='buy')aiBuyStep(p)}
+/* after a rival's dice and after each card it takes, the table waits for a tap anywhere (Menu > Speed > Fast runs on) */
+function aiWait(p){const k=G.gid+':'+G.tid+':'+G.active+':'+G.market.join();
+  if(UI.went===k||!ANIM||AIDELAY<50||UI.speed===2||(typeof NET!=='undefined'&&NET.on)||(window.GXST&&GXST.active())||(typeof BF!=='undefined'&&BF.fast)||!G.pl.some(q=>q.human&&q.alive)){aiGoOn(0);return false}
+  if(UI.wait!==k){const first=!UI.went||UI.went.split(':')[1]!==String(G.tid);UI.wait=k;
+    UI.wline=first?(UI.rline||mname(p)+' scored nothing'):String(UI.banner||'').replace(/<[^>]+>/g,'').replace(/ \(.*$/,'');
+    let el=document.getElementById('aiwait');if(!el){el=document.createElement('div');el.id='aiwait';el.innerHTML='<span>Tap to go on</span><button type="button" class="btn">Skip to my turn</button>';document.body.appendChild(el)}
+    el.hidden=false;render()}
+  return true}
+function aiGoOn(tap){const el=document.getElementById('aiwait');if(el)el.hidden=true;if(!UI.wait)return;if(tap)UI.went=UI.wait;UI.wait=null;if(tap){render();schedule()}}
+document.addEventListener('click',e=>{if(!UI.wait||!e.target.closest('#aiwait'))return;e.stopPropagation();if(e.target.closest('button')&&typeof bfSpeed==='function')bfSpeed();aiGoOn(1)},true);
 function schedule(){if(!G||G.winner||UI.choice||UI.busy||UI.info||UI.rules||UI.pending||UI.paused||((UI.intro||(UI.coach>=0&&UI.freeze))&&!(typeof NET!=='undefined'&&NET.on)))return;if(typeof NET!=='undefined'&&(NET.role==='client'&&NET.on))return;if(!['roll','buy'].includes(G.phase)||isHuman(G.active))return;
   UI.pending=true;setTimeout(()=>{UI.pending=false;aiStep()},ANIM?(G.phase==='roll'&&!G.aiMarked?AIDELAY*1.1:AIDELAY):0)}
 function cardKeepValue(p,id){const C=CARDS[base(id)];return C.v!==undefined?C.v:3}

@@ -137,6 +137,24 @@
   ];
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
 
+  var STEP = {
+    keep: function(){var me=M(),kept=G.dice.filter(function(d){return d.k}),three=kept.filter(function(d){return d.f==='3'}).length;
+        if(kept.length>three)return 'Not that die: three alike score. Tap it again.';
+        if(!L.n&&three<2)return "You're "+nm(me)+": 20★ or last standing wins. Tap both 3s.";
+        if(!L.n)return 'Kept. Now tap Roll to reroll the rest.';
+        return three<3?'Tap every 3: three alike score stars.':'Tap SMASH! to score your three 3s.';},
+    enter: function(){return 'Tap all four 3s, then tap SMASH!';},
+    claws: function(){return 'Tap the three claws, then tap SMASH!';},
+    city: function(){return L.n?'Keep every claw, then tap SMASH!':'Tap both claws, tap Roll, then SMASH!';},
+    heal: function(){return L.n?'Keep every heart, then tap SMASH!':'Tap both hearts, tap Roll, then SMASH!';},
+    buy: function(){var k=G.market.filter(function(c){return CARDS[base(c)].t==='K'})[0];return G.phase==='buy'&&k?'Tap '+CARDS[base(k)].n+' (it lasts), then BUY.':'Tap SMASH! to collect your energy.';},
+    sweep: function(){if(G.phase!=='buy')return 'Tap SMASH! first.';return G.market.some(function(x,k){return canBuy(M(),k)})?'Tap a card, then tap BUY.':'Tap ♻ to deal three new cards: 2⚡.';},
+    yield: function(){return UI.choice?'Tap Yield: one more hit knocks you out.':'Tap Yield when asked, to stay alive.';},
+    win20: function(){return G.phase==='buy'?'Tap End turn to win.':'Tap all three 3s, then tap SMASH!';},
+    game: function(){return G.phase==='buy'?'Buy a card, or tap End turn.':'Tap matching numbers, tap Roll, then SMASH!';}
+  };
+  var say = function(){ var s=window.GXST&&GXST.active(),e=document.querySelector('.gxst-play .gxst-goal'); if(!s||!e||!STEP[s.id]||!G)return; var t=STEP[s.id](); if(e.textContent!==t)e.textContent=t; };
+
   // ---- hooks while a lesson runs: scripted throws, nothing saved over the player's real game
   function hook() {
     var fo = faceOf; faceOf = function (d) { if (L.feed && L.frame && L.frame.length) return L.frame.shift(); return fo(d); };
@@ -151,6 +169,7 @@
     var sw = sweep; sweep = function () { if (L.on && GXST.active() && G.pl[G.active].human) L.n++; return sw.apply(this, arguments); };
     var by = buy; buy = function () { if (L.on && GXST.active() && G.pl[G.active].human) L.n++; return by.apply(this, arguments); };
     var sv = save; save = function () { if (!(L.on && GXST.active())) return sv.apply(this, arguments); };
+    setInterval(function(){ try { say(); } catch (e) { } }, 150);
     window.CCL = { L: L, stack: stack };
   }
   var go = function () {
