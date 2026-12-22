@@ -29,17 +29,19 @@ function rngOf(G, seat) { let s = (G.round * 7919 + seat * 104729 + G.logN * 31 
 function mkSim(G, p) {
   const cnt = {}; let n = 0; for (const c of p.bag) { if (!c || !c.c) continue; cnt[ck(c)] = (cnt[ck(c)] || 0) + 1; n++; }
   const counts = {}; for (const k of Object.keys(cnt).sort()) counts[k] = cnt[k];   // canonical key order: the bag's ORDER must never matter
-  return { G, seat: p.seat, pot: p.pot.map(c => ({ c: c.c, v: c.v, pos: c.pos })), f: Object.assign({}, p.f), ws: CF.whiteSum(p), lim: CF.limitOf(G, p), start: CF.startPos(p), counts, n, flask: p.flask, boom: p.boom, prot: p.prot, safe: p.f.safe || 0,
+  return { G, seat: p.seat, pot: p.pot.map(c => c.as || c.o ? { c: c.c, v: c.v, pos: c.pos, as: c.as, o: c.o } : { c: c.c, v: c.v, pos: c.pos }), f: Object.assign({}, p.f), rat: p.rat, droplet: p.droplet, rubies: p.rubies, ws: CF.whiteSum(p) + (p.aside || []).reduce((a, c) => a + (c.c === 'W' ? c.v : 0), 0), lim: CF.limitOf(G, p), start: CF.startPos(p), counts, n, flask: p.flask, boom: p.boom, prot: p.prot, safe: p.f.safe || 0,
     vpG: 0, ruG: 0, sideMove: 0, extra: 0, round: G.round };
 }
 function cloneSim(S) { return Object.assign({}, S, { pot: S.pot.slice(), f: Object.assign({}, S.f), counts: Object.assign({}, S.counts) }); }
 function lastPosS(S) { return S.pot.length ? S.pot[S.pot.length - 1].pos : S.start; }
 function drawSim(S, key) {                 // draw a chip of `key` out of the bag counts and place it
   const T = cloneSim(S), G = S.G; T.counts[key]--; T.n--; if (T.counts[key] === 0) delete T.counts[key];
-  const c = key[0], v = +key.slice(1), eff = CF.effOf(G, c), prev = T.pot[T.pot.length - 1] || null, covered = T.safe > 0;
-  const chip = { c, v }; if (T.safe > 0) T.safe--;
+  const c = key[0], as = c === 'T' && CF.effOf(G, 'T') === 't2' ? CF.copyOf(T) : null, v = as ? +as.slice(1) : +key.slice(1), eff = as && as[0] === 'O' ? 'none' : CF.effOf(G, as ? as[0] : c), prev = T.pot[T.pot.length - 1] || null, covered = T.safe > 0;
+  const chip = as ? { c, v: 1, as } : { c, v }; if (G.opts.aunts && prev && prev.pos >= LASTC) { chip.pos = LASTC; chip.o = 1; T.pot.push(chip); T.lastWhite = c === 'W'; if (c === 'W') { T.ws += v; if (T.ws > CF.limitOf(G, { pot: T.pot })) { T.boom = true; T.prot = covered; } } return T; }
+  if (T.safe > 0) T.safe--;
   if (c === 'R' && eff === 'r2') { T.sideMove += v; T.sideChips = (T.sideChips || 0) + 1; return T; }
-  const fake = { pot: T.pot, f: T.f }; const mv = CF.moveOf(G, fake, chip); T.f.dbl = false;
+  const fake = { pot: T.pot, f: T.f, rat: T.rat, droplet: T.droplet }; let mv = CF.moveOf(G, fake, chip); T.f.dbl = false;
+  if (eff === 'y5') mv += avgChip(T); else if (eff === 'y6' && T.rubies > 0 && leaps(S.round - 1)) { mv += 3; T.rubies--; T.ruG--; }
   chip.pos = Math.min(LASTC, lastPosS(T) + mv + T.extra); T.extra = 0; T.pot.push(chip);
   if (c === 'W') { T.ws += v; T.f.whites = (T.f.whites || 0) + 1; T.lastWhite = true; if (T.ws > CF.limitOf(G, { pot: T.pot })) { T.boom = true; T.prot = covered; } return T; }
   T.lastWhite = false;
@@ -50,19 +52,26 @@ function drawSim(S, key) {                 // draw a chip of `key` out of the ba
   else if (eff === 'b2') T.safe = Math.max(T.safe, v);
   else if (eff === 'b3') { if (D.RUBY[chip.pos]) T.ruG++; }
   else if (eff === 'b4') { if (D.RUBY[chip.pos]) T.vpG += v; }
+  else if (eff === 'b5') { if (T.pot.filter(x => x.c === 'O').length >= v) T.vpG += v; }
+  else if (eff === 'b6') T.ruG += T.pot.slice(0, -1).slice(-v).filter(x => x.c === 'W' && x.v === 1).length;
+  else if (eff === 'r6') T.extra += T.n > 0 ? avgChip(T) * 0.8 : 0;
   return T;
 }
+function avgChip(S) { let t = 0; for (const k in S.counts) t += S.counts[k] * +k.slice(1); return S.n > 0 ? t / S.n : 0; }
+const leaps = r => 3 * (CW[r] + 0.25) > RW[r];     // is a ruby for 3 spaces worth it on this day
 function powerValue(S, space, pos) {
   const G = S.G, r = S.round - 1; let val = 0; const last2 = S.pot.slice(-2);
-  const ng = last2.filter(c => c.c === 'G').length, ge = D.BOOKS.G[G.sets.G].eff;
-  if (ng) { if (ge === 'g1') val += ng * RW[r]; else if (ge === 'g2') val += ng * 0.8; else if (ge === 'g4') val += ng * Math.max(0, DW[r] - 2 * RW[r]) * 0.5; }
+  const gs = last2.filter(c => CF.cOf(c) === 'G'), ng = gs.length, ge = D.BOOKS.G[G.sets.G].eff;
+  if (ng) { if (ge === 'g1') val += ng * RW[r]; else if (ge === 'g2') val += ng * 0.8; else if (ge === 'g6') val += ng * (3 + 2 * RW[r] + DW[r] + OW[r]) / 6; else if (ge === 'g5') val += r < 8 ? 0.6 * gs.reduce((a, c) => Math.max(a, CF.vOf(c)), 0) : 0; else if (ge === 'g4') val += ng * Math.max(0, DW[r] - 2 * RW[r]) * 0.5; }
   if (ge === 'g3' && S.ws === 7) { const s = S.pot.filter(c => c.c === 'G').reduce((a, c) => a + c.v, 0); val += s * (CW[r] + 0.25) * 0.9; }
-  const np = S.pot.filter(c => c.c === 'P').length, pe = D.BOOKS.P[G.sets.P].eff;
+  const np = CF.pcount(S.pot, 'P'), pe = D.BOOKS.P[G.sets.P].eff;
   if (np) {
     if (pe === 'p1') val += np === 1 ? 1 : np === 2 ? 1 + RW[r] : 2 + DW[r];
     else if (pe === 'p2') val += np === 1 ? 1 + RW[r] + 0.6 : np === 2 ? 3 + DW[r] + 2.2 : 6 + RW[r] + 2 * DW[r] + 3.2;
     else if (pe === 'p3') { for (const c of S.pot) if (c.c === 'P') { const n = D.COINS[c.pos]; val += n >= 30 ? 3 : n >= 20 ? 2 : n >= 10 ? 1 : 0; } }
     else if (pe === 'p4') val += 0.9 * Math.min(np, 3);
+    else if (pe === 'p5') val += S.pot.reduce((a, c) => a + (CF.cOf(c) === 'P' && !c.o ? D.VP[Math.round(c.pos)] : 0), 0) * CW[r] * 0.8;
+    else if (pe === 'p6') S.pot.forEach((c, i) => { if (CF.cOf(c) === 'P' && S.pot[i + 1]) val += S.pot[i + 1].v; });
   }
   const nk = S.pot.filter(c => c.c === 'K').length; if (nk) val += (G.np === 2 ? 0.55 : 0.5) * (DW[r] * 0.5 + RW[r] * 0.3) * Math.min(nk, 2);
   const fc = G.fcard; const rub = D.RUBY[Math.round(space)] ? 1 : 0;
@@ -81,7 +90,7 @@ function valueStop(S) {
   if (S.boom && !S.prot) return Math.max(vp, coinV) + ruby * rw + pw * 0.9;
   const pd = S.boom ? 0 : (S.round === 9 ? 0.5 : ncdf((coins - (OPP_MEAN[r] + (G.np - 2) * 1.5)) / 5.5));
   const dieV = pd * (1 + 2 + 2 * rw + DW[r] + OW[r]) / 6;
-  return vp + coinV + ruby * rw + dieV + pw;
+  return vp + coinV + ruby * rw + dieV + pw + (G.opts.aunts ? Math.floor(CF.bowlSum(S) / 2) : 0);
 }
 // value of the best play from here (stop, or keep drawing `depth` more levels)
 function best(S, depth) {
@@ -107,14 +116,17 @@ const STRAT = {
   1: { O: 0.8, G: 1.0, B: 1.25, R: 1.0, Y: 1.45, P: 1.1, K: 0.8 },
   2: { O: 0.8, G: 0.9, B: 1.25, R: 1.1, Y: 1.2, P: 1.2, K: 0.8 },
   3: { O: 0.8, G: 1.0, B: 1.05, R: 1.15, Y: 1.5, P: 1.25, K: 0.8 },
-  4: { O: 0.8, G: 1.05, B: 1.15, R: 1.2, Y: 1.2, P: 1.0, K: 0.8 }
+  4: { O: 0.8, G: 1.05, B: 1.15, R: 1.2, Y: 1.2, P: 1.0, K: 0.8 },
+  5: { G: 1.0, B: 0.8, R: 1.15, Y: 1.1, P: 1.1, K: 1.0 },
+  6: { G: 1.1, B: 1.1, R: 1.05, Y: 1.35, P: 0.9, K: 0.9 }
 };
-function stratOf(G, c) { const set = c === 'O' || c === 'K' ? 1 : G.sets[c]; return STRAT[set][c]; }
+const STRAT_T = { t1: 1.0, t2: 1.1 };
+function stratOf(G, c) { if (c === 'T') return STRAT_T[CF.effOf(G, 'T')]; const set = c === 'O' ? 1 : c === 'K' ? G.sets.K || 1 : G.sets[c]; return STRAT[set][c]; }
 function timing(c, v, round) {
   let t = 1;
-  if (v === 4) t *= round <= 2 ? 0.7 : round <= 4 ? 1.0 : 1.2; else if (v === 2) t *= round <= 1 ? 1 : 1.1; else t *= round >= 7 ? 0.6 : 1;
+  if (v >= 4) t *= round <= 2 ? 0.7 : round <= 4 ? 1.0 : 1.2; else if (v === 2) t *= round <= 1 ? 1 : 1.1; else t *= round >= 7 ? 0.6 : 1;
   if (c === 'P') t *= round <= 4 ? 0.75 : round >= 8 ? 0.7 : 1.1;
-  if (c === 'O') t *= round <= 2 ? 1.15 : round >= 6 ? 0.6 : 0.9;
+  if (c === 'O' && v === 1) t *= round <= 2 ? 1.15 : round >= 6 ? 0.6 : 0.9;
   if (c === 'K') t *= G_NP > 2 ? 1.0 : 0.9;
   return t;
 }
@@ -128,7 +140,7 @@ function chipUtil(G, p, key, level) {
   let u = pr * (level === 'easy' ? 1 : stratOf(G, c) * timing(c, v, G.round));
   if (level !== 'easy') {
     const own = p.bag.filter(x => x && x.c === c).length + p.newChips.filter(x => x.c === c).length;
-    u *= 1 / (1 + 0.28 * own);
+    u *= 1 / (1 + 0.28 * own); if (v === 6) u *= 1.35;
     // too many whites in the bag: movers / safe chips are worth more
     const whites = p.bag.filter(x => x && x.c === 'W').reduce((a, x) => a + x.v, 0);
     if (c !== 'W' && whites >= 14) u *= 1.1;
@@ -165,7 +177,7 @@ function rollout(G, p, keys, seed, rd) {
   const arr = keys.slice(); for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
   const counts = {}; for (const k of arr) counts[k] = (counts[k] || 0) + 1;
   let S = { G, seat: p.seat, pot: [], f: { dbl: false, safe: 0, whites: 0 }, ws: 0, lim: CF.limitOf(G, { pot: [], f: {} }), start: Math.min(LASTC, p.droplet + (G.round >= 2 ? 0 : 0)), counts, n: arr.length, flask: false, boom: false, prot: false, safe: 0, vpG: 0, ruG: 0, sideMove: 0, extra: 0, round: rd || Math.min(9, G.round + 1) };
-  S.start = p.droplet; let i = arr.length;
+  S.start = p.droplet; S.rat = 0; S.droplet = p.droplet; S.rubies = p.rubies; let i = arr.length;
   while (i > 0 && !S.boom) {
     const b = best(S, 1); if (!b.draw && S.pot.length > 0) break;
     const k = arr[--i]; S = drawSim(S, k);
@@ -219,6 +231,7 @@ function decide(G, seat, level, o) {
     const S = mkSim(G, p);
     // rat stone: always the full distance (more is never worse), nothing to choose
     const draw = by('draw')[0], stop = by('stop')[0], flask = by('flask')[0], froth = by('froth')[0], restart = by('restart')[0];
+    const lay = by('aside').find(m => p.aside.some(c => c.i === m.i && c.c !== 'W')); if (lay) return lay;
     if (!stop && draw) return draw;
     if (!draw && stop) return stop;
     if (restart && !easy) { const cur = best(S, depth).v; const base = baselineValue(G, p); if (cur < base - 0.6) return restart; }
@@ -230,15 +243,18 @@ function decide(G, seat, level, o) {
     if (froth) { const U = cloneSim(S); const w = U.pot.pop(); U.ws -= w.v; U.counts['W' + w.v] = (U.counts['W' + w.v] || 0) + 1; U.n++; if (best(U, depth).v > best(S, depth).v + 0.02 || depth === 0) return froth; }
     if (easy) {
       const rk = E.risk(G, seat); const lim = (weak ? 0.08 + rnd() * 0.47 : 0.30 + (rnd() - 0.5) * 0.2) + (style ? style.shift : 0);
+      const am = by('aunt'); if (am.length && G.round >= 5 && rk.pBoom > lim) return am[am.length - 1];
       if (p.pot.length >= 2 && (rk.pBoom > lim || rnd() < 0.05)) return stop; return draw || stop;
     }
     const b = best(S, depth);
     const margin = LV.margin - (style ? 4 * style.shift : 0);
-    return (b.vd > b.vs + margin) ? draw : stop;
+    if (b.vd > b.vs + margin) return draw;
+    return auntBrew(G, p, S, b, depth, by('aunt')) || stop;
   }
   const q = p.q; if (!q) return legal[0];
   const d = q.d; const S0 = () => mkSim(G, p);
   const bestBy = (list, f) => { let bi = list[0], bv = -1e18; for (const m of list) { const v = f(m); if (v > bv) { bv = v; bi = m; } } return bi; };
+  if (AUNT[q.h]) return AUNT[q.h](G, p, d, legal, { bestBy, S0, depth, LV, r }) || legal[0];
   const noisy = (LV.noise || 0) > 0 && rnd() < LV.noise;
   if (noisy) return legal[Math.floor(rnd() * legal.length)];
   switch (q.h) {
@@ -282,7 +298,7 @@ function decide(G, seat, level, o) {
     }
     case 'shop': { const items = shopChoice(G, p, d.coins, LV.shop, rnd, weak); const mv = pickMove(G, seat, { t: 'buy', items }); return mv || bestBy(legal, m => m.items.length); }
     case 'ruby': {
-      const rub = p.rubies, mx = Math.floor(rub / 2); let want = { drop: 0, flask: false };
+      const rub = p.rubies, mx = Math.floor(rub / CF.rubyCost(p)); let want = { drop: 0, flask: false };
       if (G.round <= 8) {
         let n = mx; let fl = false; const dropVal = stepVal(G, p);
         if (!p.flask && mx >= 1 && FV[r] > 0.9) { fl = true; n -= 1; }
@@ -295,6 +311,28 @@ function decide(G, seat, level, o) {
     default: return legal[0];
   }
 }
+// ---- box x2: when to pay a penny. It is worth 2 points at the end, so early days ask for more.
+const need = r => r >= 8 ? 2.05 : r >= 6 ? 2.6 : r >= 4 ? 3.5 : 5;
+const yesIf = (legal, x) => legal.find(m => m.yes === !!x);
+function auntBrew(G, p, S, b, depth, ms) {
+  if (!ms.length) return null; const r = G.round - 1;
+  if (G.aunts.s === 2) { let t = 0, n = 0; for (const k in S.counts) if (k[0] !== 'W') { t += S.counts[k] * +k.slice(1); n += S.counts[k]; } const got = S.n ? t / S.n * Math.min(6, S.n) : 0; return got * (CW[r] * 0.55 + 0.28) > need(r) ? ms[0] : null; }
+  let bm = null, bv = b.vs + need(r) * 0.75;
+  for (const m of ms) { const U = cloneSim(S), w = U.pot.map((c, i) => c.c === 'W' ? i : -1).filter(i => i >= 0).slice(-2), idx = m.w === 'both' ? w : m.w === 'prev' ? [w[0]] : [w[w.length - 1]]; for (const i of idx.slice().reverse()) { const c = U.pot.splice(i, 1)[0], k = ck(c); U.ws -= c.v; U.counts[k] = (U.counts[k] || 0) + 1; U.n++; } U.lastWhite = false; const v = best(U, Math.max(2, depth)).v; if (v > bv) { bv = v; bm = m; } }
+  return bm;
+}
+const AUNT = {
+  s1: (G, p, d, legal, o) => { const S = o.S0(), v0 = valueStop(S), U = cloneSim(S), w = U.pot.pop(); U.boom = false; U.prot = false; U.ws -= w.v; U.counts['W' + w.v] = (U.counts['W' + w.v] || 0) + 1; U.n++; U.flask = false; return yesIf(legal, best(U, 1).v - FV[o.r] - v0 > need(o.r)); },
+  s4: (G, p, d, legal, o) => { const s = p.res.space, v = D.VP[s], c = o.r === 8 ? D.COINS[s] / 5 : ecoins(D.COINS[s]) * CW[o.r]; return yesIf(legal, Math.min(v, c) + 0.6 > need(o.r)); },
+  six: (G, p, d, legal, o) => { const S = o.S0(), v0 = valueStop(S); let bm = legal[0], bv = v0 + 0.01; for (const m of legal) if (m.i >= 0) { const c = p.six.find(x => x.i === m.i), U = placeFrom(S, ck(c)), v = valueStop(U) - (c.c === 'W' ? 0.7 * c.v : 0); if (v > bv) { bv = v; bm = m; } } return bm; },
+  asidep: (G, p, d, legal) => legal.find(m => p.aside.some(c => c.i === m.i && c.c !== 'W')),
+  y6: (G, p, d, legal, o) => yesIf(legal, leaps(o.r)),
+  g5: (G, p, d, legal, o) => o.bestBy(legal, m => m.o === '' ? 0 : m.o[0] === 'W' ? -1 : +m.o.slice(1)),
+  gold: (G, p, d, legal, o) => yesIf(legal, d.k < 3 ? d.n >= Math.min(7, need(o.r) + 1) || (o.r === 8 && d.n > 2) : d.k === 3 ? (d.n - 1) * RW[o.r] > need(o.r) : o.r < 8 && Math.floor(p.rubies / 2) * DW[o.r] > need(o.r)),
+  coins: (G, p, d, legal, o) => { const c = p.res.coins; return yesIf(legal, o.r === 8 ? Math.floor((c + d.n) / 5) - Math.floor(c / 5) > 2 : (ecoins(c + d.n) - ecoins(c)) * CW[o.r] > need(o.r)); },
+  polish: (G, p, d, legal, o) => { const up = k => chipVal(G, p, k[0] + k[1] * 2, o.LV.base) - chipVal(G, p, k, o.LV.base), l2 = p.pot.filter(c => !c.o).slice(-2).map(ck), val = m => m.o === '' ? need(o.r) * 0.6 : m.o === 'both' ? up(l2[0]) + up(l2[1]) : up(m.o); return o.r > 7 ? legal[0] : o.bestBy(legal, val); },
+  again: (G, p, d, legal, o) => o.r > 7 ? legal[0] : o.bestBy(legal, m => m.o === '' ? need(o.r) * 0.6 : chipVal(G, p, m.o, o.LV.base))
+};
 function withReturn(S, chips) { const T = cloneSim(S); for (const c of chips) { const k = ck(c); T.counts[k] = (T.counts[k] || 0) + 1; T.n++; } return T; }
 function placeFrom(T, key) { const U = cloneSim(T); U.counts[key] = (U.counts[key] || 0) + 1; U.n++; return drawSim(U, key); }
 // Peek and Pick: the chosen chip only takes its number; no power and no explosion
