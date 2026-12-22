@@ -1172,7 +1172,7 @@ html.desk .roomend{flex:none;padding:32px 16px;font-size:22px}html.desk .roomend
 .gxst-card.gxst-inslot:is(.gxst-win,.gxst-fail) .gxst-ft{padding:2px 8px 4px}
 html:not(.desk) #board:has(#modc:not([hidden])) #foeplan{visibility:hidden}   /* phone: the luck card may need its corner */
 
-/* ---------- ui19: the turn is mine ---------- */
+/* the turn is mine: TURN in ui2.js */
 html.desk #order{display:flex!important}
 #board #order{gap:4px;align-items:flex-start;pointer-events:none}
 #board #order .ord{all:unset;box-sizing:border-box;pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;width:46px;min-height:44px;cursor:pointer;transition:transform .25s,filter .25s}
@@ -1190,7 +1190,7 @@ html.desk #board #order .ord b{font-size:17px;line-height:22px;padding:0 8px;mar
 html.desk #board #order .ord span{display:block;font:700 16px/18px var(--tx);color:#ffe9b8;text-align:center;text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap}
 #order .ord:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .fcl{list-style:none;margin:0;padding:0;display:grid;gap:4px}.fcl li b{display:inline-block;min-width:28px}.fcl .fast b{color:#ff8a70}
-.fitm{position:absolute;right:2px;bottom:2px;width:22px;height:22px;border-radius:50%;background:#2a1a10 center/cover;border:2px solid #ffd34a;pointer-events:none;z-index:3}
+body:has(#tray .inspd) #board>#hintbtn{display:none}.fitm{position:absolute;right:2px;bottom:20px;width:22px;height:22px;border-radius:50%;background:#2a1a10 center/cover;border:2px solid #ffd34a;pointer-events:none;z-index:3}
 .hot .fitm{right:50%;bottom:50%;transform:translate(50%,50%)}
 #tray .cd{position:relative}
 .mback,.mface{border-radius:10px;border:3px solid #1d1008;box-sizing:border-box}
@@ -1200,7 +1200,7 @@ html.desk #board #order .ord span{display:block;font:700 16px/18px var(--tx);col
 #mycard:active{transform:translateY(3px)}
 #tray.aimp{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center;gap:16px;padding:8px!important}
 .aimt{display:flex;flex-direction:column;gap:5px;max-width:240px;color:#fbeccb;font:400 16px/20px var(--tx)}.aimt b{font-size:20px;line-height:24px}.aimt .warn{color:#ffb39c}
-html.desk #mycard{width:150px;height:210px}html.desk .aimt{font-size:20px;line-height:26px;max-width:320px}html.desk .aimt b{font-size:26px;line-height:32px}
+html.desk #mycard{width:150px;height:210px}html.desk .aimt{font-size:20px;line-height:26px;max-width:320px}
 #flipc{position:fixed;z-index:60;pointer-events:none;transform-style:preserve-3d;transition:transform .5s ease-in-out;transform:perspective(700px) rotateY(0)}
 #flipc.turned{transform:perspective(700px) rotateY(180deg)}
 #flipc>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -1218,5 +1218,5 @@ html.desk #mycard{width:150px;height:210px}html.desk .aimt{font-size:20px;line-h
 @media (max-width:700px){.gx-dock.askd #tray#tray.pick1{padding:0 4px;gap:2px}.gx-dock.askd #tray#tray.pick1>.info{margin:0;line-height:20px;padding:0}.gx-dock.askd #promptrow{padding-top:4px;padding-bottom:2px;min-height:0}.gx-dock.askd #tray.pick1 .cd.wc .hd{min-height:32px;margin-top:2px}.gx-dock.askd #tray.pick1 .cd.wc .half{min-height:22px!important;padding-top:1px!important;padding-bottom:1px!important}}
 body.flipping #tray .cd{visibility:hidden}
 .gx-dock:has(#tray.restt) #herobar{display:none!important}
-html.desk #myrow{left:auto;right:14px;bottom:14px}html.desk .rtile{font-size:20px;line-height:28px;padding:20px}html.desk .rtile b{font-size:26px;line-height:32px}
+html.desk .inspd:has(.fcl){font-size:20px;line-height:28px}html.desk #myrow{left:auto;right:14px;bottom:14px}html.desk .rtile{font-size:20px;line-height:28px;padding:20px}html.desk .rtile b{font-size:26px;line-height:32px}
 @media (max-width:700px){#tray.restt{padding:2px 6px!important}.rtile{padding:10px;gap:6px}}

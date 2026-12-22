@@ -473,7 +473,7 @@
           spendAtk(G, f); return null;
         }
         if (a.aoe && D.AOE[a.aoe]) { var ops = aoeOptions(G, f, a); if (!ops.length) { ev(G, { e: 'noop', id: f.id, why: 'No foe in the area' }); return null; } return { h: 'aoe', id: f.id, a: a, opts: ops }; }
-        if (a.all) { var adj = enemiesOf(G, f).filter(function (o) { return o.pos && dist(o.pos, f.pos) === 1; }); if (!adj.length) return null; if (G.hands && adj.length > 1) { a.ids = adj.map(function (o) { return o.id; }); a.hits = []; return heroAction(G, f, a); } adj.forEach(function (o) { if (!f.exh && f.pos) doAttack(G, f, o, a); }); A.cur.did = a.ok = true; spendArmed(f, 'atk'); persBonus(G, f, 'atk', true); return null; }
+        if (a.all) { var adj = enemiesOf(G, f).filter(function (o) { return o.pos && dist(o.pos, f.pos) === 1; }); if (!adj.length) return null; if (G.hands) { a.ids = adj.map(function (o) { return o.id; }); a.hits = []; return heroAction(G, f, a); } adj.forEach(function (o) { if (!f.exh && f.pos) doAttack(G, f, o, a); }); A.cur.did = a.ok = true; spendArmed(f, 'atk'); persBonus(G, f, 'atk', true); return null; }
         a.hits = a.hits || [];
         if (a.hits.length >= (a.tg || 1)) return null;
         var tg = attackTargets(G, f, a).filter(function (o) { return a.hits.indexOf(o.id) < 0; });
@@ -1166,7 +1166,7 @@
       case 'consume': case 'noconsume': { var a8 = G.act.q[G.act.i]; delete G.act.more; a8.useOk = mv.t === 'consume' ? 1 : 0; if (mv.e && a8.use) a8.use = { e: mv.e, b: a8.use.b }; afterHeroStep(G, f); return G; }
       case 'aoe': {
         var a6 = G.act.q[G.act.i], op = A.opts[mv.o]; if (!op) throw new Error('bad area option'); delete G.act.more; G.act.cur.struck = 1;
-        if (G.hands && op.ids.length > 1) { a6.ids = op.ids.slice(); a6.hits = []; a6.hexes = op.hexes; afterHeroStep(G, f); return G; }
+        if (G.hands) { a6.ids = op.ids.slice(); a6.hits = []; a6.hexes = op.hexes; afterHeroStep(G, f); return G; }
         op.ids.forEach(function (id) { var t6 = fig(G, id); if (!t6 || !t6.pos || f.exh || !f.pos) return; doAttack(G, f, t6, a6); });
         a6.ok = 1; G.act.cur.did = true; spendArmed(f, 'atk'); spendArmed(f, 'adv'); spendArmed(f, 'rng'); persBonus(G, f, 'atk', true); G.act.i++; afterHeroStep(G, f); return G;
       }

@@ -155,7 +155,7 @@ function startScenario(id, o) {
   enterBoard();
 }
 function enterBoard() {
-  showOnly(null); CAM.fit = true;
+  UI.undo = []; UI.aim = UI.restA = null; showOnly(null); CAM.fit = true;
   setTimeout(function () { resize(); fitCam(true); refresh(); }, 40);
   save();
 }
