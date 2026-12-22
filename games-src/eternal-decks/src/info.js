@@ -11,15 +11,16 @@
     return true;
   }
   function G() { return U.view || U.G; }
-  function blocked(id) {   // cards of my hand this curse blocks
-    var cu = E[id].curse; return G().seats[0].hand.filter(function (c) { return cu.prism ? c.k === 'p' : c.k === 'n' && ((cu.n && cu.n.indexOf(c.n) >= 0) || (cu.c && c.c.some(function (x) { return cu.c.indexOf(x) >= 0; }))); });
+  function blocked(id) {   // cards of my hand this curse blocks (not the ones I am playing or paying right now)
+    var cu = E[id].curse, p = U.pend || {}, m = (p.opts || [])[0] || {}, gone = [m.card].concat(m.cards || []);
+    return G().seats[0].hand.filter(function (c) { return gone.indexOf(c.id) < 0; }).filter(function (c) { return cu.prism ? c.k === 'p' : c.k === 'n' && ((cu.n && cu.n.indexOf(c.n) >= 0) || (cu.c && c.c.some(function (x) { return cu.c.indexOf(x) >= 0; }))); });
   }
   function list(cs) { return cs.map(H.cname).join(', '); }
   function fits(r) { return G().seats[0].hand.filter(function (c) { return ED.fieldOk(G(), c, r, false) || ED.fieldOk(G(), c, r, true); }); }
   var POWER = {
     crown: 'A crown. Put it on the Crown stand: the third crown there wins a Star.', lantern: 'Everyone shows their hand until the next player has played.', bones: 'You get back one spent Favor.',
     brew: 'Make any unused Gem without paying cards, but not 1·5·9.', mirror: 'A Prism from the Used pile goes back on the Prism pile.', maze: 'Swap it with any card on the rows. It stays there as a Prism, that card comes to your hand.',
-    coil: 'Take the last two cards of the River into your hand.', dust: 'Draw 3 cards from any decks, yours or your teammates’.'
+    coil: 'Take any one or two cards from the River into your hand.', dust: 'Draw 3 cards from any decks, yours or your teammates’.'
   };
   function starFor(i) { return i <= 2 ? 'g13' : i <= 5 ? 'g46' : null; }
 
