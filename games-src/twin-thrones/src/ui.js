@@ -173,8 +173,9 @@ var TT_TEST = {};
     var m = $('mil'), h = '<div class="cells">';
     for (var i = -9; i <= 9; i++) { var a = Math.abs(i); h += '<div class="c ' + (i === 0 ? 'mid' : i < 0 ? 'rv' : 'yo') + (a === 9 ? ' end' : '') + '"></div>'; }
     h += '</div>'; var pos = function (v) { return 100 * (v + 9.5) / 19; };
-    [-6, -3, 3, 6].forEach(function (v) { h += '<span class="tg" id="tg' + v + '" style="left:' + pos(v) + '%">' + tkn('coin', Math.abs(v) === 3 ? 2 : 5) + '</span>'; });
-    h += '<span class="mend l">' + esc(U.mode === 'cpu' ? name(1) + ' wins' : name(1) + ' wins') + '</span><span class="mm">War track</span><span class="mend r">' + esc(U.mode === 'cpu' ? 'You win' : name(0) + ' wins') + '</span><div id="pawn"><svg viewBox="0 0 34 40" width="34" height="40" aria-hidden="true"><ellipse cx="17" cy="36" rx="13" ry="3.5" fill="#000" opacity=".3"/><path d="M17 2a8 8 0 0 1 5 14.200c1 6 3 10 7 13.800v5H5v-5c4-3.800 6-7.800 7-13.800A8 8 0 0 1 17 2z" fill="#f4f0e6" stroke="#2b1d0e" stroke-width="2.200" stroke-linejoin="round"/></svg></div>';
+    [-6, -3, 3, 6].forEach(function (v) { h += '<span class="tg" id="tg' + v + '" style="left:' + pos(v) + '%">' + tkn('coin', ((U.G.rule && U.G.rule.loot) || [2, 5])[Math.abs(v) === 3 ? 0 : 1]) + '</span>'; });
+    var ns = U.G.rule && U.G.rule.noSudden;   // a journey rule: nine steps do not end the game
+    h += '<span class="mend l">' + esc((U.camp ? 'Rival' : name(1)) + (ns ? '' : ' wins')) + '</span><span class="mm">War track</span><span class="mend r">' + esc(U.mode === 'cpu' ? (ns ? 'You' : 'You win') : name(0) + ' wins') + '</span><div id="pawn"><svg viewBox="0 0 34 40" width="34" height="40" aria-hidden="true"><ellipse cx="17" cy="36" rx="13" ry="3.5" fill="#000" opacity=".3"/><path d="M17 2a8 8 0 0 1 5 14.200c1 6 3 10 7 13.800v5H5v-5c4-3.800 6-7.800 7-13.800A8 8 0 0 1 17 2z" fill="#f4f0e6" stroke="#2b1d0e" stroke-width="2.200" stroke-linejoin="round"/></svg></div>';
     m.innerHTML = h; fillArt(m); var hb0 = $('hintbtn'); if (hb0) $('instr').appendChild(hb0); bgSlot($('board'), 'table-wood'); bgSlot($('pyr'), 'table-bg'); m.setAttribute('role', 'button'); m.setAttribute('aria-label', 'War track');
   }
   function layoutDims() {
@@ -195,13 +196,13 @@ var TT_TEST = {};
     var G = U.G, P = G.players[p], el = $('s' + p), cur = (U.narr && U.mover != null ? U.mover : E.sideToAct(G)) === p;
     el.classList.toggle('act', cur); if (!P) return;
     var noW = P.wonders.length === 0 && G.phase === 'play'; el.classList.toggle('nowon', noW);
-    var h = '<div class="plate"><span class="pt">' + slot('portrait-p' + (p + 1)) + '</span><button class="who" data-city="' + p + '" aria-label="' + esc(name(p)) + ': city">' + esc(p === 0 && U.mode === 'cpu' ? 'You' : name(p)) + '</button>';
+    var h = '<div class="plate"><span class="pt">' + (p && U.camp ? TT_JOURNEY.face(U.camp) : slot('portrait-p' + (p + 1))) + '</span><button class="who" data-city="' + p + '" aria-label="' + esc(name(p)) + ': city">' + esc(p === 0 && U.mode === 'cpu' ? 'You' : name(p)) + '</button>';
     h += '<span class="coins" id="coins' + p + '" title="coins">' + tkn('coin') + '<b>' + shown('coins', p) + '</b></span>';
     var chip = $('pts' + p); if (chip) chip.querySelector('.cd').textContent = U.mode === 'cpu' ? (p ? 'Rival' : 'You') : U.mode === 'two' ? 'P' + (p + 1) : (p ? 'Teal' : 'Gold');
     var sci = E.sciCounts(G, p), sk = Object.keys(sci); h += '<span class="scis">' + (sk.length ? tkn('sci-' + sk[sk.length - 1]) + '<em class="sc6">' + sk.length + '/6</em>' : '') + '</span>';
     // a player with no wonders yet (first game) gets no empty wonder slots; the rival's cards then share the plate's line
     if (!noW) { h += '<div class="wrow">'; P.wonders.forEach(function (w) {
-      var d = BY[w.id], wc = !w.card && G.built < 7 && G.phase === 'play' && !isAI(p) ? E.wonderInfo(G, p, w.id).coins : -1; h += '<button class="wt' + (w.card ? ' built' : G.built >= 7 ? ' dead' : '') + '" data-wonder="' + w.id + '" aria-label="Wonder: ' + esc(d.nm) + (w.card ? ' (built)' : '') + '">' + slot(d.stem) + '<span class="wn">' + esc(d.nm) + '</span>' + (wc >= 0 ? '<span class="wc' + (wc > P.coins ? ' no' : '') + '">' + (wc ? tkn('coin', wc) : '<span class="fr">Free</span>') + '</span>' : '') + '</button>';
+      var d = BY[w.id], wc = !w.card && G.built < E.cap(G) && G.phase === 'play' && !isAI(p) ? E.wonderInfo(G, p, w.id).coins : -1; h += '<button class="wt' + (w.card ? ' built' : G.built >= E.cap(G) ? ' dead' : '') + '" data-wonder="' + w.id + '" aria-label="Wonder: ' + esc(d.nm) + (w.card ? ' (built)' : '') + '">' + slot(d.stem) + '<span class="wn">' + esc(d.nm) + '</span>' + (wc >= 0 ? '<span class="wc' + (wc > P.coins ? ' no' : '') + '">' + (wc ? tkn('coin', wc) : '<span class="fr">Free</span>') + '</span>' : '') + '</button>';
     });
     for (var k = P.wonders.length; k < 4; k++) h += '<span class="wt empty"></span>'; h += '</div>'; }
     if (p === 0 && stg() && !U.first.quiet) h += '<span class="fgst">Age ' + stg() + '<br>of 3</span><button class="btn alt fgk" data-know="1">I know this</button>';
@@ -296,7 +297,7 @@ var TT_TEST = {};
       P.appendChild(e);
     });
     P.insertAdjacentHTML('afterbegin', '<div id="bankp" class="' + (G.age === 2 ? 'bot' : 'top') + '">' + tkn('coin') + tkn('coin') + tkn('coin') + '<em>Bank</em></div>'); fillArt($('bankp'));
-    { var up = G.tokensUp, rw = (G.layout || TT.LAYOUT)[G.age][G.age === 2 ? d.n - 2 : 1].xs, slim = d.n > 5 || (d.step < 82 && d.W / 2 - rw[rw.length - 1] * d.u - d.w / 2 < 98); P.insertAdjacentHTML('afterbegin', '<button id="bonusp" type="button" data-bonus="1" class="' + (G.age === 2 ? 'bot' : 'top') + (slim ? ' slim' : '') + '" aria-label="Science bonuses: ' + up.length + ' left"><span>' + (slim ? up.slice(0, 1) : up).map(function (t) { return slot(BY[t].stem); }).join('') + '</span><em>' + (slim ? up.length : 'Bonus') + '</em></button>'); fillArt($('bonusp')); }
+    { var up = G.tokensUp, Ly = (G.layout || TT.LAYOUT)[G.age], rw = Ly[Ly[0].xs.length > Ly[d.n - 1].xs.length ? d.n - 2 : 1].xs, slim = d.n > 5 || (d.step < 82 && d.W / 2 - rw[rw.length - 1] * d.u - d.w / 2 < 98); P.insertAdjacentHTML('afterbegin', '<button id="bonusp" type="button" data-bonus="1" class="' + (G.age === 2 ? 'bot' : 'top') + (slim ? ' slim' : '') + '" aria-label="Science bonuses: ' + up.length + ' left"><span>' + (slim ? up.slice(0, 1) : up).map(function (t) { return slot(BY[t].stem); }).join('') + '</span><em>' + (slim ? up.length : 'Bonus') + '</em></button>'); fillArt($('bonusp')); }
     fitNames(P); if (U.hintsOn && !U.first && human && U.G.turn === 0 && G.log.length === 0 && U.sel == null && av.length && !U.fingerDone) {
       var f = document.createElement('div'); f.id = 'finger'; f.textContent = '☝'; var t = $('c' + av[0]); f.style.left = (parseFloat(t.style.left) + d.w / 2 - 10) + 'px'; f.style.top = (parseFloat(t.style.top) + d.h / 2) + 'px'; P.appendChild(f);
     }
@@ -541,7 +542,7 @@ var TT_TEST = {};
       U.aiTimer = setTimeout(function () {
         if (seq !== U.seq || U.G !== G) return;
         if (U.tut && window.TT_TUTOR && TT_TUTOR.holdRival && TT_TUTOR.holdRival()) { U.busy = false; U.aiTimer = setTimeout(function () { if (seq === U.seq && U.G === G) after(); }, 300); return; } // the guided game: the rival waits while a rule bubble is up
-        var rng = function () { return E.rnd(G); }, lv = U.first ? 'easy' : U.lvl, m = (U.first && TT_FG.rival(G, rng)) || (U.tut && window.TT_TUTOR && TT_TUTOR.rivalMove && TT_TUTOR.rivalMove(G)) || AI.pick(G, lv, rng);
+        var rng = function () { return E.rnd(G); }, lv = U.first ? 'easy' : U.lvl, m = (U.first && TT_FG.rival(G, rng)) || (U.tut && window.TT_TUTOR && TT_TUTOR.rivalMove && TT_TUTOR.rivalMove(G)) || (U.camp ? AI.pick(G, U.camp.opponent.skill, rng, U.camp.opponent.aiStyle) : AI.pick(G, lv, rng));
         if (!m) { U.busy = false; return; }
         narrate([intent(G, p, m)],
           function () { if (seq !== U.seq || U.G !== G) return; U.busy = false; doMove(m); });
@@ -562,21 +563,21 @@ var TT_TEST = {};
   function showStart() {
     dropReplay(); var s = $('start'); if (window.TT_TUTOR && TT_TUTOR.cancel) TT_TUTOR.cancel(); clearRest(); clearTimeout(U.aiTimer); U.busy = true; U.camp = null; U.first = null; TT_FG.ring(); $('res').hidden = true; s.hidden = false; bgSlot(s, 'table-wood'); $('zoom').hidden = true;
     var lv = U.lvl, prog = '';
-    try { if (window.GXC && window.CAMPAIGN) { var p = GXC.progress(), n = window.CAMPAIGN.chapters.filter(function (c) { return p.ch[c.id] && p.ch[c.id].beaten; }).length; prog = n ? n + ' of ' + window.CAMPAIGN.chapters.length + ' chapters done' : 'The Twin Crowns: 10 chapters'; } } catch (e) { }
+    if (window.TT_JOURNEY) prog = TT_JOURNEY.line();
     var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? 'Continue: age ' + sv.stage + ' of 3' : 'A whole game, explained as you play';
     var seg = '<div class="seg" id="lvls">' + ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === lv ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === lv) + '">' + l + '</button>'; }).join('') + '</div>';
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Build the better city. Most points wins.</p>' +
       (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game<small>' + sub + '</small></button>') +
       '<button class="btn big ' + (fd ? 'go' : 'alt') + '" data-start="1" data-a="play">Play<small>The full game</small></button>' + seg +
-      '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Story</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
+      '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Journey</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
     U.tut = false; SND.sync(); bgSlot($('lid'), 'title-bg');
   }
   function sndLabel() { return 'Sound: ' + (SND.isOn() ? 'on' : 'off'); }
   var FLAVOUR = (window.CAMPAIGN && CAMPAIGN.quick && CAMPAIGN.quick.intro) || ['Two thrones stand empty. Draft your wonders, then out-build the rival.'];
   function newGame(mode, seed, camp) {
-    try { localStorage.setItem('tt_seen', '1'); } catch (e) { } U.mode = mode; U.ai = [mode === 'watch', mode !== 'two']; if (!U.firstKeep) U.first = null; U.firstKeep = false; U.G = U.firstG || E.newGame({ seed: seed, first: U.tut || U.first ? 0 : undefined }); U.firstG = null; U.camp = camp || null; U.finished = false; U.marks = []; U.lastRival = []; U.replay = null; U.logs = []; var tw = camp && camp.twist; if (tw) { if (tw.id === 'extra-coins') U.G.players[1].coins += tw.param; if (tw.id === 'head-start') U.G.mil = -tw.param; } U.sel = null; U.fingerDone = false; U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.mover = null; U.wpick = false; U.seq++; clearRest(); U.rivalRun = 0; U.skipTo = false; U.narr = false; U.lastSide = null; clearTimeout(U.nt); if (!U.tut) U.rivalName = null;
+    try { localStorage.setItem('tt_seen', '1'); } catch (e) { } U.mode = mode; U.ai = [mode === 'watch', mode !== 'two']; if (!U.firstKeep) U.first = null; U.firstKeep = false; U.G = U.firstG || E.newGame({ seed: seed, first: U.tut || U.first ? 0 : undefined, rule: camp && camp.setup.rule, wonders: camp && camp.setup.wonders }); U.firstG = null; U.camp = camp || null; U.finished = false; U.marks = []; U.lastRival = []; U.replay = null; U.logs = []; U.sel = null; U.fingerDone = false; U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.mover = null; U.wpick = false; U.seq++; clearRest(); U.rivalRun = 0; U.skipTo = false; U.narr = false; U.lastSide = null; clearTimeout(U.nt); if (!U.tut) U.rivalName = null;
     $('start').hidden = true; $('res').hidden = true; buildBoard(); render();
-    var fl = camp ? 'Goal: ' + camp.goal.text + (tw ? ' ' + tw.text : '') : FLAVOUR[Math.floor(Math.random() * FLAVOUR.length)];
+    var fl = camp ? (camp.goal.type === 'win' ? '' : 'Goal: ' + camp.goal.text + ' ') + camp.stop.new : FLAVOUR[Math.floor(Math.random() * FLAVOUR.length)];
     if (U.tut || U.first) { after(); return; }
     if (!camp && delay() >= 300) { U.busy = true; setInstr('New game', 'info', 'Read the goal, then tap Got it.'); peek(goalHtml() + '<button class="btn" data-goalgo="1">Got it</button>', true, true); return; }
     U.busy = true; narrate([{ tag: 'The duel', kind: 'info', text: fl, extra: camp ? 1500 : 500 }], function () { U.busy = false; after(); });
@@ -615,7 +616,7 @@ var TT_TEST = {};
   }
   function showResult() {
     var G = U.G, r = $('res'); if (!r.hidden) return; clearToast(); clearTimeout(U.aiTimer); U.busy = true;
-    if (U.camp && window.GXC && GXC.active()) { if (!U.finished) { U.finished = true; if (!U.tut) SND.play(G.winner === 0 ? 'win' : 'lose'); var fin = function () { try { GXC.finish(G); } catch (e) { console.error(e); } }, def = U.camp; setTimeout(function () { if (G.winner !== 0 && def.outroLose && GXC.scene) GXC.scene(def.outroLose, { def: def, title: def.title, last: 'Continue' }).then(fin); else fin(); }, 900); } return; }
+    if (U.camp && window.GXC && GXC.active()) { if (!U.finished) { U.finished = true; if (!U.tut) SND.play(G.winner === 0 ? 'win' : 'lose'); setTimeout(function () { TT_JOURNEY.over(G, U.camp); }, 900); } return; }
     r.hidden = false;
     var win = G.winner >= 0 && (U.mode !== 'cpu' || G.winner === 0); if (!U.tut) SND.play(win ? 'win' : 'lose');
     var head = G.winner < 0 ? 'A draw' : U.mode === 'cpu' ? (G.winner === 0 ? 'You win!' : name(1) + ' wins') : name(G.winner) + ' wins!';
@@ -636,28 +637,6 @@ var TT_TEST = {};
     var b = $('cardsbox'); if (b.dataset.done) return; b.dataset.done = 1; var h = '';
     [1, 2, 3].forEach(function (a) { h += '<h3>Age ' + AGE[a] + '</h3><div class="ref" id="ref' + a + '"></div>'; }); b.innerHTML = h;
     TT.CARDS.forEach(function (c) { var w = document.createElement('div'); w.className = 'rc'; w.appendChild(cardEl(c, 104)); $('ref' + c.age).appendChild(w); });
-  }
-  // ---------- story mode (shared campaign kit)
-  function campStart(def) {
-    U.lvl = def.opponent.aiLevel || 'normal'; U.hints = !!def.hints; var sd = def.setup && def.setup.seed; newGame('cpu', sd == null ? undefined : sd, def);
-  }
-  function campIsWon(G, def) {
-    if (G.winner !== 0) return false;
-    if (def.goal.type === 'score') return E.score(G, 0).total >= def.goal.value;
-    if (def.id === 'c5') return G.mil > 0 || G.reason === 'military';
-    if (def.id === 'c9') return G.reason === 'military' || G.reason === 'science';
-    return true;
-  }
-  function campMetrics(G) { var a = E.score(G, 0).total, b = E.score(G, 1).total; return { won: G.winner === 0, score: a, margin: a - b, military: G.reason === 'military', turns: G.log.length }; }
-  function campInit() {
-    if (!window.GXC || !window.CAMPAIGN) return;
-    GXC.init({ game: 'twin-thrones', artBase: 'media/', data: window.CAMPAIGN,
-      headButtons: function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'How to play'; b.setAttribute('aria-label', 'How to play and the tutorial'); b.addEventListener('click', function () { GXC.close(); GX.show('rulesd'); }); return [b]; },
-      startChapter: campStart, isWon: campIsWon, metrics: campMetrics,
-      onExit: function () { U.camp = null; showStart(); },
-      scores: function (G) { return [E.score(G, 0).total, E.score(G, 1).total]; },
-      seats: function () { return [{ name: 'You', me: true }, { name: U.camp ? U.camp.opponent.name : 'Rival', ai: U.lvl }]; } });
-    var go0 = GXC.open; GXC.open = function () { try { if (window.TT_TUTOR && TT_TUTOR.cancel) TT_TUTOR.cancel(); if (window.GXT && GXT.running && GXT.running()) { GXT.stop(); U.tut = false; U.rivalName = null; } } catch (e) { } if (U.tut) showStart(); return go0.apply(this, arguments); };
   }
   function menuRender() {
     var b = $('menubody'); if (!b) return;
@@ -690,7 +669,7 @@ var TT_TEST = {};
     G.players[p].tokens.forEach(function (id) { c.insertAdjacentHTML('beforeend', '<div class="rc tkr">' + slot(BY[id].stem) + '<b>' + esc(BY[id].nm) + '</b><small>' + esc(BY[id].text) + '</small></div>'); }); fillArt(c); if (!c.children.length) c.textContent = 'No cards yet.'; GX.show('cityd');
   }
 
-  function goalHtml() { return '<h3>How to win</h3><p><b>Win:</b> most points after 3 ages, 9 war steps, or 6 science symbols.</p>'; }
+  function goalHtml() { var c = U.camp, ns = U.G && U.G.rule && U.G.rule.noSudden; return '<h3>How to win</h3><p><b>Win:</b> most points after 3 ages' + (ns ? '.' : ', 9 war steps, or 6 science symbols.') + '</p>' + (c ? '<p><b>This stop:</b> ' + esc((c.goal.type === 'win' ? '' : c.goal.text + ' ') + c.stop.new) + '</p>' : ''); }
   function peek(html, noX, bubble) { var b = $('peek'); if (!b) { b = document.createElement('div'); b.id = 'peek'; document.body.appendChild(b); } b.classList.toggle('pkb', !!bubble); b.innerHTML = '<div class="pk" role="dialog" aria-modal="true">' + html + (noX ? '' : '<button class="btn pkx" data-peekx="1">Close</button>') + '</div>'; b.hidden = false; fillArt(b); if (bubble) { var pk = b.firstChild, ins = $('instr'), r = ins && ins.getBoundingClientRect(); if (r && r.height) { pk.style.top = Math.round(r.bottom + 12) + 'px'; var pw = pk.getBoundingClientRect(); pk.style.setProperty('--ax', Math.max(14, Math.round(r.right - pw.left - 60)) + 'px'); } } }
   function peekScore() {
     var G = U.G, a = sbreak(G, 0), b = sbreak(G, 1), rows = [['Civic and trade cards, guilds', 'civ'], ['Science cards and tokens', 'sci'], ['War: pawn on their side', 'war'], ['Wonders', 'won'], ['Coins (1 point per 3)', 'coin']];
@@ -700,7 +679,7 @@ var TT_TEST = {};
   }
   function peekItem(id, kind) {
     var d = BY[id], G = U.G, h = '<div class="pkh">' + slot(d.stem, 'pka ' + kind) + '<div><h3>' + esc(d.nm) + '</h3><span class="zt">' + (kind === 'w' ? 'Wonder' : 'Science bonus') + '</span></div></div><p>' + esc(wtx(d.text)) + '</p>';
-    if (kind === 'w') { var own = G.players[0].wonders.some(function (w) { return w.id === id; }) ? 0 : 1, w = G.players[own].wonders.filter(function (x) { return x.id === id; })[0]; h += '<p class="zc">' + (w && w.card ? 'Built.' : G.built >= 7 ? 'Can no longer be built (7 wonders are up).' : 'Cost: ' + esc(costWords(d.cost)) + '. Build it by tucking any pyramid card under it.') + '</p>'; }
+    if (kind === 'w') { var own = G.players[0].wonders.some(function (w) { return w.id === id; }) ? 0 : 1, w = G.players[own].wonders.filter(function (x) { return x.id === id; })[0]; h += '<p class="zc">' + (w && w.card ? 'Built.' : G.built >= E.cap(G) ? 'Can no longer be built (' + E.cap(G) + ' wonders are up).' : 'Cost: ' + esc(costWords(d.cost)) + '. Build it by tucking any pyramid card under it.') + '</p>'; }
     else h += '<p class="zc">Get one by owning 2 matching science symbols.</p>';
     peek(h);
   }
@@ -724,7 +703,7 @@ var TT_TEST = {};
     if (TT_FG.click(q)) return;
     if (q('[data-practise]')) { GX.close(); if (window.GXST) GXST.picker(); return; }
     if ((b = q('[data-lvl]'))) { U.lvl = b.dataset.lvl; try { localStorage.setItem('tt_lvl', U.lvl); } catch (e) { } $('lvls').innerHTML = ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === U.lvl ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === U.lvl) + '">' + l + '</button>'; }).join(''); return; }
-    if (q('[data-story]')) { if (window.GXC && window.CAMPAIGN) GXC.open(); return; }
+    if (q('[data-story]')) { if (window.TT_JOURNEY) TT_JOURNEY.open(); return; }
     if ((b = q('[data-start]'))) { var k = b.dataset.start; var sd = +(new URLSearchParams(location.search).get('seed')) || undefined; newGame(k === '1' ? 'cpu' : k === '2' ? 'two' : 'watch', U.seeded ? undefined : sd); U.seeded = true; return; }
     if ((b = q('[data-trylvl]'))) { U.lvl = b.dataset.trylvl; try { localStorage.setItem('tt_lvl', U.lvl); localStorage.setItem('tt_w_easy', '0'); localStorage.setItem('tt_w_medium', '0'); } catch (e) { } newGame(U.mode); return; }
     if ((b = q('[data-again]'))) { newGame(U.mode); return; }
@@ -781,7 +760,7 @@ var TT_TEST = {};
     var ok = function (t, w) { return M.some(function (m) { return m.t === t && m.i === i && (w == null || m.w === w); }); };
     z.push({ m: { t: 'build', i: i }, ok: ok('build'), h: '<b>Build here</b><small>' + (!ok('build') ? 'need ' + plural(bi.coins, 'coin') : bi.chain || !bi.coins ? 'free' : 'pay ' + plural(bi.coins, 'coin')) + '</small>' });
     if (stg() !== 1 || legal(G).some(function (m) { return m.t === 'discard'; })) z.push({ m: { t: 'discard', i: i }, ok: true, h: '<b>Sell</b><small>+' + plural(E.discardGain(G, p), 'coin') + '</small>' });
-    G.players[p].wonders.forEach(function (w) { if (w.card || G.built >= 7) return; z.push({ m: { t: 'wonder', i: i, w: w.id }, ok: ok('wonder', w.id), h: ok('wonder', w.id) ? (E.wonderInfo(G, p, w.id).coins ? '<b>' + E.wonderInfo(G, p, w.id).coins + '</b><small>' + (E.wonderInfo(G, p, w.id).coins === 1 ? 'coin' : 'coins') + '</small>' : '<b>Free</b>') : '<small>too</small><small>costly</small>' }); });
+    G.players[p].wonders.forEach(function (w) { if (w.card || G.built >= E.cap(G)) return; z.push({ m: { t: 'wonder', i: i, w: w.id }, ok: ok('wonder', w.id), h: ok('wonder', w.id) ? (E.wonderInfo(G, p, w.id).coins ? '<b>' + E.wonderInfo(G, p, w.id).coins + '</b><small>' + (E.wonderInfo(G, p, w.id).coins === 1 ? 'coin' : 'coins') + '</small>' : '<b>Free</b>') : '<small>too</small><small>costly</small>' }); });
     return z;
   }
   document.addEventListener('pointerdown', function (ev) {
@@ -826,12 +805,12 @@ var TT_TEST = {};
     var cd = GX.drawer('cityd', 'City', null); var md = document.createElement('div'); md.id = 'menubody'; GX.drawer('menud', 'Menu', md);
     rulesRender(); var oldShow = GX.onShow; GX.onShow = function (id) { if (id === 'cardsd') cardsRender(); if (id === 'menud') menuRender(); if (id === 'rulesd') rulesRender(); if (oldShow) oldShow(id); };
     var gbg = GX.bg; GX.bg = function (on) { gbg.call(GX, on); var st = $('start'); if (st) st.inert = !!on; document.body.classList.toggle('gxdrawer', !!on); };
-    campInit();
+    if (window.TT_JOURNEY) TT_JOURNEY.init();
     SND.initMusic(function () { var G = U.G; if (!G || !$('start').hidden) return ['menu', 0]; if (G.over) { var win = G.winner >= 0 && (U.mode !== 'cpu' || G.winner === 0); return [win ? 'victory' : 'defeat', 1]; } return ['age' + (G.age || 1), 0]; });
     var hb = $('hintbtn'); if (hb) { hb.setAttribute('aria-pressed', U.hintsOn); hb.classList.toggle('on', U.hintsOn); }
     showStart();
   }
-  window.TT_UI = { after: function () { after(); }, campStart: campStart, U: U, E: E, BY: BY, $: $, canAct: canAct, newGame: newGame, renderPyr: renderPyr, dock: dock, render: render, showStart: showStart, closeZoom: closeZoom, reset: reset, gives: gives, cities: function () { strip(0); strip(1); renderMil(); renderScore(); } };
+  window.TT_UI = { after: function () { after(); }, U: U, E: E, BY: BY, $: $, canAct: canAct, newGame: newGame, renderPyr: renderPyr, dock: dock, render: render, showStart: showStart, closeZoom: closeZoom, reset: reset, gives: gives, cities: function () { strip(0); strip(1); renderMil(); renderScore(); } };
   TT_TEST.U = U; TT_TEST.E = E;
   TT_TEST.forceResult = function (fin, winner, reason) { var G = U.G; U.mode = 'cpu'; U.camp = null; U.tut = false; G.final = fin; G.winner = winner; G.reason = reason; G.over = true; G.pend = []; var r = $('res'); r.hidden = true; showResult(); var q = function (s) { var e = r.querySelector(s); return e ? e.textContent : ''; }; return { line: q('.line'), why: q('.rwhy') }; };
   TT_TEST.forceEnd = function (seat) { var G = U.G; clearTimeout(U.nt); U.narr = false; U.hold = null; U.disp = null; U.seq++; clearRest(); G.over = true; G.winner = seat; G.reason = 'military'; G.pend = []; render(); };

@@ -11,8 +11,13 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
   await p.goto('file://' + path.resolve(__dirname, 'wickdeep.html')); await p.waitForTimeout(600);
   const snap = t => p.screenshot({ path: `${OUT}/${String(shot++).padStart(2, '0')}-${t}.png` }), t0 = Date.now();
   // touch the middle of an element, only if the finger really lands on it
+  const spot = async k => {   // a board spot is found and measured in one go: at test speed the board redraws its spots between two calls
+    const q = await p.evaluate(k => { const x = document.querySelector('#hot .hot[data-k="' + k + '"]'); if (!x) return null; const r = x.getBoundingClientRect(), X = r.left + r.width / 2, Y = r.top + r.height / 2, u = document.elementFromPoint(X, Y); return { x: X, y: Y, ok: u === x, by: u ? u.id || String(u.className) : 'off screen' }; }, k);
+    under = !q ? 'not drawn' : q.ok ? 'tapped, no answer' : q.by; if (!q || !q.ok) return false; await (phone ? p.touchscreen.tap(q.x, q.y) : p.mouse.click(q.x, q.y)); taps++; await p.waitForTimeout(60); return true;
+  };
   const tap = async h => {
-    const e = h && h.asElement(); if (!e) return false; if (!await e.evaluate(x => x.isConnected && x.classList.contains('hot')).catch(() => true)) await e.scrollIntoViewIfNeeded().catch(() => { });   // the board never scrolls: a glide only redraws its spots
+    if (typeof h === 'string') return spot(h);
+    const e = h && h.asElement && h.asElement(); if (!e) return false; await e.scrollIntoViewIfNeeded().catch(() => { });
     const q = await e.evaluate(x => { const r = x.getBoundingClientRect(), u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { x: r.left + r.width / 2, y: r.top + r.height / 2, ok: !!u && (u === x || x.contains(u)), by: u ? (u.id || String(u.className.baseVal === undefined ? u.className : u.className.baseVal) || u.tagName) + '@' + Math.round(r.left + r.width / 2) + ',' + Math.round(r.top + r.height / 2) : 'off screen' }; }).catch(() => null); if (q && !q.ok) under = q.by;
     if (!q || !q.ok) return false; await (phone ? p.touchscreen.tap(q.x, q.y) : p.mouse.click(q.x, q.y)); taps++; await p.waitForTimeout(60); return true;
   };
@@ -24,10 +29,10 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
   await snap('party'); await tap(await p.$('#startcamp')); await p.waitForTimeout(300); if (SC > 1) await p.evaluate(i => { CAMP.all = 1; UI.tut = false; WDUI.startScenario(i); }, SC);
   for (let i = 0; i < 12 && !await p.evaluate(() => !!(window.G && G.ask && UI.mode === 'play' && !document.querySelector('.gx-modal.on'))); i++) { await snap('before'); if (!(await tap(await p.$('#enterbtn')) || await tap(await p.$('#packnext')) || await tap(await byText('button', '^(Begin|Next|Enter|Got it|Play|Skip)')))) break; await p.waitForTimeout(300); }
   const plan = {   // what a finger touches for each kind of move
-    hex: m => p.$('#hot .glow[data-k="' + m.k + '"]'), more: m => p.$('#hot .glow[data-k="' + m.k + '"]'), tgt: m => p.evaluateHandle(id => document.querySelector('#hot .hot[data-k="' + E.fig(G, id).pos + '"]'), m.id),
+    hex: m => m.k, more: m => m.k, tgt: m => p.evaluate(id => E.fig(G, id).pos, m.id),
     skip: () => byText('#pbtns button', '^(Skip|No)'), ok: () => byText('#pbtns button', '^OK'), srest: () => byText('#pbtns button', '^(Rest|OK)'), nosrest: () => byText('#pbtns button', '^No'), 'srest-redo': () => byText('#pbtns button', 'Swap|pay'),
     take: () => byText('#pbtns button', '^(Take|Save)'), consume: m => p.evaluateHandle(e => [...document.querySelectorAll('#pbtns button')].find(x => e && x.textContent === D.EL_NAME[e]) || [...document.querySelectorAll('#pbtns button')].find(x => /^Use/.test(x.textContent)) || null, m.e), noconsume: () => byText('#pbtns button', '^No'),
-    infel: m => p.evaluateHandle(e => [...document.querySelectorAll('#pbtns button')].find(x => x.textContent === D.EL_NAME[e]) || null, m.e), endturn: () => p.$('#endbtn'), clap: async () => await p.$('#clapbtn') || p.evaluateHandle(() => document.querySelector('#hot .hot[data-k="' + E.fig(G, G.ask.ids[0]).pos + '"]')),   // a foe first, then the throw
+    infel: m => p.evaluateHandle(e => [...document.querySelectorAll('#pbtns button')].find(x => x.textContent === D.EL_NAME[e]) || null, m.e), endturn: () => p.$('#endbtn'), clap: async () => await p.$('#clapbtn') || p.evaluate(() => E.fig(G, G.ask.ids[0]).pos),   // a foe first, then the throw
     finish: () => p.$('#finbtn'), aoe: () => byText('#pbtns button', '^Attack'), card: m => card(m.c), lose: m => card(m.c), block: m => card(m.c),
     mt: m => p.evaluateHandle(t => [...document.querySelectorAll('#pbtns button')].find(x => x.textContent.includes(D.MON[t].n)) || null, m.mt), item: m => p.evaluateHandle(i => { const f = E.fig(G, G.ask.id), n = D.ITEM_BY[f.items[i].id].n; return [...document.querySelectorAll('button.itm,#pbtns button')].find(x => (x.getAttribute('aria-label') || x.textContent).includes(n) || /^Use it/.test(x.textContent)) || null; }, m.i)
   };
@@ -43,7 +48,7 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
     if (m.t === 'sel') { for (const c of m.cards) if (!await p.evaluate(([i, c]) => (UI.sel[i] || []).includes(c), [m.id, c])) await tap(await card(c)); ok = await tap(await p.$('#readybtn')); }
     else if (m.t === 'half') { ok = await tap(await p.evaluateHandle(m => { const cd = [...document.querySelectorAll('#tray .cd')].find(x => x.dataset.c === m.c || x.textContent.includes(D.CARD[m.c].n)); if (!cd) return null; if (m.basic) return cd.querySelector('.basic [data-b=' + m.h + '], [data-b=' + m.h + ']'); return cd.querySelector('.half[data-h=' + m.h + ']'); }, m)); await tap(await p.$('#playbtn')); }
     else if (m.t === 'lrest') { ok = await tap(await p.$('#lrbtn')); }
-    else if (m.t === 'use') { ok = await tap(await p.$('#usechip')) || await tap(await p.$('#hot .hot[data-k="' + m.k + '"]')); await tap(await p.$('#usebtn')); }
+    else if (m.t === 'use') { ok = await tap(await p.$('#usechip')) || await tap(m.k); await tap(await p.$('#usebtn')); }
     else if (plan[m.t]) ok = await tap(await plan[m.t](m));
     if (idle > 2 && (!ok || idle > 4)) await tap(await p.$('#pbtns .nx-t, #tray .nx-t, #mycard'));   // two-step questions: the ring shows the second touch
     if (!ok && idle === 6) { const z = await p.$('#zfit, [aria-label="Show the whole room"]'); await tap(z); }

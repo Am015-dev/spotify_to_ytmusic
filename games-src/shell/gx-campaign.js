@@ -22,7 +22,7 @@
 
   // ------------------------------------------------------------------ validation (node-safe)
   var GOALS = ['win', 'score', 'margin', 'before-round', 'survive', 'mission', 'custom'];
-  var UNLOCKS = ['portrait', 'cardback', 'title', 'act', 'table', 'chapter', 'relic'];
+  var UNLOCKS = ['portrait', 'cardback', 'court', 'title', 'act', 'table', 'chapter', 'relic', 'court'];
   function lineText(l) { return typeof l === 'string' ? l : l && l.text; }
   GXC.validate = function (data) {
     var bad = [], add = function (m) { bad.push(m); };
@@ -389,9 +389,9 @@
     over = over || {};
     var won = over.won != null ? !!over.won : (function () { try { return !!O.isWon(G, def); } catch (e) { return false; } })();
     var stars = over.stars != null ? Math.min(over.stars, def.maxStars || 3) : countStars(G, def, won);
-    var st = rec(def.id), first = won && !st.beaten;
+    var st = rec(def.id), first = won && (!st.beaten || !!st.passed);
     if (won && stars >= (st.stars || 0)) st.got = starFlags(G, def, won, stars);   // which lines the best run earned, not just how many
-    if (won) { st.beaten = true; st.stars = Math.max(st.stars || 0, stars); if (def.easy) st.easy = true; st.losses = 0; }
+    if (won) { st.beaten = true; delete st.passed; st.stars = Math.max(st.stars || 0, stars); if (def.easy) st.easy = true; st.losses = 0; }
     else st.losses = (st.losses || 0) + 1;
     var unl = first ? (byId(def.id).unlock || []) : [];
     unl.forEach(function (u) { var k = u.type + ':' + (u.id || u.text); if (P.unlocked.indexOf(k) < 0) P.unlocked.push(k); });
