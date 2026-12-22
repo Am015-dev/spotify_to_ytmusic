@@ -113,6 +113,7 @@
       return table(21).then(function () {
         ['ui-row-c', 'ui-bubble-tail', 'ui-sheet-c'].forEach(function (n) { var i = new Image(); i.onload = function () { artLoad[n] = i.naturalWidth > 0 ? 'ok' : 'empty'; }; i.onerror = function () { artLoad[n] = 'failed'; }; i.src = 'media/' + n + '.webp'; });
         GX.show('setd');
+        var sm = $('#setd [data-gx-page=settings]'); if (sm) sm.click();
         var row = $('#setd .btn.gxt-menu'); if (row) row.scrollIntoView({ block: 'center' });
         var b = document.createElement('div'); b.id = 'art-bub'; b.className = 'gxh-bub on gxh-a-bottom'; b.style.cssText = 'left:40px;top:70px';
         b.innerHTML = '<i class="gxh-arr"></i><div class="gxh-tx">Tap a glowing card</div>'; document.body.appendChild(b);

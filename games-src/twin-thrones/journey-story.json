@@ -37,14 +37,14 @@
  "ione: There is a third city, behind the desert. Somebody told it that it had won.",
  "ione: Go and look. Then shout at me. | ione!shake"]},
 "end": {"bg": "stairs", "cast": "ione@14 you@38 seren@62 vael@86", "lines": [
- "vael: I am one behind! What a morning! Where is my hammer? | vael!cheer -vael>",
- "ione: The last line is still free. What shall I write? | ione>book",
+ "vael: I am one behind! What a morning! Where is my hammer? | vael!cheer",
+ "ione: The last line is still free. What shall I write? | -vael> ione>book",
  "you: We could really count now. We would know, for ever.",
  "seren: First, yes, we could. Second... | seren!shake",
  "seren(oh): I have no second.",
  "you(sly): Then I tell the Blue Hill: one behind. By a hair. It is terrible.",
  "seren(sly): The Red River will be furious. They will build all winter. | seren!laugh",
- "ione: And the book goes to somebody who can never finish the count. | +pell@86 pell>book",
+ "ione: And the book goes to somebody who can never finish the count. | ione> +pell@86 pell>book",
  "pell: Me? Does it come with a crown? | pell!jump",
  "maro: Flags! WE ARE AHEAD! Who needs a flag? | -ione< +maro@14 maro>flag",
  "you: Not yet, Maro. Not yet. | you!laugh"]}
@@ -181,7 +181,7 @@
  "seren: And all eight wonders go up. I am tired of leaving one out. | seren!hips"],
  "won": ["seren: First, you are better. Second, that makes me one behind.", "you(sly): Careful. That is how it starts. | you!laugh"],
  "close": "seren(cross): First, by a hair. Second, I am going to build SO much.", "big": "seren(oh): First, goodness. Second, teach me that.", "lost": "seren(sly): First, I am better. Second, you are one behind. Come on!"},
-"c10": {"foe": "vael", "bg": "throne", "cast": "you@20 seren@42 vael@78", "before": [
+"c10": {"foe": "vael", "post": "end", "bg": "throne", "cast": "you@20 seren@42 vael@78", "before": [
  "vael: Visitors. I had visitors once. It was a Tuesday.",
  "you: You are the king who won.",
  "vael(sad): They told me at breakfast. There was cake. Nobody laid another stone.",

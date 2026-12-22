@@ -19,7 +19,7 @@ var TT_TEST = {};
     return t.length > 64 ? t.replace(/, free if you own a chain symbol/, '') : t.replace('a chain symbol', TT.CARDS.filter(function (x) { return x.gives === c.from; }).map(function (x) { return x.nm; })[0] || 'its card'); }
   function legal(G) { return E.validMoves(G); }
   function isAI(p) { return U.mode === 'watch' ? true : U.mode === 'cpu' ? p === 1 : false; }
-  function name(p) { return U.mode === 'cpu' ? (p === 0 ? 'You' : (U.rivalName || (U.camp ? U.camp.opponent.name : 'Rival'))) : U.mode === 'two' ? 'Player ' + (p + 1) : (p === 0 ? 'Gold' : 'Teal') + ' (' + U.lvl + ')'; }
+  function name(p) { return U.mode === 'cpu' ? (p === 0 ? 'You' : (U.rivalName || (U.camp ? U.camp.opponent.short || U.camp.opponent.name : 'Rival'))) : U.mode === 'two' ? 'Player ' + (p + 1) : (p === 0 ? 'Gold' : 'Teal') + ' (' + U.lvl + ')'; }
   // FIXED2: every line the player has to read during play is 8 words or fewer (counted like phone-check: words of 2+ letters)
   function wc(t) { return String(t || '').replace(/[^a-zA-Z0-9'\u2019]+/g, ' ').trim().split(' ').filter(function (w) { return /[a-z][a-z]/i.test(w); }).length; }
   function short8(t) {
@@ -616,7 +616,7 @@ var TT_TEST = {};
   }
   function showResult() {
     var G = U.G, r = $('res'); if (!r.hidden) return; clearToast(); clearTimeout(U.aiTimer); U.busy = true;
-    if (U.camp && window.GXC && GXC.active()) { if (!U.finished) { U.finished = true; if (!U.tut) SND.play(G.winner === 0 ? 'win' : 'lose'); setTimeout(function () { TT_JOURNEY.over(G, U.camp); }, 900); } return; }
+    if (U.camp && window.GXC && GXC.active()) { if (!U.finished) { U.finished = true; if (!U.tut) SND.play(G.winner === 0 ? 'win' : 'lose'); setTimeout(function () { GXC.finish(G); }, 900); } return; }
     r.hidden = false;
     var win = G.winner >= 0 && (U.mode !== 'cpu' || G.winner === 0); if (!U.tut) SND.play(win ? 'win' : 'lose');
     var head = G.winner < 0 ? 'A draw' : U.mode === 'cpu' ? (G.winner === 0 ? 'You win!' : name(1) + ' wins') : name(G.winner) + ' wins!';
@@ -641,7 +641,9 @@ var TT_TEST = {};
   function menuRender() {
     var b = $('menubody'); if (!b) return;
     var v = speed();
-    b.innerHTML = '<div class="mrow"><p class="sp">Rival\'s speed</p><div class="seg" role="group" aria-label="Speed">' + [['calm', 'Calm'], ['fast', 'Fast'], ['wait', 'Wait for my tap']].map(function (k) { return '<button class="btn alt' + (v === k[0] ? ' on' : '') + '" data-speed="' + k[0] + '" aria-pressed="' + (v === k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div></div><div class="mrow"><button class="btn" data-menu="rules">Rules</button><button class="btn alt" data-menu="cards">All cards</button><button class="btn alt" data-menu="log">Log</button><button class="btn alt" data-menu="restart">Restart game</button><button class="btn alt" data-snd="1">' + sndLabel() + '</button>' + (SND.hasMusic() ? '<button class="btn alt" data-menu="music">Music</button>' : '') + '<button class="btn alt" data-menu="title">Back to title</button></div>';
+    GX.short('menud', b, function () { return [['Rules', 'menu:rules'], ['Log', 'menu:log'], ['Restart game', 'menu:restart'], ['Leave to the title', 'menu:title']]; }, function () {
+      b.innerHTML = '<div class="mrow"><p class="sp">Rival\'s speed</p><div class="seg" role="group" aria-label="Speed">' + [['calm', 'Calm'], ['fast', 'Fast'], ['wait', 'Wait for my tap']].map(function (k) { return '<button class="btn alt' + (v === k[0] ? ' on' : '') + '" data-speed="' + k[0] + '" aria-pressed="' + (v === k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div></div><div class="mrow"><button class="btn alt" data-menu="cards">All cards</button><button class="btn alt" data-snd="1">' + sndLabel() + '</button>' + (SND.hasMusic() ? '<button class="btn alt" data-menu="music">Music</button>' : '') + '</div>';
+    });
   }
   // W607: the rules, checked line by line against RULES-CHECKLIST.md. First screen = 6 short lines; the full list sits behind it.
   var QUICK = ['Take one open card each turn. Then your rival takes one.', 'Use it to <b>Build</b> it, <b>Sell</b> it for 2 coins (+1 per yellow card you own), or raise a <b>wonder</b>.', 'Short of a resource? Pay 2 coins per unit, plus 1 per unit your rival makes. The bank gets the coins.', 'A chain mark you already own builds a later card free.', 'Win at once with 9 war steps or 6 different science symbols.', 'Otherwise most points after Age III wins. Only 7 wonders get built.'];
@@ -802,7 +804,7 @@ var TT_TEST = {};
     GX.init({ key: 'tt' });
     ['cardsbox','logbox','rulesbox'].forEach(function (i) { $(i).hidden = false; });
     GX.drawer('cardsd', 'All cards', $('cardsbox'), true); GX.drawer('logd', 'Log', $('logbox')); GX.drawer('rulesd', 'How to play', $('rulesbox'));
-    var cd = GX.drawer('cityd', 'City', null); var md = document.createElement('div'); md.id = 'menubody'; GX.drawer('menud', 'Menu', md);
+    var cd = GX.drawer('cityd', 'City', null); var md = document.createElement('div'); md.id = 'menubody'; GX.drawer('menud', 'Menu', md); menuRender();
     rulesRender(); var oldShow = GX.onShow; GX.onShow = function (id) { if (id === 'cardsd') cardsRender(); if (id === 'menud') menuRender(); if (id === 'rulesd') rulesRender(); if (oldShow) oldShow(id); };
     var gbg = GX.bg; GX.bg = function (on) { gbg.call(GX, on); var st = $('start'); if (st) st.inert = !!on; document.body.classList.toggle('gxdrawer', !!on); };
     if (window.TT_JOURNEY) TT_JOURNEY.init();

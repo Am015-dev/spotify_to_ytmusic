@@ -4,3 +4,7 @@
 .gxj-on .gxj-puck.next .rim{fill:#163f6e}.gxj-on .gxj-puck.next .in{fill:#4f92da}
 .gxc.gxj-on .gxj-row .tt-mon{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px}.tt-mon svg{width:150px;height:150px}
 .tt-face{display:block;width:100%;height:100%;border-radius:inherit;background:#f0c9a8 50% 0/92% auto no-repeat}
+/* the stage: dark wood round it, blue and gold cloth, the game's paper for the words */
+.tt-story{--gxs-room:#2b1a12;--gxs-cloth:#23598f;--gxs-cloth2:#1b4674;--gxs-paper:#f7ecd0;--gxs-ink:#2b1d0e;--gxs-go:#1d5a9e;--gxs-mark:#a86f0c;--gxs-mark-off:#dcc79a;--gxs-font:inherit}
+/* what lies under the stage or the map is not there: not for a screen reader, not for a tap */
+body:has(.gxs-root) :is(#start,.gx-app,.gxc),body:has(.gxc:not([hidden])) #start{visibility:hidden}

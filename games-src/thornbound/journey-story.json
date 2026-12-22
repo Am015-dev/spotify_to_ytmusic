@@ -79,7 +79,7 @@
    "bg": "garden",
    "cast": "you@24 stag@74",
    "lines": [
-    "stag: Four hundred and six wishes, every day. Then you came in and needed nothing. | stag>cup",
+    "stag: Eleven years of people who wanted something. Then you came in and needed nothing. | stag>cup",
     "you(oh): And the thorns let go? | you!jump",
     "stag: For one minute. That is plenty, if you leave the boots.",
     "halvard: The courts ask who will sit there now. I have told them: no. | -stag> +halvard@76 halvard!hips",
@@ -377,7 +377,8 @@
    ],
    "close": "stag: One leaf in it. Very good.",
    "big": "stag(oh): I have never been felled so fast. | stag!fall",
-   "lost": "stag: The mushrooms are nearly done. Once more after supper? | stag>mushroom"
+   "lost": "stag: The mushrooms are nearly done. Once more after supper? | stag>mushroom",
+   "post": "end"
   }
  }
 }

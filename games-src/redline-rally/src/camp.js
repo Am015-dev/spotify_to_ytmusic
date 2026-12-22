@@ -19,6 +19,7 @@ var campHooks = {
   mark: function (on) { var f = on ? '#e2452b' : '#ddd2bb'; return '<path d="M4 19V2" stroke="' + (on ? '#33265a' : '#a99c80') + '" stroke-width="2.4" stroke-linecap="round"/><path d="M5 2.5Q12-.5 21 3V12Q12 8.5 5 12Z" fill="' + f + '"/>'; },
   levelSetup: function (d, l) { var m = d.setup.mix[l]; d.opponent.aiLevel = { g: 'easy', e: 'easy', m: 'normal', n: 'normal', h: 'hard' }[m.charAt(0)]; },
   earned: function () { return UI.paid ? plural(UI.paid, 'coin') + ' for Mara\'s workbench. You have ' + benchLoad().coins + '.' : ''; },
+  lostLine: function () { return 'Today the stand cheered for somebody else.'; },
   showReward: function () { return false; },
   buttons: function () { var p = GXC.progress().ch; if (!(p.c4 && p.c4.beaten)) return []; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Parts, ' + benchLoad().coins + (benchLoad().coins === 1 ? ' coin' : ' coins'); b.onclick = function () { benchSheet(function () { GXC.open(); }); }; return [b]; }
 };

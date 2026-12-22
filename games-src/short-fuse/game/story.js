@@ -1,6 +1,6 @@
 // ===================== story.js: ALL the words of the story layer in one place (edit here, nothing else needs touching) =====================
 // Cast: Foreman Brix (guide, teaches the prologue), Vesper Quill the Clockmaker (rival: builds the devices, leaves his brass key on every one).
-// Chapter intros/outros for Story mode live in ../campaign.json (same cast). See ../STORY.md for the arc.
+// The journey's own words live in ../journey-story.json (same cast). See ../JOURNEY.md.
 const STORY={
  guide:{name:'Brix',full:'Foreman Brix'},rival:{name:'Quill',full:'Vesper Quill'},
  // Quick game: a one-line flavour on the brief card, a result line on the end card (voice: dry, warm, a bit smug rival)
@@ -35,7 +35,7 @@ const STORY={
    red:[3,'quill','Never red','Tap your red: never say red or point at one.'],
    solo:[4,'brix','Solo cut','You hold every 2 left: tap one to cut both alone.'],
    win:[4,'brix','Defused!','Your lone red revealed itself, so every wire is cut: we win.']},
-  endTitle:'Training done',endText:'Quill\'s key lies on the step. Chapter 1 is a real job.',
+  endTitle:'Training done',endText:'Quill\'s key lies on the step. Stop 1 is a real job.',
   endTextPlain:'Next: job 1, a real bomb with your crew.'},
  // Help: "How a turn works" in five short lines, before any detail
  turn:['<b>1.</b> On your turn, tap a crewmate\'s wire you want to guess.','<b>2.</b> Then tap one of YOUR numbers to say it. Your number must be one you hold.','<b>3.</b> Match: you both cut. Miss: the fuse burns one step.','<b>4.</b> Then the next player goes, clockwise. The computer crew plays step by step.','<b>5.</b> Cut every wire before the fuse ends. Never point at red.']

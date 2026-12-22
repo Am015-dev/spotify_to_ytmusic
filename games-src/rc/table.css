@@ -154,3 +154,5 @@ body.evening .hex.no .hx.fog{filter:opacity(.8) brightness(.86) saturate(.8)}bod
 .mtop{display:flex;align-items:center;gap:14px;margin:6px 0}.mvol{display:flex;align-items:center;gap:8px;min-height:44px}
 /* a crowd on one job card stands close together: it never gets wider than the card */
 .cell>.st:has(.pw:nth-child(3)) .pw{--pw:clamp(24px,2.200vw,44px)}.cell>.st:has(.pw:nth-child(3)) .pw+.pw{margin-left:calc(var(--pw)*-.3)}.cell>.st:has(.pw:nth-child(5)) .pw+.pw{margin-left:calc(var(--pw)*-.48)}
+/* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
+.rules :is(p,li){max-width:29em}
