@@ -17,8 +17,9 @@ SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js
        'gx-tutor.js': SH('gx-tutor.js'), 'gx-campaign.js': SH('gx-campaign.js'), 'campaign-data.js': None, 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
        'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'plan.js': os.path.join(S, 'plan.js'),
        'art.js': os.path.join(S, 'art.js'), 'story.js': os.path.join(S, 'story.js'), 'feel.js': os.path.join(S, 'feel.js'), 'first.js': os.path.join(S, 'first.js'), 'ui.js': os.path.join(S, 'ui.js'),
-       'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
-css = rd(SH('shell.css')) + '\n' + rd(SH('gx-kit.css')) + '\n' + rd(SH('gx-campaign.css')) + '\n' + rd(SH('gx-help.css')) + '\n' + rd(SH('gx-tutor.css')) + '\n' + rd(SH('gx-scenario-tutor.css'))
+       'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
+       'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}
+css = rd(SH('shell.css')) + '\n' + rd(SH('gx-kit.css')) + '\n' + rd(SH('gx-campaign.css')) + '\n' + rd(SH('gx-help.css')) + '\n' + rd(SH('gx-tutor.css')) + '\n' + rd(SH('gx-scenario-tutor.css')) + '\n' + rd(SH('gx-rules.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css).replace('/*TABLE_CSS*/', rd(os.path.join(S, 'table.css')))
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():

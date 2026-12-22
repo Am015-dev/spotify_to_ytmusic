@@ -285,7 +285,7 @@
    "before": [
     "dusty: Do not touch the ones with an X. No tools, no probes. Museum rules. | dusty!point",
     "you: And they are out of order!",
-    "dusty: Somebody moved them in 1912. We never dared to ask. | dusty!hide"
+    "dusty: Somebody moved them a hundred years ago. We never dared to ask. | dusty!hide"
    ],
    "won": [
     "dusty: Not a scratch! Look, an old photo. The tower crew. | dusty>card",
@@ -325,7 +325,7 @@
    ],
    "won": [
     "bo: Odd. | bo!cheer",
-    "bibi: He means thank you. He has wanted to say that since 1998. | bibi!hug"
+    "bibi: He means thank you. He has wanted to say that for nine years. | bibi!hug"
    ],
    "close": "bibi(oh): Even I was scared. | bibi!jump",
    "big": "bo: Odd! Odd! Odd! | bo!cheer",
@@ -454,7 +454,8 @@
    ],
    "close": "brix(oh): Nobody move. Listen. | brix!point",
    "big": "quill(oh): I built it, and I have never seen it go like that! | quill!jump",
-   "lost": "brix: Still seven. Everybody breathes. Again. | brix!point"
+   "lost": "brix: Still seven. Everybody breathes. Again. | brix!point",
+   "post": "end"
   }
  }
 }

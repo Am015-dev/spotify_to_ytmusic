@@ -969,14 +969,15 @@
    },
    "setup": {
     "mission": 21,
-    "players": 3,
+    "players": 4,
     "crew": [
      "Tally",
-     "Quill"
+     "Quill",
+     "Pike"
     ],
     "level": "normal",
-    "clues": 2,
-    "fuse": 1
+    "clues": 3,
+    "fuse": 0
    },
    "twist": null,
    "goal": {
