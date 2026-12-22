@@ -8,7 +8,7 @@ var WH_MAP = (function () {
   var cache = {};
   function info(mapId) {
     if (cache[mapId]) return cache[mapId];
-    var m = D.maps.filter(function (x) { return x.id === mapId; })[0];
+    var m = D.maps.concat(D.newMaps || []).filter(function (x) { return x.id === mapId; })[0];
     var cells = {}, keys = [];
     m.rows.forEach(function (row, r) {
       for (var c = 0; c < row.length; c++) { var ch = row[c]; if (ch === '-') continue; var k = r + ',' + c; cells[k] = { k: k, r: r, c: c, t: ch, bonus: m.bonus[k] || null }; keys.push(k); }

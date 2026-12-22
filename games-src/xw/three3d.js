@@ -286,7 +286,21 @@ const DESIGN={
     K.add('hull2',latheX([[0,1.2],[.3,.9],[.52,.2],[.4,-.7],[.12,-1.2]],14,.55,1),[0,.1,0]);K.add('glass',canopyG(.7,.5,.2),[.6,.3,0]);
     K.add('hull2',cyl(.09,.13,1.6,8),[-1.7,.05,0]);K.add('trim',plate([[.15,0],[-.25,0],[-.4,.45],[-.15,.45]],.05),[-2.3,.1,0],[PI/2,0,0]);
     K.pair('trim',sd=>plate([[.5,.92*sd],[-.1,1.88*sd],[-.25,1.88*sd],[.3,.9*sd]],.02,0),[0,.12,0]);K.pair('metal',()=>cyl(.05,.05,.9,8),[1.3,-.05,.62]);
-    for(const sd of [1,-1]){engine(K,[-1.,0,.62*sd],.2);K.fx.push({k:'lamp',p:[-.4,.12,2.05*sd],c:0xff3040,s:.5,blink:1,ph:sd})}}};
+    for(const sd of [1,-1]){engine(K,[-1.,0,.62*sd],.2);K.fx.push({k:'lamp',p:[-.4,.12,2.05*sd],c:0xff3040,s:.5,blink:1,ph:sd})}},
+  // Compact "Drifter" hauler (large base): a crab: a rounded square body, two cargo arms reaching forward, the bridge between them, a dorsal turret
+  drifter(K){K.add('hull',plate([[1.4,1.2],[1.,1.9],[-1.6,1.9],[-2.4,1.2],[-2.4,-1.2],[-1.6,-1.9],[1.,-1.9],[1.4,-1.2]],.8,.14));K.add('hull2',plate([[.9,1.],[-1.6,1.3],[-1.9,0],[-1.6,-1.3],[.9,-1.]],.3,.08),[0,.55,0]);
+    K.pair('hull',sd=>plate([[.6,1.35*sd],[2.6,2.05*sd],[3.7,1.75*sd],[3.75,1.25*sd],[2.7,1.4*sd],[1.2,.95*sd]],.5,.08),[0,0,0]);K.pair('trim',sd=>plate([[2.7,1.95*sd],[3.6,1.7*sd],[3.65,1.35*sd],[2.8,1.5*sd]],.05,0),[0,.29,0]);
+    K.add('hull2',latheX([[0,2.7],[.35,2.5],[.55,1.9],[.55,1.2]],12,.8,1),[0,.05,0]);K.add('glass',canopyG(1.,.8,.32),[1.9,.3,0]);
+    K.add('metal',cyl(.45,.45,.3,16),[-.4,.75,0],[0,0,PI/2]);K.add('hull',new THREE.SphereGeometry(.42,16,8,0,PI*2,0,PI/2),[-.4,.88,0]);K.pair('metal',()=>cyl(.05,.05,1.1,8),[.2,1.,.15]);
+    for(let i=0;i<6;i++)K.add('metal',box(.3,.1,.26),[-1.5+(i%3)*.3,.74,i<3?.9:-.9]);
+    for(const sd of [1,-1]){engine(K,[-2.45,0,.85*sd],.36);K.fx.push({k:'lamp',p:[3.7,.2,1.5*sd],c:sd>0?0x6fff9a:0xff5050,blink:1,ph:sd})}engine(K,[-2.45,0,0],.3)},
+  // Armada "Anvilhead" siege barge (large base): a hammer-shaped armoured bow on a thick neck, a stepped block of decks behind it
+  anvilhead(K){K.add('hull',plate([[3.3,1.9],[3.5,1.2],[3.5,-1.2],[3.3,-1.9],[2.1,-2.1],[1.9,-.9],[1.9,.9],[2.1,2.1]],1.1,.14));K.add('trim',plate([[3.25,1.7],[3.42,1.1],[3.42,-1.1],[3.25,-1.7],[3.05,-1.7],[3.05,1.7]],.05,0),[0,.6,0]);
+    K.add('hull2',box(2.2,.9,1.5),[1.,0,0]);K.add('hull',plate([[.4,1.1],[-.4,1.7],[-3.1,1.7],[-3.4,1.1],[-3.4,-1.1],[-3.1,-1.7],[-.4,-1.7],[.4,-1.1]],1.2,.14));
+    K.add('hull2',box(2.1,.5,2.2),[-1.7,.85,0]);K.add('hull2',box(1.3,.45,1.4),[-1.8,1.3,0]);K.add('glass',box(.08,.16,1.1),[-1.12,1.38,0]);
+    K.add('metal',cyl(.42,.42,.3,16),[-.1,.75,0],[0,0,PI/2]);K.add('hull',new THREE.SphereGeometry(.4,16,8,0,PI*2,0,PI/2),[-.1,.9,0]);K.pair('metal',()=>cyl(.06,.06,1.2,8),[.6,1.,.16]);
+    K.pair('metal',()=>cyl(.1,.08,.9,10),[3.5,0,1.5]);for(let i=0;i<5;i++)K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,1.8]),K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,-1.8]);
+    for(const sd of [1,-1]){engine(K,[-3.45,0,.7*sd],.45);K.fx.push({k:'lamp',p:[2.6,.65,1.95*sd],c:0xff3040,blink:1,ph:sd})}}};
 const MODELS={};for(const k in DESIGN)MODELS[k]=c=>{const K=new Kit();DESIGN[k](K);return K.build(facMats(c),c.eng)};
 // ---- bases: glossy black plastic with a printed pilot token (name, skill, firing arc), a lit faction rim and a clear acrylic peg ----
 function tokenTex(s){const col=sideCol3(s.side).base;const P=PILOTS[s.pilot]||{};return canvasTex(512,512,(x,w,h)=>{

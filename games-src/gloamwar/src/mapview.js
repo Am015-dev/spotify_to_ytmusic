@@ -147,7 +147,7 @@ MV.render = function (G, hl, viewer) {
   Object.keys(G.N || {}).forEach(function (rid) { s.push('<g transform="translate(-78,-14)">' + tokenSvg(G, rid, 'G', { pt: [0, 0, G.N[rid]] }, false) + '</g>'); });   // riders beside an Empire army
   Object.keys(G.IN).forEach(function (rid) { var a = G.IN[rid]; if (a && units(a)) s.push(tokenSvg(G, rid, armySide(a), a, true)); });
   var byR = {}; Object.keys(G.C).forEach(function (c) { var l = G.C[c]; if (REG[l] && c !== 'wretch') (byR[l] = byR[l] || []).push(c); });
-  Object.keys(byR).forEach(function (rid) { s.push(charBadges(G, rid, byR[rid])); });
+  Object.keys(byR).forEach(function (rid) { s.push(charBadges(G, rid, byR[rid])); }); if (G.pp) s.push(PPL.svg(G));
   if (viewer === 'D' || !G.F.hid || G.F.road >= 0 || hl.showCompany) s.push(companySvg(G, viewer)); else s.push(companySvg(G, viewer));
   dyn.innerHTML = s.join('');
   var m0 = document.getElementById('map'); if (m0) m0.classList.toggle('picking', pick || (hl.tokens || []).length > 0);

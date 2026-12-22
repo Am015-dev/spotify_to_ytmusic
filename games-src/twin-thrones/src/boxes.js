@@ -13,11 +13,16 @@
     function has(G, p, id) { return G.players[p].gods.indexOf(id) >= 0; }
 
     // ---- set-up
-    function setup(G) {
+    function setup(G, o) {
+      if (G.x.x5) {
+        var l = C(o.leader) || D.LEADERS[Math.floor(K.rnd(G) * 5)], all = G.tokensUp.concat(G.tokensBox).filter(function (t) { return l.tokens.indexOf(t) < 0; }), P1 = G.players[1];
+        G.lead = { id: l.id, deck: [], last: null }; G.tokensUp = all.slice(0, 5); G.tokensBox = all.slice(5); P1.coins = 0; P1.tokens = l.tokens.slice(); P1.tokens.forEach(function (t) { P1.coins += C(t).coin || 0; });
+        G.draft.pool = G.draft.pool.slice(0, 6); G.draft.avail = G.draft.pool.slice(0, 3); deal(G);
+      }
       G.players.forEach(function (P) { if (G.x.x3) { P.marks = []; P.gifts = []; P.gods = []; P.hoard = 0; P.copy = null; } });
+      if (G.x.x6 || G.x.x2) { G.box = {}; [1, 2, 3].forEach(function (a) { G.box[a] = left(G, a); }); }
       if (G.x.x6) {
-        G.layout = D.LAYOUTL; G.plots = K.shuffle(G, D.PLOTS.filter(function (q) { return G.x[q.x]; }).map(function (q) { return q.id; })); G.box = {};
-        [1, 2, 3].forEach(function (a) { G.box[a] = left(G, a); });
+        G.layout = D.LAYOUTL; G.plots = K.shuffle(G, D.PLOTS.filter(function (q) { return G.x[q.x]; }).map(function (q) { return q.id; }));
         var six = K.shuffle(G, D.EDICTS.map(function (e) { return e.id; })).slice(0, 6), sp = K.shuffle(G, D.XCARDS.filter(function (c) { return c.col === 'senate'; }).map(function (c) { return c.id; }));
         G.halls = six.map(function (id, h) { return { n: [0, 0], ed: [{ id: id, up: h % 2 ? 0 : 1 }] }; });
         G.players.forEach(function (P) { P.pieces = 12; P.plots = []; });
@@ -29,6 +34,28 @@
         G.markbox = K.shuffle(G, D.FAMS.concat(D.FAMS)).slice(0, 5);
       }
     }
+    // ---- the leader: a decision card says from which side he looks, and for which colours
+    function deal(G) { G.lead.deck = K.shuffle(G, D.DECISIONS.map(function (q, i) { return i; })); }
+    function seek(G, d) {
+      var l = C(G.lead.id), L = K.available(G).sort(function (a, b) { return (d.from === 'left' ? a.x - b.x : b.x - a.x) || b.r - a.r; }), hit = null;
+      d.cols.forEach(function (c) { c = c === 'own' ? l.col : c; if (hit || c === 'purple' && G.age < 3) return; hit = L.filter(function (q) { return q.id != null && C(q.id).col === c; })[0]; });
+      return hit || L[0];
+    }
+    function leadMoves(G) { return [{ t: 'lead', d: G.lead.deck[0], i: seek(G, D.DECISIONS[G.lead.deck[0]]).i }]; }
+    function lead(G, m) {
+      var d = D.DECISIONS[m.d], cell = G.pyr[m.i], c = C(cell.id); G.lead.deck.shift(); if (!G.lead.deck.length) deal(G); G.lead.last = m.d;
+      cell.taken = 1; G.ev.push({ t: 'build', p: 1, id: c.id, i: m.i, paid: 0, chain: false }); K.gainCard(G, 1, c, false);
+      var again = !!d.sign && C(G.lead.id).signs.indexOf(d.sign) >= 0; if (again && !G.over) ev(G, 1, 'leadagain', {}); return again;
+    }
+    function goesOn(G, i) { var d = D.DECISIONS[i]; return !!d.sign && C(G.lead.id).signs.indexOf(d.sign) >= 0; }
+    // his wonders stand from the start: only shields, coins and a token count, and their points at the end
+    function leadWonder(G, id) {
+      var w = G.players[1].wonders.filter(function (x) { return x.id === id; })[0], d = C(id); w.card = 'leader'; G.built++;
+      K.addCoins(G, 1, d.coin || 0); if (d.steal) K.addCoins(G, 0, -d.steal); if (d.shields) march(G, 1, d.shields);
+      if (d.library) { var t = K.shuffle(G, G.tokensBox)[0]; drop(G.tokensBox, t); G.players[1].tokens.push(t); K.addCoins(G, 1, C(t).coin || 0); G.ev.push({ t: 'token', p: 1, id: t }); }
+    }
+    // a science pair: the first bonus token on the side of his last arrow
+    function leadToken(G, L) { var d = D.DECISIONS[G.lead.last == null ? G.lead.deck[0] : G.lead.last]; return d.from === 'left' ? L[0] : L[L.length - 1]; }
     // the three cards of an age that went back to the box at set-up
     function left(G, a) { return D.CARDS.filter(function (c) { return c.age === a && !c.guild && G.decks[a].indexOf(c.id) < 0; }).map(function (c) { return c.id; }); }
     function age3(G) { return K.shuffle(G, D.XCARDS.filter(function (c) { return c.shrine; }).map(function (c) { return c.id; })).slice(0, 3); }
@@ -194,6 +221,9 @@
       lock: { o: function (G, q) { return G.tokensUp.concat(G.players[other(q.pl)].tokens, G.tokensBox); }, f: function (G, q, v) { var open = !drop(G.tokensBox, v); drop(G.tokensUp, v); drop(G.players[other(q.pl)].tokens, v); (G.locked = G.locked || []).push(v); ev(G, q.pl, 'lock', open ? { id: v } : {}); } },
       back: { o: function (G) { return G.pyr.filter(function (c) { return !c.taken && c.r === 0 && c.id != null && C(c.id).col !== 'senate'; }).map(function (c) { return c.i; }); }, f: function (G, q, v) { var c = G.pyr[v]; c.taken = 1; ev(G, q.pl, 'free', { id: c.id, i: v }); K.gainCard(G, q.pl, C(c.id), false); } },
       raid: { o: function (G) { var L = []; for (var a = 1; a <= G.age; a++) L = L.concat(G.box[a]); return L; }, f: function (G, q, v) { [1, 2, 3].forEach(function (a) { drop(G.box[a], v); }); ev(G, q.pl, 'free', { id: v }); K.gainCard(G, q.pl, C(v), false); } },
+      lots: { o: function (G) { return G.box[G.age].slice(); }, f: function (G, q, v) { drop(G.box[G.age], v); front(G, [ask(q.pl, 'lotsout')]); ev(G, q.pl, 'free', { id: v }); K.gainCard(G, q.pl, C(v), false); } },
+      lotsout: { o: function (G) { return G.box[G.age].slice(); }, f: function (G, q, v) { var L = G.box[G.age], o = other(q.pl); drop(L, v); G.discard.push(v); ev(G, q.pl, 'sweep', { id: v }); if (L.length) { var last = L.pop(); ev(G, o, 'free', { id: last }); K.gainCard(G, o, C(last), false); } } },
+      echo: { o: function (G) { var L = []; G.players.forEach(function (P) { P.plots.forEach(function (x) { if (x.done && x.id !== 'p-echo') L.push(x.id); }); }); return L; }, f: function (G, q, v) { ev(G, q.pl, 'echo', { id: v }); run(G, q.pl, C(v).go); } },
       uproar: { o: function (G) { return G.pyr.filter(function (c) { return !c.taken && !K.covered(G, c); }).map(function (c) { return c.i; }); }, f: function (G, q, v) { uproar(G, q.pl, v); } },
       uproar2: { o: function (G, q) { var L = Q.uproar.o(G, q); return L.length ? L.concat('stop') : []; }, f: function (G, q, v) { if (v !== 'stop') uproar(G, q.pl, v); } },
       swap: { o: function (G, q) { return cardsBy(G, other(q.pl), ['blue', 'green']).filter(function (id) { return cardsBy(G, q.pl, [C(id).col]).length; }); }, f: function (G, q, v) { front(G, [ask(q.pl, 'swapgive', { get: v })]); } },
@@ -219,6 +249,7 @@
     function score(G, p, s) {
       var P = G.players[p];
       if (G.x.x3) { s.gods = P.hoard; P.gods.forEach(function (id) { s.gods += C(id).vp || 0; }); s.guild += D.SHRINEVP[P.cards.filter(function (id) { return C(id).shrine; }).length]; if (K.hasTok(G, p, 't-rite')) s.token += 2 * (P.marks.length + P.gifts.length); s.total += s.gods; }
+      if (G.lead && p === 1 && C(G.lead.id).late && G.age === 3 && G.pyr.every(function (c) { return c.taken; })) { s.leader = C(G.lead.id).late; s.total += s.leader; }
       if (G.halls) { s.halls = 0; G.halls.forEach(function (H, h) { if (ctl(G, h) === p) s.halls += D.HALLVP[h]; }); s.total += s.halls; }
     }
     function linked(G, p, c) {
@@ -239,6 +270,7 @@
         if (G.guard != null) { var g = p ? -G.guard : G.guard, d = p ? -G.mil : G.mil; v += g < d ? 2 : -1; }
         K.builtWonders(G, p).forEach(function (w) { if (C(w.id).godcut) v += 3; });
       }
+      if (G.lead) { var dm = p ? -G.mil : G.mil, n = Object.keys(K.sciCounts(G, p)).length; v += W.lone * dm + (dm >= 6 ? 6 : 0) + (dm >= 7 ? 10 : 0) + 1.5 * n + (n >= 4 ? 5 : 0); }
       if (G.halls) {
         var held = 0, left6 = G.pyr.filter(function (c) { return !c.taken; }).length; G.halls.forEach(function (H, h) { if (ctl(G, h) === p) { held++; v += W.edict * H.ed.length * (4 - G.age) / 2; } v += 0.3 * H.n[p]; });
         v += W.steps * (p ? -G.mil : G.mil);   // the war markers of this box give hall actions
@@ -248,6 +280,7 @@
     }
     // a fair guess of what is hidden, for the computer players
     function mask(G) {
+      if (G.lead) deal(G);
       if (G.plots) { G.plots = K.shuffle(G, G.plots); }
       if (G.box) { var seen = {}; G.pyr.forEach(function (c) { if (c.id) seen[c.id] = 1; }); G.discard.forEach(function (id) { seen[id] = 1; }); G.players.forEach(function (P) { P.cards.forEach(function (id) { seen[id] = 1; }); }); [1, 2, 3].forEach(function (a) { var n = G.box[a].length, L = K.shuffle(G, D.CARDS.filter(function (c) { return c.age === a && !c.guild && !seen[c.id]; }).map(function (c) { return c.id; })); G.box[a] = L.slice(0, n); }); }
       if (G.gods) D.FAMS.forEach(function (f) { G.gods.deck[f] = K.shuffle(G, G.gods.deck[f]); }); }
@@ -260,7 +293,7 @@
         G.players.forEach(function (P) { P.plots.forEach(function (q) { if (q.card) see(q.card, 'plot'); }); }); if (G.halls.reduce(function (n, H) { return n + H.ed.length; }, 0) !== 6) e.push('edicts');
       }
     }
-    return { setup: setup, age3: age3, laid: laid, flip: flip, godPrice: godPrice, godMoves: godMoves, callGod: callGod, march: march, Q: Q, sci: sci, score: score, linked: linked, worth: worth, mask: mask, check: check, ask: ask, front: front, idle: idle, ctl: ctl, edicts: edicts, voices: voices, change: change, recruit: recruit, pays: pays, picked: picked, plotMoves: plotMoves, prepMoves: prepMoves, prep: prep, trigger: trigger, midway: midway, cut: cut, price: price, sells: sells, fee: fee };
+    return { goesOn: goesOn, leadMoves: leadMoves, lead: lead, leadWonder: leadWonder, leadToken: leadToken, setup: setup, age3: age3, laid: laid, flip: flip, godPrice: godPrice, godMoves: godMoves, callGod: callGod, march: march, Q: Q, sci: sci, score: score, linked: linked, worth: worth, mask: mask, check: check, ask: ask, front: front, idle: idle, ctl: ctl, edicts: edicts, voices: voices, change: change, recruit: recruit, pays: pays, picked: picked, plotMoves: plotMoves, prepMoves: prepMoves, prep: prep, trigger: trigger, midway: midway, cut: cut, price: price, sells: sells, fee: fee };
   };
   if (typeof module !== 'undefined') module.exports = D;
 })();
