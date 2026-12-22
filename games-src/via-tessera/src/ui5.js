@@ -19,10 +19,10 @@ function cardsTabHTML() {
 }
 function logTabHTML() { var l = G.log.slice(-30).reverse(); return l.length ? '<ol class="logl">' + l.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '<p class="small">Nothing has happened yet.</p>'; }
 function openTab(k) {
-  if (!G && k !== 'rules') k = 'rules';
+  if (!G) k = 'rules';
+  if (k === 'rules') { showRules(); return; }
   UI.tabOn = k;
-  if (k === 'rules') showRules();
-  else if (k === 'market') drawer('Market', marketTabHTML());
+  if (k === 'market') drawer('Market', marketTabHTML());
   else if (k === 'cards') drawer('Cards', cardsTabHTML());
   else if (k === 'goals') drawer('Goals: points so far', scoreTable());
   else drawer('What happened', logTabHTML());

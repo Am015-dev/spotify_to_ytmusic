@@ -475,6 +475,8 @@ var UI = (function () {
       var before = E.clone(G());
       await hold(600);
       while (!dead() && G() && G().turn === 1 && !G().over) {
+        while (window.GXR && GXR.isOpen()) await new Promise(function (r) { setTimeout(r, 300); });   // the rival waits while the rules are read
+        if (dead()) return;
         var seq = A.pick(G(), U.level); if (!seq.length) break;
         await playRival(seq, dead, rec);
       }
@@ -593,27 +595,15 @@ var UI = (function () {
     d.querySelector('[data-again]').onclick = function () { closeSheet(); newGame(U.level); };
     d.querySelector('[data-menu]').onclick = function () { closeSheet(); showTitle(); };
   }
-  function rules() {
-    var X = OD.TXT;
-    var h = '<h2>How to play</h2>' + (window.OTUT && G() && $('#title').hidden ? '<button class="btn mapb" data-mapbtn>Screen map: what each part is</button>' : '') + '<h3>How you win</h3><p>' + X.win + '</p>' +
-      '<h3>Your turn</h3><p>' + X.order + '</p><ul><li>' + X.fav + '</li><li>' + X.refill + '</li>' +
-      '<li>' + X.take + '</li><li>' + X.takeFav + '</li><li>' + X.keep + '</li><li>' + X.buy + '</li><li>' + X.bonus + '</li><li>' + X.limit + '</li>' +
-      '<li>The game ends the moment you reach a goal at the end of your own turn, so there are no ties. You can keep at most 3 jewels. If the bag is empty and nothing else is possible you pass.</li><li>If you can do nothing else, you must refill. Gold only comes from keeping a jewel. A Favour you spend goes back to the supply.</li></ul>' +
-      '<h3>Jewel powers</h3><p>' + X.power + '</p><ul><li><b>Encore:</b> take another turn.</li><li><b>Polish:</b> take a gem of that colour from the board.</li><li><b>Favour:</b> gain a Favour.</li><li><b>Pinch:</b> take a gem or pearl from your rival.</li><li><b>Matching jewel</b> (rainbow gem): you need a coloured jewel to buy it; it joins one colour you own.</li></ul>' +
-      '<h3>Crowns and patrons</h3><p>' + X.crowns + '</p>' +
-      '<h3>The tokens</h3><div class="tokens">' + E.TOK.map(function (k) { return '<span>' + OART.gm(k) + NAME[k] + '</span>'; }).join('') + '</div><h3>Everything in the box</h3><p>25 board spaces. 4 each of Diamond, Sapphire, Emerald, Ruby, Onyx. 2 Pearls, 3 Gold. 3 Favours. 4 Patrons. 67 jewels: 30 Rings, 24 Brooches, 13 Tiaras.</p><h3>What is ours</h3><p>Every rule and card of the box is in. Ours: names, pictures, texts, the journey and the rules of its stops (they hold for both sides), and the way the refill path turns, which we could not check.</p><div class="pats">' + [0, 1, 2, 3].map(function (i) { return patHtml(i); }).join('') + '</div>';
-    [1, 2, 3].forEach(function (l) { h += '<h3>' + TIER[l - 1] + 's (' + OD.CARDS.filter(function (c) { return c.lvl === l; }).length + ')</h3><div class="ref">'; OD.CARDS.forEach(function (c) { if (c.lvl === l) h += '<div class="' + cardCls(c.id) + '" role="img" aria-label="' + esc(cardLabel(c.id)) + '">' + cardHtml(c.id) + '</div>'; }); h += '</div>'; });
-    h += '<h3>Credits</h3><p>Game design adapted; names, art and code original. Fonts: Cinzel and Alegreya Sans (SIL Open Font License). All art drawn in code.</p>';
-    var d = sheet(h, true), mb = d.querySelector('[data-mapbtn]'); if (mb) mb.onclick = function () { closeSheet(); OTUT.mapOnly(); };
-  }
+  function rules() { GXR.open(); }
   function menu(set) { set = set === true;   // two pages: the short menu, and behind it the switches and the seldom used doors
     var d;
     if (!set) {
       d = sheet('<h2>Menu</h2>', true);
       d.appendChild(GXM.menuList([['How to play', 'rules'], ['Game log', 'log']].concat(U.tut ? [['Stop the lesson', 'stop']] : [], [['New game', 'new']]), function () { menu(true); }, closeSheet));
-    } else d = sheet('<h2>Settings</h2><div class="menul"><button class="btn" data-a="back">Back to the menu</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="speed">Speed: ' + SPEED[speed()].n + '</button><button class="btn" data-a="learn">Learn to play</button>' + (window.OST ? '<button class="btn" data-a="story">Journey map</button>' : '') + '<button class="btn" data-a="title">Title screen</button></div>', true);
+    } else d = sheet('<h2>Settings</h2><div class="menul"><button class="btn" data-a="back">Back to the menu</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="speed">Speed: ' + SPEED[speed()].n + '</button><button class="btn" data-a="learn">Learn to play</button>' + (window.OST ? '<button class="btn" data-a="story">Journey map</button>' : '') + '<button class="btn" data-a="title">Title screen</button>' + (window.OTUT && G() && $('#title').hidden ? '<button class="btn" data-a="map">Screen map</button>' : '') + '</div>', true);
     [].forEach.call(d.querySelectorAll('[data-a]'), function (b) { b.onclick = function () { var a = b.dataset.a; closeSheet();
-      if (a === 'stop') return window.OTUT && OTUT.end(); if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'back') menu(); else if (a === 'speed') { LS('oa_speed', { calm: 'fast', fast: 'wait', wait: 'calm' }[speed()]); menu(true); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); menu(true); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
+      if (a === 'stop') return window.OTUT && OTUT.end(); if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'back') menu(); else if (a === 'speed') { LS('oa_speed', { calm: 'fast', fast: 'wait', wait: 'calm' }[speed()]); menu(true); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'map') OTUT.mapOnly(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); menu(true); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
   }
 
   // ---------- hint (same evaluation as the normal rival) ----------
@@ -718,7 +708,7 @@ var UI = (function () {
     t.hidden = false;
     t.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.lv) { U.level = b.dataset.lv; LS('oa_level', U.level); [].forEach.call(t.querySelectorAll('[data-lv]'), function (x) { x.setAttribute('aria-pressed', x === b); }); return; }
-      var a = b.dataset.t; if (a === 'cont') resume(); else if (a === 'play') newGame(U.level); else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'story' && window.OST) OST.open(); };
+      var a = b.dataset.t; if (a === 'cont') resume(); else if (a === 'play') newGame(U.level); else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'map') OTUT.mapOnly(); else if (a === 'story' && window.OST) OST.open(); };
   }
   function boot() {
     OART.mount(); U.level = LS('oa_level') || 'easy'; U.snd = LS('oa_snd') !== '0';
@@ -731,6 +721,7 @@ var UI = (function () {
     if (window.GXS && GXS.on) return;   // a test scenario builds its own state
     showTitle();
   }
+  window.OA_PIC = { card: function (id) { return '<div class="' + cardCls(id) + '">' + cardHtml(id) + '</div>'; }, pat: patHtml };   // the rules book draws with these
   window.OA_TEST = { E: E, AI: A, U: U, newGame: newGame, act: act, render: render, doMove: doMove, zoom: zoom, closeSheet: closeSheet, showTitle: showTitle, result: result,
     pts: { get 0() { return E.points(U.G.pl[0]); }, get 1() { return E.points(U.G.pl[1]); } } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
