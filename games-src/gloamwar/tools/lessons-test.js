@@ -9,7 +9,7 @@ const SIZES = (process.argv[2] || '402x724,1366x768').split(',').map(s => s.spli
 const PROOF = path.join(__dirname, '..', 'proof'); fs.mkdirSync(PROOF, { recursive: true });
 const probs = [];
 // the finger's words: die:F a die, r:place a place on the map, relic, btn:text a button at my edge or beside a place, any:sel a selector, battle, walk = walk until the lesson is won
-const aside = f => ['die:' + f, 'btn:aside'];
+const aside = f => ['die:' + f, 'btn:aside', 'btn:Yes, unused'];
 const SOLVE = {
   walk: { wrong: [1, 2, 3, 4, 5, 6].flatMap(() => aside('C')), right: ['walk'] },
   hide: { wrong: aside('M'), right: ['relic', 'btn:Hide it'] },
@@ -51,7 +51,7 @@ async function run(b, W, H) {
     let q = null; for (let k = 0; k < 14 && !(q = await find(s)); k++) { if (s === 'deck' && k === 2) { const h = await find('any:#dkObj .hand'); if (h) await p.touchscreen.tap(h[0], h[1]); } await tick(p, 300); }
     if (!q) { if (process.env.DBG) await p.screenshot({ path: process.env.DBG + '-' + s.replace(/\W/g, '') + '.png' }); note('nothing to tap: ' + s + ' (' + await p.evaluate(() => (document.getElementById('t2say') || {}).innerText) + ')'); return; } if (phone) await p.touchscreen.tap(q[0], q[1]); else await p.mouse.click(q[0], q[1]); await tick(p, 500); if (q[2]) return step(s);
   };
-  const play = async steps => { for (const s of steps) await step(s); };
+  const play = async steps => { for (const s of steps) if (!(phone && s === 'btn:Draw it')) await step(s); };   // on the phone the button in the card window is already the yes
   let s = await st();
   const n = await p.evaluate(() => document.querySelectorAll('.gxst-pick').length), ids = Object.keys(SOLVE).filter(k => !process.env.ONLY || process.env.ONLY.split(',').includes(k));
   if (s.phase !== 'picker' || n !== s.count || n < 6 || n !== Object.keys(SOLVE).length) note('picker shows ' + n + ' of ' + s.count + ' lessons, test knows ' + Object.keys(SOLVE).length);

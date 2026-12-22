@@ -40,7 +40,7 @@ TN.items = function (rid) {
   var go = mine && first(function (m) { return m.a === 'amove' ? moveArmyTargets(G, me, rid).length : m.a === 'lmove' && m.from === rid; }), at = mine && first(function (m) { return (m.a === 'attack' || m.a === 'lattack') && m.from === rid; });
   if (go || at) { var am = at && (!go || TN.ORD.indexOf(G.dice[me][at.i]) <= TN.ORD.indexOf(G.dice[me][go.i])) ? at : go; out.push({ ic: 'army', t: go && at ? 'March or attack' : at ? 'Attack' : 'March', go: function () { TN.lift(am.i, rid); T2.sfx('lift'); render(); } }); }
   var so = first(function (m) { return m.a === 'sortie' && m.from === rid; }); if (so) out.push({ ic: 'swords', t: 'Break the siege', go: function () { TN.lift(so.i); PH.askAtk(so, rid); } });
-  if (me === 'D' && F.road < 0 && F.loc === rid && first(function (m) { return m.a === 'cmove' || m.a === 'chide'; })) out.push({ ic: 'lantern', t: F.hid ? 'Walk the relic' : 'Hide the relic', go: TN.relic });
+  if (me === 'D' && F.loc === rid && first(function (m) { return m.a === 'cmove' || m.a === 'chide'; })) out.push({ ic: 'lantern', t: F.hid || F.road >= 0 ? 'Walk the relic' : 'Hide the relic', go: TN.relic });
   var rc = first(function (m) { return m.a === 'recruit'; }); if (rc) ['r', 'e', 'l'].forEach(function (k) { if (recruitSpots(G, me, k).indexOf(rid) < 0) return; var T = TN.TROOP[k], n = REG[rid].nat; out.push({ pic: TR.pic({ n: n, i: T[1] }), t: k === 'l' && n === 'pt' ? '2 Lamp Wraiths' : T[0], go: function () { T2.play(rc, { then: [{ t: 'rec', k: k, rid: rid }] }); } }); });
   Object.keys(G.pol).forEach(function (n) { if (natSide(n) === me && T2.capOf(n) === rid && first(function (m) { return m.a === 'dip' && m.n === n; })) out.push({ ic: 'bell', t: 'Call this nation', go: function () { TN.nation(n); } }); });
   TN.moves(function (m) { return (m.a === 'hero' || m.a === 'minion') && m.to === rid; }).filter(function (m, i, a) { return a.findIndex(function (q) { return q.c === m.c; }) === i; }).forEach(function (m) { out.push({ ic: 'crown', t: CHARS[m.c].short + ' joins here', go: function () { TN.ask({ id: 'call' + m.c, i: m.i, rids: [rid], t: CHARS[m.c].short + ' joins at ' + rn(rid), cta: 'Bring him in', y: 'One more action die every round. ' + CHARS[m.c].out, go: function () { T2.play(m); } }); } }); });
@@ -159,3 +159,7 @@ TN.rollOn = function () {   // I said 'roll' already and the news of the new rou
   };
   ['play', 'pickDie', 'undo'].forEach(function (k) { var f = T2[k]; T2[k] = function () { T2.pop = null; TN.no = null; return f.apply(this, arguments); }; });
 })();
+setInterval(function () {   // the table never stands still: a step that was lost on the way is taken again
+  if (!TN.on() || UI.fast || document.hidden || DIR.busy() || DIR.moving || SIMPLE.pending || DIR.freeze || document.body.classList.contains('scr-on')) { TN.idle = 0; return; }
+  var k = human(sideToAct(G)) && !T2.auto() ? '' : [G.turn, G.phase, G.log.length, JSON.stringify(G.pend || '').length].join(); if (!k || TN.idleK !== k) { TN.idleK = k; TN.idle = 0; return; } if (++TN.idle >= 3) { TN.idle = 0; UI.due = 0; step(); }
+}, 1500);
