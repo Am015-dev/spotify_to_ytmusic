@@ -6,7 +6,7 @@ function preset(v){const s=UI.setup;if(v==='solo')s.seats=['human','ai','ai','ai
 function seatMode(s){const k=s.seats.slice(0,s.np).filter(x=>x==='human').length;return k===0?'watch':k===1?'solo':'hot'}
 function showStart(){if(isClient()){hideStart();return}clearTimeout(UI.aiT);UI.aiT=null;UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
 function hideStart(){$('#start').hidden=true;sndLoop('hum',false);if(G&&UI.started&&!G.over&&SND.slot==='tavern')musicStart()}
-function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,n=ch.filter(c=>p.ch[c.id]&&p.ch[c.id].beaten).length;return n?n+' of '+ch.length:'10 chapters'}catch(e){return ''}}
+function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,k=ch.findIndex(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return k<0?'All '+ch.length+' stops done':'Stop '+(k+1)+' of '+ch.length}catch(e){return ''}}
 function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const saved=savedGame();const tutFirst=firstTime()&&typeof GXT!=='undefined'&&!GXT.isDone(TUT_GAME);const nh=s.seats.slice(0,s.np).filter(x=>x==='human').length;const more=!!(UI.moreOpen||NET.on),onl=isHost(),nOnl=onl?Math.min(s.np,NET.peers.length||1):0;
   let jobs='';for(const [a,b,label] of BOXES){jobs+=`<div class="box">${esc(label)}</div><div class="jobs">`;for(let k=a;k<=b;k++){const j=c.jobs[k];
       jobs+=`<button class="jt${j&&j.w?' done':''}${k===n?' sel':''}" data-a="job" data-n="${k}" aria-pressed="${k===n}" title="${esc(MISSIONS[k].nm)}"><b>${k}</b><span>${esc(MISSIONS[k].nm)}</span>${j&&j.w?'<i>✓</i>':''}${MISSIONS[k].audio||hasRule(k,'timer')?'<i class="t">⏱</i>':''}</button>`}jobs+='</div>'}
@@ -18,7 +18,7 @@ function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const 
    <div class="seg" role="group" aria-label="Crew size"><span class="seglbl">Crew</span>${[2,3,4,5].map(k=>`<button class="btn small${s.np===k?' on':''}" data-a="np" data-v="${k}" ${M.pl.includes(k)?'':'disabled'}>${k}</button>`).join('')}</div>
    <div class="seg" role="group" aria-label="Computer level"><span class="seglbl">Computer</span>${['easy','normal','hard'].map(l=>`<button class="btn small${s.lv===l?' on':''}" data-a="lv" data-v="${l}">${LV_NAME[l]}</button>`).join('')}</div></div>
    <button class="big go" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>
-   <div class="st-pair"><button class="btn wide" data-a="story">${ico('map')}Story<small>${esc(campLine())}</small><span class="cast" aria-hidden="true"><i class="c-brix"></i><i class="c-quill"></i><i class="c-mole"></i></span></button>
+   <div class="st-pair"><button class="btn wide" data-a="story">${ico('map')}Journey<small>${esc(campLine())}</small><span class="cast" aria-hidden="true"><i class="c-brix"></i><i class="c-quill"></i><i class="c-mole"></i></span></button>
    <button class="btn wide" data-a="offeryes">${ico('book')}Learn to play<small>10 short lessons</small></button>
    ${saved?`<button class="btn wide" data-a="resume">${ico('fwd')}Continue<small>Job ${saved.G.mission}</small></button>`:''}</div>
    <details class="more"${more?' open data-full="1"':''}><summary>More: seats, online play, all jobs <span aria-hidden="true">▾</span></summary>${more?`
@@ -41,7 +41,7 @@ function startJob(s){if(isClient())return;
   if(typeof GXH!=='undefined'){UI.ghost={info:0,turn:0};if(s.camp&&s.camp.hints)GXH.setEnabled(true)}
   const o={np:s.np,mission:s.job,seats,level:s.lv,names:s.names.slice(0,s.np),realtime:UI.rt};if(any){try{const ch=[];for(let i=0;i<s.np;i++)ch[i]=chars[i]||null;o.chars=ch}catch(e){}}
   if(s.captain==null&&s.job===1&&!s.camp&&!NET.on&&seats.indexOf('human')>=0)s.captain=seats.indexOf('human');   // review R1: job 1, you are the foreman: you go first and hold the two labelled stands
-  if(s.captain!=null&&s.captain<s.np)o.captain=s.captain;if(s.seed!=null)o.seed=s.seed;if(s.twist)o.twist=s.twist;if(s.clues)o.clues=s.clues;if(s.lvs)o.lv=s.lvs;
+  if(s.captain!=null&&s.captain<s.np)o.captain=s.captain;if(s.seed!=null)o.seed=s.seed;if(s.twist)o.twist=s.twist;if(s.clues)o.clues=s.clues;if(s.fuse)o.fuse=s.fuse;if(s.notYou)o.notYou=1;if(s.lvs)o.lv=s.lvs;
   kitReset();UI.started=true;hideStart();NET.starting=true;try{try{newGame(o)}catch(e){try{delete o.chars;newGame(o)}catch(e2){console.error(e2);UI.started=false;showStart();return}}
   if(plan)netBound(plan)}finally{NET.starting=false}
   if(humans().length===1&&!NET.on)UI.holder=humans()[0];
@@ -52,12 +52,13 @@ function renderIdle(){const say=document.getElementById('say');if(say)say.textCo
 // ---------- story chapters (the shared campaign kit) ----------
 function campMetrics(G){const st=G.stats||{};return {won:!!(G.over&&G.over.win),misses:st.miss||0,left:G.dial!=null?G.dial:0,turns:G.turn,solos:st.solo||0,eqUsed:st.eqUse||0}}
 function campStart(def){const np=def.setup.players||3;const lv=def.setup.level||'normal';const seats=['human'];for(let i=1;i<np;i++)seats.push('ai');
-  const s={clues:def.setup.clues||0,job:def.setup.mission,np,seats,lv,names:DEFNAMES.slice(),chars:[],camp:def,twist:def.twist&&def.twist.id?{id:def.twist.id,param:def.twist.param||1}:null};
+  const s={clues:def.setup.clues||0,fuse:def.setup.fuse||0,notYou:def.setup.notYou,captain:def.setup.captain,job:def.setup.mission,np,seats,lv,names:campCrew(def).concat(DEFNAMES).slice(0,5),chars:[],camp:def,twist:def.twist&&def.twist.id?{id:def.twist.id,param:def.twist.param||1}:null};
   if(def.twist&&def.twist.id==='green-hand'){const l=[];for(let i=0;i<np;i++)l[i]=lv;if(np>1)l[np-1]='easy';s.lvs=l}
   startJob(s)}
 function campOver(){if(!UI.camp||typeof GXC==='undefined'||!GXC.active())return;setTimeout(()=>{if(!G||!G.over)return;UI.campShown=1;try{document.getElementById('over').hidden=true}catch(e){}try{GXC.finish(G)}catch(e){console.error(e)}},ANIM?2200:0)}
 function campInit(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return;
-  GXC.init({game:'short-fuse',artBase:'media/',headButtons:()=>{const b=document.createElement('button');b.type='button';b.className='gxc-ib';b.textContent='Tutorial';b.setAttribute('aria-label','Replay the tutorial');b.addEventListener('click',()=>{GXC.close();tutStart()});return [b]},data:window.CAMPAIGN,startChapter:campStart,isWon:G=>!!(G&&G.over&&G.over.win),metrics:campMetrics,
+  campMigrate();
+  GXC.init({game:'short-fuse',artBase:'media/',journey:Object.assign({},window.SF_PLACE,campHooks),data:window.CAMPAIGN,startChapter:campStart,isWon:G=>!!(G&&G.over&&G.over.win),metrics:campMetrics,
     onExit:()=>{UI.camp=null;showStart()},scores:g=>[g.seats.length?g.st.reduce((a,s)=>a+s.w.filter(x=>x.cut).length,0):0],seats:g=>g.seats.map((q,i)=>({name:i===0?'You':q.nm,me:i===0,ai:q.human?undefined:q.lv}))})}
 // ---------- clicks on buttons that carry data-a ----------
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;const V=UI.V;
@@ -92,7 +93,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.sel&&!GX.open){UI.sel=null;refresh()}});
 // ---------- boot ----------
 function boot(){GX.init({key:'sf'});paintIcons();loadSettings();
-  GX.onShow=id=>{sfx('open');if(id==='rulesd')$('#rulesbody').innerHTML='<div class="hturn"><h3>How a turn works</h3><ol>'+STORY.turn.map(l=>'<li>'+l+'</li>').join('')+'</ol><p class="hnote"><b>Digital safeguard:</b> if four full rounds pass with no wire cut, the bomb explodes, so a game can never stall. This is not in the printed rules.</p><p class="hnote"><b>Story jobs:</b> from chapter 4 on, players show extra wires before the start. The chapter card says how many. Quick jobs use the printed rule: one wire each.</p></div>'+RULES_HTML+GLOSS_HTML;if(id==='refd')renderRef();if(id==='musicd')renderMusic();if(id==='setd')renderSettings();if(G)renderOpenDrawer();else if(id==='logd'||id==='missiond'||id==='geard')$('#'+id+' .gx-drawer-body').innerHTML='<p>Start a job first.</p>'};
+  GX.onShow=id=>{sfx('open');if(id==='rulesd')$('#rulesbody').innerHTML='<div class="hturn"><h3>How a turn works</h3><ol>'+STORY.turn.map(l=>'<li>'+l+'</li>').join('')+'</ol><p class="hnote"><b>Digital safeguard:</b> if four full rounds pass with no wire cut, the bomb explodes, so a game can never stall. This is not in the printed rules.</p><p class="hnote"><b>Journey:</b> at most stops everyone shows extra wires before the start, and the fuse may be longer. The card of the stop says so. Quick jobs use the printed rule: one wire each.</p></div>'+RULES_HTML+GLOSS_HTML;if(id==='refd')renderRef();if(id==='musicd')renderMusic();if(id==='setd')renderSettings();if(G)renderOpenDrawer();else if(id==='logd'||id==='missiond'||id==='geard')$('#'+id+' .gx-drawer-body').innerHTML='<p>Start a job first.</p>'};
   GX.onClose=()=>sfx('close');
   setInterval(clockTick,250);setInterval(()=>{if(G&&UI.started&&timedJob()&&!G.over){const p=document.querySelector('#timerpill span');if(p&&UI.V){const c=clockLeft(knowledge(Math.max(0,UI.V.seat)));if(c){p.textContent=fmt(c.left)+(UI.pause?' ⏸':'');const cl=p.parentNode;if(cl)cl.classList.toggle('low',c.real<30)}}}},1000);
   campInit();netInit();showStart();if(UI.netOpen)netRender()}

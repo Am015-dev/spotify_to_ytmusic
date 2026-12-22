@@ -454,7 +454,8 @@
    "stop": {
     "line": "Quill flies the crate across in a small shuttle. Stay beside her.",
     "new": "A mission: only its goal wins. Protect the shuttle within range 1.",
-    "after": "Forty shots, and none at the crate."
+    "after": "Forty shots, and none at the crate.",
+    "also": "You fly two escorts here; the printed mission has one."
    },
    "intro": [
     {
@@ -473,7 +474,7 @@
     "cast": "slate",
     "portrait": "camp-drill.webp",
     "emoji": "",
-    "aiLevel": "novice",
+    "aiLevel": "easy",
     "aiStyle": "bold",
     "personality": "A mission: only its goal wins. Protect the shuttle within range 1."
    },
@@ -484,7 +485,29 @@
     ],
     "seed": null,
     "ex": {},
-    "mission": "escort"
+    "mission": "escort",
+    "squads": [
+     [
+      {
+       "p": "ember",
+       "u": []
+      },
+      {
+       "p": "cadet",
+       "u": []
+      }
+     ],
+     [
+      {
+       "p": "drill",
+       "u": []
+      },
+      {
+       "p": "drill",
+       "u": []
+      }
+     ]
+    ]
    },
    "twist": null,
    "goal": {
@@ -566,7 +589,7 @@
     "emoji": "",
     "cast": "knife",
     "personality": "Fast and fragile. Dives straight for range 1 and gambles on the extra die.",
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "aiStyle": "bold",
     "taunt": "Too slow, Varro. Range 1 always wins.",
     "praise": "Hah. You kept me at arm's length. Smart pilot."
@@ -578,7 +601,27 @@
     ],
     "seed": null,
     "ex": {},
-    "sizeK": "core"
+    "squads": [
+     [
+      {
+       "p": "kael",
+       "u": [
+        "u_plasma",
+        "u_tinker"
+       ]
+      }
+     ],
+     [
+      {
+       "p": "knife",
+       "u": []
+      },
+      {
+       "p": "onyx",
+       "u": []
+      }
+     ]
+    ]
    },
    "twist": null,
    "goal": {
@@ -1283,7 +1326,7 @@
        "u": []
       },
       {
-       "p": "shiv",
+       "p": "slate",
        "u": []
       }
      ]
@@ -1411,7 +1454,7 @@
        "u": []
       },
       {
-       "p": "squallsq",
+       "p": "onyx",
        "u": []
       },
       {
@@ -1469,7 +1512,8 @@
    "stop": {
     "line": "Slate and a friend steal the old star maps from the relay.",
     "new": "A mission: they scan satellites and run. Shoot the one with the data.",
-    "after": "The maps are safe, and Slate still does not know the way."
+    "after": "The maps are safe, and Slate still does not know the way.",
+    "also": "You fly your own ship; the printed mission has a weaker pilot."
    },
    "intro": [
     {
@@ -1499,7 +1543,30 @@
     ],
     "seed": null,
     "ex": {},
-    "mission": "relay"
+    "mission": "relay",
+    "squads": [
+     [
+      {
+       "p": "kael",
+       "u": [
+        "u_plasma",
+        "u_tinker"
+       ]
+      }
+     ],
+     [
+      {
+       "p": "onyx",
+       "u": [
+        "u_will"
+       ]
+      },
+      {
+       "p": "slate",
+       "u": []
+      }
+     ]
+    ]
    },
    "twist": null,
    "goal": {
@@ -1595,7 +1662,7 @@
        "u": []
       },
       {
-       "p": "slate",
+       "p": "drill",
        "u": []
       }
      ]
@@ -1709,7 +1776,7 @@
        "u": []
       },
       {
-       "p": "onyx",
+       "p": "drill",
        "u": []
       },
       {
@@ -1826,7 +1893,7 @@
        "u": []
       },
       {
-       "p": "hammer",
+       "p": "rhane",
        "u": []
       },
       {
@@ -1956,11 +2023,11 @@
        "u": []
       },
       {
-       "p": "onyx",
+       "p": "slate",
        "u": []
       },
       {
-       "p": "slate",
+       "p": "drill",
        "u": []
       }
      ]

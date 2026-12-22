@@ -118,12 +118,13 @@ unlocked:[ids], last}`. Stars keep the best ever. `GNS.result({..., mode:'campai
 3. `GXC.init({..., journey: {wide: PLACE, tall: PLACE, ...hooks}})`. wide = laptop, left to right, one screen, no scrolling (2048 x 1000);
    tall = phone, bottom to top, 402 wide, about 125 per stop.
    PLACE = `{w, h, stops: [[x,y]...], start: [x,y] (where the road begins), signs: [[x,y]...] one per region, boss: {stopIndex: [x, feetY, height]},
-   under(): SVG below the road, over(): SVG above it (the front half of a gate), bleed: colour outside}`. Draw past the box on all sides, other screen shapes show it.
+   quiet?: [[x0,y0,x1,y1]...] scenery the plate of the next stop must not cover, under(): SVG below the road, over(): SVG above it (the front half of a gate), bleed: colour outside}`. Draw past the box on all sides, other screen shapes show it.
 4. Hooks: `figure(castId)` -> `{src, ar}` cut-out picture and width/height · `me()` -> my piece, same shape · `mark(on)` -> SVG in a 24x20 box, `markName`
    ("crown"; never the word for the game's own points) · `startLine(def)` every head start in words (3.10) · `levelSetup(def, 'easy'|'medium'|'hard')` ·
    `beforeStop(def)` -> Promise, e.g. a clip · `afterStop(def, result)` -> Promise, after a game and before its result (`result.won`, `.first`, `.stars`) · `showReward(unlock)` · `buttons()` extra header buttons · `extra` ("monster") · `done` last line.
 5. Easy / Medium / Hard is the whole journey's level: the rivals' `aiLevel` goes one step down / as written / one step up; the best level won is kept (`lv`).
    Measure it (`kot/campsim.js 20 all normal hard`).
+   Played together: `whoLine(def)` who sits at the table (in place of "Good rival") · `lostLine(chapter)` the line after a loss.
    `face(castId)` -> another picture for the cards (default `figure`). After two losses the card offers Easier game and Go on (`passed`; a later win still brings the prize).
 6. No words in the scenery: signs, plates and cards are plain panels drawn by the kit. Keep things off the road with a rule, not by eye (`clear()` in place.js).
 7. Theme with `--gxj-*`. Test: copy `kot/journey-test.js` (real taps, all stops, four screens), then look at both of the owner's sizes.

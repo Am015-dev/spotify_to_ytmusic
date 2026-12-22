@@ -58,6 +58,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   if(TW&&TW.id==='lean-kit'){const k=Math.min(TW.param||1,G.eq.length);for(let i=0;i<k;i++){const e=G.eq.pop();G.eqPool.unshift(e.id)}}
   G.dial=M.dial==='players'?np:M.dial==='players+1'?Math.min(DIAL_MAX,np+1):M.dial;
   if(TW&&TW.id==='short-fuse'&&G.dial!=null)G.dial=Math.max(1,G.dial-(TW.param||1));
+  if(o.fuse&&G.dial!=null)G.dial=Math.max(1,Math.min(DIAL_MAX,G.dial+o.fuse));   // journey only: a longer or shorter fuse, said before the stop
   for(const r of M.rules)if(RH[r.k].setup)RH[r.k].setup(r);
   // setup steps: rule pre-steps, the opening tokens, rule post-steps, then play
   for(const r of M.rules)if(RH[r.k].pre)RH[r.k].pre(r);
@@ -113,7 +114,7 @@ function doFlips(r){const who=r.who==='captain'?[G.captain]:clockFrom(G.captain)
       pick[0].sl.flip=1;pick[1].sl.flip=1;const s1=G.st[sts[0]],s2=G.st[sts[sts.length-1]];s1.w.unshift(pick[0].sl);s2.w.push(pick[1].sl)}}
   lg(r.who==='captain'?`${SP(G.captain).nm} flips one wire blind to the far right.`:`Everyone flips ${r.n===1?'one wire':'two wires'} blind.`)}
 function setupChars(M,o){const n=G.mission;let mode=M.chars;
-  if(mode==='random_deal'||mode==='hidden_random_deal'){const d=shuffle(['ch_captain'].concat(shuffle(BASE_CHARS.slice(1)).slice(0,G.np-1)));G.seats.forEach((s,i)=>s.ch=d[i]);
+  if(mode==='random_deal'||mode==='hidden_random_deal'){const d=shuffle(['ch_captain'].concat(shuffle(BASE_CHARS.slice(1)).slice(0,G.np-1)));if(o.notYou&&d[0]==='ch_captain'){const j=1+rnd(G.np-1);d[0]=d[j];d[j]='ch_captain'}G.seats.forEach((s,i)=>s.ch=d[i]);   // notYou: journey stop 10 only, the weak link is never seat 0
     const holder=G.seats.find(s=>s.ch==='ch_captain').i;const role=hasRule(n,'rookie')?'rookie':hasRule(n,'liar')?'liar':'weak';SP(holder).role=role;
     if(mode==='hidden_random_deal'){G.seats.forEach(s=>s.chDown=1);G.ms.roleHidden=1}else lg(`${SP(holder).nm} drew the foreman card: ${role==='rookie'?'the rookie':'the fibber'} this job.`);return}
   const allowed=allowedChars(n,G.np);let nb=1;
