@@ -4,7 +4,7 @@ function closeModal() { var m = $('#modal'); m.hidden = true; m.innerHTML = ''; 
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#modal').hidden && !UI.lock) closeModal(); });
 
 function titlePic() {
-  return '<svg class="pic" viewBox="0 0 440 190" aria-hidden="true"><rect width="440" height="190" fill="#d9ecf5"/><path d="M0 92Q110 52 230 86T440 70V190H0Z" fill="#d9eac8"/><path d="M0 122Q140 88 300 116T440 104V190H0Z" fill="#cfe3bb"/>' +
+  return '<svg class="pic" viewBox="' + (isWide() ? '0 -110 440 300' : '0 0 440 190') + '" aria-hidden="true"><rect y="-120" width="440" height="310" fill="#d9ecf5"/><path d="M0 92Q110 52 230 86T440 70V190H0Z" fill="#d9eac8"/><path d="M0 122Q140 88 300 116T440 104V190H0Z" fill="#cfe3bb"/>' +
     [[52, 92, 17], [388, 82, 20], [350, 94, 13]].map(function (t) { return '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="' + t[2] + '" fill="#a5cf92" stroke="#fff" stroke-width="3"/>'; }).join('') +
     '<path d="M-20 160H460" stroke="#fffaf0" stroke-width="66"/><path d="M-20 160H460" stroke="#8b8a90" stroke-width="56"/><path d="M-20 160H460" stroke="#fff" stroke-width="2" stroke-dasharray="26 16" opacity=".8"/>' +
     '<g stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><g transform="translate(300 146) scale(.92)">' + carBody(0) + '</g><g transform="translate(188 174) scale(.92)">' + carBody(1) + '</g><g transform="translate(84 146) scale(.92)">' + carBody(3) + '</g></g></svg>';

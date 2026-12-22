@@ -25,7 +25,7 @@ function sim(fn){const g0=G,fx0=UI.fx.slice(),rej=UI.rej,le=UI.lastErr,ce=consol
 // the computer's choice for this seat at Normal skill, without touching the dice
 function aiSafe(s){const p=P(s);const lv=p.lv,rng=G.rng;try{p.lv='normal';return aiMove(s)}catch(e){return null}finally{p.lv=lv;G.rng=rng}}
 // ---- the "about to win" check ----
-function fightGain(cb){let lv=0;const pure=cb.help<0&&cb.pb===0&&cb.bers===0&&itemBonus(P(cb.who),cb)===0;for(const m of cb.mons){const d=mdef(m);lv+=d.lv||1;if(d.sp==='fire'&&cb.fire)lv++;if(d.sp==='pure'&&pure)lv++}for(const k of cb.killed)if(k.kill){lv+=k.def.lv||1;if(k.def.sp==='pure'&&pure)lv++;if(k.def.sp==='fire'&&cb.fire)lv++}return lv}
+function fightGain(cb){let lv=orcExtra(cb);const pure=cb.help<0&&cb.pb===0&&cb.bers===0&&itemBonus(P(cb.who),cb)===0;for(const m of cb.mons){const d=mdef(m);lv+=d.lv||1;if(d.sp==='fire'&&cb.fire)lv++;if(d.sp==='pure'&&pure)lv++}for(const k of cb.killed)if(k.kill){lv+=k.def.lv||1;if(k.def.sp==='pure'&&pure)lv++;if(k.def.sp==='fire'&&cb.fire)lv++}return lv}
 function winThreat(cb){cb=cb||(G&&G.cb);if(!cb||G.winner||(!cb.mons.length&&!cb.killed.length))return null;if(cb.stage==='run'||!winning(cb))return null;const f=P(cb.who);const g=fightGain(cb);if(f.lvl+g<R.WIN)return null;return {who:cb.who,gain:g}}
 function stopEval(who){if(G.winner)return G.winner==='P'+(who+1)?{stop:false,m:99}:{stop:true,m:-99};const cb=G.cb;if(!cb)return {stop:true,m:-99};if(cb.who!==who)return {stop:true,m:-50};
   const d=sideStr(cb)-monStr(cb);return {stop:!winThreat(cb),m:d}}
@@ -61,10 +61,10 @@ function helpOffers(me){const cb=G.cb;const asks=validMoves(me).filter(m=>m.act=
     let yes=null;if(wins&&!o.human){for(const n of ns){const ok=sim(()=>{apply({act:'ask',tgt:i,opt:n},me);if(!G.q)return G.cb&&G.cb.help===i;if(G.q.who!==i)return false;const a=aiMove(i);return !!a&&a.opt==='yes'});if(ok){yes=n;break}}}
     out.push({i,str:pStr(o),wins,yes,human:o.human})}return out}
 function cardFixes(me){const cb=G.cb;const vm=validMoves(me);const seen=new Set();const out=[];
-  for(const m of vm){if(!['play','berserk','turn','skip','shoo','bribe','charm'].includes(m.act))continue;if(m.act==='play'){const c=cd(m.card);if(m.tgt==='m'||c.t==='curse'||c.t==='level'||(c.t==='enh'&&c.b>0)||c.sp==='transfer'||c.sp==='wander'||c.sp==='steal'||c.sp==='hire'||c.sp==='divine')continue}
+  for(const m of vm){if(!['play','berserk','turn','skip','shoo','bribe','charm','phantom','tame'].includes(m.act))continue;if(m.act==='play'){const c=cd(m.card);if(m.tgt==='m'||c.t==='curse'||c.t==='level'||(c.t==='enh'&&c.b>0)||c.sp==='transfer'||c.sp==='wander'||c.sp==='steal'||c.sp==='hire'||c.sp==='divine')continue}
     const k=m.act==='play'?mvKey(m):m.act;if(seen.has(k))continue;
     const r=sim(()=>{apply(norm(m),me);if(!G.q)runOps();if(G.winner)return 'win';if(!G.cb)return 'gone';return G.cb.who===me&&winning(G.cb)?'win':null});
-    if(r){seen.add(k);out.push({m,r,v:m.card!=null?cardValue(P(me),m.card):0})}}
+    if(r){seen.add(k);out.push({m,r,v:m.act==='tame'?6:m.card!=null?cardValue(P(me),m.card):0})}}
   return out.sort((a,b)=>(a.r==='win'?0:1)-(b.r==='win'?0:1)||a.v-b.v)}
 function fightAdvice(me){const cb=G.cb,p=P(me);const a=sideStr(cb),b=monStr(cb);const lines=[];let rec=null,why='';
   if(winning(cb)){const boosts=p.hand.filter(id=>cd(id).t==='oneshot'&&cd(id).b&&!cd(id).sp);const rivals=alive().filter(o=>o!==p&&o.hand.length).length;
@@ -91,7 +91,7 @@ function fightAdvice(me){const cb=G.cb,p=P(me);const a=sideStr(cb),b=monStr(cb);
 function firstSentence(t){const m=String(t||'').match(/^[^.!]*[.!]/);return m?m[0]:t}
 function reasonPlay(m,me){const c=m.card!=null?cd(m.card):null;const p=P(me);switch(m.act){
   case 'play':if(c.t==='race'||c.t==='class'){const x=String(c.x||'');return esc(x.length>72?x.slice(0,x.lastIndexOf(' ',70))+'…':x)}if(c.t==='level')return m.tgt===me?'a free level':'';if(c.t==='item'){const b=(c.elfb&&isRace(p,'elf'))?c.elfb:(c.b||0);return equipWhy(p,m.card)?'carried: sell it later':`+${b} strength`}
-    if(c.t==='curse')return `hurts ${esc(P(m.tgt).nm)}, who leads`;if(c.sp==='half'||c.sp==='super'||c.sp==='hire')return firstSentence(c.x);if(c.sp==='steal')return 'a level from the leader';return '';
+    if(c.t==='curse')return `hurts ${esc(P(m.tgt).nm)}, who leads`;if(c.sp==='half'||c.sp==='super'||c.sp==='hire'||c.sp==='portal')return firstSentence(c.x);if(c.sp==='steal')return 'a level from the leader';return '';
   case 'equip':return `+${cd(m.card).b||0} strength`;case 'unequip':return 'makes room for something better';case 'sell':return 'junk for a level';default:return ''}}
 function planLabel(m,me){if(m.act==='play'&&m.card!=null&&cd(m.card).t==='special'&&/^Play/.test(moveLabel(m)))return `Play ${esc(cname(m.card))}`;if(m.act==='sell')return `Sell ${m.cards.split(',').map(x=>esc(cname(+x))).join(' + ')}`;const l=moveLabel(m);const c=m.card!=null?cd(m.card):null;
   if(m.act==='play'&&c)return c.t==='race'||c.t==='class'?`Become ${esc(c.n)}`:c.t==='item'?`Put on ${esc(c.n)}`:c.t==='level'?`${esc(c.n)}`:`${l} (${esc(c.n)})`;
@@ -112,6 +112,10 @@ function coachNow(me){const s=sideToAct();const p=P(me);const r={};if(s!==me)ret
         else if((q.n>=1||elf)&&ahead<3){r.rec={act:'opt',opt:'yes'};r.why=`Say yes: together you win ${tot} vs ${mb}. You get ${q.n} treasure${plural(q.n)}${elf?', plus a level (Elf)':''}. ${esc(f.nm)} gains ${g} level${plural(g)}.`}
         else{r.rec={act:'opt',opt:'no'};r.why=ahead>=3?`Refuse: you’d win, but ${esc(f.nm)} is ${ahead} levels ahead. They would gain ${g} more.`:`Refuse: you’d win, but there’s no pay. ${esc(f.nm)} gains ${g} level${plural(g)}.`}}}
     else if(q.kind==='ward')r.why=m&&m.opt==='yes'?'Cancel it: this curse would really hurt.':'Let it happen: it’s mild. Keep your ring for something worse.';
+    else if(q.kind==='orc')r.why=m&&m.opt==='yes'?'Shrug it off: one level costs less than this curse.':'Take the curse: it costs less than a level.';
+    else if(q.kind==='wild')r.why=m&&m.opt==='yes'?'Fight it: you win and go up a level.':'Keep it: a steed helps in every fight.';
+    else if(q.kind==='fall')r.why=m&&m.opt!=='no'?'Let the hireling take the fall: this Mishap would really hurt.':'Keep your hireling: this Mishap is mild.';
+    else if(q.kind==='shed')r.why=m&&m.opt==='yes'?'Leave the steed: getting caught would kill you.':'Keep the steed: this Mishap is mild.';
     else if(q.kind==='rescue'){const c=mdef(runMon(cb.runs[q.run]));const ops=c.bad||[];const heavy=ops.some(o=>['death','orcs','dread','race','cls','clsOr','clsOr1','swap','hippo','troll','pixie','lowest','gold','handOr','slugs'].includes(o[0])||(o[0]==='lvl'&&(o[1]==='all'||o[1]>=2))||(o[0]==='item'&&o[2]==='all'));const use=vm0(me).filter(x=>x.act==='use').sort((a,b)=>cardValue(p,a.card)-cardValue(p,b.card));
       if(heavy&&use.length){r.rec=use[0];r.why=`Use ${esc(cname(use[0].card))}: losing the card beats the Mishap.`}else{r.rec={act:'opt',opt:'no'};r.why=`Take it: this Mishap is mild. Keep your escape card.`}}
     else if(q.kind==='pick'&&m){const v=q.opts[m.opt];r.why=typeof v==='number'?`Pick ${esc(cname(v))}.`:''}

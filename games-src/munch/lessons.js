@@ -45,7 +45,8 @@
     clearTimeout(window.aiTimer); window.aiTimer = null;
     BF.pick = null; BF.ask = null; BF.kicking = false; UI.pass = null; UI.lastSeat = -1; UI.menu = null; UI.zoom = null; UI.sell = null; UI.cmp = null;
     var lvl0 = UI.lvl, nm0 = UI.names; UI.lvl = 'normal'; UI.names = null; setSeed(sp.seed || 51);
-    try { newGame('solo', 3); } finally { UI.lvl = lvl0; UI.names = nm0; }
+    var ex0 = DEFEX; DEFEX = {};   // lessons use the base deck
+    try { newGame('solo', 3); } finally { DEFEX = ex0; UI.lvl = lvl0; UI.names = nm0; }
     G.les = 1; UI.goalGid = G.gid; G.learn = false; UI.hints = false; UI.info = false; UI.speed = Math.max(2, UI.speed || 1); UI.pause = false;
     G.pl.forEach(function (p) { p.hand.forEach(function (id) { (cd(id).d === 'door' ? G.door : G.tr).unshift(id); }); p.hand = []; p.eq.forEach(function (e) { (cd(e.id).d === 'door' ? G.door : G.tr).unshift(e.id); }); p.eq = []; });
     G.phase = 'main'; G.active = 0; G.setupI = 99; G.win = null; G.q = null; G.log = []; G.ln = 0; G.kicked = null; G.fought = false; G.cb = null; G.out = null;
