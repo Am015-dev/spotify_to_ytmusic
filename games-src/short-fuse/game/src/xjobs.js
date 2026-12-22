@@ -2,7 +2,8 @@
 // Data and rule handlers only; the engine calls them like any other job rule. With every switch off nothing here is reachable:
 // the start screen offers these jobs only when their box is on (xui.js), and jobs 1-66 never read this file.
 // Rules and sources: ../EXPANSION-RULES.md. All grids and names are our own.
-const XBOX=[{id:'x1',nm:'Marked reds',jobs:[67]},{id:'x2',nm:'Pencil sheets',jobs:[68,69,70]},{id:'x3',nm:'Two hearts',jobs:[71]}];
+const XBOX=[{id:'x1',nm:'Marked reds',jobs:[67]},{id:'x2',nm:'Pencil sheets',jobs:[68,69,70]},{id:'x3',nm:'Two hearts',jobs:[71]},
+  {id:'x5',nm:'Upright kit',lv:['Upright wires','End wires','Live ends']}];
 function xJob(n,o,i){MISSIONS[n]=Object.assign({n,pl:[2,3,4,5],blue:12,red:null,yel:null,two:{},dial:'players',eq:{},chars:'standard',chEx:[],timer:null,rules:[],info:'std',tok:'num',audio:false},o,i)}
 // ---------- 67: every stand holds two reds, and their numbers lie beside it ----------
 xJob(67,{red:{m:'exact',n:'two_per_stand',deal:'per_stand'}},{nm:'Marked Reds',rules:[{k:'markedReds'}],
@@ -75,6 +76,12 @@ QH.heartGear=d=>{heartGear(d.id);lg(`${SP(G.captain).nm} picks ${EQUIP[d.id].n}.
 AG.heartPlace=d=>ask(d.seat,'heartPlace','Put your heart by a stand',standsOf(d.seat).map(si=>({l:'Stand '+heartNo(d.seat,si),h:'heartPlace',d:{seat:d.seat,si}})));
 QH.heartPlace=d=>{G.ms.heart.at[d.seat]=d.si;lg(`${SP(d.seat).nm} puts a heart beside stand ${heartNo(d.seat,d.si)}.`)};
 QH.heartMove=d=>{if(G.ms.heart.at[d.seat]===d.si)return;G.ms.heart.at[d.seat]=d.si;lg(`${SP(d.seat).nm} moves the heart to stand ${heartNo(d.seat,d.si)}.`)};
+// ---------- the upright kit: two end wires for jobs 1 to 66 ----------
+// They sort as 0 and 13, share one value of their own ('E') and are cut together. G.ew 1: a miss on one places no token, 2: it explodes.
+WIRES.push({id:70,c:'e',v:null,s:0},{id:71,c:'e',v:null,s:13});const END_IDS=[70,71];
+// jobs whose own rule says which number to cut, who sees which wire or what a token means leave no room for them (our list; the book names none)
+const EW_NOT=['liar','searchlight','xWire','declare','bus','persCon','globCon','mole','flip','tripwire','circus','robotPatrol','oxygen','volunteer','math','memory','sir','robotFuse','redTide','unlimitedDD','robotLine','hotPotato','bunker'];
+function ewOK(n){const M=MISSIONS[n];return n<=66&&M.tok!=='false'&&M.tok!=='none'&&!M.rules.some(r=>EW_NOT.includes(r.k))}
 // ---------- the computer crew on the sheets (public facts only) ----------
 const shOf=K=>K.ms.dialGrid||K.ms.leftRight||K.ms.linkMap||null;
 function xPlan(K){return !!shOf(K)}

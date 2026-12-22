@@ -151,7 +151,7 @@ var WH_RULEBOOK = (function () {
     { id: 'setup2', sec: 'Setup', title: 'The table and maps', blocks: [
       ['line', 'The display has 6 cards. Put 3 base projects out (4 with 4 players). With 2 players, three base project levels and the left donation column are not used.'],
       ['row', map('A'), 'First-game map', 'It starts with a kiosk and an empty size-3 enclosure.'],
-      ['row', map('C'), 'Zoo maps', 'You are dealt two of the eight special maps and keep one, before you see your cards.']], size: [120, 120] },
+      ['row', map('C'), 'Zoo maps', 'You are dealt two of the eight special maps and keep one, before you see your cards. Or lay out one map more than there are players: whoever plays last picks first.']], size: [120, 120] },
     { id: 'solo', sec: 'Solo mode', title: 'Solo mode', blocks: [
       ['row', ic('again'), 'Against the clock', 'Six rounds of 7, 6, 5, 4, 3 and 2 turns (27 turns in all). A break follows each of the first five.'],
       ['row', ic('appeal'), 'Start appeal', 'It depends on difficulty: easy and normal 20, hard 10, expert 0.'],
@@ -161,6 +161,22 @@ var WH_RULEBOOK = (function () {
     { id: 'bonus1', sec: 'Map bonus spaces', title: 'Map bonus spaces', size: [48, 48], blocks: [['line', 'A bonus space pays once, when you build over it.']].concat(legend(['x', 'm2', 'm5', 'm10', 'card'])) },
     { id: 'bonus2', sec: 'Map bonus spaces', title: 'More bonus spaces', size: [48, 48], blocks: legend(['rep', 'worker', 'clever', 'spon', 'mult']) },
     { id: 'bonus3', sec: 'Map bonus spaces', title: 'Zoos and patrons', size: [48, 48], blocks: legend(['zoo', 'uni', 'kiosk', 'patron']) },
+    { id: 'small', sec: 'Small boxes', title: 'Guests and new maps', size: [96, 96], blocks: [
+      ['line', 'Two small boxes of our own design, each with its own switch in the New game window.'],
+      ['line', 'Guests: the Speckled Hen, the School Trip and the Merry-Go-Round join the zoo deck.'],
+      ['row', map('K'), 'Ferry Steps', 'A building beside water brings 1 money.'],
+      ['row', map('L'), 'Old Quarry', 'A building beside 2 or more rock spaces brings 1 appeal.']] },
+    { id: 'sea1', sec: 'Sea Wing', title: 'The Sea Wing', size: [64, 64], blocks: [
+      ['line', 'An extra box of our own design. Switch it on in the New game window.'],
+      ['row', bld('tank2'), 'Two tanks', 'Small Tank: size 2, room for 2. Big Tank: size 5, room for 6. One of each, always beside water. Each counts as 1 water icon.'],
+      ['row', animal, 'Sea animals', 'They live in a tank. The seal and the penguin may also live in a pen beside water, the turtle in the reptile house.'],
+      ['row', bld('tank5'), 'Moving in', 'Your first tank may take in fitting animals from your pens, once. The second tank takes none.'],
+      ['row', ic('again'), 'Reef', 'Play an animal with a Reef line and every Reef line in your zoo works again, the newest first.']] },
+    { id: 'sea2', sec: 'Sea Wing', title: 'Twists and schools', blocks: [
+      ['row', act('build'), 'Twists', 'Before the first cards you see 4 twists and keep 2, for two different action cards. They work all game.'],
+      ['row', ic('uni'), 'Schools', 'One animal school lies beside the universities. It gives 1 research, 1 icon of its animal and the next card of that kind from the deck. One school for each zoo.'],
+      ['line', 'At every break the next school comes out.'],
+      ['line', 'New in the decks: 16 animals, 5 sponsors, 2 projects and 2 final cards. Turns, breaks, the end and the score stay the same.']] },
     { id: 'box', sec: 'Components', title: 'What is in the box', blocks: [
       ['row', animal, 'Cards', '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards.'],
       ['row', ic('uni'), 'Pieces', '3 university kinds, 5 partner zoos, 9 bonus tiles and 10 zoo maps.'],

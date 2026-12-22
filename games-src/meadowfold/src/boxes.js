@@ -32,3 +32,11 @@ MF.REFUGE = [
   { id: 8, name: 'Stilt House', st: ['water', 'water', 'trunk', 'build'], cols: ['build', 'water'] },
   { id: 9, name: 'Tree House', st: ['trunk', 'trunk', 'build', 'leaf'], cols: ['leaf', 'build'] },
   { id: 10, name: 'Old Mill', st: ['field', 'trunk', 'trunk', 'build'], cols: ['build', 'field'] }];
+// ---- echo cards: 10 cards (ids 61-70) in the animal deck, 2 echo blocks each. trunk1 and red1 = that token alone on the ground. ----
+MF.ECHO = [
+  { id: 61, name: 'Slate Echo', pat: [{ d: -1, n: 'tree2' }, { d: 3, n: 'mount1', cube: 1 }] }, { id: 62, name: 'Garden Echo', pat: [{ d: -1, n: 'tree1' }, { d: 3, n: 'build', cube: 1 }] },
+  { id: 63, name: 'Stubble Echo', pat: [{ d: -1, n: 'trunk1' }, { d: 3, n: 'field', cube: 1 }] }, { id: 64, name: 'Driftwood Echo', pat: [{ d: -1, n: 'trunk1' }, { d: 3, n: 'water', cube: 1 }] },
+  { id: 65, name: 'Willow Echo', pat: [{ d: -1, n: 'water' }, { d: 3, n: 'tree2', cube: 1 }] }, { id: 66, name: 'Lantern Echo', pat: [{ d: -1, n: 'red1' }, { d: 3, n: 'field', cube: 1 }] },
+  { id: 67, name: 'Cabin Echo', pat: [{ d: -1, n: 'trunk1' }, { d: 3, n: 'build', cube: 1 }] }, { id: 68, name: 'Shore Echo', pat: [{ d: -1, n: 'field' }, { d: 3, n: 'water', cube: 1 }] },
+  { id: 69, name: 'Grotto Echo', pat: [{ d: -1, n: 'water' }, { d: 3, n: 'mount1', cube: 1 }] }, { id: 70, name: 'Heath Echo', pat: [{ d: -1, n: 'mount1' }, { d: 3, n: 'tree1', cube: 1 }] }];
+MF.ECHO.forEach(function (c) { c.echo = 1; c.an = 'echo'; });

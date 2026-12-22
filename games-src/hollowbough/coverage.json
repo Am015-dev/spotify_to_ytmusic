@@ -891,10 +891,10 @@
     },
     {
      "rule": "Forest slots: 2- and 3-player games have one worker slot per Forest card.",
-     "state": "part",
+     "state": "ours",
      "test": "logic-test.js R46",
      "source": "BOOK",
-     "note": "forest places all exclusive: assumption, art icons not seen"
+     "note": "every forest place takes one worker: our ruling, the place icons were not seen"
     },
     {
      "rule": "Forest slots: 4-player games have two slots per Forest card, never both for the same player.",
@@ -940,10 +940,10 @@
     },
     {
      "rule": "A worker may be placed on an unoccupied Destination card in your own city (each holds one worker).",
-     "state": "part",
+     "state": "ours",
      "test": "logic-test.js R54",
      "source": "BOOK",
-     "note": "one worker per destination card: assumption, book silent"
+     "note": "one worker per destination card: our ruling, the book is silent"
     },
     {
      "rule": "Opponents may only visit Lantern Rest and Dovecote Depot in your city (marked Open); other Destinations are closed to them.",
@@ -1013,10 +1013,10 @@
     },
     {
      "rule": "Claiming an event consumes a worker that is recalled normally at Prepare for Season.",
-     "state": "part",
+     "state": "ours",
      "test": "logic-test.js R66",
      "source": "BOOK",
-     "note": "worker on an event returns at Prepare: assumption, book silent"
+     "note": "the worker comes home at Prepare: our ruling, the book is silent"
     },
     {
      "rule": "Once achieved, an event stays yours even if you later lose the cards.",
@@ -1056,10 +1056,10 @@
     },
     {
      "rule": "Event Lost Parchments Unearthed: reveal 5 cards; each goes to hand or beneath the event (1 point each).",
-     "state": "part",
+     "state": "ours",
      "test": "logic-test.js R73",
      "source": "BOOK",
-     "note": "fate of unchosen revealed cards: assumption"
+     "note": "every revealed card goes to hand or beneath the event, none is thrown away: our ruling"
     },
     {
      "rule": "Event Acorn Bandits Seized: move up to 2 Critters from your city beneath it; 3 points each.",
@@ -1339,10 +1339,10 @@
     },
     {
      "rule": "Tinder Chipmunk: re-run one other Production card in your city (not itself).",
-     "state": "part",
+     "state": "ours",
      "test": "logic-test.js R120",
      "source": "BOOK",
-     "note": "self-copy barred: assumption"
+     "note": "it may not pick itself: our ruling, stops an endless loop"
     },
     {
      "rule": "Tinder Chipmunk (re-run): copying Kindling Raft gives 2 extra twigs.",
@@ -1658,10 +1658,10 @@
     },
     {
      "rule": "Solo: you win only with strictly more points than Old Grimbeard (tie = loss).",
-     "state": "part",
+     "state": "ours",
      "test": "logic-test.js R173",
      "source": "BOOK",
-     "note": "solo tie counts as loss: assumption, book says beat"
+     "note": "a tie is a loss: our ruling, the book only says beat"
     },
     {
      "rule": "Solo: he receives resources/cards you must give a rival as discards; Lantern Rest and Dovecote Depot in his city may be visited, giving him 1 point.",
@@ -1936,45 +1936,39 @@
     },
     {
      "rule": "Solo is a run of three games in a row, each with a harder rival; you must win each year.",
-     "state": "part",
-     "test": "logic-test.js R176",
-     "source": "BOOK",
-     "note": "each difficulty can be chosen, no three-game run"
+     "state": "in",
+     "test": "logic-test.js R176, R224",
+     "source": "BOOK"
     },
     {
      "rule": "When several Meadow cards are taken in one action, take all first, then refill.",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "no test names it"
+     "state": "in",
+     "test": "logic-test.js R219",
+     "source": "BOOK"
     },
     {
      "rule": "A card or goods given to a player with no room are discarded; an opponent with room must be chosen if there is one.",
-     "state": "part",
-     "test": "logic-test.js R22",
-     "source": "BOOK",
-     "note": "no test for the must-choose-one-with-room part"
+     "state": "in",
+     "test": "logic-test.js R22, R220",
+     "source": "BOOK"
     },
     {
      "rule": "Point tokens on a card are lost if the card leaves the city.",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "no test"
+     "state": "in",
+     "test": "logic-test.js R221",
+     "source": "BOOK"
     },
     {
      "rule": "Toppled Hall may be played in a full city; no other card may be discarded just to make room.",
-     "state": "part",
-     "test": "logic-test.js R102",
-     "source": "BOOK",
-     "note": "only the Hall half has its own test"
+     "state": "in",
+     "test": "logic-test.js R102, R222",
+     "source": "BOOK"
     },
     {
      "rule": "Meadow cards numbered 1 to 8 for the solo die, top left to bottom right.",
-     "state": "part",
-     "test": "logic-test.js R171",
-     "source": "BOOK",
-     "note": "no test of the numbering order"
+     "state": "in",
+     "test": "logic-test.js R171, R223",
+     "source": "BOOK"
     }
    ]
   },
