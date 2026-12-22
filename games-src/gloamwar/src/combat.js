@@ -31,7 +31,7 @@ function rearBack(G, B) {   // the rearguard stands in its region again
   if (B.as === 'D' && !B.sortie && x && x.pt && !units(x)) { G.N[at] = (G.N[at] || 0) + x.pt[2]; delete G.A[at]; }   // Wraiths beside an Empire army whose attackers all fell: the region is not theirs, the rearguard still holds it
   addArmy(G, B.sortie ? 'IN' : 'A', at, r);
 }
-function newRound(G, B) { B.round++; B.cards = {}; B.stage = 'acard'; G.pend.side = B.as; if (!battleCards(G, B, B.as).length) { B.stage = 'dcard'; G.pend.side = B.ds; if (!battleCards(G, B, B.ds).length) resolveRound(G, B); } }
+function newRound(G, B) { B.round++; if (B.must) B.must = 0; B.cards = {}; B.stage = 'acard'; G.pend.side = B.as; if (!battleCards(G, B, B.as).length) { B.stage = 'dcard'; G.pend.side = B.ds; if (!battleCards(G, B, B.ds).length) resolveRound(G, B); } }
 function bChars(G, B, side) { var rid = side === B.as && !B.siege && !B.sortie ? B.from : B.to; return charsAt(G, rid, side).filter(function (c) { return (CHARS[c].ld > 0 || c === 'vael' || c === 'oak') && !(side === B.as && B.rearC && B.rearC.indexOf(c) >= 0); }); }
 function battleMoves(G) {
   var B = G.pend.d, s = G.pend.side, out = [];
@@ -40,8 +40,8 @@ function battleMoves(G) {
   else if (B.stage === 'cbq') out = cbMoves(G, B);
   else if (B.stage === 'cas') casOpts(G, B, B.casr).forEach(function (o) { out.push(o); });
   else if (B.stage === 'cont') { out.push({ t: 'cont' }); if (!B.toEnd) out.push({ t: 'cease' }); }
-  else if (B.stage === 'retreat') { out.push({ t: 'stand' }); retreatTargets(G, B).forEach(function (r) { out.push({ t: 'retreat', to: r }); }); if (REG[B.to].set === 'strong' && controller(G, B.to) === B.ds && !inAt(G, B.to) && !B.sortie) out.push({ t: 'walls' }); }
-  else if (B.stage === 'extend') { out.push({ t: 'stop' }); var ea = bArmies(G, B).att; natsIn(ea).forEach(function (n) { if (ea[n][1]) out.push({ t: 'extend', n: n }); }); }
+  else if (B.stage === 'retreat') { if (!(B.must && B.ds === 'D')) out.push({ t: 'stand' }); retreatTargets(G, B).forEach(function (r) { out.push({ t: 'retreat', to: r }); }); if (REG[B.to].set === 'strong' && controller(G, B.to) === B.ds && !inAt(G, B.to) && !B.sortie) out.push({ t: 'walls' }); if (!out.length) out.push({ t: 'stand' }); }
+  else if (B.stage === 'extend') { out.push({ t: 'stop' }); if (G.sp && kpFree(G, B)) out.push({ t: 'extend', free: 1 }); var ea = bArmies(G, B).att; natsIn(ea).forEach(function (n) { if (ea[n][1]) out.push({ t: 'extend', n: n }); }); }
   else if (B.stage === 'advance') { out.push({ t: 'stay' }); out.push({ t: 'adv' }); splits(G, B.as, B.from, G.A[B.from]).slice(1).forEach(function (q) { out.push({ t: 'adv', u: q.u, cs: q.cs.filter(function (c) { return !B.rearC || B.rearC.indexOf(c) < 0; }) }); }); }
   return out;
 }
@@ -63,7 +63,7 @@ function battleMove(G, mv) {
     case 'cease': endBattle(G, B, 'cease'); return;
     case 'stand': newRound(G, B); return;
     case 'retreat': retreatArmy(G, B, mv.to); return;
-    case 'extend': var a = bArmies(G, B).att, n = mv.n || natsIn(a).filter(function (m) { return a[m][1] > 0; })[0]; if (!a[n] || !a[n][1]) return; stepDown(G, a, n); if (!units(a)) { endBattle(G, B, 'siege-over'); return; } B.ext++; newRound(G, B); return;
+    case 'extend': if (mv.free) { if (!kpFree(G, B)) return; B.free = 1; B.ext++; log(G, 'G', CHARS.voice.short + ' drives them on: one more round', 'siege'); newRound(G, B); return; } var a = bArmies(G, B).att, n = mv.n || natsIn(a).filter(function (m) { return a[m][1] > 0; })[0]; if (!a[n] || !a[n][1]) return; stepDown(G, a, n); if (!units(a)) { endBattle(G, B, 'siege-over'); return; } B.ext++; newRound(G, B); return;
     case 'stop': endBattle(G, B, 'siege-over'); return;
     case 'stay': endBattle(G, B, 'done'); return;
     case 'adv': advance(G, B, mv.u, mv.cs); endBattle(G, B, 'done'); return;
@@ -103,6 +103,7 @@ function afterCas(G, B) {
   if (ua === 0) { wipe(G, B, true); endBattle(G, B, 'lost'); return; }
   if (B.siege && B.round < B.rounds) { newRound(G, B); return; }
   if (B.siege) { B.stage = 'extend'; G.pend.side = B.as; return; }
+  if (B.must && B.as === 'D') { endBattle(G, B, 'cease'); return; }   // the ordered withdrawal of the attacker
   B.stage = 'cont'; G.pend.side = B.as;
 }
 function takeHits(G, a, h) {   // hits from a card, no battle: skutatoi first, then cataphracts step down

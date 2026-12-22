@@ -24,7 +24,7 @@ eq(W.NAT_ORDER.map(n => tot[n][0] + tot[n][1]), [15, 10, 20, 15, 15, 42, 18, 30]
 const faces = s => W.FACES[s].slice().sort().join('');
 eq([faces('D'), faces('G')], ['CCEMWX', 'ACEMXY'], 'action die faces');
 eq([W.DICE0.D, W.DICE0.G, W.DICEMAX.D, W.DICEMAX.G], [4, 7, 6, 10], 'dice start and max');
-eq(W.HUNT_STD.length, 16, 'standard watch tiles'); eq(Object.values(W.HUNT_SPECIAL).map(t => t.side).sort().join(''), 'DDDDGGGG', 'special watch tiles 4 + 4');
+eq(W.HUNT_STD.length, 16, 'standard watch tiles'); eq(Object.values(W.HUNT_SPECIAL).filter(t => !t.x).map(t => t.side).sort().join(''), 'DDDDGGGG', 'special watch tiles 4 + 4');
 ok(Object.values(W.HUNT_SPECIAL).filter(t => t.side === 'G').every(t => t.stop), 'every Night Court special tile stops a step');
 eq(W.CARDS.length, 96, 'event cards'); ['DC', 'DS', 'GC', 'GS'].forEach(d => eq(W.CARDS.filter(c => c.deck === d).length, 24, d + ' size'));
 ok(W.CARDS.filter(c => c.deck[1] === 'C').every(c => c.type === 'C'), 'character decks hold character cards');

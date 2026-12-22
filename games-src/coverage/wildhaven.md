@@ -196,7 +196,7 @@
 | Solo: the "more categories than your right neighbour" final card is replaced by another draw |  | in | logic-test.js R763 |
 | Groups that dislike attacks may use the solo effects instead (option) |  | in | logic-test.js R762 |
 | Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more |  | in | logic-test.js R764 |
-| Advanced maps may also be laid out (players + 1) and picked in reverse turn order |  | missing |  |
+| Advanced maps may also be laid out (players + 1) and picked in reverse turn order |  | in | logic-test.js R773 |
 | Suggested starting decks for a first game |  | ours: ours suggests a hand picked by the computer player |  |
 | A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties |  | in | logic-test.js R765 |
 | A released animal in a special enclosure gives its token spaces back |  | in | logic-test.js R766 |
@@ -207,6 +207,8 @@
 | Final cards: only the drop at 10 conservation (or at the end) removes one; every other one kept scores |  | in | logic-test.js R749 |
 | A base project played from the hand lies above the board: it can be pushed off, and any-icon tokens do not work on it |  | in | logic-test.js R748 |
 | Empty-space sponsor: every group of 6 connected spaces counts for itself |  | in | logic-test.js R732 |
+| Several rivals tie for the highest appeal (or conservation): the attacker chooses which one is hit |  | in | logic-test.js R770 |
+| Double token: the second action may be declined, the token is spent either way |  | in | logic-test.js R769 |
 
 ### Ravine Maps (2022, off by default): not started
 

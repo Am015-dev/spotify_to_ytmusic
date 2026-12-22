@@ -830,7 +830,15 @@ Source tags: RB = publisher rulebook, FAQ = publisher errata/FAQ, WIKI = online 
 767. [RB] The display is refilled only after the whole turn.
 768. [RB] Reputation 1, 2-3, 4-6, 7-9, 10-12 and 13-15 reach display places 1 to 6.
 
+## Choices at the table
+
+769. [RB] Double token: the second action may be declined; the token is spent.
+770. [RB] Swipe: several rivals tie for the highest appeal, the attacker chooses one.
+771. [RB] Swipe on both tracks never hits the same rival twice, ties included.
+772. [RB] Trance: several rivals tie for the highest appeal, the attacker may use a card of any of them.
+773. [RB] Players + 1 maps on the table: picked in reverse turn order.
+
 ## Counts
 
-RB 175, FAQ 25, WIKI 563, HOUSE 5 (total 768).
+RB 180, FAQ 25, WIKI 563, HOUSE 5 (total 773).
 
