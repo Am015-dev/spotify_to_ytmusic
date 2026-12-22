@@ -8,10 +8,10 @@
   var inView = function (e) { var r = e.getBoundingClientRect(); return r.left >= -2 && r.right <= innerWidth + 2 && r.top >= -2 && r.bottom <= innerHeight + 2; };
   var skin = { kind: 'fn', name: 'painted skin moves no box', fn: function () { if (typeof GXSK === 'undefined') return true; var a = GXSK.audit(); return !a.moved.length || a.moved.slice(0, 2).join(' | '); } };
   // a plain four-diver game (you vs three computers), no menus, tips off, waiting at YOUR job pick
-  function table(seed) {
+  function table(seed, dive) {
     try { GXH.setEnabled(false); } catch (e) { }
     try { GX.close(); } catch (e) { }
-    UI.seed = seed; newGame('vs', { noGoal: 1 }); try { UI.coach.level = 'off'; } catch (e) { }
+    UI.seed = seed; newGame('vs', dive ? { noGoal: 1, mission: dive } : { noGoal: 1 }); try { UI.coach.level = 'off'; } catch (e) { }
     try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
     render();
     return GXS.wait(function () { return UI.started && G.phase === 'assign' && $('#pool .jcard') && $('#hand .card, #hand > *') && !UI.busy && !UI.cards.length; }, 12000).then(function () { return idle(1200); });
@@ -48,7 +48,7 @@
 
   GXS.add({
     id: 'ld-predict', name: 'Predict step', ask: 'Can you pick your number straight away?', seed: 5, when: booted,
-    setup: function () { try { localStorage.removeItem('ld-rulesteps'); } catch (e) { } return table(5).then(function () { return GXS.wait(function () { return $('#pool .jcard.glow') && LD.moves(G, 0).some(function (m) { return m.t === 'take'; }); }, 8000); }).then(function () { $('#pool .jcard.glow').click(); $('[data-a="takejob"]').click(); return GXS.wait(function () { return G.phase === 'predict' && $('#acts button') && !UI.busy; }, 8000); }).then(function () { return idle(900); }); },
+    setup: function () { try { localStorage.removeItem('ld-rulesteps'); } catch (e) { } return table(37, 2).then(function () { return GXS.wait(function () { return $('#pool .jcard.glow') && LD.moves(G, 0).some(function (m) { return m.t === 'take'; }); }, 8000); }).then(function () { $('#pool .jcard.glow').click(); $('[data-a="takejob"]').click(); return GXS.wait(function () { return G.phase === 'distress' && $('#acts [data-a="dist"]') && !UI.busy; }, 8000); }).then(function () { $('#acts [data-a="dist"]').click(); return GXS.wait(function () { return G.phase === 'predict' && $('#acts button') && !UI.busy; }, 8000); }).then(function () { return idle(900); }); },
     checks: [
       { kind: 'visible', sel: '#acts button', name: 'number buttons' },
       { kind: 'fn', name: 'review2 #4: no OK-only New rule card', fn: function () { return !document.getElementById('rstep') || 'New rule card shown'; } },
@@ -62,13 +62,13 @@
     id: 'ld-zoom', name: 'Job card zoom', ask: 'Is the big job card readable?', seed: 6, when: booted,
     setup: function () { return table(6).then(function () { openJob(0); clearTimeout(UI.popT); return idle(600); }); },
     checks: [
-      { kind: 'visible', sel: '#ppop .ph-t b', name: 'job card title' },
-      { kind: 'text', sel: '#ppop .ph-t b', re: /\S/, name: 'job title', minPx: 14 },
-      { kind: 'text', sel: '#ppop .ph-body p', re: /\S/, name: 'job text', minPx: 13 },
-      { kind: 'fn', name: 'every shown text >= 12 px', fn: function () { var bad = ''; [].forEach.call(document.querySelectorAll('#ppop *'), function (e) { if (e.children.length || !GXS.vis(e) || !(e.textContent || '').trim()) return; var px = parseFloat(getComputedStyle(e).fontSize); if (px < 12 && !bad) bad = '"' + e.textContent.trim().slice(0, 20) + '" ' + px + 'px'; }); return !bad || bad; } },
-      { kind: 'fn', name: 'card is on screen', fn: function () { return inView($('#ppop')) || 'card off screen'; } },
+      { kind: 'visible', sel: '.jview h3', name: 'job card title' },
+      { kind: 'text', sel: '.jview h3', re: /\S/, name: 'job title', minPx: 14 },
+      { kind: 'text', sel: '.jview .ex', re: /\S/, name: 'job text', minPx: 13 },
+      { kind: 'fn', name: 'every shown text >= 12 px', fn: function () { var bad = ''; [].forEach.call(document.querySelectorAll('.jview, .jview *'), function (e) { if (e.children.length || !GXS.vis(e) || !(e.textContent || '').trim()) return; var px = parseFloat(getComputedStyle(e).fontSize); if (px < 12 && !bad) bad = '"' + e.textContent.trim().slice(0, 20) + '" ' + px + 'px'; }); return !bad || bad; } },
+      { kind: 'fn', name: 'card is on screen', fn: function () { return inView($('.jview')) || 'card off screen'; } },
       skin,
-      { kind: 'tap', sel: '#ppop [data-a=popx]', name: 'tap closes the card', state: function () { return !$('#ppop').hidden; }, expect: function (a, b) { return (a && !b) || 'card did not close'; } }
+      { kind: 'tap', sel: '.jview [data-a=jobback]', name: 'tap closes the card', state: function () { return !!$('.jview'); }, expect: function (a, b) { return (a && !b) || 'card did not close'; } }
     ]
   });
 
@@ -119,7 +119,7 @@
       { kind: 'fn', name: 'all 5 card frames load', fn: function () { var b = (window.__ldf || []).filter(function (x) { return !x[1]; }).map(function (x) { return x[0]; }); return ((window.__ldf || []).length === 5 && !b.length) || 'not loaded: ' + (b.join(',') || 'none tried'); } },
       { kind: 'fn', name: 'table cards use the painted frames', fn: function () { if (!PX || !PX.on) return true; var m = [0, 1, 2, 3, 4].filter(function (s) { return !PX.img['face' + s]; }); return !m.length || 'suits without frame: ' + m.join(','); } },
       { kind: 'fn', name: 'tick and cross are painted and clipped to a disc', fn: function () { var t = KIT.stateMark(1, 100), c = KIT.stateMark(-1, 100); return (/icon-tick\.webp/.test(t) && /icon-cross\.webp/.test(c) && /clip-path/.test(t + c)) || 'marks not painted: ' + KIT.stateMark(1, 100).slice(0, 40); } },
-      { kind: 'fn', name: 'seat names sit on the brass plate and stay readable', fn: function () { var e = document.querySelector('.seat:not(.drone) .top .nm'); if (!e) return 'no seat name'; var cs = getComputedStyle(e), c = cs.color.match(/\d+/g).map(Number); return (/ui-seat\.webp/.test(cs.backgroundImage) && (c[0] + c[1] + c[2]) / 3 < 110 && parseFloat(cs.fontSize) >= 11) || 'plate ' + cs.backgroundImage.slice(0, 30) + ' ink ' + cs.color + ' ' + cs.fontSize; } },
+      { kind: 'fn', name: 'seat names stand on their plate and stay readable (4.5:1, 14 px)', fn: function () { var e = document.querySelector('.seat:not(.drone):not(.act) .nm'); if (!e) return 'no seat name'; var cs = getComputedStyle(e), lum = function (s) { var c = s.match(/[\d.]+/g).map(Number); if (c.length > 3 && c[3] < .9) return NaN; c = c.slice(0, 3).map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }, a = lum(cs.color), b = lum(cs.backgroundColor), k = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); return (k >= 4.5 && parseFloat(cs.fontSize) >= 14) || 'plate ' + cs.backgroundColor + ' contrast ' + k + ' ink ' + cs.color + ' ' + cs.fontSize; } },
       { kind: 'fn', name: 'Descent table matches the screen shape', fn: function () { var v = getComputedStyle(document.documentElement).getPropertyValue('--tableimg'), want = innerWidth < 700 && innerHeight > innerWidth ? 'tunnel-glow-phone' : 'tunnel-glow.webp'; return v.indexOf(want) >= 0 || 'table image is ' + v.slice(-40) + ', wanted ' + want; } },
       skin
     ]

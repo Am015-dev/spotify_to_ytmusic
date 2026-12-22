@@ -13,16 +13,16 @@ const steps=(at,v,lo,hi,txt)=>`<div class="stp"><button type="button" ${at} data
 const sheet=(title,body,back,foot)=>`<div class="pg"><header><button type="button" class="bn bk" data-pg="${back||'home'}"><span>Back</span></button><h1>${title}</h1></header><div class="pgb">${body}</div>${foot?`<footer>${foot}</footer>`:''}</div>`;
 const levelOf=s=>{const l=s.seats.slice(1,Math.max(2,s.np)).map(x=>x.lv);return l.every(x=>x===l[0])?{easy:'easy',normal:'medium',hard:'hard'}[l[0]]:''};
 const soloV=v=>v==='solo'||v==='easysolo';
-function contLine(){const g=savedGame();if(!g)return '';const j=lsGet('tw_ui1',{}).jr,v=j&&JR.byId(j.id);return `${v?'Voyage '+(JR.index(j.id)+1):'Quick game'}, turn ${g.turn}`}
-function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.saved(),first=!!fg||firstTime()&&!FG.done();const J=(go)=>bt('Journey','data-pg="journey" id="storybtn"',{go,sub:JR.line()}),F=(go)=>bt('First game',`data-fg="go" aria-label="${fg?'Play on: first game, stage '+fg.stage+' of 4':'Play your first game'}"`,{go,sub:fg?`Go on: stage ${fg.stage} of 4`:FG.done()?'Play it again':'New here?'});
+function contLine(){const g=savedGame();if(!g)return '';const j=lsGet('tw_ui1',{}).jr,v=j&&JR.byId(j.id);return `${v?'Voyage '+(JR.index(j.id)+1):'Full game'}, turn ${g.turn}`}
+function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.saved(),first=!!fg||firstTime()&&!FG.done(),sv=!!savedGame()&&!NET.on;const J=(go)=>bt('Journey','data-pg="journey" id="storybtn"',{go,sub:JR.line()}),F=(go)=>bt('First game',`data-fg="go" aria-label="${fg?'Play on: first game, stage '+fg.stage+' of 4':'Play your first game'}"`,{go,sub:fg?`Go on: stage ${fg.stage} of 4`:FG.done()?'Play it again':'New here?'});
   return `<svg class="tart" aria-hidden="true"><image href="media/title.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg><div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay the current, sail its line. The last junk afloat wins.</p></div><nav>
-   ${NET.on?'':first?F(1):J(1)}
-   ${savedGame()&&!NET.on?bt('Continue','data-a="cont"',{sub:contLine()}):''}
-   <div class="rw big">${bt('Quick game','data-pg="quick" id="quickgo"',{sub:n===1?'Solo':`${r} rival${r>1?'s':''}`})}${NET.on?'':first?J():F()}</div>
+   ${sv?bt('Continue','data-a="cont"',{go:!first,sub:contLine()}):''}
+   ${NET.on?'':first?F(1):J(!sv)}
+   <div class="rw big">${bt('Play','data-pg="quick" id="quickgo"',{sub:n===1?'Solo':`The full game, ${r} rival${r>1?'s':''}`})}${NET.on?'':first?J():F()}</div>
    <div class="rw">${bt(NET.on?'Online game':'Friends','data-pg="friends"')}${bt('Settings','data-gx="optd"')}${bt('Rules','data-gx="rulesd"')}</div></nav></div>`}
 function quickHTML(){const s=UI.setup,onl=isHost(),solo=soloV(s.variant),n=solo?1:teamN(s),ppl=s.seats.slice(0,n).filter(x=>x.h).length,lv=levelOf(s);
   const what=solo?'Alone against the deep':s.variant==='teams'?`${n} captains, two teams`:ppl>1?`${ppl} people at this screen, ${n-ppl} computer${n-ppl===1?'':'s'}`:ppl===0?'The computers play, you watch':'';
-  return sheet('Quick game',`<section><h2>Difficulty</h2>${ch('data-a="diff"',lv,DIFF.map(d=>[d[0],d[1]]),'Difficulty')}<p>${(DIFF.find(d=>d[0]===lv)||[0,0,'Each rival has its own level.'])[2]}</p></section>
+  return sheet('The full game',`<section><h2>Difficulty</h2>${ch('data-a="diff"',lv,DIFF.map(d=>[d[0],d[1]]),'Difficulty')}<p>${(DIFF.find(d=>d[0]===lv)||[0,0,'Each rival has its own level.'])[2]}</p></section>
    ${solo?'':`<section><h2>Captains</h2>${steps('data-a="np"',n,s.variant==='teams'?4:2,8,onl?`${n} junks`:ppl===1&&s.variant!=='teams'?`You and ${n-1} rival${n>2?'s':''}`:`${n} junks`)}</section>`}
    <section><h2>Expansions</h2>${EXPS.map(([k,t,l])=>sw(s.exp[k],`data-a="expsw" data-k="${k}"`,t,l,expArt(k))).join('')}</section>
    <section class="more">${what?`<p><b>${what}</b></p>`:''}${bt('Other ways to play','data-pg="ways"',{sub:'Share the screen, teams, solo, calm sea'})}</section>`,onl?'friends':'home',bt('Set sail','data-a="start" id="startbtn"',{go:1}))}
@@ -32,7 +32,7 @@ function waysHTML(){const s=UI.setup,solo=soloV(s.variant),n=solo?1:teamN(s),ppl
    ${isHost()?'':`<section><h2>People at this screen</h2>${steps('data-a="ppl"',ppl,0,n,ppl===0?'Watch only':ppl===1?'Just me':`${ppl} people`)}<p>${ppl>1?'Hands stay hidden while you pass the device.':ppl?'The computers play every other junk.':'The computers play each other.'}</p></section>`}
    ${solo?'':`<section><h2>Leviathans</h2>${ch('data-a="levs"',lev,[['full','Six'],['calm','Three'],['none','None']],'Leviathans')}<p>${LV[lev]}</p></section>`}
    <section><h2>Your sail</h2><div class="cols" role="radiogroup" aria-label="Your sail">${COL.map((c,k)=>`<button type="button" role="radio" aria-checked="${k===s.seats[0].col}" aria-label="${c.name}" data-a="mycol" data-v="${k}"><img alt="" src="${junkURL(k,{uid:'c'+k})}"></button>`).join('')}</div></section>`,'quick',bt('Done','data-pg="quick"',{go:1}))}
-function friendsHTML(){return sheet('Play with friends',`<section class="net"><div id="netblock">${onlineInner()}</div></section><section><p>Sitting together? Share this screen: Quick game, then Other ways to play.</p></section>`,'home',isHost()?bt('Choose the game','data-pg="quick"',{go:1}):'')}
+function friendsHTML(){return sheet('Play with friends',`<section class="net"><div id="netblock">${onlineInner()}</div></section><section><p>Sitting together? Share this screen: Play, then Other ways to play.</p></section>`,'home',isHost()?bt('Choose the game','data-pg="quick"',{go:1}):'')}
 function renderStart(){const el=$('#start');UI.setup=UI.setup||defaultSetup();const p=UI.page;el.dataset.page=p;if(p!=='journey')el.classList.remove('jr');
   el.innerHTML=p==='quick'?quickHTML():p==='ways'?waysHTML():p==='friends'?friendsHTML():p==='journey'?JR.html():homeHTML();if(p==='journey')JR.after()}
 function goPage(p){if(p==='lessons'){tutStart();return}UI.page=p;renderStart();const e=$('#start .pgb');if(e)e.scrollTop=0}

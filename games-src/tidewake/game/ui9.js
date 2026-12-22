@@ -37,7 +37,6 @@ const HLP_STEPS={
  start:{target:hq('#ps .tray'),title:'Your start',text:'Every square on the edge has marks. Yours stays there until your first tile.',pic:()=>HP.mark()},
  lay:{target:hq('#ps .ps-tiles'),title:'Lay a tile',text:'Tap one, turn it, place it. Your junk sails its line.',pic:()=>HP.tile()},
  nolay:{target:hq('#ps .ps-x .pb','#ps .ps-ctl .pb','#pin .row .btn','#main .row .btn'),title:'Nothing to lay',text:'No tile fits. Tap Pass, or use a Rift Gate or Deck Cannon if you have one.',pic:()=>HP.pass()},
- doom:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Junk in danger',text:'A leviathan is about to sink you. Pick a rescue below, or Accept.',pic:()=>HP.lev()},
  cannon:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'A Deck Cannon',text:'Keep it to shoot a leviathan later, or discard it and draw a different tile.',pic:()=>HP.cannon()},
  bonus:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Sunken crews\' tiles',text:'Swap one of your tiles for a sunken crew\'s tile, or keep your hand.',pic:()=>HP.swap()},
  gate:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Rift Gate landing',text:'Tap an option below to choose where the Rift Gate puts you.',pic:()=>HP.gate()}
@@ -47,7 +46,7 @@ const HLP_STEPS={
 function hlpSeat(){if(!G||!UI.started||G.over||UI.busy)return null;const st=$('#start');if(st&&!st.hidden)return null;if(GX.open)return null;
   const d=sideToAct();if(d<0||!G.seats[d].human||mustPass(d))return null;if(NET.on&&d!==NET.mySeat)return null;
   if(!G.q&&UI.sunk&&UI.sunk.length)return null;if(PH.on&&PH.cur&&PH.cur.block&&PH.cur.kind!=='q')return null;return d}
-const HLP_Q={doom:'doom',cannonDraw:'cannon',bonus:'bonus',gateSq:'gate',gatePlace:'gate',gateWake:'gate'};
+const HLP_Q={cannonDraw:'cannon',bonus:'bonus',gateSq:'gate',gatePlace:'gate',gateWake:'gate'};
 function hlpPhaseRaw(){const d=hlpSeat();if(d==null)return null;
   if(G.q)return HLP_Q[G.q.kind]||null;
   if(G.phase==='setup')return 'start';

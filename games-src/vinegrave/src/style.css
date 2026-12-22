@@ -364,3 +364,6 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
   html:root body .gx-app .gx-dock{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:58px 176px 190px;grid-template-areas:"say say" "mat ideas" "hand hand"}
   #hand{margin:0;--cw:min(150px,calc(98% / var(--n)));--st:min(calc(var(--cw) * 1.03),calc((100% - var(--cw)) / (var(--n) - 1)))}.rc .bowl{max-height:70px}#mat{grid-template-columns:96px minmax(0,1fr) auto}.nic{width:34px}.shrs{gap:4px}
 }
+.chipb small{display:block;font-weight:500;font-size:14px!important;line-height:1.1}.far .st.top .pi{filter:hue-rotate(150deg) saturate(.8)}
+.qb{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+@media (min-width:760px){#qbox .cds{display:flex;flex-wrap:wrap;gap:12px}#qbox .cds .cd{width:150px;height:212px;flex:0 0 150px}#qbox .cds .cd .pic{height:92px}}
