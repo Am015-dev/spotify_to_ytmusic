@@ -1263,92 +1263,94 @@
     {
      "what": "Dice of the peoples",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Figures: the drowned",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Figures: the eagles",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Figures: the wood",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Figures: the fire-ships",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Figures: the hill tribes",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Figures: the spiders",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Cards of the peoples, Empire",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 20,
+     "state": "part",
+     "source": "LIST",
+     "note": "All 20 are in. The sign of five of them (which die plays them besides the Decree die) is in no public list: photograph needed"
     },
     {
      "what": "Cards of the peoples, Court",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 20,
+     "state": "part",
+     "source": "LIST",
+     "note": "All 20 are in. The sign of five of them (which die plays them besides the Decree die) is in no public list: photograph needed"
     },
     {
      "what": "Call cards, Empire",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Call cards, Court",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Event cards that replace, Empire",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Event cards that replace, Court",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "in",
      "source": "LIST"
     },
     {
@@ -1365,136 +1367,141 @@
      "rule": "Two decks each",
      "change": "Six hero cards of the Empire and three of the Court are replaced; a third deck of 20 each; one card more each round",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: set-up, third deck, dice",
      "source": "BOOK"
     },
     {
      "rule": "Six cards in hand",
      "change": "Cards of the peoples do not count; four of them at most; that deck is shuffled again",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: set-up, third deck, dice",
      "source": "BOOK"
     },
     {
      "rule": "A card needs its die",
      "change": "They are played by the people's die, a Decree die or the die of their sign",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: set-up, third deck, dice",
      "source": "BOOK"
     },
     {
      "rule": "Dice",
      "change": "Each side gets a people's die the round after its first people came; it leaves with the last one; only for peoples, counts only for passing; the Court has a Watch face and a free face",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: set-up, third deck, dice",
      "source": "BOOK"
     },
     {
      "rule": "Levy die",
      "change": "Brings a people when its condition is met",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: entry",
      "source": "BOOK"
     },
     {
      "rule": "Units and heroes",
      "change": "People's figures are neither: no strength, no stack, no control, no track, armies pass them",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: figures and armies",
      "source": "BOOK"
     },
     {
      "rule": "Battle cards from the hand",
      "change": "Call cards: two for each people that can reach the battle; again every round; blocked like battle cards",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "peoples-test.js: calls in a battle",
+     "source": "BOOK",
+     "note": "Fresh men from the ships: the best two units of the chosen region come"
     },
     {
      "rule": "Fallen of the Empire are gone",
      "change": "Also its peoples; those of the Court come back",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: figures and armies",
      "source": "BOOK"
     },
     {
      "rule": "The drowned",
      "change": "The ranger near the dark door; 2 figures; he and his friends walk with them; a figure for each step and each attack of 3 dice, 4+; the beaten must retreat",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: entry, cards of the Empire",
      "source": "BOOK"
     },
     {
      "rule": "The eagles",
      "change": "Relic not at home or lamplighter raised; 2 figures; fly anywhere; called from 4 regions",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: entry, cards of the Empire",
      "source": "BOOK"
     },
     {
      "rule": "The wood",
      "change": "Hierophant in play and a hero or the relic in the wood; a chain of figures; attack 3 dice, 4+; an empty tower kills the hierophant",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: entry, cards of the Empire",
      "source": "BOOK"
     },
     {
      "rule": "The fire-ships",
      "change": "Corsairs at war; 3 figures; coast, Golden City and the ford fortress; carry two units each, 4 regions or 2 and attack; 5 in a region",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "peoples-test.js: entry, cards of the Court",
+     "source": "BOOK",
+     "note": "As the tribes: they go along when most of the army goes and the region is allowed"
     },
     {
      "rule": "The hill tribes",
      "change": "Hierophant in play; 2 in each town of the Cult; 2 regions alone, or with an army; 3 in a region",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "peoples-test.js: entry, figures and armies",
+     "source": "BOOK",
+     "note": "They may go along with an army; the game decides: they go when most of the army goes"
     },
     {
      "rule": "The spiders",
      "change": "Relic not at home; 1 in the black wood and 1 at the pass; 2 regions, or with an army",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "peoples-test.js: entry, cards of the Court",
+     "source": "BOOK",
+     "note": "As the tribes: they go along when most of the army goes"
     },
     {
      "rule": "Who is out",
      "change": "A people without figures or without its home is out; its cards do nothing",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: figures and armies",
      "source": "BOOK"
     },
     {
      "rule": "Two sides",
      "change": "Three players a hand of 3; the leading player draws; both may use the die",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "peoples-test.js: whole games by the computer",
+     "source": "BOOK",
+     "note": "The two players of a side share one hand of six cards of the peoples"
     },
     {
      "rule": "Both boxes",
      "change": "With the keepers of the lamps: both set-ups together",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "peoples-test.js: whole games by the computer",
      "source": "BOOK"
     }
    ]

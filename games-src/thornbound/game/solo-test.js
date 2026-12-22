@@ -3,6 +3,7 @@ require('./src/data.js');
 require('./src/solo-data.js');
 require('./src/engine.js');
 require('./src/solo.js');
+require('./src/ai.js');
 const TB=globalThis.TB;
 const S=TB.SOLO, solo=TB.solo, I=TB.internal;
 
@@ -785,6 +786,39 @@ test('cleanup: Map Supporters go 3 to the board and the rest lost; Thorns and Br
     eq(G.sim.cw,-1,'cw reset');
     eq(G.sim.cr,-1,'cr reset');
   });
+});
+
+// Whole games: one computer player (seat 0, level normal) against the Bramble (seat 1), factions in turn, seeds 1-40.
+test('WHOLE GAMES: 40 solo games finish in Round 5 with invariants clean after every move',()=>{
+  const FACS=['nobility','clans','uprising','gathering'];
+  const t0=Date.now();
+  let wins=0,games=0,sumMe=0,sumBr=0;
+  const problems=[];
+  for(let seed=1;seed<=40;seed++){
+    const faction=FACS[(seed-1)%FACS.length];
+    const G=TB.newGame({players:[{faction,name:'Computer'}],seed});
+    let n=0;
+    while(G.phase!=='over'){
+      if(n++>20000){problems.push('seed '+seed+': no end after 20000 decisions');break}
+      const p=TB.pending(G);
+      if(!p){problems.push('seed '+seed+': stalled in '+G.phase+' '+G.step);break}
+      const s=p.seats[0];
+      const r=TB.apply(G,TB.AI.choose(G,s,'normal'));
+      if(!r||!r.ok){problems.push('seed '+seed+': move refused: '+(r&&r.err));break}
+      const inv=TB.invariants(G);
+      if(inv.length){problems.push('seed '+seed+': invariant after move: '+inv.slice(0,2).join('; '));break}
+    }
+    games++;
+    if(G.phase==='over'){
+      if(G.round!==5)problems.push('seed '+seed+': ended in Round '+G.round);
+      if(G.over.winner===0)wins++;
+      sumMe+=G.pl[0].inf;sumBr+=G.pl[1].inf;
+    }
+  }
+  const secs=(Date.now()-t0)/1000;
+  console.log('WHOLE GAMES: '+games+' games in '+secs.toFixed(1)+' s; computer win rate '+(100*wins/games).toFixed(1)+'% ('+wins+'/'+games+'); average score computer '+(sumMe/games).toFixed(1)+', Bramble '+(sumBr/games).toFixed(1));
+  if(problems.length)throw new Error(problems.slice(0,3).join(' | '));
+  ok(secs<60,'took '+secs.toFixed(1)+' s, over 60 s');
 });
 
 console.log('solo tests: '+passed+' passed, '+failed+' failed');

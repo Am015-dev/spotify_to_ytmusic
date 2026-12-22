@@ -206,44 +206,44 @@
 | Seven heroes start beside the relic | adds: Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step | part: A hill boy lost in a battle turns up next door: the game picks the region (beside friends first), the player does not. A free action needs a turn of the Court, so it cannot be used once all its dice are spent. | keepers-test.js: the council |
 | Two sides | combination: Three and four players: who holds the new figures and chooses the dice | in | keepers-test.js: three and four players |
 
-### The hidden peoples (2016, off by default): not started
+### The hidden peoples (2016, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Dice of the peoples | 2 | 0 | missing | BOOK |
-| Figures: the drowned | 8 | 0 | missing | LIST |
-| Figures: the eagles | 8 | 0 | missing | LIST |
-| Figures: the wood | 8 | 0 | missing | LIST |
-| Figures: the fire-ships | 8 | 0 | missing | LIST |
-| Figures: the hill tribes | 8 | 0 | missing | LIST |
-| Figures: the spiders | 8 | 0 | missing | LIST |
-| Cards of the peoples, Empire | 20 | 0 | missing | LIST |
-| Cards of the peoples, Court | 20 | 0 | missing | LIST |
-| Call cards, Empire | 6 | 0 | missing | LIST |
-| Call cards, Court | 6 | 0 | missing | LIST |
-| Event cards that replace, Empire | 6 | 0 | missing | LIST |
-| Event cards that replace, Court | 3 | 0 | missing | LIST |
+| Dice of the peoples | 2 | 2 | in | BOOK |
+| Figures: the drowned | 8 | 8 | in | LIST |
+| Figures: the eagles | 8 | 8 | in | LIST |
+| Figures: the wood | 8 | 8 | in | LIST |
+| Figures: the fire-ships | 8 | 8 | in | LIST |
+| Figures: the hill tribes | 8 | 8 | in | LIST |
+| Figures: the spiders | 8 | 8 | in | LIST |
+| Cards of the peoples, Empire | 20 | 20 | part: All 20 are in. The sign of five of them (which die plays them besides the Decree die) is in no public list: photograph needed | LIST |
+| Cards of the peoples, Court | 20 | 20 | part: All 20 are in. The sign of five of them (which die plays them besides the Decree die) is in no public list: photograph needed | LIST |
+| Call cards, Empire | 6 | 6 | in | LIST |
+| Call cards, Court | 6 | 6 | in | LIST |
+| Event cards that replace, Empire | 6 | 6 | in | LIST |
+| Event cards that replace, Court | 3 | 3 | in | LIST |
 | Second card of the old oak | 1 | 0 | not public: Only two of its lines are public | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Two decks each | adds: Six hero cards of the Empire and three of the Court are replaced; a third deck of 20 each; one card more each round | missing |  |
-| Six cards in hand | exception: Cards of the peoples do not count; four of them at most; that deck is shuffled again | missing |  |
-| A card needs its die | adds: They are played by the people's die, a Decree die or the die of their sign | missing |  |
-| Dice | adds: Each side gets a people's die the round after its first people came; it leaves with the last one; only for peoples, counts only for passing; the Court has a Watch face and a free face | missing |  |
-| Levy die | adds: Brings a people when its condition is met | missing |  |
-| Units and heroes | exception: People's figures are neither: no strength, no stack, no control, no track, armies pass them | missing |  |
-| Battle cards from the hand | adds: Call cards: two for each people that can reach the battle; again every round; blocked like battle cards | missing |  |
-| Fallen of the Empire are gone | adds: Also its peoples; those of the Court come back | missing |  |
-| The drowned | adds: The ranger near the dark door; 2 figures; he and his friends walk with them; a figure for each step and each attack of 3 dice, 4+; the beaten must retreat | missing |  |
-| The eagles | adds: Relic not at home or lamplighter raised; 2 figures; fly anywhere; called from 4 regions | missing |  |
-| The wood | adds: Hierophant in play and a hero or the relic in the wood; a chain of figures; attack 3 dice, 4+; an empty tower kills the hierophant | missing |  |
-| The fire-ships | adds: Corsairs at war; 3 figures; coast, Golden City and the ford fortress; carry two units each, 4 regions or 2 and attack; 5 in a region | missing |  |
-| The hill tribes | adds: Hierophant in play; 2 in each town of the Cult; 2 regions alone, or with an army; 3 in a region | missing |  |
-| The spiders | adds: Relic not at home; 1 in the black wood and 1 at the pass; 2 regions, or with an army | missing |  |
-| Who is out | adds: A people without figures or without its home is out; its cards do nothing | missing |  |
-| Two sides | combination: Three players a hand of 3; the leading player draws; both may use the die | missing |  |
-| Both boxes | combination: With the keepers of the lamps: both set-ups together | missing |  |
+| Two decks each | adds: Six hero cards of the Empire and three of the Court are replaced; a third deck of 20 each; one card more each round | in | peoples-test.js: set-up, third deck, dice |
+| Six cards in hand | exception: Cards of the peoples do not count; four of them at most; that deck is shuffled again | in | peoples-test.js: set-up, third deck, dice |
+| A card needs its die | adds: They are played by the people's die, a Decree die or the die of their sign | in | peoples-test.js: set-up, third deck, dice |
+| Dice | adds: Each side gets a people's die the round after its first people came; it leaves with the last one; only for peoples, counts only for passing; the Court has a Watch face and a free face | in | peoples-test.js: set-up, third deck, dice |
+| Levy die | adds: Brings a people when its condition is met | in | peoples-test.js: entry |
+| Units and heroes | exception: People's figures are neither: no strength, no stack, no control, no track, armies pass them | in | peoples-test.js: figures and armies |
+| Battle cards from the hand | adds: Call cards: two for each people that can reach the battle; again every round; blocked like battle cards | in: Fresh men from the ships: the best two units of the chosen region come | peoples-test.js: calls in a battle |
+| Fallen of the Empire are gone | adds: Also its peoples; those of the Court come back | in | peoples-test.js: figures and armies |
+| The drowned | adds: The ranger near the dark door; 2 figures; he and his friends walk with them; a figure for each step and each attack of 3 dice, 4+; the beaten must retreat | in | peoples-test.js: entry, cards of the Empire |
+| The eagles | adds: Relic not at home or lamplighter raised; 2 figures; fly anywhere; called from 4 regions | in | peoples-test.js: entry, cards of the Empire |
+| The wood | adds: Hierophant in play and a hero or the relic in the wood; a chain of figures; attack 3 dice, 4+; an empty tower kills the hierophant | in | peoples-test.js: entry, cards of the Empire |
+| The fire-ships | adds: Corsairs at war; 3 figures; coast, Golden City and the ford fortress; carry two units each, 4 regions or 2 and attack; 5 in a region | part: As the tribes: they go along when most of the army goes and the region is allowed | peoples-test.js: entry, cards of the Court |
+| The hill tribes | adds: Hierophant in play; 2 in each town of the Cult; 2 regions alone, or with an army; 3 in a region | part: They may go along with an army; the game decides: they go when most of the army goes | peoples-test.js: entry, figures and armies |
+| The spiders | adds: Relic not at home; 1 in the black wood and 1 at the pass; 2 regions, or with an army | part: As the tribes: they go along when most of the army goes | peoples-test.js: entry, cards of the Court |
+| Who is out | adds: A people without figures or without its home is out; its cards do nothing | in | peoples-test.js: figures and armies |
+| Two sides | combination: Three players a hand of 3; the leading player draws; both may use the die | part: The two players of a side share one hand of six cards of the peoples | peoples-test.js: whole games by the computer |
+| Both boxes | combination: With the keepers of the lamps: both set-ups together | in | peoples-test.js: whole games by the computer |
 
 ### Straight to the Furnace (joke cards) (2016, off by default): not started
 
