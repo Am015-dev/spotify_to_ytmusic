@@ -56,7 +56,8 @@ html.camp #bar{min-height:98px}
 .cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,.95fr);gap:3px}
 .col{position:relative;border:1px solid var(--line);border-radius:7px;background:var(--card);padding:2px 0;min-height:46px;display:grid;grid-template-columns:auto auto;align-content:center;justify-content:center;align-items:center;column-gap:2px;color:var(--ink)}
 .col .gm{width:24px;height:24px}.col .tn{font-size:18px;line-height:1;min-width:10px}
-.col .bn{grid-column:1/-1;justify-self:center;font-size:14px;font-weight:700;line-height:16px;height:16px;padding:0 5px;border-radius:4px;background:var(--mute);color:#fff6e4}
+.col .bnr{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:2px;min-height:16px}.stk{display:flex}.stk i{font:700 11px/14px var(--body);font-style:normal;width:10px;height:14px;box-sizing:border-box;border-radius:2px;border:1px solid #6b5332;background:#e9dcc0;color:var(--ink);text-align:center;box-shadow:0 1px 1px rgba(0,0,0,.35)}.stk i+i{margin-left:-3px}.stk i.b-w{background:#d9e5f0}.stk i.b-u{background:#c3d4f7}.stk i.b-g{background:#bfe3cf}.stk i.b-r{background:#f6c8cd}.stk i.b-k{background:#c4c3ca}
+.col .bn{font-size:14px;font-weight:700;line-height:16px;height:16px;padding:0 5px;border-radius:4px;background:var(--mute);color:#fff6e4}
 .col .bn.z{visibility:hidden}.col.none .gm{opacity:.38}.col.none .tn{color:var(--mute);font-weight:400}
 .tot{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.15;color:var(--mute)}.tot b{font-size:16px;color:var(--ink)}
 .tot.full b{color:#a01c22}
@@ -89,7 +90,7 @@ html.lsn-bar #againbtn{display:none}#app:not(.wide) #rulesbtn{display:none}
 .card .cst{font-size:25cqw;gap:1cqw}.card .cst .gm{width:23cqw;height:23cqw}
 @container (min-width:92px){.card .hd{height:32cqw}.card .pt{font-size:22cqw;min-width:28cqw;height:28cqw}.card .bg,.card .bg2{width:29cqw;height:29cqw}.card .art{display:block}.card .md{top:34cqw}.card .md svg{width:18cqw;height:18cqw}.card .cst{font-size:19cqw}.card .cst .gm{width:19cqw;height:19cqw}.card .cost{left:6cqw}}
 .lsn{margin:8px 0 0;font-size:16px;font-weight:700}
-@container (max-width:91px){#pyr .card .art{display:block;left:auto;right:1cqw;top:38cqw;width:54cqw;height:36cqw}}
+@container (max-width:91px){#pyr .card .art{display:none}#pyr .card .hd{height:44cqw}#pyr .card .pt{font-size:32cqw;min-width:38cqw;height:38cqw;border-radius:19cqw}#pyr .card .bg,#pyr .card .bg2{width:40cqw;height:40cqw}#pyr .card .md{top:36cqw;left:2cqw}#pyr .card .md svg{width:19cqw;height:19cqw}#pyr .card .cost{left:1cqw}#pyr .card .cst{font-size:31cqw;gap:0}#pyr .card .cst .gm{width:25cqw;height:25cqw}}
 .card.can,.card.glow{box-shadow:0 0 0 3px var(--brass),0 3px 6px rgba(0,0,0,.5)}
 .card.rvp,.card.pick{box-shadow:0 0 0 4px var(--riv),0 6px 12px rgba(0,0,0,.55);transform:translateY(-3px);z-index:3}.card.pick{box-shadow:0 0 0 4px var(--you),0 6px 12px rgba(0,0,0,.55)}
 .card.hint,.cell.hint,.col.hint,#refillbtn.hint,.patc.hint,.resb.hint{animation:hintp .9s 2 ease-in-out}@keyframes hintp{50%{transform:translateY(-4px) scale(1.06)}}
@@ -219,7 +220,10 @@ body:has(.modal) #coach :is(.twin,.tchip),body:has(#sheet) #coach :is(.twin,.tch
 #title{flex-direction:row}#title h1{font-size:36px}#title .still{display:none}#title .menu{gap:6px}#title .menu>.btn{min-height:44px}#title .menu>.btn.pri{min-height:46px}}
 
 /* PC: rival's mat along the top, yours along the bottom, market left, tray and bag right */
+@media (orientation:portrait) and (max-width:999px){.race .dl{top:-13px;right:-3px;height:15px;line-height:15px}.col .dl{top:-10px;height:15px;line-height:15px}}
+#refillbtn .warn{display:block;color:#8a2d10;font-weight:700}#refillbtn.pri .warn{color:inherit}
 @media (min-width:1000px) and (min-height:560px){
+#app.wide .stk i{width:16px;height:18px;font-size:14px;line-height:16px}#app.wide.big .stk i{width:19px;height:22px;line-height:20px}#app.wide .stk i+i{margin-left:-4px}
 #app.wide{max-width:none;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"bar bar" "rival rival" "pyr mid" "me me";gap:10px 28px;padding:0 20px 12px}
 #app.wide #bar{margin:0 -20px;padding:0 16px!important;min-height:60px}
 #status{font-size:22px}#recap,#logbtn.long #recap{font-size:17px}#logbtn.long #status{font-size:20px}

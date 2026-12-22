@@ -1,46 +1,26 @@
-# Campaign design: The Crown of Crown City
+# Journey design: Road to the Crown
 
-Data: `campaign.json` (game id `crown`; source folder `kot`). **24 chapters in 4 acts, 4 bosses, 17 twists** (v2, 19 Dec).
-The first 10 chapters (ids `c1`..`c10`) are kept with their ids, so old saves still count; 14 new ones sit between them
-(`a1r a1n`, `a2s a2f a2q`, `a3b a3r a3m`) and a 4th act (`a4t a4g a4x a4p a4m a4b`) goes beyond the portal.
+Data: `campaign.json` (game id `crown`). **20 stops in 4 regions, 4 bosses** (v3, 22 Dec: the owner wanted a journey, not a chapter map).
+The map is the shared kit's (`shell/CAMPAIGN.md` 5); the city is drawn in `place.js`; hooks and rules are in `campaign.js`.
+Ids are the save, so they never change. Four stops that added nothing new are in `retired`, and what players won there stays won:
+Rooftop Brawl (hearts goal, again in Tremor Town), Fog Horn (the clock, again), Through the Portal (Stolen Rolls again), The Magmaw Gambit (only a handicap).
+The Fan Club perk moved from Fog Horn to Tremor Town.
 
-## The journey (each chapter: one goal, one twist or handicap, 3 stars, a reward)
-| Act | Chapters (boss last) | AI | What ramps |
-|---|---|---|---|
-| 1 Portal Night | Out of the Portal, Take Downtown, Rooftop Brawl (9 hearts, win with 4+), Market Day, Night Shift (win before round 10), **Baron Magmaw** (+3 energy) | easy, hints | one idea per chapter |
-| 2 Harbor Wars | Evolution Season, Power Surge (+1 energy/round), Harbor Lights (5 monsters, boss in Downtown), Fog Horn (before round 12), Tremor Town (quake every 2nd round), **Glacyx** (never yields while healthy) | normal | events, evolutions, timed goals |
-| 3 Spire of the Crown | Stolen Rolls, Blackout (shop restocks every round), Brass Beetle (boss armour, curses), Riot Squad (leader loses a star), Meteor Night (Downtown hit for 2), **Cortexa** (+2 Brainjack) | hard | stolen rolls, curses, board events |
-| 4 Beyond the Portal | Through the Portal, Glass Jaw (you start at 7 hearts), Tax Season (6+ energy pays 2), Crowd Favourite (rival +1 star/2 rounds), Magmaw Gambit (rivals start with 4 energy), **Clampede, the Portal Engine** (heals 1 each turn) | hard, 3-4 monsters | thinner player head starts |
+## Difficulty (measured: `node campsim.js 20 all normal <level>`, the normal computer plays my seat, with the perks earned by then)
+| Stop | 1 | 2 | 3 | 4 | 5 boss | 6 | 7 | 8 | 9 | 10 boss | 11 | 12 | 13 | 14 | 15 | 16 boss | 17 | 18 | 19 | 20 boss |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Easy, win % | 100 | 95 | 65 | 80 | 85 | 90 | 75 | 85 | 75 | 100 | 95 | 90 | 65 | 65 | 70 | 90 | 95 | 95 | 95 | 90 |
+| Medium | 100 | 95 | 65 | 80 | 85 | 65 | 55 | 50 | 65 | 50 | 30 | 45 | 30 | 15 | 30 | 10 | 35 | 40 | 30 | 30 |
+| Hard | 95 | 93 | 48 | 85 | 85 | 35 | 35 | 25 | 50 | 30 | 40 | 40 | 25 | 30 | 10 | 10 | 40 | 25 | 25 | 15 |
 
-Handicaps live in `setup` (`youHp youEn youVp youCard rivalHp rivalsHp rivalsEn rivalsVp`); the "make it easier" offer
-keeps them and drops the twist and one AI level. Implemented in `campaign.js` (`campSetup`, `campRound`, `campBossTurn`).
+20 games per cell (Hard 1-5: 40), so about 10 to 20 points either way. Easy = gentle rivals to the end. Medium = the stops as written.
+Hard = rivals one level up from region 2 on (they are already the best in 3 and 4) and no head start for anyone.
+Open: region 4 is not harder than region 3 on any level (the perks add up), and Mind of the Portal is the hardest stop. The perks are strength (playbook 3.10
+says never strength); they were kept because the order was to keep the stops' rules. Every head start is said on the stop card.
+Handicaps live in `setup` (`youHp youEn youVp youCard rivalHp rivalsHp rivalsEn rivalsVp`). After two losses the card offers an easier game: one level down, no
+special rule, at most 2 crowns.
 
-## Rewards that matter
-- **Perks** (unlock type `relic`, applied at the start of every later chapter): Portal Spark +2 energy (Act 1 boss),
-  Fan Club +1 star (Fog Horn), Iron Hide +2 hearts (Act 2 boss), Crown Claw a free power card (Act 3 boss).
-- **Monsters** (`portrait` ids `mon-<MONS index>`): Bramblebat (Stolen Rolls), Cortexa (Act 3 boss), Clampede (finale).
-  Once one is unlocked the chapter sheet shows "Play as <monster>" (saved in `ccs-story-mon`).
-- Table skins (Harbor at Night, Golden Spire), card backs (Bulletin, Brass Beetle), boss portraits, titles.
-- The map shows a gold coin on each chapter whose big reward (perk, monster, skin, card back) is still to win;
-  the chapter sheet lists the reward and your active perks; the result screen lists what was just unlocked.
-
-## Difficulty ramp (measured)
-`node campsim.js N all normal`: the player's seat is played by the normal computer, with the perks earned by then.
-Targets: Act 1 80-95% (boss ~80), Act 2 ~55% (boss ~45), Act 3 ~40% (boss ~35), Act 4 ~30% (boss ~25-30).
-| Act | chapter win rates in order (boss last) | act mean |
-|---|---|---|
-| 1 (easy rivals, N=40) | 98 · 93 · 85 · 75 · 93 · **83** | 88% |
-| 2 (normal, N=40-60) | 63 · 53 · 50 · 60 · 55 · **45** | 54% |
-| 3 (hard, N=20-24) | 45 · 35 · 40 · 35 · 50 · **21** | 38% |
-| 4 (hard, 3-4 monsters, N=20-24) | 58 · 29 · 29 · 33 · 42 · **25** | 36% |
-
-Hard-AI samples are small (about ±10 points); Act 4 is harder than Act 3 once you leave its opener
-(29-42% vs 35-50%). A full run takes about 25 minutes on 4 cores (`simp`: one process per chapter).
-
-Note: `shell/gx-campaign.js` `validate()` still caps a 4-act story at 16 chapters, so it reports one problem
-("needs 9-16 ... has 24"); the kit itself renders and plays any number. Raising the cap is a shell change (not done here).
-
-## Older notes (chapters 1-10)
+## Older notes (numbered by the first 10 chapters, ids c1 to c10)
 ## Rivals and bosses
 The game has three computer levels (`easy`, `normal`, `hard`) and no separate personality setting. So each `aiStyle` describes what that level's logic actually does:
 - `mistakes`: easy, which is the normal logic with random errors.

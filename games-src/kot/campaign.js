@@ -78,8 +78,9 @@ const campHooks={markName:'crown',extra:'monster',done:'Crown City is safe.',
   me:()=>{const ch=window.CAMPAIGN.chapters,P=GXC.progress(),c=ch.find(x=>!(P.ch[x.id]&&P.ch[x.id].beaten))||ch[ch.length-1];return campFigOf(campPlayAs(c.setup))},
   mark:on=>`<path d="M3 17.5 1.5 5l6 4.6L12 1.5l4.5 8.1 6-4.6L21 17.5z" fill="${on?'#f2b01e':'#ddd2bb'}" stroke="${on?'#9a6500':'#a99c80'}" stroke-width="1.4" stroke-linejoin="round"/>`,
   startLine:campHead,
-  /* Hard: nobody gets a head start (the rivals' level goes up in the kit) */
-  levelSetup:(d,l)=>{if(l==='hard')['youVp','youEn','rivalHp','rivalsHp'].forEach(k=>delete d.setup[k])},
+  /* the kit moves the rivals one level; two measured changes (CAMPAIGN-DESIGN.md): Easy has gentle rivals to the end, and on Hard region 1, which teaches,
+     keeps its rivals. Hard drops every head start */
+  levelSetup:(d,l)=>{if(l==='easy'||(l==='hard'&&d.act===1))d.opponent.aiLevel='easy';if(l==='hard')['youVp','youEn','rivalHp','rivalsHp'].forEach(k=>delete d.setup[k])},
   showReward:u=>u.type==='relic'||u.type==='table'||u.type==='cardback'||/^mon-/.test(u.id||''),
   beforeStop:d=>window.CCMedia?CCMedia.stopClips(d):null,
   buttons:()=>{const mk=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',f);return b};

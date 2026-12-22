@@ -120,7 +120,7 @@
       setup: function () { return toQ({ pre: ['W2', 'W2', 'W2', 'O1'], bag: ['O1'], auto: [{ t: 'stop' }] }, 'shop'); },
       success: function () { var b = L.bought || []; return b.length >= 2 && b[0][0] !== b[1][0]; },
       fail: function () { var b = L.bought; return b && !(b.length >= 2 && b[0][0] !== b[1][0]) ? 'You left coins unspent: they are lost. Two chips of different colours fit in your purse.' : false; },
-      hints: ['You have 8 coins. How many chips can you buy?', { say: 'Tap two stalls of different colours, then confirm.', target: function () { return $('#rs .stalls .tok:not([disabled])'); } }],
+      hints: ['You have 8 coins. How many chips can you buy?', { say: 'Tap a chip, then Buy. Two colours, then confirm.', target: function () { return $('#rs .sbuy') || $('#rs .stalls .tok:not(.no)'); } }],
       debrief: 'Two chips, two colours. They go into your bag for tomorrow.' },
     { id: 'game', title: 'A short real game', par: 14, moves: plays,
       rule: 'Two days: day 1 as usual, day 2 is the last day: secret Draw or Stop, no shop. Most points wins.',

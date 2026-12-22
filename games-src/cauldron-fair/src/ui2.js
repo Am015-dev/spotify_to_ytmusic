@@ -102,6 +102,8 @@ function renderStage() {
   const f = focusSeat(), p = G.players[f], cp = $('#cpot'); if (!cp) return;
   const sig = JSON.stringify([f, p.pot.map(c => c.i + ':' + c.pos), p.droplet, p.rat, p.boom, G.phase === 'brew' ? 1 : 0]);
   if (UI.potSig !== sig) { UI.potSig = sig; cp.innerHTML = KIT.potSVG(potOpts(p, false)); cp.setAttribute('aria-label', (f === viewSeat() ? 'Your' : p.name + '\'s') + ' cauldron: ' + p.pot.length + ' chips'); }
+  const bd = $('#bd'), v = viewSeat(), other = v >= 0 && f !== v && !hotSeat();
+  if (bd) { let t = $('#potowner'); if (!t) { t = h('div#potowner'); bd.appendChild(t); } t.hidden = !other; t.textContent = other ? p.name + '\u2019s pot' : ''; bd.classList.toggle('rivalpot', other); }
   const bi = $('#bagi'); if (bi) bi.innerHTML = ico('bag', 34) + '<b style="color:#f8eed8;font-size:15px;text-shadow:0 1px 2px #000">' + bagN(p) + '</b>';
   const cb = $('#cbad'); if (cb) { cb.hidden = !p.boom; cb.className = 'cbad' + (p.prot ? ' prot' : ''); cb.textContent = p.prot ? 'Exploded, but safe!' : 'Exploded!'; }
   if (typeof pxDirty === 'function') pxDirty();

@@ -1,6 +1,5 @@
-// ===================== part 9: help (gx-help kit): coach bubbles the first time, the lightbulb on demand =====================
-// Bubbles: once per phase, short, pointing at the board or the tiles. The bulb: the game's own advisor (startAdvice / recMove / aiMove, the same ones the
-// computer's "best advice" uses) with a short why, plus rules cards. No hint buttons, no advice cards of their own.
+// ===================== part 9: help (gx-help kit): coach bubbles the first time, when it matters =====================
+// Bubbles: once per phase, short, pointing at the board. The Hint button is ui7.js (hintText): it explains a danger and never picks a tile.
 const HLP={quiet:false};
 // ---------------------------------------------------------------- pictures for the rules cards (inline SVG in the game's colours)
 const HP={
@@ -43,30 +42,6 @@ const HLP_STEPS={
  bonus:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Sunken crews\' tiles',text:'Swap one of your tiles for a sunken crew\'s tile, or keep your hand.',pic:()=>HP.swap()},
  gate:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Rift Gate landing',text:'Tap an option below to choose where the Rift Gate puts you.',pic:()=>HP.gate()}
 };
-// ---------------------------------------------------------------- the rules cards (<= 20 words each, a picture each)
-const HLP_RULES=[
- {title:'The goal',text:'Steer your junk with current tiles and stay afloat. The last junk afloat wins.',pic:()=>hpics([['junk','Stay afloat'],'>',['crown','Last one wins']])},
- {title:'One turn',text:'Dice may wake leviathans, you lay a tile, your junk sails the new line, then you draw.',pic:()=>hpics([['dice','Dice'],'>',['tile','Lay'],'>',['line','Sail']])},
- {phase:'start',title:'Last junk afloat wins',text:'Every junk starts on a gold mark. Stay afloat longer than every rival.',pic:()=>hpics([['junk','Stay afloat'],'>',['crown','Winner']])},
- {phase:'start',title:'Choose a start mark',text:'Tap a gold mark on the board\'s edge. Your junk will sail inward from it.',pic:()=>hpics([['mark','Start mark'],'>',['junk','Your junk']])},
- {phase:'start',title:'Corners are cramped',text:'A middle mark leaves room to turn. Near a corner you may run out of sea.',pic:()=>hpics([['edge','Edge = sunk'],['mark','Middle = room']])},
- {phase:'lay',title:'Lay and turn a tile',text:'Tap a tile, turn it with the arrows or a swipe, then tap Place. It joins your junk\'s line.',pic:()=>hpics([['tile','Pick'],'>',['rot','Turn'],'>',['tap','Place']])},
- {phase:'lay',title:'Your junk sails',text:'After you place, your junk sails along every connected current until the line ends. Rivals sail the same way.',pic:()=>hpics([['junk','Your junk'],'>',['line','Follows the line']])},
- {phase:'lay',title:'Edges and crashes sink',text:'Sail off the board, into a leviathan, or onto another junk\'s wake, and you sink. Check the red cross.',pic:()=>hpics([['edge','Edge'],['lev','Leviathan'],['crash','Crash']])},
- {phase:'lay',title:'Leviathans and waves',text:'Dice wake leviathans each turn; one that reaches you sinks you. A rogue wave capsizes junks that roll low.',pic:()=>hpics([['lev','Leviathan'],['wave','Rogue wave']])},
- {phase:'nolay',title:'No tile fits',text:'If you cannot lay a tile, you may pass. A Rift Gate or Deck Cannon can still help.',pic:()=>hpics([['tile','No tile'],'>',['pass','Pass']])},
- {phase:'nolay',title:'Rift Gate',text:'A Rift Gate throws a junk to a rolled square. Use it to escape danger.',pic:()=>hpics([['gate','Rift Gate']])},
- {phase:'nolay',title:'Deck Cannon',text:'Fire a Deck Cannon at a leviathan next to your junk. It is removed from the board.',pic:()=>hpics([['cannon','Fire'],'>',['lev','Gone']])},
- {phase:'doom',title:'Sinking soon',text:'A leviathan is about to reach your junk. You get one chance to react before it happens.',pic:()=>hpics([['lev','Leviathan'],'>',['junk','Your junk']])},
- {phase:'doom',title:'Rescue options',text:'Fire a Deck Cannon, jump through a Rift Gate, or move to a safer square. Tap one.',pic:()=>hpics([['cannon','Cannon'],['gate','Gate']])},
- {phase:'doom',title:'Or accept',text:'If nothing helps, tap Accept. Your junk sinks, but a rival must still outlast the others.',pic:()=>hpics([['crash','Accept'],'>',['crown','Others race on']])},
- {phase:'cannon',title:'A Deck Cannon',text:'Hold up to two. Fire one at a leviathan next to your junk, even on a rival\'s turn.',pic:()=>hpics([['cannon','Fire'],'>',['lev','Gone']])},
- {phase:'cannon',title:'Keep or discard',text:'Keep it for later, or show it and discard it to draw a different tile.',pic:()=>hpics([['cannon','Keep'],['swap','Redraw']])},
- {phase:'bonus',title:'Elimination bonus',text:'When a junk sinks, its tiles go to a pool. You may swap yours for better ones.',pic:()=>hpics([['crash','Sunk'],'>',['swap','Swap']])},
- {phase:'bonus',title:'Keep your hand',text:'Tap Keep your hand if your tiles are already good. Swapping is optional.',pic:()=>hpics([['tile','Your tiles'],['pass','No swap']])},
- {phase:'gate',title:'Rift Gate',text:'A rift throws a junk to a rolled square, and it lands on a tile you place.',pic:()=>hpics([['gate','Rift'],'>',['junk','New spot']])},
- {phase:'gate',title:'Choose the landing',text:'Pick a landing far from the edges and from leviathans, so your junk has room to sail.',pic:()=>hpics([['edge','Near edge'],['junk','Open sea']])}
-];
 // ---------------------------------------------------------------- phases
 // who may decide on the board right now (a seat), or null when the sea is moving, a card is up, or it is not your turn
 function hlpSeat(){if(!G||!UI.started||G.over||UI.busy)return null;const st=$('#start');if(st&&!st.hidden)return null;if(GX.open)return null;
@@ -79,47 +54,16 @@ function hlpPhaseRaw(){const d=hlpSeat();if(d==null)return null;
   if(G.phase==='play'&&G.step==='act')return UI.canPlace?'lay':'nolay';
   return null}
 const hlpPhase=()=>{try{return hlpPhaseRaw()}catch(e){return null}};
-// ---------------------------------------------------------------- the bulb: one plan per move, used for the finger, the glow and the sentence
-function capW(t,n){const w=String(t||'').replace(/\s+/g,' ').trim().split(' ');return w.length<=n?w.join(' '):''}
-function hlpQWhy(q,o){const h=o&&o.h;
-  return h==='dCannon'?'Fire the cannon: it removes the leviathan.':h==='dGate'?'The Rift Gate throws your junk clear.':h==='dReloc'?'This square is the safest place to move to.':h==='dAccept'?'Nothing saves you here, so accept.':
-   h==='cKeep'?'A cannon can save your junk later.':h==='cDiscard'?'Discard it and draw a different tile.':h==='bSwap'?'Their tile is more useful than yours.':h==='bDone'?'Your tiles are already good. Keep them.':
-   q.kind==='gateSq'?'Far from the edges and from leviathans.':q.kind==='gatePlace'?'The tile that gives your junk the best landing.':q.kind==='gateWake'?'The wake that leaves your junk safest.':'The best choice right now.'}
-function hlpPlan(){const d=hlpSeat();if(d==null)return null;const ph=hlpPhaseRaw();if(!ph)return null;let K;try{K=knowledge(d)}catch(e){return null}
-  if(ph==='start'){const info=startInfo(d),adv=startAdvice(K,d,info);if(!adv)return null;const m=adv.o.m;const corner=(m.x===0||m.x===BW-1)&&(m.y===0||m.y===BW-1);
-    const dm=distMon(K,[m.x,m.y]);const hasL=K.mons.some(q=>q.k==='L');
-    let why=capW((corner?'A corner, but the best left.':'Away from the corners, so you have room to turn.')+(hasL?' Nearest leviathan: '+dm+' away.':''),15)||capW(corner?'A corner, but the best left.':'Away from the corners, so you have room to turn.',15);
-    return {ph,why,key:'start:'+m.x+','+m.y+','+m.e,to:()=>hproj(adv.o.w[0],adv.o.w[1]),from:null}}
-  if(G.q){const q=G.q;let r=null;try{r=aiMove(d,'hard')}catch(e){}if(!r||r.a!=='q'||!q.opts[r.i])return null;const i=r.i;
-    const why=capW(hlpQWhy(q,q.opts[i]),15);if(!why)return null;
-    return {ph,why,key:'q:'+q.kind+':'+i,to:()=>{unfold(document.querySelector('#pc [data-a=q][data-i="'+i+'"]'));return hqv('[data-a=q][data-i="'+i+'"]')()},from:null}}
-  const m=recMove(d);if(!m)return null;
-  if(m.a==='place'){const A=analyse(K,d,m);
-    const why=capW(A.st==='ok'?'Safest tile: sails '+A.n+' current'+(A.n>1?'s':'')+', stops at column '+(A.end[0]+1)+', row '+(A.end[1]+1)+'.':A.st==='gate'?'It leads into the Rift Gate.':'Every tile is risky; this one is the least bad.',15);if(!why)return null;
-    const apply=()=>{const s=UI.sel;if(!s||s.t!==m.t||s.r!==m.r||s.s!==m.s){UI.sel={t:m.t,r:m.r,s:m.s};HLP.quiet=true;try{render()}finally{HLP.quiet=false}}};
-    return {ph,why,key:'place:'+m.t+':'+m.r+':'+m.s,apply,from:hq('#ppop .ph-t[data-t="'+m.t+'"]','#ps .pt[data-t="'+m.t+'"]','#pin .hc[data-t="'+m.t+'"]'),to:hq('#ppop [data-a=place]','#ps [data-a=place]','#pin [data-a=place]')}}
-  const pick=()=>{if(UI.sel&&UI.sel.t!==m.t){UI.sel={t:m.t,r:0,s:m.s};HLP.quiet=true;try{render()}finally{HLP.quiet=false}}};
-  if(m.a==='cannon')return {ph,apply:pick,why:'It removes a leviathan that is next to you.',key:'cannon:'+m.m,from:null,to:hq('[data-a=cannon][data-m="'+m.m+'"][data-s="'+m.s+'"]')};
-  if(m.a==='gate')return {ph,apply:pick,why:'It moves you away from danger.',key:'gate:'+m.t,from:null,to:hq('[data-a=gate][data-t="'+m.t+'"][data-s="'+m.s+'"]','[data-a=gate][data-t="'+m.t+'"]')};
-  if(m.a==='pass')return {ph,why:'You have nothing to play.',key:'pass',from:null,to:hq('[data-a=pass]')};
-  return null}
-function hlpSuggest(){let p=null;try{p=hlpPlan()}catch(e){console.error(e)}if(!p)return null;
-  if(p.apply)p.apply();
-  const to=p.to();if(!to)return null;
-  return {why:p.why,key:p.key,target:p.to,from:p.from&&p.from()?p.from:null}}
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
-  GXH.init({game:'tidewake',defaultOn:true,tapFirst:true,beside:true,steps:HLP_STEPS,rules:HLP_RULES,avoid:'.opip,.oring,.ostop,#ps button.pt,#ps .pb:not(.zoom),#ppop .pb,#ppop .ph-t,#pc .btn,#pin .hc,#pin .btn,#dockbody .btn'});
-  GXH.bulb({el:'#bulbbtn',suggest:hlpSuggest,rulesFor:hlpPhase});
+  GXH.init({game:'tidewake',defaultOn:true,tapFirst:true,beside:true,steps:HLP_STEPS,avoid:'.opip,.oring,.ostop,#ps button.pt,#ps .pb:not(.zoom),#ppop .pb,#ppop .ph-t,#pc .btn,#pin .hc,#pin .btn,#dockbody .btn'});
   {const rl=()=>{try{GXH.relayout()}catch(_){}};addEventListener('resize',()=>{[120,250,450,700].forEach(t=>setTimeout(rl,t))});addEventListener('orientationchange',()=>{[120,250,450,700].forEach(t=>setTimeout(rl,t))})}   // pips re-flow after the bubble: place the bubble again once the board settles
 }
-function hlpAfter(){hlpInit();if(typeof GXH==='undefined'||HLP.quiet||UI.tut||!GXH.enabled()||document.querySelector('.gxt-end,.gxt-bub')||(typeof GXT!=='undefined'&&GXT.running&&GXT.running())||(typeof tutOn==='function'&&tutOn()))return;
+function hlpAfter(){hlpInit();if(typeof GXH==='undefined'||UI.fg||HLP.quiet||UI.tut||!GXH.enabled()||document.querySelector('.gxt-end,.gxt-bub')||(typeof GXT!=='undefined'&&GXT.running&&GXT.running())||(typeof tutOn==='function'&&tutOn()))return;
   // the first tips (pick a start, lay a tile) are told in the tray, never in a bubble over the chart
   const p=hlpPhase();GXH.phase(p==='start'||p==='lay'?null:p)}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{hlpAfter()}catch(e){console.error(e)}return r};
  const _pa=phAfter;phAfter=function(){const r=_pa.apply(this,arguments);try{hlpAfter()}catch(e){console.error(e)}return r}}
 hlpInit();
 
-// the advised answer can lie folded away under "Other free marks": open the fold, so the finger points at something you can see
-function unfold(e){const d=e&&e.closest('details:not([open])');if(d){d.open=true;e.scrollIntoView({block:'nearest'})}}
