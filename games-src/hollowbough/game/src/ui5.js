@@ -72,7 +72,7 @@ function takeDevice() { const c = UI.cards.shift(); UI.holder = c && c.seat != n
 function schedule() {
   clearTimeout(UI.tm); clearTimeout(UI.tr); UI.tm = 0;
   if (UI.hold && UI.hold.g !== G) rivalClear();
-  if (!G || !UI.started || UI.hold || (UI.cards.length && !NET.on)) return;
+  if (!G || !UI.started || UI.hold || (window.GXR && GXR.isOpen()) || (UI.cards.length && !NET.on)) return;
   if (G.phase === 'over') { if (!UI.overShown) { UI.overShown = true; queueOver(); const w = G.over; snd(G.grim ? (w.win ? 'fanfare' : 'lose') : 'fanfare', { duck: true }); sndMusic(); } return; }
   const a = HB.actor(G), p = G.players[a], hs = humans();
   if (!p.ai) UI.skipRival = false;

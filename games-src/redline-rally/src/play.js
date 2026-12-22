@@ -11,7 +11,7 @@ function paceK() { return (window.AIDELAY || 1) * (SPEEDS[UI.set.speed] || SPEED
 function sideB(txt, f) { var b = $('#againB'); b.textContent = txt; b.hidden = false; b.onclick = f; }
 function wait(ms) {
   if (noAnim()) return new Promise(function (r) { setTimeout(r, 4); });
-  return new Promise(function (r) { var left = ms, t = performance.now(); (function f() { var n = performance.now(), k = paceK(); left -= (n - t) / k; t = n; if (left <= 0) r(); else setTimeout(f, Math.max(4, Math.min(40, left * k))); })(); });
+  return new Promise(function (r) { var left = ms, t = performance.now(); (function f() { if (window.GXR && GXR.isOpen()) { t = performance.now(); return setTimeout(f, 100); } var n = performance.now(), k = paceK(); left -= (n - t) / k; t = n; if (left <= 0) r(); else setTimeout(f, Math.max(4, Math.min(40, left * k))); })(); });
 }
 document.addEventListener('pointerdown', function (e) { if (UI.busy && !UI.asking && !(e.target.closest && e.target.closest('button,#modal'))) { UI.hurry = true; if (UI.onTap) UI.onTap(); } }, true);
 

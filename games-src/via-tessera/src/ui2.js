@@ -249,6 +249,7 @@ document.addEventListener('pointerdown', function (e) {
 });
 function caption(t) { UI.cap = t; say(t, true); }
 function runAI() {
+  if (window.GXR && GXR.isOpen()) { setTimeout(runAI, 400); return; }
   if (!G || G.phase !== 'play') return;
   var pi = VT.sideToAct(G); if (isHuman(pi)) { render(); return; }
   UI.busy = true; UI.cap = G.pl[pi].name + ' is thinking…'; UI._aiCard = null; $('#banner').classList.remove('on'); render();
