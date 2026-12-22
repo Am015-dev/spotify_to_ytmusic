@@ -304,6 +304,7 @@ p.voice{font-size:16px;font-style:italic;margin:6px 0 10px}
 #title .ttl,#title .sub{background:rgba(16,28,20,.88);border-radius:12px;padding:2px 14px;width:fit-content;margin-left:auto;margin-right:auto}
 #title .gxt-menu{background:#1d3024!important;color:#f6eedb!important;border-color:#f6eedb!important}
 #title .gxt-menu b,#title .gxt-menu span{color:#f6eedb!important}
+#title .gxt-menu.primary{background:#e0a948!important;border-color:#e0a948!important}#title .gxt-menu.primary b,#title .gxt-menu.primary span{color:#2a1d05!important}
 
 .coachb{position:relative;flex:none;display:flex;gap:10px;align-items:center;background:#fbf3df;color:#2a2418;border:2px solid #4f7a45;border-radius:14px;padding:8px 40px 8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .coachb .saytx{font-size:15px}
@@ -586,10 +587,10 @@ body.q-egg .bc[data-a="bird"][data-legal]::after{content:"+1 egg";position:absol
 .rvsum>b{font-size:17px}
 .rvsum ul{margin:4px 0 4px 18px;padding:0;font-size:15px;line-height:1.35}
 .rvsum .rvpts{margin:2px 0 8px;font-weight:700;font-size:14px}
-.rvsum .rvb{display:flex;gap:8px;justify-content:flex-end}.rvsum .rvb .btn{min-height:44px}
 /* the panel's hide button sits top-right: the lines that can reach the panel top keep clear of it, so nothing overlaps on a phone */
 @media (max-width:999px) and (orientation:portrait){.gx-app:not(.gx-dock-min) #dockbody>#prompt,body:not(.idle4) .gx-app:not(.gx-dock-min) #dockbody>#acts,.gx-app:not(.gx-dock-min) #dockbody>#foodrow,.gx-app:not(.gx-dock-min) #dockbody>#rate,.gx-app:not(.gx-dock-min) #dockbody>#trk{margin-right:52px}
 .gx-app:not(.gx-dock-min) #dockbody>#whatbtn:not([hidden]){align-self:flex-start;margin-right:52px}}
+#result .tmenu{position:sticky;bottom:0;z-index:3;flex-direction:row;gap:8px;width:min(560px,100%);padding:10px 0 6px;background:linear-gradient(to top,#16231b 78%,rgba(22,35,27,0))}#result .tmenu .btn{flex:1 1 auto;width:auto;min-height:52px;font-size:18px}   /* the way on is always in sight */
 #result .stand{box-sizing:border-box;max-width:calc(100% - 24px);margin-left:auto;margin-right:auto}
 #result h2{font-size:clamp(28px,7vw,44px);line-height:1.1;margin:8px 12px 4px}
 #result .hero{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}
@@ -647,21 +648,11 @@ body.tutlite .coachb .saytx .tres:empty{display:none}
 .fbc b{color:#2a2418}
 .gx-dock-head .gx-ibtn{min-width:44px;min-height:44px}
 .lsn{position:fixed;z-index:9000;background:#fffaf0;color:#2a2418;border:2px solid #e3b75a;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 16px);font-size:15px;line-height:1.35}
-.lsn-h{display:flex;align-items:center;gap:4px;padding:0 4px 0 12px;background:#1f3324;color:#f6eedb;border-radius:12px 12px 0 0;cursor:move;touch-action:none;min-height:44px}
-.lsn-n{flex:1;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lsn-h .lsn-b{appearance:none;border:0;background:transparent;color:#f6eedb;min-width:44px;min-height:44px;font-size:20px;cursor:pointer;border-radius:8px}
 .lsn-body{padding:8px 12px 10px}
-.lsn.min .lsn-body{display:none}
-.lsn.min .lsn-h{border-radius:12px}
 .lsn-t{display:block;font-size:17px;margin-bottom:2px}
-.lsn-s,.lsn-w,.lsn-i{margin:2px 0}
-.lsn-w{color:#5a4a2a;font-size:14px}
-.lsn-i{background:#fff1c9;border-radius:8px;padding:4px 8px;font-weight:600}
+.lsn-s{margin:2px 0}
 .lsn-f{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .lsn-f .btn{min-height:44px;min-width:88px}
-.lsn-list{max-height:34vh;overflow:auto;margin:6px 0;padding-left:0;list-style:none}
-.lsn-li{appearance:none;border:0;background:none;text-align:left;width:100%;min-height:36px;font:inherit;color:inherit;cursor:pointer;border-radius:6px;padding:2px 6px}
-.lsn-li.cur{background:#fff1c9;font-weight:700}
 .lsnring{position:fixed;z-index:8990;pointer-events:none;border:3px solid #ffd76a;border-radius:12px;animation:lsnp 1.6s ease-in-out infinite}
 @keyframes lsnp{0%,100%{box-shadow:0 0 0 0 rgba(255,215,106,.55)}50%{box-shadow:0 0 0 8px rgba(255,215,106,0)}}
 @media (prefers-reduced-motion:reduce){.lsnring{animation:none}}
@@ -768,13 +759,6 @@ html body #trk .tr-g,html body #trk .tr-g *,html body #trk .gk{font-size:13px}}
 :root{--gx-sheet-h:calc(57dvh - 132px)}
 html body #hand{padding-top:4px;padding-bottom:2px}
 html body #hand .bc.big:not(.sel){flex-basis:46%}}
-/* phone lesson card: compact, so it can sit right above the sheet */
-@media (max-width:999px) and (orientation:portrait){
-.lsn-h,.lsn-h .lsn-b{min-height:44px}
-.lsn-body{padding:4px 10px 6px}
-.lsn-body .lsn-w{display:none}
-.lsn-f{margin-top:2px}
-.lsn-f .btn{min-height:40px}}
 /* ===== Design pass 2 (Dec 2026): a printed mat on a table. One token family, one type scale (14 / 16 / 20), one layout that never jumps.
    Inks: cream paper on dark table; row colours are dark enough for white text. ===== */
 :root{--rowF:#2f5a34;--rowG:#75590f;--rowW:#22586a;--gold:#f2c35b}
@@ -878,8 +862,13 @@ html body .a4[aria-disabled="true"]{background:#e6dcc3;border-color:#b9a573;box-
 .turnban{padding:14px 20px;border-radius:12px}.turnban b{font-size:22px}.turnban span{font-size:16px;font-weight:600}
 .reveal .bc.big{width:min(86vw,360px)!important;height:auto;min-height:190px}
 .reveal .bc.big .bk-pic{flex:0 0 40%!important}
-.rvsum.indock{top:auto!important;bottom:6px;transform:none;animation:none;display:flex;flex-direction:column;border:0;box-shadow:none;background:#fffaf0;box-sizing:border-box;padding:10px 12px}
-.rvsum ul{list-style:none;margin:4px 0;font-size:16px;line-height:1.3}.rvsum .rvpts{font-size:16px;margin:4px 0}.rvsum .rvb{margin-top:auto}
+.rvsum.indock[style*='--rvt']{bottom:auto!important;min-height:200px}   /* laptop: where the instruction line was, not in the far corner */
+.rvsum.indock{top:var(--rvt,auto)!important;bottom:6px;transform:none;animation:none;display:flex;flex-direction:column;border:0;box-shadow:none;background:#fffaf0;box-sizing:border-box;padding:10px 12px}
+.rvsum ul{list-style:none;margin:4px 0;font-size:16px;line-height:1.3}.rvsum .rvpts{font-size:16px;margin:4px 0}.rvsum .rvgo{margin:auto 0 0;padding-top:4px;font-size:14px;font-weight:700;text-align:right}
+/* the lesson is the panel's instruction line: what to tap, why, and a way out */
+html body.lsnon:not(.confirming) #dockbody>#prompt{display:flex;align-items:center;gap:8px}
+.lsnp{flex:1 1 0;min-width:0;font-weight:500;line-height:1.25}.lsnp small{display:block;font-size:14px;color:#5a4a2a}.lsnp b{font-weight:800}
+html body #prompt .lsnskip{flex:none;min-height:44px;margin:0;padding:0 10px;font-size:14px}
 @media (max-width:999px){#feeder{padding:5px 6px 8px!important}#feeder .die{height:52px!important;max-height:none!important}
 .goalln{appearance:none;display:flex;flex-direction:column;justify-content:center;margin-left:auto;min-height:44px;min-width:0;border:0;background:none;color:#fff6e0;font:inherit;text-align:right;padding:0;line-height:1.2;cursor:pointer}
 .goalln b,.goalln span{font-size:14px}.goalln b{font-weight:700;color:var(--gold)}

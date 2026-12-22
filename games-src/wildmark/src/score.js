@@ -131,7 +131,14 @@ var VD_MS = 3200;   // how long the verdict toast stays before it fades
 // the rival's caption joins the verdict strip (one message box at a time, no toast); cleared when you pick
 function rivalNote(t) { UI.rivalMsg = t; if (typeof toast === 'function') toast(t, 2200); }
 // ---- map previews: the ghost tile (tap a spot) or the spot / animal target under the mouse
-function pvSpotBest(env, c) { var b = -99; WM.rots(G.hold.tile).forEach(function (r) { b = Math.max(b, pvTile(env, G.hold.tile, c, r).d); }); return b; }
+// matching edges the held tile would join at c, turned rot
+function edgeFit(env, c, tile, rot) { var cell = { t: tile.t, rot: rot }, v = 0; WM.nb(c).forEach(function (n, d) { if (env[n] && WM.edgeT(env[n], (d + 3) % 6) === WM.edgeT(cell, d)) v++; }); return v; }
+// the way to turn the held tile at c: all = {rot, d} per rotation; d = the highest, rot = the way that has it (most matching edges on a tie)
+function pvSpot(env, c) {
+  var tile = G.hold.tile, all = WM.rots(tile).map(function (r) { return { rot: r, d: pvTile(env, tile, c, r).d }; }), best = null;
+  all.forEach(function (x) { if (!best || x.d > best.d || (x.d === best.d && edgeFit(env, c, tile, x.rot) > edgeFit(env, c, tile, best.rot))) best = x; });
+  return { d: best.d, rot: best.rot, all: all };
+}
 function pvNow() {
   var env = G.seats[G.cur].env;
   if (G.stage === 'tile' && UI.ghost) { var g = pvTile(env, G.hold.tile, UI.ghost.c, UI.ghost.rot); g.lit = g.lit.concat([UI.ghost.c]); g.what = 'Here'; return g; }

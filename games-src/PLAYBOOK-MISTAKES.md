@@ -93,7 +93,13 @@ Hide the text: it must still look like people at a table.
     follow each other inside that move, then it rests until I tap ANYWHERE (small "Tap to go on" at the table edge, not a pop-up).
     A rival turn needs at most 2 taps; longer turns end with a one-line summary. After 3 rounds offer once: "Let the rival play on by itself?"
     Menu > Speed holds the choice. One "Skip to my turn".
+    A stop must earn itself: never for housekeeping (refilling, shuffling), never a "Continue" among MY action buttons (owner, 22 Dec, on
+    Onyx Atelier: "what is the point of continue button?"). ON TRIAL in onyx-atelier: no stop at all. Each rival move plays by itself,
+    rests at least 1.5 s, and everything he changed stays ringed with one summary line until I make my move; a small "Show again" replays
+    it; tapping hurries it. Meadowfold keeps its Continue: he likes how it plays. Others wait for his verdict on Onyx.
 4.6 The camera holds still during a turn. It moves only to show something off screen, once, and stays there until I tap.
+4.6b The page and the board keep their size during a turn. Size may change only with a new screen that my own tap opened. Check:
+    `node scripts/zoom-stable.js http://localhost:8780 <slug>` (22 Dec: 9 of 28 games rescaled by themselves on the laptop).
 4.7 Secondary things (log, rules, scores, settings) are windows that open and close. No dashboard of boxes and tabs instead of a table.
 4.8 No decoration that competes with pieces: no glow on everything, no purple gradients, no dark text on strong colour.
 
