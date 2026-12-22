@@ -97,6 +97,7 @@ function actInfo(G, s) {
   var best = null; Object.keys(out).forEach(function (k) { if (out[k].ok && (!best || out[k].v > out[best].v)) best = k; });
   var hm = s === UI.view && !G.q ? hintMove() : null;   // Best follows the strong player's plan (engines, round goal, bonus card), not this quick estimate
   if (hm && hm.t === 'act' && out[hm.a] && out[hm.a].ok) best = hm.a; else if (hm && hm.t === 'play' && out.play.ok) best = 'play';
+  out.food.s = 'take ' + yf.n; out.eggs.s = lay > 0 ? 'lay ' + lay : 'no room'; out.cards.s = cardsCan ? 'take ' + yd.n : 'none left'; out.play.s = nPl ? nPl + ' ready' : p.hand.length ? 'need food' : 'no birds';   // the two-word phone label
   out.best = best;
   return out;
 }
@@ -118,7 +119,7 @@ function act4HTML() {
   return '<div id="act4" role="group" aria-label="Choose one action">' + ACTDEF.map(function (d) {
     var a = inf[d.k], best = !tp && bestOn() && inf.best === d.k, txt = a.ok ? (hintsOn() ? a.what : a.plain || a.what) : a.why;
     return '<button type="button" class="a4 a4-' + d.k + (best ? ' best' : '') + (tp === d.k ? ' tutpoint' : '') + '" data-a="a4" data-k="' + d.k + '"' + (a.ok ? '' : ' aria-disabled="true"') + ' data-val="' + a.v.toFixed(2) + '">' +
-      '<span class="a4i" aria-hidden="true">' + actIcon(d.k) + '</span><span class="a4t"><b>' + d.t + '</b><span>' + esc(txt) + '</span></span>' +
+      '<span class="a4i" aria-hidden="true">' + actIcon(d.k) + '</span><span class="a4t"><b>' + d.t + '</b><span>' + esc(txt) + '</span><i class="a4s">' + esc(a.s) + '</i></span>' +
       (best ? '<em class="bestb">Best</em>' : '') + '</button>';
   }).join('') + '</div>';
 }
@@ -154,7 +155,7 @@ function handScrollSync() {
 // ---------------- turn tracker + score breakdown (top of the board)
 function trackerHTML() {
   if (!G) return '';
-  var cur = PP.sideToAct(G), me = UI.view, p = G.pl[me], total = G.cubes[Math.min(G.round, G.cubes.length - 1)] || p.cubes;
+  var cur = UI.show != null ? UI.show : PP.sideToAct(G), me = UI.view, p = G.pl[me], total = G.cubes[Math.min(G.round, G.cubes.length - 1)] || p.cubes;
   if (G.phase === 'over') return '<div class="trk"><b>Game over</b></div>';
   var tok = ''; for (var k = 0; k < total; k++) tok += '<i class="cube' + (k < p.cubes ? ' on' : '') + '"></i>';
   var whoT = isHuman(cur) ? (humans().length > 1 ? G.pl[cur].name + "'s turn" : 'Your turn') : G.pl[cur].name + "'s turn";
@@ -172,6 +173,11 @@ function trGoalHTML() {
   cnt.unshift(cnt.splice(me, 1)[0]);
   return '<span class="tr-g" data-a="trgoal"><b>Goal at round end:</b> ' + esc(g.n) + ' · ' + esc(cnt.join(', ')) + '</span>';
 }
+function goalLineHTML() {   // phones: the round and its goal, beside the scores
+  if (UI.mode === 'tutfree' || G.phase === 'over' || !G.goals || !G.goals[G.round]) return '';
+  var gid = G.goals[G.round], me = UI.view, cnt = G.pl.map(function (p, i) { return (i === me ? 'you ' : p.name + ' ') + PP.goalCount(G, i, gid); }); cnt.unshift(cnt.splice(me, 1)[0]);
+  return '<button type="button" class="goalln" data-gx="goalsd"><b>Round ' + (G.round + 1) + ' of ' + G.rounds + ' goal: ' + esc(cnt.join(', ')) + '</b><span>' + esc(PP.GOL[gid].n) + '</span></button>';
+}
 function scoreHTML() {   // F2: real points now, in plain words ("You 32 · Fern 28"); tap a name: you = how it adds up, a rival = their board
   var sc = G.pl.map(function (p, i) { return PP.scoreOf(G, i).total; }), me = UI.view, ord = G.pl.map(function (p, i) { return i; });
   ord.splice(ord.indexOf(me), 1); ord.unshift(me);
@@ -179,7 +185,7 @@ function scoreHTML() {   // F2: real points now, in plain words ("You 32 · Fern
   return '<div class="scb" role="group" aria-label="Score now: ' + esc(ord.map(function (i) { return lbl[i] + ' ' + sc[i]; }).join(', ')) + '">' +
     ord.map(function (i) { return '<button type="button" class="sr2' + (i === me ? ' me' : ' opp') + '" data-a="' + (i === me ? 'mysc' : 'opp') + '" data-s="' + i + '" aria-label="' + esc(lbl[i] + ' ' + sc[i] + ' points now' + (i === me ? ', tap for how it adds up' : ', tap to see their board')) + '">' +
       '<span>' + esc(lbl[i]) + '</span><b>' + sc[i] + '</b>' + (i === me ? '' : '<small>board</small>') + '</button>'; }).join('') +
-    '<span class="scnow" title="Round and actions left">' + (G.phase === 'over' ? 'Game over' : UI.mode === 'tutfree' ? '' : 'Round ' + (G.round + 1) + '/' + G.rounds + ' · ' + G.pl[me].cubes + (G.pl[me].cubes === 1 ? ' action' : ' actions') + ' left') + '</span></div>';
+    '<span class="scnow" title="Round and actions left">' + (G.phase === 'over' ? 'Game over' : UI.mode === 'tutfree' ? '' : 'Round ' + (G.round + 1) + '/' + G.rounds + ' · ' + G.pl[me].cubes + (G.pl[me].cubes === 1 ? ' action' : ' actions') + ' left') + '</span>' + goalLineHTML() + '</div>';
 }
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-a="mysc"]'); if (!t || !G) return;

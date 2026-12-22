@@ -14,7 +14,7 @@ const D=k=>DEF[k];
 const cd=id=>DEF[G.C[id]];
 const cname=id=>cd(id).n;
 const tagged=(id,t)=>(cd(id).tags||[]).includes(t);
-function lg(s,t){G.ln=(G.ln||0)+1;G.log.unshift({s,t,n:G.ln});if(G.log.length>R.CAP)G.log.length=R.CAP}
+function lg(s,t){G.ln=(G.ln||0)+1;G.log.unshift({s,t,n:G.ln});if(G.log.length>R.CAP)G.log.length=R.CAP;storyLog(s,t)}
 function fx(t,x){UI.fx.push({t,x,at:Date.now()+Math.random()});if(UI.fx.length>30)UI.fx.shift()}
 function drawOne(deck){const k=deck==='door'?'door':'tr',dk=deck==='door'?'dd':'td';if(!G[k].length){if(!G[dk].length)return null;G[k]=shuffle(G[dk]);G[dk]=[];lg(-1,`The ${deck==='door'?'door':'treasure'} discards are shuffled into a new deck.`)}return G[k].pop()}
 function discard(id){if(id==null)return;const c=cd(id);(c.d==='door'?G.dd:G.td).push(id)}
@@ -388,7 +388,8 @@ function qMoves(q){const mv=[];const p=P(q.who);
   return mv}
 const mvKey=m=>[m.act,m.card,m.tgt,m.opt].map(x=>x===undefined?'':x).join('|');
 // ---- performing a move ----
-function performMove(m,seat){if(!G)return{success:false,error:'no game'};if(G.winner)return{success:false,error:'the game is over'};
+function performMove(m,seat){return storyRec(()=>doMove(m,seat),seat)}
+function doMove(m,seat){if(!G)return{success:false,error:'no game'};if(G.winner)return{success:false,error:'the game is over'};
   if(seat===undefined)seat=sideToAct();const n=norm(m);
   if(n.act==='sell'&&n.cards){const p=P(seat);const ok=validMoves(seat).some(x=>x.act==='sell');const own=new Set(sellable(p));if(!ok||!n.cards.length||!n.cards.every(id=>own.has(id))||new Set(n.cards).size!==n.cards.length)return{success:false,error:'you can’t sell those now'};
     if(sellValue(p,n.cards)<R.SELL)return{success:false,error:`sell at least ${R.SELL} gold at once (these make ${sellValue(p,n.cards)})`};doSell(p,n.cards);return{success:true}}

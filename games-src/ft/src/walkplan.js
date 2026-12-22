@@ -38,7 +38,7 @@ function f3Plan(o,opts){const steps=o.steps||f3Try(o,false)||f3Try(o,true);if(!s
   F3.opts=opts&&opts.length>1?opts:null;F3.plan={key:f3Key(),e:o.e,c:o.c,n:o.n,steps,path:steps.map(m=>m.tile),o};render()}
 function f3Live(){return F3.plan&&F3.plan.key===f3Key()&&f3Mine()?F3.plan:null}
 function f3Go(){const pl=f3Live();if(!pl||F3.playing)return;F3.plan=null;F3.playing=true;F3.t0=Date.now();const q=pl.steps.slice();
-  const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}try{go(m)}catch(e){F3.playing=false;console.error(e);return}F3.t0=Date.now();setTimeout(tick,ANIM?150:0)};tick()}
+  const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}try{go(m)}catch(e){F3.playing=false;console.error(e);return}F3.t0=Date.now();setTimeout(tick,ANIM?600/spd():0)};tick()}
 // draw: numbered drops on the planned path, a soft ring on every tile where the walk can end
 function f3Route(s,path,e){const els=[s].concat(path).map(tileEl);path.forEach((t,k)=>{const el=els[k+1];if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});
   if(els[0])els[0].classList.add('f3start');const le=tileEl(e);if(le)le.classList.add('f3last');
@@ -56,10 +56,10 @@ function f3Warn(){if(!G||G.over||G.tut||G.coach||online())return;const t=documen
   const low=G.pl.reduce((a,p)=>p.camels<a.camels?p:a,G.pl[0]);const k=G.endTrig?'last':low.camels<=3?'soon':'';
   if(r){r.textContent=k==='last'?'⏳ Last round':k==='soon'?'Round '+G.round+' · ends soon':'Round '+G.round;r.classList.toggle('f3end-tag',!!k)}
   if(k&&F3.warned!==k+G.seed){F3.warned=k+G.seed;const who=seatName(low)==='You'?'You have':plName(low.nm)+' has';
-    const msg=k==='last'?'Last round! The game ends after this round.':who+' '+low.camels+' camel'+(low.camels===1?'':'s')+' left. The round with the last camel is the final one.';
-    const hs=G.pl.find(p=>p.human);try{if(hs)plPop(hs.i,1,msg)}catch(e){}}}
+    const msg=k==='last'?'Last round: the game ends after it':who+' '+low.camels+' camel'+(low.camels===1?'':'s')+' left: the end is near';
+    if(me())setTimeout(()=>toast(msg),0)}}
 function f3Sold(){if(!G||!G.log||!G.log.length)return;const e=G.log[0];if(!e||e.i===F3.soldN)return;if(/ sells? \d+ different goods for (\d+) coins/.test(e.t)){F3.soldN=e.i;const v=+RegExp.$1;const hp=me();
-    if(hp&&G.cur===hp.i)try{plPop(hp.i,1,'Sold for '+v+' coins. Same points: each coin is 1 point at the end.')}catch(x){}}}
+    if(hp&&G.cur===hp.i)setTimeout(()=>toast('Each coin is 1 point at the end'),0)}}
 // the djinn drawer closes at every new turn
 function f3Turn(){if(G&&F3.turn!==G.turn){F3.turn=G.turn;UI.pwOpen=false;F3.plan=null;F3.opts=null}}
 // Shadows with hints on: a star on the best target
