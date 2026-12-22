@@ -1,0 +1,24 @@
+{
+ "box": "x1",
+ "ratio": "5:7",
+ "flow_aspect": "3:4",
+ "style": "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos.",
+ "wired": true,
+ "cards": [
+  [
+   "exp-x1-card-salmon",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A row of three salmon leaping up a rocky river while a hawk perches on one bank and a fox watches from the other. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x1-card-hawk",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. One hawk with spread wings soaring high over open empty meadow and sky. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x1-card-fox",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. One red fox sitting in the middle of a clearing with pairs and trios of birds and fish gathered around it. Full-bleed scene, one strong subject in the middle, readable small."
+  ]
+ ],
+ "skipped": [
+  "bear and elk variants of this pack: not public, not built"
+ ]
+}

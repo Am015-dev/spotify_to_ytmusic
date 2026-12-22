@@ -5,7 +5,7 @@
 (function (g) {
 'use strict';
 const HB = g.HB || (typeof require === 'function' ? require('./engine.js') : null);
-const D = HB.DATA, X = HB._, NC = HB.NCARDS, RES = HB.RES;
+const D = HB.DATA, X = HB._, NC = HB.NALL, RES = HB.RES;
 const key = HB.cardKey, cn = HB.cardName, def = HB.cardOf;
 const nowMs = () => (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
 
@@ -33,7 +33,8 @@ function world(G, seat, rng) {
   W.players.forEach(p => { p.hand.forEach(mark); p.city.forEach(e => { mark(e.id); e.pris.forEach(mark); }); });
   W.discard.forEach(mark); W.meadow.forEach(mark); W.limbo.forEach(mark); W.sev.forEach(e => e.tuck.forEach(mark));
   if (W.grim) W.grim.city.forEach(mark);
-  const un = []; for (let i = 0; i < NC; i++) if (!seen[i]) un.push(i);
+  const un = []; for (let i = 0; i < NC; i++) if (!seen[i] && HB.inPlay(G, i)) un.push(i);
+  if (W.x) for (const b in W.x) if (HB.BOX[b].strip) HB.BOX[b].strip(W, seat);
   shuf(un, rng); let k = 0; const fill = a => a.map(x => x < 0 ? un[k++] : x);
   W.players.forEach((p, i) => { if (i !== seat) p.hand = fill(p.hand); });
   W.limbo = fill(W.limbo); W.sev.forEach(e => { e.tuck = fill(e.tuck); }); W.deck = fill(W.deck);
@@ -49,6 +50,7 @@ const HANDB = 0.25;
 const HANDW = 0.5;
 const RESW = 3;
 let GENTLE = 0;
+let WAYV = null;   // {seat, way}: the plan a journey rival is choosing for (see chooseJourney)
 // the default rival eases off while it leads (GK + GSLOPE x lead, capped at GMAX), never while its score is under GFLOOR for the season
 const GK = 0.09;   // 22 Dec: 0.6 / 0.05 / 0.9 let the hint win 90 % against Normal; now 52 % (240 games), random play 1 %
 const GCARD = 1.5;
@@ -77,9 +79,11 @@ function extraVal(k, e, p, rem) {
     case 'gavel_marten': return 1.5; case 'pulley_lift': return 1.4; case 'thornhold_cells': return 1.4; case 'hostler_hedgehog': return 1.1;
     case 'dewdrop_belfry': return e.tok * 0.6;
     case 'candlewick_shrine': return 1.5 * vis; case 'lantern_rest': return 1.8 * vis; case 'dovecote_depot': return 1.0 * vis; case 'thistle_regent': return 2.5 * vis;
+    case 'reedlamp_pier': return 1.1 * rem; case 'crayfish_cook': return 0.7 * rem; case 'lamplighter_newt': return 0.5 * fut; case 'skiffwrights_shed': return 0.8;
     case 'mossgrave_glade': return 3.0 * vis; case 'spyglass_perch': return 1.8 * vis; case 'quietstone_cloister': return 3.0 * vis; case 'lorewood_college': return 1.5 * vis;
   }
-  return 0;
+  const bv = HB.BOXV && HB.BOXV[k];   // cards of the add-on boxes say their own worth
+  return bv ? bv(rem, fut, vis, e, p) : 0;
 }
 const pe = { pair: null, tok: 0, stock: null };
 function projBonus(k, p) {
@@ -92,6 +96,7 @@ function projBonus(k, p) {
     case 'elderheart_oak': return cc(c => c.color === 'purple') + 2;
     case 'bramble_sovereign': return 3;
     case 'master_lathwright': return Math.min(6, p.res.resin + p.res.pebble) + 1;
+    case 'regatta_stand': return 1.5;
     case 'goodwife_vole': return p.city.some(e => key(e.id) === 'goodman_vole' && e.pair == null) ? 3 : 1.2;
   }
   return 0;
@@ -111,9 +116,11 @@ function pubVal(W, i) { // cheap public value of an opponent seat
 }
 function V(W, seat, noOpp) {
   const p = W.players[seat], s = HB.score(W, seat), rem = remProd(p);
+  const way = WAYV && WAYV.seat === seat ? WAYV.way : '';   // a journey rival's plan, only for its own seat
   // the default rival, while it leads, eases off: it counts built cards a bit more and points a bit less (it still fills its city)
   let v = s.total * (1 - GENTLE) + GENTLE * GCARD * Math.min(p.city.length, 15);
-  for (const e of p.city) v += extraVal(key(e.id), e, p, rem);
+  for (const e of p.city) v += extraVal(key(e.id), e, p, rem) * (way === 'green' && def(e.id).color === 'green' ? 1.4 : 1);
+  if (way === 'purple') v += 1.2 * colorN(p, 'purple');
   // hand
   const need = { twig: 0, resin: 0, pebble: 0, berry: 0 };
   for (const id of p.hand) {
@@ -123,13 +130,15 @@ function V(W, seat, noOpp) {
     const cv = cardVal(W, p, id);
     v += (cv <= 0 ? 0.1 : HANDB + HANDW * aff * cv) * SEASONF[p.season];
   }
-  for (const r of RES) v += (RV[r] * Math.min(p.res[r], need[r] + 2) + 0.03 * Math.max(0, p.res[r] - need[r] - 2)) * SEASONF[p.season] / 0.7 * RESW;
+  const rk = way === 'shiny' ? 1.12 : 1;
+  for (const r of RES) v += rk * (RV[r] * Math.min(p.res[r], need[r] + 2) + 0.03 * Math.max(0, p.res[r] - need[r] - 2)) * SEASONF[p.season] / 0.7 * RESW;
   v += 0.3 * (p.workers - p.dep.length);
   // a built card keeps paying (events, combos, the 15-card race); a full hand is worth less than a growing city
   v += CITYB[p.season] * Math.min(p.city.length, 15);
   // events
-  const grimPer = W.grim ? (W.grim.diff === 1 ? 3 : 6) : 0.8;
-  for (const e of W.bev) if (e.o === -1) { const nd = D.basicEvents[e.k].need; for (const c in nd) { const pr = Math.min(colorN(p, COLORKEY[c]), nd[c]) / nd[c]; v += (1.65 + (W.grim ? 0.5 : 0)) * pr * pr; } }
+  const grimPer = W.grim && !W.grim.calm ? (W.grim.diff === 1 ? 3 : 6) : 0.8;
+  const ek = way === 'goals' ? 1.35 : 1;   // goals: the event terms weigh more
+  for (const e of W.bev) if (e.o === -1) { const nd = D.basicEvents[e.k].need; for (const c in nd) { const pr = Math.min(colorN(p, COLORKEY[c]), nd[c]) / nd[c]; v += ek * (1.65 + (W.grim ? 0.5 : 0)) * pr * pr; } }
   for (const e of W.sev) {
     const sp = D.specialEvents[e.k];
     if (e.o === -1) {
@@ -137,9 +146,10 @@ function V(W, seat, noOpp) {
       if (sp.colors) { tot = 10; for (const c in sp.colors) h += Math.min(colorN(p, COLORKEY[c] || (c === 'prosperity' ? 'purple' : 'tan')), 2); }
       else for (const k of sp.req) { if (p.city.some(x => key(x.id) === k)) h += 1; else if (p.hand.some(id => key(id) === k)) h += 0.5; }
       const fr = h / Math.max(1, tot);
-      v += 0.5 * (EVV[sp.key] + (W.grim ? 0.9 * grimPer : 0)) * fr * fr;
-    } else if (e.o === seat) v += EVX[sp.key] || 0;
+      v += ek * 0.5 * (EVV[sp.key] + (W.grim ? 0.9 * grimPer : 0)) * fr * fr;
+    } else if (e.o === seat) v += ek * (EVX[sp.key] || 0);
   }
+  if (W.x) for (const b in W.x) if (HB.BOX[b].value) v += HB.BOX[b].value(W, seat);
   if (!noOpp) {
     let o = 0, n = 0;
     for (let i = 0; i < W.players.length; i++) if (i !== seat) { o += pubVal(W, i); n++; }
@@ -161,6 +171,7 @@ function quickQ(W, seat) {
   const q = W.q, o = q.opts, p = W.players[seat];
   const argmax = f => { let bi = 0, bv = -1e9; for (let i = 0; i < o.length; i++) { const v = f(o[i], i); if (v > bv) { bv = v; bi = i; } } return bi; };
   const hv = id => 0.35 + 0.33 * cardVal(W, p, id);
+  const bq = HB.BOXQ && HB.BOXQ[q.kind]; if (bq) return argmax(x => bq(W, seat, x));
   switch (q.kind) {
     case 'resource': return argmax(x => x.res ? resGain(W, seat, x.res) : 0);
     case 'waive': return argmax(x => x.res ? RV[x.res] * (p.res[x.res] >= 1 ? 1 : 0.5) : 0);
@@ -273,7 +284,7 @@ function gentleNow(G, seat) {
   return Math.max(0, Math.min(GMAX, GK + GSLOPE * (me - opp)));
 }
 function chooseNormal(G, seat, rng) { GENTLE = gentleNow(G, seat); try { return chooseNormal0(G, seat, rng); } finally { GENTLE = 0; } }
-function chooseNormal0(G, seat, rng) {
+function chooseNormal0(G, seat, rng, noise) {
   const ms = HB.moves(G, seat);
   if (ms.length === 1) return ms[0];
   const W0 = world(G, seat, rng);
@@ -281,7 +292,7 @@ function chooseNormal0(G, seat, rng) {
   if (G.q && wm.length > 16) return ms[quickQ(W0, seat)];
   const ranks = rankMoves(W0, seat, wm);
   if (!G.q) fixPass(ranks, W0, seat);
-  const bi = pickBest(ranks, G, rng, 0.04);
+  const bi = pickBest(ranks, G, rng, noise == null ? 0.04 : noise);
   return ms[bi];
 }
 // hard: for several random re-deals of the hidden cards, look two of my own moves ahead (with the rivals replying greedily
@@ -303,7 +314,7 @@ function lookahead(Wc, seat, rng) {
   let b = -1e9; r2.forEach((x, j) => { if (j !== p2 && x.v > b) b = x.v; });
   return p2 >= 0 && b > -1e9 ? b : Math.max.apply(null, r2.map(x => x.v));
 }
-function chooseHard(G, seat, rng, budget) {
+function chooseHard(G, seat, rng, budget, worlds) {
   const t0 = nowMs();
   const ms = HB.moves(G, seat);
   if (ms.length === 1) return ms[0];
@@ -316,7 +327,7 @@ function chooseHard(G, seat, rng, budget) {
   const K = Math.min(6, order.length), cand = order.slice(0, K).filter(i => !isPass(ranks[i].m));
   if (!cand.length) return ms[order[0]];
   const sum = new Array(ranks.length).fill(0); let nw = 0;
-  for (let w = 0; w < 8; w++) {
+  for (let w = 0; w < (worlds || 8); w++) {
     if (w >= 1 && nowMs() - t0 > budget * 0.6) break;
     let rk = ranks, Wb = W0;
     if (w > 0) { Wb = world(G, seat, rng); rk = rankMoves(Wb, seat, HB.moves(Wb, seat)); if (!G.q) fixPass(rk, Wb, seat); }
@@ -328,12 +339,23 @@ function chooseHard(G, seat, rng, budget) {
   return ms[bi];
 }
 
+// journey rival 'j:<noise>:<way>:<think>': normal play with pickBest noise, never eased off; in a <think> share of its
+// non-question moves it plays Hard (no clock there, so the same position always gives the same move)
+function chooseJourney(G, seat, level, rng) {
+  const [, n, way, th] = level.split(':'), think = +th || 0;
+  const hard = !G.q && think > 0 && rng() < think;
+  WAYV = { seat, way: way || '' };
+  try { return hard ? chooseHard(G, seat, rng, Infinity, 2) : chooseNormal0(G, seat, rng, +n); }
+  finally { WAYV = null; }
+}
 function choose(G, seat, level, opts) {
   level = level || G.players[seat].ai || 'normal';
   const rng = mkRng(seedOf(G, seat));
   if (level === 'easy') return chooseEasy(G, seat, rng);
   if (level === 'hard') return chooseHard(G, seat, rng, (opts && opts.budget) || 220);
-  if (level === 'coach') return chooseNormal0(G, seat, rng);   // the helper's pick for the player: normal strength, never eased off
+  if (level === 'coach') return chooseNormal0(G, seat, rng, HB.AI.hintNoise);   // the helper's pick for the player: a good move, not always the best one
+  if (level === 'newcomer') return chooseNormal0(G, seat, rng, 1.6);   // the sensible beginner: loosely followed suggestions
+  if (level.indexOf('j:') === 0) return chooseJourney(G, seat, level, rng);
   return chooseNormal(G, seat, rng);
 }
 // play the next move for whoever must act (helper for UIs and tests); returns the move or null
@@ -349,6 +371,6 @@ function rank(G, seat) {
   if (wm.length !== ms.length || ms.length > 60) return [];
   return rankMoves(W0, seat, wm).map((r, i) => ({ m: ms[i], v: r.v, W: r.W }));
 }
-HB.AI = { choose, step, rank, world, V, mkRng, seedOf, quickQ, chooseEasy, chooseNormal, chooseHard };
+HB.AI = { hintNoise: 1.2, choose, step, rank, world, V, mkRng, seedOf, quickQ, chooseEasy, chooseNormal, chooseHard };
 if (typeof module === 'object' && module.exports) module.exports = HB.AI;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -45,3 +45,14 @@ The goal is counted on the goal board, a cube goes on the place, points go to th
 ## First game
 A whole real game, from 0 points. It opens with the aim and the six sources of points, each shown on the thing it comes from. After that the coach speaks only when
 a thing matters for the first time, beside that thing, at most 12 words, at most two in a turn, and never blocks a touch. "A plan?" gives one plan for this turn, when I ask.
+
+## The extra boxes on the table
+Switched on where the players are chosen, off in the first game, remembered. Nothing on the table changes its place.
+- New birds, bonus cards and goals lie in the same piles. A wide bird covers 2 spaces of its row. A hunter that may go on top of a bird: touch the card, then the bird.
+- Nectar is a sixth food in my supply. Spent nectar lies as a number by the row where it was used; the points stand on the score pad.
+- The new mats are printed on my own mat, in the same spaces.
+- A power that shows cards (birds or bonus cards) lays them over my hand; everything else is answered on the table: a die, a bird, a card, a row.
+- A new thing is explained once, beside it, when it first lies there.
+- The hummingbirds: the garden of five and its pile lie between the birds for sale and the rival's mat (phone: the page Garden, and large over my cards while I choose). Each of my rows has a place at its left end; my five tracks lie under my food. A rival's hummingbirds are small round pictures at the head of the rows.
+- The pair map lies on the goal board (big screen) or, small, on the Goals page (phone); on the phone it comes up over my cards while I put a token down. The goal lines stand beside it.
+- A full table (6 or 7): I always see the feeder, the birds for sale and the deck of my own group; the rivals stand as faces with their points on the rival's mat.

@@ -1,10 +1,10 @@
 // ===================== Short Fuse: what everybody can see, and what a careful person can work out =====================
 // Pure functions of knowledge(seat) (K): no DOM, no G. Codes: 1..12 blue, 13 yellow, 14 red.
 // Never reads x.v of an uncut slot that is not mine: that value is private to its owner.
-function factCode(v){return v==='Y'?13:v==='R'?14:v}
+function factCode(v){return v==='Y'?13:v==='R'?14:v==='E'?15:v}
 function factStand(K,si){for(const s of K.stands)if(s.i===si)return s;return null}
 // the value everybody can see on a slot: a cut wire, or a number token on an uncut one
-function factKnown(x){if(x.cut)return {v:x.v,s:x.s};const t=x.tok.find(q=>q.t==='n');return t?{v:t.v,s:t.v==='Y'?null:t.v}:null}
+function factKnown(x){if(x.cut)return {v:x.v,s:x.s};const t=x.tok.find(q=>q.t==='n');if(t)return {v:t.v,s:t.v==='Y'?null:t.v};return x.tok.some(q=>q.t==='w')?{v:'E',s:null}:null}
 // nearest known sorted neighbours of slot k (slots with no public sort value, flipped or X wires are not in sort order)
 function factNear(K,si,k){const w=factStand(K,si).slots;
   const ok=j=>{const x=w[j];if(!x||x.flip||x.x)return null;const f=factKnown(x);return f&&f.s!=null?{k:j,v:f.v,s:f.s}:null};
@@ -36,16 +36,19 @@ function factRead(K,si,k){const st=factStand(K,si),x=st.slots[k],nb=factNear(K,s
     if(n>0){vals.push(v);w[v]=n}}
   if(nY>0&&!no.has(13)&&between(K.markers.yel||[],13)){vals.push(13);w[13]=nY}
   if(nR>0&&!no.has(14)&&between(reds,14)){vals.push(14);w[14]=nR}
+  // an end wire is the very first or the very last of a stand
+  if(K.ew&&!no.has(15)&&!ban.size&&!par.length){const at=s=>K.stands.some(q=>q.slots.some((y,j)=>(y.cut||q.mine)&&y.v==='E'&&y.s===s||y.tok.some(t=>t.t==='w')&&!(q.i===si&&j===k)&&(j===0)===(s===0)));
+    const n=(k===0&&!at(0)?1:0)+(k===st.slots.length-1&&!at(13)?1:0);if(n){vals.push(15);w[15]=n}}
   return {vals,l:bnd.l,r:bnd.r,w}}
 // "3", "3 or 4", "3, 4 or 5", "3 to 7" (4 or more in a row), "yellow"; red is left out unless it is all there is
-function factList(vals){const b=vals.filter(c=>c<=12),y=vals.includes(13);
+function factList(vals){const b=vals.filter(c=>c<=12),y=vals.includes(13);if(vals.includes(15)){const r=vals.filter(c=>c!==15);return r.some(c=>c<14)?factList(r)+', or an end wire':'an end wire'}
   if(!b.length&&!y)return vals.includes(14)?'red':'nothing';
   const it=[];let i=0;while(i<b.length){let j=i;while(j+1<b.length&&b[j+1]===b[j]+1)j++;
     if(j-i>=3)it.push(b[i]+' to '+b[j]);else for(let q=i;q<=j;q++)it.push(String(b[q]));i=j+1}
   if(y)it.push('yellow');
   return it.length===1?it[0]:it.length===2?it.join(' or '):it.slice(0,-1).join(', ')+' or '+it[it.length-1]}
 // why a crewmate says v at slot k, only from what everybody can see
-function factWhy(K,si,k,v){const w=factStand(K,si).slots,f=factKnown(w[k]);if(f)return 'its token shows '+(f.v==='Y'?'yellow':f.v);if(v==='Y')return 'a yellow marker fits there';
+function factWhy(K,si,k,v){const w=factStand(K,si).slots,f=factKnown(w[k]);if(f)return 'its token shows '+(f.v==='Y'?'yellow':f.v);if(v==='Y')return 'a yellow marker fits there';if(v==='E')return k===0?'it is the lowest wire':'it is the highest wire';
   const {l,r}=factNear(K,si,k),n=x=>x.v==='Y'?'yellow':x.v==='R'?'red':x.v;
   if(l&&r&&r.s-l.s<=3&&v>=l.s&&v<=r.s)return n(l)===n(r)?`it is between two ${n(l)}s`:`it is between the ${n(l)} and the ${n(r)}`;
   if(l&&l.k===k-1&&v-l.s>=0&&v-l.s<=1)return `it is next to the ${n(l)}`;if(r&&r.k===k+1&&r.s-v>=0&&r.s-v<=1)return `it is next to the ${n(r)}`;

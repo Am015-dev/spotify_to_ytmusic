@@ -3,7 +3,7 @@
 // node tools/arc-sim.js [N=16] [from=6] [to=20] [shard=0] [shards=1] > out.json      (positions in the chapter list, 1-based)
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
-['names.js', 'map.js', 'data.js', 'cards.js', 'engine.js', 'combat.js', 'effects.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'), { filename: f }));
+['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'), { filename: f }));
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'campaign.json'), 'utf8'));
 const BIAS = {
   D: { none: null, relic: { cmove: 3, chide: 2.5 }, walls: { attack: 1.5, lattack: 1.5, sortie: 1.5, amove: 1, lmove: 1, recruit: 1.5 }, rally: { dip: 4, csep: 2, charmove: 1 } },

@@ -2,19 +2,35 @@
 /* c: what the start screen says next to the name; duo is only for two monsters */
 const EXPS=[
  {k:'evo',n:'Secret powers',c:'72 cards',d:'Evolutions: each monster has its own 8 cards. Start with one; whenever you resolve three hearts, pick another. Keep them secret and play them when their text allows.'},
- {k:'cult',n:'Cultists',c:'tokens',d:'Resolve four of a kind to gain a cultist (one per face). Spend one on your turn for a heart, an energy or an extra reroll.'},
+ {k:'cult',n:'Cultists',c:'tokens',d:'Resolve four of a kind to gain a cultist. Spend one at any time for a heart, an energy or an extra reroll.'},
  {k:'tower',n:'The Spire',c:'3 levels',d:'If you are already in the city, resolve four 1s to climb a level of the Tower. Levels 1 and 2 give hearts and energy each turn. Reaching the top wins at once.'},
- {k:'bers',n:'Rampage',c:'1 die',d:'Resolve four claws to go on a rampage and roll the rampage die too. Healing with hearts calms you down.'},
+ {k:'bers',n:'Rampage',c:'1 die',d:'Resolve four claws to go on a rampage and roll the rampage die too. Gaining hearts calms you down.'},
  {k:'wick',n:'Menace gauge',c:'10 tiles',d:'Each three 1s gives 2 menace and each three 2s gives 1 (up to 10). At 3, 6 and 10 take a menace tile.'},
  {k:'cost',n:'Costume Party',c:'12 cards',d:'Everyone starts in a costume with a power. Smash a monster with 3+ claws to buy its costume off its back.'},
  {k:'curse',n:'Curses',c:'24 cards',d:'A curse changes the rules for everyone. The Omen Die can swap it, punish you or bless you, and the Brass Beetle protects its holder from some curses.'},
+ /* more: the later boxes, listed under Options; on the start card only while they are on */
+ {k:'draft',n:'Secret power draft',c:'evolutions',more:1,d:'Mix the secret powers of all monsters in the game. Take one, pass the rest to the left, until everybody has eight. Needs Secret powers.'},
+ {k:'m2',n:'Pangolash, Tidemaw, Gizmole',c:'3 monsters',more:1,d:'Three more monsters, each with its own 8 secret powers.'},
+ {k:'gift',n:'Gift cards',c:'11 cards',more:1,d:'Eleven more power cards are shuffled into the deck.'},
+ {k:'gift2',n:'Wild Mutation',c:'1 card',more:1,d:'One more power card that finds secret powers. Needs Secret powers.'},
+ {k:'m3',n:'Wickerwraith, Nightnip',c:'2 monsters',more:1,d:'Two monsters of the night, with their orange dice. Some of their secret powers are gifts: hand them to a monster you wound.'},
+ {k:'m4',n:'Dreadmurk',c:'1 monster',more:1,d:'The old dreamer hands out madness tokens. With Secret powers it brings the Cultists.'},
+ {k:'m5',n:'Cragback',c:'1 monster',more:1,d:'The stone ape and its Darling, a card that changes hands with every hit.'},
+ {k:'m6',n:'Sandhowl',c:'1 monster',more:1,d:'The desert hound: exactly one of a face is what it wants.'},
+ {k:'m7',n:'Sabervolt',c:'1 monster',more:1,d:'The machine cat with two forms: upright it buys, on all fours it hunts. With Secret powers it brings the Rampage die.'},
+ {k:'m8',n:'Emberling',c:'1 monster',more:1,d:'A small lava crab that is hard to hit.'},
+ {k:'wick2',n:'Menace: second sides',c:'10 tiles',more:1,d:'The Menace gauge with the other side of its ten tiles.'},
+ {k:'wmix',n:'Menace: mixed sides',c:'10 tiles',more:1,d:'The Menace gauge with one side of each tile, drawn at random.'},
+ {k:'mask',n:'Masks and challenges',c:'18 cards',more:1,d:'When a monster stays in the city, the attacker may challenge it with a secret card. The loser gives up a mask, and every extra mask is worth 2 stars.'},
+ {k:'m10',n:'Suplexor',c:'1 monster',more:1,d:'The four-armed star of the ring.'},
  {k:'duo',n:'Duel city',c:'energy, no ★',two:true,d:'Only with two monsters: moving into the city gives 1 energy instead of 1 star, and starting your turn there gives 1 energy instead of 2 stars.'}];
 const BFACES=['C2','E2','O','C','C','E'];   /* rampage die: double claw, double energy, ouch (lose 1 heart), claw, claw, energy */
 const FFACES=['FE','FW','FS','FA'];        /* Omen Die: eye, water, snake, ankh */
 function faceOf(d){return d.t==='b'?BFACES[rnd(6)]:d.t==='f'?FFACES[rnd(4)]:FACES[rnd(6)]}
 function exSetup(done){
   G.tower=[-1,-1,-1];G.pl.forEach(p=>{p.cult=0;p.wk=0;p.stats={dmg:0,stars:0,cards:0,city:0,kos:0}});
-  G.wtiles={3:Object.keys(WTILES).filter(k=>WTILES[k].lv===3),6:Object.keys(WTILES).filter(k=>WTILES[k].lv===6),10:Object.keys(WTILES).filter(k=>WTILES[k].lv===10)};
+  /* ten tiles with two sides each: first sides, second sides, or one side of each by chance; never turned over in the game */
+  const A=Object.keys(WTILES),B=Object.keys(WTILES2),T=exOn('wmix')?A.map((k,i)=>rnd(2)?B[i]:k):exOn('wick2')?B:A;G.wtiles={3:T.slice(0,4),6:T.slice(4,8),10:T.slice(8)};
   if(exOn('curse')){G.curseDeck=shuffle(Object.keys(CURSES));G.curseDisc=[];G.curse=G.curseDeck.pop();G.scarab=G.pl.length-1;
     if(G.curse==='k_ra')G.pl.forEach(q=>{if(q.hp>8)q.hp=8});
     lg(-1,`Curse in play: ${CURSES[G.curse].n}: ${CURSES[G.curse].x} ${mname(P(G.scarab))} starts with the Brass Beetle.`)}

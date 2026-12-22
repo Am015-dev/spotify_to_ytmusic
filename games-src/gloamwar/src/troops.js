@@ -5,11 +5,17 @@ TR.figs = function (a, cs) {   // one entry per figure: leaders and heroes last
   var L = []; natsIn(a).forEach(function (n) { [['r', 0, 'reg'], ['e', 1, 'elite']].forEach(function (k) { for (var i = 0; i < a[n][k[1]]; i++) L.push({ n: n, i: k[1], k: k[2], on: 1 }); }); });
   natsIn(a).forEach(function (n) { for (var i = 0; i < a[n][2]; i++) L.push({ n: n, i: 2, k: 'lead', on: 1 }); }); (cs || []).forEach(function (c) { L.push({ c: c, k: 'hero', on: 1 }); }); return L;
 };
+TR.ppl = function (from, to) {   // figures of the peoples who may go along
+  var L = []; if (G.pp && T2.me() === 'G') ['ships', 'hills', 'spiders'].forEach(function (k) { if (k === 'ships' && !shipOK(to)) return; for (var i = 0; i < Math.min(ppHere(G, k, from), ppCap(k) - ppHere(G, k, to)); i++) L.push({ p: k, k: 'hero', on: 1 }); }); return L;
+};
+TR.pp = function (o) { var u = null; o.f.forEach(function (f) { if (f.p) { u = u || {}; u[f.p] = (u[f.p] || 0) + (f.on ? 1 : 0); } }); return u;
+};
 TR.many = function (a, cs) { return units(a) > 1 || leaders(a) + (cs || []).length > 0 && units(a) > 0; };
 TR.u = function (o) { var u = {}; o.f.forEach(function (f) { if (f.on && f.n) { (u[f.n] = u[f.n] || [0, 0, 0])[f.i]++; } }); return u; };
 TR.cs = function (o) { return o.f.filter(function (f) { return f.on && f.c; }).map(function (f) { return f.c; }); };
-TR.word = function (f) { return f.c ? CHARS[f.c].short : ['Skutatos', 'Cataphract', f.n === 'pt' ? 'Lamp Wraith' : 'Strategos'][f.i] + ', ' + NATIONS[f.n].short; };
+TR.word = function (f) { return f.p ? PEOPLE[f.p].n : f.c ? CHARS[f.c].short : ['Skutatos', 'Cataphract', f.n === 'pt' ? 'Lamp Wraith' : 'Strategos'][f.i] + ', ' + NATIONS[f.n].short; };
 TR.pic = function (f) {
+  if (f.p) return '<svg viewBox="-24 -62 48 68" aria-hidden="true"><ellipse cy="1" rx="17" ry="5" fill="#7a4a1e"/>' + (window.PC && PC.leader ? '<use href="#fg-lead-' + f.p + '"/>' : icoPath(PEOPLE[f.p].icon, 0, -26, 40, '#7a1e1e')) + '</svg>';
   var side = f.c ? CHARS[f.c].side || 'D' : natSide(f.n), p = f.c ? { t: side === 'G' ? 'minion' : 'hero', c: side === 'G' ? '#8a1c1c' : '#e9e4d6' } : TB.pieces(side, (function () { var x = {}; x[f.n] = [f.i === 0 ? 1 : 0, f.i === 1 ? 1 : 0, f.i === 2 ? 1 : 0]; return x; })()).all[0];
   return '<svg viewBox="-24 -62 48 68" aria-hidden="true"><ellipse cy="1" rx="17" ry="5" fill="' + SIDECOL[side] + '"/><use href="#fg-' + p.t + '" style="color:' + p.c + '"/>' + (f.i === 1 ? '<path d="M-5,-51l5,-8l5,8l-5,6z" fill="#ffcf3f" stroke="#1b130c" stroke-width="1.4"/>' : '') + '</svg>';
 };
@@ -19,7 +25,7 @@ TR.march = function () {
   var sp = T2.split; if (!sp || !sp.length || !G.pend || G.pend.h !== 'amove') { TR.cur = null; TR.key = ''; return null; }
   var m = sp[0], d = G.pend.d, s = G.pend.side, key = [G.turn, G.log.length, m.from, m.to].join(); if (TR.key === key) return TR.cur; TR.key = key;
   var a = partFor(G, free4(G, m.from, d), m.to), cs = charsAt(G, m.from, s).filter(function (c) { return CHARS[c].lv > 0; });
-  return TR.cur = { from: m.from, to: m.to, f: TR.figs(a, cs), ok: function (u, c) { return okMarch(G, s, { from: m.from, to: m.to, u: u, cs: c }, d); }, go: function (u, c) { T2.play({ t: 'mv', from: m.from, to: m.to, u: u, cs: c }); } };
+  return TR.cur = { from: m.from, to: m.to, f: TR.figs(a, cs).concat(TR.ppl(m.from, m.to)), ok: function (u, c) { return okMarch(G, s, { from: m.from, to: m.to, u: u, cs: c }, d); }, go: function (u, c) { var o = TR.cur, p = o && TR.pp(o); T2.play(Object.assign({ t: 'mv', from: m.from, to: m.to, u: u, cs: c }, p ? { pp: p } : {})); } };
 };
 TR.why = function (o, u, cs) {   // why this part may not go
   if (!units(u)) return 'At least one troop must go'; var th = armyAt(G, o.to, T2.me()) ? units(G.A[o.to]) : 0; if (th + units(u) > 10) return 'Only 10 may stand in ' + rn(o.to) + ', ' + th + ' are there: leave ' + (th + units(u) - 10) + ' behind'; var rest = subArmy(G.A[o.from] || {}, u); if (T2.me() === 'D' && !units(rest) && leaders(rest)) return 'A strategos cannot stay alone';

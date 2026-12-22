@@ -10,15 +10,15 @@ function clSlot(u){for(const st of UI.V.stands)for(let k=0;k<st.slots.length;k++
 // ---------- notes: {wire uid: [codes]} of the current game and seat, kept over a reload ----------
 function notes(){const k=clKey();if(!CL.n||CL.n.k!==k){const s=lsGet('sf_notes',null);CL.n=s&&s.k===k?s:{k,m:{}}}return CL.n.m}
 function noteSet(u,codes){const m=notes();if(codes.length)m[u]=codes.sort((a,b)=>a-b);else delete m[u];lsSet('sf_notes',CL.n)}
-const clNm=c=>c===13?'Y':c===14?'R':String(c);
+const clNm=c=>c===13?'Y':c===14?'R':c===15?'E':String(c);
 function clShort(a){const b=a.filter(c=>c<13),c=a.filter(c=>c>12).map(clNm).join(''),n=b.length,run=n>2&&b[n-1]-b[0]===n-1;
   const t=run?b[0]+'-'+b[n-1]:n>3?b.slice(0,2).join('·')+'…':b.join('·');return t+c}
 function noteBtn(){return clCan()&&!(window.GXST&&GXST.active())&&UI.V.stands.some(s=>!s.mine&&s.slots.some(x=>!x.cut))?`<button class="chip sm nb${CL.noting?' on':''}" data-note aria-pressed="${CL.noting}">${CL.noting?'Done':'Notes'}</button>`:''}
 function padClose(){if(CL.pad){CL.pad.remove();CL.pad=null}}
 function padOpen(u){padClose();const f=clSlot(u),t=tileEl(u),tb=document.getElementById('tb');if(!f||!t)return;const V=UI.V;
-  const codes=[];for(let v=1;v<=V.blueMax;v++)codes.push(v);if(V.tot.Y)codes.push(13);if(V.markers.redN)codes.push(14);
+  const codes=[];for(let v=1;v<=V.blueMax;v++)codes.push(v);if(V.tot.Y)codes.push(13);if(V.markers.redN)codes.push(14);if(V.ew)codes.push(15);
   const p=CL.pad=document.createElement('div');p.id='npad';p.dataset.u=u;p.setAttribute('role','group');p.setAttribute('aria-label',nm(f.own)+"'s wire "+LET(f.k)+': what it could be');
-  p.innerHTML=codes.map(c=>`<button data-nc="${c}" class="${c===13?'y':c===14?'r':''}" aria-label="${c===13?'yellow':c===14?'red':c}" aria-pressed="${(notes()[u]||[]).includes(c)}">${clNm(c)}</button>`).join('');
+  p.innerHTML=codes.map(c=>`<button data-nc="${c}" class="${c===13?'y':c===14?'r':c===15?'e':''}" aria-label="${c===13?'yellow':c===14?'red':c===15?'end wire':c}" aria-pressed="${(notes()[u]||[]).includes(c)}">${clNm(c)}</button>`).join('');
   p.style.setProperty('--n',Math.min(7,codes.length));tb.appendChild(p);const b=tb.getBoundingClientRect(),z=b.width/(tb.offsetWidth||1),sr=t.closest('.stand').getBoundingClientRect(),r=t.getBoundingClientRect(),m=document.getElementById('mine').getBoundingClientRect();
   const h=p.offsetHeight,w=p.offsetWidth,below=(sr.bottom-b.top)/z+6,above=(sr.top-b.top)/z-h-6;
   p.style.top=(below+h<=(m.top-b.top)/z||above<0?below:above)+'px';p.style.left=Math.max(6,Math.min(tb.offsetWidth-w-6,(r.left-b.left+r.width/2)/z-w/2))+'px';clDecorate()}
@@ -37,7 +37,7 @@ function clHint(){const V=UI.V,sel=UI.sel;let t=null,us=[],txt='';
     else{txt='Hint: '+scHint(V,m);if(m.a==='solo')us=V.stands.filter(s=>s.mine).flatMap(s=>s.slots).filter(x=>!x.cut&&x.v===m.v).map(x=>x.u)}}
   let vals=null;if(t){const r=factRead(V,t.si,t.k),x=factStand(V,t.si).slots[t.k],own=nm(ownerOf(t.si))+"'s";us=[x.u];vals=r.vals;
     const w=clWhere(r,'the');txt=factKnown(x)?`Hint: ${own} token says ${factList(vals)}.`:`Hint: ${own} ${scOrd(t.k+1)} wire${w?' is '+w:', low to high'}: ${factList(vals)}.`;
-    if(vals.includes(14)&&vals.length>1)txt+=' It may be red!'}
+    if(vals.includes(14)&&vals.length>1)txt+=' It may be red!';if(V.ew===2&&vals.includes(15)&&vals.length>1)txt+=' An end wire explodes!'}
   if(t&&factKnown(factStand(V,t.si).slots[t.k]))vals=null;   // its token already says it
   CL.hint={at:clMoment(),us,vals,txt};return true}
 const hintOn=()=>!!(CL.hint&&G&&CL.hint.at===clMoment()&&clMine());

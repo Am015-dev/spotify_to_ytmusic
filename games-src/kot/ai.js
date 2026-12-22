@@ -6,6 +6,7 @@ function scoreDice(p,dice){const c=countsOf(dice);const tf=G.tf||{};const act=p.
   for(const f of ['1','2','3'])if(c[f]>=3){vp+=(+f)+(c[f]-3);if(f==='1')vp+=2*has(p,'gourmand')+has(p,'w_skul');if(f==='2')add+=2*has(p,'quills')}
   if(has(p,'omni')&&c['1']&&c['2']&&c['3'])vp+=2*has(p,'omni');if(has(p,'spree')&&FACES.every(f=>c[f]))vp+=9;
   if(c['1']){vp+=hasE(p,37);add+=hasE(p,38)}
+  const bx=boxScore(p,c,inT);vp+=bx.vp;add+=bx.add;
   if(c.E)en=c.E*(1+has(p,'w_sky'))+has(p,'kidfan');
   if(c.H&&canHealDice(p))hl=Math.max(0,Math.min(c.H*(1+has(p,'w_sky'))+has(p,'regrow'),maxhp(p)-p.hp));
   const rolled=c.C>0;let amt=c.C+add+has(p,'acid')+has(p,'m_nobrain')+(inT?has(p,'tunnel'):0)+(rolled?has(p,'barbed')+(inT?has(p,'street'):0):0)+(act?tf.cheer||0:0);if(amt>0&&has(p,'w_anti'))amt*=2;
@@ -139,7 +140,7 @@ function aiRollStep(p){
   const free=G.dice.filter(d=>!d.k&&!noReroll(d)).length;
   if(free&&G.rolls>0&&!(p.lvl==='easy'&&G.rolls<=EZROLL)){doReroll('roll');return}
   if(free>=2&&p.cult>0&&!G.tf.uses.cr&&p.lvl!=='easy'){G.tf.uses.cr=1;useCult(p,'r');return}
-  if(free>=2&&has(p,'smoke')&&p.tok.smoke>0){doReroll('smoke');return}
+  if(free>=2&&puffs(p)>0){doReroll('smoke');return}
   if(free>=2&&has(p,'mind')&&p.en>=4){doReroll('mind');return}
   const c=counts();
   if(has(p,'lurker')&&c['3']>0&&c['3']<3&&(G.tf.uses.lurk||0)<3){G.tf.uses.lurk=(G.tf.uses.lurk||0)+1;const d=G.dice.find(d=>d.f==='3'&&!noReroll(d));if(d){d.f=faceOf(d);G.rollId++;cov('card:lurker');lg(p.i,`${mname(p)} lurks and rerolls a 3.`);refresh();return}}
@@ -148,7 +149,7 @@ function aiRollStep(p){
   const k=aiRollEvo(p);if(k>=0){playEvo(p,k);return}
   resolve()}
 /* single-die changes the computer can make before resolving; returns true when something changed */
-function aiTweak(p){const c=counts();const U=G.tf.uses;
+function aiTweak(p){if(boxAiTweak(p))return true;const c=counts();const U=G.tf.uses;
   const junk=()=>{let k=G.dice.findIndex(d=>!d.t&&!d.fz&&['1','2','3'].includes(d.f)&&c[d.f]===1);if(k<0&&!canHealDice(p))k=G.dice.findIndex(d=>!d.t&&!d.fz&&d.f==='H');return k};
   if(has(p,'pack')&&!U.pack&&c['1']===2){const k=junk();if(k>=0&&G.dice[k].f!=='1'){G.dice[k].f='1';U.pack=1;cov('card:pack');lg(p.i,`${mname(p)} turns a die into a 1 (Pack Hunter).`);return true}}
   if(hasE(p,58)&&!U.tsweep){for(const f of ['2','1'])if(c[f]===2){const k=junk();if(k>=0&&G.dice[k].f!==f){G.dice[k].f=f;U.tsweep=1;cov('evo:58');return true}}}
@@ -167,13 +168,14 @@ function aiTweak(p){const c=counts();const U=G.tf.uses;
 function aiRollEvo(p){const c=counts();const s=scoreDice(p,G.dice);
   for(let k=0;k<p.hand.length;k++){if(!evoUsable(p,k))continue;const e=p.hand[k];
     if(e===61&&s.dmg>=2&&s.targets.length)return k;
+    if(EVO[e].plus&&s.dmg>=1&&s.targets.length||e===168&&s.targets.length)return k;if(e===134&&c['1']===2)return k;if(e===81&&c.H>=2&&canHealDice(p)&&maxhp(p)-p.hp>c.H)return k;
     if(e===617&&c.H===3)return k;
     if(e===618&&c.E===3&&G.market.length)return k;
     if(e===54&&!canHealDice(p)&&c.H>=2&&s.targets.length)return k}
   return -1}
 function aiEvoToPlay(p){for(let k=0;k<p.hand.length;k++){if(!evoUsable(p,k))continue;const e=p.hand[k],E=EVO[e];
     if(E.w==='perm'||E.w==='city')return k;
-    if(E.w!=='now')continue;
+    if(E.w!=='now'||AIWAIT[e]&&AIWAIT[e](p))continue;
     if(e===23&&(G.tf.lost[p.i]||0)<2)continue;if(e===44&&maxhp(p)-p.hp<2)continue;if(e===62&&(G.tf.clawsRolled||0)<2)continue;if(e===621&&p.en<8)continue;
     if(e===52&&maxhp(p)-p.hp<1&&p.en>6)continue;
     return k}
@@ -232,6 +234,7 @@ function aiBuyStep(p){const U=G.tf.uses;
   if(G.tf.ances&&G.tf.ances[p.i]&&p.hp<=5&&p.en>=2&&p.hp<maxhp(p)){doAct(p,'ances');return}
   if(hasE(p,27)&&!U.mother&&p.en>=1&&p.hp<=6&&p.hp<maxhp(p)){doAct(p,'mother');return}
   const k=aiEvoToPlay(p);if(k>=0){playEvo(p,k);return}
+  if(boxAiBuy(p))return;
   if(p.cult&&p.hp<=4&&p.lvl!=='easy'){useCult(p,'h');return}
   if(has(p,'lab')&&!U.lab&&G.deck.length){labPeek(p);return}
   if(hasE(p,12)&&!U.catch&&G.disc.length){luckyScoop(p);return}
@@ -247,21 +250,22 @@ function aiBuyStep(p){const U=G.tf.uses;
 function aiEvoPick(p,two){return two.slice().sort((a,b)=>(EVOV[b]||(EVO[b].t==='T'?3:3))-(EVOV[a]||3))[0]}
 function aiFreezeFace(o,p){const s=inCity(p.i)||inCity(o.i)?'C':'H';return p.vp>=14?'1':s}
 function aiMimic(p,t,moving){const cur0=moving&&p.tok.mim?cardKeepValue(p,p.tok.mim.id):-9;const b=t.slice().sort((a,c)=>cardKeepValue(p,c.id)-cardKeepValue(p,a.id))[0];if(moving&&cardKeepValue(p,b.id)<cur0+2)return 'n';return b.o+':'+b.id}
-function aiStartEvo(p,L){if(L.includes(64)&&!inCity(p.i)&&p.hp<=5)return 'e64';if(L.includes(34)&&p.lvl!=='easy'&&Math.random()<.35)return 'e34';return 'n'}
+function aiStartEvo(p,L){if(L.includes(155)&&p.form==='b'&&p.hp<=5)return 'e155';if(L.includes(64)&&!inCity(p.i)&&p.hp<=5)return 'e64';if(L.includes(34)&&p.lvl!=='easy'&&Math.random()<.35)return 'e34';return 'n'}
 function aiExotic(p){return p.en>=5&&(inCity(p.i)||G.city>=0)&&p.hp>=5}
 function aiKwStart(p,opts){const lead=mostOf('vp',others(p))[0];for(const o of opts){if(/:Hunter$/.test(o.k)&&lead&&(lead.hp<=4||lead.vp>=13))return o.k;if(/:Sneaky$/.test(o.k)&&Math.random()<.5)return o.k}return 'n'}
 function aiHunt(p,src,id){const oth=others(p);if(src==='e'&&id===636){const m=oth.slice().sort((a,b)=>b.en-a.en)[0];return m.i}return oth.slice().sort((a,b)=>(a.hp-b.vp*0.3)-(b.hp-a.vp*0.3))[0].i}
-function aiIceLock(r){if(!others(r).some(q=>has(q,'probe')||has(q,'c_witch')))return -1;const k=G.dice.findIndex(d=>d.f==='C'||d.f==='C2');return k}
+/* freeze a claw when somebody may change it; with energy to spare freeze a number nobody can use well */
+function aiIceLock(r){if(others(r).some(q=>has(q,'probe')||has(q,'c_witch'))){const k=G.dice.findIndex(d=>d.f==='C'||d.f==='C2');if(k>=0)return k}if(r.en<4)return -1;const c=counts();return G.dice.findIndex(d=>!d.t&&'123'.includes(d.f)&&c[d.f]===1)}
 function aiCheer(q,r){const s=scoreDice(r,G.dice);if(!s.targets.length||s.targets.includes(q))return false;const lead=mostOf('vp',others(q))[0];return !!lead&&s.targets.includes(lead)&&lead!==r}
 /* the die of r whose reroll hurts r most (an index), or -1 */
 function aiMeddle(q,r,claws){const base0=evalDice(r,G.dice);let best=-1,bd=claws?0.2:1.2;
   G.dice.forEach((d,k)=>{if(d.fz||d.t==='f')return;let tot=0;for(let f=0;f<6;f++){const d1=G.dice.map(x=>({f:x.f,t:x.t}));d1[k].f=FACES[f];tot+=evalDice(r,d1)}const drop=base0-tot/6+(claws&&(d.f==='C'||d.f==='C2')?1:0);if(drop>bd){bd=drop;best=k}});return best}
 function aiPuppet(q,r){const s=scoreDice(r,G.dice);return s.vp+r.vp>=winAt(r)||s.targets.includes(q)&&s.dmg>=3||s.val>=11}
 function aiStare(q,r){const s=scoreDice(r,G.dice);return s.targets.includes(q)&&(s.dmg>=3||s.dmg>=q.hp)}
-function aiHearts(p,left,opts){const ks=opts.map(o=>o.k);if(ks.includes('shrink')&&p.hp>=5)return 'shrink';if(ks.includes('poison'))return 'poison';if(ks.includes('self')&&p.hp<maxhp(p))return 'self';
+function aiHearts(p,left,opts){const ks=opts.map(o=>o.k);if(ks.includes('shrink')&&p.hp>=5)return 'shrink';if(ks.includes('poison'))return 'poison';if(ks.includes('mad')&&p.hp>=4)return 'mad';if(ks.includes('self')&&p.hp<maxhp(p))return 'self';
   const r=opts.find(o=>o.k[0]==='r'&&P(+o.k.slice(1)).en>=2);if(r)return r.k;return ks.includes('self')?'self':'done'}
 function aiGrabCity(q){return q.hp>=7}
-function aiHit(q,a,src,kind,o){const ks=o.map(x=>x.k);const lethal=a>=q.hp;
+function aiHit(q,a,src,kind,o){const ks=o.map(x=>x.k);const lethal=a>=q.hp;{const b=boxAiHit(ks,q,a,lethal);if(b)return b}
   const tough=ks.find(k=>k.startsWith('t:'));const poison=ks.find(k=>k.startsWith('p:'));
   if(tough&&(lethal||a>=3))return tough;
   if(ks.includes('tail')&&(lethal||a>=4))return 'tail';if(ks.includes('scurry')&&(lethal||a>=4))return 'scurry';

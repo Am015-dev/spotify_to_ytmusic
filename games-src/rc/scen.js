@@ -165,7 +165,7 @@ SCEN.raiders={
 const VPS={marooned:g=>({weapon:2,roof:3,pal:2,x:[['signal pile',4*PILE_CUM.filter(c=>c<=g.sc.pile).length]]}),hexed:g=>({weapon:2,roof:3,pal:2,x:[['crosses',3*g.sc.crosses.length],['fog left',-g.map.filter(m=>m.fog).length]]}),
  stranded:g=>({weapon:2,roof:4,pal:3,x:[['Ada saved',g.sc.rescued?5:0],['Lifeboat',g.inv.built.lifeboat?5:0]]}),volcano:g=>({weapon:2,roof:0,pal:0,x:[['Skiff',g.inv.built.skiff?5:0],['new lands',g.stats.explored-1],['shrines',3*g.sc.shrines.length]]}),
  raiders:g=>({weapon:3,roof:0,pal:3,x:[['villages burnt',3*g.sc.burnt],['the fort',g.sc.cityDown?5:0]]}),settlers:g=>({weapon:2,roof:3,pal:3,x:[['inventions',2*Object.keys(g.inv.built).length]]})};
-function vpRows(){const v=VPS[G.scen](G);return [['life',living().filter(c=>!c.npc).reduce((n,c)=>n+lifeN(c),0)],['weapon',v.weapon*G.weapon],['roof',v.roof*G.camp.roof],['palisade',v.pal*G.camp.pal]].concat(v.x)}
+function vpRows(){if(!VPS[G.scen])return [];const v=VPS[G.scen](G);return [['life',living().filter(c=>!c.npc).reduce((n,c)=>n+lifeN(c),0)],['weapon',v.weapon*G.weapon],['roof',v.roof*G.camp.roof],['palisade',v.pal*G.camp.pal]].concat(v.x)}
 function win(why){if(G.over)return;G.over={win:true,why};lg(' '+why,'big');fx('win')}
 function fogCandidates(){return G.map.filter(m=>!m.fog&&!m.down).map(m=>m.id)}
 FN.fogPick=fr=>{if(!fr.n)return;const o=fogCandidates().sort((a,b)=>fogHarm(a)-fogHarm(b)).map(p=>({l:`${tileAt(p)?'Tile '+tileAt(p).no+' ('+tileAt(p).terr+')':'Unexplored space '+p}${p===G.camp.pos?' — the camp!':''}`,frames:[{f:'fn',k:'fogPut',p,n:fr.n-1}],pos:p}));
@@ -197,6 +197,8 @@ function campSetup(cmp){G.cmp={id:cmp.id,goal:cmp.goal||null,twist:cmp.twist||nu
   else if(t.id==='low-morale')G.morale=Math.max(-3,-(t.param||1));
   else if(t.id==='ada-adrift'&&G.scen==='stranded')G.sc.ada=t.param||0}
 // the checkpoint's parts: [label, have, need] (need===true: a yes/no part)
+// nobody has gone to bed hungry so far (goal of stop 1)
+const campFed=()=>!G.log.some(l=>/takes \d+ wounds? \(hunger\)/.test(l.t));
 function campParts(){const v=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(!v)return null;const o=[];
   if(v.surviveDays)o.push(['day',G.round,v.surviveDays]);
   if(v.build==='shelter')o.push(['shelter',hasShelter()?1:0,true]);
@@ -208,6 +210,7 @@ function campParts(){const v=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cm
   if(v.shrines)o.push(['shrines',(G.sc.shrines||[]).length,v.shrines]);
   if(v.burnt)o.push(['villages burnt',G.sc.burnt||0,v.burnt]);
   if(v.rescued)o.push(['Ada fetched',G.sc.rescued?1:0,true]);
+  if(v.fed)o.push(['nobody hungry',campFed()?1:0,true]);
   if(v.food)o.push(['food left',food(),v.food]);
   if(v.wood)o.push(['wood left',G.res.wood,v.wood]);
   if(v.roof)o.push(['roof',G.camp.roof,v.roof]);
@@ -225,6 +228,7 @@ function campMet(){const v=G.cmp.goal.value;const ok=[];
   if(v.shrines)ok.push((G.sc.shrines||[]).length>=v.shrines);
   if(v.burnt)ok.push((G.sc.burnt||0)>=v.burnt);
   if(v.rescued)ok.push(!!G.sc.rescued);
+  if(v.fed)ok.push(campFed());
   if(v.food)ok.push(food()>=v.food);
   if(v.wood)ok.push(G.res.wood>=v.wood);
   if(v.roof)ok.push(G.camp.roof>=v.roof);
@@ -234,5 +238,6 @@ function campMet(){const v=G.cmp.goal.value;const ok=[];
 // end of a day: a met checkpoint wins the chapter; a missed deadline loses it. true when the game is over.
 function campCheck(){const g=G.cmp.goal;if(!g||g.type!=='custom'||!g.value)return false;
   if(campMet()){G.over={win:true,why:'Goal reached: '+g.text.replace(/\.$/,'')+'.'};lg(' '+G.over.why,'big');fx('win');return true}
+  if(g.value.fed&&!campFed()){G.over={win:false,why:'Somebody went to bed hungry.'};lg(G.over.why,'bad');fx('lose');return true}
   const by=g.value.byDay||g.value.surviveDays;if(by&&G.round>=by){G.over={win:false,why:'Day '+by+' ended before the goal: '+g.text.replace(/\.$/,'')+'.'};lg(G.over.why,'bad');fx('lose');return true}
   return false}

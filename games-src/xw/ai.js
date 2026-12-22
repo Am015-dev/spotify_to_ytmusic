@@ -38,6 +38,7 @@ function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object
     // wingmen that move after this ship are still at their start positions when it arrives
     const avoid=friends.concat(mine.filter(f=>f!==s&&f.dial==null&&psOf(f)>=psOf(s)).map(f=>({s:f,p:{x:f.x,y:f.y,h:f.h},now:true})));
     for(const o of opts){let v=scorePose(s,o.p,exColor(s,o.m),enemyPoses,avoid,lv);
+      if(s.stuck>=3&&v>-500){v+=rnd(1000)/1000*8;if(enemiesOf(s).some(e=>polyOverlap(corners(o.p,B(s)),corners(e,B(e)))))v-=8}// wedged against an enemy round after round: try something else
       if(lv.look&&v>-500){// hard: also look one round further ahead: can this pose still reach a shot next round?
         let nx=-1e9;for(const m2 of dialOf(s)){if(exColor(s,m2).c==='r'&&(s.stress||exColor(s,o.m).c==='r'))continue;const p2=finalPose(o.p,B(s),m2);if(offBoard(p2,B(s)))continue;let t=0;for(const [e,ps] of enemyPoses)t+=threatTo(s,p2,e,ps[0]);nx=Math.max(nx,t)}v+=Math.max(0,nx)*.7}
       if(v>bv){bv=v;best=o}}
@@ -62,7 +63,7 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   if(bestMove&&(!shots.length||bm>1.2))return bestMove;
   const has=k=>acts.find(a=>a.a===k);
   if(has('PR')&&enemiesOf(envoy()).some(e=>threatTo(e,EP(e),envoy(),envoy())>0))return ['PR'];
-  const special=acts.find(a=>['PA','EX','SL'].includes(a.a));if(special&&special.a==='EX'&&shots.length)return ['EX'];if(special&&special.a==='SL')return ['SL',special.targets[0]];if(special&&special.a==='PA'&&!shots.length)return ['PA'];
+  if(has('SK')&&!shots.length)return ['SK'];if(has('RL')&&!shots.length&&!threats.length)return ['RL'];const special=acts.find(a=>['PA','EX','SL'].includes(a.a));if(special&&special.a==='EX'&&shots.length)return ['EX'];if(special&&special.a==='SL')return ['SL',special.targets[0]];if(special&&special.a==='PA'&&!shots.length)return ['PA'];
   if(acts.find(a=>a.a==='PM')&&enemiesOf(s).some(e=>within(e,s,2)))return ['PM'];
   const sab=acts.find(a=>a.a==='SB');if(sab&&!shots.length)return ['SB',sab.targets[0]];
   if(shots.length&&has('MK')&&(!threats.length||!has('F')))return ['MK'];// deadshot beats focus when nothing shoots back
@@ -72,7 +73,7 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   if(has('TL')){const w=s.ups.some(u=>UPGRADES[u.id]&&UPGRADES[u.id].wpn&&UPGRADES[u.id].wpn.need==='TL'&&!u.gone);const t=has('TL').targets.map(ship).sort((a,b)=>remaining(a)-remaining(b));if(w||(!shots.length&&!threats.length))return ['TL',t[0].id]}
   if(has('CL')&&!shots.length&&threats.length)return ['CL'];
   if(threats.length&&has('E'))return ['E'];if(has('F'))return ['F'];if(has('E'))return ['E'];if(has('TL'))return ['TL',has('TL').targets[0]];
-  const other=acts.find(a=>!['BR','BO','EH','DD','PM','SB','PA','EX'].includes(a.a)&&!a.targets&&!a.opts);if(other)return [other.a];return ['skip']}
+  const other=acts.find(a=>!['BR','BO','EH','DD','PM','SB','PA','EX','BN'].includes(a.a)&&!a.targets&&!a.opts);if(other)return [other.a];return ['skip']}
 // a free action someone offers this ship; null declines
 function aiFree(s,acts,why){if(why==='tarn'){// after attacking: only move if it gets clearly safer or lines up a better position
     const here={x:s.x,y:s.y,h:s.h};const v=p=>enemiesOf(s).reduce((t,e)=>t-threatTo(e,e,s,p),0);let best=null,bv=v(here)+.2;
@@ -110,13 +111,13 @@ function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length)return ['scan',
     if(v>bv){bv=v;best=[w.k,t.id]}}
   return best||['skip']}
 function aiAmod(){const A=G.atk,s=ship(A.a);const mods=atkMods();const has=k=>mods.find(m=>m.k===k);
-  for(const k of ['horace','wailer','joren','krell','iveth','hunter'])if(has(k)&&aiRerollAtk(s,rerollPool(k),rerollMax(k)).length)return k;
+  for(const k of ['horace','wailer','joren','krell','iveth','hunter','lone'])if(has(k)&&aiRerollAtk(s,rerollPool(k),rerollMax(k)).length)return k;
   if(has('jax')&&cnt(A.dice,'hit')+cnt(A.dice,'crit')<A.dice.length/3)return 'jax';
   if(has('tl')&&aiRerollAtk(s,rerollPool('tl'),99).length)return 'tl';
-  for(const k of ['vika','halden','ansel','gutter','hired','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
+  for(const k of ['harrow','vika','halden','ansel','gutter','hired','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
   if(has('focus'))return 'focus';return 'done'}
 function aiDmod(){const A=G.atk,d=ship(A.d);const mods=defMods();const r=preview(A);if(r.hits+r.crits===0)return 'done';
-  for(const k of ['instr','ibtd'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='kael'))return 'kael';
+  for(const k of ['instr','ibtd','lone'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='kael'))return 'kael';
   const incoming=r.hits+r.crits;
   if(mods.find(m=>m.k==='focus')&&(d.fired||incoming>=1))return 'focus';if(mods.find(m=>m.k==='evade'))return 'evade';return 'done'}
 function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&&NET.on&&NET.role==='client')return;const k=sideToAct();if(k<0||isHuman(k))return;

@@ -1,6 +1,6 @@
 // The rules book (shell/gx-rules.js). Follows rules-notes.md and engine.js. Pictures are the game's own cards, goods and workers.
 (function () {
-const cid = k => { for (let i = 0; i < HB.NCARDS; i++) if (HB.cardKey(i) === k) return i; return 0; };
+const cid = k => { for (let i = 0; i < HB.NALL; i++) if (HB.cardKey(i) === k) return i; return 0; };
 const cardPic = (k, w) => () => cardEl(cid(k), w || 72), I = (k, px) => () => ic(k, px || 52), Wk = () => pawn(0, 56), Se = i => () => seasonIcon(i, 60);
 // the worked example: a city the game scores at 27
 const EX = () => '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px">' + ['bramble_allotment', 'kindling_raft', 'reedpunt_toad', 'goodman_vole', 'goodwife_vole', 'tallyshop_mouse', 'chronicle_owl', 'glowworm_playhouse'].map(k => cardPic(k, 68)().outerHTML).join('') + '</div>';
@@ -104,8 +104,35 @@ const PAGES = [
     ['row', I('card'), 'Keep cheap cards in hand', 'Watch the meadow too.'],
     ['row', I('star'), 'Ask for help', 'Tap the lightbulb for a good move and why.'],
     ['note', 'Press and hold a card or place to read it big.']], size: CARD },
+  { id: 'water', title: 'Extra box: High Water', blocks: [
+    ['line', 'Switch it on at the title. A stream with five landings runs past the city, and 14 more cards join the deck.'],
+    ['step', '<b>Sail</b>, instead of a worker or a card: move your skiff 1 to 3 landings on and use the one you reach. Twice a season, never back.'],
+    ['line', 'Cannot pay there? You may still moor. Next to a rival skiff, both of you get 1 berry.'],
+    ['step', '<b>Build a float part</b>, as a turn: pay lanterns and goods. Hull 2 points, Figure 4, Lights 8. Anyone may build the next part.'],
+    ['line', 'Before the first turn, pick 1 of 2 <b>secret promises</b>. It scores at the end if you kept it.'],
+    ['note', 'Prepare takes your skiff back to the spring. Two unused lanterns score 1 point.']] },
+  { id: 'water2', title: 'High Water: its cards, and solo', blocks: HB.WATER.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+    ['line', 'Solo: at each of his Prepares the bear builds the next part of the first unfinished float.']]), size: CARD },
+  { id: 'ridge', title: 'Extra box: The Bell Ridge', blocks: [
+    ['line', 'Switch it on at the title. A ridge of four steps rises behind the city, and 14 more cards join the deck.'],
+    ['step', '<b>Climb</b>, instead of a worker or a card: go up 1 step, pick 1 of its 2 ledges, pay any goods and take what it gives. Twice a season.'],
+    ['line', 'The first on a ledge stacks a <b>cairn</b> for 1 or 2 points. After that the ledge costs 1 good less for everybody.'],
+    ['step', 'On the top step you <b>ring the bell</b>: 4 points for the first ring, then 3, 2 and 1. Keep 1 song, slide home, climb again if you like.'],
+    ['line', 'Songs score at the end. When the last song is gone, nobody climbs any more.'],
+    ['note', 'All four skies lie open from the start. The sky of your own season changes your climbs.']] },
+  { id: 'ridge2', title: 'The Bell Ridge: its cards, and solo', blocks: HB.RIDGE.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+    ['line', 'Solo: at each of his Prepares the bear stacks a cairn on the lowest free ledge.']]), size: CARD },
+  { id: 'fair', title: 'Extra box: The Harvest Fair', blocks: [
+    ['line', 'Switch it on at the title. Four contests stand at the fair, and 10 more cards join the deck.'],
+    ['step', '<b>Enter a card</b>, instead of a worker or a card: give 1 hand card to a contest and take its gift. Twice a season, at most 3 cards at one contest.'],
+    ['line', 'Each contest counts something else: berries in the price, points on a critter, and so on.'],
+    ['step', 'At the end the best total wins 7 points, the second 3. Level totals both take the higher prize.'],
+    ['line', 'Before the first turn everybody keeps 1 of 2 <b>talents</b>. It helps all game long.'],
+    ['note', 'A card that is worth little in your city can still win at the fair.']] },
+  { id: 'fair2', title: 'The Harvest Fair: its cards, and solo', blocks: HB.FAIR.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+    ['line', 'Solo: at each of his Prepares the bear adds 1 to 3 at every contest. He takes prizes like a player.']]), size: CARD },
   { id: 'about', title: 'About this version', blocks: [
-    ['line', 'This is the base game with solo play. The published expansions are not in.'],
+    ['line', 'This is the base game with solo play. The extra boxes are our own design and can be mixed as you like.'],
     ['line', 'Names, pictures, texts and the story are ours.'],
     ['heading', 'Changes in this version'],
     ['line', 'Resources never run out. Mossgrave Glade and Quietstone Cloister take a second worker with their critter.'],

@@ -174,7 +174,8 @@
       var score = rival ? null : q1('.arena .sline')();   // in a fight the score must stay in view: the card goes over the header and stops above it
       return { left: 6, top: score ? 4 : top, right: innerWidth - 6, bottom: score ? score.getBoundingClientRect().top - 2 : mine.getBoundingClientRect().top - 2 };
     };
-    GXST.init({ game: 'doorkick-dungeon', scenarios: lessons, phoneSlot: slot,
+    GXST.init({ game: 'doorkick-dungeon', scenarios: lessons, phoneSlot: slot, noBtn: true,   // the title and the menu list Lessons (tutBtn): no extra button that lands off screen
+     
       keepClear: ['.gx-bar', '.hand', '.mine .top', '.mine .gear', '#prompt', '.fbtns', '.opps', '#phopps'],
       settled: function () { return !!G && G.les && !BF.kicking && !document.getElementById('bfrev') && !UI.busy && UI.pass == null && (!!G.winner || sideToAct() === 0 || G.active !== 0); } });
   };

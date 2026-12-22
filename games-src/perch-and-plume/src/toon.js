@@ -138,11 +138,16 @@ function toonScene(hab, d, sid) {
 }
 function toonSpec(id) {
   var b = PP.B[id]; if (!b) return null;
-  var w = b.n.split(' '), sp = w.pop(), t = TOON[sp]; if (!t) return null;
-  var d = {}, k; for (k in t) d[k] = t[k];
-  (TVAR[sp] || []).forEach(function (v) { if (v[0] === w[0]) { d.c1 = v[1]; d.c2 = v[2]; d.c3 = v[3]; d.c4 = v[4]; d.mood = v[5]; } });
-  if (!d.c1) return null;
-  d.hab = b.h.charAt(0); return d;
+  var w = b.n.split(' '), sp = b.mini ? 'Hummingbird' : w.pop(), t = TOON[sp]; if (!t) return null;
+  var d = {}, k, first = id.split('-')[0], own = false; for (k in t) d[k] = t[k];
+  (TVAR[sp] || []).forEach(function (v) { if (v[0].toLowerCase() === first && !b.box) { own = true; d.c1 = v[1]; d.c2 = v[2]; d.c3 = v[3]; d.c4 = v[4]; d.mood = v[5]; } });
+  if (b.mini) { var gc = TMINI[b.g], q = id.length % 3; own = true; d.c1 = d.c4 = gc[0]; d.bib = gc[1]; d.c3 = TK.mix(gc[0], '#ffffff', .78); d.c2 = ['#b8e0ee', '#f4e2c8', '#d8d0f0'][q]; d.mood = ['glee', 'side', 'keen'][q]; d.post = ''; }
+  if (!own && !t.fix && (b.box || b.ln || !d.c1)) {   // the birds of the boxes: colour by first name, so two birds of a kind never look alike
+    var h = 0, i; for (i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    var x = TINT[w[0]] || Object.keys(TINT).map(function (q) { return TINT[q]; })[h % 38], keep = d.c4 && d.c4 !== d.c1; d.c1 = x; d.c2 = TK.mix(x, '#2b2135', .32); d.c3 = TK.mix(x, '#ffffff', h % 3 ? .72 : .5); if (!keep) d.c4 = h % 4 === 1 ? TK.mix(x, '#ffffff', .55) : h % 4 === 2 ? TK.mix(x, '#2b2135', .4) : x; else if (t.nc === t.c1) d.nc = x; if (!t.nc && d.neck) d.nc = d.c4;
+    if (!t.mood || h % 2) d.mood = ['calm', 'glee', 'proud', 'side', 'keen', 'wide', 'smug', 'joy'][h % 8];
+  }
+  d.hab = (b.h || 'F').charAt(0); return d;
 }
 function toonSVG(id, mood) {
   var d = toonSpec(id); if (!d) return '';

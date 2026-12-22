@@ -117,7 +117,7 @@
      "source": "BOOK"
     },
     {
-     "rule": "R6 Each of the 3 rows has 7 spaces. Three sleeping Eternals stand at the right end, so lap 1 has 4 open spaces, then 5, 6 and 7 as Eternals leave.",
+     "rule": "R6 Each of the 3 rows has 7 spaces. Three sleeping Sleepers stand at the right end, so lap 1 has 4 open spaces, then 5, 6 and 7 as Sleepers leave.",
      "state": "in",
      "test": "rules-test.js R6",
      "source": "BOOK"
@@ -141,7 +141,7 @@
      "source": "BOOK"
     },
     {
-     "rule": "R10 Each Eternal's deck is 8 cards: 1 ability card + 7 number or Prism cards (Night Count: no ability card, 6 numbers + 2 Prisms; Pale Lantern and Rattlebones: 6 numbers + 1 Prism). The deck is shuffled at setup and not again when it ",
+     "rule": "R10 Each Sleeper's deck is 8 cards: 1 ability card + 7 number or Prism cards (Night Count: no ability card, 6 numbers + 2 Prisms; Pale Lantern and Rattlebones: 6 numbers + 1 Prism). The deck is shuffled at setup and not again when it ",
      "state": "in",
      "test": "rules-test.js R10",
      "source": "BOOK"
@@ -213,31 +213,31 @@
      "source": "BOOK"
     },
     {
-     "rule": "R22 Filling the last open space of a row (the one next to the Eternals) wakes ONE Eternal of that row; the player who placed the card picks which.",
+     "rule": "R22 Filling the last open space of a row (the one next to the Sleepers) wakes ONE Sleeper of that row; the player who placed the card picks which.",
      "state": "in",
      "test": "rules-test.js R22",
      "source": "BOOK"
     },
     {
-     "rule": "R23 That Eternal goes to the next space of the Waking line; its 8 cards go under the same player's Player Deck (never split).",
+     "rule": "R23 That Sleeper goes to the next space of the Waking line; its 8 cards go under the same player's Player Deck (never split).",
      "state": "in",
      "test": "rules-test.js R23",
      "source": "BOOK"
     },
     {
-     "rule": "R24 The row's cards go to the discard pile (a Hearth bonus card leaves the game); the other Eternals shift right, so the next lap has one more space (4, 5, 6, then 7).",
+     "rule": "R24 The row's cards go to the discard pile (a Hearth bonus card leaves the game); the other Sleepers shift right, so the next lap has one more space (4, 5, 6, then 7).",
      "state": "in",
      "test": "rules-test.js R24",
      "source": "BOOK"
     },
     {
-     "rule": "R25 The woken Eternal's curse is active from now until a Gem covers it.",
+     "rule": "R25 The woken Sleeper's curse is active from now until a Gem covers it.",
      "state": "in",
      "test": "rules-test.js R25",
      "source": "BOOK"
     },
     {
-     "rule": "R26 Filling a row on its 4th lap (no Eternals left) gives a bonus and closes the row. Its cards STAY on the table; no more cards may be added. Top row: the player at once puts the Hearth bonus card into the next space of another open ",
+     "rule": "R26 Filling a row on its 4th lap (no Sleepers left) gives a bonus and closes the row. Its cards STAY on the table; no more cards may be added. Top row: the player at once puts the Hearth bonus card into the next space of another open ",
      "state": "in",
      "test": "rules-test.js R26",
      "source": "BOOK"
@@ -255,7 +255,7 @@
      "source": "BOOK"
     },
     {
-     "rule": "R29 Make a Gem: put hand cards that fit one unused recipe into the River and give the Gem to a woken Eternal without one (your choice). Not allowed if no such Eternal exists.",
+     "rule": "R29 Make a Gem: put hand cards that fit one unused recipe into the River and give the Gem to a woken Sleeper without one (your choice). Not allowed if no such Sleeper exists.",
      "state": "in",
      "test": "rules-test.js R29",
      "source": "BOOK"
@@ -291,7 +291,7 @@
      "source": "BOOK"
     },
     {
-     "rule": "R35 Summit Eternal ability cards (Ashwing, Saltsinger, Hollow Crown) go on the Crown stand; the third one there gives a Star.",
+     "rule": "R35 Summit Sleeper ability cards (Ashwing, Saltsinger, Hollow Crown) go on the Crown stand; the third one there gives a Star.",
      "state": "in",
      "test": "rules-test.js R35",
      "source": "BOOK"
@@ -333,19 +333,19 @@
      "source": "BOOK"
     },
     {
-     "rule": "R42 A Gem given to the 1st, 2nd or 3rd woken Eternal: Star.",
+     "rule": "R42 A Gem given to the 1st, 2nd or 3rd woken Sleeper: Star.",
      "state": "in",
      "test": "rules-test.js R42",
      "source": "BOOK"
     },
     {
-     "rule": "R43 A Gem given to the 4th, 5th or 6th woken Eternal: Star.",
+     "rule": "R43 A Gem given to the 4th, 5th or 6th woken Sleeper: Star.",
      "state": "in",
      "test": "rules-test.js R43",
      "source": "BOOK"
     },
     {
-     "rule": "R44 The 9th Eternal wakes: Star.",
+     "rule": "R44 The 9th Sleeper wakes: Star.",
      "state": "in",
      "test": "rules-test.js R44",
      "source": "BOOK"
@@ -938,7 +938,7 @@
      "source": "BOOK"
     },
     {
-     "rule": "F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. 2 players: nothing of the second colour but its stone and its second own p",
+     "rule": "F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. The colours are the players' own choice (option `bright`); two players get",
      "state": "in",
      "test": "rules-test.js F3s",
      "source": "BOOK"
@@ -1101,13 +1101,13 @@
      "source": "BOOK"
     },
     {
-     "rule": "M3 Solo story, five stages with growing seats and a 100 point sheet.",
+     "rule": "M3 Solo story (NOT BUILT): stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box.",
      "state": "missing",
      "test": "",
      "source": "BOOK"
     },
     {
-     "rule": "M4 Titles and achievements (personal gifts and limits, goals for all).",
+     "rule": "M4 Titles and achievements (NOT BUILT): personal gifts and limits, goals for all, a tick sheet.",
      "state": "missing",
      "test": "",
      "source": "BOOK"
