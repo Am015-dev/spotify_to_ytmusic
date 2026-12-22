@@ -2,7 +2,7 @@
 function lvAt(opt, k) { const a = opt.lv || DEF.lv; return a[Math.max(0, Math.min(3, k - 1))] || opt.level || 'normal'; }
 // which chefs sit at the table: seat 0 is you (Mina's portrait), the others come from the setup screen (opt.seats, chef numbers 1-4)
 function chefsFor(np, opt) {
-  const pick = Array.isArray(opt.seats) ? opt.seats.filter((c, i, a) => c >= 1 && c <= 4 && a.indexOf(c) === i) : [];
+  const pick = Array.isArray(opt.seats) ? opt.seats.filter((c, i, a) => c >= 1 && c <= 6 && a.indexOf(c) === i) : [];
   if (pick.length >= np - 1) return [0].concat(pick.slice(0, np - 1));
   const out = [0].concat(pick); for (let c = 1; c <= 4 && out.length < np; c++) if (out.indexOf(c) < 0) out.push(c);
   return out;
@@ -19,14 +19,14 @@ function newGame(mode, o) {
     if (mode === 'hot') { names.push(PN[c]); ai.push(null); }
     else if (mode === 'ai') { names.push(PN[c]); ai.push(lv); }
     else if (i === 0) { names.push('You'); ai.push(null); }
-    else { names.push(PN[c]); ai.push(mode === 'guided' ? 'normal' : lv); }
+    else { names.push(chefP(c).name); ai.push(mode === 'guided' ? 'normal' : lv); }
   }
   UI.chefs = chefs; UI.cur = null; stageClear(); padClear();
   clearTimeout(UI.tm); UI.seq++; UI.rq = [];
   const seed = UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0;
-  const quick = !UI.camp && !o.camp && (mode === 'vs' || mode === 'hot' || mode === 'ai'), third = quick && !!opt.dummy && np === 2;   // the two printed variants (setup options)
+  const js = o.camp ? o.camp.setup : {}, quick = !UI.camp && !o.camp && (mode === 'vs' || mode === 'hot' || mode === 'ai'), third = np === 2 && !!(quick ? opt.dummy : js.dummy);   // the two printed variants (setup options)
   if (third && UI.chefs) UI.chefs = UI.chefs.concat([1, 2, 3, 4].find(c => !UI.chefs.includes(c)));
-  G = o.G || KK.newGame({ players: np, seed, names, ai, alt: quick && !!opt.alt, dummy: third, twist: o.twist || null, deals: mode === 'first' && FG.stage < 4 ? KK.FIRST.deals(seed) : null });
+  G = o.G || KK.newGame({ players: np, seed, names, ai, alt: quick ? !!opt.alt : js.alt, dummy: third, house: js.house, skill: js.skill, twist: o.twist || null, deals: mode === 'first' && FG.stage < 4 ? KK.FIRST.deals(seed) : null });
   lsSet('kk_seen', '1'); UI.news = null; UI.tip = null; UI.chg = UI.again = null; Object.assign(UI, { started: true, mode, cfg: { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null }, holder: -1, sel: [], twin: false, pop: null, cards: [], fz: null, busy: false, rec: null, over: null, enter: 'deal', land: null, focus: 0, overShown: false, evN: G.evN });
   UI.coach = { level: mode === 'guided' ? 'full' : (UI.coach.level === 'full' && UI.coach.keep ? 'full' : UI.coach.userOff ? 'off' : 'light'), seen: {}, turn: '', keep: UI.coach.keep, userOff: UI.coach.userOff };
   if (mode === 'guided') UI.coach.level = 'full';
@@ -220,7 +220,7 @@ function loadSave() {
   if (o && o.G && o.sv !== SAVE_V) { lsSet('kk_save', ''); toast('That saved meal is from an older version of the game, so it could not be resumed.'); if (!G) renderStart(); return 'old'; }
   if (!o || !o.G || !Array.isArray(o.G.players) || o.G.v !== 1) return false;
   clearTimeout(UI.tm); UI.seq++;
-  G = o.G; try { if (KK.checkInvariants(G).length) { G = null; return false; } } catch (e) { return false; }
+  G = o.G; KK.setHouse(G.house || null); try { if (KK.checkInvariants(G).length) { G = null; return false; } } catch (e) { return false; }
   UI.news = null; UI.tip = null; Object.assign(UI, { started: true, mode: o.mode || 'vs', cfg: o.cfg || null, holder: -1, sel: [], twin: false, pop: null, cards: [], fz: null, busy: false, rec: null, enter: 'deal', focus: 0, evN: G.evN, over: null });
   if (o.coach) UI.coach = o.coach;
   UI.chefs = Array.isArray(o.chefs) && o.chefs.length === G.np ? o.chefs : null;

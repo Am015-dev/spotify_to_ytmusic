@@ -1,0 +1,60 @@
+// A whole game by real taps on the real things (no engine calls), to the result page; what to do is the computer's own choice, how is a finger.
+//   node tests/table-play.js [pc|ph|sm|xs|fh] [first|full|three|solo|hot] [outdir for pictures] [speed, 1 = real, default 12]
+// After every step: no page error, nothing dead, nothing over the thing I touch, my mat / hand / line / things stay where they are, the hand keeps its order.
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
+const SZ = { pc: [2048, 1146, false], ph: [402, 724, true], sm: [1366, 768, false], xs: [375, 667, true], fh: [1920, 1080, false], po: [2048, 1085, false] };
+const size = process.argv[2] || 'pc', what = process.argv[3] || 'first', out = process.argv[4], speed = +(process.argv[5] || 12), [w, h, touch] = SZ[size];
+const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (bad[k] = bad[k] || []).push(m); };
+(async () => {
+  const t0 = Date.now(), b = await chromium.launch(), c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), p = await c.newPage();
+  p.on('pageerror', e => note('page error', e.message + ' ' + (e.stack || '').split('\n')[1]));
+  await p.addInitScript(k => { addEventListener('DOMContentLoaded', () => { const o = window.aMs; if (o) window.aMs = ms => o(ms) / k; }); }, speed);
+  await p.goto('file://' + path.join(__dirname, '..', 'perch-and-plume.html')); await p.waitForTimeout(400);
+  const shots = {}, shot = async k => { if (!out || shots[k]) return; shots[k] = 1; fs.mkdirSync(out, { recursive: true }); await p.screenshot({ path: `${out}/${size}-${what}-${k}.png` }); };
+  let taps = 0;
+  const tap = async s => {   // a finger: the middle of what is really visible of it
+    const e = p.locator(s).first(); taps++;
+    await e.evaluate(x => { if (x.closest('#hand,.lb,#setup,#result,#pick')) x.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, null, { timeout: 1500 }).catch(() => { });
+    const hit = await e.evaluate(x => { const r = x.getBoundingClientRect(), X = r.left + r.width / 2, Y = r.top + r.height / 2, t = document.elementFromPoint(X, Y); return { x: X, y: Y, ok: !!t && (x.contains(t) || t.contains(x)), by: t ? t.tagName + '.' + t.className : 'nothing', w: Math.round(r.width), h: Math.round(r.height) }; }, null, { timeout: 1500 }).catch(() => null);
+    if (!hit) { note('missing', s); return false; } if (!hit.ok) note('covered', s + ' by ' + hit.by);
+    if (touch && Math.min(hit.w, hit.h) < 32) note('small target', s + ' ' + hit.w + 'x' + hit.h);
+    touch ? await p.touchscreen.tap(hit.x, hit.y) : await p.mouse.click(hit.x, hit.y); return true;
+  };
+  await shot('title');
+  if (what === 'first') { await tap('[data-t="first"]'); await p.waitForTimeout(350); await shot('aim'); await tap('[data-a="aimgo"]'); }
+  else { await tap('[data-t="quick"]'); await p.waitForTimeout(150); if (what !== 'full') await tap(`[data-n="${what === 'solo' ? 1 : what === 'three' ? 3 : 2}"]`); if (what === 'hot') await tap('[data-k="1:human"]'); await shot('setup'); await tap('[data-go]'); await p.waitForTimeout(250); await shot('keep'); }
+  let base = null, order = null, view = null, stuck = 0, last = '', done = false;
+  while (Date.now() - t0 < LIMIT) {
+    const st = await p.evaluate(() => {
+      const vis = s => { const e = document.querySelector(s); return !!e && !e.hidden && e.getBoundingClientRect().width > 0; }, R = s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); };
+      if (vis('#result')) return { k: 'result' }; if (vis('#pass')) return { k: 'tap', s: '#passgo' }; if (vis('#setup') && document.getElementById('keepgo')) return { k: 'tap', s: '#keepgo', n: 'keepgo' };
+      if (!G || G.phase !== 'play') return { k: 'wait' };
+      const o = { box: ['#mat', '#line', '#hand', '#mine', '#rvl', '#shop', '#fdr'].map(s => s + ' ' + R(s)).join(' '), hand: UI.V ? null : (UI.ord[UI.view] || []).slice(), view: UI.view, page: document.documentElement.scrollWidth > innerWidth || scrollY > 0, busy: UI.busy, sig: JSON.stringify([G.q, UI.sel, UI.gsDie, G.pl[UI.view], G.feeder]), need: UI.need, rv: UI.rvOn, cube: !!UI.cube, turn: G.turn, round: G.round };
+      const cut = [...document.querySelectorAll('.lt,#rvline')].filter(e => e.scrollHeight > e.clientHeight + 2 && e.clientHeight > 0 || e.getBoundingClientRect().bottom > e.parentElement.getBoundingClientRect().bottom + 1).map(e => e.textContent)[0]; if (cut) o.cut = cut;
+      if (!myTurn()) return Object.assign(o, { k: 'wait' });
+      const m = UI.plan && UI.planFor === G.turn + JSON.stringify([G.q, G.pl[UI.view], G.feeder, G.tray]) ? UI.plan : PPAI.choose(G, UI.view, 'normal'); UI.plan = m; UI.planFor = G.turn + JSON.stringify([G.q, G.pl[UI.view], G.feeder, G.tray]);
+      const J = x => `[data-m='${JSON.stringify(x)}']`, x = UI.sel, S = (s, n) => Object.assign(o, { k: 'tap', s, n });
+      if (UI.gsDie != null) return S(`#line ${J({ t: 'die', i: UI.gsDie, f: m.f || 'grub' })}`, 'either');
+      if (m.t === 'act') { const r = ACTS.indexOf(m.a); return x && x.k === 'row' && x.h === r ? S('#line [data-a="go"]', 'row' + r) : S(`#mat .mhd[data-h="${r}"]`, 'idle'); }
+      if (m.t === 'play') { const id = G.pl[UI.view].hand[m.i]; if (!x || x.id !== id) return S(`#hand .bird[data-id="${id}"]`, 'idle'); if (x.h !== m.h) return S(`#mat .cell[data-h="${m.h}"][data-c="${G.pl[UI.view].board[m.h].length}"]>*`, 'card'); return S('#line [data-a="go"]', 'cardgo'); }
+      if (m.t === 'die') return S(`#fdr .die[data-p="${[0, 1, 2, 3, 4].find(i => UI.dice[i] && dieAt(i) === m.i)}"]`, 'die');
+      if (m.t === 'tray') return S(`#shop .bird[data-i="${m.i}"]`, 'draw'); if (m.t === 'deck') return S('#shop .deck', 'draw');
+      if (m.t === 'egg' || m.t === 'trade' || (m.t === 'bonus' && m.h != null)) return S(`#mat .pc[data-h="${m.h}"][data-c="${m.c}"]`, m.t);
+      if (m.t === 'tuck' || m.t === 'toss' || (m.t === 'bonus' && m.i != null)) return S(`#hand .bird[data-id="${G.pl[UI.view].hand[m.i]}"]`, m.t);
+      if (m.t === 'move') return S(`#mat .cell[data-h="${m.h}"][data-c="${G.pl[UI.view].board[m.h].length}"]>*`, 'move'); if (m.t === 'copy') return S(`#mat .pc[data-h="${G.q.d.h}"][data-c="${G.q.d.opts[m.i].c}"]`, 'copy');
+      if (m.t === 'pick' || m.t === 'pickb') return S(`#pick ${J(m)}`, m.t);
+      return S(`#line ${J(m)}`, m.t);
+    });
+    if (st.k === 'result') { await p.waitForTimeout(300); await shot('result'); done = true; break; }
+    if (st.page) note('page scrolls', 'yes'); if (st.cut) note('line cut', st.cut);
+    if (st.box) { if (base && base !== st.box) note('moved', base + '  ->  ' + st.box); base = st.box; }
+    if (st.hand) { if (order && view === st.view) { const kept = order.filter(x => st.hand.includes(x)); if (kept.join() !== st.hand.slice(0, kept.length).join()) note('hand order', order + ' -> ' + st.hand); } order = st.hand; view = st.view; }
+    if (st.k === 'wait') { if (st.need === 'goals') await shot('roundend' + st.round); else if (st.rv) await shot('rival'); else if (st.busy && st.cube) await shot('walk'); await p.waitForTimeout(speed > 4 ? 25 : 90); if (++stuck > (speed > 4 ? 900 : 700)) { note('stuck', JSON.stringify(st)); break; } continue; }
+    const key = st.s + st.turn + st.sig; stuck = key === last ? stuck + 1 : 0; last = key; if (stuck > 8) { note('stuck at', st.s + ' ' + await p.evaluate(() => JSON.stringify({ q: G.q, sel: UI.sel, gs: UI.gsDie, plan: UI.plan, feeder: G.feeder, dice: UI.dice, eggs: G.pl[UI.view].board.map(r => r.map(x => x.eggs + '/' + PP.B[x.id].e)), says: [...document.querySelectorAll('.nopefx')].map(e => e.textContent), pop: !document.querySelector('#pop').hidden, dragged: UI.dragged, qT: Date.now() - UI.qT }))); await shot('stuck'); break; }
+    if (st.n) await shot('q-' + st.n); await tap(st.s); await p.waitForTimeout(speed > 4 ? 35 : 120);
+  }
+  if (!done) note('not finished', 'after ' + Math.round((Date.now() - t0) / 1000) + ' s, turn ' + last.slice(0, 60));
+  const end = await p.evaluate(() => G && G.final ? G.final.map(s => s.total).join(' : ') + ', turns ' + G.turn : 'no result').catch(() => '?'); await b.close();
+  const ks = Object.keys(bad); console.log((ks.length ? 'FAIL ' : 'PASS ') + `table-play ${size} ${what}: ${end}, ${taps} taps, ${Math.round((Date.now() - t0) / 1000)} s`); ks.forEach(k => console.log('  ' + k + ' x' + bad[k].length + ': ' + bad[k][0]));
+  process.exit(ks.length ? 1 : 0);
+})();

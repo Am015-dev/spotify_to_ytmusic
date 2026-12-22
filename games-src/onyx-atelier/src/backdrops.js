@@ -1,5 +1,4 @@
-/* ===== The six places of the story stage: atelier, mine, market, port, palace, throne. back(name, w, h) -> SVG text that fills w x h.
-   400 units high, as wide as the stage; the figures stand on the lowest fifth. Uses the things of place.js. (FLAG: none) ===== */
+/* ===== The places of the story stage: atelier, mine, market, port, palace, throne (and straight, the throne at the end). back(name, w) -> what goes inside an svg of w x 400; the figures stand on the lowest fifth. Uses the things of place.js. (FLAG: none) ===== */
 var OBACK = (function () {
   var T = OPLACE.things, F = OPLACE.facets, GOLD = '#e0ad3c', GEM = { w: '#dbe8f4', u: '#2f63d6', g: '#14935c', r: '#d4243f', o: '#e7b840' };
   function P(a, f) { return '<path d="M' + a.map(function (p) { return p.join(' '); }).join('L') + 'z" fill="' + f + '"/>'; }
@@ -35,13 +34,14 @@ var OBACK = (function () {
       var c = W / 2, s = sky(W, '#f0dcae', 10, 330) + T.peak(c - 250, 316, 420, 120, '#b9b06a') + T.peak(c + 270, 316, 440, 130, '#9dbb6a') + T.palace(c, 306, Math.min(1.5, W / 300));
       return s + ground(W, 312, '#8fbf74', 14) + P([[c - 34, 312], [c + 34, 312], [c + 90, 400], [c - 90, 400]], '#e9d6a8') + T.hedge(c - 118, 342, 1.7) + T.hedge(c + 118, 342, 1.7) + (W > 520 ? T.bed(c - 230, 350, 1.8, '#e0687a') + T.bed(c + 230, 350, 1.8, '#8a62b8') + T.hedge(c - 330, 342, 1.9) + T.hedge(c + 330, 342, 1.9) + T.flag(c - 390, 330, 2.2, GEM.r) + T.flag(c + 390, 330, 2.2, GEM.u) : '');
     },
-    throne: function (W) {
+    throne: function (W, straight) {
       var c = W / 2, s = R(0, 0, W, 316, '#6b2a3c') + rep(W, 40, function (x, i) { return P([[x, 0], [x + 20, 0], [x + 20, 316], [x, 316]], i % 2 ? '#64273a' : '#712e42'); });
       for (var i = -4; i < 5; i++) s += P([[c, 60], [c + i * 130 - 26, -20], [c + i * 130 + 26, -20]], 'rgba(224,173,60,.22)');
       [-1, 1].forEach(function (q) { [Math.min(W * .4, 190), 340].forEach(function (d) { var x = c + q * d; s += R(x - 17, 30, 34, 290, '#f3dfb4') + R(x + 4, 30, 13, 290, '#d3b98a') + R(x - 24, 22, 48, 12, GOLD, 2) + R(x - 24, 306, 48, 14, GOLD, 2); }); });
       s += ground(W, 316, '#d3b98a', 16) + P([[c - 92, 316], [c + 92, 316], [c + 150, 400], [c - 150, 400]], '#1f4a7a') + P([[c - 80, 316], [c + 80, 316], [c + 132, 400], [c - 132, 400]], '#2a5f98');
-      return s + '<g transform="rotate(-2.4 ' + c + ' 322)">' + P([[c - 58, 318], [c - 62, 118], [c - 36, 74], [c, 50], [c + 36, 74], [c + 62, 118], [c + 58, 318]], GOLD) + P([[c - 58, 318], [c - 62, 118], [c - 36, 74], [c, 50], [c, 84], [c - 42, 128], [c - 40, 318]], '#f6d982') + P([[c - 40, 250], [c - 42, 128], [c, 84], [c + 42, 128], [c + 40, 250]], '#1c1a22') + P([[c - 40, 250], [c - 42, 128], [c, 84], [c, 250]], '#33313d') + R(c - 70, 236, 140, 26, '#b3263b', 5) + R(c - 72, 200, 18, 62, '#b98420', 3) + R(c + 54, 200, 18, 62, '#8a6010', 3) + R(c - 62, 262, 14, 62, GOLD) + R(c + 48, 262, 14, 50, '#b98420') + '</g>' + OFIG.gem('k', c, 72, 17) + OFIG.gem('r', c - 38, 100, 8) + OFIG.gem('u', c + 38, 100, 8);
+      return s + '<g transform="rotate(' + (straight ? 0 : -2.4) + ' ' + c + ' 322)">' + P([[c - 58, 318], [c - 62, 118], [c - 36, 74], [c, 50], [c + 36, 74], [c + 62, 118], [c + 58, 318]], GOLD) + P([[c - 58, 318], [c - 62, 118], [c - 36, 74], [c, 50], [c, 84], [c - 42, 128], [c - 40, 318]], '#f6d982') + P([[c - 40, 250], [c - 42, 128], [c, 84], [c + 42, 128], [c + 40, 250]], '#1c1a22') + P([[c - 40, 250], [c - 42, 128], [c, 84], [c, 250]], '#33313d') + R(c - 70, 236, 140, 26, '#b3263b', 5) + R(c - 72, 200, 18, 62, '#b98420', 3) + R(c + 54, 200, 18, 62, '#8a6010', 3) + R(c - 62, 262, 14, 62, GOLD) + R(c + 48, 262, 14, straight ? 54 : 50, '#b98420') + (straight ? P([[c + 46, 320], [c + 50, 314], [c + 62, 314], [c + 66, 320]], '#aaa6a0') : '') + '</g>' + OFIG.gem('k', c, 72, 17) + OFIG.gem('r', c - 38, 100, 8) + OFIG.gem('u', c + 38, 100, 8);
     }
   };
-  return { back: function (n, w, h) { var W = Math.round(400 * w / h); return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' 400" width="' + w + '" height="' + h + '" preserveAspectRatio="none">' + B[n](W) + '</svg>'; }, names: Object.keys(B) };
+  B.straight = function (W) { return B.throne(W, true); };   // with the pebble under the short leg
+  return { back: function (n, w) { return B[n](w); } };
 })();

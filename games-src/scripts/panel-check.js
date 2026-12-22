@@ -23,7 +23,7 @@ const USE = arg('--sizes', 'laptop,phone').split(','), PANELS = ['menu', 'rules'
 const GO = '^\\W*(skip|play\\b|start|let.?s|begin|dive|keep these|to the briefing|continue|go\\b|got it|ok\\b|next|ready|fly|tap to)', SHUT = '^\\W*(close|x|×|✕)\\W*$';
 const CHROME = '/opt/pw-browsers/chromium';   // the container's own browser; a pinned playwright looks for another build
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const NAME = { menu: '^\\W*(menu|game menu|options and menu|more controls|pause)\\b', rules: '^\\W*(rules|how to play|rule ?book|the rules|help)\\b', log: '^\\W*(log|game log|history|chronicle|what happened|journal|diary|story so far|events)\\b', settings: '^\\W*(settings|options|preferences)\\b' };
+const NAME = { menu: '^\\W*(menu|game menu|options and menu|more controls|pause)\\b', rules: '^\\W*(rules|how to play|rule ?book|the rules|help)\\b', log: '^\\W*(log|battle log|game log|history|chronicle|what happened|journal|diary|story so far|events)\\b', settings: '^\\W*(settings|options|preferences)\\b' };
 
 // timers run 15x faster, but the 3D picture is drawn at most 5 times a second and stands still while a panel is measured (software 3D ate 90 s a game)
 const FAST = () => { const S = 15, st = setTimeout.bind(window), si = setInterval.bind(window), pn = performance.now.bind(performance), dn = Date.now.bind(Date), p0 = pn(), d0 = dn(); window.__still = false; window.__wait = st; let sd = 7; Math.random = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

@@ -81,11 +81,11 @@ async function quick(browser, W, H) {
 async function story(browser, W, H) {
   const c = await mk(browser, W, H), { p, tag } = c;
   await p.evaluate(() => { localStorage.setItem('fa_offer', '1'); localStorage.setItem('fa_prefs', JSON.stringify({ speed: 150 })); }); await p.reload(); await sleep(900);
-  if (!(await tapSel(c, '#start [data-a=camp]'))) { note(tag, 'story: no Story button'); return; } await sleep(900); await p.evaluate(() => GXC.play('c1')); await sleep(900);
-  const intro = await p.evaluate(() => { const e = document.querySelector('.gxc-sc-text'); return e ? e.textContent : ''; });
-  if (!intro) note(tag, 'story: no intro scene text'); await SHOT(c, 'story-intro');
+  if (!(await tapSel(c, '#start [data-a=camp]'))) { note(tag, 'story: no Story button'); return; } await sleep(900); await p.evaluate(() => GXC.play('c6')); await sleep(900);
+  const intro = await p.evaluate(() => { const e = document.querySelector('.gxs-text'); return e ? e.textContent : ''; });
+  if (!intro) note(tag, 'story: no intro scene text'); await SHOT(c, 'story-intro'); await p.evaluate(() => { while (GXStory.now) GXStory.close(); }); await sleep(600);
   const r = await playByTaps(c, 'story', 240000); await sleep(3000); await SHOT(c, 'story-result');
-  lines.push((r.done ? 'PASS' : 'FAIL') + ' story chapter 1 to result ' + tag + ' (' + (r.res || '?') + ', ' + r.moves + ' taps)');
+  lines.push((r.done ? 'PASS' : 'FAIL') + ' journey stop 1 to result ' + tag + ' (' + (r.res || '?') + ', ' + r.moves + ' taps)');
   await c.p.context().close();
 }
 
