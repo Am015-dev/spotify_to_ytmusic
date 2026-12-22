@@ -152,3 +152,7 @@ button.wht-owner { border: 0; font-family: inherit; min-height: 0 !important; mi
 /* many cards beside a tray: one row that slides, the next card peeks in at the edge */
 #wht.wht-ph.wht-v-zoo.wht-trayhand:not(.wht-actson) .wht-hand.wht-many { --ch: 112px !important; flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x proximity; --cw: 82px; -webkit-overflow-scrolling: touch; }
 #wht.wht-ph.wht-v-zoo.wht-trayhand:not(.wht-actson) .wht-hand.wht-many > .wht-card { flex: 0 0 auto; scroll-snap-align: start; }
+
+/* the journey: a drawn valley (valley.js) in the shared journey kit */
+.gxc.gxj-on { --gxj-head: #3a2614; --gxj-go: #2f7d3b; --gxj-road: #e9d3a0; --gxj-road-edge: #8a6a3a; --gxj-walk: #f2b01e; --gxj-walk-edge: #a8700f; --gxj-ahead: #b08a4e; --gxj-next: #d8562f; --gxj-done: #7cc68f; --gxj-ink: #2b2418; --gxj-dim: #5e5038; }
+.gxj-lv { background: #20140a !important; }

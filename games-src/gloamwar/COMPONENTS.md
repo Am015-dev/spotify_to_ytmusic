@@ -1,6 +1,6 @@
 # Basileia: components and how they map to the original's structure
 
-All counts are asserted by `rules-test.js`. Names, art, map geography and card content are our own.
+All counts are asserted by `rules-test.js`. Names, sentences and art are our own; card and hero functions are the published ones (CARDS.md).
 
 | Component | Count in Basileia | Original structure | Notes |
 |---|---|---|---|
@@ -18,8 +18,8 @@ All counts are asserted by `rules-test.js`. Names, art, map geography and card c
 | Companions | 7 + the Bearers | 7 + 2 bearers | levels 3,3,2,2,2,1,1 |
 | Other characters | Zoe Crowned, Kosmas the Kindled, the Hollow Wretch | 2 + 1 | |
 | Minions | 3 (each +1 Night Court die) | 3 | |
-| Event cards | 96 = 4 decks × 24 | 4 × 24 | character decks 24 character cards; strategy decks 12 muster + 12 army; every card has a combat half (initiative 1-9) |
-| Cards that stay in play | Empire 5, Night Court 4 | several per deck [unverified count] | |
+| Event cards | 96 = 4 decks × 24 | 4 × 24 | character decks 24 character cards; strategy decks 8 army + 16 muster (Empire), 11 army + 13 muster (Night Court); every card has a combat half (initiative 0-7) |
+| Cards that stay in play | Empire 7, Night Court 7 | same | CARDS.md, column Stays |
 | Watch tiles | 16 standard + 4 Empire special + 4 Night Court special | 16 + 8 | standard split [unverified] |
 | Lamps of Empire | 3 | 3 rings | flip to the Night Court when used |
 | Corruption (corruption) track | 0-12 | 0-12 | |
@@ -29,9 +29,9 @@ All counts are asserted by `rules-test.js`. Names, art, map geography and card c
 ## Card type mix
 | Deck | Character | Army | Muster | Stays in play |
 |---|---|---|---|---|
-| Empire character | 24 | 0 | 0 | 4 (Hidden Trail, Lamplight Vigil, Back Roads, The Monks Watch) |
-| Empire strategy | 0 | 12 | 12 | 1 (Hold the Walls) |
-| Night Court character | 24 | 0 | 0 | 2 (Hunters' Net, Hierax's Sermon) |
-| Night Court strategy | 0 | 12 | 12 | 2 (Threats and Bribes, Siege Ladders) |
+| Empire character | 24 | 0 | 0 | 4 |
+| Empire strategy | 0 | 8 | 16 | 3 |
+| Night Court character | 24 | 0 | 0 | 5 |
+| Night Court strategy | 0 | 11 | 13 | 2 |
 
-Effect families per deck (ours, same power curve): Company/hunt cards, companion or minion cards, recruitment, politics, extra moves and attacks, direct hits, draws and discards.
+What each card does: CARDS.md.
