@@ -59,6 +59,7 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 20:30 | all games with the old story | "wherever story mode is the ugly zig zag update to journey with difficulty gradual levels like crash kings (nebula eg), also include a story telling like stitchwise stories" | BRIEF-JOURNEY.md, one worker per game: 21 games (nebula-aces first, with the shared stage gx-story.js); then scenes for the journeys that have none |
 | 22 Dec 19:50 | stitchwise story (old chapter map) | "This is very bad. It looks very ugly and irrelevant to a journey mentioned. No story telling at all" | the old dotted map is never shown again; a journey brief always asks for a STORY with acted scenes, not only stops and a market |
 | 22 Dec 19:43 | stitchwise | "Keep both looks" (fabric and the old one) | choice on the title and in Settings; fabric.js stays a layer |
 | 22 Dec 19:24 | gloamwar (Basileia) | "Basileia paper look, yes" (saw map and battle screens) | paper and comic look is the default; the real map and cards come into it |
