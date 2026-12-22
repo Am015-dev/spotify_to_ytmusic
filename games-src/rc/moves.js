@@ -25,7 +25,7 @@ function staffWhy(pid,a){const p=pawnInfo(pid),hu=x=>{const c=x.c!=null?P(x.c):n
   for(const b of acts){const pws=b===a?b.pw.concat([pid]):b.pw;const ps=pws.map(pawnInfo).filter(Boolean);if(b!==a&&side!=null&&ps.some(q=>q.c!=null&&hu(q)!==side))continue;const n=actNeed(b);const lead=ps.some(q=>q.c!=null||q.f);if(b===a&&!lead&&ps.length>=n.max)return 'this job needs a character (or Friday) to lead it: keep a place free';const k=Math.max(Math.max(0,n.need-ps.length),lead?0:1);need+=k;const cs=ps.map(whoOf).filter(q=>q!=null);for(let j=0;j<k;j++)slots.push({t:actKind(b),cs,diff:diffJob(b)})}
   if(need>free)return 'not enough free pawns left to finish this job';
   // and each open place must have its own free pawn that may do that job (a character told 'can only build, rest' can't fill a gather; no mixing characters on a 'no mixing' round)
-  const can=(q,sl)=>q.c==null?!(G.noMix&&!sl.diff&&sl.cs.some(c=>c!=='fri'))&&!(sl.diff&&sl.cs.includes('fri')):((!P(q.c).only||P(q.c).only.includes(sl.t))&&!(G.noMix&&!sl.diff&&sl.cs.some(c=>c!==q.c))&&!(sl.diff&&sl.cs.includes(q.c))),mt=freeP.map(()=>-1);
+  const can=(q,sl)=>q.c!=null&&P(q.c).tr&&trNo(P(q.c),sl.t,sl.cs.includes(q.c))?false:q.c==null?!(G.noMix&&!sl.diff&&sl.cs.some(c=>c!=='fri'))&&!(sl.diff&&sl.cs.includes('fri')):((!P(q.c).only||P(q.c).only.includes(sl.t))&&!(G.noMix&&!sl.diff&&sl.cs.some(c=>c!==q.c))&&!(sl.diff&&sl.cs.includes(q.c))),mt=freeP.map(()=>-1);
   const aug=(si,seen)=>{for(let j=0;j<freeP.length;j++)if(!seen[j]&&can(freeP[j],slots[si])){seen[j]=1;if(mt[j]<0||aug(mt[j],seen)){mt[j]=si;return true}}return false};
   for(let si=0;si<slots.length;si++)if(!aug(si,[]))return 'not enough free pawns left that can finish this job';
   // a personal invention can only be led by its owner: an unled one needs the owner's free pawn kept for it
@@ -52,16 +52,16 @@ function startActions(){if(!planOpen())return 'not planning now';const pr=planPr
   for(const a of G.plan.acts){a.pw.sort((x,y)=>{const px=pawnInfo(x),py=pawnInfo(y);return (py.c!=null)-(px.c!=null)})}
   G.stk.push({f:'fn',k:'go'});run();R();return null}
 // ---------- skills ----------
-const PLANSKILLS=['thrifty','idea','hands','remedy','broth','peptalk','keeneye','recon','track','fortify','drive'];
-function skillWhy(ci,k){const c=P(ci);if(!c||c.dead)return 'not here';const s=CHARS[c.k].skills.find(x=>x.k===k);if(!s)return 'not this character';if(c.noSkills)return "can't use skills this round";if(c.used[k])return c.used[k]===2?'switched off for today':'already used this round';if(c.det<s.c)return `needs ${s.c} determination`;
+const PLANSKILLS=['noob','nerd','currents','dig','salted','elder','thrifty','idea','hands','remedy','broth','peptalk','keeneye','recon','track','fortify','drive'];
+function skillWhy(ci,k){const c=P(ci);if(!c||c.dead)return 'not here';const s=skillsOf(c).find(x=>x.k===k);if(!s)return 'not this character';if(c.noSkills)return "can't use skills this round";if(c.used[k])return c.used[k]===2?'switched off for today':'already used this round';if(c.det<s.c)return `needs ${s.c} determination`;
   if(!PLANSKILLS.includes(k))return s.reroll?'offered when you roll the dice':k==='rage'?'offered when you fight':k==='moonshine'?'offered in the weather phase':'not now';
-  if(G.phase!=='plan'||G.q||G.over)return 'use it while planning';
+  if(G.phase!=='plan'||G.q||G.over)return 'use it while planning';if(XSKILL[k])return XSKILL[k].why();
   switch(k){case 'thrifty':return thriftyTarget()?null:'plan a job that costs wood first';case 'idea':return G.inv.deck.length?null:'no inventions left in the deck';case 'hands':return G.plan.hands?'already active':null;
   case 'remedy':return food()-(planOpen()?committed().food:0)<1?'needs 1 spare food (the plan uses the rest)':living().some(x=>x.w>0)?null:'nobody is wounded';case 'keeneye':return G.discs.length?null:'no tokens left';case 'recon':return G.tileDeck.length>1?null:'no tiles left';
   case 'track':return G.hunt.length?null:'no beasts in the hunting deck';case 'drive':return G.beast.length?null:'the beast deck is empty';case 'fortify':return null}return null}
 function thriftyTarget(){let best=null,bw=0;for(const a of G.plan.acts){const w=actCost(a).wood;if(w>bw){bw=w;best=a}}return best}
-function useSkill(ci,k){const why=skillWhy(ci,k);if(why)return why;const c=P(ci);const s=CHARS[c.k].skills.find(x=>x.k===k);c.det-=s.c;c.used[k]=1;lg(`${c.nm} uses ${s.n}.`,'step');fx('skill',ci);
-  switch(k){
+function useSkill(ci,k){const why=skillWhy(ci,k);if(why)return why;const c=P(ci);const s=skillsOf(c).find(x=>x.k===k);c.det-=s.c;c.used[k]=1;lg(`${c.nm} uses ${s.n}.`,'step');fx('skill',ci);
+  if(XSKILL[k])XSKILL[k].use(c);else switch(k){
   case 'thrifty':{const t=thriftyTarget();lg(`${actLabel(t)} costs 1 wood less.`,'good');G.plan.thrifty=t.id;break}
   case 'idea':{invRefill();const top=G.inv.deck.slice(0,5);ask(ci,'Bright Idea: put one invention on the board',top.map(x=>({l:`${INVENTIONS[x].n}: ${INVENTIONS[x].x}`,art:'inv-'+x,frames:[{f:'fn',k:'addInv',key:x},{f:'fn',k:'setAside',keys:top.filter(y=>y!==x)}]})),{kind:'inv',force:1});break}
   case 'hands':G.plan.hands=1;lg('An extra pawn for a build action this round.','good');break;
@@ -82,11 +82,11 @@ function discText(k){const d=DISCS[k];if(d.sc!=null)return SCENARIOS[G.scen].fin
 // ---------- starting items ----------
 const PLANITEMS=['biscuits','bottle','pipe','stormglass'];
 function itemWhy(k){const it=G.items.find(i=>i.k===k);if(!it||it.uses<1)return 'not available';if(!PLANITEMS.includes(k))return {rum:'used at night',hammer:'place it as a build pawn',pistol:'offered when you fight',bible:'used by arranging the camp'}[k]||'not now';
-  if(G.phase!=='plan'||G.q||G.over)return 'use it while planning';if(k==='stormglass'&&G.wxEarly)return 'already read this round';if(k==='stormglass'&&!(wxTab()[G.round]||[]).length)return 'no weather dice this round';return null}
+  if(G.phase!=='plan'||G.q||G.over)return 'use it while planning';if(k==='stormglass'&&G.wxEarly&&(!G.x||!skyLeft().length))return 'already read this round';if(k==='stormglass'&&!(wxTab()[G.round]||[]).length)return 'no weather dice this round';return null}
 function useItem(k,ci){const why=itemWhy(k);if(why)return why;const it=G.items.find(i=>i.k===k);it.uses--;lg(`Used: ${ITEMS[k].n}${it.uses?' ('+it.uses+' use left)':' (used up)'}.`,'step');
   switch(k){case 'biscuits':gain('pfood',1,{});break;case 'bottle':weapon(1);break;
   case 'pipe':{const c=ci!=null?P(ci):living().sort((a,b)=>a.det-b.det)[0];gainDet(c,2);break}
-  case 'stormglass':{const r={};for(const d of wxTab()[G.round]){if(d==='rain')r.rain=DICE['weather-rain'][rnd(6)];if(d==='snow')r.snow=DICE['weather-winter'][rnd(6)];if(d==='animals')r.animals=DICE['weather-animals'][rnd(6)]}G.wxEarly=r;lg(`The storm glass reads the sky: ${Object.values(r).join(', ')}.`,'big');break}}
+  case 'stormglass':{const r=Object.assign({},G.wxEarly);for(const d of wxTab()[G.round]){if(r[d])continue;if(d==='rain')r.rain=DICE['weather-rain'][rnd(6)];if(d==='snow')r.snow=DICE['weather-winter'][rnd(6)];if(d==='animals')r.animals=DICE['weather-animals'][rnd(6)]}G.wxEarly=r;lg(`The storm glass reads the sky: ${Object.values(r).join(', ')}.`,'big');break}}
   G.items=G.items.filter(i=>i.uses>0);R();return null}
 // ---------- kept treasures we use when we like ----------
 function markersOn(){const o=[],T={time:'the slow-going marker',beast:'the danger marker',food:'the +1 food marker',scorch:'the burnt-land marker'};

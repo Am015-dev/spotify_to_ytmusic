@@ -128,7 +128,7 @@
 | Forest rummage_hollow: discard limit is only the hand; drawing respects the 8-card limit. |  | in | logic-test.js R43 |
 | Forest barter_stump: at most 3 cards may be discarded (1 resource each). |  | in | logic-test.js R44 |
 | Forest meadow_bazaar: take 2 Meadow cards, then may play one of them for 1 fewer resource. |  | in | logic-test.js R45 |
-| Forest slots: 2- and 3-player games have one worker slot per Forest card. |  | part: forest places all exclusive: assumption, art icons not seen | logic-test.js R46 |
+| Forest slots: 2- and 3-player games have one worker slot per Forest card. |  | ours: every forest place takes one worker: our ruling, the place icons were not seen | logic-test.js R46 |
 | Forest slots: 4-player games have two slots per Forest card, never both for the same player. |  | in | logic-test.js R47 |
 | Haven: discard any number of cards, gain 1 resource of your choice per 2 discarded (odd card is wasted). |  | in | logic-test.js R48 |
 | Haven is shared: any number of workers may use it. |  | in | logic-test.js R49 |
@@ -136,7 +136,7 @@
 | Journey spots 5/4/3 are exclusive, the 2 spot is shared. |  | in | logic-test.js R51 |
 | Journey: you must discard cards equal to the spot value (needs that many in hand); worker stays forever and scores its value. |  | in | logic-test.js R52 |
 | A player may send more than one worker to the Journey. |  | in | logic-test.js R53 |
-| A worker may be placed on an unoccupied Destination card in your own city (each holds one worker). |  | part: one worker per destination card: assumption, book silent | logic-test.js R54 |
+| A worker may be placed on an unoccupied Destination card in your own city (each holds one worker). |  | ours: one worker per destination card: our ruling, the book is silent | logic-test.js R54 |
 | Opponents may only visit Lantern Rest and Dovecote Depot in your city (marked Open); other Destinations are closed to them. |  | in | logic-test.js R55 |
 | Visiting an opponent's open Lantern Rest/Dovecote Depot gives the owner 1 point token. |  | in | logic-test.js R56 |
 | Dovecote Depot needs at least 2 cards in hand to be used. |  | in | logic-test.js R57 |
@@ -148,14 +148,14 @@
 | A basic event cannot be claimed without the required cards. |  | in | logic-test.js R63 |
 | Each event can be achieved by only one player. |  | in | logic-test.js R64 |
 | Basic events: each colour requirement counts the right colour (Destination=red, Governance=blue, Traveler=tan). |  | in | logic-test.js R65 |
-| Claiming an event consumes a worker that is recalled normally at Prepare for Season. |  | part: worker on an event returns at Prepare: assumption, book silent | logic-test.js R66 |
+| Claiming an event consumes a worker that is recalled normally at Prepare for Season. |  | ours: the worker comes home at Prepare: our ruling, the book is silent | logic-test.js R66 |
 | Once achieved, an event stays yours even if you later lose the cards. |  | in | logic-test.js R67 |
 | Special event requirements: each special event needs its two named cards in your city (checked for all 15 pair events). |  | in | logic-test.js R68 |
 | Special events: all 16 exist with the published card pairs. |  | in | logic-test.js R69 |
 | Event Grand Market Scheme: give up to 3 resources to rivals, take 2 point tokens for each. |  | in | logic-test.js R70 |
 | Event Hurry-Scurry Dash: return one deployed worker to hand; worth 4 points. |  | in | logic-test.js R71 |
 | Event Night of Sparklers: place up to 3 of your twigs on it; 2 points each at game end. |  | in | logic-test.js R72 |
-| Event Lost Parchments Unearthed: reveal 5 cards; each goes to hand or beneath the event (1 point each). |  | part: fate of unchosen revealed cards: assumption | logic-test.js R73 |
+| Event Lost Parchments Unearthed: reveal 5 cards; each goes to hand or beneath the event (1 point each). |  | ours: every revealed card goes to hand or beneath the event, none is thrown away: our ruling | logic-test.js R73 |
 | Event Acorn Bandits Seized: move up to 2 Critters from your city beneath it; 3 points each. |  | in | logic-test.js R74 |
 | Event Marsh Fever Remedy: pay 2 berries and discard 2 cards from your city; worth 6 points. |  | in | logic-test.js R75 |
 | Event Wingborne Healers: 3 points per Goodman Vole+Goodwife Vole pair in all cities. |  | in | logic-test.js R76 |
@@ -202,7 +202,7 @@
 | Midsummer Green: draw 2 cards. |  | in | logic-test.js R117 |
 | Reedpunt Toad: gain 2 twigs per Bramble Allotment in your city. |  | in | logic-test.js R118 |
 | Goodman Vole: if paired with a Goodwife Vole and you own a Bramble Allotment, gain any 1 resource on play and every production; unpaired gives nothing. |  | in | logic-test.js R119 |
-| Tinder Chipmunk: re-run one other Production card in your city (not itself). |  | part: self-copy barred: assumption | logic-test.js R120 |
+| Tinder Chipmunk: re-run one other Production card in your city (not itself). |  | ours: it may not pick itself: our ruling, stops an endless loop | logic-test.js R120 |
 | Tinder Chipmunk (re-run): copying Kindling Raft gives 2 extra twigs. |  | in | logic-test.js R121 |
 | Echo Mole: mimic one Production card in a rival's city. |  | in | logic-test.js R122 |
 | Poultice Badger: spend up to 3 berries, take a point token for each. |  | in | logic-test.js R123 |
@@ -255,7 +255,7 @@
 | Solo: Old Grimbeard blocks the top-left Forest card and the 3-twig space at start. |  | in | logic-test.js R170 |
 | Solo: after each card you play, a d8 roll takes that Meadow slot's card into his city (colours/totals only). |  | in | logic-test.js R171 |
 | Solo: his score is 2 per card in his city (3 per Prosperity card), plus 3 per basic event he holds, plus point tokens given to him. |  | in | logic-test.js R172 |
-| Solo: you win only with strictly more points than Old Grimbeard (tie = loss). |  | part: solo tie counts as loss: assumption, book says beat | logic-test.js R173 |
+| Solo: you win only with strictly more points than Old Grimbeard (tie = loss). |  | ours: a tie is a loss: our ruling, the book only says beat | logic-test.js R173 |
 | Solo: he receives resources/cards you must give a rival as discards; Lantern Rest and Dovecote Depot in his city may be visited, giving him 1 point. |  | in | logic-test.js R174 |
 | Solo: Prepare for Season moves his Forest/basic workers and blocks Meadow slots 1,2,3,4 over the year. |  | in | logic-test.js R175 |
 | Solo difficulty: each special event you did not achieve scores 3 for him (Grumpy) or 6 (Gruff, Ghastly) -- with 4 events in play. |  | in | logic-test.js R176 |
@@ -301,12 +301,12 @@
 | Every critter names a real building (or any) as its free home. |  | in | logic-test.js R216 |
 | The card that is planted in a rival city can move in free through its named building. |  | in | logic-test.js R217 |
 | First player: the most humble player starts. |  | ours: seat 1 starts |  |
-| Solo is a run of three games in a row, each with a harder rival; you must win each year. |  | part: each difficulty can be chosen, no three-game run | logic-test.js R176 |
-| When several Meadow cards are taken in one action, take all first, then refill. |  | part: no test names it |  |
-| A card or goods given to a player with no room are discarded; an opponent with room must be chosen if there is one. |  | part: no test for the must-choose-one-with-room part | logic-test.js R22 |
-| Point tokens on a card are lost if the card leaves the city. |  | part: no test |  |
-| Toppled Hall may be played in a full city; no other card may be discarded just to make room. |  | part: only the Hall half has its own test | logic-test.js R102 |
-| Meadow cards numbered 1 to 8 for the solo die, top left to bottom right. |  | part: no test of the numbering order | logic-test.js R171 |
+| Solo is a run of three games in a row, each with a harder rival; you must win each year. |  | in | logic-test.js R176, R224 |
+| When several Meadow cards are taken in one action, take all first, then refill. |  | in | logic-test.js R219 |
+| A card or goods given to a player with no room are discarded; an opponent with room must be chosen if there is one. |  | in | logic-test.js R22, R220 |
+| Point tokens on a card are lost if the card leaves the city. |  | in | logic-test.js R221 |
+| Toppled Hall may be played in a full city; no other card may be discarded just to make room. |  | in | logic-test.js R102, R222 |
+| Meadow cards numbered 1 to 8 for the solo die, top left to bottom right. |  | in | logic-test.js R171, R223 |
 
 ### Old schemer cards (2018, off by default): not started
 

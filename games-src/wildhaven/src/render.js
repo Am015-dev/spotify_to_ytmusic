@@ -3,11 +3,12 @@
 var WHR = (function () {
   'use strict';
   var N = window.WH_NAMES || {}, D = WH.DATA, CARD = WH.CARD;
+  if (N.icons) N.icons.sea = 'Sea animal'; if (N.buildings) { N.buildings.tank2 = 'Small Tank'; N.buildings.tank5 = 'Big Tank'; }   // the Sea Wing's own words
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function nm(id) { return (N.cards && N.cards[id]) || (CARD[id] && CARD[id].name) || id; }
   function actName(a) { return (N.actions && N.actions[a]) || a; }
   function bldName(b) { return (N.buildings && N.buildings[b]) || (CARD[b] && CARD[b].name) || b; }
-  function homeName(c) { var b = !c.std && c.sp && c.sp[0] && { pz: 'petting', rh: 'reptile', av: 'aviary' }[c.sp[0].t]; return b ? bldName(b) : ''; }   // an animal that only lives in a special building
+  function homeName(c) { var b = !c.std && c.sp && c.sp[0] && { pz: 'petting', rh: 'reptile', av: 'aviary', aq: c.sp[0].n > 2 ? 'tank5' : 'tank2' }[c.sp[0].t]; return b ? bldName(b) : ''; }   // an animal that only lives in a special building
   function iconName(k) { return (N.icons && N.icons[k]) || k; }
   var ACTIMG = { animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' };
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -205,9 +206,10 @@ var WHR = (function () {
     E: 'The spaces around the lake pay back 2 money each.', F: 'Trade dock: build beside it, then sell 1 hand card a turn for 3 money.',
     G: 'Garden kitchen: every built space around it pays 1 money at each break.', H: 'Study house: build beside it, then every animal may miss 1 condition.',
     I: 'Three spaces give a free kiosk. Cover all three: every kiosk pays 1 more.', J: 'Three patron spaces each find you a sponsor. Cover all three: sponsors count 1 level lower.' };
-  function mapInfo(id) { var m = D.maps.filter(function (x) { return x.id === id; })[0]; return m ? { id: id, name: m.name, text: MAPTX[id], tag: m.tag } : null; }
+  MAPTX.K = 'Ferry steps: a building beside water brings 1 money.'; MAPTX.L = 'Old quarry: a building beside 2 or more rock spaces brings 1 appeal.';
+  function mapInfo(id) { var m = D.maps.concat(D.newMaps).filter(function (x) { return x.id === id; })[0]; return m ? { id: id, name: m.name, text: MAPTX[id], tag: m.tag } : null; }
   function mapPreview(id) {   // the bare map, for choosing one
-    var m = D.maps.filter(function (x) { return x.id === id; })[0], b = m.kiosk ? [{ type: 'kiosk', cells: [m.kiosk], an: [], printed: true }, { type: 'enc3', cells: m.enc3.slice(), an: [] }] : [];
+    var m = D.maps.concat(D.newMaps).filter(function (x) { return x.id === id; })[0], b = m.kiosk ? [{ type: 'kiosk', cells: [m.kiosk], an: [], printed: true }, { type: 'enc3', cells: m.enc3.slice(), an: [] }] : [];
     var s = map({ pl: [{ map: id, bld: b, got: {} }] }, 0, {}); s.setAttribute('aria-label', m.name); return s;
   }
   /* ground: a tile picture (tile-grass / tile-water / tile-rock / tile-path) when present, else a drawn texture; any image size fits
@@ -238,7 +240,7 @@ var WHR = (function () {
     straw: ['#fbe08f', '<path d="M3 8l9 3M15 5l9 4M6 20l10-2M18 24l9-3" stroke="#c9a54c" stroke-width="1.1"/>'],
     net: ['#cdebc0', '<path d="M0 0L30 30M30 0L0 30" stroke="#a9cf98" stroke-width=".8" opacity=".7"/>'],
     paving: ['#fbeccb', '<path d="M0 10h30M0 20h30M10 0v10M22 10v10M6 20v10" stroke="#ecd3a2" stroke-width=".9"/>'] };
-  var PENKIND = { reptile: 'sand', aviary: 'net', petting: 'straw', kiosk: 'paving', pavilion: 'paving' };
+  var PENKIND = { reptile: 'sand', aviary: 'net', petting: 'straw', kiosk: 'paving', pavilion: 'paving', tank2: 'wet', tank5: 'wet' };
   function penGround(I, b) {
     if (PENKIND[b.type]) return PENKIND[b.type];
     var w = 0, r = 0; b.cells.forEach(function (k) { (I.nb[k] || []).forEach(function (n) { var t = I.cells[n].t; if (WH.MAP.isT(t, 'W')) w++; if (WH.MAP.isT(t, 'R')) r++; }); });
@@ -518,6 +520,7 @@ var WHR = (function () {
       case 'trance': return 'Copy ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival') + "'s " + actName(mv.a) + plusX(mv);
       case 'pilf': return 'Give ' + mv.give;
       case 'target': return 'Take from ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival');
+      case 'twist': { var tw = WH.API.twistOf(mv.o); return actName(tw.a) + ': ' + tw.name + '. ' + tw.text; }
       case 'again': return mv.yes ? 'Yes, do ' + actName(G.pend[G.pend.length - 1].a) + ' again' : 'No, once is enough';
       case 'drive': return 'Push ' + actName(mv.a) + plusX(mv);
       case 'driveX': return 'Push ' + actName(mv.a) + ' (X-token)';
@@ -526,7 +529,7 @@ var WHR = (function () {
     }
   }
   function plusX(mv) { return mv.x ? ' with ' + mv.x + ' X-token' + (mv.x > 1 ? 's' : '') : ''; }
-  function unis(u) { var x = (D.unis || []).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
+  function unis(u) { var x = (D.unis || []).concat(D.sea.schools).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
   function chooseName(o) {
     var M = { m5: '+5 money', m10: '+10 money', enc3: 'Free size 3 enclosure', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', rep2: '+2 reputation', x3: '+3 X-tokens', card: 'Draw a card', worker: 'Wake a helper', tileOrMoney: 'Bonus tile or money', upgrade: 'Upgrade an action card', cp1: '+1 conservation', cp2: '+2 conservation', kiosk: 'Free kiosk', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', house: 'Free reptile house or aviary' };
     if (BONUS[o] && INCOME.test(o)) return BONUS[o][1] + ', now and at every break';
@@ -536,7 +539,7 @@ var WHR = (function () {
   function logLine(G, e) {
     var who = (G.seats[e.seat] && G.seats[e.seat].name) || 'Seat ' + (e.seat + 1);
     if (e.what === 'game over') return 'The game is over.';
-    var what = String(e.what).replace(/\b(kiosk|pavilion|enc[1-5]|petting|reptile|aviary)\b/g, function (m) { return bldName(m); });
+    var what = String(e.what).replace(/\b(kiosk|pavilion|enc[1-5]|petting|reptile|aviary|tank[25])\b/g, function (m) { return bldName(m); });
     what = what.replace(/\((afr|ame|asi|aus|eur)\)/g, function (m, k) { return ({ afr: 'Africa', ame: 'Americas', asi: 'Asia', aus: 'Australia', eur: 'Europe' })[k]; }).replace(/\bu([1-3])\b/g, 'university $1');
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');

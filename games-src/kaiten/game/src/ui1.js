@@ -62,6 +62,12 @@ const avatarS = (i, size) => avatarC(chefOf(i), size);
 function campPic(el, c) { const im = new Image(); im.alt = ''; im.className = 'campp'; im.decoding = 'async'; im.onload = () => { el.replaceChildren(im); }; im.src = 'media/camp-' + PN[c % 5].toLowerCase() + '.webp'; return el; }
 const iconS = (name, size, type) => cached('i|' + name + '|' + size + '|' + (type || ''), () => KIT.iconSVG(name, type ? { size, type } : { size }));
 const counterURL = s => { const seat = chefOf(s); return KIT.ART.counter ? 'linear-gradient(180deg,rgba(42,18,12,.16),rgba(42,18,12,0) 22%),linear-gradient(0deg,' + chefP(seat).c + ' 6px,transparent 6px),url("' + KIT.ART.counter + '") 0 0/auto 100% repeat-x' : cached('c|' + seat, () => 'url("' + KIT.dataURL(KIT.counterSVG({ w: 360, h: 120, seat, standalone: true }).replace('<svg ', '<svg preserveAspectRatio="none" ')) + '") center/100% 100%'); };
+// x1: while colours count, every dish wears a dot of its colour (kit drawings and the canvas table)
+const SOY_TAGS = {}; for (const k in D.colour) SOY_TAGS[k] = D.colourHex[D.colour[k]];
+let soyOn = false;
+function soyTags() { const on = !!(G && G.soy); if (on === soyOn) return; soyOn = on; KIT.tags(on ? SOY_TAGS : null); _art.clear(); _nodes.clear(); const b = $('#belt'); if (b) b.replaceChildren(); }
+const soyWanted = () => lsGet('kk_x1') === '1';
+const colN = n => n + (n === 1 ? ' colour' : ' colours');
 function cardNode(type, w, on) { return KIT.cardEl(type, on ? { w, variant: 'nigiri', on } : { w }); }
 function cardDiv(type, w, on) { const d = h('div.cd'); d.style.width = w + 'px'; d.style.height = Math.round(w * 1.4) + 'px'; d.appendChild(cardNode(type, w, on)); return d; }
 // a small row of cards (one per dish, each w px wide), e.g. the Seaweed Rolls on a counter
@@ -119,6 +125,7 @@ function groupsOf(s, tab, sc) {
   }
   if (c.wasabiUnused) mk('wasabi', { type: 'wasabi', n: c.wasabiUnused, pts: 0, hint: 'next ×3', cls: 'wait', pulse: true, tip: c.wasabiUnused + ' Fire Paste waiting. Your next nigiri scores triple.' });
   if (c.chop) mk('chop', { type: 'chop', n: c.chop, pts: 0, hint: 'take 2', cls: 'ok', tip: 'Twin Sticks: later, take two dishes in one turn.' });
+  if (c.soy) { const p = sc.rs[s].soy, top = Math.max(...sc.rs.map(r => r.colours)); mk('soy', { type: 'soy', n: c.soy, pts: p, hint: p ? ptsT(p) : c.colours + ' of ' + top, cls: p ? 'ok' : 'wait', tip: colN(c.colours) + ' on this counter; the most at the table is ' + top + '. Each bowl scores 4 for the most.' }); }
   const pud = t.filter(e => tkey(e.id) === 'pudding').length;
   if (UI.fz && UI.fz.roundEnd) for (const g of out) if (!g.pts) { g.hint = '+0'; g.cls = 'wait'; g.pulse = false; }   // the count: what is not finished scores nothing (short tags, so the whole tray fits)
   return { list: out, pudNow: pud };
@@ -150,6 +157,7 @@ function whyPick(ids) {
   if (x === 'dumpling') return 'Each extra bun is worth more: now ' + KK.dumplingPts(c.dumpling) + ' after, then ' + KK.dumplingPts(c.dumpling + 1) + '.';
   if (ICONS[x]) return 'Roll icons race for the most this round (6 points, second 3).';
   if (NIG[x]) return c.wasabiUnused ? 'Your Fire Paste is waiting: this nigiri scores triple (+' + NIG[x] * 3 + ').' : 'A nigiri is worth ' + NIG[x] + ' point' + (NIG[x] > 1 ? 's' : '') + ' straight away.';
+  if (x === 'soy') return 'At the end of the round: 4 points if your counter has the most colours.';
   if (x === 'wasabi') return 'Fire Paste triples the next nigiri you serve.';
   if (x === 'chop') return 'Twin Sticks let you serve two plates on a later turn.';
   if (x === 'pudding') return 'Custard is kept to the end of the game: most scores +' + D.puddingMost + ', fewest loses ' + D.puddingFewest + '.';
@@ -179,14 +187,14 @@ function markCur(s) {
   if (PX.on) { PX.dirty = true; pxDirty(); }
 }
 // ---- "what just happened": after every reveal, one line per diner with the score change and its cause
-const CATN = { maki: 'roll race', tempura: 'a pair of prawns', sashimi: 'a set of three fish', dumpling: 'each bun is worth more', nigiri: 'a nigiri scores at once', wasabi: 'tripled by Fire Paste' };
+const CATN = { maki: 'roll race', tempura: 'a pair of prawns', sashimi: 'a set of three fish', dumpling: 'each bun is worth more', nigiri: 'a nigiri scores at once', wasabi: 'tripled by Fire Paste', soy: 'the colour count' };
 function buildNews(before, after, picks, scored) {
   const a = liveScores(before), b = liveScores(after), mkA = makiRank(a.map(r => r.icons)), mkB = makiRank(b.map(r => r.icons));
   const lines = picks.map(pk => {
     const s = pk.seat, d = b[s].total - a[s].total, keys = pk.cards.map(c => c.key), why = [];
     const served = pk.cards.map(c => TY[c.key].name + (NIG[c.key] && c.w >= 0 ? ' on Fire Paste' : '')).join(' + ');
     const plays = keys.some(k => ICONS[k]);
-    for (const k of ['tempura', 'sashimi', 'dumpling', 'nigiri', 'wasabi']) { const x = b[s][k] - a[s][k]; if (x) why.push((x > 0 ? '+' : '−') + Math.abs(x) + ' ' + CATN[k]); }
+    for (const k of ['tempura', 'sashimi', 'dumpling', 'nigiri', 'wasabi', 'soy']) { const x = b[s][k] - a[s][k]; if (x) why.push((x > 0 ? '+' : '−') + Math.abs(x) + ' ' + CATN[k]); }
     const mx = b[s].maki - a[s].maki;
     if (mx) why.push((mx > 0 ? '+' : '−') + Math.abs(mx) + ' roll race' + (mkB[s].rank === 1 ? ': most rolls' : mkB[s].rank === 2 ? ': second most rolls' : ': overtaken'));
     const notes = [];

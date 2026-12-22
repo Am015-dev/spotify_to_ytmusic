@@ -28,7 +28,7 @@ function lpHide() { const b = $('#lpb'); if (b) b.remove(); clearTimeout(LP.hide
 function lpShow(el) {
   const k = el.dataset.lp || ''; let icon = '', title = '', text = '', full = false;
   if (k.indexOf('chip:') === 0) { const key = k.slice(5); icon = chipHTML(key, 40); title = D.COLORS[key[0]].name; text = chipShort(key); }
-  else if (k === 'fort') { const c = D.FORTUNE.find(x => x.id === (G && G.fcard)); if (!c) return; icon = '<span class="lpk ' + c.kind + '">' + (c.kind === 'blue' ? 'ALL DAY' : 'NOW') + '</span>'; title = c.name; text = fortShort(c); full = c.text; icon = '<img class="lpimg" src="media/fortune-' + c.id + '.webp" alt="" onerror="this.remove()">' + icon; }
+  else if (k === 'fort') { const c = fcardOf(G && G.fcard); if (!c) return; icon = '<span class="lpk ' + c.kind + '">' + (c.kind === 'blue' ? 'ALL DAY' : 'NOW') + '</span>'; title = c.name; text = fortShort(c); full = c.text; icon = '<img class="lpimg" src="media/fortune-' + c.id + '.webp" alt="" onerror="this.remove()">' + icon; }
   else return;
   if (UI.rsOpen && !el.closest('#rs')) return;   // W471: never on top of the day report
   lpHide(); const b = h('div#lpb', { role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, h('span.lpi', { html: icon }), h('div.lpt', h('b', title), h('div', text), full && full !== text ? h('div.lpfull', full) : null));
@@ -218,7 +218,7 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
 const STALL_DO = { none: 'No power, cheapest', black: 'Most moths: drop moves', g1: 'Last two chips: ruby', g2: 'Last two: free chip', g3: 'Whites at 7: go on', g4: 'Last two: buy a drop',
   b1: 'Peek, then pick one', b2: 'Shields next chips', b3: 'On a ruby: +1 ruby', b4: 'On a ruby: points', r1: '+1 after an orange', r2: 'Set aside, add later', r3: 'After a white: jumps', r4: 'White 1s move 2',
   y1: 'Removes a white', y2: 'Next chip moves ×2', y3: 'Whites may reach 8+', y4: 'Moves extra spaces', p1: 'Day-end bonus', p2: 'Trade in for prizes', p3: 'Far along: points', p4: 'Upgrades a chip',
-  g5: 'Starts tomorrow\'s pot', g6: 'Last two: roll the die', b5: 'With oranges: points', b6: 'After white 1s: rubies', r5: 'As far as your best red', r6: 'One more chip, laid aside', y5: 'Adds the next chip\'s number', y6: 'Pay a ruby: 3 further', p5: 'A second shopping', p6: 'Scores the next chip', k5: 'Goes left, drop moves', k6: 'Furthest moth: drop moves', t1: 'Moves with your rat', t2: 'Copies the chip before' };
+  g5: 'Starts tomorrow\'s pot', g6: 'Last two: roll the die', b5: 'With oranges: points', b6: 'After white 1s: rubies', r5: 'As far as your best red', r6: 'One more chip, laid aside', y5: 'Adds the next chip\'s number', y6: 'Pay a ruby: 3 further', p5: 'A second shopping', p6: 'Scores the next chip', k5: 'Goes left, drop moves', k6: 'Furthest moth: drop moves', t1: 'Moves with your rat', t2: 'Copies the chip before', t3: '1 more essence', t4: 'Moves by your colours', t5: 'A chip may go back', t6: 'Moves by your whites' };
 const STALL_DO3 = { none: 'Cheapest', black: 'Moths: drop', g1: 'Late: ruby', g2: 'Late: chip', g3: 'Go on at 7', g4: 'Late: drop', b1: 'Peek, then pick', b2: 'Shields chips', b3: 'On ruby: +1', b4: 'On ruby: points', r1: '+1 after orange', r2: 'Set aside', r3: 'Jumps after white', r4: 'White 1s go 2', y1: 'Removes a white', y2: 'Next chip x2', y3: 'More whites ok', y4: 'Moves extra', p1: 'Day-end bonus', p2: 'Trade for prizes', p3: 'Far: points', p4: 'Upgrades a chip' };   // R28: the 3-column stalls say it in fewer words, never cut by an ellipsis
 function marketEl(p, q) {
   const wrap = h('div.mkt'); const coins = q.d.coins, sel = UI.shopSel = (UI.shopSel || []).filter(k => G.supply[k] > 0);
@@ -249,7 +249,7 @@ function marketEl(p, q) {
   stalls.addEventListener('click', ev => { const b = ev.target.closest('.tok,.rbt'), sx = ev.target.closest('.stall,.rbar'); if ((b && b.classList.contains('tcut')) || (!b && sx && sx.querySelector('.tout'))) { const s = sx; if (s) setTimeout(() => { const ns = s.isConnected ? s : null; if (ns) ns.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 0); } });
   { const k = UI.shopPick, bk = k ? CF.bookOf(G, k[0]) : null;
     const ri = UI.shopInfo && UI.rubyShown ? RUBY_INFO[UI.shopInfo] : null;
-    let line = 'Tap a chip to see what it does. Buy up to 2, different colours.', buy = null;
+    let line = q.d.one ? 'One chip for these coins, apart from your shopping.' : q.d.extra ? 'A second stall: up to 2 chips, apart from your shopping.' : 'Tap a chip to see what it does. Buy up to 2, different colours.', buy = null;
     if (ri) line = h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1));
     else if (bk) {
       const price = CF.price(G, k[0], +k.slice(1)), on = sel.indexOf(k) >= 0, rest = sel.filter(x => x[0] !== k[0]).reduce((a, x) => a + CF.price(G, x[0], +x.slice(1)), 0);

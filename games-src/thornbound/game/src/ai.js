@@ -16,7 +16,7 @@ const own=id=>(id/100)|0;const NREG=3;
 function mkRng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function hashStr(h,x){h=Math.imul(h^(x|0),2246822519)>>>0;h^=h>>>13;return h>>>0}
 function viewSeed(G,seat,salt){let h=0x9e3779b9^(salt||0);h=hashStr(h,seat);h=hashStr(h,G.round);h=hashStr(h,G.logN);h=hashStr(h,G.q?G.q.kind.length*31+G.q.title.length:0);h=hashStr(h,G.pl[seat].inf);for(const id of G.pl[seat].hand)h=hashStr(h,id+1);for(const s of G.pl)h=hashStr(h,s.inf*7+s.lore);return h}
-const cd=(S,id)=>{const k=id%100;return k<14?D.BASIC[k]:D.SITE[S.pl[own(id)].fac][k-14]};
+const cd=(S,id)=>{const k=id%100;if(S.sim&&S.sim.s===own(id)){if(k>=50)return {id:'seed',nm:'seed '+(k-50),kind:'seed',s:k-50,ar:'',tr:[],cm:[],v:0,l:0,lc:0,fx:[],txt:''};return TB.SOLO.CARDS[k]}return k<14?D.BASIC[k]:D.SITE[S.pl[own(id)].fac][k-14]};
 const nameOf=(S,id)=>TB.cardName(S,id);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const sum=a=>a.reduce((x,y)=>x+y,0);

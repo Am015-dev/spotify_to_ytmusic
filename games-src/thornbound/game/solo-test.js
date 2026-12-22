@@ -3,6 +3,7 @@ require('./src/data.js');
 require('./src/solo-data.js');
 require('./src/engine.js');
 require('./src/solo.js');
+require('./src/ai.js');
 const TB=globalThis.TB;
 const S=TB.SOLO, solo=TB.solo, I=TB.internal;
 
@@ -371,6 +372,453 @@ test('order: Regions of the current Root card',()=>{
   const G=scene();
   G.sim.cr=2;
   eq(solo.order(),[1,0,2],'order of ROOT[2]');
+});
+
+// ---- engine hooks: the first Spring, played by first legal moves
+
+test('first Spring: Bramble bids a seed, places 3 face-down cards and a Herald; invariants hold',()=>{
+  for(let seed=1;seed<=30;seed++){
+    const G=TB.newGame({players:[{faction:'clans',name:'Reedfolk'}],seed});
+    const s=G.sim.s;
+    let n=0;
+    while(G.phase!=='summer'&&n++<2000){
+      const p=TB.pending(G);
+      if(!p)throw new Error('seed '+seed+': no pending question before summer');
+      const mv=TB.moves(G,p.seats[0]);
+      if(!mv.length)throw new Error('seed '+seed+': no legal move for seat '+p.seats[0]);
+      const r=TB.apply(G,mv[0]);
+      if(!r.ok)throw new Error('seed '+seed+': apply failed '+r.err);
+      const E=TB.invariants(G);
+      if(E.length)throw new Error('seed '+seed+': '+E.join('; '));
+    }
+    if(G.phase!=='summer')throw new Error('seed '+seed+': never reached summer');
+    const P=G.pl[s];
+    ok(P.ks.some(T=>T)||G.sim.used.length>0,'seed '+seed+': no Kingdom Card and no used seed');
+    for(let r=0;r<3;r++){
+      const mine=G.reg[r].down.filter(id=>id>=0&&Math.floor(id/100)===s);
+      eq(mine.length,1,'seed '+seed+': Region '+r+' face-down cards of the Bramble');
+    }
+    ok(P.herald>=0&&P.herald<6,'seed '+seed+': Herald placed at '+P.herald);
+  }
+});
+
+// ---- Summer, Autumn, Winter, Cleanup: hand-built scenes with the engine hooks stubbed
+
+// Installs recording stubs on TB.internal for the duration of fn, then restores the originals.
+function stubbed(fn){
+  const names=['gainInf','stealInf','lg','locName','regionName','toDisc','leaveCouncil','cvotes','now','askPick','cname','attrition','drawUp','shuffle','cm','AG','PICKH'];
+  const saved={};
+  for(const k of names)saved[k]=I[k];
+  const G=scene();
+  const rec={gains:[],steals:[],disc:[],now:[],asks:[],att:[],drew:[],left:[],votes:{}};
+  I.gainInf=(seat,n,why)=>rec.gains.push([seat,n,why]);
+  I.stealInf=(th,v,n,why)=>rec.steals.push([th,v,n,why]);
+  I.lg=()=>{};
+  I.locName=l=>'Loc'+l;
+  I.regionName=r=>'R'+r;
+  I.toDisc=id=>rec.disc.push(id);
+  I.leaveCouncil=(ids,why)=>{
+    rec.left.push(...ids);
+    for(const c of Object.keys(G.council))G.council[c]=G.council[c].filter(x=>!ids.includes(x));
+  };
+  I.cvotes=(seat,c)=>((rec.votes[seat]||{})[c])||0;
+  I.now=(h,d)=>rec.now.push([h,d]);
+  I.askPick=(seat,kind,title,opts,h,ctx)=>rec.asks.push({seat,kind,title,opts,h,ctx});
+  I.cname=id=>'card'+id;
+  I.attrition=seat=>rec.att.push(seat);
+  I.drawUp=seat=>rec.drew.push(seat);
+  I.shuffle=a=>a;
+  I.cm=id=>{G.cmod[id]=G.cmod[id]||{tok:0};return G.cmod[id];};
+  I.AG={};I.PICKH={};
+  try{ fn(G,rec); }
+  finally{ for(const k of names)I[k]=saved[k]; }
+}
+// Clears the shared board state the Summer and Autumn procedures read.
+function board(G){
+  G.reg=[0,1,2].map(()=>({up:[],down:[]}));
+  G.council={relics:[],secrets:[],oaths:[]};
+  G.loc=[0,1,2,3,4,5].map(()=>({kc:[]}));
+  G.cmk={};G.cmod={};
+  G.fav={h:-1,u:0};
+  G.clash={r:0,parts:[0,1],cards:{},added:[],tp:0};
+}
+// Sets the Bramble's player fields for a hand-built scene.
+function player(G,o){
+  const P=G.pl[1];
+  Object.assign(P,{deck:[],disc:[],hand:[],site:[],lore:0,mk:[0,0,0,0,0,0],herald:-1,
+    supp:{b:0,l:0,x:[0,0,0],r:[0,0,0]}},o);
+  return P;
+}
+
+test('win: queues Herald reward, Location reward and region end at 2r+arrow',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{});
+    G.sim.cw=3;G.clash.r=1; // Will 3: arrow R -> 2*1+1 = 3
+    solo.win();
+    eq(rec.now,[['heraldRw',{seat:1,l:3}],['solLoc',{l:3}],['regionDone',undefined]],'queued steps');
+  });
+});
+
+test('tie: draws a card face-down into the Clash Region and counts a tie point',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{deck:[105]});
+    G.sim.s=1;G.clash.r=2;
+    solo.tie();
+    eq(G.reg[2].down,[105],'card face-down');
+    eq(G.clash.tp,1,'tie point');
+    eq(P.deck,[],'drawn from deck');
+  });
+});
+
+test('tie: an empty deck and discard adds nothing',()=>{
+  stubbed((G)=>{
+    board(G);player(G,{deck:[],disc:[]});
+    G.clash.r=0;
+    solo.tie();
+    eq(G.reg[0].down,[],'nothing added');
+    eq(G.clash.tp,0,'no tie point');
+  });
+});
+
+test('day: Log reveals a Thorn and grows a Briar, Rustle keeps the better tier',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{deck:[110,100]});
+    G.sim.main=0;G.sim.side=[];G.sim.deck=[5,6,7];G.sim.briar=[0,0,0];
+    G.clash.r=0;G.clash.cards={1:[119,104]};
+    solo.day();
+    eq(G.sim.main,5,'Thorn revealed');
+    eq(G.sim.briar[0],6,'Briar grew in the Clash Region');
+    eq(G.reg[0].down,[110],'better card face-down');
+    eq(G.clash.added,[110],'added list');
+    eq(rec.disc,[100],'other card discarded');
+  });
+});
+
+test('day: restrict array limits the cards that act',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{deck:[110,100]});
+    G.sim.main=0;G.sim.side=[];G.sim.deck=[5,6,7];G.sim.briar=[0,0,0];
+    G.clash.r=0;G.clash.cards={1:[119,104]};
+    solo.day([104]);
+    eq(G.sim.main,0,'Log not played');
+    eq(G.sim.briar[0],0,'no Briar');
+    eq(G.reg[0].down,[110],'Rustle still played');
+  });
+});
+
+test('day: a Log with a Briar already there reveals but does not grow',()=>{
+  stubbed((G)=>{
+    board(G);player(G,{});
+    G.sim.main=0;G.sim.side=[];G.sim.deck=[5,6];G.sim.briar=[9,0,0];
+    G.clash.r=0;G.clash.cards={1:[119]};
+    solo.day();
+    eq(G.sim.main,5,'Thorn revealed');
+    eq(G.sim.briar[0],9,'Briar unchanged');
+  });
+});
+
+test('heraldReward: Herald gives Influence, steals from co-Heralds and gains Council tokens once',()=>{
+  stubbed((G,rec)=>{
+    board(G);const P=player(G,{herald:2});
+    G.pl[0].herald=2;
+    G.sim.co.relics=2;
+    solo.heraldReward(2);
+    eq(rec.gains,[[1,1,'Herald Reward'],[1,2,'its Council tokens']],'gains');
+    eq(rec.steals,[[1,0,1,'Herald Reward']],'steal from co-Herald');
+    eq(G.sim.co.relics,1,'one relic token used');
+    ok(P.herald===2,'herald unchanged');
+  });
+});
+
+test('heraldReward: does nothing when the Herald is elsewhere',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{herald:0});
+    solo.heraldReward(2);
+    eq(rec.gains,[],'no gains');
+    eq(rec.steals,[],'no steals');
+  });
+});
+
+test('loc 0: Council with the most player Votes is cleared and gets 2 tokens',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{});
+    G.sim.cw=3; // suits: secrets, oaths, relics
+    G.council.oaths=[201,202];G.council.secrets=[301];
+    G.cmk.oaths={0:[1,2],1:[3,3]};
+    rec.votes={0:{oaths:3,secrets:1}};
+    G.sim.co={relics:0,secrets:0,oaths:0};
+    solo.loc(0);
+    eq(rec.gains,[[1,1,'Loc0']],'Location Influence');
+    eq(rec.left,[201,202],'oaths Council cleared');
+    eq(G.council.oaths,[],'empty');
+    eq(G.council.secrets,[301],'other Council untouched');
+    eq(G.cmk.oaths[0],[0,0],'player marker reset');
+    eq(G.sim.co.oaths,2,'tokens added');
+  });
+});
+
+test('loc 0: a tie or no Votes picks the first suit in the Will order',()=>{
+  stubbed((G)=>{
+    board(G);player(G,{});
+    G.sim.cw=3; // first suit: secrets
+    G.sim.co={relics:0,secrets:0,oaths:0};
+    solo.loc(0);
+    eq(G.sim.co.secrets,2,'first suit of Will gets tokens');
+    eq(G.sim.co.oaths,0,'others untouched');
+  });
+});
+
+test('loc: a Toll Bridge pays its owner 1 Influence',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{});
+    G.loc[3].kc=[{n:11,o:0},{n:5,o:0}];
+    solo.loc(3);
+    eq(rec.gains,[[1,S.LOC[3][0],'Loc3'],[0,1,'Toll Bridge']],'one toll only');
+  });
+});
+
+test('loc 1: gains 2 Lore',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{lore:0});
+    solo.loc(1);
+    eq(P.lore,2,'lore');
+  });
+});
+
+test('loc 2: takes the Favour, or gains 1 Influence if already held',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{});
+    solo.loc(2);
+    eq(G.fav,{h:1,u:3},'Favour taken');
+    solo.loc(2);
+    eq(rec.gains.slice(-1),[[1,1,'the Favour']],'Influence instead');
+  });
+});
+
+test('loc 4: queues a Wishing Well for each other player and registers the step',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{});
+    solo.loc(4);
+    eq(rec.now,[['solWell',{seat:0,left:2}]],'queued');
+    ok(typeof I.AG.solWell==='function','step registered');
+    ok(typeof I.PICKH.solWell==='function','answer registered');
+  });
+});
+
+test('loc 5: top three of the deck go to the discard, Blooms return to the top',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{deck:[101,110,102,103,104],disc:[]});
+    solo.loc(5);
+    eq(P.deck,[110,103,104],'Bloom on top, then rest of deck');
+    eq(P.disc,[101,102],'other cards discarded');
+  });
+});
+
+test('wishing well: asks for a discard from hand and deck, then asks again with one less',()=>{
+  stubbed((G,rec)=>{
+    board(G);const P=player(G,{deck:[120],hand:[201,202]});
+    solo.init();
+    I.AG.solWell({seat:1,left:2});
+    eq(rec.asks.length,1,'asked once');
+    const opts=rec.asks[0].opts.map(o=>o.k);
+    eq(opts,['deck','c201','c202'],'options');
+    eq(rec.asks[0].title,'Wishing Well: discard a card (2 left).','title');
+    I.PICKH.solWell(1,{k:'c201',id:201},{left:2});
+    eq(P.hand,[202],'card left hand');
+    eq(rec.disc,[201],'card discarded');
+    eq(rec.now,[['solWell',{seat:1,left:1}]],'asks again with left-1');
+  });
+});
+
+test('wishing well: fewer than 2 cards means attrition and a redraw',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{hand:[201]});
+    solo.init();
+    I.AG.solWell({seat:1,left:2});
+    eq(rec.att,[1],'attrition');
+    eq(rec.drew,[1],'drawn up');
+    eq(rec.asks,[],'no question');
+  });
+});
+
+test('ram: a lone Ram in a non-top Region gets a token and moves to the top wish Region',()=>{
+  stubbed((G)=>{
+    board(G);player(G,{});
+    G.sim.cw=3; // top wish in Region 0
+    G.reg[1].up=[103];
+    solo.ram();
+    eq(G.cmod[103].tok,1,'token');
+    eq(G.reg[1].up,[],'left Region 1');
+    eq(G.reg[0].up,[103],'moved to Region 0');
+  });
+});
+
+test('ram: two Active cards in a Region means no token',()=>{
+  stubbed((G)=>{
+    board(G);player(G,{});
+    G.sim.cw=3;
+    G.reg[2].up=[103,101];
+    solo.ram();
+    ok(!G.cmod[103]||!G.cmod[103].tok,'no token');
+    eq(G.reg[2].up,[103,101],'no move');
+  });
+});
+
+test('govern: the top wish suit gets a Council token',()=>{
+  stubbed((G)=>{
+    board(G);player(G,{});
+    G.sim.cw=3;G.sim.co={relics:0,secrets:0,oaths:0}; // Region 0 = secrets
+    solo.govern();
+    eq(G.sim.co.secrets,1,'secrets token');
+    eq(G.sim.co.oaths,0,'others unchanged');
+  });
+});
+
+test('secrets: markers stack on the lowest marked Location, else the Herald',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{herald:2});
+    G.sim.co={relics:0,secrets:3,oaths:0};
+    solo.secrets();
+    eq(P.mk,[0,0,3,0,0,0],'three markers on Herald Location');
+  });
+});
+
+test('secrets: a fourth marker triggers the Location, the rest go to the Herald',()=>{
+  stubbed((G,rec)=>{
+    board(G);const P=player(G,{herald:2});
+    G.sim.co={relics:0,secrets:5,oaths:0};
+    solo.secrets();
+    eq(P.mk[2],1,'four used, one left');
+    eq(rec.gains.slice(-1)[0][2],'Loc2','Location 2 rewarded');
+  });
+});
+
+test('secrets: no Herald means markers are not placed',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{herald:-1});
+    G.sim.co={relics:0,secrets:2,oaths:0};
+    solo.secrets();
+    eq(P.mk,[0,0,0,0,0,0],'no markers');
+  });
+});
+
+test('oaths: Supporters come back from the Lost Pile, then the Map',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{supp:{b:0,l:1,x:[1,0,0],r:[1,0,0]}});
+    G.sim.co={relics:0,secrets:0,oaths:2};
+    solo.oaths();
+    eq(P.supp.b,3,'bonus: every player below 2 Votes adds one');
+    eq(P.supp.l,0,'lost emptied');
+    eq(P.supp.x,[0,0,0],'Map x emptied');
+    eq(P.supp.r,[0,0,0],'Region 0 emptied');
+  });
+});
+
+test('oaths: no bonus when a player has enough Votes',()=>{
+  stubbed((G,rec)=>{
+    board(G);const P=player(G,{supp:{b:0,l:5,x:[0,0,0],r:[0,0,0]}});
+    rec.votes={0:{oaths:2}};
+    G.sim.co={relics:0,secrets:0,oaths:2};
+    solo.oaths();
+    eq(P.supp.b,2,'exactly the token count');
+    eq(P.supp.l,3,'Lost Pile');
+  });
+});
+
+test('autumn: Ram, Governing, Secrets, Oaths and 1 Lore in order',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{herald:-1});
+    G.sim.cw=3;G.sim.co={relics:0,secrets:0,oaths:0};
+    solo.autumn();
+    eq(G.sim.co.secrets,1,'governed');
+    eq(P.lore,1,'Lore');
+  });
+});
+
+test('menu: day and autumn steps call the matching procedures',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{herald:-1});
+    G.sim.cw=3;G.sim.co={relics:0,secrets:0,oaths:0};
+    G.sim.main=0;G.sim.side=[];G.sim.deck=[5];G.sim.briar=[0,0,0];
+    G.clash.cards={1:[119]};
+    solo.menu({step:'day',restrict:[]},G);
+    eq(G.sim.main,0,'day with empty restrict does nothing');
+    solo.menu({step:'autumn'},G);
+    eq(P.lore,1,'autumn ran');
+  });
+});
+
+test('winter: with an empty Site every 2 Lore becomes 1 Influence',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{lore:5,site:[]});
+    solo.winter();
+    eq(rec.gains,[[1,1,'the Root Cellar'],[1,1,'the Root Cellar']],'two Influence');
+    eq(G.pl[1].lore,1,'one Lore left');
+  });
+});
+
+test('winter: a Site that still has cards pays nothing',()=>{
+  stubbed((G,rec)=>{
+    board(G);player(G,{lore:5,site:[120]});
+    solo.winter();
+    eq(rec.gains,[],'nothing');
+    eq(G.pl[1].lore,5,'Lore kept');
+  });
+});
+
+test('cleanup: Map Supporters go 3 to the board and the rest lost; Thorns and Briars shuffled to the deck end; cards used',()=>{
+  stubbed((G)=>{
+    board(G);const P=player(G,{herald:2,supp:{b:0,l:0,x:[2,0,0],r:[2,0,0]}});
+    G.sim.main=4;G.sim.side=[7];G.sim.briar=[5,0,6];G.sim.deck=[9];
+    G.sim.will=[1];G.sim.cw=3;G.sim.root=[0];G.sim.cr=2;
+    solo.cleanup();
+    eq(P.herald,-1,'herald cleared');
+    eq(P.supp.b,3,'3 to board');
+    eq(P.supp.l,1,'rest to Lost Pile');
+    eq(P.supp.x,[0,0,0],'Map emptied');
+    eq(P.supp.r,[0,0,0],'Regions emptied');
+    eq(G.sim.deck,[9,4,7,5,6],'deck gets main, side, Briars at end');
+    eq(G.sim.main,0,'main reset');
+    eq(G.sim.side,[],'side reset');
+    eq(G.sim.briar,[0,0,0],'briars reset');
+    eq(G.sim.will,[1,3],'Will card used');
+    eq(G.sim.root,[0,2],'Root card used');
+    eq(G.sim.cw,-1,'cw reset');
+    eq(G.sim.cr,-1,'cr reset');
+  });
+});
+
+// Whole games: one computer player (seat 0, level normal) against the Bramble (seat 1), factions in turn, seeds 1-40.
+test('WHOLE GAMES: 40 solo games finish in Round 5 with invariants clean after every move',()=>{
+  const FACS=['nobility','clans','uprising','gathering'];
+  const t0=Date.now();
+  let wins=0,games=0,sumMe=0,sumBr=0;
+  const problems=[];
+  for(let seed=1;seed<=40;seed++){
+    const faction=FACS[(seed-1)%FACS.length];
+    const G=TB.newGame({players:[{faction,name:'Computer'}],seed});
+    let n=0;
+    while(G.phase!=='over'){
+      if(n++>20000){problems.push('seed '+seed+': no end after 20000 decisions');break}
+      const p=TB.pending(G);
+      if(!p){problems.push('seed '+seed+': stalled in '+G.phase+' '+G.step);break}
+      const s=p.seats[0];
+      const r=TB.apply(G,TB.AI.choose(G,s,'normal'));
+      if(!r||!r.ok){problems.push('seed '+seed+': move refused: '+(r&&r.err));break}
+      const inv=TB.invariants(G);
+      if(inv.length){problems.push('seed '+seed+': invariant after move: '+inv.slice(0,2).join('; '));break}
+    }
+    games++;
+    if(G.phase==='over'){
+      if(G.round!==5)problems.push('seed '+seed+': ended in Round '+G.round);
+      if(G.over.winner===0)wins++;
+      sumMe+=G.pl[0].inf;sumBr+=G.pl[1].inf;
+    }
+  }
+  const secs=(Date.now()-t0)/1000;
+  console.log('WHOLE GAMES: '+games+' games in '+secs.toFixed(1)+' s; computer win rate '+(100*wins/games).toFixed(1)+'% ('+wins+'/'+games+'); average score computer '+(sumMe/games).toFixed(1)+', Bramble '+(sumBr/games).toFixed(1));
+  if(problems.length)throw new Error(problems.slice(0,3).join(' | '));
+  ok(secs<60,'took '+secs.toFixed(1)+' s, over 60 s');
 });
 
 console.log('solo tests: '+passed+' passed, '+failed+' failed');

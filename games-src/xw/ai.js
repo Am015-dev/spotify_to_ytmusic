@@ -7,6 +7,7 @@ const LV={easy:{samples:3,noise:3.5,look:0},normal:{samples:6,noise:.6,look:0},h
 const LVSTEP=['dizzy','novice','easy','normal','hard','ace'],STYLE={bold:.6,balanced:1,cautious:1.4};// STYLE: how much a journey rival fears return fire
 // a journey rival's skill: the stop's own level, two steps down or up with the journey's level (one moved the win rate by 8 points only), one more down for the easier try
 function journeyLvl(base,level,easier){return LVSTEP[Math.max(0,Math.min(5,LVSTEP.indexOf(base)+(level==='easy'?-2:level==='hard'?2:0)-(easier?1:0)))]}
+const globalPS=s=>psOf(s);
 // expected damage of an attack with n attack dice into m defense dice, optionally with focus on either side
 function expDmg(n,m,af,df){const ah=n*(.5+(af?.25:0)),de=m*(.375+(df?.25:0));return Math.max(0,ah-de)+(ah>0?.08*n:0)}
 function threatTo(att,atkPose,def,defPose){const r=arcReach(atkPose,B(att),defPose,B(def),att.arc);if(!r)return 0;const rg=rangeOf(r.d);if(rg>3)return 0;
@@ -31,7 +32,7 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
 // a computer ship may start turned up to 45 degrees: it takes the facing with the fewest opening moves into a rock
 function aiTurnStart(s){const h0=s.h,hits=h=>{const at=Object.assign({},s,{h});return dialOf(s).filter(m=>{const p=finalPose(at,B(s),m);return offBoard(p,B(s))||G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tplPoints(at,B(s),m,6).some(q=>polyPointDist(q,R)<=TPL_W/2)})}).length};
   let best=h0,bv=hits(h0);for(const d of [15,-15,30,-30,45,-45]){const h=h0+d*Math.PI/180;const P=corners({x:s.x,y:s.y,h},B(s)),y0=s.side===0?RANGE:MAT-RANGE;if(!G.close&&P.some(c=>s.side===0?c.y>y0||c.y<0:c.y<y0||c.y>MAT))continue;if(G.ships.some(o=>o!==s&&polyOverlap(P,corners(o,B(o)))))continue;const v=hits(h)+Math.abs(d)/60;if(v<bv-1){bv=v;best=h}}s.h=normA(best)}
-function aiPlan(k){const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);const mine=alive().filter(s=>s.side===k&&!s.token).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
+function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);const mine=alive().filter(s=>s.side===k&&!s.token).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
   const enemyPoses=enemiesOf(mine[0]||{side:k}).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
   for(const s of mine){const opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(s,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
     // wingmen that move after this ship are still at their start positions when it arrives
@@ -57,19 +58,21 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   const moveActs=acts.filter(a=>a.a==='BR'||a.a==='BO'||a.a==='EH'||a.a==='DD').map(a=>a.a==='DD'?Object.assign({},a,{opts:a.opts.map(o=>({p:finalPose(s,B(s),o.m)}))}):a);let bestMove=null,bm=0;
   const base=enemiesOf(s).reduce((t,e)=>t+threatTo(s,here,e,EP(e))*2-threatTo(e,EP(e),s,here)*1.5,0);
   for(const a of moveActs)aiOpts(s,a).forEach(([o,i])=>{const p=o.p;let gain=0;for(const e of enemiesOf(s)){gain+=threatTo(s,p,e,EP(e))*2-threatTo(e,EP(e),s,p)*1.5}
-    const pen=a.a==='DD'?(onBar(s,'BO')?.6:1.6):(a.a==='EH'&&!onBar(s,'BR')?.6:0);if(gain-base-pen>bm+.3){bm=gain-base-pen;bestMove=[a.a,i]}});
+    const pen=o.bk?1:a.a==='DD'?(onBar(s,'BO')?.6:1.6):(a.a==='EH'&&!onBar(s,'BR')?.6:0);if(gain-base-pen>bm+.3){bm=gain-base-pen;bestMove=[a.a,i]}});
   if(bestMove&&(!shots.length||bm>1.2))return bestMove;
   const has=k=>acts.find(a=>a.a===k);
   if(has('PR')&&enemiesOf(envoy()).some(e=>threatTo(e,EP(e),envoy(),envoy())>0))return ['PR'];
-  const special=acts.find(a=>['PA','EX','SL'].includes(a.a));if(special&&special.a==='EX'&&shots.length)return ['EX'];if(special&&special.a==='SL')return ['SL',special.targets[0]];if(special&&special.a==='PA'&&!shots.length)return ['PA'];
+  if(has('SK')&&!shots.length)return ['SK'];if(has('RL')&&!shots.length&&!threats.length)return ['RL'];const special=acts.find(a=>['PA','EX','SL'].includes(a.a));if(special&&special.a==='EX'&&shots.length)return ['EX'];if(special&&special.a==='SL')return ['SL',special.targets[0]];if(special&&special.a==='PA'&&!shots.length)return ['PA'];
   if(acts.find(a=>a.a==='PM')&&enemiesOf(s).some(e=>within(e,s,2)))return ['PM'];
   const sab=acts.find(a=>a.a==='SB');if(sab&&!shots.length)return ['SB',sab.targets[0]];
   if(shots.length&&has('MK')&&(!threats.length||!has('F')))return ['MK'];// deadshot beats focus when nothing shoots back
   if(threats.length&&!shots.length&&has('JK'))return ['JK'];
+  if(pilotHas(s,'vika')&&has('E')&&shots.some(e=>!within(e,s,1)))return ['E'];// her evade token is a hit at range 2-3
   if(shots.length&&has('F'))return ['F'];
   if(has('TL')){const w=s.ups.some(u=>UPGRADES[u.id]&&UPGRADES[u.id].wpn&&UPGRADES[u.id].wpn.need==='TL'&&!u.gone);const t=has('TL').targets.map(ship).sort((a,b)=>remaining(a)-remaining(b));if(w||(!shots.length&&!threats.length))return ['TL',t[0].id]}
+  if(has('CL')&&!shots.length&&threats.length)return ['CL'];
   if(threats.length&&has('E'))return ['E'];if(has('F'))return ['F'];if(has('E'))return ['E'];if(has('TL'))return ['TL',has('TL').targets[0]];
-  const other=acts.find(a=>!['BR','BO','EH','DD','PM','SB','PA','EX'].includes(a.a)&&!a.targets&&!a.opts);if(other)return [other.a];return ['skip']}
+  const other=acts.find(a=>!['BR','BO','EH','DD','PM','SB','PA','EX','BN'].includes(a.a)&&!a.targets&&!a.opts);if(other)return [other.a];return ['skip']}
 // a free action someone offers this ship; null declines
 function aiFree(s,acts,why){if(why==='tarn'){// after attacking: only move if it gets clearly safer or lines up a better position
     const here={x:s.x,y:s.y,h:s.h};const v=p=>enemiesOf(s).reduce((t,e)=>t-threatTo(e,e,s,p),0);let best=null,bv=v(here)+.2;
@@ -83,6 +86,14 @@ function aiLockPick(f,ts){const t=ts.map(ship);const inArc=o=>{const r=arcReach(
 function aiJan(j,s,d){return j.alive&&!j.stress}// an extra attack die is worth her stress token
 // stand guard when an enemy could shoot both the guardian and a friend beside it, and the guardian can take it
 function aiBrink(s,fr){const can=(e,o)=>{const r=arcReach(e,B(e),o,B(o),e.arc);return !!r&&rangeOf(r.d)<=3};return remaining(s)>1&&enemiesOf(s).some(e=>can(e,s)&&fr.some(f=>can(e,f)))}
+// decloak towards the best place for the dial already set; stay hidden only while no enemy is near
+function aiDecloak(s,o){if(!enemiesOf(s).some(e=>within(e,s,3)))return null;const m=exColor(s,dialOf(s)[s.dial]),EP=enemiesOf(s).map(e=>[e,[{x:e.x,y:e.y,h:e.h}]]);
+  return o.map(x=>({x,v:scorePose(s,finalPose(x.p,B(s),m),m,EP,[],{noise:0})-(G.rocks.some(r=>tplPoints(x.p,B(s),m,6).some(q=>polyPointDist(q,rockPoly(r))<=TPL_W/2))?5:0)})).sort((a,b)=>b.v-a.v)[0].x}
+function aiSwap(s,fr){const f=fr.slice().sort((a,b)=>psOf(b)-psOf(a))[0];return f&&psOf(f)>psOf(s)&&f.fired===false&&s.atk>f.atk?f:null}
+function aiLate(s){return weaponsFor(s).some(w=>w.targets.some(t=>remaining(ship(t.id))<=2))}
+// a ship under fire with no shot of its own wants the evade token
+function aiFerro(s){return !weaponsFor(s).length&&enemiesOf(s).some(e=>threatTo(e,e,s,s)>0)}
+function aiPrey(s,d){return remaining(d)<=3}// stress is worth it when the extra die may finish the target
 function aiOrrin(y,s){return y.stress===0}// take a friend's stress only while unstressed
 function aiBrakk(d,c,faceup){const D=DAMAGE[c];if(hullDmg(d)+(faceup&&D.k==='direct'?2:1)>=d.hull)return true;return faceup&&critRank(c)>=2}// save it for a nasty crit or a killing blow
 function critRank(c){return ({direct:5,cockpit:4,blinded:3,weak:3,engine:2,frame:2,fire:2,noact:2,wounded:2,breach:2,stunned:1}[DAMAGE[c].k]||1)}
@@ -99,13 +110,13 @@ function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length)return ['scan',
     if(v>bv){bv=v;best=[w.k,t.id]}}
   return best||['skip']}
 function aiAmod(){const A=G.atk,s=ship(A.a);const mods=atkMods();const has=k=>mods.find(m=>m.k===k);
-  for(const k of ['horace','wailer','joren','krell','iveth'])if(has(k)&&aiRerollAtk(s,rerollPool(k),REROLL_MAX[k]).length)return k;
+  for(const k of ['horace','wailer','joren','krell','iveth','hunter','lone'])if(has(k)&&aiRerollAtk(s,rerollPool(k),rerollMax(k)).length)return k;
   if(has('jax')&&cnt(A.dice,'hit')+cnt(A.dice,'crit')<A.dice.length/3)return 'jax';
   if(has('tl')&&aiRerollAtk(s,rerollPool('tl'),99).length)return 'tl';
-  for(const k of ['gutter','hired','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
+  for(const k of ['harrow','vika','halden','ansel','gutter','hired','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
   if(has('focus'))return 'focus';return 'done'}
 function aiDmod(){const A=G.atk,d=ship(A.d);const mods=defMods();const r=preview(A);if(r.hits+r.crits===0)return 'done';
-  for(const k of ['instr','ibtd'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='kael'))return 'kael';
+  for(const k of ['instr','ibtd','lone'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='kael'))return 'kael';
   const incoming=r.hits+r.crits;
   if(mods.find(m=>m.k==='focus')&&(d.fired||incoming>=1))return 'focus';if(mods.find(m=>m.k==='evade'))return 'evade';return 'done'}
 function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&&NET.on&&NET.role==='client')return;const k=sideToAct();if(k<0||isHuman(k))return;
@@ -115,7 +126,7 @@ function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&
   else if(G.phase==='target'){const [w,t]=aiTarget(s);declare(s,w,t)}
   else if(G.phase==='amod'){const k2=aiAmod();if(k2==='done')atkDone();else applyAtkMod(k2)}
   else if(G.phase==='dmod'){const k2=aiDmod();if(k2==='done')defDone();else applyDefMod(k2)}
-  else if(G.phase==='damod'){const ms=exDAMods();const A=G.atk;const m=ms.find(m=>m.k==='jam')||ms.find(m=>m.k==='slip'&&cnt(A.dice,'crit')+cnt(A.dice,'hit')>=2);if(m)applyDAMod(m.k);else damodDone()}
+  else if(G.phase==='damod'){const ms=exDAMods();const A=G.atk;const m=ms.find(m=>m.k==='jam')||ms.find(m=>m.k==='echo'&&cnt(A.dice,'crit')+cnt(A.dice,'hit')>=2)||ms.find(m=>m.k==='slip'&&cnt(A.dice,'crit')+cnt(A.dice,'hit')>=2);if(m)applyDAMod(m.k);else damodDone()}
   else if(G.phase==='ask'){resolveAsk(G.q.opts[G.q.opts.length-1].k)}}
 function schedule(){if(!G||G.winner||UI.pending||UI.paused||typeof GXR!=='undefined'&&GXR.isOpen())return;const k=sideToAct();if(k<0||isHuman(k))return;UI.pending=true;
   setTimeout(()=>{UI.pending=false;aiStep()},ANIM?(G.phase==='amod'||G.phase==='dmod'?AIDELAY*.7:AIDELAY):0)}

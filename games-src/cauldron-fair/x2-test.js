@@ -121,6 +121,7 @@ test('black 5: a bought black chip goes left and moves my droplet; rubies for th
   const G = X(3, { K: 5 }); brew(G, 0, ['O6', 'K1']); brew(G, 1, ['K1', 'K1', 'O1']); T.stop(G, 0); T.stop(G, 1); T.stopOthers(G, 0); const b1 = has(G, 1, 'K1'); T.finish(G, (s, q, ms) => s === 0 && q.h === 'shop' ? (ms.find(m => m.items.join() === 'K1') || undefined) : keep(s, q, ms));
   eq([P(G, 0).rubies, P(G, 1).rubies], [1 + 2 + 1, 1 + 1]); T.inv(G); const H = X(3, { K: 5 }); brew(H, 0, ['O6', 'O6']); evening(H, (s, q, ms) => s === 0 && q.h === 'shop' ? ms.find(m => m.items.join() === 'K1') : null); eq([has(H, 0, 'K1'), has(H, 1, 'K1'), P(H, 0).droplet], [0, 1, 1]);
 });
+test('black 5: a black chip from a fortune card also goes left, once', () => { const G = X(3, { K: 5 }); G.force = 'pick'; CF._.startRound(G); T.answer(G, 0, { o: 'K1' }); eq([P(G, 0).q, has(G, 0, 'K1'), has(G, 1, 'K1'), P(G, 0).droplet], [null, 0, 1, 1]); T.inv(G); });
 test('black 6: furthest black chip a droplet step, second a ruby, ties all, one maker can get both', () => {
   const G = X(3, { K: 6 }); brew(G, 0, ['K1', 'K1']); brew(G, 1, ['K1']); T.stop(G, 1); evening(G); eq([P(G, 0).droplet, P(G, 0).rubies, P(G, 1).droplet, P(G, 1).rubies], [1, 2, 0, 2]);
 });
