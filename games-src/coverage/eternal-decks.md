@@ -23,11 +23,11 @@
 | R3 Each player has 2 Signal stones. |  | in | rules-test.js R3 |
 | R4 Two players: each also shuffles a second colour's Starting Deck, removes 3 unseen and puts the other 2 under their Player Deck (7 cards). |  | in | rules-test.js R4 |
 | R5 Three players: 6 Gems. The recipes "any two" and "any three" are not in the game. |  | in | rules-test.js R5 |
-| R6 Each of the 3 rows has 7 spaces. Three sleeping Eternals stand at the right end, so lap 1 has 4 open spaces, then 5, 6 and 7 as Eternals leave. |  | in | rules-test.js R6 |
+| R6 Each of the 3 rows has 7 spaces. Three sleeping Sleepers stand at the right end, so lap 1 has 4 open spaces, then 5, 6 and 7 as Sleepers leave. |  | in | rules-test.js R6 |
 | R7 Beginner rows: top = Summit (each number higher than the last), middle = Hollow (each lower), bottom = Hearth (no order), the same on all four laps. Other levels: see L1-L4. |  | in | rules-test.js R7 |
 | R8 The River Bonus pile holds 3 River Prisms on top of the Last Light card. |  | in | rules-test.js R8 |
 | R9 3 Favor tokens, 8 Gems (one per recipe), 6 Stars on the board. |  | in | rules-test.js R9 |
-| R10 Each Eternal's deck is 8 cards: 1 ability card + 7 number or Prism cards (Night Count: no ability card, 6 numbers + 2 Prisms; Pale Lantern and Rattlebones: 6 numbers + 1 Prism). The deck is shuffled at setup and not again when it  |  | in | rules-test.js R10 |
+| R10 Each Sleeper's deck is 8 cards: 1 ability card + 7 number or Prism cards (Night Count: no ability card, 6 numbers + 2 Prisms; Pale Lantern and Rattlebones: 6 numbers + 1 Prism). The deck is shuffled at setup and not again when it  |  | in | rules-test.js R10 |
 | R11 Turns go clockwise from the starting player. |  | in | rules-test.js R11 |
 | R12 On your turn you take exactly ONE action: play a card (to the Field, to the River, or use an ability card), make a Gem, or give a card. No passing. |  | in | rules-test.js R12 |
 | R13 After the action, draw from your own Player Deck until you hold 3 cards. With 3 or more you draw none and discard none; an empty deck means you keep fewer. |  | in | rules-test.js R13 |
@@ -39,29 +39,29 @@
 | R19 A two-colour card is not a wild card: you choose its left/right orientation as you place it and it is fixed; the touching edge colours must differ. |  | in | rules-test.js R19 |
 | R20 A Prism card may always be played on an open row (unless the no-Prism curse is active), next to anything, also after a 9 on the Up row or a 1 on the Down row, any number of times. Afterwards it stands for whatever number and colou |  | in | rules-test.js R20 |
 | R21 An active curse stops matching cards from going to the Field (they can still go to the River or into a Gem). |  | in | rules-test.js R21 |
-| R22 Filling the last open space of a row (the one next to the Eternals) wakes ONE Eternal of that row; the player who placed the card picks which. |  | in | rules-test.js R22 |
-| R23 That Eternal goes to the next space of the Waking line; its 8 cards go under the same player's Player Deck (never split). |  | in | rules-test.js R23 |
-| R24 The row's cards go to the discard pile (a Hearth bonus card leaves the game); the other Eternals shift right, so the next lap has one more space (4, 5, 6, then 7). |  | in | rules-test.js R24 |
-| R25 The woken Eternal's curse is active from now until a Gem covers it. |  | in | rules-test.js R25 |
-| R26 Filling a row on its 4th lap (no Eternals left) gives a bonus and closes the row. Its cards STAY on the table; no more cards may be added. Top row: the player at once puts the Hearth bonus card into the next space of another open  |  | in | rules-test.js R26 |
+| R22 Filling the last open space of a row (the one next to the Sleepers) wakes ONE Sleeper of that row; the player who placed the card picks which. |  | in | rules-test.js R22 |
+| R23 That Sleeper goes to the next space of the Waking line; its 8 cards go under the same player's Player Deck (never split). |  | in | rules-test.js R23 |
+| R24 The row's cards go to the discard pile (a Hearth bonus card leaves the game); the other Sleepers shift right, so the next lap has one more space (4, 5, 6, then 7). |  | in | rules-test.js R24 |
+| R25 The woken Sleeper's curse is active from now until a Gem covers it. |  | in | rules-test.js R25 |
+| R26 Filling a row on its 4th lap (no Sleepers left) gives a bonus and closes the row. Its cards STAY on the table; no more cards may be added. Top row: the player at once puts the Hearth bonus card into the next space of another open  |  | in | rules-test.js R26 |
 | R27 Any card may go to the River; no placement rules apply there. |  | in | rules-test.js R27 |
 | R28 When the River reaches 5 cards, the active player takes the top River Prism into hand, then all River cards go to the discard pile. If no River Prism is left, the Last Light is taken and you lose together. |  | in | rules-test.js R28 |
-| R29 Make a Gem: put hand cards that fit one unused recipe into the River and give the Gem to a woken Eternal without one (your choice). Not allowed if no such Eternal exists. |  | in | rules-test.js R29 |
+| R29 Make a Gem: put hand cards that fit one unused recipe into the River and give the Gem to a woken Sleeper without one (your choice). Not allowed if no such Sleeper exists. |  | in | rules-test.js R29 |
 | R30 Recipes, each used once: any 2 cards; any 3 cards; 3 of one colour; 3 of different colours; one 1 or 9; a pair (same number); three of a kind; one each of 1, 5 and 9 (this one also gives a Star). |  | in | rules-test.js R30 |
 | R31 In a recipe a two-colour card counts as one colour of your choice; a Prism counts as any colour and number; ability cards count only toward "any" recipes. |  | in | rules-test.js R31 |
 | R32 Gem cards entering the River can trigger the River Bonus (5 or more). |  | in | rules-test.js R32 |
 | R33 Spend a Favor token to give any card from your hand to another player, face down. No Favor left = no giving. |  | in | rules-test.js R33 |
 | R34 An ability card is played to the discard pile and its power happens; or it may go to the River with no power. |  | in | rules-test.js R34 |
-| R35 Summit Eternal ability cards (Ashwing, Saltsinger, Hollow Crown) go on the Crown stand; the third one there gives a Star. |  | in | rules-test.js R35 |
+| R35 Summit Sleeper ability cards (Ashwing, Saltsinger, Hollow Crown) go on the Crown stand; the third one there gives a Star. |  | in | rules-test.js R35 |
 | R36 Pale Lantern: everyone shows their hand until the end of the turn. |  | in | rules-test.js R36 |
 | R37 Rattlebones: get back one spent Favor token. |  | in | rules-test.js R37 |
 | R38 Brewmother: make any unused Gem without spending cards (not the 1-5-9 recipe). |  | in | rules-test.js R38 |
 | R39 Mirrorveil: put a Prism card from the discard pile back on the River Bonus pile. |  | in | rules-test.js R39 |
 | R40 Mazehorn: swap it with any card on the Field, also in a closed row, but never the Hearth bonus card; it counts as a Prism there and the swapped card goes to your hand. In the hand it is a power card, so the no-Prism curse does not |  | in | rules-test.js R40 |
 | R41 Deepcoil: take any two cards from the River into your hand, one when only one lies there. |  | in | rules-test.js R41 |
-| R42 A Gem given to the 1st, 2nd or 3rd woken Eternal: Star. |  | in | rules-test.js R42 |
-| R43 A Gem given to the 4th, 5th or 6th woken Eternal: Star. |  | in | rules-test.js R43 |
-| R44 The 9th Eternal wakes: Star. |  | in | rules-test.js R44 |
+| R42 A Gem given to the 1st, 2nd or 3rd woken Sleeper: Star. |  | in | rules-test.js R42 |
+| R43 A Gem given to the 4th, 5th or 6th woken Sleeper: Star. |  | in | rules-test.js R43 |
+| R44 The 9th Sleeper wakes: Star. |  | in | rules-test.js R44 |
 | R45 The 1-5-9 Gem: Star. |  | in | rules-test.js R45 |
 | R46 Hearth row filled on its 4th lap: Star. |  | in | rules-test.js R46 |
 | R47 Third Summit ability card on the Crown stand: Star. |  | in | rules-test.js R47 |
@@ -227,5 +227,5 @@
 |---|---|---|---|
 | M1 Practice (stage A): wake all nine. No Stars, no power cards, no Gem action, giving is free, rows close after lap 3. Bottom row: Clay One, Two, Three with 8 Drift cards each; waking one puts its Gem on a woken Sleeper of choice (no |  | in | rules-test.js M1 |
 | M2 Solo: one person plays three seats, all hands open, 3 player set-up. First seat refills to 3, the others to 2. Each seat has two stones; a stone is a free draw of one card for that seat, at any time, once each. "Show hands" become |  | in | rules-test.js M2 |
-| M3 Solo story, five stages with growing seats and a 100 point sheet. |  | missing |  |
-| M4 Titles and achievements (personal gifts and limits, goals for all). |  | missing |  |
+| M3 Solo story (NOT BUILT): stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box. |  | missing |  |
+| M4 Titles and achievements (NOT BUILT): personal gifts and limits, goals for all, a tick sheet. |  | missing |  |

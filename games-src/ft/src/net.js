@@ -41,7 +41,7 @@ function netStart(){if(!isHost())return;const hum=NET.peers.slice(0,5).map(p=>({
   const np=Math.min(5,Math.max(o.np,hum.length));const seats=[],names=[],used=new Set();
   for(let i=0;i<np;i++){const h=hum[i];seats.push(h?'human':'ai');let nm=h&&h.name&&h.name!=='You'&&h.name!=='Player'?h.name:PNAMES[i];if(used.has(nm.toLowerCase()))nm=nm+' ('+PNAMES[i]+')';used.add(nm.toLowerCase());names.push(nm)}
   UI.modal=null;if(JR.on)jExit();NET.gno++;NET.over='';NET.pushOff=1;
-  newGame({np,seats,names,lv:o.lv.slice(0,np),ex:Object.assign({},o.ex,np===5?{sultan:true}:{}),mode:'x'});NET.pushOff=0;
+  newGame({np,seats,names,lv:o.lv.slice(0,np),ex:Object.assign({},o.ex),mode:'x'});NET.pushOff=0;
   G.pl.forEach((p,i)=>{const h=hum[i];if(h){p.peer=h.peer;p.uid=h.uid}});NET.mySeat=G.pl.findIndex(p=>p.peer===NET.peer);
   resetScene();refresh();netPush(true)}
 // ---- state packets: JSON, deflate-compressed, cut into 3200-character chunks ----
@@ -50,7 +50,7 @@ function unb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.len
 async function packStr(s){if(window.CompressionStream){try{const cs=new CompressionStream('deflate-raw');const w=cs.writable.getWriter();w.write(new TextEncoder().encode(s));w.close();return 'z'+b64(new Uint8Array(await new Response(cs.readable).arrayBuffer()))}catch(e){}}return 'j'+b64(new TextEncoder().encode(s))}
 async function unpackStr(s){const u=unb64(s.slice(1));if(s[0]==='z'){const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(u);w.close();return await new Response(ds.readable).text()}return new TextDecoder().decode(u)}
 // what a friend's page may see: the log is trimmed, and the order of every face-down pile and the random seed are left out
-function netView(){const g=JSON.parse(JSON.stringify(G));g.log=g.log.slice(0,60);g.rng=0;for(const k of ['rdeck','bag','items','djDeck','thDeck'])if(Array.isArray(g[k]))g[k].sort();return g}
+function netView(){const g=JSON.parse(JSON.stringify(G));g.log=g.log.slice(0,60);g.rng=0;for(const k of ['rdeck','bag','items','djDeck','thDeck','wishDeck'])if(Array.isArray(g[k]))g[k].sort();return g}
 function netPush(force){if(!isHost()||!NET.room||NET.pushOff)return;const now=Date.now();
   if(!force&&now-NET.last<300){if(!NET.timer)NET.timer=setTimeout(()=>{NET.timer=null;netPush(true)},310);return}
   NET.last=now;const seq=++NET.seq;const opt={np:UI.setup.np,ex:UI.setup.ex,lv:UI.setup.lv,ord:NET.peers.map(p=>p.by||null)};
@@ -93,7 +93,7 @@ function netMigrate(gone){if(!isClient()||!G||G.over)return;if(gone&&!NET.dead.i
   if(next.peer!==NET.peer){NET.expect=next.peer;NET.over='';toast(`The host left. ${next.nm} is taking over…`);render();return}
   G.pl.forEach(p=>{if(p.human&&p.peer!==NET.peer&&(NET.dead.includes(p.peer)||!here.has(p.peer))){p.human=false;p.away=true}});
   // the face-down piles arrived sorted and without the seed: shuffle them afresh
-  G.rng=Math.floor(Math.random()*2**31);for(const k of ['rdeck','bag','items','djDeck','thDeck'])if(Array.isArray(G[k]))shuffle(G[k]);
+  G.rng=Math.floor(Math.random()*2**31);for(const k of ['rdeck','bag','items','djDeck','thDeck','wishDeck'])if(Array.isArray(G[k]))shuffle(G[k]);
   NET.role='host';NET.ep++;NET.migr=(NET.migr||0)+1;NET.hostPeer=NET.peer;NET.expect=null;NET.mySeat=G.pl.findIndex(p=>p.peer===NET.peer);NET.over='';NET.wait=0;
   lg(`The host left. ${G.pl[NET.mySeat].nm}'s page is running the game now.`);
   NET.room.presence({role:'host'}).catch(()=>{});netPush(true);refresh()}
@@ -116,7 +116,7 @@ function onNetAct(msg){if(!isHost()||!G||msg.isMe)return;let seat=G.pl.findIndex
 // ---- the "your turn" chime, on every page ----
 function netTurnCheck(){if(!NET.on||!G||G.over){NET.lastSide=-2;return}const s=sideToAct();const mine=s>=0&&s===NET.mySeat;if(mine&&NET.lastSide!==s&&NET.lastSide!==-2&&typeof sfx==='function')sfx('bid');NET.lastSide=s}
 // ---- the start-screen block and the lobby popup ----
-function optText(o){if(!o)return '';const ex=[['artisans','the Crafters'],['sultan','Wonder Cities'],['thieves','Cutpurses'],['promos','promo djinns']].filter(([k])=>o.ex&&(o.ex[k]||(k==='sultan'&&o.np===5))).map(x=>x[1]);
+function optText(o){if(!o)return '';const ex=[['artisans','the Crafters'],['sultan','Wonder Cities'],['thieves','Cutpurses'],['promos','promo djinns']].filter(([k])=>o.ex&&(o.ex[k]||(k==='sultan'&&need5(o)))).map(x=>x[1]);
   return `${o.np} seats${ex.length?' · with '+ex.join(', '):' · base game'}`}
 function onlineBlock(){if(!NET.ready)return '';
   if(!netAvail())return '<p class="small muted">Online play needs a recent browser with WebRTC (Chrome, Edge, Firefox or Safari).</p>';
@@ -134,7 +134,7 @@ function lobbyHtml(){const host=isHost();const ord=!host&&NET.opt&&Array.isArray
    ${NET.over?`<p class="small warnt">${esc(NET.over)}</p>`:''}<p class="small muted netst">${esc(netStatus())}</p>
    <h3>Players here (${ps.length})</h3><ul class="plist">${rows||'<li class="muted">Connecting…</li>'}</ul>
    ${host?`<h3>Game</h3><div class="seg">${[2,3,4,5].map(n=>`<button class="${UI.setup.np===n?'on':''}" data-np="${n}" ${n<ps.length?'disabled':''}>${n}</button>`).join('')}</div>
-     <div class="exs">${[['artisans','The Crafters'],['sultan','Wonder Cities'],['thieves','Cutpurses'],['promos','Promo djinns']].map(([k,n])=>`<label class="chk"><input type="checkbox" data-ex="${k}" ${UI.setup.ex[k]||(k==='sultan'&&seats===5)?'checked':''} ${k==='sultan'&&seats===5?'disabled':''}> <b>${n}</b></label>`).join('')}</div>
+     <div class="exs">${exRows({np:seats,ex:UI.setup.ex},1)}</div>
      <p class="small">${seats} seats: ${Math.min(ps.length,5)} player${ps.length===1?'':'s'}${seats>ps.length?` and ${seats-ps.length} computer${seats-ps.length>1?'s':''}`:''}. Seats go in the order people joined.</p>
      <div class="acts"><button class="btn go" data-net="start">${inGame?'Start a new game (ends this one)':'Start the game ▶'}</button>${inGame?'<button class="btn" data-net="close">Back to the game</button>':''}<button class="btn ghost" data-net="leave">Close the room</button></div>`
    :`<p class="small">Game: <b>${esc(optText(o))||'…'}</b></p><p class="tip">${inGame?'The game is on.':'Waiting for the host to start the game…'}</p><div class="acts">${inGame?'<button class="btn go" data-net="close">Back to the game</button>':''}<button class="btn ghost" data-net="leave">Leave</button></div>`}</div>`}
