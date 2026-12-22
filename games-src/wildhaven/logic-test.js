@@ -129,7 +129,7 @@ rule('RB', 'Side I Association: one task and no donation (the donation is on the
 rule('RB', 'Break income: appeal income plus kiosk income.', () => { const G = game(); P(G).appeal = 7; const m = P(G).money; breakNow(G); eq(m + 11, P(G).money); });
 
 sec('Tokens');
-rule('FAQ', 'Double token: the next time you use that card you may do the action twice.', () => { const G = game(); P(G).mult.sponsors = 1; act(G, 'sponsors', 3); pick(G, m => m.t === 'sbreak'); pick(G, m => m.t === 'sbreak'); eq(31, P(G).money); });
+rule('FAQ', 'Double token: the next time you use that card you may do the action twice.', () => { const G = game(); P(G).mult.sponsors = 1; act(G, 'sponsors', 3); pick(G, m => m.t === 'sbreak'); pick(G, m => m.t === 'again' && m.yes); pick(G, m => m.t === 'sbreak'); eq(31, P(G).money); });
 rule('RB', 'Sting X: every zoo with more appeal gets a token on its cards in the X lowest slots; a second one on the same card is discarded.', () => { const G = game(); P(G, 1).appeal = 9; FX.ability(G, 0, 'VENOM', 1, null); FX.ability(G, 0, 'VENOM', 2, null); const p = P(G, 1); eq([p.slots.slice(0, 2).sort(), [1, 1], {}], [Object.keys(p.venom).sort(), Object.values(p.venom), P(G).venom]); });
 rule('RB', 'Sting token: the strength stays; using the card discards the token and costs nothing.', () => { const G = game(); P(G).venom.sponsors = 1; act(G, 'sponsors', 4); pick(G, m => m.t === 'sbreak'); eq([29, undefined], [P(G).money, P(G).venom.sponsors]); });
 rule('RB', 'Sting token: a turn that discards none while one still lies there costs 2 money.', () => { const G = game(); P(G).venom.build = 1; P(G).venom.cards = 1; mv(G, { t: 'xtok', a: 'assoc' }); const a = P(G).money; mv(G, { t: 'xtok', a: 'assoc' }); mv(G, { t: 'xtok', a: 'build' }); eq([23, 23, ['cards']], [a, P(G).money, Object.keys(P(G).venom)]); });
@@ -310,6 +310,13 @@ D.zoos.forEach(z => rule('RB', z.name + ': a ' + z.cont + ' icon and -3 cost per
 
 sec('Published cards (tests/published.js)');
 require('./tests/published-cases.js').forEach(x => rule(x.src, x.text, x.fn));   // the values and effects typed in from public card pictures
+
+sec('Choices at the table');
+rule('RB', 'Double token: the second action may be declined; the token is spent.', () => { const G = game(); P(G).mult.sponsors = 1; act(G, 'sponsors', 3); pick(G, m => m.t === 'sbreak'); pick(G, m => m.t === 'again' && !m.yes); eq([28, 1, {}], [P(G).money, G.cur, P(G).mult]); });
+rule('RB', 'Swipe: several rivals tie for the highest appeal, the attacker chooses one.', () => { const G = game({ n: 4 }); G.pl.forEach((p, i) => p.appeal = [6, 9, 7, 9][i]); FX.ability(G, 0, 'PILFERING_1', null, null); eq([[0], [1, 3]], [[top(G).seat], WH.legal(G).map(m => m.who)]); pick(G, m => m.who === 3); eq(['pilf', 3], [top(G).k, top(G).seat]); });
+rule('RB', 'Swipe on both tracks never hits the same rival twice, ties included.', () => { const G = game({ n: 3 }); G.pl.forEach((p, i) => { p.appeal = [6, 9, 9][i]; p.cons = [0, 2, 2][i]; }); FX.ability(G, 0, 'PILFERING_2', null, null); pick(G, m => m.who === 2); pick(G, m => m.t === 'pilf'); eq([1], WH.legal(G).map(m => m.who)); });
+rule('RB', 'Trance: several rivals tie for the highest appeal, the attacker may use a card of any of them.', () => { const G = game({ n: 3 }); G.pl.forEach((p, i) => p.appeal = [6, 9, 9][i]); eq([1, 2], A.uniq(A.H.trance.moves(G, { seat: 0 }).filter(m => m.t === 'trance').map(m => m.who)).sort()); });
+rule('RB', 'Players + 1 maps on the table: picked in reverse turn order.', () => { eq([[1, 0], [0, 2, 1], [0, 3, 2, 1]], [WH.mapOrder(2, 0), WH.mapOrder(3, 1), WH.mapOrder(4, 1)]); });
 
 // =====================================================================================================
 if (process.argv.includes('--md')) {
