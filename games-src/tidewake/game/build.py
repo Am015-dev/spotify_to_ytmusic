@@ -91,7 +91,7 @@ def _b7(k):
   return k
 kit=_b7(kit)
 # ui.js is the join of ui1..ui5.js (kept in parts for editing)
-open(os.path.join(D,'ui.js'),'w',encoding='utf-8').write(''.join(rd(os.path.join(D,'ui%d.js'%i)) for i in range(1,11) if i!=8)+rd(os.path.join(D,'pages.js'))+rd(os.path.join(D,'journey.js')))
+open(os.path.join(D,'ui.js'),'w',encoding='utf-8').write(''.join(rd(os.path.join(D,'ui%d.js'%i)) for i in range(1,11) if i!=8)+rd(os.path.join(D,'pages.js'))+rd(os.path.join(D,'journey.js'))+rd(os.path.join(D,'first.js')))
 T=os.path.join(SP,'node_modules','three','build','three.min.js')
 SRC={'gx-scenario.js': os.path.join(SP, 'shell', 'gx-scenario.js'), 'scn.js': os.path.join(D,'scn.js'), 'shell.js':os.path.join(SP,'shell','shell.js'),'gx-viewport.js':os.path.join(SP,'shell','gx-viewport.js'),'gx-skin.js':os.path.join(SP,'shell','gx-skin.js'),'gx-help.js':os.path.join(SP,'shell','gx-help.js'),'gx-glb.js':os.path.join(SP,'shell','gx-glb.js'),'gx-tutor.js':os.path.join(SP,'shell','gx-tutor.js'),'gx-scenario-tutor.js':os.path.join(SP,'shell','gx-scenario-tutor.js'),'perfhud.js':os.path.join(SP,'perf','perfhud.js'),
      'gameaudio.js':os.path.join(SP,'audio','gameaudio.js'),'audio-data.js':os.path.join(SP,'tidewake','audio','audio-data.js'),

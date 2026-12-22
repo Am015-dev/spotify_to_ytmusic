@@ -165,7 +165,7 @@ const BUTTONS = () => {
 const PLAYBTN = (second) => {
   const { shown, skip, lab } = window.__gw, W = innerWidth, H = innerHeight;
   const re = second ? /^\W*(play|start|begin|go|continue|next|ok|got it|let'?s|quick|new game|roll)/i : /^\W*(play|start|begin|new game|quick game|new run|campaign|journey|let'?s)/i;
-  if (second) { const n = [].slice.call(document.querySelectorAll('.gxc-node.next,.gxc-node.open')).find(e => shown(e) && e.getBoundingClientRect().width > 8); if (n && !document.querySelector('.gxc-sheet,[class*=gxc-sheet]')) { const r = n.getBoundingClientRect(); return { t: 'campaign node ' + lab(n), x: r.left + r.width / 2, y: r.top + r.height / 2 }; } }
+  if (second) { const n = [].slice.call(document.querySelectorAll('.gxc-node.next,.gxc-node.open,.gxj-stop.next')).find(e => shown(e) && e.getBoundingClientRect().width > 8); if (n && !document.querySelector('.gxc-sheet,[class*=gxc-sheet],.gxj-card')) { const r = n.getBoundingClientRect(); return { t: 'campaign node ' + lab(n), x: r.left + r.width / 2, y: r.top + r.height / 2 }; } }
   const c = [].slice.call(document.querySelectorAll('button,[role=button],a')).filter(b => { if (skip(b) || !shown(b)) return false; const r = b.getBoundingClientRect(); return r.width >= 40 && r.height >= 24 && r.top >= 0 && r.bottom <= H && r.left >= 0 && r.right <= W; })
     .map(b => { const r = b.getBoundingClientRect(), t = lab(b); return { t, x: r.left + r.width / 2, y: r.top + r.height / 2, s: (re.test(t) ? 1e7 : 0) + (/continue/i.test(t) && !second ? -5e6 : 0) + r.width * r.height }; })
     .filter(b => b.s >= 1e6 || (!second && b.s > 30000)).sort((a, b) => b.s - a.s);

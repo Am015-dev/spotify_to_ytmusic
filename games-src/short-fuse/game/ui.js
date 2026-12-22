@@ -115,7 +115,7 @@ function diffFx(a,b){if(!a||a.g!==b.g){UI.lastActor=null;return}const newLog=G.l
   UI.lastActor=null;
   UI.lastKind=kind;
   if(!ANIM)return;
-  TBL.hot=new Set(newCut.concat(newTok));TBL.hotNew=1;try{plResult(newLog,newTok,kind)}catch(e){console.error(e)}
+  TBL.hot=new Set(newCut.concat(newTok));TBL.hotNew=1;crewMarks(newLog,newCut.concat(newTok));try{plResult(newLog,newTok,kind)}catch(e){console.error(e)}
   if(kind==='hit'||kind==='solo'||kind==='reveal'){newCut.forEach((u,i)=>fx('cut',u));sfx(kind==='solo'?'solo_cut':kind==='reveal'?'reveal':newCut.length>1?'double_cut':'cut')}
   if(kind==='miss'){fx('miss',newTok[0]!=null?newTok[0]:null);sfx('wrong');sfx('dial',{at:.25});if(newTok.length)sfx('info',{at:.45});
     if(G.dial===1)setTimeout(()=>sfx('tick_last'),700);else sfx('tick',{at:.6})}
@@ -171,7 +171,10 @@ function togglePause(){if(isClient()){toast('Only the host can pause the job.');
 function audioMood(V){if(!G||G.over)return;const c=timedJob()?clockLeft(V):null;const low=(G.dial!=null&&G.dial<=1)||(G.ms.rf&&G.ms.rf.at>=10)||(c&&c.real<30);musicMood(low?'tension':'main')}
 function tid(u){return 'g'+(UI.gameN||0)+'u'+u}
 function uOf(id){const m=/u(\d+)$/.exec(String(id));return m?+m[1]:null}
-function kitReset(){UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
+// what the crew changed stays ringed in the actor's colour until my own next move
+function crewMarks(log,us){const l=log.find(x=>x.c!=='turn'&&x.c!=='big');const a=l&&G.seats.find(q=>q.nm===l.t.split(/[ ':]/)[0]);if(!a)return;
+  if(!TBL.chg||a.i===viewer())TBL.chg=new Map();if(a.i!==viewer())us.forEach(u=>TBL.chg.set(u,SEATC[posOf(a.i)%5]))}
+function kitReset(){TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
 function shortEq(id){return ({eq1:'Tag two different neighbours',eq2:'Trade a wire face down',eq3:'Probe three wires',eq4:'Show one of your values',eq5:'Probe a whole stand',eq6:'Fuse back one step',eq7:'Wake spent tools',eq8:'Everyone says yes or no',eq9:'Your miss burns nothing',eq10:'Say two values',eq11:'Skip, pick who is next',eq12:'Tag two equal neighbours',eqY:'Two more gear cards',eq22:'Mark a lone value',eq33:'Used gear works again',eq99:'Solo-cut two',eq1010:'Cut a random number',eq1111:'Pull a crewmate wire'})[id]||''}
 function missionCards(V){const n=G.mission,M=MISSIONS[n],ms=V.ms;const o={mission:{number:n,name:M.nm,text:M.text,difficulty:Math.min(5,1+Math.floor((n-1)/13))},numbers:[],constraints:[],challenges:[]};
   if(ms.gate){o.numbers=ms.gate.vals.map((v,i)=>({value:v,done:i<ms.gate.at}));o.sequence={side:ms.gate.req===4?'B':'A',at:ms.gate.at}}

@@ -17,7 +17,7 @@
     put: function (k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
     del: function (k) { try { root.localStorage.removeItem(k); } catch (e) { } }
   };
-  var LEVELS = ['easy', 'normal', 'hard'];
+  var LEVELS = ['easy', 'normal', 'hard'], LEVELS2 = ['easy', 'medium', 'hard'];   // LEVELS2: the journey's own level (def.level)
   var O = null, D = null, P = null, CUR = null, OV = null, BUSY = false;
 
   // ------------------------------------------------------------------ validation (node-safe)
@@ -32,7 +32,7 @@
     (data.twists || []).forEach(function (t) { if (!t.id || !t.how) add('twist without id/how'); twists[t.id] = t; });
     if (!data.acts || data.acts.length < 3 || data.acts.length > 4) add('needs 3 or 4 acts');
     var ch = data.chapters || [];
-    if (ch.length < 9 || ch.length > (data.acts && data.acts.length === 4 ? 16 : 10)) add('needs 9-10 chapters (9-16 with a 4th act; has ' + ch.length + ')');
+    if (data.journey ? ch.length < 9 || ch.length > 24 : ch.length < 9 || ch.length > (data.acts && data.acts.length === 4 ? 16 : 10)) add('needs 9-10 chapters (9-16 with a 4th act; has ' + ch.length + ')');
     ch.forEach(function (c, i) {
       var at = 'chapter ' + (c.id || i) + ': ';
       if (!c.id) add(at + 'no id'); else if (ids[c.id]) add(at + 'duplicate id'); ids[c.id] = 1;
@@ -40,8 +40,13 @@
       if (i && c.act < ch[i - 1].act) add(at + 'acts out of order');
       if (!c.title) add(at + 'no title');
       var intro = c.intro || [], outro = c.outro || [];
-      if (intro.length < 2 || intro.length > 4) add(at + 'intro needs 2-4 lines');
-      if (outro.length < 1 || outro.length > 3) add(at + 'outro needs 1-3 lines');
+      if (data.journey) {
+        ['line', 'new', 'after'].forEach(function (k) { if (!c.stop || !c.stop[k]) add(at + 'stop.' + k + ' missing'); });
+        if (c.stop && (c.stop.line || '').split(/[.!?](?:\s|$)/).filter(Boolean).length > 2) add(at + 'more than two sentences before the stop');
+      } else {
+        if (intro.length < 2 || intro.length > 4) add(at + 'intro needs 2-4 lines');
+        if (outro.length < 1 || outro.length > 3) add(at + 'outro needs 1-3 lines');
+      }
       intro.concat(outro).forEach(function (l) {
         var t = lineText(l); if (!t) add(at + 'empty line'); else if (t.length > 110) add(at + 'line over 110 chars: ' + t.slice(0, 30) + '…');
         if (l && l.who && l.who !== 'opponent' && l.who !== 'narrator' && !cast[l.who]) add(at + 'unknown speaker ' + l.who);
@@ -84,7 +89,8 @@
   GXC.progress = function () { return JSON.parse(JSON.stringify(P || load())); };
   GXC.unlocked = function () {
     var out = [];
-    chapters().forEach(function (c) { if (P.ch[c.id] && P.ch[c.id].beaten) (c.unlock || []).forEach(function (u) { out.push({ type: u.type, id: u.id, text: u.text, from: c.id }); }); });
+    // D.retired: chapters taken out of the story; what a player won there stays won
+    chapters().concat((D && D.retired) || []).forEach(function (c) { if (P.ch[c.id] && P.ch[c.id].beaten) (c.unlock || []).forEach(function (u) { if (!out.some(function (x) { return x.type === u.type && x.id === u.id; })) out.push({ type: u.type, id: u.id, text: u.text, from: c.id }); }); });
     return out;
   };
   GXC.reset = function () { LS.del(key()); P = load(); if (OV) GXC.open(); };
@@ -153,10 +159,19 @@
     setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 2200);
   }
 
+  // ------------------------------------------------------------------ opt-in: a drawn journey (gx-journey.js) instead of the chapter map
+  function journey() { return !!(O && O.journey && root && root.GXJ); }
+  var JAPI = {
+    screen: function () { return screen('gxj-on'); }, close: function () { GXC.close(); }, exit: function () { GXC.close(); if (O.onExit) O.onExit(); },
+    opts: function () { return O; }, data: function () { return D; }, progress: function () { return P; }, save: save, chapters: chapters, rec: rec, byId: byId, isOpen: isOpen, resolve: resolve,
+    start: function (def) { CUR = def; GXC.close(); try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; } }
+  };
+
   // ------------------------------------------------------------------ the chapter map
   GXC.open = function () {
     if (!D) return;
     P = load(); CUR = null;
+    if (journey()) { root.GXJ.map(); return; }
     var s = screen('gxc-map-on'), list = chapters();
     var head = el('div', 'gxc-head');
     var back = btn('gxc-ib', '‹ Back', function () { GXC.close(); if (O.onExit) O.onExit(); }); back.setAttribute('data-gxc-esc', '');
@@ -329,6 +344,7 @@
 
   // ------------------------------------------------------------------ play a chapter
   GXC.play = function (id, opt) {
+    if (journey()) return root.GXJ.play(id, opt);
     if (BUSY) return;
     var c = byId(id); if (!c || !isOpen(c)) return;
     BUSY = true;
@@ -389,8 +405,14 @@
           extra: { chapter: def.id, stars: won ? stars : 0, easy: !!def.easy, boss: !!def.boss } });
       } catch (e) { }
     }
-    CUR = null;
+    if (won && def.level) st.lv = LEVELS2.indexOf(def.level) > LEVELS2.indexOf(st.lv) ? def.level : st.lv;
+    save(); CUR = null;
     var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first, got: starFlags(G, def, won, stars) };
+    if (journey()) return root.GXJ.result(res).then(function (pick) {
+      if (pick === 'retry' || pick === 'easier') root.GXJ.play(def.id, { easy: pick === 'easier' });
+      else { GXC.open(); if (pick === 'next' && nxt) root.GXJ.card(nxt); }
+      return res;
+    });
     return GXC.result(res).then(function (pick) {
       if (pick === 'retry') { GXC.play(def.id); return res; }
       if (pick === 'easier') { GXC.play(def.id, { easy: true }); return res; }
@@ -475,6 +497,7 @@
     O = opts || {}; D = O.data || null; P = load();
     if (!O.startChapter) O.startChapter = function () { };
     if (!O.isWon) O.isWon = function () { return false; };
+    if (journey()) root.GXJ.attach(JAPI);
     return GXC;
   };
   GXC.data = function () { return D; };

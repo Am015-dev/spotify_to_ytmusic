@@ -40,8 +40,8 @@ PHN.build=function(){if(PHN.built)return;PHN.built=true;
     if(!$('pc')){const e=document.createElement('div');e.id='pc';e.hidden=true;e.setAttribute('role','dialog');dock.appendChild(e)}}
   [['sndbtn','Sound'],['pausebtn','Pause the computer'],['musbtn','Music'],['hintbtn','Hints'],['speedbtn','Speed']].forEach(([id,l])=>{const b=$(id);if(b)b.setAttribute('data-phl',l)});
   document.querySelectorAll('.gx-bar .btn,.gx-gear').forEach(b=>{if(!b.getAttribute('aria-label')){const t=(b.getAttribute('title')||b.textContent||'').trim();if(t)b.setAttribute('aria-label',t.replace(/^[^\w]+/,''))}})};
-// ---- camera: zoom, focus, clamp (the camera is top-down on phones; one finger pans, two fingers pinch) ----
-PHN.clamp=function(){if(typeof V3==='undefined'||!V3.camera)return;const C=V3.cam;const hv=C.dist*Math.tan(V3.camera.fov*Math.PI/360);const off=Math.max(0,45.7+2-hv);C.tx=Math.max(45.7-off,Math.min(45.7+off,C.tx));C.tz=Math.max(45.7-off,Math.min(45.7+off,C.tz))};
+// ---- camera: zoom, focus, clamp (one finger pans, two fingers pinch) ----
+PHN.clamp=function(){if(typeof V3==='undefined'||!V3.camera)return;const C=V3.cam;C.tx=Math.max(-10,Math.min(101,C.tx));C.tz=Math.max(-10,Math.min(140,C.tz))};
 function ease(from){if(typeof ANIM!=='undefined'&&ANIM&&!reduceMotion())V3.ez={from,t0:performance.now(),dur:420};else V3.ez=null}
 function frame(pts,margin){if(!pts.length||typeof V3==='undefined'||!V3.on||!V3.camera)return;const C=V3.cam,cam=V3.camera;const from=Object.assign({},C);let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const p of pts){a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.z);d=Math.max(d,p.z)}
   C.tx=(a+b)/2;C.tz=(c+d)/2;const ext=Math.max(b-a,d-c,30)/2+margin;C.dist=ext/Math.tan(cam.fov*Math.PI/360);
@@ -58,7 +58,7 @@ function focusPts(){const s=actingShip();if(!s)return [];const pts=[];const arou
 PHN.focus=function(on,quiet){if(typeof V3==='undefined'||!V3.on)return;if(on==null)on=!PHN.focusOn;PHN.focusOn=on;PHN.fkey='';
   if(on){PHN.fkey=fkey();frame(focusPts(),8)}else{camView('top')}if(!quiet)syncCtl()};
 function fkey(){return G?[G.round,G.phase,G.cur,UI.sel,PHN.pop&&PHN.pop.id,UI.draft&&UI.sel&&UI.draft[UI.sel]].join('|'):''}
-PHN.zoom=function(k){if(typeof V3==='undefined'||!V3.on)return;const C=V3.cam,from=Object.assign({},C);C.dist=Math.max(36,Math.min(V3.fitDist||122,C.dist*k));PHN.clamp();ease(from)};
+PHN.zoom=function(k){if(typeof V3==='undefined'||!V3.on)return;const C=V3.cam,from=Object.assign({},C);C.dist=Math.max(36,Math.min(maxDist(),C.dist*k));PHN.clamp();ease(from)};
 function syncCtl(){const b=$('ph-focus');if(b){b.setAttribute('aria-pressed',String(PHN.focusOn));b.classList.toggle('on',PHN.focusOn)}}
 // ---- tapping the board: the nearest ship within a thumb-sized radius, else the setup spot / nothing ----
 function shipPx(s){const c=V3.r.domElement,r=c.getBoundingClientRect();V3.camera.updateMatrixWorld();const pr=q=>{const v=W(q.x,q.y,0).project(V3.camera);return [(v.x+1)/2*r.width,(1-v.y)/2*r.height]};const k=corners(s,B(s)).map(pr);return Math.max(8,Math.hypot(k[0][0]-k[2][0],k[0][1]-k[2][1])*.7)}
@@ -76,9 +76,9 @@ PHN.openPop=function(kind,id){PHN.pop={kind,id};PHN.popSig=sigNow();if(typeof sf
 PHN.closePop=function(){if(!PHN.pop)return;PHN.pop=null;if(typeof V3!=='undefined')UI.hoverDial=null;render()};
 // ---- pop-ups (live in the dock zone: under the board in portrait, in the right rail in landscape; they never cover the mat) ----
 const COLSX=[['T',-1,'↰'],['B',-1,'↖'],['S',0,'↑'],['B',1,'↗'],['T',1,'↱'],['K',0,KICO]];
-function dialPopHTML(s){const DG=shipDeg(s);const d=dialOf(s),sug=UI.hints?suggestDial(s):-1,pick=UI.draft[s.id];const my=alive().filter(x=>x.side===s.side);const idx=my.indexOf(s);
+function dialPopHTML(s){const d=dialOf(s),sug=UI.hints?suggestDial(s):-1,pick=UI.draft[s.id];const my=alive().filter(x=>x.side===s.side);const idx=my.indexOf(s);
   let g='';for(let sp=5;sp>=1;sp--){const cells=COLSX.map(([t,dd,ic])=>{const i=d.findIndex(m=>m.s===sp&&m.t===t&&(m.d||0)===dd);if(i<0)return '<span class="pm-e"></span>';const m=exColor(s,d[i]);const bad=m.c==='r'&&s.stress;const om=offMat(s,d[i]),rk=rockHits(s,d[i]);
-      return `<button class="mv pm ${m.c} ${pick===i?'on':''} ${sug===i?'sugg':''}" data-pd="${i}" ${bad?'disabled':''} aria-pressed="${pick===i}" aria-label="${mvWords(d[i])}, ${m.c==='r'?'red':m.c==='g'?'green':'white'}${sug===i?', recommended':''}${om?', leaves the mat: ship lost':rk?', asteroid danger':''}${bad?', blocked while stressed':''}">${rotIco(ic,s,DG)}${sug===i?'<em class="rs">★</em>':''}${om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':''}</button>`}).join('');
+      return `<button class="mv pm ${m.c} ${pick===i?'on':''} ${sug===i?'sugg':''}" data-pd="${i}" ${bad?'disabled':''} aria-pressed="${pick===i}" aria-label="${mvWords(d[i])}, ${m.c==='r'?'red':m.c==='g'?'green':'white'}${sug===i?', recommended':''}${om?', leaves the mat: ship lost':rk?', asteroid danger':''}${bad?', blocked while stressed':''}">${rotIco(ic)}${sug===i?'<em class="rs">★</em>':''}${om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':''}</button>`}).join('');
     if(cells.includes('data-pd'))g+=`<span class="pm-sp">${sp}</span>${cells}`}
   const read=pick!=null?moveRead(s,pick):`<span class="muted">Tap a maneuver: the ghost on the mat shows where ${nm(s)} ends. Rows are speed, arrows the direction.${sug>=0?` ★ is recommended.`:''}</span>`;
   return `<div class="pp-h"><b>${nm(s)} · set the dial</b><span class="pp-n">${my.length>1?`ship ${idx+1}/${my.length}`:''}</span><button class="gx-x" data-ph="x" aria-label="Close">×</button></div>
@@ -149,9 +149,6 @@ function phRender(){if(!PHN.on)return;PHN.build();const dock=document.querySelec
   if(PHN.armed){const b=document.querySelector(`#prompt [data-hov="${PHN.armed}"]`);if(b)b.classList.add('armed')}
   // focus follows the decision while it is on; it returns to the whole mat when you are not deciding any more
   if(PHN.focusOn){if(!G||G.winner||!(planSide()>=0||humanTurn())){PHN.focus(false,true)}else{const k=fkey();if(k!==PHN.fkey){PHN.fkey=k;frame(focusPts(),8)}}}
-  // phone portrait (R5 review): with focus off, the camera fits both squads (not the whole mat) and refits after ships move
-  else if(G&&!G.winner&&G.round>=1&&R.classList.contains('ph-p')&&!R.classList.contains('ph-big')&&typeof V3!=='undefined'&&V3.on){const al=G.ships.filter(x=>x.alive);const k=al.map(x=>x.id+':'+Math.round(x.x/20)+','+Math.round(x.y/20)).join('|');
-    if(k!==PHN.akey){PHN.akey=k;const pts=[];for(const x of al){const r=B(x)*1.8;for(const [dx,dy] of [[-r,-r],[r,-r],[r,r],[-r,r]])pts.push(W(x.x+dx,x.y+dy,0))}if(pts.length)frame(pts,10)}}
   syncCtl();const v=typeof V3!=='undefined'&&V3.on;R.classList.toggle('ph-3d',v)}
 const _render=render;render=function(){_render();try{phRender()}catch(e){console.error(e)}};
 // ---- events (capture phase, so they run before the game's own delegated handlers) ----

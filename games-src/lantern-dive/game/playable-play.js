@@ -33,7 +33,7 @@ async function playDive(p, tag, shots) {
     }
     let a = await tap(p, 'button', '^(Next|Got it|Continue|OK|Dive|Ready)$');
     if (!a && s.must && !s.busy) {
-      if (s.ph === 'assign') a = await tap(p, '.jcard.glow');
+      if (s.ph === 'assign') a = (await tap(p, '[data-a=takejob]')) || (await tap(p, '.jcard.glow'));
       else if (s.ph === 'distress') a = await tap(p, '#acts button', 'No flare|No|Skip');
       else if (s.ph === 'signal') a = await tap(p, '#acts button', 'No signal');
       else if (s.ph === 'predict') a = await tap(p, '#acts button.go, #acts button');

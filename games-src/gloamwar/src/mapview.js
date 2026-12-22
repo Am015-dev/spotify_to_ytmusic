@@ -5,6 +5,22 @@ var OWN = { D: '#4f6f9e', G: '#9a4034', N: '#b3a47c' }, OWNS = { D: '#22304e', G
 var SVGNS = 'http://www.w3.org/2000/svg';
 var KILN = [872, 958];
 var ROAD_PTS = null;
+/* The board lies the way the screen does: upright (as genmap.js drew it) on a phone, turned a quarter to the left on a wide screen, where the
+   Empire is at the left, the Furnace at the right and the sea along my edge. layBoard(w): w = its width in map units, 0 = upright.
+   Only coordinates change (always from the original drawing), never a region, a border or a rule. */
+var BOARD0 = (function () {
+  var c = function (a) { return a.map(function (q) { return q.slice(); }); };
+  return { coast: c(COAST), lakes: LAKES.map(c), mts: MOUNTAINS.map(function (m) { return c(m.pts); }), rivers: RIVERS.map(function (r) { return c(r.pts); }), reg: REGIONS.map(function (r) { return [r.x, r.y, c(r.poly)]; }),
+    road: [[788, 800], [812, 850], [836, 885], [858, 915], [866, 938]], kiln: KILN.slice() };
+})();
+var BOARD_H = 860, BOARD_TOP = 44;   // the wide board's height, with a strip of sea for the figures that stand at its far edge
+function layBoard(w) {
+  var f = w ? function (q) { return [Math.round(q[1] * w / 1400), Math.round(BOARD_TOP + (1000 - q[0]) * (BOARD_H - BOARD_TOP) / 1000)]; } : function (q) { return q.slice(); };
+  MAPW = w || 1000; MAPH = w ? BOARD_H : 1400; MV.laid = w || 0;
+  COAST = BOARD0.coast.map(f); LAKES = BOARD0.lakes.map(function (l) { return l.map(f); }); KILN = f(BOARD0.kiln); ROAD_PTS = roadPts();
+  MOUNTAINS.forEach(function (m, i) { m.pts = BOARD0.mts[i].map(f); }); RIVERS.forEach(function (r, i) { r.pts = BOARD0.rivers[i].map(f); });
+  REGIONS.forEach(function (r, i) { var b = BOARD0.reg[i], q = f(b); r.x = q[0]; r.y = q[1]; r.poly = b[2].map(f); });
+}
 function icoPath(name, x, y, size, fill, extra) { var s = size / 512; return '<path d="' + ICONS[name] + '" transform="translate(' + (x - size / 2).toFixed(1) + ',' + (y - size / 2).toFixed(1) + ') scale(' + s.toFixed(4) + ')" fill="' + (fill || '#1f1812') + '"' + (extra || '') + '/>'; }
 function smoothPath(pts) { var d = 'M' + pts[0][0] + ',' + pts[0][1]; for (var i = 0; i < pts.length - 1; i++) { var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2; d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ',' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ',' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0] + ',' + p2[1]; } return d; }
 function polyD(p) { return 'M' + p.map(function (q) { return q[0] + ',' + q[1]; }).join('L') + 'Z'; }
@@ -61,10 +77,9 @@ function mapStatic() {
     var y = r.set ? c[1] + (r.set === 'strong' ? 50 : 44) : r.y + 34;
     h.push('<text class="mlbl' + (major ? '' : ' minor') + '" data-rid="' + r.id + '" data-set="' + (r.set || '') + '" style="--b:' + fs + '" data-x="' + (r.set ? c[0] : r.x) + '" x="' + (r.set ? c[0] : r.x) + '" y="' + y + '" font-size="' + fs + '" text-anchor="middle">' + r.n + '</text>');
   });
-  h.push('<g pointer-events="none" font-family="Arial, sans-serif" fill="#eef6fb" stroke="#0d2230" stroke-width="3" paint-order="stroke"><text x="60" y="1075" font-size="26" font-style="italic" transform="rotate(-80 60 1075)">Halkyon Sea</text><text x="912" y="528" font-size="16" font-style="italic" text-anchor="middle">Pikra Limni</text></g>');
   return h.join('');
 }
-function roadPts() { return [[788, 800], [812, 850], [836, 885], [858, 915], [866, 938], KILN]; }
+function roadPts() { return BOARD0.road.map(function (q) { return MV.laid ? [Math.round(q[1] * MV.laid / 1400), Math.round(BOARD_TOP + (1000 - q[0]) * (BOARD_H - BOARD_TOP) / 1000)] : q; }).concat([KILN]); }
 function peak(x, y, s) {
   var l = x - s * 0.55, r = x + s * 0.55, t = y - s * 0.7, b = y + s * 0.3;
   return '<g class="ico-mountain" pointer-events="none"><path d="M' + l + ',' + b + ' L' + x + ',' + t + ' L' + r + ',' + b + 'Z" fill="#8d8a83" stroke="#0d0a07" stroke-width="2.6" stroke-linejoin="round"/><path d="M' + x + ',' + t + ' L' + r + ',' + b + ' L' + x + ',' + b + 'Z" fill="#5f5c57"/><path d="M' + (x - s * 0.16) + ',' + (t + s * 0.24) + ' L' + x + ',' + t + ' L' + (x + s * 0.16) + ',' + (t + s * 0.24) + 'Z" fill="#f4f1ea"/></g>';
@@ -296,9 +311,12 @@ MV.focus = function (rid, k, smooth) {
 };
 MV.zoomBy = function (f) { var b = document.getElementById('board'), cx = b.clientWidth / 2, cy = b.clientHeight / 2, k = Math.max(MV.minK, Math.min(MV.maxK, MV.k * f)); MV.tx = cx - (cx - MV.tx) * k / MV.k; MV.ty = cy - (cy - MV.ty) * k / MV.k; MV.k = k; MV.clamp(); MV.apply(); };
 MV.seen = function (rid) { var b = document.getElementById('board'); if (!b || !REG[rid]) return true; var p = REG[rid], x = p.x * MV.k + MV.tx, y = p.y * MV.k + MV.ty; return x > 30 && y > 30 && x < b.clientWidth - 30 && y < b.clientHeight - 30; };
-MV.init = function () {
+MV.draw = function () {   // the printed board; called again when it is laid the other way round
   var m = document.getElementById('map'); m.innerHTML = '<svg xmlns="' + SVGNS + '" width="' + MAPW + '" height="' + MAPH + '" viewBox="0 0 ' + MAPW + ' ' + MAPH + '">' + mapStatic() + '<path id="flash" class="rgflash" d=""/><g id="nbp"></g><path id="selp" class="rgsel" d=""/><path id="pulse" class="rgpulse" d=""/><g id="dyn"></g></svg>';
-  m.style.width = MAPW + 'px'; m.style.height = MAPH + 'px';
+  m.style.width = MAPW + 'px'; m.style.height = MAPH + 'px'; MV._lk = 0;
+};
+MV.init = function () {
+  MV.draw();
   var b = document.getElementById('board'), P = {}, start = null, moved = false, pinch = null;
   b.addEventListener('scroll', function () { if (b.scrollTop || b.scrollLeft) { b.scrollTop = 0; b.scrollLeft = 0; } });
   b.addEventListener('pointerdown', function (e) { P[e.pointerId] = { x: e.clientX, y: e.clientY }; var ids = Object.keys(P); if (ids.length === 1) { start = { x: e.clientX, y: e.clientY, tx: MV.tx, ty: MV.ty }; moved = false; } else if (ids.length === 2) { var a = P[ids[0]], c = P[ids[1]]; pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), k: MV.k, cx: (a.x + c.x) / 2, cy: (a.y + c.y) / 2, tx: MV.tx, ty: MV.ty }; moved = true; } });

@@ -1,6 +1,6 @@
-/* The first game on the table (FIRST-GAME.md) and the order list of every game. Loaded last.
+/* The first game on the table (FIRST-GAME.md). Loaded last.
    FG.rows() = what I can do now as plain sentences: what, why, what it costs. At most 3 are shown, the rest is one tap away.
-   In a stage the orders come from stages.js (whole orders, weighed by playing them out); in the full game from the action list (turnbar.js).
+   In a stage the orders come from stages.js (whole orders, weighed by playing them out).
    No order is marked as the right one. Presentation only: every order is played as legal moves of the engine. */
 var FG = { rest: [], told: {}, army: null };
 FG.on = function () { return !!(window.G && G.st); };
@@ -59,16 +59,6 @@ FG.run = function (o) {
   if (o.k === 'wait' && G.st.k === 1) { T2.sfx('card'); while (left(G, 'D') > 1) performMove(G, validMoves(G).filter(function (x) { return x.a === 'skip'; })[0]); m = validMoves(G).filter(function (x) { return x.a === 'skip'; })[0]; G.ev = []; }
   FG.army = null; T2.play(m);
 };
-FG.full = function () {   // the full game: the action list as sentences with their purpose
-  return TW.rows.map(function (o, k) {
-    var r = PH.act(o, k); r.sug = 1; r.k = o.c;
-    if (o.mv) { var a = G.A[o.mv.from], n = a ? units(a) : 0; r.t = 'March from ' + rn(o.mv.from) + ' to ' + rn(o.mv.to); r.s = FG.march(o.mv.from, o.mv.to, n, n).replace(/ [^.]* is left empty\.$/, ' You choose how many go.'); }
-    else if (o.m.a === 'cmove') { var rk = riskOfMove(G); r.tag = 'found ' + FG.pct(rk); r.s = 'One step nearer the Furnace. If found, corruption rises.'; }
-    else if (o.m.a === 'dip') { var st = G.pol[o.m.n].s; r.t = 'Call the ' + NATIONS[o.m.n].n + (st <= 1 ? ' to war' : ' nearer to war'); r.s = st <= 1 ? 'From now on their armies can march out and attack.' : (st - 1) + (st === 2 ? ' more call' : ' more calls') + ' after this, then their armies can attack.'; }
-    r.v = o.v; return r;
-  }).sort(function (a, b) { return b.v - a.v; });
-};
-FG.topFull = function (rows) { var seen = {}, out = rows.filter(function (r) { if (seen[r.k]) return false; seen[r.k] = 1; return true; }).slice(0, 3); rows.forEach(function (r) { if (out.length < 3 && out.indexOf(r) < 0) out.push(r); }); return PH.wide() ? out : out.slice(0, 2); };
 // ---------------------------------------------------------------- one sentence per new rule, when it first matters
 FG.NOTES = [
   ['seen', function () { return FG.on() && !G.F.hid; }, 'Some finds also reveal it. Hiding costs one die.'],
@@ -76,17 +66,12 @@ FG.NOTES = [
   ['army', function () { return FG.on() && G.st.k === 2 && G.turn === 1; }, 'One die moves one army or attacks with one. The rival answers.'],
   ['wall', function () { return FG.on() && G.st.k === 2 && G.turn === 2; }, 'City walls help: attackers need a 6 in the first round.'],
   ['share', function () { return FG.on() && G.st.k === 3 && G.turn === 1; }, 'An Envoy die walks the relic or leads an army. Legion only marches.'],
-  ['eye', function () { return FG.on() && G.st.k === 3 && G.turn > 1 && G.hb.g > 2; }, 'Each Eye the rival rolls joins the search: walking gets riskier.'],
-  ['card', function () { return FG.war() && G.turn === 1; }, 'New: cards. A Decree die plays any card, its words say what happens.'],
-  ['levy', function () { return FG.war() && G.turn === 2; }, 'New: nations. Only a nation at war attacks. A Levy die brings it closer.'],
-  ['rest', function () { return FG.war() && G.turn === 3; }, 'New: a night in your own city takes 1 corruption off the relic.']
+  ['eye', function () { return FG.on() && G.st.k === 3 && G.turn > 1 && G.hb.g > 2; }, 'Each Eye the rival rolls joins the search: walking gets riskier.']
 ];
-FG.war = function () { return !!G && !G.st && !G.scn && FG.at4(); };
-FG.at4 = function () { return ls('gw-first') === 4; };
 FG.note = function () { if (!TW.mine()) return ''; var n = FG.NOTES.filter(function (x) { return x[1]() && (!FG.told[x[0]] || FG.told[x[0]] === G.turn); })[0]; if (!n) return ''; FG.told[n[0]] = G.turn; return n[2]; };
-FG.words = function (sh) {   // who I am and what I want stays on the sheet; under it the one new rule
-  var g = T2.el('fgGoal', 'div', sh), n = T2.el('fgNote', 'p', sh), t = FG.on() ? FG.T[G.st.k].goal : G.scn ? '' : T2.me() === 'D' ? 'You are the Empire. Bring the relic to the Furnace, or take 4 city points.' : 'You are the Night Court. Corrupt the relic to 12, or take 10 city points.', x = FG.note(); if (n._h !== x) { n._h = x; n.textContent = x; }
-  if (g._h !== t) { g._h = t; g.textContent = t; } var sm = !PH.wide(), first = G.turn === 1 && !(G.used[T2.me()] || []).some(function (u) { return u; }); if (sm && !FG.on() && G.phase === 'act') first = false; g.hidden = !t || sm && !first; n.hidden = !x || !!PH.pick || sm && first;
+FG.words = function (sh) {   // a stage: who I am and what I want stays on my edge; under it the one new rule
+  var g = T2.el('fgGoal', 'div', sh), n = T2.el('fgNote', 'p', sh), on = FG.on(), t = on ? FG.T[G.st.k].goal : '', x = on ? FG.note() : ''; if (n._h !== x) { n._h = x; n.textContent = x; } if (g._h !== t) { g._h = t; g.textContent = t; }
+  var sm = !PH.wide(), first = on && G.turn === 1 && !(G.used[T2.me()] || []).some(function (u) { return u; }); g.hidden = !t || sm && !first; n.hidden = !x || !!PH.pick || sm && first;
 };
 FG.searchers = function () {   // the Watch dice that hunt the relic lie beside mine
   var t = document.querySelector('#t2tray .t2dice:not(#t2roll)'); if (!t || !FG.on() || !FG.d().path || !G.hb.g || !TW.mine() || DIR.busy() || t.querySelector('.fgse')) return;
@@ -98,9 +83,9 @@ FG.corner = function () {
   var d = FG.d(), on = {}, core = (d.path || []).concat(d.goal.rids || [], Object.keys(d.armies), Object.keys(G.A).filter(function (r) { return units(G.A[r]); }));
   core.forEach(function (r) { on[r] = 1; adj(r).forEach(function (x) { on[x] = 1; }); }); return on;
 };
-FG.clamp = function (c) { var V = PH.view(), u = PH.box(Object.keys(FG.corner())); c.tx = Math.max(V.l + V.w * .3 - u.r * c.k, Math.min(V.r - V.w * .3 - u.l * c.k, c.tx)); c.ty = Math.max(V.t + V.h * .3 - u.b * c.k, Math.min(V.b - V.h * .3 - u.t * c.k, c.ty)); return c; };   // the corner stays in sight; the bare table around it may show
+FG.clamp = function (c) { var V = PH.view(), u = PH.box(Object.keys(FG.corner())); c.tx = Math.max(V.l + V.w * .3 - u.r * c.k, Math.min(V.r - V.w * .3 - u.l * c.k, c.tx)); c.ty = Math.max(V.t + V.h * .3 - u.b * c.k, Math.min(V.b - V.h * .3 - u.t * c.k, c.ty)); return FG.clamp0(c); };   // the corner stays in sight, and the map still reaches every edge
 FG.cam = function () { if (!PH.on) return null; var d = FG.d(), r = (d.path || []).concat(d.goal.rids || [], Object.keys(d.armies)); if (!d.path) r.push('hazelbarrow', 'redheath'); var v0 = PH.view, V = v0(); if (!PH.wide()) { V.b = V.t + (innerHeight - V.t) * .43; V.h = V.b - V.t; V.cy = (V.t + V.b) / 2; }   // the phone's map keeps one size and place while the sheet grows and shrinks
-  PH.view = function () { return V; }; try { return PH.cam(r, PH.wide() ? .9 : .84, .2, PH.wide() ? 1.9 : 1.3); } finally { PH.view = v0; } };
+  PH.view = function () { return V; }; try { return PH.cam(r, PH.wide() ? .9 : .84, .2, PH.wide() ? 1.6 : 1.3); } finally { PH.view = v0; } };
 FG.spot = function (rid) { var r = REG[rid]; return r.set ? [r.x + 26, r.y - 20] : [r.x - 24, r.y - 4]; };
 FG.veil = function () {   // buildings outside the corner are not on the table (their roofs stood out above the cover)
   var on = FG.on() ? FG.corner() : null; document.querySelectorAll('#map [data-tap^="s:"]').forEach(function (e) { var v = on && !on[e.getAttribute('data-tap').slice(2)] ? 'none' : ''; if (e.style.display !== v) e.style.display = v; });
@@ -171,14 +156,14 @@ FG.title = function () {
   st(T2, 'rimHtml', function () {
     var d = FG.d(), one = function (id, c, w, v, n) { return '<span class="t2tr ' + c + '" id="' + id + '" role="button" tabindex="0" aria-label="' + w + ' ' + v + ' of ' + n + ': tap to read"><em>' + w + '</em><b class="tn">' + v + '/' + n + '</b><span class="phbar"><u style="width:' + Math.min(100, v / n * 100) + '%"></u></span></span>'; };
     var held = (d.goal.rids || []).filter(function (r) { return controller(G, r) === 'D'; }).length, day = one('t2goal', 'goal', G.st.k === 1 ? 'Day' : 'Turn', Math.min(G.turn, G.scn.lim), G.scn.lim);
-    return d.path ? one('t2road', 'road', 'Steps', STAGES.walked(G), 4) + one('t2corr', 'corr', 'Corruption', Math.min(G.F.taint, d.max + 1), d.max + 1) + day : one('t2road', 'road', 'Hydrea held', held, d.goal.rids.length) + day;
+    return '<span class="dktr">' + (d.path ? one('t2road', 'road', 'Steps', STAGES.walked(G), 4) + one('t2corr', 'corr', 'Corruption', Math.min(G.F.taint, d.max + 1), d.max + 1) + day : one('t2road', 'road', 'Hydrea held', held, d.goal.rids.length) + day) + '</span>';
   });
   st(PH, 'explain', function (_o, _t, k) {
     var d = FG.d(), t = { road: d.path ? ['Steps', 'The relic needs 4 steps to reach ' + rn(d.path[4]) + '. An Envoy die walks it one step.'] : ['Hydrea', 'Hydrea is yours. If it falls, you lose this stage.'],
       corr: ['Corruption', 'Each time the Watch finds the relic, corruption rises. At ' + (d.max + 1) + ' the relic is lost. In the full game it holds 12.'], goal: [G.st.k === 1 ? 'Days' : 'Turns', 'You have ' + G.scn.lim + (G.st.k === 1 ? ' days.' : ' turns.')] }[k];
     T2.zoom('<div class="scard"><h3>' + t[0] + '</h3><p>' + t[1] + '</p></div>', null);
   });
-  st(PH, 'clamp', function (_o, _t, c) { return FG.clamp(c); });
+  FG.clamp0 = PH.clamp; st(PH, 'clamp', function (_o, _t, c) { return FG.clamp(c); });
   var lg = TW.log; TW.log = function () { var l = lg.apply(this, arguments); return FG.on() ? l.filter(function (t) { return !/to the Watch/.test(t); }) : l; };
   st(T2, 'caption', function (old) {
     if (DIR.cap && DIR.on()) return DIR.cap; if (T2.myTurn() && G.pend && G.pend.h !== 'battle' && !SIMPLE.pending) return 'Your order is carried out'; if (!TW.mine() || PH.pick) return old.call(T2); var n = TW.left('D'), dl = ', ' + n + (n === 1 ? ' die left' : ' dice left');
@@ -200,7 +185,6 @@ FG.title = function () {
     return tr.apply(this, arguments);
   };
   var pt = T2.paint; T2.paint = function () { var r = pt.apply(this, arguments); document.body.classList.toggle('fgst', FG.on()); FG.road(); FG.veil(); FG.searchers(); return r; };
-  var cq = T2.caption; T2.caption = function () { if (!FG.on() && TW.mine() && T2.sel < 0 && !T2.lamp && !PH.pick && PH.mode() === 'dice' && !DIR.cap) { var n = PH.left(); return 'Your turn: what is your order? ' + n + (n === 1 ? ' die left' : ' dice left'); } return cq.apply(this, arguments); };
   var sh = showTitle; showTitle = function () { sh.apply(this, arguments); document.body.classList.remove('fgst'); FG.title(); };
   var q = location.search.match(/[?&]stage=([1-4])/); if (q) { ls('gw-first', +q[1]); ls('gw-save', null); }   // ?stage=3 opens there (films, retests)
   addEventListener('load', FG.title);

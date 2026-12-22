@@ -25,7 +25,7 @@ const PAGE = `(() => {
       const out = [], add = (sel, kind) => { for (const e of document.querySelectorAll(sel)) { if (!vis(e) || e.disabled) continue; const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue;
         const t = document.elementFromPoint(x, y); if (!t || !(e === t || e.contains(t) || t.contains(e))) { out.push({ kind: 'COVERED', x, y, what: sel + ' ' + (e.className || '') + ' <- ' + (t ? (t.id || String(t.className).slice(0, 30)) + ' ' + t.tagName : 'nothing') }); continue; }
         out.push({ kind, x, y, cls: String(e.className), u: e.dataset.u, s: e.dataset.s, k: e.dataset.k, chip: e.dataset.chip, seat: e.dataset.seat, eq: e.dataset.eq, txt: (e.innerText || '').slice(0, 30) }); } };
-      add('#tb .tile.glow', 'tile'); add('#tb .plate.glow', 'plate'); add('#tb .eqk.glow', 'eq'); add('#tb .chip', 'chip'); add('#cover button', 'cover'); add('#over button', 'over'); add('.gxc button', 'gxc');
+      add('#tb .tile.glow', 'tile'); add('#tb .plate.glow', 'plate'); add('#tb .eqk.glow', 'eq'); add('#tb .chip:not(.nb)', 'chip'); add('#cover button', 'cover'); add('#over button', 'over'); add('.gxc button', 'gxc');
       return out;
     },
     ai() { const V = UI.V; if (!V || V.seat < 0) return null; const key = G.logN + ':' + G.turn + ':' + G.step + ':' + (G.q ? G.q.kind : ''); if (window.__plan && window.__plan.key === key) return window.__plan.m; let m = null; try { if (decider() === V.seat) { m = aiMove(V.seat); if (m && legal(m, V.seat)) m = null; } } catch (e) { } window.__plan = { key, m }; return m; },
@@ -89,8 +89,8 @@ async function rulesCheck(page, note, ph) {
 }
 // returns true when it did something (the caller then looks at the page again)
 async function helpFlow(page, note, seenPh, bulbN) {
-  // play mode is clean (owner, Addendum 7): no coach bubbles in play, and the bulb is a hints on/off switch (scorecard.js scBulb), so there is nothing to check here
-  if (await page.evaluate(() => typeof scBulb === 'function')) return false;
+  // play mode is clean (owner, Addendum 7): no coach bubbles in play, and the bulb gives one worked-out wire (clues.js clHint), so there is nothing to check here
+  if (await page.evaluate(() => typeof clHint === 'function')) return false;
   const hs = await page.evaluate(() => ({ ph: hlpPhase(), step: !!HLP_STEPS[hlpPhase()], on: GXH.enabled(), rules: GXH.state().rules, sig: __sw.sig() }));
   if (hs.rules) { note('rules overlay stuck open'); await page.evaluate(() => GXH.hide()); return false; }
   if (!hs.ph) return false;

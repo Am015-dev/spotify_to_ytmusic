@@ -1,8 +1,8 @@
 /* ===== Story mode: wires the shared story kit (GXC) to Crown City Smash. Presentation + setup only; the rules never change. ===== */
 var CAMPSAVE=null;
 function campOn(){return !!(UI.camp&&typeof GXC!=='undefined'&&GXC.active())}
-function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,n=ch.filter(c=>p.ch[c.id]&&p.ch[c.id].beaten).length;return n?n+' of '+ch.length+' chapters done':ch.length+' chapters, 4 bosses, perks to earn'}catch(e){return ''}}
-function campStartBtn(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';return `<button class="btn camp" data-camp="open"> Story mode<small>${esc(campLine())}</small></button>`}
+function campLine(){try{const p=GXC.progress(),ch=window.CAMPAIGN.chapters,k=ch.findIndex(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return k<0?'All '+ch.length+' stops done':'Stop '+(k+1)+' of '+ch.length}catch(e){return ''}}
+function campStartBtn(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';return `<button class="btn camp" data-camp="open">Journey<small>${esc(campLine())}</small></button>`}
 function campMe(){return G?G.pl.find(p=>p.human):null}
 function campMyIdx(){const m=campMe();return m?m.i:0}
 /* starting perks (relic unlocks) the player owns; the simulator passes the chapter index instead of a save */
@@ -25,7 +25,7 @@ function campSetup(){const d=UI.camp;if(!d||!G||G.mode!=='solo')return;const s=d
     else if(t.id==='extra-brainjack'&&G.xp!=='base')boss.mb+=t.param;
     else if(t.id==='boss-card'){if(campTake(boss,t.param))refill()}}
   const rel=me?campRelics():[];if(me){if(rel.includes('spark'))me.en+=2;if(rel.includes('fans'))me.vp+=1;if(rel.includes('hide'))me.hp+=2;if(rel.includes('claw')&&campTake(me,'*'))refill()}
-  lg(-1,`Story: ${d.title}. ${d.opponent.name} is the rival.${t?' '+t.text:''}${rel.length?' Your perks: '+rel.map(r=>CAMP_RELIC[r]).filter(Boolean).join(', ')+'.':''}`)}
+  lg(-1,`Journey: ${d.title}. ${d.opponent.name} is the rival.${t?' '+t.text:''}${rel.length?' Your perks: '+rel.map(r=>CAMP_RELIC[r]).filter(Boolean).join(', ')+'.':''}`)}
 /* chapter events: round events fire when a new round starts, boss abilities at the start of the boss's own turn */
 function campHurt(p,n,why){if(!p.alive||p.hp<=1)return;const d=Math.min(n,p.hp-1);p.hp-=d;fx(p.i,'-'+d+'♥ '+why,'hurt')}
 function campRound(){const t=G.twist,al=G.pl.filter(p=>p.alive);if(!t||(G.turn-1)%t.every)return;
@@ -44,8 +44,7 @@ function campBossTurn(){const t=G.twist,b=cur();if(!t||b.i!==G.bossSeat||!b.aliv
 {const _ng=newGame;newGame=function(){if(!UI.campNext)UI.camp=null;UI.campNext=false;return _ng.apply(this,arguments)}}
 function campStart(def){const s=def.setup||{},sv={n:UI.n,mon:UI.mon,xp:UI.xp,evo:UI.evo,ex:UI.ex,lvl:UI.lvl};
   if(!CAMPSAVE)CAMPSAVE={hints:UI.hints};
-  const xp=s.xp||'base',pool=MONS.map((m,k)=>k).filter(k=>xp!=='base'||k<6);
-  let mon=campMon();if(mon===null||mon===s.rival)mon=sv.mon;if((!pool.includes(mon)&&!campRoster().includes(mon))||mon===s.rival)mon=pool.find(k=>k!==s.rival);
+  const xp=s.xp||'base',mon=campPlayAs(s);
   UI.n=s.n||2;UI.mon=mon;UI.xp=xp;UI.evo=!!s.evo;UI.ex=Object.assign({},s.ex||{});UI.lvl=def.opponent.aiLevel;UI.hints=!!def.hints;
   UI.camp=def;UI.campNext=true;NET.on=false;
   UI.firstGame=false;UI.intro=true;UI.adv=false;UI.coach=-1;UI.freeze=false;UI.tour=false;UI.tipSeen={};UI.info=false;UI.stats=false;UI.hadTurn=false;UI.myTurns=0;
@@ -61,33 +60,39 @@ function campIsWon(g,def){const m=campMetrics(g);if(!m.won)return false;const gl
   if(gl.type==='score')return m.score>=gl.value;return true}
 /* the monsters a player can be in Story: the six classics, plus the ones the story unlocks (unlock ids 'mon-<index>') */
 function campRoster(){const r=[0,1,2,3,4,5];try{GXC.unlocked().forEach(u=>{const m=/^mon-(\d)$/.exec(u.id||'');if(m&&!r.includes(+m[1]))r.push(+m[1])})}catch(e){}return r}
+/* who I am at a stop: my choice, unless that monster is the rival there */
+function campPlayAs(s){const pool=MONS.map((m,k)=>k).filter(k=>(s.xp||'base')!=='base'||k<6),own=campRoster();
+  let mon=campMon();if(mon===null||mon===s.rival)mon=UI.mon;if((!pool.includes(mon)&&!own.includes(mon))||mon===s.rival)mon=pool.find(k=>k!==s.rival);return mon}
 function campMon(){try{const v=localStorage.getItem('ccs-story-mon');return v===null?null:+v}catch(e){return null}}
+/* the journey map (shell/gx-journey.js): place.js draws the city, these hooks supply figures and words */
+const CAMP_AR={boltbox:386/404,bramblebat:410/280,clampede:388/404,cortexa:382/409,dot:296/409,glacyx:408/387,magmaw:412/247,shroomhulk:410/387,squidrik:389/407,voltusk:409/410};
+function campFig(name){return {src:'cut-'+name+'.webp',ar:CAMP_AR[name]||1}}
+function campFigOf(m){return campFig(MONS[m].n.toLowerCase().split(' ').pop())}
+function campHead(d){/* every head start, said before the stop */
+  const s=d.setup,t=d.twist||{},rel=campRelics(),has=k=>rel.includes(k)?1:0,me=[],hp=(t.id==='glass'?t.param:s.youHp||10)+2*has('hide'),vp=(s.youVp||0)+has('fans'),en=(s.youEn||0)+2*has('spark');
+  if(vp)me.push(vp+(vp===1?' star':' stars'));if(en)me.push(en+' energy');if(hp!==10)me.push(hp+' hearts');if(has('claw'))me.push('a power card');
+  const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],rh=s.rivalsHp||s.rivalHp;
+  return [me.length?'You start with '+and(me)+'.':'',rh&&rh!==10?(s.n>2?'Rivals start with ':'The rival starts with ')+rh+' hearts.':''].filter(Boolean).join(' ')}
+const campHooks={markName:'crown',extra:'monster',done:'Crown City is safe.',
+  figure:c=>{const p=(window.CAMPAIGN.cast[c]||{}).portrait;return p?campFig(p.replace(/^camp-|\.webp$/g,'')):null},
+  me:()=>{const ch=window.CAMPAIGN.chapters,P=GXC.progress(),c=ch.find(x=>!(P.ch[x.id]&&P.ch[x.id].beaten))||ch[ch.length-1];return campFigOf(campPlayAs(c.setup))},
+  mark:on=>`<path d="M3 17.5 1.5 5l6 4.6L12 1.5l4.5 8.1 6-4.6L21 17.5z" fill="${on?'#f2b01e':'#ddd2bb'}" stroke="${on?'#9a6500':'#a99c80'}" stroke-width="1.4" stroke-linejoin="round"/>`,
+  startLine:campHead,
+  /* the kit moves the rivals one level; two measured changes (CAMPAIGN-DESIGN.md): Easy has gentle rivals to the end, and on Hard region 1, which teaches,
+     keeps its rivals. Hard drops every head start */
+  levelSetup:(d,l)=>{if(l==='easy'||(l==='hard'&&d.act===1))d.opponent.aiLevel='easy';if(l==='hard')['youVp','youEn','rivalHp','rivalsHp'].forEach(k=>delete d.setup[k])},
+  showReward:u=>u.type==='relic'||u.type==='table'||u.type==='cardback'||/^mon-/.test(u.id||''),
+  beforeStop:d=>window.CCMedia?CCMedia.stopClips(d):null,
+  buttons:()=>{const mk=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',f);return b};
+    return (innerWidth>=900?[mk('Learn to play',()=>{GXC.close();tutStart()})]:[]).concat(mk('My monster',campChoose))}};   // the phone's title has its own lesson button
+function campChoose(){const r=campRoster(),P=GXC.progress(),ch=window.CAMPAIGN.chapters,next=ch.find(x=>!(P.ch[x.id]&&P.ch[x.id].beaten))||ch[ch.length-1],now=campPlayAs(next.setup);
+  GXJ.sheet('My monster','<h3>My monster</h3><p class="gxj-line">Who walks the road? You cannot be the rival of a stop, another monster steps in there.</p><div class="cc-pick">'+r.map(m=>`<button type="button" data-ccm="${m}" aria-pressed="${m===now}"><img src="${campFigOf(m).src}" alt=""><b>${esc(MONS[m].n)}</b></button>`).join('')+'</div>',[],GXJ.shut);
+  document.querySelectorAll('[data-ccm]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('ccs-story-mon',b.dataset.ccm)}catch(e){}GXC.open()}))}
 function campInit(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return;
-  GXC.init({game:'crown',layout:{row:84,ban:58},headButtons:()=>{const b=document.createElement('button');b.type='button';b.className='gxc-ib';b.textContent='Tutorial';b.setAttribute('aria-label','Play the tutorial (Chapter 0)');b.addEventListener('click',()=>{GXC.close();tutStart()});return [b]},data:window.CAMPAIGN,portrait:(w,sz,c)=>window.CCMedia?CCMedia.portrait(c):null,endArt:{win:'media/end-win.webp',lose:'media/end-lose.webp'},startChapter:campStart,isWon:campIsWon,metrics:campMetrics,
+  GXC.init({game:'crown',data:window.CAMPAIGN,portrait:(w,sz,c)=>window.CCMedia?CCMedia.portrait(c):null,journey:Object.assign({},window.CC_PLACE,campHooks),startChapter:campStart,isWon:campIsWon,metrics:campMetrics,
     onExit:()=>{UI.camp=null;if(CAMPSAVE){UI.hints=CAMPSAVE.hints;CAMPSAVE=null}UI.info=true;UI.choice=null;UI.intro=false;render()},
     scores:g=>g.pl.map(p=>p.vp),seats:g=>g.pl.map(p=>({name:mname(p),me:!!p.human,ai:p.human?undefined:p.lvl}))})}
 campInit();
-/* "Play as" in the map header: cycles through the monsters the story has unlocked */
-function campMonBtn(){const b=document.createElement('button');b.type='button';b.className='gxc-btn ghost cc-as';
-  const show=()=>{const r=campRoster();let m=campMon();if(m===null||!r.includes(m))m=r.includes(UI.mon)?UI.mon:r[0];b.textContent='Play as '+MONS[m].n;b.setAttribute('aria-label','You play as '+MONS[m].n+'. Tap to change monster ('+r.length+' unlocked)');return m};
-  show();b.addEventListener('click',()=>{const r=campRoster(),m=show(),n=r[(r.indexOf(m)+1)%r.length];try{localStorage.setItem('ccs-story-mon',n)}catch(e){}show()});return b}
-/* rewards on the map: a badge on every chapter whose reward is still to win, and a Rewards block on its sheet */
-const CAMP_ICON={relic:'⚡',portrait:'🖼',cardback:'🂠',table:'🎨',title:'🏷',act:'🚪',chapter:'📖'};
-function campRewardIcon(u){return /^mon-/.test(u.id||'')?'👾':u.type==='relic'?({spark:'⚡',fans:'★',hide:'♥',claw:'🃏'}[u.id]||'⚡'):CAMP_ICON[u.type]||'🎁'}
-function campRewardTag(u){return /^mon-/.test(u.id||'')?'monster':u.type==='relic'?'perk':u.type==='table'?'skin':u.type==='cardback'?'card back':u.type}
-function campBig(c){return (c.unlock||[]).filter(u=>u.type==='relic'||u.type==='table'||u.type==='cardback'||/^mon-/.test(u.id||''))}
-function campDecorate(){try{const ch=window.CAMPAIGN.chapters,P=GXC.progress();
-  document.querySelectorAll('.gxc-node').forEach((n,i)=>{const c=ch[i];if(!c||n.querySelector('.cc-gift'))return;const big=campBig(c);if(!big.length)return;
-    const won=P.ch[c.id]&&P.ch[c.id].beaten,g=document.createElement('i');g.className='cc-gift'+(won?' got':'');g.setAttribute('aria-hidden','true');g.dataset.i=campRewardIcon(big[0]);
-    n.appendChild(g);n.setAttribute('aria-label',n.getAttribute('aria-label')+'. Reward: '+big.map(u=>u.text).join(', '))})}catch(e){}}
-function campSheet(sh){try{if(sh.querySelector('.cc-rw'))return;const t=sh.getAttribute('aria-label'),c=window.CAMPAIGN.chapters.find(x=>x.title===t);if(!c)return;
-  const P=GXC.progress(),won=P.ch[c.id]&&P.ch[c.id].beaten,box=document.createElement('div');box.className='cc-rw';
-  const u=(c.unlock||[]).filter(x=>x.type!=='act');if(u.length){box.innerHTML='<b>'+(won?'Won':'Reward')+'</b>'+u.map(x=>'<span class="cc-rwi'+(won?' got':'')+'"><i>'+campRewardIcon(x)+'</i><em>'+esc(campRewardTag(x))+'</em>'+esc(x.text.replace(/^(Title|Perk|New monster):\s*/,''))+'</span>').join('')}
-  const rel=campRelics();if(rel.length){const pk=document.createElement('small');pk.className='cc-perks';pk.textContent='Your perks this chapter: '+rel.map(r=>CAMP_RELIC[r]).filter(Boolean).join(' · ');box.appendChild(pk)}
-  if(campRoster().length>6)box.appendChild(campMonBtn());
-  if(!box.childNodes.length)return;const row=sh.querySelector('.gxc-row');sh.insertBefore(box,row)}catch(e){}}
-if(typeof GXC!=='undefined'){const _o=GXC.open;GXC.open=function(){const r=_o.apply(this,arguments);campDecorate();return r};
-  try{new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;const sh=n.matches&&n.matches('.gxc-sheet[role=dialog]')?n:n.querySelector&&n.querySelector('.gxc-sheet[role=dialog]');if(sh)campSheet(sh)}))).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-camp]');if(!t)return;e.preventDefault();if(typeof storyOpen==='function')storyOpen();else if(typeof GXC!=='undefined')GXC.open()});
 /* chapter over: skip the stats card, hand the result to the story kit once the win has been seen */
 {const _r=render;render=function(){const r=_r.apply(this,arguments);

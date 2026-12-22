@@ -2,17 +2,17 @@
 // Files live in media/ next to index.html. Everything is optional: a missing file leaves the old look (walnut table, plain panels).
 (function(){
 const MEDIA='media/',R=document.documentElement,IMG_OK={};
-const unl=t=>{try{const u=GXC.unlocked().filter(x=>x.type===t);return u.length?u[u.length-1].id:null}catch(e){return null}};
 const pre=(f,cb)=>{if(IMG_OK[f]!==undefined){cb&&IMG_OK[f]&&cb();return}IMG_OK[f]=0;const i=new Image();i.onload=()=>{IMG_OK[f]=1;cb&&cb()};i.src=MEDIA+f+'.webp'};
 const phone=()=>!!(window.matchMedia&&matchMedia('(max-width:700px)').matches);
 const TBL={'prism-light':1,'unmarked-slate':1,'sun-palace':1};
 function artVars(){const set=(k,f)=>pre(f,()=>R.style.setProperty(k,'url('+MEDIA+f+'.webp)'));
-  {const ch=typeof UI!=='undefined'&&UI.setup&&UI.setup.back,u=ch&&ch!=='default'?ch:ch==='default'?null:unl('cardback'),bf=u==='guild-seal'||u==='lamplight'?'back-'+u:'back-default';pre(bf,()=>{R.style.setProperty('--sg-back','url('+MEDIA+bf+'.webp)');R.dataset.sgback='1'})}
+  {const ch=typeof UI!=='undefined'&&UI.setup&&UI.setup.back,u=ch&&ch!=='default'?ch:null,bf=u==='guild-seal'||u==='lamplight'?'back-'+u:'back-default';pre(bf,()=>{R.style.setProperty('--sg-back','url('+MEDIA+bf+'.webp)');R.dataset.sgback='1'})}
   set('--sg-title',phone()?'title-phone':'title');set('--sg-table',tableFile()||(innerHeight>innerWidth?'table-default-phone':'table-default'));set('--sg-end-win','end-win');set('--sg-end-lose','end-lose')}
 // ---- 3D table: a painted top laid on the walnut (the unlocked table replaces the default); plain walnut while loading and on Low graphics
 let skinPl=null,skinFile='',skinKey='';
-function questArea(){try{if(typeof G!=='undefined'&&G&&G.quest&&typeof QUEST!=='undefined')return QUEST.table()[QUEST.idx(G.quest)].a}catch(e){}return -1}
-function tableFile(){const qa=questArea();if(qa>=0){const bg=QUEST.AREAS[qa].bg;return bg==='table-default'?null:bg}const ch=typeof UI!=='undefined'&&UI.setup&&UI.setup.table;if(ch==='default')return null;if(ch&&TBL[ch])return 'table-'+ch;const u=unl('table');if(u&&TBL[u])return 'table-'+u;return null}
+// journey: each place has its own table and music
+function place(){return typeof G!=='undefined'&&G&&G.jy?Math.floor(G.jy.i/6):-1}
+function tableFile(){const pl=place();if(pl>=0)return [null,'table-sun-palace','table-prism-light','table-unmarked-slate'][pl];const ch=typeof UI!=='undefined'&&UI.setup&&UI.setup.table;return ch&&TBL[ch]?'table-'+ch:null}
 function skin(){if(typeof V3==='undefined'||!V3.table||!V3.scene||typeof THREE==='undefined'||!V3.table.geometry.attributes.position)return;
   const bb=new THREE.Box3().setFromObject(V3.table);if(!isFinite(bb.max.x))return;const w=bb.max.x-bb.min.x,d=bb.max.z-bb.min.z;if(w<5||d<5)return;
   const f=tableFile()||(d>w*1.05?'table-default-phone':'table-default');
@@ -31,8 +31,8 @@ const SLOTS=[['tavern','Menu'],['main','Game'],['fight','Last round'],['victory'
 function slot(){
   if(!G||UI.modal==='start'||UI.modal==='story'||UI.modal==='lobby')return['tavern',0];
   if(G.over)return[humanWon()?'victory':'defeat',1];
-  {const qa=questArea();if(qa===1)return['kiln',0];if(qa===2)return['prism',0]}
-  if(!UI.tut&&((UI.cmp&&UI.cmp.boss)||G.round>=5))return['fight',0];
+  {const pl=place();if(pl===1)return['kiln',0];if(pl===2)return['prism',0]}
+  if(!UI.tut&&((G.jy&&G.jy.i%6===5)||G.round>=5))return['fight',0];
   return['main',0]}
 // painted board pieces: each flag turns its drawing on once the file loaded, then the board is drawn again
 function sgPaint(){const want={kiln:['kiln-disc'],kilne:['kiln-disc-empty'],pool:['pool-oval'],rack:['ui-rack-cell'],floor:['ui-floor-cell'],wall:['ui-wall-cell'],sun:['token-sun'],gloss:['tile-gloss']};

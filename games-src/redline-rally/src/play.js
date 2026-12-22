@@ -1,6 +1,6 @@
 /* The round as people play it: everybody chooses, "Reveal!", then the cars move one by one from the front. Drawing is in table.js. */
 var G = null;
-var UI = { sel: [], gear: 1, busy: false, seat: 0, vis: [], act: -1, whole: false, stage: null, fast: /[?&]fast=1/.test(location.search), set: { track: 'sunline', laps: 1, opp: 4, hum: 1, diff: 'easy', upg: false, wx: 'dry', sup: true, speed: 'calm' } };
+var UI = { sel: [], gear: 1, busy: false, seat: 0, vis: [], act: -1, whole: false, stage: null, fast: /[?&]fast=1/.test(location.search), set: { track: 'sunline', laps: 1, opp: 2, hum: 1, diff: 'easy', upg: false, wx: 'dry', sup: true, speed: 'calm' } };
 window.ANIM = true; window.AIDELAY = 1;
 function setSeed(n) { if (G) G.rs = n >>> 0; }
 
@@ -133,7 +133,7 @@ async function startRound() {
   startResolve(G);
   G.order.forEach(function (i) { var p = G.cars[i].plan; if (!p) return; UI.vis[i].gear = p.gear; UI.vis[i].cards = p.cards.map(function () { return { back: 1 }; }); });   /* everybody's stick and face-down cards, at the same moment */
   UI.last = { vis: JSON.parse(JSON.stringify(UI.vis)), turns: [] };
-  if (G.cars.length > 1) { say('Everyone has chosen.'); drawRivals(); drawMat({}); drawHand(); await wait(900); if (off()) return; $('#mapw').insertAdjacentHTML('beforeend', '<div id="reveal"><b>Reveal!</b></div>'); sfx('go'); await wait(1000); if ($('#reveal')) $('#reveal').remove(); if (off()) return; } else { drawMat({}); drawHand(); }
+  if (G.cars.length > 1) { say('Everyone has chosen.'); drawRivals(); drawMat({}); drawHand(); await wait(400); if (off()) return; $('#mapw').insertAdjacentHTML('beforeend', '<div id="reveal"><b>Reveal!</b></div>'); sfx('go'); await wait(600); if ($('#reveal')) $('#reveal').remove(); if (off()) return; } else { drawMat({}); drawHand(); }
   $('#game').classList.toggle('moving', G.cars.length > 1); UI.turnB = !UI.stage || UI.stage.n > 2; if (UI.turnB) sideB('Skip to my turn', function () { UI.skip = true; UI.hurry = true; $('#againB').hidden = true; }); return driveResolve(null, g0, tok);
 }
 /* ev0 = the events of a question already answered elsewhere (dev hook, lessons). A newer driver (UI.rtok) retires this one. */
@@ -141,7 +141,15 @@ async function driveResolve(ev0, g0, tok) {
   g0 = g0 || G; if (tok == null) tok = UI.rtok = (UI.rtok || 0) + 1; var off = function () { return G !== g0 || UI.rtok !== tok; }, ev;
   if (ev0) { UI.asking = false; await playEvents(ev0, off); if (off()) return; }
   while (G.phase === 'resolve') {
-    if (!G.pend) { ev = resolveNext(G); if (ev.length) UI.last.turns.push(ev); await playEvents(ev, off); if (off()) return; }
+    if (!G.pend) {
+      var quiet = [], loud = null;
+      while (!loud && G.ri < G.order.length && !G.cars[G.order[G.ri]].human) {
+        var o = G.order[G.ri], was = aheadOf(o); ev = resolveNext(G); UI.last.turns.push(ev); var why = matters(o, was, ev); if (why) loud = { ev: ev, why: why }; else quiet.push(ev);
+      }
+      if (quiet.length) { await playQuiet(quiet, off); if (off()) return; }
+      if (loud) { await playLoud(loud.ev, loud.why, off); if (off()) return; }
+      else if (!quiet.length) { ev = resolveNext(G); if (ev.length) UI.last.turns.push(ev); await playEvents(ev, off); if (off()) return; }
+    }
     while (G.pend) {
       var t = G.pend.t, a; UI.hurry = false; a = await (t === 'boost' ? askBoost() : t === 'adr' ? askAdr() : t === 'slip' ? askSlip() : askDiscard()); if (off()) return; UI.asking = false;
       ev = t === 'boost' ? boostChoice(G, a) : t === 'adr' ? adrChoice(G, a) : t === 'slip' ? slipChoice(G, a) : discardChoice(G, G.pend.car, a);
@@ -153,10 +161,65 @@ async function driveResolve(ev0, g0, tok) {
   if (window.__noPlan) return; planFor(needPlans(G)[0]);
 }
 
+/* ---------- which rivals get a moment of their own: only one who passes me, fills a space ahead of me, or spins ---------- */
+function people() { return G.cars.filter(function (c) { return c.human && !gone(G, c); }); }
+function aheadOf(i) { var r = rankList(G), k = r.indexOf(i); return people().filter(function (h) { return k < r.indexOf(h.i); }).map(function (h) { return h.i; }); }
+function matters(i, was, ev) {   /* the one line said about him, or '' */
+  var nm = nameOf(i).split(' ')[0], N = T(G).N, to = G.cars[i].pos, sp = ev.reduce(function (m, e) { return e.speed != null ? e.speed : m; }, 0);
+  var spin = ev.filter(function (e) { return e.t === 'spin'; })[0]; if (spin) return nm + ' spins: speed ' + spin.speed + ' in a ' + spin.limit + ' corner.';
+  var passed = aheadOf(i).filter(function (h) { return was.indexOf(h) < 0; }); if (passed.length) return nm + ' passes ' + (G.hot ? nameOf(passed[0]) : 'you') + ' with speed ' + sp + '.';
+  if (!ev.some(function (e) { return e.t === 'move' && e.to > e.from; })) return '';
+  var full = G.cars.filter(function (c) { return !gone(G, c) && c.pos % N === to % N; }).length >= 2;
+  return full && people().some(function (h) { var d = to - h.pos; return G.order.indexOf(h.i) >= G.ri && d > 0 && d <= 12; }) ? nm + ' (speed ' + sp + ') fills a space ahead of you.' : '';
+}
+function andList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function showCards(ev) {   /* a computer car's gear and cards, put on its mat at once */
+  ev.forEach(function (e) {
+    var v = UI.vis[e.car]; if (!v) return;
+    if (e.t === 'shift') v.gear = e.to;
+    else if (e.t === 'play') { v.cards = e.cards.map(function (x) { if (x.flips) { v.deck = Math.max(0, v.deck - x.flips.length); v.disc += x.flips.length; } return { x: x.card === 'L' ? 'u:pit' : x.card, v: x.v }; }); v.sp = e.speed; }
+    else if (e.t === 'boost') { v.cards.push({ x: String(e.add), v: e.add }); v.sp = e.speed; }
+    else if (e.t === 'adr' && e.used) { v.adr = 1; v.sp++; }
+    else if (e.t === 'stall') v.gear = 1;
+  });
+}
+/* his own moment: point at him, move him, one line, let it rest */
+async function playLoud(ev, line, off) {
+  var i = ev[0].car, v = UI.vis[i], from = Math.round(v.p), to = G.cars[i].pos;
+  UI.turn = -1; UI.act = i; UI.hurry = false; ringCar(i); setTags([carTag(i, nameOf(i), 'name')]); if (UI.turnB) $('#againB').hidden = !!UI.skip;
+  showCards(ev); sfx('card'); drawRivals(); say(line, 'warn'); await Promise.all([lookAt(from, ev.reduce(function (m, e) { return e.to > m ? e.to : m; }, from)), wait(700)]); if (off()) return;
+  for (var k = 0; k < ev.length; k++) {
+    var e = ev[k];
+    if (e.t === 'spin') { setTags([cornerTag(T(G).list.filter(function (z) { return z.idx === e.idx; })[0], 'Limit ' + e.limit + ', speed ' + e.speed + ': too fast', 'bad')]); sfx('spin'); await spinCar(i, e.to); }
+    else if ((e.t === 'move' || e.t === 'slip') && e.to > v.p) { setTags([]); sfx('engine'); var ms = Math.min(1300, driveMs(e.to - v.p)); lookAt(Math.round(v.p), e.to, ms); await drive(i, e.to, ms); }
+    if (off()) return;
+  }
+  await payOwed(i); if (off()) return; trail(i, from, Math.round(v.p)); await wait(1500); if (off()) return;
+  visSync(i); placeCar(i); setTags([]); drawRivals(); where(); UI.act = -1; await tapToGo();
+}
+function payOwed(i) { var d = UI.vis[i].eng - G.cars[i].eng; return d > 0 ? payHeat(i, d, 600 / d) : d < 0 ? coolHeat(i, -d) : 0; }
+
+/* the others: cards up together, cars drive together, heat goes where it goes, then they rest */
+async function playQuiet(list, off) {
+  var cars = list.map(function (ev) { return ev[0].car; }), names = cars.map(function (i) { return nameOf(i).split(' ')[0]; });
+  UI.turn = -1; UI.act = -1; UI.hurry = false; ringCar(-1); setTags([]); if (UI.turnB) $('#againB').hidden = !!UI.skip;
+  list.forEach(showCards);
+  sfx('card'); drawRivals(); say(andList(names) + (cars.length > 1 ? ' drive' : ' drives') + '. Nothing changes for you.'); await wait(500); if (off()) return;
+  sfx('engine');
+  await Promise.all(list.map(async function (ev) {
+    for (var k = 0; k < ev.length; k++) { var e = ev[k]; if ((e.t === 'move' || e.t === 'slip') && e.to > UI.vis[e.car].p) { var from = Math.round(UI.vis[e.car].p); await drive(e.car, e.to, Math.min(1300, driveMs(e.to - from))); if (off()) return; trail(e.car, from, e.to); } }
+  })); if (off()) return;
+  await Promise.all(cars.map(payOwed)); if (off()) return;
+  var done = names.filter(function (n, k) { return G.cars[cars[k]].fin; }); if (done.length) say(andList(done) + (done.length > 1 ? ' cross' : ' crosses') + ' the finish line.');
+  await wait(700); if (off()) return; cars.forEach(function (i) { visSync(i); placeCar(i); }); drawRivals(); where();
+  await tapToGo();
+}
+async function tapToGo() { if (UI.set.speed === 'tap' && !UI.skip && !noAnim()) { say('Tap to go on.'); await new Promise(function (r) { UI.onTap = r; }); UI.onTap = null; } }
+
 /* ---------- one car: its cards turn over, it drives, pays its heat, rests ---------- */
 function refresh(i) { if (i === UI.seat) { drawMat({}); drawHand(); } else drawRivals(); }
 function sel(i, part) { return i === UI.seat ? '#mat ' + part : '#m' + i + (isWide() ? ' ' + part : part === '.engine' || part === '.pile.disc' || part === '.pile.deck' ? ' .mini' : ' ' + part); }
-async function payHeat(i, n) { var v = UI.vis[i]; for (var k = 0; k < n && v.eng > 0; k++) { sfx(i === UI.seat ? 'burn' : 'card'); var H = document.querySelectorAll(sel(i, '.engine .cd')), f = H[H.length - 1] || $(sel(i, '.engine')); v.eng--; var a = f && f.getBoundingClientRect(); refresh(i); if (i === UI.seat || isWide()) await fly('H', a, sel(i, '.pile.disc .cd'), 480); v.disc++; v.top = 'H'; refresh(i); } }
+async function payHeat(i, n, ms) { var v = UI.vis[i]; for (var k = 0; k < n && v.eng > 0; k++) { sfx(i === UI.seat ? 'burn' : 'card'); var H = document.querySelectorAll(sel(i, '.engine .cd')), f = H[H.length - 1] || $(sel(i, '.engine')); v.eng--; var a = f && f.getBoundingClientRect(); refresh(i); if (i === UI.seat || isWide()) await fly('H', a, sel(i, '.pile.disc .cd'), ms || 480); v.disc++; v.top = 'H'; refresh(i); } }
 async function coolHeat(i, n) { var v = UI.vis[i]; for (var k = 0; k < n; k++) { var a = null; if (i === UI.seat) { var j = v.hand.lastIndexOf('H'); if (j >= 0) { a = rectOf('#hand .cd[data-i="' + j + '"]'); v.hand.splice(j, 1); } drawHand(); } sfx('card'); if (a) await fly('H', a, sel(i, '.engine .heat'), 520); v.eng++; refresh(i); } }
 async function playEvents(ev, off) {
   for (var k = 0; k < ev.length; k++) {
@@ -195,16 +258,16 @@ async function turnEnd(i, me, off) {   /* the played cards go to the discard, I 
   var v = UI.vis[i], c = G.cars[i], from = Math.round(v.t0); trail(i, from, Math.round(v.p));
   if (me && !c.fin) {
     var had = v.hand.length, played = v.cards, P = document.querySelectorAll('#table .cd'); if ($('#sum')) $('#sum').remove(); if (!noAnim()) { [].forEach.call(P, function (e) { e.style.visibility = 'hidden'; }); await Promise.all(played.map(function (x, k) { return P[k] ? fly(x.x, P[k], hideHeat() ? '#gears, #mat .gate' : '#mat .pile.disc .cd', 420) : 0; })); if (off()) return; }
-    visSync(i); var all = v.hand, now = had; drawMat({}); if (all.length > had) { say('You draw back to ' + all.length + ' cards.'); for (now = had; now < all.length; now++) { v.hand = all.slice(0, now + 1); drawHand(); var e = $('#hand .cd[data-i="' + now + '"]'); if (e && !noAnim()) { e.style.visibility = 'hidden'; sfx('card'); await fly(all[now], hideHeat() ? '#mat .gate' : '#mat .pile.deck .cd', e, 260); e.style.visibility = ''; } if (off()) return; } }
+    if (hideHeat()) noStress(c); visSync(i); var all = v.hand, now = had; drawMat({}); if (all.length > had) { say('You draw back to ' + all.length + ' cards.'); for (now = had; now < all.length; now++) { v.hand = all.slice(0, now + 1); drawHand(); var e = $('#hand .cd[data-i="' + now + '"]'); if (e && !noAnim()) { e.style.visibility = 'hidden'; sfx('card'); await fly(all[now], hideHeat() ? '#mat .gate' : '#mat .pile.deck .cd', e, 260); e.style.visibility = ''; } if (off()) return; } }
     v.hand = all; drawHand(); where(); await wait(500);
-  } else { await wait(me ? 800 : 1500); if (off()) return; visSync(i); drawRivals(); where(); if (UI.set.speed === 'tap' && !me && !noAnim()) { say('Tap to go on.'); await new Promise(function (r) { UI.onTap = r; }); UI.onTap = null; } }
+  } else { await wait(me ? 800 : 1500); if (off()) return; visSync(i); drawRivals(); where(); if (!me) await tapToGo(); }
   setTags([]); UI.turn = -1;
 }
 
 /* ---------- my questions, one at a time, answered on the mat or on the track ---------- */
 function ask(o) {   /* o: {say, yes, no, yesSmall, ghost, tags, on (selector that also says yes)} */
   UI.asking = true; say(o.say); ghost(o.ghost || null); setTags(o.tags || []); if (o.ghost) lookAt(o.ghost.from, o.ghost.to, 500);
-  drawMat({ acts: '<button class="btn slipq" id="noB">' + o.no + '</button><button class="btn go" id="' + (o.id || 'yesB') + '">' + o.yes + (o.small ? '<small>' + o.small + '</small>' : '') + '</button>' }); drawHand();
+  drawMat({ acts: '<button class="btn ' + (o.calm ? 'go' : 'slipq') + '" id="noB">' + o.no + '</button><button class="btn ' + (o.calm ? 'slipq' : 'go') + '" id="' + (o.id || 'yesB') + '">' + o.yes + (o.small ? '<small>' + o.small + '</small>' : '') + '</button>' }); drawHand();
   return new Promise(function (res) {
     var fin = function (x) { ghost(null); setTags([]); drawMat({ acts: '' }); res(x); }, y = $('#' + (o.id || 'yesB')); y.onclick = function () { fin(true); }; $('#noB').onclick = function () { fin(false); };
     if (o.on && $(o.on)) { $(o.on).classList.add('ask'); $(o.on).onclick = y.onclick; } if ($('#ghostCar')) $('#ghostCar').onclick = y.onclick; if (UI.fast) setTimeout(function () { fin(false); }, 10);
@@ -216,7 +279,9 @@ function askBoost() {
   var vals = c.deck.filter(isSpeed).map(Number); if (!vals.length) vals = c.disc.filter(isSpeed).map(Number); if (!vals.length) return Promise.resolve(false);
   var bad = vals.filter(function (v) { return cornerCost(G, q.from, landing(G, c, q.from + sp + v), sp + v, q.lim) > c.eng - 1; }).length; if (bad === vals.length) return Promise.resolve(false);   /* every card would spin me: no choice to make */
   var a = Math.round(avgSpeed(c)), L = landing(G, c, q.from + sp + a), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), o = outcome(c, q.from, L, sp + a, q.lim, c.eng - 1, 'about ');
-  return ask({ id: 'boostY', say: bad ? 'Boost? Your next card adds ' + lo + ' to ' + hi + '. ' + Math.round(bad / vals.length * 100) + '% spin.' : 'Boost? Your next speed card adds ' + lo + ' to ' + hi + '.', yes: 'Boost', small: '1 heat', no: 'Stay', on: '#mat .pile.deck', ghost: { i: c.i, from: Math.round(UI.vis[c.i].p), to: Math.max(o.rest, Math.round(UI.vis[c.i].p)), tap: 1 }, tags: o.ks.length ? o.tags : [] });
+  var pct = Math.round(bad / vals.length * 100), k = bad && (o.spin || o.ks[0]), tags = bad ? [] : o.ks.length ? o.tags : [];   /* risky: one tag with the odds, never a flat "you spin!" */
+  if (k) tags = [cornerTag(T(G).list.filter(function (z) { return z.idx === k.idx; })[0], 'Limit ' + (k.limit + q.lim) + ': boost, ' + pct + '% spin', 'bad')];
+  return ask({ id: 'boostY', calm: !!bad, say: 'Boost? Your next ' + (bad ? '' : 'speed ') + 'card adds ' + lo + ' to ' + hi + '.', yes: 'Boost', small: bad ? '1 heat, ' + pct + '% spin' : '1 heat', no: 'Stay', on: bad ? null : '#mat .pile.deck', ghost: { i: c.i, from: Math.round(UI.vis[c.i].p), to: Math.max(o.rest, Math.round(UI.vis[c.i].p)), tap: !bad }, tags: tags });
 }
 function askAdr() {
   var c = G.cars[G.pend.car], q = c.pl2, sp = G.pend.speed, L = landing(G, c, q.from + sp + 1), o = pay(q.from, L, sp + 1, q.lim, c); if (L <= UI.vis[c.i].p) return Promise.resolve(false);
