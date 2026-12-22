@@ -19,7 +19,12 @@ const kf=seat=>TBKit.FACTIONS[fk(seat)];
 const fcol=seat=>kf(seat).main;
 var G=null;
 const UI={started:false,mode:'me',cfg:null,holder:0,busy:false,evq:[],card:null,pop:null,popArg:null,tip:{},seen:{},speed:1,guide:'off',
-  hand:null,clashRes:{},toast:'',lastLog:0,sel:{},watchPaused:false,aiSeed:0,mapQ:Promise.resolve(),pumping:false,rs0:null,placed:[],undo:null,phone:false,land:false,sound:true,music:false};
+  hand:null,clashRes:{},toast:'',lastLog:0,sel:{},watchPaused:false,aiSeed:0,mapQ:Promise.resolve(),pumping:false,rs0:null,placed:[],undo:null,phone:false,land:false,sound:true,music:false,
+  pace:'calm',turnLog:[],turnBase:null,replay:null};
+// the rival's moves: 'calm' (default) and 'tap' play at x1, 'fast' at x2; the choice is kept on this device
+try{const pc=localStorage.getItem('tb_pace');if(pc==='fast'||pc==='tap'||pc==='calm')UI.pace=pc}catch(e){}
+UI.speed=UI.pace==='fast'?2:1;
+function setPace(p){UI.pace=p;UI.speed=p==='fast'?2:1;try{localStorage.setItem('tb_pace',p)}catch(e){}}
 var setSeed=n=>{UI.aiSeed=n},setAiSeed=n=>{UI.aiSeed=n};
 // ---------------------------------------------------------------- tiny helpers
 const wait=ms=>new Promise(r=>setTimeout(r,ANIM?ms:0));
@@ -53,7 +58,7 @@ function cardSpec(id,opt){opt=opt||{};
   const tr=(i.traits||[]).map(t=>TRAIT_N[t]||t);
   const txt=((tr.length?tr.join(', ')+'. ':'')+(i.text||'')).trim();
   const bits=[];if(i.votes)bits.push(i.votes+' vote'+(i.votes>1?'s':''));if(i.lore)bits.push(i.lore+' lore');
-  const spec={faction:f,title:i.name,value:i.kind==='hq'?null:i.strength,cost:i.cost>0?i.cost:null,type:i.kind==='hq'?'relic':(ARCH_TYPE[ar]||'unit'),typeLabel:i.kind==='hq'?'HQ':(ARCH_LBL[ar]||'Card'),art,text:txt||'No special ability.',tag:bits.join(' · ')||undefined};
+  const spec={faction:f,title:i.name,value:i.kind==='hq'?null:i.strength,cost:i.cost>0?i.cost:null,type:i.kind==='hq'?'relic':(ARCH_TYPE[ar]||'unit'),typeLabel:i.kind==='hq'?'HQ':(ARCH_LBL[ar]||'Card'),art,img:art,text:txt||'No special ability.',tag:bits.join(' · ')||undefined};
   return spec}
 function kcSpec(n){const k=TB.kingdomInfo(n),arts=SUIT_ART[k.suit]||['banner'];
   return {faction:'neutral',title:k.name,value:null,cost:null,type:SUIT_TYPE[k.suit]||'omen',typeLabel:SUIT_N[k.suit]+' · Kingdom',art:arts[n%arts.length],img:'kc'+String(n).padStart(2,'0'),text:k.text,num:'No. '+n}}
@@ -156,6 +161,9 @@ function newGame(mode,o){o=o||{};mode=mode||'me';UI.camp=o.camp||null;UI.campDon
   const cfg={mode:mode==='ai'?'watch':mode,np:o.np||(mode==='guided'?2:3),length:o.length||(mode==='guided'?'short':'standard'),faction:o.faction||'nobility',levels:o.levels||[],seed:o.seed,humanSeats:o.humanSeats,guide:o.guide};
   if(mode==='tutorial'){cfg.mode='me';cfg.guided=true;cfg.tutorial=true;cfg.guide='off';cfg.levels=['easy','easy'];cfg.np=2;cfg.length='tutorial';cfg.faction=GUIDED.faction;cfg.seed=GUIDED.seed;o.seatFactions=[GUIDED.faction,GUIDED.rival];UI.aiSeed=GUIDED.ai}
   if(mode==='guided'){cfg.mode='me';cfg.guided=true;cfg.guide='full';cfg.levels=['easy','easy'];cfg.np=2;cfg.length='short';cfg.faction=GUIDED.faction;cfg.seed=GUIDED.seed;o.seatFactions=[GUIDED.faction,GUIDED.rival];UI.aiSeed=GUIDED.ai}
+  // the first game: one real game against an easy rival; each round puts one more extra on the table (ui8.js EXTRAS)
+  if(mode==='first'){cfg.mode='me';cfg.first=1;cfg.guide='off';cfg.levels=['easy','easy'];cfg.np=2;cfg.length='short';cfg.faction=GUIDED.faction;cfg.seed=GUIDED.seed;o.seatFactions=[GUIDED.faction,GUIDED.rival];UI.aiSeed=GUIDED.ai;try{if(!localStorage.getItem('tb_first'))localStorage.setItem('tb_first','on')}catch(e){}}
+  if(o.extras)cfg.extras=o.extras;
   const seats=mkSeats(cfg);
   const hn=cfg.mode==='hot'?(cfg.humanSeats||seats.map((_,i)=>i)):cfg.mode==='watch'?[]:[0];
   seats.forEach((s,i)=>{s.human=hn.includes(i);s.level=cfg.levels[i]||cfg.levels[0]||'easy'});
@@ -168,8 +176,8 @@ function newGame(mode,o){o=o||{};mode=mode||'me';UI.camp=o.camp||null;UI.campDon
   G=g;if(UI.camp&&typeof campApply==='function')campApply(UI.camp);resetUI();UI.coachDone={};UI.started=true;UI.holder=hn[0]!=null?hn[0]:0;
   UI.rs0=snapInf();UI.rsLog=0;
   try{localStorage.setItem('tb_played','1')}catch(e){}saveGame();hideStart();afterStart();return G}
-function resetUI(){UI.rush=0;UI._hid='';UI.evq=[];UI.card=null;UI.pop=null;UI.popArg=null;UI.busy=false;UI.tip={};UI.seen={};UI.clashRes={};UI.placed=[];UI.sel={};UI.toast='';UI.lastLog=G?G.logN:0;UI.nowT=null;UI.moreOpen=false;UI.watchPaused=false;UI.passed=null;UI.lastShown=null;UI.mapReset=true}
-function saveGame(){try{if(NET.on||!G||G.over||!UI.cfg||UI.camp||UI.cfg.tutorial)return;localStorage.setItem('tb_save',JSON.stringify({v:1,G,cfg:UI.cfg,holder:UI.holder,guide:UI.guide,ai:UI.aiSeed,coach:UI.coachDone||{},tip:UI.tip,t:Date.now()}))}catch(e){}}
+function resetUI(){UI.rush=0;UI._hid='';UI.evq=[];UI.card=null;UI.pop=null;UI.popArg=null;UI.busy=false;UI.tip={};UI.seen={};UI.clashRes={};UI.placed=[];UI.sel={};UI.toast='';UI.lastLog=G?G.logN:0;UI.nowT=null;UI.moreOpen=false;UI.watchPaused=false;UI.passed=null;UI.lastShown=null;UI.mapReset=true;UI.replay=null;turnMark()}
+function saveGame(){try{if(UI.replay||NET.on||!G||G.over||!UI.cfg||UI.camp||UI.cfg.tutorial)return;localStorage.setItem('tb_save',JSON.stringify({v:1,G,cfg:UI.cfg,holder:UI.holder,guide:UI.guide,ai:UI.aiSeed,coach:UI.coachDone||{},tip:UI.tip,t:Date.now()}))}catch(e){}}
 function loadSave(){try{const s=localStorage.getItem('tb_save');return s?JSON.parse(s):null}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem('tb_save')}catch(e){}}
 function resumeGame(sv){hookEngine();G=sv.G;UI.cfg=sv.cfg;UI.mode=sv.cfg.mode;UI.holder=sv.holder||0;UI.guide=sv.guide||'off';UI.aiSeed=sv.ai||1;resetUI();UI.coachDone=sv.coach||{};UI.tip=sv.tip||{};UI.started=true;UI.rs0=snapInf();UI.rsInfl=JSON.parse(JSON.stringify(G.infl||[]));UI.rsLog=G.logN;return G}
@@ -184,7 +192,7 @@ function pendingSeats(){return G&&G.q?G.q.seats.slice():[]}
 function whoActs(){ // returns {ai:[seats], hum:[seats]}
   const ps=pendingSeats();return {ai:ps.filter(s=>G.pl[s].ai),hum:ps.filter(s=>!G.pl[s].ai)}}
 var _pumpT=0;
-function pump(){clearTimeout(_pumpT);_pumpT=0;if(!G||!UI.started)return;
+function pump(){clearTimeout(_pumpT);_pumpT=0;if(!G||!UI.started)return;if(UI.replay){replayNext();return}
   if(NET.on)return netPump();
   if(UI.pumping)return;UI.pumping=true;
   try{
@@ -207,9 +215,9 @@ function pump(){clearTimeout(_pumpT);_pumpT=0;if(!G||!UI.started)return;
       if(typeof autoSkip==='function'&&autoSkip(h))continue;                 // a season with nothing to use is skipped for you
       renderAll();return}
   }finally{UI.pumping=false}}
-// hidden choices made at the same time (bids, cards at the regions) get one caption, once every rival has chosen
-function hiddenNote(k,w){if(!ANIM||UI.rush||!(k==='bid'||k==='place')||!G.q||G.q.kind!==k||whoActs().ai.length||!whoActs().hum.length)return;const key=k+G.round;if(UI._hid===key)return;UI._hid=key;UI.hand=null;
-  const n=G.pl.filter(p=>p.ai).length,s=w.ai[0],who=n>1?'Rivals':sideName(s);UI.evq.push({t:'news',s:n>1?null:s,lab:'Rivals',text:who+(k==='bid'?(n>1?' have':' has')+' chosen a secret bid.':(n>1?' hide':' hides')+' a card in each region.'),k:'',keep:true,m:null})}
+// the cards rivals hide at the regions get one caption, once every rival has chosen (a hidden bid just lies on his plate)
+function hiddenNote(k,w){if(!ANIM||UI.rush||k!=='place'||!G.q||G.q.kind!==k||whoActs().ai.length||!whoActs().hum.length)return;const key=k+G.round;if(UI._hid===key)return;UI._hid=key;UI.hand=null;
+  const n=G.pl.filter(p=>p.ai).length,s=w.ai[0],who=n>1?'Rivals':sideName(s);UI.evq.push({t:'news',s:n>1?null:s,lab:'Rivals',text:who+(n>1?' hide':' hides')+' a card in each region.',k:'',keep:true,m:null})}
 function aiStep(w){const s=w.ai[0],k0=G.q&&G.q.kind;const mv=aiChoose(s);if(!mv){console.warn('AI has no move',s,G.q&&G.q.kind);G.q=null;return}
   if(!doMove(mv)){const alt=legal(s);if(alt.length)doMove(alt[0])}hiddenNote(k0,w)}
 function pickHumanSeat(hum){
@@ -220,7 +228,7 @@ function pickHumanSeat(hum){
   UI.passDelay=null;UI.card={kind:'pass',seat:nxt};UI.passed=null;return null}
 function afterHumanMove(){UI.passed=hotSeat()?UI.passed:null;pump()}
 function humanMove(k){if(typeof hideGloss==='function')hideGloss();if(NET.on)return netHumanMove(k);const s=viewSeatForQ();if(s==null)return false;const mv=legal(s).find(m=>m.k===k);if(!mv)return false;
-  const ok=doMove(mv);if(ok){UI.sel={};UI.hand=null;UI.sheetOpen=false;UI.ord=[];closePop(true);if(hotSeat()){ // pass on once this seat has nothing more to decide
+  if(UI.replay)return false;const ok=doMove(mv);if(ok){if(!UI._tutIn)turnMark();UI.sel={};UI.hand=null;UI.sheetOpen=false;UI.ord=[];closePop(true);if(hotSeat()){ // pass on once this seat has nothing more to decide
       const still=G.q&&G.q.seats.includes(s);if(!still)UI.passed=null}
     pump()}return ok}
 function viewSeatForQ(){if(!G||!G.q)return null;if(NET.on){const m=NET.mySeat;return m>=0&&G.q.seats.includes(m)&&!G.pl[m].ai?m:null}const hum=G.q.seats.filter(s=>!G.pl[s].ai);if(!hum.length)return null;if(!hotSeat())return hum[0];return hum.includes(UI.holder)&&UI.passed===UI.holder?UI.holder:null}

@@ -130,16 +130,28 @@ function hlpWhy(m, v) {
   return '';
 }
 const hlpDie = (v, d) => document.querySelector(d === 'p' ? '#pz .die[data-d="p"]' : '#pz .die[data-s="' + v + '"][data-d="' + d + '"]');
+// the best legal move among the spaces the line names (the first named one first); null = the line asks for nothing this seat can do now
+function aimMove(v, a) {
+  if (!a) return null; const all = FA.validMoves(G, v);
+  if (a.act) return all.find(x => x.t === a.act) || null;
+  const val = x => x.d === 'p' ? G.pend.d.val + (x.c || 0) : G.dice[v][x.d].v + (x.c || 0);
+  let ms = all.filter(x => x.t === 'place' && a.keys.includes(x.to) && (a.val == null || val(x) === a.val) && (!a.coffee || x.c));
+  if (typeof a.d === 'number' && ms.some(x => x.d === a.d)) ms = ms.filter(x => x.d === a.d);
+  const cost = x => { try { const V = FA.stripView(G, v); V.nolog = true; const S = FA.cloneLite(V); FA.performMove(S, x, v, true); return FA.AI.cost(S, v); } catch (e) { return 1e9; } };
+  const rank = x => Math.abs(x.c || 0) * 1e6 + (a.coffee ? 0 : a.keys.indexOf(x.to) * 1e4);
+  return ms.map(x => [x, rank(x) + Math.min(cost(x), 9999)]).sort((p, q) => p[1] - q[1]).map(p => p[0])[0] || null;
+}
 // one plan for the glow, the finger and the bulb: { to: element getter, from: element getter | null, why }
 function hlpPlan(opt) {
   if (!G || G.result || UI.dragging) return null;
   const v = actSeat(); if (typeof v !== 'number' || v < 0) return null;
   const rrNow = !!(G.pend && G.pend.h === 'rr' && !G.pend.d.m[v]); if (!rrNow && !myTurn()) return null;
-  let m = null; try { m = FA.AI.move(G, v, 'normal', { noMC: true }); } catch (e) { return null; }
+  let m = rrNow ? null : aimMove(v, UI.aim); const named = !!m;
+  if (!m) try { m = FA.AI.move(G, v, 'normal', { noMC: true }); } catch (e) { return null; }
   if (!m) return null;
   if (m.t === 'rrpick') { const ds = m.m.map((x, i) => x ? i : -1).filter(i => i >= 0); const vs = ds.map(i => G.dice[v][i].v).join(' and ');
     return { m, why: ds.length ? 'Roll your ' + vs + ' again: they fit no open job. Then tap Reroll.' : 'Every die fits a job: keep them all.', to: () => document.querySelector('#acts [data-a=rrpick]'), from: null, rr: ds }; }
-  m = hlpSafe(m, v);
+  if (!named) m = hlpSafe(m, v);
   const why = capW(hlpWhy(m, v), 15) || 'This keeps the flight on track.';
   const sel = typeof UI.sel === 'number' ? UI.sel : -1;
   if (m.t === 'say') { const q = '#says [data-a=say][data-c="' + m.c + '"]'; return (e => e && e.getBoundingClientRect().width > 0)(document.querySelector(q)) ? { m, why, to: () => document.querySelector(q), from: null } : null; }
@@ -189,6 +201,9 @@ setInterval(() => { try { hlpAfter(); } catch (e) { } }, 500);
 function hintsSync() { const b = $('#bulbbtn'); if (!b) return; const on = !!UI.prefs.hints; b.classList.toggle('hon', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Hints on (tap to turn off)' : 'Hints off (tap to turn on)'); b.title = on ? 'Hints on' : 'Hints off'; }
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('#bulbbtn'); if (b) { e.stopPropagation(); e.preventDefault(); UI.prefs.hints = !UI.prefs.hints; savePrefs(); UI.cpt = null; UI.askWhy = null; hintsSync(); if (G && UI.started) render(); return; }
-  const a = e.target.closest && e.target.closest('[data-a=ask]'); if (a) { e.stopPropagation(); e.preventDefault(); const p = hlpPlan(true); if (p && p.m) { UI.cpt = p.m.t === 'place' ? { k: p.m.to, d: p.m.d, c: p.m.c || 0 } : null; if (p.rr) UI.rrm = [0, 1, 2, 3].map(i => p.rr.includes(i)); UI.askWhy = p.m.t === 'place' && p.m.c ? p.why : (p.m.t === 'place' ? 'Try your ' + (p.m.d === 'p' ? '' : G.dice[actSeat()][p.m.d].v + ' on ') + slotName(p.m.to) + ': ' : '') + p.why; } else UI.askWhy = 'Any open job is fine: no move is clearly better.'; render(); }
+  const a = e.target.closest && e.target.closest('[data-a=ask]'); if (a) { e.stopPropagation(); e.preventDefault();
+    // a coach line this seat cannot act on (Ravi's flaps, a die you do not hold) goes away before other advice is given
+    if (tutGame() && UI.ff && UI.ff.cur && UI.aim && !aimMove(actSeat(), UI.aim)) { UI.ff.off = UI.ff.key; UI.ff.cur = null; render(); }
+    const p = hlpPlan(true); if (p && p.m) { UI.cpt = p.m.t === 'place' ? { k: p.m.to, d: p.m.d, c: p.m.c || 0 } : null; if (p.rr) UI.rrm = [0, 1, 2, 3].map(i => p.rr.includes(i)); UI.askWhy = p.m.t === 'place' && p.m.c ? p.why : (p.m.t === 'place' ? 'Try your ' + (p.m.d === 'p' ? '' : G.dice[actSeat()][p.m.d].v + ' on ') + slotName(p.m.to) + ': ' : '') + p.why; } else UI.askWhy = 'Any open job is fine: no move is clearly better.'; render(); }
 }, true);
 setTimeout(hintsSync, 300);

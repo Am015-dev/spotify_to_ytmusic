@@ -14,12 +14,20 @@ Component counts and their mapping to our names: `COMPONENTS.md`. Each rule has 
 - Laurel = the 7-point game-end card. Grand Governor = the tile that doubles a Governor's bonus good and breaks ties.
 - Colonists: land colonist = cart, sea colonist = ship. Capital = Caput. Goods: brick, grain (food), tools, wine, cloth.
 
+## Audit table (22 Dec 2026)
+| rule or count | published | ours before | ours now | source kind |
+|---|---|---|---|---|
+| starting hand | Herald, Builder, 2 Governors, Trader, Envoy, Patron | 1 Governor + a free Settler | as published | publisher's overview sheet of all cards |
+| decks I and II | 8 + 7 cards, kinds and costs | the same | the same, now verified | same sheet |
+| tax coins | 1 or 2 per marker | 1 / 1 / 2 / 2 / 1 | 2 / 2 / 2 / 1 / 1 | review photos, rulebook example |
+| city tokens A, B, C | 25 tokens | our guess | the guess was right | review photo |
+
 ## Setup (2 players)
 - Market: only decks I and II (15 cards: cards numbered above the player count are removed). Each deck shuffled, I on top of II.
   7 face up in the display, 8 in the deck.
 - 30 city tokens by letter (A 7, B 8, C 10, D 5), one random token of its letter per city. Caput has none.
 - Each region gets a bonus marker of its most valuable good (cloth 7 > wine 6 > tools 5 > grain 4 > brick 3), good side up.
-- Each player: 7 starting cards (Herald, Builder, Governor, Trader, Envoy, Patron, Settler), 15 houses, 1 cart + 1 ship in Caput, 2 carts + 2 ships in the storehouse, goods 2 grain + 1 brick + 1 tool
+- Each player: 7 starting cards (Herald, Builder, two Governors, Trader, Envoy, Patron), 15 houses, 1 cart + 1 ship in Caput, 2 carts + 2 ships in the storehouse, goods 2 grain + 1 brick + 1 tool
   + 1 wine + 1 cloth (10 of 12 spaces used). Start player 5 coins, second player 6. The Grand Governor starts with the second player.
 
 ## A turn
@@ -62,11 +70,10 @@ owner picks which incoming goods to take until the storehouse is full; the rest 
 ## Deviations and unknowns (tell the orchestrator)
 - **Board**: the original rulebook lists its Mediterranean map for 3-5 players and a smaller Italian map for 2-4. The brief asks for the
   Mediterranean map; we use it for 2 players (a common house choice). The Italian map's topology could not be found. [deviation]
-- **City token mix per letter** [unverified]: only the totals are known (30 tokens, letters A7 B8 C10 D5, and 6 tool / 5 wine / 4 cloth
-  markers implied). We use A = 2 brick, 2 grain, 1 tool, 1 wine, 1 cloth; B = 2/2/2/1/1; C = 3/2/2/2/1; D = one of each (totals brick 8,
-  grain 7, tools 6, wine 5, cloth 4 over 30 cities).
-- **Coin side of the bonus markers** [unverified]: the rulebook picture shows 1 or 2 coins and a cloth marker with 1 coin; the full mapping
-  is not published. We use brick 1, grain 1, tools 2, wine 2, cloth 1.
+- **City token mix per letter**: A, B and C read from a photo of a full game on the small map (all 25 tokens face up, bonus markers agree):
+  A = 2 brick, 2 grain, 1 tool, 1 wine, 1 cloth; B = 2/2/2/1/1; C = 3/2/2/2/1. D = one of each [unverified: no photo found].
+- **Coin side of the bonus markers**: grain 2, tools 2, cloth 1 read from photo pairs of the same region before and after it produced, and from
+  the rulebook example. Brick 2 and wine 1 follow the same pattern [inferred, not seen].
 - **Optional intermediate scoring** (first Herald scores, 2/1 coins) is an optional beginner rule in the original; it is not included.
 - **Goods supply**: unlimited, as in the rules. Coins unlimited.
 

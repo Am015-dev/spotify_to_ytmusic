@@ -214,7 +214,8 @@ html.ph.ph.ph .gxc-act small{padding:0 30px}
 html.ph.ph.ph.ph #gxhset .btn{padding:0 12px;min-width:44px;border-width:2px;border-style:solid}
 /* 22 Dec faults: "You" on my monster and chip; the rival's step waits for a tap */
 html.ph .bm.you,html.ph .bm.who{background:#fffdf6;color:#1a1320;border:2px solid #1a1320;border-radius:8px;padding:2px 8px;font:900 14px/1.2 Nunito,sans-serif;white-space:nowrap}
-html.ph .bm.you{background:#ffd23f;transform:translate(-50%,30px)}   /* below the stand, never on the monster */
+html.ph .bm.you{background:#ffd23f}
+html.ph .bm.you,html.ph .bm.who{transform:translate(-50%,30px)}   /* below the stand, never on the monster */
 #aiwait{position:fixed;left:0;right:0;top:56px;bottom:0;padding:0 8px 56px;z-index:35;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;cursor:pointer}
 #aiwait[hidden]{display:none}
 #aiwait span{background:#fffdf6;color:#1a1320;border-radius:8px;padding:8px 12px;font:800 16px Nunito,sans-serif}

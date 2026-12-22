@@ -257,6 +257,8 @@ function ftAfter() {
   const db = $('#dockbody'); if (db) { const old = $('#ftrk'); const t = trackerEl(); if (old) old.replaceWith(t); else db.insertBefore(t, db.firstChild); }
   const v = actSeat(), sel = typeof v === 'number' && v >= 0 && mayAct(v) && G.phase === 'place' && !G.result && (UI.sel === 'p' || (typeof UI.sel === 'number' && UI.sel >= 0));
   let pv = $('#fprev'); if (!pv && db) { pv = h('div#fprev', { 'aria-live': 'polite' }); const pd = $('#promptDock'); if (pd && pd.nextSibling) db.insertBefore(pv, pd.nextSibling); else db.appendChild(pv); }
+  // the phone has no preview row: the advice and its reason take the guide line's place
+  { const pr = $('#prompt'); if (pr && isPh() && UI.askWhy) pr.textContent = UI.askWhy; }
   // the prompt never cuts off with "...": it shrinks to 15 / 14 px, then wraps onto two 16 px lines inside the same 32 px row
   { const pr = $('#prompt'); if (pr && isPh()) { pr.classList.remove('p2'); pr.style.fontSize = ''; const over = () => pr.scrollWidth > pr.clientWidth + 1; if (over()) { pr.style.fontSize = '15px'; if (over()) { pr.style.fontSize = ''; pr.classList.add('p2'); } } } }
   // the checklist never clips: if the chips do not fit on one row (narrow phones, final round), they wrap to a second row
