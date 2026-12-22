@@ -1,4 +1,4 @@
-// Plays whole games with real taps on the page, at the owner's two sizes. node play-test.js [phone|laptop] [first|play]   (no argument = all four, in parallel)
+// Plays whole games with real taps on the page, at the owner's two sizes. node play-test.js [phone|laptop] [first|play|far]   (no argument = first and play at both sizes, in parallel; far = the second side)
 // The computer's own thinking picks my move; the test finds the piece on the table, touches it, presses the button on the slip and answers questions. It fails on a page error,
 // a stuck turn, a move that cannot be reached by touch, text under 14 px, a piece outside the window, or a wrong end state. It also opens every part of the score row, the rival, the plan.
 const { chromium } = require('playwright'), serve = require('./serve.js'), A = process.argv.slice(2);
@@ -14,7 +14,7 @@ async function run(b, url, size, mode) {
   const p = await b.newPage(Object.assign({ reducedMotion: 'reduce' }, SIZES[size])), bad = new Set(), seen = {}; let turns = 0; p.on('pageerror', e => bad.add('ERROR ' + e.message + ' ' + (e.stack || '').split('\n')[1])); await p.goto(url + '?dev=1');
   if (!await p.evaluate(() => typeof UI === 'object' && !document.querySelector('#start').hidden)) throw new Error('the game did not load');
   await p.addStyleTag({ content: '[id^=gxdev]{display:none!important}' }); await p.evaluate(() => { UI.prefs.pace = 'fast'; PACE.fast = .01; }); const hit = async s => { const l = typeof s === 'string' ? p.locator(s).first() : s; if (size === 'phone') await l.tap({ timeout: 1500 }); else await l.click({ timeout: 1500 }); }, look = async w => (await p.evaluate(LOOK)).forEach(x => bad.add(w + ': ' + x));
-  await hit(`#start [data-a=${mode === 'first' ? 'first' : 'start'}]`); let last = '', still = 0;
+  if (mode === 'far') { await hit('#start .ttag'); await hit('#start [data-k=side][data-v="2"]'); await hit('.tsets [data-a=tset]'); } await hit(`#start [data-a=${mode === 'first' ? 'first' : 'start'}]`); let last = '', still = 0;
   for (let n = 0; n < 1500; n++) {
     const s = await p.evaluate(() => ({ rs: !document.querySelector('#rs').hidden, stage: !document.querySelector('#stagec').hidden, fx: !document.querySelector('#fx').hidden, my: !UI.busy && G.phase === 'play' && !G.p[VG.actor(G)].ai, key: G.turns + '/' + G.round + '/' + JSON.stringify(G.p[0].res) + G.p[0].hand.length + (G.q ? G.q.h : '') }));
     if (s.rs) break; if (s.key === last) still++; else { still = 0; last = s.key; } if (still > 90) { bad.add('STUCK at ' + s.key + ' ' + await p.evaluate(() => document.querySelector('#prompt').textContent)); break; }
@@ -32,4 +32,4 @@ async function run(b, url, size, mode) {
   await look('result'); const r = await p.evaluate(() => ({ over: G.phase, sc: G.p.map((x, i) => VG.score(G, i).total), chk: VG.check(G) })); if (r.over !== 'over') bad.add('not finished'); r.chk.forEach(x => bad.add(x));
   console.log(`${bad.size ? 'FAIL' : 'ok  '} ${size} ${mode}: ${turns} touches, points ${r.sc.join(' to ')}, used: ${Object.keys(seen).join(', ')}${bad.size ? '\n   ' + [...bad].slice(0, 24).join('\n   ') : ''}`); await p.close(); return bad.size;
 }
-(async () => { const s = await serve(), b = await chromium.launch(), J = []; for (const z of ['phone', 'laptop']) for (const m of ['first', 'play']) if (A.every(a => a === z || a === m)) J.push(run(b, s.url, z, m)); const f = (await Promise.all(J)).reduce((a, c) => a + c, 0); await b.close(); s.close(); process.exit(f ? 1 : 0); })();
+(async () => { const s = await serve(), b = await chromium.launch(), J = []; for (const z of ['phone', 'laptop']) for (const m of ['first', 'play', 'far']) if (A.every(a => a === z || a === m) && (m !== 'far' || A.includes('far'))) J.push(run(b, s.url, z, m)); const f = (await Promise.all(J)).reduce((a, c) => a + c, 0); await b.close(); s.close(); process.exit(f ? 1 : 0); })();

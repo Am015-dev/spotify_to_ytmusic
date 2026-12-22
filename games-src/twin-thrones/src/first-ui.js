@@ -67,8 +67,8 @@ var TT_FG = (function () {
     var bi = E.buildInfo(G, 0, c), have = G.players[0].coins, cost = Object.keys(c.cost).filter(function (r) { return r !== 'coin'; });
     if (bi.chain) return 'Free: a card you own links to it.';
     if (!bi.coins) return cost.length && st() > 1 ? 'Free: your city makes the ' + cost.join(' and ') + '.' : 'Free.';
-    if (!bi.ok) return 'You need ' + bi.coins + ' coins, you have ' + have + '.';
-    if (st() === 1 || !bi.trade) return 'You pay ' + bi.coins + ' of your ' + have + ' coins.';
+    if (!bi.ok) return 'You need ' + bi.coins + (bi.coins === 1 ? ' coin' : ' coins') + ', you have ' + have + '.';
+    if (st() === 1 || !bi.trade) return 'You pay ' + bi.coins + ' of your ' + have + (have === 1 ? ' coin' : ' coins') + '.';
     if (E.choiceProd(G, 0).length || cost.length > 2) return 'You pay ' + bi.coins + ' coins for what you lack.';
     var fp = E.fixedProd(G, 0), rp = E.fixedProd(G, 1), lack = cost.map(function (r) { return { r: r, n: c.cost[r] - (fp[r] || 0) }; }).filter(function (x) { return x.n > 0; });
     if (lack.length > 1) return 'You lack ' + lack.map(function (x) { return x.n + ' ' + x.r; }).join(', ') + ': pay ' + bi.coins + ' coins.';

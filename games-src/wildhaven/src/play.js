@@ -313,7 +313,7 @@ var WHP = (function () {
     } else {
       // every other decision: a plain list of choices with their previews
       L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), card: m.t === 'keepOf' ? m.c : null, sub: (previewLines(m)[0] || ''), note: taskNote(m), fn: function () { act(m); } }); });
-      P.prompt = k === 'assoc' ? 'Pick an association task' : k === 'keepOf' ? 'Keep ' + t.keep + ' of ' + (t.pool.length > 1 ? 'these ' + t.pool.length + ' cards' : 'this 1 card') : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
+      P.prompt = k === 'assoc' ? 'Pick an association task' : k === 'keepOf' ? (L.length > 1 ? 'Keep ' + t.keep + ' of these ' + L.length + ' cards' : 'Keep this card') : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
       if (k === 'assoc') P.sub = 'Helpers free: ' + p.wFree;
     }
     L.forEach(function (m) { if (used.indexOf(m) < 0) { var lab = WHR.describe(G, m); if (m.t === 'sbreak') lab += ': ' + preview(m); P.alt.push({ label: lab, fn: function () { act(m); } }); } });
@@ -802,7 +802,7 @@ var WHP = (function () {
     var rt0 = w.querySelector('.wh-rtitle'); cd.appendChild(el('h2', 'wh-rtitle', G.solo ? (rt0 ? rt0.textContent : '') : won ? 'Wildhaven wins the ribbon!' : riv + ' takes the ribbon'));
     var star = me.zoo.length ? WHR.nm(me.zoo[me.zoo.length - 1]) : '';
     cd.appendChild(el('p', 'wh-fstory', won ? 'The town keeps your land.' + (star ? ' Children queue for the ' + star + '.' : '') + (riv ? ' ' + riv + ' tips her hat: "Next year."' : '')
-      : (riv ? riv + '\'s crowds were bigger this time. Warden Ada: "More animals, sooner. We go again."' : 'Warden Ada: "More animals, sooner. We go again."')));
+      : (riv ? riv + '\'s zoo came further this time. Warden Ada: "We plan better and go again."' : 'Warden Ada: "More animals, sooner. We go again."')));
     if (rt0) rt0.remove(); cd.appendChild(w);
     ov.appendChild(cd); document.body.appendChild(ov);
     again.onclick = function () { ov.remove(); newGame(opts); };
