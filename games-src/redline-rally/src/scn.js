@@ -3,7 +3,7 @@
   if (!window.GXS) return;
   var booted = function () { return typeof G !== 'undefined' && typeof startGame === 'function' && typeof UI !== 'undefined' && !!document.querySelector('.tbox,#mat .gate'); };
   var later = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, $ = function (s) { return document.querySelector(s); };
-  function begin(o) { UI.fast = true; window.ANIM = false; startGame(Object.assign({ hum: 1, wx: 'dry' }, o)); }
+  function begin(o) { UI.fast = true; window.ANIM = false; startGame(Object.assign({ hum: 1 }, o)); }
   function corner(eng) { begin({ track: 'hairpin', laps: 1, opp: 3, diff: 'normal', seed: 9 }); var c = G.cars[0]; c.pos = T(G).list[0].idx - 5; c.hand = ['4', '4', '3', '4', '2', '1', '3']; c.gear = 2; c.eng = eng; freshVis(); UI.gear = 2; UI.sel = [0, 2]; buildMap(); drawPlan(); return later(300); }
   GXS.boardOpen = function () { if (booted()) begin({ track: 'sunline', laps: 1, opp: 4, diff: 'normal' }); };
   var see = function (sel, name) { return { kind: 'visible', sel: sel, name: name }; }, fn = function (name, f) { return { kind: 'fn', name: name, fn: f }; };

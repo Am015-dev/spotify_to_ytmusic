@@ -168,6 +168,28 @@ function lowestLegal(W, s, ls, cur) {
   for (const c of cards) { const k = (suit(c) === LAN ? 100 : 0) + val(c); if (k < bk) { bk = k; b = c; } }
   return b;
 }
+// a dive without jobs: how much does this trick help the dive's own rule? (W.tricks already holds the trick)
+function ruleU(W, T, w, cur, last) {
+  const m = W.mission, np = W.np; let u = 0;
+  const left = q => { const p = W.players[q]; return (p.helper ? p.stacks.map(st => st[0]) : p.hand).filter(x => x >= 0 && !cur.some(y => y.c === x)); };
+  if (m.gap) {   // spread the cards of the rule: whoever has none yet wins the next one, one at a time
+    const n = new Array(np).fill(0); for (const k of W.tricks) for (const p of k.plays) if (suit(p.c) < 4 && val(p.c) === m.gap.v) n[k.w]++;
+    const here = cur.filter(p => suit(p.c) < 4 && val(p.c) === m.gap.v).length; if (here) u += here > 1 ? -12 : n[w] === 1 ? 5 : -5;
+  }
+  if (m.m12 && !last) {   // the winner leads next and needs a Tide, Kelp or Sunstar card; Coral and Lanterns are best thrown off early
+    const safe = left(w).filter(x => suit(x) !== 0 && suit(x) !== LAN).length; if (!left(w).includes(-1)) u += safe ? Math.min(3, safe) : -40;
+    cur.forEach((p, i) => { if (i && (suit(p.c) === 0 || suit(p.c) === LAN)) u += 1; });
+  }
+  if (m.m23) {   // the first winner must stay ahead: a strong hand wins trick 1 and the next ones, then the team may share
+    const w0 = W.tricks[0].w, t = LD._.tw(W); let o = 0; t.forEach((x, i) => { if (i !== w0) o = Math.max(o, x); });
+    if (W.tricks.length === 1) u += left(w).reduce((a, x) => a + (x >= 0 ? powerOf(x) : 0), 0); else u += Math.min(4, t[w0] - o) * 2;
+  }
+  if (m.m27) {   // the Sunstar 5 must be the very last card: its owner sits last in the final trick, so the next diver wins the one before
+    const S5 = 3 * 9 + 4, own = W.players.findIndex(p => (p.helper ? p.stacks.some(st => st[0] === S5 || st[1] === S5) : p.hand.includes(S5)));
+    if (own >= 0) { if (T.n === W.ntr - 2) u += w === (own + 1) % np ? 30 : -30; const mine = cur.find(p => p.s === own); if (mine && suit(mine.c) === 3 && T.ls !== 3 && T.plays.length) u -= 2; if (!last && w !== own && suit(cur[0].c) === 3) u -= 1; }
+  }
+  return u;
+}
 function trickU(W, s, c, ori) {
   const T = W.trick, np = W.np; const cur = T.plays.map(p => ({ s: p.s, c: p.c })); cur.push({ s, c }); const ls = T.plays.length ? T.ls : suit(c);
   let turn = (s + 1) % np; const added = [c];
@@ -179,6 +201,7 @@ function trickU(W, s, c, ori) {
   let u = 0; const last = W.tricks.length >= W.ntr;
   W.tasks.forEach((t, i) => { const st = LD.jobStatus(W, i); if (st < 0) u -= 50; else if (st > 0 && t.st !== 1) u += 8; u += (soft(W, i) - before[i]) * 3; });
   if (LD.condBroken(W)) u -= 50;
+  if (!W.tasks.length) u += ruleU(W, T, w, cur, last);
   if (W.mission.m27 && cur.some(x => x.c === 3 * 9 + 4) && !(last && cur[cur.length - 1].c === 3 * 9 + 4)) u -= 50;
   if (W.mission.m12 && T.plays.length === 0 && (suit(c) === 0 || suit(c) === LAN)) u -= 50;
   cur.forEach((x, i) => { W.pl[x.c] = prev[i]; }); W.tricks.pop();
@@ -206,7 +229,7 @@ function roll(W) {
   while (W.phase === 'play' && guard++ < 200) { const s = W.trick.turn; const c = greedyCard(W, s); LD._.doPlay(W, s, c); }
   return W;
 }
-const doneFrac = W => { let n = 0; W.tasks.forEach((t, i) => { if (LD.jobStatus(W, i) > 0) n++; }); return n / Math.max(1, W.tasks.length); };
+const doneFrac = W => { if (!W.tasks.length) return W.result && W.result.ok ? 1 : W.tricks.length / W.ntr; let n = 0; W.tasks.forEach((t, i) => { if (LD.jobStatus(W, i) > 0) n++; }); return n / Math.max(1, W.tasks.length); };
 // ---------- sampling worlds from a view ----------
 function worlds(V, me, K, extra) {
   const B = belief(V, me), rng = mkrng(hash(V, me, extra)), out = [];
@@ -287,6 +310,11 @@ function chooseAssign(V, me, level, moves) {
     if (sc > bs) { bs = sc; best = { m, r, sc }; }
   }
   if (A.mode === 'free') {
+    // what was said in the briefing counts: a job I agreed to is mine, a job a team mate spoke for is his while there is another choice
+    const w = i => V.tasks[i].want || {}, agreed = rated.find(x => w(x.m.i)[me] === 2); if (agreed) return agreed.m;
+    const spoken = x => Object.keys(w(x.m.i)).some(q => +q !== me && (w(x.m.i)[q] === 2 || (w(x.m.i)[q] === 1 && !V.players[q].ai)));
+    const open = rated.filter(x => !spoken(x)); if (!open.length && find('done')) return find('done');
+    if (open.length) { rated.splice(0, rated.length, ...open); best = open.reduce((a, b) => b.sc > a.sc ? b : a); }
     // take every job where I am the better fit; otherwise finish my turn
     const good = rated.filter(x => x.r.mine >= x.r.oth - .02 && x.r.mine > .05).sort((a, b) => b.sc - a.sc);
     if (good.length) return good[0].m;
@@ -338,6 +366,9 @@ function chooseDistress(V, me, level, moves) {
 // ---------- pings ----------
 function pingScore(V, me, m) {
   const c = m.c, su = suit(c), v = val(c); let s = 0;
+  if (!V.tasks.length) {   // no jobs: show what the dive's rule is about
+    const r = V.mission; if (r.gap && v === r.gap.v) s += 2; if (r.m27 && c === 3 * 9 + 4) s += 4; if (r.m12 && su !== 0 && m.k !== 'low') s += 1; if (r.m23 && m.k === 'high' && v >= 8) s += 1.4;
+  }
   for (const t of V.tasks) {
     const d = TASKS[t.id], mineT = t.owner === me;
     if ((d.k === 'cards' && d.cs.includes(c)) || (d.k === 'wsub' && d.c === c)) s += mineT ? 1 : 3;
@@ -382,6 +413,21 @@ function choose(G, seat, level) {
   }
   return mv[0];
 }
+// open briefing: every computer diver says once which job it would like and which one it would rather not have (never a word about cards)
+const talkDue = G => LD.talking(G) && !G.as.talked && G.players.some(p => p.ai && !p.helper);
+function talk(G) {
+  const evs = []; G.as.talked = 1;
+  for (const p of G.players) {
+    if (!p.ai || p.helper) continue; const V = LD.stripView(G, p.seat);
+    const r = G.tasks.map((t, i) => i).filter(i => LD.canTake(G, p.seat, i)).map(i => { const x = rate(V, p.seat, i, p.ai, p.seat); return { i, mine: x.mine, sc: x.mine - .55 * x.oth }; }).sort((a, b) => b.sc - a.sc);
+    if (!r.length) continue; const lo = r[r.length - 1];
+    if (r[0].mine > .05) { LD.apply(G, p.seat, { t: 'wish', i: r[0].i, w: 1 }); evs.push(...G.events); }
+    if (r.length > 1 && lo.mine < .5) { LD.apply(G, p.seat, { t: 'wish', i: lo.i, w: -1 }); evs.push(...G.events); }
+  }
+  G.events = evs;
+}
+// a team mate asks: "could you take this job?" The answer is 2 (agreed) or -1 (rather not)
+function answer(G, seat, i) { const V = LD.stripView(G, seat), x = rate(V, seat, i, G.players[seat].ai || 'normal', seat); return x.mine >= .3 || x.mine >= x.oth - .05 ? 2 : -1; }
 // a ping an AI seat wants to make right now, between tricks (null = none). The driver calls this for every AI seat before the leader plays.
 function pingChoice(G, seat, level) {
   level = level || (G.players[seat] && G.players[seat].ai) || 'normal';
@@ -395,6 +441,7 @@ function pingChoice(G, seat, level) {
 // one step for every computer seat that is pending; returns true when something happened
 function step(G) {
   if (G.phase === 'over') return false;
+  if (talkDue(G)) { talk(G); return true; }
   if (G.phase === 'play' && G.trick.plays.length === 0) {
     for (const p of G.players) { if (!p.ai || p.helper) continue; const m = pingChoice(G, p.seat); if (m) { const r = LD.apply(G, p.seat, m); const cc = cache.get(G); if (cc) cc[G.att + ':' + G.tricks.length + ':' + p.seat] = null; if (r.ok) return true; } }
   }
@@ -429,6 +476,7 @@ function why(G, seat, card) {
       const mine = G.players[seat].hand.filter(c => suit(c) === suit(card)).map(val);
       if (+wk !== seat && open.length) s += ' (' + nm(wk) + ' still needs ' + jt(open[0]) + ')';
       else if (+wk !== seat) s += (mine.length > 1 && val(card) === Math.min(...mine) ? '; you give away your lowest ' + D.suits[suit(card)].name + ' and keep the strong cards' : '; nothing you need is in it');
+      else if (!G.tasks.length) s += '; the dive rule still holds';
       else s += (G.tasks.some((t, i) => t.owner >= 0 && LD.ctl(G, t.owner) === seat && LD.jobStatus(G, i) === 0) ? ' and lead the next one' : '; it is safe for every job');
     }
     out.unshift(s);
@@ -451,6 +499,6 @@ function allBreak(G, seat) {
   }
   return common && common.size ? { job: [...common][0] } : null;
 }
-Object.assign(AI, { allBreak, choose, step, pingChoice, why, belief, sampleHands, hash, mkrng, soft, worlds, simBase, fillWorld, cloneW, roll, rate, rateAll, fit, greedyCard });
+Object.assign(AI, { talkDue, answer, allBreak, choose, step, pingChoice, why, belief, sampleHands, hash, mkrng, soft, worlds, simBase, fillWorld, cloneW, roll, rate, rateAll, fit, greedyCard });
 if (typeof module === 'object' && module.exports) module.exports = AI;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

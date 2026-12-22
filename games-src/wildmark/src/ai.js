@@ -3,17 +3,17 @@
 (function () {
   var W = window.WM;
   function gainTok(env, c, a) {   // animal points gained by putting a on c
-    var b = W.scoreAnimal(env, a), x = env[c]; x.tok = a;
-    var g = W.scoreAnimal(env, a); if (a !== 'fox') { W.ANI.forEach(function (o) { if (o === 'fox') g += W.scoreAnimal(env, 'fox') - (x.tok = null, W.scoreAnimal(env, 'fox')); x.tok = a; }); }
-    else g += 0;
-    x.tok = null; return g - b;
+    var C = W.curCards || {}, x = env[c], g = 0;   // the animal itself, the foxes, and the cards that count other animals (salmon D, hawk D)
+    W.ANI.forEach(function (o) { if (o !== a && !(o === 'fox' && C.fox !== 'f' && C.fox !== 'i') && !((o === 'salmon' || o === 'hawk') && C[o] === 'd')) return; x.tok = a; g += W.scoreAnimal(env, o); x.tok = null; g -= W.scoreAnimal(env, o); });
+    return g;
   }
   // value of free slots: how good future tokens could be there (cheap estimate)
   function slotVal(env, c, s) {
     var x = env[c]; if (!x || x.tok) return 0; var best = 0;
     x.a.forEach(function (a) {
       var adj = W.nb(c).filter(function (n) { return env[n] && env[n].tok === a; }).length;
-      var v = a === 'hawk' ? (adj ? -1 : 2.2) : a === 'bear' ? (adj === 1 ? 4 : adj ? -1 : 1.2) : a === 'elk' ? (adj ? 2.6 : 1) : a === 'salmon' ? (adj && adj <= 1 ? 2.8 : adj ? -0.5 : 1) : 1 + W.nb(c).filter(function (n) { return env[n] && env[n].tok; }).length * 0.5;
+      var set = W.curCards && W.curCards[a] || 'a';
+      var v = set === 'f' || set === 'i' ? (adj ? 2.6 : 1) : a === 'bear' && set !== 'a' ? (adj ? (adj < 3 ? 2.6 : -1) : 1.2) : a === 'hawk' ? (adj ? -1 : 2.2) : a === 'bear' ? (adj === 1 ? 4 : adj ? -1 : 1.2) : a === 'elk' ? (adj ? 2.6 : 1) : a === 'salmon' ? (adj && adj <= 1 ? 2.8 : adj ? -0.5 : 1) : 1 + W.nb(c).filter(function (n) { return env[n] && env[n].tok; }).length * 0.5;
       if (W.bag && s && s.bagTot) v *= 0.6 + 0.4 * (s.bag[a] / Math.max(1, s.bagTot / 5));
       if (v > best) best = v;
     });

@@ -30,8 +30,28 @@ from memory; all later checked, see W507 below. The reference is not named here.
 
 ## Confirmed vs guessed
 - Confirmed (well known): counts, turn order, sweeps, acorn powers, A-card point tables, habitat and majority rules.
-- Guessed / simplified: exact tile terrain/animal distribution and starter triads are our own balanced set; the elk split is exact and B-D cards are implemented.
+- Our own: which animals live on which tile, and the starter triads (no public list found).
 
 ## B-D tables checked (W507, 8 Nov)
 Checked against an online rules guide listing every card: all B-D numbers match except Salmon D (needs runs of 3+) and Hawk D (4/7/9,
 3+ kinds = 9); both fixed in src/cards.js with logic tests R113/R115. Source URLs kept in the local benchmark notes only.
+
+## Gate A, 22 Dec 2026: published / ours before / ours now
+Sources: R = the published rule book (PDF, pages 10 to 14, text and pictures read), G = a public rules guide with photos of the cards, S = a second public rules summary.
+
+| Published | Ours before | Ours now | Source |
+|---|---|---|---|
+| Normal game: one of 4 cards drawn per animal | A cards only, B to D behind a switch, never a real mix | drawn A to D is the standard; "First game" (all A) is a named choice | R |
+| A line of sight stops only at another hawk | the first empty space stopped it | only a hawk stops it (cards B, C, D) | R, S |
+| Hawk D, fox D: each animal in one pair | pairs picked greedily | best set of pairs | R |
+| Elk D: elk side by side around one space | any elk touching one space, also with gaps | side by side only | R, S |
+| Salmon D: every run scores | only runs of 3 or more | every run. G says 3 or more; the rule book and the card picture print no smallest run, so we follow R and S | R, S against G |
+| Point tables of the 20 cards | same | same, all 20 read off the card pictures | R, G |
+| Family card: groups of 1 / 2 / 3+ = 2 / 5 / 9 | missing | in, "Family" | R |
+| Middle card: groups of 2 / 3 / 4+ = 5 / 8 / 12 | missing | in, "Middle" | G only (R prints no numbers) |
+| 15 scenarios: cards and 1 to 4 goals each | missing | all 15, alone or with rivals, live goal count | R, S |
+| 25 goals of the normal game, 10 rule limits, trail of 50 | missing | still missing | R |
+| 85 tiles, 5 starters: which animals on which tile | our own | still our own, said on the rules page | not public |
+
+Our reading: "two lands may not touch" (scenarios 11 and 14) counts the touching edges of two tiles, not the two halves of one tile.
+Tests: gate-a-test.js (rules, tables, scenarios, 60 games), gate-a-sim.js (balance). Computer players learnt the new cards (ai.js slotVal, gainTok).

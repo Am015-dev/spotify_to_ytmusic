@@ -12,7 +12,7 @@ for (let g = 1; g <= N; g++) {
   const n = 1 + (g % 4), seats = [];
   for (let i = 0; i < n; i++) seats.push({ ai: g % 10 === 0 ? LV[(g + i) % 3] : 'rand' });
   try {
-    const G = WH.newGame({ players: n, seed: g, map: 'ABCD'[g % 4], seats, solo: n === 1 ? ['normal', 'hard', 'expert'][g % 3] : undefined });
+    const G = WH.newGame({ players: n, seed: g, map: 'ABCDEFGHIJ'[g % 10], seats, solo: n === 1 ? ['normal', 'hard', 'expert'][g % 3] : undefined });
     let steps = 0;
     while (!G.over) {
       if (++steps > 40000) throw new Error('game did not end');

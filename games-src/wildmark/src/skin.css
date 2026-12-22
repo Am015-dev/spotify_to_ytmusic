@@ -248,3 +248,15 @@ html.wm-clean #cards .ladder,html.wm-clean #bulbbtn{display:none}
 @media (max-width:380px) and (orientation:portrait){.seat{gap:2px;padding:0 2px}.seat b{font-size:17px}.seat .dot{display:none}.seat{border-left:6px solid var(--sc)}.rots{grid-template-columns:repeat(6,33px)}.held svg{width:58px}}
 @media (max-height:700px) and (orientation:portrait){html body .gx-app .gx-dock{height:226px;gap:6px;padding:6px}#info{gap:4px;padding-top:4px}html.wm-les #lslot{height:150px}}
 @media (prefers-reduced-motion:reduce){#map *,.pop,.bump{animation:none!important}}
+
+/* scoring cards: the choice, the 15 scenarios and the cards shown at the start */
+.seg.five{flex-wrap:wrap}.seg.five .sg{flex:1 1 30%}
+.scens{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sc{position:relative;min-height:44px;background:var(--paper);border:2px solid #cdb389;border-radius:10px;font-weight:700;cursor:pointer}
+.sc.on{background:var(--pick);border-color:var(--edge)}.sc i{position:absolute;right:5px;top:1px;font-style:normal;color:#2c6a35}
+.sgoals{list-style:none;margin:0;padding:0;text-align:left}.sgoals li{display:flex;gap:8px;align-items:baseline;margin:3px 0}
+.sgoals i{font-style:normal;font-weight:700;width:1em;flex:none}.sgoals b{margin-left:auto;white-space:nowrap}.sgoals .ok i{color:#2c6a35}
+.gcard.drawn{max-width:460px;max-height:100%;overflow:auto;gap:8px;padding:14px}.gcard.drawn li{margin:5px 0;font-size:15px;line-height:1.25}
+.gcard.drawn .pat{flex:0 0 62px;width:62px;height:46px}.gcard.drawn .sgoals li{font-size:16px}
+#scenb{position:absolute;left:8px;bottom:8px;z-index:5}.tbox #goB{position:sticky;bottom:8px;z-index:1}#scenb[hidden]{display:none}
+@media (min-width:900px) and (orientation:landscape){#goal:has(.drawn){padding-left:calc(37vw + 8px)}.gcard.drawn{max-width:620px;padding:22px}.gcard.drawn li{font-size:17px}.gcard.drawn .pat{flex-basis:84px;width:84px;height:62px}}

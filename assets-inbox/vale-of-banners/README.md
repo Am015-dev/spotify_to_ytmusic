@@ -51,32 +51,32 @@ The **Wired** column says what happens after the drop: `auto` = shows up in the 
 | `tile-bld-store.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Granary building tile (contain) | auto |
 | `tile-bld-tower.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Beacon Tower building tile (contain) | auto |
 | `tile-keep.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Keep tile (contain) | auto |
-| `tile-lore-k1.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Drover's Almanac (contain) | auto |
-| `tile-lore-k10.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Charter of Guilds (contain) | auto |
-| `tile-lore-k11.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Shepherd's Psalter (contain) | auto |
-| `tile-lore-k12.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Purse Strings (contain) | auto |
-| `tile-lore-k13.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Dockhand's Pact (contain) | auto |
-| `tile-lore-k14.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Harbour Toll (contain) | auto |
-| `tile-lore-k15.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Seam Map (contain) | auto |
-| `tile-lore-k16.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Steady Hands (contain) | auto |
-| `tile-lore-k17.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Moot (contain) | auto |
-| `tile-lore-k18.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Joiners (contain) | auto |
-| `tile-lore-k19.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Bells (contain) | auto |
-| `tile-lore-k2.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Merchant's Ledger (contain) | auto |
-| `tile-lore-k20.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Fair (contain) | auto |
-| `tile-lore-k21.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Drovers (contain) | auto |
-| `tile-lore-k22.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Counters (contain) | auto |
-| `tile-lore-k23.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Beacons (contain) | auto |
-| `tile-lore-k24.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Granaries (contain) | auto |
-| `tile-lore-k25.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Tradebook (contain) | auto |
-| `tile-lore-k26.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Bestiary (contain) | auto |
-| `tile-lore-k3.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Weigher's Scale (contain) | auto |
-| `tile-lore-k4.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Pilot's Chart (contain) | auto |
-| `tile-lore-k5.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Delver's Lamp (contain) | auto |
-| `tile-lore-k6.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Carter's Rule (contain) | auto |
-| `tile-lore-k7.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Mason's Rule (contain) | auto |
-| `tile-lore-k8.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Larder Plans (contain) | auto |
-| `tile-lore-k9.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Smuggler's Wink (contain) | auto |
+| `tile-know-k1.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Charter of Guilds (contain) | auto |
+| `tile-know-k2.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Delver's Lamp (contain) | auto |
+| `tile-know-k3.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Merchant's Ledger (contain) | auto |
+| `tile-know-k4.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Dockhand's Pact (contain) | auto |
+| `tile-know-k5.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Twin Moorings (contain) | auto |
+| `tile-know-k6.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Market Pass (contain) | auto |
+| `tile-know-k7.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Shepherd's Psalter (contain) | auto |
+| `tile-know-k8.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Steady Hands (contain) | auto |
+| `tile-know-k9.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Mason's Rule (contain) | auto |
+| `tile-know-k10.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Ferryman's Rule (contain) | auto |
+| `tile-know-k11.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Warden's Rule (contain) | auto |
+| `tile-know-k12.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Carter's Rule (contain) | auto |
+| `tile-know-k13.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Purse Strings (contain) | auto |
+| `tile-know-k14.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Drover's Almanac (contain) | auto |
+| `tile-know-k15.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Sample Chest (contain) | auto |
+| `tile-know-k16.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Granaries (contain) | auto |
+| `tile-know-k17.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Beacons (contain) | auto |
+| `tile-know-k18.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Joiners (contain) | auto |
+| `tile-know-k19.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Bells (contain) | auto |
+| `tile-know-k20.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Fair (contain) | auto |
+| `tile-know-k21.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Drovers (contain) | auto |
+| `tile-know-k22.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Counters (contain) | auto |
+| `tile-know-k23.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of the Moot (contain) | auto |
+| `tile-know-k24.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Bestiary (contain) | auto |
+| `tile-know-k25.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Tradebook (contain) | auto |
+| `tile-know-k26.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Lore tile Roll of Colours (contain) | auto |
 | `tile-mine.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Mine tile (contain) | auto |
 | `tile-pas-goat-2.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Pasture tile, 2 goats (contain) | auto |
 | `tile-pas-goat-3.webp` | 256x256 | 1:1 | yes (flat white background, we key it) | Pasture tile, 3 goats (contain) | auto |

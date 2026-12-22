@@ -8,7 +8,7 @@ L.launch = () => PW.chromium.launch({ executablePath: '/opt/pw-browsers/chromium
 L.page = async (b, W, H, o) => {
   o = o || {}; const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: !!o.mobile, hasTouch: !!o.touch });
   await ctx.route('**/*', r => new URL(r.request().url()).host === 'gns.test' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : r.abort());
-  const p = await ctx.newPage(); p.setDefaultTimeout(30000); p.errs = [];
+  const p = await ctx.newPage(); p.setDefaultTimeout(+process.env.PWT || 30000); p.errs = [];
   p.on('pageerror', e => p.errs.push('pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load/.test(m.text())) p.errs.push(m.text()); });
   p.ctx = ctx; return p;
 };

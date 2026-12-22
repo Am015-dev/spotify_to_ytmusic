@@ -44,7 +44,7 @@ Style block (in front of every prompt): Flat 2D naturalist field-guide illustrat
 | bird-slate-jay | 512x512 | 1:1 | no | Bird card picture: Slate Jay (cover, square art box on the card) |
 | bird-gilded-jay | 512x512 | 1:1 | no | Bird card picture: Gilded Jay (cover, square art box on the card) |
 
-## Wave 2 (every remaining card and piece): 145 pictures
+## Wave 2 (every remaining card and piece): 207 pictures
 
 | stem | size | ratio | alpha | slot |
 |---|---|---|---|---|
@@ -154,6 +154,56 @@ Style block (in front of every prompt): Flat 2D naturalist field-guide illustrat
 | bird-willow-egret | 512x512 | 1:1 | no | Bird card picture: Willow Egret (cover, square art box on the card) |
 | bird-sedge-egret | 512x512 | 1:1 | no | Bird card picture: Sedge Egret (cover, square art box on the card) |
 | bird-cinder-egret | 512x512 | 1:1 | no | Bird card picture: Cinder Egret (cover, square art box on the card) |
+| bird-mist-cuckoo | 512x512 | 1:1 | no | Bird card picture: Mist Cuckoo (cover, square art box on the card) |
+| bird-dune-stork | 512x512 | 1:1 | no | Bird card picture: Dune Stork (cover, square art box on the card) |
+| bird-marsh-blackbird | 512x512 | 1:1 | no | Bird card picture: Marsh Blackbird (cover, square art box on the card) |
+| bird-brook-wagtail | 512x512 | 1:1 | no | Bird card picture: Brook Wagtail (cover, square art box on the card) |
+| bird-clover-mockingbird | 512x512 | 1:1 | no | Bird card picture: Clover Mockingbird (cover, square art box on the card) |
+| bird-briar-catbird | 512x512 | 1:1 | no | Bird card picture: Briar Catbird (cover, square art box on the card) |
+| bird-frost-magpie | 512x512 | 1:1 | no | Bird card picture: Frost Magpie (cover, square art box on the card) |
+| bird-harbour-grackle | 512x512 | 1:1 | no | Bird card picture: Harbour Grackle (cover, square art box on the card) |
+| bird-storm-raven | 512x512 | 1:1 | no | Bird card picture: Storm Raven (cover, square art box on the card) |
+| bird-wisp-starling | 512x512 | 1:1 | no | Bird card picture: Wisp Starling (cover, square art box on the card) |
+| bird-sun-hummingbird | 512x512 | 1:1 | no | Bird card picture: Sun Hummingbird (cover, square art box on the card) |
+| bird-willow-phoebe | 512x512 | 1:1 | no | Bird card picture: Willow Phoebe (cover, square art box on the card) |
+| bird-pebble-turnstone | 512x512 | 1:1 | no | Bird card picture: Pebble Turnstone (cover, square art box on the card) |
+| bird-hazel-grosbeak | 512x512 | 1:1 | no | Bird card picture: Hazel Grosbeak (cover, square art box on the card) |
+| bird-meadow-bobolink | 512x512 | 1:1 | no | Bird card picture: Meadow Bobolink (cover, square art box on the card) |
+| bird-larch-turkey | 512x512 | 1:1 | no | Bird card picture: Larch Turkey (cover, square art box on the card) |
+| bird-tidal-stilt | 512x512 | 1:1 | no | Bird card picture: Tidal Stilt (cover, square art box on the card) |
+| bird-fern-parakeet | 512x512 | 1:1 | no | Bird card picture: Fern Parakeet (cover, square art box on the card) |
+| bird-harbour-gull | 512x512 | 1:1 | no | Bird card picture: Harbour Gull (cover, square art box on the card) |
+| bird-quarry-roadrunner | 512x512 | 1:1 | no | Bird card picture: Quarry Roadrunner (cover, square art box on the card) |
+| bird-dawn-goose | 512x512 | 1:1 | no | Bird card picture: Dawn Goose (cover, square art box on the card) |
+| bird-copper-pheasant | 512x512 | 1:1 | no | Bird card picture: Copper Pheasant (cover, square art box on the card) |
+| bird-pine-grouse | 512x512 | 1:1 | no | Bird card picture: Pine Grouse (cover, square art box on the card) |
+| bird-tidal-puffin | 512x512 | 1:1 | no | Bird card picture: Tidal Puffin (cover, square art box on the card) |
+| bird-frost-swan | 512x512 | 1:1 | no | Bird card picture: Frost Swan (cover, square art box on the card) |
+| bird-harbour-pelican | 512x512 | 1:1 | no | Bird card picture: Harbour Pelican (cover, square art box on the card) |
+| bird-slate-pintail | 512x512 | 1:1 | no | Bird card picture: Slate Pintail (cover, square art box on the card) |
+| bird-dawn-spoonbill | 512x512 | 1:1 | no | Bird card picture: Dawn Spoonbill (cover, square art box on the card) |
+| bird-brook-avocet | 512x512 | 1:1 | no | Bird card picture: Brook Avocet (cover, square art box on the card) |
+| bird-dune-curlew | 512x512 | 1:1 | no | Bird card picture: Dune Curlew (cover, square art box on the card) |
+| bird-lantern-merganser | 512x512 | 1:1 | no | Bird card picture: Lantern Merganser (cover, square art box on the card) |
+| bird-storm-dipper | 512x512 | 1:1 | no | Bird card picture: Storm Dipper (cover, square art box on the card) |
+| bird-sedge-snipe | 512x512 | 1:1 | no | Bird card picture: Sedge Snipe (cover, square art box on the card) |
+| bird-ember-cardinal | 512x512 | 1:1 | no | Bird card picture: Ember Cardinal (cover, square art box on the card) |
+| bird-ridge-partridge | 512x512 | 1:1 | no | Bird card picture: Ridge Partridge (cover, square art box on the card) |
+| bird-frost-chickadee | 512x512 | 1:1 | no | Bird card picture: Frost Chickadee (cover, square art box on the card) |
+| bird-quarry-cormorant | 512x512 | 1:1 | no | Bird card picture: Quarry Cormorant (cover, square art box on the card) |
+| bird-sun-robin | 512x512 | 1:1 | no | Bird card picture: Sun Robin (cover, square art box on the card) |
+| bird-dawn-bluebird | 512x512 | 1:1 | no | Bird card picture: Dawn Bluebird (cover, square art box on the card) |
+| bird-smoke-titmouse | 512x512 | 1:1 | no | Bird card picture: Smoke Titmouse (cover, square art box on the card) |
+| bird-umber-woodcock | 512x512 | 1:1 | no | Bird card picture: Umber Woodcock (cover, square art box on the card) |
+| bird-dusk-flycatcher | 512x512 | 1:1 | no | Bird card picture: Dusk Flycatcher (cover, square art box on the card) |
+| bird-amber-hoopoe | 512x512 | 1:1 | no | Bird card picture: Amber Hoopoe (cover, square art box on the card) |
+| bird-mist-loon | 512x512 | 1:1 | no | Bird card picture: Mist Loon (cover, square art box on the card) |
+| bird-rust-ibis | 512x512 | 1:1 | no | Bird card picture: Rust Ibis (cover, square art box on the card) |
+| bird-smoke-nightjar | 512x512 | 1:1 | no | Bird card picture: Smoke Nightjar (cover, square art box on the card) |
+| bird-brook-osprey | 512x512 | 1:1 | no | Bird card picture: Brook Osprey (cover, square art box on the card) |
+| bird-ridge-vulture | 512x512 | 1:1 | no | Bird card picture: Ridge Vulture (cover, square art box on the card) |
+| bird-quarry-falcon | 512x512 | 1:1 | no | Bird card picture: Quarry Falcon (cover, square art box on the card) |
+| bird-ridge-eagle | 512x512 | 1:1 | no | Bird card picture: Ridge Eagle (cover, square art box on the card) |
 | bonus-small-wings | 500x700 | 5:7 | no | Bonus card picture: Little Wings (cover) |
 | bonus-big-wings | 500x700 | 5:7 | no | Bonus card picture: Broad Wings (cover) |
 | bonus-bowl-keeper | 500x700 | 5:7 | no | Bonus card picture: Bowl Keeper (cover) |
@@ -172,6 +222,14 @@ Style block (in front of every prompt): Flat 2D naturalist field-guide illustrat
 | bonus-brood | 500x700 | 5:7 | no | Bonus card picture: Full Nests (cover) |
 | bonus-hoarder | 500x700 | 5:7 | no | Bonus card picture: Pantry Keeper (cover) |
 | bonus-flock-friend | 500x700 | 5:7 | no | Bonus card picture: Flock Friend (cover) |
+| bonus-even-rows | 500x700 | 5:7 | no | Bonus card picture: Even Rows (cover) |
+| bonus-sketchbook | 500x700 | 5:7 | no | Bonus card picture: Full Sketchbook (cover) |
+| bonus-anything-goes | 500x700 | 5:7 | no | Bonus card picture: Anything Goes (cover) |
+| bonus-one-dish | 500x700 | 5:7 | no | Bonus card picture: One Dish (cover) |
+| bonus-paintbox | 500x700 | 5:7 | no | Bonus card picture: Paintbox (cover) |
+| bonus-herbarium | 500x700 | 5:7 | no | Bonus card picture: Herbarium (cover) |
+| bonus-sky-diary | 500x700 | 5:7 | no | Bonus card picture: Sky Diary (cover) |
+| bonus-map-maker | 500x700 | 5:7 | no | Bonus card picture: Map Maker (cover) |
 | goal-birds-F | 256x256 | 1:1 | yes | Round goal tile: Birds in your forest (contain) |
 | goal-birds-G | 256x256 | 1:1 | yes | Round goal tile: Birds in your grassland (contain) |
 | goal-birds-W | 256x256 | 1:1 | yes | Round goal tile: Birds in your wetland (contain) |
@@ -184,6 +242,10 @@ Style block (in front of every prompt): Flat 2D naturalist field-guide illustrat
 | goal-nest-platform | 256x256 | 1:1 | yes | Round goal tile: Platform nests with an egg (contain) |
 | goal-sets | 256x256 | 1:1 | yes | Round goal tile: Full egg sets (1 per row) (contain) |
 | goal-total | 256x256 | 1:1 | yes | Round goal tile: Birds in play (contain) |
+| goal-eggs-bowl | 256x256 | 1:1 | yes | Round goal tile: Eggs in bowl nests (contain) |
+| goal-eggs-cavity | 256x256 | 1:1 | yes | Round goal tile: Eggs in cavity nests (contain) |
+| goal-eggs-ground | 256x256 | 1:1 | yes | Round goal tile: Eggs in ground nests (contain) |
+| goal-eggs-platform | 256x256 | 1:1 | yes | Round goal tile: Eggs in platform nests (contain) |
 | nest-bowl | 128x128 | 1:1 | yes | bowl nest icon on bird cards (contain) |
 | nest-cavity | 128x128 | 1:1 | yes | cavity nest icon on bird cards (contain) |
 | nest-ground | 128x128 | 1:1 | yes | ground nest icon on bird cards (contain) |

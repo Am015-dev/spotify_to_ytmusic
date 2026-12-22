@@ -14,7 +14,7 @@ function pvGroups(env, a) {   // connected groups of animal a: [[cells]]
 var PV_TABLE = { bear: 'pairs 1, 2, 3, 4 = 4, 11, 19, 27', elk: 'lines of 1, 2, 3, 4 = 2, 5, 9, 13', salmon: 'runs of 1-7 = 2, 5, 8, 12, 16, 20, 25', hawk: 'lone hawks 1-8 = 2, 5, 8, 11, 14, 18, 22, 26', fox: '1 point per different animal next to each fox' };
 function pvPl(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 function pvDesc(env, a) {   // {n, text}: what the card counts right now
-  if (!pvSetA(a)) return { n: 0, text: cinfo(a).title };
+  if (!pvSetA(a)) { var m0 = Object.keys(env).filter(function (c) { return env[c].tok === a; }).length; return { n: m0, text: m0 ? m0 + ' on the map' : 'none on the map' }; }
   if (a === 'bear') { var n = pvGroups(env, 'bear').filter(function (g) { return g.length === 2; }).length; return { n: n, text: n ? pvPl(n, 'pair', 'pairs') : 'no pairs yet' }; }
   if (a === 'elk') { var i = {}; WM.scoreAnimal(env, 'elk', i, 'a'); var L = (i.lines || []).sort(function (x, y) { return y - x; }); return { n: L[0] || 0, text: L.length ? (L.length === 1 ? 'a line of ' + L[0] : 'lines of ' + L.join(', ')) : 'no elk yet' }; }
   if (a === 'salmon') { var R = pvGroups(env, 'salmon').filter(function (g) { return g.every(function (x) { return WM.nb(x).filter(function (y) { return env[y] && env[y].tok === 'salmon'; }).length <= 2; }); }).map(function (g) { return g.length; }).sort(function (x, y) { return y - x; }); return { n: R[0] || 0, text: R.length ? (R.length === 1 ? 'a run of ' + R[0] : 'runs of ' + R.join(', ')) : 'no runs yet' }; }
@@ -23,10 +23,15 @@ function pvDesc(env, a) {   // {n, text}: what the card counts right now
   return { n: F.reduce(function (x, y) { return x + y; }, 0), text: F.length ? (F.length === 1 ? 'a fox next to ' + pvPl(F[0], 'kind', 'kinds') : F.length + ' foxes next to ' + F.join(' + ') + ' kinds') : 'no foxes yet' };
 }
 function pvScore(env, acorns) { var s = WM.score(env, acorns || 0, G.cards); s.why = {}; WM.ANI.forEach(function (a) { s.why[a] = pvDesc(env, a); }); return s; }
+var PV_X = {   // why a move scores on cards B, C and D
+  bear: { b: 'makes a group of 3 bears', c: 'a better bear group', d: 'a bigger bear group' }, elk: { b: 'a better elk shape', c: 'a bigger elk group', d: 'more elk around a space' },
+  salmon: { b: 'a longer salmon run', c: 'a longer salmon run', d: 'more animals at a salmon run' }, hawk: { b: 'one more lone hawk in sight', c: 'a new line between hawks', d: 'a better pair of hawks' },
+  fox: { b: 'a fox next to a new pair', c: 'a fox next to more of a kind', d: 'a better pair of foxes' }
+};
 var PV_ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth'];
 function pvAniWhy(a, w0, w1, p0, p1) {   // "makes a second Bear pair (4 -> 11)"
   var arrow = ' (' + p0 + ' → ' + p1 + ')', N = WM.ANI_NAME[a];
-  if (!pvSetA(a)) return N + ' card' + arrow;
+  if (!pvSetA(a)) { var cs = cset(a); return (p1 < p0 ? N + ' card loses points' : cs === 'f' || cs === 'i' ? 'a bigger ' + N + ' group' : PV_X[a][cs]) + arrow; }
   if (a === 'bear') return (w1.n > w0.n ? 'makes a ' + (PV_ORD[w1.n] || w1.n + 'th') + ' Bear pair' : 'breaks a Bear pair (a third bear spoils it)') + arrow;
   if (a === 'elk') return (p1 > p0 ? 'Elk ' + w1.text.replace(/^a /, '') : 'Elk lines split') + arrow;
   if (a === 'salmon') return (p1 > p0 ? 'Salmon ' + w1.text.replace(/^a /, '') : 'Salmon run broken (a salmon touches 3)') + arrow;
@@ -177,11 +182,16 @@ function pvNegWhy(parts) { var w = null; (parts || []).forEach(function (x) { if
 })();
 
 // ---- A7: the one-card Goal before turn 1 of a Play or Story game (never in Learn to play)
-function goalShow() {
-  if (!G || UI.mode === 'coach' || G.seats[0].done > 0 || UI.fast || /[?&](scn|fast)=/.test(location.search)) return;   // scenario and fast test states start straight on the board
+function goalShow(again) {   // again = opened from the Goals button during a scenario
+  if (!G || !again && (UI.mode === 'coach' || G.seats[0].done > 0 || UI.fast) || /[?&](scn|fast)=/.test(location.search)) return;   // scenario and fast test states start straight on the board
   var e = $('#goal'); if (!e) { e = document.createElement('div'); e.id = 'goal'; $('#board').appendChild(e); }
   var riv = G.np > 1 ? G.seats.filter(function (s, i) { return i !== 0; }).map(function (s) { return s.name; }).join(' and ') : '';
-  e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>Goal</h2><p class="g1">' + esc(riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.') + '</p><ul>' +
+  if (G.cards) {   // cards on the table, as at the start of the real game: the five of this game, or the one that scores everybody
+    var one = cset('bear') === 'f' || cset('bear') === 'i', li = function (a, t, r) { return '<li>' + patSvg(a) + '<span><b>' + esc(t) + '</b> ' + esc(r) + '</span></li>'; };
+    e.innerHTML = '<div class="gcard drawn" role="dialog" aria-label="Cards of this game"><h2>' + (G.scen ? 'Scenario ' + G.scen : one ? 'One card for all animals' : 'The cards of this game') + '</h2>' +
+      (G.scen ? scenHTML(WM.scenCheck(G, 0)) : '<p class="g1">' + esc(riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.') + '</p>') +
+      '<ul>' + (one ? li('bear', cinfo('bear').title + ':', cinfo('bear').rule) : WM.ANI.map(function (a) { return li(a, WM.ANI_NAME[a] + ':', cinfo(a).rule); }).join('')) + '</ul><button type="button" class="big" id="goalGo">' + (again ? 'Close' : 'Start') + '</button></div>';
+  } else e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>Goal</h2><p class="g1">' + esc(riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.') + '</p><ul>' +
     '<li>' + mkTok('bear') + '<span><b>Animals</b> score in patterns.</span></li>' +
     '<li><svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="' + poly(0, 0, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT.forest + '" stroke="' + TER_BAND.forest + '" stroke-width="2"/></svg><span><b>Land</b> scores when matching tiles join.</span></li>' +
     '<li>' + mkTok('acorn') + '<span><b>Acorns</b> are 1 point each.</span></li></ul><button type="button" class="big" id="goalGo">Start</button></div>';
