@@ -234,6 +234,9 @@ Things and rules: how many are in with the published number and function. A box 
 | vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
+| wickdeep | The base game | 19 of 24 | 382 of 402 | 10 | 14 | 1 | 0 | incomplete |
+| wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 161 of 163 | 0 | 6 | 1 | 0 | incomplete |
 | wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
 | wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
