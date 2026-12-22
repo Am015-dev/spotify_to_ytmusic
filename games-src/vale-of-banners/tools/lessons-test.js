@@ -14,14 +14,14 @@ const B = '#tv .acts .btn:not(.alt)', MK = { tab: 'market' }, ES = { tab: 'estat
 // taps per lesson: strings are selectors, {tab} switches the phone tab (skipped when there are no tabs), 'game:ai' / 'game:dumb' play the whole season
 const SOLVE = {
   take: { wrong: [MK, '#mt-2-0', B], right: [MK, '#mt-4-0', B] },
-  build: { wrong: ['#wk0', '#wk1'], right: ['#st-0', '#ec-11'] },
+  build: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-11'] },
   region: { wrong: ['#st-1', '#ec-11'], right: ['#st-0', '#ec-12'] },
   pasture: { wrong: ['#st-0', '#ec-7'], right: ['#st-1', '#ec-7'] },
   sell: { wrong: ['#gd-1', B], right: ['#gd-3', B] },
   bend: { wrong: [MK, '#mt-3-0', B], right: [MK, '#mt-1-0', B] },
-  lane: { wrong: ['#wk0'], right: [MK, '#bl-0', B] },
-  hall: { wrong: ['#wk0', '#wk1'], right: ['#st-0', '#ec-11', '#st-0', '#ec-12'] },
-  barge: { wrong: ['#wk0', '#wk1'], right: ['#st-0', '#ec-4', MK, '#gs-3'] },
+  lane: { wrong: ['#die-0', '#wk0'], right: [MK, '#bl-0', B] },
+  hall: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-11', '#st-0', '#ec-12'] },
+  barge: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-4', MK, '#gs-3'] },
   game: { wrong: ['game:dumb'], right: ['game:ai'] }
 };
 async function run(b, W, H) {
@@ -45,7 +45,8 @@ async function run(b, W, H) {
     await p.touchscreen.tap(pt.x, pt.y); await tick(p, 400); return true;
   };
   const dbgSel = async sel => process.env.DBG && console.log('SEL', JSON.stringify(await p.evaluate(() => ({ tab: UI.tab, busy: UI.busy, pend: G.pend.length, sel: [...document.querySelectorAll('.tab')].map(t => t.id + ':' + t.getAttribute('aria-selected')) }))), sel, JSON.stringify(await p.evaluate(sel => [...document.querySelectorAll(sel)].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), !!e.offsetParent, e.className]; }), sel)));
-  const myTurn = () => p.waitForFunction(() => G && !G.over && isHuman(VB.actor(G)) && !UI.busy, null, { timeout: 5000 }).then(() => true, () => false);
+  const myTurn = () => p.waitForFunction(() => { if (UI.gate) document.getElementById('goon').click(); return G && !G.over && isHuman(VB.actor(G)) && !UI.busy; }, null, { timeout: 5000 })   /* each rival step waits for a tap */
+    .then(() => true, () => false);
   const live = id => p.waitForFunction(id => { const s = GXST.state(); return s.id === id && s.phase === 'play' && s.live; }, id, { timeout: 20000 });
   const phase = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 12000 }).then(async ok => { await tick(p, 1500); return ok; }, () => false);   // the card re-places itself within 250 ms of a change: let it settle like a human would
   const step = async s => {
@@ -76,7 +77,7 @@ async function run(b, W, H) {
       const opened = await p.evaluate(() => document.querySelector('[data-gx="rulesd"]').getAttribute('aria-expanded') === 'true' || !!document.querySelector('.gx-drawer[open], .gx-drawer.open, .drawer.open'));
       if (!opened) note('non-lesson tap (Rules) did nothing');
       await p.keyboard.press('Escape'); await p.evaluate(() => { try { GX.close(); } catch (e) { } }); await tick(p, 300);
-      if (phone) { if (!(await p.$('.gxst-chip'))) note('phone lesson does not start as a chip'); await tapSel('.gxst-chip'); }
+      if (phone) { if (!(await p.$('.gxst-chip'))) note('phone lesson does not start as a chip'); await tapSel('.gxst-chip'); await new Promise(r => setTimeout(r, 100)); }   // the card slides to its place
       await tapSel('.gxst-bulb'); await tapSel('.gxst-bulb'); await tick(p, 600); s = await st();
       if (s.hint !== 2 || !s.target) note('show-me hint has no target'); if (s.overlap) note('card covers the hinted target');
       if (!(await p.$('.gxst-ring'))) note('no hint ring');

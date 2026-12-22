@@ -410,13 +410,6 @@ html.wm-coach #edgea,html.wm-cb #edgea{display:none}
 @media (max-height:700px){html.wm-coach #zoom,html.wm-cb #zoom{display:none}}
 #edgea .ea small{pointer-events:none}
 html.wm-goal .gxh-bub{visibility:hidden}
-/* F2: the rival's turn in a small inset (top right of the valley); your own view stays still */
-#rinset{position:absolute;right:6px;width:128px;height:112px;padding:4px 4px 18px;border-radius:12px;border:2px solid rgba(243,234,210,.85);background:rgba(18,32,25,.9);box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:4;cursor:pointer;animation:wmInsetIn .25s ease-out 1}
-#rinset[hidden]{display:none}
-#rinset svg{width:100%;height:100%;display:block}
-#rinset span{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:12px;font-weight:800;color:#f3ead2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#rinset .nwr{fill:none;stroke:#f2d27a;stroke-width:7}
-@keyframes wmInsetIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 /* F2: one fixed button bar: same height and place on every step, one row, the main button always at the right end */
 #acts{flex-wrap:nowrap;justify-content:flex-end;height:48px;min-height:48px;max-height:48px;overflow:hidden}
 #acts .held{margin-right:auto;flex:0 0 auto}
@@ -445,8 +438,6 @@ html.wm-goal .gxh-bub{visibility:hidden}
 #line.rivl{white-space:normal;font-size:15px;line-height:1.25;background:#f6efdc;box-shadow:0 0 0 3px #e6b04f,0 2px 10px rgba(0,0,0,.45);cursor:pointer}
 html.wm-coach #pv,html.wm-coach #whyc{display:none!important}
 @media (prefers-reduced-motion:reduce){#line.banl{animation:none}}
-/* F3: the rival inset is only a picture (taps pass through), in the corner with the fewest of your tiles */
-#rinset{pointer-events:none;cursor:default}
 /* F3: short phones: each market column shows the tile and its animal side by side, so the valley gets the height */
 @media (max-width:999px) and (orientation:portrait) and (max-height:620px){
   #mk .pair{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-items:center;justify-items:center;column-gap:0;row-gap:2px}
@@ -480,7 +471,6 @@ html.wm-coach #pv,html.wm-coach #whyc{display:none!important}
 @media (min-width:1000px){#acts .held svg{height:44px!important}#acts{height:auto;max-height:none;flex-wrap:wrap;justify-content:flex-end}#acts .ab{flex:0 0 auto}}
 /* F3 (cold play): score pops stay short and inside the screen; the phone rival inset sits left, clear of the zoom buttons */
 .pop{max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis}
-@media (max-width:999px){#rinset{right:auto;left:6px}}
 
 /* R107: short PC windows (910x512 = a laptop at 150%): board + side dock (the desktop layout without the left panel). Phones in landscape (short side <= 500) keep the phone layout. */
 @media (min-width:720px) and (max-width:999px) and (orientation:landscape) and (min-height:501px){
@@ -679,9 +669,6 @@ html:has(.gx-drawer.on) .gxst-qfix{visibility:hidden}
   html body .ab{background:#fff;color:var(--gx-ink);border:1px solid #93a596;font-size:16px}
   html body .ab.pri{background:var(--wm-go);color:#fff;border-color:transparent}
   .hint1{font-size:16px;opacity:1}
-  html body #rinset{left:6px!important;right:6px!important;top:6px!important;bottom:6px!important;width:auto;height:auto;padding:6px 6px 26px;background:#edf2ea;border:1px solid var(--wm-ln);box-shadow:none;z-index:6}
-  html body #rinset span{color:var(--gx-ink);font-size:15px;bottom:4px}
-  html body #rinset .nwr{stroke:#e6a52e;stroke-width:8}
   /* sheets: goal, why, result, setup, pass */
   #goal{background:rgba(31,46,38,.35)}
   #goal .gcard,#whyp,html body .rbox,html body .tbox,html body .pbox{background:#f7f8f3!important;color:var(--gx-ink);border:1px solid var(--wm-ln);box-shadow:0 8px 28px rgba(31,46,38,.22)}
@@ -737,3 +724,29 @@ html:has(.gx-drawer.on) .gxst-qfix{visibility:hidden}
 }
 html:has(.gx-drawer.on) #zoom{visibility:hidden}   /* no zoom buttons peeking out under an open panel */
 html.wm-goal #seats{visibility:hidden}   /* the score chips wait until the Goal card is read (dimmed, they were 2.7:1) */
+
+/* the rival's turn: their name on the table, "Tap to go on" at the table edge, one Skip */
+.nwr{fill:none;stroke:#b3261e;stroke-width:7}
+#goon{position:absolute;left:8px;right:8px;bottom:6px;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;color:#1f2e26;font-size:14px;font-weight:700}
+#goon[hidden],#vsign[hidden]{display:none}
+#goon span{background:#f7f8f3;border-radius:999px;padding:6px 12px}
+#goon button{pointer-events:auto;min-height:44px;padding:4px 14px;border-radius:999px;border:1px solid #7d6a4c;background:#f7f8f3;color:#1f2e26;font:inherit;font-size:15px;cursor:pointer}
+html.wm-wait body #line{bottom:58px;right:8px}
+html.wm-wait body #zoom{display:none}
+#vsign{position:absolute;left:50%;transform:translateX(-50%);top:58px;z-index:5;background:#2e4a63;color:#fff;border-radius:8px;padding:4px 14px;font-size:16px;font-weight:800;white-space:nowrap;pointer-events:none}
+/* a real table (phone): light oak planks under the valley, your wooden tray below, the rival's blue cloth on their turn */
+@media (max-width:999px){
+  html body .gx-board,html body .gx-board.hasart{background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(92,62,28,.28) 79px 81px),repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 23px,transparent 23px 57px,rgba(120,80,35,.07) 57px 81px),#d9bd90!important;box-shadow:inset 0 0 26px rgba(92,62,28,.28)}
+  html.wm-rivmat body .gx-board,html.wm-rivmat body .gx-board.hasart{background:repeating-linear-gradient(45deg,rgba(255,255,255,.1) 0 2px,transparent 2px 6px),#b9cad6!important;box-shadow:inset 0 0 0 10px #b48d5c}
+  html body .gx-app .gx-dock{background:#b48d5c;border-top:3px solid #7d5c34;box-shadow:0 -4px 10px rgba(60,40,15,.25)}
+  html body .pair,html body .pair.live{background:#f4ead6;box-shadow:0 3px 0 #7d5c34}
+  html body .pair.top{box-shadow:inset 0 0 0 3px var(--wm-hi),0 3px 0 #7d5c34}
+  html body .pair.rpick.rt .mt,html body .pair.rpick.rk .mk{opacity:1!important;outline:4px solid #e6a52e;border-radius:10px;background:#ffe9b0}
+  html body .pair:not(.live) .mt:disabled,html body .pair:not(.live) .mk:disabled{opacity:.6}
+  html.wm-placing body #acts{background:#f4ead6;border-radius:14px}
+  html body .gain,html body .gain.nil{color:#4a3a24}
+  html body #line,html body #line.banl{background:#f7f8f3;border-radius:14px;box-shadow:0 2px 5px rgba(60,40,15,.25);left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);color:#1f2e26}
+  html.wm-panned body #line{right:auto;max-width:calc(100% - 116px)}
+  #map .spot{fill:rgba(255,252,240,.55);stroke:#6b5030}
+  #map .spot.best{fill:#fbe6b8;stroke:#8f5f05}
+}

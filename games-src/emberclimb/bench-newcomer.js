@@ -8,6 +8,10 @@ const BB = {}; let fullDeaths = 0, f1 = 0, boss = 0, beat = 0, stuck = 0; const 
 function hasOp(c, k) { return E.eff(c).ops.some(o => o[0] === k || (o[0] === 'roll' && JSON.stringify(o).indexOf('"' + k + '"') >= 0)); }
 function pick(G, r) {
   const vm = E.validMoves(); const R = a => a[Math.floor(r() * a.length)];
+  if (G.scr === 'battle' && process.env.CARELESS) {   // CARELESS=1: play a random playable card, end the turn only when none is left
+    const plays = vm.filter(m => m.t === 'play'); if (plays.length) return R(plays);
+    return vm.find(m => m.t === 'end') || vm[0];
+  }
   if (G.scr === 'battle') {
     const h = G.hs[G.b.cur]; let inc = 0; G.b.en.forEach((e, i) => { if (!e.dead && e.intent && e.intent.atk) inc += E.previewHit(i, G.b.cur) * (e.intent.hits || 1); });
     const plays = vm.filter(m => m.t === 'play'); const card = m => h.hand[m.c];

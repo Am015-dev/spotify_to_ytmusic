@@ -22,7 +22,7 @@
     if (UI.modal === 'jstart') { if (name === 'legal') return []; throw new Error('wait: the stage card is open (tap Start stage)'); }   /* a player cannot act under the stage card */
     if (UI.modal === 'goal') { UI.modal = null; render(); schedule(); }
     if (name === 'legal') return validMoves().map(function (m, i) { return { i: i, move: m }; });
-    if (name === 'move') { var L = validMoves(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var s2 = sideToAct(); if (s2 < 0 || !P(s2).human) throw new Error('AI to move (wait)'); go(m); return { applied: m }; }
+    if (name === 'move') { var L = validMoves(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var s2 = sideToAct(); if (calmWaiting()) calmGo();   /* the tap a player gives to go on */ if (s2 < 0 || !P(s2).human) throw new Error('AI to move (wait)'); go(m); return { applied: m }; }
     throw new Error('unknown action ' + name + ' (try list)');
   };
 })();

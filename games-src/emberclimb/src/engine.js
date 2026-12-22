@@ -83,8 +83,8 @@
     if (G.asc >= 2) G.hs.forEach(function (h) { h.mhp -= 5; h.hp = h.mhp; });
     if (G.asc >= 3) G.hs.forEach(function (h) { h.deck.push(mk('regret')); });
     if (G.asc >= 6) G.hs.forEach(function (h) { h.hp = Math.ceil(h.mhp * 0.9); });
-    // Gentle (first climb): an easier mode made for the screen, NOT the rulebook. Only the player's numbers change (start HP, starting potions,
-    // rest heal); foes stay exactly tabletop. Tuned so a newcomer who blocks shown hits beats the boss about 1 climb in 3 (bench-newcomer GENTLE=1).
+    // Gentle (first climb): an easier mode made for the screen, NOT the rulebook. Only the player's numbers change (start HP x3,
+    // 3 starting Healing Draughts, Rest heals 12 tabletop units = 96); foes stay exactly tabletop. Boss wins on bench-newcomer (22 Dec, w s a m): blocks shown hits 20 42 66 13%, careless (CARELESS=1) 22 29 47 5%.
     G.gentle = opt.gentle ? 1 : 0;
     if (G.gentle) { var GM = D.GENTLE; G.hs.forEach(function (h) { h.mhp = Math.round(h.mhp * GM.hp); h.hp = h.mhp; }); for (var gp = 0; gp < GM.pots && G.pots.length < G.pslots; gp++) G.pots.push(GM.pot); }
     G.boss = D.ENC.boss[ri(3)][0]; if (opt.boss) G.boss = opt.boss;
@@ -234,10 +234,11 @@
       var hi = 'h' + G.hs.indexOf(h), e = tgt != null ? G.b.en[tgt] : null, k = o[0];
       switch (k) {
         case 'dmg': if (e) hitEnemy(h, e, o[1], card); break;
-        case 'hit': if (e) for (var i = 0; i < o[1]; i++) hitEnemy(h, e, o[2], card); break;
+        case 'hit': if (e) for (var i = 0; i < o[1] && G.scr === 'battle'; i++) hitEnemy(h, e, o[2], card); break;
         case 'dmgx': if (e) hitEnemy(h, e, o[1] + 0 + st(h, 'str') * SC * (o[2] - 1), card); break;
         case 'bodyslam': if (e) hitEnemy(h, e, h.blk - st(h, 'str') * SC, card); break;
-        case 'all': for (var r = 0; r < (X != null ? X : 1); r++) alive().forEach(function (t) { hitEnemy(h, t, o[1], card); }); break;
+        // a hero killed by Spikes mid-card sets G.b to null: stop before alive() reads it again (X repeats and later targets)
+        case 'all': for (var r = 0; r < (X != null ? X : 1) && G.scr === 'battle'; r++) alive().forEach(function (t) { if (G.scr === 'battle') hitEnemy(h, t, o[1], card); }); break;
         case 'blk': var b = o[1] + (card && card.type === 'S' && has('tin-flute') ? SC : 0); if (st(h, 'frail') > 0) b = Math.floor(b * 0.75); gainBlk(h, b); fx('blk', hi, b); break;
         case 'str': addSt(h, 'str', o[1]); fx('buff', hi, o[1], 'str'); break;
         case 'dblStr': addSt(h, 'str', st(h, 'str')); fx('buff', hi, 0, 'str'); break;
@@ -298,7 +299,7 @@
     });
   }
   // rest: tabletop 'Heal 3 HP' on a ~10 HP board = 30%; at the shelf's 70-80 HP scale that is 30% of max HP (rules-notes R09)
-  function restHeal(h) { return (G.gentle ? D.GENTLE.rest : 3) * SC + (has('healing-moss') ? SC : 0); }   // tabletop Rest: heal 3 (x SCALE = 24 = 30% of an 80 HP hero)
+  function restHeal(h) { return (G.gentle ? D.GENTLE.rest : 3) * SC + (has('healing-moss') ? SC : 0); }   // tabletop Rest: heal 3 (x SCALE = 24 = 30% of an 80 HP hero); Gentle: 12 x SCALE = 96
   function startBattle(kind) {
     var P = (G.act > 1 && D.ENCA[G.act]) || D.ENC, pool = kind === 'e' ? P.elite : kind === 'b' ? [[G.boss]] : (G.fights === 0 && P.first ? P.first : G.fights < 3 ? P.weak : P.strong);
     var ids = pool[ri(pool.length)].slice();

@@ -62,30 +62,30 @@ var OTUT = (function () {
 
   // ---- lessons, in the order a player really meets them. Each: one sentence + why + a checklist.
   var LESSONS = [
-    { key: 'map', no: 1, title: 'Your goal and your screen', say: X.win, why: 'Gems buy jewels; jewels bring points and crowns. That is the whole game.', map: true,
+    { key: 'map', no: 1, m: ['First full counter wins the game', '20 points · 10 crowns · 10 one colour'], title: 'Your goal and your screen', say: X.win, why: 'Gems buy jewels; jewels bring points and crowns. That is the whole game.', map: true,
       checks: ['Look over the labelled screen', 'Tap a label to learn that part'], next: 'Start' },
-    { key: 'take', no: 2, title: 'Your first turn: take gems', say: X.take, why: 'Gems are the money you pay for jewels with. ' + X.limit, cells: [0, 1, 2],
+    { key: 'take', no: 2, m: ['Tap 3 gems in a line, then Take', 'Gems are your money for jewels'], title: 'Your first turn: take gems', say: X.take, why: 'Gems are the money you pay for jewels with. ' + X.limit, cells: [0, 1, 2],
       checks: ['Tap 3 touching gems in a line', 'Tap Take'], on: function (m) { return m.t === 'take'; } },
-    { key: 'buy', no: 3, title: 'Read a jewel, then buy it', say: 'A jewel shows its cost at the bottom, its colour and points at the top, and any crowns or power.', why: X.buy,
+    { key: 'buy', no: 3, m: ['Tap the ringed jewel', 'Jewels score and make buys cheaper'], title: 'Read a jewel, then buy it', say: 'A jewel shows its cost at the bottom, its colour and points at the top, and any crowns or power.', why: X.buy,
       card: TARGET, checks: ['Tap the ringed jewel to see it up close', 'Check what you pay', 'Tap Buy'],
       stage: function (G) { if (place(G, TARGET)) topUp(G, { w: 1, u: 1, g: 1, k: 1 }); }, on: function (m) { return m.t === 'buy'; } },
-    { key: 'bonus', no: 4, title: 'Bonuses make jewels cheaper', say: X.bonus, why: 'Cheap jewels early make the big ones nearly free later.', at: '#me .cols',
+    { key: 'bonus', no: 4, m: ['Your jewel makes buys cheaper', 'See +1 under your gems, then Next'], title: 'Bonuses make jewels cheaper', say: X.bonus, why: 'Cheap jewels early make the big ones nearly free later.', at: '#me .cols',
       checks: ['Find the bonus under your gems'], next: 'Next' },
-    { key: 'keep', no: 5, title: 'Keep a jewel with gold', say: X.keep, why: 'Gold is the only wild token, and a kept jewel is safe from your rival.', gold: true,
+    { key: 'keep', no: 5, m: ['Tap a gold, then a jewel to keep', 'Gold pays for any gem'], title: 'Keep a jewel with gold', say: X.keep, why: 'Gold is the only wild token, and a kept jewel is safe from your rival.', gold: true,
       checks: ['Tap a gold on the board', 'Tap any jewel to keep it'], stage: function (G) { if (G.pl[0].res.length < 3) putCell(G, 12, 'o'); }, on: function (m) { return m.t === 'reserve'; } },
-    { key: 'fav', no: 6, title: 'Favours and refills', say: X.fav + ' ' + X.refill, why: X.takeFav + ' So a refill or a greedy take hands your rival a free gem.', at: '#me .favb',
+    { key: 'fav', no: 6, m: ['Tap your scroll, then any gem', 'A Favour is one free gem'], title: 'Favours and refills', say: X.fav + ' ' + X.refill, why: X.takeFav + ' So a refill or a greedy take hands your rival a free gem.', at: '#me .favb',
       checks: ['Tap your scroll, then a gem (a Favour)', 'If you like, tap Refill', 'Make your move'],
       stage: function (G) { scrolls(G, 1); G.refilled = false; [20, 21, 22].forEach(function (c) { if (G.board[c]) { G.bag.push(G.board[c]); G.board[c] = null; } }); }, on: isMain },
-    { key: 'power', no: 7, title: 'Powers', say: X.power, why: 'A power happens once, the moment you buy the jewel.', card: 13,
+    { key: 'power', no: 7, m: ['Buy the ringed jewel', 'Its power gives one more gem'], title: 'Powers', say: X.power, why: 'A power happens once, the moment you buy the jewel.', card: 13,
       checks: ['Buy the ringed jewel', 'Take the gem its power gives you'],
       stage: function (G) { trim(G); if (place(G, 13)) { topUp(G, { r: 2, k: 2 }); putCell(G, 7, 'w'); } }, on: function (m) { return m.t === 'buy'; } },
-    { key: 'patron', no: 7, title: 'Crowns bring patrons', say: X.crowns, why: 'A patron is free points, and some add a power.', card: 11,
+    { key: 'patron', no: 7, m: ['Buy the ringed jewel with a crown', '3 crowns bring a patron'], title: 'Crowns bring patrons', say: X.crowns, why: 'A patron is free points, and some add a power.', card: 11,
       checks: ['Buy the ringed jewel: it has a crown', 'Choose any patron'],
       stage: function (G) { trim(G); if (place(G, 11)) { own(G, [3, 9]); topUp(G, { u: 3 }); G.pl[0].rq1 = 0; } }, on: function (m) { return m.t === 'buy'; } },
-    { key: 'win', no: 8, title: 'Three ways to win', say: function () { var P = U.G.pl[0], bc = E.bestColour(P);
+    { key: 'win', no: 8, m: ['Three counters, three ways to win', ''], title: 'Three ways to win', say: function () { var P = U.G.pl[0], bc = E.bestColour(P);
       return X.win + ' You have ' + E.points(P) + ' of 20 points, ' + E.crowns(P) + ' of 10 crowns, ' + bc.v + ' of 10 in ' + NM[bc.c] + '.'; },
       why: 'Watch all three: the fastest road changes every game.', at: '#me .race', checks: ['Read your three counters'], next: 'Next' },
-    { key: 'practice', no: 9, title: 'Practice: finish this game', say: function () { return nowLine(); }, why: 'You know every rule now. The ring shows a good move, but any move is fine.',
+    { key: 'practice', no: 9, m: ['', ''], title: 'Practice: finish this game', say: function () { return nowLine(); }, why: 'You know every rule now. The ring shows a good move, but any move is fine.',
       practice: true, checks: ['Play until someone wins'], next: 'End guide' }
   ];
   var STEPS = LESSONS;
@@ -120,6 +120,7 @@ var OTUT = (function () {
   function suggest() {
     var s = STEPS[step], g = U.G, q = g.pend;
     if (!s || g.over || g.turn !== 0 || U.busy) return null;
+    if (s.key === 'map' && phone()) return '#me .race';
     if (s.practice) return hintSel(hint());
     if (q && q.h === 'tok') return '#board .cell.glow';
     if (q && q.h === 'royal') return '.patc';
@@ -189,18 +190,19 @@ var OTUT = (function () {
     w.style.left = Math.round(best.b.left) + 'px'; w.style.top = Math.round(best.b.top) + 'px'; return best.sc;
   }
   // PC: while the guide is open the game reflows into the width left of a reserved guide column (html.tutcol), and the card sits in it level with its target
-  // portrait phone: the same idea as a band above the top bar (html.tutband, --tutb = the card's height): the board shrinks, nothing is covered
   function colOn(set) {
     var on = !!U.tut && !mini && innerWidth >= 1000 && innerHeight >= 560, h = document.documentElement;
     if (set && h.classList.contains('tutcol') !== on) { h.classList.toggle('tutcol', on); UI.layout(); }
     return on;
   }
-  function bandOn(w) {
-    var on = !!U.tut && !mini && innerWidth < 1000 && innerHeight > innerWidth && !$('.modal') && !$('#sheet:not(:empty)'), h = document.documentElement, st = h.style;
-    var bh = on ? w.offsetHeight + 8 : 0, was = h.classList.contains('tutband'), old = parseFloat(st.getPropertyValue('--tutb')) || 0;
-    if (was !== on || Math.abs(old - bh) > 1) { h.classList.toggle('tutband', on); st.setProperty('--tutb', bh + 'px'); UI.layout(); }
-    if (on) { var sat = parseFloat(getComputedStyle($('#app')).getPropertyValue('--sat')) || 0; w.style.left = '8px'; w.style.top = Math.round(sat + 4) + 'px'; }
-    return on;
+  function phone() { return innerWidth < 1000 && innerHeight > innerWidth; }
+  // portrait phone: the lesson text is the top bar's status line; #lsnbtn is its one button
+  function phoneBar(ph) {
+    var s = STEPS[step], b = $('#lsnbtn');
+    UI.status();
+    b.textContent = s && s.practice ? 'End' : (s && s.next) || 'Skip';
+    b.hidden = !(ph && U.G.turn === 0 && !U.busy);
+    document.documentElement.classList.toggle('lsn-bar', ph);
   }
   function colPlace(w, sel) {
     var cw = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tutw')) || 400), bh = w.offsetHeight, t = sel && R(sel), H = innerHeight;
@@ -246,6 +248,12 @@ var OTUT = (function () {
     if (!U.tut) return;
     var c = root(), s = STEPS[step], w = c.querySelector('.twin'), chip = c.querySelector('.tchip'); if (!s) return;
     tickFromState();
+    var ph = phone(), gs = s.m[0], gb = s.m[1];
+    if (s.key === 'fav' && s.ticks[0]) gs = 'Now take gems or buy';
+    if (s.key === 'win') gb = 'Points ' + E.points(U.G.pl[0]) + '/20 · Crowns ' + E.crowns(U.G.pl[0]) + '/10';
+    if (s.practice) { var hm = !U.G.over && hint(); gs = U.G.over ? (U.G.over.winner === 0 ? 'You won!' : 'Your rival won') : { take: 'Take the ringed gems', buy: 'Buy the ringed jewel', reserve: 'Gold first, then the ringed jewel', refill: 'Tap Refill' }[hm && hm.t] || 'Tap the ringed piece'; gb = U.G.over ? 'Tap End' : 'Practice: any move is fine'; }   // phone: the ring shows where, the bar says what
+    U.guide = ph ? { say: gs, sub: gb } : null;
+    phoneBar(ph);
     c.querySelector('.tno').textContent = 'Lesson ' + (step + 1) + ' of ' + STEPS.length;
     c.querySelector('.ttl').textContent = s.title;
     var say = typeof s.say === 'function' ? s.say() : s.say;
@@ -257,13 +265,14 @@ var OTUT = (function () {
     var nb = c.querySelector('[data-tnext]'); nb.textContent = s.next || 'Skip this step';
     chip.textContent = 'Guide ' + (step + 1) + '/' + STEPS.length;
     var ov = $('.modal') || $('#sheet');
-    w.style.display = mini ? 'none' : ''; chip.style.display = mini ? '' : 'none'; colOn(true);
+    w.style.display = mini || ph ? 'none' : ''; chip.style.display = mini && !ph ? '' : 'none'; colOn(true);
     w.classList.toggle('tmapstep', !!T.mapOn); w.classList.toggle('tpick', mapPick !== null);
     ringSel = suggest();
     if (ringSel && !R(ringSel) && /\.card/.test(ringSel) && R('#dock [data-w="mkt"]')) ringSel = '#dock [data-w="mkt"]';   // phone: the jewel sits in the closed Market window
     if (ov) { var tg = ringSel && $(ringSel); if (!(tg && ov.contains(tg))) ringSel = null; }
     var ring = paintRing(ringSel), avoid = [], soft = [];
-    if (ov) { w.style.display = 'none'; chip.style.display = 'none'; bandOn(w); layoutMap(); return; }
+    if (ov) { w.style.display = 'none'; chip.style.display = 'none'; if (!ph) layoutMap(); return; }
+    if (ph) { w.style.display = 'none'; chip.style.display = 'none'; return; }
     if (ringSel) document.querySelectorAll(ringSel).forEach(function (e) { var r = R(e); if (r) avoid.push(r); });   // every ringed cell, not only the first
     var ex = s.at && R(s.at); if (ex) avoid.push(ex);
     var sh = R('#sheet') || R('.modal'); if (sh) avoid.push(sh);
@@ -274,8 +283,8 @@ var OTUT = (function () {
     if (T.mapOn) { if (mapPick !== null) { var pr = R(MAP[mapPick].sel); if (pr) avoid.push(pr); } ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); }); }
     else ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); });
     w.classList.remove('tslim');
-    var col = colOn(), band = !col && bandOn(w), sc = mini || band ? 0 : col ? colPlace(w, ringSel) : placeWin(w, avoid, soft);   // PC: the guide lives in its own column beside the board, so it covers nothing
-    if (!mini && !band && innerWidth < 600 && (!s.next || s.practice) && onCells(w)) { w.classList.add('tslim'); sc = placeWin(w, avoid, soft); if (onCells(w)) sc = 1e6; }   // phone, a lesson you act in: never on the gems (UI-BAR 10): drop the sentence, else fold to the chip
+    var col = colOn(), sc = mini ? 0 : col ? colPlace(w, ringSel) : placeWin(w, avoid, soft);   // PC: the guide lives in its own column beside the board, so it covers nothing
+    if (!mini && innerWidth < 600 && (!s.next || s.practice) && onCells(w)) { w.classList.add('tslim'); sc = placeWin(w, avoid, soft); if (onCells(w)) sc = 1e6; }   // phone, a lesson you act in: never on the gems (UI-BAR 10): drop the sentence, else fold to the chip
     if (sc >= 1e6) { w.style.display = 'none'; chip.style.display = ''; }   // no clear spot: shrink to the chip rather than cover the target
     layoutMap();
   }
@@ -296,7 +305,7 @@ var OTUT = (function () {
     go(step + 1);
   }
   function end() {
-    var c = $('#coach'); if (c) c.remove(); clearInterval(T && T.timer); U.tut = null; document.documentElement.classList.remove('tutcol', 'tutband'); UI.LS('oa_seen', '1'); UI.render();
+    var c = $('#coach'); if (c) c.remove(); clearInterval(T && T.timer); U.tut = null; U.guide = null; document.documentElement.classList.remove('tutcol', 'tutband', 'lsn-bar'); $('#lsnbtn').hidden = true; UI.LS('oa_seen', '1'); UI.render();
     if (U.G && U.G.turn === 1 && !U.G.over) UI.aiTurn();
   }
   function start() {
@@ -338,5 +347,5 @@ var OTUT = (function () {
     drag(c.querySelector('.thead'), c.querySelector('.twin'));
     draw();
   }
-  return { start: start, setup: setup, steps: STEPS, map: MAP, mapOnly: mapOnly, target: function () { return ringSel; }, stepNo: function () { return step; }, next: next };
+  return { start: start, setup: setup, steps: STEPS, map: MAP, mapOnly: mapOnly, target: function () { return ringSel; }, stepNo: function () { return step; }, next: next, end: end };
 })();

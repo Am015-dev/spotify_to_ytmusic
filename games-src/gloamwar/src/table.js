@@ -352,7 +352,7 @@ TB.sceneFigs = function () {
 // ---------------------------------------------------------------- R1: the chapter goal on the board, big moments, the lantern's trail, clean outlines
 // Public hook for the pacing (pace.js / ui.js): TB.moment(kind, arg) -> ms plays a 1.5-2 s board moment ('war' nation id, 'win', 'reveal')
 // and returns its length (0 under ?fast=1 / nofx / reduced motion / skip). TB.busy() -> ms left of the running moment. The rival's next
-// move (aiStep), the auto Continue (PACE.go) and the end card (showResult) wait for TB.busy() through the small wrappers at the end of this file.
+// move (aiStep) and the end card (showResult) wait for TB.busy() through the small wrappers at the end of this file.
 TB.layer = function (id, before) {   // a <g> of ours inside the map svg (no taps), before the element with id `before` or on top
   var svg = document.querySelector('#map svg'); if (!svg) return null; var g = document.getElementById(id); if (g) return g;
   g = document.createElementNS(SVGNS, 'g'); g.id = id; g.setAttribute('pointer-events', 'none'); var b = before && document.getElementById(before);
@@ -489,9 +489,8 @@ TB.after = function (G) {
 };
 var _tbSetT = MV.setTarget;
 MV.setTarget = function () { _tbSetT.apply(this, arguments); try { TB.clips(); } catch (e) { } };
-// the pace waits for a running moment: the rival's next move, and the auto Continue of a rival beat
+// the rival's next move (aiStep) waits for a running board moment
 if (window.aiStep) { var _tbAi = aiStep; aiStep = function () { var w = TB.busy(); if (w > 0 && !UI.fast) { later(aiStep, w); return; } return _tbAi.apply(this, arguments); }; }
-if (window.PACE && PACE.go) { var _tbGo = PACE.go; PACE.go = function (skip) { var w = TB.busy(); if (w > 0 && !skip && window.SIMPLE && SIMPLE.pending === 'beat') { clearTimeout(PACE.gt); PACE.gt = setTimeout(PACE.go, w); return; } return _tbGo.apply(this, arguments); }; }
 // the goal chip: the chapter goal with its progress ('To war: Anatol 1/3 · Chaldon Smiths 0/3')
 if (window.SIMPLE && SIMPLE.hero) {
   var _tbHero2 = SIMPLE.hero;

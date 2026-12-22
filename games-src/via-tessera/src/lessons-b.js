@@ -57,12 +57,12 @@
         var p = G.pl[0], D = VT.D, route = null, i;
         for (i = 0; i < D.ROUTES.length && !route; i++) {
           var r = D.ROUTES[i];
-          if (r.t === 'land' && (G.city[r.a] || G.city[r.b])) route = r;
+          if (r.t === 'land' && (r.a === D.CAPITAL || r.b === D.CAPITAL)) route = r;   // beside Caput: in view
         }
-        p.hand = [cardId('arch'), cardId('pref'), cardId('merc'), cardId('sen'), cardId('cons'), cardId('colo'), cardId('dipl')];
+        p.hand = [cardId('arch'), cardId('pref'), cardId('merc'), cardId('sen'), cardId('cons'), cardId('colo'), cardId('dipl')].filter(function (x) { return x >= 0; });
         p.disc = [];
         p.houses = [];
-        p.goods = { brick: 3, food: 3, tool: 2, wine: 2, cloth: 2 };
+        p.goods = { brick: 2, food: 2, tool: 1, wine: 1, cloth: 2 };
         p.coins = 20;
         p.cols = [
           { t: 'L', at: { r: route.id } }, { t: 'S', at: { c: D.CAPITAL } },
@@ -79,6 +79,8 @@
       if (!counted || !turnOver() || G.pl[0].houses.length >= 1) return false;
       return 'Skipped the build: the turn ended with no new house, so the Builder paid nothing and placed nothing.';
     },
+    step: function () { return G.pend && G.pend.h === 'arch-build' ? ['#map .city.glow .hit', 'Tap the lit city to build.'] : null; },
+    no: 'No house fits there.',
     par: 1,
     moves: function () { return counted; },
     hints: [
@@ -110,7 +112,7 @@
           pv = D.PROVS[i];
           if (pv !== big && !small && cities(pv.id).length >= 1) small = pv;
         }
-        p.hand = [cardId('pref'), cardId('arch'), cardId('merc'), cardId('sen'), cardId('cons'), cardId('colo'), cardId('dipl')];
+        p.hand = [cardId('pref'), cardId('arch'), cardId('merc'), cardId('sen'), cardId('cons'), cardId('colo'), cardId('dipl')].filter(function (x) { return x >= 0; });
         p.disc = [];
         p.goods = { brick: 0, food: 0, tool: 0, wine: 0, cloth: 0 };
         p.coins = 0;
@@ -132,6 +134,15 @@
       if (!counted || !turnOver() || VT.nGoods(G.pl[0]) >= 4) return false;
       return 'Ruled the one-house province: it gave 1 good plus the bonus, so the turn ended with ' + VT.nGoods(G.pl[0]) + ' goods, not 4.';
     },
+    step: function () {
+      if (!G.pend) return VTUI.UI.sel === 0 ? ['#acts .btn', 'Tap Play Governor.'] : ['#hand .cd[data-i="0"]', 'Tap the Governor.'];
+      if (G.pend.h !== 'pref') return null;
+      if (VTUI.UI.selProv) return ['#acts .btn', 'Tap Produce.'];
+      var best = null, most = 0;
+      VT.D.PROVS.forEach(function (q) { var n = VT.D.CITIES.filter(function (c) { return c.p === q.id && G.city[c.id] && G.city[c.id].h.indexOf(0) >= 0; }).length; if (n > most) { most = n; best = q.id; } });
+      return ['#map .prov[data-p="' + best + '"] .hit', 'Tap the region with your 3 houses.'];
+    },
+    no: 'Too few houses there.',
     par: 2,
     moves: function () { return counted; },
     hints: [

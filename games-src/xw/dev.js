@@ -20,6 +20,8 @@
     if (G.winner) throw new Error('game over');
     // the game's own suggestion comes first, so a script that always takes move 0 plays like a newcomer who follows the star (move 0 used to fly off the mat in round 1)
     var legal = function () {
+      // a scripted player taps "Tap to go on" like a person does: each look at the moves moves one waiting rival step on
+      try { if (BF.wave && BF.wave.wait) BF.skip(); else if (UI.hold && document.getElementById('bftap')) releaseHold(); } catch (e) { }
       var L = validMoves(sideToAct()), best = -1;
       try {
         if (G.phase === 'plan' && L.length) best = L.findIndex(function (m) { return m.ship === L[0].ship && m.m === suggestDial(ship(m.ship)); });

@@ -24,6 +24,8 @@ function touchesMe(e,me){if(me<0)return false;const m=e.m;if(!m)return e.s===me;
 const BIGK=['inf','steal','elim','kcsteal','rm','inv','tac','fav'];
 // Royal Audit halves every other bid: say what the numbers became
 function auditLine(s){const me=vs();return (s===me?'You play':sideName(s)+' plays')+' Royal Audit. '+G.pl.map((p,i)=>i===s||p.bid==null?'':(i===me?'Your ':sideName(i)+'\u2019s ')+cinfo(p.bid).strength+' counts as '+G.bstr[i]).filter(Boolean).join(', ')+'.'}
+// your revealed bid counts differently from the number printed on it (Royal Audit halves it, Ward Towers adds 3)
+function bidNote(){const me=vs();if(me<0||!G||!G.bidRev||!G.bstr)return null;const b=G.pl[me].bid;if(b==null||b<0)return null;const pr=cinfo(b).strength,v=G.bstr[me];return v==null||v<0||v===pr?null:{pr,v,why:v>pr?'Towers':'Audit'}}
 // cards turned up for a Clash: one caption with every side's card and its number
 function flipItem(l0){const L=G.log.filter(e=>e.i>l0&&/ reveals .*\(\d+\)/.test(e.t)&&!/reveals their hand/.test(e.t));if(!L.length||!G.clash)return null;const me=vs(),nums=e=>(e.t.match(/\((\d+)\)/g)||[]).map(x=>+x.slice(1,-1)),vals={};for(const e of L)vals[e.s]=nums(e);
   return {t:'news',at:L[0].i,s:null,lab:'Flip',flip:1,vals,text:(L.length<3?REG[G.clash.r].replace(/^The /,'')+': ':'')+L.sort((a,b)=>(b.s===me)-(a.s===me)).map(e=>(e.s===me?(L.length<3?'you ':'You '):sideName(e.s)+' ')+nums(e).join('+')).join(', ')+'.',k:'flip',big:false,keep:true,mine:true,m:{k:'flip',r:G.clash.r}}}
@@ -53,8 +55,11 @@ function showNews(first){const items=[first];if(first.big&&infK(first)){while(UI
   const c={kind:'news',items,big:first.big,lab:first.lab,id:(UI._nid=(UI._nid||0)+1)};UI.card=c;
   try{if(ANIM)for(const x of items){const m=x.m;if(m&&m.k==='inf'&&m.n){const r=seatPopRect(m.s);if(r)bfPopAt(r,(m.n>0?'+':'\u2212')+Math.abs(m.n),fcol(m.s),m.s)}}}catch(e){}
   const dur=newsDur(c);
-  clearTimeout(UI._nt);UI._nt=setTimeout(()=>{if(UI.card===c&&!(typeof tutHold==='function'&&tutHold(c))){UI.card=null;pump()}},dur)}
-// how long a news card stays: short for plain computer moves, longer when it changes Influence or your Clash (a tap always skips)
+  clearTimeout(UI._nt);if(!holdRival(c))UI._nt=setTimeout(()=>{if(UI.card===c&&!(typeof tutHold==='function'&&tutHold(c))){UI.card=null;pump()}},dur)}
+// owner rule: a rival's step (a news card whose actor is a computer) stays until the player taps; no timer. Bid, clash and flip cards keep their own pacing.
+function holdRival(c){try{if(!ANIM||UI.rush||!c||c.kind!=='news'||!c.items||!c.items.length)return false;const me=vs();if(me<0)return false;   // watch mode has no player to tap: its timer stays
+  if(c.items.some(x=>x.flip||x.k==='flip'))return false;const s=c.items[0].s;return s!=null&&s>=0&&s!==me}catch(e){return false}}
+// how long a news card stays (only used when it is not a rival's step): short for plain moves, longer when it changes Influence or your Clash (a tap always skips)
 function newsDur(c){const sp=Math.max(1,Math.min(UI.speed||1,4))*(UI.rush?3:1);if(c.big)return 1800/sp;const k=c.items.some(x=>x.keep);return Math.max(k?1300:1200,900+200*c.items.length)/sp}   // one readable step is about 1.2 s; a tap on 'Skip all' plays the rest at once
 function newsOk(){const c=UI.card;if(!c||c.kind!=='news')return;clearTimeout(UI._nt);UI.card=null;
   if(!c.big){UI.evq=UI.evq.filter(e=>!(e.t==='news'&&!e.big&&!e.keep))}   // a tap skips the rest of the narration (cards that touch you, Influence changes and moves in your Clash still come)

@@ -44,7 +44,7 @@ function lineText(){if(!G)return '';if(G.over){const hs=G.pl.filter(x=>x.human);
   if(G.q)return qLine(G.q);if(UI.pendDj||UI.pendItem)return 'Tap a glowing tile';
   if(G.phase==='bid'){const two=hp.markers>1;return two?'Pick 2 turns: earlier costs more':'Pick your turn: earlier costs more'}   // F2: says what bidding is for, in one plain line
   switch(G.step){
-  case 'move':if(G.move&&typeof f3Mine==='function'){const f=f3Line();if(f)return f}return !G.move?'Tap a glowing tile to lift people':G.move.hand.length===1?'Last one: land on its colour':'Tap a glowing tile to drop one';
+  case 'move':if(G.move&&typeof f3Mine==='function'){const f=f3Line();if(f)return f}return !G.move?(G.order.slice(0,G.turnIdx).some(k=>k.p===hp.i)?'Your second turn this round: lift a tile':scTop().length?'Ringed tiles pay most: tap one to lift':'Tap a glowing tile to lift people'):G.move.hand.length===1?'Last one: land on its colour':'Tap a glowing tile to drop one';
   case 'tribe':return {assassin:'Shadow: remove one person in reach',builder:hp.fk?'Tap Earn to take your coins':'Tap Collect to take your coins',merchant:'Tap Collect to fetch goods',vizier:'Tap Collect: Advisors join you',elder:'Tap Collect: Sages join you',artisan:'Tap Collect: Crafters join you'}[G.act.color]||'';
   case 'tile':{const t=G.board[G.act.tile];return {village:UI.pick.length>1?'Tap a glowing tile for the palace':'Tap Build here',oasis:UI.pick.length>1?'Tap a glowing tile for the palm':'Tap Plant here',sacred:'Tap a djinn to summon, or Skip',small:'Buy a good for 3',large:(UI.mkSel&&UI.mkSel.length===1?'One chosen. Pick one more good':'Pick two goods for 6'),exchange:'Buy a good for 4',workshop:'Commission an item, or Skip'}[t.k]||'Tap Skip to go on'}
   case 'sell':return 'Sell goods for coins, or End turn'}
@@ -69,7 +69,8 @@ function renderSeats(){const el=$('#seats');if(!el)return;const h=G.pl.map(seatH
 const PT_TRIBES=['vizier','elder','merchant','builder','assassin','artisan'];
 // one pawn per tribe, its count on a badge when there are 2 or more; people in the hand stand apart, raised
 function mgHtml(m,h){const n={};for(const c of m)n[c]=(n[c]||0)+1;
-  return PT_TRIBES.filter(c=>n[c]).map(c=>`<span class="mg${h?' hg':''}" data-n="${n[c]}" title="${n[c]} ${esc(n[c]>1?MPLUR[c]:MNAME[c])}"><i class="mp${h?' h':''}" data-c="${c}"></i>${n[c]>1?`<b>${n[c]}</b>`:''}</span>`).join('')}
+  return PT_TRIBES.filter(c=>n[c]).map(c=>{const each=m.length<=3,k=each?1:n[c];   // up to 3 people: every person is a pawn, no number to decode
+    return `<span class="mg${h?' hg':''}" data-n="${k}" title="${n[c]} ${esc(n[c]>1?MPLUR[c]:MNAME[c])}"><i class="mp${h?' h':''}" data-c="${c}"></i>${k>1?`<b>${k}</b>`:''}</span>`.repeat(each?n[c]:1)}).join('')}
 function mpHtml(c,h){return `<i class="mp${h?' h':''}" data-c="${c}"></i>`}
 function tileHtml(t){const d=TILEDEF[t.k],i=t.i;
   if(t.block)return `<div class="tile blk k-${t.k}" data-tile="${i}" aria-label="${esc(d.n)}"><i class="ti">${TICON[t.k]}</i><span class="tn">${TSHORT[t.k]}</span></div>`;
@@ -145,7 +146,7 @@ function renderMine(){const el=$('#mine');if(!el)return;const hp=me();let h='';
   if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}el.hidden=!h}
 function renderLine(){const el=$('#line');if(!el)return;const t=lineText();if(el.textContent!==t)el.textContent=t;const hp=me();el.classList.toggle('mine',!!hp&&!G.over)}
 function renderChrome(){const c=$('#pchip');if(c&&G){const s=sideToAct();const t=G.over?'Game over':`Round ${G.round}`+(online()?' · online':'');if(c.textContent!==t)c.textContent=t}
-  const sb=$('#speedbtn');if(sb)sb.innerHTML=ICON('fast')+'<span>'+({0.5:'slow',1:'normal',3:'fast'}[UI.speed]||'normal')+'</span>'}
+  const sb=$('#speedbtn');if(sb)sb.innerHTML=ICON('fast')+'<span>'+({0.5:'slow',0.9:'auto',1:'tap',3:'fast'}[UI.speed||1]||'tap')+'</span>'}
 function render(){if(!G){renderModal();return}if(typeof f3Mine==='function')f3Turn();
   const prev=UI.snap&&UI.snap.seed===G.seed?UI.snap:null;if(me())UI.hurry=false;
   computePick();renderSeats();renderGrid();renderMarket();renderMine();renderActs();renderLine();renderChrome();renderPopups();renderModal();
@@ -182,7 +183,7 @@ function mdotHtml(c){return `<i class="mp lg" data-c="${c}"></i>`}
 function killChip(k){return mdotHtml(k.c)+(k.c2?mdotHtml(k.c2):'')+`<small>${k.c2?'2 people':esc(MNAME[k.c]||'')}${k.fk?` · spend ${k.fk} Mystic${k.fk>1?'s':''} for reach`:''}</small>`}
 function onSeat(i){const p=me();if(UI.chz&&UI.chz.anchor.seat===i){UI.chz=null;return render()}if(p&&UI.pickSeat.includes(i)){const ks=validMoves(p.i).filter(m=>m.act==='tribe'&&m.kill&&m.kill.pl===i);if(ks.length===1)return go(ks[0]);if(ks.length)return pickChoose({seat:i},ks.map(m=>({html:killChip(m.kill),m})))}
   UI.chz=null;GX.show('plrd');renderPopups()}
-function onMarket(j){const p=me();const el=document.querySelector(`[data-mk="${j}"]`);const tm=p&&G.step==='tile'&&!G.q?validMoves(p.i).filter(m=>m.act==='tile'&&m.take):[];if(!tm.length){const r=G.market[j];return showTip(el,`<b>${RICON[r]} ${esc(RNAME[r])}</b>${r==='fakir'?'<br>Mystic: extra power':'<br>Different goods make sets'}`)}
+function onMarket(j){const p=me();const el=document.querySelector(`[data-mk="${j}"]`);const tm=p&&G.step==='tile'&&!G.q?validMoves(p.i).filter(m=>m.act==='tile'&&m.take):[];if(!tm.length){const r=G.market[j];return showTip(el,`<b>${RICON[r]} ${esc(RNAME[r])}</b><br>${r==='fakir'?'Adds a Mason or a step for Shadows, or stands in for a Sage. Scores nothing.':`Different goods sold together pay more: ${SETVP.slice(1,6).join(', ')} coins for 1 to 5 kinds.`}<br>Get it with Traders, or buy it at a Stall or Bazaar.`)}
   const one=tm.filter(m=>m.take.length===1&&m.take[0]===j);if(one.length)return go(one[0]);
   if(UI.mkSel.includes(j)){UI.mkSel=[];return render()}
   if(!UI.mkSel.length){if(tm.some(m=>m.take.includes(j))){UI.mkSel=[j];return render()}return}
@@ -213,9 +214,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-til
   if(d.lv!=null){const i=+d.lv;const L=['easy','normal','hard'];UI.setup.lv[i]=d.v||L[(L.indexOf(UI.setup.lv[i])+1)%3];render();return}
   if(d.ex&&b.type==='checkbox'){UI.setup.ex[d.ex]=b.checked;return}
   if(d.ui)return uiAct(d.ui);
-  switch(d.a){case 'snd':toggleSound();return;case 'mus':toggleMusic();return;case 'speed':UI.speed=UI.speed===1?3:UI.speed===3?.5:1;render();return;case 'pause':UI.pause=!UI.pause;render();schedule();return;case 'new':if(online()){UI.modal='lobby';render();return}openStart();return}});
+  switch(d.a){case 'snd':toggleSound();return;case 'mus':toggleMusic();return;case 'speed':UI.speed=UI.speed===3?.5:UI.speed===.5?1:UI.speed===.9?3:.9;render();schedule();return;case 'pause':UI.pause=!UI.pause;render();schedule();return;case 'new':if(online()){UI.modal='lobby';render();return}openStart();return}});
 // a tap anywhere that is not a button, while the computer plays, hurries it along
-document.addEventListener('pointerdown',e=>{if(G&&!G.over&&!me()&&!UI.modal&&e.target.closest&&e.target.closest('#bd')){if(UI.hurry!==2)UI.hurry=true;if(aiTimer){clearTimeout(aiTimer);aiTimer=null;setTimeout(schedule,0)}}},true);   // F3: the hurry starts now, not after the 1.5 s caption
+document.addEventListener('pointerdown',e=>{if(G&&!G.over&&!me()&&!UI.modal&&!calmWaiting()&&e.target.closest&&e.target.closest('#bd')){if(UI.hurry!==2)UI.hurry=true;if(aiTimer){clearTimeout(aiTimer);aiTimer=null;setTimeout(schedule,0)}}},true);   // F3: the hurry starts now, not after the 1.5 s caption
 document.addEventListener('pointerdown',e=>{const tp=document.getElementById('tip');if(tp&&!tp.hidden&&!(e.target.closest&&e.target.closest('#tip')))tp.hidden=true},true);
 document.addEventListener('pointerdown',e=>{if(UI.chz&&!(e.target.closest&&e.target.closest('#chz,[data-tile],[data-seat],[data-dj],[data-th],[data-help]'))){UI.chz=null;if(G)render()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(UI.pendDj||UI.pendItem||UI.chz)){UI.pendDj=UI.pendItem=UI.chz=null;render()}});
@@ -231,6 +232,6 @@ function beginGame(o){o=o||{};const s=UI.setup;UI.modal=null;UI.fx.length=0;UI.f
 function loadSaved(){try{const g=JSON.parse(localStorage.getItem(SAVE));if(!g||!g.v)throw 0;G=g;UI.modal=null;resetScene();refresh()}catch(e){openStart()}}
 // ---------- the computer: about 1.5 s per decision (one caption each), 0.4 s a drop; Skip or a tap on the table hurries it ----------
 const modalStops=()=>UI.modal&&UI.modal!=='lobby';
-let aiTimer=null;function schedule(){if(online()&&isClient())return;if(aiTimer||!G||G.over||UI.pause||modalStops()||tutHeld())return;const s=sideToAct();if(s<0||(P(s).human&&!(typeof jAutoNow==='function'&&jAutoNow())))return;
+let aiTimer=null;function schedule(){if(online()&&isClient())return;if(aiTimer||!G||G.over||UI.pause||modalStops()||tutHeld()||calmWaiting())return;const s=sideToAct();if(s<0||(P(s).human&&!(typeof jAutoNow==='function'&&jAutoNow())))return;
   const watch=G.pl.some(p=>p.human);const base=!watch?420:calmHold();   /* the caption of the last step stays up CALM_MS (calm.js); a tap shortens it, Skip jumps to your turn */const d=ANIM?Math.max(0,base/(UI.speed||1)*(UI.hurry===2?.05:UI.hurry?.25:1)):0;
-  aiTimer=setTimeout(()=>{aiTimer=null;if(!G||G.over||modalStops()||tutHeld()||(online()&&isClient()))return;const s2=sideToAct();if(s2<0||(P(s2).human&&!(typeof jAutoNow==='function'&&jAutoNow())))return;const m=aiMove(s2);if(!m){console.error('AI has no move in '+G.phase+'/'+G.step);return}go(m)},d)}
+  aiTimer=setTimeout(()=>{aiTimer=null;if(!G||G.over||modalStops()||tutHeld()||(online()&&isClient()))return;const s2=sideToAct();if(s2<0||(P(s2).human&&!(typeof jAutoNow==='function'&&jAutoNow())))return;const m=aiMove(s2);if(!m){console.error('AI has no move in '+G.phase+'/'+G.step);return}if(calmStop(m))return;go(m)},d)}

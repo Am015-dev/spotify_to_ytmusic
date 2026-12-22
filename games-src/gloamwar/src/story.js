@@ -362,8 +362,10 @@
     tx.appendChild(h); tx.appendChild(p); d.appendChild(pic); d.appendChild(tx); document.body.appendChild(d); box = d;
     var a = anchor(it.at), w = d.offsetWidth; d.style.left = Math.max(16 + w / 2, Math.min(innerWidth - 16 - w / 2, a[0])) + 'px'; d.style.top = Math.max(d.offsetHeight + 8, a[1] - 10) + 'px';
     if (d.animate) d.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 240, easing: 'ease-out' });
-    setTimeout(function () { if (box === d) { d.remove(); box = null; } next(); }, it.ms);
+    (function off1() { setTimeout(function () { if (box !== d) return; if (window.DIR && DIR.busy()) return off1(); drop(); next(); }, it.ms); })();   // while a move lies on the table the words stay until your tap (GWLIVE)
   }
+  function drop() { if (box) { box.remove(); box = null; } }
+  window.GWLIVE = { tap: function () { if (!box) return false; drop(); next(); return !!box; } };   // a tap closes the words on the table; true = the next ones are up
   function next() { var it = Q.shift(); if (!it) return; if (off()) { Q = []; return; } show(it); }
   function push(it) { if (off()) return; it.ms = it.fall ? 2400 : 2000; Q.push(it); var now = Date.now(); until = Math.max(until, now) + it.ms; TB.hold(until - now); if (!box) next(); }
   function snap(G) { var c = {}, p = {}; for (var k in G.C) c[k] = G.C[k]; NAT_ORDER.forEach(function (n) { p[n] = G.pol[n].s; }); return { g: G, c: c, p: p }; }
