@@ -395,7 +395,7 @@ function renderActs(v) {
   if (UI.hold) M.p = UI.hold;
   pr.textContent = M.p || '';
   const tr = $('#table'); if (tr) tr.classList.toggle('myturn', M.cls === 'mine');
-  const geo = UI.geo, inTrick = G.phase === 'play' && geo, R = inTrick ? geo.pockets.r : null;
+  const geo = UI.geo, inTrick = (G.phase === 'play' || G.phase === 'over') && geo, R = inTrick ? geo.pockets.r : null;
   ac.classList.toggle('pocket', !!R); Object.assign(ac.style, R ? { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px', bottom: 'auto', right: 'auto' } : { left: '', top: '', width: '', height: '', bottom: '', right: '' });
   ac.classList.toggle('many', M.acts.length > 5); ac.innerHTML = '';
   M.acts.forEach(a => { const b = h('button.btn' + (a.cls ? '.' + a.cls : '') + (a.dis ? '.dis' : ''), { type: 'button', 'data-a': a.a, disabled: a.dis ? true : null }, a.label); for (const k of ['c', 'i', 'n', 'f', 'on', 'dir']) if (a[k] !== undefined) b.dataset[k] = a[k]; ac.append(b); });

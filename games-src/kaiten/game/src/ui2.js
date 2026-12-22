@@ -4,6 +4,7 @@ function focusSeat() { const v = viewSeat(); if (v >= 0) UI.focus = v; return UI
 function render() {
   document.documentElement.classList.toggle('kkend', !!(G && UI.started && G.phase === 'over'));   // game over: the trays show their own (dimmed) dish art, never empty outlines
   if (!G || !UI.started) return;
+  { const b = $('#bulbbtn'); if (b) b.hidden = fgOn(); } fgTurn();   // the first game gives its help by itself, in the line
   renderBar(); renderTable(); renderBelt(); renderDock();
   try { renderDrawers(); } catch (e) { }
   try { netRenderHook(); } catch (e) { }
@@ -15,7 +16,7 @@ function renderBar() {
   const s = $('#barstat'); if (!s) return;
   // fz.scoring: the engine has already scored this round and dealt the next, but the last reveal is still on screen
   const re = UI.fz && (UI.fz.roundEnd || UI.fz.scoring), rd = re ? (G.phase === 'over' ? (G.len || D.rounds) : G.round - 1) : G.round, RN = G.len || D.rounds;
-  const tut = UI.mode === 'tutorial', rnd = n => tut ? 'Practice round' : isPh() ? 'Round ' + n + '/' + RN : 'Round ' + n + ' of ' + RN;   // the practice game is one round, named as such
+  const rnd = n => fgOn() && FG.stage < 4 ? 'Stage ' + FG.stage + ' of 4' : isPh() ? 'Round ' + n + '/' + RN : 'Round ' + n + ' of ' + RN;
   s.textContent = G.phase === 'over' && !re ? 'Game over' : re ? rnd(rd) + (UI.fz.roundEnd ? ' · scoring' : ' · last turn') : rnd(G.round) + ' · Turn ' + G.turn + (isPh() ? '/' : ' of ') + G.hand;
   barTwoLines();
 }
@@ -36,6 +37,7 @@ function layoutNums(np, hasMe, tblH) {
   const o = hasMe ? np - 1 : np, meW = hasMe ? 1.35 : 0;
   let cols = 2;
   if (w < 560 && !land) cols = 1;
+  else if (!ph && w >= 900 && (o === 2 || o === 4 || o === 3 && w >= 1400)) cols = o === 3 ? 3 : 2;   // a wide table: the rivals sit side by side across from you
   else for (const c of [1, 2, 3]) { if (c > Math.max(1, o)) break; const rows = Math.ceil(o / c) + meW; if ((tblH - 6 * (Math.ceil(o / c) + (hasMe ? 1 : 0))) / rows >= 86) { cols = c; break; } if (c === 3) cols = 2; }
   if (o <= 1) cols = 1;
   return { w, h: hgt, cols, orows: Math.ceil(o / cols), ph, land };
@@ -64,7 +66,7 @@ function renderTable() {
     const ctrW = cw - shw - sl - 25;
     // plates on the counter: one row, or two rows of bigger plates when the seat is tall enough (nothing clipped, labels readable)
     // (a layout that fits wins over bigger plates that overflow past the edge)
-    const ng = groupsOf(s, tab, info).list.length + (pcs[s] || !isPh() ? 1 : 0), cap = isMe ? 84 : 68, cnt = !!(UI.fz && UI.fz.roundEnd), slotW = p => Math.max(p + 18, 58);   // a group is never narrower than its tag ("2nd +3")
+    const ng = groupsOf(s, tab, info).list.length + (shelfOn(pcs[s]) ? 1 : 0), cap = isMe ? 84 : 68, cnt = !!(UI.fz && UI.fz.roundEnd), slotW = p => Math.max(p + 18, 58);   // a group is never narrower than its tag ("2nd +3")
     let tight = false;
     const sw = p => tight ? (cnt ? Math.max(p + 6, 40) : Math.max(p + 9, 43)) : slotW(p), gp = () => tight ? (cnt ? 6 : 9) : 18;
     const fit = (rows, hgt) => { const k = Math.ceil(ng / rows); let p = Math.max(24, Math.min(hgt, cap)); if (k * sw(p) > ctrW) p = Math.max(24, (ctrW / k) - gp()); return { p, ok: sw(p) * k <= ctrW + 4 && hgt >= 24 }; };
@@ -74,6 +76,11 @@ function renderTable() {
     const wrap = !cnt && !(ft.ok && ft.p >= f2.p) && f2.ok && (!f1.ok || f2.p > f1.p + 4);
     let pd = Math.max(24, Math.round(wrap ? f2.p : f1.p)), wrapF = wrap;
     if (!wrap && !f1.ok && ng >= 4) { tight = true; const g1 = fit(1, h1), g2 = ng > 2 ? fit(2, (rowH - 12) / 2 - 30) : { p: 0, ok: false }; if (g2.ok && (!g1.ok || g2.p > g1.p + 4)) { wrapF = true; pd = Math.max(24, Math.round(g2.p)); } else { wrapF = false; pd = Math.max(24, Math.round(g1.p)); } }
+    if (!L.ph) {   // laptop: every dish lies on its own in the tray, as big as the row allows
+      const U = groupsOf(s, tab, info).list.reduce((a, g) => a + 1 + .68 * (layersOf(g) - 1), shelfOn(pcs[s]) ? 1 : 0), top = isMe ? 150 : 130;
+      const p1 = Math.min(top, h1, (ctrW - 20 * ng) / U), p2 = ng > 2 ? Math.min(top, (rowH - 24) / 2 - 32, 1.7 * (ctrW - 12 * ng) / U) : 0;
+      wrapF = p2 > p1 + 4; tight = false; pd = Math.max(34, Math.floor(ng ? Math.max(p1, p2) : Math.min(top, h1)));
+    }
     const dm = { av, shw, sl, pd, cmp, wrap: wrapF, tight };
     const sg = seatSig(s, tab, info, pcs, isMe, dm) + '|' + sigAll;
     const old = oldSeats[s];
@@ -86,16 +93,19 @@ function renderTable() {
   UI.land = null; markCur();
   if (!tbl.__ap) { tbl.__ap = 1; try { KIT.applyTable($('#bd'), 'day'); } catch (e) { } }
 }
+const shelfOn = n => !!n || !isPh() && !(fgOn() && FG.stage < 4);   // no custard spot before the first game reaches custard
+const spreadOf = g => g.dishes && g.dishes.length ? g.dishes : !isPh() && g.n > 1 && !g.on ? new Array(Math.min(g.n, 5)).fill(g.type) : null;
+const layersOf = g => { const d = spreadOf(g); return d ? d.length : Math.min(g.n, 3); };
 function seatSig(s, tab, info, pcs, isMe, dm) {
   const p = G.players[s], fz = UI.fz && UI.fz.slots, sl = fz ? JSON.stringify(fz[s]) : (G.phase === 'pick' ? (p.picked ? 'p' : 'w') : 'x');
   const lnd = UI.land ? [...UI.land].filter(x => x.startsWith(s + '|')).join(',') : '';
-  return [s, isMe ? 1 : 0, totalOf(s, info), info.rs.map(r => r.icons).join('/'), tab[s].map(e => e.id + ':' + e.w).join(','), pcs.join('/'), sl, lnd, dm.av, dm.shw, dm.sl, dm.pd, dm.cmp ? 1 : 0, dm.wrap ? 1 : 0, dm.tight ? 1 : 0, newsSig(s), G.phase === 'over' && (G.winners || []).indexOf(s) >= 0 && (UI.overShown || (UI.fz && UI.fz.crown)) ? 'W' : '', p.name, p.ai || '', G.phase === 'pick' && !p.picked && !UI.fz ? 'c' : '', s === viewSeat() ? 'v' + (twinReady() ? 't' + (UI.twin ? 1 : 0) : '') : '', G.phase].join('|');
+  return [s, isMe ? 1 : 0, UI.chg ? [...UI.chg].filter(x => x.startsWith(s + '|')).join(',') : '', totalOf(s, info), info.rs.map(r => r.icons).join('/'), tab[s].map(e => e.id + ':' + e.w).join(','), pcs.join('/'), sl, lnd, dm.av, dm.shw, dm.sl, dm.pd, dm.cmp ? 1 : 0, dm.wrap ? 1 : 0, dm.tight ? 1 : 0, newsSig(s), G.phase === 'over' && (G.winners || []).indexOf(s) >= 0 && (UI.overShown || (UI.fz && UI.fz.crown)) ? 'W' : '', p.name, p.ai || '', G.phase === 'pick' && !p.picked && !UI.fz ? 'c' : '', s === viewSeat() ? 'v' + (twinReady() ? 't' + (UI.twin ? 1 : 0) : '') : '', G.phase].join('|');
 }
 function seatEl(s, tab, info, pcs, isMe, dm) {
   const p = G.players[s], col = pcol(s), picking = G.phase === 'pick' && !p.picked && !UI.fz;
   const gs = groupsOf(s, tab, info), total = totalOf(s, info);
   const el = h('section.seat' + (isMe ? '.me' : '') + (picking ? '.choose' : '') + (dm.wrap ? '.wrap' : '') + (dm.tight ? '.tight' : '') + (dm.sl ? '' : '.cnt') + (dm.cmp ? '.low' : ''), { 'data-seat': s, 'aria-label': p.name + (p.ai ? ', computer' : '') + ', ' + total + ' points' });
-  el.style.setProperty('--pd', dm.pd + 'px'); el.style.setProperty('--shw', dm.shw + 'px'); el.style.setProperty('--av', dm.av + 'px'); el.style.setProperty('--sl', dm.sl + 'px'); el.style.setProperty('--ctr', counterURL(s)); { const c = pcol(s).name, t = { Mina: ['red', 1], Taro: ['teal', 1], Odile: ['gold', 0], Kofi: ['purple', 0], Pip: ['green', 0] }[c]; if (t) { el.style.setProperty('--nt', 'url(media/ui-nametag-' + t[0] + '.webp)'); el.style.setProperty('--nti', t[1] ? '#fff' : '#3a1a10'); el.style.setProperty('--nto', t[1] ? 'linear-gradient(rgba(30,10,0,.28),rgba(30,10,0,.28))' : 'none'); } }
+  el.style.setProperty('--pd', dm.pd + 'px'); el.style.setProperty('--shw', dm.shw + 'px'); el.style.setProperty('--av', dm.av + 'px'); el.style.setProperty('--sl', dm.sl + 'px'); el.style.setProperty('--ctr', counterURL(s)); { const c = pcol(s).name, t = { Mina: ['red', 1], Taro: ['teal', 1], Odile: ['gold', 0], Kofi: ['purple', 1], Pip: ['green', 0] }[c]; if (t) { el.style.setProperty('--nt', 'url(media/ui-nametag-' + t[0] + '.webp)'); el.style.setProperty('--nti', t[1] ? '#fff' : '#3a1a10'); el.style.setProperty('--nto', t[1] ? 'linear-gradient(rgba(30,10,0,.45),rgba(30,10,0,.45))' : 'none'); } }
   const crowned = G.phase === 'over' && (G.winners || []).indexOf(s) >= 0 && (UI.overShown || (UI.fz && UI.fz.crown));
   const av = h('div.av' + (picking ? '.act' : '') + (crowned ? '.win' : '')); av.appendChild(avN(s, 96));
   av.appendChild(h('span.sc', String(total)));
@@ -106,17 +116,16 @@ function seatEl(s, tab, info, pcs, isMe, dm) {
   const land = UI.land || new Set();
   const gl = gs.list.slice(); if (isMe && twinReady()) gl.sort((x, y) => (y.k === 'chop') - (x.k === 'chop'));   // the glowing Twin Sticks come first, never scrolled out of the tray
   for (const g of gl) ctr.appendChild(grpEl(g, dm.pd, land.has(s + '|' + g.k)));
-  if (pcs[s] || !isPh()) ctr.appendChild(shelfEl(s, pcs[s], dm.pd, land.has(s + '|pud')));   // phones: the custard spot appears with the first cup (the dock lists custard)
+  if (shelfOn(pcs[s])) ctr.appendChild(shelfEl(s, pcs[s], dm.pd, land.has(s + '|pud')));   // phones: the custard spot appears with the first cup (the dock lists custard)
   if (!gs.list.length && !pcs[s] && !(s === viewSeat() && (G.players[s].picked || UI.busy))) ctr.insertBefore(h('span.none', G.phase === 'pick' ? 'Nothing served yet' : ''), ctr.firstChild);   // your tray drops the label once your dish is on its way
   el.appendChild(ctr);
   if (dm.sl) el.appendChild(slotEl(s, dm.sl, dm.cmp));
   return el;
 }
 function grpEl(g, pd, landing) {
-  const dishes = g.dishes && g.dishes.length ? g.dishes : null;
-  const layers = dishes ? dishes.length : Math.min(g.n, 3);
+  const dishes = spreadOf(g), layers = layersOf(g);
   const sticks = g.k === 'chop' && twinReady() && g.seat === viewSeat();
-  const b = h('button.grp.' + g.cls + (g.pulse ? '.waitf' : '') + (landing ? '.land' : '') + (sticks ? '.usable' + (UI.twin ? '.on' : '') : ''), { type: 'button', 'data-a': sticks ? 'twin' : 'grp', 'data-seat': g.seat, 'data-k': g.k, 'data-type': g.type, 'data-on': g.on || null, 'data-n': g.n, 'data-pts': g.pts, 'data-dishes': dishes ? dishes.join(',') : null, 'aria-label': g.tip, title: g.tip });
+  const b = h('button.grp.' + g.cls + (g.pulse ? '.waitf' : '') + (landing ? '.land' : '') + (UI.chg && UI.chg.has(g.seat + '|' + g.k) ? '.chg' : '') + (sticks ? '.usable' + (UI.twin ? '.on' : '') : ''), { type: 'button', 'data-a': sticks ? 'twin' : 'grp', 'data-seat': g.seat, 'data-k': g.k, 'data-type': g.type, 'data-on': g.on || null, 'data-n': g.n, 'data-pts': g.pts, 'data-dishes': dishes ? dishes.join(',') : null, 'aria-label': g.tip, title: g.tip });
   const pl = h('div.pl'), off = (pd < 46 ? .42 : .68) * pd; pl.style.width = (pd + (dishes ? off : 6) * (layers - 1)) + 'px';
   for (let i = 0; i < layers; i++) { const p = plateN(dishes ? dishes[i] : g.type, pd, dishes ? null : g.on); if (dishes) p.style.left = (i * off) + 'px'; pl.appendChild(p); }
   b.appendChild(pl);
@@ -127,7 +136,7 @@ function grpEl(g, pd, landing) {
 const twinReady = () => { const v = viewSeat(); return v >= 0 && canPick() && KK._.hasChop(G.players[v]) && G.players[v].hand.length >= 2; };
 function shelfEl(s, n, pd, landing) {
   const tip = n + ' Custard Cup' + (n === 1 ? '' : 's') + ' kept for the end of the game (most scores 6, fewest loses 6; no penalty with 2 players).';
-  const b = h('button.grp.shelf' + (landing ? '.land' : ''), { type: 'button', 'data-a': 'grp', 'data-seat': s, 'data-k': 'pud', 'data-type': 'pudding', 'data-n': n, 'data-pts': 0, 'aria-label': tip, title: tip });
+  const b = h('button.grp.shelf' + (landing ? '.land' : '') + (UI.chg && UI.chg.has(s + '|pud') ? '.chg' : ''), { type: 'button', 'data-a': 'grp', 'data-seat': s, 'data-k': 'pud', 'data-type': 'pudding', 'data-n': n, 'data-pts': 0, 'aria-label': tip, title: tip });
   const pl = h('div.pl'); pl.appendChild(plateN('pudding', pd)); if (!n) pl.style.opacity = '.45';
   const st = pudStand(s); b.appendChild(pl); b.appendChild(h('span.bg', String(n))); b.appendChild(h('span.hn' + (st.indexOf('−') > 0 ? '.neg' : st.indexOf('+') > 0 ? '.pos' : ''), st));
   return b;
@@ -172,16 +181,16 @@ function renderBelt() {
   const hand = v >= 0 ? dispHand() : (G.phase === 'over' ? [] : new Array(UI.fz && UI.fz.backN != null ? UI.fz.backN : G.players[f].hand.length).fill(-1));
   const hidden = v < 0;
   const full = Math.max(1, G.hand || 1), m = ph ? full : Math.max(hand.length, 1), avail = beltWidth() - 20;
-  const land = ph && boardSize().w >= boardSize().h; const hwMax = ph ? (land ? 74 : 84) : Math.max(84, Math.min(118, Math.floor((boardSize().h * .3 - 34) / 1.4))); let hw = Math.max(ph ? (land || innerHeight < 700 ? 54 : 60) : 62, Math.min(hwMax, Math.floor((avail - (m - 1) * 6) / m)));
+  const land = ph && boardSize().w >= boardSize().h; const hwMax = ph ? (land ? 74 : 84) : Math.max(84, Math.min(150, Math.floor((boardSize().h * .3 - 34) / 1.4))); let hw = Math.max(ph ? (land || innerHeight < 700 ? 54 : 60) : 62, Math.min(hwMax, Math.floor((avail - (m - 1) * 6) / m)));
   // a tall phone: two rows of plates instead of a belt that scrolls sideways and hides plates off the edge
   const one = Math.floor((avail - (m - 1) * 6) / m), two = ph && !land && one < 72 && boardSize().h >= 440 && m > 4 && G.phase !== 'over';   // sized for a full hand all round: the belt and the dishes never jump between turns
   if (two) { const k = Math.ceil(m / 2); hw = Math.max(54, Math.min(boardSize().h < 500 ? 62 : 80, Math.floor((avail - (k - 1) * 6) / k))); }
   else if (ph && hand.length && land) { const fitN = Math.floor((avail - (hand.length - 1) * 6) / hand.length); if (fitN < hw) hw = Math.max(44, fitN); }   // shrink a little rather than hide plates past the edge
   // the belt never takes more than about half the board: the counters stay readable on short phones
-  if (ph && !land) { const H2 = boardSize().h * .5, cap = Math.floor(two ? (H2 - 92) / 2.8 : (H2 - 84) / 1.4); if (cap < hw) hw = Math.max(44, cap); }
+  if (ph && !land) { const H2 = boardSize().h * .5, cap = Math.floor(two ? (H2 - 100) / 2.8 : (H2 - 90) / 1.4); if (cap < hw) hw = Math.max(44, cap); }
   // the zone keeps the height of a full hand all round, so the trays never jump; the last few dishes simply get bigger
-  const n = hand.length, rows2 = two && n > 4, zoneH = Math.round(two ? hw * 2.8 + 64 : hw * 1.4 + 32);
-  if (two && n && !rows2) hw = Math.max(hw, Math.min(112, Math.floor((avail - (n - 1) * 8) / n), Math.floor((zoneH - 50) / 1.4)));
+  const n = hand.length, rows2 = two && n > 4, zoneH = Math.round(two ? hw * 2.8 + 78 : hw * 1.4 + 42);
+  if (two && n && !rows2) hw = Math.max(hw, Math.min(112, Math.floor((avail - (n - 1) * 8) / n), Math.floor((zoneH - 60) / 1.4)));
   // two even rows (4+4, 4+3, 3+2), centred
   { const k = rows2 ? Math.ceil(n / 2) : 0, pad = k ? Math.max(6, Math.floor((avail + 20 - k * hw - (k - 1) * 6) / 2) - 2) + 'px' : ''; belt.style.paddingLeft = belt.style.paddingRight = pad; }
   belt.classList.toggle('two', !!rows2); belt.classList.toggle('few', !!(two && !rows2)); belt.style.minHeight = G.phase === 'over' && !UI.fz ? '' : zoneH + 'px';
@@ -195,13 +204,13 @@ function renderBelt() {
     if (id < 0) { const key = 'b' + k, sg = 'b' + hw; const o = oldC.get(key); if (o && o.dataset.sg === sg && !enter) { frag.push(o); return; } const b = h('div.hc.back', { 'data-up': '0', 'aria-hidden': 'true' }); b.style.setProperty('--k', k); b.appendChild(backN(hw)); if (enter) b.classList.add('ent-' + enter); b.dataset.rk = key; b.dataset.sg = sg; frag.push(b); return; }
     const idx = hp && !UI.fz ? hp.hand.indexOf(id) : -1;
     const ty = tkey(id), selPos = UI.sel.indexOf(idx);
-    const g = UI.prefs.hint && can ? gainOf(v, [id]) : null;
-    const key = 'c' + id, sg = [id, idx, selPos, rec.indexOf(id) >= 0 ? 1 : 0, can ? 1 : 0, g, UI.twin ? 1 : 0, hw, UI.prefs.tap2 ? 1 : 0].join('|');
+    const g = UI.prefs.hint && can ? gainOf(v, [id]) : null, tg = g != null ? handTag(v, ty, g) : null;
+    const key = 'c' + id, sg = [id, idx, selPos, rec.indexOf(id) >= 0 ? 1 : 0, can ? 1 : 0, tg && tg.join('/'), UI.twin ? 1 : 0, hw, UI.prefs.tap2 ? 1 : 0].join('|');
     const o = oldC.get(key); if (o && o.dataset.sg === sg && !enter) { frag.push(o); return; }
     const b = h('button.hc' + (selPos >= 0 ? '.sel' : '') + (rec.indexOf(id) >= 0 ? '.rec' : '') + (can ? '' : '.locked'), { type: 'button', 'data-a': 'hcard', 'data-i': idx, 'data-id': id, 'data-owner': v, 'data-up': '1', 'aria-pressed': selPos >= 0 ? 'true' : 'false', 'aria-label': TY[ty].name + '. ' + TY[ty].ruleText + (can ? (UI.prefs.grab1 === false ? '. Tap to lift it' + (selPos >= 0 ? (UI.prefs.tap2 ? ', tap again to serve' : ', then press Serve') : '') : '. Tap to grab it') : '') });
     b.style.setProperty('--k', k);
     b.appendChild(cardNode(ty, hw)); b.appendChild(h('span.hl', ICONS[ty] ? String(ICONS[ty]) : TY[ty].l[0], h('br'), ICONS[ty] ? (ICONS[ty] === 1 ? 'Roll' : 'Rolls') : TY[ty].l[1])); if (ICONS[ty]) b.appendChild(h('span.rc', { title: 'Counts as ' + ICONS[ty] + ' in the roll race' }, String(ICONS[ty])));
-    if (g != null) b.appendChild(ty === 'pudding' ? h('span.gn.z', { title: 'Custard scores at the end of the game' }, 'at end') : h('span.gn' + (g > 0 ? '' : '.z'), g > 0 ? '+' + g : zeroTag(v, ty)));
+    if (tg) b.appendChild(h('span.gn' + (g > 0 ? '' : '.z'), h('b', tg[0]), h('small', tg[1])));
     if (UI.twin && selPos >= 0) b.appendChild(h('span.pn', String(selPos + 1)));
     if (enter) b.classList.add('ent-' + enter);
     b.dataset.rk = key; b.dataset.sg = sg;
@@ -217,22 +226,26 @@ function renderBelt() {
 }
 // would one more custard put this diner alone in front (worth +6 at the end of the game)?
 function pudLead(v) { const pc = pudCounts(); return pc.every((n, i) => i === v || n < pc[v] + 1) && !pc.every((n, i) => i === v || n < pc[v]); }
-// a dish that scores nothing yet shows what it is building towards instead of a bare 0
-function zeroTag(v, ty) {
-  const c = KK.tableCounts(tables()[v]);
-  const step = (n, of) => (n % of || of) + ' of ' + of;   // how far this dish takes the set
-  if (ty === 'tempura') return step(c.tempura + 1, 2);
-  if (ty === 'sashimi') return step(c.sashimi + 1, 3);
-  if (ty === 'wasabi') return 'next ×3';
-  if (ty === 'chop') return 'take 2';
-  return '+0';
+// the tag on a dish in the hand: [what it scores now, what it could become]
+function handTag(v, ty, g) {
+  const tab = tables(), c = KK.tableCounts(tab[v]), now = (g > 0 ? '+' : '') + g, P = KK.dumplingPts;
+  if (ty === 'tempura') return [now, c.tempura % 2 ? 'a pair' : 'pair: 5'];
+  if (ty === 'sashimi') { const n = c.sashimi % 3 + 1; return [now, n === 3 ? 'set of 3' : n === 2 ? '1 more: 10' : '3 make 10']; }
+  if (ty === 'dumpling') return [now, c.dumpling >= 4 ? 'the top' : 'next +' + (P(c.dumpling + 2) - P(c.dumpling + 1))];
+  if (ICONS[ty]) {   // the race: how far this puts me ahead of (or behind) the best rival
+    const d = c.icons + ICONS[ty] - Math.max(...tab.map((t, s) => s === v ? 0 : KK.tableCounts(t).icons));
+    return [now, d > 0 ? d + ' ahead' : d ? -d + ' behind' : 'level'];
+  }
+  if (NIG[ty]) return [now, c.wasabiUnused ? 'tripled' : 'at once'];
+  if (ty === 'wasabi') return ['0', 'next \u00d73'];
+  if (ty === 'chop') return ['0', '2 later'];
+  return ['0', 'at end'];
 }
 // ---------- the dock ----------
 function promptText() {
   // banner|text: "Your turn|Tap the dish you want." (wording: story.js). The board shows the rest.
   if (!G) return '';
   if (UI.fz && UI.fz.msg) return UI.fz.msg;   // the step captions of the reveal and the hand pass (ui8)
-  if (tutOn()) return '';   // the tutorial bubbles speak
   if (G.phase === 'over' && (!UI.fz || UI.fz.crown)) return winLine();
   const v = viewSeat();
   if (UI.fz && UI.fz.say) return UI.fz.slots ? sayT('cover') : UI.fz.roundEnd ? sayT('roundEnd') : sayT('pass');
@@ -245,7 +258,7 @@ function promptText() {
     const nm = hotSeat() ? pname(v) + ': ' : '';
     if (UI.twin) return nm ? nm + (UI.sel.length ? 'Now tap a second dish' : 'Twin Sticks: tap two dishes') : sayT(UI.sel.length ? 'twin2' : 'twin');
     if (UI.sel.length && UI.prefs.grab1 === false) return nm ? nm + (UI.prefs.tap2 ? 'Tap it again to serve' : 'Press Serve to grab it') : sayT('tap2');
-    return nm ? nm + 'Tap a dish to grab it' : sayT('mine');
+    return nm ? nm + 'Tap a dish to grab it' : fgOn() && canPick() ? '|' + FG.line : sayT('mine');
   }
   return '';
 }
@@ -253,15 +266,15 @@ function promptText() {
 function decoratePrompt() {
   const pr = $('#prompt'); if (!pr) return; const t = pr.textContent, i = t.indexOf('|');
   const mine = canPick() && viewSeat() >= 0 && !UI.busy && !(UI.fz && UI.fz.msg);
-  document.documentElement.classList.toggle('kkmy', !!(G && UI.started && mine && !tutOn()));
+  document.documentElement.classList.toggle('kkmy', !!(G && UI.started && mine));
   if (i < 0) { pr.classList.remove('kk2'); return; }
   const b = t.slice(0, i), x = t.slice(i + 1), sig = b + '|' + x;
-  pr.className = (mine ? 'mine ' : '') + 'kk2' + (/^You/.test(b) ? ' kyou' : ' krival');
+  pr.className = (mine ? 'mine ' : '') + (b ? '' : 'nob ') + 'kk2' + (/^You/.test(b) ? ' kyou' : ' krival');
   if (pr.dataset.sig !== sig || !pr.querySelector('.kb')) { pr.dataset.sig = sig; pr.replaceChildren(h('b.kb', b), h('span.kt', x)); if (b !== (decoratePrompt.last || '') && ANIM) { pr.classList.remove('kpop'); void pr.offsetWidth; pr.classList.add('kpop'); } decoratePrompt.last = b; }
 }
 function placePrompt() {
   const p = $('#prompt'); if (!p) return;
-  const tgt = document.documentElement.classList.contains('ph-p') ? $('#labmid') : $('#promptDock');
+  const tgt = document.documentElement.classList.contains('ph-l') ? $('#promptDock') : $('#labmid');   // right above the hand; only the landscape phone has it in its rail
   if (tgt && p.parentNode !== tgt) tgt.appendChild(p);
 }
 function renderDock() {
@@ -295,11 +308,13 @@ function renderRecent() {
   r.appendChild(h('div.rh', 'Last moves')); for (const e of L) r.appendChild(h('div.ri', e.t));
 }
 // PC dock: the player aid that lies next to the board in a box game (phones: the Rules button)
-const AID = [['tempura', 'two make 5'], ['sashimi', 'three make 10'], ['dumpling', '1, 3, 6, 10, 15'], ['roll2', 'most 6, second 3'], ['squid', '1, 2 or 3 each', 'Nigiri'], ['wasabi', 'next nigiri ×3'], ['pudding', 'end: most +6, fewest −6']];
+const AID = [['squid', '1, 2 or 3 each', 'Nigiri', 1], ['tempura', 'two make 5', '', 1], ['sashimi', 'three make 10', '', 2], ['dumpling', '1, 3, 6, 10, 15', '', 2], ['roll2', 'most 6, second 3', '', 3], ['wasabi', 'next nigiri ×3', '', 3], ['chop', 'later: take two', '', 4], ['pudding', 'end: most +6, fewest −6', '', 4]];   // last = the first-game stage that brings it
 function renderCheat() {
-  const c = $('#cheat'); if (!c) return; const on = !isPh() && innerHeight >= 700; if (c.dataset.on === String(on)) return; c.dataset.on = on; c.replaceChildren(); if (!on) return;
+  const c = $('#cheat'); if (!c) return; const on = !isPh() && innerHeight >= 700, st = fgOn() ? FG.stage : 4, sg = on + '|' + st; if (c.dataset.on === sg) return; c.dataset.on = sg; c.replaceChildren(); if (!on) return;
   c.appendChild(h('h3', 'What dishes score'));
-  for (const [k, t, n] of AID) c.appendChild(h('div.aid', plateN(k, 34), h('b', n || TY[k].name), h('span', t)));
+  const d = innerHeight >= 900 ? 64 : 40;
+  for (const [k, t, n, s] of AID) if (s <= st) c.appendChild(h('div.aid', plateN(k, d), h('b', n || TY[k].name), h('span', t)));
+  if (st < 4) c.appendChild(h('p.aidn', 'More dishes come later.'));
 }
 function renderSel() {
   // no text panel: what a dish scores is on the dish itself (+N badge); press and hold a dish for two words more

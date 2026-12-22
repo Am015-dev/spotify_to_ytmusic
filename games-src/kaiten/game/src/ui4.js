@@ -96,7 +96,7 @@ async function runTally(sc, last, tok) {
     say(nm + '|' + (s === viewSeat() ? 'You score ' : nm + ' scores ') + F.tally[s] + ' this round.'); await hold(1300); if (!ok()) return;
     const b = seatBox(s); if (b) for (const e of b.querySelectorAll('.tl,.tl0')) e.classList.remove('tl', 'tl0');
   }
-  if (last) {
+  if (last && G.final.pudding.some(n => n)) {
     // dessert: the most custard cups score, the fewest lose
     const fin = G.final; markCur(null); say('Dessert|Now the custard cups count.'); await hold(1300);
     for (let k = 0; k < np; k++) {
@@ -129,13 +129,15 @@ function showRound(sc, ge) {
   (async () => {
     let done = false; try { done = await runTally(sc, last, tok); } catch (e) { console.error(e); done = true; }
     if (!done || tok !== UI.seq || !UI.rsOpen) return;
-    UI.rsInfo.done = true; F.msg = null; try { if (!last) coachWalk(sc); } catch (e) { }
+    UI.rsInfo.done = true; F.msg = null; 
     if (last) {
+      if (fgOn() && FG.stage < 4) { fgWindow(); return; }
       F.crown = true; markWinners();
       if (campOn()) { renderDock(); await tw(1500); if (tok === UI.seq && UI.rsOpen) afterRound(ge); }
       else showFinal();
       return;
     }
+    if (fgOn() && FG.stage < 4) { fgWindow(); return; }
     say('Round ' + sc.round + ' scored|' + (F.lead || 'Ready for the next round?'));
     rsBar([{ label: 'Next round', a: 'rsnext', cls: 'go' }]);
     try { document.querySelector('#rs [data-a=rsnext]').focus({ preventScroll: true }); } catch (e) { }
@@ -166,7 +168,7 @@ function showFinal() {
   const bs = NET.on ? netOverButtons() : [{ label: 'Play again', a: 'again', cls: 'go' }, { label: 'Menu', a: 'menu', cls: 'alt' }];
   rs.replaceChildren(h('div.rsbox.bar', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Result' }, bs.map(b => h('button.btn' + (b.cls ? '.' + b.cls : ''), { type: 'button', 'data-a': b.a === 'cont' ? 'rsclose' : b.a }, b.label))));
   try {
-    if (UI.mode !== 'tutorial' && !UI.camp) {
+    if (!UI.camp) {
       const box = rs.querySelector('.rsbox');
       const ws2 = G.winners || [], v2 = viewSeat(), win = ws2.indexOf(v2) >= 0, tie = ws2.length > 1, rv = pname(ws2.find(s => s !== v2) != null ? ws2.find(s => s !== v2) : (v2 === 0 ? 1 : 0));
       const line = tie ? KK.STORY.quickResult.tie : (win ? KK.STORY.quickResult.win : KK.STORY.quickResult.lose).replace(/%R/g, rv);
@@ -178,7 +180,7 @@ function showFinal() {
   const humanWin = NET.on ? iWin : ws.some(s => G.players[s] && !G.players[s].ai);
   if (humanWin) { snd('win', { duck: true }); celebrate($('#rs')); } else snd('round', { duck: true });
   if (humans().length || NET.on) lsSet('kk_done', '1');
-  if (humanWin && UI.mode !== 'tutorial' && !UI.camp) lsSet('kk_won', '1');
+  if (humanWin && !UI.camp) lsSet('kk_won', '1');
   if (UI.mode !== 'net') lsSet('kk_save', '');
 }
 function celebrate(box) {
