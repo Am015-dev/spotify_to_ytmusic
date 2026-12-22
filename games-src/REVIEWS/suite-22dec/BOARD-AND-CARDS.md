@@ -48,9 +48,9 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | emberclimb | boards | 3 acts, 4 boards | all, with the token mix | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
 | tidewake | leviathan tiles | 10 | the form (4 steps + 1 turn each) | the arrows of all 10 | searched again, only the form is described | no | small, needs a real box |
 | tidewake | current tiles | 56 | 35 different ones (every possible one) | which 21 are doubled | proven by arithmetic; doubles not found | no | small, needs a real box |
-| wildmark | land tiles | 85 | land kinds: 25 single, 6 per pair | animals on the tiles, all 85 | DATA: at most 52 of 85 agree, by chance | yes, complete | small |
-| wildmark | starters | 5 | 0 | 5 | DATA | yes, complete | small |
-| wildmark | scoring cards | 20 (A to D) | 5 (A) | 0 known; 15 "?" | A from MEM; B to D not checked | yes | small check |
+| wildmark | land tiles | 85 | 85 | 0 (2 peak + marsh tiles from one source only) | DATA, two transcriptions; fixed 22 Dec | yes, complete | none |
+| wildmark | starters | 5 | 5 | 0 | rule book pictures; fixed 22 Dec | yes, complete | none |
+| wildmark | scoring cards | 20 (A to D) | 20 | 0 | photos of the printed cards and rule book; salmon D fixed 22 Dec | yes | none |
 | redline-rally | garage cards | 48 kinds | 48 | 0 | DATA, all 48, first printing (done 22 Dec, evening) | yes | none |
 | redline-rally | season events | 10 | 10, with set-up numbers | 0 | DATA, all 10 | yes | none |
 | redline-rally | circuits | 4 | length, laps, limits, corner lines, rival lines of all 4 | drawings | DATA, all 4 | yes | none |
@@ -112,7 +112,7 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | About | Games |
 |---|---|
 | 0 to 10 % | ochre-horizon cards, wickdeep content, perch-and-plume birds, vinegrave cards and places |
-| all but one group | eternal-decks (deck contents), wildmark (animals on tiles), wildhaven (map layouts), tidewake (monster arrows) |
+| all but one group | eternal-decks (deck contents), wildhaven (map layouts), tidewake (monster arrows) |
 | 95 % and more | emberclimb (since 22 Dec), all others, as far as checked |
 
 ## 6. Order of work
