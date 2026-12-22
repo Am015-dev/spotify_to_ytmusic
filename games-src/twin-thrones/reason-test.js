@@ -5,9 +5,9 @@ function words(t) { return t.split(/\s+/).filter(function (w) { return /[a-z0-9]
 for (var s = 1; s <= 150; s++) {
   var G = F.newGame(s), a = s * 7919, guard = 0, age = 1, said = [], last = null, rnd = function () { a = (a * 48271) % 2147483647; return a / 2147483647; };
   while (!G.over && guard++ < 300) {
-    if (G.age !== age) { age = G.age; F.open(G, age); said = []; last = null; }
+    if (G.age !== age) { age = G.age; said = []; last = null; }
     if (E.sideToAct(G) !== 0) { E.apply(G, F.rival(G, age, function () { return E.rnd(G); })); continue; }
-    var M = F.moves(G, age), open = E.available(G).map(function (x) { return D.BYID[x.id]; });
+    var M = E.validMoves(G), open = E.available(G).map(function (x) { return D.BYID[x.id]; });
     if (!G.pend.length) {
       F.reasons(G, age).forEach(function (r) {
         kinds[r.k] = (kinds[r.k] || 0) + 1; if (words(r.text) > 12) fail('over 12 words: ' + r.text);
