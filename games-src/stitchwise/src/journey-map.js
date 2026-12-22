@@ -1,104 +1,17 @@
-// journey-map.js: the journey map and the quilt of thirty blocks, sewn from cloth (cloth.js). Browser: window.JYMAP. ES5, IIFE, no outlines on the map.
+// journey-map.js: the journey map, sewn from cloth (cloth.js); the quilt and its blocks: STORY.quilt, STORY.block. Browser: window.JYMAP. ES5, IIFE, no outlines on the map.
 (function () {
   'use strict';
   var K = CLOTH, C = K.C;
   var FONT = 'system-ui, sans-serif';
-  var CALICO = [{ c: '#f7eedb', m: 'cotton' }, { c: '#e9dcc0', m: 'cotton' }, { c: '#d6c19a', m: 'cotton' }];
-
-  // five regions, four cloths each: {c colour, m material, p print, c2 print colour, c3 second print colour}
-  var PAL = [
-    [{ c: '#a3b48a', m: 'cotton', p: 'dots', c2: '#f1d68c' }, { c: '#f1d68c', m: 'linen' }, { c: '#7f9143', m: 'flannel', p: 'plaid', c2: '#f1d68c', c3: '#a3b48a' }, { c: '#b9c27e', m: 'cotton', p: 'leaves', c2: '#6c7f38' }],
-    [{ c: '#b9473c', m: 'cotton', p: 'gingham', c2: '#f7eedb' }, { c: '#f7eedb', m: 'linen' }, { c: '#b9473c', m: 'linen', p: 'ticking', c2: '#f7eedb' }, { c: '#e9dcc0', m: 'cotton', p: 'dots', c2: '#b9473c' }],
-    [{ c: '#4f739f', m: 'denim' }, { c: '#cf9a30', m: 'corduroy' }, { c: '#4f739f', m: 'cotton', p: 'pin', c2: '#f7eedb' }, { c: '#cf9a30', m: 'cotton', p: 'stars', c2: '#4f739f' }],
-    [{ c: '#7b4869', m: 'cotton', p: 'bigdots', c2: '#efc0b2' }, { c: '#efc0b2', m: 'linen' }, { c: '#7b4869', m: 'knit' }, { c: '#efc0b2', m: 'cotton', p: 'argyle', c2: '#7b4869' }],
-    [{ c: '#23706b', m: 'canvas' }, { c: '#e5a83e', m: 'felt' }, { c: '#23706b', m: 'cotton', p: 'clam', c2: '#e5a83e' }, { c: '#e5a83e', m: 'linen', p: 'diag', c2: '#23706b' }]
-  ];
-  var MAIN = ['#7f9143', '#b9473c', '#4f739f', '#7b4869', '#23706b'];
-
-  // thirty blocks, 4 rows of 4 cells. a b c = full square of cloth a, b, c.
-  // 0-B = half-square triangle: value v gives fill cloth floor(v/4) (0 a, 1 b, 2 c), turn v%4; the other half is the ground (b for fill a, a otherwise).
-  var CODE = [
-    ['aaaa', 'abba', 'abba', 'aaaa'], ['0123', '4567', '89AB', '0123'], ['abca', 'bcab', 'cabc', 'abca'], ['0000', '1111', '2222', '3333'],
-    ['0a0a', 'a0a0', '0a0a', 'a0a0'], ['0101', '1010', '0101', '1010'], ['2332', '3223', '2332', '3223'], ['ccca', 'cbcb', 'ccca', 'bcbc'],
-    ['aaab', 'aaab', 'bbbb', 'bbbb'], ['4567', '4567', '0123', '0123'], ['0c4c', 'c0c4', '4c0c', 'c4c0'], ['bbbb', 'b00b', 'b00b', 'bbbb'],
-    ['aaaa', 'aAAa', 'aAAa', 'aaaa'], ['cbca', 'bcbc', 'cbca', 'bcbc'], ['0000', '0ccc', '0ccc', '0000'], ['8989', '9898', '8989', '9898'],
-    ['1357', '2468', '0AB9', '1357'], ['aabb', 'aabb', 'bbaa', 'bbaa'], ['cccc', 'c00c', 'c00c', 'cccc'], ['0a1b', 'a2b3', '1c0a', 'b3a2'],
-    ['abcb', 'bcba', 'cbab', 'babc'], ['0000', '4444', '8888', '0000'], ['ac0c', 'ca0c', '0c9a', 'c00a'], ['1111', '1aa1', '1aa1', '1111'],
-    ['4a5a', 'a4a5', '5a4a', 'a5a4'], ['bbbb', 'bbaa', 'aabb', 'bbbb'], ['0303', '3030', '0303', '3030'], ['cccc', 'cbbc', 'cbbc', 'cccc'],
-    ['3BA8', 'B38A', 'A8B3', '8A3B'], ['9ab4', '0123', '4567', 'A89B']
-  ];
+  var MAIN = ['#7f9143', '#7b4869', '#4f739f', '#c9653f', '#b9473c'];
 
   function rect(x, y, w, h, rev) { // clockwise, or anticlockwise when rev (a hole in a ring)
     return rev ? 'M' + x + ' ' + y + 'V' + (y + h) + 'H' + (x + w) + 'V' + y + 'Z' : 'M' + x + ' ' + y + 'H' + (x + w) + 'V' + (y + h) + 'H' + x + 'Z';
-  }
-  function tri(cx, cy, q, e, t) { // half of the cell, corners t, t+1, t+2 (TL, TR, BR, BL), shrunk by the seam e
-    var P = [[cx, cy], [cx + q, cy], [cx + q, cy + q], [cx, cy + q]], f = (q - 2 * e) / q, m = q / 2, s = '';
-    for (var j = 0; j < 3; j++) { var p = P[(t + j) % 4]; s += (j ? 'L' : 'M') + (cx + m + (p[0] - cx - m) * f).toFixed(2) + ' ' + (cy + m + (p[1] - cy - m) * f).toFixed(2); }
-    return s + 'Z';
   }
   function star(x, y, R) {
     var s = '';
     for (var i = 0; i < 10; i++) { var r = i % 2 ? R * .45 : R, a = -Math.PI / 2 + i * Math.PI / 5; s += (i ? 'L' : 'M') + (x + Math.cos(a) * r).toFixed(2) + ' ' + (y + Math.sin(a) * r).toFixed(2); }
     return s + 'Z';
-  }
-  function cloths(r, i) { var p = PAL[r], n = p.length, off = i % n; return [p[off], p[(off + 1) % n], p[(off + 2) % n]]; }
-  function lumOf(c) { var n = parseInt(c.slice(1), 16); return (n >> 16 & 255) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11; }
-  function outline(g, x, y, S, i) { // not walked: plain oat cloth, a chalk line with dashed corners, the number in cocoa
-    var L = S * .16, T = g.getTransform(), k = Math.hypot(T.a, T.b) || 1;
-    K.piece(g, rect(x, y, S, S), { c: C.oat, m: 'cotton', h: 1, e: 0, u: Math.max(20, S) * k / 4 });
-    g.save();
-    g.globalAlpha = .5; g.strokeStyle = C.cream; g.lineWidth = Math.max(1, S * .03); g.lineCap = 'round';
-    g.strokeRect(x + 1, y + 1, S - 2, S - 2);
-    g.setLineDash([Math.max(2, S * .08), Math.max(2, S * .06)]);
-    [[x, y, 1, 1], [x + S, y, -1, 1], [x, y + S, 1, -1], [x + S, y + S, -1, -1]].forEach(function (c) {
-      g.beginPath(); g.moveTo(c[0] + c[2] * L, c[1]); g.lineTo(c[0], c[1]); g.lineTo(c[0], c[1] + c[3] * L); g.stroke();
-    });
-    g.setLineDash([]);
-    g.restore();
-    if (S >= 28) {
-      g.save(); g.fillStyle = '#6b4a36'; g.font = 'bold ' + Math.round(S * .36) + 'px ' + FONT;
-      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), x + S / 2, y + S / 2 + 1); g.restore();
-    }
-  }
-  // one block: state {won, walked, stars}; (x, y) top left, size S in css px; g already scaled to css px
-  function block(g, i, x, y, size, state) {
-    state = state || {};
-    var S = size, won = !!state.won, walked = !!state.walked || won;
-    if (!walked) { outline(g, x, y, S, i); return; }
-    var r = Math.floor(i / 6), rows = CODE[i], q = S / 4, e = Math.max(.5, S * .012), T = g.getTransform();
-    var k = Math.hypot(T.a, T.b) || 1, cl = won ? cloths(r, i) : CALICO, groups = [[], [], []];
-    for (var row = 0; row < 4; row++) for (var col = 0; col < 4; col++) {
-      var ch = rows[row].charAt(col), cx = x + col * q, cy = y + row * q;
-      if (/[abc]/.test(ch)) groups['abc'.indexOf(ch)].push(rect(cx + e, cy + e, q - 2 * e, q - 2 * e));
-      else { var v = parseInt(ch, 16), t = v % 4, gi = v >> 2, gr = [1, 0, 0][gi]; groups[gi].push(tri(cx, cy, q, e, t)); groups[gr].push(tri(cx, cy, q, e, (t + 2) % 4)); }
-    }
-    var light = cl.slice().sort(function (a, b) { return lumOf(b.c) - lumOf(a.c); })[0];
-    K.piece(g, rect(x, y, S, S), { c: light.c, m: light.m, h: 0, e: 0, u: Math.max(20, S) * k / 4 }); // one lightest square under the cells: gaps close
-    for (var j = 0; j < 3; j++) {
-      if (!groups[j].length) continue;
-      var o = { c: cl[j].c, m: cl[j].m, h: 1.6, u: Math.max(20, S) * k / 4 };
-      if (cl[j].p) { o.p = cl[j].p; o.c2 = cl[j].c2; o.c3 = cl[j].c3; }
-      K.piece(g, groups[j], o);
-    }
-    K.thread(g, rect(x + 2, y + 2, S - 4, S - 4), '#fbf3e0', Math.max(.8, S * .035), 4, 3);
-    if (won && state.stars === 7) K.piece(g, star(x + S / 2, y + S / 2, S * .17), { c: C.saffron, m: 'felt', h: 2.2 });
-  }
-  // the whole quilt: 6 blocks wide, 5 high, block 1 at the bottom left; st = journey-core progress
-  function quilt(canvas, st, w) {
-    var bd = Math.max(5, Math.round(w * .02)), S = (w - 2 * bd - 25) / 6, H = 5 * S + 20 + 2 * bd;
-    var dpr = Math.min(2, window.devicePixelRatio || 1), g;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(H * dpr);
-    canvas.style.width = w + 'px'; canvas.style.height = H + 'px';
-    g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = C.oat; g.fillRect(0, 0, w, H);
-    K.piece(g, [rect(0, 0, w, H), rect(bd, bd, w - 2 * bd, H - 2 * bd, true)], { c: C.madder, m: 'cotton', h: 1.5, u: 60 * dpr });
-    K.thread(g, rect(bd / 2, bd / 2, w - bd, H - bd), '#fbeed2', 1.1, 4, 3);
-    var done = st && st.done ? st.done : {};
-    for (var r = 0; r < 5; r++) for (var c = 0; c < 6; c++) {
-      var i = r * 6 + c, e = done[i];
-      block(g, i, bd + c * (S + 5), bd + (4 - r) * (S + 5), S, e ? { won: e.w >= 0, walked: true, stars: e.s } : null);
-    }
-    return { width: w, height: H };
   }
 
   // ---------- the map: stops in world units (phone 400 x 1730, laptop 1600 x 895), ground sewn from cloth
@@ -157,20 +70,20 @@
   // phone fields from the top down (upper drawn first); laptop fields as listed
   // each field: top border y (wavy hem), bottom = next field's border; upper fields first
   var FIELDS_P = [
-    { x0: 0, x1: 400, top: 120, bot: 560, c: '#7fae98', m: 'felt', amp: 18, seed: 1 },
-    { x0: 0, x1: 400, top: 520, bot: 870, c: '#e6c3b2', m: 'cotton', amp: 18, seed: 2 },
-    { x0: 0, x1: 400, top: 830, bot: 1155, c: '#8d9c58', m: 'corduroy', amp: 18, seed: 3 },
-    { x0: 0, x1: 400, top: 1115, bot: 1440, c: '#ead9a8', m: 'linen', p: 'gingham', c2: '#f7eedb', amp: 18, seed: 4 },
+    { x0: 0, x1: 400, top: 120, bot: 560, c: '#e6bfae', m: 'cotton', amp: 18, seed: 1 },
+    { x0: 0, x1: 400, top: 520, bot: 870, c: '#5f7f66', m: 'felt', amp: 18, seed: 2 },
+    { x0: 0, x1: 400, top: 830, bot: 1155, c: '#ead9a8', m: 'linen', amp: 18, seed: 3 },
+    { x0: 0, x1: 400, top: 1115, bot: 1440, c: '#c9b8cf', m: 'tweed', amp: 18, seed: 4 },
     { x0: 0, x1: 400, top: 1400, bot: 1730, c: '#a3b48a', m: 'cotton', amp: 18, seed: 5 }
   ];
   // laptop hills, drawn in this order: each one a closed path (its hem is the top edge)
   var HILLS_L = [
-    { b: [1230,40,380,570], d: 'M1240 110C1360 50 1480 80 1620 60V600H1240Z', c: '#b586a2', m: 'tweed' }, // moor
-    { b: [-20,40,930,580], d: 'M-20 90C150 40 320 70 480 60C640 50 760 80 860 130C930 240 900 420 840 560C600 620 300 600 -20 590Z', c: '#7fae98', m: 'felt' }, // palace
-    { b: [770,45,615,610], d: 'M800 120C900 60 1040 70 1160 60C1290 50 1360 130 1370 260C1380 400 1370 520 1300 620C1100 640 900 640 780 600C850 440 870 260 800 120Z', c: '#e6c3b2', m: 'cotton' }, // grand fair
-    { b: [940,430,670,475], d: 'M1000 640C1080 540 1200 590 1290 520C1400 440 1500 500 1620 450V915H960C960 820 950 720 1000 640Z', c: '#8d9c58', m: 'corduroy' }, // long road
-    { b: [430,535,640,370], d: 'M470 640C560 560 700 590 820 560C940 530 1030 590 1050 680C1070 780 1010 850 1040 915H490C520 820 430 740 470 640Z', c: '#ead9a8', m: 'linen', p: 'gingham', c2: '#f7eedb' }, // parish fair
-    { b: [-20,500,600,405], d: 'M-20 540C120 480 260 530 380 540C480 550 540 620 530 720C520 800 560 860 540 915H-20Z', c: '#a3b48a', m: 'cotton' } // village
+    { b: [1230,40,380,570], d: 'M1240 110C1360 50 1480 80 1620 60V600H1240Z', c: '#7fa3c0', m: 'denim' }, // the sea
+    { b: [-20,40,930,580], d: 'M-20 90C150 40 320 70 480 60C640 50 760 80 860 130C930 240 900 420 840 560C600 620 300 600 -20 590Z', c: '#e6bfae', m: 'cotton' }, // grand fair
+    { b: [770,45,615,610], d: 'M800 120C900 60 1040 70 1160 60C1290 50 1360 130 1370 260C1380 400 1370 520 1300 620C1100 640 900 640 780 600C850 440 870 260 800 120Z', c: '#5f7f66', m: 'felt' }, // moth wood
+    { b: [940,430,670,475], d: 'M1000 640C1080 540 1200 590 1290 520C1400 440 1500 500 1620 450V915H960C960 820 950 720 1000 640Z', c: '#ead9a8', m: 'linen' }, // harbour
+    { b: [430,535,640,370], d: 'M470 640C560 560 700 590 820 560C940 530 1030 590 1050 680C1070 780 1010 850 1040 915H490C520 820 430 740 470 640Z', c: '#c9b8cf', m: 'tweed' }, // wool hills
+    { b: [-20,500,600,405], d: 'M-20 540C120 480 260 530 380 540C480 550 540 620 530 720C520 800 560 860 540 915H-20Z', c: '#a3b48a', m: 'cotton' } // the green
   ];
   function reachedOf(st) { var d = st && st.done || {}, n = 0; while (n < 30 && d[n]) n++; return Math.min(5, 1 + Math.floor(n / 6)); } // regions the way has come to
   function canvasOf(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
@@ -195,18 +108,15 @@
       crop(g, 0, f.top - 26, 400, f.bot - f.top + 32, function (q) { K.piece(q, fieldD(f), o); });
       K.thread(g, polyD(waveP(f.x0, f.x1, f.top, f.amp, f.seed)), '#fbf3e0', 1.3, 6, 4);
     });
-    if (!wide) {
-      crop(g, 290, 885, 110, 165, function (q) { K.piece(q, fieldD({ x0: 300, x1: 400, top: 900, bot: 1040, amp: 6, seed: 7 }), { c: '#b586a2', m: 'tweed', h: 1.5 }); });
-      crop(g, 120, 255, 160, 90, function (q) { K.piece(q, ell(200, 300, 70, 36), { c: '#c9a5bd', m: 'cotton', h: 1.2 }); });
-    } else {
-      crop(g, 400, 300, 320, 120, function (q) { K.piece(q, ell(560, 360, 150, 50), { c: '#c9a5bd', m: 'cotton', h: 1.2 }); });
-    }
-    // the street of the grand fair, under its stops
-    K.piece(g, polyD(catmull(stopsPts(wide, 18, 23), 10)), { w: 24, c: '#a9b3bd', m: 'felt', h: 1.5 });
-    // the river in the long road region
+    if (wide) { // the forecourt, the open water before the harbour
+      crop(g, 400, 300, 320, 120, function (q) { K.piece(q, ell(560, 360, 150, 50), { c: '#cf8f8a', m: 'cotton', h: 1.2 }); });
+      crop(g, 950, 800, 660, 110, function (q) { K.piece(q, 'M940 868C1060 838 1190 858 1300 836C1420 812 1500 838 1620 806V915H940Z', { c: '#7fa3c0', m: 'denim', h: 1.5 }); });
+      K.thread(g, 'M990 880Q1080 860 1170 878T1350 866T1590 846M1170 900Q1260 884 1350 896T1560 880M1260 150Q1300 138 1330 150M1390 380Q1450 366 1500 380T1600 372M1392 410Q1440 398 1490 410', '#f7eedb', 1.6, 7, 5);
+    } else crop(g, 120, 255, 160, 90, function (q) { K.piece(q, ell(200, 300, 70, 36), { c: '#cf8f8a', m: 'cotton', h: 1.2 }); });
+    // the river to the sea; on the phone it is the harbour itself
     var R = wide ? bezierPts([1080, 560, 1110, 640, 1060, 700, 1110, 760, 1150, 810, 1120, 860, 1150, 915], 10) : catmull(pairsOf([-10, 1062, 120, 1046, 260, 1024, 410, 998]), 8);
-    K.piece(g, polyD(R), { w: 46, c: '#6f93b5', m: 'denim', h: 1.5 });
-    K.thread(g, polyD(ripple(R, 9)), '#f7eedb', 1.6, 6, 5);
+    K.piece(g, polyD(R), { w: wide ? 46 : 84, c: '#7fa3c0', m: 'denim', h: 1.5 });
+    K.thread(g, polyD(ripple(R, wide ? 9 : 24)), '#f7eedb', 1.6, 6, 5);
     return c;
   }
   // a cloth piece costs as much as its canvas is large: draw it on a canvas of its own size and lay that down
@@ -307,5 +217,6 @@
   }
   function rivalOf(i) { var J = window.JOURNEY, s = J && J.stops && J.stops[i]; return s && s.rival || 'tilly'; }
 
-  window.JYMAP = { PAL: PAL, MAIN: MAIN, CODE: CODE, FONT: FONT, block: block, quilt: quilt, size: size, spots: spots, draw: draw };
+  Object.keys(K.DOLL).forEach(function (k) { if (!K.DOLL[k][0]) K.DOLL[k][0] = '#e6dcc4'; }); // the story's dolls stand on a stage, on the map they need a ground
+  window.JYMAP = { MAIN: MAIN, size: size, spots: spots, draw: draw };
 })();

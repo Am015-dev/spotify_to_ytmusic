@@ -39,6 +39,31 @@ let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m);
       await pg.waitForTimeout(120);
       if (done) break;
     }
+    if ([8, 11, 13, 25].includes(n)) {
+      const marks = await pg.evaluate(() => {
+        const q = document.querySelector('#quilt');
+        const cls = q ? q.querySelectorAll('.qc') : [];
+        const pat = G.rule && G.rule.pat ? swMap(G.rule.pat.cells) : [];
+        const off = G.rule && G.rule.off ? swMap(G.rule.off) : [];
+        const wet = G.rule && G.rule.rain ? swMap(G.rule.rain.cells) : [];
+        const minus = [], pats = [], wets = [];
+        for (const seat of [0, 1]) {
+          const qEl = seat === 0 ? q : document.querySelector('.oppq[data-seat="' + seat + '"]');
+          if (!qEl) continue;   // this quilt is not on the table in this layout
+          const cs = qEl.querySelectorAll('.qc');
+          const patOpen = !G.rx || G.rx.pat[seat] == null, rainOpen = !G.rx || !G.rx.rain[seat];
+          for (let i = 0; i < 81; i++) {
+            if (G.board[seat][i] === -2 || off.includes(i)) minus.push(cs[i] && cs[i].classList.contains('off'));
+            if (patOpen && pat.includes(i) && (G.board[seat][i] === -1 || G.board[seat][i] === 99)) pats.push(cs[i] && cs[i].classList.contains('pat'));
+            if (rainOpen && wet.includes(i) && G.board[seat][i] === -1) wets.push(cs[i] && cs[i].classList.contains('wet'));
+          }
+        }
+        return { minus, pats, wets };
+      });
+      ok(marks.minus.every(Boolean), 'stop ' + n + ' cut squares have class off');
+      ok(marks.pats.every(Boolean), 'stop ' + n + ' pattern squares have class pat');
+      ok(marks.wets.every(Boolean), 'stop ' + n + ' rain squares have class wet');
+    }
     const check = await pg.evaluate(() => swCheck(G));
     ok(!check, 'stop ' + n + ' invariant ' + check);
     ok(errs.length === 0, 'stop ' + n + ' errors ' + JSON.stringify(errs.slice(0, 3)));

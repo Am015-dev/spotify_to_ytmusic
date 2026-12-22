@@ -1,4 +1,4 @@
-// journey-map-shot.js <outdir> [name]: renders the quilt of thirty blocks in chromium and saves quilt-new.jpg, quilt-12.jpg and quilt-all.jpg (900 px wide).
+// journey-map-shot.js <outdir> [name]: draws the journey map in chromium at both sizes and saves it; MAPS=0,18 picks the numbers of stops walked.
 // name, when given, is put in front of each file name. Fails on any page error.
 var path = require('path'), fs = require('fs');
 
@@ -10,19 +10,6 @@ function loadPlaywright() {
   }
 }
 
-function states(kind) {
-  var done = {};
-  if (kind === 'new') return done;
-  if (kind === '12') { // 12 stops walked, three of them lost, some with all stars
-    for (var i = 0; i < 12; i++) {
-      if (i === 2 || i === 5 || i === 8) done[i] = { s: 0, n: 1, l: 1, w: -1 };
-      else done[i] = { s: i % 3 === 0 ? 7 : (i % 2 ? 3 : 1), n: 1, l: 0, w: i % 4 === 0 ? 2 : 1 };
-    }
-    return done;
-  }
-  for (var j = 0; j < 30; j++) done[j] = { s: j % 2 ? 3 : 7, n: 1, l: 0, w: j % 3 === 0 ? 2 : 1 }; // all won
-  return done;
-}
 
 (async function () {
   var chromium = loadPlaywright().chromium;
@@ -37,9 +24,8 @@ function states(kind) {
     pg.on('console', function (m) { if (m.type() === 'error') errors.push(m.text()); });
     await pg.setContent('<!doctype html><html><body style="margin:0;background:#f7eedb"><div id="q"></div></body></html>');
     for (var f of ['data.js', 'engine.js', 'cloth.js']) await pg.addScriptTag({ path: path.join(SRC, f) });
-    await pg.addScriptTag({ content: 'window.JOURNEY = ' + journey + ';' });
-    for (var f2 of ['journey-core.js', 'journey-scene.js', 'journey-map.js']) await pg.addScriptTag({ path: path.join(SRC, f2) });
-    var shots = [['new', 'quilt-new.jpg'], ['12', 'quilt-12.jpg'], ['all', 'quilt-all.jpg']];
+    await pg.addScriptTag({ content: 'window.JOURNEY = ' + journey + ';window.JSTORY = ' + fs.readFileSync(path.join(__dirname, 'journey-story.json'), 'utf8') + ';' });
+    for (var f2 of ['journey-core.js', 'journey-story.js', 'journey-scene.js', 'journey-map.js']) await pg.addScriptTag({ path: path.join(SRC, f2) });
     for (var n of (process.env.MAPS || '0,7,18,30').split(',').map(Number)) {
       for (var wide of [false, true]) {
         var done = {};
@@ -50,14 +36,6 @@ function states(kind) {
         }, { wide: wide, done: done, w: wide ? 1980 : 402 });
         await pg.locator('#mc').screenshot({ path: path.join(outdir, prefix + (wide ? 'map-pc-' : 'map-phone-') + n + '.jpg'), type: 'jpeg', quality: 90 });
       }
-    }
-    for (var s of shots) {
-      var st = { done: states(s[0]) };
-      await pg.evaluate(function (args) {
-        var box = document.getElementById('q'), c = document.createElement('canvas');
-        c.id = 'qc'; box.innerHTML = ''; box.appendChild(c); JYMAP.quilt(c, args.st, args.w);
-      }, { st: st, w: 900 });
-      await pg.locator('#qc').screenshot({ path: path.join(outdir, prefix + s[1]), type: 'jpeg', quality: 90 });
     }
   } finally { await browser.close(); }
   if (errors.length) { console.error('page errors:\n' + errors.join('\n')); process.exit(1); }
