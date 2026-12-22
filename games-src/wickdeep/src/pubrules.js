@@ -76,7 +76,7 @@
   R.chest = function (G, f, no) {
     var c = D.CHEST[no] || {}; G.pr.chests.push(no);
     if (c.xp) f.sxp += c.xp; if (c.gold) { G.trGold = G.trGold || {}; G.trGold[f.id] = (G.trGold[f.id] || 0) + c.gold; } if (c.item) (G.trItems = G.trItems || []).push({ id: f.id, item: c.item }); if (c.check) f.check = (f.check || 0) + c.check;
-    T.ev(G, { e: 'treasure', id: f.id, k: f.pos, t: c, no: no }); if (c.loot) T.lootAround(G, f, c.loot); if (c.cond) T.addCond(G, f, c.cond); if (c.dmg) T.damage(G, f, c.dmg, null);
+    T.ev(G, { e: 'treasure', id: f.id, k: f.pos, t: c, no: no }); if (c.coins) { f.coins += c.coins; T.ev(G, { e: 'coin', id: f.id, n: c.coins, k: f.pos }); } if (c.cond) T.addCond(G, f, c.cond); if (c.dmg) T.damage(G, f, c.dmg, null);
   };
   D.OB_NAME.crate = 'Crate'; D.OB_USE.crate = 'Look inside'; D.OB_TIP.crate = 'Stand beside it to look inside. Not every crate is a crate.';
   var usable = W.usable; W.usable = function (G, k) { var o = (G.hex[k] || {}).ob; return o && o.t === 'crate' ? E.seen(G, k) : usable(G, k); };

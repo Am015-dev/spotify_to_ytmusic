@@ -107,7 +107,14 @@ const PAGES=[
    ['heading','Walled kiln'],['line','The tiles you leave stay on it. It is empty only when all are taken.'],
    ['heading','Sharing kiln'],['line','You send the tiles you leave to the kiln on its left or right. You may split them, but one colour stays together.'],
    ['heading','Doubling chips'],['line','There is one chip for each colour. Once a game, when a tile goes to your wall, you may take the chip of its colour. That tile scores double.'],
-   ['note','A chip never doubles end bonuses or the floor.']]},
+       ['note','A chip never doubles end bonuses or the floor.']]},
+   {id:'glass',title:'Glass boards',blocks:[
+    ['line','Choose a side under <b>Glass boards</b> in Quick game, More options. Everyone plays the same side.'],
+    ['line','The wall is free: a tile may go to any empty space in its row. No colour twice in a row or column.'],
+    ['line','Five spaces are printed. Only their own colour may go there.'],
+    ['table',[['Floor space','1','2','3','4','5','6','7'],['Points','−1','0','−1','−2','−1','−2','−3']]],
+    ['heading','Doubling side'],['line','A tile on a printed space scores double. Bonuses stay +2, +7 and +10.'],
+    ['heading','Bonus side'],['line','Nothing doubles. A full row pays +3, a column +10, a whole colour +12.']]},
   {id:'ours',title:'Journey, orders and surprise',blocks:[
   ['line','These are our own additions.'],
   ['line','A <b>Journey</b> stop or a <b>Surprise me</b> game may change what pays or when the game ends. The card says so before you play.'],
@@ -117,7 +124,6 @@ const PAGES=[
   ['note','The button above your board shows them during the game. A plain Quick game has none.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow the published game. Names, card text and art are our own.'],
-  ['line','<b>Not included:</b> the expansion wall boards (C and D sides). We could not confirm where their coloured spaces sit.'],
   ['line','There is no solo mode.']]}];
 GXR.init({key:'sunglaze',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fdf6e6',ink:'#2a1608',soft:'#5a4330',line:'#dcc79a',head:'#23407a',headInk:'#fff6dc',go:'#e0a53a',goInk:'#2a1608'}});

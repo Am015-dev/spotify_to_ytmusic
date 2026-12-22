@@ -129,34 +129,34 @@
 | Turn, end, scoring, players | exception: no other change: same turn, end, scoring, 1-4 players | in | boxes-test.js: the box plays alone and with spirits, set-up otherwise unchanged; 40 games |
 | Mirroring with other modules | combination: the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included | missing |  |
 
-### Refuge tiles (module) (2026, off by default): not started
+### Refuge tiles (module) (2026, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Double-sided tiles (in progress / complete), each with 2 token colours and one special stack | 10 | 0 | missing | BOOK |
-| Tile: grey, grey, blue, blue from the bottom; colours blue and grey | 1 | 0 | missing | BOOK |
-| Tile with red and yellow, four high; order looks like 2 yellow under 2 red | 1 | 0 | missing: low-resolution picture; confirm the order | PHOTO |
-| Other 8 tiles: colour pairs and stack order | 8 | 0 | not public: searched the rule book, publisher page, reviews and guides | BOOK |
-| Scoresheet line for this module | 1 | 0 | missing | BOOK |
+| Double-sided tiles (in progress / complete), each with 2 token colours and one special stack | 10 | 10 | in | BOOK |
+| Tile: grey, grey, blue, blue from the bottom; colours blue and grey | 1 | 1 | in | BOOK |
+| Tile: yellow, brown, brown, red from the bottom; colours red and yellow | 1 | 1 | in: corrected: two photos show brown in the middle | PHOTO |
+| Other 8 tiles: colour pairs and stack order | 8 | 8 | in: read on publisher photos and two photos of players; all 10 pairs of the 5 colours occur once | PHOTO |
+| Scoresheet line for this module | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: shuffle the tiles into a pile, in-progress side up, lay 2 beside it: 3 are visible (pile top plus 2) | missing |  |
-| Optional turn actions: take a card, place cubes | adds: also once per turn take 1 of the 3 visible tiles (on top of the card action) | missing |  |
-| At most 4 unfinished cards | replaces: at most 4 cards and tiles together | missing |  |
-| End of turn refill | adds: if a side tile was taken, refill it from the pile; once 2 or fewer remain no refill keeps 3 visible | missing |  |
-| No other stacking is allowed | exception: while you hold an unfinished tile you may build its one special stack, once; a second start of the same stack elsewhere is not allowed | missing |  |
-| A finished stack | adds: flip the tile and keep it beside your board; several tiles may be taken and completed | missing |  |
-| A cube goes on the home space of a habitat; one cube per space | exception: if a card has exactly 1 cube left and its colour is one of a completed tile pair, the cube may go on that tile stack without the habitat; no cube limit there; the card is then complete | missing |  |
-| Crowded stack | adds: cubes may be kept on the tile but count as on the stack | missing |  |
-| Scoring | adds: each completed tile: 3 per neighbouring space whose top token has one of its 2 colours | missing |  |
-| Landscape scoring | exception: tile stacks are no river, mountain or field (and no other landscape); they do not extend or connect them | missing |  |
-| Building and tile neighbour counting | adds: a neighbouring tile stack counts with its top token, complete or not | missing |  |
-| Spirit and echo cubes | exception: may never go on a tile stack; only animal cubes | missing |  |
-| Unfinished tile at the end | adds: no points, no penalty | missing |  |
-| Habitats on a tile stack | adds: not stated | not public: does a tile stack top count for a habitat? searched the rule book of this box, the publisher page and web reviews |  |
-| Pouch, end trigger, solo | adds: not stated | not public: not mentioned: solo use and solo suns; searched the rule book of this box, the publisher page and web reviews |  |
-| With the mini expansion, spirits and other modules | combination: any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles | missing |  |
+| Set-up | adds: shuffle the tiles into a pile, in-progress side up, lay 2 beside it: 3 are visible (pile top plus 2) | in | boxes-test.js: set-up: a pile and 2 beside it, 3 on view |
+| Optional turn actions: take a card, place cubes | adds: also once per turn take 1 of the 3 visible tiles (on top of the card action) | in | boxes-test.js: a refuge is taken besides the animal card; one refuge a turn |
+| At most 4 unfinished cards | replaces: at most 4 cards and tiles together | in | boxes-test.js: 4 cards and tiles together: no more of either |
+| End of turn refill | adds: if a side tile was taken, refill it from the pile; once 2 or fewer remain no refill keeps 3 visible | in | boxes-test.js: end of turn: the gap is filled; empty pile: the gap stays |
+| No other stacking is allowed | exception: while you hold an unfinished tile you may build its one special stack, once; a second start of the same stack elsewhere is not allowed | in | boxes-test.js: water on a mountain of exactly 2; once begun, not on another hex |
+| A finished stack | adds: flip the tile and keep it beside your board; several tiles may be taken and completed | in | boxes-test.js: the fourth token finishes it; each of the 10 tiles built token by token |
+| A cube goes on the home space of a habitat; one cube per space | exception: if a card has exactly 1 cube left and its colour is one of a completed tile pair, the cube may go on that tile stack without the habitat; no cube limit there; the card is then complete | in | boxes-test.js: last cube: only cards with exactly 1 cube left and one of the 2 colours |
+| Crowded stack | adds: cubes may be kept on the tile but count as on the stack | in | boxes-test.js: any number of cubes on one refuge |
+| Scoring | adds: each completed tile: 3 per neighbouring space whose top token has one of its 2 colours | in | boxes-test.js: scoring: the book's example, 12 |
+| Landscape scoring | exception: tile stacks are no river, mountain or field (and no other landscape); they do not extend or connect them | in | boxes-test.js: a refuge is no river; no field, mountain or tree |
+| Building and tile neighbour counting | adds: a neighbouring tile stack counts with its top token, complete or not | in | boxes-test.js: a building sees the top token; a refuge sees another refuge, finished or not |
+| Spirit and echo cubes | exception: may never go on a tile stack; only animal cubes | part: echo cubes come with the echo box | boxes-test.js: a spirit cube never goes on a refuge |
+| Unfinished tile at the end | adds: no points, no penalty | in | boxes-test.js: unfinished: no points, no penalty |
+| Habitats on a tile stack | adds: not stated | ours: not in the book; we read "no specific element of a landscape" as no habitat either, and as land on side B | boxes-test.js: our reading: the top of a refuge is no part of a habitat |
+| Pouch, end trigger, solo | adds: not stated | ours: not in the book; pouch, end and solo suns stay as in the base game | boxes-test.js: 40 games |
+| With the mini expansion, spirits and other modules | combination: any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles | part: echo cubes come with the echo box | boxes-test.js: refuges mix with spirits, any side and the other boxes |
 
 ### New valleys, sides C and D (module) (2026, off by default): incomplete
 

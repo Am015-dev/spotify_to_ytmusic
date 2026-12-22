@@ -10,13 +10,15 @@ const P=i=>G.pl[i];
 const cap=r=>r+1;
 const eff=v=>v<0?-1:v<5?v:v>=10&&v<15?v-10:-1;         // colour a wall cell counts as for the no-repeat rules
 function lineColour(L){for(const t of L)if(t<5)return t;return -1}
+function printAt(r,c){const t=G.ex.glass&&PRINT[G.ex.glass];const k=t&&t[r+','+c];return k==null?-1:k}
+const floorAt=i=>(G&&G.ex.glass?FLOOR3:FLOOR)[i];
 function srcName(src){return src<0?'the middle':'kiln '+(src+1)}
 // ---------- stop rules, tools, orders: optional, always the same for everyone at the table; a normal game has none of them ----------
 // G.rule: row set col (end bonuses) floorx sunpay lone rounds endrows endcol start clean burn pat+patpay tool
 const rl=(k,d)=>G&&G.rule&&G.rule[k]!=null?G.rule[k]:d;
 // what a tool changes for its owner (tuned with sim/tools.sim.js: win rate with and without within 5 points)
 const TOOLS={tongs:{act:1,sun:1},glove:{act:1,col:-1},sponge:{act:1,row:-2},plumb:{col:2,colour:-4},wheel:{colour:6,col:-2},apron:{uses:3,col:-1,row:-2}};
-function bonusOf(p){const t=TOOLS[p&&p.tool]||{};return {row:Math.max(0,rl('row',BONUS.row)+(t.row||0)),col:Math.max(0,rl('col',BONUS.col)+(t.col||0)),colour:Math.max(0,rl('set',BONUS.colour)+(t.colour||0))}}
+function bonusOf(p){const t=TOOLS[p&&p.tool]||{},B=G&&G.ex.glass==='bonus'?BONUS3:BONUS;return {row:Math.max(0,rl('row',B.row)+(t.row||0)),col:Math.max(0,rl('col',B.col)+(t.col||0)),colour:Math.max(0,rl('set',B.colour)+(t.colour||0))}}
 const PAT={corners:[[0,0],[0,4],[4,0],[4,4]],heart:[[2,2]],sun:[[2,2],[1,2],[3,2],[2,1],[2,3]],square:[1,2,3].flatMap(r=>[1,2,3].map(c=>[r,c])),stairs:[0,1,2,3,4].map(r=>[r,4-r]),
   left:[0,1,2,3,4].map(r=>[r,0]),mid:[0,1,2,3,4].map(r=>[r,2]),right:[0,1,2,3,4].map(r=>[r,4]),row5:[0,1,2,3,4].map(c=>[4,c])};
 const OCOL={blue:0,yellow:1,red:2,black:3,snow:4};
@@ -43,7 +45,7 @@ const gloveOk=(m,seat)=>{const p=P(seat);return p.tool==='glove'&&!p.tu&&m.src>=
 function tn(c,n){return n+' '+TNAME[c]+(n===1?' tile':' tiles')}
 // ---------- setup ----------
 function newGame(o){o=o||{};const rule=o.rule||null;const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);const np=Math.max(2,Math.min(4,o.np||(o.seats?o.seats.length:2)));
-  const ex=Object.assign({gray:false,prism:false},o.ex||{});
+  const ex=Object.assign({gray:false,prism:false},o.ex||{});if(ex.glass)ex.gray=true;
   G={v:1,rng:seed,seed,np,ex,rule,round:0,phase:'offer',log:[],logN:0,over:null,winner:null,winText:'',turn:0,cur:0,first:0,markerIn:'ctr',
     pl:[],fac:[],ctr:[],bag:[],lid:[],wt:null,total:0,counts:[0,0,0,0,0,0],stats:{takes:0,centre:0,floorTiles:0,lidOver:0,refills:0,short:0,prismTakes:0,wallChoices:0,blocked:0,rows:0,cols:0,colours:0,maxChain:0}};
   for(let i=0;i<np;i++)G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:o.seats?o.seats[i]==='human':(o.mode==='hot'||(o.mode!=='ai'&&i===0)),lv:(o.lv&&o.lv[i])||'normal',
@@ -51,7 +53,7 @@ function newGame(o){o=o||{};const rule=o.rule||null;const seed=DEFSEED!=null?DEF
   for(const k of ['slip','K','roll'])if(o[k])G.pl.forEach((p,i)=>{if(o[k][i]!=null)p[k]=o[k][i]});
   const bag=[];const rm=ex.prism?PRISMSET[np].remove:0;for(let c=0;c<NC;c++)for(let k=0;k<PER_COLOUR-rm;k++)bag.push(c);if(ex.prism)for(let k=0;k<PRISMSET[np].add;k++)bag.push(PRISM);
   G.total=bag.length;for(const t of bag)G.counts[t]++;G.bag=shuffle(bag);if(ex.kilns==='odd'){G.fk=Array(FACTORIES[np]).fill(null);const a=rnd(FACTORIES[np]);G.fk[a]='keep';let b=rnd(FACTORIES[np]-1);if(b>=a)b++;G.fk[b]='share';G.chips=[0,1,2,3,4];for(const p of G.pl)p.chip=null}G.first=rnd(np);
-  lg(`A new atelier opens for ${np} glaziers${ex.gray?' on unmarked walls':''}${ex.prism?' with prism tiles':''}. ${P(G.first).nm} holds the Sun token.`,'big');
+  lg(`A new atelier opens for ${np} glaziers${ex.glass?' on glass boards':ex.gray?' on unmarked walls':''}${ex.prism?' with prism tiles':''}. ${P(G.first).nm} holds the Sun token.`,'big');
   for(let r=0;r<rl('start',0);r++)for(const p of G.pl){const k=G.bag.indexOf(0);if(k<0)break;G.bag.splice(k,1);p.wall[r][WALLCOL(0,r)]=0}
   newRound();if(typeof refresh==='function')refresh()}
 function draw(){if(!G.bag.length){if(!G.lid.length)return -1;G.bag=shuffle(G.lid);G.lid=[];G.stats.refills++;lg('The clay sack is empty: every tile in the shard box goes back into the sack.','bad');fx('refill')}return G.bag.pop()}
@@ -93,13 +95,14 @@ function doTake(m,seat){const p=P(seat);const info=applyTake(G,seat,m);p.tr.brok
 // ---------- wall-tiling ----------
 function wallCells(p,r){const L=p.lines[r];const lc=lineColour(L);const o=[];
   if(!G.ex.gray){if(lc>=0){const c=WALLCOL(lc,r);if(p.wall[r][c]<0)o.push(c)}else for(let c=0;c<5;c++)if(p.wall[r][c]<0)o.push(c);return o}
-  for(let c=0;c<5;c++){if(p.wall[r][c]>=0)continue;if(lc>=0&&(rowHas(p,r,lc)||p.wall.some(row=>eff(row[c])===lc)))continue;o.push(c)}return o}
+  for(let c=0;c<5;c++){if(p.wall[r][c]>=0)continue;const pc=printAt(r,c);if(lc>=0&&(rowHas(p,r,lc)||p.wall.some(row=>eff(row[c])===lc)))continue;
+    if(pc>=0&&(lc>=0?pc!==lc:rowHas(p,r,pc)||p.wall.some(row=>eff(row[c])===pc)))continue;o.push(c)}return o}
 // expansion x2: a full rack of colour k may take the doubling chip k once per player (a prism-only rack: the colour its space prints, painted wall only)
 function chipOk(p,r,c){if(!G.chips||p.chip!=null)return false;let k=lineColour(p.lines[r]);if(k<0){if(G.ex.gray)return false;k=WALLC(r,c)}return G.chips.includes(k)}
 // the row and column lines a set tile joins, for explaining its points
 function runsAt(w,r,c){let h=1,v=1;for(let x=c-1;x>=0&&w[r][x]>=0;x--)h++;for(let x=c+1;x<5&&w[r][x]>=0;x++)h++;for(let y=r-1;y>=0&&w[y][c]>=0;y--)v++;for(let y=r+1;y<5&&w[y][c]>=0;y++)v++;return [h,v]}
 function adjPts(wall,r,c){let h=1,v=1;for(let x=c-1;x>=0&&wall[r][x]>=0;x--)h++;for(let x=c+1;x<5&&wall[r][x]>=0;x++)h++;for(let y=r-1;y>=0&&wall[y][c]>=0;y--)v++;for(let y=r+1;y<5&&wall[y][c]>=0;y++)v++;
-  if(h===1&&v===1)return rl('lone',1);return (h>1?h:0)+(v>1?v:0)}
+  const d=G.ex.glass==='x2'&&printAt(r,c)>=0?2:1;if(h===1&&v===1)return rl('lone',1)*d;return ((h>1?h:0)+(v>1?v:0))*d}
 function beginWall(){G.phase='wall';const order=[];for(let k=0;k<G.np;k++)order.push((G.first+k)%G.np);G.wt={order,k:0,r:0,q:null};G.rsum=G.pl.map(()=>({place:0,floor:0,n:0}));lg('— The offer is empty: tiles move to the walls. —','round');fx('wallphase');runWall()}
 function runWall(){const W=G.wt;while(W.k<W.order.length){const p=P(W.order[W.k]);
     while(W.r<5){const r=W.r;if(p.lines[r].length===cap(r)){const cells=wallCells(p,r);
@@ -112,11 +115,11 @@ function runWall(){const W=G.wt;while(W.k<W.order.length){const p=P(W.order[W.k]
 function lineToFloor(p,r){const L=p.lines[r];p.lines[r]=[];const info={fl:0,lid:0};for(const t of L)placeFloor(G,p,t,info);G.stats.blocked++;
   lg(`${p.nm}'s rack ${r+1} has no legal space on the unmarked wall: all ${L.length} tiles drop to floor.`,'bad');fx('floor',p.i)}
 function placeWall(p,r,c,x2){const L=p.lines[r];const lc=lineColour(L);const k=L.indexOf(PRISM);const ck=lc>=0?lc:WALLC(r,c);let v;
-  if(k>=0){L.splice(k,1);v=lc>=0?10+lc:G.ex.gray?15:10+WALLC(r,c)}else{L.pop();v=lc}
+  if(k>=0){L.splice(k,1);v=lc>=0?10+lc:G.ex.gray?(printAt(r,c)>=0?10+printAt(r,c):15):10+WALLC(r,c)}else{L.pop();v=lc}
   p.wall[r][c]=v;G.lid.push(...L);p.lines[r]=[];let pts=adjPts(p.wall,r,c);if(x2){pts*=2;G.chips.splice(G.chips.indexOf(ck),1);p.chip=ck}p.score+=pts;p.st.place+=pts;if(G.rsum){G.rsum[p.i].place+=pts;G.rsum[p.i].n++}if(pts>p.tr.big)p.tr.big=pts;if(pts>G.stats.maxChain)G.stats.maxChain=pts;
   lg(`${p.nm} sets a ${k>=0?'Prism':TNAME[lc]} tile in wall row ${r+1}${G.ex.gray||lc<0?', column '+(c+1):''}: +${pts}.${x2?` (doubled with the ${TNAME[ck]} chip)`:''}`,'good');fx('wall',{p:p.i,r,c,pts,run:runsAt(p.wall,r,c),...(x2?{x2:1}:{})})}
 // n tiles on the floor of player p (without p: the plain rule). sun: the Sun token is one of them
-function floorPenalty(n,p,sun){let s=0,own=0;if(p){if(sun===undefined)sun=p.floor.includes(SUN);own=n-(sun?1:0);if(p.tool==='apron'&&own>0&&p.tu<TOOLS.apron.uses)n--}for(let i=0;i<Math.min(7,n);i++)s+=FLOOR[i];
+function floorPenalty(n,p,sun){let s=0,own=0;if(p){if(sun===undefined)sun=p.floor.includes(SUN);own=n-(sun?1:0);if(p.tool==='apron'&&own>0&&p.tu<TOOLS.apron.uses)n--}for(let i=0;i<Math.min(7,n);i++)s+=floorAt(i);
   if(rl('floorx',1)!==1)s*=rl('floorx',1);if(sun&&p&&p.tool==='tongs')s-=TOOLS.tongs.sun;return s}
 function scoreFloors(){for(const p of G.pl){if(!p.floor.length){if(rl('clean',0))gain(p,rl('clean',0),'extra','clean','has a clean floor');continue}const pen=floorPenalty(p.floor.length,p);const loss=Math.min(p.score,-pen);p.score-=loss;p.st.floor-=loss;if(G.rsum){const R=G.rsum[p.i];R.floor-=loss;R.pen=pen;R.nb=p.floor.length;R.sun=p.floor.includes(SUN)}
     if(p.floor.includes(SUN)){G.first=p.i;if(rl('sunpay',0))gain(p,rl('sunpay',0),'extra','sun','holds the Sun token')}const tiles=p.floor.filter(t=>t!==SUN);if(p.tool==='apron'&&tiles.length&&p.tu<TOOLS.apron.uses)p.tu++;G.lid.push(...tiles);
@@ -155,7 +158,7 @@ function checkInvariants(){const v=[];if(!G)return v;const cnt=[0,0,0,0,0,0];let
       const lc=lineColour(L);if(lc>=0&&rowHas(p,r,lc)&&!(G.phase==='wall'))v.push(p.nm+' rack '+(r+1)+' holds a colour its row already has');});
     p.floor.forEach(add);if(p.floor.length>7)v.push(p.nm+' floor over 7');if(p.score<0)v.push(p.nm+' score negative');
     for(let r=0;r<5;r++)for(let c=0;c<5;c++){const x=p.wall[r][c];if(x<0)continue;if(x<5)cnt[x]++;else if(x>=10&&x<=15)cnt[PRISM]++;else v.push('bad wall value '+x);
-      if(!G.ex.gray&&x<5&&WALLC(r,c)!==x)v.push(p.nm+' colour on the wrong wall space');if(!G.ex.gray&&x>=10&&x<15&&x-10!==WALLC(r,c))v.push(p.nm+' prism colour mismatch')}
+      if(printAt(r,c)>=0&&eff(x)!==printAt(r,c))v.push(p.nm+' printed space holds another colour');if(!G.ex.gray&&x<5&&WALLC(r,c)!==x)v.push(p.nm+' colour on the wrong wall space');if(!G.ex.gray&&x>=10&&x<15&&x-10!==WALLC(r,c))v.push(p.nm+' prism colour mismatch')}
     for(let k=0;k<5;k++){const e=[0,0,0,0,0].map((_,i)=>eff(p.wall[k][i])).filter(x=>x>=0);if(new Set(e).size!==e.length)v.push(p.nm+' repeats a colour in row '+(k+1));
       const f=[0,0,0,0,0].map((_,i)=>eff(p.wall[i][k])).filter(x=>x>=0);if(new Set(f).size!==f.length)v.push(p.nm+' repeats a colour in column '+(k+1))}}
   for(let t=0;t<6;t++)if(cnt[t]!==G.counts[t])v.push(`${TNAME[t]} tiles ${cnt[t]} != ${G.counts[t]}`);

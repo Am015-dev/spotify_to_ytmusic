@@ -112,7 +112,7 @@ function advice(){if(!G)return {say:'Press Launch.',why:'The defaults are a good
       return {say:`Start near the centre (★ ${recOpt(q).o.l}) so you can turn either way.`,why:`Your pilot skill is ${ps}${cmp}`}}
     if(q.key==='forced')return {say:'Pick the move that leaves their ship worst placed.',why:'Far from you, or pointing away from you, so it can\'t shoot next round.'};
     if(q.key==='dice')return {say:'Tick your blank dice (and ◉ if you have no focus to spend), then Confirm.',why:'Rerolled dice can come up hits or crits; each die can only be rerolled once.'};
-    if(q.key==='init')return {say:'Take initiative.',why:'On pilot-skill ties you move and fire first, and you win if both last ships die together.'};
+    if(q.key==='init')return {say:'Take initiative.',why:'On pilot-skill ties you move and fire first.'};
     return {say:esc(q.title)+': an optional card choice.',why:'Read the question: the highlighted button is the usual pick, and "No" keeps the card for later.'}}
   if(P==='plan'&&planSide()>=0&&UI.sel&&ship(UI.sel)){const s=ship(UI.sel);const en=enemiesOf(s);if(!en.length)return {say:'No enemies left.',why:''};
     const ds=en.map(e=>({e,d:baseDist(s,B(s),e,B(e))})).sort((a,b)=>a.d-b.d);const near=ds[0].e,rg=rangeOf(ds[0].d);let say,why;

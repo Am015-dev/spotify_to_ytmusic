@@ -32,7 +32,7 @@ function onNetPeers(ch){NET.peers=ch.peers||[];
 // the lobby's player order is the host's join order; seat i goes to player i
 function lobbyPlayers(){if(isClient()&&NET.opt&&Array.isArray(NET.opt.pl))return NET.opt.pl.slice(0,12).map(p=>({nm:cleanName(p&&p.nm),by:p&&typeof p.by==='string'?p.by:'',host:!!(p&&p.host),me:!!(p&&p.by&&p.by===NET.uid)}));
   return NET.peers.map(p=>({nm:cleanName(p.isMe?NET.myName:(p.presence&&p.presence.name)),by:p.isMe?NET.uid:(p.by||''),host:p.isMe?isHost():!!(p.presence&&p.presence.role==='host'),me:!!p.isMe}))}
-function lobbyOpt(){const o=UI.setup;return {np:o.np,ex:{gray:!!o.ex.gray,prism:!!o.ex.prism,kilns:o.ex.kilns||''},lv:o.lv.slice(0,4),pl:lobbyPlayers()}}
+function lobbyOpt(){const o=UI.setup;return {np:o.np,ex:{gray:!!o.ex.gray,prism:!!o.ex.prism,kilns:o.ex.kilns||'',glass:o.ex.glass||''},lv:o.lv.slice(0,4),pl:lobbyPlayers()}}
 function netStart(){if(!isHost())return;const o=UI.setup;
   const hum=NET.peers.slice(0,4).map(p=>({peer:p.peer,uid:p.isMe?NET.uid:(p.by||null),nm:cleanName(p.isMe?NET.myName:(p.presence&&p.presence.name))}));
   if(!hum.some(h=>h.peer===NET.peer))hum.unshift({peer:NET.peer,uid:NET.uid,nm:cleanName(NET.myName)});
@@ -126,7 +126,7 @@ function netDockHtml(){if(!NET.on)return '';const s=NET.mySeat>=0&&G?G.pl[NET.my
   return `<div class="netst small"><span> Room <b>${esc(NET.code)}</b>${s?` · you are <b style="color:${PCOL[s.i]}">${esc(s.nm)}</b>`:G?' · watching':''}${isHost()?' · you host':''} · <span class="nst">${netStatus()}</span></span><button class="btn sm ghost" data-a="netopen">Lobby</button><button class="btn sm ghost" data-a="netleave">Leave</button></div>`}
 function lobbyHTML(){const host=isHost();const ps=lobbyPlayers();const o=host?lobbyOpt():(NET.opt||null);
   const rows=ps.map((p,i)=>`<li>${i<4?`<i style="background:${PCOL[i]}"></i>`:'<i class="w"></i>'}<b>${esc(p.nm||'Player')}</b>${p.me?' (you)':''}${p.host?' · host':''}${i>=4?' · watching':''}</li>`).join('')||'<li class="muted">Connecting…</li>';
-  let opts='';if(o){const np=Math.min(4,Math.max(o.np|0,ps.length));const vs=[o.ex&&o.ex.gray?'unmarked mosaic':'',o.ex&&o.ex.prism?'prism tiles':'',o.ex&&KILNBOX[o.ex.kilns]?KILNBOX[o.ex.kilns].toLowerCase():''].filter(Boolean).join(', ')||'none';
+  let opts='';if(o){const np=Math.min(4,Math.max(o.np|0,ps.length));const vs=[o.ex&&o.ex.gray?'unmarked mosaic':'',o.ex&&o.ex.prism?'prism tiles':'',o.ex&&KILNBOX[o.ex.kilns]?KILNBOX[o.ex.kilns].toLowerCase():'',o.ex&&GLASSBOX[o.ex.glass]?'glass boards':''].filter(Boolean).join(', ')||'none';
     const ai=np-Math.min(4,ps.length);const lvs=(o.lv||[]).slice(Math.min(4,ps.length),np).map(x=>esc(String(x))).join(', ');
     opts=`<p class="small">Game: <b>${np} glaziers</b> · variants: <b>${vs}</b>${ai>0?` · ${ai} computer seat${ai>1?'s':''} (<b>${lvs}</b>)`:''}.${host?' To change this, close this panel and use the start screen.':''}</p>`}
   const inGame=!!G;

@@ -62,7 +62,7 @@ function putBack(G, chip) { G.supply[ck(chip)]++; }
 function unmark(c) { delete c.pos; delete c.as; delete c.o; }
 function bagInsert(p, chip) { unmark(chip); p.bag.splice(prnd(p, p.bag.length + 1), 0, chip); }
 function give(G, p, key, toBag, why) {
-  if (key === 'K1' && effOf(G, 'K') === 'k5' && G.supply.K1 > 0) { mothGift(G, p, toBag); return null; }
+  if (key === 'K1' && effOf(G, 'K') === 'k5' && G.supply.K1 > 0) { mothGift(G, p, toBag); return true; }
   const c = take(G, key); if (!c) { lg(G, 'The shop has no ' + nameOf(key) + ' left.'); return null; } if (toBag) bagInsert(p, c); else p.newChips.push(c); ev(G, { t: 'gainChip', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v } }); if (why) lg(G, nm(G, p) + ' takes a ' + nameOf(key) + ' (' + why + ').'); return c; }
 const nameOf = key => D.COLORS[key[0]].name + ' ' + key.slice(1);
 const pn = (G, s) => G.players[s].name;
