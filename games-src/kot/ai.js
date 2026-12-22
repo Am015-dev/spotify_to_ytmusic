@@ -188,7 +188,7 @@ function aiDone(p){if(!aiWait(p))endTurn()}
 function aiWait(p){const k=aiKey();
   if(UI.went===k||UI.asked===k||!ANIM||AIDELAY<50||UI.speed===2||(typeof NET!=='undefined'&&NET.on)||(window.GXST&&GXST.active())||(typeof BF!=='undefined'&&BF.fast)||!G.pl.some(q=>q.human&&q.alive)){aiGoOn(0);return false}
   if(UI.wait!==k){UI.wait=k;
-    const got=(typeof BF!=='undefined'&&BF.bought)||[];UI.wline=(UI.rline||mname(p)+' scored nothing')+(got.length?' · buys '+got.join(', '):'');
+    const got=(typeof BF!=='undefined'&&BF.boughtBy===k&&BF.bought)||[];UI.wline=(UI.rline||mname(p)+' scored nothing')+(got.length?' · buys '+got.join(', '):'');
     let el=document.getElementById('aiwait');if(!el){el=document.createElement('div');el.id='aiwait';el.innerHTML='<span>Tap to go on</span><button type="button" class="btn">Skip to my turn</button>';document.body.appendChild(el)}
     el.hidden=false;render()}
   return true}

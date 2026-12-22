@@ -38,8 +38,8 @@ function obCardHTML(id,k,o){const C=CARDS[base(id)],p=o.p,c=costOf(p,id);
   return `<button class="ptile bcard obc ${C.t} ${o.sg?'sugg':''} ${o.ok?'ok':'no'} ${o.arm?'sel':''}" data-shop="${k}" aria-label="${esc(C.n)}, costs ${c} energy${o.ok?'':', not affordable'}. ${esc(C.x)} ${o.ok?(obTwo()?(o.arm?'Tap to buy.':'Tap to read it.'):'Click to buy.'):''}">
     <span class="cost">${c}</span>${o.sg?'<i class="star">★</i>':''}<span class="oart" aria-hidden="true">${cardIcon(id)}</span><b>${esc(C.n)}</b><span class="fx">${esc(C.x)}</span>${o.ok&&(!obTwo()||o.arm)?`<em class="go">BUY ${c}⚡</em>`:''}</button>`}
 function obShop(){const el=$ob('pshop');if(!el||!G)return;
-  if(!phShopOK()||!G.market.length||!G.market.some((_,k)=>canBuy(cur(),k))){BF.sel=-1;if(OB.pin)obHideCard();if(el.innerHTML)el.innerHTML='';return}
-  const p=cur(),sg=suggestCard(p);if(BF.sel>=G.market.length)BF.sel=-1;
+  if(!phShopOK()||!G.market.length||cur().en<2&&!G.market.some((_,k)=>canBuy(cur(),k))){BF.sel=-1;if(OB.pin)obHideCard();if(el.innerHTML)el.innerHTML='';return}
+  const p=cur(),sg=UI.hints?suggestCard(p):-1;if(BF.sel>=G.market.length)BF.sel=-1;
   const arm=obTwo()?OB.pinK:(BF.sel>=0?BF.sel:sg);
   el.innerHTML=G.market.map((id,k)=>obCardHTML(id,k,{p,sg:k===sg,ok:canBuy(p,k),arm:k===arm})).join('')}
 bfShop=obShop;

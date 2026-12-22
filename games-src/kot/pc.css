@@ -106,3 +106,8 @@ html .bm .btn[disabled],html .pc .btn.buy[disabled]{font-size:13px;line-height:1
 @media (min-width:1024px){html:not(.ph) #bpcln{font-size:20px!important;padding:6px 18px}html:not(.ph) #ob #preview .pairnote{color:inherit;font-weight:800}}
 /* the dice line sits over the whole dice + buttons group, not only over the dice */
 @media (min-width:1024px){html:not(.ph) #ob:has(#pacts>.btn) #dicewrap #preview{left:calc(50% + 212px)!important}}
+/* my bought cards lie beside the score list, not under it */
+html:not(.ph) #ob #obown{left:252px;right:auto;top:16px;max-width:300px}html:not(.ph) #ob .obo{width:92px}
+/* the result: dark ink on the newspaper, no empty tray on the table */
+html .dlg.paper.paper h2.hl1{color:#1a1320!important;text-shadow:none!important}
+html.cc-over:not(.ph) #ob #obact{display:none}
