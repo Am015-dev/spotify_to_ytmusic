@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1485 rows of the box lists need pictures (**FLOW**), 301 are not clear from their name (**?**, the builder decides), 339 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1451 rows of the box lists need pictures (**FLOW**), 292 are not clear from their name (**?**, the builder decides), 351 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -95,7 +95,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | hollowbough | Renowned cards, first set | x3 | 12 | 12 card picture |  |  |  |
 | hollowbough | The river box | x4 | 49 | 43 card picture, 2 board or map, 2 tile, 1 figure (3D source), 1 token picture | 7 |  |  |
 | hollowbough | River box extras | x5 | 2 | 2 card picture | 3 |  |  |
-| hollowbough | The jubilee box | x6 | 36 | 23 card picture, 4 tile, 3 board or map, 3 token picture, 3 figure (3D source) | 9 |  |  |
+| hollowbough | The jubilee box | x6 | 2 | 1 card picture, 1 tile |  | 12 |  |
 | hollowbough | The mountain box | x7 | 2 | 1 card picture, 1 tile |  | 18 |  |
 | hollowbough | Mountain box extras | x8 | 5 | 3 card picture, 2 figure (3D source) | 1 |  |  |
 | hollowbough | The railway box | x9 | 83 | 75 card picture, 4 figure (3D source), 3 token picture, 1 board or map | 5 |  |  |
