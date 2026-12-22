@@ -39,6 +39,8 @@ function buildRules() {
     'Points: score your space\'s points. Exploded players pick points or shopping.',
     'Shopping: buy one or two chips of different colours. Leftover coins are lost. Sold-out chips are gone.',
     'Rubies: 2 rubies move your droplet one space, or refill the flask.'])));
+  sec('The test tubes', h('p', 'A choice in the game options: the other side of the pots. A second droplet waits on a rack of glasses. Each time your droplet may move a step, by a card, a chip, the bonus die or 2 rubies, you pick which droplet moves. The tube droplet goes one glass on and you get what it shows at once: ' + D.TUBES.slice(1).map(CF.tubeText).join(', ') + '. White chips can still explode the pot.'));
+  sec('What is not in this game', h('p', 'Two expansions: the fifth player, the witches, the extra books and the flask track. The names and pictures are our own. One face of the bonus die is our guess: a second face with 1 point.'));
   sec('The ingredient books', h('p', 'Orange and black are always in the shop. Green, blue and red come from the chosen set. Yellow opens on day 2, purple on day 3. Blue, red and yellow act when drawn. Green, purple and black act after the brew. The Cards drawer lists every book.'));
   { const bk = c => { const set = (typeof G !== 'undefined' && G && G.sets && G.sets[c]) || (c === 'K' ? 0 : 1); return D.BOOKS[c] && D.BOOKS[c][set]; };
     const gr = bk('G'), bl = bk('K');
@@ -137,6 +139,7 @@ function renderStart() {
 // tall phone: the painted portrait title (media/title-phone.webp); the landscape art stays the fallback
 function ttlSrc(land) { try { return matchMedia('(max-aspect-ratio:4/5)').matches ? 'media/title-phone.webp' : land; } catch (e) { return land; } }
 function ttlImg(land) { const im = h('img.ttl-bg', { src: ttlSrc(land), alt: '' }); im.addEventListener('error', () => { if (im.src.indexOf('title-phone') > -1) im.src = land; }); return im; }
+function tubeChips(o) { return [[0, 'Plain'], [1, 'With test tubes']].map(([v, n]) => h('button.chipb' + (!!o.tubes === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'tubes', 'data-v': v, type: 'button', 'aria-pressed': !!o.tubes === !!v ? 'true' : 'false' }, n)); }
 function titleEl() {
   const bg = KIT.ART.title ? ttlImg(KIT.ART.title) : h('div.ttl-bg.ttl-plain');
   const sv = hasSave();
@@ -147,6 +150,7 @@ function titleEl() {
       h('button.tbtn' + (firstTime() ? '' : '.go'), { 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Play'), h('span', 'against the computer makers')),
       h('div.tsegs', h('div.tseg', h('span.lbl', 'Table for'), [2, 3, 4].map(v => h('button.chipb' + (optObj().np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': optObj().np === v ? 'true' : 'false' }, String(v)))),
       (() => { const o = optObj(), cur = o.seats.every(c => (o.lvBy[c] || TEMPER[c]) === o.lvBy[o.seats[0]]) ? o.lvBy[o.seats[0]] : ''; return h('div.tseg', h('span.lbl', 'Rivals'), ['easy', 'normal', 'hard'].map(v => h('button.chipb' + (cur === v ? '.on' : ''), { 'data-a': 'lvall', 'data-v': v, type: 'button', 'aria-pressed': cur === v ? 'true' : 'false', 'aria-label': 'Computer makers play ' + v }, v))); })()),
+      h('div.tsegs', h('div.tseg', h('span.lbl', 'Pots'), tubeChips(optObj()))),
       h('div.tsec',
         h('button.tsb', { 'data-a': 'play', type: 'button' }, 'More options'),
         h('button.tsb', { 'data-a': 'story', type: 'button' }, 'Story'),
@@ -172,6 +176,8 @@ function setupEl() {
     h('div.seg', h('span.lbl', 'Table for'), [2, 3, 4].map(v => h('button.chipb' + (o.np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': o.np === v ? 'true' : 'false' }, v))),
     h('div.seg', h('span.lbl', 'Ingredient books'), h('div.setpick', SETCHOICES.map(([v, n]) => h('button.chipb' + (o.sets === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'sets', 'data-v': v, type: 'button', 'aria-pressed': o.sets === v ? 'true' : 'false' }, n)))),
     h('p.sm', (SETCHOICES.find(x => x[0] === o.sets) || SETCHOICES[0])[2]),
+    h('div.seg', h('span.lbl', 'Pots'), h('div.setpick', tubeChips(o))),
+    h('p.sm', o.tubes ? 'A second droplet and 12 rewards: rubies, points and chips. For players who know the game.' : 'The plain side, best for a first game.'),
     h('div.dgrid', [0, 1, 2, 3].map(c => charCard(c, o))),
     ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
   const bStart = h('button.sbtn.big', { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the fair'), h('span', 'You against ' + nameList(o.seats.map(c => PN[c]))));
@@ -232,6 +238,7 @@ document.addEventListener('click', ev => {
     case 'tipmore': UI.tipOpen = !UI.tipOpen; renderTip(); break;
     case 'fort': t.classList.toggle('open'); break;
     case 'fortchip': lpShow(t); break;
+    case 'tubes': say('Test tubes: any droplet step may go here instead of the pot. You get what the next glass shows, at once.'); break;
     case 'hurry': UI.fastAI = true; render(); break;
     case 'ratopen': if (!tutAct({ what: 'ratopen' })) break; UI.ratOpen = !UI.ratOpen; render(); break;
     case 'focus': UI.focus = +d.seat; UI.potSig = ''; render(); break;
@@ -260,7 +267,7 @@ document.addEventListener('click', ev => {
     case 'gfx': setGfx && setGfx(d.v); renderMenu(); break;
     case 'menu': showStart(); break;
     case 'start': newGame(d.m, optObj()); break;   // W471: Play is always a clean game; Learn to play is the coached one
-    case 'opt': { const o = optObj(); if (d.k === 'np') setNp(+d.v); else if (d.k === 'sets') o.sets = d.v === 'random' ? 'random' : +d.v; renderStart(); break; }
+    case 'opt': { const o = optObj(); if (d.k === 'np') setNp(+d.v); else if (d.k === 'tubes') o.tubes = +d.v; else if (d.k === 'sets') o.sets = d.v === 'random' ? 'random' : +d.v; renderStart(); break; }
     case 'lvall': { const o = optObj(); o.lvBy = Object.assign({}, o.lvBy); [0, 1, 2, 3].forEach(c => { if (c !== o.me) o.lvBy[c] = d.v; }); renderStart(); break; }
     case 'lv': { const o = optObj(); o.lvBy = Object.assign({}, o.lvBy); o.lvBy[+d.c] = d.v; renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;

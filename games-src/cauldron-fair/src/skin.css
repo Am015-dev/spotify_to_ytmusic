@@ -420,3 +420,12 @@ html:not(.px) #bd.rivalpot #cpot{filter:hue-rotate(170deg)}
   html body .mkt .stalls .tok{min-height:150px}
   html body .mkt .stalls .sdo,html body .mkt .sinfo,html body .mkt .sinfo *{font-size:19px!important}
 }
+
+/* the test-tube side of the pots: a wooden rack with 13 glasses under your name line */
+#tubes{flex:0 0 auto;width:100%;display:flex;justify-content:center;padding:2px 6px;box-sizing:border-box;z-index:3}
+.tubes{appearance:none;font:inherit;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;width:100%;max-width:560px;min-height:44px;padding:4px 5px 7px;box-sizing:border-box;border:0;border-bottom:6px solid #6b3f1c;border-radius:6px;background:#a9713d;cursor:pointer}
+.tb{display:flex;align-items:center;justify-content:center;height:34px;border-radius:3px 3px 12px 12px;border:1.5px solid #eef6f4;background:#2c4a52;color:#fff6dc;overflow:hidden}
+.tb b{font-size:16px;font-weight:900}.tb.pt{background:#7a4a1a}.tb svg,.tb img{width:22px;height:22px;flex:none}
+.tb.past{opacity:.4}.tb.here{background:#dff3ff;border-color:#fff;outline:2px solid #ffd75a}.tb.lit{border-color:#ffd75a;box-shadow:0 0 0 2px #ffd75a}
+.dec .tubes,#qbox .tubes{margin:4px auto 8px}
+html:not(.ph) .tb{height:44px}html:not(.ph) .tb b{font-size:20px}html:not(.ph) .tb svg,html:not(.ph) .tb img{width:28px;height:28px}
