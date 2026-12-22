@@ -22,9 +22,9 @@ function ttlImg(land) { const im = h('img.ttl-bg', { src: ttlSrc(land), alt: '' 
 function titleEl() {
   const bg = ART.title ? ttlImg(ART.title) : h('div.ttl-bg.ttl-plain'), sv = hasSave(), done = flown(), camp = !!window.CAMPAIGN && typeof campLine === 'function';   // the amber button: the first flight until it was landed once, then the full flight
   return h('div.ttl', bg, h('div.ttl-in', h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Final Approach')), h('p.tag', 'Two seats. Eight dice. One runway.'),
-    h('div.tbtns', tutEl('tbtn' + (done ? '' : '.go')), h('button.tbtn' + (done ? '.go' : ''), { 'data-a': 'play', type: 'button' }, h('b', 'Play the full flight'), h('span', 'Seven rounds with Ravi')),
-      camp ? h('button.tbtn', { 'data-a': 'camp', type: 'button' }, h('b', 'Story'), h('span', campLine())) : null,
-      h('div.qrow', h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'), sv ? h('button.qseg', { 'data-a': 'loadsave', type: 'button' }, 'Resume') : null))));
+    h('div.tbtns', done ? h('button.tbtn.go', { 'data-a': 'play', type: 'button' }, h('b', 'Play the full flight'), h('span', 'Seven rounds with Ravi')) : tutEl('tbtn.go'),
+      h('div.qrow', done ? h('button.qseg', { 'data-a': 'offeryes', type: 'button' }, 'First flight') : h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Full flight'),
+        camp ? h('button.qseg', { 'data-a': 'camp', type: 'button' }, 'Story') : null, h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'), sv ? h('button.qseg', { 'data-a': 'loadsave', type: 'button' }, 'Resume') : null))));
 }
 function roleCard(s) {
   const o = optObj(), c = D.crew[s], on = o.role === s;
