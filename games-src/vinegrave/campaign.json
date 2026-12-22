@@ -127,9 +127,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j0",
+     "medium": "j24",
+     "hard": "j36"
     }
    },
    "twist": null,
@@ -165,7 +165,8 @@
     {
      "type": "relic",
      "id": "cup",
-     "text": "A find: a cup"
+     "text": "A find for your cloth",
+     "name": "Cup"
     }
    ],
    "easier": {
@@ -201,9 +202,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j7",
+     "medium": "j32",
+     "hard": "j39"
     }
    },
    "twist": {
@@ -249,7 +250,8 @@
     {
      "type": "relic",
      "id": "bowl",
-     "text": "A find: a bowl"
+     "text": "A find for your cloth",
+     "name": "Bowl"
     }
    ],
    "easier": {
@@ -291,9 +293,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j8",
+     "medium": "j25",
+     "hard": "j39"
     }
    },
    "twist": {
@@ -337,7 +339,8 @@
     {
      "type": "relic",
      "id": "napkin",
-     "text": "A find: a napkin ring"
+     "text": "A find for your cloth",
+     "name": "Napkin ring"
     }
    ],
    "easier": {
@@ -377,9 +380,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j21",
+     "medium": "j29",
+     "hard": "j44"
     }
    },
    "twist": {
@@ -425,7 +428,8 @@
     {
      "type": "relic",
      "id": "spoon",
-     "text": "A find: a spoon"
+     "text": "A find for your cloth",
+     "name": "Spoon"
     }
    ],
    "easier": {
@@ -466,9 +470,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j23",
+     "medium": "j34",
+     "hard": "j44"
     }
    },
    "twist": {
@@ -514,7 +518,8 @@
     {
      "type": "relic",
      "id": "salt",
-     "text": "A find: a salt pot"
+     "text": "A find for your cloth",
+     "name": "Salt pot"
     }
    ],
    "easier": {
@@ -557,9 +562,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j26",
+     "medium": "j40",
+     "hard": "j47"
     }
    },
    "twist": {
@@ -599,7 +604,8 @@
     {
      "type": "relic",
      "id": "ladle",
-     "text": "A find: a soup ladle"
+     "text": "A find for your cloth",
+     "name": "Soup ladle"
     }
    ],
    "easier": {
@@ -643,9 +649,9 @@
     ],
     "n": 3,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j21",
+     "medium": "j28",
+     "hard": "j37"
     }
    },
    "twist": null,
@@ -663,10 +669,10 @@
      }
     },
     {
-     "text": "Reach the temple",
+     "text": "Reach step 6 of the climb",
      "test": {
       "k": "glass",
-      "v": 8
+      "v": 6
      }
     },
     {
@@ -681,7 +687,8 @@
     {
      "type": "relic",
      "id": "plate",
-     "text": "A find: a plate"
+     "text": "A find for your cloth",
+     "name": "Plate"
     }
    ],
    "easier": {
@@ -717,9 +724,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j32",
+     "medium": "j44",
+     "hard": "j67"
     }
    },
    "twist": null,
@@ -755,7 +762,8 @@
     {
      "type": "relic",
      "id": "jug",
-     "text": "A find: a milk jug"
+     "text": "A find for your cloth",
+     "name": "Milk jug"
     }
    ],
    "easier": {
@@ -797,9 +805,9 @@
     ],
     "n": 3,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j22",
+     "medium": "j29",
+     "hard": "j42"
     }
    },
    "twist": {
@@ -839,7 +847,8 @@
     {
      "type": "relic",
      "id": "fork",
-     "text": "A find: a fork"
+     "text": "A find for your cloth",
+     "name": "Fork"
     }
    ],
    "easier": {
@@ -879,9 +888,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j42",
+     "medium": "j49",
+     "hard": "j78"
     }
    },
    "twist": null,
@@ -899,10 +908,10 @@
      }
     },
     {
-     "text": "Reach step 5 of the climb",
+     "text": "Reach step 4 of the climb",
      "test": {
       "k": "glass",
-      "v": 5
+      "v": 4
      }
     },
     {
@@ -917,7 +926,8 @@
     {
      "type": "relic",
      "id": "teapot",
-     "text": "A find: a teapot"
+     "text": "A find for your cloth",
+     "name": "Teapot"
     }
    ],
    "easier": {
@@ -953,9 +963,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j41",
+     "medium": "j47",
+     "hard": "j59"
     }
    },
    "twist": null,
@@ -991,7 +1001,8 @@
     {
      "type": "relic",
      "id": "sieve",
-     "text": "A find: a sieve"
+     "text": "A find for your cloth",
+     "name": "Sieve"
     }
    ],
    "easier": {
@@ -1028,9 +1039,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j43",
+     "medium": "j49",
+     "hard": "j72"
     }
    },
    "twist": {
@@ -1051,10 +1062,10 @@
      }
     },
     {
-     "text": "Reach the temple",
+     "text": "Reach step 6 of the climb",
      "test": {
       "k": "glass",
-      "v": 8
+      "v": 6
      }
     },
     {
@@ -1069,7 +1080,8 @@
     {
      "type": "relic",
      "id": "butter",
-     "text": "A find: a butter dish"
+     "text": "A find for your cloth",
+     "name": "Butter dish"
     }
    ],
    "easier": {
@@ -1112,8 +1124,8 @@
     ],
     "n": 3,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
+     "easy": "j34",
+     "medium": "j40",
      "hard": "j50"
     }
    },
@@ -1154,7 +1166,8 @@
     {
      "type": "relic",
      "id": "pepper",
-     "text": "A find: a pepper pot"
+     "text": "A find for your cloth",
+     "name": "Pepper pot"
     }
    ],
    "easier": {
@@ -1193,9 +1206,9 @@
     ],
     "n": 2,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j50",
+     "medium": "j58",
+     "hard": "j85"
     }
    },
    "twist": {
@@ -1234,7 +1247,8 @@
     {
      "type": "relic",
      "id": "lid",
-     "text": "A find: the lid of a pot"
+     "text": "A find for your cloth",
+     "name": "Lid of a pot"
     }
    ],
    "easier": {
@@ -1279,9 +1293,9 @@
     ],
     "n": 3,
     "skills": {
-     "easy": "j10",
-     "medium": "j30",
-     "hard": "j50"
+     "easy": "j36",
+     "medium": "j41",
+     "hard": "j62"
     }
    },
    "twist": {
@@ -1321,7 +1335,8 @@
     {
      "type": "relic",
      "id": "pot",
-     "text": "A find: the soup pot"
+     "text": "A find for your cloth",
+     "name": "Soup pot"
     }
    ],
    "easier": {

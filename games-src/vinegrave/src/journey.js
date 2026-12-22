@@ -1,6 +1,16 @@
 // ===================== the journey, loaded before ui.js (shell/gx-journey.js): 15 stops across the island. Words campaign.json and journey-story.json, picture place.js, people cast.js =====================
 function campFinds() { try { return GXC.unlocked().filter(u => u.type === 'relic').map(u => u.id); } catch (e) { return []; } }
+// the stage (shell/gx-story.js): our people, things and backdrops from cast.js
+GXStory.init({
+  story: window.JSTORY, colours: id => ({ you: '#1c7f76', pell: '#37643a', tamsin: '#8a5a10', okoro: '#5d3f86', mira: '#a03c5e', quell: '#1d3f6b', sal: '#5b6824', lowe: '#48602c', vane: '#6e1f2e', clerk: '#5b6370', juno: '#a93a2c', eater: '#7a5a28', warden: '#56605a', cat: '#8a5f22' })[id],
+  figures: id => { const pen = x => `<g stroke="#4b3626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${x}</g>`, f = { box: [130, 200], size: id === 'cat' ? .8 : id === 'warden' ? 1.15 : 1, moods: ['oh', 'sad', 'cross', 'sly', 'flat'], svg: m => pen(`<g transform="translate(5 14)">${CAST.person(id, m)}</g>`) }, a = CAST.arm(id);
+    if (a) f.arms = { box: [30, 66], pivot: [15, 10], hand: [15, 56], at: [[34, 124], [96, 124]], svg: pen(`<g transform="translate(15 10)">${a}</g>`) }; else f.hand = [65, 140]; return f; },
+  things: id => ({ box: [100, 100], svg: `<g stroke="#4b3626" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">${CAST.thing(id)}</g>` }),
+  backdrops: id => CAST.backs(id)
+});
+const campStage = GXStory.hooks({ how: () => { const m = campMetrics(G).margin; return m <= 3 ? 'close' : m >= 14 ? 'big' : ''; } });
 const campHooks = {
+  beforeStop: campStage.beforeStop, afterStop: campStage.afterStop,
   markName: 'flag', extra: 'rival', done: 'The lamp is lit. Supper is at seven.',
   figure: id => CAST.figure(id), me: () => CAST.figure('you'),
   mark: on => `<path d="M6 19V2" stroke="#4b3626" stroke-width="2.6" stroke-linecap="round"/><path d="M6 2H21L17 7L21 12H6Z" fill="${on ? '#dc5844' : '#e6dcc6'}" stroke="${on ? '#8d2f24' : '#a99c80'}" stroke-width="1.6" stroke-linejoin="round"/>`,

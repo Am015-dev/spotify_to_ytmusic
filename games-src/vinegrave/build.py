@@ -10,14 +10,15 @@ mus = sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path
 pre = 'window.VG_MUSIC=' + json.dumps(mus) + ';\n'
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'),
-       'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(D, 'lessons.js'), 'gx-journey.js': SH('gx-journey.js'), 'gx-campaign.js': SH('gx-campaign.js'), 'campaign-data.js': None, 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
+       'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(D, 'lessons.js'), 'gx-journey.js': SH('gx-journey.js'), 'gx-story.js': SH('gx-story.js'), 'gx-campaign.js': SH('gx-campaign.js'), 'campaign-data.js': None, 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
        'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'pics.js': os.path.join(S, 'pics.js'), 'cast.js': os.path.join(S, 'cast.js'), 'place.js': os.path.join(S, 'place.js'), 'journey.js': os.path.join(S, 'journey.js'), 'ui.js': os.path.join(D, 'ui.js')}
-css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-campaign.css', 'gx-journey.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css'))
+css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-campaign.css', 'gx-journey.css', 'gx-story.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
-    if f == 'campaign-data.js': src = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'
+    if f == 'campaign-data.js': src = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'\
+        + '\nwindow.JSTORY = ' + json.dumps(json.load(open(os.path.join(D, 'journey-story.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'
     else: src = rd(p)
     if f == 'data.js': src = pre + src
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')

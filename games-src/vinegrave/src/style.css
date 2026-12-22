@@ -380,3 +380,4 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 #barstat .td{white-space:nowrap;margin-left:7px;padding-left:7px;border-left:2px solid var(--line)}#barstat .td svg{width:17px;height:15px;vertical-align:-2px;margin-right:3px}#barstat .td.done{color:#2f6d2f}
 .goal.today{box-shadow:0 0 0 3px var(--gold),var(--sh)}
 @media (max-width:759px){#barstat{padding:8px 6px}#barstat .td{margin-left:3px;padding-left:4px;border-left-width:1px}#barstat .td svg{margin-right:1px;width:14px}}
+:root{--gxs-room:#5e3f22;--gxs-cloth:#b3472f;--gxs-cloth2:#97391f;--gxs-sky:#a9dcf0;--gxs-paper:#fffaf0;--gxs-ink:#3f2f22;--gxs-go:#b3472f;--gxs-mark:#b3472f;--gxs-mark-off:#e3d3b6;--gxs-font:inherit}
