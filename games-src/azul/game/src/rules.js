@@ -102,7 +102,13 @@ const PAGES=[
   ['table',[['Players','Taken out','Added'],['2','1 of each colour','5 prisms'],['3 or 4','2 of each colour','10 prisms']]],
   ['line','Both Unmarked wall and Prism tiles can be on at once.'],
   ['line','<b>Tile list</b> in the menu shows every tile, token and score, and the colours of the printed wall.']]},
- {id:'ours',title:'Journey, orders and surprise',blocks:[
+  {id:'odd',title:'Odd pair of kilns',blocks:[
+   ['line','Choose <b>Odd pair</b> under Kilns in Quick game, More options. Two kilns are swapped for special ones.'],
+   ['heading','Walled kiln'],['line','The tiles you leave stay on it. It is empty only when all are taken.'],
+   ['heading','Sharing kiln'],['line','You send the tiles you leave to the kiln on its left or right. You may split them, but one colour stays together.'],
+   ['heading','Doubling chips'],['line','There is one chip for each colour. Once a game, when a tile goes to your wall, you may take the chip of its colour. That tile scores double.'],
+   ['note','A chip never doubles end bonuses or the floor.']]},
+  {id:'ours',title:'Journey, orders and surprise',blocks:[
   ['line','These are our own additions.'],
   ['line','A <b>Journey</b> stop or a <b>Surprise me</b> game may change what pays or when the game ends. The card says so before you play.'],
   ['line','Every change holds for everyone at the table. Nobody starts ahead.'],
@@ -112,7 +118,6 @@ const PAGES=[
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow the published game. Names, card text and art are our own.'],
   ['line','<b>Not included:</b> the expansion wall boards (C and D sides). We could not confirm where their coloured spaces sit.'],
-  ['line','<b>Not included:</b> the special kiln promo. We could not find what its kilns do.'],
   ['line','There is no solo mode.']]}];
 GXR.init({key:'sunglaze',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fdf6e6',ink:'#2a1608',soft:'#5a4330',line:'#dcc79a',head:'#23407a',headInk:'#fff6dc',go:'#e0a53a',goInk:'#2a1608'}});

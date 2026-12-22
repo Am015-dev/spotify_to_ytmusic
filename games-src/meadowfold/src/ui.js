@@ -25,8 +25,9 @@ var SND = (function () {
 })();
 
 // ---------- geometry ----------
-function hexXY(k, r) { var p = E.cells(G.side).pos[k], c = p[0], row = p[1]; return [r + c * 1.5 * r, r * R3 / 2 + r * R3 * (row + (c & 1 ? .5 : 0))]; }
-function boardWH(r) { var cols = MF.BOARDS[G.side]; var maxH = 0; cols.forEach(function (n, c) { maxH = Math.max(maxH, (n + (c & 1 ? .5 : 0))); }); return [r * 2 + (cols.length - 1) * 1.5 * r, r * R3 * maxH]; }
+function hexXY(k, r) { var p = E.cells(G.side).pos[k]; return colXY(p[0], p[1], r); }
+function colXY(c, row, r) { return [r + c * 1.5 * r, r * R3 / 2 + r * R3 * (row + (c & 1 ? .5 : 0))]; }
+function boardWH(r) { var cols = MF.BOARDS[G.side], st = MF.START[G.side] || []; var maxH = 0; cols.forEach(function (n, c) { maxH = Math.max(maxH, (n + (st[c] || 0) + (c & 1 ? .5 : 0))); }); return [r * 2 + (cols.length - 1) * 1.5 * r, r * R3 * maxH]; }
 
 // ---------- new game / flow ----------
 function newGame(o) {
@@ -207,11 +208,11 @@ function renderScorep() {
   var b = $('#scorebody'); if (!b || !G || UI.pp !== 'scorep') return;
   var ei = endInfo(), SC = G.seats.map(function (x) { return E.score(x); }), col = function (q) { return SC.map(function (o, i) { return '<td class="n' + (i ? ' foe' : '') + '">' + o[q] + '</td>'; }).join(''); };
   var rows = {
-    trees: ['A tree is leaves on 0-2 trunks.', ladder([['1 high', '1'], ['2 high', '3'], ['3 high', '7']]) + '<em>Bare trunks score 0.</em>'],
+    trees: ['A tree is leaves on 0-2 trunks.', G.side === 'D' ? ladder([['1 high', '2'], ['2 high', '4'], ['3 high', '9']]) + '<em>0 on a dry hex. Water next to it wakes it up.</em>' : ladder([['1 high', '1'], ['2 high', '3'], ['3 high', '7']]) + '<em>Bare trunks score 0.</em>'],
     mounts: ['Grey tokens stack up to 3.', ladder([['1 high', '1'], ['2 high', '3'], ['3 high', '7']]) + '<em>Only when touching another mountain.</em>'],
-    fields: ['Yellow fields never stack.', ladder([['group of 2+', '5']]) + '<em>A lone field scores 0.</em>'],
-    builds: ['A red building sits on one grey, trunk or red.', ladder([['3+ colours touch it', '5']])],
-    water: G.side === 'A' ? ['Blue water: your longest river counts.', ladder([['2', '2'], ['3', '5'], ['4', '8'], ['5', '11'], ['6', '15'], ['+1', '+4']])] : ['Water splits your valley into islands.', ladder([['each island', '5']]) + '<em>Empty hexes count as land.</em>'],
+    fields: ['Yellow fields never stack.', ladder([['group of 2+', G.side === 'D' ? '6' : '5']]) + (G.side === 'D' ? '<em>One hex of the group must not be dry.</em>' : '<em>A lone field scores 0.</em>')],
+    builds: ['A red building sits on one grey, trunk or red.', G.side === 'C' ? ladder([['4+ colours touch it', '8']]) : ladder([['3+ colours touch it', '5']])],
+    water: G.side !== 'B' ? ['Blue water: your longest river counts.', ladder([['2', '2'], ['3', '5'], ['4', '8'], ['5', '11'], ['6', '15'], ['+1', '+4']])] : ['Water splits your valley into islands.', ladder([['each island', '5']]) + '<em>Empty hexes count as land.</em>'],
     animals: ['Each animal card scores its highest number showing.', '<em>Settle animals to uncover bigger numbers.</em>'],
     spirit: ['Your spirit card scores its own bonus once settled.', '<em>See it under My cards.</em>']
   };
@@ -248,11 +249,12 @@ function valleySVG(s, o) {
   var h = ART.defs(f);
   h += '<g filter="url(#' + f + 'sh2)">' + C.list.map(function (k) { var xy = hexXY(k, r); return '<polygon points="' + ART.hexPts(xy[0], xy[1] + 8, r + 9) + '" class="edge"/>'; }).join('') + '</g>';
   h += '<g>' + C.list.map(function (k) { var xy = hexXY(k, r); return '<polygon points="' + ART.hexPts(xy[0], xy[1], r + 9) + '" class="plate"/>'; }).join('') + '</g>';
+  Object.keys(MF.HOLES[G.side] || {}).forEach(function (k) { var p = k.split(','), xy = colXY(+p[0], +p[1], r); h += ART.pit(xy[0], xy[1], r); });
   var gh = '';   // the +N pills: drawn after every hex so no token covers them
   C.list.slice().sort(function (a, b) { return hexXY(a, r)[1] - hexXY(b, r)[1]; }).forEach(function (k) {
-    var xy = hexXY(k, r), st = s.board[k] || [], g = glow[k], cls = 'hx' + (g ? (o.still ? ' fitk' : ' glow') + (g === 2 ? ' home' : '') : '') + (o.flash === k ? ' land' : '') + (o.aim === k ? ' aim' : '') + (hp && hp.k === k ? ' hint' : '') + (plan[k] ? ' plan' : '');
+    var xy = hexXY(k, r), st = s.board[k] || [], g = glow[k], cls = 'hx' + (g ? (o.still ? ' fitk' : ' glow') + (g === 2 ? ' home' : '') : '') + (o.flash === k ? ' land' : '') + (o.aim === k ? ' aim' : '') + (hp && hp.k === k ? ' hint' : '') + (plan[k] ? ' plan' : '') + (E.dry(s, k) ? ' dry' : '');
     h += '<g class="' + cls + '"' + (o.still ? '' : ' data-k="' + k + '"') + (plan[k] ? ' data-need="' + esc(plan[k].t) + '"' : '') + (g && !o.still ? ' data-legal="1"' : '') + '>';
-    h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 2) + '" class="cell"/>';
+    h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 2) + '" class="cell"/>' + (E.dry(s, k) ? ART.cracks(xy[0], xy[1], r) : '');
     if (g) h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 4) + '" class="ring"/>';
     if (plan[k]) h += '<g class="ghost">' + ART.terrain(st.concat(plan[k].add), xy[0], xy[1], r, f) + '</g>';
     if (o.marks && o.marks[k]) h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 4) + '" class="rmark"/>';
@@ -323,11 +325,11 @@ function explain(s, b0, b1, k, mv) {
   cats().forEach(function (c) {
     var d = (b1[c[0]] || 0) - (b0[c[0]] || 0); if (!d) return;
     var why = '';
-    if (c[0] === 'trees') why = st[hgt - 1] === 'leaf' ? 'tree ' + hgt + ' tall' : 'taller tree';
+    if (c[0] === 'trees') why = G.side === 'D' && st[hgt - 1] === 'water' ? 'water reached it' : st[hgt - 1] === 'leaf' ? 'tree ' + hgt + ' tall' : 'taller tree';
     if (c[0] === 'mounts') why = d > 0 ? 'peaks touching' : 'peak changed';
-    if (c[0] === 'fields') why = d > 0 ? 'a group of 2+' : 'two groups joined';
-    if (c[0] === 'builds') why = '3 colours touch it';
-    if (c[0] === 'water') why = G.side === 'A' ? 'river ' + b1.river + ' long' : b1.islands + ' island' + (b1.islands > 1 ? 's' : '');
+    if (c[0] === 'fields') why = G.side === 'D' && st[hgt - 1] === 'water' ? 'water reached them' : d > 0 ? 'a group of 2+' : 'two groups joined';
+    if (c[0] === 'builds') why = (G.side === 'C' ? 4 : 3) + ' colours touch it';
+    if (c[0] === 'water') why = G.side !== 'B' ? 'river ' + b1.river + ' long' : b1.islands + ' island' + (b1.islands > 1 ? 's' : '');
     if (c[0] === 'animals') why = (mv && mv.name ? mv.name + ' moved in' : 'animal moved in');
     if (c[0] === 'spirit') why = 'spirit bonus';
     out.push({ c: c[0], d: d, why: why, label: c[1] });
@@ -361,19 +363,17 @@ function needFor(st, n, cube) {   // tokens to add so this hex shows n, or null 
   return null;
 }
 function planFor(s, id) {   // cheapest way to build this card's habitat on s: {cost, labels{k:'+1 grey'}, add{colour:n}}
-  var pat = E.card(id).pat, C = E.cells(G.side), best = null;
-  C.list.forEach(function (o) {
-    for (var rot = 0; rot < 6; rot++) {
-      var k = o, cost = 0, ok = true, adds = {};
+  var pat = E.card(id).pat, best = null;
+  E.ways(G.side, id).forEach(function (w) {
+      var k, cost = 0, ok = true, adds = {};
       for (var i = 0; i < pat.length; i++) {
-        if (i) { k = E.step(G.side, k, pat[i].d + rot); if (!k) { ok = false; break; } }
+        k = w.ks[i];
         var nd = needFor(s.board[k] || [], pat[i].n, !!s.cubes[k] && !(pat[i].cube && false));
         if (pat[i].cube && s.cubes[k]) nd = null;
         if (!nd) { ok = false; break; }
         if (nd.length) { adds[k] = nd; cost += nd.length; }
       }
       if (ok && (!best || cost < best.cost)) best = { cost: cost, adds: adds };
-    }
   });
   if (!best) return null;
   var labels = {}, tot = {};
@@ -420,7 +420,7 @@ function spiritText(k) { return { fieldsBig: 'Fields: 2 each, 10 if 3+', fieldsA
 function planBadge(pl) { if (!pl) return '<span class="rdy nob">No room</span>'; if (!pl.cost) return '<span class="rdy fitb">Fits now</span>'; return '<span class="rdy farb">Needs ' + pl.cost + '<i> token' + (pl.cost > 1 ? 's' : '') + '</i></span>'; }
 function cardHTML(id, o) {
   o = o || {}; var c = E.card(id);
-  return '<button type="button" class="acard' + (c.pts ? '' : ' spirit') + (o.sel ? ' sel' : '') + (o.ready ? ' ready' : '') + (o.hint ? ' hint' : '') + (o.dim ? ' dim' : '') + (o.can || o.ready ? ' playable' : '') + '" ' + (o.attr || '') + ' aria-label="' + esc(c.name) + (c.pts ? ', animal card' : ', spirit card') + (o.ready ? ', home ready' : '') + '">' +
+  return '<button type="button" class="acard' + (c.pts ? '' : ' spirit') + (id > 50 ? ' box3' : '') + (o.sel ? ' sel' : '') + (o.ready ? ' ready' : '') + (o.hint ? ' hint' : '') + (o.dim ? ' dim' : '') + (o.can || o.ready ? ' playable' : '') + '" ' + (o.attr || '') + ' aria-label="' + esc(c.name) + (c.pts ? ', animal card' : ', spirit card') + (o.ready ? ', home ready' : '') + '">' +
     '<span class="ahead"><svg viewBox="0 0 30 30" aria-hidden="true">' + ART.defs('a' + id) + ART.animal(c.an, 15, 15, 28, c.pts ? '#4a3020' : '#6a4496', 'a' + id) + '</svg><span class="nm">' + esc(c.name.replace(/^Spirit of the /, '')) + '</span></span>' +
     cardSVG(id) + trackHTML(id, o.left) + (o.ready ? '<span class="rdy">Ready</span>' : o.fit ? '<span class="rdy fitb">Fits now</span>' : o.showPlan ? planBadge(o.plan) : '') + '</button>';
 }
@@ -466,6 +466,7 @@ function renderDock() {
   renderStrip(rowH, mineH, 'Animals to invite' + (canTake ? ' <em>take 1</em>' : ''), mineL);
   UI.justCard = null;
 }
+function tokenTip(c) { return G.side === 'C' && c === 'build' ? 'On grey, trunk or red. 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
 var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: 'On grey, trunk or red. 3 colours around: 5.' };
 function renderLine() {   // one instruction (bold) and one short reason; during a rival's turn: what it does, then the result
   var b = '', t = '', T = G.turn, s = E.seat(), c = T.hand[UI.sel && UI.sel.kind === 'tok' ? UI.sel.h : 0] || T.hand[0];
@@ -476,7 +477,7 @@ function renderLine() {   // one instruction (bold) and one short reason; during
   else if (s.offer) b = 'Keep one spirit card';
   else if (UI.sel && UI.sel.kind === 'card') { var gl = $$('#map .glow').length, pl = $$('#map .plan').length; b = gl ? 'Tap a yellow hex to move in' : pl ? 'This habitat is not ready' : 'This habitat no longer fits'; t = pl && !gl ? 'Build the faded tokens first.' : ''; }
   else if (T.took < 0) { b = 'Tap a pocket: take 3 tokens'; t = UI.said || UI.recap || (!T.tookCard && E.active(s) < 4 ? 'You may also invite one animal.' : ''); }
-  else if (T.hand.length) { b = 'Place ' + A1[c] + ' on a yellow hex'; t = UI.said || TOKEN_TIP[c]; }
+  else if (T.hand.length) { b = 'Place ' + A1[c] + ' on a yellow hex'; t = UI.said || tokenTip(c); }
   else if (E.moves().some(function (m) { return m.t === 'cube'; })) { b = 'An animal can move in'; t = 'Tap the card marked Ready.'; }
   else { b = 'All placed. End your turn'; t = UI.said; }
   $('#line').innerHTML = '<b>' + esc(b) + '</b>' + (t ? ' <span>' + esc(t) + '</span>' : ''); $('#tray').classList.toggle('rv', !!((UI.busy || s.ai) && !G.over));
@@ -559,14 +560,14 @@ function dragInit() {
 function bump(sel) { var e = $(sel); if (!e) return; e.classList.add('bump'); setTimeout(function () { e.classList.toggle('bump', false); }, 350); }
 // tap a piece on any valley: what it is and what it is worth
 function describe(s, k) {
-  var st = s.board[k] || [], h = st.length, top = st[h - 1], cv = s.cubes[k], v = [0, 1, 3, 7][h], t;
-  if (!h) return 'An empty hex.';
-  if (top === 'leaf') t = 'A tree ' + h + ' high: worth ' + v + '.';
+  var st = s.board[k] || [], h = st.length, top = st[h - 1], cv = s.cubes[k], v = [0, 1, 3, 7][h], t, dry = E.dry(s, k);
+  if (!h) return dry ? 'A dry hex: trees here score 0 until water lies next to it.' : 'An empty hex.';
+  if (top === 'leaf') t = 'A tree ' + h + ' high: worth ' + (G.side !== 'D' ? v : dry ? '0 on dry land. Put water next to it' : [0, 2, 4, 9][h]) + '.';
   if (top === 'mount') t = 'A mountain ' + h + ' high: ' + (E.nb(G.side, k).some(function (y) { var q = s.board[y] || []; return q[q.length - 1] === 'mount'; }) ? 'worth ' + v + '.' : 'worth ' + v + ' once it touches another.');
   if (top === 'trunk') t = (h > 1 ? 'Two trunks' : 'A trunk') + ': worth 0 until leaves go on top.';
-  if (top === 'water') t = G.side === 'A' ? 'Water: your longest river scores.' : 'Water: it splits land into islands, 5 each.';
-  if (top === 'field') t = 'A field: each group of 2 or more scores 5.';
-  if (top === 'build') t = h > 1 ? 'A building: 5 when 3 colours touch it.' : 'A red token: it needs one more red to be a building.';
+  if (top === 'water') t = G.side !== 'B' ? 'Water: your longest river scores.' : 'Water: it splits land into islands, 5 each.';
+  if (top === 'field') t = G.side === 'D' ? 'A field: a group of 2 or more scores 6, if one of its hexes is not dry.' : 'A field: each group of 2 or more scores 5.';
+  if (top === 'build') t = h > 1 ? (G.side === 'C' ? 'A building: 8 when 4 colours touch it.' : 'A building: 5 when 3 colours touch it.') : 'A red token: it needs one more red to be a building.';
   return t + (cv ? ' ' + E.card(typeof cv === 'number' ? cv : +String(cv).slice(1)).name.replace(/^Spirit/, 'The Spirit') + ' lives here.' : '');
 }
 function whyNot(s, k, c) {
@@ -604,7 +605,7 @@ function bigCard(i, idOnly, owner) {
     (why ? '<p class="why">' + why + '</p>' : '') +
     '<div class="bigacts">' + (can ? '<button type="button" class="btn ' + (warn ? 'ghostb' : 'primary') + '" id="takeB">' + (warn ? 'Invite anyway' : 'Invite this animal') + '</button>' : '') + (mine && G.solo && E.legal({ t: 'swap', i: i }) ? '<button type="button" class="btn ghostb" id="swapB">Swap for a new card</button>' : '') + '</div>' +
     '<div class="bigrow"><figure>' + cardSVG(id, null, true) + '<figcaption>Habitat to build</figcaption></figure><figure><svg class="pvmap" viewBox="' + mv.vb + '" role="img" aria-label="Where it fits on ' + whose + '">' + mv.html + '</svg><figcaption>Where it fits</figcaption></figure></div>' +
-    '<p class="trk">' + (c.pts ? 'The animal lives where its picture is. Turn the habitat any way. Each animal you settle uncovers the next number; you score the highest one.' : 'Settle the spirit once. Its bonus counts at the end.') + '</p>';
+    '<p class="trk">' + (c.pts ? 'The animal lives where its picture is. Turn the habitat any way' + (id > 50 ? ' or mirror it' : '') + '. Each animal you settle uncovers the next number; you score the highest one.' : 'Settle the spirit once. Its bonus counts at the end.') + '</p>';
   GX.drawer('bigd', c.pts ? 'Animal card' : 'Spirit card', b, false); GX.show('bigd'); if (window.tutRender) tutRender();
   $$('#board .glow, #dock .playable').forEach(function (e) { e.classList.toggle('glow', false); e.classList.toggle('playable', false); });   // the sheet covers them; glows return on close
   var tk = $('#takeB'); if (tk) tk.onclick = function () { GX.close(); act({ t: 'card', i: i }); };
@@ -636,10 +637,10 @@ function hint() {
 }
 
 // ---------- results, scores (the rules book is rules.js) ----------
-function scoreRows(s) { var sc = E.score(s); return [['Trees', sc.trees], ['Mountains', sc.mounts], ['Fields', sc.fields], ['Buildings', sc.builds], [G.side === 'A' ? 'River (' + sc.river + ')' : 'Islands (' + sc.islands + ')', sc.water], ['Animals', sc.animals], ['Spirit', sc.spirit], ['Total', sc.total]]; }
+function scoreRows(s) { var sc = E.score(s); return [['Trees', sc.trees], ['Mountains', sc.mounts], ['Fields', sc.fields], ['Buildings', sc.builds], [G.side !== 'B' ? 'River (' + sc.river + ')' : 'Islands (' + sc.islands + ')', sc.water], ['Animals', sc.animals], ['Spirit', sc.spirit], ['Total', sc.total]]; }
 function scoresHTML() {
   var rows = scoreRows(G.seats[0]).map(function (r, j) { if (j === 6 && !G.spirits) return ''; return '<tr' + (j === 7 ? ' class="tot"' : '') + '><th>' + r[0].replace(/ \(.*/, '') + '</th>' + G.seats.map(function (s) { return '<td>' + scoreRows(s)[j][1] + '</td>'; }).join('') + '</tr>'; }).join('');   // no Spirit row when spirits are off
-  return '<table class="sct"><tr><th></th>' + G.seats.map(function (s) { return '<th>' + esc(s.name) + '</th>'; }).join('') + '</tr>' + rows + '</table><p class="small">' + (G.side === 'A' ? 'River: longest line of water.' : 'Islands: land split by water.') + '</p>';
+  return '<table class="sct"><tr><th></th>' + G.seats.map(function (s) { return '<th>' + esc(s.name) + '</th>'; }).join('') + '</tr>' + rows + '</table><p class="small">' + (G.side !== 'B' ? 'River: longest line of water.' : 'Islands: land split by water.') + '</p>';
 }
 function whyWin() {   // one line: where the game was won or lost
   if (G.solo || G.np < 2) return '';
@@ -670,7 +671,7 @@ function showResults() {
 function showTitle() {
   clearTimeout(UI.aiT); UI.go = UI.next = UI.say = UI.look = UI.recap = null; UI.said = ''; UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
   var st = $('#start'); st.hidden = false; var hasSave = false; try { hasSave = !!localStorage.getItem('mf_save'); } catch (e) { }
-  var c = UI.setup || (UI.setup = { mode: 'quick', ai: 'easy', side: 'A', spirits: false, np: 2 });
+  var c = UI.setup || (UI.setup = Object.assign({ mode: 'quick', ai: 'easy', side: 'A', spirits: false, np: 2 }, boxesLoad()));
   var deco = '<svg class="tdeco" viewBox="0 0 360 170" aria-hidden="true">' + ART.defs('t') +
     '<path d="M0,120 C60,80 120,130 180,95 C240,60 300,110 360,80 L360,170 L0,170Z" fill="#cfe5c4" filter="url(#tsh2)"/>' +
     '<path d="M0,140 C80,115 150,150 220,125 C280,105 320,135 360,120 L360,170 L0,170Z" fill="#a9d39a" filter="url(#tsh2)"/>' +
@@ -682,22 +683,29 @@ function showTitle() {
     '<details class="opts"' + (UI.optOpen ? ' open' : '') + '><summary>Game options: ' + esc(optSum(c)) + '</summary><div class="setup"><label>Players</label>' + seg('mode', [['quick', 'Vs computer'], ['solo', 'Solo'], ['hot', 'Pass & play']], c.mode) +
     (c.mode === 'quick' ? '<label>Computer</label>' + seg('ai', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], c.ai) + '<label>Rivals</label>' + seg('np', [[2, '1'], [3, '2'], [4, '3']], c.np) : '') +
     (c.mode === 'hot' ? '<label>Players</label>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], c.np) : '') +
-    '<label>Board side</label>' + seg('side', [['A', 'A: river'], ['B', 'B: islands']], c.side) +
+    '<label>Board side</label>' + seg('side', [['A', 'A: river'], ['B', 'B: islands']], c.valley ? '' : c.side) +
     '<label>Spirit cards</label>' + seg('spirits', [['false', 'Off'], ['true', 'On']], c.spirits) +
+    '<h3 class="xh">Extra boxes</h3>' + BOXES.map(function (b) { return '<label>' + b.name + '</label>' + seg(b.k, b.opts, c[b.k] || b.opts[0][0]); }).join('') +
     '</div></details></div>';
-  $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; showTitle(); if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
+  $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'side') c.valley = ''; boxesSave(c); if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; showTitle(); if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
   $('#goB').onclick = function () { startFromSetup(); };
   if (window.JY) $('#joB').onclick = function () { JY.map(); };
   $('#tutB').onclick = function () { if (window.GXST) GXST.picker(); };
   var rb = $('#resB'); if (rb) rb.onclick = function () { if (!load()) newGame(); };
 }
-function optSum(c) { var m = { quick: 'vs computer', solo: 'solo', hot: 'pass & play' }[c.mode]; return m + (c.mode === 'quick' ? ', ' + c.ai.toLowerCase() + ', ' + (c.np - 1) + (c.np > 2 ? ' rivals' : ' rival') : c.mode === 'hot' ? ', ' + c.np + ' players' : '') + ', side ' + c.side + (c.spirits ? ', spirits' : ''); }
+function optSum(c) { var m = { quick: 'vs computer', solo: 'solo', hot: 'pass & play' }[c.mode]; return m + (c.mode === 'quick' ? ', ' + c.ai.toLowerCase() + ', ' + (c.np - 1) + (c.np > 2 ? ' rivals' : ' rival') : c.mode === 'hot' ? ', ' + c.np + ' players' : '') + ', side ' + (c.valley || c.side) + (c.spirits ? ', spirits' : '') + BOXES.map(function (b) { return b.k !== 'valley' && c[b.k] ? ', ' + b.short : ''; }).join(''); }
+// the extra boxes: one switch each, all off at first, the choice is remembered
+var BOXES = [{ k: 'valley', name: 'New valleys', opts: [['', 'Off'], ['C', 'C: city'], ['D', 'D: dry land']] },
+  { k: 'three', name: 'Three-colour homes', short: 'three-colour homes', opts: [['', 'Off'], ['1', 'On: 10 animals']] }];
+function boxesOn(c) { var o = {}; BOXES.forEach(function (b) { if (b.k !== 'valley' && c[b.k]) o[b.k] = true; }); return o; }
+function boxesLoad() { try { var d = JSON.parse(localStorage.getItem('mf_boxes') || '{}'), o = {}; BOXES.forEach(function (b) { if (b.opts.some(function (x) { return x[0] && x[0] === d[b.k]; })) o[b.k] = d[b.k]; }); return o; } catch (e) { return {}; } }
+function boxesSave(c) { var o = {}; BOXES.forEach(function (b) { if (c[b.k]) o[b.k] = c[b.k]; }); try { localStorage.setItem('mf_boxes', JSON.stringify(o)); } catch (e) { } }
 function startFromSetup() {
-  var c = UI.setup; UI.mode = c.mode;
-  if (c.mode === 'solo') return newGame({ np: 1, humans: 1, side: c.side, spirits: c.spirits });
-  if (c.mode === 'hot') return newGame({ np: c.np, humans: c.np, side: c.side, spirits: c.spirits, seats: Array.apply(null, Array(c.np)).map(function (x, i) { return { name: 'Player ' + (i + 1), ai: null }; }) });
+  var c = UI.setup, side = c.valley || c.side; UI.mode = c.mode;
+  if (c.mode === 'solo') return newGame(Object.assign(boxesOn(c), { np: 1, humans: 1, side: side, spirits: c.spirits }));
+  if (c.mode === 'hot') return newGame(Object.assign(boxesOn(c), { np: c.np, humans: c.np, side: side, spirits: c.spirits, seats: Array.apply(null, Array(c.np)).map(function (x, i) { return { name: 'Player ' + (i + 1), ai: null }; }) }));
   var names = ['You', 'Wren', 'Basil', 'Juniper'];
-  return newGame({ np: c.np, humans: 1, ai: c.ai, side: c.side, spirits: c.spirits, seats: names.slice(0, c.np).map(function (n, i) { return { name: c.np === 2 && i ? 'Rival' : n, ai: i ? c.ai : null }; }) });
+  return newGame(Object.assign(boxesOn(c), { np: c.np, humans: 1, ai: c.ai, side: side, spirits: c.spirits, seats: names.slice(0, c.np).map(function (n, i) { return { name: c.np === 2 && i ? 'Rival' : n, ai: i ? c.ai : null }; }) }));
 }
 function saveKey(m) { return m === 'journey' ? 'mf_save_j' : 'mf_save'; }   // a journey game never overwrites a normal one
 function save() { if (!G || G.over || UI.mode === 'tut' || UI.fast) return; try { localStorage.setItem(saveKey(UI.mode), JSON.stringify({ G: G, cfg: UI.cfg, mode: UI.mode })); } catch (e) { } }

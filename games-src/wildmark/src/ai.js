@@ -26,7 +26,7 @@
   var LOOSE = { gentle: [GENTLE_NOISE, GENTLE_TOK], easy: [+(window.WM_EASY_NOISE || 1), +(window.WM_EASY_TOK || 0.1)], novice: [+(window.WM_NOV_NOISE || 1.5), +(window.WM_NOV_TOK || 0.15)] };   // gentle = the default first-game rival: plays like normal but with a loose eye (noisy pair and tile choice, the animal sometimes goes anywhere)   // hard: points per majority-bonus swing (2-player)
   W.AI = {
     plan: function (G, level) {
-      W.curCards = G.cards;
+      W.use(G); if (G.lim === 10) W.ANI.forEach(function (a) { if (W.curCards[a] === 'x') W.curCards[a] = 'f'; });   // a hidden card: any group is a fair guess
       var s = G.seats[G.cur], env = s.env, sk = s.skill || null, st = sk && sk.style || null, lv = level || s.ai || 'normal', gentle = lv === 'gentle' || lv === 'easy' || lv === 'novice', novice = false, LS = LOOSE[lv];
       if (sk) { lv = 'normal'; gentle = true; LS = [dflt(sk.noise, 0.6), dflt(sk.tok, 0)]; }   // a skill seat plays the normal path (gentle branch on) with its own dials
       if (gentle) lv = 'normal'; var noise = gentle ? LS[0] : lv === 'easy' ? 6 : lv === 'normal' ? 0.6 : 0;
@@ -44,6 +44,7 @@
         var g = 0;
         T.forEach(function (tt) {
           var after = W.corridor(env, tt), d = after - before[tt];
+          if (G.way && !s.way[tt] && before[tt] < 5 && after >= 5) g += 2;   // the fifth tile opens a waymark
           g += d * (lv === 'easy' ? 0.7 : 1);
           if (riv) g += bw * (bon(after, riv[tt]) - bon(riv[tt], after) - bon(before[tt], riv[tt]) + bon(riv[tt], before[tt]));
         });
@@ -56,14 +57,14 @@
         if (dc[a] === undefined) { var oe = G.seats[1 - G.cur].env, bg = 0; W.tokSpots(oe, a).forEach(function (c) { var g = gainTok(oe, c, a); if (g > bg) bg = g; }); dc[a] = bg; }
         return dc[a];
       }
-      var spots = W.spots(env), endGame = s.done >= G.turns - 1, best = null;
+      var spots0 = W.spots(env), endGame = s.done >= G.turns - 1, best = null;
       function evalPair(tile, tok, cost) {
         // best tile placement (corridor gain + slot value) then best token spot given that placement.
         // token + slot parts do not depend on rotation, so they are computed once per spot.
-        var bt = null, rots = W.rots(tile), dv = dny ? dny * denyOf(tok) : 0;   // taking the pair takes the token out of the other seat's reach
+        var bt = null, spots = W.limited() ? W.spotsFor(env, tile) : spots0, rots = W.rots(tile), dv = dny && tok ? dny * denyOf(tok) : 0;   // taking the pair takes the token out of the other seat's reach
         for (var i = 0; i < spots.length; i++) {
-          var c = spots[i];
-          env[c] = { id: tile.id, t: tile.t, a: tile.a, key: tile.key, rot: rots[0], tok: null };
+          var c = spots[i]; if (W.limited()) rots = W.rotsAt(env, tile, c);
+          env[c] = { id: tile.id, t: tile.t, a: tile.a, n: tile.n, key: tile.key, rot: rots[0], tok: null }; if (G.lim === 9) W.curBan = c;
           var base = dv;
           if (!endGame) base += pot * slotVal(env, c, ctx) * 0.6;
           var tb = 0, tc = null;
@@ -79,16 +80,18 @@
           }
           delete env[c];
         }
-        bt.v -= cost; return bt;
+        W.curBan = null; bt.v -= cost; return bt;
       }
-      var acornV = endGame ? 1 : (hard ? 3.5 : 2.2);
+      var acornV = (endGame ? 1 : (hard ? 3.5 : 2.2)) * W.acornCost(G);
+      // outside the market: the keystone before the game, or a pair of the own row (quick rules)
+      if (G.stage === 'key' || G.stage === 'row') { (G.stage === 'key' ? G.keys.map(function (t) { return { tile: t, tok: null }; }) : s.row).forEach(function (x, j) { var ex = evalPair(x.tile, x.tok, 0); if (!best || ex.v > best.v) best = Object.assign(ex, { m: { t: G.stage, i: j } }); }); return { pick: best.m, place: { t: 'place', c: best.c, rot: best.rot }, tokC: best.tok, v: best.v }; }
       for (var i = 0; i < 4; i++) { var t = G.market.tiles[i], k = G.market.toks[i]; if (!t || !k) continue; var e = evalPair(t, k, 0); if (!best || e.v > best.v) best = Object.assign(e, { m: { t: 'take', i: i } }); }
       if (lv === 'easy' && (novice || rnd() < EASY_RANDOM)) {   // novice (the guided tutorial's rival) always grabs a random pair
           // easy: sometimes just grabs a random pair
         var ok = []; for (var r0 = 0; r0 < 4; r0++) if (G.market.tiles[r0] && G.market.toks[r0]) ok.push(r0);
         var ri = ok[Math.floor(rnd() * ok.length)], er = evalPair(G.market.tiles[ri], G.market.toks[ri], 0); best = Object.assign(er, { m: { t: 'take', i: ri } });
       }
-      if (s.acorns > 0 && lv !== 'easy') {
+      if (s.acorns >= W.acornCost(G) && lv !== 'easy') {
         for (var a1 = 0; a1 < 4; a1++) for (var b1 = 0; b1 < 4; b1++) { if (a1 === b1 || !G.market.tiles[a1] || !G.market.toks[b1]) continue; var e2 = evalPair(G.market.tiles[a1], G.market.toks[b1], acornV); if (e2.v > best.v + 0.01) best = Object.assign(e2, { m: { t: 'free', ti: a1, ki: b1 } }); }
       }
       if (G.tutRival) { var lo = 1e9; for (var q = 0; q < 4; q++) { if (!G.market.tiles[q] || !G.market.toks[q]) continue; var eq = evalPair(G.market.tiles[q], G.market.toks[q], 0); if (eq.v < lo) { lo = eq.v; best = Object.assign(eq, { m: { t: 'take', i: q } }); } } }   // the guided first game: Bram takes the weakest pair, so a player who follows Rowan wins
@@ -107,12 +110,16 @@
         var p = W.AI.plan(G, lv);
         G._plan = p; return p.pick;
       }
+      if (G.stage === 'key') { G._plan = W.AI.plan(G, lv); return G._plan.pick; }
+      if (G.stage === 'row') { var rp = W.AI.plan(G, lv); if (rp.v < 4 && s.row.length < G.turns - s.done) return { t: 'skip' }; G._plan = rp; return rp.pick; }   // waits for a good moment while there is time
       if (G.stage === 'tile') {
         var pl = G._plan;
-        if (pl && W.spots(s.env).indexOf(pl.place.c) >= 0) return pl.place;
-        var sp = W.spots(s.env); return { t: 'place', c: sp[0], rot: 0 };
+        if (!pl && G.hold.first) { var ks = G.keys; G.keys = [G.hold.tile]; G.stage = 'key'; pl = W.AI.plan(G, lv); G.keys = ks; G.stage = 'tile'; }   // alone: the one keystone is already in hand
+        W.use(G); if (pl && W.spots(s.env).indexOf(pl.place.c) >= 0 && W.rotsAt(s.env, G.hold.tile, pl.place.c).indexOf(pl.place.rot) >= 0) return pl.place;
+        var sp = W.spotsFor(s.env, G.hold.tile); return { t: 'place', c: sp[0], rot: W.rotsAt(s.env, G.hold.tile, sp[0])[0] };
       }
       if (G.stage === 'tok') {
+        W.use(G); if (G.way) { var wm = W.wayChoose(G, G._plan); if (wm) return wm; }
         var pp = G._plan; delete G._plan;
         if (pp && pp.tokC && W.tokSpots(s.env, G.hold.tok).indexOf(pp.tokC) >= 0) return { t: 'tok', c: pp.tokC };
         var ts = W.tokSpots(s.env, G.hold.tok); if (!ts.length) return { t: 'back' };
