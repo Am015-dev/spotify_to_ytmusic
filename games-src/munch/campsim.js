@@ -1,0 +1,18 @@
+// Win rates of the journey: the player's seat is a sensible beginner (skill 52: one move in ten is a random one, and a chance to stop a rival is often missed), the rivals, rules and length are the stop's own.
+// node campsim.js [games=100] [stops=all | 1,5-8] [levels=easy,medium,hard | ladder] [player=52 | easy | normal]     ladder: nine steps of the rivals' skill, to choose setup.skills from. One process per core.
+const C=require('./campaign.json').chapters,{fork}=require('child_process');
+if(process.send){const {run,errs}=require('./xsim.js').load();process.on('message',({i,key,sk,from,to,me})=>{const s=Object.assign({},C[i].setup,{skill:sk});
+  const o=JSON.parse(run(`(function(){const s=${JSON.stringify(s)},out=[];for(let g=${from};g<${to};g++){DEFEX=s.ex;UI.names=s.names;LVMIX=null;UI.lvl='normal';setSeed(4000+g*37+${i}*977);newGame('F',s.n);stopRules(s);P(0).human=false;${isNaN(me)?`P(0).lv='${me}'`:`P(0).lv='normal';P(0).sk=${me}`};let sold=0,helped=0;
+    for(let k=0;k<30000&&!G.winner;k++){const q=sideToAct(),m=aiMove(q);if(!m)throw Error('no move');const b=P(0).lvl,cb=G.cb,h=cb&&cb.who===0&&cb.help>=0,kl=P(0).st.kills;const r=performMove(m,q);if(!r.success){const v=validMoves(q).filter(x=>x.act!=='sell');performMove(v[v.length-1],q)}
+      if(m.act==='sell'&&q===0)sold+=Math.max(0,P(0).lvl-b);if(h&&P(0).st.kills>kl)helped++}
+    if(!G.winner)throw Error('stuck');const me=P(0);let cu=0;for(const v in (G.rv||{})){const r=G.rv[v]&&G.rv[v][0];if(r)cu+=r.curse||0}
+    out.push({won:G.winner==='P1',boss:G.winner==='P2',rounds:Math.ceil(G.turn/s.n),kills:me.st.kills,deaths:me.st.deaths,helps:me.st.helps,runs:me.st.runs,wornWin:me.eq.filter(e=>e.on).length,soldWin:sold,soldLevels:sold,helpedKills:helped,cursesPlayed:cu,margin:me.lvl-Math.max(...G.pl.slice(1).map(p=>p.lvl))})}return JSON.stringify(out)})()`));
+  if(errs.length){console.error(C[i].id,errs[0]);process.exit(1)}process.send({k:key,o})})}
+else{const A=process.argv,N=+A[2]||100,stops=(A[3]&&A[3]!=='all'?A[3]:'1-'+C.length).split(',').flatMap(s=>{const [a,b]=s.split('-').map(Number);return b?Array.from({length:b-a+1},(_,k)=>a+k-1):[a-1]}),lad=A[4]==='ladder',me=A[5]||'52';
+  const cols=lad?[-20,-10,0,10,20,30,40,50,60]:(A[4]||'easy,medium,hard').split(','),jobs=[],got={},t0=Date.now(),pc=(o,f)=>Math.round(100*o.filter(f).length/Math.max(1,o.length));
+  for(const i of stops)for(const c of cols)for(let g=0;g<N;g+=25)jobs.push({i,key:i+':'+c,sk:lad?c:C[i].setup.skills[c],from:g,to:Math.min(N,g+25),me});
+  const ok=(x,t)=>t.op==='<'?x[t.k]<t.v:t.op==='<='?x[t.k]<=t.v:x[t.k]>=t.v;let live=0;
+  const end=()=>{console.log('| Stop | '+cols.map(c=>lad?c:c[0].toUpperCase()+c.slice(1)).join(' | ')+' | boss or first rival wins | flag 2 | flag 3 | rounds |\n|'+'---|'.repeat(cols.length+5));
+    for(const i of stops){const mid=got[i+':'+(lad?20:cols.includes('medium')?'medium':cols[0])],w=mid.filter(x=>x.won),st=C[i].stars,r=mid.map(x=>x.rounds).sort((a,b)=>a-b);console.log(`| ${i+1} ${C[i].title}${C[i].boss?' (boss)':''} | `+cols.map(c=>pc(got[i+':'+c],x=>x.won)+(lad?'':' %')).join(' | ')+` | ${pc(mid,x=>x.boss)} % | ${pc(w,x=>ok(x,st[1].test))} % | ${pc(w,x=>ok(x,st[2].test))} % | ${r[r.length>>1]} |`)}
+    console.log(`${N} games each, player ${me}, ${((Date.now()-t0)/1000).toFixed(0)} s`);process.exit(0)};
+  for(let k=0;k<require('os').cpus().length;k++){const c=fork(__filename);live++;const next=()=>{const j=jobs.shift();if(j)c.send(j);else{c.kill();if(!--live)end()}};c.on('message',m=>{(got[m.k]=got[m.k]||[]).push(...m.o);next()});c.on('exit',x=>{if(x){console.log('a worker stopped');process.exit(1)}});next()}}

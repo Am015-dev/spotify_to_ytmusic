@@ -24,7 +24,7 @@ var TTA = (function () {
     'sci-law': HEX + '<g ' + W + '><path d="M14 34V19a5 5 0 0 1 10 0 5 5 0 0 1 10 0v15z" fill="#fff" fill-opacity=".35"/><path d="M24 19v15M17.500 25h3M27.500 25h3" stroke-width="2.200"/></g>'
   };
   Object.keys(TOK).forEach(function (k) { TOK[k] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">' + TOK[k] + '</svg>'); });
-  function url(stem) { return TOK[stem] || H[stem] || null; }
+  function url(stem) { return TOK[stem] || H[stem] || TT_BOXART.url(stem); }
   // el: the .art element of the slot. Never stretched: cover for pictures that fill their frame, contain for single objects.
   function fill(el, stem) {
     var u = url(stem); if (!u || !el) return false;

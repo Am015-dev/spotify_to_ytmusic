@@ -1,0 +1,478 @@
+{
+ "cast": {
+  "you": "You",
+  "hobb": "Hobb",
+  "pip": "Pip",
+  "tansy": "Tansy",
+  "bodkin": "Bodkin",
+  "grub": "Grub",
+  "morwen": "Morwen",
+  "wrenna": "Wrenna",
+  "norbert": "Norbert",
+  "dot": "Dot"
+ },
+ "scenes": {
+  "open": {
+   "bg": "yard",
+   "cast": "you@24 hobb@76",
+   "lines": [
+    "hobb: Welcome to the Delve! One hero, forty silver. No refunds, some survivors. | hobb>ticket",
+    "you: I was here yesterday. I kicked that first door to splinters. | you!point",
+    "hobb(flat): Did you.",
+    "you(oh): It is whole again. And somebody has painted it!",
+    "pip: It has a note on it! May I read it? I have already read it. Sorry! | +pip@50 pip>note",
+    "pip: \"Please knock. Thank you. D.\"",
+    "you: Who is D?",
+    "hobb(sly): Damp. Old houses are full of it. | hobb!shrug",
+    "you(flat): Damp has very nice handwriting."
+   ]
+  },
+  "two": {
+   "bg": "room6",
+   "cast": "you@24 hobb@76",
+   "lines": [
+    "you: \"To the one with the big feet: that was my favourite door. D.\" | you>note",
+    "hobb(oh): Show me that! No. Do not show me that. | hobb!hide",
+    "you: You know this handwriting.",
+    "hobb: I know nobody. Ask anybody.",
+    "you: And why do you wear one boot and one slipper? | you!point",
+    "hobb(flat): Fashion.",
+    "norbert: Good evening. I have moved down a floor, to get away from you. | -hobb +norbert@76",
+    "norbert(sad): There was a mat outside, you know. Nobody ever looks at a mat. | norbert!sulk"
+   ]
+  },
+  "three": {
+   "bg": "room10",
+   "cast": "you@24 morwen@50",
+   "lines": [
+    "morwen: Item 44. Door 3: Norbert. Door 9: the twins. Door 12: the blob, ring twice. | morwen>list",
+    "you(oh): There are names on the doors?",
+    "norbert: Naturally. We live here. We pay rent. | +norbert@80",
+    "you: But you are monsters. It says so on the cards!",
+    "norbert: We have cards too. | norbert>card",
+    "norbert: \"Thing with Boots. Level 10. Kicks the door. Never wipes its feet.\"",
+    "you(oh): That is my face!",
+    "pip: Can I have one? Will you sign it? | -morwen +pip@50 pip!jump",
+    "norbert(sad): Eleven times I have moved. I want one bath. With the door shut."
+   ]
+  },
+  "four": {
+   "bg": "room15",
+   "cast": "you@22 pip@50 hobb@78",
+   "lines": [
+    "hobb: Thirty years ago the first hero kicked in the very first door. | hobb!cheer",
+    "hobb: So hard that his boot stayed stuck in it! They painted it gold. He was a giant.",
+    "pip: On Monday he was a prince. On Tuesday he was two dwarves.",
+    "hobb(flat): He was about my height.",
+    "you: Hobb. | you!hips",
+    "hobb(sad): It is slippery down there. Let us all go home. I will refund you. A bit.",
+    "you: No. I am going down. And this time I knock.",
+    "pip(oh): On the stairs?"
+   ]
+  },
+  "fit": {
+   "bg": "room16",
+   "cast": "you@24 hobb@76",
+   "lines": [
+    "you: The Golden Boot. A left one. Small, and very wide. | you>boot",
+    "you: Take off your slipper, Hobb.",
+    "hobb(flat): It is a popular size.",
+    "you: Put it on. | you> hobb>boot",
+    "hobb(sad): It fits. It always did. There was no hero.",
+    "hobb(sad): I came home late, and I had lost my key.",
+    "you(oh): You kicked in your own front door?",
+    "hobb(sad): Dot said: and who will mend that? I said: I will get somebody. | hobb!sulk",
+    "pip: And you got us! At forty silver each! | +pip@50 pip!cheer"
+   ]
+  },
+  "end": {
+   "bg": "door",
+   "cast": "you@20 hobb@50",
+   "lines": [
+    "hobb(oh): What do I do with my hand?",
+    "you: The thing with the knuckles.",
+    "dot: Who is it?",
+    "hobb(sad): It is me, Dot. I am late. I lost my key.",
+    "dot(flat): It is under the mat. | +dot@80 dot!hips",
+    "hobb(oh): Since when?",
+    "dot: Since always, you goose. That is what a mat is for. | dot>key",
+    "dot: I am only a little behind with the doors. One thousand and eleven. | dot>mallet",
+    "you: Then everybody gets their things back. And we carry the wood. | you>duck",
+    "norbert: At last. One bath. And would you kindly shut the... | -hobb< +norbert@50",
+    "pip: Sorry in advance! | -dot +pip@80 pip!jump",
+    "norbert(flat): It is always Thursday."
+   ]
+  }
+ },
+ "stops": {
+  "c1": {
+   "foe": "pip",
+   "bg": "room1",
+   "cast": "you@24 pip@50 hobb@78",
+   "before": [
+    "hobb: First to level 5 may go on. Kick a door, and beat what is behind it. | hobb!point",
+    "pip: We are best friends now! I only ever betray best friends. | pip!hug",
+    "you: Is that a joke?",
+    "pip(oh): Which part?"
+   ],
+   "won": [
+    "pip: You won! I cursed you twice. Did it tickle?",
+    "hobb: Your treasure: a rubber duck, hardly used. | hobb>duck"
+   ],
+   "lost": "pip: I won? Oh, I am so sorry! Not very sorry. But so!",
+   "close": "pip: So close! I pushed you as hard as I could.",
+   "big": "pip(sad): You were so far ahead, I had nobody to push.",
+   "pre": "open"
+  },
+  "c2": {
+   "foe": "tansy",
+   "bg": "room2",
+   "cast": "you@22 tansy@50 norbert@80",
+   "before": [
+    "norbert(cross): Occupied! | norbert!hide",
+    "you(oh): Sorry! Wait. Monsters have baths?",
+    "norbert: On Thursdays. It is always Thursday when you come.",
+    "tansy: I slipped on his soap and landed in a helmet! Wear everything, it adds up! | tansy!cheer"
+   ],
+   "won": [
+    "norbert(flat): You are wearing my bath tap.",
+    "you: It gives plus three."
+   ],
+   "lost": "norbert: You lost to her? She fell over the soap four times.",
+   "close": "norbert(flat): A narrow win. In my towel.",
+   "big": "norbert(oh): You are wearing the whole bathroom!"
+  },
+  "n1": {
+   "foe": "pip",
+   "bg": "room3",
+   "cast": "you@24 pip@50 hobb@78",
+   "before": [
+    "pip: Whoever helps in this hall goes up a level too. So let me help you! | pip!wave",
+    "you: And then you betray me?",
+    "pip: Not straight away. After lunch. | pip!nod",
+    "hobb: Another note. Please do not read it aloud. | hobb>note"
+   ],
+   "won": [
+    "pip(sad): I helped you, and I pushed you only once. I feel terrible.",
+    "you: \"Knock. It is the thing with the knuckles. D.\" | you>note"
+   ],
+   "lost": "pip: Sorry in advance! Oh. It is already afterwards.",
+   "close": "pip: I almost had you! As a friend.",
+   "big": "pip(oh): You did not need my help at all? That is the meanest thing."
+  },
+  "n2": {
+   "foe": "bodkin",
+   "bg": "room4",
+   "cast": "you@24 bodkin@52 hobb@80",
+   "before": [
+    "bodkin: Make way for Bodkin the Fearless! Bodkin applauds Bodkin! | bodkin>trumpet bodkin!bow",
+    "norbert: Excuse me. Could somebody close the... | -hobb +norbert@80",
+    "bodkin(oh): MONSTER! | -bodkin<",
+    "you: He is fast. | you!point"
+   ],
+   "won": [
+    "bodkin: Bodkin did not run. Bodkin led the way, backwards.",
+    "you: This floor is freshly waxed. Who waxes a dungeon? | you>wax"
+   ],
+   "lost": "bodkin: Bodkin won by running in the right direction!",
+   "close": "bodkin(oh): For a moment Bodkin was nearly second!",
+   "big": "bodkin(flat): Bodkin was resting. In that cupboard.",
+   "after": "you@24 bodkin@76"
+  },
+  "c3": {
+   "foe": "grub",
+   "bg": "room5",
+   "cast": "you@22 hobb@48 grub@78",
+   "before": [
+    "grub: My stairs. Down costs one silver. Up costs ten. | grub!hips",
+    "you: Why is up so much more?",
+    "grub: Down, people want. Up, people need.",
+    "hobb: He sells everything. He would sell his own grandmother.",
+    "grub(cross): Never! I rent her out."
+   ],
+   "won": [
+    "grub(sad): You beat me on price. I respect that. It hurts.",
+    "grub: This note was on your back. One silver. | grub>note"
+   ],
+   "lost": "grub: Come back when you are richer. Or sadder. I take both.",
+   "close": "grub: So close. I shall charge you for the excitement.",
+   "big": "grub(oh): You bought the stairs? With my own junk?",
+   "post": "two"
+  },
+  "c4": {
+   "foe": "bodkin",
+   "bg": "room6",
+   "cast": "you@22 pip@50 bodkin@80",
+   "before": [
+    "bodkin: Four heroes! Three to admire Bodkin, and Bodkin, who also admires Bodkin.",
+    "pip: When somebody is about to win, we all push. It is called friendship.",
+    "you: And if that somebody is me?",
+    "pip: Then it is called a lot of friendship. | pip!hug"
+   ],
+   "won": [
+    "bodkin(sad): Bodkin asks for a recount. Of everything.",
+    "pip: Your prize is a sponge! It is still wet. Why is it still wet? | pip>sponge"
+   ],
+   "lost": "pip: We all pushed at the same time! You must have felt the love.",
+   "close": "bodkin(cross): Bodkin was robbed! By Bodkin's own cards!",
+   "big": "bodkin(oh): Did somebody win? Bodkin was facing the mirror."
+  },
+  "n3": {
+   "foe": "grub",
+   "bg": "room7",
+   "cast": "you@22 grub@52 norbert@82",
+   "before": [
+    "grub: Cousins came to tea. Orcs. They shrug off curses. One of them bit a curse. | grub>teacup",
+    "you: And then?",
+    "grub: The curse has a lawyer now.",
+    "norbert(sad): One of your cousins is asleep in my new bath."
+   ],
+   "won": [
+    "grub: Cousins say you fight like family. We do not like our family.",
+    "norbert(cross): He used the good towel. For his axe."
+   ],
+   "lost": "grub(sad): Cousins won. They never win. Now I have to buy a cake.",
+   "close": "grub: Cousins held their breath. You are lucky. You have smelt it.",
+   "big": "grub(oh): Cousins want to go home now. Well done. I have tried for a week."
+  },
+  "c5": {
+   "foe": "grub",
+   "bg": "room8",
+   "cast": "you@24 grub@54 hobb@82",
+   "before": [
+    "grub: I found a bill in the wall. | grub>bill",
+    "you: \"One door, 40. The same door, 40. The same door again, 40.\"",
+    "grub(oh): Nobody ever paid it. In thirty years! I need to lie down. | grub!fall",
+    "hobb(flat): Bills. Ha. Play cards, everybody. Look, more treasure! | hobb!cheer"
+   ],
+   "won": [
+    "grub(sad): One thousand and eleven doors, unpaid. That is the saddest story I know.",
+    "you: Somebody makes each one by hand. With a little heart in it. | you>bill"
+   ],
+   "lost": "grub: You kept the junk and lost the game. I will take the junk.",
+   "close": "grub: You won by one spoon. I counted the spoons.",
+   "big": "grub(oh): Rich AND first? Marry one of my cousins."
+  },
+  "n4": {
+   "foe": "bodkin",
+   "bg": "room9",
+   "cast": "you@22 bodkin@52 tansy@82",
+   "before": [
+    "bodkin: Bodkin will sing! A song so sweet that people must help him. | bodkin>lute",
+    "tansy(sad): It works! I would do anything to make it stop.",
+    "norbert(cross): People live here, you know! | -tansy +norbert@82 norbert>broom",
+    "you: He was hitting the ceiling with that. For an hour."
+   ],
+   "won": [
+    "you: \"You sing badly. You kick worse. D.\" | you>note",
+    "bodkin(oh): \"You sing\"! She admires Bodkin! | bodkin!jump"
+   ],
+   "lost": "bodkin: They threw a shoe! Bodkin accepts shoes.",
+   "close": "bodkin: A close race. Bodkin's third verse slowed you down.",
+   "big": "bodkin(sad): You won during the chorus. Nobody wins during the chorus."
+  },
+  "c6": {
+   "foe": "morwen",
+   "bg": "room10",
+   "cast": "you@22 pip@50 morwen@80",
+   "before": [
+    "morwen: Item 41: you breathed at me. Item 42: you are still doing it. | morwen>list",
+    "pip: Am I on the list?",
+    "morwen: You have your own list. It has chapters.",
+    "morwen(sly): Whoever leads gets a curse from me. At once. I like a tidy desk."
+   ],
+   "won": [
+    "morwen(sad): Item 43: lost. To you. I shall need the big pen.",
+    "morwen: And item 44 is odd. It is about the doors."
+   ],
+   "lost": "morwen(oh): Item 43: I won. I have no column for that.",
+   "close": "morwen(cross): By one level. I have written it very, very small.",
+   "big": "morwen(flat): Item 43 will be a separate book.",
+   "post": "three"
+  },
+  "c7": {
+   "foe": "pip",
+   "bg": "room11",
+   "cast": "you@24 pip@52 hobb@80",
+   "before": [
+    "hobb: The stables. Put a steed on your hero, and it fights along.",
+    "pip: I brought you a pony! He bites whoever sits on him. Sorry in advance! | pip!wave",
+    "you: We could also simply knock.",
+    "pip(oh): On a pony?"
+   ],
+   "won": [
+    "you: I knocked on the last door. Nobody fell over. It was strange.",
+    "pip: And then I kicked it, because I was so proud of you! | pip!cheer"
+   ],
+   "lost": "pip: The pony says sorry too! No, he does not. He is eating your hat.",
+   "close": "pip: That was so exciting that the pony had an accident!",
+   "big": "pip: You and the pony, wow! I pushed the pony. He pushed back."
+  },
+  "n5": {
+   "foe": "wrenna",
+   "bg": "room12",
+   "cast": "you@22 wrenna@52 grub@82",
+   "before": [
+    "wrenna: Darling! I hired a man to carry my bag, and a man to carry him.",
+    "wrenna: Hirelings fight beside you. Pay them nothing, and call it a chance.",
+    "grub(oh): Teach me. | grub!bow",
+    "wrenna(sly): I want the Golden Boot. I know whose it is. You do not. Delicious!"
+   ],
+   "won": [
+    "wrenna(sly): You won, exactly as planned. Not as you planned, darling.",
+    "you: What do you mean, whose it is?"
+   ],
+   "lost": "wrenna: You lost, darling. That was page two. Wait for page nine.",
+   "close": "wrenna(flat): That was closer than on the drawing.",
+   "big": "wrenna(oh): All my hired men have clapped. For YOU. They are fired."
+  },
+  "c8": {
+   "foe": "bodkin",
+   "bg": "room13",
+   "cast": "you@20 tansy@50 bodkin@80",
+   "before": [
+    "tansy(oh): Five heroes in here! I sat on something soft!",
+    "bodkin(flat): That was Bodkin's face. You are welcome.",
+    "you: \"I have made this door thicker. My regards to your toes. D.\" | you>note",
+    "bodkin(oh): Bodkin has just found out that he has toes. | bodkin!jump"
+   ],
+   "won": [
+    "tansy: I found the key! No. A spoon. I always find things. Never the thing. | tansy>spoon",
+    "bodkin(sad): Bodkin's toes ask for silence."
+   ],
+   "lost": "bodkin: Bodkin wins, on one leg! The other leg is also Bodkin's!",
+   "close": "tansy: You won by an elbow! I think it was mine.",
+   "big": "bodkin(oh): Five heroes, and it was not Bodkin? Count again!"
+  },
+  "n6": {
+   "foe": "tansy",
+   "bg": "room14",
+   "cast": "you@22 tansy@52 norbert@82",
+   "before": [
+    "tansy: I petted the monster and now he is mine! Rangers do it on purpose!",
+    "norbert: That is my cousin. He has a job at the bank.",
+    "tansy: But he likes the saddle!",
+    "norbert(sad): That is what worries the family. | norbert!sulk"
+   ],
+   "won": [
+    "norbert: Thank you for bringing him back. He asks if you are free on Sunday. | norbert>bowtie",
+    "you(oh): Free for what?"
+   ],
+   "lost": "tansy: I won! And your monster followed me home. All of them did.",
+   "close": "norbert(flat): You won by a tail. He was wagging it.",
+   "big": "tansy(oh): You are good! Do you want to be petted?"
+  },
+  "c9": {
+   "foe": "wrenna",
+   "bg": "room15",
+   "cast": "you@22 hobb@50 wrenna@80",
+   "before": [
+    "wrenna: I keep every card for your last fight, darling. With a ribbon round it. | wrenna>ribbon",
+    "you: You are telling me your plan?",
+    "wrenna: Betrayal needs a surprise. This is better. This is theatre!",
+    "hobb(sad): Let her win. Then nobody has to go down to the Bottom. | hobb!hide"
+   ],
+   "won": [
+    "wrenna(cross): That was not in the plan. I shall have to plan that it was.",
+    "wrenna(sly): Take your prize. And do ask Hobb for his shoe size."
+   ],
+   "lost": "wrenna: Every single card, darling, in one fight. Did you like the ribbon?",
+   "close": "wrenna(oh): One card more, and it would have been art.",
+   "big": "wrenna(flat): I am still holding all my cards. How embarrassing.",
+   "post": "four"
+  },
+  "n7": {
+   "foe": "grub",
+   "bg": "room16",
+   "cast": "you@24 grub@52 pip@80",
+   "before": [
+    "grub: Down here the floor moves at night. New room, new rule. Read the big card. | grub!point",
+    "you: And the rent?",
+    "grub: Stays the same. It is disgusting. I love it.",
+    "pip: Everybody at the Bottom, hold on to your bottom! | pip!cheer"
+   ],
+   "won": [
+    "grub: The Golden Boot! It was holding a door open. Somebody made it a doorstop. | grub>boot",
+    "you: Give me that. I want to try something."
+   ],
+   "lost": "grub: The room moved, and you did not. I charge for standing.",
+   "close": "grub: You won one step before the wall came. The wall is sorry.",
+   "big": "grub(oh): Even the room followed you. I would pay for that.",
+   "post": "fit"
+  },
+  "n8": {
+   "foe": "morwen",
+   "bg": "room17",
+   "cast": "you@22 morwen@52 hobb@82",
+   "before": [
+    "morwen: I found Dot's list. It is longer than mine. | morwen>list",
+    "morwen: \"Item 1: Hobb owes me a front door.\" It is thirty years old!",
+    "morwen(oh): I have never felt so small. Or so happy.",
+    "hobb: Shh! Everybody here is undead. They only want to sleep. So do I."
+   ],
+   "won": [
+    "morwen: Item 900: forgive somebody. I shall start with someone easy.",
+    "pip: Me? | -hobb +pip@82"
+   ],
+   "lost": "morwen: I won. The dead have asked for quiet. I am one of them now.",
+   "close": "morwen(flat): One level. Item 899: practise losing.",
+   "big": "morwen(oh): You beat the dead AND me. We have formed a club."
+  },
+  "n9": {
+   "foe": "bodkin",
+   "bg": "room18",
+   "cast": "you@22 norbert@52 bodkin@82",
+   "before": [
+    "norbert: The whole house is on the stairs. They heard that somebody will say sorry.",
+    "norbert: Nobody has ever done that here. We have brought chairs. | norbert>chair",
+    "bodkin: Bodkin is never sorry! ... Bodkin is a little sorry about the vase.",
+    "hobb(oh): They brought chairs?! | -bodkin +hobb@82 hobb!hide"
+   ],
+   "won": [
+    "norbert: Make way for the man in the slipper! | norbert!wave",
+    "you: This is your sponge, I think. | you>sponge"
+   ],
+   "lost": "bodkin: Bodkin won, and they applauded! They were swatting flies.",
+   "close": "norbert: What a finish! The blob rang twice.",
+   "big": "norbert(oh): They stood up! It took the blob a while.",
+   "after": "you@20 norbert@50 bodkin@80"
+  },
+  "n10": {
+   "foe": "pip",
+   "bg": "room19",
+   "cast": "you@24 pip@52 hobb@80",
+   "before": [
+    "hobb: One door before hers. In this room nobody can help you.",
+    "pip(sad): Nobody to help means nobody to betray. What do I do with my hands?",
+    "you: You could simply play.",
+    "pip(oh): Fair? In front of people? | pip!hide"
+   ],
+   "won": [
+    "pip(sad): I lost honestly. It feels like a cold spoon in the trousers.",
+    "you: \"The handle. Just try the handle. D.\" | you>note"
+   ],
+   "lost": "pip(oh): I won fair! Nobody cried! Is it always so quiet?",
+   "close": "pip: Almost! I nearly tripped you, but I sat on my foot.",
+   "big": "pip: I am proud of you, and I have not pushed you ONCE. May I now?"
+  },
+  "c10": {
+   "foe": "hobb",
+   "bg": "room20",
+   "cast": "you@24 hobb@76",
+   "before": [
+    "hobb(cross): No further. I will not let you knock on that door. | hobb!hips",
+    "you: You sold me the ticket, Hobb.",
+    "hobb(sad): Thirty years of tickets. So that it was always somebody else who kicked.",
+    "hobb(cross): I know every trick in this house. I swept up after all of them."
+   ],
+   "won": [
+    "hobb(sad): You win. I would have liked to lose sooner.",
+    "you: Not me, Hobb. You knock. | you!point"
+   ],
+   "lost": "hobb: There. Nobody knocks today. Tomorrow, perhaps. It has been tomorrow for thirty years.",
+   "close": "hobb(sad): One level. I could nearly have stayed a coward.",
+   "big": "hobb(oh): Not one of my tricks worked? Then she will see me coming.",
+   "post": "end"
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "box": "x2",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Flat mosaic board game icon art, bold simple shapes, thick dark round outline, warm terracotta, cream, deep blue and ochre, an old Mediterranean trade world. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x2-good-salt",
+   "Flat mosaic board game icon art, bold simple shapes, thick dark round outline, warm terracotta, cream, deep blue and ochre, an old Mediterranean trade world. No text, no letters, no numbers, no logos. A heap of white salt crystals beside a small clay scoop. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ]
+ ],
+ "skipped": [
+  "forum tiles: rule tiles that show the role icon",
+  "salt city tokens: letter tokens",
+  "strait and western coast maps: mosaic, roads and lanes drawn as clean geometry"
+ ]
+}

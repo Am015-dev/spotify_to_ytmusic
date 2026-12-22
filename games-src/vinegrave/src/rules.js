@@ -71,7 +71,7 @@ const PAGES=[
  {id:'setup',title:'Setting up',blocks:[
   ['row',pawn,'Two explorers','Each player has two.'],
   ['row',card('dread'),'Your deck','Patron Letter and Trail Notes, two of each, and 2 Dread cards. You hold 5.'],
-  ['row',res('coin'),'Start goods','First: 2 coins. Second: 1 coin, 1 compass. Third: 2 coins, 1 compass. Fourth: 1 coin, 2 compasses.'],
+  ['row',res('coin'),'Start goods','Who starts is drawn. First: 2 coins. Second: 1 coin, 1 compass. Third: 2 coins, 1 compass. Fourth: 1 coin, 2 compasses.'],
   ['row',idol('idol-owl'),'Shrines','Four, all empty: 10 points at the start.'],
   ['line','Hidden places wait with their idols face up.']]},
  {id:'far',title:'The far shore',blocks:[
@@ -83,11 +83,11 @@ const PAGES=[
  {id:'many',title:'More or fewer players',blocks:[
   ['row',site('c-spring'),'3 and 4 players','Camps get a second space for two Boots: two camps with 3, all five with 4.'],
   ['heading','Alone'],
-  ['line','You are second. A rival crew plays 10 tiles a round, one after each of your main actions. 5 block a place. 5 discover, climb, hunt and buy.']]},
+  ['line','You are second. A rival crew plays 10 tiles a round, one after each of your main actions. 5 block a place. 5 discover, climb, hunt and buy.'],
+  ['line','Its level, 0 to 5, is the number of <b>bold</b> tiles: they buy the best card and still act in round 5. An arrow on the next tile settles every tie.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, words and pictures are ours.'],
   ['line','Cards, places, guardians, idols and helpers do what the published ones do, at the same price and for the same points.'],
-  ['line','Alone, which rounds wake a guardian is partly our choice.'],
   ['line','Expansions are not included.'],
   ['note','<b>All cards</b>, in Settings, shows every card, guardian and place.']]}];
 GXR.init({key:'vinegrave',title:'Rules',pages:PAGES,drawer:'rulesd',

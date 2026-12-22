@@ -149,7 +149,7 @@ function netTgt(type,t){const I=v=>Number.isInteger(v),nm=MAP.length;
   case 'gather':return t&&typeof t==='object'&&I(t.pos)&&t.pos>=0&&t.pos<nm&&I(t.i)&&t.i>=0&&t.i<10?{v:{pos:t.pos,i:t.i}}:null;
   case 'build':{if(!t||typeof t!=='object'||typeof t.k!=='string'||t.k.length>24)return null;const k=t.k;if(k==='cross')return I(t.cross)&&t.cross>=0&&t.cross<nm&&G.scen==='hexed'?{v:{k,cross:t.cross}}:null;
     if(['shelter','roof','pal','weapon'].includes(k)||Object.prototype.hasOwnProperty.call(INVENTIONS,k)||Object.prototype.hasOwnProperty.call(SCENARIOS[G.scen].invs||{},k))return {v:{k}};return null}
-  case 'special':return typeof t==='string'&&Object.prototype.hasOwnProperty.call(SC().specials||{},t)?{v:t}:null}return null}
+  case 'special':return typeof t==='string'&&Object.prototype.hasOwnProperty.call(SPECS(),t)?{v:t}:null}return null}
 function netAct(m,seat){if(!G||!G.net||!m||typeof m.t!=='string')return null;const c=P(seat);if(!c||!hum(c))return null;
   const lead=netLead();const I=Number.isInteger;
   const own=pid=>{if(typeof pid!=='string'||pid.length>12)return false;const p=pawnInfo(pid);if(!p)return false;return p.c!=null?p.c===seat:seat===lead};
@@ -176,7 +176,6 @@ function netAct(m,seat){if(!G||!G.net||!m||typeof m.t!=='string')return null;con
   case 'moveask':{if(seat!==lead)return leadOnly();G.moveAsk=m.v?1:0;refresh();return null}
   case 'ready':{if(!plan)return notPlan;if(m.v){if(netLeft(seat))return `Give all of the ${c.nm}’s pawns a job first.`;const pr=netMyProb(seat);if(pr)return pr;G.net.ready[seat]=G.round}else netUnready(seat);refresh();return null}
   case 'start':{if(!plan)return notPlan;if(!netStarter(seat))return `${netWho(lead)} starts the day.`;const w=netNotReady(seat);if(w.length)return `Still planning: ${w.map(netWho).join(', ')}.`;
-    for(const x of G.chars)if(x.npc&&!x.dead){const pid='c'+x.i+'_0';if(pawnInfo(pid)&&!placedIds().has(pid))place(pid,'rest',null)}
     const r=startActions();if(!r)G.net.ready={};return r}
   }}catch(err){if(snap&&planOpen())G.plan=JSON.parse(snap);return 'That did not work.'}return null}
 // ---------- the page's buttons for a room; moves on the table go through act() in table.js ----------

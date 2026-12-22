@@ -201,6 +201,8 @@ function tgOf(m) {
     if (m.k === 'dest') return 'd:' + m.c;
   }
   if (m.type === 'play') return 'p:' + m.from + ':' + m.card;
+  if (m.type === 'sail') return 'sail:' + m.to;
+  if (m.type === 'float') return 'float:' + m.i;
   if (m.type === 'prepare') return 'prep';
   if (m.type === 'pass') return 'pass';
   if (m.type === 'choose') return 'q:' + m.i;
@@ -530,6 +532,7 @@ function chipText(label) {
   let s = String(label || '');
   let m;
   if ((m = s.match(/^Long Road \d+ - discard (\d+) cards?; .*scores (\d+)/))) return 'discard ' + m[1] + ' \u00b7 ' + m[2] + ' pts';
+  if ((m = s.match(/^Promise: (.*)\.$/))) return m[1];
   if ((m = s.match(/^Do not use /))) return 'Skip: repeat nothing';
   if ((m = s.match(/^Spend a token: repeat (.*)$/))) s = 'Repeat ' + m[1];
   if ((m = s.match(/^Give 1 berry to (\S+) and take 2 point tokens/))) return 'Give ' + m[1] + ' a berry: +2 tokens';
@@ -623,6 +626,7 @@ function pvNeed(cost, res) { const a = []; for (const r of RESK) { const d = (co
 // what a card does, in a line short enough for its face (the whole text is in the big card); the word in front says when it works
 const PV_WHEN = { traveler: 'Once', production: 'Produces', destination: 'Visit', governance: 'Always', prosperity: 'At the end' };
 const PV_DOES = {
+  reedlamp_pier: 'gain 1 lantern', lamplighter_newt: 'sail, then draw 1', skiffwrights_shed: 'sail 3 times a season', towpath_heron: '1 lantern, sail once more', regatta_stand: '1 pt per float part, up to 5', crayfish_cook: '1 lantern: 2 berries, 1 token',
   master_lathwright: '1 pt per resin and pebble, up to 6', ballad_finch: 'discard up to 5 cards, 1 pt each', reedpunt_toad: '2 twigs per Allotment', tinder_chipmunk: 'repeat 1 green card',
   poultice_badger: 'pay up to 3 berries, 1 pt each', mudpie_jester: 'goes to a rival: -2 pts', chronicle_owl: 'play a card, draw 1', goodman_vole: 'any 1, with Goodwife and Allotment',
   hostler_hedgehog: 'send it off: critter 3 berries less', gavel_marten: 'pay 1 with any resource', bramble_sovereign: '1 pt per basic goal, 2 per special', echo_mole: 'copy a rival’s green card',
@@ -733,6 +737,40 @@ function lapWood(w, h, pts, ph) {
   return g;
 }
 // ---- the view
+// ---- the add-on box High Water on the table (rules: water.js, looks: water.css)
+const lanternIc = px => h('span.wlan', { 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24" width="${px}" height="${px}"><path d="M12 1.5v3" stroke="#3b2618" stroke-width="1.6"/><path d="M5 8.5 12 4l7 4.5z" fill="#8a4b2a" stroke="#3b2618" stroke-width="1.3"/><path d="M7 8.5h10l1.2 10H5.8z" fill="#ffd45e" stroke="#3b2618" stroke-width="1.3"/><path d="M4.6 18.5h14.8v3H4.6z" fill="#8a4b2a" stroke="#3b2618" stroke-width="1.3"/></svg>` });
+const skiffIc = (s, px) => h('span.wskiff', { title: pname(s), html: `<svg viewBox="0 0 40 30" width="${px}" height="${Math.round(px * .75)}"><path d="M20 3v16" stroke="#3b2618" stroke-width="1.8"/><path d="M21 4 34 16H21z" fill="#fbf0d0" stroke="#3b2618" stroke-width="1.3"/><path d="M3 18q17 5 34 0-3 10-10 10H13Q6 28 3 18z" fill="${pcolor(s).c}" stroke="#3b2618" stroke-width="1.6"/></svg>` });
+// laptop: the map and the stream share one place on the table; two buttons turn it over, a dot says the other side has a move
+function mapSwitch(bd, pPl, okw, mm) {
+  const water = mm.some(m => m.box === 'water'), on = !!UI.wStream; bd.classList.toggle('wshow', on);
+  const b = (k, t, dot) => h('button.wsw' + ((k === 'stream') === on ? '.on' : '') + (dot && (k === 'stream') !== on ? '.hot' : ''), { type: 'button', 'aria-pressed': (k === 'stream') === on ? 'true' : 'false', 'data-a': 'wsw', 'data-v': k }, t);
+  pPl.parentNode.insertBefore(h('div.wsws', b('map', 'Map', okw.size > 0), b('stream', 'Stream', water)), pPl);
+}
+// the five landings from the spring to the lake, the three floats, my promise and my lanterns
+function streamPanel(p, o) {
+  const W = HB.WATER, w = G.x.water, me = w.pl[o.fs], left = me.n + (G.players[o.fs].city.some(e => HB.cardKey(e.id) === 'skiffwrights_shed') ? 1 : 0);
+  const box = h('div.wbox.pv-scrolly'); p.appendChild(box);
+  box.appendChild(h('div.whead', h('span', lanternIc(20), h('b', me.lan), me.lan === 1 ? ' lantern' : ' lanterns'), h('span.wspring', 'At the spring ', h('span.wsk', w.pl.map((x, s) => x.pos === -1 ? skiffIc(s, 26) : null))), h('span', h('b', Math.max(0, left)), left === 1 ? ' sail left' : ' sails left')));
+  const row = h('div.wrow'), moves = new Set(o.mm.map(tgOf));
+  const can = (tg, e) => { if (moves.has(tg)) { e.classList.add('glow'); o.regTg(tg, e); } else { e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'x:' + tg); } };
+  w.land.forEach((k, i) => {
+    const l = W.landings[k], e = h('button.wland', { type: 'button', 'aria-label': 'Landing ' + (i + 1) + ', ' + l.name + ': ' + l.text }), u = HBKit.paintedHref('land_' + l.key);
+    if (u) e.style.setProperty('--pa', 'url("' + u + '")');
+    e.appendChild(h('span.wpic', h('span.wsk', w.pl.map((x, s) => x.pos === i ? skiffIc(s, 34) : null)))); e.appendChild(h('span.wtx', h('b', l.name), h('span', l.text)));
+    can('sail:' + i, e); row.appendChild(e);
+  });
+  box.appendChild(row);
+  const fr = h('div.wfloats'); w.fl.forEach((f, i) => {
+    const fl = W.floats[f.k], n = f.by.indexOf(-1), e = h('button.wfloat', { type: 'button', 'aria-label': fl.name + (n < 0 ? ', finished' : ', next part: ' + W.parts[n].name) }), u = HBKit.paintedHref('float_' + fl.key);
+    if (u) e.style.setProperty('--pa', 'url("' + u + '")');
+    e.appendChild(h('span.wpic')); const tx = h('span.wtx', h('b', fl.name)); e.appendChild(tx);
+    W.parts.forEach((c, j) => { const by = f.by[j]; tx.appendChild(h('span.wpart' + (by !== -1 ? '.built' : j === n ? '.next' : ''), by !== -1 ? (by === 'G' ? h('i.wbear', 'Bear') : pawn(by, 18)) : null, h('span', c.name), by === -1 ? h('span.wcost', c.lantern, lanternIc(15), c.goods, ic(fl.good, 15)) : null, h('b', c.pts + (j === 2 ? W.finish : 0) + ' pts'))); });
+    can('float:' + i, e); fr.appendChild(e);
+  });
+  box.appendChild(fr);
+  const q = o.v === o.fs && me.promise != null ? W.promises[me.promise] : null;
+  if (q) box.appendChild(h('div.wprom', h('b', 'Your secret promise'), h('span', q.text)));
+}
 function pvRender() {
   const host = $('#board'), bd = $('#bd'); if (!host || !bd || !G) return;
   const W = host.clientWidth || 390, H = host.clientHeight || 600;
@@ -782,7 +820,8 @@ function pvRender() {
   // ---- tabs (phone)
   const tabs = h('div.pv-tabs', { role: 'tablist' }); if (tall) col.appendChild(tabs);
   const tabEl = {};
-  for (const [k, l] of PV_TABS) { const t = h('button.pv-tab', { 'data-a': 'pvtab', 'data-v': k, type: 'button', role: 'tab' }, h('span', l), k === 'city' ? h('b.pv-tn', HB.cityCount(G, fs) + '/15') : k === 'meadow' ? h('b.pv-tn', G.meadow.filter(x => x >= 0).length) : k === 'goals' ? h('b.pv-tn', G.bev.concat(G.sev).filter(x => x.o === -1 || x.o == null).length) : h('b.pv-tn', availW(me))); tabEl[k] = t; tabs.appendChild(t); }
+  const TABS = G.x && G.x.water ? PV_TABS.concat([['stream', 'Stream']]) : PV_TABS;
+  for (const [k, l] of TABS) { const t = h('button.pv-tab', { 'data-a': 'pvtab', 'data-v': k, type: 'button', role: 'tab' }, h('span', l), k === 'stream' ? h('b.pv-tn', G.x.water.pl[fs].lan) : k === 'city' ? h('b.pv-tn', HB.cityCount(G, fs) + '/15') : k === 'meadow' ? h('b.pv-tn', G.meadow.filter(x => x >= 0).length) : k === 'goals' ? h('b.pv-tn', G.bev.concat(G.sev).filter(x => x.o === -1 || x.o == null).length) : h('b.pv-tn', availW(me))); tabEl[k] = t; tabs.appendChild(t); }
   const stage = h('div.pv-stage'); col.appendChild(stage);
   const lap = !tall && !short, side = lap ? h('div.lap-side') : null;   // laptop: city and goals share the right column (lap.css)
   const panel = (k, title) => { const p = h('section.pv-panel', { 'data-p': k, 'aria-label': title }); if (!tall) p.appendChild(h('h2.pv-h', title)); (side && (k === 'city' || k === 'goals') ? side : stage).appendChild(p); return p; };
@@ -829,6 +868,7 @@ function pvRender() {
   if (tall) gl.appendChild(h('div.pv-sub', 'Cards fit a goal? Send a worker.'));
   const gcell = e => gl.appendChild(h('div.pv-cell', e));
   gcell(tile('journey', 0, true)); G.bev.forEach((x, i) => gcell(tile('bev', i, true))); G.sev.forEach((x, i) => gcell(tile('sev', i, true)));
+  if (G.x && G.x.water) { bd.classList.add('water'); if (!tall) mapSwitch(bd, pPl, okw, mm); streamPanel(panel('stream', 'Stream: sail your skiff'), { fs, v, mm, regTg, lap, qm, qShown }); }
   // ---- meadow: a swipeable row of big readable cards
   const pMe = panel('meadow', 'Meadow: cards anyone can build'), mead = h('div.pv-mead.hscroll'); pMe.appendChild(mead);
   const blocked = G.grim ? G.grim.mb : [];
@@ -915,11 +955,11 @@ function pvRender() {
   if (UI.pvCityN != null && fs === UI.pvSeat && me.city.length > UI.pvCityN && fs === viewSeat()) { UI.pvForce = 'city'; UI.pvCityAt = Date.now(); }
   UI.pvCityN = me.city.length; UI.pvSeat = fs;
   if (UI.pvForce) { UI.pvTab = UI.pvForce; UI.pvForce = null; }
-  else if (mine && (G.q || UI.sel) && !glowIn(UI.pvTab || 'places')) { const k = PV_TABS.map(x => x[0]).find(glowIn); if (k) UI.pvTab = k; }
+  else if (mine && (G.q || UI.sel) && !glowIn(UI.pvTab || 'places')) { const k = TABS.map(x => x[0]).find(glowIn); if (k) UI.pvTab = k; }
   UI.pvMine = myNow;
   if (UI.tutTab && typeof tutOn === 'function' && tutOn()) UI.pvTab = UI.tutTab;   // Learn: the panel the current step points at stays in front
   if (!UI.pvTab) UI.pvTab = 'places';
-  for (const [k] of PV_TABS) if (glowIn(k)) tabEl[k].classList.add('hot');
+  for (const [k] of TABS) if (glowIn(k)) tabEl[k].classList.add('hot');
   // ---- action row / choice tray (shared with the old board)
   renderActs(mm, qm, qShown);
   // R17: a choice tray that grows up over the hand: the hand steps out and the panel above takes its room, so the tray never covers a city row

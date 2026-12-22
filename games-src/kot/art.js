@@ -14,12 +14,12 @@ function faceSVG(f){const s=`stroke="${INK}" stroke-width="5" stroke-linejoin="r
   return `<svg viewBox="0 0 60 60"><g fill="none" ${s} stroke-width="7"><path d="M14 10 C22 22 22 38 12 52"/><path d="M29 6 C37 20 37 38 28 54"/><path d="M44 10 C52 22 52 38 42 52"/></g><g fill="none" stroke="#e63946" stroke-width="2.5" stroke-linecap="round"><path d="M14 10 C22 22 22 38 12 52"/><path d="M29 6 C37 20 37 38 28 54"/><path d="M44 10 C52 22 52 38 42 52"/></g></svg>`}
 const shade=(d,o=.18)=>`<path d="${d}" fill="${INK}" opacity="${o}" stroke="none"/>`;
 const shine=(x,y,rx,ry,r=-25)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45" transform="rotate(${r} ${x} ${y})" stroke="none"/>`;
-function monArt(m,dead){const C=dead?'#b9b0bd':MONS[m].c;const S=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+function monArt(m,dead,form){const C=dead?'#b9b0bd':MONS[m].c;const S=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
   const eye=(x,y,r=8,look=1.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${S}/><circle cx="${x+look}" cy="${y+1}" r="${r*.48}" fill="${INK}"/><circle cx="${x+look+1.5}" cy="${y-1.5}" r="${r*.17}" fill="#fff"/>`;
   const X=dead?`<g ${S} stroke-width="7"><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#e63946"/></g>`:'';
   const ground=`<ellipse cx="0" cy="60" rx="46" ry="7" fill="${INK}" opacity=".22"/>`;
   let a='';
-  switch(m){
+  if(m>8)a=monArt2(m,C,S,eye,form);else switch(m){
   case 0:a=`<g ${S}><path d="M-44 30 L-58 44 L-44 50 Z M44 30 L58 44 L44 50 Z" fill="${C}"/><path d="M-38 -26 L-52 -56 L-18 -40 Z M38 -26 L52 -56 L18 -40 Z" fill="${C}"/><path d="M-36 -32 L-44 -48 L-26 -38 Z M36 -32 L44 -48 L26 -38 Z" fill="#ffb3a7" stroke-width="2.5"/>
     <path d="M-48 8 C-50 -34 -26 -48 0 -48 C26 -48 50 -34 48 8 C46 40 26 56 0 56 C-26 56 -46 40 -48 8 Z" fill="${C}"/>${shade('M20 -44 C40 -34 50 -14 47 12 C44 38 26 54 4 55 C28 44 38 20 20 -44 Z')}${shine(-24,-26,12,7)}
     <path d="M-4 -52 L10 -52 L3 -38 L12 -38 L-6 -16 L-1 -32 L-10 -32 Z" fill="#4cc9f0"/>
@@ -86,7 +86,7 @@ function brainIcon(x,y,s,fill){return `<g transform="translate(${x},${y}) scale(
 function burst(x,y,r,fill){let d='';for(let k=0;k<24;k++){const a=k*Math.PI/12,rr=k%2?r*.72:r;d+=(k?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
 // painted picture of a power card (games/crown-city-smash/media/pc-<id>.webp, listed in media.json "cards"); cards without a file keep the drawn icon
 const CPIC=new Set((window.CC_MEDIA&&window.CC_MEDIA.cards)||[]);
-function cardPic(id,cls){const b=typeof id==='number'?'evo'+id:base(id);return CPIC.has(String(b))?`<img class="cpic ${cls||''}" src="media/pc-${b}.webp" width="360" height="220" loading="lazy" decoding="async" alt="" draggable="false">`:''}
+function cardPic(id,cls){const b=typeof id==='number'?'evo'+id:base(id);return CPIC.has(String(b))?`<img class="cpic ${cls||''}" src="media/pc-${b}.webp" width="360" height="220" loading="lazy" decoding="async" alt="" draggable="false">`:typeof id==='number'?evoFace(id,cls):''}
 // small icon for a power card
 function cardIcon(id){const b=base(id),C=CARDS[b];const pic=cardPic(id);if(pic)return pic;const x=C.x;let k='dice';
   if(/Brainjack/.test(x))k='brain';else if(C.kws)k=C.kws[0];else if(/loses? \d+ hearts?|smash|damage/.test(x))k='claw';else if(/[Hh]eal/.test(x))k='heart';else if(/energy/.test(x)&&!/star/.test(x))k='bolt';else if(/star/.test(x))k='star';
@@ -115,7 +115,7 @@ function renderMap(){const svg=document.getElementById('map');if(!G){svg.innerHT
   s+=`<g class="ph-dn"><rect x="306" y="102" width="330" height="270" rx="16" fill="${INK}"/><rect x="300" y="96" width="330" height="270" rx="16" fill="#fff3cf" stroke="${INK}" stroke-width="5"/><rect x="300" y="96" width="330" height="270" rx="16" fill="url(#ht)"/>
    <path d="M318 350 L318 318 L612 318 L612 350" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="8 6"/>
    <g transform="translate(465,96) rotate(-2)"><rect x="-96" y="-22" width="192" height="40" rx="8" fill="#e63946" stroke="${INK}" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#ffd23f" stroke="${INK}" stroke-width="3" paint-order="stroke" letter-spacing="2">DOWNTOWN</text></g>`;
-  if(G.city>=0){const o=P(G.city);s+=`${burst(465,240,96,'url(#glow)')}<g transform="translate(465,240) scale(1.25)">${monArt(o.m)}</g>
+  if(G.city>=0){const o=P(G.city);s+=`${burst(465,240,96,'url(#glow)')}<g transform="translate(465,240) scale(1.25)">${monArt(o.m,false,o.form)}</g>
      <path d="M438 170 L446 150 L456 162 L465 144 L474 162 L484 150 L492 170 Z" fill="#f4a300" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="465" cy="160" r="3.5" fill="#e63946" stroke="${INK}" stroke-width="2"/>
      <text x="465" y="352" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="${INK}">${esc(mname(o))} rules the city</text>`}
   else s+=`<text x="465" y="225" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="34" fill="${INK}" opacity=".55">EMPTY!</text><text x="465" y="258" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="${INK}" opacity=".6">The next monster to finish rolling must move in</text>`;
@@ -128,7 +128,7 @@ function renderMap(){const svg=document.getElementById('map');if(!G){svg.innerHT
   // round + dice panel
   s+=`<g class="ph-rnd"><rect x="36" y="102" width="245" height="270" rx="16" fill="${INK}"/><rect x="30" y="96" width="245" height="270" rx="16" fill="#fff3cf" stroke="${INK}" stroke-width="5"/>
    <text x="152" y="132" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="28" fill="#e63946" stroke="${INK}" stroke-width="1.2" letter-spacing="1">ROUND ${G.turn}</text>
-   <g transform="translate(78,190) scale(.62)">${monArt(act.m)}</g>
+   <g transform="translate(78,190) scale(.62)">${monArt(act.m,false,act.form)}</g>
    <text x="118" y="176" font-family="Bangers,Impact,sans-serif" font-size="22" fill="${INK}">${esc(mname(act))}</text>
    <text x="118" y="198" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="${INK}">${G.winner?esc((()=>{const q=G.winner==='draw'?null:G.pl[+String(G.winner).slice(1)-1];return q?mname(q)+' wins!':'Nobody wins'})()):['','is rolling…','is resolving…','is resolving…','is shopping…','ends its turn'][G.step]||'…'}</text>
    <text x="118" y="218" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="${INK}" opacity=".85">${G.phase==='roll'?G.rolls+' reroll'+(G.rolls===1?'':'s')+' left':''}</text>`;
@@ -142,7 +142,7 @@ function renderMap(){const svg=document.getElementById('map');if(!G){svg.innerHT
     if(A)s+=`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="18" fill="#ffd23f" stroke="${INK}" stroke-width="3"/>`;
     s+=`<rect x="${x+4}" y="${y+4}" width="${w}" height="${h}" rx="14" fill="${INK}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${p.alive?'#fffaf0':'#9c93a3'}" stroke="${INK}" stroke-width="4"/>
       <rect x="${x}" y="${y}" width="${w}" height="96" rx="14" fill="${p.alive?MONS[p.m].c:'#b9b0bd'}" stroke="${INK}" stroke-width="4"/><rect x="${x}" y="${y}" width="${w}" height="96" rx="14" fill="url(#ht)"/>
-      <g transform="translate(${cx},${y+48}) scale(.64)" opacity="${T?.35:1}">${monArt(p.m,!p.alive)}</g>`;
+      <g transform="translate(${cx},${y+48}) scale(.64)" opacity="${T?.35:1}">${monArt(p.m,!p.alive,p.form)}</g>`;
     if(T)s+=`<g transform="translate(${cx},${y+50}) rotate(-8)"><rect x="-58" y="-13" width="116" height="26" rx="6" fill="#e63946" stroke="${INK}" stroke-width="3"/><text x="0" y="6" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="15" fill="#fff" letter-spacing="1" textLength="100" lengthAdjust="spacingAndGlyphs">${G.city===p.i?'IN DOWNTOWN':'IN HARBOR'}</text></g>`;
     if(p.human&&G.mode==='solo')s+=`<g transform="translate(${x+8},${y+8}) rotate(-8)"><rect width="44" height="22" rx="6" fill="#1a1320"/><text x="22" y="16" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="15" fill="#ffd23f" letter-spacing="1">YOU</text></g>`;
     if(p.alive&&mbOn()&&p.mb>0)s+=`<g transform="translate(${x+w-20},${y+18})">${brainIcon(0,0,.9)}<text x="0" y="5" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="13" fill="${INK}">${p.mb}</text></g>`;

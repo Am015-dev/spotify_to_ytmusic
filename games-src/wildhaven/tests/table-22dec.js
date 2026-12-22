@@ -14,7 +14,7 @@ const SIZES = [[402, 724, 1], [375, 667, 1], [1366, 768, 0], [2048, 1085, 0]];
     ok(await p.locator('#wh-start').textContent() === 'Play' && !await p.locator('#wh-quick').count(), n + 'Play on the title, no second normal game');
     await tap(p.locator('#wh-start')); await wait(400); ok(await p.locator('.wh-mapcard').count() === 1 && await p.locator('[data-map="A"]').count() === 1, n + 'first game: basic map');
     await tap(p.locator('.wh-seg button', { hasText: 'Deal two' })); await wait(200); ok(await p.locator('.wh-mapcard').count() === 2, n + 'two maps dealt');
-    await tap(p.locator('.wh-seg button', { hasText: 'All ten' })); await wait(200); ok(await p.locator('.wh-mapcard').count() === 10, n + 'ten maps to choose from');
+    await tap(p.locator('.wh-seg button', { hasText: /^All$/ })); await wait(200); ok(await p.locator('.wh-mapcard').count() === 10, n + 'ten maps to choose from');
     await tap(p.locator('[data-map="G"]')); await tap(p.locator('#wh-qstart')); await wait(700);
     ok(await p.evaluate(() => { const m = WHP.game().pl.map(x => x.map); return m[0] === 'G' && m[1] !== 'G' && 'CDEFHIJ'.includes(m[1]); }), n + 'chosen map is played');
     ok(await p.evaluate(() => { const G = WHP.game(); return G.n === 2 && !G.scn && !G.roundLim && G.brkMax === 9 && !G.pl[0].meet && G.pl[0].finals.length === 2 && G.pl[0].money === 25; }), n + 'the published set-up');

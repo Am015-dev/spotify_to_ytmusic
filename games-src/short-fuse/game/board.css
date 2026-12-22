@@ -226,3 +226,41 @@ html.short #tb #tray{gap:3px;padding:3px 4px}html.short #tb #tray .chip{padding:
 #tb #mine .stand.two:has(.side .c-r) .stl{display:none}
 #tb:not(.gut) #mine .stand.two:has(.side .c-r) .stl{display:block}
 #tb.gut:not(.zm) .stand.two:has(.side .c-r) .stl,#tb.zm #mine .stand.two:has(.side .c-r) .stl{top:52px;bottom:auto;transform:rotate(180deg)}
+/* 68-70: the shared sheet, squared paper and a pencil */
+#tb #gear .jc.xs{flex:1 1 100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:6px;border:2px solid #8a6a34;border-radius:6px;color:#1d1712;height:auto;max-width:560px;margin:0 auto;box-shadow:0 3px 8px rgba(0,0,0,.45);
+  background:linear-gradient(rgba(70,120,190,.16) 1px,transparent 1px) 0 0/100% 11px,linear-gradient(90deg,rgba(70,120,190,.16) 1px,transparent 1px) 0 0/11px 100%,#fbf6e6}
+.xs .xb{font:800 15px/20px var(--fb);width:22px;height:22px;box-sizing:border-box;border:1.5px solid #6c6353;border-radius:3px;background:#fff;color:#6c6353;text-align:center;font-style:normal;display:inline-block;position:relative}
+.xs .xb.on{border-color:var(--wb);color:#1d1712}.xs .xb.y{background:#ffe889}
+.xs .xb.tk{background:#d9d4c4;color:#857c69}.xs .xb.tk::after{content:"";position:absolute;inset:1px;background:linear-gradient(to top right,transparent 45%,#2b2b33 46% 54%,transparent 55%),linear-gradient(to bottom right,transparent 45%,#2b2b33 46% 54%,transparent 55%)}
+.xs .xp,.xs .xr{font:inherit;color:inherit;margin:0;padding:2px;border:2px solid transparent;border-radius:6px;background:none;display:inline-flex;align-items:center;gap:2px}
+.xs .glow{border-color:#e8681c;background:#ffe2b8;box-shadow:0 0 0 3px rgba(232,104,28,.35);min-height:44px;min-width:44px;justify-content:center;cursor:pointer}
+.x-dialGrid .xp{flex-direction:column;gap:1px;background:rgba(255,255,255,.6)}.x-dialGrid .xp>span{display:flex;gap:2px}
+.x-dialGrid em{font:800 14px/16px var(--fb);font-style:normal;color:#4a4038}.x-dialGrid em.dn{color:#b3140c}.x-dialGrid em.up{color:#1c6b1f}.xs .full{opacity:.45}
+.xs .cup{width:22px;height:22px;flex:none}.xcup{display:inline-flex;align-items:center;gap:3px;font:800 16px/1 var(--fb)}
+.x-leftRight .xr .xb{width:21px}.x-leftRight .xr .xb.on{background:#cfe3ff;border-width:2px;line-height:18px}
+#tb #gear .jc.xs.x-linkMap{display:block;position:relative;height:126px;padding:0}#tb #gear .jc.xs.x-linkMap.ask{height:172px}
+.x-linkMap>svg{position:absolute;inset:0;width:100%;height:100%}.x-linkMap path{stroke:#2b2b33;stroke-width:2.5;vector-effect:non-scaling-stroke;fill:none}.x-linkMap path.full{stroke:#a9a08c}
+.x-linkMap .xn{position:absolute;transform:translate(-50%,-50%)}.x-linkMap .xp{background:#efe8d3;border-color:#b9ad90;position:relative}.x-linkMap .xp.lk{border-color:var(--wb);background:#fff}.x-linkMap .xp.glow{border-color:#e8681c;background:#ffe2b8}
+.x-linkMap .cup,.x-linkMap .xp u{position:absolute;right:-9px;top:-9px;width:18px;height:18px}.x-linkMap .xp u{background:#1c6b1f;color:#fff;border-radius:50%;text-decoration:none;font:800 16px/17px var(--fb);text-align:center}
+.x-linkMap .xst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 14px/1 var(--fb);background:#14163a;color:#fff6dc;padding:6px 7px;border-radius:6px}
+.x-linkMap .xcups{position:absolute;left:70%;top:50%;transform:translate(-50%,-50%)}.x-linkMap .xcups .cup{position:static}
+@media (min-width:1500px) and (min-height:850px){#tb #gear:has(.xs){justify-content:center;gap:14px}#tb #gear .jc.xs{max-width:820px;gap:8px;flex:0 1 auto;margin:0}.xs .xb,.x-leftRight .xr .xb{width:30px;height:30px;font-size:20px;line-height:27px}.x-leftRight .xr .xb.on{line-height:26px}.x-dialGrid em{font-size:17px;line-height:19px}.xs .cup{width:28px;height:28px}.xcup{font-size:20px}
+ #tb #gear .jc.xs.x-linkMap,#tb #gear .jc.xs.x-linkMap.ask{height:190px;width:820px;max-width:820px;flex:0 0 820px}.x-linkMap .xst{font-size:18px}}
+#tb #gear .jc.xs b{color:#1d1712}
+@media (max-width:599px){#tb #gear:has(.xs) .jc.mk .mkl{display:none}#tb #gear .jc.xs{padding:4px;gap:3px}
+ .x-dialGrid .xp{padding:1px}.x-dialGrid .xb{width:21px;height:20px;line-height:17px}.x-dialGrid .xp>span{gap:1px}.x-dialGrid em{line-height:14px}
+ #tb #gear .jc.xs.x-linkMap{height:100px}#tb #gear .jc.xs.x-linkMap.ask{height:150px}.x-linkMap .xp:not(.glow){padding:1px}.x-linkMap .xb{width:20px;height:20px;line-height:17px}}
+button.xcup{font-family:var(--fb);border:2px solid #e8681c;border-radius:8px;padding:0 8px;color:#1d1712}.x-linkMap .xcups{background:#fbf6e6;border-radius:8px}
+/* 71: the hearts */
+.hrt{position:absolute;z-index:5;left:-12px;top:-14px;width:28px;height:28px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));pointer-events:none}.hrt svg{width:100%;height:100%}
+#tb.gut .stand.two .hrt,#tb.zm .stand.two .hrt{left:-27px;top:-4px}#tb.gut .stand.two:has(.hrt) .stl{display:none}#tb:not(.gut):not(.zm) .stand.two:has(.hrt) .stl{left:26px}
+#crew.zm .sg.cmp .hrt{width:18px;height:18px;left:-8px;top:-8px}.xyr{min-width:84px;text-align:center;font:800 16px/46px var(--fb);color:#3a2208}
+@media (min-width:1500px) and (min-height:850px){.hrt{width:44px;height:44px;left:-24px;top:-22px}}
+/* ---- the upright kit ---- */
+html #tb .tile.known.e{--bd:#7a3fb0}#tb .tile .coin.c-e{border-color:#7a3fb0;color:#4c1f78}#npad .e{background:#7a3fb0;color:#fff}.mix .mw.e{--bd:#7a3fb0}
+.xlv{flex-direction:column;align-items:stretch}.xlv .seg .btn{flex:1 1 40%;min-height:44px}
+html #tb.up .stand::before{display:none}   /* no rack: thick tiles that stand on the table, a cut one lies flat */
+#tb.up .stand{row-gap:9px!important}
+#tb.up .tile:not(.cut){box-shadow:0 2px 0 #b8a478,0 5px 0 #8d7a50,0 9px 6px -1px rgba(0,0,0,.65)}#tb.up .tile.back:not(.cut){box-shadow:0 2px 0 #1c2350,0 5px 0 #12173a,0 9px 6px -1px rgba(0,0,0,.65)}
+#tb.up .tile.glow.back:not(.cut){box-shadow:0 0 0 2px #fff1d2,0 5px 0 2px #12173a,0 10px 6px rgba(0,0,0,.6)}#tb.up .tile.cut{translate:0 4px}
+#tb.up .sg.cmp .tile:not(.cut){box-shadow:0 2px 0 #12173a}

@@ -1,0 +1,13 @@
+{
+ "box": "x1",
+ "ratio": "5:7",
+ "flow_aspect": "3:4",
+ "style": "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x1-card-upgrade-scoop",
+   "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos. A racing upgrade card face: a car air scoop intake with three curved streams of icy air flowing into it, drawn as one large white emblem in the middle of a teal gradient. Full-bleed, no frame, emblem readable small."
+  ]
+ ]
+}

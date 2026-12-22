@@ -80,39 +80,39 @@
 | One piece per line | exception: River Forts: any number of ships share a river line; carts still 1 per road | missing |  |
 | Houses in cities next to a piece | exception: River Forts: never on a fort | missing |  |
 
-### Salt and forum (2015, off by default): not started
+### Salt and forum (2015, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Salt (good) | 1 | 0 | missing | BOOK |
-| Salt city tokens (one each A, B, C, D) | 4 | 0 | missing | BOOK |
-| Forum tiles, blue, stay all game | 13 | 0 | missing | BOOK |
-| Forum tiles, green, used once | 14 | 0 | missing | BOOK |
-| Strait map: cities (A 8, B 9, C 11) | 28 | 0 | missing | PHOTO |
-| Strait map: regions | 10 | 0 | missing | PHOTO |
-| Strait map: roads | 37 | 0 | missing | PHOTO |
-| Strait map: sea lanes | 33 | 0 | missing | PHOTO |
-| Western Coast map: cities (A 8, B 9, D 6) | 23 | 0 | missing | PHOTO |
-| Western Coast map: regions | 9 | 0 | missing | PHOTO |
-| Western Coast map: roads | 34 | 0 | missing | PHOTO |
-| Western Coast map: sea lanes | 24 | 0 | missing | PHOTO |
+| Salt (good) | 1 | 1 | in | BOOK |
+| Salt city tokens (one each A, B, C, D) | 4 | 4 | in | BOOK |
+| Forum tiles, blue, stay all game | 13 | 13 | in | BOOK |
+| Forum tiles, green, used once | 14 | 14 | in | BOOK |
+| Strait map: cities (A 8, B 9, C 11) | 28 | 28 | in | PHOTO |
+| Strait map: regions | 10 | 10 | in | PHOTO |
+| Strait map: roads | 37 | 37 | in | PHOTO |
+| Strait map: sea lanes | 33 | 33 | in | PHOTO |
+| Western Coast map: cities (A 8, B 9, D 6) | 23 | 23 | in | PHOTO |
+| Western Coast map: regions | 9 | 9 | in | PHOTO |
+| Western Coast map: roads | 34 | 34 | in | PHOTO |
+| Western Coast map: sea lanes | 24 | 24 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Five goods | adds: Salt is a sixth good: it stands for any other good at any time; it is never bought or sold | missing |  |
-| One token of its letter per city | adds: 1 salt city token joins every letter in play; on older maps it takes the place of 1 token of its letter | missing |  |
-| House cost by good | adds: A salt city costs 1 tool, 1 wine and 5 coins times the houses there | missing |  |
-| Patrons Eagle and Sickle | adds: Salt cities count for both | missing |  |
-| Patron Owl | adds: Each Maker card may count a salt city as one kind of good; with several Makers every card counts the salt cities again | missing |  |
-| Patron Wing | exception: Salt is no kind of good for Wing | missing |  |
-| Set-up | adds: 4 forum tiles lie open; every player starts with 1 blue tile | missing |  |
-| Herald | adds: Then take 1 open forum tile: with 4 or 5 cards taken back the first, 6 or 7 one of two, 8 or 9 one of three, 10 any; gaps close, a new tile comes on the right; used green tiles are mixed again when the stack is empty | missing |  |
-| One card per turn | adds: Any number of forum tiles may be used in a turn; most need their own card | missing |  |
-| Builder: move, then build | exception: A tile may be used between moving and building, not between two houses | missing |  |
-| Capital | replaces: Strait and Western Coast: the start town of the map takes the place of the capital | missing |  |
-| Salt and forum together | combination: Salt without forum, forum without salt (salt then means any good, salt city any city) or both | missing |  |
-| Salt maps without salt | combination: Salt tokens become A tools, B wine, C cloth, D brick | missing |  |
-| Dealt blue tiles | adds: Option: auction of the blue tiles, bids in points | missing |  |
+| Five goods | adds: Salt is a sixth good: it stands for any other good at any time; it is never bought or sold | in | rules-test-x.js: salt becomes any good at any time; salt is never bought or sold |
+| One token of its letter per city | adds: 1 salt city token joins every letter in play; on older maps it takes the place of 1 token of its letter | in | rules-test-x.js: salt tokens: one salt city per letter on every map |
+| House cost by good | adds: A salt city costs 1 tool, 1 wine and 5 coins times the houses there | in | rules-test-x.js: salt city: 1 tool, 1 wine, 5 coins |
+| Patrons Eagle and Sickle | adds: Salt cities count for both | in | rules-test-x.js: salt city counts for Eagle and Sickle |
+| Patron Owl | adds: Each Maker card may count a salt city as one kind of good; with several Makers every card counts the salt cities again | in | rules-test-x.js: a salt city counts for every Maker card |
+| Patron Wing | exception: Salt is no kind of good for Wing | in | rules-test-x.js: salt is no kind of good for Wing |
+| Set-up | adds: 4 forum tiles lie open; every player starts with 1 blue tile | in | rules-test-x.js: forum set-up |
+| Herald | adds: Then take 1 open forum tile: with 4 or 5 cards taken back the first, 6 or 7 one of two, 8 or 9 one of three, 10 any; gaps close, a new tile comes on the right; used green tiles are mixed again when the stack is empty | in | rules-test-x.js: Herald: 4 / 6 / 8 / 10 cards; Herald with 6 cards; the row closes up |
+| One card per turn | adds: Any number of forum tiles may be used in a turn; most need their own card | in | rules-test-x.js: green tile: used once; tests of all 27 tiles by name |
+| Builder: move, then build | exception: A tile may be used between moving and building, not between two houses | in | rules-test-x.js: a tile may be used between moving and building; no tile between two houses |
+| Capital | replaces: Strait and Western Coast: the start town of the map takes the place of the capital | in | rules-test-x.js: start town of the map |
+| Salt and forum together | combination: Salt without forum, forum without salt (salt then means any good, salt city any city) or both | in | rules-test-x.js: forum without salt |
+| Salt maps without salt | combination: Salt tokens become A tools, B wine, C cloth, D brick | in | rules-test-x.js: salt maps without salt |
+| Dealt blue tiles | adds: Option: auction of the blue tiles, bids in points | in | rules-test-x.js: auction |
 
 ### Two western maps (2016, off by default): not started
 
@@ -132,16 +132,16 @@
 | Governor: coins on all markers | replaces: Narrow Island: 2 more coins | missing |  |
 | Salt | combination: On both maps 1 token of each letter becomes the salt city of that letter | missing |  |
 
-### Eight more forum tiles (2016, off by default): not started
+### Eight more forum tiles (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Forum tiles, blue | 6 | 0 | missing | PHOTO |
-| Forum tiles, green | 2 | 0 | missing | PHOTO |
+| Forum tiles, blue | 6 | 6 | in | PHOTO |
+| Forum tiles, green | 2 | 2 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Forum: 27 tiles | adds: The 8 tiles are mixed in; they need no other box | missing |  |
+| Forum: 27 tiles | adds: The 8 tiles are mixed in; they need no other box | in | rules-test-x.js: the small box is mixed in, or used alone |
 
 ### Great river and bull island (2017, off by default): not started
 

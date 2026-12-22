@@ -11,6 +11,7 @@ pub.forEach(p => {
   const T = c.tags.slice().sort().join(); if (T !== p.tags.join()) bad.push('tags ' + T + ' / ' + p.tags);
   if (/^-?\d+$/.test(p.pts) ? c.vp !== +p.pts : !p.pts && typeof c.vp === 'number') bad.push('points ' + JSON.stringify(c.vp) + ' / ' + p.pts);
   if (!!c.req !== !!p.req && c.type !== 'opener') bad.push('requirement ' + JSON.stringify(c.req) + ' / ' + p.req);
+  else if (c.req && /^(party|chair|coup|leads)/.test(p.req)) { const r = c.req.party ? 'party ' + c.req.party : Object.keys(c.req)[0]; if (r !== p.req) bad.push('requirement ' + r + ' / ' + p.req); }
   else if (c.req && nums(p.req).filter(n => n > 1).length) { const a = reqNums(c.req).filter(n => n > 1).join(), b = nums(p.req).filter(n => n > 1).sort((x, y) => x - y).join(), b2 = nums(p.req.replace(/O2/g, '')).filter(n => n > 1).sort((x, y) => x - y).join(); if (a !== b && a !== b2) bad.push('requirement ' + a + ' / ' + p.req); }
   if (bad.length) diff.push(p.id + ' ' + bad.join('; ')); else same++;
 });

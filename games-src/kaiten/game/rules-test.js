@@ -315,6 +315,36 @@ test('stripView: own hand visible, others hidden, deck and seed hidden, pick hid
 test('stripView: does not modify the real game; the view answers moves() for its seat identically', () => {
   const G = T.game(2, 5), before = JSON.stringify(G); const V = KK.stripView(G, 1); eq(JSON.stringify(G), before); eq(KK.moves(V, 1), KK.moves(G, 1)); eq(JSON.stringify(KK.score(V)), JSON.stringify(KK.score(G)));
 });
+// ---------------- variant for two: no custard points lost ----------------
+test('third table: two diners, so fewest cups lose nothing (most still +6)', () => {
+  const G = T.game(2, 11, { dummy: 1 }); T.setPud(G, 0, 2); ok(KK.diners(G) === 2);
+  const s = KK.score(G); eq(s.pudding.pts, [6, 0, 0]);
+  let n = 0; while (G.phase === 'pick' && n++ < 100) G.players.forEach(p => { if (!p.dummy && !p.picked) { const m = KK.AI.choose(G, p.seat, 'normal'); KK.apply(G, p.seat, m); } });
+  eq(G.phase, 'over'); ok(G.final.puddingPts.every(x => x >= 0), 'nobody loses: ' + G.final.puddingPts);
+});
+// ---------------- x1: Dipping Bowls (off by default) ----------------
+const soyG = (np, seed) => KK.newGame({ players: np, seed, soy: 1 });
+test('x1 X1: off by default, the deck stays 108 and no bowl is in it; on, four bowls join (112)', () => {
+  const G = T.game(3, 5); eq(G.soy, undefined); ok(T.all(G).concat(G.deck).every(id => id < 108) && T.all(G).length + G.deck.length === 108);
+  const H = soyG(3, 5); const all = T.all(H).concat(H.deck); eq(all.length, 112); eq(all.filter(id => KK.cardKey(id) === 'soy').length, 4); T.inv(H);
+});
+test('x1 X2: deal, passing, three rounds and 2-5 diners as before', () => {
+  for (let np = 2; np <= 5; np++) { const G = soyG(np, np); eq(G.players[0].hand.length, { 2: 10, 3: 9, 4: 8, 5: 7 }[np]); let n = 0; while (G.phase === 'pick' && n++ < 200) { T.pickFirst(G); T.inv(G); } eq(G.phase, 'over'); eq(G.rs.length, 3); }
+});
+const bowl = tabs => { const G = soyG(tabs.length, 3); tabs.forEach((t, i) => T.setTable(G, i, t)); return KK.roundScores(G); };
+test('x1 X3: most different colours scores 4; all nigiri and paste are one colour, all rolls one; the bowl colour counts', () => {
+  let r = bowl([['soy', 'tempura'], ['salmon', 'squid', 'egg', 'wasabi']]); eq([r[0].colours, r[1].colours], [2, 1]); eq([r[0].soy, r[1].soy], [4, 0]); eq(r[0].total, 4);
+  r = bowl([['soy', 'roll1', 'roll2', 'roll3'], ['tempura', 'sashimi', 'dumpling']]); eq([r[0].colours, r[0].soy], [2, 0], 'a diner without a bowl is compared too');
+});
+test('x1 X4: a tie for most colours, every tied bowl scores 4', () => { const r = bowl([['soy', 'tempura'], ['soy', 'sashimi'], ['dumpling']]); eq(r.map(x => x.soy), [4, 4, 0]); });
+test('x1 X5: two bowls with one diner score 4 each', () => { eq(bowl([['soy', 'soy', 'tempura'], ['egg']])[0].soy, 8); });
+test('x1 X6: a custard counts as a colour only in the round it was played', () => {
+  const G = soyG(2, 3); T.setPud(G, 0, 2); T.setTable(G, 0, ['soy']); eq(KK.roundScores(G)[0].colours, 1); T.setTable(G, 0, ['soy', 'pudding']); eq(KK.roundScores(G)[0].colours, 2);
+});
+test('x1 X7: with the third table the bowls compare all three counters; old saves without the switch load and play', () => {
+  const G = KK.newGame({ players: 2, seed: 4, dummy: 1, soy: 1 }); let n = 0; while (G.phase === 'pick' && n++ < 100) { for (const p of G.players) if (!p.dummy && !p.picked && G.phase === 'pick') KK.apply(G, p.seat, KK.AI.choose(G, p.seat, 'normal')); T.inv(G); } eq(G.phase, 'over');
+  const old = JSON.parse(JSON.stringify(T.game(3, 8))); ok(!('soy' in old)); T.pickFirst(old); T.inv(old);
+});
 
 console.log('\nrules-test: ' + (pass + fail) + ' tests, ' + pass + ' pass, ' + fail + ' fail');
 process.exit(fail ? 1 : 0);

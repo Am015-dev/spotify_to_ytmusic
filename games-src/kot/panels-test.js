@@ -16,7 +16,7 @@ T('somebody else in my turn keeps the name', row(`${N[1]} yields and flees the c
 const vm = require('vm'), Q = [], pre = `var ANIM=0,AIDELAY=0,DEFN=4,DEFX='base',DEFEVO=false,YA=3,YB=0,MBT=8,DEFLV='normal',LVMIX=null,DEFEX=null,Y_=false;const SAVE='x';
 const FACES=['1','2','3','E','C','H'];const MONS=[0,1,2,3,4,5,6,7,8].map(i=>({n:'M'+i}));function render(){};function sfx(){};function snd(){};function meSeat(){return -1};`;
 const ctx = vm.createContext({ console, setTimeout: f => { Q.push(f); return 0; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, localStorage: { setItem() {}, getItem: () => null }, document: { addEventListener() {}, getElementById: () => null, querySelector: () => null } }); vm.runInContext('var window=this;', ctx);
-vm.runInContext(pre + ['data.js', 'engine.js', 'exp.js', 'ai.js', 'panels.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + '\nfunction schedule(){};aiWait=()=>false;', ctx);
+vm.runInContext(pre + ['data.js', 'box-data.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js', 'panels.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + '\nfunction schedule(){};aiWait=()=>false;', ctx);
 let rows = 0, bad = [], turns = 0, ended = 0; const X = s => vm.runInContext(s, ctx);
 for (let g = 0; g < 24; g++) { Q.length = 0; X(`UI.n=${2 + g % 5};UI.xp='${['base', 'trial', 'exp'][g % 3]}';UI.evo=${g % 2 === 1};UI.ex={};EXPS.forEach(x=>{if(x.k!=='evo')UI.ex[x.k]=${g > 5}});setSeed(${40 + g});newGame('ai')`);
   for (let k = 0; k < 9000 && !X('!!G.winner'); k++) { if (Q.length) { Q.shift()(); continue; } X(`if(UI.choice){const c=UI.choice;UI.choice=null;let k=c.ai?c.ai():c.options[0].k;if(!c.options.some(x=>x.k===k))k=c.options[0].k;c.cb(k)}else{UI.busy=false;UI.pending=false;aiStep()}`); }
@@ -27,10 +27,10 @@ T(`${ended}/24 games: ${rows} rows in ${turns} turns are clean`, rows > 2000 && 
 E(`UI.n=3;UI.evo=true;newGame('hot');G.active=0;G.pl.forEach((p,i)=>{p.hand=[[11],[21],[31]][i]})`);
 T('hot seat: the hand of the others stays hidden', E('monDetail(G.pl[0]).includes(evoName(11))&&!monDetail(G.pl[1]).includes(evoName(21))&&!monDetail(G.pl[2]).includes(evoName(31))'));
 // rules
-const pages = () => JSON.parse(E('JSON.stringify(RULE_PAGES().map(p=>p.id))'));
-E(`UI.xp='base';UI.evo=false;UI.ex={};newGame('ai')`); T('classic game: no expansion page', pages().join() === 'win,turn,city,cards,cases,online,about', pages());
-E(`UI.xp='trial';UI.evo=true;UI.ex={curse:true};newGame('ai')`); T('only the expansions in play have a page', pages().join() === 'win,turn,city,cards,xp,evo,curse,cases,online,about', pages());
-T('every page opens and has text', JSON.parse(E(`JSON.stringify(RULE_PAGES().map(p=>{RULE_AT=p.id;const d=document.createElement('div');d.innerHTML=rulesHTML();return d.querySelector('article').textContent.length}))`)).every(n => n > 80));
+const pages = () => JSON.parse(E('JSON.stringify(GXR.pages().map(p=>p.id))'));
+E(`UI.xp='base';UI.evo=false;UI.ex={};newGame('ai')`); T('classic game: no expansion page', pages().join() === 'win,turn,dice,example,city,harbor,cards,cases,online,keys,about', pages());
+E(`UI.xp='trial';UI.evo=true;UI.ex={curse:true};newGame('ai')`); T('only the expansions in play have a page', pages().join() === 'win,turn,dice,example,city,harbor,cards,xp,xpk,evo,curse,cases,online,keys,about', pages());
+T('every page opens and has text', JSON.parse(E(`JSON.stringify(GXR.pages().map(p=>{GXR.open(p.id);return document.querySelector('#gxr article').textContent.length}))`)).every(n => n > 80)); E('GXR.close()');
 // menu and settings
 T('six menu entries', w.document.querySelectorAll('#menuwrap button').length === 6);
 E(`GX.show('dr-settings')`); const tap = s => w.document.querySelector(`[data-set="${s}"]`).dispatchEvent(new w.MouseEvent('click', { bubbles: true })), on = s => w.document.querySelector(`[data-set="${s}"]`).getAttribute('aria-pressed') === 'true';

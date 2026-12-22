@@ -1,0 +1,33 @@
+{
+ "box": "x5",
+ "ratio": "5:7",
+ "flow_aspect": "3:4",
+ "style": "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x5-l-marshal",
+   "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos. A stern army marshal in a purple cloak and plumed helmet, violet background. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x5-l-lawgiver",
+   "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos. A grey-bearded lawgiver with a stone tablet and staff, yellow background. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x5-l-river",
+   "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos. A queen in blue robes with a reed crown standing by a wide river, blue background. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x5-l-sage",
+   "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos. An old sage with a star globe and scrolls, slate grey background. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x5-l-caravan",
+   "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos. A queen of caravans in brown travel silks with a camel behind, brown background. Full-bleed scene, one strong subject in the middle, readable small."
+  ]
+ ],
+ "skipped": [
+  "12 decision cards: colour and arrow rule icons",
+  "leaflet: text"
+ ]
+}

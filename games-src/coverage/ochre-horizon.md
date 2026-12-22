@@ -86,43 +86,43 @@
 | Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
 | Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
 
-### Two more maps (2017, off by default): not started
+### Two more maps (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals (5 per map) | 10 | 0 | missing | BOOK |
-| Prizes (5 per map) | 10 | 0 | missing | BOOK |
+| Map boards | 2 | 2 | in | BOOK |
+| Goals (5 per map) | 10 | 10 | in | BOOK |
+| Prizes (5 per map) | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | missing |  |
-| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | missing |  |
-| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | missing |  |
-| Prize order | exception: the highest-rating prize is scored before the others | missing |  |
+| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | in | boxes-test.js x2: loading and taking back a move brings the right map |
+| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | in | boxes-test.js x2: a map without volcanoes or kept site |
+| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | in | boxes-test.js x2: the pole: 6 credits for a sea; heat spaces give heat |
+| Prize order | exception: the highest-rating prize is scored before the others | in | boxes-test.js x2: the rating prize looks at the rating alone |
 
-### The sister planet (2017, off by default): not started
+### The sister planet (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Project cards | 49 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Sister board with track and 4 city spaces | 1 | 0 | missing | BOOK |
-| Track marker | 1 | 0 | missing | BOOK |
-| Extra goal and prize tile | 2 | 0 | missing | BOOK |
-| Extra standard project | 1 | 0 | missing | BOOK |
-| New resource (floater) and tag | 2 | 0 | missing | BOOK |
+| Project cards | 49 | 49 | in | BOOK |
+| Companies | 5 | 5 | in | BOOK |
+| Sister board with track and 4 city spaces | 1 | 1 | in | BOOK |
+| Track marker | 1 | 1 | in | BOOK |
+| Extra goal and prize tile | 2 | 2 | in | BOOK |
+| Extra standard project | 1 | 1 | in | BOOK |
+| New resource (floater) and tag | 2 | 2 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Three planet tracks | adds: a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 % | missing |  |
-| End of game | exception: the fourth track does not end the game | missing |  |
-| Standard projects | adds: 15 mc raises the new track | missing |  |
-| 5 goals, 5 prizes, 3 of each | adds: a sixth goal (7 floaters) and prize (most new tags), still 3 | missing |  |
-| Requirement changers | adds: also change the new track's requirements | missing |  |
-| Turn order: production then next generation | adds: solar phase: end check, then the first player raises one track or places a sea for nobody | missing |  |
-| Solo goal | replaces: all four tracks must be full | missing |  |
-| Variants | adds: skip the government step; deal one new company each | missing |  |
+| Three planet tracks | adds: a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 % | in | boxes-test.js x3: fourth track: 15 steps of 2 % |
+| End of game | exception: the fourth track does not end the game | in | boxes-test.js x3: it does not end the game with rivals |
+| Standard projects | adds: 15 mc raises the new track | in | boxes-test.js x3: fourth track (project air) |
+| 5 goals, 5 prizes, 3 of each | adds: a sixth goal (7 floaters) and prize (most new tags), still 3 | in | boxes-test.js x3: a sixth goal and prize, still three of each |
+| Requirement changers | adds: also change the new track's requirements | in | boxes-test.js x3: cards that shift requirements |
+| Turn order: production then next generation | adds: solar phase: end check, then the first player raises one track or places a sea for nobody | in | boxes-test.js x3: government step |
+| Solo goal | replaces: all four tracks must be full | in | boxes-test.js x3: alone it must be full too |
+| Variants | adds: skip the government step; deal one new company each | in | boxes-test.js x3: the variant without the government step; one new company for each |
 
 ### Head start (2018, off by default): complete
 
@@ -140,58 +140,58 @@
 | Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | in | boxes-test.js x4: solo: the other aim is a rating of 63 |
 | Use without openers | adds: projects and companies may be used alone | in | boxes-test.js x4: projects and companies without the openers |
 
-### Moon outposts (2018, off by default): not started
+### Moon outposts (2018, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Project cards | 49 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Outpost tiles | 11 | 0 | missing | BOOK |
-| Trade fleets | 8 | 0 | missing | BOOK |
-| Track markers | 8 | 0 | missing | BOOK |
-| Fleet and reference tiles | 2 | 0 | missing | BOOK |
-| Settle standard project | 1 | 0 | missing | BOOK |
+| Project cards | 49 | 49 | in | BOOK |
+| Companies | 5 | 5 | in | BOOK |
+| Outpost tiles | 11 | 11 | in | BOOK |
+| Trade fleets | 8 | 8 | in | BOOK |
+| Track markers | 8 | 8 | in | BOOK |
+| Fleet and reference tiles | 2 | 2 | in | BOOK |
+| Settle standard project | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | missing |  |
-| Closed tiles | adds: three tiles open only when a card can hold their resource | missing |  |
-| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | missing |  |
-| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | missing |  |
-| After production | adds: solar phase: fleets return, markers +1 | missing |  |
-| Solo | exception: mc production -2; draw 4 tiles keep 3 | missing |  |
+| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | in | boxes-test.js x5: set-up: 5 tiles for two |
+| Closed tiles | adds: three tiles open only when a card can hold their resource | in | boxes-test.js x5: a closed tile opens |
+| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | in | boxes-test.js x5: settle: 17 credits, one each, three in all |
+| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | in | boxes-test.js x5: a trade costs 9 credits; every settler is paid once for each cube |
+| After production | adds: solar phase: fleets return, markers +1 | in | boxes-test.js x5: after the harvest the ships come home |
+| Solo | exception: mc production -2; draw 4 tiles keep 3 | in | boxes-test.js x5: alone: credit production -2, four tiles, one goes back |
 
-### The council (2019, off by default): not started
+### The council (2019, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Event cards | 31 | 0 | missing | BOOK |
-| Project cards | 16 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Parties and policy tiles | 6 | 0 | missing | BOOK |
-| Neutral delegates | 14 | 0 | missing | BOOK |
-| Player delegates | 35 | 0 | missing | BOOK |
-| Council board and event board | 2 | 0 | missing | BOOK |
-| Dominance marker | 1 | 0 | missing | BOOK |
-| Rating-goal replacement tile | 1 | 0 | missing | BOOK |
-| Reference cards | 2 | 0 | missing | BOOK |
-| Promo event cards (need x3 and x5) | 5 | 0 | missing | LIST |
+| Event cards | 31 | 31 | in | BOOK |
+| Project cards | 16 | 16 | in | BOOK |
+| Companies | 5 | 5 | in | BOOK |
+| Parties and policy tiles | 6 | 6 | in | BOOK |
+| Neutral delegates | 14 | 14 | in | BOOK |
+| Player delegates | 35 | 35 | in | BOOK |
+| Council board and event board | 2 | 2 | in | BOOK |
+| Dominance marker | 1 | 1 | in | BOOK |
+| Rating-goal replacement tile | 1 | 1 | in | BOOK |
+| Reference cards | 2 | 0 | ours: replaced by the rules book pages and the texts in the council window | BOOK |
+| Promo event cards (need x3 and x5) | 5 | 5 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party | missing |  |
-| Goal: rating 35 | replaces: rating 26 | missing |  |
-| Actions | adds: lobby a delegate: free from the lobby once, else 5 mc | missing |  |
-| Leader, dominance, chairman | adds: strictly more delegates takes the post | missing |  |
-| Influence | adds: 0-3, changes event results; event counts capped at 5 | missing |  |
-| Ruling policy | adds: each party has an effect or action during action phase | missing |  |
-| Party requirements | adds: card needs that party ruling or 2 delegates of mine there | missing |  |
-| Rating | adds: everyone loses 1 rating each generation | missing |  |
-| After production | adds: council step: rating loss, event, new government and bonus, event cards move | missing |  |
-| First-player placements by events | exception: give no bonus or rating | missing |  |
-| Full track | exception: events cannot lower or raise it | missing |  |
-| Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | missing |  |
-| Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | missing |  |
+| Set-up | adds: lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party | in | boxes-test.js x6: set-up: 7 delegates each |
+| Goal: rating 35 | replaces: rating 26 | in | boxes-test.js x6: the rating goal needs 26, only that one |
+| Actions | adds: lobby a delegate: free from the lobby once, else 5 mc | in | boxes-test.js x6: a delegate: free from the lobby once, then 5 |
+| Leader, dominance, chairman | adds: strictly more delegates takes the post | in | boxes-test.js x6: leader and strongest party change only for strictly more |
+| Influence | adds: 0-3, changes event results; event counts capped at 5 | in | boxes-test.js x6: influence 0 to 3 |
+| Ruling policy | adds: each party has an effect or action during action phase | in | boxes-test.js x6: policy tests (six parties) |
+| Party requirements | adds: card needs that party ruling or 2 delegates of mine there | in | boxes-test.js x6: party cards |
+| Rating | adds: everyone loses 1 rating each generation | in | boxes-test.js x6: council step |
+| After production | adds: council step: rating loss, event, new government and bonus, event cards move | in | boxes-test.js x6: council step; government, ships and council in one turn |
+| First-player placements by events | exception: give no bonus or rating | in | boxes-test.js x6: event v01 sea; event v35 warmer |
+| Full track | exception: events cannot lower or raise it | in | boxes-test.js x6: a full track is left alone by events |
+| Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | in | boxes-test.js x6: no council after the last harvest; each party led |
+| Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | in | boxes-test.js x6: alone: vote for builders 5 and 10 |
 
 ### Head start, second helping (2024, off by default): not started
 
