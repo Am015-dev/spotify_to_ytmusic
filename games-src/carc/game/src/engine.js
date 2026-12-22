@@ -77,7 +77,9 @@ function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.o
     const ty=edgeT(t,r,s);
     // the abbey closes the road or town of the neighbour on that side: its open edge goes, the fields are not merged
     if(ty==='A'){const i=SIDESEG[N.t][(OPP(s)-N.r+4)%4];if(i>=0){const root=find(N.s0+i);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==nk+','+OPP(s))}}
-    if(ty==='C'||ty==='R'){const a=s0+SIDESEG[t][(s-r+4)%4],b=N.s0+SIDESEG[N.t][(OPP(s)-N.r+4)%4];const root=merge(a,b);const e1=k+','+s,e2=nk+','+OPP(s);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==e1&&e!==e2)}
+    if(ty==='C'||ty==='R'){const a=s0+SIDESEG[t][(s-r+4)%4];
+      if(edgeT(N.t,N.r,OPP(s))==='A'){const root=find(a);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==k+','+s)}   // my road or town meets an abbey: it is closed here
+      else{const b=N.s0+SIDESEG[N.t][(OPP(s)-N.r+4)%4];const root=merge(a,b);const e1=k+','+s,e2=nk+','+OPP(s);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==e1&&e!==e2)}}
     for(const [hh,nh] of [[2*s,2*OPP(s)+1],[2*s+1,2*OPP(s)]]){const a=HALFSEG[t][(hh-2*r+8)%8],b=HALFSEG[N.t][(nh-2*N.r+8)%8];if(a>=0&&b>=0)merge(s0+a,N.s0+b)}}
   if(G.tow&&TT[t].base&&!G.tow[k])G.tow[k]={h:0,f:null};
   G.stats.placed++}
@@ -241,6 +243,8 @@ function featPoints(F,complete){if(F.ty==='C'){const n=F.tiles.length;if(complet
   if(F.ty==='M'||F.ty==='G')return complete?9:nbrCount(F.x,F.y);return 0}
 function scoreAfter(){const c=G.cur,T=G.tiles[c.k];const [x,y]=unkey(c.k);const roots=new Set();
   TSEG[T.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(T.s0+i))});
+  // the abbey closes the roads and towns of its neighbours: check them too
+  if(T.t===ABX)for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;const i=SIDESEG[N.t][(OPP(s)-N.r+4)%4];if(i>=0)roots.add(find(N.s0+i))}
   for(const r of roots){const F=G.fd[r];if(!F.done&&F.oe.length===0)complete(r)}
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const r=find(N.s0+mi);if(!G.fd[r].done&&nbrCount(x+dx,y+dy)===9)complete(r)}}
 function complete(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority(fs),pts=featPoints(F,true);const c=G.cur;
@@ -278,7 +282,21 @@ function finalScores(){// returns {per player breakdown} without changing G
     if(K.crown!=null&&nC>0){add[K.crown].extra+=nC;det.push({ty:'K',r:-1,pts:nC,win:[K.crown],k:'crown'})}
     if(K.outlaw!=null&&nR>0){add[K.outlaw].extra+=nR;det.push({ty:'K',r:-1,pts:nR,win:[K.outlaw],k:'outlaw'})}}
   return {add,det}}
-function finish(){if(G.over)return;G.step=null;const {add,det}=finalScores();
+// the abbey: a hole is a empty square with four placed neighbours
+function holes(){return Object.keys(G.frontier).map(unkey).filter(([x,y])=>[0,1,2,3].every(s=>G.tiles[key(x+DX[s],y+DY[s])]))}
+function doAbbey(m){const c=G.cur,p=P(c.p);p.abbey=0;G.total++;if(!G.abq)G.turn++;
+  c.t=ABX;place(ABX,0,m.x,m.y);c.k=key(m.x,m.y);G.step='fig';
+  lg(`${p.nm} lays an abbey into the gap.`,'good');fx('place',c.k);
+  if(!figMoves(c.p).some(x=>x.act!=='skip'))finishTurn()}
+// the last round: the seats with an abbey, in turn order from the seat that found no tile, may lay it into a hole or pass
+function abAdvance(){const q=G.abq.length?G.abq.shift():null;
+  if(q==null||!holes().length){G.abq=[];G.abDone=true;finish();return}
+  G.cur={p:q,t:null,bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='pre'}
+// the game ends, unless a seat with an abbey gets one more chance first (the seat that found no tile starts)
+function finish(p){if(G.over)return;
+  if(G.ex.ab&&G.abq==null&&!G.abDone&&p!=null){const seats=[];for(let i=0;i<G.np;i++){const q=(p+i)%G.np;if(P(q).abbey)seats.push(q)}if(seats.length&&holes().length){G.abq=seats;abAdvance();return}}
+  endGame()}
+function endGame(){G.step=null;const {add,det}=finalScores();
   for(const d of det){if(d.ty==='S'||d.ty==='K')continue;if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
     else{const F=G.fd[d.r];const k='end-'+(d.ty==='C'?'town':d.ty==='R'?'road':'priory');G.stats.scored[k]=(G.stats.scored[k]||0)+1;if(F.cat||F.inn)G.stats.scored[k+'-zero']=(G.stats.scored[k+'-zero']||0)+1}}
   if(G.ex.tb&&G.pl.some(p=>GOODS.some(g=>p.goods[g])))G.stats.scored['goods-majority']=1;
@@ -315,6 +333,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
 function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='wyrm')return G.wyr.mv.p;return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));if(G.tow)o.push(...buyMoves());return o}
+  if(G.step==='pre'){const h=holes().map(([x,y])=>({act:'abbey',x,y}));return G.abq?h.concat([{act:'pass'}]):[{act:'draw'}].concat(h)}
   if(G.step==='fig')return figMoves(s);
   if(G.step==='cap')return capMoves(G.cur.cap).concat([{act:'nocap'}]);
   if(G.step==='wyrm')return wyrmDirs().map(d=>({act:'wyrm',d}));return[]}
@@ -324,7 +343,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
   const before=G.cur;
   switch(m.act){case 'place':doPlace(m);break;case 'fig':doFig(m);break;case 'abb':doAbbot();break;case 'skip':finishTurn();break;case 'wyrm':doWyrm(m);break;
      case 'lady':doLady(m);break;case 'gate':doGate(m);break;case 'spr':doSpr(m);break;
-     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break}
+     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break;case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}case 'abbey':doAbbey(m);break;case 'pass':abAdvance();break}
   UI.mv={p:s,m,k:before.k};
   if(typeof onMoveDone==='function')onMoveDone(m,s,before);
   if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
@@ -339,10 +358,10 @@ function checkInvariants(){const v=[];if(!G)return v;
   // every figure counted exactly once
   for(const p of G.pl)for(const k in G.figTotal[p.i]){const on=G.figs.filter(f=>f.p===p.i&&f.k===k).length+heldOff(p.i,k);if(p.sup[k]+on!==G.figTotal[p.i][k])v.push(`${p.nm} ${k}: ${p.sup[k]}+${on}`);if(p.sup[k]<0)v.push('negative supply')}
   for(const f of G.figs){const r=find(f.s),F=G.fd[r];if(!F)v.push('figure on a dead root');else{if(F.done)v.push(`figure left in a finished ${F.ty}`);
-    if(f.k==='bld'&&!figsIn(r).some(q=>q.p===f.p&&(q.k==='f'||q.k==='big')))v.push('mason without its owner');if(f.k==='pig'&&!figsIn(r).some(q=>q.p===f.p&&(q.k==='f'||q.k==='big')))v.push('hog without its farmer');
+    if(f.k==='bld'&&!figsIn(r).some(q=>q.p===f.p&&isFol(q.k)))v.push('mason without its owner');if(f.k==='pig'&&!figsIn(r).some(q=>q.p===f.p&&isFol(q.k)))v.push('hog without its farmer');
     if(F.ty==='G'&&f.k!=='abb'||f.k==='abb'&&F.ty!=='G'&&F.ty!=='M')v.push('abbot rule broken');if((f.k==='bld'&&F.ty!=='C'&&F.ty!=='R')||(f.k==='pig'&&F.ty!=='F'))v.push('special figure on the wrong feature')}}
-  for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(N&&edgeT(T.t,T.r,s)!==edgeT(N.t,N.r,OPP(s)))v.push('edge mismatch at '+k)}}
-  for(const r in G.fd){const F=G.fd[r];if(G.par[r]!=+r)v.push('fd on non-root');if(F.oe)for(const e of F.oe){const [x,y,s]=e.split(',').map(Number);if(G.tiles[key(x+DX[s],y+DY[s])])v.push('open edge faces a tile '+e)}if((F.ty==='C'||F.ty==='R')&&!F.oe.length&&!F.done&&!((G.step==='fig'||G.step==='wyrm'||G.step==='cap')&&F.tiles.includes(G.cur.k)))v.push('closed but unscored '+F.ty)}
+  for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(N){const a=edgeT(T.t,T.r,s),b=edgeT(N.t,N.r,OPP(s));if(a!==b&&a!=='A'&&b!=='A')v.push('edge mismatch at '+k)}}}
+  for(const r in G.fd){const F=G.fd[r];if(G.par[r]!=+r)v.push('fd on non-root');if(F.oe)for(const e of F.oe){const [x,y,s]=e.split(',').map(Number);if(G.tiles[key(x+DX[s],y+DY[s])])v.push('open edge faces a tile '+e)}if((F.ty==='C'||F.ty==='R')&&!F.oe.length&&!F.done&&!((G.step==='fig'||G.step==='wyrm'||G.step==='cap')&&(F.tiles.includes(G.cur.k)||G.cur.t===ABX)))v.push('closed but unscored '+F.ty)}
   for(const p of G.pl){const s=Object.values(p.sc).reduce((a,b)=>a+b,0)+Object.values(p.end).reduce((a,b)=>a+b,0);if(s!==p.score)v.push(`${p.nm} score ${p.score} != parts ${s}`)}
   if(G.ex.tb){const held=G.pl.reduce((a,p)=>a+GOODS.reduce((b,g)=>b+p.goods[g],0),0);let inDone=0;for(const r in G.fd){const F=G.fd[r];if(F.ty==='C'&&F.done)inDone+=GOODS.reduce((b,g)=>b+F.gd[g],0)}if(held!==inDone)v.push(`goods ${held} != ${inDone} in closed towns`)}
   // the wyrm lies on its tile: nothing stands there except a figure put there after it woke (skipped while it walks)
