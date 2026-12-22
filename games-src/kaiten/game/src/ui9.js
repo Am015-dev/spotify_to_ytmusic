@@ -29,7 +29,7 @@ function campStart(def) {
   UI.coach.level = def.hints ? 'full' : 'off'; UI.coach.keep = !!def.hints; UI.coach.userOff = !def.hints; UI.tip = null; render();
   toast(def.stop.new);
 }
-function campFinish() { try { GXC.finish(G); } catch (e) { console.error(e); } }
+function campFinish() { clearTimeout(toast.t); $('#toast').classList.remove('on'); try { GXC.finish(G); } catch (e) { console.error(e); } }
 function storyOpen() { if (typeof GXC !== 'undefined' && window.CAMPAIGN) campOpen(); }
 function campOpen() { if (typeof GXC === 'undefined') return; closeRS(); GXC.open(); }
 function campOn() { return !!(UI.camp && typeof GXC !== 'undefined' && GXC.active()); }

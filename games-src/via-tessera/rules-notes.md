@@ -19,18 +19,18 @@ Component counts and their mapping to our names: `COMPONENTS.md`. Each rule has 
 |---|---|---|---|---|
 | starting hand | Herald, Builder, 2 Governors, Trader, Envoy, Patron | 1 Governor + a free Settler | as published | publisher's overview sheet of all cards |
 | decks I and II | 8 + 7 cards, kinds and costs | the same | the same, now verified | same sheet |
-| tax coins | 1 or 2 per marker | 1 / 1 / 2 / 2 / 1 | 2 / 2 / 2 / 1 / 1 | review photos, rulebook example |
-| city tokens A, B, C | 25 tokens | our guess | the guess was right | review photo |
+| tax coins | 1 for cloth, 2 for every other good | wine 1 | corrected: wine 2 | rule book of the salt box, in words |
+| city tokens A, B, C, D | 30 tokens | D was our guess | the guess was right | photo of a laid-out game on the large map |
 | players | 2 to 5 | 2 | 2 to 5, computer or one device | rulebook, setup sheet |
 | market cards | 30: decks of 8 / 7 / 6 / 5 / 4; 15, 21, 26, 30 in play | 15 | 30, every kind, cost and patron | publisher's overview sheet; patron totals agree with the table printed on the board |
 | Envoys in decks III, IV, V | 1 grain + Sickle; 1 tool + Wing; 1 grain + Shield | missing | as published (deck IV costs a tool: the printed food is a known misprint) | same sheet with its correction |
 | small map | 11 regions, 25 cities, letters A7 B8 C10, for 2 to 4 | missing, large map for 2 | the normal table for 2, a choice for 3 and 4 | setup sheet, rulebook picture, review photos |
-| small map lines | the printed board | missing | 40 roads, 22 sea lanes | read from the rulebook picture and five photos; not checked against a real board |
-| large map | 3 to 5 players | used for 2 | 3 to 5 | setup sheet |
+| small map lines | the printed board | 22 sea lanes | 40 roads, 23 sea lanes: Akeila-Ravella by sea was missing | publisher's flat picture of the board and an independent list of lines: no difference left |
+| large map | 3 to 5 players, 44 roads, 35 sea lanes | the same | the same | publisher's board picture and two independent lists of lines: no difference |
 | start coins | 5, 6, 7, 8, 9 in turn order | 5, 6 | 5 to 9 | setup sheet |
 | tie | holder of the tile, else the tied player it reaches next | other player | as published, for any number | rulebook |
-| early scoring at the first Herald | optional, first games only | missing | missing, said on the rules page | rulebook |
-| start without goods, more coins | optional variant | missing | missing | booklet |
+| early scoring at the first Herald | optional, first games only | missing | a switch, off by default | rulebook |
+| start without goods, more coins | optional: 25, 26, 27, 28, 29 coins | missing | a switch, off by default | booklet |
 
 ## Setup
 - Map: small for 2 players (3 and 4 may choose it), large for 3 to 5.
@@ -77,14 +77,9 @@ owner picks which incoming goods to take until the storehouse is full; the rest 
   cities: brick 3, grain 3, tools 3, wine 4, cloth 5.
 - Tie: the player holding the Grand Governor wins, else the tied player it would reach next (it goes round to the right).
 
-## Deviations and unknowns (tell the orchestrator)
-- **Small map lines**: read from a small rulebook picture and photos taken at an angle, not from a flat scan. Least certain: the road Verana-Akeila
-  (we have it) and a road Lucena-Napora (we saw none, so there is none). Names and shapes are ours.
-- **City token mix per letter**: A, B and C read from a photo of a full game on the small map (all 25 tokens face up, bonus markers agree):
-  A = 2 brick, 2 grain, 1 tool, 1 wine, 1 cloth; B = 2/2/2/1/1; C = 3/2/2/2/1. D = one of each [unverified: no photo found].
-- **Coin side of the bonus markers**: grain 2, tools 2, cloth 1 read from photo pairs of the same region before and after it produced, and from
-  the rulebook example. Brick 2 and wine 1 follow the same pattern [inferred, not seen].
-- **Optional intermediate scoring** (first Herald scores, 2/1 coins) is an optional beginner rule in the original; it is not included.
+## Deviations and unknowns
+None in the base box since 22 Dec 2026 (late): both boards, all 30 city tokens, the coin sides and all 65 cards were compared with the publisher's own sheets.
+- **Early scoring, two readings of the book**: with a tie for first, the next score still counts as second (1 coin). The points are counted after the cards and their coins are taken.
 - **Goods supply**: unlimited, as in the rules. Coins unlimited.
 
 ## Simplified on purpose

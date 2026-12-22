@@ -2,7 +2,7 @@
 //   node tests/turn-sheet.js <outdir>
 const { chromium } = require('playwright'), path = require('path'), out = process.argv[2];
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
   await Promise.all([['pc', 2048, 1146, false], ['ph', 402, 724, true]].map(async ([n, w, h, t]) => {
     const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: t, isMobile: t }), p = await c.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
     await p.goto('file://' + path.join(__dirname, '..', 'perch-and-plume.html')); await p.waitForTimeout(400);

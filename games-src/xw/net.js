@@ -30,7 +30,7 @@ async function netJoin(role,code){if(NET.busy||!NET.lobby)return;NET.err='';
     if(isHost())netPush(true);
     if(isClient()&&NET.hostPeer&&ch.left.some(p=>p.peer===NET.hostPeer)){NET.hostGone=true;if(!G||NET.inLobby)NET.err='The host closed the room.'}
     render()});
-  UI.info=true;UI.rules=false;render();netPush(true)}
+  UI.info=true;render();netPush(true)}
 // timers start with the first room (a page that never goes online runs none: the headless tests exit cleanly)
 function netTimers(){if(NET.timers)return;NET.timers=true;setInterval(()=>{if(isHost())netPush(true)},3000);
   // a client that has heard nothing from the host 15 s after joining opens the room again (a fresh announcement reaches a busy host page)

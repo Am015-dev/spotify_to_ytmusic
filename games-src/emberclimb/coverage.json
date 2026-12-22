@@ -1,0 +1,1530 @@
+{
+ "slug": "emberclimb",
+ "note": "Counted 22 Dec 2026. Tests are named from rules-test.js and were read, not run, by the counter.",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2024,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Player cards in all",
+     "published": 381,
+     "ours": 381,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"cards in the box\""
+    },
+    {
+     "what": "warrior: all cards",
+     "published": 85,
+     "ours": 85,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"cards in the box\""
+    },
+    {
+     "what": "warrior: starter cards",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "LIST",
+     "note": "starter size from the card list in rules-notes.md; test: rules-test.js \"starter decks and HP\""
+    },
+    {
+     "what": "warrior: common cards (15 kinds, 2 copies)",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "warrior: uncommon cards",
+     "published": 28,
+     "ours": 28,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "warrior: rare cards",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "warrior: upgraded sides (distinct cards)",
+     "published": 61,
+     "ours": 61,
+     "state": "in",
+     "source": "LIST",
+     "note": "every card has an upgraded back (book); card numbers from the card list; test: rules-test.js \"every card line is 9 words or fewer, every upgrade changes the card\""
+    },
+    {
+     "what": "rogue: all cards",
+     "published": 87,
+     "ours": 87,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"cards in the box\""
+    },
+    {
+     "what": "rogue: starter cards",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "LIST",
+     "note": "starter size from the card list in rules-notes.md; test: rules-test.js \"starter decks and HP\""
+    },
+    {
+     "what": "rogue: common cards (13 kinds, 2 copies)",
+     "published": 26,
+     "ours": 26,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "rogue: uncommon cards",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "rogue: rare cards",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "rogue: upgraded sides (distinct cards)",
+     "published": 64,
+     "ours": 64,
+     "state": "in",
+     "source": "LIST",
+     "note": "every card has an upgraded back (book); card numbers from the card list; test: rules-test.js \"every card line is 9 words or fewer, every upgrade changes the card\""
+    },
+    {
+     "what": "automaton: all cards",
+     "published": 85,
+     "ours": 85,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"cards in the box\""
+    },
+    {
+     "what": "automaton: starter cards",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "LIST",
+     "note": "starter size from the card list in rules-notes.md; test: rules-test.js \"starter decks and HP\""
+    },
+    {
+     "what": "automaton: common cards (16 kinds, 2 copies)",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "automaton: uncommon cards",
+     "published": 26,
+     "ours": 26,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "automaton: rare cards",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "automaton: upgraded sides (distinct cards)",
+     "published": 61,
+     "ours": 61,
+     "state": "in",
+     "source": "LIST",
+     "note": "every card has an upgraded back (book); card numbers from the card list; test: rules-test.js \"every card line is 9 words or fewer, every upgrade changes the card\""
+    },
+    {
+     "what": "monk: all cards",
+     "published": 85,
+     "ours": 85,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"cards in the box\""
+    },
+    {
+     "what": "monk: starter cards",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "LIST",
+     "note": "starter size from the card list in rules-notes.md; test: rules-test.js \"starter decks and HP\""
+    },
+    {
+     "what": "monk: common cards (13 kinds, 2 copies)",
+     "published": 26,
+     "ours": 26,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "monk: uncommon cards",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "monk: rare cards",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "LIST",
+     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "monk: upgraded sides (distinct cards)",
+     "published": 64,
+     "ours": 64,
+     "state": "in",
+     "source": "LIST",
+     "note": "every card has an upgraded back (book); card numbers from the card list; test: rules-test.js \"every card line is 9 words or fewer, every upgrade changes the card\""
+    },
+    {
+     "what": "Gilded Tokens in the reward decks (2 per hero)",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+    },
+    {
+     "what": "Curse cards",
+     "published": 17,
+     "ours": 17,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"cards in the box\""
+    },
+    {
+     "what": "Colourless cards",
+     "published": 22,
+     "ours": 22,
+     "state": "in",
+     "source": "BOOK",
+     "note": "17 uncommon, 5 rare; test: rules-test.js \"cards in the box\""
+    },
+    {
+     "what": "Status cards (two-sided: burn or slime)",
+     "published": 36,
+     "ours": 36,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"10 Daze and 36 Status cards in the box\""
+    },
+    {
+     "what": "Daze cards",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"10 Daze and 36 Status cards in the box\""
+    },
+    {
+     "what": "First-encounter cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"encounter, elite and boss decks\""
+    },
+    {
+     "what": "Encounter cards, acts 1/2/3",
+     "published": 34,
+     "ours": 34,
+     "state": "in",
+     "source": "BOOK",
+     "note": "12/12/10; test: rules-test.js \"encounter, elite and boss decks\""
+    },
+    {
+     "what": "Encounter cards added by ascension",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "BOOK",
+     "note": "3/3/3; test: rules-test.js \"encounter, elite and boss decks\""
+    },
+    {
+     "what": "Summon cards (35/31/20 and 0/2/1)",
+     "published": 89,
+     "ours": 47,
+     "state": "part",
+     "source": "BOOK",
+     "note": "47 summon cards are modelled with a supply (imps and \"+\" foes); foes named directly in an encounter have no card supply; no test of 89"
+    },
+    {
+     "what": "Elite cards, base (3 per act)",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"encounter, elite and boss decks\""
+    },
+    {
+     "what": "Elite cards of ascension 1 and 12 (harder faces)",
+     "published": 18,
+     "ours": 18,
+     "state": "part",
+     "source": "BOOK",
+     "note": "9 x 2 faces are data on the elite entry; only one foe is checked by test \"ascension 1 to 13\""
+    },
+    {
+     "what": "Event cards",
+     "published": 51,
+     "ours": 51,
+     "state": "in",
+     "source": "BOOK",
+     "note": "12/14/11, ascension 6/5/2, 1 in the unlock deck; test: rules-test.js \"relics, boss relics, potions, blessings, events\""
+    },
+    {
+     "what": "Boss cards (11; 26 including unlocks)",
+     "published": 26,
+     "ours": 20,
+     "state": "part",
+     "source": "BOOK",
+     "note": "we have 9 bosses + last boss = 10 base faces and 10 harder faces; which cards make up the 26 is not public in the rule book; no test of the card number"
+    },
+    {
+     "what": "Blessing cards",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK",
+     "note": "14 + 6 unlocks; test: rules-test.js \"relics, boss relics, potions, blessings, events\""
+    },
+    {
+     "what": "Relic cards",
+     "published": 58,
+     "ours": 58,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"relics, boss relics, potions, blessings, events\""
+    },
+    {
+     "what": "Boss relic cards",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one die face of one relic disputed between sources; test: rules-test.js \"relics, boss relics, potions, blessings, events\""
+    },
+    {
+     "what": "Potion cards",
+     "published": 29,
+     "ours": 29,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"relics, boss relics, potions, blessings, events\""
+    },
+    {
+     "what": "Solo relic (die)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"solo: 2 gold and the solo die\""
+    },
+    {
+     "what": "Relic for using another hero's orbs or stances (indicator cards)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "2 orb slots and a stance mark, read from the card picture on the component page; test: rules-test.js \"orbs of another hero\""
+    },
+    {
+     "what": "Act boards (2 main boards)",
+     "published": 2,
+     "ours": 2,
+     "state": "part",
+     "source": "BOOK",
+     "note": "acts 1-3 boards drawn as maps, printed rooms from a fan copy; test \"the act boards: rows, printed rooms, links and the token supply\" covers the layout, not the board count"
+    },
+    {
+     "what": "Act 1 map layouts",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "note": "layouts from a card/board copy listed in rules-notes.md; test: rules-test.js \"the act boards: rows, printed rooms, links and the token supply\""
+    },
+    {
+     "what": "Map tokens (dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 2 treasures)",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js \"the act boards: rows, printed rooms, links and the token supply\""
+    },
+    {
+     "what": "Burning-elite map token",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: rules-test.js \"finale: three keys, rest, merchant, heart\""
+    },
+    {
+     "what": "Hero boards (HP track, energy, block, starting ability)",
+     "published": 4,
+     "ours": 4,
+     "state": "part",
+     "source": "BOOK",
+     "note": "shown as hero panels; no test of the board"
+    },
+    {
+     "what": "Hero miniatures",
+     "published": 4,
+     "ours": 4,
+     "state": "part",
+     "source": "BOOK",
+     "note": "shown as painted figures; no test"
+    },
+    {
+     "what": "Merchant board / player aid",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "shop screen and rules page; no test of the object"
+    },
+    {
+     "what": "HP board (large foe HP per player count)",
+     "published": 1,
+     "ours": 0,
+     "state": "part",
+     "source": "BOOK",
+     "note": "HP per player count is in the data and tested (\"elite and boss HP per number of heroes\"), the board object is not on the table"
+    },
+    {
+     "what": "Die",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "die and die tower in tavern.js; no test of the object"
+    },
+    {
+     "what": "Boot marker on the map",
+     "published": 1,
+     "ours": 0,
+     "state": "part",
+     "source": "BOOK",
+     "note": "current room is marked on the map; no boot piece; no test"
+    },
+    {
+     "what": "Plastic cubes (HP, tracks, orbs)",
+     "published": 50,
+     "ours": 0,
+     "state": "part",
+     "source": "BOOK",
+     "note": "shown as numbers, tracks and orbs; no cube supply"
+    },
+    {
+     "what": "Game tokens (block, strength, weak, vulnerable, poison, shiv, miracle, gold, keys)",
+     "published": 113,
+     "ours": 0,
+     "state": "part",
+     "source": "BOOK",
+     "note": "all kinds exist as counters; no shared supply (\"none left = effect ignored\") except poison 30; no test of 113"
+    },
+    {
+     "what": "Ascension reference card",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "13 lines on the setup sheet (ui-screens.js); no test of the list on screen"
+    },
+    {
+     "what": "Sleeves, dividers (450 sleeves, 31 + 8 dividers)",
+     "published": 489,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "storage only, nothing to play"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "1 to 4 players, cooperative, one row each",
+     "state": "in",
+     "test": "rules-test.js \"four heroes, four rows\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Play any number of acts; stop, or save, after any act",
+     "state": "in",
+     "test": "rules-test.js \"stop after any act\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Save and continue a climb later",
+     "state": "in",
+     "test": "rules-test.js \"a saved game of the older version loads\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Victory: the final boss of the last act played is beaten",
+     "state": "in",
+     "test": "rules-test.js \"without the keys the climb ends after act 3\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Defeat: any player at 0 HP, at once",
+     "state": "in",
+     "test": "rules-test.js \"any hero at 0 HP: the party loses; optional rule for bosses\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: hero board, starter deck, reward deck, rare deck; energy 3, block 0, HP at the printed top",
+     "state": "in",
+     "test": "rules-test.js \"starter decks and HP\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: encounter, elite, event, relic, potion, boss relic, curse decks shuffled; summons not shuffled; 1st encounters apart",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "decks built and shuffled; same-name summons are drawn at random; no single test of the set-up"
+    },
+    {
+     "rule": "Set-up: random act map, tokens face down on dark and light spaces, then flipped up",
+     "state": "in",
+     "test": "rules-test.js \"the act boards: rows, printed rooms, links and the token supply\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: a random act boss is revealed at the top of the map (the die may pick it)",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "random boss chosen at act start (engine.js startAct); no test"
+    },
+    {
+     "rule": "Set-up: blessing: gain the red reward, then choose 1 of 3",
+     "state": "in",
+     "test": "rules-test.js \"blessing: the red gift, then one of three\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo: gain gold and the solo die relic",
+     "state": "in",
+     "test": "rules-test.js \"solo: 2 gold and the solo die\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The first room is the first-encounter card in every row",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "4 first encounters in the data (test \"encounter, elite and boss decks\"); no test that the first room uses them"
+    },
+    {
+     "rule": "Acts 2 and 3: new decks, new board and boss",
+     "state": "in",
+     "test": "rules-test.js \"act change: full heal, new board, new decks\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Acts 2 and later: all heal to full",
+     "state": "in",
+     "test": "rules-test.js \"act change: full heal, new board, new decks\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Act change: reward decks shuffled again with skipped cards; rare decks not shuffled",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "startAct shuffles the reward decks only; no assertion on the order"
+    },
+    {
+     "rule": "Turn order by player: all take one shared turn in three phases (start, play, end)",
+     "state": "in",
+     "test": "rules-test.js \"heroes play in any order inside one turn\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Start of turn: energy to 3, block to 0",
+     "state": "in",
+     "test": "rules-test.js \"turn: 3 energy, 5 cards, Block gone\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw 5; no maximum hand size",
+     "state": "in",
+     "test": "rules-test.js \"no hand limit; the discard pile becomes the draw pile\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Empty draw pile: discard pile is shuffled into it; the card being played is set aside",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "reshuffle tested in \"no hand limit...\"; the set-aside card is not tested"
+    },
+    {
+     "rule": "One die roll per round for all foes and die relics; die changers act before anything resolves",
+     "state": "in",
+     "test": "rules-test.js \"die changers: a foe with a printed order already shows its move, one with die faces waits for the die; once per room\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Start-of-turn, start-of-combat and die abilities trigger in the order players choose",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "the engine resolves them in the order a player would pick (block before damage); no chooser"
+    },
+    {
+     "rule": "Play cards, potions and abilities in any order; discuss",
+     "state": "in",
+     "test": "rules-test.js \"heroes play in any order inside one turn\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "To play: pay energy, choose targets, resolve top to bottom; triggers wait until the card is done",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine stack does this; no test of the trigger delay"
+    },
+    {
+     "rule": "After play: card to discard; power stays on the table; exhaust card to its own pile",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; exhaust tested (\"Exhaust chain...\"), power pile has no own test"
+    },
+    {
+     "rule": "Energy at most 6",
+     "state": "in",
+     "test": "rules-test.js \"caps: 6 energy, 20 Block, 8 Strength, 3 Weak, 5 Shivs, 5 Miracles\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "X cost: spend any amount including 0",
+     "state": "in",
+     "test": "rules-test.js \"X cards\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two copies of every common in a reward deck",
+     "state": "in",
+     "test": "rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of turn: end-of-turn abilities (players choose the order), then discard the hand",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "fixed to the order a player would pick: Dull Rock first, then orbs, Block, relics, then Wrath and Burn damage"
+    },
+    {
+     "rule": "Enemy turn: foes lose leftover block",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "in order() of engine.js; no own test"
+    },
+    {
+     "rule": "Foes act highest row first, left to right, one action each; bosses and \"acts last\" foes at the end",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "in order() of engine.js; no test of the order"
+    },
+    {
+     "rule": "A foe hits the player of its row; area actions hit all players",
+     "state": "in",
+     "test": "rules-test.js \"a foe hits the hero of its row; heroes may change rows\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Foe action types: single, die face, cube track (red slot loops, grey once)",
+     "state": "in",
+     "test": "rules-test.js \"one-time moves are not met again\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dead foes lose their tokens and stay until the end of combat",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "Combat ends when all foes are dead or gone, unless an on-death summon follows",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built (split and late foes); covered only by single foe tests such as \"split boss...\""
+    },
+    {
+     "rule": "End of combat abilities, then rewards from the enemy in your own row (elite and boss: everybody)",
+     "state": "in",
+     "test": "rules-test.js \"elite: gold, a relic per hero, a card (upgraded from act 2)\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Reset after combat: powers, discard, exhaust back; status and daze removed; block, energy, all tokens but gold, orbs and stance reset",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "resetCombat in engine.js; no own test"
+    },
+    {
+     "rule": "Players may switch rows between a combat and the next combat room",
+     "state": "in",
+     "test": "rules-test.js \"Rows may be switched between fights, not inside one\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each player has a row; one encounter card per row; summons to the right of their summoner",
+     "state": "in",
+     "test": "rules-test.js \"one encounter card per hero, its summons in the same row\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Elite in the bottom row; its summons in every row; elites and bosses hit everybody",
+     "state": "in",
+     "test": "rules-test.js \"elites and bosses hit every hero\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Boss counts as being in every row",
+     "state": "in",
+     "test": "rules-test.js \"row attacks: one row and always the boss\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Summons: taken from the summons deck at start or by an action; same names drawn at random",
+     "state": "in",
+     "test": "rules-test.js \"Summons deck: different cards, never more than there are\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Foes over 10 HP and the HP board: HP per player count",
+     "state": "in",
+     "test": "rules-test.js \"elite and boss HP per number of heroes\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Summoned foes stay when their summoner dies",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "no flee rule in the engine; no test"
+    },
+    {
+     "rule": "Players may target any foe",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine offers every living foe as target; no own test"
+    },
+    {
+     "rule": "Area effect of a player: one row, always including the boss; \"all foes\" hits every row",
+     "state": "in",
+     "test": "rules-test.js \"row cards: one row and the boss, never everybody\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Boss modes: only the current mode acts; on change the cube goes to its first action",
+     "state": "in",
+     "test": "rules-test.js \"mode shift: Block left = 6 damage; Block broken = no attack, attacks on it cost 1\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Multi-hit: one target, same bonuses on every hit, one token spent per whole attack",
+     "state": "in",
+     "test": "rules-test.js \"Strength adds to every hit, Vulnerable doubles after it, one token per card\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Vulnerable (max 3): damage doubled after bonuses, then one token off",
+     "state": "in",
+     "test": "rules-test.js \"Strength adds to every hit, Vulnerable doubles after it, one token per card\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Weak (max 3): each hit -1, then one token off",
+     "state": "in",
+     "test": "rules-test.js \"Weak: -1 per hit, one token per card, not spent by Skills\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Weak attacker on Vulnerable target: neither counts, both lose one",
+     "state": "in",
+     "test": "rules-test.js \"Weak against Vulnerable: neither counts, both lose one\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Strength max 8, +1 per hit",
+     "state": "in",
+     "test": "rules-test.js \"caps: 6 energy, 20 Block, 8 Strength, 3 Weak, 5 Shivs, 5 Miracles\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Block max 20; does not stop \"lose HP\"",
+     "state": "in",
+     "test": "rules-test.js \"Poison: 1 HP per token at the end of the heroes turn, through Block, tokens stay\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Block of players ends at their turn, of foes at the enemy turn",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; only the player side is tested"
+    },
+    {
+     "rule": "Daze goes on top of the draw pile; status cards go on the discard pile",
+     "state": "in",
+     "test": "rules-test.js \"Dazed go on top of the draw pile, Burn and slime into the discard pile\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Status card uses the burn or the slime side according to the foe; slime costs 1 and exhausts back",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "two separate card kinds instead of one two-sided card; \"a Burn in hand...\" tests burn only"
+    },
+    {
+     "rule": "Ethereal: exhaust if in hand at end of turn; Retain: stays in hand, \"forgets\" after leaving",
+     "state": "in",
+     "test": "rules-test.js \"hand is discarded, Dazed exhausts, Retain stays\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Unplayable cards cannot be played; an effect that would play one discards it",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no own test found"
+    },
+    {
+     "rule": "Exhaust: out until end of combat",
+     "state": "in",
+     "test": "rules-test.js \"Exhaust chain: draw, Block and row damage\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scry X: look at top X, discard any, rest back in order; not beyond the draw pile",
+     "state": "in",
+     "test": "rules-test.js \"Scry: discard any of the top cards, order stays\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Orbs: 3 slots; channel into any slot; evoke any orb; full slots force an evoke",
+     "state": "in",
+     "test": "rules-test.js \"full orb slots: evoke one of your choice first\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lightning and frost act at end of turn, targets chosen per orb",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "end-of-turn orbs aim themselves at the weakest foe (ours); values tested in \"orbs: start with Lightning; end of turn 1 / 1 Block; evoked 2 / 1 / 3\""
+    },
+    {
+     "rule": "Poison: max 30 over all foes, 1 HP per token at end of turn, tokens stay",
+     "state": "in",
+     "test": "rules-test.js \"30 Poison on all foes together\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shivs: max 5, each a separate 1-damage attack at any time, kept until end of combat",
+     "state": "in",
+     "test": "rules-test.js \"Shivs: separate 1-damage attacks, kept between turns, one Vulnerable each\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A shiv gained with none left may be used at once or skipped",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "not checked by this count; no test"
+    },
+    {
+     "rule": "Miracles: max 5, +1 energy any time, may pass 6 if spent at once; one from the starting ability",
+     "state": "in",
+     "test": "rules-test.js \"one Miracle at the start; a Miracle may pass the 6 energy\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stances: start neutral; leaving calm +2 energy; wrath +1 per hit and 1 damage at turn end; no re-entry",
+     "state": "in",
+     "test": "rules-test.js \"Wrath +1 per hit and 1 damage at the end of the turn (Block helps); Calm gives 2 energy\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tokens gained from another hero follow that hero's rules; their limit is shared by all players",
+     "state": "in",
+     "test": "rules-test.js \"Shivs and Miracles are one supply for the table\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk",
+     "state": "in",
+     "test": "rules-test.js \"orbs of another hero: the special relic\" + \"a stance from another hero\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Golden ticket of another hero draws from that hero's rare deck",
+     "state": "in",
+     "test": "rules-test.js \"a foreign ticket draws that hero's rare\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Transforming a colourless or foreign card gives a card from your own reward deck",
+     "state": "in",
+     "test": "rules-test.js \"transform of another hero's card gives your own\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Played copies: free, same X, own targets; only one \"play twice\" effect per card; no copy of a copy",
+     "state": "in",
+     "test": "rules-test.js \"played twice: the next Attack only, one doubling per card\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Trigger words: on death, start of turn, start of combat, next round, end of turn, end of combat, once per combat, once per room",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "each built where an item needs it; tested item by item, not as a list"
+    },
+    {
+     "rule": "A card's text beats the rules",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "follows from per-card code; no test possible as one rule"
+    },
+    {
+     "rule": "Rewards in any order, any may be skipped, all visible before choosing",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "all rewards on one screen with skip; no own test"
+    },
+    {
+     "rule": "Card reward: top 3, take 1 or none, rest to the bottom",
+     "state": "in",
+     "test": "rules-test.js \"reward: 3 cards, the rest to the bottom of the deck\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gilded Token: add the top rare to the choice, token back to the bottom",
+     "state": "in",
+     "test": "rules-test.js \"a Gilded Token shows the top rare instead\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Upgraded card reward; rare reward (3 rares)",
+     "state": "in",
+     "test": "rules-test.js \"boss: 3 gold, 3 rare cards, boss relics 3 (solo) or heroes + 1\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Potions: at most 3 per player; over the limit skip, pass, drink or discard",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "one shared belt of 3 per hero; limit tested (\"3 potions per hero, 2 from ascension 4\")"
+    },
+    {
+     "rule": "Some potions may be used outside combat",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine allows it for potions flagged \"out\"; no own test"
+    },
+    {
+     "rule": "Potions may be given to other players outside combat; nothing else is traded",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "belt and gold are one shared purse"
+    },
+    {
+     "rule": "Relic: draw, take or skip (to the bottom)",
+     "state": "in",
+     "test": "rules-test.js \"elite: gold, a relic per hero, a card (upgraded from act 2)\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Boss relics: players + 1 shown (solo 3), each may take one",
+     "state": "in",
+     "test": "rules-test.js \"boss: 3 gold, 3 rare cards, boss relics 3 (solo) or heroes + 1\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gold may pay for another player's purchase or event",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "one shared purse"
+    },
+    {
+     "rule": "Remove, upgrade, transform; curses cannot be transformed",
+     "state": "in",
+     "test": "rules-test.js \"transform: a card leaves, the top reward card comes; not for Curses\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Event room: draw an event; each player picks an option, any order; pay/give needs the thing; event goes under the deck",
+     "state": "in",
+     "test": "rules-test.js \"every hero picks something else\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Campfire: each rests (3 HP) or upgrades",
+     "state": "in",
+     "test": "rules-test.js \"campfire: heal 3 or upgrade; treasure: a relic each\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Treasure: a relic each",
+     "state": "in",
+     "test": "rules-test.js \"campfire: heal 3 or upgrade; treasure: a relic each\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Merchant: 3 relics, 3 potions, 3 cards per player; first relic 1 cheaper; removal once per player; unsold cards back",
+     "state": "in",
+     "test": "rules-test.js \"merchant: 2 / 3 / 6 for cards, 3 relics (first -1), 3 potions, removal 3 once each\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Boss beaten = act beaten",
+     "state": "in",
+     "test": "rules-test.js \"stop after any act\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Die changers and once-per-room abilities may be used at events",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "not checked by this count; no test named for it"
+    },
+    {
+     "rule": "Unlock sheet: after a game 1 box per boss + 1; own hero first, then colourless or finale",
+     "state": "in",
+     "test": "rules-test.js \"unlock sheet: 1 box per boss + 1, own boxes first (1, 3, 4), then colourless 3, finale 5\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Unlocked colourless deck: its reward deck, 3 cards at the merchant, its events and blessings join",
+     "state": "in",
+     "test": "rules-test.js \"unlock as you go: packs, colourless deck and their events stay out until opened\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 1 unlocks after an act 2 boss (act 3 solo); each next needs all before",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine boxes() does it; the lock is optional (default all open) and has no test"
+    },
+    {
+     "rule": "Ascension 1: harder elites",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 2: 1 less maximum HP",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 3: harder events added",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 4: 2 potions",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 5: start with a curse",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 6: heal 4 after a boss instead of full",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 7: harder encounters and summons",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 8: card removal costs 4",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 9: start 1 HP damaged",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 10: harder bosses",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 11: harder act 4 (boss and elites)",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 12: harder elites again",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ascension 13: two act 3 bosses",
+     "state": "in",
+     "test": "rules-test.js \"ascension 1 to 13\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily climb: roll twice, one modifier from each of two lists",
+     "state": "in",
+     "test": "rules-test.js \"daily climb: one modifier of each list\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: start with 5 random colourless cards",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: start with 5 random rares",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: start with a random boss relic",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: all card rewards become transforms",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: card rewards from encounters become relics",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: start with the other-hero relic; rewards come from other heroes' decks",
+     "state": "in",
+     "test": "rules-test.js \"modifier Many Colours\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: lose 1 HP at the end of combat",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: transform a random card at the end of combat",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: map tokens stay face down until you land",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: start with 2 curses",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: lose 2 HP after each event",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Daily modifier: no resting",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Custom run: pick modifiers instead of rolling",
+     "state": "in",
+     "test": "rules-test.js \"daily climb: one modifier of each list; custom run\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Achievements: 19 goals (limits reached, boss on turn 1, party of 4, tiny deck, each hero beats act 3, and so on)",
+     "state": "in",
+     "test": "rules-test.js \"19 goals of the box, seen at the table\" (the infinite combo is ticked by the player)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finale unlocked by the unlock sheet; needs all 3 keys after act 3",
+     "state": "in",
+     "test": "rules-test.js \"without the keys the climb ends after act 3\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Red key: all players take no campfire action",
+     "state": "in",
+     "test": "rules-test.js \"finale: three keys, rest, merchant, heart\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Blue key: all players skip the relic at a treasure or merchant; relics may be looked at first",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "offered at rewards; the merchant side is empty in the code (engine.js shop moves); only the finale test covers keys"
+    },
+    {
+     "rule": "Green key: beat the burning elite; each player shuffles a status card into the deck first",
+     "state": "in",
+     "test": "rules-test.js \"the green key: the burning elite shuffles 2 Status cards into each deck\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Act 4 map: campfire, merchant, elite (rows may be swapped into), last boss; heal at the start",
+     "state": "in",
+     "test": "rules-test.js \"finale: three keys, rest, merchant, heart\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Quick start in act 2, 3 or 4: bonus blessing, gold, card rewards, transforms, die rolls, potion, relic, rare rewards, boss relics, removals 0/1/2, upgrades 2/4/6, merchant",
+     "state": "in",
+     "test": "rules-test.js \"quick start in act 2 and 3\" + \"the quick start table as printed\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Catch up: a new player joins at an act start using the quick start table",
+     "state": "in",
+     "test": "rules-test.js \"catch up: a new hero joins at an act start\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Last Stand (optional): others fight on; foes of an empty row target the nearest row below, else above; surviving counts as act beaten, no next act",
+     "state": "in",
+     "test": "rules-test.js \"Last Stand: foes of an empty row turn to the nearest row below\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sequential turns (optional): one player turn at a time from the bottom row, die rolled once",
+     "state": "in",
+     "test": "rules-test.js \"Sequential turns: one hero at a time from the bottom row\"",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Choose your relic (optional)",
+     "state": "in",
+     "test": "rules-test.js \"choose your relic: the first hero may take the second relic\"",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Crowdfunding extras",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Extra copies/variants of one 0-cost automaton attack (pack)",
+     "published": 9,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "from a search summary of a fan database listing (the page itself refused the request); other sellers say 8"
+    },
+    {
+     "what": "Special die for that pack",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "from a search summary of a fan database listing (the page itself refused the request); its faces are not public"
+    },
+    {
+     "what": "Foil versions of cards (look only)",
+     "published": 28,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "from a search summary of a fan database listing (the page itself refused the request); another listing says 32"
+    },
+    {
+     "what": "Acrylic key pieces (look only)",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+    },
+    {
+     "what": "Merchant playmat (look only)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+    },
+    {
+     "what": "Blank cards",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+    },
+    {
+     "what": "Deluxe edition: hero mats",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+    },
+    {
+     "what": "Deluxe edition: deck mat, merchant bag",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+    },
+    {
+     "what": "Deluxe edition: metal coins",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "number not public; from a search summary of a fan database listing (the page itself refused the request)"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Base: the automaton reward deck holds its printed copies of that 0-cost attack",
+     "change": "the pack's cards are used in their place or beside them; how, and what each does, is not public (searched: web search, publisher rule book; crowdfunding and fan database pages refused)",
+     "kind": "replaces",
+     "state": "not public",
+     "test": "",
+     "source": "FORUM",
+     "note": "one fan guide swaps out the 2 base copies for 2 to 4 pack copies; not an official rule"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "The bosses' climb",
+   "year": 2027,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "New playable heroes (ooze king, clockwork sentinel, flame wraith, exiled gunner)",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "press reports of the campaign"
+    },
+    {
+     "what": "New hero miniatures",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "press reports of the campaign"
+    },
+    {
+     "what": "New hero boards",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "press reports of the campaign"
+    },
+    {
+     "what": "New hero cards (starter, common, uncommon, rare, upgrades)",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+    },
+    {
+     "what": "New bosses",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+    },
+    {
+     "what": "New relics, potions, events, blessings, encounters, elites, maps",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+    },
+    {
+     "what": "New token kind of the clockwork sentinel",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "number and use not public"
+    },
+    {
+     "what": "New token kind of the flame wraith",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "number and use not public"
+    },
+    {
+     "what": "Acrylic tokens (deluxe edition)",
+     "published": 92,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "trade press report; look only"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "The base box is played alone",
+     "change": "needs the base game",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Players pick 1 of 4 heroes",
+     "change": "4 boss heroes can be played",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "The climb is against the tower's foes and bosses",
+     "change": "the party climbs to defeat the figure who gives the blessings; new bosses stand in the way",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "note": "how the run ends and what happens to acts and the finale is not public"
+    },
+    {
+     "rule": "1 to 4 players",
+     "change": "1 to 4 players, unchanged",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Set-up and turn order",
+     "change": "changes not public",
+     "kind": "exception",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+    },
+    {
+     "rule": "Scoring, unlock sheet, ascension",
+     "change": "changes not public",
+     "kind": "exception",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+    },
+    {
+     "rule": "Mixing old and new heroes in one party; use with the crowdfunding extras",
+     "change": "not public",
+     "kind": "combination",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+    }
+   ]
+  }
+ ]
+}

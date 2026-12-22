@@ -1,51 +1,53 @@
-// Every brown power of the deck, used by real taps on the built page: its question shows, its buttons fit, the turn ends.
-//   node tests/power-taps.js <url> [phone|laptop] [shots dir or -] [part/parts, e.g. 1/3]
-const { chromium } = require('playwright');
-const [URL, SIZE = 'phone', DIR0, PART = '1/1'] = process.argv.slice(2), DIR = DIR0 === '-' ? '' : DIR0, [PN, PM] = PART.split('/').map(Number), PHONE = SIZE === 'phone';
+// Every kind of bird power, played on the real table by clicks: the row is used (brown), the bird is played (white), a rival does the thing (pink).
+// Every question that follows is answered by what is lit or by a button of the line; the power must do or say something. node tests/power-taps.js
+const { chromium } = require('playwright'), path = require('path');
 (async () => {
-  const b = await chromium.launch(), ctx = await b.newContext(PHONE ? { viewport: { width: 402, height: 724 }, hasTouch: true, isMobile: true } : { viewport: { width: 2048, height: 1085 } });
-  await ctx.addInitScript(() => { try { localStorage.setItem('gns-prefs', JSON.stringify({ anim: 'fast', ai: 'fast' })); localStorage.setItem('pp-played', '1'); localStorage.setItem('gxh-perch-and-plume', '{"on":false,"seen":{}}'); } catch (e) { } });
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(URL); await p.waitForFunction(() => typeof startGame === 'function' && typeof PP !== 'undefined');
-  const birds = (await p.evaluate(() => { const seen = {}; return PP.DATA.birds.filter(b => { const k = [b.pw].concat(b.x).join(':'); return PP.power(b.id).col === 'brown' && !seen[k] && (seen[k] = 1); }).map(b => ({ id: b.id, pw: [b.pw].concat(b.x).join(':') })); })).filter((x, i) => i % PM === PN - 1);
-  const tap = async (h) => { if (PHONE) await h.tap({ timeout: 2000 }); else await h.click({ timeout: 2000 }); };
-  let bad = 0;
-  for (const x of birds) {
-    await p.evaluate(({ id }) => {
-      UI.fast = true;
-      startGame({ seats: [{ name: 'You', kind: 'human', face: 'you' }, { name: 'Fern', kind: 'ai', lvl: 'normal', face: 'pip' }], mode: 'vs', seed: 5, prep: Gx => {
-        PP.performMove(Gx, PPAI.setup(Gx, 0), 0); PP.performMove(Gx, PPAI.setup(Gx, 1), 1); Gx.cur = 0; Gx.first = 0; Gx.fx = [];
-        const bd = PP.B[id], h = 'FGW'.indexOf(bd.h[0]), take = i => { [Gx.deck, Gx.disc, Gx.pl[0].hand, Gx.pl[1].hand].forEach(a => { const k = a.indexOf(i); if (k >= 0) a.splice(k, 1); }); const t = Gx.tray.indexOf(i); if (t >= 0) Gx.tray[t] = Gx.deck.shift(); return { id: i, eggs: 1, cache: 0, tuck: 0 }; };
-        const old = PP.DATA.birds.filter(q => q.id !== id), get = (hh, k) => old.find(q => q.h.includes('FGW'[hh]) && PP.power(q.id).k === k);
-        const near = [0, 1, 2].map(i => get(i, 'huntDie') || get(i, 'hunt'));
-        Gx.pl[0].board[h] = [take(near[h].id), take(id)]; [0, 1, 2].forEach(i => { const c = old.find(q => q.h === 'FGW'[i] && q !== near[i] && PP.power(q.id).col === 'brown' && q.e > 1); if (c && i !== h) Gx.pl[1].board[i] = [take(c.id)]; });
-        Gx.pl[0].food = { grub: 1, seed: 1, fish: 1, berry: 1, rodent: 1 }; window.__h = h;
-      } });
-      UI.fast = false;
-    }, x);
-    const asked = []; let k = 0, shot = false;
-    await p.waitForFunction(() => myTurn() && !G.q, null, { timeout: 15000 }); await p.waitForTimeout(200);
-    const c0 = await p.evaluate(() => G.pl[0].cubes);
-    await tap(await p.$('.ract[data-h="' + await p.evaluate(() => window.__h) + '"]'));
-    while (k++ < 60) {
-      const st = await p.evaluate(c => ({ mine: myTurn(), q: G.q && G.q.h, d: G.q && G.q.d && G.q.d.id, done: G.pl[0].cubes < c }), c0);
-      if (st.done) break;
-      if (!st.mine || !st.q) { await p.waitForTimeout(150); continue; }
-      const isNew = /^pw|toss/.test(st.q) || !!st.d;
-      asked.push(st.q);
-      if (isNew) {
-        const cut = await p.evaluate(() => { const W = innerWidth, H = innerHeight, out = []; document.querySelectorAll('#acts button').forEach(e => { const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) out.push('small ' + e.innerText); if (e.scrollWidth > e.clientWidth + 2) out.push('text cut: ' + e.innerText); if (r.right > W + 1 || r.left < -1) out.push('off side: ' + e.innerText); }); const pr = document.getElementById('prompt'); if (pr.scrollWidth > pr.clientWidth + 2) out.push('prompt cut: ' + pr.innerText); return out; });
-        if (cut.length) { bad++; console.log('BAD', x.pw, st.q, cut.slice(0, 3)); }
-        if (DIR) { await p.screenshot({ path: DIR + '/' + SIZE + '-' + x.pw + '-' + st.q + '.png' }); shot = true; }
+  const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}); let bad = 0, n = 0;
+  await Promise.all([[1366, 768], [402, 724]].map(async ([w, h]) => {
+    const p = await b.newPage({ viewport: { width: w, height: h } }), errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto('file://' + path.join(__dirname, '..', 'perch-and-plume.html')); await p.waitForTimeout(400);
+    const r = await p.evaluate(async () => {
+      const res = [], sleep = ms => new Promise(q => setTimeout(q, ms)), kinds = {}, $q = s => document.querySelector(s), seen = e => e && e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== 'hidden';
+      PP.DATA.birds.forEach(x => { const c = PP.power(x.id).col; if (x.pw && !kinds[x.pw + ':' + x.x]) kinds[x.pw + ':' + x.x] = { id: x.id, c }; }); UI.fast = true;
+      for (const k in kinds) {
+        const { id, c } = kinds[k], bird = PP.B[id], h = 'FGW'.indexOf(bird.h[0]), pw = PP.power(id); let log0 = 0, why = '', clicks = 0;
+        try {
+          startGame({ seats: [{ name: 'You', kind: 'human', face: 'you' }, { name: 'Pip', kind: 'ai', lvl: 'easy', face: 'pip' }], mode: 'vs', seed: 7, first: 0, prep: g => {
+            PP.performMove(g, PPAI.setup(g, 0), 0); PP.performMove(g, PPAI.setup(g, 1), 1); g.fx = [];
+            const get = x => { [g.deck, g.disc, g.pl[0].hand, g.pl[1].hand].forEach(a => { const i = a.indexOf(x); if (i >= 0) a.splice(i, 1); }); const t = g.tray.indexOf(x); if (t >= 0) g.tray[t] = g.deck.shift(); return x; }, slot = x => ({ id: x, eggs: Math.min(1, PP.B[x].e), cache: 0, tuck: 0 });
+            get(id); const nest = s => PP.DATA.birds.filter(x => x.id !== id && !x.pw && x.nest !== 'none' && g.deck.includes(x.id) && (!s || x.h.includes(s))), plain = PP.DATA.birds.filter(x => x.id !== id && x.e > 2 && PP.power(x.id).col === 'white' && x.h.length === 1);
+            const me = g.pl[0]; [0, 1, 2].forEach(r => { const x = plain.find(y => y.h === 'FGW'[r]); if (x) me.board[r].push(slot(get(x.id))); }); const star = PP.DATA.birds.find(x => x.nest === 'star' && x.id !== id && x.h.includes('G')); me.board[1].push(slot(get(star.id))); me.board[1][me.board[1].length - 1].eggs = 0;
+            if (c === 'brown') { const cs = PP.DATA.birds.find(x => x.id !== id && x.pw === (pw.x[0] === 'hunt' ? 'hunt' : 'cacheS') && x.h.includes('FGW'[h])); if (pw.k === 'echo' && cs) me.board[h].push(slot(get(cs.id))); me.board[h].push(slot(id)); } else if (c === 'pink') me.board[h].push(slot(id)); else { me.hand.unshift(id); }
+            PP.FOODS.forEach(f => { me.food[f] = 3; }); g.feeder = ['grub', 'seed', 'fish', 'berry', 'rodent']; for (let i = 0; i < 3; i++) me.hand.push(g.deck.shift());
+          } });
+          await sleep(30); log0 = G.log.length; const T0 = G.turn, click = async s => { const e = typeof s === 'string' ? $q(s) : s; if (!e) throw new Error('nothing to touch: ' + s); if (!seen(e) && !e.closest('#hand')) throw new Error('not in sight: ' + s); e.click(); clicks++; await sleep(6); };
+          if (c === 'brown') { await click('#mat .mhd[data-h="' + h + '"]'); await click('#line [data-a="go"]'); }
+          else if (c === 'white') { await click('#hand .bird[data-id="' + id + '"]'); if (UI.sel.h == null) await click('#mat .cell>[data-legal]'); await click('#line [data-a="go"]'); }
+          else { await click('#mat .mhd[data-h="2"]'); await click('#line [data-a="go"]'); }
+          let guard = 0, armed = c !== 'pink';
+          while (guard++ < 60) {
+            if (c === 'pink' && !armed && G.cur === 1 && !G.q) {   // the rival does what the pink bird waits for
+              armed = true; clearTimeout(UI.pumpT); UI.turnKey = G.turn; const r1 = G.pl[1]; r1.food = { grub: 5, seed: 5, fish: 5, berry: 5, rodent: 5 };
+              if (pw.k === 'pPlay' || pw.k === 'pTuck') { const x = PP.DATA.birds.find(y => y.h === pw.x[0] && G.deck.includes(y.id)); G.deck.splice(G.deck.indexOf(x.id), 1); r1.hand.unshift(x.id); apply({ t: 'play', i: 0, id: x.id, h: 'FGW'.indexOf(pw.x[0]) }, 1); }
+              else if (pw.k === 'pHunt') { const x = PP.DATA.birds.find(y => y.pw === 'hunt' && y.x[0] === '100' && G.deck.includes(y.id)); G.deck.splice(G.deck.indexOf(x.id), 1); const hh = 'FGW'.indexOf(x.h[0]); r1.board[hh] = [{ id: x.id, eggs: 0, cache: 0, tuck: 0 }]; const s = G.deck.findIndex(y => PP.B[y].ws < 60); G.deck.unshift(G.deck.splice(s, 1)[0]); if (hh !== 0) { const s2 = G.deck.shift(); G.deck.splice(3, 0, s2); G.deck.unshift(s2); G.deck.splice(4, 1); } apply({ t: 'act', a: ACTS[hh] }, 1); }
+              else { if (pw.k === 'pCache') G.feeder = ['rodent', 'rodent', 'rodent', 'rodent', 'fish']; if (pw.k === 'pEgg') { const x = PP.DATA.birds.find(y => y.h === 'G' && y.e > 3 && G.deck.includes(y.id)); G.deck.splice(G.deck.indexOf(x.id), 1); r1.board[1] = [{ id: x.id, eggs: 0, cache: 0, tuck: 0 }]; } apply({ t: 'act', a: pw.k === 'pEgg' ? 'eggs' : 'food' }, 1); }
+              await sleep(20); continue;
+            }
+            if (G.turn > T0 + (c === 'pink' ? 1 : 0)) break;
+            if (!myTurn()) { await sleep(12); continue; }
+            if (!G.q) { if (c === 'pink') break; await sleep(8); if (!G.q && G.turn === T0) { why = 'my turn hangs'; break; } continue; }
+            const opt = [].slice.call(document.querySelectorAll('#pick>*,#line .btn.pri,#fdr [data-legal],#shop [data-legal],#mat [data-legal],#line [data-a="mv"]')).filter(seen).concat([].slice.call(document.querySelectorAll('#hand [data-legal]')));
+            if (G.q.h === 'play2') { if (!UI.sel) { const y = $q('#hand .bird.can'); await click(y); if (UI.sel && UI.sel.h == null) await click('#mat .cell>[data-legal]'); await click('#line [data-a="go"]'); } continue; }
+            if (!opt.length) { why = 'nothing answers ' + G.q.h; break; } if (!$q('#line .lt').textContent) { why = 'no words for ' + G.q.h; break; } await click(opt[0]);
+          }
+          if (guard >= 60) why = 'never ends'; const inv = PP.checkInvariants(G); if (inv && inv.length) why = 'broken: ' + inv[0];
+          if (!why && !G.log.slice(log0).some(l => l.includes(bird.n + ' ') || l.includes(bird.n + ':'))) why = 'the power never spoke';
+        } catch (e) { why = e.message; }
+        stopTimers(); res.push([k, c, why, clicks]);
       }
-      const el = await p.evaluateHandle(() => { const vis = e => e && e.getBoundingClientRect().width > 0; if (UI.gsDie != null || /^(bonus|pwMay|pwGive|pwGain|pwStart|pwPick|pwMove|pwCopy)$/.test(G.q.h)) return G.q.h === 'bonus' ? [...document.querySelectorAll('#acts [data-a="mv"]')].pop() : document.querySelector('#acts [data-a="mv"]'); return [...document.querySelectorAll('[data-legal]')].filter(vis)[0] || document.querySelector('#acts [data-a="mv"]'); });
-      try { await tap(el.asElement()); } catch (e) { bad++; console.log('BAD', x.pw, 'cannot tap at', st.q, e.message.split('\n')[0]); break; }
-      await p.waitForTimeout(300);
-    }
-    const end = await p.evaluate(() => ({ iv: PP.checkInvariants(G), cubes: G.pl[0].cubes }));
-    if (end.cubes >= c0 || end.iv.length) { bad++; console.log('BAD', x.pw, 'turn did not end', JSON.stringify(end), asked.join('>')); }
-    else console.log('ok', x.pw, asked.join(' > '));
-  }
-  if (errs.length) { bad++; console.log('PAGE ERRORS', errs.slice(0, 3)); }
-  console.log((bad ? 'FAIL' : 'PASS') + ' power-taps ' + SIZE + ' ' + PART + ': ' + birds.length + ' kinds, problems ' + bad); await b.close(); process.exit(bad ? 1 : 0);
+      return res;
+    });
+    n = r.length; r.filter(x => x[2]).forEach(x => { bad++; console.log(`FAIL ${w} ${x[0]} (${x[1]}): ${x[2]}`); }); errs.slice(0, 3).forEach(e => { bad++; console.log('FAIL page error ' + e); });
+  }));
+  await b.close(); console.log((bad ? 'FAIL' : 'PASS') + ` power-taps: ${n} kinds of power at 2 sizes, ${bad} faults`); process.exit(bad ? 1 : 0);
 })();

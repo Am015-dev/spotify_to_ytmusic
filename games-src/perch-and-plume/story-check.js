@@ -7,7 +7,7 @@ const SIZE = process.argv[2] || 'phone', URL = process.argv[3] || 'file://' + pa
 const VP = { phone: [390, 763, 1], land: [844, 390, 1], pc: [1440, 860, 0] }[SIZE];
 let fails = 0; const log = (ok, m) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + SIZE + ' ' + m); };
 (async () => {
-  const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: VP[0], height: VP[1] }, hasTouch: !!VP[2], isMobile: !!VP[2], deviceScaleFactor: 1 });
+  const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), ctx = await b.newContext({ viewport: { width: VP[0], height: VP[1] }, hasTouch: !!VP[2], isMobile: !!VP[2], deviceScaleFactor: 1 });
   const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
   await p.goto(URL); await p.waitForTimeout(500);
   const tap = async s => { const l = p.locator(s).first(); VP[2] ? await l.tap({ timeout: 5000 }) : await l.click({ timeout: 5000 }); await p.waitForTimeout(250); };
@@ -23,7 +23,7 @@ let fails = 0; const log = (ok, m) => { if (!ok) fails++; console.log((ok ? 'PAS
     const goalLine = await p.evaluate(() => (document.querySelector('#setup .goalline') || {}).textContent || '');
     log(/3 or more birds in your forest/.test(goalLine), 'starting-hand screen shows the chapter goal');
     await tap('#keepgo'); await p.waitForTimeout(1500);
-    const bar = await p.evaluate(() => { const e = document.querySelector('#goalbar'); return e && !e.hidden && e.getBoundingClientRect().height > 0 ? e.textContent : ''; });
+    const bar = await p.evaluate(() => { const e = document.querySelector('#goals .gc'); return e && !e.hidden && e.getBoundingClientRect().height > 0 ? e.textContent : ''; });
     log(/Forest birds: 0 of 3/.test(bar), 'live goal tracker visible in play: "' + bar.trim() + '"');
     await p.evaluate(want => {
       const ids = PP.DATA.birds.filter(x => x.h.indexOf('F') >= 0 && x.c.length).map(x => x.id), gid = PP.DATA.birds.filter(x => x.h.indexOf('G') >= 0).map(x => x.id);
@@ -31,7 +31,7 @@ let fails = 0; const log = (ok, m) => { if (!ok) fails++; console.log((ok ? 'PAS
       G.pl[0].board[1] = gid.slice(0, 5).map(id => ({ id, eggs: 2, cache: 0, tuck: 0 }));
       G.pl[1].board = [[], [], []]; render();
     }, want);
-    const live = await p.evaluate(() => document.querySelector('#goalbar').textContent);
+    const live = await p.evaluate(() => document.querySelector('#goals .gc').textContent);
     log(want === 'hit' ? /3 of 3.*met/.test(live) : /1 of 3/.test(live) && !/met/.test(live), 'tracker updates live: "' + live.trim() + '"');
     await p.evaluate(() => { G.phase = 'over'; G.q = null; G.final = G.pl.map((x, i) => PP.scoreOf(G, i)); G.winner = G.final[0].total >= G.final[1].total ? 0 : 1; UI.busy = false; gameOver(); });
     await p.waitForSelector('#result:not([hidden]) #again', { timeout: 5000 }); await p.waitForTimeout(300);

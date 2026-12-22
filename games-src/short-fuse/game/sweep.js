@@ -166,10 +166,11 @@ async function playGame(browser, size, gi, rep, opts) {
     const seenPh = new Set(), bulbN = { n: 0 }, hnote = m => issues.add(m);
     let last = '', lastAt = Date.now(), audits = 0, overAt = 0, noCand = 0, storyStarted = false, ghostSeen = 0;
     const t0 = Date.now(), limit = opts.limit || 170000;
-    if (opts.story) { await page.evaluate(`GXC.play('${opts.story}')`); }
+    if (opts.story) { await page.evaluate(`void GXC.play('${opts.story}')`); }
     while (Date.now() - t0 < limit) {
       const gx = await page.evaluate(`!!document.querySelector('.gxc.on,.gxc .gxc-screen,[class*=gxc-on]')`);
       const hasGame = await page.evaluate(`typeof G!=='undefined'&&!!G&&UI.started`);
+      if (opts.story && await page.evaluate(`!!document.querySelector('.gxj-who.res')`)) { storyStarted = true; break; }   // the result card of the stop: done
       if (await page.evaluate(`!!document.querySelector('.gxs-go')`)) { const g = await page.evaluate(`(()=>{const r=document.querySelector('.gxs-go').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`); await tap(page, g[0], g[1]); await sleep(150); continue; }   // the story on the stage
       if (!hasGame || gx) {
         // the story screens: tap the primary button until the game starts

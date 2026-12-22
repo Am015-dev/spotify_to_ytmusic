@@ -102,7 +102,7 @@ window.VM_PLACE=(function(){
   /* ================= phone: 402 x 2250, bottom to top, cells of 100.5 ================= */
   const RT='M-500 1500C-200 1530 -40 1470 60 1490C160 1512 200 1390 330 1350C420 1322 560 1370 900 1340';
   const tall=build({wide:0,seed:23,w:402,h:2250,cell:100.5,x0:-4,x1:8,y0:-3,y1:26,bleed:PAPER,free:40,pave:25,start:[40,2215],stops:tallStops,
-    signs:[[292,2216],[300,1684],[290,1194],[290,722]],boss:{3:[262,1824,112],7:[262,1318,112],11:[268,842,112],15:[232,330,118]},keep:[[20,20,200,262],[0,60,402,262]],
+    signs:[[292,2216],[300,1684],[290,1194],[290,722]],boss:{3:[262,1824,112],7:[262,1318,112],11:[268,842,112],15:[214,338,118]},keep:[[20,20,200,262],[0,60,402,262]],
     river:(x,y)=>Math.abs(y-(x<110?1490:x<220?1450:1352))<66,
     stains:`<path d="M201 -400V2700M-500 740H900M-500 1480H900" stroke="#d6bb88" stroke-width="3" fill="none" opacity=".7"/>`,
     water:()=>`<path d="${RT}" fill="none" stroke="${INK?'#b5935c':'#7a6a3c'}" stroke-width="${INK?70:80}"/><path d="${RT}" fill="none" stroke="${INK?'#e2cf9f':'#5b9fc6'}" stroke-width="66"/>`+(INK?'':`<path d="${RT}" fill="none" stroke="#74b3d6" stroke-width="34"/>`)+waves([[14,1494],[92,1498],[180,1440],[350,1350]]),
@@ -110,7 +110,7 @@ window.VM_PLACE=(function(){
       put(14,1610,60,1730,1724,()=>'',0);put(10,1700,120,1800,1796,()=>'',0);
       put(170,1900,260,1990,1984,()=>mill(214,1984,.7),0);put(8,1868,130,1985,1980,()=>priory(44,1980,.72),0);put(14,960,170,1060,1050,()=>house(28,1030,26,22,'#e8cfa2','#b24a2c')+house(84,1026,28,26,'#f5ead0','#c65f38',{smoke:1})+wall(16,1050,52)+gate(92,1050)+wall(114,1050,50),0);
       put(160,1490,230,1570,1560,()=>'',0);put(320,1130,402,1200,1190,()=>stall(340,1190,'#c0342c'),0);put(6,540,80,640,634,()=>mill(38,634,.6),0)},
-    tower:()=>{const o=INK;INK=0;const lit=!!(window.VM_LAID&&window.VM_LAID(15));const h=S('M-300 262q180 -50 300 -60q60 -40 130 -34q120 6 180 44q120 30 392 20v60q-500 60 -1002 -30z',lit?'#5f7058':'#c4a670',2)+S('M-300 262q180 -46 300 -54q60 -36 130 -30q120 6 180 40q120 28 392 18v20q-500 46 -1002 6z',lit?'#76876a':'#d3b984',0)+tower(110,226,.8);INK=o;return h}});
+    tower:()=>{const o=INK;INK=0;const lit=!!(window.VM_LAID&&window.VM_LAID(15));const h=S('M-300 262q180 0 300 -14q110 -10 180 -40q70 -26 150 -20q120 10 372 60v44q-500 60 -1002 -30z',lit?'#5f7058':'#c4a670',2)+S('M-300 264q180 2 300 -12q110 -8 180 -38q70 -24 150 -18q120 10 372 58v20q-500 46 -1002 -10z',lit?'#76876a':'#d3b984',0)+tower(322,232,.8);INK=o;return h}});
   /* the same pieces build the stage of the story (stage-art.js) */
   return {wide,tall,art:{S,P,R,E,L,sh,rng,dark,lite,house,tree,cypress,pine,vines,wheat,sheep,fence,wall,gate,priory,mill,stall,boat,rock,bridge,tower,LINE}};
 })();

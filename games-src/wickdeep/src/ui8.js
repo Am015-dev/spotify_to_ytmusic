@@ -130,7 +130,6 @@
     }
     return el;
   };
-  var _rh = rulesHTML; rulesHTML = function () { return _rh() + '<h4>Credits</h4><p>Card art icons made by Lorc, available on game-icons.net (CC BY 3.0).</p>'; };
   // long-press (or right-click) a card: a big card face with every word spelled out, in the dock with Close
   document.addEventListener('contextmenu', function (e) {
     var cd = e.target.closest && e.target.closest('#tray .cd'); if (!cd || !D.CARD[cd.dataset.c] || !G) return;

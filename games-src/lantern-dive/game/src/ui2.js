@@ -26,7 +26,7 @@ function layoutVars() {
 function renderBar() {
   const bs = $('#barstat'); if (!bs) return; bs.innerHTML = '';
   if (G && UI.started) {
-    bs.append(h('span', diveLabel() + (UI.mode === 'descent' ? '' : ' · attempt ' + G.att)));
+    bs.append(h('span', diveLabel() + (UI.mode === 'descent' ? '' : campOn() ? ' · try ' + G.att + ' of ' + campTanks() : ' · attempt ' + G.att)));
     if (G.distress) bs.append(h('span', { html: KIT.flareSVG({ size: 20, on: true }), title: 'The flare is lit' }));
     if (G.clock) { const t = h('span.tm' + (UI.clockLeft != null && UI.clockLeft < 20 ? '.low' : ''), clockText()); t.id = 'clk'; bs.append(t); }
   }
@@ -84,7 +84,7 @@ function seatEl(s, act, mk) {
   const t = !p.pingUsed && G.comm !== 'none' ? pingTok(s, 18) : null; if (t) { t.classList.add('pk'); av.append(t); }   // seats show only a ready token (green, as on your own 'Signal ready' pill); a spent one disappears
   const sh = shownEl(s); if (sh) av.append(h('span.pg', sh));
   b.append(av, h('span.nm', p.name), h('span.st', fanEl(p.hand.length), pileEl(won)));
-  const js = jobs(s), jb = h('span.jobs'); js.slice(0, 2).forEach(i => jb.append(jobChip(i, { opp: 1 }))); if (js.length > 2) jb.append(h('span.jc.more', '+' + (js.length - 2)));
+  const js = jobs(s), jb = h('span.jobs'); tight = UI.seatH && UI.seatH.tight && js.length > 1, most = tight ? 0 : 2; js.slice(0, most).forEach(i => jb.append(jobChip(i, { opp: 1 }))); if (js.length > most) jb.append(h('span.jc.more', tight ? js.length + ' jobs' : '+' + (js.length - 2)));   // tight: a small phone full of jobs; a tap on the seat shows them
   b.append(jb); return b;
 }
 function droneEl(s, act, mk) {
@@ -117,7 +117,7 @@ function tableGeo() {
   const T = $('#table'), bd = $('#bd'); if (!T) return null;
   const W = T.clientWidth || 360, H = T.clientHeight || 400, n = G.np, k = n - 1, ph = isPh(), wide = W >= 1000, flat = W > H * 1.9 && H < 420, low = wide && !flat && H < 600, short = document.documentElement.classList.contains('ph-short');
   const drone = G.players.findIndex(p => p.helper), from = Math.max(0, viewSeat()), list = seatsClockwise(from), dIdx = list.indexOf(drone);
-  const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0) + (LD.noJobs(G.mission) ? (wide ? 44 : 60) : 0), small = flat || short;
+  const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0) + (oneRule() ? (wide ? 44 : 60) : 0), small = flat || short;
   const TW = wide ? Math.min(Math.round(W * .94), 1640) : W;   // the wooden table's width (#tbl)
   const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((wide ? 520 : W - 16) / 7) - 4)), droneW = Math.min(W - 8, dw * 7 + 60), dh = (wide ? 66 : 58) + Math.round(dw * 1.4) + 14;
   const stack = dIdx >= 0 && !wide && !flat;      // a phone with the drone: its rows lie across the top, the other diver sits beside the mat
@@ -141,7 +141,7 @@ function tableGeo() {
   } else {
     const order = Array.from({ length: n }, (_, i) => i), mid = Math.floor(k / 2), g = Math.min(wide ? cw + 60 : cw + 14, (zw - (flat ? 300 : 8)) / n), y = Math.round(top + 4 + ch / 2 + Math.max(0, zoneH - ch - lab - strip - 6) * .35);
     order.splice(0, 1); order.splice(mid, 0, 0); order.forEach((rel, i) => { slots[rel] = [Math.round(cx + (i - (n - 1) / 2) * g), y]; });
-    const half = Math.min(zw / 2 - 5, n * g / 2 + (flat ? 146 : 14)); mat = { x: cx - half, y: y - ch / 2 - 8, w: 2 * half, h: ch + lab + strip + 12 };
+    const half = Math.min(zw / 2 - 5, Math.max(n * g / 2 + (flat ? 146 : 14), 104)); mat = { x: cx - half, y: y - ch / 2 - 8, w: 2 * half, h: ch + lab + strip + 12 };
     const rowL = cx - n * g / 2, rowR = cx + n * g / 2;
     if (flat) { pockets.l = { x: mat.x + 6, y: y - ch / 2, w: rowL - mat.x - 10, h: ch + lab }; pockets.r = { x: rowR + 4, y: y - ch / 2, w: mat.x + mat.w - rowR - 10, h: ch + lab }; }
     else { const sy = y + ch / 2 + lab + 2; pockets.l = { x: mat.x + 8, y: sy, w: mat.w * .5 - 12, h: strip - 4 }; pockets.r = { x: mat.x + mat.w * .5, y: sy, w: mat.w * .5 - 8, h: strip - 4 }; }
@@ -233,6 +233,7 @@ function renderMine(v) {
   const mj = h('div.mjobs'); const js = jobs(s);
   js.forEach(i => mj.append(jobChip(i, { me: true })));
   if (G.two && G.cap === s) { const hj = jobs(G.helper); hj.forEach(i => { const c = jobChip(i, { me: true }); c.prepend(h('span.dnl', { html: KIT.droneSVG({ size: 16 }) })); mj.append(c); }); }
+  if (mj.children.length > 1) { mj.classList.add('many'); mj.style.setProperty('--mj', Math.min(3, mj.children.length)); if (UI.seatH && UI.seatH.slide) mj.classList.add('slide'); }   // phone: a full row, up to three beside each other, so the mat keeps its room
   box.append(mj);
 }
 // ---- my hand ----
@@ -345,7 +346,7 @@ function actModel(v) {
     case 'distress': {
       if (!must) { M.p = who === 'You' ? 'Use the flare?' : who + ' decides on the flare…'; return M; }
       M.cls = 'mine'; const lit = G.distress;
-      M.p = lit ? 'Pass cards again?' : 'Flare: all pass a card, costs an attempt.';
+      M.p = lit ? 'Pass cards again?' : campOn() ? 'Flare: all pass a card, the dive counts one more try.' : 'Flare: all pass a card, costs an attempt.';
       btn(lit ? 'No passing' : 'No flare', 'dist', { on: false, cls: 'alt' });
       const two = G.hn === 2; if (two) btn(lit ? 'Pass a card' : 'Light it', 'dist', { on: true, dir: 1, cls: 'alt' });
       else { btn('Pass left', 'dist', { on: true, dir: 1, cls: 'alt' }); btn('Pass right', 'dist', { on: true, dir: -1, cls: 'alt' }); }
@@ -396,7 +397,8 @@ function renderActs(v) {
   if (UI.hold) M.p = UI.hold;
   pr.textContent = M.p || '';
   const tr = $('#table'); if (tr) tr.classList.toggle('myturn', M.cls === 'mine');
-  const geo = UI.geo, inTrick = (G.phase === 'play' || G.phase === 'over') && geo, R = inTrick ? geo.pockets.r : null;
+  const geo = UI.geo, inTrick = (G.phase === 'play' || G.phase === 'over') && geo, L = inTrick ? geo.pockets.l : null; let R = inTrick ? geo.pockets.r : null;
+  if (R && !geo.rows2 && !geo.flat && !geo.wide && R.w < 84 * M.acts.length) R = { x: L.x, y: R.y, w: R.x + R.w - L.x, h: R.h };   // a small mat: two buttons take the whole strip, the second one never falls off
   ac.classList.toggle('pocket', !!R); Object.assign(ac.style, R ? { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px', bottom: 'auto', right: 'auto' } : { left: '', top: '', width: '', height: '', bottom: '', right: '' });
   ac.classList.toggle('many', M.acts.length > 5); ac.innerHTML = '';
   M.acts.forEach(a => { const b = h('button.btn' + (a.cls ? '.' + a.cls : '') + (a.dis ? '.dis' : ''), { type: 'button', 'data-a': a.a, disabled: a.dis ? true : null }, a.label); for (const k of ['c', 'i', 'n', 'f', 'on', 'dir']) if (a[k] !== undefined) b.dataset[k] = a[k]; ac.append(b); });
@@ -410,7 +412,9 @@ function render() {
   renderBar(); renderMine(v); renderHand(v);
   const place = () => { UI.geo = tableGeo(); if (!UI.geo) return; const r = document.documentElement.style, g = UI.geo; r.setProperty('--cw', g.cw + 'px'); r.setProperty('--ch', g.ch + 'px'); r.setProperty('--dw', g.dw + 'px'); r.setProperty('--tw', g.TW + 'px'); $('#table').classList.toggle('flat', g.flat); $('#table').classList.toggle('low', g.low); $('#table').classList.toggle('k4', g.k === 4 && !g.wide); $('#bd').classList.toggle('drone', g.stack); renderOpp(v); };
   place();
-  { const mh = Math.max(0, ...Array.from(document.querySelectorAll('#opp .seat:not(.drone)')).map(e => e.offsetHeight)); if (UI.geo && mh > UI.seatH.h) { UI.seatH.h = mh; place(); } }   // seats with two-line jobs: measure once; the height never shrinks in a dive, so the mat never moves
+  { const mh = Math.max(0, ...Array.from(document.querySelectorAll('#opp .seat:not(.drone)')).map(e => e.offsetHeight)); if (UI.geo && mh > UI.seatH.h) { UI.seatH.h = mh; place(); }
+    if (UI.geo && isPh() && !UI.geo.flat && !UI.geo.stack && G.phase === 'play' && !UI.seatH.tight && UI.geo.H - UI.geo.top < 158) { UI.seatH.tight = 1; UI.seatH.h = 0; place(); UI.seatH.h = Math.max(0, ...Array.from(document.querySelectorAll('#opp .seat:not(.drone)')).map(e => e.offsetHeight)); place();
+      if (UI.geo.H - UI.geo.top < 124) { UI.seatH.slide = 1; const mj = $('#mine .mjobs.many'); if (mj) mj.classList.add('slide'); place(); } } }   // still too tight: my jobs lie in one row that slides sideways   // seats with two-line jobs: measure once; the height never shrinks in a dive, so the mat never moves
   renderFelt(v); try { bossBar(); } catch (e) { console.error(e); }
   renderActs(v);
   try { placeFinger(); } catch (e) { console.error(e); }

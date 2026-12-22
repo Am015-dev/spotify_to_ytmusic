@@ -3,10 +3,10 @@ var AIW={off:2.6,def:.8,tough:.4};// planning weights (tuned with the gauntlet)
 // Planning is simultaneous and dials are secret, so the AI never reads enemy dials: it samples plausible enemy
 // maneuvers (a determinisation per sample, re-drawn each time) and scores each of its own maneuvers against them.
 const LV={easy:{samples:3,noise:3.5,look:0},normal:{samples:6,noise:.6,look:0},hard:{samples:14,noise:0,look:1},
-  novice:{samples:2,noise:7,look:0},ace:{samples:26,noise:0,look:1}};// these two only in the journey: Easy goes one step below 'easy', Hard one above 'hard'
-const LVSTEP=['novice','easy','normal','hard','ace'],STYLE={bold:.6,balanced:1,cautious:1.4};// STYLE: how much a journey rival fears return fire
-// a journey rival's skill: the stop's own level, one step down or up with the journey's level, one more down for the easier try
-function journeyLvl(base,level,easier){return LVSTEP[Math.max(0,Math.min(4,LVSTEP.indexOf(base)+(level==='easy'?-1:level==='hard'?1:0)-(easier?1:0)))]}
+  dizzy:{samples:1,noise:13,look:0},novice:{samples:2,noise:7,look:0},ace:{samples:26,noise:0,look:1}};// these three only in the journey, for its Easy and Hard
+const LVSTEP=['dizzy','novice','easy','normal','hard','ace'],STYLE={bold:.6,balanced:1,cautious:1.4};// STYLE: how much a journey rival fears return fire
+// a journey rival's skill: the stop's own level, two steps down or up with the journey's level (one moved the win rate by 8 points only), one more down for the easier try
+function journeyLvl(base,level,easier){return LVSTEP[Math.max(0,Math.min(5,LVSTEP.indexOf(base)+(level==='easy'?-2:level==='hard'?2:0)-(easier?1:0)))]}
 // expected damage of an attack with n attack dice into m defense dice, optionally with focus on either side
 function expDmg(n,m,af,df){const ah=n*(.5+(af?.25:0)),de=m*(.375+(df?.25:0));return Math.max(0,ah-de)+(ah>0?.08*n:0)}
 function threatTo(att,atkPose,def,defPose){const r=arcReach(atkPose,B(att),defPose,B(def),att.arc);if(!r)return 0;const rg=rangeOf(r.d);if(rg>3)return 0;
@@ -114,5 +114,5 @@ function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&
   else if(G.phase==='dmod'){const k2=aiDmod();if(k2==='done')defDone();else applyDefMod(k2)}
   else if(G.phase==='damod'){const ms=exDAMods();const A=G.atk;const m=ms.find(m=>m.k==='jam')||ms.find(m=>m.k==='slip'&&cnt(A.dice,'crit')+cnt(A.dice,'hit')>=2);if(m)applyDAMod(m.k);else damodDone()}
   else if(G.phase==='ask'){resolveAsk(G.q.opts[G.q.opts.length-1].k)}}
-function schedule(){if(!G||G.winner||UI.pending||UI.paused)return;const k=sideToAct();if(k<0||isHuman(k))return;UI.pending=true;
+function schedule(){if(!G||G.winner||UI.pending||UI.paused||typeof GXR!=='undefined'&&GXR.isOpen())return;const k=sideToAct();if(k<0||isHuman(k))return;UI.pending=true;
   setTimeout(()=>{UI.pending=false;aiStep()},ANIM?(G.phase==='amod'||G.phase==='dmod'?AIDELAY*.7:AIDELAY):0)}

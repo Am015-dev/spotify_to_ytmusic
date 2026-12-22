@@ -4,7 +4,7 @@ function defaultSetup(){const s=lsGet('sf_setup',null);const d={job:1,np:3,seats
 function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job])s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';return s}
 function preset(v){const s=UI.setup;if(v==='solo')s.seats=['human','ai','ai','ai','ai'];if(v==='hot')s.seats=['human','human','human','human','human'];if(v==='watch')s.seats=['ai','ai','ai','ai','ai'];s.picked=v;renderStart()}
 function seatMode(s){const k=s.seats.slice(0,s.np).filter(x=>x==='human').length;return k===0?'watch':k===1?'solo':'hot'}
-function showStart(){if(isClient()){hideStart();return}clearTimeout(UI.aiT);UI.aiT=null;UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
+function showStart(){if(isClient()){hideStart();return}clearTimeout(UI.aiT);UI.aiT=null;toldStop();UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
 function hideStart(){$('#start').hidden=true;sndLoop('hum',false);if(G&&UI.started&&!G.over&&SND.slot==='tavern')musicStart()}
 function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,k=ch.findIndex(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return k<0?'All '+ch.length+' stops done':'Stop '+(k+1)+' of '+ch.length}catch(e){return ''}}
 function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const saved=savedGame();const tutFirst=firstTime()&&typeof GXT!=='undefined'&&!GXT.isDone(TUT_GAME);const nh=s.seats.slice(0,s.np).filter(x=>x==='human').length;const more=!!(UI.moreOpen||NET.on),onl=isHost(),nOnl=onl?Math.min(s.np,NET.peers.length||1):0;
@@ -68,7 +68,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case 'pause':togglePause();return;
   case 'lessons':GX.close();if(window.GXST)GXST.picker();return;
   case 'xray':UI.xray=!UI.xray;refresh();return;
-  case 'briefok':UI.brief=null;sfx('click');refresh();return;
+  case 'briefok':UI.brief=null;sfx('click');if(TOLD.who[G.mission]&&!G.prompt&&!G.clock)tell(BRIEFS[G.mission]);refresh();return;
   case 'next':startJob(Object.assign({},UI.lastSetup,{job:G.mission+1,captain:(G.captain+1)%G.np}));return;
   case 'again':if(UI.camp){return}startJob(Object.assign({},UI.lastSetup,{captain:(G.captain+1)%G.np}));return;
   case 'board':showStart();return;
@@ -93,7 +93,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.sel&&!GX.open){UI.sel=null;refresh()}});
 // ---------- boot ----------
 function boot(){GX.init({key:'sf'});paintIcons();loadSettings();
-  GX.onShow=id=>{sfx('open');if(id==='rulesd')$('#rulesbody').innerHTML='<div class="hturn"><h3>How a turn works</h3><ol>'+STORY.turn.map(l=>'<li>'+l+'</li>').join('')+'</ol><p class="hnote"><b>Digital safeguard:</b> if four full rounds pass with no wire cut, the bomb explodes, so a game can never stall. This is not in the printed rules.</p><p class="hnote"><b>Journey:</b> at most stops everyone shows extra wires before the start, and the fuse may be longer. The card of the stop says so. Quick jobs use the printed rule: one wire each.</p></div>'+RULES_HTML+GLOSS_HTML;if(id==='refd')renderRef();if(id==='musicd')renderMusic();if(id==='setd')renderSettings();if(G)renderOpenDrawer();else if(id==='logd'||id==='missiond'||id==='geard')$('#'+id+' .gx-drawer-body').innerHTML='<p>Start a job first.</p>'};
+  GX.onShow=id=>{sfx('open');if(id==='refd')renderRef();if(id==='musicd')renderMusic();if(id==='setd')renderSettings();if(G)renderOpenDrawer();else if(id==='logd'||id==='missiond'||id==='geard')$('#'+id+' .gx-drawer-body').innerHTML='<p>Start a job first.</p>'};
   GX.onClose=()=>sfx('close');
   setInterval(clockTick,250);setInterval(()=>{if(G&&UI.started&&timedJob()&&!G.over){const p=document.querySelector('#timerpill span');if(p&&UI.V){const c=clockLeft(knowledge(Math.max(0,UI.V.seat)));if(c){p.textContent=fmt(c.left)+(UI.pause?' ⏸':'');const cl=p.parentNode;if(cl)cl.classList.toggle('low',c.real<30)}}}},1000);
   campInit();netInit();showStart();if(UI.netOpen)netRender()}

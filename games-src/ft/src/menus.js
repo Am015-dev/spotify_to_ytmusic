@@ -45,7 +45,7 @@ function menuDo(a,v){switch(a){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-np],[data-seat-set],[data-lv]');if(!b)return;const d=b.dataset,o=UI.setup;if(d.np)o.np=+d.np;else if(d.seatSet)o.seats[+d.seatSet]=d.v;else o.lv[+d.lv]=d.v;render()});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ex)UI.setup.ex[e.target.dataset.ex]=e.target.checked});
 function boot(){try{UI.speed=+localStorage.getItem('soq_speed')||1}catch(e){}
-  GX.init({key:'soq'});GX.noKeys=false;GX.onShow=id=>{({menud:fillMenu,setd:fillSettings,logd:fillLog,refd:fillRef,rulesd:()=>{$('#rulesbody').innerHTML=RULES_HTML},musicd:()=>{$('#musicbody')._sig=null;renderMusic()}}[id]||(()=>{}))()};
+  GX.init({key:'soq'});GX.noKeys=false;GX.onShow=id=>{({menud:fillMenu,setd:fillSettings,logd:fillLog,refd:fillRef,musicd:()=>{$('#musicbody')._sig=null;renderMusic()}}[id]||(()=>{}))()};
   const c=GX.close;GX.close=function(){const was=GX.open;c.apply(GX,arguments);if(was&&G){schedule();autoStep()}};
   addEventListener('resize',()=>{UI.lkey=null;if(G)render()});if(window.GXV)GXV.watch(()=>{if(G){UI.lkey=null;render()}});
   // pictures of the table come first, in small groups, so nothing pops in during a turn

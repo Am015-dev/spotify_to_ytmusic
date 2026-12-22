@@ -1,4 +1,4 @@
-// ui16: word tips on a tap (the 1st / 2nd slot, the piles), never by themselves, and a Glossary section at the top of the Rules window.
+// ui16: word tips on a tap (the 1st / 2nd slot, the piles), never by themselves.
 // Presentation only.
 (function () {
   var KW = [
@@ -51,11 +51,6 @@
       setTimeout(function () { document.removeEventListener('click', eat, true); }, 600);
     }
   }, true);
-  // Glossary at the top of the Rules window (the drawer is built at boot, before this file runs)
-  var rb = document.querySelector('#rulesd .gx-drawer-body') || $('rulesd');
-  if (rb) { var g = document.createElement('div'); g.innerHTML = '<h4 id="wdgloss">Glossary</h4><dl class="wdgl">' + KW.map(function (k) { return '<dt>' + esc(k[0]) + '</dt><dd>' + esc(k[2]) + '</dd>'; }).join('') +
-      Object.keys(D.COND_NAME).filter(function (c) { return c !== 'imm'; }).map(function (c) { return '<dt>' + esc(D.COND_NAME[c]) + '</dt><dd>' + esc(D.COND_TIP[c] || '') + '</dd>'; }).join('') + '</dl>';
-    rb.insertBefore(g, rb.firstChild); }
 })();
 // fixall: layout classes for the briefing (two columns on PC) and the story choice (its own large card)
 (function () {

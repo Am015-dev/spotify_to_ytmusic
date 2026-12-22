@@ -1,6 +1,6 @@
 // Tidewake lessons: ten short scenario games on the shared engine (shell/gx-scenario-tutor.js, docs shell/GXST.md).
 // Each lesson stacks a tiny real position (the game's own engine, the real board), gives ONE goal, scripts the rival and the dice, judges the real state.
-// RULE -> LESSON TABLE (rules drawer texts.js RULES_HTML; engine.js):
+// RULE -> LESSON TABLE (rules book rules.js; engine.js):
 //   goal: last junk afloat wins ........ push, game          | start marks, every junk starts before any tile ... mark
 //   lay a tile: pick, turn, place ...... lay                 | the red cross: off the edge is not allowed ....... lay
 //   sail on through other tiles ........ chain               | a tile at a junk's line end moves that junk too .. push

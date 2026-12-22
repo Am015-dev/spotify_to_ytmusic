@@ -10,13 +10,12 @@
   // ---------- art slots: media/<stem>.webp (or .png) fills the slot when present; the placeholder shows otherwise
   var AS = window.ASSETS || { items: [] }, KIND = {}, PROBE = {};
   AS.items.forEach(function (it) { KIND[it.stem] = it; });
-  var IMG = {}; Object.keys(D.CARDS).forEach(function (k) { if (D.CARDS[k].img) IMG[k] = D.CARDS[k].img; }); Object.keys(D.ENEMIES).forEach(function (k) { if (D.ENEMIES[k].img) { IMG['enemy-' + k] = 'enemy-' + D.ENEMIES[k].img; } }); Object.keys(D.RELICS).forEach(function (k) { if (D.RELICS[k].img) IMG['relic-' + k] = D.RELICS[k].img; }); Object.keys(D.POTIONS).forEach(function (k) { if (D.POTIONS[k].img) IMG['pot-' + k] = D.POTIONS[k].img; }); Object.keys(D.EVENTS).forEach(function (k) { if (D.EVENTS[k].img) IMG['event-' + k] = D.EVENTS[k].img; });
-  IMG['event-first-ember'] = 'event-ember-shrine'; ['soul-keeper', 'brass-titan', 'pit-champion', 'hour-eater', 'sun-idol', 'feather-god'].forEach(function (k, i) { IMG['bg-boss-' + k] = ['bg-boss-ashen-wraith', 'bg-boss-warden-captain', 'bg-elite', 'bg-boss-mire-behemoth', 'bg-boss-tomb-king', 'bg-boss-skyclaw'][i]; });
+  var IMG = {}; Object.keys(D.CARDS).forEach(function (k) { if (D.CARDS[k].img) IMG[k] = D.CARDS[k].img; }); Object.keys(D.RELICS).forEach(function (k) { if (D.RELICS[k].img) IMG['relic-' + k] = D.RELICS[k].img; }); Object.keys(D.POTIONS).forEach(function (k) { if (D.POTIONS[k].img) IMG['pot-' + k] = D.POTIONS[k].img; }); Object.keys(D.EVENTS).forEach(function (k) { if (D.EVENTS[k].img) IMG['event-' + k] = D.EVENTS[k].img; });
+  IMG['event-first-ember'] = 'event-ember-shrine';
   function A(stem, label, o) {
-    o = o || {}; var it = KIND[stem], kind = (it && it.kind) || o.kind || 'icon';
+    o = o || {}; var tp = tavPic(stem, o); if (tp) return tp; var it = KIND[stem], kind = (it && it.kind) || o.kind || 'icon';
     var e = h('div', 'art k-' + kind + (o.cls ? ' ' + o.cls : '') + (o.noph ? ' noph' : '')); e.setAttribute('data-stem', stem);
     if (o.ph) e.style.setProperty('--ph', o.ph);
-    e.appendChild(h('div', 'ph', label == null ? '' : label));
     var ok = (window.MEDIA_PRESENT || []).indexOf(stem) >= 0, use = ok ? stem : IMG[stem]; if (!ok && use) { var hs = 0; for (var q = 0; q < stem.length; q++) hs = (hs * 31 + stem.charCodeAt(q)) >>> 0; e.classList.add('lend', 'l' + hs % 6); e.setAttribute('data-lend', use); }
     if (use && PROBE[use] === 1) { e.style.backgroundImage = 'url(media/' + use + '.webp)'; e.classList.add('has'); }
     else if (use && PROBE[use] === undefined && (window.MEDIA_PRESENT || []).indexOf(use) >= 0) {
@@ -27,23 +26,12 @@
     return e;
   }
   window.EC_A = A;
-  // owner art has landscape versions (<stem>-wide) for wide screens; phones keep the portrait picture
-  function BG(stem) { var w = window.innerWidth > window.innerHeight * 1.1 && (window.MEDIA_PRESENT || []).indexOf(stem + '-wide') >= 0; return A(w ? stem + '-wide' : stem, '', { cls: 'bg', kind: 'bg' }); }
   // Addendum 7: three modes. Learn to play = the coached game (bubbles); Play = clean (default); Hints = top-bar toggle, off by default
   function learnOn() { try { return !!((window.GXT && GXT.active()) || (UI.coachOn && UI.coachOn())); } catch (e) { return false; } }
   try { UI.hints = localStorage.getItem('emberclimb.hints') === '1'; } catch (e) { UI.hints = false; }
   function modeCls() { var b = document.body; b.classList.toggle('hints-on', !!UI.hints); b.classList.toggle('learn', learnOn()); var hb = document.getElementById('hintsB'); if (hb) { hb.setAttribute('aria-pressed', String(!!UI.hints)); hb.setAttribute('aria-label', 'Hints: ' + (UI.hints ? 'on' : 'off')); hb.classList.toggle('on', !!UI.hints); } }
   UI.setHints = function (v) { UI.hints = !!v; try { localStorage.setItem('emberclimb.hints', UI.hints ? '1' : '0'); } catch (e) { } modeCls(); render(); };
   document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('#hintsB'); if (b) { e.stopPropagation(); UI.setHints(!UI.hints); } }, true);
-  // one-card Goal before turn 1 of a Play game (not in Learn to play or Story, which have their own intros)
-  function goalKey() { var g = G(); return g ? [g.scr, g.at, g.evn && g.evn.res ? 1 : 0].join() : ''; }
-  function goalCard(done) {
-    var o = h('div', 'ec-goal'); o.setAttribute('data-k', goalKey()); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Goal');
-    var c = h('div', 'ec-goalc', null, [h('h2', '', 'Goal'), h('p', 'lead', 'Reach the top. Beat the boss there.'),
-      h('ul', '', null, [h('li', '', 'Cards cost energy.'), h('li', '', 'Attacks cut HP. Block stops hits.'), h('li', '', 'Win fights to earn cards, gold and relics.'), h('li', '', 'If your HP hits 0, the climb ends.')])]);
-    var b = on(h('button', 'btn', 'Climb'), function () { o.remove(); if (done) done(); }); b.id = 'goal-go'; c.appendChild(b); o.appendChild(c); document.body.appendChild(o);
-  }
-  UI.goalCard = goalCard;
   // the room's host (owner portraits): a face and one line of speech under the room title
   function host(stem, line) { var d = h('div', 'host'); d.appendChild(A(stem, '', { noph: 1, cls: 'hostpic', kind: 'portrait' })); d.appendChild(h('p', '', line)); return d; }
   var GLY = { atk: '', def: '', buf: '✦', deb: '', sleep: '', big: '' };
@@ -53,11 +41,8 @@
   // owner brief (8 Nov): a message stays at least 4 s + 1 s per 10 words, one at a time, and a tap closes it
   function readMs(t, ms) { var w = String(t || '').split(/\s+/).filter(Boolean).length; return Math.max(ms || 0, 4000 + 1000 * Math.ceil(w / 10)); }
   UI.readMs = readMs;
-  // overlays (coach bubble, toasts) sit just above the dock's button row on phones: never over the top bar, the intents or the result
-  function ecSlot() { try { var a = document.getElementById('dockact'), r = a && a.getBoundingClientRect(), v = (r && r.height && r.top > 80 && r.top < innerHeight) ? Math.round(innerHeight - r.top + 6) : 64; document.documentElement.style.setProperty('--ecslot', v + 'px'); } catch (e) { } }
-  UI.slot = ecSlot;
   function toast(t, ms, tries) { if (UI.mode === 'game' && !learnOn() && !UI.hints) return; var t0 = document.querySelector('.toast'); if (document.querySelector('.ec-say') || (t0 && Date.now() < (+t0.getAttribute('data-until') || 0))) { if ((tries || 0) < 30) setTimeout(function () { toast(t, ms, (tries || 0) + 1); }, 500); return; }   // wait for the coach bubble: one message at a time
-    document.querySelectorAll('.toast').forEach(function (n) { n.remove(); }); ecSlot(); var gz = G(), d = h('div', 'toast' + (gz && gz.scr === 'over' ? ' mid' : ''), t), dur = readMs(t, ms); d.style.animation = 'w4tin .2s ease-out'; setTimeout(function () { d.classList.add('w4tout'); }, Math.max(0, dur - 400)); d.setAttribute('data-until', String(Date.now() + dur)); document.body.appendChild(d); setTimeout(function () { d.remove(); }, dur); }
+    document.querySelectorAll('.toast').forEach(function (n) { n.remove(); }); var gz = G(), d = h('div', 'toast' + (gz && gz.scr === 'over' ? ' mid' : ''), t), dur = readMs(t, ms); d.style.animation = 'w4tin .2s ease-out'; setTimeout(function () { d.classList.add('w4tout'); }, Math.max(0, dur - 400)); d.setAttribute('data-until', String(Date.now() + dur)); document.body.appendChild(d); setTimeout(function () { d.remove(); }, dur); }
   UI.toast = toast;
   function rectOf(w) { var e = document.querySelector('[data-w="' + w + '"]'); return e ? e.getBoundingClientRect() : null; }
   function popAt(w, txt, cls) {
@@ -65,7 +50,6 @@
     var d = h('div', 'pop ' + cls, txt); d.style.left = (r.left + r.width / 2 - 14 + (Math.random() * 24 - 12)) + 'px'; d.style.top = (r.top + r.height * 0.35) + 'px';
     document.body.appendChild(d); setTimeout(function () { d.remove(); }, 950);
   }
-  function fxAt(w, stem) { if (!window.ANIM) return; var r = rectOf(w); if (!r) return; var d = A(stem, '', { noph: 1, cls: 'fxs' }); d.style.cssText = 'position:fixed;z-index:68;pointer-events:none;width:' + Math.min(110, r.width) + 'px;height:' + Math.min(110, r.width) + 'px;left:' + (r.left + r.width / 2 - Math.min(110, r.width) / 2) + 'px;top:' + (r.top + r.height * .25) + 'px;animation:fxfade .6s forwards'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 650); }
   // W420 juice helpers: motion gate, flying numbers, hit-stop + stage quake, ember bursts, fanfare
   function moOk() { try { return !!window.ANIM && GX.pref('anim') !== 'off' && !GX.pref('reduce') && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return !!window.ANIM; } }
   function numAt(w, n, kind, label) {
@@ -136,12 +120,9 @@
   function finishLook(cb) {
     var g = G(), st = document.getElementById('stage'); if (!window.ANIM || !st) { UI.busy = false; UI.sel = -1; render(); if (cb) cb(); return; }
     UI.busy = true; st.querySelectorAll('.en.glow').forEach(function (n) { n.classList.remove('glow'); }); var hd = st.querySelector('.hand'); if (hd) hd.classList.remove('hassel');
-    var fell = g.scr === 'over' && !g.won; st.querySelectorAll(fell ? '.hfig, .heropan' : '.en:not(.dead)').forEach(function (n) { var b = n.querySelector('.bar b'); n.querySelectorAll('.bar .cu').forEach(function (c) { c.classList.add('off'); }); if (b) b.textContent = '0 HP'; setTimeout(function () { n.classList.add('fallen'); }, wt(700)); });
+    var fell = g.scr === 'over' && !g.won; st.querySelectorAll(fell ? '.lh' : '.en:not(.dead)').forEach(function (n) { var b = n.querySelector('.tvhn'), hb = n.querySelector('.tvhp'); if (b) b.textContent = '0 HP'; if (hb) hb.querySelectorAll('.tvp+.tvp').forEach(function (c) { c.remove(); }); setTimeout(function () { n.classList.add('fallen'); }, wt(700)); });
     setTimeout(function () { UI.busy = false; UI.sel = -1; UI.fxEnd = 0; render(); if (cb) cb(); }, drain() + wt(600));
   }
-  function dieSvg(n) { var P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[28, 28], [50, 50], [72, 72]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]], 6: [[28, 26], [72, 26], [28, 50], [72, 50], [28, 74], [72, 74]] }[n] || []; return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="19" fill="#f8edd2" stroke="#4a2d18" stroke-width="6"/>' + P.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9.5" fill="#2a1a0e"/>'; }).join('') + '</svg>'; }
-  // the one die of the game: ivory with dark pips; it tumbles for 0.8 s, then rests on its result
-  function dieEl(n, cls) { var d = h('span', 'ecdie' + (cls ? ' ' + cls : '')); d.innerHTML = dieSvg(n); return d; }
   function tumble(d, n) {
     if (!moOk() || !d.animate) { d.innerHTML = dieSvg(n); return; }
     var ms = wt(800), k = 0, iv = setInterval(function () { k++; d.innerHTML = dieSvg(1 + (n + k * 2) % 6); }, 110);
@@ -152,19 +133,18 @@
     var g = G(), bossF = !!(g && g.b ? g.b.kind === 'b' : UI.fs && UI.fs.kind === 'b');
       var el = document.querySelector('[data-w="' + f.w + '"]');
       switch (f.k) {
-        case 'dmg': var bg = f.x !== 'blocked' && f.x !== 'poison' && f.n >= 6; fxAt(f.w, f.x === 'poison' ? 'fx-poison-cloud' : 'fx-slash'); if (f.x === 'str') fxAt(f.w, 'fx-fire-burst'); SFX(f.x === 'blocked' ? 'block' : bg ? 'crit' : 'hit'); if (f.x === 'blocked') popAt(f.w, 'Blocked', 'dmg'); else numAt(f.w, f.x === 'poison' ? f.n : f.n - f.b, f.x === 'poison' ? 'poison' : 'dmg', f.x === 'poison' ? 'poison' : 'HP'); if (bg) bigHit(el); shakeEl(el, bg ? 95 : 0); break;
-        case 'hitme': var bh = f.x !== 'blocked' && (f.n >= 5 || bossF); if (f.x === 'burn' || f.x === 'str') fxAt(f.w, 'fx-fire-burst'); SFX(f.x === 'blocked' ? 'block' : bh ? 'crit' : 'hurt'); if (f.x === 'blocked') popAt(f.w, 'Blocked', 'dmg'); else numAt(f.w, f.n - f.b, 'dmg', f.x === 'spikes' ? 'spikes' : f.x === 'burn' ? 'burn' : 'HP'); if (f.x === 'spikes') { toast('Spikes! Attacking it cost you ' + f.n + ' HP'); try { UI.coachReact && UI.coachReact('poor', 'spikes'); } catch (e) { } } if (bh) bigHit(el); shakeEl(el, bh ? 95 : 0); break;
+        case 'dmg': var bg = f.x !== 'blocked' && f.x !== 'poison' && f.n >= 6; if (f.x === 'str') SFX(f.x === 'blocked' ? 'block' : bg ? 'crit' : 'hit'); if (f.x === 'blocked') popAt(f.w, 'Blocked', 'dmg'); else numAt(f.w, f.x === 'poison' ? f.n : f.n - f.b, f.x === 'poison' ? 'poison' : 'dmg', f.x === 'poison' ? 'poison' : 'HP'); if (bg) bigHit(el); shakeEl(el, bg ? 95 : 0); break;
+        case 'hitme': var bh = f.x !== 'blocked' && (f.n >= 5 || bossF); SFX(f.x === 'blocked' ? 'block' : bh ? 'crit' : 'hurt'); if (f.x === 'blocked') popAt(f.w, 'Blocked', 'dmg'); else numAt(f.w, f.n - f.b, 'dmg', f.x === 'spikes' ? 'spikes' : f.x === 'burn' ? 'burn' : 'HP'); if (f.x === 'spikes') { toast('Spikes! Attacking it cost you ' + f.n + ' HP'); try { UI.coachReact && UI.coachReact('poor', 'spikes'); } catch (e) { } } if (bh) bigHit(el); shakeEl(el, bh ? 95 : 0); break;
         case 'hp': break;
-        case 'blk': SFX('block'); fxAt(f.w, 'fx-block-burst'); numAt(f.w, f.n, 'blk', 'Block'); break;
-        case 'heal': SFX('heal'); fxAt(f.w, 'fx-heal-sparkle'); numAt(f.w, f.n, 'heal', 'HP'); break;
-        case 'buff': if (f.x === 'str') fxAt(f.w, 'fx-fire-burst'); SFX('buff'); popAt(f.w, f.x === 'str' ? '+' + f.n * D.SCALE + ' Strength' : f.x === 'spikes' ? 'Spikes ' + f.n : f.x === 'nrg' ? '+' + f.n + ' Energy' : f.x === 'mir' ? '+' + f.n + ' Miracle' : f.x === 'shiv' ? '+' + f.n + ' Shiv' : f.x === 'buffer' ? 'Ignored' : 'Power!', 'buf'); break;
+        case 'blk': SFX('block'); numAt(f.w, f.n, 'blk', 'Block'); break;
+        case 'heal': SFX('heal'); numAt(f.w, f.n, 'heal', 'HP'); break;
+        case 'buff': SFX('buff'); popAt(f.w, f.x === 'str' ? '+' + f.n * D.SCALE + ' Strength' : f.x === 'spikes' ? 'Spikes ' + f.n : f.x === 'nrg' ? '+' + f.n + ' Energy' : f.x === 'mir' ? '+' + f.n + ' Miracle' : f.x === 'shiv' ? '+' + f.n + ' Shiv' : f.x === 'buffer' ? 'Ignored' : 'Power!', 'buf'); break;
         case 'splitsoon': case 'split': SFX('crit'); break;
         case 'debuff': popAt(f.w, (f.x === 'poison' ? 'Poison' : f.x === 'vuln' ? 'Vulnerable' : 'Weak') + (f.n ? ' ' + (f.x === 'poison' ? f.n * D.SCALE : f.n) : ''), 'deb'); break;
         case 'die': if (window.ANIM && f.w === 'p') { var d = dieEl(f.n, 'big'); document.body.appendChild(d); tumble(d, f.n); setTimeout(function () { d.remove(); }, wt(2000)); } break;   // a card's roll; the enemy die of the round lies in the tray
         case 'add': shakeEl(document.getElementById('discpile')); break;
         case 'act': if (f.x === 'atk' && el && window.ANIM) { el.classList.add('lunge'); setTimeout(function () { el.classList.remove('lunge'); }, 480); } break;
         case 'kill': if (el) el.classList.add('fallen'); break;
-        case 'relic': toast('Relic: ' + D.RELICS[f.x].name); break;
         case 'turn': break;
         case 'rel': popAt(f.w, D.RELICS[f.x].name, 'buf'); SFX('buff'); break; case 'key': toast(({ r: 'Red', s: 'Blue', e: 'Green' })[f.x] + ' key won'); SFX('buff'); break;
       }
@@ -187,7 +167,7 @@
     function mv(ev) {
       if (!on0) { if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 14) return; on0 = true; UI.dragging = 1; UI.sel = i; var g = G(), hh = g.hs[g.b.cur], tg = hh && hh.hand[i] && E.eff(hh.hand[i]).tgt; var r = { width: el.offsetWidth, height: el.offsetHeight }, cw1 = el.parentNode ? getComputedStyle(el.parentNode).getPropertyValue('--cw') : ''; gh = el.cloneNode(true); gh.classList.remove('sel'); gh.classList.add('w4ghost'); render(); document.body.classList.add('ec-dragging'); gh.style.cssText = (cw1 ? '--cw:' + cw1 + ';' : '') + 'position:fixed;z-index:95;pointer-events:none;width:' + r.width + 'px;height:' + r.height + 'px;left:0;top:0;transform:translate(' + (ev.clientX - r.width / 2) + 'px,' + (ev.clientY - r.height * .7) + 'px) rotate(-4deg) scale(1.08)'; document.body.appendChild(gh); if (tg) foes().forEach(function (n) { n.classList.add('glow'); }); }
       if (gh) { var w = parseFloat(gh.style.width), hgt = parseFloat(gh.style.height); gh.style.transform = 'translate(' + (ev.clientX - w / 2) + 'px,' + (ev.clientY - hgt * .7) + 'px) rotate(-4deg) scale(1.08)'; }
-      if (STAGE() && gh) arrowTo(ev.clientX, ev.clientY, hot >= 0, gh);
+      if (gh) arrowTo(ev.clientX, ev.clientY, hot >= 0, gh);
       var t = under(ev.clientX, ev.clientY); if (t !== hot) { hot = t; foes().forEach(function (n) { n.classList.toggle('w4drop', +n.getAttribute('data-w').slice(1) === t); }); if (t >= 0) { try { navigator.vibrate && navigator.vibrate(10); } catch (e) { } } }
       ev.preventDefault();
     }
@@ -232,59 +212,58 @@
     // (the full-card gem/frame overlays are not drawn: they covered the card picture and its rule text)
     return el;
   }
+  UI.cardEl = cardEl;   // the rules book draws cards with the table's own card
   // ---------- screens
   function render() {
-    var g = G(), gc = document.querySelector('.ec-goal'); if (gc && gc.getAttribute('data-k') !== goalKey()) gc.remove();   // the Goal sheet leaves with the first choice
-    app.innerHTML = ''; tscr.innerHTML = ''; modeCls(); document.body.classList.toggle('ec-nolesson', UI.mode === 'title' ? UI.sub === 'quick' : !!g && (g.scr === 'battle' || (g.scr === 'map' && innerWidth < 1024))); if (UI.mode === 'title') document.body.classList.remove('ec-fight');
+    var g = G(); document.body.setAttribute('data-scr', UI.mode === 'title' || !g ? 'title' : g.scr);
+    app.innerHTML = ''; tscr.innerHTML = ''; modeCls(); document.body.classList.toggle('ec-nolesson', UI.mode === 'title' ? UI.sub === 'quick' : !!g && (g.scr === 'battle' || (g.scr === 'map' && !wide())));
     if (UI.mode === 'title' || !g) { gameEl.hidden = true; tscr.hidden = false; try { GX.close(); } catch (e) { } try { GXH.hide(); } catch (e) { } return title(); }
     tscr.hidden = true; gameEl.hidden = false;
-    document.body.classList.toggle('ec-stage', g.scr === 'battle' && STAGE()); document.body.classList.toggle('ec-stagemap', g.scr === 'map' && STAGE()); document.body.classList.toggle('ec-fight', g.scr === 'battle'); document.body.classList.toggle('w770nf', g.scr !== 'battle' && g.scr !== 'map');   // W770 PC: no side panel outside fights
     if (g.scr !== 'battle') { var tb0 = document.querySelector('.turnban'); if (tb0) tb0.remove(); }
     if (g.scr === 'map') mapScr(); else if (g.scr === 'battle') battle(); else if (g.scr === 'reward') reward();
     else if (g.scr === 'rest') rest(); else if (g.scr === 'shop') shop(); else if (g.scr === 'event') event(); else if (g.scr === 'over') over();
-    document.body.classList.toggle('ec-pickfoe', !!(g.b && g.b.pk && g.b.pk.k === 'foe')); if (g.scr !== 'battle' && g.scr !== 'over' && g.td.length) { if (!document.querySelector('.ec-goal')) app.appendChild(tdWin(g)); } else if (UI.ov) overlay();
+    if (g.scr !== 'battle' && g.scr !== 'over' && g.td.length) app.appendChild(onTable(tdWin(g))); else if (UI.ov) overlay();
     if (UI.potSel == null) UI.potSel = -1; potPop();
     dock(g);
+    if (g.coach && /^(reward|over)$/.test(g.scr)) try { localStorage.setItem('ec-first', '1'); } catch (e) { }   // the first game was really played
     if (UI.lastScr !== g.scr) { if (g.scr === 'reward' || (g.scr === 'over' && g.won)) SFX('win'); else if (g.scr === 'over') SFX('lose'); UI.lastScr = g.scr; }
     if (UI.camp && UI.bossLine && g.scr === 'reward' && g.map[g.at] && g.map[g.at].t === 'b' && UI.bossPost !== g.at + ':' + g.floor && !(window.GXT && GXT.active())) { UI.bossPost = g.at + ':' + g.floor; UI.bossLine('post'); }
     tutEvt();
-    try { document.body.classList.toggle('ec-free', !!(UI.tutFree && UI.tutFree())); } catch (e) { }
-    if (!window.EC_NOSAVE) E.save(); drain(); try { if (window.GXMUS) GXMUS.sync(); } catch (e) { }
+    
+    if (!window.EC_NOSAVE) { E.save(); keepGoals(g); } drain(); try { if (window.GXMUS) GXMUS.sync(); } catch (e) { }
   }
+  // goals reached stay ticked on this device
+  function keepGoals(g) { if (!g.got) return; var s = store('ec-goals'), k, more = 0; for (k in g.got) if (!s[k]) { s[k] = 1; more = 1; } if (more) store('ec-goals', s); }
   function tutEvt() {
     var g = G(); if (!g) return;
     try { if (window.GXT && GXT.active()) { var tk = g.rw && g.rw.took || {}; GXT.act({ type: 'event', w: 'scr', scr: g.scr, ph: g.b && g.b.ph, pots: (g.pots || []).filter(Boolean).length, relic: !!tk.relic, took0: !!tk.c0, shopSel: UI.shopSel == null ? -1 : UI.shopSel, bought: !!(g.shop && g.shop.items.some(function (x) { return x.sold; })), evres: !!(g.evn && g.evn.res) }); } } catch (e) { }
   }
   UI.render = render;
-  setInterval(function () { try { var fr = !!(UI.tutFree && UI.tutFree()); document.body.classList.toggle('ec-free', fr); var eb = document.getElementById('end'); if (fr && eb && eb.disabled) eb.disabled = false; if (UI.mode !== 'title') tutEvt(); } catch (e) { } }, 200);   // guide free-play steps hide the bubble (the dock line instructs)
+  setInterval(function () { try { var fr = !!(UI.tutFree && UI.tutFree()); var eb = document.getElementById('end'); if (fr && eb && eb.disabled) eb.disabled = false; if (UI.mode !== 'title') tutEvt(); } catch (e) { } }, 200);   // guide free-play steps hide the bubble (the dock line instructs)
   function tutOk(a) { try { if (UI.tutFree && UI.tutFree()) return true; var ok = !(window.GXT && GXT.active()) || GXT.act(a); if (!ok) { toast('Do the glowing step first'); var dm = document.getElementById('dockmsg'); if (dm) dm.textContent = 'Do the glowing step first.'; } return ok; } catch (e) { return true; } }
   function muteBtn() { var b = on(h('button', 'chip tap', SND.on ? 'Sound' : 'Muted'), function () { SND.toggle(); toast(SND.on ? 'Sound on' : 'Sound off'); render(); }); b.setAttribute('aria-label', SND.on ? 'Sound on: tap to mute' : 'Sound off: tap to unmute'); b.id = 'mute'; return b; }
-  function tutBtn(cls) { try { var first = !GXT.status('emberclimb').seen && !localStorage.getItem('emberclimb.save3'); var w = h('div'); w.innerHTML = GXT.menuHTML({ game: 'emberclimb', first: first, cls: cls || 'btn alt', launch: function () { UI.ov = null; UI.tutStart(); } }); return w.firstChild; } catch (e) { return null; } }
   function title() {
     if (UI.sub === 'quick') return quick();
-    var s = h('div'); s.id = 'title';
-    s.appendChild(BG('bg-title'));
-    s.appendChild(h('div', '', null, [h('h1', '', 'EMBERCLIMB'), h('p', 'sub', 'Climb the tower. Build your deck.')]));
-    var first = false; try { first = !GXT.status('emberclimb').seen && !localStorage.getItem('emberclimb.save3'); } catch (e) { }
-    var main = h('div', 'tmain'), row = h('div', 'trow');
-    var story = on(h('button', 'btn alt', 'Story'), function () { try { GXC.open(); } catch (e) { UI.sub = 'quick'; render(); } }); story.id = 'story';
-    var play = on(h('button', first ? 'btn alt' : 'btn primary', 'Play'), function () { UI.sub = 'quick'; render(); }); play.id = 'playT';   // Play is the full climb on the real rules
-    if (first) { var tb = tutBtn('btn primary'); if (tb) main.appendChild(tb); row.appendChild(play); } else main.appendChild(play);
-    row.appendChild(story);
-    row.appendChild(on(h('button', 'btn alt', 'How to play'), function () { GXH.rules(null); }));
-    var sv = null; try { sv = localStorage.getItem('emberclimb.save3'); } catch (e) { }
-    if (sv) row.appendChild(on(h('button', 'btn alt', 'Continue'), function () { if (E.load()) { UI.mode = 'game'; render(); resume(); } }));
-    row.appendChild(on(h('button', 'btn alt', 'Settings'), function () { GX.show('setd'); })); row.lastChild.id = 'settingsT';
-    row.appendChild(muteBtn());
+    var s = h('div'), sv = null, first = true; s.id = 'title'; try { sv = localStorage.getItem('emberclimb.save3'); first = !localStorage.getItem('ec-first'); } catch (e) { }
+    s.appendChild(A('bg-title', '', { cls: 'bg' }));
+    s.appendChild(h('div', '', null, [h('h1', '', 'EMBERCLIMB'), h('p', 'sub', 'Climb the tower. Beat the boss at the top. Build your deck on the way.')]));
+    var main = h('div', 'tmain'), row = h('div', 'trow'), big = function (id, t, say, fn) { var b = on(h('button', 'btn primary', null, [h('b', '', t), h('small', '', say)]), fn); b.id = id; main.appendChild(b); };
+    var small = function (id, t, fn) { var b = on(h('button', 'btn alt', t), fn); b.id = id; row.appendChild(b); }, play = function () { UI.sub = 'quick'; render(); };   // Play is the full climb on the real rules
+    if (sv) big('contT', 'Continue', 'Your climb waits on the table', function () { if (E.load()) { UI.mode = 'game'; render(); resume(); } });
+    else if (first) big('firstT', 'First game', 'A real climb on Easy. Learn while you play', firstGame);
+    if (sv || first) small('playT', 'Play', play); else big('playT', 'Play', 'Choose heroes, start a climb', play);
+    if (sv || !first) small('firstT', 'First game', firstGame);
+    small('story', 'Story', function () { try { GXC.open(); } catch (e) { play(); } }); small('howT', 'How to play', function () { GXR.open(); }); small('settingsT', 'Settings', function () { GX.show('setd'); }); row.appendChild(muteBtn());
     main.appendChild(row); s.appendChild(main); tscr.appendChild(s);
   }
-  function heroOpen() { return true; }   // all four heroes and every relic are in the box from the first game on
-  UI.heroOpen = heroOpen;
+  // the first game: a real climb with the warrior on Easy, everything on the table; the coach (tutor.js) speaks beside the things
+  function firstGame() { UI.pick = ['w']; UI.lastPick = 'w'; UI.sub = ''; E.newGame({ heroes: ['w'], acts: 3, bless: 1, gentle: 1 }); G().coach = 1; UI.ov = null; UI.mode = 'game'; UI.sel = -1; if (UI.coach) UI.coach.reset(); render(); }
+  UI.first = firstGame;
   /*PART:ui-screens.js*/
   UI.restart = function () { var g = G(); if (!g) return; var hs = g.hs.map(function (x) { return x.k; }), ga = g.acts || 1; E.clear(); E.newGame({ heroes: hs, acts: Math.min(3, ga), final: ga > 3 ? 1 : 0, bless: 1, asc: g.asc, lastStand: g.lastStand, chooseRelic: g.cyr, lock: g.lock ? E.lockOf(store('ec-log')) : null, gentle: g.gentle ? 1 : 0 }); UI.ov = null; UI.sel = -1; UI.mode = 'game'; render(); };
   UI.leave = function () { if (UI.camp) { UI.camp = null; window.EC_NOSAVE = 0; UI.mode = 'title'; UI.sub = ''; render(); try { GXC.open(); } catch (e) { } } else { UI.mode = 'title'; UI.sub = ''; render(); } };
   function diffDefault() { try { var v = localStorage.getItem('ec-diff2'); return v === 'g' ? 'g' : 't'; } catch (e) { return 't'; } }
-  function start() { var a = UI.acts || 3, O = opts(); if (O.lk && !O.L.f && a > 3) a = 3; E.newGame({ heroes: UI.pick.slice(), acts: a > 3 ? 3 : a, final: a > 3 ? 1 : 0, asc: O.asc, lastStand: O.ls, chooseRelic: O.cr, lock: O.lk ? O.L : null, bless: 1, gentle: (UI.diff || diffDefault()) === 'g' ? 1 : 0 }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; if (!/[?&]scn=/.test(location.search)) goalCard(render); render(); }
+  function start() { var a = UI.acts || 3, O = opts(); if (O.lk && !O.L.f && a > 3) a = 3; var sa = O.lk && !O.L.f && O.sa > 3 ? 3 : O.sa; a = Math.max(a, sa); E.newGame({ heroes: UI.pick.slice(), acts: a > 3 ? 3 : a, final: a > 3 ? 1 : 0, asc: O.asc, lastStand: O.ls, seq: O.sq, startAct: sa, quick: sa > 1 ? 1 : 0, daily: O.md === 1 ? 1 : 0, mods: O.md === 2 ? O.mm : null, chooseRelic: O.cr, lock: O.lk ? O.L : null, bless: 1, gentle: (UI.diff || diffDefault()) === 'g' ? 1 : 0 }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; render(); }
   function resume() { var g = G(); if (g && g.scr === 'battle' && g.b.ph === 'e') enemyPhase(); }
   // hero HP + gold go in the shell bar (chips, not buttons); potions and the End turn button live in the dock
   function hud() {
@@ -304,9 +283,9 @@
   }
   // dock: what to do now (one line) + End turn + potions
   function dock(g) {
-    var m = document.getElementById('dockmsg'), a = document.getElementById('dockact'), t = document.getElementById('dockt'); m.textContent = ''; a.innerHTML = ''; a.parentNode.querySelectorAll('.pcinfo').forEach(function (n) { n.remove(); });
+    var m = document.getElementById('dockmsg'), t = document.getElementById('dockt');
     var txt = '', ttl = 'Your move';
-    if (g.scr === 'map') { txt = 'Pick a glowing room.'; ttl = 'Climb'; }
+    if (g.scr === 'map') { txt = g.at < 0 ? 'Aim: beat ' + D.ENEMIES[g.boss].name + ' at the top. Pick a room.' : 'Pick a ringed room.'; ttl = 'Climb'; }
     else if (g.scr === 'battle') {
       var b = g.b, ch = g.hs[b.pk ? b.pk.h : b.cur >= 0 ? b.cur : 0]; ttl = b.ph === 'p' ? 'Your turn' : 'Enemy turn';
       var anyOk = b.ph === 'p' && ch.hand.some(function (c) { return E.canPlay(ch, c) && (E.cost(ch, c) <= ch.en || E.eff(c).cost === 'X'); });
@@ -322,40 +301,9 @@
     else if (g.scr === 'shop') { txt = 'Tap an item, then Buy.'; ttl = 'Shop'; }
     else if (g.scr === 'event') { txt = g.evn.res ? 'Tap Continue.' : (g.hs.length > 1 ? D.H[g.hs[g.evn.who].k].name.split(' ')[0] + ': choose one.' : 'Choose one.'); ttl = g.evn.start ? 'Blessing' : 'Event'; }
     else if (g.scr === 'over') { txt = g.won ? 'You won this climb.' : 'This climb is over.'; ttl = 'Result'; }
-    if (g.scr !== 'battle' && g.td.length) txt = tdSay(g); ecSlot(); m.textContent = txt; t.textContent = ttl; UI.prompt = txt; if (UI.sel >= 0) UI.note = null; var nw = document.querySelector('.w7now'); if (nw) nw.textContent = UI.note && Date.now() < UI.note.until ? UI.note.t : txt;   // R7: the same one-line prompt on the phone stage var ap = document.getElementById('game'); if (ap) ap.classList.toggle('ec-over', g.scr === 'over');
-    if (g.scr === 'map') { var lg = h('div', 'w485leg'); 'm e r s t v'.split(' ').forEach(function (k) { lg.appendChild(h('span', 'w485lgi t-' + k, null, [nodeIc(k), document.createTextNode(k === 'v' ? 'Event' : NODEL[k])])); }); a.appendChild(lg); }
-    if (g.scr !== 'over') a.appendChild(potRow());
-    if ((g.scr === 'battle' || g.scr === 'map') && g.relics && g.relics.length) { var pi = h('div', 'pcinfo', null, [h('b', '', 'Relics')]); g.relics.forEach(function (id) { var um = useMove(id); pi.appendChild(on(h('div', 'rl' + (um ? ' can' : ''), null, [A('relic-' + id, '✦', { ph: '#8a6a2a' }), h('span', '', null, [h('b', '', D.RELICS[id].name + (um ? ' (tap to use)' : '')), document.createTextNode(D.RELICS[id].t)])]), function () { tellRelic(id); })); }); a.parentNode.appendChild(pi); }
-    // PC side panel: the deck you climb with, as small card pictures (R1 polish: fill the panel with something useful)
-    if ((g.scr === 'battle' || g.scr === 'map') && window.innerWidth >= 1024) { var hd = g.hs[g.b && g.b.cur >= 0 ? g.b.cur : 0], cnt = {}, ord = [], ck9 = function (c) { return c.id + (c.u ? '+' : ''); }; hd.deck.forEach(function (c) { var k9 = ck9(c); if (!cnt[k9]) { cnt[k9] = 0; ord.push(c); } cnt[k9]++; }); var dp = h('div', 'pcinfo pcdeck', null, [h('b', '', 'Your deck (' + hd.deck.length + ')')]), dg = h('div', 'pcdg'); ord.forEach(function (c) { var t = h('div', 'pcdc', null, [A(c.id, '', { cls: 'pcda', kind: 'card', noph: 1 }), h('span', '', E.eff(c).name + (cnt[ck9(c)] > 1 ? ' x' + cnt[ck9(c)] : ''))]); dg.appendChild(t); }); dp.appendChild(dg); a.parentNode.appendChild(dp); }
+    if (g.scr !== 'battle' && g.td.length) txt = tdSay(g); m.textContent = txt; t.textContent = ttl; UI.prompt = txt; if (UI.sel >= 0) UI.note = null; var nw = document.querySelector('.w7now'); if (nw) nw.textContent = UI.note && Date.now() < UI.note.until ? UI.note.t : txt;   // R7: the same one-line prompt on the phone stage var ap = document.getElementById('game'); if (ap) ap.classList.toggle('ec-over', g.scr === 'over');
   }
-  var NODEG = { m: '', e: '', r: '', s: '', v: '?', t: '', b: '' }, NODEN = { m: 'node-monster', e: 'node-elite', r: 'node-rest', s: 'node-shop', v: 'node-event', t: 'node-treasure', b: 'node-boss' };
   var NODEHINT = { m: function () { return 'fight: card'; }, e: function () { return 'hard: relic, card'; }, r: function () { return 'heal ' + E.restHeal(G().hs[0]); }, s: function () { return 'shop: ' + G().gold + ' gold'; }, v: function () { return 'event'; }, t: function () { return 'free relic'; }, b: function () { return 'boss'; } };   // W420
-  function mapScr() {
-    var g = G(); hud();
-    var m = h('div'); m.id = 'map'; m.setAttribute('data-board', '1'); var SGM = STAGE(), mroot = m;
-    if (SGM) { app.appendChild(relicBar(g)); var mi = h('div', 'w485mapin'); mi.style.height = Math.max(560, ((g.F || 9) + 2) * 86) + 'px'; m.appendChild(mi); m.appendChild(h('div', 'w485mapsp')); mroot = m; m = mi; }
-    m.appendChild(BG('bg-map'));
-    function pos(n) { var F = G().F || 9; return { x: (n.c + 0.5) / 4 * 100, y: SGM ? 100 - (n.f - 0.5) / (F + 1.5) * 100 : 100 - n.f / (F + 2) * 100 }; }   // laptop: room for the bottom labels
-    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
-    g.map.forEach(function (n) { n.nx.forEach(function (k) { var a = pos(n), b = pos(g.map[k]), l = document.createElementNS(NS, 'line'); l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y); l.setAttribute('stroke', n.vis ? '#f2872b' : '#6b5040'); l.setAttribute('stroke-width', '2'); l.setAttribute('vector-effect', 'non-scaling-stroke'); l.setAttribute('stroke-dasharray', n.vis ? '' : '4 4'); svg.appendChild(l); }); });
-    m.appendChild(svg);
-    var rc = E.reachable();
-    g.map.forEach(function (n) {
-      var p = pos(n), ok = rc.indexOf(n.id) >= 0;
-      var b = h('button', 'node t-' + n.t + (ok ? ' glow' : '') + (n.vis ? ' vis' : '') + (g.at === n.id ? ' here' : ''), null, [A(NODEN[n.t], NODEG[n.t], { ph: '#3a2a20' })]);
-      if (n.burn) { b.classList.add('burn'); b.appendChild(h('span', 'w4ntag hot key', 'Green key')); } b.appendChild(nodeIc(n.t)); if (ok) b.appendChild(h('span', 'w485nl', NODEL[n.t]));
-      b.style.left = p.x + '%'; b.style.top = p.y + '%'; b.setAttribute('aria-label', NODEL[n.t] + ', floor ' + n.f); if (ok && NODEHINT[n.t]) b.appendChild(h('span', 'w4ntag' + (n.t === 'e' || n.t === 'b' ? ' hot' : ''), NODEHINT[n.t]()));   // W420 value hint
-      if (ok) on(b, function () { var go = function () { E.performMove({ t: 'go', n: n.id }); UI.sel = -1; render(); if (G().scr === 'battle') beginBattleUI(); }; var enter = function () { if (n.t === 'b' && UI.camp && UI.bossLine && !(window.GXT && GXT.active())) UI.bossLine('pre').then(go); else go(); };
-        if (UI.walk) return; if (!moOk()) return enter(); UI.walk = 1; b.classList.add('goal'); m.querySelectorAll('.pawn').forEach(function (w) { w.style.left = p.x + '%'; w.style.top = p.y + '%'; }); document.getElementById('dockmsg').textContent = 'Walking to: ' + NODEL[n.t] + '.'; setTimeout(function () { UI.walk = 0; enter(); }, 1000); });
-      else b.disabled = true;
-      m.appendChild(b);
-    });
-    var hn = g.at >= 0 && g.map[g.at] ? pos(g.map[g.at]) : { x: 50, y: SGM ? 100 : 96 }; g.hs.forEach(function (x, i) { var pw = h('div', 'pawn', null, [A('hero-' + x.k, '', { ph: TONE[x.k] })]); pw.style.left = hn.x + '%'; pw.style.top = hn.y + '%'; pw.style.marginLeft = (i - (g.hs.length - 1) / 2) * 26 - 21 + 'px'; pw.setAttribute('aria-hidden', 'true'); m.appendChild(pw); });
-    var QI = (window.EC_STORY || {}).quick; if (QI && UI.hints && !UI.camp && g.at < 0 && !(window.GXT && GXT.active()) && UI.qIntro !== g.seed && UI.say) { UI.qIntro = g.seed; setTimeout(function () { UI.say(QI.intro[Math.abs(g.seed | 0) % QI.intro.length], 4200); }, 200); }
-    app.appendChild(mroot);
-    if (SGM) { var fy = null; g.map.forEach(function (n) { if (rc.indexOf(n.id) >= 0) { var y = pos(n).y; fy = fy == null ? y : Math.max(fy, y); } }); var sy = UI.mapY != null && UI.mapAt === g.at ? UI.mapY : (fy == null ? 1e6 : m.offsetHeight * fy / 100 - mroot.clientHeight * .7); mroot.scrollTop = sy; requestAnimationFrame(function () { mroot.scrollTop = sy; }); mroot.addEventListener('scroll', function () { UI.mapY = mroot.scrollTop; UI.mapAt = g.at; }); }
-  }
   var NODEL = { m: 'Fight', e: 'Elite', r: 'Rest', s: 'Shop', v: 'Event', t: 'Chest', b: 'Boss' };
   var NODEI = { m: '<path d="M3 19 15 7l1.6 1.6L4.6 20.6zM14 4.5l5.5-1-1 5.5-2.2-1.1zM21 19 9 7 7.4 8.6l12 12zM10 4.5 4.5 3.5l1 5.5 2.2-1.1z"/>',
     e: '<path fill-rule="evenodd" d="M12 4c-4.6 0-7.5 2.8-7.5 6.6 0 2.4 1.3 3.7 2.1 4.6V18h2v2h2v-2h2.8v2h2v-2h2v-2.8c.8-.9 2.1-2.2 2.1-4.6C19.5 6.8 16.6 4 12 4zm-3 6.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zm6 0a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM2 3l4 4-1.4.8zm20 0-4 4 1.4.8z"/>',
@@ -378,11 +326,10 @@
   };
   function svgIc(k) { var d = document.createElement('span'); d.className = 'ico'; d.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor" aria-hidden="true">' + (ICO[k] || ICO.unk) + '</svg>'; return d; }
   UI.svgIc = svgIc;
-  // art slot with a code-drawn picture as its placeholder
-  function IA(stem, k) { var e = A(stem, '', { ph: 'transparent' }); var ph = e.querySelector('.ph'); if (ph) { ph.textContent = ''; ph.appendChild(svgIc(k)); } return e; }
   var CARDK = { burn: 'burn', slimed: 'slime', dazed: 'daze' };
   function intentParts(e) {
     var it = e.intent, g = G(), P = []; if (!it) return [{ k: 'unk', s: 'intent-unknown', t: '?', say: 'Unknown: this enemy has not shown its next move.' }];
+    if (it.wait) return [{ k: 'unk', s: 'x', t: 'The die decides', cap: 'waits for the die', say: 'The die picks its next move.' }];
     if (it.idle) return [{ k: 'sleep', s: 'intent-sleep', t: 'Waits', cap: it.say || 'waits', say: 'It ' + (it.say || 'waits') + ': no attack this round.' }];
     if (it.guard && !(e.blk > 0)) return [{ k: 'str', s: 'intent-buff', t: 'Mode shift', cap: 'turns defensive', say: 'Its Block broke: no attack. It turns defensive and grows spikes.' }];
     if (it.atk) {
@@ -406,168 +353,62 @@
     return P;
   }
   UI.intentParts = intentParts;
+  // every move printed on its card, in order; the one it makes now is marked
+  function movesOf(e) {
+    var keep = e.intent, say = function (st) { e.intent = Object.assign({ tg: keep ? keep.tg : 0 }, st, { die: 0 }); var t = intentParts(e).map(function (p) { return p.t; }).join(', '); e.intent = keep; return t; }, D3 = ['1-2', '3-4', '5-6'], out = [];
+    try { E.moves(e).forEach(function (m) { if (m.past) return; var L = m.step.die, t = L ? 'die ' + L.map(function (x, i) { return (L.length === 3 ? D3[i] : i + 1) + ': ' + say(x); }).join('; ') : say(m.step); out.push((m.now ? 'NOW ' : '') + t + (m.once ? ' (once)' : '')); }); } catch (x) { e.intent = keep; } return out;
+  }
   function intentBox(e) {
     var P = UI.acted && UI.acted.e === e ? UI.acted.P : UI.rolling === 1 && e.intent && e.intent.die ? [{ k: 'unk', s: 'intent-unknown', t: 'Rolling', say: 'The enemy die decides its next move.' }] : intentParts(e), main = P[0].k, cls = main === 'atk' ? 'atk' : main === 'blk' ? 'def' : (main === 'str' || main === 'sleep' || main === 'unk') ? 'buf' : 'deb';
     var b = h('button', 'intent ' + cls); b.type = 'button'; b.setAttribute('aria-label', 'Enemy intent: ' + P.map(function (p) { return p.say; }).join(' '));
     if (main === 'atk') { try { var it = e.intent, g = G(), tg = it.all ? g.hs : [g.hs[it.tg] || g.hs[0]], d0 = E.previewHit(g.b.en.indexOf(e), g.hs.indexOf(tg[0])) * (it.hits || 1), hot = tg.some(function (t) { return t && !t.dead && d0 >= t.hp * .25; }); if (hot) b.classList.add('w4hot'); if (moOk()) b.classList.add(hot ? 'w4danger' : 'w4atk'); } catch (x) { } }   // W420 pulse
-    P.forEach(function (p, i) { b.appendChild(h('span', 'ip ic-' + p.k, null, [IA(p.s, p.k), h('span', '', (i || p.k === 'unk' || p.k === 'sleep' || G().b.ph === 'e' || G().hs.length > 1 ? '' : 'Next: ') + (p.t || ''))])); });   // a plan never reads as the foe's state now
-    on(b, function () { var g = G(); if (!g.b || UI.busy) return; var i = g.b.en.indexOf(e); if (g.b.ph === 'p' && (UI.sel === 's' || (g.b.pk && g.b.pk.k === 'foe') || (UI.sel >= 0 && needTarget()))) onEnemy(i); else UI.explain(P, D.ENEMIES[e.id].name + ': next move'); });
+    P.forEach(function (p, i) { b.appendChild(h('span', 'ip ic-' + p.k, null, [IA(p.s, p.k), h('span', '', null, [i || p.k === 'unk' || p.k === 'sleep' || G().b.ph === 'e' || G().hs.length > 1 ? null : h('span', 'nx', 'Next: '), document.createTextNode(p.t || '')])])); });   // a plan never reads as the foe's state now
+    on(b, function () { var g = G(); if (!g.b || UI.busy) return; var i = g.b.en.indexOf(e); if (g.b.ph === 'p' && (UI.sel === 's' || (g.b.pk && g.b.pk.k === 'foe') || (UI.sel >= 0 && needTarget()))) onEnemy(i); else UI.explain(P.concat(plan(e)), D.ENEMIES[e.id].name + ': next move', b.closest('.en') || b); });
     return b;
   }
-  UI.explain = function (P, ttl) {
-    document.querySelectorAll('.itip, .itip-scrim').forEach(function (n) { n.remove(); });
-    // R24: a real popup: a see-through scrim under it closes it on any tap (or Esc), so it never sits over the controls you tap next
-    var sc = h('div', 'itip-scrim'), t = h('div', 'itip'); t.setAttribute('role', 'dialog'); t.setAttribute('aria-modal', 'true'); t.appendChild(h('b', '', ttl || (P.some(function (p) { return /^relic-/.test(p.s || ''); }) ? 'Relic' : 'Next move')));
-    P.forEach(function (p) { var r = h('div', 'irow', null, [IA(p.s, p.k), h('span', '', p.say)]); t.appendChild(r); });
+  // a slip of paper beside the thing it speaks of: above it, below it or at its side, never over it and never outside the screen
+  function besides(d, el) {
+    var vw = document.documentElement.clientWidth, vh = innerHeight, w = d.offsetWidth, hh = d.offsetHeight, a = el && el.getBoundingClientRect(), put = function (x, y) { d.style.transform = 'none'; d.style.left = Math.round(Math.max(6, Math.min(vw - w - 6, x))) + 'px'; d.style.top = Math.round(Math.max(6, Math.min(vh - hh - 6, y))) + 'px'; }; if (!a || !a.width) return;
+    var cx = a.left + a.width / 2 - w / 2; if (!wide() && el.closest('.rows') && a.bottom + hh + 8 < vh) return put(cx, a.bottom + 8); if (el.matches('.opts,.rwact,#rest-smith') && a.bottom + hh + 8 < vh) return put(cx, a.bottom + 8); if (a.top - hh - 8 > 4) return put(cx, a.top - hh - 8); if (a.bottom + hh + 8 < vh) return put(cx, a.bottom + 8); put(a.right + 12 + w < vw ? a.right + 12 : a.left - w - 12, a.top + a.height / 2 - hh / 2);
+  }
+  UI.besides = besides;
+  UI.explain = function (P, ttl, at) {
+    document.querySelectorAll('.itip, .itip-scrim, .ectip').forEach(function (n) { n.remove(); });
+    // a see-through scrim under it closes it on any tap (or Esc), so it never sits over the controls you tap next
+    var sc = h('div', 'itip-scrim'), t = h('div', 'itip'); t.setAttribute('role', 'dialog'); t.setAttribute('aria-modal', 'true'); t.appendChild(h('b', '', ttl || 'Next move'));
+    P.forEach(function (p) { t.appendChild(h('div', 'irow' + (p.cls ? ' ' + p.cls : ''), null, [IA(p.s, p.k), h('span', '', p.say)])); });
     var xb = h('button', 'itip-x', '\u2715'); xb.type = 'button'; xb.setAttribute('aria-label', 'Close'); t.appendChild(xb);
     function close() { t.remove(); sc.remove(); document.removeEventListener('keydown', esc); }
     function esc(ev) { if (ev.key === 'Escape') close(); }
-    t.addEventListener('click', close); sc.addEventListener('click', function (ev) { close(); var u = document.elementFromPoint(ev.clientX, ev.clientY); if (u && u !== document.body && u.closest('button, .card, .en, .node, [role=button]')) u.click(); });   // the tap that closes it still lands on what is under it document.addEventListener('keydown', esc);
-    document.body.appendChild(sc); document.body.appendChild(t); setTimeout(function () { if (t.parentNode) close(); }, 9000);
+    t.addEventListener('click', close); sc.addEventListener('click', function (ev) { close(); var u = document.elementFromPoint(ev.clientX, ev.clientY); if (u && u !== document.body && u.closest('button, .card, .en, .node, [role=button]')) u.click(); });   // the tap that closes it still lands on what is under it
+    document.addEventListener('keydown', esc); document.body.appendChild(sc); document.body.appendChild(t); besides(t, at); setTimeout(function () { if (t.parentNode) close(); }, 14000);
   };
   var PN = {}; D.ORDER.forEach(function (id) { var c = D.CARDS[id]; if (c.type === 'P') [c.ops, (c.up || {}).o || []].forEach(function (a) { a.forEach(function (o) { if (o[0] === 'power') PN[o[1]] = c.name; }); }); });   // the card a power in play came from
   var STN = { str: 'Strength', vuln: 'Vulnerable', weak: 'Weak', poison: 'Poison' };
-  var STS = { str: function (n) { return '+' + n + ' damage per hit.'; }, vuln: function () { return 'hits of the next attack deal double. Each attack uses one up.'; }, weak: function () { return 'its hits deal 1 less. Each attack uses one up.'; }, poison: function (n) { return 'loses ' + n * D.SCALE + ' HP each turn.'; } };
+  var STS = {
+    str: function (n) { return 'every hit deals ' + n + ' more, all fight long.'; },
+    vuln: function (n, hero) { return (hero ? 'the next attack on you' : 'your next attack on it') + ' deals double. Then one acorn goes' + (n > 1 ? ', ' + n + ' are left now.' : '.'); },
+    weak: function (n, hero) { return (hero ? 'each hit of your next attack' : 'each hit of its next attack') + ' deals 1 less. Then one leaf goes' + (n > 1 ? ', ' + n + ' are left now.' : '.'); },
+    poison: function (n) { return 'loses ' + n + ' HP at the end of each of your turns. Block does not help. It stays.'; }
+  };
   // a Power that works once a turn: its chip is a button while it can be used
   function powChip(k) { var m = E.validMoves().filter(function (x) { return x.t === 'pw' && x.k === k; })[0], n = PN[k]; if (!m || !(G().hs[G().b.cur] || { pw: {} }).pw[k]) return h('span', 'pwc', n); var b = on(h('button', 'pwc', 'Use ' + n), function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); if (UI.busy) return; UI.lastCard = n; E.performMove(m); if (G().scr !== 'battle') return finishLook(); render(); }); b.type = 'button'; b.setAttribute('data-pw', k); return b; }
-  function stParts(o) { return Object.keys(STN).filter(function (k) { return o.st[k]; }).map(function (k) { return { k: k, s: 'st-' + k, say: STN[k] + ' ' + STV(k, o.st[k]) + ': ' + STS[k](o.st[k]) }; }); }
+  function stParts(o) { return Object.keys(STN).filter(function (k) { return o.st[k]; }).map(function (k) { return { k: k, s: 'st-' + k, say: STN[k] + ' ' + STV(k, o.st[k]) + ': ' + STS[k](o.st[k], !!o.hand) }; }); }
   // Strength and Poison are stored as token counts; the player reads them in HP units (count x SCALE)
   var STV = function (k, n) { return k === 'str' || k === 'poison' ? n * D.SCALE : n; };
-  function stChips(o, hero) { var w = h('div', 'stc'); if (o.blk || hero) w.appendChild(h('span', 'ip ic-blk' + (o.blk ? '' : ' none'), null, [IA('intent-defend', 'blk'), h('span', '', null, [h('i', 'wd', 'Block '), document.createTextNode(o.blk || 0)])])); Object.keys(STN).forEach(function (k) { var n = o.st[k]; if (n) w.appendChild(h('span', 'ip ic-' + k, null, [IA('st-' + k, k), h('span', '', null, [h('i', 'wd', STN[k] + ' '), document.createTextNode(STV(k, n))])])); }); return w; }
   function abil(e) { var d = D.ENEMIES[e.id], a = []; if (d.tax) a.push('Rage: from turn 2 every Skill you play deals 1 to you.'); if (d.curl) a.push('Curls up: ' + d.curl + ' Block the first time it is hurt.'); if (d.deathVuln) a.push('When it dies, its hero gets Vulnerable 1.'); if (d.fly) a.push('It flies: a hit takes 1 HP at most.'); if (d.soft) a.push('Soft: every hit on it deals 1 more.'); if (d.faint) a.push(e.faint ? 'Half gone: it loses no HP this round.' : 'Every second round it cannot lose HP.'); if (d.wall && !e.wd) a.push('Its shell holds at ' + (G().asc >= 11 ? 60 : 50) * G().hs.length + ' HP until it beats louder. It cannot be Weak.'); if (d.limit) a.push('This round each hero may play ' + d.limit[Math.max(0, e.i) % 3] + ' cards.'); if (d.heal0 && !e.h0) a.push('At 0 HP it rises once more' + (d.heal0.late ? ' next round.' : '.')); if (d.split) a.push('When it dies it splits next round.'); if (d.thorn) a.push('Spikes: an Attack on it costs you ' + Math.min(5, d.thorn + (e.th || 0)) + '.'); if (d.regrow) a.push('Grows back next round while another one lives.'); if (d.rage) a.push('Every hit makes it stronger.'); if (d.powers && !e.mode) a.push('Hits 1 harder per Power you have in play.'); if (d.shift) a.push('HP it loses turns into Block for its hero.'); if (d.dazeHurt) a.push('An attack that hurts puts a Dazed on your draw pile.'); if (d.beat) a.push('End of turn: every hero takes ' + (e.beat || 1) + '.'); if (d.conf) a.push('The first card of its hero each turn costs ' + d.conf[Math.floor(((G().b || {}).die || 1) - 1 >> 1)] + '.'); if (d.react) a.push('An Attack that hurts it rolls the die again for all foes.'); if (d.fury) a.push(e.mode ? 'Furious: it only attacks.' : 'Furious when its friend dies.'); if (d['void'] && e.mode) a.push('Draw a Slimed: pay 1 energy to Exhaust it.'); if (d.facing) a.push('Each round every hero faces one of the two.'); if (d.hide) a.push('Break its Block and it does not attack.'); return a; }
+  function plan(e) { var M = movesOf(e); return M.length > 1 ? [{ k: 'unk', s: 'x', cls: 'mv', say: 'Its moves, in order: ' + M.join(' \u2192 ') + '.' }] : M.length && /^NOW die/.test(M[0]) ? [{ k: 'unk', s: 'x', cls: 'mv', say: 'By the ' + M[0].slice(4) + '.' }] : []; }
   // tap a piece to read it: name, HP, next move, tokens
-  function tellFoe(i) { var e = G().b.en[i]; UI.explain([{ k: 'vuln', s: 'enemy-' + e.id, say: e.hp + ' of ' + e.mhp + ' HP' + (e.blk ? ', ' + e.blk + ' Block' : '') + '.' }].concat(intentParts(e).map(function (p) { return { k: p.k, s: p.s, say: 'Next: ' + p.say }; }), abil(e).map(function (t) { return { k: 'unk', s: 'x', say: t }; }), stParts(e)), D.ENEMIES[e.id].name); }
-  function tellHero(i) { var x = G().hs[i]; UI.explain([{ k: 'blk', s: 'hero-' + x.k, say: x.hp + ' of ' + x.mhp + ' HP. ' + (x.blk ? x.blk + ' Block stops the next ' + x.blk + ' damage.' : 'No Block.') }].concat(stParts(x), Object.keys(x.pw).filter(function (k) { return PN[k]; }).map(function (k) { return { k: 'str', s: 'x', say: PN[k] + ': ' + E.power(k, x.pw[k]).join(' ') }; })), D.H[x.k].name); }
-  // W485 stage layout (phone): heroes left, foes right on one floor, fanned hand, orb / piles / End turn in the corners. ?stage=0 = the old layout
-  function STAGE() { return !/[?&]stage=0/.test(Q) && window.innerWidth < 1024; }
-  UI.STAGE = STAGE;
-  function LSC() { return window.innerWidth > window.innerHeight && window.innerHeight < 520; }
-  var lsWas = null; window.addEventListener('resize', function () { var n = LSC(); if (n !== lsWas) { lsWas = n; try { var g = G(); if (g && g.scr === 'battle' && UI.mode === 'game' && !UI.busy && !UI.dragging) render(); } catch (e) { } } });   // R24: rotation flips the stage between portrait and the short-landscape layout
+  function tellFoe(i) { var e = G().b.en[i]; UI.explain([{ k: 'vuln', s: 'enemy-' + e.id, say: e.hp + ' of ' + e.mhp + ' HP' + (e.blk ? ', ' + e.blk + ' Block' : '') + '.' }].concat(intentParts(e).map(function (p) { return { k: p.k, s: p.s, say: 'Next: ' + p.say }; }), plan(e), abil(e).map(function (t) { return { k: 'unk', s: 'x', say: t }; }), stParts(e)), D.ENEMIES[e.id].name, document.querySelector('[data-w="e' + i + '"] .tvfig')); }
+  function tellHero(i) { var x = G().hs[i]; UI.explain([{ k: 'blk', s: 'hero-' + x.k, say: x.hp + ' of ' + x.mhp + ' HP. ' + (x.blk ? x.blk + ' Block stops the next ' + x.blk + ' damage.' : 'No Block.') }].concat(stParts(x), Object.keys(x.pw).filter(function (k) { return PN[k]; }).map(function (k) { return { k: 'str', s: 'x', say: PN[k] + ': ' + E.power(k, x.pw[k]).join(' ') }; })), D.H[x.k].name, document.querySelector('[data-w="h' + i + '"] .tvfig')); }
   function useMove(id) { var g = G(); if (!g || g.scr !== 'battle' || g.b.ph !== 'p' || UI.busy || g.b.pk || g.b.dw) return null; return E.validMoves().filter(function (m) { return m.t === 'use' && m.r === id; })[0] || null; }
   function tellRelic(id) {
-    var R = D.RELICS[id], um = useMove(id), g = G(), ow = g.hs.filter(function (x) { return x.rel.indexOf(id) >= 0; })[0]; UI.explain([{ k: 'str', s: 'relic-' + id, say: R.t + (g.hs.length > 1 && ow ? ' (' + D.H[ow.k].name.split(' ')[0] + ')' : '') }], R.name);
-    if (um) { var b = on(h('button', 'btn', 'Use it now'), function () { document.querySelectorAll('.itip, .itip-scrim').forEach(function (n) { n.remove(); }); E.performMove(um); render(); }); b.id = 'relic-use'; document.querySelector('.itip').appendChild(b); }
-  }
-  function relicBar(g) {
-    var r = h('div', 'w485top');
-    var rl = h('div', 'w485rel'); (g.relics || []).slice().sort(function (x, y) { return (useMove(y) ? 1 : 0) - (useMove(x) ? 1 : 0); }).forEach(function (id) { var R = D.RELICS[id]; if (!R) return; var b = h('button', 'w485r', null, [A('relic-' + id, '✦', { ph: '#8a6a2a' })]); b.type = 'button'; b.setAttribute('aria-label', R.name + ': ' + R.t); if (useMove(id)) b.classList.add('can'); on(b, function () { tellRelic(id); }); rl.appendChild(b); });
-    if (!(g.relics || []).length) rl.appendChild(h('span', 'w485none', 'No relics yet'));
-    r.appendChild(rl);
-    r.appendChild(h('span', 'w485fl', (g.acts > 1 ? 'Act ' + g.act + ' · ' : '') + 'Floor ' + Math.max(1, g.floor || 0) + '/' + ((g.F || 9) + 1)));
-    if (g.scr === 'battle') r.appendChild(potRow());
-    return r;
-  }
-  // health as on the table: a hero has a red cube on the printed track of his mat, a foe has cubes on its card (big = 10, small = 1)
-  function hpBox(x, hero) {
-    var n = Math.max(0, x.hp), box = h('div', 'bar ' + (hero ? 'trk' : 'cbs'), null, [h('b', '', n + ' HP')]), i, r = h('span', 'cr'); box.setAttribute('aria-label', n + ' of ' + x.mhp + ' HP'); box.appendChild(r);
-    if (hero) for (i = 0; i <= x.mhp; i++) r.appendChild(h('i', i === n ? 'at' : '', i === n ? '' : String(i), i === n ? [h('u', 'cu')] : null));
-    else { for (i = 0; i < Math.floor(n / 10); i++) r.appendChild(h('u', 'cu ten', '10')); for (i = 0; i < n % 10; i++) r.appendChild(h('u', 'cu')); }
-    if (hero && x.mhp > 12) box.classList.add('two'); if (hero && STAGE() && G().hs.length > 1) box.classList.add('mini'); return box;
-  }
-  // stage hero: the figure on the floor, HP bar under it, block as a shield badge, statuses and powers under the bar
-  function heroFig(g, b, hh, i, PV) {
-    var H = D.H[hh.k], p = h('div', 'hfig' + (b.cur === i && b.ph === 'p' ? ' act' : '') + (b.ph === 'e' && UI.target === i ? ' aimed' : '') + (hh.dead ? ' dead' : '')); p.setAttribute('data-w', 'h' + i);
-    on(p, function () { if (UI.busy) return; if (b.ph === 'p' && b.cur !== i && !b.pk && !b.dw && E.performMove({ t: 'swap', h: i })) { UI.sel = -1; render(); return; } tellHero(i); }); var fg = h('div', 'w485fig'); fg.appendChild(A('hero-' + hh.k, H.name.split(' ')[0], { ph: TONE[hh.k] })); p.appendChild(fg);
-    if (hh.stance !== 'n') p.appendChild(h('div', 'w485stance s-' + hh.stance, hh.stance === 'w' ? 'Wrath' : 'Calm'));
-    if (hh.k === 'a' && hh.orbs.length) { var ob = h('div', 'orbs'); hh.orbs.forEach(function (o) { var ox = h('div', 'orb ' + o.k, o.k === 'D' ? String(E.dark(hh)) : ''); ox.appendChild(A('orb-' + o.k, '', { noph: 1, cls: 'orbart' })); ob.appendChild(ox); }); p.appendChild(ob); }
-    var bar = hpBox(hh, 1);
-    p.appendChild(h('div', 'nm', H.name.split(' ')[0])); p.appendChild(bar); p.appendChild(stChips(hh, 1));
-    var pw = Object.keys(hh.pw); if (pw.length) p.appendChild(h('div', 'stc', null, pw.filter(function (k) { return PN[k]; }).map(powChip)));
-    var inc = incoming(g, i); if (inc > 0 && !hh.dead) { var net = Math.max(0, inc - hh.blk); p.appendChild(h('div', 'w4inc' + (net > 0 ? ' cut' : ''), net > 0 ? 'Incoming ' + net : 'All blocked')); }
-    if (PV && (PV.blk[i] > 0 || PV.heal[i] > 0)) p.appendChild(h('div', 'w4hb', PV.blk[i] > 0 ? '+' + PV.blk[i] + ' block' : '+' + PV.heal[i] + ' HP'));
-    return p;
-  }
-  function laneHero(g, b, hh, i, PV) {
-    var nm = D.H[hh.k].name.split(' ')[0], me = b.cur === i && b.ph === 'p', p = h('div', 'lh' + (me ? ' act' : '') + (b.ph === 'e' && UI.target === i ? ' aimed' : '') + (hh.dead ? ' dead' : '')); p.setAttribute('data-w', 'h' + i); p.setAttribute('role', 'button'); p.setAttribute('aria-label', nm + ', ' + hh.hp + ' HP, ' + hh.blk + ' Block');
-    on(p, function () { if (UI.busy) return; if (b.ph === 'p' && !me && !b.pk && !b.dw && E.performMove({ t: 'swap', h: i })) { UI.sel = -1; render(); return; } tellHero(i); }); p.appendChild(A('hero-' + hh.k, '', { ph: TONE[hh.k], noph: 1, cls: 'lhp' }));
-    var r = h('div', 'lhi', null, [h('b', 'lhn', nm + (hh.done && b.ph === 'p' ? ' ✓' : ''))]), l = h('div', 'lhl', null, [h('span', 'lv hp', null, [h('u', 'cu'), h('b', '', String(hh.hp))]), h('span', 'lv bk', null, [h('u', 'cu bl'), h('b', '', String(hh.blk))])]); r.appendChild(l); var inc = incoming(g, i), net = Math.max(0, inc - hh.blk); if (inc && !hh.dead) r.appendChild(h('span', 'linc' + (net ? ' cut' : ''), net ? 'takes ' + net : 'all blocked'));
-    var c = h('div', 'lhs'); if (hh.stance !== 'n') c.appendChild(h('span', 'pwc s-' + hh.stance, hh.stance === 'w' ? 'Wrath' : 'Calm')); hh.orbs.forEach(function (o) { c.appendChild(h('span', 'orb ' + o.k)); }); Object.keys(STN).forEach(function (k) { if (hh.st[k]) c.appendChild(h('span', 'ip ic-' + k, null, [IA('st-' + k, k), h('span', '', String(hh.st[k]))])); }); if (PV && PV.blk[i] > 0) c.appendChild(h('span', 'pwc good', '+' + PV.blk[i])); if (c.children.length) r.appendChild(c); p.appendChild(r); return p;
+    var R = D.RELICS[id], um = useMove(id), g = G(), ow = g.hs.filter(function (x) { return x.rel.indexOf(id) >= 0; })[0]; UI.explain([{ k: 'str', s: 'relic-' + id, say: R.t + (g.hs.length > 1 && ow ? ' (' + D.H[ow.k].name.split(' ')[0] + ')' : '') }], R.name, document.querySelector('.tvr[data-r="' + id + '"]'));
+    if (um) { var b = on(h('button', 'btn', 'Use it now'), function () { document.querySelectorAll('.itip, .itip-scrim').forEach(function (n) { n.remove(); }); E.performMove(um); render(); }); b.id = 'relic-use'; document.querySelector('.itip').appendChild(b); besides(document.querySelector('.itip'), document.querySelector('.tvr[data-r="' + id + '"]')); }
   }
   // a played card leaves its place empty: the others lie still until the turn is over or cards are drawn
   function places(hd, k) { var S = UI.places; if (!S || S.k !== k || !hd.length || hd.some(function (c) { return S.L.indexOf(c) < 0; })) S = UI.places = { k: k, L: hd.slice() }; return S.L; }
   function needTarget() { if (UI.sel === 's') return true; var g = G(), h0 = g.hs[g.b.cur], c = h0.hand[UI.sel]; return c && E.eff(c).tgt; }
-  function battle() {
-    var g = G(), b = g.b, cur = g.hs[b.pk ? b.pk.h : b.cur >= 0 ? b.cur : 0];
-    hud();
-    var st = h('div'); st.id = 'stage'; st.setAttribute('data-board', '1'); st.appendChild(A(b.kind === 'b' ? 'bg-boss-' + g.boss : b.kind === 'e' ? 'bg-elite' : 'bg-battle-' + (1 + ((g.floor - 1) % 3)), '', { cls: 'bg', kind: 'bg' }));
-    var SG = STAGE(); st.classList.add(SG ? 'tbl' : 'wide'); if (SG && LSC()) st.classList.add('low'); if (SG) st.appendChild(relicBar(g)); var nwp = h('div', 'w7now'); nwp.setAttribute('role', 'status'); nwp.setAttribute('aria-live', 'polite'); st.appendChild(nwp); if (UI.sel >= 0 && b.ph === 'p' && !b.pk && !b.dw && g.hs[b.cur] && g.hs[b.cur].hand[UI.sel]) { var kwb = kwBox([g.hs[b.cur].hand[UI.sel]]); if (kwb) nwp.after(h('div', 'kwf', null, [kwb])); }   // one line: whose turn, what to do, what just happened (filled by dock() and note())
-    var en = h('div', 'enemies'), tgtMode = b.ph === 'p' && !b.dw && (b.pk ? b.pk.k === 'foe' : (UI.sel === 's' || UI.sel >= 0) && needTarget()), PV = previewSel(g, b);
-    var fk = g.act + ':' + g.floor + ':' + g.at; if (!UI.fs || UI.fs.key !== fk) UI.fs = { key: fk, kind: b.kind, hp0: g.hs.reduce(function (a, x) { return a + x.hp; }, 0), mhp: g.hs.reduce(function (a, x) { return a + x.mhp; }, 0), waste: 0, turns: 1, over: 0 }; UI.fs.turns = Math.max(UI.fs.turns, b.turn || 1);
-    var nShow = 0, many = b.en.length > 3;   // R24: a split boss leaves its corpse plus up to 3 slimes per hero; the stage shows only foes that matter
-    var LN = g.hs.length > 1, XS = [];
-    b.en.forEach(function (e, i) {
-      var d = D.ENEMIES[e.id];
-      if (e.dead && (e.splitDone || many)) return;
-      nShow++;
-      var x = h('div', 'en' + (e.dead ? ' dead' : '') + (tgtMode && !e.dead ? ' glow' : ''));
-      x.setAttribute('data-w', 'e' + i);
-      if (!e.dead) x.appendChild(intentBox(e));
-      x.appendChild(A('enemy-' + e.id, d.name, { ph: '#6a3a2a', cls: 'pic' })); if (e.spk) x.appendChild(h('div', 'spkchip', 'Spikes ' + e.spk));
-      if (b.ph === 'e' && UI.actor === i) x.classList.add('acting'); if (UI.rolling === 2 && e.intent && e.intent.die && !e.dead) x.classList.add('told');
-      x.appendChild(h('div', 'nm', d.name));
-      x.appendChild(hpBox(e));
-      x.appendChild(stChips(e));
-      if (!e.dead) on(x, function () { onEnemy(i); });   // tap the enemy to play the lifted attack on it (restored: lost in the W420 rewrite; tools/tap-enemy.js guards it)
-      var pv = PV && PV.en[i]; if (pv && !e.dead && (pv.dmg > 0 || pv.kill)) x.appendChild(h('div', 'w4pv' + (pv.kill ? ' kill' : ''), null, [h('b', '', (PV.rnd ? '~' : '') + '-' + (pv.kill ? pv.dmg : pv.hpLoss)), h('i', '', pv.kill ? 'kills' : pv.stripped ? pv.stripped + ' block off' : (whyMods(cur, cur.hand[UI.sel], e) || 'HP'))]));   // W420 value preview
-      if (LN) XS.push([e, x]); else en.appendChild(x);
-    });
-    { en.style.setProperty('--n', nShow); if (nShow > 3) en.classList.add('w24many'); if (nShow > 4) en.classList.add('w24six'); }
-    var mid = h('div', 'mid');
-    if (LN) {   // two to four heroes: one lane per row as on the table, the hero on the left, the foes of that row on the right, the boss across the top
-      var ls = h('div', 'lanes n' + g.hs.length), bs = XS.filter(function (q) { return D.ENEMIES[q[0].id].boss; }); if (bs.length) ls.appendChild(h('div', 'lane top', null, bs.map(function (q) { return q[1]; })));
-      g.hs.slice().sort(function (p, q) { return p.row - q.row; }).forEach(function (hh) { var mine = XS.filter(function (q) { return !D.ENEMIES[q[0].id].boss && q[0].row === hh.row; }); ls.appendChild(h('div', 'lane f' + mine.length, null, [laneHero(g, b, hh, g.hs.indexOf(hh), PV)].concat(mine.map(function (q) { return q[1]; }), mine.length ? [] : [h('span', 'clear', 'Row clear')]))); }); st.appendChild(ls);
-    } else if (SG) { var ar = h('div', 'arena' + (nShow > 3 ? ' w24many' : '')), hsd = h('div', 'hside'); hsd.style.setProperty('--n', g.hs.length); ar.appendChild(hsd); ar.appendChild(en); st.appendChild(ar); mid = hsd; } else st.appendChild(en);
-    g.hs.forEach(function (hh, i) {
-      if (LN) return; if (SG) { mid.appendChild(heroFig(g, b, hh, i, PV)); return; }
-      var H = D.H[hh.k], p = h('div', 'heropan' + (b.cur === i && b.ph === 'p' ? ' act' : '') + (hh.dead ? ' dead' : ''));
-      p.setAttribute('data-w', 'h' + i);
-      on(p, function () { if (UI.busy) return; if (b.ph === 'p' && b.cur !== i && !b.pk && !b.dw && E.performMove({ t: 'swap', h: i })) { UI.sel = -1; render(); return; } tellHero(i); }); if (b.ph === 'e' && UI.target === i) p.classList.add('aimed');
-      p.appendChild(A('hero-' + hh.k, H.name.split(' ')[0], { ph: TONE[hh.k] }));
-      var inf = h('div', 'inf'); var nmr = h('div', 'nm', H.name.split(' ')[0] + (hh.stance !== 'n' ? '  ' + (hh.stance === 'w' ? 'Wrath' : 'Calm') : '')); if (hh.stance !== 'n') nmr.appendChild(A('stance-' + hh.stance, '', { noph: 1, cls: 'stanceart' })); inf.appendChild(nmr);
-      inf.appendChild(hpBox(hh, 1));
-      inf.appendChild(stChips(hh, 1));
-      var inc = incoming(g, i); if (inc > 0 && !hh.dead) { var net = Math.max(0, inc - hh.blk); inf.appendChild(h('div', 'w4inc' + (net > 0 ? ' cut' : ''), net > 0 ? 'Incoming ' + net : 'Incoming ' + inc + ', blocked')); }
-      if (PV && (PV.blk[i] > 0 || PV.heal[i] > 0)) p.appendChild(h('div', 'w4hb', PV.blk[i] > 0 ? '+' + PV.blk[i] + ' block' : '+' + PV.heal[i] + ' HP'));   // W420
-      if (hh.k === 'a') { var ob = h('div', 'orbs'); hh.orbs.forEach(function (o) { var ox = h('div', 'orb ' + o.k, o.k === 'D' ? String(E.dark(hh)) : ''); ox.appendChild(A('orb-' + o.k, '', { noph: 1, cls: 'orbart' })); ob.appendChild(ox); }); inf.appendChild(ob); }
-      var pw = Object.keys(hh.pw); if (pw.length) inf.appendChild(h('div', 'stc', null, pw.filter(function (k) { return PN[k]; }).map(powChip)));
-      p.appendChild(inf); mid.appendChild(p);
-    });
-    var emax = Math.max(cur.en, E.maxEn(cur));
-    var en0 = h('div', 'energy', null, [A('icon-energy', '', { noph: 1 }), h('span', '', String(b.ph === 'p' ? cur.en : 0) + '/' + emax), h('em', 'enl', 'Energy')]); en0.setAttribute('aria-label', 'Energy ' + (b.ph === 'p' ? cur.en : 0) + ' of ' + emax);
-    if (!SG && !LN) st.appendChild(mid);
-    // the tray: energy coin, draw pile, discard pile, enemy die, End turn; the same pieces on every size
-    var ctl = h('div', 'ctl'), tray = h('div', 'tray'), anyOk0 = (b.ph === 'p' ? cur.hand : []).some(function (c) { return E.canPlay(cur, c) && (E.cost(cur, c) <= cur.en || E.eff(c).cost === 'X'); });
-    on(en0, function () { UI.explain([{ k: 'burn', s: 'icon-energy', say: 'You get ' + emax + ' energy each turn. The gold coin on a card is its cost.' }], 'Energy'); }); tray.appendChild(en0);
-    var pile = function (id, cls, n, lab, ov, txt) { var pb = on(h('button', 'w485pile ' + cls, null, [h('i', 'w485pc', null, [A('card-back', '', { noph: 1, kind: 'card' })]), h('b', '', String(n)), h('em', 'enl', txt)]), function () { if (Date.now() < (UI.dealT || 0) || b.ph !== 'p' || UI.busy) return; UI.ov = ov; render(); }); pb.id = id; pb.type = 'button'; pb.setAttribute('aria-label', lab + ': ' + n + ' cards'); return pb; };
-    tray.appendChild(pile('drawpile', 'draw', cur.draw.length, 'Draw pile', 'draw', 'Draw')); tray.appendChild(pile('discpile', 'disc', cur.disc.length, 'Discard pile', 'disc', 'Discard'));
-    if (b.die) { var db = on(h('button', 'foedie', null, [dieEl(b.die), h('em', 'enl', 'Die')]), function () { UI.explain([{ k: 'unk', s: 'x', say: 'One die for everybody, rolled once each round. It shows ' + b.die + '. It picks the moves of some foes and wakes die relics.' }], 'The die'); }); db.id = 'foedie'; db.type = 'button'; db.setAttribute('aria-label', 'The die: ' + b.die); tray.appendChild(db); }
-    if (b.ph === 'p' && cur.mir > 0) { var mb = on(h('button', 'mirtok', null, [h('b', '', String(cur.mir)), h('em', 'enl', 'Miracle')]), function () { if (UI.busy) return; E.performMove({ t: 'mir' }); render(); }); mb.id = 'mir'; mb.type = 'button'; mb.setAttribute('aria-label', 'Spend 1 of ' + cur.mir + ' Miracle: +1 energy'); tray.appendChild(mb); }
-    if (b.ph === 'p' && cur.shiv > 0) { var sb9 = on(h('button', 'mirtok shivtok' + (UI.sel === 's' ? ' sel' : ''), null, [h('b', '', String(cur.shiv)), h('em', 'enl', 'Shiv')]), function () { if (UI.busy || b.pk) return; var al = b.en.filter(function (e) { return !e.dead; }); if (al.length === 1) return throwShiv(b.en.indexOf(al[0])); UI.sel = UI.sel === 's' ? -1 : 's'; render(); }); sb9.id = 'shiv'; sb9.type = 'button'; sb9.setAttribute('aria-label', cur.shiv + ' Shivs: throw one'); tray.appendChild(sb9); }
-    if (b.ph === 'p' && cur.cub > 0) { var cb9 = on(h('button', 'mirtok', null, [h('b', '', String(cur.cub)), h('em', 'enl', 'Spring')]), function () { if (UI.busy || b.pk) return; E.performMove({ t: 'cube' }); render(); }); cb9.id = 'cube'; cb9.type = 'button'; cb9.setAttribute('aria-label', 'Spend a cube: 1 energy'); tray.appendChild(cb9); }
-    if (b.ph === 'p' && !UI.rolling) { var ebs = on(h('button', 'btn w485end' + (anyOk0 ? '' : ' pulse'), 'End turn'), endTurn); if (b.pk || b.dw) ebs.disabled = true; ebs.id = 'end'; ebs.type = 'button'; try { if (window.GXT && GXT.active() && !UI.tutFree() && !(GXT.current() || {}).endOk) ebs.disabled = true; } catch (e) { } tray.appendChild(ebs); }
-    else tray.appendChild(h('div', 'w485end w485wait', UI.rolling ? 'Wait' : 'Enemy turn'));
-    if (tray.children.length > 5) tray.classList.add('full'); ctl.appendChild(tray); if (SG) { ctl = tray; }
-    st.appendChild(ctl);
-    var hand = h('div', 'hand'), hc = b.ph === 'p' && !UI.rolling ? places(cur.hand, g.floor + ':' + b.turn + ':' + b.cur) : []; var nn = hc.length;
-    if (SG) { var low = LSC(), two = nn > 5 && !low, vwt = low ? document.documentElement.clientWidth - 312 : Math.min(720, document.documentElement.clientWidth), prt = two ? Math.ceil(nn / 2) : Math.max(low ? 5 : 3, nn); hand.classList.add('row'); if (two) hand.classList.add('two'); hand.style.setProperty('--cw', Math.max(64, Math.min(two ? 150 : 118, Math.floor((vwt - 10) / prt) - 5)) + 'px'); }
-    else if (nn > 5 && window.innerWidth >= 1024 && Math.floor((app.clientWidth - 16) / nn) - 6 >= 110) { hand.classList.add('w770fit'); hand.style.setProperty('--cw', 'min(var(--hw),' + (Math.floor((app.clientWidth - 16) / nn) - 6) + 'px)'); }   // W770 PC: 6-8 cards side by side, rule text kept
-    else if (nn > 5) { hand.classList.add('dense'); hand.style.setProperty('--cw', 'min(var(--hw),' + Math.floor((document.documentElement.clientWidth - 12) / (1 + .82 * (nn - 1))) + 'px)'); }
-    hc.forEach(function (c) {
-      var i = cur.hand.indexOf(c); if (i < 0) return hand.appendChild(h('span', 'card gap'));
-      var ok = E.canPlay(cur, c) && (E.cost(cur, c) <= cur.en || E.eff(c).cost === 'X'), co = { h: cur, str: E.eff(c).type === 'A' ? (cur.st.str || 0) : 0 }, el = cardEl(c, co); el.classList.add(ok ? 'ok' : 'no'); if (UI.sel === i) el.classList.add('sel');
-      el.setAttribute('data-c', i); holdPeek(el, c, co); if (ok) dragPlay(el, i); on(el, function () { if (UI.peeked && Date.now() - UI.peeked < 700) return; onCard(i); }); hand.appendChild(el);
-    });
-    if (!nn) { if (SG) hand.style.setProperty('--cw', Math.floor((vwt - 10) / 5) - 7 + 'px'); for (var sl5 = 0; sl5 < 5; sl5++) hand.appendChild(h('span', 'slot')); }
-    if (UI.sel >= 0) hand.classList.add('hassel');
-    st.appendChild(hand);
-    if (b.ph === 'p' && !UI.rolling) { var po = b.dw ? dieWin(g) : b.pk ? pickWin(g) : null; if (po) st.appendChild(po); }
-    app.appendChild(st);
-    var dk = b.turn + ':' + b.cur; if (b.ph === 'p' && !UI.rolling && UI.drawKey !== dk && !b.pk && !b.dw) { UI.drawKey = dk; dealIn(hand); }   // W420 draw animation
-    if (PV && sl0()) { var bt = [], rr0 = sl0().getBoundingClientRect(), vw0 = document.documentElement.clientWidth; g.hs.forEach(function (x, k) { if (PV.blk[k] > 0) bt.push('+' + PV.blk[k] + ' block' + (g.hs.length > 1 ? ' ' + D.H[x.k].name.split(' ')[0] : '')); if (PV.heal[k] > 0) bt.push('+' + PV.heal[k] + ' HP'); });
-      if (bt.length) { var fb = h('div', 'w4hbf', bt.join(', ')); st.appendChild(fb); var fw = fb.offsetWidth, rx = rr0.right + 8; if (rx + fw > vw0 - 8) rx = Math.max(8, rr0.left - 8 - fw); fb.style.left = rx + 'px'; fb.style.top = Math.max(8, rr0.top + 10) + 'px'; } }   // W420 block preview beside the lifted card
-    function sl0() { return hand.querySelector('.card.sel'); }
-    var sl = hand.querySelector('.card.sel'); if (sl) { var vw = document.documentElement.clientWidth; { var cx9 = sl.offsetLeft + hand.getBoundingClientRect().left + sl.offsetWidth / 2, hw9 = sl.offsetWidth * .56 + 6; sl.style.setProperty('--sx', Math.round(Math.max(hw9 - cx9, Math.min(0, vw - hw9 - cx9))) + 'px'); } }   // the lifted edge card stays on screen
-  }
   // ---------- choices in the middle of a card: on the table where possible (foes, heroes), otherwise the cards are laid out
   var PKS = { disc: 'Discard', exh: 'Exhaust', top: 'Put on your draw pile', keep: 'Keep for next turn', free1: 'Make it cost 0', recycle: 'Exhaust a card for its energy' };
   function pickSay(g) {
@@ -577,7 +418,7 @@
   function chDo(i) { E.performMove({ t: 'ch', i: i }); UI.sel = -1; if (G().scr !== 'battle') return finishLook(); if (G().b.ph === 'e') return enemyPhase(); render(); }
   function pickWin(g) {
     var b = g.b, p = b.pk, ov = h('div', 'ov pkw pk-' + p.k), x = E.src(), done = E.validMoves().some(function (m) { return m.t === 'ch' && m.i === -1; }), row; ov.setAttribute('role', 'dialog'); ov.appendChild(h('h2', '', p.k === 'scry' ? 'Scry: tap the cards to discard' : pickSay(g)));
-    if (p.k === 'foe') { document.body.classList.add('ec-pickfoe'); return done ? h('div', 'pkbar', null, [on(h('button', 'btn alt', 'No more'), function () { chDo(-1); })]) : null; }
+    if (p.k === 'foe') { return done ? h('div', 'pkbar', null, [on(h('button', 'btn alt', 'No more'), function () { chDo(-1); })]) : null; }
     if (p.k === 'scry') { var sh = g.hs[p.h], top = sh.draw.slice(-p.n).reverse(), sg = h('div', 'grid'); UI.scryOut = UI.scryOut || {}; top.forEach(function (c, k) { var ce = cardEl(c); if (UI.scryOut[k]) ce.classList.add('no'); on(ce, function () { UI.scryOut[k] = !UI.scryOut[k]; render(); }); sg.appendChild(ce); }); ov.appendChild(sg); var sd = on(h('button', 'btn', 'Done'), function () { var keep = []; top.forEach(function (c, k) { if (!UI.scryOut[k]) keep.push(k); }); UI.scryOut = {}; E.performMove({ t: 'scry', keep: keep }); if (G().scr !== 'battle') return finishLook(); render(); }); sd.id = 'scry-done'; ov.appendChild(sd); return ov; }
     row = h('div', p.k === 'hero' || p.k === 'orb' || p.k === 'opt' ? 'pkrow' : 'grid'); x.forEach(function (c, i) { if (!E.okPick(i)) return; var el; if (p.k === 'hero') el = h('button', 'btn pkh', null, [A('hero-' + c.k, '', { noph: 1 }), h('b', '', D.H[c.k].name.split(' ')[0]), h('span', '', c.hp + ' HP, ' + c.blk + ' Block')]); else if (p.k === 'orb') el = h('button', 'btn pko', null, [h('span', 'orb ' + c.k), h('b', '', ({ L: 'Lightning: 2 damage', F: 'Frost: 1 Block', D: 'Dark: ' + E.dark(g.hs[p.h]) + ' damage' })[c.k])]); else if (p.k === 'opt') { var rf = c[0][0] === 'relfx' ? c[0][1] : null; el = h('button', 'btn', null, [rf ? A('relic-' + rf, '', { noph: 1, cls: 'pkr' }) : null, h('b', '', (rf ? D.RELICS[rf].name + ': ' : '') + E.ops(c.filter(function (o) { return o[0] !== 'relfx'; })))]); } else el = cardEl(c); el.setAttribute('data-ch', i); on(el, function () { chDo(i); }); row.appendChild(el); });
     ov.appendChild(row); if (done) { var dn = on(h('button', 'btn alt', p.n ? 'Done' : p.min ? 'Nothing to choose' : 'No, thanks'), function () { chDo(-1); }); dn.id = 'pk-done'; ov.appendChild(dn); } return ov;
@@ -592,10 +433,13 @@
   }
   function throwShiv(i) { if (UI.busy) return; UI.lastCard = 'Shiv'; E.performMove({ t: 'shiv', e: i }); if (!G().hs[Math.max(0, (G().b || {}).cur || 0)].shiv) UI.sel = -1; if (G().scr !== 'battle') return finishLook(); render(); }
   // choices outside fights: which card to upgrade, remove or change, which of the cards on the table to take
-  function tdSay(g) { var t = g.td[0], w = g.hs.length > 1 ? D.H[g.hs[t.h].k].name.split(' ')[0] + ': ' : '', m = g.td.filter(function (x) { return x.k === t.k && x.h === t.h; }).length; return w + ({ card: 'take a card, or none.', rare: 'take a rare card, or none.', cless: 'take a colourless card, or none.', upg: 'upgrade a card' + (t.flt ? (t.flt === 'A' ? ' (Attack)' : ' (Skill)') : '') + '.', rem: 'remove a card.', xform: 'transform a card: the top reward card comes.', give: 'choose the card you give away.' })[t.k] + (m > 1 ? ' ' + m + ' to go.' : ''); }
+  // the aim, said before the first choice: who stands at the top of this act
+  function aimSlip(g, t) { var m = D.ENEMIES[g.boss]; return h('div', 'chip aim', (t || '') + 'Your aim: climb ' + g.F + ' rooms and beat ' + m.name + ' at the top.'); }
+  function tdSay(g) { var t = g.td[0], w = g.hs.length > 1 ? D.H[g.hs[t.h].k].name.split(' ')[0] + ': ' : '', m = g.td.filter(function (x) { return x.k === t.k && x.h === t.h; }).length; return w + ({ card: 'take a card, or none.', rare: 'take a rare card, or none.', cless: 'take a colourless card, or none.', upg: 'upgrade a card' + (t.flt ? (t.flt === 'A' ? ' (Attack)' : ' (Skill)') : '') + '.', rem: 'remove a card.', xform: 'transform a card: the top reward card comes.', give: 'choose the card you give away.', deck: (t.rare ? 'whose rare card?' : 'which reward deck?') + ' Pick ' + (3 - (t.picks || []).length) + '.' })[t.k] + (m > 1 ? ' ' + m + ' to go.' : ''); }
   function tdWin(g) {
     var t = g.td[0], hh = g.hs[t.h], ov, go = function (i) { E.performMove({ t: 'td', i: i }); UI.pickSel = -1; render(); };
-    if (!t.ids) { ov = deckPicker(tdSay(g), t.h, function (c) { return E.tdOk(c); }, go, t.k === 'upg'); var x = ov.querySelector('.x'); if (x) x.remove(); } else { ov = h('div', 'ov'); ov.appendChild(h('h2', '', tdSay(g))); var pk = h('div', 'picks'); t.ids.forEach(function (id, i) { var c = cardEl({ id: id, u: t.up ? 1 : 0 }); c.setAttribute('data-td', i); on(c, function () { go(i); }); pk.appendChild(c); }); ov.appendChild(pk); }
+    if (t.k === 'deck' && !t.ids) { ov = h('div', 'ov'); ov.appendChild(h('h2', '', tdSay(g))); var dp = h('div', 'pkrow'); E.validMoves().forEach(function (m) { if (m.t !== 'td' || m.i < 0) return; var k = E.DECKS[m.i], b = on(h('button', 'btn', k === 'n' ? 'Colourless' : D.H[k].role), function () { go(m.i); }); b.setAttribute('data-td', m.i); dp.appendChild(b); }); ov.appendChild(dp); }
+    else if (!t.ids) { ov = deckPicker(tdSay(g), t.h, function (c) { return E.tdOk(c); }, go, t.k === 'upg'); var x = ov.querySelector('.x'); if (x) x.remove(); } else { ov = h('div', 'ov'); ov.appendChild(h('h2', '', tdSay(g))); if (g.scr === 'event' && g.evn.start) ov.appendChild(aimSlip(g, 'A gift to begin. ')); var pk = h('div', 'picks'); t.ids.forEach(function (id, i) { var c = cardEl({ id: id, u: t.up ? 1 : 0 }); c.setAttribute('data-td', i); on(c, function () { go(i); }); pk.appendChild(c); }); ov.appendChild(pk); }
     ov.classList.add('tdw'); var sk = on(h('button', 'btn alt', t.ids ? 'Take none' : 'Leave my deck as it is'), function () { go(-1); }); sk.id = 'td-skip'; ov.appendChild(sk); return ov;
   }
   // W420: value preview of the selected card (dry run in the engine on a copy), incoming damage per hero, why-text, draw animation
@@ -648,12 +492,9 @@
     done = done || function () { };
     try { if ((window.GXT && GXT.active()) || (/[?&]scn=/.test(location.search) && !/[?&]scn=bossintro(&|$)/.test(location.search))) return done(); } catch (e) { }
     var d = D.ENEMIES[bossId]; if (!d) return done();
-    var g = G(), vids = window.MEDIA_VIDEO || [], ov = h('div', 'w4boss'), fin = false, tmr = 0; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', d.name + ' intro');
+    var g = G(), ov = h('div', 'w4boss'), fin = false, tmr = 0; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', d.name + ' intro');
     function end() { if (fin) return; fin = true; clearTimeout(tmr); if (moOk()) { ov.classList.add('out'); setTimeout(function () { ov.remove(); }, 250); } else ov.remove(); done(); }
-    if (vids.indexOf('boss-' + bossId) >= 0) {
-      var v = document.createElement('video'); v.muted = true; v.setAttribute('muted', ''); v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true; v.setAttribute('autoplay', ''); v.className = 'w4bv'; v.src = 'media/boss-' + bossId + '.mp4';
-      v.addEventListener('ended', end); ov.appendChild(v); try { var pp = v.play(); if (pp && pp.catch) pp.catch(function () { }); } catch (e) { }
-    } else ov.appendChild(A('enemy-' + bossId, '', { ph: '#3a160c', cls: 'w4bimg' + (moOk() ? ' zoom' : ''), kind: 'bg' }));
+    ov.appendChild(A('enemy-' + bossId, '', { ph: '#3a160c', cls: 'w4bimg' + (moOk() ? ' zoom' : ''), kind: 'bg' }));
     ov.appendChild(h('div', 'w4bt', null, [h('h1', '', d.name), h('p', '', 'Act ' + ((g && g.act) || 1) + ' guardian')]));
     var sk = on(h('button', 'btn primary', 'Skip'), end); sk.id = 'boss-skip'; ov.appendChild(sk);
     document.body.appendChild(ov); SFX('boss'); tmr = setTimeout(end, 6000);
@@ -713,7 +554,7 @@
     else row.appendChild(h('span', 'potnote', P.auto ? 'It works by itself.' : id === 'fortune-die' ? 'It is offered right after the roll.' : 'Drink it during a fight.'));
     row.appendChild(on(h('button', 'btn alt potdisc', 'Discard'), function () { UI.potSel = -1; E.performMove({ t: 'toss', p: i }); render(); }));
     row.appendChild(on(h('button', 'btn alt potclose', 'Close'), function () { UI.potSel = -1; render(); }));
-    d.appendChild(row); document.body.appendChild(d);
+    d.appendChild(row); document.body.appendChild(d); besides(d, document.querySelector('.pot.sel'));
   }
   UI.potPop = potPop;
   function usePot(i, k) {
@@ -781,17 +622,17 @@
     var rk = g.act + ':' + g.floor + ':' + g.at, wasB = g.map[g.at] && g.map[g.at].t === 'b';
     if (!r.treasure && UI.fanKey !== rk) { UI.fanKey = rk; fanfare(wasB); }
     if (!r.treasure && UI.fs && UI.fs.key === rk) s.appendChild(rateLine(g, UI.fs));   // W420 fight rating
-    s.appendChild(h('div', 'chip', '+' + r.gold + ' gold')); if (r.relics && Object.keys(r.cards).length) s.classList.add('tight');
+    if (r.gold) s.appendChild(h('div', 'chip', '+' + r.gold + ' gold')); if (r.relics && Object.keys(r.cards).length) s.classList.add('tight');
     // R7: a taken potion / relic stays as a greyed "Taken" tile, so nothing below jumps under the next tap
-    r.pots.forEach(function (pt, i) { var tk = r.took['p' + i], full = !tk && g.pots.length >= g.pslots, pb = on(h('button', 'item' + (tk ? ' taken' : ''), null, [A('pot-' + pt, D.POTIONS[pt].name, { ph: '#5a8a5a' }), h('b', '', (tk ? '\u2713 ' : '') + D.POTIONS[pt].name), h('span', '', tk ? 'Taken: on your belt' : full ? 'Belt full: use or discard one first.' : D.POTIONS[pt].t)]), function () { if (tk) return; if (!E.performMove({ t: 'takepot', i: i })) toast('Your belt is full'); render(); }); if (tk) pb.disabled = true; pb.style.width = '140px'; s.appendChild(pb); });
-    if (r.relics) { var rl = h('div', 'picks'); r.relics.forEach(function (id, i) { if (!id) return; var tk = !!r.took['r' + i], gone = !tk && !!r.took.relic; var b = on(h('button', 'item' + (tk || gone ? ' taken' : ''), null, [A('relic-' + id, D.RELICS[id].name, { ph: '#8a6a2a' }), h('b', '', (tk ? '\u2713 ' : '') + D.RELICS[id].name), h('span', '', (g.hs.length > 1 && !r.boss && !g.cyr ? D.H[g.hs[i % g.hs.length].k].name.split(' ')[0] + ': ' : '') + (tk ? 'taken' : gone ? 'not taken' : D.RELICS[id].t))]), function () { if (tk || gone) return; E.performMove({ t: 'relic', i: i }); render(); }); if (tk || gone) b.disabled = true; b.style.width = '130px'; rl.appendChild(b); }); s.appendChild(rl); }
+    r.pots.forEach(function (pt, i) { var tk = r.took['p' + i], full = !tk && g.pots.length >= g.pslots, pb = on(h('button', 'item' + (tk ? ' taken' : ''), null, [A('pot-' + pt, D.POTIONS[pt].name, { ph: '#5a8a5a' }), h('b', '', (tk ? '\u2713 ' : '') + D.POTIONS[pt].name), h('span', '', tk ? 'Taken: on your belt' : full ? 'Belt full: use or discard one first.' : D.POTIONS[pt].t)]), function () { if (tk) return; if (!E.performMove({ t: 'takepot', i: i })) toast('Your belt is full'); render(); }); if (tk) pb.disabled = true; s.appendChild(pb); });
+    if (r.relics) { var rl = h('div', 'picks'); r.relics.forEach(function (id, i) { if (!id) return; var tk = !!r.took['r' + i], gone = !tk && !!r.took.relic; var b = on(h('button', 'item' + (tk || gone ? ' taken' : ''), null, [A('relic-' + id, D.RELICS[id].name, { ph: '#8a6a2a' }), h('b', '', (tk ? '\u2713 ' : '') + D.RELICS[id].name), h('span', '', (g.hs.length > 1 && !r.boss && !g.cyr ? D.H[g.hs[i % g.hs.length].k].name.split(' ')[0] + ': ' : '') + (tk ? 'taken' : gone ? 'not taken' : D.RELICS[id].t))]), function () { if (tk || gone) return; E.performMove({ t: 'relic', i: i }); render(); }); if (tk || gone) b.disabled = true; rl.appendChild(b); }); s.appendChild(rl); }
     if (E.validMoves().some(function (m) { return m.t === 'key'; })) { var kb = on(h('button', 'btn alt keyb', 'Take no relic: win the blue key'), function () { E.performMove({ t: 'key', k: 's' }); render(); }); kb.id = 'key-s'; s.appendChild(kb); }
     var act = h('div', 'rwact');   // R21: Skip + Continue in one row that sticks to the bottom of the reward, so it never falls below the fold
     var asked = 0;   // several heroes: one choice on the table at a time
     Object.keys(r.cards).forEach(function (hi) {
       if (r.took['c' + hi]) { s.appendChild(h('div', 'sub w7done', (UI.rwNote && UI.rwNote[rk + ':' + hi]) || 'Card choice done.')); return; } if (asked++) return; if (g.hs.length > 1) s.appendChild(h('div', 'chip', D.H[g.hs[hi].k].name + ': pick a card'));
       else s.appendChild(h('div', 'sub', 'Add one card to your deck'));
-      var pk = h('div', 'picks'); r.cards[hi].forEach(function (id, i) { var c = cardEl({ id: id, u: r.up ? 1 : 0 }); c.setAttribute('data-pick', i); c.classList.add('w4rw'); (c.querySelector('.cart') || c).appendChild(h('span', 'w4vt', D.CARDS[id].rar === 'r' ? 'rare' : valTag(id))); on(c, function () { if (!tutOk({ type: 'tap', w: 'pick', i: i })) return; UI.rwNote = UI.rwNote || {}; UI.rwNote[rk + ':' + hi] = '\u2713 ' + D.CARDS[id].name + ' added to your deck.'; E.performMove({ t: 'pick', h: +hi, i: i }); render(); }); pk.appendChild(c); }); s.appendChild(pk); var kr = kwBox(r.cards[hi].map(function (id) { return { id: id, u: r.up ? 1 : 0 }; })); if (kr) s.appendChild(kr);
+      var pk = h('div', 'picks'); r.cards[hi].forEach(function (id, i) { var c = cardEl({ id: id, u: r.up ? 1 : 0 }); c.setAttribute('data-pick', i); c.classList.add('w4rw'); if (D.CARDS[id].rar === 'r') (c.querySelector('.cart') || c).appendChild(h('span', 'w4vt', 'rare')); on(c, function () { if (!tutOk({ type: 'tap', w: 'pick', i: i })) return; UI.rwNote = UI.rwNote || {}; UI.rwNote[rk + ':' + hi] = '\u2713 ' + D.CARDS[id].name + ' added to your deck.'; E.performMove({ t: 'pick', h: +hi, i: i }); render(); }); pk.appendChild(c); }); s.appendChild(pk); var kr = kwBox(r.cards[hi].map(function (id) { return { id: id, u: r.up ? 1 : 0 }; })); if (kr) s.appendChild(kr);
       act.appendChild(on(h('button', 'btn alt', 'Skip'), function () { UI.rwNote = UI.rwNote || {}; UI.rwNote[rk + ':' + hi] = 'Card skipped: your deck stays lean.'; E.performMove({ t: 'skip', h: +hi }); render(); }));
     });
     var lv = on(h('button', 'btn' + (Object.keys(r.cards).some(function (hi) { return !r.took['c' + hi]; }) ? ' alt' : ''), 'Continue'), function () { E.performMove({ t: 'leave' }); render(); }); lv.id = 'leave'; if (g.hs.length === 1 || !asked) act.appendChild(lv); s.appendChild(act);
@@ -803,14 +644,6 @@
     var t = good ? 'Good fight: lost ' + lost + ' HP' + (f.waste ? ', ' + f.waste + ' energy unspent' : ', no wasted energy') : 'Poor fight: took ' + lost + ' HP' + (f.waste ? ', ' + f.waste + ' energy unspent over ' + f.turns + ' turn' + (f.turns === 1 ? '' : 's') : lost > 0 ? ', block more before big hits' : '');
     if (f.over >= 5) t += ', ' + f.over + ' overkill';
     return h('div', 'w4rate ' + (good ? 'good' : 'poor'), t);
-  }
-  function valTag(id) {
-    var e = E.eff({ id: id, u: 0 }), s = JSON.stringify(e.ops);
-    if (e.type === 'P' || /"(str|strany|dblStr|power)"/.test(s)) return 'scales';
-    if (/"(dmg|dmgs|dmg2|hit|hits|hiteach|row|rowhits|all|wallop|chan|chanX|evoke|shiv|poison|rowpoison|poisoneach|dblPoison)"/.test(s)) return '+dmg';
-    if (/"blk/.test(s)) return 'block';
-    if (/"(draw|nrg|scry|mir)"/.test(s)) return 'draw';
-    return 'utility';
   }
   // deck picker; with up=1 a tap shows the card before and after the upgrade, and nothing changes until Upgrade is tapped
   function deckPicker(title, hi, filter, cb, up) {
@@ -827,7 +660,7 @@
     ov.appendChild(gr); return ov;
   }
   function rest() {
-    var g = G(), s = h('div', 'reward'); s.appendChild(window.innerWidth > window.innerHeight * 1.1 && (window.MEDIA_PRESENT || []).indexOf('bg-rest-wide') < 0 ? BG('bg-map') : A('bg-rest', '', { cls: 'bg', kind: 'bg' }));   // W770 PC: the wide tavern table, not the stretched phone one
+    var g = G(), s = h('div', 'reward'); s.appendChild(A('bg-rest', '', { cls: 'bg', kind: 'bg' }));
     var hi = g.rest.todo[0], hh = g.hs[hi], H = D.H[hh.k];
     s.appendChild(h('h2', '', 'Campfire')); s.appendChild(host('cast-healer', 'Sit, climber. Rest to heal ' + E.restHeal(g.hs[hi]) + ' HP, or smith: upgrade one card for good.'));
     if (g.hs.length > 1) s.appendChild(h('div', 'chip', H.name));
@@ -865,7 +698,7 @@
       cards.forEach(function (c) { gg.appendChild(cardEl(c)); }); ov.appendChild(gg);
     } else if (UI.ov === 'smith') { var hi = g.rest.todo[0]; ov = deckPicker('Upgrade which card?', hi, E.canUp, function (i) { E.performMove({ t: 'upg', h: hi, c: i }); UI.ov = null; render(); toast('Upgraded ' + D.CARDS[G().hs[hi].deck[i].id].name + '+', 2200); }, 1); }
     else if (UI.ov === 'remove') { ov = h('div', 'ov'); ov.appendChild(h('h2', '', 'Remove which card?', [on(h('button', 'x', '✕'), close)])); var gr2 = h('div', 'grid'); g.hs.forEach(function (x, hi) { x.deck.forEach(function (c, i) { if (!E.canRem(c) || g.shop.remh.indexOf(hi) >= 0) return; var el = cardEl(c); on(el, function () { E.performMove({ t: 'remove', h: hi, c: i }); UI.ov = null; render(); }); gr2.appendChild(el); }); }); ov.appendChild(gr2); }
-    if (ov) { ov.addEventListener('click', function (e) { if (e.target === ov) close(); }); app.appendChild(ov); }
+    if (ov) { onTable(ov); ov.addEventListener('click', function (e) { if (e.target === ov) close(); }); app.appendChild(ov); }
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && UI.ov) { UI.ov = null; render(); } });
   // test + automation hooks

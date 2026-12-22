@@ -64,7 +64,7 @@ function clDecorate(){const tb=document.getElementById('tb');if(!tb)return;tb.qu
 (function(){const o=refresh;refresh=function(){if(CL.noting&&!clCan()){CL.noting=false;padClose()}o();try{if(G&&UI.started){const x=CL.ex;clExample();clDecorate();if(CL.ex!==x)setSay(sayText(UI.V))}}catch(e){console.error(e)}}})();
 (function(){const o=kitReset;kitReset=function(){CL.hint=CL.ex=null;CL.noting=false;padClose();return o.apply(this,arguments)}})();
 (function(){const o=sayText;sayText=function(V){const t=o(V);if(!clCan())return t;
-  if(CL.noting)return CL.pad?'Tap every number it could be.':'Notes: tap a crew wire, then what it could be.';
+  if(CL.noting)return CL.pad?'Tap every number it could be.':'Notes: tap a crew wire, then its numbers.';
   const s=UI.sel,on=u=>!s||(s.mode==='dual'&&s.v==null&&s.tg.length===1&&G.st[s.tg[0].st].w[s.tg[0].k].u===u);
   if(hintOn()&&(!s||on(CL.hint.us[0])))return CL.hint.txt;
   if(exOn()&&!s)return Date.now()<CL.ex.until?CL.ex.txt:'Now you: work out a wire, then tap it.';

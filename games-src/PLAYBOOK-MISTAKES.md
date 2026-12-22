@@ -62,6 +62,10 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 21:38 | all games | "update the playbook and rule when I say 50 workers you must use max 50" | 6.8 rewritten: his number is cap and target, real number is reported |
+| 22 Dec 21:40 | all games | "fix the incomplete games first, assign max 50 workers and work on all expansions items. Make sure you do not miss rules and items, the rules will change with the expansions some times. Include a table with what we have covered and what is missing" | BRIEF-COMPLETE.md; per game coverage.json, checked and shown by scripts/coverage.py in COVERAGE.md; base box before expansions; rule changes written before code |
+| 22 Dec 21:05 | gloamwar (laptop) | "I see old styles inside until they load" / "Hint is blocking the whole game, very badly written and shown" | nothing is shown before its own picture is ready, never an old one first; an info page is a slip at the side, never over the board |
+| 22 Dec 21:00 | nebula-aces | "The missions has the old zig zag, include journey with difficulties level" | star map with 20 stops, Easy / Medium / Hard, acted story; pushed 21:17 |
 | 22 Dec 21:14 | wildhaven | "use the drawn animal style everywhere in wildhaven (I think I told you, like childrens book or toys)" | he had said it before and it was not in this table: lost. Picture-book animals of the journey map are the style of the whole game, engravings go |
 | 22 Dec 20:55 | nebula-aces rules (laptop) | "Rules are unreadable and misaligned, use the crush kings menu style so it is more readable and easy to follow with nav buttons to jump" | one rules book for all games (shell/gx-rules.js): contents, one short page at a time, pictures, Next |
 | 22 Dec 20:42 | all games | "update the playbook on the mistakes (eyes jump around is restrictive)" | M24, M25, 4.4c, gate D |
@@ -345,7 +349,10 @@ Hide the text: it must still look like people at a table.
 6.5 **Draw the turn before code** when redesigning: 5-7 screens, what lies on the table, what moves, what is tapped.
 6.6 A row under 7 blocks deploy and blocks "ready". Out of time = "not done".
 6.7 "Ready to try" needs gates A to F. It says what was looked at and what was not. A picture of the first screen or a reviewer's number is not enough. prepush-gate.sh only proves the build is not broken.
-6.8 Up to 20 workers (owner, 22 Dec), one game each, checked once when due. Finished work is filmed before anyone calls it done.
+6.8 **The owner's number of workers is the rule** (22 Dec 21:38: "when I say 50 workers you must use max 50"). His last number N counts, now 50: never more than N at once, and as close to N as open work allows.
+    Count before each start (cloud sessions that really run + local helpers). A finished worker is archived and its place filled in the same check. A start refused by the platform does not count as a worker:
+    archive it and start it again when a place is free; until then local helpers do the part that needs no big machine (counting boxes, rule lists). Below N: say the real number and the reason in one line, never "50 workers" when 25 run.
+    One game each per kind of work, checked once when due. Finished work is filmed before anyone calls it done.
 6.9 His notes come before everything: read the picture, answer in one line, add the verdict to chapter 0, give it to the game's worker.
 6.10 Restarting a worker throws its unpushed work away. Do it in the first minutes or wait until it is done.
 6.11 **Nobody asks the owner for a go-ahead** (22 Dec): not to push, not to open a session, not to type or press something. A red gate decides one thing only,

@@ -38,7 +38,7 @@ async function run(browser,W,H,stop){const tag=W+'x'+H+' stop '+stop,touch=W<700
     if(pos){await tap(p,pos[0],pos[1]);await sleep(200)}else await sleep(120)}
   const fin=await p.evaluate(()=>({over:!!G.over,winner:G.over&&G.over.winner,camp:!!UI.camp}));
   if(!fin.over)note(tag,'game did not finish by taps');
-  else{const after=await talk();await p.waitForSelector('.gxj-card',{timeout:9000}).catch(()=>note(tag,'no result card'));fin.txt=await p.evaluate(()=>{const c=document.querySelector('.gxj-card h3');return c&&c.textContent});fin.inf=await p.evaluate(()=>G.pl.map(q=>q.name+' '+q.inf).join(', '));fin.said=said+'+'+after;if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/end-'+stop+'-'+W+'.png'})}
+  else{await p.waitForSelector('.gxs-go',{timeout:15000}).catch(()=>note(tag,'no words after the game'));const after=await talk();await p.waitForSelector('.gxj-card',{timeout:9000}).catch(()=>note(tag,'no result card'));fin.txt=await p.evaluate(()=>{const c=document.querySelector('.gxj-card h3');return c&&c.textContent});fin.inf=await p.evaluate(()=>G.pl.map(q=>q.name+' '+q.inf).join(', '));fin.said=said+'+'+after;if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/end-'+stop+'-'+W+'.png'})}
   console.log(tag,fin.txt,'|',fin.inf,'| lines',fin.said,'| finger steps',fing,'other steps',noFing,JSON.stringify(kinds),Math.round((Date.now()-t0)/1000)+'s');
   await ctx.close()}
 (async()=>{const b=await PW.chromium.launch({args:['--no-sandbox']});

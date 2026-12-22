@@ -31,7 +31,7 @@ function tutStart() {
   if (!UI.fast) aimShow();
 }
 function aimShow() {
-  clearTimeout(UI.pumpT); UI.busy = true; UI.need = 'pad'; UI.turnKey = G.turn; UI.cap = 'Most points after 4 rounds wins. Six ways to score:'; UI.capB = '<button type="button" class="btn pri" data-a="aimgo">Start</button>'; render(); aimTags();
+  clearTimeout(UI.pumpT); UI.busy = true; UI.need = 'pad'; UI.turnKey = G.turn; UI.score0 = 0; UI.cap = 'Most points after 4 rounds wins. Six ways to score:'; UI.capB = '<button type="button" class="btn pri" data-a="aimgo">Start</button>'; render(); aimTags();
 }
 function aimTags() {
   $$('.aimtag').forEach(dropEl); if (UI.cap == null || !$('[data-a="aimgo"]')) return;
@@ -69,7 +69,7 @@ function coachLook() {   // something is chosen or asked
   else if (x && x.k === 'card' && !rowsFor(x.id).length) tell('need', $('#mat .mhd[data-h="0"]'), 'The forest row brings the food you need.');
   else if (Q && Q.h === 'die') tell('die', isPhone() ? $('#fdr') : $('#fdr .tray5'), 'Take what the birds in your hand eat.');
   else if (Q && Q.h === 'egg') tell('egg', $('#mat .pc[data-legal] .pe') || $('#mat .pc[data-legal]'), 'Each free place in a nest can hold one egg.');
-  else if (Q && Q.h === 'draw') tell('draw', $('#shop .deck'), 'The deck is a surprise; the three birds you can see.');
+  else if (Q && Q.h === 'draw') tell('draw', $('#shop .deck'), 'Take a bird you can see, or a surprise from the deck.');
   else if (Q && Q.h === 'bonus') tell('trade', $('#line .lt'), 'Every second space offers a trade. You may say no.');
   else if (Q && Q.h === 'play2') tell('second', $('#hand'), 'A gift of this bird: you still pay the cost.');
 }

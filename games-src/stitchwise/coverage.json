@@ -1,0 +1,664 @@
+{
+ "slug": "stitchwise",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2014,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Personal quilt boards, 9x9",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R2"
+    },
+    {
+     "what": "Time board, 53 spaces after the start (two sides that differ only in looks)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R5"
+    },
+    {
+     "what": "Regular patches in the ring",
+     "published": 33,
+     "ours": 33,
+     "state": "in",
+     "source": "BOOK",
+     "note": "count: test R3; printed values have their own row"
+    },
+    {
+     "what": "Printed shape, price, time and income of each of the 33 patches",
+     "published": 33,
+     "ours": 33,
+     "state": "part",
+     "source": "LIST",
+     "note": "two or three public lists agree on 32 or 33; one disagrees on the income of one strip of five; not checked against a box; test R65 checks ranges only"
+    },
+    {
+     "what": "Leather 1x1 patches",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R7"
+    },
+    {
+     "what": "Income marks on the time board",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "LIST",
+     "note": "test R6"
+    },
+    {
+     "what": "Leather spaces on the time board",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "note": "test R7"
+    },
+    {
+     "what": "Neutral marker",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "built and drawn; rule covered by R66, the piece itself has no test"
+    },
+    {
+     "what": "Time tokens",
+     "published": 2,
+     "ours": 2,
+     "state": "part",
+     "source": "BOOK",
+     "note": "built; drawing has no rules test"
+    },
+    {
+     "what": "Seven-by-seven special tile",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R8, R53"
+    },
+    {
+     "what": "Starting buttons per player",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R1"
+    },
+    {
+     "what": "Button tokens of value 1",
+     "published": 32,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "buttons are a number on screen, not tokens"
+    },
+    {
+     "what": "Button tokens of value 5",
+     "published": 12,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "buttons are a number on screen, not tokens"
+    },
+    {
+     "what": "Button tokens of value 10",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "buttons are a number on screen, not tokens"
+    },
+    {
+     "what": "Button tokens of value 20",
+     "published": 1,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "buttons are a number on screen, not tokens"
+    },
+    {
+     "what": "Player count",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R1, R2; vs computer or two people at one screen"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: each player has an empty board, a token at the start and 5 buttons",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R1, R2, R5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: the 33 patches lie in a circle in random order",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: the marker stands between the smallest patch (two squares) and the next one clockwise",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: the five leather patches lie on their marked spaces, the special tile is set aside",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R7, R8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: the person who last used a needle starts",
+     "state": "ours",
+     "test": "stitchwise/logic-test.js R9",
+     "source": "BOOK",
+     "note": "the app chooses the first player (random in quick play)"
+    },
+    {
+     "rule": "The player whose token is furthest behind takes the turn, possibly several turns in a row",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R10, R12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Both tokens on one space: the token on top moves first",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A turn is exactly one action: advance, or take and place a patch",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Advance: move to the space just ahead of the opponent, 1 button per space moved",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R14, R15, R16, R18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take a patch only from the three clockwise of the marker; too dear or unwanted means advance",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R19, R26",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The marker moves to the gap of the taken patch",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R20, R31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pay the price in buttons",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R21, R22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place the patch turned or mirrored any way, no overlap, wholly on the 9x9 board",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R23, R24, R25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Move the token by the patch time; on the opponent space you go on top",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R27, R28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A token stops on the last space; buttons only for spaces really moved",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R17, R29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Passing or reaching an income mark pays one button per button icon on your board",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R30, R32, R33, R34, R35, R36, R37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The first to pass a leather space takes that patch and places it at once; only the first gets it",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R38, R39, R40, R41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A leather patch fills one empty square and is the only way to fill a single square",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R42, R43, R44, R45",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leather patch won with a full board",
+     "state": "ours",
+     "test": "stitchwise/logic-test.js R46",
+     "source": "BOOK",
+     "note": "the rule book says nothing: we drop the patch"
+    },
+    {
+     "rule": "The first to fill a 7x7 square takes the tile; only one tile exists",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R47, R48, R49, R50, R51, R52",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The game ends when both tokens reach the last space",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R54, R55, R56, R57",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score: buttons, plus 7 for the tile, minus 2 per empty square; may be negative; high score wins",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R53, R58, R59, R60, R61, R62, R63",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tie: the player who reached the last space first wins",
+     "state": "in",
+     "test": "stitchwise/logic-test.js R64",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "The button box (cosmetic promo)",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Blue button tokens replacing the card ones",
+     "published": 50,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "looks only"
+    },
+    {
+     "what": "Black leather patches",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "looks only"
+    },
+    {
+     "what": "Grey leather patches",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "looks only"
+    },
+    {
+     "what": "Spool of thread",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "looks only"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Components of the base game",
+     "change": "swapped for nicer pieces; no rule changes",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "note": "use not stated beyond replacing tokens"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "The small ribbon card (promo)",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Five-by-five bonus card",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Special tile for the first 7x7",
+     "change": "adds a second card: the first player to fill a 5x5 area takes it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Offer: three patches clockwise of the marker",
+     "change": "the card holder chooses from the first four, for the rest of the game",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cover rule for the 7x7",
+     "change": "same for 5x5: squares filled outside the area do not matter",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score: the 7x7 tile gives 7",
+     "change": "the 5x5 card gives no points",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Who gets it",
+     "change": "first player only; 7x7 tile unchanged, one player can hold both",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "The paper rival (solo cards)",
+   "year": 2018,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Solo opponent cards",
+     "published": 24,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Plain deck (nothing on the backs)",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Planning deck (budget shown on the backs)",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Difficulty levels",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "ours has its own easy, normal and hard computer players, a different thing"
+    },
+    {
+     "what": "Choice filters on the cards",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Budget, filter order and income printed on each of the 24 cards",
+     "published": 24,
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "searched the publisher rule books (English and German), rules summary sites and a web search for card data; only ranges found (income 0 to 5)"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Two players",
+     "change": "one person plays against a card-driven opponent",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each player gets a board and 5 buttons",
+     "change": "the opponent gets no board and no starting buttons",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up",
+     "change": "pick one deck of 12, shuffle, discard 2 unseen",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: difficulty",
+     "change": "a button marker goes 1, 9, 12, 15 or 18 spaces before the last space (levels 1 to 5)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Start player",
+     "change": "the person always starts",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn: buy a patch for its price",
+     "change": "the opponent reveals a card; its number is a budget for this turn; it never pays real buttons",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn: advance when you cannot or will not buy",
+     "change": "it advances only when it can afford none of the three; advancing gives it no per-space buttons; income marks still count",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn: free choice",
+     "change": "exactly one affordable patch: it takes it",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn: free choice",
+     "change": "several affordable: apply the three filters of the card top to bottom until one remains; skip a filter that would leave none",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Filter: time",
+     "change": "keep patches whose time does not put it past your token",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Filter: buttons",
+     "change": "keep the patches with the most button icons",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Filter: size",
+     "change": "keep the patches with the most squares",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Filter: distance",
+     "change": "keep the patch furthest from the marker",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn: place the patch",
+     "change": "it places nothing; it keeps two piles, with and without button icons; marker and token move as normal",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Card after use",
+     "change": "discarded; turn order as in the base game",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Income: one button per icon",
+     "change": "on passing an income mark it takes the number in the bottom corner of the current card (0 to 5)",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Empty deck",
+     "change": "shuffle the discards, including the two set-up cards, and again discard 2 unseen",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "7x7 tile to the first full square",
+     "change": "it takes the tile when its token reaches or passes the marker, unless you filled 7x7 first; then remove the marker",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Its score: tile",
+     "change": "all levels: 7 if it holds the tile",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Its score: level 1",
+     "change": "nothing else",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Its score: level 2",
+     "change": "plus 1 per button it holds",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Its score: level 3",
+     "change": "plus 1 per button held and 1 per patch with icons",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Its score: level 4",
+     "change": "plus 1 per button held and 1 per icon on its patches",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Its score: level 5",
+     "change": "plus 1 per button held, 1 per patch with icons and 1 per icon",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win and tie",
+     "change": "you win with more points; tie as in the base game",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leather patches taken by the opponent",
+     "change": "",
+     "kind": "exception",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "the rule book text read (English, German) does not mention them"
+    },
+    {
+     "rule": "With the five-by-five card",
+     "change": "the solo rules give it no board, so it cannot earn the card; nothing is published for the pair",
+     "kind": "combination",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "searched the card sheet and the solo rule book"
+    }
+   ]
+  }
+ ],
+ "searched": "Publisher rule books (anniversary, solo, bonus card), a public encyclopedia article and web searches. The big fan database answered 403. Retheme and stand-alone sibling games are separate games, not counted."
+}
