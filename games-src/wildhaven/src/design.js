@@ -133,7 +133,7 @@ var WHD = (function () {
     if ((m = find(/^plays project (.+)/))) return who + ' started the ' + m[1] + ' project.';
     if ((m = find(/^supports (.+)/))) { var c = find(/^\+(\d+) conservation/); return who + ' supported ' + m[1] + (c ? ' (+' + c[1] + ' conservation)' : '') + '.'; }
     if ((m = find(/^plays (.+)/))) return who + ' welcomed a ' + m[1] + apS + '.';
-    if ((m = find(/^builds (\S+)/))) { var b = m[1], sz = (b.match(/^enc(\d)/) || [])[1]; return who + ' built ' + (sz ? 'a size ' + sz + ' enclosure' : 'a ' + WHR.bldName(b).toLowerCase()) + '.'; }
+    if ((m = find(/^builds (\S+)/))) { var b = m[1], sz = (b.match(/^enc(\d)/) || [])[1]; return who + ' built ' + (sz ? 'a size ' + sz + ' pen' : 'a ' + WHR.bldName(b).toLowerCase()) + '.'; }
     if ((m = find(/^gains a partner zoo \((\w+)\)/))) return who + ' signed a partner zoo in ' + (CONT[m[1]] || m[1]) + '.';
     var rp = find(/^\+(\d+) reputation/), re = ents.filter(function (e) { return /^\+\d+ reputation/.test(String(e.what)); })[0];
     var repS = rp && re && G.pl[re.seat] ? 'reputation ' + (G.pl[re.seat].rep - rp[1]) + ' → ' + G.pl[re.seat].rep : '';

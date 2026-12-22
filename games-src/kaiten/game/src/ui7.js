@@ -135,12 +135,13 @@ function pxSync() {
     const s = +g.dataset.seat, k = g.dataset.k, key = 'g:' + s + '|' + k, pl = g.querySelector('.pl'); if (!pl) continue;
     const R = pxRect(pl, B), so = PX.seats.get(s);
     const type = g.dataset.type || (k === 'pud' ? 'pudding' : 'tempura'), on = g.dataset.on || '', n = +(g.dataset.n || 1), pts = +(g.dataset.pts || 0);
-    const layers = Math.min(Math.max(n, 1), 3), dim = k === 'pud' && n === 0;
+    const dishes = g.dataset.dishes ? g.dataset.dishes.split(',') : null;
+    const layers = dishes ? dishes.length : Math.min(Math.max(n, 1), 3), dim = k === 'pud' && n === 0;
     seen.add(key);
     let o = PX.objs.get(key), fresh = false;
     if (!o) { o = pxPlateObj(key, s); fresh = true; }
     const landing = PX.landSet.has(s + '|' + k); if (landing) PX.landSet.delete(s + '|' + k);
-    o.seat = s; o.type = type; o.on = on; o.layers = layers; o.dim = dim; o.pulse = g.classList.contains('waitf'); o.tw = R.w ? R.h : o.tw; o.tx = R.x; o.ty = R.y; o.d = R.h; o.vis = so ? pxVisIn(R, so.ctr) : 1; o.k = k;
+    o.seat = s; o.type = type; o.on = on; o.layers = layers; o.dim = dim; o.dishes = dishes; o.pulse = g.classList.contains('waitf'); o.tw = R.w ? R.h : o.tw; o.tx = R.x; o.ty = R.y; o.d = R.h; o.vis = so ? pxVisIn(R, so.ctr) : 1; o.k = k;
     if (o.pts == null) o.pts = pts;
     if (landing && ANIM && so && (PX.landFrom || so.slot)) {   // the plate lands from this seat's reveal slot
       const from = PX.landFrom || so.slot, gain = pts - (o.pts || 0);
@@ -233,6 +234,12 @@ function pxDisc(ak, d) {
   const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, px, px); return PX.tex[key] = PIXI.Texture.from(c);
 }
 function pxPlateTex(o) {
+  const dis = o.dishes;   // a Seaweed Roll pile: each plate shows its own roll (roll1/2/3), in the order taken
+  if (dis && dis.length) {
+    while (o.sp.length < 3) { const sp = new PIXI.Sprite(PIXI.Texture.EMPTY); sp.anchor.set(.5); o.c.addChild(sp); o.sp.push(sp); }
+    o.sp.forEach((sp, i) => { const t = pxDisc(dis[Math.min(i, dis.length - 1)], o.d || 44); if (sp.texture !== t) sp.texture = t; });
+    return;
+  }
   const ak = o.type === 'wasabi' && o.on ? 'wasabi-nigiri' : o.type, t = pxDisc(ak, o.d || 44);
   while (o.sp.length < 3) { const sp = new PIXI.Sprite(t); sp.anchor.set(.5); o.c.addChild(sp); o.sp.push(sp); }
   o.sp.forEach(sp => { if (sp.texture !== t) sp.texture = t; });
@@ -298,7 +305,7 @@ function pxFlyPlate(o, from, fresh, gain) {
   if (fresh) { o.x = from.x + from.w / 2 - d0 / 2; o.y = from.y + from.h / 2 - d0 / 2; o.w = d0; o.a = 1; }
   else o.hideTop = 1;
   const fly = fresh ? o : pxPlateObj('fly:' + o.key + ':' + performance.now(), o.seat);
-  if (!fresh) { fly.type = o.type; fly.on = o.on; fly.layers = 1; pxPlateTex(fly); fly.x = from.x + from.w / 2 - d0 / 2; fly.y = from.y + from.h / 2 - d0 / 2; fly.w = d0; fly.d = d0; fly.detached = true; fly.c.parent.removeChild(fly.c); PX.L.fly.addChild(fly.c); }
+  if (!fresh) { fly.type = o.type; fly.on = o.on; fly.layers = 1; fly.dishes = o.dishes ? [o.dishes[o.dishes.length - 1]] : null; pxPlateTex(fly); fly.x = from.x + from.w / 2 - d0 / 2; fly.y = from.y + from.h / 2 - d0 / 2; fly.w = d0; fly.d = d0; fly.detached = true; fly.c.parent.removeChild(fly.c); PX.L.fly.addChild(fly.c); }
   fly.flying = true;
   const land = () => {
     fly.flying = false; PX.nLand = (PX.nLand || 0) + 1;
@@ -418,10 +425,12 @@ function pxFrame(ts) {
       if (!o.detached && !o.flying && !o.busy) { o.x += (o.tx - o.x) * kf; o.y += (o.ty - o.y) * kf; o.w += (o.d - o.w) * kf; if (Math.abs(o.x - o.tx) > .4 || Math.abs(o.y - o.ty) > .4) moving = true; }
       if (o.s != null && o.s < 1 && !o.busy && !o.detached) { o.s += (1 - o.s) * kf; o.a += (1 - o.a) * kf; moving = true; }
       const d = o.w, c = o.c, sq = o.sq || 0, pul = o.pulse && q.fx && !snap ? 1 + .05 * Math.sin(PX.t * 4.5) : 1;
+      // a dish pile fans right by .68*d per plate, like the DOM plates in grpEl (.pl is left-aligned; plate i at i*.68*d)
+      const dish = !!o.dishes, step = (d < 46 ? .42 : .68) * d;
       c.x = o.x + d / 2; c.y = o.y + d / 2; c.alpha = dimOf(o.seat) * (o.dim ? .45 : 1) * (o.a == null ? 1 : o.a) * (o.vis === 0 && !o.flying ? 0 : 1); c.rotation = o.rot || 0;
       const sc = (o.s == null ? 1 : o.s) * pul;
       const nL = Math.max(1, o.layers - (o.hideTop ? 1 : 0));
-      o.sp.forEach((sp, i) => { sp.visible = i < nL; sp.x = i * 6 * d / 44 - (nL - 1) * 3 * d / 44; sp.y = -i * 2 * d / 44; sp.width = d * 1.12 * sc * (1 + sq * .3); sp.height = d * 1.12 * sc * (1 - sq * .25); });
+      o.sp.forEach((sp, i) => { sp.visible = i < nL; sp.x = dish ? i * step : i * 6 * d / 44 - (nL - 1) * 3 * d / 44; sp.y = -i * 2 * d / 44; sp.width = d * 1.12 * sc * (1 + sq * .3); sp.height = d * 1.12 * sc * (1 - sq * .25); });
       o.sh.width = d * 1.4 * sc; o.sh.height = d * 1.3 * sc; o.sh.x = 3; o.sh.y = 5;
     } else if (o.single) { o.c.x = o.x + (o.w || 0) / 2; o.c.y = o.y + (o.w || 0) * .7; o.c.alpha = o.a; o.c.rotation = o.rot || 0; o.c.scale.set(o.s || 1); }
   }

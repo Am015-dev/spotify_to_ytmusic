@@ -596,5 +596,43 @@ html.ph #offers .offer .of b,html.ph #offers .offer .of small{flex:0 0 auto!impo
 @media (max-width:389px){html.ph #offers .offer .of svg,html.ph #offers .offer .of img.ic{width:11px!important;height:11px!important;flex:0 0 11px!important}html.ph #offers .offer .of small{letter-spacing:-.6px}}
 /* short PC screens: word beside the number, so Up next stays on screen */
 @media (min-width:1024px) and (max-height:700px){html #offers.ring>.offer:not(.up) .of{flex-wrap:nowrap!important}html #offers.ring>.offer:not(.up) .of small{flex-basis:auto!important;font-size:14px!important}html #offers.ring>.offer:not(.up) .of svg,html #offers.ring>.offer:not(.up) .of img.ic{display:none!important}}
+/* rival's move: ringed on their quilt and the track until I tap */
+#rvrest{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:55;width:max-content;max-width:calc(100% - 16px);min-height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 16px;border:2px solid var(--opp);border-radius:12px;background:#2a1d10;color:#fff4d8;font:inherit;font-size:16px;cursor:pointer}
+#rvrest span{font-size:14px;color:#ffe9a0}
+.qc.rvnew{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--opp)}
+html.rvrest .tk.opp{animation:rvpulse .9s ease-in-out infinite}@keyframes rvpulse{50%{box-shadow:0 0 0 8px #ffe9a0aa}}
+@media (prefers-reduced-motion:reduce){html.rvrest .tk.opp{animation:none;box-shadow:0 0 0 5px #ffe9a0}}
+html.ph #offers .oppwrap{margin:0 auto;color:#2a2118;font-size:14px;line-height:1.2}
+html.ph #rvrest{width:calc(100% - 16px);min-height:44px;padding:3px 8px;gap:0;font-size:14px;line-height:1.2}
+#prompt:empty{visibility:hidden}
+/* laptop: one table (my quilt, rival's quilt, time track) with the patch circle as a shelf under it */
+html.lap .gx-main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 262px!important}
+html.lap .gx-board{grid-column:1!important;grid-row:1!important}
+html.lap .gx-dock{grid-column:1!important;grid-row:2!important;visibility:visible!important;transform:none;width:auto;min-width:0;border-left:0;border-top:2px solid #0004}
+html.lap .gx-dock [data-gx=dock],html.lap .gx-reopen{display:none!important}
+html.lap .gx-dock-head{padding:2px 16px!important;justify-content:center;text-align:center}
+html.lap .gx-dock-body{display:grid!important;grid-template-columns:minmax(220px,1fr) minmax(0,980px) minmax(190px,1fr);grid-auto-rows:min-content;align-content:start;column-gap:16px;overflow:hidden}
+html.lap .gx-dock-body>*{grid-column:1;min-width:0}
+html.lap #offers{grid-column:2;grid-row:1/span 6;display:flex;flex-direction:row!important;align-items:stretch!important;justify-content:center;flex:none!important;gap:10px!important}
+html.lap #offers .ntok{display:block;align-self:center}
+html.lap #offers>.offer:not(.up){flex:1 1 0!important;width:auto!important;max-width:280px!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:center;gap:4px!important;padding:6px!important}
+html.lap #offers>.offer:not(.up) .ofx{flex-direction:row!important;justify-content:center!important;gap:4px!important;width:100%!important}
+html.lap #offers>.offer:not(.up) .of{flex:1 1 0!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;gap:0!important;min-width:0!important}
+html.lap #offers>.offer:not(.up) .of small{flex-basis:auto!important}
+html.lap #offers .upchip{flex:0 0 150px;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;padding:6px}
+html.lap #offers .upchip .upl,html.lap #offers .upchip .upn{flex:0 0 100%;margin:0;text-align:center}
+html.lap #acts{grid-column:3;grid-row:1/span 6;align-self:center;display:flex;flex-direction:column;gap:8px;border-top:0;background:none}
+html.lap #acts>*{width:100%;flex:0 0 auto;min-height:48px}
+html.lap #bd.wide{gap:32px}
+html.lap #bd.wide #side{display:grid;grid-template-columns:auto minmax(300px,640px);grid-template-rows:auto auto;column-gap:28px;row-gap:8px;align-content:center;align-items:center;align-self:center}
+html.lap #side .oppwrap{grid-column:1;grid-row:1/span 2;font-size:18px}
+html.lap #side #trhead{grid-column:2;grid-row:1}
+html.lap #side #track{grid-column:2;grid-row:2}
+html.lap #track .tc{height:clamp(38px,5.6vh,60px)!important;font-size:18px}
+html.lap #track .tc img.ic,html.lap #track .tc svg{width:24px!important;height:24px!important}
+html.lap #rvrest{bottom:270px}
+html.lap #acts{display:grid;grid-template-columns:1fr 1fr;align-content:center}
+html.lap #acts>.grow{grid-column:1/-1}
+html.lap #offers .upchip .shape{display:grid!important}
 </style>
 </head>

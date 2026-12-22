@@ -41,14 +41,14 @@ const MEASURE = function (T) {
   hand.forEach((c, i) => { const r = R(c), nm = fs(c.querySelector('.cn')), tg = c.querySelector('.tag');
     if (r.w < T.hw) fails.push(`hand${i} width ${Math.round(r.w)}`); if (nm < T.hn) fails.push(`hand${i} name ${nm}px`);
     if (tg && vis(tg) && fs(tg) < T.hb) fails.push(`hand${i} badge ${fs(tg)}px`);
-    if (r.x < -1 || r.r > innerWidth + 1) fails.push(`hand${i} off screen sideways`);
+    if (!c.closest('.rdrow') && (r.x < -1 || r.r > innerWidth + 1)) fails.push(`hand${i} off screen sideways`);
     stage.forEach(s => { const q = R(s); if (r.x < q.r && r.r > q.x && r.y < q.b && r.b > q.y) fails.push(`hand${i} over the centre card`); }); });
   if (hand.length) info.push(`hand ${hand.length} x ${Math.round(R(hand[0]).w)}px name ${fs(hand[0].querySelector('.cn'))}`);
   // status line: one sentence at the bottom
   const say = document.querySelector('#prompt .say,#prompt p'); if (say && vis(say)) { const s = say.textContent.trim(); if ((s.match(/[.!?](\s|$)/g) || []).length > 1) fails.push('status line is more than one sentence: ' + s); }
   return { fails, info };
 };
-// pick a playable hand card: it must grow to T.lift wide and stay off the centre card (phone: the grown copy .rd-lift floats above the board)
+// pick a playable hand card: it must grow to T.lift wide and stay off the centre card (portrait phone: the row's cards are read where they lie, so 100 px; the grown copy .rd-lift is for landscape)
 const LIFT = async (p, T) => {
   const ids = await p.evaluate(() => [...document.querySelectorAll('.mine .hand>.card')].map(e => +e.dataset.card).filter(id => bfMoves(viewSeat(), id).length));
   for (const id of ids) {
@@ -56,8 +56,8 @@ const LIFT = async (p, T) => {
     await h.click({ force: true }).catch(() => { }); await p.waitForTimeout(350);
     const r = await p.evaluate(() => { const e = document.querySelector('.rd-lift') || document.querySelector('.mine .hand>.card.bf-picked'); if (!e) return null; const r = e.getBoundingClientRect();
       const hit = [...document.querySelectorAll('.arena .card.stg')].some(s => { const q = s.getBoundingClientRect(); return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; });
-      return { w: r.width, hit, off: r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 }; });
-    if (r) { await p.evaluate(() => { BF.pick = null; bfMark(); }); return r.w < T.lift ? [`picked card ${Math.round(r.w)}px < ${T.lift}`] : r.hit ? ['picked card covers the centre card'] : r.off ? ['picked card off screen'] : []; }
+      return { row: !!e.closest('.rdrow'), w: r.width, hit, off: r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 }; });
+    if (r) { await p.evaluate(() => { BF.pick = null; bfMark(); }); return r.w < (r.row ? 100 : T.lift) ? [`picked card ${Math.round(r.w)}px < ${T.lift}`] : r.hit ? ['picked card covers the centre card'] : r.off ? ['picked card off screen'] : []; }
   }
   return ['no hand card could be picked'];
 };

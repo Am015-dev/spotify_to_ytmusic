@@ -8,6 +8,8 @@
 //    draw gives a safe option, plus a one-turn look-ahead and a push on rivals toward the edge
 // easy: often picks a random non-suicidal move, ignores monster risk. normal: 1-ply. hard: adds the look-ahead and rival pressure.
 const AILV={easy:{noise:30,rnd:.45,rk:0,mob:2,look:0,kill:250,push:0,draw:0},normal:{noise:4,rnd:.2,rk:420,mob:7,look:0,kill:320,push:0,draw:1},hard:{noise:0,rnd:0,rk:420,mob:7,look:0,kill:380,push:0,draw:1,mc:40}};
+// careless captains: 'c35' plans like the hard computer, but in 35 of 100 moves it lays the poorest tile it is allowed to lay
+for(let c=0;c<=100;c+=5)AILV['c'+c]=Object.assign({},AILV.hard,{noise:3,mc:c<=10?40:0,bl:c/100});
 let AISALT=12345;function setAiSeed(s){AISALT=s>>>0}
 function mkRng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function kHash(K){let h=AISALT^(K.seat*2654435761);const mix=x=>{h=Math.imul(h^x,2246822519)>>>0;h^=h>>>13};mix(K.turn);mix(K.sp);mix(K.mons.length);
@@ -107,9 +109,10 @@ function decide(K,seat,lv){const L0=AILV[lv]||AILV.normal,L=CAMP_PUSH&&seat===CA
   const mv=genMoves(K,seat);if(!mv.length)return null;
   if(K.phase==='setup'){let best=mv[0],bs=-1e9;for(const m of mv){const sc=startScore(K,seat,m,L,rng);if(sc>bs){bs=sc;best=m}}return best}
   if(mv.length===1)return mv[0];
+  const slip=L.bl&&rng()<L.bl;
   const sc=mv.map(m=>scoreMove(K,seat,m,L)+(L.noise?(rng()-.5)*L.noise:0));
   if(L.rnd&&rng()<L.rnd){const ok=mv.filter((m,i)=>sc[i]>-500);if(ok.length)return ok[Math.floor(rng()*ok.length)]}
-  let bi=0;for(let i=1;i<mv.length;i++)if(sc[i]>sc[bi])bi=i;return mv[bi]}
+  let bi=0;for(let i=1;i<mv.length;i++)if(slip?sc[i]<sc[bi]&&mv[i].a==='place':sc[i]>sc[bi])bi=i;return mv[bi]}
 function aiMove(seat,lv){return decide(knowledge(seat),seat,lv||(G&&G.seats[seat]&&G.seats[seat].lv)||'normal')}
 function aiStep(force){if(!G||G.phase==='over')return null;const s=sideToAct();if(s<0)return null;if(G.seats[s].human&&!force)return null;const m=aiMove(s);return m?{seat:s,m}:null}
 // ---------- honest risk: the chance a leviathan sinks or blocks this junk before its next turn ----------

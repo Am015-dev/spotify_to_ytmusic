@@ -45,7 +45,9 @@ SOFTWARE.
 - Title and result backdrops (`wickdeep/art/wd-*.webp`): the owner's own Doorkick Dungeon art (`games/doorkick-dungeon/media`), resized; not third-party.
 
 ## Wildhaven art (`games/wildhaven/media`, map in `games-src/wildhaven/ART-MAP.md`)
-All pictures are reused repo art, resized to 512 px or less (webp). Per source folder and licence:
+- Card pictures (`a-*`, `s-*`, `p-*`, `f-*`, `ui-act-*`): engraved plates from The Royal Natural History (vols 1-5, 1890s) and The Illustrated Natural History (vols 1-3, 1860s), scans at archive.org, public domain (published before 1900). Item and page per picture: `games-src/wildhaven/ART-MAP.md`.
+
+The other pictures are reused repo art, resized to 512 px or less (webp). Per source folder and licence:
 - `games-src/free-library/wildmark` (bear, elk, fox, salmon, hawk plates and round tokens): Audubon plates. The folder's `_CREDITS.md` lists them both as public domain and as CC BY 2.0 (Wikimedia Commons); credited here as CC BY 2.0 to be safe. Credit line for the Credits window: "Animal plates after John Woodhouse Audubon, via Wikimedia Commons, CC BY 2.0".
 - `games-src/free-library/perch-and-plume` (bird plates, portraits, backgrounds, angler plate): NGA Open Access (CC0), Kenney portraits (CC0). Its game-icons.net glyphs (CC BY 3.0) are not used.
 - `games-src/free-library/vale-of-banners` (pasture tiles, map background, scroll): KayKit (CC0), Met Open Access (CC0).

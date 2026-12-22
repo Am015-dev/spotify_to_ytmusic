@@ -38,7 +38,7 @@
     if (window.tutLeave) try { tutLeave(); } catch (e) { }
     try { coachHide(); } catch (e) { }
     try { GXH.setEnabled(false); } catch (e) { }
-    L.id = -10; L.n = 0; L.w3 = 0; L.on = true; UI.fast = true; window.ANIM = false; UI.mode = 'quick'; UI.camp = null;
+    L.id = -10; L.n = 0; L.w3 = 0; L.on = true; document.documentElement.classList.add('wm-les'); UI.fast = true; window.ANIM = false; UI.mode = 'quick'; UI.camp = null;
     newGame({ np: 1, humans: 1, seed: sp0.seed || 5, turns: 20 });
     G.seats[0].env = sp0.env; G.seats[0].acorns = sp0.acorns || 0;
     G.market.tiles = sp0.tiles.map(function (t) { return tile(t[0], t[1]); }); G.market.toks = sp0.toks.slice();
@@ -47,8 +47,8 @@
   }
   var lessons = [
     { id: 'pair', title: 'Take and settle', par: 3,
-      rule: 'A turn: take one column (tile + animal), place the tile, then settle the animal on a tile showing it.',
-      goal: 'Most points wins. Pick a column to make a bear pair.',
+      rule: 'Most points after 20 turns wins. A turn: take one column (tile + animal), place the tile, then settle the animal on a tile showing it.',
+      goal: 'Take the bear and its tile. Settle it beside your bear.',
       setup: function () {
         var e = { '0,0': sp(['bear', 'elk'], 'bear', ['forest', 'peak']), '0,1': sp(['salmon', 'hawk'], null, ['meadow', 'marsh']), '1,0': sp(['bear', 'fox'], null, ['forest', 'meadow']) };
         stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['elk', 'salmon', 'bear', 'fox'], need: 'bear', cannot: 'cannot make a bear pair' }); },
@@ -58,7 +58,7 @@
       debrief: 'Two bears side by side: 4 points. Take, place, settle.' },
     { id: 'key', title: 'Keystone acorn', par: 3,
       rule: 'An animal settled on a gold-rimmed one-land keystone earns an acorn.',
-      goal: 'Settle the fox and earn an acorn.',
+      goal: 'Take the fox. Settle it on the gold-rimmed tile for an acorn.',
       setup: function () {
         var e = { '0,0': sp(['fox', 'elk'], null, ['forest', 'peak']), '1,0': key('river', 'fox'), '0,1': sp(['bear', 'hawk'], null, ['meadow', 'marsh']) };
         stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'bear']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['bear', 'salmon']]], toks: ['elk', 'fox', 'bear', 'salmon'], need: 'fox', cannot: 'cannot earn this acorn' }); },
@@ -68,7 +68,7 @@
       debrief: 'Keystone: the fox earned an acorn, worth 1 point at the end.' },
     { id: 'acorn', title: 'Spend an acorn', par: 4,
       rule: 'An acorn lets you take any tile with any animal, not the column as dealt.',
-      goal: 'Settle a hawk on a river tile this turn.',
+      goal: 'Spend your acorn: take the river tile with the hawk, and settle it there.',
       setup: function () {
         var e = { '0,0': sp(['bear', 'elk'], null, ['forest', 'peak']), '0,1': sp(['fox', 'salmon'], null, ['meadow', 'marsh']), '1,0': sp(['elk', 'bear'], null, ['forest', 'meadow']) };
         stage({ env: e, acorns: 1, tiles: [[['river', 'marsh'], ['hawk', 'bear']], [['forest', 'peak'], ['elk', 'fox']], [['meadow', 'peak'], ['bear', 'salmon']], [['forest', 'marsh'], ['elk', 'fox']]], toks: ['fox', 'hawk', 'bear', 'elk'] }); },
@@ -78,7 +78,7 @@
       debrief: 'Acorn: any tile with any animal. The hawk went onto the river tile.' },
     { id: 'sweep', title: 'Sweep three', par: 1,
       rule: 'Three alike animals in the market may be swept away, once per turn. Four alike go by themselves.',
-      goal: 'Sweep the three elk out of the market.',
+      goal: 'Three elk are alike: sweep them away.',
       setup: function () {
         var e = { '0,0': sp(['fox', 'elk'], null, ['forest', 'peak']), '0,1': sp(['bear', 'hawk'], null, ['meadow', 'marsh']), '1,0': sp(['salmon', 'fox'], null, ['forest', 'meadow']) };
         stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'bear']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['bear', 'salmon']]], toks: ['elk', 'elk', 'elk', 'fox'] }); },
@@ -88,7 +88,7 @@
       debrief: 'Three alike swept for free: fresh animals came in.' },
     { id: 'land', title: 'Join the land', par: 3,
       rule: 'Each land scores 1 point per tile in its biggest joined group. Same land edge to same land edge.',
-      goal: 'Make one forest group of 3 tiles.',
+      goal: 'Take the forest tile. Join your two forests into one of 3.',
       setup: function () {
         var e = { '0,0': key('forest', 'elk'), '0,1': key('river', 'hawk'), '1,1': key('river', 'salmon'), '2,0': key('forest', 'bear') };
         stage({ env: e, tiles: [[['forest'], ['elk']], [['river'], ['hawk']], [['meadow'], ['fox']], [['peak'], ['bear']]], toks: ['elk', 'hawk', 'fox', 'bear'] }); },
@@ -98,7 +98,7 @@
       debrief: 'Forest, gap, forest: one group of 3 = 3 points.' },
     { id: 'bear', title: 'Bear pairs', par: 3,
       rule: 'Bears score only in groups of exactly two. A third bear in the group ruins it.',
-      goal: 'Score 11 points with two bear pairs.',
+      goal: 'Settle the bear so you have two separate pairs: 11 points.',
       setup: function () {
         var e = { '0,0': sp(['bear', 'elk'], 'bear'), '1,0': sp(['bear', 'hawk'], 'bear', ['forest', 'meadow']), '2,0': sp(['bear', 'fox'], null, ['peak', 'marsh']), '2,1': sp(['salmon', 'elk'], null, ['river', 'forest']),
           '3,1': sp(['bear', 'elk'], 'bear', ['meadow', 'river']), '3,2': sp(['bear', 'salmon'], null, ['marsh', 'forest']) };
@@ -109,7 +109,7 @@
       debrief: 'Two separate pairs: 11. A third bear in a pair would have scored 0.' },
     { id: 'hawk', title: 'Lone hawks', par: 3,
       rule: 'A hawk scores only if no other hawk touches it. More lone hawks score more.',
-      goal: 'Score 5 points from hawks.',
+      goal: 'Settle the hawk where it touches no other hawk: 5 points.',
       setup: function () {
         var e = { '0,0': sp(['hawk', 'elk'], 'hawk'), '1,0': sp(['hawk', 'bear'], null, ['forest', 'meadow']), '0,1': sp(['fox', 'salmon'], null, ['meadow', 'marsh']), '0,2': sp(['elk', 'bear'], null, ['river', 'peak']), '0,3': sp(['hawk', 'fox'], null, ['marsh', 'river']) };
         stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'elk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['bear', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['hawk', 'salmon', 'elk', 'fox'], need: 'hawk', cannot: 'scores no hawk points' }); },
@@ -119,7 +119,7 @@
       debrief: 'Two lone hawks: 5 points. Touching ones would have scored 0.' },
     { id: 'fox', title: 'Curious fox', par: 3,
       rule: 'A fox scores 1 for each different kind of animal beside it.',
-      goal: 'Score 3 points from your fox.',
+      goal: 'Settle the fox where three different animals touch it: 3 points.',
       setup: function () {
         var e = { '0,0': sp(['fox', 'elk'], null, ['forest', 'peak']), '1,0': sp(['bear', 'hawk'], 'bear', ['forest', 'meadow']), '0,1': sp(['elk', 'fox'], 'elk', ['meadow', 'marsh']), '-1,1': sp(['salmon', 'bear'], 'salmon', ['river', 'forest']), '2,0': sp(['fox', 'hawk'], null, ['peak', 'river']) };
         stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'bear']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['bear', 'salmon']]], toks: ['salmon', 'elk', 'fox', 'hawk'], need: 'fox', cannot: 'scores no fox points' }); },
@@ -128,18 +128,26 @@
       hints: ['Two fox spots. Which one has more different animals around it?', { say: 'Settle the fox on the left spot, among bear, elk and salmon.', target: function () { return G.stage === 'tok' ? $('#map [data-c="0,0"]') || $('#map .tgt') : guide(2)(); } }],
       debrief: 'Bear + elk + salmon beside it: 3 points.' }
   ];
-  lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
+  lessons.forEach(function (s) {
+    s.moves = function () { return L.n; };
+    var text = s.debrief;   // fewer than three stars always says why
+    Object.defineProperty(s, 'debrief', { get: function () { var st = GXST.state() || {}, over = L.n > s.par, W = ['', 'One star', 'Two stars'][st.stars]; return text + (W ? ' ' + W + ': ' + (st.hint ? 'you used ' + (st.hint > 1 ? st.hint + ' hints' : 'a hint') : '') + (st.hint && over ? ' and ' : '') + (over ? L.n + ' moves, ' + s.par + ' is enough' : '') + '.' : ''); } });
+  });
+  // a pair put back is not a move
+  var ou = window.undoTake; window.undoTake = function () { var h = UI.undo; ou(); if (L.on && h && !UI.undo) L.n = L.n0; };
+  var ot = window.take; window.take = function () { L.n0 = L.n; return ot.apply(this, arguments); };
   var go = function () {
     if (!(window.UI && window.render && window.GX && window.GXH && window.newGame && window.G !== undefined)) { setTimeout(go, 200); return; }
     // every entry point (title Tutorial button, menu, story Guide, the ? button) reaches tutStart in tutor.js, which opens the lessons once GXST is up
+    var slot = document.createElement('div'); slot.id = 'lslot'; $('#info').insertBefore(slot, $('#cards'));
     var qh = document.createElement('div'); qh.hidden = true; document.body.appendChild(qh);   // the bar is full on a phone: the '?' button opens the picker, so the extra Lessons button goes here (unseen)
-    GXST.init({ game: 'wildmark', recheck: true, qParent: qh, scenarios: lessons, keepClear: ['.gx-bar', '#mk', '#acts', '#line', '#cards'], settled: function () { return !!G && G.stage === 'pick' && !UI.aiRun && !UI.ghost; } });
+    GXST.init({ game: 'wildmark', recheck: true, qParent: qh, scenarios: lessons, phoneSlot: function () { return L.on ? slot.getBoundingClientRect() : null; }, settled: function () { return !!G && G.stage === 'pick' && !UI.aiRun && !UI.ghost; } });
     window.__wmLessons = true;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { try { var st = GXST.state(); if (st && st.open && st.phase === 'picker') GXST.close(); } catch (x) { } } });   // Esc closes the lesson picker (menu scenario closes surfaces with Esc)
     window.addEventListener('gxst', function (ev) {
       var t = ev.detail && ev.detail.type;
       if ((t === 'start' || t === 'retry') && L.on) setTimeout(function () { try { fitView(true); } catch (e) { } }, 60);
-      if (t === 'close' && L.on) { L.on = false; UI.lesson = null; UI.fast = false; window.ANIM = true; try { GXH.setEnabled(true); } catch (e) { } UI.mode = 'quick'; try { G = null; UI.mode = 'title'; showTitle(); } catch (e) { } }
+      if (t === 'close' && L.on) { L.on = false; document.documentElement.classList.remove('wm-les'); UI.lesson = null; UI.fast = false; window.ANIM = true; try { GXH.setEnabled(true); } catch (e) { } UI.mode = 'quick'; try { G = null; UI.mode = 'title'; showTitle(); } catch (e) { } }
     });
     var m = /[?&]lesson=([\w-]+)/.exec(location.search);
     if (m) { try { GXT.markDone('wildmark'); } catch (e) { } setTimeout(function () { GXST.start(m[1]); }, 400); }

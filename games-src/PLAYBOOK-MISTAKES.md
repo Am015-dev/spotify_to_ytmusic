@@ -7,6 +7,10 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | doorkick-dungeon | "include the 5 expansions, for now use the same assets"; he will make new pictures later | 4.13 |
+| 22 Dec | **sunglaze** | **"plays well"**; improve the storyline, a fair market, replayability | 3.9, 3.10, 3.11 |
+| 22 Dec | vinegrave | "design is awful, what are these shitty images? gameplay is horrible" (old sepia photos, all alike) | redesign; 4.12b |
+| 22 Dec | redline-rally | "does not feel like the real boardgame, design and gameplay is very confusing" (3rd rejection; our review gave it 7 to 9) | redesign (1.1); 4.0, 6.3b |
 | 22 Dec | deep-signal | "is it not exactly the same as Lantern Dive?" | parked; one game per original (1.4) |
 | 22 Dec | onyx-atelier | "what is the point of continue button?" | a stop must earn itself (4.5) |
 | 22 Dec | onyx-atelier | "should it not indicate when rival takes a favour?" | every rival gain is shown (4.4) |
@@ -103,8 +107,17 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     One story from the first stop to the last: the same 4 or 5 people, at most two short sentences before and one after a stop, and what is
     told happens in that stop's rules. A new map screen, not the old chapter map (he called it very ugly).
 
+3.10 Fair: nobody, me or a rival, starts with an advantage unless the stop says so and it holds for all. Difficulty = how well and how many
+    rivals play. A shop sells looks and tools with a trade-off (win rate with and without within 5 points, simulated), never strength, never
+    a weaker rival. No grinding: one pass through the journey earns everything. (Sunglaze sold up to 5 free points per game and dumber rivals.)
+3.11 Worth playing again: a choice of goals before the game, rivals with a style, one line on what decided it, the same deal again. No streaks,
+    no daily tasks. ONE journey per game, not a story and a journey side by side.
+
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.
+4.0 Start from the real table: list what lies in front of a player in the real game (his mat, what sits on it, what he moves with his hand)
+    and build THAT first. Redline showed speed, gear, engine and rivals as small dashboard boxes instead of the driver's mat with its gear
+    stick, engine and card row.
 4.1 The table is the screen: board, my mat and hand at my edge, rival's mat across, dice tray, supply, discard. Each has one place and never moves.
 4.2 A piece is one object everywhere: the same die, token, card and colour before the roll, after it, on the board, in cards, log and help.
     Pieces differ by shape AND colour and say their name when touched.
@@ -129,6 +142,9 @@ Hide the text: it must still look like people at a table.
 4.10 Menu: at most 6 entries (Continue, Rules, Lessons, Settings, New game, Leave). Settings on their own page. Nothing for developers in it.
     Title: one clear way to play, one to learn, one journey. Not a form of boxes.
 4.11 Text never lies on a picture, a texture or a smear: solid calm ground, always.
+4.13 New content without new pictures: name the new card after what an existing picture shows, give it its own empty art slot, and write
+    the owner a list of slots with ready prompts, so he can drop pictures in later without code changes.
+4.12b No old photographs or engravings cropped into tiles. One family of clear drawings; no two places or cards look alike.
 4.12 The picture is the thing it is named after (22 Dec: the first animal, a "wombat", was a beaver).
 
 ## 5. One set of numbers (replaces all others)
@@ -153,6 +169,8 @@ Hide the text: it must still look like people at a table.
     button in it, was twice as wide as its space.) For the laptop: `W=2048 H=1085 node scripts/turn-strip.js ...`.
 6.3 **A person who did not write the code answers**, with frame numbers: Is the thing I rolled the thing I use? Who did what? What moved
     without my tap? Can I name every piece? Hide the text: is it a table? Plus chapter 2 for the first game or lesson. One "no" = not done.
+6.3b A review score is not his yes. The reviewer first writes down how the real table looks and what a player does with his hands, then
+    compares. Readable and followable is not enough: "Would he recognise the game?" No = feel and gameplay at most 5.
 6.4 **One game to the owner's yes, then copy its solution.** Others may be worked on meanwhile, each with its OWN faults in the brief.
 6.5 **Draw the turn before code** when redesigning: 5-7 screens, what lies on the table, what moves, what is tapped.
 6.6 A row under 7 blocks deploy and blocks "ready". Out of time = "not done".
@@ -187,8 +205,8 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | - | please retest |
 | rampart-and-vine | **7 8 7 9 9 7** | - | please retest |
 | short-fuse | **7 8 9 8 8 7** | - | please retest |
-| redline-rally | **9 8 8 8 7 8** | - | please retest |
-| sunglaze | **8 8 7 8 9 8** | - | please retest |
+| redline-rally | 9 8 8 8 7 8 | - | owner NO (22 Dec), scores were wrong; table redesign in work |
+| sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
 | stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
 | kaiten-kitchen | 9 8 8 6 8 9 | - | in work |
@@ -202,12 +220,12 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | crown-city-smash | 6 7 6 8 8 7 | - | in work |
 | twin-thrones | 5 7 6 6 7 6 | - | staged first game in work |
 | gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
-| eternal-decks (Nine Sleepers) | 7 6 5 7 6 5 | - | real rules + staged first game pushed, in review |
-| perch-and-plume | 3 7 5 7 5 5 | - | fixed, in review |
-| sands-of-qamar | 3 5 7 6 7 4 | - | fixed, in review |
-| thornbound | 5 5 6 4 8 5 | - | fixed, in review |
+| eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
+| perch-and-plume | **7 7 8 7 7 7** | 7 7 8 8 7 5 | laptop hand to fix |
+| sands-of-qamar | 4 7 7 7 8 6 | 4 8 7 8 8 7 | lessons to fix |
+| thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
 | shipwreck-isle | 4 5 5 5 4 4 | - | in work |
-| vinegrave | 6 7 6 6 6 5 | - | fixed, to be reviewed |
+| vinegrave | 6 7 6 6 6 5 | - | owner NO (22 Dec); redesign in work |
 | final-approach | 7 7 8 6 8 6 | - | fixed, to be reviewed |
 | lantern-dive | 5 6 5 6 6 6 | - | takes over deep-signal's table and lesson |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
