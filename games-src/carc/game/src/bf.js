@@ -49,9 +49,8 @@ function ensureGlowVisible(){if(!myTurn('place')||UI.tw||UI.user)return;if([...d
   const m=measure();tweenView(viewFor({c:Math.max(MINC,UI.view.s*100),cx:g[0].x+.5,cy:g[0].y+.5},m),300)}
 function refit(anim){if(!G||!G.order.length)return;UI.user=false;tweenView(fitTarget(),anim?420:0)}
 function zoomTile(k,anim){const m=measure(),[x,y]=unkey(k),ph=PHONE();
-  if(innerWidth>=1024){const pv=pcView();if(pv&&pv.s*100>=110){tweenView(pv,anim?380:0);return}   // PC: the whole valley when it still reads, else a 3x3 patch around the tile, always inside the safe area (the tile used to sit mid-screen with the valley running off the right and bottom edge)
-    tweenView(frameCells([[x-1,y-1],[x+1,y+1]],110,PCMAX),anim?380:0);return}
-  const room=m.H-topSafe()-botSafe(),c=Math.min(Math.max(UI.view.s*100,Math.min(m.W*(ph?.64:.2),room*(ph?.55:.45),ph?270:220)),room-16);tweenView(focusView(x+.5,y+.5,c),anim?380:0)}
+  if(innerWidth>=1024){camSpot(x,y,anim?380:0);return}   // PC: same scale at a placement, a pan only when the tile is off screen (follower spots are screen-sized)
+  const room=m.H-topSafe()-botSafe(),c=Math.min(Math.max(UI.view.s*100,Math.min(m.W*(ph?.64:.2),room*(ph?.55:.45),ph?270:220)),room-16);tweenView(focusView(x+.5,y+.5,c),anim?380:0)}   // phone: close up, or the follower spots cannot be told apart
 // ---------- camera follow (W426): frame the spots near the last tile, zoom in on the chosen spot, ease back out, follow the rival ----------
 const PHONE=()=>innerWidth<700;
 function topSafe(){const s=$('#status'),b=boardEl();if(!s||!b||!s.offsetHeight)return 76;const i=s.querySelector('.ins'),bt=Math.max(s.getBoundingClientRect().bottom,i?i.getBoundingClientRect().bottom:0);return Math.max(40,bt-b.getBoundingClientRect().top+8)}   // the instruction line can overflow the banner box
@@ -59,6 +58,7 @@ const LESSON_BAND=156;   // phone: the lesson card lives in the band just above 
 function lessonBand(){return innerWidth<700&&window.GXST&&GXST.active&&GXST.active()?LESSON_BAND:0}
 function botSafe(){const h=$('#hand'),rc=$('#recentre'),rh=rc&&rc.offsetHeight&&getComputedStyle(rc).bottom!=='auto'?rc.offsetHeight+14:0;if(!h||getComputedStyle(h).position!=='absolute')return rh+lessonBand();return h.offsetHeight+18+rh+lessonBand()}   // keep glows clear of the Recentre button too
 function frameCells(cells,cmin,cmax){UI.camBot=botSafe();const m=measure();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of cells){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  if(innerWidth>=1024&&G&&G.order.length>1&&!UI.free){cmax=Math.min(cmax,UI.view.s*100);cmin=Math.min(cmin,cmax)}   // the board never zooms in by itself
   const top=topSafe(),bot=botSafe(),aw=m.W-24,ah=m.H-top-bot-12,c=Math.max(cmin,Math.min(cmax,Math.min(aw/(x1-x0+1),ah/(y1-y0+1)))),s=c/100;return {s,x:m.W/2-(x0+x1+1)/2*100*s,y:top+ah/2-(y0+y1+1)/2*100*s}}
 function aimCells(){const last=unkey(G.order[G.order.length-1]);const g=UI.legal.filter(q=>q.r===UI.rot).map(q=>{let rk=0;try{rk=pvRank(prevCalc(q.x,q.y,UI.rot))}catch(e){}return {q,rk,d:Math.hypot(q.x-last[0],q.y-last[1])}}).sort((a,b)=>a.d-b.d);
   if(!g.length)return [last];let best=g[0];for(const e of g)if(e.rk>best.rk)best=e;const set=g.filter(e=>e.d<=2.3).slice(0,6);if(!set.length)set.push(g[0]);if(best.rk>0&&!set.includes(best))set.push(best);
@@ -83,7 +83,8 @@ function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
 function camArea(k,ms){if(UI.user||!G||UI.show)return;camValley(null,unkey(k),ms)}
-function recentre(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
+function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
+function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
 // ---------- drawing a tile (rotated by its placement) ----------
 const tileInner=(t,r)=>{TXR=r|0;const o=`<g transform="rotate(${r*90} 50 50)">${tileSVG(t)}</g>`;TXR=0;return o};

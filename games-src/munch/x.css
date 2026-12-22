@@ -66,3 +66,37 @@ html.rd:not(.ph) .stp i{white-space:normal}
 .xtell{background:var(--xc);color:#fff!important;border-radius:8px;padding:4px 10px!important}
 html.rd:not(.ph) .arena:has(>.vs)>.fbtns:has(.tameb){display:grid!important;grid-template-columns:1fr 1fr;width:auto!important}
 @media (max-width:1499px){html.rd:not(.ph) .arena .sline .dhere{position:absolute;left:100%;top:50%;translate:0 -50%;white-space:nowrap;font-size:15px}}
+/* a new expansion card: a ribbon row under the title, a dark title plate in its colour; a borrowed picture is mirrored so it does not read as the old card */
+.card .xr{display:block;background:var(--xc);color:#fff;font:800 14px/1 var(--title);text-align:center;padding:3px 2px;letter-spacing:.02em;white-space:nowrap;border-top:1px solid #fff3d2;border-bottom:1px solid #fff3d2;pointer-events:none}
+.card.stg .xr,.zoom .card .xr,.bfrc .card .xr{font-size:17px;padding:5px}
+html.ph .pile .card .xr,html.ph .tableau .card .xr,html.ph .ghost .card .xr,html.ph .bffly .card .xr{font-size:13px}
+.card.x3{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+html.rd .card.x3.stg{grid-template-rows:auto auto minmax(var(--awmin,80px),1fr) auto auto!important}
+html.rd .pile>.card.x3{grid-template-rows:auto auto minmax(40px,1fr)!important}
+html.rd .mine .hand>.card.x3{grid-template-rows:auto auto minmax(34px,1fr)!important}
+html.rd .mine .hand.rdtxt>.card.x3{grid-template-rows:auto auto minmax(56px,1fr) auto!important}
+html.rd.ph .mine .hand.rdtxt>.card.x3{grid-template-rows:auto auto minmax(44px,1fr) auto!important}
+html .card.x3 .cn{background:color-mix(in srgb,var(--xc) 45%,#120a05)!important}
+.card.xb .aw .art,.card.xb .aw img{scale:-1 1}
+.gchip.x3{border:2px solid var(--xc)}
+.gchip .xr,.stp .xr{background:var(--xc);color:#fff;border-radius:6px;padding:2px 6px;font:700 14px/1.1 var(--title);margin-left:6px;white-space:nowrap}
+html.ph .gchip.x3{border-width:3px}
+/* phone table: a stage card keeps rd.css's four rows; the ribbon sits in the picture's top right corner, not in a row of its own */
+html.rd.ph .arena .card.stg.x3{grid-template-rows:auto minmax(var(--awmin,80px),1fr) auto auto!important}
+html.rd.ph .arena .card.stg.x3 :is(.cn,.aw,.kind,.cx){grid-column:1}html.rd.ph .arena .card.stg.x3 .cn{grid-row:1}html.rd.ph .arena .card.stg.x3 .xr{grid-column:1;grid-row:2;align-self:start;justify-self:end;z-index:3;width:max-content;margin:5px 5px 0 0;padding:3px 8px;border:1px solid #fff3d2;border-radius:8px;font-size:14px}
+html.rd.ph .arena .card.stg.x3 .aw{grid-row:2}html.rd.ph .arena .card.stg.x3 .kind{grid-row:3}html.rd.ph .arena .card.stg.x3 .cx{grid-row:4}
+/* phone: the dungeon in a fight is one line; outside a fight it lies large beside the door */
+html.rd.ph .dung.slim{height:30px;grid-template-columns:1fr}
+html.rd.ph .dung.slim .dtx{display:flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;min-width:0}
+html.rd.ph .dung.slim .dtx b{font-size:15px;flex:none}
+html.rd.ph .dung.slim .dtx span{display:block;font-size:14px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+html.rd.ph .dung:not(.slim):not(.none){height:78px;grid-template-columns:92px minmax(0,1fr)}
+html.rd.ph .dung:not(.slim):not(.none) .dpic{height:74px}
+html.rd.ph .dung:not(.slim):not(.none) .dtx b{font-size:17px}
+html.rd.ph .dung:not(.slim):not(.none) .dtx span{font-size:15px;line-height:1.15;-webkit-line-clamp:3}
+/* phone hand: a long name (17+ characters) drops a size so it stays on two lines */
+html.rd.ph .mine .hand>.card .cn.ln{font-size:14px!important;line-height:1.05!important;letter-spacing:-.01em}
+/* the large dungeon takes table height on the phone: the door fits what is left, the decks keep their counts */
+html.rd.ph .tbl.hasdun .felt:not(:has(.vs)) .arena .bfdoor{height:min(326px,calc(100% - 6px))!important}
+html.rd.ph .tbl.hasdun .felt:not(:has(.vs)) .pile .dn{display:none!important}
+html.rd.ph .tbl.hasdun .felt:not(:has(.vs)) .pile{gap:0!important;justify-content:flex-start!important}html.rd.ph .tbl.hasdun .felt:not(:has(.vs)) .pile .lbl{margin:-10px auto 0!important;position:relative;z-index:3}
