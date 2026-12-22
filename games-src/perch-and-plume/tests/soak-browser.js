@@ -1,7 +1,7 @@
 // Games through the real page flow (animations, rival turns, recaps) at high speed with the December birds dealt first; prints the state on any stall.
 //   node tests/soak-browser.js <url> [seconds=50] [tabs=4]
 const { chromium } = require('playwright'); const [URL, SEC = 50, TABS = 4] = process.argv.slice(2);
-(async () => { const b = await chromium.launch(); let bad = 0, games = 0;
+(async () => { const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}); let bad = 0, games = 0;
   await Promise.all(Array.from({ length: +TABS }, async (_, t) => { const c = await b.newContext({ viewport: { width: 402, height: 724 } }); await c.addInitScript(() => { localStorage.setItem('pp-played', '1'); localStorage.setItem('gns-prefs', JSON.stringify({ anim: 'fast', ai: 'fast' })); });
     const p = await c.newPage(); p.on('pageerror', e => { bad++; console.log('PAGE ERROR', e.message); }); await p.goto(URL); await p.waitForFunction(() => typeof startGame === 'function' && typeof PP !== 'undefined');
     const r = await p.evaluate(async ({ sec, t }) => { const out = { games: 0, stall: null }, end = Date.now() + sec * 1000; let seed = 100 * (t + 1);
