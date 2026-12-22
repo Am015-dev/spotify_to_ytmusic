@@ -112,21 +112,44 @@ function aiWyrm(s){const lv=lvOf(s),w=G.wyr,dirs=wyrmDirs();if(!dirs.length)retu
       let h=0;for(const f of G.figs)if(G.sk[f.s]===n&&f.p===s)h+=figWorth(f,lv);dmg=Math.max(dmg,h)}v-=.5*dmg}
     if(v>bv+1e-9){bv=v;best=[d]}else if(Math.abs(v-bv)<=1e-9)best.push(d)}
   return {act:'wyrm',d:best[rnd(best.length)]}}
-// the best lady / gate / sprite move for seat s (null when there is none)
+// tower tile and the four lines up to h tiles (gaps do not block): the placed tiles reached
+function towTiles(q,h){const [x,y]=unkey(q),t=[q];for(let d=0;d<4;d++)for(let j=1;j<=h;j++){const k=key(x+DX[d]*j,y+DY[d]*j);if(G.tiles[k])t.push(k)}return t}
+// the cap step after a floor: the best rival figure (or tower top) the new floors reach; {act:'nocap'} when none
+function aiCap(s){const lv=lvOf(s),top=Math.max(...G.pl.map(q=>q.score));let best=null,bv=-Infinity;
+  for(const m of validMoves(s)){if(m.act!=='cap'&&m.act!=='captop')continue;
+    let v,o;
+    if(m.act==='cap'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f)continue;o=f.p;v=figWorth(f,lv)}
+    else{const f=G.tow[m.q].f;if(!f)continue;o=f.p;v=2.5}
+    if(o===s)continue;
+    if(P(o).pris.some(q=>q.p===s))v+=2;
+    if(P(o).score===top)v*=1.2;
+    if(v>bv){bv=v;best=m}}
+  return best||{act:'nocap'}}
+// the best lady / gate / sprite / tower move for seat s (null when there is none)
 function extraFig(s,lv){const cache={};let best=null;
   for(const m of figMoves(s)){let v;
     if(m.act==='lady'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f||f.p===s)continue;v=figWorth(f,lv);const F=G.fd[find(f.s)];if(F&&F.oe&&F.oe.length===0)v*=1.2}
     else if(m.act==='gate'){const r=find(m.s),ck=r+'|'+m.k;if(!(ck in cache))cache[ck]=figValue(m.k,descRoot(r,lv),[],s,lv);v=cache[ck]}
     else if(m.act==='spr'){const sv=q=>{const d=descRoot(find(q.s),lv);return 1.2*Math.min(4,tilesLeft()/G.np)*.7+3*((d.ty==='M'||d.ty==='F')?.5:d.p)};v=sv(m);
       const cur=G.spr&&G.spr.id&&G.figs.find(q=>q.p===s&&q.s+q.k+q.p===G.spr.id);if(cur)v-=sv(cur)}   // already with me: only the gain counts
+    else if(m.act==='tower'){const W=G.tow[m.q],tl=towTiles(m.q,W.h+1),top=Math.max(...G.pl.map(q=>q.score));let rb=null,rv=0,own=0;
+      for(const f of G.figs){if(!tl.includes(G.sk[f.s])||!isFol(f.k))continue;const fw=figWorth(f,lv);
+        if(f.p!==s){const val=fw*(P(f.p).score===top?1.2:1)+(P(f.p).pris.some(q=>q.p===s)?2:0);if(!rb||val>rv){rb=f;rv=val}}
+        else if(fw>6)own=1}
+      if(rb)v=rv+.1;else if(own)v=.3;else continue}
+    else if(m.act==='top'){if(m.k!=='f'||P(s).sup.f<=2)continue;const W=G.tow[m.q],[tx,ty]=unkey(m.q);let sum=0;
+      for(const f of G.figs){if(f.p!==s||!isFol(f.k))continue;const [fx_,fy_]=unkey(G.sk[f.s]);if(Math.max(Math.abs(fx_-tx),Math.abs(fy_-ty))<=W.h+2)sum+=figWorth(f,lv)}
+      v=.5*sum-2.5}
     else continue;
     if(!best||v>best.v)best={m,v}}
   return best}
 function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
-  if(G.step==='place'){const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
+  if(G.step==='place'){if(G.tow&&lvOf(s)!=='easy'&&P(s).score>=6&&tilesLeft()>G.np*4){const b=buyMoves().find(m=>P(s).sup.f<=1||m.k==='big');if(b)return b}
+    const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
   if(G.step==='wyrm')return aiWyrm(s);
+  if(G.step==='cap')return aiCap(s);
   if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s);
-    if(G.wyr){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||rnd(3)===0))return e.m}
+    if(G.wyr||G.tow){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||rnd(3)===0))return e.m}
     if(ok)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}
   return null}
 // is it time to call the abbot home? When little more can come and there is still time to use him again
@@ -135,7 +158,7 @@ function abbotHome(s){if(!figMoves(s).some(m=>m.act==='abb'))return null;const r
 // follower choice on an already placed tile (used when no plan exists, e.g. a human asks the advisor after placing)
 function bestFigNow(s,lvIn){const lv=lvIn||lvOf(s);const T=G.tiles[G.cur.k];let best={act:'skip'},bv=0;
   for(const m of figMoves(s)){if(m.act!=='fig')continue;const r=find(T.s0+m.l);const v=figValue(m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}
-  if(G.wyr){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
+  if(G.wyr||G.tow){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
   return best.act==='skip'?abbotHome(s)||best:best}
 // ---------- the advisor: the normal computer's choice, in plain words ----------
 function adviceText(plan,s){const bits=[];const nm=i=>P(i).nm;
