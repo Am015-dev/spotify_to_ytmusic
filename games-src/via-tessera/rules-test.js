@@ -49,13 +49,13 @@ ok(count(D.ROUTES, r => r.a === 'caput' || r.b === 'caput') === 6, 'capital has 
 ok(D.SLOTS === 12 && D.HOUSES === 15 && D.DISPLAY === 7, '12 storehouse spaces, 15 houses, 7 display slots');
 ok(JSON.stringify(D.PRICE) === JSON.stringify({ brick: 3, food: 4, tool: 5, wine: 6, cloth: 7 }), 'roof prices 3/4/5/6/7');
 
-ok(JSON.stringify(D.BONUS_COIN) === JSON.stringify({ brick: 2, food: 2, tool: 2, wine: 1, cloth: 1 }), 'tax coins: 2 / 2 / 2 / 1 / 1');
+ok(JSON.stringify(D.BONUS_COIN) === JSON.stringify({ brick: 2, food: 2, tool: 2, wine: 2, cloth: 1 }), 'tax coins: cloth 1, every other good 2');
 
 // ---------- the small map, seats and turn order ----------
 { VT.useMap('small');
   ok(D.CITIES.length === 26 && ['A', 'B', 'C', 'D'].map(L => count(D.CITIES, c => c.L === L)).join() === '7,8,10,0', 'small map: 25 cities, A7 B8 C10, no D');
   ok(D.PROVS.length === 11 && D.PROVS.every(p => { const n = count(D.CITIES, c => c.p === p.id); return n === 2 || n === 3; }), 'small map: 11 regions of 2-3 cities');
-  ok(count(D.ROUTES, r => r.t === 'land') === 40 && count(D.ROUTES, r => r.t === 'sea') === 22 && new Set(D.ROUTES.map(r => r.t + [r.a, r.b].sort())).size === 62, 'small map: 40 roads, 22 sea lanes, no line twice');
+  ok(count(D.ROUTES, r => r.t === 'land') === 40 && count(D.ROUTES, r => r.t === 'sea') === 23 && new Set(D.ROUTES.map(r => r.t + [r.a, r.b].sort())).size === 63, 'small map: 40 roads, 23 sea lanes, no line twice');
   for (const m of ['small', 'large']) { VT.useMap(m); const s = new Set(['caput']); for (let k = 0; k < 40; k++) D.ROUTES.forEach(r => { if (s.has(r.a) || s.has(r.b)) { s.add(r.a); s.add(r.b); } }); ok(s.size === D.CITIES.length, m + ' map: every city can be reached'); }
   ok(VT.newGame({ seed: 1 }).map === 'small' && VT.newGame({ seed: 1, np: 2, map: 'large' }).map === 'small', '2 players use the small map');
   ok([3, 4, 5].every(n => VT.newGame({ seed: 1, np: n }).map === 'large') && VT.newGame({ seed: 1, np: 4, map: 'small' }).map === 'small' && VT.newGame({ seed: 1, np: 5, map: 'small' }).map === 'large', '3 to 5 use the large map; 3 and 4 may choose the small one');
@@ -182,16 +182,25 @@ G.pl[0].coins = 99; G.pl[0].goods = { brick: 3, food: 3, tool: 2, wine: 2, cloth
 playAct(G, 'arch'); VT.performMove(G, { t: 'mdone' }); if (VT.canBuild(G, 0, tgt)) VT.performMove(G, { t: 'build', c: tgt });
 ok(G.pl[0].houses.length === 15 && G.ender === 0, 'the 15th house ends the game');
 
-// ---------- gauntlet ----------
-const N = process.env.QUICK ? 6 : 40; let wins = [0, 0, 0, 0, 0], turns = 0, bad = 0;
-for (let g = 0; g < N; g++) {
-  const np = [2, 2, 3, 2, 4, 5][g % 6], L = Array(np).fill('normal'); if (g % 4 === 3) L[0] = 'easy';
-  const H = VT.newGame({ seed: 100 + g, np, map: g % 12 > 5 ? 'small' : 'large', ai: L, first: g % np }); let n = 0;
-  while (H.phase === 'play' && n++ < 9000) { VT.performMove(H, VAI.choose(H, L[VT.sideToAct(H)])); const e = VT.checkInvariants(H); if (e.length) { bad++; console.log('INVARIANT', e); break; } }
-  if (H.phase !== 'end') { bad++; console.log('game did not end', g); }
-  wins[VT.winner(H)]++; turns += H.turn / np;
-}
-ok(bad === 0, 'gauntlet: ' + N + ' games end with no broken invariant');
-console.log(`gauntlet ${N} games: wins ${wins}, average rounds ${(turns / N).toFixed(1)}`);
-console.log((fail ? 'FAIL' : 'PASS') + ` rules-test: ${pass} passed, ${fail} failed`);
-process.exit(fail ? 1 : 0);
+// ---------- optional rules: early scoring, start with coins ----------
+{ const herald = (G, coins) => { const pi = G.cur; G.pend = null; G.pl[pi].coins = coins; G.pl[pi].goods.food = 0; const c0 = G.pl[pi].coins; playAct(G, 'trib'); return G.pl[pi].coins - c0; };
+  let G = VT.newGame({ seed: 5, first: 0, np: 3, early: true }); ok(G.early.pts.join() === ',,', 'early scoring: nothing noted at the start');
+  ok(herald(G, 100) === 0 && G.early.pts[0] === VT.score(G, 0).total && !G.early.paid, 'early scoring: the first Herald notes the points, nothing is paid yet');
+  const first = G.early.pts[0]; herald(G, 100); const c = G.pl.map(p => p.coins); G.cur = 2; G.pl[2].coins = 0; G.pend = null; playAct(G, 'trib');
+  ok(G.early.paid && G.pl[0].coins === c[0] + 2 && G.pl[1].coins === c[1] + 2 && G.pl[2].coins === 1, 'early scoring: two tie for first, both get 2; the next gets 1');
+  G.cur = 0; G.pend = null; G.pl[0].coins = 300; const c2 = G.pl[0].coins; playAct(G, 'trib'); ok(G.early.pts[0] === first && G.pl[0].coins === c2, 'early scoring: only the first Herald counts, and it pays once');
+  const plain = JSON.parse(JSON.stringify(G)); delete plain.early; ok(VT.score(G, 0).total === VT.score(plain, 0).total, 'early scoring never counts for the final score');
+  G = VT.newGame({ seed: 5, first: 1, np: 4, rich: true });
+  ok(G.pl.map(p => p.coins).join() === '28,25,26,27' && G.pl.every(p => VT.nGoods(p) === 0 && VT.room(p) === 8), 'coins, no goods: 25 to 28 coins from the start player on, no goods, 8 free spaces');
+  const a = VT.newGame({ seed: 9 }), b = VT.newGame({ seed: 9, early: false, rich: false }); ok(JSON.stringify(a) === JSON.stringify(b) && !('early' in a) && !('rich' in a), 'switches off = the base game'); }
+
+// ---------- gauntlet: computer games on all cores (tools/gauntlet.js) ----------
+const N = process.env.QUICK ? 6 : 40, list = [];
+for (let g = 0; g < N; g++) { const np = [2, 2, 3, 2, 4, 5][g % 6], lv = Array(np).fill('normal'); if (g % 4 === 3) lv[0] = 'easy'; list.push({ seed: 100 + g, np, map: g % 12 > 5 ? 'small' : 'large', lv, first: g % np, set: 'base' }); }
+for (const [set, o] of [['early', { early: true }], ['rich', { rich: true }], ['early+rich', { early: true, rich: true }]]) for (let g = 0; g < (process.env.QUICK ? 2 : 10); g++) list.push(Object.assign({ seed: 300 + g, np: 2 + g % 4, lv: Array(2 + g % 4).fill('normal'), first: 0, set }, o));
+require('./tools/gauntlet.js').all(list).then(rs => {
+  const by = {}; rs.forEach(r => (by[r.o.set] = by[r.o.set] || []).push(r));
+  for (const s in by) { const bad = by[s].filter(r => r.err); bad.forEach(r => console.log('BROKEN', s, r.o.seed, r.err)); ok(!bad.length, 'gauntlet ' + s + ': ' + by[s].length + ' games end with no broken rule'); console.log(`gauntlet ${s}: ${by[s].length} games, ${(by[s].reduce((a, r) => a + r.turns, 0) / by[s].length).toFixed(1)} rounds`); }
+  console.log((fail ? 'FAIL' : 'PASS') + ` rules-test: ${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+});

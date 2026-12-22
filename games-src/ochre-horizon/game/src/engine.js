@@ -38,9 +38,11 @@
     for (var i0 = 0; i0 < N; i0++) { pls.push(newPlayer()); pls[i0].name = i0 === 0 ? 'You' : (o.names && o.names[i0 - 1]) || (N === 2 ? 'Rival' : 'Rival ' + i0); if (N === 1) pls[i0].tr = 14; }
     G = { v: 3, claims: {}, solo: N === 1, seed: o.seed >>> 0 || 1, rs: o.seed >>> 0 || 1, gen: 1, phase: 'setup', first: 0, turn: 0, acts: 0, temp: TEMP_MIN, oxy: 0, oceans: 0,
       tiles: {}, deck: [], discard: [], pl: pls, milestones: {}, awards: [], q: [], pending: null, log: [], ev: [],
-      opts: { draft: !!o.draft, corpsDealt: o.corpsDealt || 2 }, draft: null, over: false, final: null, stats: { std: 0, cards: 0 } };
-    G.deck = shuffle(DATA.cards.map(function (c) { return c.id; }));
-    var corps = shuffle(DATA.corps.filter(function (c) { return !c.beginner; }).map(function (c) { return c.id; }));
+      opts: { draft: !!o.draft, corpsDealt: o.corpsDealt || 2, basic: !!o.basic }, draft: null, over: false, final: null, stats: { std: 0, cards: 0 } };
+    if (G.opts.basic) pls.forEach(function (P) { RES.forEach(function (r) { P.prod[r] = 1; }); });   // the simple start: no corporate block, everybody makes 1 of each
+    var inPlay = function (c) { return !(G.opts.basic && c.block); };
+    G.deck = shuffle(DATA.cards.filter(inPlay).map(function (c) { return c.id; }));
+    var corps = shuffle(DATA.corps.filter(function (c) { return !c.beginner && inPlay(c); }).map(function (c) { return c.id; }));
     if (G.solo) neutrals();
     for (var p = 0; p < N; p++) {
       var oc = corps.splice(0, G.opts.corpsDealt);
@@ -52,12 +54,15 @@
   }
   // the neutral towns of a solo game count for a company that earns with every city on the planet
   function neutralTowns(p) { effects(p).forEach(function (x) { if (x.e.e === 'onTile' && x.e.t === 'city' && x.e.any) queueOps(p, x.e.do.concat(x.e.do), x.src); }); }
-  // solo: two neutral towns with a garden each stand on the planet before I begin (one counted from the top left, one from the bottom right)
+  // solo: two neutral towns with a garden each. Four cards are turned over and dropped: the price of the first counts free land from the top left, the
+  // second from the bottom right; the third and fourth count the free neighbours, clockwise from the upper left
   function neutrals() {
-    [MAP.order, MAP.order.slice().reverse()].forEach(function (ord) {
-      var land = ord.filter(function (s) { var S = sp(s); return !S.ocean && !S.reserved && !G.tiles[s] && !S.adj.some(function (a) { return G.tiles[a]; }); });
-      var c = land[Math.floor(rnd() * 20)]; G.tiles[c] = { t: 'city', o: -2 };
-      var near = sp(c).adj.filter(function (a) { return !sp(a).ocean && !sp(a).reserved && !G.tiles[a]; }); G.tiles[near[Math.floor(rnd() * near.length)]] = { t: 'greenery', o: -2 };
+    var cs = draw(4), at = function (l, k) { return l[(Math.max(1, CARDS[cs[k]].cost) - 1) % l.length]; }; G.discard = G.discard.concat(cs);
+    var free = function (a) { return !sp(a).ocean && !sp(a).reserved && !G.tiles[a]; }, CW = [[0, -1], [1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0]];
+    [MAP.order, MAP.order.slice().reverse()].forEach(function (ord, k) {
+      var c = at(ord.filter(function (s) { return free(s) && sp(s).adj.some(free) && !sp(s).adj.some(function (a) { return G.tiles[a] && G.tiles[a].t === 'city'; }); }), k); G.tiles[c] = { t: 'city', o: -2 };
+      var near = CW.map(function (d) { return sp(c).adj.filter(function (a) { return sp(a).q === sp(c).q + d[0] && sp(a).r === sp(c).r + d[1]; })[0]; }).filter(function (a) { return a && free(a); });
+      G.tiles[at(near, k + 2)] = { t: 'greenery', o: -2 };
     });
   }
   function draw(n) { var out = []; for (var i = 0; i < n; i++) { if (!G.deck.length) { G.deck = shuffle(G.discard); G.discard = []; } if (!G.deck.length) break; out.push(G.deck.pop()); } return out; }
@@ -220,7 +225,7 @@
     ev({ k: 'tile', p: p, s: s, t: t, gains: gains });
     log(p, who(p) + ' placed ' + (t === 'special' ? 'a special tile' : t === 'ocean' ? 'an ocean' : 'a ' + t) + (S.name ? ' on ' + S.name : '') + (gains.length ? ' (+' + gains.join(', +') + ')' : '') + '.');
     var front = [];
-    if (t === 'greenery') front.push({ p: p, op: { op: 'oxy', n: 1 }, src: 'tile' });
+    if (t === 'greenery' && !(G.solo && G.phase === 'final')) front.push({ p: p, op: { op: 'oxy', n: 1 }, src: 'tile' });   // alone, the last gardens come too late for the air
     if (t === 'ocean') { G.oceans++; rate(p, 1); }
     if (d && d.flood) { var by = []; S.adj.forEach(function (a) { var T = G.tiles[a]; if (T && T.o >= 0 && T.o !== p && by.indexOf(T.o) < 0) by.push(T.o); }); if (by.length) front.push({ p: p, op: { op: 'rres', r: 'mc', n: d.flood, who: by, may: true }, src: d.src }); }
     if (d && d.mine) metal(s).forEach(function (r) { front.push({ p: p, op: { op: 'prod', r: r, n: 1 }, src: src }); });
@@ -264,8 +269,9 @@
           if (G.solo) { log(p, 'The neutral company takes the loss.'); if (o.op === 'steal') { P[o.r] += o.n; ev({ k: 'gain', p: p, r: o.r, n: o.n }); } break; }
           var tg = targets(p, o);
           if (!tg.length) { log(p, 'Nobody had ' + RW[o.r] + ' to lose.'); break; }
-          if (tg.length === 1 && !o.may) { hit(p, tg[0], o); break; }
-          G.pending = { p: p, h: 'target', d: { op: o.op, r: o.r, n: o.n, who: tg, may: !!o.may, src: it.src } }; break;
+          if (o.op === 'rprod' && tg.length === 1) { hit(p, tg[0], o); break; }   // a production loss must happen; taking cubes is up to me: all, some or none, from anybody
+          if (o.op === 'rres' && !o.who && P[o.r] > 0) tg = tg.concat([p]);
+          G.pending = { p: p, h: 'target', d: { op: o.op, r: o.r, n: o.n, who: tg, may: o.op !== 'rprod', src: it.src } }; break;
         }
         case 'temp': raise(p, 'temp', o.n); break;
         case 'oxy': raise(p, 'oxy', o.n); break;
@@ -291,8 +297,8 @@
         case 'rcard': case 'take': {
           if (G.solo) { log(p, 'The neutral company takes the loss.'); if (o.op === 'take') give(p, it.src, o.n); break; }
           var lt = lootable(p, o, it.src); if (!lt.length) break;
-          var rd = { op: o.op, kind: o.kind, n: o.n, list: lt, src: it.src };
-          if (lt.length === 1) loot(p, lt[0], rd); else G.pending = { p: p, h: 'rescard', d: rd };
+          var rd = { op: o.op, kind: o.kind, n: o.n, list: lt, src: it.src, may: o.op === 'rcard' };
+          if (lt.length === 1 && !rd.may) loot(p, lt[0], rd); else G.pending = { p: p, h: 'rescard', d: rd };
           break;
         }
         case 'copyprod': { var cp = copyable(p, it.src); if (cp.length === 1) { G.q = items(p, prodOps(p, cp[0]), cp[0]).concat(G.q); log(p, who(p) + ' repeated ' + card(cp[0]).name + '.'); } else if (cp.length) G.pending = { p: p, h: 'copy', d: { cards: cp, src: it.src } }; break; }
@@ -439,7 +445,7 @@
       if (G.pending.h === 'place') d.spaces.forEach(function (s) { out.push({ t: 'place', s: s }); });
       else if (G.pending.h === 'choose') d.ok.forEach(function (i) { out.push({ t: 'choose', i: i }); });
       else if (G.pending.h === 'target') { d.who.forEach(function (q) { out.push({ t: 'target', p: q }); }); if (d.may) out.push({ t: 'target', p: -1 }); }
-      else if (G.pending.h === 'rescard') d.list.forEach(function (x) { out.push({ t: 'rescard', p: x.p, id: x.id }); });
+      else if (G.pending.h === 'rescard') { d.list.forEach(function (x) { out.push({ t: 'rescard', p: x.p, id: x.id }); }); if (d.may) out.push({ t: 'rescard', p: -1, id: '' }); }
       else if (G.pending.h === 'copy') d.cards.forEach(function (id) { out.push({ t: 'copy', id: id }); });
       else if (G.pending.h === 'hand') { P.hand.forEach(function (id) { out.push({ t: 'hand', id: id }); }); out.push({ t: 'hand', id: null }); }
       else if (G.pending.h === 'amount') for (var am = 1; am <= d.max; am++) out.push({ t: 'amount', n: am });
@@ -499,8 +505,8 @@
       if (m.t === 'place' && pd.h === 'place' && d.spaces.indexOf(m.s) >= 0) { G.pending = null; if (d.t === 'claim') { G.claims[m.s] = p; ev({ k: 'claim', p: p, s: m.s }); log(p, who(p) + ' marked a space.'); } else placeTile(p, d.t, m.s, d.t === 'special' || d.src && card(d.src) && card(d.src).vp && card(d.src).vp.per === 'adjOcean' ? d.src : null, d); }
       else if (m.t === 'choose' && pd.h === 'choose' && d.ok.indexOf(m.i) >= 0) { G.pending = null; G.q = items(p, d.opts[m.i], d.src, d.tgt).concat(G.q); }
       else if (m.t === 'pickres' && pd.h === 'pickres' && d.cards.indexOf(m.id) >= 0) { G.pending = null; give(p, m.id, d.n); }
-      else if (m.t === 'target' && pd.h === 'target' && (d.who.indexOf(m.p) >= 0 || d.may && m.p === -1)) { G.pending = null; if (m.p >= 0) hit(p, m.p, d); }
-      else if (m.t === 'rescard' && pd.h === 'rescard' && d.list.some(function (x) { return x.p === m.p && x.id === m.id; })) { G.pending = null; loot(p, m, d); }
+      else if (m.t === 'target' && pd.h === 'target' && (d.who.indexOf(m.p) >= 0 || d.may && m.p === -1)) { if (m.n !== undefined && !(m.n >= 1 && m.n <= d.n && m.n === Math.floor(m.n) && (d.op !== 'rprod' || m.n === d.n))) return false; G.pending = null; if (m.p >= 0) hit(p, m.p, m.n ? { op: d.op, r: d.r, n: m.n } : d); }
+      else if (m.t === 'rescard' && pd.h === 'rescard' && (d.may && m.p === -1 || d.list.some(function (x) { return x.p === m.p && x.id === m.id; }))) { if (m.n !== undefined && !(m.n >= 1 && m.n <= d.n && m.n === Math.floor(m.n))) return false; G.pending = null; if (m.p >= 0) loot(p, m, m.n ? { op: d.op, kind: d.kind, n: m.n, src: d.src } : d); }
       else if (m.t === 'copy' && pd.h === 'copy' && d.cards.indexOf(m.id) >= 0) { G.pending = null; G.q = items(p, prodOps(p, m.id), m.id).concat(G.q); log(p, who(p) + ' repeated ' + card(m.id).name + '.'); }
       else if (m.t === 'amount' && pd.h === 'amount' && m.n >= 1 && m.n <= d.max && m.n === Math.floor(m.n)) { G.pending = null; swap(p, d, m.n); }
       else if (m.t === 'hand' && pd.h === 'hand' && (m.id === null || P.hand.indexOf(m.id) >= 0)) { G.pending = null; if (m.id) { P.hand.splice(P.hand.indexOf(m.id), 1); G.discard.push(m.id); var nw = draw(1); P.hand = P.hand.concat(nw); ev({ k: 'draw', p: p, n: nw.length }); } }
@@ -646,7 +652,7 @@
     G.pl.forEach(function (P) { cnt += P.hand.length + P.played.length + P.research.length + (P.offer ? P.offer.cards.length : 0); });
     if (G.pending && G.pending.h === 'keep') cnt += G.pending.d.cards.length;
     if (G.draft) G.draft.hands.concat(G.draft.picked).forEach(function (x) { cnt += x.length; });
-    if (cnt !== DATA.cards.length) errs.push('card count ' + cnt);
+    if (cnt !== DATA.cards.filter(function (c) { return !(G.opts.basic && c.block); }).length) errs.push('card count ' + cnt);
     if (Object.keys(G.milestones).length > 3) errs.push('milestones > 3');
     if (G.awards.length > 3) errs.push('awards > 3');
     return errs;

@@ -107,7 +107,7 @@ const PAGES=[
   ['heading','From the rule book'],['line','<b>With help</b> and <b>Hard</b>.'],
   ['heading','Ours, on Marooned'],['line','<b>Late storms</b> and <b>Gentle island</b>.'],
   ['note','It is a hard game. Most games by the book are lost.'],
-  ['line','<b>Story</b> plays ten chapters, one after the other.']]},
+  ['line','<b>Journey</b> tells one story in 15 stops, from the first night to the way home.']]},
  scen('marooned','Marooned',[
   ['example',goal('marooned'),'1. Marooned, 12 days.'],
   ['line','Make <b>Fire</b>, and build a <b>signal pile</b> of 15 wood.'],

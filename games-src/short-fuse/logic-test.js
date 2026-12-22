@@ -399,7 +399,33 @@ R('Challenge 10: on one stand at least 7 wires are cut while the wire at each en
 R('A met challenge is discarded and the fuse turns back 1 step.',()=>{chal(7,[[B(10,0),B(1)],[B(10,1),B(2)],[B(3)],[B(4)]],[H('dual',8),H('dual',9)]);const d=X.G.dial;must({a:'dual',st:1,ks:[K(1,B(10,1))],v:10},0);exp([X.G.dial,done()],[d+1,true],'[dial,discarded]')});
 
 // =====================================================================================
-S('14. Communication (not testable in the engine)');
+S('14. Job cards: wire mixes, card pools, sound jobs');
+// the wires that really lie in play (stands, robot, red pile, spare wires of "x of y"), counted from a real deal
+function mix(n,np){X.setSeed(100+n);X.ai.setAiSeed(3);X.newGame({np,mission:n,mode:'ai',captain:0});const G=X.G;const ids=G.st.flatMap(s=>s.w.map(x=>x.id)).concat(G.robot?G.robot.w:[],G.pile);const c=k=>ids.filter(i=>E.WIRES[i].c===k).length;
+  return [c('b'),c('r'),(G.markers.red||[]).length,c('y'),(G.markers.yel||[]).length]}
+R('Job 5: 48 blue, 1 red, 2 of 3 yellow; two players: 2 red.',()=>{for(const np of [3,4,5])exp(mix(5,np),[48,1,1,2,3],np+' players');exp(mix(5,2),[48,2,2,2,3],'2 players')});
+R('Job 6: 48 blue, 1 red, 4 yellow; two players: 2 red.',()=>{for(const np of [3,4,5])exp(mix(6,np),[48,1,1,4,4],np+' players');exp(mix(6,2),[48,2,2,4,4],'2 players')});
+R('Job 7: 48 blue, 1 of 2 red, no yellow; two players: 1 of 3 red.',()=>{for(const np of [3,4,5])exp(mix(7,np),[48,1,2,0,0],np+' players');exp(mix(7,2),[48,1,3,0,0],'2 players')});
+R('Job 25: 48 blue, 2 red (two players 3), and no number is said out loud.',()=>{for(const np of [3,4,5])exp(mix(25,np),[48,2,2,0,0],np+' players');exp(mix(25,2),[48,3,3,0,0],'2 players');exp(X.MISSIONS[25].rules,[{k:'speech',what:'numbers'}])});
+// the two-player line of every job card, copied by hand from research/card-notes.txt: red in play, red marked, yellow in play, yellow marked
+const TWO={4:[1,1,4,4],5:[2,2,2,3],6:[2,2,4,4],7:[1,3,0,0],8:[1,3,4,4],9:[2,2,4,4],11:[0,0,4,4],12:[2,2,4,4],14:[3,3,4,4],16:[2,2,4,4],20:[2,3,4,4],21:[2,2,0,0],24:[3,3,0,0],25:[3,3,0,0],28:[3,3,4,4],32:[3,3,0,0],33:[3,3,0,0],38:[3,3,0,0],41:[2,3,2,2],47:[3,3,0,0],48:[3,3,3,3],49:[3,3,0,0],52:[3,3,4,4],53:[3,3,0,0],54:[11,11,0,0],55:[2,3,0,0],56:[3,3,0,0],58:[3,3,0,0],59:[3,3,0,0],60:[3,3,0,0],62:[3,3,0,0],63:[3,3,0,0],64:[2,2,0,0]};
+R('The two-player wire mix of every job whose card gives one is the one on the card.',()=>{for(const n in TWO)exp(mix(+n,2),[48].concat(TWO[n]),'job '+n)});
+R('With two players the foreman shows no opening token in jobs 11, 13, 27, 29, 40, 46 and 51.',()=>{for(const n of [11,13,27,29,40,46,51])exp(X.MISSIONS[n].two.capNoInfo,1,'job '+n)});
+R('Double cards (all four wires) stay in the box before job 55 and are in the draw from job 55 on.',()=>{const dbl=()=>X.G.eq.map(e=>e.id).concat(X.G.eqPool,X.G.eqDeck).filter(id=>E.EQUIP[id].pool==='double').length;
+  for(const n of [3,9,30,54])for(const s of [1,2,3]){game(n,4,{seed:s});exp(dbl(),0,'double cards in job '+n)}game(55,4);exp(dbl(),5,'double cards in job 55')});
+R('Info tokens run short: a token on a wire already cut goes back first, else the value is only said (no 27th token).',()=>{game(4,4);rig([[B(5),B(1)],[B(7),B(9)],[B(11)],[B(12)]]);X.G.tokSup[7]=0;sl(2)[0].tok=[{t:'n',v:7}];sl(2)[0].cut=1;act(0);must({a:'dual',st:1,ks:[K(1,B(7))],v:5});
+  exp([sl(1)[0].tok.map(t=>[t.v,!!t.sp]),sl(2)[0].tok.length],[[[7,false]],0],'token taken back');
+  game(4,4);rig([[B(5),B(1)],[B(7),B(9)],[B(11)],[B(12)]]);X.G.tokSup[7]=0;act(0);must({a:'dual',st:1,ks:[K(1,B(7))],v:5});exp(sl(1)[0].tok.map(t=>[t.v,!!t.sp]),[[7,true]],'said only');exp(X.G.tokSup[7],0,'supply')});
+R('The two-value card also combines with the three-wire probe and the whole-stand probe.',()=>{for(const [t,ks] of [['eq3',[0,1,2]],['eq5',[0,1,2]]]){game(9,4);clean();rig([[B(2),B(9),B(1)],[B(4),B(9,1),B(11)],[B(12)],[B(10)]]);X.G.ms.gate.vals=[];act(0);ready(t);ready('eq10');
+    must({a:'dual',st:1,ks,v:2,v2:9,tool:t,two:'eq10'});exp([cutN(0),cutN(1)],[1,1],t+': one pair cut');yes(sl(1)[1].cut,'the 9 is cut','not')}});
+R('Any job may be started first, with nothing won before.',()=>{for(const n of [66,33,12]){game(n,3);exp(X.G.mission,n)}});
+R('The five sound jobs run on their own announcements: each is said once, in order, and the villain of job 19 cheats at the clock.',()=>{
+  const told=n=>{X.setSeed(5);X.newGame({np:3,mission:n,mode:'ai',captain:0,realtime:true});toAct();const G=X.G;const o=G.prompt?[G.prompt.say]:[];for(let s=0;s<760&&!G.over;s++){G.q=null;G.phase='turn';G.dial=5;if(G.ms.ox)G.ms.ox.res=5;const b=G.prompt;X.tick(1);if(G.prompt!==b)o.push(G.prompt.say)}return o};
+  const S=E.SCRIPTS;exp(told(19),S.m19.prompts.map(p=>p.say),'job 19');exp(told(42),S.m42.acts.map(p=>p.say),'job 42');exp(told(54),S.m54.events.map(p=>p.say),'job 54');yes(told(30).length>=8,'job 30 calls every target','too few');yes(told(66).length>=1,'job 66 has objectives','none');
+  exp([S.m19.fake.before,S.m19.fake.after,S.m19.limit],[900,668,668],'the shown and the real clock')});
+
+// =====================================================================================
+S('15. Communication (not testable in the engine)');
 
 // ---------- runner ----------
 const md=process.argv.includes('--md');
@@ -408,7 +434,7 @@ if(md){let cur='';const out=['# Short Fuse: rules checklist','','Generated by `n
   for(const r of RULES){if(r.sec!==cur){cur=r.sec;out.push('','## '+cur,'')}out.push(`${r.n}. ${r.text}${r.src==='G'?' *(G)*':''}${r.how?' *('+r.how+')*':''}`)}
   out.push('','## Not covered by the engine test','',
   '- Communication rules (no talking about your hand, no recalling earlier turns, allowed table talk): enforced by players at a real table; the browser build shows all public information permanently and has no chat to police.',
-  '- Mission-specific rules for missions 9 to 66 (gates, timers, oxygen, robot, bunker, audio): outside the base rulebook; they are covered by the mission sweeps, not by this checklist.','');
+  '- Mission-specific rules for missions 9 to 66 (gates, timers, oxygen, robot, bunker): outside the base rulebook; they are covered by the mission sweeps, not by this checklist.','');
   console.log(out.join('\n'));process.exit(0)}
 let pass=0;const failed=[];
 for(const r of RULES){try{r.fn();pass++}catch(e){failed.push(r.n);console.log(`FAIL rule ${r.n} [${r.sec}] ${r.text.slice(0,70)}: ${String(e.message).split('\n')[0]}`)}}
