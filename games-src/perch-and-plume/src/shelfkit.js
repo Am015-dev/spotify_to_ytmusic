@@ -39,14 +39,7 @@ function campGoalLive(g, def) {
   return { label: GOAL_LABEL[k] || k, cur: v + ' of ' + gl.value, met: k === 'margin' ? m.won && m.margin >= gl.value : (v >= gl.value && (gl.winNotNeeded || m.won)), pending: g.phase !== 'over', num: v, need: gl.value, winNeeded: !gl.winNotNeeded };
 }
 // ---------------- story (shell/gx-campaign.js)
-function campStart(def) {
-  var su = def.setup || {}, op = def.opponent, seats = [{ name: 'You', kind: 'human', face: 'you' }];
-  if (su.solo) seats.push({ name: op.name, kind: 'automa', lvl: op.aiLevel, face: op.cast });
-  else seats.push({ name: op.name, kind: 'ai', lvl: op.aiLevel, face: op.cast });
-  (su.extra || []).forEach(function (x) { seats.push({ name: x.name, kind: 'ai', lvl: def.easy ? 'easy' : (x.lvl || op.aiLevel), face: x.face }); });
-  startGame({ seats: seats, mode: 'campaign', camp: def, twist: def.twist || null, seed: su.seed == null ? undefined : su.seed });
-  if (def.twist) setTimeout(function () { if (G && G.phase !== 'over' && $('#setup').hidden) toast(def.twist.text, 3600); }, 1500);   // the goal itself lives in the live tracker and on the starting-hand screen
-}
+function campStart(def) { startGame(Object.assign(PPJR.options(def), { mode: 'campaign', camp: def })); }   // the set-up rules of a stop hold for every seat (journey-rules.js)
 function campMetrics(g) {
   var me = g.final ? g.final[0] : PP.scoreOf(g, 0), best = 0; g.pl.forEach(function (p, i) { if (i) best = Math.max(best, (g.final ? g.final[i] : PP.scoreOf(g, i)).total); });
   return { won: g.winner === 0, score: me.total, margin: me.total - best, eggs: me.eggs, birds: PP.birds(g.pl[0]).length, forest: g.pl[0].board[0].length, goals: me.goals, bonus: me.bonus };
@@ -58,19 +51,23 @@ function campIsWon(g, def) {
   if (gl.type === 'custom' && gl.k) return m[gl.k] >= gl.value && (gl.winNotNeeded || m.won);
   return m.won;
 }
-// the journey map: place.js is the picture, these hooks are the words. The level of the journey moves every rival one step (the first one is moved by the kit).
-var CAMP_AI = ['easy', 'normal', 'hard'];
+// the journey map: place.js is the picture, these hooks are the words. Easy, Medium, Hard: how well the rivals play (opponent.skill, one number for each).
 function campJourney() {
-  return Object.assign({}, PP_PLACE, {
-    levelSetup: function (d, l) { var by = { easy: -1, medium: 0, hard: 1 }[l]; (d.setup.extra || []).forEach(function (x) { x.lvl = CAMP_AI[Math.max(0, Math.min(2, CAMP_AI.indexOf(x.lvl || 'normal') + by))]; }); },
-    startLine: function (d) { return d.easy && !d.twist ? 'No head start for anyone.' : ''; },
+  var story = PP_STAGE.init({ how: PP_STORY.how }), LVS = ['easy', 'medium', 'hard'];
+  return Object.assign({}, PP_PLACE, { face: null, beforeStop: story.beforeStop, afterStop: story.afterStop, built: PP_STORY.built, whoLine: function (d) { return d.opponent.personality; },
+    levelSetup: function (d, l) {
+      var k = LVS.indexOf(l), at = function (o) { if (Array.isArray(o.skill)) o.skill = Math.max(0, o.skill[k] - (d.easy ? .5 : 0)); };
+      if (d.opponent.levels) d.opponent.aiLevel = d.opponent.levels[d.easy ? Math.max(0, k - 1) : k]; else { at(d.opponent); d.opponent.aiLevel = d.opponent.skill < .75 ? 'easy' : d.opponent.skill < 1.75 ? 'normal' : 'hard'; }
+      (d.setup.extra || []).forEach(at);
+    },
     showReward: function () { return false; },
-    buttons: function () { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'First game'; b.addEventListener('click', function () { GXC.close(); tutStart(); }); return innerWidth >= 900 ? [b] : []; }
+    buttons: function () { return [['Notebook', PP_STORY.notebook]].concat(innerWidth >= 900 ? [['First game', function () { GXC.close(); tutStart(); }]] : []).map(function (q) { var b = document.createElement('button'); b.type = 'button'; b.textContent = q[0]; b.addEventListener('click', q[1]); return b; }); }
   });
 }
 function campInit() {
   if (!window.GXC || !window.CAMPAIGN) return;
   try {
+    PP_STORY.migrate();
     GXC.init({ game: 'perch-and-plume', data: window.CAMPAIGN, startChapter: campStart, isWon: campIsWon, metrics: campMetrics, journey: campJourney(),
       portrait: function (who, size, c) { var d = document.createElement('span'); d.style.cssText = 'display:block;width:100%;height:100%'; d.innerHTML = portraitHTML(who in window.CAMPAIGN.cast ? who : c && c.cast); return d; },
       headButtons: function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'First game'; b.setAttribute('aria-label', 'Play the first game'); b.addEventListener('click', function () { GXC.close(); tutStart(); }); return [b]; },

@@ -3,7 +3,7 @@
  "ratio": "5:7",
  "flow_aspect": "3:4",
  "style": "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos.",
- "wired": false,
+ "wired": true,
  "cards": [
   [
    "exp-x3-card-bear-e",

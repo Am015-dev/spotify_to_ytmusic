@@ -1,6 +1,6 @@
 # Builds tidewake.html (the playable game, one self-contained file) and x.js (all our scripts, for node --check).
 # The kit (../kit/kit.js) is never edited: KIT_PATCHES are string replaces applied to the COPY inlined here (each warns if its anchor is gone).
-import re,os,sys
+import re,os,sys,json
 D=os.path.dirname(os.path.abspath(__file__))
 SP=os.path.abspath(os.path.join(D,'..','..'))
 def rd(p):return open(p,encoding='utf-8').read()
@@ -45,6 +45,17 @@ function updLevGLB(L, t) {
 }
 '''
 KIT_PATCHES=[
+ # painted expansion pictures (media/exp-x1-*.webp, shell list gxExp): a flat painted piece instead of the drawn one, only when the file is there
+ ("TWKit.riftGate = function (c, r, on, o) {", "function expFace(g, name, y, s) { var u = global.gxExp && global.gxExp(name); if (!u) return; g.children.forEach(function (k) { k.visible = false; }); var t = new THREE.TextureLoader().load(u); if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; var m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: t, transparent: true })); m.rotation.x = -Math.PI / 2; m.position.y = y; g.add(m); }\nTWKit.riftGate = function (c, r, on, o) {"),
+ ("G_.g = g; G_.up = up; G_.disc = disc; G_.runes = runes; G_.glow = glow; K.gMisc.add(g);", "G_.g = g; G_.up = up; G_.disc = disc; G_.runes = runes; G_.glow = glow; K.gMisc.add(g); expFace(g, 'tile-rift', .03, .92);"),
+ ("M_.g = g; M_.mat = mat;", "M_.g = g; M_.mat = mat; expFace(g, 'tile-maelstrom', .03, .94);"),
+ ("W.g = g; W.m = m;", "W.g = g; W.m = m; expFace(g, 'tile-rogue', .04, .96);"),
+ ("M0.g = g; M0.glow = glow;", "M0.g = g; M0.glow = glow; expFace(g, 'marker-rogue', .06, .56);"),
+ ("  gate: function (c, r, on, G_) {", "  exp2d: function (id, cx, cy, w, name) { var u = global.gxExp && global.gxExp(name); if (!u) return false; el('g', { 'data-id': id, 'pointer-events': 'none' }, R2.gSpecial, '<image href=\"' + u + '\" x=\"' + (cx - w / 2) + '\" y=\"' + (cy - w / 2) + '\" width=\"' + w + '\" height=\"' + w + '\"/>'); return true; },\n  gate: function (c, r, on, G_) {"),
+ ("var p = G_.pal || ['#9b5cff', '#35e0ff'], cx = c - 2.5, cy = r - 2.5;", "if (R2.exp2d(id, c - 2.5, r - 2.5, .92, 'tile-rift')) return; var p = G_.pal || ['#9b5cff', '#35e0ff'], cx = c - 2.5, cy = r - 2.5;"),
+ ("if (!on) return; var cx = c - 2.5, cy = r - 2.5; el('g', { 'data-id': id, 'pointer-events': 'none' }, R2.gSpecial, '<circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\".44\"", "if (!on) return; var cx = c - 2.5, cy = r - 2.5; if (R2.exp2d(id, cx, cy, .94, 'tile-maelstrom')) return; el('g', { 'data-id': id, 'pointer-events': 'none' }, R2.gSpecial, '<circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\".44\""),
+ ("var ox = c - G, oy = r - G; el('g'", "var ox = c - G, oy = r - G; if (R2.exp2d(id, ox + .5, oy + .5, .96, 'tile-rogue')) return; el('g'"),
+ ("right: [G + .85, index - 3.5] }[edge]; el('g', { 'data-id': 'rogue'", "right: [G + .85, index - 3.5] }[edge]; if (R2.exp2d('rogue', p[0], p[1], .56, 'marker-rogue')) return; el('g', { 'data-id': 'rogue'"),
  ("family=IM+Fell+English+SC&family=Cormorant+Garamond:wght@500;700&display=swap","family=IM+Fell+English+SC&display=swap"),
  ("Promise.all([document.fonts.load(\"32px 'IM Fell English SC'\"), document.fonts.load(\"700 32px 'Cormorant Garamond'\")])","document.fonts.load(\"32px 'IM Fell English SC'\")"),
  # 1. route the render loop through PerfHUD (frame timing + idle saver)
@@ -95,17 +106,18 @@ open(os.path.join(D,'ui.js'),'w',encoding='utf-8').write(''.join(rd(os.path.join
 T=os.path.join(SP,'node_modules','three','build','three.min.js')
 SRC={'gx-rules.js':os.path.join(SP,'shell','gx-rules.js'),'rules.js':os.path.join(D,'rules.js'),'gx-scenario.js': os.path.join(SP, 'shell', 'gx-scenario.js'), 'scn.js': os.path.join(D,'scn.js'), 'shell.js':os.path.join(SP,'shell','shell.js'),'gx-viewport.js':os.path.join(SP,'shell','gx-viewport.js'),'gx-skin.js':os.path.join(SP,'shell','gx-skin.js'),'gx-help.js':os.path.join(SP,'shell','gx-help.js'),'gx-glb.js':os.path.join(SP,'shell','gx-glb.js'),'gx-tutor.js':os.path.join(SP,'shell','gx-tutor.js'),'gx-scenario-tutor.js':os.path.join(SP,'shell','gx-scenario-tutor.js'),'perfhud.js':os.path.join(SP,'perf','perfhud.js'),
      'gameaudio.js':os.path.join(SP,'audio','gameaudio.js'),'audio-data.js':os.path.join(SP,'tidewake','audio','audio-data.js'),
+     'gx-journey.js':os.path.join(SP,'shell','gx-journey.js'),'gx-story.js':os.path.join(SP,'shell','gx-story.js'),'journey-story.json':os.path.join(SP,'tidewake','journey-story.json'),
      'data.js':os.path.join(D,'src','data.js'),'engine.js':os.path.join(D,'src','engine.js'),'ai.js':os.path.join(D,'src','ai.js'),'voyages.js':os.path.join(D,'src','voyages.js'),'tutscript.js':os.path.join(D,'src','tutscript.js'),'netstrip.js':os.path.join(D,'src','netstrip.js'),
      'trystero.min.js':os.path.join(SP,'net','trystero.min.js'),'netroom.js':os.path.join(SP,'net','netroom.js'),'gx-music.js':os.path.join(SP,'shell','gx-music.js'),'media.js':os.path.join(D,'media.js'),
      'px.js':os.path.join(SP,'tidewake','fx','px.js'),'rain.js':os.path.join(SP,'tidewake','fx','rain.js'),'spray.js':os.path.join(SP,'tidewake','fx','spray.js'),'fx.js':os.path.join(SP,'tidewake','fx','fx.js')}
-ORDER = ['gx-scenario.js', 'scn.js', 'shell.js','gx-viewport.js','gx-skin.js','gx-help.js','gx-tutor.js','gx-scenario-tutor.js','gx-music.js','perfhud.js','trystero.min.js','netroom.js','three.min.js','gx-glb.js','kit.js','data.js','chart.js','engine.js','ai.js','voyages.js','tutscript.js','netstrip.js','texts.js','gameaudio.js','audio-data.js','sound.js','net.js','px.js','rain.js','spray.js','fx.js','ui.js','media.js','lessons.js','gx-rules.js','rules.js']
+ORDER = ['gx-scenario.js', 'scn.js', 'shell.js','gx-viewport.js','gx-skin.js','gx-help.js','gx-tutor.js','gx-scenario-tutor.js','gx-music.js','perfhud.js','trystero.min.js','netroom.js','three.min.js','gx-glb.js','kit.js','data.js','chart.js','engine.js','ai.js','voyages.js','tutscript.js','netstrip.js','gx-journey.js','gx-story.js','journey-story.json','place.js','texts.js','gameaudio.js','audio-data.js','sound.js','net.js','px.js','rain.js','spray.js','fx.js','ui.js','media.js','lessons.js','gx-rules.js','rules.js']
 TW_LOADER="""<script>/* painted sea + compass for the board paint (kit patch 9): TW_ART.water is set only when all four tiles loaded */
 window.TW_ART={};(function(){function ld(f,cb){var i=new Image();i.onload=function(){cb(i)};i.src='media/'+f+'.webp'}
 var W=[],n=0;['a','b','c','d'].forEach(function(k,j){ld('tile-water-'+k,function(i){W[j]=i;if(++n===4)TW_ART.water=W})});ld('compass-rose',function(i){TW_ART.compass=i})})();</script>"""
 # the text face is inlined, so it is there offline and on the first paint
 import base64
 FONTS=''.join("@font-face{font-family:'Alegreya Sans';font-weight:%s;font-display:block;src:url(data:font/woff2;base64,%s) format('woff2')}\n"%(w,base64.b64encode(open(os.path.join(SP,'shell','fonts','alegreya-sans-%s.woff2'%f),'rb').read()).decode()) for w,f in (('400 599','400'),('600 900','700')))
-h=rd(os.path.join(D,'head.html')).replace('/*SHELL_CSS*/',rd(os.path.join(SP,'shell','shell.css'))).replace('</head>','<style>\n'+rd(os.path.join(SP,'shell','gx-help.css'))+'\n'+rd(os.path.join(SP,'shell','gx-tutor.css'))+'\n'+rd(os.path.join(SP,'shell','gx-scenario-tutor.css'))+'\n'+rd(os.path.join(SP,'shell','gx-skin.css'))+FONTS+rd(os.path.join(D,'look.css'))+rd(os.path.join(SP,'shell','gx-rules.css'))+'\n</style>\n'+TW_LOADER+'</head>',1)
+h=rd(os.path.join(D,'head.html')).replace('/*SHELL_CSS*/',rd(os.path.join(SP,'shell','shell.css'))).replace('</head>','<style>\n'+rd(os.path.join(SP,'shell','gx-help.css'))+'\n'+rd(os.path.join(SP,'shell','gx-tutor.css'))+'\n'+rd(os.path.join(SP,'shell','gx-scenario-tutor.css'))+'\n'+rd(os.path.join(SP,'shell','gx-skin.css'))+rd(os.path.join(SP,'shell','gx-journey.css'))+'\n'+rd(os.path.join(SP,'shell','gx-story.css'))+'\n'+FONTS+rd(os.path.join(D,'look.css'))+rd(os.path.join(SP,'shell','gx-rules.css'))+'\n</style>\n'+TW_LOADER+'</head>',1)
 body=rd(os.path.join(D,'body.html')).replace('<!--CREDITS-->',rd(os.path.join(SP,'tidewake','audio','credits.html')))
 for f in ORDER:
     tag=f'<script src="{f}"></script>';assert tag in body,f
@@ -114,6 +126,7 @@ for f in ORDER:
         src=src.replace('console.warn(\'Scripts "build/three.js" and "build/three.min.js" are deprecated','void(\'Scripts "build/three.js" and "build/three.min.js" are deprecated',1)
     elif f=='kit.js':src=kit
     else:src=rd(SRC.get(f,os.path.join(D,f)))
+    if f.endswith('.json'):src='window.JSTORY='+json.dumps(json.loads(src),ensure_ascii=False,separators=(',',':'))+';'
     if f=='fx.js' and os.environ.get('TW_FX_ON')=='1':src=src.replace("on: q === '1'","on: q !== '0'")   # gate/test builds only: effects on without ?fx=1
     src=src.replace('</script','<\\/script')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')

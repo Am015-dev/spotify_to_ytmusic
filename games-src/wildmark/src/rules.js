@@ -20,7 +20,7 @@
 
   function cardPage(a) {
     var st = cset(a), C = cinfo(a), mine = G && G.seats ? (G.over ? G.res : WM.final(G))[meSeat()].ani[a] : null;
-    var blocks = [['row', artUrl('card-' + a + '-' + (ART.items['card-' + a + '-' + st] ? st : 'a')), C.title, C.rule],
+    var blocks = [['row', artUrl('card-' + a + '-' + (ART.items['card-' + a + '-' + st] || artHas('card-' + a + '-' + st) ? st : 'a')), C.title, C.rule],
       ['example', function () { return own(patSvg(a)); }, 'A shape that scores.']];
     if (C.pts) blocks.push(['table', [[st === 'a' && { bear: 'Pairs', elk: 'Line of', salmon: 'Run of', hawk: 'Lone hawks' }[a] || 'Number'].concat(C.pts.slice(1).map(function (p, i) { return i + 1 + (i + 2 === C.pts.length && C.pts[C.pts.length - 1] !== 13 ? '+' : ''); })), ['Points'].concat(C.pts.slice(1).map(String))]]);
     if (mine != null) blocks.push(['note', 'You have ' + mine + ' points from this card now.']);

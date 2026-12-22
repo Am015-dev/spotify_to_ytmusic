@@ -17,7 +17,7 @@ function boxLine() { var on = optsOn(); return on.length ? 'With: ' + on.map(fun
 function showBoxes() {
   var maps = D.mapsFor(UI.np), now = mapNow();
   drawer('Boxes and maps', '<h3 class="ph">Map for ' + UI.np + ' players</h3><div class="bxs" role="radiogroup" aria-label="Map">' + maps.map(function (m) {
-    return '<button type="button" class="bx" role="radio" data-map="' + m + '" aria-checked="' + (m === now) + '"><b>' + D.mapName(m) + '</b><span>' + D.MAPS[m].PROVS.length + ' regions, ' + (D.MAPS[m].CITIES.length - 1) + ' cities</span></button>'; }).join('') + '</div>' +
+    return '<button type="button" class="bx" role="radio" data-map="' + m + '" aria-checked="' + (m === now) + '"><b>' + D.mapName(m) + '</b><span>' + D.MAPS[m].PROVS.length + ' regions, ' + D.MAPS[m].CITIES.filter(function (c) { return c.L; }).length + ' cities' + (D.MAPS[m].t ? '. ' + D.MAPS[m].t : '') + '</span></button>'; }).join('') + '</div>' +
     '<h3 class="ph">Boxes and extra rules</h3><div class="bxs">' + OPTS.map(function (o) {
       return '<button type="button" class="bx" role="switch" data-opt="' + o.k + '" aria-checked="' + !!UI.opt[o.k] + '"><b>' + o.n + ': ' + (UI.opt[o.k] ? 'on' : 'off') + '</b><span>' + o.t + '</span></button>'; }).join('') + '</div>');
   function again(sel) { showTitle(); showBoxes(); var b = $('#drawer ' + sel); if (b) b.focus(); }
