@@ -209,7 +209,6 @@
         for (var r = 0; r < 3; r++) [false, true].forEach(function (flip) {
           if (!fieldOk(G, card, r, flip)) return;
           var row = G.rows[r];
-          if (G.half && openSpaces(row) === 1) return;                                  // B4: the second card cannot fill a row
           if (openSpaces(row) === 1 && row.et.length) row.et.forEach(function (e) { out.push({ t: 'field', card: card.id, row: r, flip: flip, wake: e }); });
           else if (openSpaces(row) === 1 && r === 0 && G.stage !== 'B' && !(G.rows[1].closed && G.rows[2].closed)) [1, 2].forEach(function (b) {   // R26: where the Hearth bonus card goes
             var B = G.rows[b]; if (B.closed) return;

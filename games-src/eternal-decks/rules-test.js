@@ -209,6 +209,9 @@ const GB = o => ED.newGame(Object.assign({ seed: 5, stage: 'B' }, o));
   T('B12', G.rows[2].closed && !!G.stars.lap4); }
 { const G = GB(); G.keys = 3; G.bStage = 'lantern'; G.rows[0].et = ['count']; G.rows[0].lap = 3; G.rows[0].ghost = 'fair'; row(G, 0, [N(5, 'blue'), N(1, 'red'), N(2, 'blue'), N(3, 'red'), N(4, 'blue'), N(6, 'red')]);
   hand(G, [N(9, 'green')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 0 }); T('B13', G.over === 'win' && G.keys === 4); }
+{ const G = GB(); G.rows[0].ghost = 'fair'; row(G, 2, [N(7, 'red'), N(1, 'blue'), N(2, 'red')]); hand(G, [N(9, 'blue'), N(3, 'green'), N(5)]);   // B4: the second card may fill a row, the waking comes after it
+  const [a, b] = G.seats[0].hand.map(c => c.id); ED.play(G, { t: 'river', card: a }); const w = G.rows[2].et[1], m = ED.legalMoves(G).find(x => x.t === 'field' && x.card === b && x.row === 2 && x.wake === w);
+  if (m) ED.play(G, m); T('B4-two-fill', !!m && G.woke.length === 1 && G.woke[0].id === w && G.cur === 1 && G.half === null); }
 { const d = ED.eternalDeck('count'); T('B14', d.length === 8 && d.filter(c => c.k === 'n').length === 6 && d.filter(c => c.k === 'p').length === 2); }
 { // card count: the 12 published Stage A decks
   const ids = ED.FAMILIES.flat(), all = ids.flatMap(id => ED.eternalDeck(id)), c = k => all.filter(x => x.k === k).length;
