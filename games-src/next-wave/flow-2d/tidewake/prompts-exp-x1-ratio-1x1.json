@@ -3,7 +3,7 @@
  "ratio": "1:1",
  "flow_aspect": "1:1",
  "style": "Hand-painted gouache illustration for a sea-tile navigation game with giant sea leviathans, deep teal water, warm lantern light, foam and scales, matte paper texture, slightly wobbly dark navy outline, simple readable silhouette. No text, no letters, no numbers, no logos.",
- "wired": false,
+ "wired": true,
  "cards": [
   [
    "exp-x1-tile-rift",

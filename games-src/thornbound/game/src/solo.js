@@ -597,6 +597,15 @@ function autumn(){
   I.now('solGovern',{});
 }
 
+// Clear the Bramble's Votes at Council c (a Council that a player governed or purged).
+function clear(c){
+  const I=TB.internal,sim=I.G.sim;
+  if(sim.co[c]>0){
+    sim.co[c]=0;
+    I.lg('The Bramble\'s tokens leave the '+I.councilName(c)+'.',sim.s);
+  }
+}
+
 // The top wish of the open Will card.
 function wish(){const r=S.WILL[TB.internal.G.sim.cw].r[0];return {r,suit:S.SUIT_OF_REGION[r]};}
 
@@ -720,7 +729,7 @@ function view(sim,deck,downs){
 
 TB.solo={setup,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
   day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided};
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear};
 if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
