@@ -1,0 +1,1415 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/crown-city-smash/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-22T18:33:33.627Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1146,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "over",
+   "step": 5,
+   "active": 3,
+   "human": true,
+   "over": false,
+   "rolls": 0,
+   "dice": [
+    "H",
+    "2",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "market": [
+    "tanks",
+    "cyclone",
+    "skydive"
+   ],
+   "players": [
+    {
+     "seat": 0,
+     "monster": 3,
+     "hp": 5,
+     "vp": 12,
+     "en": 11,
+     "alive": true,
+     "human": false
+    },
+    {
+     "seat": 1,
+     "monster": 1,
+     "hp": 2,
+     "vp": 9,
+     "en": 3,
+     "alive": true,
+     "human": false
+    },
+    {
+     "seat": 2,
+     "monster": 5,
+     "hp": 7,
+     "vp": 18,
+     "en": 4,
+     "alive": true,
+     "human": false
+    },
+    {
+     "seat": 3,
+     "monster": 0,
+     "hp": 4,
+     "vp": 22,
+     "en": 1,
+     "alive": true,
+     "human": true
+    }
+   ],
+   "lastLog": [
+    "Voltusk reaches 22 stars (20 needed) and is crowned!",
+    "Voltusk resolves: 3★ from 4×2, healed 1♥.",
+    "Voltusk rolls 6 dice.",
+    "Glacyx resolves: healed 2♥, smashes Squidrik −2.",
+    "Glacyx storms into Downtown (+1 star)."
+   ]
+  },
+  "G": {
+   "gid": 0.13185227014723488,
+   "ex": {
+    "evo": false
+   },
+   "mode": "solo",
+   "n": 4,
+   "xp": "base",
+   "evoOn": false,
+   "pl": [
+    {
+     "i": 0,
+     "m": 3,
+     "hp": 5,
+     "vp": 12,
+     "en": 11,
+     "mb": 0,
+     "cards": [],
+     "evo": [],
+     "hand": [],
+     "edeck": [
+      42,
+      44,
+      41,
+      48,
+      46,
+      43,
+      45,
+      47
+     ],
+     "edisc": [],
+     "alive": true,
+     "human": false,
+     "tok": {},
+     "lvl": "easy",
+     "cult": 0,
+     "wk": 0,
+     "dmod": 0,
+     "stats": {
+      "dmg": 24,
+      "stars": 12,
+      "cards": 1,
+      "city": 4,
+      "kos": 0
+     }
+    },
+    {
+     "i": 1,
+     "m": 1,
+     "hp": 2,
+     "vp": 9,
+     "en": 3,
+     "mb": 0,
+     "cards": [
+      "growth",
+      "cosmic",
+      "battery",
+      "thick"
+     ],
+     "evo": [],
+     "hand": [],
+     "edeck": [
+      21,
+      23,
+      25,
+      28,
+      27,
+      22,
+      26,
+      24
+     ],
+     "edisc": [],
+     "alive": true,
+     "human": false,
+     "tok": {},
+     "lvl": "easy",
+     "cult": 0,
+     "wk": 0,
+     "dmod": 0,
+     "stats": {
+      "dmg": 14,
+      "stars": 9,
+      "cards": 5,
+      "city": 2,
+      "kos": 0
+     }
+    },
+    {
+     "i": 2,
+     "m": 5,
+     "hp": 7,
+     "vp": 18,
+     "en": 4,
+     "mb": 0,
+     "cards": [
+      "alpha"
+     ],
+     "evo": [],
+     "hand": [],
+     "edeck": [
+      11,
+      14,
+      15,
+      13,
+      18,
+      16,
+      17,
+      12
+     ],
+     "edisc": [],
+     "alive": true,
+     "human": false,
+     "tok": {},
+     "lvl": "easy",
+     "cult": 0,
+     "wk": 0,
+     "dmod": 0,
+     "stats": {
+      "dmg": 23,
+      "stars": 18,
+      "cards": 2,
+      "city": 1,
+      "kos": 0
+     }
+    },
+    {
+     "i": 3,
+     "m": 0,
+     "hp": 4,
+     "vp": 22,
+     "en": 1,
+     "mb": 0,
+     "cards": [
+      "opp"
+     ],
+     "evo": [],
+     "hand": [],
+     "edeck": [
+      32,
+      31,
+      33,
+      34,
+      37,
+      35,
+      36,
+      38
+     ],
+     "edisc": [],
+     "alive": true,
+     "human": true,
+     "tok": {},
+     "lvl": "easy",
+     "cult": 0,
+     "wk": 0,
+     "dmod": 0,
+     "stats": {
+      "dmg": 11,
+      "stars": 22,
+      "cards": 1,
+      "city": 1,
+      "kos": 0
+     }
+    }
+   ],
+   "city": 2,
+   "bay": -1,
+   "bayOn": false,
+   "deck": [
+    "refinery",
+    "sun",
+    "vjets",
+    "smoke",
+    "lurker",
+    "shrink",
+    "sirens#2",
+    "carpet",
+    "healray",
+    "chameleon",
+    "mend",
+    "nova",
+    "barbed",
+    "militia",
+    "mimic",
+    "pspit",
+    "skull#2",
+    "brain",
+    "skull",
+    "surge",
+    "sirens",
+    "omni",
+    "tower",
+    "regrow",
+    "twist",
+    "kidfan",
+    "meta",
+    "street",
+    "mind",
+    "tunnel",
+    "news",
+    "reactor",
+    "acid",
+    "spree",
+    "plated",
+    "rush",
+    "cell",
+    "scorch",
+    "lab",
+    "underdog",
+    "needle",
+    "quills",
+    "egg",
+    "probe",
+    "grazer",
+    "pack",
+    "jetsq",
+    "kiosk"
+   ],
+   "disc": [
+    "patch",
+    "train",
+    "wings",
+    "carrion",
+    "gourmand",
+    "flame",
+    "rubber",
+    "hiccup",
+    "para"
+   ],
+   "market": [
+    "tanks",
+    "cyclone",
+    "skydive"
+   ],
+   "dice": [
+    {
+     "f": "H",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "2",
+     "k": true,
+     "x": false
+    },
+    {
+     "f": "1",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "2",
+     "k": true,
+     "x": false
+    },
+    {
+     "f": "2",
+     "k": true,
+     "x": false
+    },
+    {
+     "f": "2",
+     "k": true,
+     "x": false
+    }
+   ],
+   "rolls": 0,
+   "phase": "over",
+   "active": 3,
+   "home": 3,
+   "turn": 14,
+   "tid": 56,
+   "log": [
+    {
+     "s": 3,
+     "t": "Voltusk reaches 22 stars (20 needed) and is crowned!",
+     "n": 199
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 3★ from 4×2, healed 1♥.",
+     "n": 198
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 197
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: healed 2♥, smashes Squidrik −2.",
+     "n": 196
+    },
+    {
+     "s": 2,
+     "t": "Glacyx storms into Downtown (+1 star).",
+     "n": 195
+    },
+    {
+     "s": 1,
+     "t": "Squidrik yields and flees the city.",
+     "n": 194
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Squidrik (−2).",
+     "n": 193
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 192
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1⚡, healed 2♥, smashes Shroomhulk −1.",
+     "n": 191
+    },
+    {
+     "s": 1,
+     "t": "Squidrik storms into Downtown (+1 star).",
+     "n": 190
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk yields and flees the city.",
+     "n": 189
+    },
+    {
+     "s": 1,
+     "t": "Squidrik smashes Shroomhulk (−1).",
+     "n": 188
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 187
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 2⚡, smashes Squidrik −2, Glacyx −2, Voltusk −2.",
+     "n": 186
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Squidrik (−2), Glacyx (−2), Voltusk (−2).",
+     "n": 185
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 184
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk starts in Downtown and gains 2 stars.",
+     "n": 183
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 2★ from 3×2, 1⚡, healed 1♥.",
+     "n": 182
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 181
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 4★ from 4×3, 1⚡, smashes Shroomhulk −1.",
+     "n": 180
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Shroomhulk (−1).",
+     "n": 179
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 178
+    },
+    {
+     "s": 1,
+     "t": "Squidrik buys “Thick Skin”.",
+     "n": 177
+    },
+    {
+     "s": 1,
+     "t": "Squidrik buys “Battery Belly”.",
+     "n": 176
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 2⚡.",
+     "n": 175
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 174
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: healed 3♥, smashes Voltusk −1.",
+     "n": 173
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk storms into Downtown (+1 star).",
+     "n": 172
+    },
+    {
+     "s": 3,
+     "t": "Voltusk yields and flees the city.",
+     "n": 171
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Voltusk (−1).",
+     "n": 170
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 169
+    },
+    {
+     "s": 3,
+     "t": "Voltusk pays 2 energy to sweep the market.",
+     "n": 168
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: smashes Squidrik −2.",
+     "n": 167
+    },
+    {
+     "s": 3,
+     "t": "Voltusk storms into Downtown (+1 star).",
+     "n": 166
+    },
+    {
+     "s": 1,
+     "t": "Squidrik yields and flees the city.",
+     "n": 165
+    },
+    {
+     "s": 3,
+     "t": "Voltusk smashes Squidrik (−2).",
+     "n": 164
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 163
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: healed 3♥.",
+     "n": 162
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 161
+    },
+    {
+     "s": 1,
+     "t": "Squidrik buys “Cosmic Gut”.",
+     "n": 160
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: healed 1♥, smashes Shroomhulk −2.",
+     "n": 159
+    },
+    {
+     "s": 1,
+     "t": "Squidrik storms into Downtown (+1 star).",
+     "n": 158
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk yields and flees the city.",
+     "n": 157
+    },
+    {
+     "s": 1,
+     "t": "Squidrik smashes Shroomhulk (−2).",
+     "n": 156
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 155
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: smashes Glacyx −2.",
+     "n": 154
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk storms into Downtown (+1 star).",
+     "n": 153
+    },
+    {
+     "s": 2,
+     "t": "Glacyx yields and flees the city.",
+     "n": 152
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Glacyx (−2).",
+     "n": 151
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 150
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: healed 4♥.",
+     "n": 149
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 148
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 1⚡, smashes Squidrik −2.",
+     "n": 147
+    },
+    {
+     "s": 2,
+     "t": "Glacyx storms into Downtown (+1 star).",
+     "n": 146
+    },
+    {
+     "s": 1,
+     "t": "Squidrik yields and flees the city.",
+     "n": 145
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Squidrik (−2).",
+     "n": 144
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 143
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 2⚡, smashes Shroomhulk −1, Glacyx −1, Voltusk −1.",
+     "n": 142
+    },
+    {
+     "s": 1,
+     "t": "Squidrik smashes Shroomhulk (−1), Glacyx (−1), Voltusk (−1).",
+     "n": 141
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 140
+    },
+    {
+     "s": 1,
+     "t": "Squidrik starts in Downtown and gains 2 stars.",
+     "n": 139
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: healed 1♥, smashes Squidrik −1.",
+     "n": 138
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Squidrik (−1).",
+     "n": 137
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 136
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 3★ from 3×3, 1⚡, healed 1♥.",
+     "n": 135
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 134
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: healed 2♥, smashes Squidrik −1.",
+     "n": 133
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Squidrik (−1).",
+     "n": 132
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 131
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1⚡, smashes Voltusk −2.",
+     "n": 130
+    },
+    {
+     "s": 1,
+     "t": "Squidrik storms into Downtown (+1 star).",
+     "n": 129
+    },
+    {
+     "s": 3,
+     "t": "Voltusk yields and flees the city.",
+     "n": 128
+    },
+    {
+     "s": 1,
+     "t": "Squidrik smashes Voltusk (−2).",
+     "n": 127
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 126
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 2⚡.",
+     "n": 125
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 124
+    },
+    {
+     "s": 3,
+     "t": "Voltusk buys “Bargain Hunter”.",
+     "n": 123
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 3⚡, healed 1♥, smashes Glacyx −1.",
+     "n": 122
+    },
+    {
+     "s": 3,
+     "t": "Voltusk storms into Downtown (+1 star).",
+     "n": 121
+    },
+    {
+     "s": 2,
+     "t": "Glacyx yields and flees the city.",
+     "n": 120
+    },
+    {
+     "s": 3,
+     "t": "Voltusk smashes Glacyx (−1).",
+     "n": 119
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 118
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: healed 2♥, smashes Voltusk −1.",
+     "n": 117
+    },
+    {
+     "s": 2,
+     "t": "Glacyx storms into Downtown (+1 star).",
+     "n": 116
+    },
+    {
+     "s": 3,
+     "t": "Voltusk yields and flees the city.",
+     "n": 115
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Voltusk (−1).",
+     "n": 114
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 113
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1⚡, healed 2♥.",
+     "n": 112
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 111
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 2⚡, healed 1♥.",
+     "n": 110
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 109
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 1⚡, healed 2♥, smashes Glacyx −1.",
+     "n": 108
+    },
+    {
+     "s": 3,
+     "t": "Voltusk storms into Downtown (+1 star).",
+     "n": 107
+    },
+    {
+     "s": 2,
+     "t": "Glacyx yields and flees the city.",
+     "n": 106
+    },
+    {
+     "s": 3,
+     "t": "Voltusk smashes Glacyx (−1).",
+     "n": 105
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 104
+    },
+    {
+     "s": 2,
+     "t": "Glacyx buys “Top Predator”.",
+     "n": 103
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 1⚡, smashes Shroomhulk −3, Squidrik −3, Voltusk −3.",
+     "n": 102
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Shroomhulk (−3), Squidrik (−3), Voltusk (−3).",
+     "n": 101
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 100
+    },
+    {
+     "s": 2,
+     "t": "Glacyx starts in Downtown and gains 2 stars.",
+     "n": 99
+    },
+    {
+     "s": 1,
+     "t": "Squidrik buys “Growth Spurt”.",
+     "n": 98
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 2⚡, healed 2♥.",
+     "n": 97
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 96
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk buys “Flame Wave” (one-shot: Every other monster loses 2 hearts).",
+     "n": 95
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: healed 3♥.",
+     "n": 94
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 93
+    },
+    {
+     "s": 3,
+     "t": "Voltusk pays 2 energy to sweep the market.",
+     "n": 92
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: healed 1♥, smashes Glacyx −2.",
+     "n": 91
+    },
+    {
+     "s": 3,
+     "t": "Voltusk smashes Glacyx (−2).",
+     "n": 90
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 89
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 3⚡, smashes Shroomhulk −1.",
+     "n": 88
+    },
+    {
+     "s": 2,
+     "t": "Glacyx storms into Downtown (+1 star).",
+     "n": 87
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk yields and flees the city.",
+     "n": 86
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Shroomhulk (−1).",
+     "n": 85
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 84
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1⚡, healed 2♥, smashes Shroomhulk −1.",
+     "n": 83
+    },
+    {
+     "s": 1,
+     "t": "Squidrik smashes Shroomhulk (−1).",
+     "n": 82
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 81
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 2⚡, smashes Squidrik −1, Glacyx −1, Voltusk −1.",
+     "n": 80
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Squidrik (−1), Glacyx (−1), Voltusk (−1).",
+     "n": 79
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 78
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk starts in Downtown and gains 2 stars.",
+     "n": 77
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 5★ from 5×3, healed 1♥.",
+     "n": 76
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 75
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 1⚡, healed 1♥.",
+     "n": 74
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 73
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1⚡, smashes Shroomhulk −1.",
+     "n": 72
+    },
+    {
+     "s": 1,
+     "t": "Squidrik smashes Shroomhulk (−1).",
+     "n": 71
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 70
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 1⚡, hearts wasted (in the city), smashes Squidrik −1, Glacyx −1, Voltusk −1.",
+     "n": 69
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Squidrik (−1), Glacyx (−1), Voltusk (−1).",
+     "n": 68
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 67
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk starts in Downtown and gains 2 stars.",
+     "n": 66
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: healed 2♥.",
+     "n": 65
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 64
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 1⚡.",
+     "n": 63
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 62
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1★ from 3×1, 1⚡.",
+     "n": 61
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 60
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 1⚡, healed 2♥, smashes Voltusk −2.",
+     "n": 59
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk storms into Downtown (+1 star).",
+     "n": 58
+    },
+    {
+     "s": 3,
+     "t": "Voltusk yields and flees the city.",
+     "n": 57
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Voltusk (−2).",
+     "n": 56
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 55
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: hearts wasted (in the city).",
+     "n": 54
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 53
+    },
+    {
+     "s": 3,
+     "t": "Voltusk starts in Downtown and gains 2 stars.",
+     "n": 52
+    },
+    {
+     "s": 2,
+     "t": "Glacyx buys “Rush-Hour Train” (one-shot: Gain 2 stars).",
+     "n": 51
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 1★ from 3×1, smashes Voltusk −2.",
+     "n": 50
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Voltusk (−2).",
+     "n": 49
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 48
+    },
+    {
+     "s": 1,
+     "t": "Squidrik buys “Patch Up” (one-shot: Heal 2 hearts).",
+     "n": 47
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: healed 4♥.",
+     "n": 46
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 45
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: healed 1♥, smashes Voltusk −2.",
+     "n": 44
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Voltusk (−2).",
+     "n": 43
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 42
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 1⚡, smashes Squidrik −4.",
+     "n": 41
+    },
+    {
+     "s": 3,
+     "t": "Voltusk storms into Downtown (+1 star).",
+     "n": 40
+    },
+    {
+     "s": 1,
+     "t": "Squidrik yields and flees the city.",
+     "n": 39
+    },
+    {
+     "s": 3,
+     "t": "Voltusk smashes Squidrik (−4).",
+     "n": 38
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 37
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 2⚡, healed 1♥, smashes Squidrik −1.",
+     "n": 36
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Squidrik (−1).",
+     "n": 35
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 34
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1⚡, hearts wasted (in the city).",
+     "n": 33
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 32
+    },
+    {
+     "s": 1,
+     "t": "Squidrik starts in Downtown and gains 2 stars.",
+     "n": 31
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 1⚡, healed 1♥, smashes Squidrik −1.",
+     "n": 30
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Squidrik (−1).",
+     "n": 29
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 28
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 1⚡, healed 1♥, smashes Squidrik −1.",
+     "n": 27
+    },
+    {
+     "s": 3,
+     "t": "Voltusk smashes Squidrik (−1).",
+     "n": 26
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 25
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 2⚡, smashes Squidrik −1.",
+     "n": 24
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Squidrik (−1).",
+     "n": 23
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 22
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1⚡, healed 1♥, smashes Shroomhulk −1.",
+     "n": 21
+    },
+    {
+     "s": 1,
+     "t": "Squidrik storms into Downtown (+1 star).",
+     "n": 20
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk yields and flees the city.",
+     "n": 19
+    },
+    {
+     "s": 1,
+     "t": "Squidrik smashes Shroomhulk (−1).",
+     "n": 18
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 17
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 1⚡, smashes Squidrik −1, Glacyx −1, Voltusk −1.",
+     "n": 16
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk smashes Squidrik (−1), Glacyx (−1), Voltusk (−1).",
+     "n": 15
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 14
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk starts in Downtown and gains 2 stars.",
+     "n": 13
+    },
+    {
+     "s": 3,
+     "t": "Voltusk resolves: 3★ from 4×2.",
+     "n": 12
+    },
+    {
+     "s": 3,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 11
+    },
+    {
+     "s": 2,
+     "t": "Glacyx resolves: 1⚡, smashes Shroomhulk −2.",
+     "n": 10
+    },
+    {
+     "s": 2,
+     "t": "Glacyx smashes Shroomhulk (−2).",
+     "n": 9
+    },
+    {
+     "s": 2,
+     "t": "Glacyx rolls 6 dice.",
+     "n": 8
+    },
+    {
+     "s": 1,
+     "t": "Squidrik resolves: 1⚡, smashes Shroomhulk −3.",
+     "n": 7
+    },
+    {
+     "s": 1,
+     "t": "Squidrik smashes Shroomhulk (−3).",
+     "n": 6
+    },
+    {
+     "s": 1,
+     "t": "Squidrik rolls 6 dice.",
+     "n": 5
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk resolves: 2⚡.",
+     "n": 4
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk storms into Downtown (+1 star).",
+     "n": 3
+    },
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 2
+    },
+    {
+     "s": -1,
+     "t": "A new rampage begins with 4 monsters: Shroomhulk, Squidrik, Glacyx, Voltusk.",
+     "n": 1
+    }
+   ],
+   "winner": "P4",
+   "winText": "Voltusk reaches 22 stars (20 needed) and is crowned!",
+   "tf": {
+    "dealt": 0,
+    "lost": {},
+    "wound": {},
+    "safe": {},
+    "left": [],
+    "hunt": null,
+    "sneaky": [],
+    "cheer": 0,
+    "nofate": false,
+    "frenzyTurn": null,
+    "extra": false,
+    "startIn": [
+     2,
+     -1
+    ],
+    "uses": {},
+    "inT0": false,
+    "clawsRolled": 0,
+    "wkLv": []
+   },
+   "less": 0,
+   "rollId": 125,
+   "step": 5,
+   "cold": -1,
+   "bliz": -1,
+   "frz": null,
+   "tgt": {},
+   "xq": [],
+   "xturn": null,
+   "bug": null,
+   "revealed": [],
+   "scarab": -1,
+   "curse": null,
+   "curseDeck": [],
+   "curseDisc": [],
+   "lseq": 199,
+   "tower": [
+    -1,
+    -1,
+    -1
+   ],
+   "wtiles": {
+    "3": [
+     "w_dev",
+     "w_eter",
+     "w_skul",
+     "w_tire"
+    ],
+    "6": [
+     "w_cyb",
+     "w_lair",
+     "w_regen",
+     "w_panic"
+    ],
+    "10": [
+     "w_anti",
+     "w_sky"
+    ]
+   },
+   "ncards": 66,
+   "aiMarked": false,
+   "aiSwept": false
+  }
+ }
+}
