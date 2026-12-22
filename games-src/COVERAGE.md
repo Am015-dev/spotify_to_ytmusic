@@ -204,21 +204,21 @@ Things and rules: how many are in with the published number and function. A box 
 | twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
 | twin-thrones | The Assembly | 40 of 40 | 28 of 29 | 0 | 0 | 0 | 1 | incomplete |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
-| vale-of-banners | The base game (first edition) | 23 of 26 | 63 of 64 | 3 | 0 | 0 | 1 | incomplete |
-| vale-of-banners | More estates | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
-| vale-of-banners | Four odd tiles | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
-| vale-of-banners | Contest estate one | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| vale-of-banners | Boundary stones | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
-| vale-of-banners | Pale halls | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
-| vale-of-banners | Waystations | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
-| vale-of-banners | Contest estate two | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| vale-of-banners | Pedlar's road | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
-| vale-of-banners | Two against two on one estate | 0 of 3 | 1 of 7 | 3 | 2 | 4 | 0 | incomplete |
-| vale-of-banners | Lone steward | 0 of 2 | 3 of 12 | 1 | 0 | 9 | 1 | incomplete |
-| vale-of-banners | Crests | 0 of 1 | 0 of 22 | 0 | 0 | 23 | 0 | not started |
+| vale-of-banners | The base game (first edition) | 25 of 26 | 64 of 64 | 0 | 0 | 0 | 1 | incomplete |
+| vale-of-banners | More estates | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Four odd tiles | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Contest estate one | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Boundary stones | 1 of 3 | 4 of 4 | 1 | 1 | 0 | 0 | incomplete |
+| vale-of-banners | Pale halls | 2 of 2 | 3 of 4 | 0 | 1 | 0 | 0 | incomplete |
+| vale-of-banners | Waystations | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Contest estate two | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Pedlar's road | 1 of 2 | 4 of 4 | 1 | 0 | 0 | 0 | incomplete |
+| vale-of-banners | Two against two on one estate | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Lone steward | 1 of 2 | 12 of 12 | 1 | 0 | 0 | 0 | incomplete |
+| vale-of-banners | Crests | 1 of 1 | 22 of 22 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
-| vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
-| vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
+| vale-of-banners | Orchard terraces | 7 of 7 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Paper steward (printed opponent) | 1 of 5 | 10 of 10 | 2 | 2 | 0 | 0 | incomplete |
 | via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Two northern maps | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
 | via-tessera | Salt and forum | 12 of 12 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
