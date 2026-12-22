@@ -206,8 +206,8 @@ Tutorial, gameplay, pacing, pieces, feel, layout; 0-10 (5 = a stranger struggles
 Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that size. "-" = not reviewed at that size.
 | Game | Phone 402x724 | Laptop 2048x1085 | Now |
 |---|---|---|---|
-| meadowfold | **7 7 9 9 8 7** | - | owner YES; journey pushed, to be reviewed |
-| vale-of-banners | **7 8 8 8 7 8** | 6 8 8 8 7 7 | round 2 pushed, to be reviewed; not on the shelf yet |
+| meadowfold | **7 9 8 9 9 8** | 5 8 8 9 8 6 | owner YES; journey 8 phone, 7 laptop; lesson card on the laptop to fix |
+| vale-of-banners | 8 8 6 8 8 8 | 8 8 6 8 8 8 | 6 to 7 stops per rival turn to fix; not on the shelf yet |
 | onyx-atelier | **8 8 9 8 8 7** | 6 8 9 9 8 8 | round 2, then the no-stop trial |
 | via-tessera | **7 7 7 8 7 7** | 6 7 7 8 7 6 | round 2 |
 | cauldron-fair | **7 9 7 8 8 8** | - | please retest |
@@ -234,7 +234,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
 | shipwreck-isle | 4 5 5 5 4 4 | - | owner NO (22 Dec); planning redesign in work |
 | vinegrave | 6 7 6 6 6 5 | - | owner NO (22 Dec); redesign in work |
-| final-approach | 7 7 8 6 8 6 | - | fixed, to be reviewed |
+| final-approach | 5 7 7 7 7 5 | 5 7 7 8 7 5 | lessons and full flight in work |
 | lantern-dive | 5 6 5 6 6 6 | - | takes over deep-signal's table and lesson |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
