@@ -41,7 +41,7 @@ function glowInfo(V){const g={u:new Map(),plates:new Set()};
   return g}
 // ---------- tiles ----------
 function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c==='r'?'r':x.c==='y'?'y':'b'):'';
-  const gk=g.u.get(x.u);let cls='tile '+(mine?'mine':'crew')+(known?' known '+col:' back')+(x.cut?' cut':'')+(x.flip?' flip':'')+(x.x?' xw':'')+(gk&&gk!=='sel'?' glow g-'+gk:'')+(gk==='sel'?' sel':'');
+  const gk=g.u.get(x.u);let cls='tile '+(mine?'mine':'crew')+(known?' known '+col:' back')+(x.cut?' cut':'')+(x.flip?' flip':'')+(x.x?' xw':'')+(gk&&gk!=='sel'?' glow g-'+gk:'')+(gk==='sel'?' sel':'')+(TBL.hot&&TBL.hot.has(x.u)?' just':'');
   const face=known?(x.c==='r'?'R':x.c==='y'?'Y':String(x.v)):(mine&&!x.cut?'?':'');
   const small=known&&x.c!=='b'&&x.s!=null?`<small>${esc(String(x.s))}</small>`:'';
   const toks=(x.tok||[]).map(tokInfo).filter(Boolean).slice(0,2).map(t=>`<i class="coin c-${t.c}">${esc(t.s)}</i>`).join('');
@@ -55,11 +55,11 @@ function sideHTML(st){if(!st.side||!st.side.length)return '';return `<span class
 // more rows shows a return arrow from the end of row 1 to the start of row 2, so it reads as ONE stand, low to high like a line of text
 function standHTML(V,st,mine,g,lab,who){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g,who)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
 function standsHTML(V,sts,mine,g,who){return sts.map((st,j)=>standHTML(V,st,mine,g,sts.length>1?'Stand '+(j+1):'',who)).join('')}
-function plateHTML(V,q,mine,g){const cur=!G.over&&decider()===q.i;const ox=V.ms.oxygen?`<u class="ox">O₂${q.ox}</u>`:'';const con=q.con&&!V.ms.mole?`<u class="cn${q.conDown?' dn':''}">${esc(q.con)}</u>`:'';
+function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.oxygen?`<u class="ox">O₂${q.ox}</u>`:'';const con=q.con&&!V.ms.mole?`<u class="cn${q.conDown?' dn':''}">${esc(q.con)}</u>`:'';
   const gl=g.plates.has(q.i);const star=q.i===G.captain?'<span class="star" title="Foreman">★</span>':'';
   const tool=q.ch&&ITEMS[CHARS[q.ch].item]?`<u class="tl${q.chUsed?' used':''}" style="--ai:var(--a-${CHARS[q.ch].item})" title="${esc(ITEMS[CHARS[q.ch].item].n)}"></u>`:'';
   const tag=gl?'button':'div';
-  return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:''}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em>${q.nUncut}</em>${tool}${con}${ox}</${tag}>`}
+  return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:''}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em>${q.nUncut}<span> wires</span></em>${tool}${con}${ox}</${tag}>`}
 function crewOrder(V){const me=V.seat>=0?V.seat:kitMe();const o=[];for(let j=1;j<G.np;j++)o.push(G.pos.indexOf((posOf(me)+j)%G.np));return V.seat>=0?o:(function(){const a=[];for(let p=0;p<G.np;p++)a.push(G.pos.indexOf(p));return a})()}
 // ---------- the fuse ----------
 function fuseTotal(){if(G.dial==null)return G.ms.robotFuse?12:0;const M=MISSIONS[G.mission];let st=M.dial==='players'?G.np:M.dial==='players+1'?Math.min(DIAL_MAX,G.np+1):M.dial;if(G.twist&&G.twist.id==='short-fuse')st-=G.twist.param||1;st=Math.max(1,st);UI.fuseMax=Math.max(UI.fuseMax||0,st,G.dial);if(UI.fuseG!==G.seed+':'+G.mission){UI.fuseG=G.seed+':'+G.mission;UI.fuseMax=Math.max(st,G.dial)}return UI.fuseMax}
@@ -67,7 +67,7 @@ function fuseHTML(){const tot=fuseTotal();if(!tot)return '';const left=G.dial!=n
   let seg='';for(let i=0;i<tot;i++)seg+=`<i class="${i<burnt?'ash':'rope'}${i===burnt?' next':''}"></i>`;
   return `<div class="fz${left<=1?' danger':''}" data-left="${left}" data-tot="${tot}"><span class="lit">${ico('fuse')}</span><div class="rp">${seg}<b class="spark" style="left:${(burnt/tot*100).toFixed(1)}%"></b></div><svg class="bm" viewBox="0 0 24 24" width="26" height="26">${ICO.bomb}</svg></div>`}
 function trackHTML(V){if(V.validOff)return '';let h='';for(let v=1;v<=12;v++){if(V.blueMax&&v>V.blueMax)break;const done=V.valid.includes(v);h+=`<i class="cn12${done?' done':''}">${done?'✓':v}</i>`}return `<div class="trk">${h}</div>`}
-function cutCountHTML(V){const tot=G.st.reduce((a,s)=>a+s.w.length,0),cut=G.st.reduce((a,s)=>a+s.w.filter(x=>x.cut).length,0);return `<div class="cc"><b>${cut}</b>/${tot}</div>`}
+function cutCountHTML(V){const tot=G.st.reduce((a,s)=>a+s.w.length,0),cut=G.st.reduce((a,s)=>a+s.w.filter(x=>x.cut).length,0);return `<div class="cc"><b>${cut}</b>/${tot}<span>wires cut</span></div>`}
 function clockHTML(V){const c=timedJob()?clockLeft(V):null;if(!c)return '';return `<div class="clk${c.real<30?' low':''}" id="timerpill">${ico('clock')}<span>${fmt(c.left)}${UI.pause?' ⏸':''}</span></div>`}
 // ---------- the felt: gear cards and job chips ----------
 function eqMovesFor(V,id){if(V.seat<0||G.over)return [];let ms=[];try{ms=validMoves(V.seat).filter(m=>m.a==='eq'&&m.id===id)}catch(e){}return ms}
@@ -89,7 +89,7 @@ function gearHTML(V){let h='';
   if(V.robot)h+=`<div class="jc rb" data-gx="missiond" role="button" tabindex="0" aria-label="Robot">${ico('robot')}<b>${V.robot.n}</b></div>`;
   if(ms.oxygen)h+=`<div class="jc ox" data-gx="missiond" role="button" tabindex="0" aria-label="Oxygen">${ico('bubble')}<b>${ms.oxygen.res}</b></div>`;
   if(ms.bunker)h+=`<div class="jc bk" data-gx="missiond" role="button" tabindex="0" aria-label="Bunker floor">${ico('map')}<b>${(ms.bunker.f||0)+1}</b></div>`;
-  const M=V.markers||{};if(!V.validOff&&((M.red||[]).length||(M.yel||[]).length))h+=`<div class="jc mk" data-gx="missiond" role="button" tabindex="0" aria-label="Where the red and yellow wires hide">${(M.red||[]).length?'<b class="mkl">Red at</b>':''}${(M.red||[]).map(s=>`<i class="mkr r">${esc(s)}</i>`).join('')}${(M.yel||[]).length?'<b class="mkl">Yellow at</b>':''}${(M.yel||[]).map(s=>`<i class="mkr y">${esc(s)}</i>`).join('')}</div>`;
+  const M=V.markers||{};if(!V.validOff&&((M.red||[]).length||(M.yel||[]).length))h+=`<div class="jc mk" data-gx="missiond" role="button" tabindex="0" aria-label="Where the red and yellow wires hide">${(M.red||[]).length?'<b class="mkl">Red</b>':''}${(M.red||[]).map(s=>`<i class="mkr r">${esc(s)}</i>`).join('')}${(M.yel||[]).length?'<b class="mkl">Yellow</b>':''}${(M.yel||[]).map(s=>`<i class="mkr y">${esc(s)}</i>`).join('')}</div>`;
   return h}
 // ---------- the tray: answers that are not wires ----------
 function shortOpt(l){let s=String(l||'');s=s.replace(/^Take /,'').replace(/ - .*$/,'').replace(/\s*\(.*\)\s*$/,'');const w=s.split(/\s+/);return w.length>6?w.slice(0,6).join(' ')+'…':s}
@@ -135,20 +135,23 @@ function sayText(V){if(!G)return '';if(G.over)return G.over.win?'Defused!':'BOOM
     return 'Tap a glowing wire'}
   if(s>=0&&s!==me)return isHuman(s)?nm(s)+"'s turn":nm(s)+(G.q?' is choosing':' is thinking');
   if(G.step==='claim')return 'Claim the turn!';if(G.step==='snip')return 'Call it?';return 'Wait a moment'}
-function setSay(t,hold){const el=document.getElementById('say');if(!el)return;if(hold){TBL.sayT=Date.now()+hold;el.textContent=t;return}if(Date.now()<TBL.sayT)return;el.textContent=t}
-function toast(t){const w=String(t).split(/\s+/).slice(0,8).join(' ');setSay(w,typeof plRead==='function'?plRead(w):4000);if(typeof plWait==='function')plWait();const l=document.getElementById('live');if(l)l.textContent=t}
+// the seat the line and the lit mat belong to: during a caption the one it is about, else the one who acts now
+function curSeat(){return Date.now()<TBL.sayT&&TBL.capSeat>=0?TBL.capSeat:decider()}
+function setSay(t,hold){const el=document.getElementById('say');if(!el)return;if(hold)TBL.sayT=Date.now()+hold;else if(Date.now()<TBL.sayT)return;
+  el.textContent=t;el.className=hold?TBL.cap||'':'';if(!hold)TBL.cap='';const s=G&&!G.over?curSeat():-1;el.style.setProperty('--sc',s>=0?SEATC[posOf(s)%5]:'transparent')}
+function toast(t){TBL.capSeat=-1;const w=String(t).split(/\s+/).slice(0,8).join(' ');setSay(w,typeof plRead==='function'?plRead(w):4000);if(typeof plWait==='function')plWait();const l=document.getElementById('live');if(l)l.textContent=t}
 // ---------- the whole table ----------
 function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!tb)return;
-  const g=glowInfo(V);TBL.lastG=g;const me=V.seat>=0?V.seat:-1;
+  if(TBL.hot&&!TBL.hotNew&&Date.now()>=TBL.sayT)TBL.hot=null;TBL.hotNew=0;const g=glowInfo(V);TBL.lastG=g;const me=V.seat>=0?V.seat:-1;
   // crew
   const order=crewOrder(V).filter(s=>V.stands.some(st=>st.owner===s));let crew='';const zm=!!TBL.zm&&order.length>0;if(zm)zoomPick(V,g,order);
   const flat={u:new Map(),plates:g.plates};   // a compact crewmate row: its wires are shown, never tappable (the row itself zooms)
   for(const s of order){const q=V.seats[s];const sts=V.stands.filter(st=>st.owner===s).sort((a,b)=>a.i-b.i);const cmp=zm&&s!==UI.zoom;
-    crew+=`<div class="sg${decider()===s&&!G.over?' cur':''}${q.nUncut?'':' out'}${zm?(cmp?' cmp':' zx'):''}" data-seat="${s}" style="--sc:${SEATC[posOf(s)%5]}"${cmp?` role="button" aria-label="Show ${esc(q.nm)}'s wires"`:''}>${plateHTML(V,q,false,cmp?flat:g)}${standsHTML(V,sts,false,cmp?flat:g,q.nm)}</div>`}
+    crew+=`<div class="sg${curSeat()===s&&!G.over?' cur':''}${q.nUncut?'':' out'}${zm?(cmp?' cmp':' zx'):''}" data-seat="${s}" style="--sc:${SEATC[posOf(s)%5]}"${cmp?` role="button" aria-label="Show ${esc(q.nm)}'s wires"`:''}>${plateHTML(V,q,false,cmp?flat:g)}${standsHTML(V,sts,false,cmp?flat:g,q.nm)}</div>`}
   // mine
   let mine='';if(me>=0){const sts=V.stands.filter(st=>st.owner===me).sort((a,b)=>a.i-b.i);const q=V.seats[me];
     const T=V.legal?V.legal.tools:{};const toolBtns=[];
-    mine=`<div class="sg me${decider()===me&&!G.over?' cur':''}" style="--sc:${SEATC[posOf(me)%5]}"><div class="mh">${plateHTML(V,q,true,g)}@@MC@@</div>${standsHTML(V,sts,true,g)}</div>`}
+    mine=`<div class="sg me${curSeat()===me&&!G.over?' cur':''}" style="--sc:${SEATC[posOf(me)%5]}"><div class="mh">${plateHTML(V,q,true,g)}@@MC@@</div>${standsHTML(V,sts,true,g)}</div>`}
   const items=trayItems(V);TBL.items=items;mine=mine.replace('@@MC@@',trayHTML(V,items,true));
   const set=(id,h,sig)=>{const el=document.getElementById(id);if(!el)return el;if(sig===undefined)sig=h;if(el._s!==sig){el._s=sig;el.innerHTML=h}return el};
   set('fuse',fuseHTML(),fuseHTML());set('cutc',cutCountHTML(V));set('track',trackHTML(V));set('clk',clockHTML(V));
@@ -180,23 +183,25 @@ function zoomLayout(tb,crew,mine,tm){tb.classList.add('zm');crew.classList.add('
   if(tm<52)mine.style.setProperty('--th',Math.max(TMIN,tm)+'px');   // zoom: my wires square below 52 px (a 44 px wire is 44x44), the crew gets the rows saved
   balance(mine,tm,4,mine.querySelector('.stand.two')?20:0);
   const cw=crew.clientWidth-12;const sgs=[...crew.querySelectorAll('.sg')];
-  for(const s of sgs.filter(x=>x.classList.contains('cmp'))){const n=s.querySelectorAll('.tile').length,ns=s.querySelectorAll('.stand').length;const pw=s.querySelector('.plate').offsetWidth;const avail=cw-pw-14-(ns-1)*6;
-    let tw=Math.min(28,Math.floor((avail+2)/Math.max(1,n))-2),lines=1;if(tw<22){tw=22;lines=Math.ceil(n*24/avail)}
-    s.style.setProperty('--tw',tw+'px');s.style.setProperty('--th',(lines===1?30:24)+'px');
-    if(lines===1&&s.querySelector('.stand').offsetHeight>40)s.style.setProperty('--th','24px')}   // the chips wrapped after all: two 24 px lines
+  for(const s of sgs.filter(x=>x.classList.contains('cmp'))){const n=s.querySelectorAll('.tile').length,ns=s.querySelectorAll('.stand').length;const pw=s.querySelector('.plate').offsetWidth;const avail=cw-pw-24-(ns-1)*6;
+    // 32 px tiles, on two lines when one line is too narrow; the smallest chips only when the table has no room for that
+    const one=Math.floor((avail+2)/Math.max(1,n))-2,roomy=!TBL.chips;let tw=Math.min(36,one),th=32;if(roomy&&one<29)tw=Math.min(36,Math.floor((avail+2)/Math.ceil(n/2))-2);
+    if(!roomy){tw=Math.min(28,Math.max(20,one));th=one>=20?30:24}
+    s.style.setProperty('--tw',tw+'px');s.style.setProperty('--th',th+'px')}
   const zx=sgs.find(x=>x.classList.contains('zx'));let tw=TMINW;
   // rows still too tall: tight rows (shorter plate and row) so every plate stays inside the crew area, clear of my stand
   const tighten=()=>{if(crew.classList.contains('tight'))return;crew.classList.add('tight');for(const s of sgs.filter(x=>x.classList.contains('cmp')))s.style.setProperty('--th',(parseInt(s.style.getPropertyValue('--th'))>24?24:20)+'px')};
   const fits=()=>crew.scrollHeight<=crew.clientHeight+1;
-  if(zx){const two=zx.querySelectorAll('.stand').length>1;const pw=zx.querySelector('.plate').offsetWidth+4;
+  if(zx){const two=zx.querySelectorAll('.stand').length>1;const side=zx.querySelector('.plate').offsetHeight>zx.querySelector('.plate').offsetWidth,pw=side?zx.querySelector('.plate').offsetWidth+4:0;
     // the zoomed crewmate's wires: square below 52 px, so 44 px wires fit before anything shrinks
     const fitZ=lo=>{for(tw=54;tw>=lo;tw--){zx.style.setProperty('--tw',tw+'px');zx.style.setProperty('--th',(tw<52?Math.max(TMIN,tw):tileH(tw,1.3))+'px');balance(zx,tw,3,pw+(two?20:0));if(fits())return true}tw=lo;return false};
     // 44 px wires first; then tight compact rows; only then smaller wires (very short screens)
-    if(!fitZ(44)){tighten();if(!fitZ(44))fitZ(22)}}
+    if(!fitZ(44)&&!TBL.chips){TBL.chips=1;try{return zoomLayout(tb,crew,mine,tm)}finally{TBL.chips=0}}
+    if(!fits()){tighten();if(!fitZ(44))fitZ(22)}}
   if(!fits())tighten();
-  if(!TBL.zhint&&sgs.length>1&&!lsGet('sf_zhint',0)){TBL.zhint=1;lsSet('sf_zhint',1);const t0=Date.now();setTimeout(()=>{if((TBL.tapAt||0)>t0)return;toast('Tap a crewmate to see their wires');TBL.zhintT=TBL.sayT},400)}
+  if(!TBL.zhint&&sgs.length>1&&!lsGet('sf_zhint',0)){TBL.zhint=1;lsSet('sf_zhint',1);const t0=Date.now();setTimeout(()=>{if((TBL.tapAt||0)>t0||(UI.V&&decider()===UI.V.seat))return;toast('Tap a crewmate to see their wires');TBL.zhintT=TBL.sayT},400)}
   return {tw,fit:crew.scrollHeight<=crew.clientHeight+1}}
-const RACK={rg:9,lb:12};   // extra px: the gap between wrapped rows (return arrow) and the label above each of two stands (table.css)
+const RACK={rg:2,lb:20};   // extra px: the gap between wrapped rows and the label above each of two stands (board.css; phones put it in a side gutter)
 // tile sizes: as large as fit; stands wrap to more rows rather than shrink below a thumb
 function fitSize(counts,W,H,o){const g=o.gap;const ratio=o.ratio;let best=null;
   for(let tw=o.max;tw>=o.min;tw--){const cols=Math.max(1,Math.floor((W+g)/(tw+g)));const th=tileH(tw,ratio);let h=0,rows=0;
@@ -208,20 +213,20 @@ const TMIN=44,TMINW=30;
 // my own wires: never under 44 px wide on screens 600 px tall or more (they wrap to more rows instead); only very short screens
 // (375x553 Safari with bars) fall back to 30 px, where four rows of 44 px wires would leave the crew no room
 function mineMinW(){return window.innerHeight>=600?44:TMINW}   // also the crew's floor: below it the crew zooms (or scrolls)
-function tileH(tw,ratio){return Math.max(TMIN,Math.round(tw*(tw<52?Math.min(ratio,1.12):ratio)))}
+function tileH(tw,ratio){if(tw<48)return TMIN;return Math.max(TMIN,Math.round(tw*(tw<52?Math.min(ratio,1.12):ratio)))}
 function balance(root,tw,g,gut){root.querySelectorAll('.stand').forEach(st=>{const n=st.querySelectorAll('.tile').length;const side=st.querySelector('.side');const W=(st.parentNode.clientWidth||st.clientWidth)-(gut||0);const maxc=Math.max(1,Math.floor((W+g)/(tw+g)));const rows=Math.ceil(n/maxc);const cols=Math.max(1,Math.ceil(n/Math.max(1,rows)));st.style.maxWidth=(cols*(tw+g)+(side?44:0))+'px';st.classList.toggle('wrapd',rows>1)})}
 function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;const W=tb.clientWidth,H=tb.clientHeight;if(W<50||H<50)return;
   const crew=document.getElementById('crew'),mine=document.getElementById('mine'),felt=document.getElementById('felt'),gear=document.getElementById('gear');
   document.documentElement.classList.toggle('short',window.innerHeight<640);tb.classList.remove('zm');crew.classList.remove('zm','tight');crew.querySelectorAll('.sg').forEach(x=>{x.style.removeProperty('--tw');x.style.removeProperty('--th')});
   const land=W>H*1.15&&W>=600;mine.classList.remove('mrow');const big=W>=900&&H>=700;tb.classList.toggle('land',land);
-  let plateH=44;
+  let plateH=38;const phone=W<600;tb.classList.toggle('gut',phone);RACK.lb=phone?0:20;const gutM=phone&&mine.querySelector('.stand.two')?22:0,gutC=phone&&crew.querySelector('.stand.two')?22:0;
   const cs=[...crew.querySelectorAll('.sg')].map(s=>[...s.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length));
   const ms=[...mine.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length);
   const used0=[...tb.children].filter(e=>e!==felt&&e!==mine&&getComputedStyle(e).position!=='absolute'&&!e.hidden).reduce((a,e)=>a+e.offsetHeight,0);
-  const gh=gear.offsetHeight,cw=W-12;const huge=W>=1500&&H>=850;const maxM=huge?150:big?92:land?52:60;
-  const CMIN=mineMinW();const crewFit=ch=>{if(land&&cs.length>1){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:6}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:6}))}
-    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:land?54:56,plate:plateH,seatGap:6})};
-  const setMine=tw=>{mine.style.setProperty('--tw',tw+'px');mine.style.setProperty('--th',tileH(tw,1.32)+'px');balance(mine,tw,4)};
+  const gh=gear.offsetHeight,cw=W-16-gutC;const huge=W>=1500&&H>=850;const maxM=huge?150:big?92:land?52:60;
+  const CMIN=mineMinW();const crewFit=ch=>{if(land&&cs.length>1){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:13}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:13}))}
+    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:land?54:56,plate:plateH,seatGap:13})};
+  const setMine=tw=>{mine.style.setProperty('--tw',tw+'px');mine.style.setProperty('--th',tileH(tw,1.32)+'px');balance(mine,tw,4,gutM)};
   let tm=0,t1=0;crew.classList.toggle('two',land&&cs.length>1);
   if(ms.length){mine.style.maxHeight='';mine.style.overflow='';
     // my stand first, as big as it can be while the crew keeps a tile a thumb can still tap
@@ -230,14 +235,14 @@ function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;
     setMine(pick);tm=pick}
   const used=used0+(ms.length?mine.offsetHeight:0);
   const ch=Math.max(40,H-used-gh);t1=crewFit(ch);
-  for(let i=0;i<60;i++){crew.style.setProperty('--tw',t1+'px');crew.style.setProperty('--th',tileH(t1,1.3)+'px');balance(crew,t1,3);if(crew.scrollHeight<=crew.clientHeight+1||t1<=CMIN)break;t1-=1}
+  for(let i=0;i<60;i++){crew.style.setProperty('--tw',t1+'px');crew.style.setProperty('--th',tileH(t1,1.3)+'px');balance(crew,t1,3,gutC);if(crew.scrollHeight<=crew.clientHeight+1||t1<=CMIN)break;t1-=1}
   // before scrolling: crew rows put each name plate beside its wires (one plate height saved per seat)
   crew.classList.remove('rowy');
   if(!TBL.relaid&&!land&&crew.scrollHeight>crew.clientHeight+1){const sh0=crew.scrollHeight,t0=t1;crew.classList.add('rowy');plateH=0;t1=crewFit(ch);
-    for(let i=0;i<60;i++){crew.style.setProperty('--tw',t1+'px');crew.style.setProperty('--th',tileH(t1,1.3)+'px');balance(crew,t1,3);if(crew.scrollHeight<=crew.clientHeight+1||t1<=CMIN)break;t1-=1}
-    plateH=44;if(crew.scrollHeight>=sh0){crew.classList.remove('rowy');t1=t0;crew.style.setProperty('--tw',t1+'px');crew.style.setProperty('--th',tileH(t1,1.3)+'px');balance(crew,t1,3)}}
+    for(let i=0;i<60;i++){crew.style.setProperty('--tw',t1+'px');crew.style.setProperty('--th',tileH(t1,1.3)+'px');balance(crew,t1,3,gutC);if(crew.scrollHeight<=crew.clientHeight+1||t1<=CMIN)break;t1-=1}
+    plateH=38;if(crew.scrollHeight>=sh0){crew.classList.remove('rowy');t1=t0;crew.style.setProperty('--tw',t1+'px');crew.style.setProperty('--th',tileH(t1,1.3)+'px');balance(crew,t1,3,gutC)}}
   // still too tall at the smallest (44px) crew tile, short landscape: my name plate moves beside my stand; after that the crew area scrolls (never a wire under 44px)
-  if(ms.length&&land&&crew.scrollHeight>crew.clientHeight+1){mine.classList.add('mrow');setMine(tm);balance(crew,t1,3)}
+  if(ms.length&&land&&crew.scrollHeight>crew.clientHeight+1){mine.classList.add('mrow');setMine(tm);balance(crew,t1,3,gutC)}
   const crowd=crew.scrollHeight>crew.clientHeight+1;crew.classList.toggle('scroll',crowd);
   const atEnd=()=>crew.classList.toggle('end',crew.scrollTop+crew.clientHeight>=crew.scrollHeight-2);atEnd();if(!crew._sl){crew._sl=1;crew.addEventListener('scroll',atEnd,{passive:true})}
   if((crowd||t1<TMINW+4)&&!gear.classList.contains('mini')&&gear.offsetHeight>30&&!TBL.relaid){TBL.relaid=1;gear.classList.add('mini');layoutTable();TBL.relaid=0;return}
@@ -289,23 +294,33 @@ function sprite3(name,cls,cx,cy,size,ms){if(LOWGFX)return;const f=document.getEl
 function centerOf(el){const tb=document.getElementById('tb');if(!el||!tb)return null;const r=el.getBoundingClientRect(),b=tb.getBoundingClientRect();return{x:r.left-b.left+r.width/2,y:r.top-b.top+r.height/2,w:b.width,h:b.height}}
 function flushFx(){const q=TBL.fxq;TBL.fxq=[];if(!ANIM||!q.length)return;const tb=document.getElementById('tb');
   for(const [name,arg] of q){try{
-    if(name==='cut'){const el=tileEl(arg);if(el){el.classList.add('snap');setTimeout(()=>el&&el.classList.remove('snap'),1000);sparks(el,9,'#ffe066');{const c=centerOf(el);if(c&&(!TBL.plAt||Date.now()-TBL.plAt>400)){TBL.plAt=Date.now();sprite3('pliers','pl',c.x,c.y-8,110,700)}}if(!TBL.popAt||Date.now()-TBL.popAt>500){TBL.popAt=Date.now();pop(el,'SNIP!','good')}}}
+    if(name==='cut'){const el=tileEl(arg);if(el){el.classList.add('snap');setTimeout(()=>el&&el.classList.remove('snap'),1000);sparks(el,9,'#ffe066');{const c=centerOf(el);if(c&&(!TBL.plAt||Date.now()-TBL.plAt>400)){TBL.plAt=Date.now();sprite3('pliers','pl',c.x,c.y-8,110,700)}}}}
     else if(name==='miss'){const el=arg!=null?tileEl(arg):null;if(el){el.classList.add('buzz');setTimeout(()=>el.classList.remove('buzz'),800);sparks(el,6,'#ff7a3a')}
-      const fz=document.querySelector('#fuse .fz');if(fz){fz.classList.add('burn');setTimeout(()=>fz.classList.remove('burn'),1200);const sp=fz.querySelector('.spark');if(sp)sparks(sp,14,'#ff9a3a')}pop(el||document.querySelector('#fuse .fz'),'BUZZ!','bad');{const c=centerOf(document.getElementById('tb'));if(c)sprite3('bomb','bw',c.w/2,Math.min(c.h*.32,230),Math.min(150,c.w*.4),1000)}tb.classList.add('shake');setTimeout(()=>tb.classList.remove('shake'),500)}
+      const fz=document.querySelector('#fuse .fz');if(fz){fz.classList.add('burn');setTimeout(()=>fz.classList.remove('burn'),1200);const sp=fz.querySelector('.spark');if(sp)sparks(sp,14,'#ff9a3a')}{const c=centerOf(document.getElementById('tb'));if(c){const f=centerOf(document.querySelector('#fuse .bm'));if(f)sprite3('bomb','bw',f.x,f.y+20,88,1000)}}}
     else if(name==='phew'){const fz=document.querySelector('#fuse .fz');if(fz){fz.classList.add('phew');setTimeout(()=>fz.classList.remove('phew'),1200);pop(fz,'PHEW!','good')}}
     else if(name==='win'){tb.classList.add('winfx');setTimeout(()=>tb.classList.remove('winfx'),2500);document.querySelectorAll('#tb .tile.known').forEach((e,i)=>{if(i%3===0)sparks(e,2,'#8cf06a')})}
     else if(name==='boom'){tb.classList.add('boomfx');setTimeout(()=>tb.classList.remove('boomfx'),2500);const el=arg!=null?tileEl(arg):document.querySelector('#fuse .spark');if(el)sparks(el,26,'#ff5a1f');{const c=centerOf(document.getElementById('tb'));if(c)sprite3('bomb','bb',c.w/2,c.h*.42,Math.min(c.w*.8,c.h*.5,420),2300)}}
     else if(name==='coin'){const el=document.querySelector('#track .cn12.done:last-child');if(el){el.classList.add('flipc');setTimeout(()=>el.classList.remove('flipc'),900)}}
   }catch(e){console.error(e)}}}
-// a teammate's move is announced for a moment before it happens: the pointer, the number
-function announce(m,seat){if(!ANIM||!m||m.a!=='dual')return;const f=G.st[m.st]&&G.st[m.st].w[m.ks[0]];if(!f)return;const el=tileEl(f.u);if(!el)return;
-  const fe=document.getElementById('fx'),tb=document.getElementById('tb');if(!fe||!tb)return;const r=el.getBoundingClientRect(),b=tb.getBoundingClientRect();
-  const old=fe.querySelector('.say');if(old)old.remove();const d=document.createElement('div');d.className='say';
-  const vv=m.v===undefined?'?':(m.v==='Y'?'Y':m.v)+(m.v2!=null?' / '+(m.v2==='Y'?'Y':m.v2):'');
-  d.innerHTML=`<span style="--sc:${SEATC[posOf(seat)%5]}">${esc(nm(seat))}</span><b>${esc(vv)}?</b>`;
-  d.style.left=Math.max(34,Math.min(b.width-34,r.left-b.left+r.width/2))+'px';d.style.top=Math.max(26,r.top-b.top-10)+'px';fe.appendChild(d);
-  m.ks.forEach(k=>{const t=G.st[m.st].w[k];const e2=t&&tileEl(t.u);if(e2){seen(e2);e2.classList.add('aim');setTimeout(()=>e2.classList.remove('aim'),700)}});
-  setTimeout(()=>d.remove(),900);sfx('select')}
+// a teammate's move is announced before it happens: a caption, the pointed wire ringed, and the number flying there from the teammate's name.
+// Returns how long the step is on show (ms); 0 = nothing to announce.
+function announce(m,seat){if(!ANIM||!m)return 0;const n=nm(seat);let t='';
+  if(m.a==='dual'){const ow=ownerOf(m.st),me=UI.V&&UI.V.seat===ow;
+    if(TBL.zm&&!me&&UI.zoom!==ow&&ow!==seat){UI.zoom=ow;const c=document.getElementById('crew');if(c)c._s=null;renderTable(UI.V)}
+    const vv=m.v===undefined?'?':VNm(m.v)+(m.v2!=null?' or '+VNm(m.v2):'');
+    t=`${n} points at ${m.ks.length>1?m.ks.length+' wires':'a wire'} of ${me?'yours':ow===seat?'their own':nm(ow)+"'s"} and says ${vv}.`}
+  else if(m.a==='solo')t=`${n} holds every ${VNm(m.v)} that is left, so ${n} cuts them.`;
+  else if(m.a==='eq'||m.a==='item')t=`${n} uses ${keyName(m)}.`;
+  if(!t)return 0;const ms=Math.max(1800/(UI.speed||1),plRead(t)*.8);
+  if(!UI.tut){TBL.cap='';TBL.capSeat=seat;setSay(t,ms);const l=document.getElementById('live');if(l)l.textContent=t}
+  if(m.a!=='dual')return ms;
+  const f=G.st[m.st]&&G.st[m.st].w[m.ks[0]];const el=f&&tileEl(f.u),fe=document.getElementById('fx'),tb=document.getElementById('tb');if(!el||!fe||!tb)return ms;
+  m.ks.forEach(k=>{const w=G.st[m.st].w[k],e2=w&&tileEl(w.u);if(e2){seen(e2);e2.classList.add('aim');setTimeout(()=>e2.classList.remove('aim'),ms)}});
+  const old=fe.querySelector('.say');if(old)old.remove();const r=el.getBoundingClientRect(),b=tb.getBoundingClientRect();const d=document.createElement('div');d.className='say';d.style.setProperty('--sc',SEATC[posOf(seat)%5]);
+  d.innerHTML=`<b>${esc(m.v===undefined?'?':VN(m.v)+(m.v2!=null?'/'+VN(m.v2):''))}?</b>`;const x=Math.max(34,Math.min(b.width-34,r.left-b.left+r.width/2)),y=Math.max(40,r.top-b.top-4);d.style.left=x+'px';d.style.top=y+'px';fe.appendChild(d);
+  const pl=document.querySelector(`#tb .plate[data-seat="${seat}"]`);if(pl&&d.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const q=pl.getBoundingClientRect();
+    d.animate([{transform:`translate(calc(-50% + ${q.left-b.left+q.width/2-x}px),calc(-100% + ${q.top-b.top+q.height-y}px))`},{transform:'translate(-50%,-100%)'}],{duration:Math.min(700,ms*.4),easing:'cubic-bezier(.2,.8,.2,1)'})}
+  setTimeout(()=>d.remove(),ms);sfx('select');return ms}
 // ---------- the ghost finger: shows the very first move ----------
 function ghostPlan(V){if(!UI.ghost||G.over||UI.brief||passTo()>=0||V.seat<0)return null;const me=V.seat;
   if(V.q&&V.q.who===me&&V.q.kind==='infoStd'&&UI.ghost.info){const o=V.q.opts.slice().sort((a,b)=>{const cA=heldCount(V,cvOf(V,a.d.u)),cB=heldCount(V,cvOf(V,b.d.u));return cA-cB})[0];if(o)return {kind:'tap',u:o.d.u}}
@@ -358,7 +373,7 @@ function onMine(si,k){const V=UI.V;const sl=G.st[si].w[k];const me=V.seat;
 function afterTile(){const V=UI.V;if(UI.sel&&UI.sel.mode==='multi'&&UI.sel.tg.length===UI.sel.n){const m={a:'multi',kind:UI.sel.kind,tg:UI.sel.tg};const err=legal(m,V.seat);if(err){toast(err);UI.sel.tg.pop();refresh();return}act(m,V.seat);return}
   if(UI.sel&&UI.sel.mode==='dual')autoFire();else if(UI.sel&&UI.sel.mode==='choose'&&V&&!nextStep(UI.sel)){const rem=selRemaining(UI.sel);if(rem.length===1)act(rem[0],V.seat)}}
 document.addEventListener('click',e=>{const t=e.target.closest('#tb .tile.glow,#tb .tile.rk,#tb .tile.sel,#tb .plate.glow,#tb .chip,#tb .eqk.glow');if(!t){{const rt=e.target.closest('#mine .tile.known.r:not(.cut)');if(rt&&G&&!G.over&&!UI.brief){if(UI.tut){const w=G.st[+rt.dataset.s].w[+rt.dataset.k];if(w)redTip(w.u)}else tapTile(+rt.dataset.s,+rt.dataset.k);return}}{const dt=e.target.closest('#tb .tile.crew');const V=UI.V;if(dt&&G&&!G.over&&V&&V.seat>=0&&!UI.brief&&!UI.tut&&!UI.coach){let msg='';   // a tap on a wire that cannot be picked is never silent
-    if(V.q&&V.q.who===V.seat&&V.q.kind==='infoStd')msg='Not theirs: tap one of YOUR wires.';else if(decider()!==V.seat&&decider()>=0)msg='Wait: it is '+nm(decider())+"'s turn.";else if(dt.classList.contains('cut'))msg='That wire is already cut.';
+    if(V.q&&V.q.who===V.seat&&V.q.kind==='infoStd')msg='Not theirs: tap one of YOUR wires.';else if(decider()!==V.seat&&decider()>=0&&isHuman(decider()))msg='Wait: it is '+nm(decider())+"'s turn.";else if(dt.classList.contains('cut'))msg='That wire is already cut.';
     if(msg){dt.classList.remove('buzz');void dt.offsetWidth;dt.classList.add('buzz');setTimeout(()=>dt.classList.remove('buzz'),800);toast(msg);return}}}const tb=e.target.closest('#tb');if(tb&&UI.sel&&!e.target.closest('.tile,.chip,.plate,.eqk,button')&&G&&!G.over&&UI.sel.mode!=='choose'){UI.sel=null;refresh()}return}
   if(TBL.dragEnded&&Date.now()-TBL.dragEnded<300){return}
   if(t.classList.contains('tile')){const si=+t.dataset.s,k=+t.dataset.k;if(UI.sel&&UI.sel.mode==='dual'&&!UI.sel.v&&t.classList.contains('sel')&&t.classList.contains('crew')&&UI.sel.tg.length===1&&!UI.sel.tool){UI.sel=null;refresh();return}tapTile(si,k);afterTile();return}
@@ -415,6 +430,7 @@ function plateTip(seat,el){const V=UI.V;if(!G||!V||!V.seats||!V.seats[seat])retu
   L.push('<b>'+esc(me?'You':q.nm)+'</b>'+(q.human?'':' · computer crewmate')+' · '+uncutOf(seat).length+' wire'+(uncutOf(seat).length===1?'':'s')+' left');
   if(seat===G.captain)L.push('<span class="star">★</span> Foreman: takes the first turn.');
   if(q.ch&&CHARS[q.ch]&&ITEMS[CHARS[q.ch].item])L.push(`<u class="tl" style="--ai:var(--a-${CHARS[q.ch].item})"></u> ${esc(ITEMS[CHARS[q.ch].item].n)}: ${q.chUsed?'used up this job.':'a once-per-job tool.'}`);
+  {const by=G.hist.filter(h=>h.seat===seat&&(h.kind==='solo'||h.ok)).length;if(by)L.push('Good cuts so far: '+by+'.')}
   if(standsOf(seat).length>1)L.push('Two stands: each one is sorted low to high on its own.');
   let t=document.getElementById('ptip');if(!t){t=document.createElement('div');t.id='ptip';t.setAttribute('role','status');t.addEventListener('click',()=>{t.hidden=true});document.body.appendChild(t)}
   t.innerHTML=L.map(x=>'<div>'+x+'</div>').join('');t.hidden=false;const r=el.getBoundingClientRect();const w=Math.min(300,innerWidth-24);t.style.width=w+'px';
