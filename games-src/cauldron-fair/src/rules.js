@@ -3,8 +3,8 @@
 const chip=(k,n)=>()=>chipHTML(k,n||64),I=(k,f)=>()=>KIT.icon(k,56,f),card=id=>'media/fortune-'+id+'.webp';
 const setOf=c=>c==='O'||c==='K'?0:(typeof G!=='undefined'&&G&&G.sets&&G.sets[c])||1;
 const book=c=>{const b=D.BOOKS[c][setOf(c)];return ['row',chip(c+'1'),D.COLORS[c].name+': '+b.title,b.text];};
-const price=c=>{const b=D.BOOKS[c][setOf(c)];return ['line',b.price.length>1?'A 1, 2 or 4 costs <b>'+b.price.join(', ')+'</b> coins.':'It costs <b>'+b.price[0]+'</b> coins.'];};
-const bookPage=(c,id,when)=>({id,title:D.COLORS[c].name,blocks:[book(c),price(c),['note',when]]});
+const priceLine=c=>{const b=D.BOOKS[c][setOf(c)];return ['line',b.price.length>1?'A 1, 2 or 4 costs <b>'+b.price.join(', ')+'</b> coins.':'It costs <b>'+b.price[0]+'</b> coins.'];};
+const bookPage=(c,id,when)=>({id,title:D.COLORS[c].name,blocks:[book(c),priceLine(c),['note',when]]});
 /* one real pot: whites 6 of 7, last chip on space 12, so it scores space 13 (13 coins, 2 points, a ruby). The chips in order, each over the space it sits on */
 const exPot=()=>{const at=(x,n)=>`<span style="display:grid;justify-items:center;gap:2px;width:44px;font-weight:700">${x}<span>${n}</span></span>`;
   return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;padding:14px 8px">${[['W1',1],['O1',2],['W2',4],['G2',6],['O1',7],['W3',10],['G2',12]].map(([k,n])=>at(chipHTML(k,44),n)).join('')}${at('<span style="display:block;width:44px;height:44px;box-sizing:border-box;border:5px solid #f2c230;border-radius:50%"></span>',13)}</div>`;};
@@ -90,7 +90,7 @@ const PAGES=()=>[
   ['row',chip('G1'),'Mossback','One.'],
   ['line','Before day 6 everyone adds one more white 1.']]},
  {id:'ok',title:'Orange and black',blocks:[
-  book('O'),price('O'),book('K'),price('K'),['note','These two are in every game.']]},
+  book('O'),priceLine('O'),book('K'),priceLine('K'),['note','These two are in every game.']]},
  bookPage('G','green','Green acts after the brew. It follows the book set of this game.'),
  bookPage('B','blue','Blue acts when it is drawn.'),
  bookPage('R','red','Red acts when it is drawn.'),
