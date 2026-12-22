@@ -21,12 +21,14 @@ var WHT = (function () {
   function statusWin() {   // Table view: the ONE read-only status window
     var G = WHP.game(); if (!G) return say('Start a game first, then look');
     var H = WHP.seat(), t = top(G), p = G.pl[H], w = el('div', 'wh-sheet');
-    w.appendChild(el('p', 'wh-tvturn', (G.over ? 'Game over' : t && t.seat !== H ? who(G, t.seat) + "'s turn" : 'Your turn') + ' · Round ' + (Math.floor(G.turn / G.n) + 1) + (G.brkMax ? ' · Closing time track ' + G.brk + ' of ' + G.brkMax : '')));
+    w.appendChild(el('p', 'wh-tvturn', (G.over ? 'Game over' : t && t.seat !== H ? who(G, t.seat) + "'s turn" : 'Your turn') + ' · Round ' + (Math.floor(G.turn / G.n) + 1) + (G.brkMax ? ' · Break track ' + G.brk + ' of ' + G.brkMax : '')));
     if (G.scn && window.WH_SCEN) { try { var gl = WH_SCEN.goal(G, G.scn.id); if (gl) { var gt = gl.text || (WH_SCEN.chap(G.scn.id) || { goal: {} }).goal.text || ''; w.appendChild(el('h3', '', 'Your goal')); w.appendChild(el('p', '', gt + ' (' + gl.progressText + ')')); } } catch (e) { } }
     // (the numbers are listed once, with their icons, below: no duplicate text line)
+    if (window.WHM) w.appendChild(WHM.board(G, H, WHP.plan()));
+    var mi = window.WHR && WHR.mapInfo(p.map); if (mi) { w.appendChild(el('h3', '', 'Your zoo map: ' + mi.name)); w.appendChild(el('p', '', mi.text)); }
     if (window.WHR) { w.appendChild(WHR.tracks(G, H, false)); w.appendChild(el('h3', '', 'Your hand (' + p.hand.length + ')')); var hh = el('div', 'wh-tvhand'); p.hand.forEach(function (c) { var b = el('button', 'wh-tvc', nm(c)); b.type = 'button'; b.setAttribute('data-zoom', c); hh.appendChild(b); }); w.appendChild(hh);
       for (var s2 = 0; s2 < G.n; s2++) if (s2 !== H) { w.appendChild(el('h3', '', who(G, s2) + "'s zoo")); w.appendChild(el('p', '', 'Money ' + G.pl[s2].money + ' · Appeal ' + G.pl[s2].appeal + ' · Conservation ' + G.pl[s2].cons + ' · Cards in hand ' + G.pl[s2].hand.length)); var om = el('div', 'wh-oppmap'); om.appendChild(WHR.map(G, s2, {})); w.appendChild(om); }
-      w.appendChild(el('h3', '', 'Display')); w.appendChild(WHR.disp(G, {})); }
+    }
     w.appendChild(el('h3', '', 'Last moves')); var ul = el('ul', 'wh-tvlog'); G.log.slice(-8).forEach(function (e) { ul.appendChild(el('li', '', WHR.logLine(G, e))); }); w.appendChild(ul);
     WHP.openWin('Table view', w);
   }
@@ -213,7 +215,7 @@ var WHT = (function () {
     var mk = function (id, label, path) { var b = el('button', 'gx-ibtn wht-ibtn'); b.id = id; b.type = 'button'; b.setAttribute('aria-label', label); b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>'; return b; };
     var menu = $('#menubtn'), rules = $('#rulesbtn');
     var tv = mk('whtview', 'Table view', 'M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4'), un = mk('whtundo', 'Undo (hold: replay the last move)', 'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3');
-    tv.onclick = function () { if (DIET) statusWin(); else cycleView(); };
+    tv.appendChild(el('span', 'wht-tvlab', 'Table')); tv.onclick = function () { if (DIET) statusWin(); else cycleView(); };
     var held = false, ht = null;
     un.addEventListener('pointerdown', function () { held = false; clearTimeout(ht); ht = setTimeout(function () { held = true; replay(); }, 550); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { un.addEventListener(ev, function () { clearTimeout(ht); }); });
@@ -237,7 +239,7 @@ var WHT = (function () {
   }
   function say(t) { setNews(t, 2600, true); }   // a refusal or answer to your tap: always shown
   // review 8: a printed space answers a tap with what it is (the sentence line, <= 10 words)
-  var SPACE = { x: 'X-token space: build over it to take one', m5: 'Coin space: build over it for 5 money', card: 'Card space: build over it to take a card', rep: 'Shield space: build over it for reputation', worker: 'Helper space: build over it for a helper', cp: 'Leaf space: build over it for conservation', upgrade: 'Upgrade space: build over it to upgrade a card', inc3: 'Income space: more money at closing time', m2: 'Small coin: build over it for 2 money', kiosk: 'Kiosk space: build over it for a free kiosk', patron: 'Patron space: build over it to find a sponsor card' };
+  var SPACE = { x: 'X-token space: build over it to take one', m5: 'Coin space: build over it for 5 money', card: 'Card space: build over it to take a card', rep: 'Shield space: build over it for reputation', worker: 'Helper space: build over it for a helper', cp: 'Leaf space: build over it for conservation', upgrade: 'Upgrade space: build over it to upgrade a card', inc3: 'Income space: more money at every break', m2: 'Small coin: build over it for 2 money', kiosk: 'Kiosk space: build over it for a free kiosk', patron: 'Patron space: build over it to find a sponsor card' };
   function spaceWord(G, cell) {
     var p = G.pl[WHP.seat()], c = WH.MAP.info(p.map).cells[cell]; if (!c) return '';
     if (/\d/.test(c.t)) return 'Locked: upgrade your Build card to build here';
@@ -250,7 +252,7 @@ var WHT = (function () {
   function bldWord(b) {   // a building answers a tap with its name and what it does
     var sz = (/^enc(\d)/.exec(b.type) || [])[1];
     if (b.blocked) return '';
-    return sz ? 'Empty pen, size ' + sz + ': an animal can live here' : b.type === 'kiosk' ? 'Kiosk: earns money at closing time' : b.type === 'pavilion' ? 'Pavilion: gives your zoo appeal' : nm(b.type) + ': no animals inside yet';
+    return sz ? 'Empty pen, size ' + sz + ': an animal can live here' : b.type === 'kiosk' ? 'Kiosk: earns money at every break' : b.type === 'pavilion' ? 'Pavilion: gives your zoo appeal' : nm(b.type) + ': no animals inside yet';
   }
   function nearHex(ev, P) {   // a finger on the thin path between two spaces means the lit space beside it
     var best = null; [[0, -7], [0, 7], [-7, 0], [7, 0]].forEach(function (d) { var e = document.elementFromPoint(ev.clientX + d[0], ev.clientY + d[1]), h = e && e.closest && e.closest('.wh-hex'); if (h && (!best || (!P.hex[best.getAttribute('data-cell')] && P.hex[h.getAttribute('data-cell')]))) best = h; });
@@ -281,6 +283,7 @@ var WHT = (function () {
     var G = WHP.game(), P = WHP.plan(); if (!G || !P) return;
     var stop = function () { ev.stopPropagation(); ev.preventDefault(); };
     var x;
+    if (t.closest('.whm')) return;   // the shared board answers its own taps, on anybody's turn
     if ((x = t.closest('[data-seat]'))) { stop(); var s0 = +x.getAttribute('data-seat'); if (s0 === WHP.seat()) view = 'zoo'; else if (pcBig()) { var pn0 = t.closest('[data-cell]'); if (pn0) penZoom(WHP.game(), s0, pn0.getAttribute('data-cell')); return; } else { view = 'rival'; rseat = s0; } manual = true; sfx('slide'); WHP.render(); return; }
     if ((x = t.closest('[data-zoom]'))) { stop(); WHP.zoom(x.getAttribute('data-zoom')); return; }
     if (P.next && !t.closest('.wht-skipme,[data-seat],[data-zoom],[data-trk]')) { stop(); sfx('slide'); P.next(); return; }   // the rival waits: a tap anywhere shows its next step
@@ -435,8 +438,8 @@ var WHT = (function () {
     var b = R.brk; b.innerHTML = '';
     if (!(G.brkMax > 0) || !feat(G, 'break') && !(G.scn && G.n > 1)) { b.hidden = true; return; }
     b.hidden = false;
-    b.appendChild(el('span', 'wht-brklab', 'Closing time'));
-    var t = el('div', 'wht-brktrack'); t.setAttribute('aria-label', 'Break track: closing time when the marker reaches the red end');
+    b.appendChild(el('span', 'wht-brklab', 'Break'));
+    var t = el('div', 'wht-brktrack'); t.setAttribute('aria-label', 'Break track: a break when the marker reaches the red end');
     for (var i = 0; i <= G.brkMax; i++) t.appendChild(el('span', 'wht-bc' + (i === G.brkMax ? ' wht-bend' : '')));
     var m = el('i', 'wht-brkmk'); m.setAttribute('data-k', 'brkmk'); m.style.setProperty('--i', Math.min(G.brkMax, G.brk)); m.style.setProperty('--n', G.brkMax + 1); t.appendChild(m);
     b.appendChild(t);
@@ -498,7 +501,7 @@ var WHT = (function () {
   // the two score tokens: the same picture as on cards, tracks and in the rules, with the number beside it
   function scoreTok(kind, n) { var i = el('i', kind === 'appeal' ? 'wht-tka' : 'wht-tkc'); i.appendChild(WHR.ic(kind)); i.appendChild(document.createTextNode(String(n))); return i; }
   function drawSeats(G, P) {   // one small board per player (marker, name, zoo, appeal and conservation tokens); laptop: the rivals' parks lie here large, yours is the middle
-    var S = R.seats; S.innerHTML = ''; S.hidden = G.n < 2; if (S.hidden) return;
+    var S = R.seats; S.innerHTML = ''; S.setAttribute('data-n', G.n); S.hidden = G.n < 2; if (S.hidden) return;
     var H = WHP.seat(), t = top(G), shown = view === 'rival' ? rseat : H;
     for (var s = 0; s < G.n; s++) {
       var p = G.pl[s], b = el('button', 'wht-seat' + (s === shown ? ' wht-on' : '') + (t && t.seat === s && !G.over ? ' wht-turnnow' : '')); b.type = 'button'; b.setAttribute('data-seat', s); b.style.setProperty('--sc', SEATC[s]);
@@ -512,11 +515,12 @@ var WHT = (function () {
       var tk = el('span', 'wht-seattk'); tk.appendChild(scoreTok('appeal', p.appeal)); tk.appendChild(scoreTok('cons', p.cons)); b.appendChild(tk);
       S.appendChild(b);
     }
-    if (!narrow()) {   // PC: the empty column under the seat maps shows the last three moves
-      var lg = el('div', 'wht-evlog'); lg.appendChild(el('b', '', 'Last moves')); var lu = el('ul');
+    if (!narrow()) {   // laptop: the shared middle of the table lies under the zoos (a lesson that teaches pens only: the last moves instead)
+      var les = window.WHL && WHL.cur && WHL.cur() && (WHL.locked() || []).length, lg = el('div', 'wht-evlog'), lu = el('ul');
+      if (pcBig() && !les && window.WHM) S.appendChild(WHM.board(G, H, WHP.plan()));
       (G.log || []).slice(-3).reverse().forEach(function (e) { var t = ''; try { t = WHR.logLine(G, e); } catch (x) { t = e.what || ''; } if (t) lu.appendChild(el('li', '', t)); });
       if (!lu.childNodes.length) lu.appendChild(el('li', '', 'Nothing played yet.'));
-      lg.appendChild(lu); S.appendChild(lg);
+      if (les || !pcBig()) { lg.appendChild(el('b', '', 'Last moves')); lg.appendChild(lu); S.appendChild(lg); }
     }
   }
   function drawScn(G) {
@@ -569,7 +573,7 @@ var WHT = (function () {
   }
 
   // ------------------------------------------------------------------ the turn mat: 4 steps, a wooden marker on the current one, one caption
-  var STEPS = [['pick', 'Pick an action card'], ['do', 'Do it'], ['rival', "Rival's turn"], ['break', 'Closing time']];
+  var STEPS = [['pick', 'Pick an action card'], ['do', 'Do it'], ['rival', "Rival's turn"], ['break', 'Break']];
   var BRK = /^(break|handLimit|breakReset|income|breakEnd)$/;
   function stepOf(G) {
     var st = WHP.state(), t = top(G), H = WHP.seat();
@@ -602,7 +606,7 @@ var WHT = (function () {
     var mySeat = step !== 'rival' && !(step === 'break' && t && t.seat !== H);
     if (lastSeatShown !== null && lastSeatShown !== mySeat) {   // a result line never outlives the turn it belongs to; back to you: what the rival did, once
       news.until = 0;
-      if (mySeat && rivalSaid && !G.over && !/^Closing/.test(rivalSaid)) setNews(rivalSaid.length <= 24 ? rivalSaid + ', your turn now' : rivalSaid, 3500);
+      if (mySeat && rivalSaid && !G.over && !/^Break/.test(rivalSaid)) setNews(rivalSaid.length <= 24 ? rivalSaid + ', your turn now' : rivalSaid, 3500);
       if (!mySeat) rivalSaid = '';
     }
     lastSeatShown = mySeat;
@@ -652,7 +656,7 @@ var WHT = (function () {
     if (G.over) return 'Game over: the result card shows the score';
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (step === 'rival') return fit(rname + ' is taking a turn now');
-    if (step === 'break' && !mine) return 'Closing time: every zoo gets income';
+    if (step === 'break' && !mine) return 'Break: every zoo gets income';
     if (!mine || !t) return 'The rival plays next';
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
@@ -690,7 +694,7 @@ var WHT = (function () {
       if (Object.keys(P.hand).length || Object.keys(P.disp).length) return 'Play a lit sponsor or take the money';
       return p.hand.some(function (c) { return C[c] && C[c].type === 'sponsor'; }) ? 'No sponsor fits yet: tap one to see why' : 'No sponsor in your hand: take the money';
     }
-    if (k === 'income' || k === 'breakEnd') return 'Closing time: every zoo collects its income';
+    if (k === 'income' || k === 'breakEnd') return 'Break: every zoo collects its income';
     if (k === 'animRep') return 'Bonus: take 1 reputation?';
     return fit(P.prompt || 'Tap a lit piece to continue');
   }
@@ -797,7 +801,7 @@ var WHT = (function () {
       });
       if (s.disp !== b.disp) { changed.push('display'); G.disp.forEach(function (id, i) { if ((b.disp.split(',')[i] || '') !== (id || '')) ringOn(R.disp.querySelector('[data-disp="' + i + '"]'), 'display'); }); }
       if (s.brk !== b.brk) { changed.push('break'); ringOn(root.querySelector('[data-k="brkmk"]'), 'break'); }
-      if (s.breaks > b.breaks) { sfx('knock'); setTimeout(function () { sfx('clack'); }, 300); said = 'Closing time: every zoo gets income'; }
+      if (s.breaks > b.breaks) { sfx('knock'); setTimeout(function () { sfx('clack'); }, 300); said = 'Break: every zoo gets income'; }
       if (!said && fresh && actor != null) said = who(G, s.actSeat) + ' played the ' + ACT[G.pl[s.actSeat].slots[0]] + ' card';
       if (said) { setNews(said, 3000); if (actor != null && actor !== H) rivalSaid = said; }
     }
@@ -1060,7 +1064,8 @@ var WHT = (function () {
     G.log.slice(-60).reverse().forEach(function (e) { var t = ''; try { t = WHR.logLine(G, e); } catch (x) { t = e.what; } if (t) w.appendChild(el('li', '', t)); });
     WHP.openWin('Game log', w);
   }
-  return { say: say, statusWin: statusWin, on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, shotMs: shotMs, aiDelay: aiDelay, view: function () { return view; },
+  function liftDisp(i) { var G = WHP.game(), P = WHP.plan(); if (!G || !G.disp[i]) return; lift(G.disp[i], mineNow() && P.disp[i] && function () { var f = WHP.plan().disp[i]; if (!f) return; f(); sfx('slide'); var P3 = WHP.plan(), U3 = WHP.ui(); if (P3.primary && U3.mv && U3.mv.t === 'snap') P3.primary.fn(); }); }
+  return { cardFace: cardFace, feat: feat, liftDisp: liftDisp, say: say, statusWin: statusWin, on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, shotMs: shotMs, aiDelay: aiDelay, view: function () { return view; },
     setView: function (v) { view = v; manual = true; WHP.render(); }, hint: function () { var G = WHP.game(); return G ? hintEl(G, WHP.plan()) : null; }, suggest: function () { var G = WHP.game(); return G ? suggest(G, WHP.plan()) : null; }, starter: function () { var G = WHP.game(); return G ? starter(G) : null; },
     step: function () { var G = WHP.game(); return G ? stepOf(G) : ''; }, caption: function () { return R.line ? R.line.textContent : ''; }, rings: function () { return rings; }, changed: function () { return lastChanged; }, replay: replay };
 })();

@@ -7,7 +7,7 @@ Tags: RB rulebook, FAQ errata/FAQ, WIKI online summary / fan card data, HOUSE ou
 
 ## Components
 128 animals, 64 sponsors, 32 conservation projects (12 base, 10 return-to-the-wild, 5 breeding, 5 normal), 11 final scoring cards,
-3 university kinds, 5 partner zoos, 9 bonus tiles (4 per game), 4 zoo maps (A beginner, B beginner-plus, C lookout tower, D open range).
+3 university kinds, 5 partner zoos, 9 bonus tiles (4 per game), 10 zoo maps (A and B for beginners, C to J with their own power).
 Zoo deck = 128 + 64 + 20 non-base projects = 212.
 
 ## Setup
@@ -54,7 +54,7 @@ Appeal income: 0:5 1:6 2:7 3:8 4:9 5:10 6-7:11 8-9:12 10-11:13 12-14:14 15-17:15
 ## Break (track 9/12/15 spaces for 2/3/4 players)
 Triggerer +1 X-token. 1 hand limit 3 (5 with the college); 2 Double/Sting/Squeeze tokens off; 3 helpers back, board refilled;
 4 display folders 1-2 discarded; 5 income: appeal, kiosks (1 per adjacent building that is not an empty enclosure or kiosk), sponsor
-income, uncovered left-edge income spaces; 6 marker reset.
+income, uncovered left-edge income spaces (they also pay once at the moment they are uncovered); 6 marker reset.
 
 ## End and score
 Score = appeal + 2 x min(cons,10) + 3 x max(cons-10,0) - 114. When your score reaches 0 at the end of your turn, every other player
@@ -64,7 +64,7 @@ Solo: no break marker; 27 turns in rounds 7,6,5,4,3,2 with a break after the fir
 
 ## HOUSE / UNVERIFIED points (be honest)
 - UNVERIFIED Sting (-1 strength on next use) and Squeeze (-1 strength, no X-tokens on that card); victim picks the card. Double = action twice (FAQ quote of glossary, so verified).
-- HOUSE map layouts, bonus hex icons, left-edge bonus order for all 4 maps; building shapes (standard, special and the 15 unique buildings).
+- HOUSE map layouts, bonus hex icons, left-edge bonus order for all 10 maps (`pub:"ability"` in the data = only the power is published); building shapes (standard, special and the 15 unique buildings).
 - HOUSE hidden sponsor lines: research archive now takes 1 card; patronage cards pay their income once when played; water engineer /
   stone surveyor pay 1 per covered space already next to water/rock when played. Reputation requirement 3 (6 for the three pledge cards),
   appeal requirement 20 where the source hides the number.
@@ -75,3 +75,21 @@ Solo: no break marker; 27 turns in rounds 7,6,5,4,3,2 with a break after the fir
 - HOUSE "play an icon" triggers fire for cards only; partner zoos trigger only the new-icon-type sponsor. "Connected" water/rock = touching your buildings.
 - UNVERIFIED farm-friend animals give 3 appeal each (source text says 3 per icon); missing Tinker value read as 1.
 - Final cards use the first-edition printed thresholds (match the rulebook example).
+
+## Zoo maps, checked again 22 Dec 2026
+| Point | Published | Ours before | Ours now | Source kind |
+|---|---|---|---|---|
+| Number | 2 beginner + 8 advanced | 2 + 2 | 2 + 8 | rule book, shop review |
+| Choosing | advanced: dealt 2, keep 1, before the cards | always map A | dealt two (default), any of the ten, or the first-game map for all | rule book, public FAQ |
+| C tower | animal into a standard pen beside it: +2 appeal, again after a release | same | same; the tower counts as rock | glossary, FAQ |
+| D open areas | standard pen beside one counts 2 spaces bigger | same | same; counts as water | glossary, FAQ |
+| E lake | spaces around the lake give back money | missing | 2 money each (the amount is ours: "more or less what you pay") | shop review, FAQ |
+| F trade dock | connected by a building beside it; once per own turn 1 hand card for 3 money, not in the break | missing | same | glossary, review |
+| G kitchen | break: 1 money per built space around it; left edge: free reptile house or aviary without Build II | missing | same; counts as rock | glossary, FAQ, review |
+| H study house | connected: an animal may miss 1 condition, not rock, water, size, cost; not for sponsors | missing | same | glossary, FAQ |
+| I kiosk lane | 3 spaces give a free kiosk; all covered: +1 per kiosk in the break; left edge: tuck up to 2 cards, now and at each break | missing | same | glossary, FAQ |
+| J patrons | 3 spaces: turn cards over until a sponsor; all covered: sponsors 1 level lower, also when paid | missing | same | glossary, FAQ |
+| Left-edge income spaces | pay at once AND at every break | only at the break | both | rule book, FAQ |
+| Beginner maps | 1 conservation at once and at every break on the left edge | 3 money at the break | same | shop review |
+Still ours: where the hexes, rocks, water, locked and bonus spaces lie, and the order and mix of the other left-edge bonuses. Not built: extra bonuses some
+maps print for the last helper, partner zoos or universities (found only as "certain maps", without a list).

@@ -19,7 +19,7 @@ var WHW = (function () {
     ] },
     { h: 'Your turn', p: [
       'Stronger card = bigger slot. Pick one of your five action cards: its slot number (the big badge) is its strength, so slot 3 means strength 3. The card then moves to slot 1, and the others slide up and get stronger.',
-      'The turn mat beside your board shows where you are in the turn: Pick an action card, Do it, the rival\'s turn, and Closing time (the break). Its caption says what to do next or what just happened. A gold ring marks everything that just changed; hold Undo to replay the last move slowly.',
+      'The turn mat beside your board shows where you are in the turn: Pick an action card, Do it, the rival\'s turn, and the Break. Its caption says what to do next or what just happened. A gold ring marks everything that just changed; hold Undo to replay the last move slowly.',
       'Each X-token you spend adds +1 strength to the card you play. Hold at most 5 X-tokens.',
       'After you use a card it moves to slot 1. An upgraded card works on its side II from your next use.',
       'Instead of an action you may take 1 X-token (only while you hold fewer than 5): the card you picked moves to slot 1 and your turn ends. You may not pass.', 'X-tokens never raise Animals or Cards above strength 5.'
