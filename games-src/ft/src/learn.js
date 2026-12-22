@@ -26,5 +26,6 @@ function learnKey(p){if(G.phase==='bid')return G.bidQueue.filter(m=>m.p===p.i).l
 function learnLine(t,p){if(!G.learn||UI.replaying)return null;const k=learnKey(p),s=G.learn.seen;if(!k||!LEARN[k])return null;if(G.q||UI.pend||UI.sell||UI.mk.length||UI.shot)return null;
   // the first way I look at gets the rule, every other one its own result
   if(k==='walk'){if(!UI.pick2)return null;const id=UI.pick2.s+'>'+UI.pick2.e;if(s.walk&&s.walk!==id)return null;s.walk=id;return LEARN.walk()}
-  if(s[k]&&s[k]!==G.turn)return k==='look'||k==='second'?proposal():null;s[k]=G.turn;return LEARN[k]()}
+  if(s[k]&&s[k]!==G.turn)return k==='look'||k==='second'?proposal():null;s[k]=G.turn;
+  if(autoMove()&&s.ok!==k+G.turn)UI.holdLine=k+G.turn;return LEARN[k]()}
 function proposal(){const r=ideas()[0];return r?`I would start at ${the(G.board[r.s])} with the flag: ${tellWalk(r)}`:null}
