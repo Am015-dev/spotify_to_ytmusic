@@ -1,0 +1,51 @@
+// How a race on the real circuits goes: who wins, how long it takes, which gears are used. Usage: node sim-race.js [races] [track] [cars] [level] [laps]
+// node sim-race.js check = the limits: a careful person wins about a fair share against normal rivals, random play under 10 %, always the hint under 60 %,
+// easy < normal < hard, gears 3 and 4 used often. Exit 1 on any fail. About a minute.
+// me = 'sense' (a careful person: looks one corner ahead, written without the computer driver's code), 'random' (any legal move), 'hint' (always takes the hint).
+const fs = require('fs'), vm = require('vm'), path = require('path');
+if (process.argv[2] === 'check') {
+  const run = (me, n, lv, cars = 4, track = 'canyon') => new Promise((ok, no) => require('child_process').execFile(process.execPath, [__filename, n, track, cars, lv], { env: Object.assign({}, process.env, { ME: me }) }, (e, out) => { if (e) return no(e); process.stdout.write(out); ok({ win: +out.match(/wins (\d+)%/)[1], g: out.match(/gears 1-4 me (\d+)% (\d+)% (\d+)% (\d+)%/).slice(1).map(Number) }); }));
+  (async () => {
+    const [n, r, h] = await Promise.all([run('sense', 300, 'normal'), run('random', 60, 'normal'), run('hint', 200, 'normal')]), [e, d, six] = await Promise.all([run('sense', 120, 'easy'), run('sense', 200, 'hard'), run('sense', 150, 'normal', 6)]);
+    const bad = [[n.win >= 18 && n.win <= 36, 'careful person against 3 normal rivals: 18 to 36 %'], [six.win >= 9 && six.win <= 26, 'against 5 normal rivals: 9 to 26 %'], [r.win < 10, 'random under 10 %'], [h.win < 60, 'hint under 60 %'], [e.win > n.win && n.win > d.win, 'easy, normal, hard in order'], [n.g[2] + n.g[3] >= 30, 'gears 3 and 4 in 30 % of the turns']].filter(x => !x[0]);
+    bad.forEach(x => console.log('FAIL', x[1])); console.log(bad.length ? 'FAIL sim-race' : 'PASS sim-race'); process.exit(bad.length ? 1 : 0);
+  })(); return;
+}
+const DIR = process.env.DIR || __dirname, X = vm.createContext({ console, Math, Date, JSON });
+['data', 'track', 'engine', 'ai'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DIR, 'src', f + '.js'), 'utf8'), X, { filename: f }));
+const [N = 150, TRACK = 'canyon', CARS = 4, LV = 'normal', LAPS = 0] = process.argv.slice(2);
+if (process.env.AIP) Object.assign(X.AIP[LV], JSON.parse(process.env.AIP));   // try other driver settings: AIP='{"noise":3}'
+let s = 1; const rnd = () => (s = (s * 48271) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
+const val = x => { const u = X.upgId(x); return u ? X.UPG[u].sp : x === 'X' ? 2.5 : +x; };
+const count = (c, x) => c.hand.filter(y => y === x).length;
+function sensePlan(G, c) {
+  const play = c.hand.map((x, j) => j).filter(j => c.hand[j] !== 'H'); let best = null;
+  X.gearOpts(c).forEach(o => X.combos(play, X.needCards(c, o.g)).forEach(idx => {
+    const sp = Math.round(idx.reduce((a, j) => a + val(c.hand[j]), 0)), ks = X.cornersIn(G, c.pos, c.pos + sp), pay = ks.reduce((a, k) => a + Math.max(0, sp - k.limit), 0) + o.cost;
+    const next = X.cornersIn(G, c.pos + sp, c.pos + sp + 8)[0], near = next ? next.p - c.pos - sp : 99;
+    let v = sp - 1.4 * pay + 1.2 * Math.min(count(c, 'H'), X.COOL[o.g]); if (pay > c.eng) v -= 30; if (next && near <= 6) v -= 2 * Math.max(0, (o.g - 1) * 1.8 - next.limit);   // too fast a gear in front of a slow corner
+    if (!best || v > best.v) best = { v, plan: { gear: o.g, idx, boost: false } };
+  })); return best.plan;
+}
+const owed = (G, c, add) => X.cornerCost(G, c.pl2.from, c.pos + add, c.pl2.speed + add);
+const ME = {
+  sense: { plan: sensePlan, react(G, c, o) {
+    const has = i => o.some(y => y.id === i); if (has('cool')) return 'cool'; if (has('adrcool')) return 'adrcool';
+    if (has('adr') && owed(G, c, 1) <= owed(G, c, 0)) return 'adr'; if (has('boost') && c.eng >= 3 && owed(G, c, 4) === 0) return 'boost'; return 'end'; }, slip: (G, c, p) => X.cornerCost(G, p.from, p.opts[0].L, p.speed) - X.cornerCost(G, p.from, p.L0, p.speed) <= 1 && X.cornerCost(G, p.from, p.opts[0].L, p.speed) <= c.eng },
+  random: { plan(G, c) { const o = pick(X.gearOpts(c)), play = c.hand.map((x, j) => j).filter(j => c.hand[j] !== 'H'); return { gear: o.g, idx: pick(X.combos(play, X.needCards(c, o.g))), boost: false }; }, react: (G, c, o) => pick(o.map(y => y.id).concat('end')), slip: () => rnd() < .5 },
+  hint: { plan(G, c) { const p = X.suggestPlan(G, c); return { gear: p.gear, idx: p.idx, boost: false }; }, react(G, c) { const a = X.suggestReact(G, c); return a ? a[0] : 'end'; }, slip: (G, c) => { const g = JSON.parse(JSON.stringify(G)); g.cars[c.i].lvl = 'pro'; return !!X.aiSlipN(g, g.cars[c.i], G.pend.opts); } }
+};
+function race(me, seed) {
+  s = seed + 1; const G = X.newGame({ track: TRACK, laps: +LAPS || undefined, n: +CARS, humans: 1, seed, diff: LV }), h = G.cars[0], P = ME[me], st = { gears: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], first: 0, mine: 0, stall: 0 };
+  for (let g = 0; g < 4000 && !G.over; g++) {
+    if (G.phase === 'plan') { X.commitRivals(G); if (!h.fin) { const e = X.submitPlan(G, 0, P.plan(G, h)); if (e) throw Error(me + ' ' + e); } G.cars.forEach(c => { if (c.plan) st.gears[c.human ? 0 : 1][c.plan.gear]++; }); X.startResolve(G); continue; }
+    const p = G.pend; let r; if (!p) r = X.resolveNext(G); else if (p.t === 'react') r = X.fullDo(G, P.react(G, h, p.opts)); else if (p.t === 'slip') r = X.fullSlip(G, P.slip(G, h, p) ? p.opts[0].n : 0); else r = X.discardChoice(G, 0, []);
+    if (typeof r === 'string') throw Error(me + ' ' + p.t + ' ' + r); const bad = X.checkInvariants(G); if (bad.length) throw Error(bad[0]);
+    if (!st.first && G.cars.some(c => c.fin)) st.first = G.round; if (!st.mine && h.fin) st.mine = h.fin;
+  }
+  if (!G.over) throw Error('stuck'); return Object.assign(st, { place: G.rank.indexOf(0) + 1, G });
+}
+for (const me of (process.env.ME || 'sense,random,hint').split(',')) {
+  const R = []; for (let i = 0; i < +N; i++) R.push(race(me, 7000 + i)); const av = f => (R.reduce((a, r) => a + f(r), 0) / R.length).toFixed(1), pct = k => { const t = [1, 2, 3, 4].map(g => R.reduce((a, r) => a + r.gears[k][g], 0)), n = t.reduce((a, b) => a + b); return t.map(x => Math.round(100 * x / n) + '%').join(' '); };
+  console.log(`${TRACK} ${CARS} cars ${LV}, ${me}: wins ${(100 * R.filter(r => r.place === 1).length / R.length).toFixed(0)}% (fair ${Math.round(100 / CARS)}%), place ${av(r => r.place)}; rounds: winner ${av(r => r.first)}, me ${av(r => r.mine)}, last ${av(r => r.G.round)}; gears 1-4 me ${pct(0)}, rivals ${pct(1)}; per race me: spins ${av(r => r.G.cars[0].stats.spins)}, heat ${av(r => r.G.cars[0].stats.heat)}, slipstreams ${av(r => r.G.cars[0].stats.slips)}, boosts ${av(r => r.G.cars[0].stats.boosts)}; rival spins ${av(r => r.G.cars.slice(1).reduce((a, c) => a + c.stats.spins, 0) / (CARS - 1))}`);
+}

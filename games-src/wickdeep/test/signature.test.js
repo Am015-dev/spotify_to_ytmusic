@@ -8,6 +8,7 @@ const nul0 = { v: 0 };
 function arena(cls, foes, o) {
   o = o || {};
   const G = E.newScenario(1, [{ cls, lvl: 1 }, { cls: 'warden', lvl: 1 }], { seed: 5, diff: 0 });
+  Object.values(G.hex).forEach(h => { if (h.ob && h.ob.t === 'candle') h.ob.lit = 0; });   // plain ground: a lit candle would add 1 (regions.test.js covers that)
   Object.keys(G.hex).forEach(k => { G.hex[k] = Object.assign({}, G.hex[k], { t: 'f', open: true, coin: 0, tr: 0 }); });
   G.rooms = G.rooms || {}; G.figs = G.figs.filter(f => f.kind === 'hero'); Object.keys(G.hex).forEach(k => { G.seen && (G.seen[k] = 1); });
   const [a, b] = G.figs; a.items = (o.items || []).map(id => ({ id, st: 'ok' })); a.amd = { draw: Array(30).fill(0).map(() => ({ v: 0 })), disc: [] }; b.amd = { draw: Array(30).fill(0).map(() => ({ v: 0 })), disc: [] }; G.mamd = { draw: Array(30).fill(0).map(() => ({ v: 0 })), disc: [] };

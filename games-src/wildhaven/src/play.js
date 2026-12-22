@@ -161,7 +161,7 @@ var WHP = (function () {
     var L = WH.legal(G); if (opts.journey && window.WH_SCEN && t.seat === 0) L = WH_SCEN.filter(G, L);
     var used = [], p = G.pl[t.seat], k = t.k;
     var use = function (m) { used.push(m); };
-    var setMv = function (m) { U.mv = m; sfx('select'); render(); };
+    var setMv = function (m, n, i, c) { U.mv = m; U.turn = n ? { n: n, i: i + 1, c: c } : null; sfx('select'); render(); };   // n = ways the piece can lie over the tapped space c
     var dk = L.filter(function (m) { return m.t === 'dock'; });   // trade dock map: sell 1 hand card a turn, whatever step is open
     if (dk.length) {
       L = L.filter(function (m) { return m.t !== 'dock'; });
@@ -258,9 +258,9 @@ var WHP = (function () {
       P.chips = types.map(function (b) { var bd = WH.DATA.buildings[b] || {}; return { b: b, label: WHR.bldName(b), cost: k === 'freeBuild' ? 0 : bd.cost, size: bd.size, sel: U.bld === b, fn: function () { if (U.bld === b) { if (types.length > 1) { U.bld = null; U.mv = null; sfx('select'); render(); } else if (window.WHT && WHT.say) WHT.say(WHR.bldName(b) + ' is picked: tap a lit space'); else toast(WHR.bldName(b) + ' is picked: tap a lit space'); return; } U.bld = b; U.mv = null; sfx('select'); render(); } }; });
       if (U.bld) {
         var bmm = bm.filter(function (m) { return m.b === U.bld; });
-        bmm.forEach(function (m) { m.cells.forEach(function (c) { P.hex[c] = function () { var cs = bmm.filter(function (x) { return x.cells.indexOf(c) >= 0; }); var i = U.mv && U.mv.b === U.bld && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i]); }; }); });
+        bmm.forEach(function (m) { m.cells.forEach(function (c) { P.hex[c] = function () { var cs = bmm.filter(function (x) { return x.cells.indexOf(c) >= 0; }); var i = U.mv && U.mv.b === U.bld && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i], cs.length, i, c); }; }); });
       }
-      if (U.mv && U.mv.t === 'build') { P.ghost = U.mv.cells; P.step = 2; P.prompt = 'Build here? Tap again to rotate'; P.primary = { label: 'Build ' + WHR.bldName(U.mv.b), fn: function () { act(U.mv); } }; }
+      if (U.mv && U.mv.t === 'build') { P.ghost = U.mv.cells; P.step = 2; P.turn = U.turn; P.prompt = 'Build here? Tap again to turn it'; P.primary = { label: 'Build ' + WHR.bldName(U.mv.b), fn: function () { act(U.mv); } }; }
       else { P.prompt = U.bld ? 'Tap a glowing space' : (types.length ? 'Pick a building' : 'Nothing more to build'); P.sub = t.left != null ? 'Size left this action: ' + t.left : ''; }
     } else if (k === 'sponsors' || k === 'okapi') {
       var sm = by(function (m) { return m.t === 'sponsor'; }); sm.forEach(use);
@@ -268,10 +268,10 @@ var WHP = (function () {
       sm.forEach(function (m) { var kk = skey(m); var f = function () { U.card = kk; var c = sm.filter(function (x) { return skey(x) === kk; }); U.mv = c.length === 1 ? c[0] : (c[0].cells ? null : c[0]); sfx('select'); render(); }; if (m.from === 'hand') P.hand[m.c] = f; else P.disp[m.from] = f; });
       if (U.card) {
         var sc = sm.filter(function (m) { return skey(m) === U.card; });
-        sc.forEach(function (m) { (m.cells || []).forEach(function (c) { P.hex[c] = function () { var cs = sc.filter(function (x) { return (x.cells || []).indexOf(c) >= 0; }); var i = U.mv && U.mv.cells && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i]); }; }); });
+        sc.forEach(function (m) { (m.cells || []).forEach(function (c) { P.hex[c] = function () { var cs = sc.filter(function (x) { return (x.cells || []).indexOf(c) >= 0; }); var i = U.mv && U.mv.cells && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i], cs.length, i, c); }; }); });
         if (U.card.split('|')[1] === 'hand') P.selCard = U.card.split('|')[0];
       }
-      if (U.mv && U.mv.t === 'sponsor') { P.ghost = U.mv.cells || []; P.step = 2; P.prompt = 'Play this sponsor?'; P.primary = { label: 'Play ' + WHR.nm(U.mv.c), fn: function () { act(U.mv); } }; }
+      if (U.mv && U.mv.t === 'sponsor') { P.ghost = U.mv.cells || []; P.turn = U.mv.cells && U.turn; P.step = 2; P.prompt = 'Play this sponsor?'; P.primary = { label: 'Play ' + WHR.nm(U.mv.c), fn: function () { act(U.mv); } }; }
       else P.prompt = U.card ? 'Tap a glowing space' : (sm.length ? 'Pick a sponsor card' : 'No sponsor you can play');
     } else if (k === 'cards') {
       // draw (side I) / pick (side II): one primary button, previewed; snap: tap a lit display card, then confirm
@@ -295,16 +295,21 @@ var WHP = (function () {
         if (k === 'pouch') P.sub = 'Tucked cards are gone from your hand and score for this animal.';
       }
       P.dimOthers = true;
+    } else if (k === 'dig' && U.dighand) {   // Rummage: the hand side of the same choice
+      by(function (m) { return m.t === 'digHand'; }).forEach(function (m) { use(m); P.hand[m.c] = function () { act(m); }; });
+      by(function (m) { return m.t === 'digDisp'; }).forEach(use);
+      P.prompt = 'Swap a hand card'; P.alt.push({ label: 'Show the display', fn: function () { U.dighand = 0; sfx('select'); render(); } });
     } else if (/^(take|snap|dig|smallSnap)$/.test(k)) {
+      if (k === 'dig') { var dh = by(function (m) { return m.t === 'digHand'; }); dh.forEach(use); if (dh.length) P.alt.push({ label: 'Swap a hand card', fn: function () { U.dighand = 1; sfx('select'); render(); } }); }
       L.forEach(function (m) {
         var i = m.t === 'take' ? m.from : (m.t === 'snap' || m.t === 'digDisp') ? m.i : null;
         if (typeof i === 'number') { use(m); P.disp[i] = function () { act(m); }; }
         else if (m.t === 'take' && m.from === 'deck') { use(m); P.primary = { label: 'Take from the deck', fn: function () { act(m); } }; }
       });
-      P.showDisp = true; P.prompt = 'Take a lit card';
+      P.showDisp = true; P.prompt = k === 'dig' ? 'Throw away a display card' : 'Take a lit card';
     } else {
       // every other decision: a plain list of choices with their previews
-      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), sub: (previewLines(m)[0] || ''), fn: function () { act(m); } }); });
+      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), sub: (previewLines(m)[0] || ''), note: taskNote(m), fn: function () { act(m); } }); });
       P.prompt = k === 'assoc' ? 'Pick an association task' : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
       if (k === 'assoc') P.sub = 'Helpers free: ' + p.wFree;
     }
@@ -543,7 +548,7 @@ var WHP = (function () {
     var i = G.log.length - 1; while (i >= 0 && !/^break \d+$/.test(G.log[i].what)) i--;
     if (i < 0) return;
     var trig = G.log[i].seat, L = G.log.slice(i + 1), old = $('#wh-brkpay'); if (old) old.remove();
-    var NAME = { 'appeal income': 'appeal', 'kiosk income': 'kiosks', 'garden kitchen': 'garden kitchen', 'kiosk lane': 'kiosk lane', 'uncovered income space': 'map' };
+    var NAME = { 'appeal income': 'visitors', 'kiosk income': 'kiosks', 'garden kitchen': 'garden kitchen', 'kiosk lane': 'kiosk lane', 'uncovered income space': 'map' };
     var w = el('div'), c = el('div', 'wh-paycard'); w.id = 'wh-brkpay'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'Break');
     c.appendChild(el('h2', '', 'Break ' + G.breaks + (G.n > 1 ? ': every zoo is paid' : ': your zoo is paid')));
     for (var s = 0; s < G.n; s++) {
@@ -803,11 +808,11 @@ var WHP = (function () {
 
   // ------------------------------------------------------------------ title, games, save
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
-  function hasSave() { try { return !!localStorage.getItem('wh-save'); } catch (e) { return false; } }
-  var quick = { n: 1, lvl: 'normal', len: 0, how: 'deal', map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); 18 rounds is a labelled variant
+  function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
+  var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); 18 rounds is a labelled variant
   var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). You win with a score of 0 or more.';
-  /* start screen: full-bleed scene (bg-title / bg-title-tall slots, the zoo map until they exist), big title, ONE lit Play
-     (Continue when a save exists), three large tiles (Journey, Quick game, Lessons), settings in a window */
+  /* start screen: full-bleed scene (bg-title / bg-title-tall slots, the zoo map until they exist), big title, Play = the full real game
+     (playbook 3.5c; Continue lies above it while a game is saved), two tiles (Journey, Lessons), settings in a window */
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = ''; T.className = 'ovl wh-start';
     // scene: bg-title (wide) / bg-title-tall (portrait) when dropped in, else the nearest present picture; only present files are requested
@@ -825,42 +830,36 @@ var WHP = (function () {
     if (hero) { var hi = document.createElement('img'); hi.className = 'wh-thero'; hi.alt = ''; hi.onerror = function () { hi.remove(); T.classList.remove('wh-hashero'); }; hi.src = hero; box.appendChild(hi); }   // art missing: drop the hero, the block centres
     box.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven'));
     box.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.'));
-    var hasJ = !!(window.WHJ && WHJ.hasProgress && WHJ.hasProgress()), cont = hasSave() || hasJ;
-    var go = function () { T.hidden = true; document.body.classList.remove('wh-titleon'); };
-    var st = el('button', 'wh-primary wh-big wh-pulse', cont ? 'Continue' : 'Play'); st.id = cont ? 'wh-cont' : 'wh-start'; st.type = 'button'; st.setAttribute('data-gx-primary', '');
-    st.onclick = function () {
-      sfx('select'); go();
-      if (cont) {
-        var last = null; try { last = localStorage.getItem('wh-last'); } catch (e) { }
-        if (last === 'journey' && hasJ) return WHJ.open();
-        if (hasSave()) { try { return load(WH.deserialize(localStorage.getItem('wh-save')), {}); } catch (e) { return newGame({}); } }
-      }
-      if (window.WHJ) return WHJ.open();
-      if (window.WHL && WHL.start) WHL.start(); else newGame({});
-    };
-    box.appendChild(st);
+    var cont = hasSave(), big = el('div', 'wh-bigs'), go = function () { T.hidden = true; document.body.classList.remove('wh-titleon'); };
+    if (cont) {
+      var ct = el('button', 'wh-primary wh-big wh-pulse', 'Continue'); ct.id = 'wh-cont'; ct.type = 'button'; ct.setAttribute('data-gx-primary', '');
+      ct.onclick = function () { sfx('select'); go(); load(WH.deserialize(localStorage.getItem('wh-save')), {}); };
+      big.appendChild(ct);
+    }
+    var st = el('button', 'wh-primary wh-big' + (cont ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont) st.setAttribute('data-gx-primary', '');
+    if (cont) st.textContent = 'Play a new game';
+    st.onclick = function () { sfx('select'); playWin(); };
+    big.appendChild(st); box.appendChild(big);
     var tiles = el('div', 'wh-tiles');
     var tile = function (id, name, line, icon, fn) {
       var b = el('button', 'wh-tile'); b.type = 'button'; b.id = id; var i = el('span', 'wh-tic'); i.innerHTML = icon; i.setAttribute('aria-hidden', 'true'); b.appendChild(i);
       b.appendChild(el('b', '', name)); b.appendChild(el('small', '', line)); b.onclick = function () { sfx('tap'); fn(); }; tiles.appendChild(b);
     };
     tile('wh-journey', 'Journey', '45 scenarios, one story', '<svg viewBox="0 0 24 24"><path d="M4 19c3-6 6 2 9-4s5-6 7-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/><circle cx="4" cy="19" r="2" fill="currentColor"/></svg>', function () { go(); if (window.WHJ) WHJ.open(); else newGame({}); });
-    tile('wh-quick', 'Quick game', 'You against 1-3 rivals', '<svg viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6z" fill="currentColor"/></svg>', quickWin);
     tile('wh-lessons', 'Lessons', 'Learn in 2 minutes each', '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>', function () { if (window.WHL && WHL.listWin) WHL.listWin(); });
     box.appendChild(tiles);
     T.appendChild(box); T.hidden = false;
   }
-  function quickWin() {
+  function playWin() {   // the real game: rivals, level, zoo map
     var T = $('#wh-title'); if (T && !T.hidden) T.style.zIndex = '40';
     var w = el('div', 'wh-quick');
     var sl = el('p', 'wh-solo', SOLO); sl.hidden = quick.n !== 0;
     w.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; sl.hidden = v !== 0; }));
     w.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
-    w.appendChild(seg('Length', [[0, 'Full'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; }));   // short labels: the row stays one line like Rivals and Level
-    w.appendChild(el('p', 'wh-solo', 'Full: the game ends when the appeal and conservation tracks meet.'));
     w.appendChild(sl);
     // the zoo map: dealt two and keep one (the real setup), any of the ten, or the first-game map for everybody
     var ADV = WH.DATA.maps.filter(function (m) { return m.ability; }).map(function (m) { return m.id; }), ALL = WH.DATA.maps.map(function (m) { return m.id; });
+    if (!quick.how) { quick.how = 'first'; try { if (localStorage.getItem('wh-played')) quick.how = 'deal'; } catch (e) { } }   // the book: the basic map for a first game, then two are dealt
     if (!quick.deal) quick.deal = shuffled(ADV).slice(0, 2);
     var mw = el('div', 'wh-mappick'), box = el('div', 'wh-mapcards');
     var cards = function () {
@@ -875,12 +874,20 @@ var WHP = (function () {
         box.appendChild(b);
       });
     };
-    mw.appendChild(seg('Zoo map', [['deal', 'Dealt two, keep one'], ['pick', 'Choose any'], ['first', 'First-game map']], quick.how, function (v) { quick.how = v; cards(); }));
+    mw.appendChild(seg('Zoo map', [['first', 'Basic'], ['deal', 'Deal two'], ['pick', 'All ten']], quick.how, function (v) { quick.how = v; cards(); }));
     mw.appendChild(box); cards(); w.appendChild(mw);
-    var qb = el('button', 'wh-primary', 'Start quick game'); qb.id = 'wh-qstart'; qb.type = 'button';
-    qb.onclick = function () { try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; newGame({ rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0, maps: dealMaps(quick.map, quick.n) }); };
+    w.appendChild(seg('Length', [[0, 'Full game'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; }));
+    w.appendChild(el('p', 'wh-solo', 'Full game: it ends when somebody\'s appeal and conservation markers meet. 18 rounds is a short house rule.'));
+    var qb = el('button', 'wh-primary', 'Start game'); qb.id = 'wh-qstart'; qb.type = 'button';
+    qb.onclick = function () { try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } newGame({ rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0, maps: dealMaps(quick.map, quick.n) }); };
     w.appendChild(qb);
-    openWin('Quick game', w, true);
+    openWin('New game', w, true);
+  }
+  function taskNote(m) {   // what a partner zoo or a university is worth to me, on its button (facts, no advice)
+    if (m.t !== 'task' && m.t !== 'zoo' && m.t !== 'uni') return '';
+    if (m.c && (m.k === 'zoo' || m.t === 'zoo')) { var n = G.pl[H].hand.filter(function (id) { return (WH.CARD[id].cont || []).indexOf(m.c) >= 0 && WH.CARD[id].type === 'animal'; }).length; return n ? n + (n > 1 ? ' hand animals' : ' hand animal') : ''; }
+    var u = m.u && WH.DATA.unis.filter(function (x) { return x.id === m.u; })[0];
+    return u ? [u.hand ? 'hand limit ' + u.hand : '', u.sci ? '+' + u.sci + ' Research' : '', u.rp ? '+' + u.rp + ' reputation' : ''].filter(Boolean).join(', ') : '';
   }
   function shuffled(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function dealMaps(mine, rivals) {   // beginner map: everybody plays it; advanced map: every rival has another one of its own
@@ -901,7 +908,6 @@ var WHP = (function () {
     var go = { players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' }; if (o.maps) go.maps = o.maps; if (o.meet) go.meet = o.meet; if (o.roundLim) go.roundLim = o.roundLim;
     if (n === 1) go.solo = o.level || 'easy';
     var g = WH.newGame(go);
-    try { localStorage.setItem('wh-last', 'quick'); } catch (e) { }
     load(g, o);
   }
   function load(g, o) {

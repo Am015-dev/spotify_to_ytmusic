@@ -110,13 +110,36 @@ Published only in number or name, so ours in the same kind and strength: 25 powe
 7 encounters, 8 treasures, all numbers of the six villains besides the chief, the text of the 14 chamber cards, the mix of the 8 doors (3 open, 2 trapped, 3 locked), all tile drawings and
 the share of black arrows (10 of 22). Two long halls among the 22: second hand (a rules site quoting players).
 
+## The adventures (ours; the published book was not public to read)
+Known from public pages: 13 adventures; a first one for one hero, a monster hunt, one with villagers, a small campaign in stages, a treasure hoard, a gate, the dragon near the end; chambers and
+doors only from the third on; the hero ends his move on the way out to escape; things are picked up for free. Ours follow these kinds.
+| No | Adventure | Goal | Own rule | Set-up |
+|---|---|---|---|---|
+| 1 | The Stolen Bell | beat the chief at the bell | he slips away after every stab | bell tile in the stack |
+| 2 | A Price on Tails | beat a number of monsters | black arrow = two monsters | longest open stack |
+| 3 | Three Lamps Below | bring lost miners to the stairs | 1 slower for each miner | miners on certain tiles |
+| 4 | The Captain's Toll | beat the captain | doors | iron stair, Iron Gate with its rooms |
+| 5 | The Kettle | beat the witch | a burning fire heals her each round | fires on tiles, cold kitchen |
+| 6 | Out of the Larder | take sacks, all out by the tunnel | the ogre comes in round 3 or 4 and never dies | bone stair, sacks, way out |
+| 7 | Smoke in the Shafts | all to the safe door | smoke follows, 1 damage | way out far down |
+| 8 | The Stone King | break seals, beat him | he sleeps until then, cracks at 4 | he stands on the start tile |
+| 9 | The Open Vault | take heaps of gold | every heap wakes a guard | gold on many tiles, vault |
+| 10 | The Man Without a Lamp | beat him | only within 1 tile of a lit lamp | lamps on tiles |
+| 11 | The Red Gate | beat the guards, push the gate shut | a monster comes through every few rounds | Bone Gate, two own encounters |
+| 12 | The Long Night | hold out a number of rounds | no tiles: a monster every turn, encounter every second | six tiles laid, no stack |
+| 13 | The Hoard | beat the dragon | every encounter is a noise; enough noise wakes it | Bone Gate, two own encounters |
+Five choices, ten answers, six of them the boon cards; each changes a later adventure (`D.GIFTS`). What the published boon cards do is not public to us: ours are gifts from the story.
+
 ## Ours (not the published rule, or not public)
-1. Tile layouts and the share of black arrows (7 of 15): the printed tiles are not public as data.
-2. The adventure "The Stolen Bell": goal, 13 tiles, where the bell tile lies, the chief on it with 3 to 10 hit points for 1 to 5 heroes (his published card has 6).
-3. Levels: easy 3 surges, normal 2, hard 1 is the published way to change difficulty; see DESIGN.md for the simulated win rates and anything added to it.
+1. Tile layouts, names and the share of black arrows (10 of 22).
+2. All adventures, their numbers per level and number of heroes, and villains' hit points in them (chosen by simulation).
+3. Levels: easy 3 surges, normal 2, hard 1 is the published way to change difficulty; the adventures also change goals, distances and hit points.
 4. First game: a fixed start of the stacks and fewer kinds of cards, so that one new thing comes at a time. Heroes start it without a treasure.
-5. (gone: level 2 now brings a new once-only card, as published)
+5. Loads (miner, sack, gold) are taken at the end of a move on their tile when no monster is left there; published: from the next space, at any time in the hero phase.
 6. Ending the hero phase by touching the tile stack or the encounter pile: same rule, no button.
+7. A tile that would close the last way on is laid under a later one, so that no game gets stuck.
+8. Long Night: the encounter comes every second turn without a tile, not every turn.
+9. Both tiles of a long hall get a monster.
 
 ## Open points
 - Which printed tiles have which arrow and walls. What the thirteen adventures ask, beyond a few names.

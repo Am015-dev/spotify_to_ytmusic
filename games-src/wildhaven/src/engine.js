@@ -516,19 +516,25 @@ var WH = (function () {
   } };
 
   // ---------------------------------------------------------------- final scoring
+  function finalCount(G, s, fid) {   // how many of the counted thing this zoo has now; null = the card has no count (arch, kinds)
+    var p = P(G, s), c = icons(G, s), I = mapInfo(p);
+    switch (FINAL[fid].key) {
+      case 'large': return p.zoo.filter(function (id) { return CARD[id].size >= 4; }).length;
+      case 'small': return p.zoo.filter(function (id) { return CARD[id].size <= 2; }).length;
+      case 'sci': return c.sci || 0;
+      case 'support': return p.supports;
+      case 'empty': var cov = covered(p); return I.keys.filter(function (k) { return I.buildable(k) && !cov[k]; }).length;
+      case 'rep': return p.rep;
+      case 'sponsors': return p.spons.length;
+      case 'rock': return c.rock || 0;
+      case 'water': return c.water || 0;
+    }
+    return null;
+  }
   function finalPoints(G, s, fid) {
-    var f = FINAL[fid], p = P(G, s), c = icons(G, s), I = mapInfo(p), v = 0;
-    var th = function (n) { var r = 0; f.th.forEach(function (t, i) { if (n >= t) r = i + 1; }); return r; };
+    var f = FINAL[fid], p = P(G, s), c = icons(G, s), I = mapInfo(p), v = 0, n = finalCount(G, s, fid);
+    if (n != null) return f.th.filter(function (t) { return n >= t; }).length;
     switch (f.key) {
-      case 'large': return th(p.zoo.filter(function (id) { return CARD[id].size >= 4; }).length);
-      case 'small': return th(p.zoo.filter(function (id) { return CARD[id].size <= 2; }).length);
-      case 'sci': return th(c.sci || 0);
-      case 'support': return th(p.supports);
-      case 'empty': var cov = covered(p); return th(I.keys.filter(function (k) { return I.buildable(k) && !cov[k]; }).length);
-      case 'rep': return th(p.rep);
-      case 'sponsors': return th(p.spons.length);
-      case 'rock': return th(c.rock || 0);
-      case 'water': return th(c.water || 0);
       case 'arch':
         var cells = []; p.bld.forEach(function (b) { cells = cells.concat(b.cells); });
         var touched = function (t) { var all = I.keys.filter(function (k) { return I.cells[k].t === t; }); var adj = M.adjOf(p.map, cells, t); return all.length > 0 && adj.length === all.length; };
@@ -974,7 +980,7 @@ var WH = (function () {
   FX.install(API);
 
   return { newGame: newGame, legal: legal, apply: apply, flow: flow, toMove: toMove, score: score, vp: function (G, s) { return vpOf(G.pl[s]); }, isOver: function (G) { return G.over; },
-    clone: clone, view: view, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, kitchenIncome: kitchenIncome, kioskLane: kioskLane, mapPower: function (G, s) { return mapPower(P(G, s)); }, finalPoints: finalPoints, legalPlacements: legalPlacements,
+    clone: clone, view: view, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, kitchenIncome: kitchenIncome, kioskLane: kioskLane, mapPower: function (G, s) { return mapPower(P(G, s)); }, finalPoints: finalPoints, finalCount: finalCount, legalPlacements: legalPlacements,
     animalCost: animalCost, reqOk: reqOk, homes: homes, sponsorOk: sponsorOk, projectSlots: projectSlots, donationCost: donationCost, feasible: feasible,
     folderMax: folderMax, finish: finish, KINDS: KINDS, CARD: CARD, DATA: D, MAP: M, API: API };
 })();

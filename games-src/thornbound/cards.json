@@ -45,7 +45,7 @@
      "id": "nob_a1",
      "kind": "advanced",
      "name_new": "Salt Chancellor",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "strength": 11,
      "archetype": "champion",
@@ -53,24 +53,25 @@
       "resilient"
      ],
      "commands": [],
-     "votes": 1,
-     "lore": 1,
+     "votes": 0,
+     "lore": 2,
      "effects": [
       {
        "timing": "card_text",
-       "text": "When this card steals a Kingdom Card, the occupier's Strength counts as half (rounded down)."
+       "text": "When this card steals a Kingdom Card, the occupier's Strength counts as 0."
       }
      ],
      "engine_fx": [
-      "stealHalf"
+      "steal0"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "nob_a2",
      "kind": "advanced",
      "name_new": "Shifting Bench",
-     "lore_cost": 4,
+     "lore_cost": 3,
      "copies": 1,
      "strength": 5,
      "archetype": "trader",
@@ -83,19 +84,20 @@
      "effects": [
       {
        "timing": "card_text",
-       "text": "Autumn, in a Council: move this card to another Council, then gain 1 Lore."
+       "text": "Autumn, in a Council: move this card to another Council."
       }
      ],
      "engine_fx": [
       "hallseats"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "nob_a3",
      "kind": "advanced",
      "name_new": "Brine Queen",
-     "lore_cost": 3,
+     "lore_cost": 4,
      "copies": 1,
      "strength": 10,
      "archetype": "heir",
@@ -105,28 +107,28 @@
      ],
      "commands": [
       {
-       "name": "rally_self",
-       "x": 1
+       "name": "rally_self"
       }
      ],
-     "votes": 2,
-     "lore": 0,
+     "votes": 1,
+     "lore": 1,
      "effects": [
       {
        "timing": "card_text",
-       "text": "When you acquire this card, Govern up to two cards from your Discard Pile, each into a different Council."
+       "text": "When you acquire this card, Govern up to three cards from your Lost or Discard Pile, each into a different Council."
       }
      ],
      "engine_fx": [
-      "acqGovern2"
+      "acqGovern3"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "nob_a4",
      "kind": "advanced",
      "name_new": "Pan Bulwark",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "strength": 3,
      "archetype": "war_machine",
@@ -144,31 +146,33 @@
      "effects": [
       {
        "timing": "card_text",
-       "text": "Autumn: with at least one of your Supporters in its Region, place 1 Influence token on it. Tokens leave in Winter."
+       "text": "Autumn: with two or more of your Supporters in its Region, place 1 Influence token on it. One token leaves each Winter."
       }
      ],
      "engine_fx": [
       "rampart"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "nob_hq",
      "kind": "hq",
      "name_new": "Salt Exchange",
-     "lore_cost": 4,
+     "lore_cost": 3,
      "copies": 1,
      "effects": [
       {
        "timing": "card_text",
-       "text": "Your Followers gain +1 Vote. Action: return a Captain from Discard to Hand, OR gain 1 Influence. Last on the Order Track? Do both."
+       "text": "Your cards with no printed Votes gain +1 Vote. Action: return a Captain from Discard to Hand, OR gain 1 Influence. Not first on the Order Track? Do both."
       }
      ],
      "engine_fx": [
       "counting"
      ],
      "placed_in": "supply",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     }
    ],
    "tactics": [
@@ -177,52 +181,58 @@
      "name_new": "Salt Levy",
      "effect": {
       "timing": "spring_action",
-      "text": "This Round your Supporters give +1 extra Strength, up to +3 per Clash. In Winter your Supporters on the Map stay put."
+      "text": "This Round each of your Supporters gives +1 extra Strength (2 in all). In Winter your Supporters on the Map stay put."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "nob_t2",
      "name_new": "Closed Gates",
      "effect": {
       "timing": "spring_action",
-      "text": "Choose a Region where you have 2+ Supporters. Rivals cannot add, move or swap cards into it during its first Clash. Single use."
+      "text": "SETUP 2 markers. Remove one: choose a Region with your Active War Machine. Rivals cannot add, move or swap cards into it during its first Clash."
      },
-     "setup_markers": 1,
-     "exhaust": "when markers are gone",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "setup_markers": 2,
+     "exhaust": "when_markers_gone",
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "nob_t3",
      "name_new": "Royal Audit",
      "effect": {
       "timing": "passive",
-      "text": "When Bids are revealed, halve each rival's Bidding Strength (rounded down) this Round. Single use."
+      "text": "When Bids are revealed, set each rival's Bidding Strength to 0 this Round. Single use."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "nob_t4",
      "name_new": "Purge the Benches",
      "effect": {
       "timing": "autumn_action",
-      "text": "Choose a Council: discard all rivals' cards there. Then move up to two of your Council cards to your Deck top, 1 Lore each."
+      "text": "Choose a Council: discard all rivals' cards there. Then move any of your Council cards to your Deck top, 1 Lore each."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     }
    ],
    "favour_action": {
     "name_new": "Royal Grace",
     "effect": {
      "timing": "spring_action",
-     "text": "Choose one: gain 2 Lore, OR your Heirs gain Invulnerable this Round."
-    }
+     "text": "Choose one: gain 1 Influence, OR your Heirs gain Invulnerable this Round."
+    },
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    "herald": 1,
    "supporters": 5,
@@ -255,7 +265,7 @@
      "id": "cln_a1",
      "kind": "advanced",
      "name_new": "Reed Herald",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "strength": 11,
      "archetype": "champion",
@@ -265,23 +275,24 @@
      ],
      "commands": [],
      "votes": 0,
-     "lore": 3,
+     "lore": 2,
      "effects": [
       {
        "timing": "card_text",
-       "text": "When this card steals a Kingdom Card, the occupier's Strength counts as half (rounded down)."
+       "text": "When this card steals a Kingdom Card, the occupier's Strength counts as 0."
       }
      ],
      "engine_fx": [
-      "stealHalf"
+      "steal0"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "cln_a2",
      "kind": "advanced",
      "name_new": "Marsh Outriders",
-     "lore_cost": 2,
+     "lore_cost": 3,
      "copies": 1,
      "strength": 3,
      "archetype": "cavalry",
@@ -295,17 +306,18 @@
       }
      ],
      "votes": 0,
-     "lore": 1,
+     "lore": 0,
      "effects": [
       {
        "timing": "card_text",
-       "text": "When this card Flanks, up to two of your Supporters may move with it to the new Region."
+       "text": "When this card Flanks, any of your Supporters may move with it to the new Region."
       }
      ],
      "engine_fx": [
       "flankSupp"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "cln_a3",
@@ -325,53 +337,56 @@
       }
      ],
      "votes": 0,
-     "lore": 1,
+     "lore": 2,
      "effects": [
       {
        "timing": "card_text",
-       "text": "Win a Clash where this card is Active? Before rewards, gain 1 Influence and 1 Lore."
+       "text": "Win a Clash where this card is Active? Before rewards, gain 1 Influence."
       }
      ],
      "engine_fx": [
       "skyrun"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "cln_hq1",
      "kind": "hq",
      "name_new": "Ferry Network",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "effects": [
       {
        "timing": "card_text",
-       "text": "Traders and Ruses gain Flank. Cards leaving a Council may go to Hand. Action: move any Active Flank cards into one Council."
+       "text": "Your Traders gain Flank. Cards leaving a Council may go to Hand. Action: move any Active Flank cards into one Council."
       }
      ],
      "engine_fx": [
       "roving"
      ],
      "placed_in": "supply",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "cln_hq2",
      "kind": "hq",
      "name_new": "Stilt Village",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "effects": [
       {
        "timing": "card_text",
-       "text": "All your cards gain Resilient. Action (Spring): move up to three Supporters from your Lost Pile to one Region."
+       "text": "All your cards gain Resilient. Action (Spring): move up to two Supporters from your Lost Pile to one Region."
       }
      ],
      "engine_fx": [
       "haven"
      ],
      "placed_in": "supply",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     }
    ],
    "tactics": [
@@ -380,52 +395,58 @@
      "name_new": "Horn Call",
      "effect": {
       "timing": "spring_action",
-      "text": "You place the Clash Markers this Round. Before rewards per Region: most Supporters gains 1 Influence and 1 Lore, most Active cards 1 Lore."
+      "text": "You place the Clash Markers this Round. Before rewards per Region: most Supporters gains 1 Influence, most Active cards 1 Lore."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "cln_t2",
      "name_new": "Hidden Fords",
      "effect": {
       "timing": "day_action",
-      "text": "SETUP 2 markers. Remove one: an Active Heir, Captain or Follower of yours here gains Flank this Round. Exhaust when markers are gone."
+      "text": "SETUP 3 markers. Remove one: an Active Heir, Captain or War Machine of yours here gains Flank this Round. Exhaust when markers are gone."
      },
-     "setup_markers": 2,
-     "exhaust": "when markers are gone",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "setup_markers": 3,
+     "exhaust": "when_markers_gone",
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "cln_t3",
      "name_new": "Reed Ambush",
      "effect": {
       "timing": "autumn_action",
-      "text": "Take a rival's Kingdom Card whose occupier has Strength 8 or less. Occupy it with a card from your Hand."
+      "text": "Steal a rival's Kingdom Card, however strong its occupier. Occupy it with a card from your Hand."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "cln_t4",
      "name_new": "Mud Recovery",
      "effect": {
       "timing": "autumn_action",
-      "text": "Return up to four cards from your Discard or Lost Pile to your Hand, within your Hand Size."
+      "text": "Return any of your Active or Discard Pile cards to your Hand, within your Hand Size."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     }
    ],
    "favour_action": {
     "name_new": "Rising Waters",
     "effect": {
      "timing": "day_action",
-     "text": "Move your Herald to a Location in the current Region. Then bring up to three Supporters here, from your board or other Regions."
-    }
+     "text": "Move your Herald to a Location in the current Region. Then bring up to two Supporters here from other Regions."
+    },
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    "herald": 1,
    "supporters": 5,
@@ -458,30 +479,31 @@
      "id": "upr_a1",
      "kind": "advanced",
      "name_new": "Guild Firebrand",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "strength": 11,
      "archetype": "champion",
      "traits": [],
      "commands": [],
-     "votes": 1,
+     "votes": 2,
      "lore": 2,
      "effects": [
       {
        "timing": "card_text",
-       "text": "When this card steals a Kingdom Card, the occupier's Strength counts as half (rounded down)."
+       "text": "When this card steals a Kingdom Card, the occupier's Strength counts as 0."
       }
      ],
      "engine_fx": [
-      "stealHalf"
+      "steal0"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "upr_a2",
      "kind": "advanced",
      "name_new": "Blast Charge",
-     "lore_cost": 4,
+     "lore_cost": 3,
      "copies": 1,
      "strength": 5,
      "archetype": "agent",
@@ -494,19 +516,20 @@
      "effects": [
       {
        "timing": "card_text",
-       "text": "Night: Eliminate every rival Captain and Cavalry in this Clash. If any card was Eliminated this way, gain 1 Lore."
+       "text": "Night: Eliminate every rival Heir and Captain in this Clash. If any card was Eliminated this way, gain 1 Influence or 1 Lore."
       }
      ],
      "engine_fx": [
       "cellar"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "upr_a3",
      "kind": "advanced",
      "name_new": "Soot Saboteurs",
-     "lore_cost": 4,
+     "lore_cost": 5,
      "copies": 1,
      "strength": 5,
      "archetype": "agent",
@@ -515,7 +538,7 @@
      ],
      "commands": [
       {
-       "name": "retreat"
+       "name": "ambush"
       }
      ],
      "votes": 0,
@@ -523,49 +546,52 @@
      "effects": [
       {
        "timing": "card_text",
-       "text": "While Active in a Clash, rival Captains, Champions and Cavalry count as blank except Strength. An opposing Heir in the Clash Eliminates this card."
+       "text": "While Active in a Clash, rivals' cards except Heirs count as blank except Strength. An opposing Heir in the Clash Eliminates this card."
       }
      ],
      "engine_fx": [
       "hedge"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "upr_hq1",
      "kind": "hq",
      "name_new": "Secret Foundry",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "effects": [
       {
        "timing": "card_text",
-       "text": "Extra space to Occupy a Kingdom Card. Action: acquire a face-up Great Road card with a Hand Captain, Champion or Agent. It stays here."
+       "text": "Extra space to Occupy a Kingdom Card. Action: acquire a face-up Great Road card with a Hand Captain or Champion. It stays here."
       }
      ],
      "engine_fx": [
       "hollow"
      ],
      "placed_in": "supply",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "upr_hq2",
      "kind": "hq",
      "name_new": "Guild Ledger",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "effects": [
       {
        "timing": "card_text",
-       "text": "When you acquire a Kingdom Card, mark the Council of its Suit (max 1 each). Each marker is +1 Vote there."
+       "text": "When you acquire a Kingdom Card, mark the Council of its Suit (max 2 each). Each marker is +1 Vote there."
       }
      ],
      "engine_fx": [
       "ring"
      ],
      "placed_in": "supply",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     }
    ],
    "tactics": [
@@ -574,52 +600,58 @@
      "name_new": "Hot Iron",
      "effect": {
       "timing": "spring_action",
-      "text": "Your Heirs gain Deadly this Round. Each time your cards Eliminate this Round, gain 2 Lore."
+      "text": "Your Heirs gain Deadly this Round. Each time one of your cards Eliminates this Round, gain 1 Influence and 1 Lore."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "upr_t2",
      "name_new": "Smoke Exits",
      "effect": {
       "timing": "day_action",
-      "text": "SETUP 2 markers. Remove one: one of your Active cards in this Clash gains Retreat for the Round. Exhaust when markers are gone."
+      "text": "SETUP 3 markers. Remove one: one of your Active cards in this Clash gains Retreat for this Clash. Exhaust when markers are gone."
      },
-     "setup_markers": 2,
-     "exhaust": "when markers are gone",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "setup_markers": 3,
+     "exhaust": "when_markers_gone",
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "upr_t3",
      "name_new": "Work Stoppage",
      "effect": {
       "timing": "spring_action",
-      "text": "If you Occupy a Kingdom Card, each rival discards 1 Hand card, or 2 if you Occupy two or more."
+      "text": "Each rival discards 1 Hand card for every Kingdom Card you Occupy."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "upr_t4",
      "name_new": "False Orders",
      "effect": {
       "timing": "spring_action",
-      "text": "Up to two rivals: swap two of their face-down cards next to Regions. You see the cards you swapped."
+      "text": "Any number of rivals: swap two of each one's face-down cards next to Regions."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     }
    ],
    "favour_action": {
     "name_new": "Spyglass",
     "effect": {
      "timing": "spring_action",
-     "text": "Look at all face-down cards in two Regions. You may swap one of your face-down cards with a Hand card."
-    }
+     "text": "Look at all face-down cards in one Region. You may swap one of your face-down cards with a Hand card or an occupier."
+    },
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    "herald": 1,
    "supporters": 5,
@@ -652,7 +684,7 @@
      "id": "gth_a1",
      "kind": "advanced",
      "name_new": "Synod Inquisitor",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "strength": 11,
      "archetype": "champion",
@@ -660,24 +692,25 @@
       "resilient"
      ],
      "commands": [],
-     "votes": 2,
-     "lore": 1,
+     "votes": 1,
+     "lore": 2,
      "effects": [
       {
        "timing": "card_text",
-       "text": "When this card steals a Kingdom Card, the occupier's Strength counts as half (rounded down)."
+       "text": "When this card steals a Kingdom Card, the occupier's Strength counts as 0."
       }
      ],
      "engine_fx": [
-      "stealHalf"
+      "steal0"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "gth_a2",
      "kind": "advanced",
      "name_new": "Keeper of Seals",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "strength": 5,
      "archetype": "captain",
@@ -685,24 +718,25 @@
       "invulnerable"
      ],
      "commands": [],
-     "votes": 0,
-     "lore": 1,
+     "votes": 1,
+     "lore": 0,
      "effects": [
       {
        "timing": "card_text",
-       "text": "Autumn, in a Council: seal another Council. While this is in a Council, each seal is 1 Vote. Leaving, it may go to Hand."
+       "text": "Autumn, in a Council: seal any Council. While this is in a Council, each seal is 1 Vote. Leaving, it may go to the Lost Pile."
       }
      ],
      "engine_fx": [
       "whisperer"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "gth_a3",
      "kind": "advanced",
      "name_new": "Relic Theft",
-     "lore_cost": 5,
+     "lore_cost": 3,
      "copies": 1,
      "strength": 5,
      "archetype": "cavalry",
@@ -715,19 +749,20 @@
      "effects": [
       {
        "timing": "card_text",
-       "text": "Day: burn a card from your Discard Pile. Until end of Round, this card adds its Strength, Traits, Commands and text."
+       "text": "Day: burn one of your cards in the Lost Pile. Until end of Round, this card adds its Strength, Traits, Commands and text."
       }
      ],
      "engine_fx": [
       "fang"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "gth_a4",
      "kind": "advanced",
      "name_new": "Vow of Smallness",
-     "lore_cost": 3,
+     "lore_cost": 4,
      "copies": 1,
      "strength": 3,
      "archetype": "agent",
@@ -740,31 +775,33 @@
      "effects": [
       {
        "timing": "card_text",
-       "text": "While Active in a Clash, the lowest total Strength of 4 or more wins instead of the highest."
+       "text": "While Active in a Clash, the lowest total Strength above 0 wins instead of the highest."
       }
      ],
      "engine_fx": [
       "watcher"
      ],
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "gth_hq",
      "kind": "hq",
      "name_new": "Hidden Cloister",
-     "lore_cost": 3,
+     "lore_cost": 2,
      "copies": 1,
      "effects": [
       {
        "timing": "card_text",
-       "text": "Place three seal markers here when acquired. Action: remove one; an Active card gains Ambush this Clash. Remove another to Ambush from your Discard Pile."
+       "text": "Place three seal markers here when acquired. Action: remove one; an Active card gains Ambush this Round. Remove another to Ambush from your Discard Pile."
       }
      ],
      "engine_fx": [
       "gate"
      ],
      "placed_in": "supply",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     }
    ],
    "tactics": [
@@ -773,52 +810,58 @@
      "name_new": "Toll of Bells",
      "effect": {
       "timing": "day_action",
-      "text": "Send two of your Supporters here to the Lost Pile. Then bring your Lost Pile card of Strength 6 or less here, Active."
+      "text": "Send two of your Supporters here to the Lost Pile. Then bring one of your Lost Pile cards here, Active."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "gth_t2",
      "name_new": "Alms Sifting",
      "effect": {
       "timing": "spring_action",
-      "text": "Look at four random Kingdom Discard cards. Acquire one with a Hand card, or take none and gain 1 Lore."
+      "text": "Look at five random Kingdom Discard cards. You may acquire one with a Hand card."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "gth_t3",
      "name_new": "Silent Passage",
      "effect": {
       "timing": "day_action",
-      "text": "Move one of your Active cards to another unresolved Region, then gain 1 Lore."
+      "text": "Swap the places of two of your Active cards."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     },
     {
      "id": "gth_t4",
      "name_new": "Ash Vigil",
      "effect": {
       "timing": "autumn_action",
-      "text": "Send up to four of your Active or Discard cards to the Lost Pile. Gain 1 Lore for each."
+      "text": "Send up to three of your Active or Discard cards to the Lost Pile, 1 Lore each. Then you may take a Discard card to Hand."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
-     "confidence": "new design (W489 rewrite); own text and numbers"
+     "confidence": "published function and numbers, own name and words",
+     "pub": true
     }
    ],
    "favour_action": {
     "name_new": "Quiet Return",
     "effect": {
      "timing": "autumn_action",
-     "text": "Return one Active card in your Herald's Region to your Hand, then gain 1 Lore."
-    }
+     "text": "Return one Active card in your Herald's Region to your Hand."
+    },
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    "herald": 1,
    "supporters": 5,
@@ -862,11 +905,12 @@
      }
     ],
     "votes": 0,
-    "lore": 1,
+    "lore": 0,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": "Day: Ambush OR Retreat."
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "Day: Ambush OR Retreat.",
+    "pub": true
    },
    {
     "slot": 2,
@@ -877,15 +921,16 @@
     "commands": [
      {
       "name": "rally",
-      "x": 3
+      "x": 2
      }
     ],
     "votes": 2,
-    "lore": 1,
+    "lore": 2,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": "Autumn: Rally (up to three)."
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "Autumn: Rally (any two).",
+    "pub": true
    },
    {
     "slot": 3,
@@ -897,11 +942,12 @@
     ],
     "commands": [],
     "votes": 0,
-    "lore": 2,
+    "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": ""
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "",
+    "pub": true
    },
    {
     "slot": 4,
@@ -912,12 +958,13 @@
      "invulnerable"
     ],
     "commands": [],
-    "votes": 1,
-    "lore": 0,
+    "votes": 0,
+    "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": ""
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "",
+    "pub": true
    },
    {
     "slot": 5,
@@ -928,12 +975,13 @@
      "invulnerable"
     ],
     "commands": [],
-    "votes": 1,
+    "votes": 0,
     "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": ""
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "",
+    "pub": true
    },
    {
     "slot": 6,
@@ -945,11 +993,12 @@
     ],
     "commands": [],
     "votes": 0,
-    "lore": 2,
+    "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": ""
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "",
+    "pub": true
    },
    {
     "slot": 7,
@@ -962,7 +1011,7 @@
       "name": "deadly"
      }
     ],
-    "votes": 1,
+    "votes": 2,
     "lore": 1,
     "starts_in_hand": false,
     "effect": {
@@ -972,8 +1021,9 @@
       "night: if exists opp.active.follower in clash: eliminate(self)"
      ]
     },
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": "Deadly (Night). Drawback: at Night, an Active rival Follower Eliminates this card."
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "Deadly (Night). Drawback: at Night, an Active rival Follower Eliminates this card.",
+    "pub": true
    },
    {
     "slot": 8,
@@ -989,11 +1039,12 @@
      }
     ],
     "votes": 1,
-    "lore": 0,
+    "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": "Day: Flank."
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "Day: Flank.",
+    "pub": true
    },
    {
     "slot": 9,
@@ -1010,11 +1061,12 @@
      }
     ],
     "votes": 0,
-    "lore": 1,
+    "lore": 0,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": "Autumn: Deploy (1)."
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "Autumn: Deploy (1).",
+    "pub": true
    },
    {
     "slot": 10,
@@ -1026,11 +1078,12 @@
     ],
     "commands": [],
     "votes": 1,
-    "lore": 2,
+    "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": ""
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "",
+    "pub": true
    },
    {
     "slot": 11,
@@ -1042,11 +1095,12 @@
     ],
     "commands": [],
     "votes": 1,
-    "lore": 0,
+    "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": ""
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "",
+    "pub": true
    },
    {
     "slot": 12,
@@ -1057,12 +1111,13 @@
      "pathfinder"
     ],
     "commands": [],
-    "votes": 0,
+    "votes": 1,
     "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": ""
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "",
+    "pub": true
    },
    {
     "slot": 13,
@@ -1073,12 +1128,13 @@
      "pathfinder"
     ],
     "commands": [],
-    "votes": 0,
+    "votes": 1,
     "lore": 1,
     "starts_in_hand": false,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": ""
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "",
+    "pub": true
    },
    {
     "slot": 14,
@@ -1091,16 +1147,16 @@
     ],
     "commands": [
      {
-      "name": "rally_self",
-      "x": 1
+      "name": "rally_self"
      }
     ],
-    "votes": 2,
-    "lore": 0,
+    "votes": 1,
+    "lore": 1,
     "starts_in_hand": true,
     "effect": null,
-    "confidence": "new design (W489 rewrite); own text and numbers",
-    "text_new": "Autumn: Rally (self)."
+    "confidence": "published function and numbers, own name and words",
+    "text_new": "Autumn: Rally (self).",
+    "pub": true
    }
   ],
   "names_new_by_faction": {
@@ -1205,42 +1261,46 @@
     "id": "castle",
     "region": "highlands",
     "name_new": "Bell Tower",
-    "influence": 2,
+    "influence": 1,
     "extra": {
      "timing": "on_claim",
      "text": "Govern with one Active or Hand card. If you do, discard every other card in that Council, including your own."
     },
-    "confidence": "new design (W489 rewrite); own text and numbers"
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    {
     "id": "wilderness",
     "region": "highlands",
     "name_new": "Standing Stones",
-    "influence": 0,
+    "influence": 1,
     "extra": {
      "timing": "on_claim",
-     "text": "Journey with one Active or Hand card and gain 1 extra Lore."
+     "text": "Journey with one Active or Hand card."
     },
-    "confidence": "new design (W489 rewrite); own text and numbers"
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    {
     "id": "harvest_field",
     "region": "plateau",
     "name_new": "Market Cross",
-    "influence": 0,
+    "influence": 1,
     "extra": {
      "timing": "on_claim",
      "text": "Claim the Favour disc from the board or its holder. If already yours, reset its uses to 3."
     },
-    "confidence": "new design (W489 rewrite); own text and numbers"
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    {
     "id": "battlefield",
     "region": "plateau",
     "name_new": "Broken Shield",
-    "influence": 3,
+    "influence": 2,
     "extra": null,
-    "confidence": "new design (W489 rewrite); own text and numbers"
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    {
     "id": "shrine",
@@ -1249,9 +1309,10 @@
     "influence": 1,
     "extra": {
      "timing": "on_claim",
-     "text": "Put up to two Active or Hand cards at your Deck bottom."
+     "text": "Put up to three Active or Hand cards at your Deck bottom."
     },
-    "confidence": "new design (W489 rewrite); own text and numbers"
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    },
    {
     "id": "necropolis",
@@ -1260,9 +1321,10 @@
     "influence": 1,
     "extra": {
      "timing": "on_claim",
-     "text": "Shuffle your Discard Pile. Draw up to two cards from it, within Hand Size. Then you may discard any Hand cards."
+     "text": "Shuffle your Discard Pile. Draw up to three cards from it, within Hand Size. Then you may discard any Hand cards."
     },
-    "confidence": "new design (W489 rewrite); own text and numbers"
+    "confidence": "published function and numbers, own name and words",
+    "pub": true
    }
   ],
   "adjacency": "NONE - the map has no adjacency or movement graph. Three horizontal Regions (rows), two Locations each. Heralds are placed on any Location; Supporters on any Region; cards next to any Region. Only 'Flank' etc. move things between Regions, and any unresolved Region is a legal target.",
@@ -1273,24 +1335,30 @@
    "id": "relics",
    "suit": "relics",
    "name_new": "Purse Council",
-   "benefit": "With your Herald Reward, you may cash in your cards or markers here: gain 1 Influence per Vote, at most 3. Cards go to Discard.",
-   "kind": "modifier_on_herald_reward"
+   "benefit": "With your Herald Reward, you may cash in your cards or markers here: gain 1 Influence per Vote. Cards go to Discard.",
+   "kind": "modifier_on_herald_reward",
+   "confidence": "published function and numbers, own name and words",
+   "pub": true
   },
   {
    "id": "secrets",
    "suit": "secrets",
    "name_new": "Veil Council",
-   "benefit": "Action (Autumn): place one marker per Vote here on Locations. At 5+ of your markers, clear them and take that reward, without Influence.",
+   "benefit": "Action (Autumn): place one marker per Vote here on Locations. At 4+ of your markers, clear them and take that reward, without Influence.",
    "kind": "autumn_action",
-   "timing": "autumn_action"
+   "timing": "autumn_action",
+   "confidence": "published function and numbers, own name and words",
+   "pub": true
   },
   {
    "id": "oaths",
    "suit": "oaths",
    "name_new": "Bond Council",
-   "benefit": "Action (Autumn): return Supporters from the Map or Lost Pile to your board, as many as your Votes here, at least 2.",
+   "benefit": "Action (Autumn): return Supporters from the Map or Lost Pile to your board, one per Vote here. Most Votes here? One more.",
    "kind": "autumn_action",
-   "timing": "autumn_action"
+   "timing": "autumn_action",
+   "confidence": "published function and numbers, own name and words",
+   "pub": true
   }
  ],
  "kingdom_cards": [
@@ -1302,15 +1370,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "You may Journey with your Active cards. A Journey from the board gives 1 extra Lore.",
+     "text": "All your cards gain Pathfinder. You may Journey with your Active cards.",
      "ops": [
       "see engine.js kc1"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc01"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc01",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1320,15 +1389,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: with cards in two Councils, gain 1 Influence. With cards in all three, you may discard this for 2 more.",
+     "text": "Spring: with a card in any Council, gain 1 Influence. With cards in all three, you may discard this for 2 more.",
      "ops": [
       "see engine.js kc2"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc02"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc02",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1338,15 +1408,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Your Followers and Cavalry gain +1 Vote.",
+     "text": "Your Followers gain +1 Vote while you are first on the Order Track, otherwise +2 Votes.",
      "ops": [
       "see engine.js kc3"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc03"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc03",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1356,15 +1427,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Bold: discard your bid; put this in your Supply. It absorbs one Attrition, then you gain 1 Lore and discard it.",
+     "text": "Bold: discard your bid; put this in your Supply. When your deck runs empty, it saves your hand size once. Then discard it.",
      "ops": [
       "see engine.js kc4"
      ]
     }
    ],
    "on_acquire": "discard_bid_card; place_in_supply",
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc04"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc04",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1374,15 +1446,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "+3 Strength to your bid and your occupiers. First to resolve a Bid? Gain 1 Lore. You may not steal.",
+     "text": "+5 Strength to your bid and your occupiers. First to resolve a Bid? Gain 1 Influence. You may not steal.",
      "ops": [
       "see engine.js kc5"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc05"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc05",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1392,15 +1465,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: burn one of your Tactics. Gain 1 Influence, plus 1 Lore if it was Unexhausted.",
+     "text": "Spring: burn one of your Tactics. Gain 1 Lore, or 3 Lore if it was Unexhausted.",
      "ops": [
       "see engine.js kc6"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc06"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc06",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1410,15 +1484,16 @@
    "effects": [
     {
      "timing": "on_acquire",
-     "text": "Bold: discard your bid. Gain 1 Influence and 2 Lore, then discard this.",
+     "text": "Bold: discard your bid. Take your cheapest Site of Power card for free, then discard this.",
      "ops": [
       "see engine.js kc7"
      ]
     }
    ],
    "on_acquire": "see effect",
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc07"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc07",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1428,15 +1503,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Your Faction Cards with Strength 3 or less gain +1 Lore.",
+     "text": "Your Faction Cards with exactly 1 printed Lore gain +1 Lore.",
      "ops": [
       "see engine.js kc8"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc08"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc08",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1446,15 +1522,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "+2 Strength when you steal a Kingdom Card. Whenever any Kingdom Card is stolen, gain 1 Lore.",
+     "text": "+3 Strength when you steal a Kingdom Card. Whenever one is stolen, gain 1 Influence. Whoever steals this card gains it instead.",
      "ops": [
       "see engine.js kc9"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc09"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc09",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1464,15 +1541,16 @@
    "effects": [
     {
      "timing": "autumn_action",
-     "text": "Bold: discard your bid; place this on a Region. Autumn: Journey with one of your Active cards there.",
+     "text": "Bold: discard your bid; place this on a Region. Autumn: Govern with one of your Active cards there.",
      "ops": [
       "see engine.js kc10"
      ]
     }
    ],
    "on_acquire": "discard bid; place on a Region",
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc10"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc10",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1482,15 +1560,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Bold: discard your bid; place this on a Location. When a rival claims its Reward, you gain 1 Lore.",
+     "text": "Bold: discard your bid; place this on a Location. Whenever anyone claims its Reward, you gain 1 Influence.",
      "ops": [
       "see engine.js kc11"
      ]
     }
    ],
    "on_acquire": "discard bid; place on a Location",
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc11"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc11",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1500,15 +1579,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "When you Journey with a card worth 2 or more Lore, gain 1 Influence.",
+     "text": "When you Journey with a Pathfinder card, gain 1 Influence and 1 extra Lore.",
      "ops": [
       "see engine.js kc12"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc12"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc12",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1518,15 +1598,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: with 3 or more Lore, gain 1 Influence. Otherwise gain 1 Lore.",
+     "text": "Spring: with no Lore in your Supply, gain 1 Influence. Otherwise gain 1 Lore.",
      "ops": [
       "see engine.js kc13"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc13"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc13",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1536,15 +1617,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: move a card with Strength 5 or less from your Discard Pile to your Hand.",
+     "text": "Spring: move a card from your Discard Pile to your Hand.",
      "ops": [
       "see engine.js kc14"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc14"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc14",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1554,16 +1636,17 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Use your Favour even without its disc. When you use it while holding the disc, gain 1 Lore.",
+     "text": "Use your Favour even without its disc. While you hold the disc, you may use it twice a Round.",
      "ops": [
       "see engine.js kc15"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
+   "confidence": "published function and numbers, own name and words",
    "note": "ASSUMPTION: when activated without holding it, there is no disc to rotate (card text says nothing else).",
-   "id": "kc15"
+   "id": "kc15",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1573,15 +1656,16 @@
    "effects": [
     {
      "timing": "autumn_action",
-     "text": "Autumn, Hand Size 6 or less: send a Hand card to the Lost Pile. Hand Size +1. Discard this.",
+     "text": "Autumn: discard one of your Council cards. Hand Size +1. Discard this.",
      "ops": [
       "see engine.js kc16"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc16"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc16",
+   "pub": true
   },
   {
    "suit": "relics",
@@ -1591,15 +1675,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "On acquire: Hand Size +1; -1 when it leaves. Win a Clash with an Active Captain there? Gain 1 Lore.",
+     "text": "On acquire: Hand Size +1; -1 when it leaves. Win a Clash with an Active Heir there? Gain 1 Influence.",
      "ops": [
       "see engine.js kc17"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc17"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc17",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1609,15 +1694,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "After a Journey, you may put the card at your Deck bottom, then draw 1 card.",
+     "text": "Your cards leaving a Council may go to your Hand. After a Journey, you may put the card at your Deck bottom.",
      "ops": [
       "see engine.js kc18"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc18"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc18",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1627,15 +1713,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: put your Hand at your Deck bottom, then draw that many cards plus 1.",
+     "text": "Spring: choose any players. Each puts their Hand at their Deck bottom, then draws that many cards.",
      "ops": [
       "see engine.js kc19"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc19"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc19",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1645,15 +1732,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: swap a Hand card with one of yours in a Council or occupying a card. Gain 1 Lore.",
+     "text": "Spring, and again in Autumn: swap a Hand card with one of yours in a Council or occupying a card.",
      "ops": [
       "see engine.js kc20"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc20"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc20",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1663,15 +1751,16 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: reveal your Hand. Rival cards here sharing a shown Strength return to their Hands. Discard this.",
+     "text": "Day: reveal your Hand. Rival cards here sharing a shown Strength or type return to their Hands. Discard this.",
      "ops": [
       "see engine.js kc21"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc21"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc21",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1681,16 +1770,17 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: move up to 2 of your Supporters here to another unresolved Region or your board.",
+     "text": "Day: move any of your Supporters here to another unresolved Region or your board.",
      "ops": [
       "see engine.js kc22"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
+   "confidence": "published function and numbers, own name and words",
    "note": "Card text says 'Your Supply'; Supporters normally return to Player Board; ASSUMPTION: Player Board/Supply equivalent.",
-   "id": "kc22"
+   "id": "kc22",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1700,15 +1790,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: look at all face-down cards in one Region and gain 1 Lore.",
+     "text": "Spring: look at all face-down cards in one Region. Then you may swap two of your own face-down cards.",
      "ops": [
       "see engine.js kc23"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc23"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc23",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1718,15 +1809,16 @@
    "effects": [
     {
      "timing": "autumn_action",
-     "text": "Autumn: move an Active card into a Council. Discard up to 1 rival card there. Discard this.",
+     "text": "Autumn: move an Active card into a Council. Discard any cards you like there. Discard this.",
      "ops": [
       "see engine.js kc24"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc24"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc24",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1736,15 +1828,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: swap a Hand card with one of yours in the Lost Pile. The Hand card goes to your Discard Pile.",
+     "text": "Spring: swap a Hand card with one of yours in the Lost Pile.",
      "ops": [
       "see engine.js kc25"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc25"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc25",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1754,16 +1847,17 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: discard this and gain 1 Lore. Acquire 1 Great Road card; occupy it with a Hand card.",
+     "text": "Spring: burn this. Acquire up to 2 Great Road cards; occupy each with a Hand card.",
      "ops": [
       "see engine.js kc26"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
+   "confidence": "published function and numbers, own name and words",
    "note": "ASSUMPTION: the burn frees this card's slot, so up to two Kingdom Cards can be taken (given max-2 rule).",
-   "id": "kc26"
+   "id": "kc26",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1773,15 +1867,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "At Start of Year, you choose who goes first on the Order Track. The rest follow by Influence.",
+     "text": "At Start of Year, you choose everyone's place on the Order Track.",
      "ops": [
       "see engine.js kc27"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc27"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc27",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1791,15 +1886,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Once per Round, pay 1 Lore to use a rival's Favour in its step. Their disc does not turn.",
+     "text": "Once per Round, use a rival's Favour in its step. Their disc does not turn.",
      "ops": [
       "see engine.js kc28"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc28"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc28",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1809,15 +1905,16 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: your Active card here copies a card in any Discard Pile this Round. Its Strength stays.",
+     "text": "Day: your Active card here copies a card in the Lost Pile this Round. Its Strength stays.",
      "ops": [
       "see engine.js kc29"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc29"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc29",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1827,15 +1924,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: choose a Location. Move up to 2 Heralds there. Discard this.",
+     "text": "Spring: choose a Location. Move any Heralds there. Discard this.",
      "ops": [
       "see engine.js kc30"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc30"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc30",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1845,15 +1943,16 @@
    "effects": [
     {
      "timing": "autumn_action",
-     "text": "Autumn: move up to 3 of your Lost Pile cards to your Discard Pile. Discard this.",
+     "text": "Autumn: put all your Lost Pile cards on the top or bottom of your Deck. Discard this.",
      "ops": [
       "see engine.js kc31"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc31"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc31",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1863,15 +1962,16 @@
    "effects": [
     {
      "timing": "autumn_action",
-     "text": "Autumn: return one of your Active cards with Strength 5 or less to your Hand.",
+     "text": "Autumn: return one of your Active cards to your Hand.",
      "ops": [
       "see engine.js kc32"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc32"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc32",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1881,15 +1981,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Once per Round, when one of your cards is Eliminated, gain 1 Lore.",
+     "text": "When one of your cards is Eliminated, you may take it to your Hand.",
      "ops": [
       "see engine.js kc33"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc33"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc33",
+   "pub": true
   },
   {
    "suit": "secrets",
@@ -1899,16 +2000,17 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Bold: discard your bid; put this in your Supply. When you take a card, you may take one of the top 3 Kingdom Deck cards.",
+     "text": "Bold: discard your bid; put this in your Supply. When you take a card, you may take one of the top 2 Kingdom Deck cards.",
      "ops": [
       "see engine.js kc34"
      ]
     }
    ],
    "on_acquire": "discard bid; place in supply",
-   "confidence": "own design (rewritten Nov 2026)",
+   "confidence": "published function and numbers, own name and words",
    "note": "ASSUMPTION: treating them as face-up means they can be chosen as acquisition targets (to be confirmed).",
-   "id": "kc34"
+   "id": "kc34",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -1918,15 +2020,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Your Heirs gain Deadly. When your Heir Eliminates a card, gain 1 Lore.",
+     "text": "Your Heirs gain Deadly and Retreat. When your Heir Eliminates, gain 1 Influence. An Active rival Follower in its Clash Eliminates it.",
      "ops": [
       "see engine.js kc35"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc35"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc35",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -1936,15 +2039,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Your Followers gain Deploy (2). Autumn: move a Follower from your Discard Pile to your Hand.",
+     "text": "Your Followers and Cavalry gain Deploy (1). Autumn: move a Follower from your Discard Pile to your Hand.",
      "ops": [
       "see engine.js kc36"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc36"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc36",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -1954,15 +2058,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Your Deploy cards may also Deploy in Spring. Autumn: put 1 token on one of your Active War Machines.",
+     "text": "Your Deploy (1) cards may also Deploy in Spring. Autumn: put 1 token on one of your Active Deploy cards.",
      "ops": [
       "see engine.js kc37"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc37"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc37",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -1972,16 +2077,17 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: all play a Hand card face-down. Equal Strengths are discarded. Lowest remaining wins any Location Reward. Discard this.",
+     "text": "Spring: all play a Hand card face-down. Equal Strengths are discarded. Highest remaining wins any Location Reward. Discard this.",
      "ops": [
       "see engine.js kc38"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
+   "confidence": "published function and numbers, own name and words",
    "note": "ASSUMPTION: 'any Location Reward' = winner chooses any of the 6 Locations; whether Herald reward applies is not stated (assume not).",
-   "id": "kc38"
+   "id": "kc38",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -1991,15 +2097,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Your Captains gain Flank.",
+     "text": "Your Heirs gain Flank.",
      "ops": [
       "see engine.js kc39"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc39"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc39",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2009,15 +2116,16 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: swap your Active card here with one of yours in a Council.",
+     "text": "Day: swap your Active card here with one of yours in a Council or occupying a card.",
      "ops": [
       "see engine.js kc40"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc40"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc40",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2027,15 +2135,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Your Heirs gain Deploy (2). If your Heir is Eliminated, gain 1 Lore and discard this.",
+     "text": "Your Heirs gain Deploy (1). If your Heir is Eliminated, take it to your Hand and discard this.",
      "ops": [
       "see engine.js kc41"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc41"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc41",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2044,16 +2153,17 @@
    "placement": "player_board_occupied",
    "effects": [
     {
-     "timing": "spring_action",
-     "text": "Spring: return up to 3 of your Supporters from the Map or Lost Pile to your board.",
+     "timing": "autumn_action",
+     "text": "Autumn: return up to 2 of your Supporters from the Map or Lost Pile to your board.",
      "ops": [
       "see engine.js kc42"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc42"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc42",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2063,15 +2173,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Bold: discard your bid; place this on a Region. Rivals there lose 3 total Strength (not below 0). Discard in Winter.",
+     "text": "Bold: discard your bid; place this on a Region. Rivals' total Strength there is halved (rounded up). Discard in Winter.",
      "ops": [
       "see engine.js kc43"
      ]
     }
    ],
    "on_acquire": "discard bid; place on a Region",
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc43"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc43",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2081,15 +2192,16 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: your Active card here gains Retreat this Clash. If it Retreats, gain 1 Lore.",
+     "text": "Day: your Active card here gains Retreat this Clash. If it Retreats, you may Journey with it.",
      "ops": [
       "see engine.js kc44"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc44"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc44",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2099,15 +2211,16 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: your Active card here gains Ambush this Clash, and you gain +1 Strength.",
+     "text": "Day: your Active card here gains Ambush this Clash.",
      "ops": [
       "see engine.js kc45"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc45"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc45",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2117,15 +2230,16 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: +4 Strength in this Clash. Discard this; its occupier returns to your Hand.",
+     "text": "Day: +5 Strength in this Clash. Discard this and its occupier.",
      "ops": [
       "see engine.js kc46"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc46"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc46",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2135,15 +2249,16 @@
    "effects": [
     {
      "timing": "spring_action",
-     "text": "Spring: place this on a Region; its occupier returns to Hand. No Day or Night steps there this Round.",
+     "text": "Spring: place this on a Region and discard its occupier. No Day or Night steps there this Round.",
      "ops": [
       "see engine.js kc47"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc47"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc47",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2152,16 +2267,17 @@
    "placement": "player_board_occupied",
    "effects": [
     {
-     "timing": "spring_action",
-     "text": "Spring: make one of your Tactics Unexhausted again. Discard this and its occupier.",
+     "timing": "autumn_action",
+     "text": "Autumn: make one of your Tactics Unexhausted again, with its markers. Discard this and its occupier.",
      "ops": [
       "see engine.js kc48"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc48"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc48",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2171,15 +2287,16 @@
    "effects": [
     {
      "timing": "passive",
-     "text": "Bold: discard your bid; place this on a Region. Rivals' non-Heir cards there count as blank. Discard in Winter.",
+     "text": "Bold: discard your bid; place this on a Region. Rivals' cards there count as blank except Strength and type. Discard in Winter.",
      "ops": [
       "see engine.js kc49"
      ]
     }
    ],
    "on_acquire": "discard bid; place on a Region",
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc49"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc49",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2189,15 +2306,16 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: your Active card here with Strength 5 or less gains Deadly. Discard this; its occupier returns to Hand.",
+     "text": "Day: your Active card here gains Deadly this Clash. Discard this and its occupier.",
      "ops": [
       "see engine.js kc50"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc50"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc50",
+   "pub": true
   },
   {
    "suit": "oaths",
@@ -2207,15 +2325,16 @@
    "effects": [
     {
      "timing": "day_action",
-     "text": "Day: your Active card here gains Invulnerable and Retreat this Clash. Discard this and its occupier.",
+     "text": "Day: your Active card here gains Invulnerable this Clash. Discard this; its occupier returns to Hand.",
      "ops": [
       "see engine.js kc51"
      ]
     }
    ],
    "on_acquire": null,
-   "confidence": "own design (rewritten Nov 2026)",
-   "id": "kc51"
+   "confidence": "published function and numbers, own name and words",
+   "id": "kc51",
+   "pub": true
   }
  ],
  "solo": {

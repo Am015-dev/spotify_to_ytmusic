@@ -93,7 +93,7 @@ var WHW = (function () {
       'Think of appeal and conservation as two tracks meeting. Appeal counts up, conservation points count up, and the finish line is the meeting point (114 in a full game). When the total reaches the finish line your score is 0 or more.',
       'The first player whose score reaches 0 at the end of their turn ends the game: every other player takes one more turn. If it happens in a break, everyone takes one more turn.',
       'Ties are broken by the most project supports; if still tied, the win is shared.',
-      'Short variant (Quick game option, not the printed rules): the game stops after 18 rounds and the most points (appeal + conservation points) wins.'
+      'Short game (our own house rule, not the printed rules): the game stops after 18 rounds and the most points (appeal + conservation points) wins.'
     ] },
     { h: 'Final scoring cards', p: [
       'You start with 2 final scoring cards. The first time any player reaches 10 conservation, everyone discards one of theirs. If nobody reached 10, at the end everyone keeps the better one.',

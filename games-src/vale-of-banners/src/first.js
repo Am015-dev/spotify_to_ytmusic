@@ -6,7 +6,7 @@
     2: { t: ['bld', 'mine', 'castle'], bld: ['inn', 'mint', 'tower', 'hall', 'carp', 'chapel'] },
     3: { t: ['bld', 'mine', 'castle', 'ship', 'pas'], bld: ['inn', 'mint', 'tower', 'hall', 'carp', 'chapel', 'mkt', 'store'] }
   };
-  var LAST = 3, ROUNDS = 3;
+  var LAST = 3, ROUNDS = 3, MUST = { 1: ['bld', 'mine'], 2: ['castle', 'mine'], 3: ['ship', 'pas'] };
   function key() {   /* the first field: the smallest one that touches the castle, so two dice can close it */
     var home = V.CELLS[V.HOME], best = null;
     home.nb.forEach(function (c) { var r = V.REGIONS[V.CELLS[c].reg]; if (V.CELLS[c].col === 'castle') return; if (!best || r.cells.length < V.REGIONS[best.reg].cells.length) best = V.CELLS[c]; });
@@ -19,7 +19,10 @@
     for (d = 1; d <= 6; d++) G.depots[d].forEach(function (t) { if (t) G.bag[t.t].unshift(t); });
     Object.keys(G.bag).forEach(function (c) { var keep = []; G.bag[c].forEach(function (t) { (fits(t, stage) ? pool : keep).push(t); }); G.bag[c] = keep; });
     for (k = pool.length - 1; k > 0; k--) { var j = Math.floor(V.rnd(G) * (k + 1)), x = pool[k]; pool[k] = pool[j]; pool[j] = x; }
-    for (d = 1; d <= 6; d++) { G.depots[d] = []; for (k = 0; k < n; k++) G.depots[d].push(pool.pop() || null); }
+    var put = [], pull = function (f) { for (var i = pool.length - 1; i >= 0; i--) if (f(pool[i])) return put.push(pool.splice(i, 1)[0]); };
+    (MUST[stage] || []).concat(MUST[stage] || []).forEach(function (c) { pull(function (t) { return t.t === c; }); });   /* two of every new kind, whatever the shuffle says */
+    while (put.length < 6 * n && pool.length) put.push(pool.pop());
+    for (d = 1; d <= 6; d++) { G.depots[d] = []; for (k = 0; k < n; k++) G.depots[d].push(put.splice(Math.floor(V.rnd(G) * put.length), 1)[0] || null); }
     pool.forEach(function (t) { G.bag[t.t].push(t); });
   }
   function newGame(seed, rival) {

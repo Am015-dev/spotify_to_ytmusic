@@ -103,7 +103,7 @@
     var el = o.flat ? 'span' : 'button';   // flat: lies inside another button
     return '<' + el + ' class="card ' + (c.type || 'corp') + ' ' + (o.cls || '') + '" data-card="' + c.id + '" ' + (o.attr || '') + ' aria-label="' + c.name + '. ' + c.text + '">' +
       '<span class="ct"><b class="cost' + (o.cost !== undefined && o.cost < c.cost ? ' low' : '') + '">' + (corp ? c.mc : o.cost !== undefined ? o.cost : c.cost) + '</b><span class="tgs">' + (c.tags || []).map(function (t) { return tag(t); }).join('') + (c.type === 'event' ? tag('event') : '') + '</span></span>' + reqSym(c.req) +
-      '<span class="pw">' + root.OHPIC.pic(c.id) + '</span><span class="nm">' + c.name + '</span><span class="sy">' + symbols(c) + '</span>' + vpSym(c) + (o.n ? '<span class="on">' + o.n + kindIcon(c.res) + '</span>' : '') + '</' + el + '>';
+      '<span class="pw">' + root.OHPIC.pic(c.id) + vpSym(c) + '</span><span class="nm">' + c.name + '</span><span class="sy">' + symbols(c) + '</span>' + (o.n ? '<span class="on">' + o.n + kindIcon(c.res) + '</span>' : '') + '</' + el + '>';
   }
   // ---------- rivals: four people with a face ----------
   function portrait(i) {
