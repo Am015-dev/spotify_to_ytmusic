@@ -14,3 +14,11 @@ Tests: rules-test 815/815, truth-test 312/0 fail, fuzz 0 errors, gauntlet 0 erro
 targets, foes' ties (`place`, once per foe group), equal foe numbers (`mtie`), short rest while picking cards. Table side: `TURN` in src/ui2.js. Tests: test/hands.test.js,
 `HANDS=1 node test/sim.js 300`, `FAST=20 node test/turn-count.js wickdeep.html 3 phone 7 1` (choices and taps per round, also runs on older builds). Pictures: proof/turns-before.jpg, turns-after.jpg.
 Not built: a move split around an attack (the real rules forbid it, RULES-TRUTH TURN-18). src/style.css is 0.3 KB under the 120 KB guard limit: trim before adding.
+
+## Places, adventures, story (22 Dec)
+In: 11 regions with own floor, walls, things and one rule each (REGIONS.md, regions.js, look.js), 34 adventures (scen.js), the Old Well with three depths (delve.js),
+story in the rooms, 8 choices, 3 endings (STORY.md, story.js, place.js), the campaign as one drawn map (journey.js). No function is redefined: ui2/ui3/ui10/ui16/ui17 call PLACE and JOURNEY.
+Tests: maptest.js, test/regions.test.js, test/delve.test.js, story-flow.js (real clicks, both sizes), map-shots.js, play-through.js, scen-shots.js. hand.js = play by hand in the shell.
+Balance: `node balance.js 32 <ids> tune` writes tune.js; averages Easier 84, Normal 67, Harder 40 %.
+Open: nobody has played three adventures to the end by hand yet; about 25 of 102 Normal values are outside 50 to 80 %; hold-outs and cage races (5, 7, 28, 32) last only 5 to 6 rounds;
+test/town.test.js 3 and 4 failed before this work too; doors still use the borrowed picture.

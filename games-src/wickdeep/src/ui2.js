@@ -76,6 +76,7 @@ function renderBar() {
 }
 function renderOrder() { if (G) TURN.order(); }
 function goalLine() {
+  var pl = PLACE.goalLine(); if (pl) return pl;
   var sc = D.SCEN[G.sc], g = sc.goal;
   if (g.t === 'survive') return 'Hold ' + Math.min(G.round, g.n) + '/' + g.n;
   if (g.t === 'loot') return 'Chests ' + (G.treasure || 0) + '/' + g.n;
@@ -87,7 +88,7 @@ function goalLine() {
   if (g.t === 'protect') return (G.allyLost ? 'Ally lost' : 'Guard ally ') + Math.min(G.round, g.n) + '/' + g.n;
   return 'Kill all';
 }
-function renderGoal() { $('goalchip').textContent = goalLine(); }
+function renderGoal() { $('goalchip').textContent = goalLine(); PLACE.chip(); }
 
 // ---------- glows for the current question ----------
 // the nearest closed door, when no monster is in sight: tells a first-timer where to walk
@@ -124,13 +125,13 @@ function computeGlow() {
     else if (at && f) E.attackTargets(G, f, at).forEach(function (t) { UI.glow[t.pos] = 'atk'; });
   }
   if (dt0) { var bd = 1e9; Object.keys(UI.glow).forEach(function (k) { if (UI.glow[k] === 'mv') { var d = k === dt0.k ? -1 : E.dist(k, dt0.k); if (d < bd) { bd = d; UI.doorBest = k; } } }); }
-  TURN.glow();
+  TURN.glow(); PLACE.glow();
 }
 // what a blow is made of before the modifier card: items, lasting bonuses and poison counted, shield less pierce, one card or two
 function hitSum(f, t, a) {
   var bonus = function (k) { var v = 0; (f.armed || []).forEach(function (x) { if (x.k === k) v += x.v; }); (f.pers || []).forEach(function (p) { if (p.k === k && p.n > 0) v += p.v; }); return v; };
   var adv = !!f.cond.str || !!a.adv || bonus('adv') > 0, dis = !!f.cond.mud || !!(a.r && E.dist(f.pos, t.pos) === 1);
-  return { base: a.v + bonus('atk') + (t.cond.poi ? 1 : 0), sh: Math.max(0, E.shieldOf(G, t) - (a.pierce || 0) - bonus('prc')), mode: adv === dis ? 0 : adv ? 1 : -1 };
+  return { base: a.v + bonus('atk') + (t.cond.poi ? 1 : 0) + WDR.bonus(G, f, t), sh: Math.max(0, E.shieldOf(G, t) - (a.pierce || 0) - bonus('prc')), mode: adv === dis ? 0 : adv ? 1 : -1 };
 }
 function previewHit(f, t, a) {
   var h = hitSum(f, t, a), d = Math.max(0, h.base - h.sh);
@@ -147,7 +148,7 @@ function setPrompt(text, btns) {
 function renderDock() {
   // a hero/foe info card never replaces the prompt or its buttons: they stay, info goes in the tray with a Close button
   var pk = (UI.insp && !UI.insp.lesson && !UI.busy && G && !G.done) ? UI.insp : null; if (pk) UI.insp = null;
-  renderDock0(); if (!pk) TURN.dock(); restCards();
+  renderDock0(); if (!pk) { TURN.dock(); PLACE.dock(); } restCards();
   var lb = $('lesson');
   if (lb) { lb.innerHTML = ''; var ls = UI.insp && UI.insp.lesson && !UI.busy && G && !G.done ? UI.insp : null; lb.hidden = !ls; if (ls) { var lt = document.createElement('div'); lt.className = 'lt'; lt.innerHTML = '<span class="lh">' + esc(ls.t) + '</span>' + ls.h; lb.appendChild(lt); var lx = document.createElement('button'); lx.type = 'button'; lx.className = 'btn go'; lx.id = 'inspx'; lx.textContent = 'Got it'; lx.addEventListener('click', closeInsp); lb.appendChild(lx); } }
   if (pk && !UI.insp && !UI.busy && G && !G.done) {
@@ -310,7 +311,7 @@ function itemsCol(f) {
 function onBoardTap(k) {
   if (!G) return;
   if (UI.busy) { UI.quick = true; return; }
-  if (TURN.tap(k)) return;
+  if (PLACE.tap(k) || TURN.tap(k)) return;
   var A = G.ask;
   if (A && (A.h === 'move' || A.h === 'summon' || A.h === 'push') && A.hexes.indexOf(k) >= 0) return doMove({ t: 'hex', k: k });
   if (A && A.h === 'start' && G.starts.indexOf(k) >= 0 && !E.figAt(G, k)) return doMove({ t: 'hex', k: k });
@@ -345,6 +346,7 @@ function showFig(f) {
   showInsp(figName(f), lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + (conds.length ? '<p>' + conds.map(esc).join('<br>') + '</p>' : '') + '<p style="color:var(--dim)">' + esc(tip) + '</p>');
 }
 function showHex(k) {
+  if (PLACE.hexInfo(k)) return;
   var h = G.hex[k], t = { trap: 'Trap: ' + D.trapDmg(G.L) + ' damage, then gone.', haz: 'Brine: ' + Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you enter.', diff: 'Rubble: costs 2 moves.', o: 'Blocks movement. You can see past it.', door: h.open ? 'An open door.' : 'Step in to open it.', f: 'Stone floor.' }[h.t] || '';
   if (h.tr) t += ' A treasure chest: step on it or loot it.'; if (h.coin) t += ' ' + h.coin + ' coin here.'; if (h.ex) t += ' The exit.';
   showInsp('Hex', '<p>' + esc(t) + '</p>');
@@ -419,7 +421,7 @@ async function play(evs, again) {
       if (F && F.on) { F.evs.push(ev); foeMark(F, ev); }
     }
     var foes = !!(again || (F && F.on)); UI.skip = !!(foes && F && F.skip); skipRow(foes); if (foes && mode === 'run') UI.quick = true;
-    try { await Promise.race([playEv(ev), new Promise(function (r) { setTimeout(r, 12000); })]); } catch (e) { console.error(e); }
+    try { await Promise.race([PLACE.step(ev, playEv), new Promise(function (r) { setTimeout(r, 12000); })]); } catch (e) { console.error(e); }
     if (window.renderDesk) renderDesk(); if (window.heroBar) heroBar(); if (window.renderFoePlan) renderFoePlan();
     if (UI.capMs) {
       await hold(foes && ev.e === 'move' ? 1500 : Math.max(0, UI.capMs - (performance.now() - t0)));   // a foe's piece rests where it stopped

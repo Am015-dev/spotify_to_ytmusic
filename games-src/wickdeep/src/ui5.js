@@ -165,7 +165,7 @@
       var say = p.length ? who(f) + 'Pick one more card.' : who(f) + 'Tap the glowing card.';
       return { el: cardBtn(c), say: say };
     }
-    if (UI.useK && G.hex[UI.useK] && G.hex[UI.useK].ob && window.WD_SPEAK) return { el: q('#usebtn'), say: WD_SPEAK.useText(UI.useK) };   // a thing on the board is picked: say what it will do
+    if (UI.useK && G.hex[UI.useK] && G.hex[UI.useK].ob ) return { el: q('#usebtn'), say: PLACE.useText(UI.useK) };   // a thing on the board is picked: say what it will do
     var m = aiMove(), fig = curFig(); if (!m) return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
     var pre = who(fig);
     switch (m.t) {

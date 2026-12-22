@@ -51,7 +51,7 @@ function showParty() {
 // ---------- campaign ----------
 function showCamp() {
   UI.tut = false;
-  var s = $('camp'); s.innerHTML = ''; s.scrollTop = 0;   // the map opens at the top, not where the last debrief was scrolled
+  var s = $('camp'); s.innerHTML = ''; s.scrollTop = 0; s.classList.remove('jmap', 'jfire');   // the map opens at the top, not where the last debrief was scrolled
   var head = el('div', 'camphead'); head.appendChild(el('h2', '', 'The Wickdeep')); head.appendChild(btn('Menu', '', showTitle)); s.appendChild(head);
   var party = el('div', 'party');
   CAMP.party.forEach(function (h, i) {
@@ -106,7 +106,7 @@ function showChoice(id) {
 function monTypes(sc) { var t = {}; Object.keys(sc.legend).forEach(function (k) { var L = sc.legend[k]; if (L.m) t[L.m] = 1; if (L.boss) t[L.boss] = 1; }); return Object.keys(t); }
 function briefStars(id) { var b = (CAMP.stars || {})[id] || 0; return '<h3>Stars you can earn' + (b ? ' · best ' + b + ' of 3' : '') + '</h3><ol class="wd-stars">' + C.STARS.map(function (x, k) { return '<li class="' + (k < b ? 'on' : '') + '"><b>' + esc(x.text) + '</b>: ' + esc(x.how) + '</li>'; }).join('') + '</ol>'; }
 function showBrief(id) {
-  var sc = D.SCEN[id], s = $('camp'); s.innerHTML = '';
+  var sc = D.SCEN[id], s = $('camp'); s.innerHTML = ''; s.classList.remove('jmap', 'jfire');
   var head = el('div', 'camphead'); head.appendChild(el('h2', '', esc(sc.id + '. ' + sc.n))); head.appendChild(btn('Map', '', showCamp)); s.appendChild(head);
   var p = el('div', 'panel'); p.innerHTML = WDS.intro(CAMP, sc).map(storyLine).join('') + '<h3 style="margin-top:10px">Goal</h3><p>' + esc(sc.goal.text) + '</p>' + briefStars(id);
   var ml = el('div', 'monlist');
@@ -158,7 +158,7 @@ function startScenario(id, o) {
 function enterBoard() {
   UI.undo = []; UI.aim = UI.restA = null; showOnly(null); CAM.fit = true;
   setTimeout(function () { resize(); fitCam(true); refresh(); }, 40);
-  save();
+  save(); PLACE.enter();
 }
 
 // ---------- results ----------
@@ -226,7 +226,7 @@ function stageEnd(sum, won, wasDone) {
 
 // ---------- hero sheet: new cards, perks, hand, shop ----------
 function showHero(i) {
-  var h = CAMP.party[i], H = D.HERO[h.cls], s = $('camp'); s.innerHTML = '';
+  var h = CAMP.party[i], H = D.HERO[h.cls], s = $('camp'); s.innerHTML = ''; s.classList.remove('jmap', 'jfire');
   var head = el('div', 'camphead'); head.appendChild(el('h2', '', esc(H.n) + ' · Lv ' + C.lvl(h))); head.appendChild(btn('Map', '', showCamp)); s.appendChild(head);
   var L = C.lvl(h), next = D.XP_LEVEL[L] || null;
   s.appendChild(el('div', 'panel', '<p>' + esc(H.blurb) + '</p><p>HP ' + H.hp[L - 1] + ' · ' + H.hand + ' cards · ' + h.gold + ' gold · XP ' + h.xp + (next ? ' / ' + next : '') + ' · checks ' + h.checks + '</p>'));

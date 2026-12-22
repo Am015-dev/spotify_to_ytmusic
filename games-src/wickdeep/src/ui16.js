@@ -60,7 +60,7 @@
 // fixall: layout classes for the briefing (two columns on PC) and the story choice (its own large card)
 (function () {
   var mark = function (c) { var s = $('camp'); if (s) { s.classList.remove('wbrief', 'wchoice'); if (c) s.classList.add(c); } };
-  var _b = showBrief; showBrief = function () { mark(''); var r = _b.apply(this, arguments); mark('wbrief'); var pp = $('camp').querySelector(':scope>.panel'); if (pp) pp.classList.add('bl'); return r; };
+  var _b = showBrief; showBrief = function (id) { if (PLACE.scene(function () { showBrief(id); })) return; mark(''); var r = _b.apply(this, arguments); mark('wbrief'); PLACE.brief(id); var pp = $('camp').querySelector(':scope>.panel'); if (pp) pp.classList.add('bl'); return r; };
   var _c = showChoice; showChoice = function () { mark(''); var r = _c.apply(this, arguments); mark('wchoice'); var pc = $('camp').querySelector(':scope>.panel'); if (pc) pc.classList.add('chc'); return r; };
   var _m = showCamp; showCamp = function () { mark(''); return _m.apply(this, arguments); };
 })();

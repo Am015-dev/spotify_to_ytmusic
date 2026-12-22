@@ -59,8 +59,8 @@
   // lines at doors, finds, bosses: ui21
   // ---------- outro + choice on the result screen ----------
   var _res = showResult; showResult = function () {
-    var id = G && G.sc, won = G && G.done && G.done.won, tut = UI.tut || UI.room;
-    _res();
+    var id = G && G.sc, won = G && G.done && G.done.won, tut = UI.tut || UI.room, was = CAMP && CAMP.done[id];
+    _res(); if (won && !tut) PLACE.won(id, was);
     if (!won || tut || !$('rs') || $('rs').hidden || q('#rs .sout')) return; var e = entry(id); if (!e) return;   // shown once: a second showResult call keeps the first outro
     var sub = q('#rs .sub'), wrap = document.createElement('div'); wrap.className = 'sout';
     wrap.innerHTML = [].concat(e.outro || S.defaults.outro).map(function (b) { return dlg(b, 'outro'); }).join('');

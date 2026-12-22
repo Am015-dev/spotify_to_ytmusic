@@ -1,4 +1,4 @@
-// ui19: THE LOOK OF EACH REGION (REGIONS.md). Floors, walls, things on the floor, all drawn here with canvas paths, no pictures.
+// look.js: THE LOOK OF EACH REGION (REGIONS.md). Floors, walls, things on the floor, all drawn here with canvas paths, no pictures.
 // Everything is painted once in hex units (1 = hex radius) on a small canvas and then stamped, so a redraw stays cheap. ui1.drawNow calls WDLOOK when a map has a region.
 (function () {
   var U = 72, OUT = '#1d120b', CACHE = {}, SQ = Math.sqrt(3), TAU = 6.2832;

@@ -1,13 +1,14 @@
-// ui21: THE PLACE SPEAKS. Things on the board can be used (tap one next to the hero: what it will do, then one button), every region says its rule,
+// place.js (window.PLACE): THE PLACE SPEAKS. Things on the board can be used (tap one next to the hero: what it will do, then one button), every region says its rule,
 // and the story is told in the rooms: a spoken line at the start, at doors, at a find, first blood, a hero in danger, a surprise, a boss at half strength;
-// notes to read; a camp scene between two adventures. Text: story.js and scen.js. Rules: regions.js. Wraps functions of ui2, ui3 and ui10.
+// notes to read; a camp scene between two adventures. Text: story.js and scen.js. Rules: regions.js.
+// Nothing is redefined here: the functions that own the board, the hand, the briefing and the result (ui2, ui3, ui10, ui16, ui17) call PLACE.
 (function () {
-  var R = window.WDR, S = window.WDS; if (!R || !S) return;
+  var R = window.WDR, S = window.WDS, X = window.PLACE = {};
   function reg() { var s = G && D.SCEN[G.sc]; return s && s.reg ? D.REGION[s.reg] : null; }
   function party() { return G.figs.filter(function (f) { return f.kind === 'hero'; }).map(function (f) { return f.cls; }); }
 
   // ---------- goals in words ----------
-  var _gl = goalLine; goalLine = function () {
+  X.goalLine = function () {   // '' = the usual words
     if (!G) return ''; var g = E.goal(G);
     if (g.t === 'light') return 'Candles lit ' + R.prog(G, g) + '/' + g.n;
     if (g.t === 'free') return 'Cages opened ' + R.prog(G, g) + '/' + g.n;
@@ -15,23 +16,23 @@
     if (g.t === 'objs') { var o = G.figs.filter(function (f) { return f.kind === 'obj'; })[0]; return (o ? o.name + 's ' : 'Smashed ') + (G.objKilled || 0) + '/' + g.n; }
     if (g.t === 'loot') return 'Found ' + (G.treasure || 0) + '/' + g.n;
     if (g !== D.SCEN[G.sc].goal && (g.t === 'survive' || g.t === 'protect')) return (g.t === 'survive' ? 'Hold ' : G.allyLost ? 'Ally lost ' : 'Guard ally ') + Math.min(G.round, g.n) + '/' + g.n;
-    return _gl();
+    return '';
   };
 
   // ---------- using a thing ----------
   function uses() { var A = G && G.ask; return A && !UI.busy && !UI.room && (A.h === 'first' || A.h === 'second' || A.h === 'end') ? R.uses(G, curFig()) : []; }
-  var _cg = computeGlow; computeGlow = function () {
-    _cg(); var u = uses(); if (UI.useK && u.indexOf(UI.useK) < 0) UI.useK = null; if (UI.pick) UI.useK = null; if (!u.length || UI.pick) return;
+  X.glow = function () {
+    var u = uses(); if (UI.useK && u.indexOf(UI.useK) < 0) UI.useK = null; if (UI.pick) UI.useK = null; if (!u.length || UI.pick) return;
     u.forEach(function (k) { UI.glow[k] = 'use'; });
     if (!UI.useK) return; var o = G.hex[UI.useK].ob, f = curFig();
     if (o.t === 'barrel') { var p = R.rollPath(G, f.pos, UI.useK); UI.preview = p.path; if (p.hit) { var t = E.fig(G, p.hit); if (t && t.pos) UI.glow[t.pos] = 'atk'; } }
     if (o.t === 'shelf') { var n = E.nb(UI.useK)[E.nb(f.pos).indexOf(UI.useK)]; if (G.hex[n]) UI.glow[n] = 'atk'; }
     if (o.t === 'bell') G.figs.forEach(function (m) { if (m.team === 'm' && m.pos && m.kind !== 'obj' && E.dist(m.pos, UI.useK) <= 2) UI.glow[m.pos] = 'atk'; });
   };
-  var _tap = onBoardTap; onBoardTap = function (k) {
-    if (G && uses().indexOf(k) >= 0) { UI.useK = UI.useK === k ? null : k; UI.insp = null; sfx('tick'); refresh(); return; }
+  X.tap = function (k) {   // true = answered here
+    if (G && uses().indexOf(k) >= 0) { UI.useK = UI.useK === k ? null : k; UI.insp = null; sfx('tick'); refresh(); return true; }
     if (UI.useK) { UI.useK = null; refresh(); }
-    _tap(k);
+    return false;
   };
   function useText(k) {
     var o = G.hex[k].ob, f = curFig();
@@ -39,14 +40,14 @@
     if (o.t === 'lever') return o.water ? 'Lets the water down one step.' : o.flip ? 'Turns the current around.' : 'Moves a gate.';
     return D.OB_TIP[o.t];
   }
-  var _rd = renderDock; renderDock = function () {
-    _rd(); if (!G || UI.busy || G.done || UI.insp) return; var u = uses();
+  X.dock = function () {
+    if (!G || UI.busy || G.done || UI.insp) return; var u = uses();
     if (UI.useK && u.indexOf(UI.useK) >= 0) { var o = G.hex[UI.useK].ob; setPrompt(D.OB_NAME[o.t] + ': ' + useText(UI.useK), [{ t: 'Leave it', id: 'useno', fn: function () { UI.useK = null; refresh(); } }, { t: D.OB_USE[o.t], cls: 'go', id: 'usebtn', fn: function () { var k = UI.useK; UI.useK = null; doMove({ t: 'use', k: k }); } }]); return; }
     if (u.length && !UI.pick) { var x = document.createElement('button'), ob = G.hex[u[0]].ob; x.type = 'button'; x.className = 'btn usech'; x.id = 'usechip'; x.textContent = D.OB_USE[ob.t].replace(/ it$/, '') + (/ it/.test(D.OB_USE[ob.t]) ? ' the ' + D.OB_NAME[ob.t].toLowerCase() : ''); x.title = 'Free, once per turn'; x.addEventListener('click', function () { UI.useK = u[0]; refresh(); }); $('pbtns').insertBefore(x, $('pbtns').firstChild); }
   };
   // a hex explains itself
-  var _sh = showHex; showHex = function (k) {
-    var h = G.hex[k], r = reg(); if (!r) return _sh(k); var o = h.ob, t = [], n = 'Floor';
+  X.hexInfo = function (k) {   // true = explained here
+    var h = G.hex[k], r = reg(); if (!r) return false; var o = h.ob, t = [], n = 'Floor';
     if (o && h.t !== 'pit') { n = D.OB_NAME[o.t]; t.push(o.t === 'candle' && o.lit > 0 ? (o.lit >= 99 ? 'This one does not go out.' : 'Burns for ' + o.lit + ' more round' + (o.lit > 1 ? 's' : '') + '.') : o.t === 'bell' && o.cool > 0 ? 'Still humming: ' + o.cool + ' round' + (o.cool > 1 ? 's' : '') + '.' : o.t === 'cage' ? (o.open ? 'Empty.' : 'Breaks open at the end of round ' + (o.at || 4) + '.') : o.t === 'gate' && o.open ? 'Open.' : o.t === 'altar' && o.used ? 'Used.' : D.OB_TIP[o.t]); if (D.OB_USE[o.t] && R.usable(G, k)) t.push('Stand next to it on your turn to use it.'); }
     else if (h.t === 'pit') { n = 'A long drop'; t.push('Push a foe in and it is gone. The strong ones, and you, lose 4 HP.'); }
     else if (h.t === 'o') { n = 'In the way'; t.push('You cannot stand here, but you can see past it.'); }
@@ -59,10 +60,8 @@
     if (h.tr) { n = 'Chest'; t.push('Step on it to open it.'); } if (h.coin) t.push(h.coin + (h.coin > 1 ? ' coins lie here.' : ' coin lies here.')); if (h.ex) { n = 'Exit'; t.push('The way out.'); }
     if (R.cracked(G, k)) { if (n === 'Floor') n = 'Cracked floor'; t.push('Cracked. It will not hold for long.'); }
     if (!t.length) t.push('Nothing special.');
-    showInsp(n, '<p>' + t.map(esc).join(' ') + '</p><p><b>' + esc(r.n) + ':</b> ' + esc(r.rule) + '</p>');
+    showInsp(n, '<p>' + t.map(esc).join(' ') + '</p><p><b>' + esc(r.n) + ':</b> ' + esc(r.rule) + '</p>'); return true;
   };
-  // the damage shown before a hit counts the place too
-  var _hs = hitSum; hitSum = function (f, t, a) { var h = _hs(f, t, a); h.base += R.bonus(G, f, t); return h; };
 
   // ---------- speaking ----------
   var box = document.createElement('div'); box.id = 'wdsay'; box.hidden = true; box.setAttribute('role', 'status'); $('board').appendChild(box);
@@ -108,11 +107,12 @@
     note: async function (e) { await note(e.n); },
     twist: async function (e) { var x = (D.SCEN[G.sc].ev || [])[e.i]; if (x && x.say) { sfx('door'); await speak(S.pick([x.say], party()) || S.beats(x.say).map(function (b) { return { s: 'tale', t: b.l[0] }; })[0]); } }
   };
-  var _pe = playEv; playEv = async function (e) {
-    var f = EV[e.e]; if (f) { if (box.dataset.o) box.hidden = true; await f(e); if (window.renderGoal) renderGoal(); return; }
-    var T = told(), L = (D.SCEN[G.sc] || {}).lines || {}; if (UI.room || UI.tut || UI.replay || G.sc >= 100 && G.sc < 200) return _pe(e);
+  // one step of the action: what the place does is shown here, everything else by the page's own player, then somebody may have something to say
+  X.step = async function (e, own) {
+    var f = EV[e.e]; if (f) { if (box.dataset.o) box.hidden = true; await f(e); renderGoal(); return; }
+    var T = told(), L = (D.SCEN[G.sc] || {}).lines || {}; if (UI.room || UI.tut || UI.replay || G.sc >= 100 && G.sc < 200) return own(e);
     if (e.e !== 'sel') { clearTimeout(open.t); if (!box.hidden && e.e === 'half') box.hidden = true; }
-    await _pe(e);
+    await own(e);
     switch (e.e) {
       case 'door': { var d = (L.door || [])[T.doors++]; if (d) await speak(S.pick(d, party())); break; }
       case 'spawn': if (e.f && e.f.kind === 'boss' && L.boss) { await speak(S.pick([L.boss], party())); } break;
@@ -122,7 +122,7 @@
       case 'exh': { var o = E.liveHeroes(G)[0]; if (o) await speak(S.voice('down', o.cls, G.sc)); break; }
     }
   };
-  var _eb = enterBoard; enterBoard = function () { _eb(); UI.useK = null; UI.told = null; ruleChip(); if (G && !UI.room && !UI.tut && G.sc < 100 || G && G.sc >= 200) { if (G.round <= 1 && G.phase !== 'turns') open(); else box.hidden = true; } else box.hidden = true; };
+  X.enter = function () { UI.useK = null; UI.told = null; ruleChip(); if (G && !UI.room && !UI.tut && G.sc < 100 || G && G.sc >= 200) { if (G.round <= 1 && G.phase !== 'turns') open(); else box.hidden = true; } else box.hidden = true; };
 
   // ---------- the region's rule, one tap away ----------
   function ruleChip() {
@@ -130,10 +130,9 @@
     var r = reg(); c.hidden = !r; if (!r) return; c.innerHTML = '<b>' + esc(r.n) + '</b><span>' + esc(r.rule) + '</span>'; c.classList.toggle('wide', innerWidth >= 700); c.setAttribute('aria-label', r.n + '. ' + r.rule);
     clearTimeout(ruleChip.t); ruleChip.t = setTimeout(function () { c.classList.remove('wide'); }, 14000);
   }
-  var _rg = renderGoal; renderGoal = function () { _rg(); var c = $('regchip'), g = $('goalchip'); if (c && !c.hidden && g) c.style.top = (g.offsetParent ? g.offsetTop + g.offsetHeight + 6 : 10) + 'px'; };   // always just under the goal
-  var _brief = showBrief; showBrief = function (id) {
-    if (scene(function () { showBrief(id); })) return;
-    _brief(id); var s = D.SCEN[id], p = document.querySelector('#camp .panel'); if (!s || !s.reg || !p) return; var r = D.REGION[s.reg];
+  X.chip = function () { var c = $('regchip'), g = $('goalchip'); if (c && !c.hidden && g) c.style.top = (g.offsetParent ? g.offsetTop + g.offsetHeight + 6 : 112) + 'px'; };   // always just under the goal
+  X.brief = function (id) {
+    var s = D.SCEN[id], p = document.querySelector('#camp .panel'); if (!s || !s.reg || !p) return; var r = D.REGION[s.reg];
     var d = el('div', 'rcard'); d.appendChild(WDLOOK.icon(s.reg, 128)); d.appendChild(el('div', '', '<b>' + esc(s.place || r.n) + '</b><p>' + esc(r.rule) + '</p><small>' + esc(s.kind || '') + ' · about ' + (s.mins || 30) + ' minutes</small>'));
     var h = p.querySelector('h3'); p.insertBefore(d, h || null);
     var hd = document.querySelector('#camp .camphead h2'); if (hd) hd.textContent = s.n;
@@ -162,10 +161,6 @@
       '<path d="M352 268l92-22M356 246l92 24" stroke="#1d120b" stroke-width="19" stroke-linecap="round"/><path d="M352 268l92-22M356 246l92 24" stroke="#8a5a34" stroke-width="12" stroke-linecap="round"/><g class="fflame"><path d="M400 170q36 40 22 72a24 24 0 0 1-46 0q-10-26 10-42 2 14 8 14 0-24 6-44z" fill="#f08a24" stroke="#7a2f0c" stroke-width="4"/><path d="M402 206q18 20 10 38a13 13 0 0 1-24-2q-2-16 14-36z" fill="#ffe08a"/></g>' +
       '<path d="M250 270h70v-20q-35-12-70 0zM480 270h76v-20q-38-12-76 0z" fill="#8f6238" stroke="#1d120b" stroke-width="4"/><ellipse cx="285" cy="250" rx="35" ry="9" fill="#cda36a" stroke="#1d120b" stroke-width="4"/><ellipse cx="518" cy="250" rx="38" ry="9" fill="#cda36a" stroke="#1d120b" stroke-width="4"/></svg>'; return d;
   }
-  var _camp = showCamp; showCamp = function () { if (scene(function () { showCamp(); })) return; _camp(); };
-  var _res = showResult; showResult = function () {
-    var id = G && G.sc, won = G && G.done && G.done.won, was = CAMP && CAMP.done[id], tut = UI.tut || UI.room; box.hidden = true; _res();
-    if (won && !tut && CAMP && !was && id < 100) { CAMP.scene = CAMP.scene && CAMP.scene.id === id ? CAMP.scene : { id: id, first: 1 }; C.save(CAMP); }
-  };
-  window.WD_SPEAK = { useText: useText, say: speak, note: note, scene: scene };
+  X.won = function (id, was) { box.hidden = true; if (G && G.done && G.done.won && CAMP && !was && id < 100) { CAMP.scene = CAMP.scene && CAMP.scene.id === id ? CAMP.scene : { id: id, first: 1 }; C.save(CAMP); } };
+  X.useText = useText; X.scene = scene;
 })();

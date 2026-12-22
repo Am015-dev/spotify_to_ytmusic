@@ -49,5 +49,6 @@ take 2 more from the first hit, and wake when hurt. Crumbling never takes a hex 
 ## Surprises: `ev: [{on:'round'|'door'|'kills'|'chest'|'obj'|'use'|'bosshp', n:2, say:'Wren: ...', do:[...]}]`, each fires once
 `do` items: `['spawn','rat','e','z']` on (or nearest free hex to) mark z, `['gate','g1']` toggles, `['water',1]`, `['snuff']` all candles but lit:99 go out, `['wake']`,
 `['goal',{t,n,text}]`, `['pit','z']` the marked hexes fall in, `['rubble','z']`, `['flip']`, `['ally','hobb','z']`, `['heal',3]`. `bosshp` n = percent.
+The page: `look.js` draws, `place.js` explains, speaks and lets you use things, `journey.js` is the map, `well.js` the Old Well.
 Hexes that a coming `pit` or `rubble` will hit show cracks from the first round (`WDR.cracked`): a surprise may cost, it never hits out of the blue.
 Events for the page: `use{id,k,o}` `roll{path}` `fall{id,k}` `water{n}` `carry{id,path}` `snuff{ks}` `light{k}` `crumble{ks}` `wake{id}` `note{id,n}` `gate{ks,open}` `burst{k}` `web{id}` `twist{i,say}`.

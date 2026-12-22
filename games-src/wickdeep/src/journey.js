@@ -1,4 +1,4 @@
-// ui20: THE CAMPAIGN MAP AS ONE DRAWN PLACE. Wickdeep harbour at night, the marsh and its locks, Lantern Hill, and the black shore where it gets light.
+// journey.js (window.JOURNEY): THE CAMPAIGN MAP AS ONE DRAWN PLACE. Wickdeep harbour at night, the marsh and its locks, Lantern Hill, and the black shore where it gets light.
 // One table of stops makes two pictures: wide (laptop, 2048 x 1000, everything in view) and tall (phone, four acts from the bottom up). Every stop has its own
 // landmark, roads come from the unlock edges, a tap opens a card: where, what kind of goal, how long, what opens it. Reads D.SCEN_LIST and WDS, edits nothing.
 (function () {
@@ -153,17 +153,15 @@
     r.appendChild(btn('Close', '', function () { c.remove(); })); if (st === 'open' || st === 'done') r.appendChild(btn(st === 'done' ? 'Play again' : 'Go', 'go', function () { showBrief(s.id); }, 'gobtn')); t.appendChild(r); c.appendChild(t); $('camp').appendChild(c);
     document.querySelectorAll('.jm .pin.sel').forEach(function (x) { x.classList.remove('sel'); }); var b = box.querySelector('.pin[data-id="' + s.id + '"]'); if (b) b.classList.add('sel');
   }
-  var _sc = showCamp; showCamp = function () {
-    _sc(); var s = $('camp'); if (!s || !CAMP) return; var old = s.querySelectorAll('.chap, .sact, .nodes'); if (!old.length) { s.classList.remove('jmap'); return; }
+  window.JOURNEY = { draw: function () {   // called by the last step of showCamp (ui17): takes the place of the plain list
+    var s = $('camp'); if (!s || !CAMP) return; var old = s.querySelectorAll('.chap, .sact, .nodes'); if (!old.length) { s.classList.remove('jmap'); return; }
     s.classList.add('jmap'); var m = build(), v = el('div', 'jview'); v.appendChild(m); s.insertBefore(v, old[0]); old.forEach(function (e) { e.remove(); });
     var hd = s.querySelector('.camphead'), pa = s.querySelector('.party'); if (hd && pa) { var tb = el('div', 'jtop'); s.insertBefore(tb, hd); tb.appendChild(hd); tb.appendChild(pa); }
     // everything else on this screen (town, quests, events) lives in one window behind the Town button; a waiting town event is its own card
     var rest = [].slice.call(s.children).filter(function (c) { return !/jtop|jview|jcard|tev/.test(c.className); });
     if (rest.length) { var tw = el('div', 'jtown'); tw.hidden = true; tw.setAttribute('role', 'dialog'); tw.setAttribute('aria-label', 'Town'); var inn = el('div', 'jtin'); rest.forEach(function (c) { inn.appendChild(c); }); inn.insertBefore(btn('Back to the map', 'go x', function () { tw.hidden = true; }, 'townclose'), inn.firstChild); tw.appendChild(inn); s.appendChild(tw); var tg = btn('Town', '', function () { tw.hidden = !tw.hidden; }, 'townbtn'); if (hd) hd.insertBefore(tg, hd.querySelector('button')); }
     fit(m, v); setTimeout(function () { fit(m, v); var c = m.querySelector('.pin.cur') || m.querySelector('.pin.open'); if (c && m.classList.contains('tall')) v.scrollTop = Math.max(0, c.offsetTop - v.clientHeight * .55); }, 30);
-  };
+  } };
   function fit(m, v) { var S = size(m.classList.contains('wide')); if (m.classList.contains('wide')) { var k = Math.min(v.clientWidth / S[0], v.clientHeight / S[1]); m.style.width = S[0] * k + 'px'; m.style.height = S[1] * k + 'px'; } else { var q = Math.min(1.5, v.clientWidth / S[0]); m.style.width = S[0] * q + 'px'; m.style.height = S[1] * q + 'px'; } }
   var was = wide(); addEventListener('resize', function () { var c = $('camp'), m = c && !c.hidden && c.querySelector('.jm'); if (!m) { was = wide(); return; } if (wide() !== was) { was = wide(); showCamp(); } else fit(m, c.querySelector('.jview')); });
-  ['showBrief', 'showHero'].forEach(function (f) { var o = window[f] || eval(f); var g = function () { $('camp').classList.remove('jmap'); return o.apply(this, arguments); }; if (f === 'showBrief') showBrief = g; else showHero = g; });
-  if (window.WDUI) WDUI.showCamp = function () { showCamp(); };
 })();

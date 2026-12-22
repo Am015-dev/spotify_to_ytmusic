@@ -1,4 +1,4 @@
-// ui22: the Old Well on the map (delve.js): three depths, the next one opens when the one above is won; after the third the well is new again.
+// well.js: the Old Well on the map (delve.js): three depths, the next one opens when the one above is won; after the third the well is new again.
 window.WDDELVE = { open: function () {
   var old = document.querySelector('.jcard'); if (old) old.remove(); var w = D.well(CAMP), c = el('div', 'jcard well'); C.save(CAMP); c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'The Old Well');
   var t = el('div', 'jt', '<h3>The Old Well</h3><p>Different rooms every time. Three depths, each harder than the last, and worth more.' + (CAMP.wells ? ' You have reached the bottom ' + CAMP.wells + (CAMP.wells > 1 ? ' times.' : ' time.') : '') + '</p>'), g = el('div', 'wdep');
