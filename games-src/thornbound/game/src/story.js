@@ -34,7 +34,7 @@ var TBSTORY={
     bidRes:'Take a glowing Kingdom Card, or keep yours.',
     edict:'Halve every rival bid with Royal Audit?',
     herald:'Tap a location for your Herald.',
-    place:'Hide one card in each region.',
+    place:'Hide one card per region, starting at top.',
     clashOrder:'Which region fights first? Tap in order.',
     location:'You won. Tap the location you claim.',
     applause:'Pick your turn slot.',
