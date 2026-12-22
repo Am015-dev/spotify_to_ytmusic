@@ -29,7 +29,9 @@ function noise(dur, o) {
 }
 var SFX = {
   tap: function () { tone(660, 0.05, { type: 'square', v: 0.08 }); },
-  gear: function () { tone(180, 0.09, { type: 'square', v: 0.1, to: 260 }); noise(0.05, { f: 1500, v: 0.08 }); },
+  gear: function () { noise(0.035, { f: 2600, q: 3, v: 0.3 }); tone(210, 0.05, { type: 'square', v: 0.12, to: 120 }); noise(0.045, { f: 1300, q: 3, v: 0.32, at: 0.09 }); tone(130, 0.08, { type: 'triangle', v: 0.25, to: 70, at: 0.09 }); },   /* out of one gate, into the next */
+  cheer: function () { noise(1.5, { f: 900, fto: 1500, q: 0.7, v: 0.16 }); noise(1.2, { f: 2100, q: 1.2, v: 0.08, at: 0.12 }); [620, 760, 540].forEach(function (f, i) { tone(f, 0.5, { v: 0.018, to: f * 1.3, at: 0.1 + i * 0.13, a: 0.1 }); }); },
+  gasp: function () { noise(0.55, { f: 700, fto: 1700, q: 1.6, v: 0.2 }); },
   card: function () { noise(0.06, { f: 3000, q: 2, v: 0.2 }); tone(880, 0.05, { type: 'triangle', v: 0.1 }); },
   go: function () { tone(70, 0.55, { type: 'sawtooth', v: 0.18, to: 210 }); noise(0.5, { ft: 'lowpass', f: 300, fto: 1800, v: 0.1 }); },
   burn: function () { noise(0.35, { f: 2500, fto: 500, q: 0.8, v: 0.25 }); tone(110, 0.3, { type: 'sawtooth', v: 0.15, to: 60 }); },

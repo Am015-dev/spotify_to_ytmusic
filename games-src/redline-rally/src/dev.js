@@ -3,7 +3,7 @@
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   window.GXDEV_GAME = function () {
-    if (typeof G === 'undefined' || !G) return { summary: { screen: 'no game (title or menu)' } };
+    if (typeof G === 'undefined' || !G || !$('#title').hidden) return { summary: { screen: 'no game (title or menu)' } };
     var full; try { full = JSON.parse(JSON.stringify(G)); } catch (e) { full = null; }
     return { summary: { phase: G.phase, round: G.round, track: G.track, laps: G.laps, seed: G.rs, over: !!G.over,
         cars: (G.cars || []).map(function (c, i) { return { seat: i, pos: c.pos, gear: c.gear, hand: c.hand }; }),
@@ -50,7 +50,7 @@
     args = args || {};
     if (name === 'list') return { actions: { legal: 'legal moves of the seat to act: plans [{i, move:{gear, boost, n, idx, cards}}] or, during a react / discard question, answers [{i, move:{answer}}]', move: '{index} or {move}: plan through the UI commit(), or answer the open question', newGame: '{players?: human seats (default 1; the rest are 4 rivals when 1), seed?, pace?: step time factor for bots, 1 = as played}: start a race (startGame)' } };
     if (name === 'newGame') { if (args.pace) window.AIDELAY = args.pace; var n = Math.max(1, Math.min(4, args.players || 1)); startGame(Object.assign({}, UI.set, { hum: n, opp: n === 1 ? (args.opp || UI.set.opp) : 0, seed: args.seed })); return { ok: true, humans: n }; }
-    if (typeof G === 'undefined' || !G) throw new Error('no game running');
+    if (typeof G === 'undefined' || !G || !$('#title').hidden) { if (name === 'legal') return []; throw new Error('no game running'); }   /* behind the title stands a grid for show, not a game */
     var s = RR.sideToAct(G), human = s != null && s >= 0 && G.cars[s] && G.cars[s].human;
     if (G.pend && G.phase === 'resolve') {
       if (!G.cars[G.pend.car].human) return name === 'legal' ? [] : (function () { throw new Error('a computer car is choosing'); })();
