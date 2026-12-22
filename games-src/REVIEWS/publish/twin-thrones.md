@@ -9,3 +9,4 @@ Rival: random play beats Normal 0 of 60 and Easy 28 of 200; the hint beats Norma
 Left: story map and talk boxes are the old shared ones on a dark page (3.9); 11 wonder costs not checked against a printed source; the fixed wonder sets of the first game are our choice.
 Test changed with the new rule: choice-test measured the old hand-picked last pyramid (85 %); the first game is now measured against a normal game and offers as much choice in every age.
 Checks: prepush-gate "twin-thrones ... TOTAL 0, GATE PASS"; build-all "PASS twin-thrones, 1/1"; first-ui, first, reason, choice, laptop, logic tests pass. face-test passes on the built page; overlap-test: two long card names are cut on a 375x667 phone in Age III, as before.
+Scenario run (build-all --quick) after the change: 6 of 9; red are only the three missing pictures, as before.

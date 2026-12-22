@@ -67,7 +67,7 @@
     var boss = G.pl[1], me = G.pl[0], n = t.param || 1;
     if (t.id === 'boss-food' && boss) FOODS.forEach(function (f, k) { if (k < n) boss.food[f]++; });
     if (t.id === 'boss-cards' && boss) for (var k = 0; k < n; k++) draw(G, 1);
-    if (t.id === 'boss-bird' && boss && boss.kind !== 'automa') { var id = G.deck.find(function (x) { return B[x].h.indexOf('F') >= 0 && B[x].pw === 'gainF'; }); if (id) { G.deck.splice(G.deck.indexOf(id), 1); boss.board[0].push({ id: id, eggs: 0, cache: 0, tuck: 0 }); } }
+    if (t.id === 'boss-bird' && boss && boss.kind !== 'automa') { var id = G.deck.find(function (x) { return B[x].h.indexOf('F') >= 0 && B[x].p <= 3 && ['gainF', 'gainS', 'cacheF'].indexOf(B[x].pw) >= 0; }); if (id) { G.deck.splice(G.deck.indexOf(id), 1); boss.board[0].push({ id: id, eggs: 0, cache: 0, tuck: 0 }); } }
     if (t.id === 'boss-lead' && boss) boss.lead = n;
     if (t.id === 'lean-start') FOODS.forEach(function (f, k) { if (k < n && me.food[f] > 0) me.food[f]--; });
     if (t.id === 'boss-eggs' && boss && boss.kind === 'automa') boss.auto.eggs += n;

@@ -45,5 +45,6 @@
     });
     return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="400" height="240">' + h + '</svg>').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27');
   }
+  window.CARDSCENES = S;   // ?look=paper cuts the same scenes from card (paper-cards.js); pictures of the owner stay
   Object.keys(S).forEach(function (id) { if (S[id] && CARD[id] && !CARDART[id]) { CARDART[id] = 'scene-' + id; CARDIMG['scene-' + id] = draw(S[id]); } });
 })();

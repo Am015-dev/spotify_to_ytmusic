@@ -1,9 +1,9 @@
-/* The paper look, behind ?look=paper: the scissors and the glue. A drawing is a list of pieces of card (pens below); PC.cut builds it once as a bitmap:
+/* The paper look (the look of the game since the owner's yes, 22 Dec; ?look=old shows the one before): the scissors and the glue. A drawing is a list of pieces of card (pens below); PC.cut builds it once as a bitmap:
    every piece has a hand-cut edge, grain, a light rim towards the lamp (upper left) and a shadow on what lies behind it. No drawn outlines.
    Marks on a piece: h height over the piece behind (0 = printed flat), f [x1,y1,x2,y2] a fold (the right side lies in the shade), t torn edge, k corrugated, a opacity.
    Used by paper-folk.js (people, houses), paper-map.js (the land), paper-battle.js (battlefield, comic page). ART-BIBLE.md has the rules. */
 (function(root){'use strict';
-const on=typeof location!=='undefined'&&/[?&]look=paper/.test(location.search);root.PC={on};if(!on)return;
+const on=typeof location!=='undefined'&&!/[?&]look=old/.test(location.search);root.PC={on};if(!on)return;
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),mix=(c,d,t)=>{const a=hex(c),b=hex(d);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 let sd=1;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 /* grain: noise, long fibres, a few flecks. Neutral grey, laid over the colour */
@@ -87,7 +87,7 @@ let help=null;const jobs={};let job=0;
 try{if(root.OffscreenCanvas&&root.createImageBitmap){help=new Worker(URL.createObjectURL(new Blob(['onmessage=async e=>{const d=e.data;try{const c=new OffscreenCanvas(d.b.width,d.b.height);c.getContext("2d").drawImage(d.b,0,0);postMessage({n:d.n,f:await c.convertToBlob({type:d.t,quality:.93})})}catch(x){postMessage({n:d.n})}}'])));help.onmessage=e=>jobs[e.data.n](e.data.f);help.onerror=()=>{help=null;Object.values(jobs).forEach(f=>f())}}}catch(e){help=null}
 const byPage=(c,t)=>new Promise(r=>c.toBlob(r,t,.93)),encode=(c,t)=>!help?byPage(c,t):createImageBitmap(c).then(b=>new Promise(r=>{const n=++job;jobs[n]=f=>{delete jobs[n];r(f||byPage(c,t))};help.postMessage({n,t,b},[b])}),()=>byPage(c,t));
 let fly=0;const show=k=>document.querySelectorAll('[data-pc="'+k+'"]').forEach(e=>e.tagName==='IMG'?e.src=pics[k]:e.setAttribute('href',pics[k]));
-async function pump(){if(busy)return;busy=1;await breath();while(queue.length){while(fly>3)await breath();const k=queue.shift(),q=art[k];if(!q){console.log('PC no art '+k);continue}try{const a=q.f(),v=plan(a,q.s,q.mirror);{const ms=await run(v.ops,v.c);stat.ms+=ms;(stat.by=stat.by||{})[k]=ms|0}stat.n++;fly++;encode(v.c,a.flat?'image/jpeg':'image/png').then(b=>{fly--;const u=URL.createObjectURL(b),i=new Image(),go=()=>{pics[k]=u;show(k)};i.src=u;(i.decode?i.decode():Promise.resolve()).then(go,go)})}catch(e){console.log('PC '+k+' '+e.stack)}}busy=0}
+async function pump(){if(busy)return;busy=1;await breath();while(queue.length){while(fly>3)await breath();const k=queue.shift(),q=art[k];if(!q){console.log('PC no art '+k);continue}try{const a=q.f(),v=plan(a,q.s,q.mirror);{const ms=await run(v.ops,v.c);stat.ms+=ms;(stat.by=stat.by||{})[k]=ms|0}stat.n++;fly++;encode(v.c,a.flat?'image/jpeg':'image/png').then(b=>{fly--;const u=URL.createObjectURL(b),i=new Image(),go=()=>{pics[k]=u;show(k);if(root.PC.whenCut)root.PC.whenCut(k,u)};i.src=u;(i.decode?i.decode():Promise.resolve()).then(go,go)})}catch(e){console.log('PC '+k+' '+e.stack)}}busy=0}
 const need=k=>{const u=url(k),i=u?0:queue.indexOf(k);if(i>0)queue.unshift(...queue.splice(i,1));return u};   /* asked for by the screen: before everything that is only cut ahead */
 const img=(k,x,y,w,h,a)=>`<image data-pc="${k}" ${need(k)?`href="${pics[k]}"`:''} x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"${a||''}/>`;
 /* the drawer of card */

@@ -110,13 +110,13 @@
   // First game (first.js): real taps through each stage, free choice, the whole table from the first second (playbook 2.3)
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var F = function () { return EDUI.first; }, fOk = function () { return ready() && window.EDJ && F(); };
-  function clean() { try { localStorage.removeItem('ed2-first2'); } catch (e) { } EDUI.anim = false; EDUI.quiet = true; EDUI.auto = true; EDUI.noAI = true; F().open(); EDUI.noAI = true; }
+  function clean() { try { localStorage.removeItem('ed2-first2'); } catch (e) { } EDUI.anim = false; EDUI.quiet = true; EDUI.auto = true; EDUI.noAI = true; F().open(); }
   var on = function (q) { return !!document.querySelector('#bd ' + q); };
   var ALL = ['.riverbed', '.rec', '.seat', '.favor', '.stone', '.slot.cs', '.wk,#bd .woke', '[data-plaque="0"]', '[data-plaque="1"]', '[data-plaque="2"]', '.src', '.starboard'];
   function whole() { var x = ALL.filter(function (q) { return !on(q); }); return G().np === 2 && !x.length && !ED.checkInvariants(G()).length || 'missing: ' + x.join(' ') + ' ' + ED.checkInvariants(G()).join(); }
   function playTo(stage) {   // any legal move for both of us, never the clever one, until the stage card of `stage` shows
     for (var n = 0; n < 200 && !(F().card && F().stage === stage); n++) {
-      if (F().card) { document.querySelector('[data-card]').click(); EDUI.noAI = true; continue; } if (G().over) return 'over in stage ' + F().stage;
+      if (F().card) { document.querySelector('[data-card]').click(); continue; } if (G().over) return 'over in stage ' + F().stage;
       if (G().cur) { var W = EDBOT.teamMove(G()) || EDBOT.best(G()); ED.play(G(), W); if (!EDUI.onSettled()) EDUI.render(); continue; }
       var M = EDUI.h.moves(), m = M[(n * 7) % M.length], gem = M.filter(function (x) { return x.t === 'gem'; })[0], wk = M.filter(function (x) { return x.wake; })[0]; if (!m) return 'no move in stage ' + F().stage;
       EDUI.act(!G().woke.some(function (w) { return w.gem; }) && gem || wk || (F().stage < 3 ? EDBOT.best(G()) : m));

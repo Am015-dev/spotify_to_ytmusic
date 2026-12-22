@@ -103,6 +103,7 @@ const THG={
   stone:()=>E(84,100,50,36,'rgba(10,6,26,.4)')+B([[34,92],[46,60],[84,48],[122,64],[130,94],[104,118],[56,116]],'#8a84a0')+L([[52,74],[82,62]],'#d9d2e6',6),
   heart:()=>G(80,84,0,heart('#f0453f',3.4))
 };
+HBART.pen.THG=THG;
 const thingOf=id=>draw('thg-'+id,160,160,{},()=>THG[id]());
 const wall=q=>q.replace('/>',K+up(5)+'/>');
 /* the thickness of a tile: corrugated card seen from the side */
