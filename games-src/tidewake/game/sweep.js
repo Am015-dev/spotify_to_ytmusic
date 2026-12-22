@@ -17,7 +17,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const probs=[];const note=(tag,msg)=>{if(probs.length<60)probs.push(tag+': '+msg);else if(probs.length===60)probs.push('... more')};
 const totals={games:0,taps:0,hint:0,phases:{},bubbles:{},bulbs:0,bulbNull:0,bulbFollowed:0,rulesOpened:0,tipsOffGames:0,rot:0};
 const wc=t=>String(t||'').replace(/[^a-zA-Z0-9'’+]+/g,' ').trim().split(' ').filter(Boolean).length;
-const GLOW='.opip,.oring,#ps .pt,#ps .pb:not(.zoom),#ppop .pb,#ppop .ph-t,#pc .btn,#pin .hc,#pin .btn,#dockbody .btn';
+const GLOW='.opip,.oring,#ps button.pt,#ps .pb:not(.zoom),#ppop .pb,#ppop .ph-t,#pc .btn,#pin .hc,#pin .btn,#dockbody .btn';
 
 async function playGame(browser,W,H,gi){
   const tag=W+'x'+H+' g'+gi;
@@ -64,7 +64,7 @@ async function playGame(browser,W,H,gi){
     return r};
   // ---------------- help kit checks
   const seenPh=new Set();let bulbN=0;
-  const NEUTRAL=[60,16];     // the title chip in the top bar: a tap there does nothing else
+  const NEUTRAL=[24,24];     // the turn number in the top bar: a tap there does nothing else
   const rulesCheck=async(ph)=>{totals.rulesOpened++;
     const R=await p.evaluate(()=>{const e=document.querySelector('.gxh-rules');if(!e)return null;const out=[];const n=+e.dataset.count;const card=e.querySelector('.gxh-card').getBoundingClientRect();
       for(let i=0;i<n;i++){out.push({t:e.querySelector('.gxh-rt').textContent,x:e.querySelector('.gxh-rx').textContent,pic:!!e.querySelector('.gxh-pic svg'),h:Math.round(card.height)});if(i<n-1)e.querySelector('.gxh-next').click()}
@@ -79,6 +79,9 @@ async function playGame(browser,W,H,gi){
     const hs=await p.evaluate(()=>({ph:hlpPhase(),step:!!HLP_STEPS[hlpPhase()],st:GXH.state()}));
     if(hs.st.rules){note(tag,'rules overlay stuck open');await p.evaluate(()=>GXH.hide());return false}
     // 1) the first-time bubble of this phase
+    // picking a start and laying the first tiles are explained in the tray (22 Dec: a bubble covered the board); the other phases keep their bubble
+    if(tipsOn&&(hs.ph==='start'||hs.ph==='lay')&&!seenPh.has(hs.ph)){seenPh.add(hs.ph);const c=await p.evaluate(()=>{const e=document.querySelector('#ps .tray .cap');return e?e.textContent.trim():''});
+      if(!/tap/i.test(c)||wc(c)>20)note(tag,'the tray does not explain phase '+hs.ph+' in 20 words or fewer: '+c);else totals.bubbles[hs.ph]=(totals.bubbles[hs.ph]||0)+1;return false}
     if(tipsOn&&hs.ph&&hs.step&&!seenPh.has(hs.ph)){seenPh.add(hs.ph);
       let b=null;const t1=Date.now();
       while(Date.now()-t1<4500*SLOW){b=await p.evaluate(ph=>{const e=document.querySelector('.gxh-bub.on[data-phase]');if(!e)return null;const te=HLP_STEPS[ph].target();const tq=te&&te.getBoundingClientRect?te.getBoundingClientRect():(te?{left:te.x-22,top:te.y-22,right:te.x+22,bottom:te.y+22}:null);

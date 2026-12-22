@@ -40,7 +40,7 @@
     try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
     var s = defaultSetup(); s.mode = 'me'; s.np = 2; s.variant = null; s.noMon = false; s.exp = Object.assign({ rift: 0, wave: 0, maelstrom: 0, cannon: 0 }, sp.exp || {});
     s.seats[0] = { h: true, lv: 'normal', col: 0 }; s.seats[1] = { h: false, lv: 'easy', col: 3 };
-    document.documentElement.classList.add('twl'); L.on = 1; L.n = 0; L.roll = sp.roll || null; L.mon = sp.mon || {}; L.wdie = sp.wdie || 5; L.co = sp.co || null; L.startN = 0;
+    document.documentElement.classList.add('twl'); phApply(); L.on = 1; L.n = 0; L.roll = sp.roll || null; L.mon = sp.mon || {}; L.wdie = sp.wdie || 5; L.co = sp.co || null; L.startN = 0;
     startGame(JSON.parse(JSON.stringify(s)), { first: sp.first == null ? 0 : sp.first, seed: 7, names: ['Vermilion', 'Cobalt'] });
     if (L.qt == null) L.qt = UI.qTime; UI.qTime = 0;   // no answer timer in a lesson: nothing is decided for the player
     build(sp); UI.guide = 'off'; UI.sel = null; UI.busy = false; UI.sunk = []; UI.mph = null; PH.mphHide = null; UI.overSeen = 0; UI.dice = null; UI.res = null; UI.tut = 0;
@@ -139,22 +139,22 @@
     };
     var oc = act; act = function (m, seat) { var ok = oc.apply(this, arguments); if (ok && seat === 0 && GXST.active()) L.n++; return ok; };
     var os = saveAll; saveAll = function () { if (!GXST.active()) return os.apply(this, arguments); };
-    addEventListener('gxst', function (e) { if (e.detail.type === 'close' || e.detail.type === 'picker') document.documentElement.classList.remove('twl'); if (e.detail.type === 'close' && L.qt != null) { UI.qTime = L.qt; L.qt = null; } });
+    addEventListener('gxst', function (e) { if (e.detail.type === 'close' || e.detail.type === 'picker') { document.documentElement.classList.remove('twl'); phApply(); } if (e.detail.type === 'close' && L.qt != null) { UI.qTime = L.qt; L.qt = null; } });
     window.TWL = { L: L, build: build, stack: stack };
   }
-  // wide screens: the lesson card sits in the panel right above what you act on (tiles, question or result card), as wide as it; phones keep the top dock
-  function pcSlot() {
-    var c = document.querySelector('.gxst-card'); if (!c || !PH.on || !PH.land || innerWidth < 1024) return null;
-    var pp = document.querySelector('#ppop:not([hidden])'), pc = document.getElementById('pc'), a = pp ? pp : pc && !pc.hidden ? pc.querySelector('.pc-in') : document.querySelector('#ps > *'), d = document.querySelector('.gx-dock'); if (!a || !d) return null;
-    var r = a.getBoundingClientRect(), k = d.getBoundingClientRect(); if (r.width < 40) return null;
-    c.classList.add('gxst-inslot'); c.style.width = r.width + 'px'; c.style.maxHeight = ''; var h = c.offsetHeight;
-    document.documentElement.style.setProperty('--lh', h + 16 + 'px'); r = a.getBoundingClientRect();
-    var ph = GXST.state().phase, top = ph === 'fail' || ph === 'win' ? k.top + 6 : Math.max(k.top + 6, r.top - h - 12);   // Retry / Next stays put while the board finishes the last move return { left: r.left, top: top, right: r.right, bottom: Math.min(innerHeight - 6, top + h) };
+  // the lesson card has its own place on every screen: between the board and the tray (ui7 .ps-slot), never over the board
+  function slot() {
+    var e = document.querySelector('.ps-slot'); if (GXST.state().phase === 'picker') return null;
+    if (!e) { var k = document.querySelector('.gx-dock').getBoundingClientRect(); return { left: k.left + 8, top: k.top + 8, right: k.right - 8, bottom: k.top + 132 }; }
+    var c = document.querySelector('.gxst-card'); if (c) { c.style.maxHeight = 'none'; var need = Math.max(124, c.scrollHeight + 2); if (Math.abs(need - e.offsetHeight) > 3) document.documentElement.style.setProperty('--slot', need + 'px'); }
+    var r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
   }
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }
     hook();
-    GXST.init({ game: 'tidewake', get dock() { return innerWidth < 700 ? 'top' : ''; }, scenarios: lessons, qParent: '#twdock', phoneSlot: pcSlot, recheck: true, keepClear: ['.gx-bar', '#board', '[data-a=card]', '[data-ph=pcard]', '[data-a=rot]', '[data-a=place]', '[data-a=q]', '[data-a=startmark]', '#cards', '.prompt', '.opts'], settled: function () { return !!G && UI.started && !UI.busy && (G.q && G.q.who === 0 || !G.ag.length && (G.over || sideToAct() === 0)); } });
+    GXST.init({ game: 'tidewake', scenarios: lessons, phoneSlot: slot, recheck: true, keepClear: ['.gx-bar', '#board', '[data-a=card]', '[data-ph=pcard]', '[data-a=rot]', '[data-a=place]', '[data-a=q]', '[data-a=startmark]', '#cards', '.prompt', '.opts'], settled: function () { if (!G || !UI.started) return false; if (!UI.busy) return !!(G.q && G.q.who === 0 || !G.ag.length && (G.over || sideToAct() === 0) || L.n > 0 && !G.ag.length);
+      var id = (GXST.active() || {}).id;   // your junk has sailed: answer at once, the rival's turn does not have to end first
+      return L.n > 0 && UI.curTurn === COB && ['mark', 'lay', 'chain'].indexOf(id) >= 0; } });
   };
   setTimeout(go, 300);
 })();

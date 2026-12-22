@@ -18,9 +18,12 @@ function outcomeHTML(K,seat,m,A){const S=K.ships[m.s],who=m.s===seat?'Your junk'
   if(A.coll)o.push(`<span class="warn-l">Two junks would end on one wake: both sink.</span>`);
   for(const x of A.others)o.push(x.coll?`<span class="warn-l">${nm(x.i)} also sails here and would crash.</span>`:x.st==='edge'||x.st==='mon'?`${nm(x.i)} also sails and would sink.`:`${nm(x.i)} also sails on.`);
   return o.join('<br>')}
+// the people who sail against you (painted by the owner); the Journey uses the same faces
+const FACES=[['Vey','vey'],['Brann','brann'],['Wick','wick'],['Harrow','harrow'],['Sabel','sabel'],['Osk','osk'],['Ysolde','ysolde']];
+window.faceOf=n=>{const f=FACES.find(x=>x[0]===n);return f?'media/camp-'+f[1]+'.webp':''};
 const cardBack=()=>window.TWBACK?`<img class="cardart" src="media/${window.TWBACK}.webp" alt="" draggable="false">`:`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#14606b" stroke="#e3b24b" stroke-width="3"/><path d="M20 62q10-12 20 0t20 0t20 0M20 44q10-12 20 0t20 0t20 0" fill="none" stroke="#e3b24b" stroke-width="3"/></svg>`;
-const gateArt=()=>`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#3b2a66" stroke="#e3b24b" stroke-width="3"/><circle cx="50" cy="50" r="24" fill="#6d3fd0" stroke="#35e0ff" stroke-width="5"/><circle cx="50" cy="50" r="12" fill="#c9b3ff"/></svg>`;
-const cannonArt=()=>`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#3a3f46" stroke="#e3b24b" stroke-width="3"/><rect x="22" y="40" width="50" height="20" rx="8" fill="#14171a" transform="rotate(-18 50 50)"/><circle cx="34" cy="68" r="10" fill="#7a5a14"/><circle cx="76" cy="38" r="5" fill="#ffb347"/></svg>`;
+const gateArt=()=>`<svg class="cardart" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="8" fill="#e8dcff" stroke="#10262d" stroke-width="3"/><g transform="translate(50 50) scale(94)"><circle r=".43" fill="#d9a441" stroke="#10262d" stroke-width=".035"/><circle r=".34" fill="#3a1f6b" stroke="#10262d" stroke-width=".03"/><path d="M0-.27A.27 .27 0 0 1 .27 0M0 .27A.27 .27 0 0 1-.27 0M0-.15A.15 .15 0 0 0-.15 0M0 .15A.15 .15 0 0 0 .15 0" fill="none" stroke="#d6bcff" stroke-width=".06" stroke-linecap="round"/><circle r=".05" fill="#fff"/></g></svg>`;
+const cannonArt=()=>`<svg class="cardart" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="8" fill="#ffe2bd" stroke="#10262d" stroke-width="3"/><g stroke="#10262d" stroke-width="4" stroke-linejoin="round"><path d="M20 66L30 40L66 26L76 46L42 64Z" fill="#4c545c"/><path d="M64 22L74 18L86 42L76 48Z" fill="#6a747d"/><path d="M14 80L24 60H52L62 80Z" fill="#a8683a"/><circle cx="28" cy="80" r="10" fill="#d9a441"/><circle cx="52" cy="80" r="10" fill="#d9a441"/></g><path d="M82 14l3-9M90 20l8-5M91 30l8 2" stroke="#f0622d" stroke-width="5" stroke-linecap="round"/></svg>`;
 function cardBtn(c,t,o){o=o||{};const sel=o.sel;const own=o.owner;
   if(!o.up)return `<button class="hc back" disabled data-owner="${own}" data-up="0" aria-label="Hidden tile">${cardBack()}</button>`;
   if(c===GATE_ID)return `<button class="hc sp${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Rift Gate"><span class="n">${t+1}</span>${gateArt()}<span class="lbl">Rift Gate</span></button>`;
@@ -68,7 +71,6 @@ function placeHTML(d,K){const mv=validMoves(d);const pl=mv.filter(m=>m.a==='plac
   const nT=hand.length;
   UI.pinH=`<div class="pinbox"><div class="hl"><b>${multi?esc(nm(d))+"'s":'Your'} ${nT} tile${nT===1?'':'s'}</b> <span class="tiny">${pl.length?'drag one onto your junk, or turn it and Place':'choose what to do'}</span></div><div class="hand" data-hand="${d}">${hand.map((c,t)=>cardBtn(c,t,{up:true,owner:d,sel:sel&&sel.t===t,rot:sel&&sel.r})).join('')}${rot}</div><div class="row">${btn}${pas?`<button class="btn" data-a="pass">Nothing to play: pass</button>`:''}</div></div>`;
   let h=`<div class="prompt"><h4>${multi?esc(nm(d))+': lay a current':'Your turn: lay a current'}</h4>${fr}`;
-  {const dh=typeof dangerHTML==='function'?dangerHTML():'';if(dh)h+=`<p style="margin:4px 0">${dh}</p>`}
   if(outcome)h+=`<p style="margin:6px 0 4px">${outcome}</p>`;if(thr)h+=`<p style="margin:2px 0">${thr}</p>`;
   if(err&&A&&A.bad)h+=`<p class="warn-l" style="margin:4px 0">Not allowed: another tile is safer. You may not sink yourself while a safe move exists. Tap the bulb for the safest move.</p>`;
   const cm={};for(const c of cns){const k=c.m+':'+c.s;if(!cm[k])cm[k]=c}const nc=hand.filter(isCannon).length;
@@ -84,12 +86,12 @@ function overHTML(){const o=G.over,w=o.win||[];const me=viewSeat();const hs=huma
   const watch=NET.on?me<0:!hs.length;const multi=!NET.on&&hs.length>1;
   const meWin=me>=0&&w.includes(me);let head,cls='';
   if(watch||multi){head=w.length?(w.length>1?'Game over: shared win':'Game over'):'Game over'}
-  else if(meWin){head=w.length>1?'Shared victory!':'You win!'}else{head='Defeat';cls='alert'}
+  else if(meWin){head=w.length>1?'Shared victory!':'You win!'}else{head='You sank';cls='alert'}
   const names=w.map(i=>dot(i)+' <b>'+esc(nm(i))+'</b>').join(', ');
   const why=(meWin&&!watch&&!multi)?String(o.why||'').split(nm(me)+' is the last').join('Yours is the last'):o.why;
   let h=`<div class="prompt ${cls}" data-over="1"><h4>${head}</h4><p>${esc(why)}</p>`;
   h+=`<p class="tiny" data-stats="1">${G.turn} turns, ${(n=>n+(n===1?' junk':' junks'))(G.ships.filter(s=>s.alive).length)} afloat, ${G.stats.levMove||0} leviathan moves.</p>`;   // high on the card: at 375 the button row covered it at the bottom
-  if(me>=0&&!watch&&!multi&&!G.ships[me].alive){const c=causeOf(G.ships[me].out);h+=`<p class="warn-l"><b>You were sunk:</b> ${esc(c.t)}</p>`}
+  if(me>=0&&!watch&&!multi&&!G.ships[me].alive){const c=causeOf(G.ships[me].out);h+=`<p class="warn-l"><b>Your junk sank:</b> ${esc(c.t)}</p>`}
   h+=`<p>${w.length?(solo||(meWin&&w.length===1&&!watch&&!multi)?'':(w.length>1?'Winners: ':'Winner: ')+names):'Nobody survived.'}</p>`;
   if(G.np>1||solo)h+=`<ul class="crews">${G.order.map(i=>{const s=G.ships[i];return `<li>${dot(i)} ${esc(nm(i))}${G.team?' (team '+'AB'[G.team[i]]+')':''}: ${s.alive?'afloat':'sunk ('+({edge:'sailed off the edge',collision:'head-on collision',wave:'capsized by the Rogue Wave',maelstrom:'swallowed by the Maelstrom',block:'blocked in by a leviathan',mon:'ran into a leviathan',crush:'crushed by a leviathan',rift:'lost in the rift'}[causeOf(s.out).k]||'sunk')+')'}</li>`}).join('')}</ul>`;
   if(!meWin&&!watch&&!multi&&UI.guided)h+=`<p class="tiny">Next time: keep your junk off the edges and corners, and tap the <b>bulb</b> when you are unsure.</p>`;
@@ -103,6 +105,7 @@ function goalHTML(){if(!G)return '';const L=G.mons.filter(m=>m.k==='L').length,t
   if(G.variant==='easysolo')return `<div class="goal"><b>Goal:</b> stay afloat for ${G.opts.goal} turns (turn ${G.turn} now), or play out the whole tile pile.</div>`;return `<div class="goal" data-goal role="button" tabindex="0"><b>Goal:</b> last junk afloat wins. <u>How?</u></div>`}
 function mainHTML(){const gh=goalHTML();const h=mainHTML0();return G.over&&!UI.busy||!h?h:gh+h}
 function mainHTML0(){
+  if(UI.charmAsk&&!UI.busy)return JR.charmHTML();if(UI.jr&&G.over&&!UI.busy)return JR.overHTML();
   if(G.over&&!UI.busy)return overHTML();const d=sideToAct(),vs=viewSeat();
   if(UI.busy)return oppHTML(d)+handStrip(vs,false);
   if(d<0)return '';const dh=G.seats[d].human;

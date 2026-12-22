@@ -46,10 +46,17 @@ const lifeOf=(g,c)=>c.dead?0:CHARS[c.k].die-c.w;
 // ---------- end of the day: what changed, what comes tomorrow, the one thing to do first ----------
 function daySumData(i){const b=UI.beats[i];const r=b.data.round;let k0=-1;for(let k=i-1;k>=0;k--){const x=UI.beats[k];if(x.round!==r)break;if(x.kind==='plan'||x.kind==='go'){k0=k;if(x.kind==='plan')break}}
   const A=k0>=0?beatState(k0):null;const B=beatState(i);return {r,A,B}}
+// every cause of a changed supply, scene by scene, so that start + causes = end: [['found',2],['eaten',-2],['spoiled',-3]]
+function resWhy(i,key){const r=UI.beats[i].data.round,o={};const add=(l,n)=>{if(n)o[l]=(o[l]||0)+n};let k0=i;while(k0>0&&UI.beats[k0-1].round===r&&UI.beats[k0].kind!=='plan')k0--;
+  for(let k=k0+1;k<=i;k++){const a=beatState(k-1),z=beatState(k),b=UI.beats[k];if(!a||!z)continue;let d=z.res[key]-a.res[key];if(!d)continue;
+    if(key==='wood'&&a.sc&&z.sc&&z.sc.pile>a.sc.pile){const p=z.sc.pile-a.sc.pile;add('on the pile',-p);d+=p}
+    if(b.kind==='night'||b.kind==='daysum'){const sp=key==='food'?beatLines(k).reduce((n,l)=>{const m=/(\d+) food spoils/.exec(l.t);return n+(m?+m[1]:0)},0):0;add('spoiled',-sp);d+=sp;add(d>0?'at night':key==='food'||key==='pfood'?'eaten':'at night',d)}
+    else add(b.kind==='weather'?'weather':d>0?'found':b.kind==='act'&&b.data.type==='build'?'for building':'used',d)}
+  return Object.entries(o).filter(([,n])=>n)}
+const whyText=w=>w.map(([l,n])=>`${n>0?'+':'−'}${Math.abs(n)} ${l}`).join(', ');
 function daySumHtml(i){const {r,A,B}=daySumData(i);const S=SCENARIOS[G.scen];const ch=[];
-  if(A&&B){const nm={food:'Food',pfood:'Dry food',wood:'Wood',fur:'Fur'};for(const k of ['food','pfood','wood','fur']){const a=A.res[k]+(A.fut&&A.fut[k]||0),z=B.res[k];if(a!==z)ch.push({t:`${nm[k]}: ${a} → ${z}`,c:z>a?'good':'bad'})}
+  if(A&&B){const nm={food:'Food',pfood:'Dry food',wood:'Wood',fur:'Fur'};for(const k of ['food','pfood','wood','fur']){const a=A.res[k]+(A.fut&&A.fut[k]||0),z=B.res[k];{const w=resWhy(i,k);if(a!==z||w.length)ch.push({t:`${nm[k]}: ${a} → ${z}${w.length?` (${whyText(w)})`:''}`,c:z>a?'good':z<a?'bad':''})}}
     const why=dayWhy(r);B.chars.forEach((c,j)=>{const o=A.chars[j];if(!o||c.npc&&G.scen!=='stranded')return;const la=lifeOf(A,o),lz=lifeOf(B,c);const w=why.hurt[c.nm]?` (${why.hurt[c.nm].join(', ')})`:'';if(c.dead&&!o.dead)ch.push({t:`${c.nm} died${w}`,c:'bad'});else if(la!==lz)ch.push({t:`${c.nm}: ${la} → ${lz} life${lz<la?w:''}`,c:lz>la?'good':'bad'})});
-    if(why.food.length){const f=ch.find(x=>/^Food:/.test(x.t));if(f)f.t+=` (${why.food.join(', ')})`}
     if(A.fri&&B.fri&&A.fri.w!==B.fri.w)ch.push({t:`Friday: ${FRIDAY.die-A.fri.w} → ${Math.max(0,FRIDAY.die-B.fri.w)} life`,c:B.fri.w>A.fri.w?'bad':'good'});
     if(A.morale!==B.morale)ch.push({t:`Morale: ${A.morale} → ${B.morale}`,c:B.morale>A.morale?'good':'bad'});
     const sa=withState(A,()=>hasShelter()),sz=withState(B,()=>hasShelter());if(sa!==sz)ch.push({t:sz?'Shelter built':'Shelter lost',c:sz?'good':'bad'});
@@ -65,14 +72,10 @@ function daySumHtml(i){const {r,A,B}=daySumData(i);const S=SCENARIOS[G.scen];con
       <h4>Coming tomorrow (day ${r+1})</h4><ul class="tmr">${tm.lines.map(l=>`<li class="${l.c||''}">${esc(l.t)}</li>`).join('')}</ul>
       <div class="top1"><div class="rk">Most important tomorrow</div><b>${esc(tm.top.t)}</b><span>${esc(tm.top.why)}</span></div></div>`}}
 // why life and food went down on day r, read from the log: {hurt:{name:['no shelter ×2',...]}, food:['eaten 2','spoiled 1',...]}
-function dayWhy(r){const hurt={},food=[];const cnt={};
+function dayWhy(r){const hurt={};const cnt={};
   for(const l of G.log.slice().reverse()){if(l.r!==r)continue;let m=/^(.+?) takes (\d+) wounds? \((.+)\)\./.exec(l.t);
     if(m){const k=m[1]+'|'+m[3];cnt[k]=(cnt[k]||0)+(+m[2]);continue}
-    m=/^ (.+?) dies \((.+)\)/.exec(l.t);if(m){const k=m[1]+'|'+m[2];cnt[k]=(cnt[k]||0)+1;continue}
-    if((m=/^Everyone eats \((\d+) food\)/.exec(l.t)))food.push(`eaten ${m[1]}`);
-    else if((m=/^(\d+) food spoils/.exec(l.t)))food.push(`${m[1]} spoiled overnight`);
-    else if((m=/(\d+) food and \d+ wood are ruined/.exec(l.t)))food.push(`${m[1]} ruined by rain`);
-    else if((m=/^Lean season: (\d+) food/.exec(l.t)))food.push(`${m[1]} lost to the lean season`)}
+    m=/^ (.+?) dies \((.+)\)/.exec(l.t);if(m){const k=m[1]+'|'+m[2];cnt[k]=(cnt[k]||0)+1;continue}}
   for(const k in cnt){const [nm,w]=k.split('|');(hurt[nm]=hurt[nm]||[]).push(`${w}${cnt[k]>1?' ×'+cnt[k]:''}`)}
   return {hurt,food}}
 // run inside withState(state at the end of day r)
