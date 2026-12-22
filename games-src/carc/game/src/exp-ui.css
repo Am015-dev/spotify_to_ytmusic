@@ -42,3 +42,5 @@
 @media (prefers-reduced-motion:reduce){.npc,.wstep svg{transition:none}}
 
 .xpcard h2{white-space:normal!important;font-size:26px!important;line-height:1.15}
+
+.supply .pc.xpp,.supply .pc.xpp svg{display:block;width:100%;height:100%;box-shadow:none}

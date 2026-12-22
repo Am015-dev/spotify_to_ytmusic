@@ -184,7 +184,7 @@ function preHand(h){
 // the camera frames the holes of the abbey and the newest tile
 function preCam(){
   if(!G||!myTurn('pre'))return;
-  const keys=new Set([G.cur.k]);
+  const keys=new Set([G.order[G.order.length-1]]);
   for(const m of validMoves(sideToAct()))if(m.act==='abbey')keys.add(key(m.x,m.y));
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 
