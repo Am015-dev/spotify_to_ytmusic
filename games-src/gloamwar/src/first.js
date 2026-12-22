@@ -8,16 +8,16 @@ FG.NOTES = [   // id, when it matters, the line (at most 12 words). The first th
   ['turn', function () { return G.turn === 1 && G.phase === 'act' && T2.sel < 0; }, 'These dice are your orders. You spend one, then he spends one.'],
   ['sum', function () { return G.turn > 1 && G.phase === 'company' && G.first.sum; }, function () { return G.first.sum; }],
   ['seen', function () { return !G.F.hid && G.F.road < 0 && G.phase === 'act' && T2.sel < 0; }, 'He saw the relic. It must hide before it walks again.'],
-  ['walk', function () { return FG.lift() === 'C'; }, 'Each step may be found. Every step this round adds to his search.'],
+  ['walk', function () { return FG.lift() === 'C'; }, 'Each step may be found, and makes the next one riskier.'],
   ['army', function () { return FG.lift() === 'A' && !T2.from; }, 'Only nations at war may attack or enter other lands.'],
   ['raise', function () { return FG.lift() === 'M'; }, 'New troops need a nation at war. Wake the others first.'],
   ['card', function () { return FG.lift() === 'E'; }, 'Draw a card, or play one. Most also help in a battle.'],
-  ['any', function () { return FG.lift() === 'W'; }, 'This die may be anything. It can also bring a champion.'],
+  ['any', function () { return FG.lift() === 'W'; }, 'This die may be anything. It can also bring a great hero.'],
   ['taint', function () { return G.F.taint >= 4 && G.phase === 'company'; }, 'At 12 corruption you lose. Resting in your own city heals one.'],
-  ['siege', function () { return Object.keys(G.IN).some(function (r) { return armySide(G.IN[r]) === 'D'; }) && G.phase === 'act'; }, 'A besieged army is safe behind walls. Send help, or strike out.'],
+  ['siege', function () { return Object.keys(G.IN).some(function (r) { return armySide(G.IN[r]) === 'D'; }) && G.phase === 'act'; }, 'A besieged army cannot leave. Send help, or strike out.'],
   ['champ', function () { return MINIONS.some(function (c) { return isOnMap(G, c); }) && G.phase === 'act' && T2.sel < 0; }, 'Each champion he brings gives him one more die.'],
   ['points', function () { return vpOf(G, 'G') >= 4 && G.phase === 'act' && T2.sel < 0; }, function () { return 'He holds ' + vpOf(G, 'G') + ' points of your cities. At 10 he wins.'; }],
-  ['road', function () { return G.F.road >= 0; }, 'Five last steps. A tile is drawn for each, there is no hiding.']
+  ['road', function () { return G.F.road >= 0; }, 'Five last steps. A tile is drawn for each one.']
 ];
 FG.note = function () {
   if (!FG.on() || T2.me() !== 'D' || !T2.myTurn() || G.pend || SIMPLE.pending || DIR.busy() || PH.pick) return '';

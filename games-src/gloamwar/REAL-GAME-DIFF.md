@@ -85,7 +85,7 @@ rings, riders = the flying leaders. "same" = proven by a check with the page num
 | Damage: guide's ability, then a hero falls (guide or by lot), the rest is corruption (41-42) | same | same (R) |
 | Empty cup: standard tiles back; Eyes and special tiles at the gate (40, 43) | same | same (R) |
 | Last road: a tile for every step, a stop mark holds it, one corruption for a turn without step or hiding, nobody leaves (43) | same | same (B, R) |
-| 16 standard tiles | 4 Eyes; 3 three times; 2 twice; 2 found; 1 twice; 1 found twice; 0 found twice | the mix of numbers is not printed in the book: two fan lists agree, 9 "found" marks from the example game and the FAQ |
+| 16 standard tiles | 4 Eyes; 3 three times; 2 twice; 2 found; 1 twice; 1 found twice; 0 found twice | the mix of numbers is not printed in the book and could not be confirmed; Eyes and "found" marks agree with the example game and the FAQ |
 
 ## Winning (44)
 | Rule | Ours | Same |

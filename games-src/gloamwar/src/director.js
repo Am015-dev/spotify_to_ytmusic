@@ -316,7 +316,7 @@ DIR.skip = function () {   // a tap: a rested move goes on; a moving one only co
 };
 DIR.catcher = function () {
   if (DIR._c) return; DIR._c = 1; var st = null;
-  var inUI = function (e) { return e.target && e.target.closest && e.target.closest('#phFoot button, #t2top, #t2zoom, #sheetlayer, #setd, .gx-scrim, #gx-scrim, [role=dialog], .gxc-screen'); };
+  var inUI = function (e) { return e.target && e.target.closest && e.target.closest((DIR.cur || DIR.q.length ? '' : '#phSheet button, ') + '#phFoot button, #t2top, #t2zoom, #sheetlayer, #setd, .gx-scrim, #gx-scrim, [role=dialog], .gxc-screen'); };   // while only the camera travels, my buttons work at the first tap
   document.addEventListener('pointerdown', function (e) { if (!DIR.busy() || inUI(e)) { st = null; return; } st = { x: e.clientX, y: e.clientY, n: 0 }; if (!e.target.closest('#board')) { e.stopPropagation(); } }, true);
   document.addEventListener('pointermove', function (e) { if (!st) return; if (Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) > 10 && !st.drag) { st.drag = true; DIR.userCam = true; DIR.userPanned = true; var m = document.getElementById('map'); if (m && DIR.moving) { clearTimeout(DIR.gt); m.style.transition = ''; DIR.moving = false; } DIR.L({ ev: 'usercam' }); } }, true);
   var up = function (e) { if (!st) return; var s = st; st = null; if (s.drag) return; e.stopPropagation(); e.preventDefault(); DIR.swallow = Date.now(); DIR.skip(); };

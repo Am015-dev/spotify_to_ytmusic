@@ -2,7 +2,7 @@
 // Event half: AI games on fixed seeds; at action decisions each untested card is put in the actor's hand (swapped with a deck card, so 96 stay),
 // played if its precondition holds, its choices resolved (first real option), and its effect asserted against the state before.
 // Combat half: cardOps with that card alone must change exactly the field its op names.
-const W = require('./load.js')();
+const W = require('./load.js').fast();
 const res = {}, why = {};
 const clone = o => JSON.parse(JSON.stringify(o));
 const enemyHits = (G, side) => { let h = 0; ['A', 'IN'].forEach(k => { for (const r in G[k]) for (const n in G[k][r]) if (W.NATIONS[n].side !== side) h += G[k][r][n][0] + 2 * G[k][r][n][1]; }); return h; };
@@ -60,6 +60,8 @@ for (let g = 0; g < 400 && Object.keys(res).length < 96; g++) {
         if (res[c.id] === 'PASS' || c.deck[0] !== s) continue;
         const T = clone(G), dk = T.deck[c.deck], at = dk.indexOf(c.id), hi = T.hand[s].indexOf(c.id);
         if (hi < 0) { if (at < 0) continue; dk.splice(at, 1); if (T.hand[s].length) dk.push(T.hand[s].pop()); else continue; T.hand[s].push(c.id); }
+        const hero = (/^(darian|sylwen|brokk)/.exec(c.pre) || [])[0];   // the computer seldom sends these three out: put the hero beside a Court army, at home for the smith
+        if (hero && T.C[hero] === 'F') { T.C[hero] = hero === 'sylwen' ? (W.REGIONS.find(r => !T.A[r.id] && r.adj.some(x => W.armyAt(T, x, 'G'))) || {}).id : { darian: 'citadel', brokk: 'hammerdeep' }[hero]; if (T.F.guide === hero) W.fixGuide(T); }
         T.dice[s][i] = 'E';
         if (!W.validMoves(T).some(m => m.t === 'die' && m.a === 'card' && m.c === c.id && m.i === i)) continue;
         const B = clone(T); B.hand[s] = B.hand[s].filter(x => x !== c.id);
