@@ -1,0 +1,48 @@
+{
+ "box": "x2",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x2-token-glass",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A round polished violet glass bead with bright highlights, seen from above. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x2-patron-collector",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A patron bust in a round gold-ringed medallion: a person in a red fez with a gold bead holding a small jewel, violet rim. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x2-patron-miser",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A patron bust in a round gold-ringed medallion: a hooded person in grey clutching a single gold coin, violet rim. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x2-patron-painter",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A patron bust in a round gold-ringed medallion: a person in a blue beret with a paint brush, violet rim. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x2-patron-regent",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A patron bust in a round gold-ringed medallion: a ruler in a tall gold crown with a violet gem, violet rim. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x2-patron-glazier",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A patron bust in a round gold-ringed medallion: a craftsperson in a leather cap and violet tinted goggles, violet rim. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x2-patron-merchant",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A patron bust in a round gold-ringed medallion: a trader in a cream turban with a red jewel, violet rim. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x2-patron-conjurer",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A patron bust in a round gold-ringed medallion: a magician in a tall violet pointed hat with a gold star, violet rim. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x2-patron-explorer",
+   "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos. A patron bust in a round gold-ringed medallion: a traveller in a wide brimmed brown hat with a gold band, violet rim. Full-bleed scene, one strong subject in the middle, readable small."
+  ]
+ ],
+ "skipped": [
+  "gem costs and card powers: drawn by code icons"
+ ]
+}

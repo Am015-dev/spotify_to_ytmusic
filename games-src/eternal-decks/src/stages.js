@@ -70,7 +70,7 @@
   };
   X.mine = function (G, L, pos) {   // Solo: the stones are free draws
     if (!G.solo) return ''; var q = L.stones, n = me().draws;
-    return '<button class="sdraw" data-sx="draw" style="' + pos(q.x - 4, q.y + 8, 48, 76) + '"><b>' + n + '</b><span>Draw</span></button>';
+    return '<button class="sdraw" data-sx="draw" style="' + pos(q.x - 4, q.y + (L.port ? 8 : -8), 48, 76) + '"><b>' + n + '</b><span>Draw</span></button>';
   };
 
   // ------------------------------------------------------------ choices and the two-card turn

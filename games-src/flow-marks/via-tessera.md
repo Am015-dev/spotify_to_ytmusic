@@ -16,7 +16,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x2: Salt and forum
 
-11 rows need pictures. Prompts ready: 0. Pictures in: 0.
+11 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x2-good-salt`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|

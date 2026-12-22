@@ -208,7 +208,7 @@
    {"what": "Volcano trail", "published": 1, "ours": 1, "state": "in", "source": "BOOK"},
    {"what": "The Gamer, a castaway", "published": 1, "ours": 1, "state": "in", "source": "PHOTO"},
    {"what": "The Sailor, a castaway", "published": 1, "ours": 1, "state": "in", "source": "PHOTO"},
-   {"what": "Scenarios", "published": 5, "ours": 3, "state": "part", "source": "PHOTO", "note": "in: the cage thieves, two times, the clock and the crocodile; open: treasure chart, lost doctor"},
+   {"what": "Scenarios", "published": 5, "ours": 5, "state": "in", "source": "PHOTO"},
    {"what": "Blank cards to write on", "published": 9, "ours": 0, "state": "ours", "source": "BOOK", "note": "no rules; a computer game has nothing to write on"},
    {"what": "Coloured food pieces", "published": 16, "ours": 0, "state": "ours", "source": "BOOK", "note": "only another look: both kinds count as food"}],
   "rules":[
@@ -244,8 +244,8 @@
    {"rule": "Scenario: The Cage Thieves", "change": "3 hurt animals, cages, river closed, gathering takes 1 more pawn, own totems, finds, tools and weather", "kind": "adds", "state": "in", "test": "logic-test.js X3-180 to 193", "source": "PHOTO"},
    {"rule": "Scenario: Yesterday and Today", "change": "Odd days in the past, even days in the present: other plants, finds and book card; poison; the cure", "kind": "adds", "state": "in", "test": "logic-test.js X3-194 to 202", "source": "PHOTO"},
    {"rule": "Scenario: The Clock and the Crocodile", "change": "6 days, no skills, a gather job gives 2, luring, spears, the spell, one random totem each", "kind": "adds", "state": "in", "test": "logic-test.js X3-203 to 214", "source": "PHOTO"},
-   {"rule": "Scenario: the treasure chart", "change": "Own goal, weather, jobs, totems, letters and finds", "kind": "adds", "state": "missing", "test": "", "source": "PHOTO"},
-   {"rule": "Scenario: the lost doctor", "change": "Own goal, weather, jobs, a leaflet with a branching story", "kind": "adds", "state": "missing", "test": "", "source": "PHOTO"}]},
+   {"rule": "Scenario: The Old Captain’s Chart", "change": "Digging, 32 cards of finds, 8 letters over several games, animals attack instead of being hunted, gold to leave", "kind": "adds", "state": "in", "test": "logic-test.js X3-220 to 232", "source": "PHOTO"},
+   {"rule": "Scenario: The Missing Surgeon", "change": "Five old camps, a story of 30 pages and 16 endings, rain hurts people, ideas must be thought up", "kind": "adds", "state": "in", "test": "logic-test.js X3-240 to 278", "source": "PHOTO"}]},
  {"id": "x4", "name": "The Thick Logbook", "year": 2024, "switch": "off by default",
   "items":[
    {"what": "Stories of the book", "published": 0, "ours": 0, "state": "not public", "source": "LIST", "note": "a book of scenarios sold on its own; no public rule text or card list found, only shop texts; not taken from scans"}],

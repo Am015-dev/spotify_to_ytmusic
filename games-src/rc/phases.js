@@ -18,7 +18,7 @@ FN.startRound=fr=>{G.phase='start';if(G.x){G.dayOff={};if(G.restBan&&G.restBan.n
   G.outBox=null;
   if(G.ev.wait){const k=G.ev.wait;G.ev.wait=null;lg(`The waiting ${cname(k)} attacks before dawn!`,'bad');push({f:'fn',k:'fight',beast:Object.assign({},BEAST[k]),who:G.first,ctx:{}})}
   SC().roundStart&&SC().roundStart()};
-FN.event=fr=>{G.phase='event';if(G.round===1)return;drawEvent()};
+FN.event=fr=>{G.phase='event';if(G.round===1)return;if(SCENARIOS[G.scen].lairs&&G.hunt.some(k=>BEAST[k])){push({f:'fn',k:'lair'},{f:'fn',k:'drawEvent'});return}drawEvent()};
 function drawEvent(){if(!G.ev.deck.length){lg('The event deck is empty.');return}const k=G.ev.deck.shift();const c=CARD[k];beat('event',{card:k,late:!!(c.deck||c.type)});
   if(c.deck||c.type){ // an adventure or mystery card shuffled in earlier: resolve its event half, then draw again
     lg(`Event: ${c.ev.n} (from ${c.n}).`,'bad');fx('event',k);G.ev.disc.push(k);push({f:'fn',k:'drawEvent'});ops(c.ev.ops,{actor:G.first,card:k,half:'ev'});return}
@@ -80,8 +80,8 @@ function actNeed(a){switch(a.type){
   case 'camp':{const n=1+(G.tok.camp.time&&firstOf(a)?1:0)+campSlow();return {need:n,roll:false,max:n}}
   case 'rest':{const n=1+campSlow();return {need:n,roll:false,max:n}}
   case 'tmap':return {need:2,roll:false,max:2};
-  case 'special':{const s=SPEC(a.tgt);if(!s.dice)return {need:s.need||2,roll:false,max:s.max?s.max():s.need||2};let n=1+(s.need?s.need-1:0)+(s.more?s.more(a):0);if(G.tok[s.dice].time&&firstOf(a))n++;if(s.dice==='explore'&&SCENARIOS[G.scen].slowExplore||s.dice==='gather'&&SCENARIOS[G.scen].slowGather)n++;const p=s.pos?s.pos():null;if(p!=null){n+=way(p);if(G.map[p].tok.time)n++;if(G.map[p].fog)n++;if(G.map[p].ash)n++;if(SC().slowAt&&SC().slowAt(p))n++}return {need:n,roll:true,max:n+1}}
-  default:{let n=1;if(G.tok[a.type].time&&firstOf(a))n++;if(a.type==='explore'&&SCENARIOS[G.scen].slowExplore||a.type==='gather'&&SCENARIOS[G.scen].slowGather)n++;if(a.type==='gather'||a.type==='explore'){const p=a.type==='gather'?a.tgt.pos:a.tgt;n+=way(p)-riverSave(a);if(G.map[p].tok.time)n++;if(G.map[p].fog)n++;if(G.map[p].ash)n++;if(SC().slowAt&&SC().slowAt(p))n++}
+  case 'special':{const s=SPEC(a.tgt);if(!s.dice)return {need:s.need||2,roll:false,max:s.max?s.max():s.need||2};let n=1+(s.need?s.need-1:0)+(s.more?s.more(a):0);if(G.tok[s.dice].time&&firstOf(a))n+=+G.tok[s.dice].time;if(s.dice==='explore'&&SCENARIOS[G.scen].slowExplore||s.dice==='gather'&&SCENARIOS[G.scen].slowGather)n++;const p=s.pos?s.pos():null;if(p!=null){n+=way(p);if(G.map[p].tok.time)n++;if(G.map[p].fog)n++;if(G.map[p].ash)n++;if(SC().slowAt&&SC().slowAt(p))n++}return {need:n,roll:true,max:n+1}}
+  default:{let n=1;if(G.tok[a.type].time&&firstOf(a))n+=+G.tok[a.type].time;if(a.type==='explore'&&SCENARIOS[G.scen].slowExplore||a.type==='gather'&&SCENARIOS[G.scen].slowGather)n++;if(a.type==='gather'||a.type==='explore'){const p=a.type==='gather'?a.tgt.pos:a.tgt;n+=way(p)-riverSave(a);if(G.map[p].tok.time)n++;if(G.map[p].fog)n++;if(G.map[p].ash)n++;if(SC().slowAt&&SC().slowAt(p))n++}
     if(a.type==='build'){if(a.tgt&&a.tgt.cross!=null){const p=a.tgt.cross;n+=way(p)+(G.map[p].fog?1:0)+(G.map[p].tok.time?1:0)}else n+=campSlow()}
     if(a.type==='build'&&a.forceRoll)return {need:n,roll:true,max:n};return {need:n,roll:true,max:n+1}}}}
 // what an action costs in resources (reserved while planning)
@@ -104,16 +104,16 @@ function afford(a){const k=actCost(a),m=committed(a.id);return (G.res.wood-m.woo
 // why an action target can't be planned now (null = fine)
 function targetWhy(type,tgt,alt,forC){
   switch(type){
-  case 'threat':{const k=G.ev.threat[tgt];if(!k)return 'no card there';if(G.plan.acts.some(a=>a.type==='threat'&&a.tgt===tgt))return 'already planned';const r=CARD[k].th.req||{};const o=r.alt?r.alt[alt||0]:r;
+  case 'threat':{const k=G.ev.threat[tgt];if(!k)return 'no card there';const no=SC().threatWhy&&SC().threatWhy();if(no)return no;if(G.plan.acts.some(a=>a.type==='threat'&&a.tgt===tgt))return 'already planned';const r=CARD[k].th.req||{};const o=r.alt?r.alt[alt||0]:r;
     for(const it of o.items||[])if(!has(it)||G.itemsAway)return `needs ${INVENTIONS[it].n}`;if(o.weapon&&G.weapon<o.weapon)return `needs weapon ${o.weapon}`;return null}
-  case 'hunt':return G.hunt.length?(G.plan.acts.filter(a=>a.type==='hunt'&&a.pw.length>=2).length>=G.hunt.length?'no more beasts to hunt':null):'no beasts in the hunting grounds yet';
+  case 'hunt':return SCENARIOS[G.scen].lairs?'the animals come to us here':G.hunt.length?(G.plan.acts.filter(a=>a.type==='hunt'&&a.pw.length>=2).length>=G.hunt.length?'no more beasts to hunt':null):'no beasts in the hunting grounds yet';
   case 'build':{const t=tgt.k;if(t==='shelter')return hasShelter()?(G.camp.shelter?'already built':'this tile already gives shelter'):null;
     if(t==='roof'||t==='pal')return hasShelter()?null:'needs a shelter first';
     if(t==='weapon')return null;if(t==='cross'){if(tgt.cross==null)return 'pick a tile';if(!tileAt(tgt.cross))return 'not an explored tile';if(dist(G.camp.pos,tgt.cross)>=99)return 'no path to it';if(G.sc.crosses&&G.sc.crosses.includes(tgt.cross))return 'this tile already has a cross';if(G.plan.acts.some(a=>a.type==='build'&&a.tgt.k==='cross'&&a.tgt.cross===tgt.cross))return 'already planned';}
-    if(!G.inv.board.includes(t)&&!Object.keys(SCENARIOS[G.scen].invs||{}).includes(t)&&!(INVENTIONS[t]&&INVENTIONS[t].kind==='personal'))return 'not available';
+    if(!G.inv.board.includes(t)&&!Object.keys(SCENARIOS[G.scen].invs||{}).includes(t)&&!isOwn(t))return invWhy(t)||'not available';
     if(G.plan.acts.some(a=>a.type==='build'&&a.tgt.k===t)&&!invReq(t).multi)return 'already planned';
     return invWhy(t,forC)}
-  case 'gather':{const t=tileAt(tgt.pos);if(!t)return 'not an explored tile';if(tgt.pos===G.camp.pos)return 'the camp tile produces by itself';if(SC().noGather&&SC().noGather(tgt.pos))return 'the crocodile is here';const s=srcs(tgt.pos).find(x=>x.i===tgt.i);if(!s)return 'no such source';if(s.ex)return 'this source is used up';
+  case 'gather':{const t=tileAt(tgt.pos);if(!t)return 'not an explored tile';const lost=G.map[tgt.pos].exh[tgt.i]==='lost';if(tgt.pos===G.camp.pos&&!lost)return 'the camp tile produces by itself';if(SC().noGather&&SC().noGather(tgt.pos))return 'the crocodile is here';const s=srcs(tgt.pos).find(x=>x.i===tgt.i);if(!s)return 'no such source';if(jobPlanned0('tr'+tgt.pos)&&s.s==='wood')return 'we fell a big tree here';if(s.ex&&!lost)return 'this source is used up';
     if(dist(G.camp.pos,tgt.pos)>=99)return 'no path to it';if(G.scUsed&&G.scUsed.p===tgt.pos&&G.scUsed.i===tgt.i)return 'the shortcut brings this in today';if(G.plan.acts.some(a=>a.type==='gather'&&a.tgt.pos===tgt.pos&&a.tgt.i===tgt.i))return 'already planned';return null}
   case 'explore':{if(G.map[tgt].down)return ({lava:'under lava',crater:'the crater itself',fort:'hidden until day 4',wild:'a wild river'})[G.map[tgt].down]||'cut off';if(G.map[tgt].tile!=null)return 'already explored';if(!MAP[tgt].adj.some(p=>tileAt(p)))return 'not next to an explored tile';if(!G.tileDeck.length)return 'no island tiles left';
     if(dist(G.camp.pos,tgt)>=99)return 'no path to it';if(G.plan.acts.some(a=>a.type==='explore'&&a.tgt===tgt))return 'already planned';return null}
@@ -146,17 +146,19 @@ const diffJob=a=>a.type==='threat'&&!!(CARD[G.ev.threat[a.tgt]]||{th:{}}).th.dif
 function pawnWhy(pid,a){const p=pawnInfo(pid);if(!p)return 'no such pawn';if(placedIds().has(pid))return 'already placed';
   if(p.id==='hands'&&!a.pw.some(q=>{const o=pawnInfo(q);return o&&o.c!=null&&P(o.c).k==='carpenter'}))return 'only helps the Carpenter: send that pawn first';
   if(whoOf(p)!=null){const o=a.pw.map(pawnInfo).filter(q=>q&&whoOf(q)!=null);if(diffJob(a)){if(o.some(q=>whoOf(q)===whoOf(p)))return 'two different people must do this together'}else if(G.noMix&&o.some(q=>whoOf(q)!==whoOf(p)))return 'no mixing characters this round'}
+  if(a.type==='special'&&SPEC(a.tgt).leadWhy&&(p.c!=null||p.f===1)&&!a.pw.some(q=>{const o=pawnInfo(q);return o&&(o.c!=null||o.f===1)})){const w=SPEC(a.tgt).leadWhy(p.c!=null?P(p.c):'fri');if(w)return w}
   if(p.x){if(!p.t.includes(a.type)&&!p.t.includes(actKind(a)))return `only for ${p.t.map(t=>TNAME[t].toLowerCase()).join(' or ')}`}
   if(p.c!=null&&P(p.c).tr){const w=trNo(P(p.c),actKind(a),a.pw.some(q=>{const o=pawnInfo(q);return o&&o.c===p.c}));if(w)return w}
   if(p.c!=null){const c=P(p.c);if(c.only&&!c.only.includes(actKind(a)))return `${c.nm} can only ${c.only.map(x=>TNAME[x].toLowerCase()).join(', ')}`;
     if(c.npc&&a.type!=='rest')return `${c.nm} can only rest`;
-    if(a.type==='build'&&a.tgt&&INVENTIONS[a.tgt.k]&&INVENTIONS[a.tgt.k].kind==='personal'&&!a.pw.some(q=>{const o=pawnInfo(q);return o&&o.c!=null})&&c.k!==INVENTIONS[a.tgt.k].owner)return `the ${CHARS[INVENTIONS[a.tgt.k].owner].n} must lead this`;}
+    if(a.type==='build'&&a.tgt&&isOwn(a.tgt.k)&&!a.pw.some(q=>{const o=pawnInfo(q);return o&&o.c!=null})&&c.k!==INVENTIONS[a.tgt.k].owner)return `the ${CHARS[INVENTIONS[a.tgt.k].owner].n} must lead this`;}
   const n=actNeed(a);if(a.pw.length>=n.max)return 'this action is full';if(isAttack(a)&&p.c==null&&a.pw.length+1>=n.max&&!a.pw.some(q=>{const o=pawnInfo(q);return o&&o.c!=null}))return 'a castaway must lead the attack';return null}
 // ---------- plan moves (validated) ----------
+const jobPlanned0=t=>G.plan.acts.some(a=>a.type==='special'&&a.tgt===t);
 function addAct(type,tgt,alt,pay){const a={id:G.plan.nextId++,type,tgt,alt:alt||0,pw:[],pay:pay||'wood'};G.plan.acts.push(a);return a}
 // ---------- resolving the actions ----------
 FN.go=fr=>{G.phase='act';G.plan.had=Object.assign({},G.itemsAway?{}:G.inv.built);G.tokNext=[];beat('go',{n:G.plan.acts.length});lg('The castaways set off.','step');
-  const order=[];for(const t of ['threat','hunt','build','gather','explore','special','tmap','camp','rest'])for(const a of G.plan.acts)if((a.type==='special'&&actKind(a)==='hunt'?'hunt':a.type)===t)order.push(a.id);
+  const order=G.plan.acts.filter(a=>a.type==='special'&&SPEC(a.tgt).first).map(a=>a.id);for(const t of ['threat','hunt','build','gather','explore','special','tmap','camp','rest'])for(const a of G.plan.acts)if((a.type==='special'&&actKind(a)==='hunt'?'hunt':a.type)===t&&!order.includes(a.id))order.push(a.id);
   push(...order.map(id=>({f:'fn',k:'resolve',id})),{f:'fn',k:'endActions'},{f:'fn',k:'weather'},{f:'fn',k:'night'},{f:'fn',k:'endRound'})};
 function actLeader(a){const ps=a.pw.map(pawnInfo).filter(Boolean);const l=ps.find(p=>p.c!=null);return l?l.c:(ps.find(p=>p.f)?-1:G.first)}
 FN.resolve=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);if(!a||G.over)return;const actor=actLeader(a);const ctx={actor,fut:true,act:a.id,pay:actor>=0?[actor]:[]};G.actGain={};
@@ -180,9 +182,9 @@ FN.resolve=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);if(!a||G.over)return;c
   case 'rest':{if(!c){healOne('fri',1);break}if(c.npc){heal(c,1);break}if(hadItem('bed')){heal(c,2);gainDet(c,1)}else{heal(c,1);if(G.kept.m_hammock)gainDet(c,1)}
     if(tr(c,'lazy')&&G.plan.acts.filter(b=>b.type==='rest'&&b.done).reduce((n,b)=>n+b.pw.filter(q=>{const o=pawnInfo(q);return o&&o.c===c.i}).length,0)===2)heal(c,1);break}
   case 'tmap':{delete G.kept.m_tmap;lg("Following the pirate's map…",'big');push({f:'fn',k:'mystery',spec:{treasure:2,draw:2},ctx,drawn:0,res:{},got:[]});break}
-  default:{if(a.type==='special'&&SPEC(a.tgt).cost){const k=SPEC(a.tgt).cost;for(const r in k)pay(r,k[r],payers(ctx),false)}const n=actNeed(a);const dt=dtype(a);const roll=a.pw.length<=n.need&&n.roll&&!!dt;const T=dt?G.tok[dt]:{};const forceAdv=!!T.adv&&!(a.type==='special'&&SPEC(a.tgt).advWound);if(dt){delete T.adv;if(T.time)delete T.time}
+  default:{if(a.type==='special'&&SPEC(a.tgt).cost){const k=SPEC(a.tgt).cost;for(const r in k)pay(r,k[r],payers(ctx),false)}const n=actNeed(a);const dt=dtype(a);const roll=a.pw.length<=n.need&&n.roll&&!!dt;const oS=a.type==='special'&&!!SPEC(a.tgt).onlyS;const T=dt?G.tok[dt]:{};const forceAdv=!oS&&!!T.adv&&!(a.type==='special'&&SPEC(a.tgt).advWound);if(dt){if(!oS)delete T.adv;if(T.time)delete T.time}
     const fri=actor===-1&&(a.pw.includes('fri')||a.pw.includes('crew'));if(c&&tr(c,'drunk')&&['build','gather','explore'].includes(a.type)&&a.pw.filter(q=>{const o=pawnInfo(q);return o&&o.c===c.i}).length>1){lg(`${c.nm} works all day on one thing. Something goes wrong.`,'bad');push({f:'fn',k:'adventure',deck:dt,ctx:Object.assign({},ctx,advCtx(a))})}
-    if(roll){const d=rollDice(dt);if(sec(c)&&sec(c).w&&!d.w){d.w=true;lg(`${c.nm}: “${sec(c).n}”. The throw is a wound.`,'bad')}push({f:'fn',k:'afterRoll',id:a.id,d,forceAdv,actor,fri,rerolls:{}})}
+    if(roll){const d=rollDice(dt);if(oS)d.w=d.q=false;if(sec(c)&&sec(c).w&&!d.w){d.w=true;lg(`${c.nm}: “${sec(c).n}”. The throw is a wound.`,'bad')}push({f:'fn',k:'afterRoll',id:a.id,d,forceAdv,actor,fri,rerolls:{}})}
     else if(c&&c.mustRoll&&dt)push({f:'fn',k:'afterRoll',id:a.id,d:{w:false,s:DICE[dt+'-success'][rnd(6)]==='success',q:false},forceAdv,actor,fri,rerolls:{}});   // dizzy: the good-or-bad die is thrown even with two pawns
     else push({f:'fn',k:'outcome',id:a.id,d:{w:false,s:true,q:false},forceAdv,actor,fri})}}};
 // an item we had when the day began still helps when it breaks during the work
@@ -190,7 +192,7 @@ const hadItem=k=>G.phase==='act'&&G.plan.had?!!G.plan.had[k]:has(k);
 function rollDice(type){return {w:DICE[type+'-wound'][rnd(6)]==='wound',s:DICE[type+'-success'][rnd(6)]==='success',q:DICE[type+'-adventure'][rnd(6)]==='?'}}
 FN.afterRoll=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);const d=fr.d;const c=fr.actor>=0?P(fr.actor):null;
   // forced reroll of a success (marker on the action space, or a curse on the character)
-  const dt=dtype(a);if(d.s&&!fr.forced&&(G.tok[dt].reroll||(c&&c.rrNow))){fr.forced=1;if(G.tok[dt].reroll)delete G.tok[dt].reroll;const s2=DICE[dt+'-success'][rnd(6)]==='success';lg(`A forced reroll of the success die: ${s2?'still a success':'now a failure'}.`,s2?'':'bad');d.s=s2}
+  const dt=dtype(a);if(d.s&&!fr.forced&&(G.tok[dt].reroll||(c&&c.rrNow))){fr.forced=1;if(G.tok[dt].reroll)delete G.tok[dt].reroll;const s2=DICE[dt+'-success'][rnd(6)]==='success';if(c&&c.rr==='once')c.rr=c.rrNow=0;lg(`A forced reroll of the success die: ${s2?'still a success':'now a failure'}.`,s2?'':'bad');d.s=s2}
   beatSet({dice:Object.assign({},d),dtype:dt});G.lastRoll={type:dt,d:Object.assign({},d),who:fr.actor,id:(G.lastRoll?G.lastRoll.id:0)+1};fx('dice',a.type);
   lg(`${c?c.nm:handN()} rolls for ${actLabel(a).toLowerCase()}: ${d.w?'a wound':'no wound'}, ${d.s?'success':'failure'}, ${d.q?'an adventure':'no adventure'}.`);
   // rerolls from skills (once each)
@@ -231,7 +233,7 @@ FN.success=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);const ctx=fr.ctx;
   if(a.type==='build'){const cost=actCost(a);for(const r in cost)if(cost[r])pay(r,cost[r],payers(ctx),false);if(G.tok.build.wood&&cost.wood)delete G.tok.build.wood;
     const t=a.tgt.k;if(t==='shelter'){G.camp.shelter=true;for(const w of living())if(w.sec==='cold')secEnd(w,'a warm place at last');lg(' A shelter is built!','big');fx('build')}else if(t==='roof')roofPal('roof',1);else if(t==='pal')roofPal('pal',1);else if(t==='weapon')weapon(1);
     else if(t==='cross')SC().built&&SC().built('cross',ctx.actor,a.tgt.cross);else completeInv(t,ctx.actor,false,true);return}
-  if(a.type==='gather'){const s=srcs(a.tgt.pos).find(x=>x.i===a.tgt.i);if(!s)return;const r=s.s==='wood'?'wood':'food';let n=SCENARIOS[G.scen].gather2?2:1;const m=G.map[a.tgt.pos];if(r==='food'&&m.tok.food&&!s.tok||r==='wood'&&m.tok.wood)n++;
+  if(a.type==='gather'){const s=srcs(a.tgt.pos).find(x=>x.i===a.tgt.i);if(!s)return;const r=s.s==='wood'?'wood':'food';if(G.map[a.tgt.pos].exh[a.tgt.i]==='lost'){delete G.map[a.tgt.pos].exh[a.tgt.i];lg('We find the lost food place again.','good');return}let n=SCENARIOS[G.scen].gather2?2:1;const m=G.map[a.tgt.pos];if(r==='food'&&m.tok.food&&!s.tok||r==='wood'&&m.tok.wood)n++;
     for(const it of ['basket','sack'])if(hadItem(it)&&!G.plan.used[it]){G.plan.used[it]=1;n++}
     lg(`${c?c.nm:handN()} gathers ${n} ${r}.`,'good');gain(r,n,ctx);if(G.x)xGathered(a,s,n,ctx);return}
   if(a.type==='explore'){exploreTile(a.tgt,ctx)}
@@ -244,7 +246,7 @@ function exploreTile(pos,ctx,picked){
   if(!before.has(t.terr))lg(`First ${t.terr} found: new inventions may now be possible.`,'good');
   if(G.kept.x_chart){delete G.kept.x_chart;m.chart=1;lg('The red dot on our chart is right here! One exploring job can dig for treasure.','good')}
   if(m.tok.scorch){delete m.tok.scorch;push({f:'fn',k:'exhaustOn',p:pos,who:ctx.actor})}
-  if(t.beast&&G.beast.length){G.hunt.push(G.beast.shift());shuffle(G.hunt);lg('Animal tracks: a new beast joins the hunting grounds.')}
+  if(t.beast&&SCENARIOS[G.scen].lairs){const k=takeBeast('beast');if(k){G.hunt.unshift(k);lg('A lair! Tomorrow morning this animal comes to our camp.','bad')}}else if(t.beast&&G.beast.length){G.hunt.push(G.beast.shift());shuffle(G.hunt);lg('Animal tracks: a new beast joins the hunting grounds.')}
   if(SC().land)SC().land(t,pos,ctx);if(!(SC().noFinds&&SC().noFinds(t)))drawDiscs(t.disc,ctx);if(G.x)xLand(t,pos,G.stats.explored===2&&G.firstLand==null,ctx);
   if(t.totem)SC().totem&&SC().totem(pos,ctx)}
 FN.saveWood=fr=>{const c=P(fr.c);c.det-=2;c.used.thrifty=1;G.plan.thrifty=fr.id;lg(`${c.nm} saves 1 wood.`,'good')};
@@ -269,7 +271,7 @@ FN.cheat=fr=>{const c=P(fr.c);c.det-=3;c.used.cheat=1;G.advDisc.push(fr.card);lg
 FN.endActions=fr=>{G.hand=null;G.itemsAway=0;G.actGain=null;for(const i of G.items)delete i.fut;const haul=RES.filter(r=>G.fut[r]).map(r=>`+${G.fut[r]} ${RNAME[r]}`);const finds=G.own.some(o=>o.k==='fallentree'||o.k==='larvae');if(haul.length||finds){beat('finds',{});if(haul.length)lg(`The day’s haul reaches camp: ${haul.join(', ')}.`,'good')}
   for(const r of RES){if(G.fut[r]){G.res[r]+=G.fut[r];G.fut[r]=0}}for(const o of G.own)if(o.who==null)o.fut=false;for(const q of (G.inv.pending||[])){G.inv.built[q.k]=1;doInv(q.k)}G.inv.pending=[];
   // markers that came during the work count from now on
-  for(const [a,b] of G.tokNext||[]){if(typeof a==='number'){if(!G.map[a].down)G.map[a].tok[b]=1}else G.tok[a][b]=1}G.tokNext=[];
+  for(const [a,b] of G.tokNext||[]){if(typeof a==='number'){if(!G.map[a].down)G.map[a].tok[b]=1}else putTok(a,b)}G.tokNext=[];
   // trade-in-now finds
   for(let i=G.own.length-1;i>=0;i--){const k=G.own[i].k;if(!G.own[i].fut&&(k==='fallentree'||k==='larvae'))useDisc(i,true)}
   G.xp=G.xp.filter((x,i)=>!(G.plan.acts.some(a=>a.pw.includes('xp'+i))&&x.uses<=1)).map((x,i)=>x);
@@ -293,7 +295,7 @@ FN.weather=fr=>{G.phase='weather';beat('weather');const S=SCENARIOS[G.scen];cons
   // optional helps: the Cook's moonshine
   const cook=living().find(c=>c.k==='cook'&&!c.used.moonshine&&!c.noSkills&&c.det>=3);if(cook&&(rain+snow>G.camp.roof||snow)){ask(cook.i,`Tonight: ${[rain?rain+' rain':'',snow?snow+' snow':''].filter(Boolean).join(' and ')} cloud${rain+snow===1?'':'s'}, roof ${G.camp.roof}. Use Moonshine?`,[{l:'No',d:'Keep the weather as it is.',frames:[]}].concat(rain?[{l:'Ignore 1 rain cloud (3 determination)',d:'One rain cloud does no harm tonight. Costs 3 determination.',frames:[{f:'fn',k:'moon',m:'rain',c:cook.i}]}]:[],snow?[{l:'Turn 1 snow cloud into rain (3 determination)',d:'Rain is milder than snow. Costs 3 determination.',frames:[{f:'fn',k:'moon',m:'snow',c:cook.i}]}]:[]),{kind:'weather'})}};
 // before the evening and before supper: short of food? then we may use what gives some
-FN.needNight=fr=>{if(fr.w){const w=G.wxNow,own=G.own.filter(o=>!o.fut),soft=(has('furnace')&&w.snow?1:0)+(own.some(o=>o.k==='leaves')&&w.rain?1:0),n=Math.max(0,w.rain+w.snow-soft-Math.min(w.snow,G.kept.m_blankets||0)-G.camp.roof)+(w.animal==='discard 1 food'?1:0);push({f:'fn',k:'aid',kind:'food',n});if(w.animal==='palisade -1'||w.storm)push({f:'fn',k:'aid',kind:'pal',n:(w.storm?1:0)+(w.animal==='palisade -1'?1:0)});return}
+FN.needNight=fr=>{if(fr.w){const w=G.wxNow,own=G.own.filter(o=>!o.fut),soft=(SC().clouds?99:0)+(has('furnace')&&w.snow?1:0)+(own.some(o=>o.k==='leaves')&&w.rain?1:0),n=Math.max(0,w.rain+w.snow-soft-Math.min(w.snow,G.kept.m_blankets||0)-G.camp.roof)+(w.animal==='discard 1 food'?1:0);push({f:'fn',k:'aid',kind:'food',n});if(w.animal==='palisade -1'||w.storm)push({f:'fn',k:'aid',kind:'pal',n:(w.storm?1:0)+(w.animal==='palisade -1'?1:0)});return}
   push({f:'fn',k:'aid',kind:'food',n:inCamp().length})};
 FN.moon=fr=>{const c=P(fr.c);c.used.moonshine=1;c.det-=3;if(fr.m==='rain')G.wxNow.rain=Math.max(0,G.wxNow.rain-1);else{G.wxNow.snow--;G.wxNow.rain++}lg(`${c.nm} brews something strong: the weather bites less.`,'good')};
 FN.weather2=fr=>{const w=G.wxNow;
@@ -303,9 +305,9 @@ FN.weather2=fr=>{const w=G.wxNow;
   const li=G.own.findIndex(o=>o.k==='leaves'&&!o.fut);if(li>=0&&w.rain&&w.rain+w.snow>G.camp.roof){G.own.splice(li,1);w.rain--;lg('Big leaves keep out 1 rain cloud.','good')}
   if(w.rain&&w.rain+w.snow>G.camp.roof&&useHeld('skipRain'))w.rain--;
   // heating: 1 wood per snow cloud
-  if(w.snow){const miss=pay('wood',w.snow,inCamp(),true);if(miss){lg(`Not enough wood to keep warm (${miss} short).`,'bad');for(const c of inCamp())wound(c,miss,'the cold');crewWx(miss,'the cold')}}
+  const over=SC().clouds?0:Math.max(0,w.rain+w.snow-G.camp.roof);if(SC().clouds){SC().clouds(w);if(G.over)return}else if(w.snow){const miss=pay('wood',w.snow,inCamp(),true);if(miss){lg(`Not enough wood to keep warm (${miss} short).`,'bad');for(const c of inCamp())wound(c,miss,'the cold');crewWx(miss,'the cold')}}
   // clouds against the roof
-  const over=Math.max(0,w.rain+w.snow-G.camp.roof);if(over){lg(`${over} cloud${over>1?'s get':' gets'} past the roof: ${over} food and ${over} wood are ruined.`,'bad');for(let i=0;i<over;i++){const m1=pay('food',1,inCamp(),true),m2=pay('wood',1,inCamp(),true);if(m1+m2){for(const c of inCamp())wound(c,m1+m2,'soaked and cold');crewWx(m1+m2,'soaked and cold')}}}
+  if(over){lg(`${over} cloud${over>1?'s get':' gets'} past the roof: ${over} food and ${over} wood are ruined.`,'bad');for(let i=0;i<over;i++){const m1=pay('food',1,inCamp(),true),m2=pay('wood',1,inCamp(),true);if(m1+m2){for(const c of inCamp())wound(c,m1+m2,'soaked and cold');crewWx(m1+m2,'soaked and cold')}}}
   if(w.animal==='discard 1 food'){const m=pay('food',1,inCamp(),true);if(m)for(const c of inCamp())wound(c,1,'hungry animals')}
   if(w.animal==='palisade -1'){roofPal('pal',-1,false,false,inCamp().filter(c=>!tr(c,'child')))}
   push({f:'fn',k:'weather3'});if(w.animal==='fight beast strength 3'){lg(`Hungry animals attack the camp (strength 3 vs weapon ${G.weapon}).`,'bad');push({f:'fn',k:'fight',beast:{n:'hungry animals',str:3},who:-2,ctx:{}})}};
@@ -313,7 +315,7 @@ FN.weather3=fr=>{const w=G.wxNow;if(G.over)return;
   if(w.storm){lg('The storm batters the camp.','bad');roofPal('pal',-1,false,false,inCamp())}
   G.wx={rain:0,snow:0,storm:0,animals:0};SC().afterWeather&&SC().afterWeather()};
 // ---------- night ----------
-FN.night=fr=>{if(!fr.fed){push({f:'fn',k:'needNight'},Object.assign({},fr,{fed:1}));return}G.phase='night';beat('night');lg('Night falls.','step');fx('night');const eaters=inCamp();if(G.tonight&&G.tonight.length&&!fr.gift){push(Object.assign({},fr,{gift:1}));xNight();return}
+FN.night=fr=>{if(!fr.fed){if(SC().nightfall){SC().nightfall();if(G.over)return}push({f:'fn',k:'needNight'},Object.assign({},fr,{fed:1}));return}G.phase='night';beat('night');lg('Night falls.','step');fx('night');const eaters=inCamp();if(G.tonight&&G.tonight.length&&!fr.gift){push(Object.assign({},fr,{gift:1}));xNight();return}
   // out in the wild we eat what we carry, or go hungry; the rest of the fresh food spoils
   for(const c of living())if(c.out){const b=c.out.box=c.out.box||{};if(b.food>0)b.food--;else if(b.pfood>0)b.pfood--;else wound(c,2,'hunger in the wild');b.food=0;(G.outBox=G.outBox||{})[c.i]=b}if(G.over)return;
   const need=eaters.length;const have=G.res.food+G.res.pfood;
