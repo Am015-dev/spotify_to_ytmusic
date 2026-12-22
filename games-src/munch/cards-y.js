@@ -1,4 +1,4 @@
-// ---------- the rest of the five expansions: fills them up to the number of cards of the published sets, set by set. ----------
+// ---------- the rest of the five expansions: with this file every set has the number of cards of the published set (rules-notes.md, "Complete sets"). ----------
 // Same form as cards-x.js. pub:2 = effect and numbers published; pub:1 = the effect (or what the card is for) is public, the numbers are ours; no pub = our own design.
 // New fields: att = item booster, tb = better bonus for one race or class, vu / vh = extra bonus against undead / level 10 and up, xh = extra hands,
 // hl = hold more cards, bigx = one more Big item, trw = extra treasure for a win, und = makes undead, do = what a special card does (engine.js applyOp).
@@ -178,4 +178,62 @@ dt('l8','box','The Offering Box','On your turn: a Cleric goes up a level. Anyone
 dt('hexcrisis','hunter','The Headhunter','On your turn, pick a rival and take a random card from their hand.',[['rival','card']]);
 l('l4','round','Round Up Generously');
 l('loophole','lawyer','Read It Your Way');
+
+X='d';// ---- Wild Things: to the published 60 door and 52 treasure cards ----
+m('boulder','cliff','The Napping Cliff',14,4,'Walk past it without a fight, unless you are a Halfling.','It rolls over: lose 3 levels.',[['lvl',3]],{sp:'golem'});
+m('dread','panel','The Panel of Judges',12,3,'+3 against Clerics. They like to argue.','Three out of ten: lose 2 levels.',[['lvl',2]],{vs:[{cls:'cleric',b:3}]});
+m('ficus','shrub','Offended Shrub',3,1,'-2 if a Ranger fights. +2 against Orcs.','Scratched: lose the armor you wear.',[['item','armorW']],{vs:[{cls:'ranger',b:-2},{race:'orc',b:2}]});
+m('gnawers','comic','Grave Comedians',8,2,'Undead. +4 against Bards.','You die laughing, a bit: lose 2 levels.',[['lvl',2]],{undead:true,vs:[{cls:'bard',b:4}]});
+m('hellmouse','mouse','Mouse of the Night',1,1,'-1 to run away.','It steals your cheese and a random card.',[['hand',1]],{runm:-1});
+m('pergola','porch','Thing under the Porch',10,3,'+4 against anyone of level 5 or more.','It keeps a weapon you hold. With none, lose a level. And lose a level.',[['weapOr',1],['lvl',1]],{vs:[{lvl:5,b:4}]});
+m('pitchman','cold','The Cold Caller',6,2,'Undead. Nobody will help you against him.','You sign something: lose 400 gold worth of items, or all of them.',[['gold',400]],{undead:true,sp:'nohelp'});
+m('toads','itch2','The Leaping Itch',2,1,'+3 against Dwarves. So much beard.','Lose a level.',[['lvl',1]],{vs:[{race:'dwarf',b:3}]});
+m('skygrif','commission','Griffin on Commission',16,4,'Won’t chase anyone of level 3 or lower.','It takes its share: each rival takes an item or treasure from you.',[['hippo']],{lv:2,nop:3});
+m('slobber','mud','The Mud Champion',8,2,'Weapons give you no bonus in this fight.','Pinned: lose 2 levels.',[['lvl',2]],{sp:'noweap'});
+m('wyrm','allergy','Dragon with Allergies',20,5,'Won’t chase anyone of level 5 or lower. +3 against anyone on a steed.','A-CHOO. Dead.',[['death']],{lv:2,nop:5,vs:[{steed:1,b:3}]});
+e('twin','two','There Are Two of It',10,2,'+10 to a monster. If it is beaten, 2 more treasures.');
+e('kneepads','soft','Soft Spot',-5,0,'-5 to a monster (never below level 1). Same treasure.');
+e('hexgoose','rained','Rained On',5,1,'+5 to a monster, or +8 if a Ranger fights. 1 more treasure.',{vs:[{cls:'ranger',b:3}]});
+cu('hexhen','broody','The Broody Hat','Lose the headgear you wear. With none, lose a level.',[['itemOr','headW',1]]);
+cu('boulderitem','thrown','Flying Rock','Lose the armor you wear. With none, lose a level.',[['itemOr','armorW',1]]);
+cu('hexlvl','unlucky','Black Cat, White Lies','The next fight you win gives 1 treasure less.',[['pers']],{pers:{tr:-1,once:1}});
+cu('hexid','feet','Cold Feet','-2 the next time you run away.',[['pers']],{pers:{run:-2,once:1}});
+cu('hexsmall','hole','Bag with a Hole','Lose a small item of your choice.',[['pick','small']]);
+cu('l4','correct','A Small Correction','Lose the item you have that is worth the most gold. With no item, lose a level.',[['rich',1]]);
+i('stompy','bear','Bear-Proof Boots','foot',3,600,'Not for Elves.',{req:'!elf'});
+i('halberd','law','Long Fork of the Law','2h',3,500,'A pole.',{tags:['pole']});
+i('zaphat','cunning','Pointy Hat of Cunning','head',3,600,'Thieves only.',{req:'thief'});
+i('wildfire','lit','Walking Staff, Lit','2h',4,600,'Wizards only. Fire and flame.',{req:'wizard',tags:['fire']});
+i('buzzsaw','wheel','Wheel of Blades','2h',4,700,'',{big:true});
+i('shinhammer','sorry','Sorry Hammer','2h',3,500,'+5 instead for Clerics.',{tb:{k:'cleric',b:5}});
+i('rapier','short','Suspiciously Short Sword','1h',1,300,'+4 instead for Halflings.',{tb:{k:'halfling',b:4}});
+i('mace','kind','Mace of Kind Words','1h',2,400,'+4 instead in a fight with undead.',{vu:2});
+i('snackstick','sausage','Sausage of Authority','1h',2,300,'+4 instead for Orcs.',{tb:{k:'orc',b:4}});
+i('antler','hunt','Antlers of the Hunt','head',3,500,'Rangers only.',{req:'ranger'});
+i('headband','barely','Barely Visible Hat','head',1,500,'+1 to run away.',{run:1});
+i('wallshield','squire2','Squire Shield','1h',3,500,'Not for Halflings.',{req:'!halfling'});
+i('jerkin','paper','Paper Armor','armor',1,100,'Good against paper.');
+i('gooey','stretch','Stretchy Chainmail','armor',3,600,'Not for Orcs.',{req:'!orc'});
+i('stubby','spiky','Spikes on Everything','armor',4,800,'Dwarves only.',{big:true,req:'dwarf'});
+i('kneecaps','rockets','Knee Rockets','-',1,400,'+1 to run away.',{run:1,tags:['below']});
+i('porter','bag2','Bag of Far Too Much','-',0,500,'You may carry 1 extra Big item.',{bigx:1});
+i('pole','third','The Third Hand','-',1,600,'One extra hand while you wear it.',{xh:1});
+i('grater','plenty','Grater of Plenty','1h',1,500,'Win a fight on your turn: 1 extra treasure.',{trw:1});
+i('hotsauce','burning','…Currently Burning','-',3,400,'A booster: counts only while you wear a weapon. Fire and flame.',{att:'weapon',tags:['fire'],pub:1});
+i('cudgel','face','…with a Face Carved In','-',2,300,'A booster: counts only while you wear a weapon.',{att:'weapon',pub:1});
+i('title','plate3','Steed Licence','-',2,300,'For your steed: counts only while you ride one.',{req:'steed',gear:1,pub:1});
+o('courage','holy','Fizzy Holy Water',2,300,'+2 to either side, or +6 for the heroes against undead.',{vu:4});
+o('dart','shot','Lucky Shot',5,500,'+5 to either side in any fight.');
+o('sour','sour2','Sour Surprise',0,300,'Every monster boost in this fight comes off.',{sp:'strip'});
+o('snooze','snore','Snore in a Bottle',0,400,'Halve the level of one monster in the fight, rounded up.',{sp:'shrink'});
+o('cizzy','canteen','Canteen of Nonsense',3,200,'+3 to either side in any fight.');
+o('paste','oily','Slippery Paste',0,200,'When you are losing: +3 to run away in this fight.',{sp:'legs'});
+dt('pile','tale','A Very Tall Tale','On your turn: if nobody has a lower level, go up a level. If not, draw a treasure.',[['upLow',1]]);
+dt('favor','small','A Small Blessing','On your turn: throw off every curse that sits on you, then draw a treasure.',[['cure'],['drawt',1]]);
+dt('hexsex','places','Trade Places','On your turn, pick a rival and swap hands with them.',[['rival','swap']]);
+l('l5','last','Read the End First');
+l('nerd','flatter','Flatter the Referee');
+l('l9','joke','Laugh at Yourself');
+l('lantern','wish','Make a Quiet Wish');
+l('hexmirror','mirror2','Wink at a Mirror');
 })();
