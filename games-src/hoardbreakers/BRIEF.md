@@ -29,7 +29,7 @@ Hits: d20 + bonus against the armour class. Beaten monsters give a treasure (one
 - Heroes: `cleric`, `fighter`, `paladin`, `rogue`, `wizard` (own names, faces and voices; different build, age and temper).
 - Monsters, three figures each: `newt` (small lizard trapper), `archer` (tusked archer), `brute` (tusked club swinger), `cultist` (hooded dragon worshipper),
   `digger` (deep dwarf guard), `jelly` (floating, tentacles), `murmur` (slime of many mouths), `fiend` (ember soldier with a blade), `bear`, `viper`.
-- Villains: `dragon` (the great red one), `chief`, `captain`, `ogre`, `witch`, `statue`, `eyebeast` replaced by our own idea (no known creature of a brand).
+- Villains: `dragon` (the great red one), `chief`, `captain`, `ogre`, `witch`, `statue`, `shade` (a living shadow). Seven in all; no known creature of a brand.
 - Tiles: start tile plus 40, `t01` to `t40`, plus named chambers. Decks: encounters, monsters, treasures, powers: the published number and mix of kinds
   (we learned today that "included" means counted against the published set). Card texts, names and numbers that are not public are ours: say so.
 - Never a brand's names, creatures or art; no original game's, publisher's or designer's name anywhere in the repo.
