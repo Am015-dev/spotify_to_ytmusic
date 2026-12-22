@@ -18,14 +18,18 @@ for n in range(1, 9):
     p = os.path.join(S, 'ui%d.js' % n)
     if os.path.exists(p): SRC['ui%d.js' % n] = p
 css = '\n'.join(rd(sh(f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css'))
-h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
-face = lambda w: "@font-face{font-family:'Alegreya Sans';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (w, __import__('base64').b64encode(open(os.path.join(D, 'font', 'as-%d.woff2' % w), 'rb').read()).decode())   # subset of shell/fonts, OFL
-h = h.replace('</head>', '<style>\n' + face(400) + face(700) + '\n' + rd(os.path.join(S, 'fabric.css')) + '\n</style>\n</head>')
+SLIM = ('cloth.js', 'fabric.js', 'art.js', 'engine.js', 'ai.js', 'ui1.js', 'ui2.js', 'ui3.js', 'ui4.js')
+def slim(t):   # these files travel without comments, indents and line ends
+    t = re.sub(r'^\s*/\*.*?\*/\s*$', '', t, flags=re.S | re.M); t = re.sub(r'(?m)(^|\s)//\s.*$', '', t); return re.sub(r'\n\s*', '\n', t)
+h = slim(rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', 'SHELL_CSS_HERE')).replace('SHELL_CSS_HERE', css)
+face = lambda w: "@font-face{font-family:'Stitch Sans';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (w, __import__('base64').b64encode(open(os.path.join(D, 'font', 'as-%d.woff2' % w), 'rb').read()).decode())   # subset of shell/fonts, OFL
+h = h.replace('</head>', '<style>\n' + face(400) + face(700) + '\n' + slim(rd(os.path.join(S, 'fabric.css'))) + '\n</style>\n</head>')
 body = rd(os.path.join(S, 'body.html')).replace('<script src="art.js"></script>', '<script src="gameaudio.js"></script>\n<script src="art.js"></script>')
 for f in re.findall(r'<script src="([^"]+)"></script>', body):
     tag = '<script src="%s"></script>' % f
     if f not in SRC: body = body.replace(tag + '\n', ''); continue
     src = camp if f == 'campaign-data.js' else rd(SRC[f])
+    if f in SLIM: src = slim(src)
     if f == 'data.js': src = pre + src
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'dev.js')) + '\n</script>\n<script>\n' + rd(sh('gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
