@@ -117,6 +117,7 @@ function aiStep() { // the rival's turn, one visible step at a time (caption, fl
   if (m.t === 'buy') { var p = swPriced(G, s, PATCHES[swOffer(G)[m.k]]); UI.cap = nm + ' buys ' + p.name + ' for ' + pl(p.cost, 'button'); UI.peek = s; render(); var o = $$('#offers .offer')[m.k]; if (o) o.classList.add('flash'); sfx('pick'); UI.busy++;
     later(sp(420), function () { UI.peek = s; UI.cap = nm + ' buys ' + p.name + ' for ' + pl(p.cost, 'button') + ' and moves ' + pl(p.time, 'space'); UI.busy--; act(m); }); }
   else if (m.t === 'adv') { var st = swAdvSteps(G, s); UI.cap = nm + ' advances ' + pl(st, 'space') + ' and takes ' + pl(st, 'button'); renderDock(); UI.busy++; later(sp(320), function () { UI.busy--; act(m); }); }
+  else if (m.t === 'tool') { var tn = JY && JY.toolName ? JY.toolName(G.tool && G.tool[s] || '') : 'a tool'; UI.cap = nm + ' uses the ' + tn.toLowerCase(); UI.peek = s; render(); UI.busy++; later(sp(450), function () { UI.busy--; act(m); }); }   // journey stops: a tool from the bag
   else { UI.peek = s; UI.cap = nm + ' sews a free 1\u00D71 patch'; render(); UI.busy++; later(sp(450), function () { UI.busy--; act(m); }); }
 }
 document.addEventListener('pointerdown', function () { if (G && !G.over && !isHuman(swWho(G))) UI.fast = true; }, true);
@@ -145,7 +146,6 @@ function finish() {
   if (!G || !G.over || UI.finished === G) return; UI.finished = G; try { localStorage.removeItem('sw_save'); if (window.GNS && GNS.saved) GNS.saved('stitchwise', false); } catch (e) { }
   var w = swWinner(G);
   if (UI.camp && typeof UI.camp.jy === 'number') return JY.end(G);   // a journey stop has its own end card (journey-ui.js)
-  if (UI.camp && typeof GXC !== 'undefined') { var g0 = G; showResult({ after: function () { $('#rs').hidden = true; try { campBest(g0); GXC.finish(g0); campResultNote(g0); } catch (e) { console.error(e); } } }); return; }
   if (!UI.tutorial) { try { if (window.GNS && GNS.result) GNS.result({ game: 'stitchwise', mode: UI.mode === 'hot' ? 'hot' : 'vs', level: UI.lvl, seats: [{ name: 'You', me: true }, { name: UI.names[1], ai: UI.mode === 'hot' ? undefined : UI.lvl }], winner: w, scores: [swScore(G, 0).total, swScore(G, 1).total], turns: G.turns }); } catch (e) { } }
   showResult();
 }

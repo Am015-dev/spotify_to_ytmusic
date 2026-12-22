@@ -15,3 +15,15 @@ html.lap #goalline { font-size: 19px; }
 #jynote { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); max-width: 84vw; padding: 8px 14px; border-radius: 10px; background: #fffaf0; color: #2b2118; font-size: 16px; line-height: 1.3; text-align: center; box-shadow: 0 4px 14px #0004; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 70; }
 #jynote.on { opacity: 1; }
 .rvex { font-size: 14px; }
+
+/* the tool in my bag, beside Advance (journey-ui.js) */
+#acts .jytool { min-height: 44px; }
+#acts .jytool.dim { opacity: .55; }
+
+/* the tool card: a small cloth card in the middle of the table */
+#jytoolcard { position: fixed; inset: 0; z-index: 65; display: grid; place-items: center; background: #3a241866; padding: 16px; }
+#jytoolcard .jtc { max-width: 340px; width: 100%; padding: 16px; border-radius: 10px; background: #fffaf0; color: #2b2118; box-shadow: 0 6px 18px #0005; font-size: 16px; line-height: 1.3; }
+#jytoolcard h3 { margin: 0 0 6px; font-size: 19px; }
+#jytoolcard p { margin: 0 0 12px; }
+#jytoolcard .jtcb { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+#jytoolcard .btn { min-height: 44px; }
