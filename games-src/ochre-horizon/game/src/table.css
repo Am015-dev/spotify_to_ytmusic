@@ -150,8 +150,6 @@ body.wide #win{left:50%;top:50%;transform:translate(-50%,-50%);max-width:94vw;ma
 body.wide #line{padding:7px 12px}body.wide #lt{font-size:1.1em}
 body.wide .krows{overflow-y:auto;max-height:100%}
 #turn{display:none;position:fixed;inset:0;z-index:99;background:#4a281d;place-items:center;font:400 24px/1.3 var(--hd);text-align:center;padding:20px}body.side #turn{display:grid}
-/* first game: what is not taught yet is not on the table */
-body.fg1 #left,body.fg1 .sign,body.fg1 #proj,body.fg2 #goals,body.fg2 #sg{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 body.tall .comp .dc{display:grid;grid-template-columns:126px 1fr;column-gap:12px;--cw:122px;align-content:center}body.tall .comp .card{grid-row:1/3}body.tall .comp .say{align-self:center}
 body.tall #rt{top:9px}body.tall #ro{top:9px}
@@ -163,6 +161,8 @@ body.tall #win .row{min-height:44px}
 .slim .pt td,.slim .pt th{padding:2px}.slim .ch{padding:0 4px;font-size:14px}
 body.wide .many .rs{display:grid;grid-template-columns:repeat(3,auto);gap:4px 10px}body.wide .many .r1 br{display:none}body.wide .many .r1 em{margin-left:4px}
 body.t.w #title{visibility:hidden}
+/* ten first cards on the big laptop: words beside the card, both rows and all buttons in view */
+body.wide .ten .dc{display:grid;grid-template-columns:var(--cw) 1fr;column-gap:12px;align-items:center;--cw:calc(var(--dw)*.52)}body.wide .ten .card{grid-row:1/3}
 /* a window is modal: the table behind it takes no taps */
 body.w :is(#pl,#bar,#riv,#left,#right,#line,#mat,#hand) *{pointer-events:none}
 .dc .nm,.big .nm{white-space:normal;font-size:1.02em}.dc .say{font-size:max(15px,1em)}

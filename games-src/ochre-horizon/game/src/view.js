@@ -108,7 +108,7 @@ function myMat(v) {
 }
 function myHand() {
   var P = P0(), h = P.hand, el = $('hand'), n = h.length, sc = el.scrollLeft;
-  el.innerHTML = h.map(function (id, i) { return A.face(C[id], { cost: OH.cardCost(0, id), cls: (myTurn() && OH.playable(0, id) ? 'can' : '') + (UI.idea === 'card:' + id ? ' ring' : '') }); }).join('') || '<div style="margin:auto;font-weight:700">No cards in hand. New ones come next generation.</div>';
+  el.innerHTML = h.map(function (id, i) { return A.face(C[id], { cost: OH.cardCost(0, id), cls: (myTurn() && OH.playable(0, id) ? 'can' : '') + (UI.idea === 'card:' + id ? ' ring' : '') }); }).join('') || '<div style="margin:auto;font-weight:700">' + (OH.G.phase === 'setup' ? 'Your first cards come after the company.' : 'No cards in hand. New ones come next generation.') + '</div>';
   if (L.wide && n) { var w = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw')), room = el.clientWidth - 20, step = Math.min(w + 10, (room - w) / Math.max(1, n - 1)); [].forEach.call(el.children, function (c, i) { if (i) c.style.marginLeft = step - w + 'px'; var m = i - (n - 1) / 2; c.style.rotate = step < w ? (m * Math.min(1.2, 9 / n)).toFixed(2) + 'deg' : '0deg'; c.style.marginBottom = (step < w ? 30 - Math.abs(m) * Math.min(3, 22 / n) : 16).toFixed(0) + 'px'; }); }
   el.scrollLeft = sc; el.classList.toggle('down', !!(OH.G.pending && OH.G.pending.p === 0 && OH.G.pending.h === 'place'));
 }
