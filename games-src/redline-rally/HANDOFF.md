@@ -31,11 +31,18 @@ Know this
 
 Tests: `node logic-test.js`, `node rules-test.js`, `node table-test.js` (first game and a race by real taps, four sizes), `node lessons-test.js`, `node sim-race.js check` (win rates and gears on the real circuit).
 
-Open: the Journey still opens the shared chapter map, not a place of its own (3.9). Frame rate was measured without a graphics chip only; look at it on his phone.
+Open: frame rate was measured without a graphics chip only; look at it on his phone.
 
 ## The full race and the season (22 Dec, gate A)
 Rules: engine.js from "THE FULL RULES" down (fullReveal to fullEnd), one turn engine for every race. G.full only means that garage, weather, signs, automated rivals or an event are in the race. Table published / before / now / source: rules-notes.md. Interface: NEW-PARTS.md.
-Screens: src/full.js (event sheet, garage, swap, reactions, zones and signs on the road, season). Hooks: startGame, driveResolve, playEvents, showCards, buildMap. Title: Full race, Season. The old six cards, weathers and championship are gone; two journey races (c5, c8) use the regular garage instead.
+Screens: src/full.js (event sheet, garage, swap, reactions, zones and signs on the road, season). Hooks: startGame, driveResolve, playEvents, showCards, buildMap. Title: Full race, Season. The old six cards, weathers and championship are gone.
 The four long circuits borrow a land (`land` in TRACKDEFS); stands and pits look for free ground there (room() in world.js). Each deserves its own land.
 Tests: `node golden-test.js` (pins 60 races event for event) after every engine change; `--write` only when a rule changes on purpose; `node full-test.js 640 1/4` to `4/4` side by side; `node full-table-test.js` (a season race by real taps, both sizes).
-Open: journey races c5 and c8 not measured again with the new garage; on the Riviera a few palms stand on the road edge and a boat can pass before a sign; no pictures for events, sponsors and the rivals' card; reading a card on the phone happens when you lay it; pass-and-play with the full race not filmed.
+Open: on the Riviera a few palms stand on the road edge and a boat can pass before a sign; no pictures for events, sponsors and the rivals' card; reading a card on the phone happens when you lay it; pass-and-play with the full race not filmed.
+
+## The journey "The Yellow Cup" (22 Dec, night): read JOURNEY.md first; CAMPAIGN-DESIGN.md and STORY.md describe the old nine races
+campaign.json = the 14 races, journey-story.json = all words. camp.js = set-up, goals, hooks of the shared map and stage; place.js = the drawn map and the paddocks behind the actors
+(painted with Kit from world.js); cast.js = people and things; shop.js = Mara's workbench (save key rr_bench); journey.css = colours.
+Difficulty = setup.mix only (letters g e m n h = AIP in ai.js); driving styles = STY in ai.js, on only with o.styles. o.kit = my three parts, rivals draw three.
+Tests: `node journey-test.js 402x724` (one size a call, about a minute), `node shop-test.js`, `node sim-race.js journey 300` (about 5 minutes; name stops and levels for a part: `journey 300 c3,n4 medium,hard`).
+Read the story: add `?story=all` to the address, or `?story=c7:before`.

@@ -29,17 +29,21 @@ const GOODS=['wine','grain','cloth'];
 // ---------- setup ----------
 function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);const ex=Object.assign({river:false,ic:false,tb:false,abb:false},o.ex||{});
   let np=o.np||(o.seats?o.seats.length:2);if(np>5&&!ex.ic)np=5;
-  G={v:1,rng:seed,seed,np,ex,turn:0,pl:[],log:[],logN:0,over:null,winner:null,winText:'',tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},figs:[],
+  G={v:1,rng:seed,seed,np,ex,rules:o.rules||{},turn:0,pl:[],log:[],logN:0,over:null,winner:null,winText:'',tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},figs:[],
     stack:[],rstack:[],lake:null,disc:[],rv:null,cur:null,step:null,total:0,halfway:false,stats:{placed:0,discards:0,bonus:0,scored:{}},story:[]};
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,
       sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0},goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0},end:{road:0,town:0,priory:0,field:0,goods:0}})}
+  for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
+  if(G.rules&&G.rules.nochamp)for(const p of G.pl)p.sup.big=0;
+  if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
   G.figTotal=G.pl.map(p=>Object.assign({},p.sup));
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
   TT.forEach((d,t)=>{if(d.set==='base'||(d.set==='ic'&&ex.ic)||(d.set==='tb'&&ex.tb)){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&start<0){start=t;continue}main.push(t)}}
     if(d.set==='river'&&ex.river){if(d.spring)spring=t;else if(d.lake)lake=t;else for(let c=0;c<d.c;c++)river.push(t)}});
   G.stack=shuffle(main);G.total=main.length+(ex.river?river.length+2:1);
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
+  if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(ex.river){G.rstack=shuffle(river);G.lake=lake;place(spring,0,0,0);G.rv={x:0,y:0,d:1,lt:0};lg('The river rises at its spring. River tiles come first. Each must continue the river. It cannot turn the same way twice.','big')}
   else place(start,0,0,0);
   G.first=o.first!=null?o.first:o.draw?rnd(np):0;   // a normal game draws who starts; lessons, story and tests start with seat 1
@@ -68,7 +72,7 @@ function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.o
     for(const [hh,nh] of [[2*s,2*OPP(s)+1],[2*s+1,2*OPP(s)]]){const a=HALFSEG[t][(hh-2*r+8)%8],b=HALFSEG[N.t][(nh-2*N.r+8)%8];if(a>=0&&b>=0)merge(s0+a,N.s0+b)}}
   G.stats.placed++}
 // ---------- placement rules ----------
-function canPlace(t,r,x,y){const k=key(x,y);if(G.tiles[k])return false;let nb=0;
+function canPlace(t,r,x,y){const k=key(x,y);if(G.tiles[k])return false;if(G.fix&&G.fix.t===t&&r!==G.fix.r&&!isRiver(t))return false;let nb=0;
   for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;nb++;if(edgeT(t,r,s)!==edgeT(N.t,N.r,OPP(s)))return false}
   if(!nb)return false;
   if(isRiver(t)){const rv=G.rv;if(!rv)return false;if(x!==rv.x+DX[rv.d]||y!==rv.y+DY[rv.d])return false;const ws=TT[t].V[0].map(e=>(e+r)%4);if(!ws.includes(OPP(rv.d)))return false;
@@ -81,10 +85,12 @@ const SYMR=TT.map((d,t)=>{const seen=new Set(),o=[];for(let r=0;r<4;r++){const s
 function symRots(t){return SYMR[t]}
 // ---------- turns ----------
 function drawNext(){if(G.rstack.length)return G.rstack.shift();if(G.lake!=null){const t=G.lake;G.lake=null;return t}if(G.stack.length)return G.stack.shift();return null}
+function nextTile(){if(G.rstack.length)return G.rstack[0];if(G.lake!=null)return G.lake;if(G.stack.length)return G.stack[0];return null}
 function tilesLeft(){return G.stack.length+G.rstack.length+(G.lake!=null?1:0)}
 function nextPlayer(first){const p=first?G.first||0:(G.cur.p+1)%G.np;startTurn(p,false)}
 function startTurn(p,bonus){if(G.over)return;let t;
   while(true){t=drawNext();if(t==null){finish();return}
+    if(G.rules&&G.rules.noturn){const sr=symRots(t);G.fix={t,r:sr[rnd(sr.length)]}}
     if(legalPlacements(t).length)break;
     if(isRiver(t)&&G.rstack.length&&G.rstack.some(x=>x!==t)){G.rstack.push(t);lg(`The river tile “${TT[t].n}” fits nowhere yet. It goes back in the river pile.`);continue}
     G.disc.push(t);G.stats.discards++;lg(`“${TT[t].n}” fits nowhere. It is set aside and you draw again.`,'bad');fx('discard')}
@@ -99,9 +105,9 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   // mason: does this tile extend the road/town that holds my mason?
   if(G.ex.tb&&!c.bonus){const b=G.figs.find(f=>f.p===c.p&&f.k==='bld');if(b){const T=G.tiles[c.k];const br=find(b.s);if(TSEG[t].some((s,i)=>(s.ty==='C'||s.ty==='R')&&find(T.s0+i)===br)){c.bonusEarned=true;lg(`${p.nm}’s mason earns an extra turn after this one.`,'good')}}}
   if(!figMoves(c.p).some(x=>x.act!=='skip')){finishTurn()}}
-function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;
+function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;const nf=G.rules&&G.rules.nofield;
   const ab=abbotOut(pi);if(ab!=null)o.push({act:'abb'});
-  segsOf(T.t).forEach((s,i)=>{const root=find(T.s0+i),fs=figsIn(root);
+  segsOf(T.t).forEach((s,i)=>{if(nf&&s.ty==='F')return;const root=find(T.s0+i),fs=figsIn(root);
     if(!fs.length&&p.sup.abb>0&&(s.ty==='G'||s.ty==='M'))o.push({act:'fig',k:'abb',l:i});
     if(!fs.length&&s.ty!=='G'){if(p.sup.f>0)o.push({act:'fig',k:'f',l:i});if(p.sup.big>0)o.push({act:'fig',k:'big',l:i})}
     const mine=fs.some(f=>f.p===pi&&(f.k==='f'||f.k==='big'));

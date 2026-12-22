@@ -59,7 +59,7 @@
    "color": "#3a5d3a"
   },
   "hazel": {
-   "name": "Hazel, the Ash Warden"
+   "name": "Hazel"
   },
   "ward": {
    "name": "Ward Elder Rowan",
@@ -124,9 +124,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     6.8,
+     4.3,
+     2.6
     ]
    },
    "twist": null,
@@ -201,9 +201,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     5.7,
+     3.5,
+     2.2
     ]
    },
    "twist": null,
@@ -278,9 +278,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     6.2,
+     3.7,
+     2.5
     ]
    },
    "twist": null,
@@ -357,9 +357,9 @@
      "Pip"
     ],
     "noise": [
-     4,
-     2.5,
-     1.5
+     6.3,
+     4.3,
+     3.1
     ]
    },
    "twist": null,
@@ -411,7 +411,7 @@
    "boss": true,
    "stop": {
     "line": "A fence crosses the whole road. It comes down if your valley beats Bram's.",
-    "new": "A rival with a plan: watch which tiles he takes.",
+    "new": "A rival with a plan: watch which tiles he takes. Bram goes for the gold-rimmed tiles and spends his acorns.",
     "after": "The fence is down. Bram walks with you, only to see where his posts go."
    },
    "opponent": {
@@ -436,9 +436,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     4.9,
+     2.9,
+     1.6
     ]
    },
    "twist": {
@@ -525,9 +525,9 @@
     },
     "others": [],
     "noise": [
-     4,
+     4.2,
      2.5,
-     1.5
+     1.3
     ]
    },
    "twist": null,
@@ -602,9 +602,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     3.1,
+     2.4,
+     1.9
     ]
    },
    "twist": null,
@@ -679,9 +679,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     3.1,
+     2.1,
+     1.4
     ]
    },
    "twist": null,
@@ -758,9 +758,9 @@
      "Linnet"
     ],
     "noise": [
-     4,
-     2.5,
-     1.5
+     5.7,
+     4.1,
+     2.8
     ]
    },
    "twist": null,
@@ -812,7 +812,7 @@
    "boss": true,
    "stop": {
     "line": "Quill has written this valley down as empty. Empty land is sold on Friday.",
-    "new": "Bears now live in threes: exactly 3 score 10.",
+    "new": "Bears now live in threes: exactly 3 score 10. Quill goes for the widest land of every kind.",
     "after": "The map now says: not empty."
    },
    "opponent": {
@@ -837,9 +837,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     4.1,
+     2.7,
+     1.6
     ]
    },
    "twist": {
@@ -934,9 +934,9 @@
    "twist": null,
    "goal": {
     "type": "score",
-    "value": 80,
+    "value": 85,
     "winNotNeeded": true,
-    "text": "Score 80 points: on Easy 70, on Hard 85."
+    "text": "Score 85 points: on Easy 82, on Hard 88."
    },
    "hints": false,
    "stars": [
@@ -947,11 +947,11 @@
      }
     },
     {
-     "text": "Score 90 or more",
+     "text": "Score 95 or more",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 90
+      "v": 95
      }
     },
     {
@@ -1004,9 +1004,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     3.0,
+     2.0,
+     1.2
     ]
    },
    "twist": null,
@@ -1081,9 +1081,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     2.9,
+     1.9,
+     1.1
     ]
    },
    "twist": null,
@@ -1160,9 +1160,9 @@
      "Bram"
     ],
     "noise": [
-     4,
-     2.5,
-     1.5
+     4.6,
+     3.3,
+     2.0
     ]
    },
    "twist": null,
@@ -1214,7 +1214,7 @@
    "boss": true,
    "stop": {
     "line": "Nobody goes up the mountain, says Oake. It burned, and nothing is there.",
-    "new": "Four players at one market.",
+    "new": "Four players at one market. Oake goes for bears and wide forests.",
     "after": "You may pass. Take a coat."
    },
    "opponent": {
@@ -1242,9 +1242,9 @@
      "Linnet"
     ],
     "noise": [
-     4,
-     2.5,
-     1.5
+     5.0,
+     3.9,
+     2.7
     ]
    },
    "twist": {
@@ -1331,9 +1331,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     2.0,
+     1.4,
+     0.9
     ]
    },
    "twist": null,
@@ -1408,9 +1408,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     2.2,
+     1.3,
+     0.4
     ]
    },
    "twist": null,
@@ -1485,9 +1485,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     2.8,
+     1.6,
+     0.3
     ]
    },
    "twist": null,
@@ -1562,9 +1562,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     2.3,
+     1.3,
+     0.1
     ]
    },
    "twist": null,
@@ -1616,11 +1616,11 @@
    "boss": true,
    "stop": {
     "line": "Somebody has waited here all winter. She does not look pleased.",
-    "new": "Bears now fill big dens: 2, 3 or 4 together score 5, 8 or 13.",
+    "new": "Bears now fill big dens: 2, 3 or 4 together score 5, 8 or 13. Hazel takes the animal that you need most.",
     "after": "Up in spring, down in autumn. The road is open."
    },
    "opponent": {
-    "name": "Hazel, the Ash Warden",
+    "name": "Hazel",
     "cast": "hazel",
     "personality": "Sees what you need and takes it first.",
     "aiLevel": "hard",
@@ -1641,9 +1641,9 @@
     },
     "others": [],
     "noise": [
-     4,
-     2.5,
-     1.5
+     2.0,
+     1.1,
+     0
     ]
    },
    "twist": {

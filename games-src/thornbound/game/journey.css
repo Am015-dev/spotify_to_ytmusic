@@ -14,3 +14,5 @@
 /* the story's stage: the hall's burgundy curtain, parchment label */
 .tb-tale{--gxs-room:#2c3a26;--gxs-cloth:#8c2331;--gxs-cloth2:#6f1826;--gxs-sky:#c5dede;--gxs-paper:#f6ecd0;--gxs-ink:#23170f;--gxs-go:#8c2331;--gxs-go-ink:#fff6e0;--gxs-mark:#8c2331;--gxs-mark-off:#d8c69a;--gxs-font:'TB Body','EB Garamond',Georgia,serif}
 .tb-tale .gxs-stage,.tb-tale .gxs-label{border:2px solid #23170f}.tb-tale .gxs-text{font-weight:600}
+/* while the map is open the game under it is out of reach, for fingers and for the Tab key */
+body:has(> .gxc.gxj-on:not([hidden])) [data-gx]{visibility:hidden}

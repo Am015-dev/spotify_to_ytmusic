@@ -16,7 +16,8 @@
   // terrain on edge i of a placed tile
   function edgeT(c, i) { return c.t.length === 1 ? c.t[0] : (((i - c.rot) % 6 + 6) % 6 < 3 ? c.t[0] : c.t[1]); }
   W.edgeT = edgeT;
-  function nb(key) { var p = pk(key); return DIRS.map(function (d) { return k(p[0] + d[0], p[1] + d[1]); }); }
+  var NB = {};   // the six neighbours of a cell never change: worked out once, never written to
+  function nb(key) { if (NB[key]) return NB[key]; var p = pk(key); return (NB[key] = DIRS.map(function (d) { return k(p[0] + d[0], p[1] + d[1]); })); }
   W.nb = nb;
   function drawTok(G) {
     var tot = 0, a; for (a in G.bag) tot += G.bag[a]; if (!tot) return null;
@@ -185,8 +186,8 @@
     var seen = {}, best = [];
     for (var c in env) if (!seen[c] && env[c].t.indexOf(t) >= 0) {
       var g = [], st = [c]; seen[c] = 1;
-      while (st.length) { var x = st.pop(); g.push(x); var p = pk(x);
-        for (var d = 0; d < 6; d++) { var n = k(p[0] + DIRS[d][0], p[1] + DIRS[d][1]); if (seen[n] || !env[n]) continue; if (edgeT(env[x], d) === t && edgeT(env[n], (d + 3) % 6) === t) { seen[n] = 1; st.push(n); } } }
+      while (st.length) { var x = st.pop(); g.push(x); var ns = nb(x);
+        for (var d = 0; d < 6; d++) { var n = ns[d]; if (seen[n] || !env[n]) continue; if (edgeT(env[x], d) === t && edgeT(env[n], (d + 3) % 6) === t) { seen[n] = 1; st.push(n); } } }
       if (g.length > best.length) best = g;
     }
     if (info) info.cells = best;
