@@ -5,10 +5,11 @@ const A = Object.fromEntries(process.argv.slice(2).map(x => x.split('='))), SZ =
 (async () => { let good = true; for (const z of SZ) {
   const [w, h] = z.split('x').map(Number), touch = w < 600, b = await chromium.launch(), c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }); await turbo(c);
   const p = await c.newPage(), errs = [], miss = {}; p.on('pageerror', e => errs.push(e.message)); let taps = 0;
-  const tap = async s => { const e = (/data-(row|ci|refuge)=/.test(s) && await p.$('#dock.on ' + s)) || await p.$(s); if (!e || !await e.isVisible()) { miss[s.replace(/"\d.*?"/g, '#')] = (miss[s.replace(/"\d.*?"/g, '#')] || 0) + 1; return false; } await e.scrollIntoViewIfNeeded(); const r = await e.boundingBox(); const x = r.x + r.width / 2, y = r.y + r.height / 2; touch ? await p.touchscreen.tap(x, y) : await p.mouse.click(x, y); taps++; await tick(p, 120); return true; };
+  const tap = async s => { const e = (/data-(row|ci|refuge)=/.test(s) && await p.$('#dock.on ' + s)) || await p.$(s); if (!e || !await e.isVisible()) { miss[s.replace(/"\d.*?"/g, '#')] = (miss[s.replace(/"\d.*?"/g, '#')] || 0) + 1; return false; } await e.scrollIntoViewIfNeeded(); const r = await e.boundingBox(); const x = r.x + r.width / 2, y = r.y + r.height / 2; touch ? await p.touchscreen.tap(x, y) : await p.mouse.click(x, y); taps++; await tick(p, 2500); return true; };
   const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, z + '-' + n + '.png') }); };
   await p.goto('file://' + path.join(__dirname, 'meadowfold.html')); await tick(p, 400);
   await tap('.opts summary'); for (const [k, v] of Object.entries(A)) await tap(`[data-set="${k}"][data-v="${v}"]`); await shot('0-options'); await tap('#goB'); await tick(p, 400);
+  await p.evaluate(() => { G.seats[0].style = { refuge: 1, echo: .5, spirit: .5 }; });   // the test player likes what the box brings
   const page = async (tab, sel) => { if (await p.$(sel + ':visible')) return true; if (await p.$(`#strip [data-tab="${tab}"]:visible`)) await tap(`#strip [data-tab="${tab}"]`); for (let i = 0; i < 4 && !await p.$('#strip ' + sel); i++) { if (await p.$('#spAll')) { await tap('#spAll'); break; } if (!await p.$('#spNext')) break; await tap('#spNext'); } return !!await p.$(sel); };
   let turns = 0, stuck = 0, kinds = {}, S = null, seen = {};
   for (let i = 0; i < 1500; i++) {
@@ -27,8 +28,8 @@ const A = Object.fromEntries(process.argv.slice(2).map(x => x.split('='))), SZ =
     kinds[m.t] = (kinds[m.t] || 0) + 1;
   }
   await shot('8-last'); await tick(p, 1500); await shot('9-result');
-  const r = await p.evaluate(() => ({ over: G.over, side: G.side, sc: G.result && G.result.scores.map(s => s.total), shown: (document.querySelector('#rs .rsc') || {}).innerText, wide: document.documentElement.scrollWidth > innerWidth + 1 }));
+  const r = await p.evaluate(() => ({ over: G.over, side: G.side, box: { refuges: (G.seats[0].ref || []).filter(r => r.done).length, lastCubes: (G.seats[0].ref || []).reduce((a, r) => a + r.cubes.length, 0), echoes: Object.keys(G.seats[0].echo || {}).length, shared: Object.keys(G.seats[0].echo || {}).filter(k => G.seats[0].cubes[k]).length, spirit: G.seats[0].spirit && G.seats[0].spirit.placed ? G.seats[0].spirit.id : 0 }, sc: G.result && G.result.scores.map(s => s.total), shown: (document.querySelector('#rs .rsc') || {}).innerText, wide: document.documentElement.scrollWidth > innerWidth + 1 }));
   await p.evaluate(() => GXR.open('boxes')).catch(e => errs.push(e.message)); await tick(p, 300); await shot('7-rules');
   const ok = r.over && !errs.length && !r.wide && !!r.shown; good = good && ok; await b.close();
-  console.log((ok ? 'PASS ' : 'FAIL ') + z + ' ' + JSON.stringify(A) + ' side ' + r.side + ': ' + turns + ' turns, ' + taps + ' taps, moves ' + JSON.stringify(kinds) + ', points ' + (r.sc || []).join('/') + (Object.keys(miss).length ? ' missed ' + JSON.stringify(miss) : '') + (errs.length ? ' ERR ' + errs.slice(0, 3).join(' | ') : ''));
+  console.log((ok ? 'PASS ' : 'FAIL ') + z + ' ' + JSON.stringify(A) + ' side ' + r.side + ': ' + turns + ' turns, ' + taps + ' taps, moves ' + JSON.stringify(kinds) + ', built ' + JSON.stringify(r.box) + ', points ' + (r.sc || []).join('/') + (Object.keys(miss).length ? ' missed ' + JSON.stringify(miss) : '') + (errs.length ? ' ERR ' + errs.slice(0, 3).join(' | ') : ''));
 } process.exit(good ? 0 : 1); })();

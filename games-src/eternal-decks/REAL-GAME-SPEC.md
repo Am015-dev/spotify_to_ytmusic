@@ -26,7 +26,7 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 - R2 Each player has a 5-card Starting Deck: 1-5 in their own colour; shuffle it, draw 3 as the hand, the other 2 are the face-down Player Deck. STATED(HTP: 5 cards, 3 drawn; RB: 1-5 in player colour)
 - R3 Each player has 2 Signal stones. STATED(HTP)
 - R4 Two players: each also shuffles a second colour's Starting Deck, removes 3 unseen and puts the other 2 under their Player Deck (7 cards). STATED(RB)
-- R5 Three players: 6 Gems. The recipes "any two" and "any three" are not in the game. STATED(CO, RB: 6 Gems); which two recipes go is DESIGNED (no source names the six)
+- R5 Three players: 6 Gems. The recipes "any two" and "any three" are not in the game. STATED(CO, RB: 6 Gems) (the 3 player card in the rule book shows these six)
 - R6 Each of the 3 rows has 7 spaces. Three sleeping Eternals stand at the right end, so lap 1 has 4 open spaces, then 5, 6 and 7 as Eternals leave. STATED(CO, RB)
 - R7 Beginner rows: top = Summit (each number higher than the last), middle = Hollow (each lower), bottom = Hearth (no order), the same on all four laps. Other levels: see L1-L4. STATED(HTP, RB, CO)
 - R8 The River Bonus pile holds 3 River Prisms on top of the Last Light card. STATED(RB)
@@ -76,7 +76,7 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 - R38 Brewmother: make any unused Gem without spending cards (not the 1-5-9 recipe). STATED(RB)
 - R39 Mirrorveil: put a Prism card from the discard pile back on the River Bonus pile. STATED(RB)
 - R40 Mazehorn: swap it with any card on the Field, also in a closed row, but never the Hearth bonus card; it counts as a Prism there and the swapped card goes to your hand. In the hand it is a power card, so the no-Prism curse does not stop the swap. STATED(RB, PUB); the new place is not checked against the row rule. DESIGNED
-- R41 Deepcoil: take any one or two cards from the River into your hand (22 Dec: was only the last two, our own limit). STATED(RB)
+- R41 Deepcoil: take any two cards from the River into your hand, one when only one lies there. STATED(BOOK, 4th edition)
 
 ## Stars (Stage A: gain 4 of 6)
 - R42 A Gem given to the 1st, 2nd or 3rd woken Eternal: Star. STATED(RB)
@@ -119,31 +119,5 @@ The rules are not tuned to these numbers. Random play must lose; the rest is rep
 | Expert | 24% | 1% | 1% | 0% |
 Before 22 Dec (rows one space short, 7 Gems for three players, invented prism rule): 60% / 55% / 67% on the only level.
 
-## Stage B: the Ghost Quarter (engine option `stage: 'B'`; off in the UI until it is tuned and has screens)
-Each rule id (B1...) has a unit test with the same id in `rules-test.js`. Stage A rules apply unless a B rule changes them.
-Our names: Ghost Quarter (top-row card stack); its four row cards Keep, Mist, Thornwood, Lantern Fair; Key; Stage card; purple Star cards.
-Ghost Quarter Eternals (curse, power): Wailing Shade [no 5s or 7s; everyone shows their hand], Bone Warden [no 2s or 8s; get back one Favor],
-Hex Mother [no Prism cards; make a Gem for free], Night Count [no purple; no power card, 8 number cards].
-- B1 Win by gaining 4 Keys; each Key comes from waking one Ghost Quarter Eternal. Stars do not win Stage B. STATED(RB, FAQ)
-- B2 Top row: the four Ghost Quarter Eternals (each carries a Key) on 7 spaces, so lap 1 has 3 open spaces, then 4, 5, 6 (count not stated: DESIGNED). Middle row = Hollow (Ashwing, Saltsinger, Hollow Crown); bottom row = Hearth (Mirrorveil, Mazehorn, Deepcoil). STATED(RB: four B Eternals in the top row); the middle/bottom Eternals and rules are DESIGNED (RB: "per the difficulty table", not given)
-- B3 The four row cards are shuffled into a stack on the top row, the top one face up; when the row wakes an Eternal the next card turns up. STATED(RB, FAQ)
-- B4 Row cards replace R17/R18 on the top row. Keep: each number higher, one colour. Mist: every card the same number, no colour twice in a row. Thornwood: one colour, neighbours 3 or more apart (no same number). Lantern Fair: any order with R17. Purple fits any colour but never resets the row colour; a two-colour card fits if it has the colour. STATED(RB, FAQ); two-colour fit is DESIGNED. Lantern Fair's "one or two cards per turn" rule is NOT built yet (DESIGNED simplification).
-- B5 The first Ghost Quarter waking puts that Eternal on the Stage card (not the Waking line) and gains its Key; its 8 cards go under the waker's deck (R23). STATED(RB)
-- B6 The Stage card Eternal's curse is active until the Stage card's Gem covers it. STATED(RB)
-- B7 The Stage card has its own two recipes, reusable: one 4, or any two cards. Regular recipes cannot cover it. STATED(RB); a Prism counting as a 4 follows R31 (DESIGNED)
-- B8 Each later Ghost Quarter waking: the Stage card Gem comes off, the old Eternal moves to the Waking line with its curse active again, and the new one takes the Stage card and its Key. STATED(RB, FAQ)
-- B9 Stage A power cards go to the discard pile (no Crown stand) and each gives a Star Bonus after its power. STATED(RB)
-- B10 Stars (5 prepared; the 5th stacks): Gem on woken Eternal 1-3, 4-6, 7-9, and the 1-5-9 Gem. STATED(RB: 5 Stars); the four sources are DESIGNED (RB lists no Stage B sources)
-- B11 Each Star gives a Star Bonus: the active player takes one of the 9 purple Star cards (1-9) of their choice into hand. STATED(RB); numbers 1-9 are DESIGNED
-- B12 The Hearth 4th-lap Star is not used. STATED(RB)
-- B13 The 4th Key wins at once (R15 order applies). STATED(FAQ)
-- B14 Night Count has no power card: 6 numbers and 2 Prisms. PUBLISHED (R10). The four Ghost Quarter Eternals use the same decks as their Stage A selves.
-
-Stage B balance (node rules-test.js, 200 games each): random 0/0/0%; habits bot 15% (2p), 2% (3p), 1% (4p). It has no screens yet, so it stays off in the UI.
-
-## Stages C to F: not in the game
-Until 22 Dec 2026 Stage C (Riddles) and Stage D (Gatekeeper) had rules we made up. They are removed.
-What is known, and what stops us from building them faithfully:
-- Stage C: a row whose numbers mirror each other lies on top on every lap; two stacks of puzzle cards, levels 1 to 4; matching a puzzle on the rows gives the Key of its level. Missing: the 16 puzzle patterns.
-- Stage D: a gatekeeper with 20 HP acts after the last player's turn; a number card laid on a skull of its colour does its number in damage; each Key needs 20, 15, 10 or 5 damage points as printed. Missing: the make-up of its deck (skulls per colour, count of each action card) and the first Key's exact steps (sources disagree: every 20 damage, or marks at 15, 10, 5 and 0).
-- Stage E (own tasks, silence) and Stage F (mixed goals): partly known, not built.
+## Stages B to F, Dusk versions, Pro, Practice, Solo
+See STAGES.md (from the free rule book, 4th edition).

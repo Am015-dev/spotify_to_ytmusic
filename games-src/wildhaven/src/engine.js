@@ -283,6 +283,7 @@ var WH = (function () {
   function vpOf(p) { return p.appeal + 2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0) - (p.meet || 114); }   // p.meet: optional short-game finish line
 
   // ---------------------------------------------------------------- setup
+  function mapOrder(n, first) { var o = []; for (var i = n - 1; i >= 0; i--) o.push((first + i) % n); return o; }   // players + 1 maps on the table: the last player picks first
   function newGame(o) {
     o = o || {};
     var n = o.players || (o.seats ? o.seats.length : 2), solo = n === 1;
@@ -407,7 +408,7 @@ var WH = (function () {
     var twice = !!p.mult[a]; if (twice) { p.mult[a]--; if (!p.mult[a]) delete p.mult[a]; }
     log(G, s, 'uses ' + NAMES_ACT(a) + ' at strength ' + st, why || (x ? x + (x > 1 ? ' X-tokens' : ' X-token') : ''));
     var side = upg(p, a) && !p.upNext[a] ? 2 : 1, list = [{ k: 'action', seat: s, a: a, st: st, side: side }];
-    if (twice) list.push({ k: 'action', seat: s, a: a, st: st, side: side, again: true });
+    if (twice) list.push({ k: 'again', seat: s, a: a, st: st, side: side });
     return list.concat([{ k: 'moveCard', seat: s, a: a }, { k: 'after', seat: s }]);
   }
   function useOptions(G, s, a) {   // [{x, st}]: the X-tokens worth spending on that card now
@@ -452,6 +453,10 @@ var WH = (function () {
     } else if (e.a === 'assoc') push(G, { k: 'assoc', seat: e.seat, st: st, side: side, left: st, done: [], n: 0, don: false });
     else if (e.a === 'sponsors') push(G, { k: 'sponsors', seat: e.seat, st: st, side: side, left: side === 2 ? st + 1 : st, n: 0 });
   } };
+  H.again = {   // Double token: the second action is a choice; the token is spent either way
+    moves: function (G, e) { return feasible(G, e.seat, e.a, e.st) ? [{ t: 'again', yes: true }, { t: 'again', yes: false }] : []; },
+    apply: function (G, e, mv) { if (mv.yes) push(G, { k: 'action', seat: e.seat, a: e.a, st: e.st, side: e.side }); }
+  };
   H.endTurn = { auto: function (G, e) {
     var s = e.seat, p = P(G, s);
     p.upNext = {};
@@ -1016,7 +1021,7 @@ var WH = (function () {
     adjCount: adjCount, mapInfo: mapInfo, vpOf: vpOf, nameOf: nameOf, NAMES_ACT: NAMES_ACT, ANIM_TBL: ANIM_TBL, CARDS_TBL: CARDS_TBL, projectsInPlay: projectsInPlay, projCount: projCount, feasible: feasible };
   FX.install(API);
 
-  return { newGame: newGame, legal: legal, apply: apply, flow: flow, toMove: toMove, score: score, vp: function (G, s) { return vpOf(G.pl[s]); }, isOver: function (G) { return G.over; },
+  return { newGame: newGame, mapOrder: mapOrder, legal: legal, apply: apply, flow: flow, toMove: toMove, score: score, vp: function (G, s) { return vpOf(G.pl[s]); }, isOver: function (G) { return G.over; },
     clone: clone, view: view, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, kitchenIncome: kitchenIncome, kioskLane: kioskLane, mapPower: function (G, s) { return mapPower(P(G, s)); }, finalPoints: finalPoints, finalCount: finalCount, legalPlacements: legalPlacements,
     animalCost: animalCost, reqOk: reqOk, homes: homes, sponsorOk: sponsorOk, projectSlots: projectSlots, donationCost: donationCost, feasible: feasible,
     folderMax: folderMax, finish: finish, zoosFor: function (G, s, id) { return zoosFor(P(G, s), CARD[id]); }, leftover: leftover, KINDS: KINDS, CARD: CARD, DATA: D, MAP: M, API: API };

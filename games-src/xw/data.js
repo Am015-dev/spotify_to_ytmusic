@@ -9,7 +9,7 @@ const SHIPS={
 // ability keys (ab) are implemented in engine hooks; t is the card text shown to players
 const PILOTS={
   kael:{n:'Kael Varro',ship:'lancer',ps:8,pts:28,u:['T','Tp','M'],uniq:1,uid:'kael',ab:'kael',t:'When defending, you may turn 1 focus result into an evade.'},
-  brink:{n:'Tomas Brink',ship:'lancer',ps:5,pts:25,u:['Tp','M'],uniq:1,ab:'brink',t:'Friends at range 1 are safe if the attacker could hit you instead.'},
+  brink:{n:'Tomas Brink',ship:'lancer',ps:5,pts:25,u:['Tp','M'],uniq:1,ab:'brink',t:'Once per game, at the start of combat, stand guard: this round friends at range 1 are safe from any attacker that could hit you instead.'},
   ember:{n:'Ember Squadron Pilot',ship:'lancer',ps:4,pts:23,u:['Tp','M']},
   cadet:{n:'Cadet Pilot',ship:'lancer',ps:2,pts:21,u:['Tp','M']},
   knife:{n:'"Knifepoint"',ship:'talon',ps:7,pts:17,u:['T'],uniq:1,ab:'knife',t:'When attacking at range 1, roll 1 additional attack die.'},
@@ -28,7 +28,7 @@ const UPGRADES={
 // ---- damage deck (33 cards). k is the engine hook, tr the trait (Ship / Pilot), fix = repair action roll that flips it facedown ----
 const DAMAGE={
   rupture:{n:'Hull Rupture',tr:'Ship',k:'direct',t:'This card counts as 2 damage against your hull.',x:7},
-  flash:{n:'Flash Blindness',tr:'Pilot',k:'blinded',t:'The next time you attack, you cannot modify your attack dice. Then flip this card facedown.',x:2},
+  flash:{n:'Flash Blindness',tr:'Pilot',k:'blinded',t:'The next time you attack, roll no attack dice. Then flip this card facedown.',x:2},
   cfire:{n:'Cockpit Fire',tr:'Ship',k:'fire',t:'At the start of each combat phase, roll 1 attack die: on a hit, suffer 1 damage. Action: flip this card facedown.',x:2,fix:'any'},
   canopy:{n:'Shattered Canopy',tr:'Pilot',k:'cockpit',t:'After the round you receive this card, your pilot skill counts as 0.',x:2},
   stutter:{n:'Engine Stutter',tr:'Ship',k:'engine',t:'All your turn maneuvers count as red maneuvers.',x:2},

@@ -7,10 +7,10 @@ var WH_EFFECTS = (function () {
   function cardsOf(G, s, kind) { return G.pl[s].hand.filter(function (c) { return E.CARD[c] && E.CARD[c].type === kind; }); }
   function rivalsAhead(G, s, track) { var me = P(G, s)[track]; return G.pl.filter(function (q, i) { return i !== s && q[track] > me && hittable(G, i); }).map(function (q) { return q.seat; }); }
   function hittable(G, i) { var q = P(G, i); return q.appeal >= 5 && !E.hasSp(q, 225); }
-  function most(G, s, track, min) {   // rival with the most of a track (ties: nearest clockwise)
-    var best = -1, bv = -1;
-    for (var d = 1; d < G.n; d++) { var i = (s + d) % G.n, v = P(G, i)[track]; if (v >= (min || 0) && v > bv && hittable(G, i)) { bv = v; best = i; } }
-    return best >= 0 && bv >= P(G, s)[track] ? best : -1;   // the zoo with the most; if that is mine: no effect
+  function leaders(G, s, track, min) {   // the rivals with the most of a track, clockwise: several when they tie (the attacker chooses)
+    var best = [], bv = -1;
+    for (var d = 1; d < G.n; d++) { var i = (s + d) % G.n, v = P(G, i)[track]; if (v >= (min || 0) && v >= bv && hittable(G, i)) { if (v > bv) best = []; bv = v; best.push(i); } }
+    return bv >= P(G, s)[track] ? best : [];   // the zoo with the most; if that is mine: no effect
   }
   function pool(G, s, cards, keep, why, filter) { E.push(G, { k: 'keepOf', seat: s, pool: cards, keep: keep, why: why, filter: filter || null }); }
 
@@ -89,8 +89,9 @@ var WH_EFFECTS = (function () {
   function hunter(G, s, v, why) { var l = []; for (var i = 0; i < v; i++) { var c = E.drawOne(G); if (c) l.push(c); } pool(G, s, l, 1, why, 'animal'); }
   function pilfer(G, s, tracks, why) {
     if (calm(G)) return E.draw(G, s, tracks.length, why);
-    var done = {};
-    tracks.forEach(function (t) { var v = most(G, s, t, t === 'cons' ? 1 : 0); if (v >= 0 && !done[v]) { done[v] = 1; E.push(G, { k: 'pilf', seat: v, to: s, why: why }); } });
+    var done = {}, tied = [];
+    tracks.forEach(function (t) { var l = leaders(G, s, t, t === 'cons' ? 1 : 0); if (l.length > 1) tied.push(l); else if (l.length && !done[l[0]]) { done[l[0]] = 1; E.push(G, { k: 'pilf', seat: l[0], to: s, why: why }); } });
+    tied.forEach(function (l) { E.push(G, { k: 'target', seat: s, opts: l.filter(function (i) { return !done[i]; }), why: why }); });   // nobody is hit twice by one card
   }
 
   // ---------------------------------------------------------------- icon triggers (an icon is added to a zoo)
@@ -311,6 +312,13 @@ var WH_EFFECTS = (function () {
       },
       apply: function (G, e, mv) { P(G, e.seat).hand.push(mv.p); E.log(G, e.seat, 'takes project ' + E.nameOf(mv.p), e.why); }
     };
+    H.target = {   // several rivals tie for the most: the attacker chooses one
+      moves: function (G, e) { return e.opts.map(function (i) { return { t: 'target', who: i }; }); },
+      apply: function (G, e, mv) {
+        G.pend.forEach(function (q) { if (q.k === 'target') q.opts = q.opts.filter(function (i) { return i !== mv.who; }); });
+        E.push(G, { k: 'pilf', seat: mv.who, to: e.seat, why: e.why });
+      }
+    };
     H.pilf = {   // the victim decides: 1 random hand card or 5 money
       moves: function (G, e) {
         var p = P(G, e.seat), out = [];
@@ -352,10 +360,8 @@ var WH_EFFECTS = (function () {
     };
     H.trance = {   // Hypnosis: use a slot 1-3 card of the rival with the most appeal
       moves: function (G, e) {
-        var t = most(G, e.seat, 'appeal', 5), out = [{ t: 'skip' }];
-        if (t < 0) return out;
-        var q = P(G, t);
-        q.slots.slice(0, 3).forEach(function (k, i) {   // X-tokens may be added; strengths that change nothing are left out
+        var out = [{ t: 'skip' }];
+        leaders(G, e.seat, 'appeal', 5).forEach(function (t) { var q = P(G, t); q.slots.slice(0, 3).forEach(function (k, i) {   // X-tokens may be added; strengths that change nothing are left out
           var last = null;
           for (var x = 0; x <= P(G, e.seat).x; x++) {
             var st = Math.max(0, i + 1 + x - (q.constr[k] ? 2 : 0));
@@ -363,7 +369,7 @@ var WH_EFFECTS = (function () {
             last = st; out.push({ t: 'trance', who: t, a: k, x: x });
             if ((k === 'cards' || k === 'animals') && st >= 5) break;
           }
-        });
+        }); });
         return out;
       },
       apply: function (G, e, mv) {

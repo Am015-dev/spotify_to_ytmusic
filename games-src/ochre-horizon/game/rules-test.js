@@ -15,7 +15,7 @@ t('208 project cards', () => D.cards.length === 208 || D.cards.length);
 t('12 corporations + 1 beginner', () => (D.corps.filter(c => !c.beginner).length === 12 && D.corps.filter(c => c.beginner).length === 1) || 'bad');
 t('61 map spaces in rows 5-6-7-8-9-8-7-6-5', () => M.order.length === 61 && M.ROWS.map(r => r.length).join() === '5,6,7,8,9,8,7,6,5' || M.order.length);
 t('12 ocean spaces', () => M.order.filter(s => M.spaces[s].ocean).length === 12 || M.order.filter(s => M.spaces[s].ocean).length);
-t('4 named volcanic spaces, 1 reserved city site, 2 off-map spaces', () => M.order.filter(s => M.spaces[s].volcanic).length === 4 && M.order.filter(s => M.spaces[s].reserved).length === 1 && Object.keys(M.OFFMAP).length === 2 || 'bad');
+t('4 named volcanic spaces, 1 reserved city site, 2 off-map spaces', () => M.order.filter(s => M.spaces[s].volcanic).length === 4 && M.order.filter(s => M.spaces[s].reserved).length === 1 && Object.keys(M.OFFMAP).filter(s => !M.OFFMAP[s].sister).length === 2 || 'bad');
 t('5 milestones, 5 awards', () => M.MILESTONES.length === 5 && M.AWARDS.length === 5 || 'bad');
 t('every space has 2-6 neighbours', () => M.order.every(s => M.spaces[s].adj.length >= 2 && M.spaces[s].adj.length <= 6) || 'bad');
 t('no card name copies a corp name', () => { const n = new Set(D.corps.map(c => c.name)); return D.cards.every(c => !n.has(c.name)) || 'dup'; });

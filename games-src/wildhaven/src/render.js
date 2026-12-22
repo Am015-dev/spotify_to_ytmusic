@@ -517,6 +517,8 @@ var WHR = (function () {
       case 'assert': return 'Claim ' + nm(mv.p);
       case 'trance': return 'Copy ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival') + "'s " + actName(mv.a) + plusX(mv);
       case 'pilf': return 'Give ' + mv.give;
+      case 'target': return 'Take from ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival');
+      case 'again': return mv.yes ? 'Yes, do ' + actName(G.pend[G.pend.length - 1].a) + ' again' : 'No, once is enough';
       case 'drive': return 'Push ' + actName(mv.a) + plusX(mv);
       case 'driveX': return 'Push ' + actName(mv.a) + ' (X-token)';
       case 'waza': return mv.o === 'small' ? 'Small animals' : 'Large animals';

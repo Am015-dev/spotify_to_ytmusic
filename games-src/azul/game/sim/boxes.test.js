@@ -51,3 +51,28 @@ test('O6 declining keeps the chip for a later tile; the floor penalty and the en
   assert.equal(p.st.place,pp.st.place+1);assert.equal(p.st.floor,pp.st.floor);assert.deepEqual(e.endBonus(p),e.endBonus(pp));assert.equal(p.score,pp.score+1);ok()});
 test('O7 tiling starts at the Sun seat: seat 1 is asked before seat 0',()=>{const g=start({kilns:'odd'});g.pl[1].lines[0]=give(g,0,1);g.pl[0].lines[0]=give(g,0,1);g.first=1;close(g);
   assert.equal(g.wt.order.join(),'1,0');assert.equal(g.wt.q.p,1);assert.ok(e.validMoves(1).some(m=>m.x2))});
+// glass boards (x3): printed spaces, floor line, bonus box, prisms, the doubling side with the chip
+const SIDES={x2:PRINT_X2(),bonus:PRINT_BONUS()};
+function PRINT_X2(){return Object.entries(e.PRINT.x2).map(([k,v])=>[k.split(',').map(Number),v])}
+function PRINT_BONUS(){return Object.entries(e.PRINT.bonus).map(([k,v])=>[k.split(',').map(Number),v])}
+test('G1 glass: a printed space accepts only its colour; any other free space is free; the 5 printed spaces of both sides are as in PRINT',()=>{
+  for(const side of ['x2','bonus'])for(const [[r,c],k] of SIDES[side]){
+    const g=start({glass:side});assert.equal(e.printAt(r,c),k,side+' '+r+','+c);
+    const j=(k+1)%5;g.pl[0].lines[r]=give(g,k,r+1);close(g);assert.equal(g.wt.q.r,r);
+    const want=[0,1,2,3,4].filter(x=>e.printAt(r,x)<0||e.printAt(r,x)===k);assert.deepEqual(g.wt.q.cells,want,'colour '+k+' on row '+r);assert.ok(g.wt.q.cells.includes(c));
+    const h=start({glass:side});h.pl[0].lines[r]=give(h,j,r+1);close(h);assert.deepEqual(h.wt.q.cells,[0,1,2,3,4].filter(x=>e.printAt(r,x)<0||e.printAt(r,x)===j));assert.ok(!h.wt.q.cells.includes(c),'colour '+j+' refused at '+r+','+c);ok()}
+  assert.equal(e.printAt(0,0),-1);assert.equal(e.printAt(4,4),-1)});
+test('G2 glass: the breakage line of both sides is -1 -1 -2 -4 -5 -7 -10; without the box -1 -2 -4 -6 -8 -11 -14',()=>{const pen=()=>[1,2,3,4,5,6,7].map(n=>e.floorPenalty(n));
+  for(const side of ['x2','bonus']){start({glass:side});assert.deepEqual(pen(),[-1,-1,-2,-4,-5,-7,-10],side)}
+  start({});assert.deepEqual(pen(),[-1,-2,-4,-6,-8,-11,-14])});
+test('G3 doubling side: a lone tile on (0,3) scores 2, with two neighbours in the row 6; bonusOf is 2, 7, 10',()=>{const g=start({glass:'x2'}),p=g.pl[0];
+  assert.equal(e.adjPts(p.wall,0,3),2);p.wall[0][2]=1;p.wall[0][4]=2;assert.equal(e.adjPts(p.wall,0,3),6);p.wall[0][2]=-1;p.wall[0][4]=-1;
+  assert.equal(e.adjPts(p.wall,0,0),1,'other spaces are not doubled');const B=e.bonusOf(p);assert.deepEqual([B.row,B.col,B.colour],[2,7,10])});
+test('G4 bonus side: bonusOf is 3, 10, 12 and no space doubles',()=>{const g=start({glass:'bonus'}),p=g.pl[0];const B=e.bonusOf(p);assert.deepEqual([B.row,B.col,B.colour],[3,10,12]);
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++)assert.equal(e.adjPts(p.wall,r,c),1,r+','+c);ok()});
+test('G5 glass: a prism from an all-prism rack on a printed space counts as its colour',()=>{const g=start({prism:true,glass:'x2'}),p=g.pl[0];p.lines[0]=give(g,5,1);close(g);assert.equal(g.wt.q.r,0);assert.ok(g.wt.q.cells.includes(3));
+  assert.ok(e.performMove({act:'wall',r:0,c:3}).success);assert.equal(p.wall[0][3],13);assert.equal(e.checkInvariants().length,0);
+  const h=start({prism:true,glass:'x2'}),q=h.pl[0];q.lines[0]=give(h,5,1);close(h);assert.ok(e.performMove({act:'wall',r:0,c:0}).success);assert.equal(q.wall[0][0],15,'a plain space keeps the blank-wall prism');ok()});
+test('G6 glass with the odd kiln box: a chip on a printed space gives four times the points',()=>{const g=start({kilns:'odd',glass:'x2'}),p=g.pl[0];p.lines[0]=give(g,3,1);close(g);
+  assert.ok(e.validMoves(0).some(m=>m.c===3&&m.x2===1));assert.ok(e.performMove({act:'wall',r:0,c:3,x2:1}).success);assert.equal(p.st.place,4);assert.equal(p.wall[0][3],3);assert.equal(p.chip,3);ok()});
+test('G7 40 computer games on glass boards: both sides, 2 to 4 players, prism on in half',()=>{for(let i=0;i<40;i++)play({glass:i%2?'x2':'bonus',prism:i%4<2},2+i%3,200+i)});

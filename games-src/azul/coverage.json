@@ -557,37 +557,38 @@
     {
      "what": "Two-sided replacement boards",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Doubling side: printed coloured x2 spaces per board",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Bonus side: printed coloured spaces per board",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Floor spaces with new values, both sides",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
+     "ours": 7,
+     "state": "in",
      "source": "FORUM"
     },
     {
      "what": "Clear frames that hold tiles and marker in place",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "tiles and numbers cannot slip on a screen; the board gets a glass rim instead"
     }
    ],
    "rules": [
@@ -595,64 +596,64 @@
      "rule": "Use the base boards",
      "change": "all players swap to the new boards and agree on one side; other set-up unchanged",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1 G7; box-play.js",
      "source": "BOOK"
     },
     {
      "rule": "Painted wall: every space has its colour",
      "change": "only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1",
      "source": "BOOK"
     },
     {
      "rule": "Printed space",
      "change": "only its own colour may go there (positions in EXPANSION-RULES.md)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1",
      "source": "PHOTO"
     },
     {
      "rule": "Floor penalties -1 -1 -2 -2 -2 -3 -3",
      "change": "-1 0 -1 -2 -1 -2 -3 on both sides (full floor -10)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G2",
      "source": "FORUM"
     },
     {
      "rule": "Doubling side: a placed tile scores its lines",
      "change": "on an x2 space the score of that placement is doubled",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G3",
      "source": "BOOK"
     },
     {
      "rule": "Doubling side: end bonuses 2 / 7 / 10",
      "change": "unchanged",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G3",
      "source": "BOOK"
     },
     {
      "rule": "Bonus side: end bonuses 2 / 7 / 10",
      "change": "3 per row, 10 per column, 12 per colour; no x2 spaces",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G4",
      "source": "BOOK"
     },
     {
      "rule": "End, winner and tie-break",
      "change": "unchanged",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R58 R59 R60; sim/boxes.test.js G7",
      "source": "BOOK"
     }
    ]
