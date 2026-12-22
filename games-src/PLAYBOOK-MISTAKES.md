@@ -341,7 +341,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | - | - | owner NO (22 Dec): gate A says no, Play starts an invented circuit (3.5c). Real circuit as default and one reaction step: in work. Then its two expansions, FIRST of all expansions (owner, 22 Dec): spec in redline-rally/EXPANSIONS.md; build only after his yes to the base race. The earlier "gate F: yes" is withdrawn |
+| redline-rally | - | - | real circuit, 2 laps, 3 rivals, one reaction step. Coordinator played 2 rounds on the laptop with the rule book open (17:00): move, cool, boost offer, slipstream 2, discard, draw to 7, 2 heat for speed 9 at limit 7 all as printed. NOT yet gate F: no whole race, phone only the title. Faults: the hand slides after each card laid, so the next tap misses; top line said "3rd" after I had passed Oto; worker still running |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work. owner YES to it as it is; Play asks for an extra goal of ours (3.5c): told the owner, not changed |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
