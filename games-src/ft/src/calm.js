@@ -36,5 +36,5 @@ function calmCardHtml(){const c=CALM.card,s=sideToAct(),i=c&&(me()||c.p===G.cur|
   if(me()&&UI.autoMove)return {tribe:'Your people do their work',tile:'You use the tile',sell:'Your turn ends'}[G.step]||t;   // nothing to tap: this step runs by itself
   if(!me()){const s=sideToAct();if(s<0)return t;if(G.phase==='bid'&&CALM.card&&Date.now()<CALM.until)return plCap(CALM.card.t);return plName(G.pl[s].nm)+(G.phase==='bid'?' is bidding':"'s turn")}return t}})();
 // phone: the phase and round live in the header, so the rows above the board stay two (mats, line)
-(function(){const o=render;render=function(){const r=o.apply(this,arguments);try{const t=$('#trk'),bar=$('.gx-bar'),ln=$('#line');if(t&&bar&&ln){const up=!document.documentElement.classList.contains('land')&&!document.body.classList.contains('lesson');
+(function(){const o=render;render=function(){const r=o.apply(this,arguments);try{const t=$('#trk'),bar=$('.gx-bar'),ln=$('#line');if(t&&bar&&ln){const up=!document.documentElement.classList.contains('land');
   if(up&&t.parentNode!==bar)bar.insertBefore(t,bar.firstChild);else if(!up&&t.parentNode===bar)ln.after(t)}}catch(e){}return r}})();
