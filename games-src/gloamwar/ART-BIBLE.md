@@ -34,6 +34,7 @@ Proof: `proof/paper/` (sheet.jpg = old beside new). The prompts of the older pai
 - The line is true (numbers, who attacks, walls or field). The threat stays real: no enemy is stupid, only vain.
 - The page never hides information: place, odds and troop numbers lie above it. It goes by a tap, by itself after 3.2 s, and at once when dice lie on the ground or a question is asked.
 - Speed lines are uneven strips of the ground's own colour. Never even red and white rays round a disc.
+- A city or stronghold that falls and the relic when it is found get one page each (`PC.moment`, asked from `playEvents` in table.js): who, what, one dry line. Gone by a tap or after 2.6 s, 1.3 s when I must tap the map next.
 - One page for one place in one round, also when the odds are only looked at.
 - No text in pictures except the sound word (letters `AB` in paper-battle.js). No emoji, no photo, no other brand's look.
 

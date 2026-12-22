@@ -18,6 +18,10 @@ X.page=(W,H,c1,c2)=>({w:W,h:H,flat:1,seed:W,l:()=>{const m=wide()?18:8,r=rng(W*3
    [...Array(wide()?70:34)].map((_,i)=>{const s=i%2,x=s?W-m-r()*W*.2:m+r()*W*.2,d=s?W-m-x:x-m,k=(1-d/(W*.2))*(wide()?8:4.5);return k>1?E(x,H-m-r()*H*.42,k,k,s?X.dk(c2,.34):X.lt(c1,.4),{h:.6}):[]}),
    L(poly(z).slice(0,-1),C.ivory,wide()?12:7,{h:2.4}),[[0,0,W,m],[0,H-m,W,m],[0,0,m,H],[W-m,0,m,H]].map(q=>P([[q[0],q[1]],[q[0]+q[2],q[1]],[q[0]+q[2],q[1]+q[3]],[q[0],q[1]+q[3]]],C.ivory,{h:2.6}))]}});
 /* the page is cut before anybody fights; its height is the room battle.js leaves above my table edge */
+/* one colour, speed lines to one point: the page of a single great event */
+X.page1=(W,H,c)=>({w:W,h:H,flat:1,seed:W+c.length,l:()=>{const m=wide()?18:8,r=rng(W+91),cx=W*.6,cy=H*.46,R=Math.hypot(W,H),n=wide()?30:20,o=[P([[-9,-9],[W+9,-9],[W+9,H+9],[-9,H+9]],c,flat)];
+  for(let i=0;i<n;i++){const a=(i+.5+(r()-.5)*.6)/n*6.283,w=.02+r()*.045,q=R*(.07+r()*.09);o.push(P([[cx+Math.cos(a)*q,cy+Math.sin(a)*q],[cx+Math.cos(a-w)*R,cy+Math.sin(a-w)*R],[cx+Math.cos(a+w)*R,cy+Math.sin(a+w)*R]],i%2?X.lt(c,.17):X.dk(c,.15),{h:2}))}
+  o.push(sheet(wave(W,H*.88,H*.012,wide()?6:3,r),H,X.dk(c,.34),5),[[0,0,W,m],[0,H-m,W,m],[0,0,m,H],[W-m,0,m,H]].map(q=>P([[q[0],q[1]],[q[0]+q[2],q[1]],[q[0]+q[2],q[1]+q[3]],[q[0],q[1]+q[3]]],C.ivory,{h:2.6})));return o}});
 const pageKey=X.pageKey=me=>{const W=innerWidth,H=innerHeight-(wide()?306:319),k='page-'+me+W+'x'+H;if(!X.known[k])X.def(k,()=>X.page(W,H,me==='D'?'#4d86b8':'#7d3550',me==='D'?'#7d3550':'#4d86b8'),Math.min(dp,2.5));return k};
 
 /* ---- the logo: eight letters on one strip, a little out of line, as a proud person glues them ---- */

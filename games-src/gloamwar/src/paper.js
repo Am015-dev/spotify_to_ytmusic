@@ -51,7 +51,7 @@ function pat(g,z){const p=g.createPattern(grain(),'repeat'),k=Math.max(.7,z*.62)
 
 /* ---- pens: each gives back a list of pieces ---- */
 const r1=v=>Math.round(v*10)/10,poly=q=>'M'+q.map(a=>r1(a[0])+' '+r1(a[1])).join('L')+'z';
-const soft=(q,open)=>{const n=q.length,at=i=>open?q[Math.max(0,Math.min(n-1,i))]:q[(i+n)%n];let d='M'+r1(q[0][0])+' '+r1(q[0][1]);for(let i=0;i<(open?n-1:n);i++){const a=at(i-1),b=at(i),c=at(i+1),e=at(i+2),k=.18,u=b[2]?[0,0]:[(c[0]-a[0])*k,(c[1]-a[1])*k],v=c[2]?[0,0]:[(e[0]-b[0])*k,(e[1]-b[1])*k];d+='C'+[b[0]+u[0],b[1]+u[1],c[0]-v[0],c[1]-v[1],c[0],c[1]].map(r1).join(' ')}return d+(open?'':'z')};
+const soft=(q,open)=>{const n=q.length;if(!n)return "";const at=i=>open?q[Math.max(0,Math.min(n-1,i))]:q[(i+n)%n];let d='M'+r1(q[0][0])+' '+r1(q[0][1]);for(let i=0;i<(open?n-1:n);i++){const a=at(i-1),b=at(i),c=at(i+1),e=at(i+2),k=.18,u=b[2]?[0,0]:[(c[0]-a[0])*k,(c[1]-a[1])*k],v=c[2]?[0,0]:[(e[0]-b[0])*k,(e[1]-b[1])*k];d+='C'+[b[0]+u[0],b[1]+u[1],c[0]-v[0],c[1]-v[1],c[0],c[1]].map(r1).join(' ')}return d+(open?'':'z')};
 const P=(q,c,o)=>[Object.assign({d:poly(q),c},o)],B=(q,c,o)=>[Object.assign({d:soft(q),c},o)],D=(d,c,o)=>[Object.assign({d,c},o)];
 const E=(x,y,a,b,c,o)=>[Object.assign({d:`M${r1(x-a)} ${r1(y)}A${a} ${b} 0 0 1 ${r1(x+a)} ${r1(y)}A${a} ${b} 0 0 1 ${r1(x-a)} ${r1(y)}z`,c},o)];
 const L=(d,c,w,o)=>[Object.assign({d:typeof d==='string'?d:soft(d,1),c,w},o)];

@@ -73,8 +73,8 @@ Status before this pass: 8 wrong/missing (6 core). After: 0 wrong, 0 missing cor
 ## Cards, characters, victory
 | Real (our names) | Ours | Status | Core |
 |---|---|---|---|
-| 4 decks x 24 (character / strategy per side; strategy split levy / march), every card with an event and a combat half | same structure, all 96 cards our own designs | ok (own text by design) | yes |
-| 7 heroes with levels 3,3,2,2,2,1,1; two hero upgrades; three minions each adding a die | same levels and roles, own abilities | ok | yes |
+| 4 decks x 24 (character / strategy per side; strategy split levy / march), every card with an event and a combat half | same functions, conditions, numbers, types, initiative (CARDS.md, cards-test.js); names and sentences ours | ok since 22 Dec | yes |
+| 7 heroes with levels 3,3,2,2,2,1,1; two hero upgrades; three minions each adding a die | same levels, leadership, gifts and entry conditions (heroes-test.js) | ok since 22 Dec | yes |
 | Military victory at the end of a turn: Court 10 VP, Empire 4 VP; relic: Corruption 12 loses at once, the Furnace reached wins at once | same | ok | yes |
 
 ## The 10 things a player of the original would complain about first (before this pass)
@@ -87,7 +87,7 @@ Status before this pass: 8 wrong/missing (6 core). After: 0 wrong, 0 missing cor
 7. "I can't pick which nation takes the hit": nation is automatic. -> stated simplification.
 8. "Advance is all or nothing." -> stated simplification.
 9. "Combat cards aren't revealed together": they are picked in turn, but neither side sees the other's choice before its own (the computer never reads it). -> ok.
-10. "The cards and heroes are different": by design, our own 96 cards and abilities with the same structure, levels and timing. -> ok (deliberate, legal).
+10. "The cards and heroes are different": they were our inventions. -> fixed 22 Dec: every card and hero has the published function; names, sentences and pictures stay ours.
 
 ## Explicit simplifications (not core, kept on purpose)
 - Casualty nation chosen automatically (the one with most of that kind); the kind is chosen by the player.
