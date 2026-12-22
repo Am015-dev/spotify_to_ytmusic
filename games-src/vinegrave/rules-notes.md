@@ -50,3 +50,24 @@ costs and effects are original, so print-and-play / workshop card lists were not
 - WRONG 1: a Boat card now pays a Boot (engine CAN table). Test: "WRONG 1: a Boat card pays a Boot".
 - MISSING 1: 4 shrine slots on each board (1, 1, 1, 2 points) score while empty; each set idol fills the next slot (V.IDOL_SLOT_VP, score().slots). Tests: "MISSING 1: ...". Everyone now starts at +3 (5 slot points, -2 Dread).
 - SIMPLIFIED items are listed in the rules drawer under "Simplified on purpose".
+
+## Compared once more with the public rulebook (22 Dec 2026, facts only; engine rules not changed in the redesign)
+Same: 5 rounds; discover for 3 / 6 compasses plus travel; 10 / 6 site tiles; 40 items, 35 artifacts, 15 guardians, 16 idols, 19 fear cards; Boot / Jeep / Boat /
+Plane and 2 coins = a Plane; idol 3 points; 4 slots, once each, no limit per turn; item under the deck, artifact works at once and costs a tablet later; fear -1
+(tile -2); end-of-round order; two row cards leave; starting goods by seat; starting deck and hand; one explorer per camp with 2 players.
+Differs (also listed on the game's rules page):
+| Rule | Published | Ours |
+|---|---|---|
+| Places to discover | 8 level 1, 4 level 2 | 5 and 4 |
+| Idols on a level 2 site | 2, gift of the face-up one only | 1 |
+| Empty slot values | 1, 2, 3, 4 | 1, 1, 1, 2 |
+| Slot gifts | coin into jewel, arrowhead, 2 tablets, coin + compass, draw | 3 coins, 3 compasses, 2 tablets, arrowhead + coin, drop a card |
+| Research | branching spaces, random first-arrival tiles | one path, fixed first-arrival extras on 4 steps |
+| Temple tiles | 11, 6, 6 and three stacks of 2 | 11, 6, 6 |
+| Helpers | 12 | none |
+| Hand at round end | keep or discard each card | always kept |
+| Camps with 3 / 4 players | more spaces per camp | one space |
+| Paying a trip | the player picks the cards | the game picks the cheapest |
+Not verified: the exact temple costs, research costs and research points of the published game.
+Older lines above that say "one idol per turn", "2 points tiles" or other tile counts are out of date; the engine and this section are right.
+First game (22 Dec): G.gate hides the stall, ruins and the climb until rounds 2, 3 and 4 of ONE full 5-round game; nothing else changes.

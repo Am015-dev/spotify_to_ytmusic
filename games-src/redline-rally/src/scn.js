@@ -1,75 +1,24 @@
 // Redline Rally scenarios (shell/gx-scenario.js): ?scn=<id> builds ONE state directly.
 (function () {
   if (!window.GXS) return;
-  var booted = function () { return typeof G !== 'undefined' && typeof startGame === 'function' && typeof UI !== 'undefined'; };
-  function begin(o) { UI.fast = true; window.ANIM = false; startGame(o); }
-  GXS.boardOpen = function () { if (!booted()) return; begin({ track: 'sunline', laps: 2, opp: 4, hum: 1, diff: 'normal' }); };
-  GXS.add({
-    id: 'rr-board', name: 'Race: pick gear and cards', ask: 'Can you see your hand and Go?', seed: 5, when: booted,
-    setup: function () { begin({ track: 'sunline', laps: 2, opp: 4, hum: 1, diff: 'normal', seed: 5 }); return new Promise(function (r) { setTimeout(r, 500); }); },
-    checks: [
-      { kind: 'visible', sel: '#goB', name: 'Go button' },
-      { kind: 'visible', sel: '#gears', name: 'gear dial' },
-      { kind: 'visible', sel: '#hand .cd', name: 'a card in hand' },
-      { kind: 'visible', sel: '#cv', name: 'track' },
-      { kind: 'fn', name: 'seven cards in hand', fn: function () { return G.cars[0].hand.length === 7 || 'hand ' + G.cars[0].hand.length; } }
-    ]
-  });
-  GXS.add({
-    id: 'rr-corner', name: 'Corner: brake or push', ask: 'Does the corner warning show?', seed: 9, when: booted,
-    setup: function () {
-      begin({ track: 'hairpin', laps: 1, opp: 3, hum: 1, diff: 'normal', seed: 9 });
-      UI.hints = true; var c = G.cars[0]; c.pos = 7; c.hand = ['4', '4', '3', '4', '2', '1', '3']; c.gear = 2; UI.gear = 3; UI.sel = [0, 1, 3]; drawPlan();
-      return new Promise(function (r) { setTimeout(r, 400); });
-    },
-    checks: [
-      { kind: 'visible', sel: '#msg', name: 'status line' },
-      { kind: 'fn', name: 'warns about the corner', fn: function () { return /burn|spin/i.test(document.getElementById('msg').textContent) || 'msg: ' + document.getElementById('msg').textContent; } },
-      { kind: 'visible', sel: '#goB', name: 'Go button' }
-    ]
-  });
-  GXS.add({
-    id: 'rr-result', name: 'Podium: results', ask: 'Can you read the standings?', seed: 3, when: booted,
-    setup: function () { begin({ track: 'sunline', laps: 1, opp: 3, hum: 1, diff: 'normal', seed: 3 }); UI.forceEnd(); G.over = true; G.phase = 'over'; G.rank = rankList(G); showResult(); return new Promise(function (r) { setTimeout(r, 300); }); },
-    checks: [
-      { kind: 'visible', sel: '#again', name: 'Race again' },
-      { kind: 'visible', sel: '.stand', name: 'standings' }
-    ]
-  });
-  GXS.add({
-    id: 'rr-play', name: 'Play: clean screen', ask: 'Only board, hand, tracker, one score line and the top bar?', seed: 5, when: booted,
-    setup: function () { UI.hints = false; begin({ track: 'sunline', laps: 2, opp: 4, hum: 1, diff: 'normal', seed: 5 }); return new Promise(function (r) { setTimeout(r, 400); }); },
-    checks: [
-      { kind: 'fn', name: 'score line (short phones: the Place chip says it once)', fn: function () { var e = document.querySelector(innerHeight <= 600 && innerWidth <= 600 ? '#posChip' : '#scoreL'); return (e && e.getBoundingClientRect().height > 0) || 'no score'; } },
-      { kind: 'fn', name: 'no hint clutter', fn: function () { return (!document.querySelector('#sugB') && !document.querySelector('#tray') && !document.querySelector('#coach') && document.getElementById('bulbbtn').hidden) || 'hint UI visible in Play'; } }
-    ]
-  });
-  GXS.add({
-    id: 'rr-lights', name: 'Start lights', ask: 'Do the start lights show?', seed: 5, when: booted,
-    setup: function () { begin({ track: 'sunline', laps: 2, opp: 4, hum: 1, diff: 'normal', seed: 5 }); RACE.lights = { t0: 0, freeze: 1600 }; return new Promise(function (r) { setTimeout(r, 300); }); },
-    checks: [{ kind: 'fn', name: 'lights on', fn: function () { return !!RACE.lights || 'no lights'; } }, { kind: 'fn', name: 'turn tracker (short phones: the one instruction line, board first)', fn: function () { var e = document.querySelector(innerHeight <= 600 && innerWidth <= 600 ? '#msg' : '#trk'); return (e && e.getBoundingClientRect().height > 0) || 'no tracker'; } }]
-  });
-  GXS.add({
-    id: 'rr-preview', name: 'Preview before Go', ask: 'Do you see where you land and what the corner costs?', seed: 9, when: booted,
-    setup: function () {
-      begin({ track: 'hairpin', laps: 1, opp: 3, hum: 1, diff: 'normal', seed: 9 }); G.round = 4; RACE.rate = 'Good: 7 spaces for 0 heat.'; RACE.rateK = 'good'; RACE.rateShow = 1;
-      UI.hints = true; var c = G.cars[0]; c.pos = 7; c.hand = ['4', '4', '3', '4', '2', '1', '3']; c.gear = 2; c.eng = 4; G.cars[1].pos = 15; UI.gear = 3; UI.sel = [0, 2, 4]; UI.touchedGear = 1; drawPlan();
-      return new Promise(function (r) { setTimeout(r, 400); });
-    },
-    checks: [
-      { kind: 'fn', name: 'preview set', fn: function () { return !!RACE.prev || 'no preview'; } },
-      { kind: 'fn', name: 'phase Play lit', fn: function () { var o = document.querySelector('#trk .phs li.on'); return (o && o.textContent === 'Play') || 'phase ' + (o && o.textContent); } },
-      { kind: 'fn', name: 'round rating', fn: function () { return /Good/.test(document.getElementById('banner').textContent) || 'banner ' + document.getElementById('banner').textContent; } }
-    ]
-  });
-  GXS.add({
-    id: 'rr-spin', name: 'Spin out', ask: 'Is the spin-out loud and clear?', seed: 11, when: booted,
-    setup: function () {
-      begin({ track: 'hairpin', laps: 1, opp: 3, hum: 1, diff: 'normal', seed: 11 }); var c = G.cars[0], k = T(G).list[1]; c.pos = k.idx - 1; c.eng = 0; c.gear = 1; UI.vis[0].p = c.pos; UI.focus = 0;
-      RACE.spdT = RACE.spd = 11; raceSpin({ car: 0, to: c.pos }); RACE.flashHold = 1; UI.pops.push({ txt: 'SPIN: 11 in a ' + climit(G, k.limit), p: c.pos, t: performance.now(), col: '#ff4d3a', stem: 'fx-spinout-smoke', hold: 1 });
-      drawPlan(); hud(); setMsg('You spin out: not enough heat.', 'warn'); setPhase('react'); snapCam(); var sb = function () { banner('You spin out: lose all heat, back to gear 1', 0, 'turn'); }; sb(); setTimeout(sb, 900); setTimeout(sb, 2400);
-      return new Promise(function (r) { setTimeout(r, 400); });
-    },
-    checks: [{ kind: 'fn', name: 'skid marks', fn: function () { return RACE.skids.length > 0 || 'no skids'; } }]
-  });
+  var booted = function () { return typeof G !== 'undefined' && typeof startGame === 'function' && typeof UI !== 'undefined' && !!document.querySelector('.tbox,#mat .gate'); };
+  var later = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, $ = function (s) { return document.querySelector(s); };
+  function begin(o) { UI.fast = true; window.ANIM = false; startGame(Object.assign({ hum: 1, wx: 'dry' }, o)); }
+  function corner(eng) { begin({ track: 'hairpin', laps: 1, opp: 3, diff: 'normal', seed: 9 }); var c = G.cars[0]; c.pos = T(G).list[0].idx - 5; c.hand = ['4', '4', '3', '4', '2', '1', '3']; c.gear = 2; c.eng = eng; freshVis(); UI.gear = 2; UI.sel = [0, 2]; buildMap(); drawPlan(); return later(300); }
+  GXS.boardOpen = function () { if (booted()) begin({ track: 'sunline', laps: 1, opp: 4, diff: 'normal' }); };
+  var see = function (sel, name) { return { kind: 'visible', sel: sel, name: name }; }, fn = function (name, f) { return { kind: 'fn', name: name, fn: f }; };
+  GXS.add({ id: 'rr-board', name: 'My mat, hand and the track', ask: 'Do you see your mat, your hand and your car?', seed: 5, when: booted,
+    setup: function () { begin({ track: 'sunline', laps: 1, opp: 4, diff: 'normal', seed: 5 }); return later(400); },
+    checks: [see('#goB', 'Ready button'), see('#gears .knob', 'gear stick'), see('#hand .cd', 'a card in hand'), see('#mat .engine .cd', 'a heat card on the engine'), see('#map', 'track'), see('#car0', 'my car'),
+      fn('seven cards in hand', function () { return G.cars[0].hand.length === 7 && document.querySelectorAll('#hand .cd').length === 7 || 'hand ' + G.cars[0].hand.length; }),
+      fn('the rivals chose before me', function () { return G.cars.slice(1).every(function (c) { return !!c.plan; }) || 'a rival has no plan yet'; }),
+      fn('no old dashboard', function () { return !document.querySelector('#trk,#dockt,#bulbbtn,#tray') || 'old layer found'; })] });
+  GXS.add({ id: 'rr-corner', name: 'Corner: the price is on the road', ask: 'Does the corner say what it costs?', seed: 9, when: booted, setup: function () { return corner(6); },
+    checks: [fn('corner note', function () { var t = $('#tags').textContent; return /Limit \d+, you go 7: \d heat/.test(t) || t; }), see('#mGhost rect', 'ghost car')] });
+  GXS.add({ id: 'rr-spin', name: 'Corner: not enough heat', ask: 'Does it warn that you spin?', seed: 9, when: booted, setup: function () { return corner(0); },
+    checks: [fn('spin note', function () { var t = $('#tags').textContent; return /you spin/.test(t) || t; })] });
+  GXS.add({ id: 'rr-first', name: 'First game, part 1', ask: 'Do you know what to do?', seed: 5, when: booted, setup: function () { UI.fast = true; window.ANIM = false; firstGame(1); return later(300); },
+    checks: [fn('no heat and no rivals on the table yet', function () { return !document.querySelector('.engine,.rm,.pile') || 'too much on the table'; }), see('#goB', 'Ready button')] });
+  GXS.add({ id: 'rr-result', name: 'The end of a race', ask: 'Can you read who won and why?', seed: 3, when: booted,
+    setup: function () { begin({ track: 'sunline', laps: 1, opp: 3, diff: 'normal', seed: 3 }); G.cars[0].pos = total(G); G.over = true; G.phase = 'over'; G.rank = rankList(G); showResult(); return later(200); }, checks: [see('#again', 'Race again'), see('.stand', 'standings')] });
 })();

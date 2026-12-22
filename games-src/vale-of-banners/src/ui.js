@@ -76,17 +76,21 @@ function toastOff() { clearTimeout(toast.t); $('#toast').classList.remove('on');
 function noteOff() { if (!UI.note) return; UI.note = null; clearTimeout(lineSay.t); $('#prompt').classList.remove('note'); }
 function setCap(msg) { UI.cap = msg; noteOff(); var pr = $('#prompt'); if (pr) pr.textContent = msg; }   /* what is happening now, in the one line */
 /* ---- one step at a time: each rival step (and each new round) rests until a tap anywhere ---- */
-try { UI.speed = localStorage.getItem('vob_speed') === 'auto' ? 'auto' : 'tap'; } catch (e) { UI.speed = 'tap'; }
+var REST = { calm: 1500, fast: 700, wait: 0 };
+try { UI.speed = localStorage.getItem('vob_speed'); } catch (e) { }
+if (!(UI.speed in REST)) UI.speed = 'calm';
+function lesson() { return UI.mode === 'tutorial' || UI.mode === 'lesson'; }
 function still() { return UI.fast || !!QS.get('scn'); }
 function hold(ms) { return wait(still() ? 0 : UI.quick ? Math.min(ms, 120) : ms); }
 function gateOff() { var g = UI.gate; UI.gate = null; document.body.classList.remove('gated'); if (g) { clearTimeout(g.t); g.go(); } }
-function tapOn() {   /* resolves on the player's tap; Menu > Speed "Run on" waits by itself; "Skip to my turn" passes */
-  if (still() || UI.quick) return hold(120);
-  return new Promise(function (go) { UI.gate = { go: go, at: Date.now() }; document.body.classList.add('gated'); if (UI.speed === 'auto') UI.gate.t = setTimeout(gateOff, Math.max(1500, 300 * UI.cap.split(' ').length)); });
+function tapOn(stop, ms) {   /* calm / fast: rests, then goes on by itself (a tap hurries). Menu "wait for my tap", lessons and stop=true need the tap; "Skip to my turn" passes */
+  if (still() || UI.quick && !stop) return hold(120);
+  var wt = stop || lesson() || UI.speed === 'wait';
+  return new Promise(function (go) { UI.gate = { go: go, at: Date.now() }; if (wt) document.body.classList.add('gated'); else UI.gate.t = setTimeout(gateOff, Math.max(ms || 0, REST[UI.speed])); });
 }
 function ring(ids) { UI.ring = ids; ids.forEach(function (id) { var e = id && document.getElementById(id); if (!e) return; e.classList.add('aipick'); var mk = e.closest('#mk.scroll'); if (mk) mk.scrollTop += e.getBoundingClientRect().bottom + 8 > mk.getBoundingClientRect().bottom ? 999 : e.getBoundingClientRect().top < mk.getBoundingClientRect().top ? -999 : 0; }); }
-function tell(msg, tab, ids) {   /* one thing happens to the table: go there, say it, wait for the tap */
-  UI.across = null; if (tab) UI.tab = tab; UI.cap = msg; UI.ring = ids || null; render(); return tapOn();
+function tell(msg, tab, ids, stop) {   /* one thing happens to the table: go there, say it, let it rest */
+  UI.across = null; if (tab) UI.tab = tab; UI.cap = msg; UI.ring = ids || null; render(); return tapOn(stop, UI.speed === 'calm' ? 220 * msg.split(' ').length : 0);
 }
 function say(text, who) {   /* a character speaks: code-drawn portrait + one line (story beats, reactions) */
   if (!text || UI.fast || QS.get('scn')) return; var c = who || VSTORY.guide, g = $('#guide');   /* test scenarios (?scn=) audit the still board */
@@ -148,11 +152,55 @@ function moveIds(m) {   /* the pieces a move touches: the die, the thing, where 
   var d = typeof m.die === 'number' ? 'die-' + m.die : null;
   return m.k === 'take' || m.k === 'grab' ? [d, 'mt-' + m.v + '-' + m.slot] : m.k === 'buy' ? ['bl-' + m.slot, 'r-silver'] : m.k === 'place' ? [d, 'st-' + m.s, 'ec-' + m.cell] : m.k === 'sell' ? [d, 'gd-' + m.v] : m.k === 'ship' ? ['gs-' + m.v] : m.k === 'discard' ? ['st-' + m.s] : [d];
 }
-function aiPlay(m) {   /* point at it, move it, let it rest, say it; doMove then waits for the tap */
-  var s = VB.actor(G), g0 = G; if (m.k === 'end' || m.k === 'skip') { doMove(m); return; }
+function aiPlay(m) {   /* point at it, move it, say it; doMove then lets it rest */
+  var s = VB.actor(G), g0 = G;
+  if (!UI.replay && !lesson()) { UI.rv = UI.rv || { before: JSON.stringify(G), moves: [] }; UI.rv.moves.push({ m: m, s: s }); }
+  if (m.k === 'end' || m.k === 'skip') return doMove(m);
   var first = UI.across !== s; UI.busy = true; UI.across = s; UI.tab = /take|grab|buy|ship/.test(m.k) ? 'market' : 'estate'; UI.cap = first ? G.seats[s].name + ' rolls ' + rolled(G.P[s]) + '.' : describe(m, s) + '.'; render();
-  (first ? rollTray() : Promise.resolve()).then(function () { if (G !== g0) return; setCap(describe(m, s) + '.'); ring(moveIds(m)); return hold(800); })
-    .then(function () { if (G !== g0 || VB.actor(G) !== s) return; UI.busy = false; doMove(m); });
+  return (first ? rollTray() : Promise.resolve()).then(function () { if (G !== g0) return; setCap(describe(m, s) + '.'); ring(moveIds(m)); return hold(UI.speed === 'fast' ? 400 : 800); })
+    .then(function () { if (G !== g0 || VB.actor(G) !== s) return; UI.busy = false; return doMove(m); });
+}
+/* ---- after his turn: what he changed stays marked with one summary line until my first move; Show again replays it ---- */
+function lastOf(rv) {
+  var before = JSON.parse(rv.before), ids = [], cells = {}, gain = {}, who = [];
+  rv.moves.forEach(function (x) {
+    var m = x.m; if (who.indexOf(x.s) < 0) who.push(x.s);
+    if (m.k === 'take' || m.k === 'grab') ids.push('mt-' + m.v + '-' + m.slot);
+    if (m.k === 'ship') ids.push('gs-' + m.v);
+    if (m.k === 'buy') ids.push('lane');
+  });
+  who.forEach(function (s) { gain[s] = G.P[s].vp - before.P[s].vp; cells[s] = Object.keys(G.P[s].estate).filter(function (c) { return !before.P[s].estate[c]; }).map(Number); });
+  var line;
+  if (who.length > 1) line = who.map(function (s) { return G.seats[s].name + ' +' + gain[s]; }).join(', ') + ' points.';
+  else {
+    var n = { take: 0, place: 0, sell: 0, ship: 0, workers: 0 }; rv.moves.forEach(function (x) { var k = x.m.k === 'grab' || x.m.k === 'buy' ? 'take' : x.m.k; if (k in n) n[k]++; });
+    var built = ''; who.forEach(function (w) { (cells[w] || []).forEach(function (c) { var t = G.P[w].estate[c]; built = built || aName(t); }); }); built = built || 'a tile';
+    var did = [n.take && 'took ' + n.take + (n.take > 1 ? ' tiles' : ' tile'), n.place && 'built ' + (n.place > 1 ? n.place : built), n.sell && 'sold goods', n.ship && 'loaded goods', n.workers && 'hired workers'].filter(Boolean).slice(0, 3);
+    line = G.seats[who[0]].name + ' ' + (did.join(', ') || 'passed') + (gain[who[0]] ? ': +' + gain[who[0]] + (gain[who[0]] === 1 ? ' point.' : ' points.') : '.');
+  }
+  return { before: rv.before, moves: rv.moves, ids: ids, cells: cells, gain: gain, line: line };
+}
+function markLast() {
+  var L = UI.last; if (!L || UI.busy) return;
+  L.ids.forEach(function (id) {
+    var e = document.querySelector('#' + id + ', [data-m="' + id + '"]'); if (e) e.classList.add('rvm');
+    var t = e && UI.tab === 'estate' && $('#tab-market'); if (t) t.classList.add('rvm');
+  });
+}
+function replay() {   /* his moves once more on a copy of the table; the live game comes back untouched */
+  var L = UI.last; if (!L || UI.replay || !myTurn()) return;
+  var keep = UI.replay = { g: G, ui: {} };
+  ['evs', 'bump', 'chain', 'lastCell', 'die', 'sel', 'tab', 'moveSeq'].forEach(function (k) { keep.ui[k] = UI[k]; });
+  closeTile(); UI.die = UI.sel = null; UI.across = null; UI.bump = {}; G = JSON.parse(L.before);
+  L.moves.reduce(function (pr, x) { return pr.then(function () {
+    if (UI.replay !== keep) return;
+    if (x.m.k === 'end') { VB.performMove(G, x.m); return; }
+    return aiPlay(x.m);
+  }); }, Promise.resolve()).then(function () { if (UI.replay === keep) { replayOff(); render(); } });
+}
+function replayOff() {
+  var k = UI.replay; if (!k) return;
+  G = k.g; Object.assign(UI, k.ui); UI.moveSeq = (UI.moveSeq || 0) + 1; UI.replay = null; UI.busy = UI.quick = false; UI.across = null; UI.vpHold = null; UI.ring = null; UI.cap = ''; gateOff(); popsOff();
 }
 /* ---------------- scoring you can see (sources, previews, best badges, move rating) ---------------- */
 var SRC_LBL = { region: 'regions', colour: 'colours', animals: 'animals', goods: 'goods sold', tower: 'tower', lore: 'lore', other: 'mines & lore', e_silver: 'silver left', e_goods: 'goods left', e_workers: 'workers', e_lore: 'end lore', end: 'end count' };
@@ -192,9 +240,10 @@ function srcOf(s) {   /* points by source: the score chips and the result table 
   if (rest > 0) o[G.over ? 'end' : 'other'] = (o[G.over ? 'end' : 'other'] || 0) + rest; return o;
 }
 function shownSeat() { return G.over || UI.across == null ? UI.view : UI.across; }   /* whose side of the table is in front of me */
+function turnSeat() { return UI.mine != null ? UI.mine : VB.actor(G); }
 function trackerEl() {   /* the strip: where I am and when */
   var s = shownSeat(), n = G.seats[s].name, my = isHuman(s) && G.seats.filter(function (x) { return x.human; }).length < 2, est = my ? 'Your estate' : n + '\'s estate';
-  var where = G.over ? est : !phoneTabs() ? (UI.across == null ? (isHuman(VB.actor(G)) && G.seats.filter(function (x) { return x.human; }).length < 2 ? 'Your turn' : G.seats[VB.actor(G)].name + '\'s turn') : n + '\'s turn, ' + est) : UI.tab === 'market' ? 'The market' + (UI.across == null ? '' : ', ' + n + '\'s turn') : est;
+  var where = G.over ? est : !phoneTabs() ? (UI.across == null ? (isHuman(turnSeat()) && G.seats.filter(function (x) { return x.human; }).length < 2 ? 'Your turn' : G.seats[turnSeat()].name + '\'s turn') : n + '\'s turn, ' + est) : UI.tab === 'market' ? 'The market' + (UI.across == null ? '' : ', ' + n + '\'s turn') : est;
   return h('div', { id: 'tt', style: '--sc:' + VB.SEATCOL[s] }, [h('b', { text: where }), h('span', { text: G.over ? 'Game over' : VB.PHASES[Math.min(G.phase, 4)] + ', round ' + Math.min(G.round + 1, nRounds()) + ' of ' + nRounds() })]);
 }
 function sim(m) { var c = VB.fclone(G), s = VB.actor(G), r = VB.performMove(c, m); return r.ok ? { G: c, ev: r.ev, s: s } : null; }
@@ -254,7 +303,7 @@ function tvOpen() { return !$('#tv').hidden; }
 function animMs(x) { if (UI.fast) return 0; var k = rivalNow() && UI.quick ? 0.15 : 1; try { return Math.round(GX.animMs(x) * k); } catch (e) { return Math.round(x * k); } }
 function rivalNow() { try { return !!G && !G.over && !isHuman(VB.actor(G)) && !(UI.mode === 'tutorial' && !UI.tutAi); } catch (e) { return false; } }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-function save() { try { if (G && !G.over && UI.mode === 'quick') localStorage.setItem('vob_save', JSON.stringify(G)); } catch (e) { } }
+function save() { try { if (G && !G.over && !UI.replay && UI.mode === 'quick') localStorage.setItem('vob_save', JSON.stringify(G)); } catch (e) { } }
 function hasSave() { try { return !!localStorage.getItem('vob_save'); } catch (e) { return false; } }
 function pend() { return G.pend[G.pend.length - 1] || null; }
 var DIEF = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -303,6 +352,7 @@ function render() {
   renderDock(); renderMarket(); layout(); fitMarket(); renderBar(); renderOpp(); renderEstate(); renderScores();   /* the dock and stalls first: the board takes what they leave */
   autoZoom();
   try { markBest(); } catch (e) { } try { tutStarPaint(); } catch (e) { }
+  markLast();
   if (window.VBPOINT) VBPOINT();
   if (UI.ring) ring(UI.ring);
   try { artApply(); } catch (e) { }
@@ -371,10 +421,10 @@ function renderOpp() {   /* the strip, and the score chips in the top bar; a sco
   var vp = UI.vpHold || G.P.map(function (p) { return p.vp; }), top = Math.max.apply(null, vp), tie = vp.filter(function (v) { return v === top; }).length > 1;
   var lab = [];
   seats.forEach(function (s) {
-    var now = !G.over && VB.actor(G) === s, lead = vp[s] === top && !tie && top > 0;
+    var up = UI.last && UI.last.gain[s], now = !G.over && VB.actor(G) === s, lead = vp[s] === top && !tie && top > 0;
     lab.push(G.seats[s].name + ' ' + vp[s] + (lead ? ' leading' : ''));
-    bc.appendChild(h('span.och' + (now ? '.now' : '') + (lead ? '.lead' : ''), { 'data-seat': s, title: scoreWhy(s) },
-      [h('span.oh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: innerWidth <= 600 ? G.seats[s].name.split(' ')[0] : G.seats[s].name }), h('span.pts', { text: String(vp[s]) }), lead ? h('span.lead', { text: '\u2605' }) : null])]));
+    bc.appendChild(h('span.och' + (now ? '.now' : '') + (lead ? '.lead' : '') + (UI.last && s in UI.last.gain ? '.rvm' : ''), { 'data-seat': s, title: scoreWhy(s) },
+      [h('span.oh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: innerWidth <= 600 ? G.seats[s].name.split(' ')[0] : G.seats[s].name }), h('span.pts', { text: String(vp[s]) }), lead ? h('span.lead', { text: '\u2605' }) : null]), up ? h('span.up', { text: '+' + up }) : null]));
   });
   bc.setAttribute('aria-label', 'Scores: ' + lab.join(', ') + '. Tap for details');
 }
@@ -394,7 +444,7 @@ function renderMarket() {
     var hd = h('div.sth', {}, [h('span.pip', { text: d, 'aria-label': 'Stall ' + d }), d === G.white ? h('span.wdie', { id: 'wdie', text: d, title: 'The white die: new goods came here this round', 'aria-label': 'White die' }) : null]); st.appendChild(hd);
     var tl = h('div.sttiles');
     G.depots[d].forEach(function (t, k) {
-      if (!t) { tl.appendChild(h('div.hx.empty', { style: 'background:rgba(90,60,20,.12)', 'aria-hidden': 'true' })); return; }
+      if (!t) { tl.appendChild(h('div.hx.empty', { 'data-m': 'mt-' + d + '-' + k, style: 'background:rgba(90,60,20,.12)', 'aria-hidden': 'true' })); return; }
       var lg = mt ? legalTakeFor(d, k) : [], b = h('button.tilebtn' + (lg.length && (!freeMk || lg.some(function (m) { return !m.w; })) && (!fitMk || fitT(t)) ? '.glow' : ''), { type: 'button', id: 'mt-' + d + '-' + k, 'data-drag': lg.length && !pend() ? 'mtile' : null, 'data-idx': d * 10 + k, 'aria-label': 'Stall ' + d + ', ' + VB.tileName(t), onclick: function () { tapMarket(d, k); } }, [hexEl(t)]); labelled(b, t);
       var best = pick(lg.slice()); if (best && best.w) { b.appendChild(h('span.cost', { text: '' + best.w, title: 'Costs ' + best.w + ' worker' + (best.w > 1 ? 's' : '') })); }
       if (lg.length && hints() && takeValues().best === 'mt-' + d + '-' + k) { b.classList.add('bestt', 'glow'); b.appendChild(h('span.bestb', { text: '★', title: 'Best pick for you right now' })); }
@@ -433,10 +483,10 @@ function renderEstate(box, seat, s) {
   if (hints() && !box) { var hm2 = hardMove(); if (hm2 && hm2.k === 'place' && pv[hm2.cell] && (UI.sel == null || hm2.s === UI.sel)) bestC = String(hm2.cell); }
   if (box) { es.style.width = W + 'px'; es.style.height = HH + 'px'; es.style.setProperty('--hex', Math.floor(S * 1.732 + 1) + 'px'); }
   var host = es; if (!box) { host = h('div', { id: 'esin', style: 'width:' + W + 'px;height:' + HH + 'px' }); es.appendChild(host); camClamp(); camApply(host); }
-  var cb = !box && FEEL.combo, freeC = Object.keys(tg).some(function (k) { return !tg[k].w; });
+  var his = box && UI.last && UI.last.cells[seat] || [], cb = !box && FEEL.combo, freeC = Object.keys(tg).some(function (k) { return !tg[k].w; });
   VB.CELLS.forEach(function (c) {
     var xy = cellXY(c, S, W, HH), t = p.estate[c.i], m = tg[c.i] || (cb && cb[c.i]);
-    var b = h((box ? 'div.cell' : 'button.cell') + (t ? '.built' : '') + (m && (!freeC || !m.w || String(c.i) === String(bestC)) ? '.glow' : ''), { type: box ? null : 'button', id: box ? null : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': (t ? VB.tileName(t) : 'Empty ' + VB.COLNAME[c.col] + ' space, number ' + c.num) + (m ? ', build here' : '') });
+    var b = h((box ? 'div.cell' : 'button.cell') + (t ? '.built' : '') + (his.indexOf(c.i) >= 0 ? '.rvm' : '') + (m && (!freeC || !m.w || String(c.i) === String(bestC)) ? '.glow' : ''), { type: box ? null : 'button', id: box ? null : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': (t ? VB.tileName(t) : 'Empty ' + VB.COLNAME[c.col] + ' space, number ' + c.num) + (m ? ', build here' : '') });
     var hx = t ? hexEl(t) : hexEl(null, { col: c.col });
     if (!t && !m) hx.style.filter = 'saturate(.7) brightness(1.1)';
     b.appendChild(hx); b.appendChild(h('span.num' + (c.col === 'castle' || c.col === 'ship' || c.col === 'mine' ? '.lt' : ''), { text: c.num }));
@@ -454,8 +504,9 @@ function renderDock() {   /* the seat in front of me: mat (storage, goods), the 
   var a = VB.actor(G); if (!G.over && isHuman(a)) UI.view = a;
   var p = dockSeat(), top = pend(), mt = myTurn(), theirs = shownSeat() !== UI.view, dk = $('#dock'); dk.classList.toggle('theirs', theirs); dk.style.setProperty('--sc', VB.SEATCOL[shownSeat()]);
   var gc = !G.over && goalChips(), dt = $('#docktitle'); dt.classList.toggle('goals', !!gc); dk.classList.toggle('hasgoals', !!gc);
-  if (gc) { dt.innerHTML = ''; dt.appendChild(gc); } else dt.textContent = G.over ? 'Game over' : isHuman(a) ? 'Your turn' : G.seats[a].name + '\'s turn';
+  if (gc) { dt.innerHTML = ''; dt.appendChild(gc); } else dt.textContent = G.over ? 'Game over' : isHuman(turnSeat()) ? 'Your turn' : G.seats[a].name + '\'s turn';
   $('#prompt').textContent = UI.note || promptText();
+  if (UI.last && mt && !UI.replay) $('#prompt').appendChild(h('button', { type: 'button', id: 'againB', text: 'Show again', onclick: replay }));
   /* storage */
   var st = $('#store'); st.innerHTML = '';
   for (var i = 0; i < Math.max(VB.cap(p), p.store.length); i++) (function (i) {
@@ -508,11 +559,19 @@ function storeLegal(i) {
 function whyOf(m) {   /* the reason alone, for the guide line and the after-turn tip */
   return m ? (starWhy(m).split(': ')[1] || '').split('. ')[0].replace(/\.$/, '').replace(', goods sold', '').replace(/, costs \d+ workers?/, '') : '';
 }
+function keepLine() {   /* the free action keeps its reason */
+  var m = hints() ? hardMove() : null, p = G.P[VB.actor(G)], why = whyOf(m), what = !m ? '' : m.k === 'take' ? 'take the ' + tlabel(G.depots[m.v][m.slot]) : m.k === 'place' ? 'build the ' + tlabel(p.store[m.s]) : m.k === 'sell' ? 'sell your ' + VB.GOODS[m.v] : '';
+  if (!what) return 'Free action from your new Keep. Any number works.';
+  var line = 'Keep, free: ' + what + (why ? ': ' + why : '') + '.';
+  return line.split(' ').length > 12 ? 'Keep, free: ' + what + '.' : line;
+}
 function promptText() {   /* the one line: at most 12 words */
   if (UI.cap) return UI.cap; if (G.over) return 'Game over. See how the points add up.';
   var a = VB.actor(G); if (!isHuman(a)) return G.seats[a].name + ' is thinking...';
   var top = pend(), p = G.P[a], far = phoneTabs() && UI.tab !== 'market';
-  if (top) return { castle: 'Keep: one free action. Take, build, sell or hire, any number.', hall: 'Moot Hall: build one more stored tile now, any number.', grab: 'Take any lit tile. It is free.', store: 'Granary: sell one kind of goods for free.', ship: 'Barge: tap a lit stall to load its goods.', discard: 'Storage is full. Tap the tile to throw away.' }[top.t];
+  if (UI.last && !top && UI.die == null && UI.sel == null && !p.used[0] && !p.used[1]) return UI.last.line;
+  if (top && top.t === 'castle') return keepLine();
+  if (top) return { hall: 'Moot Hall: build one more stored tile now, any number.', grab: 'Take any lit tile. It is free.', store: 'Granary: sell one kind of goods for free.', ship: 'Barge: tap a lit stall to load its goods.', discard: 'Storage is full. Tap the tile to throw away.' }[top.t];
   if (UI.sel != null) return 'Tap a lit space to build your ' + tlabel(p.store[UI.sel]) + '.';
   if (p.used[0] && p.used[1]) return 'Both dice are used. End your turn.';
   if (UI.die != null && !p.used[UI.die]) {   /* a picked die says everything it can do: the choice stays with the player */
@@ -663,7 +722,11 @@ function fly(from, toId, tile) {   /* a tile: its place stays empty until it lan
   var el = document.getElementById(toId), to = rectOf(toId), sz = from ? Math.min(from.width, 90) : 60; if (el) el.style.visibility = 'hidden';
   return flyEl(hexEl(tile, { size: Math.round(sz) }), from && { left: from.left, top: from.top, width: sz }, to).then(function () { if (el) el.style.visibility = ''; });
 }
-function popAt(r, txt) { if (!r || UI.fast) return; var n = document.querySelectorAll('.popn').length; var e = h('div.popn', { text: txt, style: 'left:' + Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2)) + 'px;top:' + Math.max(60, r.top - 26 - n * 34) + 'px' }); document.body.appendChild(e); setTimeout(function () { e.remove(); }, 2600); }
+function popAt(r, txt) { if (!r || UI.fast) return; var n = document.querySelectorAll('.popn').length; var e = h('div.popn', { text: txt, style: 'left:' + Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2)) + 'px;top:' + Math.max(60, r.top - 26 - n * 34) + 'px' }); document.body.appendChild(e);
+  var o = [].slice.call(document.querySelectorAll('.popn')).filter(function (x) { return x !== e; });
+  if (o.length) { var hi = Math.min.apply(null, o.map(function (x) { return x.offsetTop; })), lo = Math.max.apply(null, o.map(function (x) { return x.offsetTop + x.offsetHeight; })), y = e.offsetTop;
+    if (y + e.offsetHeight + 4 > hi && y < lo + 4) e.style.top = (hi - e.offsetHeight - 6 >= 56 ? hi - e.offsetHeight - 6 : lo + 6) + 'px'; }
+  setTimeout(function () { e.remove(); }, 2600); }
 function ribbon(a, b) {
   if (!a || !b || UI.fast) return; var x1 = a.left + a.width / 2, y1 = a.top + a.height / 2, x2 = b.left + b.width / 2, y2 = b.top + b.height / 2;
   var len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1);
@@ -672,6 +735,7 @@ function ribbon(a, b) {
 var WHY = { region: 'region full', colour: 'colour finished', animals: 'animals', goods: 'goods sold', tower: 'beacon', lore: 'lore' };
 function doMove(m) {
   if (!m || UI.busy) return Promise.resolve(); var mine = UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); popsOff(); noteOff(); UI.ring = null;
+  if (isHuman(VB.actor(G))) UI.last = null;
   var s = VB.actor(G), src = srcFor(m, s), vp0 = G.P.map(function (p) { return p.vp; }), riv = !isHuman(s), parts = [], prevCell = UI.lastCell; UI.wasBuild = isHuman(s) && VB.validMoves(G).some(function (x) { return x.k === 'place'; });
   if (m.k === 'end') UI.undo = []; else if (isHuman(s) && (UI.mode === 'quick' || UI.mode === 'story')) (UI.undo = UI.undo || []).push({ g: JSON.stringify(G), u: JSON.stringify({ evs: UI.evs, bump: UI.bump, chain: UI.chain, lastCell: UI.lastCell, die: UI.die }) });
   try { if (hints()) rateBefore(m); } catch (e) { }
@@ -727,7 +791,7 @@ function undoMove() {
 }
 function onTurnChange() {   /* what happens to the table between turns, one step and one tap each; then the next seat */
   var a = VB.actor(G), g0 = G, q = [], n = UI.moveSeq; UI.busy = true; UI.bump = {};
-  if (UI.tip) { q.push([UI.tip]); UI.tip = ''; }
+  if (UI.tip) { q.push([UI.tip, null, null, false, UI.lastHuman]); UI.tip = ''; }   /* my tip: the heading still says it is my turn */
   if (G.over) q.push(['The last season is over. Time to count the points.']);
   else if (G.turn % G.n === 0 && G.ti === 0) {
     var gd = G.goodsAt[G.white], crate = gd && gd.length ? gd[gd.length - 1] : 0;
@@ -737,15 +801,16 @@ function onTurnChange() {   /* what happens to the table between turns, one step
       q.push([VB.PHASES[G.phase] + ': new tiles. A full outline now gives ' + VB.PHASE_BONUS[Math.min(4, G.phase)] + ' extra.', 'market']);
     } else if (G.round > 0) q.push(['Round ' + (G.round + 1) + (crate ? ': the white die brings ' + VB.GOODS[crate] + ' to stall ' + G.white + '.' : ' begins. Everyone rolls.'), 'market', ['wdie', 'gs-' + G.white]]);
   }
-  if (!G.over && isHuman(a) && UI.lastHuman !== a && G.seats.filter(function (s) { return s.human; }).length > 1) q.push(['Pass the device to ' + G.seats[a].name + '.', 'estate']);
-  q.reduce(function (pr, x) { return pr.then(function () { if (G === g0 && n === UI.moveSeq) return tell(x[0], x[1], x[2]); }); }, Promise.resolve()).then(function () {
-    if (G !== g0 || n !== UI.moveSeq) return; UI.busy = false; UI.cap = ''; UI.ring = null;
+  if (!G.over && isHuman(a) && UI.lastHuman !== a && G.seats.filter(function (s) { return s.human; }).length > 1) q.push(['Pass the device to ' + G.seats[a].name + '.', 'estate', null, true]);
+  q.reduce(function (pr, x) { return pr.then(function () { if (G === g0 && n === UI.moveSeq) UI.mine = x[4] >= 0 ? x[4] : null; return tell(x[0], x[1], x[2], x[3]); }); }, Promise.resolve()).then(function () {
+    if (G !== g0 || n !== UI.moveSeq) return; UI.busy = false; UI.cap = ''; UI.ring = null; UI.mine = null;
+    if (UI.rv && (isHuman(a) || G.over)) { UI.last = lastOf(UI.rv); UI.rv = null; }
     if (isHuman(a) || G.over) { UI.quick = false; UI.across = null; UI.lastHuman = a; if (!UI.pinTab) UI.tab = 'estate'; }
     render(); if (G.over) return gameOver(); if (isHuman(a)) rollTray(); schedule();
   });
 }
 function schedule() {
-  clearTimeout(UI.aiT); if (!G || G.over || UI.busy || tvOpen()) return;
+  clearTimeout(UI.aiT); if (!G || G.over || UI.busy || UI.replay || tvOpen()) return;
   if (isHuman(VB.actor(G))) { try { GX.showDock(); } catch (e) { } return; }
   if (UI.mode === 'tutorial' && typeof GXT !== 'undefined' && GXT.active() && !UI.tutAi) return;
   UI.aiT = setTimeout(function () { if (UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(VB.aiMove(G)); }, UI.fast ? 5 : UI.quick ? 60 : 180);
@@ -757,7 +822,7 @@ function startGame(o) {
   var n = o.n || 2, seats = [];
   for (var i = 0; i < n; i++) seats.push(i === 0 ? { name: o.myName || 'You', human: true } : { name: (o.names && o.names[i]) || VB.SEATNAME[i], human: !!(o.hot && o.hot[i]), ai: o.ai || 'normal', style: o.style || null });
   G = VB.newGame({ n: n, teams: !!o.teams, seed: o.seed, phases: o.phases || 5, rounds: o.rounds, seats: seats, bonus: o.bonus, noBlack: o.noBlack });
-  UI.view = 0; UI.undo = []; UI.sel = null; UI.die = null; UI.chain = 0; UI.busy = false; UI.across = null; UI.vpHold = null; UI.ring = null; UI.tip = ''; UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); if (o.mode !== 'lesson') try { UI.hintsOn = localStorage.getItem('vob_hints') !== '0'; } catch (e) { } UI.autoZ = null; UI.mode = o.mode || 'quick'; UI.camp = UI.mode === 'story'; UI.lastHuman = -1; UI.moveN = 0; UI.starN = 0;
+  UI.view = 0; UI.undo = []; UI.sel = null; UI.die = null; UI.chain = 0; UI.busy = false; UI.across = null; UI.vpHold = null; UI.ring = null; UI.tip = ''; UI.last = UI.rv = UI.replay = null; UI.mine = null; UI.quick = false; UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); if (o.mode !== 'lesson') try { UI.hintsOn = localStorage.getItem('vob_hints') !== '0'; } catch (e) { } UI.autoZ = null; UI.mode = o.mode || 'quick'; UI.camp = UI.mode === 'story'; UI.lastHuman = -1; UI.moveN = 0; UI.starN = 0;
   $('#start').hidden = true; $('#rs').hidden = true; $('#tv').hidden = true;
 
   UI.quick = false; UI.cap = ''; UI.evs = []; UI.pinTab = null; UI.tab = 'estate'; UI.bump = {}; FEEL.cam = { z: 1, x: 0, y: 0 }; save(); render(); musSync(); sfx('dice'); hintSync(); if (UI.mode === 'quick' && !UI.fast && !QS.get('scn')) showGoal(); else rollTray(); schedule();
@@ -821,7 +886,7 @@ function showResult() {
 /* ---------------- title + quick setup ---------------- */
 var SET = { n: 2, ai: 'gentle', hot: 0, teams: 0 };
 function showTitle() {
-  clearTimeout(UI.aiT); UI.moveSeq = (UI.moveSeq || 0) + 1; UI.busy = false; gateOff(); try { GXT.stop(); } catch (e) { } try { GXST.close(); } catch (e) { } try { GXC.close(); } catch (e) { } GX.close && GX.close();
+  replayOff(); clearTimeout(UI.aiT); UI.moveSeq = (UI.moveSeq || 0) + 1; UI.busy = false; gateOff(); try { GXT.stop(); } catch (e) { } try { GXST.close(); } catch (e) { } try { GXC.close(); } catch (e) { } GX.close && GX.close();
   var st = $('#start'); st.innerHTML = ''; st.hidden = false; $('#rs').hidden = true; $('#tv').hidden = true;
   var c = h('div.tcard');
   c.appendChild(h('h1', { text: 'Vale of Banners' }));
@@ -904,7 +969,7 @@ function drawers() {
         S.appendChild(GX.row('Sound', GX.onoff(!UI.mute, function (v) { UI.mute = !v; try { localStorage.setItem('vob_mute', UI.mute ? '1' : '0'); } catch (e) { } musSync(); })));
         S.appendChild(GX.row('Music', [GX.onoff(UI.music, function (v) { UI.music = v; try { localStorage.setItem('vob_music', v ? '1' : '0'); } catch (e) { } musSync(); }), h('button.btn.alt', { type: 'button', text: 'Songs', onclick: function () { try { GXMUS.open(); } catch (e) { } } })], (window.VB_MUSIC || []).length ? null : 'Songs come in a later update.'));
       },
-      speed: function (S) { S.appendChild(GX.row('Rival steps', GX.seg([['tap', 'Wait for my tap'], ['auto', 'Run on']], UI.speed, function (v) { UI.speed = v; try { localStorage.setItem('vob_speed', v); } catch (e) { } }, 'Rival steps'), 'Each rival step waits for your tap, or runs on by itself.')); },
+      speed: function (S) { S.appendChild(GX.row('Rival steps', GX.seg([['calm', 'Calm'], ['fast', 'Fast'], ['wait', 'Wait for my tap']], UI.speed, function (v) { UI.speed = v; try { localStorage.setItem('vob_speed', v); } catch (e) { } }, 'Rival steps'), 'The rival moves by itself, or waits for your tap after each move. A tap hurries.')); },
       help: function (S) { try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn alt' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
       about: { name: 'Vale of Banners', version: '1.0', text: 'A dice and tiles estate game. Temporary tile icons: game-icons.net (Delapouite, Lorc, Skoll, Willdabeast), CC BY 3.0.' }
     });

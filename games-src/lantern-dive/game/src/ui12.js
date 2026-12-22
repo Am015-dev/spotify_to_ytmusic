@@ -1,15 +1,16 @@
-// ===================== part 12: the guided first dive (W504). Every core rule in order, one sentence (<= 12 words) + one highlighted tap per step. =====================
-// A fixed deal (data.js tutorial), the crewmates are scripted (TUT_AI) so every step happens exactly as told; a step's tap is the only input
-// that goes through (shell/gx-tutor.js spotlight). The kit's end card starts a real game. TUT_RULES maps every core rule to its step (tutor-test.js walks it).
+// ===================== part 12: the first dive. Three staged tricks on the real table, one new rule in each. =====================
+// A card is played at once; the text comes with what it did. Two real choices: a poor one is played out, shows its result, and is taken back.
+// Fixed deal (data.js first), scripted crew (TUT_AI), spotlight and bubble by shell/gx-tutor.js. TUT_RULES maps each rule to its step (tutor-test.js).
+// Signals, the flare, picking jobs: each has its own lesson (lessons.js), and the table's own line explains it when it first comes up.
 const TUT_GAME = 'lantern-dive';
 const tutOn = () => typeof GXT !== 'undefined' && GXT.active() && UI.mode === 'tutorial';
 const tutCoach = () => false;
-const tutBtn = cls => '<button type="button" class="' + cls + ' gxt-menu" data-lessons-open="1" data-help><b>Lessons</b></button>';   // the old dimming guided dive is retired: this opens the scenario lessons (lessons.js)
+const tutBtn = cls => '<button type="button" class="' + cls + ' gxt-menu" data-lessons-open="1" data-help><b>Lessons</b></button>';   // one rule at a time (lessons.js)
+const firstBtn = (cls, first) => GXT.menuHTML({ game: TUT_GAME, first, cls, sub: false, launch: tutStart });   // the first dive
 const tcard = t => { const L = { C: 0, T: 1, K: 2, S: 3, L: 4 }; return D.card(L[t[0]], +t.slice(1)); };
 const tutAuto = () => false;
 function tutPaused() { try { const s = GXT.state(); return !!(s.active && s.shown && !s.wait); } catch (e) { return false; } }
 function tutGate(mv) { return GXT.act({ type: 'tap', what: 'move', mv }); }
-async function tutHoldWait() { }
 const tq = sel => () => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? { left: r.left, top: r.top, width: r.width, height: r.height } : null; };
 const tutBox = sel => () => {
   const rs = Array.from(document.querySelectorAll(sel)).map(e => e.getBoundingClientRect()).filter(r => r.width > 4 && r.height > 4); if (!rs.length) return null;
@@ -18,11 +19,10 @@ const tutBox = sel => () => {
 };
 // the scripted crewmates: [phase, seat, trick, move, the step that must be finished first]
 const TUT_AI = [
-  ['assign', 1, 0, { t: 'take', i: 1 }, 'take'],
-  ['play', 2, 0, { t: 'ping', c: 'T8', k: 'high' }, 'pingok'],   // a signal out of turn: signals have no fixed order
-  ['play', 1, 0, { t: 'play', c: 'K7' }, 'lead'], ['play', 2, 0, { t: 'play', c: 'K2' }, 'follow1'],
-  ['play', 1, 1, { t: 'play', c: 'C4' }, 'done1'], ['play', 2, 1, { t: 'play', c: 'C8' }, 'done1'],
-  ['play', 2, 2, { t: 'play', c: 'T3' }, 'nowin'], ['play', 1, 2, { t: 'play', c: 'T9' }, 'trump']
+  ['play', 1, 0, { t: 'play', c: 'C3' }, 'lead'], ['play', 2, 0, { t: 'play', c: 'C6' }, 'lead'],
+  ['play', 1, 1, { t: 'ping', c: 'T4', k: 'only' }, 'win1'],
+  ['play', 1, 1, { t: 'play', c: 'T4' }, 'nowin'], ['play', 2, 1, { t: 'play', c: 'T3' }, 'nowin'],
+  ['play', 1, 2, { t: 'play', c: 'K6' }, 'theirs'], ['play', 2, 2, { t: 'play', c: 'K8' }, 'theirs']
 ];
 const tutIdx = id => tutSteps().findIndex(s => s.id === id);
 const tutPingRow = () => G && G.phase === 'play' && G.trick.plays.length === 0 && TUT_AI.find(r => r[3].t === 'ping' && r[2] === G.trick.n && !G.players[r[1]].pingUsed);
@@ -42,35 +42,18 @@ function tutAiStep() {
 const tutFree = () => !!G && !UI.busy && !UI.fz && !UI.cards.length;
 const tutMy = () => tutFree() && iMustAct();
 const tutHand = t => tq('#hand .hc[data-id="' + tcard(t) + '"]');
-const tutSeat = s => tutBox('#opp .seat[data-seat="' + s + '"], #opp [data-a="seat"][data-seat="' + s + '"]');
-const tutNext = (id, say, target, ready) => ({ id, say, target, wait: null, ready });
-const tutUi = (id, say, target, match, ready) => ({ id, say, target, wait: { type: 'tap', match: a => !a.mv && match(a) }, ready });
 const tutTap = (id, say, target, match, ready) => ({ id, say, target, wait: { type: 'tap', match: a => !!a.mv && match(a.mv) }, ready });
-// every core rule, in the order the steps teach it (tutor-test.js checks each step is reached and each sentence is <= 12 words)
+// the rules of the first dive, in the order the steps teach them (tutor-test.js checks each step is reached and each text is <= 12 words)
 const TUT_RULES = [
-  ['goal', 'The crew wins together: every job card must be done'],
-  ['take', 'Lantern 4 = Captain; the Captain picks a job first'],
-  ['mine', 'A job is met by the tricks its owner wins'],
-  ['theirs', 'Jobs are taken in turn; each job has one owner'],
-  ['lose', 'One failed job fails the attempt for everyone; the crew tries again'],
-  ['flare', 'Distress flare: optional card pass, costs an attempt'],
-  ['notrump', 'Lanterns (trumps) can never be signalled'],
-  ['ping', 'Signal between tricks: highest, lowest or only card of a colour'],
-  ['pingonce', 'Each diver signals only once per dive'],
-  ['readping', 'Reading a crewmate\'s signal token'],
-  ['lead', 'The Captain leads trick one; the leader plays any card'],
-  ['follow1', 'Everyone must follow the colour led if they can'],
-  ['win1', 'Highest card of the colour led wins the trick'],
-  ['done1', 'A job done stays done'],
-  ['winlead', 'The trick winner leads the next trick'],
-  ['nowin', 'You are never forced to win'],
-  ['void', 'No card of the colour led: play any card'],
-  ['trump', 'Lanterns are trumps'],
-  ['trumpwin', 'A Lantern beats every colour; higher Lanterns beat lower'],
-  ['won', 'All jobs done ends the dive at once with a win']
+  ['lead', 'The crew wins together; a job is met by the tricks its owner wins; the leader plays any card'],
+  ['win1', 'Everyone must follow the colour led; the highest of it wins the trick; a job done stays done'],
+  ['readping', 'Reading a crewmate\'s signal'],
+  ['nowin', 'You are never forced to win; the trick winner leads the next trick'],
+  ['theirs', 'One failed job loses the dive for everyone'],
+  ['trump', 'No card of the colour led: play any card; a Lantern beats every colour'],
+  ['won', 'Another colour never wins; all jobs done ends the dive at once with a win']
 ];
-// G4 review fix: most steps are done by touch. A "look" step asks for a tap on the spotlit thing (a job, a seat, a token, a played card);
-// the tap is caught here before the game sees it, so it teaches without making a move. Only 4 steps are Next-only reading.
+// A "look" step asks for a tap on the spotlit thing; the tap is caught here before the game sees it, so it never makes a move.
 const tutLook = (id, say, target, ready) => ({ id, say, target, look: true, wait: { type: 'tap', match: a => a.what === 'look' && a.id === id }, ready });
 document.addEventListener('click', e => {
   if (!tutOn()) return; let st; try { st = GXT.state(); } catch (x) { return; }
@@ -80,32 +63,25 @@ document.addEventListener('click', e => {
   if (!(st.holes || []).some(r => x >= r.left - 2 && x <= r.left + r.width + 2 && y >= r.top - 2 && y <= r.top + r.height + 2)) return;
   e.preventDefault(); e.stopPropagation(); GXT.act({ type: 'tap', what: 'look', id: st.id });
 }, true);
-const tutLan = () => tutBox(['L4', 'L3'].map(t => '#hand .hc[data-id="' + tcard(t) + '"]').join(', '));
+// the trick on the table broke a job (Tide 9 or the Lantern took a crewmate's card): it goes back into the hand and the player chooses again
+const tutTrick = n => !!(UI.goon && G.tricks.length === n + 1);
+const tutLost = () => !!(G.result && !G.result.ok);
+function tutTakeBack() {
+  const n = G.tricks.length; G = JSON.parse(UI.tutWas);
+  Object.assign(UI, { busy: false, fz: null, now: null, want: null, hold: null, holdJobs: null, skip: false, fastT: false, rq: [], over: null, overShown: false, evN: G.evN, stampSeen: {} });
+  render(); GXT.goto(n === 2 ? 'nowin' : 'trump'); schedule();
+}
 function tutSteps() {
-  const T = () => G.trick, pl = n => G.phase === 'play' && T() && T().n === n;
+  const mat = tq('#tpad'), lead = n => () => G.phase === 'play' && G.tricks.length === n && tutMy(), go = { type: 'tap', match: a => a.what === 'goon' }, on = 'Tap the cards to go on.';
+  const pick = (a, b) => m => m.t === 'play' && (m.c === tcard(a) || m.c === tcard(b));
   return [
-    tutLook('goal', 'The crew wins together. Tap the jobs: all must be done.', tutBox('#pool .jcard'), () => G.phase === 'assign' && tutFree() && !!document.querySelector('#pool .jcard')),
-    tutTap('take', 'Lantern 4 makes you Captain. Captains pick first: take this job.', tq('#pool .jcard[data-i="0"]'), m => m.t === 'take' && m.i === 0, () => G.phase === 'assign' && tutMy()),
-    tutLook('mine', 'Tap your job: win the trick that holds Lantern 3.', tutBox('#me .jcard, #me [data-a="job"], [data-a="job"][data-i="0"]'), () => G.tasks[1].owner === 1 && tutFree()),
-    tutLook('theirs', 'Tap Dag. He took the other job: win trick one.', tutSeat(1), () => G.tasks[1].owner === 1 && tutFree()),
-    tutNext('lose', 'One failed job fails the attempt. The crew then tries again.', tutBox('[data-a="job"]'), () => G.tasks[1].owner === 1 && tutFree()),
-    tutTap('flare', 'A flare swaps cards but costs an attempt. Skip it.', tq('#acts [data-a="dist"][data-on="false"]'), m => m.t === 'dist' && !m.on, () => G.phase === 'distress' && tutMy()),
-    tutLook('notrump', 'Tap your Lanterns. Trumps can never be signalled.', tutLan(), () => pl(0) && T().plays.length === 0 && tutMy() && !G.players[0].pingUsed && !UI.pingSel),
-    tutUi('ping', 'Signal once per dive, between tricks. Tap Signal.', tq('#acts [data-a="signal"]'), a => a.what === 'signal', () => pl(0) && T().plays.length === 0 && tutMy() && !G.players[0].pingUsed && !UI.pingSel),
-    tutUi('pingpick', 'Only a highest, lowest or only colour card. Tap Kelp 3.', tutHand('K3'), a => a.what === 'pingsel' && a.c === tcard('K3'), () => UI.pingSel && UI.sel < 0 && tutFree()),
-    tutTap('pingok', 'Kelp 3 is your lowest Kelp. Tap Show it.', tq('#acts [data-a="pingok"]'), m => m.t === 'ping' && m.c === tcard('K3'), () => UI.pingSel && UI.sel === tcard('K3') && tutFree()),
-    tutLook('pingonce', 'Tap your token. One signal per dive: yours is spent.', tutBox('#mine .sigst'), () => G.players[0].pingUsed && tutFree()),
-    tutLook('readping', 'Tap Sumi. "8 high": Tide 8 is her highest Tide.', tutSeat(2), () => G.pings.some(p => p.seat === 2) && tutFree()),
-    tutTap('lead', 'The Captain leads first. Lead Kelp 3, so Dag can win.', tutHand('K3'), m => m.t === 'play' && m.c === tcard('K3'), () => pl(0) && T().plays.length === 0 && G.pings.some(p => p.seat === 2) && tutMy()),
-    tutLook('follow1', 'Tap Dag\'s card. Everyone must follow the colour led.', tq('#slots .tslot[data-seat="1"]'), () => pl(0) && T().plays.length === 2 && tutFree()),
-    tutNext('win1', 'The highest card of the colour led wins. Dag takes it.', tutSeat(1), () => G.tricks.length >= 1 && tutFree()),
-    tutLook('done1', 'Tap Dag. His job is done and cannot fail now.', tutSeat(1), () => G.tricks.length >= 1 && tutFree()),
-    tutLook('winlead', 'Tap Dag\'s Coral 4. The trick winner leads next.', tq('#slots .tslot[data-seat="1"]'), () => pl(1) && T().plays.length === 2 && tutMy()),
-    tutTap('nowin', 'Follow Coral. You need not win: play Coral 2.', tutHand('C2'), m => m.t === 'play' && m.c === tcard('C2'), () => pl(1) && tutMy()),
-    tutNext('void', 'No Tide in your hand? Then you may play any card.', tq('#hand'), () => pl(2) && T().plays.length === 1 && tutMy()),
-    tutTap('trump', 'Lanterns are trumps. Play Lantern 3 to win this trick.', tutHand('L3'), m => m.t === 'play' && m.c === tcard('L3'), () => pl(2) && tutMy()),
-    tutNext('trumpwin', 'A Lantern beats any colour. Higher Lanterns beat lower ones.', tq('#felt'), () => G.phase === 'over' && tutFree()),
-    tutLook('won', 'Tap the jobs: all done, so the crew wins at once!', tutBox('[data-a="job"]'), () => G.phase === 'over' && tutFree())
+    Object.assign(tutTap('lead', 'Your job: win the Coral 3. Lead your highest Coral, the 9.', tutHand('C9'), pick('C9', 'C9'), lead(0)), { title: 'The crew wins together', also: tq('#mine .mjobs .jc'), wrong: 'Not that one. Tap Coral 9.' }),
+    { id: 'win1', title: 'Coral 3 is yours', say: 'Everyone must follow Coral. Your 9 is highest, so you take all.', target: mat, also: tq('#mine .mjobs .jc'), ready: () => tutTrick(0), wait: go, wrong: on },
+    Object.assign(tutLook('readping', 'Dag\'s one signal: Tide 4 is Dag\'s only Tide. Tap it.', tutBox('#opp .seat[data-seat="1"]'), () => lead(1)() && G.pings.length > 0), { title: 'A signal', wrong: 'Tap Dag.' }),
+    Object.assign(tutTap('nowin', 'Dag must win that Tide 4. Lead your Tide 2 or 9?', tutHand('T2'), pick('T2', 'T9'), lead(1)), { title: 'Your choice', also: tutHand('T9'), wrong: 'Tap Tide 2 or Tide 9.' }),
+    { id: 'theirs', title: () => tutLost() ? 'Too high' : 'Dag\'s job is done', say: () => tutLost() ? 'Your 9 won Dag\'s card: dive lost. Tap to take it back.' : 'Your 2 was lower, so Dag wins it. Well played.', target: mat, ready: () => tutTrick(1), wait: go, wrong: on },
+    Object.assign(tutTap('trump', 'Sumi\'s Kelp 8 must win. Play your Sunstar 9 or Lantern 1?', tutHand('S9'), pick('S9', 'L1'), lead(2)), { title: 'You have no Kelp', also: tutHand('L1'), wrong: 'Tap Sunstar 9 or Lantern 1.' }),
+    { id: 'won', title: () => tutLost() ? 'Lanterns beat every colour' : 'All jobs are done', say: () => tutLost() ? 'Your Lantern took Sumi\'s card: dive lost. Tap to take it back.' : 'Another colour never wins, so Sumi takes it. The crew wins!', target: mat, ready: () => tutTrick(2), wait: go, wrong: on }
   ];
 }
 // ---------------------------------------------------------------- the kit hooks
@@ -115,9 +91,11 @@ function tutStart(o) {
   const first = window.CAMPAIGN && window.CAMPAIGN.chapters && window.CAMPAIGN.chapters[0];
   GXT.start({
     game: TUT_GAME, steps: tutSteps(), story: !!(window.CAMPAIGN && typeof GXC !== 'undefined'),
-    endTitle: 'Dive won! You know the rules', endText: 'Now a real dive: new cards, new jobs.',
+    endTitle: 'Dive won! You know the rules', endText: 'Now a whole dive on your own. Hints help if you are stuck.',
     endButtons: o && first ? [{ id: 'chapter', label: 'Start chapter 1' }] : [{ id: 'play', label: 'Play a real game' }, { id: 'story', label: 'Story mode' }],
-    setup: () => { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } closePop(true); newGame('tutorial'); UI.tcPro = !!o; },
+    setup: () => { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } closePop(true); newGame('tutorial'); clearTimeout(UI.tm);
+      [0, 1, 2].forEach(i => LD.apply(G, G.as.actor, { t: 'take', i })); if (G.phase === 'distress') LD.apply(G, G.cap, { t: 'dist', on: false });   // the jobs lie at their owners: the first tap is a card
+      G.events = []; UI.evN = G.evN; UI.preReady = true; UI.tcPro = !!o; render(); schedule(); },
     onDone: r => tutFinish(r),
     onExit: () => { tutLeave(); showStart(); }
   });

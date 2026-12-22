@@ -1,15 +1,16 @@
 # Redline Rally: rules as built (own words)
 
-Each round every car plans (gear, cards, optional boost) then cars resolve from the leader back to last. The computer drivers plan at the moment they resolve (they use only their own hand and the public track); the human plans first, in secret.
+Each round everybody chooses gear and cards at the same time, face down; then the cars resolve from the leader back to last. The page calls commitRivals(G) before I may choose, so rivals are fixed before they could see my cards.
 
 - Deck: 12 speed cards (1-4, three each) + 3 stress cards. Engine: 6 heat. Hand 7. Heat paid goes engine -> discard (it returns through the reshuffle and clogs the hand; heat cards cannot be played).
 - Gear 1-4 = cards played. Shift one free, two for 1 heat. Start in gear 1.
 - Speed = sum of cards (+ boost). Stress card: flip the deck until a speed card shows, use it (flipped others to discard).
 - Boost (once a round): 1 heat, flip until a speed card, add it.
 - Cooldown: gear 1 returns up to 3 heat cards from hand to engine, gear 2 returns 1.
-- Adrenaline: with 3+ cars, the last car (when 2+ spaces behind the leader) gets +1 move and +1 cooldown. Not counted as speed.
+- At the back: the last car (the last two when 5 or more started) may add +1 speed and cools 1 more. No distance condition. A human is asked for the speed; it counts at corners.
 - Corners: a speed limit; each point of speed over the limit costs 1 heat from the engine (per corner crossed). Not enough heat = spin out: stop behind the corner line, gear 1, +1 stress card in hand.
 - Slipstream: ending next to, or directly behind, another car lets you move 2 more spaces. Not counted as speed. (Human is asked, shown the extra heat it would cost.)
+- No slipstream over the finish line. 0, 5 and Heat cards turned up by a Stress card or a boost are discarded; only 1 to 4 count.
 - A space holds 2 cars; a full target space moves you back to the first free space.
 - Race: 1-3 laps; the round in which anyone crosses the line is finished, then ranking by distance (ties: who arrived first).
 
@@ -76,3 +77,16 @@ As built now:
 
 Round 2 (orchestrator): countdowns are now 1.5 s and a tap anywhere outside the panel takes the default (touching the panel stops it).
 Boost is not asked when even the smallest flip (1) would spin you (no real choice). Discard is asked only when a card may go.
+
+## Check of 22 Dec 2026 (table redesign)
+| Rule | Was | Now | Test |
+|---|---|---|---|
+| Rivals choose before they see mine | committed when I pressed Go | committed before I choose (commitRivals) | R78 to R80, table-test |
+| Bonus for being last: +1 speed is optional | taken by itself | I am asked; cooling 1 more stays automatic (never a disadvantage) | R81 to R83 |
+| Bonus goes to the last car, the last two from 5 cars, no distance condition | right in the engine, wrong in this file | file corrected; nobody gets it when alone on the track | logic-test |
+| Stress and boost flips count 1 to 4 only | right | unchanged | logic-test |
+| No slipstream over the finish line | right | unchanged | logic-test |
+| Too few playable cards: no move, gear 1 | right, matches a public summary | unchanged | logic-test |
+Read in public summaries: too few cards, gear steps, boost once a turn. NOT found in one that day, taken from the brief: the bonus for being last, the flips, the finish line.
+Differences left: Stress and Heat supply is unlimited, tracks are our own, weather, garage cards and championship points use house values.
+In the first game a part leaves out the rules it has not told yet (first.js); part 4 is the full race.

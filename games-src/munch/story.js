@@ -14,13 +14,13 @@ const P2SHORT=[[/^— (.+?)'s turn.*$/,"$1's turn"],[/ is hit by a curse: ([^.]+
   [/ sells (.+?) for (\d+) gold.*?\. \+(\d+) level.*$/,' sells $1: level +$3'],[/ kicks the door and finds (.+?)\. It goes to hand\.$/,' finds $1 behind the door'],
   [/ kicks open the door and finds (.+?) \(level (\d+)\)\.$/,' finds $1, strength $2'],[/ goes looking for trouble with (.+?) \(level (\d+)\)\.$/,' picks a fight: $1, strength $2'],
   [/ is ready to fight\. .*$/,' is ready to fight'],[/ makes (.+?) (tougher|weaker) with (.+?) \((.+?)\)\.$/,' makes $1 $2: $4'],[/ rolls (\d)( \+?-?\d+)? to escape .+?: (.*)$/,' rolls $1$2: $3'],
-  [/ loots the room and draws .*$/,' loots the room: 1 door card'],[/ can't pay .*? Loses (.*)$/,' can’t pay: loses $1'],[/^💀 (.+? dies).*$/,'$1!'],[/^Mishap from [^.]+\. /,'Mishap: '],[/ won't sue a fellow Thief.*$/,' won’t sue a Thief and leave'],[/loses all items and a level/,'loses items and a level'],[/ \((charity|tax|to make room)\)/,''],[/ \(Halfling double price\)/,''],[/ finds a loophole: (.+?) is worn .*$/,' cheats: wears $1'],[/ plays (.+?): go(?:es)? up a level\.$/,' plays $1: level +1'],[/ plays (.+?): (.+?) brings a date!$/,' plays $1: a second $2 joins'],[/ plays (.+?): (.+?) goes up a level\.$/,' gives $2 a level'],[/ rolls (\d) and gets caught stealing .*$/,' rolls $1: caught stealing, level −1'],[/ rolls (\d) and steals (.+?) from .*$/,' rolls $1: steals $2'],[/ carries (.+?)\. Not worn.*$/,' carries $1, not worn'],[/, offering (\d)/,': offers $1'],[/ and gives? .* treasures?\.$/,'']];
+  [/ loots the room and draws .*$/,' loots the room: 1 door card'],[/^(New dungeon: [^.]+)\. .*$/,'$1'],[/ conjures an illusion of (.+?): \+(\d+)\.$/,' adds an illusion: $1, +$2'],[/ sings for (.+?): (\d) against (\d)\. (.*)$/,' sings, $2 to $3: $4'],[/ can't pay .*? Loses (.*)$/,' can’t pay: loses $1'],[/^💀 (.+? dies).*$/,'$1!'],[/^Mishap from [^.]+\. /,'Mishap: '],[/ won't sue a fellow Thief.*$/,' won’t sue a Thief and leave'],[/loses all items and a level/,'loses items and a level'],[/ \((charity|tax|to make room)\)/,''],[/ \(Halfling double price\)/,''],[/ finds a loophole: (.+?) is worn .*$/,' cheats: wears $1'],[/ plays (.+?): go(?:es)? up a level\.$/,' plays $1: level +1'],[/ plays (.+?): (.+?) brings a date!$/,' plays $1: a second $2 joins'],[/ plays (.+?): (.+?) goes up a level\.$/,' gives $2 a level'],[/ rolls (\d) and gets caught stealing .*$/,' rolls $1: caught stealing, level −1'],[/ rolls (\d) and steals (.+?) from .*$/,' rolls $1: steals $2'],[/ carries (.+?)\. Not worn.*$/,' carries $1, not worn'],[/, offering (\d)/,': offers $1'],[/ and gives? .* treasures?\.$/,'']];
 function p2You(t,nm){const e=nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const base=v=>({is:'are',has:'have',goes:'go',does:'do',"can't":'can’t'}[v]||(/ies$/.test(v)?v.slice(0,-3)+'y':/(ss|sh|ch|x)es$/.test(v)?v.slice(0,-2):/[^s]s$/.test(v)?v.slice(0,-1):v));
   return t.replace(new RegExp(`${e}['’]s`,'g'),'your').replace(new RegExp(`^${e} (\\S+)`),(m,v)=>'You '+base(v)).replace(/^(You .*? and )(\w+s)\b/,(m,a,v)=>a+base(v)).replace(new RegExp(`\\b${e}\\b`,'g'),'you').replace(/^(You .*): gets away!/,'$1: you get away!').replace(/^./,x=>x.toUpperCase())}
 function p2Cap(l){let t=l.t;for(const [r,x] of P2SHORT)t=t.replace(r,x);if(bfCap(t,12)!==t)t=t.split(/(?<=[.!])\s/)[0];const me=PB.me;if(me>=0&&G.pl[me]&&P(me).human&&G.mode!=='ai')t=p2You(t,P(me).nm);return bfCap(t.replace(/\.$/,''),12)}
 // the card an event is about: the longest card name in the line
 let p2Names=null;function p2Card(t){if(!p2Names||p2Names.gid!==G.gid){const m={};Object.keys(G.C).forEach(i=>{const n=cd(+i).n;if(!(n in m))m[n]=+i});p2Names={gid:G.gid,l:Object.entries(m).sort((a,b)=>b[0].length-a[0].length)}}
-  if(/^—|discards \d|charity|loots the room/.test(t))return null;for(const [n,i] of p2Names.l){const k=t.indexOf(n);if(k>=0&&!/\w/.test(t[k-1]||' ')&&!/\w/.test(t[k+n.length]||' '))return i}return null}
+  if(/^—|discards \d|charity|loots the room|^New dungeon/.test(t))return null;for(const [n,i] of p2Names.l){const k=t.indexOf(n);if(k>=0&&!/\w/.test(t[k-1]||' ')&&!/\w/.test(t[k+n.length]||' '))return i}return null}
 const p2Who=l=>l.s>=0?l.s:(G?G.active:-1);
 const p2Tgt=l=>{if(l.tgt!==undefined)return l.tgt;const s=p2Who(l);const o=G.pl.find(p=>p.i!==s&&!p.gone&&new RegExp(`\\b${p.nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`).test(l.t));return o?o.i:-1};
 // ---- recording: one snapshot per log line ----
@@ -32,7 +32,7 @@ function storyRec(act,seat){if(PB.rec||PB.sim||PB.skip||!p2Anim()||!G||G.mode===
       fr=p2Cut(fr,own);if(fr.length){fr[fr.length-1].fx=1e18;PB.gid=G.gid;PB.q.push(...fr);UI.busy=1}}}
   return r}
 // ---- a rival's turn: up to three key events play by themselves, the rest is only counted, then ONE summary waits (f.w) ----
-const P2KEY=/ finds .+\(level \d+\)\.$| goes looking for trouble | is hit by a curse| defeats | sees off | gets away| caught!$|^💀/;
+const P2KEY=/ finds .+\(level \d+\)\.$| goes looking for trouble | is hit by a curse| defeats | sees off | gets away| caught!$|^💀|^New dungeon: | tames /;
 const P2HURT=/ curses | backstabs | steals | borrows | now has to fight| tougher with | for the monsters\./,P2LOSS=/ loses | is left without | becomes | is now | drops to | trampled|^💀/;
 const p2Named=(t,i)=>i>=0&&new RegExp(`(^|[^\\w])${G.pl[i].nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?!\\w)`).test(t);
 // did this line do something to the player? (a rival's card on them, or what they lost by it)
@@ -46,7 +46,7 @@ function p2Cut(fr,own){const me=PB.me;if(me<0||!P(me).human)return fr;const out=
 // what the rival did, in words for the summary
 function p2Did(T,f){if(f.s!==T.s)return;const t=f.t;let m;if(/ finds .+\(level \d+\)\.$| goes looking for trouble /.test(t))T.met=1;const add=x=>{if(!T.did.includes(x))T.did.push(x)};
   if(/ sells .*level/.test(t))add('sells items');else if(m=t.match(/ plays (.+?): goe?s? up a level/))add('plays '+m[1]);else if(m=t.match(/ defeats (.+?)(?: with .+ help)?(?: \(.*\))?!$/))add('beats '+m[1]);
-  else if(m=t.match(/ to escape (.+?): (gets away|caught)/))add((m[2]==='caught'?'is caught by ':'runs from ')+m[1]);else if(m=t.match(/ is hit by a curse: ([^.]+)\./))add('hits a curse');else if(/^💀/.test(t))add('dies')}
+  else if(m=t.match(/ to escape (.+?): (gets away|caught)/))add((m[2]==='caught'?'is caught by ':'runs from ')+m[1]);else if(m=t.match(/ is hit by a curse: ([^.]+)\./))add('hits a curse');else if(m=t.match(/ tames (.+?) and rides/))add('tames '+m[1]);else if(/^💀/.test(t))add('dies')}
 // what happened to the player: who, what, and the loss (a lasting curse has no loss line: its own words say what it does)
 function p2Hurt(hits){const w=hits.map(p2Cap),c=hits.find(f=>/ curses /.test(f.t)),i=c?p2Card(c.t):null;if(i!=null&&!hits.some(f=>P2LOSS.test(f.t)))w.push(cd(i).x.split(/(?<=\.)\s/)[0].replace(/\.$/,''));return w.join('. ')+'.'}
 function p2Sum(T,f){const p=JSON.parse(f.g).pl[T.s],h=T.hits,key=h.find(x=>x.s!==PB.me&&p2Card(x.t)!=null)||h.find(x=>p2Card(x.t)!=null);
@@ -74,7 +74,7 @@ function p2Tick(){if(document.getElementById('bfrev')||BF.clip||BF.kicking||GX.o
 // taps while an event is on show: a card tells what it is, the bars and panels work, anything else shows the next event
 function p2Tap(e){if(!PB.cur||!G||!e.isTrusted)return;const t=e.target;
   if(document.getElementById('bfrev')){e.stopPropagation();e.preventDefault();if(e.type==='click'&&BF.revClose){BF.revClose();BF.revClose=null;p2Next()}return}   // the tap closes the door reveal first; what it told is not told again
-  if(!t.closest||t.closest('.gx-bar,.gx-drawer,.gx-scrim,#modal,.dlg,#dkgoal,#bfrev,#bfclip,.opps,.trk,.mine .top,[class*=gxst],[class*=gxh],[class*=gxdev],[id^=gxdev]'))return;
+  if(!t.closest||t.closest('.dung,.gx-bar,.gx-drawer,.gx-scrim,#modal,.dlg,#dkgoal,#bfrev,#bfclip,.opps,.trk,.mine .top,[class*=gxst],[class*=gxh],[class*=gxdev],[id^=gxdev]'))return;
   e.stopPropagation();if(e.type!=='click')return;e.preventDefault();const c=t.closest('[data-card]');if(c){UI.zoom=+c.dataset.card;render();return}p2Next()}
 addEventListener('pointerdown',p2Tap,true);addEventListener('click',p2Tap,true);
 

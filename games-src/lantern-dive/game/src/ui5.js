@@ -118,9 +118,9 @@ function titleEl() {
   const sv = hasSave();
   return h('div.ttl', bg, h('div.ttl-in',
     h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Lantern Dive')),
-    h('p.tag', 'Dive together. Do not talk about your cards.'),
+    h('p.tag', 'You are one of a crew of divers. Finish every job card and you all win.'),
     h('div.tbtns',
-      firstTime() ? h('div.tutw', { html: tutBtn('tbtn go') }) : (window.CAMPAIGN
+      firstTime() ? h('div.tutw', { html: firstBtn('tbtn go', true) }) : (window.CAMPAIGN
         ? h('button.tbtn.go.story', { 'data-a': 'story', type: 'button' }, h('b', 'Play Story'), ' ', h('span', campLine()))
         : h('button.tbtn.go.story', { 'data-a': 'descent', type: 'button' }, h('b', 'The Descent'), ' ', h('span', '4 zones, 4 bosses'))),
       sv ? h('button.tbtn.res', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), ' ', h('span', 'your saved dive')) : null,
@@ -130,7 +130,7 @@ function titleEl() {
           window.CAMPAIGN ? h('button.qseg', { 'data-a': 'descent', type: 'button' }, 'Descent') : null,
           h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Quick game'),
           h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'),
-          firstTime() ? null : h('div.tutw', { html: tutBtn('qseg') }))))));
+          firstTime() ? null : h('div.tutw', { html: firstBtn('qseg') }))))));
 }
 function dinerCard(c, o) {
   const b = D.blurbs[c], on = o.seats.indexOf(c) >= 0, lv = o.lv[c] || b.lv || 'normal', pc = KIT.DIVERS[c];

@@ -10,6 +10,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'vale-of-banners.html'))
     await ctx.route('**/*', r => new URL(r.request().url()).pathname === '/' ? r.fulfill({ contentType: 'text/html', body: html }) : r.fulfill({ status: 404, body: '' }));
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto('https://vb.test/');
     const r = await p.evaluate(({ n, k }) => new Promise(done => {
+      UI.speed = 'wait';   /* this test is the wait-for-my-tap path */
       startGame({ n: n, ai: 'gentle', seed: 40 + k, phases: n > 3 ? 2 : 5 }); closeTile();
       const long = {}, end = performance.now() + 100 * 65000; let gates = 0, last = '', still = performance.now(), ungated = 0, seq0 = G.seq;
       const od = window.doMove; let rivalMoves = 0; window.doMove = m => { if (!isHuman(VB.actor(G)) && m.k !== 'end' && m.k !== 'skip') rivalMoves++; return od(m); };
