@@ -346,7 +346,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | - | - | real circuit, 2 laps, 3 rivals, one reaction step. Coordinator played 2 rounds on the laptop with the rule book open (17:00): move, cool, boost offer, slipstream 2, discard, draw to 7, 2 heat for speed 9 at limit 7 all as printed. NOT yet gate F: no whole race, phone only the title. Faults: the hand slides after each card laid, so the next tap misses; top line said "3rd" after I had passed Oto; worker still running |
+| redline-rally | - | - | real circuit; worker played a whole 2 lap race and the first game at both sizes with the book; coordinator 2 rounds on the laptop. Open: hand slides, top line place (in work); last act of the journey reachable in 3 to 13 % (too hard); full race and season not played by hand; owner's word |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work. owner YES to it as it is; Play asks for an extra goal of ours (3.5c): told the owner, not changed |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
@@ -360,7 +360,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12. Play stays a 1 against 2 duel for good (3.5c): in work |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
-| gloamwar (Basileia) | - | - | two-player war game, stays. Strategy rebuilt, battle face to face on the ground (pushed 16:46, worker says; not played by the coordinator). To do: finish the battle worker's list, a tap on the capital that did nothing on the phone, the long war's balance |
+| gloamwar (Basileia) | - | - | two-player war game, stays. Coordinator 17:30, laptop, short war, first battle: armies face to face, field and walls with their own odds, defender withdraws behind the walls, "stay outside / march in" is a real choice: good. Faults: the war page (flag, or a tap near "Your move") is a form with bars and boxes (4.14); map flat and empty beside the owner's photo; "Throw your dice" was pressed and nobody threw, because the defender withdrew; the row of plans moves up after the roll, so a tap lands elsewhere. Worker running |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
