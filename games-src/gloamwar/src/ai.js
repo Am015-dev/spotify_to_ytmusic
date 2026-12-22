@@ -357,7 +357,7 @@ WAR.walk = function (G, free) {
 };
 WAR.post = function (G, c, to) {   // what a hero does at a place
   if (to === 'F' || !REG[to]) return 0; var v = 0, n = REG[to].nat, h = dawnHold(G, to), a = armyAt(G, to, 'D'); if (h && !G.pol[n].a && (!CHARS[c].nat || CHARS[c].nat === n)) v += 0.5 + WAR.nation(G, n) * 0.35;
-  if (c === 'kestrel' && G.C.queen === 'out' && ['citadel', 'seawatch', 'brinemouth'].indexOf(to) >= 0 && controller(G, to) === 'D') v += 1.5; if (c === 'orrin' && G.C.kindled === 'out') v += 0.9; if (G.C.oak === 'out' && to === 'whisperwood' && G.C.kindled !== 'dead') v += isOnMap(G, 'kindled') ? 1.2 : 0.3; if (a) v += Math.min(6, WAR.st(G, a)) * 0.05; else if (!h) v -= 0.3; return v;
+  if (c === 'kestrel' && G.C.queen === 'out' && ['citadel', 'seawatch', 'brinemouth'].indexOf(to) >= 0 && controller(G, to) === 'D') v += 1.5; if (c === 'orrin' && G.C.kindled === 'out') v += 0.9; if (G.C.oak === 'out' && to === 'whisperwood' && G.C.kindled !== 'dead') v += isOnMap(G, 'kindled') ? 1.2 : 0.3; if (G.pp) v += ppPost(G, c, to); if (a) v += Math.min(6, WAR.st(G, a)) * 0.05; else if (!h) v -= 0.3; return v;
 };
 WAR.send = function (G) { var cs = companions(G), b = null; if (cs.length < 3) return { v: -1 }; cs.forEach(function (c) { sepTargets(G, [c]).forEach(function (to) { var v = WAR.post(G, c, to) - 0.45 - (6 - cs.length) * 0.12 - (c === guideOf(G) ? 0.35 : 0); if (!b || v > b.v) b = { v: v, c: c, to: to }; }); }); return b || { v: -1 }; };
 WAR.moveHero = function (G, done) { var b = null; HEROES.forEach(function (c) { if (!isOnMap(G, c) || done && done.indexOf(c) >= 0) return; var v0 = WAR.post(G, c, G.C[c]); charTargets(G, c).forEach(function (to) { var v = WAR.post(G, c, to) - v0; if (!b || v > b.v) b = { v: v, c: c, to: to }; }); }); return b || { v: -1 }; };
@@ -365,7 +365,7 @@ WAR.wraith = function (G) { var F = G.F; return F.road < 0 && F.hid && riderRegi
 WAR.card = function (G, s, cid) { return cardWorth(G, s, cid); };   // effects.js knows the cards
 WAR.keep = function (G, s, cid) { return WAR.card(G, s, cid) + (cardPre(G, s, CARD[cid]) ? 0.2 : 0); };
 WAR.score = function (G, s, m) {   // one die action
-  var x; if (G.sp) { x = kpScore(G, s, m); if (x != null) return x; }
+  var x; if (G.sp) { x = kpScore(G, s, m); if (x != null) return x; } if (G.pp) { x = ppScore(G, s, m); if (x != null) return x; }
   switch (m.a) {
     case 'skip': return -0.3; case 'cmove': return WAR.walk(G); case 'chide': return WAR.W.hide * WAR.mul(G, 'D', 'step') * (left(G, 'D') > 1 || G.F.road >= 0 ? 1 : 0.8) + (G.F.road >= 0 ? 0.6 : 0); case 'csep': return WAR.send(G).v; case 'charmove': return WAR.moveHero(G).v; case 'nzmove': return WAR.wraith(G);
     case 'cult': return m.k === 'arms' ? 0.55 : cultSpots(G).length * 0.17; case 'dropt': return CARD[m.c].tab === 'seer' ? 0.9 : CARD[m.c].tab === 'folly' ? 0.4 : 0.25;

@@ -176,3 +176,17 @@ body[data-tab=fdr] #fdr,body[data-tab=shop] #shop,body[data-tab=rvl] #rvl,body[d
 @media (max-width:999px) and (orientation:landscape){#tb{grid-template-columns:minmax(0,1fr) minmax(300px,42%);grid-template-rows:30px 112px 34px minmax(0,1fr)}#mat{grid-area:1/1/5/2}#tabs{grid-area:1/2}#fdr,#shop,#rvl,#aims{grid-area:2/2}#mine{grid-area:3/2}#foot{grid-area:4/2}#line{flex-basis:68px}#pick{top:72px}}
 @media (prefers-reduced-motion:reduce){#tb [data-legal],.pale,.bump,.landed{animation:none}}
 @media (max-width:399px){#shop .bird .bk-cost .fi,#shop .bird .bk-cost .fi svg{width:15px;height:15px}#shop .bird .bk-nm,#hand .bird .bk-nm{letter-spacing:-.7px}#hand .bird .bk-pw{letter-spacing:-.3px}}
+/* the add-on boxes: a bird over 2 spaces, nectar, the first player's token, choices on shown cards */
+.cell.under{pointer-events:none}.pc.wide{right:auto;width:calc(200% + 6px);z-index:2}.rb.wide{margin-right:calc(-100% - 6px);z-index:2}.rb.over{border-color:transparent;background:none}
+.foods.six .fp{min-height:0}.nq{display:inline-flex;align-items:center;text-decoration:none;font-weight:850;font-size:16px}.nq .fi,.nq .fi svg{width:20px;height:20px}.rn .fi,.rn .fi svg{width:16px;height:16px}
+.fst{display:inline-flex;width:26px;height:28px;flex:0 0 auto}.fst svg{width:100%;height:100%}.gre .fi,.gre .fi svg{width:18px;height:18px}.gre b{font-size:16px}
+.tk2{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px}.anec{display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px;flex:0 0 auto}.anec svg,.anec .fi,.anec .fi svg,.anec .egi{width:20px;height:22px}
+#pick:has(>:nth-child(4)){justify-content:flex-start;overflow-x:auto}#pick .bird{min-width:150px}#pick .bon{min-width:210px}
+.boxes{display:grid;gap:8px}.boxb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0;white-space:normal}.boxb span{font-size:16px;font-weight:600}
+@media (max-width:999px){.pc.wide{width:calc(200% + 3px)}.rb.wide{margin-right:calc(-100% - 2px)}.foods.six{grid-template-columns:repeat(6,minmax(0,1fr))}.nq{font-size:14px}.nq .fi,.nq .fi svg{width:15px;height:15px}.fst{width:18px;height:20px}#pick .bird{min-width:112px}#pick .bon{min-width:160px}.anec{font-size:14px}.gre{font-size:14px}.gre b{font-size:14px}}
+#setup:has(.cfg){scroll-padding-bottom:150px}
+@media (max-width:999px){.gt.tw i,.gre i{display:flex;align-items:center}.gt.tw b::before{content:none}.gt.dbl b,.gre b{font-size:0}.gt.dbl b::after{content:"+2";font-size:14px}.gre b::after{content:"new";font-size:14px}.gre .fi,.gre .fi svg{width:14px;height:14px}.sp:has(.gre) .gn em,.sp:has(.tw) .gn em{display:none}.cell.last .gt.tw{display:none}.foods.six{gap:2px}.foods.six .fp i .fi,.foods.six .fp i .fi svg{width:17px;height:17px}.foods.six .fp{font-size:14px;letter-spacing:-.5px}.foods.six .fp i.up{transform:translateY(-6px)}}
+@media (max-width:999px){#pick .tk2{flex-wrap:nowrap;gap:3px;padding:0}html body #pick .tk2 .btn{flex:1 1 0;min-width:0;padding:0 2px;min-height:34px;font-size:14px}}
+.pn.long{letter-spacing:-.9px}
+#shop .bird .bk-nm.long,#hand .bird .bk-nm.long{letter-spacing:-1px}
+.pn.long{letter-spacing:-1.2px}@media (max-width:1500px){.pn.long{letter-spacing:-1.6px}}#shop .bird.star .bk-nm.long::after{margin-left:0;font-size:.8em}#shop .bird .bk-nm.long{letter-spacing:-1.15px}

@@ -32,9 +32,9 @@ last day of our own. Friday also helps three castaways (the book: only one or tw
 | Stop, id | Island | Goal | The one new thing |
 |---|---|---|---|
 | **1 Washed Ashore** | | | |
-| 1 c1 | first | 3 days, 3 wood left | eating |
+| 1 c1 | first | 3 days, nobody hungry | eating |
 | 2 c2 | first | shelter and roof 2 by day 5 | two pawns are safe, one rolls |
-| 3 c3 | first | 5 new places by day 4 | exploring |
+| 3 c3 | first | 5 new places by day 3 | exploring |
 | 4 c4 boss | **first, whole** | fire and 15 wood, seen on day 10 to 12 | the long game |
 | **2 The Grey Wood** | | | |
 | 5 c5 | cursed | 3 crosses by day 6 | crosses |
@@ -60,3 +60,24 @@ Old saves: c1 to c10 keep their ids and shells; new stops before the furthest ol
 ## Difficulty
 Only by help, and all of it stands on the card under "Start": what is already in camp, how many items, the dog, kinder or harsher morning cards (the book's own easier and harder decks).
 After two lost games: an easier start, or go on.
+
+Win rates in percent, played by the computer partner of the game, who plans every day with some care (`node journey-sim.js 40`; stops 3, 4, 9 and 11 with 60 games).
+Not checked with people. Medium jumps by more than 10 points around stop 9 (65, 48, 65): a whole island between two short tasks.
+
+| Stop | Easy | Medium | Hard | last day |
+|---|---|---|---|---|
+| 1 Driftwood Dawn | 95 | 88 | 85 | 3.0 |
+| 2 A Roof Overhead | 80 | 80 | 75 | 4.5 |
+| 3 Beyond the Treeline | 98 | 77 | 47 | 2.6 |
+| 4 Smoke on the Hill | 93 | 72 | 32 | 10.1 |
+| 5 Strange Crosses | 85 | 80 | 43 | 5.1 |
+| 6 The Dark Temple | 98 | 68 | 48 | 4.9 |
+| 7 The Fifth Cross | 88 | 68 | 38 | 8.4 |
+| 8 The Mountain Coughs | 95 | 65 | 55 | 3.4 |
+| 9 Two Planks and a Wish | 82 | 48 | 28 | 7.2 |
+| 10 Not the Pot | 95 | 65 | 38 | 3.2 |
+| 11 The Last Page | 73 | 52 | 45 | 7.2 |
+| 12 Signal in the Gale | 85 | 53 | 40 | 6.5 |
+| 13 Hearth and Home | 85 | 45 | 35 | 6.7 |
+| 14 Four Good Logs | 93 | 57 | 40 | 3.5 |
+| 15 Is Everybody Alive? | 90 | 43 | 33 | 6.9 |

@@ -18,6 +18,8 @@ function aiChoose(title,opts,c,extra){const kind=extra&&extra.kind;const val=o=>
   case 'inv':return best(o=>{const k=(o.frames&&o.frames[0]&&o.frames[0].key);return invValue(k)});
   case 'loseitem':return best(o=>-invValue(o.frames[0].key)-(G.scen==='settlers'&&G.sc.goals.includes(o.frames[0].key)?20:0));
   case 'aid':return 0;
+  case 'first':return /again/.test((opts[1]||{}).l||'')?1:0;
+  case 'pen':return food()+G.fut.food>eatersNeed()?1:0;
   case 'lesser':return best(o=>-(o.v||0));
   case 'beast':return best(o=>{const B=BEAST[o.b];return B.food+B.fur-3*Math.max(0,B.str-G.weapon)-B.wl});
   case 'save':return c.det>=4&&G.res.wood<4?0:1;
@@ -48,7 +50,7 @@ function aiChoose(title,opts,c,extra){const kind=extra&&extra.kind;const val=o=>
 function weatherAhead(){const S=SCENARIOS[G.scen];for(let r=G.round;r<=Math.min(G.rounds,G.round+2);r++)if((wxTab()[r]||[]).length)return true;return false}
 // how many clouds the roof should hold in the next rounds
 function cloudsAhead(){const S=SCENARIOS[G.scen];let m=0;for(let r=G.round;r<=Math.min(G.rounds,G.round+3);r++){const d=wxTab()[r]||[];let c=0;if(d.includes('rain'))c+=1.5;if(d.includes('snow'))c+=1.7;m=Math.max(m,c)}return m+G.wx.rain+G.wx.snow}
-const INV_BASE={fire:5,knife:7,rope:7,shovel:5,pot:5,medicine:3,map:3,bricks:4,dam:4,snare:9,fireplace:4,shortcut:6,spear:5,basket:5,sack:5,bed:2,belts:3,bow:4,cellar:3,corral:5,diary:3,drums:4,furnace:2,lantern:3,moat:3,pit:3,raft:3,shield:2,sling:3,wall:3,
+const INV_BASE={glass:5,magnifier:3,mirror:3,hourglass:4,thermometer:1,oillamp:5,telescope:3,glassspear:4,jam:4,home_mountains:3,home_plains:1,home_river:6,home_hills:3,sraft:4,fire:5,knife:7,rope:7,shovel:5,pot:5,medicine:3,map:3,bricks:4,dam:4,snare:9,fireplace:4,shortcut:6,spear:5,basket:5,sack:5,bed:2,belts:3,bow:4,cellar:3,corral:5,diary:3,drums:4,furnace:2,lantern:3,moat:3,pit:3,raft:3,shield:2,sling:3,wall:3,
   hatchet:5,mast:8,cross:10,bell:3,jraft:13,lifeboat:22,ladder:7,skiff:30,ballista:12,canoe:3,fence:3,garden:4};
 function invValue(k){if(!k)return 0;let v=INV_BASE[k]||2;const I=invReq(k)||{};
   // enablers: worth more when other boards cards need them
@@ -71,7 +73,7 @@ function eatersNeed(){const n=living().filter(c=>!c.out).length;return n*(1+G.ni
 function aiCandidates(st){const o=[];const ex=explored();const np=living().length;const r=G.round;
   const add=(type,tgt,v,extra)=>{if(v<=0.2)return;if(!MULTI.includes(type)&&findAct(type,tgt))return;const why=targetWhy(type,tgt,extra&&extra.alt||0,extra&&extra.forC);if(why)return;o.push(Object.assign({type,tgt,v},extra||{}))};
   // threats
-  G.ev.threat.forEach((k,i)=>{if(!k)return;const th=CARD[k].th;const harm=-opsValue(CARD[k].te);const rw=opsValue(th.rw||th.rw2||th.rw1||[]);const r0=th.req||{};const alts=r0.alt?r0.alt.length:1;
+  G.ev.threat.forEach((k,i)=>{if(!k)return;const th=CARD[k].th;const harm=SCENARIOS[G.scen].noThreat?0:-opsValue(CARD[k].te);const rw=opsValue(th.rw||th.rw2||th.rw1||[]);const r0=th.req||{};const alts=r0.alt?r0.alt.length:1;
     for(let al=0;al<alts;al++)add('threat',i,AIW.thr*((i===0?harm+1:harm*.35)+rw*.8)+(k==='crates'?2:0),{alt:al})});
   // camp buildings
   const cl=cloudsAhead();
@@ -79,7 +81,7 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   else{if(G.camp.roof<Math.ceil(cl))add('build',{k:'roof'},weatherAhead()?AIW.roof-G.camp.roof+AIW.roofn*(Math.ceil(cl)-G.camp.roof):4);else add('build',{k:'roof'},1.2);
     add('build',{k:'pal'},(G.camp.pal<1?3:G.camp.pal<2?2:1)*AIW.pal)}
   add('build',{k:'weapon'},(G.weapon<2?4:G.weapon<4?2.2:1)*AIW.wpn+(SC().weaponWorth?SC().weaponWorth():0));
-  for(const k of new Set(G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{})).concat(Object.keys(INVENTIONS).filter(x=>INVENTIONS[x].kind==='personal')))){if(has(k)&&!(invReq(k)||{}).multi)continue;if(k==='cross')continue;
+  for(const k of new Set(G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{})).concat(Object.keys(INVENTIONS).filter(x=>INVENTIONS[x].kind==='personal'||INVENTIONS[x].kind==='home'&&X('homes'))))){if(has(k)&&!(invReq(k)||{}).multi)continue;if(k==='cross')continue;
     const own=INVENTIONS[k]&&INVENTIONS[k].kind==='personal'?G.chars.find(c=>c.k===INVENTIONS[k].owner&&!c.dead):null;if(INVENTIONS[k]&&INVENTIONS[k].kind==='personal'&&!own)continue;add('build',{k},invValue(k)*(k==='fire'&&G.scen==='marooned'?1:AIW.inv)+(k==='fire'&&G.scen==='marooned'?AIW.fire:0),{forC:own||undefined,owner:own?own.i:null})}
   if(G.scen==='hexed'){for(const m of G.map){if(tileAt(m.id)&&!G.sc.crosses.includes(m.id))add('build',{k:'cross',cross:m.id},10-(m.fog?2:0)+(G.round>6?4:0))}}
   // gathering
@@ -138,7 +140,7 @@ function aiPlan1(forChars){if(!planOpen())return;forChars=forChars||G.chars.filt
     if(cd.type==='hunt')st.food+=2;
     if(cd.type==='build'||cd.type==='threat'){const k2=actCost(act);st.wood-=k2.wood}}
   // Friday alone takes a gamble on a gather (a "?" only costs him a wound)
-  const fr=aiPawnPool(forChars).find(p=>p.f);if(fr&&G.fri.w<FRIDAY.die-1){const c2=aiCandidates(st).filter(c=>c.type==='gather'&&!findAct(c.type,c.tgt)&&actNeed({type:'gather',tgt:c.tgt,pw:[]}).need===1).sort((a,b)=>b.v-a.v)[0];if(c2)place(fr.id,'gather',c2.tgt)}
+  for(const fr of aiPawnPool(forChars).filter(p=>p.f))if(fr.f===2?XCREW[G.crew.k].die-G.crew.w>1:G.fri.w<FRIDAY.die-1){const c2=aiCandidates(st).filter(c=>c.type==='gather'&&!findAct(c.type,c.tgt)&&actNeed({type:'gather',tgt:c.tgt,pw:[]}).need===1).sort((a,b)=>b.v-a.v)[0];if(c2)place(fr.id,'gather',c2.tgt)}
   // leftover character pawns: rest when hurt, otherwise arrange the camp
   for(const p of aiPawnPool(forChars).filter(p=>p.c!=null)){const c=P(p.c);const hurt=c.w>0&&(c.w>=CHARS[c.k].die*.35||G.round>=G.rounds-1);const campOk=actNeed({type:'camp'}).need===1;if(!place(p.id,hurt||!campOk?'rest':'camp',null))continue;if(campOk&&!place(p.id,'camp',null))continue;if(!place(p.id,'rest',null))continue;const w=whereGo(p.id);if(w)place(p.id,...w)}
   // spare helpers raise dice actions to sure success
@@ -155,9 +157,9 @@ function aiBoosts(forChars){const hum=forChars.some(i=>P(i)&&P(i).human);for(let
     if(!discWhy(i))discUse(i);if(!planOpen())return}
   if(!hum&&G.kept.m_amulet&&markersOn()[0]&&markersOn()[0].v>=5){useKept('m_amulet');if(!planOpen())return}
   for(const it of G.items.slice()){if(it.k==='biscuits'&&food()<eatersNeed())useItem('biscuits');if(it.k==='bottle')useItem('bottle');if(it.k==='pipe')useItem('pipe');if(it.k==='stormglass'&&!G.wxEarly&&(wxTab()[G.round]||[]).length)useItem('stormglass')}
-  for(const c of living().filter(c=>forChars.includes(c.i)&&!c.npc)){const tr=[['peptalk',()=>G.morale<AIW.pepm&&c.det>=AIW.pepd],['broth',()=>c.det>=AIW.brothd&&food()<eatersNeed()+AIW.brothf],['remedy',()=>living().some(x=>x.w>=AIW.rem)&&c.det>=3],['keeneye',()=>c.det>=6],['fortify',()=>c.det>=5],['drive',()=>c.det>=7&&G.weapon>=4],['idea',()=>c.det>=6&&G.inv.deck.length]];
+  for(const c of living().filter(c=>forChars.includes(c.i)&&!c.npc)){const tr=[['peptalk',()=>G.morale<AIW.pepm&&c.det>=AIW.pepd],['broth',()=>c.det>=AIW.brothd&&food()<eatersNeed()+AIW.brothf],['remedy',()=>living().some(x=>x.w>=AIW.rem)&&c.det>=3],['keeneye',()=>c.det>=6],['fortify',()=>c.det>=5],['drive',()=>c.det>=7&&G.weapon>=4],['idea',()=>c.det>=6&&G.inv.deck.length],...(G.x?XSKILL_AI.map(([k,f])=>[k,()=>f(c)]):[]),...(c.tr==='elder'?[['elder',()=>G.round>4]]:[])];
     // for a human castaway ( Suggest) only skills that need no answer: a question would stop the plan half-made
-    for(const [k,f] of tr)if(!skillWhy(c.i,k)&&f()&&!(c.human&&['idea','keeneye','recon','track','fortify','remedy'].includes(k))){useSkill(c.i,k);if(!planOpen())return}}}
+    for(const [k,f] of tr)if(!skillWhy(c.i,k)&&f()&&!(c.human&&['dig','nerd','idea','keeneye','recon','track','fortify','remedy'].includes(k))){useSkill(c.i,k);if(!planOpen())return}}}
 function aiPile(){if(G.scen==='marooned'){const room=SCEN.marooned.pileRoom();const spare=Math.floor(G.res.wood-(hasShelter()?0:AIW.shkeep)-(G.round>=G.rounds-1?AIW.keepl:AIW.keep)*stormTonight());const stagesLeft=5-PILE_CUM.filter(c=>c<=G.sc.pile).length;const late=(10-G.round)<=stagesLeft;if(room&&spare>0&&(late||spare>=AIW.spare))pileAdd(Math.min(room,spare))}}
 // ---------- driving the computer ----------
 let aiTimer=null;

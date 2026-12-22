@@ -47,7 +47,8 @@ function plResult(log,newTok,kind){if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over
   const ms=kind==='miss'&&/none of those is ([^.]+)\./.exec(L.join(' '));if(ms){const b=L.map(x=>/^The fuse burns (\d+) step/.exec(x)).find(Boolean),fz=b?` The fuse burns ${b[1]==='1'?'a step':b[1]+' steps'}.`:'';
     const w=newTok.map(u=>{for(const s of G.st)for(const x of s.w)if(x.u===u)return x}).find(Boolean),k=w&&w.tok[w.tok.length-1],many=L.some(x=>/points at \d+ wires/.test(x));
     t=(k&&k.t==='n'&&!many&&G.tokFam==='num'?`Miss! That wire is ${k.v==='Y'?'yellow':plA(k.v)}, not ${/^\d/.test(ms[1])?plA(ms[1]):ms[1]}.`:`Miss! No ${ms[1]} there.`)+fz}
-  if(!t)return;t=t[0].toUpperCase()+t.slice(1);{const a=G.seats.find(q=>q.nm===L[0].split(/[ ':]/)[0]);TBL.capSeat=a?a.i:-1}TBL.cap=kind==='miss'?'bad':kind==='hit'||kind==='solo'?'good':'';setSay(t,plRead(t));plWait()}
+  if(ms&&newTok.some(u=>G.st.some(s=>s.w.some(x=>x.u===u&&x.tok.some(k=>k.t==='w')))))t=t.replace(/^Miss! No (.+?) there\./,'Miss! That is an end wire, not $1.');
+  if(!t)return;t=t.replace(/end-wire/g,'end wire');t=t[0].toUpperCase()+t.slice(1);{const a=G.seats.find(q=>q.nm===L[0].split(/[ ':]/)[0]);TBL.capSeat=a?a.i:-1}TBL.cap=kind==='miss'?'bad':kind==='hit'||kind==='solo'?'good':'';setSay(t,plRead(t));plWait()}
 (function(){const o=applyMove;applyMove=function(m,seat){if(!G||G.over)return o(m,seat);const c0=plCut(),d0=G.dial;const r=o(m,seat);
   try{if(r&&r.success!==false&&G){const dc=plCut()-c0;if(dc>0)plPop('+'+dc,'good');else if(G.dial!=null&&d0!=null&&G.dial<d0)plPop('Miss','bad')}}catch(e){console.error(e)}return r}})();
 // ---------- the count pop: "+2" sits on the wires-cut counter while the caption tells the result ----------

@@ -1,7 +1,7 @@
 # Twin Thrones: expansion rules (read before any code)
 
-Our own names; x1..x7 as in coverage.json. Nothing here is built. Sources: BOOK = published leaflet, PHOTO = its pictures, LIST = public fan data, FORUM = community pages.
-Cost letters: W wood, C clay, S stone, G glass, P papyrus. Close all base-box gaps (coverage.json) before building.
+Our own names; x1..x7 as in coverage.json. **All seven are built** (22 Dec 2026), each behind its own switch, off by default. Code: `src/boxes-data.js` (what is in each box), `src/boxes.js` (rules), `src/boxes-ui.js` (table, questions, coach, rules pages), `src/boxes-art.js` (pictures). Tests: `boxes-test.js`, `boxes-sheet-test.js`, `boxes-tap-test.js`, `same-test.js` (all off = the old game, move for move), `rates.js`. Sources: BOOK = published leaflet, PHOTO = its pictures, LIST = public fan data, FORUM = community pages.
+Cost letters: W wood, C clay, S stone, G glass, P papyrus.
 
 ## x1: The far-row wonder (small gift card) (2015)
 
@@ -218,3 +218,22 @@ Pieces:
 
 Rule changes:
 - **16 plot cards** (adds): 17th card joins the plot deck [FORUM]
+
+## Checked against a second source while building (22 Dec 2026)
+- x3 and x6: the pictures in both published leaflets show the cards. All five great shrines, both x3 wonders and both x6 wonders agree with the list above; every god, plot and edict agrees with a second public rules engine.
+- x1: the leaflet's drawing crosses out a covered card of the TOP row: the far row it is. x2: the leaflet's picture shows the cost: wood 1, clay 1, stone 1, glass 1, papyrus 1.
+- x5: two public sources agree on the five leaders and the twelve decision cards. New: for a symbol pair the leader takes the first bonus token on the side of his arrow.
+- Base box: first game split and all rules read again in the published book.
+
+## Where the books are silent: what we chose
+- x1 build cost: not public. Ours is that of Marble Barrow (clay 2, glass 2, papyrus 1), the nearest wonder.
+- x3, the Sweeper: a gift on the card is thrown away with it (the book says so; one public engine gives it to the player).
+- x3, treasury and Hoard Keeper: own coins are spent first, then the safe ones.
+- x3, several empty places when Age II begins (only after an early Playhouse): the door takes the first one from the left.
+- x6, rebuilding a thrown-away speaker or plotter: allowed, and it acts.
+- x6, a step back of the war edict that reaches a war marker: the marker works for the player the pawn favours.
+- x6, a science swap that brings both cities to six symbols: a draw.
+- x6 with x2: the Torch opens what is still left out of the three cards.
+- x5: sides are seen from the player's chair; of two free cards at the same spot the nearer first; a starting token pays its coins; his wonders count towards the seven; it is played with the base game (and x1, x2, x4), not with x3 or x6.
+- x7: the Echo repeats any used plot except itself.
+- x4: the new pictures take the place of the first ones.
