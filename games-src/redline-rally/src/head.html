@@ -113,7 +113,8 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 .pile{flex:0 0 auto}
 .pile.ask{cursor:pointer}.pile.ask .cd{box-shadow:0 0 0 4px #ffd35a}
 #hand{position:relative;display:flex;justify-content:center;padding-top:7px;height:calc(var(--ch) + 9px)}
-#hand .cd{touch-action:none;margin-inline:min(3px,calc((100vw - 12px - var(--n)*var(--cw))/var(--n)/2));transition:transform .15s}
+#hand .gap{flex:0 0 auto;width:var(--cw)}#hand .cd{touch-action:none}
+#hand .cd,#hand .gap{margin-inline:min(3px,calc((100vw - 12px - var(--n)*var(--cw))/var(--n)/2));transition:transform .15s}
 #hand .cd.dead .pc{filter:brightness(.82)}
 #hand .cd.up{transform:translateY(-9px);box-shadow:0 0 0 3px #ffd35a}
 #hand .cd.hint{box-shadow:0 0 0 4px #ffd35a}.gb.hint{border-radius:10px;box-shadow:inset 0 0 0 4px #e0a019}
@@ -214,7 +215,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
   .dial .sum{font-size:calc(var(--cw)*.36);line-height:1.15}
   .thermo{width:calc(var(--cw)*.25)}
   #hand{flex:0 0 auto;padding:0;height:auto;width:calc(var(--cw)*7.2);justify-content:center}
-  #hand .cd{margin-inline:min(4px,calc((var(--cw)*7.2 - var(--n)*var(--cw))/var(--n)/2))}
+  #hand .cd,#hand .gap{margin-inline:min(4px,calc((var(--cw)*7.2 - var(--n)*var(--cw))/var(--n)/2))}
   #hand .cd.live:hover,#hand .cd:not(.still):not(.dead):hover{transform:translateY(-10px)}
   #msg{font-size:22px;min-height:44px;padding:6px 26px 8px;bottom:calc(100% - 14px)}
   .gx-bar.gx-bar{padding:12px 16px 0}#where{font-size:21px;padding:7px 16px 9px}.gx-bar button,#againB{font-size:18px}

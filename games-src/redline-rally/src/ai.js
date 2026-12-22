@@ -64,7 +64,8 @@ function aiWorth(G, c, add) {   /* value of going `add` faster from here: spaces
   var q = c.pl2, sp = q.speed + add, L = landing(G, c, c.pos + add), h = cornerCost(G, q.from, L, sp, q.lim), left = c.eng - q.heat;
   return h > left ? -16 - sp : L - c.pos - heatW(c, 0, G) * h;
 }
-function aiValue(G, c) { var best = null; UPG[c.pl2.need[0]].vals.forEach(function (v) { var s = aiWorth(G, c, v); if (!best || s > best.s) best = { s: s, v: v }; }); return best.v; }
+function aiValue(G, c) {   /* the car has not moved yet: the speed already on the table counts too */
+  var best = null, q = c.pl2; UPG[q.need[0]].vals.forEach(function (v) { var sp = q.speed + v, L = landing(G, c, c.pos + sp), h = cornerCost(G, q.from, L, sp, q.lim), s = h > c.eng - q.heat ? -16 - sp : L - c.pos - heatW(c, 0, G) * h; if (!best || s > best.s) best = { s: s, v: v }; }); return best.v; }
 function aiReact(G, c) {   /* the next reaction [id, arg], or null when done: cool, pay, tidy up, then every push that is worth its heat */
   var o = reactOpts(G, c), has = function (id) { return o.filter(function (y) { return y.id === id && y.ok; })[0]; }, now = aiWorth(G, c, 0), best = null;
   var easy = ['cool', 'adrcool', 'heat', 'scrap', 'calm'].filter(has)[0]; if (easy) return [easy];
