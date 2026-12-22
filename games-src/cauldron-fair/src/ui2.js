@@ -31,8 +31,9 @@ function qKeys(m, p) {   // chips to show on an option button
   const out = [];
   if (m.items) m.items.forEach(k => out.push(k));
   else if (m.k && /^tube/.test(m.t)) D.TUBES.slice(p.tube + 1, p.tube + 1 + m.k).forEach(k => { if (/^[A-Z]/.test(k)) out.push(k); });
-  else if (m.o && /^[A-Z][1-4]$/.test(m.o)) out.push(m.o);
+  else if (m.o && /^[A-Z][1-46]$/.test(m.o)) out.push(m.o);
   else if (m.to) out.push(m.to);
+  else if (m.i > 0) { const c = (p.six || []).concat(p.aside || []).find(x => x && x.i === m.i); if (c) out.push(c.c + c.v); }
   else if (typeof m.idx === 'number' && m.idx >= 0 && p.hold[m.idx] && p.hold[m.idx].c) out.push(p.hold[m.idx].c + p.hold[m.idx].v);
   return out;
 }
@@ -71,7 +72,7 @@ function limitNote(p) {
 function seatCls(p) { const s = seatState(p); return s === 'draw' || s === 'choose' || s === 'post' ? 'dr' : s === 'boom' ? 'bm' : s === 'done' ? 'dn' : ''; }
 function potOpts(p, mini) {
   const shown = p.pot.length > 0 || G.phase === 'brew';
-  return { pot: p.pot, droplet: p.droplet, rat: p.rat > 0 && p.rat > p.droplet ? p.rat : 0, space: shown && (p.pot.length || !mini) ? CF.spaceOf(p) : null, boom: p.boom, mini: !!mini, uid: p.seat, label: p.name + '\'s cauldron' };
+  return { pot: X2ON() ? p.pot.filter(c => !c.o) : p.pot, droplet: p.droplet, rat: p.rat > 0 && p.rat > p.droplet ? p.rat : 0, space: shown && (p.pot.length || !mini) ? CF.spaceOf(p) : null, boom: p.boom, mini: !!mini, uid: p.seat, label: p.name + '\'s cauldron' };
 }
 // ---------- board ----------
 UI.thN = UI.thN || {};
@@ -112,7 +113,7 @@ function renderTubes() {
   if (!e) { e = h('div#tubes'); $('#me').after(e); } const p = G.players[focusSeat()]; e.innerHTML = ''; e.appendChild(tubesEl(p, p.q && /^tube/.test(p.q.h) ? p.q.d.max : 0));
 }
 function renderStage() {
-  renderTubes();
+  renderTubes(); renderAunts();
   const f = focusSeat(), p = G.players[f], cp = $('#cpot'); if (!cp) return;
   const sig = JSON.stringify([f, p.pot.map(c => c.i + ':' + c.pos), p.droplet, p.rat, p.boom, G.phase === 'brew' ? 1 : 0]);
   if (UI.potSig !== sig) { UI.potSig = sig; cp.innerHTML = KIT.potSVG(potOpts(p, false)); cp.setAttribute('aria-label', (f === viewSeat() ? 'Your' : p.name + '\'s') + ' cauldron: ' + p.pot.length + ' chips'); }
@@ -181,6 +182,7 @@ function renderQ(p, legal, qb) {
   const fromCard = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1 }[q.h];
   qb.append(h('div.qt', fromCard && G.fcard ? fortImg(D.FORTUNE.find(x => x.id === G.fcard) || { id: G.fcard }, 'qfimg') : null, h('b', info[0]), h('div.qx', info[1](p, q.d))));
   if (p.hold.length && p.hold[0] && p.hold[0].c) qb.append(h('div.hold', { 'data-priv': p.seat }, p.hold.map((c, i) => h('span.cb', chipN(c.c + c.v, 34)))));
+  if (q.h === 'six') qb.classList.add('q-six'); else qb.classList.remove('q-six');
   if (q.h === 'tubep') qb.append(tubesEl(p, q.d.max));
   const opts = h('div.opts' + (legal.length > 3 ? '.g2' : ''));
   legal.forEach(m => opts.appendChild(moveBtn(m, p)));
@@ -208,7 +210,7 @@ function render() {
   if (!G || !UI.started) return;
   try {
     autoWatch(); focusSeat(); placePrompt();
-    renderBar(); renderOthers(); renderMe(); renderStage(); renderActs(); renderRisk(); renderFort(); renderRoster();
+    renderBar(); renderOthers(); renderMe(); renderStage(); renderActs(); if (X2ON()) x2Extras(); renderRisk(); renderFort(); renderRoster();
     const pi = promptInfo(), pr = $('#prompt'); if (pr) { pr.textContent = pi.text; pr.className = pi.mine ? 'mine' : ''; }
     renderHint(); renderLegend(); renderBlg(); renderDrawers(); renderNetBadge && renderNetBadge();
     bfHeat(); const db = $('#dockbody'); if (db) db.classList.toggle('deckon', !!document.querySelector('#acts .bdeck')); requestAnimationFrame(bfGhost);

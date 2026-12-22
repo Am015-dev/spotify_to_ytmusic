@@ -76,7 +76,7 @@ function pxChipTex(key) {
   const im = PX.img['chip-' + c]; if (im) c === 'W' ? x.drawImage(im, -.14 * D2, -.28 * D2, 1.28 * D2, 1.28 * D2) : x.drawImage(im, 0, 0, D2, D2); else { x.fillStyle = D.COLORS[c].css; x.beginPath(); x.arc(64, 64, 60, 0, 7); x.fill(); }
   x.font = '900 ' + (c === 'W' ? 56 : 58) + 'px Nunito,Trebuchet MS,Segoe UI,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
   const light = c === 'W' || c === 'Y'; x.lineWidth = light ? 5 : 8; x.strokeStyle = light ? '#fff' : '#2a1608'; x.fillStyle = light ? '#3a2616' : '#fff';
-  const ty = Math.round(D2 * (c === 'W' ? .79 : .75)); x.strokeText(String(v), 64, ty); x.fillText(String(v), 64, ty);
+  const ty = Math.round(D2 * (c === 'W' ? .79 : .75)); if (c !== 'T') { x.strokeText(String(v), 64, ty); x.fillText(String(v), 64, ty); }
   return PX.tex[k] = PIXI.Texture.from(cv);
 }
 const PXFF = 'Nunito,Trebuchet MS,Segoe UI,sans-serif', RIM = 1.3;   // RIM: the board texture is this much bigger than the track, so the copper rim shows around it
@@ -138,7 +138,7 @@ function pxSync() {
   const csz = .98 * PX.k;
   if (PX.seat !== f) { pxClearChips(); PX.seat = f; PX.snap = true; }
   // chips: reconcile sprites with the pot
-  const want = new Map(); p.pot.forEach((c, idx) => want.set(c.i, { c, idx }));
+  const want = new Map(); p.pot.forEach((c, idx) => { if (!c.o) want.set(c.i, { c, idx }); });
   for (const [id, o] of PX.chips) {
     if (want.has(id)) continue;
     // left the pot: flew back (flask, put back, restart, end of the day) or simply vanished

@@ -6,12 +6,13 @@ async function tapXY(p,x,y,touch){if(touch)await p.touchscreen.tap(x,y);else awa
 // centre of an element that is really on top there (not covered); null when covered or off screen
 const CENTRE=`(sel)=>{const e=typeof sel==='string'?document.querySelector(sel):sel;if(!e)return null;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return null;
   const x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);if(x<0||y<0||x>innerWidth||y>innerHeight)return null;const t=document.elementFromPoint(x,y);if(!t||!(e===t||e.contains(t)||t.contains(e)))return {covered:true,x,y,by:(t&&(t.id||t.className)||'?')+''};return {x,y}}`;
-async function tapSel(p,sel,touch,log){const c=await p.evaluate(`(${CENTRE})(${JSON.stringify(sel)})`);if(!c){return false}if(c.covered){if(log)log.push('covered '+sel+' by '+c.by);return false}await tapXY(p,c.x,c.y,touch);return true}
+async function tapSel(p,sel,touch,log){await p.evaluate(s=>{const e=document.querySelector(s),c=e&&e.closest('#crew.scroll');if(c)e.scrollIntoView({block:'nearest'})},sel);   // a crowded crew area scrolls: a thumb scrolls to the wire first
+  const c=await p.evaluate(`(${CENTRE})(${JSON.stringify(sel)})`);if(!c){return false}if(c.covered){if(log)log.push('covered '+sel+' by '+c.by);return false}await tapXY(p,c.x,c.y,touch);return true}
 // choose the next UI action from the engine's own suggestion
 const PLAN=`(()=>{if(!G||!UI.started)return {k:'none'};if(G.over)return {k:'over'};if(UI.brief)return {k:'brief'};const V=UI.V;if(!V||V.seat<0)return {k:'wait'};
   if(passTo()>=0)return {k:'pass'};
   if(V.q&&V.q.who===V.seat&&V.q.opts){{const a=aiMove(V.seat),n=a?(TBL.items||[]).findIndex(x=>x.t==='q'&&x.i===a.i):-1;if(n>=0&&document.querySelector('#tray [data-chip="'+n+'"]'))return {k:'tap',sel:'#tray [data-chip="'+n+'"]'}}const g=document.querySelector('#mine .tile.glow');if(g)return {k:'tap',sel:'#mine .tile[data-s="'+g.dataset.s+'"][data-k="'+g.dataset.k+'"]'};
-    const ch=document.querySelector('#tray .chip');if(ch)return {k:'tap',sel:'#tray .chip'};return {k:'wait'}}
+    const xq=document.querySelector('#gear [data-xq]');if(xq){const a=aiMove(V.seat);return {k:'tap',sel:'#gear [data-xq="'+(a?a.i:0)+'"]'}}const ch=document.querySelector('#tray .chip');if(ch)return {k:'tap',sel:'#tray .chip'};return {k:'wait'}}
   if(decider()!==V.seat||!V.legal||G.q)return {k:'wait'};
   const m=aiMove(V.seat);if(!m)return {k:'wait'};
   if(m.a==='reveal'){const t=document.querySelector('#mine .tile.glow');return t?{k:'tap',sel:'#mine .tile.glow'}:{k:'wait'}}

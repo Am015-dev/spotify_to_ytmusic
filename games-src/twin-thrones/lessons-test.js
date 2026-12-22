@@ -116,7 +116,7 @@ async function run(b, W, H) {
   if (covered) note(covered + ' board items under the lesson card');
   s = await st(); if (Object.keys(s.best).length !== ids.length) note('progress saved for ' + Object.keys(s.best).length + '/' + ids.length);
   await tap('.gxst-hd .gxst-ib[aria-label="Close"]'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
-  await p.evaluate(() => GXST.picker()); await tick(p, 200); if (!(await p.$('.gxst-q'))) note('no Lessons button'); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
+  await tap('#menubtn'); if (!(await p.evaluate(() => { const c = q => { const e = document.querySelector(q); if (e) e.click(); return !!e; }; return c('#menud [data-gx-page="settings"]') && c('#menubody [data-practise]'); }))) note('no Practise one rule in the menu'); await tick(p, 200); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   const cols = phone ? 5 : 3, cw = phone ? 240 : 455, ch = Math.round(cw * H / W);
   const cells = shots.map((b, i) => '<figure><img src="data:image/jpeg;base64,' + b.toString('base64') + '"><figcaption>' + (i + 1) + ' ' + ids[i] + '</figcaption></figure>').join('');

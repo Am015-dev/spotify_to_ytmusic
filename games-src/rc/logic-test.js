@@ -4,13 +4,13 @@
 // usage: node logic-test.js            (quiet: failures + one summary line)
 //        node logic-test.js --md       (rewrite RULES-CHECKLIST.md from this table)
 const fs=require('fs'),vm=require('vm');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','text.js','engine.js','phases.js','scen.js','moves.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','moves.js','ai.js'];
 const SRC=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';UI.pause=true;';
 // helpers that run inside the engine context
 const PRE=`
 function refresh(){}
 const eq=(g,e)=>JSON.stringify(g)===JSON.stringify(e)||JSON.stringify(g);
-function mk(o){o=o||{};setSeed(o.seed||7);newGame({scen:o.scen||'marooned',chars:o.chars||['carpenter','cook'],mode:o.human?'solo':'ai',friday:o.friday,dog:o.dog,items:o.items!=null?o.items:0});
+function mk(o){o=o||{};setSeed(o.seed||7);newGame({scen:o.scen||'marooned',chars:o.chars||['carpenter','cook'],mode:o.human?'solo':'ai',friday:o.friday,dog:o.dog,items:o.items!=null?o.items:0,x:o.x});
  G.stk=[];G.q=null;G.over=null;G.phase='plan';G.round=o.round||2;G.res={food:0,pfood:0,wood:0,fur:0};G.fut={food:0,pfood:0,wood:0,fur:0};G.ev.threat=[null,null];
  G.tok={build:{},gather:{},explore:{},camp:{},hunt:{},special:{}};G.plan={acts:[],nextId:1,extraBuild:0,thrifty:null,hands:0,used:{}};G.wx={rain:0,snow:0,storm:0,animals:0};G.wxEarly=null;G.own=[];G.xp=[];
  if(o.human)for(const c of G.chars)c.human=true;return G}
@@ -27,6 +27,8 @@ const advKey=d=>ADVENTURES.find(a=>a.deck===d&&!a.decide&&!a.shuffle&&a.k!=='g_e
 const tests=[],nas=[];
 function R(id,sec,rule,exp,fn){tests.push({id,sec,rule,exp,fn:fn.toString()})}
 function NA(id,sec,rule,why){nas.push({id,sec,rule,why})}
+
+require('./logic-driftwood.js')(R,NA);
 
 // ======================================================================= A. SETUP
 const A='Setup';
@@ -59,7 +61,7 @@ NA('A22',A,'Players cannot share Determination tokens.','Each castaway has its o
 const PB='Checked again with the published cards and the second-edition book';
 const ALLK=()=>[...EVENTS,...ADVENTURES,...MYSTERIES];
 R('PB1',PB,'Mystery deck: 26 treasures, 13 traps, 13 creatures.','26/13/13',()=>eq(['treasure','trap','creature'].map(t=>MYSTERIES.filter(m=>m.type===t).reduce((n,m)=>n+(m.cp||1),0)),[26,13,13]));
-R('PB2',PB,'73 event cards: 39 with the book, 34 with an adventure sign; 3 wreckage cards; 16 animals; 8 starting items; 22 finds.','39/34/3/16/8/22',()=>eq([EVENTS.filter(e=>e.icon==='book').length,EVENTS.filter(e=>e.icon!=='book').reduce((n,e)=>n+(e.cp||1),0),WRECKS.length,BEASTS.length,Object.keys(ITEMS).length,Object.values(DISCS).reduce((n,d)=>n+d.cp,0)],[39,34,3,16,8,22]));
+R('PB2',PB,'73 event cards: 39 with the book, 34 with an adventure sign; 3 wreckage cards; 16 animals; 8 starting items; 22 finds.','39/34/3/16/8/22',()=>eq([EVENTS.filter(e=>e.icon==='book').length,EVENTS.filter(e=>e.icon!=='book').reduce((n,e)=>n+(e.cp||1),0),WRECKS.length,BEASTS.length,Object.keys(ITEMS).length,Object.values(DISCS).filter(d=>!d.x3).reduce((n,d)=>n+d.cp,0)],[39,34,3,16,8,22]));
 R('PB3',PB,'Mystery cards: cards of another kind are set aside and do not count; the search goes on until a wanted card comes.','treasure found behind two traps, traps back in the deck',()=>{mk();G.mys.deck=['m_blade','m_blunt','m_gold'].map(k=>k==='m_blunt'?'m_bluntspear':k);push({f:'fn',k:'mystery',spec:{treasure:1,draw:1},ctx:{actor:0},drawn:0,res:{},got:[]});run();return eq([G.mys.disc,G.mys.deck.length,P(0).w],[['m_gold'],2,0])});
 R('PB4',PB,'After each mystery card we may stop, but only while something bad can still come.','asked after the first treasure, stop ends it',()=>{mk({human:true});G.mys.deck=['m_gold','m_blade'];push({f:'fn',k:'mystery',spec:{treasure:1,trap:1,draw:2},ctx:{actor:0},drawn:0,res:{},got:[]});run();const a=G.q&&G.q.kind;answer(1);return eq([a,P(0).w,G.mys.deck.length],['mysgo',0,1])});
 R('PB5',PB,'Treasures found during the work reach the camp at the end of the actions.','weapon 0 before, 2 after',()=>{mk();G.phase='act';G.mys.deck=['m_rapier'];push({f:'fn',k:'mystery',spec:{treasure:1,draw:1},ctx:{actor:0,fut:true,act:1},drawn:0,res:{},got:[]});run();const a=G.weapon;push({f:'fn',k:'endActions'});run();return eq([a,G.weapon],[0,2])});
