@@ -107,29 +107,37 @@
       EDUI.act({ t: 'river', card: G().seats[0].hand[0].id }); return new Promise(function (r) { setTimeout(r, 1500); }); },
     checks: [{ kind: 'text', sel: '.win h3', re: /dark/i, name: 'lose window' }] });
 
-  // First game (first.js): real taps through each stage, free choice, nothing untaught on the table
+  // First game (first.js): real taps through each stage, free choice, the whole table from the first second (playbook 2.3)
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var F = function () { return EDUI.first; }, fOk = function () { return ready() && window.EDJ && F(); };
-  function clean() { try { localStorage.removeItem('ed2-first'); } catch (e) { } EDUI.anim = false; EDUI.quiet = true; EDUI.auto = true; F().open(); }
+  function clean() { try { localStorage.removeItem('ed2-first2'); } catch (e) { } EDUI.anim = false; EDUI.quiet = true; EDUI.auto = true; EDUI.noAI = true; F().open(); }
   var on = function (q) { return !!document.querySelector('#bd ' + q); };
-  function playTo(stage) {   // any legal move, never the clever one, until the stage card of `stage` shows
-    for (var n = 0; n < 90 && !(F().card && F().stage === stage); n++) { if (F().card) { document.querySelector('[data-card]').click(); continue; } if (G().over) return 'over in stage ' + F().stage; var M = EDUI.h.moves(), m = M[(n * 7) % M.length], gem = M.filter(function (x) { return x.t === 'gem'; })[0], wk = M.filter(function (x) { return x.wake; })[0]; if (!m) return 'no move in stage ' + F().stage; EDUI.act(!G().woke.some(function (w) { return w.gem; }) && gem || wk || m); }
-    return F().card && F().stage === stage || 'stage ' + F().stage + ' after 60 moves';
+  var ALL = ['.riverbed', '.rec', '.seat', '.favor', '.stone', '.slot.cs', '.wk,#bd .woke', '[data-plaque="0"]', '[data-plaque="1"]', '[data-plaque="2"]', '.src', '.starboard'];
+  function whole() { var x = ALL.filter(function (q) { return !on(q); }); return G().np === 2 && !x.length && !ED.checkInvariants(G()).length || 'missing: ' + x.join(' ') + ' ' + ED.checkInvariants(G()).join(); }
+  function playTo(stage) {   // any legal move for both of us, never the clever one, until the stage card of `stage` shows
+    for (var n = 0; n < 200 && !(F().card && F().stage === stage); n++) {
+      if (F().card) { document.querySelector('[data-card]').click(); continue; } if (G().over) return 'over in stage ' + F().stage;
+      if (G().cur) { var W = EDBOT.teamMove(G()) || EDBOT.best(G()); ED.play(G(), W); if (!EDUI.onSettled()) EDUI.render(); continue; }
+      var M = EDUI.h.moves(), m = M[(n * 7) % M.length], gem = M.filter(function (x) { return x.t === 'gem'; })[0], wk = M.filter(function (x) { return x.wake; })[0]; if (!m) return 'no move in stage ' + F().stage;
+      EDUI.act(!G().woke.some(function (w) { return w.gem; }) && gem || wk || (F().stage < 3 ? EDBOT.best(G()) : m));
+    }
+    return F().card && F().stage === stage || 'stage ' + F().stage + ' after 200 moves';
   }
-  GXS.add({ id: 'ed-first-1', name: 'First game, stage 1', ask: 'One row, your hand: is it clear what to do?', when: fOk, setup: function () { clean(); return wait(300); },
-    checks: [{ kind: 'text', sel: '.fgoal', re: /Together, win 4 stars before anyone is stuck/, name: 'the goal' }, { kind: 'fn', name: 'only the row, deck and hand', fn: function () { var x = ['.riverbed', '.rec', '.seat', '.favor', '.stone', '.slot.cs', '.slot.wk', '[data-row="0"]', '.src'].filter(on); return !x.length && on('[data-row="2"]') || 'too early: ' + x.join(); } },
-      { kind: 'fn', name: 'a real choice', fn: function () { var c = {}; EDUI.h.moves().forEach(function (m) { c[m.card] = 1; }); return Object.keys(c).length >= 3 || Object.keys(c).length + ' cards'; } },
+  var next = { kind: 'play', name: 'Go on', snap: function () { return F().stage; }, steps: [{ sel: '[data-card="next"]' }], idle: idle };
+  function go(n) { return Object.assign({}, next, { verify: function (a, b) { return b === n || 'stage ' + b; } }); }
+  GXS.add({ id: 'ed-first-1', name: 'First game, stage 1', ask: 'The whole table: is the aim clear, and what to do first?', when: fOk, setup: function () { clean(); return wait(300); },
+    checks: [{ kind: 'text', sel: '#bd', re: /Together, win 4 stars before anyone (is|gets) stuck/i, name: 'the aim' }, { kind: 'fn', name: 'the whole real table', fn: whole },
+      { kind: 'fn', name: 'everything that wins a Star is lit', fn: function () { var n = document.querySelectorAll('#bd .aim').length; return n >= 6 || n + ' lit'; } },
+      { kind: 'fn', name: 'a real choice', fn: function () { var c = {}, M = EDUI.h.moves(); M.forEach(function (m) { c[m.card] = 1; }); return Object.keys(c).length >= 3 && M.length >= 6 || Object.keys(c).length + ' cards, ' + M.length + ' moves'; } },
       { kind: 'play', name: 'a card lands', snap: function () { return G().rows[2].cards.length; }, steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return b === 1 || 'row ' + b; } }, { kind: 'visible', sel: '[data-undo]', name: 'Undo' },
       { kind: 'play', name: 'Undo takes it back', snap: function () { return G().rows[2].cards.length; }, steps: [{ sel: '[data-undo]' }], idle: idle, verify: function (a, b) { return b === 0 || 'row ' + b; } }] });
   GXS.add({ id: 'ed-first-2', name: 'First game, stage 2', ask: 'Do you see whose curse is on?', when: fOk, setup: function () { clean(); EDUI.t1 = playTo(1); return wait(200); },
-    checks: [{ kind: 'fn', name: 'stage 1 ends with a waking', fn: function () { return EDUI.t1 === true && G().woke.length === 1 && G().seats[0].deck.length >= 8 || EDUI.t1; } }, { kind: 'text', sel: '.scard', re: /woke[^]*8 cards[^]*New:/, name: 'stage card says why' },
-      { kind: 'play', name: 'Go on', snap: function () { return F().stage; }, steps: [{ sel: '[data-card="next"]' }], idle: idle, verify: function (a, b) { return b === 2 || 'stage ' + b; } }, { kind: 'fn', name: 'three rows and the curse, no Gems or River yet', fn: function () { return (on('[data-row="0"]') && on('.eternal.woke.cursed') && !on('.rec') && !on('.riverbed')) || 'wrong table'; } }] });
+    checks: [{ kind: 'fn', name: 'stage 1 ends with a waking', fn: function () { return EDUI.t1 === true && G().woke.length === 1 && G().seats[G().woke[0].by].deck.length >= 8 || EDUI.t1; } }, { kind: 'text', sel: '.scard', re: /woke[^]*8 cards[^]*New:/, name: 'stage card says why' },
+      go(2), { kind: 'fn', name: 'the whole real table', fn: whole }, { kind: 'fn', name: 'the curse is on the table', fn: function () { return on('.eternal.woke.cursed') || 'no curse'; } }] });
   GXS.add({ id: 'ed-first-3', name: 'First game, stage 3', ask: 'Do you see what a Gem and the River are for?', when: fOk, setup: function () { clean(); EDUI.t1 = playTo(2); return wait(200); },
-    checks: [{ kind: 'fn', name: 'stage 2 ends', fn: function () { return EDUI.t1; } }, { kind: 'play', name: 'Go on', snap: function () { return F().stage; }, steps: [{ sel: '[data-card="next"]' }], idle: idle, verify: function (a, b) { return b === 3 || 'stage ' + b; } },
-      { kind: 'fn', name: 'Gems, Stars and River are there, teammates are not', fn: function () { return (on('.rec') && on('.riverbed') && on('.starboard') && !on('.seat') && !on('.favor') && !on('.stone')) || 'wrong table'; } }] });
-  GXS.add({ id: 'ed-first-4', name: 'First game, stage 4', ask: 'Is this the full game with Wren?', when: fOk, setup: function () { clean(); EDUI.t1 = playTo(3); return wait(200); },
-    checks: [{ kind: 'fn', name: 'stage 3 ends with a Gem', fn: function () { return EDUI.t1 === true && G().woke.some(function (w) { return w.gem; }) || EDUI.t1; } }, { kind: 'play', name: 'Go on', snap: function () { return F().stage; }, steps: [{ sel: '[data-card="next"]' }], idle: idle, verify: function (a, b) { return b === 4 || 'stage ' + b; } },
-      { kind: 'fn', name: 'full table for two', fn: function () { return (G().np === 2 && ['.seat', '.favor', '.stone', '.slot.cs', '.rec', '.riverbed'].every(on) && !ED.checkInvariants(G()).length && F().saved() === 4) || 'wrong table ' + ED.checkInvariants(G()).join(); } }] });
+    checks: [{ kind: 'fn', name: 'stage 2 ends', fn: function () { return EDUI.t1; } }, go(3), { kind: 'fn', name: 'the whole real table', fn: whole }] });
+  GXS.add({ id: 'ed-first-4', name: 'First game, I know this', ask: 'Does it only stop the explaining?', when: fOk, setup: function () { clean(); EDUI.t1 = playTo(1); EDUI.was = JSON.stringify(G()); return wait(200); },
+    checks: [{ kind: 'fn', name: 'stage 1 ends', fn: function () { return EDUI.t1; } }, { kind: 'play', name: 'I know this', snap: function () { return F().stage; }, steps: [{ sel: '[data-card="know"]' }], idle: idle, verify: function (a, b) { return b === 4 && F().saved() === 4 && (JSON.stringify(G()) === EDUI.was || G().turn > JSON.parse(EDUI.was).turn) || 'stage ' + b; } }, { kind: 'fn', name: 'the whole real table', fn: whole }] });
   GXS.add({ id: 'ed-practise', name: 'Practise one rule', ask: 'Does the right card end the exercise, and is my game back afterwards?', when: fOk, setup: function () { base({ hand: [N(2, 'red'), N(5, 'blue'), N(4, 'red')] }); EDUI.was = JSON.stringify(G()); F().start(0); return wait(200); },
     checks: [{ kind: 'play', name: 'green 4 fits beside blue 7', snap: function () { return G().rows[2].cards.length; }, steps: [{ sel: function () { return document.querySelectorAll('[data-hand]')[2]; } }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return (b === 2 && !!F().card) || 'row ' + b; } },
       { kind: 'fn', name: 'back to the same game', fn: function () { document.querySelector('[data-card="close"]').click(); return JSON.stringify(G()) === EDUI.was || 'game changed'; } }] });

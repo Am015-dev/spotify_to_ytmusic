@@ -57,6 +57,7 @@
     keys: '<g fill="none" stroke="#f2c230" stroke-width="8"><circle cx="124" cy="30" r="15"/><path d="M124 45v56M124 84h18M124 98h14"/></g><g fill="none" stroke="#c9ced3" stroke-width="6"><circle cx="164" cy="38" r="12"/><path d="M164 50v46M164 82h-14M164 93h-11"/></g>',
     bear: '<g fill="#6b4022" stroke="#1b130c" stroke-width="2.5"><circle cx="74" cy="34" r="11"/><circle cx="126" cy="34" r="11"/><path d="M52 122q-6-46 16-66 0-28 32-28t32 28q22 20 16 66z"/></g><ellipse cx="100" cy="66" rx="17" ry="13" fill="#c99a62" stroke="#1b130c" stroke-width="2"/><path d="M92 60h16l-8 8z" fill="#1b130c"/><path d="M88 74q12 9 24 0" fill="none" stroke="#1b130c" stroke-width="2.5"/><circle cx="84" cy="50" r="3.4"/><circle cx="116" cy="50" r="3.4"/>',
     peaks: '<path d="M-6 104L40 26l34 50 28-58 36 62 26-40 44 64z" fill="#6d7280" stroke="#1b130c" stroke-width="2.5"/><path d="M40 26l-14 24 12-5 8 9 8-7zM102 18l-13 27 12-5 9 9 9-9zM164 40l-11 17 10-3 8 6 6-6z" fill="#f4f7fa"/>' });
-  var A = Object.assign({}, CARDART); Object.keys(S).forEach(function (id) { if (S[id] && !A[id]) { A[id] = 'scene-' + id; CARDIMG['scene-' + id] = draw(S[id]); } });
-  CARDS.forEach(function (c) { if (!CARDIMG['own-' + c.id]) CARDART[c.id] = A[c.art]; });   // c.art = the picture this card shows; src/art/cards/own-<card id>.webp always wins
+  // every card shows the picture it names (c.art): a drawing from src/art/cards, or a scene of this file. src/art/cards/own-<card id>.webp always wins
+  var old = Object.assign({}, CARDART), now = window.CARDSCENES = {};   // ?look=paper cuts the same scenes from card (paper-cards.js); pictures of the owner stay
+  CARDS.forEach(function (c) { if (CARDIMG['own-' + c.id]) return; if (S[c.art] && !old[c.art]) { now[c.id] = S[c.art]; CARDART[c.id] = 'scene-' + c.id; CARDIMG['scene-' + c.id] = draw(S[c.art]); } else CARDART[c.id] = old[c.art]; });
 })();

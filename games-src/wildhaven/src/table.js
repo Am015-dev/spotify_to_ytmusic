@@ -90,10 +90,10 @@ var WHT = (function () {
     return w;
   }
   function hexCluster(n, cls) {   // an enclosure-size picture: n hexes in their real shape
-    var P = [[0, 0], [1, 0], [0.5, 0.86], [1.5, 0.86], [-0.5, 0.86]].slice(0, Math.max(1, Math.min(5, n || 1)));
+    var P = WH.DATA.shapes['enc' + Math.max(1, Math.min(5, n || 1))].map(function (h) { return [h[0] * 0.866, h[1] + h[0] / 2]; });
     var x0 = Math.min.apply(null, P.map(function (p) { return p[0]; })), x1 = Math.max.apply(null, P.map(function (p) { return p[0]; })), y1 = Math.max.apply(null, P.map(function (p) { return p[1]; }));
-    var s = sv('svg', { viewBox: (x0 - 0.55) + ' -0.62 ' + (x1 - x0 + 1.1) + ' ' + (y1 + 1.24), class: cls || 'wht-hexpic', 'aria-hidden': 'true' });
-    P.forEach(function (p) { var pts = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); pts.push((p[0] + 0.55 * Math.cos(a)).toFixed(2) + ',' + (p[1] + 0.6 * Math.sin(a)).toFixed(2)); } s.appendChild(sv('polygon', { points: pts.join(' '), class: 'wht-hp' })); });
+    var s = sv('svg', { viewBox: (x0 - 0.62) + ' -0.55 ' + (x1 - x0 + 1.24) + ' ' + (y1 + 1.1), class: cls || 'wht-hexpic', 'aria-hidden': 'true' });
+    P.forEach(function (p) { var pts = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * 60 * i; pts.push((p[0] + 0.58 * Math.cos(a)).toFixed(2) + ',' + (p[1] + 0.58 * Math.sin(a)).toFixed(2)); } s.appendChild(sv('polygon', { points: pts.join(' '), class: 'wht-hp' })); });
     return s;
   }
   function trackMax(G, seat, kind) {
@@ -126,25 +126,9 @@ var WHT = (function () {
   }
 
   // ------------------------------------------------------------------ the zoo is the hero: each resident's painting fills its enclosure
-  function cen(r, c) { return [20 + c * 40 + (r & 1 ? 20 : 0), 23 + r * 34.5]; }
-  function hexPts(cx, cy) { var p = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + 23 * Math.cos(a) * 0.98).toFixed(1) + ',' + (cy + 23 * Math.sin(a)).toFixed(1)); } return p.join(' '); }
-  // phone: a wide zoo map is turned a quarter so it fills the tall screen; every upright piece ([data-up]) turns back about its OWN cell centre
-  function rotate(svg) {
-    var vb = svg.getAttribute('viewBox').split(' ').map(Number), W = vb[2], H = vb[3];
-    var g = sv('g', { class: 'wht-rotg', transform: 'translate(' + (H - 4) + ',0) rotate(90)' });
-    [].slice.call(svg.childNodes).forEach(function (n) { if (n.nodeName !== 'defs') g.appendChild(n); });
-    svg.appendChild(g); svg.setAttribute('viewBox', '-2 -2 ' + H + ' ' + W);
-    var up = function (parent, cx, cy, filter) {
-      var kids = [].slice.call(parent.childNodes).filter(filter); if (!kids.length) return;
-      var w = sv('g', { transform: 'rotate(-90 ' + cx + ' ' + cy + ')', class: 'wht-up' }); parent.insertBefore(w, kids[0]); kids.forEach(function (k) { w.appendChild(k); });
-    };
-    g.querySelectorAll('.wh-hex').forEach(function (h) { var rc = h.getAttribute('data-cell').split(',').map(Number), c = cen(rc[0], rc[1]); up(h, c[0], c[1], function (n) { return n.nodeName !== 'polygon' && n.nodeName !== 'title' && !(n.getAttribute && n.getAttribute('data-up')); }); });
-    g.querySelectorAll('[data-up]').forEach(function (e) { var c = e.getAttribute('data-up').split(',').map(Number); up(e, c[0], c[1], function () { return true; }); });
-    return true;
-  }
   /* the zoo grounds around the plan: a hedge with evenly spaced bushes, a paved walk all round, and the ENTRANCE GATE at the
      bottom centre with a short paved path into the zoo (animals arrive through it). Symmetric about the vertical axis. */
-  var FRAME = { m: 8, mb: 18 }, rotMemo = {};
+  var FRAME = { m: 8, mb: 18 };
   var insetProbe = null;
   function usableH() {   // the screen height minus the notch and home-bar insets (CSS --sat/--sab or the device's safe area)
     if (!insetProbe) { insetProbe = el('div', ''); insetProbe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;width:1px;padding-top:var(--sat,env(safe-area-inset-top,0px));padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))'; document.body.appendChild(insetProbe); }
@@ -245,11 +229,11 @@ var WHT = (function () {
   }
   function say(t) { setNews(t, 2600, true); }   // a refusal or answer to your tap: always shown
   // review 8: a printed space answers a tap with what it is (the sentence line, <= 10 words)
-  var SPACE = { x: 'X-token space: build over it to take one', m5: 'Coin space: build over it for 5 money', card: 'Card space: build over it to take a card', rep: 'Shield space: build over it for reputation', worker: 'Helper space: build over it for a helper', cp: 'Leaf space: build over it for conservation', upgrade: 'Upgrade space: build over it to upgrade a card', inc3: 'Income space: more money at every break', m2: 'Small coin: build over it for 2 money', kiosk: 'Kiosk space: build over it for a free kiosk', patron: 'Patron space: build over it to find a sponsor card' };
+  function spaceText(b) { var x = WHR.BONUS[b]; return x ? x[1] + ' space. Build over it: ' + x[2].charAt(0).toLowerCase() + x[2].slice(1) : ''; }
   function spaceWord(G, cell) {
     var p = G.pl[WHP.seat()], c = WH.MAP.info(p.map).cells[cell]; if (!c) return '';
     if (/\d/.test(c.t)) return 'Locked: upgrade your Build card to build here';
-    if (c.bonus && !(p.got && p.got[cell])) return SPACE[c.bonus] || '';
+    if (c.bonus && !(p.got && p.got[cell])) return spaceText(c.bonus);
     if (/[TOKHI]/.test(c.t)) return WHR.mapInfo(p.map).text + (/[HI]/.test(c.t) ? (WH.mapPower(G, WHP.seat()).on ? ' Connected.' : ' Not connected yet.') : '');
     if (c.t === 'R') return 'Rocks: rock-loving animals need a pen beside them';
     if (c.t === 'W') return 'Pond: water animals need a pen beside it';
@@ -297,6 +281,7 @@ var WHT = (function () {
     if (WHP.state().ai && P.alt && P.alt[0] && /^Skip/.test(P.alt[0].label) && !t.closest('[data-tok],[data-hpile],[data-trk],.wht-line,.wh-evopt,[data-hand],[data-disp],[data-deck],[data-xd]')) { stop(); sfx('slide'); P.alt[0].fn(); return; }   // the rival's turn: one tap skips to yours
     if (t.closest('[data-goals]')) { stop(); sfx('slide'); WHM.goalsWin(); return; }
     if ((x = t.closest('[data-trk]'))) { stop(); sfx('slide'); statusWin(); return; }
+    if ((x = t.closest('[data-edge]'))) { stop(); WHM.edgeWin(top(G) ? WHP.game() : G, +x.getAttribute('data-edge')); return; }
     if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
     if ((x = t.closest('[data-hpile]'))) { stop(); peek = !peek; sfx('slide'); WHP.render(); return; }
     if ((x = t.closest('[data-tok]'))) { stop(); var f = TOK[+x.getAttribute('data-tok')]; if (f) { sfx('knock'); f(); } return; }
@@ -413,14 +398,17 @@ var WHT = (function () {
     });
     host.setAttribute('aria-label', seat === H ? 'Your action cards (stronger card = bigger slot)' : 'Rival action cards');
   }
+  var places = null;   // a played or discarded card leaves its place empty: the others lie still until the turn is over or cards are drawn
   function drawHand(G, P, mine) {
     var h = R.hand; h.innerHTML = ''; h.setAttribute('data-rk', 'hand');
     var H = WHP.seat(), p = G.pl[H], t = top(G), keep = t && t.k === 'keep' && t.seat === H, ids = p.hand.slice();
     if (keep) { (t.kept || []).forEach(function (c) { if (ids.indexOf(c) < 0) ids.unshift(c); }); }
+    var pk = [G.seed, G.turn, H, !!keep].join(); if (!places || places.k !== pk || !ids.length || ids.some(function (id) { return places.ids.indexOf(id) < 0; })) places = { k: pk, ids: ids };
+    var held = ids; ids = places.ids;
     var only = P.only || null, picks = P.kept || [];
     var n = ids.length; h.style.setProperty('--n', Math.max(1, n));
     ids.forEach(function (id, i) {
-      var c = cardFace(id); c.setAttribute('data-hand', id);
+      var c = cardFace(id), gone = held.indexOf(id) < 0; if (gone) { c.classList.add('gap'); c.style.visibility = 'hidden'; } else c.setAttribute('data-hand', id);
       var lit = mine && !!P.hand[id], sel = P.selCard === id || picks.indexOf(id) >= 0 || (only && only.indexOf(id) >= 0);
       if (lit) c.classList.add('wht-lit'); if (sel) c.classList.add('wht-sel');
       if (mine && (Object.keys(P.hand).length || (t && t.k === 'sponsors')) && !lit && !sel) c.classList.add('wht-dim');
@@ -432,7 +420,8 @@ var WHT = (function () {
     var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
     h.classList.toggle('wht-fanned', !narrow() && ov < -cw * 0.08);   // names of covered cards would show cut: hide them (picture strip only)
-    h.setAttribute('aria-label', 'Your hand, ' + n + ' cards');
+    h.setAttribute('aria-label', 'Your hand, ' + held.length + ' cards');
+    var l1 = h.querySelector('.wht-lit'); if (narrow() && l1 && h.scrollWidth > h.clientWidth + 4) h.scrollLeft = Math.max(0, l1.offsetLeft - h.offsetLeft - 40);   // a sliding hand opens at the first card I can play
   }
   function drawDisp(G, P, mine) {
     var d = R.disp; d.innerHTML = '';
@@ -464,7 +453,7 @@ var WHT = (function () {
     var H = WHP.seat(), me = seat === H, p = G.pl[seat], num = bigNow != null ? bigNow : me;
     parts.top.innerHTML = ''; parts.bot.innerHTML = '';
     host.style.setProperty('--sc', SEATC[seat]);
-    if (G.n > 1) { var plate = el('div', 'wht-owner', parkName(G, seat)); plate.setAttribute('data-k', 'plate-' + seat); parts.top.appendChild(plate); }   // whose park this is, always printed on it
+    if (G.n > 1) { var plate = el(WHM.full(G) ? 'button' : 'div', 'wht-owner', parkName(G, seat)); plate.setAttribute('data-k', 'plate-' + seat); if (WHM.full(G)) { plate.type = 'button'; plate.setAttribute('data-edge', seat); plate.setAttribute('aria-label', parkName(G, seat) + ': what is printed on its edges'); } parts.top.appendChild(plate); }   // whose park this is, always printed on it
     var full = num && WHM.full(G);   // a full game: the shared race track lies on the board in front of you
     if (full) { var rc = WHM.race(G); rc.setAttribute('data-trk', '1'); parts.top.appendChild(rc); }
     else { var tA = strack(G, seat, 'appeal', num); tA.setAttribute('data-trk', '1'); parts.top.appendChild(tA); }
@@ -489,29 +478,19 @@ var WHT = (function () {
     if (G.scn && G.scn.cover != null && seat === WHP.seat()) {   // a starter table: the board is smaller (the covered columns are not on the table yet)
       svg.querySelectorAll('.wh-hex').forEach(function (x) { if (+x.getAttribute('data-cell').split(',')[1] >= G.scn.cover) x.classList.add('wht-covered'); });
       svg.querySelectorAll('[data-pave]').forEach(function (x) { if (+x.getAttribute('data-pave') >= G.scn.cover) x.remove(); });
-      var vb0 = svg.getAttribute('viewBox').split(' ').map(Number); vb0[2] = G.scn.cover * 40 + 24; svg.setAttribute('viewBox', vb0.join(' '));
+      var vb0 = svg.getAttribute('viewBox').split(' ').map(Number); vb0[2] = G.scn.cover * 34.5 + 15.5; svg.setAttribute('viewBox', vb0.join(' '));
     }
-    var vb = svg.getAttribute('viewBox').split(' ').map(Number), rot = false;
-    // measure the room the board leaves for the map, turn a wide map a quarter when that room is tall (phone), then size the map box to the map
+    var vb = svg.getAttribute('viewBox').split(' ').map(Number);
+    // measure the room the board leaves for the map, then size the map box to the map
     var box = host.parentNode, wrap = box && box.parentNode;
     var led = wrap && wrap.querySelector(':scope > .wht-ledge'), ledH = led && led.firstElementChild && !led.firstElementChild.hidden ? led.firstElementChild.offsetHeight + 4 : 0;
     if (wrap) { wrap.classList.add('wht-measure'); box.style.height = ''; }
     var bw = (box && box.clientWidth) || 1, bh = Math.max(1, ((box && box.clientHeight) || 1) - ledH);
     var fm = frameDims(narrow()), fw = 2 * fm.m, fh = fm.m + fm.mb;
-    if (vb[2] > vb[3] * 1.05 && bh > bw * 1.05) {
-      var s0 = Math.min(bw / (vb[2] + fw), bh / (vb[3] + fh)), s1 = Math.min(bw / (vb[3] + fw), bh / (vb[2] + fh));
-      if (s1 > s0 * 1.08) rot = true;
-    }
-    if (narrow()) {   // phone: decided from the screen alone (width, usable height, the fixed dock), never from a measured box: same in WebKit and Chromium, same on every step
-      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 180 : 252) - (R.seats && R.seats.classList.contains('wht-inbar') ? 0 : 60);   // 180/252 = --dockR in table.css; 60 = the seat row unless it rides in the top bar
-      var e0 = Math.min(ew / (vb[2] + fw), eh / (vb[3] + fh)), e1 = Math.min(ew / (vb[3] + fw), eh / (vb[2] + fh));
-      rot = vb[2] > vb[3] * 1.05 && e1 > e0 * 1.08;
-    }
-    var ar = rot ? (vb[3] + fw) / (vb[2] + fh) : (vb[2] + fw) / (vb[3] + fh);
+    var ar = (vb[2] + fw) / (vb[3] + fh);
     if (wrap) { box.style.height = Math.max(60, Math.floor(Math.min(bh, bw / ar))) + 'px'; wrap.classList.remove('wht-measure'); }
-    if (rot) rotate(svg);
     frame(svg, fm);
-    host.classList.toggle('wht-rot', rot);
+    if (box && pcBig()) WHM.edge(G, seat, box, svg);
     return svg;
   }
   // the two score tokens: the same picture as on cards, tracks and in the rules, with the number beside it

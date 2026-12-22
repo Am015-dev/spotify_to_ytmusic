@@ -310,7 +310,7 @@ PH.paint = function () {
   if (G.pend && G.pend.h === 'discard' && T2.myTurn() && !DIR.busy() && !SIMPLE.pending && PH.zx !== st && Object.keys((T2.tg || {}).card || {}).length && !document.querySelector('#t2zoom .phcard')) { PH.handWin(Object.keys((T2.tg || {}).card || {})); }   // one card too many: my hand lies open at once
 };
 PH.size = function () { var sh = document.getElementById('phSheet'); if (!sh) return; if (!sh._ro) { sh._ro = 1; try { new ResizeObserver(PH.size).observe(sh); } catch (e) { } } document.body.style.setProperty('--shh', Math.round(sh.offsetHeight) + 'px'); };
-PH.tok = function (c, cls) { return '<i class="ht ' + (cls || '') + '">' + ico(CHARS[c].icon, 'currentColor', 20) + '</i>'; };
+PH.tok = function (c, cls) { return window.PC && PC.face ? PC.face(c, cls || '') : '<i class="ht ' + (cls || '') + '">' + ico(CHARS[c].icon, 'currentColor', 20) + '</i>'; };
 PH.objects = function () {   // my cards, the two decks, the heroes with the relic, the nations' road to war: always on the table, a tap reads them large
   var e = document.getElementById('dkObj'); if (!e) return; if (FG.on() || !G.pol) { e.hidden = true; return; } e.hidden = false;
   var me = T2.me(), tg = T2.tg || {}, D = me === 'D', hand = G.hand[me] || [], comp = companions(G), mine = NAT_ORDER.filter(function (n) { return natSide(n) === me; }), war = mine.filter(function (n) { return atWar(G, n); }).length, h = '', c = T2.has('cards'), lit = Object.keys(tg.card || {}), rally = SIMPLE.cats().rally, free = TW.mine();

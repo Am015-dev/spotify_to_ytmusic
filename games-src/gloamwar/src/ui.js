@@ -527,6 +527,7 @@ function showResult() {
   $('#rStats').innerHTML = '<div class="rtale"><h4>The story of this war</h4><ol>' + st.lines.map(say).join('') + '</ol>' + (st.key ? '<p><b>What decided it:</b> ' + st.key.x.replace(/\.$/, '') + ' in round ' + st.key.t + '.</p>' : '') + '</div>';
   var row = $('#resRow'); row.innerHTML = '';
   var war = G.war || null; [[war ? 'Again, another start' : 'Play again', function () { startWar(war ? nextWar(war) : null); }, 'pri'], ['Same start again', function () { startWar(war); }, ''], ['Change side', function () { startWar(war, other(UI.side)); }, ''], ['Title', showTitle, '']].forEach(function (x) { var b = mk('button', 'btn big ' + x[2], x[0]); b.type = 'button'; b.onclick = x[1]; row.appendChild(b); });
+  if (window.PC && PC.theEnd) PC.theEnd($('#res'), w);   // ?look=paper: the poster (paper-page.js)
   $('#res').classList.add('on'); document.body.classList.add('scr-on');
 }
 function showTitle() { clearTimeout(UI.timer); UI.due = 0; try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }

@@ -541,31 +541,9 @@ body:has(.gxh-bulbb) .bestb{display:none}
 .tcard.bonadv{position:relative}.tcard.bonadv::after{content:"\2605";position:absolute;top:2px;right:4px;background:#e0a948;color:#2a2116;border-radius:50%;width:20px;height:20px;font-size:13px;line-height:20px;text-align:center;font-weight:700;pointer-events:none;z-index:3}
 .btn.alw{font-size:14px;opacity:.9}
 #toast .t{max-width:100%}
+.hb.hA{background:linear-gradient(90deg,#2f5a34,#75590f,#22586a);color:#fff}
 #side{display:none}
-/* F3 PC (>=1100 wide, >=600 high): the board in the centre, rival board + feeder + tray + goals in a left panel, the hand and actions in the dock on the right. */
-@media (min-width:1100px) and (min-height:600px){
-#bd{display:grid;grid-template-columns:clamp(260px,22vw,360px) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:8px 10px;padding:8px 10px;align-content:stretch}
-#goalbar{grid-column:1/-1}
-#opps{grid-column:1;grid-row:2;flex-direction:column;overflow:visible;gap:4px}
-#opps .opp{border-radius:12px}
-#mid{grid-column:1;grid-row:3;flex-direction:column;align-items:stretch;gap:8px;padding:8px;border-radius:12px;background:rgba(0,0,0,.18)}
-#feeder{width:100%;grid-template-columns:repeat(5,1fr)}
-#tray{flex-wrap:wrap;justify-content:flex-start;gap:6px}
-.tcard{width:calc(33% - 6px)!important;min-height:0}
-.deck{width:100%!important;min-height:44px!important;flex-direction:row;gap:8px}
-#side{display:flex;flex-direction:column;gap:6px;grid-column:1;grid-row:4;min-height:0;overflow:auto;color:var(--paper);font-size:13px}
-#side h3{margin:4px 0 2px;font-size:13px;font-weight:700;color:#e0a948;text-transform:none}
-#fernbd .fb{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:3px 5px;border-radius:8px;margin-bottom:3px;min-height:28px;font-size:12px}
-#fernbd .fb.h0{background:rgba(70,120,70,.45)}#fernbd .fb.h1{background:rgba(160,130,50,.45)}#fernbd .fb.h2{background:rgba(50,110,130,.5)}
-#fernbd .fbn{font-weight:700;text-transform:capitalize;min-width:62px}
-#fernbd .fbc{background:rgba(255,255,255,.14);border-radius:6px;padding:1px 5px}#fernbd .fbc b{font-weight:700}
-#fernbd .fbe{opacity:.75}
-#sidegoals .sg{display:flex;flex-direction:column;padding:4px 7px;border-radius:8px;background:rgba(0,0,0,.22);margin-bottom:3px;font-size:12px}
-#sidegoals .sg.now{outline:2px solid #e0a948}#sidegoals .sg b{font-weight:700}
-#mat{grid-column:2;grid-row:2/5}
-#foodrow .fd.bon{font-size:14px}
-}
-
+@media (max-width:1099px),(max-height:599px){.tcx,#deckb .art{display:none}}
 /* ===== F2 (Nov 2026): plain score line, tap feedback, egg targets, rival summary, tutorial goals ===== */
 #opps .scb{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:2px 8px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3)}
 #opps .scb>i{font-style:normal;color:#fff6e0;opacity:.8;font-size:18px}
@@ -748,6 +726,7 @@ html body #setup:has(.cfg) .tmenu:last-child{width:min(760px,100%);box-shadow:no
 html body .a4 .bestb{top:-8px}
 html body #act4{margin-top:10px}}
 /* art is full strength only on filled slots */
+.row .rowart{background:center/cover no-repeat}.row[data-h="0"] .rowart{background-image:var(--row0)}.row[data-h="1"] .rowart{background-image:var(--row1)}.row[data-h="2"] .rowart{background-image:var(--row2)}
 .row .rowart{opacity:.6}
 .row .rowart::after{content:"";position:absolute;inset:0;background:rgba(12,20,14,.55)}
 /* phone: board text at 13px or more, one whole row of hand cards inside the sheet, third bird peeking */
@@ -896,7 +875,7 @@ html body.confirming #acts{display:flex;align-items:center;gap:6px}html body.con
 html body.confirming .cfhint{flex:1 1 0;width:auto;margin:0;padding:0;line-height:1.2}
 html body #hand .bc.big.sel{height:112px;min-height:0;overflow:hidden}html body #hand .bc.big.sel .bk-body{gap:4px;padding:6px 8px}html body #hand .bc.big.sel .bk-nm{font-size:16px}html body #hand .bc.big.sel .vpb{flex-direction:row;gap:4px;transform:none;padding:4px 8px}html body #hand .bc.big.sel .vpb b{font-size:16px}html body #hand .bc.big.sel .bk-cost .ci .fi{width:24px;height:24px}
 .row{--rh:66px;gap:3px;padding:3px 2px}#mat{--rh:66px;padding:4px}
-html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel){flex:0 0 82%;height:112px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-pic{flex:0 0 86px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-nm{font-size:16px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-pw{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.25;padding:2px 6px}
+html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel){flex:0 0 82%;height:112px}html body:not(.idle4):not(.tutlite) #hand .bc.big.sel{flex:0 0 82%}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-pic{flex:0 0 86px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-nm{font-size:16px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-pw{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.25;padding:2px 6px}
 html body .gx-app .gx-dock-head .gx-ibtn[data-gx="dock"]{display:none}
 html body .gx-app #dockbody>*{margin-right:0!important}
 html body #dockbody{padding:14px 8px 4px;gap:5px}
@@ -922,7 +901,6 @@ html body .bc .vp{min-width:32px;height:32px;border-radius:16px;font-size:20px}h
 html body .slot .bc .bnm,html body .tcard .bc .nm{font-size:16px}
 html body #feeder .die .fi{width:30px!important;height:30px!important}
 #foodrow .fd small{font-size:16px}}
-@media (min-width:1100px) and (min-height:600px){#bd{grid-template-rows:auto auto auto minmax(0,1fr)}#foodrow{grid-column:2;grid-row:2}#mat{grid-row:3/5}.tcard{aspect-ratio:auto;height:110px}}
 @media (prefers-reduced-motion:reduce){.die.rolling,.die.rolling>*,.bc.landed,html body .popfx,.turnban,.reveal{animation:none!important}}
 @media (max-width:999px) and (orientation:portrait) and (max-height:600px){html body .row{min-height:44px}html body #mat{min-height:0}html body .gx-app .ract b{font-size:14px}html body .gx-app .ract .ry{font-size:14px}
 html body #tray .tcard,html body .deck{height:50px}html body .tcard .bc .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body #feeder .die{height:42px!important;min-height:0!important}html body #feeder .die .fi{width:24px!important;height:24px!important}
@@ -931,29 +909,6 @@ html body:not(.tutlite) .a4{min-height:48px}html body:not(.idle4):not(.tutlite) 
 html body #feeder .die{height:auto!important;padding:2px!important}html body #feeder .die .fi{width:28px!important;height:28px!important}html body #feeder .die small{display:none}
 .row .ri{display:none!important}}
 .dr .minirow .rl.hF{background:var(--rowF)}.dr .minirow .rl.hG{background:var(--rowG)}.dr .minirow .rl.hW{background:var(--rowW)}
-/* ===== laptop hand: every card on the table under the mat; the space you may use, and the one you chose, are marked ===== */
-@media (min-width:1100px) and (min-height:600px){
-html:root{--gx-dock-w:clamp(340px,26vw,440px)}
-html body #bd{grid-template-rows:auto auto auto minmax(0,1fr) auto}
-html body #bd>#side{grid-row:4/6}
-html body #bd>#hand{grid-column:2;grid-row:5;gap:10px;padding:2px;min-width:0;min-height:0;height:clamp(250px,44vh,340px);align-items:stretch}
-html body #bd>#hand .bc.big{flex:1 1 0;min-width:190px;max-width:270px;width:auto;height:auto;min-height:0;display:flex;flex-direction:column}
-html body #bd>#hand .bc.big .bk-pic{flex:1 1 0;min-height:30px;height:auto}
-html body #bd>#hand .bc.big .bk-body{flex:0 0 auto;padding:4px 8px 6px;gap:3px}
-html body #bd>#hand .bc.big .bk-hd{gap:4px}
-html body #bd>#hand .bc.big .bk-cost{flex-wrap:nowrap;gap:6px}
-html body #bd>#hand .bc.big .bk-nm{font-size:17px;line-height:1.1}
-html body #bd>#hand .bc.big .vpb small{display:none}
-html body #bd>#hand .bc.big .bk-pw{font-size:16px;line-height:1.2;margin:0;padding:3px 5px}
-html body #bd>#hand .bc.big .bk-st{font-size:16px;line-height:1.2;margin-top:auto;padding:3px 6px}
-html body #bd>#hand .bc.big.sel{outline:4px solid #e0a948;outline-offset:-4px;transform:none}
-html body #bd>#hand .empty{color:var(--paper)}
-html body #dockbody>#hpg{display:none}
-html body #mat:has(.slot[data-legal]) .slot:not([data-legal]):not(:has(.bc)){filter:brightness(.6) saturate(.5)}
-html body #mat .slot[data-legal]{outline:5px solid #e08a12;outline-offset:-5px;background:#ffe7a3}
-html body #mat .slot.pend{outline-color:#1f6b34;background:#d6f0c4}
-html body #mat .slot.pend::after{content:"Your bird goes here";font-size:18px;font-weight:800;color:#153d20;text-align:center}
-}
 /* a question with many answers (pick a food, a card, a power): own line, clear gaps */
 html body.q-many #dockbody>#acts:not(:empty){flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;margin-right:0}
 html body.q-many #acts .btn{margin:0;display:inline-flex;align-items:center;gap:6px}
@@ -961,7 +916,7 @@ html body.q-many #acts .bonc{flex:1 1 calc(50% - 8px);width:auto;max-width:320px
 /* a bird painting is framed on its bird: as big as the frame needs, small enough that the whole bird stays in when the shape allows */
 html body .art.bfocus{display:block;overflow:hidden;container-type:size}
 html body .art.bfocus img{position:absolute;display:block;max-width:none;--s:max(100cqw,100cqh,min(100cqw / var(--w),100cqh / var(--h)));width:var(--s)!important;height:var(--s)!important;
-  left:clamp(100cqw - var(--s),50cqw - (var(--x) + var(--w) / 2) * var(--s),0px);top:clamp(100cqh - var(--s),50cqh - (var(--y) + var(--h) / 2) * var(--s),0px)}
+  left:clamp(100cqw - var(--s),50cqw - (var(--x) + var(--w) / 2) * var(--s),0px);top:clamp(100cqh - var(--s),max(50cqh - (var(--y) + var(--h) / 2) * var(--s),0px - var(--y) * var(--s)),0px)}   /* taller than the frame: the head end shows */
 /* phone and small screens: the same marks as the laptop for the spaces that take the bird (amber, the others dim) and the chosen one (green, in words) */
 @media (max-width:1099px),(max-height:599px){
 html body #mat:has(.slot[data-legal]) .slot:not([data-legal]):not(:has(.bc)){filter:brightness(.6) saturate(.5)}
@@ -1002,5 +957,126 @@ html body #setup>.keepgrid:nth-of-type(1) .bc.big .bk-pic{flex:1 1 0;width:100%;
 html body #setup>.keepgrid:nth-of-type(1) .bc.big .bk-body{flex:0 0 auto;width:100%}
 html body #setup .keepgrid:has(.bonc),html body #setup .tmenu:last-child{width:min(88vw,100%)}
 }
+/* ===== laptop table (22 Dec 2026): a naturalist's desk that fills the screen. Left the feeder house, the birds for sale and the deck; in the middle
+   my mat with my hand fanned below it; right the rival's mat, the four goal plaques and the notebook page with what to do now. ===== */
+@media (min-width:1100px) and (min-height:600px){
+html:root{--L:clamp(252px,18.5vw,372px);--R:clamp(318px,23.5vw,468px);--dh:clamp(296px,37vh,430px);--hh:clamp(236px,31vh,352px);--paper2:#f3e8cf}
+html body .gx-app .gx-main,html body .gx-app.gx-dock-min .gx-main{display:block;position:relative}
+html body .gx-board{position:absolute;inset:0;background:#6b4527 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17  0 0 0 0 .09  0 0 0 0 .04  0 .9 .5 0 -.42'/%3E%3C/filter%3E%3Crect width='900' height='600' fill='%237a5230'/%3E%3Crect width='900' height='150' fill='%23825937'/%3E%3Crect y='300' width='900' height='150' fill='%2373492a'/%3E%3Crect width='900' height='600' filter='url(%23g)'/%3E%3Cpath d='M0 150H900M0 300H900M0 450H900M0 599.500H900M220 0V150M610 150V300M340 300V450M760 450V600' stroke='%233c2413' stroke-width='2.500' fill='none'/%3E%3Cpath d='M0 152H900M0 302H900M0 452H900' stroke='%23a87a4e' stroke-width='1' opacity='.5' fill='none'/%3E%3C/svg%3E")}
+html body #bd{position:absolute;inset:0;display:grid;background:radial-gradient(120% 90% at 50% 42%,rgba(255,226,170,.16),rgba(20,10,4,.5));grid-template-columns:var(--L) minmax(0,1fr) var(--R);grid-template-rows:auto 50px minmax(0,1fr) var(--hh);gap:8px 16px;padding:10px 14px 0;align-content:stretch;overflow:hidden}
+html body #goalbar{grid-column:2;grid-row:1}
+html body #opps{grid-column:1;grid-row:2;overflow:visible}
+html body #foodrow{grid-column:2;grid-row:2;min-height:0;margin:0;padding:3px 12px;border-radius:12px;background:#2c1a0d;border:2px solid #94643a;box-shadow:inset 0 3px 8px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.35)}
+html body #foodrow .fd .fi,html body #foodrow .fd .fi svg{width:34px;height:34px}
+html body #mat{grid-column:2;grid-row:3;box-shadow:0 10px 24px rgba(20,8,0,.55),0 2px 0 #fff4d6 inset}
+/* the feeder: a wooden house with the dice lying in its tray */
+html body #mid{grid-column:1;grid-row:3/5;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;padding:0 0 14px;margin:0;background:none;border:0;min-height:0}
+html body #feeder{flex:0 0 auto;width:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0;padding:calc(var(--L)*.2 + 4px) 24px 16px!important;border:0;border-radius:0 0 12px 12px;box-shadow:none;filter:drop-shadow(0 8px 8px rgba(20,8,0,.5));
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 74' preserveAspectRatio='none'%3E%3Cpath d='M26 72 62 12H278L314 72Z' fill='%236d3f22' stroke='%232f1a0c' stroke-width='3'/%3E%3Cpath d='M34 58H306M44 42H296M53 27H287' stroke='%233f2210' stroke-width='2.500'/%3E%3Cpath d='M80 12 70 27M120 12 114 27M160 12 158 27M200 12 202 27M240 12 246 27M72 27 62 42M100 27 92 42M140 27 135 42M180 27 180 42M220 27 224 42M258 27 266 42M56 42 47 58M88 42 80 58M124 42 118 58M162 42 160 58M200 42 202 58M238 42 243 58M272 42 281 58M42 58 34 71M74 58 67 71M110 58 105 71M150 58 148 71M190 58 192 71M230 58 235 71M266 58 274 71' stroke='%233f2210' stroke-width='2'/%3E%3Cpath d='M4 73 30 58 62 8H278L310 58 336 73' fill='none' stroke='%238d5a31' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M150 8q20-14 40 0' fill='none' stroke='%232f1a0c' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% calc(var(--L)*.2) no-repeat,linear-gradient(#a8733f,#7a4c27) 0 100%/100% 14px no-repeat,linear-gradient(90deg,transparent 12px,#6d3f22 12px,#8d5a31 22px,transparent 22px,transparent calc(100% - 22px),#8d5a31 calc(100% - 22px),#6d3f22 calc(100% - 12px),transparent calc(100% - 12px)) 0 calc(var(--L)*.2)/100% calc(100% - var(--L)*.2 - 12px) no-repeat,linear-gradient(#3b2413,#4d2f18) 50% calc(var(--L)*.2)/calc(100% - 40px) calc(100% - var(--L)*.2 - 12px) no-repeat}
+html body #feeder .die{width:100%!important;min-width:0!important;box-sizing:border-box;margin:0;transform:none;height:calc(var(--L)*.19)!important;min-height:0!important;max-height:none!important;padding:3px 0!important}
+html body #feeder .die .fi,html body #feeder .die .fi svg{width:calc(var(--L)*.1)!important;height:calc(var(--L)*.1)!important}
+html body div.gx-app #feeder .die small{font-size:16px!important;line-height:1;letter-spacing:-.4px}
+/* birds for sale: three whole cards, the picture left, what they cost and do right; below them the deck as a pile */
+html body #tray{flex:1 1 0;min-height:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:9px;margin:0}
+html body #tray .tcard{flex:1 1 0;width:100%!important;height:auto;min-height:0;aspect-ratio:auto;border-radius:10px;background:rgba(30,14,4,.35);box-shadow:0 5px 10px rgba(20,8,0,.45)}
+html body #tray .tcard .bc{width:100%;height:100%;display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);background:var(--paper2);border:3px solid #fffaf0;border-radius:10px;box-sizing:border-box;overflow:hidden}
+html body #tray .tcard .bc .pic{grid-row:1/3;height:100%;min-height:0;position:relative}
+html body #tray .tcard .bc .pic .art{height:100%}
+html body #tray .tcard .bc .vp{left:4px;right:auto;top:8px}
+html body #tray .tcard .bc .nm{position:static;background:none;color:#2a2116;text-align:left;font-size:17px;font-weight:800;line-height:1.1;padding:6px 6px 2px 8px;white-space:normal;text-shadow:none}
+html body #tray .tcx{padding:0 6px 4px 8px;min-height:0;overflow:hidden;color:#2a2116}
+html body #tray .tcx .bk-cost{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0;font-weight:800;font-size:16px}
+html body #tray .tcx .bk-cost .fi,html body #tray .tcx .bk-cost .fi svg{width:26px;height:26px}
+html body #tray .tcx .bk-cost i{font-style:normal;font-size:16px}
+html body #tray .tcx p{margin:3px 0 0;font-size:16px;line-height:1.16;border-left:4px solid #a8743f;padding-left:6px}
+html body #tray .tcx p.white{border-color:#9b9484}html body #tray .tcx p.pink{border-color:#c4568a}html body #tray .tcx p.none{border-color:transparent;padding-left:0}
+html body #tray .tcard.bonadv::after{left:auto;right:4px}html body #tray .tcard.bonadv .bc .nm{padding-right:26px}
+html body #mid .deck{flex:0 0 auto;align-self:center;width:62%!important;height:clamp(64px,9.5vh,108px)!important;min-height:0!important;margin:0 0 6px;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;overflow:visible;border:3px solid #fffaf0;border-radius:10px;background:#23412f;color:#fff6e0;box-shadow:0 4px 0 #e8dcc0,0 6px 0 #6d5a3a,0 10px 0 #e8dcc0,0 12px 0 #6d5a3a,0 18px 14px rgba(20,8,0,.5)}
+html body #mid .deck .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7px}
+html body #mid .deck span:not(.art){position:relative;background:#16231b;padding:3px 10px;border-radius:8px;font-size:18px;font-weight:800}
+/* my mat: the painted landscapes at full strength, an empty space is a printed frame with its price on a small tag */
+html body .row .rowart{opacity:1}html body .row .rowart::after{background:linear-gradient(90deg,rgba(12,20,14,.45),rgba(12,20,14,.08) 30%,rgba(12,20,14,.08))}
+html body #mat .slot:not(:has(.bc)){background:rgba(20,26,16,.22);border:3px dashed rgba(255,248,224,.75);box-shadow:none;opacity:1}
+html body #mat .slot.next:not(:has(.bc)){background:rgba(255,244,214,.3);border-style:solid;border-color:#fff4d6}
+html body #mat .slot .ec{background:#f6eedb!important;color:#2a2116;border-radius:10px;padding:3px 10px;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+html body #mat .slot .yl{background:#f6eedb;color:#2a2116;border-radius:8px;padding:0 8px;margin-top:4px}
+html body #mat .slot .bc{box-shadow:0 6px 12px rgba(10,6,0,.5)}
+html body #mat:has(.slot[data-legal]) .slot:not([data-legal]):not(:has(.bc)){filter:brightness(.7)}
+html body #mat .slot[data-legal]{outline:5px solid #e08a12;outline-offset:-5px;background:#ffe7a3!important}
+html body #mat .slot.pend{outline-color:#1f6b34;background:#d6f0c4!important}
+html body #mat .slot.pend>*{display:none}
+html body #mat .slot.pend::after{content:"Your bird goes here";font-size:18px;font-weight:800;color:#153d20;text-align:center}
+/* my hand: a fan on the desk edge; a card comes up when I point at it */
+html body #bd>#hand{grid-column:2;grid-row:4;display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:0;overflow:visible;min-width:0;min-height:0;height:auto;margin:0;padding:6px 0 22px;-webkit-mask-image:none;mask-image:none}
+html body #bd>#hand .bc.big{--w:clamp(162px,min(13.4vw,(100vw - var(--L) - var(--R) - 96px)/var(--n)),264px);flex:0 0 var(--w);width:var(--w);height:auto;min-height:0;margin:0 calc(min(10px,(100% - var(--n)*var(--w))/(var(--n)*2)));display:flex;flex-direction:column;box-sizing:border-box;border:3px solid #fffaf0;border-radius:12px;background:var(--paper2);box-shadow:0 8px 16px rgba(20,8,0,.5);transform-origin:50% 120%;transform:translateY(calc(var(--k)*var(--k)*56px)) rotate(calc(var(--k)*7deg));opacity:1}
+html body #bd>#hand .bc.big:hover,html body #bd>#hand .bc.big:focus-visible{z-index:5;box-shadow:0 14px 26px rgba(20,8,0,.7)}
+html body #bd>#hand .bc.big.sel{z-index:6;outline:5px solid #e0a948;outline-offset:-3px}
+html body #bd>#hand .hb.hA{background:linear-gradient(90deg,var(--rowF),var(--rowG),var(--rowW));color:#fff}
+html body #bd>#hand .bc.big.cant{filter:none;opacity:1;background:#e6dac0}html body #bd>#hand .bc.big.cant .bk-pic{filter:saturate(.7) brightness(.9)}
+html body #bd>#hand .bc.big .bk-pic{flex:1 1 0;min-height:30px;height:auto;width:100%}
+html body #bd>#hand .bc.big .bk-body{flex:0 0 auto;padding:5px 8px 7px;gap:3px}
+html body #bd>#hand .bc.big .bk-hd{gap:4px}
+html body #bd>#hand .bc.big .bk-cost{flex-wrap:nowrap;gap:6px}
+html body #bd>#hand .bc.big .bk-nm{font-size:17px;line-height:1.1}
+html body #bd>#hand .bc.big{position:relative}
+html body #bd>#hand .bc.big .vpb{position:absolute;left:5px;top:5px;z-index:2;min-width:38px;width:auto;height:38px;padding:0 6px;box-sizing:border-box;border-radius:19px;display:flex;align-items:center;justify-content:center;transform:none;background:#16231b;border:2px solid #fffaf0}
+html body #bd>#hand .bc.big .vpb b{font-size:22px;line-height:1}
+html body #bd>#hand .bc.big .vpb small,html body #bd>#hand .bc.big .adv,html body #bd>#hand .bc.big:not(.sel) .bk-st.go{display:none}
+html body #bd>#hand .bc.big .bk-pw{font-size:16px;line-height:1.18;margin:0;padding:3px 5px}
+html body #bd>#hand .bc.big .bk-st{font-size:16px;line-height:1.2;margin-top:auto;padding:3px 6px}
+html body #bd>#hand .empty{color:#fff6e0;background:#2c1a0d;border-radius:12px;padding:14px 20px;align-self:center;flex:0 0 auto}
+html body #dockbody>#hpg{display:none}
+/* the rival's mat and the goal plaques */
+html body #side{grid-column:3;grid-row:2/5;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden;margin-bottom:calc(var(--dh) + 26px);color:var(--ink)}
+#fernbd{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
+.fm{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:3px;padding:5px;box-sizing:border-box;border-radius:12px;background:#efe2c4;border:2px solid #fffaf0;box-shadow:0 6px 14px rgba(20,8,0,.5)}
+.fmh{appearance:none;flex:0 0 44px;display:flex;align-items:center;gap:10px;width:100%;padding:0 6px 0 2px;border:0;background:none;color:#2a2116;font:inherit;font-size:18px;text-align:left;cursor:pointer}
+.fmh .fmp{flex:0 0 40px;width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #7a5230;box-sizing:border-box}.fmh .fmp .art,.fmh .fmp svg{width:100%;height:100%;object-fit:cover;display:block}
+.fmh b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmx{display:inline-flex;align-items:center;gap:3px;font-size:16px;font-weight:700;white-space:nowrap}.fmx .fi,.fmx .fi svg{width:22px;height:22px}.fmx .cardback{width:15px;height:20px}
+.fmr{flex:1 1 0;min-height:0;display:grid;grid-template-columns:30px repeat(5,minmax(0,1fr));gap:4px;padding:3px;border-radius:7px;align-items:stretch}
+.fmr{background:center/cover no-repeat}.fmr.h0{background-image:var(--row0);box-shadow:inset 0 0 0 2px var(--rowF)}.fmr.h1{background-image:var(--row1);box-shadow:inset 0 0 0 2px var(--rowG)}.fmr.h2{background-image:var(--row2);box-shadow:inset 0 0 0 2px var(--rowW)}
+.fmi{display:flex;align-items:center;justify-content:center;border-radius:6px}.fmr.h0 .fmi{background:var(--rowF)}.fmr.h1 .fmi{background:var(--rowG)}.fmr.h2 .fmi{background:var(--rowW)}.fmi svg,.fmi .fi,.fmi .egi{width:26px;height:26px}
+.fms{position:relative;border-radius:6px;border:2px dashed rgba(59,44,28,.45);background:rgba(255,248,224,.28);box-sizing:border-box;overflow:hidden;min-width:0;min-height:0}
+.fms.on{border:2px solid #fffaf0;background:#f6eedb;cursor:pointer}.fms .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fms>b{position:absolute;right:1px;top:1px;min-width:22px;height:22px;border-radius:11px;background:#16231b;color:#fff;font-size:16px;line-height:22px;text-align:center}
+.fms>em{position:absolute;left:1px;bottom:1px;width:24px;height:28px;font-style:normal}.fms>em .egi,.fms>em svg{position:absolute;inset:0;width:24px;height:28px}.fms>em u{position:absolute;inset:4px 0 0;text-decoration:none;text-align:center;font-size:16px;font-weight:800;color:#16323f}
+.fmf{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));grid-auto-rows:minmax(52px,1fr);gap:4px;overflow:auto;background:var(--rowF);border-radius:8px;padding:4px}
+/* two rivals or more: each mat is one line, its three rows side by side, the birds as a small overlapping pile */
+#side .n2 .fm,#side .n3 .fm,#side .n4 .fm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:36px minmax(0,1fr);gap:4px}
+.n2 .fmh,.n3 .fmh,.n4 .fmh{grid-column:1/4;height:36px}.n2 .fmh .fmp,.n3 .fmh .fmp,.n4 .fmh .fmp{flex-basis:34px;width:34px;height:34px}
+.n2 .fmr,.n3 .fmr,.n4 .fmr{display:flex;gap:0;padding:2px}.n2 .fmi,.n3 .fmi,.n4 .fmi{flex:0 0 22px;margin-right:3px}.n2 .fmi svg,.n3 .fmi svg,.n4 .fmi svg,.n3 .fmi .fi,.n2 .fmi .fi,.n4 .fmi .fi{width:18px;height:18px}
+.n2 .fms,.n3 .fms,.n4 .fms{display:none}.n2 .fms.on,.n3 .fms.on,.n4 .fms.on{display:block;flex:0 1 46px;min-width:0;margin-right:-14px}.n2 .fms.on:last-of-type,.n3 .fms.on:last-of-type{margin-right:0}
+.n2 .fms>em,.n3 .fms>em,.n4 .fms>em,.n3 .fms>b,.n4 .fms>b{display:none}
+.fms>em circle{display:none}
+html body:not(.p2) #opps .sr2{padding:0 5px;font-size:16px;gap:4px}html body:not(.p2) #opps .sr2 b{font-size:19px}html body:not(.p2) #opps .scb{gap:3px}
+#sidegoals{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+#sidegoals .sg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:clamp(34px,4.6vh,50px);padding:2px 12px 2px 5px;border-radius:8px;background:linear-gradient(#c79a63,#a9793f);border:2px solid #6b4220;color:#24140a;font-size:16px;line-height:1.1;box-shadow:0 3px 6px rgba(20,8,0,.45)}
+#sidegoals .sg i{width:30px;height:30px;border-radius:50%;background:#2c1a0d;color:#ffe2a0;font-style:normal;font-weight:800;line-height:30px;text-align:center}
+#sidegoals .sg span{font-weight:700;white-space:nowrap}
+#sidegoals .sg.now{background:linear-gradient(#ffe9b0,#f3cd77);border-color:#fff6dc;box-shadow:0 0 0 3px #e08a12,0 4px 8px rgba(20,8,0,.5)}
+#sidegoals .sg.done{filter:saturate(.6) brightness(.86)}
+/* the notebook page: what to do now */
+html body .gx-app .gx-dock,html body .gx-app.gx-dock-min .gx-dock{visibility:visible;position:absolute;right:14px;bottom:14px;width:var(--R);height:var(--dh);max-height:none;box-sizing:border-box;border-radius:6px 14px 14px 6px;padding:0 0 0 26px;color:var(--ink);background:radial-gradient(circle at 13px 13px,#3c2413 0 5px,transparent 5.500px) 0 0/26px 30px repeat-y,linear-gradient(90deg,#e4d3ad 26px,#c98f86 26px,#c98f86 28px,transparent 28px),#f6eedb;box-shadow:0 10px 22px rgba(20,8,0,.6),3px 3px 0 #e2d2ae,6px 6px 0 #cdbb93;z-index:4}
+html body .gx-app .gx-dock-head,html body .gx-app .gx-ibtn.gx-reopen{display:none!important}
+html body .gx-app .gx-dock-body,html body .gx-app.gx-dock-min .gx-dock-body{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;box-sizing:border-box}
+html body #trk .trk{background:none;color:var(--ink);padding:0 0 4px;border-radius:0;border-bottom:2px solid #c9b48a}
+html body #trk .tr-g,html body #trk .tr-why{display:none}
+html body #trk .tr-w,html body #trk .tr-w.me{color:#2a2116}
+html body #dockbody>#prompt{position:static;background:none;font-size:20px;font-weight:800;margin:0;padding:0}
+html body #dockbody #act4{margin:0;gap:10px;grid-template-columns:1fr 1fr}
+html body.idle4 #dockbody>#acts{flex:1 1 0;min-height:0;display:grid}html body.idle4 #dockbody #act4{height:100%;min-height:0;grid-auto-rows:minmax(0,1fr)}
+html body .a4{min-height:60px}
+}
+@media (min-width:1100px) and (min-height:600px) and (max-width:1500px),(min-width:1100px) and (min-height:600px) and (max-height:820px){html body #tray .tcx p{display:none}html body #bd{gap:6px 12px;padding:6px 10px 0}html body .gx-app .gx-dock{right:10px;bottom:10px}html body #dockbody .a4 .a4t span{font-size:16px;line-height:1.1}html body #dockbody .a4{padding:3px 8px;min-height:0}html body #bd>#hand .bc.big .ci small{display:none}html body div.gx-app #feeder .die small{font-size:14px!important;letter-spacing:-.5px}html body #bd>#hand .bc.big .ci small,html body #bd>#hand .bc.big .bk-hab{flex-wrap:nowrap;gap:2px;overflow:hidden}html body #bd>#hand .bc.big .hb{padding:0 4px;font-size:14px;letter-spacing:-.3px}html body #bd>#hand .bc.big .bk-nm{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body #bd>#hand .bc.big .bk-pw{line-height:1.12}html body #bd>#hand .bc.big .bk-body{padding:3px 6px 5px;gap:2px}html body #bd>#hand{padding-bottom:16px}.fms>b{min-width:18px;height:18px;line-height:18px;font-size:14px}.fms>em,.fms>em .egi,.fms>em svg{width:18px;height:21px}.fms>em u{font-size:14px;inset:2px 0 0}}
+@media (min-width:1600px) and (min-height:1000px){html body #tray .tcx p{font-size:18px}html body #tray .tcard .bc .nm{font-size:19px}html body #dockbody .a4 .a4i,html body #dockbody .a4 .a4i svg,html body #dockbody .a4 .a4i .fi,html body #dockbody .a4 .a4i .egi{width:52px;height:52px;flex:0 0 52px}html body #dockbody .a4 .a4t b{font-size:21px}html body #dockbody .a4 .a4t span{font-size:18px}}
+/* ===== the journey (shell/gx-journey.css), themed as a spread in a travel book ===== */
+.gxc.gxj-on{--gxj-card:#fbf4e1;--gxj-ink:#2a1d10;--gxj-dim:#5f4c33;--gxj-line:#d9c79d;--gxj-go:#a83a1c;--gxj-road:#e3cd99;--gxj-road-edge:#5b4526;--gxj-walk:#c9562f;--gxj-walk-edge:#6f2a14;--gxj-ahead:#6b4a26;--gxj-next:#c9562f;--gxj-done:#4f7a45;--gxj-head:#23412f}
+.gxj-lv{background:#16291e}.gxj-lv button[aria-pressed=true]{background:#e6b64f}
+.gxj-map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 10px #f3e8cf,inset 0 0 0 12px #5b4526,inset 0 0 0 16px #f3e8cf,inset 0 0 0 17px #a98f5c,inset 0 0 60px 16px rgba(90,60,20,.28)}
+.gxj-map.tall::after{display:none}
+.gxj-sign{background:#f8f0dc!important;color:#2a1d10!important;border:2px solid #5b4526;border-radius:4px!important}
+.gxj-card{border:3px solid #5b4526}
+.art.pbird{display:block;width:100%;height:100%}.art.pbird svg{display:block;width:100%;height:100%}
 </style>
 </head>
