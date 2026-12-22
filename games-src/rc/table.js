@@ -117,7 +117,7 @@ function sayHtml(){const d=T.say;
   if(T.busy&&d)return `${d.pic?`<img class="sp" src="${d.pic}" alt="">`:''}<div class="sx ${d.c||''}"><h3>${esc(d.h||'')}</h3>${d.t?`<p>${esc(d.t)}</p>`:''}${d.s?`<p class="${/^It cost n/.test(d.s)?'':'s2'}">${esc(d.s)}</p>`:''}${d.more&&d.more.length&&UI.more?`<ul class="chg">${d.more.map(x=>`<li class="${x.c}">${esc(plain(x.t).replace(/→/g,'to'))}</li>`).join('')}</ul>`:''}</div>${d.btn?`<div class="bt"><button class="b1" data-a="nextday">${esc(d.btn)}</button>${d.more&&d.more.length?`<button class="b2" data-a="more">${UI.more?'Less':'Every change'}</button>`:''}</div>`:T.wait?'<div class="bt"><button class="b2" data-a="tapon">Go on</button></div>':`<button class="skip" data-a="skip">Skip</button>`}`;
   if(G.over)return `<h3>${G.over.win?'Rescued':'Lost on the island'}</h3><p>${esc(plain(G.over.why))}</p><div class="bt"><button class="b1" data-a="new">New game</button></div>`;
   if(!planning())return `<h3>${allAI()?'The computer plays':'One moment'}</h3><p>${netOn()&&planOpen()?esc(netLine()):''}</p>`;
-  if(UI.open){const c=placeCard(UI.open);if(c)return c}
+  if(UI.open){const c=placeCard(UI.open);if(c)return phone()&&!freeN()&&!UI.hold?c+startBtn():c}
   if(phone()&&!freeN()&&!UI.hold&&!UI.idea)return `<p class="gd">${esc(guide())}</p>${startBtn()}<button class="skip" data-a="clear">Take all pawns back</button>`;
   const L=ideas(),id=UI.idea&&L.find(x=>x.k===UI.idea);
   if(id)return `<button class="cx" data-a="shut" aria-label="Close">✕</button><h3>${id.n}</h3><p>${esc(id.t)}</p><p class="price">${esc(id.p)}</p><div class="bt"><button class="b2" data-a="take">Put the pawns like this</button></div>`;
@@ -146,7 +146,7 @@ function act(m){if(netOn()){netDo(m);return null}let r=null;switch(m.t){case 'pl
   if(r)toast(whyWords(r).replace(/ still has a pawn to place\./,': one pawn is still free.'));refresh();return r}
 function send(pid,id){const j=jobOf(id);if(id==='work'){UI.hold=pid;openSheet('work');return}if(!j){UI.open=id;UI.hold=null;paint();return}
   const w=placeWhy(pid,j.type,j.tgt,j.alt);UI.open=id;UI.idea=null;if(w){toast(whyWords(w,j.type,j.tgt));UI.hold=null;paint();return}
-  if(phone()&&freeN()<2&&(pawnInfo(pid)||{}).c!=null)UI.open=null;UI.hold=null;sfx('place');if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}act({t:'place',pid,type:j.type,tgt:j.tgt,alt:j.alt||0})}
+  if(phone()&&freeN()<=((pawnInfo(pid)||{}).c!=null?1:0))UI.open=null;UI.hold=null;sfx('place');if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}act({t:'place',pid,type:j.type,tgt:j.tgt,alt:j.alt||0})}
 function tapPlace(id){if(!G)return;if(T.busy)return;if(G.scen==='hexed'&&/^h\d/.test(id)&&!G.sc.crosses.includes(+id.slice(1))&&(!UI.hold||!placeWhy(UI.hold,'build',{k:'cross',cross:+id.slice(1)})))id='c'+id.slice(1);if(UI.hold&&planning()&&!/^h\d/.test(id)){send(UI.hold,id);return}if(UI.hold&&/^h\d/.test(id)){const p=+id.slice(1),s=srcs(p).filter(s=>!placeWhy(UI.hold,'gather',{pos:p,i:s.i}));if(s.length===1){send(UI.hold,`g${p}_${s[0].i}`);return}}
   if(id==='work'){openSheet('work');return}if(id==='goal'){openSheet('goal');return}UI.hold=null;UI.idea=null;UI.open=UI.open===id?null:id;sfx('click');paint()}
 function tapPawn(pid){if(!planning())return;const p=pawnInfo(pid);if(!mine(p))return;sfx('click');if(placedIds().has(pid)){act({t:'rm',pid});if(!netOn()){UI.hold=pid;UI.open=null;paint()}return}UI.hold=UI.hold===pid?null:pid;UI.open=null;UI.idea=null;paint()}
