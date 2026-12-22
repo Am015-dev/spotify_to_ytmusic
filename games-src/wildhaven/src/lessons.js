@@ -42,7 +42,7 @@ var WHL = (function () {
       got: function (G) { var p = G.pl[0]; return [p.bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }), p.zoo.length > startZoo, Date.now() - t0 <= 90000]; },
       done: function (G) { return G.pl[0].zoo.length > startZoo && si >= cur.steps.length; },
       steps: [   // the turn loop (play one card, strength = slot, it drops to slot 1) and the score (appeal + conservation) in 8 steps
-        { t: '[data-act="build"]', say: 'Each turn you play one action card; slot 3 means strength 3, so tap Build.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build' || G.pl[0].bld.length > startBld; }, learn: 'Slot number = strength.' },
+        { t: '[data-act="build"]', say: 'Most appeal plus conservation wins, so tap Build to start.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build' || G.pl[0].bld.length > startBld; }, learn: 'Slot number = strength.' },
         { t: '[data-bld="enc2"]', alt: function () { return [first('[data-bld="enc1"]'), first('[data-bld="enc3"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs the size 2 pen.' : 'The wombat needs 2 spaces, so tap the size 2 pen.'; },
           ok: function (G) { return /^enc[2-9]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Animals need a pen at least their size.' },
         { t: function () { return legalHex(); }, say: 'Tap a lit space touching your zoo to build the pen there.', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'New buildings touch your zoo.' },
@@ -50,7 +50,7 @@ var WHL = (function () {
         { t: '[data-act="animals"]', say: 'Animals moved up a slot: tap it to bring an animal in.', ok: function (G) { return ui().act === 'animals' || top(G).k === 'animals' || G.pl[0].zoo.length > startZoo; }, learn: 'Animals brings residents in.' },
         { t: '[data-hand="a450"]', say: 'Tap the wombat card (size 2, costs 9 money).', ok: function (G) { return !!ui().card || G.pl[0].zoo.length > startZoo; }, learn: 'Pay the cost, fit the size.' },
         { t: function () { return legalHex(); }, say: 'Tap your new pen to move the wombat in.', ok: function (G) { return G.pl[0].zoo.length > startZoo; }, learn: 'One animal fills one pen.' },
-        { t: function () { return big('.wht-st-appeal') || first('#barstat'); }, read: true, say: 'Animals raise appeal (this track) and projects raise conservation: when the two markers meet the game ends, and the most points win.', learn: 'Appeal + conservation = your score.' }
+        { t: function () { return big('.wht-st-appeal') || first('#barstat'); }, read: true, say: 'The game ends when both track markers meet, and most points win.', learn: 'Appeal + conservation = your score.' }
       ] },
     { id: 'l2', title: 'Bonus Hunter', short: 'Cover a bonus badge', goal: 'Cover a bonus badge with a big enclosure!', voice: 'See the round badges? Build on one and it pays you once.', finale: 'Bonus grabbed!',
       reward: { stem: 'ui-big-enclosure', name: 'Big enclosures', line: 'Room for big animals' },
@@ -60,7 +60,7 @@ var WHL = (function () {
       done: function (G) { return G.pl[0].bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }); },
       steps: [
         { t: '[data-act="build"]', say: 'Tap Build: slot 3 gives strength 3.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build'; }, learn: 'Strength 3 builds up to size 3.' },
-        { t: '[data-bld="enc3"]', alt: function () { return [first('[data-bld="enc2"]')]; }, say: 'Pick a pen: size 3 costs 6, size 2 costs 4.', ok: function (G) { return /^enc[2-5]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Each space costs 2 money.' },
+        { t: '[data-bld="enc3"]', alt: function () { return [].filter.call(document.querySelectorAll('[data-bld].wht-lit, [data-bld].wh-ok'), function (e) { return shown(e) && e.getAttribute('data-bld') !== 'enc3'; }); }, say: function () { var b = ui().bld; return b && !/^enc[2-5]/.test(b) ? 'That pen is too small, so tap the size 3 pen.' : 'Tap the size 3 pen: it costs 6 money.'; }, ok: function (G) { return /^enc[2-5]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Each space costs 2 money.' },
         { t: function () { return legalHex(bonusCell); }, alt: function () { return [].filter.call(document.querySelectorAll('#wh-map .wh-hex.wh-legal'), function (e) { return shown(e) && bonusCell(e); }); }, say: 'The two round badges pay different bonuses, so build over the one you want.', ok: function (G) { return !!ui().mv || G.pl[0].bld.length > startBld; }, learn: 'Badges pay out once.' },
         { t: '#wh-go', auto: true, say: 'The green line shows what you get.', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'Previews show the gain first.' }
       ] },
@@ -195,7 +195,7 @@ var WHL = (function () {
     if (typeof WHL.onDone === 'function') { var cb = WHL.onDone; WHL.onDone = null; cb({ id: l.id, won: won, got: won ? got : [false, false, false], stars: won ? n : 0 }); return; }
     if (!window.GXSE) { WHP.toast(won ? 'Lesson complete' : 'Try again'); return; }
     if (won && l.id === 'l3') { var za = WHP.game().pl[0].zoo, an = WH.DATA.animals.filter(function (x) { return x.id === za[za.length - 1]; })[0]; if (an) l.reward = { stem: 'a-' + an.id.slice(1), name: an.name, line: 'A new resident joins' }; }
-    if (won && l.finale) return finale(l, n, function () { result(l, i, won, got); });
+    if (won && l.finale && !(window.WHT && WHT.on && WHT.on())) return finale(l, n, function () { result(l, i, won, got); });
     result(l, i, won, got);
   }
   function result(l, i, won, got) {
@@ -207,7 +207,7 @@ var WHL = (function () {
   // ---------------------------------------------------------------- coach bubble next to its target
   function target() {
     var s = cur && cur.steps[si], st = WHP.state();
-    if (st.ai || st.aiPre) { var pl = first('#wht-turnpill'); return pl ? { el: pl, say: 'Rivals follow your rules: one card, and it slides back to slot 1.', wait: true } : null; }   // the rival's turn: point at its label, never at nothing
+    if (st.ai || st.aiPre) return null;   // the rival's own card says who, what and 'Tap to go on': no second text over it
     var lg = first('.gx-drawer.on .wht-liftgo');   // a tapped card is lifted: its play button is the one next touch
     if (lg && cur && !(s && s.read)) return { el: lg, say: 'Tap ' + lg.textContent + ' to confirm it.' };
     if (s) {
@@ -319,7 +319,8 @@ var WHL = (function () {
     var r = tg.el.getBoundingClientRect(), W = innerWidth, H = innerHeight, bw = Math.min(250, W - 24); lastRect = r;
     c.style.width = bw + 'px';
     var bh = c.offsetHeight, x, y, side;
-    if (r.top - bh - 14 > 50) { side = 'up'; y = r.top - bh - 12; x = r.left + r.width / 2 - bw / 2; }
+    var tray = tg.el.closest('.wht-tray'), topE = tray && W < 720 ? tray.getBoundingClientRect().top : r.top;   // phone: above the whole tray, so no other choice is covered
+    if (topE - bh - 14 > 50) { side = 'up'; y = topE - bh - 12; x = r.left + r.width / 2 - bw / 2; }
     else if (r.bottom + bh + 14 < H) { side = 'down'; y = r.bottom + 12; x = r.left + r.width / 2 - bw / 2; }
     else if (r.left - bw - 14 > 0) { side = 'left'; x = r.left - bw - 12; y = r.top + r.height / 2 - bh / 2; }
     else { side = 'right'; x = r.right + 12; y = r.top + r.height / 2 - bh / 2; }
@@ -359,7 +360,7 @@ var WHL = (function () {
     if (s && s.auto) { var s0 = s; setTimeout(function () { var g = $('#wh-go'); if (cur && cur.steps[si] === s0 && g && !g.disabled && vis(g)) g.click(); }, window.WH_TURBO || (window.GXS && GXS.on) ? 60 : 900); }
     if (cur.prog) { var pn = cur.prog(G); if (pn > progN) { progN = pn; learned = pn >= (cur.count || 1) ? 'Goal reached!' : pn + ' of ' + cur.count + ' animals in!'; adv = true; } }
     if (adv) cheer(learned, lastRect);
-    if (cur.done(G)) { if (!doneT) doneT = setTimeout(function () { doneT = 0; finish(false); }, window.WH_TURBO || (window.GXS && GXS.on) ? 350 : 1500); return; }
+    if (cur.done(G)) { if (!doneT) doneT = setTimeout(function () { doneT = 0; finish(false); }, window.WH_TURBO || (window.GXS && GXS.on) ? 350 : 700); return; }
     if (cur.fail && cur.fail(G)) { setTimeout(function () { finish(true); }, 350); return; }
   }
   // cut by the window or by a scrolling box around it (a long tile column, the hand fan)

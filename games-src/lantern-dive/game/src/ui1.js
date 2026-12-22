@@ -94,7 +94,8 @@ function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return n
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
 function loadPrefs() { try { const p = JSON.parse(lsGet('ld_prefs') || '{}'); Object.assign(UI.prefs, p); if (p.speed != null) AIDELAY = p.speed; } catch (e) { } }
 function savePrefs() { lsSet('ld_prefs', JSON.stringify(Object.assign({}, UI.prefs, { speed: AIDELAY }))); }
-const wait = ms => ANIM ? new Promise(r => setTimeout(r, UI.fastT ? 60 : ms * (AIDELAY > 0 ? Math.max(.35, AIDELAY / 650) : .35))) : Promise.resolve();
+// a pause that a tap on the table cuts short (UI.fastT), and that "Skip to my turn" (UI.skip) runs through
+const wait = ms => !ANIM ? Promise.resolve() : new Promise(r => { const end = performance.now() + (AIDELAY >= 150 ? Math.max(.25, AIDELAY / 650) : .06)   /* under 150: test speed */ * ms, t = () => UI.fastT || UI.skip || performance.now() >= end ? r() : setTimeout(t, Math.min(50, Math.max(4, end - performance.now()))); setTimeout(t, UI.fastT || UI.skip ? 60 : 0); });
 // the caption bar over the table: one plain sentence per step ("Nerea plays Kelp 4"); tap it to speed the step up
 function cap(t, kind, sub) {
   const el = document.getElementById('cap'); if (!el) return;

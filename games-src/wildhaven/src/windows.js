@@ -232,7 +232,7 @@ var WHW = (function () {
         S.appendChild(GX.row('Opponent turns', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur, function (v) { speedSet(v); }, 'Opponent turn speed'),
           'Tap to continue waits for you after each rival move'));
       },
-      about: { name: 'Wildhaven', version: 'M2', text: 'Art reused from the shelf; see credits.' }
+      about: { name: 'Wildhaven', version: 'M2', text: 'Card pictures: engraved plates from two public domain works, The Royal Natural History (1890s) and The Illustrated Natural History (1860s).' }
     };
   }
 

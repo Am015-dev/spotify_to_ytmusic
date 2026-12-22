@@ -27,7 +27,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
      const r=await tap(sel);if(r){did=sel+' '+r;break}}
    if(process.env.DBG&&taps%5===0)console.log(taps,did,await p.evaluate(()=>[!!G,G&&G.round,PHO.st,document.querySelector('.gxc-res-on')?'res':'',[...document.querySelectorAll('[class*=gxc-]')].filter(e=>e.getBoundingClientRect().width).map(e=>e.className).slice(0,4).join('/')].join('|')));
    if(!did){ // a question that wants a glowing place on the island
-     const g=await p.evaluate(()=>{const e=document.querySelector('#bfglow>*');if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
+     const g=await p.evaluate(()=>{const e=document.querySelector('.spot:not(.no) .hit');if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
      if(g){await p.touchscreen.tap(g[0],g[1]);taps++;did='glow'}}
    const sig=await p.evaluate(()=>[G&&G.round,PHO.st,UI.shown,UI.beats&&UI.beats.length,G&&G.logN].join());
    if(sig===last&&!did){stall++;if(stall>40){log.push('STUCK '+sig);break}}else stall=0;last=sig;

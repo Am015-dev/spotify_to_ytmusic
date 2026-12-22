@@ -1,5 +1,5 @@
 // ui14: PC "desk" layout (wide screens with a mouse). A tabletop screen: painted tavern table, the dungeon on a stone slab
-// in the centre, hero sheets on the left, initiative track + elements + monster stat cards on the right, the hand below.
+// in the centre; on its left what you look up (hero sheets, initiative, monsters); on its right all you act with (guide line, main button, cards).
 // Phones and touch tablets never get html.desk, so their layout is untouched.
 (function () {
   var IMG = window.WD_DESK || {}, root = document.documentElement;
@@ -107,13 +107,13 @@
     var eb = document.createElement('div'); eb.className = 'elboard'; eb.setAttribute('aria-label', 'Elements');
     eb.innerHTML = E.EL.map(function (e) { var s = G.el[e]; return '<span class="eb s' + s + '" style="--ec:' + ELC[e] + '" title="' + D.EL_NAME[e] + ': ' + (s === 2 ? 'strong, can be used now' : s === 1 ? 'waning, can still be used, gone at round end' : 'inert. Cards with this element infuse it') + '">' + artImg('el', e) + '<i>' + (s === 2 ? 'Strong' : s === 1 ? 'Waning' : D.EL_NAME[e]) + '</i></span>'; }).join('');
     R.appendChild(eb);
-    // attack modifier decks as physical decks: face-down pile (cards left) + the last card drawn face up
-    R.appendChild(amdRow());
     // monster stat cards
     var ts = monTypesOnBoard();
     if (ts.length) { var h2 = document.createElement('h3'); h2.className = 'dh'; h2.textContent = 'Monsters'; R.appendChild(h2); }
     ts.forEach(function (t) { R.appendChild(monCard(t, G.figs.filter(function (f) { return f.type === t && (f.kind === 'mon' || f.kind === 'boss') && f.hp > 0 && f.pos && E.seen(G, f.pos); }).sort(function (a, b) { return (a.num || 0) - (b.num || 0); }))); });
     if (!ts.length) { var p = document.createElement('p'); p.className = 'dnote'; p.textContent = 'No monsters in sight. Open a door to reveal the next room.'; R.appendChild(p); }
+    // attack modifier decks as physical decks: face-down pile (cards left) + the last card drawn face up
+    R.appendChild(amdRow());
   }
   var AMK = {};
   function amdFace(c) {
@@ -139,10 +139,8 @@
     G.figs.forEach(function (f) { if ((f.kind === 'mon' || f.kind === 'boss') && f.hp > 0 && f.pos && E.seen(G, f.pos) && t.indexOf(f.type) < 0) t.push(f.type); });
     return t;
   }
-  // the stone slab has a carved frame: keep the room inside it
-  var _fc = fitCam; fitCam = function (force) { if (!root.classList.contains('desk')) return _fc(force); var bw = BW, bh = BH; BW = bw * 0.84; BH = bh * 0.8; try { _fc(force); } finally { BW = bw; BH = bh; } };
   var raf = 0;
-  function renderNow() { raf = 0; if (!root.classList.contains('desk') || !G) return; try { L.classList.toggle('many', E.liveHeroes(G).length > 2 && innerHeight < 940); R.classList.toggle('tight', innerHeight < 940); renderHead(); renderL(); renderR(); } catch (e) { console.error(e); } }
+  function renderNow() { raf = 0; if (!root.classList.contains('desk') || !G) return; try { L.classList.toggle('many', E.liveHeroes(G).length > (innerHeight < 860 ? 1 : 2) && innerHeight < 940); R.classList.toggle('tight', innerHeight < 940); renderHead(); renderL(); renderR(); } catch (e) { console.error(e); } }
   function renderDesk() { if (!raf) raf = requestAnimationFrame(renderNow); }
   window.renderDesk = renderDesk;
   var _rf = refresh; refresh = function () { _rf(); renderDesk(); };

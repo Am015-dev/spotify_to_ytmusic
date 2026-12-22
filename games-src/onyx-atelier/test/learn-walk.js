@@ -10,7 +10,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
   for (const sz of SIZES) {
     const [w, h] = sz.split('x').map(Number);
     const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: w < 600 });
-    const NEXT = w < h && w < 1000 ? '#lsnbtn' : '#coach [data-tnext]';   // phone: the lesson's button is in the top bar
+    const NEXT = '#lsnbtn';   // the lesson's button is in the top bar on every size
     const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(FILE); await p.waitForTimeout(500);
     await p.evaluate(() => { window.AIDELAY = 0; document.getElementById('title').hidden = true; OTUT.start(); });
@@ -20,8 +20,8 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
     const over = (a, c) => a && c && a.l < c.r && a.r > c.l && a.t < c.b && a.b > c.t;
     // panels: the guide must never sit on Rules, Menu or Log, and the close button must take the tap
     await p.evaluate(() => OTUT.next()); await p.waitForTimeout(300);   // lesson 2 (board lesson, guide up)
-    for (const btn of (NEXT === '#lsnbtn' ? ['#menubtn', '#logbtn'] : ['#rulesbtn', '#menubtn', '#logbtn'])) {   // phone lesson: Rules is inside Menu
-      await p.click(btn); await p.waitForTimeout(250);
+    for (const btn of ['#menubtn', '#logbtn', '[data-a="rules"]']) {   // in a lesson Rules is inside Menu
+      if (btn[0] === '[') await p.click('#menubtn'); await p.click(btn); await p.waitForTimeout(250);
       const m = await geo('.modal'), tw = await twin();
       if (!m) { bad(sz + ' ' + btn + ' opened no panel'); continue; }
       if (over(m, tw)) bad(sz + ' guide overlaps panel of ' + btn);

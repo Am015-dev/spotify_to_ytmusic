@@ -37,6 +37,12 @@ function aMs(ms) {
 // now being shown; playFx copies each change over as its step plays, so nothing appears before you are told about it.
 function matSeat() { return UI.show != null && G.pl[UI.show] ? UI.show : UI.view; }
 function matPl(s) { return UI.pre ? Object.assign({}, G.pl[s], { board: UI.pre.board[s] }) : G.pl[s]; }
+// laptop: the whole hand lies on the table under your mat; elsewhere it stays in the panel (same query as head.html "laptop hand")
+function handPlace() {
+  var h = $('#hand'), wide = matchMedia('(min-width:1100px) and (min-height:600px)').matches;
+  if (wide && h.parentNode !== $('#bd')) $('#bd').appendChild(h);
+  else if (!wide && h.parentNode !== $('#dockbody')) $('#dockbody').insertBefore(h, $('#hpg'));
+}
 function drawMat() { var s = matSeat(); renderMat(matPl(s), s); renderSupply(s); document.body.classList.toggle('rivalmat', s !== UI.view); }
 function costHTML(b) { return b.c.map(function (s) { if (s === '*') return foodIcon('any'); var p = s.split('|'); return p.length > 1 ? p.map(function (f) { return foodIcon(f); }).join('<i>/</i>') : foodIcon(s); }).join(b.c.some(function (s) { return s.indexOf('|') >= 0; }) ? '' : '<i>+</i>'); }
 // a bird card: size 'slot' (on the board: picture, points, eggs) | 'tray' (picture + points) | 'hand' / 'big' (the readable card:
@@ -151,7 +157,7 @@ function renderMat(p, vs) {
     for (var c = 0; c < 5; c++) {
       var s = p.board[r][c];
       if (s) h += '<div class="slot">' + cardHTML(s.id, 'slot', s, 'data-a="bird" data-h="' + r + '" data-c="' + c + '" role="button" tabindex="0"') + '</div>';
-      else h += '<div class="slot' + (c === p.board[r].length ? ' next' : '') + '" data-a="slot" data-h="' + r + '" data-c="' + c + '" aria-label="' + esc(slotTip(r, c)) + '">' +   // like a printed mat: the egg cost of the space, and a mark where the row offers a trade; a tap says it in words
+      else h += '<div class="slot' + (c === p.board[r].length ? ' next' + (UI.pend && UI.pend.h === r ? ' pend' : '') : '') + '" data-a="slot" data-h="' + r + '" data-c="' + c + '" aria-label="' + esc(slotTip(r, c)) + '">' +   // like a printed mat: the egg cost of the space, and a mark where the row offers a trade; a tap says it in words
         '<span class="ec">' + (PP.EGGCOST[c] ? '<b>' + PP.EGGCOST[c] + '</b>' + eggIcon() : 'free') + '</span>' +
         (PP.BONUSSP[c] ? '<span class="yl"><i>&#8644;</i></span>' : '') + '</div>';
     }
@@ -192,6 +198,7 @@ function renderDock(p, vs, cur) {
   var hm = mine && !Q && bestOn() && UI.pickBird && UI.sel == null ? hintMove() : null, bp = hm && hm.t === 'play' ? { i: hm.i } : null;   // Best on a hand card only once you chose Play a bird
   var tuckQ = mine && Q && (Q.h === 'pwTuck' || Q.h === 'bonus');
   var order = p.hand.map(function (id, i) { return i; }).sort(function (x, y) { return (ok[y] ? 1 : 0) - (ok[x] ? 1 : 0) || (ok[x] ? B[p.hand[y]].p - B[p.hand[x]].p : 0) || x - y; });   // birds you can play first, best first
+  handPlace();
   setH($('#hand'), p.hand.length ? order.map(function (i) {
     var id = p.hand[i], b = B[id], st;
     if (tuckQ) st = '<div class="bk-st go">Tap to use this card</div>';
@@ -326,7 +333,7 @@ function fitDock() {   // phones: the panel gets only the height the board leave
   var H = window.innerHeight, guided = UI.mode === 'tutfree' || UI.mode === 'tutorial', def = guided ? (H > 700 ? .57 * H - 144 : H > 600 ? .45 * H : 200) : H > 600 ? Math.max(202, .28 * H) : 190;   // one height for the whole game: the board never jumps between steps
   de.style.setProperty('--gx-sheet-h', Math.floor(Math.max(144, Math.min(room, def))) + 'px');
 }
-window.addEventListener('resize', function () { try { fitMat(); } catch (e) { } });
+window.addEventListener('resize', function () { try { handPlace(); fitMat(); } catch (e) { } });
 function fitMat() {   // slots keep a card-like shape: width from the row height, never wider than the screen allows
   var m = $('#mat'); if (!m) return;
   var fr = $('#foodrow'), land = window.innerWidth < 1000 && window.innerWidth > window.innerHeight, hostF = land ? $('#dockbody') : $('#bd'); if (fr && fr.parentNode !== hostF) hostF.insertBefore(fr, land ? $('#rate') : m);   // landscape phones have no height for the strip above the mat

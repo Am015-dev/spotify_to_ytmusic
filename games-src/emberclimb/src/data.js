@@ -213,10 +213,10 @@ var EC = (typeof EC !== 'undefined') ? EC : {};
   var POTIONS = {
     'fire-flask': { name: 'Fire Flask', t: 'Deal 32 to an enemy.', tgt: 1, art: 'round flask of bright orange fire' },
     'block-brew': { name: 'Block Brew', t: 'Gain 16 Block.', art: 'grey potion bottle with metal flecks' },
-    'strength-tonic': { name: 'Strength Tonic', t: 'Gain 1 Strength.', art: 'thick red tonic in a tall bottle' },
+    'strength-tonic': { name: 'Strength Tonic', t: 'Gain 8 Strength.', art: 'thick red tonic in a tall bottle' },
     'swift-draught': { name: 'Swift Draught', t: 'Draw 3 cards.', art: 'silver-blue swirling potion with wings' },
     'energy-vial': { name: 'Energy Vial', t: 'Gain 2 energy.', art: 'yellow glowing vial with lightning shape' },
-    'venom-vial': { name: 'Venom Vial', t: 'Poison an enemy 2.', tgt: 1, art: 'skull-stoppered green vial' },
+    'venom-vial': { name: 'Venom Vial', t: 'Poison an enemy 16.', tgt: 1, art: 'skull-stoppered green vial' },
     'frost-gas': { name: 'Frost Gas', t: 'All enemies Weak 3.', art: 'pale blue misty bottle' },
     'healing-draught': { name: 'Healing Draught', t: 'Heal 24.', art: 'rosy pink potion in a heart-shaped flask' },
     'fortune-die': { name: 'Fortune Die', t: 'Next 2 dice rolls show 6.', art: 'golden die floating inside a glass bottle' }
@@ -274,6 +274,6 @@ var EC = (typeof EC !== 'undefined') ? EC : {};
   }); });
   EC.D = { GOLD: GOLD, SCALE: SCALE, CAPS: CAPS, EHP: EHP, CARDS: CARDS, ORDER: ORDER, H: H, ENEMIES: ENEMIES, ENC: ENC, ENCA: ENCA, ACTBOSS: ACTBOSS, RELICS: RELICS, POTIONS: POTIONS, EVENTS: EVENTS, NODES: NODES, needsTarget: needsTarget,
     // Gentle (first climb) player-side numbers: max HP x hp, start with `pots` x `pot`, Rest heals `rest` (tabletop 3) x SCALE. Env GENTLE='{...}' overrides in the bench.
-    GENTLE: (typeof process !== 'undefined' && process.env && process.env.GENTLE_CFG) ? JSON.parse(process.env.GENTLE_CFG) : { hp: 3, pots: 3, pot: 'healing-draught', rest: 12 } };
+    GENTLE: (typeof process !== 'undefined' && process.env && process.env.GENTLE_CFG) ? JSON.parse(process.env.GENTLE_CFG) : { hp: 2, pots: 3, pot: 'healing-draught', rest: 12 } };
   if (typeof module !== 'undefined') module.exports = EC;
 })();

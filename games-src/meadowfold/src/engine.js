@@ -25,7 +25,7 @@ var E = (function () {
   function bagCount() { var t = 0; MF.COLS.forEach(function (x) { t += G.bag[x]; }); return t; }
   function log(s) { G.log.push(s); if (G.log.length > 60) G.log.shift(); }
 
-  // o = {np, humans|seats:[{name, ai, style, skill, aim}], side:'A'|'B', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
+  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], side:'A'|'B', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
   function newGame(o) {
     o = o || {};
     var np = o.np || 2, seats = [];
@@ -33,7 +33,7 @@ var E = (function () {
       var s = (o.seats && o.seats[i]) || {};
       seats.push({ name: s.name || (i === 0 ? 'You' : (np === 2 && !(o.humans > 1) ? 'Rival' : 'Player ' + (i + 1))), ai: s.ai !== undefined ? s.ai : (i < (o.humans == null ? 1 : o.humans) ? null : (o.ai || 'normal')),
         board: {}, cubes: {}, cards: [], done: [], spirit: null, offer: null, turns: 0 });
-      ['style', 'skill', 'aim'].forEach(function (q) { if (s[q] !== undefined) seats[i][q] = s[q]; });   // journey rivals and goals only
+      ['style', 'skill', 'look', 'aim'].forEach(function (q) { if (s[q] !== undefined) seats[i][q] = s[q]; });   // journey rivals and goals only
     }
     G = { v: 1, np: np, solo: np === 1, side: o.side || 'A', spirits: !!o.spirits, bag: Object.assign({}, MF.BAG), central: [], deck: [], row: [], box: 0,
       seats: seats, cur: 0, first: 0, turn: null, last: false, over: false, log: [], round: 1, result: null };
