@@ -481,7 +481,7 @@ function renderTop() {
   $('#cards').innerHTML = h;
   $('#terr').innerHTML = WM.TER.map(function (t) { return '<span class="tc"><span class="tn"><i class="ti" style="background:' + terCol(t) + '"></i>' + WM.TER_NAME[t] + '</span><b>' + fin[me].hab[t] + '</b>' + (rv ? '<i class="rv">' + rv.hab[t] + '</i>' : '') + '</span>'; }).join('');
   $('#terr').setAttribute('aria-label', 'Biggest area of each land' + (rv ? ', your valley then ' + valleyName(ri) : '') + ': open the score sheet');
-  $('#seats').innerHTML = G.seats.map(function (s, i) { return '<button type="button" class="seat s' + i + (i === UI.view ? ' on' : '') + (i === G.cur ? ' cur' : '') + '" data-seat="' + i + '"><i class="dot" aria-hidden="true"></i><span>' + esc(s.name) + '</span> <b>' + fin[i].total + '</b></button>'; }).join('');
+  $('#seats').innerHTML = G.seats.map(function (s, i) { return '<button type="button" class="seat s' + i + (i === UI.view ? ' on' : '') + (i === G.cur ? ' cur' : '') + '" data-seat="' + i + '" aria-label="' + esc(s.name) + ', ' + fin[i].total + ' points"><i class="dot" aria-hidden="true"></i><span>' + esc(s.name.replace(/^((The|Ward|Elder) )+/, '').split(' ')[0]) + '</span> <b>' + fin[i].total + '</b></button>'; }).join('');
   $('#barstat').innerHTML = '<i>Turn</i> <b>' + Math.min(G.turns, G.seats[G.cur].done + 1) + '/' + G.turns + '</b>';
   de.classList.toggle('wm-rivmat', !!UI.aiRun || away);
   $('#vsign').hidden = !away; $('#vsign').textContent = away ? valleyName(UI.view) : '';
