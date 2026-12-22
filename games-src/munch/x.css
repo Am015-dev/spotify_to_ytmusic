@@ -50,3 +50,14 @@ html.rd:not(.ph) .mine .top .stp{margin:0 4px 0 0}
 /* phone with a dungeon: six worn things fit one row, so the table keeps its height */
 html.rd.ph .tbl.hasdun .mine .gear{gap:3px!important;row-gap:4px!important}
 html.rd.ph .tbl.hasdun .mine .gear :is(.gchip,.stp:not(.empty)){width:44px!important;height:46px!important;min-height:46px!important}
+html:not(.ph) #dkDun{bottom:auto!important;height:auto!important;max-height:calc(100dvh - var(--gx-bar-h,56px) - 24px)}
+html.ph-p #dkDun{top:auto;left:0;right:0;bottom:0;width:auto;height:auto;max-height:calc(100dvh - var(--ph-tb))}
+/* laptop: the status line never breaks into a column; the dungeon card stays clear of the hero and the score */
+html.rd:not(.ph) .mine .top .str{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+html.rd:not(.ph) .mine .top .who{white-space:nowrap}
+@media (max-width:1499px){html.rd:not(.ph) .dung{--dl:170px;--dt:62px;width:152px;grid-template-rows:78px auto}html.rd:not(.ph) .dung .dtx{padding:5px 8px 7px}
+  html.rd:not(.ph) .stp i{max-width:96px;font-size:15px}html.rd:not(.ph) .stp{padding-right:8px}}
+@media (max-width:390px){html.rd.ph .tbl.hasdun .mine .gear :is(.gchip,.stp:not(.empty)){width:39px!important}}
+html.rd:not(.ph) .stp i{white-space:normal}
+html.rd:not(.ph) .arena:has(>.vs)>.fbtns:has(.tameb){display:grid!important;grid-template-columns:1fr 1fr;width:auto!important}
+@media (max-width:1499px){html.rd:not(.ph) .arena .sline .dhere{position:absolute;left:100%;top:50%;translate:0 -50%;white-space:nowrap;font-size:15px}}
