@@ -15,13 +15,13 @@ const B = '#tv .acts .btn:not(.alt)', MK = { tab: 'market' }, ES = { tab: 'estat
 const SOLVE = {
   take: { wrong: [MK, '#mt-2-0', B], right: [MK, '#mt-4-0', B] },
   build: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-11'] },
-  region: { wrong: ['#st-1', '#ec-11'], right: ['#st-0', '#ec-12'] },
-  pasture: { wrong: ['#st-0', '#ec-7'], right: ['#st-1', '#ec-7'] },
+  region: { wrong: ['#st-1', '#ec-25'], right: ['#st-0', '#ec-33'] },
+  pasture: { wrong: ['#st-0', '#ec-5'], right: ['#st-1', '#ec-5'] },
   sell: { wrong: ['#gd-1', B], right: ['#gd-3', B] },
   bend: { wrong: [MK, '#mt-3-0', B], right: [MK, '#mt-1-0', B] },
   lane: { wrong: ['#die-0', '#wk0'], right: [MK, '#bl-0', B] },
-  hall: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-11', '#st-0', '#ec-12'] },
-  barge: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-4', MK, '#gs-3'] },
+  hall: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-11', '#st-0', '#ec-24'] },
+  barge: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-17', MK, '#gs-3'] },
   game: { wrong: ['game:dumb'], right: ['game:ai'] }
 };
 async function run(b, W, H) {
