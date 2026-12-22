@@ -32,3 +32,7 @@ Hold-outs and cage races (5, 7, 28, 32) last only 5 to 6 rounds; doors still use
 - The scenario level was shifted by tune.js in 14 adventures. That is against the published rule (half the average level, rounded up), so it is gone; tune.js holds only foe HP (h, hd = Harder) and extra foes (x, from the
   sixth on elites). truth-test.js checks the level of every adventure, party size and difficulty.
 - Title picture: slots `bg-title`, `bg-title-phone` tried with a test picture at both sizes, they work; the owner's borrowed picture stays until his own comes (prompts in ASSET-SLOTS.md).
+- Measured (40 games per value, computer heroes): Easier 84, Normal 66, Harder 43 %. 22 of 102 Normal values lie outside 50 to 80 %. Too easy whatever foes come: 5 with 3 and 4 heroes, 20 with 2 (short hold-outs:
+  foe HP does not matter there, a longer hold would). Too hard on Harder: 34 with 2 (15 %).
+- The gate's robot cannot choose heroes (it presses Play / Next only), so src/dev.js offers the hero choice and the packing as legal moves; they press the real buttons.
+- Taller buttons, sheets and standees for 1366x768 are in table.css under max-height 880.
