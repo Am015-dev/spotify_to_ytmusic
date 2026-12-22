@@ -70,7 +70,7 @@ function cardHTML(id, size, st, attrs) {
   var h = '<div class="bc ' + (size === 'slot' ? 'on-board' : 'mini') + '" ' + (attrs || '') + ' aria-label="' + esc(b.n + ', ' + b.p + ' points') + '">';
   h += '<div class="pic">' + artHTML('bird-' + id) + '<span class="hband">' + b.h.split('').map(function (x) { return '<i class="h' + x + '"></i>'; }).join('') + '</span><span class="vp">' + b.p + '</span></div>';
   if (size === 'tray') h += '<div class="nm">' + esc(b.n) + '</div>';
-  if (size === 'slot') h += '<div class="bnm' + (st && (st.cache || st.tuck) ? ' one' : '') + '">' + esc(b.n.split(' ').pop()).replace(/(wood|tree|meadow|king|nut|sand|moon|black|hum)(?=[a-z]{3,})/gi, '$1&shy;') + '</div>';   // R5: a played bird says its name on the board   // R19: a tray bird shows its name before you take it
+  if (size === 'slot') h += '<div class="bnm' + (st && (st.cache || st.tuck) ? ' one' : '') + '">' + esc(b.n.split(' ').pop()).replace(/(wood|tree|meadow|king|nut|sand|moon|black|humming|spoon|road|chicka|turn|fly|night|cormo|mergan|partr|bobo|gros|tit|pheas)(?=[a-z]{3,})/gi, '$1&shy;') + '</div>';   // R5: a played bird says its name on the board   // R19: a tray bird shows its name before you take it
   if (size === 'slot' && st && (st.eggs || st.cache || st.tuck)) {
     h += '<div class="meta">';
     if (st.eggs) h += '<span class="mt e" title="' + st.eggs + (st.eggs === 1 ? ' egg' : ' eggs') + '">' + eggIcon() + '<b>' + st.eggs + '</b></span>';   // a stack is one token with its number on it
@@ -95,6 +95,7 @@ function render() {
   // F2: the 250 ms tap guard starts when a question (or a chosen bird) appears, changes or ends; the plain start of your turn is not guarded (its banner is the buffer)
   try { var qk = qKey(); if (qk !== UI.qk) { var was = UI.qk && UI.qk.split('|')[2] !== '-', now = !!(G.q || UI.sel != null || UI.pend || UI.gsDie != null); UI.qk = qk; if (was || now) UI.qT = Date.now(); } } catch (e) { }
   document.body.classList.toggle('p2', G.pl.length <= 2 && UI.mode !== 'tutfree');
+  document.body.classList.toggle('q-many', !!(G.q && /^pw(Gain|Give|Pick|Copy)$/.test(G.q.h) && myTurn()));   // many answers: they get their own full line
   document.body.classList.toggle('q-egg', !!(G.q && G.q.h === 'egg' && myTurn()));
 }
 // live chapter goal: always visible during a story chapter, with the count and a tick once met
@@ -196,7 +197,7 @@ function renderDock(p, vs, cur) {
   setH($('#acts'), mine ? (idle ? act4HTML() : actsHTML()) : Q && UI.busy && UI.show == null && cur === UI.view && isHuman(cur) ? actsHTML() : UI.show != null && UI.mode !== 'tutfree' ? '<button type="button" class="btn" data-a="skiprv">Skip to my turn</button>' : '');
   var ok = {}; if (mine && (!Q || Q.h === 'play2')) PP.playable(G, vs, Q && Q.h === 'play2' ? Q.d.hab : null).forEach(function (x) { ok[x.i] = 1; });
   var hm = mine && !Q && bestOn() && UI.pickBird && UI.sel == null ? hintMove() : null, bp = hm && hm.t === 'play' ? { i: hm.i } : null;   // Best on a hand card only once you chose Play a bird
-  var tuckQ = mine && Q && (Q.h === 'pwTuck' || Q.h === 'bonus');
+  var tuckQ = mine && Q && (Q.h === 'pwTuck' || Q.h === 'bonus' || Q.h === 'toss');
   var order = p.hand.map(function (id, i) { return i; }).sort(function (x, y) { return (ok[y] ? 1 : 0) - (ok[x] ? 1 : 0) || (ok[x] ? B[p.hand[y]].p - B[p.hand[x]].p : 0) || x - y; });   // birds you can play first, best first
   handPlace();
   setH($('#hand'), p.hand.length ? order.map(function (i) {
@@ -239,15 +240,22 @@ function promptText(mine) {
   if (UI.pend) return 'Tap Play to place ' + B[G.pl[UI.view].hand[UI.pend.i]].n + '.';
   if (UI.gsDie != null) return 'Grub or seed?';
   if (!Q) return UI.sel != null ? 'Tap the marked space on your board.' : UI.pickBird ? 'Pick a bird below.' : 'Your turn: choose one action.';
-  var n = Q.d && Q.d.n;
+  var n = Q.d && Q.d.n, bn = Q.d && B[Q.d.id] ? B[Q.d.id].n + ': ' : '', pk = bn && PP.power(Q.d.as || Q.d.id);
   switch (Q.h) {
-    case 'die': return 'Tap a food die in the feeder to take it (' + n + ' left).';
-    case 'egg': return 'Tap a bird to lay an egg (' + n + ' left).';
+    case 'die': return Q.d.src === 'share' ? 'Everyone takes 1 die: tap yours.' : 'Tap a food die in the feeder to take it (' + n + ' left).';
+    case 'egg': return Q.d.nest ? bn + 'lay 1 egg on a ' + Q.d.nest + ' nest.' : 'Tap a bird to lay an egg (' + n + ' left).';
     case 'draw': return 'Tap a bird in the tray, or the deck, to take a card (' + n + ' left).';
     case 'bonus': return Q.d.kind === 'card' ? 'Trade: tap a hand card to discard it for 1 more food.' : Q.d.kind === 'food' ? 'Trade: pay 1 food for 1 more egg?' : 'Trade: tap a bird with an egg to pay it for 1 more card.';
     case 'pwTuck': return B[G.pl[UI.view].board[Q.d.h][Q.d.c].id].n + ': tuck a card?';
-    case 'pwTrade': return B[G.pl[UI.view].board[Q.d.h][Q.d.c].id].n + ': spend an egg?';
-    case 'pwMay': return B[G.pl[UI.view].board[Q.d.h][Q.d.c].id].n + ': use it? Everyone gets one too.';
+    case 'pwTrade': return B[G.pl[UI.view].board[Q.d.h][Q.d.c].id].n + (Q.d.k === 'eggFood' ? ': pay an egg for ' + Q.d.n + ' food?' : ': spend an egg?');
+    case 'pwMay': return bn + (Q.d.k === 'payTuck' ? 'pay 1 ' + pk.x[0] + ' to tuck 2 cards?' : Q.d.k === 'fewest' ? 'use it? A rival has the fewest birds there too.' : Q.d.k === 'layAll' ? 'use it? Everyone lays 1 egg, you lay 2.' : Q.d.k === 'fan' ? 'use it? Everyone picks a card, you get 2.' : 'use it? Everyone gets one too.');
+    case 'pwGive': return bn + 'swap which food?';
+    case 'pwGain': return bn + 'take which food?' + (n > 1 ? ' (' + n + ' left)' : '');
+    case 'pwStart': return bn + 'who takes a die first?';
+    case 'pwPick': return bn + 'keep one card.';
+    case 'pwMove': return bn + 'move to another habitat?';
+    case 'pwCopy': return bn + 'use which power?';
+    case 'toss': return 'Tap a hand card to discard it.';
     case 'play2': return 'Play a second bird in your ' + HABN[Q.d.hab] + '?';
     case 'bonusPick': return 'Keep one bonus card.';
   }
@@ -255,6 +263,7 @@ function promptText(mine) {
 }
 function alwaysBtn(k) { return UI.mode === 'tutorial' || UI.mode === 'tutfree' ? '' : '<button type="button" class="btn alw" data-a="always" data-k="' + k + '">Always skip this kind</button>'; }
 function mvBtn(m, label, cls) { return '<button type="button" class="btn ' + (cls || '') + '" data-a="mv" data-m="' + esc(JSON.stringify(m)) + '">' + label + '</button>'; }
+function birdPick(m, id, more) { return '<button type="button" class="bonc" data-a="mv" data-m="' + esc(JSON.stringify(m)) + '"><b>' + esc(B[id].n) + '</b>' + (more ? more + '<br>' : '') + esc(cap1(shortPower(id).txt)) + '</button>'; }
 function actsHTML() {
   var Q = G.q, p = G.pl[UI.view];
   if (UI.pend) {
@@ -272,6 +281,12 @@ function actsHTML() {
     case 'pwMay': return mvBtn({ t: 'use' }, 'Use it', 'pri') + mvBtn({ t: 'skip' }, 'Skip');
     case 'pwTuck': case 'pwTrade': return mvBtn({ t: 'skip' }, 'Skip') + alwaysBtn(Q.h);
     case 'play2': return mvBtn({ t: 'skip' }, 'Skip');
+    case 'pwGive': return PP.FOODS.filter(function (f) { return p.food[f]; }).map(function (f) { return mvBtn({ t: 'give', f: f }, 'Give ' + foodIcon(f) + f); }).join('') + mvBtn({ t: 'skip' }, 'Skip');
+    case 'pwGain': return Q.d.opts.map(function (f) { return mvBtn({ t: 'gain', f: f }, foodIcon(f) + cap1(f)); }).join('');
+    case 'pwStart': return PP.validMoves(G, UI.view).filter(function (m) { return m.t === 'start'; }).map(function (m) { return mvBtn(m, m.s === UI.view ? 'Me first' : esc(G.pl[m.s].name) + ' first'); }).join('') + mvBtn({ t: 'skip' }, 'Skip');
+    case 'pwMove': return Q.d.opts.map(function (h) { return mvBtn({ t: 'move', h: h }, 'Move to ' + HABN[h]); }).join('') + mvBtn({ t: 'skip' }, 'Stay');
+    case 'pwPick': return Q.d.opts.map(function (id, i) { return birdPick({ t: 'pick', i: i }, id, B[id].p + (B[id].p === 1 ? ' point' : ' points') + ' \u00b7 ' + B[id].h.split('').map(function (x) { return HABW[x]; }).join(', ') + '<br>' + (B[id].c.length ? costItems(B[id]) : 'Free')); }).join('');
+    case 'pwCopy': return Q.d.opts.map(function (o, i) { return birdPick({ t: 'copy', i: i }, o.id, ''); }).join('') + mvBtn({ t: 'skip' }, 'Skip');
     case 'bonusPick': return Q.d.opts.map(function (id, i) { var bc = PP.BON[id]; return '<button type="button" class="bonc" data-a="mv" data-m="' + esc(JSON.stringify({ t: 'pickb', i: i })) + '"><b>' + esc(bc.n) + '</b>' + esc(bc.txt) + '<br>' + bonusTiers(bc) + '</button>'; }).join('');
   }
   return '';
@@ -307,7 +322,7 @@ function glow() {
     if (m.t === 'egg' || m.t === 'trade' || (m.t === 'bonus' && m.h != null)) add('.bc[data-a="bird"][data-h="' + m.h + '"][data-c="' + m.c + '"]');
     if (m.t === 'tray') add('.bc[data-a="tray"][data-i="' + m.i + '"]');
     if (m.t === 'deck') add('#deckb');
-    if (m.t === 'tuck' || (m.t === 'bonus' && m.i != null)) add('#hand .bc[data-i="' + m.i + '"]');
+    if (m.t === 'tuck' || m.t === 'toss' || (m.t === 'bonus' && m.i != null)) add('#hand .bc[data-i="' + m.i + '"]');
     if (m.t === 'play') { if (UI.sel === m.i) add('.row[data-h="' + m.h + '"] .slot.next'); else if (UI.sel == null) add('#hand .bc[data-i="' + m.i + '"]'); }
   });
 }

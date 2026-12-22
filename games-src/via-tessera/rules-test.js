@@ -5,7 +5,7 @@ const VT = require('./src/engine.js'), VAI = require('./src/ai.js'), D = VT.D;
 let pass = 0, fail = 0;
 const ok = (c, name) => { if (c) pass++; else { fail++; console.log('FAIL ' + name); } };
 const count = (arr, f) => arr.filter(f).length;
-const fresh = (o) => VT.newGame(Object.assign({ seed: 11, first: 0 }, o || {}));
+const fresh = (o) => { const G = VT.newGame(Object.assign({ seed: 11, first: 0 }, o || {})); if (!o || !o.np) { G.map = 'large'; VT.useMap('large'); const T = VT.newGame({ seed: 11, first: 0, np: 3 }); G.city = T.city; G.prov = T.prov; } return G; };   // the rule checks below name places on the large map
 
 // ---------- components ----------
 ok(D.START_HAND.length === 7, '7 starting cards (published setup: 7 per player)');
@@ -23,6 +23,14 @@ ok(count(mk, c => c.act === 'merc' && c.cost.wine === 1 && c.coins === 5 && c.go
 ok(count(mk, c => c.act === 'colo' && c.cost.food === 1 && c.god === 'shield') === 2, '2 Settlers, cost 1 grain');
 ok(count(mk, c => c.act === 'dipl' && c.cost.tool === 1 && c.god === 'sickle') === 1, '1 market Envoy (deck I), cost 1 tool');
 ok(count(mk, c => c.act === 'cons' && c.cost.cloth === 1 && c.god === 'eagle') === 1, '1 Censor (deck II), cost 1 cloth');
+// decks III to V: the published overview sheet, card by card
+const deck = n => D.DECK_STACKS(5)[n - 1].map(i => { const c = D.CARDS[i]; return c.act + ':' + c.god + ':' + Object.keys(c.cost).join('+') + (c.coins ? ':' + c.coins : ''); }).sort().join(' ');
+ok([2, 3, 4, 5].map(n => D.DECK_STACKS(n).reduce((a, d) => a + d.length, 0)).join() === '15,21,26,30', 'market: 15 / 21 / 26 / 30 cards for 2 / 3 / 4 / 5 players');
+ok(deck(3) === 'arch:eagle:tool colo:shield:food cons:eagle:cloth dipl:sickle:food merc:wing:wine:5 pref:sickle:wine', 'deck III, 6 cards');
+ok(deck(4) === 'arch:eagle:tool colo:shield:food cons:eagle:cloth dipl:wing:tool pref:sickle:wine', 'deck IV, 5 cards (Envoy: Wing, 1 tool)');
+ok(deck(5) === 'cons:eagle:cloth dipl:shield:food merc:wing:wine:5 pref:sickle:wine', 'deck V, 4 cards (Envoy: Shield, 1 grain)');
+const gods = n => ['eagle', 'sickle', 'wing', 'shield'].map(g => count([].concat(...D.DECK_STACKS(n)), i => D.CARDS[i].god === g)).join();
+ok(gods(3) === '5,5,3,3' && gods(4) === '7,6,4,4' && gods(5) === '8,7,5,5', 'patron counts match the table printed on the board');
 const spec = g => mk.filter(c => c.act === 'spec' && c.spec === g)[0];
 ok(spec('brick') && spec('brick').cost.food === 1 && Object.keys(spec('brick').cost).length === 1, 'Potter costs 1 grain');
 ok(spec('food').cost.food === 1 && spec('food').cost.brick === 1, 'Reaper costs grain + brick');
@@ -31,6 +39,7 @@ ok(spec('wine').cost.wine === 1 && spec('wine').cost.brick === 1 && spec('wine')
 ok(spec('cloth').cost.cloth === 1 && spec('cloth').cost.brick === 1 && spec('cloth').deck === 2, 'Dyer costs cloth + brick (deck II)');
 ok(mk.every(c => c.act !== 'spec' || c.god === 'owl'), 'makers carry the Owl');
 ok(D.OWL.brick === 3 && D.OWL.food === 3 && D.OWL.tool === 3 && D.OWL.wine === 4 && D.OWL.cloth === 5, 'Owl values 3/3/3/4/5');
+VT.useMap('large');
 ok(D.CITIES.length === 31 && count(D.CITIES, c => c.L) === 30, '30 cities + capital');
 ok(count(D.CITIES, c => c.L === 'A') === 7 && count(D.CITIES, c => c.L === 'B') === 8 && count(D.CITIES, c => c.L === 'C') === 10 && count(D.CITIES, c => c.L === 'D') === 5, 'letters A7 B8 C10 D5');
 ok(Object.keys(D.TOKENS).every(L => D.TOKENS[L].length === count(D.CITIES, c => c.L === L)), 'one token per lettered city (30)');
@@ -41,6 +50,27 @@ ok(D.SLOTS === 12 && D.HOUSES === 15 && D.DISPLAY === 7, '12 storehouse spaces, 
 ok(JSON.stringify(D.PRICE) === JSON.stringify({ brick: 3, food: 4, tool: 5, wine: 6, cloth: 7 }), 'roof prices 3/4/5/6/7');
 
 ok(JSON.stringify(D.BONUS_COIN) === JSON.stringify({ brick: 2, food: 2, tool: 2, wine: 1, cloth: 1 }), 'tax coins: 2 / 2 / 2 / 1 / 1');
+
+// ---------- the small map, seats and turn order ----------
+{ VT.useMap('small');
+  ok(D.CITIES.length === 26 && ['A', 'B', 'C', 'D'].map(L => count(D.CITIES, c => c.L === L)).join() === '7,8,10,0', 'small map: 25 cities, A7 B8 C10, no D');
+  ok(D.PROVS.length === 11 && D.PROVS.every(p => { const n = count(D.CITIES, c => c.p === p.id); return n === 2 || n === 3; }), 'small map: 11 regions of 2-3 cities');
+  ok(count(D.ROUTES, r => r.t === 'land') === 40 && count(D.ROUTES, r => r.t === 'sea') === 22 && new Set(D.ROUTES.map(r => r.t + [r.a, r.b].sort())).size === 62, 'small map: 40 roads, 22 sea lanes, no line twice');
+  for (const m of ['small', 'large']) { VT.useMap(m); const s = new Set(['caput']); for (let k = 0; k < 40; k++) D.ROUTES.forEach(r => { if (s.has(r.a) || s.has(r.b)) { s.add(r.a); s.add(r.b); } }); ok(s.size === D.CITIES.length, m + ' map: every city can be reached'); }
+  ok(VT.newGame({ seed: 1 }).map === 'small' && VT.newGame({ seed: 1, np: 2, map: 'large' }).map === 'small', '2 players use the small map');
+  ok([3, 4, 5].every(n => VT.newGame({ seed: 1, np: n }).map === 'large') && VT.newGame({ seed: 1, np: 4, map: 'small' }).map === 'small' && VT.newGame({ seed: 1, np: 5, map: 'small' }).map === 'large', '3 to 5 use the large map; 3 and 4 may choose the small one');
+  const Q = VT.newGame({ seed: 2, np: 5, first: 2 });
+  ok(Q.pl.map(p => p.coins).join() === '8,9,5,6,7' && Q.pm === 1, 'coins 5 to 9 in turn order; the Grand Governor starts with the last player');
+  ok(Q.disp.length === 7 && Q.deck.length === 23, '5 players: 7 cards on display, 23 in the deck');
+  const act = (H, a) => VT.performMove(H, { t: 'play', i: H.pl[H.cur].hand.findIndex(id => D.CARDS[id].act === a) });
+  act(Q, 'merc'); VT.performMove(Q, { t: 'trade', ops: [] }); act(Q, 'dipl'); VT.performMove(Q, { t: 'done' }); act(Q, 'arch'); VT.performMove(Q, { t: 'mdone' }); VT.performMove(Q, { t: 'done' }); act(Q, 'dipl');
+  ok(VT.validMoves(Q).filter(m => m.t === 'copy').map(m => m.o).join() === '2,4', 'Envoy: any other player\'s top card, never an Envoy or an empty pile');
+  VT.performMove(Q, { t: 'copy', o: 2 }); ok(Q.pend.h === 'merc', 'Envoy acts as the chosen card');
+  Q.pend = null; Q.cur = 1; Q.pm = 1; act(Q, 'pref'); VT.performMove(Q, { t: 'prov', p: D.PROVS[0].id }); ok(Q.pm === 0, 'the Grand Governor goes to the player on the right');
+  const E = VT.newGame({ seed: 3, np: 4, first: 0 }); E.deck = []; E.disp = [E.disp[0]]; E.cur = 1; E.pl[1].goods = { brick: 2, food: 2, tool: 2, wine: 2, cloth: 2 }; act(E, 'sen'); VT.performMove(E, { t: 'buy', s: 0 });
+  let t = 0; while (E.phase === 'play' && t < 9) { t++; act(E, 'merc'); VT.performMove(E, { t: 'trade', ops: [] }); } ok(t === 3 && E.pl[1].laurel, 'after the end is called each of the other 3 players has exactly one turn');
+  E.pl.forEach(p => { p.laurel = false; p.coins = 0; p.hand = D.START_HAND.slice(); p.disc = []; p.goods = { brick: 0, food: 0, tool: 0, wine: 0, cloth: 0 }; }); E.pm = 2; ok(VT.winner(E) === 2, 'tie: the Grand Governor holder'); E.pl[2].coins = 0; E.pl[2].hand = []; ok(VT.winner(E) === 1, 'tie without the holder: the next to the right');
+}
 
 // ---------- setup ----------
 let G = fresh();
@@ -153,15 +183,15 @@ playAct(G, 'arch'); VT.performMove(G, { t: 'mdone' }); if (VT.canBuild(G, 0, tgt
 ok(G.pl[0].houses.length === 15 && G.ender === 0, 'the 15th house ends the game');
 
 // ---------- gauntlet ----------
-const N = process.env.QUICK ? 6 : 40; let wins = [0, 0], turns = 0, bad = 0;
+const N = process.env.QUICK ? 6 : 40; let wins = [0, 0, 0, 0, 0], turns = 0, bad = 0;
 for (let g = 0; g < N; g++) {
-  const L = g % 4 === 3 ? ['easy', 'normal'] : ['normal', 'normal'];
-  const H = VT.newGame({ seed: 100 + g, ai: L, first: g % 2 }); let n = 0;
-  while (H.phase === 'play' && n++ < 4000) { VT.performMove(H, VAI.choose(H, L[VT.sideToAct(H)])); const e = VT.checkInvariants(H); if (e.length) { bad++; console.log('INVARIANT', e); break; } }
+  const np = [2, 2, 3, 2, 4, 5][g % 6], L = Array(np).fill('normal'); if (g % 4 === 3) L[0] = 'easy';
+  const H = VT.newGame({ seed: 100 + g, np, map: g % 12 > 5 ? 'small' : 'large', ai: L, first: g % np }); let n = 0;
+  while (H.phase === 'play' && n++ < 9000) { VT.performMove(H, VAI.choose(H, L[VT.sideToAct(H)])); const e = VT.checkInvariants(H); if (e.length) { bad++; console.log('INVARIANT', e); break; } }
   if (H.phase !== 'end') { bad++; console.log('game did not end', g); }
-  wins[VT.winner(H)]++; turns += H.turn;
+  wins[VT.winner(H)]++; turns += H.turn / np;
 }
 ok(bad === 0, 'gauntlet: ' + N + ' games end with no broken invariant');
-console.log(`gauntlet ${N} games: wins ${wins}, avg turns ${(turns / N).toFixed(1)}`);
+console.log(`gauntlet ${N} games: wins ${wins}, average rounds ${(turns / N).toFixed(1)}`);
 console.log((fail ? 'FAIL' : 'PASS') + ` rules-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

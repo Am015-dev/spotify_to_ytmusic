@@ -41,7 +41,7 @@ function placeHTML(s,big,K){const P=UI.V.pl[s],me=s===vs(),L=P.ks.filter(Boolean
   return L.length?L.map(t).join(''):'<span class="mk0">'+(me?'Road cards you take lie here and work for you':'No road card yet')+'</span>'}
 // phone: my place lies between the board and my hand; while the road lies there (bids) my cards show as small pictures on my plate
 const roadTime=()=>!!(G&&(G.q&&(G.q.kind==='bid'||G.q.kind==='bidRes')&&viewSeatForQ()!=null&&!UI.card||bidRoadHTML()));
-function renderMine(){const el=$('#mine');if(!el)return;const on=!!(G&&UI.V&&!UI.desk&&!UI.land&&vs()>=0&&!isPassing()&&!G.over),rt=on&&roadTime();document.documentElement.classList.toggle('tb-road',rt);el.hidden=!on||rt;
+function renderMine(){const el=$('#mine');if(!el)return;const on=!!(G&&UI.V&&!UI.desk&&!UI.land&&vs()>=0&&!isPassing()&&!G.over),rt=on&&(roadTime()||innerHeight<620);document.documentElement.classList.toggle('tb-road',rt);el.hidden=!on||rt;
   const h=el.hidden?'':placeHTML(vs());if(el._h!==h){el._h=h;el.innerHTML=h}}
 // phone: the four cards everyone bids for lie on the table while you bid
 function bidRoadHTML(){if(!(G&&UI.V&&!UI.land&&!UI.desk&&((G.q&&G.q.kind==='bid')||(UI.card&&UI.card.kind==='event'&&UI.card.ev.t==='bids'))))return '';
@@ -84,7 +84,7 @@ function renderRivals(){const el=$('#rivals');if(!el)return;if(!G||!UI.V)return;
       else bc='<span class="bidc back'+(isNew?' new':'')+'" data-b="'+FK[P.fac]+'" aria-label="Face-down bid"></span>'}
     const sb=P.supp&&P.supp.b?'<span class="rv-s" title="Supporters at home" aria-label="'+P.supp.b+' Supporters at home">'+pawnSVG(fcol(s),P.supp.b,34)+'</span>':'';
     return '<button class="rv'+(s===me?' me':'')+(turn?' turn':'')+'" data-a="rival" data-s="'+s+'" style="--fc:'+kfac.main+'" aria-label="'+esc(P.name)+': '+P.inf+' influence, '+P.hand.length+' cards in hand. Tap for details">'+
-      '<span class="rv-e">'+TBKit.tokenSVG('influence',{faction:fk(s)},34)+'</span><span class="rv-t"><b>'+(s===me&&(NET.on||humans().length===1)?'You':esc(shortName(s).replace(' (you)','')))+(lead&&P.inf===top?' <span class="rv-l" title="In the lead">'+(UI.lowGfx?ico('crown'):'<img class="rv-crown" src="models/crown'+(innerWidth<700?'@512':'')+'.webp" alt="" draggable="false" onerror="this.remove()">')+'</span>':'')+'</b></span>'+(UI.desk?'':UI.V.pl[s].ks.filter(x=>x&&(s!==me||roadTime())).map(x=>'<span class="rv-k'+(K.kc.includes(x.kc)?' nw':'')+'" role="button" data-a="kc" data-n="'+x.kc+'" aria-label="'+esc(TB.kingdomInfo(x.kc).name)+'" style="background-image:url('+kcImg(x.kc)+')"></span>').join(''))+(bc||sb)+(K.inf[s]?'<span class="rv-d">'+(K.inf[s]>0?'+':'\u2212')+Math.abs(K.inf[s])+'</span>':'')+'<span class="rv-n" data-s="'+s+'">'+P.inf+'</span>'+favs+'</button>'+(UI.desk?'<div class="mat'+(n>2?'':' big')+'">'+placeHTML(s,n<3,K)+'</div>':'')}).join('');
+      '<span class="rv-e">'+TBKit.tokenSVG('influence',{faction:fk(s)},34)+'</span><span class="rv-t"><b>'+(s===me&&(NET.on||humans().length===1)?'You':esc(shortName(s).replace(' (you)','')))+(lead&&P.inf===top?' <span class="rv-l" title="In the lead">'+(UI.lowGfx?ico('crown'):'<img class="rv-crown" src="models/crown'+(innerWidth<700?'@512':'')+'.webp" alt="" draggable="false" onerror="this.remove()">')+'</span>':'')+'</b></span>'+(UI.desk?'':UI.V.pl[s].ks.filter(x=>x&&(s!==me||roadTime()||innerHeight<620)).map(x=>'<span class="rv-k'+(K.kc.includes(x.kc)?' nw':'')+'" role="button" data-a="kc" data-n="'+x.kc+'" aria-label="'+esc(TB.kingdomInfo(x.kc).name)+'" style="background-image:url('+kcImg(x.kc)+')"></span>').join(''))+(bc||sb)+(K.inf[s]?'<span class="rv-d">'+(K.inf[s]>0?'+':'\u2212')+Math.abs(K.inf[s])+'</span>':'')+'<span class="rv-n" data-s="'+s+'">'+P.inf+'</span>'+favs+'</button>'+(UI.desk?'<div class="mat'+(n>2?'':' big')+'">'+placeHTML(s,n<3,K)+'</div>':'')}).join('');
   const h='<div class="race-c'+(n>2?' many':'')+(n>3?' four':'')+'">'+chips+'</div>';if(el._h!==h){el._h=h;el.innerHTML=h}}
 // ---------------------------------------------------------------- pop-ups (live in the dock zone, never over the board)
 function openPop(kind,arg){if(!G)return;if(typeof hideGloss==='function')hideGloss();UI.pop=kind;UI.popArg=arg||{};renderPop();applyHl();if(typeof bfFinger==='function')bfFinger();if(typeof sfx==='function')sfx('tap')}
@@ -115,7 +115,7 @@ function popKC(n){const use=kcMoves(n);const k=TB.kingdomInfo(n);let who='';for(
 function heraldChips(l){const o=G.pl.filter(p=>p.herald===l);return o.length?o.map(p=>'<span class="hchip" style="--fc:'+fcol(p.seat)+'">'+esc(shortName(p.seat))+'</span>').join(' '):'<em>none yet</em>'}
 function popLoc(l){const s=vs();const L=DD.LOCS[l],V=UI.V;const q=G.q;let h='';
   h+='<p class="lc-r">'+esc(REG[l>>1])+' · reward <b>+'+L[2]+' Influence</b></p>';
-  h+='<p class="lc-x">'+(L[3]?gloss(shortT(L[3])):'Plain Influence only')+'</p>';
+  h+='<p class="lc-x">'+(L[3]&&!taught(['govern','lore','favour'][l]||'kc')?'Its extra gift comes with '+(l===2?'Tactics and Favour':'Autumn')+'.':L[3]?gloss(shortT(L[3])):'Plain Influence only')+'</p>';
   h+='<p class="lc-h"><b>Heralds here:</b> '+heraldChips(l)+'</p>';
   const mk=V.pl.map((p,i)=>p.mk[l]?esc(shortName(i))+' '+p.mk[l]:'').filter(Boolean);if(mk.length)h+='<p class="lc-h"><b>Whisper markers:</b> '+mk.join(', ')+'</p>';
   if(V.loc[l].kc.length)h+='<p class="lc-h"><b>Kingdom Cards here:</b> '+V.loc[l].kc.map(k=>esc(TB.kingdomInfo(k.n).name)+' ('+esc(nameOf(k.o))+')').join(', ')+'</p>';
@@ -154,7 +154,7 @@ function popKingdom(){const V=UI.V;let h='';
 // ---------------------------------------------------------------- the one card (events, pass the device, coach tips, game over)
 function shouldShowEvent(ev){if(ev.t==='clash')return true;if(ev.t==='bids')return true;if(ev.t==='summary')return true;if(ev.t==='news')return wantNews();return false}
 function showEvent(ev){if(ev.t==='news'){showNews(ev);return}UI.card={kind:'event',ev};if(ev.t==='clash'){UI.noAnim=true}}
-function showOver(){if(UI.cfg&&UI.cfg.tutorial)return;try{if(!UI.camp&&UI.mode==='me')localStorage.setItem('tb_fin','1')}catch(e){}if(UI.card&&UI.card.kind==='over')return;UI.card={kind:'over'};clearSave();if(typeof campOver==='function')campOver()}
+function showOver(){if(UI.cfg&&UI.cfg.tutorial)return;try{if(!UI.camp&&UI.mode==='me')localStorage.setItem('tb_fin','1')}catch(e){}if(UI.card&&UI.card.kind==='over')return;if(UI.cfg&&UI.cfg.first)firstDone();UI.card={kind:'over'};clearSave();if(typeof campOver==='function')campOver()}
 const TIPS={bid:['Bids','Every round starts with a secret bid. The highest bid picks a Kingdom Card first. The card you bid then sits under it and cannot fight.'],
   herald:['Heralds','Your Herald is public. Win a region and claim the location where your Herald stands. You gain +1 Influence and take 1 from every rival Herald there.'],
   place:['Hidden cards','You hide one card at each of the three regions. Put big cards where the prize matters and cheap ones elsewhere.'],

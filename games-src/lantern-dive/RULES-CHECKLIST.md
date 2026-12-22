@@ -131,7 +131,7 @@ Source: the publisher's rulebook and logbook as summarised in `rules-notes.md` (
 
 99. Dive 8: no diver may have won two more 9s than another diver; the attempt is lost the moment this happens.
 100. Dive 8: winning one more 9 than the others is allowed.
-101. Dives 20 and 21: the same limit for the 1s.
+101. Dive 21: the same limit for the 1s; dive 20 has no limit.
 102. Dive 12: no trick may be led with a Coral card or a Lantern (if a diver can lead something else, those cards are not offered).
 103. Dive 12: a diver who has only Coral and Lantern cards must lead one and the attempt is lost.
 104. Dive 23: the winner of the first trick must always have more tricks than every other diver; the attempt is lost as soon as that is no longer true.

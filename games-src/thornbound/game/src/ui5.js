@@ -57,6 +57,8 @@ document.addEventListener('click',e=>{
    case 'nowlog':GX.show('logd');break;
    case 'title':UI.sv='title';renderStart();break;
    case 'story':storyOpen();break;
+   case 'first':hideStart();newGame('first');break;
+   case 'ex':{const v=t.dataset.v,on=setupExtras();setExtras(on.includes(v)?on.filter(x=>x!==v):on.concat(v));renderStart();break}
    case 'play':UI.sv='setup';UI.cfgOpen=false;renderStart();break;
    case 'online':UI.sv='online';UI.onl=true;renderStart();break;
    case 'cfgopen':UI.cfgOpen=true;renderStart();break;

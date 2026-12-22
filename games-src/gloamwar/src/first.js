@@ -8,7 +8,7 @@ FG.d = function () { return STAGES.def(G); };
 FG.T = {
   1: { goal: 'You are the Empire. Bring the relic to Hydrea in 3 days.', next: 'Night Court raiders march on Hydrea. You get armies.', win: 'The relic is safe in Hydrea' },
   2: { goal: 'You are the Empire. Raiders are coming. Hold Hydrea for 3 turns.', next: 'The relic must move on while the raiders come. Your dice serve both.', win: 'Hydrea still stands' },
-  3: { goal: 'You are the Empire. Bring the relic to Argyra, 4 steps in 4 turns. Hydrea must not fall.', next: 'The whole war: the full map, cards and nations, all rules.', win: 'The relic reached Argyra and Hydrea holds' }
+  3: { goal: 'You are the Empire. Bring the relic to Argyra, 4 steps in 4 turns. Hydrea must not fall.', next: 'The short war: the full map, cards and nations, all rules. It starts in the middle.', win: 'The relic reached Argyra and Hydrea holds' }
 };
 FG.pct = function (p) { return Math.round(p * 100) + ' in 100'; };
 FG.troops = function (n) { return n + (n === 1 ? ' troop' : ' troops'); };
@@ -106,27 +106,28 @@ FG.dawn = function () {   // the steps with nothing to choose happen by themselv
 };
 FG.begin = function (k) {
   ls('gw-first', k); FG.told = {}; FG.rest = []; FG._k = ''; FG.army = null; try { localStorage.setItem('gw-played', '1'); } catch (e) { }
-  if (k > 3) { startGame({ side: 'D', level: 'easy' }); return; }
+  if (k > 3) { UI.side = 'D'; UI.level = 'easy'; startWar(WARS[0].id); return; }   // the last stage is the short war
   startGame({ side: 'D', level: 'normal', mode: 'stage', deal: STAGES.deal(k) }); FG.dawn(); render();
 };
-FG.start = function () { var sv = ls('gw-save'), k = Math.max(1, Math.min(4, ls('gw-first') || 1)); if (sv && sv.G && !sv.G.win && (sv.G.st || k === 4 && !sv.G.scn)) { FG.told = {}; resumeGame(); return; } FG.begin(k); };
+FG.start = function () { var sv = ls('gw-save'), k = Math.max(1, Math.min(4, ls('gw-first') || 1)); if (sv && sv.G && !sv.G.win && sv.G.st) { FG.told = {}; resumeGame(); return; } FG.begin(k); };
 FG.why = function (g) { return { walk: g.F.taint ? 'It arrived with corruption ' + g.F.taint + ' of ' + (STAGES.def(g).max + 1) + '.' : 'The Watch never hurt it.', broken: 'You destroyed the raiders on turn ' + g.turn + '.', held: 'The raiders ran out of time.', taint: 'The Watch found the relic too often: corruption reached ' + (STAGES.def(g).max + 1) + '.', time: 'Time ran out with ' + STAGES.left(g) + (STAGES.left(g) === 1 ? ' step' : ' steps') + ' to go.',
   city: rn((STAGES.def(g).goal.rids || []).filter(function (r) { return controller(g, r) !== 'D'; })[0]) + ' fell to the raiders.' }[g.win.st] || ''; };
 FG.over = function () {
   var k = G.st.k, won = G.win.side === 'D', $ = function (i) { return document.getElementById(i); }, row = $('resRow'); if (UI.ended) return; UI.ended = true; sfx(won ? 'win' : 'lose'); ls('gw-save', null);
   if (won) ls('gw-first', k + 1);
   $('res').className = 'scr fgres' + (won ? ' won' : ' lost'); $('resH').textContent = won ? FG.T[k].win : 'Not this time'; $('rWho').textContent = 'Stage ' + k + ' of 4: ' + FG.d().name; $('resP').textContent = FG.why(G);
-  $('rEmb').className = 'rem ' + (won ? 'd' : 'g'); $('rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[won ? 'eagle' : 'eye'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>'; $('rStats').innerHTML = won ? '<p class="fgnx"><b>Next: ' + ['', 'the armies', 'relic and armies together', 'the full game'][k] + '.</b> ' + FG.T[k].next + '</p>' : '<p class="fgnx">' + ['', 'Try one step a day, and a second only when you must.', 'An empty city falls without a fight. Count the troops next to it.', 'Walk early: the days run out faster than the raiders come.'][k] + '</p>';
+  $('rEmb').className = 'rem ' + (won ? 'd' : 'g'); $('rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[won ? 'eagle' : 'eye'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>'; $('rStats').innerHTML = won ? '<p class="fgnx"><b>Next: ' + ['', 'the armies', 'relic and armies together', 'the short war'][k] + '.</b> ' + FG.T[k].next + '</p>' : '<p class="fgnx">' + ['', 'Try one step a day, and a second only when you must.', 'An empty city falls without a fight. Count the troops next to it.', 'Walk early: the days run out faster than the raiders come.'][k] + '</p>';
   row.innerHTML = ''; var b = function (t, c, f) { var e = document.createElement('button'); e.type = 'button'; e.className = 'btn big ' + c; e.textContent = t; e.onclick = f; row.appendChild(e); };
-  if (won) { b(k < 3 ? 'Play stage ' + (k + 1) : 'Play the full game', 'pri', function () { FG.begin(k + 1); }); b('This stage again', '', function () { FG.begin(k); }); }
+  if (won) { b(k < 3 ? 'Play stage ' + (k + 1) : 'Play the short war', 'pri', function () { FG.begin(k + 1); }); b('This stage again', '', function () { FG.begin(k); }); }
   else { b('Try again', 'pri', function () { FG.begin(k); }); b('Skip to stage ' + (k + 1), '', function () { FG.begin(k + 1); }); }
   b('Title', '', showTitle); $('res').classList.add('on'); document.body.classList.add('scr-on');
 };
 FG.title = function () {
   var k = Math.max(1, Math.min(4, ls('gw-first') || 1)), sb = document.getElementById('startB'), row = sb && sb.parentNode, sv = ls('gw-save'); if (!sb) return;
-  sb.innerHTML = 'Start<small>' + (k < 4 ? 'First game, stage ' + k + ' of 4' : 'The full game') + '</small>'; sb.onclick = FG.start; startMain = FG.start;
+  var last = ls('gw-war'), war = function () { startWar(last ? nextWar(last) : WARS[0].id); };
+  sb.innerHTML = k < 4 ? 'Start<small>First game, stage ' + k + ' of 4</small>' : 'Short war<small>30 to 40 minutes, starts in the middle</small>'; sb.onclick = startMain = k < 4 ? FG.start : war;
   var add = function (id, t, f) { var b = document.getElementById(id); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn big'; row.appendChild(b); } b.textContent = t; b.onclick = f; return b; };
-  add('fullB', k < 4 ? 'I know it: full game' : 'First game again', function () { FG.begin(k < 4 ? 4 : 1); });
+  add('fullB', k < 4 ? 'I know it: short war' : 'Long war', k < 4 ? function () { ls('gw-first', 4); war(); } : function () { startWar(null); });
   add('chapB', 'Chapters', function () { if (window.CAMP && CAMP.open) CAMP.open(); });
   if (sv && sv.G && sv.G.st) document.getElementById('contRow').style.display = 'none';
 };

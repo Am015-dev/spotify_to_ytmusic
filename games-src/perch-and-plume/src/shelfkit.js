@@ -32,7 +32,7 @@ function helpPhase() {
   if (!G || !myTurn() || (typeof tutOn === 'function' && tutOn())) return null;
   if (panelUp()) return null;   // never over a drawer, the story map or a full-screen panel
   var Q = G.q; if (UI.sel != null && !Q) return 'play';
-  if (!Q) return 'act'; return { die: 'die', egg: 'egg', draw: 'draw', bonus: 'bonus', pwTuck: 'power', pwTrade: 'power', pwMay: 'power', play2: 'play', bonusPick: null }[Q.h] || null;
+  if (!Q) return 'act'; return { die: 'die', egg: 'egg', draw: 'draw', bonus: 'bonus', pwTuck: 'power', pwTrade: 'power', pwMay: 'power', pwGive: 'power', pwGain: 'power', pwMove: 'power', pwCopy: 'power', play2: 'play', bonusPick: null }[Q.h] || null;
 }
 function panelUp() { var m = document.querySelector('.gxc'); return !!((window.GX && GX.open) || (m && !m.hidden) || !$('#title').hidden || !$('#setup').hidden || !$('#result').hidden || !$('#pass').hidden || !$('#pop').hidden); }
 function hideHelp() { try { if (window.GXH) GXH.hide(); } catch (e) { } }
@@ -44,7 +44,7 @@ function moveTarget(m) {
   if (m.t === 'egg' || m.t === 'trade') return $('.bc[data-a="bird"][data-h="' + m.h + '"][data-c="' + m.c + '"]');
   if (m.t === 'tray') return $('.bc[data-a="tray"][data-i="' + m.i + '"]');
   if (m.t === 'deck') return $('#deckb');
-  if (m.t === 'tuck') return $('#hand .bc[data-i="' + m.i + '"]');
+  if (m.t === 'tuck' || m.t === 'toss') return $('#hand .bc[data-i="' + m.i + '"]');
   return $('#acts .btn');
 }
 function helpInit() {

@@ -153,10 +153,10 @@
      }
     },
     {
-     "text": "Score 30 or more",
+     "text": "Score 45 or more",
      "test": {
       "k": "score",
-      "v": 30
+      "v": 45
      }
     },
     {
@@ -237,10 +237,10 @@
      }
     },
     {
-     "text": "Score 33 or more",
+     "text": "Score 48 or more",
      "test": {
       "k": "score",
-      "v": 33
+      "v": 48
      }
     }
    ],
@@ -312,10 +312,10 @@
      }
     },
     {
-     "text": "Score 33 or more",
+     "text": "Score 50 or more",
      "test": {
       "k": "score",
-      "v": 33
+      "v": 50
      }
     }
    ],
@@ -370,13 +370,13 @@
    "twist": null,
    "goal": {
     "type": "score",
-    "value": 35,
-    "text": "Win with 35 points or more."
+    "value": 50,
+    "text": "Win with 50 points or more."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Win with 35+",
+     "text": "Win with 50+",
      "test": {
       "k": "won"
      }
@@ -389,10 +389,10 @@
      }
     },
     {
-     "text": "Score 45 or more",
+     "text": "Score 60 or more",
      "test": {
       "k": "score",
-      "v": 45
+      "v": 60
      }
     }
    ],
@@ -540,10 +540,10 @@
      }
     },
     {
-     "text": "Score 40 or more",
+     "text": "Score 58 or more",
      "test": {
       "k": "score",
-      "v": 40
+      "v": 58
      }
     },
     {
@@ -615,10 +615,10 @@
      }
     },
     {
-     "text": "Score 40 or more",
+     "text": "Score 58 or more",
      "test": {
       "k": "score",
-      "v": 40
+      "v": 58
      }
     },
     {
@@ -696,10 +696,10 @@
      }
     },
     {
-     "text": "Score 33 or more",
+     "text": "Score 42 or more",
      "test": {
       "k": "score",
-      "v": 33
+      "v": 42
      }
     },
     {
@@ -779,10 +779,10 @@
      }
     },
     {
-     "text": "Score 45 or more",
+     "text": "Score 55 or more",
      "test": {
       "k": "score",
-      "v": 45
+      "v": 55
      }
     }
    ],
@@ -864,10 +864,10 @@
      }
     },
     {
-     "text": "Score 48 or more",
+     "text": "Score 62 or more",
      "test": {
       "k": "score",
-      "v": 48
+      "v": 62
      }
     }
    ],
