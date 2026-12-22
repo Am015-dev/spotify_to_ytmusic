@@ -136,11 +136,17 @@
   var besideGlow = function () {
     var c = $('.gxst-card:not(.gxst-picker):not(.gxst-min)'), mk = $('#mk'); if (!c || !mk) return null;
     try { if (JSON.parse(localStorage.getItem('gxst-vale-of-banners')).pos) return null; } catch (e) { }   // the player dragged the card: it stays there
-    var m = mk.getBoundingClientRect(), t = $('#mk .glow'), under = !window.L.gut; if (under && innerHeight - m.bottom < 170) return null; c.classList.toggle('vbunder', under);
+    var m = mk.getBoundingClientRect(), t = $('#mk .glow'), under = !window.L.gut; c.classList.toggle('vbnoarrow', !t);
+    if (!t) { var d = $('#acts').getBoundingClientRect(); c.classList.remove('vbunder'); return { left: d.left, top: d.bottom + 16, width: d.width, height: innerHeight - d.bottom - 24 }; }   // nothing on the market to point at: the card lies in the free half of the side panel
+    if (under && innerHeight - m.bottom < 170) return null; c.classList.toggle('vbunder', under);
     if (under) { if (t) { var tr = t.getBoundingClientRect(); c.style.setProperty('--vb-ax', Math.round(tr.left + tr.width / 2 - m.left) + 'px'); } return { left: m.left, top: m.bottom + 14, width: Math.min(m.width, 360), height: innerHeight - m.bottom - 20 }; }   // no room for a gutter: right under the stalls
     var r = (t || mk).getBoundingClientRect(), y = t ? r.top + r.height / 2 : m.top + 60, hh = 380, top = Math.max(m.top, Math.min(innerHeight - hh - 8, y - 60));
     c.style.setProperty('--vb-ay', Math.round(y - top) + 'px');
     return { left: m.right + 16, top: top, width: 230, height: hh };
+  };
+  var POINT = { build: '#st-0', hall: '#st-0', barge: '#st-0' };
+  window.VBPOINT = function () {
+    if (!window.GXST || !GXST.active || !GXST.active()) return; var s = GXST.state(), e = s.phase === 'play' && POINT[s.id] && UI.sel == null && $(POINT[s.id]); if (e) e.classList.add('vbpoint');
   };
   var go = function () {
     if (!ready() || typeof GXST.init !== 'function') { setTimeout(go, 200); return; }

@@ -45,7 +45,7 @@
     pair: { name: 'A pair', n: 2 }, trip: { name: 'Three of a kind', n: 3 }, r159: { name: 'A 1, a 5 and a 9', n: 3 }
   };
   var STARS_B = { g13: 'Gem on Sleeper 1-3', g46: 'Gem on Sleeper 4-6', g79: 'Gem on Sleeper 7-9', r159: 'The 1-5-9 Gem' };   // B10
-  var STARS = { g13: 'Gem on Sleeper 1-3', g46: 'Gem on Sleeper 4-6', e9: 'Ninth Sleeper wakes', r159: 'The 1-5-9 Gem', lap4: 'Any row 4th lap', crown3: 'Third crown piece' };
+  var STARS = { g13: 'Gem on Sleeper 1-3', g46: 'Gem on Sleeper 4-6', e9: 'Ninth Sleeper wakes', r159: 'The 1-5-9 Gem', lap4: 'Bottom row filled a 4th time', crown3: 'Third crown piece' };
 
   function rng(G) { G.seed = (G.seed * 1103515245 + 12345) >>> 0; return ((G.seed >>> 8) & 0xffff) / 65536; }
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -356,7 +356,7 @@ var b = mv.bonusRow != null && !G.rows[mv.bonusRow].closed ? mv.bonusRow : !G.ro
     else if (nStars(G) >= 4) { G.over = 'win'; G.why = 'Four Stars shine. You woke the Sleepers together.'; return true; }   // R15
     if (G.lost) { G.over = 'lose'; G.why = G.lost; return true; }
     G.turn++; G.cur = (G.cur + 1) % G.np;                                                   // R11
-    if (!G.seats[G.cur].hand.length) { G.over = 'lose'; G.why = 'A player had no card to use.'; }   // R14
+    if (!G.seats[G.cur].hand.length) { G.over = 'lose'; G.why = 'A player had no card left on their turn.'; }   // R14
     return true;
   }
   function setDisc(G, seat, i, at) { G.seats[seat].discs[i] = at; }   // R48: free, any time

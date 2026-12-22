@@ -59,9 +59,9 @@
   }
   function curseText(id) {
     var cu = ED.ETERNALS[id].curse;
-    if (cu.n) return 'No ' + cu.n.join('s or ') + 's on the Field.';
-    if (cu.prism) return 'No Prism cards on the Field.';
-    var c = cu.c[0]; return 'No ' + c + ' cards on the Field (two-colour cards with ' + c + ' too).';
+    if (cu.n) return 'No ' + cu.n.join('s or ') + 's on the rows.';
+    if (cu.prism) return 'No Prism cards on the rows.';
+    var c = cu.c[0]; return 'No ' + c + ' cards on the rows (two-colour cards with ' + c + ' too).';
   }
 
   // ---------------------------------------------------------------- layout (logical px)
@@ -187,7 +187,7 @@
     // the printed board
     var bz = L.board, r0 = U.show ? U.show.rows[0] : 0, by = shows('wake') ? bz.y : L.rows[r0].y - 9, be = shows('river') ? bz.y + bz.h : L.rows[2].y + L.ch + 9;
     h.push('<div class="board" style="' + pos(bz.x, by, bz.w, be - by) + '"></div>');
-    if (U.felt) h.push(U.felt(L, pos, by));   // words on the felt above the board (first game)
+    if (U.felt) h.push(U.felt(L, pos, by) || '');   // words on the felt above the board (first game)
     if (L.tray && shows('gems')) h.push('<div class="tray" style="' + pos(L.tray.x, L.tray.y, L.tray.w, L.tray.h) + '"></div>');
     // goal strip
     var gz = L.goal, nS = ED.nStars(G);
@@ -207,6 +207,7 @@
       if (!(reveal && P)) {
         h.push('<div class="pile' + (S.deck.length ? '' : ' none') + '" style="' + pos(P ? 46 : 128, hy, cw, ch) + ';--n:' + Math.min(4, S.deck.length) + '" data-pile="' + s + '"><span class="pn">' + S.deck.length + '</span></div>');
         var home = S.discs.filter(function (d) { return d == null; }).length, fk = S.discs[0] == null ? 0 : 1;
+        if (P && mw > 200) h.push('<span class="slong">' + hs + ' in hand, ' + S.deck.length + ' in the deck</span>');
         if (home && shows('stones')) h.push(stoneHTML(s, fk, P ? 71 : 200, P ? 24 : hy + 17, P ? 32 : 44, { n: home > 1 ? home : 0 }));
       }
       h.push('</div>');
@@ -228,6 +229,7 @@
       h.push('<div class="src" data-what="src" data-src="' + id + '" style="left:' + (wakeX(q * 3 + 2) + wk.sw + (L.port ? 1 : 6)) + 'px;top:' + (wk.y + wk.sh / 2 - (L.port ? 11 : 14)) + 'px">' + starIcon(G.stars[id]) + '</div>');
     });
     // Field rows
+    var put = U.pend && U.pend.k === 'wake' && U.pend.opts[0].bonusRow == null ? hcard(U.pend.card) : null;
     G.rows.forEach(function (row, r) {
       if (U.show && U.show.rows.indexOf(r) < 0) return;
       var y = L.rows[r].y, pl = T.plaques[r];
@@ -235,7 +237,8 @@
         rulePic(ED.ruleOf(row)) + (r === 2 && shows('stars') ? starIcon(G.stars.lap4, 'mini') : '') + '</span><span class="plbl">' + ED.RULES[ED.ruleOf(row)].name + '</span></div>');
       for (var col = 0; col < row.w; col++) {
         var x = L.cx + col * L.cstep, ei = col - (row.w - row.et.length);
-        if (col < row.cards.length) { var X = row.cards[col]; h.push(cardHTML(X.card, x, y, L.cw, L.ch, { flip: X.flip, cls: T.fieldCards[r + ':' + col] ? 'tgt' : '', attr: ' data-fc="' + r + ':' + col + '"' })); if (U.tag === X.card.id) h.push(tagHTML(x, y, L.cw)); }
+        if (put && col === row.cards.length && U.pend.row === r) h.push(cardHTML(put, x, y, L.cw, L.ch, { flip: U.flip[put.id] }));   // the card that fills the row lies there while I choose who wakes
+        else if (col < row.cards.length) { var X = row.cards[col]; h.push(cardHTML(X.card, x, y, L.cw, L.ch, { flip: X.flip, cls: T.fieldCards[r + ':' + col] ? 'tgt' : '', attr: ' data-fc="' + r + ':' + col + '"' })); if (U.tag === X.card.id) h.push(tagHTML(x, y, L.cw)); }
         else if (ei >= 0) h.push(eternalHTML(row.et[ei], x, y, L.cw, L.ch, { noCurse: !shows('wake'), cls: 'sleep' + (U.pend && U.pend.k === 'wake' && T.eternals[row.et[ei]] && U.pend.row === r ? ' tgt' : '') }));
         else h.push('<div class="slot' + (col === row.cards.length && T.rows[r] ? ' tgt' : '') + '" style="' + pos(x, y, L.cw, L.ch) + '" data-row="' + r + '">' + mark(ED.ruleOf(row)) + '</div>');
       }
@@ -277,14 +280,15 @@
       h.push('<div class="rec' + (used ? ' used' : '') + (T.recs[rec] ? ' tgt' : '') + '" style="' + pos(x, y, g.w, g.h) + '" data-rec="' + rec + '">' + (used ? svg('<path d="M3 10l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3"/>', 0, 'done') : '<i class="gem"></i>') + '<span>' + REC_LABEL[rec] + '</span>' + (rec === 'r159' ? starIcon(G.stars.r159, 'mini') : '') + '</div>');
     });
     // the one line
-    h.push('<div class="line' + (U.why ? ' warn' : '') + (U.rest ? ' rest' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + prompt() + '</span>' + (U.rest ? '<button class="go" data-go="1">Go on</button>' : '') + '</div>');
+    h.push('<div class="line' + (U.why ? ' warn' : '') + (U.rest || U.ask ? ' rest' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + prompt() + '</span>' + (U.rest ? '<button class="go" data-go="1">Go on</button>' : U.ask ? '<button class="go" data-ask="1">Yes</button><button class="go no" data-ask="0">No</button>' : '') + '</div>');
     // my seat: deck, stones, hand
     h.push('<div class="pile mine' + (S0.deck.length ? '' : ' none') + (T.decks[0] ? ' tgt' : '') + (G.cur === 0 && !G.over ? ' active' : '') + '" style="' + pos(L.deck.x, L.deck.y, L.deck.w, L.deck.h) + ';--n:' + Math.min(6, S0.deck.length) + ';--sc:' + COL[S0.color] + '" data-pile="0"><span class="pn">' + S0.deck.length + '</span></div>');
     if (shows('stones')) S0.discs.forEach(function (d, k) { var q = L.stones; if (d == null) h.push(stoneHTML(0, k, q.x + k * q.dx, q.y + k * q.dy, q.s, { cls: 'mine' + (U.pend && U.pend.k === 'stone' && U.pend.i === k ? ' lift' : ''), attr: ' data-stone="' + k + '"' })); });
-    var n = S0.hand.length, hz = L.hand, step = n > 1 ? Math.min(hz.cw + 8, (hz.w - hz.cw) / (n - 1)) : 0, x0 = hz.x + (hz.w - (hz.cw + step * (n - 1))) / 2;
-    S0.hand.forEach(function (c, i) {
+    var held = S0.hand.filter(function (c) { return c !== put; }), n = held.length, hz = L.hand, hw = Math.max(50, Math.min(hz.cw, (hz.w - 6 * (n - 1)) / Math.max(1, n))), hh = Math.min(hz.ch, Math.round(hw * 1.6)), hy = hz.y + (hz.ch - hh) / 2,
+      step = n > 1 ? Math.min(hw + 8, (hz.w - hw) / (n - 1)) : 0, x0 = hz.x + (hz.w - (hw + step * (n - 1))) / 2;   // more cards: smaller, side by side, so every number stays readable
+    held.forEach(function (c, i) {
       var on = U.sel.indexOf(c.id) >= 0;
-      h.push(cardHTML(c, x0 + i * step, hz.y - (on ? hz.up : 0), hz.cw, hz.ch, { flip: U.flip[c.id], cls: 'hand' + (on ? ' on' : ''), attr: ' data-hand="' + c.id + '"' }));
+      h.push(cardHTML(c, x0 + i * step, hy - (on ? hz.up : 0), hw, hh, { flip: U.flip[c.id], cls: 'hand' + (on ? ' on' : ''), attr: ' data-hand="' + c.id + '"' }));
     });
     var before = snap();
     bd.innerHTML = h.join('');
@@ -295,7 +299,7 @@
     if (U.onRender) U.onRender();
   }
   function prompt() {
-    var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
+    var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.ask) return 'Let the others play on by themselves?'; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
     if (U.pend) return { wake: 'Row full! Tap a Sleeper to read it and wake it', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Tap the Sleeper that gets the Gem', stone: 'Put your stone on a row', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
     if (U.sel.length > 1) return 'Tap a glowing Gem recipe';
     if (U.sel.length) return U.line && U.line() || 'Tap a glowing spot';
@@ -319,7 +323,7 @@
       var dx = (a.left - b.left) / scale, dy = (a.top - b.top) / scale; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
       fly(e, dx, dy);
     });
-    var dp = bd.querySelector('.dpile').getBoundingClientRect(), used = {}; (U.view || U.G).discard.forEach(function (c) { used[c.id] = 1; });
+    var dq = bd.querySelector('.dpile'), dp = dq ? dq.getBoundingClientRect() : { left: innerWidth + 20, top: bd.querySelector('.board').getBoundingClientRect().top }, used = {}; (U.view || U.G).discard.forEach(function (c) { used[c.id] = 1; });
     Object.keys(before).forEach(function (id) {
       if (now[id] || !used[id] || before[id].e.classList.contains('discard')) return;
       var b = before[id]; b.e.classList.remove('hl', 'tgt'); bd.appendChild(b.e); b.e.style.pointerEvents = 'none'; fly(b.e, (dp.left - b.r.left) / scale, (dp.top - b.r.top) / scale, true);
@@ -353,7 +357,7 @@
     B.log.forEach(function (e) {
 if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) + ': any order there for this lap.', ['[data-cid="camp"]', '[data-plaque="' + e.row + '"]'], function (v) { v.rows[e.row].cards.push({ card: { id: 'camp', k: 'camp' }, flip: false, by: s }); v.rows[e.row].anyLap = true; }, 'card');
       if (e.ev === 'wake') step('Row full! ' + ED.ETERNALS[e.id].name + ' wakes: ' + curseShort(e.id) + '. ' + (me ? 'You get' : who + ' gets') + ' 8 cards.', ['[data-woke][data-eid="' + e.id + '"]', seat], function (v) {
-        var r = v.rows[e.row]; v.discard = v.discard.concat(r.cards.map(function (x) { return x.card; }).filter(function (c) { return c.k !== 'camp'; })); v.rows[e.row] = ED.clone(B.rows[e.row]); v.woke.push({ id: e.id, gem: null, by: s }); v.seats[s].deck = v.seats[s].deck.concat(A.decks[e.id]); }, 'wake');
+        var r = v.rows[e.row]; v.discard = v.discard.concat(r.cards.map(function (x) { return x.card; }).filter(function (c) { return c.k !== 'camp'; })); v.rows[e.row] = ED.clone(B.rows[e.row]); v.woke.push({ id: e.id, gem: null, by: s }); v.seats[s].deck = v.seats[s].deck.concat(A.decks[e.id]); }, 'wake'), F[F.length - 1].wake = e.id;
       if (e.ev === 'closed') step(e.row === 1 ? 'The middle row is done. All Favors come back.' : e.row === 0 ? 'The top row is done and stays.' : 'The bottom row is done and stays.', ['[data-plaque="' + e.row + '"]', e.row === 1 ? '.favor' : '.none'], function (v) { v.rows[e.row].closed = true; v.rows[e.row].lap = 4; if (e.row === 1) v.favors = B.favors; }, 'wake');
       if (e.ev === 'gem') step('The Gem covers ' + ED.ETERNALS[A.woke[e.to].id].name + ': its curse stops.', ['[data-woke="' + e.to + '"]', '[data-rec="' + e.rec + '"]'], function (v) { v.used[e.rec] = 1; v.woke[e.to].gem = e.rec; }, 'gem');
       if (e.ev === 'prism') step('The River is full: ' + (me ? 'you take' : who + ' takes') + ' a Prism. ' + (B.bonus.length ? B.bonus.length + ' left.' : 'None left: beware the next one!'), [seat, '[data-what="bonus"]', '.riverbed'], function (v) { var p = v.bonus.pop(); v.seats[s].hand.push(p); v.discard = v.discard.concat(v.river); v.river = []; }, 'gem');
@@ -362,6 +366,13 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     return F;
   }
   function rectOf(q) { var e = bd.querySelector(q); return e ? e.getBoundingClientRect() : null; }
+  // the 8 cards of a woken Sleeper travel to the deck of whoever woke it
+  function shower(a, to) {
+    var b = rectOf(to), o = bd.getBoundingClientRect(); if (!b || !U.anim || calm.matches) return;
+    for (var i = 0; i < 8; i++) (function (i) { setTimeout(function () {
+      bd.insertAdjacentHTML('beforeend', cardHTML({ id: 'w' }, (a.left - o.left) / scale + i, (a.top - o.top) / scale, 34, 48, { back: true, cls: 'mini' })); var e = bd.lastElementChild; e.style.pointerEvents = 'none'; e.style.zIndex = 30; fly(e, (b.left - a.left) / scale, (b.top - a.top) / scale, true);
+    }, 80 * i / U.speed); })(i);
+  }
   // hold a frame for ms (a tap ends it early, an open window pauses it); ms = 0: rest until a tap
   function hold(ms) {
     if (U.fast) return Promise.resolve();
@@ -375,19 +386,19 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     if (s) { F[F.length - 1].view.seats[s].discs = B.seats[s].discs; U.tag = m.card || (m.cards && m.cards[0]); U.tagBy = s; if (U.fast) U.missed.push(F.map(function (f) { return f.cap; }).join(' ')); }
     for (var i = 0; i < F.length; i++) {
       var last = i === F.length - 1; U.rest = !!(s && last && !U.auto);
-      U.view = F[i].view; U.cap = F[i].cap; U.hl = F[i].hl; U.from = i ? null : src; if (!U.fast) { sfx(F[i].snd); render(); }
+      U.view = F[i].view; U.cap = F[i].cap; U.hl = F[i].hl; U.from = i ? null : src; if (!U.fast) { sfx(F[i].snd); var wf = F[i].wake && rectOf('[data-eid="' + F[i].wake + '"]'); render(); if (wf) shower(wf, s ? '[data-seat="' + s + '"] .pile' : '.pile.mine'); }
       await hold(U.rest ? 0 : s ? 1800 : F.length > 1 ? 1500 : 900); if (tok !== U.seq) return false;
     }
     U.view = U.cap = U.hl = null; U.rest = false; U.from = s ? null : rectOf('.pile.mine'); return true;
   }
-  function stopTell() { U.seq++; U.view = U.cap = U.hl = U.tip = U.tag = null; U.rest = U.fast = false; U.busy = false; if (U.skip) U.skip(); }
+  function stopTell() { U.seq++; U.view = U.cap = U.hl = U.tip = U.tag = null; U.rest = U.fast = U.ask = false; U.busy = false; if (U.skip) U.skip(); }
 
   // ---------------------------------------------------------------- input
   function act(m, src) {
     if (!myTurn()) return false;
     var G = U.G, A = ED.clone(G);
     if (!ED.play(G, m)) return false;
-    U.sel = []; U.pend = null; U.tip = U.hl = U.tag = null; save(); if (U.onMove) U.onMove(A, m);
+    U.sel = []; U.pend = null; U.tip = U.hl = U.tag = null; U.ask = false; save(); if (U.onMove) U.onMove(A, m);
     var after = function () { U.busy = false; if (U.onSettled && U.onSettled(A, m)) return; render(); if (U.G.over) setTimeout(endWin, 900 / U.speed); else runAI(); };
     if (!U.anim) { after(); return true; }
     U.busy = true; tell(A, m, 0, src || null).then(function (ok) { if (ok) after(); });
@@ -404,8 +415,8 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     var two = c.k === 'n' && c.c.length > 1;
     switch (w.code) {
       case 'closed': return { txt: 'That row is closed', bad: ['[data-plaque="' + r + '"]'] };
-      case 'ab': return { txt: 'Power cards cannot go on the Field', bad: [] };
-      case 'curse': return { txt: 'Cursed: ' + curseText(G.woke[w.w].id).replace(/ \(.*\)/, '').replace(' on the Field.', ''), bad: ['[data-woke="' + w.w + '"]'] };
+      case 'ab': return { txt: 'Power cards cannot go on a row', bad: [] };
+      case 'curse': return { txt: 'Cursed: ' + curseText(G.woke[w.w].id).replace(/ \(.*\)/, '').replace(' on the rows.', ''), bad: ['[data-woke="' + w.w + '"]'] };
       case 'edge': return { txt: two && ED.fieldWhy(G, c, r, !U.flip[c.id]) === null ? 'Turn the card: edges touch' : 'Touching colours must differ', bad: [fcSel(r, w.i)] };
       case 'same': return { txt: 'Same number as its neighbour', bad: [fcSel(r, w.i)] };
       case 'up': return { txt: w.n > 8 ? 'Nothing is higher: only a Prism fits' : 'Up row: higher than ' + w.n, bad: [fcSel(r, w.i)] };
@@ -424,14 +435,15 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     var G = U.G;
     if (c.ab === 'mirror' && !G.discard.some(function (x) { return x.k === 'p'; })) return { txt: 'No Prism in the Used pile', bad: ['[data-use="1"]'] };
     if (c.ab === 'coil' && !G.river.length) return { txt: 'The River is empty', bad: ['[data-river="1"]'] };
-    if (c.ab === 'maze' && !G.rows.some(function (r) { return r.cards.length; })) return { txt: 'No Field card to swap', bad: [] };
+    if (c.ab === 'maze' && !G.rows.some(function (r) { return r.cards.length; })) return { txt: 'No card on the rows to swap', bad: [] };
     if (c.ab === 'dust' && G.seats.every(function (S) { return !S.deck.length; })) return { txt: 'All decks are empty', bad: [] };
     if (c.ab === 'brew' && G.woke.every(function (w) { return w.gem; })) return { txt: 'Every awake Sleeper has a Gem', bad: [] };
-    return { txt: { crown: 'Tap the Crown pile', lantern: 'Tap the Used pile', bones: 'Tap the Used pile', mirror: 'Tap the Used pile', dust: 'Tap the Used pile', maze: 'Tap a Field card to swap', coil: 'Tap a River card', brew: 'Tap a Gem recipe' }[c.ab] || 'Tap a glowing spot', bad: [] };
+    return { txt: { crown: 'Tap the Crown pile', lantern: 'Tap the Used pile', bones: 'Tap the Used pile', mirror: 'Tap the Used pile', dust: 'Tap the Used pile', maze: 'Tap a card on a row to swap', coil: 'Tap a River card', brew: 'Tap a Gem recipe' }[c.ab] || 'Tap a glowing spot', bad: [] };
   }
   function onTap(e) {
     var t = e.target.closest('[data-hand],[data-row],[data-river],[data-coil],[data-seat],[data-rec],[data-use],[data-crown],[data-fc],[data-eid],[data-plaque],[data-stone],[data-what],[data-pile],[data-go],.line,#b-menu,#b-rules,#b-bulb');
     if (t) t = t.closest('[data-seat]') || t;   // a teammate's mat is one thing, wherever it is tapped
+    var ak = e.target.closest('[data-ask]'); if (ak) { U.ask = false; U.auto = ak.dataset.ask === '1'; lsSet('ed2-auto', ak.dataset.ask); return render(); }
     if (U.pressed) { U.pressed = false; return; }   // that was a long press: its sheet is open
     if (t && t.classList.contains('line')) t = null;
     if (!t && U.busy) { if (U.skip) U.skip(); return; }
@@ -506,7 +518,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   }
   // ---------------------------------------------------------------- inspect (tap to read) and windows
   function win(html, cls) {
-    closeWin(); var w = D.createElement('div'); w.className = 'win-bg'; w.innerHTML = '<div class="win ' + (cls || '') + '" role="dialog"><button class="x" aria-label="Close" data-gx-close>' + svg('<path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.4"/>') + '</button>' + html + '</div>';
+    closeWin(); var w = D.createElement('div'); w.className = 'win-bg'; w.innerHTML = '<div class="win ' + (cls || '') + '" role="dialog" aria-modal="true"><button class="x" aria-label="Close" data-gx-close>' + svg('<path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.4"/>') + '</button>' + html + '</div>';
     w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.x')) closeWin(); });
     D.body.appendChild(w); return w;
   }
@@ -514,7 +526,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   // hold a finger on anything for its sheet, whatever is picked
   function longPress() {
     var tm, x, y;
-    tb.addEventListener('pointerdown', function (e) { var t = e.target; x = e.clientX; y = e.clientY; U.pressed = false; clearTimeout(tm); tm = setTimeout(function () { if (!D.querySelector('.win-bg')) U.pressed = !!U.info(t.closest('[data-seat]') || t.closest('[data-hand],[data-eid],[data-rec],[data-plaque],[data-what],[data-pile],[data-use],[data-crown],[data-cid]') || t, null, true); }, 480); });
+    tb.addEventListener('pointerdown', function (e) { var t = e.target; x = e.clientX; y = e.clientY; U.pressed = false; clearTimeout(tm); tm = setTimeout(function () { if (!D.querySelector('.win-bg')) U.pressed = !!U.info(t.closest('[data-seat]') || t.closest('[data-hand],[data-eid],[data-rec],[data-plaque],[data-what],[data-pile],[data-use],[data-crown],[data-cid]') || t, null, true); }, 550); });
     ['pointerup', 'pointercancel'].forEach(function (k) { D.addEventListener(k, function () { clearTimeout(tm); }); });
     tb.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) clearTimeout(tm); });
     tb.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -532,7 +544,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     var w = win('<h3>Menu</h3><div class="mrow"><span>New game, same level: players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
 '<div class="mrow"><span>Teammates’ moves</span><span><button class="btn" data-auto="0" aria-pressed="' + !U.auto + '">I tap</button><button class="btn" data-auto="1" aria-pressed="' + !!U.auto + '">On their own</button></span></div>' +
       '<div class="mrow"><span>Sound</span><span><button class="btn" data-snd="1" aria-pressed="' + U.sound + '">On</button><button class="btn" data-snd="0" aria-pressed="' + !U.sound + '">Off</button></span></div>' +
-      (window.EDJ ? '<div class="mrow"><span>Lessons, Journey</span><span><button class="btn" data-home="1">Title screen</button></span></div>' : ''));
+      (window.EDJ ? '<div class="mrow"><span>First game, Journey</span><span><button class="btn" data-home="1">Title screen</button></span></div>' : ''));
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.home) { closeWin(); EDJ.home(); return; }
@@ -542,15 +554,16 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     });
   }
   function rulesWin() {
-    win('<h3>How to play</h3><div class="rules">' +
+    var w = win('<h3>How to play</h3><div class="rules">' +
+      '<p><b>Practise one rule.</b></p><div class="picks">' + U.first.list.map(function (n, i) { return '<button class="btn" data-pr="' + i + '">' + n + '</button>'; }).join('') + '</div>' +
       '<p><b>Goal.</b> Work together. Light 4 Stars before anyone is stuck without a move.</p>' +
-      '<p><b>Your turn.</b> Use one card: put it on the Field, drop it in the River, use a power card, make a Gem, or give it away. You can never pass. Then draw back to 3 from your own deck.</p>' +
-      '<p><b>The Field.</b> Cards go in the leftmost free space. Neighbours never share a colour or a number. Up row: each card higher. Down row: each card lower. Any row: any order. Two-colour cards: tap again to turn them; the touching edges count. A Prism card fits anywhere. It then counts as a number that fits: after 7 and a Prism, only a 9 can follow on the Up row.</p>' +
-      '<p><b>Waking.</b> Fill a row up to the Sleepers and you wake one of them. Its 8 cards go under your deck. Its curse now blocks some cards from the Field, until a Gem covers it. The row empties and grows one space longer: 4, 5, 6, then 7. Every Sleeper is public: tap one to read its curse, its power and its 8 cards before you wake it.</p>' +
+      '<p><b>Your turn.</b> Use one card: put it on a row, drop it in the River, use a power card, make a Gem, or give it away. You can never pass. Then draw back to 3 from your own deck.</p>' +
+      '<p><b>The rows.</b> Cards go in the leftmost free space. Neighbours never share a colour or a number. Up row: each card higher. Down row: each card lower. Any row: any order. Two-colour cards: tap again to turn them; the touching edges count. A Prism card fits anywhere. It then counts as a number that fits: after 7 and a Prism, only a 9 can follow on the Up row.</p>' +
+      '<p><b>Waking.</b> Fill a row up to the Sleepers and you wake one of them. Its 8 cards go under your deck. Its curse now blocks some cards from the rows, until a Gem covers it. The row empties and grows one space longer: 4, 5, 6, then 7. Every Sleeper is public: tap one to read its curse, its power and its 8 cards before you wake it.</p>' +
       '<p><b>Gems.</b> Pick hand cards that fit an unused recipe, tap the recipe, then the Sleeper. The cards go to the River.</p>' +
       '<p><b>The River.</b> The fifth card brings you a River Prism. When none are left, the Last Light goes out and you lose.</p>' +
       '<p><b>Favors.</b> Spend one to give a card to a teammate.</p>' +
-      '<p><b>Stars.</b> Gem on Sleeper 1-3. Gem on Sleeper 4-6. Ninth Sleeper wakes. The 1-5-9 Gem. Any row filled four times. Third crown on the Crown stand.</p>' +
+      '<p><b>Stars.</b> Gem on Sleeper 1-3. Gem on Sleeper 4-6. Ninth Sleeper wakes. The 1-5-9 Gem. Bottom row filled four times. Third crown on the Crown stand.</p>' +
       '<p><b>The fourth lap.</b> A row filled with no Sleepers left is closed and its cards stay. Top row: put the Any card on another row; any order there until that row is cleared. Middle row: all Favors come back. Bottom row: a Star.</p>' +
       '<p><b>Three players</b> have 6 Gems instead of 8.</p>' +
       '<p><b>Levels.</b> Beginner: Up, Down and Any row, always the same nine Sleepers. Standard: the bottom row follows a pile of four rules, a new one each time a Sleeper wakes there, and one Sleeper of each family stays away at random. Expert: the middle row has such a pile too. Gentle is our own help: rows are one space shorter.</p>' +
@@ -558,10 +571,12 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       '<p><b>Not in this game.</b> The table game has more chapters with Keys, puzzles and a gatekeeper. Their puzzle cards and decks are not public, so we left them out instead of making rules up. The number and colour mix of each Sleeper’s 8 cards is ours, and so is the choice of the two Gems that three players go without.</p>' +
       '<p><b>Signal stones.</b> You may not say your cards. Put a stone on a row to show where you want to play next. Teammates do the same.</p>' +
       '<p><b>Lose</b> when a player has no card on their turn, or the Last Light goes out.</p></div>', 'tall');
+    w.addEventListener('click', function (e) { var b = e.target.closest('[data-pr]'); if (b) { closeWin(); U.first.start(+b.dataset.pr); } });
   }
+  U.wonList = function (G) { return '<ul class="slist">' + Object.keys(G.stars).map(function (k) { return '<li>' + starIcon(1) + '<span>' + ED.STARS[k] + '</span></li>'; }).join('') + '</ul>'; };
   function endWin() {
-    if (window.EDJ && EDJ.onEnd && EDJ.onEnd(U.G)) return;   // lessons and Journey chapters (journey.js)
-    var G = U.G, w = win('<h3>' + (G.over === 'win' ? 'You won together' : 'The table goes dark') + '</h3><p>' + G.why + '</p><p>' + 'Stars: ' + ED.nStars(G) + ' of 4. ' + 'Sleepers awake: ' + G.woke.length + ' of 9.</p><button class="btn big" data-again="1">Play again</button>', 'small end');
+    if (window.EDJ && EDJ.onEnd && EDJ.onEnd(U.G)) return;   // the first game and Journey chapters
+    var G = U.G, w = win('<h3>' + (G.over === 'win' ? 'You won together' : 'The table goes dark') + '</h3><p>' + G.why + '</p><p>' + 'Stars: ' + ED.nStars(G) + ' of 4. ' + 'Sleepers awake: ' + G.woke.length + ' of 9.</p>' + U.wonList(G) + '<button class="btn big" data-again="1">Play again</button>', 'small end');
     sfx(G.over === 'win' ? 'star' : 'low');
     w.querySelector('[data-again]').addEventListener('click', function () { closeWin(); newGame(U.players); });
   }
@@ -574,14 +589,13 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       U.cap = NAMES[s] + '’s turn'; U.hl = [q]; U.tag = null; if (!U.fast) render(); await hold(600); if (tok !== U.seq) return;
       var m = BOT.teamMove(G) || BOT.best(G), A = ED.clone(G); ED.play(G, m); BOT.signal(G, s);
       if (!await tell(A, m, s, rectOf(q))) return;
-      if (U.onSettled) U.onSettled(A, m);
     }
-    var missed = U.fast ? U.missed : []; U.fast = false; U.busy = false; save(); render();
+    var missed = U.fast ? U.missed : []; U.fast = false; U.busy = false; U.tag = null; save(); render();
     if (U.G.over) return void setTimeout(endWin, 900 / U.speed);
+    if (U.onSettled) U.onSettled();
     if (missed.length) win('<h3>While you skipped</h3><p>' + missed.join('</p><p>') + '</p>', 'small');
-    else if (!U.auto && !U.show && U.G.turn >= 3 * U.G.np && !lsGet('ed2-asked')) {
-      lsSet('ed2-asked', '1'); var w = win('<h3>Teammates</h3><p>Let the others play on by themselves? You can change it in the menu.</p><button class="btn big" data-auto="1">Yes, play on</button><button class="btn big sec" data-auto="0">No, I tap</button>', 'small');
-      w.addEventListener('click', function (e) { var b = e.target.closest('[data-auto]'); if (b) { U.auto = b.dataset.auto === '1'; lsSet('ed2-auto', b.dataset.auto); closeWin(); } });
+    else if (!U.auto && !(U.first && U.first.stage) && U.G.turn >= 3 * U.G.np && !lsGet('ed2-asked')) {
+      lsSet('ed2-asked', '1'); U.ask = true; render();   // asked once, on the line: playing a card also answers it
     }
   }
 

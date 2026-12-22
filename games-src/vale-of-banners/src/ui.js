@@ -176,7 +176,7 @@ function showGoal() {   /* PLAY: one card before turn 1 with the aim and how poi
 function nRounds() { return G.nRounds || 5; }
 function srcAdd(s, why, n) { G.src = G.src || {}; var o = G.src[s] = G.src[s] || {}; o[why] = (o[why] || 0) + n; }
 function srcLogAdd(ev) {   /* the last few reasons each player scored, for the score chip explanation */
-  G.srcLog = G.srcLog || {}; var l = G.srcLog[ev.p] = G.srcLog[ev.p] || [], txt = '+' + ev.n + ' ' + (WHY[ev.why] || 'points');
+  G.srcLog = G.srcLog || {}; var l = G.srcLog[ev.p] = G.srcLog[ev.p] || [], txt = '+' + ev.n + (ev.n === 1 ? ' point' : ' points') + (WHY[ev.why] ? ', ' + WHY[ev.why] : '');
   if (ev.why === 'region' && ev.cell != null) { var rg = VB.REGIONS[VB.CELLS[ev.cell].reg], bz = VB.PHASE_BONUS[Math.min(4, G.phase)]; txt += ' (' + (ev.n - bz) + ' for size, ' + bz + ' early bonus)'; }
   l.push(txt); if (l.length > 4) l.shift();
 }
@@ -194,7 +194,7 @@ function srcOf(s) {   /* points by source: the score chips and the result table 
 function shownSeat() { return G.over || UI.across == null ? UI.view : UI.across; }   /* whose side of the table is in front of me */
 function trackerEl() {   /* the strip: where I am and when */
   var s = shownSeat(), n = G.seats[s].name, my = isHuman(s) && G.seats.filter(function (x) { return x.human; }).length < 2, est = my ? 'Your estate' : n + '\'s estate';
-  var where = G.over ? est : !phoneTabs() ? (UI.across == null ? (my ? 'Your turn' : n + '\'s turn') : n + '\'s turn, ' + est) : UI.tab === 'market' ? 'The market' + (UI.across == null ? '' : ', ' + n + '\'s turn') : est;
+  var where = G.over ? est : !phoneTabs() ? (UI.across == null ? (isHuman(VB.actor(G)) && G.seats.filter(function (x) { return x.human; }).length < 2 ? 'Your turn' : G.seats[VB.actor(G)].name + '\'s turn') : n + '\'s turn, ' + est) : UI.tab === 'market' ? 'The market' + (UI.across == null ? '' : ', ' + n + '\'s turn') : est;
   return h('div', { id: 'tt', style: '--sc:' + VB.SEATCOL[s] }, [h('b', { text: where }), h('span', { text: G.over ? 'Game over' : VB.PHASES[Math.min(G.phase, 4)] + ', round ' + Math.min(G.round + 1, nRounds()) + ' of ' + nRounds() })]);
 }
 function sim(m) { var c = VB.fclone(G), s = VB.actor(G), r = VB.performMove(c, m); return r.ok ? { G: c, ev: r.ev, s: s } : null; }
@@ -237,14 +237,14 @@ function rateBefore(m) {
   var R = UI.rate = UI.rate || { got: 0, best: 0, miss: 0, alt: '' };
   if (got >= 1e9) got = best;
   R.got += Math.max(0, got); R.best += Math.max(0, best);
-  if (best - got > R.miss) { R.miss = best - got; R.alt = describe(bm, s).replace(G.seats[s].name + ' ', '').replace(/^(\w+?)s\b/, '$1'); }
+  if (best - got > R.miss) { R.miss = best - got; R.why = whyOf(bm); R.alt = describe(bm, s).replace(G.seats[s].name + ' ', '').replace(/^(\w+?)s\b/, '$1'); }
 }
 function rateLine() {
   var R = UI.rate; UI.rate = null; if (!R || R.best <= 0.5) return { k: 'okay', t: '' };
   var q = R.got / R.best;
   if (q >= 0.85 || R.miss < 1) return { k: 'good', t: '' };
   if (q >= 0.55) return { k: 'okay', t: '' };
-  return { k: 'poor', t: 'Tip: it was better to ' + R.alt + '.' };
+  return { k: 'poor', t: 'Tip: it was better to ' + R.alt + '.' + (R.why ? ' Why: ' + R.why + '.' : '') };
 }
 function rolled(p) { return p.dice[0] + ' and ' + p.dice[1]; }
 function me() { return G.P[UI.view]; }
@@ -303,6 +303,7 @@ function render() {
   renderDock(); renderMarket(); layout(); fitMarket(); renderBar(); renderOpp(); renderEstate(); renderScores();   /* the dock and stalls first: the board takes what they leave */
   autoZoom();
   try { markBest(); } catch (e) { } try { tutStarPaint(); } catch (e) { }
+  if (window.VBPOINT) VBPOINT();
   if (UI.ring) ring(UI.ring);
   try { artApply(); } catch (e) { }
   try { GXH.phase(myTurn() ? helpPhase() : null); } catch (e) { }
@@ -316,7 +317,7 @@ function starWhy(m) {
   var r = sim(m); if (!r) return ''; var s = r.s, pts = 0, sil = 0, wk = 0, what = [];
   r.ev.forEach(function (ev) { if (ev.p !== s) return; if (ev.e === 'score') { pts += ev.n; if (WHY[ev.why] && what.indexOf(WHY[ev.why]) < 0) what.push(WHY[ev.why]); } if (ev.e === 'silver' && ev.n > 0) sil += ev.n; if (ev.e === 'workers' && ev.n > 0) wk += ev.n; });
   var cost = m.w ? ', costs ' + m.w + ' worker' + (m.w > 1 ? 's' : '') : '';
-  var gain = (pts ? '+' + pts + ' pts' + (what.length ? ', ' + what.join(', ') : '') : '') + (sil ? (pts ? ', ' : '') + '+' + sil + ' silver' : '');
+  var gain = (pts ? '+' + pts + (pts === 1 ? ' point' : ' points') + (what.length ? ', ' + what.join(', ') : '') : '') + (sil ? (pts ? ', ' : '') + '+' + sil + ' silver' : '');
   if (m.k === 'take' || m.k === 'grab' || m.k === 'buy') {
     var t = m.k === 'buy' ? G.black[m.slot] : G.depots[m.v][m.slot], si = r.G.P[s].store.length - 1;
     var fits = VB.validMoves(r.G).some(function (x) { return x.k === 'place' && x.s === si && !x.w; });
@@ -488,6 +489,7 @@ function renderDock() {   /* the seat in front of me: mat (storage, goods), the 
   if (G.over && !UI.busy) { add('resB', '', 'See the result', showResult); return; }
   if (!mt) { if (!G.over && !isHuman(a)) add('skipTurnB', '.alt', 'Skip to my turn', function () { UI.quick = true; gateOff(); }); add('goon', '', 'Tap to go on', gateOff); return; }
   if (phoneTabs()) { var out = UI.tab === 'market'; add(out ? 'tab-estate' : 'tab-market', '.alt.walk', out ? 'Back to my estate' : 'To the market', function () { UI.tab = out ? 'estate' : 'market'; render(); }); }
+  if (UI.undo && UI.undo.length) add('undoB', '.alt', 'Undo', undoMove);
   if (top) {
     if (top.t === 'castle') add('wkxB', '.alt', 'Hire workers', function () { doMove({ k: 'workers', die: 'x', w: 0 }); });
     if (top.t !== 'discard') add('skipB', '.alt', 'Skip', function () { doMove({ k: 'skip' }); });
@@ -503,6 +505,9 @@ function storeLegal(i) {
   if (top && top.t === 'discard') return true;
   return VB.validMoves(G).some(function (m) { return m.k === 'place' && m.s === i && bumpOk(m); });
 }
+function whyOf(m) {   /* the reason alone, for the guide line and the after-turn tip */
+  return m ? (starWhy(m).split(': ')[1] || '').split('. ')[0].replace(/\.$/, '').replace(', goods sold', '').replace(/, costs \d+ workers?/, '') : '';
+}
 function promptText() {   /* the one line: at most 12 words */
   if (UI.cap) return UI.cap; if (G.over) return 'Game over. See how the points add up.';
   var a = VB.actor(G); if (!isHuman(a)) return G.seats[a].name + ' is thinking...';
@@ -516,11 +521,12 @@ function promptText() {   /* the one line: at most 12 words */
     return 'Your ' + v + ' can ' + (o.length ? o.join(', ') + ' or ' : 'only ') + 'hire.';
   }
   var m = hints() ? hardMove() : null, w = m && m.w ? 'A worker helps: ' : '';   /* with hints on, the line names the ★ move */
-  if (m && m.k === 'take') return w ? w + 'take the ' + tlabel(G.depots[m.v][m.slot]) + ' from stall ' + m.v + '.' : (far ? 'To the market: your ' + m.v + ' takes the ' : 'Your ' + m.v + ' takes the ') + tlabel(G.depots[m.v][m.slot]) + '.';
-  if (m && m.k === 'buy') return (far ? 'To the market: buy the ' : 'Back lane: buy the ') + tlabel(G.black[m.slot]) + ' for silver.';
-  if (m && m.k === 'place') return 'Tap the ' + tlabel(p.store[m.s]) + ' in storage to build it.';
-  if (m && m.k === 'sell') return (w ? w + 'tap' : 'Tap') + ' your ' + VB.GOODS[m.v] + ' to sell.';
-  if (m && m.k === 'workers') return 'Tap your ' + p.dice[m.die] + ', then swap it for workers.';
+  var wy = whyOf(m), tail = wy ? ': ' + wy + '.' : '.';
+  if (m && m.k === 'take') return w ? w + 'take the ' + tlabel(G.depots[m.v][m.slot]) + ' from stall ' + m.v + tail : (far ? 'At the market, your ' + m.v + ' takes the ' : 'Your ' + m.v + ' takes the ') + tlabel(G.depots[m.v][m.slot]) + tail;
+  if (m && m.k === 'buy') return (far ? 'To the market: buy the ' : 'Back lane: buy the ') + tlabel(G.black[m.slot]) + ' for silver' + tail;
+  if (m && m.k === 'place') return 'Tap the ' + tlabel(p.store[m.s]) + ' in storage to build' + tail;
+  if (m && m.k === 'sell') return (w ? w + 'tap' : 'Tap') + ' your ' + VB.GOODS[m.v] + ' to sell' + tail;
+  if (m && m.k === 'workers') return 'Tap your ' + p.dice[m.die] + ', then swap it for workers to change dice later.';
   return UI.mode === 'lesson' && G.nPhases > 1 ? 'Your turn. The goal is at the top.' : 'Your turn. Tap a die to see what it can do.';
 }
 function renderScores() {
@@ -667,12 +673,12 @@ var WHY = { region: 'region full', colour: 'colour finished', animals: 'animals'
 function doMove(m) {
   if (!m || UI.busy) return Promise.resolve(); var mine = UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); popsOff(); noteOff(); UI.ring = null;
   var s = VB.actor(G), src = srcFor(m, s), vp0 = G.P.map(function (p) { return p.vp; }), riv = !isHuman(s), parts = [], prevCell = UI.lastCell; UI.wasBuild = isHuman(s) && VB.validMoves(G).some(function (x) { return x.k === 'place'; });
-  try { if (isHuman(s) && GX.undo) { } } catch (e) { }
+  if (m.k === 'end') UI.undo = []; else if (isHuman(s) && (UI.mode === 'quick' || UI.mode === 'story')) (UI.undo = UI.undo || []).push({ g: JSON.stringify(G), u: JSON.stringify({ evs: UI.evs, bump: UI.bump, chain: UI.chain, lastCell: UI.lastCell, die: UI.die }) });
   try { if (hints()) rateBefore(m); } catch (e) { }
-  var said = m.k === 'end' || m.k === 'skip' ? '' : describe(m, s).replace(/^You (\w+?)s\b/, 'You $1'), r = VB.performMove(G, m); if (!r.ok) { sfx('bad'); toast('That does not fit there.'); render(); return Promise.resolve(); }
+  var said = m.k === 'end' || m.k === 'skip' ? '' : describe(m, s).replace(/^You (\w+?)s\b/, 'You $1'), r = VB.performMove(G, m); if (!r.ok) { if (UI.undo) UI.undo.pop(); sfx('bad'); toast('That does not fit there.'); render(); return Promise.resolve(); }
   r.ev.forEach(function (ev) { if (ev.e === 'score') { srcAdd(ev.p, ev.why, ev.n); srcLogAdd(ev); if (UI.tutAi && ev.p !== 0) { var rt = UI.rvTut = UI.rvTut || { pts: 0, region: 0, colour: 0 }; rt.pts += ev.n; if (ev.why === 'region') rt.region++; if (ev.why === 'colour') rt.colour++; } } });
   if (m.k === 'end' && isHuman(s)) { UI.lastRate = rateLine(); if (hints() && UI.lastRate.t) UI.tip = UI.lastRate.t; }
-  if (said) { var pt = r.ev.reduce(function (n, ev) { return n + (ev.e === 'score' && ev.p === s ? ev.n : 0); }, 0); UI.evs = (UI.evs || []).concat(said + (pt ? ': +' + pt : '')).slice(-3); }
+  if (said) { var pt = r.ev.reduce(function (n, ev) { return n + (ev.e === 'score' && ev.p === s ? ev.n : 0); }, 0); UI.evs = (UI.evs || []).concat(said + (pt ? ': +' + pt + (pt === 1 ? ' point' : ' points') : '')).slice(-3); }
   if (UI.die != null && G.P[s].used[UI.die]) UI.die = null;
   if (UI.bump && typeof m.die === 'number' && G.P[s].used[m.die]) delete UI.bump[m.die]; if (m.k === 'end') UI.bump = {};
   UI.busy = true; UI.sel = null;
@@ -698,9 +704,9 @@ function doMove(m) {
       if (ev.e === 'silver') return gain('r-silver', (ev.n > 0 ? '+' : '') + ev.n + ' silver', why0);
       if (ev.e === 'workers') return gain('r-workers', (ev.n > 0 ? '+' : '') + ev.n + (Math.abs(ev.n) === 1 ? ' worker' : ' workers'), ev.n < 0 ? 'die changed' : why0);
       if (ev.e === 'score') {
-        sfx('score'); var why = '+' + ev.n + ' ' + (WHY[ev.why] || 'points'), at = ev.cell != null && rectOf('ec-' + ev.cell) || rectOf('prompt');
+        sfx('score'); var why = '+' + ev.n + (ev.n === 1 ? ' point' : ' points') + (WHY[ev.why] ? ', ' + WHY[ev.why] : ''), at = ev.cell != null && rectOf('ec-' + ev.cell) || rectOf('prompt');
         if (ev.why === 'region' && ev.cell != null) { var bz = VB.PHASE_BONUS[Math.min(4, G.phase)]; flashRegion(ev.cell); if (!riv) why += ' (' + (ev.n - bz) + ' size, ' + bz + ' early)'; }
-        if (riv) gain('', ev.why === 'goods' ? '+' + ev.n + ' points' : why); else popAt(at, why);
+        if (riv) gain('', why); else popAt(at, why);
         return flyPts(at, scoreEl(ev.p), '+' + ev.n).then(function () { UI.vpHold && (UI.vpHold[ev.p] += ev.n); renderOpp(); return wait(animMs(250)); });
       }
       if (ev.e === 'end') sfx('end');
@@ -714,6 +720,10 @@ function doMove(m) {
     var tp = pend(); if (!riv && tp && (tp.t === 'grab' || tp.t === 'ship')) UI.tab = 'market';   /* this choice can only be made there */
     render(); schedule(); try { coachCheck(m, s, r.ev); } catch (e) { }
   });
+}
+function undoMove() {
+  if (UI.busy || !UI.undo || !UI.undo.length) return; var x = UI.undo.pop();
+  G = JSON.parse(x.g); Object.assign(UI, JSON.parse(x.u)); UI.sel = null; UI.cap = ''; UI.ring = null; UI.moveSeq++; popsOff(); noteOff(); closeTile(); save(); render();
 }
 function onTurnChange() {   /* what happens to the table between turns, one step and one tap each; then the next seat */
   var a = VB.actor(G), g0 = G, q = [], n = UI.moveSeq; UI.busy = true; UI.bump = {};
@@ -747,12 +757,12 @@ function startGame(o) {
   var n = o.n || 2, seats = [];
   for (var i = 0; i < n; i++) seats.push(i === 0 ? { name: o.myName || 'You', human: true } : { name: (o.names && o.names[i]) || VB.SEATNAME[i], human: !!(o.hot && o.hot[i]), ai: o.ai || 'normal', style: o.style || null });
   G = VB.newGame({ n: n, teams: !!o.teams, seed: o.seed, phases: o.phases || 5, rounds: o.rounds, seats: seats, bonus: o.bonus, noBlack: o.noBlack });
-  UI.view = 0; UI.sel = null; UI.die = null; UI.chain = 0; UI.busy = false; UI.across = null; UI.vpHold = null; UI.ring = null; UI.tip = ''; UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); if (o.mode !== 'lesson') try { UI.hintsOn = localStorage.getItem('vob_hints') !== '0'; } catch (e) { } UI.autoZ = null; UI.mode = o.mode || 'quick'; UI.camp = UI.mode === 'story'; UI.lastHuman = -1; UI.moveN = 0; UI.starN = 0;
+  UI.view = 0; UI.undo = []; UI.sel = null; UI.die = null; UI.chain = 0; UI.busy = false; UI.across = null; UI.vpHold = null; UI.ring = null; UI.tip = ''; UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); if (o.mode !== 'lesson') try { UI.hintsOn = localStorage.getItem('vob_hints') !== '0'; } catch (e) { } UI.autoZ = null; UI.mode = o.mode || 'quick'; UI.camp = UI.mode === 'story'; UI.lastHuman = -1; UI.moveN = 0; UI.starN = 0;
   $('#start').hidden = true; $('#rs').hidden = true; $('#tv').hidden = true;
 
   UI.quick = false; UI.cap = ''; UI.evs = []; UI.pinTab = null; UI.tab = 'estate'; UI.bump = {}; FEEL.cam = { z: 1, x: 0, y: 0 }; save(); render(); musSync(); sfx('dice'); hintSync(); if (UI.mode === 'quick' && !UI.fast && !QS.get('scn')) showGoal(); else rollTray(); schedule();
 }
-function resume() { try { G = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { G = null; } if (!G) return showTitle(); UI.mode = 'quick'; UI.camp = false; UI.busy = false; UI.across = null; UI.cap = ''; UI.tab = 'estate'; $('#start').hidden = true; render(); musSync(); schedule(); }
+function resume() { try { G = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { G = null; } if (!G) return showTitle(); UI.mode = 'quick'; UI.camp = false; UI.busy = false; UI.undo = []; UI.across = null; UI.cap = ''; UI.tab = 'estate'; $('#start').hidden = true; render(); musSync(); schedule(); }
 function marginLine(won) {   /* the words match the gap: never 'close one' after a 50-point loss */
   var vs = G.P.map(function (p) { return p.vp; }), me = vs[0], others = vs.slice(1), ref = won ? Math.max.apply(null, others) : Math.max.apply(null, vs);
   var n = Math.abs(me - ref), set = won ? VSTORY.quickWin : VSTORY.quickLose, k = n <= 8 ? 'close' : n <= 25 ? 'clear' : 'big';
