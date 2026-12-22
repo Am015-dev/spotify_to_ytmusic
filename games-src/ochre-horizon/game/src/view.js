@@ -95,13 +95,15 @@ function rivalMat(p, one) {
     '<span class="rcards">' + (one ? near.map(function (x) { return k[x].length ? '<span class="rk">' + k[x].slice(-7).map(function (id) { return '<span class="mp ' + C[id].type + '">' + OHPIC.pic(id) + '</span>'; }).join('') + '</span>' : ''; }).join('') : '<b>' + P.played.length + ' cards</b>') + '</span></button>';
 }
 function pile(r, n) { var s = '', big = r === 'mc' ? Math.floor(n / 10) : 0, i; for (i = 0; i < Math.min(big, 8); i++) s += A.cube('mc', 10); n = r === 'mc' ? n % 10 : n; var ones = r === 'mc' ? Math.floor(n / 5) : 0; for (i = 0; i < ones; i++) s += A.cube('mc', 5); n = r === 'mc' ? n % 5 : n; for (i = 0; i < Math.min(n, 20); i++) s += A.cube(r, r === 'mc' ? 1 : undefined); return s; }
+// the phone's small mat: a heap that grows with the store (1, 2-3, 4-7, 8 and more), an empty place when there is nothing
+function heap(r, n) { var k = n > 7 ? 4 : n > 3 ? 3 : n > 1 ? 2 : 1, s = '', i; for (i = 0; i < k; i++) s += A.cube(r); return '<span class="heap h' + k + (n ? '' : ' none') + '">' + s + '</span>'; }
 function canGreen() { return myTurn() && P0().plant >= OH.greenCost(0) && OH.legalSpaces(0, 'greenery').length > 0; }
 function canHeat() { return myTurn() && P0().heat >= 8 && OH.G.temp < OH.TEMP_MAX; }
 function myMat(v) {
   var P = P0(), c = OH.card(P.corp), W = v || P;
   $('mat').innerHTML = '<button id="me" aria-label="My company and cards">' + (c ? '<span class="mp auto" style="--k:#d9a24a">' + OHPIC.pic(P.corp) + '</span>' + (L.wide ? '<b>' + esc(c.name) + '</b>' : '<small style="font-size:14px;font-weight:700">Cards ' + P.played.length + '</small>') : '') + '</button>' + RL.map(function (r) {
     var pr = W.prod[r], ready = r === 'plant' && canGreen() || r === 'heat' && canHeat(), tr = '<span class="trk">', k; for (k = 0; k <= 10; k++) tr += '<i class="' + (k === Math.max(0, Math.min(10, pr)) ? 'at' : '') + '"></i>'; tr += '</span>';
-    return '<button class="well ' + r + (ready ? ' ready' : '') + (UI.ring['r:' + r] ? ' chg' : '') + '" data-res="' + r + '" aria-label="' + A.RES[r].name + ' ' + W[r] + ', production ' + pr + '">' + (L.wide ? '<span class="pr">' + (r === 'mc' ? '+' + P.tr + ' ' + sgn(pr) : sgn(pr)) + '</span>' + tr + '<span class="pile">' + pile(r, W[r]) + '</span>' : '') + '<span class="n">' + A.cube(r) + '<span data-n="' + r + '">' + W[r] + '</span></span>' + (L.wide ? '<span class="pr" style="color:inherit">' + A.RES[r].name + '</span>' : '<span class="pr">' + (r === 'mc' ? '+' + (P.tr + pr) : sgn(pr)) + '</span>') + '</button>';
+    return '<button class="well ' + r + (ready ? ' ready' : '') + (UI.ring['r:' + r] ? ' chg' : '') + '" data-res="' + r + '" aria-label="' + A.RES[r].name + ' ' + W[r] + ', production ' + pr + '">' + (L.wide ? '<span class="pr">' + (r === 'mc' ? '+' + P.tr + ' ' + sgn(pr) : sgn(pr)) + '</span>' + tr + '<span class="pile">' + pile(r, W[r]) + '</span>' : '') + '<span class="n">' + (L.wide ? A.cube(r) : heap(r, W[r])) + '<span data-n="' + r + '">' + W[r] + '</span></span>' + (L.wide ? '<span class="pr" style="color:inherit">' + A.RES[r].name + '</span>' : '<span class="pr">' + (r === 'mc' ? '+' + (P.tr + pr) : sgn(pr)) + '</span>') + '</button>';
   }).join('');
 }
 function myHand() {
