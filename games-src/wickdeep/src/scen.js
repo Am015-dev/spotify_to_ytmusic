@@ -1,5 +1,6 @@
 // Wickdeep scenarios: maps of our own design. Story, cast, choices and the campaign map live in story.js.
-// Map key (one character per hex, odd rows sit half a hex to the right): ' ' or '#' wall, '.' floor, 'S' hero start, 'D' door,
+// Map key (one character per hex, odd rows sit half a hex to the right): ' ' or '#' wall, '.' floor, 'S' hero start, 'D' door, 'L' barred door, 'P' floor plate (end a walk on it: every barred door opens),
+// start [{dmg|crs|bless|cond}] what every hero starts with, treasure [{gold|item|xp|heal|rand:1 = a random item}],
 // 'o' pillar/crate (blocks), '^' trap, '~' brine (hurts a little), ':' rubble (2 moves), '$' coin, 'T' treasure, 'X' exit,
 // letters = monsters from the legend: n:[2 heroes, 3 heroes, 4 heroes] with 'n' normal, 'e' elite, '-' none.
 // Uppercase legend letters: B boss, A objective to smash, W/H/N a story ally (escort / protect).
@@ -98,9 +99,10 @@
   add({ n: 'Loom Hollow', act: 2, side: 1, reg: 'loom', place: 'The weavers\' hall', kind: 'Light the candles', mins: 25, goal: { t: 'light', n: 4, by: [4, 5, 5], text: 'Have 4 candles burning at once' },
     intro: ['Wren: Eleven weavers went to work on Monday and have not come home. Their looms are still running.', 'Wren: Webs burn. So does everything else in there, so mind your sleeves.'],
     outro: ['Under the webs: eleven weavers, asleep, tucked in like children.', 'One of them says something had been humming to them. In a very low voice.'],
+    treasure: [{ rand: 1 }],
     lines: { start: ['Ratter: Do not stop in the white stuff. I have lost good boots that way.', 'Lamp: Four at once. They burn for four rounds. I have done the sum and I do not like it.'], door: [['Ringer: The looms are weaving something. It has sleeves.']] },
     ev: [{ on: 'round', n: 4, say: 'Ratter: Up! Look up! It was on the ceiling!', do: [['spawn', 'spider', 'e', 'z'], ['snuff']] }],
-    map: ['  .S.S.  ', ' ..S.S.  ', '  .C...  ', '##D##D## ', '.f.o.f.. ', 'c.f.o.fc ', '.s..f..o ', 'ff.z%ff. ', '.o.f..u. ', 'c.f.o.f.c', '..f.s.J  ', ' ..$..   '],
+    map: ['  .S.S.  ', ' ..S.S.  ', '  .C...  ', '##D##D## ', '.f.o.f.. ', 'c.f.o.fc ', '.s..f..o ', 'ff.z%ff. ', '.o.f..u. ', 'c.f.o.f.c', '..f.s.J  ', ' ..T..   '],
     legend: { J: M('mole', '-', 'n', 'n'), '%': { ob: 'note', id: 'n06' }, C: { ob: 'candle', lit: 4 }, c: { ob: 'candle' }, f: { web: 1 }, z: { mark: 'z' }, s: M('spider', 'n', 'n', 'e'), u: M('ooze', 'n', 'n', 'e') },
     unlock: [], reward: { gold: 10, items: ['i27'] } });
 
@@ -132,17 +134,17 @@
     legend: { N: { ally: 'ansel' }, v: { t: 'pit' }, p: { mark: 'p' }, z: { mark: 'z' }, y: M('nun', '-', 'n', 'n'), b: M('bat', 'n', 'n', 'e'), a: M('monk', 'n', 'n', 'e') },
     unlock: [13, 30, 31], reward: { gold: 15 } });
 
-  add({ n: "The Abbot's Library", act: 3, needs: 'free', reg: 'ink', place: 'The abbey library', kind: 'Find three books', mins: 30, goal: { t: 'loot', n: 3, text: 'Find the three volumes of the journal' },
+  add({ n: "The Abbot's Library", act: 3, needs: 'free', note: 'Three doors are barred. End a walk on the floor plate to open it.', reg: 'ink', place: 'The abbey library', kind: 'Find three books', mins: 30, goal: { t: 'loot', n: 3, text: 'Find the three volumes of the journal' },
     intro: ['Ansel: Three volumes. He split them up so that he would not read them again by accident.', 'Wren: The shelves are damp. The books have started to bleed.'],
     outro: ['Corvane\'s hand, very neat: "Agreed this night, for one hundred years." Two names below it.', 'Wren: That is my grandfather\'s writing. He made his W like a boat.'],
     lines: { start: ['Ansel: No talking, please. Sorry. Habit.', 'Lamp: I can see three steps. After that it is all just an opinion.'], door: [['Ringer: The books are whispering. It is only names. It is all names.'], ['Ansel: This was my desk. I left a letter here. Do not read it. ... Did you read it?']] },
-    treasure: [{ gold: 20 }, { item: 'i22' }, { gold: 20 }],
+    treasure: [{ xp: 8 }, { item: 'i22' }, { rand: 1 }],
     ev: [{ on: 'chest', n: 2, say: 'Corvane: That one is private. Shelves, if you please.', do: [['rubble', 'r'], ['spawn', 'hush', 'n', 'z']] }],
-    map: ['.S.S.   ', '..S.S.  ', ' h..h.  ', '#D###D# ', '.h.a.hT ', '...hh...', '.hr..b. ', '..rh.h..', '.h.o%.h.', '#D####D#', '.h.z... ', 'T.h.&h. ', '.c.h..hT', ' ..j..  '],
+    map: ['.S.S.   ', '..S.S.  ', ' h..h.  ', '#L###D# ', '.h.a.hT ', '...hh...', '.hr..b. ', '..rh.h..', '.h.o%P..', '#L####L#', '.h.z... ', 'T.h.&h. ', '.c.h..hT', ' ..j..  '],
     legend: { '%': { ob: 'note', id: 'n08' }, '&': { ob: 'note', id: 'n09' }, h: { ob: 'shelf' }, r: { mark: 'r' }, z: { mark: 'z' }, a: M('hush', 'n', 'n', 'n'), b: M('monk', 'n', 'n', 'e'), j: M('bat', '-', 'n', 'n'), c: M('monk', 'n', 'n', 'e') },
     unlock: [16, 29], reward: { gold: 15 } });
 
-  add({ n: 'The Ink Wells', act: 3, needs: 'smash', reg: 'ink', place: 'Below the library', kind: 'Clear the wells', mins: 30, goal: { t: 'kill', text: 'Beat everything that climbs out of the ink' },
+  add({ n: 'The Ink Wells', act: 3, needs: 'smash', start: [{ cond: 'mud' }], reg: 'ink', place: 'Below the library', kind: 'Clear the wells', mins: 30, goal: { t: 'kill', text: 'Beat everything that climbs out of the ink' },
     intro: ['The pieces of the bell went into the ink wells. They are still ringing. Something is collecting them.', 'Wren: If that thing puts my grandfather\'s bell back together I shall be extremely cross.'],
     outro: ['The last one coughs up a key and goes flat. A key to the cloister.', 'Wren: Thank you. That is disgusting. Thank you.'],
     lines: { start: ['Lamp: The ink is moving against the slope.', 'Ratter: I counted four wells. Now it is five.'], door: [['Ringer: It has a bit of the bell inside it. I can hear it. It is a flat B.'], ['Warden: Shelves on both sides. Put one on top of something.']] },
@@ -172,14 +174,15 @@
   add({ n: 'The Bilge Kennels', act: 3, side: 1, needs: 'hobb', reg: 'kennel', place: 'Under Hobb\'s old barge', kind: 'Free or fight', mins: 25, goal: { t: 'kill', text: 'Clear the kennels' },
     intro: ['Hobb: I bred these. Good dogs, all of them, with very bad manners.', 'Hobb: The Abbey feeds them now. Get a cage open before it gets itself open, and they might remember who they were.'],
     outro: ['Hobb: That one is called Biscuit. She bit a bishop once. Take my stash. She likes you.'],
+    treasure: [{ rand: 1 }],
     lines: { start: ['Hobb: Speak to them low. Do not smile. They think it is teeth.', 'Ratter: I am good with animals. Mostly I catch them.'], door: [['Hobb: Easy, girl. Easy. No? No. Right, run.'], ['Ratter: That chest is breathing.']] },
     ev: [{ on: 'round', n: 3, say: 'Hobb: That is the feeding bell! They will all be coming!', do: [['spawn', 'hound', 'n', 'z'], ['spawn', 'bandit', 'n', 'y']] }],
-    map: ['   .S.S.  ', '  .S..S.  ', '###D##D## ', ' .c.. .c. ', '..a.o.b.. ', ' .o.z.o.. ', ' c..o..c. ', ' ..h%..a. ', '..o.y.o.. ', '###D##D###', '  ..q...m ', '  .$..o.  '],
+    map: ['   .S.S.  ', '  .S..S.  ', '###D##D## ', ' .c.. .c. ', '..a.o.b.. ', ' .o.z.o.. ', ' c..o..c. ', ' ..h%..a. ', '..o.y.o.. ', '###D##D###', '  ..q...m ', '  .T..o.  '],
     legend: { '%': { ob: 'note', id: 'n11' }, c: { ob: 'cage', at: 4, m: 'hound' }, z: { mark: 'z' }, y: { mark: 'y' }, a: M('hound', 'n', 'n', 'e'), h: M('hound', '-', 'n', 'n'), b: M('bandit', 'n', 'n', 'n'), q: M('bandit', '-', 'n', 'n'), m: M('mimic', 'n', 'n', 'e') },
     unlock: [], reward: { gold: 30, items: ['i30'] } });
 
   // ===== ACT IV · The Last Candle: it comes to be paid =====
-  add({ n: 'The Tide Steps', act: 4, reg: 'locks', place: 'The harbour steps', kind: 'Hold out', mins: 30, goal: { t: 'survive', n: 10, reinf: 3, text: 'Hold the steps for 10 rounds' },
+  add({ n: 'The Tide Steps', act: 4, start: [{ dmg: 2 }], reg: 'locks', place: 'The harbour steps', kind: 'Hold out', mins: 30, goal: { t: 'survive', n: 10, reinf: 3, text: 'Hold the steps for 10 rounds' },
     intro: ['The sea has come up eleven steps since noon. It is black, and it is not in a hurry.', 'Wren: Hold it here. I need the evening.'],
     outro: ['On the twelfth step the water stops, as if it had remembered something.', 'Wren: It is not beaten. It is going round.'],
     lines: { start: ['Warden: The current drags down. Let it take them, not you.', 'Hobb: I have seen tides. That is not a tide. Tides have somewhere to be.'] },
@@ -188,12 +191,12 @@
     legend: { J: M('crab', '-', 'n', 'n'), v: { cur: 1 }, w: { cur: 2 }, k: { ob: 'barrel' }, z: { mark: 'z' }, I: { ob: 'candle', lit: 99, if: 'read' }, C: { ob: 'altar', if: 'read' }, t: M('thrall', 'n', 'n', 'e'), u: M('ooze', 'n', 'n', 'n') },
     unlock: [19, 32], unlockIf: { free: [22] }, reward: { gold: 20 } });
 
-  add({ n: 'The Wax Catacombs', act: 4, reg: 'wax', place: 'Below the vats', kind: 'Smash the idols', mins: 30, goal: { t: 'objs', n: 2, text: 'Smash the two wax idols' }, gf: { snuffed: { n: 1, text: 'Smash the wax idol' } },
+  add({ n: 'The Wax Catacombs', act: 4, start: [{ crs: 2 }], note: 'One door is barred. End a walk on the floor plate to open it.', reg: 'wax', place: 'Below the vats', kind: 'Smash the idols', mins: 30, goal: { t: 'objs', n: 2, text: 'Smash the two wax idols' }, gf: { snuffed: { n: 1, text: 'Smash the wax idol' } },
     intro: ['Wren: Under the vats there is another cellar. She poured the big ones down there.', 'Wren: They are of us. The whole town, life size. It has been wearing them in.'],
     outro: ['The idols run down into the drain. One of them had Wren\'s face, and had been given kind eyes.'],
     lines: { start: ['Lamp: That is the baker. That is the baker\'s mother. That is... I would like to go on, please.', 'Ringer: They are breathing in. They have not breathed out yet.'], door: [['Matron: Is that my candle I can smell, little lights?'], ['Warden: That one is me. It is standing its watch. It is awake.']] },
     ev: [{ on: 'obj', n: 1, say: 'Matron: Not him! Not my tall one! Children, out with the lights!', do: [['snuff'], ['spawn', 'wight', 'n', 'z']] }],
-    map: ['  .S.S.  ', ' .S.C.S. ', '##D###D##', '.a.#.b.. ', ' ..#.o.c.', '.oc#...o.', ' .A#.b.. ', '..o#o.E. ', ' ...#... ', '#D###D###', ' ..y.o.. ', '.o..z..d.', ' .x.$..  '],
+    map: ['  .S.S.  ', ' .S.C.S. ', '##D###D##', '.a.#.b.. ', ' ..#.o.c.', '.oc#...o.', ' .A#.b.P ', '..o#o.E. ', ' ...#... ', '#L###D###', ' ..y.o.. ', '.o..z..d.', ' .x.$..  '],
     legend: { E: { ifnot: 'snuffed', obj: { n: 'Wax Idol', hp: 5, per: 2 } }, C: { ob: 'candle', lit: 4 }, c: { ob: 'candle' }, z: { mark: 'z' }, y: { ob: 'candle', lit: 99, if: 'tallow' }, x: { ally: 'sweeper', if: 'broom' }, A: { obj: { n: 'Wax Idol', hp: 5, per: 2 } }, a: M('wight', 'n', 'n', 'e'), b: M('ghoul', 'n', 'n', 'n'), d: M('mother', '-', 'n', 'n') },
     unlock: [20, 33], reward: { gold: 20 } });
 
@@ -215,7 +218,7 @@
     legend: { '%': { ob: 'note', id: 'n13' }, B: { boss: 'unlit', hpx: 0.35 }, C: { ob: 'candle', lit: 4 }, c: { ob: 'candle' }, z: { mark: 'z' }, e: Object.assign({ if: 'ended' }, M('hush', 'n', 'n', 'n')), u: { ally: 'choirman', if: 'home' }, x: { ob: 'candle', lit: 99, if: 'tallow' }, y: { ob: 'altar', if: 'chair' }, h: M('hush', '-', 'n', 'e'), k: M('bat', 'n', 'n', 'e') },
     unlock: [], reward: { gold: 50 } });
 
-  add({ n: 'The Hush Market', act: 4, side: 1, needs: 'free', reg: 'market', place: 'The market with no noise', kind: 'Hunt the voice seller', mins: 25, goal: { t: 'hunt', s: 'Beat the seller', text: 'Beat the Voice Seller' },
+  add({ n: 'The Hush Market', act: 4, side: 1, needs: 'free', start: [{ crs: 2 }], reg: 'market', place: 'The market with no noise', kind: 'Hunt the voice seller', mins: 25, goal: { t: 'hunt', s: 'Beat the seller', text: 'Beat the Voice Seller' },
     intro: ['Ansel: We woke up without our voices. Somebody had already sold them.', 'Ansel: There is a market. You can walk through it, if you walk softly. The seller sits at the back.'],
     outro: ['The jars break one after another. From the hill, three hundred men clear their throats.'],
     lines: { start: ['Ansel: They are not asleep out of tiredness. They are asleep so as not to hear.', 'Ratter: Loveliest market I was ever in. Nobody shouting prices.'], door: [['Veil: That jar is mine. Leave it.', 'Lamp: Every jar has a name on it. Some of them are children\'s names.']] },
@@ -247,7 +250,7 @@
     intro: ['Lamp: A hundred years of oil and wax, all written down. I have never been let into the back room.', 'Lamp: Two books. Red spine, and a black one nobody admits to.'],
     outro: ['Lamp: Wax received, ten crates. Paid: one. One what? It never says one what.'],
     lines: { start: ['Lamp: Please do not push the shelves over. Unless you must. Then please push hard.', 'Ringer: I cannot see the far wall. Can you see the far wall?'], door: [['Lamp: Somebody has been reading in the dark. Look at the pages. They are wet.'], ['Warden: That noise was a book closing.']] },
-    treasure: [{ gold: 10 }, { item: 'i21' }],
+    treasure: [{ xp: 6 }, { item: 'i21' }],
     ev: [{ on: 'chest', n: 1, say: 'Lamp: The ink is coming off the pages. It is coming off all of the pages!', do: [['spawn', 'ooze', 'n', 'z'], ['spawn', 'bat', 'n', 'y']] }],
     map: ['.S.S.   ', '..S.S   ', '.h.h.   ', '##D##   ', '.h...h. ', '...a.h.T', '.h.h... ', '..y..b. ', '.hhh.h. ', '#D###D##', '...h.z..', '.T.h..c.', '.....h. '],
     legend: { h: { ob: 'shelf' }, z: { mark: 'z' }, y: { mark: 'y' }, a: M('hush', 'n', 'n', 'n'), b: M('ooze', 'n', 'n', 'e'), c: M('bat', '-', 'n', 'n') },

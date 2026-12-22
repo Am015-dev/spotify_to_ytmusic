@@ -21,7 +21,7 @@ for (const s of D.SCEN_LIST) {
     const lost = Object.keys(h).filter(k => !S[k] && h[k].t !== 'pit' && !(h[k].t === 'o' && !h[k].ob)); if (lost.length) errs.push('flags ' + fi + ': cannot walk to ' + lost.map(k => { const p = E.P(k); return 'r' + p[1] + 'c' + (p[0] + (p[1] - (p[1] & 1)) / 2); }).join(' '));
   });
   const shape = s.map.map(r => r.replace(/[^ #]/g, '.')).join('|'); if (shapes[shape]) errs.push('same outline as ' + shapes[shape]); shapes[shape] = s.id;
-  s.map.join('').split('').forEach(c => { if (/[a-zA-Z]/.test(c) && !'SDTXo'.includes(c) && !s.legend[c]) errs.push('no legend ' + c); });
+  s.map.join('').split('').forEach(c => { if (/[a-zA-Z]/.test(c) && !'SDTXoLP'.includes(c) && !s.legend[c]) errs.push('no legend ' + c); });
   if (s.goal.t === 'loot' && (s.map.join('').split('T').length - 1) < s.goal.n) errs.push('not enough T');
   if ((s.goal.t === 'escape' || s.goal.t === 'reach') && !s.map.join('').includes('X')) errs.push('no X');
   if (s.goal.t === 'light' && Object.values(m.hex).filter(h => h.ob && h.ob.t === 'candle').length < s.goal.n) errs.push('not enough candles');

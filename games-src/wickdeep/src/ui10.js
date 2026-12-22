@@ -56,7 +56,7 @@
   var ban = document.createElement('div'); ban.id = 'sbanner'; ban.setAttribute('role', 'status'); ban.hidden = true; document.body.appendChild(ban);
   function banner(html) { ban.innerHTML = html; ban.hidden = false; ban.classList.remove('off'); clearTimeout(banner.t); banner.t = setTimeout(function () { ban.classList.add('off'); banner.t = setTimeout(function () { ban.hidden = true; }, 500); }, 2200); }
   window.WD_BANNER = banner;
-  // lines at doors, finds, bosses: ui21
+  // lines at doors, finds, bosses: place.js
   // ---------- outro + choice on the result screen ----------
   var _res = showResult; showResult = function () {
     var id = G && G.sc, won = G && G.done && G.done.won, tut = UI.tut || UI.room, was = CAMP && CAMP.done[id];

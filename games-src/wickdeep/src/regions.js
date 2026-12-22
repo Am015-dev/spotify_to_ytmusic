@@ -20,7 +20,7 @@
   D.OB_USE = { candle: 'Light it', lever: 'Pull it', barrel: 'Roll it', shelf: 'Push it over', bell: 'Strike it', cage: 'Open it', altar: 'Pray', plank: 'Cut it' };
   D.OB_TIP = { candle: 'Burns for 4 rounds once lit.', lever: 'Moves a gate, the water or the current.', gate: 'Shut. Look for a lever.', barrel: 'Rolls straight away from you, up to 4 hexes. 3 damage to the first one it meets.',
     shelf: 'Blocks sight. Falls away from you: 3 damage to whoever stands behind it.', bell: 'Stuns every foe within 2. One more foe comes. Then it needs 3 rounds.', cage: 'Opened by you, it fights for you. Left alone, it breaks out.',
-    altar: 'Once: every hero within 3 hexes heals 3.', note: 'Walk over it to read it.', plank: 'A hero next to it can cut it. Whoever stands on it falls.' };
+    altar: 'Once: every hero within 3 hexes heals 3.', note: 'Walk over it to read it: 1 XP.', plank: 'A hero next to it can cut it. Whoever stands on it falls.' };
   Object.assign(D.SUMMON, {
     cagehound: { n: 'Freed Hound', tile: 'dk:hound', hp: 5, hpL: 1, mv: 4, atk: 2, act: 'm+0, a+0' },
     waxchild: { n: 'Wax Child', tile: 'dk:rattle', hp: 5, hpL: 1, mv: 3, atk: 2, act: 'm+0, a+0' },
@@ -56,6 +56,7 @@
     init(); var s = sc(G), n = x ? x[G.np - 2] : 0; if (s.water != null) G.water = s.water; if (s.ev) G.evd = {};
     if (s.goal.by) { var k = s.goal.by[G.np - 2]; G.goal = Object.assign({}, s.goal, { n: k, text: s.goal.text.replace(/\d+/, k) }); }
     if (s.gf) Object.keys(s.gf).forEach(function (f) { if (G.flags && G.flags[f]) G.goal = Object.assign({}, s.goal, s.gf[f]); });   // a story choice changes the goal
+    if (s.goal.t === 'free' && G.np === 2) keys(G, function (h) { return h.ob && h.ob.t === 'cage'; }).forEach(function (k) { G.hex[k].ob.at++; });   // two heroes get one round more to reach the cages
     if (!n) return;
     var types = [], r0 = (G.hex[G.starts[0]] || {}).room, used = {}; G.place.forEach(function (p) { used[p.k] = 1; if (p.L.m && !p.L.prey && types.indexOf(p.L.m) < 0) types.push(p.L.m); });
     if (!types.length) return;
@@ -170,7 +171,7 @@
   }
 
   // ---------- walking ----------
-  W.enter = function (G, f, k) { var h = G.hex[k]; if (h.ob && h.ob.t === 'note' && !h.ob.read && f.kind === 'hero') { h.ob.read = 1; ev(G, { e: 'note', id: f.id, n: h.ob.id }); } };
+  W.enter = function (G, f, k) { var h = G.hex[k]; if (h.ob && h.ob.t === 'note' && !h.ob.read && f.kind === 'hero') { h.ob.read = 1; f.sxp += 1; ev(G, { e: 'note', id: f.id, n: h.ob.id }); ev(G, { e: 'xp', id: f.id, n: 1 }); } };
   W.door = function (G) { G.nd = (G.nd || 0) + 1; W.fire(G, 'door', G.nd); };
   // the end of a figure's turn (before its short conditions run out)
   W.turnEnd = function (G, f) { if (!f.pos) return; var h = G.hex[f.pos]; if (h && h.web && !light(f, G) && f.type !== 'spider') { delete h.web; ev(G, { e: 'web', id: f.id }); T.addCond(G, f, 'imm'); } };

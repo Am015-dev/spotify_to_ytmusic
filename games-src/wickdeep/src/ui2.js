@@ -13,6 +13,10 @@ function bonusText(b) {
   return D.COND_NAME[b] || b;
 }
 function condWords(list) { return (list || []).map(function (c) { return D.COND_NAME[c]; }).join(', '); }
+// the signature tricks printed on an attack (shared by every card view)
+function sigMods(a) {
+  var m = []; if (a.cl) m.push('+' + a.cl + ' if it carries the Clapper'); if (a.fetch) m.push('Clapper comes back'); if (a.addShd) m.push('+ your Shield'); if (a.br) m.push('+' + a.br + ' if you broke an obstacle this turn'); return m;
+}
 // one action -> {txt, tag}
 function actText(a, mon) {
   var v = a.v, sgn = function (x) { return mon && a.rel ? (x >= 0 ? '+' + x : '' + x) : x; }, use = a.use ? ' (' + D.EL_NAME[a.use.e] + ': ' + bonusText(a.use.b) + ')' : '';
@@ -27,7 +31,7 @@ function actText(a, mon) {
       if (a.pierce) s += ' · pierce ' + a.pierce;
       if (a.push) s += ' · push ' + a.push; if (a.pull) s += ' · pull ' + a.pull;
       if (a.cond) s += ' · ' + condWords(a.cond);
-      return { txt: s + use };
+      return { txt: s + sigMods(a).map(function (x) { return ' · ' + x; }).join('') + use };
     }
     case 'heal': return { txt: 'Heal ' + v + (a.all ? ' · all in range ' + a.r : a.r ? ' · range ' + a.r : mon ? '' : ' yourself') + use };
     case 'shield': return { txt: 'Shield ' + v + (a.r ? ' · friends in ' + a.r : '') };
@@ -38,7 +42,15 @@ function actText(a, mon) {
     case 'lost': return { tag: 'LOST', lost: 1 };
     case 'summon': return { txt: 'Call ' + (D.SUMMON[a.id] ? D.SUMMON[a.id].n : D.MON[a.id] ? D.MON[a.id].n : a.id) };
     case 'selfc': return { txt: a.c === 'inv' ? 'Hide (foes lose you)' : a.c === 'str' ? 'Get Strong' : D.COND_NAME[a.c] };
-    case 'pers': return { txt: { atk: 'Next ' + a.n + ' hits +' + v, shd: 'Shield ' + v + ' for ' + a.n + ' hits', ret: 'Hit back ' + v + ', ' + a.n + ' times', mov: 'Next ' + a.n + ' moves +' + v }[a.k] };
+    case 'call': return { txt: 'Call the Clapper back' };
+    case 'drag': return { txt: 'Pull every foe in ' + a.r + ' by ' + v };
+    case 'hexes': return { txt: v + ' curses for the foes' };
+    case 'give': return { txt: 'A friend in ' + a.r + ' attacks: ' + v + (a.w > 1 ? ', reach ' + a.w : '') };
+    case 'force': return { txt: 'A foe in ' + a.r + ' hits the foe next to it: ' + v };
+    case 'fmove': return { txt: 'Walk a foe in ' + a.r + ' up to ' + v };
+    case 'dig': return { txt: 'Break an obstacle' + (v > 1 ? ' in ' + v : ' next to you') + (a.bless ? ', get a bless card' : '') + (a.blast ? ', ' + a.blast + ' damage around it' : '') };
+    case 'heap': return { txt: 'Raise an obstacle next to you' };
+    case 'pers': if (a.k === 'spk') return { txt: 'Barbed shield, ' + a.n + ' hits: who hits you from next to you suffers your Shield' }; return { txt: { atk: 'Next ' + a.n + ' hits +' + v, shd: 'Shield ' + v + ' for ' + a.n + ' hits', ret: 'Hit back ' + v + ', ' + a.n + ' times', mov: 'Next ' + a.n + ' moves +' + v }[a.k] };
     case 'recover': return { txt: 'Take back ' + v + ' played card' };
     case 'blessall': return { txt: 'Bless the party' };
     case 'special': return { txt: 'Special ' + v };
@@ -96,13 +108,14 @@ function doorTarget() {
   if (!G || !G.ask || UI.busy || G.done) return null;
   var f = curFig() || E.liveHeroes(G)[UI.tab] || E.liveHeroes(G)[0]; if (!f || !f.pos) return null;
   if (G.figs.some(function (m) { return m.team === 'm' && m.hp > 0 && m.pos && E.seen(G, m.pos); })) return null;
-  var best = null;
-  Object.keys(G.hex).forEach(function (k) { var h = G.hex[k]; if (h.t === 'door' && !h.open) { var d = E.dist(f.pos, k); if (!best || d < best.d) best = { k: k, d: d }; } });
+  var best = null, bars = Object.keys(G.hex).some(function (k) { return G.hex[k].lock; });
+  Object.keys(G.hex).forEach(function (k) { var h = G.hex[k]; if ((h.t === 'door' && !h.open && !h.lock) || (h.plate && bars && E.seen(G, k))) { var d = E.dist(f.pos, k); if (!best || d < best.d) best = { k: k, d: d, plate: !!h.plate }; } });
   return best;
 }
 function doorLine() {
   var dt = doorTarget(); if (!dt || !G.ask) return '';
   var A = G.ask, n = (UI.sel[(E.liveHeroes(G)[UI.tab] || {}).id] || []).length;
+  if (dt.plate) return A.h === 'sel' ? (n ? '' : 'Room clear! End a walk on the floor plate: it opens the barred door.') : A.h === 'move' ? 'Walk to the floor plate and stop on it.' : '';
   if (A.h === 'sel') return n === 0 ? 'Room clear! Pick 2 cards, then walk to the door (gold marker).' : '';
   if (A.h === 'first' || A.h === 'second') return UI.pick ? '' : 'Play a Move half to walk to the door (gold marker).';
   if (A.h === 'move') return A.hexes.indexOf(dt.k) >= 0 ? 'Tap the door hex to open it.' : 'Walk to the door: tap the brightest lit hex.';
@@ -113,9 +126,10 @@ function computeGlow() {
   if (!G || !G.ask || UI.busy) return;
   var dt0 = doorTarget(); if (dt0) UI.doorK = dt0.k;
   var A = G.ask, f = curFig();
-  if (A.h === 'move' || A.h === 'summon' || A.h === 'push') A.hexes.forEach(function (k) { UI.glow[k] = 'mv'; });
+  if (A.h === 'move' || A.h === 'summon' || A.h === 'push' || A.h === 'cmdhex' || A.h === 'dig' || A.h === 'heap') A.hexes.forEach(function (k) { UI.glow[k] = 'mv'; });
   if (A.h === 'start') G.starts.forEach(function (k) { if (!E.figAt(G, k)) UI.glow[k] = 'mv'; });
   if (A.h === 'target') A.ids.forEach(function (id) { var t = E.fig(G, id); UI.glow[t.pos] = 'atk'; UI.tglow[id] = previewHit(f, t, A.a); });
+  if (A.h === 'cmd' || A.h === 'cmdtgt') A.ids.forEach(function (id) { UI.glow[E.fig(G, id).pos] = A.h === 'cmd' && A.a.t === 'give' ? 'heal' : 'atk'; });
   if (A.h === 'heal') A.ids.forEach(function (id) { var t = E.fig(G, id); UI.glow[t.pos] = 'heal'; });
   if (A.h === 'aoe') { if (UI.aoeA !== A) { UI.aoeA = A; UI.aoeI = 0; } var op = A.opts[UI.aoeI] || A.opts[0]; op.hexes.forEach(function (k) { UI.glow[k] = 'aoe'; }); op.ids.forEach(function (id) { var t = E.fig(G, id); UI.glow[t.pos] = 'atk'; UI.tglow[id] = previewHit(f, t, A.a); }); }
   if ((A.h === 'first' || A.h === 'second') && UI.pick) {
@@ -131,7 +145,8 @@ function computeGlow() {
 function hitSum(f, t, a) {
   var bonus = function (k) { var v = 0; (f.armed || []).forEach(function (x) { if (x.k === k) v += x.v; }); (f.pers || []).forEach(function (p) { if (p.k === k && p.n > 0) v += p.v; }); return v; };
   var adv = !!f.cond.str || !!a.adv || bonus('adv') > 0, dis = !!f.cond.mud || !!(a.r && E.dist(f.pos, t.pos) === 1);
-  return { base: a.v + bonus('atk') + (t.cond.poi ? 1 : 0) + WDR.bonus(G, f, t), sh: Math.max(0, E.shieldOf(G, t) - (a.pierce || 0) - bonus('prc')), mode: adv === dis ? 0 : adv ? 1 : -1 };
+  var sig = (a.clapOn ? 3 : 0) + (a.cl && f.clap && f.clap.on === t.id ? a.cl : 0) + (a.br && G.act && G.act.broke ? a.br : 0) + (a.addShd ? E.shieldOf(G, f) : 0);
+  return { near: !!(a.r && E.dist(f.pos, t.pos) === 1), base: a.v + sig + bonus('atk') + (t.cond.poi ? 1 : 0) + WDR.bonus(G, f, t), sh: Math.max(0, E.shieldOf(G, t) - (a.pierce || 0) - bonus('prc')), mode: adv === dis ? 0 : adv ? 1 : -1 };
 }
 function previewHit(f, t, a) {
   var h = hitSum(f, t, a), d = Math.max(0, h.base - h.sh);
@@ -174,12 +189,17 @@ function renderDock0() {
     case 'stunned': setPrompt(H.n + ' is stunned', [{ t: 'OK', cls: 'go', fn: function () { doMove({ t: 'ok' }); } }]); return;
     case 'move': setPrompt(H.n + ': move up to ' + A.v, [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); itemsCol(f); return;
     case 'target': setPrompt(H.n + ': tap a red foe' + (A.left > 1 ? ' (' + A.left + ')' : ''), [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); itemsCol(f); return;
-    case 'start': setPrompt(H.n + ': tap a glowing start hex', []); return;
+    case 'start': setPrompt(H.n + ': tap a glowing start hex', []); if (innerWidth < 700) tray.className = 'hand2'; f.hand.forEach(function (c) { var el = cardEl(c); el.addEventListener('click', function () { toast('First choose where ' + H.n + ' starts.'); }); tray.appendChild(el); }); return;   // my hand lies open while I choose the place
     case 'push': setPrompt(H.n + ': ' + (A.dir > 0 ? 'push' : 'pull') + ' ' + figName(E.fig(G, A.t)) + ' (' + A.n + '): tap a glowing hex', []); return;
     case 'consume': setPrompt(H.n + ': use ' + D.EL_NAME[A.e] + ' for ' + bonusWord(A.b) + '?', [{ t: 'Use', cls: 'go', fn: function () { doMove({ t: 'consume' }); } }, { t: 'No', fn: function () { doMove({ t: 'noconsume' }); } }]); return;
     case 'aoe': { var op = A.opts[UI.aoeI || 0] || A.opts[0]; setPrompt(H.n + ': ' + D.AOE[A.a.aoe].n + ' hits ' + op.ids.length + '. Tap a red hex to turn it', [{ t: 'Attack', cls: 'go', fn: function () { doMove({ t: 'aoe', o: A.opts.indexOf(op) }); } }, { t: 'Rotate', fn: function () { UI.aoeI = ((UI.aoeI || 0) + 1) % A.opts.length; computeGlow(); draw(); renderDock(); } }, { t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); itemsCol(f); return; }
     case 'heal': setPrompt('Heal ' + A.a.v + ': tap a friend', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
     case 'summon': setPrompt('Place your ' + D.SUMMON[A.sid].n, [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
+    case 'cmd': setPrompt(H.n + ': ' + { give: 'which friend attacks?', force: 'which foe strikes for you?', fmove: 'which foe do you walk?' }[A.a.t], [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
+    case 'cmdtgt': setPrompt(figName(E.fig(G, A.a.who)) + ' hits for ' + A.a.v + '. Whom?', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
+    case 'cmdhex': setPrompt('Walk ' + figName(E.fig(G, A.a.who)) + ' to a glowing hex. Traps count.', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
+    case 'dig': setPrompt(H.n + ': tap the obstacle to break', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
+    case 'heap': setPrompt(H.n + ': tap where the obstacle goes', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
     case 'recover': setPrompt('Take one card back', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); A.cs.forEach(function (c) { var el = cardEl(c); el.addEventListener('click', function () { doMove({ t: 'card', c: c }); }); tray.appendChild(el); }); return;
     case 'lrest': setPrompt(H.n + ' rests: lose one card', []); f.disc.forEach(function (c) { var el = cardEl(c); el.addEventListener('click', function () { doMove({ t: 'lose', c: c }); }); tray.appendChild(el); }); return;
     case 'srest': {
@@ -303,7 +323,7 @@ function restCards() {
 function itemsCol(f) {
   var im = E.validMoves(G).filter(function (m) { return m.t === 'item'; }); if (!im.length) return;
   var col = document.createElement('div'); col.className = 'side';
-  im.forEach(function (m) { var it = D.ITEM_BY[f.items[m.i].id], b = document.createElement('button'); b.type = 'button'; b.className = 'itm'; b.innerHTML = artImg('item', it.id) + esc(it.n.split(' ').slice(-1)[0]); b.title = it.n + ': ' + it.text; b.setAttribute('aria-label', 'Use ' + it.n + ': ' + it.text); b.addEventListener('click', function () { doMove(m); toast(it.n + ': ' + it.text); }); col.appendChild(b); });
+  im.forEach(function (m) { var own = f.items[m.i], it = D.ITEM_BY[own.id], b = document.createElement('button'); b.type = 'button'; b.className = 'itm'; b.innerHTML = artImg('item', it.id) + esc(it.n.split(' ').slice(-1)[0]) + (it.ch ? ' x' + (own.n == null ? it.ch : own.n) : ''); b.title = it.n + ': ' + it.text; b.setAttribute('aria-label', 'Use ' + it.n + ': ' + it.text); b.addEventListener('click', function () { doMove(m); toast(it.n + ': ' + it.text); }); col.appendChild(b); });
   $('tray').appendChild(col);
 }
 
@@ -313,10 +333,11 @@ function onBoardTap(k) {
   if (UI.busy) { UI.quick = true; return; }
   if (PLACE.tap(k) || TURN.tap(k)) return;
   var A = G.ask;
-  if (A && (A.h === 'move' || A.h === 'summon' || A.h === 'push') && A.hexes.indexOf(k) >= 0) return doMove({ t: 'hex', k: k });
+  if (A && /^(move|summon|push|cmdhex|dig|heap)$/.test(A.h) && A.hexes.indexOf(k) >= 0) return doMove({ t: 'hex', k: k });
   if (A && A.h === 'start' && G.starts.indexOf(k) >= 0 && !E.figAt(G, k)) return doMove({ t: 'hex', k: k });
   var f = E.figAt(G, k);
   if (A && A.h === 'target' && f && A.ids.indexOf(f.id) >= 0) return doMove({ t: 'tgt', id: f.id });
+  if (A && (A.h === 'cmd' || A.h === 'cmdtgt') && f && A.ids.indexOf(f.id) >= 0) return doMove({ t: 'tgt', id: f.id });
   if (A && A.h === 'heal' && f && A.ids.indexOf(f.id) >= 0) return doMove({ t: 'tgt', id: f.id });
   if (A && A.h === 'aoe') { var n = A.opts.length, cur = UI.aoeI || 0; if (A.opts[cur] && A.opts[cur].hexes.indexOf(k) >= 0 && f && A.opts[cur].ids.indexOf(f.id) >= 0 && UI.aoeTap === k) return doMove({ t: 'aoe', o: cur }); for (var i = 1; i <= n; i++) { var j = (cur + i) % n; if (A.opts[j].hexes.indexOf(k) >= 0) { UI.aoeI = j; UI.aoeTap = k; computeGlow(); draw(); renderDock(); return; } } }
   if (f) return showFig(f);
@@ -327,11 +348,13 @@ function showInsp(title, html) {
   var p = $('insp'); p.innerHTML = '<button class="x" type="button" aria-label="Close">×</button><h3>' + esc(title) + '</h3>' + html; p.hidden = false;
   p.querySelector('.x').addEventListener('click', closeInsp);
 }
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-drop]'); if (b) doMove({ t: 'drop', c: b.dataset.drop }); });   // a lasting card goes away early
 function closeInsp() { $('insp').hidden = true; if (UI.insp) { UI.insp = null; renderDock(); } }
 function showFig(f) {
   var conds = Object.keys(f.cond).map(function (c) { return D.COND_NAME[c] + ': ' + D.COND_TIP[c]; });
   if (f.kind === 'hero') {
-    showInsp(D.HERO[f.cls].n, '<p>HP ' + f.hp + '/' + f.max + ' · Hand ' + f.hand.length + ' · Played ' + f.disc.length + ' · Lost ' + f.lost.length + '</p>' + (conds.length ? '<p>' + conds.map(esc).join('<br>') + '</p>' : '') + (f.goal ? '<p>Secret goal: ' + esc(D.GOAL_BY[f.goal].text) + '</p>' : '') + '<p>' + esc(D.HERO[f.cls].role) + '</p>');
+    showInsp(D.HERO[f.cls].n, '<p>HP ' + f.hp + '/' + f.max + ' · Hand ' + f.hand.length + ' · Played ' + f.disc.length + ' · Lost ' + f.lost.length + '</p>' + (conds.length ? '<p>' + conds.map(esc).join('<br>') + '</p>' : '') + (f.goal ? '<p>Secret goal: ' + esc(D.GOAL_BY[f.goal].text) + '</p>' : '') + (f.clap ? '<p>The Clapper: ' + (f.clap.in ? 'in her hand. Throw it with any ranged attack: +3.' : f.clap.on ? 'stuck in ' + esc(figName(E.fig(G, f.clap.on) || {})) + '. Some cards hit its carrier harder.' : 'on the floor. Walk over it.') + '</p>' : '') +
+      f.active.map(function (x) { var can = !UI.busy && G.ask && G.ask.id === f.id && E.validMoves(G).some(function (m) { return m.t === 'drop' && m.c === x.c; }); return '<p><b>' + esc(D.CARD[x.c].n) + '</b> lasts: ' + esc(halfWords(D.CARD[x.c].top).replace(/, (LOST|XP \d+)/g, '')) + (can ? ' <button type="button" class="btn" data-drop="' + x.c + '">Put it away</button>' : '') + '</p>'; }).join('') + '<p>' + esc(D.HERO[f.cls].role) + '</p>');
     return;
   }
   var st = f.kind === 'mon' ? D.monStats(f.type, G.L, f.elite) : null, info = E.monInfo(G, f), lines = [];
@@ -347,7 +370,8 @@ function showFig(f) {
 }
 function showHex(k) {
   if (PLACE.hexInfo(k)) return;
-  var h = G.hex[k], t = { trap: 'Trap: ' + D.trapDmg(G.L) + ' damage, then gone.', haz: 'Brine: ' + Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you enter.', diff: 'Rubble: costs 2 moves.', o: 'Blocks movement. You can see past it.', door: h.open ? 'An open door.' : 'Step in to open it.', f: 'Stone floor.' }[h.t] || '';
+  var h = G.hex[k], t = { trap: 'Trap: ' + D.trapDmg(G.L) + ' damage, then gone.', haz: 'Brine: ' + Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you enter.', diff: 'Rubble: costs 2 moves.', o: 'Blocks movement. You can see past it.', door: h.open ? 'An open door.' : h.lock ? 'A barred door. Only the floor plate opens it.' : 'Step in to open it.', f: 'Stone floor.' }[h.t] || '';
+  if (h.plate) t = 'A floor plate. End a walk on it: every barred door opens.';
   if (h.tr) t += ' A treasure chest: step on it or loot it.'; if (h.coin) t += ' ' + h.coin + ' coin here.'; if (h.ex) t += ' The exit.';
   showInsp('Hex', '<p>' + esc(t) + '</p>');
 }
@@ -545,7 +569,7 @@ async function playEv(e) {
       var own = !!$('flipc'); await say(figName(at) + ' attacks ' + figName(tg), e.a, e.t, { ms: own ? 1500 : 2300 }); if (!own) await hold(650);   // I turned this card myself: no waiting for it
       var mc = $('modc'); mc.innerHTML = ''; mc.hidden = false; UI.modSeen = 1;
       var cards = [e.mod].concat(e.other ? [e.other] : []);
-      cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'kept: better' : e.dis ? 'kept: worse' : '') : 'not used') + '</small>'; mc.appendChild(d); }); });
+      cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'kept: better' : e.dis ? (e.near ? 'too close: worse' : 'kept: worse') : '') : 'not used') + '</small>'; mc.appendChild(d); }); });
       var lab = document.createElement('div'); lab.className = 'modlab'; var mv0 = cards[0].map(function (x) { return modHTML(x).t; }).join(' ');
 var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !== 'x2' && x !== 'null' && +x; }).map(function (x) { return (+x < 0 ? ' − ' : ' + ') + Math.abs(+x); }).join('')) + (e.sh ? ' − shield ' + e.sh : '');
       lab.textContent = e.nul ? 'Miss' : (sum === String(e.base) ? '' : sum + ' = ') + e.dmg + ' damage'; mc.appendChild(lab);
@@ -574,7 +598,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'retal-hit': await say(nm(e.a) + ' hits back', e.a); float(e.a, 'Hits back!', 'info'); return sleep(speed(200));
     case 'infuse': case 'consume': renderBar(); if (e.e === 'infuse') { var af = UI.actId && E.fig(G, UI.actId), ap = af && af.pos ? toScreen(af.pos) : null; WDFeel.infuse(e.el, ap && ap.x, ap && ap.y); sfx('infuse'); } await say(D.EL_NAME[e.el] + (e.e === 'consume' ? ' is used for the bonus' : ' is charged for the next cards')); return sleep(speed(120));
     case 'coin': await say(nm(e.id) + ' picks up ' + e.n + (e.n > 1 ? ' coins' : ' coin'), e.id); float(e.id, '+' + e.n + ' coin', 'info'); sfx('loot'); lootPop(e.id); return sleep(speed(150));
-    case 'treasure': await say(nm(e.id) + ' opens the chest: ' + (e.t.item ? D.ITEM_BY[e.t.item].n : (e.t.gold || 0) + ' gold'), e.id, null, { ms: 1800 }); float(e.id, e.t.item ? D.ITEM_BY[e.t.item].n : '+' + (e.t.gold || 0) + ' gold', 'info'); sfx('coin'); toast('Treasure!'); lootPop(e.id); return sleep(speed(500));
+    case 'treasure': await say(nm(e.id) + (e.t.xp ? ' reads the book: +' + e.t.xp + ' XP' : ' opens the chest: ' + (e.t.item ? D.ITEM_BY[e.t.item].n : (e.t.gold || 0) + ' gold')), e.id, null, { ms: 1800 }); float(e.id, e.t.item ? D.ITEM_BY[e.t.item].n : e.t.xp ? '+' + e.t.xp + ' XP' : '+' + (e.t.gold || 0) + ' gold', 'info'); sfx('coin'); toast('Treasure!'); lootPop(e.id); return sleep(speed(500));
     case 'trap': case 'haz': await say(nm(e.id) + (e.e === 'trap' ? ' steps on a trap: ' : ' wades through brine: ') + e.v + ' damage', null, e.id); float(e.id, (e.e === 'trap' ? 'Trap ' : 'Brine ') + '−' + e.v, 'dmg'); sfx('hit'); return sleep(speed(200));
     case 'wound': await say(nm(e.id) + ' bleeds from a wound', null, e.id); float(e.id, 'Wound', 'dmg'); return sleep(speed(150));
     case 'block': await say(nm(e.id) + ' loses ' + e.cards.map(function (c) { return D.CARD[c].n; }).join(' and ') + ' to ignore ' + e.n + ' damage', e.id, null, { ms: 1500 }); float(e.id, 'Blocked', 'info'); logLine(figName(E.fig(G, e.id)) + ' loses ' + e.cards.map(function (c) { return D.CARD[c].n; }).join(' + ') + ' to ignore ' + e.n + '.'); return sleep(speed(300));
@@ -584,6 +608,14 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'stunned': await say(nm(e.id) + ' is stunned and loses this turn', null, e.id); float(e.id, 'Stunned', 'info'); return sleep(speed(250));
     case 'special': await say(nm(e.id) + ': ' + e.text, e.id, null, { ms: 2000 }); logLine(figName(E.fig(G, e.id)) + ': ' + e.text); return sleep(speed(600));
     case 'pers': float(e.id, 'Lasting bonus', 'info'); return;
+    case 'clap': { f = E.fig(G, e.id); await say(e.s === 'on' ? nm(e.id) + ' throws the Clapper: +3, and it sticks in ' + nm(e.t) : e.s === 'at' ? 'The Clapper falls to the floor' : 'The Clapper is back with ' + nm(e.id), e.id, e.t, { ms: 1100 }); UI.clapD = UI.clapD || {}; UI.clapD[e.id] = e.s === 'on' ? { on: e.t } : e.s === 'at' ? { at: e.k } : { in: 1 }; sfx('infuse'); draw(); return; }
+    case 'spikes': await say(nm(e.t) + ' runs into the barbs: ' + e.v + ' damage', e.a, e.t); float(e.a, 'Barbs!', 'info'); return;
+    case 'command': await say(e.k === 'give' ? nm(e.t) + ' follows the light' : nm(e.t) + ' obeys ' + nm(e.id), e.id, e.t); float(e.t, e.k === 'give' ? 'Go!' : 'Turned', 'info'); return;
+    case 'hexed': await say(e.n + ' curse cards go into the foes\' deck', e.id); float(e.id, 'Curse', 'info'); return;
+    case 'bless1': await say(nm(e.id) + ' finds a bless card in the rubble', e.id); return;
+    case 'dig': case 'heap': { var dp = toScreen(e.k); await say(nm(e.id) + (e.e === 'dig' ? ' breaks the obstacle' : ' raises an obstacle'), e.id, null, { path: [e.k] }); FX.play('impact', dp.x, dp.y, {}); sfx('hit'); draw(); return; }
+    case 'plate': sfx('door'); await say(nm(e.id) + ' stands on the floor plate. The barred door opens', e.id, null, { path: [e.k], ms: 1600 }); return;
+    case 'dropped': logLine(figName(E.fig(G, e.id)) + ' puts ' + D.CARD[e.c].n + ' away.'); return;
     case 'item': await say(nm(e.id) + ' uses ' + D.ITEM_BY[e.item].n, e.id, null, { ms: 900 }); float(e.id, D.ITEM_BY[e.item].n, 'info'); return sleep(speed(150));
     case 'goalmet': logLine('Goal met: you win at the end of this round.'); await say('Goal met! You win when this round ends.', null, null, { ms: 1800 }); return;
     case 'endround': renderBar(); return;
@@ -594,7 +626,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
 // the attacker's modifier deck moves on the board: the drawn cards leave the draw pile, the last one shows face up in the side column
 function amdShown(e) {
   var V = UI.view && UI.view.amd; if (!V) return;
-  var ga = E.fig(G, e.a), key = 'mon';   // deckOf (engine.js): a hero its own deck, a summon its owner's, a foe the monster deck
+  var ga = E.fig(G, e.dk || e.a), key = 'mon';   // deckOf (engine.js): a hero its own deck, a summon its owner's, a foe the monster deck
   if (ga && ga.kind === 'hero') key = ga.id; else if (ga && ga.kind === 'sum') { var o = E.fig(G, ga.owner); if (o) key = o.id; }
   var s = V[key]; if (!s) return;
   var drawn = e.mod.length + (e.other ? e.other.length : 0);
@@ -724,9 +756,9 @@ var TURN = (function () {
     var t = UI.aim && E.fig(G, UI.aim), h = t && hitSum(f, t, A.a), items = q('#tray>.side'), b = document.createElement('button'), w = document.createElement('div');
     if (!t) { UI.hl = null; setPrompt(hn(f) + ': who do you hit?' + (A.left > 1 ? ' (' + A.left + ' hits)' : ''), [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return; }
     UI.hl = { a: f.id, t: t.id };
-    setPrompt('Turn your card to hit ' + figName(t) + '.', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]);
+    setPrompt('Turn your card to hit ' + figName(t) + '.', (E.canClap(G, f) ? [{ t: 'Throw the Clapper +3', id: 'clapbtn', fn: function () { var keep = UI.aim; doMove({ t: 'clap' }); UI.aim = keep; } }] : []).concat([{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]));
     tr.innerHTML = ''; tr.className = 'aimp'; b.type = 'button'; b.id = 'mycard'; b.className = 'mback'; b.innerHTML = '<span>Turn</span>'; b.setAttribute('aria-label', 'Turn your modifier card to hit ' + figName(t)); b.addEventListener('click', turnCard);
-    w.className = 'aimt'; w.innerHTML = '<b>Attack ' + h.base + (h.sh ? ' against shield ' + h.sh : '') + '</b><span>' + esc(figName(t)) + ' has ' + t.hp + ' HP</span><span>Your ' + deckWords(f) + '</span>' + (h.mode ? '<span>' + (h.mode > 0 ? 'Advantage: turn 2, the better counts' : 'Disadvantage: turn 2, the worse counts') + '</span>' : '') + (E.dist(f.pos, t.pos) === 1 && back(t) ? '<span class="warn">It hits back for ' + back(t) + '</span>' : '');
+    w.className = 'aimt'; w.innerHTML = '<b>Attack ' + h.base + (h.sh ? ' against shield ' + h.sh : '') + '</b><span>' + esc(figName(t)) + ' has ' + t.hp + ' HP</span><span>Your ' + deckWords(f) + '</span>' + (h.mode ? '<span>' + (h.mode > 0 ? 'Advantage: turn 2, the better counts' : (h.near ? 'Too close to shoot well' : 'Muddled') + ': turn 2, the worse counts') + '</span>' : '') + (E.dist(f.pos, t.pos) === 1 && back(t) ? '<span class="warn">It hits back for ' + back(t) + '</span>' : '');
     tr.appendChild(b); tr.appendChild(w); if (items) tr.appendChild(items);
   }
   function back(t) { var s = t.kind === 'mon' ? D.monStats(t.type, G.L, t.elite).ret : t.kind === 'boss' ? D.BOSS[t.type].ret : 0; return (s || 0) + (t.rnd.ret || 0); }
@@ -752,7 +784,8 @@ var TURN = (function () {
     else if (A.h === 'second') { var hf = G.act.firstHalf === 'top' ? 'bottom' : 'top'; $('prompt').textContent = hn(f) + ': now a ' + hf + '.' + steps; markCards(f); }
     else if (A.h === 'block' && !UI.b2) { var i0 = q('#tray>.info'), h = f.hand.length, d = f.disc.length, a = rounds(h, d); $('prompt').textContent = hn(f) + ' is hit for ' + A.n + '. Take it, or lose a card?'; var tb = q('#pbtns .btn'); if (tb) tb.textContent = 'Take it: ' + (A.n >= f.hp ? 'knocked out' : 'HP ' + f.hp + ' to ' + (f.hp - A.n)); if (i0) i0.textContent = 'Or lose a card: no damage, ' + rounds(Math.max(0, h - 1), d) + ' rounds of cards left, not ' + a + '.'; }
     // on every step of my turn: an idea, take back, and my items, always in the same corner
-    var pb = $('pbtns'), hero = f && f.kind === 'hero' && /^(first|second|move|target|heal|aoe|end|push|consume|summon|recover)$/.test(A.h), ph = PH() || A.h === 'sel', old = $('hintbtn'), side = q('#tray>.side'), add = [];
+    if (E.validMoves(G).some(function (m) { return m.t === 'finish'; })) { $('prompt').textContent = 'Goal met and no foe left. Play on, or finish the round.'; $('pbtns').appendChild(btn('Finish the round', 'go', function () { doMove({ t: 'finish' }); }, 'finbtn')); }
+    var pb = $('pbtns'), hero = f && f.kind === 'hero' && /^(first|second|move|target|heal|aoe|end|push|consume|summon|recover|cmd|cmdtgt|cmdhex|dig|heap)$/.test(A.h), ph = PH() || A.h === 'sel', old = $('hintbtn'), side = q('#tray>.side'), add = [];
     if (hero && old) old.remove(); if (hero && A.h !== 'end') add.push(btn('Hint', '', function () { WDGuide.hint(); }, 'hintbtn'));
     if (UI.undo.length && (hero || A.h === 'sel')) add.push(btn('Undo', '', undo, 'undobtn'));
     if (ph) { if (side && hero) add.push(side); add.forEach(function (x) { row.appendChild(x); }); row.hidden = !add.length; } else add.reverse().forEach(function (x) { pb.insertBefore(x, pb.firstChild); });

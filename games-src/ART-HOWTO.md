@@ -29,7 +29,7 @@ The games run on placeholder drawings today. Your pictures replace them one by o
 
 - **Basileia** (`gloamwar`): prompts for **174 of 174** slots, in 7 batches (batch 1: 25 pictures), plus 3 reference sheets.
 - **Wildhaven** (`wildhaven`): prompts for **311 of 311** slots, in 13 batches (batch 1: 25 pictures), plus 2 reference sheets.
-- **Wickdeep** (`wickdeep`): prompts for **174 of 174** slots, in 7 batches (batch 1: 25 pictures), plus 2 reference sheets.
+- **Wickdeep** (`wickdeep`): prompts for **185 of 185** slots, in 8 batches (batch 1: 25 pictures), plus 2 reference sheets.
 
 ## Slots per game
 
@@ -59,13 +59,13 @@ The games run on placeholder drawings today. Your pictures replace them one by o
 | Wickdeep | summon | 7 | 2 | 256x256 | full picture | summon or ally token on the board |
 | Wickdeep | monster | 20 | 1-2 | 256x256 | full picture | monster token on the board, monster info card |
 | Wickdeep | boss | 4 | 1 | 256x256 | full picture | boss token on the board, boss intro |
-| Wickdeep | item | 41 | 3-5 | 256x256 | cut-out (green) | item icon in the shop, the hero sheet and loot |
+| Wickdeep | item | 52 | 3-5 | 256x256 | cut-out (green) | item icon in the shop, the hero sheet and loot |
 | Wickdeep | element | 6 | 2 | 256x256 | cut-out (green) | element token in the element bar and on cards |
 | Wickdeep | condition | 12 | 3 | 256x256 | cut-out (green) | condition badge above a figure on the board and in the info card |
 | Wickdeep | prop | 8 | 1-5 | 256x256 | cut-out (green) | board prop drawn on its hex (rounded plaque) |
 | Wickdeep | backdrop | 7 | 1-5 | 1600x900 + | full picture | title screen backdrop (PC) |
 | Wickdeep | map | 4 | 5 | 256x256 | cut-out (green) | campaign map location pin |
-| Wickdeep | card-art | 61 | 5-7 | 256x256 | full picture | painted picture on fire ability cards (replaces card picture "blazing") |
+| Wickdeep | card-art | 61 | 5-8 | 256x256 | full picture | painted picture on fire ability cards (replaces card picture "blazing") |
 
 Slot details: `games-src/gloamwar/ASSET-SLOTS.md`, `games-src/wildhaven/ASSET-SLOTS.md`, `games-src/wickdeep/ASSET-SLOTS.md`.
 Wiring proof (odd sizes stay inside their slot on iPhone Safari and Chromium): `games-src/<game>/ART-WIRING-CHECK.md`.

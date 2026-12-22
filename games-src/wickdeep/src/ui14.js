@@ -32,7 +32,7 @@
     c.className = 'hsheet' + (act ? ' on' : '') + (f.exh ? ' exh' : ''); c.style.setProperty('--hc', H.col); c.tabIndex = 0; c.setAttribute('role', 'button');
     var ord = (G.order || []).filter(function (o) { return o.id === f.id; })[0];
     var conds = Object.keys(f.cond || {}).filter(function (k) { return f.cond[k]; });
-    var items = (f.items || []).map(function (it) { var x = D.ITEM_BY[it.id]; return x ? '<span class="itc ' + it.st + '" title="' + esc(x.n + ' (' + (SLOT[x.slot] || x.slot) + ', ' + (x.use === 'lost' ? 'once per scenario' : 'refreshes on a long rest') + '): ' + x.text) + '">' + artImg('item', it.id) + esc(x.n) + '</span>' : ''; }).join('');
+    var items = (f.items || []).map(function (it) { var x = D.ITEM_BY[it.id]; return x ? '<span class="itc ' + it.st + '" title="' + esc(x.n + ' (' + (SLOT[x.slot] || x.slot) + ', ' + (x.ch ? (it.n == null ? x.ch : it.n) + ' charges left' : x.use === 'lost' ? 'once per scenario' : 'refreshes on a long rest') + '): ' + x.text) + '">' + artImg('item', it.id) + esc(x.n) + '</span>' : ''; }).join('');
     var act2 = (f.active || []).map(function (a) { var cc = D.CARD[a.c]; return cc ? '<span class="itc act" title="Active card: stays in play">' + esc(cc.n) + '</span>' : ''; }).join('');
     var hp = vf(f.id) ? vf(f.id).hp : f.hp;   // while the board plays a move, HP is the board's (UI.view), not the result's
     var pct = Math.round(100 * Math.max(0, hp) / f.max), lvl = f.lvl || 1;

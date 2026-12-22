@@ -208,7 +208,8 @@ function drawNow() {
     else if (h.t === 'o') CX.drawImage(sprite(TILE.obstacles[oi]), s.x - sz / 2, s.y - sz / 2, sz, sz);
     else if (h.t === 'trap') CX.drawImage(sprite(TILE.trap), s.x - sz / 2, s.y - sz / 2, sz, sz);
     else if (h.t === 'diff') { CX.globalAlpha = 0.8; CX.drawImage(sprite(TILE.rubble), s.x - sz / 2, s.y - sz / 2, sz, sz); CX.globalAlpha = 1; }
-    else if (h.t === 'door') CX.drawImage(sprite(h.open ? TILE.doorOpen : TILE.door), s.x - sz / 2, s.y - sz / 2, sz, sz);
+    else if (h.t === 'door') { CX.drawImage(sprite(h.open ? TILE.doorOpen : TILE.door), s.x - sz / 2, s.y - sz / 2, sz, sz); if (h.lock) [-0.2, 0.2].forEach(function (d) { CX.fillStyle = '#1d1008'; CX.fillRect(s.x - R * 0.72, s.y + R * (d - 0.09), R * 1.44, R * 0.18); CX.fillStyle = '#c9cdd2'; CX.fillRect(s.x - R * 0.68, s.y + R * (d - 0.05), R * 1.36, R * 0.1); }); }   // iron bars: only a floor plate opens it
+    if (h.plate) { hexPath(s.x, s.y, R * 0.6); CX.fillStyle = '#8f949b'; CX.fill(); CX.strokeStyle = '#1d1008'; CX.lineWidth = Math.max(2, R * 0.08); CX.stroke(); hexPath(s.x, s.y, R * 0.36); CX.strokeStyle = '#ffd98a'; CX.stroke(); }
     var gt = (D.SCEN[G.sc] && D.SCEN[G.sc].goal || {}).t, goalHex = (h.ex && /reach|escape/.test(gt || 'reach')) || (h.tr && gt === 'loot') || (h.ob && (gt === 'light' && h.ob.t === 'candle' && !(h.ob.lit > 0) || gt === 'free' && h.ob.t === 'cage' && !h.ob.open));   // fixall: the goal hex is lit
     if (goalHex) { CX.save(); CX.shadowColor = '#ffd98a'; CX.shadowBlur = R * 0.6; CX.strokeStyle = 'rgba(255,217,138,.95)'; CX.lineWidth = Math.max(2, R * 0.09); hexPath(s.x, s.y, R * 0.86); CX.stroke(); CX.restore(); }
     if (h.ex) { CX.fillStyle = 'rgba(255,217,138,.38)'; hexPath(s.x, s.y, R * 0.8); CX.fill(); var xf = Math.max(14, Math.round(R * 0.44)), xw = xf * 2.5, xh = xf * 1.35; CX.fillStyle = '#2a1608'; CX.beginPath(); CX.roundRect ? CX.roundRect(s.x - xw / 2, s.y - xh / 2, xw, xh, 5) : CX.rect(s.x - xw / 2, s.y - xh / 2, xw, xh); CX.fill(); CX.fillStyle = '#ffe7b0'; CX.font = '700 ' + xf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText('EXIT', s.x, s.y + 1); }
@@ -227,6 +228,8 @@ function drawNow() {
   // figures (display state while animating)
   var figs = view ? view.list() : G.figs.filter(function (f) { return f.pos; });
   figs.forEach(function (f) { drawFig(f); });
+  if (!UI.busy) { UI.clapD = {}; G.figs.forEach(function (f) { if (f.clap) UI.clapD[f.id] = f.clap; }); }   // the Clapper lies where the board last showed it
+  Object.keys(UI.clapD || {}).forEach(function (id) { var c = UI.clapD[id], w = figs.filter(function (f) { return f.id === (c.in ? id : c.on); })[0], p = w ? w.dxy || toScreen(w.dpos || w.pos) : c.at ? toScreen(c.at) : null; if (p) drawClapper(p.x + (w ? R * 0.42 : 0), p.y + (w ? R * 0.6 : 0), Math.max(9, R * (w ? 0.26 : 0.4))); });
   drawLight(keys, figs);
   if (UI.hl) drawLink(UI.hl); else if (UI.foe && !UI.busy && UI.foe.marks) UI.foe.marks.forEach(drawLink);   // what the foes changed stays marked until my next move
   // labels above light: damage previews
@@ -237,6 +240,10 @@ function drawNow() {
     var w = CX.measureText(txt).width + 12, y = s.y - R * 1.05;
     CX.fillStyle = '#2a1608'; CX.fillRect(s.x - w / 2, y - 11, w, 22); CX.fillStyle = t.kill ? '#ffd34a' : '#ffb4a4'; CX.fillText(txt, s.x, y);
   });
+}
+function drawClapper(x, y, r) {   // the Bellringer's thrown bell tongue: a small bronze bell on a dark disc
+  CX.fillStyle = '#1d3a52'; CX.strokeStyle = '#e8f4ff'; CX.lineWidth = Math.max(1.5, r * 0.14); CX.beginPath(); CX.arc(x, y, r, 0, 7); CX.fill(); CX.stroke();
+  CX.fillStyle = '#ffc861'; CX.beginPath(); CX.moveTo(x - r * 0.55, y + r * 0.32); CX.quadraticCurveTo(x - r * 0.3, y + r * 0.1, x - r * 0.3, y - r * 0.2); CX.quadraticCurveTo(x, y - r * 0.85, x + r * 0.3, y - r * 0.2); CX.quadraticCurveTo(x + r * 0.3, y + r * 0.1, x + r * 0.55, y + r * 0.32); CX.closePath(); CX.fill(); CX.beginPath(); CX.arc(x, y + r * 0.48, r * 0.16, 0, 7); CX.fill();
 }
 function drawCoin(x, y, r, n) {
   CX.fillStyle = '#3a2408'; CX.beginPath(); CX.arc(x, y + 1, r, 0, 7); CX.fill();

@@ -58,7 +58,7 @@ t('SET-9', () => G0().mamd.draw.length === 20);
 t('SET-10', () => E.EL.every(e => G0().el[e] === 0));
 t('SET-11', () => { const g = C.goalsFor(5); return g.length === 2 && g[0] !== g[1]; });
 t('SET-12', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; h.gold = 999; C.buy(c, h, 'i01'); const two = D.ITEM.find(i => i.slot === 'head' && i.id !== 'i01'); return C.canBuy(c, h, two.id) !== ''; });
-defer('SET-14', 'no scenario or event in our campaign starts heroes damaged or cursed');
+t('SET-14', () => { const P = [{ cls: 'warden', lvl: 6 }, { cls: 'ringer', lvl: 6 }], a = E.newScenario(18, P, { seed: 1 }), b = E.newScenario(1, P, { seed: 1, start: [{ crs: 1 }] }); return E.heroes(a).every(h => h.hp === h.max - 2) && E.heroes(b).every(h => h.amd.draw.some(c => c.curse)); });
 t('SET-13', () => { const G = E.newScenario(2, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], {}); return G.L === 3; });
 t('SET-15', () => { const nums = new Set(); for (let s = 1; s < 12; s++) { const G = revealAll(E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: s })); G.figs.filter(f => f.kind === 'mon').forEach(f => nums.add(f.num)); } return nums.size >= 4; });
 na('SET-16', 'standee counts are a physical limit; scenario data never asks for more than 10 of a type');
@@ -98,7 +98,7 @@ t('TURN-9', () => { const G = G0(); mon(G, 'rat', hx(6, 8)); while (G.ask.h === 
 t('TURN-10', () => { const G = G0(), f = hero(G); f.disc = f.hand.splice(0, 3); E.apply(G, { t: 'lrest', id: 'h0' }); E.apply(G, E.validMoves(G).find(m => m.id === 'h1')); return (G.order.find(o => o.id === 'h0') || {}).init === 99; });
 t('TURN-11', () => { const G = G0(); mon(G, 'rat', hx(6, 8)); G.md.rat.draw = [0]; const ini = D.MDECK.rat[0].i; const c1 = card('a1', 'm1', ini); E.apply(G, { t: 'sel', id: 'h0', cards: [c1, hero(G).hand[0]].map(x => (hero(G).hand.includes(x) || hero(G).hand.push(x), x)) }); E.apply(G, E.validMoves(G).find(m => m.id === 'h1')); const i0 = G.order.findIndex(o => o.id === 'h0'), im = G.order.findIndex(o => o.mt === 'rat'); return i0 >= 0 && im >= 0 && (G.order[i0].init !== G.order[im].init || i0 < im); });
 t('TURN-12', () => { const G = G0(); const a = card('a1', 'm1', 30), b = card('a1', 'm1', 80), c = card('a1', 'm1', 30), d = card('a1', 'm1', 20); hero(G).hand.push(a, b); hero(G, 1).hand.push(c, d); E.apply(G, { t: 'sel', id: 'h0', cards: [a, b] }); E.apply(G, { t: 'sel', id: 'h1', cards: [c, d] }); return G.order.findIndex(o => o.id === 'h1') <= G.order.findIndex(o => o.id === 'h0') || G.done; });
-defer('TURN-13', 'two monster types on the same initiative act in a fixed order (type draw order) instead of the players choosing');
+t('TURN-13', () => { for (let s = 1; s < 400; s++) { const G = E.newScenario(2, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: s, hands: 1 }); revealAll(G); let n = 0; while (G.ask && !G.done && G.round < 3 && n++ < 200) { if (G.ask.h === 'mtie') { const at = G.ask.at, [x, y] = G.ask.ts; E.apply(G, { t: 'mt', mt: y }); return G.order[at].mt === y && G.order[at + 1].mt === x; } E.apply(G, AI.choose(G)); } } return false; });
 t('TURN-14', () => { const G = G0(); const n = mon(G, 'rat', hx(5, 4)), e = mon(G, 'rat', hx(5, 6), true); n.num = 1; e.num = 2; const ev0 = G.log.length; monTurn(G, 'rat', 's1'); const order = G.log.slice(ev0).filter(x => x.e === 'shield').map(x => x.id); return order[0] === e.id && order[1] === n.id; });
 t('TURN-15', () => { const G = G0(); mon(G, 'ogre', hx(6, 8)); G.figs.push({ id: 's9', kind: 'sum', team: 'h', type: 'ferret', owner: 'h0', pos: hx(4, 4), hp: 4, max: 4, cond: {}, rnd: {} }); while (G.ask.h === 'sel') E.apply(G, E.validMoves(G).find(m => m.t === 'sel')); while (G.ask && !(G.ask.id === 'h0' && G.ask.h === 'first')) E.apply(G, AI.choose(G)); return E.fig(G, 's9').pos !== hx(4, 4); });
 t('TURN-16', () => { const G = G0(), a = card('a1', 'm1'), b = card('s1', 'm1'); stage(G, 'h0', a, b); E.apply(G, { t: 'half', c: a, h: 'bot' }); while (G.ask && G.ask.h === 'move') E.apply(G, { t: 'skip' }); return G.ask.h === 'second' && E.validMoves(G).filter(m => m.t === 'half').every(m => m.h === 'top' && m.c === b); });
@@ -152,7 +152,7 @@ t('ACT-34', () => { const G = G0(), f = hero(G); G.figs.push({ id: 's9', kind: '
 t('ACT-35', () => { const G = G0(); G.figs.push({ id: 's9', kind: 'sum', team: 'h', type: 'ferret', owner: 'h0', pos: hx(4, 4), hp: 4, max: 4, cond: {}, rnd: {} }); const m = mon(G, 'ogre', E.nb(hx(4, 4))[0]); const d0 = hero(G).amd.draw.length; T.doAttack(G, E.fig(G, 's9'), m, { t: 'atk', v: 1 }); return hero(G).amd.draw.length === d0 - 1; });
 t('ACT-36', () => { const G = G0(), a = card('p:shd:1:2, lost', 'm1'), b = card('s1', 'm1'); stage(G, 'h0', a, b); const f = play(G, a, 'top'); return f.pers.length === 1 && G.act && true; });
 t('ACT-37', () => { const G = G0(), f = hero(G); f.pers.push({ pid: 'p1', k: 'shd', v: 1, n: 1, c: 'ww08' }); f.active.push({ c: 'ww08', pid: 'p1' }); f.hand.splice(f.hand.indexOf('ww08'), 1); G.blockAsk = false; T.damage(G, f, 1, null); return f.lost.includes('ww08') && !f.active.length; });
-defer('ACT-38', 'removing a persistent card early is never useful with our cards (all are positive), so there is no button for it');
+t('ACT-38', () => { const G = G0(), f = hero(G), L = card('p:shd:1:3, lost'), a = card('a1', 'm1', 10), b = card('a1', 'm1', 20); f.pers.push({ pid: 'q', k: 'shd', v: 1, n: 3, c: L }); f.active.push({ c: L, pid: 'q' }); stage(G, f.id, a, b); E.apply(G, { t: 'drop', c: L }); return !f.active.length && !f.pers.length && f.lost.indexOf(L) >= 0; });
 t('ACT-39', () => { const G = G0(), f = hero(G); mon(G, 'ogre', hx(6, 8)); const a = card('s2', 'm1'), b = card('a1', 'R1'); stage(G, 'h0', a, b); play(G, a, 'top'); const ok1 = f.rnd.shd === 2; play(G, b, 'bot'); return ok1 && !f.rnd.shd && G.round >= 1; });
 t('ACT-40', () => { const G = G0(), a = card('a2, xp1', 'm1'), b = card('s1', 'm1'); stage(G, 'h0', a, b); const f = play(G, a, 'top', () => ({ t: 'skip' })); return f.sxp === 0; });
 t('ACT-41', () => { const G = G0(), f = hero(G); mon(G, 'ogre', E.nb(f.pos)[0]); const a = card('a1 all', 'm1'), b = card('s1', 'm1'); stage(G, 'h0', a, b); const ev0 = G.log.length; play(G, a, 'top'); return G.log.slice(ev0).filter(x => x.e === 'atk').length === 1; });
@@ -232,7 +232,7 @@ t('DMG-5', () => { const G = G0(), f = hero(G), m = mon(G, 'rat', E.nb(f.pos)[0]
 t('DMG-6', () => { const G = G0(), f = hero(G), m = mon(G, 'ogre', E.nb(f.pos)[0]); m.rnd.ret = 1; G.blockAsk = false; amdFix(f.amd, [0]); const ev0 = G.log.length; atk(G, f, m, 'a1 poi'); const ix = G.log.slice(ev0).map(x => x.e); return ix.indexOf('cond') < ix.indexOf('retal-hit'); });
 t('DMG-7', () => { const G = G0(), f = hero(G); T.damage(G, f, 1, null); const asked = G.pend && G.pend.h === 'block'; G.ask = G.pend; G.pend = null; const c = f.hand[0]; E.apply(G, { t: 'block', c }); return asked && f.lost.includes(c) && f.hp === f.max; });
 t('DMG-8', () => { const G = G0(), f = hero(G); T.damage(G, f, 3, null); return G.pend.n === 3 && f.hp === f.max; });
-defer('DMG-9', 'no item or card negates damage before the card-loss choice in our content');
+t('DMG-9', () => { const G = G0(), f = hero(G); f.items = [{ id: 'i44', st: 'ok' }]; G.ask = { h: 'block', id: f.id, n: 9 }; const m = E.validMoves(G); return m.some(x => x.t === 'item') && m.some(x => x.t === 'block'); });
 t('DMG-10', () => { const G = G0(), f = hero(G); f.rnd.shd = 5; G.blockAsk = false; const hp = f.hp, k = E.nb(f.pos)[0]; G.hex[k].t = 'trap'; T.walk(G, f, [k], {}); return f.hp === hp - D.trapDmg(G.L); });
 t('DMG-11', () => { const G = G0(), m = mon(G, 'rat', hx(6, 4)), s = mon(G, 'rat', hx(6, 6)); s.summoned = 1; T.kill(G, m, null); T.kill(G, s, null); return G.hex[hx(6, 4)].coin === 1 && !G.hex[hx(6, 6)].coin; });
 t('DMG-12', () => { const G = G0(), f = hero(G), m = mon(G, 'rat', E.nb(f.pos)[0]); T.damage(G, m, 99, f); return f.sxp === 0; });
@@ -263,7 +263,7 @@ t('TERR-10', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ring
 t('TERR-11', () => { const G = G0(); G.order = [{ id: 'h0', init: 20, hero: 1 }, { id: 'h1', init: 60, hero: 1 }]; G.ti = 0; G.phase = 'turns'; mon(G, 'bat', hx(6, 6)); D.MDECK.tl2 = [{ i: 40, a: 'a+0' }]; G.md.bat = { fam: 'tl2', draw: [0], disc: [], cur: null, acted: false }; T.lateJoin(G, 'bat'); return G.order[1].mt === 'bat'; });
 t('TERR-12', () => { const G = G0(); G.order = [{ id: 'h0', init: 20, hero: 1 }]; G.ti = 0; mon(G, 'bat', hx(6, 6)); G.md.bat.acted = true; T.lateJoin(G, 'bat'); return !G.order.some(o => o.mt === 'bat'); });
 t('TERR-13', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 1 }); const d = Object.keys(G.hex).find(k => G.hex[k].t === 'door'); G.hex[d].open = true; return E.reach(G, mon(G, 'rat', E.nb(d).find(k => G.hex[k] && !E.figAt(G, k))), 2, {})[d] !== undefined; });
-defer('TERR-14', 'no pressure plates in our scenarios');
+t('TERR-14', () => { const G = E.newScenario(13, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], { seed: 1 }), f = hero(G), pl = Object.keys(G.hex).find(k => G.hex[k].plate), lk = Object.keys(G.hex).find(k => G.hex[k].lock), n = E.nb(pl).find(k => G.hex[k] && G.hex[k].t === 'f'); f.pos = n; T.walk(G, f, [n, pl], {}); return !!lk && !G.hex[lk].lock && G.hex[lk].open; });
 t('TERR-15', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 1 }); const d = Object.keys(G.hex).find(k => G.hex[k].t === 'door'); const m = mon(G, 'rat', E.nb(d).find(k => G.hex[k] && G.hex[k].room === 0 && !E.figAt(G, k))); return !E.reach(G, m, 5, {})[d]; });
 t('TERR-16', () => { const G = G0(), f = hero(G), k = E.nb(f.pos)[0]; G.hex[k].tr = 1; T.walk(G, f, [k], {}); const a = card('s1', 'm1'), b = card('s1', 'm1'); stage(G, 'h0', a, b); play(G, a, 'top'); play(G, b, 'bot', () => ({ t: 'skip' })); return G.treasure === 1; });
 
@@ -354,7 +354,7 @@ t('LOOT-3', () => [0, 1, 2, 3, 4, 5, 6, 7].map(D.goldPerCoin).join() === '2,2,3,
 t('LOOT-4', () => { const G = G0(), f = hero(G); f.coins = 3; T.finish(G, false); return G.done.res[0].gold === 3 * D.goldPerCoin(G.L); });
 t('LOOT-5', () => { const G = G0(), f = hero(G), k = E.nb(f.pos)[0]; G.hex[k].tr = 1; T.walk(G, f, [k], {}); const a = card('L1', 'm1'), b = card('s1', 'm1'); stage(G, 'h0', a, b); play(G, a, 'top'); return !G.hex[k].tr && G.treasure === 1; });
 t('LOOT-6', () => D.SCEN_LIST.some(s => s.goal.t === 'loot'));
-defer('LOOT-7', 'treasure gives fixed items from each scenario list, not a random item deck');
+t('LOOT-7', () => { const G = E.newScenario(9, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 3 }], { seed: 4 }), f = hero(G); f.pos = Object.keys(G.hex).find(k => G.hex[k].tr); G.cur = f.id; G.act = { id: f.id, step: 'end', used: [], q: [], i: 0 }; G.ask = { h: 'end', id: f.id }; E.apply(G, { t: 'endturn' }); return !!D.ITEM_BY[G.trItems[0].item]; });
 t('LOOT-8', () => { const c = C.newCamp(['warden', 'ringer']); const it = D.ITEM.find(i => i.slot === 'small').id; C.result(c, 1, { won: false, round: 3, res: [{ xp: 0, gold: 0 }, { xp: 0, gold: 0 }], items: [{ id: 'h0', item: it }] }); return c.party[0].items.includes(it) || c.party[0].gold > 30; });
 
 // ================= ITEM =================
@@ -370,7 +370,7 @@ na('ITEM-9', 'none of our items adds -1 modifier cards');
 t('ITEM-10', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; h.gold = 100; C.buy(c, h, 'i01'); const g = h.gold; C.sell(c, h, 'i01'); return h.gold === g + Math.floor(D.ITEM_BY.i01.cost / 2); });
 t('ITEM-11', () => { const c = C.newCamp(['warden', 'ringer']); const n0 = c.shop.length; c.town.pros = 30; TW.after(c, 5, { won: true, res: [] }, {}); return c.shop.length >= n0; });
 t('ITEM-12', () => typeof C.trade === 'undefined');
-defer('ITEM-13', 'no charged (multi-use) items in our item list; items are spent or used once');
+t('ITEM-13', () => { const G = G0(), f = hero(G); f.items = [{ id: 'i51', st: 'ok' }]; stage(G, f.id, card('a1', 'm1', 10), card('a1', 'm1', 20)); E.apply(G, { t: 'item', i: 0 }); const once = f.items[0].st === 'ok'; E.apply(G, { t: 'item', i: 0 }); return once && f.items[0].st === 'lost'; });
 
 // ================= PERK =================
 t('PERK-1', () => D.HERO_ORDER.concat(D.HERO_UNLOCK).every(h => D.HERO[h].perks.length >= 7 && D.HERO[h].perks.every(p => p.fx.rm || p.fx.add)));
@@ -395,7 +395,7 @@ t('SCEN-6', () => { const G = E.newScenario(2, [{ cls: 'warden', lvl: 5 }, { cls
 t('SCEN-7', () => [0, 1, 2, 3, 4, 5, 6, 7].map(l => [D.goldPerCoin(l), D.trapDmg(l), D.bonusXp(l)].join('/')).join(' ') === '2/2/4 2/3/6 3/4/8 3/5/10 4/6/12 4/7/14 5/8/16 6/9/18');
 t('SCEN-8', () => { const c = C.newCamp(['warden', 'ringer']); const o = C.result(c, 1, { won: true, round: 3, res: [{ xp: 10, gold: 6 }, { xp: 10, gold: 6 }] }); return c.done[1] && o.unlocked.length >= 1; });
 t('SCEN-9', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: false, round: 3, res: [{ xp: 10, gold: 6 }, { xp: 10, gold: 6 }] }); return !c.done[1] && C.available(c).includes(1) && c.party[0].xp === 10; });
-defer('SCEN-10', 'replaying a won scenario for no rewards is not offered (won scenarios leave the map)');
+t('SCEN-10', () => { const c = C.newCamp(['warden', 'ringer']), r = [{ xp: 9, gold: 9, exh: false }, { xp: 9, gold: 9, exh: false }]; C.result(c, 1, { won: true, round: 3, res: r }); const was = JSON.stringify([c.party, c.unlocked, c.town, c.shop]); C.result(c, 1, { won: true, round: 3, res: r, casual: true }); return JSON.stringify([c.party, c.unlocked, c.town, c.shop]) === was; });
 t('SCEN-11', () => D.SCEN_LIST.some(s => s.goal.t !== 'kill'));
 t('SCEN-12', () => { const G = G0(); E.apply(G, { t: 'concede' }); return G.done && !G.done.won; });
 t('SCEN-13', () => D.SCEN[1].goal.t === 'kill');

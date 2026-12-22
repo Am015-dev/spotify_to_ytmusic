@@ -6,7 +6,7 @@ Your list is your game's section in REVIEWS/suite-22dec/RULES-AUDIT-A.md or -B.m
 2. Build what is missing, most missed first: rules, then content up to the published number AND mix of kinds. Follow published functions and numbers. Names,
    sentences and pictures stay our own; never the original game's, publisher's or designer's name. What is not public is designed in the same kind and
    strength and marked as ours in the data (pub flag) and in one honest line on the rules page.
-3. The normal game of the title uses the real numbers. An easier mode is a named choice. Variants, expansions, more players: visible in the options, with their
+3. The normal game of the title uses the real numbers. An easier mode is a named choice. Variants, expansions, more players: visible in the options, with their Playbook 3.5c: no order, also not the coordinator's, keeps an invented default.
    number of cards; new content on by default when it does not change the basic game, and seen in the first turns (3.14).
 4. Remove what we invented where a published rule exists. "Balance" is no reason to change a rule: tune the computer players instead.
 5. Pictures for new cards: the game's own drawing kit or the best fitting existing picture, no two alike side by side, each with its own empty art slot and a

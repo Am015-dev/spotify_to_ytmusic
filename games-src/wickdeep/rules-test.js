@@ -36,8 +36,8 @@ eq('34 scenarios, ids 1 to 34', D.SCEN_LIST.map(s => s.id), Array.from({ length:
 ok('eleven regions, each used, each with a rule', new Set(D.SCEN_LIST.map(s => s.reg)).size === 11 && D.SCEN_LIST.every(s => D.REGION[s.reg] && D.REGION[s.reg].rule));
 ok('every scenario has a surprise, a place, a kind and a length', D.SCEN_LIST.every(s => s.ev && s.ev.length && s.place && s.kind && s.mins >= 20 && s.mins <= 40));
 eq('4 boss scenarios', D.SCEN_LIST.filter(s => s.boss).length, 4);
-eq('42 items', D.ITEM.length, 42);
-eq('10 hero goals', D.GOAL.length, 10);
+eq('52 items', D.ITEM.length, 52);
+eq('32 hero goals', D.GOAL.length, 32);
 const amd = E.baseAmd(), cnt = v => amd.filter(c => String(c.v) === String(v)).length;
 eq('modifier deck 20 cards', amd.length, 20);
 eq('modifier mix', [cnt(0), cnt(1), cnt(-1), cnt(2), cnt(-2), cnt('x2'), cnt('null')], [6, 5, 5, 1, 1, 1, 1]);
@@ -66,7 +66,7 @@ eq('scenario level', [E.newScenario(2, [{ cls: 'warden', lvl: 3 }, { cls: 'ringe
 ok('elites at 4 heroes in scenario 1', E.parseMap(D.SCEN[1], 4).place.some(p => p.elite));
 // initiative order: lowest card first; ties -> heroes before monsters
 G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww01'] : ['br01', 'br02'] }));
-eq('initiative order', G.order.map(o => o.id + ':' + o.init), ['h0:8', 'h1:22']);
+eq('initiative order', G.order.filter(o => o.id).map(o => o.id + ':' + o.init), ['h0:8', 'h1:22']);
 ok('hero with lowest card acts first', G.ask.id === 'h0');
 // top of one card forces bottom of the other
 let opts = E.validMoves(G).filter(m => m.t === 'half');
