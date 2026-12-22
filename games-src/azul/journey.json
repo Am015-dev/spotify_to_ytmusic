@@ -111,7 +111,7 @@
   {"id": "black", "name": "Night sky", "text": "Set four black tiles.", "pay": 11},
   {"id": "snow", "name": "First frost", "text": "Set four snowflake tiles.", "pay": 10},
   {"id": "corners", "name": "Corner stones", "text": "Set three corners of your wall.", "pay": 8},
-  {"id": "sun", "name": "A small sun", "text": "Set four of these: the middle tile and its four neighbours.", "pay": 7},
+  {"id": "sun", "name": "A small sun", "text": "Set four: the middle and its neighbours.", "pay": 7},
   {"id": "square", "name": "The hearth", "text": "Set six of the nine middle spaces.", "pay": 5},
   {"id": "stairs", "name": "The staircase", "text": "Set four tiles on the slanting line.", "pay": 8},
   {"id": "left", "name": "Door post", "text": "Set four tiles in the first column.", "pay": 7},

@@ -237,7 +237,8 @@ var PIC = (function () {
     pawn: function (f) { return svg('16 -4 68 112', pawnIn(f, dark[f] || K)); },
     glass: function (f) { return svg('0 0 100 100', T('rotate(-45 70 70)', R(62, 58, 16, 46, dwood, 5)) + C(42, 42, 34, f) + C(42, 42, 22, sky, 3) + L('M30 40Q32 30 42 28', '#fff', 4)); },
     note: function (f) { return svg('0 0 100 100', R(18, 8, 66, 84, f, 7) + R(32, 20, 42, 28, cream, 3, 2.6) + L('M38 30H68M38 39H60', K, 3) + L('M12 24H26M12 42H26M12 60H26M12 78H26', K, 5)); },
-    pack: { tree: tree, palm: palm, fern: fern }, ids: { obj: Object.keys(OB), site: Object.keys(ST), guard: Object.keys(GD), idol: Object.keys(HEAD) }, el: { C: C, c: c, E: E, e: e, R: R, r: r, P: P, p: p, L: L, O: O, T: T, svg: svg, star: star }
+    pack: { tree: tree, palm: palm, fern: fern }, more: { OB: OB, ST: ST, GD: GD, HEAD: HEAD, FACE: FACE, HAIR: HAIR, TRS: TRS, ground: ground, gem: gem, eyes: eyes, book: book, L: L },   // tables a box adds its drawings to
+    ids: { get obj() { return Object.keys(OB); }, get site() { return Object.keys(ST); }, get guard() { return Object.keys(GD); }, get idol() { return Object.keys(HEAD); } }, el: { C: C, c: c, E: E, e: e, R: R, r: r, P: P, p: p, L: L, O: O, T: T, svg: svg, star: star }
   };
 })();
 // ===================== the title is a place: the island, the camp on its beach, the explorers. Same drawings as the game (pics.js) =====================

@@ -4,7 +4,10 @@
 
 // Set up the Bramble for a seat. shuffle(array) shuffles in place and returns it.
 function setup(seat,shuffle,o){
-  const advCount=o.advCount,thorns=o.thorns;
+  const g={};
+  for(const t of (o.grafts||[])){const m=/^(\d+)([ab])$/.exec(t);if(m)g[+m[1]]=m[2];}
+  const advCount=g[29]==='a'?1:g[29]==='b'?5:(o.advCount??3),thorns=o.thorns??6;
+  const board=g[1]==='a'?1:g[1]==='b'?5:(o.board??3);
   const deck=[];
   for(let k=0;k<12;k++)deck.push(seat*100+k);
   shuffle(deck);
@@ -21,12 +24,12 @@ function setup(seat,shuffle,o){
   shuffle(nums);
   const sdeck=nums.slice(0,thorns);
   const seeds=shuffle(S.SEEDS.slice()),mark=seeds.shift();
-  const sim={s:seat,mode:'duel',g:{},x4:0,cache:0,sab:0,bite:0,preset:'',will,root,cw:-1,cr:-1,
+  const sim={s:seat,mode:'duel',g,x4:o.x4||0,cache:0,sab:o.sab||0,bite:0,preset:'',will,root,cw:-1,cr:-1,
     deck:sdeck,main:0,side:[],briar:[0,0,0],seeds,used:[],mark,
     co:{relics:0,secrets:0,oaths:0},gates:[],site:advCount};
   sim.main=sim.deck.shift();
   if(sim.main===22&&sim.deck.length)sim.side.push(sim.deck.shift());   // Double Growth
-  return {sim,deck,site,burned};
+  return {sim,deck,site,burned,board};
 }
 
 // New array, sorted by tier from 3 to 1; equal tiers keep their order.
@@ -90,6 +93,7 @@ function year(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s;
   reveal();
   if(G.fav.h===s)reveal();
+  if(has(8,'b'))reveal();
 }
 
 // A bid seed: refill from the used seeds when empty, then take the top one.
@@ -254,6 +258,7 @@ function order(){
 // Day: the Bramble's cards in the Clash (only those in restrict, when it is an array) act.
 // Briar-log cards reveal a Thorn and may grow a Briar; then Rustle cards draw two and keep the better one.
 function day(restrict){
+  init();
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r;
   let cards=(G.clash.cards[s]||[]);
   if(Array.isArray(restrict))cards=cards.filter(id=>restrict.includes(id));
@@ -272,6 +277,31 @@ function day(restrict){
     G.clash.added.push(sorted[0]);
     for(const x of sorted.slice(1))I.toDisc(x);
   }
+  if(!Array.isArray(restrict))dayThorns();
+}
+
+// Thorns that act in the Day of a Clash in the Region r of the Clash (only after the whole Day, not a restricted one).
+// Swallowed (20): the players' Clash cards of Strength 4 or less go to the Lost Pile. Fresh Shoots (6): with no Bloom in the Clash, the Bramble adds its top Deck card. Torn Coats (9): each player's Torn Coats step.
+function dayThorns(){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r;
+  const players=G.order.filter(q=>q!==s);
+  if(on(20,r)){
+    const hit=[];
+    for(const q of players)for(const id of (G.clash.cards[q]||[]))if(I.strOf(id)<=4)hit.push(id);
+    if(hit.length){
+      for(const id of hit)I.toLost(id);
+      I.lg('Swallowed: '+hit.map(id=>I.cname(id)).join(', ')+' go to the Lost Pile.',s);
+    }
+  }
+  if(on(6,r)&&!(G.clash.cards[s]||[]).some(id=>S.CARDS[id%100].tier===3)){
+    const id=draw();
+    if(id!=null){
+      G.reg[r].down.push(id);
+      G.clash.added.push(id);
+      I.lg('Fresh Shoots: the Bramble adds a card face-down to '+I.regionName(r)+'.',s);
+    }
+  }
+  if(on(9,r))for(const q of players)I.now('solTorn',{seat:q});
 }
 
 // A tie in the Clash: the Bramble draws a card face-down here, which counts as a tie point.
@@ -318,6 +348,12 @@ function on(n,r){
   const sim=TB.internal.G.sim;
   if(!sim)return false;
   return (sim.main===n||sim.side.includes(n))&&sim.briar[r]!==0;
+}
+
+// The Location side for the open Will card's top wish: 2*Region + (arrow R ? 1 : 0).
+function side(){
+  const sim=TB.internal.G.sim;
+  return 2*wish().r+(S.WILL[sim.cw].a==='R'?1:0);
 }
 
 // Thorn traits and commands on a Bramble card in Region r (id is the card): Bare Spikes gives Deadly, Thick Bark gives Invulnerable.
@@ -457,6 +493,60 @@ function init(){
   const I=TB.internal;
   I.AG.solWell=d=>wellStep(d);
   I.PICKH.solWell=(seat,opt,ctx)=>wellPick(seat,opt,ctx);
+  I.AG.solTorn=d=>tornStep(d);
+  I.SELH.solTorn=(seat,vals,ctx)=>tornPick(seat,vals,ctx);
+  I.AG.solTorn2=d=>torn2Step(d);
+  I.SELH.solTorn2=(seat,vals)=>{for(const id of vals)I.toDisc(id)};
+  I.AG.sol15=d=>sol15Step(d);
+  I.PICKH.sol15=(seat,opt)=>I.toLost(opt.id);
+  I.AG.sol11=d=>sol11Step(d);
+  I.PICKH.sol11=(seat,opt)=>{if(opt.lost)I.toLost(opt.id);else I.leaveCouncil([opt.id],'Whispering Leaves');};
+  I.AG.solGovern=()=>{govern();secrets();oaths();lore(1);};
+}
+
+// Torn Coats step for a player in the Clash's Region: the player discards as many hand cards as they have Active cards there; the rest come from those cards.
+function tornStep(d){
+  const I=TB.internal,G=I.G,seat=d.seat,P=G.pl[seat],r=G.clash.r;
+  const need=G.reg[r].up.filter(id=>I.own(id)===seat).length;
+  if(need<=0)return;
+  const a=Math.min(need,P.hand.length);
+  if(a>0)I.askSel(seat,'solTorn','Torn Coats: discard '+a+' hand card'+(a>1?'s':'')+'.',P.hand.map(id=>({v:id,label:I.cname(id)})),'solTorn',{seat,need},{min:a,max:a});
+  else I.now('solTorn2',{seat,n:need});
+}
+
+// Torn Coats answer: discard the chosen hand cards; the rest of the Active cards are chosen in the Region.
+function tornPick(seat,vals,ctx){
+  const I=TB.internal;
+  for(const id of vals)I.toDisc(id);
+  const rest=ctx.need-vals.length;
+  if(rest>0)I.now('solTorn2',{seat,n:rest});
+}
+
+// Torn Coats, second part: the player discards n of its own Active cards in the Clash's Region (never more than there are).
+function torn2Step(d){
+  const I=TB.internal,G=I.G,seat=d.seat,r=G.clash.r;
+  const here=G.reg[r].up.filter(id=>I.own(id)===seat);
+  const n=Math.min(d.n,here.length);
+  if(n<=0)return;
+  I.askSel(seat,'solTorn2','Torn Coats: discard '+n+' Active card'+(n>1?'s':'')+' here.',here.map(id=>({v:id,label:I.cname(id)})),'solTorn2',{},{min:n,max:n});
+}
+
+// Black Night: the player sends one of its Active cards in Region r to the Lost Pile (nothing when it has none there).
+function sol15Step(d){
+  const I=TB.internal,G=I.G,seat=d.seat;
+  const mine=G.reg[d.r].up.filter(id=>I.own(id)===seat);
+  if(!mine.length)return;
+  I.askPick(seat,'sol15','Black Night: which card goes to the Lost Pile?',mine.map(id=>({k:'c'+id,id,label:I.cname(id)})),'sol15',{});
+}
+
+// Whispering Leaves: the player sends one of its Active cards in Region r to the Lost Pile, or discards one of its Council cards. With no choice, the Bramble gains 2 Influence.
+function sol11Step(d){
+  const I=TB.internal,G=I.G,seat=d.seat;
+  const opts=[];
+  for(const id of G.reg[d.r].up)if(I.own(id)===seat)opts.push({k:'a'+id,id,lost:1,label:'Send '+I.cname(id)+' to the Lost Pile'});
+  for(const c of ['relics','secrets','oaths'])for(const id of (G.council[c]||[]))if(I.own(id)===seat)opts.push({k:'k'+id,id,lost:0,label:'Discard '+I.cname(id)+' from the Council'});
+  if(!opts.length){I.gainInf(G.sim.s,2,'Whispering Leaves');return;}
+  I.askPick(seat,'sol11','Whispering Leaves: choose a card to remove.',opts,'sol11',{});
 }
 
 // Wishing Well step: a player with fewer cards than left to discard is attrited and redrawn; else asks.
@@ -492,11 +582,38 @@ function wellPick(seat,opt,ctx){
 
 // Autumn: the Bramble's Rams advance, Governing, Secrets, Oaths, then 1 Lore.
 function autumn(){
+  init();
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s;
   ram();
-  govern();
-  secrets();
-  oaths();
-  lore(1);
+  // Deep Roots (3): the strongest Bramble card Active next to each Briar gets a token.
+  for(let r=0;r<3;r++){
+    if(!on(3,r))continue;
+    const ids=G.reg[r].up.filter(id=>I.own(id)===s);
+    if(!ids.length)continue;
+    const top=ids.reduce((a,b)=>I.strOf(b)>I.strOf(a)?b:a);
+    const m=I.cm(top);m.tok=(m.tok||0)+1;
+  }
+  // Morning Dew (14): with an Active card next to a Briar, the Bramble gains 3 Lore, once in all.
+  let lored=false;
+  for(let r=0;r<3;r++){
+    if(!lored&&on(14,r)&&G.reg[r].up.some(id=>I.own(id)===s)){lore(3);lored=true;}
+  }
+  // Black Night (15) and Whispering Leaves (11): each player, each Region with a Briar.
+  const players=G.order.filter(q=>q!==s);
+  for(let r=0;r<3;r++)for(const seat of players){
+    if(on(15,r))I.now('sol15',{seat,r});
+    if(on(11,r))I.now('sol11',{seat,r});
+  }
+  I.now('solGovern',{});
+}
+
+// Clear the Bramble's Votes at Council c (a Council that a player governed or purged).
+function clear(c){
+  const I=TB.internal,sim=I.G.sim;
+  if(sim.co[c]>0){
+    sim.co[c]=0;
+    I.lg('The Bramble\'s tokens leave the '+I.councilName(c)+'.',sim.s);
+  }
 }
 
 // The top wish of the open Will card.
@@ -582,7 +699,7 @@ function cleanup(){
   P.herald=-1;
   let onMap=0;
   for(let r=0;r<3;r++){onMap+=P.supp.r[r]+P.supp.x[r];P.supp.r[r]=0;P.supp.x[r]=0;}
-  const toB=Math.min(3,onMap);
+  const toB=Math.min(has(1,'a')?1:has(1,'b')?5:3,onMap);
   P.supp.b+=toB;
   P.supp.l+=onMap-toB;
   const group=[];
@@ -597,6 +714,51 @@ function cleanup(){
   sim.cw=-1;
   sim.root.push(sim.cr);
   sim.cr=-1;
+}
+
+// ---- Grafts (difficulty cards): sim.g[number] is 'a' or 'b'. Nothing changes without a Bramble.
+
+// Graft n is on side: false when there is no Bramble.
+function has(n,side){const G=TB.internal.G;return !!(G&&G.sim&&G.sim.g[n]===side);}
+
+// The Order Track with the Bramble first (graft 9a) or last (graft 9b).
+function sortOrder(){
+  const G=TB.internal.G,sim=G&&G.sim;
+  if(!sim)return;
+  const s=sim.s,rest=G.order.filter(q=>q!==s);
+  if(has(9,'a'))G.order=[s].concat(rest);
+  else if(has(9,'b'))G.order=rest.concat([s]);
+}
+
+// Start of the game (after the set-up): the grafts that change the players and the Bramble's cards.
+function start(){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
+  const seats=G.order.filter(q=>q!==s);
+  for(const q of seats){
+    const Q=G.pl[q];
+    if(has(3,'a')){
+      Q.hs=7;
+      if(Q.deck.length)Q.hand.push(Q.deck.shift());
+    }else if(has(3,'b')){
+      Q.hs=5;
+      let j=Q.hand.length-1;
+      while(j>=0&&Q.hand[j]%100===13)j--;
+      if(j>=0)Q.deck.unshift(Q.hand.splice(j,1)[0]);
+    }
+  }
+  if(has(4,'a')&&sim.x4)for(const q of seats)I.gainInf(q,sim.x4,'Head Start');
+  if(has(4,'b')&&sim.x4)I.gainInf(s,2*sim.x4,'Head Start');
+  sortOrder();
+  if(has(10,'a')&&P.deck.length)P.site.unshift(P.deck.shift());
+  if(has(10,'b')&&P.site.length)P.deck.unshift(P.site.shift());
+  sim.site=P.site.length;
+  if(has(8,'b')){reveal();reveal();}
+  if(has(16,'b')){
+    for(const q of seats){
+      const T=G.pl[q].tac;
+      for(const i of I.shuffle(T.map((_,k)=>k)).slice(0,sim.sab))T[i].ex=true;
+    }
+  }
 }
 
 // Placeholder answers for the Bramble's questions until its rules are wired in: null means "use the default".
@@ -620,8 +782,9 @@ function view(sim,deck,downs){
   return J;
 }
 
-TB.solo={setup,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
-  day,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided};
+TB.solo={setup,has,start,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
+  day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side};
+if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

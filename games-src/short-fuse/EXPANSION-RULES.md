@@ -2,9 +2,10 @@
 
 Our own words and our own names (x1-x5, in order of year). Sources are the publisher's own free sheets, rule
 leaflet and answers page, plus shop lists. Printed text and puzzle layouts are not copied: draw our own.
-Rows and states are in `coverage.json`. All add-ons are a switch, off by default. None is built.
+Rows and states are in `coverage.json`. Every add-on is a switch on the start page (More, Extra boxes), off by default.
 
-Build order (oldest or smallest first): x1, x3, x2, x5 (only the end wires first), x4 (needs a decision).
+**Built (22 Dec): x1, x2, x3 and the public part of x5.** Not built: x4 (needs 12 to 30 people) and the 11 kit jobs of x5 (not public).
+Code: `game/src/xjobs.js` (rules, data, computer crew), `game/xui.js` (page). Tests: `game/x-test.js`, `game/base-same.js`, `game/ew-sim.js`, `game/x-play.js`.
 
 ## x1 (2024): extra job 67, marked reds. No new pieces
 - Wires: all 48 blue, no yellow, 2 red per stand (2-4 players: 4 stands = 8 red; 5 players: 10).
@@ -42,7 +43,8 @@ a solo cut of four ticks two.
 - Solo of four: both boxes must be reachable.
 - No legal cut: dial on 1, or use a cup (as in job 69).
 
-Our design needed: the row contents and the node map (keep the counts above).
+The row contents and the node map are our own design with the counts above (`SHEETS` in `game/src/xjobs.js`). Links always run from the start to a node.
+Ours: the rewind card cannot be used while the fuse is at its start in job 68; two rows finished by one solo cut are settled together.
 
 ## x3 (2025): pair job 71, exactly 2 players. New: 2 heart-shaped tokens
 - All blue, 1 red, 4 yellow. Yellows are dealt first, one face down to each of the 4 stands.
@@ -107,3 +109,4 @@ Official answers only hint:
 - x1-x4 are single jobs and cannot be stacked with each other.
 - Only x5 states a combination: end wires (level 1 or 2) on jobs 1-66.
 - x5 with x1-x4: nothing public. Ours: keep end wires off those jobs.
+- Jobs without end wires (our list, 32 of 66): the job's own rule picks the number, turns wires round or changes what a token means (`EW_NOT` in `game/src/xjobs.js`).

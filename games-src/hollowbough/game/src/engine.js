@@ -192,7 +192,8 @@ function grimScore() {
   const gr = G.grim; let n = 0, cards = 0, purple = 0;
   for (const id of gr.city) { const c = def(id); cards++; n += c.color === 'purple' ? 3 : 2; if (c.color === 'purple') purple++; }
   let basic = 0; for (const e of G.bev) if (e.o === 'G') basic++;
-  const per = gr.diff === 1 ? 3 : 6; let sp = 0; for (const e of G.sev) if (e.o < 0 || e.o == null) sp++;
+  const per = gr.calm ? 0 : gr.diff === 1 ? 3 : 6; let sp = 0;   // calm: a stop of the journey where open special goals count for nobody
+  for (const e of G.sev) if (e.o < 0 || e.o == null) sp++;
   const jr = gr.ji >= 0 ? DATA.journey[gr.ji].points : 0;
   return { total: n + 3 * basic + per * sp + jr + gr.pts, cards, cardPts: n, basic: 3 * basic, special: per * sp, journey: jr, tokens: gr.pts };
 }
