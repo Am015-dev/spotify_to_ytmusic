@@ -32,7 +32,7 @@ const tutEl=(si,id)=>()=>{if(!G)return null;const k=tutIdx(si,id);const sl=k>=0&
 const myTwoK=()=>G.st[0].w.findIndex(x=>!x.cut&&cv(x.id)===2);
 const tutMyTurn=()=>!!G&&!G.over&&G.phase==='turn'&&G.actor===0&&G.step==='act'&&!G.q&&!!(UI.V&&UI.V.legal);
 const tutSelTo=(si,id)=>!!UI.sel&&UI.sel.mode==='dual'&&UI.sel.tg.length===1&&UI.sel.tg[0].st===si&&UI.sel.tg[0].k===tutIdx(si,id);
-function tutRebuild(){const M=MISSIONS[67];
+function tutRebuild(){const M=MISSIONS[97];
   G.q=null;G.ag=[];G.agI=0;G.log=[];G.logN=0;G.uid=0;G.captain=0;G.pos=[0,1,2];G.phase='setup';G.step=null;G.turn=0;G.round=0;G.hist=[];G.ann=[];G.marks=[];G.valid=[];G.fin={};G.over=null;G.winText='';G.tfx={};
   G.st=TUT_STANDS.map((ids,i)=>({i,pos:i,w:ids.slice().sort((a,b)=>sv(a)-sv(b)||a-b).map(newSlot),side:[]}));
   G.tot={1:4,2:4,3:4,Y:2};G.tokSup=clone(INFO_TOKENS);G.gone=[];G.box=[];G.aside=[];G.pile=[];G.markers={red:[2.5],redQ:0,redN:1,yel:[1.1,2.1],yelQ:0,yelN:2};
@@ -40,18 +40,18 @@ function tutRebuild(){const M=MISSIONS[67];
   lg('Training run: you, Teal and Plum. You are the foreman.','big');
   infoSetup(M);later('beginPlay');flow()}
 function tutNew(){
-  if(!MISSIONS[67]){MISSIONS[67]=Object.assign({},MISSIONS[1],{n:67,nm:'Training run',text:'A tiny practice bomb: 15 wires, three crew, one gear card.',pl:[3],blue:3,red:null,yel:null,eq:{n:0},rules:[],info:'std',tok:'num',audio:false,timer:null});BRIEFS[67]='A tiny practice bomb. Learn every rule here.';TUT.mission=true}
+  if(!MISSIONS[97]){MISSIONS[97]=Object.assign({},MISSIONS[1],{n:97,nm:'Training run',text:'A tiny practice bomb: 15 wires, three crew, one gear card.',pl:[3],blue:3,red:null,yel:null,eq:{n:0},rules:[],info:'std',tok:'num',audio:false,timer:null});BRIEFS[97]='A tiny practice bomb. Learn every rule here.';TUT.mission=true}
   if(TUT.eqv==null){TUT.eqv=EQUIP.eq6.v;EQUIP.eq6.v=2}
   UI.tut=true;UI.tutTok=(UI.tutTok||0)+1;
   try{GX.close()}catch(e){}hideStart();try{GXH.hide()}catch(e){}
   kitReset();clearTimeout(UI.aiT);UI.aiT=null;UI.rt=false;UI.started=false;UI.sel=null;UI.prev=null;UI.holder=-1;UI.offSeat=null;UI.campDone=0;UI.campShown=0;UI.wwk=null;UI.pause=false;UI.camp=null;UI.brief=null;UI.aiNotBefore=0;UI.lastPrompt=null;UI.ghost={info:0,turn:0};
   UI.started=true;
-  newGame({np:3,mission:67,seats:['human','ai','ai'],level:'easy',names:DEFNAMES.slice(0,3),realtime:false,captain:0,seed:7});
+  newGame({np:3,mission:97,seats:['human','ai','ai'],level:'easy',names:DEFNAMES.slice(0,3),realtime:false,captain:0,seed:7});
   tutRebuild();UI.holder=0;UI.prev=snap();refresh()}
 // leave the staged game: nothing of it is saved, and the board goes quiet behind the menu
 function tutLeave(){UI.tut=false;UI.tutTok=(UI.tutTok||0)+1;clearTimeout(UI.aiT);UI.aiT=null;UI.started=false;UI.sel=null;UI.V=null;
   if(TUT.eqv!=null){EQUIP.eq6.v=TUT.eqv;TUT.eqv=null}
-  if(TUT.mission){delete MISSIONS[67];delete BRIEFS[67];TUT.mission=false}
+  if(TUT.mission){delete MISSIONS[97];delete BRIEFS[97];TUT.mission=false}
   G=null;try{GXH.hide()}catch(e){}
   for(const id of ['ghost']){const e=document.getElementById(id);if(e)e.remove()}
   for(const id of ['over','cover']){const e=document.getElementById(id);if(e){e.hidden=true;e._s=''}}

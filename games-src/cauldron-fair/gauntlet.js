@@ -1,11 +1,11 @@
-// AI-vs-AI games.   node gauntlet.js N [players=3] [levelA=normal] [levelB=levelA] [seed0=1] [--sets=1|2|3|4|random] [--used] [--tubes]
+// AI-vs-AI games.   node gauntlet.js N [players=3] [levelA=normal] [levelB=levelA] [seed0=1] [--sets=1|2|3|4|random] [--used] [--tubes] [--aunts] [--still]
 // Seats alternate levelA/levelB (rotating which seat gets which, so seat bias cancels). Reports errors, stalls, scores, win split per seat
 // (ties credited fractionally), win rate per level, game length in steps, explosion rate and decision times.
 const CF = require('./src/engine.js'); require('./src/ai.js');
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const opt = k => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=')[1] : null; };
 const N = +args[0] || 100, NP = +args[1] || 3, LA = args[2] || 'normal', LB = args[3] || LA, S0 = +args[4] || 1;
-const setArg = opt('sets'); const setsList = setArg ? (setArg === 'random' ? ['random'] : [+setArg]) : [1, 2, 3, 4, 'random'];
+const setArg = opt('sets'); const AUNTS = process.argv.includes('--aunts'), setsList = setArg ? (setArg === 'random' ? ['random'] : [+setArg]) : AUNTS ? [1, 2, 3, 4, 5, 6, 'random'] : [1, 2, 3, 4, 'random'];
 let errors = 0, stalls = 0, done = 0, ties = 0, steps = 0, booms = 0, plays = 0;
 const wins = new Array(NP).fill(0), score = new Array(NP).fill(0), byLevel = {}, bySet = {}, errMsgs = [], used = {};
 let decMs = 0, decN = 0, decMax = 0, spoon = 0; const t0 = Date.now();
@@ -13,7 +13,7 @@ for (let g = 0; g < N; g++) {
   const off = g % NP, ai = []; for (let i = 0; i < NP; i++) ai.push((i + off) % 2 === 0 ? LA : LB);
   const seed = S0 * 100000 + g, sm = setsList[g % setsList.length];
   try {
-    const G = CF.newGame({ players: NP, seed, ai, setMode: sm, tubes: process.argv.includes('--tubes') }); G.nolog = true; let st = 0, stall = 0;
+    const G = CF.newGame({ players: NP, seed, ai, setMode: sm, tubes: process.argv.includes('--tubes'), aunts: AUNTS, still: process.argv.includes('--still') }); G.nolog = true; let st = 0, stall = 0;
     while (G.phase !== 'over') {
       const pend = CF.pending(G); let acted = 0;
       for (const s of pend) {

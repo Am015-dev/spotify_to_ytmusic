@@ -3,13 +3,13 @@
 Every rule of the original rulebook this game adapts (the 2001 base game, current rules sheet), numbered. Each number has exactly one assertion in `logic-test.js` that builds the position in the real engine, acts, and checks the exact result. Written from the published rules, not from the engine or the builders' tests. Regenerate with `node logic-test.js --md`.
 
 Sources: the published rulebook and FAQ (public rules pages), cross-checked against `rules-notes.md`.
-Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 errata removed it); Charm needs at least 3 cards (2010 errata); Resurrection takes the top door discard (the rules sheet text).
+Open interpretations ([H]): card texts follow the current printing (a Halfling has no minus to run); Charm needs at least 3 cards (2010 errata); Resurrection: door discards when kicking, treasure discards when treasure is drawn face up.
 
 ## Setup
 
 1. Every hero starts at level 1.
 2. Every hero is dealt 4 door and 4 treasure cards.
-3. The deck has 94 door and 74 treasure cards (168 in all).
+3. The deck has 95 door and 73 treasure cards (168 in all).
 4. A new hero has no race (so is Human) and no class.
 5. Before the first turn heroes may play race, class and item cards.
 6. Turns pass to the player on the left (next seat).
@@ -47,7 +47,7 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 32. Level and treasure come only when the fight ends, then the monster is discarded.
 33. A monster enhancer adds to the monster's strength (Furious +5).
 34. A monster enhancer gives extra treasure if the monster is killed (Furious +1).
-35. Tiny (-5) cannot take a monster below level 1.
+35. Tiny (-5) may push the strength of a monster below 1.
 36. Tiny takes away a treasure but never below 1.
 37. A monster enhancer is played on a monster in a fight, never outside one.
 38. A one-shot item gives its bonus to the hero side for this fight only (Zappy Dart +5).
@@ -136,7 +136,7 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 109. A Halfling sells ONE item for double price once per turn.
 110. The Halfling double price works only once per turn.
 111. Dwarf hand limit is 6 cards, not 5.
-112. A Porter allows one extra Big item.
+112. A Porter adds 1 and holds one extra item, even one the hero could not use, outside hands and the Big limit.
 
 ## Levels
 
@@ -191,7 +191,7 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 146. Hen Hat Hex applies to a run-away roll.
 147. Tax Collector: every player pays an item of equal value or loses all items and a level.
 148. Grabby Neighbours: the players on each side take a random card from your hand.
-149. Spiteful Mirror: no weapon bonus in the next fight only.
+149. Spiteful Mirror: in the next fight only armor still gives its bonus.
 150. A curse played on someone is discarded after it takes effect (not kept).
 151. Ring of Undoing cancels a curse (the victim is asked).
 152. Lucky Flip-Flops block curses you kick open, but not curses other players play.
@@ -221,7 +221,7 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 ## Classes
 
 172. Warrior Berserking: discard up to 3 cards, +1 each in the fight.
-173. Wizard Flight: discard up to 3 cards, +1 each to run away.
+173. Wizard Flight: after the roll discard up to 3 cards, +1 each to run away.
 174. Wizard Charm needs the whole hand and at least 3 cards.
 175. Wizard Charm with 3+ cards: discards the whole hand, takes the monster's treasure but no level.
 176. Thief Backstab: discard a card to give a player in a fight -2, once per victim per fight.
@@ -244,7 +244,7 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 190. Gone Fishing: all monsters leave and the fighter draws 2 treasures.
 191. Plus-One: the monster brings an identical date and both must be beaten.
 192. Smoke and Mirrors: swap a monster for another from your hand.
-193. Hug Juice: all monsters leave, no treasure.
+193. Hug Juice: all monsters leave, no treasure, but the room may still be looted.
 194. Parrotify Potion: monster leaves, you take its treasure, no level.
 195. Not-My-Problem Potion: another player takes over the fight and its rewards.
 196. Mirror Twin: doubles your strength when fighting alone.

@@ -2,7 +2,7 @@
 // each stop is a chapter of campaign.json (stop 1 = c1). A game uses the chapter's setup, its help for the level, its twist and goal, and its start.
 // 4 child processes; seeds are fixed (1000 + stop*10000 + level*1000 + game), so a run can be repeated exactly.
 const fs=require('fs'),vm=require('vm'),path=require('path'),cp=require('child_process');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','text.js','engine.js','phases.js','scen.js','moves.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','moves.js','ai.js'];
 const SRC=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')+'\n;globalThis.__={get G(){return G},newGame,setSeed,aiPlanBest,startActions,planOpen,answer,aiChoose,UI};';
 const CHAPTERS=()=>JSON.parse(fs.readFileSync(process.env.CAMP||path.join(__dirname,'campaign.json'),'utf8')).chapters;
 const LEVELS=['easy','medium','hard'],WORKERS=4;
@@ -17,7 +17,7 @@ function runOne(t){
     let steps=0;
     while(!X.G.over&&steps++<400){
       if(X.G.q){X.answer(X.aiChoose(X.G.q.title,X.G.q.opts,X.G.chars[X.G.q.who],X.G.q)||0);continue}
-      if(X.planOpen()){X.aiPlanBest();const e=X.startActions();if(e){err='plan: '+e;break}}
+      if(X.planOpen()){X.aiPlanBest();if(X.G.over)break;const e=X.startActions();if(e){err='plan: '+e;break}}
     }
   }catch(e){err=e.message}
   const G=X&&X.G;
