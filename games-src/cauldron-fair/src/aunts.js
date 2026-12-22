@@ -1,4 +1,4 @@
-// ===================== part 13: box x2 on the screen (the Hedge Aunts: pennies, the three aunts, the bowl, chips laid aside, the switch) =====================
+// ===================== box x2 on the screen (the Hedge Aunts: pennies, the three aunts, the bowl, chips laid aside, the switch) =====================
 const X2ON = () => !!(G && G.opts && G.opts.aunts), AK = ['s', 'b', 'g'], AKN = { s: 'silver', b: 'bronze', g: 'gold' };
 const AUNTPIC = { s: ['#6d5aa0', '#dfe4ea', '#8b93a0'], b: ['#a8452f', '#d99a66', '#8a4c24'], g: ['#4f7d3a', '#f6cf5a', '#a8741a'] };   // hat, penny, penny rim
 function pennySVG(k, n, size) { const c = AUNTPIC[k]; return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${c[2]}" stroke="#3a2416" stroke-width="2"/><circle cx="20" cy="19" r="14.500" fill="${c[1]}"/><path d="M9 25Q20 20 31 25Q26 23 24.500 21L20 8L15.500 21Q14 23 9 25z" fill="${c[0]}" stroke="#3a2416" stroke-width="1.800" stroke-linejoin="round"/>${n ? '' : '<path d="M7 33L33 7" stroke="#7a1022" stroke-width="5" stroke-linecap="round"/>'}</svg>`; }
@@ -21,7 +21,7 @@ Object.assign(QINFO, {
 ['s4', 'g5', 'gold', 'coins', 'polish', 'again'].forEach(k => { EVAL_Q[k] = 1; });
 // ---- the three aunts beside the pot: a button with the pennies of the maker you look at
 function renderAunts() {
-  let e = $('#aunts'); if (!X2ON() || G.phase === 'over') { ['aunts', 'bowl', 'x2act', 'auntsheet'].forEach(i => { const x = document.getElementById(i); if (x) x.remove(); }); return; }
+  let e = $('#aunts'); if (!X2ON() || G.phase === 'over') { ['aunts', 'bowl', 'auntsheet'].concat(X3ON() && G.phase !== 'over' ? [] : ['x2act', 'patsheet']).forEach(i => { const x = document.getElementById(i); if (x) x.remove(); }); return; }
   const bd = $('#bd'); if (!bd) return; if (!e) { e = h('button#aunts', { type: 'button', 'data-a': 'aunts' }); bd.appendChild(e); }
   const p = G.players[focusSeat()]; e.innerHTML = ''; e.setAttribute('aria-label', 'The three aunts. Pennies left: ' + (AK.filter(k => p.pen[k]).map(k => AKN[k]).join(', ') || 'none'));
   AK.forEach(k => e.appendChild(h('span', { html: pennySVG(k, p.pen[k], 30) })));
@@ -37,11 +37,11 @@ function auntSheet() {
   const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Your three aunts'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row)));
   s.addEventListener('pointerdown', e => { if (e.target === s) s.remove(); });  s.addEventListener('click', e => { if (e.target.closest('[data-a=mv]')) setTimeout(() => s.remove(), 0); }); document.body.appendChild(s);
 }
-addEventListener('keydown', e => { if (e.key === 'Escape') { const s = $('#auntsheet'); if (s) s.remove(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { const s = $('#auntsheet') || (G && !G.pre && $('#patsheet')); if (s) s.remove(); } });
 // buttons on the edge of the pot: a chip laid aside, a silver aunt who can come now
-function x2Extras() {
+function x2Extras() {   // both boxes
   let e = $('#x2act'); const v = viewSeat(), p = v >= 0 ? G.players[v] : null, on = p && G.phase === 'brew' && p.st === 'draw' && !p.q && focusSeat() === v && !(hotSeat() && UI.holder < 0), legal = on ? UI.legal[v] || [] : [];
-  const out = legal.filter(m => m.t === 'aside').map(m => { const c = p.aside.find(x => x.i === m.i); return h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(m), type: 'button' }, 'Place', c ? chipN(c.c + c.v, 26) : null); });
+  const out = (X3ON() && p ? x3Extras(legal, p) : []).concat(legal.filter(m => m.t === 'aside').map(m => { const c = p.aside.find(x => x.i === m.i); return h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(m), type: 'button' }, 'Place', c ? chipN(c.c + c.v, 26) : null); }));
   if (legal.some(m => m.t === 'aunt')) out.push(h('button.btn.alt.sec.auntb', { 'data-a': 'aunts', type: 'button' }, h('span', { html: pennySVG('s', 1, 24) }), D.X2.aunts.s[G.aunts.s].name));
   if (!out.length) { if (e) e.remove(); return; } if (!e) { e = h('div#x2act'); $('#bd').appendChild(e); } e.innerHTML = ''; out.forEach(b => e.appendChild(b));
 }
@@ -49,8 +49,8 @@ function x2Extras() {
 const npChoices = o => o.aunts ? [2, 3, 4, 5] : [2, 3, 4];
 const setChoices = o => { const l = SETCHOICES.filter(x => x[0] !== 'random' && x[0] !== 'own'); return (o.aunts ? l.concat([[5, 'Set 5', 'Early starts, borrowed legs, a second stall.'], [6, 'Set 6', 'Dice moss, chips laid aside, ruby leaps.']]) : l).concat([['random', 'Random mix', 'Every colour gets a random book.'], ['own', 'My own mix', 'Pick a book for every colour.']]); };
 const setChoice = o => setChoices(o).find(x => x[0] === o.sets) || SETCHOICES[0];
-const OWNC = o => ['G', 'B', 'R', 'Y', 'P'].concat(o.aunts ? ['K', 'T'] : []);
-const ownList = (o, c) => c === 'T' ? [1, 2] : c === 'K' ? [0, 5, 6] : o.aunts ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4];
+const OWNC = o => ['G', 'B', 'R', 'Y', 'P'].concat(o.aunts ? ['K'] : [], o.aunts || o.still ? ['T'] : []);
+const ownList = (o, c) => c === 'T' ? (o.aunts ? [1, 2] : []).concat(o.still ? [3, 4, 5, 6] : []) : c === 'K' ? [0, 5, 6] : o.aunts ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4];
 function ownSets(o) { const r = {}; OWNC(o).forEach(c => { const l = ownList(o, c), v = (o.own || {})[c]; r[c] = l.indexOf(v) >= 0 ? v : l[0]; }); return r; }
 function ownEl(o) { const r = ownSets(o); return h('div.ownsets', OWNC(o).map(c => h('div.seg', h('span.lbl', chipN(c + '1', 24), D.COLORS[c].name), h('div.setpick', ownList(o, c).map(v => h('button.chipb' + (r[c] === v ? '.on' : ''), { 'data-a': 'ownset', 'data-c': c, 'data-v': v, type: 'button', 'aria-pressed': r[c] === v ? 'true' : 'false', title: D.BOOKS[c][v].title }, D.BOOKS[c][v].title)))))); }
 function auntChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.aunts === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'aunts', 'data-v': v, type: 'button', 'aria-pressed': !!o.aunts === !!v ? 'true' : 'false', 'aria-label': 'The Hedge Aunts ' + n }, n)); }

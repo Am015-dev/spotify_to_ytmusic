@@ -130,6 +130,15 @@ const PAGES=[
   ['row',pic('razor'),'New pilots','Five more Razor pilots. Switch the box on under Options, Expansions.'],
   ['heading','What changes'],['line','A ship may carry one modification. With <b>Bare Airframe</b> a Razor pilot of skill 5 or higher carries two different ones.'],
   ['line','Everything else stays as it was.']]},
+ {id:'x7',title:'Expansion: Cloaks and strike craft',size:[112,56],blocks:[
+  ['row',pic('midge'),'Midge','Small, cheap patrol fighter of the Free Compact.'],
+  ['row',pic('heron'),'Heron','Free Compact. Fast, with every basic action but boost.'],
+  ['row',pic('trident'),'Trident','Iron Armada. Three of everything, and an easier K-turn.'],
+  ['row',pic('shade'),'Shade','Iron Armada. Four attack dice, and it can cloak.'],
+  ['heading','Cloak'],['line','Cloaking is an action. A cloaked ship has 2 more agility and cannot attack.'],
+  ['line','It stays cloaked until it decloaks: before the first ship moves, it may slide sideways or ahead along a straight 2. Then it flies its dial as usual.'],
+  ['line','Decloaking is no action and no maneuver, so stress does not stop it. It may not end on a ship, on a rock or off the mat.'],
+  ['heading','Ion missiles'],['line','They give 2 ion tokens at once, enough for a large ship.']]},
  {id:'modes',title:'Squads and teams',blocks:[
   ['heading','Build your own squad'],['line','In Options choose <b>Custom squads</b>. You have 100 points. A named pilot or crew member may be in it once.'],
   ['heading','Upgrades'],['line','A pilot shows which kinds it can carry. Every ship has room for one modification.'],
@@ -141,7 +150,7 @@ const PAGES=[
   ['line','Ship values, pilots, upgrades and damage cards follow the first edition: 12 ship classes, 57 pilots and 57 upgrades.'],
   ['line','Names, texts, pictures and ship models are ours.'],
   ['line','Our own reading: the size of a satellite, and exactly where the shuttle starts. A battle without a winner stops after 100 rounds, and points destroyed decide.'],
-  ['line','Not included: most boxes after wave 3, a third faction, cloaking, very large ships, teams of three and teams online.']]}];
+  ['line','Not included: most boxes after wave 3, a third faction, very large ships, teams of three and teams online.']]}];
 GXR.init({key:'nebula-aces',title:'Rules',pages:PAGES,opens:'[data-a="rules"]',onClose:()=>schedule(),
   colors:{paper:'#f5f7fb',ink:'#141a30',soft:'#434b66',line:'#cbd2e2',head:'#16204a',go:'#ffc45c',goInk:'#141a30',tile:'#16204a'}});
 })();
