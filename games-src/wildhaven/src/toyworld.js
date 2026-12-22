@@ -295,11 +295,12 @@ var WH_WORLD = (function () {
     return s + F(B([[-90, h + 90], [-90, hz + 22], [w * .4, hz + 6], [w + 90, hz + 24], [w + 90, h + 90]]), '#b9e08f') + (o.more || '');
   }
   function flowers(x0, y0, x1, y1, n, seed) { var r = rng(seed), s = ''; for (var i = 0; i < n; i++) { var x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0); s += G(i % 3 ? bloom(0, 0, ['#fff', '#f59ab0', '#ffd75c', '#b9a0e8'][i % 4]) : tuft(0, 0, '#8fc06c', 1), x, y, 2); } return s; }
-  function title(tall) {   // the animals walk to the zoo gate
+  // who walks to the gate on the title: [animal, x, feet y, height], in the scene's own units (play.js puts them there as pieces that walk)
+  var WALK = [[[428, 1010, 640, 330], [429, 850, 700, 190], [426, 640, 760, 240], [402, 412, 800, 160], [447, 236, 830, 200], [420, 92, 850, 120]], [[428, 180, 1010, 420], [426, 660, 1010, 290, 1], [402, 230, 1190, 190], [433, 700, 1200, 190, 1], [429, 440, 1130, 250]]];
+  function title(tall) {
     var w = tall ? 900 : 1600, h = tall ? 1620 : 900, hz = tall ? 660 : 400, s = vista(w, h, { hz: hz, seed: 5 });
-    if (tall) { s += F(B([[330, 1700], [380, 1120], [240, 900], [400, 700], [500, 700], [420, 900], [620, 1120], [700, 1700]]), '#f6e3b4') + G(gate(0, 0, 4.6), 450, 700); [[428, 180, 1010, 420, 0], [426, 660, 1010, 290, 1], [402, 230, 1190, 190, 0], [433, 700, 1200, 190, 1], [429, 440, 1130, 250, 0], [447, 80, 1210, 0.1, 0]].forEach(function (q) { if (q[3] < 1) return; s += SHD(q[1], q[2], q[3] * .45, 12) + A(q[0], q[1], q[2], q[3], q[4]); }); s += who('me', 560, 850, 1.3) + flowers(0, 1230, 900, 1600, 40, 9); return [w, h, s]; }
+    if (tall) { s += F(B([[330, 1700], [380, 1120], [240, 900], [400, 700], [500, 700], [420, 900], [620, 1120], [700, 1700]]), '#f6e3b4') + G(gate(0, 0, 4.6), 450, 700); s += who('me', 470, 790, 1.2) + flowers(0, 1230, 900, 1600, 40, 9); return [w, h, s]; }
     s += F(B([[-60, 860], [300, 760], [760, 690], [1110, 560], [1190, 430], [1330, 430], [1330, 590], [960, 780], [500, 860], [-60, 990]]), '#f6e3b4') + G(gate(0, 0, 3.9), 1258, 452);
-    [[428, 1010, 640, 330, 0], [429, 850, 700, 190, 0], [426, 640, 760, 240, 0], [402, 412, 800, 160, 0], [433, 250, 830, 0.1, 0], [447, 236, 830, 200, 0], [420, 92, 850, 120, 0]].forEach(function (q) { if (q[3] < 1) return; s += SHD(q[1], q[2], q[3] * .5, 10) + A(q[0], q[1], q[2], q[3], q[4]); });
     return [w, h, s + who('me', 1160, 560, 1.05) + who('pip', 1376, 520, .86, 1) + flowers(0, 850, 1600, 895, 26, 9) + flowers(1100, 640, 1600, 890, 22, 4)];
   }
   var BG = { 'bg-title': function () { return title(0); }, 'bg-title-tall': function () { return title(1); },
@@ -331,6 +332,6 @@ var WH_WORLD = (function () {
     if (BG[stem]) { m = BG[stem](); return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + m[0] + ' ' + m[1] + '" width="' + m[0] + '" height="' + m[1] + '" preserveAspectRatio="xMidYMid slice">' + m[2] + '</svg>'; }
     return null;
   }
-  return { svg: svg, box: function (n) { return BOX[n]; }, extra: Object.keys(X), cast: CAST, animals: X, sponsors: SP, projects: PJ, finals: FN, scenery: scenery };
+  return { svg: svg, walk: WALK, box: function (n) { return BOX[n]; }, extra: Object.keys(X), cast: CAST, animals: X, sponsors: SP, projects: PJ, finals: FN, scenery: scenery };
 })();
 if (typeof module !== 'undefined') module.exports = WH_WORLD;

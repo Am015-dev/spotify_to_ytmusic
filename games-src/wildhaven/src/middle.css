@@ -154,12 +154,16 @@ button.wht-owner { border: 0; font-family: inherit; min-height: 0 !important; mi
 #wht.wht-ph.wht-v-zoo.wht-trayhand:not(.wht-actson) .wht-hand.wht-many > .wht-card { flex: 0 0 auto; scroll-snap-align: start; }
 
 /* the journey: a drawn valley (valley.js) in the shared journey kit */
-.gxc.gxj-on { --gxj-head: #37814a; --gxj-go: #37814a; --gxj-road: #fbe3b8; --gxj-road-edge: #e3bb82; --gxj-walk: #f7c23c; --gxj-walk-edge: #dc9c2c; --gxj-ahead: #f3dcb4; --gxj-next: #ee6a4c; --gxj-done: #7cc98c; --gxj-ink: #4a3540; --gxj-dim: #7a5f6c; --gxj-card: #fffaf0; --gxj-line: #ecd3ae; --gxj-title: var(--head); }
+.gxc.gxj-on { --gxj-head: #2f7642; --gxj-go: #2f7642; --gxj-road: #fbe3b8; --gxj-road-edge: #e3bb82; --gxj-walk: #f7c23c; --gxj-walk-edge: #dc9c2c; --gxj-ahead: #f3dcb4; --gxj-next: #ee6a4c; --gxj-done: #7cc98c; --gxj-ink: #4a3540; --gxj-dim: #7a5f6c; --gxj-card: #fffaf0; --gxj-line: #ecd3ae; --gxj-title: var(--head); }
 .gxc.gxj-on .gxj-lv { background: #28643a; } .gxc.gxj-on .gxj-t h2 { font-weight: 400; } .gxc.gxj-on .gxj-scrim { background: rgba(255, 244, 222, .72); } .gxc.gxj-on .gxj-row .gxj-sec, .gxc.gxj-on .gxj-x { background: #fdeccd; }
 /* laptop: a long name in the display gets three lines, nothing is cut */
 #wht.wht-pc .whm .whm-card .wht-cpic { height: 42px !important; } #wht.wht-pc .whm .whm-card .wht-cname { top: 43px !important; bottom: 1px !important; height: auto !important; max-height: none; display: block !important; font-size: var(--t2) !important; line-height: 1.02 !important; overflow: hidden; }
 #wht .whm .whm-card .wht-cname, #whtview ~ .whm .wht-cname, .whm .whm-card .wht-cname { letter-spacing: -.6px !important; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
 .gx-drawer .wh-rsec h3.wh-rh { font-size: var(--t3); }
+#wht .whm .whm-card .wht-cname.wht-lw, .whm .whm-card .wht-cname.wht-lw { letter-spacing: -1.2px !important; left: 0 !important; right: 0 !important; }
 /* the shared journey kit on the game's five sizes */
 .gxc.gxj-on :is(.gxj-t p, .gxj-lv button, .gxj-ib, .gxj-call small, .gxj-k, .gxj-sec, dt, dd, .gxj-more, .gxj-more span, p, li) { font-size: var(--t2); } .gxc.gxj-on :is(.gxj-call b, .gxj-sign, .gxj-go, .gxj-line, .gxj-who b, .gxj-card b) { font-size: var(--t3) !important; } .gxc.gxj-on :is(h2, h3) { font-size: var(--t4) !important; }
 .gx-drawer-body { font-size: var(--t2); }
+/* the shared result card in the game's type and ink */
+body #gxse, body #gxse button { font-family: var(--body); } body #gxse * { text-shadow: none !important; } body #gxse :is(h1, h2, h3) { font-family: var(--head); font-weight: 400; font-size: var(--t4); } body #gxse :is(p, small, span) { color: var(--ink); }
+input[type=range] { accent-color: var(--leaf) !important; }

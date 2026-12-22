@@ -39,7 +39,7 @@ body.wh-tableon .gx-app {   /* the ground is a meadow (art.js draws it once) */
 .wht-plate { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: rgba(255, 252, 240, .7); font-size: var(--t2); font-weight: 900; }
 .wht-plate.wht-cur { box-shadow: 0 0 0 3px #f7d362, 0 0 14px rgba(255, 215, 90, .8); }
 .wht-seatmk { width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 2px 2px rgba(110, 70, 80, .21), inset 0 -3px 0 rgba(110, 70, 80, .08); }
-.wht-mk0 { background: #3f7fb8; } .wht-mk1 { background: #c94a36; } .wht-mk2 { background: #a5710f; } .wht-mk3 { background: #37814a; } .wht-mk0, .wht-mk1, .wht-mk2, .wht-mk3 { color: #fff !important; }
+.wht-mk0 { background: #2f6ca3; } .wht-mk1 { background: #b93d2a; } .wht-mk2 { background: #8a5c08; } .wht-mk3 { background: #2f7642; } .wht-mk0, .wht-mk1, .wht-mk2, .wht-mk3 { color: #fff !important; }
 
 /* big printed straight tracks with one marker carrying the number */
 .wht-strack { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; }
@@ -129,7 +129,7 @@ body.wh-tableon .gx-app {   /* the ground is a meadow (art.js draws it once) */
 .wht-csize { position: absolute; left: 0; right: 0; bottom: 3px; display: flex; gap: 2px; justify-content: center; }
 .wht-csize i { width: 8px; height: 9px; background: #edc48e; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .wht-back { background: #cdeab6 var(--wh-back, none) center / cover; border-color: #fffaf0; }
-.wht-card.wht-dim { filter: brightness(.72) saturate(.8); }
+.wht-card.wht-dim { filter: saturate(.45) opacity(.6); }
 .wht-lit { box-shadow: 0 0 0 3px #f7d362, 0 0 16px 3px rgba(255, 215, 90, .75), 0 3px 7px rgba(110, 70, 80, .19) !important; }
 .wht-sel { transform: translateY(-14px) scale(1.05) !important; box-shadow: 0 0 0 3px #ffffff, 0 0 18px 4px rgba(255, 240, 200, .85), 0 10px 18px rgba(110, 70, 80, .21) !important; z-index: 5; }
 .wht-pulse { animation: whtPulse 1.3s ease-in-out infinite; }
@@ -456,7 +456,7 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wht.wht-short.wht-ph .wht-ptop, #wht.wht-short.wht-ph .wht-pbot { min-height: 0; }
 .wht-pc .wht-stlab { flex-basis: 112px; width: 112px; }
 /* review 8: the rival's change is spotlit on the whole plan (no zoom): other cells dim, the changed cells pulse gold three times */
-.wh-mapsvg.wht-spot .wh-hex:not(.wh-spoton), .wh-mapsvg.wht-spot .wh-bld:not(.wh-spoton) { filter: brightness(.72) saturate(.8); transition: filter .25s; }
+.wh-mapsvg.wht-spot .wh-hex:not(.wh-spoton), .wh-mapsvg.wht-spot .wh-bld:not(.wh-spoton) { filter: saturate(.45) opacity(.6); transition: filter .25s; }
 .wh-mapsvg.wht-spot .wh-hex.wh-spoton polygon:first-child { stroke: #f6cf50; stroke-width: 4; animation: whtSpot .6s ease-in-out 3 alternate; }
 @keyframes whtSpot { from { stroke-opacity: .35; } to { stroke-opacity: 1; } }
 /* review 8: the board never moves when the bottom panel changes: the board row has a fixed height, the panel below varies */
@@ -497,7 +497,7 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wht .wht-tok.wht-xtok small { font-size: var(--t1); font-weight: 600; }
 .wh-abody image, .wh-bpic image { filter: brightness(1.18) saturate(1.12) contrast(1.04); }
 /* review 8: lit cards must stand out: when a row has a lit card, the others fade back */
-#wht.wht-mine .wht-hand:has(.wht-card.wht-lit) .wht-card:not(.wht-lit):not(.wht-sel), #wht.wht-mine .wht-disp:has(.wht-card.wht-lit) .wht-card:not(.wht-lit) { filter: saturate(.45) brightness(.78); }   /* opaque: a covered name must never show through */
+#wht.wht-mine .wht-hand:has(.wht-card.wht-lit) .wht-card:not(.wht-lit):not(.wht-sel), #wht.wht-mine .wht-disp:has(.wht-card.wht-lit) .wht-card:not(.wht-lit) { filter: saturate(.45) opacity(.6); }   /* opaque: a covered name must never show through */
 /* WebKit: a button is not a reliable grid box; the coin stack button gets a fixed flex box of its own so it never overlaps the X-token */
 #wht .wht-purse { display: flex; align-items: center; justify-content: center; position: relative; width: 56px; height: 52px; flex: 0 0 56px; box-sizing: border-box; overflow: visible; }
 #wht .wht-purse .wht-coins { display: block; width: 44px; height: 44px; }
@@ -1074,7 +1074,7 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 }
 
 /* 22 Dec: the break is told on the table, and the zoo map is chosen in the quick game */
-#wh-brkpay { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: #fdf0dc; }
+#wh-brkpay { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(255, 244, 222, .74); }
 .wh-paycard { width: min(520px, 100%); max-height: 100%; overflow: auto; padding: 18px 18px 16px; border-radius: 14px; border: 4px solid #d3a878; background: #fff6e5; color: #4a3540; box-shadow: 0 10px 26px rgba(110, 70, 80, .21); font-size: var(--t2); line-height: 1.35; }
 .wh-paycard h2 { margin: 0 0 10px; font-size: var(--t4); line-height: 1.15; text-align: center; }
 .wh-payrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 2px solid #e6c9a0; }
@@ -1094,6 +1094,10 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 .wh-rsec { margin-bottom: 26px; } .wh-rsec h3 { font-family: var(--head); font-weight: 400; font-size: var(--t4); margin: 8px 0 6px; }
 .wh-rpic { display: block; width: 100%; max-height: 190px; object-fit: cover; object-position: 50% 60%; border-radius: 18px; }
 .wh-lpic { flex: 0 0 auto; width: 96px; height: 80px; object-fit: cover; border-radius: 14px; } @media (max-width: 899px) { .wh-lpic { width: 84px; height: 84px; } .wh-lessons .wh-lrow2 { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px 14px; } .wh-lessons .wh-lrow2 > button { grid-column: 2; } .wh-lessons .wh-lrow2 > .wh-lpic { grid-row: 1 / 3; align-self: start; } }
+/* the word list: word, its kind as a small tag, the meaning */
+.wh-gq { width: 100%; min-height: 48px; padding: 6px 16px; border: 3px solid #f0dcb8; border-radius: 16px; background: #fff; color: var(--ink); font: 600 var(--t2) var(--body); }
+.wh-gl { margin: 14px 0 0; } .wh-gt { font-weight: 800; margin-top: 12px; break-after: avoid; } .wh-gk { margin-left: 10px; padding: 1px 10px; border-radius: 99px; background: #dff0c8; font-weight: 600; } .wh-gd { margin: 2px 0 0; }
+@media (min-width: 900px) { #glossd.on { width: min(1240px, 94vw) !important; height: 90vh; } .wh-gl { columns: 2; column-gap: 40px; } }
 /* laptop windows stand in the middle and are as large as what is in them */
 @media (min-width: 900px) {
   .gx-drawer.on { left: 50% !important; right: auto !important; top: 50% !important; bottom: auto !important; transform: translate(-50%, -50%) !important; max-height: 94vh; border: 6px solid #f0c98c !important; border-radius: 28px !important; }
