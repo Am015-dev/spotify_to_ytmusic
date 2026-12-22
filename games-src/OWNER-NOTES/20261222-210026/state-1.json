@@ -1,0 +1,18 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/nebula-aces/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-22T21:00:05.560Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1146,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "screen": "no game (title or menu)"
+  }
+ }
+}

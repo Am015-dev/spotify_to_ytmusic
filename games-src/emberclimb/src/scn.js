@@ -21,7 +21,7 @@
       { kind: 'play', name: 'play a card', snap: snapBattle, steps: [{ sel: '.hand .card.ok', until: function () { return !!document.querySelector('.hand .card.sel'); }, max: 1 }, { sel: '.hand .card.sel', after: 500 }], idle: function () { return !UI.busy; }, verify: function (b, a) { return (a.hand < b.hand || a.scr !== 'battle') ? true : 'card was not played'; } },
       { kind: 'tap', sel: '#end', name: 'End turn', state: snapBattle, expect: function (b, a) { return a.ph === 'e' || a.turn > b.turn || a.scr !== 'battle'; } }] });
   GXS.add({ id: 'ec-fight-two', name: 'Fight: two heroes', ask: 'Do both heroes show?', seed: 6, when: booted,
-    setup: function () { fight(['s', 'm'], 6); }, checks: [{ kind: 'visible', sel: '.hfig, .heropan, .lh', name: 'hero panel' }, { kind: 'visible', sel: '#end', name: 'End turn button' }] });
+    setup: function () { fight(['s', 'm'], 6); }, checks: [{ kind: 'visible', sel: '.lh', name: 'hero panel' }, { kind: 'visible', sel: '#end', name: 'End turn button' }] });
   function splitFight(heroes) { begin(heroes, 4); E().newGame({ heroes: heroes, seed: 4, boss: 'mire-behemoth' }); E().debug.boss(); E().debug.split(); UI.render(); }
   GXS.add({ id: 'ec-split', name: 'Boss split: every slime on screen', ask: 'Can you see and tap all three slimes?', seed: 4, when: booted, sizes: 'phone',
     setup: function () { splitFight(['w']); },
@@ -46,7 +46,7 @@
     setup: function () { begin(['w'], 13); var g = G(), bn = g.map.filter(function (n) { return n.t === 'b'; })[0], pre = g.map.filter(function (n) { return n.nx.indexOf(bn.id) >= 0; })[0]; g.at = pre.id; g.floor = pre.f; E().performMove({ t: 'go', n: bn.id }); UI.render(); var be = G().b && G().b.en.filter(function (e) { return D_().ENEMIES[e.id].boss; })[0]; UI.bossIntro(be ? be.id : G().boss, function () { }); },
     checks: [{ kind: 'visible', sel: '.w4boss .w4bt h1', name: 'boss name' }, { kind: 'visible', sel: '#boss-skip', name: 'Skip button' },
       { kind: 'tap', sel: '#boss-skip', name: 'skip the intro', state: function () { return !!document.querySelector('.w4boss'); }, expect: function (b, a) { return b && !a; } }] });
-  // the two proof screens of the tavern look (?look=tavern): a fight in play and the tower map
+  // two busy screens: a fight in play and the tower map
   GXS.add({ id: 'ec-tav-fight', name: 'Fight in play: two heroes, two foes', ask: 'Can you read every token?', seed: 21, when: booted,
     setup: function () { begin(['w', 's'], 21); E().debug.foes(['gnawer', 'hex-acolyte']); var g = G(), b = g.b, w = g.hs[0], s = g.hs[1]; b.die = 4; b.turn = 3; E().debug.die(4); g.gold = 7; g.pots = ['healing-draught', 'fire-flask'];
       w.hp = 7; w.blk = 2; w.st.str = 1; w.st.weak = 1; w.en = 2; s.hp = 6; s.blk = 1; s.st.vuln = 1; b.en[0].hp = 8; b.en[0].blk = 1; b.en[0].st.vuln = 2; b.en[1].hp = 6; b.en[1].st.poison = 3; b.en[1].st.str = 2; UI.render(); },

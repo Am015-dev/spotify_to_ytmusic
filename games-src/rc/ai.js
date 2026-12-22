@@ -147,10 +147,10 @@ function aiPile(){if(G.scen==='marooned'){const room=SCEN.marooned.pileRoom();co
 // ---------- driving the computer ----------
 let aiTimer=null;
 function allAI(){return !G.chars.some(c=>hum(c)&&!c.dead)}
-function schedule(){if(aiTimer||!G||G.over||UI.pause)return;if(typeof isClient==='function'&&isClient())return;if(G.q)return;if(typeof storyActive==='function'&&storyActive())return;if(G.phase!=='plan')return;
+function schedule(){if(aiTimer||!G||G.over||UI.pause||typeof GXR!=='undefined'&&GXR.isOpen())return;if(typeof isClient==='function'&&isClient())return;if(G.q)return;if(typeof storyActive==='function'&&storyActive())return;if(G.phase!=='plan')return;
   const ai=G.chars.filter(c=>!hum(c)&&!c.dead&&!c.npc).map(c=>c.i);const need=ai.filter(i=>allPawns().some(p=>p.c===i&&!placedIds().has(p.id)));
   if(need.length||allAI()){aiTimer=setTimeout(()=>{aiTimer=null;aiStep()},Math.max(0,AIDELAY/(UI.speed||1)))}}
-function aiStep(){if(!G||G.over||!planOpen())return;if(typeof isClient==='function'&&isClient())return;const ai=G.chars.filter(c=>!hum(c)&&!c.dead).map(c=>c.i);
+function aiStep(){if(!G||G.over||!planOpen()||typeof GXR!=='undefined'&&GXR.isOpen())return;if(typeof isClient==='function'&&isClient())return;const ai=G.chars.filter(c=>!hum(c)&&!c.dead).map(c=>c.i);
   if(allAI())aiPlanBest(ai);else{const need=ai.filter(i=>allPawns().some(p=>p.c===i&&!placedIds().has(p.id)));if(need.length){const before=placedIds(),mark=G.logN;aiPlanBest(need.concat(G.chars.filter(c=>c.npc).map(c=>c.i)));if(typeof mateNews==='function')mateNews(before,mark,need)}}
   if(allAI()&&planOpen()){const e=startActions();if(e){console.error('AI plan invalid: '+e);clearPlan();for(const c of living())for(const p of allPawns().filter(p=>p.c===c.i))place(p.id,c.w?'rest':'camp',null);startActions()}}refresh()}
 

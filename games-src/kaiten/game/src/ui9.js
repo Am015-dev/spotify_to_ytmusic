@@ -29,7 +29,7 @@ function campStart(def) {
   UI.coach.level = def.hints ? 'full' : 'off'; UI.coach.keep = !!def.hints; UI.coach.userOff = !def.hints; UI.tip = null; render();
   toast(def.stop.new);
 }
-function campFinish() { try { GXC.finish(G); } catch (e) { console.error(e); } }
+function campFinish() { clearTimeout(toast.t); $('#toast').classList.remove('on'); try { GXC.finish(G); } catch (e) { console.error(e); } }
 function storyOpen() { if (typeof GXC !== 'undefined' && window.CAMPAIGN) campOpen(); }
 function campOpen() { if (typeof GXC === 'undefined') return; closeRS(); GXC.open(); }
 function campOn() { return !!(UI.camp && typeof GXC !== 'undefined' && GXC.active()); }
@@ -58,6 +58,17 @@ function placeOpen() {
   GXJ.sheet('My place', '<h3>My place</h3><p class="gxj-line kk-pl">' + (n ? n + ' of 20 gifts. The newest: ' + esc(last.charAt(0).toLowerCase() + last.slice(1)) + '.' : 'One stool and a cloth roof. Every stop you win adds something.') + '</p><svg class="kk-place" viewBox="-66 -276 544 296" role="img" aria-label="My restaurant">' + KK_PLACE.mine(n, clothNo()) + '</svg>' +
     (n > 1 ? '<div class="kk-cloth" role="group" aria-label="Colour of the curtain">' + ['Blue', 'Red', 'Green', 'Plum'].map((t, i) => `<button type="button" data-cloth="${i}" aria-pressed="${i === clothNo()}"><i style="background:${KK_PLACE.CLOTH[i]}"></i>${t}</button>`).join('') + '</div>' : ''), [], GXJ.shut);
   $$('[data-cloth]').forEach(b => b.addEventListener('click', () => { lsSet('kk_cloth', b.dataset.cloth); GXC.open(); placeOpen(); }));
+}
+// the story on its stage: words ../../journey-story.json, stage shell/gx-story.js, people figures.js, backdrops scenes.js
+function storyInit() {
+  if (typeof GXStory === 'undefined' || !window.JSTORY) return {};
+  const figures = { you: KK_FIG.stage('mina') }; ['suzu', 'pip', 'kofi', 'odile', 'taro', 'ume'].forEach(k => { figures[k] = KK_FIG.stage(k); });
+  GXStory.init({ story: window.JSTORY, theme: 'kk-story', figures, things: KK_FIG.things,
+    backdrops: name => ({ box: [1000, 600], svg: () => KK_BG(name.replace(/\d+$/, ''), +(/\d+$/.exec(name) || [0])[0], KK_PLACE.colour()) }),   // 'mine19' = my place with 19 gifts
+    colours: { you: '#a8482a', suzu: '#33456f', pip: '#3f7d3f', kofi: '#6b5a2e', odile: '#a3284a', taro: '#1f6b72', ume: '#7d5a86' } });
+  const how = (def, r) => { const m = campMetrics(G); return m.margin <= 3 ? 'close' : m.margin >= 20 ? 'big' : ''; }, h = GXStory.hooks({ how });
+  // the very end has two places: the Counter, then my own restaurant
+  return { beforeStop: h.beforeStop, afterStop: (def, r) => h.afterStop(def, r).then(() => def.id === 'c20' && r.won ? new Promise(ok => GXStory.play('after', '', ok)) : null) };
 }
 function campInit() {
   if (typeof GXC === 'undefined' || !window.CAMPAIGN) return;

@@ -1,0 +1,7 @@
+# Short Fuse journey "Seven O'Clock"
+
+1. **READY to look at, NOT READY to deploy** until the old quick-game texts below are shorter. 20 stops, 20 buildings that light up, the tower clock fills with wheels, every stop has its own scene; pictures `short-fuse/proof/journey/sheet.jpg`.
+2. **Really played by touch or mouse to the end:** stops 1, 10 (boss), 11 and 20 (boss) at 402x724 and 2048x1146 (won 5, lost 3), then stop 20 again with the ending. All words opened at four sizes, nothing cut: 3828 checks green. Rules tests 101 and 157 green, sweep 9 of 9 games, human-style run 0 problems.
+3. **Win rates on Medium, sensible beginner, 100 games each:** first region 95 86 83 81 76, harbour 67 66 58 53 63, theatre hill 58 62 57 47 50, tower square 59 57 54 58, last boss 45. Easy and Hard: table in `short-fuse/JOURNEY.md`.
+4. **Off the target:** stops 1 and 2 are easier than 85 (they teach); 19 to 20 drops 13 points; the last region is flat; Easy adds little at stops 8, 9, 13 and 20 (0 to 9), Hard takes 31 to 37 at stops 11 and 16. No market, on purpose. People cannot be asked by a test whether it is fun.
+5. **Missing:** the full phone check is red, as it was before this work: texts over 8 words on the quick game's goal card and tips (the quick build gate is green). Shared map got three opt-in hooks (`whoLine`, `lostLine`, `quiet`); other games are unchanged by them but were not rebuilt here.

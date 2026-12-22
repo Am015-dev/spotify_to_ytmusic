@@ -53,7 +53,6 @@ function quickStart() {
   if (CFG.n === 1) seats.push({ name: 'Rival Flock', kind: 'automa', lvl: CFG.lvl, face: 'corvin' });
   for (var i = 1; i < CFG.n; i++) seats.push({ name: NAMES[i - 1], kind: CFG.kinds[i] === 'human' ? 'human' : 'ai', lvl: CFG.lvl, face: FACES[i - 1] });
   if (seats.filter(function (s) { return s.kind === 'human'; }).length > 1) seats[0].name = 'Player 1';
-  if (window.innerHeight > 640) setTimeout(function () { var L = STORY.quickIntro; toast(L[Math.floor(Math.random() * L.length)], 2600); }, 300);
   startGame({ seats: seats, mode: seats.some(function (s, k) { return k && s.kind === 'human'; }) ? 'hot' : CFG.n === 1 ? 'solo' : 'vs', goalSide: CFG.side === 'blue' ? 'blue' : 'green', first: CFG.first === 'random' ? 'random' : 0 });
 }
 // ---------------- the starting hand: keep 5 in total (birds + food), pick 1 of 2 bonus cards
@@ -116,7 +115,7 @@ function gameOver() {  UI.cap = null; $('#toast').innerHTML = '';
 }
 // ---------------- drawers: rules, goals, log, opponent board
 var RULES = [
-  ['The goal', 'Attract birds to your three habitats over 4 rounds. Most points wins: birds, bonus cards, round goals, eggs, cached food and tucked cards are each worth points.'],
+  ['The goal', 'Attract birds to your three habitats over 4 rounds. Most points wins: birds, bonus cards, round goals, eggs, stored food and tucked cards are each worth points.'],
   ['Your turn', 'Take ONE action: play a bird from your hand, or use a habitat row. Each round you get fewer actions: 8, then 7, 6 and 5.'],
   ['Forest: gain food', 'Take food dice from the birdfeeder. The more birds in your forest, the more food. When the feeder is empty, all 5 dice are rolled again; if every die shows the same food you may reroll.'],
   ['Grassland: lay eggs', 'Put eggs on your birds (each bird holds only as many as its nest shows). Each egg is 1 point and pays for playing birds further right.'],
@@ -126,7 +125,7 @@ var RULES = [
   ['Powers', 'Brown powers fire every time you use that row, one by one from right to left. White powers fire once when the bird is played. Pink powers react to other players between your turns.'],
   ['End of round', 'The round goal is scored: most items gets the most points (4/1/0 in round 1 up to 7/4/3 in round 4); ties share. On the friendlier goal board (an option before you start) each item is 1 point, at most 5. The tray is refreshed and the first player passes on.'],
   ['Solo: the Rival Flock', 'You always go first. Each Flock turn turns one card; only this round\'s part counts. Play: it keeps the best tray bird that fits its bonus card, or a hidden bird. Draw: it clears the tray and keeps a hidden bird. Food: it removes every die of one food. Eggs: 1 point each. For each round goal it has a set count that grows by round. Its pink icon fires all your pink powers. Hidden birds score 3, 4 or 5 (easy, normal, hard); its bonus card scores nothing.'],
-  ['End of the year', 'After round 4, add up card points, bonus cards, goals, eggs, cached food and tucked cards. Ties go to the most leftover food.']
+  ['End of the year', 'After round 4, add up card points, bonus cards, goals, eggs, stored food and tucked cards. Ties go to the most leftover food.']
 ];
 function rulesBody() {
   var d = document.createElement('div'); d.className = 'dr';

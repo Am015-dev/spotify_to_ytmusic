@@ -63,7 +63,7 @@ html:root body.ph .gx-bar,html.ph:root body .gx-bar{gap:1px;padding:0 2px}html.p
 .dlg.start .na-sec .btn small{font-size:12px}
 .dlg.start .acts{display:flex;justify-content:center;gap:10px}
 /* the floating Lessons pill never sits on a reading window (rules, story map, open drawers) */
-html:has(#modal .dlg.rules) .gxst-qfix,html:has(.gxc-map) .gxst-qfix,html:has(.gxc-head) .gxst-qfix,html:has(.gx-drawer.on) .gxst-qfix{display:none!important}
+html.gxr-on .gxst-qfix,html:has(.gxc-map) .gxst-qfix,html:has(.gxc-head) .gxst-qfix,html:has(.gx-drawer.on) .gxst-qfix{display:none!important}
 /* PC text floor: 16px (contact-sheet pc flags) */
 @media (min-width:1024px){html body :is(.ph-chip i.you,.gx-dock-head .na-guide .icw,#ppop .pp-more p.small,#live.sr,.gxst-q.gxst-qfix,.gxh-rules .gxh-x,.gxh-rules .gxh-nav button,.gxh-pics figcaption,.gxh-pics .gxh-ar,.gxc-scene .gxc-sc-title,.gxc-scene .gxc-btn,#roster .pcard,#roster .pcard :is(b,i,span,p,div),#roster .fac>p.small){font-size:16px!important}}
 
@@ -72,11 +72,6 @@ html:has(#modal .dlg.rules) .gxst-qfix,html:has(.gxc-map) .gxst-qfix,html:has(.g
 #more.gx-more{width:min(420px,calc(100vw - 16px));padding:16px;gap:10px;background:#0f1630;color:#f2f5ff}
 #more .gx-mi.gx-mi{border:2px solid #56648f;background:#1b2547;color:#f2f5ff;font-size:18px}#more .gx-mi.gx-mi.go{background:#ffd166;border-color:#ffd166;color:#14182a}
 #musbtn::before{content:"Music: "}#speedbtn::before{content:"Computer: "}#gfxbtn::before{content:"Graphics: "}
-html #modal .dlg.rules.rules{display:block;columns:auto;max-width:760px;margin:auto;padding:24px 28px;border:2px solid #56648f;border-image:none;border-radius:14px;background:#0f1630;color:#f2f5ff}
-html #modal .dlg.rules.rules :is(p,li){max-width:29em;font-size:16px!important;line-height:1.5;color:#f2f5ff}html #modal .dlg.rules.rules .turn5{background:none}
-html #modal .dlg.rules.rules .acts .btn{border-image:none;background:#ffd166;color:#14182a;text-shadow:none;border-radius:10px;padding:8px 20px}
-@media (min-width:1024px){html #modal .dlg.rules.rules :is(p,li){font-size:18px!important}}
-html.ph #modal .dlg.rules.rules{padding:16px}
 /* the battle log: flat ground, reading size */
 html body #d-log.gx-drawer.gx-drawer{background:#0f1630;border:2px solid #56648f;border-image:none;border-radius:14px}html body #d-log.gx-drawer .gx-drawer-head,html body #d-log.gx-drawer .gx-drawer-head h2{background:none;border-image:none;text-shadow:none;color:#f2f5ff}
 html body #d-log.gx-drawer #log li{font-size:16px!important;line-height:1.5;color:#f2f5ff;max-width:29em;padding:4px 0 4px .6rem}@media (min-width:1024px){html body #d-log.gx-drawer #log li{font-size:18px!important}}

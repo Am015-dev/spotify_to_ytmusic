@@ -2,9 +2,9 @@
 "cast":{"you":"You","suzu":"Auntie Suzu","pip":"Pip","kofi":"Kofi","odile":"Odile","taro":"Taro","ume":"Mr Ume"},
 "bg":["street","harbour","market","hill"],
 "scenes":{
-"open":{"bg":"mine","cast":"you@30 suzu@72","lines":[
+"open":{"bg":"mine0","cast":"you@30 suzu@72","lines":[
 "you: One stool, one short belt, and my very first dish. We are open! | you>egg you!cheer",
-"suzu: That belt runs through the whole town. Send it round, and see who bites. | suzu!point you<",
+"suzu: That belt runs through the whole town. Send it round, and see who bites. | suzu!point you>",
 "pip: Is this the queue? I am the queue! | +pip@90 pip!wave",
 "you(oh): It came back! One bite is gone, and there is a note. | you>bitten you!jump",
 "pip: It says \"Nearly.\" Nearly what? | pip>note",
@@ -50,7 +50,7 @@
 "ume: At night I walk down to my table at the market. When I arrive, it is closed. | ume!shrug",
 "suzu(sad): The knife was mine. It saved on scissors. I am... sorry. | -odile> +suzu@90",
 "ume: Then come and eat. All of you. I am... very hungry. | ume!cheer"]},
-"after":{"bg":"mine","cast":"you@20 suzu@38 kofi@80","lines":[
+"after":{"bg":"mine19","cast":"you@20 suzu@38 kofi@80","lines":[
 "kofi: I read the whole paper! To the end! \"Mayor falls... in love\"! | kofi>paper kofi!cheer",
 "taro: I have written a speech. It has two hundred and six words. | -kofi> +taro@62 taro>paper",
 "odile: After dessert, dear. | +odile@82 odile>custard",
@@ -210,7 +210,7 @@
 "won":["taro: Go in. Ask him for all of us. | taro!nod","odile: We built you a proper roof, dear. Do not look at Pip's corner. | odile>roof"],
 "close":"taro: By a hair. It is enough. Go.","big":"odile: Well! That settles who goes in.",
 "lost":"suzu: Not yet, Mina. He is not going anywhere."},
-"c20":{"foe":"ume","cast":"you@26 ume@74","before":[
+"c20":{"foe":"ume","bg":"counter","cast":"you@26 ume@74","before":[
 "ume: Ah. You are terribly...",
 "you(oh): Terribly what? | you!jump",
 "ume: ...welcome. Forgive me. I am slow with the ends.",

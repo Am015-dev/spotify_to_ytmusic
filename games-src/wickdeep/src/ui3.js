@@ -261,21 +261,6 @@ function coachLine() {
 }
 
 // ---------- drawers: log, rules, reference ----------
-function rulesHTML() {
-  return '<h4>Goal</h4><p>Work together to finish the scenario goal (top right). If every hero is out, you lose.</p>' +
-    '<h4>Each round</h4><p>1. Every hero picks 2 cards from their hand (or rests).</p><p>2. Each monster type flips an ability card.</p><p>3. Everyone acts from the lowest number (initiative) up. A hero uses its lower card\'s number.</p>' +
-    '<h4>Your turn</h4><p>Play the <b>top half</b> of one card and the <b>bottom half</b> of the other, in either order. Any top can be "Hit 2", any bottom "Move 2".</p><p>Played cards go to your played pile. Cards marked LOST are gone for the scenario.</p>' +
-    '<h4>Resting</h4><p>Short rest (end of round): lose one random played card, take the rest back. You may swap the card once for 1 damage.</p><p>Long rest (instead of cards, number 99): pick a card to lose, heal 2, refresh used items.</p><p>If you cannot play 2 cards or rest, you are out. You can lose a card from your hand (or 2 played cards) to ignore a hit that would knock you out.</p>' +
-    '<h4>Attacks</h4><p>Every attack flips a card from that side\'s modifier deck: +0, ±1, ±2, ×2 or MISS. ×2 and MISS reshuffle the deck at round end. Shields lower damage. Strong and similar effects flip two cards and keep the better; Muddle keeps the worse. A ranged attack against a foe next to you keeps the worse.</p>' +
-    '<h4>Elements</h4><p>Some halves make an element strong (Fire, Frost, Wind, Earth, Light, Dark). It fades each round. Other halves use it up for a bonus.</p>' +
-    '<h4>Conditions</h4>' + Object.keys(D.COND_NAME).map(function (c) { return '<p><b>' + D.COND_NAME[c] + '</b>: ' + esc(D.COND_TIP[c]) + '</p>'; }).join('') +
-    '<h4>Monsters</h4><p>Monsters pick the foe they can reach with the least movement (ties: closest, then lowest number). Elites have gold rings. Tap any monster to see its numbers and this round\'s card.</p>' +
-    '<h4>Map</h4><p>Doors open when you step in, revealing the next room. Traps hurt once; brine hurts each time; rubble costs 2 moves. Coins are picked up at the end of your turn.</p>' +
-    '<h4>The four heroes</h4><p><b>Wickwarden</b>: pull foes in, pin them, and with Thorn Oath your Shield hurts whoever hits you. <b>Bellringer</b>: play The Clapper, throw it with a ranged attack (+3), hit its carrier harder, loot it back. <b>Ratcatcher</b>: fight at walls, break obstacles, use what falls down. <b>Lamplighter</b>: let friends attack, make foes hit each other, curse and stun.</p><p>Tap your hero to see lasting cards. You may put one away at any time.</p>' +
-    '<h4>Plates, treasure, copies</h4><p>A barred door opens only when a hero ends a walk on the floor plate. Some chests hold a random thing. Of most things there are one or two copies for the whole party.</p>' +
-    '<h4>Campaign</h4><p>Win to unlock new scenarios. XP levels you up: a new card and a perk each level. Gold buys gear. Secret goals give checks; 3 checks = a perk. You can replay a won scenario without rewards. Some town events change how the next scenario starts.</p>' +
-    '<h4>Where the rules come from</h4><p>Rules, hero cards, hit points, perks, foes, bosses and things work like those of a well-known boxed dungeon game, number for number. All names, words and pictures are our own.</p><p><b>Still our own design:</b> the adventures and their maps, the rules of the places, the story, the town events and most secret goals. Seven kinds of foes on our maps are played by the nearest kind of the box. Town level, reputation, retirement, personal quests and card upgrades come from its bigger sister. The two house heroes are ours.</p><p><b>Missing:</b> the second level 5 card of each hero; we have found no public text of it.</p>';
-}
 function refHTML() {
   var L = G ? G.L : 1, h = '<h4>Monsters at danger ' + L + ' (normal / elite)</h4>';
   Object.keys(D.MON).forEach(function (t) { var n = D.monStats(t, L, false), e = D.monStats(t, L, true), m = D.MON[t]; h += '<p><b>' + esc(m.n) + '</b>: HP ' + n.hp + '/' + e.hp + ' · Move ' + n.mv + ' · Hit ' + n.atk + '/' + e.atk + (n.rng ? ' · Range ' + n.rng : '') + (n.shd || e.shd ? ' · Shield ' + n.shd + '/' + e.shd : '') + D.statTraits(Object.assign({}, e, { shd: 0 })).map(function (x) { return ' · ' + x; }).join('') + '. ' + esc(m.tip) + '</p>'; });
@@ -287,7 +272,6 @@ function refHTML() {
 function logHTML() { return (UI.log || []).slice(-120).reverse().map(function (l) { return '<div class="logl">' + esc(l) + '</div>'; }).join('') || '<p>Nothing yet.</p>'; }
 function initDrawers() {
   GX.drawer('logd', 'Log', el('div', '', ''));
-  GX.drawer('rulesd', 'How to play', el('div', '', rulesHTML()), true);
   GX.drawer('refd', 'Monsters and items', el('div', '', ''), true);
   var prev = GX.onShow;
   GX.onShow = function (id) { if (prev) try { prev(id); } catch (e) { } if (id === 'logd') $('logd').querySelector('.gx-drawer-body').innerHTML = logHTML(); if (id === 'refd') $('refd').querySelector('.gx-drawer-body').innerHTML = refHTML(); };

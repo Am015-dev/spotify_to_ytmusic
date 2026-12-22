@@ -5,7 +5,7 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
 const ROOT = __dirname;
 fs.mkdirSync(path.join(ROOT, 'shots'), { recursive: true });
 const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
+  let p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (/^\/media\//.test(q.url)) p = path.join(ROOT, '..', '..', 'games', 'emberclimb', decodeURIComponent(q.url.split('?')[0]));
   if (p.endsWith('/')) p += 'emberclimb.html';
   fs.readFile(p, (e, d) => {
     if (e) { r.writeHead(404); r.end(); return; }
@@ -25,19 +25,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(e.message));
     pg.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errs.push(m.text()); });
-    await pg.goto(base + 'emberclimb.html?anim=0' + (process.env.LOOK ? '&look=tavern' : ''));
+    await pg.goto(base + 'emberclimb.html?anim=0');
     await pg.waitForSelector('#title');
     const at = async (x, y) => { if (touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); await sleep(80); };
     const tapEl = async el => { const b = await el.boundingBox(); await at(b.x + b.width / 2, b.y + b.height / 2); };
     const tap = async sel => { const el = await pg.$(sel); if (!el) return false; await tapEl(el); return true; };
     await pg.screenshot({ path: `shots/${name}-title.png` });
     await pg.evaluate(() => { UI.sub = 'quick'; UI.render(); }); await tap('#play'); await sleep(100);
-    { const gb = await pg.$('.ec-goal button'); if (gb) { await tapEl(gb); await sleep(100); } }
     // W494: quick play opens with a blessing: take the first answer, make its choices, then Continue
     if (await pg.evaluate(() => EC.E.G().scr === 'event')) { for (let i = 0; i < 12 && await pg.evaluate(() => EC.E.G().scr === 'event' || EC.E.G().td.length > 0); i++) { await (await tap('#upg-ok') || await tap('.ov.tdw .picks > *') || await tap('.ov.tdw .grid .card') || await tap('#ev-leave') || tap('.reward .opts button')); await sleep(150); } }
     if (!(await pg.$('#map'))) fail(name + ': no map after Climb');
     await pg.screenshot({ path: `shots/${name}-map.png` });
-    if (await pg.$('#goal-go')) { await tap('#goal-go'); await sleep(200); }   // Addendum 7: the one-card Goal before turn 1
     await tap('.node.glow'); await sleep(200);
     if (!(await pg.$('#stage'))) fail(name + ': no fight after node tap');
     let turns = 0;

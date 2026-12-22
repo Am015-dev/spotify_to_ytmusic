@@ -62,7 +62,7 @@ Rivals get no extra shields, tokens or dice at any stop: the old boss bonuses at
 ## What grows
 The **hangar**: a dock drawn on the map beside my ship. Every stop leaves something in it (a ship, a pilot, a painted nose, Slate's mother's soup pot). It is empty at stop 1 and full
 at stop 20, half of it in Armada colours. No coin market: buying upgrades would change the measured battles and be a list of numbers.
-From stop 7 on I choose my wingman out of two who are in the hangar, at the same points.
+No choice of wingman: it would change the measured battles.
 
 ## Levels
 Easy / Medium / Hard moves only how well the rivals plan (`aiLevel`). Targets on Medium: region 1 70 to 85 %, last boss 35 to 45 %, neighbours at most 10 points apart.

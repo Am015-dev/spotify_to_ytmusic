@@ -1,13 +1,14 @@
 // Win rates of the journey: node campsim.js [N=100] [levels=easy,medium,hard] [stops=all|1,5-8] [noise=... overrides the campaign's numbers]
 // Runs on all cores. My seat is a sensible beginner: goes for the points the screen shows now, looks a little loosely, plans nothing ahead.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads'), os = require('os'), path = require('path');
+const SEED = +(process.env.SEED || 90000);
 const BEGINNER = { noise: 1.2, tok: 0.08, pot: 0.1 };
 if (!isMainThread) {
   global.window = global; ['data', 'engine', 'cards', 'scenarios', 'ai'].forEach(f => require('./src/' + f + '.js'));
   const C = require('./src/campaign.js'), D = require('./campaign.json');
   parentPort.on('message', j => {
     const def = JSON.parse(JSON.stringify(D.chapters[j.stop])); C.campLevel(def, j.lv); if (j.noise != null) def.setup.play = j.noise;
-    const o = C.campOpts(def); o.seed = 7000 + j.g * 13 + j.stop * 1009; o.ai = o.names.map(() => 'normal'); o.skills[0] = BEGINNER; if (global.WM.TILES.length < 1) throw 0;
+    const o = C.campOpts(def); o.seed = SEED + j.g * 13 + j.stop * 1009; o.ai = o.names.map(() => 'normal'); o.skills[0] = BEGINNER; if (global.WM.TILES.length < 1) throw 0;
     const G = WM.newGame(o); for (let c = 0; !G.over && c < 2000; c++) WM.apply(G, WM.AI.choose(G));
     const bad = WM.check(G); parentPort.postMessage({ key: j.key, won: G.over && C.campIsWon(G, def) ? 1 : 0, me: G.res[0].total, riv: Math.max(0, ...G.res.slice(1).map(r => r.total)), bad: bad.length || !G.over ? 1 : 0 });
   });
