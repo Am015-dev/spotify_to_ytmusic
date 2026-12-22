@@ -106,7 +106,7 @@
 
   // ---- stamps for a whole hex ----
   function hexClip(x, q) { x.beginPath(); for (var i = 0; i < 6; i++) { var a = TAU / 6 * i - TAU / 12; x[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } x.closePath(); }
-  function floor(reg, v) { return stamp('g' + reg + v, 2.1, 2.1, function (x) { hexClip(x, 1.012); x.save(); x.clip(); R[reg].floor(x, rng(v * 977 + 13), v); x.restore(); hexClip(x, 0.985); x.strokeStyle = R[reg].edge; x.lineWidth = 0.035; x.stroke(); }); }
+  function floor(reg, v, tone) { return stamp('g' + reg + v + (tone || ''), 2.1, 2.1, function (x) { hexClip(x, 1.012); x.save(); x.clip(); R[reg].floor(x, rng(v * 977 + 13), v); if (tone) { x.globalAlpha = tone[1]; x.fillStyle = tone[0]; x.fillRect(-1.1, -1.1, 2.2, 2.2); } x.restore(); hexClip(x, 0.985); x.strokeStyle = R[reg].edge; x.lineWidth = 0.035; x.stroke(); }); }
   function pit(reg) { return stamp('p' + reg, 2.1, 2.1, function (x) { hexClip(x, 1.012); x.save(); x.clip(); var g = x.createLinearGradient(0, -1, 0, 1); g.addColorStop(0, dk(R[reg].wall, 0.35)); g.addColorStop(0.42, '#171119'); g.addColorStop(1, '#07050a'); x.fillStyle = g; x.fillRect(-1.1, -1.1, 2.2, 2.2); for (var i = 0; i < 4; i++) line(x, [-1 + i * 0.55, -1, -0.9 + i * 0.5, -0.25 - (i % 2) * 0.2], dk(R[reg].wall, 0.6), 0.04); x.restore(); }); }
   function wet(d) { return stamp('w' + d, 2.1, 2.1, function (x) { hexClip(x, 1.012); x.save(); x.clip(); x.fillStyle = ['', 'rgba(34,104,120,.58)', 'rgba(22,80,102,.7)', 'rgba(14,56,80,.8)'][d]; x.fillRect(-1.1, -1.1, 2.2, 2.2); [[-0.5, -0.45], [0.2, -0.1], [-0.35, 0.3], [0.35, 0.55]].forEach(function (p) { x.beginPath(); x.moveTo(p[0] - 0.22, p[1]); x.quadraticCurveTo(p[0] - 0.1, p[1] - 0.09, p[0], p[1]); x.quadraticCurveTo(p[0] + 0.1, p[1] + 0.08, p[0] + 0.22, p[1] - 0.01); x.strokeStyle = 'rgba(208,240,240,.75)'; x.lineWidth = 0.04; x.stroke(); }); x.restore(); }); }
   function molten(reg) { return stamp('m' + reg, 2.1, 2.1, function (x) { var hot = reg === 'foundry'; hexClip(x, 1.012); x.save(); x.clip(); x.fillStyle = hot ? '#d4581c' : '#1d6460'; x.fillRect(-1.1, -1.1, 2.2, 2.2); var r = rng(41); for (var i = 0; i < 7; i++) { var a = -0.8 + r() * 1.6, b = -0.8 + r() * 1.6; oval(x, a, b, 0.2 + r() * 0.2, 0.1 + r() * 0.07, hot ? '#f59a34' : '#2f8a80'); oval(x, a - 0.03, b - 0.02, 0.1, 0.035, hot ? '#ffe08a' : '#a5e0d2'); } if (hot) for (i = 0; i < 4; i++) { a = -0.7 + r() * 1.4; b = -0.7 + r() * 1.4; poly(x, [a, b, a + 0.24, b - 0.06, a + 0.3, b + 0.1, a + 0.08, b + 0.14], '#4a2018'); } x.restore(); }); }
@@ -126,7 +126,7 @@
     var q = CAM.z;
     keys.forEach(function (k) { var h = G.hex[k], s = toScreen(k); if (off(s, q)) return;
       if (h.t === 'pit') { put(CX, pit(reg), s, q); return; }
-      put(CX, floor(reg, hash(k) % 5), s, q);
+      put(CX, floor(reg, hash(k) % 5, WDAROUND.tone(reg, G.sc)), s, q);
       if (h.t === 'haz') put(CX, molten(reg), s, q);
       if (h.hi) put(CX, ledge(reg), s, q);
       if (L.isWet(h)) put(CX, wet(Math.max(1, Math.min(3, (G.water || 0) - h.lo + 1))), s, q); else if (h.lo && h.lo === (G.water || 0) + 1) { hexPath(s.x, s.y, q * 0.86); CX.strokeStyle = 'rgba(60,150,190,.8)'; CX.lineWidth = Math.max(1.5, q * 0.06); CX.setLineDash([q * 0.16, q * 0.14]); CX.stroke(); CX.setLineDash([]); }
