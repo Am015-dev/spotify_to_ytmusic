@@ -1,0 +1,90 @@
+// ===== The rules book (shell/gx-rules.js). Content follows ../../RULES-CHECKLIST.md and engine.js; at most 90 words a page. =====
+(function(){
+const tl=(id,r)=>()=>hTile(id,r),pc=n=>()=>HP[n](),abbotPic=()=>'<svg viewBox="0 0 64 64">'+HP.meeple().replace('<svg ','<svg x="4" y="10" width="56" height="54" ')+MITRE.replace('<svg class="mitre" ','<svg x="16" y="10" width="32" height="32" overflow="visible" ')+'</svg>';
+// a finished town of three tiles, one with a banner, and your follower in it
+const townShot=()=>{const at=(id,r,y)=>`<g transform="translate(0 ${y}) rotate(${r*90} 50 50)">${tileSVG(TT.findIndex(t=>t.id===id))}</g>`;
+  return `<svg viewBox="-60 0 220 300">${at('BA_C',2,0)}${at('BA_CFcp',1,100)}${at('BA_C',0,200)}${HP.meeple().replace('<svg ','<svg x="28" y="150" width="44" height="44" ')}</svg>`};
+const PAGES=[
+ {id:'win',title:'How you win',blocks:[
+  ['line','Build a valley tile by tile. Have the <b>most points</b> when the tiles run out.'],
+  ['row',tl('BA_RFr'),'Roads','Score when finished.'],
+  ['row',tl('BA_Cc_1'),'Towns','Score when finished.'],
+  ['row',tl('BA_L'),'Priories','Score when surrounded.'],
+  ['row',pc('meeple'),'Followers','Claim these with them. Fields pay at the end.'],
+  ['line','Tied top scores share the win.']]},
+ {id:'turn',title:'Your turn in steps',blocks:[
+  ['step','<b>Draw</b> a tile. It waits at the bottom.'],
+  ['step','<b>Turn</b> it and tap a yellow square to lay it.'],
+  ['step','<b>Claim</b> with a follower, or <b>Skip</b>.'],
+  ['step','Finished roads and towns <b>score</b>. Followers go home.'],
+  ['step','Your rival takes a turn.'],
+  ['note','Who starts is drawn. Lessons and story chapters start with you.']]},
+ {id:'place',title:'Laying a tile',blocks:[
+  ['row',tl('BA_RFr'),'Edges must match','Road to road, town to town, field to field.'],
+  ['row',tl('BA_RFr',1),'Turn it','Tap your tile. The yellow squares show where it fits.'],
+  ['row',tl('BA_CccR'),'Touch a side','A corner is not enough. Every side that touches must match.'],
+  ['line','A tile that fits nowhere is set aside, and you draw another.']]},
+ {id:'follow',title:'Followers',blocks:[
+  ['row',pc('meeple'),'One per turn','Put it on a road, town, priory or field of the tile you just laid.'],
+  ['row',pc('lock'),'Taken','Not where any follower already stands along that road, town or field.'],
+  ['row',pc('skip'),'Skip','Keep your follower for later.'],
+  ['row',pc('home'),'Home again','When its road, town or priory scores, it returns. Farmers never do.'],
+  ['note','You start with seven. With none left, you only lay the tile.']]},
+ {id:'score',title:'Finished roads and towns',blocks:[
+  ['row',tl('BA_RFr'),'Road','1 point per tile. It ends at a junction, a town or a priory, or closes on itself.'],
+  ['row',tl('BA_Cc_1'),'Town','2 points per tile and 2 per banner. No side may stay open.'],
+  ['heading','Who scores'],
+  ['line','The most followers on it. Equal followers: each scores in full. The others get nothing, but their followers go home too.']]},
+ {id:'priory',title:'Priory, garden and abbot',blocks:[
+  ['row',tl('BA_L'),'Priory','9 points when eight tiles surround it.'],
+  ['row',abbotPic,'Abbot','One each, with the Abbot switch. He stands only on a priory or a garden.'],
+  ['row',tl('BA_CG'),'Garden','Scores like a priory. Only an abbot may stand there.'],
+  ['line','On a turn without a new follower you may call him home. He scores 1 for his tile and 1 for each tile around it.']]},
+ {id:'farm',title:'Farmers',blocks:[
+  ['row',pc('meeple'),'Lies in a field','He stays until the end and never comes home.'],
+  ['row',tl('BA_Cc_1'),'Pays at the end','3 points for each <b>finished</b> town beside the field. An open town pays nothing.'],
+  ['row',tl('BA_RFr'),'Fields split','Roads and towns cut fields apart. A field runs on across matching tiles.'],
+  ['line','Most farmers in a field take it. A tie pays both in full. One town can pay several fields.']]},
+ {id:'example',title:'A finished town',blocks:[
+  ['example',townShot,'Your follower stands in a town of 3 tiles, one with a banner. The last tile closes it.'],
+  ['step','3 tiles at 2 points: 6.'],
+  ['step','1 banner: 2 more.'],
+  ['step','You score <b>8</b>, and your follower goes home.']]},
+ {id:'end',title:'The end of the game',blocks:[
+  ['line','After the last tile, what is unfinished still pays.'],
+  ['row',tl('BA_RFr'),'Road','1 per tile.'],
+  ['row',tl('BA_Cc_1'),'Town','1 per tile and 1 per banner.'],
+  ['row',tl('BA_L'),'Priory or garden','1, and 1 per tile around it.'],
+  ['row',pc('meeple'),'Farmers','3 per finished town.'],
+  ['note','Nothing scores twice.']]},
+ {id:'setup',title:'Setting up',blocks:[
+  ['line','Pick 1 to 3 rivals, and Easy, Normal or Hard.'],
+  ['row',pc('meeple'),'Seven followers','Each player, and 0 points.'],
+  ['row',tl('BA_RCr'),'Start tile','A town side and a straight road. It lies in the middle. The base game has 72 tiles.'],
+  ['table',[['Switch','Adds'],['Abbot','Your abbot and 8 gardens'],['River','12 tiles'],['Taverns','18 tiles'],['Merchants','24 tiles']]]]},
+ {id:'river',title:'The River',blocks:[
+  ['row',tl('RI_s'),'Spring','It takes the place of the start tile.'],
+  ['row',tl('RI_1_II'),'River tiles first','Each one carries the river on from its open end. The lake comes last.'],
+  ['row',tl('RI_1_II',1),'No double turns','The river may not bend the same way twice in a row.'],
+  ['line','Then the normal tiles follow. Followers go on roads, towns, priories and fields as usual.']]},
+ {id:'taverns',title:'Taverns and Basilicas',blocks:[
+  ['row',tl('IC_RRR_i'),'Tavern road','2 per tile when finished. Nothing if unfinished.'],
+  ['row',tl('IC_Cccc_c'),'Basilica town','3 per tile and 3 per banner when finished. Nothing if unfinished.'],
+  ['row',pc('champ'),'Large follower','Counts as two followers. One per player.'],
+  ['line','A sixth player is possible with this set.']]},
+ {id:'merchants',title:'Merchants and Masons',blocks:[
+  ['row',tl('TB_Cc_w'),'Goods','Whoever finishes a town takes its wine, grain and cloth, even with no follower there. At the end, the most of each kind gets 10 points. Ties all score.'],
+  ['row',pc('mason'),'Mason','On your own road or town. A tile that extends it gives one extra turn.'],
+  ['row',pc('hog'),'Hog','In a field with your farmer: 4 per finished town, not 3.']]},
+ {id:'special',title:'Special cases',blocks:[
+  ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
+  ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
+  ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.']]},
+ {id:'about',title:'About this version',blocks:[
+  ['line','The base game, the river, the abbot and the first two big expansions are in. The later published expansions are not.'],
+  ['line','Names, pictures, story and chapter twists are ours.'],
+  ['line','The garden\'s place on its tile is our choice.'],
+  ['note','Open <b>Diary</b> to read what happened in this game.']]}];
+GXR.init({key:'rampart-and-vine',title:'How to play',pages:PAGES,onClose:()=>schedAI(),
+  colors:{paper:'#fbf3e0',ink:'#2d2016',soft:'#554332',line:'#e0cda6',head:'#6b1c2c',headInk:'#fdf1d8',go:'#a94a29',goInk:'#ffffff',tile:'#e7dcbb'}});
+})();
