@@ -119,8 +119,8 @@ function pointsTable(how) {
 var GI = { terra: 'tr', cities: 'city', greens: 'greenery', build: 'building', hand: 'card', land: 'special', bank: 'mc', sci: 'science', heat: 'heat', mine: 'steel' };
 function bestOther(m) { return Math.max.apply(null, OH.others(0).map(function (q) { return OH.awardMetric(q, m); }).concat([0])); }
 function goalRow(m) {
-  var G = OH.G, o = G.milestones[m.k], me = OH.mileMetric(0, m.m), ok = myTurn() && OH.mileOk(0, m.k);
-  return '<button class="row' + (ok ? ' ready' : '') + (o !== undefined ? ' gone' : '') + '" data-mile="' + m.k + '"><span class="ii">' + A.gl(GI[m.k]) + '</span><span><b>' + m.name + '</b></span><span class="nx">' + (o !== undefined ? chip(o, o ? esc(G.pl[o].name) : 'Yours') : chip(0, me) + chip(1, Math.max.apply(null, OH.others(0).map(function (q) { return OH.mileMetric(q, m.m); }))) + '<span class="of">' + m.need + '</span>') + '</span></button>';
+  var G = OH.G, o = G.milestones[m.k], me = OH.mileMetric(0, m.m), ok = myTurn() && OH.mileOk(0, m.k), shut = o === undefined && Object.keys(G.milestones).length >= 3;
+  return '<button class="row' + (ok ? ' ready' : '') + (o !== undefined || shut ? ' gone' : '') + '" data-mile="' + m.k + '"><span class="ii">' + A.gl(GI[m.k]) + '</span><span><b>' + m.name + '</b></span><span class="nx">' + (o !== undefined ? chip(o, o ? esc(G.pl[o].name) : 'Yours') : shut ? 'closed' : chip(0, me) + chip(1, Math.max.apply(null, OH.others(0).map(function (q) { return OH.mileMetric(q, m.m); }))) + '<span class="of">' + m.need + '</span>') + '</span></button>';
 }
 function prizeRow(a) {
   var G = OH.G, f = G.awards.indexOf(a.k) >= 0, me = OH.awardMetric(0, a.m), ok = myTurn() && OH.awardOk(0, a.k);
@@ -145,7 +145,7 @@ function cardRows(p, all) {
 function phaseOk() { return UI.on && OH.G && !OH.G.over; }
 function myTurn() { var G = OH.G; return !!(UI.on && G && !UI.busy && G.phase === 'action' && !G.pending && OH.sideToAct() === 0); }
 function render(v) {
-  var G = OH.G; if (!UI.on || !G) return; var s = G.pl.map(function (P, i) { return OH.score(i).total; });
+  var G = OH.G; if (!UI.on || !G) return; ['sg', 'sp'].forEach(function (i) { $(i).classList.remove('ring'); }); var s = G.pl.map(function (P, i) { return OH.score(i).total; });
   $('bar').innerHTML = '<button class="ib" id="bmenu" aria-label="Menu">' + A.gl('menu') + '</button><span id="gen">' + (L.wide ? 'Generation ' : 'Gen ') + G.gen + (G.solo ? '/14' : '') + '</span><button class="sc" id="syou" data-w="points" style="' + pc(0) + '"><small>You</small><span data-pts>' + s[0] + '</span></button>' + (G.solo || L.wide ? '' : '<button class="sc" data-w="points" style="' + pc(s.indexOf(Math.max.apply(null, s.slice(1)), 1)) + '"><small>' + (s.length > 2 ? 'Best' : 'Rival') + '</small><span>' + Math.max.apply(null, s.slice(1)) + '</span></button>');
   var one = G.pl.length === 2; $('riv').className = one ? 'one' : 'many'; $('riv').innerHTML = G.solo ? '<div class="rm wood" style="--pc:#9a9a94"><span class="who"><b>Solo game</b><span>' + OHAI.left(G) + ' steps to go, ' + (15 - G.gen) + ' generations left</span></span></div>' : OH.others(0).map(function (p) { return rivalMat(p, one); }).join('');
   $('map').innerHTML = mapSVG(); UI.fresh = null;
@@ -154,7 +154,7 @@ function render(v) {
   myMat(v); myHand();
   if (L.wide) {
     var big = L.W >= 1700; $('right').style.setProperty('--mw', (P0().played.length > 18 ? 66 : P0().played.length > 11 ? 82 : 104) * Math.max(.8, L.W / 2048) + 'px'); $('left').className = big ? '' : 'slim';
-    $('left').innerHTML = '<div class="sg wood" id="pts" style="flex:' + (big ? 1 : '0 0 178px') + '"><h3>' + (big ? 'How points are made' : 'Points') + '</h3>' + pointsTable(big) + '</div><div class="sg wood" id="goals" style="flex:1.05;overflow-y:auto">' + goalsSign() + '</div>';
+    $('left').innerHTML = '<div class="sg wood" id="pts" style="flex:' + (big ? 1 : '0 0 ' + (118 + 30 * G.pl.length) + 'px') + '"><h3>' + (big ? 'How points are made' : 'Points') + '</h3>' + pointsTable(big) + '</div><div class="sg wood" id="goals" style="flex:1.05;overflow-y:auto">' + goalsSign() + '</div>';
     $('right').style.flexDirection = big ? 'row' : 'column'; $('right').innerHTML = '<div class="sg wood" id="proj" style="flex:' + (big ? '0 0 42%' : 'none') + '">' + projSign() + '</div><div class="sg wood" id="mine" style="flex:1"><div class="krows"><h3>My cards</h3>' + cardRows(0) + '</div></div>';
   }
 }

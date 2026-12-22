@@ -168,3 +168,6 @@ body.w :is(#pl,#bar,#riv,#left,#right,#line,#mat,#hand) *{pointer-events:none}
 .dc .nm,.big .nm{white-space:normal;font-size:1.02em}.dc .say{font-size:max(15px,1em)}
 body.wide .comp.few{max-width:calc(var(--dw)*5 + 90px);margin:0 auto}body.wide #win .bd p{margin:2px 0 10px}
 body.wide #lt.sm{font-size:15px;line-height:1.15}
+.big .on{bottom:auto;top:2.9em}
+.slim .nx>span:first-child:not(.ch):not(.of){display:none}
+@media (max-width:1699px){body.wide .many .backs{display:none}body.wide .many .rm{padding:6px 8px;gap:7px}body.wide .many .por{width:40px;height:40px}body.wide .many .rs{gap:3px 6px}body.wide .many .who{min-width:84px}body.wide .many .r1 em{margin-left:1px}}
