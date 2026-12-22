@@ -48,14 +48,28 @@ function logHTML(){if(!G)return '<p class="pn-none">Nothing has happened yet.</p
 const ruleOn=k=>k==='xp'?(G&&!UI.info?G.xp:UI.xp)!=='base':G&&!UI.info?(k==='evo'?!!G.evoOn:exOn(k)):k==='evo'?UI.evo:!!UI.ex[k]&&(k!=='duo'||UI.n===2);
 const pnFaceRow=(f,h,t)=>`<li><span class="die" aria-hidden="true">${faceSVG(f)}</span><div><b>${h}</b><p>${t}</p></div></li>`;
 const pnExtra={
-  cult:'<p>Resolve four of a kind to gain a cultist. You can gain one for each face.</p><p>Spend one on your turn for a heart, an energy or an extra reroll.</p>',
+  cult:'<p>Roll four or more of the same face to gain a cultist. There are 15.</p><p>Spend one at any time for a heart or an energy, or for an extra reroll in your turn. In the turn of another monster, open your cards and tap the button there.</p>',
   tower:'<p>Be in the city already, then resolve four 1s to climb one level of the Spire.</p><p>Levels 1 and 2 give hearts and energy each turn. Reaching the top wins at once.</p>',
-  bers:'<p>Resolve four claws to go on a rampage. You then roll the rampage die as well.</p><p>Healing with hearts calms you down.</p>',
+  bers:'<p>Resolve four claws to go on a rampage. Claws that your cards add count too. You then roll the rampage die as well.</p><p>Gaining a heart calms you down, whatever gives it.</p>',
   wick:'<p>Each three 1s gives 2 menace. Each three 2s gives 1. The gauge stops at 10.</p><p>At 3, 6 and 10 menace you take a menace tile.</p>',
   cost:'<p>Everyone starts in a costume with a power.</p><p>Smash a monster with three or more claws to buy its costume off its back.</p>',
   curse:'<p>A curse changes the rules for everyone.</p><p>The Omen Die can swap the curse, punish you or bless you. The Brass Beetle protects its holder from some curses.</p>',
   duo:'<p>With only two monsters the city pays energy, not stars.</p><p>Moving in gives 1 energy instead of 1 star. Starting your turn there gives 1 energy instead of 2 stars.</p>',
-  evo:'<p>Each monster has 8 evolutions of its own. You start with one of two, and only you can see it.</p><p>Whenever you resolve three or more hearts, even in the city, look at two more and keep one.</p><h4>Two kinds</h4><p><b>Permanent</b> ones stay in play. <b>Temporary</b> ones are used once.</p><p>Some are played from your hand at a special moment. You are asked when you can.</p>'};
+  evo:'<p>Each monster has 8 evolutions of its own. You start with one of two, and only you can see it.</p><p>Whenever you resolve three or more hearts, even in the city, look at two more and keep one.</p><h4>Two kinds</h4><p><b>Permanent</b> ones stay in play. <b>Temporary</b> ones are used once.</p><p>Some are played from your hand at a special moment. You are asked when you can.</p><p>Cards without a moment of their own can be played at any time. In the turn of another monster, open your cards and tap Play it now.</p>',
+  draft:'<p>The secret powers of all monsters in the game are mixed. Everybody gets eight, keeps one and passes the rest to the left, until each has eight.</p><p>Every monster also gets a form card: before buying it may pay 1 energy to drop to all fours or stand up again.</p><p>On all fours you may reroll one die more each turn, but you cannot buy cards.</p>',
+  gift:'<p>Eleven more power cards are shuffled into the deck. No other rule changes.</p>',
+  gift2:'<p>One more power card is shuffled into the deck. It finds secret powers when you roll three or more claws.</p>',
+  m2:'<p>Pangolash, Tidemaw and Gizmole join the monsters. With Secret powers each has its own eight cards.</p>',
+  m3:'<p>Wickerwraith and Nightnip join, and everybody throws their orange dice. The faces are the same.</p><h4>Gifts</h4><p>Some of their secret powers are gifts. When your claws wound a monster, you may put a gift in front of it. It works on whoever has it, never on its owner.</p><p>Who has a gift may hand it on to a monster it wounds. When the owner is out, its gifts leave the game.</p>',
+  m4:'<p>Dreadmurk joins. With Secret powers the Cultists are in the game too, because its cards need them.</p><h4>Madness</h4><p>For each madness token you throw one of your dice first and set it aside. It cannot be rerolled this turn, but it counts.</p><p>Outside the city a heart die can remove a token instead of healing. There are 16.</p>',
+  m5:'<p>Cragback joins. The Spire has its own switch.</p><h4>The Darling</h4><p>One of its cards brings the Darling: 1 extra die for Cragback. Who wounds its holder takes it. If the holder is out, it goes back to Cragback. If Cragback is out, it leaves the game.</p>',
+  m6:'<p>Sandhowl joins. The Curses have their own switch.</p>',
+  m7:'<p>Sabervolt joins. With Secret powers the Rampage die is in the game too, because its cards need it.</p><h4>Two forms</h4><p>It starts upright. Once a turn, before buying, it may pay 1 energy to change its form. The new form works at once.</p><p>On all fours it may reroll one die more each turn, but it cannot buy cards.</p>',
+  m8:'<p>Emberling joins the monsters. With Secret powers it has its own eight cards.</p>',
+  wick2:'<p>The gauge works as always, with the second side of the ten tiles.</p><p>An effect that makes you discard all your cards takes your tiles too.</p>',
+  wmix:'<p>Before the game, chance picks one side of each of the ten tiles. A tile is never turned over during the game.</p>',
+  mask:'<p>Everybody starts with one mask and one secret challenge card.</p><h4>A challenge</h4><p>When you hit the city and its monster stays, you may challenge it. With 5 or 6 monsters both must have stayed, and you pick one.</p><p>First you, then the other may call for one helper. Then both decide in secret whether to show their card.</p><p>If both show, the higher strength wins and takes a mask. A tie goes to the monster in the city. If only one shows, it wins without a mask. If nobody shows, nothing happens.</p><p>The winner and its helper get what is written on their cards. A challenger that wins takes the city. Everybody who took part draws a new card.</p><h4>Masks</h4><p>Every mask beyond the one you wear is worth 2 stars, for as long as you have it. If you must give up a mask and have none, you lose 2 stars. Who knocks a monster out takes all its masks.</p>',
+  m10:'<p>Suplexor joins the monsters. Masks and challenges have their own switch.</p>'};
 const RULE_PAGES=()=>{const goal=G&&!UI.info?GOAL():20;return [
  {id:'win',h:'How you win',x:`<p class="lead">Be the first to <b>${goal} stars</b> and survive your turn, or be the last monster standing.</p>
   <p>If everyone falls at once, nobody wins.</p><h4>What the dice give you</h4><ul class="faces">
@@ -78,14 +92,14 @@ const RULE_PAGES=()=>{const goal=G&&!UI.info?GOAL():20;return [
   <h4>Cards with a keyword</h4><p>You keep these cards until their moment, use them once, then discard them. You are asked when you can use one.</p><dl>${Object.entries(KWHELP).map(([k,v])=>`<dt>${KWN[k]}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
   <h4>Two ways to play</h4><p>The Taster mixes the 24 new cards into the classic deck. The Full Set uses only the new cards.</p>`},
  ...EXPS.map(e=>({id:e.k,h:e.n,on:e.k,x:pnExtra[e.k]||`<p>${esc(e.d)}</p>`})),
- {id:'cases',h:'Special cases',x:`<h4>Who starts</h4><p>The first player is picked at random, not by a dice roll-off.</p><h4>When the win counts</h4><p>The stars are checked when the active monster ends its turn. It must survive the turn.</p>
+ {id:'cases',h:'Special cases',x:`<h4>Who starts</h4><p>Every monster rolls six dice. The one with the most claws starts, and a tie is rolled again. The log shows the rolls.</p><h4>When the win counts</h4><p>The stars are checked when the active monster ends its turn. It must survive the turn.</p>
   <h4>Order of the dice</h4><p>Stars and energy come first. When a monster you hit can strike back, you are asked whether hearts or claws come next. Settings can ask you every time.</p>
-  <h4>Unclear cards</h4><p>Where the text of an expansion card was unclear, one reading is used for everybody.</p>`},
+  <h4>Unclear cards</h4><p>Where the text of an expansion card was unclear, one reading is used for everybody.</p><h4>Copycat Gland</h4><p>The copy works as if you had just bought the card, with its own puffs or energy. If the copied card is discarded, the copy stops. Pay 1 energy at the start of your turn to copy another card.</p><h4>Poison and shrink tokens</h4><p>There are 12 of each. They stay when their card is gone.</p>`},
  {id:'online',h:'Online and keys',x:`<h4>Play online</h4><p>Under Options on the start screen, press Host a game and share the invite code. Friends open the same page, type the code and press Join a game.</p>
   <p>The page of the host runs the game. If the host leaves, the player in the lowest seat takes over. At worst the current roll is played again.</p><p>The computer fills empty seats and plays for anyone who drops out until they come back.</p>
   <h4>Keys</h4><dl class="keys"><dt>R</dt><dd>Reroll</dd><dt>Space</dt><dd>Use the dice, or end the turn</dd><dt>1 to 8</dt><dd>Keep a die</dd><dt>H</dt><dd>Suggest dice</dd><dt>P</dt><dd>Pause the computer</dd></dl>`},
- {id:'about',h:'About this version',x:`<p>All 66 classic cards, the 24 Brainjack cards, 72 evolutions, 12 costumes, 24 curses and 10 menace tiles follow the published cards.</p>
-  <p>Names, pictures, card wording and the Journey are ours. A Journey stop may add its own rule. The card of the stop says so.</p><p>Extra monsters sold on their own and promo cards are left out.</p>`}
+ {id:'about',h:'About this version',x:`<p>All 66 classic cards, the 24 Brainjack cards, 72 evolutions, 12 costumes, 24 curses and the first sides of the 10 menace tiles follow the published cards. So do most cards of the other extras. Where a printed text is not public, the card is our own design.</p>
+  <p>Names, pictures, card wording and the Journey are ours. A Journey stop may add its own rule. The card of the stop says so.</p>`}
  ].filter(p=>!p.on||ruleOn(p.on))};
 let RULE_AT='win';
 function rulesHTML(){const P=RULE_PAGES(),i=Math.max(0,P.findIndex(p=>p.id===RULE_AT)),p=P[i],nx=P[i+1],pv=P[i-1];
@@ -127,4 +141,4 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 function resetMenu(){const t=document.querySelector('[data-restart]');if(t){delete t.dataset.sure;t.querySelector('b').textContent='New game';t.querySelector('small').textContent='Same rules, same rivals'}}
 // ---- a card with its picture, used for what I own and what the rivals own ----
 const PN_KIND={K:'Permanent',D:'One-shot',C:'Save for later',U:'Costume'};
-const pnCard=(id,name,kind,text)=>`<div class="pn-card">${cardPic(id,'pn-pic')||'<span class="pn-pic"></span>'}<div><b>${esc(name)}</b>${kind?`<i>${esc(kind)}</i>`:''}<p>${esc(text)}</p></div></div>`;
+const pnCard=(id,name,kind,text,extra)=>`<div class="pn-card">${cardPic(id,'pn-pic')||(typeof id!=='number'&&(base(id).startsWith('gf_')||base(id) in WTILES2)?`<span class="pn-pic">${cardIcon(id)}</span>`:'<span class="pn-pic"></span>')}<div><b>${esc(name)}</b>${kind?`<i>${esc(kind)}</i>`:''}<p>${esc(text)}</p>${extra||''}</div></div>`;

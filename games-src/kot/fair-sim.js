@@ -2,7 +2,7 @@
 const vm = require('vm'), fs = require('fs'), path = require('path'), N = +process.argv[2] || 200, LV = process.argv[3] || 'normal', M = +process.argv[4] || 4;
 const cut = (f, a, b) => { const s = fs.readFileSync(path.join(__dirname, f), 'utf8'), i = s.indexOf(a); return s.slice(i, s.indexOf(b, i)); };
 const src = `var ANIM=0,AIDELAY=0,DEFN=4,DEFX='base',DEFEVO=false,YA=3,YB=0,MBT=8,DEFLV='normal',LVMIX=null,DEFEX=null,Y_=false;const SAVE='x';
-const FACES=['1','2','3','E','C','H'];const MONS=[0,1,2,3,4,5,6,7,8].map(i=>({n:'M'+i}));function render(){};function sfx(){};function snd(){};` + ['data.js', 'engine.js', 'exp.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n')
+const FACES=['1','2','3','E','C','H'];const MONS=[0,1,2,3,4,5,6,7,8].map(i=>({n:'M'+i}));function render(){};function sfx(){};function snd(){};` + ['data.js', 'data2.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n')
   + '\nfunction schedule(){};aiWait=()=>false;\n' + cut('ui.js', 'function suggestMask', '\n') + '\n' + cut('ui.js', 'function suggestCard', '\n');
 for (const who of ['random', 'hint']) {
   const Q = [], ctx = vm.createContext({ console, WHO: who, setTimeout: f => { Q.push(f); return 0; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, localStorage: { setItem() {}, getItem() { return null; } }, document: { addEventListener() {}, getElementById: () => null }, window: {} });
