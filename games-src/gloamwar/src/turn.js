@@ -67,8 +67,11 @@ TN.tap = function (rid) {   // a touch on a place while a die is mine to use: tr
     if (acts) return TN.marchTo(from, rid, acts.m);
     T2.from = null; var it0 = TN.items(rid); if (armyAt(G, rid, T2.me()) && it0.length) { it0[0].go(); return true; } T2.from = from; return TN.say(rid, TN.whyTo(from, rid));
   }
+  if (had && had.items && had.rid !== rid && adj(had.rid).indexOf(rid) >= 0) {   // the army, then straight the place it goes to: that says it all
+    var ar = had.items.filter(function (x) { return x.ic === 'army'; })[0], s0 = T2.sel; if (ar) { ar.go(); if (T2.tg.r[rid]) return T2.tapRegion(rid); T2.from = null; T2.sel = s0; }
+  }
   var it = TN.items(rid); if (it.length === 1) { it[0].go(); return true; } if (it.length) { T2.pop = { rid: rid, items: it }; T2.sfx('lift'); render(); return true; }
-  var w = TN.why(rid); if (w) return TN.say(rid, w); if (had) { render(); return true; } return null;
+  var w = TN.why(rid); if (w) return TN.say(rid, w); if (had) { render(); if (had.items || had.rid === rid) return true; } return null;
 };
 // ---------------------------------------------------------------- why not: one line beside the thing I touched
 TN.the = function (n) { return !NATIONS[n] ? 'These troops' : 'The ' + NATIONS[n].short.replace(/^The /, ''); };
@@ -95,9 +98,9 @@ TN.at = function (el, rid) {   // beside the place, never on it
   el.style.left = Math.round(Math.max(V.l + 8, Math.min(V.r - w - 8, x - w / 2))) + 'px'; el.style.top = Math.round(up ? y - h - 66 : Math.min(V.b - h - 6, y + 40)) + 'px';
 };
 TN.bubble = function () {
-  var app = document.getElementById('app'), e = T2.el('dkPop', 'div', app), n = T2.el('dkNo', 'div', app), p = T2.pop, on = TN.free() && !PH.pick; if (!on) p = T2.pop = null; if (!TN.on() || DIR.cur) TN.no = null;
+  var app = document.getElementById('app'), e = T2.el('dkPop', 'div', app), n = T2.el('dkNo', 'div', app), p = T2.pop, on = TN.on() && TW.mine() && !PH.pick && !DIR.cur; if (!on && !(p && p.info && TN.on() && !DIR.cur && !PH.pick)) p = T2.pop = null; if (!TN.on() || DIR.cur) TN.no = null;
   e.hidden = !p; if (p) {
-    e.innerHTML = '<b>' + T2.esc(rn(p.rid)) + '</b><span>' + p.items.map(function (x, i) { return '<button type="button" data-k="' + i + '"><i>' + (x.pic || ico(x.ic, 'currentColor', 30)) + '</i>' + T2.esc(x.t) + '</button>'; }).join('') + '</span>'; TN.at(e, p.rid);
+    e.innerHTML = '<b>' + T2.esc(rn(p.rid)) + '</b>' + (p.info ? p.info.map(function (x) { return '<p>' + T2.esc(x) + '</p>'; }).join('') : '<span>' + p.items.map(function (x, i) { return '<button type="button" data-k="' + i + '"><i>' + (x.pic || ico(x.ic, 'currentColor', 30)) + '</i>' + T2.esc(x.t) + '</button>'; }).join('') + '</span>'); TN.at(e, p.rid);
     e.querySelectorAll('button').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); var x = p.items[+b.getAttribute('data-k')]; T2.pop = null; x.go(); }; });
   }
   n.hidden = !TN.no; if (TN.no) { n.textContent = TN.no.t; TN.at(n, TN.no.rid); }
@@ -106,6 +109,24 @@ TN.line = function () {   // the die in my hand and what it may touch
   var tg = T2.tg || {}, u = [], k = {}; Object.keys(tg.r || {}).forEach(function (r) { tg.r[r].forEach(function (x) { k[x.k] = 1; }); });
   if (tg.relic) u.push('the relic'); if (k.army) u.push('an army'); if (k.raise) u.push('a city'); if (Object.keys(tg.nat || {}).length) u.push('a nation'); if (k.call) u.push('a champion'); if (k.hero || tg.sep) u.push('a hero'); if (Object.keys(tg.card || {}).length || tg.deck && (tg.deck.C || tg.deck.S)) u.push('your cards');
   u = u.slice(0, 4); return DICE.word(G.dice[T2.me()][T2.sel]) + (u.length ? (PH.wide() ? ': touch ' + u.join(', ').replace(/, ([^,]*)$/, ' or $1') : ': ' + u.join(', ').replace(/\b(the|an|a|your) /g, '')) : ': nothing it can do now');
+};
+TN.info = function (rid) {   // what is this place? a small note beside it, gone with the next touch
+  var r = REG[rid]; if (!r || DIR.cur) return false; var n = r.nat, p = n && G.pol[n], c = r.set && controller(G, rid), pts = VP[r.set] || 0, L = [], who = function (a) { return natsIn(a).map(function (q) { var u = a[q], w = []; if (u[0]) w.push(u[0] + ' foot'); if (u[1]) w.push(u[1] + ' armoured'); if (u[2]) w.push(u[2] + (q === 'pt' ? u[2] === 1 ? ' Wraith' : ' Wraiths' : u[2] === 1 ? ' leader' : ' leaders')); return NATIONS[q].short + ': ' + w.join(', '); }).join('. '); };
+  L.push((r.set ? { strong: 'Stronghold', city: 'City', town: 'Town', fort: 'Fortification' }[r.set] + (pts ? ', ' + pts + (pts === 1 ? ' point' : ' points') : '') : 'Open land') + (n ? '. ' + NATIONS[n].n + ', ' + (p.s ? p.s + (p.s === 1 ? ' step' : ' steps') + ' from war' + (p.a ? '' : ', asleep') : 'at war') : '') + (c && c !== ownerSide(rid) ? '. Held by the ' + (c === 'G' ? 'Night Court' : 'Empire') : '') + '.');
+  if (G.A[rid] && units(G.A[rid]) + leaders(G.A[rid])) L.push(who(G.A[rid]) + '.'); if (G.IN[rid]) L.push('Behind the walls: ' + who(G.IN[rid]) + '.');
+  Object.keys(G.C).forEach(function (x) { if (G.C[x] === rid && CHARS[x]) L.push(CHARS[x].short + ': ' + CHARS[x].out); }); if (G.F.loc === rid && G.F.road < 0) L.push(G.F.prog ? 'The relic was last seen here.' : 'The relic is here.');
+  T2.pop = { rid: rid, info: L }; TN.no = null; T2.sfx('card'); TN.bubble(); return true;
+};
+// ---------------------------------------------------------------- the aim, before anything else: both ways to win, for both sides, on the map
+TN.aim = function (line) {
+  var me = T2.me(), D = me === 'D', t = SIMPLE.track(), own = { D: '', G: '', N: '' }, pts = '', F = TB.coPos(G), rd = '', s = PH.wide() ? MAPW / 470 : MAPW / 290;   // one picture pixel in map units
+ 
+  REGIONS.forEach(function (r) { var c = r.nat ? controller(G, r.id) : 'N'; own[c === 'D' || c === 'G' ? c : 'N'] += polyD(r.poly); if (VP[r.set] && c === other(me)) pts += '<g class="' + (D ? 'g' : 'd') + '"><circle cx="' + r.x + '" cy="' + r.y + '" r="' + 13 * s + '"/><text x="' + r.x + '" y="' + (r.y + 6 * s) + '" font-size="' + 17 * s + '">' + VP[r.set] + '</text></g>'; });
+  rd = 'M' + F + 'L' + REG.wraithpass.x + ',' + REG.wraithpass.y + 'L' + KILN;
+  var map = '<svg viewBox="0 0 ' + MAPW + ' ' + MAPH + '" aria-hidden="true"><path d="' + own.N + '" fill="#cfc3a0"/><path d="' + own.D + '" fill="#7f9fcf"/><path d="' + own.G + '" fill="#c98178"/><path d="' + rd + '" class="rd" stroke-width="' + 4 * s + '" stroke-dasharray="' + 2 * s + ' ' + 7 * s + '"/>' + pts + '<g class="k"><circle cx="' + F[0] + '" cy="' + F[1] + '" r="' + 9 * s + '"/><circle cx="' + KILN[0] + '" cy="' + KILN[1] + '" r="' + 12 * s + '" class="f"/></g></svg>';
+  var li = function (k, a, b) { return '<li class="' + k + '"><i></i><span><b>' + a + '</b> ' + b + '</span></li>'; }, left = t.n - t.w, relic = li('k', 'The relic reaches the Furnace.', left + ' steps, from the gold dot to the fire.'), taint = li('t', 'Corruption reaches 12.', 'It rises when his hunt finds the relic.'), vp = function (sd) { return li(sd === 'D' ? 'g' : 'd', VPWIN[sd] + ' points of cities.', 'A city is 1, a stronghold 2.'); };
+  T2.zoom('<div class="scard aimw"><h3>You are the ' + (D ? 'Empire' : 'Night Court') + '</h3>' + (line ? '<p>' + T2.esc(line) + '</p>' : '') + '<div class="aimg"><div class="aimap">' + map + '</div><div><h4>You win with one of these</h4><ul>' + (D ? relic + vp('D') : taint.replace('his hunt finds', 'your hunt finds') + vp('G')) + '</ul><h4 class="bad">He wins with one of these</h4><ul>' + (D ? taint + vp('G') : relic + vp('D')) + '</ul></div></div><button type="button" class="phdo" id="warGo">Begin</button></div>', null);
+  document.getElementById('warGo').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); };
 };
 // ---------------------------------------------------------------- the six phases of a round, always on the table
 TN.PH = ['Cards', 'Relic', 'Hunt', 'Roll', 'Actions', 'Victory'];
