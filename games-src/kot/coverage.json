@@ -1,0 +1,1698 @@
+{
+ "slug": "crown-city-smash",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2016,
+   "switch": "always",
+   "items": [
+    {
+     "what": "City board with two places (Downtown, Harbor)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Monster boards with star and heart dials",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "shown as score chips"
+    },
+    {
+     "what": "Monster figures with stands",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Black dice",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Green extra dice (only with cards)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Die faces: 1, 2, 3, energy, claw, heart",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Energy cubes",
+     "published": "not public",
+     "ours": null,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "rule book gives no number; fan lists say 48, one shop says 50; ours is an unlimited counter"
+    },
+    {
+     "what": "Smoke counters (use of one card)",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Copy token",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "shown on the card"
+    },
+    {
+     "what": "Shrink tokens",
+     "published": 12,
+     "ours": 12,
+     "state": "part",
+     "source": "BOOK",
+     "note": "unlimited counter, no 12 limit"
+    },
+    {
+     "what": "Poison tokens",
+     "published": 12,
+     "ours": 12,
+     "state": "part",
+     "source": "BOOK",
+     "note": "unlimited counter, no 12 limit"
+    },
+    {
+     "what": "Power cards in the deck",
+     "published": 66,
+     "ours": 66,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Keep cards (logic-test R95-R144; 47 different, one twice)",
+     "published": 48,
+     "ours": 48,
+     "state": "in",
+     "source": "LIST",
+     "note": "split and card list from an online implementation (rules-notes.md), not re-checked against a second list"
+    },
+    {
+     "what": "Use-at-once cards (logic-test R75-R94; 17 different, one twice)",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "LIST",
+     "note": "same source as the keep cards"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: each monster starts at 10 hearts, 0 stars",
+     "state": "in",
+     "test": "logic-test.js R1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: three power cards face up, rest is a face-down deck",
+     "state": "in",
+     "test": "logic-test.js R3,R4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "2-4 monsters use one city place; 5-6 use both",
+     "state": "in",
+     "test": "logic-test.js R5,R6,R7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First player: everyone rolls the black dice, most claws starts, ties roll again",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "random seat instead of the claw roll-off"
+    },
+    {
+     "rule": "Play goes clockwise",
+     "state": "in",
+     "test": "logic-test.js R72,R73",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Roll up to three times; set aside and re-roll any die, also one kept before",
+     "state": "in",
+     "test": "logic-test.js R10,R11,R12,R13,R14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Extra dice are rolled only when a card gives them",
+     "state": "in",
+     "test": "logic-test.js R109",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dice are resolved in any order, all must be resolved",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "stars and energy resolve first on their own; only hearts against claws is asked (rules-test.js)"
+    },
+    {
+     "rule": "Three equal numbers score that number, each extra equal die +1",
+     "state": "in",
+     "test": "logic-test.js R16,R17,R18,R19,R20,R21,R22,R23",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Energy dice give energy which is kept until spent",
+     "state": "in",
+     "test": "logic-test.js R24,R25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hearts heal outside the city, up to 10",
+     "state": "in",
+     "test": "logic-test.js R26,R27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hearts on dice do nothing in the city; card healing still works",
+     "state": "in",
+     "test": "logic-test.js R28,R85",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Nobody goes above 10 hearts unless a keep card says so",
+     "state": "in",
+     "test": "logic-test.js R27,R108",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Claws from outside hit only monsters in the city",
+     "state": "in",
+     "test": "logic-test.js R29,R30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Claws from the city hit all monsters outside, never each other",
+     "state": "in",
+     "test": "logic-test.js R31,R32,R47",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At 0 hearts a monster is out; its keep cards are discarded",
+     "state": "in",
+     "test": "logic-test.js R53,R54,R55,R56",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster that is out also loses its energy",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "rule": "Empty city after dice: you must move in, +1 star (so the first player always does)",
+     "state": "in",
+     "test": "logic-test.js R34,R40,R41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only a monster hit by claws may leave; it still loses the hearts",
+     "state": "in",
+     "test": "logic-test.js R37,R38,R39,R42",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heart loss from cards never lets the city monster leave",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "rule": "Starting your turn in the city: +2 stars",
+     "state": "in",
+     "test": "logic-test.js R36,R74",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Harbor: must be entered when Downtown is taken and it is free; same effects",
+     "state": "in",
+     "test": "logic-test.js R44,R45,R46,R48,R49,R50",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At 4 or fewer monsters the Harbor is left at once (move to Downtown if empty)",
+     "state": "in",
+     "test": "logic-test.js R51,R52",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Buy one or more face-up cards; each is replaced at once",
+     "state": "in",
+     "test": "logic-test.js R63,R64,R65,R70",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pay 2 energy to replace all three face-up cards, as often as you can pay",
+     "state": "in",
+     "test": "logic-test.js R68,R69",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Keep cards stay; use-at-once cards act and are discarded",
+     "state": "in",
+     "test": "logic-test.js R66,R67",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End-of-turn card effects happen in the end step",
+     "state": "in",
+     "test": "logic-test.js R107,R116,R135",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win with 20 stars (the book says at the end of the round/turn)",
+     "state": "in",
+     "test": "logic-test.js R9,R58,R59,R60,R62",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win as the last monster standing",
+     "state": "in",
+     "test": "logic-test.js R57",
+     "source": "BOOK"
+    },
+    {
+     "rule": "You must survive your own turn to win",
+     "state": "in",
+     "test": "logic-test.js R147",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All monsters out together: nobody wins",
+     "state": "in",
+     "test": "logic-test.js R61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Neighbour-burn card with 2 players: the opponent loses only 1",
+     "state": "part",
+     "test": "no test",
+     "source": "BOOK",
+     "note": "code uses a set of neighbours; no test"
+    },
+    {
+     "rule": "Two buy-first cards (by copy): first monster clockwise from the active one goes first",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "rule": "Copy card acts as if the card were just played, with its tokens or counters; stops when the source is discarded; moved at turn start for 1 energy",
+     "state": "part",
+     "test": "logic-test.js R142",
+     "source": "BOOK",
+     "note": "ours does not copy when-bought effects or counters (house choice in rules-notes.md): differs from the book"
+    },
+    {
+     "rule": "Poison and shrink tokens stay after the card is gone; removed by hearts, only outside the city",
+     "state": "part",
+     "test": "logic-test.js R128,R129",
+     "source": "BOOK",
+     "note": "removal and staying have no test"
+    },
+    {
+     "rule": "Sell-keep-cards card: end step, full printed cost",
+     "state": "in",
+     "test": "logic-test.js R122",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two monsters, variant: energy instead of stars for entering and starting in the city",
+     "state": "in",
+     "test": "variant-test.js (two monsters: 4 checks)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Player count 2 to 6",
+     "state": "in",
+     "test": "logic-test.js R5,R6,R7",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Gift cards of the first year",
+   "year": 2011,
+   "switch": "not built",
+   "items": [
+    {
+     "what": "Gift card: use at once, cost 6, gain 4 stars",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: cost 2 (effect not public)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 5, gain 1 heart whenever you make others lose hearts",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 3, monsters you hurt in the city must leave",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 4, when out you return at 10 hearts and lose your stars",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 6, whoever makes you lose hearts loses 1",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 3, spend 3 energy for 1 star",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 4, pay 1 energy to stop 1 heart loss each turn",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 4, +2 stars on a turn you take 3 or more hearts",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 3, after you score big others roll fewer dice (exact trigger not certain)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    },
+    {
+     "what": "Gift card: keep, cost 3, swap cards with the monster that takes the city from you",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "seller listing only; wording to check against a photo"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Power deck holds the base cards only",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "change": "these 11 cards are shuffled into the power deck; no other rule changes",
+     "kind": "adds"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Secret powers",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Secret power cards of Glacyx (5 permanent, 3 one-shot)",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "right number; no per-card test; texts not checked one by one against printed cards"
+    },
+    {
+     "what": "Secret power cards of Squidrik (5 permanent, 3 one-shot)",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "right number; no per-card test; texts not checked one by one against printed cards"
+    },
+    {
+     "what": "Secret power cards of Voltusk (4 permanent, 4 one-shot)",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "right number; no per-card test; texts not checked one by one against printed cards"
+    },
+    {
+     "what": "Secret power cards of Shroomhulk (4 permanent, 4 one-shot)",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "right number; no per-card test; texts not checked one by one against printed cards"
+    },
+    {
+     "what": "Secret power cards of Magmaw (4 permanent, 4 one-shot)",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "right number; no per-card test; texts not checked one by one against printed cards"
+    },
+    {
+     "what": "Secret power cards of Boltbox (5 permanent, 3 one-shot)",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "right number; no per-card test; texts not checked one by one against printed cards"
+    },
+    {
+     "what": "Extra monster of this box (board and figure)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Secret power cards of that extra monster",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "card functions not public in the rule book"
+    },
+    {
+     "what": "The two monsters of the older printing, with board art",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "boards are in older base printings"
+    },
+    {
+     "what": "Secret power cards of those two monsters",
+     "published": 16,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "functions not public in the rule book"
+    },
+    {
+     "what": "Tokens of this box",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "BOOK",
+     "note": "symbols lost in the public text; ours uses counters on the cards; no test"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "No secret cards in the base game",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "each monster gets its own face-down deck of its 8 cards; unused monsters stay in the box",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Set-up",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "draw 2, keep 1 in hand; the other is shuffled back into your deck",
+     "kind": "adds",
+     "note": "ours puts the other card in the discard (follows an online version), differs from the book; no test"
+    },
+    {
+     "rule": "Turn: resolve dice",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "after resolving, 3 or more hearts: draw 2, keep 1, discard the other; once per turn; hearts still do their normal work",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Hearts do nothing in the city",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "they still count for drawing a card while in the city",
+     "kind": "exception",
+     "note": "no test"
+    },
+    {
+     "rule": "Deck",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "an empty personal deck is refilled from its discard",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Timing",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "cards are hidden and may be played at any time, also in others' turns, unless the card says when",
+     "kind": "adds",
+     "note": "ours offers them at fixed moments only; no test"
+    },
+    {
+     "rule": "Two card types",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "one-shot: discard after use; permanent: stays face up like a keep card",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Power cards that speak of cards",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "they never apply to secret cards (copy, buy-from-others, sell)",
+     "kind": "exception",
+     "note": "no test"
+    },
+    {
+     "rule": "Set-up: draw 2 keep 1",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "optional variant: deal 8 cards from all monsters in play to each, draft one at a time passing left, shuffle your 8 into your deck",
+     "kind": "replaces"
+    },
+    {
+     "rule": "With the older printing",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "the newer box also serves the two older monsters",
+     "kind": "combination",
+     "note": "those two monsters are missing"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "Costume Party",
+   "year": 2013,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Costume cards",
+     "published": 12,
+     "ours": 12,
+     "state": "part",
+     "source": "LIST",
+     "note": "costs and functions from an online version; no test"
+    },
+    {
+     "what": "Special dice set (same faces, new colour)",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "looks only"
+    },
+    {
+     "what": "Extra monster: lantern-head (board and figure)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra monster: bedtime bogey (board and figure)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Secret power cards of the lantern-head",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "functions not public"
+    },
+    {
+     "what": "Secret power cards of the bedtime bogey",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "one gift card example public: its holder rolls 1 die fewer"
+    },
+    {
+     "what": "Promo card for another game of the family",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "belongs to a different game, not needed here"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Power deck",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "the 12 costumes are shuffled into the power deck and bought like keep cards",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Set-up",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "change": "optional rule: each monster starts with 1 random costume, rest shuffled into the deck",
+     "kind": "adds",
+     "note": "ours deals 2 and you keep 1"
+    },
+    {
+     "rule": "Number of keep cards",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "no limit on costumes",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Claws",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "if your roll ends with 3 or more claws you may buy any costume from each monster you damage, paying that monster its cost; as many as you can pay; the damage still counts",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Secret cards: two types",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "a third type, the gift card: once shown you may pass it to a monster you damage; it works on the holder; it stays owned by who first played it",
+     "kind": "adds"
+    },
+    {
+     "rule": "Secret power cards need the Secret powers box",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "without that box the two monsters play without cards",
+     "kind": "combination"
+    },
+    {
+     "rule": "Secret powers optional rules",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "any of them may be used instead of the set-up here",
+     "kind": "combination",
+     "note": "only the normal draw is built; no test"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Cult pack",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Double-sided tiles (cult side used here; other side only in the sister game)",
+     "published": 15,
+     "ours": 15,
+     "state": "part",
+     "source": "BOOK",
+     "note": "ours is an unlimited counter; no test"
+    },
+    {
+     "what": "Madness tokens",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "one shop text says 16"
+    },
+    {
+     "what": "Pack monster (board and figure)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Its secret power cards for this game",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "functions not public in the rule sheet"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Turn: after resolving",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "four identical faces: take a cult tile",
+     "kind": "adds",
+     "note": "ours gives one per face shown 4 or more times; no test"
+    },
+    {
+     "rule": "Any time",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "discard a tile for 1 heart, 1 energy or 1 extra roll",
+     "kind": "adds",
+     "note": "ours only on your own turn, and uses them by itself to survive; no test"
+    },
+    {
+     "rule": "Turn: start",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "roll one die per madness token, set them aside: they cannot be re-rolled; resolve them with the rest after rolling",
+     "kind": "adds"
+    },
+    {
+     "rule": "Hearts",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "a heart die may remove a madness token instead of healing 1",
+     "kind": "adds"
+    },
+    {
+     "rule": "Parts can be used apart",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "tiles without the monster, or the monster without tiles; but its secret cards require the tiles",
+     "kind": "combination",
+     "note": "tiles without monster built; no test"
+    },
+    {
+     "rule": "Monster cards",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "need the Secret powers box",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Spire pack",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Spire with 3 levels",
+     "published": 3,
+     "ours": 3,
+     "state": "part",
+     "source": "BOOK",
+     "note": "level bonuses are printed on the pieces; ours: level 1 = 1 heart, level 2 = 1 heart and 1 energy at turn start (to check by photo); no test"
+    },
+    {
+     "what": "Two-sided sweetheart card",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Pack monster (board and figure)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Its secret power cards for this game",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "functions not public"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Numbers score stars",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "in the city, four 1s also claim a spire level; the dice still score as normal",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Claiming",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "always from the bottom: take the lowest level you do not have, from its owner if needed",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Turn: start",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "holders of lower levels get their bonuses",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Winning",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "holding the two lower levels and claiming the top wins at once",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Sweetheart card",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "set aside until the pack monster plays its matching card; effect depends on holder; returns if the holder is out; removed if the pack monster is out",
+     "kind": "adds"
+    },
+    {
+     "rule": "Used with or without the pack monster",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "the spire works alone; monster cards need the Secret powers box; the card only with that monster",
+     "kind": "combination",
+     "note": "spire alone is built; no test"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "Curse pack",
+   "year": 2018,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Curse cards",
+     "published": 24,
+     "ours": 24,
+     "state": "part",
+     "source": "LIST",
+     "note": "texts from an online version; no per-card test"
+    },
+    {
+     "what": "Four-sided omen die",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "what": "Golden beetle card",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "what": "Pack monster (board and figure)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Its secret power cards for this game",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "functions not public"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "shuffle curses, show one: it affects everyone until replaced; only one at a time",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Set-up",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "the beetle goes to the player who plays last",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Roll",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "the omen die is rolled and re-rolled with the other dice",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Keep cards that change dice",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "neither keep cards nor secret cards affect the omen die",
+     "kind": "exception",
+     "note": "no test"
+    },
+    {
+     "rule": "Resolve any order",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "the omen die is resolved first: eye = next curse, water = nothing, snake = punishment, ankh = blessing",
+     "kind": "exception",
+     "note": "no test"
+    },
+    {
+     "rule": "Conflicting effects",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "between curse, power and secret cards the forbidding one wins",
+     "kind": "exception",
+     "note": "no test"
+    },
+    {
+     "rule": "Parts can be used apart",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "curses and die without the monster; monster without curses; die also without secret cards",
+     "kind": "combination",
+     "note": "curses without monster built; no test"
+    }
+   ]
+  },
+  {
+   "id": "x7",
+   "name": "Rampage pack",
+   "year": 2019,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Rampage die",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "LIST",
+     "note": "faces from an online version; no test"
+    },
+    {
+     "what": "Rampage tokens",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "a flag per monster; no test"
+    },
+    {
+     "what": "Two-form monster (board)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Its figures, one per form",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Form card (two sides)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Its secret power cards for this game",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "one example public: a permanent start-of-turn tail hit on the city"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Claws",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "4 or more claws: take a rampage token",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Roll",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "while on a rampage you also roll the rampage die on your turn; re-roll or keep it like the others",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Die face for pain",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "you lose 1 heart",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Healing",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "healing yourself ends the rampage",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Buy step (form monster)",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "once per turn pay 1 energy before buying to flip the form card; the new form applies at once; starts in the first form; only with secret cards",
+     "kind": "adds"
+    },
+    {
+     "rule": "Form effects",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "change": "one form can buy power cards; the other gets 1 extra re-roll and cannot buy (card text not in the rule sheet)",
+     "kind": "exception"
+    },
+    {
+     "rule": "Secret powers variant (draft)",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "when drafting, every monster takes a form card",
+     "kind": "combination"
+    },
+    {
+     "rule": "Used with or without the pack monster",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "die and tokens work alone",
+     "kind": "combination",
+     "note": "built alone; no test"
+    }
+   ]
+  },
+  {
+   "id": "x8",
+   "name": "Anniversary crate",
+   "year": 2021,
+   "switch": "not built",
+   "items": [
+    {
+     "what": "Young lizard monster (board, figure, counter)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Its secret power cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "functions not public (searched rule books on two hosts, shops, wiki)"
+    },
+    {
+     "what": "Extra power cards only in this crate",
+     "published": 11,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "names and effects not public (searched shops, reviews)"
+    },
+    {
+     "what": "Dice tray",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "looks only"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Box",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "change": "bundles the base game, Secret powers and Costume Party with one more monster and 11 more power cards shuffled into the deck",
+     "kind": "adds"
+    }
+   ]
+  },
+  {
+   "id": "x9",
+   "name": "Menace gauge",
+   "year": 2022,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Gauge board",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "what": "Monster counters for the gauge",
+     "published": 15,
+     "ours": 9,
+     "state": "part",
+     "source": "BOOK",
+     "note": "one per our monster; no test"
+    },
+    {
+     "what": "Tile faces, first side (4 at level 3, 4 at level 6, 2 at level 10)",
+     "published": 10,
+     "ours": 10,
+     "state": "part",
+     "source": "LIST",
+     "note": "texts from an online version; no per-tile test"
+    },
+    {
+     "what": "Tile faces, second side",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "partly public: see EXPANSION-RULES.md; several texts are pictures only"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Numbers score stars",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "each three 1s also gives 2 points, each three 2s gives 1 point; gauge ends at 10",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Reaching 3, 6, 10",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "you may take any one free tile of that level and keep it to the end",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Limit",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "at most one tile per level",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Tile sides",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "choose first side (first game), second side, or a mix at set-up; a tile is never flipped during play",
+     "kind": "adds"
+    },
+    {
+     "rule": "Discard all cards effects",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "tiles are removed too where an effect says so (see clarifications)",
+     "kind": "exception"
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "name": "Mask pack",
+   "year": 2025,
+   "switch": "not built",
+   "items": [
+    {
+     "what": "Masks with clips",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Challenge cards",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "single card values not public beyond examples"
+    },
+    {
+     "what": "Challenge token",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Pack monster (board and figure)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Its secret power cards for this game",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "one example public: a die combination adds a bonus"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "each monster puts on 1 mask; shuffle challenge cards, each player draws 1 in secret",
+     "kind": "adds"
+    },
+    {
+     "rule": "City monster stays after a hit",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "the attacker may challenge it; with 5-6 only if both city monsters stayed, attacker picks one",
+     "kind": "adds"
+    },
+    {
+     "rule": "Challenge",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "both play a card face down; challenger then champion may each call one volunteer ally; reveal together or keep hidden",
+     "kind": "adds"
+    },
+    {
+     "rule": "Challenge result",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "strength plus the ally bonus; higher wins, tie goes to champion; loser gives 1 mask; if only one side reveals it wins but gets no mask; none reveal: nothing",
+     "kind": "adds"
+    },
+    {
+     "rule": "Rewards",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "winner gets the card reward, ally the team reward; a winning challenger takes the city",
+     "kind": "adds"
+    },
+    {
+     "rule": "Upkeep",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "all involved discard their challenge card and draw anew; reshuffle when empty",
+     "kind": "adds"
+    },
+    {
+     "rule": "Stars",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "each mask beyond the worn one is worth 2 stars; lose spare masks first; no mask to lose: lose 2 stars",
+     "kind": "adds"
+    },
+    {
+     "rule": "Monster knocked out",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "whoever knocks it out takes all its masks",
+     "kind": "adds"
+    },
+    {
+     "rule": "Used with or without the pack monster and secret cards",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "masks and challenges work alone",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "name": "Brainjack",
+   "year": 2025,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Brainjack monster Cortexa: board and figure",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "Brainjack monster Clampede: board and figure",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "Brainjack monster Bramblebat: board and figure",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "Secret power cards of Cortexa",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "Secret power cards of Clampede",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "Secret power cards of Bramblebat",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "New keep cards",
+     "published": 3,
+     "ours": 3,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "New use-at-once cards",
+     "published": 4,
+     "ours": 4,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "New one-use keyword cards",
+     "published": 17,
+     "ours": 17,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "Brainjack tokens",
+     "published": "8 or 10",
+     "ours": null,
+     "state": "part",
+     "source": "LIST",
+     "note": "shops disagree; ours is a counter; no test"
+    },
+    {
+     "what": "Gauge counters for the three monsters",
+     "published": 3,
+     "ours": 3,
+     "state": "part",
+     "source": "LIST",
+     "note": "no test"
+    },
+    {
+     "what": "Player aid cards",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "our rules page instead"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "every monster starts with 1 token",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "After another monster's last roll",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "in seat order others may spend a token; the first to do so resolves that roll as its own",
+     "kind": "replaces",
+     "note": "no test"
+    },
+    {
+     "rule": "Brainjacker turn",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "does its own enter and buy steps, no end step",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Brainjacked monster",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "rolls again from scratch and plays the rest of its turn, no second start bonus",
+     "kind": "replaces",
+     "note": "no test"
+    },
+    {
+     "rule": "Keywords",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "lock-on: your claws go to one chosen monster; slink: others lose stars equal to your number score; venom: attacker loses as much as you; hardened: lose nothing; encore: extra turn with a drawback",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "One-use cards",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "bought like other cards, kept, used once, discarded",
+     "kind": "adds",
+     "note": "no test"
+    },
+    {
+     "rule": "Card mix",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "new cards shuffled into the base deck, or only the new cards",
+     "kind": "combination",
+     "note": "no test"
+    },
+    {
+     "rule": "Secret powers box",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "change": "the three monsters need it for their cards; keyword secret cards act like one-use cards",
+     "kind": "combination",
+     "note": "no test"
+    },
+    {
+     "rule": "Official rule text",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "change": "full rule book to check every line above",
+     "kind": "exception",
+     "note": "maker page answered 503, fan site refused (403)"
+    }
+   ]
+  },
+  {
+   "id": "x12",
+   "name": "Stray gifts (later promo cards and monsters)",
+   "year": 2019,
+   "switch": "not built",
+   "items": [
+    {
+     "what": "Gift card: keep, cost 5, 3 or more claws: draw 2 secret cards, keep 1 (needs Secret powers)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Gift card from another game bundle",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "effect not found (search, shops)"
+    },
+    {
+     "what": "Gift monsters with board only, no cards",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "several names listed by shops; no complete list"
+    },
+    {
+     "what": "Video game edition gift monster (board and figure)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Its secret power cards",
+     "published": 8,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "functions not found"
+    },
+    {
+     "what": "Small later card sets",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "shop listings mention two more gift cards without text"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Gift monsters",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "change": "play like base monsters; no own secret cards",
+     "kind": "adds"
+    }
+   ]
+  }
+ ]
+}

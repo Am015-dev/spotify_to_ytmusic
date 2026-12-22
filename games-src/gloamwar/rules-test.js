@@ -154,5 +154,6 @@ G = fresh(); G.drawn = G.pool.filter(t => t.v === 'eye'); G.pool = G.pool.filter
 { const H = W.newGame({ seed: 5 }); H.pend = { h: 'recruit', side: 'D', d: { got: [] } }; const b = JSON.stringify([H.A, H.pend]); let thrown = false;
   try { W.performMove(H, { t: 'mv', from: 'citadel', to: 'nettlemoor', u: { au: [1, 0, 0] } }); } catch (e) { thrown = true; }
   ok(!thrown, 'stale army move does not throw in a recruit decision'); ok(JSON.stringify([H.A, H.pend]) === b, 'stale army move leaves the game unchanged'); }
+{ const H = W.newGame({ seed: 5 }); H.pend = null; H.phase = 'act'; H.table.G = ['gc17']; H.F.loc = 'briarreach'; H.F.prog = 2; W.placeRevealed(H, 'quarryglen'); let n = 0; for (let p = H.pend; p; p = p.d && p.d.back) if (p.h === 'tileq' && p.d.k === 'thing') n++; eq(n, 1, 'a found Relic passes the hall of the thing below: asked once'); }
 console.log(`rules-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
