@@ -100,6 +100,7 @@ function hintFor(d) {
   if (k === 'cards') return 'You win a card by winning its trick.';
   if (k === 'with') return 'The card that wins the trick must be a colour card of that number.';
   if (k === 'pos') return 'The first trick is the first one played. The last is the final one.';
+  if (k === 'morecol') return 'Zero ' + D.suits[d.b].name + ' cards is fine. A tie is not enough.';
   if (k === 'pred') return 'Win exactly your number of tricks.';
   if (k === 'subx') return 'Every Lantern in a trick you win counts.';
   if (k === 'avoidc' || k === 'avoidv' || k === 'avoidsub') return 'Every card in a trick you win is yours, even other divers\' cards.';

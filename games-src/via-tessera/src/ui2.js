@@ -30,12 +30,12 @@ function renderPrompt() {
   if (h === 'arch-move') {
     if (pd.steps <= 0) say('No steps left: build now');
     else if (UI.selCol != null) say('Tap a stop. A + stop lets you build');
-    else say('Move a cart or ship: ' + word(pd.steps, 'step', 'steps'));
+    else sayMore('Move a cart or ship: ' + word(pd.steps, 'step', 'steps'), p.cols.filter(function (c) { return c.at; }).map(function (c) { return colPos(c, pi); }));
     var canB = VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c); });   // never offer a build that leads nowhere
     acts([{ t: canB ? 'Build' : pd.steps <= 0 ? 'End moves' : 'Skip moving', alt: !canB && pd.steps > 0, glow: pd.steps <= 0, f: function () { UI.selCol = null; move({ t: 'mdone' }); } }]);
   } else if (h === 'arch-build') {
-    var n = VT.validMoves(G).filter(function (m) { return m.t === 'build'; }).length;
-    say(n ? 'Tap a glowing city to build' : buildWhy(pi));
+    var bl = VT.validMoves(G).filter(function (m) { return m.t === 'build'; }), n = bl.length;
+    if (n) sayMore('Tap a glowing city to build', bl.map(function (m) { return VT.CITY[m.c]; })); else say(buildWhy(pi));
     acts([{ t: 'Done', alt: n > 0, glow: n === 0, f: function () { move({ t: 'done' }); } }]);
   } else if (h === 'pref') {
     var tx = taxSum();
@@ -61,6 +61,15 @@ function renderPrompt() {
     else if (cp.length) { say('Copy ' + G.pl[cp[0].o].name + '’s ' + topOf(cp[0]) + '?'); acts([{ t: 'Copy', glow: true, f: function () { move(cp[0]); } }, { t: 'Skip', alt: true, f: function () { move({ t: 'done' }); } }]); }
     else { say('Nothing to copy right now'); acts([{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }]); }
   }
+}
+// says t, and once the camera has settled also that some of the places to tap (pts) lie outside the view
+function sayMore(t, pts) {
+  var pd = G.pend; say(t);
+  setTimeout(function () {
+    if (!G || G.pend !== pd || UI.busy || $('#prompt').firstChild.data !== t) return;
+    var v = UI.view, hv = v.w * boardBox().h / boardBox().w;
+    if (pts.some(function (q) { return q.x < v.x || q.x > v.x + v.w || q.y < v.y || q.y > v.y + hv; })) say(t + '. Drag the map for more');
+  }, still() ? 0 : 700);
 }
 // why nothing can be built: no city next to a cart or ship, or the goods / coins are missing
 function buildWhy(pi) {
@@ -250,6 +259,7 @@ function runAI() {
     var g = grp, n = g.ms.length, res = changes(g.before, g.pi, g.k !== 'mv'), line = g.line;
     if (g.k === 'mv' && n > 1) line = G.pl[g.pi].name + ' moves carts and ships ' + n + ' times';
     else if (g.k === 'build' && n > 1) line = G.pl[g.pi].name + ' builds in ' + g.ms.map(function (m) { return VT.CITY[m.c].n; }).join(', ');
+    else if (g.k === 'buy' && n > 1) line = G.pl[g.pi].name + ' buys ' + g.cards.join(' and ');
     grp = null; UI.cap = line + (res ? ': ' + res : ''); render(); mark(g.pts); afterRead(f, on);
   };
   var step = function () {
@@ -262,7 +272,7 @@ function runAI() {
     var m = VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
     if (m.t === 'play') { UI._aiCard = G.pl[p2].hand[m.i]; renderRival(); }
     if (!t) { VT.performMove(G, m); render(); save(); wait(20, step); return; }   // "done" steps: nothing changes on the table
-    if (grp && grp.k !== 'play' && grp.k !== m.t) { tell(p2, step, G.np > 2); return; }   // the choice is made again after the tap
+    if (grp && grp.k !== 'play' && grp.k !== m.t) { tell(p2, step, true); return; }   // the choice is made again after the tap
     caption(t); fitPoints(pts); mark(pts);
     if (m.t === 'play') fly('<span class="flycard">' + esc(D.CARDS[UI._aiCard].n) + '</span>', mid('#race [data-pl="' + p2 + '"]'), mid('#rivalcard'));
     wait(STEP.look, function () {
@@ -272,6 +282,7 @@ function runAI() {
       if (m.t === 'play') list.push(D.CARDS[UI._aiCard].n); else if (m.t === 'build') list.push('house in ' + VT.CITY[m.c].n); else if (m.t === 'buy') list.push('bought ' + D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n); else if (m.t === 'prov') list.push(D.PROVS.filter(function (x) { return x.id === m.p; })[0].n + ' produced');
       if (!grp || grp.k === 'play') grp = { k: m.t, pi: p2, before: before, ms: [], pts: [], line: t };
       if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('a rival’s', G.np > 2 ? 'another player’s' : 'your');
+      if (m.t === 'buy') grp.cards = (grp.cards || []).concat(D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n);
       grp.ms.push(m); grp.pts = grp.pts.concat(m.t === 'mv' ? pts.slice(1) : pts);
       render(); mark(pts); showMove(m, p2, before, src); bumpScores(before); warnMarket(); save();
       if (G.phase === 'end') { end(); setTimeout(showResult, UI.fast ? 50 : 1800); return; }

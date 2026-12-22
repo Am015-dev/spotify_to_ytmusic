@@ -174,7 +174,8 @@ function rivalLine(s, a, m0) {
   for (const g of got) { if (words + tail.join(' ').split(' ').filter(Boolean).length + g.split(' ').length > 12) break; tail.push(g); }
   return p.name + ' ' + did + (tail.length ? ': ' + tail.join(', ') : '') + '.';
 }
-function rivalBack(ms) { const t = UI.pvBack; if (!t) return; UI.pvBack = null; const g = G; setTimeout(() => { if (G === g) pvSetTab(t); }, ms || 0); }
+function rivalBack(ms) { let t = UI.pvBack || (UI.pvTab === 'city' ? 'city' : null); if (!t) return; if (t === 'city') { const me = G && G.players[Math.max(0, viewSeat())]; t = me && availW(me) > 0 ? 'places' : 'meadow'; }   // my turn never opens on my city: there is nothing to do there
+  UI.pvBack = null; const g = G; setTimeout(() => { if (G === g) pvSetTab(t); }, ms || 0); }
 function rivalClear() { const e = document.getElementById('rivalhold'); if (e) e.remove(); UI.hold = null; }
 function rivalGo(skip) { rivalClear(); UI.skipRival = !!skip; UI.aiRun0 = 0; rivalBack(); render(); schedule(); }
 function rivalShow() {

@@ -301,8 +301,14 @@ html:not(.bf-w):not(.short) #handw{height:calc(var(--ch,72px) + 6px)}html:not(.b
 /* the icon under a hand card's picture was half hidden by its name band */
 #handw .hc rect[y="258"]~g{display:none}
 .rtag{color:#7a4a00}.rtag .ico{fill:#7a4a00}
-/* five road cards on a phone (one to steal): a lower picture, so the last line of text stays on the screen */
-html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .kt{min-height:18px}
+/* five or six road cards on a phone (some to steal): two rows of names and effects, nothing is cut */
+html:not(.desk) .roadrow:has(.kcb:nth-child(5)){display:grid!important;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px;padding:0 6px;box-sizing:border-box}
+html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .kcb{width:auto!important;height:auto;min-height:0;justify-content:center;position:relative}
+html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .kt{display:none}
+html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .kcb{gap:0!important;padding:0 2px!important;overflow:visible}
+html:not(.desk) .roadrow:has(.kcb:nth-child(5)) :is(.kn,.ke){font:500 14.5px/1 "TB Body",Georgia,serif!important;letter-spacing:-.2px!important;display:block!important}
+html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .kn{font-weight:700!important;white-space:nowrap}
+html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .stl{width:16px!important;height:16px!important;top:-7px!important;right:-5px!important}
 /* the end of the game on a laptop: two buttons in the middle, not two bars across the screen */
 html.desk .cd-ft{justify-content:center!important}
 html.desk .cd-ft>.btn{flex:0 1 320px!important;justify-content:center;text-align:center}

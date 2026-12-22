@@ -121,3 +121,11 @@
 #wht.wht-ph .wht-seats[data-n="4"] .wht-seatmap, #wht.wht-ph .wht-seats[data-n="4"] .wht-seattk { display: none; }
 #wht.wht-ph .wht-seats[data-n="4"] .wht-seat { display: flex; align-items: center; justify-content: center; height: 44px; min-height: 44px; min-width: 0; padding: 2px 4px; }
 #wht.wht-ph .wht-seats[data-n="4"] .wht-seatnm { min-width: 0; } #wht.wht-ph .wht-seats[data-n="4"] .wht-seatnm b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* three conditions: the third goes above, not over the card's edge; the kind icons stand clear above the conditions */
+.wh-needs { left: 2px; flex-wrap: wrap-reverse; justify-content: flex-end; pointer-events: none; }
+#wht.wht-pc .wht-card:has(.wh-needs) .wht-cicons { transform: translateY(-24px); }
+@media (min-width: 1000px) and (max-width: 1500px) {   /* small laptop: the opening eight lie side by side with their names, not one over the other */
+  #wht.wht-pc:not(.wht-sl) .wht-hand:has(> .wht-card:nth-child(8):last-child) { --cw: 76px !important; }
+  #wht.wht-pc:not(.wht-sl) .wht-hand:has(> .wht-card:nth-child(8):last-child) .wht-cicons { display: none !important; }   /* no room: the card itself says its kinds at a tap */
+  #wht.wht-pc .wht-card:has(.wh-needs) .wht-cicons { transform: translateY(-20px) scale(.75); transform-origin: 0 0; }
+}
