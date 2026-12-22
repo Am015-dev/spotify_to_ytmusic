@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom');const fs=require('fs');const html=fs.readFileSync
 let pass=0,fail=0;const out=[];
 function T(name,code,ui){const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}})}});const w=dom.window;const errs=[];w.console.error=(...a)=>errs.push(a.join(' '));
   // ui=true keeps the real render(), so a test can look at the dock and click its buttons
-  w.eval(ui?'ANIM=0;AIDELAY=0;schedule=function(){};setSeed(5);newGame("hot",4);UI.lastSeat=0;UI.pass=null':'ANIM=0;AIDELAY=0;render=function(){};schedule=function(){};refresh=function(){};setSeed(5);newGame("hot",4)');
+  w.eval(ui?'ANIM=0;AIDELAY=0;schedule=function(){};EXPS.forEach(e=>DEFEX[e.k]=false);setSeed(5);newGame("hot",4);UI.lastSeat=0;UI.pass=null':'ANIM=0;AIDELAY=0;render=function(){};schedule=function(){};refresh=function(){};EXPS.forEach(e=>DEFEX[e.k]=false);setSeed(5);newGame("hot",4)');
   // helpers inside the page: give(seat,key) moves a card instance of key into a zone; fresh() clears hands
   w.eval(`function inst(k){const ids=Object.keys(G.C).map(Number).filter(i=>G.C[i]===k);for(const id of ids){for(const z of ['door','tr','dd','td']){const j=G[z].indexOf(id);if(j>=0){G[z].splice(j,1);return id}}}
       for(const id of ids){for(const p of G.pl){const j=p.hand.indexOf(id);if(j>=0){p.hand.splice(j,1);return id}}}throw new Error('no free '+k)}

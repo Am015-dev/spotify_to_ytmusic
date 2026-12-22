@@ -86,6 +86,11 @@ function camArea(k,ms){if(UI.user||!G||UI.show)return;camValley(null,unkey(k),ms
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
+// a tap on a square next to the valley that does not take the tile is answered with the reason
+function whyNot(cx,cy){if(!G||!myTurn('place'))return;const b=boardEl().getBoundingClientRect(),c=UI.view.s*100,x=Math.floor((cx-b.left-UI.view.x)/c),y=Math.floor((cy-b.top-UI.view.y)/c),r=UI.rot,t=G.cur.t;
+  if(G.tiles[key(x,y)]||UI.legal.some(g=>g.r===r&&g.x===x&&g.y===y))return;const NAME={C:'town',R:'road',F:'field'};let why='';
+  for(let s=0;s<4&&!why;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(N&&edgeT(t,r,s)!==edgeT(N.t,N.r,OPP(s)))why=`Edges must match: your ${NAME[edgeT(t,r,s)]||'river'} would touch a ${NAME[edgeT(N.t,N.r,OPP(s))]||'river'}.`}
+  if(!why)return;sfx('bad');UI.why=why+(UI.legal.some(g=>g.x===x&&g.y===y)?' Turn your tile.':'');renderStatus();clearTimeout(UI.whyT);UI.whyT=setTimeout(()=>{UI.why='';renderStatus()},3200)}
 // ---------- drawing a tile (rotated by its placement) ----------
 const tileInner=(t,r)=>{TXR=r|0;const o=`<g transform="rotate(${r*90} 50 50)">${tileSVG(t)}</g>`;TXR=0;return o};
 function tileSvg(t,r){return `<svg viewBox="0 0 100 100" aria-hidden="true">${tileInner(t,r)}</svg>`}
@@ -219,7 +224,8 @@ function hookDrag(b){if(!b||b._dg)return;b._dg=1;
     if(e.type==='pointerup'&&d.over&&myTurn('place')){const x=+d.over.dataset.x,y=+d.over.dataset.y;if(isLegal({act:'place',x,y,r:UI.rot},sideToAct()))placeAt(x,y)}};
   b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)}
 function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
-  if(UI.step&&!myTurn()){tn=UI.step.tn;t=UI.step.t}
+  if(UI.why&&myTurn('place')){tn='Not this way';t=UI.why}
+  else if(UI.step&&!myTurn()){tn=UI.step.tn;t=UI.step.t}
   else if(sc){tn='Scoring';t=c}
   else if(G.over){tn='Final count';t='Unfinished roads, towns and fields score.'}
   else if(UI.tut&&UI.tutTile){tn='Learn';t='Tap the lit tile to go on.'}
@@ -227,7 +233,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     if(me&&c&&UI.cap.intro&&G.step==='place')t=c;
     else if(me&&G.step==='place'&&UI.prev)t=UI.prev.t;
     else if(me&&G.step==='place'&&UI.sel){let l='';try{l=prevCalc(UI.sel.x,UI.sel.y,UI.sel.r).line}catch(e){}t=(hintsOn()&&l&&!/^Nothing/.test(l)?l+' ':'')+'Place here, or turn the tile.'}
-    else if(me&&G.step==='place')t=G.cur.bonus?'Extra turn! Place your tile.':isRiver(G.cur.t)?'Place it to continue the river.':'Place it on a yellow square.';
+    else if(me&&G.step==='place'){const f=G.pl[G.cur.p].sup.f;t=(G.cur.bonus?'Extra turn! Place your tile.':isRiver(G.cur.t)?'Place it to continue the river.':'Place it on a yellow square.')+(f===0?' No followers left: just the tile.':f===1?' Last follower in hand.':'')}
     else if(me)t=`Add a ${FIGN[UI.figK]||'follower'}, or Skip.`;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
@@ -359,7 +365,7 @@ function initGestures(){const b=boardEl(),pt=new Map();let last=null;
     if(UI.down&&Math.hypot(e.clientX-UI.down.x,e.clientY-UI.down.y)>9)UI.moved=true;
     if(pt.size===1){if(UI.moved){const v=UI.view;setView({s:v.s,x:v.x+nx-p.x,y:v.y+ny-p.y});UI.user=true}pt.set(e.pointerId,{x:nx,y:ny})}
     else if(pt.size===2){pt.set(e.pointerId,{x:nx,y:ny});const d=dist(),m=mid();if(last){zoomAt(m.x,m.y,d/last.d);const v=UI.view;setView({s:v.s,x:v.x+m.x-last.m.x,y:v.y+m.y-last.m.y})}last={d,m};UI.moved=true;UI.user=true}});
-  const up=e=>{pt.delete(e.pointerId);last=null;if(!pt.size){const tp=UI.twPaused;UI.twPaused=null;if(tp&&!UI.moved&&!UI.user)tweenView(tp,220);else if(!UI.moved)setTimeout(ensureGlowVisible,0)}if(!pt.size)setTimeout(()=>{UI.moved=false},60)};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')up(e)});
+  const up=e=>{if(e.type==='pointerup'&&!UI.moved&&!e.target.closest('button'))whyNot(e.clientX,e.clientY);pt.delete(e.pointerId);last=null;if(!pt.size){const tp=UI.twPaused;UI.twPaused=null;if(tp&&!UI.moved&&!UI.user)tweenView(tp,220);else if(!UI.moved)setTimeout(ensureGlowVisible,0)}if(!pt.size)setTimeout(()=>{UI.moved=false},60)};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')up(e)});
   b.addEventListener('wheel',e=>{e.preventDefault();const r=b.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.0015));UI.user=true},{passive:false})}
 // ---------- label layout (W426): no label ever overlaps another label, the turn strip or the Recentre button ----------
 function rectHit(a,b,g){g=g||0;return a.left<b.right+g&&b.left<a.right+g&&a.top<b.bottom+g&&b.top<a.bottom+g}
