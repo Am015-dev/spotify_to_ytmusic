@@ -171,7 +171,9 @@ const BLURBS = [
 ];
 const HELPER = { name: 'Echo', story: 'Echo is the little drone that rides along on two-diver dives. Its cards lie face up in two rows. The Captain flies it.' };
 const DATA = {
-  // the staged tutorial's fixed deal (ui12 / tutor.js): you are the Captain (Lantern 4). Jobs: you "Win the Lantern 3", Dag "Win the first trick".
+  // the first dive's fixed deal (ui12.js): you are the Captain. Jobs: you win Coral 3, Dag wins Tide 4, Sumi wins Kelp 6.
+  first: { tasks: [15, 17, 18], hands: ['L4 L1 C2 C5 C8 C9 T2 T9 S2 S4 S6 S7 S9', 'L2 C3 C4 T4 K1 K3 K4 K6 K9 S1 S3 S5 S8', 'L3 C1 C6 C7 T1 T3 T5 T6 T7 T8 K2 K5 K7 K8'] },
+  // the deal of the lesson "A short dive" (lessons.js): you "Win the Lantern 3", Nerea "Win the first trick"
   tutorial: { tasks: [53, 78], hands: ['L4 L3 C2 C6 C9 K3 K5 K8 S1 S2 S4 S7 S9', 'L2 C4 C5 C7 T2 T4 T6 T9 K4 K7 S3 S5 S6', 'L1 C1 C3 C8 T1 T3 T5 T7 T8 K1 K2 K6 K9 S8'] },
   v: 1, suits: SUITS, tasks: TASKS, missions: MISSIONS, deep: DEEP, names: NAMES, blurbs: BLURBS, helper: HELPER,
   ncards: 40, ntasks: TASKS.length,

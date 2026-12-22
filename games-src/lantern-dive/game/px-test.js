@@ -18,7 +18,7 @@ const RUNS = ONLY >= 0 ? [RUNS0[ONLY]] : RUNS0;
   const b = await PW.chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let bad = 0;
   for (const R of RUNS) {
     const ctx = await b.newContext(Object.assign({ viewport: { width: R.W, height: R.H }, deviceScaleFactor: 1 }, R.ph ? { isMobile: true, hasTouch: true } : {}));
-    await ctx.route('**/*', r => new URL(r.request().url()).host === 'gns.test' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : r.abort());
+    await ctx.route('**/*', r => { const u = new URL(r.request().url()); return u.host !== 'gns.test' ? r.abort() : u.pathname === '/' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : r.fulfill({ status: 404, body: '' }); });
     const p = await ctx.newPage(); p.setDefaultTimeout(30000); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load/.test(m.text())) errs.push(m.text()); });
     const fail = (c, d) => { bad++; console.log('FAIL', R.name, c, d ? String(d).slice(0, 400) : ''); };
     await p.goto('https://gns.test/' + (R.q || '')); await p.waitForTimeout(1800);
@@ -28,7 +28,8 @@ const RUNS = ONLY >= 0 ? [RUNS0[ONLY]] : RUNS0;
     if (R.gfx && !R.dom) await p.evaluate(g => { setGfx(g); }, R.gfx);
     await p.evaluate(([np, mission, mode]) => { try { localStorage.clear(); } catch (e) { } UI.seed = 11; AIDELAY = 60; ANIM = 1; const o = optObj(); o.kind = 'log'; o.mission = mission; setNp(np); showStart(); UI.sv = 'setup'; renderStart(); document.querySelector(mode === 'hot' ? '[data-start=hot]' : '[data-start=vs]').click(); }, [R.np, R.mission, R.mode]);
     await p.waitForTimeout(900);
-    await p.evaluate(() => { if (UI.coach) UI.coach.level = 'off'; UI.tip = null; if (window.renderTip) renderTip(); });
+    { const go = p.locator('#dlg button').first(); if (await go.count() && await go.isVisible()) await (R.ph ? go.tap() : go.click()); }   // the Goal card's Dive button, as a player would
+    await p.evaluate(() => { UI.preReady = true; if (UI.coach) UI.coach.level = 'off'; UI.tip = null; if (window.renderTip) renderTip(); });
     const tap = async x => { try { if (typeof x === 'string') await (R.ph ? p.tap(x, { timeout: 5000 }) : p.click(x, { timeout: 5000 })); else { const o = { timeout: 5000 }; await (R.ph ? x.tap(o) : x.click(o)); } } catch (e) { } await p.waitForTimeout(50); };
     const step = LIB.stepper(p, tap);
     const settle = async tag => {

@@ -225,15 +225,44 @@ body:has(.gx-drawer.on) #tbturn,body:has(.gx-drawer.on) #tbgoal.side{visibility:
    the hint replaces the goal line, Hint/Restart stack small beside the text; the title bar is slimmer; close/minimise keep 40px tap width.
    Win/fail may be taller. Higher specificity than the shared gx-scenario-tutor.css (appended after this file). */
 html body .gxst-card.gxst-docked{font-size:13px;line-height:1.25;column-gap:6px;row-gap:0;border-width:2px;border-radius:12px}
-html body .gxst-card.gxst-docked.gxst-play{max-height:100px;box-sizing:border-box}
+html body .gxst-card.gxst-docked:not(.gxst-picker):not(.gxst-min){height:126px;max-height:126px;box-sizing:border-box;overflow:hidden;grid-template-rows:32px minmax(0,1fr);align-items:center}
+html body .gxst-card.gxst-docked:not(.gxst-picker):not(.gxst-min) .gxst-rule{display:none}
+html body .gxst-card.gxst-docked:not(.gxst-picker):not(.gxst-min).gxst-fail .gxst-say{display:none}
+html body .gxst-card.gxst-docked:not(.gxst-picker):not(.gxst-min).gxst-win{grid-template-rows:32px auto minmax(0,1fr)}
 html body .gxst-card.gxst-docked>.gxst-hd{height:32px;min-height:32px;padding:0 0 0 8px}
 html body .gxst-card.gxst-docked .gxst-hd b{font-size:13px;line-height:1.2}
 html body .gxst-card.gxst-docked .gxst-ib{width:40px;min-width:40px;height:32px;font-size:20px;line-height:1;padding:0}
-html body .gxst-card.gxst-docked .gxst-goal,html body .gxst-card.gxst-docked .gxst-say{margin:0;padding:4px 0 4px 8px;font-size:13px;line-height:1.25;font-weight:700}
-html body .gxst-card.gxst-docked .gxst-hint{margin:3px 0 3px 8px;padding:3px 6px;font-size:13px;line-height:1.25;max-height:58px;box-sizing:border-box;overflow:auto}
+html body .gxst-card.gxst-docked .gxst-goal,html body .gxst-card.gxst-docked .gxst-say{margin:0;padding:4px 0 4px 8px;font-size:15px;line-height:1.22;font-weight:700}
+html body .gxst-card.gxst-docked .gxst-hint{margin:3px 0 3px 8px;padding:3px 6px;font-size:15px;line-height:1.22;max-height:58px;box-sizing:border-box;overflow:auto}
 html body .gxst-card.gxst-docked:has(.gxst-hint) .gxst-goal{display:none}
-html body .gxst-card.gxst-docked .gxst-msg,html body .gxst-card.gxst-docked .gxst-rule{margin:2px 0 2px 8px;padding:0;font-size:13px}
-html body .gxst-card.gxst-docked .gxst-stars{margin:4px 0 0 8px;font-size:20px;letter-spacing:2px}
-html body .gxst-card.gxst-docked>.gxst-ft{grid-column:2;grid-row:2;align-self:center;flex-direction:column;align-items:stretch;gap:4px;padding:0 6px 0 0}
+html body .gxst-card.gxst-docked .gxst-msg,html body .gxst-card.gxst-docked .gxst-rule{margin:2px 0 2px 8px;padding:0;font-size:15px;line-height:1.22}
+html body .gxst-card.gxst-docked .gxst-stars{margin:2px 0 0 8px;font-size:18px;line-height:1;letter-spacing:2px}
+html body .gxst-card.gxst-docked>.gxst-ft{grid-column:2;grid-row:2;align-self:center;flex-direction:column;align-items:stretch;gap:2px;padding:0 6px 0 0}
 html body .gxst-card.gxst-docked>.gxst-ft>.gxst-sp{display:none}
-html body .gxst-card.gxst-docked>.gxst-ft>.gxst-btn{min-height:28px;height:28px;padding:0 8px;font-size:13px;line-height:1;white-space:nowrap}
+html body .gxst-card.gxst-docked>.gxst-ft>.gxst-btn{height:42px;min-height:42px;padding:0 8px;font-size:15px;line-height:1;white-space:nowrap}
+html body .gxst-card.gxst-docked.gxst-win>.gxst-ft{grid-row:2/4}
+html.ph-p.gxst-dock-top:has(.gxst-card.gxst-docked:not(.gxst-picker):not(.gxst-min)) .gx-bar{height:var(--sat,0px)!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden!important;visibility:hidden}
+
+/* laptop lesson card and picker */
+html.desk body .gxst-card:not(.gxst-picker):not(.gxst-min){width:min(440px,calc(var(--sidew) - 32px))}
+html.desk body .gxst-card:not(.gxst-picker):not(.gxst-min) .gxst-hd b{font-size:20px}
+html.desk body .gxst-card:not(.gxst-picker):not(.gxst-min) .gxst-goal,html.desk body .gxst-card:not(.gxst-picker):not(.gxst-min) .gxst-say{font-size:20px;line-height:1.35}
+html.desk body .gxst-card:not(.gxst-picker):not(.gxst-min) .gxst-hint,html.desk body .gxst-card:not(.gxst-picker):not(.gxst-min) .gxst-msg,html.desk body .gxst-card:not(.gxst-picker):not(.gxst-min) .gxst-rule{font-size:17px}
+html.desk body .gxst-card:not(.gxst-picker):not(.gxst-min) .gxst-btn{min-height:48px;font-size:17px}
+html.desk body .gxst-card.gxst-picker{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(860px,90vw);font-size:20px;box-shadow:0 0 0 100vmax rgba(8,4,6,.72),0 12px 40px rgba(0,0,0,.5)}
+html.desk body .gxst-card.gxst-picker .gxst-list{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:6px 14px;max-height:none;margin:8px 16px 18px}
+html.desk body .gxst-card.gxst-picker .gxst-pick{min-height:60px;font-size:20px}
+html.desk body .gxst-card.gxst-picker .gxst-hd b{font-size:22px}
+html.desk body .gxst-card.gxst-picker .gxst-say{font-size:18px}
+html.desk body .gxst-card.gxst-picker .gxst-n{width:34px;height:34px;font-size:17px}
+
+/* phone: the four cards everyone bids for, on the table while you bid */
+.bidroad{display:flex;gap:4px;width:100%}
+.brc{flex:1 1 0;min-width:0;height:44px;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:2px;border:2px solid #6b4a1c;border-radius:8px;background:#f0dfb2;color:#3a1a0c;text-align:left}
+.brc .kt{flex:0 0 28px;height:100%;border-radius:5px;background:#2a1712 center/cover}
+.brc .brn{font:700 14px/1.05 'Alegreya Sans',system-ui,sans-serif;letter-spacing:-.2px}
+.fcard .fpic{display:block;width:100%;height:96px;margin-bottom:8px;border-radius:8px;background:center 55%/cover}
+html:not(.desk) #rivals .rv{min-height:48px}   /* the row keeps its height with and without bid cards */
+html.desk .kcb .ks{font-size:16px}
+html.ph-p #act [data-a=powers]{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;height:44px;max-height:44px}   /* one line: a taller button would shrink the board in Spring */
+html.desk .kcb.gone{background:rgba(8,4,6,.35)!important;border:2px dashed rgba(240,223,178,.4)!important}
