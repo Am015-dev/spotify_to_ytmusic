@@ -22,11 +22,16 @@ TR.march = function () {
   return TR.cur = { from: m.from, to: m.to, f: TR.figs(a, cs), ok: function (u, c) { return okMarch(G, s, { from: m.from, to: m.to, u: u, cs: c }, d); }, go: function (u, c) { T2.play({ t: 'mv', from: m.from, to: m.to, u: u, cs: c }); } };
 };
 TR.why = function (o, u, cs) {   // why this part may not go
-  if (!units(u)) return 'At least one troop must go'; var rest = subArmy(G.A[o.from] || {}, u); if (T2.me() === 'D' && !units(rest) && leaders(rest)) return 'A strategos cannot stay alone';
-  return 'This die needs a strategos or a hero with them';
+  if (!units(u)) return 'At least one troop must go'; var th = armyAt(G, o.to, T2.me()) ? units(G.A[o.to]) : 0; if (th + units(u) > 10) return 'Only 10 may stand in ' + rn(o.to) + ', ' + th + ' are there: leave ' + (th + units(u) - 10) + ' behind'; var rest = subArmy(G.A[o.from] || {}, u); if (T2.me() === 'D' && !units(rest) && leaders(rest)) return 'A strategos cannot stay alone';
+  var d = G.pend && G.pend.d; return d && d.lead && !leaders(u) && !(cs || []).length ? 'This die needs a strategos or a hero with them' : 'This group may not go there together: leave somebody behind';
+};
+TR.fit = function (o) {   // the first choice is one that may go: all of them, else as many as the place holds, else without this or that hero
+  o.fit = 1; var ok = function () { return o.ok(TR.u(o), TR.cs(o)); }, F = o.f, i, k; if (ok()) return;
+  for (i = 0; i < F.length; i++) if (F[i].n && F[i].i < 2) { F[i].on = 0; if (units(TR.u(o)) && ok()) return; } F.forEach(function (f) { f.on = 1; });
+  for (i = 0; i < F.length; i++) { F[i].on = 0; if (units(TR.u(o)) && ok()) return; F[i].on = 1; }
 };
 TR.chips = function () {
-  var o = TR.march(); if (!o) return []; var u = TR.u(o), cs = TR.cs(o), n = units(u), all = units(G.A[o.from]), ok = o.ok(u, cs), rest = all - n;
+  var o = TR.march(); if (!o) return []; if (!o.fit) TR.fit(o); var u = TR.u(o), cs = TR.cs(o), n = units(u), all = units(G.A[o.from]), ok = o.ok(u, cs), rest = all - n;
   return [{ id: 'trgo', t: n === all ? 'All ' + n + ' march' : n + ' of ' + all + ' march', s: ok ? rest ? rest + (rest === 1 ? ' stays' : ' stay') + ' in ' + rn(o.from) : rn(o.from) + (REG[o.from].set ? ' is left empty' : ' is free again') : TR.why(o, u, cs), gold: 1, go: function () { if (ok) o.go(u, cs); else T2.sfx('knock'); } },
     { id: 'trno', t: 'Another place', s: '', quiet: 1, go: function () { T2.split = null; TR.key = ''; T2.sfx('knock'); render(); } }];
 };

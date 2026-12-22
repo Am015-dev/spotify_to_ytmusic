@@ -1142,92 +1142,92 @@
     },
     {
      "rule": "Daily climb: roll twice, one modifier from each of two lists",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"daily climb: one modifier of each list\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with 5 random colourless cards",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with 5 random rares",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with a random boss relic",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
      "source": "BOOK"
     },
     {
-     "rule": "Daily modifier: all upgrade rewards become transforms",
-     "state": "missing",
-     "test": "",
+     "rule": "Daily modifier: all card rewards become transforms",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
      "source": "BOOK"
     },
     {
-     "rule": "Daily modifier: card rewards from encounters become another reward (icon not readable in our text copy)",
-     "state": "missing",
-     "test": "",
+     "rule": "Daily modifier: card rewards from encounters become relics",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with the other-hero relic; rewards come from other heroes' decks",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifier Many Colours\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: lose 1 HP at the end of combat",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: transform a random card at the end of combat",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: map tokens stay face down until you land",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with 2 curses",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: lose 2 HP after each event",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: no resting",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
      "source": "BOOK"
     },
     {
      "rule": "Custom run: pick modifiers instead of rolling",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"daily climb: one modifier of each list; custom run\"",
      "source": "BOOK"
     },
     {
      "rule": "Achievements: 19 goals (limits reached, boss on turn 1, party of 4, tiny deck, each hero beats act 3, and so on)",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"19 goals of the box, seen at the table\" (the infinite combo is ticked by the player)",
      "source": "BOOK"
     },
     {
@@ -1251,10 +1251,9 @@
     },
     {
      "rule": "Green key: beat the burning elite; each player shuffles a status card into the deck first",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "we shuffle 2 burns; number of cards is an icon in the book and was not readable here"
+     "state": "in",
+     "test": "rules-test.js \"the green key: the burning elite shuffles 2 Status cards into each deck\"",
+     "source": "BOOK"
     },
     {
      "rule": "Act 4 map: campfire, merchant, elite (rows may be swapped into), last boss; heal at the start",
@@ -1264,15 +1263,14 @@
     },
     {
      "rule": "Quick start in act 2, 3 or 4: bonus blessing, gold, card rewards, transforms, die rolls, potion, relic, rare rewards, boss relics, removals 0/1/2, upgrades 2/4/6, merchant",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "startAct option only starts in a later act with the starter deck"
+     "state": "in",
+     "test": "rules-test.js \"quick start in act 2 and 3\" + \"the quick start table as printed\"",
+     "source": "BOOK"
     },
     {
      "rule": "Catch up: a new player joins at an act start using the quick start table",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"catch up: a new hero joins at an act start\"",
      "source": "BOOK"
     },
     {

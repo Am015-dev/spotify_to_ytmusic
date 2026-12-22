@@ -19,7 +19,7 @@
 | Prizes on the board | 5 | 5 | in: rules-test.js: awards: tiles, credit production | BOOK |
 | Sea tiles | 9 | 9 | in: rules-test.js: ocean max 9 | BOOK |
 | City/greenery tiles | 60 | 0 | ours: drawn on screen, no limit | BOOK |
-| Special tiles, each its own picture | 11 | 1 | part: one look for all special tiles (the capital counts and works) | BOOK |
+| Special tiles, each its own picture | 11 | 11 | in | BOOK |
 | Player boards | 5 | 5 | ours: screen mats; production and stock as published; no separate test of the picture | BOOK |
 | Player marker colours | 5 | 5 | ours: digital markers | BOOK |
 | Resource cubes (200) and the 3 big track markers | 203 | 0 | ours: digital numbers and tracks | BOOK |
@@ -56,7 +56,7 @@
 | Reserved and off-planet spaces only by their card |  | in | rules-test.js: reserved and off-map spaces |
 | A card that cannot place its tile cannot be played |  | in | effects-test.js: reserved site, the two places off the map |
 | Decrease any production: somebody (maybe me) loses the full amount, else unplayable |  | in | rules-test.js: production cut: nobody has it |
-| Remove resources from any player: all, part or nothing, any one player |  | part: ours takes the full amount, always from another player, and cannot be declined | rules-test.js: removing plants with 4 players |
+| Remove resources from any player: all, part or nothing, any one player |  | in | effects-test.js: removing cubes is up to me; a production loss cannot be declined |
 | Protected resources cannot be taken |  | in | effects-test.js: protected plants, animals and microbes stay |
 | Goals: 8 mc, need it now, one owner, 3 in the game, 5 points |  | in | rules-test.js: milestone: 8 credits |
 | Prizes: 8/14/20, 3 in the game, 5 and 2 points, ties in full, no second at 2 players |  | in | rules-test.js: award with 3 players |
@@ -66,11 +66,11 @@
 | Tie: most mc (full tie shared) |  | in | rules-test.js: tie-break: most credits |
 | Players 1 to 5 |  | in | rules-test.js: 20 random games with 5 player(s) |
 | Variant draft: take 1 of 4, direction alternates, not in generation 1 |  | in | rules-test.js: draft: even generations pass |
-| Variant standard game: no corporate block (137 cards, 10 companies), 1 production of all six |  | missing |  |
+| Variant standard game: no corporate block (137 cards, 10 companies), 1 production of all six |  | in | rules-test.js: simple start: 137 cards, 10 companies |
 | Solo: rating 14, 14 generations, no goals or prizes, win = planet finished |  | in | rules-test.js: solo: 14 generations exactly |
-| Solo: 2 neutral cities + greeneries placed by the cost numbers of 4 revealed cards |  | part: ours places them at random, not by revealed card costs | rules-test.js: solo: rating 14, two neutral cities |
+| Solo: 2 neutral cities + greeneries placed by the cost numbers of 4 revealed cards |  | in | rules-test.js: solo towns: the prices of four cards count the spaces |
 | Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
-| Solo: last greenery after generation 14 does not raise oxygen |  | part: ours lets it raise a non-full oxygen track; only matters for a lost game; no test |  |
+| Solo: last greenery after generation 14 does not raise oxygen |  | in | rules-test.js: solo: a greenery after the last harvest does not raise oxygen |
 
 ### Extra cards (2016, off by default): not started
 
