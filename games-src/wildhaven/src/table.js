@@ -203,6 +203,7 @@ var WHT = (function () {
     root.addEventListener('click', onTap, true);
     var lp = null; root.addEventListener('pointerdown', function (e) { var c = e.target.closest && e.target.closest('.wht-card[data-k^="c-"]'); clearTimeout(lp); if (!c) return; lp = setTimeout(function () { lp = 'done'; WHP.zoom(c.getAttribute('data-k').slice(2)); }, 520); }, true);
     root.addEventListener('pointerup', function () { if (lp !== 'done') clearTimeout(lp); }, true);
+    root.addEventListener('pointercancel', function () { if (lp !== 'done') clearTimeout(lp); }, true);   // a swipe along the hand is not a long press
     root.addEventListener('click', function (e) { if (lp === 'done') { lp = null; e.stopPropagation(); e.preventDefault(); } }, true);
   }
   function headerIcons() {
@@ -981,6 +982,9 @@ var WHT = (function () {
     var stepNow = stepOf(G);
     if (mine && t && /^(sponsors|okapi)$/.test(t.k) && G.pl[H].hand.length) handNeeded = true;   // the cards you are asked about are always on the table
     var nh = G.pl[H].hand.length, showPile = ph && !handNeeded && (R.tray.hidden || (t && t.k === 'turn')) && !mkt && nh > 0 && stepNow !== 'do';
+    var glance = showPile && !(P && P.xpick) && t && t.k === 'turn' && !(window.WHL && WHL.cur && WHL.cur());   // choosing an action card: your cards lie face up under the five, so the choice is not blind
+    if (glance) showPile = false;
+    root.classList.toggle('wht-glancehand', !!glance);
     if (!showPile || (P && P.xpick)) peek = false;
     var Hm = G.pl[H].money; R.purse.innerHTML = ''; R.purse.appendChild(coins(Hm, 'coins-' + H)); R.purse.appendChild(el('span', 'wht-hplab', 'Money')); R.purse.setAttribute('aria-label', 'Your money: ' + Hm + ' coins (tap: Table view)'); R.purse.hidden = !!(ph && ((handNeeded && !showPile) || R.tray.querySelector('.wht-tile, .wht-choicecard')));   // never alone on a row above a tile or choice row
     R.hpile.hidden = !showPile; R.hpile.innerHTML = ''; R.hpile.classList.toggle('wht-peek', peek);
