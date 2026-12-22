@@ -54,6 +54,7 @@ function showResult() {
   var rows = gods().map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
   rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (sc.some(function (s) { return s.by.bid; })) rows += '<tr><td><span class="gi">' + icon('scroll') + 'Bid for a tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.bid ? s.by.bid.pts : '–') + '</td>'; }).join('') + '</tr>';
+  if (D.M.SQ) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Incense and gold</span></td>' + sc.map(function (s) { return '<td>' + (s.by.square ? s.by.square.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (G.forum) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Triumph tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.triumph ? s.by.triumph.pts : '–') + '</td>'; }).join('') + '</tr>';
   rows += '<tr class="tot"><td>Total</td>' + sc.map(function (s) { return '<td>' + s.total + '</td>'; }).join('') + '</tr>';
   if (teamed()) rows += '<tr class="tot"><td>Team</td>' + G.pl.map(function (p, i) { return '<td>' + teamTotal(i) + '</td>'; }).join('') + '</tr>';

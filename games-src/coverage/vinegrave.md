@@ -180,26 +180,26 @@
 |---|---|---|---|
 | Market decks as in the box | adds: each extra card is shuffled into its deck (item or artifact) | not public: how to add them is not written on the pages read |  |
 
-### Two solo add-ons: crew goals and fierce crew (2021, off by default): not started
+### Two solo add-ons: crew goals and fierce crew (2021, off by default: Alone, then More for the table: goals (2, 3 or 4), first goal worth 4, fierce crew): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Crew goal cards | 5 | 0 | missing | BOOK |
-| Fierce rival tiles (one per action kind) | 5 | 0 | missing: also in the x7 box | BOOK |
+| Crew goal cards | 5 | 5 | in: test x3-test.js G1 | BOOK |
+| Fierce rival tiles (one per action kind) | 5 | 5 | in: test x3-test.js F1, F13 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Rival has no goals | adds: each round, before your first turn, 3 of 5 goals are laid face up; a goal the rival already met is swapped | missing |  |
-| Rival score | adds: first to meet a goal: you flip it and nothing happens; the rival flips it and takes a 2-point temple tile. Six spare 2-point tiles; three of them change into one 6-point tile when they run out | missing |  |
-| Goals | adds: buy an item; buy an artifact; discover a ruin; move the magnifier; have many figures on the board (rival 3, you 2). Free actions count; one turn can meet several | missing |  |
-| 3 goals per round | adds: options: 2 or 4 goals; or the first goal is worth 4 | missing |  |
-| Calm or bold rival tiles only | replaces: each pair may now be calm, bold or fierce: +1 per bold, +2 per fierce, difficulty 0 to 10 | missing |  |
-| Rival has one marker | adds: rival also gets a notebook | missing |  |
-| Fierce research | replaces: in round 5 the magnifier moves twice (can take two temple tiles) | missing |  |
-| Fierce guardian tile | replaces: after beating a guardian (or researching when none) the rival also moves its notebook, never above the magnifier; the notebook takes bonus tiles and scores | missing |  |
-| Fierce buy | replaces: one tile buys two cards of the shown type: highest and lowest value | missing |  |
-| Fierce discover | replaces: if that tile is in the game, every rival idol is worth 1 more (4 face up, 3 in the repeat stack) | missing |  |
-| The two add-ons | combination: may be used alone or together; with both, the notebook does not count for the magnifier goal | missing |  |
+| Rival has no goals | adds: each round, before your first turn, 3 of 5 goals are laid face up; a goal the rival already met is swapped | in | x3-test.js G1, G2, G11 |
+| Rival score | adds: first to meet a goal: you flip it and nothing happens; the rival flips it and takes a 2-point temple tile. Six spare 2-point tiles; three of them change into one 6-point tile when they run out | in | x3-test.js G3, G4, G9 |
+| Goals | adds: buy an item; buy an artifact; discover a ruin; move the magnifier; have many figures on the board (rival 3, you 2). Free actions count; one turn can meet several | in | x3-test.js G5, G6, G7, G8 |
+| 3 goals per round | adds: options: 2 or 4 goals; or the first goal is worth 4 | in | x3-test.js G10 |
+| Calm or bold rival tiles only | replaces: each pair may now be calm, bold or fierce: +1 per bold, +2 per fierce, difficulty 0 to 10 | in | x3-test.js F1, F2, F13 |
+| Rival has one marker | adds: rival also gets a notebook | in | x3-test.js F4, F7 |
+| Fierce research | replaces: in round 5 the magnifier moves twice (can take two temple tiles) | in | x3-test.js F3 |
+| Fierce guardian tile | replaces: after beating a guardian (or researching when none) the rival also moves its notebook, never above the magnifier; the notebook takes bonus tiles and scores | in | x3-test.js F4, F5, F6 |
+| Fierce buy | replaces: one tile buys two cards of the shown type: highest and lowest value | in | x3-test.js F9, F10 |
+| Fierce discover | replaces: if that tile is in the game, every rival idol is worth 1 more (4 face up, 3 in the repeat stack) | in | x3-test.js F11, F12 |
+| The two add-ons | combination: may be used alone or together; with both, the notebook does not count for the magnifier goal | in | x3-test.js F8, F14 |
 
 ### Leaders and two temples (2021, off by default: New finds, Leaders, Which climb, Red moon (each alone or together)): incomplete
 

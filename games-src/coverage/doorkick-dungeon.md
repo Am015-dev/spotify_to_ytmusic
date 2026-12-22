@@ -1,6 +1,6 @@
 # doorkick-dungeon: what is in, what is missing (made by scripts/coverage.py)
 
-### The base box (2001, always): incomplete
+### The base box (2001, always): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -210,7 +210,7 @@
 | Double Major allows two classes. |  | in | logic-test.js 186 |
 | Mixed Heritage can only be played once you have a race. |  | in | logic-test.js 187 |
 | Elf: +1 to run away. |  | in | logic-test.js 188 |
-| Class and race cards may be dropped (discarded) at any time on your turn. |  | part: on your own turn and in your own fight; the book says at any time | logic-test.js 189 |
+| Class and race cards may be dropped (discarded) at any time on your turn. |  | in | x-test.js a class may be dropped at any time, also in the fight of others |
 | Gone Fishing: all monsters leave and the fighter draws 2 treasures. |  | in | logic-test.js 190 |
 | Plus-One: the monster brings an identical date and both must be beaten. |  | in | logic-test.js 191 |
 | Smoke and Mirrors: swap a monster for another from your hand. |  | in | logic-test.js 192 |
@@ -227,12 +227,12 @@
 | Halfling: no minus to run; after a failed first roll discard a card and roll once more |  | in | rules-test.js halfling has no minus to run and may roll twice |
 | The hero who runs chooses the order of the monsters |  | in | rules-test.js you choose which monster to run from first |
 | A helper may be paid with items you carry, not only with treasures |  | in | rules-test.js a helper can be paid with an item |
-| You and the helper agree who picks treasure first |  | part: the helper always picks first; the order cannot be bargained | rules-test.js the helper picks the promised treasure |
+| You and the helper agree who picks treasure first |  | in | x-test.js the fighter may bargain to pick first; a computer wants one treasure more when it picks last |
 | Treasure is drawn face up when somebody helped, face down when you won alone |  | in | rules-test.js the helper picks the promised treasure |
-| Items may be traded at any time outside a fight, not only on your own turn |  | part: only on your own turn |  |
+| Items may be traded at any time outside a fight, not only on your own turn |  | in | x-test.js Trade: also on somebody else’s turn |
 | Cards that pay for a power may come from the table too, not only from the hand |  | in | rules-test.js powers may be paid with a card from the table |
 | A forced helper may leave when the fight is for the win; nobody can be forced to help you win |  | in | rules-test.js kneepads bind only higher levels, never for the win |
-| A treasure may be put on the table as soon as you get it, also by the helper |  | part: at once on your own turn; a helper waits for the next own turn |  |
+| A treasure may be put on the table as soon as you get it, also by the helper |  | in | x-test.js the helper may put a won treasure on the table at once |
 | The body: a hireling and a cheat card lie apart from the item they hold and can be looted one by one |  | in | rules-test.js a cheat card is looted apart from its item |
 | A monster boost also counts for its double, whatever the order they are played in |  | in | rules-test.js plus-one doubles the monster |
 | Undead from the hand may join a fight with undead without a guest card |  | in | rules-test.js undead from the hand join undead without a guest card |
@@ -240,6 +240,7 @@
 | A hireling may be sent away to escape a lost fight; the item it holds goes too |  | in | rules-test.js porter takes the fall and his item goes with him |
 | A hireling that is killed leaves its item with you |  | in | rules-test.js firing a porter leaves his item with you |
 | The sousaphone: +3 to run and a treasure for getting away |  | in | rules-test.js sousaphone: +3 to run, a treasure when you get away |
+| The ring that cancels a curse also takes off one that already sits on you, at any time |  | in | x-test.js the ring takes off a curse that already sits on you, at any time |
 
 ### Orcs at the Door (2002, off by default): incomplete
 
@@ -263,10 +264,10 @@
 |---|---|---|---|
 | Races are Human, Elf, Dwarf, Halfling | adds: Orc: when a curse hits, lose a level instead (not at level 1) | in | x-test.js |
 | One level for each monster | adds: Orc: beat a monster alone by more than 10 and go up one more | in | x-test.js |
-| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
-| Curses are over at once or last one fight | adds: Lasting curses: no footgear, no two-handed items, a cursed item, fear of the undead, no treasure | missing |  |
-| A removed card goes to the discards | exception: One card takes any card in play out of the game for good | missing |  |
-| A mood goes on any monster | combination: Sleepy, furious and friendly shut each other out in one fight | missing |  |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
+| Curses are over at once or last one fight | adds: Lasting curses: no footgear, no two-handed items, a cursed item, fear of the undead, no treasure | in | x-test.js Tiny Boot Trouble: footgear does nothing, for good; Tiny Fingers: things for two hands do nothing, for good; Honest Appraisal: the best item does nothing, until it is gone; Afraid of the Dark: -3 against undead, in every fight; Season of Giving: no treasure for the next won fight, then it is over |
+| A removed card goes to the discards | exception: One card takes any card in play out of the game for good | in | x-test.js Struck Off the List: a rival’s item leaves the game for good |
+| A mood goes on any monster | combination: Sleepy, furious and friendly shut each other out in one fight | in | x-test.js sleepy, furious and friendly shut each other out |
 
 ### Songs and Small Folk (2003, off by default): incomplete
 
@@ -292,8 +293,8 @@
 | Monsters look at your race | exception: They take a Gnome for a Halfling; noses never catch one | in | x-test.js |
 | A helper may refuse | exception: Bard: discard a card, both roll, the higher roll makes a rival help for nothing; again with another rival; never for the win | in | x-test.js |
 | You draw the treasure of the monster | adds: Bard: win on your own turn, draw one more, throw one back | in | x-test.js |
-| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
-| Two heads, two boots | combination: Some gear goes over other gear and is lost together with it | missing |  |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
+| Two heads, two boots | combination: Some gear goes over other gear and is lost together with it | in | x-test.js gear over other gear: a hat over a hat, lost together |
 
 ### Saddle Up (2006, off by default): incomplete
 
@@ -316,20 +317,20 @@
 |---|---|---|---|
 | No hirelings in the turn order of the base box beyond one porter | replaces: A hireling is played at any time, also in a fight; one at a time | in | x-test.js |
 | Losing a fight means rolling the die | adds: Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper | in | x-test.js |
-| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | part: the Porter does; the hirelings of this set do not yet | logic-test.js 112 |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | in | x-test.js a hireling holds one item of its own race or class, outside your limits; every other hireling holds nothing |
 | Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | in | rules-test.js porter takes the fall, firing a porter |
-| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
+| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | in | x-test.js a monster also sees race, class and sex of the hireling; send the hireling away and the monster forgets; the mishap ignores the race of the hireling |
 | A mishap hits what you have | exception: It touches a hireling only when it says so | in | x-test.js |
-| A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | missing |  |
+| A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | in | x-test.js a loophole allows a second hireling, and he stays when the first one goes; a loophole lets a hireling hold a forbidden item, but never the budget one |
 | Items can be traded | exception: A hireling cannot be traded or stolen unless it has a price | in | x-test.js |
 | No steeds | adds: A steed is an item from the door deck; one at a time | in | x-test.js |
 | One Big item | exception: A steed is Big but does not count for that limit; a thief cannot take it | in | x-test.js |
-| One steed | exception: A cheat card allows a second one | missing |  |
+| One steed | exception: A cheat card allows a second one | in | x-test.js a loophole allows a second steed |
 | Run bonuses of race and items add up | replaces: A run number on the steed replaces them all; curses and mishaps still count | in | x-test.js |
 | You roll with what you wear | adds: A steed with a minus may be left behind before the roll | in | x-test.js |
 | A door card that is no monster goes to the hand | adds: A steed behind the door may be fought at twice its bonus: 1 level, 1 treasure, mishap 1 level; boosts work on it | in | x-test.js |
-| Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | missing |  |
-| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+| Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | in | x-test.js steed boosters need a steed, stay on it and leave with it; item boosters never go on it |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
 
 ### Wild Things (2007, off by default): incomplete
 
@@ -354,49 +355,49 @@
 | A monster is fought or fled from | adds: Ranger: tame it instead; discard as many cards as it has treasures, and your old steed; no level, no treasure; it is your steed with that number as bonus | in | x-test.js |
 | No hirelings in the turn order of the base box beyond one porter | replaces: A hireling is played at any time, also in a fight; one at a time | in | x-test.js |
 | Losing a fight means rolling the die | adds: Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper | in | x-test.js |
-| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | part: the Porter does; the hirelings of this set do not yet | logic-test.js 112 |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | in | x-test.js a hireling holds one item of its own race or class, outside your limits; every other hireling holds nothing |
 | Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | in | rules-test.js porter takes the fall, firing a porter |
-| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
+| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | in | x-test.js a monster also sees race, class and sex of the hireling; send the hireling away and the monster forgets; the mishap ignores the race of the hireling |
 | A mishap hits what you have | exception: It touches a hireling only when it says so | in | x-test.js |
-| A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | missing |  |
+| A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | in | x-test.js a loophole allows a second hireling, and he stays when the first one goes; a loophole lets a hireling hold a forbidden item, but never the budget one |
 | Items can be traded | exception: A hireling cannot be traded or stolen unless it has a price | in | x-test.js |
 | No steeds | adds: A steed is an item from the door deck; one at a time | in | x-test.js |
 | One Big item | exception: A steed is Big but does not count for that limit; a thief cannot take it | in | x-test.js |
-| One steed | exception: A cheat card allows a second one | missing |  |
+| One steed | exception: A cheat card allows a second one | in | x-test.js a loophole allows a second steed |
 | Run bonuses of race and items add up | replaces: A run number on the steed replaces them all; curses and mishaps still count | in | x-test.js |
 | You roll with what you wear | adds: A steed with a minus may be left behind before the roll | in | x-test.js |
 | A door card that is no monster goes to the hand | adds: A steed behind the door may be fought at twice its bonus: 1 level, 1 treasure, mishap 1 level; boosts work on it | in | x-test.js |
-| Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | missing |  |
-| Two hands | exception: A three-handed weapon, extra hands and a lost hand | missing |  |
-| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+| Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | in | x-test.js steed boosters need a steed, stay on it and leave with it; item boosters never go on it |
+| Two hands | exception: A three-handed weapon, extra hands and a lost hand | in | x-test.js a third hand for a three-handed wheel; a hurt hand is one less |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
 
-### Beyond Level Ten (2007, off by default): not started
+### Beyond Level Ten (2007, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Epic powers: Human, 4 classes, 3 races of the base box | 8 | 0 | missing | LIST |
-| Epic powers: Orc, Gnome, Bard, Ranger | 4 | 0 | missing | LIST |
-| Epic steed | 1 | 0 | missing | LIST |
+| Epic powers: Human, 4 classes, 3 races of the base box | 8 | 8 | in | LIST |
+| Epic powers: Orc, Gnome, Bard, Ranger | 4 | 4 | in | LIST |
+| Epic steed | 1 | 1 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Level 10 wins | replaces: Play to level 20; level 10 needs no kill, levels 19 and 20 do | missing |  |
-| Open one door | replaces: At level 10 and more turn over two cards: curses first, then other cards, then the monsters and boosts together | missing |  |
-| Two monsters mean a guest card | replaces: Both doors a monster: fight both at once. A monster and a boost: the boost counts | missing |  |
-| No powers for Humans | adds: Human: keep a monster of level 5 or less as a pet; use it once, for its level or as a guest monster | missing |  |
-| Cleric | adds: Any time: two cards from hand or table for the top treasure, unseen | missing |  |
-| Thief | adds: Once a turn: one card for a random card from a rival, no roll | missing |  |
-| Warrior | replaces: Two-handed items need one hand; two Big items | missing |  |
-| Wizard | adds: Discard a card and run from a curse, again and again | missing |  |
-| Elf | adds: Two arrows of -2 each into a fight of others | missing |  |
-| Dwarf | replaces: No hand limit | missing |  |
-| Halfling | replaces: Two items at double price each turn | missing |  |
-| Orc | adds: Eat a level 1 monster: it counts as a kill | missing |  |
-| Gnome | adds: Two unseen treasures for every escape | missing |  |
-| Bard | replaces: Draw two more treasures, throw two back | missing |  |
-| Ranger | adds: Tame any monster that is discarded for the whole hand (3 or more) | missing |  |
-| Below level 10 again | exception: All epic powers are gone | missing |  |
-| Steed | adds: An epic steed carries one more Big item | missing |  |
+| Level 10 wins | replaces: Play to level 20; level 10 needs no kill, levels 19 and 20 do | in | x-test.js epic: play to 20; level 10 needs no kill, 19 and 20 do; epic: Heavenly Favor is no kill |
+| Open one door | replaces: At level 10 and more turn over two cards: curses first, then other cards, then the monsters and boosts together | in | x-test.js epic: two doors, the curse first, then the fight; epic: below level 10 one door; epic: a boost without a monster goes to the hand; epic: a class behind the door may be played before the fight |
+| Two monsters mean a guest card | replaces: Both doors a monster: fight both at once. A monster and a boost: the boost counts | in | x-test.js epic: two monsters are fought together; epic: a monster and a boost: the boost counts |
+| No powers for Humans | adds: Human: keep a monster of level 5 or less as a pet; use it once, for its level or as a guest monster | in | x-test.js epic Human: a monster of level 5 or less becomes a pet, used once; epic Human: the pet as a guest in the fight of others; no pet over level 5 |
+| Cleric | adds: Any time: two cards from hand or table for the top treasure, unseen | in | x-test.js epic Cleric: two cards from hand or table for the top treasure |
+| Thief | adds: Once a turn: one card for a random card from a rival, no roll | in | x-test.js epic Thief: a random card from a rival for one card, once a turn |
+| Warrior | replaces: Two-handed items need one hand; two Big items | in | x-test.js epic Warrior: one hand for two-handed things, two Big items |
+| Wizard | adds: Discard a card and run from a curse, again and again | in | x-test.js epic Wizard: a card buys a roll to run from a curse, again and again |
+| Elf | adds: Two arrows of -2 each into a fight of others | in | x-test.js epic Elf: two arrows of -2 a turn into a fight of others |
+| Dwarf | replaces: No hand limit | in | x-test.js epic Dwarf: no hand limit |
+| Halfling | replaces: Two items at double price each turn | in | x-test.js epic Halfling: two items for double |
+| Orc | adds: Eat a level 1 monster: it counts as a kill | in | x-test.js epic Orc: a monster of level 1 is eaten, and that can win; epic Orc: also when looking for trouble; then no loot |
+| Gnome | adds: Two unseen treasures for every escape | in | x-test.js epic Gnome: two treasures for an escape |
+| Bard | replaces: Draw two more treasures, throw two back | in | x-test.js epic Bard: two more treasures, two thrown back |
+| Ranger | adds: Tame any monster that is discarded for the whole hand (3 or more) | in | x-test.js epic Ranger: a thrown-away monster for the whole hand |
+| Below level 10 again | exception: All epic powers are gone | in | x-test.js epic: below level 10 all of it is gone, the pet too |
+| Steed | adds: An epic steed carries one more Big item | in | x-test.js epic steed: one more Big item, gone below level 10 |
 
 ### Shifting Cellars (2008, off by default): incomplete
 
@@ -411,14 +412,14 @@
 | No room rules | adds: A deck of dungeon cards; one lies open from the start and counts for everybody | in | x-test.js |
 | A door card goes to the hand | replaces: A portal behind the door acts at once, then another door is opened | in | x-test.js |
 | A door card goes to the hand | adds: A portal drawn unseen may be kept and played on your own turn, outside a fight, once a turn; then draw a new door card unseen | in | x-test.js |
-| One rule for all | adds: Several dungeons can lie open at once and all count; when two contradict, the newer one wins | missing |  |
-| Discards buy powers | adds: On your turn discard four cards for a new dungeon; you may throw an old one away, but need not | part: the four weakest cards are taken for you and the old dungeon always goes | x-test.js |
-| The winning level is 10 | exception: One dungeon moves it to 11; when it goes, a hero on 10 wins | missing |  |
+| One rule for all | adds: Several dungeons can lie open at once and all count; when two contradict, the newer one wins | in | x-test.js several dungeons at once: all rules count; two dungeons say different things: the newer one wins; the mirror door opens a second dungeon beside the old one |
+| Discards buy powers | adds: On your turn discard four cards for a new dungeon; you may throw an old one away, but need not | in | x-test.js four cards of your choice for a dungeon; an old one may go, but need not; four cards: the old dungeon thrown away |
+| The winning level is 10 | exception: One dungeon moves it to 11; when it goes, a hero on 10 wins | in | x-test.js the Luggage Room moves the last level to 11; when it goes, a hero on 10 wins |
 | Levels come from everywhere | exception: Levels for entering or leaving a dungeon never give the last one | in | x-test.js |
-| What was legal stays legal | exception: Between two dungeons there is no moment without one | missing |  |
-| Everybody is in the same place | exception: One portal lets the others follow only at their own turn: until then no help and no trade between the two places | missing |  |
-| Base box only | combination: Eight portals, one of each kind; with any other set all sixteen | missing |  |
-| Epic rules | combination: One dungeon switches the epic powers on for every level | missing |  |
+| What was legal stays legal | exception: Between two dungeons there is no moment without one | in | x-test.js no moment between two dungeons: what both allow stays |
+| Everybody is in the same place | exception: One portal lets the others follow only at their own turn: until then no help and no trade between the two places | missing: not built: it needs heroes in two places at once, with a rule of the dungeon for each hero |  |
+| Base box only | combination: Eight portals, one of each kind; with any other set all sixteen | in | x-test.js 16 portals with another set, 8 with the base box alone, 20 dungeons |
+| Epic rules | combination: One dungeon switches the epic powers on for every level | in | x-test.js epic: one dungeon gives everybody the epic powers, only with the epic rules |
 
 ### Stacked Decks (2014, off by default): not started
 
