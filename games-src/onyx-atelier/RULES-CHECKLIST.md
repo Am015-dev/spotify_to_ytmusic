@@ -20,3 +20,4 @@
 - [x] keep needs a gold on the board; keeping from the pyramid refills the slot (empty deck: stays empty)
 - [x] short bag: a refill places what is left in spiral order, then stops
 - [x] the 10-token limit is settled before the win check
+- [x] gold may replace a gem I hold, by choice; the default payment stays gems first

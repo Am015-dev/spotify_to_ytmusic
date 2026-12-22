@@ -240,6 +240,7 @@ PH.say = function (old) {
 PH.why = function () {   // the line of reason: what my best aim is, or what the choice on the table costs
   if (!G || G.win || DIR.cur) return ''; var p = G.pend, tg = T2.tg || {};
   if (PH.pick) return PH.pick.o.y || '';
+  if (!SIMPLE.pending && T2.huntNow && T2.huntNow()) { var hn = T2.huntN(), g0 = G.hb.g, hp; G.hb.g = hn; hp = riskOfMove(G); G.hb.g = g0; return hn ? 'A step of the relic is then found ' + WAR.pc(hp) + '. ' + (diceCount(G, 'G') - hn) + ' dice are left for war.' : 'Each die you send hunts the relic and is missing for war.'; }
   if (SIMPLE.pending || !T2.myTurn() || T2.auto()) return '';
   if (p && p.h === 'reveal') { var b = PH.good && PH.good[0], t = SIMPLE.track(), n = b ? PH.road(b) : 0; return 'It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen. The road counts how near it really is: gold keeps ' + n + ' of ' + t.n + ' steps, the others lose what they say.'; }
   if (p && p.h === 'damage') return 'At ' + (window.TAINT_MAX || 12) + ' corruption the war is lost. A fallen hero never comes back.';

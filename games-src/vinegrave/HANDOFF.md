@@ -1,3 +1,12 @@
+# 22 Dec 2026: real rules, an aim on the table, plans (owner's 2nd no: "tap anywhere, no aim, not the real rules")
+- Rules: `rules-notes.md` (table real / ours / now, balance table), `RULES-CHECKLIST.md` = printed by `node logic-test.js --md`. `engine.js`, `data.js`, `ai.js` are new; saves of version 1 are dropped.
+- Table: `#aim` = the score row with six sources (ui1 renderAim, ui2 aimSlip). `reach()` in ui1 = everything my free actions make possible this turn: soft glow, green numbers on goods, "Do it all".
+  `lack()` / `sources()` = what is missing and where to get it. `readRivals()` = the rival's plan, a dashed flag on the place he wants. The lamp = `planSlip()` (as good as a Normal player, on purpose).
+  Passing = `passSlip()`; after it only his main moves are shown, at most 10 seconds (`squeeze`), then a summary and Show again.
+- First game: 3 stages (G.gate 1 camps + climb, 2 ruins + notebook, 3 all). Rivals: Tamsin scholar, Okoro explorer, Mira collector (data STYLES, ai STYLE).
+- Tests: logic-test, rules-test, balance, ai-gate, play-test (real touches, four whole games), lessons-test.
+- Open: see the end of rules-notes.md ("Still ours, honestly"). STORY in data.js is unused text with old rules.
+
 # W477 (8 Nov 2026): one board, real pieces (REVIEW-FIX R1, COPY-FIX, DESIGN-FIX)
 - Play screen = ONE board at every size: score strip, three site terraces (deep ruins, ruins, camp), research track (rows 0-7 + temple), market;
   your tray below (prompt + one button, explorer pawns, goods as "2 coins", hand). No Map/Market/Research tabs, no bottom sheet as the main way.

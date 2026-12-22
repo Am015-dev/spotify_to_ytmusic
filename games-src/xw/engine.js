@@ -17,6 +17,11 @@ function mark(k){if(G)(G.fired=G.fired||{})[k]=(G.fired[k]||0)+1}
 function fx(k,d){UI.fx.push(Object.assign({k,t:Date.now()},d||{}));if(UI.fx.length>60)UI.fx.shift()}
 const ship=id=>G.ships.find(s=>s.id===id);
 const alive=()=>G.ships.filter(s=>s.alive);
+const pilots=k=>alive().filter(s=>s.side===k&&!s.token);
+// team play: several players share a side, each owns some of its ships (s.own) and sets only their dials
+const seatsOf=k=>(G.seats&&G.seats[k])||1;
+const planSeat=k=>Math.min(...pilots(k).filter(s=>s.dial==null).map(s=>s.own||0));
+const planShips=k=>{const n=planSeat(k);return pilots(k).filter(s=>s.dial==null&&(s.own||0)===n)};
 const enemiesOf=s=>G.ships.filter(o=>o.alive&&o.side!==s.side);
 const B=s=>s.base==='L'?GEO.large:GEO.small;
 const sname=s=>s.name;
@@ -40,6 +45,16 @@ function psOf(s){if(s.flags.psT!=null&&G.inCombat)return s.flags.psT;return s.dm
 const KONT={};let KID=0;
 function ask(side,key,title,text,opts,fn,extra){const id=++KID;KONT[id]=fn;G.q=Object.assign({side,key,title,text,opts,kid:id},extra||{});G.phase='ask';refresh();return 'ask'}
 function resolveAsk(k){const q=G.q;if(!q)return;mark('ask:'+q.key);G.q=null;const fn=KONT[q.kid];delete KONT[q.kid];if(fn)fn(k)}
+// free placement: a question whose answer may be any legal pose. q.opts keeps a short list of spots (bots, Auto-place, keyboard); q.free says what is placed and where.
+// fn gets the pose {x,y,h}, or null when the player declines (none = label of that button).
+function askPlace(side,key,title,text,free,spots,none,fn){return ask(side,key,title,text,spots.concat(none?[{k:'-',l:none}]:[]),a=>fn(a==='-'?null:typeof a==='string'?spots.find(o=>o.k===a).p:a),{free})}
+// '' when the pose is legal for the open placement question, else the reason in plain words
+function placeWhy(q,x,y,h){const F=q&&q.free;if(!F||![x,y,h].every(Number.isFinite))return 'Nothing to place';
+  if(F.kind==='rock'){const o=Object.assign({},F.rock,{x,y,rot:h});return F.ms?msRockOK(o):rockWhy(o)}
+  if(F.kind==='sat')return msSatWhy({x,y},F.r);
+  const P=corners({x,y,h},F.b);if(!F.zones.some(z=>P.every(c=>c.x>=z[0]-1e-6&&c.y>=z[1]-1e-6&&c.x<=z[2]+1e-6&&c.y<=z[3]+1e-6)))return 'Outside your start zone';
+  if(alive().some(o=>o.id!==F.id&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o)))))return 'On top of another ship';
+  return G.rocks.some(o=>polyOverlap(P,rockPoly(o)))?'On top of an asteroid':''}
 function askShip(side,key,title,text,ids,none,fn){const opts=ids.map(id=>({k:id,l:ship(id).name,p:{x:ship(id).x,y:ship(id).y,h:ship(id).h},b:B(ship(id))}));if(none)opts.push({k:'-',l:none});return ask(side,key,title,text,opts,a=>fn(a==='-'?null:ship(a)))}
 function seqEach(list,f,k){let i=0;const nx=()=>{if(G.winner)return;if(i>=list.length)return k();f(list[i++],nx)};nx()}
 // ---- setup [27]: initiative, alternating asteroid placement, deployment in pilot-skill order ----
@@ -50,15 +65,18 @@ function newGame(opts){if(typeof opts==='string'){const m=opts;opts={players:m==
     fac:opts.fac||[0,1],players:(opts.players||[{human:true,lvl:'normal'},{human:false,lvl:'normal'}]).map(p=>Object.assign({human:false,lvl:'normal'},p)),
     ex:opts.ex||DEFEX||{},mission:opts.mission||'dogfight',init:0,bombs:[],nb:0,q:null,order:[],oi:0,cur:null,touch:[],moves:[],pts:[0,0],stats:{},pendS:[],inCombat:false,bonus:null,again:false,close:!!opts.close};
   if(LVMIX)G.players.forEach((p,k)=>{p.lvl=LVMIX[k%LVMIX.length];p.human=false});
+  if(G.mission!=='dogfight')msInit(G.mission,opts.big);
   G.deck=shuffle(buildDamageDeck());
-  const z=opts.sizeK&&SIZES.find(z=>z.k===opts.sizeK);const squads=opts.squads||(z?[z.squad(G.fac[0],G.ex),z.squad(G.fac[1],G.ex)]:[defaultSquad(G.fac[0]),defaultSquad(G.fac[1])]);
-  squads.forEach((sq,k)=>{G.pts[k]=squadCost(sq);sq.forEach(e=>addShip(k,e))});
+  const z=opts.sizeK&&SIZES.find(z=>z.k===opts.sizeK);const squads=opts.squads||(G.ms?msSquads(G.mission):z?[z.squad(G.fac[0],G.ex),z.squad(G.fac[1],G.ex)]:[defaultSquad(G.fac[0]),defaultSquad(G.fac[1])]);
+  squads.forEach((sq,k)=>{G.pts[k]=squadCost(sq);sq.forEach((e,i)=>{addShip(k,e);if(opts.seats)G.ships[G.ships.length-1].own=i%opts.seats[k]})});
   deploySpots();
   UI.choice=null;UI.busy=false;UI.info=false;UI.sel=null;UI.fx=[];UI.banner='';
   lg(-1,`${sideName(0)} (${G.pts[0]} pts) vs ${sideName(1)} (${G.pts[1]} pts).`);
+  G.seats=opts.seats||null;
+  if(G.ms){G.init=opts.squads&&G.pts[0]!==G.pts[1]?(G.pts[0]<G.pts[1]?0:1):G.ms.A;lg(-1,`Mission: ${MISSIONS[G.ms.k].n}. ${sideName(G.init)} has initiative.`);return msSetup(()=>startRound())}
   rollInitiative(()=>placeRocks(()=>deploy(()=>startRound())))}
 function addShip(side,e){const P=PILOTS[e.p],T=SHIPS[P.ship];const id='s'+(G.ships.length+1);
-  const O=P.ov||{};const s={id,side,pilot:e.p,type:P.ship,name:P.n,ps:P.ps,atk:O.atk!=null?O.atk:T.atk,agi:O.agi!=null?O.agi:T.agi,hull:O.hull||T.hull,sh:O.sh!=null?O.sh:T.sh,shMax:O.sh!=null?O.sh:T.sh,base:T.base||'S',arc:T.arc||'F',
+  const O=P.ov||{};const s={id,side,token:!!P.tk,pilot:e.p,type:P.ship,name:P.n,ps:P.ps,atk:O.atk!=null?O.atk:T.atk,agi:O.agi!=null?O.agi:T.agi,hull:O.hull||T.hull,sh:O.sh!=null?O.sh:T.sh,shMax:O.sh!=null?O.sh:T.sh,base:T.base||'S',arc:T.arc||'F',
     x:0,y:0,h:0,dmg:[],crits:[],stress:0,focus:0,evade:0,ion:0,tl:null,tl2:null,dial:null,alive:true,ups:(e.u||[]).map(u=>({id:u,gone:false,used:0})),doneR:[],
     flags:{},bumped:false,rockHit:false,fired:false,moved:false,cost:pilotCost(e)};
   for(const u of s.ups){const U=UPGRADES[u.id];if(U&&U.onAdd)U.onAdd(s)}
@@ -67,29 +85,34 @@ function addShip(side,e){const P=PILOTS[e.p],T=SHIPS[P.ship];const id='s'+(G.shi
 function rollInitiative(k){if(G.pts[0]!==G.pts[1]){G.init=G.pts[0]<G.pts[1]?0:1;lg(-1,`${sideName(G.init)} has the lower squad total and so has initiative.`);return k()}
   G.init=1;lg(-1,`The squads tie at ${G.pts[0]} points: ${sideName(1)} (the second-named side) has initiative.`);return k()}// the computer takes it: firing first on ties is worth more than moving first
 function rockShape(){const o={x:0,y:0,r:22+rnd(18),n:7+rnd(3),rot:rnd(628)/100,k:[]};for(let i=0;i<o.n;i++)o.k.push(.72+rnd(29)/100);return o}
-function rockLegal(o){const P=rockPoly(o);if(P.some(p=>Math.min(p.x,p.y,MAT-p.x,MAT-p.y)<=2*RANGE))return false;// [R7] beyond range 2 of every edge
-  return !G.rocks.some(q=>{const Q=rockPoly(q);let d=1e9;for(const p of P)d=Math.min(d,polyPointDist(p,Q));for(const p of Q)d=Math.min(d,polyPointDist(p,P));return d<RANGE})}// and beyond range 1 of each other [tournament rule]
+function rockLegal(o){return !rockWhy(o)}
+function rockWhy(o){const P=rockPoly(o);if(P.some(p=>Math.min(p.x,p.y,MAT-p.x,MAT-p.y)<=2*RANGE))return 'Too close to an edge';// [R7] beyond range 2 of every edge
+  return G.rocks.some(q=>{const Q=rockPoly(q);let d=1e9;for(const p of P)d=Math.min(d,polyPointDist(p,Q));for(const p of Q)d=Math.min(d,polyPointDist(p,P));return d<=RANGE})?'Too close to another rock':''}// and beyond range 1 of each other [tournament rule]
 function rockSpots(o,side){const out=[];const lo=2*RANGE+o.r+2,hi=MAT-lo;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const x=lo+(hi-lo)*i/4,y=lo+(hi-lo)*(side===0?j:4-j)/4;
-    if(rockLegal(Object.assign({},o,{x,y})))out.push({k:'r'+i+j,l:`${'ABCDE'[side===0?i:4-i]}${j+1}`,p:{x,y,h:0},b:o.r*2})}return out}
+    if(rockLegal(Object.assign({},o,{x,y})))out.push({k:'r'+i+j,l:`${'ABCDE'[side===0?i:4-i]}${j+1}`,p:{x,y,h:o.rot},b:o.r*2})}return out}
 function placeRocks(k){const n=G.ex.noRocks?0:6;const shapes=[];for(let i=0;i<n;i++)shapes.push(rockShape());let i=0;
-  const aiPlace=o=>{for(let t=0;t<400;t++){o.x=2*RANGE+o.r+rnd(MAT-4*RANGE-2*o.r);o.y=2*RANGE+o.r+rnd(MAT-4*RANGE-2*o.r);if(rockLegal(o)){G.rocks.push(o);return}}};
+  const aiPlace=o=>{for(let t=0;t<4000;t++){o.x=2*RANGE+o.r+rnd(MAT-4*RANGE-2*o.r);o.y=2*RANGE+o.r+rnd(MAT-4*RANGE-2*o.r);if(rockLegal(o)&&!(G.close&&t<3600&&nearStart(o))){G.rocks.push(o);return}}};
   const next=()=>{if(i>=n)return k();const o=shapes[i],pl=(G.init+i)%2;i++;// players alternate, the initiative player first
-    if(isHuman(pl)){const sp=rockSpots(o,pl);if(sp.length)return ask(pl,'rock',`Place asteroid ${i} of ${n}`,'Choose a spot (outlined on the mat; hover a button to highlight it): columns A-E from your left, rows 1-5 from your edge. Asteroids stay beyond range 2 of every edge and beyond range 1 of each other.',sp,a=>{const c=sp.find(c=>c.k===a);o.x=c.p.x;o.y=c.p.y;G.rocks.push(o);lg(pl,`${sideName(pl)} places an asteroid.`);next()})}
+    if(isHuman(pl)){const sp=rockSpots(o,pl);if(sp.length)return askPlace(pl,'rock',`Place asteroid ${i} of ${n}`,'Anywhere beyond range 2 of every edge and beyond range 1 of the other asteroids, turned any way.',{kind:'rock',rock:o,b:o.r*2},sp,null,p=>{o.x=p.x;o.y=p.y;o.rot=p.h;G.rocks.push(o);lg(pl,`${sideName(pl)} places an asteroid.`);next()})}
     aiPlace(o);next()};
   next()}
+// first game: no computer-placed rock right in front of a ship's start
+function nearStart(o){const P=rockPoly(o);return G.ships.some(s=>{const C=corners({x:s.x,y:DEPLOY_Y(s),h:s.side===0?Math.PI/2:-Math.PI/2},B(s)+120);return polyOverlap(P,C)})}
 const CLOSE_MM=150;// first-game option (G.close): both squads start this far further in, so the dogfight begins in round 2
 const DEPLOY_Y=s=>{const c=G&&G.close?CLOSE_MM:0;return s.side===0?RANGE-B(s)/2-5+c:MAT-RANGE+B(s)/2+5-c};// the whole base inside range 1 of its own edge (less the first-game push in)
 function deploySpots(){for(const side of [0,1]){const mine=G.ships.filter(s=>s.side===side),n=mine.length;
   mine.forEach((s,k)=>Object.assign(s,{x:MAT/2+(k-(n-1)/2)*Math.min(170,(MAT-160)/Math.max(1,n)),y:DEPLOY_Y(s),h:side===0?Math.PI/2:-Math.PI/2}))}}
 function deploy(k){const I=s=>s.side===G.init?0:1;const order=G.ships.slice().sort((a,b)=>(psOf(a)-psOf(b))||(I(a)-I(b)));const placed=[];// ascending pilot skill, initiative first on ties
   for(const s of order)if(isHuman(s.side))s.flags.unplaced=true;// still in the hangar: shown at a default spot, not yet on the mat
-  seqEach(order,(s,nx)=>{if(!isHuman(s.side)){placed.push(s);return nx()}
+  seqEach(order,(s,nx)=>{if(!isHuman(s.side)){aiTurnStart(s);placed.push(s);return nx()}
     const b=B(s),spots=[];for(let i=0;i<9;i++){const x=b/2+4+(MAT-b-8)*i/8;const p={x,y:DEPLOY_Y(s),h:s.h};if(!placed.some(o=>o.side===s.side&&polyOverlap(corners(p,b),corners(o,B(o)))))spots.push({k:'x'+i,l:`Spot ${s.side===0?i+1:9-i}`,p,b})}
     if(!spots.length){s.flags.unplaced=false;placed.push(s);return nx()}
-    ask(s.side,'deploy',`Deploy ${s.name}`,`Place ${s.name} (pilot skill ${psOf(s)}) along your edge (spots 1-9 from your left), within range 1 of it, facing the enemy. Ships deploy from the lowest pilot skill up.`,spots.sort((a,b)=>+a.l.slice(5)-+b.l.slice(5)),a=>{const c=spots.find(c=>c.k===a);Object.assign(s,c.p);s.flags.unplaced=false;placed.push(s);nx()})},k)}
+    const c0=G.close?CLOSE_MM:0,zone=s.side===0?[0,c0,MAT,RANGE+c0]:[0,MAT-RANGE-c0,MAT,MAT-c0];
+    askPlace(s.side,'deploy',`Deploy ${s.name}`,`Place ${s.name} (pilot skill ${psOf(s)}) anywhere within range 1 of your edge, facing any way. Ships deploy from the lowest pilot skill up.`,{kind:'ship',id:s.id,b,zones:[zone]},spots.sort((a,b)=>+a.l.slice(5)-+b.l.slice(5)),null,p=>{Object.assign(s,{x:p.x,y:p.y,h:normA(p.h)});s.flags.unplaced=false;placed.push(s);nx()})},k)}
 // ---- round flow ----
 function startRound(){if(G.winner)return;G.round++;G.turn=G.round;G.phase='plan';G.step=1;G.touch=[];G.inCombat=false;
-  for(const s of alive()){s.dial=null;s.bumped=false;s.rockHit=false;s.fired=false;s.moved=false;s.acted=false;s.doneR=[];
+  if(G.ms)msRound();
+  for(const s of alive()){s.dial=s.token?0:null;s.bumped=false;s.rockHit=false;s.fired=false;s.moved=false;s.acted=false;s.doneR=[];
     Object.assign(s.flags,{noAtk:false,juke:false,dead:false,bonus:0,skipAct:false,adren:false,second:false,redline:false,redlining:false,gunned:false,gunnerFocus:false,captive:false,psT:null,peek:null})}
   lg(-1,`Round ${G.round}: set your maneuver dials.`);
   for(const k of [0,1])if(!isHuman(k)&&!(typeof NET!=='undefined'&&NET.on&&NET.role==='client'))aiPlan(k);
@@ -98,14 +121,16 @@ function startRound(){if(G.winner)return;G.round++;G.turn=G.round;G.phase='plan'
 function beginActivationLater(){if(!ANIM)beginActivation();else setTimeout(()=>{if(G&&G.phase==='plan'&&[0,1].every(planDone))beginActivation()},AIDELAY)}
 function planDone(k){return alive().filter(s=>s.side===k).every(s=>s.dial!=null)}
 function setDial(s,mi){s.dial=mi;if([0,1].every(planDone))beginActivation();else refresh()}
-function psOrder(asc){const I=s=>s.side===G.init?0:1;return alive().slice().sort((a,b)=>asc?(psOf(a)-psOf(b))||(I(a)-I(b)):(psOf(b)-psOf(a))||(I(a)-I(b)))}// [R3]
+function psOrder(asc){const I=s=>s.side===G.init?0:1;return alive().filter(s=>!s.token).sort((a,b)=>asc?(psOf(a)-psOf(b))||(I(a)-I(b)):(psOf(b)-psOf(a))||(I(a)-I(b)))}// [R3]
 function beginActivation(){G.phase='activate';G.step=2;G.order=psOrder(true).map(s=>s.id);G.oi=0;lg(-1,'All dials set. Ships move from lowest pilot skill up.');
-  seqEach(alive().filter(s=>hasUp(s,'u_spot')),(s,nx)=>exIntel(s,nx),()=>{G.phase='activate';nextActivation()})}// Spotter: start of the Activation phase [#14]
+  seqEach(alive().filter(s=>hasUp(s,'u_spot')),(s,nx)=>exIntel(s,nx),()=>{G.phase='activate';msActivationOr(nextActivation)})}// Spotter: start of the Activation phase [#14]
 function nextActivation(){if(G.winner)return;
   while(G.oi<G.order.length&&!ship(G.order[G.oi]).alive)G.oi++;
   if(G.oi>=G.order.length){beginCombat();return}
   const s=ship(G.order[G.oi]);G.cur=s.id;G.phase='activate';revealAndMove(s)}
 function dialOf(s){return SHIPS[s.type].dial}
+function msActivationOr(k){return G.ms?msActivation(k):k()}
+const dialOK=(s,m)=>!G.ms||msDialOK(s,m);// a mission may forbid some maneuvers
 // reveal: the "when you reveal" choices first (bombs, bank switch, Navigator, Adrenaline Rush), then the stressed-red check on the result [#2]
 function revealAndMove(s){
   if(isIonized(s)){const m={s:1,t:'S',d:0,c:'w'};lg(s.side,`${sname(s)} is ionised and drifts straight 1.`);s.ion=0;s.flags.ionMove=true;proceedMove(s,m);return}
@@ -113,7 +138,7 @@ function revealAndMove(s){
   exReveal(s,dialOf(s)[s.dial],m=>stressCheck(s,m,mm=>proceedMove(s,mm)))}
 // [R4] a stressed ship that reveals a red maneuver flies a non-red one chosen by its opponent (asked when the opponent is human)
 function stressCheck(s,m,k){if(!(s.stress>0&&exColor(s,m).c==='r'))return k(m);
-  const wh=dialOf(s).map((x,i)=>({x,i,e:exColor(s,x)})).filter(o=>o.e.c!=='r');if(!wh.length)return k(m);
+  const wh=dialOf(s).map((x,i)=>({x,i,e:exColor(s,x)})).filter(o=>o.e.c!=='r'&&dialOK(s,o.x));if(!wh.length)return k(m);
   const opp=1-s.side;const fin=o=>{mark('forced');lg(s.side,`${sname(s)} is stressed and can't fly the red ${mText(m)}; ${sideName(opp)} picks ${mText(o.x)} instead.`);k(o.x)};
   if(isHuman(opp))return ask(opp,'forced',`${s.name} is stressed`,`${s.name} revealed a red ${mText(m)} while stressed. Choose any non-red maneuver on its dial for it to fly instead.`,
     wh.map(o=>({k:''+o.i,l:mText(o.x)+(o.e.c==='g'?' (green)':''),p:finalPose(s,B(s),o.x),b:B(s)})),a=>fin(wh.find(o=>''+o.i===a)));
@@ -130,20 +155,22 @@ function executeMove(s,m,done){const b=B(s),p0={x:s.x,y:s.y,h:s.h},L=m.s===0?0:t
   s.x=fin.x;s.y=fin.y;s.h=normA(fin.h);s.moved=true;G.moves.push({id:s.id,m,bump:!!bumpedInto});
   fx('move',{id:s.id,path,m,dur:ANIM?Math.min(1100,450+L*3):0});
   if(bumpedInto){s.bumped=true;G.touch.push([s.id,bumpedInto.id]);lg(s.side,`${sname(s)} bumps into ${sname(bumpedInto)} and skips its action.`);fx('bump',{id:s.id})}
-  if(offBoard(s,b)){destroy(s,`${sname(s)} flies off the battlefield and is lost.`);done();return}
+  if(offBoard(s,b)){if(!(G.ms&&msFlee(s)))destroy(s,`${sname(s)} flies off the battlefield and is lost.`);done();return}
   // obstacles: the template or the final base overlapping a rock [R7]
   const tp=m.s===0?[]:tplPoints(p0,b,m,4),baseP=corners(s,b);const touched=[];
   for(const o of G.rocks){const R=rockPoly(o);const on=polyOverlap(baseP,R);const thru=!on&&tp.some(p=>polyPointDist(p,R)<=TPL_W/2);if(on||thru)touched.push({o,on,d:len(sub(o,p0))})}
   touched.sort((a,b)=>a.d-b.d);// resolve the asteroid nearest the start first; one die per maneuver [R7]
-  if(touched.length&&s.alive){const t=touched[0];s.rockHit=true;const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} ${touched.some(x=>x.on)?'lands on':'flies through'} an asteroid: rolls ${f}.`);fx('rock',{id:s.id,f});// one die per maneuver, however many asteroids it overlaps
-    if(f==='hit')dealDamage(s,1,0,null);else if(f==='crit')dealDamage(s,0,1,null);if(touched.some(x=>x.on))s.flags.noAtk=true}
-  if((bumpedInto||touched.length)&&crit(s,'stunned')&&s.alive){lg(s.side,`${sname(s)}'s concussed pilot takes 1 damage from the jolt.`);dealDamage(s,1,0,null)}
-  if(s.alive)exAfterMove(s,m,bumpedInto,tp);
-  done()}
+  const jolt=()=>{if((bumpedInto||touched.length)&&crit(s,'stunned')&&s.alive){lg(s.side,`${sname(s)}'s concussed pilot takes 1 damage from the jolt.`);return dealDamage(s,1,0,null,after)}after()};
+  const after=()=>s.alive?exAfterMove(s,m,bumpedInto,tp,done):done();
+  if(touched.length&&s.alive){s.rockHit=true;const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} ${touched.some(x=>x.on)?'lands on':'flies through'} an asteroid: rolls ${f}.`);fx('rock',{id:s.id,f});// one die per maneuver, however many asteroids it overlaps
+    if(touched.some(x=>x.on))s.flags.noAtk=true;if(f==='hit'||f==='crit')return dealDamage(s,f==='hit'?1:0,f==='crit'?1:0,null,jolt)}
+  jolt()}
 function afterMove(s,m){if(!s.alive){endActivation(s);return}
   const white=s.flags.ionMove;s.flags.ionMove=false;if(white)s.flags.skipAct=true;/* [W445] an ionised ship flies its forced straight 1 and takes no action */const green=m.c==='g'&&!white;
   if(m.c==='r'&&!white){addStress(s);lg(s.side,`${sname(s)} flies a red maneuver and takes a stress token.`);
-    if(crit(s,'breach')){const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)}'s hull breach strains: rolls ${f}.`);if(f==='hit')dealDamage(s,1,0,null);if(!s.alive){endActivation(s);return}}}
+    if(crit(s,'breach')){const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)}'s hull breach strains: rolls ${f}.`);if(f==='hit')return dealDamage(s,1,0,null,()=>afterStrain(s,green))}}
+  afterStrain(s,green)}
+function afterStrain(s,green){if(!s.alive){endActivation(s);return}
   if(green){if(s.stress>0){s.stress--;lg(s.side,`${sname(s)} flies a green maneuver and clears a stress token.`)}
     if(hasUp(s,'u_tinker')&&s.sh<s.shMax){s.sh++;mark('tinker');lg(s.side,`${sname(s)}'s mech "Tinker" restores a shield.`);fx('shield',{id:s.id,n:0})}}
   flushStress(()=>{if(!s.alive)return endActivation(s);
@@ -156,11 +183,12 @@ function actionStep(s){if(!s.alive||s.flags.skipAct)return endActivation(s);
 function endActivation(s){s.acted=true;s.flags.redlining=false;G.phase='activate';G.oi++;refresh();nextActivationLater()}
 function nextActivationLater(){if(!ANIM)nextActivation();else setTimeout(()=>{if(G)nextActivation()},Math.max(350,AIDELAY*.6))}
 // ---- actions [R8]. A ship can't perform the same action twice in a round, free or not [#10]: s.doneR ----
-function actionsFor(s){const T=SHIPS[s.type],out=[];const done=a=>(s.doneR||[]).includes(a);
+function actionsFor(s){if(s.token)return [];const T=SHIPS[s.type],out=[];const done=a=>(s.doneR||[]).includes(a);
   const acts=crit(s,'noact')?[]:T.acts.concat(exExtraBar(s)).filter((a,i,arr)=>arr.indexOf(a)===i&&!done(a));
   if(!s.flags.redlining){// a Redline action must come from the action bar
     s.ups.forEach((u,i)=>{const U=UPGRADES[u.id];if(U&&U.act&&!u.gone&&!(U.slot==='T'&&crit(s,'wounded'))&&!done(U.act))out.push({a:U.act,l:U.actL,d:U.t,up:i})});
     s.dmg.forEach((x,i)=>{if(x.up&&DAMAGE[x.c].fix&&!done('RP'+i))out.push({a:'RP'+i,l:'Repair: '+DAMAGE[x.c].n,d:DAMAGE[x.c].t})});
+    if(G.ms&&canProtect(s)&&!done('PR'))out.push({a:'PR',l:'Protect',d:'Put an evade token on the envoy shuttle.'});
     const ex=[];exActions(s,ex);ex.forEach(a=>{if(!done(a.a))out.push(a)})}
   for(const a of acts){if(a==='F')out.push({a:'F',l:'Focus',d:'Take a focus token: change all your focus results to hits when attacking, or to evades when defending.'});
     if(a==='E')out.push({a:'E',l:'Evade',d:'Take an evade token: add one evade result when defending.'});
@@ -180,7 +208,7 @@ function actLabel(a,x){if(a.a==='TL')return 'Lock onto '+ship(x).name;if(a.a==='
   if(a.a==='DD')return `Hairpin turn ${x.m.d<0?'left':'right'}`;if(a.a==='BO')return `Boost ${x.m.t==='S'?'straight':x.m.d<0?'left':'right'}`;return a.l}
 // every concrete choice of a list of actions, as {k,a,arg,l,p}
 function actOpts(s,acts){const out=[];for(const a of acts){if(a.targets)a.targets.forEach(t=>out.push({k:a.a+'|'+t,a:a.a,arg:t,l:actLabel(a,t)}));
-  else if(a.opts)a.opts.forEach((o,i)=>out.push({k:a.a+'|'+i,a:a.a,arg:i,l:actLabel(a,o),p:o.p||(o.m?finalPose(s,B(s),o.m):null),b:B(s)}));else out.push({k:a.a,a:a.a,l:a.l})}return out}
+  else if(a.opts)a.opts.forEach((o,i)=>out.push({k:a.a+'|'+i,a:a.a,arg:i,sh:o.sh,dir:o.dir,l:actLabel(a,o),p:o.p||(o.m?finalPose(s,B(s),o.m):null),b:B(s)}));else out.push({k:a.a,a:a.a,l:a.l})}return out}
 function doAction(s,act,arg){if(G.phase!=='action'||G.cur!==s.id)return false;
   if(act==='skip'){lg(s.side,`${sname(s)} holds its course.`);s.flags.redlining=false;endActivation(s);return true}
   return applyAction(s,act,arg,()=>postAction(s,act))}
@@ -191,6 +219,7 @@ function applyAction(s,act,arg,k){const rec=()=>{mark('act:'+act.replace(/\d+$/,
   if(act==='TL'){const t=ship(arg);if(!t||!lockTargets(s).includes(arg))return false;rec();if(pilotHas(t,'kade'))mark('kade');if(rangeOf(baseDist(s,B(s),t,B(t)))>3)mark('writ');lg(s.side,`${sname(s)} locks onto ${sname(t)}.`);acquireLock(s,t,k);return true}
   if(act==='BR'){const o=rollOptions(s)[arg];if(!o)return false;rec();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y});lg(s.side,`${sname(s)} barrel rolls ${o.dir<0?'left':'right'}.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0,roll:true});k();return true}
   if(act==='BO'){const o=boostOptions(s)[arg];if(!o)return false;rec();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});lg(s.side,`${sname(s)} boosts.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0});k();return true}
+  if(act==='PR'){const e=envoy();if(!canProtect(s))return false;rec();e.evade++;lg(s.side,`${sname(s)} covers the envoy shuttle: an evade token.`);fx('token',{id:e.id,k2:'evade'});k();return true}
   if(act==='JK'){rec();s.flags.juke=true;lg(s.side,`${sname(s)}'s mech boosts its agility this round.`);fx('token',{id:s.id,k2:'evade'});k();return true}
   if(act==='MK'){rec();s.flags.dead=true;lg(s.side,`${sname(s)} takes a deadshot focus.`);fx('token',{id:s.id,k2:'focus'});k();return true}
   if(act.startsWith('RP')){const x=s.dmg[+act.slice(2)];if(!x||!x.up)return false;rec();const D=DAMAGE[x.c];const f=ATK_FACES[rnd(8)];const ok=D.fix==='any'||(D.fix==='hit'&&f==='hit')||(D.fix==='hitcrit'&&(f==='hit'||f==='crit'));
@@ -215,20 +244,20 @@ function acquireLock(s,t,k){k=k||(()=>{});
   if(!hasUp(s,'u_fct')){s.tl=t.id;s.tl2=null}else if(s.tl!==t.id){const old=s.tl;s.tl=t.id;if(old)s.tl2=old;else if(s.tl2===t.id)s.tl2=null}
   fx('lock',{id:s.id,to:t.id});exAfterLock(s,t,k)}
 // ---- combat [R10] ----
-function beginCombat(){G.phase='combat';G.step=3;detonateBombs();for(const s of G.ships)s.flags.adren=false;if(checkWin())return;G.inCombat=true;
+function beginCombat(){G.phase='combat';G.step=3;detonateBombs(()=>{for(const s of G.ships)s.flags.adren=false;if(checkWin()){refresh();return}G.inCombat=true;
   flushStress(()=>exStartCombat(()=>{G.phase='combat';
-    for(const s of alive())if(crit(s,'fire')){const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)}'s cockpit fire flares: rolls ${f}.`);if(f==='hit')dealDamage(s,1,0,null)}if(checkWin())return;
-    G.order=psOrder(false).map(s=>s.id);G.oi=0;lg(-1,'Combat: ships fire from highest pilot skill down.');flushStress(()=>{G.phase='combat';nextAttacker()})}))}
+    seqEach(alive().filter(s=>crit(s,'fire')),(s,nx)=>{const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)}'s cockpit fire flares: rolls ${f}.`);if(f==='hit')dealDamage(s,1,0,null,nx);else nx()},()=>{if(checkWin())return;
+    G.phase='combat';G.order=psOrder(false).map(s=>s.id);G.oi=0;lg(-1,'Combat: ships fire from highest pilot skill down.');flushStress(()=>{G.phase='combat';nextAttacker()})})}))})}
 function nextAttacker(){if(G.winner)return;
   while(G.oi<G.order.length){const s=ship(G.order[G.oi]);const psNow=psOf(s);
     // ships destroyed earlier this step at the same pilot skill still fire (simultaneous fire) [R10]
-    if((s.alive||s.flags.dyingPS===psNow)&&!s.fired&&weaponsFor(s).length)break;G.oi++;flushDeaths()}
+    if((s.alive||s.flags.dyingPS===psNow)&&!s.fired&&(weaponsFor(s).length||(G.ms&&scanTargets(s).length)))break;G.oi++;flushDeaths()}
   if(G.winner)return;
   if(G.oi>=G.order.length){flushDeaths();if(!G.winner)endPhase();return}
   const s=ship(G.order[G.oi]);G.cur=s.id;G.phase='target';refresh()}
 function flushDeaths(){const nextPS=G.oi<G.order.length?psOf(ship(G.order[G.oi])):-1;for(const s of G.ships)if(s.flags.dyingPS!=null&&s.flags.dyingPS!==nextPS){s.flags.dyingPS=null;bury(s)}checkWin()}
 // every weapon this ship could fire now, with its legal targets
-function weaponsFor(s){if(s.flags.noAtk||crit(s,'noatk'))return [];const out=[];
+function weaponsFor(s){if(s.token||s.flags.noAtk||crit(s,'noatk'))return [];const out=[];
   const prim={k:'P',n:'Primary weapon',atk:primary(s),rmin:1,rmax:3,arc:s.arc,bonus:true};
   const list=[prim];if(!(G.bonus&&G.bonus.id===s.id))s.ups.forEach((u,i)=>{const U=UPGRADES[u.id];if(U&&U.wpn&&!u.gone){// secondary weapons fire from the front arc only; an auxiliary arc is for the primary weapon [#5]
     const w={k:'U'+i,n:U.n,atk:U.wpn.atk,rmin:U.wpn.r[0],rmax:U.wpn.r[1],arc:U.wpn.arc||'F',need:U.wpn.need,spend:U.wpn.spend,ui:i,bonus:false};const r=exRange(s,w);w.rmin=r[0];w.rmax=r[1];list.push(w)}});
@@ -246,6 +275,7 @@ function shotDice(s,w,t,d){const atk=Math.max(0,w.atk+(w.bonus&&t.rg===1?1:0)+(p
 function defDice(s,d,bonus,rg,obs){let a=agility(d);if(pilotHas(s,'wren'))a=Math.max(0,a-1);// [#15] Wren Talvo lowers the agility value itself, before any bonus dice
   return a+(bonus&&rg===3?1:0)+(obs?1:0)}
 function declare(s,wk,tid){if(G.phase!=='target'||G.cur!==s.id)return false;
+  if(wk==='scan'){if(!G.ms||!scanTargets(s).includes(tid))return false;doScan(s,tid);return true}
   if(wk==='skip'){G.bonus=null;G.again=false;lg(s.side,`${sname(s)} holds fire.`);afterAttackDone(s);return true}
   const w=weaponsFor(s).find(x=>x.k===wk);const t=w&&w.targets.find(x=>x.id===tid);if(!t)return false;
   const d=ship(tid),again=G.again,bonus=G.bonus;G.again=false;G.bonus=null;s.fired=true;mark('wpn:'+w.n);G.phase='combat';
@@ -293,12 +323,12 @@ function applyDAMod(k,sel){exApplyDAMod(k,sel,()=>{fx('mod',{id:G.atk.d});if(!ex
 function atkDone(){const A=G.atk,s=ship(A.a),d=ship(A.d);const n=defDice(s,d,A.bonus,A.rg,A.obs);
   A.def=rollN(DEF_FACES,n);A.defN=n;A.step='dmod';lg(d.side,`${sname(d)} rolls ${n} defense ${n===1?'die':'dice'}: ${diceText(A.def)}.`);G.phase='dmod';refresh()}
 function defMods(){const A=G.atk,d=ship(A.d),out=[];if(d.focus>0&&cnt(A.def,'focus'))out.push({k:'focus',l:'Spend focus',d:`Turn ${cnt(A.def,'focus')} focus into evades.`});
-  if(d.evade>0&&!A.noEvade)out.push({k:'evade',l:'Spend evade token',d:'Add one evade result.'});
+  if(d.evade>0&&!A.noEvade&&!(d.token&&A.used.includes('evade')))out.push({k:'evade',l:'Spend evade token',d:'Add one evade result.'});
   if(pilotHas(d,'kael')&&!A.used.includes('kael')&&cnt(A.def,'focus'))out.push({k:'kael',l:`${d.name}: focus → evade`,d:'Change 1 of your focus results to an evade (free).'});
   exDMods(out);return out}
 function applyDefMod(k,sel){const A=G.atk,d=ship(A.d);const back=()=>{G.phase='dmod';fx('mod',{id:d.id});refresh()};
   if(k==='focus'){mark('dmod:focus');A.def=A.def.map(f=>f==='focus'?'evade':f);lg(d.side,`${sname(d)} spends focus: ${diceText(A.def)}.`);return spendFocus(d,back)}
-  if(k==='evade'){mark('dmod:evade');d.evade--;A.def.push('evade');lg(d.side,`${sname(d)} spends an evade token.`);return back()}
+  if(k==='evade'){mark('dmod:evade');d.evade--;if(d.token)A.used.push('evade');A.def.push('evade');lg(d.side,`${sname(d)} spends an evade token.`);return back()}
   if(k==='kael'){mark('dmod:kael');A.used.push('kael');const i=A.def.indexOf('focus');if(i>=0)A.def[i]='evade';lg(d.side,`${sname(d)} jinks: ${diceText(A.def)}.`);return back()}
   exApplyDMod(k,sel,back)}
 // what the attack would do right now (for the live preview)
@@ -316,14 +346,14 @@ function defDone(){const A=G.atk,s=ship(A.a),d=ship(A.d);const r=preview(A);A.hi
 function afterAttackDone(s){G.atk=null;G.phase='combat';s.fired=true;G.oi++;refresh();if(checkWin())return;nextAttackerLater()}
 // damage: shields first, then cards; crits face up [R12]. With k the damage may stop for questions (Varn Kessik's choice, Brakk crew,
 // Munitions Jam) and k runs when it is done; without k it resolves at once and those choices are decided by the heuristics.
-function dealDamage(d,hits,crits,src,k,o){o=o||{};if(!d.alive&&d.flags.dyingPS==null){if(k)k();return}
+function dealDamage(d,hits,crits,src,k,o){o=o||{};if(!d.alive&&d.flags.dyingPS==null){if(k)k();return}if(d.token){hits+=crits;crits=0}// the envoy shuttle never takes a faceup card
   let sh=Math.min(d.sh,hits+crits);const shH=Math.min(sh,hits);hits-=shH;sh-=shH;const shC=Math.min(sh,crits);crits-=shC;d.sh-=shH+shC;
   if(shH+shC)fx('shield',{id:d.id,n:shH+shC});
   const cards=[];for(let i=0;i<hits;i++)cards.push(false);for(let i=0;i<crits;i++)cards.push(true);let i=0;
   const next=()=>{if(i)destroyCheck(d,src);// destroyed as soon as the damage reaches the hull
     if(i<cards.length&&(d.alive||d.flags.dyingPS!=null))return dealOne(d,cards[i++],src,!!k,o,next);if(cards.length)fx('hull',{id:d.id,n:cards.length});if(k)k()};next()}
 // one faceup damage card dealt straight to the ship, past its shields (Plasma Bombs) [#6]
-function dealCardDirect(d,src){if(!d.alive)return;dealOne(d,true,src,false,{},()=>{fx('hull',{id:d.id,n:1});destroyCheck(d,src)})}
+function dealCardDirect(d,src,k){if(!d.alive)return k&&k();dealOne(d,!d.token,src,!!k,{},()=>{fx('hull',{id:d.id,n:1});destroyCheck(d,src);if(k)k()})}
 // drawn cards wait in G.limbo while a question about them is open, so the deck count stays whole
 const hold=c=>{(G.limbo=G.limbo||[]).push(c);return c},unhold=c=>{const i=(G.limbo||[]).indexOf(c);if(i>=0)G.limbo.splice(i,1);return c};
 function dealOne(d,faceup,src,inter,o,k){const human=side=>inter&&isHuman(side);
@@ -342,9 +372,9 @@ function dealOne(d,faceup,src,inter,o,k){const human=side=>inter&&isHuman(side);
     return pick(aiMaarek(three))}
   place(hold(drawDamage()))}
 function destroyCheck(d,src){if(hullDmg(d)>=d.hull&&d.alive&&exDelayDeath(d)){if(!d.flags.doomed){d.flags.doomed=true;mark('grudge');lg(d.side,`${sname(d)} is crippled but keeps fighting until the end of combat!`)}return}
-  if(hullDmg(d)>=d.hull&&d.alive){const same=G.inCombat&&!!src&&psOf(src)===psOf(d);destroy(d,`${sname(d)} is destroyed!`,same)}}
+  if(hullDmg(d)>=d.hull&&d.alive){const same=G.inCombat&&!!src&&!d.token&&psOf(src)===psOf(d);destroy(d,`${sname(d)} is destroyed!`,same)}}
 function critNow(d,x,inter,k){k=k||(()=>{});const K=DAMAGE[x.c].k;
-  if(K==='minor'){x.up=false;const f=ATK_FACES[rnd(8)];lg(d.side,`${sname(d)}: secondary blast rolls ${f}.`);if(f==='hit')dealDamage(d,1,0,null);return k()}
+  if(K==='minor'){x.up=false;const f=ATK_FACES[rnd(8)];lg(d.side,`${sname(d)}: secondary blast rolls ${f}.`);if(f==='hit'){if(inter)return dealDamage(d,1,0,null,k);dealDamage(d,1,0,null)}return k()}
   if(K==='thrust'){x.up=false;addStress(d);return k()}
   if(K==='munitions'){x.up=false;const ws=d.ups.filter(u=>!u.gone&&UPGRADES[u.id].wpn);const lose=u=>{if(u){u.gone=true;lg(d.side,`${sname(d)} loses its ${UPGRADES[u.id].n}.`)}k()};
     if(ws.length>1&&inter&&isHuman(d.side))return ask(d.side,'munitions','Munitions Jam','Choose the secondary weapon to discard.',ws.map(u=>({k:u.id,l:UPGRADES[u.id].n})),a=>lose(ws.find(u=>u.id===a)));
@@ -354,9 +384,9 @@ function drawDamage(){if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[]}if(!G.
 // a destroyed ship's damage cards go to the discard pile [#24] (a ship still due to fire simultaneously keeps them until it has fired)
 function bury(s){if(s.deadHull!=null)return;s.deadHull=s.dmg.reduce((a,x)=>a+(x.up&&DAMAGE[x.c].k==='direct'?2:1),0);for(const x of s.dmg)G.disc.push(x.c);s.dmg=[]}
 function destroy(s,text,simultaneous){s.alive=false;for(const o of G.ships){if(o.tl===s.id)o.tl=o.tl2||null,o.tl2=null;else if(o.tl2===s.id)o.tl2=null}// locks on a destroyed ship go away
-  if(simultaneous&&!s.fired)s.flags.dyingPS=psOf(s);else bury(s);lg(s.side,text);fx('boom',{id:s.id});if(!simultaneous)checkWin()}
+  if(simultaneous&&!s.fired)s.flags.dyingPS=psOf(s);else bury(s);if(G.ms)msLost(s);lg(s.side,text);fx('boom',{id:s.id});if(!simultaneous)checkWin()}
 // both last ships destroyed together: the initiative player wins [#9]
-function checkWin(){if(G.winner)return true;const a=[0,1].map(k=>G.ships.some(s=>s.side===k&&(s.alive||s.flags.dyingPS!=null)));
+function checkWin(){if(G.winner)return true;if(G.ms)return msCheck();const a=[0,1].map(k=>G.ships.some(s=>s.side===k&&(s.alive||s.flags.dyingPS!=null)));
   if(a[0]&&a[1])return missionCheck();
   if(!a[0]&&!a[1]){const w=G.init;G.winner='P'+(w+1);G.winText=`${sideName(w)} wins: both squadrons were destroyed together, and ${sideName(w)} has initiative.`}else{const w=a[0]?0:1;G.winner='P'+(w+1);G.winText=`${sideName(w)} wins: every enemy ship is destroyed.`}
   G.phase='over';G.step=5;lg(-1,G.winText);return true}
@@ -368,21 +398,22 @@ function missionCheck(){const clock=G.ex.clockMin&&G.t0&&G.phase==='end'&&Date.n
     G.winner=w<0?'draw':'P'+(w+1);G.winText=w<0?`Time: a draw on points destroyed (${sc[0]} each).`:`Time: ${sideName(w)} wins on points destroyed (${sc[w]} to ${sc[1-w]}).`;G.phase='over';G.step=5;lg(-1,G.winText);return true}return false}
 function endPhase(){G.phase='end';G.step=4;G.inCombat=false;for(const s of alive())if(s.flags.doomed&&hullDmg(s)>=s.hull)destroy(s,`${sname(s)} finally breaks apart.`);if(checkWin()){refresh();return}
   for(const s of alive()){if(!exKeepFocus(s))s.focus=0;else if(s.focus)mark('kite');s.evade=0;s.flags.juke=false;s.flags.dead=false;s.flags.allin=false;s.flags.psT=null}// [R13] unused focus/evade tokens are removed; target locks stay
-  exEndPhase(()=>{G.phase='end';if(!checkWin()){lg(-1,`End of round ${G.round}.`);if(ANIM)setTimeout(()=>{if(G&&!G.winner)startRound()},AIDELAY*.8);else startRound()}refresh()})}
+  exEndPhase(()=>(G.ms?msReinforce:k=>k())(()=>{G.phase='end';if(!checkWin()){lg(-1,`End of round ${G.round}.`);if(ANIM)setTimeout(()=>{if(G&&!G.winner)startRound()},AIDELAY*.8);else startRound()}refresh()}))}
 // ---- one entry point for every player action: UI clicks, 3D clicks, keys, network, tests ----
 function validMoves(side){if(!G||G.winner)return [];const out=[];
-  if(G.phase==='plan'){for(const s of alive().filter(x=>x.side===side&&x.dial==null))dialOf(s).forEach((m,i)=>out.push({act:'dial',ship:s.id,m:i}));return out}
+  if(G.phase==='plan'){for(const s of alive().filter(x=>x.side===side&&x.dial==null))dialOf(s).forEach((m,i)=>{if(dialOK(s,m))out.push({act:'dial',ship:s.id,m:i})});return out}
   if(G.phase==='ask'){if(G.q&&G.q.side===side)G.q.opts.forEach(o=>out.push({act:'ask',k:o.k}));return out}
   if(G.phase==='damod'){if(G.atk&&ship(G.atk.d).side===side){exDAMods().forEach(m=>out.push({act:'damod',k:m.k}));out.push({act:'damod',k:'done'})}return out}
   if(G.phase==='dmod'){if(G.atk&&ship(G.atk.d).side===side){defMods().forEach(m=>out.push({act:'dmod',k:m.k}));out.push({act:'dmod',k:'done'})}return out}
   const s=G.cur&&ship(G.cur);if(!s||s.side!==side)return [];
   if(G.phase==='action'){for(const a of actionsFor(s)){if(a.targets)a.targets.forEach(t=>out.push({act:'action',a:a.a,arg:t}));else if(a.opts)a.opts.forEach((o,i)=>out.push({act:'action',a:a.a,arg:i}));else out.push({act:'action',a:a.a})}out.push({act:'action',a:'skip'})}
-  if(G.phase==='target'){for(const w of weaponsFor(s))for(const t of w.targets)out.push({act:'fire',w:w.k,t:t.id});out.push({act:'fire',w:'skip'})}
+  if(G.phase==='target'){for(const w of weaponsFor(s))for(const t of w.targets)out.push({act:'fire',w:w.k,t:t.id});if(G.ms)for(const t of scanTargets(s))out.push({act:'fire',w:'scan',t});out.push({act:'fire',w:'skip'})}
   if(G.phase==='amod'){atkMods().forEach(m=>out.push({act:'amod',k:m.k}));out.push({act:'amod',k:'done'})}
   return out}
 function sideToAct(){if(!G||G.winner)return -1;if(G.phase==='plan'){const k=[0,1].find(k=>!planDone(k));return k==null?-1:k}if(G.phase==='ask')return G.q?G.q.side:-1;if(G.phase==='dmod'||G.phase==='damod')return ship(G.atk.d).side;const s=G.cur&&ship(G.cur);return s&&['action','target','amod'].includes(G.phase)?s.side:-1}
 function performMove(mv,side){if(side==null)side=sideToAct();if(!G)return {success:false,error:'no game: call newGame() first'};
   if(G.winner)return {success:false,error:'the game is over'};
+  if(mv&&mv.act==='place'){const why=G.phase!=='ask'||!G.q||G.q.side!==side?'Nothing to place':placeWhy(G.q,mv.x,mv.y,mv.h);if(why)return {success:false,error:why};resolveAsk({x:mv.x,y:mv.y,h:normA(mv.h)});return {success:true,state:render_game_to_text(side)}}
   const ok=validMoves(side).some(v=>JSON.stringify(v)===JSON.stringify(mv));
   if(!ok)return {success:false,error:`illegal move ${JSON.stringify(mv)} for side ${side} in phase ${G.phase}; legal: ${JSON.stringify(validMoves(side).slice(0,6))}${validMoves(side).length>6?'…':''}`};
   if(mv.act==='dial')setDial(ship(mv.ship),mv.m);
@@ -395,7 +426,7 @@ function performMove(mv,side){if(side==null)side=sideToAct();if(!G)return {succe
   return {success:true,state:render_game_to_text(side)}}
 // what one side may see: enemy dials stay hidden until revealed
 function getPlayerView(g,side){const v=JSON.parse(JSON.stringify(g));v.ships.forEach(s=>{if(s.side!==side&&g.phase==='plan'&&s.dial!=null)s.dial='set'});v.deck=v.deck.length;v.rng=null;return v}
-function render_game_to_text(side){if(!G)return '{}';if(side==null)side=0;const v=getPlayerView(G,side);return JSON.stringify({round:v.round,phase:v.phase,cur:v.cur,winner:v.winner,q:v.q&&{key:v.q.key,side:v.q.side,opts:v.q.opts.length},
+function render_game_to_text(side){if(!G)return '{}';if(side==null)side=0;const v=getPlayerView(G,side);return JSON.stringify({round:v.round,phase:v.phase,cur:v.cur,winner:v.winner,ms:v.ms&&{k:v.ms.k,dis:v.ms.dis,sats:v.sats},q:v.q&&{key:v.q.key,side:v.q.side,opts:v.q.opts.length},
   ships:v.ships.map(s=>({id:s.id,side:s.side,n:s.name,ps:s.ps,x:Math.round(s.x),y:Math.round(s.y),h:+s.h.toFixed(2),hull:s.hull-(s.alive?s.dmg.reduce((a,x)=>a+(x.up&&DAMAGE[x.c].k==='direct'?2:1),0):s.deadHull||0),sh:s.sh,st:s.stress,f:s.focus,e:s.evade,ion:s.ion,tl:s.tl,tl2:s.tl2,dial:s.dial,alive:s.alive})),
   atk:v.atk&&{a:v.atk.a,d:v.atk.d,dice:v.atk.dice,def:v.atk.def},valid:validMoves(side).length})}
 // rules that must always hold (called by the test scripts every tick)

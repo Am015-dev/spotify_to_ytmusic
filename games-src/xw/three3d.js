@@ -438,7 +438,7 @@ function drawGuides(){clearGuides();if(!G)return;const sel=UI.sel&&ship(UI.sel);
   {const who=G.phase==='target'?ship(G.cur):UI.showArcs?sel:null;/* the firing arc only while choosing a shot, or when the player switched arcs on */
     if(who&&who.alive&&(UI.showArcs||humanTurn())&&!(typeof BF!=='undefined'&&BF.wave))V3.guide.add(arcFan(who,who.arc,3,sideCol3(who.side).trim))}
   if(G.phase==='action'&&sel&&G.cur===sel.id&&UI.hoverAct){const a=actionsFor(sel).find(x=>x.a===UI.hoverAct.a);if(a&&a.opts)a.opts.forEach((o,i)=>{if(UI.hoverAct.i!=null&&UI.hoverAct.i!==i)return;V3.guide.add(outline(o.p,B(sel),0x1457d9,.9))})}
-  if(G.phase==='ask'&&G.q)G.q.opts.forEach((o,i)=>{if(!o.p)return;const on=UI.hoverAct&&UI.hoverAct.a==='Q'&&UI.hoverAct.i===i;V3.guide.add(outline(o.p,o.b||40,0x1457d9,on?.95:.35))});
+  if(G.phase==='ask'&&G.q&&!G.q.free)G.q.opts.forEach((o,i)=>{if(!o.p||o.sh!=null)return;const on=UI.hoverAct&&UI.hoverAct.a==='Q'&&UI.hoverAct.i===i;V3.guide.add(outline(o.p,o.b||40,0x1457d9,on?.95:.35))});
   if(G.phase==='target'&&G.cur){const s=ship(G.cur);for(const w of weaponsFor(s))for(const t of w.targets){V3.guide.add(laneMesh(W(t.q.x,t.q.y,2),W(t.p.x,t.p.y,2),t.obstructed?0xffcc55:0xff5566))}}}
 function myPlanShip(s){return G.phase==='plan'&&isHuman(s.side)&&s.side===planSide()}
 // ---- labels ----
@@ -539,7 +539,7 @@ function dieMesh(kind,face){const col=kind==='atk'?['#e1283c','#7a0a18','#fff4ea
 function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=true;if(V3.soft&&!V3.pinned)return;/* software GL: each readback blocks ~0.25 s and delays the first taps */
   // ship art for the pilot cards (one per model and faction colour set)
   V3.art={};const scam=new THREE.PerspectiveCamera(28,1,.1,80);scam.position.set(4.2,3.4,8.2);scam.lookAt(0,-.2,0);
-  const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1,2])todo.push([t,col])}
+  const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1])todo.push([t,col])}
   const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=(MODELS[T.model]||MODELS.lance)(FACCOL[col]);const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar(5.2/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
       V3.art[t+':'+col]=portrait(m,scam,160)}catch(e){}setTimeout(next,16)};
   if(!V3.soft||V3.pinned)setTimeout(next,200)}

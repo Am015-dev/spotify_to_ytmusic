@@ -8,17 +8,16 @@
     UI.lastRes = null; UI.camp = def; UI.fin = 0; UI.ov = null; UI.sub = ''; window.EC_NOSAVE = 1;
     if (def.setup && def.setup.tutorial) { UI.tutStart(); return; }
     var o = JSON.parse(JSON.stringify(def.setup || {}));
-    if (def.easy) o.hpPct = Math.min(o.hpPct || 100, 80);
+    if (def.easy) { o.gentle = 1; o.hpPct = Math.min(o.hpPct || 100, 80) * .8; }
     E.newGame(o); UI.mode = 'game'; UI.sel = -1; UI.render();
   }
   UI.campStart = start;
   document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('.gxc-score'); if (b) b.setAttribute('data-opened', String(Date.now())); }, true);
   if (typeof GXC === 'undefined' || !window.CAMPAIGN) return;
-  // R29: only Act 1 chapters ship (acts 2-3 still use shelf-made foes). ?story=all shows the rest for testing. The Monk unlock moves to chapter 3.
+  // Only the act 1 chapters ship: chapters 4-10 start in a later act with a starter deck and are not balanced on the table numbers. ?story=all shows them for testing.
   window.EC_STORY_ALL = /[?&]story=all/.test(location.search);
   if (!window.EC_STORY_ALL) {
-    var CA = window.CAMPAIGN, late = CA.chapters.filter(function (c) { return c.act > 1; }), last1 = CA.chapters.filter(function (c) { return c.act === 1; }).pop();
-    late.forEach(function (c) { (c.unlock || []).forEach(function (u) { if (u.type === 'portrait' && last1) last1.unlock.push(u); }); });
+    var CA = window.CAMPAIGN;
     CA.chapters = CA.chapters.filter(function (c) { return c.act === 1; });
     CA.acts = CA.acts.map(function (a) { return a.act === 1 ? Object.assign({}, a, { blurb: a.blurb + ' More chapters are coming soon.' }) : a; });
   }

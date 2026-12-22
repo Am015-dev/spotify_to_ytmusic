@@ -1,92 +1,100 @@
-# Emberclimb rules checklist (W434)
+# Emberclimb rules checklist
 
-Source: the printed rulebook of the tabletop game this adapts (cooperative roguelike deckbuilder, 1-4 heroes, three acts plus an optional
-fourth), from a rule summary read on 8 Nov 2026 plus the notes in `rules-notes.md`. Pure-number tabletop values are multiplied by
-`D.SCALE = 3` (damage, Weak, Wrath, Shiv, Rest, Block cap); counts, caps on tokens and energy are not scaled. One gold unit in the printed
-rules = 25 gold here (card removal 3 units = 75 gold, already the shelf value).
-Each rule has one assertion in `logic-test.js` (`node logic-test.js`, id = number). "Optional" rules are marked; "NB" = not built, with the reason.
-Rules whose exact text I could not confirm (the solo-start die effect, the opening blessing options, Act IV key details) are left out rather than guessed.
+One line = one test in `rules-test.js` (same words, run `node rules-test.js`). Source of the rules: the publisher's rule book, see `rules-notes.md`.
+This list replaces the 70 rules of Nov 2026, which were written for numbers times 8 and one act.
 
-## Turn and resources
-1. Start of a hero's turn: Energy resets to 3 (unspent Energy is not carried), Block resets to 0, draw 5.
-2. There is no hand size limit.
-3. If the draw pile is empty when drawing, shuffle the discard pile into a new draw pile.
-4. End of turn: the hand is discarded, except Retain cards which stay.
-5. Ethereal cards still in hand at end of turn are Exhausted.
-6. Exhaust removes a card until the end of combat (it is back in the deck for the next fight).
-7. Energy maximum is 6 (Miracles may go above only to pay for a card).
-8. Block maximum for a hero is 20 x SCALE = 60.
-9. Enemy Block is removed at the start of that enemy's turn (it protects through the heroes' turn only).
-10. Block stops attack damage point for point, but not "lose X HP" effects.
-11. Strength: +1 damage per hit per point; maximum 8 for heroes.
+1. cards in the box
+2. two copies of every common, 15 rares, 2 tokens per hero
+3. relics, boss relics, potions, blessings, events
+4. encounter, elite and boss decks
+5. no deck of act 2 or 3 re-uses an act 1 elite or boss
+6. starter decks and HP
+7. no Frail (not in the table game)
+8. solo: 2 gold and the solo die
+9. blessing: the red gift, then one of three
+10. four heroes, four rows
+11. Easy is a named choice, never the default
+12. turn: 3 energy, 5 cards, Block gone
+13. no hand limit; the discard pile becomes the draw pile
+14. hand is discarded, Dazed exhausts, Retain stays
+15. caps: 6 energy, 20 Block, 8 Strength, 3 Weak, 5 Shivs, 5 Miracles
+16. 30 Poison on all foes together
+17. heroes play in any order inside one turn
+18. Strength adds to every hit, Vulnerable doubles after it, one token per card
+19. Weak: -1 per hit, one token per card, not spent by Skills
+20. Weak against Vulnerable: neither counts, both lose one
+21. a changed hit says why
+22. Poison: 1 HP per token at the end of the heroes turn, through Block, tokens stay
+23. a foe tokens land after its own hit
+24. Dazed go on top of the draw pile, Burn and slime into the discard pile
+25. a Burn in hand: 1 damage at the end of the turn, Block helps
+26. strike 1, defend 1
+27. attack numbers
+28. upgraded attack numbers
+29. Block numbers
+30. costs
+31. great blade: each Strength counts 3 (5 upgraded)
+32. damage equal to Block; Block doubled; Strength doubled
+33. Strength until the end of the turn
+34. X cards
+35. play limits
+36. perfected: +1 per other strike in hand
+37. lost HP this fight: 3 cost becomes 1
+38. Exhaust chain: draw, Block and row damage
+39. Skills cost 0 and Exhaust
+40. played twice: the next Attack only, one doubling per card
+41. discard for a reason
+42. Shivs: separate 1-damage attacks, kept between turns, one Vulnerable each
+43. finisher counts the other attacks
+44. orbs: start with Lightning; end of turn 1 / 1 Block; evoked 2 / 1 / 3
+45. full orb slots: evoke one of your choice first
+46. orb damage is not a hit: no Strength, no Vulnerable
+47. Wrath +1 per hit and 1 damage at the end of the turn (Block helps); Calm gives 2 energy
+48. a stance you are in is not entered again
+49. one Miracle at the start; a Miracle may pass the 6 energy
+50. Scry: discard any of the top cards, order stays
+51. Retain bonus
+52. Curses: end of turn effects; one that cannot be removed
+53. die relics fire on their number only
+54. solo die on a 6: trigger one of your die relics or its own Block
+55. die changers come before the foes choose, once per room
+56. boss relics that give energy take something away
+57. potions
+58. sprite in the jar: 0 HP becomes 2
+59. 3 potions per hero, 2 from ascension 4
+60. printed foe cards
+61. elite and boss HP per number of heroes
+62. guards: 3 foes per hero
+63. one encounter card per hero, its summons in the same row
+64. elites and bosses hit every hero
+65. a foe hits the hero of its row; heroes may change rows
+66. row attacks: one row and always the boss
+67. angry elite: 1 damage per Skill from turn 2, Block helps
+68. curl: 2 Block the first time it is hurt
+69. split boss: dead boss does nothing, three slimes per row next round
+70. mode shift: Block left = 6 damage; Block broken = no attack, attacks on it cost 1
+71. collector fills up to two lamps per hero
+72. hour boss: 5, 4, 3 cards; comes back once at half
+73. any hero at 0 HP: the party loses; optional rule for bosses
+74. reward: 3 cards, the rest to the bottom of the deck
+75. a Gilded Token shows the top rare instead
+76. elite: gold, a relic per hero, a card (upgraded from act 2)
+77. boss: 3 gold, 3 rare cards, boss relics 3 (solo) or heroes + 1
+78. campfire: heal 3 or upgrade; treasure: a relic each
+79. merchant: 2 / 3 / 6 for cards, 3 relics (first -1), 3 potions, removal 3 once each
+80. transform: a card leaves, the top reward card comes; not for Curses
+81. act change: full heal, new board, new decks
+82. the act board: first a fight, treasure row in the middle, campfires before the boss
+83. stop after any act
+84. finale: three keys, rest, merchant, heart
+85. without the keys the climb ends after act 3
+86. ascension 1 to 13
+87. every card line is 9 words or fewer, every upgrade changes the card
+88. state is plain data and survives saving
+89. discarding a potion is never offered to bots
+90. story chapters start as written
+91. unlock sheet: 1 box per boss + 1, own boxes first (1, 3, 4), then colourless 3, finale 5
+92. unlock as you go: packs, colourless deck and their events stay out until opened
+93. choose your relic: the first hero may take the second relic
 
-## Debuffs and damage
-12. Vulnerable doubles each hit (after Strength); maximum 3 tokens; one token lost per whole attack.
-13. Weak: each hit deals SCALE (3) less, minimum 0; maximum 3 tokens; one token lost per whole attack (multi-hit / all-enemy attacks spend one).
-14. A Weak attacker hitting a Vulnerable target: neither effect applies; attacker loses 1 Weak and target loses 1 Vulnerable.
-15. Vulnerable on a hero is spent once per whole enemy attack action (all hits doubled), and a Weak enemy hits for SCALE less per hit.
-16. An all-enemies attack removes Vulnerable from every enemy it hit, but only one Weak from the attacker.
-17. Poison: at the end of the heroes' turn each poisoned enemy loses 1 HP per token; it ignores Block; tokens do not decrease.
-18. Poison cannot exceed 30 tokens across all enemies (extra is ignored).
-19. Poison can kill an enemy, and killing the last enemy ends the fight in a win.
-
-## Class mechanics
-20. Shiv: a separate 1-damage (SCALE 3) attack, affected by Strength, Weak and Vulnerable; a hero holds at most 5; none at combat start.
-21. Miracle: spend one for 1 Energy; maximum 5 held.
-22. Scry X: look at the top X cards of the draw pile, discard any, put the rest back in the same order; never more than the draw pile holds and never reshuffles.
-23. Orbs (Automaton): 3 slots; Channel into a full row evokes the first orb, then adds the new one; orbs vanish at the end of combat.
-24. Lightning orb passive at turn end hits an enemy; Frost orb passive at turn end gives Block; Dark grows each turn end; Focus raises every orb number.
-25. Stance (Monk): every combat starts Neutral; no stance carries between fights.
-26. Wrath: +SCALE damage per hit dealt; damage taken is not raised.
-27. Ending a turn in Wrath costs SCALE HP, and Block can prevent it (it is damage, not HP loss).
-28. Leaving Calm gives 2 Energy; entering the stance you are already in does nothing.
-29. Retain: a Retained card stays in hand at end of turn (see 4).
-
-## Enemies and combat
-30. One shared die is rolled once per round before the heroes act; die-based enemy actions follow the result (1-2 / 3-4 / 5-6).
-31. Each enemy sits in a hero's row and attacks that hero; an area action hits every hero.
-32. Enemies act after all heroes, in order from the first enemy to the last (bosses last).
-33. An Encounter room has one enemy per hero (one Encounter card drawn per player). NB: the shelf's encounter groups hold 1-3 enemies whatever the party size; changing it re-balances all nine story chapters.
-34. A boss fight uses the act's boss; acts 2 and 3 use a different boss from the one beaten.
-35. Enemy HP: elites and bosses print HP per hero (x heroes); normal foes have flat HP, one card per hero (R24, tabletop cards).
-36. Hero starting HP differs per class (80 / 70 / 75 / 72 here) and each starts with the class starter deck and relic.
-
-## Death and victory
-37. If any hero reaches 0 HP the whole party loses at once.
-38. Last Stand (OPTIONAL): in a boss fight survivors continue after a death and the party cannot advance to the next act. NB: optional rule, not built.
-39. Victory: defeat the final boss; the player may stop after any act (engine move `stop`; the UI has no button for it yet, W420).
-
-## Map rooms
-40. Rest site: each hero chooses Rest (heal 3 x SCALE = 9 HP) or Smith (upgrade one card); one action per hero.
-41. Treasure: each hero gains one relic.
-42. Elite: the winners get a relic, and every hero gets a card reward with one rare.
-43. Merchant: 3 relics and 3 potions on sale, 3 class cards per hero, plus 3 colourless cards; the top-left relic and potion are one gold unit (25) cheaper.
-44. Merchant card prices: common 2, uncommon 3, rare 6 gold units (50 / 75 / 150), no random extra.
-45. Card removal costs 3 gold units (75) and each hero may remove one card per Merchant visit.
-46. Event: every hero resolves the chosen option (a curse or a card reward goes to each hero). Limit: options that ask the player to pick a card (upgrade / remove) still apply to the first hero only.
-47. Heroes share one gold pool, so one can pay for another.
-
-## Rewards
-48. Card reward: reveal 3 from the hero's card rewards deck (commons + uncommons), take 1 or skip; unpicked cards go back and the deck is reshuffled.
-49. Boss reward: 3 rare cards; boss relics: heroes + 1 revealed (3 solo), each hero may take one.
-50. Each hero may carry at most 3 potions (so 6 for two heroes).
-51. Potion reward: one potion is drawn, take it or skip.
-52. Upgrading a card makes it strictly better.
-
-## Acts and campaign
-53. Acts 2 and 3 start with a full heal, a new map and a new boss.
-54. Three acts are available in one run (`acts` up to 3).
-55. Story campaign: each chapter's setup (heroes, floors, boss, starting relic, enemy HP %) is applied exactly by `newGame`.
-56. Story campaign: the chapter map has exactly `floors` floors before a boss, and that boss is the chapter boss.
-57. Story campaign: "make it easier" lowers enemy HP to at most 80% (camp.js rule applied to the chapter options).
-58. Ascension levels 1-13 (lose max HP, potion limit 2, starting curse, small post-boss heal, dearer removal, start damaged...). OPTIONAL. NB: not built.
-59. Act IV (Ruby / Sapphire / Emerald keys, extra elite and final boss). OPTIONAL. NB: not built.
-60. Transform (remove a non-curse card, gain the top card of the rewards deck). NB: not built, no event or room offers it.
-
-## Run structure (W494, from the video game the tabletop game comes from)
-61. Opening blessing: before floor 1 the party takes one free gift (8 max HP, 100 gold, a rare card, or a relic for 10 HP), then picks a floor-1 room.
-62. The rare-card blessing adds one rare class card to the deck.
-63. Event rooms draw from 12 events (the opening blessing is never drawn in a ? room).
-64. Events can sell potions; potions never exceed the potion slots.
-65. An event upgrade asks which card and upgrades exactly that one.
-66. Quick play is a full run by default: 3 acts, each ending with its boss, starting with the blessing.
+Not built: daily climb and achievements (no rules of play). Aim of end-of-turn orbs, own belt per hero: see "Still ours" in `rules-notes.md`.

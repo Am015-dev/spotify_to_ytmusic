@@ -56,3 +56,12 @@ Card data re-checked against the original card list. The UNSURE cost lines above
 
 ## Not built
 Online play, campaign (see HANDOFF.md). Sound and the first-game guide were added in R2 (HANDOFF-R2.md).
+
+## Card by card against the rule book (22 Dec 2026)
+Source kind: the picture list of all cards and the wonder texts in the published rule book (public PDF).
+| Published | Ours | Differences |
+|---|---|---|
+| 23 + 23 + 20 cards and 7 guilds: cost, points, shields, symbols, goods, prices, coins, free-build links | the same 73 | 0 |
+| 12 wonder effects | the same 12 | 0 |
+| Wonder costs | not printed in that list; the one given as an example (3 clay, 1 glass) agrees | 11 unchecked |
+Left out: the two expansions; the rules page says so.

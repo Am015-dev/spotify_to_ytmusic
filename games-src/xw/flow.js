@@ -106,16 +106,16 @@ function mvWords(m){return m.s===0?'Full stop':m.t==='S'?`Straight ${m.s}`:m.t==
 const colWords=c=>c==='g'?'green = easy, clears a stress token':c==='r'?'red = hard, gives a stress token (no action while stressed)':'white = normal';
 function rockHits(s,m){const key=[G.round,s.id,s.x,s.y,s.h,m.s,m.t,m.d||0].join('|');const C=UI.rhC=(UI.rhC&&UI.rhC.g===G)?UI.rhC:{g:G,v:{}};if(key in C.v)return C.v[key];return C.v[key]=rockHits0(s,m)}
 // the final pose leaves the mat: the ship is destroyed (marked red "off mat!" on every dial)
-function offMat(s,m){return offBoard(finalPose(s,B(s),m),B(s))}
+function offMat(s,m){const p=finalPose(s,B(s),m);return offBoard(p,B(s))&&!(G.ms&&msFleeOK(s,p))}// leaving that wins a mission is no danger
 // a move the ★ must never pick while any safe move exists: off the mat, onto or through a rock, or a red while stressed
-function unsafeMv(s,m){return offMat(s,m)||rockHits(s,m)>0||(exColor(s,m).c==='r'&&!!s.stress)}
+function unsafeMv(s,m){return offMat(s,m)||rockHits(s,m)>0||(exColor(s,m).c==='r'&&!!s.stress)||!dialOK(s,m)}
 function rockHits0(s,m){const b=B(s),p=finalPose(s,b,m);if(G.rocks.some(o=>polyOverlap(corners(p,b),rockPoly(o))))return 2;return tplPoints(s,b,m,4).some(q=>G.rocks.some(o=>polyPointDist(q,rockPoly(o))<=TPL_W/2))?1:0}
 function recBox(s,sug){if(!UI.hints)return '';const m=dialOf(s)[sug],c=exColor(s,m).c;const si=sugInfo(s,sug);
   const bad=dialOf(s).filter((x,i)=>i!==sug&&rockHits(s,x)).length;const rock=bad&&!rockHits(s,m)?` It also avoids the asteroids that ${bad} other move${bad>1?'s':''} would hit.`:'';
   let alt='';if(c==='r'){const a=saferAlt(s);if(a!=null&&a!==sug)alt=` Safer: <b>${mvWords(dialOf(s)[a])}</b>.`}
   return `<div class="recbox"><span class="rk">★ Recommended</span> <b>${mvWords(m)}</b> <span class="cw ${c}">${c==='g'?'green':c==='r'?'red':'white'}</span>: ${si.why}.${rock} <span class="${c==='r'?'warn':'muted'}">${si.cost}</span>${alt}
     ${UI.draft[s.id]===sug?'':`<button class="btn sm" data-dial="${sug}" data-ship="${s.id}">Use it</button>`}</div>`}
-function planHTML(ps){const my=alive().filter(s=>s.side===ps);if(!UI.sel||!my.find(s=>s.id===UI.sel))UI.sel=(my.find(s=>UI.draft[s.id]==null)||my[0]).id;const s=ship(UI.sel);
+function planHTML(ps){const my=planShips(ps);if(!UI.sel||!my.find(s=>s.id===UI.sel))UI.sel=(my.find(s=>UI.draft[s.id]==null)||my[0]).id;const s=ship(UI.sel);
   const idx=my.indexOf(s),nset=my.filter(x=>UI.draft[x.id]!=null).length,all=nset===my.length,g=guided();const sug=suggestDial(s);
   const di=UI.hoverDial!=null?UI.hoverDial:UI.draft[s.id];const ord=psOrder(true);
   const title=all?`Planning · all ${my.length>1?my.length+' dials':'dials'} set: lock them in`:`Planning · ship ${idx+1} of ${my.length}: choose a maneuver`;

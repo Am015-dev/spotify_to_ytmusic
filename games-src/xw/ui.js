@@ -2,8 +2,9 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 Object.assign(UI,{mode:'solo',fac:[0,1],lvl:'easy',size:'core',draft:{},ex:{},hints:true,pass:null,dieFace:{}});
-try{const st=JSON.parse(localStorage.getItem('na_setup')||'null');if(st)Object.assign(UI,{lvl:st.lvl||'easy',size:st.size||'core',fac:st.fac||[0,1],ex:st.ex||{}})}catch(e){}
-function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
+UI.ex={w1:true,w2:true,w3:true};// every published wave is in; the first duel keeps its three ships
+try{const st=JSON.parse(localStorage.getItem('na_setup')||'null');if(st)Object.assign(UI,{lvl:st.lvl||'easy',size:st.size||'core',fac:(st.fac||[0,1]).map(f=>f===1?1:0),ex:st.v===2?st.ex||{}:Object.assign(UI.ex,{clockMin:(st.ex||{}).clockMin})})}catch(e){}
+function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:2,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
 function announce(t){const el=$('live');if(el)el.textContent=t}
 // which human side is planning right now (hot-seat hides the other side's dials behind a pass screen)
 function planSide(){if(!G||G.phase!=='plan')return -1;const net=(typeof NET!=='undefined'&&NET.on);for(const k of [0,1])if(isHuman(k)&&!planDone(k)&&(!net||k===NET.mySide))return k;return -1}
@@ -34,7 +35,7 @@ function dialGrid(s,sug){const d=dialOf(s);const pick=UI.draft[s.id];const has=C
   return h+'</tbody></table>'}
 // the result line for the player reading it: "You win/lose: …" in a solo or online game, the neutral line in hot-seat or watch
 function winLine(){const me=soloSide();if(!G||!G.winner||me<0||G.winner==='draw')return G?G.winText:'';const won=G.winner==='P'+(me+1);
-  const why=/both squadrons/.test(G.winText)?`both squadrons fell together, and ${won?'you':sideName(1-me)} had initiative`:/^Time/.test(G.winText)?'on points destroyed when time ran out':won?'every enemy ship is destroyed':'all your ships are destroyed';
+  const why=G.ms&&!/^Time/.test(G.winText)?G.winText.replace(/^.*? wins: /,'').replace(/\.$/,''):/both squadrons/.test(G.winText)?`both squadrons fell together, and ${won?'you':sideName(1-me)} had initiative`:/^Time/.test(G.winText)?'on points destroyed when time ran out':won?'every enemy ship is destroyed':'all your ships are destroyed';
   return `${won?'You win':'You lose'}: ${why}.`}
 var SUGFIGHT=1,SUGSTR=.2;
 function suggestDial(s){const dk=alive().filter(x=>x.side===s.side&&x!==s&&UI.draft[x.id]!=null).map(x=>x.id+':'+UI.draft[x.id]).join(',');
@@ -48,7 +49,7 @@ function suggestDial(s){const dk=alive().filter(x=>x.side===s.side&&x!==s&&UI.dr
     if(v>-500&&!offBoard(p,B(s))){let nx=-1e9,safe=0;for(const m2 of dialOf(s)){if(exColor(s,m2).c==='r'&&(s.stress||c.c==='r'))continue;const p2=finalPose(p,B(s),m2);if(offBoard(p2,B(s)))continue;safe++;let t=0;for(const [e,ps] of enemyPoses)t+=threatTo(s,p2,e,ps[0]);nx=Math.max(nx,t)}v+=Math.max(0,nx)*.7;if(safe===0)v-=300;else if(safe<3)v-=(3-safe)*6}/* never steer into a corner where next round's moves all leave the mat *//* look one round ahead, like the hard rival */
     // a suggestion must be safe first: never a blocked red, an asteroid only when every move touches one, and don't park beside a rock (next round's moves would all clip it)
     if(c.c==='r'&&s.stress)v-=1e6;
-    if(offBoard(p,B(s)))v-=1e6;/* never suggest leaving the mat */ if(m.t==='S'&&c.c!=='r')v+=SUGSTR;/* tie-break: a plain straight that stays on the mat */
+    if(offBoard(p,B(s)))v+=G.ms&&msFleeOK(s,p)?2e6:-1e6;/* never suggest leaving the mat, unless that wins the mission */if(!dialOK(s,m))v-=3e6; if(m.t==='S'&&c.c!=='r')v+=SUGSTR;/* tie-break: a plain straight that stays on the mat */
     // a suggestion for a new player should look for a fight: reward ending with an enemy (where it is now) inside the arc, closer is better; a red move costs next round's action
     {let best=0;for(const e of enemiesOf(s)){const r=arcReach(p,B(s),e,B(e),s.arc);if(r){const rg=rangeOf(r.d);if(rg<=3)best=Math.max(best,rg===1?1:rg===2?.8:.5)}}v+=SUGFIGHT*best;if(c.c==='r')v-=1.5}
 
@@ -78,7 +79,7 @@ function renderPrompt(){const el=$('prompt');if(!el)return;if(!G){el.innerHTML='
   if(G.phase==='plan'){const ps=planSide();h=ps<0?watchHTML():planHTML(ps)}
   else if(G.phase==='action'){h=me?actionHTML(ship(G.cur)):watchHTML()}
   else if(G.phase==='target'){h=me?targetHTML(ship(G.cur)):watchHTML()}
-  else if(G.phase==='ask'&&G.q){const q=G.q;if(!humanTurn())h=`<p class="head">Waiting for ${esc((typeof NET!=='undefined'&&NET.on)?netWho(q.side):sideName(q.side))}…</p>`;else{const A=G.atk;h=`<p class="head">${esc(q.title)}</p>${q.key==='rock'||q.key==='deploy'?setupText(q):`<p>${esc(q.text)}</p>`}${A&&['dice','pay','juno','heat','brakk','varn','garrick','munitions'].includes(q.key)?diceRows(A):''}${askButtons(q)}`}}
+  else if(G.phase==='ask'&&G.q){const q=G.q;if(!humanTurn())h=`<p class="head">Waiting for ${esc((typeof NET!=='undefined'&&NET.on)?netWho(q.side):sideName(q.side))}…</p>`;else{const A=G.atk;h=`<p class="head">${esc(q.title)}</p>${['rock','deploy'].includes(q.key)?setupText(q):`<p>${esc(q.text)}</p>`}${A&&['dice','pay','juno','heat','brakk','varn','garrick','munitions'].includes(q.key)?diceRows(A):''}${askButtons(q)}`}}
   else if(G.phase==='damod'){const A=G.atk,d=ship(A.d);h=diceHead(A)+diceRows(A)+`<p class="preview">The defender may tamper with the attack dice first.</p>`;
     if(humanTurn())h+=`<div class="acts col">${exDAMods().map(m=>`<button class="btn" data-act="damod" data-k="${m.k}">${esc(m.l)}<small>${esc(m.d)}</small></button>`).join('')}<button class="btn primary" data-act="damod" data-k="done">Let the attack stand</button></div>`;else h+=`<p class="small muted">${esc(d.name)} is reacting…</p>`}
   else if(G.phase==='amod'||G.phase==='dmod'){const A=G.atk,a=ship(A.a),d=ship(A.d);const r=preview(A);const rk=me?recMod():null;
@@ -95,7 +96,7 @@ function setupText(q){const r=recOpt(q);const rock=q.key==='rock';
   ${rock&&G.rocks.length?`<p class="small">Both sides take turns placing 6 asteroids. ${G.rocks.length} ${G.rocks.length===1?'is':'are'} already down: the grey rocks.</p>`:''}${rock?'<p class="small">Flying through an asteroid hurts and skips your action. Shooting past one gives the defender +1 die.</p>':''}
   <p class="small muted"><b>Or place ${rock?'it':'it'} yourself:</b> tap an outlined spot, or pick one below. ${rock?'Columns A-E run from your left. Rows 1-5 run from your edge.':'Spots 1-9 run along your edge, left to right.'} ★ <b>${esc(r.o.l)}</b> is suggested. Why: ${r.why}.</p>`}
 // long lists of short choices (asteroid spots A1…E5 and the like) become a compact grid; the spots are laid out like the mat
-function askButtons(q){const rk=(q.key==='rock'||q.key==='deploy')?recOpt(q).o.k:null;const pri=(o,i)=>rk?(o.k===rk?'primary rec':''):(q.opts.some(x=>x.pri)?o.pri:i===0)?'primary':'';const short=q.opts.length>6&&q.opts.every(o=>String(o.l).length<=14);
+function askButtons(q){const bf=typeof BF!=='undefined'&&BF.on;/* roll stops: a slider on the board, a few buttons in the old dock */q=Object.assign({},q,{opts:q.opts.filter(o=>o.sh==null||!bf&&o.sh%(o.b>60?10:5)===0)});const rk=(q.key==='rock'||q.key==='deploy')?recOpt(q).o.k:null;const pri=(o,i)=>rk?(o.k===rk?'primary rec':''):(q.opts.some(x=>x.pri)?o.pri:i===0)?'primary':'';const short=q.opts.length>6&&q.opts.every(o=>String(o.l).length<=14);
   const btn=(o,i,st)=>`<button class="btn ${pri(o,i)}" data-act="ask" data-k="${esc(o.k)}" ${o.p?`data-hov="Q:${i}"`:''} ${st?`style="${st}"`:''} aria-label="${esc(o.l)}">${esc(o.l)}</button>`;
   if(q.key==='rock'&&q.opts.every(o=>/^[A-E][1-5]$/.test(o.l))){let h=`<div class="acts grid" role="group" aria-label="Asteroid spots">`;
     h+=q.opts.map((o,i)=>btn(o,i,`grid-column:${'ABCDE'.indexOf(o.l[0])+1};grid-row:${6-(+o.l[1])}`)).join('');return h+'</div>'}
@@ -162,17 +163,17 @@ function renderLog(){const el=$('log');if(el&&G)el.innerHTML=G.log.slice(0,300).
 // ---- modals: start screen, pass-the-device, rules, stats ----
 function renderModal(){const el=$('modal');let h=typeof netModalHTML==='function'?netModalHTML():'';if(h){el.innerHTML=h;el.classList.remove('hidden');return}
   if(typeof GX!=='undefined'&&GX.app){if(UI.build!=null){const d=GX.drawer('d-build','✎ '+FACTIONS[UI.fac[UI.build]].n+' squadron',$('bbody'),true);$('bbody').innerHTML=builderHTML();if(GX.open!=='d-build')GX.show('d-build')}else if(GX.open==='d-build')GX.close()}
-  if(UI.build!=null){if(!(typeof GX!=='undefined'&&GX.app))h=`<div class="dlg">${builderHTML()}</div>`}else if(UI.rules)h=rulesHTML();else if(UI.info)h=startHTML();else if(UI.stats&&G)h=statsHTML();
-  else if(G&&G.phase==='plan'&&UI.pass!=null&&UI.pass!==planSide()&&planSide()>=0&&bothHuman())h=`<div class="dlg pass"><h2>Pass the device to ${esc(sideName(planSide()))}</h2><p>The other side's dials are hidden. Only ${esc(sideName(planSide()))} should look now.</p><div class="acts"><button class="btn primary" data-a="passok">I'm ${esc(sideName(planSide()))}: show my ships</button></div></div>`;
+  if(UI.build!=null){if(!(typeof GX!=='undefined'&&GX.app))h=`<div class="dlg">${builderHTML()}</div>`}else if(UI.rules)h=rulesHTML();else if(UI.info)h=UI.msn?missionsHTML():startHTML();else if(UI.stats&&G)h=statsHTML();
+  else if(needPass()){const ps=planSide(),who=seatsOf(ps)>1?playerName(ps,planSeat(ps)):sideName(ps);h=`<div class="dlg pass"><h2>Pass the device to ${esc(who)}</h2><p>${seatsOf(ps)>1?'Partners may talk, but nobody shows a dial. ':''}Only ${esc(who)} should look now.</p><div class="acts"><button class="btn primary" data-a="passok">I'm ${esc(who)}: show my ships</button></div></div>`}
   el.innerHTML=h;el.classList.toggle('hidden',!h)}
 const bothHuman=()=>G&&isHuman(0)&&isHuman(1)&&!(typeof NET!=='undefined'&&NET.on);// online games never show the pass-the-device screen
-function startHTML(){if(typeof tutBtn!=='function'||typeof GXC==='undefined'){clearTimeout(UI.titleT);UI.titleT=setTimeout(()=>{try{if(UI.info)render()}catch(e){}},0)}const saved=load();const camp=campaign();const campOK=UI.fac[0]===0&&UI.fac[1]===1;return `<div class="dlg start" role="dialog" aria-modal="true">${titleHero()}<h1 class="na-title">Nebula Aces</h1><p class="lead">A tactical starfighter duel. Plan every move in secret, then watch them clash.</p><div class="launchbar">${NET.on?'<button class="btn primary na-play" data-a="netopen">Lobby</button>':`<button class="btn primary na-play" data-a="start" data-start="${UI.mode}">Play</button>`}</div><div class="row na-sec">${typeof tutBtn==='function'?tutBtn('btn'):''}
+function startHTML(){if(typeof tutBtn!=='function'||typeof GXC==='undefined'){clearTimeout(UI.titleT);UI.titleT=setTimeout(()=>{try{if(UI.info)render()}catch(e){}},0)}const saved=load();const camp=campaign();const campOK=UI.fac[0]===0&&UI.fac[1]===1;return `<div class="dlg start" role="dialog" aria-modal="true">${titleHero()}<h1 class="na-title">Nebula Aces</h1><p class="lead">A tactical starfighter duel. Plan every move in secret, then watch them clash.</p><div class="launchbar">${NET.on?'<button class="btn primary na-play" data-a="netopen">Lobby</button>':`<button class="btn primary na-play" data-a="start" data-start="${UI.mode}">Play</button>`}</div>${NET.on?'':fleetHTML()}<div class="row na-sec">${typeof tutBtn==='function'?tutBtn('btn'):''}${NET.on?'':'<button class="btn" data-ms="open">Missions<small>3 ways to win</small></button>'}
   ${typeof GXC!=='undefined'&&window.CAMPAIGN&&!NET.on?`<button class="btn" data-a="story">Story mode<small>${esc(typeof campLine==='function'?campLine():'')}</small></button>`:''}</div>
   ${campOK&&UI.mode==='solo'&&camp.i>0&&camp.i<SORTIES.length?`<div class="row"><button class="btn" data-a="sortie" data-k="${camp.i}">▶ Continue the campaign<small>Sortie ${camp.i+1}: ${esc(SORTIES[camp.i].title)}</small></button></div>`:''}
   <details class="na-opts" ${UI.optsOpen?'open':''}><summary>More options</summary>
-${UI.optsOpen?`  <h3>Mode</h3><div class="row">${[['solo','Me vs computer'],['hot','Two players, one screen'],['ai','Watch the computer']].map(([k,l])=>`<button class="btn ${UI.mode===k?'on':''}" data-mode="${k}">${l}</button>`).join('')}</div>
+${UI.optsOpen?`  <h3>Mode</h3><div class="row">${[['solo','Me vs computer'],['hot','Two players, one screen'],['team','Two partners vs computer'],['teams','Two against two'],['ai','Watch the computer']].map(([k,l])=>`<button class="btn ${UI.mode===k?'on':''}" data-mode="${k}">${l}</button>`).join('')}</div>
   <h3>Play online</h3>${typeof onlineBlock==='function'?onlineBlock():''}
-  <h3>Factions</h3><div class="row">${[0,1].map(k=>`<label>${k?'Opponent':'You'}: <select data-fac="${k}">${FACTIONS.map((f,i)=>`<option value="${i}" ${UI.fac[k]===i?'selected':''} ${f.ex&&!UI.ex[f.ex]?'disabled':''}>${esc(f.n)}</option>`).join('')}</select><small class="bio">${esc(FACTION_BIO[UI.fac[k]]||'')}</small></label>`).join(' ')}</div>
+  <h3>Factions</h3><div class="row">${[0,1].map(k=>`<label>${k?'Opponent':'You'}: <select data-fac="${k}">${FACTIONS.map((f,i)=>`<option value="${i}" ${UI.fac[k]===i?'selected':''}>${esc(f.n)}</option>`).join('')}</select><small class="bio">${esc(FACTION_BIO[UI.fac[k]]||'')}</small></label>`).join(' ')}</div>
   <h3>Battle size</h3><div class="row">${SIZES.map(z=>`<button class="btn ${UI.size===z.k?'on':''}" data-size="${z.k}">${esc(z.n)}<small>${esc(z.d)}</small></button>`).join('')}</div>
   <h3>Computer skill</h3><div class="row">${['easy','normal','hard'].map(l=>`<button class="btn ${UI.lvl===l?'on':''}" data-lvl="${l}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>
   <h3>Game length</h3><div class="row"><button class="btn ${!UI.ex.clockMin?'on':''}" data-a="clock" data-k="0">Fight to the end<small>base rules: until one side has no ships</small></button><button class="btn ${UI.ex.clockMin?'on':''}" data-a="clock" data-k="20">Timed, 20 min<small>tournament style: points destroyed, a tie is a draw</small></button></div>
@@ -180,7 +181,7 @@ ${UI.optsOpen?`  <h3>Mode</h3><div class="row">${[['solo','Me vs computer'],['ho
   ${UI.size==='custom'?`<div class="row">${[0,1].map(k=>{const sq=UI.squads&&UI.squads[k];return `<button class="btn" data-a="build" data-k="${k}">✎ ${k?'Opponent':'Your'} squad<small>${sq&&sq.length?`${sq.length} ships · ${squadCost(sq)} pts`:'not built yet (random)'}</small></button>`}).join('')}</div>`:''}
 `:''}  </details>
   <div class="acts">${NET.on?'<button class="btn primary" data-a="netopen">🌐 Back to the lobby</button>':''}${saved&&!NET.on?'<button class="btn" data-start="load">Continue saved battle</button>':''}<button class="btn" data-a="rules">How to play</button></div></div>`}
-function rulesHTML(){return `<div class="dlg rules"><h2>How to play</h2><div class="turn5"><h3>How a turn works</h3><ol><li><b>Plan:</b> tap your ship, then tap where it flies.</li><li><b>Fly:</b> tap Fly. Every ship moves, lowest pilot skill first.</li><li><b>Act:</b> pick one action, like Focus, after you move.</li><li><b>Shoot:</b> tap a glowing enemy. Highest skill fires first.</li><li><b>Dice:</b> hits minus evades is damage; shields go first.</li></ol></div>${RULES_HTML}<h3>Simplified on purpose</h3><p>Asteroids are placed for you (6 of them, spaced apart). Ships start facing the enemy from set spots. The barrel-roll slide is offered in 5 steps. A battle with no winner after 100 rounds goes to the side that destroyed more points.</p><div class="acts"><button class="btn primary" data-a="close">Close</button></div></div>`}
+function rulesHTML(){return `<div class="dlg rules"><h2>How to play</h2><div class="turn5"><h3>How a turn works</h3><ol><li><b>Plan:</b> tap your ship, then tap where it flies.</li><li><b>Fly:</b> tap Fly. Every ship moves, lowest pilot skill first.</li><li><b>Act:</b> pick one action, like Focus, after you move.</li><li><b>Shoot:</b> tap a glowing enemy. Highest skill fires first.</li><li><b>Dice:</b> hits minus evades is damage; shields go first.</li></ol></div>${RULES_HTML}<div class="acts"><button class="btn primary" data-a="close">Close</button></div></div>`}
 function nextSortieBtn(){if(!G||G.sortie==null||soloSide()!==0)return '';const won=G.winner==='P1';const i=won?G.sortie+1:G.sortie;
   if(won&&i>=SORTIES.length)return '';return `<button class="btn" data-a="sortie" data-k="${i}">${won?'Next sortie ▶':'Fly it again ↻'}<small>${won?esc(SORTIES[i].title):esc(SORTIES[G.sortie].title)}</small></button>`}
 function debriefHTML(){finishAtk();const me=soloSide();const so=G.sortie!=null?SORTIES[G.sortie]:null;const won=me>=0&&G.winner==='P'+(me+1);const lost=me>=0&&G.winner&&G.winner!=='draw'&&!won;
@@ -219,6 +220,7 @@ function uiAct(ds){if(typeof isClient==='function'&&isClient()){// a client only
     netSend(ds);return}
   return gameAct(ds,(typeof NET!=='undefined'&&NET.on)?NET.mySide:sideToAct())}
 function gameAct(ds,side){if(!G)return null;
+  if(ds.act==='place')return performMove({act:'place',x:+ds.x,y:+ds.y,h:+ds.h},side);
   if(ds.act==='ask')return performMove({act:'ask',k:ds.k},side);
   if(ds.act==='damod')return performMove({act:'damod',k:ds.k},side);
   if(ds.ship&&!ds.act){const s=ship(ds.ship);if(!s)return;if(G.phase==='target'&&humanTurn()){const s2=ship(G.cur);const w=weaponsFor(s2).find(w=>w.k==='P'&&w.targets.some(t=>t.id===s.id))||weaponsFor(s2).find(w=>w.targets.some(t=>t.id===s.id));if(w)return performMove({act:'fire',w:w.k,t:s.id},side)}
@@ -234,14 +236,14 @@ function toggleMenu(open){const m=$('more'),b=document.querySelector('[data-a="m
 document.addEventListener('click',e=>{const m=$('more');if(m&&m.classList.contains('open')&&!e.target.closest('[data-a="menu"]')&&(!e.target.closest('#more')||e.target.closest('button')))setTimeout(()=>toggleMenu(false),0)},true);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-act],[data-dial],[data-sel],[data-start],[data-mode],[data-size],[data-lvl],[data-exk],[data-ship]');if(!t)return;const ds=t.dataset;if(t.disabled)return;if(typeof tutOn==='function'&&tutOn()&&!tutGate({what:'ui',act:ds.act,k:ds.k,a:ds.a,w:ds.w,a2:ds.a2}))return;sfx('click');
   if(ds.mode){UI.mode=ds.mode;render();return}if(ds.size){UI.size=ds.size;saveSetup();render();return}if(ds.lvl){UI.lvl=ds.lvl;saveSetup();render();return}
-  if(ds.exk){UI.ex[ds.exk]=!UI.ex[ds.exk];FACTIONS.forEach((f,i)=>{if(f.ex&&!UI.ex[f.ex]&&UI.fac.includes(i))UI.fac=UI.fac.map(x=>x===i?(i===UI.fac[0]?0:1):x)});saveSetup();render();return}
+  if(ds.exk){UI.ex[ds.exk]=!UI.ex[ds.exk];saveSetup();render();return}
   if(ds.start){startGame(ds.start);return}   // R5: no 'New here?' modal; the title has its own Learn button
   if(ds.a&&/^net/.test(ds.a)&&typeof netClick==='function'&&netClick(ds.a))return;
-  if(ds.dial!=null){UI.draft[ds.ship]=+ds.dial;UI.hoverDial=null;const mine=alive().filter(s=>s.side===planSide());const nxt=mine.find(s=>UI.draft[s.id]==null);if(nxt&&ds.ship===UI.sel)UI.sel=nxt.id;render();return}
+  if(ds.dial!=null){UI.draft[ds.ship]=+ds.dial;UI.hoverDial=null;const mine=planShips(planSide());const nxt=mine.find(s=>UI.draft[s.id]==null);if(nxt&&ds.ship===UI.sel)UI.sel=nxt.id;render();return}
   if(ds.sel){UI.sel=ds.sel;render();return}
-  if(ds.a==='lock'){const ps=planSide();const dials={};alive().filter(s=>s.side===ps).forEach(s=>dials[s.id]=UI.draft[s.id]);UI.pass=null;sfx('token');uiAct({act:'dials',dials});if(G&&G.phase==='plan'&&planSide()>=0)UI.pass=ps;render();return}
-  if(ds.a==='autodial'){alive().filter(s=>s.side===planSide()).forEach(s=>UI.draft[s.id]=suggestDial(s));render();return}
-  if(ds.a==='passok'){UI.pass=planSide();render();return}
+  if(ds.a==='lock'){const ps=planSide();const dials={};planShips(ps).forEach(s=>dials[s.id]=UI.draft[s.id]);UI.pass=null;sfx('token');uiAct({act:'dials',dials});if(sharedScreen()&&UI.pass==null)UI.pass='-';render();return}
+  if(ds.a==='autodial'){planShips(planSide()).forEach(s=>UI.draft[s.id]=suggestDial(s));render();return}
+  if(ds.a==='passok'){UI.pass=passKey();render();return}
   if(ds.a==='build'){UI.squads=UI.squads||[[],[]];UI.build=+ds.k;render();return}
   if(ds.a==='bdone'){UI.build=null;render();return}
   if(ds.a==='bclear'){UI.squads[UI.build]=[];saveSquads();render();return}
@@ -277,12 +279,12 @@ document.addEventListener('keydown',e=>{if(e.target&&/INPUT|SELECT|TEXTAREA/.tes
   else if(/^[1-9]$/.test(e.key))click(`#prompt .acts button:nth-of-type(${e.key})`)});
 function startGame(mode,sortie){try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);UI.info=false;UI.stats=false;UI.draft={};UI.pass=null;UI.sel=null;UI.sugCache=null;UI.autoSetup=false;UI.advOpen=false;
   if(mode==='load'){const g=load();if(g){G=g;if(!['plan','over'].includes(G.phase)){G.phase='plan';G.step=1;alive().forEach(s=>s.dial=null);G.atk=null}refresh();return}}
-  UI.mode=mode;const players=mode==='solo'?[{human:true},{human:false,lvl:UI.lvl}]:mode==='hot'?[{human:true},{human:true}]:[{human:false,lvl:UI.lvl},{human:false,lvl:UI.lvl}];
-  const squads=customSquads();
+  UI.mode=mode;const players=mode==='solo'?[{human:true},{human:false,lvl:UI.lvl}]:mode==='hot'||mode==='teams'?[{human:true},{human:true}]:mode==='team'?[{human:true},{human:false,lvl:UI.lvl}]:[{human:false,lvl:UI.lvl},{human:false,lvl:UI.lvl}];
+  const squads=customSquads(),team=mode==='team'||mode==='teams';
   if(sortie!=null&&SORTIES[sortie]){const so=SORTIES[sortie];UI.mode='solo';
     newGame({fac:[0,1],players:[{human:true},{human:false,lvl:UI.lvl}],sizeK:so.size||'core',squads:so.sq?so.sq.map(sq=>sq.map(e=>({p:e.p,u:e.u.slice()}))):null,ex:Object.assign({},UI.ex,so.ex||{}),seed:freshSeed()});G.sortie=sortie}
-  else{const first=mode==='solo'&&UI.fac[0]===0&&UI.fac[1]===1&&UI.size==='core'&&!squads;newGame({fac:UI.fac.slice(),players,sizeK:UI.size,squads:first?FIRST_GAME.sq.map(q=>q.map(e=>({p:e.p,u:e.u.slice()}))):squads,ex:Object.assign({},UI.ex,first?FIRST_GAME.ex:{}),close:first,seed:freshSeed()});if(first)G.sortie=0;if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
-  resetGuide();if(bothHuman())UI.pass=0;camView('tilt');render()}
+  else{const first=mode==='solo'&&UI.fac[0]===0&&UI.fac[1]===1&&UI.size==='core'&&!squads;newGame({fac:UI.fac.slice(),players,sizeK:team&&UI.size==='core'?'std':UI.size,seats:team?[2,mode==='teams'?2:1]:null,squads:first?FIRST_GAME.sq.map(q=>q.map(e=>({p:e.p,u:e.u.slice()}))):squads,ex:Object.assign({},UI.ex,first?FIRST_GAME.ex:{}),close:first,seed:freshSeed()});if(first)G.sortie=0;if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
+  resetGuide();UI.pl=null;if(sharedScreen())UI.pass='-';camView('tilt');render()}
 // the squads built in the squad builder (battle size "custom"), checked; null = use the battle size's squads
 function customSquads(){const custom=UI.size==='custom'&&UI.squads?UI.squads.map((sq,k)=>sq&&sq.length&&sq.every(e=>PILOTS[e.p]&&factionPilots(UI.fac[k],UI.ex).includes(e.p))&&squadCost(sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})))<=100?sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})):null):null;
   return custom&&(custom[0]||custom[1])?[custom[0]||randomSquad(UI.fac[0],100,UI.ex),custom[1]||randomSquad(UI.fac[1],100,UI.ex)]:null}

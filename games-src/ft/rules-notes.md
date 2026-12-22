@@ -1,6 +1,6 @@
 # Sands of Qamar: rules notes
 
-A browser game for 2 to 5 players, with its expansions. Every name, text, number set and piece of art is our own. The djinns, goods, tiles and item values are original to this game.
+A browser game for 2 to 5 players, with its expansions. Every name, text and piece of art is our own. The rules and numbers follow the published game; what does not is listed below.
 
 ## Components (as in the real game)
 - **Board:** 30 tiles, 6×5.
@@ -54,8 +54,7 @@ Implemented exactly as the rulebook describes. Details:
 - **Promo djinns:** 3.
 
 ## Assumptions (not confirmed by a rulebook I could read)
-- **Item mix:** 9 precious items (3 each of 5/7/9 points) and 9 magic items (carpet 2, lamp 2, flute 2, scimitar 1, talisman 1, horn 1).
-- **Printed VP** of the two Crafters djinns, the "+5 per djinn" promo, and the Cutpurse djinn (name as well).
+- **Printed VP** (marked pub:0 in djinns.js) of the two Crafters djinns, the 3 promos, and the Cutpurse djinn (name as well).
 - **Wonder City points** are added on top of the tile's own value.
 - **The Wonder Cities whim cards** are left out; only the tiles and the 5th player are in.
 - **5-player track:** 18, 12, 8, 5, 5, 3, 3, 1, 1, 0, 0, 0 (inferred from photos).
@@ -90,3 +89,20 @@ Implemented exactly as the rulebook describes. Details:
 - **walks-test.js:** every tile that is lit offers a walk, and every planned walk is legal to its end.
 - **online-test.js:** two pages in one game over a local relay end with the same table.
 - **rotate-test.js:** the same checks after turning and resizing in the middle of a game.
+
+## Gate A, 22 Dec 2026: published / ours before / ours now
+Sources: S = the publisher's summary sheet with a picture of all 22 djinn cards, X = the publisher's booklet of the first expansion (both PDF, text and pictures read).
+
+| Published | Ours before | Ours now | Source |
+|---|---|---|---|
+| Points of the 22 djinns, in the order of djinns.js: 5 8 6 6 6 4 8 10 8 8 6 6 6 10 4 6 6 6 6 4 8 4 | 21 of 22 were our own numbers | all 22 as printed | S |
+| 18 items: 6 / 3 / 2 precious (5 / 7 / 9 points) and 7 different magic items | 3 / 3 / 3 and 9 magic of 6 kinds | 6 / 3 / 2 and 7 | X |
+| Ring: take any item from the discards | missing | in, our own picture as a stand-in | X |
+| Lamp: a face-up djinn or the first of the deck | face-up only | both | X |
+| Blade: 2 people from one tile; claim it if emptied and free | any two tiles, counted as Shadows for the djinns | one tile, no Shadow | X |
+| Charm: a camel (the tent counts as one) to any tile without a camel | only to a bare tile | as published | X |
+| Horn: refill the row to 9, then put it in any order | threw the row away | as published | X |
+| The end needs all camels and the tent | the last camel alone | both; the tent last also ends it | X |
+| Expansion djinns: +3 per precious item, +2 per Crafter | +4, +3 | +3, +2 | X |
+| With the expansion, the djinn that keeps what Shadows remove takes the first card of the row for a Trader | top of the deck | first of the row (base game: top of the deck) | X, S |
+| Points printed on the 2 expansion djinns, the promos and the Cutpurse djinn | our guess | our guess, marked pub:0 | not found |

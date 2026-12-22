@@ -11,6 +11,12 @@ The **Wired** column says what happens after the drop: `auto` = shows up in the 
 |---|---|---|---|---|---|
 | `gx-bar-plate.webp` | 1024x512 | 8.86 | yes (flat white background, we key it) | gx bar plate | wiring |
 
+## Mission pictures (22 Dec) (1)
+
+| Name | Size | Ratio | Transparent | What it is | Wired |
+|---|---|---|---|---|---|
+| `ship-envoy.webp` | 1024x576 | 16:9 | yes (flat white background, we key it) | The envoy shuttle of the missions, side view facing right like the other ships. Prompt: "small unarmed diplomat's shuttle, rounded white and sky-blue hull, two short folded wings, one warm cockpit window, soft engine glow, painted sci-fi illustration, side view facing right, plain white background". Until it is there the game shows the Herald's picture. | fallback |
+
 ## Wave 7 pictures (12)
 
 | Name | Size | Ratio | Transparent | What it is | Wired |

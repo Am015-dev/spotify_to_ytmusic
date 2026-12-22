@@ -25,7 +25,7 @@ The original publisher's official PDFs and the board-game catalogue site were bl
 - **[G5] Barrel roll:** the speed-1 template against the side of the base, anywhere along it (Rules Reference wording).
   - Small base: the template's short end touches the side, so the centre moves 80 mm sideways and may slide up to ±10 mm fore/aft.
   - Large base: the template's long edge touches the side, so the centre moves 100 mm sideways, sliding up to ±20 mm. Large ships can barrel roll (only through Snap Roll in waves 1–3).
-  - **[H]** The slide is offered in 5 steps per side (flush forward, half, centred, half, flush back) rather than continuously.
+  - The ship stops at any whole millimetre along the side (a slider).
 
 ## Round [confirmed]
 1. **Plan:** every ship's dial is set secretly. The computer never reads a human's dials. Hot-seat shows a pass-the-device screen between players.
@@ -51,9 +51,9 @@ The original publisher's official PDFs and the board-game catalogue site were bl
 ## Setup [27]
 1. **Initiative** is settled first (above).
 2. **Asteroids:** the players take turns placing the 6 asteroids, the initiative player first (tournament order; the core booklet has one fixed faction start). Each must be beyond range 2 of every edge and beyond range 1 of every other asteroid (tournament spacing rule).
-   - **[H]** A human places each asteroid on one of 25 grid spots (5 × 5 over the legal centre area); the computer places its own at a random legal spot. Shapes are original irregular polygons 44–80 mm across **[orig]**.
+   - A player puts each asteroid on any legal spot, turned any way (drag, turn, Place); the computer picks a random legal spot. Shapes are original irregular polygons 44–80 mm across **[orig]**.
 3. **Deployment:** ships are placed one at a time in ascending pilot skill, the initiative player first on ties, each entirely within range 1 of its own edge.
-   - **[H]** A human picks one of 9 positions along the edge; ships face straight at the enemy (1e allows any facing). The computer uses evenly spaced positions.
+   - A player may put a ship anywhere in the zone, facing any way. The computer uses evenly spaced spots and may turn up to 45° to miss a rock.
 
 ## Maneuvers
 - **[R4] Stress:** a stressed ship can't perform actions, not even free ones. If it reveals a red maneuver, the opponent picks any non-red maneuver on its dial: a human opponent is asked; the computer picks the one that is worst for that ship.
@@ -160,7 +160,7 @@ Every ship has 1 modification slot; ships with a title card also get a title slo
 - paying a lock cost with focus (Snapshot Eye), Fire-Control Tech's second lock, the Tracking Computer, Take the Heat, Inquisitor Vell, the gunners' bonus attack and its target, Varn Kessik's damage-card choice, Brakk, Munitions Jam's weapon, Mech "Scrapper".
 
 **What is still interpreted or simplified [H]:**
-- **Damage outside attacks:** Brakk, the Munitions Jam weapon and a flipped Saboteur card are asked only for damage from attacks. For damage from asteroids, bombs, mines, fire and similar, the owner's choice is made by the computer heuristic (Brakk is kept for a nasty faceup card or a killing blow).
+- **Damage outside attacks** (asteroids, bombs, mines, fire, breach, blast, concussion, sabotage): the owner is asked exactly as for attacks (damage-test.js).
 - **Captain Orrin:** a human is asked at the next safe point (after the maneuver, action, dice step or attack in which the stress arrived), not in the middle of dealing damage.
 - **Sorin Vael** always takes the focus token: the card says "may", but there is no downside. Mech "Tinker" always recovers the shield for the same reason.
 - **After-attack order:** automatic effects, then the second Swarm Missiles attack (against the same ship), then the Tracking Computer, Inquisitor Vell, Tarn Vessor's move, and last a gunner's bonus attack. With Swarm Missiles the optional after-attack effects are offered once, after the second attack.
@@ -171,8 +171,45 @@ Every ship has 1 modification slot; ships with a title card also get a title slo
 
 **Squad builder:** choose "Custom squads" to build both sides (100 points, unique names once, slots per pilot, title slots added by titles), or randomize. Lists are remembered in the browser.
 
+## Missions (the three of the 2012 core rulebook, pages 21-24; missions.js, missions-test.js)
+Source: the first-edition core rulebook, read page by page as a public PDF (22 Dec). Names are ours. A mission is won only by its objective.
+With the printed squadrons the second faction has initiative; with chosen squadrons the lower total has it.
+- **The Envoy** (escort). One Ember pilot against two Drill pilots. The shuttle (agility 2, hull 6; 6 shields too with 100 points) starts in the centre of its edge. At the
+  start of every activation phase it may fly straight 2 or bank 1. Crits on it count as hits. Protect (action, within range 1): an evade token on it, one spent per attack, gone in the
+  end phase. Both sides start within range 2. Won over the far edge, lost when destroyed. Each hunter lost is replaced by a Drill pilot in the end phase.
+- **Broken Drive** (run). Kael with Iron Will against Nightjar and Knifepoint with Deadshot Focus. Hunters start within range 1 of either player's edge, the disabled ship
+  beyond range 3 of both; hunters place six asteroids beyond range 1 of it and of each other. Speed 1 and 2 only until round 5; from then it wins over either player's edge.
+- **Silent Relay** (raid). Ember with Plasma Torpedoes and Juke against Onyx with Iron Will and Slate. Satellites: one within range 3, one within range 2 (100 points: two and two), at range 2 or
+  more from the side edges and range 2-3 of another. A raider on one (or touching a defender on one) scans it instead of attacking. A destroyed carrier returns its satellites to the supply.
+  All scanned and a carrier over its own edge: raiders win. Every raider destroyed, or all satellites in the supply: defender wins. Each defender lost is replaced by a Cadet.
+- **[H]** The shuttle's nose stands on the range 1 line; a satellite is a disc 40 mm across; the edge a ship leaves by is the one its base sticks out of furthest; the second and later satellites must each be in range of
+  one already placed; a mission without a winner stops after 100 rounds.
+
+## Gate A, 22 Dec: published / before / now
+| Published | Before | Now | Source kind |
+|---|---|---|---|
+| Three core missions with own objectives | none | all three, printed or 100-point squadrons, either side | core rulebook PDF, p. 21-24 |
+| Waves 1-3: 10 classes, 57 pilots, 57 upgrades with the core set | in, but off until Options | "All ships: 12 classes, 57 pilots" on the title, one tap; on by default | our data, counted by code |
+| Two factions in these sets | a third, dead choice in the picker | gone | our data |
+| Obstacles anywhere legal; ships anywhere in the zone, any facing | 25 and 9 spots, one facing | free, drag and turn | core rulebook p. 4, 20; rules reference |
+| Barrel roll stops anywhere along the side | 5 steps a side | every millimetre | rules reference |
+| Teams: each player plans and plays his own ships | one player a side | two partners a side on one screen (against the computer or two against two); not online, not three | core rulebook p. 19 |
+| The owner resolves his own damage | computer decided outside attacks | owner is asked | core rulebook p. 16 |
+
 ## Not in this version
-- The core-set scenario missions, waves 4+ (the Void Syndicate faction, cloaking, epic ships), and online play.
+- Waves 4+ and their third faction, cloaking, epic ships; teams of three; teams online.
+
+## Mission results, computer against computer (22 Dec, missions-sim.js, Normal; first number = faction 0)
+688 games, none stuck, no error, no broken invariant.
+
+| Battle | Printed squadrons | 100 points |
+|---|---|---|
+| Core duel / Standard | 67 : 33 (100 games, median 10 rounds) | 12 : 12 (24, 11) |
+| The Envoy | 38 : 132 (170, 6) | 13 : 9 (22, 8) |
+| Broken Drive | 119 : 51 (170, 5) | 4 : 18 (22, 3) |
+| Silent Relay | 49 : 111 (160, 9) | 12 : 10 (22, 11) |
+
+The printed missions are lopsided between two equal computers (the escort loses 78 %, the disabled ship escapes 70 %, the raiders win 69 %). The rules are left as printed.
 
 ## Computer players and balance (headless self-play)
 - **Planning:** dials are secret, so each computer ship scores every maneuver on its dial against sampled guesses of the enemy's maneuvers. The score weighs expected damage dealt against damage received, plus penalties for asteroids, bumps, the board edge and stress.
