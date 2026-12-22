@@ -24,8 +24,6 @@
 #tb #say{height:46px;flex:none;padding:0 14px;gap:9px;background:var(--panel);box-shadow:none;border-top:1px solid #45382a;font-weight:700;font-size:17px;line-height:1.18;letter-spacing:0;color:var(--cream);text-shadow:none;text-wrap:balance}
 #tb #say::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--sc,transparent)}
 #tb #say.good{color:#b6f5a0}#tb #say.bad{color:#ffb9ab}
-#tb #pv{background:#2d2415;border:0;padding:6px 12px;font-size:16px;line-height:1.25;max-height:none;color:var(--cream)}
-#tb #pv .wsd{font-size:15px;min-height:32px}
 /* gear cards and the red / yellow strip */
 #tb #gear,#tb #gear.mini{padding:5px 4px 0;gap:5px}
 #tb #gear .eqk{width:52px;height:44px;border:2px solid #14110c;border-radius:7px;overflow:hidden;padding:0;filter:none;box-shadow:0 2px 3px rgba(0,0,0,.45)}
@@ -48,7 +46,7 @@
 #tb .sg{border-radius:11px;background:rgba(23,17,11,.8);border:2px solid color-mix(in srgb,var(--sc) 45%,#17110b);gap:0;padding-bottom:5px;box-sizing:border-box}
 #tb .sg.cur{border-color:var(--sc)}
 #tb .sg.cur .stand,#tb #mine .sg.me.cur .stand{filter:none}
-#tb .sg.out{opacity:.75}
+#tb .sg.out,#tb .sg.out .plate{opacity:1}#tb .sg.out .tile{filter:brightness(.8)}
 #tb #mine{padding:0 6px calc(5px + var(--sab,env(safe-area-inset-bottom,0px)));background:none}
 #tb #mine .mh{gap:8px;width:100%;justify-content:flex-start}
 #tb .sg>.plate{align-self:flex-start}
@@ -122,7 +120,7 @@ html #tb .tile.just{box-shadow:0 0 0 3px #ffd34d;z-index:4}
 #crew.zm{gap:5px!important}
 #crew.zm .sg.cmp{border-radius:11px;background:rgba(23,17,11,.8);padding:2px 5px 2px 0}
 #crew.zm .sg.cmp .plate{max-width:none;height:38px;padding:0 4px 0 6px}
-#crew.zm .sg.cmp .clv,#crew.zm .sg.cmp .clm{display:none}
+#crew.zm .sg.cmp .nte{display:none}
 #crew.zm .sg.cmp .plate b{max-width:none;padding:2px 7px}
 #crew.zm .sg.cmp .tile.g-tgt{border-color:#14110c;box-shadow:none}
 #crew.zm .sg.cmp .tile .f{font-size:14px;padding-top:7px}
@@ -168,15 +166,14 @@ html.short #crew.zm .sg.zx .plate>:not(b){display:none}
  #tb .stl{font-size:16px}
 }
 html #crew.zm .sg .plate>.pbot{display:none!important}
-#crew.tn .clv{display:none}
+#crew.tn .nte{display:none}
 @media (max-width:389px){#tb #gear .eqk{width:47px}#tb #gear .jc,#tb #gear.mini .jc{padding:0 5px;gap:3px}}
 #tb .plate em::after{content:" wires"}#crew.zm .sg.cmp .plate em::after{content:none}
-#tb .coin,#tb .clm,#tb .clv{pointer-events:none}
+#tb .coin,#tb .nte{pointer-events:none}
 #tb .side{display:inline-flex;gap:3px;align-items:center}
 #tb .side .coin{flex:none;width:26px;height:26px;font-size:15px!important;line-height:21px;text-align:center;font-style:normal}
 #tb .side .coin.no{border-color:var(--wr)}
-#tb .tile.back:has(.clv) .coin{top:calc(50% - 9px);min-width:26px;height:26px;font-size:15px!important;line-height:21px}
-#tb .tile:has(.clm) .nt{right:21px}
+#tb .tile.back:has(.nte) .coin{top:calc(50% - 9px);min-width:26px;height:26px;font-size:15px!important;line-height:21px}
 #tb .plate u.tl.used{filter:grayscale(1);opacity:.45}
 /* my plate makes room for my tool buttons: the button already names the tool */
 #tb.gut .mh:has(.chip) .plate u.tl{display:none}
@@ -198,3 +195,20 @@ html.short #crew.zm .sg.zx{display:block;padding:3px 2px 3px 25px}
 html.short #crew.zm .sg.zx .plate{position:absolute;left:1px;top:2px;bottom:2px;height:auto}
 html.short #crew.zm .stand+.stand,html.short #tb.gut #crew.zm .stand.two+.stand.two{margin-top:3px}
 html.short #tb #tray{gap:3px;padding:3px 4px}html.short #tb #tray .chip{padding:2px 8px;font-size:15px}
+
+/* clues.js: my notes are paper strips (info tokens are round), a hint is a blue strip; the pad floats over the table and moves nothing */
+#tb .tile{position:relative}
+#tb .nte{position:absolute;left:2px;right:2px;bottom:2px;z-index:3;border-radius:2px;background:#fff3c4;color:#1d1712;font:700 15px/19px var(--fb);font-style:normal;text-align:center;white-space:nowrap;overflow:hidden;letter-spacing:-.3px}
+#tb .nte.lg{left:0;right:0;font-size:14px;letter-spacing:-.8px}
+#tb .nte.hnt{bottom:auto;top:2px;background:#9fe0ff}
+#tb .tile.hring{outline:3px solid #9fe0ff;outline-offset:0;z-index:4}
+#tb .tile.npick{outline:3px solid #fff3c4;outline-offset:0;z-index:4}
+#tb .tile.chg:not(.hring):not(.npick){outline:3px solid var(--cg);outline-offset:-1px}
+#npad{position:absolute;z-index:20;display:grid;grid-template-columns:repeat(var(--n,7),46px);gap:4px;padding:8px;border-radius:10px;background:#fff3c4;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+#npad button{height:46px;border:2px solid #6b5a48;border-radius:7px;background:#fffaf0;color:#1d1712;font:700 20px/1 var(--fb);cursor:pointer;padding:0}
+#npad button.y{border-color:#c99700}#npad button.r{border-color:#c62a1e}
+#npad button[aria-pressed=true]{background:#1d1712;color:#fff3c4}
+#npad button:focus-visible{outline:3px solid #1f5fc4;outline-offset:1px}
+#tb .plate u.hld{text-decoration:none;font-weight:700;font-size:15px;line-height:22px;padding:0 7px;border-radius:5px;background:#fff;color:#1d1712;white-space:nowrap;width:auto;height:auto}
+@media (min-width:900px) and (min-height:650px){#tb .nte{font-size:max(16px,calc(var(--tw)*.2));line-height:1.35}#tb .plate u.hld{font-size:17px}#npad{grid-template-columns:repeat(var(--n,7),56px)}#npad button{height:52px;font-size:22px}}
+@media (min-width:1500px) and (min-height:850px){#tb #say{font-size:24px}#tb .tile.back .coin{min-width:calc(var(--tw)*.42);height:calc(var(--tw)*.42);font-size:calc(var(--tw)*.24)!important;line-height:calc(var(--tw)*.42 - 5px)}}

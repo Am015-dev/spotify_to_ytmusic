@@ -57,7 +57,7 @@
       box.appendChild(c);
     });
     box.hidden = !box.children.length;
-    if (desk && !box.hidden && UI.mode === 'play' && home.scrollHeight > home.clientHeight + 2) box.hidden = true;   // a full hand needs the room: the left column has the same card
+    if (desk && !box.hidden && UI.mode === 'play' && (home.scrollHeight > home.clientHeight + 2 || [].some.call(document.querySelectorAll('#tray .cd'), function (c) { return c.getBoundingClientRect().bottom > box.getBoundingClientRect().top; }))) box.hidden = true;   // a full hand needs the room: the left column has the same card
   }
   window.renderFoePlan = render; window.openFoeCards = openCards;
   var _rf = refresh; refresh = function () { _rf(); render(); };

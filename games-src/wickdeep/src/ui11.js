@@ -167,8 +167,8 @@
   function placePlate(el) {
     if (!el || !G || !BH) return; var h = el.offsetHeight, w = el.offsetWidth; if (!h) return;
     var R = CAM.z, l = BW / 2 - w / 2 - 4, r = BW / 2 + w / 2 + 4, boxes = figKeys().map(function (k) { var p = toScreen(k); return [p.x - R, p.x + R, p.y - R * 1.2, p.y + R * 1.1]; });
-    var lo = topRes() + 6, hi = BH - underDock() - h - 8, free = function (y) { return !boxes.some(function (b) { return b[1] > l && b[0] < r && b[3] > y && b[2] < y + h; }); };
-    var y = lo; if (!free(lo)) { y = hi; for (var t = lo; t <= hi; t += 8) if (free(t)) { y = t; break; } }
+    var lo = topRes() + 6, hi = BH - underDock() - h - 8, hit = function (y) { return boxes.reduce(function (n, b) { return n + (b[1] > l && b[0] < r ? Math.max(0, Math.min(b[3], y + h) - Math.max(b[2], y)) : 0); }, 0); };
+    var y = lo, best = hit(lo); for (var t = lo; t <= hi && best > 0; t += 8) { var ht = hit(t); if (ht < best) { best = ht; y = t; } }   // the highest free band; none free = the one that hides least
     el.style.top = Math.max(0, Math.round(y)) + 'px';
   }
   if (window.WDFeel && WDFeel.card) { var _wc = WDFeel.card; WDFeel.card = function () { _wc.apply(this, arguments); var cs = document.querySelectorAll('#board .wdcard'); placePlate(cs[cs.length - 1]); }; }

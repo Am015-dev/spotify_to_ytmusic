@@ -27,7 +27,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     }
     if (['lead', 'follow', 'jobs'].includes(st.ph) && !done.coach && i < 60) { await sleep(150); continue; }
     // play on: tap the first glowing thing
-    await p.evaluate(() => { GXH.hide(); const e = document.querySelector('#pool .jcard.glow, #hand .hc.glow, #acts .btn.go, #acts .btn'); if (e && iMustAct() && !UI.busy) e.click(); });
+    await p.evaluate(() => { GXH.hide(); const e = document.querySelector('[data-a=takejob], #pool .jcard.glow, #hand .hc.glow, #acts .btn.go, #acts .btn'); if (e && iMustAct() && !UI.busy) e.click(); });
   }
   console.log(JSON.stringify(done)); await b.close();
 })();

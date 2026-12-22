@@ -3,7 +3,7 @@
 // Help kit (gx-help): tips ON in 3 of 4 games (every first-time bubble must appear once, point at its target, never cover the target or a glowing thing, be short,
 // dismiss on a tap, and the game is still completed); the 4th game has tips OFF (no bubble may appear). The lightbulb is tapped on every other turn: the ghost
 // finger must sit on the tile/row/space the advice function names, the why is <= 15 words, the rules cards are 2-4, <= 20 words, with a picture; a close call -> a fallback move (never the rules card).
-// Env: GAMES=40 ROT=5 CONC=4 URL=... QUICK=1 (4 games, 1 rotation, chapter 3 only)
+// Env: GAMES=40 ROT=5 CONC=4 URL=... QUICK=1 (4 games, 1 rotation, journey stop 4 only)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const gx = require('../../scripts/gx-serve.js');   // one shared http server (build-all passes GX_URL); never file://
 let URL;
@@ -37,7 +37,7 @@ const sameState=(a,b)=>a.logN===b.logN&&a.cur===b.cur&&a.phase===b.phase&&a.roun
 async function turnChecks(p,ctx,o){
   const sw=await p.evaluate(()=>({h:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)>innerWidth+1}));
   await chk(!sw.h,'no horizontal scroll',ctx,'page scrolls sideways',p);
-  const sc=await p.evaluate(()=>G.pl.map(q=>{const e=document.querySelector(`[data-bfsc="${q.i}"]`);return {want:'★'+q.score,got:e&&e.textContent}}));
+  const sc=await p.evaluate(()=>G.pl.map(q=>{const e=document.querySelector(`[data-bfsc="${q.i}"]`);return {want:''+q.score,got:e&&e.textContent}}));
   await chk(sc.every(x=>x.want===x.got),'on-screen scores = engine',ctx,'scores '+JSON.stringify(sc),p);
   const covF=()=>p.evaluate(()=>{const bad=[];for(const e of document.querySelectorAll('.bf-t[role=button],[data-bf],#bulbbtn,.bf-chip,[data-bfcell],.bf-row[role=button],.bf-k.can')){const r=e.getBoundingClientRect();if(r.width<4||r.height<4)continue;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
       const x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight){bad.push('offscreen '+e.className);continue}const t=document.elementFromPoint(x,y);if(!t||!(t===e||e.contains(t)||t.contains(e))){const q=t&&t.getBoundingClientRect();bad.push((e.dataset.k||e.className)+' '+[r.left,r.top,r.width,r.height].map(Math.round)+' covered by '+(t?t.tagName+'.'+String(t.className).slice(0,24)+' '+t.dataset.k+' '+[q.left,q.top,q.width,q.height].map(Math.round):'none'))}}return bad});
@@ -152,49 +152,25 @@ async function playGame(b,i,vp,rotate){
   const e=p.errs.splice(0);await chk(!e.length,'no console/page errors',ctx+' end',e.join(' | ').slice(0,300),p);
   await p.context().close()}
 
-// ---- story chapters: 1 (no twist), 3 (boss takes the Sun token), 10 (boss studies deeper) ----
-const CH_INIT=()=>{try{const ch={};for(let i=1;i<=10;i++)ch['c'+i]={beaten:true,stars:1,best:null,tries:0,losses:0,easy:false};ch.c1.beaten=false;
-  localStorage.setItem('gns-campaign-sunglaze',JSON.stringify({v:1,ch,unlocked:[],last:null}))}catch(e){}};
-async function storyGame(b,id,vp){const [w,h]=vp;const p=await newPage(b,w,h,CH_INIT);const ctx=`story ${id} ${w}x${h}`;
-  await p.evaluate(()=>{UI.speed=3;if(!window.__slow){bfD=ms=>ms*.18;AIDELAY=150};const o=document.querySelector('[data-ui=story-ok]');if(o)o.click()});
-  if(id!=='c1')await p.evaluate(id=>{const pr=JSON.parse(localStorage.getItem('gns-campaign-sunglaze'));pr.ch.c1.beaten=true;for(let i=2;i<10;i++)pr.ch['c'+i].beaten=true;localStorage.setItem('gns-campaign-sunglaze',JSON.stringify(pr))},id);
-  // the chapter map title must not be cut off
-  await p.evaluate(()=>campOpen());await sleep(600);
-  const ti=await p.evaluate(()=>{const e=document.querySelector('.gxc-htitle');if(!e)return null;const b=e.querySelector('b')||e;return {sw:e.scrollWidth,cw:e.clientWidth,sh:e.scrollHeight,ch:e.clientHeight,txt:e.textContent,bh:b.getBoundingClientRect().height}});
-  await chk(ti&&ti.sw<=ti.cw+1&&ti.sh<=ti.ch+1,'chapter map title fits',ctx,JSON.stringify(ti),p);
-  await p.evaluate(()=>{GXC.scene=()=>Promise.resolve();GXC.bossCard=()=>Promise.resolve(true);UI.speed=3;if(!window.__slow){bfD=ms=>ms*.18;AIDELAY=150}});
-  await p.evaluate(id=>GXC.play(id),id);await sleep(900);await p.evaluate(()=>{UI.speed=3;if(!window.__slow){bfD=ms=>ms*.18;AIDELAY=150}});
-  const tw=await p.evaluate(()=>{const d=UI.cmp;return {id:d&&d.id,twist:d&&d.twist&&d.twist.id,first:G.first,cur:G.cur,roll:LVL.hard.roll,K:LVL.hard.K,slip:LVL.easy.slip,coach:UI.coach,chip:!!document.querySelector('.bf-bossb'),camp:G.campId,
-    log:G.log.map(l=>l.t).join(' | ')}});
-  await chk(tw.id===id,'story chapter starts',ctx,JSON.stringify(tw),p);
-  if(id==='c3'){await chk(tw.twist==='boss-sun'&&tw.first===1&&/Boss rule/.test(tw.log),'boss twist applies: boss-sun',ctx,'first='+tw.first+' '+tw.log.slice(0,200),p);
-    const firstTake=await p.evaluate(()=>{const t=G.log.map(l=>l.t).reverse().find(t=>/ takes \d+ | takes the /.test(t)||/ takes .*from/.test(t));return t});await chk(/^Saffra/.test(firstTake||''),'boss takes the first move',ctx,String(firstTake),p)}
-  if(id==='c10')await chk(tw.twist==='boss-deep-sight'&&tw.roll===4&&tw.K===14,'boss twist applies: deep-sight',ctx,JSON.stringify(tw),p);
-  if(id==='c1')await chk(!tw.twist&&Math.abs(tw.slip-.8)<1e-9&&tw.coach,'chapter 1 setup (no twist, beginner slips)',ctx,JSON.stringify(tw),p);
-  if(id!=='c1'){await chk(tw.chip,'boss rule chip shown',ctx,'no .bf-bossb',p);
-    await tapEl(p,'.bf-bossb');await sleep(300);const card=await p.evaluate(()=>{const c=document.querySelector('.bf-bosscard');return c&&c.textContent});await chk(card&&/rule/i.test(card),'tap chip reads the rule',ctx,String(card),p);
-    await tapEl(p,'.bf-bosscard [data-bf=close]');await sleep(300)}
-  // play some turns, then reload and Continue the saved game: the chapter must survive
-  let turns=0;for(;turns<150;turns++){
-    if(!await waitTurn(p)){await fail('no stuck state',ctx,'nothing changed in 8s at turn '+turns+' '+JSON.stringify(await p.evaluate(()=>({ph:G.phase,side:sideToAct(),aiT:aiTimer,hold:phHold(),pause:UI.pause,busy:BF.busy,q:BF.q.length,over:!!G.over,boss:!!document.querySelector('.bf-bosscard'),modal:UI.modal,ov:(document.querySelector('.bf-ov')||{}).innerText,say:BF.say,sel:UI.sel}))),p);break}
-    const s=await st(p);if(s.over)break;
-    if(id==='c3'&&turns===4){await p.reload();await sleep(1500);
-      await p.evaluate(()=>{UI.speed=3;if(!window.__slow){bfD=ms=>ms*.18;AIDELAY=150}});const had=await tapEl(p,'[data-ui=continue]');await sleep(1500);
-      const r=await p.evaluate(()=>({id:UI.cmp&&UI.cmp.id,active:GXC.active()&&GXC.active().id,chip:!!document.querySelector('.bf-bossb'),camp:G&&G.campId}));
-      await chk(had&&r.id==='c3'&&r.active==='c3'&&r.chip,'resumed story game keeps its chapter',ctx,JSON.stringify({had,...r}),p);
-      await p.evaluate(()=>{UI.speed=3;if(!window.__slow){bfD=ms=>ms*.18;AIDELAY=150}});continue}
-    await turnChecks(p,ctx+' t'+turns,{});if(!await humanMove(p,ctx+' t'+turns))break;
-    const e=p.errs.splice(0);await chk(!e.length,'no console/page errors',ctx+' t'+turns,e.join(' | ').slice(0,300),p)}
-  const fin=await p.evaluate(()=>({over:!!G.over,inv:checkInvariants(),won:G.over&&G.over.win.includes(0)}));
-  await chk(fin.over,'story game finishes',ctx,'not over',p);await chk(!fin.inv.length,'engine invariants',ctx,fin.inv.join('; '),p);
-  if(fin.over){let res=false;for(let k=0;k<100&&!res;k++){await sleep(200);res=await p.evaluate(()=>!!document.querySelector('.gxc-res-on .gxc-res'))}await chk(res,'chapter result screen appears',ctx,'no result screen',p)}
+// ---- journey stops: 4 (Sun token pays), 18 (racks burn), 22 (unmarked wall, heart stone), played to the end; stop 4 is reloaded and continued in the middle
+async function stopGame(b,i,vp){const [w,h]=vp;const p=await newPage(b,w,h);const ctx=`stop ${i+1} ${w}x${h}`;const fast=()=>p.evaluate(()=>{UI.speed=3;if(!window.__slow){bfD=ms=>ms*.18;AIDELAY=150}});await fast();
+  await p.evaluate(i=>{const s=SGJ.fresh();s.told=1;for(let k=0;k<i;k++)s.done[k]={w:0,n:1,br:1};JY.set(s);JY.map()},i);await sleep(600);
+  const mp=await p.evaluate(()=>({n:document.querySelectorAll('#jy .jstop').length,out:[...document.querySelectorAll('#jy .jstop')].filter(e=>{const r=e.getBoundingClientRect();return r.left<-2||r.right>innerWidth+2||r.top<-2||r.bottom>innerHeight+2}).length}));
+  await chk(mp.n===24&&!mp.out,'all 24 stops on one screen',ctx,JSON.stringify(mp),p);
+  await tapEl(p,`#jy .jy-nx [data-jy="card:${i}"]`);await sleep(400);await tapEl(p,'#jy .jy-card footer button');await sleep(900);await fast();
+  const g=await p.evaluate(()=>({i:G&&G.jy&&G.jy.i,sc:G&&G.pl.map(p=>p.score).join(),chip:!!document.querySelector('.bf-bossb')}));await chk(g.i===i&&/^0(,0)+$/.test(g.sc),'the stop starts, nobody ahead',ctx,JSON.stringify(g),p);
+  let turns=0;for(;turns<150;turns++){if(!await waitTurn(p)){await fail('no stuck state',ctx,'nothing changed in 8s at turn '+turns,p);break}const s=await st(p);if(s.over)break;
+    if(i===3&&turns===4){await p.reload();await sleep(1500);await fast();const had=await tapEl(p,'[data-ui=continue]');await sleep(1500);const r=await p.evaluate(()=>({i:G&&G.jy&&G.jy.i,rule:G&&G.rule&&G.rule.sunpay}));await chk(had&&r.i===3&&r.rule===3,'a continued game keeps its stop and rule',ctx,JSON.stringify({had,...r}),p);await fast();continue}
+    await turnChecks(p,ctx+' t'+turns,{});if(!await humanMove(p,ctx+' t'+turns))break;const e=p.errs.splice(0);await chk(!e.length,'no console/page errors',ctx+' t'+turns,e.join(' | ').slice(0,300),p)}
+  const fin=await p.evaluate(()=>({over:!!G.over,inv:checkInvariants()}));await chk(fin.over,'the stop finishes',ctx,'not over',p);await chk(!fin.inv.length,'engine invariants',ctx,fin.inv.join('; '),p);
+  if(fin.over){let res=false;for(let k=0;k<100&&!res;k++){await sleep(200);res=await p.evaluate(()=>!!document.querySelector('.bf-res [data-jy="on"]'))}await chk(res,'the result card appears',ctx,'no result',p);const d=await p.evaluate(()=>[Object.keys(JY.state().done).length,JY.state().coins]);await chk(d[0]===i+1&&d[1]===5,'the stop is counted and pays 5 coins',ctx,d.join(),p)}
   const e=p.errs.splice(0);await chk(!e.length,'no console/page errors',ctx+' end',e.join(' | ').slice(0,300),p);await p.context().close()}
 
 (async()=>{URL=process.env.URL||await gx.url('sunglaze',{file:path.join(__dirname,'sunglaze.html')});const b=await chromium.launch();const t0=Date.now();
   const jobs=[];const VPS=process.env.VP?[process.env.VP.split('x').map(Number)]:[[390,763],[375,553]];
   for(let i=0;i<(process.env.NOGAMES?0:GAMES);i++)jobs.push(()=>playGame(b,i,VPS[i%VPS.length],false));
   for(let i=0;i<(process.env.NOGAMES?0:ROT);i++)jobs.push(()=>playGame(b,1000+i,VPS[i%VPS.length],true));
-  for(const id of process.env.NOSTORY?[]:process.env.ONLY?process.env.ONLY.split(','):QUICK?['c3']:['c1','c3','c10'])for(const vp of VPS)jobs.push(()=>storyGame(b,id,vp));
+  for(const n of process.env.NOSTORY?[]:process.env.ONLY?process.env.ONLY.split(',').map(Number):QUICK?[4]:[4,18,22])for(const vp of VPS)jobs.push(()=>stopGame(b,n-1,vp));
   let next=0;const workers=Array.from({length:CONC},async()=>{while(next<jobs.length){const j=jobs[next++];try{await j()}catch(e){await fail('sweep crashed',String(e.message).slice(0,80),e.stack.split('\n').slice(0,3).join(' '),null)}}});
   await Promise.all(workers);await b.close();
   let P=0,F=0;console.log('\n=== SWEEP SUMMARY ('+Math.round((Date.now()-t0)/1000)+'s) ===');
