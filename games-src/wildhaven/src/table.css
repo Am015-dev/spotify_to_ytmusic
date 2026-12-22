@@ -1131,4 +1131,6 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 .wh-tcard:nth-child(1) { rotate: -7deg; translate: 0 3%; } .wh-tcard:nth-child(2) { z-index: 1; scale: 1.05; } .wh-tcard:nth-child(2) img { object-position: 82% 50%; } .wh-tcard:nth-child(3) { rotate: 7deg; translate: 0 3%; }
 /* phone: a name of three lines gets its room from the picture, not from the row of points below */
 #wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cpic, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cpic { height: calc(var(--ch) - 65px) !important; }
-#wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cname, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cname, #wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cname.wht-lw, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cname.wht-lw { top: calc(var(--ch) - 65px) !important; }
+#wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cname, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cname, #wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cname.wht-lw, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cname.wht-lw { top: calc(var(--ch) - 65px) !important; height: 42px !important; }
+/* a window the lesson did not ask for: its bubble waits behind it */
+body.wh-table.wh-coached:has(.gx-drawer.on):not(:has(.gx-drawer.on .wht-liftgo)) #wh-coach:not([hidden]) { display: none !important; }
