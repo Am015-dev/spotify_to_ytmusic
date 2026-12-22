@@ -63,9 +63,21 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| cauldron-fair | The base game | 28 of 30 | 27 of 29 | 1 | 2 | 0 | 1 | incomplete |
+| cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| cauldron-fair | The Hedge Aunts | 0 of 17 | 0 of 29 | 0 | 0 | 46 | 0 | not started |
+| cauldron-fair | The Night Distillers | 0 of 10 | 0 of 18 | 0 | 1 | 26 | 1 | not started |
 | emberclimb | The base game | 44 of 58 | 100 of 131 | 41 | 4 | 0 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
+| eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: levels, Keys and stage B | 4 of 5 | 9 of 22 | 1 | 0 | 13 | 0 | incomplete |
+| eternal-decks | Base box: stage C | 0 of 2 | 0 of 8 | 0 | 0 | 10 | 0 | not started |
+| eternal-decks | Base box: stage D | 0 of 6 | 0 of 14 | 0 | 0 | 20 | 0 | not started |
+| eternal-decks | Base box: stage E | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
+| eternal-decks | Base box: stage F | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| eternal-decks | Base box: Dusk versions of A to E | 0 of 2 | 0 of 5 | 0 | 0 | 7 | 0 | not started |
+| eternal-decks | Base box: Practice, Solo, story, titles | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
 | final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
 | final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
@@ -74,7 +86,7 @@ Things and rules: how many are in with the published number and function. A box 
 | sands-of-qamar | Three more djinns (promo cards) | 0 of 4 | 2 of 4 | 5 | 0 | 0 | 1 | incomplete |
 | sands-of-qamar | The Crafters | 13 of 21 | 6 of 18 | 19 | 1 | 0 | 0 | incomplete |
 | sands-of-qamar | The Cutpurses (mini box) | 0 of 3 | 1 of 17 | 17 | 0 | 2 | 0 | incomplete |
-| sands-of-qamar | Wonder Cities | 6 of 32 | 5 of 20 | 10 | 2 | 29 | 0 | incomplete |
+| sands-of-qamar | Wonder Cities | 6 of 32 | 6 of 20 | 9 | 2 | 29 | 0 | incomplete |
 | gloamwar | The base game | 45 of 46 | 87 of 88 | 1 | 1 | 0 | 0 | incomplete |
 | gloamwar | The old oak (small set) | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
 | gloamwar | Keepers of the lamps | 0 of 14 | 0 of 26 | 0 | 0 | 40 | 0 | not started |
@@ -158,7 +170,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
 | perch-and-plume | Learner pack | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
 | short-fuse | The base game | 93 of 101 | 34 of 41 | 0 | 11 | 0 | 4 | incomplete |
-| short-fuse | Extra job A: marked reds (job 67) | 1 of 2 | 0 of 5 | 0 | 0 | 6 | 0 | incomplete |
+| short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Three pencil jobs (68-70) | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
 | short-fuse | Pair job for two (71) | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
@@ -167,13 +179,13 @@ Things and rules: how many are in with the published number and function. A box 
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | stitchwise | The small ribbon card (promo) | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
 | stitchwise | The paper rival (solo cards) | 0 of 6 | 0 of 27 | 0 | 0 | 30 | 3 | not started |
-| thornbound | The base game | 17 of 29 | 19 of 37 | 5 | 0 | 25 | 0 | incomplete |
+| thornbound | The base game | 18 of 29 | 23 of 37 | 0 | 0 | 25 | 0 | incomplete |
 | thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
 | thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | thornbound | Promo cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
-| tidewake | The base game | 4 of 8 | 26 of 31 | 5 | 2 | 0 | 2 | incomplete |
-| tidewake | Deepwater Perils | 4 of 6 | 27 of 37 | 10 | 0 | 1 | 1 | incomplete |
-| twin-thrones | The base game | 10 of 32 | 42 of 48 | 23 | 4 | 1 | 0 | incomplete |
+| tidewake | The base game | 6 of 8 | 27 of 31 | 0 | 4 | 0 | 2 | incomplete |
+| tidewake | Deepwater Perils | 5 of 6 | 36 of 37 | 0 | 1 | 0 | 1 | incomplete |
+| twin-thrones | The base game | 29 of 32 | 48 of 48 | 0 | 3 | 0 | 0 | incomplete |
 | twin-thrones | The far-row wonder (small gift card) | 0 of 2 | 0 of 2 | 0 | 0 | 3 | 1 | not started |
 | twin-thrones | The set-aside wonder (small gift card) | 0 of 2 | 0 of 3 | 0 | 0 | 4 | 1 | not started |
 | twin-thrones | The High Gods | 0 of 31 | 0 of 24 | 0 | 0 | 55 | 0 | not started |

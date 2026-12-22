@@ -19,18 +19,18 @@
 | Animal cubes | 75 | no limit | ours: supply not counted; a test shows games stay within 75. The publisher web list says 70, the rule book 75 | BOOK |
 | Spirit cubes | 4 | no limit | ours: one per kept spirit, drawn on screen | BOOK |
 | Animal cards (number) | 32 | 32 | in | BOOK |
-| Animal card faces (habitat and point track each) | 32 | 32 | part: from a fan transcription; 3 (cards 1, 13, 24) match publisher pictures; the other 29 not compared with print; no per-card test | LIST |
+| Animal card faces (habitat and point track each) | 32 | 32 | in: all 32 agree in shape, heights and track with a second fan list; 9 of them (1, 2, 6, 11, 13, 18, 22, 24, 30) also read on public pictures, the other 23 on no readable picture; one test per card | LIST |
 | Spirit cards (number) | 10 | 10 | in | BOOK |
 | Spirit card 33: fields: 2 per group of 1-2, 10 per group of 3+ | 1 | 1 | in | BOOK |
-| Spirit card 34: 5 per field group, singles too | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
-| Spirit card 35: 4 per tree of height 2 or 3 | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
-| Spirit card 36: trees by height 3/3/1 | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
-| Spirit card 37: 4 per building group | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
-| Spirit card 38: 6 per group of 2+ buildings | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 34: 5 per field group, singles too | 1 | 1 | in: habitat agrees in two fan lists; bonus tested | LIST |
+| Spirit card 35: 4 per tree of height 2 or 3 | 1 | 1 | in: habitat agrees in two fan lists; bonus tested | LIST |
+| Spirit card 36: trees by height 3/3/1 | 1 | 1 | in: habitat agrees in two fan lists; bonus tested | LIST |
+| Spirit card 37: 4 per building group | 1 | 1 | in: habitat agrees in two fan lists; bonus tested | LIST |
+| Spirit card 38: 6 per group of 2+ buildings | 1 | 1 | in: habitat agrees in two fan lists; bonus tested | LIST |
 | Spirit card 39: 4 per mountain of height 2 or 3, isolated too | 1 | 1 | in | BOOK |
 | Spirit card 40: mountains by height 3/3/1 | 1 | 1 | in | LIST |
-| Spirit card 41: 7 per water group of 2+ | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
-| Spirit card 42: 2 per water token | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 41: 7 per water group of 2+ | 1 | 1 | in: habitat agrees in two fan lists; bonus tested | LIST |
+| Spirit card 42: 2 per water token | 1 | 1 | in: habitat agrees in two fan lists; bonus tested | LIST |
 | Scoresheet pad | 1 | 1 | ours: result screen instead | BOOK |
 | Rule book | 1 | 1 | ours: own-words rules pages (rules.js) | BOOK |
 
@@ -38,50 +38,50 @@
 |---|---|---|---|
 | Set-up: all 120 tokens in the pouch; each of the 5 pockets gets 3 at random |  | in | rules-test.js: 5 pockets of 3 |
 | Set-up: animal cards shuffled, 5 face up, rest is the draw pile |  | in | rules-test.js: 5 face-up cards, 27 in the pile |
-| Set-up: all players use the same board side (A advised for first games) |  | part: no test |  |
+| Set-up: all players use the same board side (A advised for first games) |  | in | rules-test.js: all players use the same board side |
 | First player: whoever last saw a fine landscape; then clockwise |  | ours: seat 1 (you) starts; table flavour only |  |
-| A turn: one mandatory token action, optional actions in any order and between two token placements |  | part: no test for optional actions between placements |  |
+| A turn: one mandatory token action, optional actions in any order and between two token placements |  | in | rules-test.js: a card may be taken between two tokens |
 | Take all 3 tokens of one pocket, exactly once, and place all of them |  | in | rules-test.js: take a pocket = 3 tokens; only one pocket per turn; cannot end with tokens in hand |
 | A token goes on any empty space |  | in | rules-test.js: anything on an empty hex |
-| Never under a placed token |  | part: no test |  |
+| Never under a placed token |  | in | rules-test.js: a token always goes on top, never under |
 | Never on a space with an animal cube |  | in | rules-test.js: an animal blocks stacking |
 | Mountains: grey on grey, up to 3 |  | in | rules-test.js: mountains up to 3 |
 | Trees: leaves on 0, 1 or 2 trunks |  | in | rules-test.js: two trunks max; leaves on 0-2 trunks only |
 | Building: red on one grey, brown or red |  | in | rules-test.js: building on one grey/trunk/red |
 | No other stacking; water and field never stack |  | in | rules-test.js: water/field never stack; nothing on leaves or buildings |
 | Animal card: at most one per turn, any time in the turn |  | in | rules-test.js: one card per turn |
-| A taken card is filled at once with one cube per track space |  | part: no test |  |
+| A taken card is filled at once with one cube per track space |  | in | rules-test.js: is filled with one cube per number |
 | At most 4 unfinished cards |  | in | rules-test.js: at most 4 cards with cubes left |
 | Cube placing: optional, any number per turn, habitat must be on your board |  | in | rules-test.js: card pattern matches |
 | Habitat in any orientation |  | in | rules-test.js: card pattern matches when rotated |
 | Tree and mountain heights must match exactly |  | in | rules-test.js: tree height must match exactly |
-| A building in a habitat may have any lower token |  | part: no test for all three lower colours |  |
+| A building in a habitat may have any lower token |  | in | rules-test.js: a building in a habitat: any of the three lower colours |
 | Home space must be free of cubes; one cube per space |  | in | rules-test.js: one animal per hex |
 | One token may serve several habitats |  | in | rules-test.js: one token in several habitats |
-| The lowest cube of the card goes on the home space |  | part: no test |  |
-| A placed cube stays even if the habitat is later built over |  | part: no test |  |
-| A card with no cubes left is complete and leaves the 4-card limit |  | part: no test |  |
-| End of turn: refill the emptied pocket with 3 |  | part: no test |  |
-| End of turn: refill the card row to 5 |  | part: no test (only the empty-pile case is tested) |  |
-| End trigger: pouch empty when a pocket must be refilled |  | part: no test |  |
+| The lowest cube of the card goes on the home space |  | in | rules-test.js: a cube goes from the card to the home hex |
+| A placed cube stays even if the habitat is later built over |  | in | rules-test.js: an animal stays when its habitat is built over |
+| A card with no cubes left is complete and leaves the 4-card limit |  | in | rules-test.js: the last cube finishes the card |
+| End of turn: refill the emptied pocket with 3 |  | in | rules-test.js: end of turn: pocket refilled |
+| End of turn: refill the card row to 5 |  | in | rules-test.js: row refilled to 5 from the pile |
+| End trigger: pouch empty when a pocket must be refilled |  | in | rules-test.js: pouch empty at a refill |
 | End trigger: a player ends a turn with 2 or fewer empty spaces |  | in | rules-test.js: two empty hexes: the round finishes first |
 | Finish the round so all had equal turns |  | in | rules-test.js: game ends after the last player of the round |
-| Most points wins; tie: most animal cubes placed; then shared |  | part: only the cube count is tested, not the winner choice |  |
+| Most points wins; tie: most animal cubes placed; then shared |  | in | rules-test.js: most points wins; a tie; still tied |
 | Trees score 1/3/7 by height; bare trunks 0 |  | in | rules-test.js: trees 1/3/7, bare trunk 0 |
 | Mountains 1/3/7, only next to another mountain |  | in | rules-test.js: mountains score only next to a mountain |
 | Fields: 5 per connected group of 2+ (bigger groups still 5) |  | in | rules-test.js: fields: 5 per group of 2+ |
 | Building: 5 if the top tokens around it show 3+ colours (red counts), else 0 |  | in | rules-test.js: building with 3 colours around = 5; 1 colour = 0 |
 | Side A river length table 0/2/5/8/11/15, +4 per token past 6 |  | in | rules-test.js: river of 5 = 11; river table |
-| River length is the shortest path between its two far ends; only the best river scores |  | part: no test with a branch, a loop or two rivers |  |
+| River length is the shortest path between its two far ends; only the best river scores |  | in | rules-test.js: river with a branch; ring of 6; two rivers |
 | Side B: 5 per island of spaces split off by water, at least 1 |  | in | rules-test.js: side B: a river splitting the board = 2 islands |
 | Each animal card scores the highest uncovered value, complete or not; none uncovered = 0 |  | in | rules-test.js: card score = highest revealed slot |
-| Spirit variant (advised after a few games): deal 2 each, keep 1 on the first turn, other to the box |  | part: no test |  |
+| Spirit variant (advised after a few games): deal 2 each, keep 1 on the first turn, other to the box |  | in | rules-test.js: 2 different ones each; keep 1 |
 | The spirit card counts in the 4-card limit until its cube is placed |  | in | rules-test.js: gauntlet card-limit invariant |
-| Spirit cube follows the animal cube placing rules |  | part: no test |  |
-| A spirit scores at the end from the landscape, only if placed, no penalty otherwise |  | part: no test through the total score |  |
+| Spirit cube follows the animal cube placing rules |  | in | rules-test.js: its home hex must be free (each spirit) |
+| A spirit scores at the end from the landscape, only if placed, no penalty otherwise |  | in | rules-test.js: counts in the total only then (each spirit) |
 | Solo: 3 pockets and 3 face-up cards |  | in | rules-test.js: solo: 3 pockets, 3 cards |
-| Solo: after each turn the other 6 tokens leave the game and all 3 pockets refill |  | part: no test |  |
-| Solo: if you took no card you may discard one for the top of the pile |  | part: no test |  |
+| Solo: after each turn the other 6 tokens leave the game and all 3 pockets refill |  | in | rules-test.js: solo: 6 tokens leave the game |
+| Solo: if you took no card you may discard one for the top of the pile |  | in | rules-test.js: solo swap |
 | Solo suns: 40/70/90/110/130/140/150/160 = 1 to 8 |  | in | rules-test.js: solo: 130 points = 5 suns; 160 = 8 |
 | Solo suns: +1 on side A; +2 without spirit, +1 group-type spirit, +0 count-type |  | in | rules-test.js: rulebook example = 7 suns; count-type spirit adds no sun |
 | 1 to 4 players |  | in | rules-test.js: gauntlet 1-4 players |

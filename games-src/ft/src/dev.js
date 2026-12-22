@@ -19,7 +19,7 @@
     if (name === 'list') return { actions: { legal: 'legal moves of the side to move: [{i, move}] (empty while a question G.q is open)', move: '{index} or {move}: apply a legal move through the UI path (go)', newGame: '{np?: 2-5, lv?: easy|normal|hard, seed?}: start a game like the setup screen (beginGame)' } };
     if (name === 'newGame') { var s = UI.setup; if (args.np != null) s.np = args.np; if (args.lv) s.lv = s.lv.map(function (x, i) { return i ? args.lv : x; }); if (args.seed != null) DEFSEED = args.seed; beginGame(); return { ok: true }; }
     if (typeof G === 'undefined' || !G || G.over) throw new Error('no game running');
-    if (UI.modal === 'jstart') { if (name === 'legal') return []; throw new Error('wait: the stage card is open (tap Start stage)'); }   /* a player cannot act under the stage card */
+    if (UI.modal === 'journey') { if (name === 'legal') return []; throw new Error('wait: the journey map is open (tap Play)'); }   /* a player cannot act under the stage card */
     if (name === 'legal') return validMoves().map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') { var L = validMoves(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var s2 = sideToAct(); if (s2 < 0 || !P(s2).human) throw new Error('AI to move (wait)'); go(m); return { applied: m }; }
     throw new Error('unknown action ' + name + ' (try list)');

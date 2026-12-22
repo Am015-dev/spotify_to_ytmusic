@@ -161,8 +161,7 @@ Source kinds: BOOK = published rule book, read again on 22 Dec from a public cop
 | 51 road cards, 17 per suit | number right, functions our own | 51 of 51 functions and numbers | CARD, four of them BOOK |
 | Tokens on an Active card: one leaves each Winter | all left at once | one each Winter | BOOK |
 
-Still our own: every name, sentence and picture. Our reading: starting hand 6, meaning of the trait icons, Reed Ambush counts as a steal (so not for a Ward Towers
-holder, and Knife Guild is paid). Data flag: `pub: true` in cards.json; the solo part has no flag, it is our own and not in the game. Missing: solo mode, a switch
+Still our own: every name, sentence and picture. Our reading: starting hand 6, meaning of the trait icons. Reed Ambush is a move, not a steal. Data flag: `pub: true` in cards.json; the solo part has no flag, it is our own and not in the game. Missing: solo mode, a switch
 for the advanced set-up.
 
 Balance, computer players, 5 rounds: see balance.js (one plan against Normal) and gauntlet.js.

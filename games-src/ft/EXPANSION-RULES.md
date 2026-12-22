@@ -5,7 +5,7 @@ Everything is off by default; with all boxes off the game must play as now.
 
 ## Fix first (already built, and wrong)
 
-1. **Wonder Cities count twice.** Holding 1 to 5 cities is worth 5, 20, 45, 80, 125 IN ALL (each city = 5 x number held). `scoreOf` adds the tile value 5 and `CITYVP` again. Fix test X12 too.
+1. **Wonder Cities counted twice: fixed 22 Dec.** 1 to 5 cities are worth 5, 20, 45, 80, 125 IN ALL (booklet: "if you control two cities, you score 20"; test X12).
 2. **Printed points.** Jawhar 6 (ours 5), San'a 6 (5), Hafiz 9 (5), Amir 6 (5). Majlis: +5 per djinn, itself included (ours +4).
 3. **Cutpurses score.** Each unused cutpurse adds 6 to the djinn points.
 4. **Cutpurse timing.** Used right AFTER the tribe action of its colour (ours: before).
