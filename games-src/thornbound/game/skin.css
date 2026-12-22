@@ -298,3 +298,11 @@ html:not(.bf-w):not(.short) #handw{height:calc(var(--ch,72px) + 6px)}html:not(.b
 /* a very short phone has no room for the row: my cards are the small pictures on my plate, the road is one row of names */
 @media (max-height:619px){html.tb-road:not(.bf-w) #act,html.tb-road:not(.bf-w) #act:not(:has(.bidroad)){min-height:44px}html:not(.bf-w) .bidroad{grid-template-columns:repeat(4,1fr)}html:not(.bf-w) .brc .kt,html:not(.bf-w) .brc .mt>span{display:none}html.tb-road:not(.bf-w) #handw:has(.roadrow){height:calc(var(--ch,72px) + 2px)!important}html:not(.bf-w) .kcb .ke{display:none}}
 .gx-main:has(#tbgoal.side) .mat.big:not(:has(.mk)){display:none!important}   /* the goal card takes the empty places' room until it is read */
+/* the icon under a hand card's picture was half hidden by its name band */
+#handw .hc rect[y="258"]~g{display:none}
+.rtag{color:#7a4a00}.rtag .ico{fill:#7a4a00}
+/* five road cards on a phone (one to steal): a lower picture, so the last line of text stays on the screen */
+html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .kt{min-height:18px}
+/* the end of the game on a laptop: two buttons in the middle, not two bars across the screen */
+html.desk .cd-ft{justify-content:center!important}
+html.desk .cd-ft>.btn{flex:0 1 320px!important;justify-content:center;text-align:center}

@@ -44,13 +44,14 @@ function layout() {
 // ---------- quilt
 function patchBoxes(board) { var bx = {}; for (var i = 0; i < 81; i++) { var p = board[i]; if (p < 0 || p > 98) continue; var x = i % 9, y = (i / 9) | 0, b = bx[p] || (bx[p] = [9, 9, 0, 0]); if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; } return bx; }
 function quiltEl(seat, cls) {
-  var board = G.board[seat], q = h('div#quilt.' + cls), bx = patchBoxes(board), cs = UI.cs || 36;
+  var board = G.board[seat], q = h('div#quilt.' + cls), bx = patchBoxes(board), cs = UI.cs || 36, sewn = {};
   for (var i = 0; i < 81; i++) {
     var p = board[i], x = i % 9, y = (i / 9) | 0, c = h('div.qc'); c.dataset.x = x; c.dataset.y = y;
     if (p === 99) { c.classList.add('torn'); if (artHas('torn-square')) artBg(c, 'torn-square'); } else if (p === 101) { c.classList.add('old'); c.style.setProperty('--pc', pcol(((i * 7) + ((i / 9) | 0) * 3) % 33)); } else if (p === 100) { c.classList.add('lea'); if (artHas('patch-leather')) { artBg(c, 'patch-leather'); c.style.backgroundSize = 'cover'; } } else if (p >= 0) {
       c.classList.add('f', ppat(p)); c.style.setProperty('--pc', pcol(p));
       if (x === 0 || board[i - 1] !== p) c.classList.add('eL'); if (x === 8 || board[i + 1] !== p) c.classList.add('eR'); if (y === 0 || board[i - 9] !== p) c.classList.add('eT'); if (y === 8 || board[i + 9] !== p) c.classList.add('eB');
       if (artHas(fabricStem(p))) { var b = bx[p], sz = Math.max(b[2] - b[0] + 1, b[3] - b[1] + 1) * cs; c.style.backgroundImage = 'url(media/' + fabricStem(p) + '.webp)'; c.style.backgroundSize = sz + 'px ' + sz + 'px'; c.style.backgroundPosition = (-(x - b[0]) * cs) + 'px ' + (-(y - b[1]) * cs) + 'px'; c.classList.add('img'); }
+      sewn[p] = (sewn[p] || 0) + 1; if (sewn[p] <= PATCHES[p].inc) c.innerHTML = btnIc();   // the patch's income buttons, sewn on it like on the real one
     }
     if (UI.newCells[seat + ':' + i]) c.classList.add('new');
     if (UI.rvCells && UI.rvCells[seat + ':' + i]) c.classList.add('rvnew');
@@ -66,7 +67,7 @@ function strip(seat) {
   var sc = swScore(G, seat), w = (UI.peek >= 0 ? UI.peek : swWho(G)) === seat && !G.over;
   return h('span.pstrip' + (w ? '.turn' : ''), { tabindex: '0', role: 'group', 'data-a': 'strip', 'data-seat': seat, title: 'If it ended now: ' + sc.total + ' points', 'aria-label': nameOf(seat) + ': ' + G.btn[seat] + ' buttons, income ' + G.inc[seat] + ', score ' + sc.total + '. Tap for their quilt.' },
     h('span.dot', { style: 'background:' + (seat === 0 ? 'var(--me)' : 'var(--opp)') }), thumb(seat), h('b', nameOf(seat)), /* W484: no running score on the plate (it read -157 at the start); the score is in the result and the score drawer */
-    h('span.st', h('span.bt', { html: btnIc() + '<span class="nb" data-seat="' + seat + '">' + G.btn[seat] + '</span>', title: 'Buttons: ' + G.btn[seat] }), false ? h('span.bt', { html: '<small>income</small> +' + G.inc[seat], title: 'Buttons earned each time a gold spot is passed' }) : null, h('span.bt.emp', { title: 'Empty squares: ' + sc.empty + ' (-2 each)', html: ('<svg class="ic torn" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg>') + sc.empty }), G.bonus === seat ? h('span.bt', { html: bonusIc() + '+7', title: '7x7 bonus' }) : null));
+    h('span.st', h('span.bt', { html: btnIc() + '<span class="nb" data-seat="' + seat + '">' + G.btn[seat] + '</span>', title: 'Buttons: ' + G.btn[seat] }), h('span.bt.incm', { html: '+' + G.inc[seat], title: 'Buttons earned each time a gold spot is passed' }), h('span.bt.emp', { title: 'Empty squares: ' + sc.empty + ' (-2 each)', html: ('<svg class="ic torn" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg>') + sc.empty }), G.bonus === seat ? h('span.bt.bon', { html: bonusIc() + '+7', title: '7x7 bonus' }) : null));
 }
 // ---------- track
 function trackCols() { return UI.wide ? 9 : 18; }
@@ -132,14 +133,14 @@ function render(fit) {
   var fel = UI.frameT0 ? Date.now() - UI.frameT0 : 1e9; if (fel < 450) { qf.classList.add(vs === 0 ? 'slide-bot' : 'slide-top'); qf.style.animationDelay = (-fel) + 'ms'; }
   artBg($('#board'), 'bg-table');
   var ps = UI.peek >= 0 && UI.mode !== 'hot' ? 0 : vs, pills = h('div#pills', strip(ps), strip(1 - ps)), sbar = scoreBar();
-  qf.appendChild(q); var bch = $('#barchips'); if (bch) { bch.innerHTML = ''; bch.appendChild(pills); } var ph0 = h('div#phase' + (theirs ? '.theirs' : isHuman(swWho(G)) && UI.peek < 0 && !G.over ? '.me' : ''), theirs ? nameOf(vs) + '\u2019s quilt' : phaseText()); qc.appendChild(ph0); if (UI.wide) { qc.appendChild(qf); if (hintsOn()) sd.appendChild(sbar); } else { qc.appendChild(qf); }
+  qf.appendChild(q); var bch = $('#barchips'); if (bch) { bch.innerHTML = ''; bch.appendChild(pills); } var ph0 = h('div#phase' + (theirs ? '.theirs' : isHuman(swWho(G)) && UI.peek < 0 && !G.over ? '.me' : ''), theirs ? nameOf(vs) + '\u2019s quilt' : phaseText() + (trPhone() && !T2 && !G.over && UI.peek < 0 && UI.mode !== 'hot' && isHuman(swWho(G)) && G.inc[0] ? ' \u00B7 income +' + G.inc[0] : '')); qc.appendChild(ph0); if (UI.wide) { qc.appendChild(qf); if (hintsOn()) sd.appendChild(sbar); } else { qc.appendChild(qf); }
   sd.appendChild(trackHead()); var tr = renderTrack(); sd.appendChild(tr);
   if (UI.wide && (lap || !hintsOn())) { var mcs = lap ? Math.round(UI.cs * .65) : Math.max(14, Math.min(30, Math.floor(((innerHeight - 330) / 9)))), svn = UI.newCells; UI.newCells = nc; sd.appendChild(oppQuilt(os, mcs)); UI.newCells = svn; } if (UI.wide && !lap && hintsOn()) { sd.appendChild(h('div#tinfo', trackInfo())); var om = h('button.oppmini', { type: 'button', 'data-a': 'strip', 'data-seat': os, 'aria-label': nameOf(os) + ' quilt, tap to enlarge' }, thumb(os), h('span', h('b', os === 0 && UI.mode !== 'hot' ? 'Your quilt' : nameOf(os) + '\u2019s quilt'), h('small', swScore(G, os).empty + ' empty squares \u00B7 score now ' + swScore(G, os).total))); sd.appendChild(om); } placeTokens(); markLanding();
   if (!fit && !UI.wide) { try { var bdE = $('#bd'), top = bdE.getBoundingClientRect().top, low = 0; Array.prototype.forEach.call(bdE.querySelectorAll('#qcol > *, #side > *'), function (e) { var r = e.getBoundingClientRect(); if (r.height) low = Math.max(low, r.bottom - top); }); /* R2: fit the quilt to the real free height, measured */
     var nc = UI.cs + Math.floor((Math.min(bdE.clientHeight, $('#board').clientHeight - 4) - low - 6) / 9); if (low && nc !== UI.cs) { UI.csFit = Math.max(innerHeight < 520 ? 13 : 18, nc); UI.newCells = svNew; return render(true); } } catch (e) { } }
   drawGhost();
   var bp = $('#barprompt'); if (bp) bp.textContent = G.over ? 'Game over' : UI.peek >= 0 ? nameOf(UI.peek) + ' is stitching' : (isHuman(swWho(G)) ? (UI.mode === 'hot' ? nameOf(swWho(G)) + ' to play' : 'Your turn') : nameOf(swWho(G)) + ' is stitching');
-  var gl = $('#goalline'); if (gl) { gl.hidden = !UI.camp; if (UI.camp) gl.textContent = 'Goal: ' + UI.camp.goal.text + (UI.camp.twist ? ' \u00B7 ' + UI.camp.twist.text : ''); }
+  var gl = $('#goalline'); if (gl) { gl.hidden = !UI.camp || (UI.camp.goal.type === 'win' && !UI.camp.twist); /* a plain win needs no line: the quilt gets the room */ if (UI.camp) gl.textContent = 'Goal: ' + UI.camp.goal.text + (UI.camp.twist ? ' \u00B7 ' + UI.camp.twist.text : ''); }
   try { if (typeof coachRender === 'function') coachRender(); } catch (e) { }
   try { if (typeof hlpRefresh === 'function') hlpRefresh(); } catch (e) { }
   try { if (typeof T2 !== 'undefined' && T2) t2Show(); } catch (e) { }   // W491 fix: the tutorial highlight survives every redraw (no unlit gap)
@@ -166,7 +167,7 @@ function scoreBar() { // always visible: you vs the rival, leader marked
   [0, 1].forEach(function (s) { var c = sc[s]; bar.appendChild(h('span.sb' + (lead === s ? '.lead' : ''), h('b', (lead === s ? '\u2605 ' : '') + nameOf(s) + ' ' + sgn(c.total)), h('small', '(' + c.btn + ' \u2212 ' + c.empty + '\u00D72' + (c.bonus ? ' + 7' : '') + ')'))); });
   return bar; }
 function turnTracker(s) { // whose turn and why (the token further back moves), spaces left
-  if (G.over) return 'Game over'; var o = 1 - s, me = UI.mode !== 'hot' && isHuman(s), nm = me ? 'You' : nameOf(s), d = G.pos[o] - G.pos[s], sp = function (n) { return n + ' space' + (n === 1 ? '' : 's'); };
+  if (G.over) return 'Game over'; if (UI.peek >= 0) return nameOf(s) + '\u2019s move'; /* after the move the tokens say something else already */ var o = 1 - s, me = UI.mode !== 'hot' && isHuman(s), nm = me ? 'You' : nameOf(s), d = G.pos[o] - G.pos[s], sp = function (n) { return n + ' space' + (n === 1 ? '' : 's'); };
   if (G.pend) return nm + (me ? ' get' : ' gets') + ' a free 1\u00D71 patch';
   if (G.pos[o] >= SW.TRACK) return nm + (me ? ' go' : ' goes') + ': ' + nameOf(o) + ' has finished';
   if (d > 0) return nm + (me ? ' are ' : ' is ') + sp(d) + ' behind, so ' + (me ? 'you go' : 'goes') + ' next';
@@ -180,7 +181,7 @@ function rateMove(m) { // compare the human's move with the best value on offer 
   return 'Last turn: ' + verdict + ' (' + sgn(mine.v) + ').' + (d <= 1 ? ' Best value on offer.' : ' Best was ' + best.name + ' (' + sgn(best.v) + ').'); }
 function renderDock() {
   var s = UI.peek >= 0 ? UI.peek : swWho(G), hum = !G.over && isHuman(s) && !(UI.peek >= 0), off = swOffer(G), box = $('#offers'), oh = box.offsetHeight, pr = $('#prompt'), ac = $('#acts'), dt = $('#detail'), dh = $('.gx-dt');
-  box.innerHTML = ''; box.style.height = ''; ac.innerHTML = ''; dt.innerHTML = ''; swComp(false); box.classList.toggle('placing', !UI.wide && UI.sel >= 0 && hum); pr.classList.toggle('rv-cap', !G.over && !hum && UI.mode !== 'hot');
+  box.innerHTML = ''; box.style.height = box.style.boxSizing = ''; ac.innerHTML = ''; dt.innerHTML = ''; swComp(false); box.classList.toggle('placing', !UI.wide && UI.sel >= 0 && hum); pr.classList.toggle('rv-cap', !G.over && !hum && UI.mode !== 'hot');
   off.forEach(function (pid, k) {
     var p = PATCHES[pid], aff = hum && !G.pend && G.btn[s] >= p.cost, fits = hum && !G.pend && swPlacements(G.board[s], p).length > 0, why = !hum ? '' : G.pend ? '' : !fits ? 'no room' : !aff ? 'need ' + (p.cost - G.btn[s]) + ' more' : '';
     var can = hum && !G.pend && aff && fits, val = hintsOn() && hum && !G.pend && aff && fits ? patchValue(s, pid).net : null;
@@ -188,10 +189,9 @@ function renderDock() {
     if (artHas('ui-offer-card')) { artBg(b, 'ui-offer-card'); b.style.backgroundImage = 'linear-gradient(#fffaf0e6,#fffaf0e6),' + b.style.backgroundImage; b.style.backgroundSize = 'cover'; }
     if (val != null) b.dataset.val = val; b.appendChild(h('span.onm', p.name)); var bb = bbox(p.cells), sm = document.documentElement.classList.contains('sm'), wd = innerWidth >= 1024; var ph = !sm && !wd && !UI.wide; /* W484: phone portrait: big pieces (box ~100x72, cells up to 26px, tap target is the whole card) */ b.appendChild(patchShape(pid, '', ph ? Math.max(11, Math.min(20, Math.floor(84 / (bb[0] + 1)), Math.floor(36 / (bb[1] + 1)))) : Math.max(9, Math.min(sm ? 12 : wd ? 30 : 18, Math.floor((sm ? 60 : wd ? 170 : 96) / bb[0]), Math.floor((sm ? 44 : wd ? 96 : 40) / bb[1]))))); b.appendChild(h('div.meta.ofx', { html: offerFacts(p) })); box.appendChild(b);
   });
-  if (hum && !G.pend && UI.sel < 0 && !G.owned[s].length && !UI.tutorial) { var cans = $$('.offer.can', box); if (cans.length) { var bk = cans.reduce(function (a, c) { return patchValue(s, off[+c.dataset.k]).net > patchValue(s, off[+a.dataset.k]).net ? c : a; }); bk.appendChild(h('span.hand', { 'aria-hidden': 'true' }, h('i', '\u261D\uFE0F'), h('b', 'Tap'))); } } /* W484: a hand on the very first turn */
   var vs = $$('.offer[data-val]', box); if (vs.length) { var bst = vs.reduce(function (a, b) { return +b.dataset.val > +a.dataset.val ? b : a; }); bst.appendChild(h('span.badge', 'Best ' + sgn(+bst.dataset.val))); }
   if (!off.length) box.appendChild(h('div', 'No patches left.'));
-  if (UI.rvShow && UI.peek > 0 && !UI.wide && !G.over) { box.innerHTML = ''; box.style.display = ''; var rh = Math.max(96, Math.min(137, oh)); /* 137 = the phone shop's height */ box.style.height = rh + 'px'; box.appendChild(oppQuilt(UI.peek, Math.floor((rh - 30) / 9))); /* same height as the shop, so my quilt never resizes */ dh.textContent = nameOf(UI.peek) + '\u2019s move'; pr.textContent = UI.rest ? '' : UI.cap; return; } /* phone: the rival's patch lands where the shop is */
+  if (UI.rvShow && UI.peek > 0 && !UI.wide && !G.over) { box.innerHTML = ''; box.style.display = ''; var rh = Math.min(144, Math.max(96, oh)); /* 144 = the phone shop's height */ box.style.boxSizing = 'border-box'; box.style.height = rh + 'px'; box.appendChild(oppQuilt(UI.peek, Math.floor((rh - 30) / 9))); /* same height as the shop, so my quilt never resizes */ dh.textContent = nameOf(UI.peek) + '\u2019s move'; pr.textContent = UI.rest ? '' : UI.cap; return; } /* phone: the rival's patch lands where the shop is */
   if (G.over) { pr.textContent = 'The fair is over.'; dh.textContent = 'Result'; ac.appendChild(h('button.btn.go', { type: 'button', 'data-a': 'result' }, 'See the result')); return; }
   pr.classList.remove('w484q'); dh.textContent = hum && !G.pend && UI.sel >= 0 && !UI.coach ? 'Drag it on your quilt. Red stripes = no room.' : hum && !G.pend && UI.sel < 0 && !UI.coach ? 'Goal: fill your quilt. Most points wins.' : turnTracker(s); /* W484: the goal in plain words on your turn */
   if (G.pend) { pr.textContent = hum ? 'Free 1×1 patch! Tap any empty square on your quilt' : nameOf(s) + ' sews a free 1×1 patch'; if (hum) { box.style.display = 'none'; dt.textContent = T2 ? 'You passed a leather space. Sew the 1×1 patch into the single square gap.' : 'You passed a leather space on the track. The 1×1 patch is yours, sew it anywhere.'; } return; }
@@ -199,12 +199,13 @@ function renderDock() {
   if (!hum) { pr.textContent = UI.cap || (nameOf(s) + ' is thinking…'); if (!UI.fast) pr.appendChild(h('small.skipn', ' Tap to skip')); return; }
   if (UI.sel >= 0) {
     var pid = off[UI.sel], p = PATCHES[pid], ok = ghostOk(), pv = patchValue(s, pid), gc = ok ? (curCells() || []).map(function (c) { return (UI.gy + c[1]) * 9 + UI.gx + c[0]; }) : [];
-    pr.textContent = hintsOn() ? (ok ? 'Sew it on: ' : 'Drag it onto your quilt: ') + 'worth ' + sgn(pv.net) : ok ? 'Good spot! Tap Sew it on' : 'Drag the patch onto your quilt';
+    pr.textContent = hintsOn() ? (ok ? 'Sew it on: ' : 'Drag it onto your quilt: ') + 'worth ' + sgn(pv.net) : placeLine(ok);
     dt.innerHTML = '<b>' + sgn(pv.pts) + '</b> for ' + pv.sq + ' squares \u00B7 <b>\u2212' + pv.cost + '</b> cost \u00B7 <b>+' + pv.incv + '</b> income \u00B7 time ' + p.time; if ((!UI.wide && UI.camp) || !hintsOn()) dt.innerHTML = '';
     ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'rot', 'aria-label': 'Rotate' }, h('span', { html: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg>' }), 'Rotate'));
     ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'flip', 'aria-label': 'Flip' }, h('span', { html: '<svg viewBox="0 0 24 24"><path d="M12 3v18M8 7L3 12l5 5zM16 7l5 5-5 5z"/></svg>' }), 'Flip'));
     ac.appendChild(h('button.btn.go.grow', { type: 'button', 'data-a': 'sew', disabled: ok ? null : 'disabled' }, 'Sew it on'));
     ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'cancel', 'aria-label': 'Cancel' }, 'Cancel'));
+    if (UI.hints && !UI.coach && !T2) ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'spot' }, 'Show a good spot'));
   } else {
     var nCan = off.filter(function (pid) { var q = PATCHES[pid]; return G.btn[s] >= q.cost && swPlacements(G.board[s], q).length > 0; }).length;
     var fitOff = off.filter(function (pid) { return swPlacements(G.board[s], PATCHES[pid]).length > 0; }), needN = fitOff.length ? Math.min.apply(null, fitOff.map(function (pid) { return PATCHES[pid].cost - G.btn[s]; })) : 0; /* the real reason: short of buttons, or nothing fits the quilt */

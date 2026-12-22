@@ -58,8 +58,10 @@ function randomSquad(f,limit,ex,r){r=r||(n=>Math.floor(Math.random()*n));const p
   for(const e of sq){const slots=PILOTS[e.p].u.slice();for(const s of slots){const ups=upgradesFor(e.p,ex).filter(k=>UPGRADES[k].slot===s&&!e.u.includes(k)&&!(UPGRADES[k].uniq&&used.has(uname(UPGRADES[k])))&&UPGRADES[k].pts+cost<=limit);if(ups.length&&r(3)){const u=ups[r(ups.length)];e.u.push(u);cost+=UPGRADES[u].pts;if(UPGRADES[u].uniq)used.add(uname(UPGRADES[u]));if(UPGRADES[u].addSlot)slots.push(UPGRADES[u].addSlot)}}}
   return sq}
 const CORE_DUEL=[[{p:'kael',u:['u_plasma','u_tinker']}],[{p:'knife',u:[]},{p:'slate',u:[]}]];// the core-set learning battle: one heavy fighter against two light fighters
-// the very first game a new player flies (bench-first.js): the core-set duel, one heavy fighter against two light fighters; no round limit (base rules: fight to destruction)
-const FIRST_GAME={sq:[[{p:'kael',u:['u_plasma']}],[{p:'knife',u:[]},{p:'nightjar',u:[]}]],ex:{}};
+// the learning game behind "First game" (bench-first.js): one heavy fighter against two light fighters, no upgrades, normal start; no round limit (base rules: fight to destruction)
+const FIRST_GAME={sq:[[{p:'ember',u:[]}],[{p:'nightjar',u:[]},{p:'drill',u:[]}]],ex:{}};
+// the standard game's squadrons, ready to fly: exactly 100 points a side
+const READY=[[{p:'kael',u:[]},{p:'brink',u:[]},{p:'ember',u:['u_juke']},{p:'cadet',u:[]}],['knife','hex','nightjar','onyx','slate','slate','drill'].map(p=>({p,u:[]}))];
 function defaultSquad(f){return f===0?CORE_DUEL[0]:CORE_DUEL[1]}
 // the three core-set missions (names are ours). sq: default squadrons per faction; win: objective text per faction
 const MISSIONS={
@@ -67,6 +69,7 @@ const MISSIONS={
   drive:{n:'Broken Drive',d:'A crippled ship hides among rocks until its drive works again.',win:['Survive, then leave over either player\'s edge from round 5 on.','Destroy the disabled ship.'],sq:{f0:[{p:'kael',u:['u_will']}],f1:[{p:'nightjar',u:[]},{p:'knife',u:['u_dead']}]}},
   relay:{n:'Silent Relay',d:'Raiders scan satellites and run home with the data.',win:['Destroy every raider before the data gets home.','Scan every satellite, then fly a carrier off your own edge.'],sq:{f0:[{p:'ember',u:['u_plasma','u_juke']}],f1:[{p:'onyx',u:['u_will']},{p:'slate',u:[]}]}}};
 const SIZES=[
+  {k:'ready',n:'Ready squadrons 100',d:'4 heavy fighters vs 7 light fighters',squad:(f,ex)=>READY[f]?READY[f].map(e=>({p:e.p,u:e.u.slice()})):randomSquad(f,100,ex,n=>rnd(n))},
   {k:'core',n:'Core duel',d:'1 heavy fighter vs 2 light fighters',squad:(f,ex)=>f===0?CORE_DUEL[0].map(e=>({p:e.p,u:e.u.slice()})):f===1?CORE_DUEL[1].map(e=>({p:e.p,u:[]})):randomSquad(f,36,ex,n=>rnd(n))},
   {k:'sk60',n:'Skirmish 60',d:'random 60-point squadrons',squad:(f,ex)=>randomSquad(f,60,ex,n=>rnd(n))},
   {k:'std',n:'Standard 100',d:'random 100-point squadrons',squad:(f,ex)=>randomSquad(f,100,ex,n=>rnd(n))},

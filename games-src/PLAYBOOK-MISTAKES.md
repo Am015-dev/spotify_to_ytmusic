@@ -58,6 +58,9 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 17:55 | gloamwar (full war, turn 1, laptop, still the old map) | "super confusing. Everything is placed like a mess. UNPLAYABLE" | order on the table: nothing overlaps, one kind of thing in one place, turn 1 leads me by the hand of the table; next worker after the running one |
+| 22 Dec 17:52 | hoardbreakers (mountain map) | "12 is not placed correctly" | done 18:00: 12 lies between 11 and 13 at both sizes |
+| 22 Dec 17:45 | **meadowfold, sunglaze** | **"Screens good, publish"** | both published |
 | 22 Dec 17:37 | hoardbreakers (hero choice, laptop) | "very ugly designs. maybe more paper craft style?" (flat cartoon figures with thick outlines) | paper craft: two real screens first behind ?look=paper, then the rest after his yes |
 | 22 Dec 17:27 | vinegrave (First game, laptop) | "gamers are confused. What is the aim of the game? Comply with the playbook. Make sure it plays like the board game. Currently a lot of the rules and assets are missing. UNPLAYABLE UNFAIR" | 2.3, 2.3b; own worker; same check in every game with a staged first game |
 | 22 Dec | gloamwar (Basileia) | sent a photo of a rich table of a sister game; "no, keep it (the two-player war game), do not waste my time" | the original stays; the photo is a picture of how full and rich a table looks (4.14) |
