@@ -202,7 +202,8 @@
     "hard": {
      "items": 1,
      "dog": false,
-     "diff": "hard"
+     "diff": "hard",
+     "friday": false
     }
    },
    "twist": null,
@@ -382,13 +383,9 @@
      }
     },
     "medium": {
-     "items": 4,
-     "dog": false,
-     "diff": "easy",
-     "start": {
-      "shelter": 1,
-      "food": 1
-     },
+     "items": 1,
+     "dog": true,
+     "diff": "standard",
      "friday": false
     },
     "hard": {
@@ -487,7 +484,6 @@
      "start": {
       "shelter": 1,
       "roof": 1,
-      "food": 1,
       "wood": 1
      }
     },
@@ -591,7 +587,8 @@
      "dog": false,
      "diff": "standard",
      "start": {
-      "shelter": 1
+      "shelter": 1,
+      "wood": 1
      }
     },
     "hard": {
@@ -682,9 +679,12 @@
      }
     },
     "medium": {
-     "items": 2,
+     "items": 1,
      "dog": false,
-     "diff": "standard"
+     "diff": "standard",
+     "start": {
+      "shelter": 1
+     }
     },
     "hard": {
      "items": 0,
@@ -784,14 +784,14 @@
      }
     },
     "medium": {
-     "items": 3,
+     "items": 4,
      "dog": false,
      "diff": "easy",
      "start": {
       "shelter": 1,
       "roof": 2,
-      "food": 1,
-      "wood": 1,
+      "food": 3,
+      "wood": 3,
       "built": [
        "rope"
       ]
@@ -804,8 +804,11 @@
      "start": {
       "shelter": 1,
       "roof": 2,
-      "food": 1,
-      "wood": 1
+      "food": 2,
+      "wood": 2,
+      "built": [
+       "rope"
+      ]
      }
     }
    },
@@ -892,7 +895,7 @@
      "diff": "easy"
     },
     "medium": {
-     "items": 1,
+     "items": 0,
      "dog": false,
      "diff": "hard",
      "friday": false
@@ -992,14 +995,14 @@
      }
     },
     "medium": {
-     "items": 3,
+     "items": 2,
      "dog": true,
      "diff": "standard",
      "start": {
       "shelter": 1,
       "roof": 1,
-      "food": 3,
-      "wood": 3,
+      "food": 2,
+      "wood": 2,
       "built": [
        "rope",
        "map"
@@ -1096,7 +1099,7 @@
      "dog": false,
      "diff": "standard",
      "start": {
-      "shelter": 1
+      "food": 1
      }
     },
     "hard": {
@@ -1197,8 +1200,8 @@
       "roof": 1,
       "pal": 2,
       "weapon": 4,
-      "food": 4,
-      "wood": 3,
+      "food": 5,
+      "wood": 4,
       "built": [
        "knife",
        "rope"
@@ -1300,7 +1303,8 @@
      "dog": false,
      "diff": "standard",
      "start": {
-      "shelter": 1
+      "shelter": 1,
+      "roof": 1
      }
     },
     "hard": {
@@ -1412,17 +1416,15 @@
      "start": {
       "shelter": 1,
       "roof": 2,
-      "pal": 2,
-      "weapon": 2,
-      "food": 6,
-      "wood": 4,
-      "tools": 5,
+      "pal": 1,
+      "weapon": 1,
+      "food": 3,
+      "wood": 3,
+      "tools": 2,
       "built": [
        "rope",
        "knife",
-       "shovel",
-       "pot",
-       "dam"
+       "shovel"
       ]
      }
     },
@@ -1432,16 +1434,15 @@
      "diff": "standard",
      "start": {
       "shelter": 1,
-      "roof": 2,
+      "roof": 1,
       "pal": 1,
-      "weapon": 2,
-      "food": 5,
-      "wood": 4,
-      "tools": 5,
+      "weapon": 1,
+      "food": 2,
+      "wood": 2,
+      "tools": 2,
       "built": [
        "rope",
-       "knife",
-       "shovel"
+       "knife"
       ]
      }
     }
@@ -1614,8 +1615,8 @@
       "roof": 2,
       "pal": 2,
       "weapon": 3,
-      "food": 4,
-      "wood": 4,
+      "food": 6,
+      "wood": 6,
       "fur": 1,
       "built": [
        "rope",
@@ -1626,7 +1627,7 @@
      }
     },
     "medium": {
-     "items": 3,
+     "items": 4,
      "dog": true,
      "diff": "easy",
      "start": {
@@ -1639,7 +1640,8 @@
       "built": [
        "rope",
        "knife",
-       "jraft"
+       "jraft",
+       "map"
       ]
      }
     },
