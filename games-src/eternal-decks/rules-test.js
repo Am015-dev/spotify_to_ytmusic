@@ -172,13 +172,39 @@ const GB = o => ED.newGame(Object.assign({ seed: 5, stage: 'B' }, o));
 { const G = GB(); G.bStage = 'lantern'; G.bGem = 'b2'; G.bBy = 1; G.keys = 1; G.rows[0].et = ['bones', 'brew', 'count']; G.rows[0].lap = 1; row(G, 0, [N(3, 'green'), N(1, 'red'), N(2, 'blue'), N(4, 'red')]); G.rows[0].ghost = 'fair';
   hand(G, [N(7, 'green')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 0, wake: 'count' });
   T('B8', G.bStage === 'count' && G.bGem === null && G.woke.length === 1 && G.woke[0].id === 'lantern' && G.woke[0].gem === null && G.keys === 2 && !fld(G, N(5, 'red'), 2)); }
-{ const G = GB(); hand(G, [AB('crown')]); G.seats[0].hand[0].of = 'ash'; ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id, pick: 3 });
-  T('B9', G.crown.length === 0 && G.discard.length === 1 && G.seats[0].hand.some(c => c.id === 'ps3') && G.purple.length === 8); }
+{ const G = GB(); hand(G, [AB('crown')]); G.seats[0].hand[0].of = 'ash'; ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id });
+  const M = ED.legalMoves(G); ED.play(G, { t: 'pick', k: 'star', v: 3 });
+  T('B9', M.length === 9 && M.every(m => m.t === 'pick') && G.crown.length === 0 && G.discard.length === 1 && G.seats[0].hand.some(c => c.id === 'ps3') && G.purple.length === 8 && !G.asks.length); }
 { const G = GB(); for (let i = 0; i < 7; i++) G.woke.push({ id: 'ash', gem: i < 6 ? 'x' : null }); hand(G, [N(1), N(5, 'blue'), N(9)]);
   ED.play(G, ED.legalMoves(G).find(m => m.t === 'gem' && m.rec === 'r159' && m.to === 6));
   T('B10', !!G.stars.r159 && Object.keys(ED.STARS_B).join() === 'g13,g46,e9,r159,lap4' && !!ED.STARS_B.e9 && !!ED.STARS_B.lap4); }
 { const G = GB(); G.woke.push({ id: 'ash', gem: null }); hand(G, [N(2), N(3, 'blue')]); ED.play(G, ED.legalMoves(G).find(m => m.t === 'gem' && m.rec === 'any2'));
-  T('B11', G.purple.length === 8 && !G.purple.some(c => c.n === 9) && ED.checkInvariants(G).length === 0); }
+  const M = ED.legalMoves(G); ED.play(G, { t: 'pick', k: 'star', v: 9 });
+  T('B11', M.length === 9 && M.every(m => m.t === 'pick') && G.purple.length === 8 && !G.purple.some(c => c.n === 9) && G.seats[0].hand.some(c => c.id === 'ps9') && ED.checkInvariants(G).length === 0); }
+{ const G = GB(); G.woke.push({ id: 'ash', gem: null }); hand(G, [N(2), N(3, 'blue')]); ED.play(G, ED.legalMoves(G).find(m => m.t === 'gem' && m.rec === 'any2'));
+  T('K3', G.asks.length === 1 && G.cur === 0 && G.turn === 0 && ED.legalMoves(G).every(m => m.t === 'pick'));
+  ED.play(G, ED.legalMoves(G)[0]); T('K3b', G.cur === 1 && G.asks.length === 0 && G.seats[0].hand.length === 3); }
+// B4-two: with fair face up, one turn may hold two cards (rows and/or River); the second ends the half turn
+{ const G = GB(); G.rows[0].ghost = 'fair'; hand(G, [N(3, 'green'), N(9, 'blue')]);
+  ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2 }); const mid = ED.legalMoves(G).map(m => m.t).sort().join();
+  ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 1 });
+  T('B4-two', mid.includes('stop') && G.rows[2].cards.length === 1 && G.rows[1].cards.length === 1 && G.cur === 1 && !G.half, mid); }
+{ const G = GB(); G.rows[0].ghost = 'fair'; hand(G, [N(3, 'green'), N(9, 'blue')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2 });
+  ED.play(G, { t: 'river', card: G.seats[0].hand[0].id });
+  T('B4-two-river', G.river.length === 1 && G.rows[2].cards.length === 1 && G.cur === 1 && !G.half, 'one row and the River'); }
+{ const G = GB(); G.rows[0].ghost = 'fair'; hand(G, [N(3, 'green'), N(9, 'blue')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2 });
+  ED.play(G, { t: 'stop' }); T('B4-two-stop', G.cur === 1 && G.rows[2].cards.length === 1 && G.seats[0].hand.length === 3 && !G.half, 'stop after one'); }
+{ const G = GB(); G.rows[0].ghost = 'fair'; G.river = [N(1), N(2), N(3), N(4)]; const b0 = G.bonus.length; hand(G, [N(5), N(6, 'blue'), N(7, 'green')]);
+  ED.play(G, { t: 'river', card: G.seats[0].hand[0].id }); const during = ED.legalMoves(G);
+  T('B4-two-five', G.river.length === 5 && !during.some(m => m.t === 'river') && during.every(m => ['field', 'stop'].includes(m.t)) && G.bonus.length === b0, 'no 6th River card');
+  ED.play(G, { t: 'stop' }); T('B4-two-pay', G.river.length === 0 && G.bonus.length === b0 - 1 && G.cur === 1 && ED.checkInvariants(G).length === 0); }
+{ const G = GB(); G.rows[0].ghost = 'fair'; G.rows[2].et = ['ash', 'salt', 'crown']; G.rows[2].rule = 'free'; row(G, 2, [N(1, 'red'), N(2, 'blue'), N(3, 'green')]); hand(G, [N(5, 'red'), N(9, 'blue')]);
+  ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2, wake: 'crown' }); const early = G.woke.length;
+  ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 1 });
+  T('B4-two-wake', early === 0 && G.woke.length === 1 && G.woke[0].id === 'crown' && G.cur === 1, 'waking waits for the second card'); }
+{ const G = GB(); G.rows[0].ghost = 'keep'; G.rows[2].et = ['ash', 'salt', 'crown']; G.rows[2].rule = 'free'; row(G, 2, [N(1, 'red'), N(2, 'blue'), N(3, 'green')]); hand(G, [N(5, 'red'), N(9, 'blue')]);
+  ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2, wake: 'crown' });
+  T('B4-two-off', G.woke.length === 1 && !G.half && G.cur === 1 && !ED.legalMoves(G).some(m => m.t === 'stop'), 'without fair no half turn'); }
 { const G = GB(); G.rows[2].et = []; G.rows[2].lap = 3; row(G, 2, [N(1, 'blue'), N(2), N(3, 'blue'), N(4), N(5, 'blue'), N(6, 'green')]); hand(G, [N(9)]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2 });
   T('B12', G.rows[2].closed && !!G.stars.lap4); }
 { const G = GB(); G.keys = 3; G.bStage = 'lantern'; G.rows[0].et = ['count']; G.rows[0].lap = 3; G.rows[0].ghost = 'fair'; row(G, 0, [N(5, 'blue'), N(1, 'red'), N(2, 'blue'), N(3, 'red'), N(4, 'blue'), N(6, 'red')]);

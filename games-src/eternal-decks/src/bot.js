@@ -51,6 +51,8 @@
       if (me - cards.length < 2) v -= 10;
       if (!G.woke.some(function (x) { return x.by === G.cur; }) && G.woke.length < G.np) v -= 18;
       v += riverRisk(cards.length);
+    } else if (m.t === 'pick') {   // B11: a purple Star card; worth 5 when its number can go on a row now
+      v = (fieldable(G, { id: 'probe', k: 'n', n: m.v, c: ['purple'] }) ? 5 : 0) + 0.1 * m.v;
     } else if (m.t === 'give') {
       var T = G.seats[m.to], tl = ED.cardsLeft(T);
       v = (tl <= 1 && me >= 4) ? 35 + (c.k === 'p' ? 10 : 0) : -40;
@@ -66,6 +68,7 @@
       else if (ab === 'coil') v = 6 + 8 * m.take.length;
       else if (ab === 'dust') { v = 12 + (me <= 4 ? 15 : 0); m.draw.forEach(function (s) { v += s === G.cur ? 0 : ED.cardsLeft(G.seats[s]) > me + 2 ? 4 : ED.cardsLeft(G.seats[s]) <= 4 ? -12 : 0; }); }
     }
+    if (G.half && (m.t === 'field' || m.t === 'river')) v -= 3;   // B4: a second card of a half turn
     return v - keep;
   }
   function best(G, rnd, noise) {

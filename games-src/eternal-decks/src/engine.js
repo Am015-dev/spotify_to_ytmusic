@@ -67,7 +67,7 @@
   function newGame(o) {
     o = o || {}; var np = o.players || 4;
     var G = { v: 2, level: o.level || 'beginner', gentle: !!o.gentle, gone: [], seed: (o.seed >>> 0) || 1, np: np, turn: 0, cur: 0, seats: [], rows: [], woke: [], river: [], bonus: [], lastLight: true,
-      discard: [], crown: [], stars: {}, used: {}, favors: 3, over: null, why: '', log: [], reveal: -1, decks: {} };
+      discard: [], crown: [], stars: {}, used: {}, favors: 3, over: null, why: '', log: [], reveal: -1, decks: {}, asks: [], half: null };
     var RW = o.stage === 'B' ? ROWS_B : G.level === 'beginner' ? ROWS : FAMILIES.map(function (f) { var out = Math.floor(rng(G) * 4); return f.filter(function (x, i) { return i !== out; }); });   // F4
     var rules = o.stage === 'B' ? ['ghost', 'down', 'free'] : RULE, stacks = [];
     if (o.stage !== 'B' && G.level === 'standard') stacks[2] = shuffle(G, STD.slice());                                  // L2
@@ -200,13 +200,16 @@
   // all legal moves for the active player (R12)
   function legalMoves(G) {
     if (G.over) return [];
+    ensure(G);
+    if (G.asks.length) return G.purple.map(function (c) { return { t: 'pick', k: 'star', v: c.n }; });   // B11: the Star Bonus card
     var S = G.seats[G.cur], out = [], seen = {};
     S.hand.forEach(function (card) {
-      out.push({ t: 'river', card: card.id });                                          // R27
+      if (!G.half || G.river.length < 5) out.push({ t: 'river', card: card.id });        // R27; B4: a half turn has at most 5 River cards
       if (card.k !== 'ab') {
         for (var r = 0; r < 3; r++) [false, true].forEach(function (flip) {
           if (!fieldOk(G, card, r, flip)) return;
           var row = G.rows[r];
+          if (G.half && openSpaces(row) === 1) return;                                  // B4: the second card cannot fill a row
           if (openSpaces(row) === 1 && row.et.length) row.et.forEach(function (e) { out.push({ t: 'field', card: card.id, row: r, flip: flip, wake: e }); });
           else if (openSpaces(row) === 1 && r === 0 && G.stage !== 'B' && !(G.rows[1].closed && G.rows[2].closed)) [1, 2].forEach(function (b) {   // R26: where the Hearth bonus card goes
             var B = G.rows[b]; if (B.closed) return;
@@ -215,11 +218,11 @@
           });
           else out.push({ t: 'field', card: card.id, row: r, flip: flip });
         });
-      } else abilityMoves(G, card).forEach(function (m) { out.push(m); });
-      if (G.favors > 0) for (var s = 0; s < G.np; s++) if (s !== G.cur) out.push({ t: 'give', card: card.id, to: s });   // R33
+      } else if (!G.half) abilityMoves(G, card).forEach(function (m) { out.push(m); });
+      if (G.favors > 0 && !G.half) for (var s = 0; s < G.np; s++) if (s !== G.cur) out.push({ t: 'give', card: card.id, to: s });   // R33
     });
     var tg = gemTargets(G), bOpen = G.bStage && !G.bGem;
-    if (tg.length || bOpen) {                                                              // R29, B7
+    if (!G.half && (tg.length || bOpen)) {                                                 // R29, B7
       var H = S.hand, combos = [];
       for (var a = 0; a < H.length; a++) { combos.push([a]); for (var b = a + 1; b < H.length; b++) { combos.push([a, b]); for (var c = b + 1; c < H.length; c++) combos.push([a, b, c]); } }
       combos.forEach(function (cb) {
@@ -237,6 +240,7 @@
         });
       });
     }
+    if (G.half) out.push({ t: 'stop' });                                                  // B4
     return out;
   }
   function abilityMoves(G, card) {
@@ -272,22 +276,44 @@
   }
 
   function star(G, k) { if (!G.stars[k]) { G.stars[k] = G.turn + 1; G.log.push({ ev: 'star', k: k }); if (G.stage === 'B') starBonus(G); } }
-  // B11: a Star Bonus adds one purple Star card of the player's choice (mv.pick = its number; default the highest left) to the active hand
+  // B11: a Star Bonus opens a 'pick' ask for one purple Star card; a purple card already asked for is not counted twice
   function starBonus(G) {
-    if (!G.purple || !G.purple.length) return;
-    var i = G.purple.length - 1; for (var j = 0; j < G.purple.length; j++) if (G.purple[j].n === G.pick) i = j;
-    G.seats[G.cur].hand.push(G.purple.splice(i, 1)[0]); G.log.push({ ev: 'starcard', seat: G.cur });
+    if (G.purple && G.purple.length > G.asks.filter(function (a) { return a.k === 'star'; }).length) G.asks.push({ k: 'star' });
+  }
+  function ensure(G) { if (!G.asks) G.asks = []; if (G.half === undefined) G.half = null; }   // old saves
+  function twoCards(G) { return G.stage === 'B' && G.rows[0].ghost === 'fair'; }             // B4
+  function finishHalf(G) {                                                                    // B4: the deferred wakings and River payouts, in order
+    var fin = G.half.fin; G.half = null;
+    fin.forEach(function (f) { if (f.f === 'row') finishRow(G, f.r, f.mv); else riverPayout(G); });
+    afterMove(G);
+  }
+  function afterMove(G) {
+    if (G.stage === 'B' && G.keys >= 4) {                                                  // B1, B13: at once, even with a pick open
+      var W = G.seats[G.cur]; while (W.hand.length < 3 && W.deck.length) W.hand.push(W.deck.shift());
+      G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return;
+    }
+    if (G.asks.length || G.half) return;
+    endTurn(G);
+  }
+  function endTurn(G) {
+    var S = G.seats[G.cur];
+    while (S.hand.length < 3 && S.deck.length) S.hand.push(S.deck.shift());                // R13
+    if (G.stage !== 'B' && nStars(G) >= 4) { G.over = 'win'; G.why = 'Four Stars shine. You woke the Sleepers together.'; return; }   // R15
+    if (G.lost) { G.over = 'lose'; G.why = G.lost; return; }
+    G.turn++; G.cur = (G.cur + 1) % G.np;                                                   // R11
+    if (!G.seats[G.cur].hand.length) { G.over = 'lose'; G.why = 'A player had no card left on their turn.'; }   // R14
   }
   function nStars(G) { return Object.keys(G.stars).length; }
   function take(S, id) { var i = findIn(S.hand, id); return S.hand.splice(i, 1)[0]; }
-  function toRiver(G, cards) {                                                              // R28, R32
+  function toRiver(G, cards, half) {                                                        // R28, R32
     cards.forEach(function (c) { G.river.push(c); });
-    if (G.river.length >= 5) {
-      var S = G.seats[G.cur];
-      if (G.bonus.length) { var p = G.bonus.pop(); S.hand.push(p); G.log.push({ ev: 'prism', seat: G.cur }); }
-      else { G.lastLight = false; lose(G, 'The River ran dry: the Last Light was taken.'); }
-      G.discard = G.discard.concat(G.river); G.river = [];
-    }
+    if (G.river.length >= 5) { if (half) half.fin.push({ f: 'river' }); else riverPayout(G); }   // B4: a half turn pays out after its second card
+  }
+  function riverPayout(G) {
+    var S = G.seats[G.cur];
+    if (G.bonus.length) { var p = G.bonus.pop(); S.hand.push(p); G.log.push({ ev: 'prism', seat: G.cur }); }
+    else { G.lastLight = false; lose(G, 'The River ran dry: the Last Light was taken.'); }
+    G.discard = G.discard.concat(G.river); G.river = [];
   }
   function lose(G, why) { if (!G.lost) { G.lost = why; } }
   function giveGem(G, rec, to) {
@@ -325,12 +351,17 @@ var b = mv.bonusRow != null && !G.rows[mv.bonusRow].closed ? mv.bonusRow : !G.ro
   // apply one move (must be legal); returns false if it is not
   function play(G, mv) {
     var x = isLegal(G, mv); if (!x) return false;
-    var S = G.seats[G.cur]; G.log = []; G.pick = mv.pick;
-    if (x.t === 'river') { toRiver(G, [take(S, x.card)]); }
+    var S = G.seats[G.cur]; G.log = []; ensure(G);
+    var second = !!G.half, first = !second && twoCards(G) && (x.t === 'field' || x.t === 'river');
+    if (first) G.half = { fin: [] };
+    var H = G.half;                                                                       // set: this card's triggers wait for the half turn's end
+    if (x.t === 'pick') { var pc = G.purple.splice(G.purple.findIndex(function (c) { return c.n === x.v; }), 1)[0]; S.hand.push(pc); G.asks.shift(); G.log.push({ ev: 'starcard', seat: G.cur, card: pc.id }); }
+    else if (x.t === 'stop') { }
+    else if (x.t === 'river') { toRiver(G, [take(S, x.card)], H); }
     else if (x.t === 'field') {
       var card = take(S, x.card), row = G.rows[x.row];
       row.cards.push({ card: card, flip: !!x.flip, by: G.cur });
-      if (openSpaces(row) === 0) finishRow(G, x.row, x);
+      if (openSpaces(row) === 0) { if (H) H.fin.push({ f: 'row', r: x.row, mv: x }); else finishRow(G, x.row, x); }
     } else if (x.t === 'give') { G.favors--; G.seats[x.to].hand.push(take(S, x.card)); G.log.push({ ev: 'give', to: x.to }); }
     else if (x.t === 'gem') { var cs = x.cards.map(function (id) { return take(S, id); }); giveGem(G, x.rec, x.to); toRiver(G, cs); }
     else if (x.t === 'ab') {
@@ -351,12 +382,7 @@ var b = mv.bonusRow != null && !G.rows[mv.bonusRow].closed ? mv.bonusRow : !G.ro
       if (aBonus) starBonus(G);
     }
     G.log.unshift({ ev: 'move', seat: G.cur, mv: x });
-    while (S.hand.length < 3 && S.deck.length) S.hand.push(S.deck.shift());                // R13
-    if (G.stage === 'B') { if (G.keys >= 4) { G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return true; } }   // B1, B13
-    else if (nStars(G) >= 4) { G.over = 'win'; G.why = 'Four Stars shine. You woke the Sleepers together.'; return true; }   // R15
-    if (G.lost) { G.over = 'lose'; G.why = G.lost; return true; }
-    G.turn++; G.cur = (G.cur + 1) % G.np;                                                   // R11
-    if (!G.seats[G.cur].hand.length) { G.over = 'lose'; G.why = 'A player had no card left on their turn.'; }   // R14
+    if (H && (second || !S.hand.length)) finishHalf(G); else afterMove(G);                // B4: a half turn ends after its second card, a stop, or an empty hand
     return true;
   }
   function setDisc(G, seat, i, at) { G.seats[seat].discs[i] = at; }   // R48: free, any time
@@ -368,7 +394,7 @@ var b = mv.bonusRow != null && !G.rows[mv.bonusRow].closed ? mv.bonusRow : !G.ro
     G.rows.forEach(function (row) { row.cards.forEach(function (x) { see(x.card); }); if (row.cards.length + row.et.length > row.w) bad.push('row overflow'); });
     G.river.forEach(see); G.bonus.forEach(see); G.discard.forEach(see); G.crown.forEach(see); G.gone.forEach(see);
     Object.keys(G.decks).forEach(function (k) { G.decks[k].forEach(see); }); (G.purple || []).forEach(see);
-    if (G.river.length >= 5) bad.push('river 5+');
+    if (G.river.length >= 5 && !G.half) bad.push('river 5+');   // B4: a half turn holds its 5th River card until it ends
     if (G.favors < 0 || G.favors > 3) bad.push('favors');
     return bad;
   }
