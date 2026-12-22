@@ -89,3 +89,5 @@ function buildMonster2(m,g,{body,belly,dark,white},anim){const T=THREE,V=(x,y,z)
   }}
 /* the picture of a new secret power: its monster, on a card of its colour (owner pictures win: art.js cardPic) */
 function evoFace(e,cls){const m=MEVO.indexOf(Math.floor(e/10));if(m<9)return '';return `<svg class="cpic ${cls||''}" viewBox="-110 -72 220 134" preserveAspectRatio="xMidYMid slice" role="presentation"><rect x="-200" y="-100" width="400" height="220" fill="${MONS[m].c}"/><path d="M-200 -100 H200 V20 C80 60 -80 -20 -200 40 Z" fill="#fff" opacity=".35"/><g transform="translate(0,-2) scale(.92)">${monArt(m)}</g></svg>`}
+/* the drawn monster as a picture address, for places that want a background image */
+const monUrl=q=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-66 -70 132 136">${monArt(q.m,false,q.form)}</svg>`).replace(/[()']/g,c=>({'(':'%28',')':'%29',"'":'%27'})[c]);
