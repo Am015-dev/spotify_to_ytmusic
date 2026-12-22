@@ -10,11 +10,11 @@
     var shown = G.phase === 'turns' || G.phase === 'endround';
     return ks.map(function (t) {
       var fs = types[t], boss = fs[0].kind === 'boss', d = G.md[t], card = d && d.cur != null ? D.MDECK[d.fam][d.cur] : null, h = '<div class="mcard">';
-      if (boss) { var b = D.BOSS[t]; h += '<h4>' + esc(b.n) + ' (boss)</h4><p>HP ' + fs.map(function (f) { return f.hp + '/' + f.max; }).join(', ') + ' · Hit ' + D.bossAtk(t, G.L) + ' · Move ' + b.mv + (b.rng ? ' · Range ' + b.rng : '') + '</p><p>Specials: ' + b.sp.map(function (s) { return esc(s.text); }).join('; ') + '</p>'; }
+      if (boss) { var b = D.BOSS[t]; h += '<h4>' + esc(b.n) + ' (boss)</h4><p>HP ' + fs.map(function (f) { return f.hp + '/' + f.max; }).join(', ') + ' · Hit ' + foeNums(t).atk + ' · Move ' + (foeNums(t).mv == null ? '–' : foeNums(t).mv) + (foeNums(t).shd ? ' · Shield ' + foeNums(t).shd : '') + '</p>' + (b.sp ? '<p>Specials: ' + b.sp.map(function (s) { return esc(s.text); }).join('; ') + '</p>' : ''); }
       else {
-        var m = D.MON[t], n = E.foeSheet(G, t, false), e = E.foeSheet(G, t, true), tr = D.monTraits ? D.monTraits(t) : [];
+        var m = D.MON[t], n = E.foeSheet(G, t, false), e = E.foeSheet(G, t, true), tr = D.statTraits(n), te = D.statTraits(e);
         h += '<h4>' + esc(m.n) + ' ×' + fs.length + '</h4><p>Normal: HP ' + n.hp + ', Hit ' + n.atk + ', Move ' + n.mv + ' · Elite: HP ' + e.hp + ', Hit ' + e.atk + ', Move ' + e.mv + '</p>';
-        if (tr.length) h += '<p><b>' + tr.map(esc).join(' · ') + '</b></p>';
+        if (tr.length || te.length) h += '<p><b>' + (tr.join() === te.join() ? tr.map(esc).join(' · ') : 'Normal: ' + (tr.map(esc).join(', ') || '–') + ' · Elite: ' + te.map(esc).join(', ')) + '</b></p>';
         h += '<p>' + esc(m.tip) + '</p>';
       }
       if (card && shown) h += '<p class="mnow">This round, initiative ' + card.i + ': <b>' + esc(card.a.indexOf('sp') === 0 && boss ? D.BOSS[t].sp[+card.a[2] - 1].text : words(card.a)) + '</b>' + (card.sh ? ' (deck reshuffles after this round)' : '') + '</p>';

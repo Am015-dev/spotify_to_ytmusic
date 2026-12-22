@@ -1,7 +1,7 @@
 # Emberclimb: art bible of the tavern look
 
 Owner, 22 Dec 2026: "something more to fit on table of a taverna, the tokens should be like items of a taverna table warriors would play with, stones, leafs etc."
-**The heroes sit in a tavern in the evening and play their own adventure on the table.** Behind the switch `?look=tavern` until the owner says yes; pictures: `proof/tavern/`.
+**The heroes sit in a tavern in the evening and play their own adventure on the table.** Behind the switch `?look=tavern` until the owner says yes; pictures: `proof/tavern/` (sheet = before and after, screens, figures, things).
 See it: `?look=tavern&scn=ec-tav-fight`, `?look=tavern&scn=ec-tav-map`, or `?look=tavern` and play.
 
 ## One thing for each meaning (published token, its number, our thing)
@@ -34,11 +34,26 @@ Health also stands as a number on the wood, never only as berries. Whose turn: a
 
 ## How it is made
 - `tools/tavern/` is the workshop: every picture is our own model, built by script and photographed under one light (Blender as a Python module, `pip install bpy`; nothing downloaded, nothing traced).
-  `kit.py` materials, knife, light, camera; `tokens.py` found things, papers, cards, hide, stones; `figures.py` and `foes.py` the carved people; `scene.py` the table; `flat.py` what is burned, chalked or brushed;
+  `kit.py` materials, knife, light, camera; `tokens.py` found things, papers, cards, hide, stones; `figures.py` and `foes.py` the carved people; `relics.py` relics and potions; `scene.py` table and hearth; `flat.py` what is burned, chalked or brushed;
   `pack.py` PNG to webp under 120 KB; `run.sh` all of it. One picture again: `FAST=1 python render.py fig out gnawer`.
 - Pictures lie in `games/emberclimb/media/tav-<name>.webp`. A figure is named after its id (`tav-gnawer`). A slot without a tavern picture shows the older one, so nothing is ever empty.
 - `src/tavern.js` (in the closure of ui.js) lays the table, `src/tavern.css` is its only style sheet: the older game styles are switched off while a tavern screen shows. Rules, texts, ids and gestures are those of ui.js.
 - `node tools/tavern/look-test.js` plays it with real taps at four sizes and measures the first draw (limit 150 ms).
+
+## The screens
+| Screen | What lies there |
+|---|---|
+| Title, setup | the heroes stand along my edge of the table, some foes face them; a chalk circle round the chosen ones |
+| Map | the tower in charcoal on a nailed hide, a stone for each room, the figures walk |
+| Fight | one row per hero, his foes on the right; my edge: iron dish with embers, both piles, the die, the red board that ends my turn; pouch, bottles and coins on the left |
+| Reward | the beaten lie on their side; new cards beside my heroes |
+| Shop | the pedlar has spread his red cloth; each ware has a paper with its price |
+| Campfire | we have turned round to the hearth of the tavern, the dog too |
+| Event | the storyteller's slip, his picture, the answers cut into boards |
+| Boss | he steps on the table alone, large, with his name on a board (the films stay with the older look) |
+| Victory, defeat | who won stands, who lost lies |
+
+Little room on a phone (three or four rows, or several foes to a row): the figure stands beside a short slab, health is the number and one berry.
 
 ## Rules
 - One candle, on the left. Shadows fall to the right, also under tokens and cards. Table and things are warm; only the shadow side is a little blue.
@@ -48,4 +63,5 @@ Health also stands as a number on the wood, never only as berries. Whose turn: a
 - Heroes look right, foes left. A foe is known by its outline first. Test: 60 px, still the rat.
 - Text stands on wood, paper or birch, dark on light, 16 px and more (14 for labels under the piles on a phone). No box, no panel, no glow, no text on the bare table except the short labels at my edge.
 - Cards: rag paper, dog ears, a painted edge (attack red, skill blue green, power ochre, curse violet, status grey), the cost burned into the corner, the picture brushed on with a ragged edge. One card back for all.
+- `LOOK=1` in front of `smoke.js`, `tools/lessons-test.js` or `tools/newcomer-taps.js` plays them in this look.
 - The owner's card pictures stay wired; they are only toned to the paper.

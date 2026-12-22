@@ -40,7 +40,7 @@ TR.paint = function (sh) {
   if (e._h !== h) { e._h = h; e.innerHTML = h; }
   e.querySelectorAll('[data-tf]').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); var f = F[+b.getAttribute('data-tf')]; T2.sfx('knock'); if (o) f.on = f.on ? 0 : 1; else { var i = TR.hs.indexOf(f.c); if (i < 0) TR.hs.push(f.c); else if (TR.hs.length > 1) TR.hs.splice(i, 1); } render(); }; });
 };
-TR.on = function () { return !!(G && !G.win && window.FG && !FG.on() && T2.myTurn()); };
+TR.on = function () { return !!(G && !G.win && T2.myTurn()); };
 // ---------------------------------------------------------------- in a battle: who attacks, who moves in. A sheet over the field
 TR.sheet = function (t, line, a, cs, ok, word, go) {
   var F = TR.figs(a, cs), draw = function () {

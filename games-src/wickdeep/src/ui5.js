@@ -86,10 +86,10 @@
         case 'retal': main += ic('retal', a.v, 'retal', w); break;
         case 'loot': main += ic('loot', a.v, 'loot', w); break;
         case 'summon': main += ic('summon', null, 'summon', w); break;
-        case 'infuse': ext += '<span class="eld" style="background:' + ELC[a.e] + '" title="' + esc(w) + '"></span>'; break;
+        case 'infuse': ext += '<span class="eld' + (a.e === 'any' ? ' any' : '') + '" style="background:' + (ELC[a.e] || '#eee') + '" title="' + esc(w) + '"></span>'; break;
         case 'xp': ext += ic('star', a.v, 'sm xp', w); break;
         case 'lost': ext += ic('lost', null, 'sm lost', 'Lost: the card is gone after use'); break;
-        default: main += ic('other', null, 'other', w);
+        default: main += t.s ? '<span class="xw">' + esc(t.s) + '</span>' : ic('other', null, 'other', w);
       }
     });
     return '<span class="ln icr">' + main + '</span>' + (ext ? '<span class="ln ext">' + ext + '</span>' : '');
@@ -168,6 +168,9 @@
     var m = aiMove(), fig = curFig(); if (!m) return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
     var pre = who(fig);
     switch (m.t) {
+      case 'el': return { el: btnByText(D.EL_NAME[m.e]), say: pre + 'choose an element.' };
+      case 'card': if (A.h === 'haste') return { el: cardBtn(m.c), say: pre + 'one more bottom half.' }; break;
+      case 'item': if (A.h === 'guard') return { el: btnByText('Use it'), say: pre + 'put the coat on before the card is drawn.' }; break;
       case 'half': {
         var el = m.basic ? q('#tray .cd[data-c="' + m.c + '"] .basic button[data-b="' + m.h + '"]') : q('#tray .cd[data-c="' + m.c + '"] .half[data-h="' + m.h + '"]'), k = halfKind(m);
         var noFoe = k === 'atk' && fig && !E.attackTargets(G, fig, E.parse(m.basic ? 'a2' : D.CARD[m.c][m.h])[0]).length;
@@ -176,7 +179,7 @@
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
         if (offBoard(m.k) && nxHex !== m.k) { nxHex = m.k; var hw = hexWorld(m.k), fw2 = fig && fig.pos ? hexWorld(fig.pos) : hw; CAM.fit = false; CAM.x = (hw.x + fw2.x) / 2; CAM.y = (hw.y + fw2.y) / 2; clampCam(); drawNow(); }   // the helper's hex is off the screen: bring it on, never ring a different hex
-        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : A.h === 'cmdhex' ? 'tap where that foe walks.' : A.h === 'dig' ? 'tap the obstacle to break it.' : A.h === 'heap' ? 'tap where the obstacle goes.' : h && h.plate ? 'walk onto the floor plate: it opens the barred door.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
+        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : A.h === 'cmdhex' ? askWords(A) + '.' : A.h === 'dig' ? 'tap the obstacle to break it.' : h && h.plate ? 'walk onto the floor plate: it opens the barred door.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
       case 'endturn': return { el: $('endbtn'), say: pre + 'nothing more to do: tap End turn.' };
       case 'more': return { el: hot(m.k), say: pre + 'step closer first.' };
@@ -184,7 +187,7 @@
       case 'clap': return { el: $('clapbtn'), say: pre + 'throw the Clapper: +3, then it rides on that foe.' };
       case 'finish': return { el: $('finbtn'), say: 'Goal met and no foe left: finish the round.' };
       case 'tgt': { var t = E.fig(G, m.id); if (UI.aim === m.id && $('mycard')) return { el: $('mycard'), say: pre + 'turn your card.' }; if (t && t.pos && offBoard(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); drawNow(); }   // the foe to hit is off the board view: bring it (and the hero) in
-        return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : A.h === 'cmd' ? (A.a.t === 'give' ? 'choose the friend who attacks.' : 'choose the foe you command.') : A.h === 'cmdtgt' ? 'choose who gets hit.' : 'tap the glowing foe to hit it.') }; }
+        return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : A.h === 'cmd' || A.h === 'cmdtgt' ? askWords(A) : 'tap the glowing foe to hit it.') }; }
       case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
       case 'ok': return { el: btnByText('OK'), say: pre + 'stunned this turn: tap OK.' };
       case 'srest': return { el: btnByText('Rest') || btnByText('OK'), say: pre + 'rest: lose 1 random played card, get the others back in your hand.' };

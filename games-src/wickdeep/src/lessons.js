@@ -68,6 +68,7 @@
     WDUI.startScenario(1, { seed: 7, party: [{ cls: 'warden', lvl: 1 }], tut: false, noStart: 1 });   // lessons stage their own position: heroes are placed at once
     UI.tut = true;
 
+    G.plain = 1;   // lessons count plain numbers: no candlelight bonus
     var h = hero();
     h.hand = sp.hand.slice();
     h.disc = [];
@@ -123,9 +124,9 @@
       rule: 'The card you pick first leads: its initiative is when you act. Lowest first: a monster acts when its card comes up in that order.',
       goal: 'Win every dungeon to relight the town. Pick a low-number card first.',
       setup: function () {
-        return stack({ hand: ['ww06', 'ww02', 'ww08', 'ww10'], mons: [{ id: 'mx', type: 'rat', idx: 3, hp: 2, dist: 3 }] });
+        return stack({ hand: ['wa4', 'wa3', 'wa1', 'wa5'], mons: [{ id: 'mx', type: 'rat', idx: 1, hp: 2, dist: 3 }] });
       },
-      play: [['ww06', 'bot'], ['ww02', 'top']],
+      play: [['wa4', 'bot'], ['wa3', 'top']],
       success: function () {
         return G.phase === 'turns' && G.order.length > 0 && G.order[0].id === hero().id;
       },
@@ -146,80 +147,77 @@
       rule: 'Each card has a top and a bottom half. You play one half of each card, so you can use the top of one card and the bottom of the other.',
       goal: 'Play one card\'s Move half, then the other card\'s Attack half.',
       setup: function () {
-        return stack({ hand: ['ww01', 'ww04', 'ww03', 'ww05'], mons: [{ id: 'mx', type: 'rat', idx: 7, hp: 2, dist: 4 }] });
+        return stack({ hand: ['wa4', 'wa2', 'wa6', 'wa3'], mons: [{ id: 'mx', type: 'rat', idx: 5, hp: 2, dist: 4 }] });
       },
       success: function () { return !alive('mx'); },
       fail: function () {
         if (!turnOver() || !alive('mx')) return false;
-        return why('Your turn ended with the rat alive: use Move 4 from the bottom of Lantern Swing, then Attack 3 from the top of Tallow Bash.');
+        return why('Your turn ended with the rat alive: use Move 4 from the bottom of Chain Haul, then Attack 3 from the top of Tallow Bash.');
       },
       par: 1,
       hints: [
         'Each card has two halves. Play the bottom half of one card and the top half of the other.',
-        { say: 'Play the bottom half of Lantern Swing to move, then the top half of Tallow Bash to attack.', target: halfOrCard }
+        { say: 'Play the bottom half of Chain Haul to move, then the top half of Tallow Bash to attack.', target: halfOrCard }
       ],
       debrief: 'Two halves of two cards gave you a move and an attack in one turn.'
     },
     {
       id: 'shield', title: 'Shield',
       rule: 'A shield soaks that much damage from every hit before the monster loses hit points.',
-      goal: 'Play an attack big enough to beat the crab\'s Shield 2.',
+      goal: 'Play an attack big enough to beat the monk\'s Shield 1.',
       setup: function () {
-        return stack({ hand: ['ww01', 'ww09', 'ww06', 'ww03'], mons: [{ id: 'cr', type: 'crab', idx: 7, hp: 2, dist: 1, shield: 2 }] });
+        return stack({ hand: ['wa3', 'wa4', 'wa2', 'wa5'], mons: [{ id: 'cr', type: 'monk', idx: 5, hp: 2, dist: 1 }] });
       },
-      play: [['ww09', 'top'], ['ww01', 'bot']],
+      play: [['wa4', 'top'], ['wa2', 'bot']],
       success: function () { return !alive('cr'); },
       fail: function () {
         if (!turnOver() || !alive('cr')) return false;
-        return why('The crab\'s shield soaked 2 of the damage: Attack 4 kills it, but Attack 3 leaves it at 1 hp.');
+        return why('The monk\'s shield soaked 1 of the damage: Attack 3 beats it, but Attack 2 leaves it at 1 hp.');
       },
       par: 1,
       hints: [
-        'Look at the shield number on the crab. It is taken off each hit first.',
-        { say: 'Play Brazier Rush for its Attack 4.', target: '#tray .cd' }
+        'Look at the shield number on the monk. It is taken off each hit first.',
+        { say: 'Play the top of Tallow Bash for its Attack 3.', target: '#tray .cd' }
       ],
-      debrief: 'A shield of 2 means a 4 attack deals only 2 damage, and a 3 attack deals 1.'
+      debrief: 'A shield of 1 means a 3 attack deals only 2 damage, and a 2 attack deals 1.'
     },
     {
-      id: 'retal', title: 'Hits back',
-      rule: 'Some monsters retaliate: when you hit them in melee, they strike back. A ranged attack gets no retaliation.',
-      goal: 'Hit the ghoul from 3 hexes away, so it cannot hit back.',
+      id: 'burst', title: 'It bursts',
+      rule: 'Some foes burst when they fall: everybody next to them is hurt, you and your friends too.',
+      goal: 'Beat the ghoul from 2 hexes away, so its burst does not reach you.',
       setup: function () {
-        return stack({ hp: 1, hand: ['ww07', 'ww01', 'ww04', 'ww03'], mons: [{ id: 'gh', type: 'ghoul', idx: 7, hp: 4, dist: 2 }] });
+        return stack({ hp: 1, hand: ['wa1', 'wa4', 'wa2', 'wa3'], mons: [{ id: 'gh', type: 'ghoul', idx: 7, hp: 3, dist: 2 }] });
       },
-      play: [['ww07', 'top'], ['ww01', 'bot']],
-      success: function () {
-        var g = mon('gh');
-        return !!g && g.hp < 4 && hero().hp > 0 && !hitBack();
-      },
+      play: [['wa1', 'top'], ['wa4', 'bot']],
+      success: function () { return !alive('gh') && hero().hp > 0 && !hitBack(); },
       fail: function () {
-        if (hero().hp <= 0 || hitBack()) return why('The ghoul\'s retaliate 1 hit back: at 1 hp you must lose a card or fall. A melee hit draws it, so use Hot Wax Hurl at range 3.');
+        if (hero().hp <= 0 || hitBack()) return why('The ghoul burst beside you for 1: at 1 hp you must lose a card or fall. Hooked Lantern reaches it from 2 hexes away.');
         if (!turnOver() || !alive('gh')) return false;
-        return why('Your turn ended without hurting the ghoul: Hot Wax Hurl hits it from range 3 without retaliation.');
+        return why('Your turn ended with the ghoul alive: the top of Hooked Lantern, Attack 3 with range 2, beats it from where you stand.');
       },
       par: 1,
       hints: [
-        'A ranged attack from range does not draw retaliation.',
-        { say: 'Play Hot Wax Hurl: it has range 3.', target: '#tray .cd' }
+        'A burst hurts everybody next to the foe that falls. Two hexes away is safe.',
+        { say: 'Play the top of Hooked Lantern: it has range 2.', target: '#tray .cd' }
       ],
-      debrief: 'Retaliate hits back on melee attacks only. Ranged attacks stay safe.'
+      debrief: 'Look for foes that burst, and beat them from a distance, or beside their friends.'
     },
     {
       id: 'door', title: 'Open the door',
       rule: 'Doors stay shut until a hero moves into them. Moving through a door reveals the room beyond.',
       goal: 'Move into the door to open it.',
       setup: function () {
-        return stack({ hand: ['ww04', 'ww03', 'ww05', 'ww06'], doorAt: 4 });
+        return stack({ hand: ['wa2', 'wa4', 'wa3', 'wa6'], doorAt: 4 });
       },
       success: function () { return !!ctx.next && !!G.rev[ctx.next]; },
       fail: function () {
         if (!turnOver() || (ctx.next && G.rev[ctx.next])) return false;
-        return why('Your turn ended with the door still shut: Move 4 from the bottom of Lantern Swing walks you into it.');
+        return why('Your turn ended with the door still shut: Move 4 from the bottom of Chain Haul walks you into it.');
       },
       par: 1,
       hints: [
         'The door is 4 hexes from you. Look for a move that reaches it.',
-        { say: 'Play the bottom half of Lantern Swing to move 4.', target: halfOrCard }
+        { say: 'Play the bottom half of Chain Haul to move 4.', target: halfOrCard }
       ],
       debrief: 'Stepping into a door opens it and reveals the room beyond.'
     },
@@ -228,9 +226,9 @@
       rule: 'Coins lie on the floor. You pick one up by ending your turn on its hex.',
       goal: 'Move onto the coin and end your turn there.',
       setup: function () {
-        return stack({ hand: ['ww01', 'ww03', 'ww05', 'ww06'], coin: 3 });
+        return stack({ hand: ['wa4', 'wa3', 'wa1', 'wa6'], coin: 3 });
       },
-      play: [['ww01', 'bot'], ['ww03', 'top']], hex: function () { return ctx.coin; },
+      play: [['wa4', 'bot'], ['wa3', 'top']], hex: function () { return ctx.coin; },
       success: function () { return hero().coins > 0; },
       fail: function () {
         if (!turnOver() || hero().coins > 0) return false;
@@ -248,12 +246,12 @@
       rule: 'A fight is won when every monster is defeated. Plan your cards so you can reach and defeat each one.',
       goal: 'Move close to each rat and attack until both fall.',
       setup: function () {
-        return stack({ realDeck: true, hand: ['ww01', 'ww02', 'ww03', 'ww04', 'ww05', 'ww06'], mons: [
-          { id: 'r1', type: 'rat', idx: 3, hp: 2, dist: 2 },
-          { id: 'r2', type: 'rat', idx: 7, hp: 2, dist: 3 }
+        return stack({ realDeck: true, hand: ['wa1', 'wa2', 'wa3', 'wa4', 'wa5', 'wa6'], mons: [
+          { id: 'r1', type: 'rat', idx: 1, hp: 2, dist: 2 },
+          { id: 'r2', type: 'rat', idx: 5, hp: 2, dist: 3 }
         ] });
       },
-      play: [['ww04', 'bot'], ['ww01', 'top']],
+      play: [['wa2', 'bot'], ['wa4', 'top']],
       success: function () { return !!G.done && !!G.done.won; },
       fail: function () {
         if (hero().hp <= 0) return why('You were knocked out before both rats fell, so the fight is lost: keep your hit points above zero.');

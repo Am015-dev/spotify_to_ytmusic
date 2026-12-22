@@ -18,4 +18,4 @@ Sources: `games-src/rules-check/wildmark.md` (rules check), `rules-notes.md`. Te
 | Normal game draws one card A-D per animal; all A, Family, Middle and the 15 scenarios are choices in the options | ui.js setup + newGame, scenarios.js | gate-a-test |
 | Tie-break: most acorns, then shared win; 1 point per unused acorn | engine.js finish/final | rules-test |
 
-Still simplified (documented in the Rules drawer): our own tile animal set.
+Tile animals and starting tiles are the published ones (see rules-notes.md).

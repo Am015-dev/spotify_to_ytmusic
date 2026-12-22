@@ -35,6 +35,8 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M21 | From one photo of another game on his table the coordinator concluded "wrong original", stopped the Basileia worker and started a new game, without asking | "no, keep it, do not waste my time" | 1.7: a photo or remark that would throw work away is answered with ONE short question first; nothing is stopped or restarted before his answer |
 | M22 | The first game hides half of the box (Vinegrave: ruins, stall, guardians and four of six ways to score gone until round 2 or 3). The coordinator played "Play" and never pressed the big red "First game" button he presses | "what is the aim? lot of the rules and assets are missing, UNPLAYABLE" (22 Dec 17:27; the same as Sands, "djinns are not shown") | 2.3 changed: nothing of the real table is hidden; gate F starts with the big button |
 | M23 | Basileia: map, heroes and all 96 cards invented; our own comparison listed "the cards and heroes are different: by design, ok" and "0 missing". For two weeks we polished pace, battle and drawing on top of that; the coordinator called gate B "yes" and never checked the board itself (M15 again) | "rules do not apply, it does not feel like the board game at all" (22 Dec 18:24, also said on 11 Dec) | 3.5d: board and cards ARE the rules; every game checked for them |
+| M24 | **The eyes jump around** (Perch & Plume, laptop): what to do was written in the lower right corner, the card to touch lay at the bottom, the lit space at the top, the price in another corner, the result in a box. Every step meant searching the whole screen; that holds the player back more than any rule | "very difficult to follow ... it's very badly placed"; "eyes jump around is restrictive" (22 Dec 20:42) | 4.4c: one place to look per step, measured; part of gate D for every game |
+| M25 | A new look was given out as progress on a game nobody could follow: the coordinator looked at pictures of Perch & Plume's comic look, sent them with "finished" and never played a turn. During the rival's turn my own board was gone, in plain sight | "looks better but the gameplay and tutorials are bad" (22 Dec 20:35) | table, turn and first game before the look (gate order A, B, D before C's polish); no game is called finished before I played two turns of mine and one of the rival's |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -50,7 +52,8 @@ One cause behind all false answers: an old note was repeated as if it had just b
 - **B. It is a game worth playing.** The aim and the sources of points are on the table; the rival has a plan I can see; no best move printed. Numbers:
   random play wins under 10 %, always the hint under 60 %, different plans within 15 points of each other. Three rounds played with a plan: was it fun?
 - **C. It is a place, not a form.** Squint test at both sizes, beside the crown-city-smash journey map (4.14). Pieces, cards and rivals have pictures and life.
-- **D. A stranger learns it by playing.** Staged first game, free choice, a true reason each turn (chapter 2).
+- **D. A stranger learns it by playing and never has to search.** Staged first game, free choice, a true reason each turn (chapter 2). The eye path of one whole
+  move is drawn on a picture: at most three far jumps, the line beside the thing (4.4c), my own board never replaced (4.4b).
 - **E. It works.** Both of his sizes; every button on the title pressed; first game, normal game and journey started AND one game played to its end at each
   size; 3 loads in a row show the same title; nothing cut off, covered or stuck.
 - **F. The coordinator plays three rounds**, first of all with the big lit button on the title (that is what the owner presses), then with Play, at both sizes and one game to its end, with the published rule book open: turn by turn, is this what the book says? Only then: "please try", with what was not checked.
@@ -59,6 +62,11 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 20:42 | all games | "update the playbook on the mistakes (eyes jump around is restrictive)" | M24, M25, 4.4c, gate D |
+| 22 Dec 20:42 | emberclimb | "Tavern look, yes" | tavern table is the look of the game; ?look=old only until the old styles are deleted |
+| 22 Dec 20:35 | perch-and-plume (comic look) | "looks better but the gameplay and tutorials are bad, are very difficult to follow. It is not going like a real board game, it is very badly placed" | a new look is not a new table: order, turn flow and lesson are their own task, done and played BEFORE the look |
+| 22 Dec 20:30 | all games with the old story | "wherever story mode is the ugly zig zag update to journey with difficulty gradual levels like crash kings (nebula eg), also include a story telling like stitchwise stories" | BRIEF-JOURNEY.md, one worker per game: 21 games (nebula-aces first, with the shared stage gx-story.js); then scenes for the journeys that have none |
+| 22 Dec 19:50 | stitchwise story (old chapter map) | "This is very bad. It looks very ugly and irrelevant to a journey mentioned. No story telling at all" | the old dotted map is never shown again; a journey brief always asks for a STORY with acted scenes, not only stops and a market |
 | 22 Dec 19:43 | stitchwise | "Keep both looks" (fabric and the old one) | choice on the title and in Settings; fabric.js stays a layer |
 | 22 Dec 19:24 | gloamwar (Basileia) | "Basileia paper look, yes" (saw map and battle screens) | paper and comic look is the default; the real map and cards come into it |
 | 22 Dec 19:17 | stitchwise | "a style that looks more like fabric (like papercraft but fabric). The story mode has very low number of stages: include journey map and many stages, with market, and gradual difficulty for a fun game" | cloth, thread, felt and buttons as the look of the whole game; a real journey by 3.9: drawn map, many stages, market, slowly harder |
@@ -208,6 +216,8 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     at a time and switchable on / off; a boss per region; rewards seen on the table; win rates simulated per stop and level, rising.
     One story from the first stop to the last: the same 4 or 5 people, at most two short sentences before and one after a stop, and what is
     told happens in that stop's rules. A new map screen, not the old chapter map (he called it very ugly).
+    The story is TOLD: one question that keeps me going, people with a want and a flaw, small acted scenes before and after a stop, a twist, an ending
+    (22 Dec, stitchwise: "no story telling at all"). While a new journey is being built, the old story button says that it is the old version, so he does not judge the old one.
 
 3.10 Fair: nobody, me or a rival, starts with an advantage unless the stop says so and it holds for all. Difficulty = how well and how many
     rivals play. A shop sells looks and tools with a trade-off (win rate with and without within 5 points, simulated), never strength, never
@@ -253,6 +263,16 @@ Hide the text: it must still look like people at a table.
     teleports, nothing just appears in a list.
 4.4 One event at a time: point at it, move it, let it rest, say it in one line. That goes for EVERY gain or loss of the rival, also the small
     ones (a favour, a coin, a curse on me), with the reason.
+4.4b My own board never leaves its place and is never replaced by the rival's (perch-and-plume, 22 Dec: during his turn his mat lay where mine was). The hand keeps
+    the order I gave it. If the real game moves a marker over the board to show what I use, ours does too; four menu buttons are not a turn.
+4.4c **The eye stays.** For every step there is ONE place to look (owner, 22 Dec: "eyes jump around is restrictive").
+    - The line "what to do now" stands always in the same place, directly beside the things I touch most (above my hand or at my board), never in a far corner.
+    - Card, space, price and button of one step lie together. Measured at 2048x1146: from the line to the thing it speaks of, and from one touch to the next of the
+      same move, at most 700 px (a third of the width); phone 402x724: no more than one screen half, no scrolling between two touches of a move.
+    - Only the things of this step are lit, in one group. Everything else is calm. No second message, mascot or counter moves at the same time.
+    - If something must happen far away (the rival's board, the feeder), it is led there: the piece flies from A to B and the line goes on at B.
+    - A confirm button appears at the thing itself, not in a panel. The result is said where it happened.
+    - Check: play one move, write down the points I had to look at in order, draw them on a picture. More than three far jumps in one move = gate D says no.
 4.5 The rival's turn is played on the table, one move after the other: point at it, move it, say it in one line, let it rest 1.5 s. A tap
     hurries it. What he changed stays ringed until I make my move, and a small "Show again" replays his turn.
     At most ONE stop per rival turn, never for housekeeping (refilling, shuffling) and never a "Continue" among MY action buttons.

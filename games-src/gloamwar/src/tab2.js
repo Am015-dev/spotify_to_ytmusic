@@ -63,7 +63,8 @@ T2.KINDS = ['army', 'raise', 'nation', 'hero', 'call'];
 T2.kindOf = function (m) { return { cmove: 'relic', chide: 'relic', csep: 'hero', charmove: 'hero', nzmove: 'hero', amove: 'army', lmove: 'army', attack: 'army', lattack: 'army', sortie: 'army', dip: 'nation', recruit: 'raise', minion: 'call', hero: 'call', draw: 'draw', card: 'card' }[m.a] || 'skip'; };
 T2.auto = function () { return !!(window.PH && PH.on && !SIMPLE.cur && !SIMPLE.pending && (G.pend || G.phase === 'act')); };   // my order runs through a step that has only one answer: nothing to tap
 T2.capOf = function (n) { return TB.cap ? TB.cap(n) : null; };
-T2.addR = function (tg, rid, m, kind) { if (!rid || !REG[rid]) return; (tg.r[rid] = tg.r[rid] || []).push({ m: m, kind: kind || 'go' }); };
+T2.addR = function (tg, rid, m, kind) { if (!rid || !REG[rid]) return; (tg.r[rid] = tg.r[rid] || []).push({ m: m, kind: kind || 'go', k: m.t === 'die' ? T2.kindOf(m) : '' }); };
+T2.all = function () { return !!(window.TN && TN.on()); };   // the full game: everything a die can do is lit at once (turn.js)
 T2.targets = function () {
   var tg = { r: {}, deck: {}, card: {}, nat: {}, watch: {}, btok: [], n: 0 }, me = T2.me();
   if (!G || G.win) return tg;
@@ -90,27 +91,28 @@ T2.targets = function () {
   var f = G.dice[me][T2.sel], idx = [];
   G.dice[me].forEach(function (x, i) { if (x === f && !G.used[me][i]) idx.push(i); });
   var dm = ms.filter(function (m) { return m.t === 'die' && idx.indexOf(m.i) >= 0 && T2.inPlayMove(m); });
-  if (f === 'W') {   // the Any die: first which face it is, then what that face does
+  if (f === 'W' && T2.all()) { var same = {}; dm = dm.filter(function (m) { var k = sJ(Object.assign({}, m, { i: 0, as: 0 })); return same[k] ? false : same[k] = 1; }); }
+  else if (f === 'W') {   // the Any die: first which face it is, then what that face does
     tg.faces = ['C', 'A', 'M', 'E'].filter(function (x) { return dm.some(function (m) { return m.as === x && m.a !== 'skip'; }); });
     if (dm.some(function (m) { return m.a === 'hero'; })) tg.faces.push('W');
     if (!T2.as) { dm.forEach(function (m) { if (m.a === 'skip') tg.dish = { m: m }; }); return tg; }
     dm = dm.filter(function (m) { return m.a === 'skip' || (T2.as === 'W' ? m.a === 'hero' : m.as === T2.as); });
   }
   tg.kinds = T2.KINDS.filter(function (k) { return dm.some(function (m) { return T2.kindOf(m) === k; }); });   // one kind of thing is lit at a time, so a tap can only mean one thing
-  tg.kind = tg.kinds.indexOf(T2.kind) >= 0 ? T2.kind : tg.kinds[0]; dm = dm.filter(function (m) { var k = T2.kindOf(m); return T2.KINDS.indexOf(k) < 0 || k === tg.kind; });
+  if (T2.all()) tg.kinds = []; else { tg.kind = tg.kinds.indexOf(T2.kind) >= 0 ? T2.kind : tg.kinds[0]; dm = dm.filter(function (m) { var k = T2.kindOf(m); return T2.KINDS.indexOf(k) < 0 || k === tg.kind; }); }
   var seenI = {}; dm = dm.filter(function (m) { var k = sJ(Object.assign({}, m, { i: 0 })); if (seenI[k]) return false; seenI[k] = 1; return true; });   // same face, same use: one target
   if (T2.from) return T2.armyTg(tg, dm, T2.from);
   dm.forEach(function (m) {
     var a = m.a;
     if (a === 'cmove' || a === 'chide') tg.relic = { m: m };
-    else if (a === 'csep') { tg.sep = { m: m }; T2.addR(tg, G.F.loc, m, 'hero'); }
+    else if (a === 'csep') { tg.sep = { m: m }; if (!T2.all()) T2.addR(tg, G.F.loc, m, 'hero'); }
     else if (a === 'charmove') { var hc = COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return isOnMap(G, c) && charTargets(G, c).length; })[0]; if (hc) T2.addR(tg, G.C[hc], m, 'hero'); }
     else if (a === 'nzmove') { var rl = riderList(G)[0]; if (rl) T2.addR(tg, rl.indexOf('c:') === 0 ? G.C[rl.slice(2)] : rl, m, 'hero'); }
     else if (a === 'amove') armiesOf(G, me).forEach(function (r) { if (moveArmyTargets(G, me, r).length) T2.addR(tg, r, m, 'from'); });
     else if (a === 'lmove' || a === 'lattack' || a === 'attack') T2.addR(tg, m.from, m, 'from');
     else if (a === 'sortie') T2.addR(tg, m.from, m, 'atk');
     else if (a === 'dip') { tg.nat[m.n] = { m: m }; if (!T2.has('nations')) T2.addR(tg, T2.capOf(m.n), m, 'nat'); }
-    else if (a === 'recruit') recruitSpots(G, me, 'r').concat(recruitSpots(G, me, 'e'), recruitSpots(G, me, 'l')).forEach(function (r) { if (!tg.r[r]) T2.addR(tg, r, m, 'rec'); });
+    else if (a === 'recruit') recruitSpots(G, me, 'r').concat(recruitSpots(G, me, 'e'), recruitSpots(G, me, 'l')).forEach(function (r) { if (!(tg.r[r] || []).some(function (x) { return x.kind === 'rec'; })) T2.addR(tg, r, m, 'rec'); });
     else if (a === 'hero' || a === 'minion') T2.addR(tg, m.to, m, 'hero');
     else if (a === 'draw') tg.deck[m.d.slice(1)] = { m: m };
     else if (a === 'card') tg.card[m.c] = { m: m };
@@ -194,6 +196,7 @@ T2.play = function (m, intent) {
   SIMPLE.choose({ m: m });
 };
 T2.tapRegion = function (rid) {
+  var tn = window.TN && TN.tap(rid); if (tn) return true;
   var tg = T2.tg || { r: {} }, acts = tg.r[rid];
   if (!acts || !acts.length) {
     if (tg.relic && G.F && G.F.road < 0 && rid === G.F.loc) { T2.play(tg.relic.m); return true; }   // a tap beside the lit relic, on its own region, is a tap on the relic
@@ -559,7 +562,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   if (sh && sh.roll) return '<div class="t2dice"><span class="t2dd">' + left + '</span></div>' + (sh.roll === 2 ? '<div class="t2rvrow big show' + (T2.rolling ? ' cast' : '') + '">' + T2.rivalHtml(true) + '</div>' : '');   // the roll: my dice, then the rival's beside them
   if (sh) return left && '<div class="t2rvrow mine show"><b class="t2rvl">Your dice</b>' + left + '</div>';   // what I rolled stays in front of me while the rival moves
   if (G.win) return ''; if (!(T2.myTurn() || P === 'roll')) { var rv0 = T2.rivalHtml(true); return rv0 ? '<div class="t2rvrow big">' + rv0 + '</div>' : ''; }   // the rival thinks: its dice at the table edge, the spent ones dim
-  if (T2.myTurn() && G.phase === 'act' && G.pend && !P && !(window.FG && FG.on())) { var rest = dice.map(function (f, i) { return used[i] ? '' : T2.dieHtml(f, '', '', 24); }).join(''); return rest && '<div class="t2rvrow mine show"><b class="t2rvl">Dice left</b>' + rest + '</div>'; }   // in the middle of a move: the dice I still have
+  if (T2.myTurn() && G.phase === 'act' && G.pend && !P) { var rest = dice.map(function (f, i) { return used[i] ? '' : T2.dieHtml(f, '', '', 24); }).join(''); return rest && '<div class="t2rvrow mine show"><b class="t2rvl">Dice left</b>' + rest + '</div>'; }   // in the middle of a move: the dice I still have
   var actNow = T2.myTurn() && G.phase === 'act' && !G.pend && !P, ms = actNow ? validMoves(G) : [], roll = P === 'roll';
   var nLegal = 0, dh = (actNow || roll) ? dice.map(function (f, i) {
     if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
@@ -724,7 +727,7 @@ T2.inPlay = function () {   // chapters 1-5: the chapter's own corner of the map
   T2._ipk = key; T2._ip = on; return on;
 };
 // (the battle: battle.js)
-T2.bagHeld = function () { var h = SIMPLE.pending === 'hunt' && SIMPLE.hunt; return !!(h && h.t && !h.drawn && T2.me() === 'D' && !(window.FG && FG.on()) && T2.active()); };   // the Watch found my relic: the tile lies in the bag until I draw it
+T2.bagHeld = function () { var h = SIMPLE.pending === 'hunt' && SIMPLE.hunt; return !!(h && h.t && !h.drawn && T2.me() === 'D' && T2.active()); };   // the Watch found my relic: the tile lies in the bag until I draw it
 T2.bagDraw = function () { SIMPLE.hunt.drawn = 1; T2.sfx('card'); try { buzz(20); } catch (e) { } T2.bkey = ''; render(); };
 T2.bagHtml = function () {
   var h = SIMPLE.hunt, t = h.t, n = h.bag; if (T2.bagHeld()) return '<button type="button" class="bagtile" id="t2bag"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42,34C10,52 6,112 34,114H88C114,112 110,52 78,34Z" fill="#7b5a34" stroke="#24140a" stroke-width="4"/><path d="M40,34Q60,44 80,34L88,14Q74,22 60,14Q46,22 32,14Z" fill="#94703f" stroke="#24140a" stroke-width="4"/><path d="M38,35Q60,48 82,35" fill="none" stroke="#ffd76a" stroke-width="6"/><path d="M30,70Q34,56 44,50M88,64Q92,82 86,98" fill="none" stroke="#5d4122" stroke-width="4"/></svg><b>Draw a tile</b><em>' + n[0] + ' tiles in the bag, ' + n[1] + (n[1] === 1 ? ' deals 3' : ' deal 3') + '</em></button>';
@@ -735,11 +738,11 @@ T2.huntTray = function (el, H) {   // the Watch rolls beside the relic: eyes tha
   var hits = H.rolls.filter(function (v) { return v >= H.need; }).length, dmg = (SIMPLE.hunt && SIMPLE.hunt.dmg) || 0, key = 'h' + G.log.length + H.rolls.join('');
   var row = '<b class="bwho">The Watch <em>' + H.need + (H.need < 6 ? ' or more finds it' : ' finds it') + '</em></b><span class="bdd">' + H.rolls.map(function (v, k) { return T2.pips(v, 'g' + (v >= H.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('');
   row += '</span>'; var res = '<div class="bres"><span class="bloss d">' + (hits ? dmg > 0 ? 'Found: +' + dmg + ' corruption' : 'Found, but no corruption' : 'The relic stays hidden') + '</span></div>';
-  var bag = SIMPLE.hunt && SIMPLE.hunt.t && T2.me() === 'D' && !FG.on() && hits + (H.road ? 1 : 0) > 0; if (bag) { res = T2.bagHtml(); if (H.road) row = ''; }
+  var bag = SIMPLE.hunt && SIMPLE.hunt.t && T2.me() === 'D' && hits + (H.road ? 1 : 0) > 0; if (bag) { res = T2.bagHtml(); if (H.road) row = ''; }
   el.className = 'on hunt' + (bag ? ' hasbag' : '') + (T2.bkey !== key && T2.fx() ? ' fresh' : '');
   el.innerHTML = '<div class="btray' + (T2.tg && T2.tg.wbox ? ' tgt' + (T2.bestTarget === 'wbox' ? ' pulse' : '') : '') + '" id="t2bdice" role="button" tabindex="0" aria-label="The Watch dice">' + (row ? '<div class="bdr">' + row + '</div>' : '') + res + '</div>';
   if (T2.bkey !== key) { T2.sfx('rattle'); T2.bkey = key; }
-  T2.place(el, FG.on() ? STAGES.at(G) : G.F.loc);
+  T2.place(el, G.F.loc);
 };
 T2.lossTok = function (side, n) { return '<span class="bloss ' + (side === 'D' ? 'd' : 'g') + '">' + (side === T2.me() ? 'You lose ' : T2.rival() + ' loses ') + (n || 'none') + '</span>'; };
 T2.place = function (el, rid) {   // beside the region, inside the board, never covering it
@@ -851,9 +854,11 @@ T2.wire = function () {
   MV.onTap = function (kind, rid, extra, ev, under) {
     if (!T2.active()) return mt(kind, rid, extra, ev, under);
     if (kind === 'goal') { if (T2.tapRegion(rid)) return; T2.sfx('card'); T2.scenZoom(); return; }
-    if ((kind === 'co' || kind === 'c' && G.C[rid] && G.C[rid] === G.F.loc && G.F.road < 0) && T2.tg && T2.tg.relic) { T2.play(T2.tg.relic.m); return; }
+    if ((kind === 'co' || kind === 'c' && G.C[rid] && G.C[rid] === G.F.loc && G.F.road < 0) && T2.tg && T2.tg.relic && !T2.all()) { T2.play(T2.tg.relic.m); return; }
+    if (kind === 'co' && T2.all() && TN.free() && !(T2.from && T2.tg.r[rid]) && TN.relic()) return;
     if (kind === 'co' && T2.tg && T2.tg.r[rid]) { T2.tapRegion(rid); return; }
-    var r = kind === 'k' ? null : rid;
+    var r = kind === 'k' ? null : rid, lit = T2.tg && T2.tg.r || {};
+    if (T2.all() && T2.myTurn() && !(r && lit[r])) { var bl = [under].concat((MV.alts || []).map(function (v) { return v[0] === 'k' ? null : v[1]; })).filter(function (x) { return x && lit[x]; })[0]; if (bl && T2.tapRegion(bl)) return; }   // a lit place under my finger goes before the unlit piece that covers it
     if (r && T2.tapRegion(r)) return;
     if (under && under !== r && T2.tapRegion(under)) return;
     if (document.querySelector('#t2bt.on')) return;
