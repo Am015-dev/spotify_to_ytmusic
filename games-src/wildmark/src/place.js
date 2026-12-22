@@ -40,7 +40,7 @@ var WM_PLACE = (function () {
     var R = o.R, w = Math.sqrt(3) * R, rh = 1.5 * R * .78, base = '', out = [], fam = {}, free = field(o), k = R / 64;
     for (var j = 0, y = o.top; y < o.h + 500; j++, y += rh) for (var i = 0, x = o.x0 + (j % 2) * w / 2; x < o.x1; i++, x += w) {
       var near = 0, bd = 1e9; o.stops.forEach(function (s, n) { var d = (s[0] - x) * (s[0] - x) + (s[1] - y) * (s[1] - y) * 1.5; if (d < bd) { bd = d; near = n; } });
-      var reg = Math.min(3, near / 5 | 0), far = Math.sqrt(bd), live = done[near] && far < o.reach || Math.hypot(x - o.start[0], y - o.start[1]) < o.reach * .62, a = rnd(i, j), b = rnd(j + 9, i + 4), M = MIXES[reg], t = M[Math.floor(a * 6)], t2 = b < .42 ? M[Math.floor(b * 14)] : t;
+      var reg = Math.min(3, near / 5 | 0), far = Math.sqrt(bd), live = done[near] && (far < o.reach || done[19] && reg === 3) || Math.hypot(x - o.start[0], y - o.start[1]) < o.reach * .62, a = rnd(i, j), b = rnd(j + 9, i + 4), M = MIXES[reg], t = M[Math.floor(a * 6)], t2 = b < .42 ? M[Math.floor(b * 14)] : t;
       if (o.river(x, y) < R * .8) t = t2 = 'river';
       var col = function (q) { var c = q === 'river' ? '#8cc3e6' : TER_FLAT[q]; return live ? c : mix(c, DRY[reg], q === 'river' ? .45 : .74); }, c1 = col(t), c2 = col(t2);
       var clearTile = free(x - R * .5, y - R * .7, x + R * .5, y + R * .4), up = clearTile && t !== 'river' ? (t === 'peak' ? 12 : 5) * k * (rnd(i + 3, j) > .4 ? 1 : 0) : 0, y0 = y - up, q = .965, h = [[0, -1], [.866, -.5], [.866, .5], [0, 1], [-.866, .5], [-.866, -.5]].map(function (v) { return [x + v[0] * R * q, y0 + v[1] * R * q * .78]; });

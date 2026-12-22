@@ -52,8 +52,10 @@ if (typeof document !== 'undefined') document.addEventListener('click', function
 
 // ---------- the drawn journey
 function campFill() {   // an old save of the ten chapters: the new stops before the last one won count as walked, so nobody loses a place
-  var P = GXC.progress(), l = CAMPAIGN.chapters, last = -1; l.forEach(function (c, i) { if (P.ch[c.id] && P.ch[c.id].beaten) last = i; });
-  l.slice(0, last + 1).forEach(function (c) { if (!(P.ch[c.id] && P.ch[c.id].beaten)) P.ch[c.id] = { beaten: true, stars: 1, tries: 0, losses: 0 }; });
+  var K = 'gns-campaign-wildmark', l = CAMPAIGN.chapters, last = -1, P; try { P = JSON.parse(localStorage.getItem(K)); } catch (e) { } if (!P || !P.ch) return;
+  l.forEach(function (c, i) { if (P.ch[c.id] && P.ch[c.id].beaten) last = i; });
+  var miss = l.slice(0, Math.max(0, last)).filter(function (c) { return !(P.ch[c.id] && P.ch[c.id].beaten); }); if (!miss.length) return;
+  miss.forEach(function (c) { P.ch[c.id] = { beaten: true, stars: 1, tries: 0, losses: 0 }; }); try { localStorage.setItem(K, JSON.stringify(P)); } catch (e) { }
 }
 var campHooks = {
   markName: 'paw', extra: 'ranger', done: 'The wild road is open.',
@@ -87,6 +89,7 @@ function campDone(g) {   // after the result page: pine cones, then the scene, t
 }
 function campInit() {
   if (!window.GXC || !window.CAMPAIGN) return;
+  campFill();
   GXC.init({
     game: 'wildmark', data: window.CAMPAIGN, journey: Object.assign({}, WM_PLACE, campHooks), startChapter: campStart, isWon: campIsWon, metrics: campMetrics,
     onExit: function () { UI.camp = null; UI.mode = 'quick'; UI.sv = 'title'; showTitle(); },
