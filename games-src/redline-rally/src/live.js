@@ -10,7 +10,10 @@ var TEAM = [
   { no: '12', prof: [[-47, 16], [-30, 16], [-4, 12], [24, 7], [50, 1.5]], top: 13, wheels: [-27, 22, 21, 11], hel: '#f3b63f', two: '#ffe08a', fin: 1 },
   { no: '9', prof: [[-44, 7], [-34, 14], [0, 15], [30, 15], [44, 13], [47, 9]], top: 17, wheels: [-27, 28, 21, 11], hel: '#e2452b', two: '#7a2d1c', pipes: 1, grille: 1 },
   { no: '21', prof: [[-52, 1.5], [-26, 14], [6, 21], [30, 19], [46, 8], [49, 3]], top: 14, wheels: null, hel: '#fff6e0', two: '#f0dcff', fin: 1 },
-  { no: '5', prof: [[-43, 14], [-38, 16], [0, 16], [18, 13], [40, 13], [45, 11]], top: 19, wheels: [-27, 27, 22, 12], hel: '#ff9a4c', two: '#ffb347', blower: 1 }
+  { no: '5', prof: [[-43, 14], [-38, 16], [0, 16], [18, 13], [40, 13], [45, 11]], top: 19, wheels: [-27, 27, 22, 12], hel: '#ff9a4c', two: '#ffb347', blower: 1 },
+  { no: '4', prof: [[-46, 9], [-36, 15], [-8, 13], [22, 11], [42, 6], [50, 2.5]], top: 15, wheels: [-28, 28, 21, 12], hel: '#1f7f8c', two: '#fff2d6', fin: 1, pipes: 1 },
+  { no: '8', prof: [[-48, 6], [-34, 17], [2, 19], [30, 16], [46, 9], [50, 4]], top: 13, wheels: null, hel: '#ffd35a', two: '#5a2a5c', roof: 1 },
+  { no: '11', prof: [[-45, 12], [-32, 15], [2, 14], [28, 11], [45, 7], [49, 4]], top: 16, wheels: [-27, 27, 22, 11], hel: '#e2452b', two: '#c93a25', grille: 1 }   /* the cars of the added boxes */
 ];
 function smoothPath(p) {
   var a = p.concat(p.slice().reverse().map(function (q) { return [q[0], -q[1]]; })), P = new Path2D(), n = a.length, m = function (i) { var u = a[i % n], v = a[(i + 1) % n]; return [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2]; }, s = m(n - 1);
@@ -19,7 +22,7 @@ function smoothPath(p) {
 function carPath(k) { return CARP[k] || (CARP[k] = smoothPath(TEAM[k].prof)); }
 /* draws one car at (X, Y) of the picture, heading a (on the ground). o: lean, steer, roll (wheel turn), hot, look, k */
 function drawCar(c, col, X, Y, a, o) {
-  o = o || {}; var T1 = TEAM[col % 6], hex = COLS[col % 6].hex, body = carPath(col % 6), k = o.k || 1, ln = o.lean || 0, i, z;
+  o = o || {}; var T1 = TEAM[col % TEAM.length], hex = COLS[col % TEAM.length].hex, body = carPath(col % TEAM.length), k = o.k || 1, ln = o.lean || 0, i, z;
   var at = function (z, f) { c.save(); c.translate(X, Y - z * .72 * k); c.scale(k, k * K); c.rotate(a); c.translate(0, ln * z); f(); c.restore(); }, ink = '#2a2140';
   /* shadow, long and to the lower left like everybody's */
   c.fillStyle = 'rgba(38,24,72,.42)'; c.save(); c.translate(X + SUN[0] * 11 * k, Y + SUN[1] * 11 * k); c.scale(k * 1.04, k * K * 1.04); c.rotate(a); c.fill(body); if (T1.wheels) wheelSet(c, T1, 0); c.restore();
@@ -49,7 +52,7 @@ function wheelSet(c, T1, steer, part) { var w = T1.wheels; [[w[0], 0], [w[1], st
 function tread(c, T1, steer, roll) { var w = T1.wheels; [[w[0], 0], [w[1], steer]].forEach(function (q) { [-1, 1].forEach(function (s) { c.save(); c.translate(q[0], s * w[2]); c.rotate(q[1]); for (var i = 0; i < 3; i++) { var x = ((roll + i * w[3] * .66) % (w[3] * 2) + w[3] * 2) % (w[3] * 2) - w[3]; c.fillRect(x, -4, 1.8, 8); } c.restore(); }); }); }
 var ICONS = {};
 function carPic(col, a, w) {   /* the same car as a picture for lists and sheets */
-  var key = col % 6 + '|' + a; if (ICONS[key]) return ICONS[key]; var cv = document.createElement('canvas'); cv.width = 330; cv.height = 210; var c = cv.getContext('2d'); c.scale(3, 3); drawCar(c, col % 6, 60, 38, a, { k: .92 }); return (ICONS[key] = cv.toDataURL());
+  var key = col % TEAM.length + '|' + a; if (ICONS[key]) return ICONS[key]; var cv = document.createElement('canvas'); cv.width = 330; cv.height = 210; var c = cv.getContext('2d'); c.scale(3, 3); drawCar(c, col % TEAM.length, 60, 38, a, { k: .92 }); return (ICONS[key] = cv.toDataURL());
 }
 function carIcon(col, a) { return '<img class="ci" alt="" src="' + carPic(col, a == null ? .32 : a) + '">'; }
 

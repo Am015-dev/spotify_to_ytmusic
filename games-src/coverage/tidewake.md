@@ -4,12 +4,12 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Game board, 7x7 squares | 1 | 1 | part: size from public descriptions, not the rule book; which row and column lack a number is our choice; test: tidewake/game/rules-test.js 7x7 checks | LIST |
+| Game board, 7x7 squares | 1 | 1 | in: size from public descriptions; which row and column lack a number is not public, our choice; test: tidewake/game/rules-test.js 7x7 checks | LIST |
 | Wake tiles | 56 | 56 | in: test R1, R2 | BOOK |
 | Which pairings are doubled among the 56 | 21 | 21 | not public: searched rule summaries, fan tile lists and math posts; our own spread | LIST |
 | Leviathan tiles | 10 | 10 | in: test R4 | BOOK |
 | Arrows, order numbers and gold marks on the leviathan tiles | 10 | 10 | not public: searched the rule text, retailer and fan pages; our own layouts | BOOK |
-| Ships | 8 | 8 | part: 8 built; no test names the ship count, only seats 2 to 8 (R5, R6) | BOOK |
+| Ships | 8 | 8 | in: test: tidewake/logic-test.js R100 | BOOK |
 | Dice (column die, row die) | 2 | 2 | in: test R7 | BOOK |
 | Player count, most seats | 8 | 8 | in: test R5, R6 | BOOK |
 
@@ -37,15 +37,15 @@
 | Entering a wake tile removes the tile to the pile bottom and sinks its ships |  | in | tidewake/logic-test.js R38, R45 |
 | Entering another leviathan removes the one standing there |  | in | tidewake/logic-test.js R39 |
 | Landing ahead of the active ship sinks it; others sink only when their turn starts |  | in | tidewake/logic-test.js R40, R41, R89 |
-| Second ship on the same side of one tile, same facing, is spared |  | part: only the square ahead counts in ours; no test |  |
+| Second ship on the same side of one tile, same facing, is spared |  | in: only the active ship is sunk on arrival; the second falls only if the leviathan is still there on its own turn | tidewake/logic-test.js R99, R41 |
 | A blocked start may move to another free mark on that edge |  | in | tidewake/logic-test.js R42 |
 | Fewer than 3 leviathans: next player places up to 3 and rolls no movement |  | in | tidewake/logic-test.js R43 |
 | Last ship wins; all out at once share the win; no points |  | in | tidewake/logic-test.js R30, R48, R49, R50 |
 | Variant without leviathans |  | in | tidewake/logic-test.js R47 |
 | Two players use the normal rules |  | in | tidewake/logic-test.js R84 |
 | Solo: two-player set-up, survive all 10 leviathans |  | in | tidewake/logic-test.js R80 |
-| Easy solo: destroyed tiles discarded, survive all wake tiles |  | part: our 4 starting leviathans and 24-turn goal; the source gives neither | tidewake/logic-test.js R81, tidewake/game/rules-test.js |
-| Teams: place ahead of your own or a mate ship; last team wins; mates do not show tiles |  | part: we allow only 4, 6 or 8 players; published team sizes not found | tidewake/logic-test.js R82, R83 |
+| Easy solo: destroyed tiles discarded, survive all wake tiles |  | ours: the 4 starting leviathans and 24-turn goal are ours: searched, no public source gives either | tidewake/logic-test.js R81, tidewake/game/rules-test.js |
+| Teams: place ahead of your own or a mate ship; last team wins; mates do not show tiles |  | ours: 4, 6 or 8 players is ours: searched, published team sizes not found | tidewake/logic-test.js R82, R83 |
 
 ### Deepwater Perils (2013, off by default (one switch per piece)): incomplete
 
@@ -53,7 +53,7 @@
 |---|---|---|---|---|
 | Rift gate tile | 1 | 1 | in: test R51 | BOOK |
 | Rogue wave tile (in the leviathan pile) | 1 | 1 | in: test R59 | BOOK |
-| Rogue wave marker tile for the board edge | 1 | 0 | missing: wave drawn as one piece; no edge marker | BOOK |
+| Rogue wave marker tile for the board edge | 1 | 1 | in: drawn on the board edge the wave heads for, with the strength to roll (game/chart.js R.marker) | BOOK |
 | Maelstrom tile | 1 | 1 | in: test R68 | BOOK |
 | Deck cannon tiles | 5 | 5 | in: test R74; one shop page says 4, the rule book says 5 | BOOK |
 | Arrows on the wave and maelstrom tiles | 2 | 2 | not public: picture only in the rule book; our own layouts | BOOK |
@@ -63,20 +63,20 @@
 | Base set-up | adds: each of the pieces is optional and may be used alone | in | tidewake/logic-test.js R1, R51, R59, R68, R74 |
 | Wake deck | adds: the gate is shuffled in | in | tidewake/logic-test.js R51 |
 | Turn: place a wake tile | exception: the gate may be played instead, on the square ahead, replacing nothing | in | tidewake/logic-test.js R52 |
-| Elimination | exception: the holder may play the gate to escape, also out of turn; holds 2 tiles until own turn ends | part: square for an out-of-turn gate is our choice (free neighbour); the book says wake-tile placement | tidewake/logic-test.js R57 |
+| Elimination | exception: the holder may play the gate to escape, also out of turn; holds 2 tiles until own turn ends | in: laid on the free square at the bow; a ship with no such square (sailed off, bow taken) gets a free neighbour, which the book does not cover | tidewake/logic-test.js R57, R97 |
 | Ships on the gate square | adds: move one at a time in play order, active player last, then leviathans | in | tidewake/logic-test.js R55 |
-| Where a ship lands | adds: two dice give the square, as when placing a leviathan | part: ours rerolls a square with a leviathan or the gate, or an empty one if you hold no tile | tidewake/logic-test.js R53 |
+| Where a ship lands | adds: two dice give the square, as when placing a leviathan | in: occupied square is rolled again; so is an empty one when you hold no current (the book is silent) | tidewake/logic-test.js R53 |
 | Landing on an empty square | adds: the player places a tile from hand, picks wake and direction, sails to its end | in | tidewake/logic-test.js R53 |
 | Landing on a tile | adds: pick wake and direction, sail to its end | in | tidewake/logic-test.js R54 |
-| Shared wake, same direction | exception: not allowed on arrival either; opposite direction is fine | part: no test |  |
-| Sailing into the gate later | adds: carried through instead of being lost | part: ours stops after two passes in one move, our guard against a loop | tidewake/logic-test.js R56 |
+| Shared wake, same direction | exception: not allowed on arrival either; opposite direction is fine | in | tidewake/logic-test.js R94 |
+| Sailing into the gate later | adds: carried through instead of being lost | in: stops after two passes in one move, our guard against a loop the book does not cover | tidewake/logic-test.js R56 |
 | Leviathans entering the gate | exception: the active player rolls a new square; the gate stays all game | in | tidewake/logic-test.js R58 |
 | Leviathan pile | adds: the wave tile is shuffled in; may appear at set-up | in | tidewake/logic-test.js R59 |
 | Placing the wave | adds: placed like a leviathan, spun at random; arrow 2 shows travel direction; does not count toward the minimum of 3 | in | tidewake/logic-test.js R60 |
 | Wave row | adds: its square and all squares left and right of its facing | in | tidewake/logic-test.js R61 |
 | Strength | adds: 2 when placed, 3 in the second and third rounds on the board, 4 from the fourth on | in | tidewake/logic-test.js R62 |
-| Active ship in the row | adds: roll one die, at least the strength, or the ship capsizes; also at strength 2 when the wave appears on it | part: no roll when the wave appears on the active ship | tidewake/logic-test.js R63 |
-| Ship pushed into or through the row by another tile | adds: rolls at once | in | tidewake/logic-test.js R64 |
+| Active ship in the row | adds: roll one die, at least the strength, or the ship capsizes; also at strength 2 when the wave appears on it | in | tidewake/logic-test.js R63, R90 |
+| Ship pushed into or through the row by another tile | adds: rolls at once | in | tidewake/logic-test.js R64, R91 |
 | Wave movement | adds: one square once per round, before the placing player takes their next turn | in | tidewake/logic-test.js R65 |
 | Wave against tiles | adds: passes over tiles, leviathans and pieces; only ships are hurt; ships may end on its square | in | tidewake/logic-test.js R66 |
 | Wave leaving the board | exception: both wave tiles leave the game, not back to the pile | in | tidewake/logic-test.js R67 |
@@ -89,11 +89,11 @@
 | Wake deck | adds: 5 cannons are shuffled in | in | tidewake/logic-test.js R74 |
 | Drawing | exception: a drawn cannon may be kept, or shown, discarded from the game and replaced | in | tidewake/logic-test.js R75 |
 | Hand of 3 | exception: at most 2 cannons | in | tidewake/logic-test.js R76 |
-| Turn: place a wake tile | exception: a cannon may instead destroy a leviathan next to your wake | part: ours reads this as next to the ship current tile or the square ahead | tidewake/logic-test.js R77 |
+| Turn: place a wake tile | exception: a cannon may instead destroy a leviathan next to your wake | ours: the book says next to your wake and no public clarification was found; we read it as next to your ship's tile or the square ahead | tidewake/logic-test.js R77 |
 | Leviathan would sink a ship | exception: its owner may fire a cannon at any time, also out of turn; holds 2 tiles until own turn ends | in | tidewake/logic-test.js R78 |
 | Used cannon and leviathan | replaces: cannon leaves the game; leviathan goes to the bottom of its pile and counts against the minimum of 3 | in | tidewake/logic-test.js R77, R79 |
-| Gate with maelstrom or wave on one square | combination: all may share it; the gate still works, ships leave before meeting them; only ships and leviathans use the gate | part: wrong for the maelstrom: ours throws it through the gate like a leviathan; no test |  |
+| Gate with maelstrom or wave on one square | combination: all may share it; the gate still works, ships leave before meeting them; only ships and leviathans use the gate | in | tidewake/logic-test.js R92, R93 |
 | Wave and maelstrom | combination: neither counts toward the minimum of 3 leviathans | in | tidewake/logic-test.js R44 |
-| Cannon against wave or maelstrom | combination: cannons hit leviathans only | part: built; no test |  |
-| Cannon and gate both in hand | combination: either may save a ship | part: no test |  |
-| Solo with cannons and gate | combination: a published solo variant adds both | part: switches can be on in solo; no preset, no test; details not public |  |
+| Cannon against wave or maelstrom | combination: cannons hit leviathans only | in | tidewake/logic-test.js R95 |
+| Cannon and gate both in hand | combination: either may save a ship | in | tidewake/logic-test.js R96 |
+| Solo with cannons and gate | combination: a published solo variant adds both | in: both switches work in solo; further details of the published variant are not public | tidewake/logic-test.js R98 |

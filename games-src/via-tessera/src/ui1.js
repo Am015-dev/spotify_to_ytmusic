@@ -8,7 +8,7 @@ function el(tag, attrs, parent) { var e = document.createElementNS(SVGNS, tag); 
 function icon(name, cls) { return '<svg viewBox="0 0 512 512" class="ic ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
 function gIcon(g, extra) { return '<span class="g ' + g + (extra ? ' ' + extra : '') + '" title="' + D.GOOD_NAME[g] + '">' + icon(g) + '</span>'; }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-var GOOD_COL = { brick: '#a8451f', food: '#e0b040', tool: '#55636f', wine: '#6e2a5e', cloth: '#2765a5' };
+var GOOD_COL = { brick: '#a8451f', food: '#e0b040', tool: '#55636f', wine: '#6e2a5e', cloth: '#2765a5', salt: '#f4f1ea' };
 var PCOL = ['#c0301f', '#0f6b5f', '#2f4fa8', '#e3b016', '#3b3733'], PDARK = ['#6e1509', '#053a33', '#152556', '#7a5a00', '#0d0b0a'];
 var PDOT = { house: [0, 0.2], cart: [0, -0.06], ship: [0.14, -0.08] };   // where the mark sits: every seat but the first has its own, so colour is never the only sign
 var PMARK = ['', 'M0-46A46 46 0 1 1 0 46A46 46 0 1 1 0-46Z', 'M-70-22H70V22H-70Z', 'M-22-66H22V66H-22Z', 'M-20-64H20V-20H64V20H20V64H-20V20H-64V-20H-20Z'];   // dot, bar, post, plus (512 units)
@@ -20,6 +20,7 @@ var OWN_ICONS = {
   brick: 'M146 110H366V240H146ZM40 270H246V400H40ZM266 270H472V400H266Z',
   tool: 'M92 76H352L436 150H352V208H284V452H214V208H92Z',
   cloth: 'M176 60Q256 124 336 60L456 126L416 236L364 214V452H148V214L96 236L56 126Z',
+  salt: 'M176 44H336L306 112H206ZM204 134H308Q438 226 438 350Q438 472 256 472Q74 472 74 350Q74 226 204 134Z',
   coins: 'M256 36A220 220 0 1 1 256 476A220 220 0 1 1 256 36ZM256 86A170 170 0 1 0 256 426A170 170 0 1 0 256 86ZM256 122A134 134 0 1 1 256 390A134 134 0 1 1 256 122Z',
   shield: 'M256 36L444 96V250Q440 400 256 480Q72 400 68 250V96ZM256 190A66 66 0 1 0 256 322A66 66 0 1 0 256 190Z',
   cards: 'M60 110H300V470H60ZM330 150L400 170L320 460V110ZM420 176L470 190L400 440Z' };
@@ -152,7 +153,7 @@ function colPos(col, pi) { if (col.at.r != null) return { x: GEO[col.at.r].mx, y
 function goodSVG(g, x, y, s, parent) {
   var coin = g === 'coins', a = el('g', { transform: 'translate(' + x + ' ' + y + ')' }, parent);
   if (coin) el('circle', { r: s / 2, fill: '#e2b44f', stroke: '#2b2018', 'stroke-width': 1.5 }, a); else el('rect', { x: -s / 2, y: -s / 2, width: s, height: s, rx: s * 0.18, fill: GOOD_COL[g], stroke: '#2b2018', 'stroke-width': 1.5 }, a);
-  if (!coin) el('use', { href: '#i-' + g, x: -s * 0.38, y: -s * 0.38, width: s * 0.76, height: s * 0.76, fill: g === 'food' ? '#2b2018' : '#fff' }, a);
+  if (!coin) el('use', { href: '#i-' + g, x: -s * 0.38, y: -s * 0.38, width: s * 0.76, height: s * 0.76, fill: g === 'food' || g === 'salt' ? '#2b2018' : '#fff' }, a);
   return a;
 }
 // one wooden piece: house, cart or ship. Every seat after the first carries its own mark (PMARK), so colour is never the only sign
@@ -262,7 +263,7 @@ function targets() {
 // would standing on this line let the player build (an unbuilt, affordable city at either end)?
 function canBuildFrom(G, pi, rid) {
   var r = VT.ROUTE[rid], p = G.pl[pi];
-  return [r.a, r.b].some(function (cid) { var c = G.city[cid]; if (!c || c.h.indexOf(pi) >= 0 || p.houses.length >= D.HOUSES) return false; var cost = VT.buildCost(G, pi, cid); if (p.coins < cost.coins) return false; for (var g in cost.goods) if (p.goods[g] < cost.goods[g]) return false; return true; });
+  return [r.a, r.b].some(function (cid) { var c = G.city[cid]; if (!c || c.h.indexOf(pi) >= 0 || p.houses.length >= D.HOUSES) return false; return VT.canPay(p, VT.buildCost(G, pi, cid)); });
 }
 // ---------- camera ----------
 function boardBox() { var b = $('#board'); return { w: b.clientWidth || 375, h: b.clientHeight || 400 }; }
@@ -389,10 +390,10 @@ function renderRace() {
 function renderStore() {
   var pi = UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0, p = G.pl[pi], used = VT.used(p);
   function pile(tok, n, tip) { return '<span class="sl' + (n ? '' : ' none') + '" data-tip="' + esc(tip) + '">' + tok + '<b>' + n + '</b></span>'; }
-  var h = '<button type="button" class="storebtn" id="storeb" aria-label="Your storehouse: ' + used + ' of ' + D.SLOTS + ' spaces used">';
-  D.GOODS.forEach(function (g) { h += pile(gIcon(g), p.goods[g], cap1(D.GOOD_NAME[g]) + ': you hold ' + p.goods[g] + '. Worth ' + D.PRICE[g] + ' coins each'); });
+  var h = '<button type="button" class="storebtn" id="storeb" aria-label="Your storehouse: ' + used + ' of ' + VT.slots(p) + ' spaces used">';
+  VT.goodsOf(p).forEach(function (g) { h += pile(gIcon(g), p.goods[g], cap1(D.GOOD_NAME[g]) + ': you hold ' + p.goods[g] + (g === 'salt' ? '. It stands for any other good' : '. Worth ' + D.PRICE[g] + ' coins each')); });
   [['L', 'cart', 'carts'], ['S', 'ship', 'ships']].forEach(function (k) { var n = p.cols.filter(function (c) { return !c.at && c.t === k[0]; }).length; h += pile(pIcon(k[1], pi), n, word(n, k[1], k[2]) + ' waiting. The Settler puts them on the map'); });
-  h += '<span class="room" data-tip="' + used + ' of ' + D.SLOTS + ' storehouse spaces used"><b>' + used + '/' + D.SLOTS + '</b>full</span><span class="coins" data-engine="G.pl[' + pi + '].coins" data-tip="You have ' + word(p.coins, 'coin', 'coins') + '">' + COIN + '<b>' + p.coins + '</b></span></button>';
+  h += '<span class="room" data-tip="' + used + ' of ' + VT.slots(p) + ' storehouse spaces used"><b>' + used + '/' + VT.slots(p) + '</b>full</span><span class="coins" data-engine="G.pl[' + pi + '].coins" data-tip="You have ' + word(p.coins, 'coin', 'coins') + '">' + COIN + '<b>' + p.coins + '</b></span></button>';
   $('#store').innerHTML = h;
 }
 function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -428,5 +429,5 @@ function renderRival() {
 function render() {
   document.body.classList.toggle('ingame', !!G);
   if (!G) return;
-  renderRace(); renderStore(); renderHand(); renderRival(); renderMap(); renderPrompt(); syncHud();
+  renderRace(); renderForum(); renderStore(); renderHand(); renderRival(); renderMap(); renderPrompt(); syncHud();
 }

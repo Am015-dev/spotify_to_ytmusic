@@ -568,7 +568,7 @@ var TT_TEST = {};
       U.busy = true; render0(); var seq = U.seq; 
       U.aiTimer = setTimeout(function () {
         if (seq !== U.seq || U.G !== G) return;
-        if (U.tut && window.TT_TUTOR && TT_TUTOR.holdRival && TT_TUTOR.holdRival()) { U.busy = false; U.aiTimer = setTimeout(function () { if (seq === U.seq && U.G === G) after(); }, 300); return; } // the guided game: the rival waits while a rule bubble is up
+        if ((window.GXR && GXR.isOpen()) || (U.tut && window.TT_TUTOR && TT_TUTOR.holdRival && TT_TUTOR.holdRival())) { U.busy = false; U.aiTimer = setTimeout(function () { if (seq === U.seq && U.G === G) after(); }, 300); return; } // the guided game: the rival waits while a rule bubble is up
         var rng = function () { return E.rnd(G); }, lv = U.first ? 'easy' : U.lvl, m = (U.first && TT_FG.rival(G, rng)) || (U.tut && window.TT_TUTOR && TT_TUTOR.rivalMove && TT_TUTOR.rivalMove(G)) || (U.camp ? AI.pick(G, U.camp.opponent.skill, rng, U.camp.opponent.aiStyle) : AI.pick(G, lv, rng));
         if (!m) { U.busy = false; return; }
         narrate([intent(G, p, m)],
@@ -596,7 +596,7 @@ var TT_TEST = {};
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Build the better city. Most points wins.</p>' +
       (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game<small>' + sub + '</small></button>') +
       '<button class="btn big ' + (fd ? 'go' : 'alt') + '" data-start="1" data-a="play">Play<small id="boxl">' + esc(TT_BOXUI.label()) + '</small></button>' + seg +
-      '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Journey</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-boxes="1">Add-on boxes</button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
+      '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Journey</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-boxes="1">Add-on boxes</button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm" data-practise="1">Practise one rule</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
     U.tut = false; SND.sync(); bgSlot($('lid'), 'title-bg');
   }
   function sndLabel() { return 'Sound: ' + (SND.isOn() ? 'on' : 'off'); }
@@ -669,40 +669,9 @@ var TT_TEST = {};
     var b = $('menubody'); if (!b) return;
     var v = speed();
     GX.short('menud', b, function () { return [['Rules', 'menu:rules'], ['Log', 'menu:log'], ['Restart game', 'menu:restart'], ['Leave to the title', 'menu:title']]; }, function () {
-      b.innerHTML = '<div class="mrow"><p class="sp">Rival\'s speed</p><div class="seg" role="group" aria-label="Speed">' + [['calm', 'Calm'], ['fast', 'Fast'], ['wait', 'Wait for my tap']].map(function (k) { return '<button class="btn alt' + (v === k[0] ? ' on' : '') + '" data-speed="' + k[0] + '" aria-pressed="' + (v === k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div></div><div class="mrow"><button class="btn alt" data-menu="cards">All cards</button><button class="btn alt" data-snd="1">' + sndLabel() + '</button>' + (SND.hasMusic() ? '<button class="btn alt" data-menu="music">Music</button>' : '') + '</div>';
+      b.innerHTML = '<div class="mrow"><p class="sp">Rival\'s speed</p><div class="seg" role="group" aria-label="Speed">' + [['calm', 'Calm'], ['fast', 'Fast'], ['wait', 'Wait for my tap']].map(function (k) { return '<button class="btn alt' + (v === k[0] ? ' on' : '') + '" data-speed="' + k[0] + '" aria-pressed="' + (v === k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div></div><div class="mrow"><button class="btn alt" data-menu="cards">All cards</button><button class="btn alt" data-practise="1">Practise one rule</button><button class="btn alt" data-snd="1">' + sndLabel() + '</button>' + (SND.hasMusic() ? '<button class="btn alt" data-menu="music">Music</button>' : '') + '</div>';
     });
   }
-  // W607: the rules, checked line by line against RULES-CHECKLIST.md. First screen = 6 short lines; the full list sits behind it.
-  var QUICK = ['Take one open card each turn. Then your rival takes one.', 'Use it to <b>Build</b> it, <b>Sell</b> it for 2 coins (+1 per yellow card you own), or raise a <b>wonder</b>.', 'Short of a resource? Pay 2 coins per unit, plus 1 per unit your rival makes. The bank gets the coins.', 'A chain mark you already own builds a later card free.', 'Win at once with 9 war steps or 6 different science symbols.', 'Otherwise most points after Age III wins. Only 7 wonders get built.'];
-  var FULL = [
-    ['Setup', ['Each player starts with 7 coins.', 'Eight wonders are dealt in two groups of four. You end with four wonders each.', 'Group 1: the first player takes 1, the second takes 2, the first gets the last one. Group 2: the second player takes 1, the first takes 2, the second gets the last one.', 'Five progress tokens lie face up. The war pawn starts in the middle of the track.']],
-    ['Your turn', ['Take one card that nothing covers (a glowing card). Face-down cards turn up once nothing covers them.', '<b>Build</b> it: pay its cost and add it to your city. A card with no cost is free.', '<b>Sell</b> it: take 2 coins, plus 1 for each yellow card you own. The card is discarded.', '<b>Wonder</b>: pay the wonder\u2019s cost and tuck the card under it. Only 7 wonders can be built in the whole game; after that the rest are lost.', 'Then your rival moves, unless a wonder or token gives you an extra turn.']],
-    ['Costs and coins', ['Brown and grey cards you own make resources for free. A coin cost is paid in coins.', 'Each resource you still lack costs 2 coins plus 1 for every unit of it your rival makes with brown or grey cards. Yellow cards and wonders do not raise the price.', 'These coins go to the bank, not to your rival.', 'Depot cards make one resource cost 1 coin per unit. Customs Quay does the same for glass and papyrus.', 'A resource-choice card or wonder gives one unit of one resource per purchase.']],
-    ['Chains', ['Many cards show a chain mark. If you own the card that gives it, the new card is built for free: no coins, no resources.']],
-    ['War', ['Each shield moves the pawn one step toward your rival.', 'Crossing the 3-step mark makes your rival lose 2 coins. Crossing the 6-step mark: 5 coins. Each mark pays out only once, and never below 0 coins.', 'Reaching 9 steps wins the game at once.', 'At the end, the pawn on your side scores for you: 1-2 steps = 2 points, 3-5 = 5, 6-8 = 10.']],
-    ['Science', ['Green cards carry science symbols. A second card with the same symbol lets you take one face-up progress token. Each symbol does this only once.', 'Six different symbols win the game at once. The Law token counts as one symbol.']],
-    ['Progress tokens and wonders', ['Tokens give coins, points, cheaper building or extra rules. Tap one to read it.', 'Wonders give points and often coins, shields, an extra turn or a removed rival card. Tap one to read it.']],
-    ['Ages and who starts', ['There are three ages. Each deals a new pyramid of cards, 20 per age. Age III also has purple guild cards, which score from the richest city.', 'The pawn decides who starts the next age: the player the pawn is closer to is behind, and chooses who starts. With the pawn in the middle, whoever took the last card chooses.', 'The first player opens Age I. An extra turn earned on the last card of an age is lost.', 'Three cards of each age, and four of the seven guilds, stay in the box unseen. Guild cards have their own back.', 'Anyone may look through the thrown-away cards at any time: tap the pile on the mat.']],
-    ['Scoring and ties', ['After Age III, add up points on cards, wonders and tokens, plus 1 per 3 coins, plus the war points above.', 'Most points wins. A tie goes to the player with more blue-card points. Still tied: you share the win.', 'A war or science win ends the game at once, whatever the points.']]
-  ];
-  // the help sheet of the box: every symbol, and how the cards lie in each age
-  function helpSheet() {
-    var row = function (h, t) { return '<li><span class="hs">' + h + '</span>' + t + '</li>'; }, G0 = U.G && U.G.layout, one = function (a) {
-      var L = (G0 || TT.LAYOUT)[a], xm = 0, h = ''; L.forEach(function (r) { r.xs.forEach(function (x) { xm = Math.max(xm, Math.abs(x)); }); });
-      L.forEach(function (r, y) { r.xs.forEach(function (x) { h += '<rect x="' + ((x + xm) * 6) + '" y="' + y * 9 + '" width="11" height="15" rx="1.500" class="' + (r.up ? 'u' : 'd') + '"/>'; }); });
-      return '<figure><svg viewBox="-1 -1 ' + (xm * 12 + 13) + ' ' + (L.length * 9 + 8) + '" role="img" aria-label="Age ' + AGE[a] + ': ' + L.map(function (r) { return r.xs.length + (r.up ? ' face up' : ' face down'); }).join(', ') + '">' + h + '</svg><figcaption>Age ' + AGE[a] + '</figcaption></figure>'; };
-    return '<section class="rsec" id="helpsheet"><h4>Help sheet</h4><div class="lays">' + [1, 2, 3].map(one).join('') + '</div><p>Light cards lie face up, dark ones face down.</p><ul class="hsl">' +
-      row(TT.RES.map(function (r) { return tkn('res-' + r); }).join(''), 'Goods: wood, clay, stone, glass, papyrus.') + row(tkn('coin', 3), 'Coins: a price at the bottom left, a gain at the top.') + row(tkn('icon-vp', 3), 'Points at the end of the game.') + row(tkn('icon-shield', 1), 'Shields: the pawn moves that many steps.') +
-      row(TT.SCI.map(function (k) { return tkn('sci-' + k); }).join(''), 'Science: a pair earns a bonus, six different ones win.') + '</ul></section>';
-  }
-  function rulesRender() {
-    var h = '<div class="mrow"><button class="btn alt gxst-q" data-practise="1">Practise one rule</button></div><h3>Quick rules</h3><ol class="qr">'; QUICK.forEach(function (t) { h += '<li>' + t + '</li>'; });
-    h += '</ol><h3>All the rules</h3>'; FULL.forEach(function (sec) { h += '<section class="rsec"><h4>' + sec[0] + '</h4><ul>'; sec[1].forEach(function (t) { h += '<li>' + t + '</li>'; }); h += '</ul></section>'; });
-    h += helpSheet() + TT_BOXUI.rules();
-    h += '<section class="rsec"><h4>What is left out</h4><ul><li>The base game is complete: 73 cards, 12 wonders, 10 tokens. The add-on boxes above are off until you switch them on.</li><li>Names, pictures and story are ours.</li></ul></section>';
-    $('rulesbox').innerHTML = h; fillArt($('rulesbox'));
-  }
-
   function showCity(p) {
     var G = U.G, b = $('cityd').querySelector('.gx-drawer-body'), h = '<h3>' + esc(name(p)) + '</h3><div class="ref" id="cityref"></div>'; b.innerHTML = h; var c = $('cityref');
     G.players[p].cards.concat(G.players[p].wonders.filter(function (w) { return w.card; }).map(function (w) { return w.id; })).forEach(function (id) { var w = document.createElement('div'); w.className = 'rc'; w.appendChild(cardEl(BY[id], 104, BY[id].col ? (G.tag || {})[id] : null)); c.appendChild(w); });
@@ -726,7 +695,7 @@ var TT_TEST = {};
   // ---------- input
   function step(m) { if (!canAct()) return; doMove(m); }
   document.addEventListener('click', function (ev) { // a tap while the table rests goes on; a glowing card still gets picked
-    if (!U.rest) return; var t = ev.target; if (!t || !t.closest || t.closest(PILLS)) return;
+    if (!U.rest || (window.GXR && GXR.isOpen())) return; var t = ev.target; if (!t || !t.closest || t.closest(PILLS)) return;
     var card = t.closest('#pyr .card.av'), go = U.rest; go();
     if (!card) ev.stopPropagation();
   }, true);
@@ -842,10 +811,10 @@ var TT_TEST = {};
   // ---------- boot
   function boot() {
     GX.init({ key: 'tt' });
-    ['cardsbox','logbox','rulesbox'].forEach(function (i) { $(i).hidden = false; });
-    GX.drawer('cardsd', 'All cards', $('cardsbox'), true); GX.drawer('logd', 'Log', $('logbox')); GX.drawer('rulesd', 'How to play', $('rulesbox'));
+    ['cardsbox','logbox'].forEach(function (i) { $(i).hidden = false; });
+    GX.drawer('cardsd', 'All cards', $('cardsbox'), true); GX.drawer('logd', 'Log', $('logbox'));
     var cd = GX.drawer('cityd', 'City', null); var md = document.createElement('div'); md.id = 'menubody'; GX.drawer('menud', 'Menu', md); menuRender();
-    rulesRender(); var oldShow = GX.onShow; GX.onShow = function (id) { if (id === 'cardsd') cardsRender(); if (id === 'menud') menuRender(); if (id === 'rulesd') rulesRender(); if (oldShow) oldShow(id); };
+    var oldShow = GX.onShow; GX.onShow = function (id) { if (id === 'cardsd') cardsRender(); if (id === 'menud') menuRender(); if (oldShow) oldShow(id); };
     var gbg = GX.bg; GX.bg = function (on) { gbg.call(GX, on); var st = $('start'); if (st) st.inert = !!on; document.body.classList.toggle('gxdrawer', !!on); };
     if (window.TT_JOURNEY) TT_JOURNEY.init();
     SND.initMusic(function () { var G = U.G; if (!G || !$('start').hidden) return ['menu', 0]; if (G.over) { var win = G.winner >= 0 && (U.mode !== 'cpu' || G.winner === 0); return [win ? 'victory' : 'defeat', 1]; } return ['age' + (G.age || 1), 0]; });

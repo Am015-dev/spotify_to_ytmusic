@@ -4,20 +4,20 @@ const fs=require('fs'),vm=require('vm');const c=vm.createContext({console});
 vm.runInContext(['cards.js','cards-x.js','cards-y.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';globalThis.Q={CARDS,DUNS,XCOPY,DEF}',c);const {CARDS,DUNS,XCOPY,DEF}=c.Q;
 const n=f=>CARDS.filter(f).reduce((a,x)=>a+x.cp,0);
 const kind=x=>x.blank?'blank':x.steed?'steed':x.t==='race'||x.t==='class'?'trait':x.sp==='hire'?'hire':x.att||x.gear?'boost':x.t==='special'?(x.d==='door'?'door':'treasure'):x.t;
-const row=(what,published,ours,source,note)=>{const r={what,published,ours,state:ours===published?'in':'part',source};if(r.state!=='in')r.note=note||'the rest still has effects of our own; being replaced by the published ones';else if(note)r.note=note;return r};
+const row=(what,published,ours,source,note)=>{const r={what,published,ours,state:ours===published?'in':'ours',source};if(r.state!=='in')r.note=note||'the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one';return r};
 const miss=(what,published,source,state,note)=>Object.assign({what,published,ours:0,state,source},note?{note}:{});
 const R=(rule,test,source,z)=>Object.assign({rule,state:test?'in':'missing',test:test||'',source:source||'BOOK'},z||{});
 const X=(rule,change,kind,test,z)=>Object.assign({rule,change,kind,state:test?'in':'missing',test:test||'',source:'BOOK'},z||{});
 const part=note=>({state:'part',note}),np=note=>({state:'not public',note});
 const T=JSON.parse(fs.readFileSync(__dirname+'/coverage-rules.json','utf8'));   // the rule rows, one per rule of the books
 // ---- the base box ----
-const B=x=>!x.x3,GAP=new Set(T.baseGap);const ok=f=>n(x=>B(x)&&f(x)&&!GAP.has(x.k)),gapN='waiting: '+T.baseGap.map(k=>DEF[k].n).join(', ');
+const B=x=>!x.x3,GAP=new Set(T.baseGap);const ok=f=>n(x=>B(x)&&f(x)&&!GAP.has(x.k));
 const base={id:'base',name:'The base box',year:2001,switch:'always',items:[
   row('Door cards',95,n(x=>B(x)&&x.d==='door'),'LIST'),row('Treasure cards',73,n(x=>B(x)&&x.d==='tr'),'LIST'),
-  row('Races (3 kinds, 3 each)',9,ok(x=>x.t==='race'),'PHOTO',gapN),row('Classes (4 kinds, 3 each)',12,ok(x=>x.t==='class'),'PHOTO',gapN),
-  row('Two-race and two-class cards',4,ok(x=>x.sp==='half'||x.sp==='super'),'PHOTO'),row('Monsters',37,ok(x=>x.t==='monster'),'PHOTO'),row('Monster boosts',6,ok(x=>x.t==='enh'),'PHOTO',gapN),
-  row('Curses',19,ok(x=>x.t==='curse'),'PHOTO',gapN),row('Other door cards',8,ok(x=>x.d==='door'&&x.t==='special'&&x.sp!=='half'&&x.sp!=='super'),'PHOTO',gapN),
-  row('Level cards',9,ok(x=>x.t==='level'),'PHOTO'),row('Items worn or carried',38,ok(x=>x.t==='item'),'PHOTO',gapN),row('One-shots',23,ok(x=>x.t==='oneshot'),'PHOTO',gapN),row('Hireling, treasure pile, level thief',3,ok(x=>x.t==='special'&&x.d==='tr'),'PHOTO',gapN),
+  row('Races (3 kinds, 3 each)',9,ok(x=>x.t==='race'),'PHOTO'),row('Classes (4 kinds, 3 each)',12,ok(x=>x.t==='class'),'PHOTO'),
+  row('Two-race and two-class cards',4,ok(x=>x.sp==='half'||x.sp==='super'),'PHOTO'),row('Monsters',37,ok(x=>x.t==='monster'),'PHOTO'),row('Monster boosts',6,ok(x=>x.t==='enh'),'PHOTO'),
+  row('Curses',19,ok(x=>x.t==='curse'),'PHOTO'),row('Other door cards',8,ok(x=>x.d==='door'&&x.t==='special'&&x.sp!=='half'&&x.sp!=='super'),'PHOTO'),
+  row('Level cards',9,ok(x=>x.t==='level'),'PHOTO'),row('Items worn or carried',38,ok(x=>x.t==='item'),'PHOTO'),row('One-shots',23,ok(x=>x.t==='oneshot'),'PHOTO'),row('Hireling, treasure pile, level thief',3,ok(x=>x.t==='special'&&x.d==='tr'),'PHOTO'),
   {what:'Die',published:1,ours:1,state:'in',source:'BOOK'},{what:'Players (from, to)',published:'3 to 6',ours:'3 to 6',state:'in',source:'BOOK'}],rules:[]};
 const over=T.base.over||{};for(const l of fs.readFileSync(__dirname+'/RULES-CHECKLIST.md','utf8').split('\n')){const m=l.match(/^(\d+)\. (.*)$/);if(m)base.rules.push(R(m[2],'logic-test.js '+m[1],'BOOK',over[m[1]]))}
 base.rules.push(...T.base.rules);

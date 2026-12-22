@@ -152,14 +152,26 @@ var TT_BOXUI = (function () {
     for (var i = 0; i < TIPS.length; i++) { var t = TIPS[i], k = 'tt_tip_' + t[0], seen; try { seen = localStorage.getItem(k); } catch (e) { seen = 1; } if (seen || !t[1](G)) continue; try { localStorage.setItem(k, '1'); } catch (e) { } UI.peek('<h3>' + t[2] + '</h3><p>' + t[3] + '</p>'); return; }
   }
 
-  // ---- the rules pages, one per box
-  var RULES = {
-    x3: ['Before the wonders are chosen, five of ten family marks lie on hidden cards of Age I.', 'When you free such a card, take the mark first. Look at the top two gods of that family, put one face down on an empty place, the other back on top.', 'When Age II begins the Open Door fills the last place and all gods are shown. Three gifts lie on hidden cards; whoever frees one keeps it.', 'From Age II you may <b>call a god</b> instead of taking a card. Pay your price: 3 to 8 coins, low on your side, high on the rival\u2019s. Gifts lower it once, without change.', 'The Open Door costs double its place. A god may be called even when it can do nothing.', 'Great shrines take the place of the guilds: 3 of 5 are in Age III. One scores 5 points, two 12, three 21. Your mark of that family builds it free, and stays yours.', 'The Hoard Keeper\u2019s 7 coins cannot be lost. They are spent after your own, and each one left scores 1 point.', 'The barrier stops the pawn before its space, once. It may stand on a capital.', 'Never more than 7 wonders. The eighth leaves the game, even if one is undone later. One player may own more than four.', 'Two more wonders and three more bonus tokens join the draw.']
-  };
-  function rules() {
-    var x = U.G && $('start').hidden ? U.G.x || {} : chosen();
-    return Object.keys(TT.BOXES).map(function (k) { return '<details class="rsec bxr" id="rules-' + k + '"' + (x[k] ? ' open' : '') + '><summary>Add-on box: ' + esc(TT.BOXES[k].nm) + '</summary><ul>' + (RULES[k] || []).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' + (k === 'x3' ? '<div class="gl">' + TT.GODS.map(function (g) { return '<div class="bl">' + slot(g.stem) + '<p><b>' + esc(g.nm) + '.</b> ' + esc(g.text) + '.</p></div>'; }).join('') + '</div>' : '') + '</details>'; }).join('');
+  // ---- the pages of the rules book (rules.js), 90 words at most; they can be read before a box is switched on
+  function pages() {
+    var pic = function (stem) { return function () { return TTA.url(stem); }; }, row = function (stem, b, t) { return ['row', pic(stem), b, t]; }, L = function (t) { return ['line', t]; };
+    var gods = function (id, title, a, b) { return { id: id, title: title, blocks: TT.GODS.slice(a, b).map(function (g) { return row(g.stem, g.nm, g.text + '.'); }) }; };
+    return [
+      { id: 'x3', title: 'Box: The High Gods', blocks: [L('An add-on box. Switch it on under <b>Add-on boxes</b> on the title.'),
+        row('mark-war', 'Family marks', 'Five of ten lie on hidden cards of Age I before the wonders are chosen.'),
+        ['step', 'Free such a card and you take its mark first.'], ['step', 'Look at the top two gods of that family. Put one face down on an empty place.'], ['step', 'The other goes back on top. Then the card turns.'],
+        row('d-door', 'Age II', 'The Open Door fills the last place and all gods are shown.')] },
+      { id: 'x3call', title: 'Calling a god', blocks: [L('From Age II you may call a god <b>instead of taking a card</b>.'),
+        ['table', [['Place', '1', '2', '3', '4', '5', '6'], ['You pay', '3', '4', '5', '6', '7', '8'], ['The rival', '8', '7', '6', '5', '4', '3']]],
+        row('gift-3', 'Gifts', 'Three lie on hidden cards of Age II, worth 2, 3 and 4 coins off a god. Each works once and gives no change.'),
+        L('The Open Door costs double. A god may be called even when it can do nothing.')] },
+      { id: 'x3shrine', title: 'Great shrines', blocks: [row('s-civic', 'No guilds', 'Three of five great shrines are in Age III instead.'), ['table', [['Shrines you own', 'Points'], ['1', '5'], ['2', '12'], ['3', '21']]],
+        row('mark-civic', 'Your mark', 'Builds the shrine of its family free, like a chain. You keep the mark.'),
+        L('Two more wonders and three more tokens join the draw. Still only 7 wonders: the eighth leaves the game, even if one is undone later. One player may own more than four.')] },
+      gods('x3learn', 'Gods of learning and trade', 0, 6), gods('x3civic', 'Gods of civic life and works', 6, 12), gods('x3war', 'Gods of war, and the Door', 12, 16),
+      { id: 'x3fine', title: 'Gods: the fine points', blocks: [row('d-hoard', 'The Hoard Keeper', 'His coins cannot be lost. They are spent after your own.'), row('d-sentinel', 'The barrier', 'Stops the pawn before its space, once. It may stand on a capital.'), row('d-sapper', 'War markers', 'The one you use always works against the rival, whichever side it lay on.'), row('d-star', 'Symbols of gods', 'They count for a pair and for six different ones.'), row('d-sweeper', 'The Sweeper', 'A gift on the card is thrown away with it.')] }
+    ];
   }
   function backOf(c) { return c.shrine ? { k: 'shrine', nm: 'Shrine', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6zM4 10h3v8H4zM10.500 10h3v8h-3zM17 10h3v8h-3zM2 19h20v3H2z"/></svg>' } : null; }
-  return { ASK: ASK, init: init, chosen: chosen, label: label, row: row, city: city, ask: ask, board: board, click: click, say: say, spot: spot, intent: intent, track: track, coach: coach, rules: rules, badge: badge, backOf: backOf };
+  return { ASK: ASK, init: init, chosen: chosen, label: label, row: row, city: city, ask: ask, board: board, click: click, say: say, spot: spot, intent: intent, track: track, coach: coach, pages: pages, badge: badge, backOf: backOf };
 })();

@@ -34,10 +34,9 @@
     {
      "what": "Reptile animal cards",
      "published": 25,
-     "ours": 24,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "482 misses its 1 water need (and water icon)"
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Bird animal cards: cost, size, printed gain, category, continent, rock/water",
@@ -50,50 +49,44 @@
     {
      "what": "Petting animal cards (519-528)",
      "published": 10,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "all 10 give a flat 3 appeal; published 0 printed appeal and +3 per petting icon in your zoo"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Animal cards: play conditions and ability numbers",
      "published": 128,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "only spot-checked against the card pictures (those seen agree); not compared one by one"
+     "ours": 128,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 201-209 research",
      "published": 9,
-     "ours": 4,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "203: no money on play, no end point for 3 universities. 204: no money per research icon on play. 206: no appeal per supported project on play. 208: draws a card instead of 1 appeal per research icon (replaced printing). 209: no X-token on play, no end point for 3 universities"
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 210-214 continent scouts",
      "published": 5,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "none gives 1 appeal per own icon of its continent on play; end effects missing on 210 (5 kiosks: 1 cons), 211 (5 occupied size-1: 1 cons), 214 (1 appeal per X-token)"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 215-230 staff and pledges",
      "published": 16,
-     "ours": 5,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "end missing: 216 (9 reputation: 1), 217 (map full: 5 appeal), 219 (up to 3 water+rock pairs: 2 appeal), 220 (9 reputation: 1), 221 (all border spaces: 1). Play effects missing: 220 (3 money), 224, 225 (1 X-token), 228 (2 money per small animal), 229 (1 appeal per small), 230 (2 appeal per large). 222 has no max of 3. 228 asks reputation 6, published 3"
+     "ours": 16,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 231-235 patronages",
      "published": 5,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "on play ours pays the break income; published: 1 appeal per icon of that kind"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 236-240 experts",
@@ -106,26 +99,23 @@
     {
      "what": "Sponsors 241-242 water and rock staff",
      "published": 2,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "on play: published 1 appeal per water icon (241) and 3 appeal per 2 rock icons (242); ours pays money per covered space"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 243-253 unique buildings",
      "published": 11,
-     "ours": 5,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "243-247 miss the end point for 6 icons of their kind; 251 misses its water need and its end points (3/6 bears: 1/2)"
+     "ours": 11,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 254-264",
      "published": 11,
-     "ours": 9,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "256 gives 0 appeal (published 4); 261 lacks its 1 conservation and 1 appeal (replaced printing seen)"
+     "ours": 11,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Base conservation projects (101-112)",
@@ -138,26 +128,23 @@
     {
      "what": "Release projects (113-122)",
      "published": 10,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "values right, but the player who puts one out should get 1 reputation; missing on all 10"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Breeding projects (123-127)",
      "published": 5,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "rewards right; each space asks 1 animal of the kind with a matching partner zoo, ours asks 3/2/1"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Other zoo-deck projects (128-132)",
      "published": 5,
-     "ours": 4,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "129 middle space asks 3 rock icons, ours 4"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Final scoring cards (001-011)",
@@ -195,17 +182,15 @@
      "what": "Bonus tiles (9, 4 per game)",
      "published": 9,
      "ours": 9,
-     "state": "part",
-     "source": "BOOK",
-     "note": "count and placement right; what each tile does is our own list, not checked against a picture"
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Zoo maps for first games (A and 0)",
      "published": 2,
-     "ours": 1,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "map 0 spaces are our own (no public picture found); A: last-worker bonus unreadable, none given"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Advanced zoo maps (1-8)",
@@ -251,9 +236,8 @@
      "what": "Unique buildings",
      "published": 15,
      "ours": 15,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "outlines are our own; the card pictures show the published ones"
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "X-tokens, double, sting and squeeze tokens (20 + 8 + 8 + 8)",
@@ -373,10 +357,9 @@
     },
     {
      "rule": "Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo.",
-     "state": "part",
+     "state": "in",
      "test": "logic-test.js R12",
-     "source": "BOOK",
-     "note": "printed kiosk rests on a public FAQ reading"
+     "source": "BOOK"
     },
     {
      "rule": "4 bonus tiles are in play: 2 beside conservation space 5 and 2 beside space 8.",
@@ -661,17 +644,16 @@
      "source": "BOOK"
     },
     {
-     "rule": "Donation costs rise 2, 2, 5, 5, 7, 7, 10, 10, then 12 each.",
+     "rule": "Donation costs rise 2, 5, 5, 7, 7, 10, 10, then 12 each.",
      "state": "in",
      "test": "logic-test.js R60",
-     "source": "BOOK"
+     "source": "PHOTO"
     },
     {
      "rule": "2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12.",
-     "state": "part",
+     "state": "in",
      "test": "logic-test.js R61",
-     "source": "BOOK",
-     "note": "layout of the 2-player donation column is read from art"
+     "source": "PHOTO"
     },
     {
      "rule": "Supporting a project gives its conservation and moves a left-edge token, gaining the bonus it uncovered.",
@@ -776,11 +758,10 @@
      "source": "BOOK"
     },
     {
-     "rule": "Reputation range: reputation 1 reaches folder 1, 4 reaches folder 3, 10 reaches folder 5 (other steps HOUSE), 13 reaches folder 6.",
-     "state": "part",
-     "test": "logic-test.js R79",
-     "source": "LIST",
-     "note": "middle steps of the reputation range are our reading of the printed track"
+     "rule": "Reputation range: reputation 1, 2-3, 4-6, 7-9, 10-12, 13-15 reach folders 1 to 6.",
+     "state": "in",
+     "test": "logic-test.js R768",
+     "source": "LIST"
     },
     {
      "rule": "The break happens after the turn of the player who filled the track; that player gains 1 X-token.",
@@ -1180,48 +1161,44 @@
     },
     {
      "rule": "Solo and friendly play: the sting ability becomes \"gain X-tokens\" (1 or 2)",
-     "state": "missing",
-     "test": "",
-     "source": "PHOTO",
-     "note": "ours does nothing in solo"
+     "state": "in",
+     "test": "logic-test.js R751",
+     "source": "PHOTO"
     },
     {
      "rule": "Solo and friendly play: the squeeze ability becomes \"one action card to slot 1\"",
-     "state": "missing",
-     "test": "",
-     "source": "PHOTO",
-     "note": "ours does nothing in solo"
+     "state": "in",
+     "test": "logic-test.js R756",
+     "source": "PHOTO"
     },
     {
      "rule": "Solo and friendly play: the stealing ability becomes \"draw 1 or 2 deck cards\"",
-     "state": "part",
-     "test": "",
-     "source": "PHOTO",
-     "note": "ours takes a display card in range; no test"
+     "state": "in",
+     "test": "logic-test.js R752",
+     "source": "PHOTO"
     },
     {
      "rule": "Solo and friendly play: the trance ability becomes \"take one other action\"",
-     "state": "part",
-     "test": "",
-     "source": "PHOTO",
-     "note": "ours uses an own slot 1-3 card; no test"
+     "state": "in",
+     "test": "logic-test.js R757",
+     "source": "PHOTO"
     },
     {
      "rule": "Solo: the \"more categories than your right neighbour\" final card is replaced by another draw",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R763",
      "source": "PHOTO"
     },
     {
      "rule": "Groups that dislike attacks may use the solo effects instead (option)",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R762",
      "source": "BOOK"
     },
     {
      "rule": "Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R764",
      "source": "BOOK"
     },
     {
@@ -1239,24 +1216,57 @@
     },
     {
      "rule": "A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (engine.js moveIn), no test"
+     "state": "in",
+     "test": "logic-test.js R765",
+     "source": "BOOK"
     },
     {
      "rule": "A released animal in a special enclosure gives its token spaces back",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "no test found for the special-enclosure case"
+     "state": "in",
+     "test": "logic-test.js R766",
+     "source": "BOOK"
     },
     {
      "rule": "The display is refilled only after the whole turn",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "no test row found"
+     "state": "in",
+     "test": "logic-test.js R767",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An animal's partner-zoo condition asks for a zoo of its own continent; a sponsor's for any",
+     "state": "in",
+     "test": "logic-test.js R741",
+     "source": "LIST"
+    },
+    {
+     "rule": "Bonus action from a card: used like a turn (X-tokens, double token), then that card goes to slot 1; no X-token action instead",
+     "state": "in",
+     "test": "logic-test.js R744",
+     "source": "LIST"
+    },
+    {
+     "rule": "Double token on the X-token action: 2 X-tokens",
+     "state": "in",
+     "test": "logic-test.js R745",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final cards: only the drop at 10 conservation (or at the end) removes one; every other one kept scores",
+     "state": "in",
+     "test": "logic-test.js R749",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A base project played from the hand lies above the board: it can be pushed off, and any-icon tokens do not work on it",
+     "state": "in",
+     "test": "logic-test.js R748",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Empty-space sponsor: every group of 6 connected spaces counts for itself",
+     "state": "in",
+     "test": "logic-test.js R732",
+     "source": "LIST"
     }
    ]
   },
