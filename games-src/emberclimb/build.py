@@ -2,10 +2,10 @@
 import os, json, re
 D = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(D, 'src')
 rd = lambda p: open(p, encoding='utf-8').read()
-core = '\n'.join(rd(os.path.join(S, f)) for f in ('data.js', 'engine.js', 'ai.js'))
-open(os.path.join(D, 'core.js'), 'w', encoding='utf-8').write(core + '\nif (typeof module !== "undefined") module.exports = EC;\n')
+core = 'var EC = (typeof EC !== "undefined") ? EC : {};\n' + '\n'.join(rd(os.path.join(S, f)) for f in ('cards.js', 'items.js', 'events.js', 'foes.js', 'data.js', 'engine.js', 'ai.js'))
+cj = os.path.join(D, 'core.js'); open(cj + '.%d' % os.getpid(), 'w', encoding='utf-8').write(core + '\nif (typeof module !== "undefined") module.exports = EC;\n'); os.replace(cj + '.%d' % os.getpid(), cj)   # in one step: tests load it while another test builds
 assets = rd(os.path.join(D, 'assets.json')) if os.path.exists(os.path.join(D, 'assets.json')) else '{"items":[]}'
-ui = rd(os.path.join(S, 'ui.js'))
+ui = rd(os.path.join(S, 'ui.js')).replace('/*PART:ui-screens.js*/', rd(os.path.join(S, 'ui-screens.js')))
 SP = os.path.abspath(os.path.join(D, '..'))
 gxs = rd(os.path.join(SP, 'shell', 'gx-scenario.js'))
 sh = lambda *p: rd(os.path.join(SP, *p))
