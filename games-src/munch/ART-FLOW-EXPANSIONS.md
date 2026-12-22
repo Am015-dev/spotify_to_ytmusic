@@ -1,6 +1,6 @@
 # Doorkick Dungeon: pictures for the five expansions
 
-Every new card already works with a borrowed picture. Each of the 394 slots below can get its own picture, one at a time, in any order. A slot without a file simply keeps the borrowed one.
+Every new card already works with a borrowed picture. Each of the 396 slots below can get its own picture, one at a time, in any order. A slot without a file simply keeps the borrowed one.
 
 ## Where to put the files
 1. Save the picture under the **file name** in the table (png, jpg or webp).
@@ -13,7 +13,7 @@ All prompts end with the same style sentence, so the set stays one family with t
 ## What helps most, first
 1. The 4 new races and classes: `xa-orc`, `xb-gnome`, `xb-bard`, `xd-ranger`
 2. The 13 steeds
-3. The 18 dungeons (the biggest pictures on the table)
+3. The 20 dungeons (the biggest pictures on the table)
 4. The 15 hirelings
 5. The 105 monsters
 6. Everything else
@@ -511,7 +511,7 @@ The tables below are in this order inside each expansion.
 | `xd-wish` | `xd-wish.png` | 1024x1024, square | Make a Quiet Wish | A paper lantern floating up into the dark. Hand-painted storybook illustration for a rowdy dungeon card game: chunky readable shapes, slightly wobbly dark ink outline, warm torchlight, a dark stone arch behind the subject, one subject in the middle filling most of the picture, no text, no letters, no border. |
 | `xd-mirror2` | `xd-mirror2.png` | 1024x1024, square | Wink at a Mirror | A hero winking at a gilded mirror. Hand-painted storybook illustration for a rowdy dungeon card game: chunky readable shapes, slightly wobbly dark ink outline, warm torchlight, a dark stone arch behind the subject, one subject in the middle filling most of the picture, no text, no letters, no border. |
 
-## Shifting Cellars (26 pictures)
+## Shifting Cellars (28 pictures)
 
 ### Dungeons
 
@@ -535,6 +535,8 @@ The tables below are in this order inside each expansion.
 | `xe-dun-office` | `xe-dun-office.png` | 1536x1024, 3:2 | The Goblin Office | A cramped goblin office with ledgers, coin scales and a long queue rope. Hand-painted storybook illustration for a rowdy dungeon card game: chunky readable shapes, slightly wobbly dark ink outline, warm torchlight, a dark stone arch behind the subject, one subject in the middle filling most of the picture, no text, no letters, no border. |
 | `xe-dun-party` | `xe-dun-party.png` | 1536x1024, 3:2 | The Party Room | A dungeon room decorated for a party with paper lanterns, cake and small monsters in party hats. Hand-painted storybook illustration for a rowdy dungeon card game: chunky readable shapes, slightly wobbly dark ink outline, warm torchlight, a dark stone arch behind the subject, one subject in the middle filling most of the picture, no text, no letters, no border. |
 | `xe-dun-spring` | `xe-dun-spring.png` | 1536x1024, 3:2 | The Spring Wall Room | A narrow room with a brick wall jumping out on a giant coiled spring. Hand-painted storybook illustration for a rowdy dungeon card game: chunky readable shapes, slightly wobbly dark ink outline, warm torchlight, a dark stone arch behind the subject, one subject in the middle filling most of the picture, no text, no letters, no border. |
+| `xe-dun-stairs` | `xe-dun-stairs.png` | 1536x1024, 3:2 | The Crowded Stairs | A wide stone staircase packed with pushing goblins and one big treasure chest being carried up. Hand-painted storybook illustration for a rowdy dungeon card game: chunky readable shapes, slightly wobbly dark ink outline, warm torchlight, a dark stone arch behind the subject, one subject in the middle filling most of the picture, no text, no letters, no border. |
+| `xe-dun-luggage` | `xe-dun-luggage.png` | 1536x1024, 3:2 | The Luggage Room | A storage room with shelves up to the ceiling full of bags, trunks and one sleeping porter. Hand-painted storybook illustration for a rowdy dungeon card game: chunky readable shapes, slightly wobbly dark ink outline, warm torchlight, a dark stone arch behind the subject, one subject in the middle filling most of the picture, no text, no letters, no border. |
 
 ### Portals
 

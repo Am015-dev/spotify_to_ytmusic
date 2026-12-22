@@ -391,4 +391,6 @@
 {"slug":"doorkick-dungeon","stem":"xe-dun-scroll","file":"xe-dun-scroll.webp","target":"games-src/munch/art/xe-dun-scroll.webp","w":480,"h":320,"transparent":false,"shows":"The Scroll Room"},
 {"slug":"doorkick-dungeon","stem":"xe-dun-office","file":"xe-dun-office.webp","target":"games-src/munch/art/xe-dun-office.webp","w":480,"h":320,"transparent":false,"shows":"The Goblin Office"},
 {"slug":"doorkick-dungeon","stem":"xe-dun-party","file":"xe-dun-party.webp","target":"games-src/munch/art/xe-dun-party.webp","w":480,"h":320,"transparent":false,"shows":"The Party Room"},
-{"slug":"doorkick-dungeon","stem":"xe-dun-spring","file":"xe-dun-spring.webp","target":"games-src/munch/art/xe-dun-spring.webp","w":480,"h":320,"transparent":false,"shows":"The Spring Wall Room"}]}
+{"slug":"doorkick-dungeon","stem":"xe-dun-spring","file":"xe-dun-spring.webp","target":"games-src/munch/art/xe-dun-spring.webp","w":480,"h":320,"transparent":false,"shows":"The Spring Wall Room"},
+{"slug":"doorkick-dungeon","stem":"xe-dun-stairs","file":"xe-dun-stairs.webp","target":"games-src/munch/art/xe-dun-stairs.webp","w":480,"h":320,"transparent":false,"shows":"The Crowded Stairs"},
+{"slug":"doorkick-dungeon","stem":"xe-dun-luggage","file":"xe-dun-luggage.webp","target":"games-src/munch/art/xe-dun-luggage.webp","w":480,"h":320,"transparent":false,"shows":"The Luggage Room"}]}

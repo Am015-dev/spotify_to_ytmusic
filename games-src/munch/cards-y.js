@@ -237,3 +237,18 @@ l('l9','joke','Laugh at Yourself');
 l('lantern','wish','Make a Quiet Wish');
 l('hexmirror','mirror2','Wink at a Mirror');
 })();
+// ---- two more dungeons: the published deck has 20 ----
+DUNS.push(
+ {k:'stairs',n:'The Crowded Stairs',pic:'horde',mon:3,tr:1,tag:'monsters +3, +1 treasure',x:'Every monster is 3 stronger. Every won fight gives 1 extra treasure.'},
+ {k:'luggage',n:'The Luggage Room',pic:'porter',hand:2,tag:'hold 2 more cards',x:'Everyone may hold 2 more cards at the end of their turn.'});
+DUNS.slice(-2).forEach(d=>{d.slot='xe-dun-'+d.k;DUN[d.k]=d});
+// the hand card's rule in at most 50 characters, for the cards above whose text is longer (short.js adds them to SHORT)
+const SHORTY={'xa-gate':'+4 against anyone wearing a Big item.','xa-hugger':'+4 if you have no helper.','xa-buffet':'Beat it alone, no bonuses: one extra level.','xa-dug':'+5 to a monster, undead now. 1 more treasure.','xb-back':'+5 to a monster, undead now. 1 more treasure.','xa-broke':'+3 to a monster, and 1 less treasure.',
+'xa-cousins':'+10 to a monster, and 2 more treasures.','xb-dragon':'+10 to a monster, and 2 more treasures.','xc-hungry':'+10 to a monster, and 2 more treasures.','xd-two':'+10 to a monster, and 2 more treasures.','xa-strike':'Remove a monster, a rival’s item or your curse.',
+'xa-gamble':'Roll: 1-2 lose a level, 3+ treasure, 5+ two.','xb-casino':'Roll: 1-2 lose a level, 3+ treasure, 5+ two.','xa-giving':'Give a small item to the lowest-level rival.','xa-fake':'Lose your dearest item. With none, a level.','xd-correct':'Lose your dearest item. With none, a level.',
+'xa-giant':'+6 instead against level 10 and up.','xa-yard':'Throw away an item, draw 2 treasures.','xa-updraft':'Caught? You get away from that monster.','xb-drummer':'Leaves level 4 or lower alone. -4 for a Bard.','xb-sad':'-5 to a monster. Same treasure.','xd-soft':'-5 to a monster. Same treasure.',
+'xb-snob':'+2 to a monster. +6 against a Wizard or Bard.','xb-takeaway':'One monster leaves, its treasure stays.','xb-royal':'+2 to either side. Heroes +5 against undead.','xb-last':'Your best item counts 3 times. Only a 6 saves it.','xb-give':'Take a random card from a rival’s hand.','xc-hunter':'Take a random card from a rival’s hand.',
+'xc-guide':'A hireling. +1, or +3 from monster level 10.','xc-cook':'A hireling. +2 to run away.','xc-priest':'A hireling. Rivals’ curses don’t affect you.','xc-retired':'A hireling. You may hold 1 more card.','xc-stare':'+4 against level 7 and up. Spares levels 1-3.','xc-deadline':'Undead. Flee and you lose a level.',
+'xc-unseen':'+5 to a monster, and -1 to run from it.','xc-proof':'+2 to a monster, or +8 against a Wizard.','xc-half':'-5 to a monster, and 1 less treasure.','xc-cousin':'Lose your race. Take a discarded one, if any.','xc-mirrorp':'The fighter changes sex: -5 in this fight.','xc-shower':'Halve the level of one monster.','xd-snore':'Halve the level of one monster.',
+'xc-box':'A Cleric: +1 level. Others: a treasure.','xd-cliff':'You may walk past. Halflings must fight.','xd-allergy':'Leaves level 5 or lower alone. +3 against riders.','xd-rained':'+5 to a monster, or +8 against a Ranger.','xd-broody':'Lose your headgear. With none, lose a level.','xd-burning':'A booster for a weapon you wear. Fire and flame.',
+'xd-holy':'+2 to either side. Heroes +6 against undead.','xd-tale':'Lowest level? +1 level. If not, a treasure.','xd-small':'Throw off all your curses, draw a treasure.','xd-places':'Swap hands with a rival.'};

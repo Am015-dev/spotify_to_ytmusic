@@ -216,5 +216,7 @@ module.exports={
 "xd-flatter": "a goblin scholar blushing while receiving flowers",
 "xd-joke": "a knight roaring with laughter while a goblin rolls his eyes",
 "xd-wish": "a paper lantern floating up into the dark",
-"xd-mirror2": "a hero winking at a gilded mirror"
+"xd-mirror2": "a hero winking at a gilded mirror",
+"xe-dun-stairs": "a wide stone staircase packed with pushing goblins and one big treasure chest being carried up",
+"xe-dun-luggage": "a storage room with shelves up to the ceiling full of bags, trunks and one sleeping porter"
 };
