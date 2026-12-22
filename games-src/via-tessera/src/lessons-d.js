@@ -73,6 +73,12 @@
       if (G.lastPlayed === cardId('colo')) return 'The Settler sent no piece (coins or nothing): the turn ended with ' + onMap() + ' of 3 on the map.';
       return 'Played the ' + cardName(G.lastPlayed) + ', not the Settler: no piece was sent, so the turn ended with ' + onMap() + ' of 3 on the map.';
     },
+    step: function () {
+      if (!G.pend) return VTUI.UI.sel === 0 ? ['#acts .btn', 'Tap Play Settler.'] : ['#hand .cd[data-i="0"]', 'Tap the Settler.'];
+      if (G.pend.h !== 'colo') return null;
+      return document.querySelector('#sheet:not([hidden]) [data-k]') ? ['#sheet [data-k]', 'Tap to send this piece.'] : ['#map .city[data-c="caput"] .hit', 'Tap Caput to send a piece.'];
+    },
+    no: 'No piece goes there.',
     par: 2,
     moves: function () { return counted; },
     hints: [
@@ -109,6 +115,10 @@
       if (!counted || !turnOver() || G.pl[0].hand.length >= 3) return false;
       return 'Played the ' + cardName(G.lastPlayed) + ', not the Herald: the pile stays out, and your hand ends at ' + G.pl[0].hand.length + ' cards.';
     },
+    step: function () {
+      if (!G.pend) return VTUI.UI.sel === 0 ? ['#acts .btn', 'Tap Play Herald.'] : ['#hand .cd[data-i="0"]', 'Tap the Herald.'];
+    },
+    no: 'That keeps your cards out.',
     par: 1,
     moves: function () { return counted; },
     hints: [
