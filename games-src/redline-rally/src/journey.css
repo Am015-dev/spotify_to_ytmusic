@@ -1,0 +1,15 @@
+/* the journey in the inks of the race day; layout is the kit's (shell/gx-journey.css) */
+.gxc.gxj-on{--gxj-card:#fffaf0;--gxj-ink:#2a2140;--gxj-dim:#5b4d74;--gxj-line:#ecd9b0;--gxj-go:#c4321d;--gxj-road:#7b7185;--gxj-road-edge:#fff2d6;--gxj-walk:#f3b63f;--gxj-walk-edge:#b9781a;--gxj-ahead:#fff2d6;--gxj-next:#d8402a;--gxj-done:#1f7f8c;--gxj-head:#33265a;--gxj-title:Limelight,serif}
+.gxc.gxj-on .gxj-t h2,.gxc.gxj-on .gxj-card h3{font-weight:400}
+/* the workbench */
+.gxj-cb h4{margin:14px 0 8px;font-size:20px;display:flex;justify-content:space-between;gap:12px}
+.bench-coins{font-weight:700;color:var(--gxj-go)}
+.bench-row{position:relative}.bench-row .upc{height:100%}.bench-row .upc>span{padding-bottom:22px}
+.bench-price{position:absolute;right:12px;bottom:7px;font-weight:700;font-size:16px;color:#7a2d1c;pointer-events:none}
+.gxj-cb .upc{font-size:17px}.bench-row .upc:disabled{opacity:1;background:#f0e6d0}
+@media (min-width:900px) and (orientation:landscape){.gxj-cb .lot{grid-template-columns:1fr 1fr}.gxj-card:has(.lot){width:min(900px,100%)}}
+@media (min-width:900px) and (orientation:landscape) and (max-height:860px){.gxj-cb .lot{grid-template-columns:1fr 1fr 1fr 1fr}.gxj-card:has(.lot){width:min(1240px,100%)}.gxj-cb .upc{--cw:64px;gap:10px;padding:8px}}
+/* the stage */
+.gxs-root{--gxs-room:#33265a;--gxs-cloth:#c4321d;--gxs-cloth2:#8f2416;--gxs-paper:#fffaf0;--gxs-ink:#2a2140;--gxs-go:#c4321d;--gxs-mark:#1f7f8c;--gxs-mark-off:#e2d3ae}
+.gxj-card:has(.lot){max-height:calc(100dvh - 40px)}.gxj-card:has(.lot) .gxj-cb{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+@media (max-width:899px),(orientation:portrait){.gxj-card:has(.lot){max-height:100dvh}.gxj-cb .upc{--cw:44px;padding:5px 8px}.gxj-cb .lot{gap:6px}.bench-row .upc>span{padding-bottom:0;padding-right:64px}}

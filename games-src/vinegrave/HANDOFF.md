@@ -1,3 +1,8 @@
+# 22 Dec 2026, late: the journey "Who Lights the Lamp?" replaces the 10-stage story
+- Design, story, stops, win rates: `JOURNEY.md`. Files: `campaign.json`, `journey-story.json`, `src/place.js`, `src/cast.js`, `src/journey.js`; rules of the stops: `applyTwist` / `stopGame` in engine.js; rivals j0 to j100: `dial` in ai.js.
+- Tests: `journey-test.js` (taps, four sizes), `play-test.js c1 c8 c15` (whole stops by touch), `story-shoot.js <folder>` (every line), `campsim.js 100` (win rates).
+- Open: a stop that is left half way starts again (as before, stops are not saved in the middle).
+
 # 22 Dec 2026, night: first game = the whole table, the aim on the table, both sides of the board (owner's 3rd no: "what is the aim, rules and assets missing, unfair")
 - First game: no G.gate any more. `startFirst` = full game, seed 21, level `gentle` (ai.js LV: a combination is missed in 3 turns of 10). STAGE in ui4.js only explains. `node first-test.js` = is it fair.
 - `goals()` / `renderGoals()` in ui1.js: three notes (ruin, climb, stall or the guardian beside me), price in real tokens; `lit` = the same things on the board. Phone: they share the strip with the points (`UI.face`, star button).
