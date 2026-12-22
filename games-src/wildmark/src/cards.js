@@ -21,8 +21,12 @@
   function tokAt(env, c, a) { return env[c] && env[c].tok === a; }
   function runs(env) { return groups(env, 'salmon').filter(function (g) { return g.every(function (x) { return nb(x).filter(function (y) { return tokAt(env, y, 'salmon'); }).length <= 2; }); }); }
   function sight(env, c) {   // hawks visible in straight lines (blocked only by the first hawk), with every cell passed (missing or not) in between
-    var p = pk(c), out = [];
-    for (var d = 0; d < 6; d++) { var q = p, between = []; for (var s = 0; s < 30; s++) { q = [q[0] + DIRS[d][0], q[1] + DIRS[d][1]]; var kk = k(q[0], q[1]); if (env[kk] && env[kk].tok === 'hawk') { out.push({ c: kk, between: between }); break; } between.push(kk); } }
+    var p = pk(c), out = [], hs = cells(env, 'hawk').map(pk);
+    for (var d = 0; d < 6; d++) {   // the nearest hawk that lies on this line; only then the cells in between are listed
+      var D = DIRS[d], far = 0;
+      hs.forEach(function (h) { var n = D[0] ? (h[0] - p[0]) / D[0] : (h[1] - p[1]) / D[1]; if (n > 0 && n <= 30 && p[0] + n * D[0] === h[0] && p[1] + n * D[1] === h[1] && (!far || n < far)) far = n; });
+      if (far) { var between = []; for (var s = 1; s < far; s++) between.push(k(p[0] + s * D[0], p[1] + s * D[1])); out.push({ c: k(p[0] + far * D[0], p[1] + far * D[1]), between: between }); }
+    }
     return out;
   }
   function pairKinds(env, around, excl) {   // kinds with 2+ tokens among the cells

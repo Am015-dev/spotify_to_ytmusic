@@ -39,6 +39,11 @@
     checks: [{ kind: 'visible', sel: '#rs .rvt1', name: 'winner line' }, { kind: 'visible', sel: '#rs .rvhl li', name: 'a highlight' }, { kind: 'visible', sel: '#rs .rvdet summary', name: 'Details toggle' }, { kind: 'fn', name: 'both quilts side by side with totals that match the engine', fn: function () { var t = [].map.call(document.querySelectorAll('#rs .rvt'), function (e) { return +e.textContent; }); return document.querySelectorAll('#rs .rvq').length === 2 && t[0] === swScore(G, 0).total && t[1] === swScore(G, 1).total || t.join(','); } }, { kind: 'visible', sel: '#rs [data-a=again]', name: 'Play again' },
       { kind: 'fn', name: 'winner line matches the engine', fn: function () { var w = swWinner(G), t = document.querySelector('#rs .rvt1').textContent; return (w === 0 ? /You win/.test(t) : /wins/.test(t)) || t; } }],
     mut: [{ name: 'winner flips', js: 'swWinner=function(){return 1}' }] });
+  for (var jn = 1; jn <= 30; jn++) (function (n) {   // journey stops: one scenario per stop, played at the table
+    GXS.add({ id: 'sw-j' + n, name: 'Journey stop ' + n, ask: 'Can you see the quilt and an offer for stop ' + n + '?', seed: 11, when: function () { return booted() && typeof JY !== 'undefined'; },
+      setup: function () { JY.play(n - 1, { seed: 11 }); quiet(); },
+      checks: [{ kind: 'visible', sel: '#quilt', name: 'quilt' }, { kind: 'visible', sel: '#offers .offer', name: 'an offer' }] });
+  })(jn);
   GXS.add({ id: 'sw-torn', name: 'Torn squares twist', ask: 'See 3 torn squares in your quilt?', seed: 11, when: booted,
     setup: function () { game({ setup: function (g) { applyTwist({ id: 'torn-squares', param: 3 }); } }); },
     checks: [{ kind: 'fn', name: '3 torn squares', fn: function () { return document.querySelectorAll('#quilt .qc.torn').length === 3 || 'torn ' + document.querySelectorAll('#quilt .qc.torn').length; } },
