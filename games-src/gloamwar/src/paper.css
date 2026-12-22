@@ -1,0 +1,27 @@
+/* the paper look (?look=paper, paper.js): only what cannot be cut from card in the drawings themselves */
+.paper #map #dyn { filter: none !important; }
+.paper #map .rg { stroke: none !important; fill-opacity: 0 !important; } .paper #map .rgb { stroke-width: 11px; stroke-opacity: .86; }
+.paper #map [id^="fg-"] > ellipse { opacity: .22; } .paper #map .fig path[fill="#ffcf3f"] { display: none; }
+.paper #map .pen path { stroke: none; } .paper #map .plq.el circle { stroke: #f8eedb; stroke-width: 2; }
+.paper #map .ico-road circle { fill: #e8b33c; stroke: #f8eedb; stroke-width: 3; r: 10px; }
+.paper #land { background: #2b6385; }
+.paper #gwN .nm { background-color: #f8eedb; background-image: var(--grain); box-shadow: 1px 2px 3px rgba(20, 8, 30, .5), inset 1px 1px 0 #fff; border-radius: 1px; }
+.paper body.gws:not(.gws-all) #dyn .tok:not(.fx) { opacity: 1; }
+.paper #map .pen { filter: drop-shadow(1px 2px 1px rgba(20, 8, 30, .5)); } .paper #map .pen path:first-child { stroke: #86603f; stroke-width: 2.4; }
+/* ---- the battle ---- */
+.paper .bland .bf > ellipse:not(.brg), .paper .bland .bfi > .cr { display: none; } .paper .bland .bf.pick .brg { stroke: none; }
+.paper .bland .bfi rect { stroke: none; }
+.paper .bscroll { background: var(--grain), #f8eedb; background-blend-mode: normal; border-radius: 2px; box-shadow: 2px 5px 8px rgba(20, 8, 30, .5), 1px 1px 0 #fff inset; } .paper .bscroll::before, .paper .bscroll::after { top: 8px; bottom: auto; width: 11px; height: 11px; border-radius: 50%; background: #e8b33c; box-shadow: 1px 2px 2px rgba(20, 8, 30, .5), inset 1px 1px 0 #ffe9a6; } .paper .bscroll::before { left: 9px; } .paper .bscroll::after { right: 9px; }
+.paper .bban { background: var(--grain), linear-gradient(90deg, #3a69bd 50%, #2650a0 50%); } .paper .bban.g { background: var(--grain), linear-gradient(90deg, #b23a34 50%, #8f2826 50%); background-color: transparent; }
+.paper .bbt:not(.hand), .paper .bbt.hand > span:not(.bhand) { border-radius: 2px !important; background: var(--grain), linear-gradient(#ecdcb8 52%, #dfcba0 52%) !important; box-shadow: 2px 4px 5px rgba(20, 8, 30, .55), inset 1px 1px 0 #fff8e6 !important; } .paper .bbt.gold:not(.hand), .paper .bbt.gold.hand > span:not(.bhand) { background: var(--grain), linear-gradient(#f2c556 52%, #e0a834 52%) !important; }
+/* the comic page */
+.pcs { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; cursor: pointer; animation: pcin .34s cubic-bezier(.2, 1.3, .4, 1) both; } .pcs.go { pointer-events: none; transition: transform .4s cubic-bezier(.5, 0, .9, .5), opacity .4s; transform: translateY(-104%) rotate(-3deg); } @keyframes pcin { from { transform: scale(1.12) rotate(1.4deg); opacity: 0; } }
+.pcs .pg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pcs .who { position: absolute; bottom: 2%; max-width: none; } .pcs .who.me { left: calc(27% - var(--ax)); rotate: 5deg; animation: pcme .5s .1s cubic-bezier(.2, 1.4, .4, 1) both; } .pcs .who.he { left: calc(73% - var(--ax)); rotate: -5deg; animation: pche .5s .1s cubic-bezier(.2, 1.4, .4, 1) both; } @keyframes pcme { from { translate: -60% 0; } } @keyframes pche { from { translate: 60% 0; } }
+.pcs .mob { position: absolute; bottom: 5%; display: flex; align-items: flex-end; } .pcs .mob img { max-width: none; flex: none; } .pcs .mob.me { left: 3%; } .pcs .mob.he { right: 3%; flex-direction: row-reverse; }
+.pcs .wd { position: absolute; left: 50%; top: 44%; width: 23%; transform: translate(-50%, -50%) rotate(-5deg); animation: pcwd .4s .34s cubic-bezier(.2, 1.7, .4, 1) both; } @keyframes pcwd { from { transform: translate(-50%, -50%) scale(.2) rotate(20deg); opacity: 0; } }
+.pcs .ln { position: absolute; left: 50%; bottom: 8%; translate: -50% 0; max-width: 34%; padding: 10px 22px 12px; background: var(--grain), #f8eedb; color: #24180e; font: 700 24px/1.2 'Alegreya Sans', sans-serif; text-align: center; text-wrap: balance; box-shadow: 2px 5px 7px rgba(20, 8, 30, .5), inset 1px 1px 0 #fff; rotate: -1deg; }
+@media (max-width: 899px) { .pcs .wd { width: 44%; top: 32%; } .pcs .ln { bottom: 13%; max-width: 74%; width: max-content; padding: 5px 11px 7px; font-size: 16.5px; } .pcs .who.me { left: calc(25% - var(--ax)); bottom: 20%; } .pcs .who.he { left: calc(75% - var(--ax)); bottom: 20%; } .pcs .mob { bottom: 19%; } }
+.nofx .pcs, .nofx .pcs * { animation: none !important; transition: none !important; } @media (prefers-reduced-motion: reduce) { .pcs, .pcs * { animation: none !important; transition: none !important; } }
+.paper .bscene { background: linear-gradient(#9cc8d2 46%, #a9bd86 46%); }
+.paper .bscroll, .paper .pcs .ln, .paper #gwN .nm, .paper .bbt > span, .paper .bban { background-size: 260px, auto !important; }
