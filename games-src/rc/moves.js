@@ -39,6 +39,7 @@ function clearPlan(onlyFor){for(const a of G.plan.acts.slice()){const other=only
 function setPay(id,pay){const a=G.plan.acts.find(x=>x.id===id);if(a){a.pay=pay}}
 function setAlt(id,alt){const a=G.plan.acts.find(x=>x.id===id);if(a){a.alt=alt}}
 function startActions(){if(!planOpen())return 'not planning now';const pr=planProblems();if(pr.length)return pr[0];
+  for(const c of living())if(c.npc&&!placedIds().has('c'+c.i+'_0'))place('c'+c.i+'_0','rest',null);   // Ada can only rest: nobody has to tell her
   for(const a of G.plan.acts){a.pw.sort((x,y)=>{const px=pawnInfo(x),py=pawnInfo(y);return (py.c!=null)-(px.c!=null)})}
   G.stk.push({f:'fn',k:'go'});run();R();return null}
 // ---------- skills ----------

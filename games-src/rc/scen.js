@@ -187,6 +187,8 @@ function campSetup(cmp){G.cmp={id:cmp.id,goal:cmp.goal||null,twist:cmp.twist||nu
   else if(t.id==='low-morale')G.morale=Math.max(-3,-(t.param||1));
   else if(t.id==='ada-adrift'&&G.scen==='stranded')G.sc.ada=t.param||0}
 // the checkpoint's parts: [label, have, need] (need===true: a yes/no part)
+// nobody has gone to bed hungry so far (goal of stop 1)
+const campFed=()=>!G.log.some(l=>/takes \d+ wounds? \(hunger\)/.test(l.t));
 function campParts(){const v=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(!v)return null;const o=[];
   if(v.surviveDays)o.push(['day',G.round,v.surviveDays]);
   if(v.build==='shelter')o.push(['shelter',hasShelter()?1:0,true]);
@@ -198,6 +200,7 @@ function campParts(){const v=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cm
   if(v.shrines)o.push(['shrines',(G.sc.shrines||[]).length,v.shrines]);
   if(v.burnt)o.push(['villages burnt',G.sc.burnt||0,v.burnt]);
   if(v.rescued)o.push(['Ada fetched',G.sc.rescued?1:0,true]);
+  if(v.fed)o.push(['nobody hungry',campFed()?1:0,true]);
   if(v.food)o.push(['food left',food(),v.food]);
   if(v.wood)o.push(['wood left',G.res.wood,v.wood]);
   if(v.roof)o.push(['roof',G.camp.roof,v.roof]);
@@ -215,6 +218,7 @@ function campMet(){const v=G.cmp.goal.value;const ok=[];
   if(v.shrines)ok.push((G.sc.shrines||[]).length>=v.shrines);
   if(v.burnt)ok.push((G.sc.burnt||0)>=v.burnt);
   if(v.rescued)ok.push(!!G.sc.rescued);
+  if(v.fed)ok.push(campFed());
   if(v.food)ok.push(food()>=v.food);
   if(v.wood)ok.push(G.res.wood>=v.wood);
   if(v.roof)ok.push(G.camp.roof>=v.roof);
@@ -224,5 +228,6 @@ function campMet(){const v=G.cmp.goal.value;const ok=[];
 // end of a day: a met checkpoint wins the chapter; a missed deadline loses it. true when the game is over.
 function campCheck(){const g=G.cmp.goal;if(!g||g.type!=='custom'||!g.value)return false;
   if(campMet()){G.over={win:true,why:'Goal reached: '+g.text.replace(/\.$/,'')+'.'};lg(' '+G.over.why,'big');fx('win');return true}
+  if(g.value.fed&&!campFed()){G.over={win:false,why:'Somebody went to bed hungry.'};lg(G.over.why,'bad');fx('lose');return true}
   const by=g.value.byDay||g.value.surviveDays;if(by&&G.round>=by){G.over={win:false,why:'Day '+by+' ended before the goal: '+g.text.replace(/\.$/,'')+'.'};lg(G.over.why,'bad');fx('lose');return true}
   return false}

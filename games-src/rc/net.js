@@ -174,7 +174,6 @@ function netAct(m,seat){if(!G||!G.net||!m||typeof m.t!=='string')return null;con
   case 'moveask':{if(seat!==lead)return leadOnly();G.moveAsk=m.v?1:0;refresh();return null}
   case 'ready':{if(!plan)return notPlan;if(m.v){if(netLeft(seat))return `Give all of the ${c.nm}’s pawns a job first.`;const pr=netMyProb(seat);if(pr)return pr;G.net.ready[seat]=G.round}else netUnready(seat);refresh();return null}
   case 'start':{if(!plan)return notPlan;if(!netStarter(seat))return `${netWho(lead)} starts the day.`;const w=netNotReady(seat);if(w.length)return `Still planning: ${w.map(netWho).join(', ')}.`;
-    for(const x of G.chars)if(x.npc&&!x.dead){const pid='c'+x.i+'_0';if(pawnInfo(pid)&&!placedIds().has(pid))place(pid,'rest',null)}
     const r=startActions();if(!r)G.net.ready={};return r}
   }}catch(err){if(snap&&planOpen())G.plan=JSON.parse(snap);return 'That did not work.'}return null}
 // ---------- the page's buttons for a room; moves on the table go through act() in table.js ----------

@@ -81,7 +81,7 @@ function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getI
    <button class="${!nf&&!saved?'b1':'b2'}" data-a="start">Play</button>
    <button class="lnk" data-a="opts" aria-expanded="${UI.opts}">${esc(SCENARIOS[o.scen].n)}, ${pl(o.chars.length,'castaway')}, ${MODES[o.diff].n.toLowerCase()}. Change</button>
    ${UI.opts?`<div class="ops"><div class="qrow"><h3>Which island</h3><div class="isles">${SCEN_ORDER.map((k,i)=>`<button class="${o.scen===k?'on':''}" data-scen="${k}" aria-pressed="${o.scen===k}"><img src="${GOALP[k]}" alt=""><b>${esc(SCENARIOS[k].n)}</b><small>${SCENARIOS[k].rounds} days${i?', harder':', start here'}</small></button>`).join('')}</div></div><p>${esc(GOAL1[o.scen])}</p>${seg('Castaways you lead',[1,2,3,4].map(n=>['np',n,String(n),o.chars.length===n]))}${seg('Rules',Object.keys(MODES).filter(k=>MODES[k].kind==null||o.scen==='marooned').map(k=>['diff',k,MODES[k].n,o.diff===k]))}<p>${esc(MODES[o.diff].x)}</p><button class="b1" data-a="start">Play this island</button>${onlineBlock()}</div>`:''}
-   <button class="b2 jrn" data-a="story"><b>Journey</b><small>${esc(campLine())}</small></button></div>`}
+   <button class="b2" data-a="story">Journey: ${esc(campLine())}</button></div>`}
 // the weather of the scenario sheet in one sentence
 function wxLine(){const tb=wxTab(),by={};for(const [d,n] of [['rain','rain'],['snow','snow'],['animals','hungry animals']]){const r=Object.keys(tb).map(Number).filter(r=>r<=lastDay()&&tb[r].includes(d)).sort((a,b)=>a-b)[0];if(r)(by[r]=by[r]||[]).push(n)}
   const l=Object.keys(by).map(r=>`${by[r].join(' and ')} from day ${r}`);return l.length?cap(l.join(', '))+'.':'No storms are due: rain comes only from cards.'}
