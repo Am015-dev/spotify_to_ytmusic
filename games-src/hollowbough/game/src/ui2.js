@@ -601,7 +601,7 @@ function pvSpot(kind, i) {
   if (kind === 'basic') { const o = join(basicItems(i)); if (D.basic[i].shared) o.sub = o.sub ? o.sub + ' · shared' : 'shared'; return o; }
   if (kind === 'forest') { const k = D.forest[G.forest[i]].key; if (PV_SPECIAL[k]) { const s = PV_SPECIAL[k]; return { main: s[0], sub: s[1], ico: s[2] }; } return join(FIC[k] || [['any', '']]); }
   if (kind === 'haven') return { main: 'Cards to goods', sub: '2 cards = any 1', ico: 'haven' };
-  if (kind === 'journey') return { main: 'Journey', sub: 'Autumn only · 2-5\u00a0pts', ico: 'road' };
+  if (kind === 'journey') return { main: 'Journey', sub: 'Autumn only · 2\u20115\u00a0pts', ico: 'road' };
   if (kind === 'bev') { const dd = D.basicEvents[G.bev[i].k], t = Object.keys(dd.need || {})[0]; return { main: dd.name, sub: t ? 'Needs ' + dd.need[t] + ' ' + (PV_TCOL[t] || t) + ' · ' + dd.pts + '\u00a0pts' : dd.pts + '\u00a0pts', ico: 'flag' }; }
   if (kind === 'sev') { const dd = D.specialEvents[G.sev[i].k], nm = (dd.req || []).map(k => { const c = D.cards.find(x => x.key === k); return c ? c.name.split(' ').pop() : k; });   // last word of each name keeps the plate under 8 words; the full names show when the goal is held
     return { main: dd.name, sub: (nm.length ? 'Needs ' + nm.join(' + ') + ': ' : dd.colors ? 'Needs 2 of each colour: ' : '') + sevPts(dd), ico: 'star' }; }
@@ -706,7 +706,8 @@ function pvRender() {
   const short = !tall && H < 560;   // phone landscape: the hand becomes a column on the right so the board keeps the height
   const plates = tall || !short;   // the places are the painted pictures on the wooden table: phone and laptop
   const tiny = tall && H < 600;   // short portrait phones (375x553): the board takes the hand's room; the hand is a one-row strip that opens on tap
-  bd.className = 'pv ' + (tall ? 'tall' : 'wide') + (short ? ' short' : '') + (tiny ? ' tiny' : '');
+  const big = !tall && !short && W >= 1600 && H >= 800;   // a large laptop table; below that the tighter one (.lap-s)
+  bd.className = 'pv ' + (tall ? 'tall' : 'wide') + (short ? ' short' : tall ? '' : big ? ' lap' : ' lap lap-s') + (tiny ? ' tiny' : '');
   if (UI.handOpen && UI.handOpen !== G.logN) UI.handOpen = 0;
   { const fx = document.getElementById('fx'); if (fx) fx.toggleAttribute('data-help', tiny); }   // short phones: a coach tip may lie over fly-in cards and pills (passing pictures, no buttons)   // an open hand closes again once anything happens
   UI.tgEls = {}; UI.cr = {}; UI.tiles = {};
@@ -748,9 +749,11 @@ function pvRender() {
   const tabEl = {};
   for (const [k, l] of PV_TABS) { const t = h('button.pv-tab', { 'data-a': 'pvtab', 'data-v': k, type: 'button', role: 'tab' }, h('span', l), k === 'city' ? h('b.pv-tn', HB.cityCount(G, fs) + '/15') : k === 'meadow' ? h('b.pv-tn', G.meadow.filter(x => x >= 0).length) : k === 'goals' ? h('b.pv-tn', G.bev.concat(G.sev).filter(x => x.o === -1 || x.o == null).length) : h('b.pv-tn', availW(me))); tabEl[k] = t; tabs.appendChild(t); }
   const stage = h('div.pv-stage'); col.appendChild(stage);
-  const panel = (k, title) => { const p = h('section.pv-panel', { 'data-p': k, 'aria-label': title }); if (!tall) p.appendChild(h('h2.pv-h', title)); stage.appendChild(p); return p; };
+  const lap = !tall && !short, side = lap ? h('div.lap-side') : null;   // laptop: city and goals share the right column (lap.css, ui14.js)
+  const panel = (k, title) => { const p = h('section.pv-panel', { 'data-p': k, 'aria-label': title }); if (!tall) p.appendChild(h('h2.pv-h', title)); (side && (k === 'city' || k === 'goals') ? side : stage).appendChild(p); return p; };
   // ---- places
   const pPl = panel('places', 'Places: send a worker'), spots = h('div.pv-spots.pv-scrolly'); pPl.appendChild(spots);
+  const lapIc = t => { const m = lap && /^(\d+ )?(twig|resin|pebble|berr|card|point)/.exec(t); return m ? ic({ berr: 'berry' }[m[2]] || m[2], big ? 19 : 15) : null; };   // laptop: each reward wears its symbol
   const tile = (kind, i, small) => {
     const info = tileInfo(kind, i), tg = tileTg(kind, i), w = pvSpot(kind, i);
     const e = h('button.tile.t-' + kind + (small ? '.pv-small' : ''), { 'data-zoom': 'tile:' + kind + ':' + i, 'data-k': kind, 'data-i': i, type: 'button', 'aria-label': (info.name || '') + ': ' + w.main + (w.sub ? ', ' + w.sub : '') });
@@ -759,19 +762,19 @@ function pvRender() {
     if (plates && (kind === 'basic' || kind === 'forest' || kind === 'haven')) {   // phone board plate: at most 2 short lines, "shared" as a small tag
       const fk = kind === 'forest' ? D.forest[G.forest[i]].key : '', sh = kind === 'haven' || /shared/.test(w.sub || '');
       e.classList.add('pv-place'); e.appendChild(h('span.pv-nm', info.name || ''));   // the place's name, printed on its painting like a board space
-      const short = PV_BOARD[fk] || (kind === 'haven' ? '2 cards for any 1' : [w.main.replace(/ \+ /g, ', '), (w.sub || '').replace(/\s*·?\s*shared/, '')].filter(Boolean).join(', '));
-      const parts = short.split(', '); e.appendChild(h('span.pv-tin', h('span.pv-sw', h('b', parts.length < 2 ? short : parts.flatMap((t, j) => j ? [' ', h('span.pv-it', t + (j < parts.length - 1 ? ',' : ''))] : [h('span.pv-it', t + (parts.length > 1 ? ',' : ''))])))));   // each item stays whole on its line
+      const say = t => lap ? t.replace(/any (\d)$/, (m, n) => m + (n === '1' ? ' good' : ' goods')) : t, short = say(PV_BOARD[fk] || (kind === 'haven' ? '2 cards for any 1' : [w.main.replace(/ \+ /g, ', '), (w.sub || '').replace(/\s*·?\s*shared/, '')].filter(Boolean).join(', ')));
+      const parts = short.split(', '); e.appendChild(h('span.pv-tin', h('span.pv-sw', h('b', parts.length < 2 && !(lap && lapIc(short)) ? short : parts.flatMap((t, j) => j ? [' ', h('span.pv-it', lapIc(t), t + (j < parts.length - 1 ? ',' : ''))] : [h('span.pv-it', lapIc(t), t + (parts.length > 1 ? ',' : ''))])))));   // each item stays whole on its line
       if (sh) e.appendChild(h('span.pv-shtag', 'shared'));
       if (kind === 'haven' && HBKit.paintedHref) { const ph = HBKit.paintedHref('cranny_market'); if (ph) { e.style.setProperty('--pa', 'url("' + ph + '")'); e.classList.add('pv-painted'); } }   // the haven has no painting of its own: the trading post card fits it
     } else
-    e.appendChild(h('span.pv-tin', h('span.pv-sico', ic(w.ico, small ? 22 : 26)), h('span.pv-sw', h('b', w.main), w.sub ? h('span', w.sub) : null)));
+    e.appendChild(h('span.pv-tin', h('span.pv-sico', ic(w.ico, small ? 22 : 26)), h('span.pv-sw', h('b', w.main), w.sub ? h('span', lap && !big ? w.sub.replace(/^Needs /, '') : w.sub) : null)));
     const legal = tg && okw.has(tg);
     if (legal) { e.classList.add('glow'); regTg(tg, e); }
     else if (tg && qLoc.has(tg)) { e.classList.add('glow'); regTg('q:' + qLoc.get(tg), e); qShown.add(qLoc.get(tg)); }
     else if (tg) { e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'x:' + tg); if (mine) e.classList.add('no'); }
     if (UI.sel && UI.sel.tg === tg) e.classList.add('sel');
     if (kind === 'bev' || kind === 'sev') { const ev = (kind === 'bev' ? G.bev : G.sev)[i]; if (ev.o !== -1 && ev.o != null) { e.classList.add('done'); e.appendChild(h('div.pw', pawn(ev.o, 22))); } }
-    else { const ws = workersAt(kind, i); if (ws.length) { const pw = h('div.pw'); ws.slice(0, 4).forEach(s => pw.appendChild(pawn(s, tall ? 30 : !plates ? 26 : H >= 900 ? 40 : 28))); e.appendChild(pw); if (!info.shared && kind !== 'journey' && kind !== 'haven' && !e.classList.contains('glow')) { e.classList.add('taken'); e.appendChild(h('span.pv-taken', 'Taken')); } } }
+    else { const ws = workersAt(kind, i); if (ws.length) { const pw = h('div.pw'); ws.slice(0, 4).forEach(s => pw.appendChild(pawn(s, tall ? 30 : !plates ? 26 : big ? 40 : 28))); e.appendChild(pw); if (!info.shared && kind !== 'journey' && kind !== 'haven' && !e.classList.contains('glow')) { e.classList.add('taken'); e.appendChild(h('span.pv-taken', 'Taken')); } } }
     return e;
   };
   const cell = e => spots.appendChild(h('div.pv-cell', e));   // a plain grid cell around each button: rows then size to the words
@@ -783,8 +786,9 @@ function pvRender() {
   else if (tall) { const short = H < 780 || room > 0, nc = short ? 4 : 3, xs = short ? [13, 38, 62, 87] : [19, 50, 81]; spots.classList.add('pv-board'); if (short) spots.classList.add('pv-board-s');   // short phones (and a lesson's card band): 4 across, 3 rows
     const n = spots.children.length, rows = Math.ceil(n / nc), y0 = short ? 15 : 13, yr = short ? 66 : 74;
     Array.from(spots.children).forEach((c, k) => { const r = Math.floor(k / nc), col = k % nc; c.style.left = xs[col] + '%'; c.style.top = (0.6 + r * 99 / rows + (short ? 0 : col % 2 ? 1.2 : 0)) + '%';   /* rows hang from the top of their band, so nothing overlaps or leaves the board */ }); }
-  else if (plates) { spots.classList.add('pv-board'); const rows = Math.ceil(spots.children.length / 3);   // laptop: the same board, 3 across
-    Array.from(spots.children).forEach((c, k) => { c.style.left = [17, 50, 83][k % 3] + '%'; c.style.top = (Math.floor(k / 3) * 100 / rows + .5) + '%'; }); }
+  else if (lap) { spots.classList.add('pv-board'); const S = lapSpots(G.forest.length), at = S.basic.concat(S.forest);   // laptop: clearings on a drawn map
+    spots.lapAt = at; if (G.forest.length > 3) spots.style.setProperty('--cwp', '19.4%');
+    Array.from(spots.children).forEach((c, k) => { c.style.left = at[k][0] + '%'; c.style.top = at[k][1] + '%'; }); }
   // ---- goals (events): their own panel, so Places fits one screen
   const pGo = panel('goals', 'Goals: first to qualify claims'), gl = h('div.pv-spots.pv-goals.pv-scrolly'); pGo.appendChild(gl);
   if (tall) gl.appendChild(h('div.pv-sub', 'Cards fit a goal? Send a worker.'));
@@ -812,7 +816,7 @@ function pvRender() {
   mead.addEventListener('scroll', () => { UI.pvMx = mead.scrollLeft; }, { passive: true });
   // ---- city: 15 slots that fill with the cards' art
   const pCi = panel('city', 'My city'), vis = visitList();
-  if (!me.city.length && !vis.length) stage.classList.add('cityempty');   // W763: pc collapses the empty 15-slot grid to one line until the first card
+  if (!lap && !me.city.length && !vis.length) stage.classList.add('cityempty');   // W763: pc collapses the empty 15-slot grid to one line until the first card
   const city = h('div.strip.city'); pCi.appendChild(city);
   city.appendChild(h('div.pv-ch', h('b', (fs === viewSeat() ? 'My city' : pname(fs) + "'s city")), h('span', HB.cityCount(G, fs) + ' of 15 · ' + score(fs).total + ' points')));
   const grid = h('div.pv-grid.pv-scrolly'); city.appendChild(grid);
@@ -823,7 +827,7 @@ function pvRender() {
     else if (qCard.has(it.id)) { b.classList.add('glow'); regTg('q:' + qCard.get(it.id), b); qShown.add(qCard.get(it.id)); }
     else { b.setAttribute('data-a', 't'); b.setAttribute('data-t', 'x:c' + it.id); }
   };
-  const nSl = tall || short ? Math.max(15, me.city.length) : Math.max(me.city.length, Math.min(15, Math.ceil((me.city.length + 1) / 5) * 5));   // laptop: only the city rows in use, the goals get the rest
+  const nSl = Math.max(15, me.city.length);
   for (let i = 0; i < nSl; i++) {
     const it = me.city[i];
     if (!it) { grid.appendChild(h('i.pv-slot', { 'aria-hidden': 'true' }, i === me.city.length ? h('span', '+') : null)); continue; }
@@ -835,29 +839,32 @@ function pvRender() {
     vis.forEach(x => { const b = h('button.sc.pv-vc', { 'data-zoom': 'card:' + x.id, 'data-id': x.id, type: 'button', 'aria-label': 'Visit ' + cname(x.id) }, pvMini(x.id), h('span.vb', pawn(x.o, 18))); cityCard(b, x); vr.appendChild(b); });
   }
   city.appendChild(h('div.pv-drop', 'Drop here to build'));
+  if (side) { side.appendChild(pCi); side.appendChild(pGo); col.appendChild(side); }
   // ---- my hand: a fan at the bottom; drag a card up to build it, or tap it
   const held = v >= 0 ? G.players[v].hand : [], hand = v >= 0 ? handPlaces(G.players[v]) : [], nH = hand.length;
   const hs = h('div.strip.hand.hscroll'); col.appendChild(hs);
   // whole cards side by side, never overlapping (every name readable); more than fit -> the row scrolls sideways
   // phone: when not all fit, a whole number k of cards fills the row exactly (no card half off the edge); the row snaps card by card
-  const HW = 104, gapH = 6, fits = nH * ((tall ? HW : 118) + gapH) <= W - 16, kFit = Math.max(1, Math.floor((W - 8) / (HW + gapH)));   // R10: 96+ wide so 14px names fit whole
+  const HD = lap ? Math.floor((W - 56) * 2 / 2.86) + 14 : W;   // the room the hand has: laptop = under the map and the meadow
+  const HW = 104, gapH = 6, fits = lap || nH * ((tall ? HW : 118) + gapH) <= W - 16, kFit = Math.max(1, Math.floor((W - 8) / (HW + gapH)));   // R10: 96+ wide so 14px names fit whole
   const mini = (tiny && !UI.handOpen) || room > 0, hx = tiny ? 64 : 0;   // mini: name-only cards, 48 px high, after a Hand toggle on the left
-  const wideW = Math.max(104, Math.min(H >= 900 ? 206 : 118, Math.floor((W - 16) / 8) - gapH));   // laptop: 8 cards fit, as large as the height allows
-  const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : H >= 900 ? 232 : Math.round(cw * 1.22);
+  const wideW = Math.max(104, Math.min(big ? Math.min(206, Math.round(H * .2)) : 124, Math.floor(HD / (lap ? 7 : 8)) - gapH));   // laptop: as large as the height allows; eight cards overlap a little, like a held fan
+  const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : big ? Math.min(236, Math.round(H * .23)) : Math.round(cw * 1.22);
+  const step = lap ? Math.min(cw - 8, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
   if (mini) ch = 48;
-  if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : 30)) + 'px';
+  if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
   if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', held.length + '/8 ' + (mini ? '▴' : '▾'))));
     hs.lastChild.addEventListener('click', e => { e.stopPropagation(); UI.handOpen = mini ? G.logN : 0; renderBoard(); }); }
   else if (room) hs.classList.add('mini');   // a lesson: name cards only, all in one row (hold one to read it)
   else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/8' + (fits ? '' : ' ›') : ''));
   if (hs.lastChild) { const sc = hs.querySelector('.scount'); const keep = () => { if (sc) sc.style.transform = 'translateX(' + hs.scrollLeft + 'px)'; }; hs.addEventListener('scroll', keep, { passive: true }); requestAnimationFrame(keep); }   // the Hand label stays put while the cards scroll
-  const x0 = hx || (fits ? Math.max(4, (W - nH * (cw + gapH) + gapH) / 2) : 8);
-  const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : fits ? W - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
+  const x0 = hx || (lap ? (HD - cw - (nH - 1) * step) / 2 : fits ? Math.max(4, (W - nH * (cw + gapH) + gapH) / 2) : 8);
+  const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : fits ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
   hand.forEach((id, i) => {
     if (!held.includes(id)) return;
     const tg = 'p:hand:' + id, off = i - (nH - 1) / 2;
     const b = h('button.sc.hc', { 'data-zoom': 'card:' + id, 'data-id': id, type: 'button', 'aria-label': cname(id) + ' (in hand)' }, pvFace(id, { small: true }));
-    b.style.cssText = short ? `left:0;top:${20 + i * (ch + gapH)}px;width:${cw}px;height:${ch}px;--dy:0px;z-index:${i + 2}` : `left:${x0 + i * (cw + gapH)}px;width:${cw}px;height:${ch}px;--dy:${fits && tall && !mini && !tiny ? Math.round(off * off * 1.6) : 0}px;z-index:${i + 2}`;
+    b.style.cssText = short ? `left:0;top:${20 + i * (ch + gapH)}px;width:${cw}px;height:${ch}px;--dy:0px;z-index:${i + 2}` : `left:${x0 + i * step}px;width:${cw}px;height:${ch}px;${lap ? '--ro:' + (off * 1.5).toFixed(2) + 'deg;--ov:' + Math.max(0, Math.round(cw - step - 4)) + 'px;' : ''}--dy:${lap ? -Math.round(((nH - 1) ** 2 / 4 - off * off) * 1.3 + Math.abs(off) * 2) : fits && tall && !mini && !tiny ? Math.round(off * off * 1.6) : 0}px;z-index:${i + 2}`;
     if (okp.has(tg)) { b.classList.add('glow'); regTg(tg, b); }
     else if (qCard.has(id)) { b.classList.add('glow'); regTg('q:' + qCard.get(id), b); qShown.add(qCard.get(id)); }
     else { b.setAttribute('data-a', 't'); b.setAttribute('data-t', 'x:h' + id); }
@@ -869,7 +876,7 @@ function pvRender() {
   // ---- which panel is in front (phone): my turn starts on Places (or the Meadow when no worker is left); a pending choice shows its panel
   const myNow = mine && !G.q && !UI.sel;
   guideTrim(myNow);
-  const glowIn = k => !!stage.querySelector('.pv-panel[data-p="' + k + '"] .glow');
+  const glowIn = k => !!bd.querySelector('.pv-panel[data-p="' + k + '"] .glow');
   if (UI.pvCityN != null && fs === UI.pvSeat && me.city.length > UI.pvCityN && fs === viewSeat()) { UI.pvForce = 'city'; UI.pvCityAt = Date.now(); }
   UI.pvCityN = me.city.length; UI.pvSeat = fs;
   if (UI.pvForce) { UI.pvTab = UI.pvForce; UI.pvForce = null; }
@@ -888,7 +895,7 @@ function pvRender() {
   meadFix();   // R35: a glowing meadow card is never left off the edge
   { const sp = bd.querySelector('.pv-spots.pv-board:not(.pv-board-t):not(.pv-board-s)'); if (sp && sp.clientHeight) { const low = () => { const q = sp.getBoundingClientRect().top; let m = 0; for (const e of sp.querySelectorAll('.tile, .tile *')) { const r = e.getBoundingClientRect(); if (r.height) m = Math.max(m, r.bottom - q); } return m; };
     let over = low() - (sp.clientHeight - 2); if (over > 0) { sp.classList.add('pv-shrunk'); sp.style.setProperty('--pvph', Math.max(52, 64 - Math.ceil(over)) + 'px'); } } }   // every row of places fits the board (390x763: the last row was cut by 4-8 px)
-  if (plates && !tall) { const sp = bd.querySelector('.pv-spots.pv-board'); if (sp) sp.style.setProperty('--pvph', Math.max(52, Math.min(140, Math.floor(sp.clientHeight / Math.ceil(sp.children.length / 3) - 62))) + 'px'); }   // laptop: the pictures take the height the rows have
+  if (lap && spots.clientHeight) { const w = spots.clientWidth, hh = spots.clientHeight, ph = Math.max(40, Math.min(150, Math.floor(hh / 3 - (big ? 90 : 66)))); spots.classList.remove('pv-shrunk'); spots.style.setProperty('--pvph', ph + 'px'); spots.insertBefore(lapWood(w, hh, spots.lapAt, ph), spots.firstChild); }   // laptop: the pictures take the height the rows have, the wood is drawn around them
   if (tiny) { spots.scrollLeft = UI.pvBx || 0; spots.addEventListener('scroll', () => { UI.pvBx = spots.scrollLeft; }, { passive: true });
     const gs = [...spots.querySelectorAll('.glow')], q = spots.getBoundingClientRect(), vis = e => { const r = e.getBoundingClientRect(); return r.left >= q.left - 1 && r.right <= q.right + 1; };
     if (gs.length && !gs.some(vis)) pvScrollTo(gs[0]); }   // a glowing place is always in view
