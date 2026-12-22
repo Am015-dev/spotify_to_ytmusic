@@ -130,7 +130,55 @@ Treasures:
 - Online play. It needs private hands per player, so it's left for a later version. Friends on one device use a pass-the-device screen that hides hands.
 
 ## Expansions
-The inventory (`inventory.md`) has the full card data for original expansions 3, 4, 5 and 8, probably full data for 7, and 109 of 112 cards for 2. It has card counts only for 6, 6.5, 9 and 10. This version plays the base game. The expansions' own mechanics (steeds, dungeons and portals, rangers and bards, and so on) are the next step.
+Five switches in Quick game (`cards-x.js`), any combination. All off = the 168-card game, unchanged: 600 seeded games gave the same length and the same winners' shares before and after.
+
+| Switch | Brings | New cards | Copies of base cards | Total |
+|---|---|---|---|---|
+| A Orcs at the Door | Orc; monsters, curses, items | 37 (34 kinds) | 15 | 52 |
+| B Songs and Small Folk | Gnome, Bard | 45 (37 kinds) | 14 (+1 Orc with A) | 59 |
+| C Saddle Up | 9 steeds, 8 hirelings, steed gear | 44 (44 kinds) | 15 (+3 with A and B) | 59 |
+| D Wild Things | Ranger, 5 steeds, 2 hirelings | 43 (36 kinds) | 11 (+2 with A and B) | 54 |
+| E Shifting Cellars | 18 dungeons, 16 portals | 16 portals (8 kinds) + 18 dungeons | 0 | 34 |
+
+### What is public and what is designed (read this before calling anything original)
+- **Public rules, followed:** Orc, Gnome, Bard and Ranger powers; steeds; hirelings taking the fall; dungeons, portals and the four-card exit. Sources: the publisher's free rule sheets for the numbered sets (PDF), its product pages with the list of card names per set, its FAQ, and two public fan summaries.
+- **Public composition:** which base cards each set repeats and how many race and class copies it has.
+- **Public card, numbers and effect (`pub:2` in `cards-x.js`):** 19 kinds and 4 dungeons, the 4 races and classes among them.
+- **Public effect, our numbers (`pub:1`):** 13 kinds and 9 dungeons.
+- **DESIGNED by us:** all other 127 card kinds and 5 dungeons. We found no public list of levels, bonuses and gold for these sets, so these cards are ours and copy nothing. Do not call them original data.
+- All names and texts are ours.
+
+### How we play them
+- **[X1]** One dungeon at a time. The real rules let a portal add a second one.
+- **[X2]** Steed gear is a normal item that counts only while you ride. The real sets attach enhancers to a steed or an item for good; enhancers for other items are left out.
+- **[X3]** Hirelings add their own bonus and never carry items. Public rules let some carry one.
+- **[X4]** The exit for four cards always takes your four weakest cards.
+- **[X5]** The Gnome uses the current printing (no penalty to run). An illusion also rules out asking for help in that fight.
+- **[X6]** A Porter can take the fall only when C or D is on, because those sets bring the rule.
+- **[X7]** Behind a door a steed can be fought at twice its bonus, for 1 level and 1 treasure; from the hand it can't.
+- **[X8]** In the Purple Smoke Room a lasting curse still sits on one hero only.
+- **[X9]** A steed cannot be doubled with the Loophole card, which the real rules allow.
+- **[X10]** The computer fights a wild steed only from level 3 up and when it wins by itself.
+
+### Story
+One expansion per chapter, with its key card in your opening hand: chapter 6 Orcs (Morwen's curses), 7 steeds, 8 Bard, 9 Ranger, 10 dungeons. The other chapters, the lessons and the tutorial always use the base deck.
+
+### Tests
+- `node x-test.js`: 77 positions, one rule each. `node x-test.js force`: each of the 159 new kinds forced into 3 games and each dungeon into 6. No error.
+- `node xsim.js <none|a,b,...> <games> <seats>`: length, stuck games and win rate per race and class. 1,000 games each, 4 seats, normal skill:
+
+| Set | Cards | Turns (mean) | Against base | Stuck | Win rate: lowest to highest (25% = fair) |
+|---|---|---|---|---|---|
+| base | 168 | 47.8 | | 0 | Thief 16, Cleric 35 |
+| A | 220 | 51.7 | +8% | 0 | Thief 19, Cleric 31; Orc 23 |
+| B | 227 | 46.7 | -2% | 0 | Thief 17, Cleric 35; Gnome 26, Bard 23 |
+| C | 227 | 39.8 | -17% | 0 | Thief 14, Cleric 29 |
+| D | 222 | 40.0 | -16% | 0 | Thief 15, Cleric 33; Ranger 22 |
+| E | 184 | 39.9 | -17% | 0 | Thief 18, Cleric 35 |
+| all five | 414 | 38.9 | -19% | 0 | Thief 17, Cleric 28 |
+
+  The Cleric's lead and the Thief's gap are in the base game already; no expansion makes them bigger by more than 2 points. A race or class counts for the hero who held it longest.
+- Pictures: every new card borrows an existing picture and has its own empty slot (`ART-FLOW-EXPANSIONS.md`, made by `slots.js`).
 
 ## Tests (headless)
 - **Rule scenarios:** `rules-test.js` has 42 small positions, each checking one rule above. All pass.

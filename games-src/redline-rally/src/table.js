@@ -45,7 +45,7 @@ function pile(cls, n, top, label) {
 function gate(gear, opts, from) {   /* the gear stick: 1 and 3 up, 2 and 4 down, the knob stands in one of them */
   var h = '<div class="gate"' + (opts ? ' id="gears"' : '') + '><i class="slotline"></i>';
   for (var g = 1; g <= 4; g++) {
-    var o = opts && opts.filter(function (x) { return x.g === g; })[0], tag = opts ? 'button' : 'span';
+    var o = opts && opts.filter(function (x) { return x.g === g; })[0], tag = opts && g !== gear ? 'button' : 'span';   /* the stick stands in this one */
     h += '<' + tag + ' class="gb g' + g + (g === gear ? ' on' : '') + (opts && !o ? ' far' : '') + (from === g && from !== gear ? ' was' : '') + '" data-g="' + g + '"' + (opts ? ' aria-label="Gear ' + g + ': play ' + plural(g, 'card') + (o && o.cost ? ', costs 1 heat' : '') + '"' : '') + '>' + g + (o && o.cost && g !== gear ? '<em>' + FLAME + '</em>' : '') + '</' + tag + '>';
   }
   return h + '<span class="knob g' + gear + '">' + gear + '</span></div>';
@@ -140,13 +140,13 @@ function ringCar(i) { document.querySelectorAll('.car .ring').forEach(function (
 /* ---------- the camera: whole board on a wide screen, my stretch on a phone. It moves only when something is off screen ---------- */
 function sizeMap() { var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (G) lookAtMe(true); }
 function wholeFit() { return Math.min(MAP.W / 2040, MAP.H / 1240); }
-function isWide() { return wholeFit() >= 0.36; }
+function isWide() { return matchMedia('(min-width:900px) and (min-aspect-ratio:5/4)').matches; }   /* the same line as in head.html */
 function wholeCam() { return { x: 1000, y: 600, s: wholeFit() }; }
-var ZOOM = .45;   /* the phone's one and only scale: the table never grows or shrinks by itself */
+function zoom() { return Math.max(43, MAP.W / 9.2) / T(G).seg; }   /* the phone's one and only scale: about nine spaces wide. The table never grows or shrinks by itself */
 function frameOf(pts, must) {   /* centre the points; must = the point that has to be on screen */
-  var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, s = ZOOM, hw = MAP.W / 2 / s, hh = MAP.H / 2 / s, px = Math.min(120, hw * .4), py = Math.min(110, hh * .5); pts.forEach(function (p) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
+  var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, s = zoom(), hw = MAP.W / 2 / s, hh = MAP.H / 2 / s, px = 38 / s, py = 40 / s; pts.forEach(function (p) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
   var cl = function (v, h, max) { return 2 * h > max + 80 ? max / 2 : Math.max(h - 40, Math.min(max + 40 - h, v)); }, keep = function (v, m, h, p) { return Math.max(m - h + p, Math.min(m + h - p, v)); };
-  return { x: cl(keep((x0 + x1) / 2, must.x, hw, px), hw, 2000), y: cl(keep((y0 + y1) / 2, must.y, hh, py), hh, 1200), s: s };
+  return { x: cl(keep((x0 + x1) / 2, must.x, hw, px), hw, 2000), y: Math.max(hh - 40, Math.min(1225 + 25 / s - hh, keep((y0 + y1) / 2, must.y - 25 / s, hh - 25 / s, py) + 25 / s)), s: s };   /* the lowest 50 px carry the two buttons */
 }
 function setCam(c, ms) {
   var a = MAP.cam, b = c; if (MAP.raf) { cancelAnimationFrame(MAP.raf); MAP.raf = 0; if (MAP.camDone) { MAP.camDone(); MAP.camDone = null; } }
@@ -160,30 +160,32 @@ function applyCam(c) {
   document.querySelectorAll('#mSigns .sign').forEach(function (e) { e.setAttribute('transform', 'translate(' + e.dataset.x + ' ' + e.dataset.y + ') scale(' + ks.toFixed(3) + ')'); });
   drawTags();
 }
-function seen(q, pad) { var c = MAP.cam; return Math.abs(q.x - c.x) * c.s < MAP.W / 2 - pad && Math.abs(q.y - c.y) * c.s < MAP.H / 2 - pad; }
+function seen(q, pad) { var c = MAP.cam; return Math.abs(q.x - c.x) * c.s < MAP.W / 2 - pad && (c.y - q.y) * c.s < MAP.H / 2 - pad && (q.y - c.y) * c.s < MAP.H / 2 - pad - 44; }
 function myStretch(i) {   /* my car, the road I can reach next and the next corner */
   var v = UI.vis[i], tk = T(G), pts = [carXY(i)], nc = nextCorner(Math.round(v.p)), far = Math.max(5, Math.min(9, nc ? nc.d + 2 : 6)); for (var k = 1; k <= far; k++) pts.push(tk.space(v.p + k, 0));
   if (nc && nc.d <= 10) { var kk = tk.list.filter(function (q) { return q.idx === (Math.round(v.p) + nc.d) % tk.N; })[0]; if (kk) pts.push(signXY(tk, kk)); }
   return frameOf(pts, pts[0]);
 }
 function lookAtMe(cut) { if (!G || !UI.vis[UI.seat]) return Promise.resolve(); return setCam(isWide() || UI.whole ? wholeCam() : myStretch(UI.seat), cut ? 0 : 700); }
-function lookAt(i, a, b) {   /* a drive from space a to b: pan once if any of it is off screen */
-  if (isWide() || UI.whole) return Promise.resolve(); var tk = T(G), pts = []; for (var k = a; k <= b; k++) pts.push(tk.space(k, 0)); if (!pts.length) pts.push(carXY(i));
-  if (pts.every(function (q) { return seen(q, 34); })) return Promise.resolve(); return setCam(frameOf(pts, pts[pts.length - 1]), 700);
+function stretch(a, b) { var tk = T(G), pts = []; for (var k = a; k <= b; k++) pts.push(tk.space(k, 0)); return pts; }
+function lookAt(a, b, ms) {   /* a car on space a will drive to b. Before it starts: one pan if anything is off screen. ms = it is driving now: glide along if its goal is off screen */
+  if (isWide() || UI.whole) return Promise.resolve(); var pts = stretch(a, Math.max(a, b)); if (pts.every(function (q) { return seen(q, 26); })) return Promise.resolve();
+  if (ms) return setCam(frameOf(pts, pts[pts.length - 1]), ms); return seen(pts[0], 12) && !fits(pts) ? Promise.resolve() : setCam(frameOf(pts, pts[0]), 700);
 }
+function fits(pts) { var x = pts.map(function (p) { return p.x; }), y = pts.map(function (p) { return p.y; }), s = zoom(); return (Math.max.apply(null, x) - Math.min.apply(null, x)) * s < MAP.W - 60 && (Math.max.apply(null, y) - Math.min.apply(null, y)) * s < MAP.H - 60; }
 function nextCorner(pos) { var tk = T(G), N = tk.N; for (var d = 1; d <= N; d++) { var l = tk.corners[(pos + d) % N]; if (l) return { d: d, limit: climit(G, l), p: pos + d }; } return null; }
 
 /* ---------- notes on the board: what a corner costs, names. They follow the camera and keep clear of the edges ---------- */
 function drawTags() {
   var c = MAP.cam, box = $('#tags'); if (!c || !G) return; var list = MAP.tags.slice(), h = '';
   list.forEach(function (t, k) { h += '<span class="tag ' + (t.cls || '') + '" data-k="' + k + '">' + esc(t.txt) + '</span>'; }); if (box._h !== h) { box.innerHTML = h; box._h = h; }
-  var put = [];
+  var put = [], low = isWide() ? 5 : 56;   /* on the phone the two buttons lie on the lower edge */
   list.forEach(function (t, k) {
     var e = box.children[k], w = e.offsetWidth, hh = e.offsetHeight, r = 46 * Math.max(.8 * c.s, 19 / 46) + 9, sx = 0, sy = t.dy || 0; if (t.side) { if (Math.abs(t.side[0]) > Math.abs(t.side[1])) sx = (r + w / 2) * Math.sign(t.side[0]); else sy = (r + hh / 2) * Math.sign(t.side[1]); }
     var x = (t.x - c.x) * c.s + MAP.W / 2 + sx - w / 2, y = (t.y - c.y) * c.s + MAP.H / 2 + sy - hh / 2;
-    x = Math.max(5, Math.min(MAP.W - w - 5, x)); y = Math.max(5, Math.min(MAP.H - hh - 5, y)); if (!isWide() && y + hh > MAP.H - 54 && (x + w > MAP.W - 140 || (x < 150 && !$('#againB').hidden))) y = MAP.H - 56 - hh;   /* clear of the two buttons */
-    for (var g = 0; g < 6; g++) { var o = put.filter(function (r) { return x < r.x + r.w + 4 && x + w > r.x - 4 && y < r.y + r.h + 3 && y + hh > r.y - 3; })[0]; if (!o) break; y = o.y + o.h + 4; if (y + hh > MAP.H - 5) y = o.y - hh - 4; }
-    put.push({ x: x, y: y, w: w, h: hh }); e.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; e.style.visibility = (t.x - c.x) * c.s + MAP.W / 2 < -40 || (t.x - c.x) * c.s > MAP.W / 2 + 40 || (t.y - c.y) * c.s + MAP.H / 2 < -40 || (t.y - c.y) * c.s > MAP.H / 2 + 40 ? 'hidden' : '';
+    x = Math.max(5, Math.min(MAP.W - w - 5, x)); y = Math.max(5, Math.min(MAP.H - hh - low, y));
+    for (var g = 0; g < 6; g++) { var o = put.filter(function (r) { return x < r.x + r.w + 4 && x + w > r.x - 4 && y < r.y + r.h + 3 && y + hh > r.y - 3; })[0]; if (!o) break; y = o.y + o.h + 4; if (y + hh > MAP.H - low) y = Math.min.apply(null, put.map(function (r) { return r.y; })) - hh - 4; }
+    put.push({ x: x, y: y, w: w, h: hh }); e.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; e.style.visibility = (t.x - c.x) * c.s + MAP.W / 2 < -260 || (t.x - c.x) * c.s > MAP.W / 2 + 260 || (t.y - c.y) * c.s + MAP.H / 2 < -260 || (t.y - c.y) * c.s > MAP.H / 2 + 260 ? 'hidden' : '';
   });
 }
 function cornerTag(k, txt, cls) { var p = signXY(T(G), k); return { x: p.x, y: p.y, side: [p.x - p.qx, p.y - p.qy], txt: txt, cls: cls }; }   /* beside the sign, on the side away from the road */
@@ -194,7 +196,7 @@ function ghost(p) {
   var g = $('#mGhost'), pa = $('#mPath'); if (!g) return; MAP.ghost = p; if (!p || p.to <= p.from) { g.innerHTML = ''; pa.innerHTML = ''; return; }
   var tk = T(G), ln = laneFor(p.i, p.to), q = tk.space(p.to, ln), col = COLS[G.cars[p.i].col].hex, k = MAP.cam ? Math.max(1, 34 / (92 * MAP.cam.s)) : 1;
   pa.innerHTML = '<path d="' + pathD(tk, p.from + .55, p.to - .3, ln) + '" stroke="#fff" stroke-width="15" stroke-dasharray="2 30"/><path d="' + pathD(tk, p.from + .55, p.to - .3, ln) + '" stroke="' + col + '" stroke-width="9" stroke-dasharray="2 30"/>';
-  g.innerHTML = '<g transform="translate(' + q.x + ' ' + q.y + ') rotate(' + q.a * 57.2958 + ')"' + (p.tap ? ' class="gtap" role="button" id="ghostCar"' : '') + '><rect x="' + (-tk.seg / 2 + 2) + '" y="-25" width="' + (tk.seg - 4) + '" height="50" rx="9" fill="#fff" fill-opacity=".55" stroke="' + col + '" stroke-width="5" stroke-dasharray="12 8"/><g class="cz" transform="scale(' + k + ')" opacity=".62">' + carBody(G.cars[p.i].col) + '</g></g>';
+  g.innerHTML = '<g transform="translate(' + q.x + ' ' + q.y + ') rotate(' + q.a * 57.2958 + ')"' + (p.tap ? ' class="gtap" id="ghostCar"' : '') + '><rect x="' + (-tk.seg / 2 + 2) + '" y="-25" width="' + (tk.seg - 4) + '" height="50" rx="9" fill="#fff" fill-opacity=".55" stroke="' + col + '" stroke-width="5" stroke-dasharray="12 8"/><g class="cz" transform="scale(' + k + ')" opacity=".62">' + carBody(G.cars[p.i].col) + '</g></g>';
 }
 function trail(i, a, b) { if (b <= a) return; $('#mTrail').insertAdjacentHTML('beforeend', '<path d="' + pathD(T(G), a, b, UI.vis[i].lane ? 1 : 0) + '" stroke="' + COLS[G.cars[i].col].hex + '" stroke-width="10" opacity=".45"/>'); }
 function clearTrails() { if ($('#mTrail')) $('#mTrail').innerHTML = ''; }

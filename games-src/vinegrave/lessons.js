@@ -23,6 +23,7 @@
     UI.fast = true;
     startGame('vs', { np: 2, lvl: 'easy', seed: sp.seed || 5 });
     if (sp.fix) sp.fix(G);
+    if (sp.stall) UI.stall = true;
     render();
     return new Promise(function (r) { setTimeout(r, 400); });
   }
@@ -119,7 +120,7 @@
     { id: 'market', title: 'Buy a card', par: 1, moves: function () { return L.n; },
       rule: 'Items cost coins. Each card shows its points, so check before you buy.',
       goal: 'Buy the card worth 2 points.',
-      setup: function () { return stack({ fix: function (g) {
+      setup: function () { return stack({ stall: true, fix: function (g) {
         g.p[0].res.coin = 3;
         g.row[0] = 'ledger'; g.row[1] = 'journal'; g.row[2] = 'pickaxe'; g.row[3] = 'sextant'; g.row[4] = 'canteen';
         g.p[0].hand = ['dread', 'dread', 'grant', 'trail', 'trail'];

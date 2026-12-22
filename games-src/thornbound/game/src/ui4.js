@@ -32,22 +32,28 @@ function renderHand(){const el=$('#handw');if(!el)return;const s=vs();
 const roadX=()=>{const x=innerHeight<820?0:40;document.documentElement.style.setProperty('--roadx',x+'px');return x}; // extra height the kingdom-card row gets on a portrait phone, so the paintings and names can be read
 // a Kingdom Card on the Great Road: its picture, its Council and its name
 const kcTile=n=>{const k=TB.kingdomInfo(n);return '<span class="kt" style="background-image:url('+((typeof PA!=='undefined'&&PA['kc'+String(n).padStart(2,'0')])||'')+')"><i class="ks s-'+k.suit+'">'+SUIT_N[k.suit]+'</i></span><span class="kn">'+esc(k.name)+'</span>'};
+// phone: the four cards everyone bids for lie on the table while you bid
+function bidRoadHTML(){if(!(G&&UI.V&&!UI.land&&!UI.desk&&((G.q&&G.q.kind==='bid')||(UI.card&&UI.card.kind==='event'&&UI.card.ev.t==='bids'))))return '';
+  return '<div class="bidroad" role="list" aria-label="You bid for these cards">'+UI.V.road.map(n=>n?'<button class="brc" role="listitem" data-a="kc" data-n="'+n+'" aria-label="'+esc(TB.kingdomInfo(n).name)+'"><span class="kt" style="background-image:url('+((typeof PA!=='undefined'&&PA['kc'+String(n).padStart(2,'0')])||'')+')"></span><span class="brn">'+esc(TB.kingdomInfo(n).name)+'</span></button>':'').join('')+'</div>'}
+// desktop: a Great Road card has one width while you bid and while you take (two per row; more rows only when there are cards to steal)
+const deskKcW=n=>Math.max(64,Math.min(168,Math.floor((innerHeight-470)/Math.max(2,Math.ceil(n/2))/1.25)));
+const kcGone=n=>'<span class="kcb gone" aria-hidden="true" style="width:'+deskKcW(n)+'px"></span>';   // a taken card leaves its place empty: the others do not move
 function roadRowHTML(s,M){const mv=M.mv;const take=mv.filter(m=>m.t==='take'),steal=mv.filter(m=>m.t==='steal');const V=UI.V;const items=[];
-  for(let i=0;i<V.road.length;i++){const kc=V.road[i];if(!kc)continue;items.push({kc,m:take.find(x=>x.kc===kc&&x.i===i)||null})}
+  for(let i=0;i<V.road.length;i++){const kc=V.road[i];if(!kc){if(UI.desk)items.push({gone:1});continue}items.push({kc,m:take.find(x=>x.kc===kc&&x.i===i)||null})}
   for(const m of take)if(m.dk!=null)items.push({kc:m.kc,m,deck:1});
   for(const m of steal)items.push({kc:m.kc,m,steal:1});
   if(!items.length)return '<div class="hand roadrow"></div>';
-  const W=Math.max(180,((UI.land?(($('#handw')||{}).clientWidth||innerWidth*.38):innerWidth))-12);const shortP=!UI.land&&!UI.desk&&innerHeight<620&&!(($('#act')||{}).childElementCount);const zone=cssPx('--ch',72)+12+(UI.land?0:roadX())+(shortP?44:0);let w=Math.max(34,Math.min(UI.land?60:72,Math.floor((zone-(shortP?60:innerHeight<600?40:34))/1.4308),Math.floor(W/items.length)-8));if(UI.desk)w=Math.max(items.length>4?48:70,Math.min(124,Math.floor((($('#road')||$('.gx-dock')||{}).clientWidth||W)/Math.max(4,items.length))-26));const rk=recK();
-  return '<div class="hand roadrow" role="list" aria-label="The Great Road">'+items.map(it=>{const m=it.m;const rec=m&&rk===m.k;const col=it.steal?fcol(m.s2):'';
+  const W=Math.max(180,((UI.land?(($('#handw')||{}).clientWidth||innerWidth*.38):innerWidth))-12);const shortP=!UI.land&&!UI.desk&&innerHeight<620&&!(($('#act')||{}).childElementCount);const zone=cssPx('--ch',72)+12+(UI.land?0:roadX())+(shortP?44:0);let w=Math.max(34,Math.min(UI.land?60:72,Math.floor((zone-(shortP?60:innerHeight<600?40:34))/1.4308),Math.floor(W/items.length)-8));const rk=recK();
+  return '<div class="hand roadrow" role="list" aria-label="The Great Road">'+items.map(it=>{if(it.gone)return kcGone(items.length);const m=it.m;const rec=m&&rk===m.k;const col=it.steal?fcol(m.s2):'';
     const att=m?(!(typeof tutOn==='function'&&tutOn())?'data-a="confirm" data-k="'+esc(m.k)+'"':'data-a="mv" data-k="'+esc(m.k)+'"'):'data-a="kc" data-n="'+it.kc+'"';
-    return '<button class="kcb'+(m?((rk&&!rec)?'':' glow'):' dim')+(rec?' rg':'')+(it.steal?' steal':'')+'" role="listitem" '+att+' data-n="'+it.kc+'" style="width:'+Math.min(UI.desk?168:104,Math.floor(W/items.length)-6)+'px'+(col?';--fc:'+col:'')+'"'+' aria-label="'+esc((it.steal?'Steal ':m?'Take ':'')+TB.kingdomInfo(it.kc).name)+'">'+kcTile(it.kc)+''+(it.steal?'<i class="stl">'+ico('x')+'</i>':'')+'</button>'}).join('')+'</div>'}
+    return '<button class="kcb'+(m?((rk&&!rec)?'':' glow'):' dim')+(rec?' rg':'')+(it.steal?' steal':'')+'" role="listitem" '+att+' data-n="'+it.kc+'" style="width:'+(UI.desk?deskKcW(items.length):Math.min(104,Math.floor(W/items.length)-6))+'px'+(col?';--fc:'+col:'')+'"'+' aria-label="'+esc((it.steal?'Steal ':m?'Take ':'')+TB.kingdomInfo(it.kc).name)+'">'+kcTile(it.kc)+''+(it.steal?'<i class="stl">'+ico('x')+'</i>':'')+'</button>'}).join('')+'</div>'}
 // desktop: the Great Road stays on the table above the hand (taking a card, when it is your turn, happens here)
 function renderDeskRoad(){const el=$('#road');if(!el)return;
   if(!UI.desk||!G||!UI.V||isPassing()||G.over){if(UI.desk){el.hidden=true;el.innerHTML='';el._h=''}return}
   el.hidden=false;const s=vs(),M=UI.bf;const st=$('#barstat .st-t');const ins=st?st.textContent:'';
   let row;if(M&&M.kind==='bidRes')row=roadRowHTML(s,M);
-  else{const V=UI.V;const pw=el.clientWidth||320,cols=2,ph=Math.max(180,(el.clientHeight||360)-40),rows=Math.ceil(4/cols);const w=Math.max(64,Math.min(168,Math.floor((pw-32-(cols-1)*14)/cols)-4,Math.floor((ph/rows-20)/1.25)));
-    row='<div class="hand roadrow" role="list" aria-label="The Great Road">'+V.road.map(n=>n?'<button class="kcb" role="listitem" data-a="kc" data-n="'+n+'" style="width:'+(w+4)+'px" aria-label="'+esc(TB.kingdomInfo(n).name)+'">'+kcTile(n)+'</button>':'').join('')+'</div>'}
+  else{const V=UI.V;const w=deskKcW(4);
+    row='<div class="hand roadrow" role="list" aria-label="The Great Road">'+V.road.map(n=>n?'<button class="kcb" role="listitem" data-a="kc" data-n="'+n+'" style="width:'+w+'px" aria-label="'+esc(TB.kingdomInfo(n).name)+'">'+kcTile(n)+'</button>':kcGone(4)).join('')+'</div>'}
   const h='<h4 class="dk-h">The Great Road</h4>'+row;if(el._h!==h){el._h=h;el.innerHTML=h}}
 // ---------------------------------------------------------------- the seats: score, hand and the face-down bid, along the top
 function renderRivals(){const el=$('#rivals');if(!el)return;if(!G||!UI.V)return;const V=UI.V;
