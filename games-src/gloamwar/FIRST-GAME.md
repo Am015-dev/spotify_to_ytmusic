@@ -30,8 +30,11 @@ Won and lost (`node tools/stage-sim.js`, real engine, rival on Normal)
 | Stage | Sensible play | Relic first, always | Armies only | Do nothing | Random orders | Decisions with a second good option |
 |---|---|---|---|---|---|---|
 | 1 (300 games) | 78% | 54% | 0% | 0% | 58% | 35 of 40 |
-| 2 (60 games) | 60% | 60% (no relic here) | 62% | 3% | 0% | 7 of 11 |
-| 3 (40 games) | 83% | 68% | 0% | 0% | 0% | 10 of 10 (one game) |
+| 2 (80 games) | 90% | (no relic here) | 90% | 8% | 3% | 16 of 18 (the orders shown on screen) |
+| 3 (40 games) | 88% | 68% | 0% | 0% | 0% | 11 of 11 (one game) |
 
-"Second good option" = another order within 15 points of the best one's win chance, 30 games played out per order. It also counts turns
+"Second good option" = another order within 15 points of the best one's win chance, 24 to 30 games played out per order. It also counts turns
 where everything still wins, so it is an upper limit. Stage 4 is the full game and was not simulated here.
+
+Checks: `node tools/first-play.js` plays the stages by tapping the screen, `node tools/fit-check.js` checks both his sizes and 1366x768.
+Open one stage directly: `?stage=1` to `?stage=4`.

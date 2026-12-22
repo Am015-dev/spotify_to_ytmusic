@@ -12,11 +12,11 @@
   var $ = function (s) { return document.querySelector(s); };
   var L = { n: 0, s: null };   // n = the player's own moves in this lesson (for par); s = car values at setup (judged against)
   var me = function () { return G.cars[0]; };
-  var ready = function () { return typeof G !== 'undefined' && typeof startGame === 'function' && typeof UI !== 'undefined' && typeof goalCard === 'function' && typeof commit === 'function' && !!window.GXST; };
+  var ready = function () { return typeof G !== 'undefined' && typeof startGame === 'function' && typeof UI !== 'undefined' && typeof commit === 'function' && !!window.GXST; };
   var until = function (f, ms) { var t0 = Date.now(); return new Promise(function (r) { (function w() { var ok = false; try { ok = f(); } catch (e) { } if (ok || Date.now() - t0 > ms) r(ok); else setTimeout(w, 60); })(); }); };
-  var settled = function () { return !!G && !UI.busy && !G.pend && (G.phase === 'plan' || !!G.over || !!me().fin) && !$('#bq') && !$('.slipq'); };
+  var settled = function () { return !!G && !UI.busy && !G.pend && (G.phase === 'plan' || !!G.over || !!me().fin) && !UI.asking; };
   var moved = function () { return me().pos - L.s.pos; };
-  var cardAt = function (j) { return function () { return document.querySelector('#hand .cd[data-i="' + j + '"]'); }; };
+  var cardAt = function (j) { return function () { return document.querySelector('#hand .cd[data-i="' + j + '"]') || document.querySelector('#goB'); }; };
   var gearBtn = function (g) { return function () { return document.querySelector('#gears .gb[data-g="' + g + '"]'); }; };
   var plays = function () { return L.n; };
 
@@ -30,20 +30,19 @@
   }
   function stage(o) {
     var c = G.cars[0];
-    c.deck = c.deck.concat(c.hand, c.disc).filter(function (x) { return x !== 'H'; });
+    c.deck = c.deck.concat(c.hand, c.disc, c.plan ? c.plan.cards : []).filter(function (x) { return x !== 'H'; });
     for (var k = 0; k < ENGINE0 - o.eng; k++) c.deck.push('H');
     c.hand = []; c.disc = []; c.plan = null; c.eng = o.eng; c.gear = o.gear; c.pos = o.pos; stackCards(c, o.hand, o.top);
-    UI.gear = c.gear; UI.sel = []; UI.touchedGear = 0; UI.boost = false; UI.swap = false;
+    UI.gear = c.gear; UI.sel = []; UI.touched = 0;
     o.rivals.forEach(function (r, i) {
       var x = G.cars[i + 1], heat = 0;
-      x.pos = r.pos; x.gear = 2; x.plan = null;
+      x.pos = r.pos; x.gear = 2; if (x.plan) x.hand = x.hand.concat(x.plan.cards); x.plan = null;
       [x.deck, x.hand, x.disc].forEach(function (a) { a.forEach(function (h) { if (h === 'H') heat++; }); });
       x.eng = ENGINE0 - heat;
       stackCards(x, r.cards.concat(['3', '4', '3', '4', '1']));
       var e2 = submitPlan(G, x.i, { gear: 2, idx: [0, 1], boost: false }); if (e2) console.warn('lesson rival plan', e2);
     });
-    G.cars.forEach(function (x, i) { UI.vis[i].p = x.pos; x.tie = i; });
-    UI.focus = 0; snapCam(); UI.redraw();
+    G.cars.forEach(function (x, i) { x.tie = i; }); freshVis(); drawRivals(); buildMap();
   }
   // every lesson: a fresh game, then the staged round, then the start values the judge compares against
   function setup(o) {
@@ -112,12 +111,10 @@
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }
     /* no UI.fast / AIDELAY here: this runs on every page load, and once made the whole game play at 15% of its step times */
-    // a lesson never shows the goal card: the race start runs at once, the saved game is not touched (the lesson game is not saved)
-    window.RRL = L;   // ui.js commit() counts moves into RRL.n and race.js goalCard() skips itself while a lesson runs
-    var hb = document.getElementById('howB'); if (hb && !document.getElementById('lessonsB')) { var lb = document.createElement('button'); lb.className = 'ghostb'; lb.id = 'lessonsB'; lb.textContent = 'Lessons'; lb.onclick = function () { GXST.picker(); }; hb.parentNode.insertBefore(lb, hb.nextSibling); }   // title screen entry
-    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lessons-open]'); if (b) { try { GX.close(); } catch (x) { } GXST.picker(); } });
-    GXST.init({ game: 'redline-rally', dock: (window.innerHeight >= 700 ? 'top' : undefined), scenarios: lessons, qParent: '.gx-bar',
-      keepClear: ['.gx-bar', '#panel', '#hand', '#acts', '#gears', '#goB', '#bq', '.slipq'], settled: settled });
+    
+    window.RRL = L;   // play.js commit() counts moves into RRL.n
+    GXST.init({ game: 'redline-rally', dock: undefined, scenarios: lessons, noBtn: true,
+      keepClear: ['.gx-bar', '#msg', '#mat', '#hand', '#gears', '#goB'], settled: settled });
     window.RRLessons = { open: function () { GXST.picker(); } };
   };
   setTimeout(go, 300);

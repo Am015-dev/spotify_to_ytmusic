@@ -2,7 +2,7 @@
    banner and ONE Continue button, previews before commit, score pops, windows, title, save. Rules live only in the engine (WH). */
 var WHP = (function () {
   'use strict';
-  var G = null, U = {}, P = {}, undo = null, aiPause = 0, aiCarry = [], aiCarryE = [], turnB = null, lastAct = null, aiWait = null, skipAI = false, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
+  var G = null, U = {}, P = {}, undo = null, aiPause = 0, aiCarry = [], aiCarryE = [], aiCells = null, turnB = null, lastAct = null, aiWait = null, skipAI = false, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
   var $ = function (s) { return document.querySelector(s); };
   var el = function (t, c, x) { return WHR.el(t, c, x); };
   var turbo = function () { return !!window.WH_TURBO; };
@@ -134,7 +134,7 @@ var WHP = (function () {
   function plan() {
     var P = { hex: {}, hand: {}, disp: {}, acts: {}, alt: [], choices: [], step: 1 };
     if (!G) return P;
-    if (aiWait) { P.step = 3; P.prompt = aiWait.who + "'s move"; P.sub = narrow() || aiWait.plain ? '' : aiWait.text; P.primary = { label: 'Tap to continue', fn: aiWait.go }; P.changed = aiWait.cells;
+    if (aiWait) { P.step = 3; P.prompt = aiWait.who + "'s move"; P.sub = narrow() || aiWait.plain ? '' : aiWait.text; P.primary = { label: 'Tap to continue', fn: aiWait.go }; P.changed = aiWait.cells; P.actor = aiWait.seat;
       P.alt = [{ label: 'Skip to my turn', fn: function () { skipAI = true; aiWait.go(); } }]; if (aiWait.tap) P.next = function () { aiWait.go(); }; return P; }
     if (G.over) { P.step = 3; P.prompt = 'The game is over'; P.primary = { label: 'See the result', fn: showEnd }; return P; }
     var t = top(); if (!t) return P;
@@ -162,7 +162,8 @@ var WHP = (function () {
       if (sug) {   // first-time friendly: one suggested starting hand (AI pick), one tap; picking your own is opt-in
         P.only = P.kept.concat(sug);
         P.prompt = 'Your starting hand';
-        P.sub = 'Picked for a strong start.';
+        var an0 = P.only.filter(function (c) { return (WH.CARD[c] || {}).type === 'animal'; }), sum0 = an0.reduce(function (a, c) { return a + WH.animalCost(G, H, WH.CARD[c]); }, 0);
+        P.sub = P.keepWhy = an0.length ? 'Marked: ' + (an0.length === 1 ? '1 animal' : an0.length + ' animals') + ' for ' + sum0 + ' money. You have ' + p.money : 'Marked: cards you can play early';
         P.primary = { label: 'Start with ' + (left === 1 ? 'this card' : 'these ' + left + ' cards'), fn: function () { if (window.WH_ORACLE) { sug.forEach(function (c) { WH_ORACLE({ t: 'keep', c: c }); }); return; } sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
         P.alt.push({ label: 'Choose my own', fn: function () { U.keepOwn = 1; render(); } });
       } else {
@@ -569,14 +570,15 @@ var WHP = (function () {
     if (!lines.length || t.k === 'keep') { timer = setTimeout(runAI, 0); return; }
     var pick = mv.t === 'act' && table() && !turbo() && !skipAI && !aiShots;   // the card the rival picks is its own step, then comes the result
     if (mv.t === 'act' && !pick && top() && top().seat === s && !G.over) { aiCarry = lines.map(function (l) { return l.replace(/^(\S+ )uses /, '$1uses '); }); aiCarryE = ents; timer = setTimeout(runAI, 0); return; }   // the action pick rides on its result: one stop per rival action
-    var cells = mv.cells || (mv.t === 'animal' && G.pl[s].bld[mv.home] ? G.pl[s].bld[mv.home].cells : []);
+    if (!pick && table() && !turbo() && !skipAI && tapMode() && top() && top().seat === s && top().k !== 'turn') { aiCarry = lines; aiCarryE = ents; if (mv.cells) aiCells = mv.cells; else if (mv.t === 'animal' && G.pl[s].bld[mv.home]) aiCells = G.pl[s].bld[mv.home].cells; timer = setTimeout(runAI, 0); return; }   // the small steps of one action are told together: a rival turn is two taps (its card, what came of it)
+    var cells = mv.cells || (mv.t === 'animal' && G.pl[s].bld[mv.home] ? G.pl[s].bld[mv.home].cells : aiCells || []); aiCells = null;
     sfx('ai');
     aiWait = { seat: s, who: seatName(s), text: pick ? seatName(s) + ' plays ' + WHR.actName(mv.a) + ', strength ' + str + '.' : window.WHD ? WHD.narrate(G, seatName(s), ents, lines) : lines.slice(0, 3).join('. '), plain: !!window.WHD, cells: cells, go: function () { aiWait = null; hideBanner(); runAI(); } };
     showBanner(aiWait);
     save();
     render();
-    var sp = speed(); if (opts.lesson && (sp === 'tap' || sp === 'fast')) sp = 'normal';   // lessons: the rival never asks for a pointless tap
-    if (table() && !turbo() && !skipAI && !opts.lesson && tapMode()) { aiWait.tap = true; render(); return; }   // no timer: each rival step waits for your tap
+    var sp = speed();
+    if (table() && !turbo() && !skipAI && tapMode()) { aiWait.tap = true; render(); return; }   // no timer: each rival step waits for your tap
     if (table() && !turbo() && !skipAI) { if (!aiT0) aiT0 = Date.now(); aiShots++; var ms = WHT.shotMs ? WHT.shotMs(mv) : WHT.aiDelay(); if (ms && (aiShots > 4 || Date.now() - aiT0 + ms > 9000)) ms = 1200; timer = setTimeout(aiWait.go, ms); return; }
     if (turbo() || sp === 'instant' || skipAI) timer = setTimeout(aiWait.go, 0);
     else if (sp === 'slow') timer = setTimeout(aiWait.go, 2200);
@@ -824,7 +826,7 @@ var WHP = (function () {
   function load(g, o) {
     if (!(o && (o.journey || o.lesson)) && window.WHJ && WHJ.quit) WHJ.quit();
     document.body.classList.remove('wh-titleon'); try { WHSFX.ambient(true); } catch (e) { }
-    opts = o || {}; G = g; window.G = G; U = {}; aiWait = null; brkPend = null; hideBanner(); clearTimeout(timer); aiPause = 0; turnB = null; aiCarryE = []; ['#wh-break', '#wh-beat', '#wh-event', '#wh-final'].forEach(function (q) { var e = $(q); if (e) e.remove(); });
+    opts = o || {}; G = g; window.G = G; U = {}; aiWait = null; brkPend = null; hideBanner(); clearTimeout(timer); aiPause = 0; turnB = null; aiCarry = []; aiCarryE = []; aiCells = null; ['#wh-break', '#wh-beat', '#wh-event', '#wh-final'].forEach(function (q) { var e = $(q); if (e) e.remove(); });
     var T = $('#wh-title'); if (T) T.hidden = true;
     try { GX.close(); } catch (e) { }
     render(); runAI();

@@ -2,8 +2,8 @@
 (function () {
   if (!window.GXS) return;
   var booted = function () { return typeof startGame === 'function' && typeof UI !== 'undefined' && typeof VG !== 'undefined'; };
-  var calm = function () { try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } return new Promise(function (r) { setTimeout(r, 500); }); };
-  GXS.boardOpen = function () { if (!booted()) return; UI.fast = true; try { GXH.setEnabled(true); } catch (e) { } startGame('vs', { np: 2, lvl: 'normal', seed: 5 }); };
+  var calm = function () { return new Promise(function (r) { setTimeout(r, 500); }); };
+  GXS.boardOpen = function () { if (!booted()) return; UI.fast = true; startGame('vs', { np: 2, lvl: 'normal', seed: 5 }); };
   GXS.add({ id: 'vg-board', name: 'Board: your first turn', ask: 'Can you see the map, market and hand?', seed: 5, when: booted,
     setup: function () { UI.fast = true; startGame('vs', { np: 2, lvl: 'normal', seed: 5 }); return calm(); },
     checks: [{ kind: 'visible', sel: '#map .site', name: 'a dig site' }, { kind: 'visible', sel: '#row .cd', name: 'a market card' }, { kind: 'visible', sel: '#hand .cd', name: 'a hand card' }, { kind: 'visible', sel: '#track', name: 'research track' }, { kind: 'visible', sel: '#pawns .pawn.mine', name: 'your explorer pawn' },
@@ -22,5 +22,5 @@
     checks: [{ kind: 'play', name: 'buy', snap: function () { return { c: G.p[0].res.coin }; }, steps: [{ sel: '#row .cd.glow' }, { sel: '#gobtn' }], idle: function () { return !UI.busy; }, verify: function (b) { return G.p[0].res.coin < b.c || 'coins unchanged'; } }] });
   GXS.add({ id: 'vg-result', name: 'Result: score breakdown', ask: 'Can you read every score row?', seed: 3, when: booted,
     setup: function () { UI.fast = true; startGame('vs', { np: 3, lvl: 'normal', seed: 3 }); var n = 0; while (G.phase === 'play' && n++ < 4000) VG.apply(G, VAI.choose(G, 'easy')); render(); showResult(); return calm(); },
-    checks: [{ kind: 'visible', sel: '#rs .rplayers', name: 'totals' }, { kind: 'visible', sel: '#rs .tbtn', name: 'Play again' }, { kind: 'fn', name: 'breakdown sits behind Details (closed)', fn: function () { var d = document.querySelector('#rs .rdet'); return !!(d && !d.open && d.querySelector('.rcats')) || 'details missing or open'; } }] });
+    checks: [{ kind: 'visible', sel: '#rs .rplayers', name: 'totals' }, { kind: 'visible', sel: '#rs .tbtn', name: 'Play again' },{ kind: 'fn', name: 'every kind of points has a row', fn: function () { return document.querySelectorAll('#rs .sct tr').length === 9 || 'rows'; } }] });
 })();

@@ -17,8 +17,9 @@ RNG kept in the game state (`G.seed`), so the same seed and the same moves alway
 | `test/scenarios.test.js` | The `?scn=` states and all 12 story chapters (normal and easier) replayed through the engine: scripted solutions succeed, wrong moves (gap, gold, 4 gems, unaffordable jewel, move after the end) are refused. |
 | `test/sim.js` | 20,580 seeded self-play games (random, greedy, the AI at easy/normal/hard, mixed). After every move: token and Favour conservation, no negative counts, at most 3 kept, at most 10 tokens at the end of a turn, points = sum of jewel and patron points, scores never go down, a legal move (or pass) always exists, every game ends within 400 turns. Prints games per second and balance stats; fails if the AI beats random less than 95% of the time. |
 | `test/hint.js` | At every decision point of N games the hint plan is legal step by step, applies without error, and its words name the same gems, board spaces (row, column) and jewel the move uses. |
+| `test/rival-turn.js` | Browser, real speed, about 60 s: the rival's turn plays without any stop, each move is said with its reason and rests; his changes stay marked with the real differences until my first move; Show again changes nothing in the game; tap, Skip, the three speeds. |
 
-Only browser use: a smoke test at phone size (load, start, one tap move, no page errors, no overlaps).
+Other browser use: a smoke test at phone size (load, start, one tap move, no page errors, no overlaps).
 
 ## When a test fails
 A seed is printed. Rerun that one game with `test/bots.js` and the seed to reproduce it. If a rule change is meant to change results,

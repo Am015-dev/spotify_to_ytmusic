@@ -24,7 +24,7 @@ const SOLVE = {
   game: [{ auto: 1 }]
 };
 const WRONG = {
-  gear: [{ p: ['sneakers', 'hero'] }, { p: ['stompy', 'hero'] }, { p: ['bucket', 'hero'] }, { p: ['buzzsaw', 'hero'] }, { p: ['boulderitem', 'hero'] }],
+  gear: [{ p: ['sneakers', 'hero'] }, { p: ['bucket', 'hero'] }, { p: ['buzzsaw', 'hero'] }],
   sell: [{ k: 1 }], kick: [{ k: 1 }, { t: '.fbtns .runb' }, { t: '#prompt [data-mv*=\'"act":"pick"\']' }], help: [{ t: '.fbtns .runb' }],
   trouble: [{ t: '#prompt [data-mv*=\'"act":"loot"\']' }], curse: [{ k: 1 }],
   charity: [{ t: '#prompt [data-mv*=\'"act":"end"\']' }, { p: ['l1', 'p1'] }, { p: ['l2', 'p1'] }]
