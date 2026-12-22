@@ -4,8 +4,8 @@ var D = {};
 // ---- heroes: [armour, hit points, speed, surge value]
 D.HEROES = {
   fighter: { nm: 'Berta', role: 'Miner', ac: 17, hp: 8, sp: 5, sv: 4, cards: ['sure', 'rush', 'grit', 'again', 'lunch'], ab: 'Iron stomach', abt: '+5 on the die to shake off poison.' },
-  cleric: { nm: 'Anselm', role: 'Priest', ac: 16, hp: 8, sp: 5, sv: 4, cards: ['glow', 'ward', 'thunder', 'hymn', 'word'], ab: 'Kind hands', abt: 'Whoever is healed on his tile also stops being poisoned or dazed.' },
-  paladin: { nm: 'Isaude', role: 'Guard', ac: 17, hp: 8, sp: 6, sv: 4, cards: ['stand', 'dare', 'oath', 'palm', 'clear'], ab: 'Steady heart', abt: 'A surge spent on her tile heals 1 more.' },
+  cleric: { nm: 'Marit', role: 'Priest', ac: 16, hp: 8, sp: 5, sv: 4, cards: ['glow', 'ward', 'thunder', 'hymn', 'word'], ab: 'Kind hands', abt: 'Whoever is healed on her tile also stops being poisoned or dazed.' },
+  paladin: { nm: 'Aldous', role: 'Old guard', ac: 17, hp: 8, sp: 6, sv: 4, cards: ['stand', 'dare', 'oath', 'palm', 'clear'], ab: 'Steady heart', abt: 'A surge spent on his tile heals 1 more.' },
   rogue: { nm: 'Fitch', role: 'Lock mender', ac: 14, hp: 8, sp: 6, sv: 4, cards: ['lucky', 'jab', 'whirl', 'roll', 'fury'], ab: 'Second wind', abt: 'A 20 on his tile turns Fury face up again.' },
   wizard: { nm: 'Sefa', role: 'Star reader', ac: 14, hp: 6, sp: 6, sv: 3, cards: ['arc', 'frost', 'ball', 'mirror', 'ember'], ab: 'Far hand', abt: 'She opens doors from anywhere on the tile.' }
 };
@@ -64,7 +64,7 @@ D.TILES = [
 D.TILE = {}; D.TILES.forEach(function (t) { D.TILE[t.id] = t; });
 D.TILE['start-a'] = { id: 'start-a', exits: 'NESW', arrow: '', mark: [1, 1], walls: [], pillars: [], name: 'Way in', room: 'start', dir: 'S', feat: [['stairs', 3, 1]] };
 D.TILE['start-b'] = { id: 'start-b', exits: 'NESW', arrow: '', mark: [2, 1], walls: [], pillars: [], name: 'Way in', room: 'start', dir: 'S', feat: [['stairs', 0, 1]] };
-D.TILE.bell = { id: 'bell', exits: 'ESW', arrow: 'white', mark: [2, 1], walls: [], pillars: [[0, 0], [3, 0]], name: 'Bell cave', room: 'bell', dir: 'S', feat: [['bell', 1, 0]] };
+D.TILE.bell = { id: 'bell', exits: 'ESW', arrow: 'white', mark: [2, 1], walls: [], pillars: [[0, 0], [3, 0]], name: 'Bell cave', room: 'hoard', dir: 'S', feat: [['gold', 2, 0]] };
 // ---- encounters. k: attack | event | curse | env | hazard | trap. who: me | tile | near (within 1) | all. b as above, 5th = condition on a miss
 var C = function (id, k, nm, txt, o) { o = o || {}; o.id = id; o.k = k; o.nm = nm; o.txt = txt; return o; };
 D.ENC = [
@@ -131,6 +131,13 @@ D.ITEMS = [
   I('picks', 'Lock Picks', '+4 when you try to stop a trap.', { trap: 4 })
 ];
 D.ITEM = {}; D.ITEMS.forEach(function (c) { D.ITEM[c.id] = c; });
+// ---- which scene of art.js a card shows (no two of a deck alike where the scenes last)
+var P = function (t) { var o = {}; t.split(' ').forEach(function (x) { var a = x.split(':'); o[a[0]] = a[1]; }); return o; };
+D.PIC = {
+  power: P('sure:cleave rush:charge grit:smash again:aid lunch:heal glow:fire ward:guard thunder:sun hymn:aid word:shout stand:guard dare:shout oath:smash palm:heal clear:focus lucky:throw jab:stab whirl:whirl roll:vanish fury:cleave arc:bolt frost:ice ball:missile mirror:focus ember:fire'),
+  encounter: P('bomb:blind bolt:arrows blast:lightning tremor:pendulum quake:chains spores:mushrooms lurker:ambush grasp:walls arrow:spikes steam:gas reek:fog wire:web spray:flames dream:sleep ghost:ghost fester:glyph leap:bats heat:candle stray:tracks swap:mirror hurry:patrol mend:rest thief:thief lost:lost call-deep:mine call-tusk:statue call-scale:snakes call-odd:altar scream:door seen:goldtrap strap:weak jinx:illluck rage:witch dread:bones shakes:curse marked:whisper snipers:net alarm:roar ring:cage glowwall:flood cavein:cavein vapour:gas darts:arrows boulder:boulder blades:pendulum oiled:chains'),
+  treasure: P('sword1:sword sword2:crown amulet:amulet banner:shield buckler:round boots:boots bracers:bracers gloves:gloves hammer:mace charm:clover pearl:orb salve:potion salts:bag tonic:bluepotion swift:goblet ringstar:ring staff:staff book:book edge:dagger fang:horn picks:key')
+};
 // ---- levels: surges are the published dial. The adventure is ours: at = where the bell tile lies in the stack (first, last), chief = his hit points for 1 to 5 heroes
 D.LEVELS = { easy: { nm: 'Easy', surges: 3, at: [4, 6] }, normal: { nm: 'Normal', surges: 2, at: [5, 7] }, hard: { nm: 'Hard', surges: 1, at: [6, 8] } };
 D.ADV = { bell: { nm: 'The Stolen Bell', goal: 'Find the bell. Beat Chief Skrit.', size: 13, chief: [3, 4, 7, 9, 10] } };

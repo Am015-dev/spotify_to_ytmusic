@@ -48,7 +48,7 @@ const GLOSS=[
  ['pledges',/\bBond\b/,'Bond Council','One of the three Councils. Cards Governed here bring your spent Supporters back to you.'],
  ['journey',/\bJourney\b/,'Journey','An Autumn action, once a round. Send away a hand card that shows Lore. Gain that much Lore.'],
  ['council',/\bCouncils?\b/,'Council','Three Councils (Purse, Veil, Bond). Cards with votes placed there give you a lasting benefit every round.'],
- ['attrition',/\bAttrition\b/,'Attrition','Empty deck on a draw? Your discard pile becomes the new deck. Your hand size drops by one (never below 3).'],
+ ['attrition',/\bempty deck\b/i,'Empty deck','Nothing left to draw? Your discard pile becomes the new deck. Your hand size drops by one (never below 3).'],
  ['favour',/\b(Kingdom's )?Favour\b/,'Kingdom\'s Favour','A disc you claim at the Market Cross. While you hold it, use your faction\'s Favour power (three uses). If Influence is tied when the game ends, the holder wins. It does not decide Clash ties.'],
  ['order track',/\bOrder Track\b/,'Order Track','The turn order. Each round, the player with the most Influence goes first. The last player chooses the Clash order. Players tied on Influence swap places: whoever was lower goes first.'],
  ['winter',/\bWinter\b/,'Winter','The end of a round. Heralds go home. Supporters on the map go to the Lost Pile. Played cards go to the discard pile.'],
@@ -60,7 +60,7 @@ const GLOSS=[
  ['rally',/\bRally\b/,'Rally','An Autumn ability. Return some of your Active cards to your hand, before Winter.'],
  ['deploy',/\bDeploy\b/,'Deploy','An Autumn ability. Put a card from your hand face up next to a region, where it stays Active.'],
  ['lost pile',/\bLost Pile\b/,'Lost Pile','Where Eliminated cards and spent Supporters go. They do not come back when your deck is reshuffled.'],
- ['hand size',/\bhand size\b/i,'Hand size','Draw up to this many cards each round. You start at 6. Attrition lowers it.'],
+ ['hand size',/\bhand size\b/i,'Hand size','Draw up to this many cards each round. You start at 6. An empty deck lowers it.'],
  ['occupier',/\boccup(ier|ying|ies|y)\b/i,'Occupier','The card tucked under a Kingdom Card (your bid card). It cannot fight. A rival can steal the Kingdom Card with a stronger bid. Then your bid card comes back to your hand.'],
  ['exhausted',/\bExhausted\b/,'Exhausted','A used Tactic. It cannot be used again unless something refreshes it.'],
  ['heir',/\bHeirs?\b/,'Heir','Your strongest basic card (Strength 10), the one you start with. Some cards and Kingdom Cards give Heirs extra powers.'],
@@ -78,7 +78,7 @@ const GLOSS=[
  ['eliminate',/\b[Ee]liminat(e|es|ed|ion)\b/,'Eliminated','Removed from a Clash before the count? The card goes to the Lost Pile. Resilient cards go to the Discard Pile. Deadly cards eliminate opposing cards at Night.'],
  ['active',/\bActive\b/,'Active','A face-up card next to a region. Only Active cards fight and use their powers.'],
  ['hq',/\bHQ\b/,'HQ','A Site of Power card that is a permanent power. Once bought, it stays in front of you. It never goes to your hand.'],
- ['discard pile',/\bDiscard Pile\b/,'Discard Pile','Your used cards. When your deck runs out, Discard becomes your new deck (Attrition).'],
+ ['discard pile',/\bDiscard Pile\b/,'Discard Pile','Your used cards. When your deck runs out, Discard becomes your new deck, and your hand size drops by one.'],
  ['vote',/\bvotes?\b/i,'Vote','The gavel number on a card. Votes count in a Council when you Govern with the card.'],
  ['supply',/\bSupply\b/,'Supply','What you own: your Influence, Lore and permanent cards.'],
  ['herald reward',/\bHerald Reward\b/,'Herald Reward','Claim the location where your Herald stands. Gain +1 Influence, and take 1 from every rival Herald on it.'],
@@ -152,7 +152,7 @@ function coachFor(s,mv,rm){UI._coachShown=null;if(!isGuided()||!G.q||UI.cfg.tuto
     if(k==='herald'){const riv=G.pl.find(p=>p.seat!==s&&p.herald>=0);return {title:STEPN(3,'Place your Herald'),pulse:1,noRec:1,text:'Win the region where your Herald stands and claim its location. Gain +1 Influence, and take 1 from each rival Herald there.'+(riv&&rm?' The Court is on '+LOCN[riv.herald]+': join it.':'')}}
     if(k==='place'){const n=UI.V.reg.reduce((a,R2)=>a+R2.down.filter(id=>id>=0&&ownerOf(id)===s).length,0);
       return {title:STEPN(4,'Hide a card at each region'),pulse:1,noRec:1,text:'Card '+Math.min(3,n+1)+' of 3, hidden until the Clash. '+(rm?nm(rm.id)+' to '+REG[rm.r]+(cinfo(rm.id).archetype==='heir'?': your strongest card where both Heralds wait.':'.'):'Choose a card for each region.')}}
-    if(q.t==='menu'&&menuPhase(q)==='Spring'){const sent=G.pl[s].supp.r[1]>0;return {title:STEPN(5,'Send Supporters'),pulse:1,noRec:1,text:sent?'Two Supporters stand with your Heir. Now tap Done with Spring.':'Each Supporter you send adds +1 Strength in a region\'s first Clash. It is gone after this round. Send 2 to the Crossroads to back your Heir.'}}
+    if(q.t==='menu'&&menuPhase(q)==='Spring'){const sent=G.pl[s].supp.r[1]>0;return {title:STEPN(5,'Send Supporters'),pulse:1,noRec:1,text:sent?'Two Supporters stand with your Heir. Now tap Go to the Clashes.':'Each Supporter you send adds +1 Strength in a region\'s first Clash. It is gone after this round. Send 2 to the Crossroads to back your Heir.'}}
     if(k==='clashOrder')return {title:STEPN(6,'The Clashes'),pulse:1,noRec:1,text:'You are last in turn order. You choose the first region to fight. Any order works: take the suggested one.'};
     if(q.t==='menu'&&menuPhase(q)==='Day')return {title:STEPN(6,'The Clash in '+(G.clash?REG[G.clash.r]:'a region')),pulse:1,noRec:1,text:'The cards are face up: the box shows each side\'s Strength. Later you can use Day powers here. For now, tap Done and the Clash is fought.'};
     if(k==='location')return {title:'You won: claim a location',pulse:1,noRec:1,text:'Pick one of the region\'s two locations.'+(rm?' '+whyFor(s,rm):'')};
@@ -206,7 +206,7 @@ function titleArtSvg(){return '<svg viewBox="0 0 1200 800" preserveAspectRatio="
  '<g fill="#2a1a10" opacity=".9"><path d="M0 800 L0 700 C60 690 120 720 180 705 L240 800Z"/><path d="M1200 800 L1200 690 C1140 684 1080 716 1010 700 L960 800Z"/></g>'+
  '<rect width="1200" height="800" filter="url(#tpaint)" fill="#fff" opacity="'+(UI.lowGfx?0:1)+'"/></svg>'}
 function hasSave(){const s=loadSave();return s&&s.G&&!s.G.over?s:null}
-function showStart(){try{GX.close()}catch(e){}closePop(true);hideGloss();const el=$('#start');el.hidden=false;document.body.classList.add('in-start');if(!NET.on){if(UI.joinCode&&!UI.linkShown){UI.linkShown=1;UI.sv='online'}else UI.sv=UI.onl&&UI.sv==='online'?'online':'title'}UI.cfgOpen=false;renderStart();
+function showStart(){if(UI.replay)replayEnd(1);try{GX.close()}catch(e){}closePop(true);hideGloss();const el=$('#start');el.hidden=false;document.body.classList.add('in-start');if(!NET.on){if(UI.joinCode&&!UI.linkShown){UI.linkShown=1;UI.sv='online'}else UI.sv=UI.onl&&UI.sv==='online'?'online':'title'}UI.cfgOpen=false;renderStart();
   const f=$('#start .tbtn.go,#start .sbtn.big');if(f)try{f.focus({preventScroll:true})}catch(e){}}
 // painted key art (desktop + phone) over the drawn scene, which stays as the fallback while it loads
 function titleArt(){return titleArtSvg()+'<picture><source media="(max-aspect-ratio:4/5)" srcset="media/title-phone.webp"><img class="tkey" src="media/title.webp" alt="" draggable="false" onerror="this.remove()"></picture>'}
