@@ -18,7 +18,7 @@ What is still our own (card, place, guardian and idol lists; a few step points) 
 - **A9** Card row in round 1: 5 items and 1 artifact.
 - **A10** 12 helpers in three stacks of 4, silver side up.
 - **A11** Temple tiles: six stacks (11, 6, 6, 2, 2, 2), each as high as there are players.
-- **A12** 18 extras for the first: one per player waits in the temple, one on most stones, two stones only with 4 players.
+- **A12** 18 extras for the first: one per player waits in the temple, one on most stones; step 7 only with 3 or more, two stones only with 4 players.
 - **A13** Component counts: 40 items, 35 artifacts, 19 Dread, 15 guardians, 10 ruin tiles, 6 deep ruin tiles.
 - **A14** The Dread supply holds what the starting decks do not use.
 
@@ -105,7 +105,9 @@ What is still our own (card, place, guardian and idol lists; a few step points) 
 - **I1** You pay the bridge you cross. Prices, step by step.
 - **I2** You only reach stones joined to yours: from the right stone of step 1 only the right one of step 2.
 - **I3** The notebook never passes the magnifier; the same step is fine.
-- **I4** The magnifier gets a coin on steps 1 and 6, a compass on steps 2, 3, 4, 5 and 7.
+- **I4** The magnifier gets a coin on step 1, a compass on steps 2, 3, 4, 5 and 7, a card on step 6.
+- **I13** The notebook on steps 5 to 7: 3 compasses, an artifact for nothing, a guardian beaten for nothing. Its points: 0, 1, 2, 4, 6, 8, 10.
+- **A15** Travel signs of the ruins on the first side: Jeep, Jeep, Boat, Boat twice; deep ruins two Jeeps or two Boats.
 - **I5** The notebook hires a helper on steps 1 and 2 and trains one to gold on steps 3 and 4.
 - **I6** Only the first marker on a stone takes its extra; the step effect is for everyone, after the price is paid.
 - **I7** Temple by order of arrival: 23, 21, 20, 19 points.
@@ -141,4 +143,25 @@ What is still our own (card, place, guardian and idol lists; a few step points) 
 - **K4** Level = how many of its five acting tiles are the bold ones: 0, 2 or 5.
 - **K5** It scores its marker, temple tiles, guardians, cards and idols (a double idol 2), never Dread.
 
-TOTAL 100
+## N. The second side of the board
+
+- **N1** Travel signs of its ruins: Jeep, Jeep, Boat, Boat, Jeep, two Boots, Plane, Boat; deep: two Jeeps, Boot and Plane, Jeep and Boat, two Boats.
+- **N2** Prices of its climb, step by step.
+- **N3** Its points: magnifier 1, 2, 3, 4, 5, 10, 15, then the temple; notebook 0, 3, 4, 5, 8, 12, 15.
+- **N4** Step 4 costs an idol that is not in a shrine; it leaves the game with its 3 points.
+- **N5** There the magnifier rescues a helper from a stack of one per player: silver, tired, the others stay in order.
+- **N6** Steps 6 and 7 give the magnifier a Dread card in the play area; the notebook draws a card and gets a jewel.
+- **N7** On step 7 each marker picks one of 2 extras (3 with 3 or 4 players); only that one goes.
+- **N8** Its temple tiles: a compass and 2 tablets | a jewel | a coin and an arrowhead.
+
+## P. Cards that look at a stack
+
+- **P1** An item for 3 less: the top card of the item stack can be bought too, also when nothing in the row can.
+- **P2** The same for artifacts; if you refuse, the card stays on the stack.
+- **P3** Look at the top 3 of your deck, keep one, put one back on top, the rest is played without effect.
+- **P4** Draw one or two cards from the bottom of your deck: of two you keep one, the other is played without effect.
+- **P5** The item beside the moon marker is dropped, then you take any dropped item for nothing, under your deck.
+- **P6** The next hidden ruin of the stack gives its goods and goes to the bottom; no guardian, no idol.
+- **P7** The same with a deep ruin, for a compass.
+
+TOTAL 117

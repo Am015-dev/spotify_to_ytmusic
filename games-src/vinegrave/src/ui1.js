@@ -10,8 +10,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const phone = () => innerWidth < 760 || innerHeight > innerWidth;
 const inLesson = () => !!(window.GXST && GXST.active && GXST.active());
 // ---------------------------------------------------------------- words
-const PL = { coin: 'coins', compass: 'compasses', tablet: 'tablets', arrow: 'arrowheads', jewel: 'jewels' };
-const rw = (k, n) => Math.abs(n) === 1 ? V.RNAME[k] : PL[k];
+const PL = { idol: 'idols', coin: 'coins', compass: 'compasses', tablet: 'tablets', arrow: 'arrowheads', jewel: 'jewels' };
+const rw = (k, n) => Math.abs(n) === 1 ? V.RNAME[k] || k : PL[k];
 const resWords = r => Object.keys(r).map(k => r[k] + ' ' + rw(k, r[k])).join(' and ');
 const pts = n => n + (Math.abs(n) === 1 ? ' point' : ' points');
 const cap1 = t => t.replace(/^./, c => c.toUpperCase());
@@ -35,7 +35,7 @@ const goods = (r, sign) => Object.keys(r).filter(k => r[k]).map(k => `<span clas
 const price = r => Object.keys(r).filter(k => r[k]).map(k => `<span class="g"><b>${r[k]}</b>${ic(k)}</span>`).join('');
 function effHTML(ops) {   // an effect with the real tokens
   const w = t => `<span class="g"><b>${t}</b></span>`, one = o => o.per ? goods(o.g) + w('per ' + (o.per === 'idol' ? 'idol' : 'guardian')) : o.g ? goods(o.g) : o.p ? w('pay') + price(o.p) + '<em>:</em>' : o.pt ? w('pay') + o.pt.map(x => ic(x)).join('') + '<em>:</em>' : o.d ? w('draw ' + o.d) : o.x ? w('drop 1') : o.u ? w('use up 1') + (o.u.length ? '<em>:</em>' + o.u.map(one).join('') : '')
-    : o.tv ? o.tv.map(x => ic(x)).join('') : o.r ? `<span class="g"><b>climb</b>${ic('note')}</span>` : o.rd ? w('climb −') + price(o.rd) : o.b ? w(o.o >= 9 ? 'free artifact' : (o.b === 'i' ? 'item −' : 'artifact −') + o.o) : o.fd ? w('free trip') : o.mv != null ? w('move on') : o.act ? w(o.act + ' camps') : o.beat ? w('beat') + ic('guard') : o.as ? w('hire') + ic('help') : o.up ? w('train') + ic('help') : o.rf ? w('wake') + ic('help') : o.use ? w('ask') + ic('help') : o.ex ? w('once:') : o.two ? w('pick 2 of ' + o.two.length) : o.or ? o.or.map(x => x.map(one).join('')).join('<em>or</em>') : '';
+    : o.tv ? o.tv.map(x => ic(x)).join('') : o.r ? `<span class="g"><b>climb</b>${ic('note')}</span>` : o.rd ? w('climb −') + price(o.rd) : o.res ? w('rescue') + ic('help') : o.fear ? catPic('dread') : o.look ? w(o.look > 1 ? 'look ' + o.look : 'draw 1') : o.peek ? w('look') + `<i class="ic">${PIC.hidden(o.peek, 0)}</i>` : o.dug ? w('old item') : o.b ? w(o.o >= 9 ? 'free artifact' : (o.b === 'i' ? 'item −' : 'artifact −') + o.o) : o.fd ? w('free trip') : o.mv != null ? w('move on') : o.act ? w(o.act + ' camps') : o.beat ? w('beat') + ic('guard') : o.as ? w('hire') + ic('help') : o.up ? w('train') + ic('help') : o.rf ? w('wake') + ic('help') : o.use ? w('ask') + ic('help') : o.ex ? w('once:') : o.two ? w('pick 2 of ' + o.two.length) : o.or ? o.or.map(x => x.map(one).join('')).join('<em>or</em>') : '';
   return (ops || []).map(one).join('');
 }
 function cardHTML(id, o) {
@@ -68,7 +68,7 @@ function movesFor(k, x) {
 }
 // ---------------------------------------------------------------- what this turn could become: every state my free actions lead to (cards that draw are left out, nobody knows what comes)
 const mkey = m => m.t === 'dig' || m.t === 'disc' ? 's' + m.s : m.t === 'beat' ? 'b' + m.s : m.t === 'buy' ? 'r' + m.r : m.t === 'res' ? m.k + m.n : m.t === 'temple' ? 't' + m.k : '';
-const draws = ops => (ops || []).some(o => o.d || o.x || o.b || o.rf || o.u || o.r || o.rd || (o.or && o.or.some(draws)));
+const draws = ops => (ops || []).some(o => o.d || o.x || o.b || o.look || o.peek || o.dug || o.res || o.rf || o.u || o.r || o.rd || (o.or && o.or.some(draws)));
 function reach() {
   const none = { now: {}, by: {}, max: {} }; if (!myTurn() || G.q) return none; const s = UI.view, key = turnKey() + JSON.stringify(G.p[s].res) + G.p[s].hand.join() + G.p[s].trav.join() + G.p[s].helpers.map(h => +h.used).join('') + G.row.join(); if (reach.k === key) return reach.v;
   const R = { now: {}, by: {}, max: Object.assign({}, G.p[s].res) }, Q = [{ H: VG.sim(G), q: [] }], late = [], seen = {};   // late: ways that spend an idol, only when nothing cheaper leads there
@@ -81,8 +81,9 @@ function reach() {
   reach.k = key; return (reach.v = R);
 }
 // what is missing for a price, and where to get it now
-function lack(cost, tr) { const me = G.p[UI.view], L = {}; Object.keys(cost || {}).forEach(k => { if (me.res[k] < cost[k]) L[k] = cost[k] - me.res[k]; }); if (tr && tr.length && !VG.payPlan(G, UI.view, tr, (cost && cost.coin) || 0)) L.trip = tr; return L; }
+function lack(cost, tr) { const me = G.p[UI.view], L = {}; Object.keys(cost || {}).forEach(k => { const n = k === 'idol' ? VG.loose(me) : me.res[k]; if (n < cost[k]) L[k] = cost[k] - n; }); if (tr && tr.length && !VG.payPlan(G, UI.view, tr, (cost && cost.coin) || 0)) L.trip = tr; return L; }
 function sources(k) {
+  if (k === 'idol') return ['a hidden ruin'];   // only one outside a shrine can be paid
   const me = G.p[UI.view], o = [], gives = ops => (ops || []).some(x => (x.g && x.g[k]) || (x.or && x.or.some(gives))); if (me.idols.some(d => !d.used) && me.idols.filter(d => d.used).length < V.SLOTS && V.SHRINE.some(z => gives(z.ops))) o.push('an idol in a shrine');
   me.hand.forEach(id => { if (gives(V.CARDS[id].ops) && o.indexOf(V.CARDS[id].name) < 0) o.push(V.CARDS[id].name); }); me.helpers.forEach(h => { if (!h.used && gives(V.HELP[h.id][h.gold ? 'g' : 's'])) o.push(V.HELP[h.id].name); });
   if (me.ex) G.sites.forEach((x, i) => { if (x.tile && V.SITE[x.tile].rew[k] && VG.freeSite(G, UI.view, i)) o.push('the ' + V.SITE[x.tile].name); }); G.row.forEach(id => { if (id && V.CARDS[id].t === 'art' && gives(V.CARDS[id].ops)) o.push(V.CARDS[id].name + ' at the stall'); });
@@ -95,30 +96,31 @@ const SPOT = {
   p: { 0: [[8.6, 74], [23.6, 75], [38.6, 74], [53.6, 75], [68.4, 74]], 1: [[10, 53], [28.6, 54], [47.2, 53], [65.8, 54], [10, 32.5], [28.6, 33.5], [47.2, 32.5], [65.8, 33.5]], 2: [[10, 10.5], [28.6, 11.5], [47.2, 10.5], [65.8, 11.5]] },
   l: { 0: [[7.5, 74], [22, 76], [36.5, 74], [51, 76], [65.5, 74]], 1: [[9.5, 53], [27, 54.5], [44.5, 53], [62, 54.5], [12.5, 32.5], [30, 34], [47.5, 32.5], [65, 34]], 2: [[9.5, 11.5], [27, 13], [44.5, 11.5], [62, 13]] } };
 const HILL = { p: .755, l: .735 };
-const stoneAt = (r, n) => { const N = V.TRACK[r].sp.length, L = CH.o === 'l', y = r === 0 ? 96 : r === V.TOP ? (L ? 11 : 9) : 96 - r * (L ? 10.3 : 10.6) - (r === V.TOP - 1 ? 0 : 0); return [r === V.TOP ? 50 : (L ? 42 : 50) + (N === 1 ? 0 : (n - (N - 1) / 2) * (N === 3 ? 27 : 42)) + (r % 2 && N < 3 ? 5 : N < 3 ? -5 : 0), y]; };
+const stoneAt = (r, n) => { const N = V.bd(G).TRACK[r].sp.length, L = CH.o === 'l', y = r === 0 ? 96 : r === V.TOP ? (L ? 11 : 9) : 96 - r * (L ? 10.3 : 10.6) - (r === V.TOP - 1 ? 0 : 0); return [r === V.TOP ? 50 : (L ? 42 : 50) + (N === 1 ? 0 : (n - (N - 1) / 2) * (N === 3 ? 27 : 42)) + (r % 2 && N < 3 ? 5 : N < 3 ? -5 : 0), y]; };
 const CH = { w: 0, h: 0, o: 'p', sw: 0 };
 function spotOf(i) { const x = G.sites[i], n = G.sites.filter((y, j) => j < i && y.lvl === x.lvl).length; return SPOT[CH.o][x.lvl][n] || [35, 40]; }
 function drawChart() {
   const c = $('#chart'), w = c.clientWidth, h = c.clientHeight; if (!w || !h || (CH.w === w && CH.h === h)) return;
   CH.w = w; CH.h = h; CH.o = w > h * 1.15 ? 'l' : 'p'; c.classList.toggle('land', CH.o === 'l');
   CH.sw = CH.o === 'l' ? Math.min(w * .118, h * .188) : Math.min(w * .146, h * .148); c.style.setProperty('--sw', CH.sw.toFixed(1) + 'px');
+  const C = G.side === 2 ? ['#8fc9c4', '#f3dfb0', '#e6cf94', '#d3b173', '#bf8f5f', '#c9c0c6', '#e3dbe0'] : ['#a9dcea', '#f7e6b4', '#d3e6a4', '#b7d98c', '#9ccb7c', '#ecd9a6', '#f4e6be']; c.classList.toggle('far', G.side === 2);   // the far shore: red earth and grey rock
   const e = PIC.el, k = PIC.pack, Y = f => (h * f).toFixed(0), X = f => (w * f).toFixed(0), u = CH.sw / 170, shore = CH.o === 'l' ? .85 : .835; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const wob = (y, n, a) => { let d = ''; for (let i = 0; i <= n; i++) { const x = w * i / n, yy = h * y + (i % 2 ? a : -a); d += (i ? `S${(x - w / n * .5).toFixed(0)} ${yy.toFixed(0)} ` : 'L') + `${x.toFixed(0)} ${yy.toFixed(0)}`; } return d; };
   const band = (y, n, a, f, st) => `<path d="M0 -20${wob(y, n, a).replace('L', 'V').replace(/^V0 /, 'L0 ')}V-20Z" fill="${f}" stroke="${st || 'none'}" stroke-width="3"/>`;
-  let s = `<rect width="${w}" height="${h}" fill="#a9dcea"/>`;
+  let s = `<rect width="${w}" height="${h}" fill="${C[0]}"/>`;
   for (let i = 0; i < w / 60; i++) { const x = rnd() * w, y = h * (shore + .05 + rnd() * (.95 - shore)); s += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}q8 -6 16 0t16 0" fill="none" stroke="#fff" stroke-width="2.5" opacity=".75"/>`; }
-  s += band(shore + .018, 9, 7, '#d8f0f0') + band(shore, 9, 7, '#f7e6b4', '#d9bf83') + band(shore - .1, 7, 8, '#d3e6a4') + band(.635, 8, 9, '#b7d98c') + band(.22, 7, 8, '#9ccb7c');
+  s += band(shore + .018, 9, 7, '#d8f0f0') + band(shore, 9, 7, C[1], '#d9bf83') + band(shore - .1, 7, 8, C[2]) + band(.635, 8, 9, C[3]) + band(.22, 7, 8, C[4]);
   // trails between the rows, dashed like on a chart; a stream from the hills to the beach
   const P = SPOT[CH.o], ln = (a, b) => `<path d="M${X(a[0] / 100)} ${Y(a[1] / 100)}Q${X((a[0] * .3 + b[0] * .7) / 100)} ${Y((a[1] * .6 + b[1] * .4) / 100)} ${X(b[0] / 100)} ${Y(b[1] / 100)}" fill="none" stroke="#fff6d8" stroke-width="${Math.max(3, 7 * u)}" stroke-dasharray="${2 + 8 * u} ${5 + 12 * u}" stroke-linecap="round" opacity=".95"/>`;
   s += '<g class="trails">'; P[0].forEach((a, i) => { s += ln(a, P[1][Math.min(3, i)]); }); P[1].forEach((a, i) => { s += ln(a, i < 4 ? P[1][i + 4] : P[2][i - 4]); }); s += '</g>';
   // the hill under the climb
   const hx = HILL[CH.o];
-  s += `<path d="M${X(hx)} ${Y(1.02)}Q${X(hx - .015)} ${Y(.6)} ${X(hx + .02)} ${Y(.34)}Q${X(hx + .04)} ${Y(-.02)} ${X(1.02)} ${Y(-.04)}V${Y(1.02)}Z" fill="#ecd9a6" stroke="#c9ad72" stroke-width="3"/><path d="M${X(hx + .03)} ${Y(1.02)}Q${X(hx + .02)} ${Y(.66)} ${X(hx + .045)} ${Y(.42)}Q${X(hx + .06)} ${Y(.12)} ${X(1.02)} ${Y(.1)}V${Y(1.02)}Z" fill="#f4e6be"/>`;
+  s += `<path d="M${X(hx)} ${Y(1.02)}Q${X(hx - .015)} ${Y(.6)} ${X(hx + .02)} ${Y(.34)}Q${X(hx + .04)} ${Y(-.02)} ${X(1.02)} ${Y(-.04)}V${Y(1.02)}Z" fill="${C[5]}" stroke="#c9ad72" stroke-width="3"/><path d="M${X(hx + .03)} ${Y(1.02)}Q${X(hx + .02)} ${Y(.66)} ${X(hx + .045)} ${Y(.42)}Q${X(hx + .06)} ${Y(.12)} ${X(1.02)} ${Y(.1)}V${Y(1.02)}Z" fill="${C[6]}"/>`;
   // small plants only where no place, plate or step stands
   const all = [].concat(P[0], P[1], P[2]).map(a => [w * a[0] / 100, h * a[1] / 100]); let n = 0;
   for (let t = 0; t < 500 && n < (CH.o === 'l' ? 46 : 16); t++) { const x = rnd() * w * (hx - .02), y = h * (.05 + rnd() * (shore - .16)); if (all.some(a => Math.abs(a[0] - x) < CH.sw * .62 && y > a[1] - CH.sw * .6 && y < a[1] + CH.sw * .95)) continue; n++; const kk = (.16 + .42 * u) * (.8 + rnd() * .5), r = rnd(); s += `<g opacity=".8" stroke="#4b3626" stroke-width="2" stroke-linejoin="round">${r < .45 ? k.tree(x, y, kk, y < h * .32 ? '#5a9d55' : '#79b661') : r < .7 ? k.palm(x, y, kk) : k.fern(x, y, kk * 1.2, '#7cb65c')}</g>`; }
   // the climb: a dotted line under the stepping stones
-  const tx = f => X(hx + .012 + (1 - hx - .012) * f / 100); s += '<g class="climbline">'; for (let r = 1; r <= V.TOP; r++) V.TRACK[r].sp.forEach((z, n) => z.from.forEach(f => { const a = stoneAt(r - 1, f), b = stoneAt(r, n); s += `<path d="M${tx(a[0])} ${Y(a[1] / 100)}L${tx(b[0])} ${Y(b[1] / 100)}" stroke="#b98a52" stroke-width="${Math.max(4, 11 * u)}" stroke-linecap="round" opacity=".6"/>`; })); s += '</g>';
+  const tx = f => X(hx + .012 + (1 - hx - .012) * f / 100); s += '<g class="climbline">'; for (let r = 1; r <= V.TOP; r++) V.bd(G).TRACK[r].sp.forEach((z, n) => z.from.forEach(f => { const a = stoneAt(r - 1, f), b = stoneAt(r, n); s += `<path d="M${tx(a[0])} ${Y(a[1] / 100)}L${tx(b[0])} ${Y(b[1] / 100)}" stroke="#b98a52" stroke-width="${Math.max(4, 11 * u)}" stroke-linecap="round" opacity=".6"/>`; })); s += '</g>';
   $('#land').innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`;
   const tr = $('#track'); tr.style.left = (hx + .012) * 100 + '%'; tr.style.width = (1 - hx - .012) * 100 + '%';
 }
@@ -155,12 +157,12 @@ function render() {
 // the climb: stones, bridges, who stands where; the extra for the first lies on its stone
 function renderClimb(L, me, S, RC) {
   const nx = {}, sf = {}, tb = $('#track'), w = tb.clientWidth || 90; ['g', 'n'].forEach(k => VG.steps(G, UI.view, k).forEach(z => { const id = z.r + '.' + z.n; if (RC.now[k + z.n]) nx[id] = 1; else if (RC.by[k + z.n]) sf[id] = 1; })); if (L.some(m => m.t === 'temple')) nx['8.0'] = 1;
-  let h = ''; for (let r = 0; r <= V.TOP; r++) V.TRACK[r].sp.forEach((z, n) => {
+  let h = ''; for (let r = 0; r <= V.TOP; r++) V.bd(G).TRACK[r].sp.forEach((z, n) => {
     const at = stoneAt(r, n), id = r + '.' + n, t = G.tiles[id], mk = G.p.map((p, i) => (p.glass === r && (p.gs === n || r === V.TOP) ? `<i class="mk mg" data-p="${i}">${PIC.glass(HEX[i])}</i>` : '') + (p.note === r && p.ns === n ? `<i class="mk nb" data-p="${i}">${PIC.note(HEX[i])}</i>` : '')).join('') + (G.rival && G.rival.row === r && (G.rival.rs === n || r === V.TOP) ? `<i class="mk mg">${PIC.glass(GREY)}</i>` : '');
-    h += `<span class="st${r === V.TOP ? ' top' : r === 0 ? ' base' : ''}${nx[id] ? ' nx' : sf[id] ? ' sf' : ''}${UI.rung['r' + id] ? ' rung' : ''}" data-r="${id}" style="left:${at[0]}%;top:${at[1]}%">${r === V.TOP ? PIC.temple() : t != null ? '<span class="xt">' + tileHTML(V.TILES[t]) + '</span>' : ''}<span class="mks">${mk}</span></span>`;
+    h += `<span class="st${r === V.TOP ? ' top' : r === 0 ? ' base' : ''}${nx[id] ? ' nx' : sf[id] ? ' sf' : ''}${UI.rung['r' + id] ? ' rung' : ''}" data-r="${id}" style="left:${at[0]}%;top:${at[1]}%">${r === V.TOP ? PIC.temple() : G.side === 2 && r === 4 && G.rescue.length ? '<span class="xt">' + PIC.help(V.HELP[G.rescue[0]].job) + '</span>' : G.side === 2 && r === 7 && G.seven.length ? '<span class="xt">' + tileHTML(V.TILES[G.seven[0]]) + '</span>' : t != null ? '<span class="xt">' + tileHTML(V.TILES[t]) + '</span>' : ''}<span class="mks">${mk}</span></span>`;
     if (r && !phone()) { const f = stoneAt(r - 1, z.from[Math.floor((z.from.length - 1) / 2)]); h += `<span class="br" style="left:${at[0]}%;top:${at[1] + (r === V.TOP ? 7.4 : 5)}%">${Object.keys(z.c).map(k => `<span class="g">${z.c[k] > 1 ? '<b>' + z.c[k] + '</b>' : ''}${ic(k)}</span>`).join('')}</span>`; }
   });
-  if (!phone()) for (let r = 1; r <= V.TOP; r++) h += `<span class="lv" style="top:${stoneAt(r, 0)[1]}%"><b>${r === V.TOP ? templeVP() : V.GLASS_VP[r]}</b></span>`;
+  if (!phone()) for (let r = 1; r <= V.TOP; r++) h += `<span class="lv" style="top:${stoneAt(r, 0)[1]}%"><b>${r === V.TOP ? templeVP() : V.bd(G).GLASS_VP[r]}</b></span>`;
   tb.innerHTML = h; tb.className = (Object.keys(nx).length ? 'glow' : Object.keys(sf).length ? 'soft' : '') + (S.k === 'track' ? ' sel' : '');
 }
 const tileHTML = o => o[0].g ? (phone() ? ic(Object.keys(o[0].g)[0]) : goods(o[0].g)) : o[0].d ? ic('card', 'draw a card') : o[0].x ? catPic('dread') : ic('help', 'wake a helper');
@@ -169,7 +171,7 @@ const turnKey = () => G.turns + ':' + G.round + ':' + G.p[UI.view].hand.length +
 const WHYL = { research: 'climb', temple: 'temple', idols: 'idols', guards: 'guardians', cards: 'cards', fear: 'less Dread' };
 const heap = p => V.RES.reduce((a, k) => a + p.res[k], 0);
 const SRC = [['research', 'glass', 'Climb'], ['temple', 'temple', 'Temple'], ['idols', 'idol', 'Idols'], ['guards', 'guard', 'Guards'], ['cards', 'card', 'Cards'], ['fear', 'dread', 'Dread']];
-function sourcesOf(s) { if (s === -2) { const c = V.GLASS_VP[Math.min(7, G.rival.row)], cl = G.rival.row >= V.TOP ? VG.rivalScore(G) - G.rival.vp : c; return { research: cl, temple: 0, idols: 0, guards: 0, cards: G.rival.vp, fear: 0 }; } const z = Object.assign({}, VG.score(G, s)); z.idols += z.slots; return z; }
+function sourcesOf(s) { if (s === -2) { const c = V.bd(G).GLASS_VP[Math.min(7, G.rival.row)], cl = G.rival.row >= V.TOP ? VG.rivalScore(G) - G.rival.vp : c; return { research: cl, temple: 0, idols: 0, guards: 0, cards: G.rival.vp, fear: 0 }; } const z = Object.assign({}, VG.score(G, s)); z.idols += z.slots; return z; }
 function table() {   // every player with points and the reason of the leader
   const P = G.p.map((p, i) => ({ i, sc: sourcesOf(i), n: VG.score(G, i).total })).concat(G.rival ? [{ i: -2, sc: sourcesOf(-2), n: VG.rivalScore(G) }] : []);
   const top = P.slice().sort((a, b) => b.n - a.n), lead = top[1] && top[0].n > top[1].n ? top[0] : null; let why = '';
@@ -189,9 +191,9 @@ function goals(H, s) {
   const me = H.p[s], T = [], tok = (k, n) => Array.from({ length: n }, (x, i) => ({ k, ok: (k === 'idol' ? me.idols.filter(d => !d.used).length : me.res[k]) > i })), cost = c => [].concat.apply([], Object.keys(c).map(k => tok(k, c[k]))), lacks = g => g.need.filter(z => !z.ok).length;
   const trip = (tr, c) => { const ok = !!VG.payPlan(H, s, tr, c.coin || 0); return tr.map(k => ({ k, ok, trip: 1 })); }, out = me.ex ? [] : [{ k: 'ex', ok: false }];
   let hid = H.sites.map((x, i) => ({ x, i })).filter(z => !z.x.tile); const lv = hid.some(z => z.x.lvl === 1) ? 1 : 2; hid = hid.filter(z => z.x.lvl === lv).map(z => Object.assign(z, { tr: trip(z.x.cost, {}) })); const can = hid.filter(z => z.tr[0].ok);
-  if (hid.length) T.push({ k: 'ruin', aim: 'idols', nm: lv === 1 ? 'Ruin' : 'Deep ruin', verb: 'discover a ' + (lv === 1 ? 'ruin' : 'deep ruin'), need: tok('compass', V.DISC[lv]).concat((can[0] || hid[0]).tr, out), vp: lv === 1 ? 3 : 6, more: '<span class="mo">+ gift</span>', lit: (can.length ? can : hid).map(z => 's' + z.i) });
-  if (me.glass < V.TOP) { const Z = VG.steps(H, s, 'g').map(z => ({ z, need: cost(z.cost) })).sort((a, b) => lacks(a) - lacks(b)), r = me.glass + 1, B = V.GLASS_VP; if (Z[0]) T.push({ k: 'climb', aim: 'research', nm: 'Climb', verb: r === V.TOP ? 'enter the temple' : 'climb to step ' + r, need: Z[0].need, vp: (r === V.TOP ? VG.V.TEMPLE_ARRIVE[Math.min(3, H.templeOrder.length)] : B[r]) - B[r - 1], more: r === V.TOP ? '' : `<span class="mo">top ${V.TEMPLE_ARRIVE[Math.min(3, H.templeOrder.length)]}</span>`, lit: Z.map(q => 'r' + r + '.' + q.z.n) }); }
-  else { const Z = V.TEMPLE.map((t, k) => ({ k, t, need: cost(t.cost) })).filter(q => H.temple[q.k] > 0).sort((a, b) => lacks(a) - lacks(b) || b.t.vp - a.t.vp)[0]; if (Z) T.push({ k: 'climb', aim: 'temple', nm: 'Temple', verb: 'take a temple tile', need: Z.need, vp: Z.t.vp, more: '', lit: ['r' + V.TOP + '.0'] }); }
+  if (hid.length) T.push({ k: 'ruin', aim: 'idols', nm: lv === 1 ? 'Ruin' : 'Deep ruin', verb: 'discover a ' + (lv === 1 ? 'ruin' : 'deep ruin'), need: tok('compass', V.DISC[lv]).concat(me.ex ? (can[0] || hid[0]).tr : out), vp: lv === 1 ? 3 : 6, more: '<span class="mo">+ gift</span>', lit: (can.length ? can : hid).map(z => 's' + z.i) });
+  if (me.glass < V.TOP) { const Z = VG.steps(H, s, 'g').map(z => ({ z, need: cost(z.cost) })).sort((a, b) => lacks(a) - lacks(b)), r = me.glass + 1, B = V.bd(G).GLASS_VP; if (Z[0]) T.push({ k: 'climb', aim: 'research', nm: 'Climb', verb: r === V.TOP ? 'enter the temple' : 'climb to step ' + r, need: Z[0].need, vp: (r === V.TOP ? V.TEMPLE_ARRIVE[Math.min(3, H.templeOrder.length)] : B[r]) - B[r - 1], more: r === V.TOP ? '' : `<span class="mo">top ${V.TEMPLE_ARRIVE[Math.min(3, H.templeOrder.length)]}</span>`, lit: Z.map(q => 'r' + r + '.' + q.z.n) }); }
+  else { const Z = V.bd(G).TEMPLE.map((t, k) => ({ k, t, need: cost(t.cost) })).filter(q => H.temple[q.k] > 0).sort((a, b) => lacks(a) - lacks(b) || b.t.vp - a.t.vp)[0]; if (Z) T.push({ k: 'climb', aim: 'temple', nm: 'Temple', verb: 'take a temple tile', need: Z.need, vp: Z.t.vp, more: '', lit: ['r' + V.TOP + '.0'] }); }
   const gd = H.sites.map((x, i) => ({ x, i })).filter(z => z.x.guard && VG.mine(z.x, s)).map(z => { const g = V.GUARD[z.x.guard]; return { k: 'guard', aim: 'guards', id: z.x.guard, nm: 'Guardian', verb: 'beat the ' + g.name.replace(/^The /, ''), need: cost(g.cost).concat(trip(g.tr, g.cost)), vp: V.GUARD_VP, more: '', lit: ['s' + z.i] }; }).sort((a, b) => lacks(a) - lacks(b))[0];
   if (gd) T.push(gd);
   else { const R = H.row.map((id, r) => ({ id, r })).filter(z => z.id).map(z => Object.assign(z, { need: cost(VG.cardCost(z.id)) })), ok = R.filter(z => !lacks(z)), c = R.slice().sort((a, b) => lacks(a) - lacks(b) || a.need.length - b.need.length)[0]; if (c) { const P = (ok.length ? ok : [c]).map(z => V.CARDS[z.id].vp), lo = Math.min(...P), hi = Math.max(...P); T.push({ k: 'card', aim: 'cards', nm: 'Stall', verb: 'buy ' + (ok.length > 1 ? 'one of ' + ok.length + ' cards' : 'a card'), need: c.need, vp: lo === hi ? hi : lo + '–' + hi, more: '', lit: (ok.length ? ok : [c]).map(z => 'm' + z.r) }); } }
@@ -255,7 +257,7 @@ function setHeap(k, n) { const b = $(`[data-rn="${k}"]`); if (!b) return; b.text
 function tell(s) { $('#dock').classList.toggle('tell', s != null); $('#sayp').innerHTML = s == null ? (UI.got || []).slice(-2).map(z => `<button type="button" class="gotc" data-a="gotcard" data-id="${z.id}" style="--c:${z.s >= 0 ? HEX[z.s] : GREY}" aria-label="${esc(short(z.s))} bought ${esc(V.CARDS[z.id].name)}">${PIC.obj(z.id)}</button>`).join('') : PIC.pawn(s === -2 ? GREY : HEX[s]); }   // a move being played: the line fills the ideas' room, with the pawn of who moves
 function say(t, sub) { $('#prompt').innerHTML = `<b>${esc(t)}</b>${sub ? ` <span>${esc(sub)}</span>` : ''}`; }
 const GOODW = { coin: 'coin', compass: 'compass', tablet: 'tablet', arrowhead: 'arrow', jewel: 'jewel', idol: 'idol', card: 'card', helper: 'help', point: 'star' };
-const tokens = t => esc(t).replace(/([+−]\d+) (coin|compass|tablet|arrowhead|jewel|idol|card|helper|point)(?:e?s)?[,.]?/g, (a, n, w) => `<span class="g"><b>${n}</b>${ic(GOODW[w], w)}</span>`);   // the resting line says gains with the pieces themselves
+const tokens = t => esc(t).replace(/([+−]\d+) (coin|compass|tablet|arrowhead|jewel|idol|card|helper|point)(?:e?s)?,?/g, (a, n, w) => `<span class="g"><b>${n}</b>${ic(GOODW[w], w)}</span>`);   // the resting line says gains with the pieces themselves
 function situation(L, me) {   // one line about the table, never which button to press
   const gi = G.sites.findIndex(x => x.guard && VG.mine(x, UI.view)); if (UI.tip) return UI.tip; if (UI.lastR) return UI.lastR;
   if (gi >= 0) return V.GUARD[G.sites[gi].guard].name + ' stands beside your explorer.'; const main = L.filter(m => !m.free && m.t !== 'pass').length; if (!me.ex && me.hand.length < 2) return 'Your explorers are out. Spend what you have, then pass.'; return main < 3 ? 'Not much left this round. Goods stay with you.' : 'Any free actions, then one main action.';
@@ -264,7 +266,7 @@ function renderSay(L, q, me) {
   const over = G.phase === 'over', mine = myTurn(), ps = L.find(m => m.t === 'pass'); let acts = '';
   $('#dock').classList.toggle('mine', mine && !over); const ac = VG.actor(G); tell(mine || over ? null : UI.showing != null ? UI.showing : ac === -1 ? UI.view : ac);
   if (over) { say('The expedition is over.'); acts = '<button type="button" class="btn go" data-a="showres">See the result</button>'; }
-  else if (q) say({ exile: 'Drop one card for good.', or: q.d.two ? 'Pick two, one after the other.' : 'Choose one.', use: 'Use up one card from your hand.', buy: 'Pick a card from the stall. It is cheaper now.', site: 'Pick a free place. This trip costs nothing.', from: 'Which explorer moves on?', to: 'Where does your explorer go?', act: 'Pick a camp. You get its goods.', beat: 'Pick the guardian you beat.', step: 'Pick a step.', hire: 'Pick your new helper.', skill: 'Whose skill do you use?', up: 'Who gets trained to gold?', wake: 'Who is ready again?', tile: 'You are in the temple. Pick an extra.' }[q.h] || 'Choose.');
+  else if (q) say({ exile: 'Drop one card for good.', or: q.d.two ? 'Pick two, one after the other.' : 'Choose one.', use: 'Use up one card from your hand.', rescue: 'A lost explorer. Who joins you?', look: 'Your own deck. Keep one.', back: 'One may go back on top.', dug: 'Any dropped item, for nothing.', buy: 'Pick a card from the stall. It is cheaper now.', site: 'Pick a free place. This trip costs nothing.', from: 'Which explorer moves on?', to: 'Where does your explorer go?', act: 'Pick a camp. You get its goods.', beat: 'Pick the guardian you beat.', step: 'Pick a step.', hire: 'Pick your new helper.', skill: 'Whose skill do you use?', up: 'Who gets trained to gold?', wake: 'Who is ready again?', tile: 'You are in the temple. Pick an extra.' }[q.h] || 'Choose.');
   else if (mine) {
     say('Your turn.', situation(L, me)); if (UI.lastR && !UI.tip) $('#prompt span').innerHTML = tokens(UI.lastR);
     if (canUndo()) acts += `<button type="button" class="btn sq" data-a="undo" aria-label="Take my last move back" title="Take back">${SYM('undo')}</button>`;
