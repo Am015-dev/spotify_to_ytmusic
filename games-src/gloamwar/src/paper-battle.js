@@ -32,7 +32,7 @@ X.scenery=(o,W,H,hy,B0)=>{const r=REG[B0.to],n=r.nat||'n',me=T2.me(),right=B0.ds
   return{back:h,front,top:o.top,x:o.x,w:o.w,u}};
 /* ---- figures of the battle: larger, on their own tab, and his turned round with the lamp still at the upper left ---- */
 const FS=(wide()?3.3:1.9)*dp;Object.keys(X.FOLK).forEach(k=>{X.def('b-'+k,()=>X.fig(k,1),FS*X.FOLK[k].s);X.def('bm-'+k,()=>X.fig(k,1),FS*X.FOLK[k].s,1)});
-const swap=e=>{e.querySelectorAll('.bside use').forEach(q=>{const k=(q.getAttribute('href')||'').slice(4),he=q.closest('.bside').classList.contains('he');if(!X.FOLK[k])return;const g=document.createElementNS(SVGNS,'g');if(he)g.setAttribute('transform','scale(-1,1)');g.innerHTML=X.figImg(k,(he?'bm-':'b-')+k,he);q.replaceWith(g)})};
+const swap=e=>{e.querySelectorAll('.bside use').forEach(q=>{const he=q.closest('.bside').classList.contains('he'),id=(q.closest('.bf')||{dataset:{}}).dataset.f,f=T2.bs&&T2.bs[he?'he':'me'].find(z=>z.id===id),k=f&&f.ch&&X.leader(f.ch)||(q.getAttribute('href')||'').slice(4);if(!X.FOLK[k])return;const g=document.createElementNS(SVGNS,'g');if(he)g.setAttribute('transform','scale(-1,1)');g.innerHTML=X.figImg(k,(he?'bm-':'b-')+k,he);q.replaceWith(g)})};
 /* ---- my hand ---- */
 const palmArt=s=>({w:260,h:130,l:()=>{const k=s==='D'?C.skin:X.parts.pale,c=s==='D'?C.lapis:C.wine;return [[84,14,-9],[108,4,-3],[132,8,3],[155,18,9]].map(q=>G(q[0]+11,66,q[2],B([[-10,6,1],[-10.5,-50+q[1]],[0,-60+q[1]],[10.5,-50+q[1]],[10,6,1]],k,{f:[0,-60,0,6],h:2.4}))).concat(B([[74,58,1],[128,50],[184,58,1],[186,86],[168,112,1],[96,112,1],[74,88]],k,{f:[90,60,170,110],h:3}),B([[78,60,1],[56,50],[42,34],[28,36],[30,54],[52,78],[82,94,1]],k,{h:3}),P([[88,102],[176,102],[186,132],[78,132]],c,{f:[88,117,176,117],h:3}),L('M88 108H176',C.gold,5,{h:1.2}))}});
 ['D','G'].forEach(s=>X.def('hand-'+s,()=>palmArt(s),1.3*dp));
@@ -40,9 +40,16 @@ X.palm=s=>'<svg viewBox="0 0 260 120" aria-hidden="true">'+X.img('hand-'+s,0,0,2
 /* ---- the comic page: letters, page and posters come from paper-page.js ---- */
 const fieldKey=(n,W,H,hy)=>{const k='field-'+[n,W,H].join('-');if(!X.known[k])X.def(k,()=>X.field(W,H,hy,n),Math.min(dp,2.5));return k};
 const poster=(k,he)=>{const H=innerHeight-(wide()?306:319),f=X.FOLK[k],s=H*(wide()?.8:.58)/(k==='shade'?300:f.ay),key='p-'+(he?'m':'')+k+H;if(!X.known[key])X.def(key,()=>X.fig(k,0),s*dp,he?1:0);return[key,s]};
-const top=F=>{const a=F.filter(f=>!f.dead),l=a.filter(f=>f.k==='hero')[0]||a.filter(f=>f.k==='lead')[0];if(l)return l.t;const c={};a.forEach(f=>c[f.t]=(c[f.t]||0)+1);return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]};
+const top=F=>{const a=F.filter(f=>!f.dead),l=a.filter(f=>f.k==='hero')[0]||a.filter(f=>f.k==='lead')[0];if(l)return l.ch&&X.leader(l.ch)||l.t;const c={};a.forEach(f=>c[f.t]=(c[f.t]||0)+1);return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]};
+const turnNow=()=>root.G?root.G.turn:0;
 const num=n=>['No one','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][n]||n;
-const quip=(n,m,att,B0)=>{const c=T2.me()==='G';if(B0.siege||B0.shut)return att?'You knock with a ram. Nobody says "come in".':'They knock with a ram. You are not at home.';if(n>=m*2)return num(n)+' against '+String(num(m)).toLowerCase()+'. Try to look modest.';if(m>=n*2)return num(m)+' against '+String(num(n)).toLowerCase()+'. '+(n===1?'The one is not impressed.':'They brought too few chairs.');if(c)return 'Daylight again. Somebody hold the parasol.';return att?'The plan is simple: forward, and mind the plume.':'They came at noon. They regret the noon.'};
+const say=(l,B0)=>l[(turnNow()+B0.to.length)%l.length];
+const quip=(n,m,att,B0)=>{const low=k=>String(num(k)).toLowerCase(),court=T2.me()==='G';
+  if(B0.siege||B0.shut)return say(att?['You knock with a ram. Nobody says "come in".','The door is thick. So is the ram.']:['They knock with a ram. You are not at home.','The walls hold. The neighbours complain.'],B0);
+  if(n>=m*2)return say([num(n)+' against '+low(m)+'. Try to look modest.','They counted you twice. It did not help.'],B0);
+  if(m>=n*2)return say([num(m)+' against '+low(n)+'. '+(n===1?'The one is not impressed.':'They brought too few chairs.'),'A good day to be brave. Or quick.'],B0);
+  if(court)return say(['Daylight again. Somebody hold the parasol.','Bite first, bow later.'],B0);
+  return say(att?['The plan is simple: forward, and mind the plume.','Everybody charges. Somebody forgot the map.']:['They came at noon. They regret the noon.','Hold the line. And the soup.'],B0)};
 X.splash=(el,Q,B0)=>{const sc=el.querySelector('.bscene'),W=innerWidth,H=parseInt(getComputedStyle(sc).getPropertyValue('--fh')),me=T2.me(),big=wide(),att=B0.as===me,a=top(Q.me),b=top(Q.he);if(!a||!b||!H)return;
   const n=Q.me.filter(f=>f.k==='reg'||f.k==='elite').length,m=Q.he.filter(f=>f.k==='reg'||f.k==='elite').length,pk=X.pageKey(me),word=B0.siege||B0.shut?'BONK!':/shade/.test(a+b)?'SWOOSH!':/raider|rider/.test(a+b)?'CRASH!':'KLANG!';
   if(!X.known['word-'+word])X.def('word-'+word,()=>X.word(word),(big?1.5:.62)*dp);
@@ -51,11 +58,11 @@ X.splash=(el,Q,B0)=>{const sc=el.querySelector('.bscene'),W=innerWidth,H=parseIn
   const d=document.createElement('div');d.className='pcs';d.style.height=H+'px';d.innerHTML='<img alt="" class="pg" data-pc="'+pk+'" src="'+(X.url(pk)||BLANK)+'">'+crowd(Q.me,0)+crowd(Q.he,1)+fig(a,0)+fig(b,1)+'<img alt="'+word+'" class="wd" data-pc="word-'+word+'" src="'+(X.url('word-'+word)||BLANK)+'"><p class="ln">'+quip(n,m,att,B0)+'</p>';
   sc.insertBefore(d,sc.querySelector('.bscroll'));X.soon([...d.querySelectorAll('[data-pc]')].map(e=>e.dataset.pc).sort((x,y)=>'pwb'.indexOf(x[0])-'pwb'.indexOf(y[0])));const end=X.endSplash=()=>{X.endSplash=null;clearTimeout(X.sT);d.classList.add('go');setTimeout(()=>d.remove(),420)};d.onclick=e=>{e.stopPropagation();end()};if(!X.hold)X.sT=setTimeout(()=>X.endSplash===end&&end(),3200);T2.sfx('horn')};
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-let last=null;
+let last=null,told='';   /* one page for one place in one round, also if I only look at the odds first */
 X.fight=(el,Q)=>{if(!Q){last=null;return}const sv=el.querySelector('.bland');if(sv&&!sv._pc){sv._pc=1;swap(sv);X.soon([...sv.querySelectorAll('[data-pc]')].map(e=>e.dataset.pc))}
-  if(last!==Q){last=Q;if(!(Q.lost[0]||Q.lost[1]||Q.threw))X.splash(el,Q,Q.B)}else if(X.endSplash&&(Q.threw||Q.lost[0]||Q.lost[1]||el.querySelector('.bdie')||/^(cas|retreat|advance|extend)$/.test(Q.B.stage)))X.endSplash()};   /* dice on the ground or a question to me: the joke is over */
+  if(last!==Q){last=Q;const k=turnNow()+Q.B.to;if(!(Q.lost[0]||Q.lost[1]||Q.threw)&&told!==k){told=k;X.splash(el,Q,Q.B)}}else if(X.endSplash&&(Q.threw||Q.lost[0]||Q.lost[1]||el.querySelector('.bdie')||/^(cas|retreat|advance|extend)$/.test(Q.B.stage)))X.endSplash()};   /* dice on the ground or a question to me: the joke is over */
 /* what every battle needs is cut while the map lies there */
 const oldPre=X.pre;X.pre=()=>{oldPre();X.url('hand-D');X.url('hand-G');X.url('campfire');X.url('tent-D');X.url('tent-G');X.url(X.pageKey(T2.me()));'foot captain ghoul archer dwarf militia rider raider brass shade'.split(' ').forEach(k=>{X.url('b-'+k);X.url('bm-'+k)});['KLANG!','CRASH!','BONK!','SWOOSH!'].forEach(w=>{X.def('word-'+w,()=>X.word(w),(wide()?1.5:.62)*dp);X.url('word-'+w)});
-  const D=T2.me()==='D';Object.keys(X.FOLK).forEach(k=>{if(!/relic|lantern|siege/.test(k))X.url(poster(k,X.court(k)===D)[0])});
+  const D=T2.me()==='D';Object.keys(X.FOLK).forEach(k=>{if(!/relic|lantern|siege|^lead/.test(k))X.url(poster(k,X.court(k)===D)[0])});
   const H=innerHeight-(wide()?306:319);['n','au','pt','gr','hl','va','sh','df','cv'].forEach(n=>X.url(fieldKey(n,innerWidth,H,Math.round(H*(wide()?.46:.5)))))};
 })(typeof window!=='undefined'?window:globalThis);

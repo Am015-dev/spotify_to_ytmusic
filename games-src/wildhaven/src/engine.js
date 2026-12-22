@@ -55,7 +55,7 @@ var WH = (function () {
     }
     log(G, s, '+' + n + ' reputation', why);
   }
-  function hire(G, s, why) { var p = P(G, s); if (p.wTotal >= 4) return false; p.wTotal++; p.wFree++; log(G, s, 'wakes a helper', why); return true; }
+  function hire(G, s, why) { var p = P(G, s); if (p.wTotal >= 4) return false; p.wTotal++; p.wFree++; log(G, s, 'wakes a helper', why); var hb = p.wTotal === 4 && mapInfo(p).m.helperBonus; if (hb) bonus(G, s, hb, 'last helper'); return true; }
   function folderMax(p) { return D.repFolder[Math.min(p.rep, D.repFolder.length - 1)]; }
   function inRange(p, i) { return i + 1 <= folderMax(p); }
 
@@ -66,11 +66,16 @@ var WH = (function () {
       case 'm2': return gainMoney(G, s, 2, why);
       case 'm5': return gainMoney(G, s, 5, why);
       case 'm10': return gainMoney(G, s, 10, why);
+      case 'm12': return gainMoney(G, s, 12, why);
       case 'x': return gainX(G, s, 1, why);
       case 'x3': return gainX(G, s, 3, why);
       case 'rep': return gainRep(G, s, 1, why);
       case 'rep2': return gainRep(G, s, 2, why);
       case 'cp1': return gainCons(G, s, 1, why);
+      case 'cp2': return gainCons(G, s, 2, why);
+      case 'clever': return FX.ability(G, s, 'CLEVER', null, { name: why });          // after finishing: any action card to slot 1
+      case 'det': return FX.ability(G, s, 'DETERMINATION', null, { name: why });       // after finishing: another action
+      case 'spon': return push(G, { k: 'okapi', seat: s, why: why, free: true });     // play a hand sponsor for money equal to its level
       case 'worker': return hire(G, s, why);
       case 'upgrade': if (KINDS.some(function (k) { return !upg(p, k); })) push(G, { k: 'upgrade', seat: s, why: why }); return;
       case 'card': return push(G, { k: 'take', seat: s, n: 1, why: why });
@@ -83,11 +88,18 @@ var WH = (function () {
       case 'house': return push(G, { k: 'freeBuild', seat: s, types: ['reptile', 'aviary'], n: 1, why: why });   // no Build II needed
       case 'patron': return findPatron(G, s, why);
       // left-edge income spaces: paid at once and again in every break (H.income)
-      case 'inc3': return gainMoney(G, s, 3, why);
+      case 'im5': return gainMoney(G, s, 5, why);
+      case 'isnap': refill(G); return push(G, { k: 'snap', seat: s, n: 1, why: why });
+      case 'ienc2': return push(G, { k: 'freeBuild', seat: s, types: ['enc2'], n: 1, why: why });
+      case 'ispon': return push(G, { k: 'okapi', seat: s, why: why, free: true });
+      case 'iclever2': FX.ability(G, s, 'CLEVER', null, { name: why }); return FX.ability(G, s, 'CLEVER', null, { name: why });
       case 'inccp': return gainCons(G, s, 1, why);
       case 'tuck2': return push(G, { k: 'pouch', seat: s, n: 2, on: 'map', why: why });
     }
   }
+
+  var INCOME = /^(isnap|ienc2|im5|inccp|ispon|iclever2|tuck2)$/;   // left-edge spaces that pay at once and again in every break
+  function printed(G, s, kind, i) { var b = (mapInfo(P(G, s)).m[kind] || [])[i]; return b || null; }   // bonus printed on the 2nd, 3rd, 4th partner zoo space or the 2nd, 3rd university space
 
   function findPatron(G, s, why) {   // turn deck cards over until a sponsor shows: it goes to the hand, the others are discarded
     var c, over = 0, out = [];
@@ -253,7 +265,7 @@ var WH = (function () {
     for (var k in sp.req) {
       if (k === 's2') continue;
       if (k === 'rep') { if (p.rep < sp.req.rep) return false; continue; }
-      if (k === 'appeal') { if (p.appeal < sp.req.appeal) return false; continue; }
+      if (k === 'maxAppeal') { if (p.appeal > sp.req.maxAppeal) return false; continue; }
       if (k === 'pz') { if (p.partners.length < sp.req.pz) return false; continue; }
       if ((c[k] || 0) < sp.req[k]) return false;
     }
@@ -354,13 +366,14 @@ var WH = (function () {
   }
 
   // ---------------------------------------------------------------- turn
-  function strengthMods(p, k) { return -(p.venom[k] || 0) - (p.constr[k] || 0); }
+  function strengthMods(p, k) { return p.constr[k] ? -2 : 0; }   // Squeeze: -2; Sting costs money instead (endTurn)
+  function clearTok(p, k) { if (p.venom[k]) p.stung = true; delete p.venom[k]; delete p.constr[k]; }   // a used card loses its tokens
   H.turn = {
     moves: function (G, e) {
       var p = P(G, e.seat), out = [];
       KINDS.forEach(function (k) {
         var base = slotOf(p, k);
-        var maxX = p.constr[k] ? 0 : p.x;
+        var maxX = p.x;
         for (var x = 0; x <= maxX; x++) {
           var st = Math.max(0, base + x + strengthMods(p, k));
           if (feasible(G, e.seat, k, st)) out.push({ t: 'act', a: k, x: x });
@@ -374,14 +387,14 @@ var WH = (function () {
       var s = e.seat, p = P(G, s);
       G.turn++; G.afterQ = []; G.curAct = mv.a;
       if (mv.t === 'xtok') {
-        gainX(G, s, 1, 'X-token action'); delete p.venom[mv.a]; delete p.constr[mv.a];
+        gainX(G, s, 1, 'X-token action'); clearTok(p, mv.a);
         log(G, s, 'takes the X-token action', NAMES_ACT(mv.a));
         seq(G, [{ k: 'moveCard', seat: s, a: mv.a }, { k: 'endTurn', seat: s }]);
         return;
       }
       p.x -= mv.x;
       var st = Math.max(0, slotOf(p, mv.a) + mv.x + strengthMods(p, mv.a));
-      delete p.venom[mv.a]; delete p.constr[mv.a];
+      clearTok(p, mv.a);
       var twice = !!p.mult[mv.a]; if (twice) { p.mult[mv.a]--; if (!p.mult[mv.a]) delete p.mult[mv.a]; }
       log(G, s, 'uses ' + NAMES_ACT(mv.a) + ' at strength ' + st, mv.x ? mv.x + (mv.x > 1 ? ' X-tokens' : ' X-token') : '');
       var side = upg(p, mv.a) && !p.upNext[mv.a] ? 2 : 1;
@@ -427,6 +440,8 @@ var WH = (function () {
   H.endTurn = { auto: function (G, e) {
     var s = e.seat, p = P(G, s);
     p.upNext = {};
+    if (!p.stung && Object.keys(p.venom).length) { var sting = Math.min(2, p.money); p.money -= sting; log(G, s, 'pays ' + sting + ' money', 'a Sting token is still on a card'); }
+    delete p.stung;
     refill(G);
     if (G.solo) {
       G.soloLeft--;
@@ -501,14 +516,16 @@ var WH = (function () {
   }
   H.income = { auto: function (G, e) {
     var s = e.seat, p = P(G, s);
+    refill(G); G.afterQ = []; push(G, { k: 'after', seat: s });   // 'after finishing' bonuses gained in a break run at the end of this income
     gainMoney(G, s, incomeOf(G, s), 'appeal income');
     gainMoney(G, s, kioskIncome(G, s), 'kiosk income');
     gainMoney(G, s, kitchenIncome(G, s), 'garden kitchen');
     gainMoney(G, s, kioskLane(G, s), 'kiosk lane');
-    p.left.forEach(function (c, i) { if (p.leftUsed[i] && /^(inc3|inccp|tuck2)$/.test(c)) bonus(G, s, c, 'uncovered income space'); });
+    p.left.forEach(function (c, i) { if (p.leftUsed[i] && INCOME.test(c)) bonus(G, s, c, 'uncovered income space'); });
     FX.income(API, G, s);
   } };
   H.breakEnd = { auto: function (G, e) {
+    refill(G);
     G.brk = 0; G.breakBy = null;
     if (!G.solo && G.endLeft < 0) {
       for (var i = 0; i < G.n; i++) if (vpOf(G.pl[i]) >= 0) { G.endLeft = G.n; G.endBy = i; log(G, i, 'triggers the game end during the break', ''); break; }
@@ -643,8 +660,7 @@ var WH = (function () {
   function takeZoo(G, s, c, why) {
     var p = P(G, s), before = icons(G, s); G.zoosAv.splice(G.zoosAv.indexOf(c), 1); p.partners.push(c);
     log(G, s, 'gains a partner zoo (' + c + ')', why);
-    if (p.partners.length === 2) push(G, { k: 'upgrade', seat: s, why: 'second partner zoo' });
-    if (p.partners.length === 3) hire(G, s, 'third partner zoo');
+    var zb = printed(G, s, 'zooBonus', p.partners.length - 2); if (zb) bonus(G, s, zb, ['second', 'third', 'fourth'][p.partners.length - 2] + ' partner zoo');
     FX.gainedIcons(API, G, s, [c], before, null);
   }
   function takeUni(G, s, u, why) {
@@ -653,7 +669,7 @@ var WH = (function () {
     log(G, s, 'gains ' + U.name, why);
     if (U.hand) p.handLimit = Math.max(p.handLimit, U.hand);
     if (U.rp) gainRep(G, s, U.rp, U.name);
-    if (p.unis.length === 2) push(G, { k: 'upgrade', seat: s, why: 'second university' });
+    var ub = printed(G, s, 'uniBonus', p.unis.length - 2); if (ub) bonus(G, s, ub, p.unis.length === 2 ? 'second university' : 'third university');
   }
 
   // ---------------------------------------------------------------- ANIMALS action
@@ -975,7 +991,7 @@ var WH = (function () {
   var API = { D: D, M: M, H: H, CARD: CARD, FINAL: FINAL, KINDS: KINDS, CATS: CATS, CONTS: CONTS, BASE_PROJ: BASE_PROJ, P: P, log: log, push: push, seq: seq, rnd: rnd, shuffle: shuffle,
     gainMoney: gainMoney, gainX: gainX, gainAppeal: gainAppeal, gainCons: gainCons, gainRep: gainRep, hire: hire, bonus: bonus, icons: icons, allIcons: allIcons, distinct: distinct,
     draw: draw, drawOne: drawOne, refill: refill, takeDisp: takeDisp, discard: discard, advanceBreak: advanceBreak, legalPlacements: legalPlacements, place: place, covered: covered,
-    hasSp: hasSp, upg: upg, slotOf: slotOf, moveCard: moveCard, inRange: inRange, uniq: uniq, animalOptions: animalOptions, sponsorOptions: sponsorOptions, playSponsor: playSponsor,
+    hasSp: hasSp, upg: upg, slotOf: slotOf, moveCard: moveCard, inRange: inRange, uniq: uniq, animalOptions: animalOptions, sponsorOptions: sponsorOptions, playSponsor: playSponsor, sponsorLvl: sponsorLvl,
     adjCount: adjCount, mapInfo: mapInfo, vpOf: vpOf, nameOf: nameOf, NAMES_ACT: NAMES_ACT, ANIM_TBL: ANIM_TBL, CARDS_TBL: CARDS_TBL, projectsInPlay: projectsInPlay, projCount: projCount, feasible: feasible };
   FX.install(API);
 
