@@ -298,8 +298,8 @@
     bd.innerHTML = h.join('');
     if (U.why) U.why.bad.forEach(function (q) { bd.querySelectorAll(q).forEach(function (e) { e.classList.add('bad'); }); });
     if (U.hl) U.hl.forEach(function (q) { bd.querySelectorAll(q).forEach(function (e) { e.classList.add('hl'); }); });
-    flip(before);
-    if (window.GXH) GXH.phase(phaseId());
+    U.flew = false; flip(before); clearTimeout(U.tipT);
+    if (window.GXH) { if (U.flew && phaseId()) { GXH.phase(null); U.tipT = setTimeout(function () { GXH.phase(phaseId()); }, 720 / U.speed); } else GXH.phase(phaseId()); }   // a tip waits until its piece has landed
   }
   function prompt() {
     var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
@@ -313,6 +313,7 @@
   function key(e) { return e.dataset.cid || e.dataset.fly; }
   function snap() { var o = {}; bd.querySelectorAll('[data-cid],[data-fly]').forEach(function (e) { o[key(e)] = { r: e.getBoundingClientRect(), e: e }; }); return o; }
   function fly(e, dx, dy, back) {
+    U.flew = true;
     var t = 'transform ' + (0.65 / U.speed) + 's cubic-bezier(.3,.7,.2,1)', to = 'translate(' + dx + 'px,' + dy + 'px)', z = e.style.zIndex; e.style.zIndex = 20;
     e.style.transition = 'none'; e.style.transform = back ? '' : to;
     requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.transition = t; e.style.transform = back ? to : ''; }); });
@@ -641,7 +642,6 @@
     if (U.sel.length > 1) return 'gem';
     if (U.sel.length) return isC() && Object.keys(U.W ? U.W.rows : {}).length ? 'solve' : 'place';
     if (isC() && !G.keys && !G.puz.ladder && G.turn < 8) return 'riddle';
-    if (G.woke.some(function (w) { return !w.gem; })) return 'curse';
     if (G.river.length >= 3) return 'river';
     return 'start';
   }
@@ -657,7 +657,6 @@
         wake: { target: q('.eternal.tgt'), title: 'Wake a Sleeper', text: 'Its 8 cards go under your deck. Its curse starts now.' },
         gem: { target: q('.rec.tgt'), title: 'Make a Gem', text: 'These cards fit a recipe. Tap it, then give the Gem to a Sleeper.' },
         gemto: { target: q('.eternal.tgt'), title: 'Cover a curse', text: 'The Gem stops that curse. Some Gems also light a Star.' },
-        curse: { target: q('.eternal.cursed'), title: 'A curse is active', text: 'Its cards cannot go on the Field. Tap the Sleeper to read it.' },
         river: { target: q('.riverbed'), title: 'Mind the River', text: 'Five cards bring a Prism. When Prisms run out, the game ends.' }
       },
       rules: [{ phase: 'riddle', title: 'Riddles', text: 'Four Riddles, one Key each. A finished row solves every Riddle it fits.' },

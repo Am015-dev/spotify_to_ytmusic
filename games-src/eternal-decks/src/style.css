@@ -277,3 +277,5 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 /* small screens scale the words up: badges hang lower so the stone's letter stays readable */
 .tight .stone em { right: -4px; bottom: -9px; padding: 0 2px; }
 .tight .plaque .plbl { letter-spacing: -.04em; }
+/* tips: "Got it" sits under the text on the left, so it stays on one side of the table from tip to tip */
+html body .gxh-bub .gxh-ok { margin-left: 0; margin-right: auto; align-self: flex-start; justify-self: start; float: none; }
