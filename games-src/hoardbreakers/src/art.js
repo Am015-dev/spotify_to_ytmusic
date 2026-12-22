@@ -1,10 +1,8 @@
 /* Hoardbreakers: every picture of the game, drawn in code. Look and rules: ../ART-BIBLE.md. Slots for later paintings: ../ART-FLOW.md.
    HBART.hero(id,pose) monster(id,pose,v) villain(id,pose)  a figure on its base; size and anchor: HBART.box(id) = {w,h,ax,ay}, feet at bottom centre
      poses stand strike hurt down; v 0..2 = the three figures of a kind; heroes look right, the others left; last argument {flip:1} turns one round.
-     On a tile a figure is good at .8 to .9 space for 100 units of its width; weapons reach over the box (overflow is visible, do not clip).
    HBART.face(id) 100x100   HBART.tile(t) 400x400, 100 per space, joins edge to edge   HBART.back(kind or hero) 200x280   HBART.d20(n) 100x100, 0 = blank
    HBART.card(kind,id,pic) 300x200, kind encounter treasure power monster villain; pic = a scene from HBART.scenes[kind]; without it words in the id choose.
-     A power needs its hero in the id ('cleric-heal') or as kind. Give each card of a deck its own pic and no two are alike.
    HBART.token(id) 60x60: hp surge xp gold treasure trap slow immobile poison burn stun weak blind curse shield daily turn key skull level door power, or any figure id
    HBART.world(w,h,{awake:1}) the cave; awake = the dragon has left its bed (use it when it stands on the table)   HBART.title(w,h) no lettering, free wall at the top
    HBART.img(svg) the same picture as an <img>: one layer, cheapest to move and to animate.
@@ -13,7 +11,7 @@
    HBART.own['cleric-stand']='art/cleric-stand.webp': a painting that wins over the drawing; names in ART-FLOW.md. */
 (function(root){'use strict';
 /* ===== the pen: every shape gets three flat tones of light and one plum line ===== */
-const INK='#2a1830';let cur=null,iw=1,gear=null;   /* iw = thickness of the line (a large picture takes a finer one); gear = what a hero wears, drawn by art2.js */
+const INK='#2a1830';let cur=null,iw=1,gear=null;   /* iw = line, gear = worn things: art2.js */
 const held=d=>gear&&gear.hold?gear.hold():d,worn=(id,r,l,p)=>gear?gear.on(id,r,l,p):'';
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),mix=(c,d,t)=>{const a=hex(c),b=hex(d);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const lite=(c,t)=>mix(c,'#ffd9a0',t),dark=(c,t)=>mix(c,'#2b1a52',t),n1=v=>Math.round(v*10)/10;

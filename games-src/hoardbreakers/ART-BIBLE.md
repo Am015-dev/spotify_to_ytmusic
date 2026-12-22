@@ -39,3 +39,5 @@ room (or a word of it in name): hoard throne altar forge books kitchen crypt gar
 
 ## The table
 What lies at my edge (large hero, pack, shield, bowl, shelf, fog) is in `src/art2.js`, drawn with the pen of `art.js` (`HBART.pen`). Large pictures take a finer line (`iw`).
+On a tile a figure is good at .8 to .9 space for 100 units of its width; weapons reach over the box (overflow is visible, do not clip).
+A power needs its hero in the id ('cleric-heal') or as kind. Give each card of a deck its own pic and no two are alike.
