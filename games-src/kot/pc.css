@@ -74,6 +74,8 @@ html:not(.ph) #ppstand>span>em{font-style:normal;font-weight:800}
 /* flat board: reserve only the tray + preview line under the map (was 190-270 px of dead band) */
 html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - clamp(64px,4vw,84px) - 118px)!important}
 html:not(.ph) .dlg.start>.acts .btn.primary span{background:none!important;padding:0}
+html:not(.ph) .dlg.start>.acts .btn.primary :is(span,small){display:block;margin:0}
+html:not(.ph) .dlg.start>.acts .btn.primary>span{font-size:26px!important}
 /* board labels readable on PC */
 html:not(.ph) #tags .tag{font-size:16px}
 }
