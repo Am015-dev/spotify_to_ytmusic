@@ -134,7 +134,7 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| ochre-horizon | The base game | 16 of 23 | 37 of 41 | 4 | 6 | 1 | 0 | incomplete |
+| ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
 | ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
 | ochre-horizon | Two more maps | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | ochre-horizon | The sister planet | 0 of 7 | 0 of 8 | 0 | 0 | 15 | 0 | not started |
