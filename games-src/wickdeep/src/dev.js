@@ -16,6 +16,10 @@
   window.GXDEV_ACT = function (name, args) {
     args = args || {};
     if (name === 'list') return { actions: { legal: 'list legal moves for the pending question: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (doMove)' } };
+    // before the board the open question is "who goes down, with what": its answers are the real buttons on the screen, pressed as a player would
+    var pre = typeof G === 'undefined' || !G ? [].filter.call(document.querySelectorAll('#startcamp, #packnext, #camp.wbrief #enterbtn, #start.pty .hpick:not(.on)'), function (b) { return b.offsetParent && !b.disabled; }).sort(function (a, b) { return a.classList.contains('hpick') - b.classList.contains('hpick'); }) : [];
+    if (pre.length && name === 'legal') return pre.map(function (b, i) { return { i: i, move: { t: 'press', b: b.id || b.dataset.h } }; });
+    if (pre.length && name === 'move') { var pb = args.move ? pre.filter(function (b) { return (b.id || b.dataset.h) === args.move.b; })[0] : pre[args.index]; if (!pb) throw new Error('no such legal move'); pb.click(); return { applied: { t: 'press', b: pb.id || pb.dataset.h } }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
     if (G.done && name !== 'list') throw new Error('game over');   // won or lost: the page waits for a tap, there is no move to make
     if (name === 'legal') return E.validMoves(G).map(function (m, i) { return { i: i, move: m }; });

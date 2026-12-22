@@ -152,38 +152,51 @@ These were researched from the 1st-edition English rulebook, card scans and fan 
   - Home Remedy can also be used at night.
 - **Starting items:** usable while planning. The pistol is offered in fights, the rum at night and the prayer book when arranging the camp.
 
-## Difficulty
+## What Play starts (gate A, 22 Dec 2026)
 
-These are the rulebook's own variants.
+Published = read again on 22 Dec in two public rule summaries (a fan rules site and an interactive rules app); the PDF rule books could not be read as text.
 
-| Setting | Changes |
-|---|---|
-| Easier | Dog, 4 starting items, 2 fewer book events and 2 more adventure events |
-| Standard | Base rules |
-| Harder | 1 starting item, 2 more book events |
+| Point | Published | Ours before | Ours now |
+|---|---|---|---|
+| Scenario, days | 1, 12 days | same | same |
+| Weather | rain die on days 4-6, all three dice on days 7-12 | no dice at all ("easy" was the default) | as published |
+| Starting items | 2 of 8, shuffled | 4 | 2 |
+| Land, beasts, event cards | shuffled | mountains second in the pile, weak animals first | shuffled |
+| 1 castaway | Friday and the dog, morale +1 each morning | same | same |
+| 2 castaways | Friday, no dog | Friday and the dog, also in "full rules" | Friday, no dog |
+| 3 or 4 | neither | dog on "easy" | neither |
+| First wreckage | the food crates, right-hand slot | same | same |
+| Book cards in the event deck | half of the days (6 of 12) | 4 on "easy" | 6 |
+| Easier, by the book | dog, Friday, 3 or 4 items, kinder card mix | mixed with our own arranged piles | "With help" |
+| Kinder card mix in scenario 1 | MORE book cards, because the book icon does nothing there | fewer (the wrong way round) | 8 of 12; "Hard" 4 of 12 |
 
-Friday and the dog can be toggled separately.
+Not verified: the die faces, and what the starting beach produces (no readable page states them).
+
+## The modes and their win rates
+
+Marooned, Carpenter and Cook, `MODE=<key> node gauntlet.js 50 marooned`. "Careless" = the greedy planner with its values scrambled (`RAND=1`).
+
+| Name on the title | Key | Changes | Computer partner | Careless |
+|---|---|---|---|---|
+| By the book (Play) | standard | nothing | about 12% (28 of 230) | 2% |
+| With help | easy | rule book: Friday, dog, 4 items, kinder cards | 38% (25 of 65) | 3% |
+| Late storms | late | ours: With help + weather dice only from day 7, mountains early, weak animals first, 3 food and 3 wood | 73% (29 of 40) | 11% |
+| Gentle island | kind | ours: Late storms + no weather dice | 100% (50 of 50) | 88% |
+| Hard | hard | rule book: 1 item, harsher cards | 8% (5 of 60) | not measured |
+
+Late storms and Gentle island exist for Marooned only.
 
 ## Computer castaways
 
-- **Planning:** a greedy planner builds candidate plans. A lookahead then plays each of 8 candidates through to the next dawn 4 times on reshuffled hidden decks and keeps the best. The same planner powers the 💡 Suggest button.
-- **Choices:** handled by rules of thumb (boosts, rerolls, adventure decisions, fog placement, healing).
-- **Strength:** the game is hard and the computer is weaker than a careful human.
-
-Headless win rates for 2 castaways + Friday, 40 games each:
-
-| Scenario | Standard | Easier |
-|---|---|---|
-| Marooned | 3% | 3% |
-| Hexed Isle | 0% | 10% |
-| Stranded Friend | 0% | 3% |
-| Settlers | 0% | 0% |
+- **Planning:** a greedy planner builds up to 32 plans that lean different ways (tools, hunt, roof, wood, new land, food). Each is played on to the next dawn 6 times on reshuffled hidden decks; the best average is kept.
+- **Marooned** has its own job values (AIWM) and its own judge of a dawn (DAWN in `ai.js`): the chance to win, learned from about 12,000 simulated games.
+- **Before and after, by the book:** 0 of 60 before, about 12% after. Only the partner changed, no rule.
+- **The hint** (three plans, only when asked): "Long view" is the partner's plan with pawns and pile only, no items or skills. Always following it wins 2 to 3% by the book, so it is advice and not a solution.
+- **Other scenarios:** no better than before (0 of 30 each for 2, 3 and 6, 0 of 15 each for 4 and 5). There the partner is a helper, not a benchmark.
 
 The Smoking Mountain, 22 Dec, computer only, no stuck game in 540: standard 0 of 360 (1, 2, 3 and 4 castaways, 90 each; 1 of 60 in an earlier run), with the easy start (4 items, dog, Friday) 1 of 180. About the same as Stranded Friend with the same planner (0 of 140).
 
 The Raiders’ Island, 22 Dec, computer only, no stuck game in 560: standard 1 of 360 (1, 2, 3 and 4 castaways, 90 each), with 2 fewer book cards, 4 items, dog and Friday 1 of 200. Most life is lost to the raids (12 per game with two castaways): by the published numbers this is one of the hardest scenarios.
-
-Games usually run to round 6–9 before hunger and weather win. These numbers are well below the 30–50% target used for the other shelf games. Treat the computer as a helper, not a benchmark.
 
 ## Tests
 

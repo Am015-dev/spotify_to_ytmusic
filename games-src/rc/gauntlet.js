@@ -1,13 +1,15 @@
-// headless games: node gauntlet.js N [scen] [chars] ; env SEED
+// headless games: node gauntlet.js N [scen] [chars] ; env SEED, MODE=standard|easy|late|kind|hard (the modes of the title), RAND=1 random legal plans, GREEDY=1 no lookahead
 const fs=require('fs'),vm=require('vm');
 const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','text.js','engine.js','phases.js','scen.js','moves.js','ai.js'];
 const src=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+'\n;globalThis.__={get G(){return G},newGame,setSeed,checkInvariants,aiPlan,aiPlanBest,startActions,planOpen,answer,aiChoose,render_game_to_text,UI,CHARS};';
+// the modes and the arranged piles exactly as the title starts them (ui.js)
+const MODEJS=(t=>t.slice(t.indexOf('const MODES='),t.indexOf('UI.setup={'))+t.slice(t.indexOf('function tutDeal('),t.indexOf('function clearTable(')))(fs.readFileSync(__dirname+'/ui.js','utf8'));
 const N=+process.argv[2]||20,scen=process.argv[3]||'marooned',chars=(process.argv[4]||'carpenter,cook').split(',');
 const WC={};let near=0,comeback=0,wins=0,rounds=0,why={},errs=0,viol={};const t0=Date.now();
 for(let g=0;g<N;g++){const ctx={console,Math,JSON,Date,setTimeout:()=>0,clearTimeout(){},localStorage:{getItem(){return null},setItem(){},removeItem(){}},refresh(){},performance:{now:()=>Date.now()}};vm.createContext(ctx);
   let origErr=console.error;const cerr=[];ctx.console={log:console.log,error:(...a)=>cerr.push(a.join(' '))};
   if(process.env.AIWX)vm.runInContext('var AIWX='+process.env.AIWX,ctx);vm.runInContext(src,ctx);if(process.env.HOR)vm.runInContext('AIHOR='+process.env.HOR+';AIPLANS='+(process.env.NP||8)+';AISIMS='+(process.env.NS||4),ctx);const X=ctx.__;X.setSeed((+process.env.SEED||1000)+g);X.UI.pause=true;
-  let minL=99;try{X.newGame(Object.assign({scen,chars,mode:'ai'},process.env.DIFF==='easy'?{diff:'easy',items:4,dog:true,friday:true}:process.env.DIFF==='hard'?{diff:'hard',items:1,friday:chars.length<=2}:{diff:'standard',items:2,friday:chars.length<=2}));if(process.env.DIFF==='easy'){const t=fs.readFileSync(__dirname+'/tutor.js','utf8');vm.runInContext(t.split('\n').filter(l=>/^function (easyDeal|tutDeal)|^  const harm|^  G.ev.deck=\['chillrain/.test(l)).join('\n')+';var __wx=JSON.stringify(wxTab());var __ev=G.ev.deck.slice();easyDeal();if("'+(process.env.EVK||'')+'")G.ev.deck=__ev;if("'+(process.env.WX||'')+'"==="keep")G.wxT=JSON.parse(__wx);if("'+(process.env.WX||'')+'"==="late"){const w=JSON.parse(__wx);G.wxT={};for(const r in w)if(+r>=+"'+(process.env.WXR||8)+'")G.wxT[r]=w[r]}',ctx)}let steps=0;
+  let minL=99;try{X.newGame((()=>{const u={scen,chars,diff:process.env.MODE||'standard'};ctx.__u=u;vm.runInContext(MODEJS+';setMode(__u)',ctx);const kind=vm.runInContext('MODES[__u.diff].kind',ctx);return {scen,chars,mode:'ai',items:u.items,dog:u.dog,friday:u.friday,diff:kind!=null?'easy':u.diff}})());vm.runInContext("if(MODES[__u.diff].kind!=null)kindDeal(MODES[__u.diff].kind)",ctx);let steps=0;
     while(!X.G.over&&steps++<400){const v=X.checkInvariants();for(const x of v)viol[x]=(viol[x]||0)+1;if(v.some(x=>/stuck/.test(x)))break;
       if(X.G.q){X.answer(X.aiChoose(X.G.q.title,X.G.q.opts,X.G.chars[X.G.q.who],X.G.q)||0);continue}
       if(X.planOpen()){for(const c of X.G.chars)if(!c.dead)minL=Math.min(minL,X.CHARS[c.k].die-c.w);if(process.env.RAND){ctx.AIW.noise=9;X.aiPlan()}else(process.env.GREEDY?X.aiPlan:X.aiPlanBest)();const e=X.startActions();if(e){cerr.push('plan: '+e);break}}}

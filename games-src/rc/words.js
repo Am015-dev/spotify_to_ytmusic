@@ -163,15 +163,18 @@ function ideas(){if(!planOpen()||G.over)return [];const key=G.round+'|'+G.logN+'
   const ex0=ex().length>0;const P3={safe:()=>{rest();eat();build('shelter');roofs();card(1);if(hasShelter()&&!G.plan.acts.length)sure1();else if(L<3)sure1()},
     bold:()=>{rest();ex().slice(0,2).forEach(p=>staff('explore',p,0,1));wood(1);build('shelter',1);eat(1);card(0);ex().forEach(p=>staff('explore',p,0,1))},
     goal:()=>{rest();goal();if(G.scen==='marooned'||G.scen==='hexed')wood();sure1();if(!G.lesson||L>2)eat();sure1();if(free()>1)build('shelter')}};
-  const N={safe:'Safe',bold:'Bold',goal:'For the goal'},seen=new Set();
-  try{for(const k of ['safe','bold','goal']){clearPlan(hs);P3[k]();fill();if(!planLegal()||!G.plan.acts.length)continue;
+  // the computer partner's own plan: it plays many plans on to the next dawn and keeps the best (ai.js); worked out on a copy
+  const mate=()=>{if(G.lesson||G.cmp)return 0;const G0=G;let p=null,n=0;try{G=JSON.parse(JSON.stringify(G0));for(const c of G.chars)if(c.hh!==undefined)c.hh=false;AIHINT=1;aiPlanBest(hs);p=G.plan;n=(G.sc.pile||0)-(G0.sc.pile||0)}finally{AIHINT=0;G=G0}
+    if(!p||!p.acts.length)return 0;G.plan=p;return planLegal()?1+n:0};
+  const N={safe:'Safe',bold:'Bold',goal:'Long view'},seen=new Set();
+  try{for(const k of ['safe','bold','goal']){clearPlan(hs);let pile=0;if(k==='goal'&&(pile=mate()))pile--;else{G.plan=JSON.parse(keep);clearPlan(hs);P3[k]();fill()}if(!planLegal()||!G.plan.acts.length)continue;
       const sig=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length]).sort());if(seen.has(sig))continue;seen.add(sig);
       const T=tonight(),acts=JSON.parse(JSON.stringify(G.plan.acts)),risky=acts.filter(a=>jobSure(a)<1);
       const what=acts.filter(a=>!['camp','rest'].includes(a.type)).map(a=>a.type==='explore'?'explore':a.type==='hunt'?'hunt':a.type==='build'?({shelter:'build the shelter',roof:'raise the roof',pal:'build the palisade',weapon:'make a weapon',cross:'raise a cross',fire:'make fire',skiff:'build the skiff'})[a.tgt.k]||'make '+invReq(a.tgt.k).n.toLowerCase():a.type==='threat'?'deal with '+jobName(a.type,a.tgt):jobName(a.type,a.tgt).toLowerCase());
-      const cnt={};what.forEach(w=>cnt[w]=(cnt[w]||0)+1);const say=Object.entries(cnt).map(([w,n])=>w+(n>1?' in '+n+' places':''));if(!say.length)say.push('tidy the camp and rest');
+      if(pile)what.unshift(`lay ${pile} wood on the pile`);const cnt={};what.forEach(w=>cnt[w]=(cnt[w]||0)+1);const say=Object.entries(cnt).map(([w,n])=>w+(n>1?' in '+n+' places':''));if(!say.length)say.push('tidy the camp and rest');
       const BW={shelter:'we sleep outside, '+eaters().length+' life lost',food:'someone goes hungry',sky:/^Snow/.test((T.items.find(x=>x.k==='sky')||{}).t)?'snow eats our wood':'rain spoils our stores',card:'the old card strikes',storm:'the storm hurts us',ada:'Ada waits one more night',beast:'an animal attacks at dawn',kids:'the children go hungry',lava:'lava takes our camp',attack:'the attack costs life'};
       const pr=T.items.filter(x=>x.st==='bad'&&!(L<3&&x.k==='shelter')).map(x=>BW[x.k]||'tonight hurts').slice(0,2);if(risky.length)pr.push(risky.length===1?'one job hangs on the dice':risky.length+' jobs hang on the dice');
       if(!acts.some(a=>a.type==='explore')&&ex0)pr.push('no new land today');else if(!pr.length&&k!=='goal')pr.push('the goal waits');
-      out.push({k,n:N[k],t:`${cap(say.length>3?say.slice(0,3).join(', ')+' and more':say.length>1?say.slice(0,-1).join(', ')+' and '+say[say.length-1]:say[0])}.`,p:pr.length?`Price: ${pr.slice(0,2).join(', ')}.`:'Price: nobody rests or tidies.',acts,life:T.life})}}
+      out.push({k,n:N[k],t:`${cap(say.length>3?say.slice(0,3).join(', ')+' and more':say.length>1?say.slice(0,-1).join(', ')+' and '+say[say.length-1]:say[0])}.`,p:pr.length?`Price: ${pr.slice(0,2).join(', ')}.`:'Price: nobody rests or tidies.',acts,pile,life:T.life})}}
   catch(e){console.error(e)}finally{G.plan=JSON.parse(keep);UI.lastAct=la;UI.recBusy=0}
   UI.ideaMemo={key,g:G.seed,v:out};return out}

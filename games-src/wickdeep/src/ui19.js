@@ -48,7 +48,9 @@ window.WDHAND = (function () {
   // ---------- phone, while I pick cards: the hero's heart and gear lie at the edge of the board ----------
   var belt = document.createElement('div'); belt.id = 'belt'; belt.hidden = true; $('board').appendChild(belt);
   var _rd = renderDock; renderDock = function () {
-    _rd(); var on = PH() && G && !G.done && G.ask && G.ask.h === 'sel' && !UI.busy, hs = on ? E.liveHeroes(G) : [], f = hs[UI.tab] || hs[0]; belt.hidden = !f; if (!f) return;
+    var hb = $('herobar'); if (hb) hb.style.visibility = ''; _rd();
+    if (PH() && hb && hb.offsetParent) { var top = hb.getBoundingClientRect().top + 2; if ([].some.call(document.querySelectorAll('#tray.playrow .cd'), function (c) { return c.getBoundingClientRect().bottom > top; })) hb.style.visibility = 'hidden'; }   // a card with much text takes the place of the hero bar
+    var on = PH() && G && !G.done && G.ask && G.ask.h === 'sel' && !UI.busy, hs = on ? E.liveHeroes(G) : [], f = hs[UI.tab] || hs[0]; belt.hidden = !f; if (!f) return;
     belt.innerHTML = H.things(f); belt.hidden = !belt.innerHTML; belt.style.left = $('myrow').hidden ? '' : $('myrow').offsetWidth + 14 + 'px';
   };
   return H;
