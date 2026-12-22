@@ -20,8 +20,8 @@ for n in range(1, 9):
 css = '\n'.join(rd(sh(f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css'))
 SLIM = ('cloth.js', 'fabric.js', 'art.js', 'engine.js', 'ai.js', 'ui1.js', 'ui2.js', 'ui3.js', 'ui4.js')
 def slim(t):   # these files travel without comments, indents and line ends
-    t = re.sub(r'^\s*/\*.*?\*/\s*$', '', t, flags=re.S | re.M); t = re.sub(r'(?m)(^|\s)//\s.*$', '', t); return re.sub(r'\n\s*', '\n', t)
-h = slim(rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', 'SHELL_CSS_HERE')).replace('SHELL_CSS_HERE', css)
+    t = re.sub(r'(?m)^\s*/\*(?:(?!\*/)[\s\S])*\*/', '', t); t = re.sub(r'(?m)(^|\s)//\s.*$', '', t); return re.sub(r'\n\s*', '\n', t)
+h = slim(rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', 'SHELL_CSS_HERE')).replace('SHELL_CSS_HERE', slim(css))
 face = lambda w: "@font-face{font-family:'Stitch Sans';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (w, __import__('base64').b64encode(open(os.path.join(D, 'font', 'as-%d.woff2' % w), 'rb').read()).decode())   # subset of shell/fonts, OFL
 h = h.replace('</head>', '<style>\n' + face(400) + face(700) + '\n' + slim(rd(os.path.join(S, 'fabric.css'))) + '\n</style>\n</head>')
 body = rd(os.path.join(S, 'body.html')).replace('<script src="art.js"></script>', '<script src="gameaudio.js"></script>\n<script src="art.js"></script>')

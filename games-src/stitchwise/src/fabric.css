@@ -116,3 +116,5 @@ html.fab .gx-drawer .gx-sec :is(p,small,.gx-small){font-size:var(--f2)!important
 html.fab body *{font-family:var(--ff-h)!important;font-variant-caps:normal!important}
 html.fab #rvrest{z-index:39}/* under an open window */
 html.fab body .gx-row-l small{margin-left:8px;font-weight:400}
+html.fab .gx-mi{position:relative;background:#e8d5ae var(--cl-felt)!important;background-size:64px!important;color:var(--ink)!important;border:0!important;border-radius:9px;font-size:var(--f3);box-shadow:inset 1px 1px 1px rgba(255,250,235,.6),1px 3px 5px rgba(58,36,24,.36)}html.fab .gx-mi.go{background-color:#23706b!important;color:#fdf6e4!important}
+html.fab .gx-mi::before{content:"";position:absolute;inset:0;border:16px solid transparent;border-image:var(--cl-st-brown) 32/16px round;pointer-events:none}html.fab .gx-mi.go::before{border-image-source:var(--cl-st-cream)}
