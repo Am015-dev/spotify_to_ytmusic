@@ -29,7 +29,7 @@ function use(G, k, n) { G.used[k] = (G.used[k] || 0) + (n === undefined ? 1 : n)
 // ---------- small helpers ----------
 const effOf = (G, c) => c === 'W' ? 'none' : c === 'O' ? 'none' : c === 'K' ? 'black' : D.BOOKS[c][G.sets[c]].eff;
 const bookOut = (G, c) => G.round >= D.BOOK_ROUND[c];
-const price = (G, c, v) => { const b = c === 'O' ? D.BOOKS.O[0] : c === 'K' ? D.BOOKS.K[0] : D.BOOKS[c][G.sets[c]]; const i = v === 1 ? 0 : v === 2 ? 1 : 2; return b.price[i]; };
+const price = (G, c, v) => { const b = c === 'O' ? D.BOOKS.O[0] : c === 'K' ? D.BOOKS.K[0] : D.BOOKS[c][G.sets[c]]; const i = v === 1 ? 0 : v === 2 ? 1 : 2, x = b.price[i], r = G.rule ? G.rule.cheap | 0 : 0; return r ? Math.max(1, x - r) : x; };
 const lastOf = G => G.last || D.rounds;            // the number of days (9; a short staged game, e.g. the tutorial, sets G.last)
 const left = (G, s) => (s + 1) % G.np, right = (G, s) => (s - 1 + G.np) % G.np;
 const whiteSum = p => p.pot.reduce((a, c) => a + (c.c === 'W' ? c.v : 0), 0);
@@ -62,13 +62,15 @@ function newGame(o) {
   const G = { v: 1, np, seed, rng: seed, round: 1, phase: 'prep', start: 0, sets: {}, supply: clone(D.SUPPLY), nextId: 1, fdeck: [], fcard: null, fdisc: [], players: [], log: [], logN: 0, events: [], evN: 0, used: {}, hist: [], rep: null, over: false, winner: -1, winners: [], winText: '', ev: null, shopSeat: -1, opts: { setMode: o.setMode || 1, guided: !!o.guided, tubes: !!o.tubes }, force: o.firstCard || null, last: o.length ? Math.max(1, Math.min(D.rounds, o.length | 0)) : D.rounds };
   const sets = o.sets;
   ['G', 'B', 'R', 'Y', 'P'].forEach(c => { G.sets[c] = sets ? sets[c] : (o.setMode === 'random' ? 1 + rnd(G, 4) : (o.setMode || 1)); });
+  const rule = o.rule ? clone(o.rule) : null; if (rule) G.rule = rule;
   for (let i = 0; i < np; i++) {
-    const p = { seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, char: (o.chars && o.chars[i] != null) ? o.chars[i] : i, vp: 0, rubies: D.startRubies, droplet: 0, tube: 0, tq: 0, flask: true, rat: 0, ratTails: 0,
+    const p = { seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, char: (o.chars && o.chars[i] != null) ? o.chars[i] : i, vp: 0, rubies: rule && rule.rubies != null ? rule.rubies | 0 : D.startRubies, droplet: 0, tube: 0, tq: 0, flask: true, rat: 0, ratTails: 0,
       rng: (seed ^ Math.imul(i + 1, 0x9E3779B1)) | 0, bag: [], pot: [], side: [], hold: [], newChips: [], q: null, postq: [], acts: [], st: 'draw', boom: false, prot: false, f: {}, res: null, last9: 0, ver: 0, endVp: 0 };
     G.players.push(p);
     for (const k of Object.keys(D.START_BAG)) for (let n = 0; n < D.START_BAG[k]; n++) p.bag.push(take(G, k));
+    for (let n = 0, w = rule ? rule.white | 0 : 0; n < w; n++) { const c = take(G, 'W1'); if (c) p.bag.push(c); }
   }
-  G.fdeck = shuffleG(G, D.FORTUNE.map(f => f.id));
+  G.fdeck = shuffleG(G, (rule && rule.deck === 'day' ? D.FORTUNE.filter(f => f.kind === 'blue') : D.FORTUNE).map(f => f.id));
   lg(G, 'The fair opens: ' + np + ' potion-makers, ' + lastOf(G) + ' days. Books: ' + ['G', 'B', 'R', 'Y', 'P'].map(c => D.COLORS[c].name + ' ' + G.sets[c]).join(', ') + '.');
   startRound(G);
   adv(G);
@@ -84,8 +86,9 @@ function resetSeat(G, p) {
 function startRound(G) {
   G.phase = 'prep'; G.ev = null; G.shopSeat = -1;
   for (const p of G.players) resetSeat(G, p);
-  let id; if (G.force && FORT[G.force]) { id = G.force; const ix = G.fdeck.indexOf(id); if (ix >= 0) G.fdeck.splice(ix, 1); else { const jx = G.fdisc.indexOf(id); if (jx >= 0) G.fdisc.splice(jx, 1); } G.force = null; } else id = G.fdeck.pop();
-  G.fcard = id; G.fdisc.push(id);
+  if (!G.force && G.rule && G.rule.days && FORT[G.rule.days[G.round]]) G.force = G.rule.days[G.round];
+  let id, tracked = true; if (G.force && FORT[G.force]) { id = G.force; const ix = G.fdeck.indexOf(id); if (ix >= 0) G.fdeck.splice(ix, 1); else { const jx = G.fdisc.indexOf(id); if (jx >= 0) G.fdisc.splice(jx, 1); else tracked = false; } G.force = null; } else id = G.fdeck.pop();
+  G.fcard = id; if (tracked) G.fdisc.push(id);
   const card = FORT[id]; use(G, 'fortune_' + id);
   ev(G, { t: 'round', round: G.round, start: G.start }); ev(G, { t: 'fortune', id });
   lg(G, 'Day ' + G.round + ' of ' + lastOf(G) + '. ' + pn(G, G.start) + ' turns up the fortune card "' + card.name + '": ' + card.text);
@@ -183,6 +186,13 @@ function moveOf(G, p, chip) {
 // place `chip` (already out of the bag) and run its immediate power. Sets p.q for powers that need a decision, enters the post stage on a pop.
 function placeChip(G, p, chip, how) {
   const f = p.f, eff = effOf(G, chip.c), prev = p.pot[p.pot.length - 1] || null, covered = f.safe > 0;
+  if (how === 'peek') {   // Peek and Pick: placed by its number only; no power runs, and a white over the limit does not explode
+    if (f.safe > 0) f.safe--;
+    chip.pos = Math.min(LASTC, lastPos(p) + chip.v); p.pot.push(chip);
+    ev(G, { t: 'place', seat: p.seat, chip: { i: chip.i, c: chip.c, v: chip.v }, pos: chip.pos, mv: chip.v, how: 'peek', ruby: !!D.RUBY[chip.pos] });
+    use(G, 'place_' + ck(chip)); f.canFlask = chip.c === 'W'; f.frOpen = false; if (chip.c === 'W') f.whites++;
+    return;
+  }
   if (chip.c === 'R' && eff === 'r2') { p.side.push(chip); f.canFlask = false; f.frOpen = false; ev(G, { t: 'side', seat: p.seat, chip: { i: chip.i, c: chip.c, v: chip.v } }); use(G, 'side'); return; }
   if (f.safe > 0) f.safe--;
   const mv = moveOf(G, p, chip); f.dbl = false;
@@ -212,7 +222,7 @@ function explode(G, p, covered) {
 function enterPost(G, p) {
   if (p.st === 'post' || p.st === 'done') return;
   p.st = 'post'; p.postq = [];
-  if (G.fcard === 'doover' && !p.f.doUsed && p.pot.length === 5 && !p.boom) p.postq.push({ h: 'restart' });   // an exploding 5th chip ends the day: no do-over
+  if (G.fcard === 'doover' && !p.f.doUsed && (p.boom ? p.pot.length <= 5 : p.pot.length === 5)) p.postq.push({ h: 'restart' });   // after an explosion with 5 or fewer chips in the pot the do-over is still offered
   if (G.fcard === 'peek' && !p.boom) p.postq.push({ h: 'peek' });
   for (const c of p.side) p.postq.push({ h: 'side', d: { id: c.i } });
   ev(G, { t: 'stop', seat: p.seat, boom: p.boom });
@@ -438,7 +448,7 @@ function H(G, p, m) {
       else if (m.yes !== false) return 'bad choice';
       p.q = null; break;
     }
-    case 'restart': { if (m.yes === true) restart(G, p); else if (m.yes === false) p.q = null; else return 'bad choice'; break; }
+    case 'restart': { if (m.yes === true) { if (p.f.doUsed || p.pot.length > 5) return 'no do-over now'; restart(G, p); } else if (m.yes === false) p.q = null; else return 'bad choice'; break; }
     case 'side': {
       const i = p.side.findIndex(c => c.i === d.id); if (i < 0) return 'no such chip';
       if (m.o === 'place') { const c = p.side.splice(i, 1)[0]; p.q = null; ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, how: 'side' }); lg(G, nm(G, p) + ' adds the ' + nameOf(ck(c)) + ' after the last chip.'); placeChipPost(G, p, c); }
@@ -654,7 +664,7 @@ function runActs(G, p) {
       for (const s of subs) if (s.reduce((x, y) => x + y, 0) <= n && s.every(k => rewardOk(G, k))) sets.push(s);
       if (sets.length > 1) { ask(G, p, 'p2', { sets }); return false; } continue;
     }
-    if (a === 'p3') { p.acts.shift(); let t = 0; for (const c of p.pot) if (c.c === 'P') t += c.pos >= 30 ? 3 : c.pos >= 20 ? 2 : c.pos >= 10 ? 1 : 0; if (t) addVp(G, p, t, 'Deep sigh'); continue; }
+    if (a === 'p3') { p.acts.shift(); let t = 0; for (const c of p.pot) if (c.c === 'P') { const n = D.COINS[c.pos]; t += n >= 30 ? 3 : n >= 20 ? 2 : n >= 10 ? 1 : 0; } if (t) addVp(G, p, t, 'Deep sigh'); continue; }
     if (a === 'p4') {
       p.acts.shift(); const n = count(p.pot, 'P'); const opts = [];
       const levels = [];
@@ -736,7 +746,8 @@ function checkInvariants(G) {
     if (p.st === 'done' && p.q && G.phase === 'brew') e.push('done with a question');
   }
   for (const k of Object.keys(D.SUPPLY)) { const tot = (G.supply[k] || 0) + (cnt[k] || 0); if (tot !== D.SUPPLY[k]) e.push('chip ' + k + ': supply ' + G.supply[k] + ' + play ' + (cnt[k] || 0) + ' != ' + D.SUPPLY[k]); if (G.supply[k] < 0) e.push('negative supply ' + k); }
-  if (G.fdeck.length + G.fdisc.length !== 24) e.push('fortune deck ' + (G.fdeck.length + G.fdisc.length));
+  const pool = G.rule && G.rule.deck === 'day' ? D.FORTUNE.filter(f => f.kind === 'blue').length : D.FORTUNE.length;
+  if (G.fdeck.length + G.fdisc.length !== pool) e.push('fortune deck ' + (G.fdeck.length + G.fdisc.length));
   return e;
 }
 // hidden info removed for one seat (seat -1 = a watcher): other bags/holds, the fortune deck, seeds. Own bag keeps its contents but sorted.

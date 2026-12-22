@@ -61,7 +61,7 @@ function powerValue(S, space, pos) {
   if (np) {
     if (pe === 'p1') val += np === 1 ? 1 : np === 2 ? 1 + RW[r] : 2 + DW[r];
     else if (pe === 'p2') val += np === 1 ? 1 + RW[r] + 0.6 : np === 2 ? 3 + DW[r] + 2.2 : 6 + RW[r] + 2 * DW[r] + 3.2;
-    else if (pe === 'p3') { for (const c of S.pot) if (c.c === 'P') val += c.pos >= 30 ? 3 : c.pos >= 20 ? 2 : c.pos >= 10 ? 1 : 0; }
+    else if (pe === 'p3') { for (const c of S.pot) if (c.c === 'P') { const n = D.COINS[c.pos]; val += n >= 30 ? 3 : n >= 20 ? 2 : n >= 10 ? 1 : 0; } }
     else if (pe === 'p4') val += 0.9 * Math.min(np, 3);
   }
   const nk = S.pot.filter(c => c.c === 'K').length; if (nk) val += (G.np === 2 ? 0.55 : 0.5) * (DW[r] * 0.5 + RW[r] * 0.3) * Math.min(nk, 2);
@@ -99,7 +99,7 @@ function best(S, depth) {
   return { v: Math.max(vs, vd), draw: vd > vs, vs, vd };
 }
 // level table (tests may add their own keys): depth = brew lookahead, margin = how much better drawing must look, shop = shop method, base = shop table level
-AI.levels = { easy: { depth: 0, margin: 0, shop: 'easy', base: 'easy', simple: true, noise: 0.25 }, normal: { depth: 1, margin: -0.3, shop: 'normal', base: 'normal' }, hard: { depth: 3, margin: -0.2, shop: 'hard', base: 'normal' } };
+AI.levels = { easy: { depth: 0, margin: 0, shop: 'easy', base: 'easy', simple: true, noise: 0.25 }, normal: { depth: 1, margin: -0.3, shop: 'normal', base: 'normal' }, hard: { depth: 3, margin: -0.2, shop: 'hard', base: 'normal' }, deep: { depth: 3, margin: -0.2, shop: 'normal', base: 'normal' } };   // deep: brews like hard, shops like normal; for the journey, as strong against a beginner and ten times as fast
 
 // ---------- shop ----------
 // How good is each colour by book set (1 = average). Timing: purple late, 4-chips later, 1-chips early.
@@ -119,6 +119,8 @@ function timing(c, v, round) {
   return t;
 }
 let G_NP = 3;
+// the style of the graded player being decided right now (set by choose, restored after it); null = none
+let STY = null;
 function chipUtil(G, p, key, level) {
   const c = key[0], v = +key.slice(1);
   if (c === 'W') return -3 * v;
@@ -132,12 +134,14 @@ function chipUtil(G, p, key, level) {
     if (c !== 'W' && whites >= 14) u *= 1.1;
     if (G.round >= 8 && v < 4 && c !== 'P') u *= 0.8;
   }
+  if (STY && STY.fav === c) u *= 1.35;
   return u;
 }
-function shopChoice(G, p, coins, level, rnd) {
+function shopChoice(G, p, coins, level, rnd, weak) {
   G_NP = G.np;
   const opts = CF.buyOptions(G, p, coins).filter(o => o.length);
   if (!opts.length) return [];
+  if (weak) return rnd() < 0.45 ? [] : opts[Math.floor(rnd() * opts.length)];
   const sc = o => o.reduce((a, k) => a + chipUtil(G, p, k, level), 0);
   let scored = opts.map(o => ({ o, s: sc(o) })).sort((a, b) => b.s - a.s);
   if (level === 'easy') { const top = scored.slice(0, 4); const pick = top[Math.floor(rnd() * top.length)]; return rnd() < 0.15 ? [] : pick.o; }
@@ -186,9 +190,26 @@ function pickMove(G, seat, want) {
   return null;
 }
 function chipVal(G, p, key, level) { const c = key[0], v = +key.slice(1); return chipUtil(G, p, key, level === 'easy' ? 'easy' : 'normal') / 7.5; }   // rough VP-equivalent of owning one more chip
+// graded level "s<skill>:<style>": skill 0-50 weak..easy, 50-100 easy..normal, 100-150 normal..deep; the better one with the band position
+const STYLES = { odo: { shift: 0.12, fav: 'Y' }, wynne: { shift: -0.08, fav: 'G' }, tamsin: { shift: 0, fav: 'B' }, mirabel: { shift: 0.16, fav: 'R' }, vesper: { shift: 0, fav: '' }, hask: { shift: -0.04, fav: 'O' }, rat: { shift: 0.05, fav: 'O' }, duke: { shift: -0.06, fav: 'P' } };
+const clamp01 = x => Math.max(0, Math.min(1, x));
+function gradeOf(skill, u) {
+  if (skill <= 50) return clamp01(skill / 50) > u ? { level: 'easy' } : { level: 'easy', weak: true };
+  if (skill <= 100) return { level: (skill - 50) / 50 > u ? 'normal' : 'easy' };
+  return { level: clamp01((skill - 100) / 50) > u ? 'deep' : 'normal' };
+}
+function styleOf(name) { return name && Object.prototype.hasOwnProperty.call(STYLES, name) ? STYLES[name] : null; }
 function choose(G, seat, level) {
+  level = level || G.players[seat].ai || 'normal';
+  const gr = /^s(\d+(?:\.\d+)?)(?::(.*))?$/.exec(level);
+  if (!gr) return decide(G, seat, level, null);
+  const rnd = rngOf(G, seat), g = gradeOf(+gr[1], rnd()), style = styleOf(gr[2]), prev = STY;
+  STY = style;
+  try { return decide(G, seat, g.level, { rnd, weak: !!g.weak, style }); } finally { STY = prev; }
+}
+function decide(G, seat, level, o) {
   const p = G.players[seat]; level = level || p.ai || 'normal'; const LV = AI.levels[level] || AI.levels.normal; const depth = LV.depth;
-  const rnd = rngOf(G, seat); G_NP = G.np; const easy = !!LV.simple;
+  const rnd = (o && o.rnd) || rngOf(G, seat), weak = !!(o && o.weak), style = o && o.style; G_NP = G.np; const easy = !!LV.simple;
   const legal = CF.moves(G, seat); if (!legal.length) return null;
   const by = t => legal.filter(m => m.t === t);
   const done = m => pickMove(G, seat, m) || legal[0];
@@ -208,11 +229,11 @@ function choose(G, seat, level) {
     } else if (flask && depth === 0) { if (S.ws >= 6 && rnd() < 0.8) return flask; }
     if (froth) { const U = cloneSim(S); const w = U.pot.pop(); U.ws -= w.v; U.counts['W' + w.v] = (U.counts['W' + w.v] || 0) + 1; U.n++; if (best(U, depth).v > best(S, depth).v + 0.02 || depth === 0) return froth; }
     if (easy) {
-      const rk = E.risk(G, seat); const lim = 0.30 + (rnd() - 0.5) * 0.2;
+      const rk = E.risk(G, seat); const lim = (weak ? 0.08 + rnd() * 0.47 : 0.30 + (rnd() - 0.5) * 0.2) + (style ? style.shift : 0);
       if (p.pot.length >= 2 && (rk.pBoom > lim || rnd() < 0.05)) return stop; return draw || stop;
     }
     const b = best(S, depth);
-    const margin = LV.margin;
+    const margin = LV.margin - (style ? 4 * style.shift : 0);
     return (b.vd > b.vs + margin) ? draw : stop;
   }
   const q = p.q; if (!q) return legal[0];
@@ -234,12 +255,14 @@ function choose(G, seat, level) {
       const bagCounts = S.counts;
       return bestBy(legal, m => {
         if (m.idx < 0) { return q.h === 'crow' ? best(withReturn(S, p.hold), dep).v : valueStop(withReturn(S, p.hold)); }
-        const T = withReturn(S, p.hold.filter((c, i) => i !== m.idx)); const chip = p.hold[m.idx]; const U = placeFrom(T, ck(chip));
-        return q.h === 'crow' ? (U.boom ? valueStop(U) : best(U, dep).v) : valueStop(U);
+        const T = withReturn(S, p.hold.filter((c, i) => i !== m.idx)); const chip = p.hold[m.idx];
+        if (q.h === 'peek') return valueStop(peekPlace(T, ck(chip)));
+        const U = placeFrom(T, ck(chip));
+        return U.boom ? valueStop(U) : best(U, dep).v;
       });
     }
     case 'y1': { return legal.find(m => m.yes === true) || legal[0]; }
-    case 'restart': { const S = S0(); const cur = valueStop(S); const base = baselineValue(G, p); return (cur < base - 0.6 ? legal.find(m => m.yes === true) : legal.find(m => m.yes === false)) || legal[0]; }
+    case 'restart': { if (p.boom) return legal.find(m => m.yes === true) || legal[0]; const S = S0(); const cur = valueStop(S); const base = baselineValue(G, p); return (cur < base - 0.6 ? legal.find(m => m.yes === true) : legal.find(m => m.yes === false)) || legal[0]; }
     case 'side': {
       const c = p.side.find(x => x.i === d.id); if (!c) return legal[0]; const S = S0(); const before = valueStop(S);
       const T = cloneSim(S); T.sideMove += c.v; const after = valueStop(T);
@@ -254,10 +277,10 @@ function choose(G, seat, level) {
     case 'p4': return bestBy(legal, m => m.from === '' ? 0 : chipVal(G, p, m.to, LV.base) - chipVal(G, p, m.from, LV.base) + 0.3);
     case 'de': {
       const coins = d.coins, vp = d.vp;
-      const buy = shopChoice(G, p, coins, easy ? 'easy' : 'normal', rnd); const bv = buy.reduce((a, k) => a + chipVal(G, p, k, LV.base), 0) + 0.1;
+      const buy = shopChoice(G, p, coins, easy ? 'easy' : 'normal', rnd, weak); const bv = buy.reduce((a, k) => a + chipVal(G, p, k, LV.base), 0) + 0.1;
       return legal.find(m => m.o === (bv * (LV.shop === 'hard' ? 1.05 : 1) > vp ? 'buy' : 'vp')) || legal[0];
     }
-    case 'shop': { const items = shopChoice(G, p, d.coins, LV.shop, rnd); const mv = pickMove(G, seat, { t: 'buy', items }); return mv || bestBy(legal, m => m.items.length); }
+    case 'shop': { const items = shopChoice(G, p, d.coins, LV.shop, rnd, weak); const mv = pickMove(G, seat, { t: 'buy', items }); return mv || bestBy(legal, m => m.items.length); }
     case 'ruby': {
       const rub = p.rubies, mx = Math.floor(rub / 2); let want = { drop: 0, flask: false };
       if (G.round <= 8) {
@@ -274,6 +297,8 @@ function choose(G, seat, level) {
 }
 function withReturn(S, chips) { const T = cloneSim(S); for (const c of chips) { const k = ck(c); T.counts[k] = (T.counts[k] || 0) + 1; T.n++; } return T; }
 function placeFrom(T, key) { const U = cloneSim(T); U.counts[key] = (U.counts[key] || 0) + 1; U.n++; return drawSim(U, key); }
+// Peek and Pick: the chosen chip only takes its number; no power and no explosion
+function peekPlace(T, key) { const U = cloneSim(T), v = +key.slice(1); U.pot.push({ c: key[0], v, pos: Math.min(LASTC, lastPosS(U) + v) }); if (key[0] === 'W') U.ws += v; U.lastWhite = false; return U; }
 // what a brew from scratch with this bag is worth on average (for the do-over decision)
 const baseCache = {};
 function baselineValue(G, p) {

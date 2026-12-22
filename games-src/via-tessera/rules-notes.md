@@ -94,3 +94,13 @@ and a horizontally scrolling hand.
   average points at most 4 apart.
 - With 2 players the start player wins somewhat more often (85 of 139 Normal v Normal; 199 of 354 Hard v Normal). It is the published rule, so nothing was changed; who starts is drawn by lot in every game.
 - Hard plays its two best cards on in its head for two more turns (22 Dec, evening): it beats Normal 261 of 354. Before it was no stronger (21 of 43).
+
+## Boxes built (each a switch, all off by default)
+Tests: `rules-test-x.js` (one per rule and per tile, then computer games). Whole games by real taps: `tools/tap-game.js`. Computer games on all cores: `tools/gauntlet.js`.
+- **Salt** (2015): sixth good, wildcard. Two readings of the book: salt may become cloth and then be sold, and it counts 7 coins for Hearth at the end (it can be turned into cloth at any time). A region marker is never salt (there is no such marker).
+  Older maps: the salt city takes the place of one random token of its letter.
+- **Forum tiles** (2015, 27 tiles: 13 blue, 14 green) and **eight more** (2016: 6 blue, 2 green). Data and texts: `src/tiles.js`. Set-up: 4 open, 1 blue tile each. Many tiles may be used in a turn, also after the card ("End turn" waits only
+  if there is one to use), never between two houses. Good Neighbour: a rival's piece counts as beside mine when our two lines share a town.
+- **Tile auction**: points bid are taken off at once and shown in the final table.
+- **Strait** and **Western Coast** maps (`src/maps-x.js`, network checked line by line on the publisher's flat board pictures). Without salt the salt cities make tools (A), wine (B), cloth (C), brick (D).
+- Simulation, 22 Dec: random play against Normal with salt, both tile boxes and the Strait map: 0 of 40. Rounds / points for two players: salt 30 / 119, forum 28 / 116 (plain 30 / 118). With all switches off five test games are move for move the same as before.

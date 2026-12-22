@@ -4,35 +4,35 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Age I brown cards (raw goods) | 6 | 6 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I grey cards (made goods) | 2 | 2 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I blue cards (civic) | 3 | 3 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I green cards (learning) | 4 | 4 | part: points, symbols, two coin costs tested (R115); goods costs of the other two have no test | LIST |
-| Age I yellow cards (trade) | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I red cards (war) | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II brown cards | 3 | 3 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II grey cards | 2 | 2 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II blue cards | 5 | 5 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age I brown cards (raw goods) | 6 | 6 | in | LIST |
+| Age I grey cards (made goods) | 2 | 2 | in | LIST |
+| Age I blue cards (civic) | 3 | 3 | in | LIST |
+| Age I green cards (learning) | 4 | 4 | in | LIST |
+| Age I yellow cards (trade) | 4 | 4 | in | LIST |
+| Age I red cards (war) | 4 | 4 | in | LIST |
+| Age II brown cards | 3 | 3 | in | LIST |
+| Age II grey cards | 2 | 2 | in | LIST |
+| Age II blue cards | 5 | 5 | in | LIST |
 | Age II green cards: cost, points, symbol, link | 4 | 4 | in | LIST |
-| Age II yellow cards | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II red cards | 5 | 5 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age III blue cards | 6 | 6 | part: 3 costs tested (R124); 3 blue costs have no test | LIST |
+| Age II yellow cards | 4 | 4 | in | LIST |
+| Age II red cards | 5 | 5 | in | LIST |
+| Age III blue cards | 6 | 6 | in | LIST |
 | Age III green cards: cost, points, symbol | 4 | 4 | in | LIST |
-| Age III yellow cards: coin effect and points | 5 | 5 | part: coin effects tested (R45-49); only 2 of 5 costs tested (R122) | LIST |
-| Age III red cards | 5 | 5 | part: 4 costs tested (R123); one has no test | LIST |
+| Age III yellow cards: coin effect and points | 5 | 5 | in | LIST |
+| Age III red cards | 5 | 5 | in | LIST |
 | Guild cards: coin and point effect | 7 | 7 | in | BOOK |
-| Guild cards: build cost | 7 | 7 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Guild cards: build cost | 7 | 7 | in | LIST |
 | Wonder cards: effect | 12 | 12 | in | BOOK |
-| Wonder cards: build cost | 12 | 12 | part: all 12 match the published list (compared 22 Dec); 6 have no cost assert (archive, barrow, riddle, orchard, merchant road, titan by resources) | LIST |
+| Wonder cards: build cost | 12 | 12 | in | LIST |
 | Progress tokens: effects | 10 | 10 | in | BOOK |
 | Military loot tokens (two of 2 coins, two of 5) | 4 | 4 | in | BOOK |
 | Conflict pawn | 1 | 1 | in | BOOK |
 | War board: 19 spaces, scoring zones, token places | 1 | 1 | in | BOOK |
 | Coins (14 of value 1, 10 of 3, 7 of 6 = 31) | 31 | 0 | ours: shown as a number per city, no limited supply of pieces | BOOK |
 | Score pad | 1 | 1 | in | BOOK |
-| Card backs: Age I, II, III and a separate guild back | 4 | 3 | part: guild cards use the Age III back, so a face-down guild cannot be told apart on the table; in the published game it can | BOOK |
-| Rule book | 1 | 1 | part: in-game rules page; no test compares it with the rules | BOOK |
-| Help sheet (symbols and the three layouts) | 1 | 1 | part: card list and rules page; no test | BOOK |
+| Card backs: Age I, II, III and a separate guild back | 4 | 4 | in | BOOK |
+| Rule book | 1 | 1 | in | BOOK |
+| Help sheet (symbols and the three layouts) | 1 | 1 | in | BOOK |
 | Player count: exactly 2 | 2 | 2 | in | BOOK |
 | Play modes: against computer, two on one device, watch | 0 | 3 | ours: the box has only two-player; computer levels are our own | BOOK |
 | Journey (ten stops with own rule changes) and ten practice lessons | 0 | 2 | ours: our own content, not in any box; tests journey-rules-test.js, lessons-test.js | BOOK |
@@ -45,7 +45,7 @@
 | Each player takes 7 coins |  | in | logic-test.js R1 |
 | A first player is chosen |  | in: ours is random | logic-test.js R14 R15 |
 | 12 wonders shuffled; 4 shown; first takes 1, second 2, first the last; then 4 more, second player first |  | in | logic-test.js R2 R3 R4 R5 R16 |
-| First game: fixed set of 4 wonders each instead of the draft |  | ours: our first game uses a different fixed split (first.js): mine sky-tomb, stone-riddle, moon-grove, terraced-orchard; published has lighthouse and statue instead of riddle and orchard |  |
+| First game: fixed set of 4 wonders each instead of the draft |  | in | cards-test.js |
 | 3 cards of each Age returned to the box unseen |  | in | logic-test.js R8 |
 | 3 of 7 guilds drawn into the Age III deck |  | in | logic-test.js R9 |
 | Each Age lays 20 cards in its own structure, some face up, some face down |  | in | logic-test.js R10 R11 R12 R13 |
@@ -60,7 +60,7 @@
 | A card or wonder with a choice gives one unit a turn |  | in | logic-test.js R34 R35 |
 | Linked card: owning the symbol makes it free |  | in | logic-test.js R27 R28 R121 |
 | Discard: 2 coins + 1 per own yellow card |  | in | logic-test.js R23 |
-| The discard pile may be looked through at any time |  | missing: only visible inside the rebuild picker |  |
+| The discard pile may be looked through at any time |  | in | table-test.js |
 | Wonder: pay the wonder cost, the card goes face down under it and has no effect |  | in | logic-test.js R24 |
 | Only 7 wonders in the game; the eighth goes back to the box |  | in | logic-test.js R25 |
 | Extra turn starts after uncovered cards are turned |  | in | logic-test.js R92 |
@@ -79,14 +79,14 @@
 | Rival coin loss by wonder and loot goes to the bank |  | in | logic-test.js R90 R52 |
 | Trade-cost discounts do not change that the open-trade token gives the money actually paid |  | in | logic-test.js R38 R39 |
 | War token: only red cards built afterwards, not wonders |  | in | logic-test.js R59 R60 |
-| Play-again token does not stack on a wonder that already has it |  | part: engine has one again flag; no test for the double case | logic-test.js R76 |
+| Play-again token does not stack on a wonder that already has it |  | in | cards-test.js |
 | Destroyed cards go to the discard pile |  | in | logic-test.js R87 |
-| Cards returned to the box in set-up are not part of the discard pile |  | part: engine keeps them outside the discard list; no test |  |
+| Cards returned to the box in set-up are not part of the discard pile |  | in | cards-test.js |
 | Rebuild wonder: any card in the discard pile, built free |  | in | logic-test.js R83 R84 |
 | Library wonder: 3 of the boxed tokens, one is played, two go back |  | in | logic-test.js R82 |
-| Guild coins once when built; points at the end; the city with most may differ between the two |  | part: no test for the two moments picking different cities | logic-test.js R94 R100 R101 |
+| Guild coins once when built; points at the end; the city with most may differ between the two |  | in | cards-test.js |
 | Fleet guild: one single city for brown and grey together |  | in | logic-test.js R95 |
-| Coin effects of yellow cards count only when built |  | part: engine pays in gainCard only; no test that nothing is paid later |  |
+| Coin effects of yellow cards count only when built |  | in | cards-test.js |
 
 ### The far-row wonder (small gift card) (2015, off by default): not started
 
@@ -113,68 +113,68 @@
 | Cards left out in set-up never return | exception: Look at the 3 cards left out of the current Age: build one free, discard one, the rival builds the third free | missing |  |
 | Scoring | adds: 5 points | missing |  |
 
-### The High Gods (2016, off by default): not started
+### The High Gods (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Upper board with 6 god places, two prices each | 1 | 0 | missing | BOOK |
-| God cards in 5 families of 3 | 15 | 0 | missing | BOOK |
-| Open Door card | 1 | 0 | missing | BOOK |
-| Great shrine cards (purple) | 5 | 0 | missing | BOOK |
-| Wonder cards (Refuge, Playhouse) | 2 | 0 | missing | BOOK |
-| Family marks (2 per family) | 10 | 0 | missing | BOOK |
-| Gift tokens worth 2, 3 and 4 coins off | 3 | 0 | missing | LIST |
-| Copy mark | 1 | 0 | missing | BOOK |
-| Barrier pawn | 1 | 0 | missing | BOOK |
-| Progress tokens (Inner Rite, Siege Craft, Shortcut Craft) | 3 | 0 | missing | BOOK |
-| Score pad | 1 | 0 | missing | BOOK |
-| Rule book | 1 | 0 | missing | BOOK |
-| Help card | 1 | 0 | missing | BOOK |
-| God learning: the Archivist: on reveal, 2 unused progress tokens are put on it; on activation take one, the other returns to the box | 1 | 0 | missing | BOOK |
-| God learning: the Star Lady: gives the law symbol | 1 | 0 | missing | BOOK |
-| God learning: the Copyist: put the copy mark on a rival green card; counts as that symbol for you | 1 | 0 | missing | BOOK |
-| God trade: the Hoard Keeper: 7 bank coins on the card, safe from loss, spendable; each left is 1 point | 1 | 0 | missing | BOOK |
-| God trade: the Taker: take a rival brown or grey card into your city | 1 | 0 | missing | BOOK |
-| God trade: the Gold Giver: 12 coins | 1 | 0 | missing | BOOK |
-| God civic: the Fair One: 9 points | 1 | 0 | missing | BOOK |
-| God civic: the Finder: look through the discard pile, build one card free | 1 | 0 | missing | BOOK |
-| God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it | 1 | 0 | missing | BOOK |
-| God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again | 1 | 0 | missing | BOOK |
-| God works: the Mender: build one of your wonders free using a card from the discard pile | 1 | 0 | missing | BOOK |
-| God works: the Claimant: take a rival unbuilt wonder | 1 | 0 | missing | BOOK |
-| God war: the Spear: 2 shields | 1 | 0 | missing | BOOK |
-| God war: the Sentinel: place the barrier pawn on any space; the conflict pawn stops on entering it, then the barrier is gone | 1 | 0 | missing | BOOK |
-| God war: the Sapper: discard one loot token unused, then apply and discard another (either side) | 1 | 0 | missing | BOOK |
-| Great shrine costs (5 cards) | 5 | 0 | missing | LIST |
-| Card backs: 5 god families | 5 | 0 | missing | BOOK |
-| Great shrine back (same style as guild back) | 1 | 0 | missing | PHOTO |
+| Upper board with 6 god places, two prices each | 1 | 1 | in | BOOK |
+| God cards in 5 families of 3 | 15 | 15 | in | BOOK |
+| Open Door card | 1 | 1 | in | BOOK |
+| Great shrine cards (purple) | 5 | 5 | in | BOOK |
+| Wonder cards (Refuge, Playhouse) | 2 | 2 | in | BOOK |
+| Family marks (2 per family) | 10 | 10 | in | BOOK |
+| Gift tokens worth 2, 3 and 4 coins off | 3 | 3 | in | LIST |
+| Copy mark | 1 | 1 | in | BOOK |
+| Barrier pawn | 1 | 1 | in | BOOK |
+| Progress tokens (Inner Rite, Siege Craft, Shortcut Craft) | 3 | 3 | in | BOOK |
+| Score pad | 1 | 1 | in | BOOK |
+| Rule book | 1 | 1 | in | BOOK |
+| Help card | 1 | 1 | in | BOOK |
+| God learning: the Archivist: on reveal, 2 unused progress tokens are put on it; on activation take one, the other returns to the box | 1 | 1 | in | BOOK |
+| God learning: the Star Lady: gives the law symbol | 1 | 1 | in | BOOK |
+| God learning: the Copyist: put the copy mark on a rival green card; counts as that symbol for you | 1 | 1 | in | BOOK |
+| God trade: the Hoard Keeper: 7 bank coins on the card, safe from loss, spendable; each left is 1 point | 1 | 1 | in | BOOK |
+| God trade: the Taker: take a rival brown or grey card into your city | 1 | 1 | in | BOOK |
+| God trade: the Gold Giver: 12 coins | 1 | 1 | in | BOOK |
+| God civic: the Fair One: 9 points | 1 | 1 | in | BOOK |
+| God civic: the Finder: look through the discard pile, build one card free | 1 | 1 | in | BOOK |
+| God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it | 1 | 1 | in | BOOK |
+| God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again | 1 | 1 | in | BOOK |
+| God works: the Mender: build one of your wonders free using a card from the discard pile | 1 | 1 | in | BOOK |
+| God works: the Claimant: take a rival unbuilt wonder | 1 | 1 | in | BOOK |
+| God war: the Spear: 2 shields | 1 | 1 | in | BOOK |
+| God war: the Sentinel: place the barrier pawn on any space; the conflict pawn stops on entering it, then the barrier is gone | 1 | 1 | in | BOOK |
+| God war: the Sapper: discard one loot token unused, then apply and discard another (either side) | 1 | 1 | in | BOOK |
+| Great shrine costs (5 cards) | 5 | 5 | in | PHOTO |
+| Card backs: 5 god families | 5 | 5 | in | BOOK |
+| Great shrine back (same style as guild back) | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Upper board placed; 5 family decks shuffled; open door, gift tokens, copy mark, barrier set aside | missing |  |
-| Age I structure | adds: 5 of 10 family marks, random, on 5 face-down places (2 in row 2: 1st and 3rd; 3 in row 4: 1st, 3rd, 5th), then shown; other 5 boxed | missing |  |
-| Turning a face-down card | adds: If it holds a mark or gift, you take the token first | missing |  |
-| Taking a family mark | adds: Draw 2 gods of that family, place one face down on any empty god place, put the other back on top of its deck | missing |  |
-| Age II set-up | adds: Open door goes face up on the empty place; all gods are shown; 3 gift tokens on row 2 of the structure (1st, 3rd, 5th) then shown | missing |  |
-| Three actions on a turn | adds: Fourth from Age II: activate a god; no card is taken from the structure | missing |  |
-| God price | adds: Places cost you 3,4,5,6,7,8 from your end; the rival pays the mirror (8..3). Pay in coins and/or gift tokens; gift tokens are used once, no change given | missing |  |
-| Open door price and effect | adds: Twice its place; show the top god of all 5 decks, activate one free, put the others back face down | missing |  |
-| Activating with no possible effect | adds: Allowed | missing |  |
-| Age III deck: 17 cards + 3 guilds | replaces: All guilds boxed; 17 cards + 3 of 5 great shrines, unseen | missing |  |
-| Guild coins and points | replaces: No guilds; great shrines score 5 / 12 / 21 points for 1 / 2 / 3 built | missing |  |
-| Free by link | adds: A family mark you hold builds the great shrine of that family free; the mark is kept | missing |  |
-| 12 wonders, 10 progress tokens | adds: 14 wonders and 13 tokens in the pools | missing |  |
-| Refuge wonder | adds: god prices 2 coins lower for you; extra turn | missing |  |
-| Playhouse wonder | adds: see all gods of one family deck, activate one free, stack the rest in any order; 2 points | missing |  |
-| Inner Rite token | adds: 2 points per family mark and gift token you still hold | missing |  |
-| Siege Craft token | adds: rival loses 1 coin per space you push the pawn forward | missing |  |
-| Shortcut Craft token | exception: build any card that shows a link symbol in its cost for 1 coin; does not count as a link (no city-planning coins) | missing |  |
-| Only 7 wonders | exception: Still 7 in all, also after a claim or unmaking; a player may own more than 4; the boxed 8th never returns | missing |  |
-| Open Door or Playhouse shows the Archivist but it is not chosen | exception: its 2 tokens go back to the box | missing |  |
-| Science pairs | adds: Copied and star symbols count like any symbol, also for pairs | missing |  |
-| Score | adds: God points added; score pad line | missing |  |
-| Loot token effect | exception: Sapper may pick a token on your own side so the rival loses coins | missing |  |
-| Barrier | adds: may also be put on your own capital space | missing |  |
+| Set-up | adds: Upper board placed; 5 family decks shuffled; open door, gift tokens, copy mark, barrier set aside | in | boxes-test.js B4 B6 |
+| Age I structure | adds: 5 of 10 family marks, random, on 5 face-down places (2 in row 2: 1st and 3rd; 3 in row 4: 1st, 3rd, 5th), then shown; other 5 boxed | in | boxes-test.js B1 |
+| Turning a face-down card | adds: If it holds a mark or gift, you take the token first | in | boxes-test.js B3 |
+| Taking a family mark | adds: Draw 2 gods of that family, place one face down on any empty god place, put the other back on top of its deck | in | boxes-test.js B3 |
+| Age II set-up | adds: Open door goes face up on the empty place; all gods are shown; 3 gift tokens on row 2 of the structure (1st, 3rd, 5th) then shown | in | boxes-test.js B1 |
+| Three actions on a turn | adds: Fourth from Age II: activate a god; no card is taken from the structure | in | boxes-test.js B5 |
+| God price | adds: Places cost you 3,4,5,6,7,8 from your end; the rival pays the mirror (8..3). Pay in coins and/or gift tokens; gift tokens are used once, no change given | in | boxes-test.js B6 B7 |
+| Open door price and effect | adds: Twice its place; show the top god of all 5 decks, activate one free, put the others back face down | in | boxes-test.js B6 B9 |
+| Activating with no possible effect | adds: Allowed | in | boxes-test.js B26 |
+| Age III deck: 17 cards + 3 guilds | replaces: All guilds boxed; 17 cards + 3 of 5 great shrines, unseen | in | boxes-test.js B2 |
+| Guild coins and points | replaces: No guilds; great shrines score 5 / 12 / 21 points for 1 / 2 / 3 built | in | boxes-test.js B27 |
+| Free by link | adds: A family mark you hold builds the great shrine of that family free; the mark is kept | in | boxes-test.js B28 |
+| 12 wonders, 10 progress tokens | adds: 14 wonders and 13 tokens in the pools | in | boxes-test.js B2 |
+| Refuge wonder | adds: god prices 2 coins lower for you; extra turn | in | boxes-test.js B6 B7 |
+| Playhouse wonder | adds: see all gods of one family deck, activate one free, stack the rest in any order; 2 points | in | boxes-test.js B31 |
+| Inner Rite token | adds: 2 points per family mark and gift token you still hold | in | boxes-test.js B32 |
+| Siege Craft token | adds: rival loses 1 coin per space you push the pawn forward | in | boxes-test.js B33 |
+| Shortcut Craft token | exception: build any card that shows a link symbol in its cost for 1 coin; does not count as a link (no city-planning coins) | in | boxes-test.js B34 |
+| Only 7 wonders | exception: Still 7 in all, also after a claim or unmaking; a player may own more than 4; the boxed 8th never returns | in | boxes-test.js B21 B22 |
+| Open Door or Playhouse shows the Archivist but it is not chosen | exception: its 2 tokens go back to the box | in | boxes-test.js B10 B11 |
+| Science pairs | adds: Copied and star symbols count like any symbol, also for pairs | in | boxes-test.js B12 B13 |
+| Score | adds: God points added; score pad line | in | boxes-sheet-test.js |
+| Loot token effect | exception: Sapper may pick a token on your own side so the rival loses coins | in | boxes-test.js B25 |
+| Barrier | adds: may also be put on your own capital space | in | boxes-test.js B24 |
 
 ### Two picture variants of wonders (small gift cards) (2019, off by default): not started
 

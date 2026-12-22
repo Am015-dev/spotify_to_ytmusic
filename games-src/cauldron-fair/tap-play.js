@@ -1,10 +1,10 @@
-// Plays a Quick game and Story chapter 1 to the result using ONLY real taps on visible, uncovered UI (touchscreen.tap at the element's centre,
-// after elementFromPoint says the element is what is under the finger). It reads G only to decide Draw vs Stop. Usage: node tap-play.js [WxH=390x763] [quick|story|both]
+// Plays a Quick game to the result using ONLY real taps on visible, uncovered UI (touchscreen.tap at the element's centre,
+// after elementFromPoint says the element is what is under the finger). It reads G only to decide Draw vs Stop. Usage: node tap-play.js [WxH=390x763] (the journey: journey-test.js play:c1)
 // Needs a static server for the page or the built file; here: the built html through a route. Exit 1 on failure.
 const PW = (() => { try { return require('playwright'); } catch (e) { return require('/home/user/spotify_to_ytmusic/games-src/node_modules/playwright'); } })();
 const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/cauldron-fair.html');
-const [W, H] = (process.argv[2] || '390x763').split('x').map(Number); const which = process.argv[3] || 'both';
+const [W, H] = (process.argv[2] || '390x763').split('x').map(Number);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const errs = [], covered = new Set(); let taps = 0;
 const PICK = `(() => {
@@ -16,19 +16,16 @@ const PICK = `(() => {
   let e = null, why = '';
   const rs = document.querySelector('#rs'), rsOpen = rs && !rs.hidden;
   const start = document.querySelector('#start'), startOpen = start && !start.hidden;
-  const skip = all('[data-gxt-skip]')[0];
-  // the tutorial prologue (Story, first time): leave it with Skip (a real button)
-  if (skip && mode === 'story') { e = skip; why = 'skip tutorial'; }
   const gok = all('#goalcard .gcok')[0]; if (!e && gok) { e = gok; why = 'goal ok'; }
   const endb = all('[data-gxt-end]')[0]; if (!e && endb) { e = endb; why = 'tutorial end'; }
-  if (!e && G && G.phase === 'over' && rsOpen && document.querySelector('#rs .win') && (mode !== 'story' || UI.camp)) return { done: 'over' };
+  if (!e && G && G.phase === 'over' && rsOpen && document.querySelector('#rs .win')) return { done: 'over' };
   if (!e && rsOpen) {
     const act = first('#rs [data-a=take]', '#rs [data-a=hotgo]'); if (act) { e = act; why = 'take'; }
     if (!e) { const c = first('#rs [data-a=rscont]:not(.off)'); if (c) { e = c; why = 'continue report'; } }
-    if (!e) { const b = first('#rs [data-a=shopbuy]'); if (b) { const s = all('#rs [data-a=shopsel]')[0]; if (s && !(UI.shopSel && UI.shopSel.length)) { e = s; why = 'pick chip'; } else { e = b; why = 'confirm shop'; } } }
+    if (!e) { const b = first('#rs [data-a=shopbuy]'); if (b) { const list = all('#rs [data-a=shopsel]'), sel = UI.shopSel || [], want = mode === 'journey' ? (CF.AI.choose(G, 0, 'easy') || {}).items || [] : null, s = want ? list.find(x => want.includes(x.dataset.k) && !sel.includes(x.dataset.k)) : sel.length ? null : list[0]; if (s) { e = s; why = 'pick chip'; } else { e = b; why = 'confirm shop'; } } }
+    if (!e) { const go = first('#rs [data-a=rubygo]'); if (go) { const d = all('#rs .rtg'), i = d.findIndex(x => x.getAttribute('aria-pressed') === 'true'); e = i === 0 && d.length > 1 ? d[d.length - 1] : go; why = e === go ? 'start the day' : 'move the droplet'; } }
     if (!e) { e = first('#rs .dec [data-a=mv]', '#rs [data-a=mv]'); why = 'report choice'; }
   }
-  const gxc = document.querySelector('.gxc-ov:not([hidden]), #gxc:not([hidden]), [class*=gxc-ov]:not([hidden])');
   if (!e && !rsOpen && !startOpen) {
     const tip = first('#pc [data-a=tipok]', '#pc [data-a=take]', '.gxh-ok'); if (tip) { e = tip; why = 'tip'; }
     if (!e) {
@@ -36,15 +33,11 @@ const PICK = `(() => {
       if (acts.length) {
         const d = acts.find(b => /Draw/.test(b.textContent)), s = acts.find(b => /^\\s*Stop/.test(b.textContent));
         const me = G.players[0]; const ws = CF.whiteSum(me);
-        if (d && s) { e = (me.pot.length >= 3 || ws >= 5) ? s : d; why = e === s ? 'stop' : 'draw'; } else { e = acts[0]; why = 'choice'; }
+        if (d && s) { e = (mode === 'journey' ? CF.risk(G, 0).pBoom > .3 : me.pot.length >= 3 || ws >= 5) ? s : d; why = e === s ? 'stop' : 'draw'; } else { e = acts[0]; why = 'choice'; }
       }
     }
   }
-  // story overlays and the start screen
-  if (!e) { const pl = all('.gxc-sheet button').find(b => /^Play/i.test(b.textContent.trim())); if (pl) { e = pl; why = 'story: Play'; } }
-  if (!e) { const o = all('.gxc-btn.go,.gxc-btn,.gxc-scene button,.gxc-sheet button,[class*=gxc] button').filter(b => !b.closest('.gxc-nodes')).filter(b => /^(Next|Continue|Play|Start|Begin|Let|Go|Brew|Ready|Close|OK|Got it|Again|Back to)/i.test(b.textContent.trim()) && !/Back$/.test(b.textContent.trim()))[0]; if (o) { e = o; why = 'story: ' + o.textContent.trim().slice(0, 18); } }
-  if (!e) { const n = all('.gxc-node.next .gxc-disc,.gxc-node.a')[0]; if (n && mode === 'story') { e = n; why = 'chapter node'; } }
-  if (!e && startOpen && !document.querySelector('.gxc-node')) { const s = mode === 'story' ? first('#start [data-a=story]') : (byText('#start button', /Start the fair/) || first('#start [data-a=start]')); if (s) { e = s; why = 'start'; } }
+  if (!e && startOpen) { const s = byText('#start button', /Start the fair/) || first('#start [data-a=start]'); if (s) { e = s; why = 'start'; } }
   if (!e && !rsOpen) { const hb = first('#acts .hurryb'); if (hb) { e = hb; why = 'speed up'; } }   // a rival brews on the board: the one button there hurries them
   if (!e) { const bk = all('button').find(b => /^\s*Back to your cauldron/i.test(b.textContent)); if (bk) { e = bk; why = 'back to my cauldron'; } }
   if (!e) return { wait: 1 };
@@ -58,8 +51,7 @@ async function play(browser, name, mode) {
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
   p.on('pageerror', e => errs.push(name + ' pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load/.test(m.text())) errs.push(name + ' console ' + m.text().slice(0, 160)); });
   await p.goto('https://gns.test/?phone=1'); await sleep(900); await p.evaluate(m => { try { localStorage.clear(); } catch (e) { } window.__tapmode = m; }, mode);
-  // title screen: tap Play (quick) or Story (story)
-  const first = mode === 'story' ? 'text=Story' : '[data-a=play]';
+  const first = '[data-a=play]';
   const box = await p.locator(first).first().boundingBox(); await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); await sleep(700);
   let over = false, idle = 0, log = [];
   const t0 = Date.now();
@@ -77,13 +69,12 @@ async function play(browser, name, mode) {
   const res = await p.evaluate(mode0 => G ? { phase: G.phase, over: mode0 === 'coach' && !!document.querySelector('#coachend'), round: G.round, vp: G.players.map(x => x.vp), camp: !!UI.camp, winText: G.winText } : null, mode).catch(() => null);
   if (process.env.GSHOTS && name === 'quick' && over) { await sleep(1200); await p.screenshot({ path: process.env.GSHOTS + '/result.png' }); }
   console.log(name, over ? 'REACHED RESULT' : 'NOT REACHED', JSON.stringify(res), 'taps', taps); console.log('  last steps:', log.slice(-12).join(' > '));
-  await ctx.close(); return over && res && (res.phase === 'over' || res.over) && (name !== 'story' || res.camp);
+  await ctx.close(); return over && res && (res.phase === 'over' || res.over);
 }
-(async () => {
+if (require.main !== module) module.exports = { PICK }; else (async () => {
   const b = await PW.chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   let ok = true;
-  if (which !== 'story') ok = (await play(b, 'quick', 'quick')) && ok;
-  if (which !== 'quick') ok = (await play(b, 'story', 'story')) && ok;
+  ok = (await play(b, 'quick', 'quick')) && ok;
   console.log('covered taps:', JSON.stringify([...covered].slice(0, 10))); console.log('errors:', JSON.stringify(errs.slice(0, 6)));
   console.log(ok && !errs.length && !covered.size ? 'TAP-PLAY PASS' : 'TAP-PLAY FAIL'); await b.close(); process.exit(ok && !errs.length ? 0 : 1);
 })();

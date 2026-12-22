@@ -10,7 +10,7 @@ async function tapSel(p,sel,touch,log){const c=await p.evaluate(`(${CENTRE})(${J
 // choose the next UI action from the engine's own suggestion
 const PLAN=`(()=>{if(!G||!UI.started)return {k:'none'};if(G.over)return {k:'over'};if(UI.brief)return {k:'brief'};const V=UI.V;if(!V||V.seat<0)return {k:'wait'};
   if(passTo()>=0)return {k:'pass'};
-  if(V.q&&V.q.who===V.seat&&V.q.opts){const g=document.querySelector('#mine .tile.glow');if(g)return {k:'tap',sel:'#mine .tile[data-s="'+g.dataset.s+'"][data-k="'+g.dataset.k+'"]'};
+  if(V.q&&V.q.who===V.seat&&V.q.opts){{const a=aiMove(V.seat),n=a?(TBL.items||[]).findIndex(x=>x.t==='q'&&x.i===a.i):-1;if(n>=0&&document.querySelector('#tray [data-chip="'+n+'"]'))return {k:'tap',sel:'#tray [data-chip="'+n+'"]'}}const g=document.querySelector('#mine .tile.glow');if(g)return {k:'tap',sel:'#mine .tile[data-s="'+g.dataset.s+'"][data-k="'+g.dataset.k+'"]'};
     const ch=document.querySelector('#tray .chip');if(ch)return {k:'tap',sel:'#tray .chip'};return {k:'wait'}}
   if(decider()!==V.seat||!V.legal||G.q)return {k:'wait'};
   const m=aiMove(V.seat);if(!m)return {k:'wait'};
