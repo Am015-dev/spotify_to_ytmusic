@@ -55,7 +55,7 @@ function cardWhat(c) {
 // ---------- the map ----------
 // Everything on the board has a fixed place and size in map units, like a printed board: zooming moves the camera, never the pieces.
 var CITY_R = 21, CAP_R = 29, PC = 43;   // city plate, capital plate, wooden piece
-function isCap(c) { return !c.L && !c.fort; }   // a start town
+function isCap(c) { return !c.L && !c.fort && !c.sq; }   // a start town
 var L = {};     // svg layers
 var GEO = {};   // route geometry: rid -> {A, B, cx, cy, mx, my}; (mx, my) is the stop where a cart or ship stands
 var PPOS = {};  // region plaques (centre), placed by hand clear of every city, name and house plot (tools/label-check.js)
@@ -80,10 +80,11 @@ function layoutBoard() {
   var solid = [];
   D.CITIES.forEach(function (c) {
     if (isCap(c)) { solid.push(boxAt(c.x, c.y, 60, 60)); if (!many()) [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 3, 46, 94)); }); else { solid.push(boxAt(c.x, c.y, G.np > 3 ? 200 : 180, 76)); if (G.np > 4) solid.push(boxAt(c.x, c.y + 50, 78, 36)); } return; }
+    if (c.sq) { solid.push(boxAt(c.x, c.y, 110, 76)); return; }
     if (c.fort) { solid.push(boxAt(c.x, c.y - 2, 44, 50)); return; }
     solid.push(boxAt(c.x, c.y, 44, 44), many() ? boxAt(c.x, c.y - 12, G.np > 3 ? 112 : 96, 68) : boxAt(c.x, c.y - 28, 80, 36));   // plate, house plots
   });
-  if (D.M.legend) solid.push(boxAt(195, 98, 370, 170));   // the signs stand in a corner of the board
+  if (D.M.legend) { var lg0 = D.M.legend, lr = Math.ceil(D.PROVS.length / lg0[2]); solid.push([lg0[0] - 62, lg0[1] - 20, lg0[0] + (lg0[2] - 1) * lg0[3] + 62, lg0[1] + (lr - 1) * lg0[4] + 20]); }   // the signs stand in a corner of the board
   var stops = {}, box = !!D.M.np, SP = box ? 44 : 40, SW = box ? 150 : 40;   // the maps of the boxes are denser: stops may slide further to keep apart
   function stopCost(rid, x, y) {
     var s = 0, b = boxAt(x, y, PC, PC);
@@ -121,7 +122,7 @@ function layoutBoard() {
     if (cap && many()) taken.push(boxAt(LPOS[c.id].x, LPOS[c.id].y, w + 40, 21));   // air around the capital's name
   });
   if (D.map === 'large' && !many()) D.PROVS.forEach(function (pv) { PPOS[pv.id] = { x: PLAQUE[pv.id][0], y: PLAQUE[pv.id][1] }; });
-  else if (D.M.legend) D.PROVS.forEach(function (pv, i) { PPOS[pv.id] = { x: 76 + i % 3 * 120, y: 36 + Math.floor(i / 3) * 43 }; });
+  else if (D.M.legend) D.PROVS.forEach(function (pv, i) { var q = D.M.legend; PPOS[pv.id] = { x: q[0] + i % q[2] * q[3], y: q[1] + Math.floor(i / q[2]) * q[4] }; });
   else D.PROVS.forEach(function (pv) {   // the nearest free place to the middle of its cities, stops kept clear
     var cs = D.CITIES.filter(function (c) { return c.p === pv.id; }), mx = 0, my = 0, w = plaqueW(pv), best = null;
     cs.forEach(function (c) { mx += c.x / cs.length; my += c.y / cs.length; });
@@ -151,18 +152,41 @@ function buildMap() {
   else el('rect', { x: 0, y: 0, width: VTART.W, height: VTART.H, fill: '#a9c9d6' }, svg);
   ['routes', 'cities', 'provs', 'cols', 'slots', 'lbl', 'over'].forEach(function (k) { L[k] = el('g', { 'class': 'ly-' + k }, svg); });
   L.lbl.id = 'lbl';
-  D.ROUTES.forEach(function (r) { var g = GEO[r.id], d = 'M' + g.A.x + ' ' + g.A.y + 'Q' + g.cx + ' ' + g.cy + ' ' + g.B.x + ' ' + g.B.y; if (r.t === 'land') el('path', { 'class': 'rtbed', d: d }, L.routes); el('path', { 'class': 'rt ' + r.t + (r.pass ? ' pass' : '') + (r.t === 'sea' && D.M.rivers ? ' river' : ''), d: d }, L.routes); });
+  D.ROUTES.forEach(function (r) { var g = GEO[r.id], d = 'M' + g.A.x + ' ' + g.A.y + 'Q' + g.cx + ' ' + g.cy + ' ' + g.B.x + ' ' + g.B.y; if (r.t === 'land') el('path', { 'class': 'rtbed', d: d }, L.routes); el('path', { 'class': 'rt ' + r.t + (r.pass ? ' pass' : '') + (r.t === 'sea' && (D.M.rivers || r.rv) ? ' river' : ''), d: d }, L.routes); });
   D.CITIES.forEach(function (c) { var t = el('text', { 'class': 'lab' + (isCap(c) ? ' cap' : ''), x: LPOS[c.id].x, y: LPOS[c.id].y + 5 }, L.lbl); t.textContent = c.fort ? '' : c.n; });
   renderMap();
 }
 function provPos(pv) { return PPOS[pv.id]; }
+// the direction with most room around a stop for n ships side by side
+function shareDir(rid, n) {
+  var k = rid + '*' + n; GEO.dir = GEO.dir || {}; if (GEO.dir[k]) return GEO.dir[k];
+  var g = GEO[rid], near = [], best = null;
+  D.CITIES.forEach(function (c) { near.push([c.x, c.y]); if (isCap(c)) G.pl.forEach(function (p, i) { ['L', 'S'].forEach(function (t) { var s = capSpot(i, t); near.push([c.x + s.x, c.y + s.y]); }); }); });
+  D.ROUTES.forEach(function (r) { if (r.id !== rid) near.push([GEO[r.id].mx, GEO[r.id].my]); });
+  for (var a = 0; a < 6; a++) { var v = [Math.cos(a * Math.PI / 6), Math.sin(a * Math.PI / 6)], m = 1e9; [-1, 1].forEach(function (e) { var x = g.mx + v[0] * e * 13.5 * (n - 1), y = g.my + v[1] * e * 13.5 * (n - 1); near.forEach(function (q) { m = Math.min(m, Math.hypot(q[0] - x, q[1] - y)); }); }); if (!best || m > best.m + 0.5) best = { m: m, v: v }; }
+  return GEO.dir[k] = best.v;
+}
+// a stop somebody's ships already share is offered beside them
+function slotPos(rid) {
+  var g = GEO[rid], n = 0; if (!D.M.share || VT.ROUTE[rid].t !== 'sea') return g;
+  G.pl.forEach(function (p) { if (p.cols.some(function (c) { return c.at && c.at.r === rid; })) n++; });
+  if (!n) return g;
+  var v = shareDir(rid, n + 1), best = null, d = 13.5 * (n - 1) + 38;
+  [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (e) { var x = g.mx + (e[0] * v[0] - e[1] * v[1]) * (e[0] ? d : 38), y = g.my + (e[0] * v[1] + e[1] * v[0]) * (e[0] ? d : 38), m = Math.min(x - 24, y - 24, VTART.W - 24 - x, VTART.H - 24 - y, 60); D.CITIES.forEach(function (c) { m = Math.min(m, Math.hypot(c.x - x, c.y - y)); }); D.ROUTES.forEach(function (r) { if (r.id !== rid) m = Math.min(m, Math.hypot(GEO[r.id].mx - x, GEO[r.id].my - y)); }); if (!best || m > best.m) best = { m: m, mx: x, my: y }; });
+  return best;
+}
 // ships of several players on one lane (maps where they may share) stand side by side along it
 function colPos(col, pi) {
   if (col.at.r != null) {
     var g = GEO[col.at.r], x = g.mx, y = g.my;
-    if (D.M.share && col.t === 'S') { var on = []; G.pl.forEach(function (p, i) { if (p.cols.some(function (c) { return c.at && c.at.r === col.at.r; })) on.push(i); }); var o = (on.indexOf(pi) - (on.length - 1) / 2) * 27, dx = g.B.x - g.A.x, dy = g.B.y - g.A.y, len = Math.hypot(dx, dy) || 1; x += dx / len * o; y += dy / len * o; }
+    if (D.M.share && col.t === 'S') {
+      var on = []; G.pl.forEach(function (p, i) { if (p.cols.some(function (c) { return c.at && c.at.r === col.at.r; })) on.push(i); });
+      if (on.length > 1) { var o = (on.indexOf(pi) - (on.length - 1) / 2) * 27, v = shareDir(col.at.r, on.length); x += v[0] * o; y += v[1] * o; }
+    }
     return { x: x, y: y };
   }
+  if (col.at.w) return { x: D.M.wait[0] + (pi % 3 - 1) * 36, y: D.M.wait[1] + Math.floor(pi / 3) * 36 };   // ships that wait for a harbour house
+  if (col.at.q) { var sq = VT.CITY[col.at.q]; return { x: sq.x + [-40, 40, -40, 40, 0, 0][pi], y: sq.y + [-17, -17, 19, 19, 38, -38][pi] }; }
   var c = VT.CITY[col.at.c], s = capSpot(pi, col.t); return { x: c.x + s.x, y: c.y + s.y };
 }
 // one good token, the same drawing on cities, plaques, prices, the tray and the help
@@ -190,6 +214,11 @@ function fortSVG(c, g) {
   if (G.fort && G.fort[c.id]) goodSVG(G.fort[c.id], 0, 3, 25, g); else el('path', { d: 'M-7 20v-13a7 7 0 0 1 14 0v13z', fill: '#d9c9a8' }, g);
   el('circle', { 'class': 'hit', r: 25 }, g);
 }
+// a special square: a gold ring with its 7 points; ships stand around it
+function squareSVG(c, g) {
+  el('circle', { 'class': 'ring', r: 25 }, g); el('circle', { r: 21, fill: c.sq === 'gold' ? '#8c2f1c' : '#1f6f86', stroke: '#e2b44f', 'stroke-width': 4 }, g);
+  el('text', { y: 1, 'class': 'num lt' }, g).textContent = D.SQUARE_VP; el('circle', { 'class': 'hit', r: 25 }, g);
+}
 function renderMap() {
   if (!G || !L.cities) return;
   var tg = targets();
@@ -202,7 +231,9 @@ function renderMap() {
     el('rect', { 'class': 'mkring', x: -w / 2 - 4, y: -20, width: w + 8, height: 40, rx: 11 }, g);
     el('rect', { 'class': 'mk', x: -w / 2, y: -16, width: w, height: 32, rx: 8 }, g);
     if (!mine && UI.selProv !== pv.id) g.lastChild.style.fill = VTART.tint(D, pn);   // the sign has the colour of its land
-    goodSVG(st.up ? st.g : 'coins', -w / 2 + 16, 0, 25, g);
+    if (st.up && !st.g) { el('circle', { cx: -w / 2 + 16, r: 12.5, fill: '#fff8ec', stroke: '#2b2018', 'stroke-width': 1.5 }, g); el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = '?'; }
+    else goodSVG(st.up ? st.g : 'coins', -w / 2 + 16, 0, 25, g);
+    if (D.M.flood && D.M.flood[G.flood] === pv.id) { el('circle', { cx: w / 2, cy: -14, r: 14, fill: '#4f9cc0', stroke: '#fff8ec', 'stroke-width': 1.5 }, g); goodSVG('food', w / 2, -14, 17, g); }
     if (!st.up) el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = D.BONUS_COIN[st.g];
     el('text', { 'class': 'pl', x: 14, y: 1 }, g).textContent = pv.n;
     if (mine) { pieceSVG('house', me, w / 2 + 2, -16, 30, g); el('text', { x: w / 2 + 2, y: -14, 'class': 'num lt' }, g).textContent = mine; }
@@ -211,7 +242,7 @@ function renderMap() {
   // stops on the lines (where the picked cart or ship can go)
   L.slots.innerHTML = '';
   for (var rid in tg.slot) {
-    var gg = GEO[rid], s = el('g', { 'class': 'slotg', 'data-r': rid }, L.slots), canB = tg.slotB && tg.slotB[rid];
+    var gg = slotPos(rid), s = el('g', { 'class': 'slotg', 'data-r': rid }, L.slots), canB = tg.slotB && tg.slotB[rid];
     el('circle', { 'class': 'slot glow' + (canB ? ' canb' : ''), cx: gg.mx, cy: gg.my, r: 16 }, s);
     if (canB) el('path', { 'class': 'plus', d: 'M' + (gg.mx - 8) + ' ' + gg.my + 'h16M' + gg.mx + ' ' + (gg.my - 8) + 'v16' }, s);
     else el('text', { 'class': 'num', x: gg.mx, y: gg.my + 1 }, s).textContent = tg.slot[rid];
@@ -223,6 +254,7 @@ function renderMap() {
   D.CITIES.forEach(function (c) {
     var cap = isCap(c), st = G.city[c.id], g = el('g', { 'class': 'city' + (tg.city[c.id] ? ' glow' : '') + (D.M.legend && UI.selProv && UI.selProv === c.p ? ' insel' : ''), 'data-c': c.id, transform: 'translate(' + c.x + ' ' + c.y + ')' }, L.cities);
     if (c.fort) { fortSVG(c, g); return; }
+    if (c.sq) { squareSVG(c, g); return; }
     el('circle', { 'class': 'ring', r: (cap ? CAP_R : CITY_R) + 4 }, g);
     el('circle', { r: cap ? CAP_R : CITY_R, cy: 2.5, fill: '#6b5236' }, g);
     el('circle', { 'class': 'disc', r: cap ? CAP_R : CITY_R }, g);
@@ -236,7 +268,7 @@ function renderMap() {
   L.cols.innerHTML = '';
   G.pl.forEach(function (p, pi) {
     var piles = {};
-    p.cols.forEach(function (col, k) { if (!col.at) return; var key = col.at.r != null ? 'r' + col.at.r : col.at.c + col.t; (piles[key] = piles[key] || []).push(k); });
+    p.cols.forEach(function (col, k) { if (!col.at) return; var key = col.at.r != null ? 'r' + col.at.r : (col.at.c || col.at.q || 'wait') + col.t; (piles[key] = piles[key] || []).push(k); });
     Object.keys(piles).forEach(function (key) {
       var ks = piles[key], sel = pi === VT.sideToAct(G) && ks.indexOf(UI.selCol) >= 0, k = sel ? UI.selCol : ks[0], col = p.cols[k], at = colPos(col, pi), isT = ks.some(function (q) { return tg.col[pi + ':' + q]; });
       var g = el('g', { 'data-pk': pi + ':' + k, 'data-ks': ks.join(' '), 'data-t': col.t, 'class': 'col' + (isT ? ' glow' : '') + (sel ? ' sel' : ''), transform: 'translate(' + at.x + ' ' + at.y + ')' }, L.cols);
