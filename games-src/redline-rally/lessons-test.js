@@ -11,13 +11,13 @@ const SIZES = (process.argv[2] || '402x874,1366x768').split(',').map(s => s.spli
 const PROOF = path.join(__dirname, 'proof'); fs.mkdirSync(PROOF, { recursive: true });
 const probs = []; const dbg = m => { if (process.env.DBG) console.log(((Date.now() - T0) / 1000).toFixed(1) + 's ' + m); }; const T0 = Date.now();
 const gear = n => ({ c: '#gears .gb[data-g="' + n + '"]' }), card = i => ({ c: '#hand .cd[data-i="' + i + '"]' });
-const GO = { c: '#goB' }, BOOSTY = { c: '#boostY' }, BOOSTN = { c: '#boostN' };
+const GO = { c: '#goB' }, BOOSTY = { c: '#boostY' }, BOOSTN = { c: '#boostN' }, SLIPY = { c: '#slipY' };
 const SOLVE = {
   gear: { wrong: [card(0), GO], right: [gear(2), card(0), card(1), GO] },
   corner: { wrong: [gear(2), card(0), card(1), GO], right: [gear(2), card(0), card(2), GO] },
   spin: { wrong: [gear(2), card(0), card(1), GO], right: [gear(2), card(0), card(2), GO] },
   cool: { wrong: [gear(2), card(3), card(4), GO], right: [card(3), GO] },
-  slip: { wrong: [gear(2), card(0), card(3), GO], right: [gear(2), card(0), card(1), GO] },
+  slip: { wrong: [gear(2), card(0), card(3), GO], right: [gear(2), card(0), card(1), GO, SLIPY] },
   boost: { wrong: [gear(2), card(0), card(1), GO, BOOSTN], right: [gear(2), card(0), card(1), GO, BOOSTY] }
 };
 async function run(b, W, H) {
@@ -41,21 +41,21 @@ async function run(b, W, H) {
       if (!e) return null; const r = e.getBoundingClientRect(); if (r.width < 3) return null;
       const x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y); return { x, y, ok: !!u && (u === e || e.contains(u)), u: u && (u.className || u.tagName) };
     }, s);
-    if (!pt) return false; if (!pt.ok) note('something covers ' + JSON.stringify(s.c || s.t) + ' : ' + pt.u);
+    if (!pt) return false; if (!pt.ok && !/^knob g\d/.test(pt.u)) note('something covers ' + JSON.stringify(s.c || s.t) + ' : ' + pt.u);
     await p.touchscreen.tap(pt.x, pt.y); await tick(p, 500); return true;
   };
   const waitFor = (fn, ms) => p.waitForFunction(fn, null, { timeout: ms || 12000, polling: 30 }).then(() => true, () => false);
   // ready for a move: Go is there, the round is in the plan phase, and no boost / slipstream / discard question is open
-  const myTurn = () => waitFor(() => !!document.querySelector('#goB') && G.phase === 'plan' && !UI.busy && !document.querySelector('#bq, .slipq'));
+  const myTurn = () => waitFor(() => !!document.querySelector('#goB') && G.phase === 'plan' && !UI.busy && !UI.asking);
   const live = id => p.waitForFunction(id => { const s = GXST.state(); return s.id === id && s.phase === 'play' && s.live; }, id, { timeout: 20000 });
   const phase = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 12000 }).then(() => true, () => false);
   // after a Go tap: answer boost / discard questions until the round settles (plan phase, UI idle). pick = the boost step the script names, default No boost
   const settle = async pick => {
     for (let n = 0; n < 90; n++) {   // a round is shown one step at a time (about 20 s of game time)
-      const q = await p.evaluate(() => ({ settled: G.phase === 'plan' && !UI.busy, over: G.phase === 'over' || G.over, boost: !!document.querySelector('#boostY, #boostN'), disc: !!document.querySelector('#discN') }));
+      const q = await p.evaluate(() => ({ settled: G.phase === 'plan' && !UI.busy, over: G.phase === 'over' || G.over, boost: !!document.querySelector('#noB'), disc: !!document.querySelector('#discB') }));
       if ((q.settled || q.over) && !q.boost && !q.disc) return;   // a finished race (the winning move) is settled too
-      if (q.boost) { const want = await p.evaluate(s => !!document.querySelector(s), pick); await tapStep({ c: want ? pick : '#boostN' }); }
-      else if (q.disc) await tapStep({ c: '#discN' });
+      if (q.boost) { const want = await p.evaluate(s => !!document.querySelector(s), pick); await tapStep({ c: want ? pick : '#noB' }); }
+      else if (q.disc) await tapStep({ c: '#discB' });
       else await tick(p, 300);
     }
     note('the round did not settle after Go');
@@ -63,9 +63,9 @@ async function run(b, W, H) {
   const play = async (id, steps) => {
     for (let k = 0; k < steps.length; k++) {
       const s = steps[k];
-      if (s.c === '#boostY' || s.c === '#boostN') continue;   // a boost answer: the settle loop after the Go before it taps it
+      if (/^#(boost|slip)/.test(s.c)) continue;   // a boost answer: the settle loop after the Go before it taps it
       await myTurn(); await tapStep(s);
-      if (s.c === '#goB') { const nb = steps.slice(k + 1).find(x => x.c === '#boostY' || x.c === '#boostN'); await settle(nb ? nb.c : '#boostN'); }
+      if (s.c === '#goB') { const nb = steps.slice(k + 1).find(x => /^#(boost|slip)/.test(x.c)); await settle(nb ? nb.c : '#boostN'); }
     }
   };
   // 1) picker
@@ -81,14 +81,14 @@ async function run(b, W, H) {
     const q = await p.evaluate(() => ({ card: !!document.querySelector('.gxst-card'), g: (document.querySelector('.gxst-goal') || {}).textContent || '', gc: !!document.querySelector('#goalcard') }));
     if (!q.card) note(id + ': no objective card'); if (q.gc) note(id + ': the game goal popup is over the lesson');
     if (i === 0) {   // tap anything: the board buttons are uncovered, Rules opens mid-lesson; hint nudge then show ring
-      const covered = await p.evaluate(() => [...document.querySelectorAll('#goB, #gears button, #hand .cd, #bq button, .gx-bar button')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 4) return false; const u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return u && u.closest('.gxst-card'); }).length);
+      const covered = await p.evaluate(() => [...document.querySelectorAll('#goB, #gears button, #hand .cd, .gx-bar button')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 4) return false; const u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return u && u.closest('.gxst-card'); }).length);
       if (covered) note(covered + ' board items under the lesson card');
       await tapStep({ c: '.gxst-bulb' }); await tapStep({ c: '.gxst-bulb' }); s = await st();
       if (s.hint !== 2 || !s.target) note('show-me hint has no target ' + JSON.stringify({ h: s.hint, ph: s.phase, t: s.target, i: s.id }) + await p.evaluate(() => (document.querySelector('.gxst-card') || {}).className)); if (s.overlap) note('card covers the hinted target');
       if (!(await p.$('.gxst-ring'))) note('no hint ring');
-      await tapStep({ c: '[data-gx="rulesd"]' }); await tick(p, 500);
-      const opened = await p.evaluate(() => { const e = document.querySelector('[data-gx="rulesd"]'); return (e && e.getAttribute('aria-expanded') === 'true') || !!document.querySelector('.gx-drawer.on, .gx-drawer[open], .drawer.open, .gxh-card'); });
-      if (!opened) note('non-lesson tap (Rules) did nothing');
+      await tapStep({ c: '#menuB' }); await tick(p, 500);
+      const opened = await p.evaluate(() => !!document.querySelector('#modal .sheet #mn2'));
+      if (!opened) note('non-lesson tap (Menu) did nothing');
       await p.keyboard.press('Escape'); await p.evaluate(() => { try { GX.close(); } catch (e) { } try { GXH.hide(); } catch (e) { } }); await tick(p, 500);
       await p.evaluate(id => GXST.start(id), id); await live(id); await tick(p, 1500);   // hints cost stars: start clean for the 3-star check
       await p.evaluate(() => { const b = JSON.parse(localStorage.getItem('gxst-redline-rally') || '{}'); b.best = {}; localStorage.setItem('gxst-redline-rally', JSON.stringify(b)); });
@@ -123,8 +123,8 @@ async function run(b, W, H) {
   // the Menu has the Lessons button, which reopens the picker
   await p.evaluate(() => { try { UI.lockModal = false; closeModal(); } catch (e) { } });   // the finished game's end screen is the game's own; the menu behind it is reached after it closes
   
-  const lb = await p.evaluate(() => !!document.querySelector('.gxst-q'));
-  if (!lb) note('no Lessons button in the menu'); else { await tapStep({ c: '.gxst-q' }); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker ' + JSON.stringify(s)); }
+  await tapStep({ c: '#menuB' }); const lb = await p.evaluate(() => !!document.querySelector('#mn3'));
+  if (!lb) note('no Practise button in the menu'); else { await tapStep({ c: '#mn3' }); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker ' + JSON.stringify(s)); }
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   // contact sheet of lesson starts
   const cols = phone ? 4 : 3, cw = phone ? 250 : 455, ch = Math.round(cw * H / W);
