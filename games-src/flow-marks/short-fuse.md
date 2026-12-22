@@ -25,7 +25,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x3: Pair job for two (71)
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x3-token-heart`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -51,14 +51,14 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Replacement upright wire tiles, blue | 48 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Replacement upright wire tiles, red | 11 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Replacement upright wire tiles, yellow | 11 | tile, 1:1 (Flow 1:1) | missing |
-| ? | End wires (one sorts as 0, one as 13) | 2 |  | missing |
-| no picture | Draw bags (red, yellow, black) |  |  | missing |
-| **FLOW** | New job cards | 11 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Rule and job booklet | 1 |  | missing |
-| **FLOW** | Score sheet | 1 | board or map, 5:3 (Flow 16:9) | missing |
+| **FLOW** | Replacement upright wire tiles, blue | 48 | tile, 1:1 (Flow 1:1) | in |
+| **FLOW** | Replacement upright wire tiles, red | 11 | tile, 1:1 (Flow 1:1) | in |
+| **FLOW** | Replacement upright wire tiles, yellow | 11 | tile, 1:1 (Flow 1:1) | in |
+| ? | End wires (one sorts as 0, one as 13) | 2 |  | in |
+| no picture | Draw bags (red, yellow, black) |  |  | ours |
+| **FLOW** | New job cards | 11 | card picture, 5:7 (Flow 3:4) | not public |
+| ? | Rule and job booklet | 1 |  | part |
+| **FLOW** | Score sheet | 1 | board or map, 5:3 (Flow 16:9) | ours |
 | **FLOW** | Kit job 1 of 11 (end wires may be swapped by the swap or hook cards) | 1 | card picture, 5:7 (Flow 3:4) | not public |
 | ? | Kit job 2 of 11 (end wires must be a player's last cut) | 1 |  | not public |
 | **FLOW** | Kit job 3 of 11 (end wires may be swapped by the swap or hook cards) | 1 | card picture, 5:7 (Flow 3:4) | not public |

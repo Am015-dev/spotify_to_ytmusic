@@ -1,6 +1,6 @@
 // hand-built boards: the feature graph (union-find over edges and half-edges) and every scoring rule, with exact expected numbers
 const fs=require('fs'),vm=require('vm');const D=__dirname+'/src/';
-const src=['data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,canPlace,probe,find,figsIn,finalScores,finish,TT,TSEG,UI,key,checkInvariants,legalPlacements,startTurn,tilesLeft};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,canPlace,probe,find,figsIn,finalScores,finish,TT,TSEG,UI,key,checkInvariants,legalPlacements,startTurn,tilesLeft};';
 let pass=0,fail=0;const ok=(c,msg)=>{if(c)pass++;else{fail++;console.log('FAIL',msg)}};
 function fresh(ex,np){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(5);X.UI.sim=1;X.newGame({np:np||2,mode:'ai',ex:ex||{}});return X}
 const id=(X,s)=>{const i=X.TT.findIndex(t=>t.id===s);if(i<0)throw 'no tile '+s;return i};

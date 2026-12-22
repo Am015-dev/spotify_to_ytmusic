@@ -6,9 +6,9 @@
   const J = {
     // kit from the hangar: one piece flies along; every piece gives something and takes something, open on the table for both seats
     KIT: {
-      flask: { name: 'Big flask', text: '1 more coffee at the start, but 1 more plane ahead.', miles: 12, gives: { c: 1, p: -1 } },
-      cup: { name: 'Spare dice cup', text: '1 more reroll at the start, but 1 more plane ahead.', miles: 12, gives: { r: 1, p: -1 } },
-      phone: { name: 'Friend in the tower', text: '2 planes fewer ahead, but you start tilted one step to the left.', miles: 12, gives: { p: 2, tilt: -1 } }
+      flask: { name: 'Big flask', text: '2 more coffees at the start, but you start tilted one step to the left.', miles: 12, gives: { c: 2, tilt: -1 } },
+      cup: { name: 'Spare dice cup', text: '1 more reroll at the start, but you start tilted one step to the left.', miles: 12, gives: { r: 1, tilt: -1 } },
+      wheels: { name: 'Springy wheels', text: '1 more wheel down at the start, but you start tilted one step to the left.', miles: 12, gives: { g: 1, tilt: -1 } }
     },
     ladder: c => { const h = {}, out = [{}], ice = /^(y4|r4|b1)$/.test(c.setup.scenario); (ice ? ICE : STEPS).forEach(k => { h[k] = (h[k] || 0) + 1; out.push(Object.assign({}, h)); }); return out; },
     // c.help = [easy, medium, hard], steps on the ladder (measured, see JOURNEY.md); below 0: so many planes more; an object: exactly this help

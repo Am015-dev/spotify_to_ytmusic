@@ -38,19 +38,19 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| no picture | Dice of the peoples |  |  | missing |
-| **FLOW** | Figures: the drowned | 8 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Figures: the eagles | 8 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Figures: the wood | 8 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Figures: the fire-ships | 8 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Figures: the hill tribes | 8 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Figures: the spiders | 8 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Cards of the peoples, Empire | 20 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Cards of the peoples, Court | 20 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Call cards, Empire | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Call cards, Court | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Event cards that replace, Empire | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Event cards that replace, Court | 3 | card picture, 5:7 (Flow 3:4) | missing |
+| no picture | Dice of the peoples |  |  | in |
+| **FLOW** | Figures: the drowned | 8 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | Figures: the eagles | 8 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | Figures: the wood | 8 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | Figures: the fire-ships | 8 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | Figures: the hill tribes | 8 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | Figures: the spiders | 8 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | Cards of the peoples, Empire | 20 | card picture, 5:7 (Flow 3:4) | part |
+| **FLOW** | Cards of the peoples, Court | 20 | card picture, 5:7 (Flow 3:4) | part |
+| **FLOW** | Call cards, Empire | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Call cards, Court | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Event cards that replace, Empire | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Event cards that replace, Court | 3 | card picture, 5:7 (Flow 3:4) | in |
 | **FLOW** | Second card of the old oak | 1 | card picture, 5:7 (Flow 3:4) | not public |
 
 ## x4: Straight to the Furnace (joke cards)
@@ -59,8 +59,8 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Card of the eagles, Empire | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Answer card, Court | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Card of the eagles, Empire | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Answer card, Court | 1 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x5: The fallen smithy
 
@@ -99,8 +99,8 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Card of the Empire | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Card of the Court | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Card of the Empire | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Card of the Court | 1 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x8: Towers and catapults
 

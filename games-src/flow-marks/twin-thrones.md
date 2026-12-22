@@ -4,25 +4,25 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: The far-row wonder (small gift card)
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x1-w-worldfair`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Wonder card, 2 points | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Wonder card, 2 points | 1 | card picture, 5:7 (Flow 3:4) | in |
 | no picture | Its build cost |  |  | not public |
 
 ## x2: The set-aside wonder (small gift card)
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x2-w-torch`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Wonder card, 5 points | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Its build cost |  |  | not public |
+| **FLOW** | Wonder card, 5 points | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Its build cost |  |  | in |
 
 ## x3: The High Gods
 
-25 rows need pictures. Prompts ready: 0. Pictures in: 0.
+25 rows need pictures. Prompts ready: 33. Pictures in: 0. Prompt cards: `exp-x3-back-civic`, `exp-x3-back-learn`, `exp-x3-back-trade`, `exp-x3-back-war`, `exp-x3-back-works`, `exp-x3-barrier`, `exp-x3-board-gods`, `exp-x3-d-archivist`, `exp-x3-d-claimant`, `exp-x3-d-copyist`, `exp-x3-d-door`, `exp-x3-d-fair`, `exp-x3-d-finder`, `exp-x3-d-gold`, `exp-x3-d-hoard`, `exp-x3-d-mender`, `exp-x3-d-sapper`, `exp-x3-d-sentinel`, `exp-x3-d-spear`, `exp-x3-d-star`, `exp-x3-d-sweeper`, `exp-x3-d-taker`, `exp-x3-d-unmaker`, `exp-x3-s-civic`, `exp-x3-s-learn`, `exp-x3-s-trade`, `exp-x3-s-war`, `exp-x3-s-works`, `exp-x3-t-rite`, `exp-x3-t-shortcut`, `exp-x3-t-siege`, `exp-x3-w-playhouse`, `exp-x3-w-refuge`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -60,26 +60,26 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x4: Two picture variants of wonders (small gift cards)
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 2. Pictures in: 0. Prompt cards: `exp-x4-w-archive-of-dust-b`, `exp-x4-w-sky-tomb-b`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | First alternate picture, same as the 9-point tomb wonder | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Second alternate picture, same as the library wonder | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | First alternate picture, same as the 9-point tomb wonder | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Second alternate picture, same as the library wonder | 1 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x5: Playing alone (free print-at-home set)
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 5. Pictures in: 0. Prompt cards: `exp-x5-l-caravan`, `exp-x5-l-lawgiver`, `exp-x5-l-marshal`, `exp-x5-l-river`, `exp-x5-l-sage`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Leader cards | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Decision cards | 12 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Leaflet |  |  | missing |
+| **FLOW** | Leader cards | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Decision cards | 12 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Leaflet |  |  | in |
 
 ## x6: The Assembly
 
-25 rows need pictures. Prompts ready: 0. Pictures in: 0.
+25 rows need pictures. Prompts ready: 27. Pictures in: 0. Prompt cards: `exp-x6-board-assembly`, `exp-x6-c-back`, `exp-x6-c-left`, `exp-x6-c-middle`, `exp-x6-c-plot`, `exp-x6-c-right`, `exp-x6-p-back`, `exp-x6-p-civic`, `exp-x6-p-claim`, `exp-x6-p-foreclose`, `exp-x6-p-inside`, `exp-x6-p-manoeuvre`, `exp-x6-p-market`, `exp-x6-p-raid`, `exp-x6-p-rising`, `exp-x6-p-silence`, `exp-x6-p-skim`, `exp-x6-p-spies`, `exp-x6-p-squeeze`, `exp-x6-p-swap`, `exp-x6-p-upheaval`, `exp-x6-p-wreck`, `exp-x6-plotback`, `exp-x6-t-net`, `exp-x6-t-purse`, `exp-x6-w-council`, `exp-x6-w-plothouse`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -126,8 +126,8 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x7: One extra plot (small gift card, needs The Assembly)
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x7-p-echo`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Plot card: repeat a plot already revealed, yours or the rival’s | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Plot card: repeat a plot already revealed, yours or the rival’s | 1 | card picture, 5:7 (Flow 3:4) | in |

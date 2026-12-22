@@ -82,10 +82,10 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
     add('build',{k:'pal'},(G.camp.pal<1?3:G.camp.pal<2?2:1)*AIW.pal)}
   add('build',{k:'weapon'},(G.weapon<2?4:G.weapon<4?2.2:1)*AIW.wpn+(SC().weaponWorth?SC().weaponWorth():0));
   for(const k of new Set(G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{})).concat(Object.keys(INVENTIONS).filter(x=>INVENTIONS[x].kind==='personal'||INVENTIONS[x].kind==='home'&&X('homes'))))){if(has(k)&&!(invReq(k)||{}).multi)continue;if(k==='cross')continue;
-    const own=INVENTIONS[k]&&INVENTIONS[k].kind==='personal'?G.chars.find(c=>c.k===INVENTIONS[k].owner&&!c.dead):null;if(INVENTIONS[k]&&INVENTIONS[k].kind==='personal'&&!own)continue;add('build',{k},invValue(k)*(k==='fire'&&G.scen==='marooned'?1:AIW.inv)+(k==='fire'&&G.scen==='marooned'?AIW.fire:0),{forC:own||undefined,owner:own?own.i:null})}
+    const own=isOwn(k)?G.chars.find(c=>c.k===INVENTIONS[k].owner&&!c.dead):null;if(isOwn(k)&&!own)continue;add('build',{k},invValue(k)*(k==='fire'&&G.scen==='marooned'?1:AIW.inv)+(k==='fire'&&G.scen==='marooned'?AIW.fire:0),{forC:own||undefined,owner:own?own.i:null})}
   if(G.scen==='hexed'){for(const m of G.map){if(tileAt(m.id)&&!G.sc.crosses.includes(m.id))add('build',{k:'cross',cross:m.id},10-(m.fog?2:0)+(G.round>6?4:0))}}
   // gathering
-  const rainNow=(wxTab()[G.round]||[]).filter(d=>d!=='animals').length*1.5+G.wx.rain+G.wx.snow;const soak=Math.max(0,Math.round(rainNow)-G.camp.roof);
+  const rainNow=(wxTab()[G.round]||[]).filter(d=>d!=='animals').length*1.5+G.wx.rain+G.wx.snow;const soak=SC().clouds?0:Math.max(0,Math.round(rainNow)-G.camp.roof);
   const fneed=Math.max(0,eatersNeed()+soak-st.food);
   const wdef=(hasShelter()?0:2)+Math.max(0,Math.ceil(cl)-G.camp.roof)*2+soak+((wxTab()[G.round]||[]).includes('snow')?2:0)+(G.scen==='marooned'&&G.sc.pile<15?2:0)+(G.scen==='hexed'?2:0)+(SC().woodNeed?SC().woodNeed():0)-st.wood;
   for(const m of G.map){const t=tileAt(m.id);if(!t||m.id===G.camp.pos)continue;for(const s of srcs(m.id)){if(s.ex)continue;const d=dist(G.camp.pos,m.id);const pen=d>=2?1.5:0;

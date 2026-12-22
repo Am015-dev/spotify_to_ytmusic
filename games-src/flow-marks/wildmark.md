@@ -4,7 +4,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: Rare Visitors (small card pack)
 
-3 rows need pictures. Prompts ready: 0. Pictures in: 0.
+3 rows need pictures. Prompts ready: 3. Pictures in: 0. Prompt cards: `exp-x1-card-fox`, `exp-x1-card-hawk`, `exp-x1-card-salmon`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x3: Waymarks (the big box)
 
-4 rows need pictures. Prompts ready: 0. Pictures in: 0.
+4 rows need pictures. Prompts ready: 20. Pictures in: 0. Prompt cards: `exp-x3-card-bear-e`, `exp-x3-card-bear-f`, `exp-x3-card-bear-g`, `exp-x3-card-elk-e`, `exp-x3-card-elk-f`, `exp-x3-card-elk-g`, `exp-x3-card-fox-e`, `exp-x3-card-fox-f`, `exp-x3-card-fox-g`, `exp-x3-card-hawk-e`, `exp-x3-card-hawk-f`, `exp-x3-card-hawk-g`, `exp-x3-card-salmon-e`, `exp-x3-card-salmon-f`, `exp-x3-card-salmon-g`, `exp-x3-way-forest`, `exp-x3-way-marsh`, `exp-x3-way-meadow`, `exp-x3-way-peak`, `exp-x3-way-river`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|

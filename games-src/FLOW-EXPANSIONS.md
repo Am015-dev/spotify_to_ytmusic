@@ -1,16 +1,16 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1522 rows of the box lists need pictures (**FLOW**), 307 are not clear from their name (**?**, the builder decides), 0 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1522 rows of the box lists need pictures (**FLOW**), 307 are not clear from their name (**?**, the builder decides), 321 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
 | Game | Box | Id | Rows marked FLOW | Kinds | Rows with ? | Prompts ready | Pictures in |
 |---|---|---|---|---|---|---|---|
-| sunglaze | Prism tiles (wild tiles promo) | x1 | 3 | 3 tile |  |  |  |
-| sunglaze | The two odd kilns and doubling chips | x2 | 1 | 1 token picture | 2 |  |  |
+| sunglaze | Prism tiles (wild tiles promo) | x1 | 3 | 3 tile |  | 1 |  |
+| sunglaze | The two odd kilns and doubling chips | x2 | 1 | 1 token picture | 2 | 7 |  |
 | sunglaze | Glass-frame boards | x3 | 4 | 3 board or map, 1 tile | 1 |  |  |
-| sunglaze | Five gold kilns (from a later special edition of the base game) | x4 | 1 | 1 tile | 5 |  |  |
-| sunglaze | Two festival kilns (promo set) | x5 | 1 | 1 tile | 1 |  |  |
+| sunglaze | Five gold kilns (from a later special edition of the base game) | x4 | 1 | 1 tile | 5 | 1 |  |
+| sunglaze | Two festival kilns (promo set) | x5 | 1 | 1 tile | 1 | 2 |  |
 | sunglaze | Cosmetic extras | x6 | 2 | 1 tile, 1 card picture |  |  |  |
 | rampart-and-vine | River (first set) | x1 | 4 | 4 tile | 1 |  |  |
 | rampart-and-vine | Taverns and basilicas | x2 | 3 | 3 tile | 5 |  |  |
@@ -136,18 +136,18 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | doorkick-dungeon | Out of Time | x10 | 1 | 1 card picture |  |  |  |
 | ochre-horizon | Extra cards | x1 | 4 | 4 card picture |  |  |  |
 | ochre-horizon | Two more maps | x2 | 3 | 3 board or map |  |  |  |
-| ochre-horizon | The sister planet | x3 | 5 | 3 card picture, 1 board or map, 1 tile | 1 |  |  |
-| ochre-horizon | Head start | x4 | 3 | 3 card picture |  |  |  |
-| ochre-horizon | Moon outposts | x5 | 5 | 3 card picture, 2 tile | 1 |  |  |
+| ochre-horizon | The sister planet | x3 | 5 | 3 card picture, 1 board or map, 1 tile | 1 | 54 |  |
+| ochre-horizon | Head start | x4 | 3 | 3 card picture |  | 47 |  |
+| ochre-horizon | Moon outposts | x5 | 5 | 3 card picture, 2 tile | 1 | 66 |  |
 | ochre-horizon | The council | x6 | 8 | 5 card picture, 2 tile, 1 board or map | 2 |  |  |
 | ochre-horizon | Head start, second helping | x7 | 3 | 3 card picture |  |  |  |
 | ochre-horizon | The wide plain and the north sea | x8 | 5 | 2 board or map, 2 tile, 1 card picture | 2 |  |  |
 | ochre-horizon | The north flats and the southern heights | x9 | 1 | 1 board or map | 2 |  |  |
 | ochre-horizon | Goals and prizes box | x10 | 2 | 2 tile |  |  |  |
 | ochre-horizon | The lone rival | x11 | 3 | 2 card picture, 1 board or map |  |  |  |
-| onyx-atelier | Alternate patron pictures (early-order extra) | x1 | 1 | 1 card picture |  |  |  |
-| onyx-atelier | The Glassworks | x2 | 22 | 9 tile, 7 person or creature, 5 card picture, 1 token picture |  |  |  |
-| perch-and-plume | Old World birds | x1 | 14 | 8 card picture, 2 tile, 2 token picture, 2 person or creature | 2 |  |  |
+| onyx-atelier | Alternate patron pictures (early-order extra) | x1 | 1 | 1 card picture |  | 4 |  |
+| onyx-atelier | The Glassworks | x2 | 22 | 9 tile, 7 person or creature, 5 card picture, 1 token picture |  | 27 |  |
+| perch-and-plume | Old World birds | x1 | 14 | 7 card picture, 3 person or creature, 2 tile, 2 token picture | 2 |  |  |
 | perch-and-plume | Southern Isles | x2 | 11 | 4 card picture, 2 tile, 2 board or map, 2 token picture, 1 person or creature | 2 |  |  |
 | perch-and-plume | Eastern birds, pairs and big table | x3 | 17 | 8 card picture, 4 board or map, 3 token picture, 2 tile | 2 |  |  |
 | perch-and-plume | Guest painters pack | x4 | 1 | 1 card picture |  |  |  |
@@ -158,14 +158,14 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | shipwreck-isle | The Whispering Dark | x2 | 14 | 13 card picture, 1 token picture | 6 |  |  |
 | shipwreck-isle | The Driftwood Box | x3 | 9 | 6 card picture, 1 person or creature, 1 tile, 1 token picture | 11 |  |  |
 | shipwreck-isle | The Thick Logbook | x4 |  |  | 1 |  |  |
-| redline-rally | The rain box | x1 | 11 | 9 card picture, 2 board or map | 4 |  |  |
-| redline-rally | The tunnel box | x2 | 11 | 9 card picture, 2 board or map | 2 |  |  |
-| redline-rally | The gravel box | x3 | 11 | 9 card picture, 2 board or map | 1 |  |  |
+| redline-rally | The rain box | x1 | 11 | 9 card picture, 2 board or map | 4 | 4 |  |
+| redline-rally | The tunnel box | x2 | 11 | 9 card picture, 2 board or map | 2 | 4 |  |
+| redline-rally | The gravel box | x3 | 11 | 9 card picture, 2 board or map | 1 | 4 |  |
 | redline-rally | The rivals box | x4 | 4 | 4 card picture |  |  |  |
 | redline-rally | Promo circuits and cards | promo | 1 | 1 card picture |  |  |  |
 | short-fuse | Extra job A: marked reds (job 67) | x1 | 1 | 1 card picture | 1 |  |  |
 | short-fuse | Three pencil jobs (68-70) | x2 | 4 | 3 board or map, 1 card picture | 1 |  |  |
-| short-fuse | Pair job for two (71) | x3 | 2 | 1 card picture, 1 token picture |  |  |  |
+| short-fuse | Pair job for two (71) | x3 | 2 | 1 card picture, 1 token picture |  | 1 |  |
 | short-fuse | Big crowd job (12-30 players, print-and-play) | x4 | 4 | 3 card picture, 1 board or map | 1 |  |  |
 | short-fuse | Upright wires and end wires kit | x5 | 7 | 3 tile, 3 card picture, 1 board or map | 9 |  |  |
 | stitchwise | The button box (cosmetic promo) | x1 | 1 | 1 card picture | 3 |  |  |
@@ -174,14 +174,14 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | thornbound | The first expansion: Strange Season | x1 | 12 | 7 card picture, 3 tile, 2 token picture | 2 |  |  |
 | thornbound | The second expansion | x2 | 1 | 1 card picture |  |  |  |
 | thornbound | Promo cards | promo | 1 | 1 card picture |  |  |  |
-| tidewake | Deepwater Perils | x1 | 6 | 5 tile, 1 board or map |  |  |  |
-| twin-thrones | The far-row wonder (small gift card) | x1 | 1 | 1 card picture |  |  |  |
-| twin-thrones | The set-aside wonder (small gift card) | x2 | 1 | 1 card picture |  |  |  |
-| twin-thrones | The High Gods | x3 | 25 | 14 card picture, 6 person or creature, 2 figure (3D source), 1 board or map, 1 token picture, 1 tile | 2 |  |  |
-| twin-thrones | Two picture variants of wonders (small gift cards) | x4 | 2 | 2 card picture |  |  |  |
-| twin-thrones | Playing alone (free print-at-home set) | x5 | 2 | 2 card picture |  |  |  |
-| twin-thrones | The Assembly | x6 | 25 | 19 card picture, 4 token picture, 2 board or map | 8 |  |  |
-| twin-thrones | One extra plot (small gift card, needs The Assembly) | x7 | 1 | 1 card picture |  |  |  |
+| tidewake | Deepwater Perils | x1 | 6 | 5 tile, 1 board or map |  | 5 |  |
+| twin-thrones | The far-row wonder (small gift card) | x1 | 1 | 1 card picture |  | 1 |  |
+| twin-thrones | The set-aside wonder (small gift card) | x2 | 1 | 1 card picture |  | 1 |  |
+| twin-thrones | The High Gods | x3 | 25 | 14 card picture, 6 person or creature, 2 figure (3D source), 1 board or map, 1 token picture, 1 tile | 2 | 33 |  |
+| twin-thrones | Two picture variants of wonders (small gift cards) | x4 | 2 | 2 card picture |  | 2 |  |
+| twin-thrones | Playing alone (free print-at-home set) | x5 | 2 | 2 card picture |  | 5 |  |
+| twin-thrones | The Assembly | x6 | 25 | 19 card picture, 4 token picture, 2 board or map | 8 | 27 |  |
+| twin-thrones | One extra plot (small gift card, needs The Assembly) | x7 | 1 | 1 card picture |  | 1 |  |
 | vale-of-banners | More estates | x1 | 2 | 2 board or map |  |  |  |
 | vale-of-banners | Four odd tiles | x2 | 2 | 2 tile | 1 |  |  |
 | vale-of-banners | Contest estate one | x3 | 1 | 1 board or map | 1 |  |  |
@@ -197,7 +197,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | vale-of-banners | Orchard terraces | x13 | 4 | 2 tile, 2 board or map | 2 |  |  |
 | vale-of-banners | Paper steward (printed opponent) | x14 | 5 | 3 board or map, 2 card picture |  |  |  |
 | via-tessera | Two northern maps | x1 | 4 | 4 board or map |  |  |  |
-| via-tessera | Salt and forum | x2 | 11 | 8 board or map, 3 tile | 1 |  |  |
+| via-tessera | Salt and forum | x2 | 11 | 8 board or map, 3 tile | 1 | 1 |  |
 | via-tessera | Two western maps | x3 | 5 | 5 board or map |  |  |  |
 | via-tessera | Eight more forum tiles | x4 | 2 | 2 tile |  |  |  |
 | via-tessera | Great river and bull island | x5 | 3 | 3 board or map |  |  |  |
@@ -221,9 +221,9 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | wildhaven | Guest Cards | x4 | 1 | 1 person or creature | 1 |  |  |
 | wildhaven | Game Hall | x5 | 1 | 1 card picture |  |  |  |
 | wildhaven | Redrawn Maps | x6 | 1 | 1 board or map |  |  |  |
-| wildmark | Rare Visitors (small card pack) | x1 | 3 | 2 card picture, 1 board or map |  |  |  |
+| wildmark | Rare Visitors (small card pack) | x1 | 3 | 2 card picture, 1 board or map |  | 3 |  |
 | wildmark | Two Strangers (two cards) | x2 | 1 | 1 card picture |  |  |  |
-| wildmark | Waymarks (the big box) | x3 | 4 | 2 card picture, 1 tile, 1 person or creature | 7 |  |  |
+| wildmark | Waymarks (the big box) | x3 | 4 | 2 card picture, 1 tile, 1 person or creature | 7 | 20 |  |
 | wildmark | Far Waymarks (small card pack) | x4 | 2 | 2 card picture |  |  |  |
 | nebula-aces | Wave 1 | x1 | 9 | 8 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Wave 2 | x2 | 12 | 11 card picture, 1 figure (3D source) | 2 |  |  |
