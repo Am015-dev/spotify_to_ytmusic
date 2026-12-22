@@ -94,12 +94,12 @@ function hlpPhase(){try{
   if(typeof PHN!=='undefined'&&PHN.pop)return null;
   if(typeof BF!=='undefined'&&BF.on&&(BF.wave||performance.now()<BF.flyUntil))return null;
   if(sumPending())return null;
-  if(G.phase==='plan'&&UI.pass!=null&&UI.pass!==planSide()&&planSide()>=0&&typeof bothHuman==='function'&&bothHuman())return null;
+  if(needPass())return null;
   if(document.querySelector('#modal:not(.hidden) .dlg,.gxc:not([hidden])'))return null;
   const bf=typeof BF!=='undefined'&&BF.on,ht=humanTurn();
   if(G.round===0){if(bf&&BF.seenBrief!==G.seed&&(isHuman(0)||isHuman(1)))return 'brief';
     if(G.phase==='ask'&&ht&&G.q&&(G.q.key==='rock'||G.q.key==='deploy'))return 'setup'}
-  if(G.phase==='plan'){const ps=planSide();if(ps<0)return null;const my=alive().filter(s=>s.side===ps);
+  if(G.phase==='plan'){const ps=planSide();if(ps<0)return null;const my=planShips(ps);
     if(bf&&BF.sel)return 'planMove';if(my.every(s=>UI.draft[s.id]!=null))return 'planFly';return bf?'planShip':'planMove'}
   if(!ht)return null;
   if(G.phase==='action')return bf&&BF.sub?'sub':'action';

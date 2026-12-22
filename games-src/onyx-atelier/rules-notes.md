@@ -36,8 +36,8 @@ Gaining a Favour: from the supply; if the supply is empty, from the other player
 
 ## Simplified on purpose
 None of the rules. Interface only:
-- Buying pays automatically with your own gems first and gold only for what is missing (the original lets you spend gold even when you
-  hold the gem; that is never better, so the choice is not offered).
+- Buying pays with your own gems first and gold for what is missing. With spare gold the buy window offers to pay a gold for a gem you hold, as the
+  rules allow. It can be worth it: spent gold goes back into the bag, the gem stays in your hand.
 - Keeping from the jewel close-up uses the first gold on the board; tap a specific gold coin first to choose which one.
 
 ## Confirmed vs unverified
@@ -47,3 +47,12 @@ None of the rules. Interface only:
 - [unverified] The spiral's first step from the centre (up vs down): the rulebook only says "follow the printed spiral"; we start upward
   and go clockwise. Since tokens are drawn at random, this does not change play.
 - [unverified] No rule covers "bag empty and no action possible"; we let the player pass (reached in 23 of 14,700 random-play sim games, never in AI games; test/sim.js).
+
+## Checked against public lists (22 Dec 2026)
+| Published | Ours before | Ours now | Source kind |
+|---|---|---|---|
+| Gold may be spent even if you hold the gem | never offered | offered in the buy window when you have spare gold | rule book |
+| 67 jewel cards | not checked card by card | level, colour, cost, points, crowns and power of all 67 compared one by one: 0 differences | public card database of a strategy site |
+| Refill path: printed spiral | first step guessed | same; the rules page says so | not found |
+
+500 computer games (rules-test.js 500): 499 ended; in game 82 two hoarders took and returned the same gems for ever. From turn 100 on a computer now buys what it can or varies; that game ends too (the longest other game had 90 turns).

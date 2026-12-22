@@ -1,0 +1,88 @@
+// ---------- setting up by hand, missions and team play on screen (interface only; the rules are in engine.js and missions.js) ----------
+// Placing: the piece lies on the mat, drag it or tap where it should stand, turn it with the round handle or the two turn buttons, then Place.
+// Nothing is locked to a grid: any legal spot, any facing. A red outline means the spot is not allowed, and the line below says why.
+const DEG=Math.PI/180;
+function placing(){return !!(G&&G.phase==='ask'&&G.q&&G.q.free&&humanTurn())}
+function placePoly(F,p){return F.kind==='rock'?rockPoly(Object.assign({},F.rock,{x:p.x,y:p.y,rot:p.h})):F.kind==='sat'?satPoly(p):corners(p,F.b)}
+function placeNow(){const q=G.q,k=q.kid+'|'+G.seed;if(!UI.pl||UI.pl.k!==k){const r=recOpt(q).o||q.opts[0],p=(r&&r.p)||{x:MAT/2,y:MAT/2,h:0};UI.pl={k,x:p.x,y:p.y,h:p.h}}return UI.pl}
+function placeWhat(q){return q.free.kind==='rock'?'the asteroid':q.free.kind==='sat'?'the satellite':shortName(ship(q.free.id))}
+// kit = the board layer's own helpers (board.js)
+function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.pathW(pts.concat([pts[0]]),c);
+  for(const z of F.zones||[])line([{x:z[0],y:z[1]},{x:z[2],y:z[1]},{x:z[2],y:z[3]},{x:z[0],y:z[3]}],'bfzone');
+  if(F.kind==='rock'&&!F.ms){const a=2*RANGE,b=MAT-a;line([{x:a,y:a},{x:b,y:a},{x:b,y:b},{x:a,y:b}],'bfzone')}
+  if(F.kind==='sat'){const z=edgeRect(G.ms.D,F.r);line([{x:RANGE,y:z[1]},{x:MAT-RANGE,y:z[1]},{x:MAT-RANGE,y:z[3]},{x:RANGE,y:z[3]}],'bfzone')}
+  const out=kit.pathW([],'bfpl'),nose=F.kind==='ship'?kit.pathW([],'bfpl'):null;const turns=F.kind!=='sat';
+  const grip=kit.item('','bfgrip',{x:P.x,y:P.y,label:'Drag '+placeWhat(q),tag:'div'}),turn=turns?kit.item('⟳','bfturn',{x:P.x,y:P.y,label:'Turn '+placeWhat(q),tag:'div'}):null;
+  const none=q.opts.find(o=>o.k==='-');
+  kit.setBtns(`${turns?'<button class="btn" type="button" data-pl="l" aria-label="Turn left">↺</button><button class="btn" type="button" data-pl="r" aria-label="Turn right">↻</button>':''}<button class="btn primary big" type="button" data-pl="ok">Place ✓</button>${none?`<button class="btn" type="button" data-pl="no">${esc(none.l)}</button>`:'<button class="btn" type="button" data-a="autoplace">Auto-place all</button>'}`);
+  const draw=()=>{const why=placeWhy(q,P.x,P.y,P.h),f=fwd(P.h),l=leftOf(P.h),poly=placePoly(F,P);UI.pl.why=why;
+    out.pts=poly.concat([poly[0]]);const cls='bfpl'+(why?' no':'');out.el.setAttribute('class',cls);
+    if(nose){const N=add(P,mul(f,F.b/2));nose.pts=[add(N,mul(l,F.b*.32)),add(N,mul(f,F.b*.42)),sub(N,mul(l,F.b*.32))];nose.el.setAttribute('class',cls)}
+    grip.x=P.x;grip.y=P.y;const T=add(P,mul(f,F.kind==='ship'?F.b/2+46:F.b/2+30));if(turn){turn.x=Math.max(16,Math.min(MAT-16,T.x));turn.y=Math.max(16,Math.min(MAT-16,T.y))}
+    const ok=document.querySelector('[data-pl=ok]');if(ok)ok.disabled=!!why;kit.setHint(why?`<b class="bad">${esc(why)}</b>`:`${esc(teamTag(q.side))}Drag ${esc(placeWhat(q))}, turn it, then Place`);
+    placeShow(F,P)};
+  UI.plDraw=draw;
+  const drag=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{el.setPointerCapture(e.pointerId)}catch(x){}el._d=1});el.addEventListener('pointermove',e=>{if(!el._d)return;const g=kit.ground(e.clientX,e.clientY);if(g){fn(g);draw()}});for(const t of ['pointerup','pointercancel'])el.addEventListener(t,()=>{el._d=0})};
+  drag(grip.el,g=>{P.x=Math.max(0,Math.min(MAT,g.x));P.y=Math.max(0,Math.min(MAT,g.y))});if(turn)drag(turn.el,g=>{if(len(sub(g,P))>8)P.h=Math.atan2(g.y-P.y,g.x-P.x)});
+  draw()}
+// the real model stands where the piece will stand; ships still waiting to be placed stay off the mat
+function placeShow(F,P){if(typeof V3==='undefined'||!V3.on)return;
+  if(F.kind==='ship'){const m=V3.ships[F.id];if(m){m.visible=true;m.position.copy(W(P.x,P.y));m.rotation.y=P.h}const l=V3.labels[F.id];if(l)l.style.display='none';return}
+  if(!V3.plM||V3.plK!==UI.pl.k){if(V3.plM)V3.root.remove(V3.plM);V3.plK=UI.pl.k;V3.plM=F.kind==='rock'?rockMesh(Object.assign({},F.rock,{x:P.x,y:P.y}),G.rocks.length):satMesh();V3.plR=F.kind==='rock'?F.rock.rot:0;V3.root.add(V3.plM)}
+  V3.plM.position.copy(W(P.x,P.y,V3.plM.position.y));V3.plM.rotation.y=P.h-V3.plR}
+function placeTap(g){if(!placing()||!UI.pl||!UI.plDraw)return false;UI.pl.x=Math.max(0,Math.min(MAT,g.x));UI.pl.y=Math.max(0,Math.min(MAT,g.y));sfx('click');UI.plDraw();return true}
+function placeGo(){const P=UI.pl;if(!placing()||!P||placeWhy(G.q,P.x,P.y,P.h))return;sfx('token');uiAct({act:'place',x:P.x,y:P.y,h:P.h})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pl]');if(!b||!placing())return;e.stopPropagation();const a=b.dataset.pl;
+  if(a==='ok')placeGo();else if(a==='no')uiAct({act:'ask',k:'-'});else if(UI.pl){UI.pl.h=normA(UI.pl.h+(a==='l'?15:-15)*DEG);sfx('click');UI.plDraw&&UI.plDraw()}},true);
+document.addEventListener('keydown',e=>{if(!placing()||!UI.pl||!UI.plDraw||/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||''))return;const P=UI.pl,st=e.shiftKey?20:5;
+  const k={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,st],ArrowDown:[0,-st]}[e.key];if(k){P.x=Math.max(0,Math.min(MAT,P.x+k[0]));P.y=Math.max(0,Math.min(MAT,P.y+k[1]))}else if(e.key==='q'||e.key==='e')P.h=normA(P.h+(e.key==='q'?5:-5)*DEG);else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();placeGo();return}else return;
+  e.preventDefault();e.stopPropagation();UI.plDraw()},true);
+// ---- a barrel roll stops anywhere along the side: one ghost left, one right, and a slider for how far forward or back ----
+function rollUI(kit,s,opts,pick){const b=B(s),mx=Math.max(...rollOffsets(b));if(UI.rollK!==s.id+'|'+G.round){UI.rollK=s.id+'|'+G.round;UI.rollOff=0}
+  const at=d=>opts.filter(o=>o.dir===d).sort((x,y)=>Math.abs(x.sh-UI.rollOff)-Math.abs(y.sh-UI.rollOff))[0];const parts=[-1,1].map(d=>({d,line:kit.pathW([],'bfp ghost'),it:at(d)?kit.item(d<0?'⇠':'⇢','bfm w',{x:0,y:0,label:d<0?'Roll left':'Roll right'}):null})).filter(p=>p.it);
+  const draw=()=>{for(const p of parts){const o=at(p.d),c=corners(o.p,b);p.line.pts=c.concat([c[0]]);p.it.x=o.p.x;p.it.y=o.p.y}const l=document.querySelector('.rollrow b');if(l)l.textContent=UI.rollOff?`${Math.abs(UI.rollOff)} mm ${UI.rollOff>0?'forward':'back'}`:'level'};
+  for(const p of parts)p.it.el.addEventListener('click',e=>{e.stopPropagation();pick(at(p.d))});
+  kit.setHint('Slide it, then tap a side');draw();
+  return {html:`<label class="rollrow">Slide <input type="range" min="${-mx}" max="${mx}" step="1" value="${UI.rollOff}" aria-label="How far forward or back"><b></b></label>`,on(){const r=document.querySelector('.rollrow input');if(r)r.addEventListener('input',()=>{UI.rollOff=+r.value;draw()});draw()}}}
+// ---- satellites: a dish on a little station, always standing on its printed token ----
+function satMesh(){const g=new THREE.Group(),r=S3(SAT_R),M=(c,m)=>new THREE.MeshStandardMaterial({color:c,roughness:.45,metalness:m==null?.5:m});
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.25,32),M(0xf2fbff,.05));disc.position.y=.13;g.add(disc);const ring=new THREE.Mesh(new THREE.TorusGeometry(r*.94,.12,8,40),new THREE.MeshBasicMaterial({color:0x0090c8}));ring.rotation.x=-Math.PI/2;ring.position.y=.28;g.add(ring);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.3,12),M(0xd9dde6));body.position.y=1.5;g.add(body);
+  for(const x of [-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(1.35,.08,.9),M(0x2b57c8,.2));p.position.set(x*1.3,1.5,0);g.add(p)}
+  const dish=new THREE.Mesh(new THREE.SphereGeometry(.85,20,10,0,Math.PI*2,0,Math.PI/2.4),M(0xf4f6fb));dish.material.side=THREE.DoubleSide;dish.rotation.x=Math.PI;dish.position.y=3.0;g.add(dish);const tip=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:0xffb400}));tip.position.y=3.1;g.add(tip);
+  g.children.slice(2).forEach(o=>{o.position.multiplyScalar(1.5);o.scale.multiplyScalar(1.5)});g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return g}
+{const _s=sync3D;sync3D=function(){const r=_s.apply(this,arguments);if(!V3.on||!G)return r;V3.sats=V3.sats||{};const want={};for(const t of satsLeft())want[G.seed+t.id]=t;
+  for(const k in V3.sats)if(!want[k]){V3.root.remove(V3.sats[k]);delete V3.sats[k]}for(const k in want)if(!V3.sats[k]){const m=V3.sats[k]=satMesh();m.position.copy(W(want[k].x,want[k].y));V3.root.add(m)}
+  for(const s of G.ships)if(s.flags.unplaced&&V3.ships[s.id]&&!(placing()&&G.q.free.id===s.id)){V3.ships[s.id].visible=false;const l=V3.labels[s.id];if(l)l.style.display='none'}
+  for(const id in V3.labels)if(!ship(id))V3.labels[id].style.display='none';// name plates of a bigger earlier battle
+  if(V3.plM&&!(placing()&&G.q.free.kind!=='ship'&&UI.pl&&UI.pl.k===V3.plK)){V3.root.remove(V3.plM);V3.plM=null;V3.plK=null}
+  if(placing()&&UI.pl&&UI.pl.k===G.q.kid+'|'+G.seed)placeShow(G.q.free,UI.pl);return r}}
+// ---- missions: the aim and how far it is, always on top of the mat ----
+function msStatus(){if(!G||!G.ms)return '';const {k,D,A}=G.ms;
+  if(k==='escort'){const e=envoy(),hp=e.alive?e.hull-hullDmg(e):0,far=Math.max(0,Math.ceil((D===0?MAT-e.y-20:e.y-20)/120));return `Shuttle ${tok('hull')}${hp}${e.shMax?` ${tok('shield')}${e.sh}`:''} · ${far} move${far===1?'':'s'} to safety`}
+  if(k==='drive'){const s=ship(G.ms.dis);return !s?'':G.round<5?`Drive out: escape from round 5, now ${Math.max(1,G.round)}`:'Drive repaired: leave over an edge!'}
+  const L=satsLeft().length,c=alive().filter(s=>carried(s));return L?`${L} satellite${L===1?'':'s'} left · ${c.reduce((n,s)=>n+carried(s),0)} scanned`:`Data aboard ${c.map(s=>esc(shortName(s))).join(', ')||'nobody'}: ${G.fac[0]===0?'home is the top edge':'home is the bottom edge'}`}
+function msBar(ov,k){let e=document.getElementById('bfms');if(!e){if(!ov)return;e=document.createElement('div');e.id='bfms';e.setAttribute('role','status');ov.appendChild(e)}const h=G&&G.ms&&G.round>0&&k&&k!=='over'?msStatus():'';e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}}
+const msAim=side=>MISSIONS[G.ms.k].win[G.fac[side]===0?0:1];
+function missionsHTML(){const L=UI.ms=UI.ms||{side:0,big:false};
+  return `<div class="dlg msn" role="dialog" aria-modal="true" aria-label="Missions"><h2>Missions</h2><p class="lead">Three battles with their own way to win.</p>
+  <div class="row seg"><button class="btn ${L.side===0?'on':''}" data-ms="side0">Fly for the ${esc(FACTIONS[0].n)}</button><button class="btn ${L.side===1?'on':''}" data-ms="side1">Fly for the ${esc(FACTIONS[1].n)}</button><button class="btn ${L.big?'':'on'}" data-ms="small">Printed squadrons<small>2 or 3 ships</small></button><button class="btn ${L.big?'on':''}" data-ms="big">100 points a side<small>${UI.ex.w1?'all 12 ship classes':'core ships'}</small></button></div>
+  ${Object.keys(MISSIONS).map(k=>{const M=MISSIONS[k];return `<section class="mcard"><h3>${esc(M.n)}</h3><p>${esc(M.d)}</p><p><b>You win:</b> ${esc(M.win[L.side])}</p><button class="btn primary" data-ms="${k}">Fly it</button></section>`}).join('')}
+  <div class="acts"><button class="btn" data-ms="x">Back</button></div></div>`}
+function startMission(k,o){o=o||{};try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);const L=Object.assign({side:0,big:false},UI.ms,o);
+  Object.assign(UI,{msn:false,info:false,stats:false,rules:false,draft:{},pass:null,sel:null,sugCache:null,autoSetup:false,advOpen:false,camp:null,mode:'solo',pl:null});
+  const fac=L.side===0?[0,1]:[1,0];newGame({mission:k,big:L.big,fac,players:[{human:true},{human:false,lvl:UI.lvl}],ex:Object.assign({},UI.ex),squads:L.big?fac.map(f=>randomSquad(f,100,UI.ex)):undefined,seed:freshSeed()});resetGuide();camView('tilt');render()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ms]');if(!b)return;const a=b.dataset.ms,L=UI.ms=UI.ms||{side:0,big:false};sfx('click');
+  if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]){startMission(a);return}render()});
+// ---- what you fly: one tap on the title. The first duel, the core ships, or every ship class with its number ----
+function fleetCount(all){const P=Object.keys(PILOTS).filter(k=>!PILOTS[k].tk&&(all||!PILOTS[k].ex));return {ships:new Set(P.map(k=>PILOTS[k].ship)).size,pilots:P.length,ups:Object.keys(UPGRADES).filter(u=>all||!UPGRADES[u].ex).length}}
+const FLEETS=[['duel','First duel','1 ship against 2'],['core','Core ships'],['all','All ships']];
+function fleetNow(){return UI.size==='core'?'duel':UI.ex.w1&&UI.ex.w2&&UI.ex.w3?'all':UI.ex.w1||UI.ex.w2||UI.ex.w3?'':'core'}
+function fleetHTML(){const now=fleetNow();return `<div class="row fleet" role="group" aria-label="What you fly">${FLEETS.map(([k,n,d])=>{const c=fleetCount(k==='all');return `<button class="btn ${now===k?'on':''}" data-fleet="${k}" aria-pressed="${now===k}">${n}<small>${d||`${c.ships} classes, ${c.pilots} pilots`}</small></button>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fleet]');if(!b)return;const k=b.dataset.fleet;sfx('click');if(k==='duel')UI.size='core';else{if(UI.size==='core'||UI.size==='custom')UI.size='std';for(const w of EXPS)UI.ex[w.k]=k==='all'}saveSetup();render()});
+// ---- team play on one screen: whose ships are these? ----
+const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||[0,1].some(k=>isHuman(k)&&seatsOf(k)>1));
+const passKey=()=>planSide()+':'+(planSide()>=0?planSeat(planSide()):0);
+const needPass=()=>!!G&&G.phase==='plan'&&UI.pass!=null&&planSide()>=0&&UI.pass!==passKey()&&sharedScreen();
+function playerName(side,own){let n=own||0;for(let k=0;k<side;k++)if(isHuman(k))n+=seatsOf(k);return 'Player '+(n+1)}
+function teamTag(side,s){if(!G||seatsOf(side)<2)return '';s=s||(G.phase==='plan'?null:G.q&&G.q.free&&G.q.free.id?ship(G.q.free.id):['dmod','damod'].includes(G.phase)&&G.atk?ship(G.atk.d):G.cur&&ship(G.cur));if(!s||s.side!==side)return '';return playerName(side,s.own)+': '}

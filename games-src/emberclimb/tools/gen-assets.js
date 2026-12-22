@@ -1,3 +1,5 @@
+// OLD (Nov 2026): it rebuilds the whole list and would drop owner fields and wave 4. For new slots run: node tools/add-slots.js
+if (process.argv[2] !== '--old') { console.error('Use tools/add-slots.js (this one drops owner fields; --old runs it anyway).'); process.exit(1); }
 // Generates assets.json (the manifest), ../next-wave/flow-2d/emberclimb/prompts-wave{1,2,3}[-tall|-wide|-square].json and ASSETS.md from the data tables.
 // Re-run after changing cards/enemies/relics: node tools/gen-assets.js
 var fs = require('fs'), path = require('path');
