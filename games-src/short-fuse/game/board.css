@@ -12,7 +12,7 @@
 #tb .fz::after{content:attr(data-left);position:absolute;right:0;bottom:0;width:36px;text-align:center;font-weight:800;font-size:18px;line-height:28px;color:#fff;z-index:2;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
 #tb #cutc .cc{font-size:17px!important;font-weight:800;line-height:1.1;color:var(--cream);text-align:center}
 #tb #cutc .cc b{font-size:17px;color:#ffd34d}
-#tb #cutc .cc span{display:block;font-size:14px;font-weight:600}
+#tb #cutc .cc::after{content:"wires cut";display:block;font-size:14px;font-weight:600}
 #tb .trk{grid-template-columns:repeat(6,21px);grid-auto-rows:20px;gap:2px}
 #tb #track .cn12{width:21px;min-width:0;height:20px;border-radius:10px;border:0;background:#4a4138;color:#fff;font-weight:700;font-size:14px!important;line-height:20px}
 #tb #track .cn12.done{background:#1f7a33}
@@ -63,8 +63,9 @@
 #tb .plate .pdot[style*="--ai"]{width:30px;height:30px;margin:0;border:2px solid var(--sc)}
 #tb .plate u.tl{width:24px;height:24px}
 #tb .plate.glow{box-shadow:0 0 0 2px #ffd34d!important;animation:none}
-#tb #mine .chip{margin-left:auto;margin-right:6px;font-size:16px}
-#tb #mine .chip+.chip{margin-left:0}
+#tb #mine .chip{margin-right:6px;font-size:16px}
+#tb.gut #mine .chip{margin-left:auto}
+#tb.gut #mine .chip+.chip{margin-left:0}
 /* racks: rows read left to right, low to high */
 #tb .stand{justify-content:flex-start;align-content:flex-start;background:none;box-shadow:none;border-radius:0;margin:0 auto}
 #tb .stand.wrapd{row-gap:3px}
@@ -80,9 +81,9 @@
 html #tb .tile.back{background:var(--back)}
 html #tb .tile.back::before{display:none}
 html #tb .tile.back .wr{top:-1px;bottom:-1px;width:7px;margin-left:-3.5px;background:linear-gradient(90deg,#8f4f1f,#e59a52,#8f4f1f)}
-html.sk-wire #tb .tile.back{background-image:url(media/wire-tile-frame-c.webp),linear-gradient(#39458f,#262e63);background-size:100% 100%,100% 100%;background-blend-mode:multiply,normal}
+html.sk-wire #tb .tile.back{background-image:url(media/wire-tile-frame-c.webp),linear-gradient(#39458f,#262e63);background-size:cover,100% 100%;background-position:center,center;background-blend-mode:multiply,normal}
 html #tb .tile.known{color:var(--tink);background:linear-gradient(var(--bd) 0 24%,#14110c 24% calc(24% + 1.5px),var(--ivory) calc(24% + 1.5px))}
-html.sk-wire #tb .tile.known:not(.cut){background-image:url(media/wire-tile-frame-c.webp),linear-gradient(var(--bd) 0 24%,#14110c 24% calc(24% + 1.5px),#fffaf0 calc(24% + 1.5px));background-size:100% 100%,100% 100%;background-blend-mode:soft-light,normal}
+html.sk-wire #tb .tile.known:not(.cut){background-image:url(media/wire-tile-frame-c.webp),linear-gradient(var(--bd) 0 24%,#14110c 24% calc(24% + 1.5px),#fffaf0 calc(24% + 1.5px));background-size:cover,100% 100%;background-position:center,center;background-blend-mode:soft-light,normal}
 html #tb .tile.known.y{--bd:var(--wy)}html #tb .tile.known.r{--bd:var(--wr)}
 #tb .tile.known .wr{display:none}
 #tb .tile .f{background:none;padding:0;text-shadow:none;color:inherit;font-weight:800;font-size:calc(min(var(--tw),var(--th))*.58);line-height:1;transform:none!important;padding-top:calc(var(--th)*.24)}
@@ -110,7 +111,7 @@ html #tb .tile.cut{opacity:1;filter:none;box-shadow:none;color:#eef2f2;border-co
 #tb .tile.g-solo::after{left:auto;right:-4px;top:-5px;width:22px;height:22px;border:0;background:#1f7a33;color:#fff;font-size:15px;line-height:22px;z-index:2}
 #tb .tile.g-solo .coin{right:auto;left:-3px}
 #tb .tile.sel{transform:translateY(-5px);box-shadow:0 0 0 3px #ffd34d,0 7px 8px rgba(0,0,0,.5);z-index:4}
-#tb .tile.just{box-shadow:0 0 0 3px #ffd34d;z-index:4}
+html #tb .tile.just{box-shadow:0 0 0 3px #ffd34d;z-index:4}
 #tb .tile.just .coin{animation:coindrop .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes coindrop{from{opacity:0;translate:0 -34px}}
 #tb .tile.aim{animation:aimr 1.2s ease-in-out infinite;z-index:4}
@@ -121,7 +122,7 @@ html #tb .tile.cut{opacity:1;filter:none;box-shadow:none;color:#eef2f2;border-co
 #crew.zm{gap:5px!important}
 #crew.zm .sg.cmp{border-radius:11px;background:rgba(23,17,11,.8);padding:2px 5px 2px 0}
 #crew.zm .sg.cmp .plate{max-width:none;height:38px;padding:0 4px 0 6px}
-#crew.zm .sg.cmp .plate em span,#crew.zm .sg.cmp .clv,#crew.zm .sg.cmp .clm{display:none}
+#crew.zm .sg.cmp .clv,#crew.zm .sg.cmp .clm{display:none}
 #crew.zm .sg.cmp .plate b{max-width:none;padding:2px 7px}
 #crew.zm .sg.cmp .tile.g-tgt{border-color:#14110c;box-shadow:none}
 #crew.zm .sg.cmp .tile .f{font-size:14px;padding-top:7px}
@@ -168,3 +169,32 @@ html.short #crew.zm .sg.zx .plate>:not(b){display:none}
 }
 html #crew.zm .sg .plate>.pbot{display:none!important}
 #crew.tn .clv{display:none}
+@media (max-width:389px){#tb #gear .eqk{width:47px}#tb #gear .jc,#tb #gear.mini .jc{padding:0 5px;gap:3px}}
+#tb .plate em::after{content:" wires"}#crew.zm .sg.cmp .plate em::after{content:none}
+#tb .coin,#tb .clm,#tb .clv{pointer-events:none}
+#tb .side{display:inline-flex;gap:3px;align-items:center}
+#tb .side .coin{flex:none;width:26px;height:26px;font-size:15px!important;line-height:21px;text-align:center;font-style:normal}
+#tb .side .coin.no{border-color:var(--wr)}
+#tb .tile.back:has(.clv) .coin{top:calc(50% - 9px);min-width:26px;height:26px;font-size:15px!important;line-height:21px}
+#tb .tile:has(.clm) .nt{right:21px}
+#tb .plate u.tl.used{filter:grayscale(1);opacity:.45}
+/* my plate makes room for my tool buttons: the button already names the tool */
+#tb.gut .mh:has(.chip) .plate u.tl{display:none}
+#tb.gut .mh:has(.chip+.chip) .plate em::after{content:none}
+#tb.gut .mh .plate{flex:0 1 auto;min-width:0}
+#tb.gut #mine .chip{flex:0 1 auto;margin-right:3px;line-height:1.1}
+@media (max-width:389px){.gx-bar h1{display:none}.gx-bar .jobchip{padding:4px 8px}#tb.gut .mh:has(.chip+.chip) .pdot{display:none}#tb #gear .eqk::after{font-size:14px!important}}
+html.short #tb #gear.mini{row-gap:3px}
+html.short #tb #gear.mini .jc{min-height:36px}
+html.short #tb #gear.mini .mkr,html.short #tb #gear.mini .nc{height:28px}
+html.short #crew.zm{gap:2px!important;padding:3px 6px}
+html.short #crew.zm .sg.cmp{padding-top:1px;padding-bottom:1px;min-height:38px}
+html.short #crew.zm .sg.cmp .plate{height:32px}
+html.short #tb .mh:not(:has(.chip)) .plate{height:36px}
+html.short #tb #mine .stand+.stand,html.short #tb.gut #mine .stand.two+.stand.two{margin-top:3px}
+html.short #tb #mine .stand.wrapd{row-gap:2px}
+/* the open teammate on a very short phone: name down the left edge, the racks stacked beside it */
+html.short #crew.zm .sg.zx{display:block;padding:3px 2px 3px 25px}
+html.short #crew.zm .sg.zx .plate{position:absolute;left:1px;top:2px;bottom:2px;height:auto}
+html.short #crew.zm .stand+.stand,html.short #tb.gut #crew.zm .stand.two+.stand.two{margin-top:3px}
+html.short #tb #tray{gap:3px;padding:3px 4px}html.short #tb #tray .chip{padding:2px 8px;font-size:15px}

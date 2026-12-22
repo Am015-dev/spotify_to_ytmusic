@@ -62,7 +62,7 @@ function paint(){const e=strip();if(!e)return;if(!G||!UI.started||UI.card&&UI.ca
   let html='',cls='',key='';
   if(vNow){const c=cast(vNow.who);key='v'+vNow.text;cls='voice';e.style.setProperty('--c',c.color);html='<span class="tbt-face" aria-hidden="true">'+esc2(c.emoji)+'</span><span class="tbt-line"><span class="sr">'+esc2(c.name)+': </span>'+esc2(vNow.text)+'</span>'}
   else if(false){const s=UI._tbCap.s;key='c'+UI._tbCap.t;e.style.setProperty('--c',fcol(s));html='<span class="tbt-chip rv">'+esc2(poss(shortName(s)))+' turn</span><span class="tbt-line">'+esc2(UI._tbCap.t)+'</span>'}
-  else if(UI.card&&UI.card.kind!=='pass'){const cm=cardMsg(UI.card);key='card'+cm.t;const hold=typeof tutHold==='function'&&tutHold(UI.card);const cs=(cm.s!=null&&cm.s>=0&&G.pl[cm.s])?cm.s:null;if(cs!=null)e.style.setProperty('--c',fcol(cs));const lab=hold?'Look':cs!=null?(cs===vs()?'You':shortName(cs)):UI.card.kind==='event'?({bids:'Bids',clash:'Clash',summary:'Round'}[UI.card.ev.t]||'Update'):UI.card.lab||'Clash';
+  else if(UI.card&&UI.card.kind!=='pass'){const cm=cardMsg(UI.card);key='card'+cm.t;const hold=typeof tutHold==='function'&&tutHold(UI.card);const cs=(cm.s!=null&&cm.s>=0&&G.pl[cm.s])?cm.s:null;if(cs!=null)e.style.setProperty('--c',fcol(cs));const lab=hold?'Look':cs!=null?(cs===vs()?'You':shortName(cs)):UI.card.kind==='event'?({bids:'Bids',clash:'Clash',summary:'Round'}[UI.card.ev.t]||'Update'):UI.card.lab||'Table';
     html='<span class="tbt-chip '+(cs!=null?'rv':'wt')+'">'+esc2(lab)+'</span><span class="tbt-line">'+jargon(esc2(cm.t))+'</span>'+(hold?'':'<button class="tbt-skip2" data-tbskip type="button" aria-label="Skip the rest of the rivals\u2019 turn">Skip</button>')}
   else if(G.over){key='over';html='<span class="tbt-chip">Game over</span><span class="tbt-line">The last round is done.</span>'}
   else if(G.q){const s=viewSeatForQ();
@@ -82,16 +82,17 @@ function paint(){const e=strip();if(!e)return;if(!G||!UI.started||UI.card&&UI.ca
 // the full text of the message on screen (news, clash, bids, round end): shown whole in the strip, timed by its length
 const one=t=>{t=String(t||'').trim();const m=t.match(/^.+?[.!?](?=\s|$)/);t=m?m[0]:t;
   if(t.length>66)t=t.replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)\.?$/,'.');   // a long line drops its closing bracket note (the Log keeps it)
-  if(t.length>84){const i=t.lastIndexOf(': ');if(i>30)t=t.slice(0,i)+'.'}return t.replace(/place the Clash Markers: /,'set the Clash order: ').replace(/, then /g,', ').replace(/\bThe (North Reach|Crossroads|South Weald)\b/g,'$1')};window.tbOne=one;
+  if(t.length>84){const i=t.lastIndexOf(': ');if(i>30)t=t.slice(0,i)+'.'}return t.replace(/ Flanks from .+ to /,' Flanks to ').replace(/place the Clash Markers: /,'set the Clash order: ').replace(/, then /g,', ').replace(/\bThe (North Reach|Crossroads|South Weald)\b/g,'$1')};window.tbOne=one;
 // a strip line is at most 8 words (owner rule): faction names go short, then the line is cut at its last clause or preposition (never an ellipsis); the Log keeps the full sentence
 const eight=(t,N)=>{N=N||8;t=String(t||'').trim();const wc=x=>x.replace(/[^a-zA-Z0-9'\u2019]+/g,' ').trim().split(' ').filter(Boolean).length;
   try{G.pl.forEach((p,s)=>{const f=DD.FNAME&&DD.FNAME[p.fac];if(f&&t.indexOf(f)>=0)t=t.split(f).join(sideName(s))})}catch(e){}
   if(wc(t)<=N)return t;t=t.replace(/ from the Great Road/,'').replace(/ the Tactic /,' Tactic ').replace(/\s*\([^()]*\)/g,'');if(wc(t)<=N)return t;
   const w=t.split(/\s+/);let k=w.length-1;while(k>3&&wc(w.slice(0,k).join(' '))>N)k--;
   for(let j=k;j>=3;j--){if(/^(to|into|from|in|on|at|with|for|and|or|then|while|but|so|because|after|before|of|by)$/i.test(w[j])||/[.!?,;:]$/.test(w[j-1]))return w.slice(0,j).join(' ').replace(/[,;:]$/,'')+(/[.!?]$/.test(w[j-1])?'':'.')}
+  while(k>3&&/^(this|the|a|an|your|their|its|to|of|in|on|at|with|from|and|or)$/i.test(w[k-1]))k--;
   return w.slice(0,k).join(' ').replace(/[,;:]$/,'')+'.'};window.tbEight=eight;
 // the chip already names the seat: the line starts with what happened
-const noName=(t,s)=>{if(s==null)return t;const f=DD.FNAME&&DD.FNAME[G.pl[s].fac];const n=[s===vs()?'You':sideName(s),f,shortName(s),G.pl[s].name].find(x=>x&&t.indexOf(x+' ')===0);if(!n)return t;t=t.slice(n.length+1);return /^[+\u2212]/.test(t)?t.replace(/^([+\u2212]\d+):/,'$1 Influence:'):t.charAt(0).toUpperCase()+t.slice(1)};   // a step is told in its first sentence (the log has the rest)
+const noName=(t,s)=>{if(s==null||s<0)return t;const f=DD.FNAME&&DD.FNAME[G.pl[s].fac];const n=[s===vs()?'You':sideName(s),f,shortName(s),G.pl[s].name].find(x=>x&&t.indexOf(x+' ')===0);if(!n)return t;t=t.slice(n.length+1);return /^[+\u2212]/.test(t)?t.replace(/^([+\u2212]\d+):/,'$1 Influence:'):t.charAt(0).toUpperCase()+t.slice(1)};   // a step is told in its first sentence (the log has the rest)
 const bidsLine=e=>{const me=vs(),b=e.bids.slice().sort((x,y)=>y.str-x.str||e.order.indexOf(x.seat)-e.order.indexOf(y.seat)),n=x=>x.seat===me?'you':sideName(x.seat),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);if(!b.length)return 'Nobody bid.';
   return cap(n(b[0]))+(b[0].seat===me?' pick':' picks')+' first with '+b[0].str+'.'};
 function cardMsg(c){try{if(c.kind==='news'&&c.items&&c.items.length){if(c.items.every(infK)){const il=infLine(c.items);if(il)return {t:eight(noName(il,c.items[0].s)),s:c.items[0].s}}
@@ -196,11 +197,14 @@ window.GXCOACH={get running(){try{return coachOn()&&!G.over&&!UI._tbEnd}catch(e)
 const scnOn=()=>{try{return /[?&]scn=/.test(location.search)}catch(e){return false}};
 function showGoal(first,asked){if(document.getElementById('tbgoal'))return;if(!asked&&scnOn())return;const g=ST().goalCard||{};const b=document.createElement('div');b.id='tbgoal';
   b.innerHTML='<div class="gc" role="dialog" aria-modal="true" aria-label="'+(first?'Learn to play: the goal':'The goal')+'"><h2 class="win">'+esc2(g.win||'')+'</h2><ul>'+(g.how||[]).map(x=>'<li><b aria-hidden="true"></b>'+esc2(x)+'</li>').join('')+'</ul><button type="button">'+(first?'Let’s play':'Got it')+'</button></div>';
-  clearVoice();TBCOACH.seen=TBCOACH.seen.filter(x=>x!=='bid');document.body.appendChild(b);const bt=b.querySelector('button');try{bt.focus({preventScroll:true})}catch(e){}
+  const side=UI.desk&&document.querySelector('.gx-main');   // on a PC the card lies beside the board, never over it
+  if(side){b.className='side';b.firstChild.removeAttribute('aria-modal')}
+  clearVoice();TBCOACH.seen=TBCOACH.seen.filter(x=>x!=='bid');(side||document.body).appendChild(b);const bt=b.querySelector('button');try{bt.focus({preventScroll:true})}catch(e){}
   const close=()=>{if(!b.isConnected)return;b.remove();document.removeEventListener('keydown',kd,true);lastSig='';try{coachCheck()}catch(e){}try{paint()}catch(e){}};
   const kd=e=>{if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
   b.addEventListener('click',e=>{if(e.target===b||e.target.closest('button'))close()})}
 window.tbShowGoal=showGoal;
+(function(){const o=humanMove;humanMove=function(){const g=document.getElementById('tbgoal'),r=o.apply(this,arguments);if(r&&g)g.remove();return r}})();   // your first move puts the Goal card away
 // ---- every message the game shows (news cards, clash results, round summary) stays for the read time; a tap still skips
 (function(){const o=showNews;showNews=function(first){const r=o.apply(this,arguments);const c=UI.card;
   if(window.ANIM&&c&&c.kind==='news')setTimeout(()=>{if(UI.card!==c)return;const tx=cardMsg(c).t;
@@ -208,7 +212,7 @@ window.tbShowGoal=showGoal;
 (function(){const o=bfAuto;bfAuto=function(c,ms){if(window.ANIM&&c&&c.ev&&/^(clash|summary|bids)$/.test(c.ev.t)){const tx=cardMsg(c).t;
     ms=Math.max(ms,readMs(tx)*(typeof spd==='function'?spd():1))}return o.call(this,c,ms)}})();
 // ---- the rival's next step waits until its caption has been read (tap the strip to go on)
-(function(){const o=pump;pump=function(){try{if(document.getElementById('tbgoal')&&G&&UI.started&&viewSeatForQ()==null){clearTimeout(_pumpT);_pumpT=setTimeout(pump,250);return}if(window.ANIM&&G&&UI.started&&!UI.card&&UI._tbHold&&UI._tbHold>Date.now()&&viewSeatForQ()==null&&!(typeof NET!=='undefined'&&NET.on)){clearTimeout(_pumpT);if(UI._tbHeldAt!==UI._tbHold){UI._tbHeldAt=UI._tbHold;try{renderAll()}catch(x){}}_pumpT=setTimeout(pump,Math.max(30,UI._tbHold-Date.now()+30));return}}catch(e){}return o.apply(this,arguments)}})();
+(function(){const o=pump;pump=function(){try{if(document.querySelector('#tbgoal:not(.side)')&&G&&UI.started&&viewSeatForQ()==null){clearTimeout(_pumpT);_pumpT=setTimeout(pump,250);return}if(window.ANIM&&G&&UI.started&&!UI.card&&UI._tbHold&&UI._tbHold>Date.now()&&viewSeatForQ()==null&&!(typeof NET!=='undefined'&&NET.on)){clearTimeout(_pumpT);if(UI._tbHeldAt!==UI._tbHold){UI._tbHeldAt=UI._tbHold;try{renderAll()}catch(x){}}_pumpT=setTimeout(pump,Math.max(30,UI._tbHold-Date.now()+30));return}}catch(e){}return o.apply(this,arguments)}})();
 // ---- the header status stays steady: it names whose turn it is, never the rival's play-by-play (that is on the board)
 (function(){const o=statusText;statusText=function(){const t=o.apply(this,arguments);try{if(G&&!G.over&&innerWidth<700&&UI.started)return {text:'Round '+shownRound()+' of '+G.rounds,seat:-1}}catch(e){}try{const c=UI.card;if(G&&!G.over&&c&&(c.kind==='news'||c.kind==='event'))return {text:'Round '+shownRound()+' of '+G.rounds,seat:-1};if(G&&!G.over&&!c&&G.q&&viewSeatForQ()==null){const w=whoActs();if(w.ai&&w.ai.length)return {text:poss(shortName(w.ai[0]))+' turn',seat:w.ai[0]}}}catch(e){}return t}})();
 (function(){const o=renderBar;renderBar=function(){const r=o.apply(this,arguments);try{const b=document.getElementById('barstat');if(b)b.setAttribute('data-fa-skip','')}catch(e){}return r}})();

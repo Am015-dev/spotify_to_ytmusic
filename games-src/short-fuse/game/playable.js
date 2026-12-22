@@ -13,6 +13,7 @@ function plain(t){const me=plSeat();t=String(t||'');
     .replace(new RegExp('^'+n+' (points|cuts|uses)','g'),(m,a)=>'You '+({points:'point',cuts:'cut',uses:'use'})[a]).replace(new RegExp('(; |, )'+n+' cuts','g'),'$1you cut')
     .replace(/^You point(.*) and says/,'You point$1 and say').replace(new RegExp('^'+n+"'s",'g'),'Your').replace(new RegExp(n+"'s",'g'),'your').replace(new RegExp('\\b'+n+'\\b','g'),'you')}
 // ---------- reading time: every step of the crew stays on show long enough to read; a tap on the table ends the step on show ----------
+function plLines(n0){const out=[];for(const e of G.log){if(e.i<=n0)break;if(e.c!=='turn'&&!/opening token|fuse is lit/i.test(e.t))out.unshift(e)}return out}   // the log lines a move just wrote (coach.js)
 function plRead(t){const w=String(t||'').trim().split(/\s+/).filter(Boolean).length;return Math.min(4000,Math.max(2200,1000+w*220))/(UI.speed||1)}
 function plTick(ms){try{if(navigator.vibrate)navigator.vibrate(ms||12)}catch(e){}}
 function plWait(){if(!ANIM||!TBL.sayT)return;UI.aiNotBefore=Math.max(UI.aiNotBefore||0,TBL.sayT);clearTimeout(PL.rt);PL.rt=setTimeout(()=>{try{if(Date.now()>=TBL.sayT)refresh()}catch(e){}},TBL.sayT-Date.now()+40);

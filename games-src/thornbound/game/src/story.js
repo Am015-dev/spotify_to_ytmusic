@@ -32,6 +32,7 @@ var TBSTORY={
   // the always-visible line, by decision kind (<= 2 short lines)
   ask:{bid:'Bid one card. The highest bid picks first.',
     bidRes:'Take a glowing Kingdom Card, or keep yours.',
+    edict:'Halve every rival bid with Royal Audit?',
     herald:'Tap a location for your Herald.',
     place:'Hide one card in each region.',
     clashOrder:'Which region fights first? Tap in order.',
@@ -41,7 +42,7 @@ var TBSTORY={
     menu:'Use a power, or tap Done.',
     menuSpring:'Tap a region to send a Supporter.',
     menuDay:'Use a power, or tap Done to count.',
-    menuAutumn:'Tap a card to use it, or tap Done.',
+    menuAutumn:'Use a card, or tap Done.',
     menuAutumnCard:'Choose what this card does.'},
   wait:'Waiting for {n} to choose...'
 };

@@ -59,7 +59,7 @@ function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.
   const gl=g.plates.has(q.i);const star=q.i===G.captain?'<span class="star" title="Foreman">★</span>':'';
   const tool=q.ch&&ITEMS[CHARS[q.ch].item]?`<u class="tl${q.chUsed?' used':''}" style="--ai:var(--a-${CHARS[q.ch].item})" title="${esc(ITEMS[CHARS[q.ch].item].n)}"></u>`:'';
   const tag=gl?'button':'div';
-  return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:''}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em>${q.nUncut}<span> wires</span></em>${tool}${con}${ox}</${tag}>`}
+  return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:''}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em>${q.nUncut}</em>${tool}${con}${ox}</${tag}>`}
 function crewOrder(V){const me=V.seat>=0?V.seat:kitMe();const o=[];for(let j=1;j<G.np;j++)o.push(G.pos.indexOf((posOf(me)+j)%G.np));return V.seat>=0?o:(function(){const a=[];for(let p=0;p<G.np;p++)a.push(G.pos.indexOf(p));return a})()}
 // ---------- the fuse ----------
 function fuseTotal(){if(G.dial==null)return G.ms.robotFuse?12:0;const M=MISSIONS[G.mission];let st=M.dial==='players'?G.np:M.dial==='players+1'?Math.min(DIAL_MAX,G.np+1):M.dial;if(G.twist&&G.twist.id==='short-fuse')st-=G.twist.param||1;st=Math.max(1,st);UI.fuseMax=Math.max(UI.fuseMax||0,st,G.dial);if(UI.fuseG!==G.seed+':'+G.mission){UI.fuseG=G.seed+':'+G.mission;UI.fuseMax=Math.max(st,G.dial)}return UI.fuseMax}
@@ -67,7 +67,7 @@ function fuseHTML(){const tot=fuseTotal();if(!tot)return '';const left=G.dial!=n
   let seg='';for(let i=0;i<tot;i++)seg+=`<i class="${i<burnt?'ash':'rope'}${i===burnt?' next':''}"></i>`;
   return `<div class="fz${left<=1?' danger':''}" data-left="${left}" data-tot="${tot}"><span class="lit">${ico('fuse')}</span><div class="rp">${seg}<b class="spark" style="left:${(burnt/tot*100).toFixed(1)}%"></b></div><svg class="bm" viewBox="0 0 24 24" width="26" height="26">${ICO.bomb}</svg></div>`}
 function trackHTML(V){if(V.validOff)return '';let h='';for(let v=1;v<=12;v++){if(V.blueMax&&v>V.blueMax)break;const done=V.valid.includes(v);h+=`<i class="cn12${done?' done':''}">${done?'✓':v}</i>`}return `<div class="trk">${h}</div>`}
-function cutCountHTML(V){const tot=G.st.reduce((a,s)=>a+s.w.length,0),cut=G.st.reduce((a,s)=>a+s.w.filter(x=>x.cut).length,0);return `<div class="cc"><b>${cut}</b>/${tot}<span>wires cut</span></div>`}
+function cutCountHTML(V){const tot=G.st.reduce((a,s)=>a+s.w.length,0),cut=G.st.reduce((a,s)=>a+s.w.filter(x=>x.cut).length,0);return `<div class="cc"><b>${cut}</b>/${tot}</div>`}
 function clockHTML(V){const c=timedJob()?clockLeft(V):null;if(!c)return '';return `<div class="clk${c.real<30?' low':''}" id="timerpill">${ico('clock')}<span>${fmt(c.left)}${UI.pause?' ⏸':''}</span></div>`}
 // ---------- the felt: gear cards and job chips ----------
 function eqMovesFor(V,id){if(V.seat<0||G.over)return [];let ms=[];try{ms=validMoves(V.seat).filter(m=>m.a==='eq'&&m.id===id)}catch(e){}return ms}
@@ -181,20 +181,21 @@ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest
 // lays out the compact rows and the zoomed crewmate; returns false when it cannot fit (the crew area then scrolls)
 function zoomLayout(tb,crew,mine,tm){tb.classList.add('zm');crew.classList.add('zm');crew.classList.remove('rowy','scroll');
   if(tm<52)mine.style.setProperty('--th',Math.max(TMIN,tm)+'px');   // zoom: my wires square below 52 px (a 44 px wire is 44x44), the crew gets the rows saved
-  balance(mine,tm,4,mine.querySelector('.stand.two')?20:0);
+  balance(mine,tm,4,mine.querySelector('.stand.two')?28:0);
   const cw=crew.clientWidth-12;const sgs=[...crew.querySelectorAll('.sg')];
-  for(const s of sgs.filter(x=>x.classList.contains('cmp'))){const n=s.querySelectorAll('.tile').length,ns=s.querySelectorAll('.stand').length;const pw=s.querySelector('.plate').offsetWidth;const avail=cw-pw-24-(ns-1)*6;
+  for(const s of sgs.filter(x=>x.classList.contains('cmp'))){const n=s.querySelectorAll('.tile').length,ns=s.querySelectorAll('.stand').length;const pw=s.querySelector('.plate').offsetWidth;const avail=cw-pw-30-(ns-1)*6;
     // 32 px tiles, on two lines when one line is too narrow; the smallest chips only when the table has no room for that
     const one=Math.floor((avail+2)/Math.max(1,n))-2,roomy=!TBL.chips;let tw=Math.min(36,one),th=32;if(roomy&&one<29)tw=Math.min(36,Math.floor((avail+2)/Math.ceil(n/2))-2);
     if(!roomy){tw=Math.min(28,Math.max(20,one));th=one>=20?30:24}
-    s.style.setProperty('--tw',tw+'px');s.style.setProperty('--th',th+'px')}
+    s.style.setProperty('--tw',tw+'px');s.style.setProperty('--th',th+'px');
+    if(!(roomy&&one<29))for(let i=0;i<3&&tw>20&&s.querySelector('.stand').offsetHeight>th+8;i++)s.style.setProperty('--tw',(--tw)+'px')}   // one line meant one line: never a single wire left over
   const zx=sgs.find(x=>x.classList.contains('zx'));let tw=TMINW;
   // rows still too tall: tight rows (shorter plate and row) so every plate stays inside the crew area, clear of my stand
   const tighten=()=>{if(crew.classList.contains('tight'))return;crew.classList.add('tight');for(const s of sgs.filter(x=>x.classList.contains('cmp')))s.style.setProperty('--th',(parseInt(s.style.getPropertyValue('--th'))>24?24:20)+'px')};
   const fits=()=>crew.scrollHeight<=crew.clientHeight+1;
   if(zx){const two=zx.querySelectorAll('.stand').length>1;const side=zx.querySelector('.plate').offsetHeight>zx.querySelector('.plate').offsetWidth,pw=side?zx.querySelector('.plate').offsetWidth+4:0;
     // the zoomed crewmate's wires: square below 52 px, so 44 px wires fit before anything shrinks
-    const fitZ=lo=>{for(tw=54;tw>=lo;tw--){zx.style.setProperty('--tw',tw+'px');zx.style.setProperty('--th',(tw<52?Math.max(TMIN,tw):tileH(tw,1.3))+'px');balance(zx,tw,3,pw+(two?20:0));if(fits())return true}tw=lo;return false};
+    const fitZ=lo=>{for(tw=54;tw>=lo;tw--){zx.style.setProperty('--tw',tw+'px');zx.style.setProperty('--th',(tw<52?Math.max(TMIN,tw):tileH(tw,1.3))+'px');balance(zx,tw,3,pw+(two?28:0));if(fits())return true}tw=lo;return false};
     // 44 px wires first; then tight compact rows; only then smaller wires (very short screens)
     if(!fitZ(44)&&!TBL.chips){TBL.chips=1;try{return zoomLayout(tb,crew,mine,tm)}finally{TBL.chips=0}}
     if(!fits()){tighten();if(!fitZ(44))fitZ(22)}}
@@ -219,7 +220,7 @@ function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;
   const crew=document.getElementById('crew'),mine=document.getElementById('mine'),felt=document.getElementById('felt'),gear=document.getElementById('gear');
   document.documentElement.classList.toggle('short',window.innerHeight<640);tb.classList.remove('zm');crew.classList.remove('zm','tight');crew.querySelectorAll('.sg').forEach(x=>{x.style.removeProperty('--tw');x.style.removeProperty('--th')});
   const land=W>H*1.15&&W>=600;mine.classList.remove('mrow');const big=W>=900&&H>=700;tb.classList.toggle('land',land);
-  let plateH=38;const phone=W<600;tb.classList.toggle('gut',phone);RACK.lb=phone?0:20;const gutM=phone&&mine.querySelector('.stand.two')?22:0,gutC=phone&&crew.querySelector('.stand.two')?22:0;
+  let plateH=38;const phone=W<600;tb.classList.toggle('gut',phone);RACK.lb=phone?0:20;const gutM=phone&&mine.querySelector('.stand.two')?28:0,gutC=phone&&crew.querySelector('.stand.two')?28:0;
   const cs=[...crew.querySelectorAll('.sg')].map(s=>[...s.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length));
   const ms=[...mine.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length);
   const used0=[...tb.children].filter(e=>e!==felt&&e!==mine&&getComputedStyle(e).position!=='absolute'&&!e.hidden).reduce((a,e)=>a+e.offsetHeight,0);
@@ -296,7 +297,7 @@ function flushFx(){const q=TBL.fxq;TBL.fxq=[];if(!ANIM||!q.length)return;const t
   for(const [name,arg] of q){try{
     if(name==='cut'){const el=tileEl(arg);if(el){el.classList.add('snap');setTimeout(()=>el&&el.classList.remove('snap'),1000);sparks(el,9,'#ffe066');{const c=centerOf(el);if(c&&(!TBL.plAt||Date.now()-TBL.plAt>400)){TBL.plAt=Date.now();sprite3('pliers','pl',c.x,c.y-8,110,700)}}}}
     else if(name==='miss'){const el=arg!=null?tileEl(arg):null;if(el){el.classList.add('buzz');setTimeout(()=>el.classList.remove('buzz'),800);sparks(el,6,'#ff7a3a')}
-      const fz=document.querySelector('#fuse .fz');if(fz){fz.classList.add('burn');setTimeout(()=>fz.classList.remove('burn'),1200);const sp=fz.querySelector('.spark');if(sp)sparks(sp,14,'#ff9a3a')}{const c=centerOf(document.getElementById('tb'));if(c){const f=centerOf(document.querySelector('#fuse .bm'));if(f)sprite3('bomb','bw',f.x,f.y+20,88,1000)}}}
+      const fz=document.querySelector('#fuse .fz');if(fz){fz.classList.add('burn');setTimeout(()=>fz.classList.remove('burn'),1200);const sp=fz.querySelector('.spark');if(sp)sparks(sp,14,'#ff9a3a')}{const c=centerOf(document.getElementById('tb'));if(c){const f=centerOf(document.querySelector('#fuse .bm'));if(f)sprite3('bomb','bw',f.x,f.y,62,1000)}}}
     else if(name==='phew'){const fz=document.querySelector('#fuse .fz');if(fz){fz.classList.add('phew');setTimeout(()=>fz.classList.remove('phew'),1200);pop(fz,'PHEW!','good')}}
     else if(name==='win'){tb.classList.add('winfx');setTimeout(()=>tb.classList.remove('winfx'),2500);document.querySelectorAll('#tb .tile.known').forEach((e,i)=>{if(i%3===0)sparks(e,2,'#8cf06a')})}
     else if(name==='boom'){tb.classList.add('boomfx');setTimeout(()=>tb.classList.remove('boomfx'),2500);const el=arg!=null?tileEl(arg):document.querySelector('#fuse .spark');if(el)sparks(el,26,'#ff5a1f');{const c=centerOf(document.getElementById('tb'));if(c)sprite3('bomb','bb',c.w/2,c.h*.42,Math.min(c.w*.8,c.h*.5,420),2300)}}
