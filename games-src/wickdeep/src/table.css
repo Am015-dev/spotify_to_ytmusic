@@ -101,6 +101,7 @@ html.desk #tray .fan.dk.bow .cd.wc.sel,html.desk #tray .fan.dk.bow .cd.wc.sel:ho
   #herobar .hp-por{width:40px!important;height:40px!important;border-radius:50%!important;border:3px solid var(--hc);box-shadow:0 3px 5px rgba(0,0,0,.6)}#herobar .hcard.on .hp-por{box-shadow:0 0 0 2px #fff1b8,0 0 14px var(--hc)}
   #herobar .hinfo{flex-direction:column!important;align-items:flex-start!important;gap:5px!important}#herobar .hinfo b{font-size:15px!important;color:#ffeec4;text-shadow:0 1px 2px #000,0 0 5px #000}#herobar .stk{font-size:14px;gap:9px;text-shadow:0 1px 2px #000}#herobar .stk i{width:11px;height:15px;border-width:1.5px}#herobar .hinfo .stk b{font-size:15px!important}
   #herobar .hcard .vital{order:2;width:42px;height:40px;margin-left:auto}
+  #herobar:has(.hcard:nth-child(3)) .stk em{display:none}#herobar:has(.hcard:nth-child(3)) .hinfo .stk b{display:inline!important}#herobar:has(.hcard:nth-child(3)) .hcard .vital{width:36px;height:34px}#herobar:has(.hcard:nth-child(4)){gap:2px!important}#herobar:has(.hcard:nth-child(4)) .hp-por{width:30px!important;height:30px!important}#herobar:has(.hcard:nth-child(4)) .hcard{gap:3px!important}#herobar:has(.hcard:nth-child(4)) .stk{gap:5px}#herobar:has(.hcard:nth-child(4)) .hcard .vital{width:30px;height:29px}#herobar:has(.hcard:nth-child(4)) .hcard .vital b{font-size:16px}
 }
 
 html.desk #tray.hand3 .planrow{flex-wrap:nowrap!important}html.desk #tray.hand3 .planrow .htabs{display:none!important}   /* the hero mats on the left are the tabs */
@@ -143,3 +144,5 @@ html:not(.desk) #board:has(#myrow:not([hidden])) #foeplan,html:not(.desk) #board
 html:not(.desk) #board:has(#foeplan:not([hidden])):has(#myrow:not([hidden])) #again{right:6px;bottom:56px}
 html:not(.gx-play) .gx-bar :is(#roundc,#els,#dkscen){display:none!important}   /* title, map, packing, results: no round of the last fight in the bar */
 @media (max-width:390px){#roomskip{padding:0 5px!important;font-size:14px!important}.gx-bar{gap:3px!important}}
+html.gx-play:not(.desk) #board:has(.ord:nth-child(7)) #order{right:4px!important;max-width:none!important}html.gx-play:not(.desk) #board:has(.ord:nth-child(7)) #goalchip{top:104px!important}   /* phone: seven or more in the turn order need the whole row */
+html:not(.desk) #regchip:not(.wide){max-width:116px;font-size:14px;line-height:1.15;padding:4px 8px}

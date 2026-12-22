@@ -74,12 +74,12 @@ function startMission(k,o){o=o||{};try{boot3D()}catch(e){}if(typeof NET!=='undef
   const fac=L.side===0?[0,1]:[1,0];newGame({mission:k,big:L.big,fac,players:[{human:true},{human:false,lvl:UI.lvl}],ex:Object.assign({},UI.ex),squads:L.big?fac.map(f=>randomSquad(f,100,UI.ex)):undefined,seed:freshSeed()});resetGuide();camView('tilt');render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ms]');if(!b)return;const a=b.dataset.ms,L=UI.ms=UI.ms||{side:0,big:false};sfx('click');
   if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]){startMission(a);return}render()});
-// ---- what you fly: one tap on the title. The first duel, the core ships, or every ship class with its number ----
+// ---- what you fly in Play: one tap on the title. The ready squadrons, every ship class, or your own ----
 function fleetCount(all){const P=Object.keys(PILOTS).filter(k=>!PILOTS[k].tk&&(all||!PILOTS[k].ex));return {ships:new Set(P.map(k=>PILOTS[k].ship)).size,pilots:P.length,ups:Object.keys(UPGRADES).filter(u=>all||!UPGRADES[u].ex).length}}
-const FLEETS=[['duel','First duel','1 ship against 2'],['core','Core ships'],['all','All ships']];
-function fleetNow(){return UI.size==='core'?'duel':UI.ex.w1&&UI.ex.w2&&UI.ex.w3?'all':UI.ex.w1||UI.ex.w2||UI.ex.w3?'':'core'}
+const FLEETS=[['ready','Ready squadrons','4 ships against 7'],['all','All ships'],['custom','Build my squadron','100 points']];
+function fleetNow(){return UI.size==='ready'||UI.size==='custom'?UI.size:UI.size==='std'?'all':''}
 function fleetHTML(){const now=fleetNow();return `<div class="row fleet" role="group" aria-label="What you fly">${FLEETS.map(([k,n,d])=>{const c=fleetCount(k==='all');return `<button class="btn ${now===k?'on':''}" data-fleet="${k}" aria-pressed="${now===k}">${n}<small>${d||`${c.ships} classes, ${c.pilots} pilots`}</small></button>`}).join('')}</div>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fleet]');if(!b)return;const k=b.dataset.fleet;sfx('click');if(k==='duel')UI.size='core';else{if(UI.size==='core'||UI.size==='custom')UI.size='std';for(const w of EXPS)UI.ex[w.k]=k==='all'}saveSetup();render()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fleet]');if(!b)return;const k=b.dataset.fleet;sfx('click');UI.size=k==='all'?'std':k;if(k==='all')for(const w of EXPS)UI.ex[w.k]=true;if(k==='custom'){UI.squads=UI.squads||[[],[]];UI.build=0}saveSetup();render()});
 // ---- team play on one screen: whose ships are these? ----
 const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||[0,1].some(k=>isHuman(k)&&seatsOf(k)>1));
 const passKey=()=>planSide()+':'+(planSide()>=0?planSeat(planSide()):0);

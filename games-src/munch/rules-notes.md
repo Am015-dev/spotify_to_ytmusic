@@ -124,8 +124,11 @@ Treasures:
 - **[H6]** Only the fighter's own escape rolls and theft rolls use the Weighted Die and Hen Hat Hex's −1.
 - **[H7]** A cap of 600 turns ends a stuck game on the highest level. It has never triggered in tests.
 
+## Trading
+- **[official]** Items on the table may be swapped with another hero or given away, never cards from the hand, never during a fight. The other hero may refuse; a gift needs no answer. The new item goes to the table and is worn at once if it fits.
+- Ours: you trade on your own turn (the rule says any time outside a fight), one item for one item. A steed and what is strapped to it stay with their rider. Computer heroes answer offers but do not make any: they take a swap that makes them better off, and from a hero at level 8 or more only one that helps them more than you.
+
 ## Not included
-- Trading items between players (you can still give away cards through charity, looting and Mind If I Borrow That?).
 - The optional "Listen at the door" and shared-victory rules.
 - Online play. It needs private hands per player, so it's left for a later version. Friends on one device use a pass-the-device screen that hides hands.
 

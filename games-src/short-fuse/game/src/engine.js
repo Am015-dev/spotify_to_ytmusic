@@ -230,7 +230,9 @@ function revealReds(seat){const u=uncutOf(seat);for(const x of u)cutSlot(x.sl);l
 function afterCut(ev){if(ev.kind!=='reveal'&&ev.kind!=='mass')G.hist.push({seat:ev.seat,kind:ev.kind,v:ev.v,ok:ev.ok?1:0,turn:G.turn});
   for(const v of NUMS.concat(['Y']))if(!G.fin[v]&&G.tot[v]&&remaining(v)===0){G.fin[v]=1;if(v!=='Y'){if(!G.validOff&&!G.ms.memory){G.valid.push(v);lg(`All four ${v}s are cut: validation token ${v} goes on the track.`,'good');hook('valid',v)}hook('finish',v)}}
   if(ev.ok)hook('cut',ev);checkUnlocks();if(G.ms.chal)checkChallenges();checkWin()}
-function afterMiss(ev){G.hist.push({seat:ev.seat,kind:ev.kind,v:ev.v,ok:0,turn:G.turn});hook('miss',ev);if(G.ms.chal)checkChallenges()}
+// done = how many of that number the speaker had already cut: the clue "holds N" ends when one more is cut
+function ownCut(s,v){return G.st.reduce((n,st,i)=>n+(ownerOf(i)===s?st.w.filter(x=>x.cut&&x.v===v).length:0),0)}
+function afterMiss(ev){G.hist.push({seat:ev.seat,kind:ev.kind,v:ev.v,ok:0,turn:G.turn,done:ownCut(ev.seat,ev.v)});hook('miss',ev);if(G.ms.chal)checkChallenges()}
 // ---------- equipment unlock ----------
 function checkUnlocks(){for(const e of G.eq){if(e.cover!=null&&cutCount(e.cover)>=2){lg(`Cover card ${e.cover} is cleared from ${EQUIP[e.id].n}.`);e.cover=null}
     if(e.st!=='locked'||e.down)continue;const E=EQUIP[e.id];if(e.cover!=null)continue;if(cutCount(E.v)>=E.need){unlockEq(e)}}}

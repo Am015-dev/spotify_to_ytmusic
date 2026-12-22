@@ -12,7 +12,7 @@ const play=()=>p.evaluate(()=>{ANIM=0;const kinds={},rival={},cards=[],strip={};
   UI.card=null;UI.evq=[];pump();aiChoose=o;const J=x=>Object.fromEntries(Object.entries(x).map(([r,v])=>[r,[...v]]));return {over:!!G.over,round:G.round,kinds:J(kinds),rival:J(rival),cards,strip,first:localStorage.tb_first}});
 const none=(list,bad,msg)=>{for(const k of bad)assert(!(list||[]).includes(k),msg+': '+k)};
 await p.locator('[data-a=first]').tap();const R=await play();
-assert(R.over,'the first game ends (round '+R.round+')');assert.equal(R.cards.length,4,'one window per round');
+assert(R.over,'the first game ends (round '+R.round+')');assert.equal(R.cards.length,5,'one window per round');
 const C=['cmd'],A=['lore','govern','council','q:siteBuy','q:castle','q:wilderness'],T=['tactic','favour','q:edict'];
 none(R.kinds[1],[...C,...A,...T],'round 1');none(R.rival[1],[...C,...A.slice(0,3),...T],'rival round 1');none(R.kinds[2],[...A,...T],'round 2');none(R.rival[2],[...A.slice(0,3),...T],'rival round 2');none(R.kinds[3],T,'round 3');none(R.rival[3],T,'rival round 3');
 assert(!/Councils|Tactics/.test(R.strip[1]),'nothing of the extras on the table in round 1');assert(/Councils/.test(R.strip[3])&&/Tactics/.test(R.strip[4]),'they come later');

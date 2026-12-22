@@ -151,6 +151,7 @@ function aiAnswer(p,vm){const q=G.q;const yes={act:'opt',opt:'yes'},no={act:'opt
     const cheap=use.find(m=>cd(m.card).sp==='ratstick')||use.find(m=>cd(m.card).sp==='die');if(cheap)return cheap;if(use.length&&bad)return use[0];return no}
   case 'pick':{const v=aiPick(p,q.why,q.opts,q.cont);return {act:'pick',opt:Math.max(0,q.opts.indexOf(v))}}
   case 'glue':return aiGlue(p,G.cb.runs[q.run])?yes:no;
+  case 'trade':return aiTrade(P(q.from),p,q.give,q.get)?yes:no;
   case 'lawyer':return yes;
   case 'fetch':return yes;
   case 'orc':return aiOrc(p,q.curse)?yes:no;
@@ -159,6 +160,9 @@ function aiAnswer(p,vm){const q=G.q;const yes={act:'opt',opt:'yes'},no={act:'opt
   case 'fall':return aiFall(p,G.cb)?yes:no;
   case 'ward':return aiWantsWard(p,cd(q.curse))?yes:no}
   return vm[0]}
+// a swap has to make me better off; from a hero close to winning, also better off than it makes them
+const tradeWorth=p=>pStr(p)*3+p.eq.reduce((a,e)=>a+(cd(e.id).g||0)/300+(e.on?(cd(e.id).run||0)*2:0),0);
+function aiTrade(f,p,give,get){const a=tradeWorth(p),b=tradeWorth(f);const [x,y]=tradeTry(f,p,give,get,()=>[tradeWorth(p)-a,tradeWorth(f)-b]);return x>.5&&(f.lvl<R.WIN-2||x>y)}
 // ---- the scheduler: the computer acts one step at a time so humans can follow ----
 let aiTimer=null;
 function schedule(){if(aiTimer||!G||G.winner||UI.pause||PB.cur||PB.q.length)return;if(G.mode==='net'&&(G.nw||typeof isHost!=='function'||!isHost()))return;const s=sideToAct();if(s<0)return;if(P(s).human)return;if(UI.busy)return;

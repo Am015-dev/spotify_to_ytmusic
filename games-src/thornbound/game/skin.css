@@ -303,3 +303,14 @@ html:not(.bf-w):not(.short) #handw{height:calc(var(--ch,72px) + 6px)}html:not(.b
 .rtag{color:#7a4a00}.rtag .ico{fill:#7a4a00}
 /* five road cards on a phone (one to steal): a lower picture, so the last line of text stays on the screen */
 html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .kt{min-height:18px}
+/* the end of the game on a laptop: two buttons in the middle, not two bars across the screen */
+html.desk .cd-ft{justify-content:center!important}
+html.desk .cd-ft>.btn{flex:0 1 320px!important;justify-content:center;text-align:center}
+/* set-up with 3 or 4 players: the level buttons go under the rival's name instead of over it */
+.seat{flex-wrap:wrap}.seat .sn{flex:1 0 120px}.seat .seg{flex:0 1 auto;flex-wrap:nowrap}
+.seat .seg button{padding-left:9px;padding-right:9px;white-space:nowrap}
+.cfgfoot .btn,.cd-ft>.btn{justify-content:center;text-align:center}
+/* the cards I took, on a phone: a slimmer picture and the effect on one line, like the road cards I bid for */
+html:not(.bf-w) #mine .mk{gap:4px}html:not(.bf-w) #mine .mk .kt{flex-basis:20px}html:not(.bf-w) #mine .mk .mt>span{font-size:13px!important;letter-spacing:-.2px}
+/* phone: the card names in the game's narrower type, so Follower and Champion fit on a card */
+html:not(.desk) #handw .hcb b{font-family:"TB Body",Georgia,serif;font-size:15px!important;letter-spacing:-.2px!important}
