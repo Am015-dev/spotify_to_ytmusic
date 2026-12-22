@@ -1515,15 +1515,15 @@
     {
      "what": "Card of the eagles, Empire",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Answer card, Court",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -1532,16 +1532,17 @@
      "rule": "The relic walks",
      "change": "Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK",
+     "note": "Against the computer: it finds a good reason one half of the time"
     },
     {
      "rule": "Hands are secret",
      "change": "The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     }
    ]
@@ -1909,15 +1910,15 @@
     {
      "what": "Card of the Empire",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Card of the Court",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -1926,32 +1927,34 @@
      "rule": "Decks are secret",
      "change": "Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Leaders roll again",
      "change": "Battle half: the crowned ranger or an awake governor rests: the Court has no roll again",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK",
+     "note": "The awake governor belongs to the box we do not have"
     },
     {
      "rule": "Hands are secret",
      "change": "The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "small-test.js",
+     "source": "BOOK",
+     "note": "The second glass is a card of the box of the governors, which we do not have: the card always goes back into the deck. The same for the corrupted governor"
     },
     {
      "rule": "Leaders roll again",
      "change": "Battle half: up to 5 rider leadership rests, the Empire has as much less",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     }
    ]

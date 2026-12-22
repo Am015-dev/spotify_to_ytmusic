@@ -82,19 +82,19 @@ Things and rules: how many are in with the published number and function. A box 
 | final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
 | final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
 | final-approach | Rough Air | 0 of 42 | 0 of 23 | 0 | 0 | 63 | 2 | not started |
-| sands-of-qamar | The base game | 17 of 26 | 38 of 41 | 6 | 6 | 0 | 0 | incomplete |
-| sands-of-qamar | Three more djinns (promo cards) | 0 of 4 | 2 of 4 | 5 | 0 | 0 | 1 | incomplete |
-| sands-of-qamar | The Crafters | 13 of 21 | 6 of 18 | 19 | 1 | 0 | 0 | incomplete |
-| sands-of-qamar | The Cutpurses (mini box) | 0 of 3 | 1 of 17 | 17 | 0 | 2 | 0 | incomplete |
-| sands-of-qamar | Wonder Cities | 6 of 32 | 6 of 20 | 9 | 2 | 29 | 0 | incomplete |
+| sands-of-qamar | The base game | 22 of 26 | 39 of 41 | 0 | 6 | 0 | 0 | incomplete |
+| sands-of-qamar | Three more djinns (promo cards) | 3 of 4 | 4 of 4 | 0 | 0 | 0 | 1 | incomplete |
+| sands-of-qamar | The Crafters | 20 of 21 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
+| sands-of-qamar | The Cutpurses (mini box) | 3 of 3 | 17 of 18 | 0 | 1 | 0 | 0 | incomplete |
+| sands-of-qamar | Wonder Cities | 28 of 32 | 21 of 22 | 0 | 3 | 0 | 2 | incomplete |
 | gloamwar | The base game | 45 of 46 | 87 of 88 | 1 | 1 | 0 | 0 | incomplete |
 | gloamwar | The old oak (small set) | 2 of 2 | 5 of 6 | 0 | 0 | 1 | 0 | incomplete |
 | gloamwar | Keepers of the lamps | 14 of 14 | 25 of 26 | 1 | 0 | 0 | 0 | incomplete |
 | gloamwar | The hidden peoples | 11 of 14 | 13 of 17 | 6 | 0 | 0 | 1 | incomplete |
-| gloamwar | Straight to the Furnace (joke cards) | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| gloamwar | Straight to the Furnace (joke cards) | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | The fallen smithy | 5 of 6 | 8 of 10 | 1 | 0 | 2 | 0 | incomplete |
 | gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
-| gloamwar | The seeing glass (small set) | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| gloamwar | The seeing glass (small set) | 2 of 2 | 3 of 4 | 1 | 0 | 0 | 0 | incomplete |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
