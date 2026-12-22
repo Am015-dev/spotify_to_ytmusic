@@ -109,12 +109,12 @@ var WHM = (function () {
     var b = el('div', 'whm-race'), me = WHP.seat(), ph = innerWidth < 720;
     var hd = el('div', 'whm-racehd wht-st-appeal'), a = el('span', 'wht-stlab'), c = el('span', 'wht-stlab');
     a.appendChild(WHR.ic('appeal')); a.appendChild(document.createTextNode('Appeal')); c.appendChild(document.createTextNode('Conservation')); c.appendChild(WHR.ic('cons'));
-    hd.appendChild(a); hd.appendChild(el('b', 'whm-aim', ph ? 'meets' : G.solo ? 'Goal: your two markers meet before the last turn' : 'The game ends when a zoo\'s two markers meet. Furthest past wins.')); hd.appendChild(c); b.appendChild(hd);
+    hd.appendChild(a); hd.appendChild(el('b', 'whm-aim', ph ? 'meets' : G.solo ? 'Goal: your two markers meet before the last turn' : innerWidth < 1700 ? 'Two markers meet: the game ends' : 'The game ends when a zoo\'s two markers meet. Furthest past wins.')); hd.appendChild(c); b.appendChild(hd);
     G.pl.forEach(function (p, s) {
       var end = p.meet || 114, vp = WH.vp(G, s), ap = Math.max(0, p.appeal), at = Math.max(0, Math.min(end, end - (vp + end - p.appeal)));
       var r = el('div', 'wht-strack wht-st-appeal whm-lane'); r.style.setProperty('--sc', COL[s]);
       r.setAttribute('aria-label', (s === me ? 'You' : who(G, s)) + ': appeal ' + p.appeal + ', conservation ' + p.cons + ', ' + (vp < 0 ? -vp + ' spaces until they meet' : 'they have met, score ' + vp));
-      r.appendChild(el('b', 'whm-lname', s === me ? 'You' : who(G, s)));
+      r.appendChild(el('b', 'whm-lname', s === me ? 'You' : who(G, s).split(' ').pop()));
       var cs = el('div', 'wht-stcells'); cs.setAttribute('data-rk', 'race-' + s); cs.style.setProperty('--n', end + 1);
       for (var i = 0; i <= end; i++) cs.appendChild(el('i', 'wht-stc' + (i <= ap && ap ? ' whm-ga' : '') + (i >= at && at < end ? ' whm-gc' : '') + (i % 10 === 0 && i ? ' whm-ten' : '')));
       [['appeal', Math.min(end, ap), p.appeal], ['cons', at, p.cons]].forEach(function (k) { var m = el('b', 'wht-stmk wht-mk' + s + ' whm-mk-' + k[0], String(k[2])); m.style.setProperty('--i', k[1]); m.setAttribute('data-k', 'mk-' + k[0] + '-' + s); cs.appendChild(m); });

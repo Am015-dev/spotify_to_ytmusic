@@ -192,7 +192,7 @@ var WHP = (function () {
       if (sug) {   // first-time friendly: one suggested starting hand (AI pick), one tap; picking your own is opt-in
         P.only = P.kept.concat(sug);
         P.prompt = 'Your starting hand';
-        var fi = firstIn(P.only).slice(0, 2);
+        var fi = firstIn(P.only).slice(0, narrow() ? 1 : 2);   // phone: one line, so the buttons stay on the screen
         P.sub = P.keepWhy = fi.length ? 'Marked: ' + fi.map(function (c) { return WHR.nm(c); }).join(' and ') + ' can move in first' : 'Marked: cards you can play early';
         P.primary = { label: 'Start with ' + (left === 1 ? 'this card' : 'these ' + left + ' cards'), fn: function () { if (window.WH_ORACLE) { sug.forEach(function (c) { WH_ORACLE({ t: 'keep', c: c }); }); return; } sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
         P.alt.push({ label: 'Choose my own', fn: function () { U.keepOwn = 1; render(); } });

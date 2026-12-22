@@ -96,3 +96,15 @@ maps print for the last helper, partner zoos or universities (found only as "cer
 
 Simulation 22 Dec, computer (easy) on both sides, 64 games per map against the other special maps, seats swapped, 512 games, none stuck, 53 to 59 turns and 8 breaks each:
 C 58 %, D 66 %, E 38 %, F 47 %, G 56 %, H 41 %, I 55 %, J 22 %. Patron Heights is weak for the computer (it covers all three patron spaces in half of its games).
+
+## What Play starts (22 Dec 2026, playbook 3.5c)
+| Point | Published | Ours before | Ours now |
+|---|---|---|---|
+| Play button | one full game against 1 to 3 rivals (or solo) | the Journey: 2 pens, 9 appeal, 10 rounds, no rival | the full game against 1 rival (1 to 3 or solo to choose); the Journey is a button of its own, "Quick game" is gone |
+| Zoo map | basic map for a first game, later two special maps dealt, keep one | hidden in the quick game | basic map in the first game, from the second game on two are dealt; all ten can be picked |
+| End | the two scoring markers of a zoo meet | right in the engine, not shown on the table | one track for all zoos, both markers of each on it |
+| Final scoring cards | two dealt, only I see them | dealt, but never shown | open on the laptop, one tap away on the phone |
+| Conditions of a card | printed on the card | only told after a refused tap | on every card, small and large |
+| Laying a building | the player turns the tile | the first fitting way was built at once | it lies there first, turn it, then build |
+| Rummage | throw away a display card or swap a hand card, stop at any time | the card said "Take", no stop and no hand on the phone | says what it does, both sides and Stop in reach |
+18 rounds stays as a named house rule at the bottom of the window, off by default.
