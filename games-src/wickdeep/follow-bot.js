@@ -34,7 +34,8 @@ async function run(page, untilFn, label, maxSteps = 900) {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   const ctx = await b.newContext({ viewport: { width: 402, height: 874 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
   await turbo(ctx, 40);
-  const page = await ctx.newPage(); const errs = [], fails = [];
+  const page = await ctx.newPage(); await page.addInitScript(() => localStorage.setItem('wickdeep-rival', 'run'));   // bots do not tap through the monsters' turn
+   const errs = [], fails = [];
   page.on('pageerror', e => errs.push(e.message)); page.on('requestfailed', r => fails.push(r.url().slice(0, 80)));
   let res = [];
   // A: follower bot from a fresh profile
