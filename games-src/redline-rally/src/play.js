@@ -76,7 +76,7 @@ function drawPlan() {
   drawMat({ gear: UI.gear, from: c.gear, opts: opts, cards: h, sum: q ? (q.nx ? q.base + '+?' : q.speed) : '', paid: cost, acts: '<button class="btn go" id="goB"' + (full ? '' : ' disabled') + '>' + (full ? 'Ready' : 'Lay ' + (need - UI.sel.length) + (UI.sel.length ? ' more' : '')) + '</button>' });
   if (UI.hint) { var hb = $('#gears .g' + UI.hint.gear); if (hb) hb.classList.add('hint'); }
   drawHand({ sel: UI.sel, live: true, hint: UI.hint && UI.hint.idx }); where();
-  if (q && full && !stall) { ghost({ i: c.i, from: c.pos, to: q.rest }); setTags(q.tags); lookAt(c.pos, q.rest, 500); }
+  if (q && full && !stall) { ghost({ i: c.i, from: c.pos, to: q.rest }); setTags(q.tags); peek(c.pos, q.rest); }
   else { ghost(null); var nc = nextCorner(c.pos), kk = nc && T(G).list.filter(function (z) { return z.idx === (c.pos + nc.d) % T(G).N; })[0]; setTags(kk ? [cornerTag(kk, 'Limit ' + nc.limit + ', ' + nc.d + ' ahead', 'name')] : []); }
   if (UI.note) { say(UI.note, 'warn'); UI.note = ''; }
   else if (stall && full) say('Too few cards: you would not move, and drop to gear 1.', 'warn');
@@ -266,7 +266,7 @@ async function turnEnd(i, me, off) {   /* the played cards go to the discard, I 
 
 /* ---------- my questions, one at a time, answered on the mat or on the track ---------- */
 function ask(o) {   /* o: {say, yes, no, yesSmall, ghost, tags, on (selector that also says yes)} */
-  UI.asking = true; say(o.say); ghost(o.ghost || null); setTags(o.tags || []); if (o.ghost) lookAt(o.ghost.from, o.ghost.to, 500);
+  UI.asking = true; say(o.say); ghost(o.ghost || null); setTags(o.tags || []); if (o.ghost) peek(o.ghost.from, o.ghost.to);
   drawMat({ acts: '<button class="btn ' + (o.calm ? 'go' : 'slipq') + '" id="noB">' + o.no + '</button><button class="btn ' + (o.calm ? 'slipq' : 'go') + '" id="' + (o.id || 'yesB') + '">' + o.yes + (o.small ? '<small>' + o.small + '</small>' : '') + '</button>' }); drawHand();
   return new Promise(function (res) {
     var fin = function (x) { ghost(null); setTags([]); drawMat({ acts: '' }); res(x); }, y = $('#' + (o.id || 'yesB')); y.onclick = function () { fin(true); }; $('#noB').onclick = function () { fin(false); };
