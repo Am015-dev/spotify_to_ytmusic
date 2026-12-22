@@ -33,7 +33,7 @@
       else if (g.woke[w].gem) now = 'awake, and a Gem stopped its curse. Nothing is blocked.';
       else { var st = starFor(w); now = 'awake as number ' + (w + 1) + '. The curse is on and blocks ' + hit + '. A Gem stops it' + (st && !g.stars[st] ? ' and wins a Star' : '') + '.'; }
       return sheet({ pic: H.eternalHTML(id, 0, 0, 84, 116, { gem: w >= 0 && g.woke[w].gem }).replace('data-eid', 'data-z').replace('data-fly', 'data-y'), name: E[id].name,
-        rows: [['Curse once awake:', H.curseText(id).replace('on the Field', 'on the rows')], ['Power card:', E[id].ab ? POWER[E[id].ab] : 'none, it has 8 number cards.'], ['Its 8 cards:', '']],
+        rows: [['Curse once awake:', H.curseText(id)], ['Power card:', E[id].ab ? POWER[E[id].ab] : 'none, it has 8 number cards.'], ['Its 8 cards:', '']],
         html: cards(ED.eternalDeck(id).sort(function (x, y) { return (x.n || 0) - (y.n || 0); })), now: now }, a);
     },
     gem: function (rec) {

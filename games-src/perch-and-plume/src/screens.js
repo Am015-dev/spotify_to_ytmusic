@@ -3,7 +3,7 @@ var NAMES = ['Fern', 'Rowan', 'Hazel', 'Linnet', 'Bram'], FACES = ['pip', 'mags'
 var CFG = { n: 2, kinds: ['human', 'ai', 'ai', 'ai', 'ai'], lvl: 'easy', side: 'green', first: 'you' };
 try { var c0 = JSON.parse(localStorage.getItem('pp-cfg') || 'null'); if (c0 && c0.n) CFG = c0; } catch (e) { }
 function firstTime() { try { return !localStorage.getItem('pp-played'); } catch (e) { return true; } }
-function tutBtn() { try { return typeof GXT !== 'undefined' ? GXT.menuHTML({ game: 'perch-and-plume', first: firstTime(), cls: 'btn', launch: tutStart }) : ''; } catch (e) { return ''; } }
+function tutBtn() { try { return typeof GXT !== 'undefined' ? GXT.menuHTML({ game: 'perch-and-plume', first: firstTime(), cls: 'btn' + (firstTime() ? ' big primary' : ''), launch: tutStart, sub: false }).replace('</button>', '<span>Play your first bird now</span></button>') : ''; } catch (e) { return ''; } }
 function showTitle() { hideHelp();
   stopTimers(); UI.camp = null; G = G && G.phase !== 'over' && UI.mode !== 'tutorial' ? G : G;
   try { GX.close(); } catch (e) { }
@@ -13,7 +13,7 @@ function showTitle() { hideHelp();
     '<div class="tbirds">' + ['F', 'G', 'W'].map(function (h) { var b = PP.DATA.birds.find(function (x) { return x.h === h && x.p >= 4; }); return b ? cardHTML(b.id, 'slot', null, 'aria-hidden="true"') : ''; }).join('') + '</div>' +
     '<div class="tmenu">' + (first ? tut : '') +
     (sv ? '<button type="button" class="btn" data-t="resume">Continue your game <small>(round ' + (sv.G.round + 1) + ')</small></button>' : '') +
-    '<button type="button" class="btn big primary" data-t="story">Story: A Naturalist\'s Year</button>' +
+    '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="story">Story: A Naturalist\'s Year</button>' +
     '<button type="button" class="btn" data-t="quick">Quick game</button>' +
     '<button type="button" class="btn" data-t="how">How to play</button>' + (first ? '' : tut) + '</div>';
   el.hidden = false;
@@ -109,7 +109,7 @@ function gameOver() { hideHelp(); UI.cap = null; try { var pr = $('#prompt'); if
     order.map(function (i) { var s = sc[i]; return '<tr class="' + (winners.indexOf(i) >= 0 ? 'win' : '') + '"><td>' + esc(G.pl[i].name) + '</td><td>' + s.birds + '</td><td>' + s.bonus + '</td><td>' + s.goals + '</td><td>' + s.eggs + '</td><td>' + s.cache + '</td><td>' + s.tuck + (s.lead ? '+' + s.lead : '') + '</td><td><b data-engine="G.final[' + i + '].total">' + s.total + '</b></td></tr>'; }).join('') + '</table>';
   if (G.gres && G.gres.length) h += '<div class="gbreak"><b>Round goals</b>' + G.gres.map(function (r, k) { return '<p><span>Round ' + (k + 1) + ': ' + esc(PP.GOL[r.gid || G.goals[k]].n) + '</span> ' + r.pts.map(function (v, i) { return esc(isHuman(i) && humans().length <= 1 ? 'You' : G.pl[i].name) + ' ' + v; }).join(', ') + '</p>'; }).join('') + '</div>';
   h += '<p class="rnote">Birds = card points. Stored food = food cached on birds. Ties go to the most food left over in your supply (the solo rival too).</p></details><div class="tmenu">' +
-    (UI.camp ? '<button type="button" class="btn big primary" id="again">Continue the story</button>' : '<button type="button" class="btn big primary" id="again">Play again</button><button type="button" class="btn" id="totitle">Menu</button>') + '</div>';
+    (UI.camp ? '<button type="button" class="btn big primary" id="again">Continue the story</button>' : '<button type="button" class="btn big primary" id="again">' + (UI.mode === 'tutfree' ? 'Play a real game: 4 rounds' : 'Play again') + '</button><button type="button" class="btn" id="totitle">Menu</button>') + '</div>';
   el.innerHTML = h;
   setTimeout(function () {
     el.hidden = false; $('#toast').innerHTML = '';

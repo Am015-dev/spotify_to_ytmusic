@@ -92,12 +92,15 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   const ids=[];for(let i=0;i<NCUR;i++)ids.push(i);if(ex.rift)ids.push(GATE_ID);if(ex.cannon)for(const c of CANNON_IDS)ids.push(c);G.deck=shuffle(ids);
   const mids=[];for(let i=0;i<10;i++)mids.push(i);if(ex.wave)mids.push(WAVE_ID);if(ex.maelstrom)mids.push(MAEL_ID);
   if(G.opts.noMon){G.mgone=mids}else G.mdeck=shuffle(mids);
+  if(!G.opts.noMon&&o.early)G.mdeck=o.early.filter(id=>G.mdeck.includes(id)).concat(G.mdeck.filter(id=>!o.early.includes(id)));   // Journey: this piece is on the chart from the start
   lg(`Tidewake: ${np} captain${np>1?'s':''}${variant?' ('+variant+')':''}. ${SN(G.order[0])} sails first.`,'big');
   for(let i=0;i<np;i++)later('draw',{seat:G.order[i]});
-  if(o.bossCannon)later('bossCannon',{seat:o.bossSeat||1,n:o.bossCannon});
+  if(o.hold)for(const st in o.hold)later('give',{seat:+st,what:o.hold[st]});
   if(!G.opts.noMon)later('setupMon',{n:(solo?(o.soloLev||(variant==='easysolo'?4:6)):(o.startLev||LEV_AT_START[np])),placed:0});  // startLev: the 'Calm sea' option (fewer leviathans at the start; the min-3 rule still holds)
   flow();return G}
-AG.bossCannon=d=>{const h=G.hands[d.seat];if(!h)return;for(let k=0;k<d.n;k++){if(h.filter(isCannon).length>=2)break;const di=G.deck.findIndex(isCannon);if(di<0)break;const hi=h.map((c,i)=>isCannon(c)?-1:i).filter(i=>i>=0).pop();if(hi==null)break;const cn=G.deck.splice(di,1)[0],old=h[hi];h[hi]=cn;G.deck.push(old);stat('bossCannon')}};  // campaign twist: the boss starts with a Deck Cannon
+// Journey: a captain starts with these pieces in hand. Each is swapped for one of that hand's current tiles, so every card still exists once
+AG.give=d=>{const h=G.hands[d.seat];if(!h)return;const have=h.filter(c=>!isCur(c));for(const w of d.what){const is=w==='gate'?isGate:isCannon,k=have.findIndex(is);if(k>=0){have.splice(k,1);continue}
+  const hi=h.findIndex(isCur);if(hi<0)break;let from=G.deck,i=from.findIndex(is);if(i<0){from=G.hands.find((x,q)=>q!==d.seat&&x.some(is));if(!from)break;i=from.findIndex(is)}const c=from[i];from[i]=h[hi];h[hi]=c;stat('give')}};
 AG.setupMon=d=>{if(d.placed>=d.n||!G.mdeck.length){now('fill',{});return}  // min-3 rule applies from the start (specials drawn at set-up may leave fewer than 3 leviathans)
   now('spawn',{});now('setupMon',{n:d.n,placed:d.placed+1})}  // literal rule: every tile drawn at set-up (incl. Rogue Wave / Maelstrom) counts toward 6/5/4;
 // ---------- draw ----------

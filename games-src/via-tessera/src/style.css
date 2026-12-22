@@ -279,3 +279,23 @@ body:has(#sheet:not([hidden])) #hand, body:has(#sheet:not([hidden])) #store { vi
 .ly-lbl { pointer-events: none; }
 @media (max-width: 599px) { body.rivalturn #promptq { display: none; } body.rivalturn #acts .btn { width: 92px; padding: 2px 4px; font-size: 14px; line-height: 1.15; } body.rivalturn #prompt { font-size: 15px; line-height: 1.15; } }
 @media (min-width: 900px) { [class*="gxst-"]:not(.gxst-stars):not(.gxst-ib):not(.gxst-ring):not(.gxst-q) { font-size: 16px !important; } }
+
+/* lesson list: over the title, in the middle, never alone on bare wood */
+body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; top: 50% !important; translate: -50% -50%; box-shadow: 0 0 0 100vmax rgba(27,18,10,.55); }
+@media (min-width: 900px) { body:has(#start:not([hidden])) .gxst-card.gxst-picker { width: 480px; } }
+/* the word that says what a card does */
+.cd .does { flex: none; font-size: 13px; line-height: 14px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; color: #3b2416; }
+#hand.fan .cd > .does { padding-right: calc(var(--cw) - var(--step) - 2px); align-self: stretch; text-align: center; }
+.cd.mini .does { display: none; }
+.cd .art { height: 30px; width: 30px; } .mc .cd .art { width: 24px; height: 24px; } .mc .cd .god { width: 24px; height: 24px; }
+@media (max-width: 389px), (max-height: 640px) and (max-width: 599px) { .cd .art { width: 22px; height: 22px; } .cd .god { width: 22px; height: 22px; } }
+@media (min-width: 600px) and (min-height: 521px) { .cd .art { width: 44px; height: 44px; } .cd .does { font-size: 15px; line-height: 17px; } }
+@media (min-width: 900px) and (min-height: 521px) { .cd .art { width: 24px; height: 24px; } .mz .cd .art { width: 24px; height: 24px; } .cd .does { font-size: 14px; line-height: 15px; } }
+@media (max-height: 520px) and (orientation: landscape) { .cd .art { width: 22px; height: 22px; } .cd .does { font-size: 12px; line-height: 12px; } }
+/* big laptop screens: goods, market and the prompt use the wood that was empty */
+@media (min-width: 1600px) and (min-height: 860px) {
+  :root { --side: 340px; --mkt: 320px; --cw: 128px; --ch: 168px; --dock: 336px; --tok: 46px; }
+  .cd .art, #hand .cd .art { width: 60px; height: 60px; } .cd .does { font-size: 20px; line-height: 22px; }
+  #mktzone { width: 314px; } #mktzone h2 { font-size: 22px; } .mz .cd { height: 146px; } .mz .cd .art { width: 40px; height: 40px; } .mz .cd .god { width: 30px; height: 30px; } .mz .mc .pile { width: 128px; height: 146px; } .mz .price .g { width: 30px; height: 30px; }
+  #prompt { font-size: 26px; } #prompt small { font-size: 19px; } #acts .btn { font-size: 20px; } #store { height: 68px; } #store b, .coins, .room, .room b { font-size: 24px; }
+}

@@ -1,0 +1,269 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/tidewake/?dev=1",
+ "scn": null,
+ "build": "1897221f0482f65344a385fe0157d297",
+ "t": "2026-12-22T11:24:20.317Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "play",
+   "step": "act",
+   "turn": 1,
+   "toMove": 0,
+   "seed": 7,
+   "over": false,
+   "players": 2,
+   "lastLog": []
+  },
+  "G": {
+   "v": 1,
+   "seed": 7,
+   "rng": -1399130027,
+   "np": 2,
+   "variant": null,
+   "exp": {
+    "rift": 0,
+    "wave": 0,
+    "maelstrom": 0,
+    "cannon": 0
+   },
+   "opts": {
+    "noMon": false,
+    "goal": 24
+   },
+   "phase": "play",
+   "step": "act",
+   "turn": 1,
+   "cur": 0,
+   "first": 1,
+   "order": [
+    1,
+    0
+   ],
+   "sp": 2,
+   "ships": [
+    {
+     "i": 0,
+     "x": 1,
+     "y": 6,
+     "e": 5,
+     "on": null,
+     "alive": true,
+     "moved": false,
+     "tp": null,
+     "out": "",
+     "gc": 0
+    },
+    {
+     "i": 1,
+     "x": 5,
+     "y": 0,
+     "e": 1,
+     "on": null,
+     "alive": true,
+     "moved": false,
+     "tp": null,
+     "out": "",
+     "gc": 0
+    }
+   ],
+   "hands": [
+    [
+     1,
+     4,
+     8
+    ],
+    [
+     2,
+     3,
+     9
+    ]
+   ],
+   "team": null,
+   "seats": [
+    {
+     "i": 0,
+     "nm": "Vermilion",
+     "human": true,
+     "lv": "normal"
+    },
+    {
+     "i": 1,
+     "nm": "Cobalt",
+     "human": false,
+     "lv": "easy"
+    }
+   ],
+   "deck": [
+    0,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ],
+   "gone": [],
+   "limbo": null,
+   "mdeck": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "mons": [
+    {
+     "id": 0,
+     "k": "L",
+     "x": 2,
+     "y": 2,
+     "r": 0
+    },
+    {
+     "id": 4,
+     "k": "L",
+     "x": 4,
+     "y": 4,
+     "r": 0
+    },
+    {
+     "id": 8,
+     "k": "L",
+     "x": 5,
+     "y": 2,
+     "r": 0
+    },
+    {
+     "id": 9,
+     "k": "L",
+     "x": 0,
+     "y": 3,
+     "r": 0
+    }
+   ],
+   "mgone": [],
+   "wave": null,
+   "gates": [],
+   "bd": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "dice": [
+    1,
+    2
+   ],
+   "refill": false,
+   "arr": null,
+   "mq": [],
+   "placeElim": [],
+   "pool": [],
+   "bq": null,
+   "batch": [],
+   "over": null,
+   "ag": [],
+   "agI": 0,
+   "q": null,
+   "log": [],
+   "logN": 0,
+   "stats": {}
+  }
+ }
+}

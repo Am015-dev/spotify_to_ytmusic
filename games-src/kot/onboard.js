@@ -37,7 +37,7 @@ function obCardHTML(id,k,o){const C=CARDS[base(id)],p=o.p,c=costOf(p,id);
   return `<button class="ptile bcard obc ${C.t} ${o.sg?'sugg':''} ${o.ok?'ok':'no'} ${o.arm?'sel':''}" data-shop="${k}" aria-label="${esc(C.n)}, costs ${c} energy${o.ok?'':', not affordable'}. ${esc(C.x)} ${o.ok?(obTwo()?(o.arm?'Tap to buy.':'Tap to read it.'):'Click to buy.'):''}">
     <span class="cost">${c}</span>${o.sg?'<i class="star">★</i>':''}<span class="oart" aria-hidden="true">${cardIcon(id)}</span><b>${esc(C.n)}</b><span class="fx">${esc(C.x)}</span>${o.ok&&(!obTwo()||o.arm)?`<em class="go">BUY ${c}⚡</em>`:''}</button>`}
 function obShop(){const el=$ob('pshop');if(!el||!G)return;
-  if(!phShopOK()||!G.market.length){BF.sel=-1;if(OB.pin)obHideCard();if(el.innerHTML)el.innerHTML='';return}
+  if(!phShopOK()||!G.market.length||(phOn()&&!G.market.some((_,k)=>canBuy(cur(),k)))){BF.sel=-1;if(OB.pin)obHideCard();if(el.innerHTML)el.innerHTML='';return}
   const p=cur(),sg=suggestCard(p);if(BF.sel>=G.market.length)BF.sel=-1;
   const arm=obTwo()?OB.pinK:(BF.sel>=0?BF.sel:sg);
   el.innerHTML=G.market.map((id,k)=>obCardHTML(id,k,{p,sg:k===sg,ok:canBuy(p,k),arm:k===arm})).join('')}
@@ -101,7 +101,3 @@ if(window.ResizeObserver){try{new ResizeObserver(()=>{try{obPlace()}catch(e){}})
 // desktop: the 3D dice tray is replaced by the dice on the board (the real buttons), so the table stays clear for the monsters
 {const _fc=fitCamera;fitCamera=function(asp){const r=_fc.apply(this,arguments);try{if(V3.tray)V3.tray.visible=false}catch(e){}return r}}
 if(obBuild())obRender();
-// phone shop cards: text that does not fit ends on a whole word with "…" (the full text is one tap away and in the aria-label)
-{const _os=obShop;obShop=function(){_os.apply(this,arguments);if(!phOn()||PHONE.land)return;
-  document.querySelectorAll('#ob #pshop .fx').forEach(e=>{if(!e.clientHeight||e.scrollHeight<=e.clientHeight+1)return;const w=e.textContent.replace(/[\s.,;:]+$/,'').split(/\s+/);
-    while(w.length>2&&e.scrollHeight>e.clientHeight+1){w.pop();e.textContent=w.join(' ').replace(/[.,;:]+$/,'')+'…'}})};bfShop=obShop}

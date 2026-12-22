@@ -5,10 +5,7 @@
   <span class="barstat" id="barstat"></span>
   <span class="gx-sp"></span>
   <button class="gx-ibtn gxh-bulb" id="bulbbtn" data-help type="button" aria-label="Hint"><span>Hint</span></button>
-  <button class="gx-ibtn" data-gx="crewd" aria-expanded="false" title="Captains, hands and piles"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/></svg><span>Crews</span></button>
-  <button class="gx-ibtn" data-gx="logd" aria-expanded="false" title="Log"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h6M10 12h6M10 16h4"/></svg><span>Log</span></button>
-  <button class="gx-ibtn" data-gx="rulesd" aria-expanded="false" title="How to play"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/></svg><span>Rules</span></button>
-  <button class="gx-ibtn" data-gx="setd" aria-expanded="false" title="Menu: sound, speed, graphics, new game" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  <button class="gx-ibtn" data-gx="setd" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </header>
 <div class="gx-main">
   <main class="gx-board" id="board" aria-label="The sea chart"><canvas id="c3" aria-label="The Tidewake sea chart in 3D, a 7 by 7 board. Tap a square or a gold start mark."></canvas><div id="fb" hidden aria-label="The sea chart"></div><div id="chip" aria-hidden="true"></div><div id="ov" aria-hidden="true"></div></main>
@@ -24,8 +21,9 @@
 </div>
 <section class="gx-drawer wide" id="rulesd" role="dialog" aria-label="How to play"><div class="gx-drawer-head"><h2>How to play</h2><button class="gx-x" data-gx="close" aria-label="Close">&times;</button></div><div class="gx-drawer-body" id="rulesbody"></div></section>
 <section class="gx-drawer wide" id="piecesd" role="dialog" aria-label="Pieces"><div class="gx-drawer-head"><h2>Pieces</h2><button class="gx-x" data-gx="close" aria-label="Close">&times;</button></div><div class="gx-drawer-body" id="piecesbody"></div></section>
-<section class="gx-drawer" id="crewd" role="dialog" aria-label="Crews"><div class="gx-drawer-head"><h2>Crews and piles</h2><button class="gx-x" data-gx="close" aria-label="Close">&times;</button></div><div class="gx-drawer-body" id="crewbody"></div></section>
+<section class="gx-drawer" id="crewd" role="dialog" aria-label="Crews"><div class="gx-drawer-head"><h2>Captains</h2><button class="gx-x" data-gx="close" aria-label="Close">&times;</button></div><div class="gx-drawer-body" id="crewbody"></div></section>
 <section class="gx-drawer" id="logd" role="dialog" aria-label="Log"><div class="gx-drawer-head"><h2>Log</h2><button class="gx-x" data-gx="close" aria-label="Close">&times;</button></div><div class="gx-drawer-body" id="logbody"></div></section>
+<section class="gx-drawer" id="optd" role="dialog" aria-label="Settings"><div class="gx-drawer-head"><h2>Settings</h2><button class="gx-x" data-gx="close" aria-label="Close">&times;</button></div><div class="gx-drawer-body" id="optbody"></div></section>
 <section class="gx-drawer" id="setd" role="dialog" aria-label="Menu"><div class="gx-drawer-head"><h2>Menu</h2><button class="gx-x" data-gx="close" aria-label="Close">&times;</button></div><div class="gx-drawer-body" id="setbody"></div></section>
 <div id="start" role="dialog" aria-label="New game" hidden></div>
 <div id="netbox" hidden></div>
@@ -39,8 +37,6 @@
 <script src="gx-tutor.js"></script>
 <script src="gx-scenario-tutor.js"></script>
 <script src="gx-music.js"></script>
-<script src="gx-campaign.js"></script>
-<script src="campaign-data.js"></script>
 <script src="perfhud.js"></script>
 <script src="trystero.min.js"></script>
 <script src="netroom.js"></script>
@@ -48,8 +44,10 @@
 <script src="gx-glb.js"></script>
 <script src="kit.js"></script>
 <script src="data.js"></script>
+<script src="chart.js"></script>
 <script src="engine.js"></script>
 <script src="ai.js"></script>
+<script src="voyages.js"></script>
 <script src="tutscript.js"></script>
 <script src="netstrip.js"></script>
 <script src="texts.js"></script>

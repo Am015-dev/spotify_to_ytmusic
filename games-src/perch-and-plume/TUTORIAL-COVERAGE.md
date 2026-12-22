@@ -1,5 +1,10 @@
 # Perch & Plume: tutorial coverage (guided first game)
 
+**Now (22 Dec 2026):** four lessons, each done by playing one of the 4 turns: play a bird, get food, lay eggs, draw birds. The lesson is the
+panel's instruction line (`src/lessons.js`, lessonText): what to tap, and why. Any legal action is accepted. The screen map opens only from
+the Menu; the rules not met in these 4 turns are in How to play. Proof: `node tests/w649-lessons.js`.
+Everything below, `src/coach.js`, and the tests tutorial-end, tutorial-visible, newcomer-run and calm-check describe the older guided game.
+
 The tutorial is one short real game: 1 round of 4 turns against Pip, then the score, then a real game. Every core rule is taught
 in order, one step at a time. Each step is one sentence of 12 words or fewer (Aunt Ottilie's bubble, `src/story.js` `STORY.coach`)
 and one highlighted thing to tap (`.tutpoint`). While a step waits, taps elsewhere are blocked and the target pulses. There is no
