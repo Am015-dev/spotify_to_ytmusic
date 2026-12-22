@@ -85,7 +85,7 @@ addEventListener('pointerdown',p2Tap,true);addEventListener('click',p2Tap,true);
 function trackHTML(me){const seats=G.pl.filter(p=>!p.gone);const at=n=>seats.filter(p=>Math.min(p.lvl,R.WIN)===n).sort((a,b)=>(a.i===me)-(b.i===me));
   let h='';for(let n=1;n<=R.WIN;n++){const a=at(n);const who=a.map(p=>p.i===me?'you':p.nm).join(', ');
     h+=`<button class="sp${n===R.WIN?' goal':''}" data-sp="${n}" aria-label="Level ${n}: ${who?esc(who):'nobody here'}"><span class="pw" style="--k:${a.length}">${a.map((p,k)=>`<span class="pawn" data-pawn="${p.i}" style="--c:${PCOL[p.i]};--i:${k}">${bfAv(p,'pwi')}</span>`).join('')}${a.length>1?`<b class="pn">${a.length}</b>`:''}</span><span class="sn">${n===R.WIN?ic('trophy'):''}${n}</span></button>`}
-  return `<div class="trk" aria-label="Level track: first to ${R.WIN} wins">${h}</div>`}
+  return `<div class="trk"${R.WIN!==10?` style="--n:${R.WIN}"`:''} aria-label="Level track: first to ${R.WIN} wins">${h}</div>`}
 const p2Pawns=()=>{const m={};document.querySelectorAll('.trk [data-pawn]').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m[e.dataset.pawn]={x:r.left,y:r.top}});return m};
 // a pawn walks from its old step to the new one, never jumps there
 function p2Walk(was,w0){if(!BF.motion()||w0!==innerWidth)return;const now=p2Pawns();for(const k in now){const a=was[k];if(!a||Math.abs(a.x-now[k].x)<24)continue;const dx=a.x-now[k].x,n=Math.max(1,Math.round(Math.abs(dx)/(innerWidth/11)));const f=[];

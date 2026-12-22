@@ -63,3 +63,7 @@ Win rate in percent, 100 games (Easy, Hard) and 200 (Medium, and Easy at stop 7)
 | 20 The Ash Warden (boss) | DDDDD | Hazel | 65 | 43 | 24 |
 
 Medium by region: 80, 71, 61, 50. A real beginner may do better or worse than this stand-in: nobody has been watched playing it.
+
+## Where the extra boxes could come in (idea, not built; EXPANSIONS.md)
+Region 2, from stop 6: Rare Visitors, one new card per stop (salmon, hawk, fox). Region 3, stop 11: the new tiles, three lands meet on one tile, as the road does. Region 3, stop 13: Waymarks, the
+signs the animals followed (they are the "lights" of the way up). Region 4: the harder animal cards E, F, G; stop 19: Far Waymarks. The quick rules fit a stop where time runs out.

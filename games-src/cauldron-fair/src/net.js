@@ -63,29 +63,29 @@ function netRestore(i, peer) { const p = G.players[i]; NET.seatPeer[i] = peer; N
 // ---- the lobby: players in join order (the host first); seat i goes to player i ----
 function netHumans() {
   const hum = [];
-  for (const p of NET.peers) { if (hum.length >= 4) break; hum.push({ peer: p.peer, uid: p.isMe ? NET.uid : (p.by || null), nm: cleanName(p.isMe ? NET.myName : (p.presence && p.presence.name)), host: !!p.isMe }); }
+  for (const p of NET.peers) { if (hum.length >= ((UI.opt || DEF).aunts ? 5 : 4)) break; hum.push({ peer: p.peer, uid: p.isMe ? NET.uid : (p.by || null), nm: cleanName(p.isMe ? NET.myName : (p.presence && p.presence.name)), host: !!p.isMe }); }
   if (!hum.some(x => x.peer === NET.peer)) hum.unshift({ peer: NET.peer, uid: NET.uid, nm: cleanName(NET.myName), host: true });
   const seen = {}; hum.forEach((x, i) => { let n = x.nm || 'Player ' + (i + 1); while (seen[n.toLowerCase()]) n = n.slice(0, 20) + ' ' + (i + 1); seen[n.toLowerCase()] = 1; x.nm = n; });
   return hum;
 }
 function netPlan() {
-  const o = UI.opt || DEF, hum = netHumans(), np = Math.min(4, Math.max(2, o.np || 2, hum.length)), lvl = o.level || 'normal';
-  return { hum, np, lvl, sets: o.sets == null ? 1 : o.sets, tubes: !!o.tubes };
+  const o = UI.opt || DEF, hum = netHumans(), np = Math.min(o.aunts ? 5 : 4, Math.max(2, o.np || 2, hum.length)), lvl = o.level || 'normal';
+  return { hum, np, lvl, sets: o.sets == null ? 1 : o.sets, own: o.sets === 'own' ? ownSets(o) : null, tubes: !!o.tubes, aunts: !!o.aunts };
 }
 function netPlayers() {
   if (isClient()) return Array.isArray(NET.opt && NET.opt.pl) ? NET.opt.pl.slice(0, 12).map(p => ({ nm: cleanName(p && p.nm) || 'Player', by: p && typeof p.by === 'string' ? p.by.slice(0, 40) : '', host: !!(p && p.host), seat: p && Number.isInteger(p.seat) ? p.seat : -1 })) : [];
   return NET.peers.map((p, k) => { const by = p.isMe ? NET.uid : (p.by || ''); const i = G ? NET.seatUid.indexOf(by) : -1; return { nm: cleanName(p.isMe ? NET.myName : (p.presence && p.presence.name)) || 'Player', by, host: !!p.isMe, seat: i >= 0 ? i : (G ? -1 : k < 4 ? k : -1) }; });
 }
-function netOpt() { const pl = netPlan(); return { np: pl.np, lv: pl.lvl, sets: pl.sets, tubes: pl.tubes, pl: netPlayers() }; }
+function netOpt() { const pl = netPlan(); return { np: pl.np, lv: pl.lvl, sets: pl.sets, tubes: pl.tubes, aunts: pl.aunts, pl: netPlayers() }; }
 // host: start (or restart) a game for everyone in the room
 function netStart() {
   if (!isHost()) return;
   const pl = netPlan(); const names = pl.hum.map(x => x.nm), ai = pl.hum.map(() => null), chars = pl.hum.map((x, i) => i);
   const used = new Set(names.map(n => n.toLowerCase())); let k = pl.hum.length;
-  while (names.length < pl.np) { let ch = names.length, n = PN[ch % 4]; while (used.has(n.toLowerCase())) n += ' ' + (k++); used.add(n.toLowerCase()); names.push(n); ai.push(pl.lvl); chars.push(ch % 4); }
+  while (names.length < pl.np) { let ch = names.length, n = PN[ch % PN.length]; while (used.has(n.toLowerCase())) n += ' ' + (k++); used.add(n.toLowerCase()); names.push(n); ai.push(pl.lvl); chars.push(ch % PN.length); }
   NET.seatPeer = pl.hum.map(x => x.peer); NET.seatUid = pl.hum.map(x => x.uid); NET.away = []; NET.mySeat = 0; NET.lvl = pl.lvl;
   NET.gid = NetRoom.newCode() + Date.now().toString(36); UI.netOpen = false;
-  startNetGame({ players: pl.np, names, ai, chars, setMode: pl.sets, tubes: pl.tubes });
+  startNetGame({ players: pl.np, names, ai, chars, setMode: pl.own ? 1 : pl.sets, sets: pl.own || undefined, tubes: pl.tubes, aunts: pl.aunts });
   netRender(); netPush(true);
 }
 function startNetGame(o) {
@@ -125,7 +125,7 @@ function onNetState(msg) {
 }
 function validState(g) {
   const num = x => Number.isFinite(x);
-  return !!g && typeof g === 'object' && Number.isInteger(g.np) && g.np >= 2 && g.np <= 4 && Array.isArray(g.players) && g.players.length === g.np && Array.isArray(g.log) && Array.isArray(g.hist) && Array.isArray(g.events) &&
+  return !!g && typeof g === 'object' && Number.isInteger(g.np) && g.np >= 2 && g.np <= 5 && Array.isArray(g.players) && g.players.length === g.np && Array.isArray(g.log) && Array.isArray(g.hist) && Array.isArray(g.events) &&
     (g.phase === 'prep' || g.phase === 'brew' || g.phase === 'eval' || g.phase === 'over') && num(g.logN) && num(g.round) && num(g.evN) && g.supply && typeof g.supply === 'object' && g.sets && typeof g.sets === 'object' &&
     g.players.every(p => p && typeof p === 'object' && Array.isArray(p.bag) && Array.isArray(p.pot) && Array.isArray(p.hold) && Array.isArray(p.side) && Array.isArray(p.newChips) && typeof p.name === 'string' && num(p.vp) && num(p.rubies) && num(p.droplet));
 }
@@ -204,7 +204,7 @@ function netLobbyEl() {
   if (NET.hostGone) { box.appendChild(h('div.acts2', h('button.btn.alt', { 'data-a': 'netleave', type: 'button' }, 'Back to the start'))); return box; }
   box.appendChild(h('h3', 'Players (' + ps.length + ')'));
   const ul = h('ul.plist');
-  ps.forEach((p, i) => { const sIdx = p.seat >= 0 ? p.seat : i; ul.appendChild(h('li', h('span', { html: KIT.avatarSVG(sIdx % 4, { size: 26 }) }), h('b', p.nm || 'Player'), p.by && p.by === NET.uid ? ' (you)' : '', p.host ? ' · host' : '', G && p.seat < 0 ? ' · watching' : '')); });
+  ps.forEach((p, i) => { const sIdx = p.seat >= 0 ? p.seat : i; ul.appendChild(h('li', h('span', { html: KIT.avatarSVG(sIdx % PN.length, { size: 26 }) }), h('b', p.nm || 'Player'), p.by && p.by === NET.uid ? ' (you)' : '', p.host ? ' · host' : '', G && p.seat < 0 ? ' · watching' : '')); });
   if (!ps.length) ul.appendChild(h('li.muted', 'Connecting...'));
   box.appendChild(ul);
   if (o && o.np) {
@@ -212,7 +212,7 @@ function netLobbyEl() {
     if (host) {
       const oo = UI.opt = UI.opt || Object.assign({}, DEF);
       const seg = (l, key, vals, lab) => h('div.seg', h('span.lbl', l), vals.map(v => h('button.chipb' + (oo[key] === v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': key, 'data-v': v, type: 'button' }, lab ? lab(v) : v)));
-      box.appendChild(h('div.opts', seg('Makers', 'np', [2, 3, 4]), seg('Computer level', 'level', ['easy', 'normal', 'hard']), seg('Books', 'sets', [1, 2, 3, 4, 'random'], v => v === 1 ? 'Beginner' : v === 'random' ? 'Random' : 'Set ' + v)));
+      box.appendChild(h('div.opts', seg('Makers', 'np', npChoices(oo)), seg('Computer level', 'level', ['easy', 'normal', 'hard']), seg('Books', 'sets', setChoices(oo).map(x => x[0]).filter(v => v !== 'own'), v => v === 1 ? 'Beginner' : v === 'random' ? 'Random' : 'Set ' + v), h('div.seg', h('span.lbl', 'Hedge Aunts'), [0, 1].map(v => h('button.chipb' + (!!oo.aunts === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'aunts', 'data-v': v, type: 'button' }, v ? 'On' : 'Off')))));
     }
     box.appendChild(h('p.sm', o.np + ' makers' + (ai > 0 ? ' · ' + ai + ' computer seat' + (ai > 1 ? 's' : '') + ' (' + (o.lv || 'normal') + ')' : '') + '. Empty seats go to the computer; a friend who leaves is replaced by it.'));
   }
@@ -254,7 +254,7 @@ function netClick(a, t) {
     case 'netcopy': netCopy(); return true;
     case 'netclose': netClose(); return true;
     case 'netopen': try { GX.close(); } catch (e) { } UI.netOpen = true; netRender(); return true;
-    case 'netopt': { if (isHost() && t && t.dataset) { UI.opt = UI.opt || Object.assign({}, DEF); const v = t.dataset.v; UI.opt[t.dataset.k] = (v === 'random' || isNaN(+v)) ? v : +v; netRender(); netPush(true); } return true; }
+    case 'netopt': { if (isHost() && t && t.dataset) { UI.opt = UI.opt || Object.assign({}, DEF); const v = t.dataset.v; UI.opt[t.dataset.k] = (v === 'random' || isNaN(+v)) ? v : +v; if (!UI.opt.aunts) { if (UI.opt.np > 4) UI.opt.np = 4; if (UI.opt.sets > 4) UI.opt.sets = 1; } netRender(); netPush(true); } return true; }
   }
   if (!NET.on) return false;
   switch (a) {

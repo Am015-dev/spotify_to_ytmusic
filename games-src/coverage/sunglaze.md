@@ -100,26 +100,26 @@
 | Wall-tiling may be simultaneous | replaces: it is done in turn order, clockwise from the first player | in | sim/boxes.test.js O7 |
 | A placed tile scores its lines | adds: once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip | in | sim/boxes.test.js O5 O6 |
 
-### Glass-frame boards (2020, off by default): not started
+### Glass-frame boards (2020, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Two-sided replacement boards | 4 | 0 | missing | BOOK |
-| Doubling side: printed coloured x2 spaces per board | 5 | 0 | missing | BOOK |
-| Bonus side: printed coloured spaces per board | 5 | 0 | missing | BOOK |
-| Floor spaces with new values, both sides | 7 | 0 | missing | FORUM |
-| Clear frames that hold tiles and marker in place | 4 | 0 | missing | BOOK |
+| Two-sided replacement boards | 4 | 4 | in | BOOK |
+| Doubling side: printed coloured x2 spaces per board | 5 | 5 | in | BOOK |
+| Bonus side: printed coloured spaces per board | 5 | 5 | in | BOOK |
+| Floor spaces with new values, both sides | 7 | 7 | in | FORUM |
+| Clear frames that hold tiles and marker in place | 4 | 0 | ours: tiles and numbers cannot slip on a screen; the board gets a glass rim instead | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Use the base boards | replaces: all players swap to the new boards and agree on one side; other set-up unchanged | missing |  |
-| Painted wall: every space has its colour | replaces: only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule) | missing |  |
-| Printed space | adds: only its own colour may go there (positions in EXPANSION-RULES.md) | missing |  |
-| Floor penalties -1 -1 -2 -2 -2 -3 -3 | replaces: -1 0 -1 -2 -1 -2 -3 on both sides (full floor -10) | missing |  |
-| Doubling side: a placed tile scores its lines | adds: on an x2 space the score of that placement is doubled | missing |  |
-| Doubling side: end bonuses 2 / 7 / 10 | adds: unchanged | missing |  |
-| Bonus side: end bonuses 2 / 7 / 10 | replaces: 3 per row, 10 per column, 12 per colour; no x2 spaces | missing |  |
-| End, winner and tie-break | adds: unchanged | missing |  |
+| Use the base boards | replaces: all players swap to the new boards and agree on one side; other set-up unchanged | in | sim/boxes.test.js G1 G7; box-play.js |
+| Painted wall: every space has its colour | replaces: only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule) | in | sim/boxes.test.js G1 |
+| Printed space | adds: only its own colour may go there (positions in EXPANSION-RULES.md) | in | sim/boxes.test.js G1 |
+| Floor penalties -1 -1 -2 -2 -2 -3 -3 | replaces: -1 0 -1 -2 -1 -2 -3 on both sides (full floor -10) | in | sim/boxes.test.js G2 |
+| Doubling side: a placed tile scores its lines | adds: on an x2 space the score of that placement is doubled | in | sim/boxes.test.js G3 |
+| Doubling side: end bonuses 2 / 7 / 10 | adds: unchanged | in | sim/boxes.test.js G3 |
+| Bonus side: end bonuses 2 / 7 / 10 | replaces: 3 per row, 10 per column, 12 per colour; no x2 spaces | in | sim/boxes.test.js G4 |
+| End, winner and tie-break | adds: unchanged | in | logic-test.js R58 R59 R60; sim/boxes.test.js G7 |
 
 ### Five gold kilns (from a later special edition of the base game) (2022, off by default): not started
 
