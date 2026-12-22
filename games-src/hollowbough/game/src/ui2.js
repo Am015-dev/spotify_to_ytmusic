@@ -627,9 +627,9 @@ function pvNeed(cost, res) { const a = []; for (const r of RESK) { const d = (co
 const PV_WHEN = { traveler: 'Once', production: 'Produces', destination: 'Visit', governance: 'Always', prosperity: 'At the end' };
 const PV_DOES = {
   reedlamp_pier: 'gain 1 lantern', lamplighter_newt: 'sail, then draw 1', skiffwrights_shed: 'sail 3 times a season', towpath_heron: '1 lantern, sail once more', regatta_stand: '1 pt per float part, up to 5', crayfish_cook: '1 lantern: 2 berries, 1 token',
-  master_lathwright: '1 pt per resin and pebble, up to 6', ballad_finch: 'discard up to 5 cards, 1 pt each', reedpunt_toad: '2 twigs per Allotment', tinder_chipmunk: 'repeat 1 green card',
+  master_lathwright: '1 pt a resin or pebble, max 6', ballad_finch: 'discard up to 5 cards, 1 pt each', reedpunt_toad: '2 twigs per Allotment', tinder_chipmunk: 'repeat 1 green card',
   poultice_badger: 'pay up to 3 berries, 1 pt each', mudpie_jester: 'goes to a rival: -2 pts', chronicle_owl: 'play a card, draw 1', goodman_vole: 'any 1, with Goodwife and Allotment',
-  hostler_hedgehog: 'send it off: critter 3 berries less', gavel_marten: 'pay 1 with any resource', bramble_sovereign: '1 pt per basic goal, 2 per special', echo_mole: 'copy a rival’s green card',
+  hostler_hedgehog: 'send it off: critter 3 berries less', gavel_marten: 'pay 1 with any resource', bramble_sovereign: '1 pt a basic goal, 2 a special', echo_mole: 'copy a rival’s green card',
   brother_moss: 'give up to 2 berries, 2 pts each', haggle_magpie: 'swap up to 2 resources', parcel_dove: 'see 2 cards, 1 may be free', thistle_regent: 'play a card up to 3 pts free',
   trailwarden_fox: 'move 1 of your workers', crook_shrew: '3 berries, 1 pt per Shrine token', tallyshop_mouse: 'play a critter, get 1 berry', slate_schoolmarm: 'draw 2, keep 1, give 1',
   hollow_sexton: 'change 3 meadow cards, take 1', footsore_drifter: 'draw 3 cards', goodwife_vole: '3 pts with a Goodman', whittle_beaver: 'pay up to 3 twigs, 1 pt each',
@@ -637,7 +637,7 @@ const PV_DOES = {
   mosswood_assize: 'build, get 1 (not a berry)', pulley_lift: 'take it down: building 3 less', thornhold_cells: 'lock up a critter: card 3 less', elderheart_oak: '1 pt per purple card',
   midsummer_green: '2 cards', bramble_allotment: '1 berry', cranny_market: '1 berry, 2 with Allotment', lantern_rest: 'meadow card for 3 less', spyglass_perch: 'copy a basic or forest place',
   flintpit: '1 pebble', quietstone_cloister: 'give 2 resources, get 4 pts', gildenfern_court: '1 pt per unique building', dovecote_depot: 'give 2 cards, refill hand', amber_still: '1 resin',
-  toppled_hall: 'swap out a building, get its cost and 2 cards', acorn_academy: '1 pt per common critter', hoard_cellar: 'stores goods, visit to take', glowworm_playhouse: '1 pt per unique critter',
+  toppled_hall: 'replace a building: its cost back, 2 cards', acorn_academy: '1 pt per common critter', hoard_cellar: 'stores goods, visit to take', glowworm_playhouse: '1 pt per unique critter',
   kindling_raft: '2 twigs', lorewood_college: 'remove a card: its cost, any 1, 1 pt' };
 function pvDoes(sp) { return h('div.pvc-pw', h('b', PV_WHEN[sp.type] + ': '), PV_DOES[sp.key]); }
 function pvFace(id, o) {

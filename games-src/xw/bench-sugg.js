@@ -10,7 +10,7 @@ const grab=(file,name)=>{const src=fs.readFileSync(path.join(__dirname,file),'ut
 const uiSrc=fs.readFileSync(path.join(__dirname,'ui.js'),'utf8');const dm=/Object\.assign\(UI,\{mode:'solo',fac:\[0,1\],lvl:'(\w+)'/.exec(uiSrc);
 const N=+process.argv[2]||200,LVL=process.argv[3]||(dm&&dm[1])||'easy';
 run('refresh=function(){};ANIM=0;AIDELAY=0;Object.assign(UI,{draft:{},hints:true});');
-for(const [f,n] of [['flow.js','rockHits'],['flow.js','rockHits0'],['flow.js','inArcOf'],['flow.js','arcsOnMe'],['flow.js','recAct'],['ui.js','suggestDial']])run(grab(f,n));run('var SUGFIGHT='+(process.env.SUGFIGHT||1)+',SUGSTR='+(process.env.SUGSTR||.2));
+for(const [f,n] of [['flow.js','rockHits'],['flow.js','rockHits0'],['flow.js','offMat'],['flow.js','unsafeMv'],['flow.js','inArcOf'],['flow.js','arcsOnMe'],['flow.js','recAct'],['ui.js','suggestDial']])run(grab(f,n));run('var SUGFIGHT='+(process.env.SUGFIGHT||1)+',SUGSTR='+(process.env.SUGSTR||.2));
 if(process.env.LVX)run('Object.assign(LV.'+LVL+','+process.env.LVX+')');
 run(`(function(){const baseP=aiPlan,baseA=aiAction;
   aiPlan=function(k){if(k!==0||${!!process.env.AIPLAN0})return baseP(k);UI.draft={};UI.sugCache=null;for(const s of alive().filter(s=>s.side===0).sort((a,b)=>psOf(a)-psOf(b))){const i=suggestDial(s);s.dial=i;UI.draft[s.id]=i}};

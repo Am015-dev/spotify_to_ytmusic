@@ -6,9 +6,9 @@ function mpSetup(G, n) { G.mp = { n: n, lead: { D: 'D1', G: 'G1' }, step: 0, sea
 function mpSeats(G, s) { return s === 'D' && G.mp.n === 3 ? ['D1'] : [s + '1', s + '2']; }
 function mpOther(G, s) { return mpSeats(G, s).filter(function (x) { return x !== G.mp.lead[s]; })[0] || G.mp.lead[s]; }
 function mpSeatOf(G, k) { if (!NATIONS[k]) return MPCHAR[k] || null; var s = natSide(k); return s === 'D' && G.mp.n === 3 ? 'D1' : s + MPNAT[k]; }
-function mpOwns(G, seat, c) { return CARD[c].deck[1] === 'P' && CARD[c].deck[0] === seat[0] || (G.mp.own[c] || G.mp.lead[CARD[c].deck[0]]) === seat; }
+function mpOwns(G, seat, c) { return (G.mp.own[c] || G.mp.lead[CARD[c].deck[0]]) === seat; }
 function mpHand(G, seat) { return G.hand[seat[0]].filter(function (c) { return mpOwns(G, seat, c); }); }
-function handOf(G, s) { return G.phand ? evHand(G, s).concat(G.phand[s] || []) : evHand(G, s); }
+function handOf(G, s) { return G.phand ? evHand(G, s).concat((G.phand[s] || []).filter(function (c) { return !G.mp || !G.mp.me || G.mp.me[0] !== s || mpOwns(G, G.mp.me, c); })) : evHand(G, s); }
 function evHand(G, s) { return G.mp && G.mp.me && G.mp.me[0] === s ? mpHand(G, G.mp.me) : G.hand[s] || []; }   // the cards the person at the screen may see
 function mpLimit(G, seat) { return mpSeats(G, seat[0]).length > 1 ? 4 : 6; }
 function mpLead(G, a) {   // who leads an army: more units, then more elites, then the leading player
@@ -44,17 +44,18 @@ function mpStart(G) {
     var se = [m.lead[s]].concat(mpSeats(G, s).length > 1 ? [mpOther(G, s)] : []);
     se.forEach(function (x) { if (G.turn === 1 || se.length < 2) { m.dr = x; drawCard(G, s, s + 'C'); drawCard(G, s, s + 'S'); m.dr = null; } else m.q.push({ h: 'mpdraw', side: s, d: { seat: x } }); });
   });
-  ['D', 'G'].forEach(function (s) { m.q.push({ lim: s }); if (mpSeats(G, s).length > 1) m.q.push({ h: 'mpswap', side: s, d: { seat: m.lead[s], a: null } }); });
+  ['D', 'G'].forEach(function (s) { if (G.pp && mpSeats(G, s).length > 1) m.q.push({ h: 'mpgive', side: s, d: { seat: m.lead[s] } }); m.q.push({ lim: s }); if (mpSeats(G, s).length > 1) m.q.push({ h: 'mpswap', side: s, d: { seat: m.lead[s], a: null } }); });
 }
 function mpGo(G) {   // the next question of the queue
-  var m = G.mp; while (!G.pend && m.q.length) { var x = m.q.shift(); if (x.lim) { handLimit(G, x.lim); if (G.pend) m.q.unshift({ lim: x.lim }); } else if (x.h === 'mpdraw' ? G.deck[x.side + 'C'].length + G.deck[x.side + 'S'].length : mpHand(G, x.d.seat).length && mpHand(G, x.d.seat === m.lead[x.side] ? mpOther(G, x.side) : m.lead[x.side]).length) G.pend = x; }
+  var m = G.mp; while (!G.pend && m.q.length) { var x = m.q.shift(); if (x.lim) { handLimit(G, x.lim); if (G.pend) m.q.unshift({ lim: x.lim }); } else if (x.h === 'mpgive' ? G.phand[x.side].some(function (c) { return mpOwns(G, x.d.seat, c); }) : x.h === 'mpdraw' ? G.deck[x.side + 'C'].length + G.deck[x.side + 'S'].length : mpHand(G, x.d.seat).length && mpHand(G, x.d.seat === m.lead[x.side] ? mpOther(G, x.side) : m.lead[x.side]).length) G.pend = x; }
 }
 function mpDrawer(G, side) { var m = G.mp; if (m.dr) return m.dr; if (G.pend && G.pend.h === 'battle') { var ar = bArmies(G, G.pend.d), a = side === G.pend.d.as ? ar.att : ar.def; if (a && units(a)) return mpLead(G, a); } return G.phase === 'act' && m.seat[0] === side ? m.seat : m.lead[side]; }
 function mpOver(G, side) { return mpSeats(G, side).filter(function (x) { return mpHand(G, x).length > mpLimit(G, x); })[0] || null; }
-function mpClean(G) { var h = G.hand.D.concat(G.hand.G); for (var c in G.mp.own) if (h.indexOf(c) < 0) delete G.mp.own[c]; h.forEach(function (c) { if (!G.mp.own[c]) G.mp.own[c] = G.mp.lead[CARD[c].deck[0]]; }); }
+function mpClean(G) { var h = G.hand.D.concat(G.hand.G, G.pp ? G.phand.D.concat(G.phand.G) : []); for (var c in G.mp.own) if (h.indexOf(c) < 0) delete G.mp.own[c]; h.forEach(function (c) { if (!G.mp.own[c]) G.mp.own[c] = G.mp.lead[CARD[c].deck[0]]; }); }
 function mpAnswer(G, mv) {   // draw one card, swap one card
   var p = G.pend, d = p.d, s = p.side, m = G.mp;
   if (mv.t === 'mpdraw') { G.pend = null; m.dr = d.seat; drawCard(G, s, mv.d); m.dr = null; log(G, s, mpName(G, d.seat) + ' draws a card', 'draw'); }
+  else if (mv.t === 'mpgive') { G.pend = null; if (mv.c) { m.own[mv.c] = mpOther(G, s); log(G, s, mpName(G, d.seat) + ' hands a card of the peoples on', 'draw'); } }
   else if (!mv.c) G.pend = null;
   else if (!d.a) { d.a = mv.c; d.seat = d.seat === m.lead[s] ? mpOther(G, s) : m.lead[s]; return; }
   else { var x = m.own[d.a]; m.own[d.a] = m.own[mv.c]; m.own[mv.c] = x; G.pend = null; log(G, s, 'The two players of the ' + (s === 'D' ? 'Empire' : 'Court') + ' swap a card', 'draw'); }
@@ -103,7 +104,7 @@ function mpFilter(G, ms) {
       case 'mv': var a = p.h === 'amove' ? free4(G, m.from, d) : G.A[m.from]; return !!a && mpMarch(G, seat, a, m.u) && !mpBar(G, G.A[m.from], m.from);
       case 'atk': return !m.u || mpLead(G, m.u) === seat; case 'eatk': return mpArmyOK(G, seat, 'A', m.from) && (!m.u || mpLead(G, m.u) === seat);
       case 'rec': return mpRaise(G, seat, m.rid); case 'trim': return mpSeatOf(G, m.n) === seat;
-      case 'discard': case 'swap': return !m.c || own(m.c); case 'bcard': return !m.c || G.hand[s].indexOf(m.c) < 0 || own(m.c); case 'eplay': return own(m.c) && [null, seat].indexOf(mpCard(G, m.c)) >= 0;
+      case 'discard': case 'pdiscard': case 'mpgive': case 'swap': return !m.c || own(m.c); case 'bcard': return !m.c || G.hand[s].indexOf(m.c) < 0 || own(m.c); case 'eplay': return own(m.c) && [null, seat].indexOf(mpCard(G, m.c)) >= 0;
     } return true;
   }, o = ms.filter(ok);
   return o.length ? o : p && p.h === 'effect' ? [{ t: 'eskip' }] : p && p.h === 'amove' ? [{ t: 'mvdone' }] : p && p.h === 'recruit' ? [{ t: 'recdone' }] : ms;
@@ -111,6 +112,7 @@ function mpFilter(G, ms) {
 function mpRaise(G, seat, rid) { var n = REG[rid].nat; return mpSeatOf(G, n) === seat && !mpBarN(G, n); }
 function mpPick(G, ms) {   // the computer's answer to the two questions of the start
   var p = G.pend, d = p.d, s = p.side, C = G.deck[s + 'C'].length, S = G.deck[s + 'S'].length;
+  if (p.h === 'mpgive') return ms[ms.length > 3 ? ms.length - 1 : 0];   // the fourth card would be lost: he hands one on
   if (p.h === 'mpdraw') return ms.filter(function (m) { return m.d === s + (C >= S ? 'C' : 'S'); })[0] || ms[0];
   return ms.filter(function (m) { var w = m.c && mpCard(G, m.c); return w && w !== d.seat; })[0] || ms.filter(function (m) { return !m.c; })[0];   // a card only the other can use is worth a swap
 }
@@ -121,6 +123,6 @@ function mpWinner(G) {
   return v[se[0]] === v[se[1]] ? se : [se[v[se[0]] > v[se[1]] ? 0 : 1]];
 }
 function mpBad(G) {   // for checkInvariants
-  var o = [], m = G.mp, h = G.hand.D.concat(G.hand.G); h.forEach(function (c) { if (!m.own[c] || m.own[c][0] !== CARD[c].deck[0]) o.push('owner of ' + c); }); for (var c in m.own) if (h.indexOf(c) < 0) o.push('owner without card ' + c);
+  var o = [], m = G.mp, h = G.hand.D.concat(G.hand.G, G.pp ? G.phand.D.concat(G.phand.G) : []); h.forEach(function (c) { if (!m.own[c] || m.own[c][0] !== CARD[c].deck[0]) o.push('owner of ' + c); }); for (var c in m.own) if (h.indexOf(c) < 0) o.push('owner without card ' + c);
   if (!G.pend && !G.win) ['D', 'G'].forEach(function (s) { if (mpOver(G, s)) o.push('hand of ' + mpOver(G, s)); }); return o;
 }

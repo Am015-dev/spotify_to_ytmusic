@@ -1088,23 +1088,26 @@
     {
      "what": "Opener cards",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 25,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: openers q01 to q25; data/compare-ext.js"
     },
     {
      "what": "Project cards",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 24,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js x7: projects s01 to s24; data/compare-ext.js"
     },
     {
      "what": "Companies",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: companies"
     }
    ],
    "rules": [
@@ -1112,36 +1115,41 @@
      "rule": "Needs x4",
      "change": "only with the openers",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: it brings the first box along"
     },
     {
      "rule": "Openers",
      "change": "may have actions and effects, never count as blue cards",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: openers with actions are never blue cards"
     },
     {
      "rule": "Card needs other boxes",
      "change": "leave out or discard and redraw",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: cards of a box that is not in play stay out"
     },
     {
      "rule": "Opener that cannot be done",
      "change": "discard for 15 mc",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: an opener that cannot be carried out: 15 credits"
     },
     {
      "rule": "Variant longer start",
      "change": "3 companies and 6 openers",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: wide choice: 3 companies and 6 openers"
     }
    ]
   },

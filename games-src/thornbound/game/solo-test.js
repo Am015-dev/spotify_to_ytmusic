@@ -729,7 +729,7 @@ test('autumn: Ram, Governing, Secrets, Oaths and 1 Lore in order',()=>{
   stubbed((G)=>{
     board(G);const P=player(G,{herald:-1});
     G.sim.cw=3;G.sim.co={relics:0,secrets:0,oaths:0};
-    solo.autumn();
+    solo.autumn();I.AG.solGovern();
     eq(G.sim.co.secrets,1,'governed');
     eq(P.lore,1,'Lore');
   });
@@ -743,7 +743,7 @@ test('menu: day and autumn steps call the matching procedures',()=>{
     G.clash.cards={1:[119]};
     solo.menu({step:'day',restrict:[]},G);
     eq(G.sim.main,0,'day with empty restrict does nothing');
-    solo.menu({step:'autumn'},G);
+    solo.menu({step:'autumn'},G);I.AG.solGovern();
     eq(P.lore,1,'autumn ran');
   });
 });

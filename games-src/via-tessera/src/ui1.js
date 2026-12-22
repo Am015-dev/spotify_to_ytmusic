@@ -169,6 +169,7 @@ function colPos(col, pi) {
 function goodSVG(g, x, y, s, parent) {
   var coin = g === 'coins', a = el('g', { transform: 'translate(' + x + ' ' + y + ')' }, parent);
   if (coin) el('circle', { r: s / 2, fill: '#e2b44f', stroke: '#2b2018', 'stroke-width': 1.5 }, a); else el('rect', { x: -s / 2, y: -s / 2, width: s, height: s, rx: s * 0.18, fill: GOOD_COL[g], stroke: '#2b2018', 'stroke-width': 1.5 }, a);
+  var pic = !coin && window.gxExp && window.gxExp('good-' + g); if (pic) el('image', { href: pic, x: -s / 2, y: -s / 2, width: s, height: s }, a); else
   if (!coin) el('use', { href: '#i-' + g, x: -s * 0.38, y: -s * 0.38, width: s * 0.76, height: s * 0.76, fill: g === 'food' || g === 'salt' ? '#2b2018' : '#fff' }, a);
   return a;
 }

@@ -531,24 +531,24 @@
     {
      "what": "Extra spirit card: +2 per animal cube next to the spirit cube",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "FORUM",
-     "note": "effect from one shop event page; confirm on a photo of the card"
+     "note": "effect from one event page; not seen on a photo of the card"
     },
     {
      "what": "Habitat of that card",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
      "source": "FORUM",
-     "note": "searched publisher site, web shops, event pages; the fan database refused the page"
+     "note": "no picture of the card found (publisher site, shops, event pages, two searches); ours: a field between two single leaves"
     },
     {
      "what": "Clear spirit pawns that replace the spirit cubes (looks only)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -557,26 +557,26 @@
      "rule": "10 spirit cards in the deal",
      "change": "an 11th spirit card joins the spirit deal (2 dealt, 1 kept)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: gift: the 11th spirit is dealt with the other ten",
      "source": "LIST"
     },
     {
      "rule": "Spirit bonuses count landscapes",
      "change": "this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: gift spirit: 2 for each animal block on a hex next to it",
      "source": "FORUM"
     },
     {
      "rule": "Solo suns: spirit adds +1 or +0",
      "change": "not stated",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js: gift spirit, alone: no sun of its own",
      "source": "BOOK",
-     "note": "which value this card adds is on the card; searched the rule book of this box, the publisher page and web reviews"
+     "note": "the sun value stands on the card, which we have not seen; it counts pieces, not groups, so +0 like the other counting spirits"
     }
    ]
   },
@@ -695,8 +695,8 @@
      "rule": "Mirroring with other modules",
      "change": "the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: the 42 base cards mirrored fit as before; all boxes on sides A, B, C and D, 40 games each",
      "source": "BOOK"
     }
    ]
@@ -872,10 +872,9 @@
      "rule": "With the mini expansion, spirits and other modules",
      "change": "any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles",
      "kind": "combination",
-     "state": "part",
-     "test": "boxes-test.js: refuges mix with spirits, any side and the other boxes",
-     "source": "BOOK",
-     "note": "echo cubes come with the echo box"
+     "state": "in",
+     "test": "boxes-test.js: all boxes on sides A, B, C and D, 40 games each; an echo never goes on a refuge",
+     "source": "BOOK"
     }
    ]
   },
@@ -1009,8 +1008,8 @@
      "rule": "With the other modules",
      "change": "any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: all boxes on sides A, B, C and D, 40 games each",
      "source": "BOOK"
     }
    ]
@@ -1132,15 +1131,7 @@
      "ours": 0,
      "state": "missing",
      "source": "LIST",
-     "note": "art only"
-    },
-    {
-     "what": "Which base card it replaces",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "searched shop listings and the web"
+     "note": "art only; it is base spirit 39 (4 for each mountain of height 2 or 3), found on a database page"
     }
    ],
    "rules": [

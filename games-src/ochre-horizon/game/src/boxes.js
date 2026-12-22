@@ -33,7 +33,12 @@ var BOX = [
       '<b>Policies.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.policy; }).join(' '),
       '<b>Bonuses on taking power.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.bonus + '.'; }).join(' '),
       '16 new cards and 5 companies join the piles. Many need a party in power, or two delegates of yours in it.', 'What an event counts stops at 5, before influence, unless it says otherwise. Oceans and warmth that an event brings pay nobody; a finished track is left alone.',
-      'The goal High Standing needs a rating of 26 instead of 35. At the end each party you lead and the chairman are worth 1 point.', 'Four events come only when the sister planet and the outposts are also in play.'.replace('Four', 'Five')] }
+      'The goal High Standing needs a rating of 26 instead of 35. At the end each party you lead and the chairman are worth 1 point.', 'Four events come only when the sister planet and the outposts are also in play.'.replace('Four', 'Five')] },
+  { k: 'x7', name: 'Second helping', line: 'More head starts. Needs that box.', opts: [[false, 'Off'], [true, 'On'], ['wide', 'Wide choice']],
+    rules: ['25 more head starts, 24 projects and 5 companies. It always comes together with the box Head start.',
+      'These head starts can have actions and effects that last. They work like blue cards but never count as blue cards.',
+      'Many cards belong to the sister planet, the outposts or the council. A card whose box is not in play stays out.',
+      'A head start you cannot carry out is dropped for 15 credits.', '<b>Wide choice:</b> you choose from three companies and six head starts instead of two and four, and keep one and two as always.'] }
 ];
 // ---------- the council ----------
 function delRow(k) { var y = OH.G.co.par[k], s = '', o = Object.keys(y.n).sort(function (a, b) { return (y.lead === +b) - (y.lead === +a) || y.n[b] - y.n[a]; }); o.forEach(function (p) { for (var i = 0; i < y.n[p]; i++) s += '<i class="dl' + (y.lead === +p && !i ? ' ld' : '') + '" style="' + (+p < 0 ? '--pc:#9a9a94' : pc(+p)) + '"></i>'; }); return s || '<small>nobody</small>'; }
@@ -61,11 +66,13 @@ function councilTap(d) {
 function outShort(k) { var T = OH.MAP.OUT[k]; return { c: T, build: opsWord(T.build), bonus: opsWord(T.bonus) }; }
 function opsWord(l) { return l.map(function (o) { var n = o.n || 1; return o.op === 'prod' ? '+' + n + ' ' + resName(o.r, 1) + ' production' : o.op === 'gain' ? n + ' ' + resName(o.r, n) : o.op === 'ocean' ? 'an ocean' : o.op === 'draw' ? n + (n > 1 ? ' cards' : ' card') : o.op === 'drop' ? 'then drop 1' : n + ' ' + o.kind + (n > 1 ? 's' : '') + ' on a card'; }).join(', '); }
 function outCell(k, i) { var T = OH.MAP.OUT[k], v = T.steps[i]; return k === 'sea' ? A.cube(v) : '<b>' + v + '</b>'; }
+// a painted outpost or ship picture (media/exp-x5-*.webp) when the file is there, else the drawing
+function expImg(name, px, drawn) { var u = typeof window !== 'undefined' && window.gxExp && gxExp(name); return u ? '<img alt="" src="' + u + '" style="width:' + px + 'px;height:' + px + 'px;object-fit:contain;flex:none">' : drawn; }
 // one tile as it lies there: moon, track, cubes, marker, ship. foot: its buttons
 function outTileHTML(t, foot) {
   var T = OH.MAP.OUT[t.k], w = outShort(t.k), x = '', i;
   for (i = 0; i < 7; i++) x += '<span class="os' + (i === t.at && !t.shut ? ' at' : '') + '">' + (t.own[i] !== undefined ? '<i class="ocb" style="' + pc(t.own[i]) + '"></i>' : '') + outCell(t.k, i) + '</span>';
-  return '<div class="ot wood' + (t.shut ? ' shut' : '') + '" data-out="' + t.k + '"><div class="oh"><i class="moon" style="--m:' + T.col + '">' + A.gl(T.i) + '</i><b>' + T.name + '</b>' + (t.ship >= 0 ? '<span class="oship" style="' + pc(t.ship) + '">' + A.gl('ship') + (t.ship ? who(t.ship) : 'Yours') + '</span>' : t.shut ? '<span class="oship none">closed</span>' : '') + '</div>' +
+  return '<div class="ot wood' + (t.shut ? ' shut' : '') + '" data-out="' + t.k + '"><div class="oh">' + expImg('outpost-' + t.k, 40, '<i class="moon" style="--m:' + T.col + '">' + A.gl(T.i) + '</i>') + '<b>' + T.name + '</b>' + (t.ship >= 0 ? '<span class="oship" style="' + pc(t.ship) + '">' + expImg('ship', 22, A.gl('ship')) + (t.ship ? who(t.ship) : 'Yours') + '</span>' : t.shut ? '<span class="oship none">closed</span>' : '') + '</div>' +
     '<div class="otr">' + x + '</div><p><small>Settler: ' + w.build + '. At every trade: ' + w.bonus + '.</small></p>' + (t.shut ? '<p><small>Opens when a card in play can hold a ' + T.holds + '.</small></p>' : '') + (foot ? '<div class="of2">' + foot + '</div>' : '') + '</div>';
 }
 function outWin() {

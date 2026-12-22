@@ -1,8 +1,8 @@
 # Emberclimb: art bible of the tavern look
 
 Owner, 22 Dec 2026: "something more to fit on table of a taverna, the tokens should be like items of a taverna table warriors would play with, stones, leafs etc."
-**The heroes sit in a tavern in the evening and play their own adventure on the table.** Behind the switch `?look=tavern` until the owner says yes; pictures: `proof/tavern/` (sheet = before and after, screens, figures, things).
-See it: `?look=tavern&scn=ec-tav-fight`, `?look=tavern&scn=ec-tav-map`, or `?look=tavern` and play.
+**The heroes sit in a tavern in the evening and play their own adventure on the table.** Owner 22 Dec: "Tavern look, yes". It is the only look: the older one and its styles are deleted, there is no switch. Pictures: `proof/tavern/` (sheet2 = every screen at both of his sizes).
+See it: `?scn=ec-tav-fight`, `?scn=ec-tav-map`, or play.
 
 ## One thing for each meaning (published token, its number, our thing)
 The same thing on the table, in a foe's plan, in explanations. No two are alike in shape and colour. Every one says its name and what it does when touched.
@@ -36,8 +36,8 @@ Health also stands as a number on the wood, never only as berries. Whose turn: a
 - `tools/tavern/` is the workshop: every picture is our own model, built by script and photographed under one light (Blender as a Python module, `pip install bpy`; nothing downloaded, nothing traced).
   `kit.py` materials, knife, light, camera; `tokens.py` found things, papers, cards, hide, stones; `figures.py` and `foes.py` the carved people; `relics.py` relics and potions; `scene.py` table and hearth; `flat.py` what is burned, chalked or brushed;
   `pack.py` PNG to webp under 120 KB; `run.sh` all of it. One picture again: `FAST=1 python render.py fig out gnawer`.
-- Pictures lie in `games/emberclimb/media/tav-<name>.webp`. A figure is named after its id (`tav-gnawer`). A slot without a tavern picture shows the older one, so nothing is ever empty.
-- `src/tavern.js` (in the closure of ui.js) lays the table, `src/tavern.css` is its only style sheet: the older game styles are switched off while a tavern screen shows. Rules, texts, ids and gestures are those of ui.js.
+- Pictures lie in `games/emberclimb/media/tav-<name>.webp`. A figure is named after its id (`tav-gnawer`). All 4 heroes, 64 foes, 83 relics and 22 potions have one. Card pictures, the four portraits and nine event paintings stay paintings, toned to the paper; the other events show things from this table (EVT in tavern.js).
+- `src/tavern.js` (in the closure of ui.js) lays the table, `src/tavern.css` is the only style sheet of the game. Rules, texts, ids and gestures are those of ui.js.
 - `node tools/tavern/look-test.js` plays it with real taps at four sizes and measures the first draw (limit 150 ms).
 
 ## The screens
@@ -50,7 +50,7 @@ Health also stands as a number on the wood, never only as berries. Whose turn: a
 | Shop | the pedlar has spread his red cloth; each ware has a paper with its price |
 | Campfire | we have turned round to the hearth of the tavern, the dog too |
 | Event | the storyteller's slip, his picture, the answers cut into boards |
-| Boss | he steps on the table alone, large, with his name on a board (the films stay with the older look) |
+| Boss | he steps on the table alone, large, with his name on a board  |
 | Victory, defeat | who won stands, who lost lies |
 
 Little room on a phone (three or four rows, or several foes to a row): the figure stands beside a short slab, health is the number and one berry.
@@ -63,5 +63,8 @@ Little room on a phone (three or four rows, or several foes to a row): the figur
 - Heroes look right, foes left. A foe is known by its outline first. Test: 60 px, still the rat.
 - Text stands on wood, paper or birch, dark on light, 16 px and more (14 for labels under the piles on a phone). No box, no panel, no glow, no text on the bare table except the short labels at my edge.
 - Cards: rag paper, dog ears, a painted edge (attack red, skill blue green, power ochre, curse violet, status grey), the cost burned into the corner, the picture brushed on with a ragged edge. One card back for all.
-- `LOOK=1` in front of `smoke.js`, `tools/lessons-test.js` or `tools/newcomer-taps.js` plays them in this look.
+- Size on the owner's laptop (last block of tavern.css, from 1701 x 881 on): title buttons 28 px, hero figures 372 px wide, cards to choose from 25 to 35 % of the height, nothing under 18 px.
+- One line says what to do now. It stands right above my hand (on the map under the hide) and never moves.
+- A choice is laid ON the table: `onTable()` brings the wood with it, nothing is darkened. Small choices are one slip (`.few`) that leaves the foes' plans in view. "Who gets it?" is answered by touching the figure.
+- An explanation is a slip beside the thing (`besides()`), not in the middle. The first time a token lies there it says once by itself what it is.
 - The owner's card pictures stay wired; they are only toned to the paper.

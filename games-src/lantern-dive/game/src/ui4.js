@@ -145,7 +145,7 @@ function showResult() {
   else if (!ok) box.append(h('p.sm', 'The red cross marks the job that broke. Grey jobs were still open.'));
   if (campOn()) { }   // the journey counts its own tries (campResult)
   else if (m.kind === 'log') {
-    if (ok) { const n = p.done[m.id]; box.append(h('p', 'Logged: dive ' + m.id + ' done in ' + n + ' attempt' + (n === 1 ? '' : 's') + (p.flare[m.id] ? ' (the flare counts one).' : '.'))); }
+    if (ok) { const n = p.done[m.id]; box.append(h('p', 'Logged: dive ' + (m.label || m.id) + ' done in ' + n + ' attempt' + (n === 1 ? '' : 's') + (p.flare[m.id] ? ' (the flare counts one).' : '.'))); }
     else box.append(h('p.sm', 'Attempts on this dive: ' + (p.tries[m.id] || 0) + (LD.noJobs(m) ? '.' : '. Stuck from the start? Try new jobs.')));
   } else if (m.kind === 'deep' && ok) box.append(h('p', 'Deep dive ' + m.d + ' complete. The next one is difficulty ' + (m.d + 1) + '.'));
   if (UI.camp && typeof GXC !== 'undefined' && GXC.active()) { campResult(box, ok); rs.append(box); snd(ok ? 'win' : 'lose'); return; }
@@ -153,7 +153,7 @@ function showResult() {
   const bt = h('div.cbtns');
   const host = !NET.on || isHost();
   if (ok) {
-    if (host && m.kind === 'log' && m.id < 32) bt.append(h('button.btn.go', { 'data-a': 'nextdive', type: 'button' }, 'Next dive'));
+    if (host && m.kind === 'log' && m.id !== 32) bt.append(h('button.btn.go', { 'data-a': 'nextdive', type: 'button' }, 'Next dive'));
     else if (host && m.kind === 'log') bt.append(h('button.btn.go', { 'data-a': 'nextdive', type: 'button' }, 'Deep dive ' + D.deep.start));
     else if (host && m.kind === 'deep') bt.append(h('button.btn.go', { 'data-a': 'nextdive', type: 'button' }, 'Next: deep dive ' + (m.d + 1)));
     else if (host) bt.append(h('button.btn.go', { 'data-a': 'retrysame', type: 'button' }, 'Play again'));
@@ -166,10 +166,12 @@ function showResult() {
   box.append(bt); rs.append(box); snd(ok ? 'win' : 'lose');
 }
 function closeRS() { const rs = $('#rs'); if (rs) { rs.hidden = true; rs.innerHTML = ''; } UI.rsOpen = false; }
+// the logbook order; with the extra dives on, 16a (two stages) and 16b sit between 16 and 17
+function nextNo(id) { const on = x1Wanted(); if (id === 16 && on) return 101; if (id === 101) return 102; if (id === 102) return on ? 103 : 17; if (id === 103) return 17; return id + 1; }
 function nextDive() {
   if (!G || G.phase !== 'over' || NET.on && !isHost()) return;
   const m = G.mission; const o = Object.assign({}, UI.opt || {});
-  if (m.kind === 'log') { if (m.id < 32) { o.kind = 'log'; o.mission = m.id + 1; } else { o.kind = 'deep'; o.deep = Math.max(D.deep.start, Prog.load().deep.level); } }
+  if (m.kind === 'log') { if (m.id !== 32) { o.kind = 'log'; o.mission = nextNo(m.id); } else { o.kind = 'deep'; o.deep = Math.max(D.deep.start, Prog.load().deep.level); } }
   else if (m.kind === 'deep') { o.kind = 'deep'; o.deep = m.d + 1; }
   closeRS(); const mode = UI.mode;
   UI.opt = Object.assign(UI.opt || {}, { kind: o.kind, mission: o.mission, deep: o.deep });

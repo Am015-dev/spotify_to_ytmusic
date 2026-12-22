@@ -122,7 +122,7 @@
 #bd.pv .strip.city .sc.pv-new .pvm{animation:pvnew 1.4s ease-out}
 @keyframes pvnew{0%{box-shadow:0 0 0 0 #fff}30%{box-shadow:0 0 0 5px #fff,0 0 22px 8px rgba(255,230,140,.95)}100%{box-shadow:0 2px 0 rgba(0,0,0,.45)}}
 #bd.pv .pv-visit{display:flex;gap:6px;align-items:center;flex:none;height:76px}
-#bd.pv .pv-visit .pv-sub{margin:0;grid-column:auto;max-width:90px}
+#bd.pv .pv-visit .pv-sub{margin:0;grid-column:auto;max-width:98px;color:#2f2418;background:#fbf1d8;border-radius:8px;padding:2px 6px;text-shadow:none}
 #bd.pv .pv-visit .sc{width:54px;height:72px}
 #bd.pv .pv-visit .vb{position:absolute;right:-4px;bottom:-4px;z-index:2}
 #bd.pv .pv-drop{display:none;position:absolute;inset:34px 6px 6px;border:3px dashed var(--pv-gold);border-radius:12px;background:rgba(255,210,90,.12);color:#fff3c4;font-size:20px;font-weight:800;align-items:center;justify-content:center;text-shadow:0 1px 3px #000;pointer-events:none}

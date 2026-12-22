@@ -30,7 +30,7 @@ function isAlt(G, c) { return !!(G.form && G.form[c] === 'alt'); }
 function isChief(G) { return !!(G.form && G.form.marshal === 'chief'); }
 function isOldVoice(G) { return !!(G.form && G.form.voice === 'old'); }
 function altHome(c, to) { return landOf(to) === ALT[c].nat || c === 'darian' && to === 'crossing'; }
-function homeOf(G, c) { return c === 'brokk' && G.x.smithy ? 'ironreach' : ALT[c].home; }
+function homesOf(G, c) { return c === 'brokk' && G.x.smithy ? ['ironreach', 'westdelve'] : [ALT[c].home]; }
 function kpLevels(G) {   // levels that depend on the war; without the box these are the printed ones
   CHARS.below.lv = G && G.below === 'awake' ? 2 : 0; CHARS.marshal.ld = G && isChief(G) ? 1 : 2;
   ['darian', 'brokk', 'sylwen'].forEach(function (c) { var a = !!G && isAlt(G, c); CHARS[c].lv = a ? 1 : 2; CHARS[c].walk = a ? 2 : 0; });
@@ -48,7 +48,7 @@ function kpHomes(G) { return G.x.council && G.turn === 1 ? COMPANIONS.filter(fun
 function kpGone(G) { var n = G.sp.home; if (!n || G.tok) return false; if (n > 1) { G.tok = { fly: 1, step: 1 }; log(G, 'G', 'The Court gets two free actions', 'dice'); return false; } G.pend = { h: 'token', side: 'G', d: {} }; return true; }   // the heroes at home buy the Court free actions
 function kpTokens(G) { var o = [], t = G.tok; if (!t || G.flags.turn.tok) return o; if (t.fly && riderList(G).length) o.push({ t: 'token', k: 'fly' }); if (t.step) COURT.forEach(function (n) { if (G.pol[n].s > 0) o.push({ t: 'token', k: 'step', n: n }); }); return o; }
 function kpMove(G, mv) {
-  if (mv.t === 'home') { G.C[mv.c] = homeOf(G, mv.c); G.sp.home = (G.sp.home || 0) + 1; log(G, 'D', CHARS[mv.c].short + ' has gone home to ' + REG[G.C[mv.c]].n, 'comp'); ev(G, { k: 'char', c: mv.c, rid: G.C[mv.c] }); fixGuide(G); delete G.F.pickGuide; return; }
+  if (mv.t === 'home') { G.C[mv.c] = homesOf(G, mv.c).indexOf(mv.to) >= 0 ? mv.to : homesOf(G, mv.c)[0]; G.sp.home = (G.sp.home || 0) + 1; log(G, 'D', CHARS[mv.c].short + ' has gone home to ' + REG[G.C[mv.c]].n, 'comp'); ev(G, { k: 'char', c: mv.c, rid: G.C[mv.c] }); fixGuide(G); delete G.F.pickGuide; return; }
   G.tok[mv.k] = 0; G.flags.turn.tok = 1; log(G, 'G', 'The Court takes a free action', 'dice');
   if (mv.k === 'fly') G.pend = { h: 'nzmove', side: 'G', d: { moved: {}, arrived: {}, done: [] } }; else { if (G.mp) mpTouch(G, [mv.n]); polStep(G, mv.n, 1, 'dip'); ev(G, { k: 'pol', n: mv.n }); }
   afterAction(G);
@@ -92,18 +92,20 @@ function kpAfter(G) {   // after an action, before the turn passes; true = a que
   var i = G.sp.eye, L = G.sp.last; G.sp.eye = G.sp.last = null;
   if (i != null) { if (isSp(G, 'G', i)) G.sp.G.spent = 1; G.dice.G.splice(i, 1); G.used.G.splice(i, 1); G.hb.g++; log(G, 'G', 'The captain of despair: the die goes to the watch box', 'hunt'); }
   if (L && isOnMap(G, 'abbot') && G.lampOf.lychnia === 'D') { G.pend = { h: 'keepdie', side: 'D', d: L }; return true; }
-  return false;
+  return kpSlip(G);
 }
+function kpSlip(G) { var x = (G.sp.slip || []).shift(); if (!x || !isOnMap(G, x.c)) return x ? kpSlip(G) : false; G.pend = { h: 'slip', side: 'D', d: x }; return true; }   // the Empire says where he turns up: next door to the battle
 function kpAside(G) { if (guideOf(G) !== 'kestrel' || !isAlt(G, 'kestrel') || G.F.road >= 0 || G.F.prog < 1 || G.flags.turn.aside) return false; G.flags.turn.aside = 1; log(G, 'D', CHARS.kestrel.short + ' leaves no trace: the die stays out of the watch box', 'hunt'); return true; }
 // ---------------------------------------------------------------- the three Lamps
 function lampsOf(G, s) { var use = function (k) { return k === 'third' ? G.form.orrin === 'third' && G.C.orrin !== 'dead' : G.C[SPWHO[k]] !== 'dead'; }; return Object.keys(G.lampOf).filter(function (k) { return G.lampOf[k] === s; }).sort(function (a, b) { return use(a) - use(b); }); }   // first the one its keeper can no longer use
 function lampGo(G, s, k) { G.lamps[s]--; if (s === 'D') G.lamps.G++; if (!G.sp) return; if (!k || G.lampOf[k] !== s) k = lampsOf(G, s)[0]; if (k) G.lampOf[k] = s === 'D' ? 'G' : 'x'; }
 
 // ---------------------------------------------------------------- the questions of this box
-var KPEND = { forms: 1, spdie: 1, keepdie: 1, lore: 1, token: 1 };
+var KPEND = { slip: 1, forms: 1, spdie: 1, keepdie: 1, lore: 1, token: 1 };
 function kpPendMoves(G) {
   var d = G.pend.d;
   switch (G.pend.h) {
+    case 'slip': return adj(d.from).filter(function (r) { return !shut(G, r, 'D'); }).map(function (r) { return { t: 'slip', to: r }; });
     case 'forms': return [{ t: 'form', c: d.q[0], v: 0 }, { t: 'form', c: d.q[0], v: 1 }];
     case 'spdie': return d.r.map(function (x) { return { t: 'sp', die: x.die, f: x.f }; });
     case 'keepdie': return [{ t: 'keep', v: 0 }, { t: 'keep', v: 1 }];
@@ -112,8 +114,9 @@ function kpPendMoves(G) {
   return [];
 }
 function kpAnswer(G, mv) {
-  var p = G.pend, d = p.d, s = p.side; if ({ form: 'forms', sp: 'spdie', keep: 'keepdie', lore: 'lore', tok: 'token' }[mv.t] !== p.h) return;
+  var p = G.pend, d = p.d, s = p.side; if ({ slip: 'slip', form: 'forms', sp: 'spdie', keep: 'keepdie', lore: 'lore', tok: 'token' }[mv.t] !== p.h) return;
   switch (mv.t) {
+    case 'slip': G.pend = null; if (G.C[d.c] !== mv.to) { G.C[d.c] = mv.to; log(G, 'D', CHARS[d.c].short + ' turns up at ' + REG[mv.to].n, 'comp'); ev(G, { k: 'char', c: d.c, rid: mv.to }); } afterAction(G); return;
     case 'form': var c = d.q.shift(); if (mv.v) G.form[c] = c === 'orrin' ? 'third' : 'alt'; kpLevels(G); if (!d.q.length) { G.pend = d.back || null; fixGuide(G); delete G.F.pickGuide; } return;
     case 'sp': var x = d.r.filter(function (y) { return y.die === mv.die; })[0]; if (!x) return; G.pend = null; kpTake(G, s, x); kpNext(G); return;
     case 'keep': G.pend = null; if (mv.v) { G.used.D[d.i] = false; G.hb.d = Math.min(G.hb.d, d.box); lampGo(G, 'D', 'lychnia'); log(G, 'D', CHARS.abbot.short + ' keeps the die: his Lamp goes to the Court', 'lamp'); } afterAction(G); return;
@@ -181,7 +184,7 @@ function kpFalls(G, c, was, why) {
   if (c === 'tame') kpBack(G);
   if (why === 'battle' && SMALL.indexOf(c) >= 0 && isAlt(G, c) && REG[was]) {   // lost in a battle he turns up next door: beside friends, else at home, else anywhere free
     var v = function (r) { return armyAt(G, r, 'G') ? 0 : armyAt(G, r, 'D') ? 4 : isSettle(r) && controller(G, r) === 'D' ? 3 : isSettle(r) && controller(G, r) === 'G' ? 1 : 2; }, to = adj(was).slice().sort(function (a, b) { return v(b) - v(a); })[0];
-    G.C[c] = to; log(G, 'D', CHARS[c].short + ' slips away to ' + REG[to].n, 'comp'); }
+    G.C[c] = to; (G.sp.slip = G.sp.slip || []).push({ c: c, from: was }); log(G, 'D', CHARS[c].short + ' slips away to ' + REG[to].n, 'comp'); }
 }
 // ---------------------------------------------------------------- the tame wretch and the watch tiles
 function kpBack(G) { if (G.sp.back) return; G.sp.back = 1; G.table.G.push('xkeepers-gx01'); log(G, 'G', CARD['xkeepers-gx01'].n + ' lies on the table', 'table'); }
@@ -286,6 +289,7 @@ function kpScore(G, s, m) {   // one die action of this box; null = the usual sc
 function kpPick(G, s, ms, best) {   // the answers to the questions of this box; null = not one of them
   var p = G.pend, d = p.d, F = G.F;
   switch (p.h) {
+    case 'slip': return ms.filter(function (m) { return m.to === G.C[d.c]; })[0] || ms[0];
     case 'forms': var c = d.q[0]; return ms[aiRand(G) < (c === 'orrin' ? 0.6 : c === 'kestrel' ? 0.5 : 0.35) ? 1 : 0];
     case 'spdie': var rk = s === 'D' ? { E: 5, Q: 4, C: 3, M: 3.5, A: 2.5 } : { M: 4, A: 3.8, Q: 3, C: 2.5, B: G.below === 'awake' ? 4.2 : 3.6 }; return best(function (m) { var x = d.r.filter(function (y) { return y.die === m.die; })[0]; return (rk[m.f] || 0) - (x.go && isOnMap(G, s === 'D' ? 'kindled' : 'marshal') ? 1.5 : 0); });
     case 'keepdie': var f = G.dice.D[d.i]; return ms[left(G, 'D') <= 1 && G.turn >= 3 && (f === 'C' && F.taint < 9 || f === 'M' || f === 'X') || F.road >= 0 && f === 'C' && F.taint < 9 ? 1 : 0];
