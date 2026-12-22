@@ -10,7 +10,7 @@ async function run(b, phone) {
     if (r === 'missing') { bad.add('missing ' + s); return false; } if (!r.ok) bad.add('covered ' + s + ' by ' + r.by); const hex = s.includes('data-s='); if (phone && Math.min(r.w, r.h) < (hex ? 32 : 40)) bad.add('small ' + s.replace(/"[^"]*"/, '') + ' ' + Math.round(r.w) + 'x' + Math.round(r.h));
     taps++; phone ? await p.touchscreen.tap(r.x, r.y) : await p.mouse.click(r.x, r.y); await p.waitForTimeout(12); return r.ok; };
   const go = async l => { for (const s of l) if (!await tap(s)) return false; return true; };
-  if (FIRST) await go(['[data-do="first"]']); else await go(['[data-do="quick"]', `[data-ng="players,${N}"]`, '[data-do="start"]']);
+  if (FIRST) await go(['[data-do="first"]', '[data-do="aim"]']); else await go(['[data-do="quick"]', `[data-ng="players,${N}"]`, '[data-do="start"]']);
   let last = '', same = 0, gens = 0;
   for (let i = 0; i < 1500; i++) {
     const s = await p.evaluate(() => { if (OH.G.over) return { over: 1 }; if (UI.busy || OH.sideToAct() !== 0) return { wait: 1 }; if (UI.win === 'stage') return { stage: 1 }; const m = OHAI.suggest(), G = OH.G; return { m, key: G.gen + G.phase + G.acts + JSON.stringify(G.pending) + G.pl[0].mc + G.pl[0].hand.length + G.pl[0].played.length + JSON.stringify(G.pl[0].used), gen: G.gen, off: 0 }; });

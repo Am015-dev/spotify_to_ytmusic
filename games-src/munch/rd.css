@@ -40,6 +40,7 @@ html.rd .mine .hand>.card .tag small{display:none!important}
 html.rd .mine .hand>.card .gold{font-size:var(--rdhg)!important;display:inline-flex!important}
 html.rd .mine .hand>.card{height:auto!important;min-height:calc(var(--rdhw)*1.18);grid-template-rows:auto minmax(34px,1fr)!important}
 html.rd .mine .hand>.card:hover{transform:translateY(-6px)}
+.mine .hand>.card.gap{visibility:hidden}
 /* the picked card lifts and grows (rd.js keeps it off the centre stage) */
 html.rd .mine .hand>.card.bf-picked{z-index:40!important;transform:translate(var(--lx,0px),var(--ly,0px)) scale(var(--ls,1.5))!important;transform-origin:50% 100%;box-shadow:0 0 0 3px #ffd76a,0 18px 40px rgba(0,0,0,.75)!important;transition:transform .18s cubic-bezier(.2,.8,.3,1)}
 
