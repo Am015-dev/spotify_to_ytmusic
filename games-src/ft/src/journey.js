@@ -30,7 +30,7 @@ const J_REGIONS=[ // id, name, palette [bg, ink, accent], background picture, ri
  {id:'throne',n:'The Empty Throne',pal:['#f3e7c4','#3b2608','#c9a227'],bg:'story-map.webp',riv:['Qadira','Marwan','Zubaida','Nimr'],np:3,ex:{artisans:true,thieves:true,sultan:true,promos:true}}];
 const J_ROWS=[
  // 1 The Outer Dunes: the base game, one piece at a time (2 players)
- 'win|1|gift:80','win|1|gift:60','win|1|gift:60','tiles:3|1|gift:60','win|1|gift:60','score:120|2|gift:20','win|2|gift:20','coins:25|2|gift:15',
+ 'win|1|gift:80','win|1|gift:60','win|1|gift:60','tiles:3|1|gift:80','win|1|gift:75','score:120|2|gift:20','win|2|gift:20','coins:25|2|gift:15',
  'win|2|gift:15','goods:8|2|gift:10','win|2|gift:15','margin:5|3|gift:5','by:12|3','win|4|rgoods:2,purse:5',
  // 2 The Salt Flats: three at the table
  'win|2|np:3,gift:20','win|2|np:3,gift:10','tiles:6|2|np:3,gift:10','win|2|np:3','score:130|3|np:3','coins:25|3|np:3','win|3|np:3,scarce:3',
@@ -52,7 +52,7 @@ const J_ROWS=[
  'win|5|np:4,scarce:4','goods:10|6|np:4,gift:10','win|6|np:4,short:1','djinns:1|6|np:4,gift:10','by:13|6|np:4','win|6|np:4,rgoods:2,purse:10',
  // 8 The Empty Throne: five at the table, everything
  'win|4|np:5,gift:20','win|5|np:5,gift:20','tiles:5|5|np:5,gift:15','win|5|np:5,gift:15','score:120|6|np:5,gift:10','win|6|np:5,gift:10','coins:25|6|np:5,gift:15','margin:5|6|np:5,gift:15',
- 'win|6|np:5,scarce:4,gift:15','tiles:5|7|np:5,gift:20','win|7|np:5,gift:5','djinns:1|7|np:5,gift:15','by:13|7|np:5,gift:15','win|9|np:5,rdj:hikma,purse:20,rgoods:2']
+ 'win|6|np:5,scarce:4,gift:15','tiles:5|7|np:5,gift:20','win|7|np:5,gift:5','djinns:1|7|np:5,gift:15','by:13|7|np:5,gift:15','win|9|np:5,rdj:hikma,purse:10,rgoods:2']
 const J_PER=14;
 // rival strength 1-10 as engine AI levels (j10 = the existing 'hard', j5 is close to 'normal')
 const J_LVL={};for(let n=1;n<=10;n++){const f=(n-1)/9;const L={noise:+(3.2*Math.pow(1-f,1.4)).toFixed(2),depth:Math.round(8000+52000*f),bid:+(.08+.27*f).toFixed(2),ease:n<=3?5:n<=6?4:0};
