@@ -46,4 +46,4 @@ async function run(W, H) {
   ok(!every.length, 'every stop: ' + every.slice(0, 4).join('; '));
   await b.close(); stop(); console.log((bad.length ? 'FAIL ' : 'PASS ') + W + 'x' + H + ' journey, stop 1 ' + (won ? 'won' : 'lost') + ' by taps'); return !bad.length;
 }
-Promise.all(SIZES.map(s => run(...s))).then(r => process.exit(r.every(Boolean) ? 0 : 1));
+Promise.all(SIZES.map(s => run(...s).catch(e => { console.log('FAIL ' + s.join('x') + ' ' + e.message); return false; }))).then(r => process.exit(r.every(Boolean) ? 0 : 1));

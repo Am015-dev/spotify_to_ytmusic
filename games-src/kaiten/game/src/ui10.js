@@ -75,8 +75,8 @@ hlpInit(); setInterval(() => { try { hlpAfter(); } catch (e) { } }, 450);
 const GOAL = {
   win: 'Have the most points after three rounds.',
   how: [
-    ['tempura', 'Take one dish, then pass your hand on.'],
-    ['sashimi', 'Dishes score in sets: two prawns make 5.'],
+    ['salmon', 'Take one dish, then pass your hand on.'],
+    ['tempura', 'Dishes score in sets: two prawns make 5.'],
     ['pudding', 'Custard counts at the end: most cups wins 6.']
   ]
 };
