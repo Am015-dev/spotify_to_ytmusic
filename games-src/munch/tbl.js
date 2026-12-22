@@ -100,22 +100,17 @@ function spareFace(p){const used=new Set((G&&G.pl||[]).map(q=>String(q.nm||'').s
 // ---- readable table (rd.css): the centre card is the stage, the hand is whole cards, the picked card grows off the stage ----
 function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;const ph=document.documentElement.classList.contains('ph');const n=hd.querySelectorAll(':scope>.card').length;if(!n)return;
   const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w);let ov=0;if(w<100){w=100;g=Math.floor((room-n*w)/Math.max(1,n-1));if(g<0){ov=g;g=0}}hd.style.setProperty('--rdhgap',g+'px');hd.style.setProperty('--rdhov',ov+'px')}  // PC: always one row (overlap a little past 100px)
-  if(ph&&innerWidth<=innerHeight&&innerHeight<600)w=Math.min(w,82);  // small portrait phone: a smaller hand so the table keeps its room
   if(ph&&innerWidth>innerHeight)w=Math.min(w,Math.max(50,Math.floor((innerHeight-250)*.34)));  // phone landscape: cards sized to the free band under the board
-  const five=ph&&n===5&&![...hd.querySelectorAll('.cn')].some(e=>/\S{11,}/.test(e.textContent))&&innerHeight>innerWidth&&room>=350;if(five)w=Math.floor((room+4*8)/5);hd.classList.toggle('p2five',five);   // five cards: one row, each tucked 8 px under the next, so the table keeps the height of a second row
+  // portrait phone: one row of cards big enough to read; more than fit scroll sideways, and a slice of the next card shows there are more
+  const row=ph&&innerHeight>=innerWidth;if(row)w=Math.min(innerHeight<600?84:innerHeight<700?100:124,n>3?Math.floor((room-3*gap)/3.2):124);
+  const big=!ph&&innerWidth>=1700&&innerHeight>=1000;if(big)w=Math.min(205,Math.max(w,Math.floor((room-gap*(n-1))/n)));   // a big screen has the room for cards with their text
+  hd.classList.toggle('rdrow',row);hd.classList.toggle('scrolls',row);hd.classList.toggle('rdtxt',row&&innerHeight>=700||big&&w>=150);
   hd.style.setProperty('--rdhw',w+'px');
-  // short phones: a hand wider than one row never hides row 2 under the bar: 2 rows overlap vertically (names stay on top, every card's centre stays tappable);
-  // 9+ cards (3 rows) fan sideways instead
-  hd.classList.remove('rdfan','rdfan2','rdfan2x');hd.querySelectorAll('.rdr2').forEach(c=>c.classList.remove('rdr2'));hd.style.removeProperty('--rdvov');
-  const shortPh=ph&&matchMedia('(max-height:700px)').matches,per0=five?5:Math.max(1,Math.floor((room+gap)/(w+gap)));
-  if(shortPh&&n>per0&&n<=per0*2&&innerHeight>innerWidth)hd.classList.add('rdfan2');
-  else if(shortPh&&n>per0*2&&innerHeight>innerWidth){// 9-12 cards on a short portrait phone: still 2 rows, each row overlaps sideways (a card's left ~70% stays visible and tappable)
-    const p2=Math.ceil(n/2);w=Math.min(w,innerHeight<600?64:72);const st=Math.floor((room-w)/Math.max(1,p2-1));hd.style.setProperty('--rdhw',w+'px');hd.style.setProperty('--rdhov',Math.min(6,st-w)+'px');hd.classList.add('rdfan2','rdfan2x');
-    hd.querySelectorAll(':scope>.card').forEach((c,i)=>c.classList.toggle('rdr2',i===p2))}
-  else if(shortPh&&n>per0&&innerWidth>innerHeight){const ov=Math.min(-4,Math.floor((room-n*w)/(n-1)));hd.classList.add('rdfan');hd.style.setProperty('--rdhov',ov+'px')}  // landscape: one fanned row, slices overlap sideways  // 9+ cards keep the one-row-plus-peek scroll
-  // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to the rows it shows (2 on phones, 1 on short phones / PC)
-  const c0=hd.querySelector(':scope>.card');hd.style.removeProperty('min-height');if(c0){const ch=(ph&&innerWidth>innerHeight)?Math.max(...[...hd.querySelectorAll(':scope>.card')].map(x=>x.offsetHeight)):c0.offsetHeight,per=five?5:hd.classList.contains('rdfan2x')?Math.ceil(n/2):ph&&!hd.classList.contains('rdfan')?Math.max(1,Math.floor((room+gap)/(w+gap))):n,rows=Math.ceil(n/per),f2=hd.classList.contains('rdfan2'),show=Math.min(rows,ph&&(f2||!matchMedia('(max-height:700px)').matches)?2:1);if(f2)hd.style.setProperty('--rdvov',(-Math.round(ch*.2))+'px');
-    const cs=getComputedStyle(hd);const peek=rows>show?26:0;const vo=f2?Math.round(ch*.2):0;hd.style.minHeight=(show*ch+(show-1)*gap-vo+peek+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px';hd.style.setProperty('--rdpeek',peek+'px')}}   // a 26 px peek of the next row says 'scroll for more'
+  hd.classList.remove('rdfan');const shortPh=ph&&!row&&matchMedia('(max-height:700px)').matches;
+  if(shortPh&&n>Math.max(1,Math.floor((room+gap)/(w+gap)))){const ov=Math.min(-4,Math.floor((room-n*w)/(n-1)));hd.classList.add('rdfan');hd.style.setProperty('--rdhov',ov+'px')}  // landscape: one fanned row, slices overlap sideways
+  // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to its tallest card
+  const cs0=[...hd.querySelectorAll(':scope>.card')];hd.style.removeProperty('min-height');const cs=getComputedStyle(hd);
+  hd.style.minHeight=(Math.max(...cs0.map(x=>x.offsetHeight))+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px'}
 // the stage card: the full text (and a monster's Mishap), not the 7-word teaser
 function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bfrc .card[data-card]').forEach(e=>{const id=+e.dataset.card,c=cd(id);if(!c)return;e.classList.add('stg');
   let cx=e.querySelector('.cx');if(!cx){cx=document.createElement('span');cx.className='cx';e.appendChild(cx)}
@@ -129,10 +124,10 @@ function rdGrow(){const ar=document.querySelector('.arena');if(!ar)return;const 
   if(slack<-2){cs.forEach(e=>{const tg=e.querySelector('.aw .tag');const am=Math.max(36,tg?Math.ceil(tg.getBoundingClientRect().height)+6:36);e.style.setProperty('--awmin',am+'px');const r=e.getBoundingClientRect();let h=Math.max(120,r.height+slack);e.style.height=h.toFixed(0)+'px';if(e.scrollHeight>h+1)e.style.height=e.scrollHeight+'px'});return}   // the picture shrinks but never below its level badge, and the words never cover it   // too tall for the table: the picture gives way, the words never do
   cs.forEach(e=>e.style.removeProperty('--awmin'));if(slack<4)return;cs.forEach(e=>{const r=e.getBoundingClientRect();const h=Math.min(r.height+slack,r.width*1.5);if(h>r.height+2)e.style.height=h.toFixed(0)+'px'})}
 // the picked hand card grows to a readable size but never over the stage: it slides down/sideways (and only shrinks if there is no room)
-function rdLift(){document.querySelectorAll('.rd-lift').forEach(x=>x.remove());const e=document.querySelector('.mine .hand>.card.bf-picked');if(!e)return;const tr=e.style.transition;e.style.transition='none';e.style.setProperty('--ls','1');e.style.setProperty('--lx','0px');e.style.setProperty('--ly','0px');
+function rdLift(){document.querySelectorAll('.rd-lift').forEach(x=>x.remove());const e=document.querySelector('.mine .hand>.card.bf-picked');if(!e||e.closest('.rdrow'))return;const tr=e.style.transition;e.style.transition='none';e.style.setProperty('--ls','1');e.style.setProperty('--lx','0px');e.style.setProperty('--ly','0px');
   const r=e.getBoundingClientRect();e.offsetWidth;e.style.transition=tr;if(!r.width)return;const ph=document.documentElement.classList.contains('ph');let s=(ph?168:206)/r.width;if(s<1)s=1;
-  let top=0;document.querySelectorAll('.arena .card.stg,.arena .bfdoor,.arena .fbtns').forEach(x=>{const q=x.getBoundingClientRect();if(q.width&&q.right>r.left-r.width&&q.left<r.right+r.width)top=Math.max(top,q.bottom+6)});
-  const bot=innerHeight-4;if(r.height*s>bot-top)s=Math.max(1,(bot-top)/r.height);const H=r.height*s,W=r.width*s;
+  const bar=document.querySelector('.gx-bar'),pr=document.querySelector('#prompt');let top=bar?bar.getBoundingClientRect().bottom+4:0;document.querySelectorAll('.arena .card.stg,.arena .bfbig,.arena .bfdoor,.arena .fbtns').forEach(x=>{const q=x.getBoundingClientRect();if(q.width&&q.right>r.left-r.width&&q.left<r.right+r.width)top=Math.max(top,q.bottom+6)});
+  const bot=Math.min(innerHeight,pr&&!document.documentElement.classList.contains('ph-l')?pr.getBoundingClientRect().top:innerHeight)-4;if(r.height*s>bot-top)s=Math.max(1,(bot-top)/r.height);const H=r.height*s,W=r.width*s;
   let y=0;if(r.bottom-H<top)y=top-(r.bottom-H);if(r.bottom+y>bot)y=bot-r.bottom;
   const cx=r.left+r.width/2;let x=0;if(cx-W/2<4)x=4-(cx-W/2);if(cx+W/2>innerWidth-4)x=innerWidth-4-(cx+W/2);
   if(ph){// phone: the hand scrolls and would crop the grown card, so a copy floats above the board (taps still go to the real card)

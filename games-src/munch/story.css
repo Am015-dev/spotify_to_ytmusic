@@ -111,7 +111,7 @@ html.rd.ph .pile>.card{--w:74px!important;width:74px!important}
 /* ---------- type floor: nothing under 14 px ---------- */
 html.rd.ph{--rdhn:14px;--rdhg:14px}
 html.rd.ph :is(.gx-bar .ph-chip){font-size:15px!important}
-html.rd.ph .pile>.card .cn,html.rd.ph .mine .hand.rdfan2x>.card .cn,html.rd.ph .arena .sline :is(.sl1 i,.sd),html.rd.ph .arena>.row.small .chip,html.rd.ph .arena .row.mons .gchip,html.rd.ph .bffly .card .cn,html.rd.ph.ph-l .mine .hand>.card .cn{font-size:14px!important}
+html.rd.ph .pile>.card .cn,html.rd.ph .arena .sline :is(.sl1 i,.sd),html.rd.ph .arena>.row.small .chip,html.rd.ph .arena .row.mons .gchip,html.rd.ph .bffly .card .cn,html.rd.ph.ph-l .mine .hand>.card .cn{font-size:14px!important}
 html.rd.ph .mine .hand>.card .cn{hyphens:auto;overflow-wrap:break-word}
 html.rd .arena .mon .gchip b,html.rd .arena .mon .gchip{color:#2b1405!important}html.rd .arena .mon .gchip b{color:#fff!important;background:var(--red);clip-path:var(--shield);min-width:38px;height:32px;padding-bottom:4px;box-sizing:border-box;display:inline-grid;place-items:center}
 /* numbers that float up sit on a plate, one size */
@@ -142,14 +142,11 @@ html.rd .bffloat{text-transform:none!important;font-variant:normal!important;fon
 html.ph .modal .dlg.start:has(.qopts){max-height:calc(100dvh - 12px)!important}
 .dlg.dk2 .qopts .seg{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}.dlg.dk2 .qopts .seg:has([data-set=mode]){grid-template-columns:1fr 1fr}.dlg.dk2 .qopts .seg:has([data-set=lvl]){grid-template-columns:repeat(3,1fr)}.dlg.dk2 .qopts .seg:has(.tgl){grid-template-columns:1fr}
 .dlg.dk2 .qopts .seg .btn{min-width:0;margin:0}
-html.rd.ph .mine .hand.p2five{flex-wrap:nowrap!important;gap:0!important}html.rd.ph .mine .hand.p2five>.card+.card{margin-left:-8px!important}
-html.rd.ph .mine .hand.p2five>.card{align-self:stretch}
 html.rd:not(.ph) .tbl{gap:4px}
 html.rd:not(.ph) .arena .bfdoor:not(.small){width:auto!important;height:min(345px,calc(100cqh - 24px))!important;aspect-ratio:250/345!important}
 html.rd:not(.ph) .opp.seat .slv{--tk:22px}html.rd:not(.ph) .opp.seat .sw{--tk:24px}html.rd:not(.ph) .opps:is(.n1,.n2,.n3) .opp.seat{grid-template-columns:auto auto auto!important;translate:none!important}
 html.rd:not(.ph) .opps:is(.n1,.n2,.n3) .opp.seat .snm{grid-row:1/3}html.rd:not(.ph) .opps:is(.n1,.n2,.n3) .opp.seat .sbd{grid-column:3;grid-row:1/3}
 html.rd:not(.ph) .felt .p2st{--ph:min(150px,42cqh);--pc:min(230px,58cqh)}
-html.rd.ph .mine .hand.p2five>.card:not(:last-child) .cn{padding-right:7px!important;letter-spacing:-.5px!important}
 html.dk-chip.rd .opp.seat{background-size:cover!important}
 #dkgoal .dkg{background-size:cover!important}
 @media (min-width:1500px) and (min-height:850px){html:not(.ph) .dlg.start:not(:has(.qopts)){zoom:1.6}}
@@ -176,3 +173,11 @@ html.rd.rd.rd.rd.ph-l .gx-bar .ph-chip.p2skip{display:none!important}
 @media (max-height:850px){html.rd:not(.ph) .arena .row.mons .card.stg.stg:not(#x){min-height:210px!important;--w:200px!important;width:200px!important;--stn:18px;--stx:16px;--awmin:70px!important}html.rd:not(.ph) .arena .row.mons .card.stg .kind{display:none!important}
 html.rd:not(.ph) .arena:has(>.vs)>.row.mons{align-self:start!important}html.rd:not(.ph) .arena:has(>.vs) .row.mons .mon{flex-direction:row!important}
 html.rd:not(.ph) .arena:has(>.vs){--hav:84px}}
+.p2hurt{color:#a3170c}html.rd:not(.ph) .p2hurt{color:#ffb3a3}
+/* the summary never grows the bar: the table keeps its size (on a phone the stage already shows who did it, so the text takes the portrait's room) */
+html.rd:not(.ph-l) #prompt.p2cap{flex-wrap:nowrap!important}html.rd #prompt.p2cap .p2t{min-width:0}
+html.rd:not(.ph) #prompt.p2cap.sum{max-width:min(1240px,calc(100vw - 320px))!important}
+html.rd.rd.ph #prompt.p2cap.sum .p2t{font-size:16px!important;line-height:1.15!important;text-wrap:wrap;white-space:normal!important;overflow:visible!important}
+html.rd.ph #prompt.p2cap.hurt .p2av{display:none}
+@media (max-width:390px){html.rd.rd.ph #prompt.p2cap.sum .p2t{font-size:14px!important}}
+@media (max-height:700px){html.rd.rd.ph .mine .hand.rdrow>.card .cn{font-size:14px!important;letter-spacing:-.2px!important}}

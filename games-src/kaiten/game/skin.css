@@ -82,6 +82,8 @@ html:not(.kkmy) #belt .hc{filter:saturate(.75) brightness(.9)}
 .kkport i{font-style:normal;font-size:60%}
 .kkport img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gxt-bub .kkport{float:left;margin:0 8px 2px 0}
+/* fixed width: the portrait is added after the tutor kit has placed the bubble, so the bubble must not grow with it */
+html .gxt-bub{width:min(300px,calc(100vw - 16px))!important}
 #kkguide{position:fixed;left:50%;top:46px;transform:translate(-50%,-10px);width:min(360px,calc(100vw - 20px));display:flex;gap:10px;align-items:center;background:#fff3d6;color:#3a1f17;border:2px solid #4a2a22;border-radius:14px;padding:8px 12px;z-index:90;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 #kkguide.on{opacity:1;transform:translate(-50%,0)}
 #kkguide .kgt{display:flex;flex-direction:column;font-size:15px;line-height:1.2;font-weight:700}
@@ -89,6 +91,8 @@ html:not(.kkmy) #belt .hc{filter:saturate(.75) brightness(.9)}
 html .gxh-bub .gxh-tx{font-size:15px!important;line-height:1.25!important}
 html .gxh-bub .gxh-tt{font-size:16px!important}
 html .gxt-bub .gxh-tx{padding-right:0!important}
+/* a look step has no button: say what moves it on (ids = the lookStep() calls in ui11.js) */
+html .gxt-bub:is([data-step="goal"],[data-step="chef"],[data-step="passed"],[data-step="nigiriVals"],[data-step="scoreSets"],[data-step="scoreRoll"],[data-step="rollTie"],[data-step="scoreNigiri"],[data-step="scoreChef"],[data-step="clear"],[data-step="rounds"],[data-step="custardEnd"],[data-step="penalty"],[data-step="custardTie"],[data-step="tieBreak"]) .gxh-tx::after{content:"Tap the glowing spot to go on.";display:block;clear:both;margin-top:4px;font-weight:900;font-size:14px;color:#8c3b27}
 /* result card */
 #rs.kkfin{align-items:flex-end!important;padding-bottom:8px!important}
 #rs.kkfin .rsbox.bar{flex-flow:row wrap;align-items:center;justify-content:center;gap:8px;background:#fff3d6;border:3px solid #4a2a22;border-radius:16px;padding:12px;width:min(350px,calc(100vw - 20px));pointer-events:auto;box-shadow:0 14px 44px rgba(0,0,0,.55)}
@@ -283,3 +287,5 @@ html.ph #belt.two{row-gap:26px}
 #rs .rsbox.bar .btn{justify-content:center;text-align:center}
 html.ph .seat.tight:not(.cnt) .grp{min-width:41px}html.ph .seat.tight .ctr{gap:3px 2px}
 .seat.low .ctr{min-height:calc(var(--pd) + 14px);padding-top:1px;padding-bottom:1px}.seat.low .grp .hn{margin-top:-9px;z-index:2;position:relative}
+/* the rival's move waits for a tap (ui8.js tapToGoOn) */
+#stage .goon{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid #f2c27a;background:#fff3d6;color:#3a1f17;font-family:inherit;font-size:16px;font-weight:900;z-index:5}

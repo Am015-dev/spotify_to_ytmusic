@@ -1,0 +1,431 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/vinegrave/?dev=1",
+ "scn": null,
+ "build": "bb4397bd3fdcbcff9595822da3062eef",
+ "t": "2026-12-22T11:49:44.719Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "play",
+   "round": 1,
+   "toMove": 0,
+   "seed": 77,
+   "over": false,
+   "winner": null,
+   "players": [
+    {
+     "seat": 0,
+     "passed": false
+    },
+    {
+     "seat": 1,
+     "passed": false
+    }
+   ],
+   "lastLog": [
+    {
+     "r": 1,
+     "s": -1,
+     "t": "Round 1 begins."
+    }
+   ]
+  },
+  "G": {
+   "v": 1,
+   "rng": 3144025827,
+   "np": 2,
+   "round": 1,
+   "rounds": 1,
+   "turn": 0,
+   "first": 0,
+   "phase": "play",
+   "q": null,
+   "p": [
+    {
+     "name": "You",
+     "ai": null,
+     "res": {
+      "coin": 3,
+      "compass": 2,
+      "tablet": 1,
+      "arrow": 0,
+      "jewel": 1
+     },
+     "deck": [
+      "grant"
+     ],
+     "hand": [
+      "trail",
+      "dread",
+      "grant",
+      "dread",
+      "trail"
+     ],
+     "play": [],
+     "disc": [],
+     "ex": 2,
+     "note": 0,
+     "glass": 0,
+     "guards": [],
+     "idols": [],
+     "temple": [],
+     "passed": false,
+     "idolTurn": false,
+     "exiled": [],
+     "fearTiles": 0
+    },
+    {
+     "name": "Tamsin Reed",
+     "ai": "easy",
+     "res": {
+      "coin": 1,
+      "compass": 1,
+      "tablet": 0,
+      "arrow": 0,
+      "jewel": 0
+     },
+     "deck": [
+      "trail"
+     ],
+     "hand": [
+      "dread",
+      "grant",
+      "dread",
+      "trail",
+      "grant"
+     ],
+     "play": [],
+     "disc": [],
+     "ex": 2,
+     "note": 0,
+     "glass": 0,
+     "guards": [],
+     "idols": [],
+     "temple": [],
+     "passed": false,
+     "idolTurn": false,
+     "exiled": [],
+     "fearTiles": 0
+    }
+   ],
+   "sites": [
+    {
+     "id": "c-spring",
+     "lvl": 0,
+     "cost": [
+      "boot"
+     ],
+     "tile": "c-spring",
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "c-cliff",
+     "lvl": 0,
+     "cost": [
+      "boot"
+     ],
+     "tile": "c-cliff",
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "c-wreck",
+     "lvl": 0,
+     "cost": [
+      "ship"
+     ],
+     "tile": "c-wreck",
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "c-cove",
+     "lvl": 0,
+     "cost": [
+      "ship"
+     ],
+     "tile": "c-cove",
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "c-road",
+     "lvl": 0,
+     "cost": [
+      "car"
+     ],
+     "tile": "c-road",
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l1-5",
+     "lvl": 1,
+     "cost": [
+      "boot",
+      "boot"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l1-6",
+     "lvl": 1,
+     "cost": [
+      "boot",
+      "boot"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l1-7",
+     "lvl": 1,
+     "cost": [
+      "ship",
+      "ship"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l1-8",
+     "lvl": 1,
+     "cost": [
+      "car",
+      "car"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l1-9",
+     "lvl": 1,
+     "cost": [
+      "car",
+      "ship"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l2-10",
+     "lvl": 2,
+     "cost": [
+      "car",
+      "car",
+      "boot"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l2-11",
+     "lvl": 2,
+     "cost": [
+      "ship",
+      "ship",
+      "boot"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l2-12",
+     "lvl": 2,
+     "cost": [
+      "car",
+      "car",
+      "car"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    },
+    {
+     "id": "l2-13",
+     "lvl": 2,
+     "cost": [
+      "ship",
+      "ship",
+      "ship"
+     ],
+     "tile": null,
+     "occ": -1,
+     "guard": null
+    }
+   ],
+   "row": [
+    "lamp",
+    "dinghy",
+    "flares",
+    "theodolite",
+    "chisel",
+    "tusk-horn"
+   ],
+   "items": [
+    "seaplane",
+    "radio",
+    "sling",
+    "kettle",
+    "jeepkey",
+    "hatchet",
+    "permit",
+    "mapcase",
+    "lockbox",
+    "sledge",
+    "mule",
+    "ledger",
+    "tent",
+    "quiver",
+    "scale",
+    "crate",
+    "gramophone",
+    "ropebridge",
+    "hammock",
+    "tarp",
+    "camera",
+    "journal",
+    "machete",
+    "almanac",
+    "pickaxe",
+    "lantern",
+    "sextant",
+    "brush",
+    "airship",
+    "codebook",
+    "whistle",
+    "spyglass",
+    "rope",
+    "satchel",
+    "canteen"
+   ],
+   "arts": [
+    "obsidian-mirror",
+    "tide-shell",
+    "twin-idols",
+    "reed-flute",
+    "clay-cup",
+    "bat-wing-fan",
+    "thorn-key",
+    "ember-mask",
+    "moss-idol",
+    "bone-dice",
+    "coral-throne",
+    "moon-comb",
+    "vine-crown",
+    "sun-disc",
+    "wind-chime",
+    "serpent-ring",
+    "storm-horn",
+    "root-sceptre",
+    "feather-cloak",
+    "world-seed",
+    "gilded-beetle",
+    "sky-lens",
+    "rain-drum",
+    "old-codex",
+    "lava-blade",
+    "star-chart",
+    "glyph-stone",
+    "stone-heart",
+    "gold-mask",
+    "ancestor-mask",
+    "spirit-bowl",
+    "jade-frog",
+    "owl-totem",
+    "ash-urn"
+   ],
+   "s1": [
+    "root-gate",
+    "statue-row",
+    "frog-pool",
+    "broken-arch",
+    "sunken-well",
+    "snake-ford",
+    "echo-pit",
+    "fern-steps",
+    "moth-cave",
+    "hollow-tree"
+   ],
+   "s2": [
+    "lava-stair",
+    "star-pool",
+    "crystal-vault",
+    "drowned-hall",
+    "sky-altar",
+    "thorn-palace"
+   ],
+   "guards": [
+    "stone-ape",
+    "ember-hound",
+    "rootback-boar",
+    "moss-golem",
+    "howl-bat",
+    "temple-cat",
+    "thunder-toad",
+    "bone-heron",
+    "old-warden",
+    "vine-widow",
+    "canopy-wyrm",
+    "tide-serpent",
+    "mire-crawler",
+    "ash-jaguar",
+    "glass-moth"
+   ],
+   "idols": [
+    "idol-snake",
+    "idol-crane",
+    "idol-bat",
+    "idol-bird",
+    "idol-ram",
+    "idol-owl",
+    "idol-frog",
+    "idol-moon",
+    "idol-ape",
+    "idol-cat",
+    "idol-boar",
+    "idol-star",
+    "idol-fish",
+    "idol-sun",
+    "idol-moth",
+    "idol-turtle"
+   ],
+   "temple": [
+    8,
+    8,
+    4
+   ],
+   "log": [
+    {
+     "r": 1,
+     "s": -1,
+     "t": "Round 1 begins."
+    }
+   ],
+   "ev": [],
+   "winner": null,
+   "twist": null,
+   "planeCost": 2,
+   "rival": null,
+   "turns": 0,
+   "seed0": 77,
+   "dread": 15,
+   "firstTaken": {}
+  }
+ }
+}
