@@ -24,9 +24,9 @@
   function isBoss(e) { return !!FD(e).boss; }
   function rowsUp() { var s = {}; alive().forEach(function (e) { if (!isBoss(e)) s[e.row] = 1; }); return Object.keys(s).length; }
   // ---------- card text, made from the same ops the engine runs. b = the hero's Strength, added to the printed hits
-  var KT = { blk: 'your Block', exh: 'exhausted card', atkhand: 'Attack in hand', skillhand: 'Skill in hand', strikes: 'other strike in hand', orbs: 'orb', types: 'kind of orb', frost: 'Frost orb', light: 'Lightning orb', mir: 'Miracle', x: 'energy spent', wptok: 'Weak and Poison on it', atk: 'other Attack this turn', othert: 'other Retain card', hand: 'card in hand', powers: 'Power in play' },
-    KY = { shivyes: 'with a Shiv', full: 'at full HP', poisoned: 'if poisoned', top0: 'if your last discard costs 0', wrath: 'in Wrath', switched: 'if you changed stance', ret: 'if kept last turn' },
-    CT = { shiv: 'With a Shiv', disc: 'If you discarded this turn', wrath: 'In Wrath', calm: 'In Calm', ret: 'If kept last turn', first: 'As first card', orbs3: 'With 3 orbs', cursed: 'With a Curse' }, ORB = { L: 'Lightning', F: 'Frost', D: 'Dark' };
+  var KT = { blk: 'your Block', exh: 'exhausted card', atkhand: 'Attack in hand', skillhand: 'Skill in hand', strikes: 'other strike in hand', orbs: 'orb', types: 'kind of orb', frost: 'Frost orb', light: 'Lightning orb', mir: 'Miracle', x: 'energy spent', wptok: 'Weak and Poison on it', atk: 'other Attack this turn', othert: 'other Retain card', hand: 'card in hand', powers: 'Power in play', foes: 'foe about to attack you' },
+    KY = { shivyes: 'with a Shiv', full: 'at full HP', poisoned: 'if poisoned', top0: 'if your last discard costs 0', wrath: 'in Wrath', switched: 'if you changed stance', ret: 'if kept last turn', turn1: 'in the first round', rich: 'with 10 gold or more' },
+    CT = { shiv: 'With a Shiv', disc: 'If you discarded this turn', wrath: 'In Wrath', calm: 'In Calm', ret: 'If kept last turn', first: 'As first card', orbs3: 'With 3 orbs', cursed: 'With a Curse', switched: 'If you changed stance' }, ORB = { L: 'Lightning', F: 'Frost', D: 'Dark' };
   function vt(v, b, pre, post) {   // a number that may grow: "Deal 2, +1 per Miracle."
     b = b || 0; if (typeof v === 'number') return [pre + ' ' + Math.max(0, v + b) + post + '.']; var m = v.m == null ? 1 : v.m;
     if (KY[v.k]) return [pre + ' ' + (v.n + b) + post + '.', '+' + m + ' ' + KY[v.k] + '.'];
@@ -40,10 +40,10 @@
       case 'dmg': return vt(n, b, 'Deal', ''); case 'dmgs': return ['Deal ' + (n + (b || 0) * o[2]) + '.', 'Strength counts ' + o[2] + ' times here.'];
       case 'dmg2': return ['Deal ' + (n + (b || 0)) + ' to 1 or 2 foes.']; case 'hit': return ['Deal ' + (o[2] + (b || 0)) + ', ' + n + ' times.']; case 'hiteach': return ['Deal ' + (o[2] + (b || 0)) + ', ' + n + ' times, any foes.'];
       case 'hits': return ['One hit of ' + (o[2] + (b || 0)) + cnt(o, 'hit') + '.']; case 'rowhits': return o[1] === 'n' ? ['Deal ' + (o[2] + (b || 0)) + ' to a row, ' + o[3] + ' times.'] : ['Row: ' + (o[2] + (b || 0)) + cnt(o, 'hit') + '.'];
-      case 'row': return typeof n === 'number' ? ['Deal ' + (n + (b || 0)) + ' to a row.'] : ['Row: ' + (n.m || 1) + ' damage per ' + KT[n.k] + '.']; case 'all': return ['Deal ' + (n + (b || 0)) + ' to ALL.'];
-      case 'raw': return [n + ' damage.']; case 'rawrow': return [n + ' damage to a row.']; case 'wallop': return ['Deal ' + (n + (b || 0)) + '.', 'Block equal to HP it loses.']; case 'judge': return ['A foe with ' + n + ' HP or less dies.', 'Not a boss.'];
-      case 'copyatk': return ['Deal ' + (n + (b || 0)) + '.', 'Or repeat the last Attack this turn.']; case 'copylast': return ['Repeat the last card that cost X.']; case 'unload': return ['Throw all Shivs: each +' + n + '.']; case 'melt': return ['Remove its Block.'];
-      case 'blk': return vt(n, 0, 'Gain', ' Block'); case 'blkany': return vt(n, 0, 'Give', ' Block').concat(G && G.hs.length > 1 ? ['Any hero.'] : []); case 'dblblk': return ['Double your Block.']; case 'thornsT': return ['Foes that hit you take ' + n + '.'];
+      case 'row': return typeof n === 'number' ? ['Deal ' + (n + (b || 0)) + ' to a row.'] : KY[n.k] ? vt(n, b, 'Row: deal', '') : ['Row: ' + (n.m || 1) + ' damage per ' + KT[n.k] + '.']; case 'all': return ['Deal ' + (n + (b || 0)) + ' to ALL.'];
+      case 'raw': return [n + ' damage.']; case 'rawrow': return [n + ' damage to a row.']; case 'wallop': return ['Deal ' + (n + (b || 0)) + '.', 'Block equal to HP it loses.']; case 'judge': return ['A foe with ' + n + ' HP or less', 'drops to 0 HP.'];
+      case 'copyatk': return ['Deal ' + (n + (b || 0)) + '.', 'Or copy the last Attack', 'of another hero this turn.']; case 'copygo': return ['Copy the last Attack of another hero.']; case 'copylast': return ['Repeat the last card that cost X.']; case 'unload': return ['Throw all Shivs: each +' + n + '.']; case 'melt': return ['Remove its Block.'];
+      case 'blk': return vt(n, 0, 'Gain', ' Block'); case 'blkany': return vt(n, 0, 'Give', ' Block').concat(G && G.hs.length > 1 ? ['Any hero.'] : []); case 'dblblk': return ['Double your Block.']; case 'retort': return ['Foes about to attack you', 'take ' + n + ' per hit.']; case 'ghost': return ['Lose at most 1 HP this round.']; case 'next0': return ['Your next card costs 0.'];
       case 'str': return ['Gain ' + n + ' Strength.']; case 'strany': return ['Give ' + n + ' Strength to any hero.']; case 'strT': return vt(n, 0, 'Gain', ' Strength').concat(['Until the end of the turn.']); case 'dblStr': return ['Double your Strength.'];
       case 'vuln': return ['Vulnerable ' + n + '.']; case 'weak': return typeof n === 'number' ? ['Weak ' + n + '.'] : vt(n, 0, 'Weak', ''); case 'allst': return ['ALL foes: ' + (n === 'weak' ? 'Weak ' : 'Vulnerable ') + o[2] + '.']; case 'rowst': return ['Row: ' + (n === 'weak' ? 'Weak ' : 'Vulnerable ') + o[2] + '.'];
       case 'poison': return typeof n === 'number' ? ['Poison ' + n + '.'] : vt(n, 0, 'Poison', ''); case 'rowpoison': return ['Row: Poison ' + n + '.']; case 'poisoneach': return ['Poison 1, ' + n + ' times, any foes.']; case 'dblPoison': return [(n === 3 ? 'Triple' : 'Double') + ' its Poison.']; case 'corpse': return ['When it dies: ' + n + ' damage to its row.'];
@@ -57,9 +57,9 @@
       case 'daze': return [n + ' Dazed on your draw pile.']; case 'add': return ['Add ' + o[2] + ' ' + D.CARDS[n].name + ' to your discards.'];
       case 'chan': return ['Channel ' + ORB[n] + '.']; case 'chanX': return ['Channel 1 Lightning per energy' + (o[2] ? ', +1' : '') + '.']; case 'chandie': return ['Channel an orb by the die:', '1-2 Lightning, 3-4 Frost, 5-6 Dark.']; case 'evoke': return typeof n === 'number' ? ['Evoke an orb ' + (n === 2 ? 'twice' : 'once') + '.'] : ['Evoke an orb once per energy' + (n.n ? ', +1' : '') + '.']; case 'recur': return ['Evoke an orb, then Channel it again.'];
       case 'remorbs': return ['Remove all your orbs.'].concat(n.length ? ['Each one: ' + j(n)] : []); case 'evokeall': return ['Evoke all your orbs.', 'Each one: ' + j(n)];
-      case 'stance': return [({ w: 'Enter Wrath.', c: 'Enter Calm.', n: 'Leave your stance.' })[n]]; case 'keep': return ['Keep up to ' + n + ' card' + (n > 1 ? 's' : '') + '.']; case 'noplay': return ['No more cards this turn.']; case 'handfree': return ['Cards in hand cost 0 now.']; case 'nextfree': return ['Next Attack this turn costs 0.']; case 'onefree': return ['A card in hand costs 0.'];
+      case 'stance': return [({ w: 'Enter Wrath.', c: 'Enter Calm.', n: 'Leave your stance.' })[n]]; case 'keep': return ['Keep up to ' + n + ' card' + (n > 1 ? 's' : '') + '.']; case 'noplay': return ['No more cards this turn.']; case 'handfree': return ['Cards in hand cost 0 now.']; case 'nextfree': return ['Next Attack this turn costs 0.'];
       case 'twice': return ['Next ' + (n === 'A' ? 'Attack' : 'Skill') + ' is played ' + (o[2] === 2 ? '3 times' : 'twice') + '.']; case 'clearany': return [(G && G.hs.length > 1 ? 'Any hero: lose' : 'Lose') + ' all Weak and Vulnerable.']; case 'clearall': return ['All heroes lose Weak and Vulnerable.']; case 'clearself': return ['Lose all Weak and Vulnerable.'];
-      case 'swaprow': return G && G.hs.length > 1 ? ['You may swap rows.'] : []; case 'upghand': return ['Upgrade your hand for this fight.']; case 'choose': return ['Choose one:'].concat(o.slice(1).map(j));
+      case 'swaprow': return G && G.hs.length > 1 ? ['You may swap rows.'] : []; case 'choose': return ['Choose one:'].concat(o.slice(1).map(j));
       case 'if': return [CT[n] + ': ' + j(o[2])]; case 'ifelse': return [CT[n] + ': ' + j(o[2]), 'If not: ' + j(o[3])]; case 'ifdie': return ['Die ' + n + '-' + o[2] + ': ' + j(o[3])]; case 'ifkill': return ['If it dies: ' + j(o[1])]; case 'ifnone': return ['No Attack in hand: ' + j(o[2])];
       case 'face': return [({ S: 'Face the shield.', P: 'Face the spear: 2 Burn.', '-': 'Face neither.' })[n]].concat(n === 'S' ? ['It weakens you this turn.'] : []);
       case 'power': return PT(n, o[2]);
@@ -67,11 +67,11 @@
     return [k];
   }
   function PT(k, n) {
-    return ({ combust: ['Each turn: ' + n + ' damage to a row.'], darkbond: ['When you Exhaust: draw 1.'], scar: ['When you draw junk: draw 1.'], nopain: ['When you Exhaust: 1 Block.'], firebreath: ['Draw junk or a Curse:', n + ' damage to a row.'], metal: ['End of turn: 1 Block.'], barricade: ['Your Block stays.'], pyredance: ['When you Exhaust:', n + ' damage to a row.'], corrupt: ['Skills cost 0 and Exhaust.'], ritual: ['Start of turn: 1 Strength.'], jugg: ['When you gain Block: ' + n + ' damage.'],
-      keen: ['Shivs deal +1.'], distract: ['Once a turn, when you put', 'a token on a foe: 2 Block.'], footwork: ['Your cards give +1 Block.'], blades: ['Start of turn: ' + n + ' Shiv' + (n > 1 ? 's' : '') + '.'], noxious: ['Start of turn: Poison 1.'], noxrow: ['Start of turn: Row: Poison 1.'], plans: ['End of turn: keep up to ' + n + '.'], cuts: ['When you shuffle:', n + ' damage to a row.'], afterimg: ['When a card makes you', 'discard: 1 Block.'], envenom: ['Your hits add Poison 1.'], tools: ['Start of turn: draw 1, discard 1.'], wraith: ['Lose at most 1 HP a turn.', 'Lasts ' + n + ' turns.'],
+    return ({ combust: ['Once a turn: ' + n + ' damage to a row.'], darkbond: ['When you Exhaust: draw 1.'], scar: ['Draw Dazed, Burn or Slimed: draw 1.'], nopain: ['When you Exhaust: 1 Block.'], firebreath: ['Draw junk or a Curse:', n + ' damage to a row.'], metal: ['End of turn: 1 Block.'], barricade: ['Your Block stays.'], pyredance: ['When you Exhaust:', n + ' damage to a row.'], corrupt: ['Skills cost 0 and Exhaust.'], ritual: ['Start of turn: 1 Strength.'], jugg: ['When you gain Block: ' + n + ' damage.'],
+      keen: ['Shivs deal +1.'], distract: ['Once a turn, when you put', 'a token on a foe: 2 Block.'], footwork: ['Your cards give +1 Block.'], blades: ['Start of turn: ' + n + ' Shiv' + (n > 1 ? 's' : '') + '.'], noxious: ['Start of turn: Poison 1.'], noxrow: ['Start of turn: Row: Poison 1.'], plans: ['End of turn: keep up to ' + n + '.'], cuts: ['When you shuffle:', n + ' damage to a row.'], afterimg: ['When you discard on your turn:', '1 Block.'], envenom: ['Your hits add Poison 1.'], tools: ['Start of turn: draw 1, discard 1.'], wraith: ['Lose at most 1 HP a turn.', 'Lasts ' + n + ' turns.'],
       slots: ['+' + n + ' orb slots.'], evokeup: ['Evoked orbs give +1.'], fusion: ['1 more energy each turn.'], heat: ['Play a Power: draw ' + n + '.'], loop: ['End of turn: an orb works ' + (n > 1 ? n + ' more times.' : 'again.')], learn: ['Draw 1 more each turn.'], storm: ['Start of turn: Channel ' + n + ' Lightning.'], darkup: ['Dark orbs evoke for +' + n + '.'], buffer: ['Next HP loss is ignored' + (n > 1 ? ', ' + n + ' times.' : '.')], orbeot: ['End of turn: orbs give +1.'], echo: ['First Attack or Skill', 'each turn: played twice.'], electro: ['Lightning hits a whole row.'], staticd: ['End of turn: Lightning +' + n + '.'],
-      hymn: ['Each turn: ' + n + ' damage.', 'In Wrath +' + n + '.'], foresight: ['Before you draw: Scry ' + n + '.'], water: ['End of turn in Calm: ' + n + ' Block.'], mental: ['Change stance: ' + n + ' Block.'], nirvana: ['When you Scry: ' + n + ' Block.'], rush: ['Enter Wrath: draw ' + n + '.', 'Once a turn.'], fury: ['In Wrath hits deal +' + n + '.'], study: ['Start of turn in Calm: draw 2.'], deva: ['Start of turn: 1 Miracle.'], devotion: ['For 3 turns, start of turn:', '1 Miracle and draw 1.'], patient: ['Kept cards cost 1 less.'], omega: ['End of turn: ' + n + ' damage to a row.'],
-      mayhem: ['Start of turn: play your top card.'], cruel: ['Put tokens on a foe:', n + ' damage to it.'], bomb: ['In 3 turns: ' + n + ' damage to ALL.'] })[k] || [k];
+      hymn: ['Once a turn: ' + n + ' damage.', 'In Wrath +' + n + '.'], foresight: ['Before you draw: Scry ' + n + '.'], water: ['End of turn in Calm: ' + n + ' Block.'], mental: ['Change stance: ' + n + ' Block.'], nirvana: ['When you Scry: ' + n + ' Block.'], rush: ['Enter Wrath: draw ' + n + '.', 'Once a turn.'], fury: ['In Wrath hits deal +' + n + '.'], study: ['Start of turn in Calm: draw 2.'], deva: ['Start of turn: ' + n + ' Miracle' + (n > 1 ? 's' : '') + '.'], devotion: ['For ' + n + ' turns, start of turn:', '1 Miracle and draw 1.'], patient: ['Kept cards cost ' + n + ' less.'], omega: ['End of turn: ' + n + ' damage to a row.'],
+      mayhem: ['Start of turn: play your top card.'], cruel: ['Put tokens on a foe:', n + ' damage to it.'], bomb: ['End of the 3rd turn:', n + ' damage to ALL.'], glory: ['Your starter strikes deal +' + n + '.', 'Your starter defends give +' + n + '.'], flair: ['End of turn, empty hand:', n + ' damage to a row.'], blade: typeof n === 'number' ? ['Your starter strikes deal +' + n + '.'] : ['Your starter strikes deal', '+1 per energy spent, +' + n.n + '.'] })[k] || [k];
   }
   var RQ = { allatk: 'Only if you hold only Attacks.', onlyatk: 'Only if you hold no other Attack.', emptydraw: 'Only with an empty draw pile.', x1: 'Spend at least 1 energy.' };
   function lines(e, b) {
@@ -166,7 +166,7 @@
     for (var i = 0; i < n; i++) {
       if (!h.draw.length) { if (!h.disc.length) break; h.draw = shuffle(h.disc); h.disc = []; reshuf(h); if (G.scr !== 'battle') return got; }
       var c = h.draw.pop(), d = D.CARDS[c.id]; h.hand.push(c); got.push(c); if (c.id === 'slimed' && h.en > 0 && alive().some(function (e) { return FD(e)['void'] && e.mode; })) { h.en--; h.hand.pop(); exhaust(h, c); continue; }
-      if (d.type === 'X' || d.type === 'C') { if (h.pw.scar) n += h.pw.scar; if (h.pw.firebreath) rawRow(h.pw.firebreath); if (d.type === 'C' && own(h, 'blue-candle')) { h.hand.splice(h.hand.indexOf(c), 1); exhaust(h, c); } }
+      if (d.type === 'X' || d.type === 'C') { if (h.pw.scar && d.type === 'X') n += h.pw.scar; if (h.pw.firebreath) rawRow(h.pw.firebreath); if (d.type === 'C' && own(h, 'blue-candle')) { h.hand.splice(h.hand.indexOf(c), 1); exhaust(h, c); } }
     }
     return got;
   }
@@ -195,7 +195,7 @@
   function plusses(h, card, o) {
     var p = [], s = st(h, 'str'), t = 0, add = function (n, w) { if (n) { t += n; p.push((n > 0 ? '+' : '') + n + ' ' + w); } }; o = o || {};
     add(s * (o.sm || 1), 'Strength'); if (h.stance === 'w') add(1 + (h.pw.fury || 0), 'Wrath'); if (o.shiv) { add(h.pw.keen || 0, 'Keen Edge'); add(o.up || 0, 'Empty the Coat'); }
-    if (own(h, 'red-ox') && card && !h.fl.ox) add(1, 'Red Ox'); if (own(h, 'straw-man') && card && /-strike$/.test(card.id)) add(1, 'Straw Man'); if (own(h, 'wrist-blade') && (o.shiv || (card && card.paid === 0))) add(1, 'Wrist Blade');
+    if (own(h, 'red-ox') && card && !h.fl.ox) add(1, 'Red Ox'); if (card && /-strike$/.test(card.id) && D.CARDS[card.id].rar === 's') { if (own(h, 'straw-man')) add(1, 'Straw Man'); add(h.pw.glory || 0, 'Moment of Glory'); add(h.pw.blade || 0, 'Blade of Light'); } if (own(h, 'wrist-blade') && (o.shiv || (card && card.paid === 0))) add(1, 'Wrist Blade');
     return { n: t, p: p };
   }
   function hitEnemy(h, e, base, card, o) {
@@ -249,11 +249,11 @@
     var top = h.disc[h.disc.length - 1], T = function (t) { return h.hand.filter(function (x) { return D.CARDS[x.id].type === t; }).length; }, O = function (t) { return h.orbs.filter(function (o) { return o.k === t; }).length; };
     switch (k) {
       case 'blk': return h.blk; case 'exh': return h.exh.length; case 'atkhand': return T('A'); case 'skillhand': return T('S'); case 'strikes': return h.hand.filter(function (x) { return D.CARDS[x.id].strike; }).length; case 'shivyes': return h.shiv > 0 ? 1 : 0;
-      case 'full': return e && e.hp === e.mhp ? 1 : 0; case 'poisoned': return e && st(e, 'poison') ? 1 : 0; case 'wptok': return e ? st(e, 'weak') + st(e, 'poison') : 0; case 'orbs': return h.orbs.length; case 'types': return (O('L') ? 1 : 0) + (O('F') ? 1 : 0) + (O('D') ? 1 : 0); case 'frost': return O('F'); case 'light': return O('L');
+      case 'full': return e && e.hp === e.mhp ? 1 : 0; case 'poisoned': return e && st(e, 'poison') ? 1 : 0; case 'wptok': return e ? st(e, 'weak') + st(e, 'poison') : 0; case 'orbs': return h.orbs.length; case 'types': return (O('L') ? 1 : 0) + (O('F') ? 1 : 0) + (O('D') ? 1 : 0); case 'turn1': return G.b.turn === 1 ? 1 : 0; case 'rich': return G.gold >= 10 ? 1 : 0; case 'foes': return alive().filter(function (x) { return hitsOn(x, h); }).length; case 'frost': return O('F'); case 'light': return O('L');
       case 'mir': return h.mir; case 'x': return X || 0; case 'top0': return top && cost0(h, top) ? 1 : 0; case 'wrath': return h.stance === 'w' ? 1 : 0; case 'switched': return h.tn.sw ? 1 : 0; case 'ret': return c && c.kept ? 1 : 0; case 'othert': return h.hand.filter(function (x) { return eff(x).fl.indexOf('t') >= 0; }).length; case 'hand': return h.hand.length; case 'atk': return Math.max(0, h.tn.atk - 1);
     } return 0;
   }
-  function cond(k, h, c) { return ({ shiv: h.shiv > 0, disc: h.tn.disc > 0, wrath: h.stance === 'w', calm: h.stance === 'c', ret: !!(c && c.kept), first: h.tn.cards === 1, orbs3: h.orbs.length >= 3, cursed: h.deck.some(function (x) { return D.CARDS[x.id].type === 'C'; }) })[k]; }
+  function cond(k, h, c) { return ({ shiv: h.shiv > 0, disc: h.tn.disc > 0, wrath: h.stance === 'w', calm: h.stance === 'c', ret: !!(c && c.kept), switched: h.tn.sw > 0, first: h.tn.cards === 1, orbs3: h.orbs.length >= 3, cursed: h.deck.some(function (x) { return D.CARDS[x.id].type === 'C'; }) })[k]; }
   // ---------- frames: run(h, ops) puts ops on top of the stack, pump() works it off until it is empty or a choice is open
   function run(h, ops, o) { if (G.b && ops.length) G.b.stk.push(Object.assign({ h: G.hs.indexOf(h), ops: ops, i: 0 }, o || {})); }
   function pump() {
@@ -273,12 +273,13 @@
   function src(p) { var h = G.hs[p.h]; if (p.k === 'foe') return G.b.en; if (p.k === 'hero') return G.hs; if (p.k === 'orb') return h.orbs; if (p.k === 'opt') return p.op; return h[p.k]; }
   function okPick(p, i) {
     var a = src(p), x = a[i]; if (!x) return false; if (p.k === 'foe') return !x.dead && !(p.not && p.not.indexOf(i) >= 0); if (p.k === 'hero') return !x.dead; if (p.k === 'orb') return a.findIndex(function (o) { return o.k === x.k; }) === i; if (p.k === 'opt') return true;
-    if (p.act === 'keep') return !x.kp && eff(x).fl.indexOf('t') < 0; if (p.act === 'free1') return !x.free && eff(x).fl.indexOf('u') < 0; if (p.act === 'fetch' && p.to === 'play2') return /A|S/.test(D.CARDS[x.id].type); return true;
+    if (p.act === 'keep') return !x.kp && eff(x).fl.indexOf('t') < 0; if (p.act === 'fetch' && p.to === 'play2') return /A|S/.test(D.CARDS[x.id].type); return true;
   }
   function exec(h, o, f) {
     if (!G.b || G.scr !== 'battle') return;
     var k = o[0], n = o[1], e = f.t != null ? G.b.en[f.t] : null, X = f.X, c = f.c, i, t, many = G.hs.length > 1, card = c ? Object.assign(eff(c), { paid: f.paid }) : null, V = function (v) { return val(v, h, e, X, c); };
     if (e && e.dead && /^(dmg|dmgs|hit|hits|raw|weak|vuln|poison|dblPoison|corpse|wallop|melt)$/.test(k)) return;
+    if (k === 'disc' || k === 'redraw' || k === 'dischand') h.tn.ai = 0;   // one discard = one Block, however many cards
     switch (k) {
       case 'dmg': hitEnemy(h, e, V(n), card); break; case 'dmgs': hitEnemy(h, e, n, card, { sm: o[2] }); break;
       case 'hit': for (i = 0; i < n; i++) hitEnemy(h, e, o[2], card); break; case 'hits': for (i = 0, t = cnt(n, h, e, X, c) + (o[3] || 0); i < t; i++) hitEnemy(h, e, o[2], card); break;
@@ -286,10 +287,10 @@
       case 'dmg2': hitEnemy(h, e, n, card); if (alive().filter(function (x) { return x !== e; }).length) ask(h, 'foe', 'op', 0, 1, { op1: ['dmg', n], c: c, not: [f.t] }); break;
       case 'row': rowOf(e).forEach(function (x) { hitEnemy(h, x, V(n), card); }); break; case 'rowhits': t = n === 'n' ? o[3] : cnt(n, h, e, X, c) + (o[3] || 0); var rw = rowOf(e); for (i = 0; i < t; i++) rw.forEach(function (x) { hitEnemy(h, x, o[2], card); }); break; case 'all': alive().forEach(function (x) { hitEnemy(h, x, n, card); }); break;
       case 'raw': rawHit(e, n); break; case 'rawrow': rawRow(n, e); break; case 'wallop': t = hitEnemy(h, e, n, card); gain(h, t, 1); break; case 'melt': if (e) e.blk = 0; break;
-      case 'judge': if (e && !e.dead && e.hp <= n && !isBoss(e)) { e.blk = 0; e.h0 = 1; e.faint = 0; foeLose(e, e.hp, e.hp, 0, '', ''); } break;
+      case 'judge': if (e && !e.dead && e.hp <= n) { fx('dmg', ex(e), e.hp, '', 0, ''); killE(e); } break;
       case 'shivs': for (i = 0; i < n; i++) shivHit(h, e, 0); break; case 'unload': t = h.shiv; h.shiv = 0; for (i = 0; i < t; i++) shivHit(h, e.dead ? lowest() : e, n); break;
-      case 'copyatk': t = G.b.la; if (t && e) run(h, eff(t.c).ops, { t: f.t, X: t.X, c: t.c, a: f.a }); else hitEnemy(h, e, n, card); break; case 'copylast': t = G.b.lc; if (t && t.cost === X) run(h, eff(t.c).ops, { t: G.b.en[t.t] && !G.b.en[t.t].dead ? t.t : alive().length ? G.b.en.indexOf(lowest()) : null, X: t.X, c: t.c, a: atk0(h) }); break;
-      case 'blk': gain(h, V(n), card); break; case 'blkany': t = V(n); if (many) ask(h, 'hero', 'blk', 1, 1, { v: t, cd: card ? 1 : 0 }); else gain(h, t, card); break; case 'blkparty': if (many) aliveHs().forEach(function (x) { gain(x, o[2]); }); else gain(h, n); break; case 'dblblk': gain(h, h.blk); break; case 'thornsT': h.tT = (h.tT || 0) + n; break;
+      case 'copyatk': t = G.b.la; if (t && t.h !== G.hs.indexOf(h) && e) ask(h, 'opt', 'opt', 1, 1, { op: [[['dmg', n]], [['copygo']]], cx: sub(f) }); else hitEnemy(h, e, n, card); break; case 'copygo': t = G.b.la; if (t) run(h, eff(t.c).ops, { t: f.t, X: t.X, c: t.c, a: f.a }); break; case 'copylast': t = G.b.lc; if (t && t.cost === X) run(h, eff(t.c).ops, { t: G.b.en[t.t] && !G.b.en[t.t].dead ? t.t : alive().length ? G.b.en.indexOf(lowest()) : null, X: t.X, c: t.c, a: atk0(h) }); break;
+      case 'blk': gain(h, V(n) + glory(h, card), card); break; case 'blkany': t = V(n) + glory(h, card); if (many) ask(h, 'hero', 'blk', 1, 1, { v: t, cd: card ? 1 : 0 }); else gain(h, t, card); break; case 'blkparty': if (many) aliveHs().forEach(function (x) { gain(x, o[2]); }); else gain(h, n); break; case 'dblblk': gain(h, h.blk); break;
       case 'str': gainStr(h, n); break; case 'strT': gainStr(h, V(n), 1); break; case 'strany': if (many) ask(h, 'hero', 'str', 1, 1, { v: n }); else gainStr(h, n); break; case 'dblStr': gainStr(h, st(h, 'str')); break;
       case 'weak': case 'vuln': case 'poison': token(h, e, k, V(n)); break; case 'allst': alive().forEach(function (x) { token(h, x, n, o[2]); }); break; case 'rowst': rowOf(e).forEach(function (x) { token(h, x, n, o[2]); }); break; case 'rowpoison': rowOf(e).forEach(function (x) { token(h, x, 'poison', n); }); break;
       case 'poisoneach': if (alive().length === 1) token(h, alive()[0], 'poison', n); else { if (n > 1) run(h, [['poisoneach', n - 1]]); ask(h, 'foe', 'op', 1, 1, { op1: ['poison', 1] }); } break; case 'dblPoison': if (e) token(h, e, 'poison', st(e, 'poison') * (n - 1)); break; case 'corpse': if (e) e.corpse = Math.max(e.corpse || 0, n); break;
@@ -303,7 +304,7 @@
       case 'disc': t = Math.min(o[2], h.hand.length); if (t) ask(h, 'hand', 'disc', Math.min(n, t), t, { per: o[3] }); break; case 'exh': t = Math.min(o[2], h.hand.length); if (t) ask(h, 'hand', 'exh', Math.min(n, t), t); break;
       case 'exhnon': t = h.hand.filter(function (x) { return D.CARDS[x.id].type !== 'A'; }); h.hand = h.hand.filter(function (x) { return D.CARDS[x.id].type === 'A'; }); t.forEach(function (x) { exhaust(h, x); run(h, n); }); break;
       case 'exhhand': t = h.hand.splice(0); t.forEach(function (x) { exhaust(h, x); }); for (i = 0; i < t.length; i++) n.forEach(function (q) { exec(h, q, f); }); break; case 'exhdraw': h.draw.splice(0).forEach(function (x) { exhaust(h, x); }); break; case 'dischand': t = h.hand.filter(function (x) { return eff(x).fl.indexOf('t') < 0; }); h.hand = h.hand.filter(function (x) { return eff(x).fl.indexOf('t') >= 0; }); t.forEach(function (x) { toDisc(h, x, 1); }); break;
-      case 'top': t = Math.min(n, h.hand.length); if (t) ask(h, 'hand', 'top', t, t); break; case 'keep': t = h.hand.filter(function (x) { return !x.kp && eff(x).fl.indexOf('t') < 0; }).length; if (t) ask(h, 'hand', 'keep', 0, Math.min(n, t)); break; case 'onefree': if (h.hand.some(function (x) { return eff(x).fl.indexOf('u') < 0; })) ask(h, 'hand', 'free1', 1, 1); break;
+      case 'top': t = Math.min(n, h.hand.length); if (t) ask(h, 'hand', 'top', t, t); break; case 'keep': t = h.hand.filter(function (x) { return !x.kp && eff(x).fl.indexOf('t') < 0; }).length; if (t) ask(h, 'hand', 'keep', 0, Math.min(n, t)); break;
       case 'fetch': t = Math.min(o[2], h[n].length); if (o[3] === 'play2') t = h.draw.some(function (x) { return /A|S/.test(D.CARDS[x.id].type); }) ? 1 : 0; if (t) ask(h, n, 'fetch', t, t, { to: o[3] }); break;
       case 'top0back': if (cnt('top0', h)) h.hand.push(h.disc.pop()); break; case 'all0back': t = h.disc.filter(function (x) { return cost0(h, x); }); h.disc = h.disc.filter(function (x) { return !cost0(h, x); }); h.hand = h.hand.concat(t); break; case 'recycle': if (h.hand.length) ask(h, 'hand', 'recycle', 1, 1); break;
       case 'playtop': if (n > 1) run(h, [['playtop', n - 1, o[2]]]); t = topCard(h); if (t) playFree(h, t, o[2]); break;
@@ -313,9 +314,9 @@
       case 'remorbs': t = h.orbs.length; h.orbs = []; for (i = 0; i < t; i++) run(h, n); break; case 'evokeall': t = h.orbs.splice(0); t.forEach(function (x) { evokeOne(h, x); run(h, n); }); break;
       case 'stance': setStance(h, n); break; case 'noplay': h.tn.nop = 1; break; case 'handfree': h.hand.forEach(function (x) { x.free = 1; }); break; case 'nextfree': h.tn.nf = 1; break; case 'twice': h.tn['tw' + n] = (h.tn['tw' + n] || []).concat(o[2]); break; case 'blkkeep': h.fl.bk = 1; break;
       case 'clearany': if (many) ask(h, 'hero', 'clear', 1, 1); else { h.st.weak = 0; h.st.vuln = 0; } break; case 'clearself': h.st.weak = 0; h.st.vuln = 0; break; case 'clearall': G.hs.forEach(function (x) { x.st.weak = 0; x.st.vuln = 0; }); break;
-      case 'swaprow': if (many) ask(h, 'hero', 'swap', 0, 1); break; case 'upghand': h.hand.forEach(function (x) { if (!x.u && canUp(x)) { x.u = 1; x.tu = 1; } }); break; case 'choose': ask(h, 'opt', 'opt', 1, 1, { op: o.slice(1) }); break;
+      case 'swaprow': if (many) ask(h, 'hero', 'swap', 0, 1); break; case 'choose': ask(h, 'opt', 'opt', 1, 1, { op: o.slice(1), cx: sub(f) }); break; case 'next0': h.tn.nc = 0; break; case 'retort': alive().forEach(function (x) { t = hitsOn(x, h) * n; if (t) rawHit(x, t); }); break;
       case 'if': if (cond(n, h, c)) run(h, o[2], sub(f)); break; case 'ifelse': run(h, cond(n, h, c) ? o[2] : o[3], sub(f)); break; case 'ifdie': if (G.b.die >= n && G.b.die <= o[2]) run(h, o[3], sub(f)); break; case 'ifkill': if (e && e.dead) run(h, n); break; case 'ifnone': if (!cnt(n === 'A' ? 'atkhand' : 'skillhand', h)) run(h, o[2]); break;
-      case 'power': h.pw[n] = (h.pw[n] || 0) + o[2]; if (n === 'bomb') h.pw.bombT = 3; fx('buff', hx(h), o[2], 'power'); break; case 'pots': for (i = 0; i < n; i++) gainPot(); break; case 'setdie': break;
+      case 'power': t = V(o[2]); h.pw[n] = (h.pw[n] || 0) + t; if (n === 'bomb') h.pw.bombT = 3; fx('buff', hx(h), t, 'power'); break; case 'pots': for (i = 0; i < n; i++) gainPot(); break; case 'setdie': break;
       // round machinery
       case 'reset': resetTurn(h); break; case 'hand5': draw(h, 5 + (own(h, 'gale-cloak') ? 1 : 0) + (h.pw.learn || 0)); if (G.b) fx('turn', hx(h), G.b.turn); break; case 'die': G.b.die = G.lucky ? 6 : ri(6) + 1; G.lucky = 0; fx('die', '', G.b.die); G.b.dw = dieMoves().length ? 1 : 0; break; case 'plans': alive().forEach(plan); alive().forEach(function (x) { var cf = FD(x).conf, t = cf && foeHero(x); if (t) t.tn.nc = cf[Math.floor((G.b.die - 1) / 2)]; }); break; case 'facing': facing(h); break; case 'face': face(h, n); break; case 'sot': sot(h); break; case 'dierel': dieRel(h); break; case 'again': again(h, n); break; case 'eot': eot(h); break; case 'eot2': eot2(h); break;
     }
@@ -327,6 +328,9 @@
   }
   function face(h, k) { h.face = k; if (k === 'P') { addJunk(h, 'burn', 2, 'disc'); fx('add', hx(h), 2, 'Burn'); return; } if (k !== 'S') return; var e = alive().filter(function (x) { return FD(x).facing === 'S'; })[0]; if (!e) return; if (e.i === 0) h.en = Math.max(0, h.en - 1); else if (e.i === 1) h.tn.nod = 1; else h.fl.zero = 1; }
   function sub(f) { return { t: f.t, X: f.X, c: f.c, a: f.a, paid: f.paid }; }
+  function glory(h, card) { return card && h.pw.glory && /-defend$/.test(card.id) ? h.pw.glory : 0; }
+  // how many hits this foe is about to land on this hero
+  function hitsOn(x, h) { var it = x.intent; if (!it || !it.atk || (it.guard && !(x.blk > 0))) return 0; var me = isBoss(x) || foeHero(x) === h; if (it.face) return h.face === FD(x).facing ? it.hits || 1 : 0; return (it.all || me ? it.hits || 1 : 0) + (it.then && (it.then.all || me) ? 1 : 0); }
   function atk0(h) { return { weak: st(h, 'weak') > 0, vt: {}, any: 0 }; }
   function shivHit(h, e, up) { if (!e || e.dead) return; var k = ATK, at = ATK = atk0(h); h.tn.atk++; hitEnemy(h, e, 1, null, { shiv: 1, up: up }); ATK = k; endAtk(h, at); check(); }
   function healH(h, n) { if (h.dead) return; var m = own(h, 'pain-mark') ? Math.min(6, h.mhp) : h.mhp, a = Math.min(n, Math.max(0, m - h.hp)); h.hp += a; if (a) fx('heal', hx(h), a); return a; }
@@ -337,8 +341,8 @@
     if (i < 0) { G.b.pk = null; if (p.k === 'draw') { shuffle(h.draw); reshuf(h); } return; } x = a[i]; p.n++; var end = p.n >= p.max, op = null;
     if (p.act === 'op') { G.b.pk = null; run(h, [p.op1], { t: i, c: p.c, a: p.op1[0] === 'dmg' ? atk0(h) : undefined }); return; }
     if (p.k === 'hero') { G.b.pk = null; if (p.act === 'blk') gain(x, p.v, p.cd && x === h); else if (p.act === 'str') gainStr(x, p.v); else if (p.act === 'draw') draw(x, p.v); else if (p.act === 'nrg') gainEn(x, p.v); else if (p.act === 'heal') healH(x, p.v); else if (p.act === 'clear') { x.st.weak = 0; x.st.vuln = 0; } else if (p.act === 'swap') { var r = x.row; x.row = h.row; h.row = r; alive().forEach(function (e) { if (e.intent) e.intent.tg = G.hs.indexOf(foeHero(e)); }); } return; }
-    if (p.k === 'orb') { G.b.pk = null; evokeN(h, i, p.v, p.re); return; } if (p.k === 'opt') { G.b.pk = null; run(h, p.op[i]); return; }
-    if (p.act === 'keep') { x.kp = 1; if (end) G.b.pk = null; return; } if (p.act === 'free1') { x.free = 1; G.b.pk = null; return; }
+    if (p.k === 'orb') { G.b.pk = null; evokeN(h, i, p.v, p.re); return; } if (p.k === 'opt') { G.b.pk = null; run(h, p.op[i], p.cx); return; }
+    if (p.act === 'keep') { x.kp = 1; if (end) G.b.pk = null; return; }
     a.splice(i, 1); if (end) G.b.pk = null;
     if (p.act === 'disc') { toDisc(h, x, 1); op = p.per; } else if (p.act === 'exh') exhaust(h, x); else if (p.act === 'top') h.draw.push(x); else if (p.act === 'recycle') { var e = eff(x); exhaust(h, x); if (e.cost === 'X') gainEn(h, h.en); else if (e.cost > 0) gainEn(h, e.cost); }
     else if (p.act === 'fetch') { if (p.k === 'draw' && end) { shuffle(h.draw); reshuf(h); } if (p.to === 'top') h.draw.push(x); else if (p.to === 'play2') playFree(h, x, 0, 1); else { if (p.to === 'free') x.free = 1; if (p.to === 'keep') x.kp = 1; h.hand.push(x); } }
@@ -392,12 +396,12 @@
   var exec0 = exec; exec = function (h, o, f) { if (o[0] === 'as') { if (!G.hs[o[1]].dead) run(G.hs[o[1]], o[2]); } else if (o[0] === 'go') { nextTurn(); } else exec0(h, o, f); };
   function resetTurn(h) {
     h.fl.zero = 0;
-    var left = own(h, 'frozen-milk') && G.b.turn > 1 ? h.en : 0, boss = 0; h.rel.forEach(function (r) { boss += D.RELICS[r].en || 0; }); h.en = Math.min(CAP.en, 3 + boss + (h.pw.fusion || 0) + left); h.tn = tn0(); h.rl = 0; h.gh = 0; h.tT = 0; if (own(h, 'pain-mark') && h.hp > 6) h.hp = 6;
+    var left = own(h, 'frozen-milk') && G.b.turn > 1 ? h.en : 0, boss = 0; h.rel.forEach(function (r) { boss += D.RELICS[r].en || 0; }); h.en = Math.min(CAP.en, 3 + boss + (h.pw.fusion || 0) + left); h.tn = tn0(); h.rl = 0; h.gh = 0; if (own(h, 'pain-mark') && h.hp > 6) h.hp = 6;
   }
   // start of the turn after the die: powers first, then (round 1) the start-of-fight relics
   function sot(h) {
     var p = h.pw, o = []; if (p.ritual) o.push(['str', p.ritual]); if (p.blades) o.push(['shiv', p.blades]); if (p.noxious) o.push(['foe', ['poison', p.noxious]]); if (p.noxrow) o.push(['rowpoison', p.noxrow]); if (p.study && h.stance === 'c') o.push(['draw', p.study]); if (p.tools) o.push(['draw', p.tools], ['disc', p.tools, p.tools]);
-    if (p.storm) for (var i = 0; i < p.storm; i++) o.push(['chan', 'L']); if (p.deva) o.push(['mir', p.deva]); if (p.devotion) { o.push(['mir', 1], ['draw', 1]); if (!--p.devotion) delete p.devotion; } if (p.mayhem) o.push(['playtop', p.mayhem, 0]); if (p.wraith && h.wr) { if (!--p.wraith) delete p.wraith; } h.wr = p.wraith ? 1 : 0; if (p.bomb) { if (!--p.bombT) { o.push(['bombs', p.bomb]); } }
+    if (p.storm) for (var i = 0; i < p.storm; i++) o.push(['chan', 'L']); if (p.deva) o.push(['mir', p.deva]); if (p.devotion) { o.push(['mir', 1], ['draw', 1]); if (!--p.devotion) delete p.devotion; } if (p.mayhem) o.push(['playtop', p.mayhem, 0]); if (p.wraith && h.wr) { if (!--p.wraith) delete p.wraith; } h.wr = p.wraith ? 1 : 0;
     if (G.b.turn === 1) h.rel.forEach(function (r) { var d = D.RELICS[r]; if (d.sc) { o.push(['relfx', r]); o = o.concat(d.sc); } }); run(h, o.map(function (x) { return x; }));
   }
   var exec1 = exec; exec = function (h, o, f) { if (o[0] === 'relfx') rel(h, o[1]); else if (o[0] === 'bombs') { alive().forEach(function (e) { rawHit(e, o[1]); }); if (h.pw) { delete h.pw.bomb; delete h.pw.bombT; } } else exec1(h, o, f); };
@@ -407,12 +411,16 @@
   function nextTurn() { var c = -1; G.hs.forEach(function (h, i) { if (c < 0 && !h.dead && !h.done) c = i; }); if (c >= 0) { G.b.cur = c; return; } poisonTick(); if (G.scr !== 'battle') return; alive().forEach(function (e) { if (e.beat) aliveHs().forEach(function (h) { if (G.scr !== 'battle') return; fx('hitme', hx(h), e.beat, 'beat'); hurtHero(h, e.beat); }); }); if (G.scr !== 'battle') return; G.b.ph = 'e'; G.b.cur = -1; order(); }
   function eot(h) {
     var p = h.pw, o = [], k; h.orbs.slice().forEach(function (x) { orbEnd(h, x); }); if (p.loop && h.orbs.length) { var b = h.orbs.filter(function (x) { return x.k !== 'D'; })[0]; for (k = 0; b && k < p.loop; k++) orbEnd(h, b); }
-    if (G.scr !== 'battle') return; if (p.metal) gain(h, p.metal); if (p.water && h.stance === 'c') gain(h, p.water); if (p.combust) rawRow(p.combust); if (G.scr === 'battle' && p.hymn) rawHit(lowest(), p.hymn * (h.stance === 'w' ? 2 : 1)); if (G.scr === 'battle' && p.omega) rawRow(p.omega);
+    if (G.scr !== 'battle') return; if (p.metal) gain(h, p.metal); if (p.water && h.stance === 'c') gain(h, p.water); powUses(h).forEach(function (k) { o = o.concat(powOps(h, k)); }); if (p.omega) o.push(aim(['rawrow', p.omega])); if (p.flair && !h.hand.length) o.push(aim(['rawrow', p.flair])); if (p.bomb && !--p.bombT) o.push(['bombs', p.bomb]);
     if (G.scr !== 'battle') return; h.rel.forEach(function (r) { if (D.RELICS[r].eot) { rel(h, r); o = o.concat(D.RELICS[r].eot); } }); if (own(h, 'dull-rock') && !h.blk) { rel(h, 'dull-rock'); o.push(['blk', 1]); } run(h, o);
   }
+  // Powers that work once a turn when their hero wants (the end of the turn does what is left), and end-of-turn damage: the player aims
+  function aim(op) { return op[0] === 'rawrow' && rowsUp() < 2 ? op : ['foe', op]; }
+  function powUses(h) { return ['combust', 'hymn'].filter(function (k) { return h.pw[k] && !h.tn['p' + k]; }); }
+  function powOps(h, k) { h.tn['p' + k] = 1; return [aim(k === 'combust' ? ['rawrow', h.pw.combust] : ['raw', h.pw.hymn * (h.stance === 'w' ? 2 : 1)])]; }
   function eot2(h) {
     var hi = hx(h); if (h.stance === 'w') { fx('hitme', hi, 1, 'wrath'); hurtHero(h, 1); }
-    h.hand.slice().forEach(function (c) { var q = D.CARDS[c.id].eot; if (!q || h.dead || G.scr !== 'battle') return; if (q.dmg) { fx('hitme', hi, q.dmg, 'burn'); hurtHero(h, q.dmg); } if (q.hp) { fx('hitme', hi, q.hp, 'price'); loseHp(h, q.hp); } if (q.weak) addSt(h, 'weak', q.weak); if (q.vuln) addSt(h, 'vuln', q.vuln); }); if (G.scr !== 'battle') return;
+    h.hand.slice().forEach(function (c) { var q = D.CARDS[c.id].eot; if (!q || h.dead || G.scr !== 'battle' || (q.few && h.hand.length > q.few)) return; if (q.blk) h.blk = Math.max(0, h.blk - q.blk); if (q.dmg) { fx('hitme', hi, q.dmg, 'burn'); hurtHero(h, q.dmg); } if (q.hp) { fx('hitme', hi, q.hp, 'price'); loseHp(h, q.hp); } if (q.weak) addSt(h, 'weak', q.weak); if (q.vuln) addSt(h, 'vuln', q.vuln); }); if (G.scr !== 'battle') return;
     var keep = []; h.hand.splice(0).forEach(function (c) { var fl = eff(c).fl; delete c.free; delete c.kept; if (c.kp || fl.indexOf('t') >= 0) { delete c.kp; c.kept = 1; keep.push(c); } else if (fl.indexOf('e') >= 0) exhaust(h, c); else h.disc.push(c); }); if (G.scr !== 'battle') return; h.hand = keep.concat(h.hand); if (h.sT) { h.st.str = Math.max(0, st(h, 'str') - h.sT); h.sT = 0; } h.done = 1; nextTurn();
   }
   function poisonTick() { alive().forEach(function (e) { var p = st(e, 'poison'); if (G.scr === 'battle' && !e.dead && p > 0) foeLose(e, p, p, 0, '', 'poison'); }); check(); }   // end of the heroes' turn: 1 HP per token, Block does not help, tokens stay
@@ -458,7 +466,7 @@
   // ---------- play
   function cost(h, c) {
     var e = eff(c); if (e.cost === 'X') return h.en; if (e.cost < 0) return e.cost; if (h.tn.nc != null) return h.tn.nc; if (c.free) return 0; if (h.pw.corrupt && e.type === 'S') return 0; if (h.tn.nf && e.type === 'A') return 0; var n = e.cost, m = e.cm;
-    if (m) { if (m[0] === 'powers') n -= Object.keys(h.pw).length; else if (h.fl.lost) n = m[1]; } if (h.pw.patient && c.kept) n--; return Math.max(0, n);
+    if (m) { if (m[0] === 'powers') n -= Object.keys(h.pw).length; else if (h.fl.lost) n = m[1]; } if (h.pw.patient && c.kept) n -= h.pw.patient; return Math.max(0, n);
   }
   function req(h, c, e) { var o = h.hand.filter(function (x) { return x !== c; }); return !e.req || (e.req === 'allatk' ? o.every(function (x) { return D.CARDS[x.id].type === 'A'; }) : e.req === 'onlyatk' ? o.every(function (x) { return D.CARDS[x.id].type !== 'A'; }) : e.req === 'emptydraw' ? !h.draw.length : h.en > 0); }
   function limit(h) { var n = 99; alive().forEach(function (e) { var l = FD(e).limit; if (l) n = l[Math.max(0, e.i) % l.length]; }); return n; }
@@ -469,7 +477,7 @@
   function playFree(h, c, exh, tw) { var e = eff(c); if (e.fl.indexOf('u') >= 0) { h.disc.push(c); return; } if (e.req && !req(h, c, e)) { h.disc.push(c); return; } fx('play', hx(h), -1, c.id); go(h, c, e, e.tgt || e.row ? (alive().length ? G.b.en.indexOf(lowest()) : null) : null, e.cost === 'X' ? h.en : null, 0, exh, tw); if (e.cost === 'X') h.en = 0; }
   // copies are played first, the card itself last; one "play it again" effect per card
   function go(h, c, e, t, X, paid, exh, tw) {
-    var T = h.tn, q = T['tw' + e.type], times = tw || 0; T.cards++; if (e.type === 'A') { T.atk++; G.b.la = { c: { id: c.id, u: c.u }, X: X }; } if (!times && q && q.length) times = q.shift(); if (!times && h.pw.echo && /A|S/.test(e.type) && !T.ec) { T.ec = 1; times = 1; }
+    var T = h.tn, q = T['tw' + e.type], times = tw || 0; T.cards++; if (e.type === 'A') { T.atk++; if (!/copyatk/.test(JSON.stringify(e.ops))) G.b.la = { c: { id: c.id, u: c.u }, X: X, h: G.hs.indexOf(h) }; } if (!times && q && q.length) times = q.shift(); if (!times && h.pw.echo && /A|S/.test(e.type) && !T.ec) { T.ec = 1; times = 1; }
     if (/A|S/.test(e.type) && !/copylast/.test(JSON.stringify(e.ops))) G.b.lc = { c: { id: c.id, u: c.u }, X: X, cost: Math.max(0, paid), t: t };
     run(h, e.ops.length ? e.ops : [['nop']], { t: t, X: X, c: c, paid: paid, a: atk0(h), fin: 1, exh: exh }); for (var i = 0; i < times; i++) run(h, e.ops, { t: t, X: X, c: c, paid: paid, a: atk0(h) });
     if (e.type === 'P') { if (own(h, 'mummy-hand') && !h.fl.mh) { h.fl.mh = 1; rel(h, 'mummy-hand'); gainEn(h, 2); } if (own(h, 'feather-urn')) { rel(h, 'feather-urn'); gain(h, 1); } if (h.pw.heat) draw(h, h.pw.heat); }
@@ -584,7 +592,7 @@
       if (p) { src(p).forEach(function (x, i) { if (okPick(p, i)) m.push({ t: 'ch', i: i }); }); if (p.n >= p.min || !m.length) m.push({ t: 'ch', i: -1 }); return m; }
       if (G.b.cur < 0) return m; var h = G.hs[G.b.cur], hi = G.b.cur, al = []; G.b.en.forEach(function (e, i) { if (!e.dead) al.push(i); });
       h.hand.forEach(function (c, i) { if (!canPlay(h, c)) return; if (eff(c).tgt) al.forEach(function (t) { m.push({ t: 'play', h: hi, c: i, e: t }); }); else m.push({ t: 'play', h: hi, c: i }); }); if (h.shiv && !h.tn.nop) al.forEach(function (t) { m.push({ t: 'shiv', e: t }); });
-      G.pots.forEach(function (p, i) { var P = D.POTIONS[p]; if (P.auto || p === 'fortune-die') return; if (P.tgt) al.forEach(function (t) { m.push({ t: 'pot', p: i, e: t }); }); else m.push({ t: 'pot', p: i }); }); if (h.mir > 0) m.push({ t: 'mir' }); if (h.cub > 0) m.push({ t: 'cube' }); m = m.concat(useMoves(h, hi)); G.hs.forEach(function (x, i) { if (i !== hi && !x.dead && !x.done) m.push({ t: 'swap', h: i }); }); m.push({ t: 'end' });
+      G.pots.forEach(function (p, i) { var P = D.POTIONS[p]; if (P.auto || p === 'fortune-die') return; if (P.tgt) al.forEach(function (t) { m.push({ t: 'pot', p: i, e: t }); }); else m.push({ t: 'pot', p: i }); }); if (h.mir > 0) m.push({ t: 'mir' }); if (h.cub > 0) m.push({ t: 'cube' }); m = m.concat(useMoves(h, hi)); powUses(h).forEach(function (k) { m.push({ t: 'pw', k: k }); }); G.hs.forEach(function (x, i) { if (i !== hi && !x.dead && !x.done) m.push({ t: 'swap', h: i }); }); m.push({ t: 'end' });
     }
     else if (G.scr === 'reward') {
       var r = G.rw; r.pots.forEach(function (p, i) { if (!r.took['p' + i] && G.pots.length < G.pslots) m.push({ t: 'takepot', i: i }); }); (r.relics || []).forEach(function (id, i) { if (!r.took.relic && !r.took['r' + i]) m.push({ t: 'relic', i: i }); });
@@ -601,8 +609,8 @@
     var js = JSON.stringify(mv); if (!validMoves().some(function (v) { return JSON.stringify(v) === js; })) return false; var h;
     switch (mv.t) {
       case 'go': enterNode(mv.n); break; case 'play': play(mv.h, mv.c, mv.e); break; case 'pot': usePot(mv.p, mv.e); break; case 'td': doTd(mv); break; case 'dm': dieMove(mv); pump(); break; case 'ch': choose(mv.i); check(); pump(); break;
-      case 'shiv': h = G.hs[G.b.cur]; h.shiv--; fx('play', 'h' + G.b.cur, -1, 'shiv', mv.e); shivHit(h, G.b.en[mv.e], 0); pump(); break; case 'mir': h = G.hs[G.b.cur]; h.mir--; h.en++; fx('buff', 'h' + G.b.cur, 1, 'nrg'); break; case 'cube': h = G.hs[G.b.cur]; h.cub--; gainEn(h, 1); break; case 'use': h = G.hs[mv.h]; h.used[mv.r] = 1; rel(h, mv.r); run(h, D.RELICS[mv.r].use); pump(); break; case 'swap': G.b.cur = mv.h; break;
-      case 'scry': h = G.hs[G.b.pk.h]; var n = G.b.pk.n, top = h.draw.splice(h.draw.length - n, n).reverse(), kept = []; G.b.pk = null; top.forEach(function (c, i) { if (mv.keep.indexOf(i) >= 0) kept.push(c); else { var os = eff(c).os; h.disc.push(c); if (os && alive().length) run(h, [['dmg', os]], { t: G.b.en.indexOf(lowest()), c: c, a: atk0(h) }); } }); h.draw = h.draw.concat(kept.reverse()); pump(); break;
+      case 'shiv': h = G.hs[G.b.cur]; h.shiv--; fx('play', 'h' + G.b.cur, -1, 'shiv', mv.e); shivHit(h, G.b.en[mv.e], 0); pump(); break; case 'mir': h = G.hs[G.b.cur]; h.mir--; h.en++; fx('buff', 'h' + G.b.cur, 1, 'nrg'); break; case 'cube': h = G.hs[G.b.cur]; h.cub--; gainEn(h, 1); break; case 'use': h = G.hs[mv.h]; h.used[mv.r] = 1; rel(h, mv.r); run(h, D.RELICS[mv.r].use); pump(); break; case 'swap': G.b.cur = mv.h; break; case 'pw': h = G.hs[G.b.cur]; run(h, powOps(h, mv.k)); pump(); break;
+      case 'scry': h = G.hs[G.b.pk.h]; var n = G.b.pk.n, top = h.draw.splice(h.draw.length - n, n).reverse(), kept = []; G.b.pk = null; top.forEach(function (c, i) { if (mv.keep.indexOf(i) >= 0) kept.push(c); else { var os = eff(c).os; h.disc.push(c); if (os && alive().length) { h.tn.cards++; h.tn.atk++; } if (os && alive().length) run(h, [['dmg', os]], { t: G.b.en.indexOf(lowest()), c: c, a: atk0(h) }); } }); h.draw = h.draw.concat(kept.reverse()); pump(); break;
       case 'end': h = G.hs[G.b.cur]; run(h, (h.pw.plans ? [['keep', h.pw.plans]] : []).concat([['eot'], ['eot2']])); pump(); break;
       case 'takepot': G.pots.push(G.rw.pots[mv.i]); G.rw.took['p' + mv.i] = 1; break;
       case 'relic': var w = G.rw, o = w.took.rn || 0, to = w.boss || G.cyr ? o : mv.i % G.hs.length; w.took['r' + mv.i] = 1; w.took.rn = o + 1; if (w.took.rn >= w.nrel) w.took.relic = 1; gainRelic(w.relics[mv.i], to); break;
