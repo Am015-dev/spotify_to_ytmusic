@@ -235,18 +235,18 @@
     {
      "what": "Status cards (two-sided: burn or slime)",
      "published": 36,
-     "ours": 0,
-     "state": "part",
+     "ours": 36,
+     "state": "in",
      "source": "BOOK",
-     "note": "the effects exist, but the game makes them without a supply limit; no test of the number"
+     "note": "test: rules-test.js \"10 Daze and 36 Status cards in the box\""
     },
     {
      "what": "Daze cards",
      "published": 10,
-     "ours": 0,
-     "state": "part",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK",
-     "note": "effect exists, no supply limit of 10; no test"
+     "note": "test: rules-test.js \"10 Daze and 36 Status cards in the box\""
     },
     {
      "what": "First-encounter cards",
@@ -894,10 +894,9 @@
     },
     {
      "rule": "Tokens gained from another hero follow that hero's rules; their limit is shared by all players",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "poison limit is shared and tested; shiv and miracle limits are per hero"
+     "state": "in",
+     "test": "rules-test.js \"Shivs and Miracles are one supply for the table\"",
+     "source": "BOOK"
     },
     {
      "rule": "Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk",
