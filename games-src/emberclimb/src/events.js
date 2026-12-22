@@ -1,64 +1,71 @@
-// Emberclimb events: 50 cards as published (act 1 / 2 / 3: 12 / 14 / 11, plus 6 / 5 / 2 from ascension 3). Every hero chooses one option. pub as in cards.js.
-// do keys: gold, hp, heal, full, relic, card, ucard, rare, cless, rnd (top cards of the reward deck), pot, curse, upg, rem, xform, decurse, upgs / rems (a starter strike),
-// lib (1 of 5 cards), sellrelic, giverelic, givepot, fight 'm' | 'e' | 'b1' (extra reward), shop, boss (walk to the boss), roll: six results of the die. need: gold | relic | pot | curse
+// Emberclimb events: 41 different cards, 51 in the three decks as in the box (act 1 / 2 / 3: 12 / 14 / 12, plus 6 / 5 / 2 from ascension 3; one needs the colourless cards).
+// Effects and numbers are the published ones, names, sentences and pictures ours. Every hero chooses one option, except party cards (one choice for all). pub as in cards.js.
+// option: do = what happens, pre = the same before a roll, roll = six results of the die, need + cost = what it takes (gold | relic | pot | ur | mask), ask = the player picks what to
+//   give, after = the player gives a relic afterwards, two = a second, different option may follow, others / oc = one option per other hero / other class, rr = the relic drawn blind.
+// do keys: gold, allgold, hp, hpp (1 more per hero who chose this before), heal, full, relic, card, rare, cless, rnd (top cards of the reward deck), rnd1r (top rare), ocard (another
+//   class), pot, curse, decurse, upg, rupg (at random), upgs / upgd / rems (a starter strike / defend), rem, bon (what the removed card pays), fall (one of three), remu (uncommon or
+//   rare), xform, lose, price (gold for the lost relic), swapc, lib (1 of 5 cards), giverelic (at random), fight 'm' | 'e' | 'b1', shop, fly (any higher room), more (again or leave), one
 (function () {
   var E = {};
-  function e(act, id, name, q, art, o, pub, img, asc) { E[id] = { name: name, act: act, q: q, art: art, o: o, pub: pub == null ? 1 : pub, img: img, asc: asc || 0 }; }
-  function o(t, d, need, n) { var x = { t: t }; if (d && d.roll) x.roll = d.roll; else x.do = d || {}; if (d && d.roll && d.hp) x.pre = { hp: d.hp }; if (need) x.need = need; if (need === 'gold') x.cost = n; return x; }
-  var LEAVE = o('Leave', {});
+  function e(act, id, name, q, art, o, x) { E[id] = Object.assign({ name: name, act: act, q: q, art: art, o: o, pub: 1 }, x || {}); }
+  function o(t, d, x) { return Object.assign({ t: t, do: d || {} }, x || {}); }
+  function pay(n, t, d, x) { return o('Pay ' + n + ' gold: ' + t, d, Object.assign({ need: 'gold', cost: n }, x || {})); }
+  function R(a, b, c) { return [a, a, b, b, c, c]; }
+  var LEAVE = o('Leave', {}), CU = { curse: 1 }, BET = [{}, {}, {}, { gold: 6 }, { gold: 6 }, { gold: 6 }];
   // act 1
-  e(1, 'ember-shrine', 'Ember Shrine', 'A shrine hums with warm light.', 'small stone shrine with floating embers', [o('Pray: remove a card', { rem: 1 }), o('Cleanse: remove all your Curses', { decurse: 1 })]);
+  e(1, 'three-doors', 'Three Doors', 'Three small doors. Only one will open.', 'three small doors in one stone wall', [o('Remove a card', { rem: 1 }), o('Transform a card', { xform: 1 }), o('Upgrade a card', { upg: 1 })], { img: 'event-ember-shrine' });
+  e(1, 'golden-idol', 'Golden Idol', 'It sits on a trap. The trap gets worse each time.', 'small golden idol on a stone plinth with cracks', [o('Grab: a relic. Lose 1 HP, +1 per hero before you', { relic: 1, hp: -1, hpp: 1 }), LEAVE]);
+  e(1, 'bone-fire', 'Bone Fire', 'Little spirits dance and hold out their hands.', 'small spirits around a white fire', [o('Offer a card. Uncommon: heal 3. Rare: heal fully. Curse: lose 1 HP', { rem: 1, bon: 1 })]);
+  e(1, 'ash-library', 'Ash Library', 'Half-burnt books line the walls.', 'tall scorched bookshelves with drifting pages', [o('Read: choose 1 of 5 cards', { lib: 1 }), o('Sleep: heal 3', { heal: 3 })]);
+  e(1, 'harvest-table', 'Harvest Table', 'A full table. Every seat holds something else.', 'long table with bread, fruit and a covered box', [o('Eat: heal 2', { heal: 2 }), o('Sharpen: upgrade a starter strike', { upgs: 1 }), o('Open the box: a relic and a Curse', { relic: 1, curse: 1 }), o('Clear up: remove a starter strike', { rems: 1 })], { uniq: 1 });
+  e(1, 'wind-wheel', 'Wheel of Wind', 'Spin it. Everybody does.', 'big painted wheel in the wind', [o('Spin: 1 heal fully, 2 a Curse, 3 remove a card, 4 a relic, 5 4 gold, 6 lose 2 HP', {}, { roll: [{ full: 1 }, CU, { rem: 1 }, { relic: 1 }, { gold: 4 }, { hp: -2 }] })]);
   e(1, 'mirror-pool', 'Mirror Pool', 'Your reflection offers a trade.', 'still dark pond reflecting a different sky', [o('Reach in: transform a card', { xform: 1 }), o('Dive: transform 2 cards, gain a Curse', { xform: 2, curse: 1 })]);
-  e(1, 'stranded-caravan', 'Stranded Caravan', 'A broken cart, a still guard. Something moves inside.', 'wrecked merchant cart in a forest road', [o('Search and roll: 1-2 an elite fight, 3-4 2 gold, 5-6 a relic', { roll: [{ fight: 'e' }, { fight: 'e' }, { gold: 2 }, { gold: 2 }, { relic: 1 }, { relic: 1 }] }), LEAVE], 1);
-  e(1, 'harvest-table', 'Harvest Table', 'A full table and nobody near it.', 'long table with bread, fruit and a covered box', [o('Eat: heal 2', { heal: 2 }), o('Sharpen: upgrade a starter strike', { upgs: 1 }), o('Open the box: a relic and a Curse', { relic: 1, curse: 1 }), o('Clear up: remove a starter strike', { rems: 1 })], 1);
-  e(1, 'whispering-well', 'Whispering Well', 'It wants a little blood.', 'old stone well with blue mist and a coin', [o('Lose 1 HP and roll: 1-2 nothing, 3-4 2 gold, 5-6 a relic', { hp: -1, roll: [{}, {}, { gold: 2 }, { gold: 2 }, { relic: 1 }, { relic: 1 }] }), LEAVE], 1);
-  e(1, 'ash-library', 'Ash Library', 'Half-burnt books line the walls.', 'tall scorched bookshelves with drifting pages', [o('Read: choose 1 of 5 cards', { lib: 1 }), o('Sleep: heal 3', { heal: 3 })], 1);
-  e(1, 'kind-pilgrim', 'Kind Pilgrim', 'A pilgrim shares the fire.', 'hooded pilgrim at a small campfire offering bread', [o('Listen: upgrade a card', { upg: 1 }), o('Confess: remove a card', { rem: 1 })], 1);
-  e(1, 'sudden-fight', 'Not Alone', 'Eyes in the dark. Too late to turn back.', 'pairs of glowing eyes in a black corridor', [o('Fight', { fight: 'm' })], 1);
-  e(1, 'wandering-tinker', 'Wandering Tinker', 'A tinker opens the cart.', 'cheerful tinker with a cart of pots and gadgets', [o('Trade', { shop: 1 })], 1);
-  e(1, 'stone-face', 'Stone Face', 'A giant stone mouth waits.', 'giant carved stone head with an open mouth', [o('Step in: heal fully, then lose 2 HP', { full: 1, hp: -2 }), o('Give a relic: gold for its price', { sellrelic: 1 }, 'relic'), LEAVE], 1);
-  e(1, 'forge-spirit', 'Forge Spirit', 'A spirit offers to hammer a card.', 'glowing figure of flame standing at an anvil', [o('Forge: upgrade a card', { upg: 1 }), o('Feed the fire: a relic and a Curse', { relic: 1, curse: 1 })], 'n');
-  e(1, 'golden-idol', 'Golden Idol', 'A golden idol sits on a trap.', 'small golden idol on a stone plinth with cracks', [o('Grab it: 4 gold and a Curse', { gold: 4, curse: 1 }), o('Grab carefully: 3 gold, lose 1 HP', { gold: 3, hp: -1 }), LEAVE], 0);
+  e(1, 'kind-pilgrim', 'Kind Pilgrim', 'Kind, but not for free.', 'hooded pilgrim at a small campfire offering bread', [pay(1, 'heal 3', { heal: 3 }), pay(2, 'upgrade a card', { upg: 1 }), pay(3, 'remove a card', { rem: 1 }), LEAVE]);
+  e(1, 'bad-water', 'Bubbling Bowls', 'Somebody left the bottles open.', 'green water in a stone bowl', [o('Take a potion each, then roll: 4-6 one more', { pot: 1 }, { roll: [{}, {}, {}, { one: { pot: 1 } }, { one: { pot: 1 } }, { one: { pot: 1 } }] })], { party: 1 });
+  e(1, 'ember-shrine', 'Ember Shrine', 'A shrine hums with warm light.', 'small stone shrine with floating embers', [o('Pray: upgrade a card', { upg: 1 }), o('Bleed: upgrade 2 random cards, lose 2 HP', { rupg: 2, hp: -2 })]);
+  e(1, 'toll-gate', 'Winged Gate', 'Stone wings, loose coins.', 'gate with a sleepy guard', [o('Pray: remove a card, lose 2 HP', { rem: 1, hp: -2 }), o('Pick the coins: 2 gold', { gold: 2 })]);
+  e(1, 'forge-spirit', 'Forge Spirit', 'A spirit offers to hammer a card.', 'glowing figure of flame standing at an anvil', [o('Dig in the scrap: a relic. Roll 1-3: a Curse', {}, { pre: { relic: 1 }, roll: [CU, CU, CU, {}, {}, {}] }), o('Forge: upgrade a card, lose 2 HP', { upg: 1, hp: -2 })]);
+  // act 1, from ascension 3
+  e(1, 'sudden-fight', 'Not Alone', 'Eyes in the dark. Too late to turn back.', 'pairs of glowing eyes in a black corridor', [o('Fight', { fight: 'm' })], { party: 1 });
+  e(1, 'wandering-tinker', 'Wandering Tinker', 'A tinker opens the cart.', 'cheerful tinker with a cart of pots and gadgets', [o('Trade', { shop: 1 })], { party: 1 });
+  e(1, 'stranded-caravan', 'Stranded Caravan', 'A broken cart, a still guard. Something moves inside.', 'wrecked merchant cart in a forest road', [o('Search and roll: 1-2 an elite fight, 3-4 2 gold each, 5-6 a relic for one', {}, { roll: R({ fight: 'e' }, { gold: 2 }, { one: { relic: 1 } }) })], { party: 1 });
+  e(1, 'whispering-well', 'Whispering Well', 'It wants a little blood.', 'old stone well with blue mist and a coin', [o('Lose 1 HP and roll: 1-2 again or leave, 3-4 2 gold, 5-6 a relic', {}, { pre: { hp: -1 }, roll: R({ more: 1 }, { gold: 2 }, { relic: 1 }) }), LEAVE]);
+  e(1, 'hungry-floor', 'Hungry Floor', 'The mud wants something. It hides something too.', 'mud with teeth', [o('Reach in: 3 gold, lose 2 HP', { gold: 3, hp: -2 }), o('Reach deeper: a relic and a Curse', { relic: 1, curse: 1 }), o('Let it be: lose 1 gold', { gold: -1 })]);
   // act 2
-  e(2, 'talking-skull', 'Talking Skull', 'It knows what you want. It wants blood.', 'skull with candle eyes on a book pile', [o('Lose 1 HP: a card', { hp: -1, card: 1 }), o('Lose 1 HP: a potion', { hp: -1, pot: 1 }), o('Lose 1 HP: 3 gold', { hp: -1, gold: 3 }), LEAVE], 'n');
-  e(2, 'old-friend', 'Old Friend', 'You have met before. He never forgets a gift.', 'one-eyed traveller with a sack', [o('Pay 5 gold: a relic', { gold: -5, relic: 1 }, 'gold', 5), o('Give a potion: a relic', { givepot: 1, relic: 1 }, 'pot'), LEAVE], 'n', 'event-wandering-tinker');
-  e(2, 'back-alley-gambler', 'The Wager', 'Two knights circle. Pick your side.', 'hooded gambler at a barrel table with dice', [o('Bet 2 gold on the big one: 1-4 win 4', { roll: [{ gold: 4 }, { gold: 4 }, { gold: 4 }, { gold: 4 }, {}, {}] }, 'gold', 2), o('Bet 2 gold on the small one: 5-6 win 8', { roll: [{}, {}, {}, {}, { gold: 8 }, { gold: 8 }] }, 'gold', 2), LEAVE], 'n');
-  e(2, 'mask-trader', 'Mask Trader', 'A man with too many faces.', 'smiling man holding a row of masks', [o('Touch: 3 gold, lose 1 HP', { gold: 3, hp: -1 }), o('Trade a relic for another', { giverelic: 1, relic: 1 }, 'relic'), LEAVE], 'n');
-  e(2, 'winding-halls', 'Winding Halls', 'The same door, again and again.', 'endless corridor bending back into itself', [o('Embrace it: 2 random cards, lose 1 HP', { hp: -1, rnd: 2 }), o('Press on: heal 2, gain a Curse', { heal: 2, curse: 1 }), o('Find the way: lose 1 HP', { hp: -1 })], 'n');
-  e(2, 'bone-fire', 'Bone Fire', 'Little spirits dance and hold out their hands.', 'small spirits around a white fire', [o('Offer a card: remove it, heal 2', { rem: 1, heal: 2 })], 'n');
-  e(2, 'note-in-wall', 'Note in the Wall', 'A loose brick. A card behind it.', 'brick pulled from a wall with a folded card', [o('Take it, leave one of yours: transform a card', { xform: 1 }), o('Ignore it', {})], 'n');
-  e(2, 'hungry-shade', 'Hungry Shade', 'It collects things.', 'thin shade with many pockets', [o('Give a relic: choose a rare card', { giverelic: 1, rare: 1 }, 'relic'), o('Give a potion: the top rare card', { givepot: 1, rnd1r: 1 }, 'pot'), LEAVE], 1);
-  e(2, 'herb-witch', 'Herb Witch', 'An old woman stirs a pot.', 'smiling old woman stirring a bubbling green pot', [o('Buy 2 potions: 2 gold', { gold: -2, pot: 2 }, 'gold', 2), o('Taste the stew: heal 1', { heal: 1 }), LEAVE], 0, 'event-wandering-tinker');
-  e(2, 'tooth-puller', 'Tooth Puller', 'He is not a real healer.', 'grinning man with pliers and a stool', [o('Pay 2 gold: remove a card', { gold: -2, rem: 1 }, 'gold', 2), o('Pay 1 gold: heal 2', { gold: -1, heal: 2 }, 'gold', 1), LEAVE], 0);
-  e(2, 'silent-forge', 'Silent Forge', 'The coals still glow.', 'empty smithy with red coals', [o('Work: upgrade a card', { upg: 1 }), o('Search the scrap: a random card, upgraded', { ucard: 1 })], 0);
-  e(2, 'cursed-chest', 'Cursed Chest', 'A chest hums with a dark tune.', 'iron-bound chest leaking purple smoke', [o('Open: a relic and a Curse', { relic: 1, curse: 1 }), LEAVE], 0);
-  e(2, 'masked-gang', 'Masked Gang', 'Three red masks step out.', 'three bandits in red masks on a bridge', [o('Pay all your gold', { allgold: 1 }), o('Fight', { fight: 'm' })], 0);
-  e(2, 'beggar', 'The Beggar', 'One coin, stranger?', 'beggar in a doorway with a clever smile', [o('Pay 3 gold: remove a card', { gold: -3, rem: 1 }, 'gold', 3), LEAVE], 0);
+  e(2, 'talking-skull', 'Talking Skull', 'It knows what you want. It wants blood.', 'skull with candle eyes on a book pile', [o('Lose 1 HP: a potion', { hp: -1, pot: 1 }, { two: 1 }), o('Lose 1 HP: 3 gold', { hp: -1, gold: 3 }, { two: 1 }), o('Lose 1 HP: a card', { hp: -1, card: 1 }, { two: 1 })]);
+  e(2, 'old-friend', 'Old Friend', 'You have met before. He never forgets a gift.', 'one-eyed traveller with a sack', [pay(4, 'a relic', { relic: 1 }), o('Give a relic: get another', { relic: 1 }, { need: 'relic', ask: 'relic' }), o('Give an uncommon or rare card: a relic', { remu: 1, relic: 1 }, { need: 'ur' }), LEAVE], { img: 'event-wandering-tinker' });
+  e(2, 'tooth-puller', 'Fine Tailor', 'He looks at your pack and sighs.', 'grinning man with pliers and a stool', [pay(2, 'upgrade a card', { upg: 1 }), pay(3, 'remove a card', { rem: 1 }), pay(5, 'remove one and upgrade one', { rem: 1, upg: 1 }), o('Punch him: lose 1 HP', { hp: -1 })]);
+  e(2, 'cursed-chest', 'Dark Book', 'The pages turn by themselves.', 'iron-bound chest leaking purple smoke', [o('Take it: a rare card and a Curse', { rare: 1, curse: 1 }), o('Read: the top rare card, lose 2 HP', { rnd1r: 1, hp: -2 }), o('Skim: a card, lose 1 HP', { card: 1, hp: -1 })]);
+  e(2, 'sphere-room', 'The Arena', 'The crowd is loud. The gate falls shut.', 'two round stone guards beside a chest', [o('Warm up: a fight', { fight: 'm' }), o('Main show: an elite fight', { fight: 'e' })], { party: 1 });
+  e(2, 'silent-forge', 'Old Signs', 'Two lines on a wall. You can live by one.', 'empty smithy with red coals', [o('Less is more: remove a card', { rem: 1 }), o('Do the basics: upgrade a starter strike and defend', { upgs: 1, upgd: 1 })]);
+  e(2, 'note-in-wall', 'Note in the Wall', 'A loose brick. A card behind it.', 'brick pulled from a wall with a folded card', [o('Swap a card with', {}, { others: 1 }), o('Take a card of the', {}, { oc: 1 })]);
+  e(2, 'back-alley-gambler', 'The Wager', 'Two knights circle. Pick your side.', 'hooded gambler at a barrel table with dice', [pay(2, 'roll 4-6: 6 gold', {}, { roll: BET }), o('Bet a relic: roll 4-6: 6 gold', {}, { need: 'relic', ask: 'relic', roll: BET }), o('Bet a potion: roll 4-6: 6 gold', {}, { need: 'pot', ask: 'pot', roll: BET }), LEAVE]);
+  e(2, 'herb-witch', 'Herb Witch', 'She does not like people who only look.', 'smiling old woman stirring a bubbling green pot', [pay(1, 'a potion', { pot: 1 }), pay(2, '2 potions', { pot: 2 }), o('Leave: she kicks you, lose 1 HP', { hp: -1 })], { img: 'event-wandering-tinker' });
+  e(2, 'hungry-shade', 'Hungry Shade', 'It collects things.', 'thin shade with many pockets', [o('Give a random relic: a rare card', { giverelic: 1, rare: 1 }, { need: 'relic' }), o('Give a potion: the top rare card', { rnd1r: 1 }, { need: 'pot', ask: 'pot' }), LEAVE]);
+  e(2, 'ash-choir', 'Ash Choir', 'They sing with your voice.', 'grey singers without faces', [o('Hum along: upgrade a card, lose 1 HP', { upg: 1, hp: -1 }), o('Sing: transform 2 cards, lose 2 HP', { xform: 2, hp: -2 })]);
+  e(2, 'grave-goods', 'Golden Altar', 'A little is fine. More is theft.', 'open graves with golden things', [o('Pray: 2 gold', { gold: 2 }), o('Rob it: 7 gold and a Curse', { gold: 7, curse: 1 })]);
+  e(2, 'beggar', 'The Beggar', 'Two coins, stranger?', 'beggar in a doorway with a clever smile', [pay(2, 'remove a card', { rem: 1 }), LEAVE]);
+  // act 2, from ascension 3
+  e(2, 'white-tomb', 'White Tomb', 'A lid, half open.', 'white marble tomb with a gap', [o('Reach in: a relic. Roll 1-3: a Curse', {}, { pre: { relic: 1 }, roll: [CU, CU, CU, {}, {}, {}] })]);
+  e(2, 'blood-price-door', 'Blood Altar', 'It has picked one of your relics.', 'door with a red hand print', [o('Give up', { relic: 1 }, { rr: 1 }), o('Bleed: lose 2 HP', { hp: -2 }), o('Break it: a Curse', { curse: 1 })]);
   // act 3
-  e(3, 'secret-door', 'Secret Door', 'A door that was not there before.', 'glowing outline of a door in a wall', [o('Step through: go straight to the boss', { boss: 1 }), LEAVE], 1);
-  e(3, 'mind-garden', 'Mind Garden', 'Your own thoughts, in bloom.', 'huge flowers with faces in a dark cave', [o('I am war: fight a boss of act 1 for a relic and a card', { fight: 'b1' }), o('I am awake: upgrade 3 cards, gain a Curse', { upg: 3, curse: 1 }), o('I am rich: 10 gold and 2 Curses', { gold: 10, curse: 2 })], 'n');
-  e(3, 'falling', 'Falling', 'The floor is gone. Hold on to something.', 'climber falling past stairs with cards flying', [o('Let a card go: remove a card', { rem: 1 }), o('Hold everything: lose 2 HP', { hp: -2 })], 0);
-  e(3, 'sphere-room', 'Two Orbs', 'Two stone guards sleep beside a chest.', 'two round stone guards beside a chest', [o('Open the chest: an elite fight', { fight: 'e' }), LEAVE], 0);
-  e(3, 'white-tomb', 'White Tomb', 'A lid, half open.', 'white marble tomb with a gap', [o('Reach in and roll: 1-3 a Curse, 4-6 a relic', { roll: [{ curse: 1 }, { curse: 1 }, { curse: 1 }, { relic: 1 }, { relic: 1 }, { relic: 1 }] }), LEAVE], 0);
-  e(3, 'sensory-stone', 'Memory Stone', 'It shows you roads you did not take.', 'cube of light showing small scenes', [o('One memory: a card', { card: 1 }), o('Two memories: 2 cards, lose 1 HP', { card: 2, hp: -1 }), o('Three memories: 3 cards, lose 2 HP', { card: 3, hp: -2 })], 0);
-  e(3, 'last-shrine', 'Last Shrine', 'The wind has put out all but one candle.', 'windy shrine with one candle', [o('Pray: upgrade 2 cards', { upg: 2 }), o('Rest: heal 3', { heal: 3 })], 0, 'event-ember-shrine');
-  e(3, 'grave-goods', 'Grave Goods', 'The dead do not need it. Probably.', 'open graves with golden things', [o('Take: 4 gold, lose 1 HP', { gold: 4, hp: -1 }), o('Leave a gift: pay 2 gold, heal 3', { gold: -2, heal: 3 }, 'gold', 2), LEAVE], 0);
-  e(3, 'peddler-summit', 'High Peddler', 'Prices are fair up here. So he says.', 'peddler on a windy stair', [o('Trade', { shop: 1 })], 1, 'event-wandering-tinker');
-  e(3, 'ash-choir', 'Ash Choir', 'They sing with your voice.', 'grey singers without faces', [o('Sing: transform 2 cards', { xform: 2 }), o('Cover your ears: lose 1 HP', { hp: -1 })], 0);
-  e(3, 'wind-wheel', 'Wheel of Wind', 'Spin it. Everybody does.', 'big painted wheel in the wind', [o('Spin: 1 lose 2 HP, 2 a Curse, 3 3 gold, 4 heal fully, 5 remove a card, 6 a relic', { roll: [{ hp: -2 }, { curse: 1 }, { gold: 3 }, { full: 1 }, { rem: 1 }, { relic: 1 }] })], 0);
-  // from ascension 3 on: harder cards join the decks
-  e(1, 'thin-ice', 'Thin Ice', 'It cracks with every step.', 'frozen cellar floor with cracks', [o('Run: lose 1 HP', { hp: -1 }), o('Crawl: gain a Curse', { curse: 1 })], 0, undefined, 3);
-  e(1, 'hungry-floor', 'Hungry Floor', 'The mud wants something.', 'mud with teeth', [o('Give 2 gold', { gold: -2 }, 'gold', 2), o('Lose 2 HP', { hp: -2 })], 0, undefined, 3);
-  e(1, 'toll-gate', 'Toll Gate', 'No coin, no way.', 'gate with a sleepy guard', [o('Pay 1 gold', { gold: -1 }, 'gold', 1), o('Fight', { fight: 'm' })], 0, undefined, 3);
-  e(1, 'cold-camp', 'Cold Camp', 'Somebody else slept here.', 'cold campfire with bones', [o('Rest badly: heal 1, gain a Curse', { heal: 1, curse: 1 }), LEAVE], 0, undefined, 3);
-  e(1, 'bad-water', 'Bad Water', 'It smells wrong.', 'green water in a stone bowl', [o('Drink: lose 1 HP, a potion', { hp: -1, pot: 1 }), LEAVE], 0, undefined, 3);
-  e(1, 'ambush', 'Ambush', 'A rope snaps tight.', 'net falling from the ceiling', [o('Fight', { fight: 'm' })], 0, undefined, 3);
-  e(2, 'blood-price-door', 'Blood Door', 'It opens for blood.', 'door with a red hand print', [o('Lose 2 HP: a card', { hp: -2, card: 1 }), o('Go round: gain a Curse', { curse: 1 })], 0, undefined, 3);
-  e(2, 'tax-man', 'Tax Man', 'Half for the tower.', 'clerk with a huge ledger', [o('Pay all your gold', { allgold: 1 }), o('Refuse: lose 2 HP', { hp: -2 })], 0, undefined, 3);
-  e(2, 'false-fire', 'False Fire', 'Warm light, cold hands.', 'fire with a face', [o('Sit: heal 2, gain a Curse', { heal: 2, curse: 1 }), LEAVE], 0, undefined, 3);
-  e(2, 'hunted', 'Hunted', 'Steps behind you.', 'long shadow on a wall', [o('Turn and fight', { fight: 'e' }), o('Run: lose 2 HP', { hp: -2 })], 0, undefined, 3);
-  e(2, 'rotten-stair', 'Rotten Stair', 'One of these steps is a lie.', 'broken wooden stairs', [o('Climb and roll: 1-3 lose 2 HP, 4-6 nothing', { roll: [{ hp: -2 }, { hp: -2 }, { hp: -2 }, {}, {}, {}] })], 0, undefined, 3);
-  e(3, 'empty-throne', 'Empty Throne', 'Sit, and be seen.', 'stone throne with chains', [o('Sit: a relic and 2 Curses', { relic: 1, curse: 2 }), LEAVE], 0, undefined, 3);
-  e(3, 'last-toll', 'Last Toll', 'The gate counts your scars.', 'gate made of bones', [o('Lose 2 HP', { hp: -2 }), o('Pay 4 gold', { gold: -4 }, 'gold', 4)], 0, undefined, 3);
+  e(3, 'last-shrine', 'Last Shrine', 'The wind has put out all but one candle.', 'windy shrine with one candle', [o('Pray: remove a card', { rem: 1 }), o('Cleanse: remove all your Curses', { decurse: 1 })], { img: 'event-ember-shrine' });
+  e(3, 'falling', 'Falling', 'The floor is gone. One thing slips away.', 'climber falling past stairs with cards flying', [o('Let go: remove 1 of 3 random cards', { fall: 1 })]);
+  e(3, 'mask-trader', 'Mask Trader', 'A man with too many faces.', 'smiling man holding a row of masks', [o('Take one, give one: gain a relic, then lose one', { relic: 1 }, { after: 'relic' }), o('Swap relics with', {}, { others: 1, need: 'relic' })]);
+  e(3, 'masked-gang', 'Masked Tomb', 'A red mask lies on the lid.', 'three bandits in red masks on a bridge', [o('Offer all your gold: a relic each', { allgold: 1, relic: 1 }), o('Wear the Red Scarf: 6 gold each', { gold: 6 }, { need: 'mask' })], { party: 1 });
+  e(3, 'stone-face', 'Stone Face', 'A giant stone mouth waits.', 'giant carved stone head with an open mouth', [o('Give a relic: gold for its price', { price: 1 }, { need: 'relic', ask: 'relic' }), o('Step in: heal fully, then lose 2 HP', { full: 1, hp: -2 })]);
+  e(3, 'mind-garden', 'Mind Garden', 'Your own thoughts, in bloom.', 'huge flowers with faces in a dark cave', [o('We are rich: 5 gold each', { gold: 5 }), o('We are healthy: heal fully, a Curse each', { full: 1, curse: 1 }), o('We are awake: upgrade 2 cards, lose 3 HP each', { upg: 2, hp: -3 }), o('We are war: fight a boss of act 1 for a relic and a card', { fight: 'b1' })], { party: 1 });
+  e(3, 'winding-halls', 'Winding Halls', 'The same door, again and again.', 'endless corridor bending back into itself', [o('Embrace it: 2 random cards', { rnd: 2 }), o('Press on: heal 3, gain a Curse', { heal: 3, curse: 1 }), o('Find the way back: lose 2 HP', { hp: -2 })]);
+  e(3, 'secret-door', 'Secret Door', 'A door that was not there before.', 'glowing outline of a door in a wall', [o('Step through: go to any higher room', { fly: 1 })], { party: 1 });
+  e(3, 'sensory-stone', 'Memory Stone', 'It shows you roads you did not take.', 'cube of light showing small scenes', [o('One memory: a colourless card', { cless: 1 }), o('Two memories: 2 colourless cards, lose 2 HP', { cless: 2, hp: -2 })]);
+  // the decks. '!' = not as the first event of the climb: it goes under the deck and another one comes
+  EC.EVENTDECK = {
+    1: ['three-doors', 'golden-idol', 'bone-fire', 'ash-library', 'harvest-table', 'wind-wheel', 'mirror-pool', 'kind-pilgrim', 'bad-water', 'ember-shrine', 'toll-gate', 'forge-spirit'],
+    '1a': ['sudden-fight', 'sudden-fight!', 'wandering-tinker!', 'stranded-caravan!', 'whispering-well', 'hungry-floor'],
+    2: ['talking-skull', 'old-friend', 'wind-wheel', 'tooth-puller', 'cursed-chest', 'sphere-room', 'silent-forge', 'note-in-wall', 'back-alley-gambler', 'herb-witch', 'hungry-shade', 'ash-choir', 'grave-goods', 'beggar'],
+    '2a': ['sudden-fight', 'sudden-fight', 'wandering-tinker', 'white-tomb', 'blood-price-door'],
+    3: ['bone-fire', 'wind-wheel', 'last-shrine', 'falling', 'note-in-wall', 'mask-trader', 'masked-gang', 'stone-face', 'mind-garden', 'winding-halls', 'secret-door', 'sensory-stone'],
+    '3a': ['wandering-tinker', 'sudden-fight']
+  };
   EC.EVENTSET = E;
 })();

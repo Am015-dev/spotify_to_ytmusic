@@ -14,10 +14,11 @@ const BASE = process.argv[2] || 'http://localhost:8779';
     await p.goto(BASE + '/crown-city-smash/?scn=cc-market'); await tick(p, 3000);
     // 1. windows: the bar buttons that are visible at this size (phone portrait keeps only the menu; its rows open the rest)
     const ids = await p.$$eval('header.gx-bar [data-gx^="dr-"]', bs => bs.filter(x => x.offsetParent && getComputedStyle(x).display !== 'none').map(x => x.dataset.gx));
-    const want = mob ? ['dr-menu', 'dr-mons', 'dr-market', 'dr-log', 'dr-rules'] : ['dr-mons', 'dr-market', 'dr-log', 'dr-rules', 'dr-menu'];
+    const want = mob ? ['dr-menu', 'dr-market', 'dr-log', 'dr-rules', 'dr-settings'] : ['dr-market', 'dr-log', 'dr-rules', 'dr-menu', 'dr-settings'];
     for (const id of want) {
       const viaBar = ids.includes(id);
-      if (!viaBar) { await p.click('header.gx-bar [data-gx="dr-menu"]'); await tick(p, 300); await p.click(`#dr-menu [data-gx="${id}"]`); }
+      const table = mob && await p.$(`#bfrace [data-gx="${id}"]`);   // phone: cards and log open from the line under the board
+      if (table) await table.click(); else if (!viaBar) { await p.click('header.gx-bar [data-gx="dr-menu"]'); await tick(p, 300); await p.click(`#dr-menu [data-gx="${id}"]`); }
       else await p.click(`header.gx-bar [data-gx="${id}"]`);
       await tick(p, 400);
       if (mob && id === 'dr-market') { // phone: the shop is the board's own pop-up (ui-ph.js phPop), not a drawer

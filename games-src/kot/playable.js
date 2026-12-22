@@ -281,4 +281,4 @@
 })();
 
 /* R3: Menu > Lessons (the floating pill is hidden during play) */
-document.addEventListener('click', function (e) { const t = e.target.closest && e.target.closest('[data-lessons]'); if (!t || typeof GXST === 'undefined') return; try { if (window.GX && GX.close) GX.close() } catch (x) { } GXST.picker() });
+document.addEventListener('click', function (e) { const t = e.target.closest && e.target.closest('[data-lessons]'); if (!t || typeof GXST === 'undefined') return; GX.close(); GXST.picker() });

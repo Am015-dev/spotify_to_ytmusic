@@ -85,6 +85,5 @@ function musicTick(){const c=SND.ctx;if(!c||c.state!=='running')return;if(GAOK&&
     noise(.03,{f:8000,q:1,v:k%2?.08:.14,at,bus:SND.musBus});
     if(k===0&&SND.beat%64===0)[220,261.6,329.6].forEach(f=>tone(f,step*14,{type:'triangle',v:.05,at,bus:SND.musBus,a:.4}));
     SND.nextT+=step;SND.beat++}}
-function toggleSound(){SND.on=!SND.on;try{localStorage.setItem('ccs_snd',SND.on?'1':'0')}catch(e){}audioInit();if(SND.master)SND.master.gain.value=SND.on?SND.vol:0;gaSync();if(SND.on&&SND.music)musicStart();if(SND.on)sfx('click');soundBtns()}
-function toggleMusic(){SND.music=!SND.music;try{localStorage.setItem('ccs_mus',SND.music?'1':'0')}catch(e){}gaSync();if(SND.music){audioInit();musicStart()}else musicStop();soundBtns()}
-function soundBtns(){const a=document.getElementById('sndbtn'),b=document.getElementById('musbtn');if(a)a.textContent=SND.on?'Sound':'Muted';if(b)b.textContent=SND.music?'Music on':'Music off'}
+function toggleSound(){SND.on=!SND.on;try{localStorage.setItem('ccs_snd',SND.on?'1':'0')}catch(e){}audioInit();if(SND.master)SND.master.gain.value=SND.on?SND.vol:0;gaSync();if(SND.on&&SND.music)musicStart();if(SND.on)sfx('click')}
+function toggleMusic(){SND.music=!SND.music;try{localStorage.setItem('ccs_mus',SND.music?'1':'0')}catch(e){}gaSync();if(SND.music){audioInit();musicStart()}else musicStop()}

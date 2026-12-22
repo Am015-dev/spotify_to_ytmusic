@@ -21,8 +21,7 @@ var WHP = (function () {
   var LAB = { appeal: ['appeal', 'appeal'], cons: ['conservation', 'conservation'], rep: ['reputation', 'reputation'], x: ['X-token', 'X-tokens'],
     hand: ['card', 'cards'], wFree: ['helper free', 'helpers free'], partners: ['partner zoo', 'partner zoos'], unis: ['university', 'universities'], money: ['money', 'money'] };
   // named map bonus kinds (engine bonus codes) for "covers bonus: ..."
-  var BONL = { m5: '5 money', m10: '10 money', x: 'X-token', x3: '3 X-tokens', card: 'card', card3: '3 cards', rep: 'reputation', rep2: '2 reputation',
-    worker: 'helper', cp: 'conservation', cp1: 'conservation', upgrade: 'upgrade', inc3: '3 money', m2: '2 money', kiosk: 'free kiosk', patron: 'a sponsor card', inccp: 'conservation', tuck2: 'cards to tuck', house: 'free animal house', enc3: 'free enclosure', mult: 'double token', uni: 'university', zoo: 'partner zoo' };
+  function BONL(k) { return ({ x3: '3 X-tokens', card3: '3 cards', enc3: 'free enclosure' })[k] || ((WHR.BONUS[k] || [0, k])[1]).toLowerCase(); }
   function snap(g, s) {
     var p = g.pl[s], o = {}; STATS.forEach(function (k) { o[k] = p[k]; });
     o.hand = p.hand.length; o.wFree = p.wFree; o.partners = p.partners.length; o.unis = p.unis.length; o.brk = g.brk;
@@ -47,7 +46,7 @@ var WHP = (function () {
       switch (mv.t) {
         case 'build': {
           var I = WH.MAP.info(p.map), bon = [];
-          b.got.forEach(function (k) { if (a.got.indexOf(k) < 0) bon.push(BONL[I.cells[k].bonus] || I.cells[k].bonus); });
+          b.got.forEach(function (k) { if (a.got.indexOf(k) < 0) bon.push(BONL(I.cells[k].bonus)); });
           out.push('Covers ' + mv.cells.length + (mv.cells.length === 1 ? ' space' : ' spaces') + ', money ' + sgn(dm) + ' (left ' + b.money + ')');
           var ex = diffText(a, b, ['appeal', 'cons', 'rep', 'x']);
           out.push((bon.length ? 'covers bonus: ' + bon.join(', ') : 'no map bonus covered') + (ex ? ' - ' + ex : ''));
@@ -60,8 +59,8 @@ var WHP = (function () {
           break;
         }
         case 'task': {
-          var rew = nx.k === 'leftTok' ? ', reward ' + sgn(nx.cp) + ' ' + LAB.cons[1] + ' ' + sgn(nx.rp) + ' ' + LAB.rep[1] : '';
-          out.push((diffText(a, b, ['appeal', 'cons', 'rep', 'partners', 'unis']) || 'no points now') + rew);
+          var rew = nx.k === 'leftTok' ? [nx.cp ? sgn(nx.cp) + ' ' + LAB.cons[1] : '', nx.rp ? sgn(nx.rp) + ' ' + LAB.rep[1] : '', 'a bonus from your left edge'].filter(Boolean).join(', ') : '', now = diffText(a, b, ['appeal', 'cons', 'rep', 'partners', 'unis']);
+          out.push([now, rew].filter(Boolean).join(', ') || 'no points now');
           out.push('helpers used ' + (a.wFree - b.wFree) + ', money ' + sgn(dm) + ' (left ' + b.money + ')');
           break;
         }
@@ -849,7 +848,7 @@ var WHP = (function () {
       var b = el('button', 'wh-tile'); b.type = 'button'; b.id = id; var i = el('span', 'wh-tic'); i.innerHTML = icon; i.setAttribute('aria-hidden', 'true'); b.appendChild(i);
       b.appendChild(el('b', '', name)); b.appendChild(el('small', '', line)); b.onclick = function () { sfx('tap'); fn(); }; tiles.appendChild(b);
     };
-    tile('wh-journey', 'Journey', '45 scenarios, one story', '<svg viewBox="0 0 24 24"><path d="M4 19c3-6 6 2 9-4s5-6 7-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/><circle cx="4" cy="19" r="2" fill="currentColor"/></svg>', function () { go(); if (window.WHJ) WHJ.open(); else newGame({}); });
+    tile('wh-journey', 'Journey', '45 stops, one story', '<svg viewBox="0 0 24 24"><path d="M4 19c3-6 6 2 9-4s5-6 7-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/><circle cx="4" cy="19" r="2" fill="currentColor"/></svg>', function () { go(); if (window.WHJ) WHJ.open(); else newGame({}); });
     tile('wh-lessons', 'Lessons', 'Learn in 2 minutes each', '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>', function () { if (window.WHL && WHL.listWin) WHL.listWin(); });
     box.appendChild(tiles);
     T.appendChild(box); T.hidden = false;
@@ -887,11 +886,12 @@ var WHP = (function () {
     w.appendChild(qb);
     openWin('New game', w, true);
   }
+  function printedNote(kind, i) { var c = (WH.MAP.info(G.pl[H].map).m[kind] || [])[i]; return c ? 'also ' + WHR.BONUS[c][1].toLowerCase() : ''; }   // what my map prints under the next partner zoo or university
   function taskNote(m) {   // what a partner zoo or a university is worth to me, on its button (facts, no advice)
     if (m.t !== 'task' && m.t !== 'zoo' && m.t !== 'uni') return '';
-    if (m.c && (m.k === 'zoo' || m.t === 'zoo')) { var n = G.pl[H].hand.filter(function (id) { return (WH.CARD[id].cont || []).indexOf(m.c) >= 0 && WH.CARD[id].type === 'animal'; }).length; return n ? n + (n > 1 ? ' hand animals' : ' hand animal') : ''; }
+    if (m.c && (m.k === 'zoo' || m.t === 'zoo')) { var zb = printedNote('zooBonus', G.pl[H].partners.length - 1), n = G.pl[H].hand.filter(function (id) { return (WH.CARD[id].cont || []).indexOf(m.c) >= 0 && WH.CARD[id].type === 'animal'; }).length; return [n ? n + (n > 1 ? ' hand animals' : ' hand animal') : '', zb].filter(Boolean).join(', '); }
     var u = m.u && WH.DATA.unis.filter(function (x) { return x.id === m.u; })[0];
-    return u ? [u.hand ? 'hand limit ' + u.hand : '', u.sci ? '+' + u.sci + ' Research' : '', u.rp ? '+' + u.rp + ' reputation' : ''].filter(Boolean).join(', ') : '';
+    return u ? [u.hand ? 'hand limit ' + u.hand : '', u.sci ? '+' + u.sci + ' Research' : '', u.rp ? '+' + u.rp + ' reputation' : '', printedNote('uniBonus', G.pl[H].unis.length - 1)].filter(Boolean).join(', ') : '';
   }
   function shuffled(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function dealMaps(mine, rivals) {   // beginner map: everybody plays it; advanced map: every rival has another one of its own
@@ -950,7 +950,7 @@ var WHP = (function () {
     var a = WH.CARD[id]; if (!a || a.type !== 'animal') return '';
     var N = window.WH_NAMES || {}, p = G.pl[H], cost = WH.animalCost(G, H, a);
     if (!WH.reqOk(G, H, a)) { var ic = WH.icons(G, H), miss = [];
-      Object.keys(a.req || {}).forEach(function (k) { var need = a.req[k], have = k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : k === 'appeal' ? p.appeal : (ic[k] || 0);
+      Object.keys(a.req || {}).forEach(function (k) { var need = a.req[k], have = k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : (ic[k] || 0);
         if (have < need) miss.push(need + ' ' + (k === 'pz' ? 'partner zoo' : k === 'rep' ? 'reputation' : k === 'appeal' ? 'appeal' : k === 'a2' || k === 's2' ? 'upgraded action' : ((N.icons && N.icons[k]) || k) + ' icon') + (need > 1 && k !== 'rep' && k !== 'appeal' ? 's' : '') + ' (you have ' + have + ')'); });
       if (miss.length) return WHR.nm(id) + ' needs ' + miss.join(' and ') + '.'; }
     var SPH = { pz: ['Petting Yard', 'petting'], rh: ['Reptile House', 'reptile'], av: ['Large Aviary', 'aviary'] }, sp0 = !a.std && a.sp && a.sp[0] && SPH[a.sp[0].t];
@@ -965,7 +965,8 @@ var WHP = (function () {
     var N = window.WH_NAMES || {}, p = G.pl[H], q = sp.req || {}, ic = WH.icons(G, H), miss = [];
     if (e && e.left != null && sp.lvl > e.left) return WHR.nm(id) + ' needs strength ' + sp.lvl + ': this card gives ' + e.left + '.';
     if (q.s2 && !p.up.sponsors) return WHR.nm(id) + ' needs your Sponsors card upgraded.';
-    Object.keys(q).forEach(function (k) { if (k === 's2') return; var have = k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : k === 'appeal' ? p.appeal : (ic[k] || 0);
+    if (q.maxAppeal && p.appeal > q.maxAppeal) return WHR.nm(id) + ' may only be played up to ' + q.maxAppeal + ' appeal (you have ' + p.appeal + ').';
+    Object.keys(q).forEach(function (k) { if (k === 's2' || k === 'maxAppeal') return; var have = k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : (ic[k] || 0);
       if (have < q[k]) miss.push(q[k] + ' ' + (k === 'pz' ? 'partner zoo' : k === 'rep' ? 'reputation' : k === 'appeal' ? 'appeal' : ((N.icons && N.icons[k]) || k) + ' icon') + ' (you have ' + have + ')'); });
     if (miss.length) return WHR.nm(id) + ' needs ' + miss.join(' and ') + '.';
     if (sp.bld && !WH.legalPlacements(G, H, sp.id, { sponsor: sp.id }).length) return WHR.nm(id) + ' needs room for its building on your map.';

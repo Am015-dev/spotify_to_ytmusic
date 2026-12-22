@@ -48,7 +48,7 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 33. [RB] A cost of no food (empty cost) needs no payment.
 34. [RB] Food cached on birds can never pay a cost.
 35. [RB] Playing a bird does not activate the brown powers in the row (it is the one action that does not).
-36. [RB] A when-played power fires once, when the bird is played (here: draw 2 cards).
+36. [RB] A when-played power fires once, when the bird is played (here: draw 2 cards, face up or from the deck).
 37. [RB] Brown and pink powers do not fire when their bird is played.
 38. [RB] A played bird leaves the hand.
 39. [RB] Playing a bird spends one cube and ends the turn.
@@ -103,27 +103,27 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 76. [RB] Gain-from-feeder power: when the feeder holds no matching die and all dice show one face, the dice are thrown again first (the power is "about to gain food").
 77. [APP] Gain-from-supply power: gain 1 food from the supply (no die involved).
 78. [RB] Cached food sits on the bird: it is not added to the player's stash and cannot be spent, but is worth 1 point.
-79. [APP] Cache-from-feeder power: take the die from the feeder and cache the food on this bird.
-80. [APP] Tuck-and-draw power: tucking a card from hand behind the bird then draws a card; the tucked card is worth 1 point.
+79. [APP] Feeder-and-store power: take the die from the feeder, then choose: store the food on this bird, or keep it to spend.
+80. [APP] Tuck-and-draw power: tucking a card from hand behind the bird then draws a card, face up or from the deck; the tucked card is worth 1 point.
 81. [APP] A tuck power with no card in hand does nothing.
 82. [APP] Tuck-and-lay power: tucking a card lays 1 egg on that bird.
-83. [APP] Tuck-and-gain power: tucking a card gains 1 food from the supply.
-84. [APP] Flocking power: tuck the top card of the deck behind this bird without paying a card.
+83. [APP] Tuck-and-gain power: tucking a card gains 1 food from the supply; with two printed foods you choose.
+84. [APP] Feeder power with two printed foods: with both in the feeder you choose, with one you get that one, with none nothing.
 85. [APP] Predator (look-at-top) power: tuck the top deck card if its wing size is under the limit, otherwise discard it.
-86. [APP] Predator (dice) power: rolls the dice outside the feeder; if any shows the food, cache 1 on this bird. The grub/seed face matches grub and seed.
+86. [APP] Predator (dice) power: rolls the dice outside the feeder; if any shows the food, cache 1 on this bird.
 87. [APP] Lay-on-self power: lay 1 egg on this bird, within its egg limit.
-88. [APP] Lay-on-nest power: lay 1 egg on each of your birds with that nest type; star nests are wild and match every type.
-89. [APP] Draw power: draw 1 card from the deck.
+88. [APP] Repeat-a-hunt power: only the hunting power of another bird in the row can be used again, on that bird.
+89. [APP] Draw power: draw 1 card, face up or from the deck.
 90. [APP] Everyone-gains power: all players gain 1 of the food from the supply.
 91. [APP] Everyone-draws power: all players draw 1 card.
 92. [APP] Brown powers are optional: skipping an everyone-draws power gives nobody a card.
-93. [APP] Trade power: discard 1 egg from ANOTHER of your birds to draw 2 cards.
+93. [APP] Trade power: discard 1 egg from any of your birds (this one too) to draw 2 cards, face up or from the deck.
 
 ## When-played powers (white)
 
 94. [APP] Draw-on-play power draws the printed number of cards.
-95. [APP] Food-on-play power gains the printed food from the supply.
-96. [APP] Lay-on-play power lays the printed number of eggs on this bird (capped by its limit).
+95. [APP] Food-on-play power gains the printed 3 food from the supply.
+96. [APP] Second-bird power "in this habitat": the second bird must go into the row the first one was played in.
 97. [APP] Lay-on-nest-on-play power lays 1 egg on each of your birds with that nest (including itself).
 98. [APP] Bonus-on-play power: draw 2 bonus cards, keep 1, discard the other.
 99. [APP] Feeder-on-play power: gain every die of that food in the feeder.
@@ -132,9 +132,9 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 
 ## Between-turns powers (pink)
 
-102. [RB] Pink "another player lays eggs": when an opponent takes the lay-eggs action, lay 1 egg on this bird.
-103. [RB] Pink "another player gains food": when an opponent takes the gain-food action, gain 1 food from the supply.
-104. [RB] Pink "another player plays a bird in a habitat": tuck the top deck card when they play in that habitat, not in another.
+102. [RB] Pink "another player lays eggs": when an opponent takes the lay-eggs action, lay 1 egg on another of your birds with the printed nest; its owner chooses.
+103. [RB] Pink "another player gathers food": store 1 rodent only if that action itself gave them a rodent.
+104. [RB] Pink "another player plays a bird in a habitat": gain the printed food, or tuck a card from your hand, when they play in that habitat and not in another.
 105. [RB] A pink power never fires on its owner's own action.
 106. [RB] A pink power can be used only once between its owner's turns: a second trigger by another opponent in the same interval does nothing.
 107. [RB] Each pink bird has its own once-between-turns use: two pink birds on one mat both fire for the same opponent action.
@@ -169,11 +169,11 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 
 ## Bonus cards
 
-130. [APP] A tiered bonus card scores its tier points only when the count reaches the tier (4 small birds = 3, 6 = 7, 3 = 0).
-131. [APP] A per-bird bonus card scores a fixed amount for each qualifying bird (birds worth 3 points or less, 1 each).
+130. [APP] A tiered bonus card scores its tier points only when the count reaches the tier (4 small birds = 3, 6 = 6, 3 = 0).
+131. [APP] A per-bird bonus card scores a fixed amount for each qualifying bird (birds that eat rodents, 2 each).
 132. [APP] Eating-based bonus cards count birds whose food cost includes that food, wild and either-or slots counted per printed symbol.
 133. [APP] Habitat-only bonus cards count birds that live in only that habitat (a two-habitat bird does not count).
-134. [APP] Egg-count bonus cards (birds holding 4 or more eggs) count birds with at least that many eggs, 3 points each.
+134. [APP] Egg-count bonus cards (birds holding 4 or more eggs) count birds with at least that many eggs, 1 point each.
 135. [APP] A bonus card is scored only at game end and is included in the final total.
 
 ## Final scoring and ties
@@ -196,22 +196,22 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 
 146. [APP] Move: the last bird of a row may move to another habitat it lives in; a bird that is not last stays.
 147. [APP] Repeat: another brown power in the row is used once more, on that bird.
-148. [APP] Copy: a brown power of the player after you works for your own bird.
-149. [APP] Copying birds never copy each other.
+148. [APP] Eats-cards count the printed food only: an any-food space is no fish, and the grub card wants birds that eat nothing but grubs.
+149. [APP] Repeating birds never repeat each other.
 150. [APP] Everyone takes 1 die, starting with the player you choose.
-151. [APP] Fewest birds in a habitat: every player tied for fewest gains.
+151. [APP] Fewest birds in a habitat: every player tied for fewest gains, 1 die from the feeder (you say who starts) or 1 card.
 152. [APP] Swap: 1 food out, 1 different food in.
 153. [APP] Egg for food: 1 egg from another bird gives any 2 food (or 1, as printed).
 154. [APP] Pay 1 food: tuck 2 cards from the deck. Without that food nothing is asked.
-155. [APP] Draw one more card than players: all pick 1 in turn order, you also get the last.
-156. [APP] Draw 2 now, discard 1 when the turn ends; the discard is asked before the next player starts.
-157. [APP] Everyone lays 1 egg on the named nest type, you lay 1 more.
-158. [APP] A player with no free nest of the named type is passed over, never stuck.
+155. [APP] When played: turn up one more card than players; all pick 1 in turn order, you also get the last.
+156. [APP] Draw 1 or 2 now, discard 1 when the turn ends; the discard is asked before the next player starts.
+157. [APP] Everyone lays 1 egg on the named nest type; you may lay 1 more, on a different bird of that nest.
+158. [APP] A player with no free nest of the named type is passed over, and with one such bird you lay only 1; never stuck.
 159. [APP] Lay 1 egg on any bird of yours.
-160. [APP] Gain 1 of the two printed foods.
-161. [APP] Take any 1 die from the feeder.
+160. [APP] Fishing and hunting birds count for the hunter card, birds that tuck for a flock count for the flock card, 2 points each.
+161. [APP] The first-egg card counts birds with at least 1 egg: 7 birds 3 points, 9 birds 6.
 162. [APP] Between turns: when a rival's hunt succeeds, take 1 die; once.
-163. [APP] Every new power that repeats is brown and fires when its row is used; the hunt watcher is pink.
+163. [APP] Every power has the published colour: 116 brown, 36 when played, 12 between turns, 6 birds without a power; a paid power asks first.
 
 ## Content counts and the added scoring cards
 
@@ -220,9 +220,9 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 166. [RB] Nest bonus cards count birds with that nest (star nests too), with or without eggs: 4 birds 4 points, 6 birds 7.
 167. [RB] Eggs-in-nest goals count every egg in that nest type.
 168. [RB] Friendlier goal board: 1 point per item, at most 5.
-169. [RB] The shortest row, cards in hand, any-food costs, one-food costs and name cards count what they say.
+169. [RB] The shortest row, cards in hand, any-food costs and name cards count what they say.
 
 ## Not testable here (known size differences, see rules-notes.md)
 
-- Roster: 170 birds, 26 bonus cards and 8 double goal tiles, as published; the cards themselves are our own, not the published list.
-- The solo rival is a simplified automa, not the original solo rules.
+- The mix of the 170 birds, 26 bonus cards and 16 goals is counted against the published deck in tests/deck-mix.js; names, words and pictures are our own.
+- The solo rival's action cards are our own; its goal counts follow the published table.

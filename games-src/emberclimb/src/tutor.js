@@ -139,7 +139,7 @@
     var G = g(), cols = { 1: [1.5], 2: [0.8, 2.2], 3: [1.5], 4: [1.5], 5: [1.5], 6: [1.5], 7: [1.5] }, used = {};
     G.map = MAP.map(function (m, i) { var k = used[m[0]] || 0; used[m[0]] = k + 1; return { id: i, f: m[0], c: cols[m[0]][k], t: m[1], nx: [] }; });
     G.map.forEach(function (n) { G.map.forEach(function (o) { if (o.f === n.f + 1) n.nx.push(o.id); }); }); G.F = 6; G.pots = ['venom-vial']; G.boss = 'mire-behemoth';
-    G.tutEnc = { 2: ['rust-tick'], 6: ['iron-warden', 'iron-warden'], 7: ['mire-behemoth'] }; G.tutHp = { 6: 55, 7: 40 };
+    G.tutEnc = { 2: ['rust-tick@s0'], 6: ['iron-warden', 'iron-warden'], 7: ['mire-behemoth'] }; G.tutHp = { 6: 55, 7: 40 };
     E.performMove({ t: 'go', n: 0 }); G = g();
     // guided first fight: one slug with a fixed pattern (bite 1, then bite 1 + Weak), sized so it falls to the second Strike of turn 2
     var e = G.b.en[0]; G.b.en = [e]; e.id = 'mire-slug'; e.hp = e.mhp = 9; e.blk = 0; e.st = {}; e.i = 0; e.intent = { atk: 1, tg: 0 };

@@ -1,145 +1,219 @@
 #!/usr/bin/env python3
-"""Re-runnable: writes src/data.js (the 170-bird roster, bonus cards, round goals) from the tables below. Original names only.
-   python3 games-src/perch-and-plume/gen-data.py"""
-import json, pathlib, random
+"""Re-runnable: writes src/data.js (the 170-bird deck, bonus cards, round goals) from the tables below. Original names only.
+   python3 games-src/perch-and-plume/gen-data.py
+   Functions and numbers (habitats, food, points, nest, eggs, power) follow the published deck line by line and are counted in tests/deck-mix.js.
+   Ours: every name and picture, which bird got which line, and the exact wing width inside its size class (30 / 50 / 65 / 75 / 100 cm)."""
+import json, pathlib
+from collections import Counter
 D = pathlib.Path(__file__).resolve().parent
-R = random.Random(342)
-# (base, habitats, diet pool, nest, egg range, wing size range, power pool, points bias)
-BASES = [
- ("Warbler", "F", ["grub"], "bowl", (2, 4), (18, 24), ["tuckDraw", "laySelf", "draw1", "pEgg", None], 0),
- ("Woodpecker", "F", ["grub", "seed"], "cavity", (2, 4), (38, 50), ["cacheS:seed", "gainF:grub", "laySelf", None], 1),
- ("Nuthatch", "F", ["seed", "grub"], "cavity", (2, 4), (20, 27), ["cacheF:seed", "cacheS:seed", "tuckEgg"], 0),
- ("Owl", "FG", ["rodent"], "cavity", (1, 3), (90, 120), ["hunt:75", "huntDie:rodent", None], 3),
- ("Jay", "F", ["seed", "berry"], "bowl", (2, 4), (38, 45), ["cacheS:seed", "allFood:seed", "wFeeder:seed", "gainS:seed"], 1),
- ("Thrush", "FG", ["grub", "berry"], "bowl", (2, 4), (28, 34), ["gainF:berry", "tuckFood:berry", "wFood:berry:2", "laySelf"], 1),
- ("Tanager", "F", ["berry", "grub"], "bowl", (2, 3), (25, 30), ["gainF:berry", "pFood:berry", "wDraw:2"], 1),
- ("Kinglet", "F", ["grub"], "bowl", (3, 5), (15, 18), ["tuckDraw", "flock", "laySelf"], 0),
- ("Treecreeper", "F", ["grub"], "cavity", (2, 4), (17, 21), ["gainF:grub", "draw1", "pTuck:F"], 0),
- ("Vireo", "F", ["grub", "berry"], "bowl", (2, 3), (22, 25), ["tuckDraw", "wDraw:1", None], 1),
- ("Lark", "G", ["seed", "grub"], "ground", (3, 5), (30, 35), ["laySelf", "layNest:ground", "pEgg", "flock"], 0),
- ("Pipit", "G", ["grub"], "ground", (3, 5), (24, 28), ["tuckEgg", "laySelf", "gainF:grub"], 0),
- ("Bunting", "G", ["seed"], "bowl", (2, 4), (20, 24), ["gainF:seed", "flock", "tuckDraw", "allFood:seed"], 0),
- ("Quail", "G", ["seed", "berry"], "ground", (4, 6), (32, 38), ["laySelf", "layNest:ground", "wLaySelf:2"], 0),
- ("Kestrel", "G", ["rodent", "grub"], "cavity", (2, 4), (55, 62), ["hunt:40", "huntDie:rodent", "gainF:rodent"], 2),
- ("Harrier", "GW", ["rodent"], "ground", (1, 3), (100, 120), ["hunt:65", "huntDie:rodent", None], 3),
- ("Meadowlark", "G", ["grub", "seed"], "ground", (2, 4), (36, 40), ["layNest:ground", "pEgg", "wDraw:2"], 1),
- ("Finch", "GF", ["seed"], "bowl", (3, 5), (18, 23), ["tuckDraw", "flock", "gainF:seed", "allDraw"], 0),
- ("Shrike", "G", ["rodent", "grub"], "bowl", (2, 4), (30, 34), ["cacheS:rodent", "hunt:35", "huntDie:grub"], 1),
- ("Dove", "GF", ["seed"], "platform", (1, 3), (42, 48), ["gainF:seed", "pEgg", "wFeeder:seed", None], 1),
- ("Heron", "W", ["fish"], "platform", (2, 4), (130, 170), ["hunt:75", "huntDie:fish", None], 3),
- ("Rail", "W", ["grub", "seed"], "ground", (3, 5), (32, 40), ["laySelf", "tuckEgg", "flock"], 0),
- ("Grebe", "W", ["fish", "grub"], "platform", (2, 4), (55, 70), ["gainF:fish", "pFood:fish", "draw1"], 1),
- ("Teal", "W", ["seed", "grub"], "ground", (4, 6), (55, 62), ["flock", "laySelf", "allDraw"], 1),
- ("Plover", "WG", ["grub"], "ground", (2, 4), (40, 48), ["tuckDraw", "draw1", "wDraw:2"], 0),
- ("Kingfisher", "W", ["fish"], "cavity", (2, 4), (48, 58), ["gainF:fish", "cacheF:fish", "huntDie:fish", "trade"], 1),
- ("Bittern", "W", ["fish", "rodent"], "ground", (2, 4), (100, 115), ["huntDie:fish", "hunt:50", None], 2),
- ("Sandpiper", "W", ["grub"], "ground", (3, 4), (34, 40), ["flock", "tuckDraw", "pTuck:W"], 0),
- ("Tern", "W", ["fish"], "ground", (1, 3), (75, 85), ["gainF:fish", "wFood:fish:2", "cacheS:fish"], 2),
- ("Coot", "W", ["seed", "grub"], "platform", (4, 6), (60, 70), ["laySelf", "layNest:platform", "draw1"], 1),
- ("Swallow", "WG", ["grub"], "bowl", (3, 5), (30, 34), ["flock", "tuckDraw", "pTuck:G", "wPlay:W"], 0),
- ("Crane", "WG", ["seed", "grub"], "ground", (1, 2), (180, 220), ["wPlay:G", "wBonus", None], 4),
- ("Hawk", "FGW", ["rodent"], "platform", (1, 3), (90, 110), ["hunt:75", "huntDie:rodent", "wBonus"], 3),
- ("Wren", "FGW", ["grub"], "star", (3, 5), (14, 18), ["laySelf", "tuckEgg", "pEgg", "wPlay:F"], 0),
- ("Crow", "FGW", ["*"], "platform", (2, 4), (85, 100), ["cacheS:rodent", "trade", "wFeeder:grub", "allDraw"], 1),
- ("Sparrow", "FG", ["seed", "grub"], "star", (3, 5), (20, 23), ["flock", "gainF:seed", "pFood:seed", "layNest:star"], 0),
- ("Waxwing", "FG", ["berry"], "bowl", (2, 4), (27, 30), ["gainF:berry", "wFeeder:berry", "allFood:berry"], 1),
- ("Oriole", "FG", ["berry", "grub"], "bowl", (2, 4), (28, 32), ["wFood:berry:2", "gainS:berry", "wDraw:2"], 2),
- ("Swift", "GW", ["grub"], "star", (2, 3), (36, 42), ["draw1", "tuckDraw", "wPlay:G"], 1),
- ("Egret", "WG", ["fish", "grub"], "platform", (2, 4), (90, 100), ["huntDie:fish", "wLayNest:platform", None], 3),
+# name ; habitats ; food ("a|b" = either, "*" = any) ; points ; nest (star = any, none = no nest) ; egg limit ; wings cm ; power
+BIRDS = [
+ "Copper Warbler ; F ; grub|seed|berry ; 1 ; bowl ; 4 ; 18 ; tuckDraw",
+ "Tidal Warbler ; F ; grub seed ; 4 ; bowl ; 2 ; 24 ; wBonus",
+ "Hazel Warbler ; F ; grub|seed|berry ; 2 ; cavity ; 3 ; 24 ; wPlay:F",
+ "Fern Woodpecker ; F ; seed seed * ; 5 ; platform ; 2 ; 50 ; cacheF:seed",
+ "Marsh Woodpecker ; F ; seed seed seed ; 5 ; cavity ; 4 ; 47 ; cacheF:seed",
+ "Briar Woodpecker ; F ; grub|seed ; 1 ; cavity ; 3 ; 46 ; cacheF:seed",
+ "Rust Nuthatch ; F ; grub|seed ; 2 ; cavity ; 3 ; 24 ; cacheS:seed",
+ "Hazel Nuthatch ; F ; grub|seed ; 2 ; cavity ; 3 ; 20 ; cacheS:seed",
+ "Ember Nuthatch ; F ; grub seed ; 4 ; cavity ; 3 ; 22 ; cacheS:seed",
+ "Gilded Owl ; F ; rodent ; 3 ; cavity ; 2 ; 118 ; hunt:75",
+ "Lantern Owl ; FGW ; rodent rodent ; 5 ; cavity ; 4 ; 113 ; huntDie:rodent",
+ "Hazel Owl ; F ; rodent rodent ; 5 ; cavity ; 1 ; 100 ; wBonus",
+ "Slate Jay ; F ; grub seed berry ; 6 ; bowl ; 3 ; 44 ; gainF:seed:berry",
+ "Gilded Jay ; F ; seed * ; 3 ; bowl ; 2 ; 41 ; cacheF:seed",
+ "Moss Jay ; F ; seed seed * ; 5 ; bowl ; 2 ; 42 ; cacheF:seed",
+ "Velvet Thrush ; FG ; grub|berry ; 1 ; bowl ; 4 ; 31 ; tuckDraw",
+ "Copper Thrush ; F ; grub berry ; 5 ; cavity ; 3 ; 31 ; gainF:grub",
+ "Fern Thrush ; F ; grub berry berry ; 9 ; star ; 2 ; 29 ; allFood:berry",
+ "Hollow Tanager ; F ; grub grub berry ; 6 ; bowl ; 2 ; 26 ; gainF:grub:berry",
+ "Dawn Tanager ; F ; grub|berry ; 3 ; star ; 2 ; 25 ; wPlay:F",
+ "Larch Tanager ; FGW ; grub seed seed ; 4 ; bowl ; 3 ; 27 ; roam",
+ "Sun Kinglet ; F ; grub ; 1 ; bowl ; 3 ; 15 ; gainS:grub",
+ "Velvet Kinglet ; F ; grub|seed|berry ; 2 ; bowl ; 3 ; 17 ; wPlay:F",
+ "Cinder Kinglet ; F ; grub grub ; 7 ; bowl ; 3 ; 16 ; ",
+ "Pebble Treecreeper ; F ; grub|seed ; 2 ; cavity ; 3 ; 19 ; cacheS:seed",
+ "Silver Treecreeper ; F ; grub seed ; 2 ; cavity ; 4 ; 18 ; tuckFood:grub:seed",
+ "Gilded Treecreeper ; FG ; grub ; 1 ; cavity ; 5 ; 18 ; wPlay:*",
+ "Dusk Vireo ; FG ; grub grub ; 8 ; bowl ; 2 ; 22 ; ",
+ "Marsh Vireo ; F ; grub|berry ; 1 ; cavity ; 5 ; 25 ; wDraw:2",
+ "Tidal Vireo ; FW ; grub grub seed ; 8 ; cavity ; 4 ; 22 ; ",
+ "Umber Lark ; G ; grub|seed ; 2 ; ground ; 3 ; 30 ; wPlay:G",
+ "Amber Lark ; G ; seed seed seed ; 5 ; ground ; 6 ; 35 ; laySelf",
+ "Ember Lark ; G ; seed seed ; 2 ; platform ; 4 ; 30 ; wLayNest:platform",
+ "Amber Pipit ; G ; grub seed seed ; 4 ; ground ; 3 ; 27 ; tuckEgg",
+ "Slate Pipit ; G ; grub|seed ; 2 ; ground ; 2 ; 25 ; layAny",
+ "Rush Pipit ; G ; grub seed ; 3 ; ground ; 2 ; 24 ; layAny",
+ "Silver Bunting ; G ; grub seed berry ; 4 ; bowl ; 4 ; 23 ; layAll:bowl",
+ "Hollow Bunting ; G ; grub seed ; 3 ; ground ; 2 ; 20 ; layAny",
+ "Pebble Bunting ; G ; seed seed ; 3 ; bowl ; 3 ; 23 ; wFood:seed:3",
+ "Moss Quail ; FG ; grub seed seed ; 3 ; ground ; 6 ; 36 ; laySelf",
+ "Marsh Quail ; G ; grub grub berry ; 4 ; cavity ; 4 ; 30 ; wLayNest:cavity",
+ "Hazel Quail ; FG ; grub|seed|berry ; 0 ; ground ; 4 ; 30 ; gainS:seed",
+ "Cobalt Kestrel ; F ; rodent ; 3 ; platform ; 2 ; 75 ; hunt:75",
+ "Saffron Kestrel ; F ; grub|rodent ; 4 ; cavity ; 2 ; 55 ; huntDie:rodent",
+ "Opal Kestrel ; G ; grub rodent ; 5 ; cavity ; 3 ; 55 ; huntDie:rodent",
+ "Pebble Harrier ; GW ; rodent rodent ; 5 ; platform ; 2 ; 101 ; hunt:100",
+ "Larch Harrier ; G ; rodent rodent ; 6 ; platform ; 2 ; 100 ; huntDie:rodent",
+ "Dusk Harrier ; GW ; rodent ; 3 ; platform ; 2 ; 113 ; hunt:75",
+ "Pine Meadowlark ; G ; grub seed seed ; 4 ; ground ; 3 ; 30 ; wLayNest:ground",
+ "Ember Meadowlark ; G ; grub seed ; 5 ; ground ; 4 ; 30 ; pTuck:G",
+ "Russet Meadowlark ; G ; grub seed ; 3 ; ground ; 3 ; 30 ; wBonus",
+ "Sedge Finch ; FGW ; seed berry ; 3 ; bowl ; 6 ; 18 ; tuckDraw",
+ "Sorrel Finch ; FGW ; grub|seed|berry ; 0 ; bowl ; 5 ; 21 ; roam",
+ "Pine Finch ; FG ; grub|seed ; 1 ; bowl ; 3 ; 21 ; layAny",
+ "Slate Shrike ; G ; grub grub grub ; 5 ; bowl ; 3 ; 31 ; wLayNest:bowl",
+ "Gilded Shrike ; G ; grub seed seed ; 5 ; bowl ; 4 ; 30 ; wBonus",
+ "Fern Shrike ; G ; grub rodent ; 5 ; star ; 4 ; 50 ; huntDie:rodent",
+ "Mist Dove ; FGW ; seed ; 0 ; platform ; 5 ; 44 ; laySelf",
+ "Bramble Dove ; F ; grub grub * ; 5 ; platform ; 2 ; 45 ; pEgg:bowl",
+ "Dusk Dove ; FG ; grub|seed|berry ; 2 ; cavity ; 4 ; 50 ; wFeeder:grub",
+ "Saffron Heron ; W ; fish rodent * ; 6 ; platform ; 2 ; 160 ; wBonus",
+ "Lantern Heron ; W ; fish fish ; 6 ; platform ; 2 ; 151 ; huntDie:fish",
+ "Wisp Heron ; W ; fish fish rodent ; 9 ; platform ; 1 ; 161 ; wFeeder:fish",
+ "Mist Rail ; W ; grub|fish ; 0 ; platform ; 4 ; 36 ; sift:2",
+ "Saffron Rail ; GW ; seed ; 2 ; bowl ; 3 ; 32 ; tuckEgg",
+ "Velvet Rail ; FGW ; grub seed ; 2 ; ground ; 5 ; 30 ; roam",
+ "Cobalt Grebe ; W ; grub|fish ; 4 ; platform ; 3 ; 66 ; swap",
+ "Nettle Grebe ; W ; fish ; 5 ; star ; 2 ; 57 ; sift:1",
+ "Willow Grebe ; W ; grub grub fish ; 8 ; platform ; 2 ; 75 ; huntDie:fish",
+ "Pine Teal ; W ; seed * ; 3 ; platform ; 5 ; 59 ; tuckDraw",
+ "Velvet Teal ; W ; grub grub ; 4 ; ground ; 2 ; 66 ; wDraw:2",
+ "Amber Teal ; W ; seed berry * ; 7 ; platform ; 4 ; 62 ; allDraw",
+ "Lantern Plover ; GW ; grub ; 2 ; cavity ; 3 ; 45 ; tuckDraw",
+ "Sun Plover ; GW ; grub|seed ; 1 ; ground ; 3 ; 41 ; trade",
+ "Rush Plover ; FGW ; grub seed * ; 4 ; cavity ; 3 ; 43 ; cacheF:seed",
+ "Gilded Kingfisher ; W ; fish * ; 4 ; star ; 4 ; 50 ; pPlay:W:fish",
+ "Lantern Kingfisher ; W ; fish fish fish ; 8 ; star ; 1 ; 54 ; wBonus",
+ "Storm Kingfisher ; W ; grub|fish ; 4 ; ground ; 2 ; 66 ; huntDie:fish",
+ "Ashen Bittern ; W ; fish fish ; 6 ; ground ; 2 ; 109 ; huntDie:fish",
+ "Lantern Bittern ; W ; grub fish rodent ; 9 ; platform ; 2 ; 105 ; eggFood:1",
+ "Clover Bittern ; W ; fish fish rodent ; 7 ; platform ; 3 ; 111 ; wPlay:W",
+ "Quill Sandpiper ; W ; grub ; 5 ; ground ; 2 ; 40 ; allDraw",
+ "Larch Sandpiper ; W ; grub berry ; 3 ; cavity ; 4 ; 37 ; tuckDraw",
+ "Ashen Sandpiper ; W ; grub ; 5 ; ground ; 2 ; 35 ; allDraw",
+ "Pine Tern ; W ; fish * ; 5 ; cavity ; 4 ; 81 ; huntDie:fish",
+ "Velvet Tern ; W ; fish fish ; 4 ; platform ; 2 ; 100 ; wFood:fish:3",
+ "Cobalt Tern ; W ; grub|fish ; 4 ; star ; 2 ; 78 ; sift:1",
+ "Saffron Coot ; W ; grub seed fish ; 5 ; cavity ; 4 ; 67 ; pEgg:cavity",
+ "Amber Coot ; W ; grub grub seed ; 6 ; ground ; 2 ; 75 ; pEgg:ground",
+ "Nettle Coot ; W ; grub|seed ; 0 ; ground ; 4 ; 75 ; draw1",
+ "Tidal Swallow ; W ; grub seed ; 4 ; bowl ; 3 ; 31 ; tuckEgg",
+ "Rust Swallow ; FGW ; grub grub ; 3 ; cavity ; 3 ; 31 ; tuckDraw",
+ "Thistle Swallow ; GW ; grub rodent ; 3 ; bowl ; 4 ; 30 ; pCache:rodent",
+ "Smoke Crane ; FGW ;  ; 1 ; ground ; 1 ; 213 ; wBonus",
+ "Slate Crane ; GW ; seed seed * ; 5 ; ground ; 1 ; 189 ; payTuck:seed",
+ "Saffron Crane ; W ; seed seed * ; 9 ; ground ; 2 ; 212 ; ",
+ "Wisp Hawk ; F ; rodent rodent rodent ; 8 ; platform ; 2 ; 107 ; hunt:100",
+ "Copper Hawk ; F ; rodent ; 3 ; platform ; 2 ; 100 ; hunt:75",
+ "Hollow Hawk ; FGW ; rodent rodent ; 5 ; platform ; 2 ; 110 ; hunt:75",
+ "Storm Wren ; FGW ; grub seed ; 3 ; ground ; 2 ; 17 ; roam",
+ "Tidal Wren ; FGW ; grub seed ; 2 ; star ; 5 ; 17 ; tuckEgg",
+ "Slate Wren ; FGW ; * ; 4 ; bowl ; 2 ; 17 ; share",
+ "Pebble Crow ; FG ; grub|rodent ; 4 ; platform ; 1 ; 88 ; huntDie:rodent",
+ "Slate Crow ; FGW ; fish * ; 6 ; platform ; 2 ; 89 ; eggFood:1",
+ "Bramble Crow ; FGW ; * ; 4 ; platform ; 2 ; 99 ; eggFood:1",
+ "Saffron Sparrow ; FG ; grub grub ; 4 ; star ; 2 ; 21 ; wBonus",
+ "Storm Sparrow ; F ; seed seed ; 6 ; bowl ; 2 ; 22 ; allFood:seed",
+ "Gilded Sparrow ; FG ; grub seed ; 3 ; ground ; 3 ; 22 ; tuckFood:seed",
+ "Juniper Waxwing ; FG ; grub seed berry ; 5 ; bowl ; 3 ; 27 ; gainF:grub:berry",
+ "Silver Waxwing ; FG ; berry berry ; 3 ; bowl ; 3 ; 30 ; tuckFood:berry",
+ "Clover Waxwing ; FGW ; grub|berry ; 3 ; star ; 4 ; 28 ; allFood:grub",
+ "Nettle Oriole ; F ; grub berry berry ; 7 ; star ; 2 ; 29 ; fewest:F:die",
+ "Copper Oriole ; F ; grub berry ; 3 ; cavity ; 3 ; 31 ; gainS:grub",
+ "Meadow Oriole ; FGW ; grub berry berry ; 5 ; bowl ; 3 ; 30 ; roam",
+ "Russet Swift ; G ; grub grub berry ; 8 ; bowl ; 2 ; 39 ; allFood:grub",
+ "Pebble Swift ; GW ; grub ; 1 ; star ; 3 ; 41 ; tuckDraw",
+ "Umber Swift ; FGW ; grub grub ; 3 ; star ; 2 ; 37 ; roam",
+ "Willow Egret ; G ; rodent * * ; 4 ; platform ; 3 ; 100 ; eggFood:2",
+ "Sedge Egret ; W ; grub fish rodent ; 7 ; platform ; 2 ; 100 ; fewest:W:card",
+ "Cinder Egret ; W ; grub fish ; 5 ; platform ; 2 ; 100 ; wPlay:W",
+ "Mist Cuckoo ; G ; grub seed ; 5 ; none ; 0 ; 42 ; pEgg:bowl",
+ "Dune Stork ; F ;  ; 2 ; cavity ; 1 ; 178 ; pHunt",
+ "Marsh Blackbird ; G ; seed ; 3 ; none ; 0 ; 30 ; pEgg:bowl",
+ "Brook Wagtail ; FGW ; grub grub seed ; 4 ; cavity ; 3 ; 27 ; roam",
+ "Clover Mockingbird ; FGW ; grub berry ; 2 ; bowl ; 4 ; 35 ; echo",
+ "Briar Catbird ; FGW ; grub berry berry ; 5 ; bowl ; 3 ; 28 ; echo",
+ "Frost Magpie ; G ; * * ; 3 ; star ; 3 ; 60 ; pHunt",
+ "Harbour Grackle ; FGW ; seed * ; 3 ; bowl ; 3 ; 44 ; tuckEgg",
+ "Storm Raven ; FGW ; rodent * * ; 5 ; platform ; 2 ; 125 ; eggFood:2",
+ "Wisp Starling ; G ; seed * ; 3 ; bowl ; 3 ; 39 ; tuckEgg",
+ "Sun Hummingbird ; FGW ; * ; 4 ; bowl ; 2 ; 11 ; share",
+ "Willow Phoebe ; F ; grub|seed|berry ; 3 ; cavity ; 2 ; 27 ; wPlay:F",
+ "Pebble Turnstone ; W ; grub fish * ; 4 ; platform ; 6 ; 53 ; wBonus",
+ "Hazel Grosbeak ; F ; seed berry ; 4 ; bowl ; 3 ; 30 ; wBonus",
+ "Meadow Bobolink ; G ; grub seed seed ; 5 ; ground ; 4 ; 28 ; wBonus",
+ "Larch Turkey ; FG ; seed seed berry ; 8 ; ground ; 5 ; 135 ; ",
+ "Tidal Stilt ; W ; grub grub ; 5 ; ground ; 2 ; 75 ; wFan",
+ "Fern Parakeet ; F ; grub berry ; 4 ; cavity ; 2 ; 66 ; layAll:cavity",
+ "Harbour Gull ; W ; * * ; 4 ; ground ; 2 ; 122 ; tuckDraw",
+ "Quarry Roadrunner ; G ; grub rodent * ; 7 ; platform ; 2 ; 56 ; hunt:50",
+ "Dawn Goose ; GW ; seed seed ; 3 ; ground ; 3 ; 145 ; payTuck:seed",
+ "Copper Pheasant ; G ; grub seed seed ; 5 ; ground ; 4 ; 74 ; wBonus",
+ "Pine Grouse ; FW ; seed seed berry ; 4 ; cavity ; 4 ; 75 ; sift:2",
+ "Tidal Puffin ; W ; grub fish ; 5 ; cavity ; 4 ; 58 ; echo:hunt",
+ "Frost Swan ; W ; * * * ; 6 ; ground ; 1 ; 205 ; wBonus",
+ "Harbour Pelican ; W ; fish fish ; 5 ; ground ; 1 ; 215 ; payTuck:fish",
+ "Slate Pintail ; W ; seed seed ; 2 ; cavity ; 5 ; 86 ; payTuck:seed",
+ "Dawn Spoonbill ; W ; grub seed fish ; 6 ; platform ; 2 ; 127 ; wBonus",
+ "Brook Avocet ; W ; grub seed seed ; 7 ; ground ; 4 ; 75 ; allDraw",
+ "Dune Curlew ; GW ; fish * ; 3 ; star ; 2 ; 88 ; trade",
+ "Lantern Merganser ; W ; grub|fish ; 4 ; star ; 2 ; 64 ; sift:1",
+ "Storm Dipper ; W ; grub ; 1 ; bowl ; 4 ; 28 ; sift:2",
+ "Sedge Snipe ; W ; grub|seed ; 0 ; platform ; 5 ; 43 ; sift:2",
+ "Ember Cardinal ; F ; seed berry ; 3 ; bowl ; 5 ; 30 ; gainS:berry",
+ "Ridge Partridge ; G ; grub seed ; 2 ; ground ; 4 ; 49 ; layAll:ground",
+ "Frost Chickadee ; F ; seed seed ; 3 ; bowl ; 2 ; 20 ; tuckFood:seed",
+ "Quarry Cormorant ; W ; fish * ; 3 ; platform ; 3 ; 132 ; payTuck:fish",
+ "Sun Robin ; FGW ; grub|berry ; 2 ; bowl ; 2 ; 37 ; pPlay:F:grub",
+ "Dawn Bluebird ; G ; grub berry ; 4 ; cavity ; 5 ; 32 ; wPlay:G",
+ "Smoke Titmouse ; F ; grub|seed ; 2 ; cavity ; 3 ; 24 ; cacheS:seed",
+ "Umber Woodcock ; FG ; grub grub seed ; 9 ; ground ; 2 ; 46 ; ",
+ "Dusk Flycatcher ; F ; grub berry ; 4 ; cavity ; 2 ; 34 ; wBonus",
+ "Amber Hoopoe ; G ; grub berry ; 4 ; cavity ; 5 ; 45 ; wPlay:G",
+ "Mist Loon ; W ; fish * ; 6 ; ground ; 1 ; 119 ; fewest:W:card",
+ "Rust Ibis ; W ; grub|fish ; 4 ; platform ; 2 ; 100 ; huntDie:fish",
+ "Smoke Nightjar ; FGW ; grub grub ; 3 ; ground ; 2 ; 56 ; roam",
+ "Brook Osprey ; W ; fish ; 5 ; platform ; 2 ; 158 ; allFood:fish",
+ "Ridge Vulture ; FGW ;  ; 1 ; cavity ; 1 ; 172 ; pHunt",
+ "Quarry Falcon ; G ; grub rodent ; 5 ; platform ; 2 ; 104 ; hunt:75",
+ "Ridge Eagle ; GW ; rodent rodent rodent ; 8 ; platform ; 1 ; 204 ; hunt:100",
 ]
-ADJ = ["Amber", "Ashen", "Bramble", "Cinder", "Copper", "Dawn", "Dusk", "Ember", "Fern", "Frost", "Gilded", "Hazel", "Hollow", "Juniper", "Lantern",
-       "Marsh", "Mist", "Moss", "Nettle", "Opal", "Pebble", "Pine", "Quill", "Rush", "Rust", "Saffron", "Sedge", "Silver", "Slate", "Sorrel",
-       "Thistle", "Tidal", "Umber", "Velvet", "Willow", "Wisp", "Cobalt", "Briar", "Clover", "Larch", "Meadow", "Russet", "Smoke", "Sun", "Storm"]
-FOODS = ["grub", "seed", "fish", "berry", "rodent"]
-names, birds = set(), []
-def nm(base):
-    while True:
-        a = R.choice(ADJ); n = a + " " + base
-        if n not in names: names.add(n); return n
-per = [3] * len(BASES)   # 40 bases x 3 = 120 birds
-for bi, (base, hab, diet, nest, er, wr, pows, bias) in enumerate(BASES):
-    for k in range(per[bi]):
-        pw = pows[k % len(pows)] if k < len(pows) else R.choice(pows)
-        ncost = R.choice([1, 1, 2, 2, 2, 3]) if bias < 3 else R.choice([2, 3, 3])
-        if diet == ["*"]: cost = ["*"] * ncost
-        else:
-            cost = [R.choice(diet) for _ in range(ncost)]
-            if ncost >= 2 and R.random() < .25: cost[-1] = "*"
-            if ncost == 1 and len(diet) > 1 and R.random() < .35: cost = ["|".join(diet[:2])]
-        h = hab
-        if len(hab) > 1 and R.random() < .3: h = hab[0]
-        eggs = R.randint(*er); ws = R.randint(*wr)
-        pts = max(0, min(9, ncost + bias + R.choice([0, 0, 1, -1]) + (2 if pw is None else 0) + (1 if eggs <= 2 else 0) - (1 if len(h) == 3 else 0)))
-        kind = None; x = None
-        if pw:
-            parts = pw.split(":"); kind = parts[0]; x = parts[1:] if len(parts) > 1 else []
-        birds.append({"id": "", "n": nm(base), "h": h, "c": cost, "p": pts, "nest": nest, "e": eggs, "ws": ws, "pw": kind, "x": x or []})
-# 50 further birds, one new species each (its drawing: src/birdkit.js, by species word). Designed by us; no published card list was used.
-# (name, habitats, food, points, nest, eggs, wings cm, power)
-NEW = [
- ("Mist Cuckoo", "FG", "grub", 3, "bowl", 3, 42, "roam"), ("Dune Stork", "GW", "fish grub *", 6, "platform", 2, 178, "roam"),
- ("Marsh Blackbird", "GW", "seed|grub", 2, "bowl", 3, 33, "roam"), ("Brook Wagtail", "FGW", "grub", 1, "cavity", 4, 27, "roam"),
- ("Clover Mockingbird", "FG", "grub berry", 4, "bowl", 3, 35, "echo"), ("Briar Catbird", "F", "berry", 2, "bowl", 3, 28, "echo"),
- ("Frost Magpie", "FG", "* *", 4, "star", 3, 60, "mimic:F"), ("Harbour Grackle", "GW", "* seed", 3, "platform", 3, 44, "mimic:W"),
- ("Storm Raven", "FGW", "rodent * *", 5, "platform", 3, 125, "mimic:G"), ("Wisp Starling", "G", "*", 1, "cavity", 4, 39, "mimic:G"),
- ("Sun Hummingbird", "FG", "grub|berry", 3, "bowl", 2, 11, "share"), ("Willow Phoebe", "F", "grub", 2, "platform", 4, 27, "share"),
- ("Pebble Turnstone", "W", "grub seed", 3, "ground", 3, 53, "share"),
- ("Hazel Grosbeak", "F", "seed berry", 4, "bowl", 3, 32, "fewest:F:berry"), ("Meadow Bobolink", "G", "seed", 3, "ground", 4, 28, "fewest:G:seed"),
- ("Larch Turkey", "FG", "seed berry *", 7, "ground", 5, 135, "fewest:F:grub"), ("Tidal Stilt", "W", "grub", 3, "ground", 3, 73, "fewest:W:card"),
- ("Fern Parakeet", "F", "seed berry", 3, "cavity", 4, 52, "swap"), ("Harbour Gull", "W", "*", 2, "star", 3, 122, "swap"),
- ("Quarry Roadrunner", "G", "rodent|grub grub", 5, "platform", 3, 56, "eggFood:1"), ("Dawn Goose", "GW", "seed seed", 4, "ground", 5, 145, "eggFood:1"),
- ("Copper Pheasant", "G", "seed *", 3, "ground", 6, 74, "eggFood:2"), ("Pine Grouse", "F", "seed berry", 4, "ground", 5, 68, "eggFood:1"),
- ("Tidal Puffin", "W", "fish", 4, "cavity", 2, 58, "eggFood:2"),
- ("Frost Swan", "W", "seed seed *", 7, "platform", 3, 205, "payTuck:seed"), ("Harbour Pelican", "W", "fish fish", 5, "platform", 2, 215, "payTuck:fish"),
- ("Slate Pintail", "W", "seed", 2, "ground", 5, 86, "payTuck:seed"),
- ("Dawn Spoonbill", "W", "fish grub seed", 6, "platform", 2, 127, "fan"), ("Brook Avocet", "W", "grub grub", 4, "ground", 3, 72, "fan"),
- ("Dune Curlew", "GW", "grub grub", 4, "ground", 3, 88, "sift"), ("Lantern Merganser", "W", "fish *", 4, "cavity", 5, 64, "sift"),
- ("Storm Dipper", "W", "grub", 2, "star", 4, 28, "sift"), ("Sedge Snipe", "W", "grub seed", 4, "ground", 3, 43, "sift"),
- ("Ember Cardinal", "F", "seed berry", 3, "bowl", 4, 31, "layAll:bowl"), ("Ridge Partridge", "G", "seed grub", 3, "ground", 6, 49, "layAll:ground"),
- ("Frost Chickadee", "F", "seed", 1, "cavity", 5, 20, "layAll:cavity"), ("Quarry Cormorant", "W", "fish *", 4, "platform", 4, 132, "layAll:platform"),
- ("Sun Robin", "FG", "grub berry", 2, "star", 4, 37, "layAny"), ("Dawn Bluebird", "G", "grub berry", 3, "cavity", 4, 32, "layAny"),
- ("Smoke Titmouse", "F", "seed grub", 2, "cavity", 5, 24, "layAny"), ("Umber Woodcock", "FG", "grub grub", 4, "ground", 4, 46, "layAny"),
- ("Dusk Flycatcher", "F", "grub", 2, "cavity", 3, 34, "either:grub:berry"), ("Amber Hoopoe", "G", "grub", 2, "cavity", 4, 45, "either:grub:seed"),
- ("Mist Loon", "W", "fish fish", 6, "ground", 2, 119, "either:fish:grub"), ("Rust Ibis", "W", "fish|grub seed", 4, "platform", 3, 94, "either:fish:seed"),
- ("Smoke Nightjar", "FG", "grub grub", 4, "ground", 2, 56, "pickF"), ("Brook Osprey", "W", "fish fish", 5, "platform", 3, 158, "pickF"),
- ("Ridge Vulture", "FGW", "", 1, "star", 2, 172, "pHunt"), ("Quarry Falcon", "G", "rodent rodent", 5, "platform", 3, 104, "pHunt"),
- ("Ridge Eagle", "FGW", "rodent rodent rodent", 9, "platform", 2, 204, None),
-]
-for n, h, c, p, nest, e, ws, pw in NEW:
+birds = []
+for line in BIRDS:
+    n, h, c, p, nest, e, ws, pw = [x.strip() for x in line.split(";")]
     kind, *x = pw.split(":") if pw else [None]
-    birds.append({"id": "", "n": n, "h": h, "c": c.split(), "p": p, "nest": nest, "e": e, "ws": ws, "pw": kind, "x": x})
-assert len(birds) == 170 and len({b["n"].split(" ")[-1] for b in birds[120:]} | {b[0] for b in BASES}) == 90   # every new bird is a species of its own
-for b in birds:
-    b["id"] = b["n"].lower().replace(" ", "-")
-assert len({b["id"] for b in birds}) == len(birds)
-def word(i, n, what, w): return (i, n, "Birds named after " + what + ": " + ", ".join(w), {"t": "word", "w": w}, [[3, 3], [5, 7]])
+    birds.append({"id": n.lower().replace(" ", "-"), "n": n, "h": h, "c": c.split(), "p": int(p), "nest": nest, "e": int(e), "ws": int(ws), "pw": kind, "x": x})
+assert len(birds) == 170 and len({b["id"] for b in birds}) == 170
+def word(i, n, what, w, sc): return (i, n, "Birds named after " + what + ": " + ", ".join(w), {"t": "word", "w": w}, sc)
+# (id, name, text, test, scoring): a string = points per bird, a list = [birds, points] steps. Tests and scoring follow the published 26 cards.
 BONUS = [
- ("small-wings", "Little Wings", "Birds with wings under 30 cm across", {"t": "ws", "lt": 30}, [[4, 3], [6, 7]]),
- ("big-wings", "Broad Wings", "Birds with wings over 65 cm across", {"t": "ws", "gt": 65}, [[4, 3], [6, 7]]),
+ ("small-wings", "Little Wings", "Birds with wings of 30 cm or less", {"t": "ws", "le": 30}, [[4, 3], [6, 6]]),
+ ("big-wings", "Broad Wings", "Birds with wings over 65 cm across", {"t": "ws", "gt": 65}, [[4, 3], [6, 6]]),
  ("bowl-keeper", "Bowl Keeper", "Birds with a bowl nest", {"t": "nest", "n": "bowl"}, [[4, 4], [6, 7]]),
  ("hollow-keeper", "Hollow Keeper", "Birds with a cavity nest", {"t": "nest", "n": "cavity"}, [[4, 4], [6, 7]]),
  ("ground-keeper", "Ground Keeper", "Birds with a ground nest", {"t": "nest", "n": "ground"}, [[4, 4], [6, 7]]),
  ("ledge-keeper", "Ledge Keeper", "Birds with a platform nest", {"t": "nest", "n": "platform"}, [[4, 4], [6, 7]]),
  ("angler", "River Angler", "Birds that eat fish", {"t": "eats", "f": "fish"}, [[2, 3], [4, 8]]),
- ("seed-saver", "Seed Saver", "Birds that eat seed", {"t": "eats", "f": "seed"}, [[2, 3], [4, 8]]),
- ("mouser", "Field Mouser", "Birds that eat rodents", {"t": "eats", "f": "rodent"}, [[2, 3], [4, 8]]),
- ("berry-picker", "Berry Picker", "Birds that eat berries", {"t": "eats", "f": "berry"}, [[2, 3], [4, 8]]),
- ("grub-digger", "Grub Digger", "Birds that eat grubs", {"t": "eats", "f": "grub"}, [[3, 3], [5, 7]]),
- ("woodland", "Woodland Walker", "Birds that live only in the forest", {"t": "only", "h": "F"}, [[3, 3], [5, 7]]),
- ("prairie", "Prairie Walker", "Birds that live only in the grassland", {"t": "only", "h": "G"}, [[3, 3], [5, 7]]),
+ ("seed-saver", "Seed Saver", "Birds that eat seed", {"t": "eats", "f": "seed"}, [[5, 3], [8, 7]]),
+ ("mouser", "Field Mouser", "Birds that eat rodents", {"t": "eats", "f": "rodent"}, "2"),
+ ("berry-picker", "Berry Picker", "Birds that eat berries", {"t": "eats", "f": "berry"}, [[2, 3], [4, 7]]),
+ ("grub-digger", "Grub Digger", "Birds that eat nothing but grubs", {"t": "eatsOnly", "f": "grub"}, "2"),
+ ("woodland", "Woodland Walker", "Birds that live only in the forest", {"t": "only", "h": "F"}, [[3, 4], [5, 8]]),
+ ("prairie", "Prairie Walker", "Birds that live only in the grassland", {"t": "only", "h": "G"}, [[2, 3], [4, 8]]),
  ("marsh", "Marsh Walker", "Birds that live only in the wetland", {"t": "only", "h": "W"}, [[3, 3], [5, 7]]),
- ("bargain", "Bargain Watcher", "Birds worth 3 points or less", {"t": "pts", "le": 3}, "1"),
- ("brood", "Full Nests", "Birds holding 4 or more eggs", {"t": "eggs", "ge": 4}, "3"),
- ("hoarder", "Pantry Keeper", "Birds whose power caches food", {"t": "power", "k": ["cacheS", "cacheF", "huntDie"]}, [[2, 3], [4, 7]]),
- ("flock-friend", "Flock Friend", "Birds whose power tucks cards", {"t": "power", "k": ["tuckDraw", "tuckEgg", "tuckFood", "flock", "hunt", "pTuck", "payTuck"]}, [[2, 3], [4, 7]]),
+ ("bargain", "Bargain Watcher", "Birds worth 3 points or less", {"t": "pts", "le": 3}, [[5, 3], [7, 6]]),
+ ("brood", "Full Nests", "Birds holding 4 or more eggs", {"t": "eggs", "ge": 4}, "1"),
+ ("nursery", "Busy Nursery", "Birds holding at least 1 egg", {"t": "eggs", "ge": 1}, [[7, 3], [9, 6]]),
+ ("hunt-watch", "Hunt Watcher", "Birds with a hunting power", {"t": "power", "k": ["hunt", "huntDie"]}, "2"),
+ ("flock-friend", "Flock Friend", "Birds with a power that tucks cards in a flock", {"t": "power", "k": ["tuckDraw", "tuckEgg", "tuckFood", "payTuck", "pTuck"]}, "2"),
  ("even-rows", "Even Rows", "Birds in your shortest row", {"t": "rows"}, "2"),
- ("sketchbook", "Full Sketchbook", "Bird cards still in your hand at the end", {"t": "hand"}, [[4, 3], [7, 7]]),
+ ("sketchbook", "Full Sketchbook", "Bird cards still in your hand at the end", {"t": "hand"}, [[5, 4], [8, 7]]),
  ("anything-goes", "Anything Goes", "Birds with an any-food space in their cost", {"t": "wild"}, "2"),
- ("one-dish", "One Dish", "Birds that need exactly 1 food", {"t": "single"}, [[3, 3], [5, 7]]),
- word("paintbox", "Paintbox", "a colour", ["Amber", "Copper", "Cobalt", "Gilded", "Rust", "Russet", "Saffron", "Silver", "Slate", "Umber"]),
- word("herbarium", "Herbarium", "a plant", ["Bramble", "Briar", "Clover", "Fern", "Hazel", "Juniper", "Larch", "Moss", "Nettle", "Pine", "Sedge", "Sorrel", "Thistle", "Willow", "Rush"]),
- word("sky-diary", "Sky Diary", "light or weather", ["Dawn", "Dusk", "Frost", "Mist", "Storm", "Sun"]),
- word("map-maker", "Map Maker", "a landscape", ["Marsh", "Meadow", "Tidal", "Harbour", "Ridge", "Brook", "Quarry", "Dune"]),
+ word("paintbox", "Paintbox", "a colour", ["Amber", "Ashen", "Cinder", "Cobalt", "Copper", "Ember", "Gilded", "Hazel", "Opal", "Russet", "Rust", "Saffron", "Silver", "Slate", "Umber"], [[4, 3], [6, 6]]),
+ word("herbarium", "Herbarium", "a plant", ["Bramble", "Briar", "Clover", "Fern", "Juniper", "Larch", "Moss", "Nettle", "Pine", "Rush", "Sedge", "Sorrel", "Thistle", "Willow"], [[2, 3], [4, 7]]),
+ word("sky-diary", "Sky Diary", "the sky", ["Dawn", "Dusk", "Mist", "Storm", "Sun"], "2"),
+ word("map-maker", "Map Maker", "a place", ["Brook", "Dune", "Harbour", "Hollow", "Marsh", "Meadow", "Pebble", "Quarry", "Ridge", "Tidal"], [[2, 3], [4, 7]]),
 ]
 GOALS = [
  ("birds-F", "Birds in your forest", {"t": "birds", "h": 0}), ("birds-G", "Birds in your grassland", {"t": "birds", "h": 1}), ("birds-W", "Birds in your wetland", {"t": "birds", "h": 2}),
@@ -156,7 +230,5 @@ assert sorted(sum(TILES, [])) == sorted(g[0] for g in GOALS) and len(BONUS) == 2
 out = {"birds": birds, "bonus": [dict(id=a, n=b, txt=c, test=d, sc=e) for a, b, c, d, e in BONUS], "goals": [dict(id=a, n=b, test=c) for a, b, c in GOALS], "tiles": TILES}
 js = "// GENERATED by gen-data.py (do not edit by hand): 170 original birds, bonus cards, round goals.\nvar PP_DATA = " + json.dumps(out, separators=(",", ":")) + ";\nif (typeof module !== 'undefined') module.exports = PP_DATA;\n"
 (D / "src" / "data.js").write_text(js)
-from collections import Counter
 print("birds", len(birds), "powers", Counter(b["pw"] for b in birds).most_common(8), "pts avg", sum(b["p"] for b in birds) / len(birds))
-for t in BONUS[-6:]:
-    k = t[3]; print(t[0], sum(1 for b in birds if (k["t"] == "wild" and "*" in b["c"]) or (k["t"] == "single" and len(b["c"]) == 1) or (k["t"] == "word" and b["n"].split(" ")[0] in k["w"])))
+for t in BONUS[-4:]: print(t[0], sum(b["n"].split(" ")[0] in t[3]["w"] for b in birds))

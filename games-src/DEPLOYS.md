@@ -2,6 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 22 Dec 19:00 | rampart-and-vine sands-of-qamar stitchwise again, all checks on, causes fixed | published, 14/14, 17/17, 14/14 (one try in between stopped by guard.py on two false alarms about hoardbreakers) |
 | 22 Dec 18:48 | seven games, all checks on (owner: "Publish all seven") | 4 published: crown-city-smash 18/18, emberclimb 17/17, onyx-atelier 28/28, short-fuse 12/12. Stopped by our own checks: rampart-and-vine 10/14 (seat bar, title edge, one check pressed the wrong button), sands-of-qamar 15/17 (rival opens differently on each load), stitchwise 13/14 (token hides the 0) |
 | 22 Dec 17:59 | sunglaze, all checks on (owner: "Screens good, publish") | published, 19/19 |
 | 22 Dec 17:50 | meadowfold sunglaze, all checks on | meadowfold published 11/11; sunglaze stopped: its approved pictures had been recorded without paintings by our own tool, repaired and recorded again |

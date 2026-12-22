@@ -10,7 +10,7 @@ var WH_EFFECTS = (function () {
   function most(G, s, track, min) {   // rival with the most of a track (ties: nearest clockwise)
     var best = -1, bv = -1;
     for (var d = 1; d < G.n; d++) { var i = (s + d) % G.n, v = P(G, i)[track]; if (v >= (min || 0) && v > bv && hittable(G, i)) { bv = v; best = i; } }
-    return best;
+    return best >= 0 && bv >= P(G, s)[track] ? best : -1;   // the zoo with the most; if that is mine: no effect
   }
   function pool(G, s, cards, keep, why, filter) { E.push(G, { k: 'keepOf', seat: s, pool: cards, keep: keep, why: why, filter: filter || null }); }
 
@@ -52,13 +52,13 @@ var WH_EFFECTS = (function () {
       case 'MULTIPLIER_SPONSORS': return mult(G, s, 'sponsors', why);
       case 'VENOM':
         if (G.solo) return E.log(G, s, 'Sting has no rival in solo', why);
-        rivalsAhead(G, s, 'appeal').forEach(function (i) { E.push(G, { k: 'tok', seat: i, n: v, tok: 'venom', why: why }); }); return;
+        rivalsAhead(G, s, 'appeal').forEach(function (i) { tokens(G, i, 'venom', P(G, i).slots.slice(0, v), why); }); return;
       case 'CONSTRICTION':
         if (G.solo) return E.log(G, s, 'Squeeze has no rival in solo', why);
         var hit = {};
         rivalsAhead(G, s, 'appeal').forEach(function (i) { hit[i] = (hit[i] || 0) + 1; });
         rivalsAhead(G, s, 'cons').forEach(function (i) { hit[i] = (hit[i] || 0) + 1; });
-        Object.keys(hit).forEach(function (i) { E.push(G, { k: 'tok', seat: +i, n: hit[i], tok: 'constr', why: why }); }); return;
+        Object.keys(hit).forEach(function (i) { tokens(G, +i, 'constr', P(G, +i).slots.slice(-hit[i]), why); }); return;
       case 'PILFERING_1': return pilfer(G, s, ['appeal'], why);
       case 'PILFERING_2': return pilfer(G, s, ['appeal', 'cons'], why);
       // after-finishing abilities
@@ -76,6 +76,10 @@ var WH_EFFECTS = (function () {
       case 'HYPNOSIS': return after(G, { k: 'trance', seat: s, why: why });
     }
     throw new Error('unknown ability ' + k);
+  }
+  function tokens(G, i, tok, cards, why) {   // Sting lies on the cards in the lowest slots, Squeeze on the highest; a second one on the same card is discarded
+    var p = P(G, i); cards.forEach(function (k) { p[tok][k] = 1; });
+    E.log(G, i, 'gets a ' + (tok === 'venom' ? 'Sting' : 'Squeeze') + ' token on ' + cards.map(E.NAMES_ACT).join(' and '), why);
   }
   function after(G, e) { (G.afterQ = G.afterQ || []).push(e); }
   function mult(G, s, k, why) { var p = P(G, s); p.mult[k] = (p.mult[k] || 0) + 1; E.log(G, s, 'Double token on ' + E.NAMES_ACT(k), why); }
@@ -281,14 +285,6 @@ var WH_EFFECTS = (function () {
       },
       apply: function (G, e, mv) { P(G, e.seat).hand.push(mv.p); E.log(G, e.seat, 'takes project ' + E.nameOf(mv.p), e.why); }
     };
-    H.tok = {   // the victim places a Sting / Squeeze token on one of its action cards
-      moves: function (G, e) { return E.KINDS.map(function (k) { return { t: 'tok', a: k }; }); },
-      apply: function (G, e, mv) {
-        var p = P(G, e.seat); p[e.tok][mv.a] = (p[e.tok][mv.a] || 0) + 1;
-        E.log(G, e.seat, (e.tok === 'venom' ? 'Sting' : 'Squeeze') + ' token on ' + E.NAMES_ACT(mv.a), e.why);
-        if (e.n > 1) E.push(G, { k: 'tok', seat: e.seat, n: e.n - 1, tok: e.tok, why: e.why });
-      }
-    };
     H.pilf = {   // the victim decides: 1 random hand card or 5 money
       moves: function (G, e) {
         var p = P(G, e.seat), out = [];
@@ -344,16 +340,21 @@ var WH_EFFECTS = (function () {
         var t = G.solo ? e.seat : most(G, e.seat, 'appeal', 5), out = [{ t: 'skip' }];
         if (t < 0) return out;
         var q = P(G, t);
-        q.slots.slice(0, 3).forEach(function (k, i) {
-          var st = Math.max(0, i + 1 - (q.venom[k] || 0) - (q.constr[k] || 0));
-          if (k !== 'animals' || true) if (E.feasible(G, e.seat, k, st)) out.push({ t: 'trance', who: t, a: k });
+        q.slots.slice(0, 3).forEach(function (k, i) {   // X-tokens may be added; strengths that change nothing are left out
+          var last = null;
+          for (var x = 0; x <= P(G, e.seat).x; x++) {
+            var st = Math.max(0, i + 1 + x - (q.constr[k] ? 2 : 0));
+            if (st === last || !E.feasible(G, e.seat, k, st)) continue;
+            last = st; out.push({ t: 'trance', who: t, a: k, x: x });
+            if ((k === 'cards' || k === 'animals') && st >= 5) break;
+          }
         });
         return out;
       },
       apply: function (G, e, mv) {
         if (mv.t === 'skip') return;
-        var q = P(G, mv.who), i = q.slots.indexOf(mv.a), st = Math.max(0, i + 1 - (q.venom[mv.a] || 0) - (q.constr[mv.a] || 0));
-        delete q.venom[mv.a]; delete q.constr[mv.a];
+        var q = P(G, mv.who), st = Math.max(0, q.slots.indexOf(mv.a) + 1 + mv.x - (q.constr[mv.a] ? 2 : 0));
+        P(G, e.seat).x -= mv.x; delete q.venom[mv.a]; delete q.constr[mv.a]; E.moveCard(q, mv.a, 1);   // the used card goes to its owner's slot 1
         var side = q.up[mv.a] ? 2 : 1;
         E.log(G, e.seat, 'uses the ' + E.NAMES_ACT(mv.a) + ' card of seat ' + (mv.who + 1) + ' at strength ' + st, e.why);
         E.push(G, { k: 'action', seat: e.seat, a: mv.a, st: st, side: side });
@@ -377,7 +378,7 @@ var WH_EFFECTS = (function () {
     };
     H.okapi = {
       moves: function (G, e) { var o = E.sponsorOptions(G, e.seat, 1, 99, { handOnly: true, payLevel: true }); return o.length ? o.concat([{ t: 'skip' }]) : []; },
-      apply: function (G, e, mv) { if (mv.t === 'skip') return; var p = P(G, e.seat); p.spTok.s253--; E.playSponsor(G, e.seat, mv, E.CARD[mv.c].lvl); }
+      apply: function (G, e, mv) { if (mv.t === 'skip') return; var p = P(G, e.seat); if (!e.free) p.spTok.s253--; E.playSponsor(G, e.seat, mv, E.sponsorLvl(p, E.CARD[mv.c])); }
     };
   }
   var WH_feasible = function (G, s, k, st) { return (typeof module !== 'undefined' && typeof require === 'function' ? require('./engine.js') : WH).feasible(G, s, k, st); };
