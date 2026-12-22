@@ -19,6 +19,6 @@
     3: [['m012', 'v0 v12 m3', 'L0 L01 D2 v3', 'D01 v01 L2 L23', 'm01 L12 D23 D34', 'L0 D1 m12 L23 v3', 'D0 s1 D2 D3', 'r r r r']]
   }, COLS = { 1: [1.5], 3: [0.5, 1.5, 2.5], 4: [0.2, 1.1, 2, 2.9], 5: [0, 0.75, 1.5, 2.25, 3] }, TOKENS = { D: ['m', 'm', 'm', 'e', 'e', 'e', 'v', 'v'], L: ['r', 'r', 'r', 's', 's', 't', 't'] };
   var C = EC.CARDSET, I = EC.ITEMS, F = EC.FOES;
-  EC.D = { SCALE: SCALE, CAPS: CAPS, CARDS: C.CARDS, ORDER: C.ORDER, H: H, ENEMIES: F.ENEMIES, ENC: F.ENC, IMPS: F.IMPS, RELICS: I.RELICS, POTIONS: I.POTIONS, BLESS: I.BLESS, EVENTS: EC.EVENTSET, NODES: NODES, MAPS: MAPS, COLS: COLS, TOKENS: TOKENS,
+  EC.D = { SCALE: SCALE, CAPS: CAPS, CARDS: C.CARDS, ORDER: C.ORDER, H: H, ENEMIES: F.ENEMIES, ENC: F.ENC, IMPS: F.IMPS, RELICS: I.RELICS, POTIONS: I.POTIONS, BLESS: I.BLESS, EVENTS: EC.EVENTSET, EVDECK: EC.EVENTDECK, NODES: NODES, MAPS: MAPS, COLS: COLS, TOKENS: TOKENS,
     GENTLE: { hp: 2, pots: 3, pot: 'healing-draught', rest: 6 } };   // Easy, a named choice: double HP, 3 Healing Draughts, Rest heals 6. Foes stay the same.
 })();
