@@ -75,7 +75,7 @@ Things and rules: how many are in with the published number and function. A box 
 | sands-of-qamar | The Crafters | 13 of 21 | 6 of 18 | 19 | 1 | 0 | 0 | incomplete |
 | sands-of-qamar | The Cutpurses (mini box) | 0 of 3 | 1 of 17 | 17 | 0 | 2 | 0 | incomplete |
 | sands-of-qamar | Wonder Cities | 6 of 32 | 5 of 20 | 10 | 2 | 29 | 0 | incomplete |
-| gloamwar | The base game | 44 of 46 | 79 of 88 | 0 | 1 | 10 | 0 | incomplete |
+| gloamwar | The base game | 44 of 46 | 87 of 88 | 2 | 1 | 0 | 0 | incomplete |
 | gloamwar | The old oak (small set) | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
 | gloamwar | Keepers of the lamps | 0 of 14 | 0 of 26 | 0 | 0 | 40 | 0 | not started |
 | gloamwar | The hidden peoples | 0 of 14 | 0 of 17 | 0 | 0 | 30 | 1 | not started |
