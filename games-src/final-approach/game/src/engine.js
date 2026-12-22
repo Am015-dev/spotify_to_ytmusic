@@ -177,10 +177,29 @@ function landingChecks(G) {
   if (G.lad && LADCHK[G.lad]) for (const k of Object.keys(c)) if (!LADCHK[G.lad].includes(k)) delete c[k];
   return c;
 }
+// which values on an empty Axis / Engines space do not lose the flight, given the partner's die there; how = why the others lose
+function tryValues(G, k) {
+  const o = k.slice(0, 2) + (1 - +k[2]), safe = []; let how = null, at = 0;
+  if (!G.slots[o]) return null;
+  for (let v = 1; v <= 6; v++) {
+    const S = clone(G); S.nolog = true; S.result = null; S.slots[k] = { s: +k[2], v, k: 'd' };
+    if (SLOT[k].grp === 'axis' ? afterAxis(S) : afterEngines(S)) { safe.push(v); continue; }
+    if (!how) { how = S.result.why; const m = /space (\d+)/.exec(S.result.msg); at = m ? +m[1] : 0; }
+  }
+  return { safe, how, at, other: G.slots[o].v };
+}
+// the same, plus what would have opened a way out when no value was safe
+function missSave(G, k) {
+  const r = tryValues(G, k); if (!r || r.safe.length) return r;
+  const o = k.slice(0, 2) + (1 - +k[2]), S = clone(G); S.planes = S.planes.map(() => 0);
+  r.clear = r.how === 'collision' && tryValues(S, k).safe.length > 0;
+  for (let y = r.other - 1; y > 0 && !r.lower; y--) { const L = clone(G); L.slots[o] = Object.assign({}, L.slots[o], { v: y }); if (tryValues(L, k).safe.length) r.lower = y; }
+  return r;
+}
 function endRound(G) {
   G.pend = null;
   const miss = ['ax0', 'ax1', 'en0', 'en1'].filter(k => G.keys.includes(k) && !G.slots[k]);
-  if (miss.length) { lose(G, 'mandatory', 'Missing at the end of the round: ' + miss.map(k => 'the ' + (SLOT[k].s ? 'Co-pilot' : 'Pilot') + "'s " + (SLOT[k].grp === 'axis' ? 'axis' : 'engine') + ' die').join(' and ') + '.'); G.result.miss = miss; return; }
+  if (miss.length) { lose(G, 'mandatory', 'Missing at the end of the round: ' + miss.map(k => 'the ' + (SLOT[k].s ? 'Co-pilot' : 'Pilot') + "'s " + (SLOT[k].grp === 'axis' ? 'axis' : 'engine') + ' die').join(' and ') + '.'); G.result.miss = miss; G.result.save = {}; for (const k of miss) G.result.save[k] = missSave(G, k); return; }
   if (G.mods.kero && !G.fl.keroUsed) { G.pl.kero -= D.keroSkip; ev(G, { t: 'kero', n: G.pl.kero, d: -D.keroSkip }); lg(G, 'Nobody used the fuel space: lose ' + D.keroSkip + ' fuel (' + G.pl.kero + ' left).'); if (G.pl.kero < 0) { lose(G, 'fuel', 'The fuel ran out.'); return; } }
   if (G.pl.axis === 0) use(G, 'levelRounds');
   ev(G, { t: 'endround' });
@@ -483,7 +502,7 @@ function checklist(G) {
   return allow ? out.filter(x => allow.includes(x.k)) : out;
 }
 
-Object.assign(FA, { slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, rrReserve, landingChecks, niceSlot,
+Object.assign(FA, { slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, rrReserve, landingChecks, niceSlot,
   _: { startRound, rollDice, endRound, lose, advance, applyEffect, afterAxis, afterEngines, nextTurn, removePlane, ALLKEYS } });
 if (typeof module === 'object' && module.exports) module.exports = FA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

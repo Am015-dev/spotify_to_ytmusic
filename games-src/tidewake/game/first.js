@@ -20,7 +20,7 @@ function begin(stage){const riv=stage<3?[WICK]:[WICK,SABEL],s=defaultSetup();s.m
   if(stage===3){G.cur=0;G.turn=1;G.step='act';G.ag=[]}   // the first move of stage 3 is made before any roll: Wick waits beside you
   else flow();
   if(stage===2)rise();
-  kitSync();render();store();schedule()}
+  UI.curTurn=0;kitSync();render();store();schedule()}
 // stage 2: three leviathans come up, never next to a junk. The race of stage 1 goes on when both junks are still afloat
 function rise(){G.opts.noMon=false;G.mgone=G.mgone.filter(x=>x>9);G.mdeck=[];const ids=[0,3,6,1,4,2,5,7,8,9],free=[];
   for(let y=0;y<6;y++)for(let x=0;x<6;x++)if(!cellAt(G,x,y)&&G.ships.every(s=>s.x==null||Math.abs(s.x-x)+Math.abs(s.y-y)>2&&(!s.on||Math.abs(s.on[0]-x)+Math.abs(s.on[1]-y)>2)))free.push([x,y]);
@@ -28,7 +28,7 @@ function rise(){G.opts.noMon=false;G.mgone=G.mgone.filter(x=>x>9);G.mdeck=[];con
   if(G.mons.length<3)G.refill=true}
 function go(){const s=saved();if(!s){begin(1);return}
   // the saved table exactly as it was left
-  begin(s.stage);clearTimeout(UI.tm);kitReset();G=s.G;UI.fg={stage:s.stage,n:s.n||0,told:s.told||{},undo:[],win:!!s.win};UI.sel=null;kitSync();render();schedule()}
+  begin(s.stage);clearTimeout(UI.tm);kitReset();G=s.G;UI.fg={stage:s.stage,n:s.n||0,told:s.told||{},undo:[],win:!!s.win};UI.sel=null;UI.curTurn=0;kitSync();render();schedule()}
 function next(){const f=UI.fg,st=f.stage;if(st>=LAST){begin(1);return}
   if(st===1&&!G.over){UI.fg={stage:2,n:0,told:{},undo:[]};rise();UI.sel=null;kitSync();sfx('leviathan_spawn');render();store();schedule();return}
   begin(st+1)}
@@ -67,7 +67,7 @@ function comment(m){try{const x=dangers(knowledge(0),0,m)[0];return !x||x.k==='s
  const _ps=phStrip;phStrip=function(){const r=_ps.apply(this,arguments);if(UI.fg)ring();return r}}
 let idle=Date.now();for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{idle=Date.now()},true);
 // 8 quiet seconds on my turn: a word about the tile I hold. It blocks nothing and goes with the next tap
-setInterval(()=>{const f=UI.fg;if(!f||f.win||UI.busy||PH.toast||GX.open||hlpSeat()!==0||G.phase!=='play'||f.said===f.n||Date.now()-idle<8000)return;f.said=f.n;PH.toast=hintText();phStrip()},1000);
+setInterval(()=>{const f=UI.fg;if(UI.busy)idle=Date.now();if(!f||f.win||f.now||UI.busy||PH.toast||GX.open||hlpSeat()!==0||G.phase!=='play'||f.said===f.n||Date.now()-idle<8000)return;f.said=f.n;PH.toast=hintText();phStrip()},1000);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fg]');if(!b||b.disabled)return;e.stopPropagation();sfx('click');const a=b.dataset.fg;
   if(a==='go')go();else if(!UI.fg)return;else if(a==='next'||a==='know')next();else if(a==='again')begin(UI.fg.stage);else if(a==='undo')undo();else if(a==='title')showStart();else if(a==='journey'){showStart();goPage('journey')}},true);
 return {go,begin,saved,done,line,button,windowHTML};

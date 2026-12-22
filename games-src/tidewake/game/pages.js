@@ -14,8 +14,8 @@ const sheet=(title,body,back,foot)=>`<div class="pg"><header><button type="butto
 const levelOf=s=>{const l=s.seats.slice(1,Math.max(2,s.np)).map(x=>x.lv);return l.every(x=>x===l[0])?{easy:'easy',normal:'medium',hard:'hard'}[l[0]]:''};
 const soloV=v=>v==='solo'||v==='easysolo';
 function contLine(){const g=savedGame();if(!g)return '';const j=lsGet('tw_ui1',{}).jr,v=j&&JR.byId(j.id);return `${v?'Voyage '+(JR.index(j.id)+1):'Quick game'}, turn ${g.turn}`}
-function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.saved(),first=!!fg||firstTime()&&!FG.done();const J=(go)=>bt('Journey','data-pg="journey" id="storybtn"',{go,sub:JR.line()}),F=(go)=>bt('First game','data-fg="go"',{go,sub:fg?`Go on: stage ${fg.stage} of 4`:FG.done()?'Play it again':'New here?'});
-  return `<div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay the current, sail its line. The last junk afloat wins.</p></div><nav>
+function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.saved(),first=!!fg||firstTime()&&!FG.done();const J=(go)=>bt('Journey','data-pg="journey" id="storybtn"',{go,sub:JR.line()}),F=(go)=>bt('First game',`data-fg="go" aria-label="${fg?'Play on: first game, stage '+fg.stage+' of 4':'Play your first game'}"`,{go,sub:fg?`Go on: stage ${fg.stage} of 4`:FG.done()?'Play it again':'New here?'});
+  return `<svg class="tart" aria-hidden="true"><image href="media/title.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg><div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay the current, sail its line. The last junk afloat wins.</p></div><nav>
    ${NET.on?'':first?F(1):J(1)}
    ${savedGame()&&!NET.on?bt('Continue','data-a="cont"',{sub:contLine()}):''}
    <div class="rw big">${bt('Quick game','data-pg="quick" id="quickgo"',{sub:n===1?'Solo':`${r} rival${r>1?'s':''}`})}${NET.on?'':first?J():F()}</div>
