@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const S = path.join(__dirname, 'src'), ctx = { console, Math, JSON, Object, Array };
 vm.createContext(ctx);
-vm.runInContext(['data.js', 'engine.js', 'ai.js'].map(f => fs.readFileSync(path.join(S, f), 'utf8')).join('\n') + '\n;this.MF=MF;this.E=E;this.AI=AI;this.getG=function(){return G};', ctx);
+vm.runInContext(['data.js', 'boxes.js', 'engine.js', 'ai.js'].map(f => fs.readFileSync(path.join(S, f), 'utf8')).join('\n') + '\n;this.MF=MF;this.E=E;this.AI=AI;this.getG=function(){return G};', ctx);
 const { MF, E, AI } = ctx;
 let fails = 0, n = 0;
 const ok = (c, msg) => { n++; if (!c) { fails++; console.log('FAIL ' + msg); } };

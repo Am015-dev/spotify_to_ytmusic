@@ -73,7 +73,8 @@
   };
   // one style: in the paper look the cards that had a painted picture get a scene of card too (p-<card id>). ?look=old keeps the paintings
   if (!/[?&]look=old\b/.test(location.search)) CARDS.forEach(function (c) { if (PAPER[c.id] && !CARDIMG['own-' + c.id]) { c.art = 'p-' + c.id; S[c.art] = PAPER[c.id]; } });
+  XCARDS.forEach(function (c) { if (c.rep && CARD[c.rep]) c.art = CARD[c.rep].art; });   // a card of a box that replaces one shows the scene of that one
   // every card shows the picture it names (c.art): a drawing from src/art/cards, or a scene of this file. src/art/cards/own-<card id>.webp always wins
   var old = Object.assign({}, CARDART), now = window.CARDSCENES = {};   // ?look=paper cuts the same scenes from card (paper-cards.js); pictures of the owner stay
-  CARDS.forEach(function (c) { if (CARDIMG['own-' + c.id]) return; if (S[c.art] && !old[c.art]) { now[c.id] = S[c.art]; CARDART[c.id] = 'scene-' + c.id; CARDIMG['scene-' + c.id] = draw(S[c.art]); } else CARDART[c.id] = old[c.art]; });
+  CARDS.concat(XCARDS).forEach(function (c) { if (CARDIMG['own-' + c.id]) return; if (S[c.art] && !old[c.art]) { now[c.id] = S[c.art]; CARDART[c.id] = 'scene-' + c.id; CARDIMG['scene-' + c.id] = draw(S[c.art]); } else CARDART[c.id] = old[c.art]; });
 })();

@@ -37,7 +37,43 @@ Dives, difficulty and rules are the published ones. Five dives (8, 12, 21, 23, 2
 A lamp stays burning at every dive that was won: the dark map gets lighter behind you, and at the end the lamps are the present. After a boss I choose the glass of the lamps of the next depth (looks only). No market: here it would be a list of numbers.
 
 ## Difficulty
-A stop is one dive with **air for a few tries**, written on its card. After a lost try: same jobs or new jobs, as published. Levels change only how many tries the air is good for, and in the first two depths whether Dag and Sumi are still learning.
+A stop is one dive with **air for a few tries**, written on its card. After a lost try: same jobs or new jobs, as published. Levels change only how many tries the air is good for, and in the upper depths whether Dag and Sumi are still learning.
 Easier game after two losses: they play their best, and three more tries. Real-time dives (14, 15, 16, 26) use the published way without a clock.
 Share of stops won, by `journey-sim.js` (you = a sensible beginner who looks a little ahead, sometimes slips and forgets most signals). In brackets: crew, tries.
-(The table follows when the deep dives are measured with 80 dives each.)
+| Stop | Easy | Medium | Hard |
+|---|---|---|---|
+| 1 Shallow Water | 100 (good, 2) | 96 (learning, 2) | 77 (learning, 1) |
+| 2 The First Tide | 100 (good, 2) | 87 (learning, 2) | 65 (learning, 1) |
+| 3 Air, Power, Light | 98 (good, 2) | 79 (learning, 2) | 58 (learning, 1) |
+| 4 The Long Descent | 91 (good, 2) | 77 (learning, 3) | 51 (learning, 1) |
+| 5 Five Chambers | 91 (good, 3) | 78 (learning, 4) | 58 (learning, 2) |
+| 6 One Diver Swims Alone (boss) | 86 (good, 4) | 75 (learning, 5) | 60 (learning, 3) |
+| 7 Mapping the Slope | 84 (good, 2) | 72 (learning, 4) | 61 (learning, 3) |
+| 8 Share the Pearls | 86 (good, 4) | 67 (good, 2) | 55 (learning, 4) |
+| 9 The Old Wreck | 81 (good, 3) | 71 (good, 2) | 53 (learning, 4) |
+| 10 The Inscription | 89 (good, 3) | 70 (learning, 2) | 48 (learning, 1) |
+| 11 Whispers | 86 (good, 4) | 66 (good, 2) | 52 (learning, 6) |
+| 12 The Quiet Lead (boss) | 81 (good, 4) | 61 (good, 2) | 52 (learning, 3) |
+| 13 Charting the Region | 76 (good, 2) | 69 (learning, 4) | 52 (learning, 2) |
+| 14 Emergency Drill | 86 (good, 4) | 60 (good, 2) | 48 (learning, 3) |
+| 15 Jellyfish Bloom | 72 (good, 4) | 61 (good, 3) | 46 (learning, 3) |
+| 16 The Leak | 80 (good, 4) | 63 (good, 3) | 52 (learning, 3) |
+| 17 The Singing Statues | 76 (good, 5) | 65 (good, 3) | 54 (good, 2) |
+| 18 The Hollow | 78 (good, 4) | 66 (good, 3) | 49 (good, 2) |
+| 19 The Narrow Cave | 76 (good, 7) | 56 (good, 4) | 41 (good, 2) |
+| 20 The Labyrinth (boss) | 70 (good, 5) | 52 (good, 3) | 44 (good, 2) |
+| 21 Echoes | 69 (good, 6) | 60 (good, 4) | 38 (good, 2) |
+| 22 The Sunken Archive | 71 (good, 8) | 54 (good, 5) | 36 (good, 3) |
+| 23 Single File | 65 (good, 4) | 51 (good, 3) | 40 (good, 2) |
+| 24 Cold Rations | 66 (good, 7) | 45 (good, 5) | 32 (good, 3) |
+| 25 The Lightbearer | 68 (good, 10) | 51 (good, 7) | 30 (good, 3) |
+| 26 The Giant in the Dark (boss) | 65 (good, 8) | 44 (good, 5) | 35 (good, 3) |
+| 27 The Glow Path | 62 (good, 8) | 46 (good, 4) | 34 (good, 2) |
+| 28 The Paved Road | 59 (good, 9) | 48 (good, 6) | 31 (good, 4) |
+| 29 Reputation | 56 (good, 9) | 40 (good, 4) | 35 (good, 3) |
+| 30 The Shadow | 52 (good, 12) | 38 (good, 8) | 24 (good, 5) |
+| 31 The Flood Carvings | 46 (good, 12) | 40 (good, 10) | 25 (good, 6) |
+| 32 The Last Corridor (boss) | 56 (good, 3) | 41 (good, 2) | 25 (good, 1) |
+
+100 dives a cell up to stop 16, 80 from stop 17, on 22 Dec, so a number can be off by 5 points either way. After a loss the model takes the same jobs twice, then new ones.
+The dives of 14 to 17 points are the hardest of the logbook: one try succeeds 5 to 15 times in 100. There the tries carry the level, and Easy is less than 15 points easier at 30 and 31.

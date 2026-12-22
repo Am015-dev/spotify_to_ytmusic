@@ -47,7 +47,7 @@ ok(D.PROVS.length === 12 && D.PROVS.every(p => { const n = count(D.CITIES, c => 
 ok(count(D.ROUTES, r => r.t === 'land') === 44 && count(D.ROUTES, r => r.t === 'sea') === 35, '44 roads, 35 sea lanes');
 ok(count(D.ROUTES, r => r.a === 'caput' || r.b === 'caput') === 6, 'capital has 3 roads + 3 lanes');
 ok(D.SLOTS === 12 && D.HOUSES === 15 && D.DISPLAY === 7, '12 storehouse spaces, 15 houses, 7 display slots');
-ok(JSON.stringify(D.PRICE) === JSON.stringify({ brick: 3, food: 4, tool: 5, wine: 6, cloth: 7 }), 'roof prices 3/4/5/6/7');
+ok(D.GOODS.map(g => D.PRICE[g]).join() === '3,4,5,6,7', 'roof prices 3/4/5/6/7');
 
 ok(JSON.stringify(D.BONUS_COIN) === JSON.stringify({ brick: 2, food: 2, tool: 2, wine: 2, cloth: 1 }), 'tax coins: cloth 1, every other good 2');
 

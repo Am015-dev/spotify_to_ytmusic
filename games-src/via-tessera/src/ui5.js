@@ -90,7 +90,7 @@ function renderMktZone() {
   var left = G.deck.length + G.disp.filter(function (x) { return x != null; }).length;
   z.innerHTML = '<h2>Market <b>' + left + '</b> left</h2><div class="mz">' + G.disp.map(function (id, s) {
     return id == null ? '<div class="mc"><div class="pile">bought</div></div>' : '<div class="mc">' + cardHTML(id, '', 'data-s="' + s + '"') + '<div class="price">' + priceHTML(s, false) + '</div></div>';
-  }).join('') + '</div>';
+  }).join('') + '</div>' + (G.forum ? '<h2>Forum</h2><div class="mz ftz">' + G.forum.open.map(function (id) { return tileHTML(id); }).join('') + '</div>' : '');
 }
 // player mats: every held good on the strip, as pieces
 var _renderRaceBase = renderRace;
@@ -99,7 +99,7 @@ renderRace = function () {
   if (!G) return;
   document.querySelectorAll('#race .strip').forEach(function (s) {
     var p = G.pl[+s.getAttribute('data-pl')], h = '';
-    D.GOODS.forEach(function (g) { h += '<span class="hg' + (p.goods[g] ? '' : ' none') + '" title="' + D.GOOD_NAME[g] + '">' + gIcon(g) + '<b>' + p.goods[g] + '</b></span>'; });
+    VT.goodsOf(p).forEach(function (g) { h += '<span class="hg' + (p.goods[g] ? '' : ' none') + '" title="' + D.GOOD_NAME[g] + '">' + gIcon(g) + '<b>' + p.goods[g] + '</b></span>'; });
     s.insertAdjacentHTML('beforeend', '<span class="held" aria-label="Goods held">' + h + '</span>');
   });
   renderMktZone();

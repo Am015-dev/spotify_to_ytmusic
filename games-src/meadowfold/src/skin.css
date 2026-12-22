@@ -851,3 +851,10 @@ html body .gxst-q.gxst-qfix{display:none}
   html body .gxst-card.gxst-picker .gxst-say{font-size:18px}
   html body .gxst-card.gxst-picker .gxst-n{width:34px;height:34px;font-size:17px}
 }
+
+/* ===== the extra boxes (boxes.js) ===== */
+.setup .xh{margin:10px 0 0;font-size:16px;grid-column:1/-1;border-top:2px dashed #e2d1b6;padding-top:8px}
+#map .hx.dry .cell,.mini .hx.dry .cell,.pvmap .hx.dry .cell{fill:#cbb391;stroke:#a98c66}
+#map .hx.dry.glow .cell{fill:#e6cf9a}
+.crk{fill:none;stroke:#7d6040;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.acard.box3{border-top:5px solid #c9793a!important}

@@ -277,3 +277,33 @@ html.wm-clean #cards .ladder,html.wm-clean #bulbbtn{display:none}
 .gcard.drawn .pat{flex:0 0 62px;width:62px;height:46px}.gcard.drawn .sgoals li{font-size:16px}
 #scenb{position:absolute;left:8px;bottom:8px;z-index:5}.tbox #goB{position:sticky;bottom:8px;z-index:1}#scenb[hidden]{display:none}
 @media (min-width:900px) and (orientation:landscape){.gcard.drawn{max-width:620px;padding:22px}.gcard.drawn li{font-size:17px}.gcard.drawn .pat{flex-basis:84px;width:84px;height:62px}}
+
+/* the extra boxes: waymark cards, chips on the board, switches, the trail */
+#chips{position:absolute;left:8px;bottom:8px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}#chips>*{position:static;pointer-events:auto;min-height:44px}#chips [hidden],#ways[hidden]{display:none}
+#chips #wayB{padding:4px 12px 4px 6px;gap:6px}.wic{width:30px;height:30px;flex:none}.wic.off{opacity:.35}
+#rowV{display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--paper);border-radius:10px;box-shadow:var(--sh)}#rowV span{font-weight:700;font-size:14px;max-width:70px;line-height:1.1}#rowV i{position:relative;width:34px}#rowV i svg:first-child{width:34px;display:block}#rowV i svg:last-child{position:absolute;right:-4px;bottom:-3px;width:20px}
+#ways{display:none}
+.wcard{--wc:#888;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 10px;background:var(--paper);color:var(--ink);border:2px solid var(--wc);border-left-width:10px;border-radius:10px;text-align:left;line-height:1.2}
+.wcard .wh{display:flex;align-items:center;gap:6px;font-size:16px}.wcard .wic{width:26px;height:26px}.wcard i{font-style:normal;font-weight:800;margin-top:auto}
+.wpick{grid-row:1;grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;min-height:0;padding:3px}.wpick .wcard{flex:1 0 150px;max-width:260px;cursor:pointer;font-size:15px;overflow:hidden}
+.wlist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.wown{display:grid;gap:2px}.wown .wcard{background:#f3e4c5}#waysd h3{display:flex;align-items:center;gap:8px}
+html.wm-placing #acts:has(.wpick){grid-template:minmax(0,1fr) auto/minmax(0,1fr)}#acts:has(.wpick) .btns{grid-area:2/1;justify-self:stretch}#acts:has(.wpick) .btns .ab{min-height:44px}
+.rot:disabled{opacity:.35}
+.xs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.xs1{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:7px 10px;text-align:left;background:var(--paper);border:2px solid #cdb389;border-radius:10px;cursor:pointer;line-height:1.2}.xs1 small{font-size:14px;color:var(--soft)}.xs1.on{background:var(--pick);border-color:var(--edge)}.xs1.on small{color:var(--ink)}.xs1:disabled{opacity:.5;cursor:default}
+.tick{padding:10px 14px;border:2px solid #dc9a10;border-radius:12px;background:#fff6df}.tick p{margin:0 0 4px}.tgo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:216px;overflow:auto}.tgo .ab{min-height:44px;white-space:normal}
+.tdots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.tdots i{width:16px;height:16px;border-radius:50%;background:#eadbbd;box-shadow:inset 0 0 0 2px #cdb389}.tdots i.big{width:20px;height:20px;margin:-2px 0}.tdots i.on{background:#4f8f4a;box-shadow:inset 0 0 0 2px #2f6b36}
+.tnm{display:inline-block;padding:2px 9px;margin:2px 0;border-radius:99px;background:#f3e4c5}.tnm.on{background:#d9e7c4;font-weight:700}
+.g1.lim{padding:8px 10px;border-radius:10px;background:#fff0c4}
+@media (min-width:1000px){#chips{position:fixed;left:12px;bottom:12px}#wayB{display:none!important}
+  #ways:not([hidden]){display:flex;flex-direction:column;gap:5px;padding:8px;background:rgba(255,250,240,.55);border:2px solid rgba(122,77,34,.35);border-radius:12px;text-align:left;cursor:pointer;min-height:0;overflow:auto;max-height:calc(100dvh - 560px)}
+  .wrow{display:flex;gap:6px;align-items:flex-start}.wrow span{display:flex;flex-wrap:wrap;gap:3px}.wrow b{padding:1px 7px;border-radius:7px;background:var(--paper);border-left:5px solid var(--wc);font-size:14px;font-weight:600;line-height:20px}.wrow b.mine{background:var(--wc);color:#fff;font-weight:800}
+  .n4,.n5{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,24vh)}.n4 .rvh,.n5 .rvh{font-size:15px}
+  .wpick{grid-area:1/1/2/-1}.wpick .wcard{flex-basis:200px;font-size:16px}html.wm-placing #acts:has(.wpick){grid-template:minmax(0,1fr)/minmax(0,1fr) auto}#acts:has(.wpick) .btns{grid-area:1/2;align-self:center}.wpick{grid-area:1/1}
+  .xs{grid-template-columns:1fr 1fr 1fr}.tbox{width:min(860px,100%)}.scens{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+}
+@media (max-width:999px){#seats:has(.s4) .seat{flex:1 1 30%}}
+.seat.s4{--sc:#3d7f6a}.seat.s5{--sc:#a24a78}
+
+#map defs,#map defs *,#mk defs,#mk defs *{visibility:visible}   /* the title draws its lands with these patterns while the table is hidden */
+.trow .ab small{white-space:normal}
+@media (max-width:999px){html.wm-placing #chips{display:none}}   /* never over a spot I could tap */

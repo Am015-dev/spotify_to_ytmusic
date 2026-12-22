@@ -45,7 +45,7 @@
 
   // ---------- the map ----------
   W.off = function (L, flags) { return !!((L.if && !flags[L.if]) || (L.ifnot && flags[L.ifnot])); };
-  var BLOCK = { candle: 1, lever: 1, gate: 1, barrel: 1, shelf: 1, bell: 1, cage: 1, altar: 1 };
+  var BLOCK = { candle: 1, lever: 1, gate: 1, barrel: 1, shelf: 1, bell: 1, cage: 1, altar: 1, crate: 1 };
   W.hex = function (h, L) {
     if (L.ob) { var o = h.ob = { t: L.ob }; ['lit', 'link', 'id', 'water', 'flip', 'at', 'm'].forEach(function (p) { if (L[p] != null) o[p] = L[p]; }); if (o.t === 'candle') o.lit = o.lit || 0; if (BLOCK[o.t]) h.t = 'o'; }
     if (L.tr) h.tr = 1;
@@ -90,7 +90,7 @@
     if (s) W.wake(G, s); else ev(G, { e: 'noise', n: 0 });
   };
   W.wake = function (G, f) { if (!f.asleep) return; delete f.asleep; ev(G, { e: 'wake', id: f.id }); };
-  W.placed = function (G, f, L) { if (L && L.prey) f.prey = 1; if (reg(G) === 'market' && f.kind === 'mon' && !f.prey) f.asleep = 1; };
+  W.placed = function (G, f, L) { if (L && L.prey) f.prey = 1; if (L && L.born) f.born = L.born; if (reg(G) === 'market' && f.kind === 'mon' && !f.prey) f.asleep = 1; };
   W.push = function (G) { return reg(G) === 'salt' ? 1 : 0; };
   W.pit = function (G, k, f) { var h = G.hex[k]; return !!h && h.t === 'pit' && E.seen(G, k) && !light(f, G); };
   // into a hole: a normal foe is gone; the rest take 4 and climb back out
@@ -167,7 +167,7 @@
   W.ally = ally;
   function foe(G, type, elite, k) {
     var spot = near(G, k); if (!spot) return null; T.spawn(G, { k: spot, L: { m: type }, elite: !!elite });
-    var f = G.figs[G.figs.length - 1]; f.summoned = 1; ev(G, { e: 'spawn', id: f.id, f: E.clone(f), reinf: 1 }); if (G.phase === 'turns') T.lateJoin(G, type); return f;
+    var f = G.figs[G.figs.length - 1]; f.summoned = 1; ev(G, { e: 'spawn', id: f.id, f: E.clone(f), reinf: 1 }); if (G.phase === 'turns') T.lateJoin(G, type, f); return f;
   }
 
   // ---------- walking ----------
