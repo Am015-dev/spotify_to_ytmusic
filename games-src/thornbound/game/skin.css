@@ -287,3 +287,5 @@ html.ph-p #act [data-a=powers]{display:inline-flex;flex-direction:row;align-item
 html.desk .kcb.gone{background:rgba(8,4,6,.35)!important;border:2px dashed rgba(240,223,178,.4)!important}
 /* what a rival gained since your last move, beside his score */
 #rivals .rv-d{flex:0 0 auto;margin-right:-2px;padding:2px 5px;border-radius:8px;background:var(--fc);color:#fff;font:700 15px/1.1 'Alegreya Sans',system-ui,sans-serif}
+#start .tlink.gxt-menu{width:auto;min-width:0}#start .tlink.gxt-menu b{font:400 16px var(--fb)}#start .tlink.gxt-menu span{display:none!important}
+#start .exrow .seg{flex-wrap:wrap}#start .exrow .seg button{white-space:nowrap}

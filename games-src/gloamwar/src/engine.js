@@ -26,6 +26,35 @@ function newGame(o) {
   startTurn(G);
   return G;
 }
+// a short war: a starting position in the middle of the war (WARS in data.js). Its regions replace SETUP; the reserves are the full totals
+// minus what stands on the board minus what is lost (lost goes to G.dead). Both sides draw their starting hand, alternating their two decks.
+function warDeal(id) {
+  return function (G) {
+    var w = null; WARS.forEach(function (x) { if (x.id === id) w = x; });
+    if (!w) throw new Error('no short war ' + id);
+    G.war = id;
+    var tot = {}; NAT_ORDER.forEach(function (n) { tot[n] = REINF[n].slice(); });
+    Object.keys(SETUP).forEach(function (r) { Object.keys(SETUP[r]).forEach(function (n) { for (var i = 0; i < 3; i++) tot[n][i] += SETUP[r][n][i]; }); });
+    G.A = {}; Object.keys(w.A).forEach(function (r) { G.A[r] = {}; Object.keys(w.A[r]).forEach(function (n) { G.A[r][n] = w.A[r][n].slice(); }); });
+    G.IN = {};
+    NAT_ORDER.forEach(function (n) {
+      var lost = (w.lost && w.lost[n]) || [0, 0, 0];
+      G.dead[n] = lost.slice();
+      for (var i = 0; i < 3; i++) {
+        var on = 0; for (var r in G.A) if (G.A[r][n]) on += G.A[r][n][i];
+        G.R[n][i] = tot[n][i] - on - lost[i];
+        if (G.R[n][i] < 0) throw new Error('short war ' + id + ': reserves of ' + n + ' below zero');
+      }
+    });
+    G.ctl = {}; Object.keys(w.ctl || {}).forEach(function (r) { G.ctl[r] = w.ctl[r]; });
+    NAT_ORDER.forEach(function (n) { if (w.pol[n]) G.pol[n] = { s: w.pol[n][0], a: !!w.pol[n][1] }; });
+    Object.keys(CHARS).forEach(function (c) { if (w.C[c]) G.C[c] = w.C[c]; });
+    G.F.loc = w.loc; G.F.taint = w.taint; G.minionSeen = w.minionSeen || 0;
+    G.lamps = { D: w.lamps.D, G: w.lamps.G };
+    fixGuide(G);
+    for (var k = 0; k < w.hand; k++) ['D', 'G'].forEach(function (s) { drawCard(G, s, s + (k % 2 ? 'S' : 'C')); });
+  };
+}
 function sideToAct(G) { return G.pend ? G.pend.side : G.act; }
 
 // ---------------------------------------------------------------- army helpers
@@ -143,8 +172,12 @@ function endActions(G) {
 function gateDist(rid) { return Math.min(DIST[rid].wraithpass, DIST[rid].blackgate); }
 function journey(G) { var d0 = gateDist(ELF_START); if (G.F.road >= 0) return (d0 + G.F.road) / (d0 + ROAD_STEPS); return Math.max(0, d0 - Math.max(0, gateDist(G.F.loc) - G.F.prog)) / (d0 + ROAD_STEPS); }   // share of the Relic's walk done: to a gate, then the Furnace Road
 function goalPct(G, s) { return s === 'D' ? vpOf(G, 'D') / VPWIN.D + journey(G) : vpOf(G, 'G') / VPWIN.G + G.F.taint / TAINT_MAX; }   // share of both win routes done (1 = a win)
-function checkLimit(G) {   // quick games end after TURN_LIMIT turns; the side further along its goals wins, a tie goes to the Night Court
-  if (G.win || G.scn || G.turn < TURN_LIMIT) return false;
+function race(G, s) {   // how near a side is to a win, 0..1: its two routes, the nearer one weighted 0.7 (war-sim and the story use it)
+  var a = s === 'D' ? vpOf(G, 'D') / VPWIN.D : vpOf(G, 'G') / VPWIN.G, b = s === 'D' ? journey(G) : G.F.taint / TAINT_MAX;
+  return 0.7 * Math.max(a, b) + 0.3 * Math.min(a, b);
+}
+function checkLimit(G) {   // quick games end after TURN_LIMIT turns; the side further along its goals wins, a tie goes to the Night Court. The short war has no limit.
+  if (G.win || G.scn || G.war || G.turn < TURN_LIMIT) return false;
   var s = goalPct(G, 'D') > goalPct(G, 'G') ? 'D' : 'G';
   G.win = { side: s, why: 'dawn' }; G.phase = 'over'; log(G, s, 'Dawn breaks: ' + (s === 'D' ? 'the Empire' : 'the Night Court') + ' is further along its goals', 'win'); return true;
 }
