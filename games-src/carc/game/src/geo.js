@@ -166,7 +166,7 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
     if(c.g)s+=`<path transform="translate(${sp[0]-12} ${sp[1]+8})" d="${GOODS_SH[c.g]}" fill="${GOODS_COL[c.g]}" stroke="#fff3dc" stroke-width="1.5"/>`});
   if(g.gar){const [x,y]=g.gar;s+=`<rect x="${x-10}" y="${y-8}" width="20" height="16" rx="3" fill="${TX('garden','#6e9a3c')}" stroke="#3f5f22" stroke-width="2"/><path d="M${x} ${y-7}v14M${x-9} ${y}h18" stroke="#e9d9a8" stroke-width="2"/>`;   // four beds and a cross of paths
     [[-5,-4,'#d9476a'],[5,-4,'#f0c23c'],[-5,4,'#8d62c9'],[5,4,'#f2f0e4']].forEach(([a,b,c])=>{s+=`<circle cx="${x+a}" cy="${y+b}" r="2.3" fill="${c}" stroke="#2f4a1c" stroke-width=".8"/>`})}
-  for(const M of g.marks)s+=markSVG(M.k,M.x,M.y);
+  for(const M of g.marks)s+=`<g transform="rotate(${-90*TXR} ${M.x} ${M.y})">${markSVG(M.k,M.x,M.y)}</g>`;   // upright, however the tile is turned
   if(opt.spots)g.spots.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#000" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-size="5" text-anchor="middle">${i}</text>`});
   return s}
 // marks of the expansion tiles, painted like the priory, taverns and banners: dark #43200f outline, warm colours, soft shadow

@@ -1,0 +1,17 @@
+/* the expansion pieces on the map (exp-ui.js): the wyrm and the sprite, the wyrm's step buttons, the crown and outlaw held by a seat */
+.npc{position:absolute;left:0;top:0;width:calc(var(--sc,.6)*62px);min-width:40px;aspect-ratio:1;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 3px rgba(58,26,16,.45))}
+.npc svg{display:block;width:100%;height:100%;overflow:visible}
+.npc.sprite{width:calc(var(--sc,.6)*44px);min-width:32px}
+
+.wstep{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border-radius:50%;border:3px solid #d2461e;background:rgba(255,248,224,.92);box-shadow:0 0 0 3px rgba(210,70,30,.35),0 3px 6px rgba(58,26,16,.35);cursor:pointer;z-index:4;display:grid;place-items:center}
+.wstep svg{width:70%;height:70%;transition:transform .2s}
+.wstep:hover,.wstep:focus-visible{background:#fff4d8;box-shadow:0 0 0 5px rgba(210,70,30,.5),0 3px 6px rgba(58,26,16,.35)}
+.wstep:focus-visible{outline:2px solid #3a1a10;outline-offset:3px}
+
+.fglow.xp{background:rgba(255,248,224,.9)}
+.fglow.xp .flab{white-space:nowrap}
+
+.xpheld{display:inline-block;width:16px;height:16px;vertical-align:middle;margin-left:2px}
+.xpheld svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px rgba(58,26,16,.4))}
+
+@media (prefers-reduced-motion:reduce){.npc,.wstep svg{transition:none}}

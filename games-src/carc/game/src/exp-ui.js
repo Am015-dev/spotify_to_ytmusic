@@ -1,0 +1,182 @@
+// ---------- page code of the expansion boxes: the wyrm, the sprite, the lady, the magic gate, the crowns and outlaws ----------
+// Everything here does nothing when the expansion state is missing (G.wyr for the wyrm, sprite, lady and gate; G.kr for the crown and outlaw).
+
+// painted pictures, 64x64: dark #3a1a10 outline, warm fills, soft shadow under each
+function xpSvg(n){
+  const sh='<ellipse cx="32" cy="59" rx="18" ry="3.5" fill="#3a1a10" opacity=".25"/>';
+  const S={
+    wyrm:'<path d="M4 34 Q2 20 16 18 L26 30 Z" fill="#7a1c1c" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M22 32 C20 12 38 6 48 18 L40 34 Z" fill="#9b2a22" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M44 44 C52 52 58 48 60 56" fill="none" stroke="#3a1a10" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M44 44 C52 52 58 48 60 56" fill="none" stroke="#b8382b" stroke-width="2.6" stroke-linecap="round"/>'+
+      '<path d="M16 36 C12 30 10 26 4 24 C8 28 12 32 14 36 Z" fill="#c9482f" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>'+
+      '<path d="M18 38 C14 30 22 26 34 30 C44 34 50 34 56 40 C58 46 50 50 44 46 C36 42 26 48 20 46 Z" fill="#b8382b" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M26 44 L24 54 M36 44 L36 54" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
+      '<circle cx="12" cy="27" r="2.6" fill="#ffd54a" stroke="#3a1a10" stroke-width="1.1"/><circle cx="12.6" cy="27" r="1" fill="#3a1a10"/>',
+    sprite:'<circle cx="32" cy="30" r="22" fill="#fff6b0" opacity=".55"/>'+
+      '<ellipse cx="18" cy="24" rx="9" ry="13" transform="rotate(-25 18 24)" fill="#f4fbff" stroke="#3a1a10" stroke-width="1.6" opacity=".9"/>'+
+      '<ellipse cx="46" cy="24" rx="9" ry="13" transform="rotate(25 46 24)" fill="#f4fbff" stroke="#3a1a10" stroke-width="1.6" opacity=".9"/>'+
+      '<path d="M32 28 L23 50 L41 50 Z" fill="#3b6fc4" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="6.5" fill="#f7d6b0" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M25 18 Q27 10 34 11 Q38 14 38 19 Q33 15 25 18 Z" fill="#f0c040" stroke="#3a1a10" stroke-width="1.2"/>',
+    lady:'<path d="M14 34 C10 16 20 6 32 6 C44 6 54 16 50 34 L46 40 L18 40 Z" fill="#e2ae22" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<ellipse cx="32" cy="32" rx="13" ry="15" fill="#f3c9a0" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M19 26 C22 18 42 18 45 26 C40 22 24 22 19 26 Z" fill="#c4861c" stroke="#3a1a10" stroke-width="1.2"/>'+
+      '<circle cx="26" cy="32" r="1.6" fill="#3a1a10"/><circle cx="38" cy="32" r="1.6" fill="#3a1a10"/>'+
+      '<path d="M27 40 Q32 44 37 40" fill="none" stroke="#a8322a" stroke-width="2" stroke-linecap="round"/>',
+    crown:'<path d="M10 46 L12 22 L22 34 L32 16 L42 34 L52 22 L54 46 Z" fill="#f0c040" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<rect x="10" y="44" width="44" height="7" rx="2" fill="#d99a22" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<circle cx="12" cy="22" r="3" fill="#c8372d" stroke="#3a1a10" stroke-width="1"/><circle cx="32" cy="16" r="3" fill="#2d62b8" stroke="#3a1a10" stroke-width="1"/><circle cx="52" cy="22" r="3" fill="#3b8a45" stroke="#3a1a10" stroke-width="1"/>',
+    outlaw:'<path d="M12 40 C8 18 18 6 32 6 C46 6 56 18 52 40 L50 56 L14 56 Z" fill="#7a4a25" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M18 30 C24 26 40 26 46 30 L44 38 C36 36 28 36 20 38 Z" fill="#2a1a10" stroke="#3a1a10" stroke-width="1.2"/>'+
+      '<ellipse cx="25" cy="33" rx="2.6" ry="1.8" fill="#f7e6c0"/><ellipse cx="39" cy="33" rx="2.6" ry="1.8" fill="#f7e6c0"/>',
+    gate:'<path d="M12 58 V30 Q12 10 32 10 Q52 10 52 30 V58 Z" fill="#9aa0a8" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M22 58 V32 Q22 20 32 20 Q42 20 42 32 V58 Z" fill="#3a2050" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<ellipse cx="32" cy="50" rx="24" ry="7" fill="#b48cff" opacity=".5"/>'+
+      '<path d="M12 30 H16 M48 30 H52 M12 44 H16 M48 44 H52" stroke="#5f6670" stroke-width="2"/>'
+  };
+  const body=S[n]||'';
+  return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
+}
+
+// place a neutral piece on the overlay; it slides from its old place when the place changed
+function xpPlace(el,wx,wy,o){
+  const old=el._o,fresh=!el.isConnected;
+  if(fresh)addOv(el,wx,wy,o);
+  else el._o={wx,wy,dx:o.dx||0,dy:o.dy||0};
+  if(!fresh&&old&&(old.wx!==wx||old.wy!==wy)&&showOn()&&!UI.reduce&&el.animate){
+    const s=UI.view.s,ox=(old.wx+old.dx-wx-(o.dx||0))*s,oy=(old.wy+old.dy-wy-(o.dy||0))*s;
+    el.animate([{translate:`${ox}px ${oy}px`},{translate:'0 0'}],{duration:pace(520),easing:'ease-in-out'});
+  }
+}
+
+// the wyrm and the sprite on the map
+function renderNeutrals(){
+  if(!G||!G.wyr)return;
+  const ov=$('#ov');if(!ov)return;
+  const wyrEl=ov.querySelector('.npc.wyrm'),sprEl=ov.querySelector('.npc.sprite');
+  if(!Object.keys(UI.tl||{}).length){if(wyrEl)wyrEl.remove();if(sprEl)sprEl.remove();return}
+  if(G.wyr.at!=null){
+    const [x,y]=unkey(G.wyr.at);
+    let el=wyrEl;
+    if(!el){el=document.createElement('div');el.className='npc wyrm';el.setAttribute('role','img');el.setAttribute('aria-label','The wyrm');el.innerHTML=xpSvg('wyrm')}
+    xpPlace(el,x*100+50,y*100+50,{});
+  }else if(wyrEl)wyrEl.remove();
+  if(G.spr){
+    let wx,wy,o={};
+    const f=G.spr.id&&G.figs.find(q=>q.s+q.k+q.p===G.spr.id);
+    if(f){[wx,wy]=spotWorld(G.sk[f.s],G.sl[f.s]);o={dx:24,dy:-26}}
+    else{const [x,y]=unkey(G.spr.k);wx=x*100+78;wy=y*100+22}
+    let el=sprEl;
+    if(!el){el=document.createElement('div');el.className='npc sprite';el.setAttribute('role','img');el.setAttribute('aria-label','The sprite');el.innerHTML=xpSvg('sprite')}
+    xpPlace(el,wx,wy,o);
+  }else if(sprEl)sprEl.remove();
+  placeOverlay();
+}
+
+// the moves of the chosen expansion piece (UI.figK): lady, spr, or gate with that piece
+function xpMoves(p){
+  const all=figMoves(p);
+  if(UI.figK==='lady')return all.filter(m=>m.act==='lady');
+  if(UI.figK==='spr')return all.filter(m=>m.act==='spr');
+  return all.filter(m=>m.act==='gate'&&m.k===UI.figK);
+}
+
+// buttons for the expansion moves
+function xpSpots(p){
+  if(!G||!G.wyr||!UI.figK)return;
+  for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove();
+  UI.figs=UI.figs||[];
+  const moves=xpMoves(p),cur=G.cur.k,[cx,cy]=unkey(cur);
+  const dist=m=>{const [x,y]=unkey(G.sk[m.s]);return Math.abs(x-cx)+Math.abs(y-cy)};
+  const mk=(m,wx,wy,html,label,aria,onClick)=>{
+    const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[p]);
+    b.setAttribute('aria-label',aria);b.innerHTML=html;
+    if(label){const a=document.createElement('span');a.className='flab';a.textContent=label;b.appendChild(a)}
+    b.addEventListener('click',onClick);
+    addOv(b,wx,wy);UI.figs.push(b);return b};
+  if(UI.figK==='lady'||UI.figK==='spr'){
+    for(const m of moves){
+      const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+      if(UI.figK==='lady')mk(m,wx,wy,pcHtml(FIGICON[m.k]||'meeple',m.p),'Send home','Send this knight home',()=>onExtra(m));
+      else mk(m,wx,wy,xpSvg('sprite'),'Sprite','Call the sprite to this follower',()=>onExtra(m));
+    }
+  }else{
+    const roots={};
+    for(const m of moves)(roots[find(m.s)]=roots[find(m.s)]||[]).push(m);
+    for(const r in roots){
+      const ms=roots[r].slice().sort((a,b)=>dist(a)-dist(b)),tiles=new Set(ms.map(m=>G.sk[m.s]));
+      const label=FEATW[G.fd[r].ty]||'';
+      if(tiles.size>1&&UI.gateR==r){
+        for(const m of ms){
+          const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+          mk(m,wx,wy,pcHtml(FIGICON[m.k],p),label,`Place ${FIGN[m.k]} on the ${label} here`,()=>onExtra(m));
+        }
+      }else if(tiles.size>1){
+        const m=ms[0],[wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+        mk(m,wx,wy,pcHtml(FIGICON[m.k],p),label,`Choose which ${label} to place on`,()=>{UI.gateR=r;renderFigSpots()});
+      }else{
+        const m=ms[0],[wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+        mk(m,wx,wy,pcHtml(FIGICON[m.k],p),label,`Place ${FIGN[m.k]} on the ${label}`,()=>onExtra(m));
+      }
+    }
+  }
+  placeOverlay();
+}
+
+// tilt the camera to the expansion targets when they lie on other tiles
+function xpCam(){
+  if(!G||!G.wyr||!UI.figK||!myTurn('fig'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of xpMoves(sideToAct()))keys.add(G.sk[m.s]);
+  if(keys.size<2)return;
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400);
+}
+
+// the player picks an expansion move
+function onExtra(m){
+  if(UI.moved||!myTurn('fig'))return;
+  UI.gateR=null;ratingFig(null);buzz(10);
+  const k=G.cur.k;performMove(m,sideToAct());ratingEnd();markSeen();camArea(k);
+}
+
+// the wyrm's steps: one button per free direction while it is the player's move
+function wyrmSpots(){
+  for(const e of document.querySelectorAll('#ov .wstep'))e.remove();
+  if(!G||!G.wyr||!myTurn('wyrm'))return;
+  const [x,y]=unkey(G.wyr.at);
+  for(const d of wyrmDirs()){
+    const [tx,ty]=[x+DX[d],y+DY[d]];
+    const b=document.createElement('button');b.className='wstep';b.type='button';
+    b.setAttribute('aria-label',`Move the wyrm ${SIDE[d]}`);
+    b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${d*90}deg)"><path d="M12 4 L19 13 L14 13 L14 20 L10 20 L10 13 L5 13 Z" fill="#fff4d8" stroke="#3a1a10" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+    b.addEventListener('click',()=>{if(!UI.moved)performMove({act:'wyrm',d},sideToAct())});
+    addOv(b,tx*100+50,ty*100+50);
+  }
+  placeOverlay();
+}
+
+// the computer's expansion moves: caption, a ring on the target, then the beat
+function xpAI(m,s,end){
+  const txt={
+    wyrm:`${who(s)} moves the wyrm.`,
+    lady:`${who(s)} lets the lady call a knight home.`,
+    gate:`${who(s)} steps through the magic gate.`,
+    spr:`${who(s)} calls the sprite.`
+  }[m.act]||`${who(s)} moves.`;
+  showCap(s,txt);
+  if(m.act!=='wyrm'&&G&&m.s!=null){
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
+  }
+  beat(900,end);
+}
+
+// small crown / outlaw icons for the seat that holds them
+function xpHeld(i){
+  if(!G||!G.kr)return '';
+  let h='';
+  if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
+  if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;
+  return h;
+}

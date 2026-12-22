@@ -117,8 +117,8 @@ function extraFig(s,lv){const cache={};let best=null;
   for(const m of figMoves(s)){let v;
     if(m.act==='lady'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f||f.p===s)continue;v=figWorth(f,lv);const F=G.fd[find(f.s)];if(F&&F.oe&&F.oe.length===0)v*=1.2}
     else if(m.act==='gate'){const r=find(m.s),ck=r+'|'+m.k;if(!(ck in cache))cache[ck]=figValue(m.k,descRoot(r,lv),[],s,lv);v=cache[ck]}
-    else if(m.act==='spr'){const d=descRoot(find(m.s),lv),p=(d.ty==='M'||d.ty==='F')?.5:d.p;v=1.2*Math.min(4,tilesLeft()/G.np)*.7+3*p;
-      if(G.spr&&G.spr.id&&G.figs.some(q=>q.p===s&&q.s+q.k+q.p===G.spr.id))v/=2}
+    else if(m.act==='spr'){const sv=q=>{const d=descRoot(find(q.s),lv);return 1.2*Math.min(4,tilesLeft()/G.np)*.7+3*((d.ty==='M'||d.ty==='F')?.5:d.p)};v=sv(m);
+      const cur=G.spr&&G.spr.id&&G.figs.find(q=>q.p===s&&q.s+q.k+q.p===G.spr.id);if(cur)v-=sv(cur)}   // already with me: only the gain counts
     else continue;
     if(!best||v>best.v)best={m,v}}
   return best}
