@@ -7,6 +7,7 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | doorkick-dungeon | "you miss several cards" (our expansion sets had 52 to 59 cards, the published ones about 112) | an expansion is done when its number and mix of cards match the published set; count and write the table before saying "included" |
 | 22 Dec | doorkick-dungeon | "I do not see in play many new cards, are you sure they are included?" (they were, behind switches that start off, with borrowed pictures) | new content is on by default, comes in the first turns, and looks new |
 | 22 Dec | crown-city-smash | "this type of story design is completely ugly, it should look more like a journey" (the shared chapter map: small dots on a dark page, a narrow strip on the laptop) | 3.9: no chapter map in any game; one new map screen, tried here first, then for all |
 | 22 Dec | sands-of-qamar | "djinns are not shown, market, bids not accessible, very staged and complex", "very unreadable left menu" (djinns and market already on 19 Dec) | redesign; 2.3b, 4.1b |
