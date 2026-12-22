@@ -89,7 +89,7 @@ DIR.homeRids = function () {
   var bt = T2.bestTarget || ''; if (bt.indexOf('r:') === 0) add(bt.slice(2)); if (bt === 'relic' && G.F) add(G.F.loc);
   var ks2 = Object.keys(on); return ks2.length ? ks2 : (G.F && REG[G.F.loc] ? [G.F.loc] : []);
 };
-DIR.homeCam = function () { if (window.TW && TW.wide() && T2.fitAll && !DIR.inWhole) { DIR.inWhole = true; var c0 = [MV.k, MV.tx, MV.ty], ic = DIR.inCam, off = DIR.off; DIR.inCam = true; DIR.off = true; try { T2.fitAll(); var wc = { k: MV.k, tx: MV.tx, ty: MV.ty, ok: true }; } finally { MV.k = c0[0]; MV.tx = c0[1]; MV.ty = c0[2]; MV.apply(); DIR.inCam = ic; DIR.off = off; DIR.inWhole = false; } return wc; }   // G3 PC: home is the whole board (it fits, nothing under the dock)
+DIR.homeCam = function () {
   var r = DIR.homeRids(); if (!r.length) return null; var kMin = Math.max(DIR.kWhole(), Math.min(DIR.kRead() * .82, DIR.kMax())); return DIR.clampHome(DIR.fit(r, r.length > 1 ? .86 : .5, kMin, DIR.kWhole() * (innerWidth < 700 ? 2.6 : 2.2))); };
 DIR.home = function (instant, why) {
   if (!DIR.on() && !instant) return; var cam = DIR.homeCam(); if (!cam) return;
@@ -98,7 +98,7 @@ DIR.home = function (instant, why) {
 };
 DIR.spot = function () { var V = DIR.view(); if (!DIR.anchor || DIR.where(DIR.anchor.rid, V) === 'off') DIR.pin(); var a = DIR.anchor; if (!a) return null; var p = DIR.ctr(a.rid); return p ? { rid: a.rid, x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; };
 DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.pin0(); DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); DIR.nudge(); };
-DIR.nudge = function () { if (window.TW && TW.wide() && T2.wholeCam && MV.k < T2.wholeCam.k * 1.1) return;   /* G3 PC: the whole board is in view, a slide only pushes its foot off-screen */   // your tap lit a place at the edge or off the view: slide (same zoom) just enough to bring it into the central 70%, once per lit place
+DIR.nudge = function () {   // your tap lit a place at the edge or off the view: slide (same zoom) just enough to bring it into the central 70%, once per lit place
   var bt = T2.bestTarget || '', rid = bt.indexOf('r:') === 0 ? bt.slice(2) : bt === 'relic' ? 'company' : null; if (!rid || (rid !== 'company' && !REG[rid]) || DIR.busy() || DIR.moving || DIR.userPanned || !T2.myTurn() || SIMPLE.pending) return;
   var key = G.log.length + ':' + T2.sel + ':' + rid + ':' + MV.k.toFixed(3) + ':' + Math.round(MV.tx) + ':' + Math.round(MV.ty);   // any camera move since: look again if (DIR.nudged === key) return; DIR.nudged = key;
   var V = DIR.view(), p = null, bd = document.getElementById('board'); if (!V || !bd) return;
@@ -360,7 +360,6 @@ step = function () {
   var _see = T2.seeTarget; T2.seeTarget = function () { if (DIR.on()) return; return _see.apply(this, arguments); };   // no camera jumps while you decide
   var _sb = T2.seeBattle; T2.seeBattle = function () { if (DIR.on()) return; return _sb.apply(this, arguments); };
   var _fit = T2.fitAll; T2.fitAll = function () { if (!DIR.ready && !DIR.readyT) DIR.readyT = setTimeout(function () { DIR.ready = true; DIR.readyT = 0; try { T2.paint(); } catch (e) { } }, 700); var c0 = { k: MV.k, tx: MV.tx, ty: MV.ty }, r = _fit.apply(this, arguments);
-    if (window.TW && TW.wide() && !DIR.inWhole && (!(DIR.cur || DIR.moving) || c0.k < MV.k * 1.1)) return r;   // G3 PC: a whole-board frame is never kept (its foot sat under the screen edge); only a running zoomed shot keeps its frame
     if (DIR.on() && (DIR.cur || DIR.homing || DIR.moving || DIR.dec) && c0.k) { DIR.inCam = true; MV.k = c0.k; MV.tx = c0.tx; MV.ty = c0.ty; try { MV.apply(); } finally { DIR.inCam = false; } return r; }   /* a shot is running: the refit keeps its frame */
     if (DIR.on() && T2.view === 'all' && !DIR.cur) { var sv = DIR.saved, bh = (document.getElementById('board') || {}).clientHeight; DIR.L({ ev: 'refit', sv: sv ? [sv.w, sv.h, sv.turn] : null, bh: bh, w: innerWidth, turn: G.turn, act: T2.active(), cls: document.body.className.slice(0, 80) }); if (sv && sv.w === innerWidth && Math.abs(sv.h - bh) < 4 && sv.g === (G && G.seed) && G.turn - sv.turn <= 1) { DIR.inCam = true; MV.k = sv.k; MV.tx = sv.tx; MV.ty = sv.ty; try { MV.apply(); } finally { DIR.inCam = false; } } else { try { T2.tg = T2.tg || T2.targets(); } catch (e) { } DIR.home(true); } } return r; };
   var _rp = T2.replay; T2.replay = function () { if (DIR.on() && DIR.replay()) return; return _rp.apply(this, arguments); };

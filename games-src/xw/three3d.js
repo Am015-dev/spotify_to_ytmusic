@@ -352,7 +352,7 @@ function bombMesh(t){const g=new THREE.Group();const mine=t.k==='mine';const H=h
   for(let i=0;i<6;i++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.08,.14,.7,6),core.material);const d=new THREE.Vector3().setFromSphericalCoords(1,Math.acos(1-2*(i+.5)/6),i*2.4);sp.position.copy(d.clone().multiplyScalar(1.1)).add(new THREE.Vector3(0,.9,0));sp.lookAt(core.position.clone().add(d.multiplyScalar(3)));sp.rotateX(PI/2);g.add(sp)}
   const lamp=new THREE.Mesh(sphere(.25),new THREE.MeshBasicMaterial({color:new THREE.Color(mine?0x66ccff:0xff7733).multiplyScalar(3)}));lamp.position.y=1.9;g.add(lamp);
   const l=glow(mine?0x66ccff:0xff7733,3.2,.8);l.position.y=1.9;g.add(l);g.userData.lamp=l;g.position.copy(W(t.x,t.y));g.userData.bomb=t.id;return g}
-function shipMesh(s){const g=new THREE.Group();const b=S3(B(s));const fc=FACCOL[FACTIONS[G.fac[s.side]].col];
+function shipMesh(s){const g=new THREE.Group(),stand=[];const b=S3(B(s));const fc=FACCOL[FACTIONS[G.fac[s.side]].col];
   const blob=new THREE.Mesh(new THREE.PlaneGeometry(b*1.7,b*1.7),new THREE.MeshBasicMaterial({map:blobTex(),transparent:true,depthWrite:false,opacity:.8}));blob.rotation.x=-PI/2;blob.position.y=.02;g.add(blob);
   const plastic=new THREE.MeshPhysicalMaterial({color:0x30323c,roughness:.28,metalness:0,clearcoat:.8,clearcoatRoughness:.15});
   const base=new THREE.Mesh(baseGeo(b),plastic);base.castShadow=true;base.receiveShadow=true;g.add(base);
@@ -360,8 +360,8 @@ function shipMesh(s){const g=new THREE.Group();const b=S3(B(s));const fc=FACCOL[
   const rimC=new THREE.Color(fc.eng);const rim=new THREE.Mesh(new THREE.PlaneGeometry(b*1.45,b*1.45),new THREE.MeshBasicMaterial({map:ringTex(),color:rimC.clone().multiplyScalar(1.2),transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));rim.rotation.x=-PI/2;rim.position.y=.06;g.add(rim);
   // table look: a round faction-coloured stand rim under the square base, and the firing arc painted on the mat as a coloured wedge
   {const T0=SHIPS[s.type]||{},arc=T0.arc||'F',big=s.base==='L',half=(big?84.05:80.9)/2*PI/180,ec=new THREE.Color(fc.eng);
-    const disc=new THREE.Mesh(new THREE.RingGeometry(b*.74,b*.86,48),new THREE.MeshBasicMaterial({color:ec,transparent:true,opacity:.85,depthWrite:false}));disc.rotation.x=-PI/2;disc.position.y=.04;g.add(disc);
-    const dm=new THREE.Mesh(new THREE.CircleGeometry(b*.74,48),new THREE.MeshBasicMaterial({color:0x07080f,transparent:true,opacity:.7,depthWrite:false}));dm.rotation.x=-PI/2;dm.position.y=.03;g.add(dm);
+    const disc=new THREE.Mesh(new THREE.RingGeometry(b*.74,b*.86,48),new THREE.MeshBasicMaterial({color:ec,transparent:true,opacity:.85,depthWrite:false}));disc.rotation.x=-PI/2;disc.position.y=.04;g.add(disc);stand.push(disc);
+    const dm=new THREE.Mesh(new THREE.CircleGeometry(b*.74,48),new THREE.MeshBasicMaterial({color:0x07080f,transparent:true,opacity:.7,depthWrite:false}));dm.rotation.x=-PI/2;dm.position.y=.03;g.add(dm);stand.push(dm);
     const wm=new THREE.MeshBasicMaterial({color:ec,transparent:true,opacity:.26,depthWrite:false,side:THREE.DoubleSide});const wedge=(rot)=>{const w=new THREE.Mesh(new THREE.RingGeometry(b*.87,b*1.75,24,1,rot-half,2*half),wm);w.rotation.x=-PI/2;w.position.y=.035;g.add(w);
       const e=new THREE.Mesh(new THREE.RingGeometry(b*1.7,b*1.78,24,1,rot-half,2*half),new THREE.MeshBasicMaterial({color:ec,transparent:true,opacity:.8,depthWrite:false,side:THREE.DoubleSide}));e.rotation.x=-PI/2;e.position.y=.036;g.add(e)};
     if(arc==='T'){const r=new THREE.Mesh(new THREE.RingGeometry(b*1.2,b*1.28,48),wm.clone());r.material.opacity=.5;r.rotation.x=-PI/2;r.position.y=.035;g.add(r);wedge(0)}else{wedge(0);if(arc==='A')wedge(PI)}}
@@ -372,7 +372,7 @@ function shipMesh(s){const g=new THREE.Group();const b=S3(B(s));const fc=FACCOL[
   const pick=new THREE.Mesh(new THREE.BoxGeometry(Math.max(b,5),5,Math.max(b,5)),new THREE.MeshBasicMaterial({visible:false}));pick.position.y=2;pick.userData.ship=s.id;g.add(pick);
   const bs=new THREE.Box3().setFromObject(mdl);const sz=bs.getSize(new THREE.Vector3());
   const shield=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),shieldMat());shield.scale.set(b*1.05,b*.7,b*1.05);shield.position.y=3.6;shield.renderOrder=5;g.add(shield);
-  g.userData={mdl,shield,pick,rim,rimC,blob,bob:Math.random()*6,sel:0};return g}
+  g.userData={half:Math.max(sz.x,sz.z)/2,stand,room0:b*.86,mdl,shield,pick,rim,rimC,blob,bob:Math.random()*6,sel:0};return g}
 // ---- asteroids: an icosphere displaced by fbm with sculpted impact craters (bowls with raised rims), keeping the rule footprint; PBR rock ----
 function mergeVerts(g){const P=g.attributes.position;const map=new Map(),pos=[],idx=[];for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);const key=Math.round(x*1e4)+','+Math.round(y*1e4)+','+Math.round(z*1e4);let k=map.get(key);if(k===undefined){k=pos.length/3;map.set(key,k);pos.push(x,y,z)}idx.push(k)}
   const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));o.setIndex(idx);return o}
@@ -490,11 +490,12 @@ function laneMesh(a,b,col){const d=b.clone().sub(a);const L=d.length();const g=n
   m.position.copy(a);m.rotation.y=-Math.atan2(d.z,d.x);return m}
 function drawGuides(){clearGuides();if(!G)return;const sel=UI.sel&&ship(UI.sel);
   if(G.phase==='plan'&&sel&&sel.alive&&!(typeof BF!=='undefined'&&BF.wave)&&myPlanShip(sel)&&!(typeof sumPending==='function'&&sumPending())){const b=B(sel);const show=UI.hoverDial!=null?[UI.hoverDial]:UI.draft&&UI.draft[sel.id]!=null?[UI.draft[sel.id]]:sel.dial!=null&&sel.dial!=='set'?[sel.dial]:[];
-    // phones: no fan of every maneuver over the mat (testers found it a jumble); show the suggested one until the player picks
-    if(!show.length&&typeof PHN!=='undefined'&&PHN.on&&UI.hints&&typeof suggestDial==='function')show.push(suggestDial(sel));
-    dialOf(sel).forEach((m,i)=>{if(show.length&&!show.includes(i))return;const col=m.c==='r'?0xff4a4a:m.c==='g'?0x4aff8a:0xdfe8ff;const tp=tplPoints(sel,b,m,4);V3.guide.add(ribbon(tp,col,show.length?.85:.2));
-      const fp=finalPose(sel,b,m);V3.guide.add(outline(fp,b,col,show.length?.95:.25))});
-    if(!show.length&&UI.hints&&typeof suggestDial==='function'){const sg=suggestDial(sel);V3.guide.add(outline(finalPose(sel,b,dialOf(sel)[sg]),b,0x7fd4ff,.95))}}
+    // choosing on the dial: every move's end place is outlined on the mat (gold = a rival would be in my arc, red = rock or off the mat); the picked one also shows its path and its firing arc
+    const dl=typeof BF!=='undefined'&&BF.on;
+    dialOf(sel).forEach((m,i)=>{const on=show.includes(i);if(dl?BF.sel!==sel.id&&!on:show.length&&!on)return;if(exColor(sel,m).c==='r'&&sel.stress)return;const fp=finalPose(sel,b,m),bad=offMat(sel,m)||rockHits(sel,m);
+      if(on||!dl)V3.guide.add(ribbon(tplPoints(sel,b,m,4),m.c==='r'?0xff4a4a:m.c==='g'?0x4aff8a:0xdfe8ff,on?.85:.2));
+      V3.guide.add(outline(fp,b,bad?0xff4a4a:inArcOf(sel,fp).length?0xffc86b:0xdfe8ff,on?.95:show.length?.22:.6));
+      if(on&&dl&&BF.sel===sel.id&&!offMat(sel,m))V3.guide.add(arcFan({...sel,x:fp.x,y:fp.y,h:fp.h},sel.arc,3,sel.side===0?0xffa24f:0xff4f6a))})}
   {const who=G.phase==='target'||G.phase==='action'?ship(G.cur):UI.showArcs?sel:null;/* the firing arc of the ship whose turn it is, never of the one last tapped */
     if(who&&who.alive&&(UI.showArcs||humanTurn())&&!(typeof BF!=='undefined'&&BF.wave))V3.guide.add(arcFan(who,who.arc,3,who.side===0?0xffa24f:0xff4f6a))}
   if(G.phase==='action'&&sel&&G.cur===sel.id&&UI.hoverAct){const a=actionsFor(sel).find(x=>x.a===UI.hoverAct.a);if(a&&a.opts)a.opts.forEach((o,i)=>{if(UI.hoverAct.i!=null&&UI.hoverAct.i!==i)return;V3.guide.add(outline(o.p,B(sel),0x66ddff,.9))})}
@@ -504,7 +505,7 @@ function myPlanShip(s){return G.phase==='plan'&&isHuman(s.side)&&s.side===planSi
 // ---- labels ----
 function tags3D(){const box=document.getElementById('tags');if(!box)return;for(const s of G.ships){let el=V3.labels[s.id];if(!el){el=V3.labels[s.id]=document.createElement('div');el.className='tag s'+s.side;box.appendChild(el)}
     if(!s.alive){el.style.display='none';continue}const hp=s.hull-hullDmg(s);
-    el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
+    el.classList.toggle('s0',!s.side);el.classList.toggle('s1',!!s.side);el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
     el.classList.toggle('on',G.cur===s.id&&G.phase!=='plan');el.classList.toggle('sel',UI.sel===s.id);
     const tg=G.phase==='target'&&G.cur&&typeof humanTurn==='function'&&humanTurn()&&weaponsFor(ship(G.cur)).some(w=>w.targets.some(t=>t.id===s.id));el.classList.toggle('tgt',!!tg);}}
 // ---- camera: drag to orbit, right-drag or two fingers to pan, wheel/pinch to zoom ----
@@ -612,11 +613,13 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;
   if(V3.gas&&!reduce)V3.gas.children.forEach(s=>s.material.rotation+=s.userData.spin*dt);if(V3.planet)V3.planet.rotation.y+=dt*.004;
   for(let i=V3.later.length-1;i>=0;i--){if(now>=V3.later[i].t){const f=V3.later[i].fn;V3.later.splice(i,1);try{f()}catch(e){}}}
   const cur=G&&G.cur,sel=typeof UI!=='undefined'?UI.sel:null;let nMove=0,easing=false;
-  // a miniature never gets smaller than about 46 px on screen, however far the camera is (its base keeps the true size)
-  const mini=(()=>{const h=V3.h||600,u=h/(2*Math.max(1,V3.camera.position.distanceTo(_v.set(V3.cam.tx,0,V3.cam.tz)))*Math.tan(V3.camera.fov*Math.PI/360));return Math.max(1,Math.min(2.2,46/(u*7)))})();
+  // a miniature never gets smaller than about 58 px on screen, however far the camera is (its base keeps the true size)
+  const mini=(()=>{const h=V3.h||600,u=h/(2*Math.max(1,V3.camera.position.distanceTo(_v.set(V3.cam.tx,0,V3.cam.tz)))*Math.tan(V3.camera.fov*Math.PI/360));return Math.max(1,Math.min(3,58/(u*7)))})();
+  // ships never lie over each other: two that stand close share the space between them, so the stand, the ring and the enlarged miniature stop halfway (never smaller than the printed base)
+  if(G)for(const s of G.ships){const m=V3.ships[s.id];if(!m||!s.alive)continue;const b=S3(B(s));let free=1e9;for(const o of G.ships){const n=V3.ships[o.id];if(o===s||!o.alive||!n)continue;free=Math.min(free,Math.hypot(m.position.x-n.position.x,m.position.z-n.position.z)*b/(b+S3(B(o)))*.96)}m.userData.free=Math.max(b*.48,free);m.userData.room=Math.min(b*.86,m.userData.free)}
   for(const id in V3.ships){const m=V3.ships[id],a=V3.anim[id];const s=G?ship(id):null;const U=m.userData;// G is null in an online lobby between battles
     if(a&&a.boom){if(now<a.t0)continue;const k=(now-a.t0)/a.dur;U.mdl.scale.multiplyScalar(.95);U.mdl.rotation.x+=dt*6;U.mdl.rotation.z+=dt*3;if(k>.25)U.mdl.visible=false;if(k>=1){m.visible=false;delete V3.anim[id]}continue}
-    if(U.mk0==null&&U.mdl)U.mk0=U.mdl.scale.x;if(U.mdl)U.mdl.scale.setScalar(U.mk0*mini);let moving=false;if(a&&a.path)nMove++;
+    if(U.mk0==null&&U.mdl)U.mk0=U.mdl.scale.x;if(U.mdl)U.mdl.scale.setScalar(U.mk0*Math.min(mini,(U.free||1e9)/U.half));const rs=U.room?U.room/U.room0:1;U.stand.forEach(o=>o.scale.setScalar(rs));let moving=false;if(a&&a.path)nMove++;
     if(a&&a.path&&a.path.length<2){delete V3.anim[id]}
     else if(a&&a.path){moving=true;const k=Math.min(1,(now-a.t0)/a.dur),u=ease(k)*(a.path.length-1),i=Math.min(a.path.length-2,Math.floor(u)),f=u-i,p=a.path[i],q=a.path[i+1]||p;
       m.position.copy(W(p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f));let dh=normA(q.h-p.h);m.rotation.y=p.h+dh*f;if(U.mdl)U.mdl.rotation.x=-dh*2*Math.sin(k*Math.PI);
@@ -626,7 +629,7 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;
     const boost=moving?1.6:1;if(U.mdl&&U.mdl.userData.eng)U.mdl.userData.eng.forEach(e=>{const fl=reduce?1:.88+.12*Math.sin(t*37+e.ph)+.06*Math.sin(t*71+e.ph*2);e.pl.scale.set(boost*fl,1,1);e.s.material.opacity=(V3.post?.3:.6)*fl;e.s2.material.opacity=(V3.post?.35:.6)*fl});
     if(U.mdl&&U.mdl.userData.lamps)U.mdl.userData.lamps.forEach(l=>{if(l.blink)l.s.material.opacity=reduce?.7:(Math.sin(t*3+l.ph*2)>.6?1:.18)});
     // selection / active glow on the base rim
-    const want=cur===id&&G.phase!=='plan'?1:sel===id?.7:0;U.sel+=(want-U.sel)*Math.min(1,dt*8);if(Math.abs(want-U.sel)>.01||U.land>0)easing=true;U.rim.material.opacity=.4+U.sel*(.5+(reduce?0:.25*Math.sin(t*5)));U.rim.scale.setScalar(1+U.sel*.06);
+    const want=cur===id&&G.phase!=='plan'?1:sel===id?.7:0;U.sel+=(want-U.sel)*Math.min(1,dt*8);if(Math.abs(want-U.sel)>.01||U.land>0)easing=true;U.rim.material.opacity=.4+U.sel*(.5+(reduce?0:.25*Math.sin(t*5)));U.rim.scale.setScalar(rs*(1+U.sel*.06));
     const u=U.shield.material.uniforms;if(u.amp.value>0){easing=true;u.amp.value=Math.max(0,u.amp.value-dt*.9/(V3.slowmo||1));u.t.value=t}U.shield.visible=u.amp.value>.002}
   V3.rocks.forEach(r=>{const U=r.userData;if(!reduce){r.rotation.y=Math.sin(t*.05+U.ph)*.06;r.rotation.x=Math.sin(t*.07+U.ph)*.04;r.position.y=U.y0+Math.sin(t*.4+U.ph)*.15}
     const pb=U.pebbles;if(pb){pb.userData.p.forEach((p,i)=>{if(!reduce)p.a+=p.sp*dt;_v.set(r.position.x+Math.cos(p.a)*p.d,r.position.y+p.y,r.position.z+Math.sin(p.a)*p.d);_e.set(p.rx+t*p.sp,p.ry+t*p.sp*.7,0);_q.setFromEuler(_e);_s.setScalar(p.s);_m4.compose(_v,_q,_s);pb.setMatrixAt(i,_m4)});pb.instanceMatrix.needsUpdate=true}});
@@ -650,16 +653,28 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;
   const anyAnim=Object.keys(V3.anim).length>0;
   V3.busy=!!(anyAnim||easing||V3.fxq.length||V3.later.length||V3.ez||V3.drag||V3.shake>0||V3.flashT>0||PH&&PH.testing);
   engineBed(nMove>0);
-  const L=[];for(const s of (G?G.ships:[])){const el=V3.labels[s.id],m=V3.ships[s.id];if(el&&m&&s.alive){{const low=document.documentElement.classList.contains('bf')&&V3.view==='top';placeEl(el,m.position.clone().add(low?new THREE.Vector3(0,.5,S3(B(s))*.98*(Math.cos(V3.cam.yaw||0)<0?-1:1)):new THREE.Vector3(0,8.4,0)));
-      // a plate never lies on the ship next door: with another ship close below, it moves to the far side of its own ship
-      if(low){const W0=V3.r.domElement,P=o=>{const q=V3.ships[o.id].position.clone().project(V3.camera);return [(q.x+1)/2*W0.clientWidth,(1-q.y)/2*W0.clientHeight]},c=P(s),tY=parseFloat(el.style.top),w=el.offsetWidth/2+22,h=el.offsetHeight;
-        const on=y=>G.ships.some(o=>{if(o===s||!o.alive||!V3.ships[o.id])return false;const q=P(o);return Math.abs(q[0]-c[0])<w&&q[1]>y-46&&q[1]<y+h+46});if(on(tY)){const up=2*c[1]-tY-h;if(up>52&&!on(up))el.style.top=up+'px';else{const r=tY-c[1]+w-10,x=c[0]+r+w>W0.clientWidth?c[0]-r:c[0]+r;el.style.left=x+'px';el.style.top=Math.max(52,c[1]-h/2)+'px'}}}}if(el.style.display!=='none')L.push({el,x:parseFloat(el.style.left),y:parseFloat(el.style.top),w:el.offsetWidth,h:el.offsetHeight})}}
+  const low=document.documentElement.classList.contains('bf')&&V3.view==='top',L=[];
+  if(low)placePlates(now);else for(const s of (G?G.ships:[])){const el=V3.labels[s.id],m=V3.ships[s.id];if(el&&m&&s.alive){placeEl(el,m.position.clone().add(new THREE.Vector3(0,8.4,0)));if(el.style.display!=='none')L.push({el,x:parseFloat(el.style.left),y:parseFloat(el.style.top),w:el.offsetWidth,h:el.offsetHeight})}}
   // name tags that would collide stack upwards instead of overlapping
   // tags never sit under the score strip / legend at the top of the board: one that would is moved just below them
   let SB=null;try{const cr=V3.r.domElement.getBoundingClientRect();const bt=[document.getElementById('bftop'),document.querySelector('#bf .bfleg')].filter(e=>e&&e.offsetHeight&&!e.hidden).map(e=>e.getBoundingClientRect());if(bt.length)SB={l:Math.min(...bt.map(r=>r.left))-cr.left,r:Math.max(...bt.map(r=>r.right))-cr.left,b:Math.max(...bt.map(r=>r.bottom))-cr.top}}catch(e){}
   L.sort((a,b)=>b.y-a.y);const done=[];for(const t of L){for(let g=0;g<6;g++){const q=done.find(q=>Math.abs(t.x-q.x)<(t.w+q.w)/2+2&&t.y-t.h<q.y+2&&q.y-q.h<t.y+2);if(!q)break;t.y=q.y-q.h-2}t.y=Math.max(t.h,t.y);if(SB&&t.y-t.h<SB.b+2&&t.x+t.w/2>SB.l&&t.x-t.w/2<SB.r)t.y=SB.b+t.h+4;t.el.style.top=t.y+'px';done.push(t)}
   const ct=document.getElementById('coachtag');if(ct&&ct._v)placeEl(ct,ct._v);
   document.querySelectorAll('#tags .pop').forEach(el=>el._v&&placeEl(el,el._v))}
+
+// name plates on the board-first mat: each takes the first free place around its own ship (below, above, right, left, further out) that covers no ship, no other
+// plate and no button. It keeps its place until another is clearly better, so it does not jump about.
+function placePlates(now){const cv=V3.r.domElement,Wd=cv.clientWidth,Ht=cv.clientHeight,P=v=>{const q=v.clone().project(V3.camera);return [(q.x+1)/2*Wd,(1-q.y)/2*Ht]},c0=cv.getBoundingClientRect();
+  if(!V3.avT||now-V3.avT>150){V3.avT=now;V3.av=[...document.querySelectorAll('#bftop,#bffing,#bfdial,#bfbar,#bfdice,#bf .bfleg,.bfact,.bftgt,#bfl .bfm,#bfside section,#bfban')].filter(e=>e.offsetWidth&&!e.hidden).map(e=>e.getBoundingClientRect()).map(r=>[r.left-c0.left,r.top-c0.top,r.right-c0.left,r.bottom-c0.top])}
+  const S=G?G.ships.filter(s=>s.alive&&V3.ships[s.id]&&V3.labels[s.id]).map(s=>{const m=V3.ships[s.id],c=P(m.position),e=P(m.position.clone().add(new THREE.Vector3(Math.min(m.userData.room||2,S3(B(s))*.66),0,0)));return {s,c,r:Math.max(12,Math.abs(e[0]-c[0]))+3}}):[];
+  // while a move is being chosen the plates also stay off the places where the moves end; and never on the line of a shot
+  const ends=[],dot=q=>{const c=P(W(q.x,q.y));ends.push([c[0]-10,c[1]-10,c[0]+10,c[1]+10])};if(BF.sel&&G&&G.phase==='plan'&&!BF.wave){const s=ship(BF.sel),r=B(s)*.6;if(s)dialOf(s).forEach(m=>{const p=finalPose(s,B(s),m),a=P(W(p.x-r,p.y+r)),b=P(W(p.x+r,p.y-r));ends.push([a[0],a[1],b[0],b[1]]);tplPoints(s,B(s),m,4).slice(1).forEach(dot)})}
+  if(BF.shot)for(let i=1;i<8;i++)dot({x:BF.shot[0].x+(BF.shot[1].x-BF.shot[0].x)*i/8,y:BF.shot[0].y+(BF.shot[1].y-BF.shot[0].y)*i/8});
+  const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1])),done=[];
+  for(const {s,c,r} of S){const el=V3.labels[s.id],off=c[0]<-r||c[0]>Wd+r||c[1]<-r||c[1]>Ht+r;el.style.display=off?'none':'';if(off)continue;const w=el.offsetWidth,h=el.offsetHeight,x=c[0],y=c[1],g=4;
+    const at=[[x,y+r+g],[x,y-r-g-h],[x+r+g+w/2,y-h/2],[x-r-g-w/2,y-h/2],[x+r+w/2,y+r*.6],[x-r-w/2,y+r*.6],[x+r+w/2,y-r*.6-h],[x-r-w/2,y-r*.6-h],[x,y+r+g+h],[x,y-r-g-2*h]];
+    const cost=at.map((p,i)=>{const b=[p[0]-w/2,p[1],p[0]+w/2,p[1]+h];let v=i*12+(w*h-over(b,[2,2,Wd-2,Ht-2]))*4;for(const o of S)v+=over(b,[o.c[0]-o.r,o.c[1]-o.r,o.c[0]+o.r,o.c[1]+o.r])*2;for(const q of done)v+=over(b,q)*2;for(const q of V3.av)v+=over(b,q)*2;for(const q of ends)v+=over(b,q);return v});
+    let k=cost.indexOf(Math.min(...cost));if(el._at!=null&&cost[el._at]<cost[k]+80)k=el._at;el._at=k;const p=at[k];el.style.left=p[0].toFixed(1)+'px';el.style.top=p[1].toFixed(1)+'px';done.push([p[0]-w/2-2,p[1]-2,p[0]+w/2+2,p[1]+h+2])}}
 
 // While the title is up, build one of every material kind off-screen and compile its shaders, so the first Launch does not stall
 // on rock textures and shader compilation (about a second on slow GPUs). No game state is touched.

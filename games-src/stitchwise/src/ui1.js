@@ -27,16 +27,18 @@ function amt(ms) { return GX.animMs ? GX.animMs(ms) : ms; }
 function later(ms, f) { var q = UI.seq; return setTimeout(function () { if (q === UI.seq) f(); }, ms); }
 // ---------- who is who
 function isHuman(s) { return UI.mode === 'hot' ? true : s === 0; }
-function viewSeat() { if (!G) return 0; if (UI.peek >= 0) return UI.peek; if (UI.mode === 'hot') { var w = swWho(G); return w < 0 ? 0 : w; } return 0; }
+function viewSeat() { if (!G) return 0; if (UI.mode === 'hot') { if (UI.peek >= 0) return UI.peek; var w = swWho(G); return w < 0 ? 0 : w; } return 0; } /* my quilt never gives its spot to the rival's */
+function isLap() { var l = innerWidth >= 1024 && innerWidth > innerHeight; document.documentElement.classList.toggle('lap', l); return l; }
+function oppQuilt(seat, cs) { var sv = UI.cs, q; UI.cs = cs; q = quiltEl(seat, 'opp'); UI.cs = sv; q.removeAttribute('id'); q.className = 'oppq'; q.style.setProperty('--cs', cs + 'px'); q.style.backgroundImage = 'none'; q.setAttribute('data-a', 'strip'); q.setAttribute('data-seat', seat); q.setAttribute('role', 'button'); q.setAttribute('aria-label', nameOf(seat) + ' quilt, tap to enlarge'); return h('div.oppwrap', h('span', seat === 0 && UI.mode !== 'hot' ? 'Your quilt' : nameOf(seat) + '\u2019s quilt'), q); }
 function nameOf(s) { return UI.names[s] || (s === 0 ? 'You' : 'Computer'); }
 function lvlOf(s) { return UI.mode === 'hot' ? 'human' : (UI.camp ? UI.camp.opponent.aiLevel : UI.lvl); }
 // ---------- layout (board sized to the space the shell leaves)
 function layout() {
   document.documentElement.classList.toggle('sm', innerHeight < 700); var de = document.documentElement, ph = innerWidth <= 600 && innerHeight > innerWidth; de.classList.toggle('ph', ph); /* R2: phone portrait, the quilt is the hero */
-  de.classList.toggle('swplace', ph && !!G && !G.over && isHuman(swWho(G)) && (UI.sel >= 0 || !!G.pend) && UI.peek < 0); var b = GX.boardSize(), W = b.w, H = b.h, wide = W > H * 1.12 && W >= 600; UI.wide = wide; var bd = $('#bd'); bd.classList.toggle('wide', wide);
+  de.classList.toggle('swplace', ph && !!G && !G.over && isHuman(swWho(G)) && (UI.sel >= 0 || !!G.pend) && UI.peek < 0); var lap = isLap(), b = GX.boardSize(), W = b.w, H = b.h, wide = lap || W > H * 1.12 && W >= 600; UI.wide = wide; var bd = $('#bd'); bd.classList.toggle('wide', wide);
   var cs;
-  var fr = artHas('quilt-frame') ? (wide ? 20 : 8) : 0; if (wide) cs = Math.floor(Math.min((H - 20 - 12 - fr) / 9, (W * 0.55 - fr) / 9)); else cs = Math.floor(Math.min((W - 16 - 10 - fr) / 9, (H - 12 - 46 - 56 - 22 - 26 - (innerHeight < 800 ? -12 : 60) - fr) / 9)); /* W484: room for the track header */
-  var mn = innerHeight < 520 ? 13 : 18; cs = Math.max(mn, Math.min(72, cs)); if (!wide && UI.csFit) cs = Math.max(mn, Math.min(UI.csFit, Math.floor((W - 16 - 10 - fr) / 9))); document.documentElement.style.setProperty('--cs', cs + 'px'); UI.cs = cs;
+  var fr = artHas('quilt-frame') ? (wide ? 20 : 8) : 0; if (wide) cs = Math.floor(Math.min((H - 20 - 12 - fr - (lap ? 26 : 0)) / 9, (W * (lap ? 0.42 : 0.55) - fr) / 9)); else cs = Math.floor(Math.min((W - 16 - 10 - fr) / 9, (H - 12 - 46 - 56 - 22 - 26 - (innerHeight < 800 ? -12 : 60) - fr) / 9)); /* W484: room for the track header */
+  var mn = innerHeight < 520 ? 13 : 18; cs = Math.max(mn, Math.min(lap ? 84 : 72, cs)); if (!wide && UI.csFit) cs = Math.max(mn, Math.min(UI.csFit, Math.floor((W - 16 - 10 - fr) / 9))); document.documentElement.style.setProperty('--cs', cs + 'px'); UI.cs = cs;
   var tw = wide ? Math.max(190, Math.min(520, W - 9 * cs - 70)) : Math.min(W - 16, 560); var tr = $('#track'); if (tr) tr.style.width = tw + 'px';
 }
 // ---------- quilt
@@ -51,6 +53,7 @@ function quiltEl(seat, cls) {
       if (artHas(fabricStem(p))) { var b = bx[p], sz = Math.max(b[2] - b[0] + 1, b[3] - b[1] + 1) * cs; c.style.backgroundImage = 'url(media/' + fabricStem(p) + '.webp)'; c.style.backgroundSize = sz + 'px ' + sz + 'px'; c.style.backgroundPosition = (-(x - b[0]) * cs) + 'px ' + (-(y - b[1]) * cs) + 'px'; c.classList.add('img'); }
     }
     if (UI.newCells[seat + ':' + i]) c.classList.add('new');
+    if (UI.rvCells && UI.rvCells[seat + ':' + i]) c.classList.add('rvnew');
     q.appendChild(c);
   }
   if (UI.useQuiltFrame && artBg(q, 'quilt-frame')) { // W381: the temp/free frame draws a panel that does not line up with the 9x9 grid; off until real art
@@ -123,7 +126,7 @@ function trackInfo() {
 }
 // ---------- render everything
 function render(fit) {
-  if (!G) return; if (!fit) UI.csFit = 0; var svNew = fit ? null : Object.assign({}, UI.newCells); renderDock(); layout(); var vs = viewSeat(), os = 1 - vs, qc = $('#qcol'), sd = $('#side'); qc.innerHTML = ''; sd.innerHTML = '';
+  if (!G) return; if (!fit) UI.csFit = 0; var lap = isLap(), nc = UI.newCells; var svNew = fit ? null : Object.assign({}, UI.newCells); renderDock(); layout(); var vs = viewSeat(), os = 1 - vs, qc = $('#qcol'), sd = $('#side'); qc.innerHTML = ''; sd.innerHTML = '';
   var q = quiltEl(vs, 'me'); UI.newCells = {}; var theirs = UI.mode !== 'hot' && vs !== 0; var qf = h('div.qframe' + (theirs ? '.theirs' : '')); if (artBg(qf, 'quilt-frame')) { qf.style.backgroundSize = '100% 100%'; qf.classList.add('art'); }
   var fsn = UI.frameSeat; UI.frameSeat = vs; if (fsn !== undefined && fsn !== vs) UI.frameT0 = Date.now(); /* the frame slides in once per seat change; later renders resume the same slide, never replay it */
   var fel = UI.frameT0 ? Date.now() - UI.frameT0 : 1e9; if (fel < 450) { qf.classList.add(vs === 0 ? 'slide-bot' : 'slide-top'); qf.style.animationDelay = (-fel) + 'ms'; }
@@ -131,7 +134,7 @@ function render(fit) {
   var ps = UI.peek >= 0 && UI.mode !== 'hot' ? 0 : vs, pills = h('div#pills', strip(ps), strip(1 - ps)), sbar = scoreBar();
   qf.appendChild(q); var bch = $('#barchips'); if (bch) { bch.innerHTML = ''; bch.appendChild(pills); } var ph0 = h('div#phase' + (theirs ? '.theirs' : isHuman(swWho(G)) && UI.peek < 0 && !G.over ? '.me' : ''), theirs ? nameOf(vs) + '\u2019s quilt' : phaseText()); qc.appendChild(ph0); if (UI.wide) { qc.appendChild(qf); if (hintsOn()) sd.appendChild(sbar); } else { qc.appendChild(qf); }
   sd.appendChild(trackHead()); var tr = renderTrack(); sd.appendChild(tr);
-  if (UI.wide && !(UI.wide && hintsOn())) { var mcs = Math.max(14, Math.min(30, Math.floor(((innerHeight - 330) / 9)))), sv = UI.cs, svn = UI.newCells; UI.cs = mcs; UI.newCells = {}; var oq = quiltEl(os, 'opp'); UI.cs = sv; UI.newCells = svn; oq.removeAttribute('id'); oq.className = 'oppq'; oq.style.setProperty('--cs', mcs + 'px'); oq.style.backgroundImage = 'none'; oq.setAttribute('data-a', 'strip'); oq.setAttribute('data-seat', os); oq.setAttribute('role', 'button'); oq.setAttribute('aria-label', nameOf(os) + ' quilt, tap to enlarge'); sd.appendChild(h('div.oppwrap', h('span', os === 0 && UI.mode !== 'hot' ? 'Your quilt' : nameOf(os) + '\u2019s quilt'), oq)); } if (UI.wide && hintsOn()) { sd.appendChild(h('div#tinfo', trackInfo())); var om = h('button.oppmini', { type: 'button', 'data-a': 'strip', 'data-seat': os, 'aria-label': nameOf(os) + ' quilt, tap to enlarge' }, thumb(os), h('span', h('b', os === 0 && UI.mode !== 'hot' ? 'Your quilt' : nameOf(os) + '\u2019s quilt'), h('small', swScore(G, os).empty + ' empty squares \u00B7 score now ' + swScore(G, os).total))); sd.appendChild(om); } placeTokens(); markLanding();
+  if (UI.wide && (lap || !hintsOn())) { var mcs = lap ? Math.round(UI.cs * .65) : Math.max(14, Math.min(30, Math.floor(((innerHeight - 330) / 9)))), svn = UI.newCells; UI.newCells = nc; sd.appendChild(oppQuilt(os, mcs)); UI.newCells = svn; } if (UI.wide && !lap && hintsOn()) { sd.appendChild(h('div#tinfo', trackInfo())); var om = h('button.oppmini', { type: 'button', 'data-a': 'strip', 'data-seat': os, 'aria-label': nameOf(os) + ' quilt, tap to enlarge' }, thumb(os), h('span', h('b', os === 0 && UI.mode !== 'hot' ? 'Your quilt' : nameOf(os) + '\u2019s quilt'), h('small', swScore(G, os).empty + ' empty squares \u00B7 score now ' + swScore(G, os).total))); sd.appendChild(om); } placeTokens(); markLanding();
   if (!fit && !UI.wide) { try { var bdE = $('#bd'), top = bdE.getBoundingClientRect().top, low = 0; Array.prototype.forEach.call(bdE.querySelectorAll('#qcol > *, #side > *'), function (e) { var r = e.getBoundingClientRect(); if (r.height) low = Math.max(low, r.bottom - top); }); /* R2: fit the quilt to the real free height, measured */
     var nc = UI.cs + Math.floor((Math.min(bdE.clientHeight, $('#board').clientHeight - 4) - low - 6) / 9); if (low && nc !== UI.cs) { UI.csFit = Math.max(innerHeight < 520 ? 13 : 18, nc); UI.newCells = svNew; return render(true); } } catch (e) { } }
   drawGhost();
@@ -176,8 +179,8 @@ function rateMove(m) { // compare the human's move with the best value on offer 
   var d = best.v - mine.v, verdict = d <= 1 ? 'good' : d <= 4 ? 'okay' : 'poor';
   return 'Last turn: ' + verdict + ' (' + sgn(mine.v) + ').' + (d <= 1 ? ' Best value on offer.' : ' Best was ' + best.name + ' (' + sgn(best.v) + ').'); }
 function renderDock() {
-  var s = UI.peek >= 0 ? UI.peek : swWho(G), hum = !G.over && isHuman(s) && !(UI.peek >= 0), off = swOffer(G), box = $('#offers'), pr = $('#prompt'), ac = $('#acts'), dt = $('#detail'), dh = $('.gx-dt');
-  box.innerHTML = ''; ac.innerHTML = ''; dt.innerHTML = ''; swComp(false); box.classList.toggle('placing', !UI.wide && UI.sel >= 0 && hum); pr.classList.toggle('rv-cap', !G.over && !hum && UI.mode !== 'hot');
+  var s = UI.peek >= 0 ? UI.peek : swWho(G), hum = !G.over && isHuman(s) && !(UI.peek >= 0), off = swOffer(G), box = $('#offers'), oh = box.offsetHeight, pr = $('#prompt'), ac = $('#acts'), dt = $('#detail'), dh = $('.gx-dt');
+  box.innerHTML = ''; box.style.height = ''; ac.innerHTML = ''; dt.innerHTML = ''; swComp(false); box.classList.toggle('placing', !UI.wide && UI.sel >= 0 && hum); pr.classList.toggle('rv-cap', !G.over && !hum && UI.mode !== 'hot');
   off.forEach(function (pid, k) {
     var p = PATCHES[pid], aff = hum && !G.pend && G.btn[s] >= p.cost, fits = hum && !G.pend && swPlacements(G.board[s], p).length > 0, why = !hum ? '' : G.pend ? '' : !fits ? 'no room' : !aff ? 'need ' + (p.cost - G.btn[s]) + ' more' : '';
     var can = hum && !G.pend && aff && fits, val = hintsOn() && hum && !G.pend && aff && fits ? patchValue(s, pid).net : null;
@@ -188,6 +191,7 @@ function renderDock() {
   if (hum && !G.pend && UI.sel < 0 && !G.owned[s].length && !UI.tutorial) { var cans = $$('.offer.can', box); if (cans.length) { var bk = cans.reduce(function (a, c) { return patchValue(s, off[+c.dataset.k]).net > patchValue(s, off[+a.dataset.k]).net ? c : a; }); bk.appendChild(h('span.hand', { 'aria-hidden': 'true' }, h('i', '\u261D\uFE0F'), h('b', 'Tap'))); } } /* W484: a hand on the very first turn */
   var vs = $$('.offer[data-val]', box); if (vs.length) { var bst = vs.reduce(function (a, b) { return +b.dataset.val > +a.dataset.val ? b : a; }); bst.appendChild(h('span.badge', 'Best ' + sgn(+bst.dataset.val))); }
   if (!off.length) box.appendChild(h('div', 'No patches left.'));
+  if (UI.rvShow && UI.peek > 0 && !UI.wide && !G.over) { box.innerHTML = ''; box.style.display = ''; var rh = Math.max(96, Math.min(137, oh)); /* 137 = the phone shop's height */ box.style.height = rh + 'px'; box.appendChild(oppQuilt(UI.peek, Math.floor((rh - 30) / 9))); /* same height as the shop, so my quilt never resizes */ dh.textContent = nameOf(UI.peek) + '\u2019s move'; pr.textContent = UI.rest ? '' : UI.cap; return; } /* phone: the rival's patch lands where the shop is */
   if (G.over) { pr.textContent = 'The fair is over.'; dh.textContent = 'Result'; ac.appendChild(h('button.btn.go', { type: 'button', 'data-a': 'result' }, 'See the result')); return; }
   pr.classList.remove('w484q'); dh.textContent = hum && !G.pend && UI.sel >= 0 && !UI.coach ? 'Drag it on your quilt. Red stripes = no room.' : hum && !G.pend && UI.sel < 0 && !UI.coach ? 'Goal: fill your quilt. Most points wins.' : turnTracker(s); /* W484: the goal in plain words on your turn */
   if (G.pend) { pr.textContent = hum ? 'Free 1×1 patch! Tap any empty square on your quilt' : nameOf(s) + ' sews a free 1×1 patch'; if (hum) { box.style.display = 'none'; dt.textContent = T2 ? 'You passed a leather space. Sew the 1×1 patch into the single square gap.' : 'You passed a leather space on the track. The 1×1 patch is yours, sew it anywhere.'; } return; }

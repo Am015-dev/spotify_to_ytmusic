@@ -33,7 +33,7 @@ function eggRoom(p) { return PP.birds(p).reduce(function (a, x) { return a + Mat
 // cached per decision so the badge does not jump between renders
 var HINT = { k: null, m: null };
 function hintMove() {
-  if (!G || G.phase === 'over' || !(hintsOn() || earlyBest()) || (typeof coachOn === 'function' && coachOn())) return null;
+  if (!G || G.phase === 'over' || !hintsOn() || (typeof coachOn === 'function' && coachOn())) return null;
   return hintAny();
 }
 function hintAny() {   // the one hint source: the Best badge and the bulb bubble both read this, so they always name the same move
@@ -226,7 +226,7 @@ function rateEnd() {   // after the turn is over: compare with the best-value es
   [['birds', 'bird'], ['eggs', 'egg'], ['cache', 'stored food'], ['tuck', 'tucked'], ['goals', 'goal']].forEach(function (k) { var d = s1[k[0]] - RATE.s0[k[0]]; if (d) parts.push((d > 0 ? '+' : '') + d + ' ' + k[1] + (k[0] === 'eggs' && d < 0 ? ' spent' : '')); });
   var pts = (gain > 0 ? '+' + gain : gain) + (Math.abs(gain) === 1 ? ' point' : ' points') + (parts.length > 1 || (parts.length && gain === 0) ? ' (' + parts.join(', ') + ')' : '');
   if (RATE.point && ch === RATE.point) grade = 'good';
-  var line = RATE.point && ch === RATE.point ? 'Good: ' + pts + '. Lesson learned!' : grade === 'good' ? 'Good: ' + pts + (ch === best ? ', the best move this turn.' : ', as good as the best move.')
+  var line = RATE.point && ch === RATE.point ? 'Good: ' + pts + '. Lesson learned!' : grade === 'good' ? 'Good: ' + pts + (ch === best ? ', the best move this turn.' : '.')
     : (grade === 'okay' ? 'Okay: ' : 'Poor: ') + pts + '. ' + cap1(nm[best]) + ' was worth more (' + inf[best].gain + ').';
   if ((ch === 'food' || ch === 'cards') && gain <= 0 && grade === 'poor') line = 'Okay: ' + (ch === 'food' ? 'food' : 'new birds') + ' now, birds to play next turn.';   // a setup move scores later, so it is never "Poor: 0 points"
   if (ch === 'cards' && gain === 0 && grade === 'good') line = 'Good: fills your hand for next turn.';
@@ -250,8 +250,7 @@ function tutPoint() { try { return coachOn() ? COACH.point || null : null; } cat
 // LEARN TO PLAY (tutfree) is the coached game and always shows them.
 function hintsPref() { try { return localStorage.getItem('pp-hints') === '1'; } catch (e) { return false; } }   // on by default (R19): a newcomer sees Best; the bulb turns it off
 function hintsOn() { return !!(UI.mode === 'tutfree' || UI.hintPref); }
-function earlyBest() { return !!(UI.first && G && G.round === 0 && G.pl[UI.view] && G.pl[UI.view].cubes >= G.cubes[0] - 1 && UI.mode !== 'tutfree' && UI.mode !== 'tutorial'); }   // F6: Best shows by itself on the first two turns of a first game; after that only when the bulb is on
-function bestOn() { return !!((UI.hintPref || earlyBest()) && UI.mode !== 'tutfree'); }   // Best badges, the glow and move ratings: never in the guided game (Ottilie is its one helper)
+function bestOn() { return !!(UI.hintPref && UI.mode !== 'tutfree'); }   // Best badges, the glow and move ratings: only with the hints bulb on, never in the guided game (Ottilie is its one helper)
 UI.hintPref = hintsPref();
 function hintsBtn() { var b = $('#bulbbtn'); if (!b) return; var on = hintsOn(); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', 'Hints: ' + (on ? 'on' : 'off')); b.classList.toggle('on', on); var t = b.querySelector('.hst'); if (t) t.textContent = on ? 'on' : 'off'; }
 document.addEventListener('click', function (e) {

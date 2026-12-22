@@ -113,14 +113,22 @@
     if (worse(cut(els), base.bad)) { shrink(at); evaluate(); } }, ms); }); }
   // damage at zoom `at`: halve the boost; a second hit at the same zoom (or a small boost) switches it off for this window size
   function shrink(at) { cap = strike === at || at < 1.16 ? 1 : 1 + (at - 1) / 2; strike = at; if (cap < 1.08) { cap = 1; why = 'off: damage'; } }
-  // every 1.5 s: re-evaluate only when the screen really changed (twice in a row), or content got damaged
+  // The size may change only together with a new screen that the player's own tap opened (looked at 60-950 ms after the tap: panels slide in). Later
+  // it is frozen: a page that rescales by itself in the middle of a turn is worse than one that is a little small (owner, 22 Dec).
+  // The slow timer only repairs damage (something cut off, twice in a row) and can never enlarge.
   var seen = 0, pend = 0, lastF = 0;
+  function newScreen(els) { return Math.abs(els.length - seen) > Math.max(10, seen * .35) || Math.abs(fill(els) - (z === 1 ? lastF : fzAt)) > .22; }
+  function look() {
+    if (busy || off() || !eligible() || D.visibilityState !== 'visible') return;
+    var els = content(); if (!els.length) return;
+    if (newScreen(els)) { cap = 9; strike = 0; evaluate(); }
+    else if (z !== 1 && base && worse(cut(els), base.bad)) { cap = z; evaluate(); }
+  }
+  var looks = []; function tapped() { looks.forEach(clearTimeout); looks = [60, 200, 400, 650, 950].map(function (ms) { return setTimeout(look, ms); }); }
   function check() {
     if (busy) return; if (off() || !eligible()) { if (z !== 1) evaluate(); return; }
-    var els = content(), ch = Math.abs(els.length - seen) > Math.max(8, seen * .25);
-    if (z === 1) { if (cap > 1 && D.visibilityState === 'visible' && (ch || Math.abs(fill(els) - lastF) > .12)) { if (pend) { pend = 0; evaluate(); } else pend = 1; } else pend = 0; return; }
-    if (base && worse(cut(els), base.bad)) { if (pend) { pend = 0; shrink(z); evaluate(); } else pend = 1; return; }
-    if (ch || Math.abs(fill(els) - fzAt) > .12) { if (pend) { pend = 0; evaluate(); } else pend = 1; } else pend = 0;
+    if (z === 1 || !base) { pend = 0; return; }
+    if (worse(cut(content()), base.bad)) { if (pend) { pend = 0; shrink(z); evaluate(); } else pend = 1; } else pend = 0;
   }
   function resized() { var k = innerWidth + 'x' + innerHeight; if (k === vkey) return; vkey = k; cap = 9; strike = 0; clearTimeout(resized.t); resized.t = setTimeout(evaluate, 150); }
   function start() {
@@ -128,6 +136,7 @@
     if (H.style.zoom || getComputedStyle(H).zoom !== '1') { why = 'game zoom'; return; }   // the game zooms the root itself
     vkey = innerWidth + 'x' + innerHeight; if (eligible()) { evaluate(); setTimeout(evaluate, 900); }
     addEventListener('resize', function (e) { if (e.isTrusted) resized(); });
+    ['click', 'keyup'].forEach(function (t) { addEventListener(t, function (e) { if (e.isTrusted && (t === 'click' || e.key === 'Enter' || e.key === ' ')) tapped(); }, true); });
     setInterval(function () { if (eligible() || z !== 1) check(); }, 1500);
   }
   window.GXW = { get z() { return z; }, get why() { return why; }, eval: evaluate, damage: function (v) { var o = z; set(v); var r = cut(content()); set(o); return r; } };

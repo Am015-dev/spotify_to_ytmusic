@@ -14,10 +14,10 @@ const html=fs.readFileSync(path.join(__dirname,'shipwreck.html'));const sleep=ms
  await p.evaluate(()=>{try{ANIM=0.05;UI.speed=20}catch(e){}});
  let sug=-1,t0=Date.now(),skips=0,sugTaps=0;
  while(Date.now()-t0<(+process.env.MAXMS||1000000)){
-   const st=await p.evaluate(()=>({over:G&&G.over,st:PHO.st,round:G&&G.round,bub:!!document.querySelector('#coachb:not([hidden])')}));
+   const st=await p.evaluate(()=>({over:G&&G.over,st:PHO.st,round:G&&G.round,bub:!!document.querySelector('.coachslot,#coachb:not([hidden])')}));
    if(st.over&&!(await centre('#modal button')))break;
    if(await tap('#coachb [data-coach=keep]')){await sleep(400);continue}
-   if(st.bub)await tap('#coachb [data-coach=x]');
+   if(st.bub)await tap('.coachslot [data-coach=x]');
    if((st.st==='plan'||st.st==='plan2')&&sug!==st.round){if(await tap('#bf [data-a=suggest]')){sug=st.round;sugTaps++;await sleep(500);continue}}
    let did=false;
    for(const sel of ['.gxh-bub .gxh-ok','#modal button:not([data-a=new]):not([data-a=rules]):not([data-a=cards]):not([data-a=close])','.bf-opts .opt','#bf [data-a=go][data-force]','#bf [data-a=next]','#bf [data-a=go]'])if(await tap(sel)){did=true;break}

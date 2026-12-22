@@ -542,7 +542,7 @@ function sync3D(){if(!V3.on||!G)return;hexArtLoad();if(HEXART.done<7&&performanc
   for(const k in V3.pawns){if(!want.some(w=>w.id===k)){sc.remove(V3.pawns[k]);delete V3.pawns[k]}}
   // weather and night: the forecast while planning, the real clouds in the weather phase
   const S=SCENARIOS[G.scen];const dice=S.wx[G.round]||[];const w=G.phase==='weather'&&G.wxNow?G.wxNow:{rain:(dice.includes('rain')?1.2:0)+G.wx.rain,snow:(dice.includes('snow')?1.2:0)+G.wx.snow,storm:G.wx.storm};
-  V3.weather.rain=Math.min(1,(w.rain||0)/2);V3.weather.snow=Math.min(1,(w.snow||0)/2);V3.weather.storm=Math.min(1,(w.rain||0)*.25+(w.snow||0)*.25+(w.storm?0.5:0));V3.night=G.phase==='night'||G.over&&!G.over.win?1:0;
+  V3.weather.rain=Math.min(1,(w.rain||0)/2);V3.weather.snow=Math.min(1,(w.snow||0)/2);V3.weather.storm=Math.min(1,(w.rain||0)*.25+(w.snow||0)*.25+(w.storm?0.5:0));V3.night=G.phase==='night'||G.over&&!G.over.win?(typeof BF!=='undefined'&&BF.on?0.45:1):0;
   V3.pickable=UI.pick||null;syncLabels()}
 function fitIsland(){let m=0,cx=0,cz=0;const ts=MAP;for(const t of ts){const p=hexPos(t.q,t.r);cx+=p.x/ts.length;cz+=p.z/ts.length}for(const t of ts){const p=hexPos(t.q,t.r);m=Math.max(m,Math.hypot(p.x-cx,p.z-cz))}
   const rad=m+HEXR*1.6;buildIsland(cx,cz,rad);buildMist();V3.look.set(cx,0,cz+.6);V3.center=V3.look.clone();V3.rad=rad;V3.orbit.d=Math.max(20,rad*2.2);V3.d0=V3.orbit.d;fitDist();if(!V3.ph)V3.orbit.e=1.12;placeCam()}
