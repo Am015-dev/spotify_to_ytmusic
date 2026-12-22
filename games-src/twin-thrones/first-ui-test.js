@@ -26,7 +26,7 @@ async function run(b, [W, H], seed) {
     }
     if (s.stage === 4 && !s.draft && ++full > 3) break;
     const key = s.stage + ':' + s.n; if (key !== turnKey) { turnKey = key; turnTexts = new Set(); } turnTexts.add(s.line); ok(turnTexts.size <= 2, 'more than 2 texts in a turn'); Z.texts.add(s.line);
-    ok(words(s.line) <= 12, 'over 12 words: ' + s.line); ok(!s.cut, 'help line cut: ' + s.line);
+    ok(words(s.line) <= 12, 'over 12 words: ' + s.line); ok(!/^That works/.test(s.line), 'comment on my turn: ' + s.line); ok(!/^Take any glowing card.$/.test(s.line), 'no reason on the line'); ok(!s.cut, 'help line cut: ' + s.line);
     if (s.pend) { Z.taps += 2; if (s.pt === 'first') await T('[data-first]'); else { await T('#acts button'); await pause(60); if (await p.locator('#acts .arm').count()) await p.locator('#acts .arm').tap(); } await pause(100); continue; }
     if (s.draft) { ok(s.stage === 4, 'draft before stage 4'); await p.locator('[data-pick]').nth(rnd(await p.locator('[data-pick]').count())).tap(); Z.taps++; await pause(120); continue; }
     ok(s.av === s.legal, 'glowing ' + s.av + ' but legal ' + s.legal);
