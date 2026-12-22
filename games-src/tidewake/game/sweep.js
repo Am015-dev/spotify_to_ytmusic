@@ -50,7 +50,7 @@ async function playGame(browser,W,H,gi){
       const B=document.querySelector('#board').getBoundingClientRect();if(Hh>W&&B.width<Math.min(W*.85,280))o.bad.push('board only '+Math.round(B.width)+'px wide on a '+W+'px screen');
       if(B.bottom>Hh+1||B.right>W+1)o.bad.push('board runs off the screen');
       const card=document.querySelector('#pc:not([hidden])');for(const e of document.querySelectorAll('#ps .pb,#ps .pt,#ppop .pb,#ppop .ph-t,#pc .btn,.gx-bar .gx-ibtn')){const r=e.getBoundingClientRect();if(!r.width||!r.height||e.closest('[hidden]')||(card&&e.closest('#ps')))continue;const x=r.left+Math.min(r.width/2,22),y=r.top+r.height/2;if(x<0||y<0||x>W||y>Hh)continue;
-        const h=document.elementFromPoint(x,y);if(!h||!(h===e||e.contains(h)||h.contains(e)||(h.closest&&h.closest('[data-help]'))))o.bad.push('covered '+(e.dataset.a||e.className)+' by '+(h?(h.id||h.className||h.tagName):'none'))}
+        if(e.closest('details:not([open])'))continue;const h=document.elementFromPoint(x,y);if(!h||!(h===e||e.contains(h)||h.contains(e)||(h.closest&&h.closest('[data-help]'))))o.bad.push('covered '+(e.dataset.a||e.className)+' by '+(h?(h.id||h.className||h.tagName):'none'))}
       // help elements: inside the screen, never over the target or a glowing thing; with tips off, no coach bubble at all
       {const hb=[...document.querySelectorAll('.gxh-bub.on')];if(!GXH.enabled()&&hb.some(b=>b.dataset.phase))o.bad.push('a coach bubble with tips off');
        for(const b of hb){const r=b.getBoundingClientRect();if(r.left<-1||r.top<-1||r.right>W+1||r.bottom>Hh+1)o.bad.push('help bubble outside the screen');
@@ -185,7 +185,7 @@ async function playGame(browser,W,H,gi){
         if(specials&&Math.random()<.5){await tapSel('#ps [data-a=cannon]||#ps [data-a=gate]');await sleep(250);break}
         if(!(await tapSel('#ps [data-a=pass]||[data-a=pass]'))){note(tag,'nothing to lay and no Pass button');await sleep(300)}else if(!(await responded(before))){dead++;note(tag,'dead tap on Pass')}break}
       default:{ // a question card: tap one of its option buttons
-        const opts=await p.evaluate(()=>{const l=[...document.querySelectorAll('#pc [data-a=q]')];const e=l[Math.floor(Math.random()*l.length)];if(!e)return [];e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return r.width?[[r.left+r.width/2,r.top+r.height/2]]:[]});
+        const opts=await p.evaluate(()=>{const l=[...document.querySelectorAll('#pc [data-a=q]')].filter(e=>!e.closest('details:not([open])'));const e=l[Math.floor(Math.random()*l.length)];if(!e)return [];e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return r.width?[[r.left+r.width/2,r.top+r.height/2]]:[]});
         if(!opts.length){note(tag,'question '+s.q+' has no option buttons on screen');await sleep(300);break}
         await tapAt(...opts[Math.floor(Math.random()*opts.length)]);if(!(await responded(before))){dead++;note(tag,'dead tap on a '+s.q+' option')}}
     }
