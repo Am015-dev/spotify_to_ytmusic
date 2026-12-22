@@ -106,5 +106,6 @@ C 58 %, D 66 %, E 38 %, F 47 %, G 56 %, H 41 %, I 55 %, J 22 %. Patron Heights i
 | Final scoring cards | two dealt, only I see them | dealt, but never shown | open on the laptop, one tap away on the phone |
 | Conditions of a card | printed on the card | only told after a refused tap | on every card, small and large |
 | Laying a building | the player turns the tile | the first fitting way was built at once | it lies there first, turn it, then build |
+| Start player | drawn at random, appeal 0, 1, 2, 3 in turn order (rule book p. 5) | always me | drawn |
 | Rummage | throw away a display card or swap a hand card, stop at any time | the card said "Take", no stop and no hand on the phone | says what it does, both sides and Stop in reach |
 18 rounds stays as a named house rule at the bottom of the window, off by default.
