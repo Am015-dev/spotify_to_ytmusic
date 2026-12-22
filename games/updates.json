@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-22",
+  "game": "sunglaze",
+  "title": "Sunglaze: a journey and a fair market",
+  "items": [
+   "A journey of 24 games: build the great sun",
+   "New title, phone and computer"
+  ],
+  "check": "Start the journey"
+ },
+ {
+  "date": "2026-12-22",
   "game": "meadowfold",
   "title": "Meadowfold: new look and a journey",
   "items": [

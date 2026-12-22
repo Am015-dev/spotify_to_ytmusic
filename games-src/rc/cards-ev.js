@@ -66,7 +66,7 @@ const EVENTS=[
 {ref:'event-063',k:'howlwind',n:'Howling Wind',icon:'book',ev:[['actTok','build','time']],th:{n:'Tie Everything Down',pw:1,rw:[['det','actor',1]]},te:[['loseItem',1,1]]},
 {ref:'event-064',k:'sunny',n:'Sunny Shore',icon:'explore',ev:[],th:{n:'Enjoy the Sun',pw:2,rw:[['det','all',1]]},te:[['ldet','all',1]]},
 {ref:'event-065',k:'borers',n:'Wood Borers',icon:'book',ev:[['lose','wood',1,1]],th:{n:'Smoke Them Out',pw:1,req:{items:['fire']},rw:[['det','actor',1]]},te:[['lose','wood',1,1]]},
-{ref:'event-066',k:'strikes',n:'The Island Strikes',icon:'book',ev:[['book']],th:{n:'Hold Firm',pw:1,rw:[['det','actor',1]]},te:[['book']]},
+{ref:'event-066',k:'strikes',n:'Restless Island',icon:'book',ev:[['book']],th:{n:'Hold Firm',pw:1,rw:[['det','actor',1]]},te:[['book']]},
 {ref:'event-067',k:'lightning',n:'Lightning Strike',icon:'gather',ev:[['exhaustClosest','wood']],th:{n:'Clear the Burnt Trees',pw:1,req:{items:['shovel']},rw:[['unexhaust','wood']]},te:[['again']]},
 {ref:'event-068',k:'bitter',n:'Bitter Night',icon:'book',ev:[['pick',[[['lose','wood',2]],[['wound','all',1]]],['discard 2 wood','everyone 1 wound']]],th:{n:'Stockpile Fuel',pw:1,req:{alt:[{res:{wood:1}},{res:{fur:1}}]},rw:[['det','actor',1]]},te:[['wound','all',1]]},
 {ref:'event-069',k:'dizzy',n:'Dizzy Spell',icon:'book',ev:[['pawnMinus','first']],th:{n:'Rest a While',pw:1,rw:[['det','actor',1]]},te:[['ldet','all',1]]},

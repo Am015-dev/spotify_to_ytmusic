@@ -79,7 +79,7 @@
   var _sf = showFig; showFig = function (f) {
     if (f.kind !== 'mon' && f.kind !== 'boss') return _sf(f);
     var m = f.kind === 'mon' ? D.MON[f.type] : D.BOSS[f.type], head = '<div class="mstat">' + por(m.tile);
-    if (f.kind === 'mon') { var n = D.monStats(f.type, G.L, false), e = D.monStats(f.type, G.L, true);
+    if (f.kind === 'mon') { var n = E.foeSheet(G, f.type, false), e = E.foeSheet(G, f.type, true);
       head += '<table><tr><th></th><th>HP</th><th>Move</th><th>Attack</th><th>Range</th></tr>' + [['Normal', n, !f.elite], ['Elite', e, f.elite]].map(function (r) { return '<tr class="' + (r[2] ? 'on' : '') + '"><th>' + r[0] + '</th><td>' + r[1].hp + '</td><td>' + r[1].mv + '</td><td>' + r[1].atk + '</td><td>' + (r[1].rng || '–') + '</td></tr>'; }).join('') + '</table>'; }
     head += '</div><p class="tsmall">Focus: the hero it can reach with the fewest moves; ties go to the closest, then the lowest initiative. Danger level ' + G.L + '.</p>';
     var si = showInsp; showInsp = function (t, h) { si(t, head + h); }; try { _sf(f); } finally { showInsp = si; }
