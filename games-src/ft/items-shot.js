@@ -1,0 +1,19 @@
+// The magic items on the page with real taps, both owner sizes, each item in 3 games. Usage: node items-shot.js <outdir>   (needs `python3 build.py` in src first)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), out = process.argv[2], M = path.join(__dirname, '../../games/sands-of-qamar');
+(async () => { const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }); let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'PASS' : 'FAIL', m); };
+  await Promise.all([['ph', 402, 724, true], ['pc', 2048, 1085, false]].map(async ([n, width, height, touch]) => {
+    const c = await b.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch }), p = await c.newPage(); p.setDefaultTimeout(5000); const errs = []; p.on('pageerror', e => errs.push(String(e)));
+    await c.route('**/*', r => { const u = new URL(r.request().url()); if (u.host !== 'sq.test') return r.abort(); const f = u.pathname === '/' ? path.join(__dirname, 'sands.html') : path.join(M, u.pathname); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); });
+    const tap = s => touch ? p.locator(s).first().tap() : p.locator(s).first().click(), shot = k => p.screenshot({ path: `${out}/${n}-${k}.png` });
+    const inView = s => p.evaluate(q => [...document.querySelectorAll(q)].filter(e => e.offsetParent).every(e => { const r = e.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1; }), s);
+    const set = async (k, seed, extra) => { await p.goto('https://sq.test/'); await p.waitForFunction(() => typeof newGame === 'function'); await p.evaluate(([k, seed, extra]) => { DEFSEED = seed; UI.modal = null; newGame({ np: 2, ex: { artisans: true }, seats: ['human', 'ai'] }); G.phase = 'turn'; G.order = [{ p: 0 }, { p: 1 }]; G.turnIdx = 0; G.cur = 0; G.step = 'move'; G.items.splice(G.items.indexOf(k), 1); G.pl[0].items = [k]; eval(extra || ''); UI.modal = null; render(); }, [k, seed, extra]); await p.waitForTimeout(350); if (!await p.locator(`[data-item="${k}"]:visible`).count()) await shot('missing-' + k); await tap(`[data-item="${k}"]:visible`); await p.waitForTimeout(350); };
+    const st = f => p.evaluate(f);
+    for (let s = 1; s <= 3; s++) {
+      await set('ring', s, "G.itemDisc=['gem9','lamp','gem5','horn']"); if (s === 1) await shot('ring'); ok(await inView('.optl button'), n + ' ring answers fit'); await tap('.optl button:visible'); await p.waitForTimeout(200); ok(await st(() => G.pl[0].items.length === 1 && G.itemDisc.includes('ring')), n + ' ring takes an item ' + s);
+      await set('lamp', s); if (s === 1) await shot('lamp'); const top = await st(() => G.djDeck[0]); await tap('button:has-text("Top of the deck"):visible'); await p.waitForTimeout(200); ok(await st(() => G.pl[0].dj[0]) === top, n + ' lamp takes the top djinn ' + s);
+      await set('horn', s, 'G.rdeck.push(...G.market.splice(5))'); if (s === 1) await shot('horn'); const last = await st(() => G.q.opts[G.q.opts.length - 1].d.r); await tap('.optl button:last-child'); await p.waitForTimeout(200); ok(await st(() => G.market[0]) === last && await st(() => G.market.length) === 9, n + ' horn orders the row ' + s); await tap('.optl button:first-child'); ok(await st(() => !G.q), n + ' horn ends ' + s);
+      await set('talisman', s, 'const t=G.board.filter(t=>!t.block);t[0].camel=0;G.pl[0].camels--'); if (s === 1) await shot('charm'); ok(await st(() => UI.pend && UI.pend.item === 'talisman'), n + ' charm asks for a camel ' + s);
+      await set('scimitar', s); if (s === 1) await shot('blade'); ok(await st(() => !!G.q && G.q.kind === 'kill'), n + ' blade asks ' + s);
+    }
+    ok(!errs.length, n + ' no page errors ' + errs.slice(0, 2));
+  })); await b.close(); process.exit(bad ? 1 : 0); })().catch(e => { console.log('FAIL', e.message.split('\n').slice(0, 5).join(' ')); process.exit(1); });
