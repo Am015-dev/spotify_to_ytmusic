@@ -11,7 +11,6 @@ function campStart(def) {
  np: np, humans: 1, ai: op.aiLevel || 'normal', seed: s.seed != null ? s.seed : null, turns: tw && tw.id === 'short-season' ? tw.param : 20, acorns: acorns, no3: !!(tw && tw.id === 'no-sweep'), names: names });
   UI.mode = 'camp';
   try { if (window.GXH) GXH.setEnabled(def.hints !== false); } catch (e) { }
-  setTimeout(function () { toast('Goal: ' + def.goal.text + (tw && tw.text ? ' ' + tw.text : ''), 3600); }, 400);
   return g;
 }
 function campMetrics(g) {
@@ -31,7 +30,7 @@ function campInit() {
   if (!window.GXC || !window.CAMPAIGN) return;
   GXC.init({
     game: 'wildmark', data: window.CAMPAIGN,
-    portrait: function (who, size, c) { var st = c && c.portrait ? c.portrait.replace(/\.webp$/, '') : ''; return st && ART.have.indexOf(st) >= 0 ? artUrl(st) : campPortraitNode(c); },   // only files that exist (no 404s), else a drawn silhouette
+    portrait: function (who, size, c) { return campPortraitNode(c); },   // drawn crests in the game's own style, never the old paintings
     headButtons: function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'Tutorial'; b.setAttribute('aria-label', 'Tutorial: a coached game with Rowan'); b.addEventListener('click', function () { GXC.close(); tutStart(); }); return [b]; },
     endArt: { win: ART.have.indexOf('result-win') >= 0 ? artUrl('result-win') : null, lose: ART.have.indexOf('result-lose') >= 0 ? artUrl('result-lose') : null },
     startChapter: campStart, isWon: campIsWon, metrics: campMetrics,
@@ -40,16 +39,15 @@ function campInit() {
     seats: function (g) { return g.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.ai || undefined }; }); }
   });
 }
-// code-drawn placeholder portrait (until portrait-<cast>.webp exists): a head-and-shoulders silhouette on the cast colour, no text
+// each person of the story as a crest: their colour, their animal, their initial
 function campPortraitNode(c) {
   var col = (c && c.color) || '#3f7a4a', ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
   s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', 'wm-pt'); s.setAttribute('aria-hidden', 'true');
-  // no painted portrait yet: a finished-looking crest (character colour, gold ring, their emblem animal, initial on a ribbon), never a grey silhouette
-  var stem = c && c.portrait ? c.portrait.replace(/\.webp$/, '').replace('portrait-', '') : '', EMB = { rowan: 'elk', ranger: 'fox', pip: 'salmon', bram: 'bear', sorrel: 'elk', quill: 'hawk', linnet: 'hawk', oake: 'bear', warden: 'fox', frost: 'salmon', snowline: 'hawk' };
+  var stem = c && c.portrait ? c.portrait.replace(/\.webp$/, '').replace('portrait-', '') : '', EMB = { rowan: 'elk', ranger: 'fox', pip: 'salmon', bram: 'bear', sorrel: 'elk', quill: 'hawk', linnet: 'hawk', oake: 'bear', warden: 'fox' };   // the Frost and the Snowline are weather: a snowflake
   var nm = (c && c.name) || '?', ini = nm.replace(/^(The|Ward|Elder)\s+/g, '').replace(/^(The|Ward|Elder)\s+/g, '').charAt(0).toUpperCase(), uid = 'wmp' + (campPortraitNode.n = (campPortraitNode.n || 0) + 1);
   s.innerHTML = '<defs><radialGradient id="' + uid + '" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>' +
     '<circle cx="20" cy="20" r="19.5" fill="#f2d27a"/><circle cx="20" cy="20" r="17.3" fill="' + col + '"/><circle cx="20" cy="20" r="17.3" fill="url(#' + uid + ')"/>' +
-    (EMB[stem] && typeof tokenSvg === 'function' ? tokenSvg(EMB[stem], 20, 17, 10) : '') +
+    (EMB[stem] && typeof tokenSvg === 'function' ? tokenSvg(EMB[stem], 20, 17, 10) : '<path d="M20 7v18M12.200 11.500l15.600 9M27.800 11.500l-15.600 9M17.500 9l2.500 2.500l2.500-2.500M17.500 23l2.500-2.500l2.500 2.500" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>') +
     '<path d="M8 29 h24 l-2.5 3.5 l2.5 3.5 h-24 l2.5 -3.5Z" fill="#2a1c06" opacity=".85"/><text x="20" y="34.3" text-anchor="middle" font-size="7" font-weight="800" fill="#f3ead2" font-family="Georgia,serif">' + ini + '</text>';
   return s;
 }
