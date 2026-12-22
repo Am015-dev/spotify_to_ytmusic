@@ -29,7 +29,7 @@ async function netJoin(role,code){if(NET.busy||!NET.lobby)return;NET.err='';
     if(isClient()&&NET.hostPeer&&ch.left.some(p=>p.peer===NET.hostPeer)){if(G&&!G.over)netMigrate(NET.hostPeer);else NET.over='The host closed the room.'}
     render()});
   UI.modal='lobby';render()}
-async function netLeave(){const r=NET.room;Object.assign(NET,{on:false,role:null,room:null,mySeat:-1,hostPeer:null,err:'',over:'',wait:0});try{if(r)await r.leave()}catch(e){}G=null;UI.modal='start';render()}
+async function netLeave(){const r=NET.room;Object.assign(NET,{on:false,role:null,room:null,mySeat:-1,hostPeer:null,err:'',over:'',wait:0});try{if(r)await r.leave()}catch(e){}G=null;UI.modal='setup';render()}
 function netStatus(){if(!NET.on)return '';const n=NET.peers.length;
   if(NET.over)return NET.over;
   if(isClient()&&!NET.hostPeer)return 'Looking for the host…';
@@ -40,7 +40,7 @@ function netStart(){if(!isHost())return;const hum=NET.peers.slice(0,5).map(p=>({
   if(!hum.some(h=>h.peer===NET.peer))hum.unshift({peer:NET.peer,uid:NET.uid,name:netName(NET.myName)||'You'});const o=UI.setup;
   const np=Math.min(5,Math.max(o.np,hum.length));const seats=[],names=[],used=new Set();
   for(let i=0;i<np;i++){const h=hum[i];seats.push(h?'human':'ai');let nm=h&&h.name&&h.name!=='You'&&h.name!=='Player'?h.name:PNAMES[i];if(used.has(nm.toLowerCase()))nm=nm+' ('+PNAMES[i]+')';used.add(nm.toLowerCase());names.push(nm)}
-  UI.modal=null;UI.fx.length=0;UI.fxSeen=0;UI.chapterShown='';UI.moveSnap=null;UI.autoPlan=null;NET.gno++;NET.over='';NET.pushOff=1;
+  UI.modal=null;if(JR.on)jExit();NET.gno++;NET.over='';NET.pushOff=1;
   newGame({np,seats,names,lv:o.lv.slice(0,np),ex:Object.assign({},o.ex,np===5?{sultan:true}:{}),mode:'x'});NET.pushOff=0;
   G.pl.forEach((p,i)=>{const h=hum[i];if(h){p.peer=h.peer;p.uid=h.uid}});NET.mySeat=G.pl.findIndex(p=>p.peer===NET.peer);
   resetScene();refresh();netPush(true)}
@@ -54,7 +54,7 @@ function netView(){const g=JSON.parse(JSON.stringify(G));g.log=g.log.slice(0,60)
 function netPush(force){if(!isHost()||!NET.room||NET.pushOff)return;const now=Date.now();
   if(!force&&now-NET.last<300){if(!NET.timer)NET.timer=setTimeout(()=>{NET.timer=null;netPush(true)},310);return}
   NET.last=now;const seq=++NET.seq;const opt={np:UI.setup.np,ex:UI.setup.ex,lv:UI.setup.lv,ord:NET.peers.map(p=>p.by||null)};
-  const body=G?{code:NET.code,ep:NET.ep,gno:NET.gno,g:netView(),fx:UI.fx.slice(-20).map(f=>({t:f.t,n:f.n})),undo:!!(UI.moveSnap&&G.move),opt}:{code:NET.code,ep:NET.ep,lobby:true,opt};
+  const body=G?{code:NET.code,ep:NET.ep,gno:NET.gno,g:netView(),fx:UI.fx.slice(-20).map(f=>({t:f.t,n:f.n})),opt}:{code:NET.code,ep:NET.ep,lobby:true,opt};
   packStr(JSON.stringify(body)).then(z=>{const CH=3200,n=Math.ceil(z.length/CH);for(let i=0;i<n;i++)NET.room&&NET.room.emit('st',{s:seq,i,n,d:z.slice(i*CH,(i+1)*CH)}).catch(()=>{})})}
 setInterval(()=>{if(isHost())netPush(true)},3000);
 function onNetState(msg){if(!NET.on||msg.isMe)return;const d=msg.data;if(!d||typeof d.d!=='string'||!(d.n>0&&d.n<60)||!(d.i>=0&&d.i<d.n)||typeof d.s!=='number')return;
@@ -65,7 +65,7 @@ function onNetState(msg){if(!NET.on||msg.isMe)return;const d=msg.data;if(!d||typ
     // only a seated player may take over as host (or anyone, before there is a game)
     const seated=!G||G.pl.some(p=>p.peer===msg.peer);
     if(isHost()){if(!seated||!(ep>NET.ep||(ep===NET.ep&&msg.peer<NET.peer)))return;
-      NET.role='client';UI.moveSnap=null;NET.hostPeer=msg.peer;NET.ep=ep;NET.applied=d.s;NET.room.presence({role:'client'}).catch(()=>{})}
+      NET.role='client';NET.hostPeer=msg.peer;NET.ep=ep;NET.applied=d.s;NET.room.presence({role:'client'}).catch(()=>{})}
     else{if(!NET.hostPeer||(ep>NET.ep&&seated)){if(NET.hostPeer&&NET.hostPeer!==msg.peer)NET.applied=0;NET.hostPeer=msg.peer;NET.ep=Math.max(NET.ep,ep);NET.expect=null}
       if(msg.peer!==NET.hostPeer||ep<NET.ep||d.s<=NET.applied)return;NET.applied=d.s}
     NET.lastRx=Date.now();applyNet(o)}).catch(()=>{})}
@@ -74,17 +74,16 @@ const FXSND={pick:'pick',drop:'drop',take:'take',camel:'camel',coins:'coins',res
 function applyNet(o){if(o.opt&&typeof o.opt==='object')NET.opt=o.opt;
   if(o.lobby||!o.g){if(G){G=null;UI.modal='lobby'}render();return}
   if(!validG(o.g))return;
-  const prev=G,mine0=prev&&NET.mySeat>=0&&prev.pl[NET.mySeat]?scoreOf(prev.pl[NET.mySeat]):null,sent=NET.wait;
+  const prev=G;
   const newGameHere=o.gno!==NET.gno||!prev;G=o.g;
   NET.mySeat=G.pl.findIndex(p=>p.peer===NET.peer);
-  if(newGameHere){NET.gno=o.gno;NET.fxSeen=-1;UI.chapterShown='';UI.plans=null;UI.planKey='';UI.autoPlan=null;UI.adv=null;UI.pendDj=null;UI.sellSel=[];if(UI.modal)UI.modal=null;resetScene()}
+  if(newGameHere){NET.gno=o.gno;NET.fxSeen=-1;if(UI.modal)UI.modal=null;resetScene()}
   // my seat shows as left (a page reload, a dropped connection): say hello so the host gives it back
   const mineByUid=G.pl.find(p=>p.uid&&p.uid===NET.uid);if(mineByUid&&(mineByUid.away||mineByUid.peer!==NET.peer)&&Date.now()-NET.hiT>2500){NET.hiT=Date.now();NET.room.emit('act',{m:{act:'hi'}}).catch(()=>{})}
   // sounds from the host's event list
   const fxl=Array.isArray(o.fx)?o.fx:[];let top=NET.fxSeen;for(const f of fxl){if(!f||typeof f.n!=='number')continue;if(NET.fxSeen>=0&&f.n>NET.fxSeen&&FXSND[f.t]&&typeof sfx==='function')sfx(FXSND[f.t]);if(f.n>top)top=f.n}NET.fxSeen=Math.max(top,0);
-  UI.moveSnap=o.undo&&G.cur===NET.mySeat?'net':null;NET.wait=0;
-  if(sent&&mine0&&G.pl[NET.mySeat]&&!G.over)try{scoreNote(G.pl[NET.mySeat],mine0)}catch(e){}
-  refresh()}
+  NET.wait=0;
+    refresh()}
 // ---- host migration: if the host leaves, the seated player with the lowest seat takes over from the latest state ----
 function netMigrate(gone){if(!isClient()||!G||G.over)return;if(gone&&!NET.dead.includes(gone))NET.dead.push(gone);
   const here=new Set(NET.peers.map(p=>p.peer));
@@ -95,7 +94,7 @@ function netMigrate(gone){if(!isClient()||!G||G.over)return;if(gone&&!NET.dead.i
   G.pl.forEach(p=>{if(p.human&&p.peer!==NET.peer&&(NET.dead.includes(p.peer)||!here.has(p.peer))){p.human=false;p.away=true}});
   // the face-down piles arrived sorted and without the seed: shuffle them afresh
   G.rng=Math.floor(Math.random()*2**31);for(const k of ['rdeck','bag','items','djDeck','thDeck'])if(Array.isArray(G[k]))shuffle(G[k]);
-  NET.role='host';NET.ep++;NET.migr=(NET.migr||0)+1;NET.hostPeer=NET.peer;NET.expect=null;NET.mySeat=G.pl.findIndex(p=>p.peer===NET.peer);NET.over='';UI.moveSnap=null;UI.autoPlan=null;NET.wait=0;
+  NET.role='host';NET.ep++;NET.migr=(NET.migr||0)+1;NET.hostPeer=NET.peer;NET.expect=null;NET.mySeat=G.pl.findIndex(p=>p.peer===NET.peer);NET.over='';NET.wait=0;
   lg(`The host left. ${G.pl[NET.mySeat].nm}'s page is running the game now.`);
   NET.room.presence({role:'host'}).catch(()=>{});netPush(true);refresh()}
 setInterval(()=>{if(!isClient()||!G||G.over||!NET.lastRx)return;// only a host whose connection is gone is replaced: a host that is merely slow (a busy page) shows "Reconnecting…" and keeps the game
@@ -111,7 +110,6 @@ function onNetAct(msg){if(!isHost()||!G||msg.isMe)return;let seat=G.pl.findIndex
   const m=msg.data&&msg.data.m;
   if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.act!=='string'){NET.rej++;return}
   if(m.act==='hi')return;
-  if(m.act==='undodrop'){if(seat===G.cur&&sideToAct()===seat&&G.move&&UI.moveSnap&&UI.moveSteps){NET.acts++;uiAct('undodrop')}else{NET.rej++;netPush()}return}
   let ok=false;try{ok=sideToAct()===seat&&netLegal(m,seat)}catch(e){ok=false}
   if(!ok){NET.rej++;netPush();return}
   NET.acts++;go(JSON.parse(JSON.stringify(m)));netPush()}
@@ -121,16 +119,16 @@ function netTurnCheck(){if(!NET.on||!G||G.over){NET.lastSide=-2;return}const s=s
 function optText(o){if(!o)return '';const ex=[['artisans','the Crafters'],['sultan','Wonder Cities'],['thieves','Cutpurses'],['promos','promo djinns']].filter(([k])=>o.ex&&(o.ex[k]||(k==='sultan'&&o.np===5))).map(x=>x[1]);
   return `${o.np} seats${ex.length?' · with '+ex.join(', '):' · base game'}`}
 function onlineBlock(){if(!NET.ready)return '';
-  if(!netAvail())return '<p class="small muted">🌐 Online play needs a recent browser with WebRTC (Chrome, Edge, Firefox or Safari).</p>';
-  if(NET.on)return `<div class="online"><b>🌐 Online room <span class="code">${esc(NET.code)}</span></b> <span class="small muted">${esc(netStatus())}</span><div class="acts"><button class="btn go" data-net="lobby">Open the lobby</button><button class="btn" data-net="leave">Leave the room</button></div></div>`;
-  return `<details class="exd online" ${UI.netOpen?'open':''}><summary><b>🌐 Play online</b> <small>free: your browsers connect to each other</small></summary>
+  if(!netAvail())return '<p class="small muted">Online play needs a recent browser with WebRTC (Chrome, Edge, Firefox or Safari).</p>';
+  if(NET.on)return `<div class="online"><b>Online room <span class="code">${esc(NET.code)}</span></b> <span class="small muted">${esc(netStatus())}</span><div class="acts"><button class="btn go" data-net="lobby">Open the lobby</button><button class="btn" data-net="leave">Leave the room</button></div></div>`;
+  return `<details class="exd online" ${UI.netOpen?'open':''}><summary><b>Play online</b> <small>free: your browsers connect to each other</small></summary>
    <p class="small muted">Host a game and send friends the code or link. Empty seats go to the computer.</p>
    <div class="netrow"><input id="netname" placeholder="your name" maxlength="16" autocomplete="off" value="${esc(NET.myName||'')}"><button class="btn" data-net="host">Host</button></div>
    <div class="netrow"><input id="joincode" placeholder="invite code" maxlength="10" autocomplete="off" autocapitalize="off" value="${esc(UI.joinCode||'')}"><button class="btn" data-net="join">Join</button></div>${NET.err?`<p class="small warnt">${esc(NET.err)}</p>`:''}${NET.busy?'<p class="small muted">Opening the room…</p>':''}</details>`}
 function lobbyHtml(){const host=isHost();const ord=!host&&NET.opt&&Array.isArray(NET.opt.ord)?NET.opt.ord:null;const at=p=>{const k=ord?ord.indexOf(p.by):-1;return k<0?99:k};const ps=ord?NET.peers.slice().sort((a,b)=>at(a)-at(b)):NET.peers;const o=host?{np:UI.setup.np,ex:UI.setup.ex}:NET.opt;
   const rows=ps.map((p,i)=>`<li><i style="--pc:${PCOL[i]||'#999'}"></i><b>${esc(peerName(p))}</b>${p.isMe?' <small>(you)</small>':''}${p.presence&&p.presence.role==='host'?' <small>· host</small>':''}</li>`).join('');
   const seats=o?Math.min(5,Math.max(o.np,ps.length)):ps.length;const inGame=!!G&&!G.over;
-  return `<div class="mbox lobby" role="dialog" aria-modal="true" aria-label="Online game"><button class="gx-x lobx" data-net="close" aria-label="Close">×</button><h2>🌐 Online game</h2>
+  return `<div class="mbox lobby" role="dialog" aria-modal="true" aria-label="Online game"><button class="gx-x lobx" data-net="close" aria-label="Close">×</button><h2>Online game</h2>
    <p>Invite code: <b class="code">${esc(NET.code)}</b> <span class="small muted">Friends open this page, choose <b>Play online</b> and type the code.</span></p>
    <div class="netrow"><input class="invlink" readonly value="${esc(NetRoom.inviteLink(NET.code))}" aria-label="Invite link"><button class="btn sm" data-net="copy">${NET.copied?'Copied ✓':'Copy link'}</button></div>
    ${NET.over?`<p class="small warnt">${esc(NET.over)}</p>`:''}<p class="small muted netst">${esc(netStatus())}</p>
@@ -142,7 +140,7 @@ function lobbyHtml(){const host=isHost();const ord=!host&&NET.opt&&Array.isArray
    :`<p class="small">Game: <b>${esc(optText(o))||'…'}</b></p><p class="tip">${inGame?'The game is on.':'Waiting for the host to start the game…'}</p><div class="acts">${inGame?'<button class="btn go" data-net="close">Back to the game</button>':''}<button class="btn ghost" data-net="leave">Leave</button></div>`}</div>`}
 function netCopy(){const t=NetRoom.inviteLink(NET.code);const sel=()=>{const i=document.querySelector('.invlink');if(i){i.focus();i.select()}};const done=()=>{NET.copied=true;render();setTimeout(()=>{NET.copied=false;render()},2500)};
   try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}}
-function netCloseLobby(){if(UI.modal!=='lobby')return;UI.modal=G?null:'start';render()}
+function netCloseLobby(){if(UI.modal!=='lobby')return;UI.modal=G?null:'setup';render()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-net]');
   if(!b){if(UI.modal==='lobby'&&e.target&&e.target.id==='modal')netCloseLobby();
     else if(isHost()&&UI.modal==='lobby'&&e.target.closest&&e.target.closest('[data-np],[data-ex]'))setTimeout(()=>{render();netPush(true)},0);return}
@@ -153,8 +151,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-net]');
 document.addEventListener('input',e=>{const t=e.target;if(!t)return;if(t.id==='joincode')UI.joinCode=t.value;if(t.id==='netname'&&typeof NetRoom!=='undefined')NET.myName=NetRoom.setName(t.value)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.modal==='lobby'){e.preventDefault();netCloseLobby()}if(e.target&&e.target.id==='joincode'&&e.key==='Enter'){e.preventDefault();netJoin('client',e.target.value)}});
 // keep the lobby's status line fresh
-setInterval(()=>{if(!NET.on)return;if(UI.modal==='lobby'||UI.modal==='start')renderModal();if(G)renderChip()},2000);
+setInterval(()=>{if(!NET.on)return;if(UI.modal==='lobby'||UI.modal==='setup')renderModal();if(G)renderChip()},2000);
 // an invite link pasted into a tab that already has the game open only changes the #hash
-window.addEventListener('hashchange',()=>{const lc=typeof NetRoom!=='undefined'&&NET.lobby?NetRoom.linkCode():'';if(!lc||NET.on)return;UI.joinCode=lc;UI.netOpen=true;if(!G||G.over||UI.modal)UI.modal='start';else toast('Invite link received: open New game → Play online to join.');render()});
+window.addEventListener('hashchange',()=>{const lc=typeof NetRoom!=='undefined'&&NET.lobby?NetRoom.linkCode():'';if(!lc||NET.on)return;UI.joinCode=lc;UI.netOpen=true;if(!G||G.over||UI.modal)UI.modal='setup';else toast('Invite link received: open New game → Play online to join.');render()});
 // closing or reloading the tab tells the others at once (otherwise WebRTC notices only after its own timeout)
 window.addEventListener('pagehide',()=>{if(NET.room)try{NET.room.leave()}catch(e){}});

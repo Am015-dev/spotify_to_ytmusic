@@ -1,7 +1,7 @@
 # First game: four stages on one page (PLAYBOOK-MISTAKES chapter 2, on trial)
 
 One real game against an easy rival. Stages 1 to 3 are Ages I, II and III of ONE engine game with small hand-picked pyramids, so cards,
-coins and points carry over and the engine scores the end. Stage 4 is the normal game from its normal start (empty cities, 7 coins,
+coins and points carry over and the engine scores the end. The window before stage 3 says that stage 4 is a new full game; after stage 3 you play it or stop there. Stage 4 is the normal game from its normal start (empty cities, 7 coins,
 wonder draft, three full ages): a city from stages 1 to 3 would hold cards that are dealt again, so carrying it would be a faked rule.
 
 ```
@@ -34,4 +34,6 @@ Rival: Easy. In stage 1 it sells only when it cannot pay. It took the last card,
 No card in stages 1 to 3 can be built free by a link: the parent card is never in the same three pyramids.
 1. *council hall / throne palace, sky obelisk / *judges' hall, *bathhouse, *wayside shrine / roadside inn, brewhouse, open stage, podium (order picked by simulation: a player rarely runs out of coins before the last card)
 2. terrace gardens, grand port, hall of many gods / *trade chamber, *kiln yard, *caravan post, *drying rack / timber stand, mud basin, rock face, glassblower, sawpit
-3. planetarium, arsenal / *war pavilion, *herbarium, *armory / parade ground, star gazers, chart room, city wall / remedy shop, lookout, herb garden, scribe room, weights hall
+3. stake fence, remedy shop / *herbarium, *city wall, *star gazers / horse yard, barrack yard, chart room, scribe room / parade ground, herb garden, lookout, glass kiln, weights hall
+   Both cities get 7 coins when stage 3 begins (the purse of a new game), so a sensible player can pay for two or more cards on about 9 of 10 turns
+   (choice-test.js; before: 6 of 10). The two last cards are cheap on purpose.

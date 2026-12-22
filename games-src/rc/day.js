@@ -24,9 +24,9 @@ async function playDay(){if(T.busy||!G||UI.modal)return;T.busy=true;const tok=T.
       paint();while(!old()&&G.q&&G.q.title+G.logN===sig)await new Promise(r=>T.poke=r);T.ask=null;if(old())return;paint()}
   }catch(e){console.error(e)}finally{if(tok===T.tok){T.busy=false;T.show=null;T.say=null;T.at=null;T.ring=null;T.skip=false;T.night=0;clearDice();paint();schedule();if(G&&G.over)renderModal()}}}
 // ---------- opening of a scene ----------
-const workers=pw=>{const n={};for(const id of pw){const p=pawnInfo(id);const k=p?p.c!=null?'the '+P(p.c).nm:p.f?'Friday':'the '+pawnLabel(p).toLowerCase():'someone';n[k]=1}const a=Object.keys(n);return cap(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'We')};
+const workers=pw=>{const n={};for(const id of pw){const p=pawnInfo(id);if(p&&p.x&&id!=='dog')continue;const k=p?p.c!=null?'the '+P(p.c).nm:p.f?'Friday':'the '+pawnLabel(p).toLowerCase():'someone';n[k]=1}const a=Object.keys(n);return cap(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'We')};
 const DOES={threat:'',hunt:'goes hunting',explore:'explores the jungle',camp:'tidies the camp',rest:'rests'};
-function doingWords(d,s){const many=workers(d.pw).includes(' and ');const v=(one,all)=>many?all:one;const w=workers(d.pw);switch(d.type){case 'hunt':return `${w} ${v('goes','go')} hunting.`;case 'explore':return `${w} ${v('explores','explore')} the jungle.`;case 'camp':return `${w} ${v('tidies','tidy')} the camp.`;case 'rest':return `${w} ${v('rests','rest')}.`;default:return `${w}: ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase()}.`}}
+function doingWords(d,s){const many=workers(d.pw).includes(' and ');const v=(one,all)=>many?all:one;const w=workers(d.pw);switch(d.type){case 'hunt':return `${w} ${v('goes','go')} hunting.`;case 'explore':return `${w} ${v('explores','explore')} the jungle.`;case 'camp':return `${w} ${v('tidies','tidy')} the camp.`;case 'rest':return `${w} ${v('rests','rest')}.`;case 'threat':return `${w}: ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase()}.`;default:return `${w} ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase().replace(/^\w+/,x=>many?x:/ch$/.test(x)?x+'es':x+'s')}.`}}
 // who did the job this card came from
 function actorN(i){for(let k=i;k>=0;k--){const x=UI.beats[k];if(x.kind==='act')return x.data.actor>=0?P(x.data.actor).nm:'Friday'}return 'Somebody'}
 const cardW=(ops,i)=>plain(opsText(ops)).replace(/the acting character|whoever does it/gi,actorN(i));
@@ -34,6 +34,8 @@ async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(
   const quiet=['intro','plan','finds','morning','prod'].includes(k)||k==='dawn'&&b.round===1;
   if(k!=='adventure'&&k!=='mystery'&&k!=='fight'){T.at=null;T.ring=null;clearDice()}
   T.night=k==='night'?2:k==='weather'?1:k==='daysum'||k==='over'?T.night:0;
+  // the forecast at the top belongs to today's evening: at night and in the morning there is none
+  T.part=k==='night'||k==='daysum'||k==='over'?'night':['go','act','adventure','mystery','fight','finds','weather'].includes(k)&&T.part!=='morning'||k==='go'?'day':'morning';
   if(!quiet)show(prev);
   switch(k){
   case 'dawn':if(b.round>1){sfx('round');say({h:`Day ${b.round} of ${G.rounds}`,t:'A new morning.'});await rest(1100)}break;
@@ -50,12 +52,12 @@ async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(
   case 'night':sfx('night');page('camp');say({h:'Night',t:'We eat and sleep.'});await rest(1100);break;
   case 'over':break}}
 // ---------- the lines of a scene: said one at a time, with the piece that moves ----------
-const HUSH=/ rolls for |^The card is shuffled|^The day.s haul|^Used: | is now the first player|^The other |^Weather: calm|Not enough wood to keep warm|^No shelter: everyone|^-\d+ | deals with | gathers \d|^A \?"? ?marker|^Reroll of/;
+const HUSH=/ rolls for | is added to this round.s weather|^The card is shuffled|^The day.s haul|^Used: | is now the first player|^The other |^Weather: calm|Not enough wood to keep warm|^No shelter: everyone|^-\d+ | deals with | gathers \d|^A \?"? ?marker|^Reroll of/;
 // consecutive losses with the same cause are one sentence
 function dayLines(ls){const o=[];for(const l of ls){if(!MEANINGFUL(l))continue;const w=/^(.+?) takes (\d+) wounds?(?: \((.+)\))?\./.exec(l.t);const L=o[o.length-1];
     if(w){const why=w[3]||'';if(L&&L.w&&L.why===why&&L.n===+w[2]&&!L.who.includes(w[1])){L.who.push(w[1]);continue}o.push({w:1,who:[w[1]],n:+w[2],why,c:'bad'});continue}
-    const g=/^\+(\d+) (food|wood|fur|non-perishable food)( \(arrives)?/.exec(l.t);
-    if(g){const k={'non-perishable food':'pfood'}[g[2]]||g[2];if(L&&L.g)L.g.push([k,+g[1]]);else o.push({g:[[k,+g[1]]],fut:!!g[3],c:'good'});continue}
+    const g=/^\+(\d+) (food|wood|fur|dry food|non-perishable food)( \(arrives)?/.exec(l.t);
+    if(g){const k=/ food/.test(g[2])?'pfood':g[2];if(L&&L.g)L.g.push([k,+g[1]]);else o.push({g:[[k,+g[1]]],fut:!!g[3],c:'good'});continue}
     const f1=/^First (\w+) found/.exec(l.t);if(f1&&L&&/New land/.test(L.t||'')){L.more=` Tools that need ${/^plains$/.test(f1[1])?'a plain':f1[1]} can be made now.`;continue}
     if(L&&/ fails\.$/.test(L.t||'')&&/gains 2 determination/.test(l.t)){L.more=` ${l.t.split(' gains')[0]} learns from it: 2 determination.`;continue}
     o.push({t:l.t,c:l.c,hush:HUSH.test(l.t)})}return o}
@@ -75,6 +77,7 @@ function lineWord1(x){if(x.w)return wLine(x);if(x.g){const l=x.g.map(([k,n])=>re
   if((m=/^Weather: .*→ (.+)\.$/.exec(t)))return cap(m[1].replace(/\b0 (rain|snow) clouds?,? ?/g,'').replace(/, $/,'').replace(/^$/,'no clouds'))+' tonight.';
   if((m=/^(\d+) clouds? gets? past the roof: (.*)$/.exec(t)))return `${pl(+m[1],'cloud')} over our roof: ${m[2]}`;
   if((m=/^(\d+) food spoils overnight/.exec(t)))return `${m[1]} fresh food spoils. Only dry food keeps.`;
+  if((m=/^A "\?" marker goes on the (\w+) action/.exec(t)))return `Next time we ${m[1]}, a surprise card comes too.`;
   if(/ fails\.$/.test(t))return 'The job is not done.';
   return plain(t)}
 async function beatRest(i){const b=UI.beats[i],k=b.kind;const ls=beatLines(i).filter(l=>l.i>T.n);const last=i===UI.beats.length-1;
@@ -112,7 +115,7 @@ function dayLine(i){const {A,B}=daySumData(i);if(!A||!B)return {t:'The day is ov
 async function dayEnd(i,b){show(beatState(i));T.skip=false;const w=dayLine(i);say({h:`Day ${b.data.round} is over`,t:w.t,s:w.s,btn:`Go on to day ${b.data.round+1}`,more:dayChanges(i)});sfx('round');
   if(!ANIM)return;if(allAI())return rest(1800);await new Promise(r=>{T.wake=null;T.next=r});T.next=null;sfx('click')}
 // ---------- pieces that move: pawns walk, dice tumble and rest, goods fly to the camp ----------
-const box=e=>e&&e.getBoundingClientRect();const plEl=id=>id&&document.querySelector(`#board [data-id="${id}"]`);const storeEl=k=>document.querySelector(`.store[data-k="${k}"]`);
+const box=e=>e&&e.getBoundingClientRect();const plEl=id=>id&&document.querySelector(`#board [data-id="${/^c\d/.test(id)?'h'+id.slice(1):id}"]`);const storeEl=k=>document.querySelector(`.store[data-k="${k}"]`);
 function glide(node,a,b,ms,opt){const f=$('#fly');if(!f||!a||!b||!ANIM||T.skip||document.hidden)return Promise.resolve();f.appendChild(node);const w=node.offsetWidth/2,h=node.offsetHeight/2,x0=a.left+a.width/2-w,y0=a.top+a.height/2-h,x1=b.left+b.width/2-w,y1=b.top+b.height/2-h;
   const up=(opt&&opt.arc)||40;const an=node.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-up}px) scale(1.08)`,offset:.5},{transform:`translate(${x1}px,${y1}px)`}],{duration:ms*(UI.pace==='fast'?.6:1),delay:(opt&&opt.delay)||0,easing:'cubic-bezier(.3,.1,.2,1)',fill:'both'});
   return an.finished.then(()=>node.remove(),()=>node.remove())}
@@ -123,7 +126,7 @@ function clearDice(){const f=$('#fly');if(f)f.querySelectorAll('.dice').forEach(
 const FACE={s:v=>v?['tick','It works']:['cross','It fails'],w:v=>v?['drop','Hurt']:['dot','Not hurt'],q:v=>v?['ask','Surprise']:['dot','No surprise']};
 async function throwDice(d,id,only){const f=$('#fly'),r=box(plEl(id));if(!f||!r||!ANIM||T.skip)return;clearDice();T.dice=d;sfx('dice');
   const e=mk('dice',['s','w','q'].map(k=>`<span class="die" data-k="${k}">${DFACE('dot')}<small>&nbsp;</small></span>`).join(''));f.appendChild(e);const W=e.offsetWidth,H=e.offsetHeight;
-  const S=box($('#say')),top=phone()&&S?box($('#mid')).top-H-4:r.bottom-H*.35;e.style.left=Math.max(6,Math.min(innerWidth-W-6,r.left+r.width/2-W/2))+'px';e.style.top=Math.max(6,Math.min((S?S.top:innerHeight)-H-6,top))+'px';
+  const S=box($('#say')),top=phone()&&S?box($('#mid')).top-H-4:r.bottom-H*.35;e.style.left=(phone()?(r.left+r.width/2>innerWidth/2?6:innerWidth-W-6):Math.max(6,Math.min(innerWidth-W-6,r.left+r.width/2-W/2)))+'px';e.style.top=Math.max(6,Math.min((S?S.top:innerHeight)-H-6,top))+'px';
   const names={s:'success',w:'wound',q:'adventure'},roll=[...e.children].filter(x=>!only||names[x.dataset.k]===only);
   const set=(x,face,w)=>{x.querySelector('svg').outerHTML=DFACE(face);x.querySelector('small').textContent=w||'\u00a0'};
   [...e.children].filter(x=>!roll.includes(x)).forEach(x=>set(x,...FACE[x.dataset.k](d[x.dataset.k])));
