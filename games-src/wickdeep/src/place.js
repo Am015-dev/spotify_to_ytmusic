@@ -4,12 +4,12 @@
 // Nothing is redefined here: the functions that own the board, the hand, the briefing and the result (ui2, ui3, ui10, ui16, ui17) call PLACE.
 (function () {
   var R = window.WDR, S = window.WDS, X = window.PLACE = {};
-  function reg() { var s = G && D.SCEN[G.sc]; return s && s.reg ? D.REGION[s.reg] : null; }
+  function reg() { var s = G && D.SCEN[G.sc]; return s && s.pub ? { n: s.place, rule: s.note || '' } : s && s.reg ? D.REGION[s.reg] : null; }
   function party() { return G.figs.filter(function (f) { return f.kind === 'hero'; }).map(function (f) { return f.cls; }); }
 
   // ---------- goals in words ----------
   X.goalLine = function () {   // '' = the usual words
-    if (!G) return ''; var g = E.goal(G);
+    if (!G) return ''; var g = E.goal(G); if (D.SCEN[G.sc] && D.SCEN[G.sc].pub) return R.pub.prog(G);
     if (g.t === 'light') return 'Candles lit ' + R.prog(G, g) + '/' + g.n;
     if (g.t === 'free') return 'Cages opened ' + R.prog(G, g) + '/' + g.n;
     if (g.t === 'hunt') return g.s || 'Beat the marked foe';
@@ -37,7 +37,7 @@
   function useText(k) {
     var o = G.hex[k].ob, f = curFig();
     if (o.t === 'barrel') { var p = R.rollPath(G, f.pos, k); return p.hit ? 'Rolls into ' + figName(E.fig(G, p.hit)) + ': ' + (3 + Math.floor(G.L / 3)) + ' damage.' : p.pit ? 'Rolls into the drop.' : 'Rolls ' + p.path.length + ' and breaks. It hits nobody.'; }
-    if (o.t === 'lever') return o.water ? 'Lets the water down one step.' : o.flip ? 'Turns the current around.' : 'Moves a gate.';
+    if (o.t === 'lever') return o.id === 'sluice' ? 'Opens the gate and lets the water in. Everybody ready?' : o.water ? 'Lets the water down one step.' : o.flip ? 'Turns the current around.' : 'Moves a gate.';
     return D.OB_TIP[o.t];
   }
   X.dock = function () {
@@ -60,7 +60,7 @@
     if (h.tr) { n = 'Chest'; t.push('Step on it to open it.'); } if (h.coin) t.push(h.coin + (h.coin > 1 ? ' coins lie here.' : ' coin lies here.')); if (h.ex) { n = 'Exit'; t.push('The way out.'); }
     if (R.cracked(G, k)) { if (n === 'Floor') n = 'Cracked floor'; t.push('Cracked. It will not hold for long.'); }
     if (!t.length) t.push('Nothing special.');
-    showInsp(n, '<p>' + t.map(esc).join(' ') + '</p><p><b>' + esc(r.n) + ':</b> ' + esc(r.rule) + '</p>'); return true;
+    showInsp(n, '<p>' + t.map(esc).join(' ') + '</p>' + (r.rule ? '<p><b>' + esc(r.n) + ':</b> ' + esc(r.rule) + '</p>' : '')); return true;
   };
 
   // ---------- speaking ----------
@@ -94,7 +94,7 @@
     gate: async function (e) { sfx('door'); draw(); await say(e.open ? 'A gate goes up' : 'A gate comes down', null, null, { ms: 1000, path: e.ks }); },
     water: async function (e) { sfx('door'); draw(); await say(e.d > 0 ? 'The water rises' : 'The water drops a step', null, null, { ms: 1200 }); },
     flip: async function () { sfx('door'); draw(); await say('The current turns around', null, null, { ms: 1200 }); },
-    cold: async function (e) { await say(nm(e.id) + ' is standing in cold water', null, e.id, { ms: 700 }); },
+    cold: async function (e) { await say(nm(e.id) + (D.SCEN[G.sc].pub ? ' is cut by the black sand' : ' is standing in cold water'), null, e.id, { ms: 700 }); },
     carry: async function (e) { await say('The current carries ' + nm(e.id), e.id, null, { ms: 700, path: e.path }); await slide(e.id, e.path); },
     fall: async function (e) { var v = vf(e.id); await say(nm(e.id) + (e.gone ? ' goes over the edge' : ' slips, and holds on'), null, e.id, { ms: 1200, path: [e.k] }); if (v && e.gone) { await slide(e.id, [v.pos, e.k]); } sfx('die'); },
     cut: async function (e) { sfx('hit'); draw(); await say('The floor drops away', null, null, { ms: 1000, path: [e.k] }); },
@@ -105,7 +105,10 @@
     web: async function (e) { draw(); await say(nm(e.id) + ' is caught in the web', null, e.id, { ms: 1000 }); },
     rock: async function (e) { sfx('hit'); await say('Something lands on ' + nm(e.id), null, e.id, { ms: 1000 }); },
     note: async function (e) { await note(e.n); },
-    twist: async function (e) { var x = (D.SCEN[G.sc].ev || [])[e.i]; if (x && x.say) { sfx('door'); await speak(S.pick([x.say], party()) || S.beats(x.say).map(function (b) { return { s: 'tale', t: b.l[0] }; })[0]); } }
+    warded: async function (e) { await say('Nothing touches ' + nm(e.id) + ' while his choir sings', null, e.id, { ms: 1300 }); },
+    traps: async function (e) { sfx('tick'); draw(); await say('The traps move', null, null, { ms: 800, path: e.to }); },
+    become: async function (e) { draw(); await say(D.MON[e.a].n + 's lose their shells', null, null, { ms: 1100 }); },
+    twist: async function (e) { var x = e.say ? { say: e.say } : (D.SCEN[G.sc].ev || [])[e.i]; if (x && x.say) { sfx('door'); await speak(S.pick([x.say], party()) || S.beats(x.say).map(function (b) { return { s: 'tale', t: b.l[0] }; })[0]); } }
   };
   // one step of the action: what the place does is shown here, everything else by the page's own player, then somebody may have something to say
   X.step = async function (e, own) {
@@ -127,13 +130,13 @@
   // ---------- the region's rule, one tap away ----------
   function ruleChip() {
     var c = $('regchip'); if (!c) { c = document.createElement('button'); c.id = 'regchip'; c.type = 'button'; $('board').appendChild(c); c.addEventListener('click', function () { c.classList.toggle('wide'); }); }
-    var r = reg(); c.hidden = !r; if (!r) return; var nm = D.SCEN[G.sc] && D.SCEN[G.sc].place || r.n; c.innerHTML = '<b>' + esc(nm) + '</b><span>' + esc(r.rule) + '</span>'; c.classList.toggle('wide', innerWidth >= 700); c.setAttribute('aria-label', nm + '. ' + r.rule);
+    var r = reg(); c.hidden = !r || !r.rule; if (c.hidden) return; var nm = D.SCEN[G.sc] && D.SCEN[G.sc].place || r.n; c.innerHTML = '<b>' + esc(nm) + '</b><span>' + esc(r.rule) + '</span>'; c.classList.toggle('wide', innerWidth >= 700); c.setAttribute('aria-label', nm + '. ' + r.rule);
     clearTimeout(ruleChip.t); ruleChip.t = setTimeout(function () { c.classList.remove('wide'); }, 14000);
   }
   X.chip = function () { var c = $('regchip'), g = $('goalchip'); if (c && !c.hidden && g) c.style.top = (g.offsetParent ? g.offsetTop + g.offsetHeight + 6 : 112) + 'px'; };   // always just under the goal
   X.brief = function (id) {
-    var s = D.SCEN[id], p = document.querySelector('#camp .panel'); if (!s || !s.reg || !p) return; var r = D.REGION[s.reg];
-    var d = el('div', 'rcard'); d.appendChild(WDLOOK.icon(s.reg, 128)); d.appendChild(el('div', '', '<b>' + esc(s.place || r.n) + '</b><p>' + esc(r.rule) + '</p><small>' + esc(s.kind || '') + ' · about ' + (s.mins || 30) + ' minutes</small>'));
+    var s = D.SCEN[id], p = document.querySelector('#camp .panel'); if (!s || !(s.reg || s.look) || !p) return; var r = s.pub ? { n: s.place, rule: s.note || '' } : D.REGION[s.reg];
+    var d = el('div', 'rcard'); d.appendChild(WDLOOK.icon(s.reg || s.look, 128)); d.appendChild(el('div', '', '<b>' + esc(s.place || r.n) + '</b><p>' + esc(r.rule) + '</p><small>' + esc(s.kind || '') + ' · about ' + (s.mins || 30) + ' minutes</small>'));
     var h = p.querySelector('h3'); p.insertBefore(d, h || null);
     var hd = document.querySelector('#camp .camphead h2'); if (hd) hd.textContent = s.n;
   };
