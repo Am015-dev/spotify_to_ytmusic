@@ -9,7 +9,7 @@
   // a worked example's dice, not blown up to the full page
   const small = list => () => strip(330, list.map((x, i) => put(HP[x[0]](x[1], x[2]), i * 72)).join(''));
   const rowOf = s => {
-    const t = FD.tracks[s.trk], x = [t.size + ' spaces', t.sp.reduce((a, v) => a + v[0], 0) + ' planes'].concat(s.mods.map(m => FD.mods[m].name), t.sp.some(v => v[1]) ? [FD.mods.traffic.name] : [], t.sp.some(v => v[2]) ? [FD.mods.turns.name] : [], s.ab ? [s.ab + (s.ab > 1 ? ' cards' : ' card')] : [], s.start ? ['starts at ' + s.start + ' feet'] : []);
+    const t = FD.tracks[s.trk], x = [t.size + ' spaces', t.sp.reduce((a, v) => a + v[0], 0) + ' planes'].concat(s.mods.map(m => FD.mods[m].name), t.sp.some(v => v[1]) ? [FD.mods.traffic.name] : [], t.sp.some(v => v[2]) ? [FD.mods.turns.name] : [], s.ab ? [s.ab + (s.ab > 1 ? ' cards' : ' card')] : [], s.start ? ['starts at ' + s.start + ' feet'] : [], s.add ? ['one more plane on ' + s.add.join(' and ')] : []);
     return [FD.airports[s.ap].name + ': ' + s.title, x.join(', ')];
   };
   const rowsOf = (from, to) => FD.scenarios.filter(s => !s.lad && s.col === from).slice(to[0], to[1]).map(rowOf);
@@ -161,6 +161,12 @@
       ['row', hp('gauge'), FD.mods.head.name, 'The wind dial starts at −3 and lowers your speed. The tilt turns it as usual.'],
       ['line', 'A flight that starts at 5000 feet has one round less and no reroll token at the start.']] },
     boxFlights('x1', 1, 'Postcard flights 1', 0, 5), boxFlights('x1', 2, 'Postcard flights 2', 5, 10), boxFlights('x1', 3, 'Postcard flights 3', 10, 14),
+    { id: 'x2', title: 'Box: Return Visits', blocks: [
+      ['line', 'Four harder flights to airports of the base game. The strip is the one you know, the extras are new.'],
+      ['line', 'All four use the altitude side of the red and black flights: one reroll token at 6000 feet, none at 2000.'],
+      ['row', hp('plane'), 'More planes', 'Some flights add a plane to the first spaces before you start.'],
+      ['row', hp('alt'), 'Late start', 'One flight starts at 5000 feet: one round less, no reroll token at the start.']] },
+    boxFlights('x2', 1, 'Return visits', 0, 4),
     { id: 'journey', title: 'First flight and Journey', blocks: [
       ['line', '<b>First flight</b> teaches as you play, in four rounds.'],
       ['line', '<b>Journey</b> is our story of the 21 flights in order, one stop each.'],

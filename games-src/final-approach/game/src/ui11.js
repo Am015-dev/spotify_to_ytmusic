@@ -227,6 +227,8 @@ function roShow(a) {
   document.body.appendChild(el); FT.ro = el; clearTimeout(FT.roT); FT.roT = setTimeout(roHide, tutGame() ? 14000 : 8000);
 }
 // ---------- the Goal, one card before turn 1 (Addendum 7): the win condition in one sentence and three bullets on how you get there ----------
+// what this flight changes at set-up (add-on boxes): a later start, more planes
+const setupNote = sc => [sc.start ? 'You start at ' + sc.start + ' feet: one round less, no reroll token at the start.' : '', sc.add ? 'One more plane on space ' + sc.add.join(' and on space ') + '.' : ''].filter(Boolean).join(' ');
 function goalCard(inStory) {
   const n = D.rounds - G.row0, mods = scenOf().mods.map(m => D.mods[m] && D.mods[m].name).filter(Boolean);
   // a short visual checklist: the landing conditions, each with its icon and an empty tick box that the in-game checklist fills
@@ -238,6 +240,7 @@ function goalCard(inStory) {
     h('p.gcr', G.mods.glide ? 'Every round: fill the Axis. You place 3 of your 4 dice.' : 'Every round: fill both Axis and Engines.'),
     (ap => ap ? h('p.fwx', wxImg('wx-' + ap.wx, ap.wx), wxImg('time-' + ap.tod, ap.tod), ap.name + ': ' + ap.wx + ', ' + ap.tod + '.') : null)(D.airports[scenOf().ap]),
     mods.length ? h('p', 'Today also: ' + mods.join(', ') + '.') : null,
+    setupNote(scenOf()) ? h('p', setupNote(scenOf())) : null,
     inStory ? null : scenOf().mods.filter(m => D.mods[m].box).map(m => h('p.sm', h('b', D.mods[m].name + ': '), D.mods[m].text)));
 }
 function goalShow() {

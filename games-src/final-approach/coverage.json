@@ -838,44 +838,49 @@
   },
   {
    "id": "x2",
-   "name": "Return visits",
+   "name": "Return Visits",
    "year": 2024,
    "switch": "off by default",
    "items": [
     {
      "what": "Remix flights on box strips",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x2: four flights"
     },
     {
      "what": "Flight x2 Port Alder (red): ice + trainee; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x2: four flights"
     },
     {
      "what": "Flight x2 Foxmere (red): no module; 1 extra plane on space 1; start at 5000; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x2: four flights"
     },
     {
      "what": "Flight x2 Castlemoor (red): fuel + wind; extra plane on spaces 1 and 2; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x2: four flights"
     },
     {
      "what": "Flight x2 Grand Crossing (black): fuel; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x2: four flights"
     }
    ],
    "rules": [
@@ -883,27 +888,28 @@
      "rule": "A flight fixes strip, altitude side, modules and ability count",
      "change": "box strips are reused with other modules and altitude side",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x2: four flights",
      "source": "PHOTO"
     },
     {
      "rule": "Planes are only those printed on the strip",
      "change": "set-up may add planes to named spaces",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x2: extra planes",
      "source": "PHOTO"
     },
     {
      "rule": "Altitude starts at 6000",
      "change": "one flight starts at 5000 (no starting reroll)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x2: a start at 5000 feet",
      "source": "PHOTO"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x3",

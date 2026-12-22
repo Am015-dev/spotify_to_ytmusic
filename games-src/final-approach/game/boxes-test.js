@@ -61,4 +61,13 @@ t('x1 engines out: the plane stands on the airport in the last round and lands w
 });
 t('x1: 40 random flights each keep every invariant', () => { for (const s of box('x1').scenarios) for (let i = 0; i < 40; i++) play(FA.newGame({ scenario: s.id, seed: 50 + i, abil: Object.keys(D.abilities).slice(i % 4, i % 4 + s.ab) }), lcg(i * 977 + 5), true); });
 
+// ---------- x2 ----------
+t('x2: four flights on base strips with other modules and the red / black altitude side', () => {
+  eq(box('x2').scenarios.map(s => [s.id, s.col, s.trk, s.alt, s.mods.join('+'), s.ab, s.start || 0, (s.add || []).join()].join(' ')), ['x2p red pad-g rb ice+intern 1 0 ', 'x2f red fox-g rb  1 5000 1', 'x2c red cas-g rb kero+wind 1 0 1,2', 'x2g black gcx-g rb kero 1 0 ']);
+  ok(box('x2').scenarios.every(s => D.scenarios.some(b => b.trk === s.trk)));
+});
+t('x2: extra planes stand on the named spaces; the base flight on the same strip keeps its own', () => { const n = id => T.game(id, 1).planes; eq(n('x2f')[0], n('g2')[0] + 1 + (T.game('x2f', 1).events.filter(e => e.t === 'traffic' && e.added && e.at === 1).length)); T.game('x2c', 1); eq(D.tracks['cas-g'].sp.slice(0, 2).map(x => x[0]), [0, 0]); const G = T.game('x2c', 1), extra = G.events.filter(e => e.t === 'traffic' && e.added && e.at <= 2).length; eq(G.planes[0] + G.planes[1], 2 + extra); });
+t('x2: a start at 5000 feet has no starting reroll token and six rounds', () => { const G = T.game('x2f', 1); eq(FA.altRow(G)[0], 5000); eq(G.rrHand, 0); eq(D.rounds - G.row0, 6); eq(T.game('x2p', 1).rrHand, 1); });
+t('x2: 40 random flights each keep every invariant', () => { for (const s of box('x2').scenarios) for (let i = 0; i < 40; i++) play(FA.newGame({ scenario: s.id, seed: 90 + i, abil: ['sync'] }), lcg(i * 977 + 5), true); });
+
 console.log('boxes-test: ' + pass + ' passed, ' + fail + ' failed'); if (fail) { console.log(failed.join('\n')); process.exit(1); }

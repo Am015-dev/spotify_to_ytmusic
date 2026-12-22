@@ -102,7 +102,7 @@ function newGame(o) {
   const G = { v: 1, seed, rng: seed, sid: sc.id, tk: sc.trk, alt: sc.alt, row0: lad ? 0 : Math.max(sc.start ? D.alt[sc.alt].findIndex(r => r[0] === sc.start) : 0, Math.min(D.rounds - 2, o.row0 | 0)), mods, abil: lad ? [] : cleanAbil(o.abil, sc), lad, open: !!lad, nd: lad ? LADND[lad] : 4, autoBrake: lad >= 2 && lad <= 4 ? 6 : 0, names: (o.names || ['Captain Marlow', 'First Officer Okoro']).slice(0, 2), ai: o.ai ? o.ai.slice(0, 2) : [null, null],
     round: 0, phase: 'brief', first: 0, turn: 0, ready: [false, false], say: [[], []],
     pl: { axis: 0, aeroB: 4, aeroO: 8, pos: 1, kero: D.keroStart, wind: mods.head ? 0 : D.windStart, ice: 0, sw: { lg: [0, 0, 0], fl: [0, 0, 0, 0], br: [0, 0, 0] } },
-    planes: tr.sp.map(s => s[0]), coffee: 0, rrHand: 0, rrTaken: -1,
+    planes: tr.sp.map((s, i) => s[0] + (sc.add && sc.add.includes(i + 1) ? 1 : 0)), coffee: 0, rrHand: 0, rrTaken: -1,
     dice: [[], []], slots: {}, keys: lad ? ladKeys(lad, mods) : slotKeys(mods), pend: null, fl: { antic: false, sync: false, wt: false, keroUsed: false }, adaptUsed: [false, false],
     intern: [], internUsed: 0, speed: -1, landSpeed: -1, landBrake: -1, result: null, log: [], logN: 0, events: [], evN: 0, used: {}, nolog: false };
   // the staged tutorial flight (UI part 12): a short flight cut from the end of the real game, with some switches already set, a reroll token in hand,

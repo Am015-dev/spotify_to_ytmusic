@@ -126,21 +126,21 @@
 | Start at 6000 ft with a reroll token | exception: P7 red starts at 5000 ft, so no starting reroll and one round less | in | boxes-test.js x1 start at 5000 |
 | Engines are mandatory and move the plane | replaces: P5: engine spaces blocked, each player rolls 4 and plays 3, track and altitude each advance 1 at the end of every round, icy-runway brakes used | in | boxes-test.js x1 engines out (4 tests) |
 
-### Return visits (2024, off by default): not started
+### Return Visits (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Remix flights on box strips | 4 | 0 | missing | PHOTO |
-| Flight x2 Port Alder (red): ice + trainee; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x2 Foxmere (red): no module; 1 extra plane on space 1; start at 5000; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x2 Castlemoor (red): fuel + wind; extra plane on spaces 1 and 2; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x2 Grand Crossing (black): fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
+| Remix flights on box strips | 4 | 4 | in: test: boxes-test.js x2: four flights | PHOTO |
+| Flight x2 Port Alder (red): ice + trainee; ability cards 1 | 1 | 1 | in: test: boxes-test.js x2: four flights | PHOTO |
+| Flight x2 Foxmere (red): no module; 1 extra plane on space 1; start at 5000; ability cards 1 | 1 | 1 | in: test: boxes-test.js x2: four flights | PHOTO |
+| Flight x2 Castlemoor (red): fuel + wind; extra plane on spaces 1 and 2; ability cards 1 | 1 | 1 | in: test: boxes-test.js x2: four flights | PHOTO |
+| Flight x2 Grand Crossing (black): fuel; ability cards 1 | 1 | 1 | in: test: boxes-test.js x2: four flights | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| A flight fixes strip, altitude side, modules and ability count | adds: box strips are reused with other modules and altitude side | missing |  |
-| Planes are only those printed on the strip | adds: set-up may add planes to named spaces | missing |  |
-| Altitude starts at 6000 | exception: one flight starts at 5000 (no starting reroll) | missing |  |
+| A flight fixes strip, altitude side, modules and ability count | adds: box strips are reused with other modules and altitude side | in | boxes-test.js x2: four flights |
+| Planes are only those printed on the strip | adds: set-up may add planes to named spaces | in | boxes-test.js x2: extra planes |
+| Altitude starts at 6000 | exception: one flight starts at 5000 (no starting reroll) | in | boxes-test.js x2: a start at 5000 feet |
 
 ### Rough Air (2024, off by default): not started
 

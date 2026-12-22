@@ -118,17 +118,17 @@ function pxSync() {
     o.fr.width = r.w; o.fr.height = r.h; o.m.clear(); o.m.roundRect(0, 0, r.w, r.h, 14).fill(0xffffff); o.r = r; o.off = UI.stripOff || 0; o.dirty = 1; PX.pm.clear(); PX.pm.roundRect(r.x + 4, r.y + 4, r.w - 8, r.h - 8, 12).fill(0xffffff);
   }
   if (wl) { const r = pxRect(wl), o = pxObj('winalt', 'win2', () => { const fr = new PIXI.NineSliceSprite({ texture: tx('frame'), leftWidth: 16, rightWidth: 16, topHeight: 16, bottomHeight: 16 }); PX.L.win.addChild(fr); return { fr, c: fr }; }); o.fr.x = r.x; o.fr.y = r.y; o.fr.width = r.w; o.fr.height = r.h; }
-  // planes on the approach track
+  // planes on the approach track (one in my own space stands beside my plane, never under it)
   const youEl = pz.querySelector('.sp.you');
   pz.querySelectorAll('.sp').forEach((sp, si) => {
     const pl = sp.querySelectorAll('.pl'); pl.forEach((p, k) => {
-      const r = pxRect(p), big = innerWidth >= 1200, sz = big ? 54 : Math.max(20, Math.min(30, r.h + 12)), mid = pxRect(sp), cx = big ? mid.x + mid.w / 2 + (k - (pl.length - 1) / 2) * sz * .7 : r.x + r.w / 2, cy = r.y + r.h / 2 - (big ? 12 : 0);
+      const r = pxRect(p), big = innerWidth >= 1200, sz = big ? 54 : Math.max(20, Math.min(30, r.h + 12)), mid = pxRect(sp), mine = sp === youEl, cx = mine ? mid.x + mid.w * .74 + (k - (pl.length - 1) / 2) * sz * .5 : big ? mid.x + mid.w / 2 + (k - (pl.length - 1) / 2) * sz * .7 : r.x + r.w / 2, cy = r.y + r.h / 2 - (big ? 12 : 0);
       const o = pxObj('pl:' + si + ':' + k, 'tok', () => { const s = new PIXI.Sprite(tx('tokens:plane')); s.anchor.set(.5); PX.L.plane.addChild(s); return { c: s, s0: s, x: cx, y: cy, size: sz, a: 1, s: 1, rot: 0 }; }); o.tx = cx; o.ty = cy; o.size = sz; if (o.fresh) { o.x = cx; o.y = cy; }
     });
   });
   // traffic-die icons on the approach strip (the DOM keeps the "×n" count)
   pz.querySelectorAll('.sp .tfd').forEach((e, i) => { const r = pxRect(e), sz = Math.max(14, Math.min(22, r.h + 2)); const o = pxObj('tf:' + i, 'tok', () => { const sp = new PIXI.Sprite(tx('dice:k5')); sp.anchor.set(.5); PX.L.plane.addChild(sp); return { c: sp, s0: sp, x: 0, y: 0, a: 1, s: 1, rot: 0 }; }); o.tx = r.x + r.w / 2; o.ty = r.y + r.h / 2; o.size = sz; if (o.fresh) { o.x = o.tx; o.y = o.ty; } });
-  if (youEl) { const r = pxRect(youEl), sz = Math.min(r.w * .9, 58), cx = r.x + r.w / 2, cy = r.y + r.h * .5; const o = pxObj('you', 'tok', () => { const s = new PIXI.Sprite(tx('tokens:you')); s.anchor.set(.5); PX.L.plane.addChild(s); return { c: s, s0: s, x: cx, y: cy, size: sz, a: 1, s: 1, rot: 0 }; }); o.tx = cx; o.ty = cy; o.size = sz; if (o.fresh) { o.x = cx; o.y = cy; } o.bob = 1; o.rot = G.pl.axis * 10 * Math.PI / 180 * (youEl.closest('.scene') ? 0 : 1); }
+  if (youEl) { const r = pxRect(youEl), near = youEl.querySelector('.pl'), sz = Math.min(r.w * .9, 58) * (near ? .72 : 1), cx = r.x + r.w * (near ? .3 : .5), cy = r.y + r.h * .5; const o = pxObj('you', 'tok', () => { const s = new PIXI.Sprite(tx('tokens:you')); s.anchor.set(.5); PX.L.plane.addChild(s); return { c: s, s0: s, x: cx, y: cy, size: sz, a: 1, s: 1, rot: 0 }; }); o.tx = cx; o.ty = cy; o.size = sz; if (o.fresh) { o.x = cx; o.y = cy; } o.bob = 1; o.rot = G.pl.axis * 10 * Math.PI / 180 * (youEl.closest('.scene') ? 0 : 1); }
   pxCards(pz);
   // wells under every slot, gold ring on the legal ones, switches
   const slotDice = [];

@@ -1,5 +1,5 @@
 // The add-on boxes: every box has its own switch in the flight picker (off by default); the 21 flights of D.scenarios are the base box and never change.
-// Strips and flights in the format of data.js. Extra fields of a flight: start (feet; a later start on the altitude track). Names, text and art are original.
+// Strips and flights in the format of data.js. Extra fields of a flight: start (feet; a later start on the altitude track), add (spaces that get one more plane at set-up). Names, text and art are original.
 (function (g) {
 var FA = g.FA = g.FA || {}, D = FA.DATA || (typeof require === 'function' ? require('./data.js') : null);
 FA.BOXES = [];
@@ -55,6 +55,16 @@ box('x1', 'Postcard Airports', '7 airports, 14 flights: head wind, engines out',
     {"id":"x1br","ap":"bel","col":"red","trk":"bel-r","mods":["kero"],"ab":1,"title":"Straight as a Tower","text":"The corridor allows no tilt at all. Keep the wings level and an eye on the fuel."},
     {"id":"x1dy","ap":"dan","col":"yellow","trk":"dan-y","mods":["wind"],"ab":0,"title":"Up the River","text":"The wind pushes hard from behind. Follow the bends of the river and slow the plane down."},
     {"id":"x1dr","ap":"dan","col":"red","trk":"dan-r","mods":["wind"],"ab":2,"title":"Late Clearance","text":"The tower clears you only at 5000 feet. One round less, no reroll token and the wind in your back.","start":5000}
+  ]
+});
+// ---------- x2: 4 flights on strips of the base box, all with the red and black altitude side ----------
+box('x2', 'Return Visits', '4 harder flights to airports you know', {
+  airports: {}, mods: {}, tracks: {},
+  flights: [
+    {"id":"x2p","ap":"pad","col":"red","trk":"pad-g","mods":["ice","intern"],"ab":1,"title":"First Light, Hard Frost","text":"The friendly river of your first flight is frozen to the ground. The trainee asks if that is normal."},
+    {"id":"x2f","ap":"fox","col":"red","trk":"fox-g","mods":[],"ab":1,"title":"Already at 5000","text":"The city calls you in late and low. One plane is in your space before you have rolled a die.","start":5000,"add":[1]},
+    {"id":"x2c","ap":"cas","col":"red","trk":"cas-g","mods":["kero","wind"],"ab":1,"title":"Spires in the Wind","text":"The old town again, but the wind has turned and two more planes wait at the start of the approach.","add":[1,2]},
+    {"id":"x2g","ap":"gcx","col":"black","trk":"gcx-g","mods":["kero"],"ab":1,"title":"Stuck in the Queue","text":"The busiest hub on the map on its worst day. You are in the queue already, and the fuel is running."}
   ]
 });
 if (typeof module === 'object' && module.exports) module.exports = FA.BOXES;
