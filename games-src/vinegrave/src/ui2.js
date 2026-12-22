@@ -17,7 +17,7 @@ function payWith(i) {   // my own choice of card for the trip that is open: it t
 }
 function selEl(S) { return S.k === 'site' ? $(`.site[data-i="${S.x}"]`) : S.k === 'hand' ? $(`#hand .cd[data-i="${S.x}"]`) : S.k === 'row' ? $(`#row .cd[data-r="${S.x}"]`) : S.k === 'track' ? $('#track') : S.k === 'res' ? $(`.rc[data-k="${S.x}"]`) : S.k === 'deck' ? $('#deck') : S.k === 'shr' ? $('#shr') : S.k === 'aim' ? $$(`#goals [data-k="${S.x}"],#aim [data-k="${S.x}"]`).find(e => e.getClientRects().length) : S.k === 'who' ? chip(S.x) : S.k === 'got' ? $(`#sayp [data-id="${S.x}"]`) : S.k === 'pass' ? $('#passw') : S.k === 'plan' ? $('#say') : $(`#extra [data-a="${S.k}"][data-k="${S.x}"]`); }
 function peek(k, x) { UI.sel = null; const S = { k, x }; showSlip(slipFor(S, []), selEl(S)); }   // every piece explains itself, also on the rival's turn (3.5b)
-const SOLO = { aim: 1, who: 1, pass: 1, plan: 1 };
+const SOLO = { aim: 1, who: 1, pass: 1, plan: 1, wants: 1 };
 function openSlip() { const S = UI.sel; showSlip(slipFor(S, movesFor(S.k, S.x)), selEl(S)); }
 function closeSlip() { const s = $('#slip'); document.body.classList.remove('slip-side'); if (!s.hidden) { s.hidden = true; s.innerHTML = ''; } }
 function showSlip(h, el) {
@@ -93,7 +93,7 @@ function slipFor(S, ms) {
   }
   if (S.k === 'got') { const c = V.CARDS[S.x], z = (UI.got || []).find(z => z.id === S.x); return `<div class="big">${PIC.obj(S.x)}<h3>${esc(c.name)}</h3></div><p><b>${z ? esc(short(z.s)) : 'A rival'} bought it.</b></p><p>${esc(cap1(V.opText(c.ops)))}.${c.vp ? ' ' + pts(c.vp) + '.' : ''}</p>`; }
   if (S.k === 'track') return climbSlip(ms, no);
-  if (S.k === 'lead') return leadSlip(ms); if (S.k === 'idol' && me.lead) return leadIdol(S.x, ms);
+  if (S.k === 'wants') return wantSlip(); if (S.k === 'lead') return leadSlip(ms); if (S.k === 'idol' && me.lead) return leadIdol(S.x, ms);
   if (S.k === 'idol') { const d = me.idols[S.x], I = V.IDOL[d.id], nx = V.IDOL_SLOT_VP[me.idols.filter(z => z.used).length]; return `<div class="big">${PIC.idol(d.id)}<h3>${esc(I.name)}</h3></div><p>3 points, always. ${nx ? `Set it in a shrine for one gift: free. That shrine then no longer gives its ${pts(nx)}.` : ''}</p>` + (ms.length ? `<div class="gifts">${ms.map(q => mvBtn(q, effHTML(V.SHRINE[q.sh].ops), 'gift', '', V.SHRINE[q.sh].text)).join('')}</div>` : ''); }
   if (S.k === 'guard') { const d = me.guards[S.x], I = V.GUARD[d.id]; return `<div class="big">${PIC.guard(d.id)}<h3>${esc(I.name)}</h3></div><p>You beat it: 5 points.</p>` + (d.used ? '<p>Its gift is used.</p>' : `<p>Its gift, once: ${esc(V.opText(I.boon))}.</p>` + ms.map((q, i) => mvBtn(q, q.alt === 'up' ? 'Instead: one step up' : q.alt === 'bird' ? 'Instead: the hawk flies on' : 'Use the gift', 'go', i ? '' : 'gobtn')).join('')); }
   if (S.k === 'res') { const where = V.CAMP.filter(c => c.rew[S.x]).map(c => c.name).join(' or '); return `<div class="big">${PIC.res(S.x)}<h3>${esc(cap1(PL[S.x]))}</h3></div><p>${{ coin: 'Buy items. ' + planeWords(), compass: 'Discover ruins and buy artifacts.', tablet: 'Climb, and play artifacts from your hand.', arrow: 'Beat guardians and climb.', jewel: 'Climb and buy temple tiles.' }[S.x]}</p>${myTurn() && reach().max[S.x] > me.res[S.x] ? `<p><b>Up to ${reach().max[S.x]} this turn</b> with free actions.</p>` : ''}<p class="sm">Dig for them at the ${esc(where)}.${sources(S.x).length ? ' Now: ' + esc(sources(S.x).join(' or ')) + '.' : ''}</p>`; }
@@ -131,7 +131,7 @@ function readRivals() {   // once at the start of my turn: his plan as if nobody
 }
 function whoSlip(i) {
   const row = SRC.map(z => `<span class="g">${catPic(z[1])}<b>${String(table().P.find(x => x.i === i).sc[z[0]]).replace('-', '−')}</b></span>`).join(''), full = '<button type="button" class="btn" data-gx="scored">The full count</button>';
-  if (i === -2) return `<h3>${esc(G.rival.name)}</h3><p>One tile after each of your turns: it blocks places, takes cards, climbs. ${G.rival.deck.length} tiles left this round.</p><p>Level ${G.rival.bold.length} of 5. When it can choose, it goes ${VG.arrow(G.rival)} next.</p>` + full; const p = G.p[i], st = V.STYLES[p.style] || V.STYLES.mixed, n = (UI.intent || {})[i], goods1 = V.RES.map(k => `<span class="g">${ic(k)}<b>${p.res[k]}</b></span>`).join('');
+  if (i === -2) return `<h3>${esc(G.rival.name)}</h3><p>One tile after each of your turns: it blocks places, takes cards, climbs. ${G.rival.deck.length} tiles left this round.</p><p>Level ${G.rival.bold.length + (G.rival.fierce || []).length} of ${G.rival.fierce ? 10 : 5}. When it can choose, it goes ${VG.arrow(G.rival)} next.</p>` + crewTiles() + full; const p = G.p[i], st = V.STYLES[p.style] || V.STYLES.mixed, n = (UI.intent || {})[i], goods1 = V.RES.map(k => `<span class="g">${ic(k)}<b>${p.res[k]}</b></span>`).join('');
   let h = `<h3>${esc(i === UI.view ? 'You' : who(i))}</h3>`; if (i !== UI.view && p.ai) h += `<p>A ${st.name}: ${st.say}.</p>`; if (p.lead) h += `<div class="grow">${PIC.leader(p.lead)}<p><b>${esc(V.LEAD[p.lead].name)}</b><br>${esc(V.LEAD[p.lead].say)}${leadState(p)}</p></div>`; h += `<div class="lin">${row}</div><div class="lin">${goods1}</div>${p.helpers.length ? '<div class="lin hps">' + p.helpers.map(d => PIC.help(V.HELP[d.id].job, d.gold)).join('') + '</div>' : ''}`;
   if (p.passed) h += '<p>Has passed for this round.</p>'; else if (n && n.big.length) h += `<p><b>Wants to ${esc(list(n.big))} this round.</b></p>`; if (n && n.site != null && !p.passed) { const x = G.sites[n.site]; h += `<p>${myTurn() && VG.freeSite(G, UI.view, n.site) || !x.tile ? 'Next stop: ' + esc(x.tile ? 'the ' + siteName(x) : 'a ' + siteName(x).toLowerCase()) + '. Be there first and the plan breaks.' : ''}</p>`; }
   return h + full;
@@ -178,7 +178,7 @@ const qCard = (m, id) => cardHTML(id, {}).replace('<button type="button"', `<but
 const idAt = (p, v) => p[v.z][v.i];
 // ---------------------------------------------------------------- input: tap a place, a card, a step; or carry the pawn or card there
 const UIACT = {};
-UIACT.lead = () => pick('lead', 0); UIACT.site = t => pick('site', +t.dataset.i); UIACT.hand = t => pick('hand', +t.dataset.i); UIACT.row = t => pick('row', +t.dataset.r); UIACT.track = () => pick('track'); UIACT.idol = t => pick('idol', +t.dataset.k); UIACT.guard = t => pick('guard', +t.dataset.k); UIACT.res = t => peek('res', t.dataset.k); UIACT.deck = () => peek('deck'); UIACT.shr = () => peek('shr'); UIACT.gotcard = t => peek('got', t.dataset.id);
+UIACT.lead = () => pick('lead', 0); UIACT.wants = () => solo('wants', 0); UIACT.site = t => pick('site', +t.dataset.i); UIACT.hand = t => pick('hand', +t.dataset.i); UIACT.row = t => pick('row', +t.dataset.r); UIACT.track = () => pick('track'); UIACT.idol = t => pick('idol', +t.dataset.k); UIACT.guard = t => pick('guard', +t.dataset.k); UIACT.res = t => peek('res', t.dataset.k); UIACT.deck = () => peek('deck'); UIACT.shr = () => peek('shr'); UIACT.gotcard = t => peek('got', t.dataset.id);
 UIACT.flip = () => { UI.face = !UI.face; UI.sel = null; render(); };
 UIACT.qtop = () => { G.q.d.shut = 0; render(); };
 UIACT.qstall = () => { G.q.d.shut = 1; UI.stall = true; render(); };
