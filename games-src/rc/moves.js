@@ -38,7 +38,7 @@ function place(pid,type,tgt,alt,pay){const why=placeWhy(pid,type,tgt,alt);if(why
   // never plan something the camp can't pay for (the plan would only be refused at Start the day)
   if(!a.pw.length&&!afford(a)){const c=actCost(a);G.plan.acts.splice(G.plan.acts.indexOf(a),1);const m=committed(a.id);return `not enough resources: it needs ${Object.entries(c).filter(([r,v])=>v).map(([r,v])=>v+' '+RNAME[r]).join(' + ')} and you have ${G.res.wood-m.wood} wood, ${G.res.fur-m.fur} fur free`}
   // a character goes on top (acts); extra pawns only help
-  const p=pawnInfo(pid);const own=a.type==='build'&&a.tgt&&INVENTIONS[a.tgt.k]&&INVENTIONS[a.tgt.k].kind==='personal'?INVENTIONS[a.tgt.k].owner:null;
+  const p=pawnInfo(pid);const own=a.type==='build'&&a.tgt&&isOwn(a.tgt.k)?INVENTIONS[a.tgt.k].owner:null;
   const ownerLeads=own&&p.c!=null&&P(p.c).k!==own&&a.pw.some(q=>{const o=pawnInfo(q);return o&&o.c!=null&&P(o.c).k===own});   // a personal item can only be made by its owner: the owner stays the one taking the action
   if(p.c!=null&&!ownerLeads)a.pw.unshift(pid);else a.pw.push(pid);UI.lastAct=a.id;return null}
 function unplace(pid){for(const a of G.plan.acts){const i=a.pw.indexOf(pid);if(i>=0){a.pw.splice(i,1);if(!a.pw.length){G.plan.acts.splice(G.plan.acts.indexOf(a),1);if(G.plan.thrifty===a.id)G.plan.thrifty=null}return true}}return false}

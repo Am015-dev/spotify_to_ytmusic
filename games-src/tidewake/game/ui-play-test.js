@@ -44,9 +44,7 @@ async function drive(p,name,maxMs){const t0=Date.now();let idle=0,last='',busyT=
     await p.goto(url);await p.waitForTimeout(1500);
     try{await p.evaluate(()=>{localStorage.setItem('tw_played','1');localStorage.setItem('tw_offered','1');localStorage.setItem('gxt-tidewake','{"done":1}')});await p.reload();await p.waitForTimeout(1500)}catch(e){}
     if(mode==='quick'){await p.locator('#quickgo').tap();await p.waitForTimeout(800);await p.locator('#startbtn').tap();await p.waitForTimeout(800)}
-    else{await p.locator('#storybtn').tap();await p.waitForTimeout(1500);
-      // on a phone the Journey asks for a brief, then a sail to start the voyage
-      if(p.viewportSize().width<1000){await p.locator('[data-j=brief]').first().tap();await p.waitForTimeout(800);await p.locator('[data-j=sail]').first().tap();await p.waitForTimeout(1200)}}
+    else{await p.locator('#storybtn').tap();await p.locator('.gxj-call .gxj-go').tap();await p.locator('.gxj-row .gxj-go').tap();await p.locator('.gxs-skip').tap();await p.waitForTimeout(1200)}
     await p.evaluate(()=>{const o=playEv;window.__evs=[];playEv=async function(e,g){window.__ev=e.t+' gen'+g+'/'+UI.gen;window.__evs.push(window.__ev);try{return await o(e,g)}finally{window.__ev=null}}}).catch(()=>{});
     const r=await drive(p,mode,240000);
     console.log(mode,'secs='+((Date.now()-T0)/1000).toFixed(0),'turn='+(await p.evaluate(()=>G.turn)),r.ok?'PASS':'FAIL',JSON.stringify(r.seen),errs.length?'ERR '+errs.slice(0,2):'0 console errors');if(errs.length)bad(mode+' console errors');

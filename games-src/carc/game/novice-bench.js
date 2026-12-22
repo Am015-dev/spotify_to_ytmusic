@@ -1,7 +1,7 @@
 // novice-bench.js: a simple new-player bot (random legal tile spot half the time, otherwise the normal computer's pick;
 // follower only about 60% of the time) against a computer level. node novice-bench.js N level [pGood]
 const fs=require('fs'),vm=require('vm');const D=__dirname+'/src/';
-const src=['data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},newGame,setSeed,sideToAct,validMoves,performMove,aiMove,aiPlan,UI,legalPlacements};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},newGame,setSeed,sideToAct,validMoves,performMove,aiMove,aiPlan,UI,legalPlacements};';
 const N=+process.argv[2]||40,lvl=process.argv[3]||'easy',pGood=+(process.argv[4]||.5);let w=0,t=0,sc=[0,0];
 let seed=1;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
 for(let g=0;g<N;g++){const ctx={console:{log(){},error(){}},Math,JSON,Date};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(500+g);X.UI.sim=1;

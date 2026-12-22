@@ -254,6 +254,7 @@ function order(){
 // Day: the Bramble's cards in the Clash (only those in restrict, when it is an array) act.
 // Briar-log cards reveal a Thorn and may grow a Briar; then Rustle cards draw two and keep the better one.
 function day(restrict){
+  init();
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r;
   let cards=(G.clash.cards[s]||[]);
   if(Array.isArray(restrict))cards=cards.filter(id=>restrict.includes(id));
@@ -272,6 +273,31 @@ function day(restrict){
     G.clash.added.push(sorted[0]);
     for(const x of sorted.slice(1))I.toDisc(x);
   }
+  if(!Array.isArray(restrict))dayThorns();
+}
+
+// Thorns that act in the Day of a Clash in the Region r of the Clash (only after the whole Day, not a restricted one).
+// Swallowed (20): the players' Clash cards of Strength 4 or less go to the Lost Pile. Fresh Shoots (6): with no Bloom in the Clash, the Bramble adds its top Deck card. Torn Coats (9): each player's Torn Coats step.
+function dayThorns(){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r;
+  const players=G.order.filter(q=>q!==s);
+  if(on(20,r)){
+    const hit=[];
+    for(const q of players)for(const id of (G.clash.cards[q]||[]))if(I.strOf(id)<=4)hit.push(id);
+    if(hit.length){
+      for(const id of hit)I.toLost(id);
+      I.lg('Swallowed: '+hit.map(id=>I.cname(id)).join(', ')+' go to the Lost Pile.',s);
+    }
+  }
+  if(on(6,r)&&!(G.clash.cards[s]||[]).some(id=>S.CARDS[id%100].tier===3)){
+    const id=draw();
+    if(id!=null){
+      G.reg[r].down.push(id);
+      G.clash.added.push(id);
+      I.lg('Fresh Shoots: the Bramble adds a card face-down to '+I.regionName(r)+'.',s);
+    }
+  }
+  if(on(9,r))for(const q of players)I.now('solTorn',{seat:q});
 }
 
 // A tie in the Clash: the Bramble draws a card face-down here, which counts as a tie point.
@@ -351,6 +377,59 @@ function blocked(seat,l){
 // Herald reward multiplier in Region r: Heavy Hearts doubles it.
 function mult(r){return on(12,r)?2:1;}
 
+// Looking Down (Thorn 23): after Night, the Bramble's cards stronger than every player card in the Clash steal Influence from each player there.
+function afterNight(){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r;
+  if(!on(23,r))return;
+  const players=G.clash.parts.filter(q=>q!==s);
+  const pc=[];
+  for(const q of players)for(const id of (G.clash.cards[q]||[]))pc.push(id);
+  if(!pc.length)return;
+  const top=Math.max(...pc.map(id=>I.strOf(id)));
+  const n=(G.clash.cards[s]||[]).filter(id=>I.strOf(id)>top).length;
+  if(n<=0)return;
+  for(const q of players)I.stealInf(s,q,n,'Looking Down');
+}
+
+// Slow Hours (Thorn 18): the first Clash of a Region with a Briar, won by a player, counts as a tie of everybody in it.
+function tied18(w){
+  const G=TB.internal.G,sim=G.sim;
+  if(!sim||!G.clash)return false;
+  if(!on(18,G.clash.r)||G.clash.n!==1)return false;
+  return w!==sim.s&&G.order.includes(w);
+}
+
+// Before any reward of a Clash won by w (or tied, w = -1): the Bramble's own Thorns pay out, or a player's Thorns act against the Bramble.
+function decided(w){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r,c=wish().suit;
+  if(w===s){
+    if(on(4,r)&&sim.co[c]>0)I.gainInf(s,sim.co[c],'Sweet Scent');
+    if(on(8,r))I.gainInf(s,1,'Creeping Gain');
+    if(on(24,r))I.gainInf(s,1,'All of Them');
+    if(on(17,r)){I.gainInf(s,3,'The Great Tree');lore(3);}
+    return;
+  }
+  if(!G.order.includes(w)||w===s)return;
+  if(on(4,r)){
+    sim.co[c]+=1;
+    I.lg('The Bramble\'s Thorn adds a token to the '+I.councilName(c)+'.',s);
+  }
+  if(on(13,r)){
+    for(const q of G.order){
+      if(q===s)continue;
+      const P=G.pl[q];
+      if(P.site.length){
+        const id=P.site.splice(I.rnd(P.site.length),1)[0];
+        I.toBurn(id);
+        I.lg(P.name+' burns a Site card.',q);
+      }else{
+        P.lore=0;
+        I.lg(P.name+' has no Site card left: its Lore becomes 0.',q);
+      }
+    }
+  }
+}
+
 // ---- Autumn, Winter, Cleanup procedures.
 
 // Location reward for l: Influence, then the Toll Bridges, then the Location's own effect.
@@ -404,6 +483,60 @@ function init(){
   const I=TB.internal;
   I.AG.solWell=d=>wellStep(d);
   I.PICKH.solWell=(seat,opt,ctx)=>wellPick(seat,opt,ctx);
+  I.AG.solTorn=d=>tornStep(d);
+  I.SELH.solTorn=(seat,vals,ctx)=>tornPick(seat,vals,ctx);
+  I.AG.solTorn2=d=>torn2Step(d);
+  I.SELH.solTorn2=(seat,vals)=>{for(const id of vals)I.toDisc(id)};
+  I.AG.sol15=d=>sol15Step(d);
+  I.PICKH.sol15=(seat,opt)=>I.toLost(opt.id);
+  I.AG.sol11=d=>sol11Step(d);
+  I.PICKH.sol11=(seat,opt)=>{if(opt.lost)I.toLost(opt.id);else I.leaveCouncil([opt.id],'Whispering Leaves');};
+  I.AG.solGovern=()=>{govern();secrets();oaths();lore(1);};
+}
+
+// Torn Coats step for a player in the Clash's Region: the player discards as many hand cards as they have Active cards there; the rest come from those cards.
+function tornStep(d){
+  const I=TB.internal,G=I.G,seat=d.seat,P=G.pl[seat],r=G.clash.r;
+  const need=G.reg[r].up.filter(id=>I.own(id)===seat).length;
+  if(need<=0)return;
+  const a=Math.min(need,P.hand.length);
+  if(a>0)I.askSel(seat,'solTorn','Torn Coats: discard '+a+' hand card'+(a>1?'s':'')+'.',P.hand.map(id=>({v:id,label:I.cname(id)})),'solTorn',{seat,need},{min:a,max:a});
+  else I.now('solTorn2',{seat,n:need});
+}
+
+// Torn Coats answer: discard the chosen hand cards; the rest of the Active cards are chosen in the Region.
+function tornPick(seat,vals,ctx){
+  const I=TB.internal;
+  for(const id of vals)I.toDisc(id);
+  const rest=ctx.need-vals.length;
+  if(rest>0)I.now('solTorn2',{seat,n:rest});
+}
+
+// Torn Coats, second part: the player discards n of its own Active cards in the Clash's Region (never more than there are).
+function torn2Step(d){
+  const I=TB.internal,G=I.G,seat=d.seat,r=G.clash.r;
+  const here=G.reg[r].up.filter(id=>I.own(id)===seat);
+  const n=Math.min(d.n,here.length);
+  if(n<=0)return;
+  I.askSel(seat,'solTorn2','Torn Coats: discard '+n+' Active card'+(n>1?'s':'')+' here.',here.map(id=>({v:id,label:I.cname(id)})),'solTorn2',{},{min:n,max:n});
+}
+
+// Black Night: the player sends one of its Active cards in Region r to the Lost Pile (nothing when it has none there).
+function sol15Step(d){
+  const I=TB.internal,G=I.G,seat=d.seat;
+  const mine=G.reg[d.r].up.filter(id=>I.own(id)===seat);
+  if(!mine.length)return;
+  I.askPick(seat,'sol15','Black Night: which card goes to the Lost Pile?',mine.map(id=>({k:'c'+id,id,label:I.cname(id)})),'sol15',{});
+}
+
+// Whispering Leaves: the player sends one of its Active cards in Region r to the Lost Pile, or discards one of its Council cards. With no choice, the Bramble gains 2 Influence.
+function sol11Step(d){
+  const I=TB.internal,G=I.G,seat=d.seat;
+  const opts=[];
+  for(const id of G.reg[d.r].up)if(I.own(id)===seat)opts.push({k:'a'+id,id,lost:1,label:'Send '+I.cname(id)+' to the Lost Pile'});
+  for(const c of ['relics','secrets','oaths'])for(const id of (G.council[c]||[]))if(I.own(id)===seat)opts.push({k:'k'+id,id,lost:0,label:'Discard '+I.cname(id)+' from the Council'});
+  if(!opts.length){I.gainInf(G.sim.s,2,'Whispering Leaves');return;}
+  I.askPick(seat,'sol11','Whispering Leaves: choose a card to remove.',opts,'sol11',{});
 }
 
 // Wishing Well step: a player with fewer cards than left to discard is attrited and redrawn; else asks.
@@ -439,11 +572,29 @@ function wellPick(seat,opt,ctx){
 
 // Autumn: the Bramble's Rams advance, Governing, Secrets, Oaths, then 1 Lore.
 function autumn(){
+  init();
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s;
   ram();
-  govern();
-  secrets();
-  oaths();
-  lore(1);
+  // Deep Roots (3): the strongest Bramble card Active next to each Briar gets a token.
+  for(let r=0;r<3;r++){
+    if(!on(3,r))continue;
+    const ids=G.reg[r].up.filter(id=>I.own(id)===s);
+    if(!ids.length)continue;
+    const top=ids.reduce((a,b)=>I.strOf(b)>I.strOf(a)?b:a);
+    const m=I.cm(top);m.tok=(m.tok||0)+1;
+  }
+  // Morning Dew (14): with an Active card next to a Briar, the Bramble gains 3 Lore, once in all.
+  let lored=false;
+  for(let r=0;r<3;r++){
+    if(!lored&&on(14,r)&&G.reg[r].up.some(id=>I.own(id)===s)){lore(3);lored=true;}
+  }
+  // Black Night (15) and Whispering Leaves (11): each player, each Region with a Briar.
+  const players=G.order.filter(q=>q!==s);
+  for(let r=0;r<3;r++)for(const seat of players){
+    if(on(15,r))I.now('sol15',{seat,r});
+    if(on(11,r))I.now('sol11',{seat,r});
+  }
+  I.now('solGovern',{});
 }
 
 // The top wish of the open Will card.
@@ -568,7 +719,8 @@ function view(sim,deck,downs){
 }
 
 TB.solo={setup,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
-  day,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult};
+  day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided};
+if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

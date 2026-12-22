@@ -1,6 +1,6 @@
 # Builds tidewake.html (the playable game, one self-contained file) and x.js (all our scripts, for node --check).
 # The kit (../kit/kit.js) is never edited: KIT_PATCHES are string replaces applied to the COPY inlined here (each warns if its anchor is gone).
-import re,os,sys
+import re,os,sys,json
 D=os.path.dirname(os.path.abspath(__file__))
 SP=os.path.abspath(os.path.join(D,'..','..'))
 def rd(p):return open(p,encoding='utf-8').read()
@@ -106,17 +106,18 @@ open(os.path.join(D,'ui.js'),'w',encoding='utf-8').write(''.join(rd(os.path.join
 T=os.path.join(SP,'node_modules','three','build','three.min.js')
 SRC={'gx-rules.js':os.path.join(SP,'shell','gx-rules.js'),'rules.js':os.path.join(D,'rules.js'),'gx-scenario.js': os.path.join(SP, 'shell', 'gx-scenario.js'), 'scn.js': os.path.join(D,'scn.js'), 'shell.js':os.path.join(SP,'shell','shell.js'),'gx-viewport.js':os.path.join(SP,'shell','gx-viewport.js'),'gx-skin.js':os.path.join(SP,'shell','gx-skin.js'),'gx-help.js':os.path.join(SP,'shell','gx-help.js'),'gx-glb.js':os.path.join(SP,'shell','gx-glb.js'),'gx-tutor.js':os.path.join(SP,'shell','gx-tutor.js'),'gx-scenario-tutor.js':os.path.join(SP,'shell','gx-scenario-tutor.js'),'perfhud.js':os.path.join(SP,'perf','perfhud.js'),
      'gameaudio.js':os.path.join(SP,'audio','gameaudio.js'),'audio-data.js':os.path.join(SP,'tidewake','audio','audio-data.js'),
+     'gx-journey.js':os.path.join(SP,'shell','gx-journey.js'),'gx-story.js':os.path.join(SP,'shell','gx-story.js'),'journey-story.json':os.path.join(SP,'tidewake','journey-story.json'),
      'data.js':os.path.join(D,'src','data.js'),'engine.js':os.path.join(D,'src','engine.js'),'ai.js':os.path.join(D,'src','ai.js'),'voyages.js':os.path.join(D,'src','voyages.js'),'tutscript.js':os.path.join(D,'src','tutscript.js'),'netstrip.js':os.path.join(D,'src','netstrip.js'),
      'trystero.min.js':os.path.join(SP,'net','trystero.min.js'),'netroom.js':os.path.join(SP,'net','netroom.js'),'gx-music.js':os.path.join(SP,'shell','gx-music.js'),'media.js':os.path.join(D,'media.js'),
      'px.js':os.path.join(SP,'tidewake','fx','px.js'),'rain.js':os.path.join(SP,'tidewake','fx','rain.js'),'spray.js':os.path.join(SP,'tidewake','fx','spray.js'),'fx.js':os.path.join(SP,'tidewake','fx','fx.js')}
-ORDER = ['gx-scenario.js', 'scn.js', 'shell.js','gx-viewport.js','gx-skin.js','gx-help.js','gx-tutor.js','gx-scenario-tutor.js','gx-music.js','perfhud.js','trystero.min.js','netroom.js','three.min.js','gx-glb.js','kit.js','data.js','chart.js','engine.js','ai.js','voyages.js','tutscript.js','netstrip.js','texts.js','gameaudio.js','audio-data.js','sound.js','net.js','px.js','rain.js','spray.js','fx.js','ui.js','media.js','lessons.js','gx-rules.js','rules.js']
+ORDER = ['gx-scenario.js', 'scn.js', 'shell.js','gx-viewport.js','gx-skin.js','gx-help.js','gx-tutor.js','gx-scenario-tutor.js','gx-music.js','perfhud.js','trystero.min.js','netroom.js','three.min.js','gx-glb.js','kit.js','data.js','chart.js','engine.js','ai.js','voyages.js','tutscript.js','netstrip.js','gx-journey.js','gx-story.js','journey-story.json','place.js','texts.js','gameaudio.js','audio-data.js','sound.js','net.js','px.js','rain.js','spray.js','fx.js','ui.js','media.js','lessons.js','gx-rules.js','rules.js']
 TW_LOADER="""<script>/* painted sea + compass for the board paint (kit patch 9): TW_ART.water is set only when all four tiles loaded */
 window.TW_ART={};(function(){function ld(f,cb){var i=new Image();i.onload=function(){cb(i)};i.src='media/'+f+'.webp'}
 var W=[],n=0;['a','b','c','d'].forEach(function(k,j){ld('tile-water-'+k,function(i){W[j]=i;if(++n===4)TW_ART.water=W})});ld('compass-rose',function(i){TW_ART.compass=i})})();</script>"""
 # the text face is inlined, so it is there offline and on the first paint
 import base64
 FONTS=''.join("@font-face{font-family:'Alegreya Sans';font-weight:%s;font-display:block;src:url(data:font/woff2;base64,%s) format('woff2')}\n"%(w,base64.b64encode(open(os.path.join(SP,'shell','fonts','alegreya-sans-%s.woff2'%f),'rb').read()).decode()) for w,f in (('400 599','400'),('600 900','700')))
-h=rd(os.path.join(D,'head.html')).replace('/*SHELL_CSS*/',rd(os.path.join(SP,'shell','shell.css'))).replace('</head>','<style>\n'+rd(os.path.join(SP,'shell','gx-help.css'))+'\n'+rd(os.path.join(SP,'shell','gx-tutor.css'))+'\n'+rd(os.path.join(SP,'shell','gx-scenario-tutor.css'))+'\n'+rd(os.path.join(SP,'shell','gx-skin.css'))+FONTS+rd(os.path.join(D,'look.css'))+rd(os.path.join(SP,'shell','gx-rules.css'))+'\n</style>\n'+TW_LOADER+'</head>',1)
+h=rd(os.path.join(D,'head.html')).replace('/*SHELL_CSS*/',rd(os.path.join(SP,'shell','shell.css'))).replace('</head>','<style>\n'+rd(os.path.join(SP,'shell','gx-help.css'))+'\n'+rd(os.path.join(SP,'shell','gx-tutor.css'))+'\n'+rd(os.path.join(SP,'shell','gx-scenario-tutor.css'))+'\n'+rd(os.path.join(SP,'shell','gx-skin.css'))+rd(os.path.join(SP,'shell','gx-journey.css'))+'\n'+rd(os.path.join(SP,'shell','gx-story.css'))+'\n'+FONTS+rd(os.path.join(D,'look.css'))+rd(os.path.join(SP,'shell','gx-rules.css'))+'\n</style>\n'+TW_LOADER+'</head>',1)
 body=rd(os.path.join(D,'body.html')).replace('<!--CREDITS-->',rd(os.path.join(SP,'tidewake','audio','credits.html')))
 for f in ORDER:
     tag=f'<script src="{f}"></script>';assert tag in body,f
@@ -125,6 +126,7 @@ for f in ORDER:
         src=src.replace('console.warn(\'Scripts "build/three.js" and "build/three.min.js" are deprecated','void(\'Scripts "build/three.js" and "build/three.min.js" are deprecated',1)
     elif f=='kit.js':src=kit
     else:src=rd(SRC.get(f,os.path.join(D,f)))
+    if f.endswith('.json'):src='window.JSTORY='+json.dumps(json.loads(src),ensure_ascii=False,separators=(',',':'))+';'
     if f=='fx.js' and os.environ.get('TW_FX_ON')=='1':src=src.replace("on: q === '1'","on: q !== '0'")   # gate/test builds only: effects on without ?fx=1
     src=src.replace('</script','<\\/script')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')

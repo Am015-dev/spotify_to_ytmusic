@@ -4,7 +4,7 @@
 // only, deck order gone, private limbo / tucked cards hidden, other seats' pending question has no options, seed and rng zeroed) and then
 // rebuilds the object field by field. The copy answers HB.actor / HB.moves(seat) / HB.score / HB.AI.choose the same as the real state
 // (tools: net-strip-test.js). seat -1 = a watcher (every hand hidden). Pure function: no DOM.
-const NET_TOP = ['v', 'np', 'solo', 'deck', 'discard', 'meadow', 'limbo', 'lpriv', 'forest', 'bev', 'sev', 'grim', 'cur', 'first', 'turn', 'phase', 'logN', 'over', 'nolog'];
+const NET_TOP = ['v', 'np', 'solo', 'deck', 'discard', 'meadow', 'limbo', 'lpriv', 'forest', 'bev', 'sev', 'grim', 'cur', 'first', 'turn', 'phase', 'logN', 'over', 'nolog', 'x'];
 const NET_PL = ['name', 'ai', 'seat', 'hand', 'city', 'res', 'pts', 'workers', 'lost', 'season', 'passed', 'dep'];
 function netStrip(g, seat) {
   const v = HB.stripView(g, Number.isInteger(seat) && seat >= 0 && seat < g.np ? seat : -1);

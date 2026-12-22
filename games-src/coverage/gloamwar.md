@@ -136,7 +136,8 @@
 | Four players: leading player changes every round and decides relic, watch dice and tiles |  | in | party-test.js: the leading player changes every round; the relic phase |
 | Four players: order of play, other player first, side by side |  | in | party-test.js: the other player of the Empire first, then in turn |
 | Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap |  | in | party-test.js: one card from each deck; four in hand; a swap is offered |
-| Four players: only own nations march, fight, rise and step; cards with a player's sign only for him |  | part: The printed sign on each card is not public: our 36 one-player cards follow from the nation or champion the card names | party-test.js: a Levy steps only his own nations; cards for one player |
+| Four players: only own nations march, fight, rise and step |  | in | party-test.js: a Levy steps only his own nations; cards for one player |
+| Four players: the player's sign printed on an event card |  | not public: The book explains the sign, no public list says which cards carry it (searched: card lists, card databases, forum). Our 36 one-player cards follow from the nation or champion the card names. Photograph needed |  |
 | Four players: mixed armies, who leads them |  | in | party-test.js: a mixed army; more than ten |
 | Four players: elites of Cult and Corsairs lead while the hierophant is in play |  | in | party-test.js: with the hierophant the elites of the Corsairs lead too |
 | Three players: one Empire player, never twice in a row the same nation or army |  | in | party-test.js: not the same nation twice running; the same mixed army |
@@ -156,9 +157,10 @@
 | Each die of a wood card is rolled once | exception: One miss of any of the three wood cards is rolled again | in | oak-test.js: one miss is rolled again |
 | Heroes give +1 die in battle | adds: He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region | in | oak-test.js: +1 die against an army among the Thrakans |
 | Level 0 never moves | exception: Level 2 after the first wood card or wood battle half | in | oak-test.js: asleep he does not walk; awake he walks 2; a battle half of the wood wakes him too |
-| The three wood cards | combination: With the hidden peoples: another card for him; the march of the wood or a call of the wood makes him level 2 | missing: His second card: only this sentence is public |  |
+| The three wood cards | combination: With the hidden peoples: a call of the wood or a march of the wood makes him level 2 | in | peoples-test.js: the walking oak and the wood |
+| The three wood cards | combination: With the hidden peoples: his second card | not public: Only the sentence that it exists is public; its text was found nowhere. Photograph needed |  |
 
-### Keepers of the lamps (2012, off by default): incomplete
+### Keepers of the lamps (2012, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -203,7 +205,7 @@
 | The voice comes late | replaces: His other form comes when the Empire has 1 point: one storm round more without an elite; once a round a Levy die counts as a hero die for his army | in | keepers-test.js: the other voice |
 | The marshal comes to an army | replaces: His other form comes to the relic unless it is in an own stronghold; draws after hero cards beside the relic; follows when it is declared; may become the other form once | in | keepers-test.js: the other marshal |
 | A champion lets the lamplighter rise | exception: The two lesser ones, and the other marshal, do not count | in | keepers-test.js: the lesser champions |
-| Seven heroes start beside the relic | adds: Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step | part: A hill boy lost in a battle turns up next door: the game picks the region (beside friends first), the player does not. A free action needs a turn of the Court, so it cannot be used once all its dice are spent. | keepers-test.js: the council |
+| Seven heroes start beside the relic | adds: Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step | in: A hill boy lost in a battle turns up next door: the Empire says where | keepers-test.js: the council |
 | Two sides | combination: Three and four players: who holds the new figures and chooses the dice | in | keepers-test.js: three and four players |
 
 ### The hidden peoples (2016, off by default): incomplete
@@ -217,8 +219,9 @@
 | Figures: the fire-ships | 8 | 8 | in | LIST |
 | Figures: the hill tribes | 8 | 8 | in | LIST |
 | Figures: the spiders | 8 | 8 | in | LIST |
-| Cards of the peoples, Empire | 20 | 20 | part: All 20 are in. The sign of five of them (which die plays them besides the Decree die) is in no public list: photograph needed | LIST |
-| Cards of the peoples, Court | 20 | 20 | part: All 20 are in. The sign of five of them (which die plays them besides the Decree die) is in no public list: photograph needed | LIST |
+| Cards of the peoples, Empire | 20 | 20 | in: All 20 are in with their text | LIST |
+| Cards of the peoples, Court | 20 | 20 | in: All 20 are in with their text | LIST |
+| Signs on five Empire and five Court cards of the peoples (which die plays them) | 10 | 0 | not public: In no public list; ours: the Decree die and the face that fits the card. Photograph needed | LIST |
 | Call cards, Empire | 6 | 6 | in | LIST |
 | Call cards, Court | 6 | 6 | in | LIST |
 | Event cards that replace, Empire | 6 | 6 | in | LIST |
@@ -238,11 +241,11 @@
 | The drowned | adds: The ranger near the dark door; 2 figures; he and his friends walk with them; a figure for each step and each attack of 3 dice, 4+; the beaten must retreat | in | peoples-test.js: entry, cards of the Empire |
 | The eagles | adds: Relic not at home or lamplighter raised; 2 figures; fly anywhere; called from 4 regions | in | peoples-test.js: entry, cards of the Empire |
 | The wood | adds: Hierophant in play and a hero or the relic in the wood; a chain of figures; attack 3 dice, 4+; an empty tower kills the hierophant | in | peoples-test.js: entry, cards of the Empire |
-| The fire-ships | adds: Corsairs at war; 3 figures; coast, Golden City and the ford fortress; carry two units each, 4 regions or 2 and attack; 5 in a region | part: As the tribes: they go along when most of the army goes and the region is allowed | peoples-test.js: entry, cards of the Court |
-| The hill tribes | adds: Hierophant in play; 2 in each town of the Cult; 2 regions alone, or with an army; 3 in a region | part: They may go along with an army; the game decides: they go when most of the army goes | peoples-test.js: entry, figures and armies |
-| The spiders | adds: Relic not at home; 1 in the black wood and 1 at the pass; 2 regions, or with an army | part: As the tribes: they go along when most of the army goes | peoples-test.js: entry, cards of the Court |
+| The fire-ships | adds: Corsairs at war; 3 figures; coast, Golden City and the ford fortress; carry two units each, 4 regions or 2 and attack; 5 in a region | in: The player says how many go along with an army; the computer takes all when most of the army goes | peoples-test.js: who goes along is the player's choice |
+| The hill tribes | adds: Hierophant in play; 2 in each town of the Cult; 2 regions alone, or with an army; 3 in a region | in: The player says how many go along with an army; the computer takes all when most of the army goes | peoples-test.js: who goes along is the player's choice |
+| The spiders | adds: Relic not at home; 1 in the black wood and 1 at the pass; 2 regions, or with an army | in: The player says how many go along with an army; the computer takes all when most of the army goes | peoples-test.js: who goes along is the player's choice |
 | Who is out | adds: A people without figures or without its home is out; its cards do nothing | in | peoples-test.js: figures and armies |
-| Two sides | combination: Three players a hand of 3; the leading player draws; both may use the die | part: The two players of a side share one hand of six cards of the peoples | peoples-test.js: whole games by the computer |
+| Two sides | combination: Three players a hand of 3; the leading player draws; both may use the die | in: Each player his own hand of 3; the leading player draws and may hand one on | peoples-test.js: three and four players |
 | Both boxes | combination: With the keepers of the lamps: both set-ups together | in | peoples-test.js: whole games by the computer |
 
 ### Straight to the Furnace (joke cards) (2016, off by default): complete
@@ -266,7 +269,7 @@
 | City tiles (choice) | 2 | 2 | in | BOOK |
 | Cards that replace, Empire | 4 | 4 | in | BOOK |
 | Cards that replace, Court | 2 | 2 | in | BOOK |
-| Other forms of the smith | 2 | 1 | part: His form for the council comes with the keepers of the lamps | BOOK |
+| Other forms of the smith | 2 | 2 | in: The second one with the council of the keepers | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -278,8 +281,8 @@
 | Four Empire cards | replaces: They look to Chalkeia, Dytika and the regions beside Hydrea | in | smithy-test.js: dc17, ds04, ds19, ds22 |
 | Two Court cards | replaces: They may raise in Sideros, or in the eastern woods | in | smithy-test.js: gs20, gs22 |
 | Towns | adds: Choice: Dytika and the southern steppe town are cities | in | smithy-test.js: towns |
-| Heroes at home | combination: With the council: the smith starts in Chalkeia or Dytika | missing: Waits for the council of the keepers of the lamps |  |
-| Governors | combination: With the five governors: those of the Smiths and of Hydrea are not used, two cards stay | missing |  |
+| Heroes at home | combination: With the council: the smith starts in Chalkeia or Dytika | in | keepers-test.js: two homes to choose from |
+| Governors | combination: With the five governors: those of the Smiths and of Hydrea are not used, two cards stay | not public: Belongs to the box of the governors, most of whose cards are not public |  |
 
 ### The five governors (2023, off by default): not started
 
@@ -316,7 +319,7 @@
 | With other boxes | combination: Dismay tokens; special and people's dice are never put away; dice of the captain of despair do not count | missing |  |
 | Choice for contests | adds: Open tiles; stop drawing early; no governor tokens | missing |  |
 
-### The seeing glass (small set) (2023, off by default): incomplete
+### The seeing glass (small set) (2023, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -327,7 +330,7 @@
 |---|---|---|---|
 | Decks are secret | adds: Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card | in | small-test.js |
 | Leaders roll again | adds: Battle half: the crowned ranger or an awake governor rests: the Court has no roll again | in: The awake governor belongs to the box we do not have | small-test.js |
-| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | part: The second glass is a card of the box of the governors, which we do not have: the card always goes back into the deck. The same for the corrupted governor | small-test.js |
+| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | in: The second glass is a card of the box of the governors: without that box the seen card always goes back into the deck | small-test.js |
 | Leaders roll again | adds: Battle half: up to 5 rider leadership rests, the Empire has as much less | in | small-test.js |
 
 ### Towers and catapults (2026, off by default): not started

@@ -1,5 +1,7 @@
 # Final Approach: story campaign "The Ninth Name"
 
+**Old (15 chapters, until 22 Dec). The journey of today is in `JOURNEY.md`; only the first flight (the tutorial block) below is still in use.**
+
 ## Flight school (chapters 1-6): one system at a time
 Owner verdict, three times: too many systems at once. Story chapters 1-6 are now the tutorial, built on a **learning ladder** (`G.lad = 1..6` in
 `game/src/engine.js`; chapter `setup.lad` in `campaign.json`). A new player's first Play, and the title's "Flight school", start chapter 1.

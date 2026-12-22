@@ -17,10 +17,12 @@ function ppSetup(G) {
   G.phand = { D: [], G: [] }; G.pdisc = { D: [], G: [] }; G.legion = null; ['D', 'G'].forEach(function (s) { G.deck[s + 'P'] = shuffleG(G, PCARDS.filter(function (c) { return c.deck === s + 'P'; }).map(function (c) { return c.id; }).concat(G.x.joke ? ['p-' + s.toLowerCase() + 'p21'] : [])); });
   if (typeof DIST !== 'undefined' && !DIST.opensea) { var o = DIST.opensea = { opensea: 0 }; REGIONS.forEach(function (r) { o[r.id] = 1 + Math.min.apply(null, PSEA.map(function (x) { return DIST[x][r.id]; })); DIST[r.id].opensea = o[r.id]; }); }
 }
-function ppDraw(G, s) { var d = G.deck[s + 'P']; if (!d.length) { if (!G.pdisc[s].length) return null; G.deck[s + 'P'] = d = shuffleG(G, G.pdisc[s]); G.pdisc[s] = []; log(G, s, 'The cards of the peoples are shuffled anew', 'draw'); } var c = d.pop(); G.phand[s].push(c); return c; }
-function ppLimit(G, s) { return G.mp && mpSeats(G, s).length > 1 ? 6 : 4; }
+function ppDraw(G, s) { var d = G.deck[s + 'P']; if (!d.length) { if (!G.pdisc[s].length) return null; G.deck[s + 'P'] = d = shuffleG(G, G.pdisc[s]); G.pdisc[s] = []; log(G, s, 'The cards of the peoples are shuffled anew', 'draw'); } var c = d.pop(); G.phand[s].push(c); if (G.mp) G.mp.own[c] = mpDrawer(G, s); return c; }
+function ppLimit(G, s) { return G.mp && mpSeats(G, s).length > 1 ? 3 : 4; }
+function ppOver(G, s) { var n = ppLimit(G, s); if (!G.mp) return G.phand[s].length > n ? s : null; return mpSeats(G, s).filter(function (x) { return G.phand[s].filter(function (c) { return mpOwns(G, x, c); }).length > n; })[0] || null; }   // whose hand of the peoples is too full
+var PPSEL = null;   // which figures the player takes along with this march: {people: how many}; null = the usual (all, when most of the army goes)
 function ppDiscard(G, mv) {
-  var p = G.pend, s = p.side, h = G.phand[s], i = h.indexOf(mv.c); if (i < 0) return; h.splice(i, 1); G.pdisc[s].push(mv.c); log(G, s, 'A card of the peoples is discarded', 'discard'); if (h.length > ppLimit(G, s)) return;
+  var p = G.pend, s = p.side, h = G.phand[s], i = h.indexOf(mv.c); if (i < 0) return; h.splice(i, 1); G.pdisc[s].push(mv.c); log(G, s, 'A card of the peoples is discarded', 'discard'); if (ppOver(G, s)) { if (G.mp) p.d.seat = ppOver(G, s); return; }
   G.pend = p.d.back || null; if (!G.pend && G.phase === 'company') { if (G.mp) mpGo(G); else handLimit(G, 'D') || handLimit(G, 'G'); return; } if (handLimit(G, s)) return; resume(G); if (!G.pend && !G.win && G.phase === 'act') afterAction(G);
 }
 function ppRoll(G) {   // the people's die of a side with a people in play, thrown with the others; returns the Watch faces of the Court
@@ -48,7 +50,7 @@ function ppMove(G, k, from, to, n) { n = Math.min(n, ppHere(G, k, from), ppCap(k
 function ppLose(G, k, r, n) { n = Math.min(n, ppHere(G, k, r)); if (n <= 0) return false; ppAdd(G, k, r, -n); if (PEOPLE[k].side === 'G') G.pp[k].res += n; else G.pp[k].dead += n; log(G, PEOPLE[k].side, PEOPLE[k].n + ': ' + n + ' figure' + (n > 1 ? 's' : '') + ' given up at ' + REG[r].n, 'hit'); return true; }
 function legAt(G) { return G.legion ? G.C[G.legion[0]] : null; }
 // ---- figures and armies: the Court's peoples march, retreat and fall with the army they stand with
-function ppGo(G, from, to, n) { var rest = n === 99 ? 0 : units(armyAt(G, from, 'G')); if (n < rest) return; ['ships', 'hills', 'spiders'].forEach(function (k) { if (ppHere(G, k, from) && (k !== 'ships' || shipOK(to))) ppMove(G, k, from, to, 9); }); }
+function ppGo(G, from, to, n) { var rest = n === 99 ? 0 : units(armyAt(G, from, 'G')); if (PPSEL && n !== 99) { for (var q in PPSEL) if (q !== 'ships' || shipOK(to)) ppMove(G, q, from, to, PPSEL[q]); return; } if (n < rest) return; ['ships', 'hills', 'spiders'].forEach(function (k) { if (ppHere(G, k, from) && (k !== 'ships' || shipOK(to))) ppMove(G, k, from, to, 9); }); }
 function ppFall(G, r) { ['hills', 'spiders'].forEach(function (k) { ppLose(G, k, r, 9); }); }
 function ppHuge(G, r) { return tableHas(G, 'huge') ? ppHere(G, 'spiders', r) : 0; }
 function ppWatch(G, r) { return tableHas(G, 'armed') && ppHere(G, 'hills', r) > 0 || tableHas(G, 'huge') && ppHere(G, 'spiders', r) > 0; }   // they watch for the relic like an army
@@ -124,7 +126,7 @@ function ppDrops(G, s, face) {   // cards of this box a die may end
 
 // ---------------------------------------------------------------- strikes outside a battle
 function ppStrike(G, key, cost, r, why) {   // give up one figure, 3 dice, 4+ hits; armed tribes and huge weavers may take the hits first
-  ppLose(G, cost, r, 1); var at = keyRid(key), h = hitsOf(dRoll(G, 3), 4); [['armed', 'hills'], ['huge', 'spiders']].forEach(function (x) { if (h && key === at && tableHas(G, x[0]) && ppHere(G, x[1], at)) { var n = Math.min(h, ppHere(G, x[1], at)); ppLose(G, x[1], at, n); h -= n; } });
+  ppLose(G, cost, r, 1); if (cost === 'wood' && isOnMap(G, 'oak')) oakWakes(G); var at = keyRid(key), h = hitsOf(dRoll(G, 3), 4); [['armed', 'hills'], ['huge', 'spiders']].forEach(function (x) { if (h && key === at && tableHas(G, x[0]) && ppHere(G, x[1], at)) { var n = Math.min(h, ppHere(G, x[1], at)); ppLose(G, x[1], at, n); h -= n; } });
   hitArmy(G, key, h, 'D'); if (!anyArmy(G, at, 'G')) { legionEnd(G, at); ppFall(G, at); if (cost === 'wood' && at === 'corvel' && isOnMap(G, 'vael')) killChar(G, 'vael', 'the wood'); }
 }
 function ppKeys(G, rs) { return armyKeys(G, 'G').filter(function (k) { return rs.indexOf(keyRid(k)) >= 0 && !ppGuarded(G, keyRid(k)); }); }
@@ -160,8 +162,8 @@ Object.assign(OPS, {
   newwood2: { may: true, opts: function (G) { return G.pp.wood.on && ppHere(G, 'wood', 'whisperwood') ? [{ t: 'eopt', rid: 'thornholt', v: 1, w: 'One to ' + REG.thornholt.n + ': a second wood' }] : []; }, take: function (G, s, op, d) { nextOp(d); G.wood2 = 1; ppMove(G, 'wood', 'whisperwood', 'thornholt', 1); } },
   wmarch: { may: true, opts: function (G, s, op, d) { var o = [], F = woodFrom(G, d); F.forEach(function (w) { var n = ppHere(G, 'wood', w), all = Object.keys(G.pp.wood.at), near = {}; all.forEach(function (r) { adj(r).forEach(function (x) { near[x] = 1; }); }); if (n > 1) Object.keys(near).forEach(function (x) { if (!armyAt(G, x, 'G') && !ppGuarded(G, x) && x !== w && !(ppHere(G, 'wood', x) && o.length)) o.push({ t: 'eopt', rid: x, v: 'go', src: w, w: 'One walks to ' + REG[x].n }); });
         ppKeys(G, all.concat(Object.keys(near))).forEach(function (k) { o.push({ t: 'ehit', r: k, src: w }); }); }); return o; },
-    take: function (G, s, op, d, m) { d.src = m.src; if (m.t === 'ehit') ppStrike(G, m.r, 'wood', m.src); else ppMove(G, 'wood', m.src, m.rid, 1); }, end: function (G, s, op, d) { d.src = null; } },
-  pswap: { ask: 1, opts: function (G) { return G.phand.D.filter(function (c) { return CARD[c].who; }).map(function (c) { return { t: 'eopt', v: c, w: 'Give up ' + CARD[c].n }; }); }, take: function (G, s, op, d, m) { nextOp(d); G.phand.D.splice(G.phand.D.indexOf(m.v), 1); G.pdisc.D.push(m.v); d.q.splice(d.i, 0, { o: 'pswap2', who: CARD[m.v].who }); } },
+    take: function (G, s, op, d, m) { d.src = m.src; if (isOnMap(G, 'oak')) oakWakes(G); if (m.t === 'ehit') ppStrike(G, m.r, 'wood', m.src); else ppMove(G, 'wood', m.src, m.rid, 1); }, end: function (G, s, op, d) { d.src = null; } },
+  pswap: { ask: 1, opts: function (G) { return G.phand.D.filter(function (c) { return CARD[c].who && (!G.mp || mpOwns(G, seatToAct(G), c)); }).map(function (c) { return { t: 'eopt', v: c, w: 'Give up ' + CARD[c].n }; }); }, take: function (G, s, op, d, m) { nextOp(d); G.phand.D.splice(G.phand.D.indexOf(m.v), 1); G.pdisc.D.push(m.v); d.q.splice(d.i, 0, { o: 'pswap2', who: CARD[m.v].who }); } },
   pswap2: { ask: 1, opts: function (G, s, op) { return G.pdisc.D.filter(function (c) { return CARD[c].who && CARD[c].who !== op.who; }).map(function (c) { return { t: 'eopt', v: c, w: 'Take ' + CARD[c].n }; }).concat([['DC', 'Draw a hero card'], ['DS', 'Draw a war card'], ['DP', 'Draw a card of the peoples']].filter(function (x) { return x[0] === 'DP' || G.deck[x[0]].length; }).map(function (x) { return { t: 'eopt', v: x[0], w: x[1] }; })); }, take: function (G, s, op, d, m) { nextOp(d); if (/^D[CSP]$/.test(m.v)) drawCard(G, 'D', m.v); else ppTake(G, 'D', m.v); handLimit(G, 'D'); } },
   pcouncil: { ask: 1, opts: function (G, s, op, d) { if (!d.see) { d.see = []; for (var i = 0; i < 3; i++) if (ppDraw(G, s)) d.see.push(G.phand[s].pop()); d.see.forEach(function (c) { G.pdisc[s].push(c); }); } return d.see.map(function (c) { return { t: 'eopt', v: c, w: 'Keep ' + CARD[c].n }; }); },
     take: function (G, s, op, d, m) { var l = d.see; d.see = null; nextOp(d); ppTake(G, s, m.v); l = l.filter(function (c) { return c !== m.v; }); if (op.mix) { G.deck[s + 'P'] = shuffleG(G, G.deck[s + 'P'].concat(G.pdisc[s])); G.pdisc[s] = []; } else { G.pdisc[s] = G.pdisc[s].filter(function (c) { return l.indexOf(c) < 0; }); d.q.splice(d.i, 0, { o: 'pcouncil2', l: l }); G.deck[s + 'P'] = l.concat(G.deck[s + 'P']); } handLimit(G, s); } },
@@ -181,10 +183,10 @@ Object.assign(OPS, {
   feeling: { may: true, opts: function (G, s, op, d) { if (!d.see) { d.see = []; while (d.see.length < 3 && G.pool.length) d.see.push(G.pool.splice(Math.floor(rngNext(G) * G.pool.length), 1)[0]); log(G, 'D', 'Tiles drawn: ' + d.see.map(tileName).join(', '), 'tile'); } return d.see.map(function (t, i) { return { t: 'eopt', v: i, w: 'Remove ' + tileName(t) }; }); }, take: function (G, s, op, d, m) { var l = d.see; d.see = null; nextOp(d); l.forEach(function (t, i) { if (i !== m.v) G.pool.push(t); }); G.gone = (G.gone || 0) + 1; log(G, 'D', tileName(l[m.v]) + ' leaves the game', 'tile'); }, end: function (G, s, op, d) { (d.see || []).forEach(function (t) { G.pool.push(t); }); d.see = null; } },
   boats: { run: function (G) { G.F.prog++; G.F.moved++; G.F.tried = true; log(G, 'D', 'The Relic goes by boat (step ' + G.F.prog + '), nobody looks', 'company'); } },
   longfight: { ask: 1, opts: function (G) { var o = {}; ppK('G').forEach(function (k) { Object.keys(G.pp[k].at).forEach(function (r) { if ([G.A[r], G.IN[r]].some(function (a) { return a && armySide(a) === 'D' && units(a) && (leadIn(G, a) || charsAt(G, r, 'D').some(function (c) { return CHARS[c].ld > 0; })); })) o[r] = 1; }); }); return Object.keys(o).map(function (r) { return { t: 'ehit', r: r }; }); }, take: function (G, s, op, d, m) { nextOp(d); ppK('G').forEach(function (k) { ppLose(G, k, m.r, 9); }); } },
-  anydraw: { ask: 1, opts: function (G, s) { return [['C', 'Draw a hero card'], ['S', 'Draw a war card'], ['P', 'Draw a card of the peoples']].filter(function (x) { return x[0] === 'P' || G.deck[s + x[0]].length; }).map(function (x) { return { t: 'eopt', v: s + x[0], w: x[1] }; }); }, take: function (G, s, op, d, m) { nextOp(d); drawCard(G, s, m.v); handLimit(G, s); } },
+  anydraw: { ask: 1, opts: function (G, s) { return [['C', 'Draw a hero card'], ['S', 'Draw a war card'], ['P', 'Draw a card of the peoples']].filter(function (x) { return x[0] === 'P' ? !!G.pp : G.deck[s + x[0]].length; }).map(function (x) { return { t: 'eopt', v: s + x[0], w: x[1] }; }); }, take: function (G, s, op, d, m) { nextOp(d); drawCard(G, s, m.v); handLimit(G, s); } },
   morewings: { run: function (G) { armiesOf(G, 'G').forEach(function (r) { if (G.A[r].pt && G.A[r].pt[2] > 0) putIn(G, 'G', r, 'pt', 'l'); }); } } });
 function ppMix(G, s, k) { var l = G.pdisc[s].filter(function (c) { return CARD[c].who === k; }); G.pdisc[s] = G.pdisc[s].filter(function (c) { return l.indexOf(c) < 0; }); G.deck[s + 'P'] = shuffleG(G, G.deck[s + 'P'].concat(l)); log(G, s, l.length + ' card' + (l.length === 1 ? '' : 's') + ' of ' + PEOPLE[k].n + ' back into the deck', 'draw'); }
-function ppTake(G, s, c) { G.pdisc[s].splice(G.pdisc[s].indexOf(c), 1); G.phand[s].push(c); }
+function ppTake(G, s, c) { G.pdisc[s].splice(G.pdisc[s].indexOf(c), 1); G.phand[s].push(c); if (G.mp) G.mp.own[c] = seatToAct(G); }
 
 // ---------------------------------------------------------------- the forty cards of the peoples
 var PCARDS = [];
@@ -247,7 +249,7 @@ function ppStrong(G, B) { var c = B.r && !B.r.cancel.G && B.r.used && CALL[B.r.u
 function ppYes(a, b) { return [{ v: 1, w: a }, { v: 0, w: b || 'No' }]; }
 function ppNum(from, to, w) { var o = []; for (var i = from; i <= to; i++) o.push({ v: i, w: w(i) }); return o; }
 function ppFight(G, B, step, s, cid, x) {   // the call card of side s at this step; true = waits for an answer
-  var c = CALL[cid], r = B.r, at = courtAt(B), k = c && c.k; if (!c || c.i !== step) return false; var src = k === 'drowned' ? legAt(G) : k === 'wood' ? woodFrom(G, {})[0] : at;
+  var c = CALL[cid], r = B.r, at = courtAt(B), k = c && c.k; if (!c || c.i !== step) return false; if (k === 'wood' && isOnMap(G, 'oak')) oakWakes(G); var src = k === 'drowned' ? legAt(G) : k === 'wood' ? woodFrom(G, {})[0] : at;
   switch (cid) {
     case 'call-drowned1': case 'call-wood1': return src && ppLose(G, k, src, 1) ? cbHurt(G, B, 'G', hitsOf(dRoll(G, 3), 4), PEOPLE[k].n) : false;
     case 'call-drowned2': case 'call-wood2': return src ? cbQ(G, B, 'D', 'pcall', ppYes('Give up one: the battle ends', 'Let them fight on')) : false;
@@ -312,6 +314,6 @@ function ppPick(G, s, ms, best) {
 }
 function ppBad(G) {   // for checkInvariants
   var o = []; ppK().forEach(function (k) { var P = G.pp[k], n = ppSum(G, k) + P.card + P.tab + P.res + P.dead + (k === 'hills' ? G.hillcv || 0 : 0); if (n !== 8) o.push('figures of ' + k + ' ' + n); for (var r in P.at) if (P.at[r] < 0 || P.at[r] > ppCap(k)) o.push(k + ' at ' + r + ' ' + P.at[r]); if (P.res < 0 || P.tab < 0 || P.card < 0) o.push('reserve of ' + k); });
-  ['D', 'G'].forEach(function (s) { var n = G.deck[s + 'P'].length + G.phand[s].length + G.pdisc[s].length + G.table[s].filter(function (c) { return CARD[c].deck === s + 'P'; }).length; if (n !== (G.x.joke ? 21 : 20) - (s === 'D' ? G.pgone || 0 : 0)) o.push('people cards ' + s + ' ' + n); if (G.phand[s].length > ppLimit(G, s) && !G.pend && !G.win) o.push('people hand ' + s); });
+  ['D', 'G'].forEach(function (s) { var n = G.deck[s + 'P'].length + G.phand[s].length + G.pdisc[s].length + G.table[s].filter(function (c) { return CARD[c].deck === s + 'P'; }).length; if (n !== (G.x.joke ? 21 : 20) - (s === 'D' ? G.pgone || 0 : 0)) o.push('people cards ' + s + ' ' + n); if (ppOver(G, s) && !G.pend && !G.win) o.push('people hand ' + s); });
   if (G.pp.drowned.on && G.legion && !G.pend && ppHere(G, 'drowned', legAt(G)) !== ppSum(G, 'drowned')) o.push('legion apart'); return o;
 }
