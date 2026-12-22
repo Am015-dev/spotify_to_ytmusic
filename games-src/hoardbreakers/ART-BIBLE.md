@@ -30,3 +30,12 @@ It is the boldest: strong colour, strong shapes, comedy, and it stays readable a
 - Floor from straight above, walls with a front we can see: exact joins, and the figures still stand up.
 - Our own creatures: tusked folk are boar people, the slime has mouths and no eyes, the floating one is a lantern jellyfish. No brand's look.
 - No text in pictures, no emoji, no photo.
+
+## Tile data
+t = {id, exits:'NESW' (any of), walls:[[x,y]] solid spaces, pillars:[[x,y]], mark:[x,y], markKind:'bones'|'mushroom', arrow:'white'|'black', dir:'S', feat:[[kind,x,y]],
+name, room, theme, start, rot:0..3 quarter turns clockwise (walls keep facing us, so never turn a tile with CSS), lit:false}; x and y run 0..3 from the top left.
+feat: water lava pit bridge door chest runes rubble mushroom bones gold fire crystal barrel crate spikes egg books altar throne cage cauldron coffin statue rail cart stairs carpet pillar
+room (or a word of it in name): hoard throne altar forge books kitchen crypt garden cell lake mine statue   theme: stone moss mine crypt cult crystal ember
+
+## The table
+What lies at my edge (large hero, pack, shield, bowl, shelf, fog) is in `src/art2.js`, drawn with the pen of `art.js` (`HBART.pen`). Large pictures take a finer line (`iw`).

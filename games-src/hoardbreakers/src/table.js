@@ -180,7 +180,7 @@ var SHOW = {
 async function play(evs) { for (var i = 0; i < evs.length; i++) { var f = SHOW[evs[i].e]; if (f) await f(evs[i]); } }
 async function act(m) {   // my move or anybody's: engine first, then the table plays it
   if (U.busy || !G || G.over) return; var mine = E.actor(G) >= 0 && G.heroes[E.actor(G)].ctl === 'me', still = m.t === 'move'; if (mine && still) U.undo.push(E.clone(G)); else U.undo = [];
-  if (mine && (m.t === 'end')) U.rep = { v: E.clone(G), ev: [], on: 1 }; if (mine) { U.changed = {}; } U.busy = true; U.sel = null; U.tg = []; U.up = null; U.opt = null; U.ask = null; clearHints(); $('#stage').innerHTML = ''; $('#stage').className = '';
+  if (mine && (m.t === 'end')) U.rep = { v: E.clone(G), ev: [], on: 1 }; if (mine) { U.changed = {}; } U.busy = true; U.sel = null; U.tg = []; U.up = null; U.opt = null; U.ask = null; say(''); clearHints(); $('#stage').innerHTML = ''; $('#stage').className = '';
   V = E.clone(G); var evs = E.apply(G, m); if (U.rep && U.rep.on) U.rep.ev = U.rep.ev.concat(evs); drawEdge(); await play(evs); await next(); }
 async function next() {   // go on until I am asked something
   V = E.clone(G); U.acting = null; if (G.over) { save(); U.busy = false; V = G; draw(); $('#stage').innerHTML = ''; $('#stage').className = ''; return over(); }
