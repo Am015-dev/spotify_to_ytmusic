@@ -41,7 +41,7 @@
    "skill": [24,45,85], "rivals": ["saffra"], "rule": {"col": 10}, "neu": "A full column pays 10 points instead of 7.", "won": ["saffra", "Take the stairs to the Kiln Hall. Take Tamsin with you."], "lost": ["saffra", "You lost and kept your head. Take the stairs, both of you."]},
 
   {"name": "Three at the bench", "who": "garnet", "say": "Three at one bench, seven kilns. I am watching you both.",
-   "skill": [13,32,42], "rivals": ["tamsin", "garnet"], "neu": "Two rivals and seven kilns.", "won": ["guide", "Garnet wrote a name down. It was yours."], "lost": ["guide", "Garnet wrote a name down. He hid the page."]},
+   "skill": [13,30,40], "rivals": ["tamsin", "garnet"], "neu": "Two rivals and seven kilns.", "won": ["guide", "Garnet wrote a name down. It was yours."], "lost": ["guide", "Garnet wrote a name down. He hid the page."]},
   {"name": "Whole colours", "who": "tamsin", "say": "The guild pays for whole colours. I want Garnet to see me do it!",
    "skill": [20,44,86], "rivals": ["tamsin"], "rstyle": ["colours"], "rule": {"set": 16}, "neu": "All five tiles of one colour pay 16 points instead of 10.", "won": ["tamsin", "How do you do that? Show me."], "lost": ["tamsin", "Did you see? Did Garnet see?"]},
   {"name": "Garnet's tongs", "who": "garnet", "say": "One pair of long tongs each. Use them once, and use them well.",
@@ -71,7 +71,7 @@
   {"name": "A letter delivered", "who": "tamsin", "say": "I read Garnet's letter. He sent an order for each of us.",
    "skill": [39,59,94], "rivals": ["tamsin"], "rstyle": ["greedy"], "ex": {"gray": true}, "orders": 1, "neu": "Everyone has an order of their own. It pays when the game ends.", "won": ["guide", "Tamsin stayed for soup."], "lost": ["guide", "Tamsin stayed for soup, and told everyone she won."]},
   {"name": "Four at the table", "who": "saffra", "say": "Nine kilns, four of us. I brought the chairs.",
-   "skill": [36,57,98], "rivals": ["saffra", "garnet", "tamsin"], "rstyle": ["columns", "careful", "greedy"], "ex": {"gray": true}, "neu": "Three rivals and nine kilns.", "won": ["saffra", "Fine. You set the sun, we carry the tiles."], "lost": ["saffra", "Fine. You still set the sun, we carry the tiles."]},
+   "skill": [36,50,88], "rivals": ["saffra", "garnet", "tamsin"], "rstyle": ["columns", "careful", "greedy"], "ex": {"gray": true}, "neu": "Three rivals and nine kilns.", "won": ["saffra", "Fine. You set the sun, we carry the tiles."], "lost": ["saffra", "Fine. You still set the sun, we carry the tiles."]},
   {"name": "The heart stone", "who": "umbra", "say": "A sun begins in its middle. I had forgotten that.",
    "skill": [33,50,89], "rivals": ["umbra"], "ex": {"gray": true}, "rule": {"pat": "heart", "patpay": 5}, "neu": "The tile in the middle of your wall pays 5 points at the end.", "won": [null, "Ochre brings two cups. Umbra takes one."], "lost": [null, "Umbra wins. Ochre still brings her a cup."]},
   {"name": "The night before", "who": "guide", "say": "A sun is set from the top down. Tonight we practise that.",
