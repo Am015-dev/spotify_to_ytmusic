@@ -10,7 +10,8 @@
   var TIMED = { imm: 1, dis: 1, stn: 1, mud: 1, inv: 1, str: 1 };
   function K(q, r) { return q + ',' + r; }
   function P(k) { var i = k.indexOf(','); return [+k.slice(0, i), +k.slice(i + 1)]; }
-  function nb(k) { var p = P(k); return DIRS.map(function (d) { return K(p[0] + d[0], p[1] + d[1]); }); }
+  var NB = {};   // neighbours never change: worked out once per hex, handed out as a copy
+  function nb(k) { var l = NB[k]; if (!l) { var p = P(k); l = NB[k] = DIRS.map(function (d) { return K(p[0] + d[0], p[1] + d[1]); }); } return l.slice(); }
   function dist(a, b) { var A = P(a), B = P(b), dq = A[0] - B[0], dr = A[1] - B[1]; return (Math.abs(dq) + Math.abs(dr) + Math.abs(dq + dr)) / 2; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
@@ -694,12 +695,13 @@
     o = o || {};
     var fly = o.fly || o.jump, R = {}, q = [{ k: f.pos, c: 0, p: 0 }]; R[f.pos] = { c: 0, from: null, pen: 0 };
     var key = o.hero ? function (c, p) { return c + p * 0.001; } : function (c, p) { return p * 1000 + c; };
+    var at = {}; for (var fi = G.figs.length - 1; fi >= 0; fi--) if (G.figs[fi].pos) at[G.figs[fi].pos] = G.figs[fi];
     while (q.length) {
-      q.sort(function (x, y) { return key(x.c, x.p) - key(y.c, y.p); });
-      var cur = q.shift(); if (key(cur.c, cur.p) > key(R[cur.k].c, R[cur.k].pen)) continue;
+      var qi = 0, qv = key(q[0].c, q[0].p); for (var qj = 1; qj < q.length; qj++) { var qw = key(q[qj].c, q[qj].p); if (qw < qv) { qv = qw; qi = qj; } }
+      var cur = q.splice(qi, 1)[0]; if (qv > key(R[cur.k].c, R[cur.k].pen)) continue;
       nb(cur.k).forEach(function (k) {
         if (!passable(G, k, f, { fly: fly })) return;
-        var occ = figAt(G, k);
+        var occ = at[k];
         if (occ && occ.team !== f.team && !fly) return;
         if (occ && occ.kind === 'obj' && !fly) return;
         var h = G.hex[k], step = o.smash && h.t === 'o' && !h.ob ? 0 : (!fly && !o.free && (h.t === 'diff' || W.slow(G, h, f))) ? 2 : 1, pen = cur.p;
@@ -746,9 +748,10 @@
   function cubeRound(x, z) { var y = -x - z, rx = Math.round(x), ry = Math.round(y), rz = Math.round(z); var dx = Math.abs(rx - x), dy = Math.abs(ry - y), dz = Math.abs(rz - z); if (dx > dy && dx > dz) rx = -ry - rz; else if (dy <= dz) rz = -rx - ry; return K(rx, rz); }
   function blocksLos(G, k) { var h = G.hex[k]; if (!h) return true; if (!seen(G, k)) return true; if ((h.t === 'door' && !h.open) || W.solid(h)) return true; return false; }
   // walls change only when a room is revealed or a door opens: caches are keyed by that signature (kept outside G, which stays JSON)
-  function wsig(G) { if (G.dopen == null) G.dopen = Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && G.hex[k].open; }).join(';'); var hk = Object.keys(G.hex); return G.sc + '|' + hk.length + hk[0] + hk[hk.length - 1] + (G.tut ? 't' : '') + Object.keys(G.rev).join(',') + '|' + G.dopen + '|' + (G.wv || 0) + (G.wv ? Object.keys(G.hex).filter(function (k) { return W.solid(G.hex[k]); }).join(';') : ''); }
-  var WC = { sig: null, los: {}, rng: {} };
-  function wcache(G) { var sg = wsig(G); if (WC.sig !== sg) WC = { sig: sg, los: {}, rng: {} }; return WC; }
+  var MAPID = new WeakMap();   // the map's own part of the signature: hexes are never added or taken away
+  function wsig(G) { if (G.dopen == null) G.dopen = Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && G.hex[k].open; }).join(';'); var id = MAPID.get(G.hex); if (!id) { var hk = Object.keys(G.hex); id = G.sc + '|' + hk.length + hk[0] + hk[hk.length - 1] + (G.tut ? 't' : ''); MAPID.set(G.hex, id); } return id + Object.keys(G.rev).join(',') + '|' + G.dopen + '|' + (G.wv || 0) + (G.wv ? Object.keys(G.hex).filter(function (k) { return W.solid(G.hex[k]); }).join(';') : ''); }
+  var WC = [];   // the last few wall layouts: the helper plays copies in which other doors are open
+  function wcache(G) { var sg = wsig(G); for (var i = 0; i < WC.length; i++) if (WC[i].sig === sg) return WC[i]; var c = { sig: sg, los: {}, rng: {} }; WC.unshift(c); if (WC.length > 6) WC.pop(); return c; }
   // range = hexes on the shortest path counted around walls, through figures, obstacles and traps (truth LOS-3/4)
   function rangeMap(G, from) {
     var C = wcache(G), M = C.rng[from]; if (M) return M;

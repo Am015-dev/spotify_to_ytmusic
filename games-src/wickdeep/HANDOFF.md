@@ -3,7 +3,7 @@
 - A new campaign starts on **the road**: the 25 published adventures (ids 301 to 325) on their own map. Our 34 old ones are behind the button **Extra adventures**; old saves keep them and get the road too.
 - Files: `src/pub.js` (one entry per adventure: map, foes per party size, things, rules, win, lose, reward, links, teaching text), `src/pubrules.js` (reads the rules; Q = what a rule may ask and do), `src/pubcamp.js`, `src/pubevents.js`, `src/roadui.js`.
 - To change an adventure: edit its entry in pub.js, then `node --test test/pub.test.js` (foes are compared with `test/pub-foes.json`, taken from the public data).
-- Players for testing: `test/pubsim.js` (quick helper and random), `test/pubsmart.js` (thinks one round ahead), `tap-play.js <w> <h> <out> <id> <heroes>` (real taps).
+- Players for testing: `test/pubsim.js` (quick player and random), `test/road.js` (grown parties, easy to hard, played by the Hint helper of src/plan.js), `tap-play.js <w> <h> <out> <id> <heroes>` (real taps).
 - Open: floor plans of the maps are ours; goals of 10, 13, 14, 16, 17, 18, 23 are read off the public data (no text found); two extra adventures (2021, 2023) have no public rules. Photos of those pages would close all of it.
 
 # Wickdeep handoff (8 Dec 2026, 14:30 UTC, owner stop order)

@@ -127,8 +127,8 @@
   function hot(k) { return q('#hot .hot[data-k="' + k + '"]'); }
   function lesson() { return window.GXST && GXST.active && GXST.active(); }
   function aiMove() {
-    var key = JSON.stringify(G.ask) + '|' + G.round + '|' + (G.act && G.act.used ? G.act.used.join() : '') + '|' + G.figs.map(function (f) { return f.pos + ':' + f.hp; }).join();
-    if (NX.ask !== key) { NX.ask = key; try { NX.mv = AI.choose(G); } catch (e) { NX.mv = null; } }
+    var think = guideOn() && !lesson(), key = think + JSON.stringify(G.ask) + '|' + G.round + '|' + (G.act && G.act.used ? G.act.used.join() : '') + '|' + G.figs.map(function (f) { return f.pos + ':' + f.hp; }).join();
+    if (NX.ask !== key) { NX.ask = key; try { NX.mv = think ? window.WDPLAN.choose(G, { ms: 700 }) : AI.choose(G); } catch (e) { NX.mv = null; } }
     var L = lesson(), vm = L && L.play ? E.validMoves(G) : [], own = null;   // a lesson points at its own goal, not at the helper's favourite move
     if (L && L.play && (G.ask.h === 'first' || G.ask.h === 'second')) L.play.some(function (c) { return own = vm.filter(function (m) { return m.t === 'half' && !m.basic && m.c === c[0] && m.h === c[1]; })[0]; });
     if (L && L.hex && G.ask.h === 'move') own = vm.filter(function (m) { return m.t === 'hex' && m.k === L.hex(); })[0];
@@ -153,15 +153,15 @@
     var A = G.ask, hs = E.liveHeroes(G), two = hs.length > 1, who = function (f) { return two && f ? D.HERO[f.cls].n + ': ' : ''; };
     if (A.h === 'sel') {
       var f = heroForSel(); if (!f) return { el: null, say: '' };
-      var p = UI.sel[f.id] || [], key = G.sc + ':' + G.rs + ':' + G.round + ':' + f.id + ':' + f.hand.join();
+      var p = UI.sel[f.id] || [], think = guideOn() && !lesson(), key = think + G.sc + ':' + G.rs + ':' + G.round + ':' + f.id + ':' + f.hand.join();
       if (p.length === 2) return { el: $('readybtn'), say: who(f) + 'Tap Go to play these 2 cards.' };
       var L = lesson(); if (L && L.play && G.round === 1) NX.sel[key] = L.play.map(function (c) { return c[0]; });
-      if (!NX.sel[key]) NX.sel[key] = hintSel(f) || 'rest';
+      if (!NX.sel[key]) NX.sel[key] = hintSel(f, !think) || 'rest';
       var s = NX.sel[key] === 'rest' ? 'rest' : NX.sel[key].filter(function (x) { return f.hand.indexOf(x) >= 0; });
       if ((s === 'rest' || f.hand.length < 2) && $('lrbtn')) return { el: $('lrbtn'), say: who(f) + (f.hand.length < 2 ? 'Out of cards: tap Rest to get them back.' : 'Low on cards: tap Rest to get your played cards back.') };
       if (s === 'rest') s = [];   // resting is not allowed yet (fewer than 2 played cards): ring a card instead
       var c = s.filter(function (x) { return p.indexOf(x) < 0; })[0] || f.hand.filter(function (x) { return p.indexOf(x) < 0; })[0];
-      var say = p.length ? who(f) + 'Pick one more card.' : who(f) + 'Tap the glowing card.';
+      var say = p.length ? who(f) + 'Pick one more card.' : who(f) + (think && s[0] ? (D.CARD[s[0]].i <= 30 ? 'be early. ' : D.CARD[s[0]].i >= 60 ? 'let them come. ' : '') : '') + 'Tap the glowing card.';
       return { el: cardBtn(c), say: say };
     }
     if (UI.useK && G.hex[UI.useK] && G.hex[UI.useK].ob ) return { el: q('#usebtn'), say: PLACE.useText(UI.useK) };   // a thing on the board is picked: say what it will do
