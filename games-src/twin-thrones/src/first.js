@@ -12,7 +12,7 @@
   var NAMES = {
     1: [['Council Hall'], ['Throne Palace', 'Sky Obelisk'], ["Judges' Hall", 'Bathhouse', 'Wayside Shrine'], ['Roadside Inn', 'Brewhouse', 'Open Stage', "Speaker's Podium"]],
     2: [['Terrace Gardens', 'Grand Port', 'Hall of Many Gods'], ['Trade Chamber', 'Kiln Yard', 'Caravan Post', 'Drying Rack'], ['Timber Stand', 'Mud Basin', 'Rock Face', 'Glassblower', 'Sawpit']],
-    3: [['Planetarium', 'Arsenal'], ['War Pavilion', 'Herbarium', 'Armory'], ['Parade Ground', 'Star Gazers', 'Chart Room', 'City Wall'], ['Remedy Shop', 'Lookout', 'Herb Garden', 'Scribe Room', 'Weights Hall']]
+    3: [['Stake Fence', 'Remedy Shop'], ['Herbarium', 'City Wall', 'Star Gazers'], ['Horse Yard', 'Barrack Yard', 'Chart Room', 'Scribe Room'], ['Parade Ground', 'Herb Garden', 'Lookout', 'Glass Kiln', 'Weights Hall']]
   };
   function byName(nm) {
     var hit = D.CARDS.filter(function (c) { return c.nm.toLowerCase() === nm.toLowerCase(); });
@@ -23,6 +23,12 @@
   [1, 2, 3].forEach(function (a) { DECKS[a] = []; NAMES[a].forEach(function (row) { row.forEach(function (nm) { DECKS[a].push(byName(nm)); }); }); });
   var DEAL = { layout: LAYOUT, decks: DECKS, tokens: ['t-agriculture', 't-philosophy', 't-strategy', 't-law', 't-mathematics'] };
   function newGame(seed) { return E.newGame({ seed: seed, first: 0, deal: DEAL }); }
+  // a stage begins: the pending who-starts choice goes to seat 0; stage 3 gives both cities 7 coins once (the purse). Safe to call twice.
+  function open(G, stage) {
+    if (G.pend.length && G.pend[0].type === 'first') E.apply(G, { t: 'first', who: 0 });
+    if (stage === 3 && !G.purse) { G.players[0].coins += 7; G.players[1].coins += 7; G.purse = 1; }
+    return G;
+  }
 
   function moves(G, stage) {
     var M = E.validMoves(G);
@@ -59,6 +65,6 @@
     }
     return G;
   }
-  var API = { DEAL: DEAL, newGame: newGame, moves: moves, rival: rival, playOut: playOut };
+  var API = { DEAL: DEAL, newGame: newGame, moves: moves, rival: rival, playOut: playOut, open: open };
   if (typeof module !== 'undefined') module.exports = API; else TT.FIRST = API;
 })();
