@@ -27,10 +27,10 @@ T(`${ended}/24 games: ${rows} rows in ${turns} turns are clean`, rows > 2000 && 
 E(`UI.n=3;UI.evo=true;newGame('hot');G.active=0;G.pl.forEach((p,i)=>{p.hand=[[11],[21],[31]][i]})`);
 T('hot seat: the hand of the others stays hidden', E('monDetail(G.pl[0]).includes(evoName(11))&&!monDetail(G.pl[1]).includes(evoName(21))&&!monDetail(G.pl[2]).includes(evoName(31))'));
 // rules
-const pages = () => JSON.parse(E('JSON.stringify(RULE_PAGES().map(p=>p.id))'));
-E(`UI.xp='base';UI.evo=false;UI.ex={};newGame('ai')`); T('classic game: no expansion page', pages().join() === 'win,turn,city,cards,cases,online,about', pages());
-E(`UI.xp='trial';UI.evo=true;UI.ex={curse:true};newGame('ai')`); T('only the expansions in play have a page', pages().join() === 'win,turn,city,cards,xp,evo,curse,cases,online,about', pages());
-T('every page opens and has text', JSON.parse(E(`JSON.stringify(RULE_PAGES().map(p=>{RULE_AT=p.id;const d=document.createElement('div');d.innerHTML=rulesHTML();return d.querySelector('article').textContent.length}))`)).every(n => n > 80));
+const pages = () => JSON.parse(E('JSON.stringify(GXR.pages().map(p=>p.id))'));
+E(`UI.xp='base';UI.evo=false;UI.ex={};newGame('ai')`); T('classic game: no expansion page', pages().join() === 'win,turn,dice,example,city,harbor,cards,cases,online,keys,about', pages());
+E(`UI.xp='trial';UI.evo=true;UI.ex={curse:true};newGame('ai')`); T('only the expansions in play have a page', pages().join() === 'win,turn,dice,example,city,harbor,cards,xp,xpk,evo,curse,cases,online,keys,about', pages());
+T('every page opens and has text', JSON.parse(E(`JSON.stringify(GXR.pages().map(p=>{GXR.open(p.id);return document.querySelector('#gxr article').textContent.length}))`)).every(n => n > 80)); E('GXR.close()');
 // menu and settings
 T('six menu entries', w.document.querySelectorAll('#menuwrap button').length === 6);
 E(`GX.show('dr-settings')`); const tap = s => w.document.querySelector(`[data-set="${s}"]`).dispatchEvent(new w.MouseEvent('click', { bubbles: true })), on = s => w.document.querySelector(`[data-set="${s}"]`).getAttribute('aria-pressed') === 'true';

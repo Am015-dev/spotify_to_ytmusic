@@ -161,12 +161,14 @@ function netAct(m,seat){if(!G||!G.net||!m||typeof m.t!=='string')return null;con
   case 'place':{if(!plan)return notPlan;if(!own(m.pid))return 'That pawn is not yours.';if(!NT[m.type])return null;const tg=netTgt(m.type,m.tgt);if(!tg)return null;
     const e=place(m.pid,m.type,tg.v,alt);if(!e)netUnready(seat);refresh();return e}
   case 'rm':{if(!plan)return notPlan;if(!own(m.pid))return 'That pawn is not yours.';unplace(m.pid);netUnready(seat);refresh();return null}
+  case 'first':{if(!plan)return notPlan;const a=G.plan.acts.find(x=>x.id===m.id);if(!a)return null;if(!a.pw.some(own))return 'Only the castaways on that job choose its order.';doFirst(a.id);refresh();return null}
   case 'pay':{if(!plan)return notPlan;const a=G.plan.acts.find(x=>x.id===m.id);if(!a)return null;if(!a.pw.some(own))return 'Only the castaways on that job choose how to pay.';setPay(a.id,payOpts().includes(m.pay)?m.pay:'wood');refresh();return null}
   case 'job':{if(!plan)return notPlan;if(!NT[m.type])return null;const tg=netTgt(m.type,m.tgt);if(!tg)return null;if(m.lead!=null&&m.lead!==seat)return 'That castaway is not yours.';if(m.mv!=null&&!own(m.mv))return 'That pawn is not yours.';
     const r=withLens(seat,()=>{if(m.mv!=null)unplace(m.mv);return doJob(m.type,tg.v,alt,m.lead==null?null:seat)});netUnready(seat);refresh();return r}
   case 'suggest':{if(!plan)return notPlan;withLens(seat,()=>suggestCore(false));netUnready(seat);refresh();return null}
   case 'clear':{if(!plan)return notPlan;withLens(seat,()=>clearPlan([seat]));netUnready(seat);refresh();return null}
   case 'skill':{if(m.ci!==seat)return 'Only its player can use that skill.';if(typeof m.k!=='string')return null;const r=useSkill(seat,m.k.slice(0,16));if(!r)netUnready(seat);return r}
+  case 'kept':{if(seat!==lead)return leadOnly();if(typeof m.k!=='string')return null;return useKept(m.k.slice(0,16))}
   case 'item':{if(seat!==lead)return leadOnly();if(typeof m.k!=='string')return null;return useItem(m.k.slice(0,16))}
   case 'disc':{if(seat!==lead)return leadOnly();if(!I(m.i))return null;return discUse(m.i)}
   case 'pile':{if(seat!==lead)return leadOnly();if(!I(m.n)||m.n<1||m.n>15)return null;return pileAdd(m.n)}

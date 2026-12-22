@@ -2,7 +2,7 @@
 // Counts wins per job and player count, errors (rejected moves, exceptions, invariant failures) and stalls.
 const {load}=require('./tools/load');const fs=require('fs');
 const A=process.argv.slice(2);const from=+A[0]||1,to=+A[1]||66,seeds=+A[2]||4,lv=A[3]||'normal',outF=A[4]||null;
-const X=load(['data.js','engine.js','ai.js']);
+const X=load(['data.js','engine.js','ai.js','facts.js','xjobs.js']);
 const R={};let errs=0,stalls=0,games=0,inv=0;const t0=Date.now();const why={};
 for(let n=from;n<=to;n++)for(const np of [2,3,4,5]){if(!X.MISSIONS[n].pl.includes(np))continue;const key=n+'/'+np;R[key]={n,np,g:0,w:0,turns:0,ms:0,why:{}};
   for(let g=0;g<seeds;g++){const seed=7919*n+104729*np+g*31337;X.setSeed(seed);X.ai.setAiSeed(seed^0x5bd1);const tg=Date.now();

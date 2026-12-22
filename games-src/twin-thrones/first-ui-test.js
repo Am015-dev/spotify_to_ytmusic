@@ -40,7 +40,7 @@ async function run(b, [W, H], seed) {
     if (undone && !resumed) { resumed = true; const g = (await idle()).G; await p.reload(); await pause(300); await p.evaluate(() => { window.AIDELAY = 10; }); ok(/Continue: age 2 of 3/.test(await p.locator('[data-first-go]').innerText()), 'no Continue on the title'); await T('[data-first-go]'); await pause(120); const c = await idle(); ok(c.stage === 2 && c.G === g, 'did not come back to the same table'); }
   }
   ok(ended, 'the game did not reach its result (guard ' + guard + ')'); if (seed !== 2) ok(undone && resumed, 'undo or resume not reached'); war += rivalWar ? 1 : 0;
-  if (seed === 1) { await p.evaluate(() => TT_UI.showStart()); await T('#start [data-gx=rulesd]'); await pause(300); await T('[data-practise]'); await pause(300); ok(await p.evaluate(() => !!(GXST.state() && GXST.state().open)) || await p.locator('.gxst-card,.gxst-picker,[class*=gxst-p]').count(), 'Practise one rule does not open the list'); }
+  if (seed === 1) { await p.evaluate(() => TT_UI.showStart()); await T('#start [data-practise]'); await pause(300); ok(await p.evaluate(() => !!(GXST.state() && GXST.state().open)) || await p.locator('.gxst-card,.gxst-picker,[class*=gxst-p]').count(), 'Practise one rule does not open the list'); }
   await p.context().close();
 }
 (async () => {

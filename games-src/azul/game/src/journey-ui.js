@@ -42,6 +42,7 @@ function titleHtml(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE))}c
    <button type="button" class="jy-b${sv?'':' go bigb'} lg" data-ui="journey"><b>Journey</b><span>${nx<0?'The sun is set. Play any stop again':nx===0?'Build the great sun, in 24 games':`Stop ${nx+1} of ${N}: ${J.stops[nx].name}`}</span></button>
    <div class="jy-two"><button type="button" class="jy-b lg" data-ui="start"><b>Quick game</b><span>${o.np===2?'Against '+fn(rivals()[0]||'tamsin'):o.np+' players'}, ${lv}</span></button><button type="button" class="jy-b" data-jy="quick">Change</button></div>
    <button type="button" class="jy-b" data-a="tutorial">Learn by playing</button></div>`}
+let kilnsOpen=false;// the More options panel stays open after a kilns tap
 function quickHtml(){const o=UI.setup,RO=sgRoster(),cur=o.rival||'tamsin',s=J.styles[cast(cur).style],R=st.rec,seg=(n,v,c)=>`<div class="qrow"><span>${n}</span><div class="seg">${v.map(([a,t,on])=>`<button type="button" class="${on?'on':''}" ${a}>${t}</button>`).join('')}</div></div>`;
   return `<div class="mbox start jy-quick"><div class="jy-hd"><h2>Quick game</h2><button type="button" class="jy-back" data-jy="title">Back</button></div>
    <div class="sg-rivals" role="radiogroup" aria-label="Rival">${RO.map(r=>`<button type="button" class="sg-rv${r.id===cur?' on':''}" data-rival="${r.id}" role="radio" aria-checked="${r.id===cur}" aria-label="${r.nm}"><img src="media/${r.pic}" alt=""></button>`).join('')}</div>
@@ -50,7 +51,7 @@ function quickHtml(){const o=UI.setup,RO=sgRoster(),cur=o.rival||'tamsin',s=J.st
    ${seg('Wall',[['data-jy="gray:0"','Painted',!o.ex.gray],['data-jy="gray:1"','Unmarked',o.ex.gray]])}${seg('Prism tiles',[['data-jy="prism:0"','Without',!o.ex.prism],['data-jy="prism:1"','With',o.ex.prism]])}
    <div class="jy-go2"><button type="button" class="jy-b go" data-ui="start">Play</button>${jbtn('sur','Surprise me')}</div>
    ${R.best?`<p class="jy-rec">Your records: best score ${R.best}, biggest win ${R.margin}, best tile +${R.big}${R.clean!=null?`, cleanest win ${R.clean} broken`:''}.</p>`:''}
-   <details class="more"><summary>More options</summary>${looks()}
+    <details class="more"${kilnsOpen?' open':''}><summary>${o.ex.kilns&&KILNBOX[o.ex.kilns]?'More options: '+KILNBOX[o.ex.kilns]:'More options'}</summary>${seg('Kilns',[['data-jy="kilns:"','Normal',!o.ex.kilns],...Object.keys(KILNBOX).map(k=>[`data-jy="kilns:${k}"`,KILNBOX[k],o.ex.kilns===k])])}${looks()}
    <div class="seats">${Array.from({length:o.np},(_,i)=>`<div class="seat" style="--pc:${PCOL[i]}"><i></i><b>${PNAMES[i]}</b><button class="btn sm" data-seat="${i}">${o.seats[i]==='human'?IC('person')+' you / a friend':IC('cpu')+' computer'}</button></div>`).join('')}</div>
    <div class="exs"><label class="chk"><input type="checkbox" data-coach="1" ${UI.coach?'checked':''}> <b>Guided game</b> <small>the panel explains each step</small></label></div>${onlineBlock()}</details></div>`}
 function looks(){const o=UI.setup,row=(n,v,a,cur,p)=>`<div class="qrow sg-look"><span>${n}</span><div class="sg-thumbs">${v.map(([k,t])=>`<button class="sg-th${a==='back'?' sq':''}${k===cur?' on':''}" data-${a}="${k}" aria-pressed="${k===cur}" aria-label="${t}" title="${t}"><img src="media/${p}-${k}.webp" alt=""></button>`).join('')}</div></div>`;
@@ -110,7 +111,8 @@ function dress(){const v=st.look.tile?st.look.tile.split('-')[1]:'',H=document.d
 // ---- every tap on the new screens
 function act(a){const [k,v]=a.split(':'),i=+v;if(k!=='tool')sfx('click');
   if(k==='title'){shut(true);return openStart()}if(k==='map')return map();if(k==='quick'){UI.modal='quick';return render()}
-  if(k==='gray'||k==='prism'){UI.setup.ex[k]=!!i;return render()}if(k==='sur')return mixUp();if(k==='surgo')return surGo();
+  if(k==='gray'||k==='prism'){UI.setup.ex[k]=!!i;return render()}
+  if(k==='kilns'){kilnsOpen=true;if(v)UI.setup.ex.kilns=v;else delete UI.setup.ex.kilns;localStorage.setItem('sgz_boxes',JSON.stringify({kilns:v}));return render()}if(k==='sur')return mixUp();if(k==='surgo')return surGo();
   if(k==='ord'){const o=UI.ord,L=[pay(o.mine[i])].concat(o.riv.map(pay));return o.stop!=null?go2(o.stop,L):begin(L)}
   if(k==='shut'){if($('#jy .jy-over')){shut();return $('#jy .jy-map')?map():null}return act('title')}
   if(k==='card')return card(i);if(k==='play')return play(i);if(k==='market')return market();

@@ -86,20 +86,20 @@
 | Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
 | Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
 
-### Two more maps (2017, off by default): not started
+### Two more maps (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals (5 per map) | 10 | 0 | missing | BOOK |
-| Prizes (5 per map) | 10 | 0 | missing | BOOK |
+| Map boards | 2 | 2 | in | BOOK |
+| Goals (5 per map) | 10 | 10 | in | BOOK |
+| Prizes (5 per map) | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | missing |  |
-| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | missing |  |
-| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | missing |  |
-| Prize order | exception: the highest-rating prize is scored before the others | missing |  |
+| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | in | boxes-test.js x2: loading and taking back a move brings the right map |
+| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | in | boxes-test.js x2: a map without volcanoes or kept site |
+| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | in | boxes-test.js x2: the pole: 6 credits for a sea; heat spaces give heat |
+| Prize order | exception: the highest-rating prize is scored before the others | in | boxes-test.js x2: the rating prize looks at the rating alone |
 
 ### The sister planet (2017, off by default): not started
 
@@ -124,21 +124,21 @@
 | Solo goal | replaces: all four tracks must be full | missing |  |
 | Variants | adds: skip the government step; deal one new company each | missing |  |
 
-### Head start (2018, off by default): not started
+### Head start (2018, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Opener cards | 35 | 0 | missing | BOOK |
-| Project cards | 7 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
+| Opener cards | 35 | 35 | in | BOOK |
+| Project cards | 7 | 7 | in | BOOK |
+| Companies | 5 | 5 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: 4 openers dealt, keep 2 free, played after companies in player order | missing |  |
-| Wild tag | adds: chosen when used; nothing when played, not for prizes or scoring | missing |  |
-| Solo 14 generations | replaces: 12 generations with openers | missing |  |
-| Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | missing |  |
-| Use without openers | adds: projects and companies may be used alone | missing |  |
+| Set-up | adds: 4 openers dealt, keep 2 free, played after companies in player order | in | boxes-test.js x4: set-up: 4 openers dealt, 2 kept free |
+| Wild tag | adds: chosen when used; nothing when played, not for prizes or scoring | in | boxes-test.js x4: wild tag |
+| Solo 14 generations | replaces: 12 generations with openers | in | boxes-test.js x4: solo: 12 generations |
+| Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | in | boxes-test.js x4: solo: the other aim is a rating of 63 |
+| Use without openers | adds: projects and companies may be used alone | in | boxes-test.js x4: projects and companies without the openers |
 
 ### Moon outposts (2018, off by default): not started
 

@@ -1,5 +1,5 @@
 // The Journey measured: a sensible beginner (bot 'pbeg', test/jsim.js) plays every stage on the real engine, headless, seeded, on all cores.
-//   node journey-sim.js [games=100] [stops|extras|all]        win rate on Easy, Medium, Hard, points of the beginner and the best rival on Medium; writes journey-sim.json
+//   node journey-sim.js [games=100] [stops|extras|all|1,6,14]  win rate on Easy, Medium, Hard, points of the beginner and the best rival on Medium; writes journey-sim.json
 //   node journey-sim.js tune [games=100] [stops|extras|all]   finds how well the rivals must play for the wanted win rate and writes J_SKILL into src/journey.js
 //   node journey-sim.js perks [games=200]                     what each thing from the camp does to the win rate (nobody should start ahead)
 const {fork}=require('child_process'),os=require('os'),fs=require('fs'),J=require('./src/journey.js');
@@ -14,10 +14,11 @@ function run(j){if(!pool)pool=Array.from({length:Math.max(1,os.cpus().length)},(
   return new Promise(ok=>{queue.push([j,ok]);for(const p of pool)if(!p.job)next(p)})}
 function next(p){const q=queue.shift();if(!q)return;p.job=q[1];p.send(q[0])}
 function stop(){for(const p of pool||[])p.kill();pool=null}
-const pick=w=>J.J_STAGES.filter(s=>w==='all'||!w&&s.stop>=0||w==='stops'&&s.stop>=0||w==='extras'&&s.stop<0),pc=v=>String(Math.round(v*100)).padStart(3)+'%';
+const pick=w=>J.J_STAGES.filter(s=>/^\d/.test(w||'')?w.split(',').includes(String(s.id)):w==='all'||!w&&s.stop>=0||w==='stops'&&s.stop>=0||w==='extras'&&s.stop<0),pc=v=>String(Math.round(v*100)).padStart(3)+'%';
 async function measure(N,which){const rows=await Promise.all(pick(which).map(async st=>{const R=await Promise.all(J.J_LEVELS.map(level=>run({id:st.id,n:N,o:{level}})));return {id:st.id,stop:st.stop+1,win:R.map(r=>+r.win.toFixed(3)),me:Math.round(R[1].me),rival:Math.round(R[1].rival),rounds:+R[1].rounds.toFixed(1),dec:Math.round(R[1].dec),s3:+R[1].s3.toFixed(2)}}));
   for(const r of rows)console.log(`${r.stop?'stop '+String(r.stop).padStart(2):'      -'} #${String(r.id).padEnd(3)} ${J.J_STAGES[r.id-1].np}p  easy ${pc(r.win[0])}  medium ${pc(r.win[1])}  hard ${pc(r.win[2])}   points ${r.me}, rival ${r.rival}, rounds ${r.rounds}, 3 stars ${pc(r.s3)}   ${J.jGoalText(J.J_STAGES[r.id-1])}`);
-  fs.writeFileSync(__dirname+'/journey-sim.json',JSON.stringify({N,bot:'pbeg',rows})+'\n')}
+  const f=__dirname+'/journey-sim.json',old=fs.existsSync(f)?(JSON.parse(fs.readFileSync(f,'utf8')).rows||[]).filter(r=>Array.isArray(r.win)&&!rows.some(x=>x.id===r.id)):[];
+  fs.writeFileSync(f,JSON.stringify({bot:'pbeg',rows:old.concat(rows.map(r=>Object.assign({n:N},r))).sort((a,b)=>a.id-b.id)})+'\n')}
 // a curve through a few measured points, made to fall steadily; the skill where it crosses the wanted rate
 async function tune(N,which){const S=pick(which),T=J.J_SKILL.map(r=>r.slice()),X=[0,12,25,40,60,80,100];await Promise.all(S.map(async st=>{
     const y=(await Promise.all(X.map(skill=>run({id:st.id,n:N,from:5000,o:{skill}})))).map(r=>r.win*100);for(let k=0;k<3;k++)for(let i=0;i<y.length-1;i++)if(y[i]<y[i+1])y[i]=y[i+1]=(y[i]+y[i+1])/2;

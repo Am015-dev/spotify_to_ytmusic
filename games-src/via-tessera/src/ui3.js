@@ -15,7 +15,7 @@ function startGame(mode, o) {
   if (!isHuman(VT.sideToAct(G))) setTimeout(runAI, UI.fast ? 30 : 900);
 }
 // learn mode: one short line the first time each action comes up (8 words max)
-var TIPS = { 'arch-move': 'Steps = your carts and ships on the map', 'arch-build': 'Build next to your carts and ships', pref: 'Every house in the region makes one good', merc: 'Sell spare goods, buy what you need', buy: 'Each card adds points at the end', colo: 'More carts and ships, more steps', trib: 'Your played cards come back to hand', dipl: 'Use a rival’s last card as yours' };
+var TIPS = { 'arch-move': 'Steps = your carts and ships on the map', 'arch-build': 'Build next to your carts and ships', pref: 'Every house in the region makes one good', merc: 'Sell spare goods, buy what you need', buy: 'Each card adds points at the end', colo: 'More carts and ships, more steps', trib: 'Your played cards come back to hand', dipl: 'Use a rival’s last card as yours', forum: 'More cards taken back open more tiles' };
 function tip(t, a) { if (!UI.learn) return; banner(t, a || '#acts .btn'); }
 var _rp = renderPrompt;
 renderPrompt = function () { _rp(); if (UI.learn && G && G.pend && isHuman(VT.sideToAct(G)) && !UI.busy && TIPS[G.pend.h] && !UI.tipsSeen[G.pend.h]) { UI.tipsSeen[G.pend.h] = 1; UI.tipFor = { h: G.pend.h, t: TIPS[G.pend.h] }; setTimeout(function () { if (typeof placeFinger === 'function') placeFinger(); }, 40); } };
@@ -31,7 +31,7 @@ function showTitle() {
     '<button type="button" class="btn' + (has ? ' alt' : '') + '" id="tlearn">Learn to play</button>' +
     '<button type="button" class="btn alt" id="tvs">Play vs computer</button>' +
     '<div class="seg pick" role="group" aria-label="Players">' + [2, 3, 4, 5].map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>players</span></div>' +
-    '<p class="small tinfo">' + D.MAP_NAME[map] + ', ' + D.MAPS[map].PROVS.length + ' regions. ' + left + ' market cards. ' + boxLine() + '</p>' +
+    '<p class="small tinfo">' + D.mapName(map) + ', ' + D.MAPS[map].PROVS.length + ' regions. ' + left + ' market cards. ' + boxLine() + '</p>' +
     '<button type="button" class="btn alt" id="tbox">Boxes and maps</button>' +
     '<button type="button" class="btn alt" id="tlvl" aria-label="Rival level">Level: ' + UI.lvl[0].toUpperCase() + UI.lvl.slice(1) + ' \u25B8</button>' +
     '<button type="button" class="btn alt" id="thot">' + ['Two', 'Three', 'Four', 'Five'][UI.np - 2] + ' players, one device</button>' +
@@ -53,6 +53,8 @@ function showResult() {
   var sc = G.pl.map(function (p, i) { return VT.score(G, i); }), w = VT.winner(G), r = $('#result');
   var rows = D.GODS.map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
   rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
+  if (sc.some(function (s) { return s.by.bid; })) rows += '<tr><td><span class="gi">' + icon('scroll') + 'Bid for a tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.bid ? s.by.bid.pts : '–') + '</td>'; }).join('') + '</tr>';
+  if (G.forum) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Triumph tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.triumph ? s.by.triumph.pts : '–') + '</td>'; }).join('') + '</tr>';
   rows += '<tr class="tot"><td>Total</td>' + sc.map(function (s) { return '<td>' + s.total + '</td>'; }).join('') + '</tr>';
   var youWin = UI.mode !== 'hot' && w === 0;
   r.innerHTML = '<div class="panel"><h2>' + (UI.mode === 'hot' ? esc(G.pl[w].name) + ' wins!' : youWin ? 'You win!' : G.np > 2 ? esc(G.pl[w].name) + ' wins' : 'The rival wins') + '</h2>' +
@@ -101,10 +103,10 @@ function scoreTable() {
     '<p class="small">The game ends with the last market card or a 15th house. Whoever does it gets 7 points more.' + (UI.recaps && UI.recaps.some(Boolean) ? '<br>' + UI.recaps.filter(Boolean).map(esc).join('<br>') : '') + '</p>';
 }
 function showPlayer(i) {
-  var p = G.pl[i], goods = D.GOODS.map(function (g) { return '<span class="pg">' + gIcon(g) + ' ' + p.goods[g] + '</span>'; }).join(''), top = p.disc[p.disc.length - 1];
+  var p = G.pl[i], goods = VT.goodsOf(p).map(function (g) { return '<span class="pg">' + gIcon(g) + ' ' + p.goods[g] + '</span>'; }).join(''), top = p.disc[p.disc.length - 1];
   var facts = '<div class="pfacts"><span><b>' + VT.score(G, i).total + '</b> points now</span><span><b>' + p.coins + '</b> coins</span><span><b>' + p.houses.length + '/15</b> houses</span><span><b>' + VT.onBoard(p) + '</b> carts and ships on the map</span><span><b>' + p.hand.length + '</b> cards in hand</span></div><div class="pgoods">' + goods + '</div>';
   var pile = p.disc.length ? '<h3 class="ph">Played pile (top card is public)</h3><div class="mrow">' + p.disc.slice().reverse().map(function (id) { return cardHTML(id, '', 'tabindex="-1" disabled'); }).join('') + '</div>' : '<p class="small">Nothing played yet.</p>';
-  drawer(p.name, facts + pile + '<h3 class="ph">Points by patron</h3>' + scoreTable());
+  drawer(p.name, facts + ownTilesHTML(p) + pile + '<h3 class="ph">Points by patron</h3>' + scoreTable());
 }
 function showLog() { drawer('What happened', '<div class="rules">' + (G ? G.log.slice(-30).reverse().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') : '') + '</div>'); }
 function showRules() { $('#drawer').hidden = true; hideNote(); GXR.open(); }   // the book: rules.js
