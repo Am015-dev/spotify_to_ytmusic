@@ -37,10 +37,8 @@
       deck: DATA.birds.map(function (b) { return b.id; }), disc: [], tray: [null, null, null], bdeck: DATA.bonus.map(function (b) { return b.id; }), bdisc: [],
       feeder: [], goals: [], gres: [], pl: [], cubes: opts.cubes || CUBES.slice(), rounds: opts.rounds || 4, twist: opts.twist || null, tut: !!opts.tutorial, winner: null, final: null };
     shuffle(G, G.deck); shuffle(G, G.bdeck);
-    var gl = DATA.goals.map(function (g) { return g.id; }); shuffle(G, gl);
-    // never two goals of the same family-row in one game (keeps the four goals different)
-    var pick = []; gl.forEach(function (id) { if (pick.length < G.rounds && !pick.some(function (p) { return p.split('-')[0] === id.split('-')[0] && p.split('-')[0] !== 'nest'; })) pick.push(id); });
-    G.goals = opts.goals || pick;
+    G.goals = shuffle(G, DATA.tiles.slice()).slice(0, G.rounds).map(function (t) { return t[Math.floor(rnd(G) * 2)]; });   // 8 double-sided tiles: 4 of them, each on a random side
+    if (opts.goals) G.goals = opts.goals;
     opts.seats.forEach(function (s, i) {
       var p = { name: s.name, kind: s.kind || 'ai', lvl: s.lvl || 'normal', hand: [], food: food0(), bonus: [], board: [[], [], []], pink: false, cubes: 0, ready: false, offer: null, cardsUsed: 0 };
       if (p.kind === 'automa') { p.ready = true; p.auto = {}; }
@@ -155,7 +153,7 @@
   function endTurn(G) {
     var p = G.pl[G.cur];
     p.cubes--; refillTray(G);
-    G.q = null; G.work = [];
+    G.q = null; G.work = []; G.owe = 0;
     if (G.pl.every(function (x) { return x.cubes <= 0; })) { endRound(G); return; }
     var n = G.pl.length, s = G.cur;
     for (var k = 1; k <= n; k++) { var c = (s + k) % n; if (G.pl[c].cubes > 0) { G.cur = c; break; } }
@@ -168,6 +166,7 @@
     if (t.t === 'birds') return p.board[t.h].length;
     if (t.t === 'eggsIn') return p.board[t.h].reduce(function (a, s) { return a + s.eggs; }, 0);
     if (t.t === 'nestEgg') return bs.filter(function (x) { return nestIs(x.b, t.n) && x.s.eggs > 0; }).length;
+    if (t.t === 'eggsNest') return bs.reduce(function (a, x) { return a + (nestIs(x.b, t.n) ? x.s.eggs : 0); }, 0);
     if (t.t === 'sets') return Math.min.apply(null, [0, 1, 2].map(function (h) { return p.board[h].reduce(function (a, s) { return a + s.eggs; }, 0); }));
     if (t.t === 'total') return bs.length;
     return 0;
@@ -200,16 +199,19 @@
   function bonusHit(id, b, s) {
     var t = BON[id].test;
     if (t.t === 'ws') return t.lt ? b.ws < t.lt : b.ws > t.gt;
-    if (t.t === 'nestEgg') return nestIs(b, t.n) && (!s || s.eggs > 0);
+    if (t.t === 'nest') return nestIs(b, t.n);
     if (t.t === 'eats') return eats(b, t.f);
     if (t.t === 'only') return b.h === t.h;
     if (t.t === 'pts') return b.p <= t.le;
     if (t.t === 'eggs') return !s || s.eggs >= t.ge;
     if (t.t === 'power') return t.k.indexOf(b.pw) >= 0;
-    return false;
+    if (t.t === 'wild') return b.c.indexOf('*') >= 0;
+    if (t.t === 'single') return b.c.length === 1;
+    if (t.t === 'word') return t.w.indexOf(b.n.split(' ')[0]) >= 0;
+    return false;   // 'rows' and 'hand' count the table, not a bird
   }
   function bonusScore(p, id) {
-    var bc = BON[id], n = birds(p).filter(function (x) { return bonusHit(id, x.b, x.s); }).length;
+    var bc = BON[id], n = bc.test.t === 'rows' ? Math.min(p.board[0].length, p.board[1].length, p.board[2].length) : bc.test.t === 'hand' ? (p.hand || []).length : birds(p).filter(function (x) { return bonusHit(id, x.b, x.s); }).length;
     if (typeof bc.sc === 'string') return { n: n, pts: n * (+bc.sc) };
     var pts = 0; bc.sc.forEach(function (tier) { if (n >= tier[0]) pts = tier[1]; });
     return { n: n, pts: pts };
@@ -242,7 +244,10 @@
     while (!G.q && G.phase === 'play') {
       if (++guard > 500) throw new Error('work loop');
       var t = G.work.shift();
-      if (!t) { endTurn(G); return; }
+      if (!t) {   // the end of the turn: first the cards a power told you to discard now
+        if (G.owe > 0 && G.pl[G.cur].hand.length) { G.q = { seat: G.cur, h: 'toss', d: { n: G.owe } }; return; }
+        endTurn(G); return;
+      }
       doTask(G, t);
     }
   }
@@ -261,10 +266,11 @@
         break;
       }
       case 'egg': {
-        if (t.n <= 0 || eggSpace(p) <= 0) { if (t.n > 0) log(G, nameOf(G, t.seat) + ' has no room for more eggs.'); break; }
-        G.q = { seat: t.seat, h: 'egg', d: { n: t.n, nest: t.nest || null } };
+        if (t.n <= 0 || !birds(p).some(function (x) { return x.s.eggs < x.b.e && (!t.nest || nestIs(x.b, t.nest)); })) { if (t.n > 0) log(G, nameOf(G, t.seat) + ' has no room for more eggs.'); break; }
+        G.q = { seat: t.seat, h: 'egg', d: { n: t.n, nest: t.nest || null, id: t.id } };
         break;
       }
+      case 'pick': { if (t.opts.length) G.q = { seat: t.seat, h: 'pwPick', d: { opts: t.opts, last: t.last, id: t.id } }; break; }
       case 'draw': { if (t.n <= 0) break; if (!G.tray.some(Boolean) && !G.deck.length && !G.disc.length) { log(G, 'No cards left to draw.'); break; } G.q = { seat: t.seat, h: 'draw', d: { n: t.n } }; break; }
       case 'browns': {
         var row = p.board[t.h], list = [];
@@ -287,7 +293,7 @@
   function power(id) {
     var b = B[id], k = b.pw, x = b.x || [];
     if (!k) return { col: null, txt: 'No power. A sturdy bird worth its points.' };
-    var col = k[0] === 'w' ? 'white' : k[0] === 'p' ? 'pink' : 'brown';
+    var col = /^w[A-Z]/.test(k) ? 'white' : /^p[A-Z]/.test(k) ? 'pink' : 'brown';
     var T = {
       gainF: 'Gain 1 ' + FN[x[0]] + ' from the birdfeeder, if there is one.',
       gainS: 'Gain 1 ' + FN[x[0]] + ' from the supply.',
@@ -305,6 +311,21 @@
       allFood: 'Every player gains 1 ' + FN[x[0]] + ' from the supply.',
       allDraw: 'Every player draws 1 card from the deck.',
       trade: 'Discard 1 egg from another of your birds to draw 2 cards.',
+      eggFood: 'Discard 1 egg from another of your birds to gain ' + (x[0] === '2' ? 'any 2 food' : '1 food of your choice') + ' from the supply.',
+      payTuck: 'Pay 1 ' + FN[x[0]] + ' to tuck the top 2 cards of the deck behind this bird.',
+      swap: 'Swap 1 of your food for 1 food of your choice from the supply.',
+      either: 'Gain 1 ' + FN[x[0]] + ' or 1 ' + FN[x[1]] + ' from the supply.',
+      pickF: 'Take 1 die of your choice from the birdfeeder.',
+      layAny: 'Lay 1 egg on any of your birds.',
+      layAll: 'Every player lays 1 egg on one of their birds with a ' + NESTN[x[0]] + ' nest. You then lay 1 more.',
+      share: 'Every player takes 1 die from the birdfeeder. You choose who goes first.',
+      fewest: 'Whoever has the fewest birds in their ' + HABS['FGW'.indexOf(x[0])] + (x[1] === 'card' ? ' draws 1 card.' : ' gains 1 ' + FN[x[1]] + ' from the supply.') + ' Ties all count.',
+      fan: 'Turn up 1 card per player, plus 1. Starting with you, everyone picks 1. You also get the last one.',
+      sift: 'Draw 2 cards. At the end of your turn, discard 1 card from your hand.',
+      roam: 'If this is the last bird in its row, you may move it to another habitat it lives in.',
+      echo: 'Use the brown power of another bird in this row once more.',
+      mimic: 'Use a brown power from the ' + HABS['FGW'.indexOf(x[0])] + ' of the player after you, as if this bird had it.',
+      pHunt: 'Between your turns, once: when another player\'s hunting power succeeds, take 1 die from the birdfeeder.',
       wDraw: 'When played: draw ' + x[0] + ' card' + (x[0] > 1 ? 's' : '') + '.',
       wFood: 'When played: gain ' + x[1] + ' ' + FN[x[0]] + ' from the supply.',
       wLaySelf: 'When played: lay ' + x[0] + ' eggs on this bird.',
@@ -321,12 +342,14 @@
   function cell(G, seat, h, c) { return G.pl[seat].board[h][c]; }
   function brown(G, t) {
     var p = G.pl[t.seat], s = cell(G, t.seat, t.h, t.c); if (!s) return;
-    var pw = power(s.id), x = pw.x, ev = { k: 'pw', seat: t.seat, h: t.h, c: t.c, id: s.id, txt: '' };
+    var pw = power(t.as || s.id), x = pw.x, ev = { k: 'pw', seat: t.seat, h: t.h, c: t.c, id: s.id, txt: '' };   // t.as: a copied power, used as this bird's own
+    var ask = function (h, d) { G.q = { seat: t.seat, h: h, d: Object.assign({ h: t.h, c: t.c, k: pw.k, id: s.id, as: t.as }, d) }; fx(G, { k: 'pwAsk', seat: t.seat, h: t.h, c: t.c, id: s.id }); };
     var has = function (f) { return G.feeder.some(function (d) { return d === f || (d === 'gs' && (f === 'grub' || f === 'seed')); }); };
     var prep = function (f) { if (!G.feeder.length || (allSame(G) && !has(f))) rollAll(G); };
     var take = function (f) { prep(f); var i = G.feeder.findIndex(function (d) { return d === f || (d === 'gs' && (f === 'grub' || f === 'seed')); }); if (i < 0) return false; G.feeder.splice(i, 1); if (!G.feeder.length) rollAll(G); return true; };
     // every brown power is optional ("may"); the game asks only when skipping can help you: a power that also feeds other players
-    if ((pw.k === 'allFood' || pw.k === 'allDraw') && !t.ok && G.pl.some(function (q, i) { return i !== t.seat && !q.auto; })) { G.q = { seat: t.seat, h: 'pwMay', d: { h: t.h, c: t.c, k: pw.k } }; fx(G, { k: 'pwAsk', seat: t.seat, h: t.h, c: t.c, id: s.id }); return; }
+    var low = pw.k === 'fewest' ? fewestIn(G, 'FGW'.indexOf(x[0])) : [];
+    if (!t.ok && ((['allFood', 'allDraw', 'layAll', 'fan'].indexOf(pw.k) >= 0 && G.pl.some(function (q, i) { return i !== t.seat && !q.auto; })) || low.some(function (i) { return i !== t.seat; }) || (pw.k === 'payTuck' && p.food[x[0]] > 0))) { ask('pwMay'); return; }
     switch (pw.k) {
       case 'gainF': if (take(x[0])) { p.food[x[0]]++; ev.txt = '+1 ' + x[0]; ev.f = x[0]; } else ev.txt = 'no ' + x[0] + ' in the feeder'; break;
       case 'gainS': p.food[x[0]]++; ev.txt = '+1 ' + x[0]; ev.f = x[0]; break;
@@ -336,19 +359,44 @@
       case 'laySelf': if (s.eggs < B[s.id].e) { s.eggs++; ev.txt = '+1 egg'; ev.egg = 1; } else ev.txt = 'nest full'; break;
       case 'layNest': { var n = 0; birds(p).forEach(function (y) { if (nestIs(y.b, x[0]) && y.s.eggs < y.b.e) { y.s.eggs++; n++; } }); ev.txt = '+' + n + ' egg' + (n === 1 ? '' : 's'); ev.egg = n; break; }
       case 'draw1': { var d1 = drawCard(G); if (d1) { p.hand.push(d1); ev.txt = 'drew a card'; ev.card = 1; } break; }
-      case 'hunt': { var top = drawCard(G); if (top) { if (B[top].ws < +x[0]) { s.tuck++; ev.txt = 'caught it! (' + B[top].ws + ' cm)'; ev.tuck = 1; } else { G.disc.push(top); ev.txt = 'missed (' + B[top].ws + ' cm)'; } ev.seen = top; } break; }
-      case 'huntDie': { var out = 5 - G.feeder.length, hit = false, faces = []; for (var k = 0; k < out; k++) { var fc = FACES[Math.floor(rnd(G) * 6)]; faces.push(fc); if (fc === x[0] || (fc === 'gs' && (x[0] === 'grub' || x[0] === 'seed'))) hit = true; } if (hit) { s.cache++; ev.txt = 'caught a ' + x[0] + '!'; ev.f = x[0]; } else ev.txt = out ? 'no luck' : 'no dice to roll'; ev.faces = faces; break; }
+      case 'hunt': { var top = drawCard(G); if (top) { if (B[top].ws < +x[0]) { s.tuck++; queuePinks(G, t.seat, 'hunt'); ev.txt = 'caught it! (' + B[top].ws + ' cm)'; ev.tuck = 1; } else { G.disc.push(top); ev.txt = 'missed (' + B[top].ws + ' cm)'; } ev.seen = top; } break; }
+      case 'huntDie': { var out = 5 - G.feeder.length, hit = false, faces = []; for (var k = 0; k < out; k++) { var fc = FACES[Math.floor(rnd(G) * 6)]; faces.push(fc); if (fc === x[0] || (fc === 'gs' && (x[0] === 'grub' || x[0] === 'seed'))) hit = true; } if (hit) { s.cache++; queuePinks(G, t.seat, 'hunt'); ev.txt = 'caught a ' + x[0] + '!'; ev.f = x[0]; } else ev.txt = out ? 'no luck' : 'no dice to roll'; ev.faces = faces; break; }
       case 'allFood': G.pl.forEach(function (q) { if (!q.auto) q.food[x[0]]++; }); ev.txt = 'everyone +1 ' + x[0]; ev.f = x[0]; break;
       case 'allDraw': G.pl.forEach(function (q) { if (!q.auto) { var c2 = drawCard(G); if (c2) q.hand.push(c2); } }); ev.txt = 'everyone draws 1'; ev.card = 1; break;
       case 'tuckDraw': case 'tuckEgg': case 'tuckFood':
-        if (p.hand.length) { G.q = { seat: t.seat, h: 'pwTuck', d: { h: t.h, c: t.c, k: pw.k, x: x } }; fx(G, { k: 'pwAsk', seat: t.seat, h: t.h, c: t.c, id: s.id }); return; }
+        if (p.hand.length) { G.q = { seat: t.seat, h: 'pwTuck', d: { h: t.h, c: t.c, k: pw.k, x: x, id: s.id } }; fx(G, { k: 'pwAsk', seat: t.seat, h: t.h, c: t.c, id: s.id }); return; }
         ev.txt = 'no card to tuck'; break;
       case 'trade':
         if (eggSources(p, 1, { h: t.h, c: t.c })) { G.q = { seat: t.seat, h: 'pwTrade', d: { h: t.h, c: t.c } }; fx(G, { k: 'pwAsk', seat: t.seat, h: t.h, c: t.c, id: s.id }); return; }
         ev.txt = 'no egg to spend'; break;
+      case 'eggFood':
+        if (eggSources(p, 1, { h: t.h, c: t.c })) { ask('pwTrade', { n: +x[0] }); return; }
+        ev.txt = 'no egg to spend'; break;
+      case 'payTuck': if (t.ok && p.food[x[0]] > 0) { p.food[x[0]]--; for (var pt = 0; pt < 2; pt++) if (drawCard(G)) { s.tuck++; ev.tuck = (ev.tuck || 0) + 1; } ev.txt = 'paid 1 ' + x[0] + ', tucked ' + (ev.tuck || 0); } else ev.txt = 'no ' + x[0] + ' to pay'; break;
+      case 'swap': if (foodN(p)) { ask('pwGive'); return; } ev.txt = 'no food to swap'; break;
+      case 'either': ask('pwGain', { opts: x, n: 1 }); return;
+      case 'pickF': G.work.unshift({ k: 'die', seat: t.seat, n: 1 }); ev.txt = 'takes 1 die'; break;
+      case 'layAny': if (eggSpace(p) > 0) { G.work.unshift({ k: 'egg', seat: t.seat, n: 1 }); ev.txt = 'lays 1 egg on any bird'; } else ev.txt = 'nests full'; break;
+      case 'layAll': G.work = seatsFrom(G, t.seat).map(function (i) { return { k: 'egg', seat: i, n: 1, nest: x[0], id: s.id }; }).concat([{ k: 'egg', seat: t.seat, n: 1, nest: x[0], id: s.id }], G.work); ev.txt = 'everyone lays 1 egg on a ' + x[0] + ' nest'; break;
+      case 'share': if (seatsFrom(G, t.seat).length > 1) { ask('pwStart'); return; } G.work.unshift({ k: 'die', seat: t.seat, n: 1 }); ev.txt = 'takes 1 die'; break;
+      case 'fewest': low.forEach(function (i) { if (x[1] === 'card') { var fc2 = drawCard(G); if (fc2) G.pl[i].hand.push(fc2); } else G.pl[i].food[x[1]]++; }); ev.txt = low.map(function (i) { return nameOf(G, i); }).join(' and ') + (x[1] === 'card' ? ' +1 card' : ' +1 ' + x[1]); break;
+      case 'fan': { var op = []; for (var fi = 0; fi <= G.pl.length; fi++) { var oc = drawCard(G); if (oc) op.push(oc); }
+        var ord = seatsFrom(G, t.seat, true), at = ord.shift(); G.work.unshift({ k: 'pick', seat: at, opts: op, last: ord.concat([t.seat]), id: s.id }); ev.txt = 'turns up ' + op.length + ' cards'; break; }
+      case 'sift': { var sn = 0; for (var si = 0; si < 2; si++) { var sc = drawCard(G); if (sc) { p.hand.push(sc); sn++; } } G.owe = (G.owe || 0) + 1; ev.txt = 'drew ' + sn + ', discards 1 later'; ev.card = sn; break; }
+      case 'roam': { var to = roamTo(G, t.seat, t.h, t.c); if (to.length) { ask('pwMove', { opts: to }); return; } ev.txt = 'stays'; break; }
+      case 'echo': case 'mimic': { var cp = copyable(G, t.seat, t.h, t.c, pw); if (cp.length) { ask('pwCopy', { opts: cp }); return; } ev.txt = 'no power to copy'; break; }
     }
     log(G, nameOf(G, t.seat) + ': ' + B[s.id].n + ' - ' + ev.txt + '.');
     fx(G, ev);
+  }
+  function seatsFrom(G, seat, all) { return G.pl.map(function (q, i) { return (seat + i) % G.pl.length; }).filter(function (i) { return all || !G.pl[i].auto; }); }   // in turn order; the solo rival has no birds, food or hand
+  function fewestIn(G, h) { var s = seatsFrom(G, 0), lo = Math.min.apply(null, s.map(function (i) { return G.pl[i].board[h].length; })); return s.filter(function (i) { return G.pl[i].board[h].length === lo; }); }
+  function roamTo(G, seat, h, c) { var p = G.pl[seat]; if (c !== p.board[h].length - 1) return []; return [0, 1, 2].filter(function (n) { return n !== h && p.board[n].length < 5 && B[p.board[h][c].id].h.indexOf(HK[n]) >= 0; }); }
+  // the brown powers a copying bird may use: echo = its own row, mimic = one habitat of the player after you. Copying birds never copy each other.
+  function copyable(G, seat, h, c, pw) {
+    var own = pw.k === 'echo', q = G.pl[own ? seat : (seat + 1) % G.pl.length], qh = own ? h : 'FGW'.indexOf(pw.x[0]);
+    if (!own && q === G.pl[seat]) return [];
+    return q.board[qh].map(function (s, i) { return { c: i, id: s.id }; }).filter(function (o) { var w = power(o.id); return w.col === 'brown' && ['echo', 'mimic'].indexOf(w.k) < 0 && !(own && o.c === c); });
   }
   function white(G, t) {
     var p = G.pl[t.seat], s = cell(G, t.seat, t.h, t.c); if (!s) return;
@@ -376,7 +424,7 @@
       if (seat === actor || q.auto) return;
       birds(q).forEach(function (x) {
         var pw = power(x.s.id); if (pw.col !== 'pink' || x.s.pk) return;
-        if (kind === 'all' || (pw.k === 'pEgg' && kind === 'eggs') || (pw.k === 'pFood' && kind === 'food') || (pw.k === 'pTuck' && kind === 'play' && 'FGW'.indexOf(pw.x[0]) === hab)) G.work.push({ k: 'pink', seat: seat, h: x.h, c: x.c });   // each pink bird: once between its owner's turns
+        if (kind === 'all' || (pw.k === 'pEgg' && kind === 'eggs') || (pw.k === 'pFood' && kind === 'food') || (pw.k === 'pHunt' && kind === 'hunt') || (pw.k === 'pTuck' && kind === 'play' && 'FGW'.indexOf(pw.x[0]) === hab)) G.work.push({ k: 'pink', seat: seat, h: x.h, c: x.c });   // each pink bird: once between its owner's turns
       });
     });
   }
@@ -386,6 +434,7 @@
     if (pw.k === 'pEgg') { if (s.eggs < B[s.id].e) { s.eggs++; ev.txt = '+1 egg'; ev.egg = 1; } else return; }
     if (pw.k === 'pFood') { q.food[pw.x[0]]++; ev.txt = '+1 ' + pw.x[0]; ev.f = pw.x[0]; }
     if (pw.k === 'pTuck') { if (drawCard(G)) { s.tuck++; ev.txt = 'tucked a card'; ev.tuck = 1; } else return; }
+    if (pw.k === 'pHunt') { G.work.unshift({ k: 'die', seat: t.seat, n: 1 }); ev.txt = 'takes 1 die'; }
     s.pk = true;
     log(G, nameOf(G, t.seat) + ' (between turns): ' + B[s.id].n + ' - ' + ev.txt + '.');
     fx(G, ev);
@@ -403,9 +452,9 @@
     { r: ['E1+', 'E1', 'E1', 'P-'] }, { r: ['E1', 'F:xrbgsf', 'D-', 'E2K'] }, { r: ['F:sgfrbx-', 'PK', 'E1+', 'F:rxbsgf'] }, { r: ['F:fsbgrx', 'E1+', 'F:gbxsrf', 'D+'] }];
   var AUTO_XP = { r: ['E1+', 'D+', 'F:rbgfsx+', 'P+'] };
   var AUTO_DOWN = { easy: 3, normal: 4, hard: 5 };
-  var AUTO_BASE = { birds: [0, 1, 1, 2], eggsIn: [0, 1, 1, 2], nestEgg: [0, 0, 1, 1], sets: [0, 0, 0, 0], total: [1, 2, 3, 4] };   // lowest count it ever has, by round
+  var AUTO_BASE = { birds: [0, 1, 1, 2], eggsIn: [0, 1, 1, 2], nestEgg: [0, 0, 1, 1], sets: [0, 0, 0, 0], total: [1, 2, 3, 4], eggsNest: [0, 1, 1, 2] };   // lowest count it ever has, by round
   var FKEY = { g: 'grub', s: 'seed', f: 'fish', b: 'berry', r: 'rodent', x: 'gs' };
-  var AUTO_BONUS_OK = ['ws', 'eats', 'only', 'pts', 'power'];   // bonus tests about the bird card itself (egg ones are skipped)
+  var AUTO_BONUS_OK = ['ws', 'eats', 'only', 'pts', 'power', 'nest', 'wild', 'single', 'word'];   // bonus tests about the bird card itself (egg ones are skipped)
   function autoSetup(G, p, lvl) {
     p.auto = { deck: [], all: AUTO_CARDS.map(function (c, i) { return i; }).concat(lvl === 'hard' ? ['xp'] : []), birds: [], down: [], eggs: 0, tuck: 0, marks: 0, gpts: 0, bonus: null, last: null };
     var k = G.bdeck.findIndex(function (id) { return AUTO_BONUS_OK.indexOf(BON[id].test.t) >= 0; });
@@ -419,14 +468,7 @@
     a.deck = shuffle(G, a.all.slice()); a.marks = 0;
   }
   function autoFits(G, p, id) {
-    if (!p.auto.bonus) return false;
-    var t = BON[p.auto.bonus].test, b = B[id];
-    if (t.t === 'ws') return t.lt ? b.ws < t.lt : b.ws > t.gt;
-    if (t.t === 'eats') return eats(b, t.f);
-    if (t.t === 'only') return b.h === t.h;
-    if (t.t === 'pts') return b.p <= t.le;
-    if (t.t === 'power') return t.k.indexOf(b.pw) >= 0;
-    return false;
+    return !!p.auto.bonus && bonusHit(p.auto.bonus, B[id], null);
   }
   function autoDown(G, a) { var id = drawCard(G); if (id) a.down.push(id); return id; }
   function autoTurn(G, seat) {
@@ -495,6 +537,13 @@
       case 'draw': G.tray.forEach(function (id, i) { if (id) o.push({ t: 'tray', i: i }); }); if (G.deck.length || G.disc.length) o.push({ t: 'deck' }); return o;
       case 'pwTuck': p.hand.forEach(function (id, i) { o.push({ t: 'tuck', i: i }); }); o.push({ t: 'skip' }); return o;
       case 'pwMay': return [{ t: 'use' }, { t: 'skip' }];
+      case 'pwGive': FOODS.forEach(function (f) { if (p.food[f] > 0) o.push({ t: 'give', f: f }); }); o.push({ t: 'skip' }); return o;
+      case 'pwGain': q.d.opts.forEach(function (f) { o.push({ t: 'gain', f: f }); }); return o;
+      case 'pwStart': seatsFrom(G, seat).forEach(function (i) { o.push({ t: 'start', s: i }); }); o.push({ t: 'skip' }); return o;
+      case 'pwPick': q.d.opts.forEach(function (id, i) { o.push({ t: 'pick', i: i }); }); return o;
+      case 'pwMove': q.d.opts.forEach(function (h) { o.push({ t: 'move', h: h }); }); o.push({ t: 'skip' }); return o;
+      case 'pwCopy': q.d.opts.forEach(function (x, i) { o.push({ t: 'copy', i: i }); }); o.push({ t: 'skip' }); return o;
+      case 'toss': p.hand.forEach(function (id, i) { o.push({ t: 'toss', i: i }); }); return o;
       case 'pwTrade': birds(p).forEach(function (x) { if (x.s.eggs > 0 && !(x.h === q.d.h && x.c === q.d.c)) o.push({ t: 'trade', h: x.h, c: x.c }); }); o.push({ t: 'skip' }); return o;
       case 'play2': playable(G, seat, q.d.hab).forEach(function (x) { x.inf.pays.forEach(function (pay) { o.push({ t: 'play', i: x.i, id: x.id, h: x.h, pay: pay }); }); }); o.push({ t: 'skip' }); return o;
       case 'bonusPick': q.d.opts.forEach(function (id, i) { o.push({ t: 'pickb', i: i }); }); return o;
@@ -596,7 +645,7 @@
       }
       case 'pwMay': {
         G.q = null;
-        if (m.t === 'use') G.work.unshift({ k: 'pw', seat: seat, h: q.d.h, c: q.d.c, ok: 1 });
+        if (m.t === 'use') G.work.unshift({ k: 'pw', seat: seat, h: q.d.h, c: q.d.c, ok: 1, as: q.d.as });
         else { var ms = p.board[q.d.h][q.d.c]; log(G, nameOf(G, seat) + ': ' + B[ms.id].n + ' - skipped.'); fx(G, { k: 'pw', seat: seat, h: q.d.h, c: q.d.c, id: ms.id, txt: 'skipped' }); }
         run(G); return { ok: true };
       }
@@ -604,10 +653,41 @@
         var ts = p.board[q.d.h][q.d.c], ev2 = { k: 'pw', seat: seat, h: q.d.h, c: q.d.c, id: ts.id };
         if (m.t === 'trade') {
           var src = p.board[m.h] && p.board[m.h][m.c]; if (!src || !src.eggs || (m.h === q.d.h && m.c === q.d.c)) return err('bad egg');
-          src.eggs--; for (var k = 0; k < 2; k++) { var cc = drawCard(G); if (cc) p.hand.push(cc); } ev2.txt = '1 egg for 2 cards'; ev2.card = 2;
+          src.eggs--;
+          if (q.d.k === 'eggFood') { log(G, nameOf(G, seat) + ': ' + B[ts.id].n + ' - pays 1 egg.'); fx(G, Object.assign(ev2, { txt: 'pays 1 egg' })); G.q = { seat: seat, h: 'pwGain', d: { h: q.d.h, c: q.d.c, id: ts.id, k: q.d.k, opts: FOODS, n: q.d.n } }; return { ok: true }; }
+          for (var k = 0; k < 2; k++) { var cc = drawCard(G); if (cc) p.hand.push(cc); } ev2.txt = '1 egg for 2 cards'; ev2.card = 2;
         } else ev2.txt = 'skipped';
         log(G, nameOf(G, seat) + ': ' + B[ts.id].n + ' - ' + ev2.txt + '.'); fx(G, ev2);
         G.q = null; run(G); return { ok: true };
+      }
+      case 'pwGive': case 'pwGain': case 'pwStart': case 'pwMove': case 'pwCopy': {
+        var ns = p.board[q.d.h][q.d.c], e3 = { k: 'pw', seat: seat, h: q.d.h, c: q.d.c, id: ns.id, txt: 'skipped' };
+        if (!validMoves(G, seat).some(function (v) { return v.t === m.t && v.f === m.f && v.s === m.s && v.h === m.h && v.i === m.i; })) return err('bad choice');
+        G.q = null;
+        if (m.t === 'give') { p.food[m.f]--; e3.txt = 'gives 1 ' + m.f; G.q = { seat: seat, h: 'pwGain', d: Object.assign({}, q.d, { opts: FOODS.filter(function (f) { return f !== m.f; }), n: 1 }) }; }
+        if (m.t === 'gain') { p.food[m.f]++; e3.txt = '+1 ' + m.f; e3.f = m.f; if (q.d.n > 1) G.q = { seat: seat, h: 'pwGain', d: Object.assign({}, q.d, { n: q.d.n - 1 }) }; }
+        if (m.t === 'start') { G.work = seatsFrom(G, m.s).map(function (i) { return { k: 'die', seat: i, n: 1, src: 'share' }; }).concat(G.work); e3.txt = 'everyone takes 1 die, ' + nameOf(G, m.s) + ' first'; }
+        if (m.t === 'move') { p.board[q.d.h].pop(); p.board[m.h].push(ns); e3.h = m.h; e3.c = p.board[m.h].length - 1; e3.moved = 1; e3.txt = 'moves to the ' + HABS[m.h]; }
+        if (m.t === 'copy') { var tg = q.d.opts[m.i]; e3.txt = 'copies ' + B[tg.id].n; G.work.unshift(q.d.k === 'echo' ? { k: 'pw', seat: seat, h: q.d.h, c: tg.c } : { k: 'pw', seat: seat, h: q.d.h, c: q.d.c, as: tg.id }); }
+        log(G, nameOf(G, seat) + ': ' + B[ns.id].n + ' - ' + e3.txt + '.'); fx(G, e3);
+        if (!G.q) run(G); return { ok: true };
+      }
+      case 'pwPick': {
+        var got = q.d.opts[m.i]; if (m.t !== 'pick' || !got) return err('pick a card');
+        var rest = q.d.opts.filter(function (x, i) { return i !== m.i; }), nx = q.d.last.slice(); G.q = null;
+        takeCard(seat, got);
+        while (rest.length && nx.length && (nx.length === 1 || G.pl[nx[0]].auto)) {   // the last card needs no question; the solo rival removes the best one
+          var ns2 = nx.shift(), bi = 0; rest.forEach(function (x, i) { if (B[x].p > B[rest[bi]].p) bi = i; });
+          var cd2 = rest.splice(bi, 1)[0]; if (G.pl[ns2].auto) G.disc.push(cd2); else takeCard(ns2, cd2);
+        }
+        rest.forEach(function (x) { if (!nx.length) G.disc.push(x); });
+        if (rest.length && nx.length) G.work.unshift({ k: 'pick', seat: nx.shift(), opts: rest, last: nx, id: q.d.id });
+        run(G); return { ok: true };
+      }
+      case 'toss': {
+        if (m.t !== 'toss' || !(m.i >= 0 && m.i < p.hand.length)) return err('pick a hand card');
+        var tc = p.hand.splice(m.i, 1)[0]; G.disc.push(tc); G.owe--;
+        log(G, nameOf(G, seat) + ' discards a card.'); G.q = null; run(G); return { ok: true };
       }
       case 'play2': {
         if (m.t === 'skip') { G.q = null; run(G); return { ok: true }; }
@@ -621,6 +701,7 @@
       }
     }
     return err('bad move');
+    function takeCard(i, id) { G.pl[i].hand.push(id); log(G, nameOf(G, i) + ' takes ' + B[id].n + '.'); fx(G, { k: 'card', seat: i, from: 'fan', id: id }); }
   }
   function doPlay(G, seat, m, onlyHab) {
     var p = G.pl[seat], id = p.hand[m.i];

@@ -6,7 +6,7 @@
   'use strict';
   var PP = root.PP || require('./engine.js');
   var B = PP.B, FOODS = PP.FOODS;
-  var PWV = { gainF: .75, gainS: .9, cacheS: 1, cacheF: .8, tuckDraw: .9, tuckEgg: 1.1, tuckFood: 1, flock: 1, laySelf: .9, layNest: 1.4, draw1: .55, hunt: .5, huntDie: .45, allFood: .6, allDraw: .4, trade: .5 };
+  var PWV = { gainF: .75, gainS: .9, cacheS: 1, cacheF: .8, tuckDraw: .9, tuckEgg: 1.1, tuckFood: 1, flock: 1, laySelf: .9, layNest: 1.4, draw1: .55, hunt: .5, huntDie: .45, allFood: .6, allDraw: .4, trade: .5, roam: .15, echo: .8, mimic: .7, share: .45, fewest: .45, swap: .3, eggFood: .3, payTuck: .9, fan: 1, sift: .75, layAll: 1.5, layAny: 1, either: .95, pickF: .85 };
   var AIW = { eng: .6, row: .25, kk: 2.5 }, EASY_RND = .3;   // hard's tuned weights (tuned by ai-gate duels)
   function turnsLeft(G, seat) { var t = G.pl[seat].cubes; for (var r = G.round + 1; r < G.rounds; r++) t += G.cubes[r]; return t; }
   function need(G, seat) {   // how much each food is wanted by the birds in hand (missing food weighs more)
@@ -60,8 +60,8 @@
         var gid = G.goals[G.round], gt = gid && PP.GOL[gid].test;
         return best(mv, function (m) {
           var s = p.board[m.h][m.c], b = B[s.id], v = (b.e - s.eggs) * .05;
-          if (gt && ((gt.t === 'eggsIn' && gt.h === m.h) || (gt.t === 'nestEgg' && PP.nestIs(b, gt.n) && s.eggs === 0) || (gt.t === 'sets'))) v += 1;
-          p.bonus.forEach(function (bid) { var t = PP.BON[bid].test; if (t.t === 'nestEgg' && PP.nestIs(b, t.n) && s.eggs === 0) v += 1; if (t.t === 'eggs' && s.eggs + 1 >= t.ge) v += .8; });
+          if (gt && ((gt.t === 'eggsIn' && gt.h === m.h) || (gt.t === 'nestEgg' && PP.nestIs(b, gt.n) && s.eggs === 0) || (gt.t === 'eggsNest' && PP.nestIs(b, gt.n)) || (gt.t === 'sets'))) v += 1;
+          p.bonus.forEach(function (bid) { var t = PP.BON[bid].test; if (t.t === 'eggs' && s.eggs + 1 >= t.ge) v += .8; });
           if (PP.power(s.id).k === 'laySelf') v -= .2;
           return v + Math.random() * .05;
         });
@@ -84,9 +84,24 @@
         var w = best(mv.filter(function (m) { return m.t === 'tuck'; }), function (m) { return -cardVal(G, seat, p.hand[m.i], T); });
         return cardVal(G, seat, p.hand[w.i], T) < 1.6 || p.hand.length > 5 ? w : { t: 'skip' };
       }
-      case 'pwMay': return { t: 'use' };
+      case 'pwMay': {
+        var foes = G.pl.some(function (x, i) { return i !== seat && !x.auto; });
+        if (q.d.k === 'payTuck') return { t: p.food[PP.power(q.d.as || q.d.id).x[0]] > 1 || T < 5 || need(G, seat)[PP.power(q.d.as || q.d.id).x[0]] < .7 ? 'use' : 'skip' };
+        if (q.d.k === 'fewest' && foes) { var hh = 'FGW'.indexOf(PP.power(q.d.as || q.d.id).x[0]), mn = Math.min.apply(null, G.pl.map(function (x) { return x.auto ? 9 : x.board[hh].length; })); return { t: p.board[hh].length === mn ? 'use' : 'skip' }; }
+        return { t: 'use' };
+      }
+      case 'pwGive': {
+        var ng = need(G, seat), gv = best(mv.filter(function (m) { return m.t === 'give'; }), function (m) { return (p.food[m.f] > 1 ? .4 : 0) - ng[m.f]; }), top = Math.max.apply(null, FOODS.map(function (f) { return p.food[f] ? 0 : ng[f]; }));
+        return top > ng[gv.f] + .1 ? gv : { t: 'skip' };
+      }
+      case 'pwGain': { var nn = need(G, seat); return best(mv, function (m) { return nn[m.f]; }); }
+      case 'pwStart': return mv.find(function (m) { return m.s === seat; }) || { t: 'skip' };
+      case 'pwPick': return best(mv, function (m) { return cardVal(G, seat, q.d.opts[m.i], T) + B[q.d.opts[m.i]].p * .01; });
+      case 'pwMove': return best(mv.filter(function (m) { return m.t === 'move'; }).concat([{ t: 'skip' }]), function (m) { return m.t === 'skip' ? p.board[q.d.h].length - .5 : p.board[m.h].length; });
+      case 'pwCopy': return best(mv.filter(function (m) { return m.t === 'copy'; }), function (m) { return PWV[PP.power(q.d.opts[m.i].id).k] || .3; });
+      case 'toss': return best(mv, function (m) { return -cardVal(G, seat, p.hand[m.i], T); });
       case 'pwTrade': {
-        if (T < 5 || p.hand.length > 4) return { t: 'skip' };
+        if (q.d.k === 'eggFood' ? T < 3 || (q.d.n < 2 && PP.foodN(p) > 1) || PP.foodN(p) > 4 : T < 5 || p.hand.length > 4) return { t: 'skip' };
         return best(mv.filter(function (m) { return m.t === 'trade'; }), function (m) { return p.board[m.h][m.c].eggs; }) || { t: 'skip' };
       }
       case 'play2': {
@@ -114,9 +129,9 @@
   // ---------------- main action by look-ahead
   function finishTurn(G, seat, lvl) {
     var turn = G.turn, guard = 0;
-    while (G.phase !== 'over' && G.turn === turn && PP.sideToAct(G) === seat && G.q && guard++ < 60) {
-      var m = sub(G, seat, lvl); if (!m) break;
-      var r = PP.performMove(G, m, seat); if (!r.ok) break;
+    while (G.phase !== 'over' && G.turn === turn && G.q && guard++ < 60) {   // a shared power also asks the others
+      var who = PP.sideToAct(G), m = sub(G, who, lvl); if (!m) break;
+      var r = PP.performMove(G, m, who); if (!r.ok) break;
     }
   }
   function scramble(G) {   // hide what the computer cannot know: new dice luck, the deck re-shuffled
@@ -165,6 +180,7 @@
     if (m.t === 'die') return 'Take ' + m.f + ': a bird in your hand eats it.';
     if (m.t === 'egg') return 'This nest has room and helps your goals.';
     if (m.t === 'tray') return 'This bird fits your food and board.';
+    if (m.t === 'toss') return 'You need this bird least.';
     if (m.t === 'deck') return 'Nothing in the tray fits; try the deck.';
     return 'A sensible choice right now.';
   }

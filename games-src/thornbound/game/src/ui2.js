@@ -56,7 +56,7 @@ function relayoutSlots(){const m=MAP.m;if(!m)return;const n=G.np;
     for(let s=0;s<n;s++){const el=m.slotEl(a,s),el2=m.slotEl(b,s);if(el2)el2.style.display='none';if(!el)continue;const k=CARDH/slotH();
       lay.appendChild(el);el.setAttribute('transform','translate('+Math.round(seatX(s)-slotW()*k/2)+' '+cardY(r)+') scale('+k.toFixed(3)+')');
       el.setAttribute('data-reg',r);el.style.cursor='pointer'}
-    const lf=m.locEl(a)&&m.locEl(a).querySelector('.tb-lfx');if(lf)lf.setAttribute('transform','translate('+Math.round(500-pa.x)+' '+Math.round(cardY(r)+60-pa.y)+')')}}
+    const g=m.locEl(a),lf=g&&(g._fx=g.querySelector('.tb-lfx'));if(lf){lay.appendChild(lf);lf.setAttribute('transform','translate(500 '+(cardY(r)+60)+')')}}}   // the Clash flash lies in the cards' layer: inside the location it stretched that button across the region
 function mapTap(id,info){if(!G||!UI.started)return;
   if(UI.card&&UI.card.kind!=='pass'&&UI.card.kind!=='tip'){const c0=UI.card,fresh=c0._at&&Date.now()-c0._at<600;if(bfSkip()&&fresh&&info&&info.seat!=null){const rr=regOfLoc(LOCID.indexOf(id));setTimeout(()=>{if(G&&!UI.card&&rr!=null&&!isNaN(rr))regionTap(rr)},120)}return}   // F16b: a tap that lands as a narration pops up is queued, not dropped
   if(UI.pop){closePop(true)}

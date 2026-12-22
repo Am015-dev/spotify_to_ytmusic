@@ -122,42 +122,44 @@ TASKS.forEach((t, i) => { t.id = i; t.s = SHORT[i]; });
 // ---- the 32 dives. d = overall difficulty (job cards are drawn until the 3/4/5-diver values add up to exactly d)
 // cmt: normal | murky (show a card, no token) | narc (shared pool of players-2 tokens) | unknown (draw a colour card: 1-3 normal, 4-6 murky, 7-9 narc) | none
 // sel: draft | free | vote | cmd | one | two | cmdnone | hard | fixed
-// guess:1 = the difficulty value could not be read in the research sources (see rules-notes.md)
+// d 0 = the dive has no job cards, only its rule, which must hold until the last trick (dives 8, 12, 21, 23, 27; see rules-notes.md)
 const M = (id, name, d, o) => Object.assign({ id, name, d, cmt: 'normal', sel: 'draft' }, o);
 const MISSIONS = [
   M(1, 'Shallow Water', 1, { brief: 'Training day. One small job, then you are logged.' }),
   M(2, 'The First Tide', 2, { brief: 'Two stone tablets came up in a net. Find where they came from.' }),
-  M(3, 'Air, Power, Light', 4, { brief: 'A base sits on the sea floor. Check its three life systems.' }),
-  M(4, 'The Long Descent', 4, { guess: 1, brief: 'You pilot the submersible down yourselves.' }),
+  M(3, 'Air, Power, Light', 3, { brief: 'A base sits on the sea floor. Check its three life systems.' }),
+  M(4, 'The Long Descent', 4, { brief: 'You pilot the submersible down yourselves.' }),
   M(5, 'Five Chambers', 5, { brief: 'Check all five chambers of the base.' }),
   M(6, 'One Diver Swims Alone', 5, { sel: 'vote', rule: 'Agree on one diver to take every job. Do not talk about cards.', brief: 'A porthole opened too early. Fix it fast.' }),
   M(7, 'Mapping the Slope', 6, { brief: 'Your first real trip. Map the ground around the base.' }),
-  M(8, 'Share the Pearls', 6, { guess: 1, gap: { v: 9, gap: 2 }, rule: 'No diver may ever hold two more 9s than another diver.', brief: 'The pearls are running out. Share them fairly.' }),
+  M(8, 'Share the Pearls', 0, { gap: { v: 9, gap: 2 }, rule: 'No diver may ever hold two more 9s than another diver. No job cards: the rule must hold to the last trick.', brief: 'The pearls are running out. Share them fairly.' }),
   M(9, 'The Old Wreck', 7, { cmt: 'murky', rule: 'Murky water: show a card, but put the signal token beside it, spent side up.', brief: 'An old ship lies close by. Strong currents blur your signals.' }),
   M(10, 'The Inscription', 4, { sel: 'cmd', rule: 'The Captain takes every job, or hands them all to a willing diver. If handed over, signal before the first trick.', brief: 'Inside the wreck is a carved tablet, broken at the bottom.' }),
   M(11, 'Whispers', 8, { cmt: 'narc', rule: 'Deep narcosis: signal tokens sit in the middle, two fewer than divers. Anyone may take one between tricks and signal at once. One diver may signal many times.', brief: 'The base answered. Only you are surprised. Switch to a private channel.' }),
-  M(12, 'The Quiet Lead', 6, { guess: 1, m12: 1, rule: 'Never lead a trick with Coral or a Lantern.', brief: 'The tablet is fragile. Work slowly and quietly.' }),
+  M(12, 'The Quiet Lead', 0, { m12: 1, rule: 'Never lead a trick with Coral or a Lantern. No job cards: the rule must hold to the last trick.', brief: 'The tablet is fragile. Work slowly and quietly.' }),
   M(13, 'Charting the Region', 5, { sel: 'cmd', rule: 'The Captain takes every job, or hands them all to a willing diver. If handed over, signal before the first trick.', brief: 'The carvings show a coast that is not here. Plan a survey.' }),
-  M(14, 'Emergency Drill', 4, { guess: 1, sel: 'one', timer: { sec: 210, alt: 'murky' }, rule: 'One volunteer takes all jobs. Beat the 3:30 clock, or play with murky water and no clock.', brief: 'An alarm drill at a bad moment.' }),
-  M(15, 'Jellyfish Bloom', 5, { guess: 1, sel: 'one', timer: { sec: 180, alt: 'narc' }, rule: 'One volunteer takes all jobs. Beat the 3:00 clock, or play with deep narcosis and no clock.', brief: 'Jellyfish drift into the base. One diver is stuck outside.' }),
+  M(14, 'Emergency Drill', 6, { sel: 'one', timer: { sec: 210, alt: 'murky' }, rule: 'One volunteer takes all jobs. Beat the 3:30 clock, or play with murky water and no clock.', brief: 'An alarm drill at a bad moment.' }),
+  M(15, 'Jellyfish Bloom', 6, { sel: 'one', timer: { sec: 180, alt: 'narc' }, rule: 'One volunteer takes all jobs. Beat the 3:00 clock, or play with deep narcosis and no clock.', brief: 'Jellyfish drift into the base. One diver is stuck outside.' }),
   M(16, 'The Leak', 6, { sel: 'one', timer: { sec: 150, alt: 'none' }, rule: 'One volunteer takes all jobs. Beat the 2:30 clock, or play with no signals and no clock.', brief: 'An injured diver needs care. The infirmary is flooding.' }),
   M(17, 'The Singing Statues', 9, { sel: 'free', rule: 'Open briefing: talk about who takes which job. Never talk about cards. One diver may take all jobs.', brief: 'The statues are older than any record. Work as one team.' }),
   M(18, 'The Hollow', 9, { brief: 'The next chamber is close. Something feels wrong.' }),
   M(19, 'The Narrow Cave', 9, { sel: 'hard', rule: 'The Captain takes the hardest job first.', brief: 'A drone found a maze of tunnels. Some fit only one diver.' }),
-  M(20, 'The Labyrinth', 10, { cmt: 'unknown', gap: { v: 1, gap: 2 }, rule: 'Unknown waters: draw a colour card before dealing. 1-3 normal, 4-6 murky water, 7-9 deep narcosis. No diver may ever hold two more 1s than another diver.', brief: 'The tunnels keep forking. The radio keeps cutting out.' }),
-  M(21, 'Echoes', 10, { guess: 1, cmt: 'unknown', gap: { v: 1, gap: 2 }, rule: 'Unknown waters: draw a colour card first. 1-3 normal, 4-6 murky, 7-9 deep narcosis. No diver may ever hold two more 1s than another diver.', brief: 'The base computer finished its scan. It has named itself.' }),
+  M(20, 'The Labyrinth', 10, { cmt: 'unknown', rule: 'Unknown waters: draw a colour card before dealing. 1-3 normal, 4-6 murky water, 7-9 deep narcosis.', brief: 'The tunnels keep forking. The radio keeps cutting out.' }),
+  M(21, 'Echoes', 0, { cmt: 'unknown', gap: { v: 1, gap: 2 }, rule: 'Unknown waters: draw a colour card first. 1-3 normal, 4-6 murky, 7-9 deep narcosis. No diver may ever hold two more 1s than another diver. No job cards: the rule must hold to the last trick.', brief: 'The base computer finished its scan. It has named itself.' }),
   M(22, 'The Sunken Archive', 11, { cmt: 'unknown', rule: 'Unknown waters: draw a colour card first (1-3 normal, 4-6 murky, 7-9 deep narcosis).', brief: 'Rooms full of shelves. Nobody you know built them.' }),
-  M(23, 'Single File', 11, { guess: 1, cmt: 'unknown', m23: 1, rule: 'Unknown waters: draw a colour card first. Signal just before trick 2. The first trick\'s winner must always have the most tricks.', brief: 'A narrow, dangerous bend. Follow the leader.' }),
+  M(23, 'Single File', 0, { cmt: 'unknown', m23: 1, rule: 'Unknown waters: draw a colour card first. Signal just before trick 2. The first trick\'s winner must always have the most tricks. No job cards: the rule must hold to the last trick.', brief: 'A narrow, dangerous bend. Follow the leader.' }),
   M(24, 'Cold Rations', 12, { cmt: 'unknown', rule: 'Unknown waters: draw a colour card first (1-3 normal, 4-6 murky, 7-9 deep narcosis).', brief: 'Not deep now, but it feels deep. Dinner is paste in a tube.' }),
   M(25, 'The Lightbearer', 12, { cmt: 'unknown', sel: 'cmdnone', rule: 'Unknown waters: draw a colour card first. The Captain takes no job. Skip them each round.', brief: 'Creatures flee your lamps into the cracks.' }),
   M(26, 'The Giant in the Dark', 10, { cmt: 'unknown', sel: 'two', timer: { sec: 300, alt: null, altD: 12 }, rule: 'Unknown waters: draw a colour card first. Two volunteers take all jobs, one each at least. Beat the 5:00 clock at difficulty 10, or skip the clock at 12.', brief: 'A giant squid fills the tunnel behind you. Use everything you have!' }),
-  M(27, 'The Glow Path', 12, { guess: 1, cmt: 'unknown', m27: 1, rule: 'Unknown waters: draw a colour card first. The Sunstar 5 must be the last card played in the final trick. With three divers, it may not be the card left over.', brief: 'Lights mark a path through the weeds. A yellow glow waits at the end.' }),
+  M(27, 'The Glow Path', 0, { cmt: 'unknown', m27: 1, rule: 'Unknown waters: draw a colour card first. The Sunstar 5 must be the last card played in the final trick. With three divers, it may not be the card left over. No job cards: the rule must hold to the last trick.', brief: 'Lights mark a path through the weeds. A yellow glow waits at the end.' }),
   M(28, 'The Paved Road', 14, { sel: 'free', rule: 'Open briefing: talk freely about who takes which job, but never about your cards.', brief: 'The sea floor looks paved. Someone walked here long ago.' }),
   M(29, 'Reputation', 15, { sel: 'free', rule: 'Open briefing: talk freely about who takes which job, but never about your cards.', brief: 'Some things stay out of the official report.' }),
   M(30, 'The Shadow', 16, { sel: 'free', rule: 'Open briefing: talk freely about who takes which job, but never about your cards.', brief: 'Something terrible happened here long ago.' }),
   M(31, 'The Flood Carvings', 17, { sel: 'free', rule: 'Open briefing: talk freely about who takes which job, but never about your cards.', brief: 'Carvings of a great flood warn of danger.' }),
   M(32, 'The Last Corridor', 0, { sel: 'fixed', fixed: [73, 87, 84, 79], rule: 'The four jobs are fixed. Win no tricks. Win exactly three in a row. Win two in a row. Win the first and last trick. Take them clockwise.', brief: 'The light is fading. One mistake ends it.' })
 ];
+// how a dive's size is said everywhere
+const sizeText = m => m.sel === 'fixed' ? 'Four fixed jobs' : !m.d ? 'No jobs, one rule' : 'Difficulty ' + m.d;
 const DEEP = { start: 18, sel: 'free', note: 'After dive 32, start at difficulty 18. Raise it by one for each dive you win. Every dive is an open briefing. Attempts are not counted. Only the flare is logged.' };
 const NAMES = ['Nerea', 'Bram', 'Sumi', 'Dag', 'Lio'];
 const BLURBS = [
@@ -172,7 +174,7 @@ const DATA = {
   first: { tasks: [15, 17, 18], hands: ['L4 L1 C2 C5 C8 C9 T2 T9 S2 S4 S6 S7 S9', 'L2 C3 C4 T4 K1 K3 K4 K6 K9 S1 S3 S5 S8', 'L3 C1 C6 C7 T1 T3 T5 T6 T7 T8 K2 K5 K7 K8'] },
   // the deal of the lesson "A short dive" (lessons.js): you "Win the Lantern 3", Nerea "Win the first trick"
   tutorial: { tasks: [53, 78], hands: ['L4 L3 C2 C6 C9 K3 K5 K8 S1 S2 S4 S7 S9', 'L2 C4 C5 C7 T2 T4 T6 T9 K4 K7 S3 S5 S6', 'L1 C1 C3 C8 T1 T3 T5 T7 T8 K1 K2 K6 K9 S8'] },
-  v: 1, suits: SUITS, tasks: TASKS, missions: MISSIONS, deep: DEEP, names: NAMES, blurbs: BLURBS, helper: HELPER,
+  v: 1, suits: SUITS, tasks: TASKS, missions: MISSIONS, sizeText, deep: DEEP, names: NAMES, blurbs: BLURBS, helper: HELPER,
   ncards: 40, ntasks: TASKS.length,
   // card value limits: colour 1..9, lanterns 1..4
   card, suitOf: id => id < 36 ? Math.floor(id / 9) : 4, valOf: id => id < 36 ? id % 9 + 1 : id - 36 + 1,

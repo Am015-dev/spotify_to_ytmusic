@@ -19,9 +19,11 @@ const PCF={meeple:'models/piece-meeple@512',champ:'models/piece-champ@512',mason
 const PCG={};   // owner .glb follower models drawn once to a sprite (gx-glbsprite.js); the @512 render above is the fallback on weak devices
 Object.keys(PCF).forEach(n=>{try{GXSPR.use('models/piece-'+n,{size:256}).then(u=>{if(!u)return;PCG[n]=u;document.querySelectorAll('img[src*="piece-'+n+'@512"]').forEach(i=>{i.src=u})})}catch(e){}});
 const COLN=['red','blue','yellow','green'];   // seats 0-3 have a painted piece in their own colour; seats 4-5 keep the model sprite on a disc
-function pcHtml(n,seat){const pf='piece-'+n+'-'+COLN[seat];if(PAINT_ON&&seat!==undefined&&PIMG[pf]===1)return`<span class="pc pp"><img src="${MEDIA}${pf}.webp" alt="" draggable="false"></span>`;
+// the abbot: a follower with a mitre and a staff, until his own picture lies in media/ (piece-abbot-red.webp and so on: then that is shown)
+const MITRE='<svg class="mitre" viewBox="0 0 100 100" aria-hidden="true"><path d="M50-17C39-7 35 3 36 15Q50 21 64 15C65 3 61-7 50-17Z" fill="#f6e7bd" stroke="#4a2e12" stroke-width="3.4" stroke-linejoin="round"/><path d="M50-9V13M43 1H57" stroke="#c8912a" stroke-width="4.2" stroke-linecap="round"/><path d="M88 98V34C88 20 70 20 71 32C72 40 81 38 80 32" fill="none" stroke="#4a2e12" stroke-width="8" stroke-linecap="round"/><path d="M88 98V34C88 20 70 20 71 32C72 40 81 38 80 32" fill="none" stroke="#e8b84a" stroke-width="4" stroke-linecap="round"/></svg>';
+function pcHtml(n,seat){if(n==='abbot'&&PIMG['piece-abbot-'+COLN[seat]]!==1)return`<span class="abbot">${pcHtml('meeple',seat)}${MITRE}</span>`;const pf='piece-'+n+'-'+COLN[seat];if(PAINT_ON&&seat!==undefined&&PIMG[pf]===1)return`<span class="pc pp"><img src="${MEDIA}${pf}.webp" alt="" draggable="false"></span>`;
   return PAINT_ON&&PIMG[PCF[n]]===1?`<span class="pc"><img src="${PCG[n]||PCF[n]+'.webp'}" alt="" draggable="false"></span>`:ico(n)}
-function fi(n,seat){const pf='piece-'+n+'-'+COLN[seat];return PAINT_ON&&PIMG[pf]===1?`<img class="fi" src="${MEDIA}${pf}.webp" alt="" draggable="false">`:ico(n)}
+function fi(n,seat){if(n==='abbot'&&PIMG['piece-abbot-'+COLN[seat]]!==1)return`<span class="fi abbot">${fi('meeple',seat)}${MITRE}</span>`;const pf='piece-'+n+'-'+COLN[seat];return PAINT_ON&&PIMG[pf]===1?`<img class="fi" src="${MEDIA}${pf}.webp" alt="" draggable="false">`:ico(n)}
 const TABLES=['harvest','riverbank','sable-hall'],BACKS=['tavern','raven'];
 function paintApply(){
   HR.classList.toggle('ti',PAINT_ON&&PIMG['title']===1);
@@ -36,7 +38,7 @@ function paintBoot(){try{GXSK.init({})}catch(e){}
   all.forEach(f=>pimg(f,()=>{if(--left===0)texApply()}));
   [...Object.keys(PCF).flatMap(n=>COLN.map(c=>'piece-'+n+'-'+c)),'icon-follower','icon-tile','icon-score','ui-score-pill','ui-tray','ui-rotate-btn','ui-ribbon','ui-trophy','title','title-phone','table-default','table-default-phone','back-default','end-win','end-lose',...Object.values(PCF)].forEach(f=>pimg(f,paintApply));
   ['table-harvest','table-riverbank','table-sable-hall','back-tavern','back-raven'].forEach(f=>pimg(f));paintApply();
-  ['end-win-b','end-win-c','end-lose-b','end-lose-c'].forEach(f=>{if(typeof MEDIA_FILES!=='undefined'&&MEDIA_FILES.includes(f+'.webp'))pimg(f)})}
+  COLN.map(c=>'piece-abbot-'+c).concat(['end-win-b','end-win-c','end-lose-b','end-lose-c']).forEach(f=>{if(typeof MEDIA_FILES!=='undefined'&&MEDIA_FILES.includes(f+'.webp'))pimg(f)})}
 function paintToggle(){PAINT_ON=!PAINT_ON;try{localStorage.setItem('rv_paint',PAINT_ON?'1':'0')}catch(x){}texApply();paintApply()}
 // end banner on the result card and on the story result screen
 // Wave 7 variants (end-*-b, end-*-c): used at random once their files are in media/ (the owner's inbox lists them; until then only the first painting shows)
