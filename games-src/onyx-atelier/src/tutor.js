@@ -70,7 +70,7 @@ var OTUT = (function () {
       card: TARGET, checks: ['Tap the ringed jewel to see it up close', 'Check what you pay', 'Tap Buy'],
       stage: function (G) { if (place(G, TARGET)) topUp(G, { w: 1, u: 1, g: 1, k: 1 }); }, on: function (m) { return m.t === 'buy'; } },
     { key: 'bonus', no: 4, m: ['Your jewel makes buys cheaper', 'See +1 under your gems, then Next'], title: 'Bonuses make jewels cheaper', say: X.bonus, why: 'Cheap jewels early make the big ones nearly free later.', at: '#me .cols',
-      checks: ['Find the bonus under your gems'], next: 'Next' },
+      checks: ['Find the bonus under your gems'], next: 'Next', on: isMain },
     { key: 'keep', no: 5, m: ['Tap a gold, then a jewel to keep', 'Gold pays for any gem'], title: 'Keep a jewel with gold', say: X.keep, why: 'Gold is the only wild token, and a kept jewel is safe from your rival.', gold: true,
       checks: ['Tap a gold on the board', 'Tap any jewel to keep it'], stage: function (G) { if (G.pl[0].res.length < 3) putCell(G, 12, 'o'); }, on: function (m) { return m.t === 'reserve'; } },
     { key: 'fav', no: 6, m: ['Tap your scroll, then any gem', 'A Favour is one free gem'], title: 'Favours and refills', say: X.fav + ' ' + X.refill, why: X.takeFav + ' So a refill or a greedy take hands your rival a free gem.', at: '#me .favb',
@@ -84,7 +84,7 @@ var OTUT = (function () {
       stage: function (G) { trim(G); if (place(G, 11)) { own(G, [3, 9]); topUp(G, { u: 3 }); G.pl[0].rq1 = 0; } }, on: function (m) { return m.t === 'buy'; } },
     { key: 'win', no: 8, m: ['Three counters, three ways to win', ''], title: 'Three ways to win', say: function () { var P = U.G.pl[0], bc = E.bestColour(P);
       return X.win + ' You have ' + E.points(P) + ' of 20 points, ' + E.crowns(P) + ' of 10 crowns, ' + bc.v + ' of 10 in ' + NM[bc.c] + '.'; },
-      why: 'Watch all three: the fastest road changes every game.', at: '#me .race', checks: ['Read your three counters'], next: 'Next' },
+      why: 'Watch all three: the fastest road changes every game.', at: '#me .race', checks: ['Read your three counters'], next: 'Next', on: isMain },
     { key: 'practice', no: 9, m: ['', ''], title: 'Practice: finish this game', say: function () { return nowLine(); }, why: 'You know every rule now. The ring shows a good move, but any move is fine.',
       practice: true, checks: ['Play until someone wins'], next: 'End guide' }
   ];
@@ -193,7 +193,7 @@ var OTUT = (function () {
   function phoneBar() {
     var s = STEPS[step], b = $('#lsnbtn');
     UI.status();
-    b.textContent = s && s.practice ? 'End' : (s && s.next) || 'Skip';
+    var lb = (s && s.practice ? 'End' : (s && s.next) || 'Skip') + '<small>' + (step + 1) + ' of ' + STEPS.length + '</small>'; if (b.innerHTML !== lb) b.innerHTML = lb;
     b.hidden = !(U.G.turn === 0 && !U.busy);
     document.documentElement.classList.add('lsn-bar');
   }

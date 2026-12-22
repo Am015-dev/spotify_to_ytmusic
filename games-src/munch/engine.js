@@ -515,6 +515,21 @@ function calmMoves(p){const mv=equipMoves(p);if(G.dun!=null&&p.hand.length>=4&&!
 function sellable(p){return p.hand.concat(p.eq.map(e=>e.id)).filter(id=>cd(id).g!=null&&(cd(id).t==='item'||cd(id).t==='oneshot'))}
 function maxSell(p){const ids=sellable(p);let t=ids.reduce((a,id)=>a+(cd(id).g||0),0);if(isRace(p,'halfling')&&!p.halfT&&ids.length)t+=Math.max(...ids.map(id=>cd(id).g||0));return t}
 function sellValue(p,ids){let t=ids.reduce((a,id)=>a+(cd(id).g||0),0);if(isRace(p,'halfling')&&!p.halfT&&ids.length)t+=Math.max(...ids.map(id=>cd(id).g||0));return t}
+// trading [official]: items on the table only (never cards from the hand), outside a fight; the other hero says yes or no, a gift needs no answer.
+// shortcut: steeds and what is strapped to them stay with their rider, until somebody misses it
+const tradeItems=p=>p.eq.filter(e=>e.cheat==null&&cd(e.id).t==='item'&&!cd(e.id).steed&&!cd(e.id).gear&&!cd(e.id).att).map(e=>e.id);
+const tradeWith=s=>alive().filter(o=>o.i!==s&&!o.dead&&!o.gone);
+const canTrade=s=>!!G&&!G.winner&&!G.q&&calmPh()&&s===G.active&&!P(s).dead&&tradeItems(P(s)).length>0&&tradeWith(s).length>0;
+function tradeSwap(p,o,give,get){const mv=(a,b,id)=>{if(id==null)return;a.eq.splice(a.eq.findIndex(e=>e.id===id),1);b.eq.push({id,on:false})};mv(p,o,give);mv(o,p,get);
+  for(const q of [p,o])for(const e of q.eq){if(e.on&&e.cheat==null&&cd(e.id).hands&&equipWhy(q,e.id))e.on=false;else if((e.id===give||e.id===get)&&!equipWhy(q,e.id))e.on=true}}
+function tradeTry(p,o,give,get,f){const a=p.eq,b=o.eq;p.eq=a.map(e=>Object.assign({},e));o.eq=b.map(e=>Object.assign({},e));try{tradeSwap(p,o,give,get);return f()}finally{p.eq=a;o.eq=b}}
+function tradeWhy(p,o,give,get){return tradeTry(p,o,give,get,()=>{const w=[p,o].find(q=>bigCount(q)>bigCap(q));return w?`${w.nm} can carry only one Big item`:null})}
+function doTrade(n,s){const p=P(s),o=P(n.tgt),give=n.card,get=n.opt;
+  if(!canTrade(s)||!tradeWith(s).includes(o)||!tradeItems(p).includes(give)||get!=null&&!tradeItems(o).includes(get))return{success:false,error:'you can’t trade that now'};
+  const w=tradeWhy(p,o,give,get);if(w)return{success:false,error:w};
+  if(get==null){tradeSwap(p,o,give);lg(s,`${p.nm} gives ${cname(give)} to ${o.nm}.`)}
+  else{lg(s,`${p.nm} offers ${o.nm} ${cname(give)} for ${cname(get)}.`);G.q={who:o.i,kind:'trade',from:s,give,get}}
+  checkEnd();return{success:true}}
 // class and race powers in combat
 function abilityMoves(s){const p=P(s),cb=G.cb,mv=[];if(!p.hand.length)return mv;const inFight=s===cb.who||s===cb.help;
   if(isCls(p,'warrior')&&inFight&&(cb.used['b'+s]||0)<R.BERSERK&&!special(cb,'lvlonly'))for(const id of p.hand)mv.push({act:'berserk',card:id});
@@ -534,7 +549,7 @@ function qMoves(q){const mv=[];const p=P(q.who);
   case 'help':case 'glue':case 'lawyer':case 'fetch':mv.push({act:'opt',opt:'yes'},{act:'opt',opt:'no'});break;
   case 'orc':case 'wild':case 'shed':mv.push({act:'opt',opt:'yes'},{act:'opt',opt:'no'});break;
   case 'fall':mv.push({act:'opt',opt:'yes'});if(G.cb.help>=0)mv.push({act:'opt',opt:'me'});mv.push({act:'opt',opt:'no'});break;
-  case 'ward':mv.push({act:'opt',opt:'yes'},{act:'opt',opt:'no'});break;
+  case 'ward':case 'trade':mv.push({act:'opt',opt:'yes'},{act:'opt',opt:'no'});break;
   case 'rescue':{const r=G.cb.runs[q.run];for(const id of rescueOpts(p,r))mv.push({act:'use',card:id});mv.push({act:'opt',opt:'no'});break}
   case 'pick':q.opts.forEach((v,i)=>mv.push({act:'pick',opt:i}));break}
   return mv}
@@ -545,6 +560,7 @@ function doMove(m,seat){if(!G)return{success:false,error:'no game'};if(G.winner)
   if(seat===undefined)seat=sideToAct();const n=norm(m);
   if(n.act==='sell'&&n.cards){const p=P(seat);const ok=validMoves(seat).some(x=>x.act==='sell');const own=new Set(sellable(p));if(!ok||!n.cards.length||!n.cards.every(id=>own.has(id))||new Set(n.cards).size!==n.cards.length)return{success:false,error:'you can’t sell those now'};
     if(sellValue(p,n.cards)<sellMin())return{success:false,error:`sell at least ${sellMin()} gold at once (these make ${sellValue(p,n.cards)})`};doSell(p,n.cards);checkEnd();return{success:true}}
+  if(n.act==='trade')return doTrade(n,seat);
   if(n.act==='sell')return{success:false,error:'choose the items to sell (cards=id,id,...)'};
   const vm=validMoves(seat);const k=mvKey(n);
   if(!vm.some(x=>mvKey(x)===k))return{success:false,error:`not a legal move for seat ${seat} now (${G.phase}); legal: ${vm.slice(0,6).map(mvKey).join(', ')}`};
@@ -609,6 +625,7 @@ function answer(opt,s){const q=G.q;G.q=null;const p=P(s);
   case 'help':{const cb=G.cb;if(opt==='yes'){cb.help=s;cb.offer=q.n;lg(s,`${p.nm} agrees to help${q.n?` for ${q.n} treasure${q.n>1?'s':''}`:''}.`);reopen()}else lg(s,`${p.nm} refuses to help.`);break}
   case 'rescue':finishRun(G.cb.runs[q.run]);break;
   case 'glue':{const r=G.cb.runs[q.run];if(opt==='yes')useGlue(p,r);else{r.glued=true;finishRun(r)}break}
+  case 'trade':{const f=P(q.from);if(opt==='yes'){tradeSwap(f,p,q.give,q.get);lg(s,`${p.nm} agrees: ${cname(q.get)} for ${cname(q.give)}.`)}else lg(s,`${p.nm} says no and keeps ${cname(q.get)}.`);break}
   case 'lawyer':if(opt==='yes')lawyerSwap(p);checkEmpty();break;
   case 'fetch':{const r=G.cb.runs[q.run];if(opt==='yes'){loseCard(p,q.card,'thrown for the hound');r.ok=true;lg(s,`The hound chases the stick instead.`);finishRun(r)}else roll(r);break}
   case 'orc':if(opt==='yes')orcShrug(p,q.curse);else landCurse(p,q.curse,1);break;

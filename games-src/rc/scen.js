@@ -176,7 +176,7 @@ function campSetup(cmp){G.cmp={id:cmp.id,goal:cmp.goal||null,twist:cmp.twist||nu
 function campParts(){const v=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(!v)return null;const o=[];
   if(v.surviveDays)o.push(['day',G.round,v.surviveDays]);
   if(v.build==='shelter')o.push(['shelter',hasShelter()?1:0,true]);
-  if(v.explored)o.push(['tiles explored',G.stats.explored,v.explored]);
+  if(v.explored)o.push(['new places',G.stats.explored-1,v.explored-1]);
   if(v.temple)o.push(['temple searched',G.sc.templeDone?1:0,true]);
   if(v.crosses)o.push(['crosses',(G.sc.crosses||[]).length,v.crosses]);
   return o}

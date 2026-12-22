@@ -1,6 +1,30 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
+## 22 Dec 18:00 UTC
+- Meadowfold (facts.py 18:00: live) and Sunglaze (pushed 17:59, check facts.py) published after the owner's word. Rows in DEPLOYS.md. `--approve-visual` records the staged build with the
+  checks' own server; the staged build must be the one the owner saw.
+- Paper craft for hoardbreakers: owner YES (18:02). Worker carries it over; when heroes, monsters, tiles, cards, treasures, map, title and end pages are all paper: make it the default, delete
+  the old drawings (art.js, art2.js parts), then a publish worker. Until then only with &look=paper.
+- Basileia, owner 17:55 "super confusing, placed like a mess": he saw the OLD map; new map is on localhost. When the running worker ends, start one for ORDER AND CLARITY: cities, flags, figures,
+  shields and labels never overlap (measure it), fewer things at once in turn 1, what I can do now lit on the board and the rest quiet, the full war's first turn told by the table.
+- Ochre-horizon still needs a publish worker. First publish verdict files: REVIEWS/publish/.
+
+## 22 Dec 17:45 UTC
+- Owner note 17:37 on hoardbreakers: look rejected, "paper craft". Its publish worker was stopped, a paper craft worker started: two screens with ?look=paper first (proof/paper/sheet.jpg),
+  look at them, send them to the owner, default only after his yes.
+- Owner note 17:27 on Vinegrave's First game (half the box hidden, no aim, "UNPLAYABLE UNFAIR"): own worker since 17:38; the pair worker vinegrave + ochre was stopped, so OCHRE-HORIZON HAS NO
+  PUBLISH WORKER YET: start one at the next free place.
+- First-game button pressed in 13 games at 2048x1146 (17:42, first screen only): nearly empty table in eternal-decks and twin-thrones (their publish workers started BEFORE rule 2.3 changed:
+  check their result against it, else a short follow-up worker); redline-rally hides the engine; less in vale, tidewake, kaiten. Not pressed: perch, final-approach, hollowbough.
+- The owner's laptop window is 2048x1146 (his note), not 1085: test both.
+
+## 22 Dec 17:36 UTC
+- Owner 17:28: "use all workers and speed up to publish". 17 publish workers started 17:34 (BRIEF-PUBLISH.md, all 28 games without another worker), plus gloamwar, hand-still, nebula-aces/thornbound = 20.
+- Their verdicts land in REVIEWS/publish/<slug>.md (READY or NOT READY) with two pictures each. READY games go on ONE page for the owner's look; the games he names are recorded
+  (`build-all.py <slug>`, then `--approve-visual <slug>`: records the new staged build since today) and published in batches of a few, row in DEPLOYS.md.
+- Meadowfold, Sunglaze: 25 checks pass, 5 picture comparisons fail (scenarios.log, 16:50 run); pictures of the new screens sent to him 17:36.
+
 ## 22 Dec 17:10 UTC
 - Basileia stays the two-player war game (owner). Its worker was stopped by mistake at 17:05 and started again.
 

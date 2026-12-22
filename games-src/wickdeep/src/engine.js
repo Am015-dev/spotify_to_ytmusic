@@ -172,6 +172,7 @@
   function liveHeroes(G) { return heroes(G).filter(function (f) { return !f.exh; }); }
   function enemiesOf(G, f) { return G.figs.filter(function (o) { return o.team !== f.team && o.pos && !o.exh && o.kind !== 'obj' || (o.kind === 'obj' && f.team === 'h'); }); }
   function monStats(type, L, elite) { return D.monStats(type, L, elite); }
+  function foeSheet(G, type, elite) { var s = monStats(type, G.L, elite); s.hp = Math.max(1, Math.round(s.hp * (G.hf || 1))); return s; }   // what a foe has in this game: the board and every stat sheet read it here
   function ev(G, e) { G.ev.push(e); G.log.push(e); if (G.log.length > 400) G.log.splice(0, G.log.length - 400); tally(G, e); }
   // what each hero did, counted for the secret goals (f.st)
   function tally(G, e) {
@@ -207,7 +208,7 @@
       G.figs.push({ id: 'o' + (G.uid++), kind: 'obj', team: 'm', type: 'obj', name: L.obj.n || 'Seal', pos: p.k, hp: ohp, max: ohp, cond: {}, rnd: {} });
       return;
     }
-    var st = monStats(L.m, G.L, p.elite); st.hp = Math.max(1, Math.round(st.hp * hf));
+    var st = foeSheet(G, L.m, p.elite);
     var used = G.figs.filter(function (f) { return f.type === L.m; }).map(function (f) { return f.num; });
     var free = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(function (x) { return used.indexOf(x) < 0; }), n = free.length ? free[Math.floor(rnd(G) * free.length)] : used.length + 1;
     G.figs.push({ id: 'm' + (G.uid++), kind: 'mon', team: 'm', type: L.m, elite: !!p.elite, pos: p.k, hp: st.hp, max: st.hp, cond: {}, rnd: {}, num: n });
@@ -256,7 +257,7 @@
     var G = { v: 1, sc: scId, np: np, nh: party.length, flags: o.flags || {}, hf: hpF(D.TUNE[scId], np - 2, o.diff || 0), L: L, rs: (o.seed || 1) | 0, round: 0, phase: 'select', figs: [], md: {}, el: {}, ev: [], log: [], uid: 1, order: [], ti: 0, ask: null, act: null, done: null, sel: {}, mamd: null, hexes: 0, tut: !!o.tut };
     if (o.hands) G.hands = 1;   // the player answers every open question himself (end of turn, foes' ties, order of targets, rests while picking cards)
     EL.forEach(function (e) { G.el[e] = 0; });
-    var m = parseMap(sc, np, G.flags); G.hex = m.hex; G.place = m.place; G.starts = m.starts; G.rooms = m.rooms; G.rev = {}; W.setup(G, (D.TUNE[scId] || {}).x);
+    var m = parseMap(sc, np, G.flags); G.hex = m.hex; G.place = m.place; G.starts = m.starts; G.rooms = m.rooms; G.rev = {}; W.setup(G, D.extra(scId, party, o.diff || 0));
     G.mamd = mkAmd(G, []);
     party.forEach(function (p, i) {
       var C = D.HERO[p.cls], lvl = p.lvl || 1, hp = C.hp[lvl - 1];
@@ -949,7 +950,7 @@
     var info = monInfo(G, m), foc = findFocus(G, m, { r: 0, tg: 1 }, info);
     var spot = nb(m.pos).filter(function (k) { return passable(G, k, m) && !figAt(G, k) && G.hex[k].t !== 'door'; }).sort(function (a, b) { return foc ? rdist(G, a, foc.pos) - rdist(G, b, foc.pos) : 0; })[0];   // nearest the focus (truth MON-13)
     if (!spot) return;
-    var st = monStats(type, G.L, false); st.hp = Math.max(1, Math.round(st.hp * (G.hf || 1)));
+    var st = foeSheet(G, type, false);
     var used = G.figs.filter(function (f) { return f.type === type; }).map(function (f) { return f.num; }), n = 1; while (used.indexOf(n) >= 0) n++;
     var f = { id: 'm' + (G.uid++), kind: 'mon', team: 'm', type: type, elite: false, pos: spot, hp: st.hp, max: st.hp, cond: {}, rnd: {}, num: n, summoned: 1 };
     G.figs.push(f); ensureDeck(G, type, D.MON[type].deck); ev(G, { e: 'spawn', id: f.id, summoned: 1, f: clone(f) });
@@ -1392,7 +1393,7 @@
     return errs;
   }
 
-  g.WD = { K: K, P: P, nb: nb, dist: dist, parse: parse, parseMap: parseMap, newScenario: newScenario, validMoves: validMoves, apply: apply, sideToAct: sideToAct,
+  g.WD = { K: K, P: P, nb: nb, dist: dist, parse: parse, parseMap: parseMap, newScenario: newScenario, foeSheet: foeSheet, validMoves: validMoves, apply: apply, sideToAct: sideToAct,
     checkInvariants: checkInvariants, goal: goal, stand: stand, itemMoves: itemMoves, fig: fig, figAt: figAt, heroes: heroes, liveHeroes: liveHeroes, reach: reach, pathTo: pathTo, los: los, attackTargets: attackTargets,
     seen: seen, shieldOf: shieldOf, monInfo: monInfo, findFocus: findFocus, baseAmd: baseAmd, applyPerk: applyPerk, rnd: rnd, shuffle: shuffle, clone: clone, EL: EL, DIRS: DIRS, goalState: goalState, initOf: initOf,
     modValue: modValue, monsterStep: monsterStep, rdist: rdist, aoeOptions: aoeOptions, cmdFigs: cmdFigs, cmdTargets: cmdTargets, digHexes: digHexes, heapHexes: heapHexes, canClap: canClap, drawFor: drawFor, addTmp: addTmp, tmpCount: tmpCount,

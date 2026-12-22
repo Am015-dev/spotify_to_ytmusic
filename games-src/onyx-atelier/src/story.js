@@ -46,7 +46,7 @@ var OST = (function () {
   // ---------- the floating objective card (never takes taps)
   function strip(on) {   // reserve a strip under the bar for the goal card (inline, so layout() measures it at once)
     var bar = document.getElementById('bar'); document.documentElement.classList.toggle('camp', on);
-    if (bar) { bar.style.flexBasis = on ? '88px' : ''; bar.style.paddingBottom = on ? '44px' : ''; }
+    if (bar) { bar.style.flexBasis = on ? '88px' : ''; bar.style.paddingBottom = on ? 'var(--goal)' : ''; }
     var again = function () { if (U().G) UI.layout(); };   // again once any transition on the bar has finished
     if (bar) bar.addEventListener('transitionend', again, { once: true }); setTimeout(again, 1500);
   }
@@ -62,8 +62,8 @@ var OST = (function () {
     else if (g.type === 'custom' && g.key === 'crownWin') prog = 'Crowns ' + m.crowns + ' of 10';
     else prog = 'Turn ' + (m.turns + 1);
     el.innerHTML = '';
-    var h = document.createElement('b'); h.textContent = 'Chapter ' + n + ' · ' + def.goal.text; el.appendChild(h);
-    var p = document.createElement('span'); p.textContent = def.tip && m.turns < 3 ? def.tip : prog; el.appendChild(p);
+    var tip = !!def.tip && m.turns < 3, h = document.createElement('b'); h.innerHTML = '<i>Chapter ' + n + ' · </i>'; h.appendChild(document.createTextNode(def.goal.text)); el.appendChild(h);
+    var p = document.createElement('span'); p.textContent = tip ? def.tip : prog; el.appendChild(p); el.classList.toggle('tip', tip);
     el.classList.toggle('bad', g.key === 'kept' && m.kept > 0 || g.key === 'turns' && m.turns > g.max);
     UI.layout();   // places the card under the title
   }

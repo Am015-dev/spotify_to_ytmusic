@@ -11,7 +11,7 @@
    HBART.own['cleric-stand']='art/cleric-stand.webp': a painting that wins over the drawing; names in ART-FLOW.md. */
 (function(root){'use strict';
 /* ===== the pen: every shape gets three flat tones of light and one plum line ===== */
-const INK='#2a1830';let cur=null,iw=1,gear=null;   /* iw = line, gear = worn things: art2.js */
+const INK='#2a1830';const alt={};let cur=null,iw=1,gear=null;   /* iw = line, gear = worn things: art2.js */
 const held=d=>gear&&gear.hold?gear.hold():d,worn=(id,r,l,p)=>gear?gear.on(id,r,l,p):'';
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),mix=(c,d,t)=>{const a=hex(c),b=hex(d);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const lite=(c,t)=>mix(c,'#ffd9a0',t),dark=(c,t)=>mix(c,'#2b1a52',t),n1=v=>Math.round(v*10)/10;
@@ -29,7 +29,7 @@ const P=(p,c,w,x)=>D('M'+p.map(q=>n1(q[0])+' '+n1(q[1])).join('L')+'z',c,w,x);
 const E=(x,y,a,b,c,w,r)=>`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(a)}" ry="${n1(b)}" fill="${a<8.5&&b<8.5?c:F(c)}"${ink(w)}${r?` transform="rotate(${r} ${n1(x)} ${n1(y)})"`:''}/>`;
 const R=(x,y,w,h,c,s,r)=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="${F(c)}"${ink(s)}${r?` rx="${r}"`:''}/>`;
 const L=(p,c,w,x)=>`<path d="${typeof p==='string'?p:spl(p)}" fill="none" stroke="${c||INK}" stroke-width="${w||2.5}"${x||''}/>`;
-const M=(p,w,c)=>{const q=p.map(a=>[a[0]-w*.17,a[1]-w*.17]);return L(p,INK,w+7*iw)+L(p,dark(c,.22),w)+L(q,c,w*.62)+(w>13?L(q.map(a=>[a[0]-w*.09,a[1]-w*.09]),lite(c,.3),w*.2):'')};    /* limb */
+const M=(p,w,c)=>{const q=p.map(a=>[a[0]-w*.17,a[1]-w*.17]);const o=' data-m="0"';return L(p,INK,w+7*iw,o)+L(p,dark(c,.22),w,` data-m="${c}"`)+L(q,c,w*.62,o)+(w>13?L(q.map(a=>[a[0]-w*.09,a[1]-w*.09]),lite(c,.3),w*.2,o):'')};    /* limb */
 const T=(p,a,b,c,w)=>{const n=p.length,u=[],l=[];p.forEach((q,i)=>{const o=p[Math.max(0,i-1)],e=p[Math.min(n-1,i+1)],dx=e[0]-o[0],dy=e[1]-o[1],m=Math.hypot(dx,dy)||1,r=(a+(b-a)*i/(n-1))/2;u.push([q[0]-dy/m*r,q[1]+dx/m*r,i===n-1&&b<3?1:0]);l.unshift([q[0]+dy/m*r,q[1]-dx/m*r])});return B(u.concat(l),c,w)};   /* tapering tail */
 const G=(x,y,r,s,k,ky)=>`<g transform="translate(${n1(x)} ${n1(y)})${r?` rotate(${n1(r)})`:''}${k&&(k!==1||ky)?` scale(${k}${ky?' '+ky:''})`:''}">${s}</g>`;
 const A=(o,s)=>`<g opacity="${o}">${s}</g>`;
@@ -43,11 +43,11 @@ const own={},out=(key,fn,w,h)=>{const o=own[key]||own[key.replace(/-(f|awake)$/,
 /* ===== parts all figures share ===== */
 const SKIN='#f0b98a',STEEL='#b9c3d6',GOLD='#f2b632',WOOD='#8a5a38',LEA='#7a4a32';
 const pick=(p,a)=>a[{stand:0,strike:1,hurt:2,down:3}[p]]===undefined?a[0]:a[{stand:0,strike:1,hurt:2,down:3}[p]];
-function base(x,y,rx,rim,studs){const ry=rx*.3,h=rx*.2;let s=E(x+rx*.1,y+h+ry*.35,rx*1.12,ry*1.05,'rgba(12,8,34,.45)',0)+D(`M${x-rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v${-h}z`,rim)+E(x,y,rx,ry,'#5d5670')+L(`M${x-rx*.84} ${y+ry*.2}A${rx*.86} ${ry*.8} 0 0 1 ${x+rx*.2} ${y-ry*.76}`,'#a79ab0',2.5)+L(`M${x-rx*.5} ${y+ry*.5}l${rx*.24} ${-ry*.3}l${rx*.3} ${ry*.24}M${x+rx*.3} ${y-ry*.3}l${rx*.2} ${ry*.3}`,'#463f5a',2.5);
+function base(x,y,rx,rim,studs){if(alt.base)return alt.base(x,y,rx,rim,studs);const ry=rx*.3,h=rx*.2;let s=E(x+rx*.1,y+h+ry*.35,rx*1.12,ry*1.05,'rgba(12,8,34,.45)',0)+D(`M${x-rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v${-h}z`,rim)+E(x,y,rx,ry,'#5d5670')+L(`M${x-rx*.84} ${y+ry*.2}A${rx*.86} ${ry*.8} 0 0 1 ${x+rx*.2} ${y-ry*.76}`,'#a79ab0',2.5)+L(`M${x-rx*.5} ${y+ry*.5}l${rx*.24} ${-ry*.3}l${rx*.3} ${ry*.24}M${x+rx*.3} ${y-ry*.3}l${rx*.2} ${ry*.3}`,'#463f5a',2.5);
   for(let i=0;i<(studs||0);i++)s+=E(x+(i-(studs-1)/2)*rx*.26,y+ry+h*.5,rx*.055,rx*.055,'#ffd27a',0);return s}
 /* arm from shoulder to hand with a bent elbow; returns limb and hand */
 const arm=(sx,sy,hx,hy,b,w,c,hand,r)=>{const mx=(sx+hx)/2-(hy-sy)*b,my=(sy+hy)/2+(hx-sx)*b;return M([[sx,sy],[mx,my],[hx,hy]],w,c)+(hand?E(hx,hy,r||9,r||9,hand,3.5):'')};
-function eye(x,y,r,p,c){if(p==='hurt')return L([[x-r,y-r*.6,1],[x+r*.7,y,1],[x-r,y+r*.7,1]],INK,r*.55);if(p==='down')return L(`M${x-r*.8} ${y-r*.8}L${x+r*.8} ${y+r*.8}M${x+r*.8} ${y-r*.8}L${x-r*.8} ${y+r*.8}`,INK,r*.5);
+function eye(x,y,r,p,c){if(alt.eye)return alt.eye(x,y,r,p,c);if(p==='hurt')return L([[x-r,y-r*.6,1],[x+r*.7,y,1],[x-r,y+r*.7,1]],INK,r*.55);if(p==='down')return L(`M${x-r*.8} ${y-r*.8}L${x+r*.8} ${y+r*.8}M${x+r*.8} ${y-r*.8}L${x-r*.8} ${y+r*.8}`,INK,r*.5);
   return E(x,y,r,r*1.14,'#fffaf0',2.5)+E(x+r*.28,y+r*.08,r*.56,r*.66,c||INK,0)+E(x+r*.28,y+r*.08,r*.34,r*.42,INK,0)+E(x+r*.02,y-r*.3,r*.24,r*.26,'#ffffff',0)}
 const eyes=(x1,x2,y,r,p,c)=>(p==='hurt'?G(x1+x2,0,0,'',1)+eye(x1,y,r,p)+`<g transform="translate(${2*x2} 0) scale(-1 1)">${eye(x2,y,r*.92,p)}</g>`:eye(x1,y,r,p,c)+eye(x2,y,r*.92,p,c));
 const brows=(x1,x2,y,r,c,p,w)=>{const a=pick(p,[1,5,-5,-3]);return L([[x1-r,y-a*.4+1],[x1,y-2],[x1+r,y+a]],c,w||5)+L([[x2-r,y+a],[x2,y-2],[x2+r,y-a*.4+1]],c,w||5)};
@@ -56,7 +56,7 @@ function mouth(x,y,w,p,o){o=o||{};if(p==='strike')return D(`M${x-w} ${y-2}Q${x} 
   return o.grin?D(`M${x-w} ${y-3}Q${x} ${y+3} ${x+w} ${y-5}Q${x+w*.8} ${y+w*.75} ${x} ${y+w*.7}Q${x-w*.8} ${y+w*.6} ${x-w} ${y-3}z`,'#fffaf0',3)+(o.gap?D(`M${x-w*.1} ${y}h5v7h-5z`,INK,0):''):L([[x-w,y-1],[x,y+w*.38],[x+w,y-3]],INK,3)}
 const star=(x,y,r,c,w)=>{const p=[];for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r*.5:r*(i%4?.8:1.05);p.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}return P(p,c||'#ffe08a',w||3.5)};
 const spark=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c||'#fff3c4'}"/>`;
-const flame=(x,y,k,c)=>G(x,y,0,B([[0,4],[-13,-6],[-11,-22],[-5,-30],[-4,-46,1],[8,-32],[13,-18],[11,-4]],c||'#f07a22',3)+B([[0,1],[-7,-6],[-5,-16],[1,-28,1],[7,-14],[6,-3]],'#ffd35a',0)+B([[0,0],[-3,-5],[0,-13,1],[3.5,-4]],'#fff6d0',0),k);
+const flame=(x,y,k,c)=>alt.flame?alt.flame(x,y,k,c):G(x,y,0,B([[0,4],[-13,-6],[-11,-22],[-5,-30],[-4,-46,1],[8,-32],[13,-18],[11,-4]],c||'#f07a22',3)+B([[0,1],[-7,-6],[-5,-16],[1,-28,1],[7,-14],[6,-3]],'#ffd35a',0)+B([[0,0],[-3,-5],[0,-13,1],[3.5,-4]],'#fff6d0',0),k);
 /* weapons point up from the grip at 0,0 */
 const W={
   axe:()=>L('M0 38V-98',INK,12)+L('M0 38V-98',WOOD,6)+L('M-1.5 38V-98',lite(WOOD,.3),1.6)+B([[2,-94,1],[18,-108],[42,-112,1],[50,-86],[42,-56,1],[20,-62],[2,-72,1]],STEEL)+B([[-2,-94,1],[-16,-106],[-34,-108,1],[-41,-86],[-34,-62,1],[-16,-64],[-2,-72,1]],STEEL)+L([[40,-108],[46,-86],[40,-60]],'#eef4ff',3)+R(-8,-98,16,30,'#c98a2c',3.5,3)+E(0,40,6,6,GOLD,3),
@@ -69,8 +69,8 @@ const W={
   pick:()=>L('M0 40V-82',INK,12)+L('M0 40V-82',WOOD,6)+B([[-4,-90],[-32,-84],[-56,-62,1],[-34,-72],[-4,-74],[4,-74],[34,-72],[56,-62,1],[32,-84],[4,-90]],'#8f9ab5')+R(-8,-94,16,24,'#5f6a88',3.5,3),
   spear:()=>L('M0 60V-84',INK,10)+L('M0 60V-84',WOOD,5)+P([[-9,-80],[0,-112],[9,-80],[0,-70]],STEEL,3.5)+L([[-6,-68],[6,-64]],'#d8553a',5)
 };
-const kite=(c,e)=>B([[-30,-38,1],[0,-46],[30,-38,1],[30,2],[0,48,1],[-30,2]],c)+L('M-28 6L0 -18L28 6',INK,14)+L('M-28 6L0 -18L28 6',e||GOLD,7)+L('M-22 -28Q0 -36 22 -28',lite(c,.45),3)+E(0,18,7,7,e||GOLD,3);
-const round=(c,e)=>E(0,0,32,34,WOOD)+E(0,0,25,27,c,3)+E(0,0,10,10,e||STEEL,3.5);
+const kite=(c,e)=>alt.kite?alt.kite(c,e):B([[-30,-38,1],[0,-46],[30,-38,1],[30,2],[0,48,1],[-30,2]],c)+L('M-28 6L0 -18L28 6',INK,14)+L('M-28 6L0 -18L28 6',e||GOLD,7)+L('M-22 -28Q0 -36 22 -28',lite(c,.45),3)+E(0,18,7,7,e||GOLD,3);
+const round=(c,e)=>alt.round?alt.round(c,e):E(0,0,32,34,WOOD)+E(0,0,25,27,c,3)+E(0,0,10,10,e||STEEL,3.5);
 
 /* one figure on its base in one of four poses */
 function figure(w,h,pose,o,draw){const x=w/2,y=h-30*(o.k||1),k=o.k||1,rx=(o.rx||54)*k;const t={strike:`translate(${8*k} 0) rotate(${o.lean===undefined?7:o.lean} ${x} ${y})`,hurt:`translate(${-6*k} 0) rotate(${-(o.back||13)} ${x} ${y})`,down:o.flat?`translate(0 ${h*.02}) translate(${x} ${y}) scale(1.14 ${o.flat}) translate(${-x} ${-y})`:`translate(${x+(o.long||72)*k} ${y-(o.lift||24)*k}) rotate(-84) scale(.86) translate(${-x} ${-y})`}[pose];
@@ -370,7 +370,7 @@ function tileArt(t){const id=t.id===undefined?'t':t.id,h=hash('q'+id),r=rng(h),r
   const N=!open.includes('N'),Ea=!open.includes('E'),S0=!open.includes('S'),We=!open.includes('W');if(N)s+=`<path d="M0 0H400V66H0z" fill="rgba(30,18,66,.34)"/>`;if(We)s+=`<path d="M0 0H50V400H0z" fill="rgba(30,18,66,.3)"/>`;
   const out2=[];const put=(y,x,k)=>out2.push([y,x,k]);
   /* solid rock */
-  walls.forEach(q=>{const x=q[0]*100,y=q[1]*100,below=walls.some(w=>w[0]===q[0]&&w[1]===q[1]+1);put(y+98,`<rect x="${x+96}" y="${y+16}" width="22" height="88" fill="rgba(30,18,66,.34)"/>`+(below?'':R(x+2,y+58,96,40,dark(cap,.12),4)+L(`M${x+4} ${y+78}h92M${x+30} ${y+62}v14M${x+66} ${y+62}v14M${x+48} ${y+80}v16M${x+82} ${y+80}v16`,dark(cap,.45),3))+P([[x+2,y+2],[x+98,y+2],[x+98,y+(below?98:60)],[x+2,y+(below?98:60)]],lite(cap,.14),4)+L(`M${x+10} ${y+12}h52`,lite(cap,.5),4)+L(`M${x+24} ${y+34}l20 6l10 -10l22 8`,dark(cap,.3),3)+(r()<.5?G(x+70,y+40,0,Q.mush(.5,'#8f74e0')):''))});
+  walls.forEach(q=>{const x=q[0]*100,y=q[1]*100,below=walls.some(w=>w[0]===q[0]&&w[1]===q[1]+1);put(y+98,`<rect x="${x+96}" y="${y+16}" width="22" height="88" fill="rgba(30,18,66,.34)"/>`+(below?'':R(x+2,y+58,96,40,dark(cap,.12),4)+L(`M${x+4} ${y+78}h92M${x+30} ${y+62}v14M${x+66} ${y+62}v14M${x+48} ${y+80}v16M${x+82} ${y+80}v16`,dark(cap,.45),3))+P([[x+2,y+2],[x+98,y+2],[x+98,y+(below?98:60)],[x+2,y+(below?98:60)]],lite(cap,.14),4,alt.up)+L(`M${x+10} ${y+12}h52`,lite(cap,.5),4)+L(`M${x+24} ${y+34}l20 6l10 -10l22 8`,dark(cap,.3),3)+(r()<.5?G(x+70,y+40,0,Q.mush(.5,'#8f74e0')):''))});
   pil.concat(feat.filter(f=>f[0]==='pillar').map(f=>[f[1],f[2]])).forEach(q=>put(q[1]*100+80,pillar(q[0]*100+50,q[1]*100+50)));
   const px=(x,k)=>x*100+50+(x===0&&We?k:x===3&&Ea?-k:0),py=(y,k)=>y*100+50-(y===3&&S0?k:0);feat.forEach(f=>{if(FE[f[0]]){const wet=(x,y)=>feat.some(g=>/water|lava|pit/.test(g[0])&&g[1]===x&&g[2]===y),b=f[0]==='bridge'&&(wet(f[1]-1,f[2])||wet(f[1]+1,f[2])),q=/rail|cart|bridge/.test(f[0]);if(b||f[0]==='rail'&&rot%2)put(b?-1:f[2]*100+10,G(f[1]*100+50,f[2]*100+50,90,FE[f[0]](0,0)));else put(f[0]==='bridge'?-1:f[2]*100+80,FE[f[0]](q?f[1]*100+50:px(f[1],15),q?f[2]*100+50:py(f[2],16),1),f[0])}});
   if(mark){const x=px(mark[0],10),y=py(mark[1],10),m=/mush/.test(t.markKind||(h%3?'bones':'mushroom'));put(y-49,E(x,y,43,41,'rgba(36,20,60,.42)',0)+L(`M${x-40} ${y}a40 38 0 1 0 80 0a40 38 0 1 0 -80 0`,m?'#6fe0d0':'#f0dcb8',4,' stroke-dasharray="15 9"'));put(y+30,m?G(x,y+24,0,Q.shrooms(.9)):G(x,y+16,0,Q.bones(1.08)))}
@@ -382,23 +382,23 @@ function tileArt(t){const id=t.id===undefined?'t':t.id,h=hash('q'+id),r=rng(h),r
     if(h%3===0)s+=[92,70,64].map((q,i)=>E(200,200,q,q*.94,[dark(fl,.3),lite(fl,.2),dark(fl,.3)][i]+'ff',0)).join('')+E(200,200,59,55,fl+'ff',0)+[...Array(12)].map((_,i)=>G(200,200,i*30,L('M0 -71V-89',dark(fl,.38),4))).join('')+(h%2?G(200,200,0,L('M-34 0Q0 -34 34 0Q0 34 -34 0M0 -12v24',dark(fl,.38),6)):G(200,200,0,L('M-20 26Q-30 -14 0 -34Q30 -14 20 26M-10 6Q0 -8 10 6',dark(fl,.38),6)))}
   const st0=feat.find(q=>q[0]==='stairs');
   if(start&&st0){const y=st0[2]*100,a=st0[1]===3&&!Ea?[310,410]:st0[1]===0&&!We?[-10,90]:[st0[1]*100+10,st0[1]*100+90];for(let i=out2.length-1;i>=0;i--)if(out2[i][2]==='stairs')out2.splice(i,1);
-    put(y+80,`<path d="M${a[0]<0?-10:a[0]-10} -20H${a[1]>400?410:a[1]+10}L${a[1]>400?410:a[1]+46} ${y+130}H${a[0]<0?-10:a[0]-46}z" fill="#fff3c4" opacity=".26"/>`+[0,1,2,3,4].map(i=>R(a[0]<0?-10:a[0]-10+i*4,y+80-i*20,a[0]<0||a[1]>400?110-i*4:100-i*8,20,mix('#8f8494','#ffeec8',i*.2),4,2)).join(''));
+    put(y+80,`<path d="M${a[0]<0?-10:a[0]-10} -20H${a[1]>400?410:a[1]+10}L${a[1]>400?410:a[1]+46} ${y+130}H${a[0]<0?-10:a[0]-46}z" fill="#fff3c4" opacity="${alt.up?0:.26}"/>`+[0,1,2,3,4].map(i=>R(a[0]<0?-10:a[0]-10+i*4,y+80-i*20,a[0]<0||a[1]>400?110-i*4:100-i*8,20,mix('#8f8494','#ffeec8',i*.2),4,2)).join(''));
     if(a[0]<0){at(3,0,FE.fire);at(3,3,FE.barrel)}else{at(0,0,FE.fire);at(0,3,(x,y)=>G(x,y+24,0,Q.pack(.9)))}}
-  else if(start){at(1,1,(x,y)=>`<path d="M${x-30} -20L${x+130} -20L${x+170} ${y+120}H${x-70}z" fill="#fff3c4" opacity=".28"/>`+[0,1,2,3,4].map(i=>R(x-34+i*5,y+70-i*22,168-i*10,22,mix('#8f8494','#ffeec8',i*.2),4,2)).join(''));at(0,0,FE.fire);at(3,0,FE.fire);at(0,3,(x,y)=>G(x,y+24,0,Q.pack(.9)));at(3,3,FE.barrel)}
+  else if(start){at(1,1,(x,y)=>`<path d="M${x-30} -20L${x+130} -20L${x+170} ${y+120}H${x-70}z" fill="#fff3c4" opacity="${alt.up?0:.28}"/>`+[0,1,2,3,4].map(i=>R(x-34+i*5,y+70-i*22,168-i*10,22,mix('#8f8494','#ffeec8',i*.2),4,2)).join(''));at(0,0,FE.fire);at(3,0,FE.fire);at(0,3,(x,y)=>G(x,y+24,0,Q.pack(.9)));at(3,3,FE.barrel)}
   /* small things in corners of spaces, never in the middle of one */
   const bits=[()=>Q.mush(.42,'#8f74e0'),()=>Q.skull(.5),()=>Q.rock(.42),()=>Q.rock(.36),()=>Q.mush(.36,'#d8566a'),()=>coin(0,0,6)+coin(9,-3,6),()=>Q.bone(0,0,30,11),()=>Q.crystal(.34),()=>G(0,0,40,Q.bone(0,0,0,9))+G(8,-4,0,Q.rock(.24))];
   for(let i=0;i<5;i++){const a=1+Math.floor(r()*3),b=1+Math.floor(r()*3);const nr=q=>q&&Math.hypot(q[0]-a*100,q[1]-b*100)<62;if(nr(ar)||nr(mark&&[mark[0]*100+50,mark[1]*100+50])&&0)continue;put(b*100-60+i*.1,G(a*100-8+r()*16,b*100+6,0,bits[Math.floor(r()*bits.length)]()))}
   /* outer walls */
-  const cs=lite(cap,.12),face=nite(mix(TH[th][0],TH[th][1],.35)),brick=(x,y,w)=>{let o=R(x,y,w,32,face,4);let q='';for(let i=0;i<w/33;i++)q+=`M${n1(x+16+i*33)} ${y+3}v12M${n1(x+32+i*33)} ${y+18}v12`;return o+L(q+`M${x+3} ${y+16}h${w-6}`,dark(face,.35),3)+L(`M${x+6} ${y+5}h${w*.4}`,lite(face,.4),2.5)};
-  const capv=(x)=>{let o=R(x,-2,28,404,cs,4);let q='';for(let j=1;j<8;j++)q+=`M${x+3} ${j*50+((h>>j)&7)}h22`;return o+L(q,dark(cs,.35),3)+L(`M${x+7} 8V390`,lite(cs,.35),2.5,' stroke-dasharray="26 24"')};
+  const cs=alt.cap||lite(cap,.12),wall=alt.wall||(q=>q),face=nite(mix(TH[th][0],TH[th][1],.35)),brick=(x,y,w)=>{let o=R(x,y,w,32,face,4);let q='';for(let i=0;i<w/33;i++)q+=`M${n1(x+16+i*33)} ${y+3}v12M${n1(x+32+i*33)} ${y+18}v12`;return o+L(q+`M${x+3} ${y+16}h${w-6}`,dark(face,.35),3)+L(`M${x+6} ${y+5}h${w*.4}`,lite(face,.4),2.5)};
+  const capv=(x)=>{let o=wall(R(x,-2,28,404,cs,4));if(alt.wall)return o;let q='';for(let j=1;j<8;j++)q+=`M${x+3} ${j*50+((h>>j)&7)}h22`;return o+L(q,dark(cs,.35),3)+L(`M${x+7} 8V390`,lite(cs,.35),2.5,' stroke-dasharray="26 24"')};
   const orn=[x=>G(x,46,0,Q.torch(.85)),x=>G(x,8,0,Q.banner(['#b02a36','#3f74b8','#4c9a56','#7d4fc0'][h%4])),x=>G(x,27,0,E(0,0,15,16,'#8f9ab5',3.5)+E(0,0,6,6,GOLD,3)+L('M-16 -14L16 16M16 -14L-16 16',INK,2)),x=>G(x,30,0,L('M-14 -14Q-20 6 -10 22M-2 -14Q4 8 -2 30M12 -14Q18 4 12 18',INK,7)+L('M-14 -14Q-20 6 -10 22M-2 -14Q4 8 -2 30M12 -14Q18 4 12 18','#6fae52',3.5)),x=>G(x,40,0,Q.skull(.62))];
-  if(N){put(1,R(-2,-2,404,16,cs,4)+brick(0,13,400));[70+(h%3)*8,200,330].forEach((x,i)=>{const k=i===1?(h>>3)%5:lit?0:1+(h>>(4+i))%4;if(start&&i===1||k===0&&i!==1&&taken.some(q=>q[1]===0&&q[0]===(i?3:0)))return;put(2+i*.1,orn[k](x))})}
-  let end='';if(We)end+=capv(-2);if(Ea)end+=capv(374);if(S0){end+=R(-2,372,404,30,cs,4);let q='';for(let i=1;i<8;i++)q+=`M${i*50+((h>>i)&7)} 376v22`;end+=L(q,dark(cs,.35),3);end+=L('M10 379H390',lite(cs,.4),3,' stroke-dasharray="30 20"')}
+  if(N){put(1,wall(R(-2,-2,404,16,cs,4))+brick(0,13,400));[70+(h%3)*8,200,330].forEach((x,i)=>{const k=i===1?(h>>3)%5:lit?0:1+(h>>(4+i))%4;if(start&&i===1||k===0&&i!==1&&taken.some(q=>q[1]===0&&q[0]===(i?3:0)))return;put(2+i*.1,orn[k](x))})}
+  let end='';if(We)end+=capv(-2);if(Ea)end+=capv(374);if(S0){end+=wall(R(-2,372,404,30,cs,4));let q='';for(let i=1;i<8;i++)q+=`M${i*50+((h>>i)&7)} 376v22`;if(!alt.wall)end+=L(q,dark(cs,.35),3)+L('M10 379H390',lite(cs,.4),3,' stroke-dasharray="30 20"')}
   /* corner posts, so that open edges read as gateways and four tiles meet in one pillar */
   [[0,0,N||We],[372,0,N||Ea],[0,372,S0||We],[372,372,S0||Ea]].forEach(q=>{const y=q[1];end+=(y===0&&!q[2]?R(q[0],24,28,18,dark(cap,.15),3.5):'')+R(q[0]-1,y-1,30,30,lite(cap,.2),4,4)+R(q[0]+7,y+7,14,14,lite(cap,.42),2.5,3)});
   if(We&&N&&h%3===0)end+=G(28,44,0,Q.web());
   s+=out2.sort((a,b)=>a[0]-b[0]).map(q=>q[1]).join('')+end;
-  if(lit)s+=`<circle cx="${N?80:40}" cy="${N?60:140}" r="250" fill="${glow('#ffb347',26)}"/>`;else s+=`<rect width="400" height="400" fill="rgba(18,20,66,.28)"/>`;
+  if(alt.up)s+='<g data-floor=""/>';else if(lit)s+=`<circle cx="${N?80:40}" cy="${N?60:140}" r="250" fill="${glow('#ffb347',26)}"/>`;else s+=`<rect width="400" height="400" fill="rgba(18,20,66,.28)"/>`;
   return s}
 const tile=t=>{t=t||{};if(typeof t==='string')t={id:t};const k='tile-'+JSON.stringify([t.id,t.exits,t.walls,t.pillars,t.mark,t.markKind,t.arrow,t.dir,t.feat||t.features,t.name,t.room,t.rot,t.lit,t.theme,t.start]);if(own[t.id]){return `<svg xmlns="http://www.w3.org/2000/svg" class="hba" viewBox="0 0 400 400" width="400" height="400"><image href="${own[t.id]}" width="400" height="400" transform="rotate(${(t.rot|0)*90} 200 200)"/></svg>`}
   return out(k,()=>make(400,400,()=>tileArt(t),{clip:1}),400,400)};
@@ -481,9 +481,9 @@ const rays=(x,y,r0,r1,n,c,o)=>{let s='';for(let i=0;i<n;i++){const a=i/n*6.283,b
 const bolt=(x,y,k,r)=>G(x,y,r||0,P([[4,-60],[-20,-2],[-3,-4],[-14,48],[22,-18],[4,-16],[20,-58]],'#ffe04a',4),k);
 const dart=(x,y,r,k)=>G(x,y,r,L('M-40 0H34',INK,8)+L('M-40 0H34','#e8cf9a',4)+P([[30,-9],[52,0],[30,9]],STEEL,3.5)+P([[-40,0],[-54,-10],[-36,-9],[-26,0],[-36,9],[-54,10]],'#d8553a',3),k||1);
 const drop=(x,y,k,c)=>G(x,y,0,B([[0,-24,1],[13,-2],[10,12],[0,17],[-10,12],[-13,-2]],c,3.5)+E(-4,4,3,4,'#ffffff',0),k);
-const cloudP=(x,y,k,c)=>{const p=[[-42,6,24],[-18,-14,26],[14,-18,28],[42,0,25],[20,12,22],[-14,12,22]];return G(x,y,0,p.map(q=>E(q[0],q[1],q[2]+3.5,q[2]*.88+3.5,INK,0)).join('')+p.map(q=>E(q[0],q[1],q[2],q[2]*.88,dark(c,.2)+'ff',0)).join('')+p.map(q=>E(q[0]-3,q[1]-4,q[2]*.82,q[2]*.7,c+'ff',0)).join('')+[[-24,-20,10],[8,-26,12]].map(q=>E(q[0],q[1],q[2],q[2]*.6,lite(c,.45)+'ff',0)).join('')+L('M-34 14q10 8 18 0M12 10q12 8 20 -2',dark(c,.42),3.5),k)};
+const cloudP=(x,y,k,c)=>{if(alt.cloud)return alt.cloud(x,y,k,c);const p=[[-42,6,24],[-18,-14,26],[14,-18,28],[42,0,25],[20,12,22],[-14,12,22]];return G(x,y,0,p.map(q=>E(q[0],q[1],q[2]+3.5,q[2]*.88+3.5,INK,0)).join('')+p.map(q=>E(q[0],q[1],q[2],q[2]*.88,dark(c,.2)+'ff',0)).join('')+p.map(q=>E(q[0]-3,q[1]-4,q[2]*.82,q[2]*.7,c+'ff',0)).join('')+[[-24,-20,10],[8,-26,12]].map(q=>E(q[0],q[1],q[2],q[2]*.6,lite(c,.45)+'ff',0)).join('')+L('M-34 14q10 8 18 0M12 10q12 8 20 -2',dark(c,.42),3.5),k)};
 const lay=(f,x,y,k,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-k:k} ${k}) rotate(-84) translate(-100 -120)">${f}</g>`;
-const heart=(c,k)=>G(0,1,0,B([[0,15,1],[-17,-2],[-15,-14],[-6,-16],[0,-8,1],[6,-16],[15,-14],[17,-2]],c,3)+E(-8,-8,3,3.6,'#ffffff',0),k||1);
+const heart=(c,k)=>alt.heart?alt.heart(c,k):G(0,1,0,B([[0,15,1],[-17,-2],[-15,-14],[-6,-16],[0,-8,1],[6,-16],[15,-14],[17,-2]],c,3)+E(-8,-8,3,3.6,'#ffffff',0),k||1);
 const hand=(c,k)=>G(0,0,0,B([[-26,70],[-28,26],[-44,2],[-42,-10],[-30,-6],[-22,4],[-24,-34],[-18,-44],[-11,-34],[-8,-8],[-5,-46],[2,-54],[9,-45],[8,-8],[13,-38],[20,-44],[26,-34],[22,-2],[28,-20],[36,-24],[39,-14],[32,20],[24,40],[24,70]],c),k);
 const potion=(c,k)=>G(0,0,0,B([[-14,-66,1],[14,-66,1],[12,-36],[34,-6],[38,24],[22,46],[-22,46],[-38,24],[-34,-6],[-12,-36]],'#cfe4f0')+B([[-33,2],[-16,-4],[4,6],[20,-2],[35,4],[35,24],[20,42],[-20,42],[-35,24]],c,2.5)+E(-14,22,5,5,lite(c,.6),0)+E(8,14,4,4,lite(c,.6),0)+E(14,30,6,6,lite(c,.6),0)+L([[-22,-4],[-28,14]],'#ffffff',5)+R(-13,-82,26,18,'#b57a48',4,3)+R(-17,-68,34,8,GOLD,3.5,3),k);
 const IT={   /* treasures, drawn round 0,0 */
@@ -661,7 +661,7 @@ const img=s=>/^<img/.test(s)?s:`<img alt="" class="hba" width="${(s.match(/width
 /* for art2.js: pen, parts, drawings with another line and things worn */
 const itemKey=id=>{const x={discus:'round',frogs:'wand',tacks:'tacks',rug:'rug',flask:'fireflask'}[id];if(x)return x;const m=MAP.treasure&&MAP.treasure[id],q=String(m||id).toLowerCase();return (ITEM.find(a=>a[0]===m||a[0]===id)||pickBy(ITEM,q,1)||ITEM[0])[0]};
 const draw=(key,w,h,o,fn)=>out(key,()=>{const a=iw,b=gear;iw=o.iw||1;gear=o.gear||null;const s=make(w,h,fn,o);iw=a;gear=b;return s},w,h);
-const pen={INK,B,P,E,R,L,D,G,A,T,W,Q,H,IT,HC,STEEL,GOLD,WOOD,LEA,lite,dark,mix,rng,def,glow,kite,round,spark,heart,potion,figure,flatP,rays,hash,flame,draw,itemKey,cloudP,sleeper,coin,bat,eyesDark,eyes,brows,mouth,arm,FE,bellP,teeth,ground};
+const pen={alt,X,V,F,spl,held,worn,swish,INK,B,P,E,R,L,D,G,A,T,W,Q,H,IT,HC,STEEL,GOLD,WOOD,LEA,lite,dark,mix,rng,def,glow,kite,round,spark,heart,potion,figure,flatP,rays,hash,flame,draw,itemKey,cloudP,sleeper,coin,bat,eyesDark,eyes,brows,mouth,arm,FE,bellP,teeth,ground};
 root.HBART={pen,box,own,hero,monster,villain,face,tile,card,scenes,back:backCard,d20,token,world,title,img};
 if(typeof module!=='undefined')module.exports=root.HBART;
 })(typeof window!=='undefined'?window:globalThis);

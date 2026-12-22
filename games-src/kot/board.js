@@ -56,7 +56,7 @@ function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();const fl=!!
 function bfFlash(t,ms){if(!document.documentElement.classList.contains('pp-hints')||(G&&G.tut))return;ms=Math.max(ms||0,4000+String(t).split(/\s+/).length*100);BF.flash={t,until:bfNow()+ms};bfLine();clearTimeout(BF.flashT);BF.flashT=setTimeout(bfLine,ms+20)}
 // ---- what the dice would do, shown on the board ----
 function bfMarks(){const el=$bf('bmarks');if(!el)return;
-  const br0=el.getBoundingClientRect(),me=meSeat(),tags=[];const tag=(i,cls,t)=>{const xy=bfMonXY(i,.3);if(xy)tags.push(`<b class="bm ${cls}" style="left:${Math.round(xy.x-br0.left)}px;top:${Math.round(xy.y-br0.top)}px">${t}</b>`)};
+  const br0=el.getBoundingClientRect(),me=meSeat(),tags=[];const tag=(i,cls,t)=>{const xy=bfMonXY(i,.3);const half=t.length*4.5+14;if(xy)tags.push(`<b class="bm ${cls}" style="left:${Math.round(Math.max(half,Math.min(br0.width-half,xy.x-br0.left)))}px;top:${Math.round(xy.y-br0.top)}px">${t}</b>`)};
   if(G&&!G.winner&&!UI.intro){if(me>=0&&G.pl[me].alive)tag(me,'you','You');if(UI.wait)tag(G.active,'who','▼ '+esc(mname(cur())))}
   const mine=tags.join('');
   if(!G||G.winner||G.phase!=='roll'||!G.dice.length||UI.intro||(BF.spin&&bfNow()<BF.spin.end)){if(BF.marks!==mine){el.innerHTML=mine;BF.marks=mine}return}
@@ -242,7 +242,7 @@ window.addEventListener('click',e=>{if(!bfOn())return;const t=e.target;
   if(BF.sel>=0&&!(t.closest&&t.closest('#pshop'))){BF.sel=-1;setTimeout(phRender,0)}},true);
 try{if(phOn()&&localStorage.getItem('ccs_speed')===null&&ANIM)AIDELAY=230}catch(e){}
 // the recap names what each computer monster bought
-if(typeof buy==='function'){const _b=buy;buy=function(k){try{if(G&&!humanTurn()&&G.market[k]!==undefined)(BF.bought=BF.bought||[]).push(CARDS[base(G.market[k])].n)}catch(e){}return _b.apply(this,arguments)}}
+if(typeof acquire==='function'){const _q=acquire;acquire=function(p,id,paid){if(paid&&p===cur()&&!p.human){if(BF.boughtBy!==aiKey()){BF.boughtBy=aiKey();BF.bought=[]}BF.bought.push(CARDS[base(id)].n)}return _q.apply(this,arguments)}}
 // ---- PC (W666): the side panel is closed until the player pins it (remembered); the game never opens it by itself ----
 if(typeof GX!=='undefined'&&GX.app){const _sd=GX.showDock,_td=GX.toggleDock;GX.showDock=function(){if(phOn())return _sd.apply(this,arguments)};
   GX.toggleDock=function(f){const r=_td.apply(this,arguments);if(!phOn())try{localStorage.setItem('ccs_pin',this.app.classList.contains('gx-dock-min')?'0':'1')}catch(e){}return r};

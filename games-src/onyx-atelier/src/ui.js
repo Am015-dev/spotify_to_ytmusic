@@ -106,10 +106,11 @@ var UI = (function () {
     h += '<span class="tot' + (held >= 10 ? ' full' : '') + '" aria-label="' + held + ' of 10 tokens held"><b>' + held + '/10</b>held</span></div>';
     el.innerHTML = h; ringAll(); markAll();
   }
-  // the jewels bought so far, lying under their colour (colourless ones under Gold), each with its points
+  // the jewels bought so far, lying under their colour (colourless ones under Gold), each with its points; where they no longer fit, one pile with the sum
   function stack(P, c) {
     var l = P.cards.filter(function (id) { var k = E.colourOf(P, id); return c === 'o' ? !k : k === c; }); if (!l.length) return '';
-    return '<span class="stk" aria-label="' + plural(l.length, 'jewel') + ' bought">' + l.map(function (id) { var k = E.card(id); return '<i class="' + (c === 'o' ? '' : 'b-' + c) + '">' + (k.pts || '') + '</i>'; }).join('') + '</span>';
+    var sum = l.reduce(function (n, id) { return n + E.card(id).pts; }, 0);
+    return '<span class="stk' + (l.length > 2 ? ' m3' : '') + (l.length > 4 ? ' m5' : '') + '" data-sum="' + (sum || '') + '" aria-label="' + plural(l.length, 'jewel') + ' bought, ' + plural(sum, 'point') + '">' + l.map(function (id) { var k = E.card(id); return '<i class="' + (c === 'o' ? '' : 'b-' + c) + '">' + (k.pts || '') + '</i>'; }).join('') + '</span>';
   }
   function pyr() {
     var g = G(), el = $('#pyr'), h = '';
@@ -213,7 +214,7 @@ var UI = (function () {
       if (ob) { ob.style.top = Math.round(bar.getBoundingClientRect().top + 6) + 'px'; ob.style.left = '76px'; ob.style.transform = 'none'; ob.style.maxWidth = '30vw'; } return;
     }
     var SIDE = 132, BW = 16, cell = 0, ch = 0, dk = 36, cwMax = (W - dk - 25) / 5, fr = free - 22;
-    if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 41; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c === 41 && ch >= 67) { cell = c; break; } }
+    if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 40; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c <= 41 && ch >= 66) { cell = c; break; } }
     app.classList.toggle('tbl', !!cell);
     if (cell) { var cw = Math.min(cwMax, ch / 1.14); ch = Math.min(ch, cw * 1.36); put(cell, cw, ch, dk, Math.max(5, Math.min(12, (fr - 5 * cell - BW - 3 * ch) / 3))); }
     else {
@@ -594,7 +595,7 @@ var UI = (function () {
   }
   function rules() {
     var X = OD.TXT;
-    var h = '<h2>How to play</h2>' + (window.OTUT ? '<button class="btn mapb" data-mapbtn>Screen map: what each part is</button>' : '') + '<h3>How you win</h3><p>' + X.win + '</p>' +
+    var h = '<h2>How to play</h2>' + (window.OTUT && G() && $('#title').hidden ? '<button class="btn mapb" data-mapbtn>Screen map: what each part is</button>' : '') + '<h3>How you win</h3><p>' + X.win + '</p>' +
       '<h3>Your turn</h3><p>' + X.order + '</p><ul><li>' + X.fav + '</li><li>' + X.refill + '</li>' +
       '<li>' + X.take + '</li><li>' + X.takeFav + '</li><li>' + X.keep + '</li><li>' + X.buy + '</li><li>' + X.bonus + '</li><li>' + X.limit + '</li>' +
       '<li>The game ends the moment you reach a goal at the end of your own turn, so there are no ties. You can keep at most 3 jewels. If the bag is empty and nothing else is possible you pass.</li><li>If you can do nothing else, you must refill. Gold only comes from keeping a jewel. A Favour you spend goes back to the supply.</li></ul>' +

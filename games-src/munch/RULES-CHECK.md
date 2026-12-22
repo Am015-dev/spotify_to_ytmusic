@@ -27,7 +27,7 @@ Run the tests: `python3 build.py`, then with jsdom on NODE_PATH: `node logic-tes
 | Computer opponents play sensibly; random tapping loses | yes | `random-test.js`: random seat 0/100 (normal), 0/60 (hard), 3/80 (easy); the same seat played by the computer wins 23-28% |
 
 ## Kept as deliberate adaptations (documented in rules-notes.md)
-- **Trading items between players:** not included. Cards still change hands through charity, looting and Mind If I Borrow That?. Adding it needs a trade screen, which is UI work outside this rules task.
+- **Trading items between players:** in since 22 Dec (`x-test.js`, six Trade tests). One for one or a gift, on your own turn; details in rules-notes.md, Trading.
 - **Optional table rules** (listen at the door, shared victory): left out.
 - **Out-of-turn plays** happen in fixed windows (each fight, start of each turn) instead of "any time". Same reason: no table talk.
 - **Choosing automatically:** the order of run-away rolls and the items lost to "lose 1,000 gold" are picked for the player.
