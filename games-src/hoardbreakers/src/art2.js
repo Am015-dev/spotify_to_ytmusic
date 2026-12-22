@@ -6,6 +6,10 @@
    HB2.chest(open) 240x220   HB2.flask(full) 40x64   HB2.nail() */
 (function(root){'use strict';
 const A2=root.HBART||require('./art.js'),N=A2.pen,{INK,B,P,E,R,L,D,G,A,W,Q,H,IT,HC,STEEL,GOLD,WOOD,LEA,lite,dark,mix,rng,def,glow,kite,round,spark,heart,draw,itemKey}=N;
+/* three treasures of the full box that art.js does not know */
+IT.rug=()=>G(0,8,-10,P([[-58,-22],[44,-34],[58,20],[-46,34]],'#a22f3e')+P([[-46,-14],[36,-24],[46,14],[-36,24]],'#5a3f9a',3)+P([[-10,-6],[4,-12],[10,4],[-4,10]],GOLD,3)+[-52,-20,12,46].map((x,i)=>L([[x,30-i*3.4],[x-5,46-i*3.4]],GOLD,5)).join(''))+spark(-40,-44,9)+spark(48,-48,11);
+IT.tacks=()=>[[-30,18,1],[24,26,1.1],[2,-22,1.2],[46,-14,.8]].map(q=>G(q[0],q[1],q[0],P([[0,-26],[6,-2],[24,14],[0,6],[-24,14],[-6,-2]],STEEL,4)+E(0,0,4,4,'#ffffff',0),q[2])).join('');
+IT.fireflask=()=>N.potion('#f07a22',1)+G(0,-86,0,N.flame(0,8,.9));
 /* ===== what a treasure is on a body ===== */
 const HOLD={sword:()=>W.sword(112),kingsword:()=>W.sword(120,'#ffe9b0')+G(0,-14,0,E(0,3,7,7,'#e0405a',3)),flamesword:()=>W.sword(112,'#ffb06a'),
   whisper:()=>P([[-5,-12],[-7,-80],[4,-126],[8,-80],[6,-12]],'#a89ae8')+R(-15,-16,30,8,'#4a3f8a',3.5,3)+R(-4,-8,8,28,'#4a3f8a',3.5,3),
