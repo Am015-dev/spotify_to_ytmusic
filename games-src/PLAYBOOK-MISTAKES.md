@@ -59,6 +59,7 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 19:10 | perch-and-plume | "use comics style and comic relief for birds. The full design needs to be fun and vivid with not tiring colors and ugly unaligned fonts" | every bird drawn as one comic family with a joke, whole game in that look, one type scale on one grid; paintings and flat cartoons side by side was wrong: one picture style per game |
 | 22 Dec 18:38 | emberclimb | "This can be improved as something more to fit on table of a taverna, the tokens should be like items of a taverna table warriors would play with, stones, leafs etc." | tavern table: two real screens first behind ?look=tavern |
 | 22 Dec 18:34 | crown-city-smash (log, how to play, menu; laptop) | "The log is unreadable" / "the how to play is quite unreadable, needs better alignment" / "the menu is unreadable, needs better alignment, font colors and readability" | 4.11, 4.10: text on plain ground, never on purple texture; all games checked with panel-check.js |
 | 22 Dec 18:28 | crown, emberclimb, onyx, rampart, sands, short-fuse, stitchwise | "Publish all seven" | published in one run, DEPLOYS.md |

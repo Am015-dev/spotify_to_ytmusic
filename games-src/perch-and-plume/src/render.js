@@ -249,7 +249,8 @@ function promptText(mine) {
     case 'bonus': return Q.d.kind === 'card' ? 'Trade: tap a hand card to discard it for 1 more food.' : Q.d.kind === 'food' ? 'Trade: pay 1 food for 1 more egg?' : 'Trade: tap a bird with an egg to pay it for 1 more card.';
     case 'pwTuck': return B[G.pl[UI.view].board[Q.d.h][Q.d.c].id].n + ': tuck a card?';
     case 'pwTrade': return B[G.pl[UI.view].board[Q.d.h][Q.d.c].id].n + (Q.d.k === 'eggFood' ? ': pay an egg for ' + Q.d.n + ' food?' : ': spend an egg?');
-    case 'pwMay': return bn + (Q.d.k === 'payTuck' ? 'pay 1 ' + pk.x[0] + ' to tuck 2 cards?' : Q.d.k === 'fewest' ? 'use it? A rival has the fewest birds there too.' : Q.d.k === 'layAll' ? 'use it? Everyone lays 1 egg, you lay 2.' : Q.d.k === 'fan' ? 'use it? Everyone picks a card, you get 2.' : 'use it? Everyone gets one too.');
+    case 'pwMay': return bn + (Q.d.k === 'payTuck' ? 'pay 1 ' + pk.x[0] + ' to tuck 2 cards?' : Q.d.k === 'fewest' ? 'use it? A rival has the fewest birds there too.' : Q.d.k === 'layAll' ? 'use it? Everyone lays 1 egg, you lay 2.' : 'use it? Everyone gets one too.');
+    case 'pwStore': return bn + 'store the ' + Q.d.f + ' here for 1 point, or keep it?';
     case 'pwGive': return bn + 'swap which food?';
     case 'pwGain': return bn + 'take which food?' + (n > 1 ? ' (' + n + ' left)' : '');
     case 'pwStart': return bn + 'who takes a die first?';
@@ -304,6 +305,7 @@ function actsHTML() {
     case 'pwMay': return mvBtn({ t: 'use' }, 'Use it', 'pri') + mvBtn({ t: 'skip' }, 'Skip');
     case 'pwTuck': case 'pwTrade': return mvBtn({ t: 'skip' }, 'Skip') + alwaysBtn(Q.h);
     case 'play2': return mvBtn({ t: 'skip' }, 'Skip');
+    case 'pwStore': return mvBtn({ t: 'store' }, 'Store it: 1 point', 'pri') + mvBtn({ t: 'keepf' }, 'Keep ' + foodIcon(Q.d.f) + ' to spend');
     case 'pwGive': return PP.FOODS.filter(function (f) { return p.food[f]; }).map(function (f) { return mvBtn({ t: 'give', f: f }, 'Give ' + foodIcon(f) + f); }).join('') + mvBtn({ t: 'skip' }, 'Skip');
     case 'pwGain': return Q.d.opts.map(function (f) { return mvBtn({ t: 'gain', f: f }, foodIcon(f) + cap1(f)); }).join('');
     case 'pwStart': return PP.validMoves(G, UI.view).filter(function (m) { return m.t === 'start'; }).map(function (m) { return mvBtn(m, m.s === UI.view ? 'Me first' : esc(G.pl[m.s].name) + ' first'); }).join('') + mvBtn({ t: 'skip' }, 'Skip');
