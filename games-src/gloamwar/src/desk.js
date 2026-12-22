@@ -34,8 +34,8 @@ PH.view = function () {   // the part of the map nothing covers: between the two
 PH.minK = function () { var V = PH.view(); return PH.wide() || !PH.whole ? Math.max(V.w / MAPW, V.h / MAPH) : Math.min(V.w / MAPW, V.h / MAPH); };   // the map always fills its place; 'whole map' on the phone shows all of it
 PH.clamp = function (c) {
   var V = PH.view(), mw = MAPW * c.k, mh = MAPH * c.k;
-  var e = PH.wide() || PH.whole ? 0 : 84;   // a phone may pull the west coast and the southern edge out from under the small map
-  c.tx = mw <= V.w ? V.cx - mw / 2 : Math.min(V.l + e, Math.max(V.r - mw, c.tx)); c.ty = mh <= V.h ? V.cy - mh / 2 : Math.min(V.t, Math.max(V.b - mh - e, c.ty)); return c;
+  var e = PH.wide() || PH.whole ? 0 : 84;   // a phone may pull the northern edge out from under the top bar, and the west coast and the southern edge out from under the small map, for a finger
+  c.tx = mw <= V.w ? V.cx - mw / 2 : Math.min(V.l + e, Math.max(V.r - mw, c.tx)); c.ty = mh <= V.h ? V.cy - mh / 2 : Math.min(V.t + e / 2, Math.max(V.b - mh - e, c.ty)); return c;
 };
 PH.read = function () { return PH.wide() ? PH.minK() : 96 / PH.avg(); };   // the zoom where a region is about two fingers wide (computer: the whole map, it never moves by itself)
 PH.cam = function (rids, share, kMin, kMax) {   // kMin >= the zoom where the map spans the view
@@ -346,7 +346,7 @@ PH.deckTap = function (d) {
 };
 PH.handWin = function (only) {   // my hand, large: the lit cards can be used now
   var me = T2.me(), tg = T2.tg || {}, ids = Array.isArray(only) ? only : handOf(G, me), dis = ids.some(function (c) { return tg.card && tg.card[c] && tg.card[c].discard; });
-  T2.zoom('<div class="scard dkwin"><h3>' + (dis ? 'Discard one card' : 'Your cards') + '</h3><div class="phhand">' + (ids.map(function (c) { var bt = tg.card && tg.card[c] && tg.card[c].battle; return PH.face(c, bt ? CARD[c].cb.text : dis ? 'Discard' : TW.mine() && PH.playable(c) ? 'Can play now' : 'Keep for later'); }).join('') || '<p>No cards yet. You draw two every turn.</p>') + '</div>' + (!dis && T2.all() && TN.free() && TN.moves(function (m) { return m.a === 'draw'; }).length ? '<div class="dkdraw"><button type="button" class="phdo" data-draw="C">Draw a hero card</button><button type="button" class="phdo" data-draw="S">Draw a war card</button></div>' : '') + '</div>', null);
+  T2.zoom('<div class="scard dkwin"><h3>' + (dis ? 'Discard one card' : 'Your cards') + '</h3>' + (!dis && T2.all() && TN.free() && TN.moves(function (m) { return m.a === 'draw'; }).length ? '<div class="dkdraw"><button type="button" class="phdo" data-draw="C">Draw a hero card</button><button type="button" class="phdo" data-draw="S">Draw a war card</button></div>' : '') + '<div class="phhand">' + (ids.map(function (c) { var bt = tg.card && tg.card[c] && tg.card[c].battle; return PH.face(c, bt ? CARD[c].cb.text : dis ? 'Discard' : TW.mine() && PH.playable(c) ? 'Can play now' : 'Keep for later'); }).join('') || '<p>No cards yet. You draw two every turn.</p>') + '</div>' + '</div>', null);
   document.querySelectorAll('#t2zoom [data-draw]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); TN.deck(b.getAttribute('data-draw'), 1); }; });
   document.querySelectorAll('#t2zoom .phcard').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var c = b.getAttribute('data-c'); T2.sfx('card'); if (dis) T2.play(tg.card[c].m); else T2.cardZoom(c); }; });   // one card too many: a tap lays it down
 };

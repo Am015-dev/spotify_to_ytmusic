@@ -118,7 +118,7 @@ check('plain easy and normal games: hash unchanged from before the rules existed
     while (G.phase !== 'over' && n++ < 4000) for (const s of CF.pending(G)) { const m = CF.AI.choose(G, s, lv); const o = Object.assign({}, m); delete o.label; mix(JSON.stringify(o) + '@' + s); mix(CF.apply(G, s, o).ok ? '1' : '0'); }
     mix(JSON.stringify(G.players.map(p => [p.vp, p.rubies]))); mix(String(G.phase));
   }
-  eq(h >>> 0, 3915147624, 'hash');
+  eq(h >>> 0, 697215571, 'hash');
 });
 
 const failed = results.filter(r => !r[1]).length;

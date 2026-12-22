@@ -126,6 +126,10 @@ const PAGES=[
   ['row',mv.bomb,'Bombs','Dropped behind the ship. They explode after all ships moved and hit everyone at range 1.'],
   ['row',mv.bomb,'Mines','They explode when a ship touches them.'],
   ['note','Some upgrades let the defender change the attack dice first.']]},
+ {id:'x4',title:'Expansion: Razor aces',size:[112,56],blocks:[
+  ['row',pic('razor'),'New pilots','Five more Razor pilots. Switch the box on under Options, Expansions.'],
+  ['heading','What changes'],['line','A ship may carry one modification. With <b>Bare Airframe</b> a Razor pilot of skill 5 or higher carries two different ones.'],
+  ['line','Everything else stays as it was.']]},
  {id:'modes',title:'Squads and teams',blocks:[
   ['heading','Build your own squad'],['line','In Options choose <b>Custom squads</b>. You have 100 points. A named pilot or crew member may be in it once.'],
   ['heading','Upgrades'],['line','A pilot shows which kinds it can carry. Every ship has room for one modification.'],
@@ -137,7 +141,7 @@ const PAGES=[
   ['line','Ship values, pilots, upgrades and damage cards follow the first edition: 12 ship classes, 57 pilots and 57 upgrades.'],
   ['line','Names, texts, pictures and ship models are ours.'],
   ['line','Our own reading: the size of a satellite, and exactly where the shuttle starts. A battle without a winner stops after 100 rounds, and points destroyed decide.'],
-  ['line','Not included: later waves, a third faction, cloaking, very large ships, teams of three and teams online.']]}];
+  ['line','Not included: most boxes after wave 3, a third faction, cloaking, very large ships, teams of three and teams online.']]}];
 GXR.init({key:'nebula-aces',title:'Rules',pages:PAGES,opens:'[data-a="rules"]',onClose:()=>schedule(),
   colors:{paper:'#f5f7fb',ink:'#141a30',soft:'#434b66',line:'#cbd2e2',head:'#16204a',go:'#ffc45c',goInk:'#141a30',tile:'#16204a'}});
 })();
