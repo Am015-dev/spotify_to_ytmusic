@@ -11,50 +11,6 @@ function logShort(t) {
   return out.join(' ');
 }
 function logHTML() { const e = h('div.logl'); for (let i = G.log.length - 1; i >= Math.max(0, G.log.length - 160); i--) e.appendChild(h('div.ll', h('span.lt', 'D' + G.log[i].round), ' ' + logShort(youText(G.log[i].t)))); return e; }
-function buildRules() {
-  const root = h('div.rules');
-  const sec = (t, ...k) => { root.appendChild(h('h3', t)); k.forEach(x => root.appendChild(x)); };
-  const li = a => a.map(t => h('li', t));
-  sec('How a turn works', h('ul', ...li([
-    'Draw chips from your bag one by one. Each moves that many spaces.',
-    'White chips must add up to 7 or less. Over 7 and the pot explodes.',
-    'Stop whenever you like. Your last chip picks your space. Big number: coins. Star: points.',
-    'Then the day is counted. Buy new chips with coins. Spend rubies. Next day.',
-    'After day 9 the most victory points wins.'])));
-  sec('How a day goes', h('ul', ...li([
-    'A fortune card is drawn. Purple is instant. Blue lasts all day.',
-    'From day 2, players behind get a rat stone. Count rat tails between you and the leader. Your first chip starts that many spaces further.',
-    'You brew first, then each rival brews in turn. Each chip moves as many spaces as its number. Then draw again, or stop.',
-    'When everyone has stopped, the day is counted. Bonus die, powers, rubies, points, shop.',
-    'Spend rubies if you like. Then all your chips go back in the bag. A new day begins.'])));
-  sec('Brewing and explosions', h('p', 'White chips (Fizzpods) are dangerous. Only they count towards the limit. Past 7, your cauldron explodes. The last chip stays and you must stop. Later you take your points or your coins, not both.'),
-    h('p', 'If your bag runs empty, you stop. Your last chip still picks your space.'),
-    h('p', 'Once a day, your flask puts your last white chip back. It cannot undo an explosion. Refill it with 2 rubies.'),
-    h('p', 'On the last day, everyone picks Draw or Stop in secret. Then all picks are shown at once. On other days the computers draw while you think.'));
-  sec('The spiral', h('p', 'You score the space right after your last chip. Big number: coins to shop. Brown number: points. Some spaces hold a ruby. The last space is the spoon: 15 points and 35 coins.'));
-  sec('Counting the day', h('ul', ...li([
-    'Bonus die: the safe cauldron with the most coins rolls it. On a tie, the one further along rolls. Still tied? They all roll. It gives 1 or 2 points, a ruby, a droplet step, or a Marrow chip.',
-    'Chip powers: black, green and purple chips work now.',
-    'Rubies: a ruby on your scoring space gives you 1 ruby, even if you exploded.',
-    'Points: score your space\'s points. Exploded players pick points or shopping.',
-    'Shopping: buy one or two chips of different colours. Leftover coins are lost. Sold-out chips are gone.',
-    'Rubies: 2 rubies move your droplet one space, or refill the flask.'])));
-  sec('The test tubes', h('p', 'A choice in the game options: the other side of the pots. A second droplet waits on a rack of glasses. Each time your droplet may move a step, by a card, a chip, the bonus die or 2 rubies, you pick which droplet moves. The tube droplet goes one glass on and you get what it shows at once: ' + D.TUBES.slice(1).map(CF.tubeText).join(', ') + '. White chips can still explode the pot.'));
-  sec('What is not in this game', h('p', 'Two expansions: the fifth player, the witches, the extra books and the flask track. The names and pictures are our own. One face of the bonus die is our guess: a second face with 1 point.'));
-  sec('The ingredient books', h('p', 'Orange and black are always in the shop. Green, blue and red come from the chosen set. Yellow opens on day 2, purple on day 3. Blue, red and yellow act when drawn. Green, purple and black act after the brew. The Cards drawer lists every book.'));
-  { const bk = c => { const set = (typeof G !== 'undefined' && G && G.sets && G.sets[c]) || (c === 'K' ? 0 : 1); return D.BOOKS[c] && D.BOOKS[c][set]; };
-    const gr = bk('G'), bl = bk('K');
-    sec('Green and black chips', h('ul', ...li([
-      D.COLORS.G.name + ' (green)' + (gr ? ', ' + gr.title + ': ' + gr.text : ': after the brew, it pays off as one of your last two chips.'),
-      D.COLORS.K.name + ' (black)' + (bl ? ': ' + bl.text : ': after the brew, more black chips than a neighbour wins a droplet step.')]))); }
-  sec('Extra white chip', h('p', 'Before day 6 everyone adds one white 1 to their bag. Your pot gets riskier from then on.'));
-  sec('The last day and the end', h('p', 'Day 9 has no shop. Every 5 coins and every 2 rubies make 1 point. The most points wins. On a tie, the furthest cauldron on day 9 wins.'));
-  sec('Playing it', h('ul', ...li([
-    'The ring shows where you would score now. The box under the buttons shows your explosion chance.',
-    'The small cauldrons at the top are the other players. Tap one to watch it. Hot-seat passes the device between players. Online, everybody brews at once.',
-    'The lightbulb gives a hint for right now. The Menu turns tips on or off.'])));
-  return root;
-}
 // the card reference: every chip, book, fortune card, the track
 function buildRef() {
   const root = h('div.rules');
@@ -63,7 +19,7 @@ function buildRef() {
   const t1 = h('table.reft'); t1.appendChild(h('tr', h('th', 'Chip'), h('th', 'In the box'), h('th', 'Where it comes from')));
   for (const row of supply) { const c = row[0]; t1.appendChild(h('tr', h('td', h('span.cb', chipN(c + (D.COLORS[c].vals[0]), 26), D.COLORS[c].name)), h('td', row.slice(1).map(k => k.slice(1) + ': ' + D.SUPPLY[k]).join(' · ')), h('td', c === 'W' ? 'Start bag: four 1s, two 2s, one 3. Plus a white 1 on day 6' : c === 'O' ? 'Shop, bonus die' : (c === 'Y' ? 'Shop from day 2' : c === 'P' ? 'Shop from day 3' : 'Shop')))); }
   sec('Reading the cauldron', true, h('ul', ...[ 'The big number on a space is its coins for the shop.', 'The star is points. Tap any space to see all it pays.', 'Score a space with a ruby and you take a ruby.', 'The dotted path runs from the droplet out to the spoon.', 'The gold ring is the space you score if you stop now.'].map(x => h('li', x))));
-  sec('Chips and how many exist (215)', true, h('p.sm', 'You start with 4 white 1, 2 white 2, 1 white 3, 1 Marrow, 1 Mossback. Sold-out kinds cannot be bought.'), t1);
+  sec('Chips and how many exist (216)', true, h('p.sm', 'You start with 4 white 1, 2 white 2, 1 white 3, 1 Marrow, 1 Mossback. Sold-out kinds cannot be bought.'), t1);
   const bk = h('div'); const sets = G ? G.sets : { G: 1, B: 1, R: 1, Y: 1, P: 1 };
   const bookRow = (c, set, active) => { const b = c === 'O' ? D.BOOKS.O[0] : c === 'K' ? D.BOOKS.K[0] : D.BOOKS[c][set]; const pr = b.price.map((x, i) => [1, 2, 4][i] + ': ' + x).join(' · '); return h('div.rcard', chipN(c + '1', 40), h('div.rt', h('b', D.COLORS[c].name + (c === 'O' || c === 'K' ? '' : ' · ' + D.SET_NAMES[set]) + ' — ' + b.title + (active ? ' (in this game)' : '')), h('div.sm', 'Costs ' + pr + ' coins'), h('div', b.text))); };
   bk.appendChild(h('p.sm', 'The books of this game' + (G ? '' : ' (set 1 shown)') + ':')); ['O', 'K', 'G', 'B', 'R', 'Y', 'P'].forEach(c => bk.appendChild(bookRow(c, sets[c] || 1, true)));
@@ -75,7 +31,7 @@ function buildRef() {
   for (let i = 1; i < D.TRACK_LEN; i++) tt.appendChild(h('tr', h('td', i === D.SPOON ? '53 (spoon)' : i), h('td', D.COINS[i]), h('td', D.VP[i]), h('td', D.RUBY[i] ? '◆' : '')));
   sec('The cauldron spiral (spaces 1 to 53)', false, h('p.sm', 'Chips sit on spaces 1 to 52. You score the space after your last chip. Past 52, the chip stays on 52 and you score the spoon.'), tt);
   const dg = h('div.rcard', h('div.rt', h('b', 'The bonus die (6 faces)'), h('div', D.DIE.map(f => D.DIE_TEXT[f]).join(', ') + '.'), h('div.sm', 'The safe cauldron with the most coins rolls it.')));
-  sec('Bonus die and rat tails', false, dg, h('div.rcard', h('div.rt', h('b', 'Rat tails'), h('div', 'The score track has a rat tail after every second point. Count the tails between you and the leader. From day 2, your first chip starts that much further.'))));
+  sec('Bonus die and rat tails', false, dg, h('div.rcard', h('div.rt', h('b', 'Rat tails'), h('div', 'The score track has rat tails drawn on it, about one every second point. Count the tails between you and the leader. From day 2, your first chip starts that much further.'))));
   return root;
 }
 function renderScores() {
@@ -155,7 +111,7 @@ function titleEl() {
       h('div.tsec',
         firstTime() ? null : h('button.tsb', { 'data-lessons-open': '1', type: 'button' }, 'Lessons'),   // never lost after the first visit
         h('button.tsb', { 'data-a': 'play', type: 'button' }, firstTime() ? 'More options' : 'Options'),
-        h('button.tsb', { 'data-a': 'story', type: 'button' }, 'Story'),
+        h('button.tsb', { 'data-a': 'story', type: 'button' }, 'Journey: ' + campLine()),
         h('button.tsb', { 'data-a': 'online', type: 'button' }, 'Online')))));
 }
 function charCard(c, o) {
@@ -322,7 +278,6 @@ function onResize() { clearTimeout(rzT); clearTimeout(rzT2); rzT = setTimeout(()
 // ---------- boot ----------
 function boot() {
   GX.init({ key: 'cf' });
-  GX.drawer('rulesd', 'How to play', buildRules(), true);
   GX.drawer('refd', 'Chips, books and cards', h('div#refbody'), true);
   GX.drawer('logd', 'Log', h('div#logbody'));
   GX.drawer('scored', 'Scores and players', h('div#scorebody'));

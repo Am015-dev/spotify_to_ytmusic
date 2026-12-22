@@ -128,7 +128,6 @@ html.rd.ph .bfrev .bfban{font-size:28px!important}
 html.sk .dlg.dk2 .qback{margin-top:2px}
 .dlg.dk2 .qopts{display:flex;flex-direction:column;gap:8px}
 /* rules: the legend */
-.p2leg{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;font-size:16px}.p2leg li{display:flex;align-items:center;gap:12px;line-height:1.3}.p2leg li>:first-child{flex:none;--tk:34px}.p2leg .p2die{width:34px;height:34px;padding:5px}
 
 /* the fight: the verdict sits under the numbers, never on the monster's name; the level shield leaves the picture free */
 html.rd.ph .felt:has(>.arena>.vs){padding-top:72px!important}

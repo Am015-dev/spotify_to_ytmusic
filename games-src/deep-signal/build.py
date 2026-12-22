@@ -15,8 +15,8 @@ pre = ('window.DS_MISSIONS=' + json.dumps(json.load(open(os.path.join(D, 'missio
 SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': os.path.join(SH, 'shell.js'), 'gx-kit.js': os.path.join(SH, 'gx-kit.js'),
        'gx-viewport.js': os.path.join(SH, 'gx-viewport.js'), 'gx-help.js': os.path.join(SH, 'gx-help.js'), 'gx-tutor.js': os.path.join(SH, 'gx-tutor.js'),
        'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'), 'gx-music.js': os.path.join(SH, 'gx-music.js'), 'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'),
-       'data.js': None, 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'art.js': os.path.join(S, 'art.js'), 'ui.js': os.path.join(S, 'ui.js'), 'tutor.js': os.path.join(S, 'tutor.js')}
-css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css', 'gx-menu.css'))
+       'data.js': None, 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'art.js': os.path.join(S, 'art.js'), 'ui.js': os.path.join(S, 'ui.js'), 'tutor.js': os.path.join(S, 'tutor.js'), 'gx-rules.js': os.path.join(SH, 'gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}
+css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css', 'gx-menu.css', 'gx-rules.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():

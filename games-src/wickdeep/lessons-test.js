@@ -121,9 +121,9 @@ async function run(b, W, H) {
       // mid-lesson checks: Rules still opens, hint twice draws a ring
       await p.evaluate(() => { const b = document.querySelector('[data-gx=rulesd]'); if (b) b.click(); });
       await sleep(300);
-      if (!(await p.evaluate(() => { const d = document.getElementById('rulesd'); return !!d && d.classList.contains('on'); }))) note('Rules did not open mid-lesson');
+      if (!(await p.evaluate(() => { return !!window.GXR && GXR.isOpen(); }))) note('Rules did not open mid-lesson');
       await shot('01-rules');
-      await p.evaluate(() => { try { GX.close && GX.close(); } catch (e) { } });
+      await p.evaluate(() => { try { GXR.close(); } catch (e) { } });
       for (let k = 0; k < 2; k++) {
         await p.evaluate(() => { const hb = document.querySelector('.gxst-bulb'); if (hb) hb.click(); });
         await sleep(250);

@@ -2,6 +2,7 @@
 // How hard the journey is: teammates always play the same; Easy and an easier try show more wires before the start and lengthen the fuse, Hard does the opposite.
 function levelSetup(d,l){const s=d.setup,more=()=>{s.clues=Math.min(3,(s.clues||0)+1);s.fuse=Math.min(2,(s.fuse||0)+1)};
   if(l==='easy')more();else if(l==='hard'){if(s.clues)s.clues--;else s.fuse=(s.fuse||0)-1;if((s.fuse||0)>0)s.fuse--}
+  if(l==='hard'&&s.mission===18)s.fuse=(s.fuse||0)-1;   // this job has no opening tags to take away
   if(d.easy)more()}
 if(typeof module!=='undefined')module.exports={levelSetup};
 const NUMW=['no','one','two','three','four'];
@@ -9,6 +10,9 @@ function campStartLine(d){const s=d.setup,M=MISSIONS[s.mission],f=s.fuse||0,out=
   if(f)out.push('The fuse is '+NUMW[Math.abs(f)]+(Math.abs(f)>1?' steps ':' step ')+(f>0?'longer.':'shorter.'));return out.join(' ')}
 const NOSTART=[18];   // jobs that have no opening token of their own
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+// at the table everybody keeps the face of the story, whatever crew card the job deals
+const CAMP_FACE={You:'ch_base3',Brix:'ch_captain',Wren:'ch_base1',Pike:'ch_base2',Tally:'ch_base4'};
+function campFace(q){if(!UI.camp||LOWGFX)return '';const f=CAMP_FACE[q.nm];return f?` style="--ai:var(--a-${f})"`:q.nm==='Quill'?' style="--ai:url(media/camp-quill.webp)"':''}
 const campCrew=d=>['You'].concat(d.setup.crew||[]);
 const svgURI=s=>'data:image/svg+xml,'+encodeURIComponent(s);
 const FIGMEMO={};

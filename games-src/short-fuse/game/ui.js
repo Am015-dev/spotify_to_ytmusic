@@ -50,18 +50,6 @@ function modeOf(){if(NET.on)return NET.mySeat>=0?'solo':'watch';const h=humans()
 function nm(s){return G&&G.seats[s]?G.seats[s].nm:'?'}
 // ---- newcomer-review additions (all new UI strings live here) ----
 const noGear=()=>!!G&&G.mission===1;
-const GLOSSARY=[['Stand','The rack in front of you. It holds your wires, sorted low to high. Only you see the faces of your own stand. With 2 or 3 players, some people hold two stands.'],
- ['Foreman','The player marked with a star (★). Takes the first turn. Then the turn passes clockwise.'],
- ['Info token','A marker placed in front of a wire. It tells everyone its number. In some jobs it says only even/odd, or "not this number".'],
- ['Tag','Tagging a wire means putting an info token in front of it. Everyone places one opening token at the start. A missed cut tags the wire that was pointed at.'],
- ['Fuse','The bomb timer. Every miss burns one step. With no step left, the bomb goes off.'],
- ['Dual cut','Point at a crewmate\'s wire. Say a number you hold. If it matches, both wires are cut. If not, it is a miss.'],
- ['Solo cut','Cut every wire of one value yourself. You need to hold all its wires still uncut. It never fails.'],
- ['Equipment (gear)','Cards on the table that unlock when the crew cuts certain numbers. Some jobs have none.'],
- ['Personal tool','A tool on your crew card, like the Twin Probe. You can use it once per job.'],
- ['Validation token','Goes on the track when a value has all four wires cut. That value is finished.'],
- ['Red wire','Never match a red wire. Pointing at one blows up the bomb. A player holding only reds reveals them and is done.']];
-const GLOSS_HTML='<h3>Glossary</h3><dl class="gloss">'+GLOSSARY.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')+'</dl>';
 function hintify(t){return String(t).replace(/The fuse is lit\./,'Round 1 begins: the foreman (★) takes the first turn.').replace(/(reveals \d+ red wires? and is done\.)/,'$1 (a player with only red wires shows them and is finished)').replace(/(validation token (\d+) goes on the track\.)/,'$1 (every wire of value $2 is cut, so $2 is finished)')}
 const DOING={infoStd:'choosing an opening info token',tagPick:'choosing which wire gets the info token',pickMatch:'choosing which wire to cut',swapPick:'choosing a wire to trade',designate:'choosing who must cut',declare:'turning over a number card'};
 function doing(q){return (q&&DOING[q.kind])||'answering a question'}
@@ -130,7 +118,8 @@ function diffFx(a,b){if(!a||a.g!==b.g){UI.lastActor=null;return}const newLog=G.l
 function refresh(){if(!G||!UI.started)return;try{if(window.PerfHUD)PerfHUD.wake()}catch(e){}
   const s=snap();diffFx(UI.prev,s);UI.prev=s;
   saveNow();
-  if(G.prompt&&(!UI.lastPrompt||UI.lastPrompt.t!==G.prompt.t||UI.lastPrompt.say!==G.prompt.say)){UI.lastPrompt=Object.assign({},G.prompt);UI.holdUntil=Date.now()+(ANIM?1500:0);sfx('radar');if(UI.rt)toast(G.prompt.say)}
+  if(G.prompt&&!UI.brief&&(!UI.lastPrompt||UI.lastPrompt.t!==G.prompt.t||UI.lastPrompt.say!==G.prompt.say)){UI.lastPrompt=Object.assign({},G.prompt);tell(G.prompt.say)}
+  if(G.over)toldStop()
   if(G.over&&!UI.campDone){UI.campDone=1;recordResult();try{campOver()}catch(e){console.error(e)}}
   const V=view();UI.V=V;
   if(UI.sel&&!selValid(V))UI.sel=null;
@@ -145,7 +134,7 @@ function aiHeld(){return !!(G&&!G.over&&UI.brief)}
 // one step of the computer crew is waiting to happen; aiNow() (a tap on the table) ends that wait, never more than one step
 function aiLater(f,ms){UI.aiFn=f;UI.aiT=setTimeout(()=>{UI.aiT=null;UI.aiFn=null;f()},ms)}
 function aiNow(){const f=UI.aiFn;if(!UI.aiT||!f)return false;clearTimeout(UI.aiT);UI.aiT=null;UI.aiFn=null;UI.aiNotBefore=0;TBL.sayT=0;f();return true}
-function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld())return;
+function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
   if(UI.sel&&UI.sel.off)return;                 // a human is choosing an any-time card: wait
   const s=decider();const open=G.step==='claim'||G.step==='snip';
   if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
@@ -156,17 +145,19 @@ function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||ai
     let st=null;try{st=aiStep()}catch(e){console.error(e);return}if(!st)return;if(isHuman(st.seat))return;
     const go=()=>{UI.aiT=null;if(!G||G.over||UI.pause)return;if(legal(st.m,st.seat)){refresh();return}applyMove(st.m,st.seat)};
     const say=ANIM&&st.m.a!=='q'?announce(st.m,st.seat):0;if(say)aiLater(go,say);else go()},d)}
+// a narrator line of a timed job: nobody plays while it is told
+function tell(t){const ms=ANIM?tellJob(G.mission,t):0;UI.holdUntil=Date.now()+ms;if(ms){UI.aiNotBefore=Math.max(UI.aiNotBefore||0,Date.now()+Math.min(ms,4500));if(UI.aiT){clearTimeout(UI.aiT);UI.aiT=null}}}
 // ---------- the real-time clock (timed jobs) ----------
 function timedJob(){return !!(G&&UI.rt)}
 function clockLeft(K){const ms=K.ms;if(ms.timer)return {left:ms.timer.show,real:ms.timer.left,label:'Clock'};if(ms.redTide)return {left:ms.redTide.left,real:ms.redTide.left,label:'Air'};
   if(ms.bus){const e=ms.bus.finalEnd!=null?ms.bus.finalEnd:ms.bus.ends;return e!=null?{left:Math.max(0,e-K.clock),real:Math.max(0,e-K.clock),label:ms.bus.finalEnd!=null?'Final dash':'Target'}:null}
   if(ms.bunker&&ms.bunker.ends!=null)return {left:Math.max(0,ms.bunker.ends-K.clock),real:Math.max(0,ms.bunker.ends-K.clock),label:'Objective'};
   if(ms.circus&&ms.circus.next!=null)return {left:Math.max(0,ms.circus.next-K.clock),real:999,label:'Next act'};return null}
-function clockRunning(){return !isClient()&&timedJob()&&UI.started&&!UI.pause&&!UI.brief&&G&&!G.over&&G.phase==='turn'&&!G.q&&passTo()<0&&Date.now()>=UI.holdUntil&&!(document.hidden)}
+function clockRunning(){return !isClient()&&timedJob()&&UI.started&&!UI.pause&&!UI.brief&&G&&!G.over&&G.phase==='turn'&&!G.q&&passTo()<0&&!(window.GXR&&GXR.isOpen())&&Date.now()>=UI.holdUntil&&!(document.hidden)}
 function clockTick(){if(!clockRunning()){UI.clockAcc=0;sndLoop('clock_loop',false);return}
   UI.clockAcc+=.25*UI.tickRate;sndLoop('clock_loop',SND.on&&!!ANIM);if(UI.clockAcc>=1){const n=Math.floor(UI.clockAcc);UI.clockAcc-=n;tick(n)}}
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function togglePause(){if(isClient()){toast('Only the host can pause the job.');return}UI.pause=!UI.pause;if(!UI.pause){clearTimeout(UI.aiT);UI.aiT=null}toast(UI.pause?'Paused: the clock and the computer crew wait.':'Play resumes.');refresh()}
+function togglePause(){if(isClient()){toast('Only the host can pause the job.');return}UI.pause=!UI.pause;try{if(TOLD.on)speechSynthesis[UI.pause?'pause':'resume']()}catch(e){}if(!UI.pause){clearTimeout(UI.aiT);UI.aiT=null}toast(UI.pause?'Paused: the clock and the computer crew wait.':'Play resumes.');refresh()}
 // ---------- music mood ----------
 function audioMood(V){if(!G||G.over)return;const c=timedJob()?clockLeft(V):null;const low=(G.dial!=null&&G.dial<=1)||(G.ms.rf&&G.ms.rf.at>=10)||(c&&c.real<30);musicMood(low?'tension':'main')}
 function tid(u){return 'g'+(UI.gameN||0)+'u'+u}
@@ -174,7 +165,7 @@ function uOf(id){const m=/u(\d+)$/.exec(String(id));return m?+m[1]:null}
 // what the crew changed stays ringed in the actor's colour until my own next move
 function crewMarks(log,us){const l=log.find(x=>x.c!=='turn'&&x.c!=='big');const a=l&&G.seats.find(q=>q.nm===l.t.split(/[ ':]/)[0]);if(!a)return;
   if(!TBL.chg||a.i===viewer())TBL.chg=new Map();if(a.i!==viewer())us.forEach(u=>TBL.chg.set(u,SEATC[posOf(a.i)%5]))}
-function kitReset(){TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
+function kitReset(){toldStop();TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
 function shortEq(id){return ({eq1:'Tag two different neighbours',eq2:'Trade a wire face down',eq3:'Probe three wires',eq4:'Show one of your values',eq5:'Probe a whole stand',eq6:'Fuse back one step',eq7:'Wake spent tools',eq8:'Everyone says yes or no',eq9:'Your miss burns nothing',eq10:'Say two values',eq11:'Skip, pick who is next',eq12:'Tag two equal neighbours',eqY:'Two more gear cards',eq22:'Mark a lone value',eq33:'Used gear works again',eq99:'Solo-cut two',eq1010:'Cut a random number',eq1111:'Pull a crewmate wire'})[id]||''}
 function missionCards(V){const n=G.mission,M=MISSIONS[n],ms=V.ms;const o={mission:{number:n,name:M.nm,text:M.text,difficulty:Math.min(5,1+Math.floor((n-1)/13))},numbers:[],constraints:[],challenges:[]};
   if(ms.gate){o.numbers=ms.gate.vals.map((v,i)=>({value:v,done:i<ms.gate.at}));o.sequence={side:ms.gate.req===4?'B':'A',at:ms.gate.at}}
@@ -300,7 +291,7 @@ function renderGear(){const V=UI.V||view();if(noGear()){$('#gearbody').innerHTML
   V.eq.forEach((e,i)=>{if(e.down||!e.id){h+=`<div class="eqc locked"><div class="et"><b>?</b>Face-down card</div><div class="eqb"><i class="eqp back"></i><div class="ex">It turns up during the job.</div></div><div class="es">face down</div></div>`;return}const E=EQUIP[e.id];
     h+=`<div class="eqc ${e.st}"><div class="et"><b>${E.v==='Y'?'Y':E.v}</b>${esc(E.n)}<span class="tm">${{any:'any time',turn:'your turn',start:'start of turn',instant:'instant'}[E.timing]}</span></div><div class="eqb"><i class="eqp" style="--ai:var(--a-${e.id})"></i><div class="ex">${esc(E.text)}</div></div><div class="es">${e.st==='locked'?`${ico('lock')} locked: cut ${E.need===4?'all four':'two'} ${E.v==='Y'?'yellows':E.v+'s'}${e.cover!=null?' and two '+e.cover+'s':''}`:e.st==='ready'?'ready to use'+(e.perm?' (every turn)':''):'used'}</div></div>`});
   h+='</div><h3>Crew and personal tools</h3><div class="eqgrid">';
-  for(const q of V.seats){const c=q.ch?CHARS[q.ch]:null;const it=c?ITEMS[c.item]:null;h+=`<div class="eqc ${q.chUsed?'used':'ready'}"><div class="et" style="background:${SEATC[q.pos%5]}"><b>${q.i===G.captain?'★':''}</b>${esc(q.nm)}: ${esc(c?c.n:q.chDown?'face-down card':'no crew card')}</div><div class="eqb"><i class="eqp${c?'':' back'}"${c?` style="--ai:var(--a-${q.ch})"`:''}></i><div class="ex">${it?`<u class="eqt" style="--ai:var(--a-${c.item})"></u><b>${esc(it.n)}</b>: ${esc(it.text)}`:'No personal tool.'}</div></div><div class="es">${q.chUsed?'tool used':q.chDown?'face down':it?'tool ready':''}</div></div>`}
+  for(const q of V.seats){const c=q.ch?CHARS[q.ch]:null;const it=c?ITEMS[c.item]:null;h+=`<div class="eqc ${q.chUsed?'used':'ready'}"><div class="et" style="background:${SEATC[q.pos%5]}"><b>${q.i===G.captain?'★':''}</b>${esc(q.nm)}: ${esc(c?(UI.camp?'crew card':c.n):q.chDown?'face-down card':'no crew card')}</div><div class="eqb"><i class="eqp${c?'':' back'}"${c?` style="--ai:var(--a-${q.ch})"`:''}></i><div class="ex">${it?`<u class="eqt" style="--ai:var(--a-${c.item})"></u><b>${esc(it.n)}</b>: ${esc(it.text)}`:'No personal tool.'}</div></div><div class="es">${q.chUsed?'tool used':q.chDown?'face down':it?'tool ready':''}</div></div>`}
   $('#gearbody').innerHTML=h+'</div>'}
 function renderRef(){const E=refEntries();let h='',sec='';for(const e of E){if(e.s!==sec){if(sec)h+='</div>';sec=e.s;h+=`<h3>${esc(sec)}</h3><div class="reflist">`}
     h+=`<div class="ref"><span class="rc">${e.c!=null?'×'+e.c:'·'}</span><div><b>${esc(e.n)}</b>${e.tags.map(t=>`<small>${esc(t)}</small>`).join('')}<br>${esc(e.t)}</div></div>`}

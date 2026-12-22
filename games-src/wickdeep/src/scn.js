@@ -64,8 +64,8 @@
     setup: function () { localStorage.setItem('wickdeep-intro-v1', '1'); WDUI.showTitle(); return calm(); },
     checks: [{ kind: 'visible', sel: '#playbtn0', name: 'Start' }, { kind: 'visible', sel: '#learnbtn', name: 'First game' }, { kind: 'fn', name: 'one lit button of two', fn: function () { var b = document.querySelectorAll('#start .menu button'); return (b.length === 2 && document.querySelectorAll('#start .menu .go').length === 1) || b.length + ' buttons'; } }] });
   GXS.add({ id: 'wd-gloss', name: 'Rules glossary', ask: 'Can you look up a word?', seed: 1, when: booted,
-    setup: function () { fresh(1); GX.show('rulesd'); return calm(); },
-    checks: [{ kind: 'visible', sel: '#wdgloss', name: 'glossary' }] });
+    setup: function () { fresh(1); GXR.open('words'); return calm(); },
+    checks: [{ kind: 'visible', sel: '#gxr h2', name: 'glossary' }] });
   // story proof states: mid-campaign map with a locked branch, briefing that remembers a choice, the choice, a story outro
   function storyCamp() { CAMP = WDC.newCamp(['warden', 'ringer'], 0); [1, 2, 3, 4, 5, 6, 7, 9, 10, 11].forEach(function (i) { CAMP.done[i] = true; }); CAMP.flags = { hobb: 1, free: 1 }; CAMP.unlocked = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]; CAMP.party.forEach(function (h) { h.xp = 160; while (WDC.cardPending(h)) WDC.pickCard(h, WDC.levelChoices(h)[0]); }); return CAMP; }
   // the parchment map (ui13) opens on the current act: some match of sel must be fully on screen and on top (not only the first match in the page)

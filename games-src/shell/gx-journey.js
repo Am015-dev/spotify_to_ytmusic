@@ -171,6 +171,7 @@
     var b = [];
     if (open) { b.push(btn('gxj-go', s.beaten ? 'Play again' : 'Play', function () { GXJ.play(c.id); })); if (s.losses >= 2 && !s.beaten) { b.push(btn('gxj-sec', 'Easier game', function () { GXJ.play(c.id, { easy: true }); })); if (list[i + 1]) b.push(btn('gxj-sec', 'Go on', function () { pass(c); shut(); GXJ.map(); GXJ.card(list[i + 1]); })); } }
     else h += '<p class="gxj-lock">Win stop ' + i + ' first.</p>';
+    if (J().cardButtons) b = b.concat(J().cardButtons(c));   // the game's own buttons, e.g. free extra games at a stop that is done
     sheet(c.title, h, b, shut);
   };
 
@@ -194,7 +195,7 @@
     return new Promise(function (done) {
       var once = false, pick = function (v) { return function () { if (once) return; once = true; shut(); (r.won && r.first ? walk(i, i + 1) : Promise.resolve()).then(function () { done(v); }); }; };
       var more = c.stars.map(function (x, k) { return r.got && !r.got[k] ? low(x.text) : null; }).filter(Boolean);
-      var h = '<p class="gxj-k">' + esc(c.title) + '</p><h3>' + (r.won ? 'Stop ' + (i + 1) + ' done' : 'Not this time') + '</h3><div class="gxj-who res">' + face(c) + (r.won ? marks(r.stars) : '') + '</div>' +
+      var h = '<p class="gxj-k">' + esc(c.title) + '</p><h3>' + (r.won ? 'Stop ' + (i + 1) + ' done' : 'Not this time') + '</h3><div class="gxj-who res">' + face(c) + (r.won ? marks(r.stars) : '') + (r.won && J().built ? J().built(r.def, r) : '') + '</div>' +
         '<p class="gxj-line">' + esc(r.won ? c.stop.after : (J().lostLine ? J().lostLine(c) : (c.boss || c.setup.n < 3 ? c.opponent.name + ' keeps' : 'The rivals keep') + ' the road closed for now.')) + '</p><dl>' + (r.won ? '' : '<dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd>') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + (J().earned && J().earned(r) ? '<dt>Earned</dt><dd>' + esc(J().earned(r)) + '</dd>' : '') + (r.won && more.length ? '<dt>Next time</dt><dd>' + esc(cap(more.join(', '))) + '.</dd>' : '') + '</dl>';
       var b = r.won ? [btn('gxj-go', last ? 'See the map' : 'On to stop ' + n, pick(last ? 'map' : 'next'))] : [btn('gxj-go', 'Try again', pick('retry'))];
       if (!r.won && r.losses >= 2) { b.push(btn('gxj-sec', 'Easier game', pick('easier'))); if (!last && !st(c).beaten) b.push(btn('gxj-sec', 'Go on', function () { if (once) return; once = true; pass(c); shut(); walk(i, i + 1).then(function () { done('next'); }); })); }

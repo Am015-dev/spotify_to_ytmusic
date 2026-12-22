@@ -171,6 +171,54 @@ E.newGame({ np: 2, humans: 0 }); G = ctx.getG();
   ok(a > b, 'a rival that loves fields scores more of them (' + a + ' to ' + b + ')');
   const lose = [0, 1].map(k => { let w = 0; for (let i = 0; i < 12; i++) { r = play({ np: 2, seats: [{ ai: 'easy', skill: k }, { ai: 'normal' }] }); w += r.g.result.scores[0].total; } return w; }); ok(lose[1] > lose[0], 'skill 1 scores more than skill 0'); }
 
+// --- the base box, row by row (coverage.json): spirits, set-up, turn, refills, solo, winner ---
+{ const B = (side, m, x) => board(side, m, x), F = ['field'], W = ['water'], T1 = ['leaf'], T2 = ['trunk', 'leaf'], T3 = ['trunk', 'trunk', 'leaf'], H = ['mount', 'build'];
+  // column 0 (0,0..0,4), column 2 and column 4 of side A do not touch each other
+  let s = B('A', { '0,0': F, '2,0': F, '2,1': F, '4,0': F, '4,1': F, '4,2': F }); ok(E.spiritPts(s, 34) === 15, 'spirit 34: 5 for each of 3 field groups, the single field too');
+  s = B('A', { '0,0': T1, '0,2': T2, '2,0': T3, '4,0': ['trunk', 'trunk'], '4,2': T2 }); ok(E.spiritPts(s, 35) === 12, 'spirit 35: 4 for each tree of height 2 or 3 (3 trees), not height 1, not bare trunks');
+  ok(E.spiritPts(s, 36) === 3 + 3 + 1 + 3, 'spirit 36: trees 3/3/1 by height');
+  s = B('A', { '0,0': H, '0,1': H, '2,2': H, '4,0': H, '4,1': ['build'] }); ok(E.spiritPts(s, 37) === 12, 'spirit 37: 4 for each of 3 building groups, a lone red is no building');
+  ok(E.spiritPts(s, 38) === 6, 'spirit 38: 6 only for the group of 2 buildings');
+  s = B('A', { '0,0': W, '0,1': W, '2,2': W, '4,0': W, '4,1': W, '4,2': W }); ok(E.spiritPts(s, 41) === 14, 'spirit 41: 7 for each water group of 2 or more, not the single');
+  ok(E.spiritPts(s, 42) === 12, 'spirit 42: 2 for each of 6 water tokens');
+  for (const c of MF.SPIRITS) { const o = E.cells('A').list.find(k => lay('A', c.id, k)); s = B('A', lay('A', c.id, o), { spirit: { id: c.id, placed: false } }); ctx.getG().seats[0].offer = null;
+    const m = E.cubeMoves().find(x => x.ci === 'S'), pts0 = E.score(s).spirit; ok(m && E.apply(m) && s.spirit.placed && pts0 === 0 && E.score(s).spirit === E.spiritPts(s, c.id) && E.score(s).total === ['trees', 'mounts', 'fields', 'builds', 'water', 'animals', 'spirit'].reduce((a, q) => a + E.score(s)[q], 0), 'spirit ' + c.id + ': settles in its habitat, counts in the total only then');
+    ok(!E.cubeSpots(Object.assign({}, s, { cubes: Object.fromEntries(E.cells('A').list.map(k => [k, 1])) }), c.id)[m.k], 'spirit ' + c.id + ': its home hex must be free'); }
+  // every animal card: its habitat, laid out as on the card, makes exactly its home hex ready; its track pays value by value
+  for (const c of MF.CARDS) { let o = E.cells('B').list.find(k => lay('B', c.id, k)), home = null, k = o; c.pat.forEach((p, i) => { if (i) k = E.step('B', k, p.d); if (p.cube) home = k; });
+    s = B('B', lay('B', c.id, o)); ok(!!E.cubeSpots(s, c.id)[home], 'card ' + c.id + ': the pictured habitat makes the home hex ready');
+    ok(c.pts.every((v, i) => E.cardPts({ id: c.id, left: c.pts.length - i - 1 }) === v) && E.cardPts({ id: c.id, left: c.pts.length }) === 0, 'card ' + c.id + ': track ' + c.pts.join('/')); }
+  ok([[], F, T1].every((x, i) => ['mount', 'trunk', 'build'].every(b => E.shows([b, 'build'], 'build'))) && !E.shows(['build'], 'build'), 'a building in a habitat: any of the three lower colours');
+  // rivers: a branch does not add, a loop counts its shortest way, only the best river scores
+  s = B('A', { '0,0': W, '0,1': W, '0,2': W, '0,3': W, '1,1': W, '2,2': W }); ok(E.river(s) === 4, 'river with a branch: longest shortest way (4), not all 6 tokens');
+  s = B('A', { '1,1': W, '2,1': W, '3,1': W, '3,2': W, '2,3': W, '1,2': W }); ok(E.river(s) === 4, 'river in a ring of 6: the shortest way between the far ends is 4');
+  s = B('A', { '0,0': W, '0,1': W, '0,2': W, '4,0': W, '4,1': W }); ok(E.score(s).water === 5, 'two rivers: only the better one scores (3 long = 5)');
+  // turn: options between two tokens, card filled at once, cubes stay, finished cards leave the limit
+  E.newGame({ np: 3, humans: 3, side: 'B' }); G = ctx.getG(); ok(G.side === 'B' && G.seats.every(x => !Object.keys(x.board).length), 'all players use the same board side');
+  E.apply({ t: 'take', i: 2 }); E.apply(E.moves().find(m => m.t === 'place')); const cid = G.row[0];
+  ok(G.turn.hand.length === 2 && E.apply({ t: 'card', i: 0 }) && G.seats[0].cards[0].left === E.card(cid).pts.length && G.turn.hand.length === 2, 'a card may be taken between two tokens and is filled with one cube per number');
+  while (G.turn.hand.length) E.apply(E.moves().find(m => m.t === 'place')); ok(G.row.length === 4 && G.central[2].length === 0, 'the row and the pocket stay open until the turn ends');
+  const nx = G.deck[0], bag0 = E.bagCount(); E.apply({ t: 'end' }); ok(G.row.length === 5 && G.row[4] === nx && G.central[2].length === 3 && E.bagCount() === bag0 - 3, 'end of turn: pocket refilled with 3, row refilled to 5 from the pile');
+  s = G.seats[1]; s.board = { '2,2': ['leaf'], '1,1': W, '3,2': W, '0,0': ['trunk'] }; s.cards = [{ id: 5, left: 2 }]; G.turn.hand = ['leaf'];
+  ok(E.apply({ t: 'cube', ci: 0, k: '1,1' }) && s.cards[0].left === 1 && s.cubes['1,1'] === 5, 'a cube goes from the card to the home hex, in the middle of placing tokens too');
+  ok(E.apply({ t: 'cube', ci: 0, k: '3,2' }) && !s.cards.length && s.done[0] === 5 && E.active(s) === 0, 'the last cube finishes the card and frees its place');
+  s.board['2,2'] = ['trunk', 'leaf']; ok(s.cubes['1,1'] === 5 && E.score(s).animals === 15 && !E.canStack(s, '1,1', 'mount'), 'an animal stays when its habitat is built over later');
+  ok(E.apply({ t: 'place', h: 0, k: '0,0' }) && s.board['0,0'].join() === 'trunk,leaf', 'a token always goes on top, never under');
+  // end by the pouch: the refill that finds it empty starts the end, the round is finished
+  E.newGame({ np: 2, humans: 2 }); G = ctx.getG(); const put = () => { while (G.turn.hand.length) E.apply(E.moves().find(m => m.t === 'place')); E.apply({ t: 'end' }); };
+  MF.COLS.forEach(c => { G.box += G.bag[c]; G.bag[c] = 0; }); G.bag.water = 3; G.box -= 3; E.apply({ t: 'take', i: 0 }); put(); ok(!G.last && G.central[0].length === 3 && E.bagCount() === 0, 'the last 3 tokens still refill a pocket, the game goes on');
+  E.apply({ t: 'take', i: 0 }); put(); ok(G.last && G.over, 'pouch empty at a refill: the end, at once when the last seat triggers it');
+  E.newGame({ np: 2, humans: 2 }); G = ctx.getG(); MF.COLS.forEach(c => { G.box += G.bag[c]; G.bag[c] = 0; }); E.apply({ t: 'take', i: 0 }); put(); ok(G.last && !G.over && G.cur === 1, 'pouch empty in the first seat: the second still plays'); E.apply({ t: 'take', i: 1 }); put(); ok(G.over, 'then the game is over');
+  // winner: points, then animal cubes, then shared
+  const fin = (a, b, ca, cb) => { E.newGame({ np: 2, humans: 2 }); G = ctx.getG(); G.seats[0].board = a; G.seats[1].board = b; G.seats[0].cubes = ca; G.seats[1].cubes = cb; G.last = true; G.cur = 1; G.turn = { took: 0, hand: [], placed: [] }; E.apply({ t: 'end' }); return ctx.getG().result.winners.join(); };
+  ok(fin({ '0,0': T3 }, { '0,0': T2 }, {}, { '1,1': 3, '1,2': 3 }) === '0', 'most points wins, whatever the cubes'); ok(fin({ '0,0': T2 }, { '0,0': T2 }, { '0,0': 1 }, { '0,0': 1, '1,1': 2 }) === '1', 'a tie on points: most animal cubes wins'); ok(fin({ '0,0': T2 }, { '0,0': T2 }, { '0,0': 1, '1,1': 'S33' }, { '0,0': 1 }) === '0,1', 'still tied (a spirit cube does not count): shared');
+  // spirits: 2 dealt, 1 kept first, the other is out
+  E.newGame({ np: 4, humans: 4, spirits: true }); G = ctx.getG(); const off = G.seats.map(x => x.offer.slice()); ok(off.every(x => x.length === 2) && new Set([].concat(...off)).size === 8 && E.moves().every(m => m.t === 'spirit'), 'spirits: 2 different ones each, choosing comes first'); E.apply({ t: 'spirit', i: 1 }); ok(G.seats[0].spirit.id === off[0][1] && G.seats[0].offer === null && E.active(G.seats[0]) === 1 && !JSON.stringify(G.deck.concat(G.row)).includes(off[0][0]), 'spirits: keep 1, the other leaves the game');
+  // solo: the other two pockets leave, all three refill; swap only without a card, one swap
+  E.newGame({ np: 1, humans: 1 }); G = ctx.getG(); const top = G.deck[0], old = G.row[1]; ok(E.apply({ t: 'swap', i: 1 }) && G.row[1] === top && G.row.length === 3 && !G.deck.includes(old) && !E.moves().some(m => m.t === 'swap' || m.t === 'card'), 'solo swap: one card for the top of the pile, then no card and no second swap');
+  E.apply({ t: 'take', i: 0 }); const box0 = G.box, bg = E.bagCount(); put(); ok(G.box === box0 + 6 && G.central.every(p => p.length === 3) && E.bagCount() === bg - 9 && E.check() === null, 'solo: 6 tokens leave the game, 9 new ones come');
+  E.apply({ t: 'card', i: 0 }); ok(!E.moves().some(m => m.t === 'swap'), 'solo: no swap after taking a card'); E.newGame({ np: 2, humans: 2 }); ok(!E.moves().some(m => m.t === 'swap'), 'no swap with 2 players'); }
+
 const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y) / a.length) : 0;
 console.log(`gauntlet: ${games} games, avg score ${avg(totals)} (min ${Math.min(...totals)} max ${Math.max(...totals)}), avg turns ${avg(lens)}, solo avg ${avg(soloS)}`);
 console.log((fails ? 'FAIL' : 'PASS') + ` rules-test: ${n - fails}/${n} checks`);

@@ -30,13 +30,13 @@
     ['game', 'title'].forEach(function (k) { if (!data[k]) add('missing ' + k); });
     var cast = data.cast || {}, twists = {}, ids = {};
     (data.twists || []).forEach(function (t) { if (!t.id || !t.how) add('twist without id/how'); twists[t.id] = t; });
-    if (!data.acts || data.acts.length < 3 || data.acts.length > 4) add('needs 3 or 4 acts');
+    if (!data.acts || data.acts.length < 3 || data.acts.length > (data.journey ? 5 : 4)) add('needs 3 or 4 acts (a journey up to 5)');
     var ch = data.chapters || [];
-    if (data.journey ? ch.length < 9 || ch.length > 24 : ch.length < 9 || ch.length > (data.acts && data.acts.length === 4 ? 16 : 10)) add('needs 9-10 chapters (9-16 with a 4th act; has ' + ch.length + ')');
+    if (data.journey ? ch.length < 9 || ch.length > 32 : ch.length < 9 || ch.length > (data.acts && data.acts.length === 4 ? 16 : 10)) add('needs 9-10 chapters (9-16 with a 4th act; has ' + ch.length + ')');
     ch.forEach(function (c, i) {
       var at = 'chapter ' + (c.id || i) + ': ';
       if (!c.id) add(at + 'no id'); else if (ids[c.id]) add(at + 'duplicate id'); ids[c.id] = 1;
-      if ([1, 2, 3, 4].indexOf(c.act) < 0 || c.act > (data.acts || []).length) add(at + 'act must be 1-' + (data.acts || []).length);
+      if ([1, 2, 3, 4, 5].indexOf(c.act) < 0 || c.act > (data.acts || []).length) add(at + 'act must be 1-' + (data.acts || []).length);
       if (i && c.act < ch[i - 1].act) add(at + 'acts out of order');
       if (!c.title) add(at + 'no title');
       var intro = c.intro || [], outro = c.outro || [];

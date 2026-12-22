@@ -28,8 +28,8 @@ below was cross-checked against at least two of the other sources or against a w
 
 * 4 cauldrons (player boards), 4 bags, 4 flasks, 4 droplets, 4 rat stones, 4 scoring markers, a scoring track
   with a round indicator, 24 fortune cards, 20 rubies, the bonus die, 12 ingredient books.
-* Chips (215): white 20 x 1, 8 x 2, 4 x 3; orange 22 x 1; green 15 x 1, 8 x 2, 13 x 4; blue 12 x 1, 8 x 2,
-  10 x 4; red 12 x 1, 8 x 2, 10 x 4; yellow 13 x 1, 8 x 2, 10 x 4; purple 17 x 1; black 17 x 1.
+* Chips (216, the picture list of the 2024 rule book; the German one prints the sum): white 20 x 1, 8 x 2, 4 x 3; orange 20 x 1;
+  green 15 x 1, 10 x 2, 13 x 4; blue 14 x 1, 10 x 2, 10 x 4; red 12 x 1, 8 x 2, 10 x 4; yellow 13 x 1, 6 x 2, 10 x 4; purple 15 x 1; black 18 x 1.
   Supply is limited: when a chip is gone it cannot be bought. (White 20/8/4 is exactly four starting bags
   plus the round-6 white 1 for four players, a good sign the counts are right.)
 * Books: orange and black are always used. The other five colours come in 4 sets (1 = the beginner set).
@@ -53,7 +53,7 @@ below was cross-checked against at least two of the other sources or against a w
 2. **Rats (from round 2).** Everyone except the leader counts the rat tails on the scoring track strictly between
    their marker and the leader's marker; the rat stone goes that many spaces past the droplet. Chips are placed
    starting after the rat stone (if it is in play) instead of after the droplet. Tied leaders count as leaders.
-   Rat tails hang on the track after every even number (0|1, 2|3, 4|5 ...).
+   Rat tails hang on the printed track (50 spaces, then round again) after 1, 4, 7, 10, 12 and every even number up to 48.
 3. **Brewing, everyone at once.** Draw a chip from your bag (never look in it), place it as many spaces after the
    previous chip as its number (empty spaces stay empty). After every chip decide: draw again or stop.
    * Explosion: if the white chips in the cauldron add up to more than 7 the cauldron explodes. The last chip
@@ -144,7 +144,7 @@ Powers by set (our wording is in `src/data.js`; this is the logic):
 * **Purple** (end of brew). S1: 1 purple = 1 VP; 2 = 1 VP + ruby; 3 or more = 2 VP + droplet; a lower reward may be
   taken. S2: hand in purple chips: 1 gives black 1 + 1 VP + ruby; 2 give green 1 + blue 2 + 3 VP + droplet;
   3 give yellow 4 + 6 VP + ruby + 2 droplet steps (4 purples cannot do the 2-reward twice; fewer may be handed
-  in). S3: each purple scores VP by its space: 0-9: 0, 10-19: 1, 20-29: 2, 30+: 3. S4: 1 purple: swap a 1-chip of
+  in). S3: each purple scores VP by the number printed on its space: 0-9: 0, 10-19: 1, 20-29: 2, 30+: 3. S4: 1 purple: swap a 1-chip of
   the cauldron for the 2-chip of the same colour; 2 purples: a 2-chip for a 4-chip; 3+: a 1-chip for a 4-chip
   (the new chip goes straight into the bag; lower options allowed).
 * **Black** (end of brew), 2 players: same number of black chips as the opponent = droplet, more = droplet + ruby.
@@ -180,7 +180,7 @@ effects match what I remember of the box).
 
 **Guessed or interpreted** (all are single constants or small functions in the engine, listed in the report):
 1. Bonus die faces: the rules list five outcomes for six faces. We use 1 VP, 1 VP, 2 VP, ruby, droplet, orange (the fan tool's reading: the repeated face is 1 VP). Unverified; check against the physical die.
-2. Rat tails beyond the picture (after space 27): assumed to continue after every even number.
+2. (settled 22 Dec: the whole track is in the 2024 rule book, see "A round" 2.)
 3. Rat stone: always moved the full distance (the rules say "can"). An optional "fewer" stepper exists before the
    first draw.
 4. A player must draw at least one chip before stopping (confirmed 8 Nov: the rulebook puts the stop-or-draw choice after each placed chip).
@@ -190,30 +190,25 @@ effects match what I remember of the box).
 8. Limit changes add up: Thick Skin (9) plus Sunroot set 3 (+1 or +2).
 9. Yellow set 2 doubles the printed number, extra spaces from other powers are added after doubling.
 10. Cinder Moth needs at least one black chip in your cauldron to count as "more or equal".
-11. Do-Over is offered only right after the 5th chip and NOT when that chip explodes (fixed after the audit); Frothing Pot only
+11. Do-Over is offered right after the 5th chip, and after an explosion within the first 5 chips (the publisher's answer in a forum); Frothing Pot only
     right after the first white chip.
 12. Ties in the round-9 tie-break use the position of the last chip even for an exploded cauldron.
 13. Green set 3 cost 18 for the 4-chip (final almanac text) rather than 21 (early draft).
-14. Purple set 3 counts the space of each purple chip (index of the space it sits on, 0 to 52).
+14. (settled 22 Dec: purple set 3 counts the number printed on the space, 0 to 33.)
 15. Start-of-game ruby: 1 per player.
 16. The Round 9 choice for an exploded player (VP or coins at 5:1) is made automatically in favour of more VP.
 
-## Not built (listed for later)
-
-* **Expansion 1 (the original first expansion):** a 5th player, new books (sets 5 and 6), a new ingredient chip, orange 6-chips,
-  overflow bowls (half the value of extra chips as VP), 12 witches (4 per type, 3 colours of witch coin, each used
-  once per game; a leftover coin is 2 VP) with powers per phase, extra fortune cards. Researched from the
-  publisher rules and a how-to-play page; reliable enough to build in a later phase, but only after the base game
-  is signed off.
-* **Expansion 2 (the original second expansion):** flask board with an essence track, essence cards, patient cards, cauldron
-  variants. Only a third-party summary was found, so it is not reliable yet.
+## Everything counted (22 Dec 2026)
+`coverage.json` lists every thing and rule of the base box and of three added boxes (x1 to x3), with its source and state. Sources: the publisher's own rule books
+of all three boxes (PDF, text and pictures), a public list of the chip split of x2, two rules summaries, a German forum. Still not public: the double face of the
+bonus die, the text of 17 of the 20 fortune cards of x3, most numbers on the rack of x1.
 
 ## Audit fixes (round 1 of the rules audit)
 * Trade wind (purple set 2): the purple chips handed in (1, 2 or 3 per reward) are discarded to the supply.
 * Upgrade sigh (purple set 4) and Trade wind never change the scoring space: it is fixed when the powers start (only the green set 3
   slide moves it).
 * Clear the Pods: its 4 points are applied before the rat tails are counted (the rat stone is set after the last answer).
-* Second Chances (Do-Over): not offered after an exploding 5th chip.
+* Do-Over after an exploding chip: see guess 11 (changed 22 Dec).
 * Day 9 "Stir!": every cauldron that can still draw secretly commits to draw or stop; when all have committed the choices are
   applied together, start player first. Other days are not held back. The choice is never sent to other seats (only `lock: true`).
 * Chip powers may be declined or lowered: Gentle sigh (purple set 1) asks which reward (best, middle, lowest) when 2 or more purples; Lucky-seven moss
@@ -231,7 +226,7 @@ Source: the publisher's current rule book (PDF 2024, page 8, text and picture of
 | The pot can still explode on that side | - | yes | rule book text |
 | Green book 3, 4-chip | 18 | 21 | rules audit A (two prints); not seen again by us |
 | Rats are counted after the fortune card, from the droplet | a droplet step from that card was lost when a rat stone was out | the rat stone moves along | rule book, order of the turn |
-| Chip supply, sixth face of the bonus die, two expansions | see above | unchanged | open |
+| Chip supply, rat tails, purple book 3, two cards | guessed or from a draft | as printed, see above | rule book pictures |
 
 Balance (tubes-sim.js, 1000 games each, 2 players): always tubes against always pot 43 to 57 %; the computer's own mix against always pot 51 %.
 600 games with 2, 3 and 4 players: no error, no stuck game, 48 points on average, 229 / 338 / 450 steps.

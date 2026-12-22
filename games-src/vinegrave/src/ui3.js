@@ -58,29 +58,10 @@ function showResult() {
   if (def && m) campBest(def.id, m.score);
   if (!UI.resDone && UI.mode !== 'first' && !def && window.GNS && GNS.result) { UI.resDone = true; try { GNS.result({ game: 'vinegrave', mode: UI.mode === 'hot' ? 'hot' : UI.mode === 'solo' ? 'solo' : 'vs', level: UI.opts.lvl, seats: G.p.map((p, i) => ({ name: p.name, me: UI.humans.indexOf(i) >= 0, ai: p.ai || undefined })), winner: G.winner, scores: G.p.map((p, i) => VG.score(G, i).total), turns: G.turns }); } catch (e) { } }
 }
-// ---------------------------------------------------------------- windows: count, log, rules, menu
+// ---------------------------------------------------------------- windows: count, log, menu (rules: rules.js)
 const mkEl = h => { const d = document.createElement('div'); d.innerHTML = h; return d; };
 function scoresEl() { return mkEl(!G ? 'No game yet.' : scoreTable() + '<p>Every player starts with 10 points of empty shrines (1, 2, 3, 4) and 2 Dread cards.</p><p><button type="button" class="btn" data-gx="logd">What happened so far</button></p>'); }
 function logEl() { return mkEl(G ? '<div class="loglist">' + G.log.slice(-80).reverse().map(l => `<div>${esc(l.t)}</div>`).join('') + '</div>' : ''); }
-const RULES_HTML = `<div class="rules">
-<h3>How an expedition wins</h3><p>Most points after 5 rounds. Points come from the climb to the temple, temple tiles, idols, beaten guardians and your cards. Dread costs points.</p>
-<h3>Your turn</h3><p>As many free actions as you like, and one main action. Then the next player goes. Pass when nothing good is left: the round ends when all have passed.</p>
-<p><b>Main actions</b></p><ul><li><b>Dig.</b> Put an explorer on a free place, pay the trip, take its goods.</li>
-<li><b>Discover.</b> 3 compasses for a ruin, 6 for a deep one, and the trip. You take the idol and its gift, then the goods. A guardian wakes.</li>
-<li><b>Beat a guardian</b> where your explorer stands. Pay its price, sometimes also a trip sign or a card from your hand: 5 points and a gift you can use once.</li>
-<li><b>Buy a card.</b> Items cost coins and go under your deck. Artifacts cost compasses and work at once.</li>
-<li><b>Play a card</b> without the lightning sign. An artifact from your hand costs 1 tablet. Some cards say "pass": you get more, and your round ends.</li>
-<li><b>Climb.</b> Move your magnifier or your notebook one step and pay the bridge. The notebook never passes the magnifier.</li></ul>
-<p><b>Free actions</b></p><ul><li>Cards with the lightning sign, like Patron Letter and Trail Notes.</li><li>A helper, once a round. (The buyer is a main action.)</li><li>An idol into a shrine, for one of five gifts.</li><li>The gift of a guardian you beat.</li></ul>
-<h3>A card does one thing</h3><p>Play it for its effect, or pay a trip with its sign. Not both.</p>
-<h3>Words on the cards</h3><ul><li><b>Go:</b> dig or discover as part of the card. The signs beside it are paid already.</li><li><b>Use a camp or ruin:</b> you get what it gives without going there.</li><li><b>Tablet › arrowhead › jewel:</b> change one of yours one step up.</li><li><b>Once:</b> the card leaves the game when you play it.</li><li><b>Drop 1:</b> a card from your hand or from the ones you played leaves the game.</li></ul><h3>Trips</h3><p>A Boot can be paid by any sign, a Jeep or a Boat only by itself or a Plane. 2 coins hire a Plane. Some cards show two signs. Signs from helpers and gifts last until your turn ends.</p>
-<h3>The climb</h3><p>Seven steps, then the temple. Pick your way: each bridge has its own price. The first marker on a stone takes the extra that lies there.</p><ul><li>Magnifier: a coin or a compass on each step, a card on step 6.</li><li>Notebook: a helper on steps 1 and 2, gold training on steps 3 and 4, then 3 compasses, a free artifact, a guardian beaten for nothing.</li><li>In the temple each climb action buys a tile: 2, 6 or 11 points.</li></ul>
-<h3>End of a round</h3><p>Explorers come home. One that still stands beside a guardian brings a Dread card. Cards you laid down are shuffled and go under your deck. Helpers are ready again. You draw up to 5. At the stall the two cards beside the moon leave, and there is one more artifact.</p>
-<h3>Points</h3><ul><li>Magnifier on steps 1 to 7: 1, 2, 4, 6, 9, 12, 16. In the temple 23, 21, 20 or 19 by order of arrival.</li><li>Notebook on steps 1 to 7: 0, 1, 2, 4, 6, 8, 10.</li><li>Temple tiles 2, 6, 11. Idols 3. Empty shrines 1, 2, 3, 4. Guardians 5. Cards as printed.</li><li>Dread card −1, fear tile −2.</li><li>Tie: first in the temple, then the higher climb.</li></ul>
-<h3>The far shore</h3><p>The second side of the island: choose it on the title, under Rivals and island. Other trips to the ruins and another climb.</p><ul><li>Step 4 costs an idol that is not in a shrine. Your magnifier then rescues a lost explorer: a helper, tired until the next round.</li><li>Steps 6 and 7 give your magnifier a Dread card. On step 7 you pick one of the extras.</li><li>Magnifier: 1, 2, 3, 4, 5, 10, 15. Notebook: 0, 3, 4, 5, 8, 12, 15.</li><li>Temple tiles: a compass and 2 tablets, a jewel, or a coin and an arrowhead.</li></ul><h3>3 and 4 players</h3><p>Camps have a second space for two Boots: two camps with 3 players, all with 4.</p>
-<h3>Alone</h3><p>You are second. A rival crew plays 10 tiles a round, one after each of your main actions: 5 block a place, 5 discover, climb, hunt and buy.</p>
-<h3>What is our own</h3><ul><li>Names, words and pictures.</li><li>Cards, places, guardians, idols and helpers do what the published ones do, at the same price and for the same points.</li><li>No expansions.</li></ul></div>`;
-function rulesEl() { return mkEl(RULES_HTML + '<p><button type="button" class="btn" data-a="cards">All cards</button></p>'); }
 // card reference: every card, guardian, ruin, camp site and idol, searchable, tap for the large view (shared gx-kit drawer, no extra bar button)
 function refInit() {
   if (!GX.reference) return;
@@ -103,18 +84,18 @@ function refInit() {
 }
 UIACT.cards = () => { try { GX.show('refd'); } catch (e) { } };
 function drawers() {
-  GX.drawer('scored', 'Points', scoresEl()); GX.drawer('logd', 'What happened', logEl()); GX.drawer('rulesd', 'Rules', rulesEl());
+  GX.drawer('scored', 'Points', scoresEl()); GX.drawer('logd', 'What happened', logEl());
   GX.onShow = id => { if (id === 'scored') GX.drawer('scored', 'Points', scoresEl()); if (id === 'logd') GX.drawer('logd', 'What happened', logEl()); if (id === 'setd') GX.drawer('setd', 'Menu', menuEl()); UI.sel = null; closeSlip(); };
 }
 function menuEl() {
   const d = document.createElement('div'); d.className = 'mlist'; const b = (l, fn) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'btn'; e.textContent = l; e.addEventListener('click', () => { GX.close(); setTimeout(fn, 30); }); d.appendChild(e); };
-  b('Continue', () => { }); b('Rules', () => GX.show('rulesd')); b('Practise one rule', () => { try { VGLessons.open(); } catch (e) { } }); b('Settings', () => GX.show('prefd')); b('New game', restartGame); b('Leave', showTitle); return d;
+  b('Continue', () => { }); b('Rules', () => GXR.open()); b('Practise one rule', () => { try { VGLessons.open(); } catch (e) { } }); b('Settings', () => GX.show('prefd')); b('New game', restartGame); b('Leave', showTitle); return d;
 }
 function menu() {
   GX.drawer('setd', 'Menu', menuEl());
   GX.settings({ id: 'prefd', title: 'Settings',
     sound: S => { S.appendChild(GX.row('Sound effects', GX.onoff(UI.prefs.sound !== false, v => { UI.prefs.sound = v; savePrefs(); }))); S.appendChild(GX.row('Music', GX.onoff(UI.prefs.music !== false, v => { UI.prefs.music = v; savePrefs(); musicSync(); }))); },
-    game: S => { S.appendChild(GX.row("The rival's turn", GX.seg([['calm', 'Calm'], ['fast', 'Fast']], UI.prefs.pace || 'calm', v => { UI.prefs.pace = v; savePrefs(); }, "The rival's turn"), 'A tap always hurries it')); },
+    game: S => { S.appendChild(GX.row("The rival's turn", GX.seg([['calm', 'Calm'], ['fast', 'Fast']], UI.prefs.pace || 'calm', v => { UI.prefs.pace = v; savePrefs(); }, "The rival's turn"), 'A tap always hurries it')); const c = document.createElement('button'); c.type = 'button'; c.className = 'btn'; c.textContent = 'All cards'; c.addEventListener('click', () => GX.show('refd')); S.appendChild(GX.row('Every card and place', c)); },
     about: { name: 'Vinegrave', version: '2.0', text: 'An original island expedition for the Game Night Shelf. All pictures on the table are drawn for this game.' } });
 }
 function restartGame() { if (UI.camp && typeof GXC !== 'undefined') { const id = UI.camp.id; closeRes(); try { GXC.play(id); } catch (e) { UIACT.quick(); } return; } closeRes(); if (UI.mode === 'first') return startFirst(); if (G && UI.mode === 'hot') return startGame('hot', { np: G.np }); UIACT.quick(); }

@@ -8,8 +8,9 @@ SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.j
         'icons.js': os.path.join(S, 'icons.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'),
         'journey-data.js': os.path.join(S, 'journey-data.js'), 'journey.js': os.path.join(S, 'journey.js'), 'art.js': os.path.join(S, 'art.js'), 'ui.js': os.path.join(S, 'ui.js'),
         'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
-        'dev.js': os.path.join(S, 'dev.js'), 'gx-devreport.js': os.path.join(SH, 'gx-devreport.js')}   # dev bug notes: inert unless ?dev=1
-css_shell = rd(os.path.join(SH, 'shell.css')) + '\n' + rd(os.path.join(SH, 'gx-kit.css')) + '\n' + rd(os.path.join(SH, 'gx-scenario-tutor.css'))
+        'dev.js': os.path.join(S, 'dev.js'), 'gx-devreport.js': os.path.join(SH, 'gx-devreport.js'),
+        'gx-rules.js': os.path.join(SH, 'gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}   # dev bug notes: inert unless ?dev=1
+css_shell = rd(os.path.join(SH, 'shell.css')) + '\n' + rd(os.path.join(SH, 'gx-kit.css')) + '\n' + rd(os.path.join(SH, 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(SH, 'gx-rules.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css_shell).replace('/*GAME_CSS*/', rd(os.path.join(S, 'skin.css')) + '\n' + rd(os.path.join(S, 'journey.css')))
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():

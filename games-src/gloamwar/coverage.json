@@ -1,0 +1,2097 @@
+{
+ "slug": "gloamwar",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2011,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Regions of the map",
+     "published": 105,
+     "ours": 105,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Empire strongholds",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Empire cities",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Court strongholds",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Court cities",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Fortifications",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Nations of the Empire",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Nations of the Court",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Empire foot (skutatoi)",
+     "published": 45,
+     "ours": 45,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Empire elites (cataphracts)",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Empire leaders (strategoi)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Court foot",
+     "published": 72,
+     "ours": 72,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Court elites",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Court riders (Lamp Wraiths)",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Units of the Mountain Monks",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Units of the Chaldon Smiths",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Units of the Golden City",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Units of Anatol",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Units of the Thrakans",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Units of the Night Throne",
+     "published": 42,
+     "ours": 42,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Units of the Dark Lamp Cult",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Units of the Salt Corsairs",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Heroes beside the relic",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Raised forms of two heroes (one more die each)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "The last guide",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Champions of the Court",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Empire action dice",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Court action dice",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Battle dice",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Empire hero deck",
+     "published": 24,
+     "ours": 24,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Empire war deck: army cards",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Empire war deck: levy cards",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Court hero deck",
+     "published": 24,
+     "ours": 24,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Court war deck: army cards",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Court war deck: levy cards",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Battle halves of the cards",
+     "published": 96,
+     "ours": 96,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Cards that stay on the table",
+     "published": 14,
+     "ours": 14,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Standard watch tiles",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "FORUM"
+    },
+    {
+     "what": "Special watch tiles of the Empire",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Special watch tiles of the Court",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Lamps (used by one side, then by the other)",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Steps of the political track",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Steps of the relic and corruption track",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Steps of the last road",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Boxes for armies too large for a region",
+     "published": 3,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "The badge of a region counts all its figures, so no box is needed"
+    },
+    {
+     "what": "Tokens of the leading player (three and four players)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: armies, leaders and reserves of every nation",
+     "state": "in",
+     "test": "tools/board-test.js: capital 3/1/1; rules-test.js: units per nation",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: track positions, only one Empire nation awake",
+     "state": "in",
+     "test": "rules-test.js: political start steps; active at start",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: relic in the monks' valley, hidden, corruption 0, seven heroes",
+     "state": "in",
+     "test": "rules-test.js: companions",
+     "source": "BOOK"
+    },
+    {
+     "rule": "In the first round the player may name either hero of level 3 as guide",
+     "state": "in",
+     "test": "heroes-test.js: the ranger as guide",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Free region: no enemy army and no enemy settlement; also a besieged stronghold",
+     "state": "in",
+     "test": "tools/board-test.js: p. 32: an army next door relieves a siege",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Black borders are never crossed; seas are no regions",
+     "state": "in",
+     "test": "tools/board-test.js: ... are walled off",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Unconquered: held by the first owner, also when won back or besieged",
+     "state": "in",
+     "test": "tools/board-test.js: p. 32: a captured town raises troops for nobody",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Six phases: cards, relic, watch, roll, actions, victory",
+     "state": "in",
+     "test": "tools/board-test.js: p. 44: points are counted at the end of the turn only",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One card from each own deck every round, the first too",
+     "state": "in",
+     "test": "rules-test.js: turn 1: one card from each deck",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Six cards in hand, the rest goes at once; a deck is not shuffled again",
+     "state": "in",
+     "test": "rules-test.js: hand limit 6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Watch dice: up to the number of heroes with the relic, one is always allowed",
+     "state": "in",
+     "test": "tools/board-test.js: p. 19: one die may always hunt; rules-test.js: hunt allocation",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At least one watch die when the Empire took dice back",
+     "state": "in",
+     "test": "rules-test.js: at least 1 hunt die after the Empire retrieved one",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rolled Watch faces go into the watch box",
+     "state": "in",
+     "test": "rules-test.js: the Watch tile deals one corruption per hunt success",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A great hero or champion brings a die from the next round, at most 6 and 10; lost with him",
+     "state": "in",
+     "test": "rules-test.js: Zoe Crowned adds an Empire die; Night Court dice max 10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Empire first, then in turn; who has fewer dice may pass; the rest is played out",
+     "state": "in",
+     "test": "rules-test.js: a side with fewer dice left may pass; no pass with as many dice",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A die may be set aside",
+     "state": "in",
+     "test": "tools/board-test.js: p. 21: a die may be set aside without effect",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hero die: relic one step, hide, heroes leave, heroes walk, army with a leader, hero card",
+     "state": "in",
+     "test": "rules-test.js: Character die moves only an army with a strategos",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hero die of the Court: all riders and champions, army with a leader, hero card",
+     "state": "in",
+     "test": "tools/board-test.js: p. 24: riders land beside an Empire army",
+     "source": "BOOK"
+    },
+    {
+     "rule": "March die: two armies one region each, or one attack, or a card",
+     "state": "in",
+     "test": "rules-test.js: Army die moves up to two armies",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Levy die: one nation one step, troops, a champion, or a card",
+     "state": "in",
+     "test": "rules-test.js: nation at war musters in its free settlements",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Decree die: draw one card or play any card",
+     "state": "in",
+     "test": "rules-test.js: Event die draws a card",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any die: every face, or raise a great hero",
+     "state": "in",
+     "test": "rules-test.js: Will of the Empire is any face",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lamp: one a round for each side, then to the Court, then gone",
+     "state": "in",
+     "test": "rules-test.js: a used Lamp changes a die and passes to the Night Court; one Lamp per turn",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Lamp never makes the Any face; the Court may make a Watch, never change one",
+     "state": "in",
+     "test": "rules-test.js: Empire Lamp: never to Will of the Empire; a Lamp turned to the Watch",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards: by a Decree die or the die of their kind; condition; as much of the text as possible",
+     "state": "in",
+     "test": "cards-test.js: 96 cards, each three times",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards that stay end when their condition ends",
+     "state": "in",
+     "test": "cards-test.js: 96 cards, each three times",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A card that strikes all units also takes the leaders of the Empire, not riders and heroes",
+     "state": "in",
+     "test": "rules-test.js: a garrison destroyed by a card",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes walk alone or in groups as far as the best of them",
+     "state": "in",
+     "test": "tools/board-test.js: p. 24: a group walks as far as its best",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes stop at a Court stronghold and never pass a siege line",
+     "state": "in",
+     "test": "tools/board-test.js: p. 24: and must stop there",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Level 0 never moves",
+     "state": "in",
+     "test": "tools/board-test.js: p. 31: a character of level 0 is left behind",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Riders fly anywhere, not alone into an unbesieged Empire stronghold",
+     "state": "in",
+     "test": "rules-test.js: riders fly anywhere",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Champions come under the conditions of their cards",
+     "state": "in",
+     "test": "heroes-test.js: Hierax; the Marshal; the Voice",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ten units in a region; the rest back to the reserve",
+     "state": "in",
+     "test": "rules-test.js: stack limit 10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Levy: 2 foot, 2 leaders, one of each, or 1 elite; two places",
+     "state": "in",
+     "test": "rules-test.js: one cataphract ends the muster; muster: second skutatos or strategos",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Levy only for nations at war, in own free settlements, never in a siege",
+     "state": "in",
+     "test": "tools/board-test.js: p. 26: no muster behind besieged walls",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Riders rise only in strongholds of the Throne",
+     "state": "in",
+     "test": "rules-test.js: Lamp Wraiths only in Throne strongholds",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fallen of the Empire are gone, fallen of the Court go back",
+     "state": "in",
+     "test": "rules-test.js: Empire losses are gone",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A card raises troops of nations not at war and inside a siege",
+     "state": "in",
+     "test": "tools/board-test.js: p. 27: a card may raise troops inside a besieged stronghold",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An army may be split; no figure twice; leaders never alone",
+     "state": "in",
+     "test": "tools/board-test.js: p. 27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A nation not at war never crosses the border of another",
+     "state": "in",
+     "test": "tools/board-test.js: p. 27, 35",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A long march by card picks up and leaves nobody",
+     "state": "in",
+     "test": "cards-test.js: gs07, gs08",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Attack with all or part; the rearguard is out of it; nations not at war stay in it",
+     "state": "in",
+     "test": "tools/board-test.js: p. 28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Battle: up to 5 dice, 5 and 6 hit; up to 5 rolls again for leadership",
+     "state": "in",
+     "test": "rules-test.js: field battle: 5s hit; five dice and five strategos re-rolls at most",
+     "source": "BOOK"
+    },
+    {
+     "rule": "1 always misses, 6 always hits",
+     "state": "in",
+     "test": "battle-cards-test.js (in cards-test.js)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One battle card each a round; attacker first, unseen; lower number first, defender first when equal",
+     "state": "in",
+     "test": "rules-test.js: battle cards by initiative",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rest a leader for a card: he does not count this round",
+     "state": "in",
+     "test": "cards-test.js: battle halves",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First strikes of cards: own dice, no roll again, losses at once",
+     "state": "in",
+     "test": "cards-test.js: battle halves",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Losses: 1 hit = 1 foot or an elite steps down; 2 hits may take an elite; attacker chooses first",
+     "state": "in",
+     "test": "tools/board-test.js: p. 30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With the last unit leaders and heroes fall",
+     "state": "in",
+     "test": "rules-test.js: Empire strategoi without units fall",
+     "source": "BOOK"
+    },
+    {
+     "rule": "After a round: stop, or the defender may retreat to a free neighbour with everybody",
+     "state": "in",
+     "test": "tools/board-test.js: p. 31: the whole army retreats",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The winner may move in with all or part",
+     "state": "in",
+     "test": "tools/board-test.js: p. 31: with all or part of the army",
+     "source": "BOOK"
+    },
+    {
+     "rule": "City and fortification: only 6 hits in round 1",
+     "state": "in",
+     "test": "tools/board-test.js: p. 31: a fortification helps whoever defends it",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stronghold: before every round fight outside or go behind the walls, 5 units at most",
+     "state": "in",
+     "test": "rules-test.js: stronghold defender may fall back; at most 5 units behind the walls",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Storm: 6 hits; one round, one more for each elite stepped down",
+     "state": "in",
+     "test": "tools/board-test.js: p. 32: one round",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sortie: field battle, a guard may stay, back inside when broken off, no moving in",
+     "state": "in",
+     "test": "tools/board-test.js: p. 32: a sortie",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Relief from outside; the garrison does not fight and comes out after",
+     "state": "in",
+     "test": "tools/board-test.js: p. 32",
+     "source": "BOOK"
+    },
+    {
+     "rule": "More troops may join a siege",
+     "state": "in",
+     "test": "tools/board-test.js: p. 26: more than 10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A place falls when an army enters it or its last defender falls",
+     "state": "in",
+     "test": "rules-test.js: VP count; a garrison destroyed by a card",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sleeping nations wake: army in the land, attack, relic declared, fitting hero",
+     "state": "in",
+     "test": "tools/board-test.js: p. 34; heroes-test.js: wakes",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One step for each attack and each place lost; asleep stops before war",
+     "state": "in",
+     "test": "rules-test.js: sleeping nation cannot reach war; attacked nation wakes",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes, champions and riders count as at war",
+     "state": "in",
+     "test": "tools/board-test.js: p. 28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Beaten troops may retreat over a border",
+     "state": "in",
+     "test": "tools/board-test.js: p. 35: a nation not at war crosses a border only in retreat",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The highest level guides; among equals the player chooses, also when the group changes",
+     "state": "in",
+     "test": "tools/board-test.js: p. 37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only the gift as guide works beside the relic",
+     "state": "in",
+     "test": "heroes-test.js: guides",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Without heroes the last guide leads",
+     "state": "in",
+     "test": "rules-test.js: no companions left",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A step of the relic: roll, then the die lies in the watch box; a card puts none there",
+     "state": "in",
+     "test": "rules-test.js: a company move",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Declare: up to the steps walked, stays hidden; own city or stronghold heals 1 and wakes, every round",
+     "state": "in",
+     "test": "tools/board-test.js: p. 39: resting in a stronghold heals every turn",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Found: the player moves it, not into an own city or stronghold; hide before the next step",
+     "state": "in",
+     "test": "tools/board-test.js: p. 38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Found: one more tile for each Court stronghold left, passed or entered",
+     "state": "in",
+     "test": "rules-test.js: revealed path; board-test.js: p. 39",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes leave: steps walked plus level; inside a siege they stay",
+     "state": "in",
+     "test": "tools/board-test.js: p. 39: heroes who leave the relic inside a besieged stronghold stay there",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Watch roll: up to 5 dice, 6 finds, +1 for each Empire die in the box, 1 never",
+     "state": "in",
+     "test": "rules-test.js: each Empire die already in the watch box; a hunt roll of 1 always misses",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One roll again each for stronghold, army, riders",
+     "state": "in",
+     "test": "rules-test.js: a Night Court army in the Company region",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Watch tile = number of hits; from a stronghold or card 0",
+     "state": "in",
+     "test": "rules-test.js: the Watch tile deals one corruption per hunt success",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Damage: card, gift of the guide, one hero falls (guide or by lot), the rest corrupts",
+     "state": "in",
+     "test": "heroes-test.js: one casualty for one tile",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A new guide may use his gift at once",
+     "state": "in",
+     "test": "heroes-test.js: the other becomes guide and does the same",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An empty cup takes the standard tiles back",
+     "state": "in",
+     "test": "rules-test.js: drawn Watch tiles stay out",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Last road: from either gate, in the relic phase; Watch and special tiles into the cup",
+     "state": "in",
+     "test": "rules-test.js: the Unlit Road starts at a gate; Watch tiles come back",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Last road: a tile for each step; Watch = dice in the box; stop mark; nobody leaves; +1 corruption for standing still",
+     "state": "in",
+     "test": "tools/board-test.js: p. 43; rules-test.js: on the Unlit Road",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Win at once: 12 corruption or the Furnace; at the end of the round: 10 points or 4 points; in this order",
+     "state": "in",
+     "test": "rules-test.js: 12 corruption; fifth road step; 10 VP wins; Empire wins at 4 VP",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Four players: who holds which nations and champions",
+     "state": "in",
+     "test": "party-test.js: the nations; the champions",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Four players: leading player changes every round and decides relic, watch dice and tiles",
+     "state": "in",
+     "test": "party-test.js: the leading player changes every round; the relic phase",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Four players: order of play, other player first, side by side",
+     "state": "in",
+     "test": "party-test.js: the other player of the Empire first, then in turn",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap",
+     "state": "in",
+     "test": "party-test.js: one card from each deck; four in hand; a swap is offered",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Four players: only own nations march, fight, rise and step; cards with a player's sign only for him",
+     "state": "part",
+     "test": "party-test.js: a Levy steps only his own nations; cards for one player",
+     "source": "BOOK",
+     "note": "The printed sign on each card is not public: our 36 one-player cards follow from the nation or champion the card names"
+    },
+    {
+     "rule": "Four players: mixed armies, who leads them",
+     "state": "in",
+     "test": "party-test.js: a mixed army; more than ten",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Four players: elites of Cult and Corsairs lead while the hierophant is in play",
+     "state": "in",
+     "test": "party-test.js: with the hierophant the elites of the Corsairs lead too",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Three players: one Empire player, never twice in a row the same nation or army",
+     "state": "in",
+     "test": "party-test.js: not the same nation twice running; the same mixed army",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Three and four players: who of the winning side has won",
+     "state": "in",
+     "test": "party-test.js: the Court: own conquests minus own losses; equal: both",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "The old oak (small set)",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Hero card: the old oak",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Figure",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Seven heroes and two raised forms",
+     "change": "A Levy die brings him into the whispering wood when the raised lamplighter is in play and a hero stands there; level 0, no leadership",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Only heroes count for card texts",
+     "change": "In the wood or a Thrakan region he counts as a hero for event and battle cards",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Each die of a wood card is rolled once",
+     "change": "One miss of any of the three wood cards is rolled again",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Heroes give +1 die in battle",
+     "change": "He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Level 0 never moves",
+     "change": "Level 2 after the first wood card or wood battle half",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "The three wood cards",
+     "change": "With the hidden peoples: another card for him; the march of the wood or a call of the wood makes him level 2",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "note": "His second card: only this sentence is public"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Keepers of the lamps",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Dice of the keepers",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Dice of the lesser champions",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Figures",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "New heroes: two keepers and the tamed wretch",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Other forms of the seven heroes",
+     "published": 7,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "New lesser champions",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Other forms of two champions",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Event cards of the Empire",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Event cards of the Court",
+     "published": 7,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Special event card: it comes back",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Watch tiles of the tamed wretch",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Lamps with their keepers",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tokens: one free action of the Court",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Marker: the thing below awake or asleep",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Twelve cards more, one replaces hero card 17 of the Court; two wretch tiles into the cup; either hero of level 3 may guide from the start",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each die is used",
+     "change": "Special dice are rolled with the others; of several one result is chosen, the rest rest; a Watch face must be chosen",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Both roll and act",
+     "change": "When both must choose: who rolled more dice chooses first, the Empire when equal",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only the Court has Watch faces",
+     "change": "A Watch face of a keeper's die goes into the watch box and is no action",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Six faces",
+     "change": "New faces: draw a card; use the thing below; leave the game after use",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pass with fewer dice",
+     "change": "A chosen special die counts for passing and as \"any die\"",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lamps change any die",
+     "change": "A Lamp never changes a special die",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A used die comes back",
+     "change": "A die with the leave sign is gone when the raised lamplighter (Empire) or the marshal (Court) is in play as the dice come back",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A die in the box forces one watch die",
+     "change": "A keeper's Watch die in the box does not",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Three equal Lamps",
+     "change": "Each Lamp has its keeper; when used for a die the player names which one",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One Lamp a round",
+     "change": "A keeper's gift is used besides that limit; then the Lamp goes to the Court",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes of the monks",
+     "change": "First keeper: Levy die, Throne or Monks at war, Lychnia unconquered; level 0 and leadership 2; his die; elites there lead too; his Lamp keeps a die just used (not Any)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes of the monks",
+     "change": "Second keeper in Argyra, same conditions; troops may rise there in a siege; her Lamp takes a drawn standard Watch tile out of the game and draws again",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero of level 0",
+     "change": "Both count as level 3 for battle cards; both fall when their stronghold is lost",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The lamplighter",
+     "change": "May be taken in another form: his die when he guides and an Empire die came back from the box (also in round 1); his Lamp and any die bring the nation where he stands to war",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The last guide comes when the relic is alone",
+     "change": "A wretch tile brings him tame: he guides, level of the best hero, tile 0; gone when declared in an own city or stronghold or sent away: then the special card lies on the table",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Watch dice by heroes",
+     "change": "The tame wretch counts and may fall like a hero",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Champions",
+     "change": "The thing below: Levy die, in its hall; one Throne unit there; Monks and Smiths one step; leadership 3, +2 dice; asleep level 0, awake level 2",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hall of the thing",
+     "change": "Relic declared or found into, out of or through its region: one more tile; a Watch tile kills it and the guide",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any die, hero die",
+     "change": "The Empire puts it to sleep with an Any die, or a hero die with the lamplighter there; outside its hall it dies",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Champions",
+     "change": "The lieutenant: Throne at war, Phasma Pass unconquered, no black marshal; Levy die in his army: one foot or foot to elite; his die leaves when the black marshal comes",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The voice comes late",
+     "change": "His other form comes when the Empire has 1 point: one storm round more without an elite; once a round a Levy die counts as a hero die for his army",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The marshal comes to an army",
+     "change": "His other form comes to the relic unless it is in an own stronghold; draws after hero cards beside the relic; follows when it is declared; may become the other form once",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A champion lets the lamplighter rise",
+     "change": "The two lesser ones, and the other marshal, do not count",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Seven heroes start beside the relic",
+     "change": "Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two sides",
+     "change": "Three and four players: who holds the new figures and chooses the dice",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "The hidden peoples",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Dice of the peoples",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Figures: the drowned",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Figures: the eagles",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Figures: the wood",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Figures: the fire-ships",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Figures: the hill tribes",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Figures: the spiders",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Cards of the peoples, Empire",
+     "published": 20,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Cards of the peoples, Court",
+     "published": 20,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Call cards, Empire",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Call cards, Court",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Event cards that replace, Empire",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Event cards that replace, Court",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Second card of the old oak",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Only two of its lines are public"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Two decks each",
+     "change": "Six hero cards of the Empire and three of the Court are replaced; a third deck of 20 each; one card more each round",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Six cards in hand",
+     "change": "Cards of the peoples do not count; four of them at most; that deck is shuffled again",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A card needs its die",
+     "change": "They are played by the people's die, a Decree die or the die of their sign",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dice",
+     "change": "Each side gets a people's die the round after its first people came; it leaves with the last one; only for peoples, counts only for passing; the Court has a Watch face and a free face",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Levy die",
+     "change": "Brings a people when its condition is met",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Units and heroes",
+     "change": "People's figures are neither: no strength, no stack, no control, no track, armies pass them",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Battle cards from the hand",
+     "change": "Call cards: two for each people that can reach the battle; again every round; blocked like battle cards",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fallen of the Empire are gone",
+     "change": "Also its peoples; those of the Court come back",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The drowned",
+     "change": "The ranger near the dark door; 2 figures; he and his friends walk with them; a figure for each step and each attack of 3 dice, 4+; the beaten must retreat",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The eagles",
+     "change": "Relic not at home or lamplighter raised; 2 figures; fly anywhere; called from 4 regions",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The wood",
+     "change": "Hierophant in play and a hero or the relic in the wood; a chain of figures; attack 3 dice, 4+; an empty tower kills the hierophant",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The fire-ships",
+     "change": "Corsairs at war; 3 figures; coast, Golden City and the ford fortress; carry two units each, 4 regions or 2 and attack; 5 in a region",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The hill tribes",
+     "change": "Hierophant in play; 2 in each town of the Cult; 2 regions alone, or with an army; 3 in a region",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The spiders",
+     "change": "Relic not at home; 1 in the black wood and 1 at the pass; 2 regions, or with an army",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Who is out",
+     "change": "A people without figures or without its home is out; its cards do nothing",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two sides",
+     "change": "Three players a hand of 3; the leading player draws; both may use the die",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Both boxes",
+     "change": "With the keepers of the lamps: both set-ups together",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Straight to the Furnace (joke cards)",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Card of the eagles, Empire",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Answer card, Court",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "The relic walks",
+     "change": "Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hands are secret",
+     "change": "The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "The fallen smithy",
+   "year": 2021,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Tile for three regions",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Walls of the fallen stronghold",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "City tiles (choice)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Cards that replace, Empire",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Cards that replace, Court",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Other forms of the smith",
+     "published": 2,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "His form for the council comes with the keepers of the lamps"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Map",
+     "change": "Sideros is a stronghold of the Throne; it gives the Court no points, the Empire 2",
+     "kind": "replaces",
+     "state": "in",
+     "test": "smithy-test.js: map, 2 points for the Empire, 0 for the Court",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Map",
+     "change": "Hydrea is a fortification without nation; Chalkeia is a city",
+     "kind": "replaces",
+     "state": "in",
+     "test": "smithy-test.js: Brightwater: neutral fort; Ironreach: Chaldon city",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up",
+     "change": "Smiths: 2 foot in Dytika, 2 foot and a leader in Chalkeia; Anatol: 2 foot and a leader in Pontika; Throne: 2 foot in Sideros",
+     "kind": "replaces",
+     "state": "in",
+     "test": "smithy-test.js: units in the five regions",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Smiths asleep",
+     "change": "They are awake from the start",
+     "kind": "replaces",
+     "state": "in",
+     "test": "smithy-test.js: df awake",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The smith calls his people at home",
+     "change": "He does so in Chalkeia or Dytika",
+     "kind": "replaces",
+     "state": "in",
+     "test": "smithy-test.js: gift of the smith",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Four Empire cards",
+     "change": "They look to Chalkeia, Dytika and the regions beside Hydrea",
+     "kind": "replaces",
+     "state": "in",
+     "test": "smithy-test.js: dc17, ds04, ds19, ds22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two Court cards",
+     "change": "They may raise in Sideros, or in the eastern woods",
+     "kind": "replaces",
+     "state": "in",
+     "test": "smithy-test.js: gs20, gs22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Towns",
+     "change": "Choice: Dytika and the southern steppe town are cities",
+     "kind": "adds",
+     "state": "in",
+     "test": "smithy-test.js: towns",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes at home",
+     "change": "With the council: the smith starts in Chalkeia or Dytika",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "note": "Waits for the council of the keepers of the lamps"
+    },
+    {
+     "rule": "Governors",
+     "change": "With the five governors: those of the Smiths and of Hydrea are not used, two cards stay",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "The five governors",
+   "year": 2023,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Dice of the governors",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Governors, awake",
+     "published": 5,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 5"
+    },
+    {
+     "what": "Governors, corrupted",
+     "published": 5,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 5"
+    },
+    {
+     "what": "Dark captains",
+     "published": 3,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 3"
+    },
+    {
+     "what": "Figures",
+     "published": 13,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Event cards of the Empire",
+     "published": 10,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 10 events, 1 battle half"
+    },
+    {
+     "what": "Event cards of the Court",
+     "published": 9,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 9 events, 1 battle half"
+    },
+    {
+     "what": "Watch tiles with a crown",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Governor tokens",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Board of their corruption",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Stronghold tile of a corrupted governor",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Anemoupoli and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dice",
+     "change": "A governor's die for each side the round after its first governor or captain; then one die is put away after the roll, Court first; Watch faces may not be put away except on that die",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Watch box",
+     "change": "The Court's governor's die is never laid into it before the roll",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lamps",
+     "change": "A Lamp may change this die; not in the round of a governor token",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Court action",
+     "change": "Takes a Watch die out of the box (at least 2 there, the Empire still has a die): draws as many tiles as Watch dice stay, 3 at most, lays one hidden on a governor",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tiles",
+     "change": "Watch and special tiles are drawn again; a crown tile is laid open and counts 0; no card changes these draws",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Governor lost",
+     "change": "Tiles reach his number: corrupted, highest tile out of the game, level 0, his weakness counts",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Governor awake",
+     "change": "Levy die or any face of the die: a hero with two gifts; tiles back into the cup",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tiles away",
+     "change": "A fitting hero beside him when his nation wakes or steps: one tile back",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Corrupted governor away",
+     "change": "A fitting hero beside him and a hero die",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tokens",
+     "change": "Once a game: turn the die to the face of his second gift",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Champions",
+     "change": "Dark captains: one for each Court nation; Levy die or their die; level and leadership; do not let the lamplighter rise; one battle gift",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A battle card has its effect",
+     "change": "A gift takes the place of the effect of a card that could be played",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two sides",
+     "change": "Three and four players: who wakes, who corrupts, in turn",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With other boxes",
+     "change": "Dismay tokens; special and people's dice are never put away; dice of the captain of despair do not count",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Choice for contests",
+     "change": "Open tiles; stop drawing early; no governor tokens",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x7",
+   "name": "The seeing glass (small set)",
+   "year": 2023,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Card of the Empire",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Card of the Court",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Decks are secret",
+     "change": "Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leaders roll again",
+     "change": "Battle half: the crowned ranger or an awake governor rests: the Court has no roll again",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hands are secret",
+     "change": "The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leaders roll again",
+     "change": "Battle half: up to 5 rider leadership rests, the Empire has as much less",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x8",
+   "name": "Towers and catapults",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Siege towers",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM"
+    },
+    {
+     "what": "Catapults",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM"
+    },
+    {
+     "what": "Dice of the brave deed",
+     "published": 3,
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: the six faces are not public"
+    },
+    {
+     "what": "Despair markers",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM"
+    },
+    {
+     "what": "Friendship tokens (second side: seeing glass)",
+     "published": 2,
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: their use is not public"
+    },
+    {
+     "what": "Event cards",
+     "published": 2,
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
+    },
+    {
+     "what": "Card of the brave deed",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: only its frame is public"
+    },
+    {
+     "what": "Small set with it: event card and hero card",
+     "published": 2,
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Levy die",
+     "change": "An engine rises where a siege is: as the whole action, or half of it beside a foot or a rider",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Units",
+     "change": "Engines are no units: no strength, no losses; they leave when the siege ends",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Leaders roll again",
+     "change": "A tower: one roll again in a storm, also without leaders",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "One round more for an elite",
+     "change": "A tower may be given up instead",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "A storm ends",
+     "change": "Each catapult leaves a despair marker, 5 in a region at most; they go when the siege ends",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "A 1 always misses",
+     "change": "A despair marker turns a 1 into a 6 in a later storm or sortie",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Attack by a battle",
+     "change": "A catapult is given up: battle dice by the markers there, no cards, no answer",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "note": "Which markers are spent is not public"
+    },
+    {
+     "rule": "A battle card each round",
+     "change": "A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
+    },
+    {
+     "rule": "Tokens",
+     "change": "Used by the Empire they become a gift for the Court",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
+    }
+   ]
+  }
+ ]
+}

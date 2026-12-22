@@ -201,8 +201,22 @@ Short Fuse adapts a real-time-free co-op bomb-defusal wire game, so the numbered
 156. Challenge 10: on one stand at least 7 wires are cut while the wire at each end is still uncut.
 157. A met challenge is discarded and the fuse turns back 1 step.
 
+## 14. Job cards: wire mixes, card pools, sound jobs
+
+158. Job 5: 48 blue, 1 red, 2 of 3 yellow; two players: 2 red.
+159. Job 6: 48 blue, 1 red, 4 yellow; two players: 2 red.
+160. Job 7: 48 blue, 1 of 2 red, no yellow; two players: 1 of 3 red.
+161. Job 25: 48 blue, 2 red (two players 3), and no number is said out loud.
+162. The two-player wire mix of every job whose card gives one is the one on the card.
+163. With two players the foreman shows no opening token in jobs 11, 13, 27, 29, 40, 46 and 51.
+164. Double cards (all four wires) stay in the box before job 55 and are in the draw from job 55 on.
+165. Info tokens run short: a token on a wire already cut goes back first, else the value is only said (no 27th token).
+166. The two-value card also combines with the three-wire probe and the whole-stand probe.
+167. Any job may be started first, with nothing won before.
+168. The five sound jobs run on their own announcements: each is said once, in order, and the villain of job 19 cheats at the clock.
+
 ## Not covered by the engine test
 
 - Communication rules (no talking about your hand, no recalling earlier turns, allowed table talk): enforced by players at a real table; the browser build shows all public information permanently and has no chat to police.
-- Mission-specific rules for missions 9 to 66 (gates, timers, oxygen, robot, bunker, audio): outside the base rulebook; they are covered by the mission sweeps, not by this checklist.
+- Mission-specific rules for missions 9 to 66 (gates, timers, oxygen, robot, bunker): outside the base rulebook; they are covered by the mission sweeps, not by this checklist.
 

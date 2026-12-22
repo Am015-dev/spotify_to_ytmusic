@@ -1,23 +1,5 @@
 // ===================== part 5: drawers (jobs, log, rules, reference, menu), start screens, events, phone mode, boot =====================
 function logHTML() { const e = h('div.logl'); if (!G) return e; for (let i = G.log.length - 1; i >= Math.max(0, G.log.length - 160); i--) e.appendChild(h('div.ll', h('span.lt', 'A' + G.log[i].att), ' ' + G.log[i].t)); return e; }
-function buildRules() {
-  const root = h('div.rules');
-  const sec = (t, ...k) => { root.appendChild(h('h3', t)); k.forEach(x => root.appendChild(x)); };
-  const ul = a => h('ul', ...a.map(t => h('li', t))), ol = a => h('ol', ...a.map(t => h('li', t)));
-  sec('How a turn works', ol(['Read the line at the top. It says what to do now.', 'Glowing cards are playable. Dim cards are blocked.', 'Tap a glowing card. It slides to the table.', 'Each diver plays one card in turn.', 'The highest card of the led colour wins. A Lantern beats every colour.']));
-  sec('The goal', h('p', 'You are a team of divers on a deep-sea expedition. Each dive lays out job cards. Every job is a condition on the tricks one diver wins. You win the dive together when every job is done, and you lose it together the moment one job cannot be done. Do not talk about your cards. Use signals instead.'));
-  sec('How a dive goes', ol(['Everyone gets a hand. The diver with Lantern 4 is the Captain.', 'Job cards are drawn until their numbers add up to the dive\'s difficulty. Use the number for your team size.', 'Take jobs one at a time. The Captain goes first, then clockwise, until none are left.', 'Optional: light the distress flare to pass cards.', 'Each diver may signal once. Then play the tricks. The Captain leads first. The winner of each trick leads next.', 'Every job done wins the dive. If one job cannot be met, the attempt is lost. Deal again.']));
-  sec('The cards', h('p', '40 cards: Coral, Tide, Kelp and Sunstar, numbered 1 to 9, plus Lanterns 1 to 4. Lanterns beat every colour. With 3 divers, one has 14 cards and one card is never played. 4 divers play 10 tricks. 5 divers play 8.'));
-  sec('A trick', ul(['The leader plays any card. Everyone must follow its colour if they can. Lanterns count as a colour. If you cannot follow, play anything.', 'A Lantern beats every colour. The highest Lantern wins. With no Lantern, the highest card of the led colour wins.', 'You are never forced to win.', 'Tap Last trick to see the previous trick. Only that one.']));
-  sec('Signals', ul(['Once per dive, each diver may show one colour card. It must be their highest, lowest or only card of that colour. The token says which: top, bottom or middle.', 'You cannot show Lanterns. Signal between tricks only. The mark stays, even if it stops being true.', 'Murky water: the shown card gets no mark. Deep narcosis: tokens share a pool, two fewer than divers. Anyone may use one between tricks. Unknown waters: draw a colour card first. 1-3 normal, 4-6 murky, 7-9 narcosis.']));
-  sec('Jobs', ul(['A job is done when it is met and cannot fail. A job breaks when it cannot be met.', 'Three jobs compare your tricks with the Captain\'s. The Captain cannot take them.', 'If both "first trick" and "first two tricks" are out and nobody can take both, the one drawn last is swapped for a job of the same value. Pairs that are only hard stay on the table.']));
-  sec('The distress flare', h('p', 'Before signals, the team may light the flare. Everyone passes one colour card left, or everyone right. It stays lit until the dive is won. The logbook counts one extra attempt. You may pass again each attempt.'));
-  sec('Special dives', ul(['Captain\'s call (dives 10, 13): the Captain takes all jobs or hands them to a willing diver. If handed over, signal before the first trick.', 'One diver takes all jobs. Dive 6: team vote. Dives 14, 15, 16: volunteer in turn, yes or no. Dive 26: two volunteers.', 'Open briefing (dives 17, 28-31, deep dives): talk about jobs, never about cards. Your partners say which jobs they would like. Tap a job to say so yourself, or to ask a partner to take it.', 'Dives 8, 12, 21, 23 and 27 have no job cards. One rule must hold until the last trick.', 'Some dives add limits. Examples: no holding two more 9s than another diver, or never leading Coral. Each dive shows its rule when it starts.', 'Clock dives (14, 15, 16, 26): beat the clock, or skip it and use the other rule shown. Turn the clock on in setup.']));
-  sec('Two divers and the drone', h('p', 'With two divers, a drone joins as a third player. Its 14 cards lie in two rows: 7 face up, 7 face down. The Captain takes its jobs and plays its face-up cards. A face-down card turns up after the card on top is played.'));
-  sec('What is ours', h('p', 'The rules, the 40 cards, the 96 jobs and the 32 dives follow the published game. Ours: the names, texts and pictures, the story, and the Descent with its bosses. Computer partners talk in a few set phrases. One dive number, dive 3, differs between our two sources: we use 3, one source says 4.'));
-  sec('On your phone', ul(['Tap a card to lift it. Tap again, or press Play, to play it. Dim cards are blocked. Tap a diver or job for details.', 'The bottom panel says what to do now. The Hint button suggests a card and why.', 'Hot-seat: a screen hides hands between turns. Online: you see only your own cards. There is no chat, only signals and emotes.']));
-  return root;
-}
 // ---- reference drawer: every card, job and dive, with counts ----
 function buildRef() {
   const root = h('div#refbody');
@@ -125,8 +107,7 @@ function titleEl() {
       sv ? h('button.tbtn.res', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), ' ', h('span', 'your saved dive')) : null,
       h('div.qg',
         h('div.qrow',
-          window.CAMPAIGN ? h('button.qseg', { 'data-a': 'story', type: 'button' }, 'Story') : null,
-          window.CAMPAIGN ? h('button.qseg', { 'data-a': 'descent', type: 'button' }, 'Descent') : null,
+          window.CAMPAIGN ? h('button.qseg.jseg', { 'data-a': 'story', type: 'button' }, h('b', 'Journey'), h('small', campLine())) : null,
           firstTime() ? h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Play') : null,
           h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'),
           firstTime() ? null : h('div.tutw', { html: firstBtn('qseg') }))))));
@@ -293,7 +274,6 @@ function relayout() { applyPhone(); if (G && UI.started) render(); if (typeof px
 // ---------- boot ----------
 function boot() {
   GX.init({ key: 'ld' });
-  GX.drawer('rulesd', 'How to play', buildRules(), true);
   GX.drawer('refd', 'Cards, jobs, dives', h('div#refwrap'), true);
   GX.drawer('jobd', 'All jobs', h('div#jobbody'));
   GX.drawer('logd', 'Log', h('div#logbody'));
