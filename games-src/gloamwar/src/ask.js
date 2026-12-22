@@ -46,7 +46,7 @@
   TR.march = function () {   // a march ordered by a card: any part of the army may go
     var sp = T2.split, d = eff(); if (!sp || !sp.length || !d) return old.march(); var m = sp[0], key = ['c', G.turn, G.log.length, m.from, m.to].join(); if (TR.key === key) return TR.cur; TR.key = key;
     var s = G.pend.side, a = partFor(G, G.A[m.from], m.to), cs = charsAt(G, m.from, s).filter(function (c) { return CHARS[c].lv > 0; });
-    return TR.cur = { from: m.from, to: m.to, f: TR.figs(a, cs), ok: function (u, c) { return cardMarchOK(G, { from: m.from, to: m.to, u: u, cs: c }); }, go: function (u, c) { T2.play({ t: 'mv', from: m.from, to: m.to, u: u, cs: c }); } };
+    return TR.cur = { from: m.from, to: m.to, f: TR.figs(a, cs).concat(TR.ppl(m.from, m.to)), ok: function (u, c) { return cardMarchOK(G, { from: m.from, to: m.to, u: u, cs: c }); }, go: function (u, c) { var o = TR.cur, p = o && TR.pp(o); T2.play(Object.assign({ t: 'mv', from: m.from, to: m.to, u: u, cs: c }, p ? { pp: p } : {})); } };
   };
   PH.clear = function (q) {   // a finger here meets the map: in view, and not beside one of the round buttons that float over it
     var V = PH.view(); if (q[0] < V.l + 12 || q[0] > V.r - 12 || q[1] < V.t + 12 || q[1] > V.b - 8) return false; return ![].some.call(document.querySelectorAll('#app button'), function (e) { var r = e.getBoundingClientRect(); return r.width && r.top < V.b - 4 && r.bottom > V.t && q[0] > r.left - 26 && q[0] < r.right + 26 && q[1] > r.top - 26 && q[1] < r.bottom + 26; });
