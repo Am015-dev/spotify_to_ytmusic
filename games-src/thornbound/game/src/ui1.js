@@ -144,7 +144,7 @@ function fallbackPick(seat,mv){const q=G.q,k=q.kind;
 function aiChoose(seat,level){const mv=legal(seat);if(!mv.length)return null;if(mv.length===1)return mv[0];
   const A=TB.AI||TB.ai;level=level||aiLevel(seat);
   try{if(A){let r=null;
-      if(typeof A.choose==='function'){const tw=UI.camp&&UI.camp.twist;r=(tw&&tw.id==='sharp-mind'&&seat===1&&level==='hard')?A.choose(G,seat,level,{budget:(A.budgetMs||200)*(tw.param||2)}):A.choose(G,seat,level)}else if(typeof A.pick==='function')r=A.pick(G,seat,level);else if(typeof A.move==='function')r=A.move(G,seat,level);else if(typeof A.best==='function')r=A.best(G,seat,level);
+      if(typeof A.choose==='function')r=UI.camp?TBJ.choose(G,seat,level):A.choose(G,seat,level);else if(typeof A.pick==='function')r=A.pick(G,seat,level);else if(typeof A.move==='function')r=A.move(G,seat,level);else if(typeof A.best==='function')r=A.best(G,seat,level);
       if(r&&typeof r==='object'&&r.k!=null){const m=mv.find(x=>x.k===r.k);if(m)return m}
       else if(typeof r==='string'){const m=mv.find(x=>x.k===r);if(m)return m}}}
   catch(e){console.warn('ai failed, fallback',e.message)}
@@ -173,7 +173,7 @@ function newGame(mode,o){o=o||{};mode=mode||'me';UI.camp=o.camp||null;UI.campDon
     return {faction:s.faction,name:s.human&&(cfg.mode==='hot'||hn.length>1)?'Player '+(i+1)+' ('+DD.FSHORT[s.faction].replace('Salt Crown','Crown').replace('Ember Guild','Guild').replace('Hollow Synod','Synod')+')':base,ai:s.human?null:s.level}});
   cfg.seats=seats;UI.cfg=cfg;UI.mode=cfg.mode;UI.guide=cfg.guide||(UI.guide||'off');
   hookEngine();
-  G=null;const g=TB.newGame({players:pl,length:cfg.length,seed:cfg.seed!=null?cfg.seed:(o.seed!=null?o.seed:undefined),order:o.order});
+  G=null;const g=TB.newGame({players:pl,length:cfg.length,advanced:!!o.advanced,seed:cfg.seed!=null?cfg.seed:(o.seed!=null?o.seed:undefined),order:o.order});
   G=g;if(UI.camp&&typeof campApply==='function')campApply(UI.camp);resetUI();UI.coachDone={};UI.started=true;UI.holder=hn[0]!=null?hn[0]:0;
   UI.rs0=snapInf();UI.rsLog=0;
   try{localStorage.setItem('tb_played','1')}catch(e){}saveGame();hideStart();afterStart();return G}

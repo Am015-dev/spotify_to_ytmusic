@@ -1,0 +1,383 @@
+{
+ "cast": {
+  "you": "You",
+  "tamsin": "Tamsin",
+  "rook": "Captain Rook",
+  "fennick": "Brother Fennick",
+  "ida": "Marshal Ida",
+  "quill": "Mother Quill",
+  "halvard": "Steward Halvard",
+  "sable": "Sable",
+  "orlen": "Prior Orlen",
+  "stag": "The Hierophant",
+  "ysolde": "Old Ysolde"
+ },
+ "bg": [
+  "mere",
+  "keep",
+  "ember",
+  "heart"
+ ],
+ "scenes": {
+  "open": {
+   "bg": "hall",
+   "cast": "halvard@22 you@72",
+   "lines": [
+    "halvard: Nobody move. The king is gone, in the middle of breakfast! | halvard!point",
+    "you(oh): I only brought his egg! It is my first day. | you>cup",
+    "halvard: He has not left that chair in eleven years. What did you say to him?",
+    "you: Good morning, here is your egg, I need nothing. | you!shrug",
+    "ysolde: The egg cup is still warm. And here are his boots. | +ysolde@47 ysolde>boots",
+    "halvard(cross): The form has no box for gone. I shall write: dead. | halvard>pen",
+    "ysolde: Dead men finish their egg. Go and find him, child. | ysolde< ysolde!point",
+    "you: I will find him. I promise! | you!cheer"
+   ]
+  },
+  "r2": {
+   "bg": "keep",
+   "cast": "you@22 ysolde@48 halvard@80",
+   "lines": [
+    "halvard: You are back. In the White Keep, with wet feet. | halvard>pen",
+    "you: The king is not dead! He crossed the mere, barefoot and singing. | you!cheer",
+    "halvard(cross): The king does not sing. There is no paragraph for it.",
+    "ysolde: Look at his chair. Four thorns have turned into roses. | ysolde!point",
+    "you: Each time somebody told me what the king had promised them.",
+    "halvard(oh): Promised? Who said promised? | halvard!jump",
+    "you: Everybody! He seems to have promised everybody something.",
+    "halvard: I must go and file something. Far away. | -halvard>"
+   ]
+  },
+  "r3": {
+   "bg": "keep",
+   "cast": "you@20 tamsin@48 halvard@80",
+   "lines": [
+    "halvard(sad): The king never promised anything. I wrote yes, and I signed for him.",
+    "tamsin: And each yes grew a thorn round his chair. Not that I ever saw that. | tamsin!point",
+    "you(oh): So he was not sitting. He was stuck!",
+    "halvard: Until that morning. For one minute, every thorn let go. | halvard!shrug",
+    "you: Why?",
+    "halvard(sad): I do not know. I have looked under W.",
+    "tamsin: He did not ask me the way to the red wood. | tamsin>lantern",
+    "you: Then we go there. I will bring him back, I promise! | you!cheer"
+   ]
+  },
+  "r4": {
+   "bg": "heart",
+   "cast": "you@20 tamsin@48 sable@80",
+   "lines": [
+    "sable: The Thorn Heart! Good scenery. Poor lighting. | sable!point",
+    "you(oh): Ow! Something is holding my coat. | you!jump",
+    "tamsin(oh): You have thorns on you! I count six. | tamsin!point",
+    "you(sad): I promise, I promise, I promise. I say it all the time.",
+    "sable: One for the king, one for Ida, one for the gate, one for Halvard, one for the soldiers. And mine. | sable!nod",
+    "tamsin: That chair likes people who say yes. | tamsin>lantern",
+    "you: Then the king must know how one gets off it. | you!hips",
+    "orlen: Who is there? Do not tell me. I promised not to look. | -sable> +orlen@82 orlen>candle"
+   ]
+  },
+  "end": {
+   "bg": "garden",
+   "cast": "you@24 stag@74",
+   "lines": [
+    "stag: Four hundred and six wishes, every day. Then you came in and needed nothing. | stag>cup",
+    "you(oh): And the thorns let go? | you!jump",
+    "stag: For one minute. That is plenty, if you leave the boots.",
+    "halvard: The courts ask who will sit there now. I have told them: no. | -stag> +halvard@76 halvard!hips",
+    "halvard(oh): No! What a lovely word. No, no, no! | halvard!cheer",
+    "tamsin: I saw it all! The hens have moved into the throne, and I am telling everybody! | -halvard> +tamsin@74 tamsin!cheer",
+    "fennick: Eleven eggs on a velvet cushion. I counted ten. | -tamsin> +fennick@76 fennick>spoon",
+    "stag: Good morning. Here is your egg. I need nothing. | -fennick> +stag@72 stag>egg"
+   ]
+  }
+ },
+ "stops": {
+  "c1": {
+   "foe": "tamsin",
+   "bg": "mere",
+   "cast": "you@24 tamsin@74",
+   "before": [
+    "tamsin(oh): Nobody came through my gate this morning! | tamsin>lantern",
+    "you: I have not asked yet.",
+    "tamsin: One hidden card at each region, the highest wins. My big one is at the... I said nothing! | tamsin!hide",
+    "you: If I win, you tell me about nobody. | you!point"
+   ],
+   "won": [
+    "tamsin(sad): He was barefoot. He was singing. I have told you nothing! | tamsin!hide",
+    "you(oh): The king was singing?"
+   ],
+   "close": "tamsin: That was so close, I nearly kept quiet.",
+   "big": "tamsin(oh): All right, all right! I talk faster when I lose. | tamsin!jump",
+   "lost": "tamsin: I win! So nobody stays nobody. Come again! | tamsin!wave",
+   "pre": "open"
+  },
+  "c2": {
+   "foe": "rook",
+   "bg": "mere",
+   "cast": "you@24 rook@74",
+   "before": [
+    "rook: Two coins to cross. The king gave me this toll for ever, in writing! | rook>letter",
+    "you: Did he cross here this morning?",
+    "rook: Where my Herald stands, people pay me. Win there, and I pay you. | rook!hips"
+   ],
+   "won": [
+    "rook: Barefoot, yes. He paid with a button. | rook>button",
+    "rook: I asked, where to? He said: away from yes. | rook!shrug"
+   ],
+   "close": "rook: By a hair! Even the river held its breath.",
+   "big": "rook(oh): There goes the toll. Leave me the boat! | rook!jump",
+   "lost": "rook: Swim, then! Or try again, that is drier. | rook!laugh"
+  },
+  "c3": {
+   "foe": "fennick",
+   "bg": "mere",
+   "cast": "you@24 fennick@74",
+   "before": [
+    "fennick: Sit, sit! It is the hour between second breakfast and soup. | fennick>spoon",
+    "you: You were in the royal kitchen that morning. Did you see the king?",
+    "fennick(oh): I saw an egg. I mean, a leg! A table leg. | fennick!jump",
+    "fennick: Bid for a card from the road. The higher bid picks first, as at every buffet. | fennick!hips"
+   ],
+   "won": [
+    "fennick: You bid like a hungry person. I respect that.",
+    "fennick(sly): I know only this. The egg was very warm. People say. | fennick!hide"
+   ],
+   "close": "fennick: So close! I could taste it.",
+   "big": "fennick(sad): You have left me no crumbs at all.",
+   "lost": "fennick: I win! That calls for a small supper. | fennick>spoon"
+  },
+  "c4": {
+   "foe": "ida",
+   "bg": "mere",
+   "cast": "you@24 ida@74",
+   "before": [
+    "ida: Halt. Behind me is the White Gate. The king promised it to me. | ida!point",
+    "ida: My Supporters stand in the regions already. I am never late. | ida!hips",
+    "you: Never?",
+    "ida(flat): Once. It rained."
+   ],
+   "won": [
+    "ida: Well fought. Here is the king's promise. Now you know whose gate you walk through. | ida>letter",
+    "you: I will put in a good word for you. I promise! | you!cheer"
+   ],
+   "close": "ida: A narrow thing. I shall drill the left side.",
+   "big": "ida(oh): All of them? At the same time?",
+   "lost": "ida: Up, dust off, again. That is how it is done. | ida!nod"
+  },
+  "c5": {
+   "foe": "quill",
+   "bg": "archive",
+   "cast": "you@24 quill@74",
+   "before": [
+    "quill: Every promise the king ever made is in this room. Four hundred and six. | quill>feather",
+    "you(oh): And he never left his chair?",
+    "quill: Take two Lore, everybody does. Send a card away, and a better one comes out of the cupboard. | quill!point"
+   ],
+   "won": [
+    "quill: Odd. Ida's promise and mine have the same curly Y. | quill>letter",
+    "quill: And the king could not even reach the table."
+   ],
+   "close": "quill: One card in it! I shall file that under luck.",
+   "big": "quill(oh): This goes into the big cupboard. | quill!jump",
+   "lost": "quill: I file you under later. Do come back. | quill!nod",
+   "pre": "r2"
+  },
+  "n1": {
+   "foe": "tamsin",
+   "bg": "keep",
+   "cast": "you@24 tamsin@74",
+   "before": [
+    "tamsin: Nine years at that gate. I have never seen what is behind the hill. | tamsin>lantern",
+    "you: Then come with me! I promise I will get you out. | you!cheer",
+    "tamsin: The kitchen has to vote. A card with votes works in a Council every round. I have not bribed the cook. | tamsin!hide"
+   ],
+   "won": [
+    "tamsin(oh): I may go! What does one take? A spear? Socks? | tamsin!cheer",
+    "tamsin: I asked Halvard for years. He always said yes, and then nothing happened. | tamsin!shrug"
+   ],
+   "close": "tamsin: One vote! The cook changed his mind.",
+   "big": "tamsin: Everybody voted for me! Even the soup. | tamsin!cheer",
+   "lost": "tamsin(sad): The cook said no. He says that to everything. Again?"
+  },
+  "c6": {
+   "foe": "ida",
+   "bg": "keep",
+   "cast": "ida@18 you@50 rook@82",
+   "before": [
+    "ida(cross): My gate. | ida>letter",
+    "rook(cross): My gate! | rook>letter",
+    "you(oh): He promised it to both of you? On the same day?",
+    "ida: Then three of us play. Two Heralds on one place, and the winner takes from both. | ida!hips"
+   ],
+   "won": [
+    "rook: We share it. She gets the left half. It squeaks. | rook!laugh",
+    "ida: I like a gate that squeaks. One hears who is coming. | ida!nod"
+   ],
+   "close": "ida: That was very nearly my gate.",
+   "big": "rook(oh): We watched each other so hard, we forgot about you.",
+   "lost": "rook: My gate, until Thursday! Then we play again. | rook!cheer"
+  },
+  "c7": {
+   "foe": "halvard",
+   "bg": "keep",
+   "cast": "you@20 tamsin@46 halvard@80",
+   "before": [
+    "halvard: Paragraph nine! Nobody looks for a dead king without form twelve. | halvard>pen",
+    "tamsin: I have not noticed your curly Y, Steward. | tamsin!point",
+    "halvard(oh): The Councils are mine! My Herald cashes them in. Sit down! | halvard!jump",
+    "you: Your hand is shaking."
+   ],
+   "won": [
+    "you: You wrote them. All four hundred and six. | you>letter",
+    "halvard(sad): They came every day, and they all wanted a yes. I cannot say the other word."
+   ],
+   "close": "halvard: Narrow. I shall allow it. I always do.",
+   "big": "halvard(sad): I have no form for this.",
+   "lost": "halvard: Refused, with regret. The counter opens again now. | halvard!bow"
+  },
+  "c8": {
+   "foe": "rook",
+   "bg": "ember",
+   "cast": "tamsin@20 you@48 rook@80",
+   "before": [
+    "rook: Welcome to the red wood. Everything is on fire here, on purpose. | rook!wave",
+    "you: Did a tall man with bare feet come by?",
+    "rook: The king's Favour lies at the Market Cross. It helps you three times. Win, and I open my book. | rook!hips"
+   ],
+   "won": [
+    "rook: One pair of boots, enormous. He paid with this. | rook>jewel",
+    "tamsin(oh): That is out of his crown! I did not polish that for years! | tamsin!jump"
+   ],
+   "close": "rook: I nearly kept that page shut.",
+   "big": "rook(oh): Take the book. Take the shelf as well.",
+   "lost": "rook: The book stays shut. My ears are open for another game. | rook!laugh",
+   "pre": "r3"
+  },
+  "n2": {
+   "foe": "fennick",
+   "bg": "ember",
+   "cast": "ida@18 you@48 fennick@80",
+   "before": [
+    "ida: I lend you my court for one day. They walk in step. Do not laugh. | ida!hips",
+    "you: You get them all back. I promise! | you!cheer",
+    "fennick(sad): I have to confess something. But only if I lose. | fennick>spoon"
+   ],
+   "won": [
+    "fennick(sad): I ate it. The king's egg. It was all alone, and so was I. | fennick>cup",
+    "fennick: The chair was empty by then. The thorns stood open, like a door. | fennick!shrug"
+   ],
+   "close": "fennick: You won by a crumb! I know crumbs.",
+   "big": "fennick(oh): They really do walk in step. Right over me.",
+   "lost": "fennick: Saved! I mean, what a pity. | fennick!hide"
+  },
+  "n3": {
+   "foe": "ida",
+   "bg": "ember",
+   "cast": "tamsin@18 you@48 ida@80",
+   "before": [
+    "ida(oh): The smoke took three of mine. | ida!point",
+    "you: Three of mine too!",
+    "ida: They sit in the Lost Pile. The Bond Council brings them home. We look for them while we play.",
+    "tamsin: I have not lost anybody. I have lost eight socks. | tamsin!shrug"
+   ],
+   "won": [
+    "ida(sad): All home. I am not crying. It is the smoke.",
+    "ida: One of them met a very tall man. He picks mushrooms, and he hums. | ida>mushroom"
+   ],
+   "close": "ida: The last one came home with the last card.",
+   "big": "ida(oh): You found mine before I did.",
+   "lost": "ida: Count again. There is always one behind a tree. | ida!nod"
+  },
+  "n6": {
+   "foe": "sable",
+   "bg": "ember",
+   "cast": "you@20 tamsin@46 sable@80",
+   "before": [
+    "sable: Enter the king's heir! Thunder! | sable!cheer",
+    "tamsin: There was no thunder.",
+    "sable: The king promised me the leading part, in writing. | sable>letter",
+    "sable(sly): My Herald stands here, my big card lies there. Or the other way round? | sable!point"
+   ],
+   "won": [
+    "sable(sad): I am the cook's child. I went on for one evening, and nobody said curtain. | sable>mask",
+    "you: I will find you a real stage. I promise! | you!cheer"
+   ],
+   "close": "sable: What a finale! They stood on their chairs. | sable!bow",
+   "big": "sable(oh): Exit Sable, backwards. | sable!fall",
+   "lost": "sable: Applause! Flowers! You may throw them now. | sable!bow"
+  },
+  "c9": {
+   "foe": "orlen",
+   "bg": "heart",
+   "cast": "you@24 orlen@66",
+   "before": [
+    "orlen: I gave my word not to see who lives here. | orlen>candle",
+    "you: Is he very tall?",
+    "orlen: I have not seen how tall. He needs two pillows. | orlen!shrug",
+    "orlen: Everybody keeps one road card before we begin. I choose mine by the smell."
+   ],
+   "won": [
+    "stag: Good evening. I could hear my egg basket coming. | you@20 orlen@48 +stag@82",
+    "you(oh): Your Majesty! You have antlers! | you!jump"
+   ],
+   "close": "orlen: That was close. I heard it.",
+   "big": "orlen(oh): I am glad I did not see that.",
+   "lost": "orlen: I have not seen who won. I believe it was me. | orlen!nod",
+   "pre": "r4"
+  },
+  "n4": {
+   "foe": "halvard",
+   "bg": "heart",
+   "cast": "stag@18 you@48 halvard@80",
+   "before": [
+    "halvard: There you are! Paragraph one: who promises most, must sit. The chair is dusted. | halvard>pen",
+    "stag(flat): He means it kindly. That is the worst part.",
+    "you(oh): The thorns are pulling! Halvard, I do not want to sit there! | you!jump",
+    "halvard(sad): Then say the word. I would love to hear how it is done."
+   ],
+   "won": [
+    "you(cross): No. | you!hips",
+    "halvard(oh): Again, please. Slowly. I am writing it down. | halvard>pen"
+   ],
+   "close": "you: Mmmaybe... no. No!",
+   "big": "you(cross): No! No, no and no! | you!jump",
+   "lost": "halvard(sad): You said perhaps. That counts as yes. Once more? | halvard!shake"
+  },
+  "n5": {
+   "foe": "ida",
+   "bg": "heart",
+   "cast": "you@14 ida@38 sable@62 orlen@86",
+   "before": [
+    "ida: Four courts, one chair. We are here to settle it. | ida!hips",
+    "sable: After you, Marshal! | sable!bow",
+    "orlen: After you, Sable. I have not seen any chair.",
+    "you(oh): Wait. Nobody wants to sit there?"
+   ],
+   "won": [
+    "ida: We only fought so that it would not be one of us. | ida!shrug",
+    "sable: Three Influence each we had, and we lost it to an egg basket! | sable!laugh"
+   ],
+   "close": "ida: So close that I nearly had to sit.",
+   "big": "sable(oh): Four courts, flat on their backs. What a picture! | sable!fall",
+   "lost": "orlen: The loser sits. No? Then we play again. | orlen!nod"
+  },
+  "c10": {
+   "foe": "stag",
+   "bg": "heart",
+   "cast": "you@24 stag@74",
+   "before": [
+    "stag: You came a long way for an egg cup. | stag>mushroom",
+    "you: Why did you go? The egg was still warm!",
+    "stag: Six rounds. I grow slowly, like a tree. Win, and I tell you. | stag!nod",
+    "you: And if I lose?",
+    "stag: Then there are mushrooms."
+   ],
+   "won": [
+    "stag: Because of what you said that morning. | stag!point",
+    "you(oh): Me? I only said good morning! | you!jump"
+   ],
+   "close": "stag: One leaf in it. Very good.",
+   "big": "stag(oh): I have never been felled so fast. | stag!fall",
+   "lost": "stag: The mushrooms are nearly done. Once more after supper? | stag>mushroom"
+  }
+ }
+}

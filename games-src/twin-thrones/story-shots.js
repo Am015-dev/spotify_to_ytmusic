@@ -1,0 +1,6 @@
+// Pictures of scenes: node story-shots.js <dir> <scene:line,...> [sizes]    scene = open, r2, c4:before, c4:won, c4:won:big, c4:lost; line = number from 0. Names: <scene>-<line>-<width>.png
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
+(async () => { const b = await chromium.launch(), L = process.argv[3].split(',');
+  await Promise.all((process.argv[4] || '2048x1146,402x724').split(',').map(async s => { const [W, H] = s.split('x').map(Number), p = await b.newPage({ viewport: { width: W, height: H } }); p.setDefaultTimeout(5000); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && /story/.test(m.text()) && console.log(m.text()));
+    await p.goto('file://' + path.join(__dirname, 'twin-thrones.html') + '?story=none'); await p.waitForFunction(() => window.GXStory && window.TT_UI);
+    for (const x of L) { const q = x.split(':'), n = +q.pop(); await p.evaluate(([a, b, c]) => GXStory.play(a, b, null, c), q); await p.waitForTimeout(80); for (let i = 0; i < n && await p.$('.gxs-go'); i++) { await p.click('.gxs-go'); await p.waitForTimeout(30); } await p.waitForTimeout(1350); await p.screenshot({ path: path.join(process.argv[2], x.replace(/:/g, '-') + '-' + W + '.png') }); await p.evaluate(() => GXStory.close()); } })); await b.close(); })();

@@ -1,127 +1,120 @@
 {
  "game": "twin-thrones",
- "title": "Crowns",
- "version": 1,
+ "title": "One Behind",
+ "version": 2,
  "cast": {
   "guide": {
    "name": "Scribe Ione",
-   "emoji": "📜",
    "color": "#2c7a52"
   },
   "pell": {
    "name": "Pell the Apprentice",
-   "emoji": "🧑‍🌾",
    "color": "#6a8f3a"
   },
   "orrin": {
    "name": "Orrin of the Quarry",
-   "emoji": "⛏️",
    "color": "#8a5a2b"
   },
   "brannoc": {
    "name": "Warden Brannoc",
-   "emoji": "🛡️",
    "color": "#a32"
   },
   "maro": {
    "name": "Maro the Trader",
-   "emoji": "💰",
    "color": "#b8860b"
   },
   "seren": {
    "name": "Queen Seren",
-   "emoji": "👑",
    "color": "#3b6fb5"
   },
   "kest": {
    "name": "General Kest",
-   "emoji": "⚔️",
    "color": "#a32"
   },
   "sevra": {
    "name": "Sevra the Sage",
-   "emoji": "🔭",
    "color": "#2d7a47"
   },
   "vael": {
    "name": "King Vael",
-   "emoji": "🏛️",
    "color": "#7b4aa8"
+  },
+  "ione": {
+   "name": "Ione the Scribe",
+   "color": "#2c7a52"
   }
  },
  "acts": [
   {
    "act": 1,
-   "title": "The Pyramid",
-   "blurb": "Two empty thrones, one apprentice who wants them."
+   "title": "The Blue Hill"
   },
   {
    "act": 2,
-   "title": "Open Roads",
-   "blurb": "Traders, generals and a queen by the river."
+   "title": "The Long Road"
   },
   {
    "act": 3,
-   "title": "The Twin Throne",
-   "blurb": "The old king was never dead."
+   "title": "The Red River"
+  },
+  {
+   "act": 4,
+   "title": "The Quiet City"
   }
  ],
  "twists": [
   {
-   "id": "extra-coins",
-   "where": "setup",
-   "how": "boss seat starts with +N coins (N = param)"
-  },
-  {
-   "id": "head-start",
-   "where": "setup",
-   "how": "conflict pawn starts N steps toward the player's capital"
+   "id": "plain",
+   "where": "none",
+   "how": "the published game; the text names what to watch"
   }
  ],
  "chapters": [
   {
    "id": "c1",
    "act": 1,
-   "title": "First Duel",
+   "title": "The First Line",
    "boss": false,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "The old king is dead. Two thrones stand empty, and the one who builds the greater city wears both crowns."
-    },
-    {
-     "who": "pell",
-     "text": "I am only the apprentice, but I want that crown. Show me you deserve it."
-    },
-    {
-     "who": "guide",
-     "text": "Out-build Pell in a fair duel. No tricks yet: just cards."
-    }
-   ],
-   "outro": [
-    {
-     "who": "guide",
-     "text": "The first stones are laid. Pell goes pale, but the Quarry master has heard of you."
-    }
-   ],
+   "stop": {
+    "line": "He takes whatever is nearest.",
+    "new": "Four wonders lie ready for each city.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
    "opponent": {
-    "name": "Pell the Apprentice",
-    "emoji": "🧑‍🌾",
+    "name": "Pell",
     "cast": "pell",
-    "personality": "Gentle and careless. Sells cards he should build.",
+    "personality": "He takes whatever is nearest.",
     "aiLevel": "easy",
-    "aiStyle": "standard"
+    "aiStyle": "none",
+    "skill": [
+     1.2,
+     3.1,
+     4.6
+    ]
    },
    "setup": {
     "players": 2,
     "seed": null,
-    "variant": "basic"
+    "wonders": [
+     [
+      "w-sky-tomb",
+      "w-stone-riddle",
+      "w-moon-grove",
+      "w-terraced-orchard"
+     ],
+     [
+      "w-merchant-road",
+      "w-grand-arena",
+      "w-beacon-isle",
+      "w-bronze-titan"
+     ]
+    ]
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win the duel."
+    "text": "Win the game."
    },
    "hints": true,
    "stars": [
@@ -137,6 +130,71 @@
       "k": "score",
       "op": ">=",
       "v": 40
+     }
+    },
+    {
+     "text": "Raise 2 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Orrin's Quarry",
+   "boss": false,
+   "stop": {
+    "line": "He goes for wonders.",
+    "new": "Choose your four wonders, in turn with the rival.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
+   "opponent": {
+    "name": "Orrin",
+    "cast": "orrin",
+    "personality": "He goes for wonders.",
+    "aiLevel": "easy",
+    "aiStyle": "wonders",
+    "skill": [
+     0.3,
+     2.7,
+     4.2
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Raise 3 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 3
      }
     },
     {
@@ -153,62 +211,43 @@
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "pell",
-     "text": "I won? I won! Even I did not expect that."
-    },
-    {
-     "who": "guide",
-     "text": "Do not be discouraged. Study what you uncover, and try again."
-    }
-   ]
+    "text": "The rival plays gently."
+   }
   },
   {
-   "id": "c2",
+   "id": "n1",
    "act": 1,
-   "title": "Coins and Cards",
+   "title": "Flags for Sale",
    "boss": false,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "Orrin of the Quarry hoards stone and sells it dear. Your coins will matter."
-    },
-    {
-     "who": "guide",
-     "text": "Reach 40 points: a real city, not a camp."
-    },
-    {
-     "who": "pell",
-     "text": "Orrin owes me a favour. Beat him and I will tell you what I know."
-    }
-   ],
-   "outro": [
-    {
-     "who": "orrin",
-     "text": "Hmph. A builder who counts every coin. Take the stone road to the gate."
-    }
-   ],
+   "stop": {
+    "line": "He goes for coins and yellow cards.",
+    "new": "Both cities start with 12 coins.",
+    "after": "The Blue Hill and the Red River each have a new tower."
+   },
    "opponent": {
-    "name": "Orrin of the Quarry",
-    "emoji": "⛏️",
-    "cast": "orrin",
-    "personality": "Loves stone and wonders.",
+    "name": "Maro",
+    "cast": "maro",
+    "personality": "He goes for coins and yellow cards.",
     "aiLevel": "easy",
-    "aiStyle": "standard"
+    "aiStyle": "trade",
+    "skill": [
+     0.6,
+     2.8,
+     4.1
+    ]
    },
    "setup": {
     "players": 2,
     "seed": null,
-    "variant": "basic"
+    "rule": {
+     "coins": 12
+    }
    },
    "twist": null,
    "goal": {
-    "type": "score",
-    "value": 40,
-    "text": "Win with at least 40 points."
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
    },
    "hints": true,
    "stars": [
@@ -219,19 +258,19 @@
      }
     },
     {
-     "text": "Score 40 or more",
+     "text": "Score 50 or more",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 40
+      "v": 50
      }
     },
     {
-     "text": "Win by 10 or more",
+     "text": "Take a science bonus",
      "test": {
-      "k": "margin",
+      "k": "bonuses",
       "op": ">=",
-      "v": 10
+      "v": 1
      }
     }
    ],
@@ -240,64 +279,110 @@
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "n2",
+   "act": 1,
+   "title": "The Bridge",
+   "boss": false,
+   "stop": {
+    "line": "She goes for blue cards.",
+    "new": "All cards lie face up.",
+    "after": "The Blue Hill and the Red River each have a new house."
    },
-   "outroLose": [
-    {
-     "who": "orrin",
-     "text": "Your city is thin. Come back with more trade and more wonders."
+   "opponent": {
+    "name": "Queen Seren",
+    "cast": "seren",
+    "personality": "She goes for blue cards.",
+    "aiLevel": "easy",
+    "aiStyle": "civic",
+    "skill": [
+     0.6,
+     2.9,
+     4.3
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "open": 1
     }
-   ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    },
+    {
+     "text": "Score 55 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
   },
   {
    "id": "c3",
    "act": 1,
-   "title": "The Warden's Gate",
+   "title": "Seven Places",
    "boss": true,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "Warden Brannoc keeps the only gate to the hill. He starts with extra coins."
-    },
-    {
-     "who": "brannoc",
-     "text": "No city passes my wall. Not yours. Not anyone's."
-    },
-    {
-     "who": "guide",
-     "text": "He builds red and pushes the pawn. Do not let him march."
-    }
-   ],
-   "outro": [
-    {
-     "who": "guide",
-     "text": "The gate stands open. Beyond it, roads you have never seen. Act two begins."
-    }
-   ],
+   "stop": {
+    "line": "He raises his wonders early.",
+    "new": "Seven wonders fit. The eighth is never raised.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
    "opponent": {
-    "name": "Warden Brannoc",
-    "emoji": "🛡️",
-    "cast": "brannoc",
-    "personality": "Stubborn. Builds red cards and pushes the pawn.",
-    "aiLevel": "easy",
-    "aiStyle": "standard",
-    "taunt": "Back to your wall, builder.",
-    "praise": "Well built. The gate is yours."
+    "name": "Orrin",
+    "cast": "orrin",
+    "personality": "He raises his wonders early.",
+    "aiLevel": "normal",
+    "aiStyle": "wonders",
+    "skill": [
+     2.2,
+     3.7,
+     4.9
+    ],
+    "taunt": "Yours is the one left out. It happens to good wonders.",
+    "praise": "Look at that hill. It was a meadow when I was a boy."
    },
    "setup": {
     "players": 2,
-    "seed": null,
-    "variant": "basic"
+    "seed": null
    },
-   "twist": {
-    "id": "extra-coins",
-    "param": 5,
-    "text": "Boss rule: Warden Brannoc starts with 5 extra coins."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win the duel."
+    "text": "Win the game."
    },
    "hints": true,
    "stars": [
@@ -308,11 +393,486 @@
      }
     },
     {
-     "text": "Score 45 or more",
+     "text": "Raise 4 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Score 55 or more",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 45
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "c4",
+   "act": 2,
+   "title": "The Toll",
+   "boss": false,
+   "stop": {
+    "line": "He goes for coins and yellow cards.",
+    "new": "Both cities start with 3 coins.",
+    "after": "The Blue Hill and the Red River each have a new tower."
+   },
+   "opponent": {
+    "name": "Maro",
+    "cast": "maro",
+    "personality": "He goes for coins and yellow cards.",
+    "aiLevel": "easy",
+    "aiStyle": "trade",
+    "skill": [
+     1.5,
+     3.4,
+     4.7
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "coins": 3
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 50 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 50
+     }
+    },
+    {
+     "text": "Raise 3 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "n3",
+   "act": 2,
+   "title": "The Clean Gate",
+   "boss": false,
+   "stop": {
+    "line": "He goes for red cards.",
+    "new": "The war pawn takes 4 coins, then 8, from the city it reaches.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
+   "opponent": {
+    "name": "Warden Brannoc",
+    "cast": "brannoc",
+    "personality": "He goes for red cards.",
+    "aiLevel": "normal",
+    "aiStyle": "war",
+    "skill": [
+     2.4,
+     4.6,
+     6.3
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "loot": [
+      4,
+      8
+     ]
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "End with the war pawn on the rival's half",
+     "test": {
+      "k": "pawn",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "n4",
+   "act": 2,
+   "title": "Rain at the Inn",
+   "boss": false,
+   "stop": {
+    "line": "She goes for blue cards.",
+    "new": "Every card sold brings 2 coins more.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
+   "opponent": {
+    "name": "Queen Seren",
+    "cast": "seren",
+    "personality": "She goes for blue cards.",
+    "aiLevel": "easy",
+    "aiStyle": "civic",
+    "skill": [
+     1.6,
+     3.1,
+     4.3
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "sell": 2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 60 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 60
+     }
+    },
+    {
+     "text": "Take a science bonus",
+     "test": {
+      "k": "bonuses",
+      "op": ">=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "Sergeant Pell",
+   "boss": false,
+   "stop": {
+    "line": "He goes for red cards.",
+    "new": "The goal: the war pawn must end on his half.",
+    "after": "The Blue Hill and the Red River each have a new tower."
+   },
+   "opponent": {
+    "name": "Pell",
+    "cast": "pell",
+    "personality": "He goes for red cards.",
+    "aiLevel": "easy",
+    "aiStyle": "war",
+    "skill": [
+     0.9,
+     2.6,
+     3.8
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "value": null,
+    "text": "Win with the war pawn on Pell's half."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    },
+    {
+     "text": "Raise 3 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "Nine Steps",
+   "boss": true,
+   "stop": {
+    "line": "He wants to push the war pawn to your gate.",
+    "new": "Watch the war track: nine steps end the game at once.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
+   "opponent": {
+    "name": "General Kest",
+    "cast": "kest",
+    "personality": "He wants to push the war pawn to your gate.",
+    "aiLevel": "hard",
+    "aiStyle": "war",
+    "skill": [
+     3.9,
+     5.6,
+     7.1
+    ],
+    "taunt": "I STAND IN YOUR KITCHEN! ... It is a nice kitchen.",
+    "praise": "Pushed back. Me! I have no voice left."
+   },
+   "setup": {
+    "players": 2,
+    "seed": null
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "End with the war pawn on the rival's half",
+     "test": {
+      "k": "pawn",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Score 55 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "c7",
+   "act": 3,
+   "title": "Two Cows at Night",
+   "boss": false,
+   "stop": {
+    "line": "He goes for red cards.",
+    "new": "Every card stays face down until it is free.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
+   "opponent": {
+    "name": "General Kest",
+    "cast": "kest",
+    "personality": "He goes for red cards.",
+    "aiLevel": "normal",
+    "aiStyle": "war",
+    "skill": [
+     3.5,
+     5.2,
+     6.8
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "dark": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 55 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 55
+     }
+    },
+    {
+     "text": "Raise 3 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "n5",
+   "act": 3,
+   "title": "The Same Flag in Red",
+   "boss": false,
+   "stop": {
+    "line": "He goes for coins and yellow cards.",
+    "new": "Only four wonders fit in the whole game.",
+    "after": "The Blue Hill and the Red River each have a new tower."
+   },
+   "opponent": {
+    "name": "Maro",
+    "cast": "maro",
+    "personality": "He goes for coins and yellow cards.",
+    "aiLevel": "normal",
+    "aiStyle": "trade",
+    "skill": [
+     2.8,
+     4.0,
+     5.0
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "cap": 4
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Raise 2 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 2
      }
     },
     {
@@ -329,317 +889,43 @@
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "brannoc",
-     "text": "Back to your tents. The wall holds."
-    },
-    {
-     "who": "guide",
-     "text": "Walls fall to patience. Try the pawn yourself."
-    }
-   ]
+    "text": "The rival plays gently."
+   }
   },
   {
-   "id": "c4",
-   "act": 2,
-   "title": "Open Roads",
+   "id": "n6",
+   "act": 3,
+   "title": "It Is Thursday",
    "boss": false,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "Out on the open roads, rivals plan ahead and trade on every corner."
-    },
-    {
-     "who": "maro",
-     "text": "Every card you free is a gift to me. Thank you in advance."
-    },
-    {
-     "who": "guide",
-     "text": "Mind what each card uncovers. Maro always does."
-    }
-   ],
-   "outro": [
-    {
-     "who": "maro",
-     "text": "You free nothing for free. Impressive. Keep the road."
-    }
-   ],
-   "opponent": {
-    "name": "Maro the Trader",
-    "emoji": "💰",
-    "cast": "maro",
-    "personality": "Hoards coins and denies your best card.",
-    "aiLevel": "normal",
-    "aiStyle": "standard"
+   "stop": {
+    "line": "She goes for blue cards.",
+    "new": "The Code of Law is always among the science bonuses.",
+    "after": "The Blue Hill and the Red River each have a new house."
    },
-   "setup": {
-    "players": 2,
-    "seed": null,
-    "variant": "basic"
-   },
-   "twist": null,
-   "goal": {
-    "type": "win",
-    "value": null,
-    "text": "Win the duel."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Score 50 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 50
-     }
-    },
-    {
-     "text": "Win by 10 or more",
-     "test": {
-      "k": "margin",
-      "op": ">=",
-      "v": 10
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "normal",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "maro",
-     "text": "I ate every card you uncovered. Delicious. Again?"
-    }
-   ]
-  },
-  {
-   "id": "c5",
-   "act": 2,
-   "title": "The Pawn Holds",
-   "boss": false,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "General Kest has been marching since dawn. Finish with the conflict pawn on your side."
-    },
-    {
-     "who": "kest",
-     "text": "Ground is held by whoever stands on it."
-    },
-    {
-     "who": "guide",
-     "text": "Shields move the pawn. Count them as carefully as coins."
-    }
-   ],
-   "outro": [
-    {
-     "who": "kest",
-     "text": "You held the ground. I will remember it."
-    }
-   ],
-   "opponent": {
-    "name": "General Kest",
-    "emoji": "⚔️",
-    "cast": "kest",
-    "personality": "Loves shields, hates being pushed.",
-    "aiLevel": "normal",
-    "aiStyle": "standard"
-   },
-   "setup": {
-    "players": 2,
-    "seed": null,
-    "variant": "basic"
-   },
-   "twist": null,
-   "goal": {
-    "type": "custom",
-    "value": null,
-    "text": "Win with the conflict pawn on your side of the track."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Score 50 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 50
-     }
-    },
-    {
-     "text": "Win by 10 or more",
-     "test": {
-      "k": "margin",
-      "op": ">=",
-      "v": 10
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "normal",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "kest",
-     "text": "The ground was mine. Come back stronger."
-    }
-   ]
-  },
-  {
-   "id": "c6",
-   "act": 2,
-   "title": "The Teal Throne",
-   "boss": true,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "The river city belongs to Queen Seren, and her army is already two steps from your capital."
-    },
-    {
-     "who": "seren",
-     "text": "Kneel, challenger. The Teal Throne has a queen."
-    },
-    {
-     "who": "guide",
-     "text": "Push the pawn back or lose coins to her looting."
-    }
-   ],
-   "outro": [
-    {
-     "who": "seren",
-     "text": "The throne yields. You have earned the right to ask the final question."
-    }
-   ],
    "opponent": {
     "name": "Queen Seren",
-    "emoji": "👑",
     "cast": "seren",
-    "personality": "Calm and exact. Counts every coin.",
+    "personality": "She goes for blue cards.",
     "aiLevel": "normal",
-    "aiStyle": "standard",
-    "taunt": "Your city falls short, challenger.",
-    "praise": "Well dueled. The throne is yours."
+    "aiStyle": "civic",
+    "skill": [
+     3.3,
+     4.6,
+     5.9
+    ]
    },
    "setup": {
     "players": 2,
     "seed": null,
-    "variant": "basic"
-   },
-   "twist": {
-    "id": "head-start",
-    "param": 2,
-    "text": "Boss rule: the conflict pawn starts 2 steps toward your capital."
-   },
-   "goal": {
-    "type": "win",
-    "value": null,
-    "text": "Win the duel."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Score 55 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 55
-     }
-    },
-    {
-     "text": "Win by 10 or more",
-     "test": {
-      "k": "margin",
-      "op": ">=",
-      "v": 10
-     }
+    "rule": {
+     "law": 1
     }
-   ],
-   "easier": {
-    "aiLevel": "normal",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "seren",
-     "text": "Your city is not ready for the Teal Throne. Return when it is."
-    }
-   ]
-  },
-  {
-   "id": "c7",
-   "act": 3,
-   "title": "Hard Ground",
-   "boss": false,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "Act three. The old rivals return, and now they read the board two moves ahead."
-    },
-    {
-     "who": "orrin",
-     "text": "I have learned from you, builder. Stone, wonders, patience."
-    },
-    {
-     "who": "guide",
-     "text": "Take your time. Check every card before you free it."
-    }
-   ],
-   "outro": [
-    {
-     "who": "orrin",
-     "text": "You out-thought a quarry master. The scholars are waiting."
-    }
-   ],
-   "opponent": {
-    "name": "Orrin the Unbowed",
-    "emoji": "⛏️",
-    "cast": "orrin",
-    "personality": "Plans two moves ahead.",
-    "aiLevel": "hard",
-    "aiStyle": "standard"
-   },
-   "setup": {
-    "players": 2,
-    "seed": null,
-    "variant": "basic"
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win the duel."
+    "text": "Win the game."
    },
    "hints": false,
    "stars": [
@@ -650,11 +936,79 @@
      }
     },
     {
-     "text": "Score 55 or more",
+     "text": "Take 2 science bonuses",
+     "test": {
+      "k": "bonuses",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Score 60 or more",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 55
+      "v": 60
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "n7",
+   "act": 3,
+   "title": "Eleven, Many",
+   "boss": false,
+   "stop": {
+    "line": "He goes for green cards.",
+    "new": "Age I and Age II swap their shapes.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
+   "opponent": {
+    "name": "Pell",
+    "cast": "pell",
+    "personality": "He goes for green cards.",
+    "aiLevel": "hard",
+    "aiStyle": "science",
+    "skill": [
+     3.9,
+     5.6,
+     7.2
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "swap": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Take a science bonus",
+     "test": {
+      "k": "bonuses",
+      "op": ">=",
+      "v": 1
      }
     },
     {
@@ -667,62 +1021,49 @@
     }
    ],
    "easier": {
-    "aiLevel": "hard",
+    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "orrin",
-     "text": "Hard ground, hard lessons. Go again."
-    }
-   ]
+    "text": "The rival plays gently."
+   }
   },
   {
    "id": "c8",
    "act": 3,
-   "title": "The Long Library",
-   "boss": false,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "Sevra the Sage keeps the Long Library. Six different science symbols win outright."
-    },
-    {
-     "who": "sevra",
-     "text": "Knowledge is a crown. I am only lending it."
-    },
-    {
-     "who": "guide",
-     "text": "Count her symbols and block the last one."
-    }
-   ],
-   "outro": [
-    {
-     "who": "sevra",
-     "text": "You read the shelves like a book. Now the last army."
-    }
-   ],
+   "title": "The Key",
+   "boss": true,
+   "stop": {
+    "line": "She collects different symbols.",
+    "new": "Watch her symbols: six different ones end the game at once.",
+    "after": "The Blue Hill and the Red River each have a new tower."
+   },
    "opponent": {
     "name": "Sevra the Sage",
-    "emoji": "🔭",
     "cast": "sevra",
-    "personality": "Collects science and takes tokens.",
+    "personality": "She collects different symbols.",
     "aiLevel": "hard",
-    "aiStyle": "standard"
+    "aiStyle": "science",
+    "skill": [
+     4.8,
+     6.4,
+     7.9
+    ],
+    "taunt": "Which symbol should you have taken from me?",
+    "praise": "What is a number worth that nobody may read?"
    },
    "setup": {
     "players": 2,
-    "seed": null,
-    "variant": "basic"
+    "seed": null
    },
-   "twist": null,
+   "twist": {
+    "id": "plain",
+    "text": "Watch her symbols: six different ones end the game at once."
+   },
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win the duel."
+    "text": "Win the game."
    },
    "hints": false,
    "stars": [
@@ -733,11 +1074,147 @@
      }
     },
     {
+     "text": "Take 2 science bonuses",
+     "test": {
+      "k": "bonuses",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
      "text": "Score 60 or more",
      "test": {
       "k": "score",
       "op": ">=",
       "v": 60
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "c9",
+   "act": 4,
+   "title": "The White Spot",
+   "boss": false,
+   "stop": {
+    "line": "He goes for red cards.",
+    "new": "Both cities start with no coins.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
+   "opponent": {
+    "name": "General Kest",
+    "cast": "kest",
+    "personality": "He goes for red cards.",
+    "aiLevel": "hard",
+    "aiStyle": "war",
+    "skill": [
+     4.8,
+     6.2,
+     7.6
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "coins": 0
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "End with the war pawn on the rival's half",
+     "test": {
+      "k": "pawn",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Score 55 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "n8",
+   "act": 4,
+   "title": "Stairs in the Air",
+   "boss": false,
+   "stop": {
+    "line": "He goes for wonders.",
+    "new": "Every age has the shape of Age III.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
+   "opponent": {
+    "name": "Orrin",
+    "cast": "orrin",
+    "personality": "He goes for wonders.",
+    "aiLevel": "hard",
+    "aiStyle": "wonders",
+    "skill": [
+     4.7,
+     6.1,
+     7.7
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "seed": null,
+    "rule": {
+     "stairs": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Raise 3 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 3
      }
     },
     {
@@ -750,62 +1227,47 @@
     }
    ],
    "easier": {
-    "aiLevel": "hard",
+    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "sevra",
-     "text": "You counted symbols poorly. The Library is patient."
-    }
-   ]
+    "text": "The rival plays gently."
+   }
   },
   {
-   "id": "c9",
-   "act": 3,
-   "title": "Banners and Scrolls",
+   "id": "n9",
+   "act": 4,
+   "title": "One Honest Number",
    "boss": false,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "General Kest and Sevra stand together: win by the pawn or by science. Points do not count."
-    },
-    {
-     "who": "kest",
-     "text": "Armies and scrolls: you cannot stop both."
-    },
-    {
-     "who": "guide",
-     "text": "Pick one road and run down it."
-    }
-   ],
-   "outro": [
-    {
-     "who": "guide",
-     "text": "Clean and swift. Only one throne-holder remains."
-    }
-   ],
+   "stop": {
+    "line": "She plays every way at once.",
+    "new": "No sudden end: war and symbols cannot end the game.",
+    "after": "The Blue Hill and the Red River each have a new tower."
+   },
    "opponent": {
-    "name": "General Kest",
-    "emoji": "⚔️",
-    "cast": "kest",
-    "personality": "Pushes the pawn without rest.",
-    "aiLevel": "hard",
-    "aiStyle": "standard"
+    "name": "Ione the Scribe",
+    "cast": "ione",
+    "personality": "She plays every way at once.",
+    "aiLevel": "normal",
+    "aiStyle": "all",
+    "skill": [
+     4.1,
+     5.2,
+     6.4
+    ]
    },
    "setup": {
     "players": 2,
     "seed": null,
-    "variant": "basic"
+    "rule": {
+     "noSudden": 1
+    }
    },
    "twist": null,
    "goal": {
-    "type": "custom",
+    "type": "win",
     "value": null,
-    "text": "Win by military or science supremacy."
+    "text": "Win the game."
    },
    "hints": false,
    "stars": [
@@ -824,77 +1286,126 @@
      }
     },
     {
-     "text": "Win by 12 or more",
+     "text": "Win by 8 or more",
      "test": {
       "k": "margin",
       "op": ">=",
-      "v": 12
+      "v": 8
      }
     }
    ],
    "easier": {
-    "aiLevel": "hard",
+    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "kest",
-     "text": "Steel and scroll together. Not today, builder."
-    }
-   ]
+    "text": "The rival plays gently."
+   }
   },
   {
-   "id": "c10",
-   "act": 3,
-   "title": "The Twin King",
-   "boss": true,
-   "intro": [
-    {
-     "who": "guide",
-     "text": "King Vael was never dead. He has held both thrones in secret and starts rich."
-    },
-    {
-     "who": "vael",
-     "text": "Two thrones, one king. Kneel before the only crown that matters."
-    },
-    {
-     "who": "guide",
-     "text": "Everything you learned in this war ends here. Build, march and out-think him."
-    }
-   ],
-   "outro": [
-    {
-     "who": "guide",
-     "text": "Both thrones are yours. The river city and the hill city cheer one name: yours."
-    }
-   ],
+   "id": "n10",
+   "act": 4,
+   "title": "The Eighth Wonder",
+   "boss": false,
+   "stop": {
+    "line": "She plays every way, and well.",
+    "new": "All eight wonders may be raised.",
+    "after": "The Blue Hill and the Red River each have a new house."
+   },
    "opponent": {
-    "name": "King Vael",
-    "emoji": "🏛️",
-    "cast": "vael",
-    "personality": "Cold, exact and rich.",
+    "name": "Queen Seren",
+    "cast": "seren",
+    "personality": "She plays every way, and well.",
     "aiLevel": "hard",
-    "aiStyle": "standard",
-    "taunt": "Two thrones, one king.",
-    "praise": "Magnificent. Rule well."
+    "aiStyle": "all",
+    "skill": [
+     4.5,
+     5.9,
+     7.6
+    ]
    },
    "setup": {
     "players": 2,
     "seed": null,
-    "variant": "basic"
+    "rule": {
+     "cap": 8
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Raise 4 wonders",
+     "test": {
+      "k": "wonders",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Score 60 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 60
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently."
+   }
+  },
+  {
+   "id": "c10",
+   "act": 4,
+   "title": "The Man Who Won",
+   "boss": true,
+   "stop": {
+    "line": "He takes whichever road you leave open.",
+    "new": "Nothing new. The plain game, against the best.",
+    "after": "The Quiet City builds again."
+   },
+   "opponent": {
+    "name": "King Vael",
+    "cast": "vael",
+    "personality": "He takes whichever road you leave open.",
+    "aiLevel": "hard",
+    "aiStyle": "all",
+    "skill": [
+     5.1,
+     6.3,
+     8.0
+    ],
+    "taunt": "I won. I was afraid of that. Again, please.",
+    "praise": "I have lost. I have LOST!"
+   },
+   "setup": {
+    "players": 2,
+    "seed": null
    },
    "twist": {
-    "id": "extra-coins",
-    "param": 8,
-    "text": "Boss rule: King Vael starts with 8 extra coins."
+    "id": "plain",
+    "text": "Nothing new. The plain game, against the best."
    },
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win the duel."
+    "text": "Win the game."
    },
    "hints": false,
    "stars": [
@@ -913,31 +1424,21 @@
      }
     },
     {
-     "text": "Win by 12 or more",
+     "text": "Win by 8 or more",
      "test": {
       "k": "margin",
       "op": ">=",
-      "v": 12
+      "v": 8
      }
     }
    ],
    "easier": {
-    "aiLevel": "hard",
+    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rival plays gently and the boss rule is off."
-   },
-   "outroLose": [
-    {
-     "who": "vael",
-     "text": "You were so close. The crowns stay with me."
-    },
-    {
-     "who": "guide",
-     "text": "Rest. Rebuild. The Twin Thrones will still be waiting."
-    }
-   ]
+    "text": "The rival plays gently."
+   }
   }
  ],
  "prologue": {
@@ -1264,5 +1765,6 @@
    "The river city and the hill city both claim the crown. Prove yours is greater.",
    "One pyramid, two rulers. Take smart, and leave the rival nothing."
   ]
- }
+ },
+ "journey": true
 }

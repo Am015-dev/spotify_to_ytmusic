@@ -117,6 +117,18 @@ function newGame(o) {
   return G;
 }
 
+// Help from the ground (the journey only; said on the stop card before the flight). Everything it changes lies open on the table for both seats:
+// c coffees, r rerolls in hand, p planes sent away (the fullest space first), g wheels down, f flaps out, b brakes set, i runway columns cleared of ice.
+function groundHelp(G, h) {
+  if (!h) return G;
+  G.coffee = Math.min(D.coffeeMax, G.coffee + (h.c || 0)); G.rrHand += Math.min(h.r || 0, rrReserve(G));
+  for (let k = h.p || 0; k > 0 && planesOnTrack(G); k--) G.planes[G.planes.indexOf(Math.max(...G.planes))]--;
+  const sw = G.pl.sw, on = (a, n) => { for (let i = 0; i < Math.min(n || 0, a.length); i++) a[i] = 1; };
+  on(sw.lg, h.g); on(sw.fl, h.f); if (G.mods.ice) G.pl.ice = Math.min(4, h.i || 0); else on(sw.br, h.b);
+  G.pl.aeroB = 4 + sw.lg.reduce((a, b) => a + b, 0); G.pl.aeroO = 8 + sw.fl.reduce((a, b) => a + b, 0);
+  return G;
+}
+
 // ---------- round flow ----------
 function startRound(G) {
   const row = altRow(G);
@@ -327,7 +339,7 @@ function validMoves(G, seat) {
   const out = [];
   if (!G || G.result || (seat !== 0 && seat !== 1)) return out;
   if (G.phase === 'brief') {
-    if (!G.ready[seat]) { out.push({ t: 'ready' }); for (const c of SAYS) if (!G.say[seat].includes(c) && G.say[seat].length < 3) out.push({ t: 'say', c }); }
+    if (!G.ready[seat]) { out.push({ t: 'ready' }); if (!G.mute) for (const c of SAYS) if (!G.say[seat].includes(c) && G.say[seat].length < 3) out.push({ t: 'say', c }); }
     return out;
   }
   if (G.phase !== 'place') return out;
@@ -502,7 +514,7 @@ function checklist(G) {
   return allow ? out.filter(x => allow.includes(x.k)) : out;
 }
 
-Object.assign(FA, { slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, rrReserve, landingChecks, niceSlot,
+Object.assign(FA, { groundHelp, slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, rrReserve, landingChecks, niceSlot,
   _: { startRound, rollDice, endRound, lose, advance, applyEffect, afterAxis, afterEngines, nextTurn, removePlane, ALLKEYS } });
 if (typeof module === 'object' && module.exports) module.exports = FA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
