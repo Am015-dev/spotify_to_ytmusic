@@ -61,6 +61,8 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
 - NOT tested by any of them: a staged board game with free choice, or whether players remember the rules later. That is why it is a trial.
 
 ## 3. Gameplay
+3.0 The 10-second test: a stranger looks at the first screen of a turn and says what to do and why. For a heavy game (many piece types, tracks,
+    dice faces) that needs fewer things on the table at first (chapter 2), not more explanations beside it.
 3.1 At any moment the screen answers four questions: whose turn, what can I do, what will it cause, who is winning.
 3.2 A turn offers at least two options a sensible player could argue about. "Tap the only lit thing" for a whole turn is not a game;
     opening chapters may shorten the choice, never remove it.
@@ -74,7 +76,8 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
 3.5b Every piece can be tapped for its explanation at any time, also in lessons and on the rival's turn.
 3.6 Undo until something hidden is revealed or dice are rolled.
 3.7 The rival plays to win, and I can see why its move was good.
-3.8 Quick game first. A journey with rising difficulty and rewards comes after the quick game is good.
+3.8 Owner yes = the pattern: meadowfold's rival turn, one wooden token family, calm table. Copy it.
+3.9 Quick game first. A journey with rising difficulty and rewards comes after the quick game is good.
 
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.
@@ -99,7 +102,7 @@ the other. It still fails 4.5: the rival runs on without a tap.
 | | Value |
 |---|---|
 | Owner's phone (first) | 402x724, dpr 3, touch, Safari |
-| Owner's PC (second) | 2048x1085, dpr 1.25 |
+| Owner's laptop (same weight, he uses both) | 2048x1085, dpr 1.25 |
 | Must not break | 375x667 and 1366x768 |
 | Text | body 16, nothing under 14 on a phone; 16 on PC; contrast 4.5:1 |
 | Touch target / board piece | 44 px / 32 px |
@@ -112,7 +115,9 @@ the other. It still fails 4.5: the rival runs on without a tap.
 ## 6. How we work
 6.1 **Film first.** From games-src: `node scripts/turn-strip.js "<url>/?dev=1" <outdir> "Start" "Roll" ...` then OPEN strip.png. One film
     before, one after: that is the picture budget, not dozens of screenshots.
-6.2 **Two films per game:** the lesson, and a normal turn with the rival's whole turn.
+6.2 **Two films per game, at BOTH of his sizes** (402x724 touch and 2048x1085 mouse): the lesson, and a normal turn with the rival's whole
+    turn. (22 Dec: 31 games were reviewed on the phone only; he then opened Basileia on his laptop and the side panel, with the main
+    button in it, was twice as wide as its space.) For the laptop: `W=2048 H=1085 node scripts/turn-strip.js ...`.
 6.3 **A person who did not write the code answers**, with frame numbers: Is the thing I rolled the thing I use? Who did what? What moved
     without my tap? Can I name every piece? Hide the text: is it a table? Plus chapter 2 for the first game or lesson. One "no" = not done.
 6.4 **One game to the owner's yes, then copy its solution.** Others may be worked on meanwhile, each with its OWN faults in the brief.
@@ -145,7 +150,7 @@ played to the end. Bold = 7 or more in every row, waiting for the owner's retest
 | **short-fuse** | 7 | 8 | 9 | 8 | 8 | 7 |
 | **redline-rally** | 9 | 8 | 8 | 8 | 7 | 8 |
 | **sunglaze** | 8 | 8 | 7 | 8 | 9 | 8 |
-| **meadowfold** | 7 | 7 | 9 | 9 | 8 | 7 |
+| **meadowfold** (owner YES 22 Dec: "plays well") | 7 | 7 | 9 | 9 | 8 | 7 |
 | kaiten-kitchen | 9 | 8 | 8 | 6 | 8 | 9 |
 | tidewake | 6 | 7 | 8 | 7 | 7 | 7 |
 | onyx-atelier | 6 | 8 | 9 | 9 | 7 | 6 |
