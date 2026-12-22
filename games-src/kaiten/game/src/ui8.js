@@ -53,7 +53,7 @@ function tipTarget(tp) {
 }
 function placeTip() { const b = $('#tipb'); if (b) b.hidden = true; }   // no tip bubbles: the board and a ghost finger do the teaching
 // ---- press and hold a dish: read it (two short lines); drag it up onto the table: grab it
-const SHORT = { tempura: 'Pairs: two = 5', sashimi: 'Sets of three = 10', dumpling: '1, 3, 6, 10, 15 for 1-5 buns', roll1: 'Roll race: 1 icon', roll2: 'Roll race: 2 icons', roll3: 'Roll race: 3 icons', salmon: 'Nigiri: 2 (×3 on paste)', squid: 'Nigiri: 3 (×3 on paste)', egg: 'Nigiri: 1 (×3 on paste)', wasabi: 'Next nigiri ×3', chop: 'Later: grab two dishes', pudding: 'End: most +6, fewest −6' };
+const SHORT = { tempura: 'Pairs: two = 5', sashimi: 'Sets of three = 10', dumpling: '1, 3, 6, 10, 15 for 1-5 buns', roll1: 'Roll race: 1 icon', roll2: 'Roll race: 2 icons', roll3: 'Roll race: 3 icons', salmon: 'Nigiri: 2 (×3 on paste)', squid: 'Nigiri: 3 (×3 on paste)', egg: 'Nigiri: 1 (×3 on paste)', wasabi: 'Next nigiri ×3', chop: 'Later: take two dishes', pudding: 'End: most +6, fewest −6' };
 function peekShow(b) {
   const id = +b.dataset.id; if (isNaN(id)) return; const k = tkey(id);
   let p = $('#peek'); if (!p) { p = h('div#peek', { 'aria-hidden': 'true' }); document.body.appendChild(p); }
@@ -118,129 +118,91 @@ function hurry() {
   try { for (const a of document.getAnimations()) if (a.playState === 'running') a.playbackRate = 3; } catch (e) { }
 }
 const spd = () => PACE * (AIDELAY > 0 ? Math.max(.5, AIDELAY / 650) : .5) * (UI.fast ? .35 : 1);
-function anim(el, kf, o) { if (!el.animate) return Promise.resolve(); const a = el.animate(kf, o); if (UI.fast) a.playbackRate = 3; return new Promise(r => { a.onfinish = r; a.oncancel = r; setTimeout(r, (o.duration + (o.delay || 0)) / (UI.fast ? 3 : 1) + 400); }); }
+function anim(el, kf, o) { if (!el.animate || pxRM()) return Promise.resolve(); const a = el.animate(kf, o); if (UI.fast) a.playbackRate = 3; return new Promise(r => { a.onfinish = r; a.oncancel = r; setTimeout(r, (o.duration + (o.delay || 0)) / (UI.fast ? 3 : 1) + 400); }); }
 // ---- the reveal stage: every diner's covered dish in a row in the middle of the table, a drum roll, all covers up at once
-function stageOK() { return !!$('#tbl') && !!document.body.animate && !pxRM(); }
-function stageClear() { const s = $('#stage'); if (s) s.remove(); }
+function stageOK() { return !!$('#tbl') && !!document.body.animate; }
+function stageClear() { const s = $('#stage'); if (s) s.remove(); UI.cur = null; }
 const cap1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
-function revealCaption(sd, l) {
-  const me = sd === viewSeat(), nm = me ? 'You' : pname(sd), served = l ? l.served : 'a dish', d = l ? l.d : 0;
-  return (me ? 'Your turn' : pname(sd) + '\'s turn') + '|' + nm + (me ? ' serve ' : ' serves ') + served + '.' + (d > 0 ? ' +' + d : '');
+const signed = d => (d > 0 ? '+' : '\u2212') + Math.abs(d);
+const whyOf = l => l ? l.why.map(w => w.replace(/^[+\u2212]\d+ /, '')).join(' and ') : '';
+function revealCaption(sd, l, d) {
+  const me = sd === viewSeat(), nm = me ? 'You' : pname(sd), why = whyOf(l);
+  return nm + '|' + nm + (me ? ' serve ' : ' serves ') + (l ? l.served : 'a dish') + (d ? ': ' + signed(d) + (why ? ', ' + why : '') : '') + '.';
 }
-async function stageReveal(picks, tok, gains) {
+// The reveal plays in the hand's place, so every tray stays in view. ONE diner at a time: their covered dish, the cover lifts, what it scores
+// in words, then the dish travels to their tray and their score changes. Only then the next diner. A tap hurries the current step.
+async function stageReveal(picks, tok, before, after) {
   stageClear();
-  const bd = $('#bd'), tbl = $('#tbl'), B = bd.getBoundingClientRect(), T = tbl.getBoundingClientRect();
-  const f = focusSeat(), np = picks.length, order = []; for (let k = 0; k < np; k++) order.push((f + k) % np);
-  const st = h('div#stage', { 'aria-label': 'Reveal' });
-  const wide = !isPh() && B.width >= 700, SH = wide ? B.bottom - T.top : T.height;   // on PC the stage also covers the belt strip, so nothing sits empty under it
-  st.style.top = Math.round(T.top - B.top) + 'px'; st.style.height = Math.round(SH) + 'px';
-  const W = B.width - 20, podW = Math.max(56, Math.min(wide ? 210 : 120, Math.floor((W - (np - 1) * 8) / np))), cardsW = Math.min(podW - 8, Math.round((SH - (wide ? 170 : 70)) / 1.4));
-  const row = h('div.srow'); st.appendChild(row); st.appendChild(h('div.sban', 'Reveal!'));
-  const pods = [];
-  for (const s of order) {
-    const pk = picks.find(p => p.seat === s); if (!pk) continue;
-    const n = pk.cards.length, cw = n > 1 ? Math.round(cardsW * .62) : cardsW;
+  const bd = $('#bd'), bw = $('#beltw'), f = focusSeat(), np = picks.length, done = new Set(), partial = () => before.map((t, i) => done.has(i) ? after[i] : t);
+  const B = bd.getBoundingClientRect(), Z = bw.getBoundingClientRect(), st = h('div#stage', { 'aria-label': 'Reveal' });
+  st.style.top = Math.round(Z.top - B.top) + 'px'; st.style.height = Math.round(B.bottom - Z.top) + 'px'; bd.appendChild(st);
+  if (PX.on) for (const o of [...PX.objs.values()]) if (o.kind === 'card' && o.detached) pxKill(o);   // your dish is on the stage now
+  const SH = Z.height, big = Math.max(56, Math.min(isPh() ? 150 : 170, Math.floor((SH - 24) / 1.4)));
+  for (let k = 0; k < np; k++) {
+    const s = (f + k) % np, pk = picks.find(p => p.seat === s); if (!pk) continue;
+    UI.fast = false; UI.cur = s; if (UI.fz.slots) UI.fz.slots[s] = { mode: 'gone' }; render();
+    // what THIS dish changes, with the trays as they stand right now
+    const t0 = partial(); done.add(s); const t1 = partial(), news = buildNews(t0, t1, [pk], UI.fz.scoring);
+    const n = pk.cards.length, cw = n > 1 ? Math.min(big, Math.floor(B.width * .27)) : big, l = news.lines[0], d = l.d;
     const host = h('div.shost'); host.style.width = (n > 1 ? cw * 2 + 4 : cw) + 'px'; host.style.height = Math.round(cw * 1.4) + 'px';
-    pk.cards.forEach(c => { const d = h('div.scard'); d.style.width = cw + 'px'; d.style.height = Math.round(cw * 1.4) + 'px'; d.appendChild(cardNode(c.key, cw, c.w >= 0 && NIG[c.key] ? null : null)); host.appendChild(d); });
+    pk.cards.forEach(c => { const e = h('div.sdish'); e.style.width = cw + 'px'; e.style.height = Math.round(cw * 1.4) + 'px'; e.appendChild(cardNode(c.key, cw)); host.appendChild(e); });
     const av = h('div.sav'); av.appendChild(avN(s, 96));
-    const pod = h('div.pod' + (s === viewSeat() ? '.me' : ''), { style: 'width:' + podW + 'px;--pc:' + pcol(s).c }, host, h('div.snm', av, h('span', pname(s))));
-    row.appendChild(pod); pods.push({ s, pod, host });
-  }
-  bd.appendChild(st);
-  const covers = pods.map(p => KIT.clocheOn(p.host));
-  // the covered dishes slide in from each diner's seat
-  await Promise.all(pods.map((p, i) => {
-    const sl = document.querySelector('.seat[data-seat="' + p.s + '"] .slot .sbox'), to = p.host.getBoundingClientRect();
-    if (!sl || !to.width) return Promise.resolve();
-    const fr = sl.getBoundingClientRect(), dx = fr.left + fr.width / 2 - (to.left + to.width / 2), dy = fr.top + fr.height / 2 - (to.top + to.height / 2), sc = Math.max(.25, fr.width / to.width);
-    return anim(p.host, [{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }, { transform: 'none' }], { duration: 260 * spd(), easing: 'cubic-bezier(.2,.8,.3,1)', delay: i * 30 });
-  }));
-  if (tok !== UI.seq) return stageClear();
-  // drum roll: the covers rattle
-  st.classList.add('wob');
-  const rolls = 1;   // a full drum roll while the game is new, then quicker
-  for (let k = 0; k < rolls; k++) { snd('tick', { rate: 1 + k * .15, vol: .5 }); await wait(130); if (tok !== UI.seq) return stageClear(); }
-  st.classList.remove('wob'); st.classList.add('up'); UI.fz.slots = picks.map(p => ({ mode: 'faces', cards: p.cards })); renderDock(); renderLabActs();
-  snd('cloche');
-  // ONE BY ONE: each diner's cover lifts in turn, the dish is named in the caption line, its points pop with the plain reason (tap to hurry)
-  st.classList.add('seq'); const news0 = UI.fz && UI.fz.news0, stp = G.turn <= 3 && G.round === 1 ? 1 : .8;
-  for (let i = 0; i < pods.length; i++) {
-    const p = pods[i], l = news0 && news0.lines.find(x => x.s === p.s), d = gains ? (gains[p.s] || 0) : 0;
-    pods.forEach((q, j) => q.pod.classList.toggle('cur', j === i)); if (UI.fz) UI.fz.msg = revealCaption(p.s, l); renderDock();
-    snd('cloche'); covers[i].lift({ delay: 0 });   // lifts overlap; the pause below is the pace
-    const why = l ? l.why.map(w => w.replace(/^[+\u2212]\d+ /, '')).join(' and ') : '';
-    const g = h('div.sgain' + (d < 0 ? '.neg' : d === 0 ? '.z' : '') + '.cur', d > 0 ? '+' + d : d < 0 ? '\u2212' + -d : '+0', h('small', d !== 0 && why ? why : 'no points yet'));
-    p.host.appendChild(g); p.pod.classList.add('done'); if (d > 0) snd('coin', { vol: .5 });
-    await wait(560 * stp); if (tok !== UI.seq) return stageClear();
-  }
-  pods.forEach(q => q.pod.classList.remove('cur')); st.classList.remove('seq');
-  // each dish goes home to its diner's counter
-  UI.fz.slots = picks.map(() => ({ mode: 'gone' }));
-  await Promise.all(pods.map((p, i) => {
-    const se = document.querySelector('.seat[data-seat="' + p.s + '"] .ctr'), fr = p.host.getBoundingClientRect(); if (!se) return Promise.resolve();
-    const to = se.getBoundingClientRect(), dx = to.left + Math.min(to.width / 2, 60) - (fr.left + fr.width / 2), dy = to.top + to.height / 2 - (fr.top + fr.height / 2);
-    p.pod.querySelector('.snm').style.opacity = '0';
-    return anim(p.host, [{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.45)', opacity: .9 }], { duration: 280 * spd(), easing: 'cubic-bezier(.5,0,.6,1)', delay: i * 30, fill: 'both' });
-  }));
-  st.classList.add('out');
-}
-// ---- points float up where they were earned (the painted table does its own bursts for gains)
-function scorePops(before, after) {
-  if (!ANIM) return;
-  const ib = seatScoreInfo(before), ia = seatScoreInfo(after);
-  requestAnimationFrame(() => {
-    if (!G) return;   // game left (e.g. tutorial skipped) before the frame ran
-    for (let s = 0; s < G.np; s++) {
-      const pb = {}; groupsOf(s, before, ib).list.forEach(g => pb[g.k] = g.pts);
-      for (const g of groupsOf(s, after, ia).list) {
-        const d = g.pts - (pb[g.k] || 0); if (!d || (d > 0 && PX.on)) continue;
-        const el = document.querySelector('#tbl .grp[data-seat="' + s + '"][data-k="' + g.k + '"]'); if (!el) continue;
-        const r = el.getBoundingClientRect(); if (!r.width) continue;
-        const p = h('div.fpop' + (d < 0 ? '.neg' : ''), (d > 0 ? '+' : '−') + Math.abs(d) + (d < 0 && g.k === 'roll' ? ' roll race' : ''));
-        p.style.left = Math.round(Math.max(60, Math.min(innerWidth - 60, r.left + r.width / 2))) + 'px'; p.style.top = Math.round(Math.max(4, r.top + 6)) + 'px'; document.body.appendChild(p);
-        setTimeout(() => p.remove(), 2200);
-      }
+    const side = h('div.sside', h('div.snm', av, h('span', pname(s))));
+    const pod = h('div.pod.cur' + (s === viewSeat() ? '.me' : ''), { style: '--pc:' + pcol(s).c }, host, side);
+    st.replaceChildren(pod);
+    if (s !== viewSeat() || hotSeat()) { const cover = KIT.clocheOn(host); say(pname(s) + '|' + pname(s) + ' serves \u2026'); await hold(400); if (tok !== UI.seq) return stageClear(); snd('cloche'); cover.lift({ delay: 0 }); }   // no cover on your own dish: you know it
+    say(revealCaption(s, l, d));
+    const why = whyOf(l);
+    side.appendChild(h('div.sgain' + (d < 0 ? '.neg' : d === 0 ? '.z' : ''), d ? signed(d) + (Math.abs(d) === 1 ? ' point' : ' points') : 'No points yet', d && why ? h('small', cap1(why)) : !d && l && l.notes[0] ? h('small', cap1(l.notes[0])) : null));
+    pod.classList.add('done'); if (d > 0) snd('coin', { vol: .5 });
+    await hold(1300); if (tok !== UI.seq) return stageClear();
+    // the dish travels to its diner's tray
+    const ctr = document.querySelector('.seat[data-seat="' + s + '"] .ctr'), to = ctr && ctr.getBoundingClientRect(), fr = host.getBoundingClientRect(), pd = ctr ? parseFloat(getComputedStyle(ctr).getPropertyValue('--pd')) || 44 : 44;
+    if (to && to.width) {
+      const cx = to.left + to.width / 2, cy = to.top + to.height / 2, sc = pd / cw;
+      const fl = h('div.flyc.serve'); fl.style.cssText = 'left:' + fr.left + 'px;top:' + fr.top + 'px;width:' + fr.width + 'px;height:' + fr.height + 'px;display:flex;gap:4px';
+      pk.cards.forEach(c => { const e = h('div'); e.style.width = cw + 'px'; e.appendChild(plateN(c.key, cw)); fl.appendChild(e); }); document.body.appendChild(fl); host.style.visibility = 'hidden';
+      await anim(fl, [{ transform: 'none' }, { transform: 'translate(' + (cx - fr.left - fr.width / 2) + 'px,' + (cy - fr.top - cw / 2) + 'px) scale(' + sc + ')' }], { duration: 500, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both' });
+      fl.remove(); if (tok !== UI.seq) return stageClear();
+      if (PX.on) PX.landFrom = { x: cx - B.left - pd / 2, y: cy - B.top - pd / 2, w: pd, h: pd * 1.4 };
     }
-  });
+    UI.fz.tables = t1; UI.land = new Set(pk.cards.map(c => s + '|' + keyOfCard(c)));
+    render(); snd('clink'); await hold(300); if (tok !== UI.seq) return stageClear();
+  }
+  markCur(null);
 }
-// ---- the hands pass along the belt: your dishes ride off the left end and up to the next diner; every other hand moves one seat;
-// the hand you get rides in from the previous diner onto the right end of the belt
+// ---- the hands pass along the belt, in two steps: yours goes to the next diner, then the previous diner's hand comes to you.
+// A hand nobody may see is drawn like every other hidden dish: under a cover, with the number of dishes on it.
 async function passAlong(sizes) {
-  const np = G.np, f = focusSeat(), nx = (f + 1) % np, pv = (f + np - 1) % np;
+  const np = G.np, f = focusSeat(), nx = (f + 1) % np, pv = (f + np - 1) % np, mine = viewSeat() >= 0, me = mine && !hotSeat();
   const avR = s => { const e = document.querySelector('.seat[data-seat="' + s + '"] .sh .av'); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
   const bwEl = $('#beltw'); if (!bwEl) return; const bw = bwEl.getBoundingClientRect();
-  const belt = $('#belt'), cards = [...belt.querySelectorAll('.hc')].filter(b => b.getBoundingClientRect().width);
-  snd('pass');
+  const belt = $('#belt'), cards = [...belt.querySelectorAll('.hc')].filter(b => b.getBoundingClientRect().width), keep = []; UI.passKeep = keep;
+  const cnt = s => sizes && sizes[s] != null ? sizes[s] : cards.length, sp = AIDELAY > 0 ? Math.max(.35, AIDELAY / 650) : .35, D1 = 800 * sp;
+  const packet = (w, n) => { const el = h('div.pkt'); el.style.cssText = 'left:0;top:0;width:' + w + 'px;height:' + Math.round(w * 1.2) + 'px'; el.innerHTML = KIT.clocheImg({ w }); el.appendChild(h('b', String(n))); document.body.appendChild(el); keep.push(el); return el; };
+  const at = (p, w, s) => 'translate(' + (p.x - w / 2) + 'px,' + (p.y - w * .6) + 'px) scale(' + (s || 1) + ')';
+  UI.fast = false; snd('pass');
   if (PX.on) for (const o of [...PX.objs.values()]) if (o.kind === 'card' && !o.detached) pxKill(o);
   belt.style.visibility = 'hidden';
-  const jobs = [], to = avR(nx), from = avR(pv), sp = spd(), keep = [];
-  const tag = (txt, x, y) => { const t = h('div.ptag', txt); t.style.left = Math.round(x) + 'px'; t.style.top = Math.round(y) + 'px'; document.body.appendChild(t); keep.push(t); };
-  if (to && cards.length) tag('→ ' + pname(nx), bw.left + 10, bw.top + 4);
+  say('Hands pass|' + (me ? 'You pass ' + dishes(cnt(f)) + ' to ' + pname(nx) + '.' : 'Every hand moves one diner on.'));
+  const to = avR(nx), from = avR(pv), jobs = [];
   cards.forEach((b, k) => {
-    const r = b.getBoundingClientRect(), id = b.dataset.id;
-    const c = h('div.flyc.pass'); c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
-    c.appendChild(id != null ? cardNode(tkey(+id), Math.round(r.width)) : backN(Math.round(r.width))); document.body.appendChild(c); keep.push(c);
-    const ex = bw.left + 6 - r.left, kf = [{ transform: 'none' }, { transform: 'translate(' + ex + 'px,0) rotate(-4deg)', offset: .5 }];
-    if (to) kf.push({ transform: 'translate(' + (to.x - (r.left + r.width / 2)) + 'px,' + (to.y - (r.top + r.height / 2)) + 'px) scale(' + Math.max(.2, 30 / r.width) + ')', opacity: .9 });
-    else kf.push({ transform: 'translate(' + (ex - r.width * 1.5) + 'px,0)', opacity: 0 });
-    jobs.push(anim(c, kf, { duration: 700 * sp, easing: 'ease-in-out', delay: k * 40 * sp, fill: 'both' }));
+    const r = b.getBoundingClientRect(), id = b.dataset.id, c = h('div.flyc.pass'); c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    c.appendChild(id != null ? plateN(tkey(+id), Math.round(r.width)) : backN(Math.round(r.width))); document.body.appendChild(c); keep.push(c);
+    const end = to ? 'translate(' + (to.x - (r.left + r.width / 2)) + 'px,' + (to.y - (r.top + r.width / 2)) + 'px) scale(' + Math.max(.2, 34 / r.width) + ')' : 'translate(-60vw,0)';
+    jobs.push(anim(c, [{ transform: 'none', opacity: 1 }, { transform: end, opacity: 1, offset: .92 }, { transform: end, opacity: 0 }], { duration: D1, easing: 'cubic-bezier(.45,0,.2,1)', delay: k * 30 * sp, fill: 'both' }));
   });
-  // every other hand moves one seat on
-  for (let s = 0; s < np; s++) {
-    if (s === f || s === pv && np > 1) continue;
-    const a = avR(s), b = avR((s + 1) % np); if (!a || !b) continue;
-    const el = h('div.pkt'); el.innerHTML = KIT.backSVG({ w: 34 }); el.appendChild(h('b', String(sizes ? sizes[s] : ''))); el.style.left = '0'; el.style.top = '0'; document.body.appendChild(el); keep.push(el);
-    jobs.push(anim(el, [{ transform: 'translate(' + (a.x - 17) + 'px,' + (a.y - 24) + 'px) scale(.6)', opacity: 0 }, { transform: 'translate(' + (a.x - 17) + 'px,' + (a.y - 24) + 'px)', opacity: 1, offset: .15 }, { transform: 'translate(' + (b.x - 17) + 'px,' + (b.y - 24) + 'px)', opacity: 1, offset: .85 }, { transform: 'translate(' + (b.x - 17) + 'px,' + (b.y - 24) + 'px) scale(.6)', opacity: 0 }], { duration: 780 * sp, easing: 'ease-in-out', delay: 150 * sp, fill: 'both' }));
+  for (let s = 0; s < np; s++) {   // the other diners' hands move at the same time
+    if (s === f || s === pv && me) continue; const a = avR(s), b = avR((s + 1) % np); if (!a || !b) continue; const w = 40;
+    jobs.push(anim(packet(w, cnt(s)), [{ transform: at(a, w), opacity: 1 }, { transform: at(b, w), opacity: 1, offset: .92 }, { transform: at(b, w), opacity: 0 }], { duration: D1, easing: 'ease-in-out', fill: 'both' }));
   }
-  // the next hand comes to you from the previous diner, onto the right end of the belt
-  if (from && np > 1) {
-    const hw = cards[0] ? cards[0].getBoundingClientRect().width : 60, tx = bw.right - hw - 10, ty = bw.bottom - hw * 1.4 - 8;
-    const el = h('div.pkt.in'); el.style.width = hw + 'px'; el.style.height = Math.round(hw * 1.4) + 'px'; el.innerHTML = KIT.backSVG({ w: Math.round(hw) }); el.appendChild(h('b', String(sizes ? sizes[pv] : ''))); el.style.left = '0'; el.style.top = '0'; document.body.appendChild(el); keep.push(el);
-    tag(pname(pv) + ' →', bw.right - 10, bw.top + 4); keep[keep.length - 1].classList.add('r');
-    jobs.push(anim(el, [{ transform: 'translate(' + (from.x - hw / 2) + 'px,' + (from.y - hw * .7) + 'px) scale(.4)', opacity: 0 }, { transform: 'translate(' + (from.x - hw / 2) + 'px,' + (from.y - hw * .7) + 'px) scale(.5)', opacity: 1, offset: .2 }, { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(1)', opacity: 1 }], { duration: 700 * sp, easing: 'cubic-bezier(.3,.1,.3,1)', delay: 350 * sp, fill: 'both' }));
-  }
-  UI.passKeep = keep;
-  await Promise.all(jobs);
+  await Promise.all(jobs); keep.splice(0).forEach(e => e.remove()); await hold(400);
+  if (!me || !from || np < 2) return;
+  UI.fast = false; say('Hands pass|' + pname(pv) + ' passes ' + dishes(cnt(pv)) + ' to you.');
+  const w = Math.min(120, Math.round(bw.height * .5)), mid = { x: bw.left + bw.width / 2, y: bw.top + bw.height / 2 };
+  await anim(packet(w, cnt(pv)), [{ transform: at(from, w, .35) }, { transform: at(mid, w) }], { duration: D1, easing: 'cubic-bezier(.3,.1,.2,1)', fill: 'both' });
+  if (pxRM()) { const e = keep[keep.length - 1]; if (e) e.style.transform = at(mid, w); }
+  await hold(450);
 }
 function passDone() {
   const b = $('#belt'); if (b) b.style.visibility = '';

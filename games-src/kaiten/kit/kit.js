@@ -424,17 +424,18 @@ const doc = typeof document !== 'undefined' ? document : null;
 const CAPS = { tempura: 'pair = 5', sashimi: 'set of 3 = 10', dumpling: '1, 3, 6, 10, 15|for 1-5 buns', roll1: 'most 6 / 2nd 3', roll2: 'most 6 / 2nd 3', roll3: 'most 6 / 2nd 3', salmon: '2 points', squid: '3 points', egg: '1 point', wasabi: 'next nigiri x3', chop: 'swap for 2 cards', pudding: 'game end +6 / -6' };
 
 function textLine(txt, x, y, fs, avail, col, weight) {
-  const tl = Math.min(avail, txt.length * fs * 0.6);
-  return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-family="${FONT}" font-weight="${weight || 800}" font-size="${f1(fs)}" fill="${col || INK}" textLength="${f1(tl)}" lengthAdjust="spacingAndGlyphs">${esc(txt)}</text>`;
+  const nat = txt.length * fs * 0.54, fit = nat > avail;   // squeeze only when the natural width does not fit
+  const adj = fit ? ` textLength="${f1(avail)}" lengthAdjust="spacingAndGlyphs"` : '';
+  return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-family="${FONT}" font-weight="${weight || 800}" font-size="${f1(fs)}" fill="${col || INK}"${adj}>${esc(txt)}</text>`;
 }
 // card geometry (px). Shared by cardSVG and the UI via KKKit.cardLayout(w)
 function layout(w) {
-  const H = Math.round(w * 1.4), fs = Math.max(13, Math.min(w * 0.115, 26));
+  const H = Math.round(w * 1.4), fs = Math.max(14, Math.min(w * 0.115, 26));
   const full = TYPES.roll1.name.length * fs * 0.6 > w * 0.84;       // longest name does not fit on one line
   const lines = full ? 2 : 1, cap = w >= 170;
   const chH = lines * fs * 1.1 + fs * 0.6 + (cap ? fs * 0.95 : 0), pad = Math.max(2, w * 0.035);
-  const y0 = H - chH - pad, yTop = pad * .8, yBot = y0 + chH * .22, D = Math.min(w * 0.94, yBot - yTop);
-  return { w, H, fs, lines, cap, chH, pad, y0, D, cx: w / 2, cy: yTop + D / 2, rb: Math.max(12, w * 0.15) };
+  const y0 = H - chH - pad, yTop = pad * .8, yBot = y0 + chH * .22, bare = w < 64, D = Math.min(w * 0.94, bare ? w : H - chH * .72 - yTop);   // a very small dish is the plate alone: its name stands beside it
+  return { w, H, fs, lines, cap, chH, pad, y0, D, bare, cx: w / 2, cy: bare ? H / 2 : yTop + D / 2, rb: Math.max(12, w * 0.15) };
 }
 
 // --- rule badge: coaster with the rule icon (iconSVG body comes from p5 via K.iconBody)
@@ -457,18 +458,12 @@ function cardSVG(type, o) {
   if (o.standalone) s += K.defs();
   // painted art (KKKit.setArt): the illustration replaces the vector plate; part:'mat'|'top' draws only the layers under / over it
   const ak = type === 'wasabi' && (o.on || o.variant === 'nigiri') ? 'wasabi-nigiri' : type, art = !o.vector && K.ART[ak];
-  if (o.part !== 'top') {
-  // shadow + mat
-  s += `<rect x="${f1(w * .02)}" y="${f1(w * .035)}" width="${w - w * .02}" height="${H - w * .035}" rx="${f1(rx)}" fill="#2a120c" opacity=".25"/>`;
-  s += `<rect x=".8" y=".8" width="${f1(w - 1.6)}" height="${f1(H - 1.6)}" rx="${f1(rx)}" fill="${matc}" stroke="${INK}" stroke-width="${f1(Math.max(1.2, w * .014))}"/>`;
-  s += `<rect x=".8" y=".8" width="${f1(w - 1.6)}" height="${f1(H - 1.6)}" rx="${f1(rx)}" fill="url(#kk-weave)"/>`;
-  s += `<rect x="${f1(w * .04)}" y="${f1(w * .04)}" width="${f1(w * .92)}" height="${f1(H - w * .08)}" rx="${f1(rx * .7)}" fill="none" stroke="${mix(T.c, '#ffffff', .1)}" stroke-width="${f1(Math.max(1, w * .011))}" stroke-dasharray="${f1(w * .03)} ${f1(w * .025)}" opacity=".6"/>`;
-  s += `<path d="M${f1(rx)} ${f1(w * .018)}H${f1(w - rx)}" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>`;
-  }
+  // no placemat: a dish is the same round painted plate everywhere (part 'mat' is an empty svg)
   if (o.part === 'mat') return s + '</svg>';
   // plate + food
   if (!o.part) { if (art) { const D2 = Ly.D * 1.1; s += `<image href="${art}" x="${f1(Ly.cx - D2 / 2)}" y="${f1(Ly.cy - D2 / 2)}" width="${f1(D2)}" height="${f1(D2)}"/>`; }
   else s += `<g transform="translate(${f1(Ly.cx)} ${f1(Ly.cy)}) scale(${f1(k)})">${K.plateBase(type)}<g${fx === 'none' ? '' : ` filter="url(#kk-fx-${fx})"`}>${K.foodArt(type, o)}</g></g>`; }
+  if (Ly.bare) return s + '</svg>';
   // name chit
   const cx0 = w * .075, cw = w - 2 * cx0, cr = Math.max(3, w * .035);
   const capT = Ly.cap ? String(CAPS[type] || '').split('|') : [], capX = capT.length > 1 ? Ly.fs * .82 * 1.1 : 0, cy0 = Ly.y0 - capX, cH = Ly.chH + capX;   // a two-line caption makes the chit a line taller
@@ -481,8 +476,6 @@ function cardSVG(type, o) {
   else s += textLine(T.name, w / 2, ty, fs, avail);
   if (Ly.cap) capT.forEach((t, i) => { s += textLine(t, w / 2, ty + fs * .98 + i * fs * .82 * 1.1, fs * .82, avail, darken(T.c, .55), 700); });
   s += '</g>';
-  // rule badge
-  s += badge(type, Ly.rb + w * .012, Ly.rb + w * .012, Ly.rb);
   if (o.selected) s += `<rect x="-1" y="-1" width="${w + 2}" height="${H + 2}" rx="${f1(rx + 1)}" fill="none" stroke="#ffc83a" stroke-width="${f1(Math.max(3, w * .04))}"/>`;
   if (o.dim) s += `<rect x=".8" y=".8" width="${f1(w - 1.6)}" height="${f1(H - 1.6)}" rx="${f1(rx)}" fill="#2a120c" opacity=".38"/>`;
   return s + '</svg>';
