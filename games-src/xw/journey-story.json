@@ -84,13 +84,13 @@
     "quill: Delivered: one lamp. Ten years late. Sign here. | quill>lamp",
     "castigan: Three thousand, six hundred and fifty-two days. | castigan!bow",
     "castigan: Go. All of you. I count you out, and I go last. | castigan!point",
-    "slate: I am the first one through! The fastest! The bravest! | +slate@60 slate!cheer",
+    "slate: I am the first one through! The fastest! The bravest! | -quill< +slate@50 slate!cheer",
     "mother: You are late. Sit down. | -castigan +mother@82 mother>pot",
     "slate(sad): Yes, Mum. | slate!hug",
     "brecken: One: I was wrong. There is no two. | -slate -mother +brecken@66",
     "knife: Range zero, Varro. That is a handshake. | -brecken +knife@64 knife!nod",
     "kael: Quiet job, she said. | kael!shrug",
-    "quill: There is another crate. This one ticks. | knife@84 quill>crate",
+    "quill: There is another crate. This one ticks. | +quill@50 knife@84 quill>crate",
     "kael(oh): No. ... What is in it? | kael!jump"
    ]
   }
@@ -111,7 +111,8 @@
    "close": "drill: One more shot and I had you. Mind the crate.",
    "big": "drill(oh): Is that thing fast! Mind the crate!",
    "lost": "drill: I won? Please do not tell anyone, they will expect it again.",
-   "bg": "station"
+   "bg": "station",
+   "after": "kael@20 drill@80"
   },
   "c2": {
    "foe": "slate",
@@ -144,7 +145,8 @@
    "close": "brecken: That was one rock too close, Varro.",
    "big": "brecken: One: good. Two: very good.",
    "lost": "brecken: The rocks do not move, Varro. You do. Again.",
-   "bg": "station"
+   "bg": "station",
+   "after": "kael@20 brecken@50 drill@80"
   },
   "n1": {
    "foe": "slate",
@@ -161,7 +163,9 @@
    "close": "quill: Arrived. One wing is late.",
    "big": "quill: Arrived early. There is no box for early.",
    "lost": "quill: Not delivered. That is a word I do not like. Again.",
-   "bg": "station"
+   "bg": "station",
+   "cast": "kael@20 quill@50 slate@80",
+   "after": "kael@20 quill@50 slate@80"
   },
   "c4": {
    "foe": "knife",
@@ -211,7 +215,8 @@
    "close": "nightjar(sad): So close. And still nobody waiting.",
    "big": "nightjar(oh): You two fly like one.",
    "lost": "nightjar: You flew alone, both of you. Try it together.",
-   "bg": "belt"
+   "bg": "belt",
+   "after": "kael@20 nightjar@80"
   },
   "n3": {
    "foe": "knife",
@@ -228,7 +233,9 @@
    "close": "knife: You left with smoke on every side. I counted.",
    "big": "knife(oh): Gone? With half an engine?",
    "lost": "knife(sad): That was not honest. Take the ship back. Again.",
-   "bg": "belt"
+   "bg": "belt",
+   "cast": "kael@20 quill@50 knife@80",
+   "after": "kael@20 knife@80"
   },
   "c6": {
    "foe": "hex",
@@ -262,7 +269,9 @@
    "close": "sorin: By one hair, Varro. Look out, the crate!",
    "big": "sorin(oh): Ten years, and nobody did that to me. Look out, the crate!",
    "lost": "sorin: You flew well. You turned too kindly. Again?",
-   "bg": "belt"
+   "bg": "belt",
+   "cast": "kael@20 quill@50 sorin@80",
+   "after": "kael@20 quill@50 sorin@80"
   },
   "c9": {
    "foe": "wailer",
@@ -279,7 +288,9 @@
    "big": "wailer: I HAVE NO WORDS!",
    "lost": "quill: The form says: courier must arrive. I did not. Again.",
    "bg": "wreck",
-   "pre": "r3"
+   "pre": "r3",
+   "cast": "kael@20 quill@50 wailer@80",
+   "after": "kael@20 quill@50 wailer@80"
   },
   "n4": {
    "foe": "varn",
@@ -328,7 +339,9 @@
    "close": "quill: Freighter returned. Bring glue.",
    "big": "tracker(oh): That thing can turn?",
    "lost": "tracker: Big target. Easy day. Turn sooner.",
-   "bg": "wreck"
+   "bg": "wreck",
+   "cast": "kael@20 quill@50 tracker@80",
+   "after": "kael@20 quill@50 tracker@80"
   },
   "c8": {
    "foe": "kira",
@@ -363,7 +376,8 @@
    "big": "joren(oh): You are angry. Not at me, I think.",
    "lost": "joren: Your head is not here. Mine would not be either.",
    "bg": "rift",
-   "pre": "r4"
+   "pre": "r4",
+   "after": "kael@20 brecken@50 joren@80"
   },
   "n8": {
    "foe": "tarn",
@@ -380,7 +394,9 @@
    "close": "quill: Arrived. I am holding the door on with my foot.",
    "big": "quill: Arrived. Not one scratch. I have checked twice.",
    "lost": "quill: Not returned. Not yet. Again.",
-   "bg": "rift"
+   "bg": "rift",
+   "cast": "kael@20 quill@50 tarn@80",
+   "after": "kael@20 quill@50 tarn@80"
   },
   "n9": {
    "foe": "slate",

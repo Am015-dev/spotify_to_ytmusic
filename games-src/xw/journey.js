@@ -12,7 +12,7 @@ window.NA_JOURNEY=(function(){
   const helmet=(w,m)=>{const h=HELM[w]||['#7b849b','#ffd36b'];return `<rect width="110" height="110" fill="#22304f"/><path d="M18 112V62Q18 16 55 16T92 62V112z" fill="${h[0]}"/><path d="M70 18Q92 26 92 62V112H78V60Q80 34 70 18z" fill="${INK}" opacity=".28"/><rect x="25" y="48" width="60" height="34" rx="16" fill="${INK}"/><rect x="28" y="51" width="54" height="28" rx="13" fill="${h[1]}"/><path d="${eye[m]||eye['']}" stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"/>${h[2]?mark[h[2]](h[0]):''}<path d="M42 94h26M46 101h18" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`};
   /* saves from the ten-chapter story: a new stop counts as passed when the old one behind it was already won, so everybody keeps their place */
   try{const k='gns-campaign-'+window.CAMPAIGN.game,p=JSON.parse(localStorage.getItem(k)||'null'),l=window.CAMPAIGN.chapters;
-    if(p&&p.ch){let far=false;for(let i=l.length-1;i>=0;i--){const id=l[i].id,b=p.ch[id]&&p.ch[id].beaten;if(id[0]==='c')far=!!b;else if(far&&!b)p.ch[id]={beaten:true,stars:0,best:null,tries:0,losses:0,easy:false}}localStorage.setItem(k,JSON.stringify(p))}}catch(e){}
+    if(p&&p.ch){let far=false;for(let i=l.length-1;i>=0;i--){const id=l[i].id,b=p.ch[id]&&p.ch[id].beaten;if(id[0]==='c')far=!!b;else if(far&&!b)p.ch[id]={beaten:true,passed:true,stars:0,best:null,tries:0,losses:0,easy:false}}localStorage.setItem(k,JSON.stringify(p))}}catch(e){}
   let n=0;
   /* the pod in a box of 130 x 160; face = what is behind the glass, drawn 110 wide */
   function pod(w,face){const c=LOOK[w]||THEIRS,id='npod'+(++n);
