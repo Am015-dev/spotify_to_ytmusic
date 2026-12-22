@@ -111,7 +111,7 @@ function titleEl() {
       h('div.tsec',
         firstTime() ? null : h('button.tsb', { 'data-lessons-open': '1', type: 'button' }, 'Lessons'),   // never lost after the first visit
         h('button.tsb', { 'data-a': 'play', type: 'button' }, firstTime() ? 'More options' : 'Options'),
-        h('button.tsb', { 'data-a': 'story', type: 'button' }, 'Story'),
+        h('button.tsb', { 'data-a': 'story', type: 'button' }, 'Journey: ' + campLine()),
         h('button.tsb', { 'data-a': 'online', type: 'button' }, 'Online')))));
 }
 function charCard(c, o) {

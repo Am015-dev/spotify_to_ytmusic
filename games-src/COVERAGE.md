@@ -1,183 +1,260 @@
 # What is in, what is missing (made by scripts/coverage.py, do not edit by hand)
 
-Things and rules: how many are in with the published number and function. A box is complete only when nothing is left in the other columns.
+Things and rules: how many are in with the published number and function. A box is complete only when nothing is left in the other columns. Every thing and rule of a game: coverage/<game>.md.
 
 | Game | Box | Things in | Rules in | Part | Our own | Missing | Not public | State |
 |---|---|---|---|---|---|---|---|---|
+| sunglaze | The base game | 14 of 16 | 35 of 38 | 0 | 5 | 0 | 0 | incomplete |
+| sunglaze | Prism tiles (wild tiles promo) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
+| sunglaze | The two odd kilns and doubling chips | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
+| sunglaze | Glass-frame boards | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
+| sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
+| sunglaze | Two festival kilns (promo set) | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| sunglaze | Cosmetic extras | 0 of 2 | 0 of 1 | 0 | 1 | 2 | 0 | not started |
+| rampart-and-vine | The base box | 33 of 42 | 33 of 36 | 5 | 5 | 2 | 0 | incomplete |
+| rampart-and-vine | River (first set) | 4 of 5 | 3 of 7 | 4 | 0 | 0 | 1 | incomplete |
+| rampart-and-vine | Taverns and basilicas | 0 of 8 | 5 of 8 | 10 | 1 | 0 | 0 | incomplete |
+| rampart-and-vine | Merchants and masons | 0 of 8 | 6 of 12 | 11 | 1 | 1 | 1 | incomplete |
+| rampart-and-vine | Crown and outlaw | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
+| rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | The wyrm and the lady | 0 of 7 | 0 of 13 | 0 | 0 | 20 | 0 | not started |
+| rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | Watch keeps and hostages | 0 of 3 | 0 of 6 | 0 | 0 | 9 | 0 | not started |
+| rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Abbeys and reeves | 0 of 5 | 0 of 12 | 0 | 0 | 17 | 0 | not started |
+| rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
+| rampart-and-vine | Underpasses (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Spans, keeps and market auctions | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| rampart-and-vine | Field signs (first set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | The fever (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| rampart-and-vine | Jubilee festival | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | The shadow helper | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | The schoolhouse | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Gliders | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Royal messengers | 0 of 3 | 0 of 12 | 0 | 0 | 15 | 0 | not started |
+| rampart-and-vine | River crossings by ferry | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Buried silver-and-gold | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | The two spellcasters | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Toll thieves | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Field signs (second set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Camped armies | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Hills, flocks and vineyards | 0 of 10 | 0 of 13 | 0 | 0 | 23 | 0 | not started |
+| rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | City festival promo | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| rampart-and-vine | Lookout towers | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | The big tent | 0 of 12 | 0 of 9 | 0 | 0 | 21 | 0 | not started |
+| rampart-and-vine | Fair-city markets | 0 of 2 | 0 of 1 | 0 | 0 | 1 | 2 | not started |
+| rampart-and-vine | Orchards | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |
+| rampart-and-vine | Peasant risings | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Gift cards | 0 of 2 | 0 of 5 | 0 | 0 | 6 | 1 | not started |
+| rampart-and-vine | Way markers | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
+| rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | cauldron-fair | The base game | 28 of 30 | 27 of 29 | 1 | 2 | 0 | 1 | incomplete |
 | cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
 | cauldron-fair | The Hedge Aunts | 0 of 17 | 0 of 29 | 0 | 0 | 46 | 0 | not started |
 | cauldron-fair | The Night Distillers | 0 of 10 | 0 of 18 | 0 | 1 | 26 | 1 | not started |
-
-## cauldron-fair
-
-### The base game (2018, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Pots (player boards), front side with 54 spaces | 4 | 4 | in | BOOK, PHOTO |
-| Pots, back side with the row of test tubes: an empty glass and 12 rewards | 4 | 4 | in | BOOK, PHOTO |
-| Bags | 4 | 4 | in | BOOK |
-| Flasks (full and empty side) | 4 | 4 | in | BOOK |
-| Droplets (4 of them for the test-tube side) | 8 | 8 | in | BOOK |
-| Rat stones | 4 | 4 | in | BOOK |
-| Score markers | 4 | 4 | in | BOOK |
-| 0/50 seals (a second lap on the score track) | 4 | 4 | in: our score is a number; it goes past 50 by itself | BOOK |
-| Score track of 50 spaces with 23 rat tails, and the day lamps 1 to 9 | 1 | 1 | in | PHOTO |
-| Day marker | 1 | 1 | in | BOOK |
-| Rubies | 20 | 20 | in: the book gives no rule for running out, so ours do not run out | BOOK |
-| Bonus die: 6 faces, 5 of them known (1 point, 2 points, ruby, droplet, orange chip) | 6 | 5 | not public: which face is there twice is printed nowhere; searched: the rule books of 2018 and 2024 in English and German, three rules sites, two fan programs (both guess, and differently). We repeat 1 point. | BOOK |
-| White chips: 20 x 1, 8 x 2, 4 x 3 | 32 | 32 | in | BOOK, PHOTO |
-| Orange chips: 20 x 1 | 20 | 20 | in | PHOTO |
-| Green chips: 15 x 1, 10 x 2, 13 x 4 | 38 | 38 | in | PHOTO |
-| Blue chips: 14 x 1, 10 x 2, 10 x 4 | 34 | 34 | in | PHOTO |
-| Red chips: 12 x 1, 8 x 2, 10 x 4 | 30 | 30 | in | PHOTO |
-| Yellow chips: 13 x 1, 6 x 2, 10 x 4 | 29 | 29 | in | PHOTO |
-| Purple chips: 15 x 1 | 15 | 15 | in | PHOTO |
-| Black chips: 18 x 1 | 18 | 18 | in | PHOTO |
-| Spare white chips | 3 | 0 | ours: spares for lost cardboard; nothing gets lost here | BOOK |
-| Orange book | 1 | 1 | in | BOOK, PHOTO |
-| Black book: one page for 2 players, one for 3 and 4 | 2 | 2 | in | BOOK |
-| Green book pages, sets 1 to 4 | 4 | 4 | in | BOOK |
-| Blue book pages, sets 1 to 4 | 4 | 4 | in | BOOK |
-| Red book pages, sets 1 to 4 | 4 | 4 | in | BOOK |
-| Yellow book pages, sets 1 to 4 | 4 | 4 | in | BOOK |
-| Purple book pages, sets 1 to 4 | 4 | 4 | in | BOOK |
-| Fortune cards, whole day or end of the day (blue) | 11 | 11 | in: two of the 24 are also seen in the book pictures; the other texts come from one public transcription | LIST |
-| Fortune cards, at once (purple) | 13 | 13 | in: as above | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: bag of 9 chips, droplet on 0, full flask, 1 ruby |  | in | rules-test.js: start: bag 4xW1 |
-| Fortune card first; purple at once, blue all day; yellow and purple chips only once their book is out |  | in | rules-test.js: card Fork in the Road |
-| Rats from day 2: tails between you and the leader; tied leaders get none; the stone goes past the droplet |  | in | rules-test.js: rats start on round 2 |
-| Rat tails hang after 1, 4, 7, 10, 12 and every even number up to 48, again on each lap |  | in | rules-test.js: rat tail |
-| A chip goes as many spaces on as its number; gaps stay empty; the first one after droplet or rat |  | in | rules-test.js: a chip is placed as many spaces |
-| White above 7 explodes; the last chip stays; no more drawing; powers and cards still count |  | in | rules-test.js: white chips adding to exactly 7 |
-| Draw or stop after every chip; an empty bag stops you |  | in | rules-test.js: must draw before stopping |
-| Blue, red, yellow act when drawn; every power may be passed up |  | in | rules-test.js: pass up an action |
-| Flask: the last chip, if white, goes back; once until refilled; not after an explosion |  | in | rules-test.js: flask puts the last white chip back |
-| Scoring space is the one after the last chip, exploded or not |  | in | rules-test.js: scoring space is the space after the last chip |
-| A: the die for the furthest pot that did not explode; same space, all roll; everyone on the last space rolls |  | in | rules-test.js: bonus die: only the non-exploded |
-| B: black, green, purple powers in turn order |  | in | rules-test.js: black chip, 2 players |
-| C: a ruby on the scoring space, exploded or not |  | in | rules-test.js: rubies from the scoring space |
-| D and E: points and shopping; an exploded pot takes only one of them |  | in | rules-test.js: an exploded player does not roll |
-| E: 1 or 2 chips of different colours, the rest of the coins is lost, sold out is sold out |  | in | rules-test.js: buying rules |
-| F: 2 rubies a droplet step, as often as you like; 2 rubies refill the flask |  | in | rules-test.js: rubies: 2 buy a droplet step |
-| The last space: 15 points and 35 coins |  | in | rules-test.js: track values |
-| Yellow book from day 2, purple book from day 3, one more white 1 before day 6 |  | in | rules-test.js: round 6 adds a white 1 |
-| The start player moves on clockwise every day |  | in | rules-test.js: start player passes clockwise |
-| Last day: everybody shows draw or stop together |  | in | rules-test.js: day 9 (Stir!) |
-| End: 5 coins or 2 rubies are 1 point |  | in | rules-test.js: last round: no shop |
-| Most points win; tie: the fuller pot of the last day; still tied: shared |  | in | rules-test.js: tie on points |
-| Test-tube side: every droplet step may go to either droplet, the glass pays at once |  | in | rules-test.js: tubes: a fortune step asks |
-| Sets 1 to 4, or a free mix of books |  | part: sets 1 to 4 and a random mix can be chosen; picking each book by hand is not on the options page yet | rules-test.js: random book sets |
-| Purple book 3 counts by the number printed on the space of the chip |  | in | rules-test.js: purple set 3 |
-| Green book 3: whites exactly 7, then the last chip moves on by all green numbers |  | in: the small book picture of 2024 words it as "green counts double"; we follow the long text of the same rule book | rules-test.js: green set 3 |
-| Card with a second start after 5 chips: also when the pot exploded within them |  | in | rules-test.js: Do-Over |
-| Card that lets you place one of 5 chips after stopping: no risk, no power |  | in | rules-test.js: card Peek and Pick |
-| Days 1 to 8 may also be drawn together |  | ours: a wish of the table; ours does it on the last day only |  |
-
-### The Exchange Rack (2018, not built): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Rack of glasses in the middle of the table, 2 parts, 2 sides | 2 | 0 | missing | LIST |
-| Numbers on the rack: first side 15 (start) down to 2 (end), second side starts at 12 | 2 | 0 | not public: only the first and last number of one side and the start of the other are public; searched: a shop page with the rules, a rules summary, the big game catalogue (refuses automatic reading) | LIST, FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| A droplet step moves the droplet in the pot | adds: or a second droplet of yours one glass to the right on the shared rack | missing |  |
-| Pots may be used on either side | exception: only with the front side of the pots: the test tubes and the rack use the same second droplet | missing |  |
-| End scoring: coins and rubies | adds: side 1: add all numbers of your chips, white too, divide by the number of your glass, that many points more | missing |  |
-| Shopping buys chips only | adds: side 2: coins also buy points, at the price of your glass | missing |  |
-
-### The Hedge Aunts (2019, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Fifth player: pot, bag, flask, 2 droplets, score marker, rat stone, seal | 1 | 0 | missing | BOOK |
-| White chips for the fifth bag: 5 x 1, 2 x 2, 1 x 3 | 8 | 0 | missing | LIST |
-| Red chips: 6 x 1, 5 x 2, 5 x 4 | 16 | 0 | missing | LIST |
-| Yellow chips: 6 x 1, 5 x 2, 5 x 4 | 16 | 0 | missing | LIST |
-| Green chips: 10 x 1, 5 x 2, 5 x 4 | 20 | 0 | missing | LIST |
-| Blue chips: 8 x 1, 5 x 2, 5 x 4 | 18 | 0 | missing | LIST |
-| Purple chips: 8 x 1 | 8 | 0 | missing | LIST |
-| Black chips: 8 x 1 | 8 | 0 | missing | LIST |
-| Orange chips: 12 x 1 and 20 x 6 | 32 | 0 | missing | LIST |
-| Chips of the new teal colour, no number | 25 | 0 | missing: the split by colour adds up to 151, the book says 153: two chips are not explained anywhere | LIST |
-| Rubies | 20 | 0 | missing | BOOK |
-| Witch cards, 4 of each of 3 kinds | 12 | 0 | missing | BOOK, PHOTO |
-| Witch pennies, 3 colours for 5 players | 15 | 0 | missing | BOOK |
-| Overflow bowls | 5 | 0 | missing | BOOK, PHOTO |
-| Books: orange with the 6-chip (3 and 22) | 1 | 0 | missing | PHOTO |
-| Book pages set 5 and 6: blue 8/15/19 and 5/10/18, red 6/11/18 and 7/11/17, yellow 10/14/20 and 8/12/18, green 5/9/16 and 4/8/14, purple 9 and 16, black 10 and 9 | 12 | 0 | missing | BOOK, PHOTO |
-| Book pages for the teal chip: 8 and 10 | 2 | 0 | missing | BOOK, PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| 2 to 4 players | replaces: 2 to 5 players | missing |  |
-| Set-up | adds: each player also takes 3 pennies (one of each colour) and a bowl; one witch of each kind is turned up, the others go back | missing |  |
-| Orange book: only a 1-chip | replaces: the new orange book also sells a 6-chip; orange chips can never be upgraded | missing |  |
-| Four sets of books, black always the same | adds: sets 5 and 6 too, each with its own black page | missing |  |
-| Colours: seven | adds: the teal chip is an eighth colour with its own book and no number | missing |  |
-| Powers come from chips and cards | adds: a penny calls the witch of its colour, once a game each; 1, 2 or all 3 in one day | missing |  |
-| The flask cannot undo an explosion | exception: silver 1: with a full flask the exploding white chip goes back; draw on or stop | missing |  |
-| Draw one chip at a time | exception: silver 2: draw 6, place any of them in any order with their powers, the rest go back; on the last day the others wait | missing |  |
-| White chips stay | exception: silver 3: before an explosion, one or both of the last 2 white chips go back, gaps stay | missing |  |
-| An exploded pot: no die, points or shopping | exception: silver 4: die, points and shopping as if it had not exploded | missing |  |
-| Shopping phase | adds: bronze 1: the last 2 chips, or any one chip, go up one size (not orange, not chips just bought); also after choosing points | missing |  |
-| Coins of the space | exception: bronze 2: double, also for points on the last day | missing |  |
-| At most 2 chips, different colours | exception: bronze 3: one of the chips just bought a second time, free | missing |  |
-| Coins of the space | exception: bronze 4: 2 more for every ruby you own; you keep the rubies | missing |  |
-| Points phase | adds: gold 1: points for colours in the pot without white: 1 to 4 = 3, 5 = 4, 6 = 7, 7 = 10, 8 = 14; also after choosing to shop | missing |  |
-| Points phase | adds: gold 2: 2 points for every coloured 2, 4 or 6, purple and teal chip still in the bag; also after choosing to shop | missing |  |
-| A ruby space gives 1 ruby | exception: gold 3: as many rubies as the points on the space; instead of the card that gives an extra ruby, not on top | missing |  |
-| 2 rubies for a droplet step or the flask | exception: gold 4: 1 ruby each this evening | missing |  |
-| End scoring | adds: an unused penny is 2 points | missing |  |
-| A full pot: more chips are only stacked on the last space | replaces: they go into the bowl: half of their sum, rounded down, as points; no powers there, white still counts; a power for the next chip is lost | missing |  |
-| Blue powers | adds: set 5: points equal to its number if at least that many orange chips are in the pot. Set 6: a ruby for every white 1 among the last 1, 2 or 4 chips | missing |  |
-| Red powers | adds: set 5: moves as far as the highest red in the pot. Set 6: draw one more chip and set it aside; it must be placed this day, before or after the stop, even after an explosion | missing |  |
-| Yellow powers | adds: set 5: draw another chip, add its number (teal counts 1), put it back. Set 6: pay exactly 1 ruby for 3 more spaces | missing |  |
-| Green powers | adds: set 5: one chip of the pot, not bigger than the green one, starts the next day in the pot with its power. Set 6: roll the die once for each last or next-to-last green | missing |  |
-| Purple powers | adds: set 5: add the points printed under the purple chips and shop for that sum, apart from the normal shopping; last day 5 to 1. Set 6: points equal to the number on the next chip | missing |  |
-| Black powers | replaces: set 5: a bought or gained black chip goes into the bag on your left and you move the droplet; a ruby for each black chip your left neighbour draws, and the neighbour gets one if it is last or next-to-last. Set 6: furthest black chip a droplet step, second a ruby, ties all | missing |  |
-| Teal powers | adds: first page: rat stone spaces plus 1, at most 4. Second page: number and power of the last coloured chip, or 1 | missing |  |
-| Cards that upgrade a chip | exception: never orange | missing |  |
-| Test-tube side | combination: "your droplet" in the new books means either droplet | missing |  |
-
-### The Night Distillers (2020, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Distilling boards, spaces 0 to 10 | 5 | 0 | missing | BOOK, PHOTO |
-| Essence markers | 5 | 0 | missing | BOOK |
-| Patient tokens | 8 | 0 | missing | BOOK |
-| Patient sheets | 8 | 0 | missing | BOOK, PHOTO |
-| Essence cards, 4 for each player, two-sided: 8 patients, 10 glasses each | 20 | 0 | missing: all glasses are readable; the prices on the last patient (3 4 5 6 7 8 10 12 14) come from a small picture | PHOTO |
-| Teal book pages: 11, 16, 10, 12 | 4 | 0 | missing | BOOK, PHOTO |
-| Teal chips | 30 | 0 | missing | BOOK |
-| White chips: 25 x 1, 10 x 2, 5 x 3 | 40 | 0 | ours: the book: they only replace worn chips; nothing wears out here | BOOK |
-| Fortune cards readable in public pictures | 3 | 0 | missing | PHOTO |
-| Fortune cards with a text that is not public | 17 | 0 | not public: only the 20 titles are public (10 purple, 10 blue); searched: rule book, three rules sites, two German forums, card compendium, review pictures | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: 3 of 8 patients are drawn; each player picks one of them (the same one is allowed) and lays its essence card on the board | missing |  |
-| Fortune deck of 24 | adds: 20 more cards; those with a hat only with x2, those with a flask only with x3, the others also with the base game alone | missing |  |
-| Colours: seven | adds: a teal book is chosen, any page with any set | missing |  |
-| After brewing comes the scoring | adds: first the essence phase for everybody, exploded or not: marker to 0, then one space for each colour in the pot without white, one for whites exactly 7, one for each exploded neighbour (2 players: at most one) | missing |  |
-| A lower space | adds: you may stop on any lower space before you take the bonus | missing |  |
-| Bonus of a glass | adds: points at once; a rat stone is 1 space more next day; both on top of the patient | missing |  |
-| Last day | exception: no bonus: 1 point for every space reached | missing |  |
-| Patient 1 | adds: next day draw 2 to 10 chips first, whites go back, the others lie open and may be placed instead of drawing; not after an explosion | missing |  |
-| Patient 2 | exception: at once draw 1 to 6 more chips into the pot with their powers; they cannot explode it | missing |  |
-| Patient 3 | adds: starts with one more orange 1; next day an orange chip may go to the next free ruby space for 2 essence | missing |  |
-| Patient 4 | adds: next day a white chip may move double for 2 essence or go back for 3; not the one that explodes | missing |  |
-| Patient 5 | adds: ten prizes: ruby, orange 1, a 1 becomes a 2, flask, red 1, 3 rubies, 2 die rolls, 2 droplet steps, a 1 becomes a 4, 4 die rolls | missing |  |
-| Patient 6 | adds: next day a chip on a ruby space may pay for 2 essence: 1 a ruby; 2 or black a die roll; 3 or purple a yellow 1; 4 or teal 3 points; not for red chips added after the stop | missing |  |
-| Patient 7 | adds: starts with one more blue 1 and red 1; next day coloured chips (not white, not teal) may go back for their number in essence | missing |  |
-| Patient 8 | adds: at once buy one more chip for 3 to 14 coins | missing |  |
-| Teal powers | adds: 1 space and 1 more essence each; or as many spaces as colours in the pot; or 1 space and a coloured chip may go back; or as many spaces as white in the pot, at least 1 | missing |  |
-| Red book 2 with patients 1, 2 and 6 | combination: red chips laid open are placed only after the stop; a red chip counts as one of the drawn chips; red chips added after the stop pay nothing | missing |  |
-| With x2 | combination: may be mixed; the book advises to learn this box alone first; 5 players then too | missing |  |
+| emberclimb | The base game | 44 of 58 | 100 of 131 | 41 | 4 | 0 | 0 | incomplete |
+| emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
+| emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
+| final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
+| final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
+| final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
+| final-approach | Rough Air | 0 of 42 | 0 of 23 | 0 | 0 | 63 | 2 | not started |
+| sands-of-qamar | The base game | 17 of 26 | 38 of 41 | 6 | 6 | 0 | 0 | incomplete |
+| sands-of-qamar | Three more djinns (promo cards) | 0 of 4 | 2 of 4 | 5 | 0 | 0 | 1 | incomplete |
+| sands-of-qamar | The Crafters | 13 of 21 | 6 of 18 | 19 | 1 | 0 | 0 | incomplete |
+| sands-of-qamar | The Cutpurses (mini box) | 0 of 3 | 1 of 17 | 17 | 0 | 2 | 0 | incomplete |
+| sands-of-qamar | Wonder Cities | 6 of 32 | 6 of 20 | 9 | 2 | 29 | 0 | incomplete |
+| gloamwar | The base game | 44 of 46 | 79 of 88 | 0 | 1 | 10 | 0 | incomplete |
+| gloamwar | The old oak (small set) | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
+| gloamwar | Keepers of the lamps | 0 of 14 | 0 of 26 | 0 | 0 | 40 | 0 | not started |
+| gloamwar | The hidden peoples | 0 of 14 | 0 of 17 | 0 | 0 | 30 | 1 | not started |
+| gloamwar | Straight to the Furnace (joke cards) | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| gloamwar | The fallen smithy | 4 of 6 | 8 of 10 | 2 | 0 | 2 | 0 | incomplete |
+| gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
+| gloamwar | The seeing glass (small set) | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
+| hollowbough | The base game | 68 of 77 | 210 of 223 | 12 | 10 | 0 | 0 | incomplete |
+| hollowbough | Old schemer cards | 0 of 5 | 0 of 4 | 0 | 0 | 8 | 1 | not started |
+| hollowbough | Fairground news cards | 0 of 9 | 0 of 3 | 0 | 0 | 11 | 1 | not started |
+| hollowbough | Renowned cards, first set | 0 of 12 | 0 of 7 | 0 | 0 | 18 | 1 | not started |
+| hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 0 | 78 | 0 | not started |
+| hollowbough | River box extras | 0 of 5 | 0 of 1 | 0 | 0 | 5 | 1 | not started |
+| hollowbough | The jubilee box | 0 of 46 | 0 of 19 | 0 | 0 | 63 | 2 | not started |
+| hollowbough | The mountain box | 0 of 57 | 0 of 13 | 0 | 0 | 69 | 1 | not started |
+| hollowbough | Mountain box extras | 0 of 6 | 0 of 1 | 0 | 0 | 6 | 1 | not started |
+| hollowbough | The railway box | 0 of 89 | 0 of 19 | 0 | 0 | 107 | 1 | not started |
+| hollowbough | The misty wood box | 0 of 92 | 0 of 28 | 0 | 0 | 117 | 3 | not started |
+| hollowbough | Collector table pieces | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
+| hollowbough | Give-away promo cards | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| kaiten-kitchen | The base game | 13 of 14 | 27 of 31 | 1 | 3 | 0 | 1 | incomplete |
+| kaiten-kitchen | Dipping Bowl promo | 0 of 1 | 0 of 10 | 0 | 0 | 6 | 5 | not started |
+| crown-city-smash | The base game | 11 of 14 | 30 of 38 | 8 | 2 | 0 | 1 | incomplete |
+| crown-city-smash | Gift cards of the first year | 0 of 11 | 0 of 1 | 0 | 0 | 12 | 0 | not started |
+| crown-city-smash | Secret powers | 0 of 11 | 0 of 10 | 16 | 0 | 5 | 0 | incomplete |
+| crown-city-smash | Costume Party | 0 of 7 | 0 of 7 | 5 | 1 | 7 | 1 | incomplete |
+| crown-city-smash | Cult pack | 0 of 4 | 0 of 6 | 4 | 0 | 6 | 0 | incomplete |
+| crown-city-smash | Spire pack | 0 of 4 | 0 of 6 | 6 | 0 | 4 | 0 | incomplete |
+| crown-city-smash | Curse pack | 0 of 5 | 0 of 7 | 10 | 0 | 2 | 0 | incomplete |
+| crown-city-smash | Rampage pack | 0 of 6 | 0 of 8 | 7 | 0 | 7 | 0 | incomplete |
+| crown-city-smash | Anniversary crate | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
+| crown-city-smash | Menace gauge | 0 of 4 | 0 of 5 | 6 | 0 | 3 | 0 | incomplete |
+| crown-city-smash | Mask pack | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
+| crown-city-smash | Brainjack | 0 of 12 | 0 of 9 | 19 | 0 | 1 | 1 | incomplete |
+| crown-city-smash | Stray gifts (later promo cards and monsters) | 0 of 6 | 0 of 1 | 0 | 0 | 3 | 4 | not started |
+| lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
+| lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
+| meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
+| meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
+| meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| meadowfold | Three-colour habitats (mini expansion) | 0 of 5 | 0 of 5 | 0 | 0 | 9 | 1 | not started |
+| meadowfold | Refuge tiles (module) | 0 of 5 | 0 of 16 | 0 | 0 | 18 | 3 | not started |
+| meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
+| meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
+| meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| doorkick-dungeon | The base box | 5 of 15 | 196 of 214 | 25 | 0 | 3 | 0 | incomplete |
+| doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 10 | 0 | 4 | 0 | incomplete |
+| doorkick-dungeon | Songs and Small Folk | 3 of 12 | 5 of 7 | 9 | 0 | 2 | 0 | incomplete |
+| doorkick-dungeon | Saddle Up | 2 of 12 | 9 of 16 | 10 | 0 | 7 | 0 | incomplete |
+| doorkick-dungeon | Wild Things | 4 of 13 | 10 of 18 | 9 | 0 | 8 | 0 | incomplete |
+| doorkick-dungeon | Beyond Level Ten | 0 of 3 | 0 of 17 | 0 | 0 | 20 | 0 | not started |
+| doorkick-dungeon | Shifting Cellars | 1 of 3 | 4 of 11 | 3 | 0 | 6 | 0 | incomplete |
+| doorkick-dungeon | Stacked Decks | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
+| doorkick-dungeon | Hooves and Scales | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
+| doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
+| ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Two more maps | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| ochre-horizon | The sister planet | 0 of 7 | 0 of 8 | 0 | 0 | 15 | 0 | not started |
+| ochre-horizon | Head start | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| ochre-horizon | Moon outposts | 0 of 7 | 0 of 6 | 0 | 0 | 13 | 0 | not started |
+| ochre-horizon | The council | 0 of 11 | 0 of 13 | 0 | 0 | 24 | 0 | not started |
+| ochre-horizon | Head start, second helping | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| ochre-horizon | The wide plain and the north sea | 0 of 7 | 0 of 5 | 0 | 0 | 12 | 0 | not started |
+| ochre-horizon | The north flats and the southern heights | 0 of 3 | 0 of 3 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Goals and prizes box | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| ochre-horizon | The lone rival | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
+| onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
+| perch-and-plume | The base game | 55 of 65 | 31 of 42 | 15 | 5 | 1 | 0 | incomplete |
+| perch-and-plume | Old World birds | 0 of 18 | 0 of 31 | 0 | 0 | 47 | 2 | not started |
+| perch-and-plume | Southern Isles | 0 of 18 | 0 of 36 | 0 | 0 | 50 | 4 | not started |
+| perch-and-plume | Eastern birds, pairs and big table | 0 of 24 | 0 of 23 | 0 | 0 | 44 | 3 | not started |
+| perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
+| perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
+| perch-and-plume | Learner pack | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| short-fuse | The base game | 93 of 101 | 34 of 41 | 0 | 11 | 0 | 4 | incomplete |
+| short-fuse | Extra job A: marked reds (job 67) | 1 of 2 | 0 of 5 | 0 | 0 | 6 | 0 | incomplete |
+| short-fuse | Three pencil jobs (68-70) | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| short-fuse | Pair job for two (71) | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
+| short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
+| short-fuse | Upright wires and end wires kit | 0 of 19 | 0 of 15 | 0 | 0 | 23 | 11 | not started |
+| stitchwise | The base game | 9 of 16 | 21 of 23 | 3 | 6 | 0 | 0 | incomplete |
+| stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
+| stitchwise | The small ribbon card (promo) | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
+| stitchwise | The paper rival (solo cards) | 0 of 6 | 0 of 27 | 0 | 0 | 30 | 3 | not started |
+| thornbound | The base game | 17 of 29 | 19 of 37 | 5 | 0 | 25 | 0 | incomplete |
+| thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
+| thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| thornbound | Promo cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
+| tidewake | The base game | 6 of 8 | 27 of 31 | 0 | 4 | 0 | 2 | incomplete |
+| tidewake | Deepwater Perils | 5 of 6 | 36 of 37 | 0 | 1 | 0 | 1 | incomplete |
+| twin-thrones | The base game | 29 of 32 | 48 of 48 | 0 | 3 | 0 | 0 | incomplete |
+| twin-thrones | The far-row wonder (small gift card) | 0 of 2 | 0 of 2 | 0 | 0 | 3 | 1 | not started |
+| twin-thrones | The set-aside wonder (small gift card) | 0 of 2 | 0 of 3 | 0 | 0 | 4 | 1 | not started |
+| twin-thrones | The High Gods | 0 of 31 | 0 of 24 | 0 | 0 | 55 | 0 | not started |
+| twin-thrones | Two picture variants of wonders (small gift cards) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
+| twin-thrones | The Assembly | 0 of 40 | 0 of 29 | 0 | 0 | 68 | 1 | not started |
+| twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| vale-of-banners | The base game (first edition) | 23 of 26 | 63 of 64 | 3 | 0 | 0 | 1 | incomplete |
+| vale-of-banners | More estates | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| vale-of-banners | Four odd tiles | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| vale-of-banners | Contest estate one | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| vale-of-banners | Boundary stones | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
+| vale-of-banners | Pale halls | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| vale-of-banners | Waystations | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
+| vale-of-banners | Contest estate two | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| vale-of-banners | Pedlar's road | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| vale-of-banners | Two against two on one estate | 0 of 3 | 1 of 7 | 3 | 2 | 4 | 0 | incomplete |
+| vale-of-banners | Lone steward | 0 of 2 | 3 of 12 | 1 | 0 | 9 | 1 | incomplete |
+| vale-of-banners | Crests | 0 of 1 | 0 of 22 | 0 | 0 | 23 | 0 | not started |
+| vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
+| vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
+| vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
+| via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
+| via-tessera | Two northern maps | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
+| via-tessera | Salt and forum | 0 of 12 | 0 of 14 | 0 | 0 | 26 | 0 | not started |
+| via-tessera | Two western maps | 0 of 5 | 0 of 5 | 0 | 0 | 10 | 0 | not started |
+| via-tessera | Eight more forum tiles | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| via-tessera | Great river and bull island | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
+| via-tessera | Partners | 0 of 9 | 0 of 16 | 0 | 0 | 24 | 1 | not started |
+| via-tessera | Fish market | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
+| via-tessera | Lone rival | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
+| via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
+| via-tessera | Ships only | 0 of 4 | 0 of 5 | 0 | 0 | 9 | 0 | not started |
+| vinegrave | The base game | 15 of 22 | 115 of 126 | 15 | 3 | 0 | 0 | incomplete |
+| vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
+| vinegrave | Two solo add-ons: crew goals and fierce crew | 0 of 2 | 0 of 11 | 0 | 0 | 13 | 0 | not started |
+| vinegrave | Leaders and two temples | 0 of 19 | 0 of 40 | 0 | 0 | 57 | 2 | not started |
+| vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
+| vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
+| wildhaven | The base game | 16 of 37 | 142 of 157 | 24 | 6 | 6 | 0 | incomplete |
+| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
+| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
+| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
+| wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| wildmark | The base game | 10 of 15 | 32 of 47 | 0 | 2 | 18 | 0 | incomplete |
+| wildmark | Rare Visitors (small card pack) | 0 of 3 | 0 of 4 | 0 | 0 | 5 | 2 | not started |
+| wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| wildmark | Waymarks (the big box) | 0 of 11 | 0 of 31 | 0 | 0 | 42 | 0 | not started |
+| wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| nebula-aces | The base game | 11 of 14 | 32 of 46 | 14 | 1 | 0 | 2 | incomplete |
+| nebula-aces | Wave 1 | 0 of 13 | 0 of 3 | 15 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Wave 2 | 0 of 16 | 0 of 7 | 22 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Wave 3 | 0 of 18 | 0 of 3 | 20 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Armada aces pack | 0 of 7 | 0 of 1 | 0 | 0 | 7 | 1 | not started |
+| nebula-aces | Large ship: transport | 0 of 14 | 0 of 14 | 0 | 0 | 27 | 1 | not started |
+| nebula-aces | Large ship: frigate | 0 of 13 | 0 of 4 | 0 | 0 | 15 | 2 | not started |
+| nebula-aces | Wave 4 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Compact aces pack | 0 of 10 | 0 of 2 | 0 | 0 | 11 | 1 | not started |
+| nebula-aces | Wave 5 | 0 of 12 | 0 of 2 | 0 | 0 | 13 | 1 | not started |
+| nebula-aces | Wave 6 | 0 of 22 | 0 of 3 | 0 | 0 | 24 | 1 | not started |
+| nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
+| nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |
+| nebula-aces | Second core set | 0 of 11 | 0 of 5 | 0 | 0 | 15 | 1 | not started |
+| nebula-aces | Wave 8 | 0 of 25 | 0 of 4 | 0 | 0 | 28 | 1 | not started |
+| nebula-aces | Large ship: brood carrier | 0 of 14 | 0 of 1 | 0 | 0 | 13 | 2 | not started |
+| nebula-aces | Armada veterans pack | 0 of 8 | 0 of 2 | 0 | 0 | 9 | 1 | not started |
+| nebula-aces | Wave 9 | 0 of 18 | 0 of 2 | 0 | 0 | 19 | 1 | not started |
+| nebula-aces | Compact heroes pack | 0 of 12 | 0 of 3 | 0 | 0 | 14 | 1 | not started |
+| nebula-aces | Wave 10 | 0 of 17 | 0 of 5 | 0 | 0 | 21 | 1 | not started |
+| nebula-aces | Large ship: trader cruiser | 0 of 15 | 0 of 2 | 0 | 0 | 15 | 2 | not started |
+| nebula-aces | Wave 11 | 0 of 16 | 0 of 3 | 0 | 0 | 18 | 1 | not started |
+| nebula-aces | Outlaw aces pack | 0 of 9 | 0 of 2 | 0 | 0 | 10 | 1 | not started |
+| nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
+| nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Combinations of expansions | 0 of 0 | 0 of 8 | 2 | 0 | 6 | 0 | incomplete |

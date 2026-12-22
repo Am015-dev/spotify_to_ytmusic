@@ -23,7 +23,7 @@ const URL = 'file://' + __dirname + '/wildmark.html';
     await p.evaluate(() => GX.close()); await p.waitForTimeout(250);
     await tap('[data-gx="setd"]'); await p.waitForTimeout(300);
     const menu = await p.evaluate(() => document.getElementById('setd').textContent);
-    ok(['Restart', 'Title screen', 'Rules', 'Tutorial', 'Sound', 'Music'].every(w => menu.includes(w)), name + ' menu has Restart, Title, Rules, Tutorial, Sound, Music');
+    ok(['Rules', 'Lessons', 'New game', 'Leave'].every(w => menu.includes(w)), name + ' menu has Rules, Lessons, New game, Leave');
     await p.evaluate(() => GX.close());
     // the journey sets the table: a boss with his own way of choosing, a stop alone, four players
     const tw = await p.evaluate(() => { UI.fast = true; campStart(CAMPAIGN.chapters.find(c => c.id === 'c3')); return [G.seats[1].name, G.seats[1].skill.style.key, UI.mode]; });

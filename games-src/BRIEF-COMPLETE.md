@@ -27,7 +27,7 @@ Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions a
 - One row for each kind of thing AND each group of cards with its number; one row for every rule paragraph of the book. Rules a player would argue about at the table must be there.
 - **No original names of games, publishers, designers or expansions** in it: our own names, `x1`, `x2` in order of year. The key goes only into your last chat message, not into the repo.
 - After each change: `python3 games-src/scripts/coverage.py` (checks every coverage.json and rewrites `games-src/COVERAGE.md`; exits 1 if something is claimed `in` with other numbers or without a test).
-  Conflicts in COVERAGE.md: take either side and run the script again.
+  Every row of a game is in `coverage/<slug>.md`. Conflicts in COVERAGE.md or coverage/: take either side and run the script again.
 
 ## How an expansion comes into the game
 - A switch per expansion, any combination the books allow, off in the first game; the choice is remembered; the title says what is on. With all switches off the game is move for move the same as before (test it).
