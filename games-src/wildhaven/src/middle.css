@@ -91,7 +91,7 @@
 /* the conditions of a card: red until I have them */
 .wht-cpic { position: relative; }
 .wh-needs { position: absolute; right: 2px; bottom: 2px; display: flex; gap: 2px; z-index: 1; }
-.wh-needs i { display: inline-flex; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
+.wh-needs i { display: inline-flex; white-space: nowrap; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
 .wh-needs i.wh-nono { color: #a3261a; box-shadow: 0 0 0 1px #a3261a; }
 #wht .wh-needs img, .wh-needs .wh-ic, .wh-needs .wh-ic svg { width: 16px !important; height: 16px !important; object-fit: cover; border-radius: 50%; display: block; filter: none; }
 .wh-need { display: flex; align-items: center; gap: 6px; margin: 3px 6px 0; font-size: 16px; font-weight: 700; color: #1f5a2d; } .wh-need.wh-nono { color: #a3261a; } .wh-need .wh-pic, .wh-need .wh-ic, .wh-need .wh-ic svg { width: 24px; height: 24px; }
