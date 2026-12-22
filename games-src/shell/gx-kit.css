@@ -123,3 +123,19 @@ html.cb .gx-cbm{display:inline}
 @media (max-height:620px){.gx-goal{gap:8px;padding:14px 14px 12px}.gx-goal-p{display:none}}
 @media (prefers-reduced-motion:reduce){.gx-toast,.gx-goal{animation:none}.gx-toast.out{transition:none}}
 html.gx-reduce .gx-toast,html.gx-noanim .gx-toast,html.gx-reduce .gx-goal,html.gx-noanim .gx-goal{animation:none}
+
+/* the short menu (GX.settings with menu): at most six entries, all alike, the words on one left edge */
+.gx-menu{display:grid;gap:10px;padding:6px 0}
+.gx-mi{appearance:none;box-sizing:border-box;width:100%;min-height:54px;padding:8px 20px;border:2px solid var(--gx-line);border-radius:12px;background:var(--gx-chip);color:inherit;font:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer;touch-action:manipulation}
+.gx-mi.go{background:var(--gx-accent);border-color:transparent;color:#1d140b}
+.gx-mi:focus-visible{outline:3px solid var(--gx-accent);outline-offset:2px}
+.gx-set-back{margin:0 0 8px}
+@media (min-width:1000px),(min-width:720px) and (orientation:landscape){html body .gx-drawer:has(.gx-menu){bottom:auto;max-height:calc(100dvh - var(--gx-bar-h) - 16px)}}   /* the page ends where the menu ends */
+@media (max-width:719px),(max-width:999px) and (orientation:portrait){html body .gx-drawer:has(.gx-menu){height:auto}}
+html body .gx-set.paged .gx-row-l small{font-size:16px!important;margin-left:0;padding-left:0}
+html body .gx-set.paged :is(.gx-row,.gx-row-l){margin-left:0;padding-left:0}
+html body .gx-set.paged button:disabled{opacity:1;color:inherit;border-style:dashed;background:none}
+html.gx-read body :is(#rulesd,#logd) .gx-drawer-body :is(p,li,dd,td,th){font-size:max(16px,1em)!important;line-height:1.5}
+html.gx-read body #rulesd .gx-drawer-body :is(p,li,dd){max-width:31em}
+html.gx-read body #rulesd .gx-drawer-body :is(h3,h4,small){font-size:max(16px,1em)!important}
+html body .gx-drawer:has(.gx-menu) .gx-drawer-head h2{padding-left:20px}   /* the page name stands over the words on the buttons */
