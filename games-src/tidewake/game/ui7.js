@@ -59,8 +59,8 @@ function trayHTML(cap,o){o=o||{};const T=UI.tray,r=UI.rest=UI.rest||{g:1,b:1,r:1
   return `<div class="tray${o.bad?' bad':''}">${dice}<div class="cap ps-line" ${o.log===false?'':'data-gx="logd" title="Tap for the log"'}>${cap}</div>${o.btn||''}</div>`}
 // the dice of the last roll rest next to "Your turn"
 function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.querySelectorAll('[data-shoal]'))e.style.display=G.opts.noMon?'none':'';const d=sideToAct(),me=youSeat(),mats=wide()?matsHTML():'',slot=lessonOn()?'<div class="ps-slot"></div>':'';
-  const c0=UI.res,said=c0&&c0.text?esc(c0.text):'',bad=!!(c0&&c0.cls==='bad');const out=(tray,rest)=>mats+'<div class="mymat">'+slot+(slot&&!wide()&&!UI.busy?'':tray)+(slot&&!wide()&&UI.busy?'':rest||'')+'</div>';
-  if(UI.charmAsk&&!UI.busy)return out(trayHTML('',{log:false}));const fg=UI.fg&&FG.line();
+  const c0=UI.res,said=c0&&c0.text?esc(c0.text):'',bad=!!(c0&&c0.cls==='bad');const out=(tray,rest)=>lessonDone()?mats+'<div class="mymat">'+slot+'</div>':mats+'<div class="mymat">'+slot+(slot&&!wide()&&!UI.busy?'':tray)+(slot&&!wide()&&UI.busy?'':rest||'')+'</div>';
+  if(UI.charmAsk&&!UI.busy)return out(trayHTML('',{log:false}));if(UI.fg&&UI.fg.win&&!UI.busy)return mats+'<div class="mymat"></div>';const fg=UI.fg&&FG.line();
   if(G.over&&!UI.busy)return out(trayHTML('<b>The voyage is over.</b>'),`<div class="ps-main"><div class="ps-ctl">${PH.ovHide===G.over?'<button class="pb pri" data-ph="showover">See the result</button>':''}<button class="pb" data-a="again">Play again</button></div></div>`);
   if(UI.busy){const meOut=humans().length===1&&!NET.on&&me>=0&&G.ships[me]&&!G.ships[me].alive,mineNow=UI.curTurn===me;
     if(UI.rollWait)return out(trayHTML(fg||'<b>Your turn.</b> A 6, 7 or 8 wakes the leviathans.',{log:false}),phIdleHand()+'<div class="ps-ctl solo"><button class="pb pri" data-a="roll">Roll the dice</button></div>');
@@ -72,7 +72,7 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   if(!dh)return out(trayHTML(name+(G.phase==='setup'?' picks a start.':' picks a tile.'),{who:d}),phIdleHand()+`<div class="ps-ctl solo">${UI.pause||!humans().length?`<button class="pb" data-a="pause">${UI.pause?'Resume':'Pause'}</button>`:humans().length===1&&!NET.on?'<button class="pb" data-a="skip">Skip to my turn</button>':''}</div>`);
   const who=hotSeat()?name+': ':'';
   if(G.q)return out(trayHTML(PH.toast?esc(PH.toast):who+'Answer the card.',{who:d}));
-  if(G.phase==='setup'){if(PH.pop==='start')return out(trayHTML(PH.toast?esc(PH.toast):'<b>Start here?</b> Tap again: other mark.',{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>');
+  if(G.phase==='setup'){if(PH.pop==='start')return out(trayHTML(PH.toast?esc(PH.toast):'<b>Start here?</b> Tap again: other mark.',{who:d,log:false}),(slot&&!wide()?'':phIdleHand())+'<div class="ps-ctl solo"></div>');
     return out(trayHTML(PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.',{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
   const c=phPlaceCtx();if(!c)return out(trayHTML('The sea moves.'));
   const {d:dd,K,hand,sel,pl}=c,can=pl.length>0&&!!sel;let tiles='';
@@ -89,6 +89,7 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   const tg=phTargets(c),keep=PH.toast;
   if(tg&&!keep)return out(trayHTML('<b>Lay for</b> '+tg,{who:dd,log:false}),`<div class="ps-main"><div class="ps-tiles">${tiles}</div><div class="ps-ctl">${ctl}${ext}</div></div>`);
   return out(trayHTML(PH.toast?esc(PH.toast):fg||who+note,{who:dd,log:false}),`<div class="ps-main"><div class="ps-tiles">${tiles}</div>${wide()?tg:''}<div class="ps-ctl">${ctl}${ext}</div></div>`)}
+const lessonDone=()=>{try{return lessonOn()&&/^(win|fail)$/.test(GXST.state().phase)}catch(e){return false}};
 const lessonOn=()=>{try{return !!(typeof GXST!=='undefined'&&GXST.active())}catch(e){return false}};
 // the other captains' mats across the table: who they are, afloat or sunk, and their tiles face down
 function matsHTML(){const me=youSeat();return `<div class="ps-rivals">${G.order.filter(i=>i!==me||hotSeat()).map(i=>{const S=G.ships[i],n=(G.hands[i]||[]).length,now=(UI.busy&&UI.curTurn===i&&G.phase!=='setup')||(!UI.busy&&sideToAct()===i),f=faceOf(nm(i)),pic=f||junkURL(colIx(i),{uid:'mt'+i});
@@ -168,6 +169,7 @@ function phInfoHTML(){const I=phInfoData(PH.pd);if(!I)return null;return `<div c
 function phStartHTML(){const d=sideToAct(),pd=PH.pd;let info=[];try{info=startInfo(d).filter(o=>o.m.x===pd.x&&o.m.y===pd.y)}catch(e){}if(!info.length)return null;
   if(!info.some(o=>o.m.e===pd.e))pd.e=info[0].m.e;
   const o=info.find(q=>q.m.e===pd.e);return `<div class="ph-start"><div class="ps-ctl"><button class="pb pri" data-a="startmark" data-x="${o.m.x}" data-y="${o.m.y}" data-e="${o.m.e}">Start here</button>${info.length>1?'<button class="pb" data-ph="othermark">Other mark</button>':''}<button class="pb" data-ph="pclose">Back</button></div></div>`}
+function otherMark(){const l=startInfo(sideToAct()).filter(o=>o.m.x===PH.pd.x&&o.m.y===PH.pd.y);if(!l.length)return;PH.pd.e=l[(l.findIndex(o=>o.m.e===PH.pd.e)+1)%l.length].m.e;phPopup();startGhost()}
 // the junk you are about to set down, drawn on its mark
 function startGhost(){const R=TWKit.R2,g=R&&R.gGhost;if(!g)return;const old=g.querySelector('.stg');if(old)old.remove();if(PH.pop!=='start'||!PH.pd||PH.pd.e==null||!G||G.phase!=='setup')return;const d=sideToAct();if(d<0)return;
   const w=pw(PH.pd.x,PH.pd.y,PH.pd.e),n=DIR[(MATE[PH.pd.e]>>1)],k=TWLOOK;const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','stg');const others=startInfo(d).filter(o=>o.m.x===PH.pd.x&&o.m.y===PH.pd.y);
@@ -228,7 +230,7 @@ function phPick(p){if(!G||!UI.started)return;if(PH.cur&&PH.cur.block&&PH.cur.kin
   if(mine&&G.q){if(sq||ship!=null)PH.orig(p);return}
   if(mine&&G.phase==='setup'){const S=ship!=null?G.ships[ship]:null;if(!sq&&S&&S.x!=null)sq=[S.x,S.y];
     if(sq){let n=0;try{n=startInfo(d).filter(o=>o.m.x===sq[0]&&o.m.y===sq[1]).length}catch(e){}
-      if(n){sfx('click');if(PH.pop==='start'&&PH.pd&&PH.pd.x===sq[0]&&PH.pd.y===sq[1]&&n>1){const l=startInfo(d).filter(o=>o.m.x===sq[0]&&o.m.y===sq[1]);PH.pd.e=l[(l.findIndex(o=>o.m.e===PH.pd.e)+1)%l.length].m.e;phPopup();startGhost();return}phOpen('start',{x:sq[0],y:sq[1]});return}
+      if(n){sfx('click');if(PH.pop==='start'&&PH.pd&&PH.pd.x===sq[0]&&PH.pd.y===sq[1]&&n>1){otherMark();return}phOpen('start',{x:sq[0],y:sq[1]});return}
       if(!(G.mons.some(x=>x.x===sq[0]&&x.y===sq[1])||G.gates.some(g=>g.x===sq[0]&&g.y===sq[1]))){PH.toast='Starts are on the edge. Tap an edge square.';phClose();return}}
     else{phClose();return}}
   if(mine&&G.phase==='play'&&G.step==='act'&&UI.fronts){let s=null;if(ship!=null&&UI.fronts.includes(ship))s=ship;else if(sq)s=UI.fronts.find(i=>G.ships[i].x===sq[0]&&G.ships[i].y===sq[1]);
@@ -280,8 +282,8 @@ document.addEventListener('click',e=>{if(!PH.on)return;
   if(t){const a=t.dataset.ph;e.stopPropagation();
     if(a==='pclose')phClose();
     else if(a==='pcard'){if(UI.sel&&!UI.busy){phSelTile(+t.dataset.t);sfx('tile_rotate');phCardNote();render()}}
-    else if(a==='pip'){sfx('click');phOpen('start',{x:+t.dataset.x,y:+t.dataset.y})}
-    else if(a==='othermark'){const l=startInfo(sideToAct()).filter(o=>o.m.x===PH.pd.x&&o.m.y===PH.pd.y),i=l.findIndex(o=>o.m.e===PH.pd.e);PH.pd.e=l[(i+1)%l.length].m.e;sfx('click');phPopup();startGhost()}
+    else if(a==='pip'){sfx('click');if(PH.pop==='start'&&PH.pd&&PH.pd.x===+t.dataset.x&&PH.pd.y===+t.dataset.y)otherMark();else phOpen('start',{x:+t.dataset.x,y:+t.dataset.y})}
+    else if(a==='othermark'){sfx('click');otherMark()}
     else if(a==='zoom'){PH.zoom=!PH.zoom;PH.zk='?';sfx('click');phAfter()}
     else if(a==='dismiss'){const k=PH.cur&&PH.cur.kind;if(k==='mph'){if(!(typeof tutHold==='function'&&tutHold('mph')))PH.mphHide=UI.mph;if(UI.busy&&!NET.on){UI.skip=true;sleepFlush()}}else if(k==='over')PH.ovHide=G.over;sfx('click');phAfter();phStrip()}
     else if(a==='showover'){PH.ovHide=null;phAfter()}

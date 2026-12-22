@@ -3,8 +3,7 @@
 // Fails on: page errors, a glowing target that does not respond, a hint that is not a legal move, status line over 8 words, a text block over 8 words
 // on the board, on-screen influence different from the engine, nothing happening for 8 s, covered buttons, horizontal scroll, a board under 55% in portrait,
 // and (rotations) a layout that breaks after turning the phone. Exit code 1 on any problem.
-// Help kit (gx-help): tips ON from a fresh profile in 4 of 5 games (every first-time bubble must appear once, point at its target, never cover the target or a
-// glowing thing, be short, dismiss on a tap, and the game is still completed); the 5th game has tips OFF (no bubble may appear). The lightbulb is tapped with
+// The turn strip says what to do and why in every kind of decision (whole line, <= 20 words); no coach bubble may appear with tips off. The lightbulb is tapped with
 // a finger: its finger target must equal the game's own suggestion (advise()), the suggestion must be legal, the why <= 15 words, a tap dismisses it, the
 // rules cards (2-4, <= 20 words, a picture each) open from the "How does this work?" link.
 const PW=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})();
@@ -73,22 +72,12 @@ async function playGame(browser,W,H,gi){
   const wc=t=>String(t||'').replace(/[^a-zA-Z0-9'’+]+/g,' ').trim().split(' ').filter(Boolean).length;
   const NEUTRAL=[60,16];   // the game title in the top bar: a tap there does nothing else
   const helpFlow=async(s)=>{
-    const hs=await p.evaluate(()=>({ph:hlpPhase(),step:!!(HLP_STEPS[hlpPhase()]),st:GXH.state()}));
+    const hs=await p.evaluate(()=>({ph:hlpPhase(),st:GXH.state()}));
     if(hs.st.rules){note(tag,'rules overlay stuck open');await p.evaluate(()=>GXH.hide());return false}
-    // 1) the first-time bubble of this phase
-    if(tipsOn&&hs.ph&&hs.step&&!seenPh.has(hs.ph)){seenPh.add(hs.ph);
-      let b=null;const t1=Date.now();
-      while(Date.now()-t1<2500){b=await p.evaluate(ph=>{const e=document.querySelector('.gxh-bub.on[data-phase]');if(!e)return null;const te=HLP_STEPS[ph].target();const tq=te&&te.getBoundingClientRect();const T=tq&&{left:tq.left,top:tq.top,right:tq.right,bottom:tq.bottom};const r=e.getBoundingClientRect();return {id:e.dataset.phase,title:e.querySelector('.gxh-tt').textContent,text:e.querySelector('.gxh-tx').textContent,arrow:!!e.querySelector('.gxh-arr'),ok:!!e.querySelector('.gxh-ok'),r:[r.left,r.top,r.right,r.bottom],T}},hs.ph).catch(()=>null);if(b)break;await sleep(80)}
-      if(!b)note(tag,'no coach bubble for phase '+hs.ph);
-      else{totals.bubbles[hs.ph]=(totals.bubbles[hs.ph]||0)+1;
-        if(b.id!==hs.ph)note(tag,'bubble for '+b.id+' shown in phase '+hs.ph);
-        if(wc(b.title)>4)note(tag,'bubble title over 4 words: '+b.title);if(wc(b.text)>20)note(tag,'bubble text over 20 words ('+wc(b.text)+'): '+b.text);
-        if(!b.arrow||!b.ok)note(tag,'bubble without arrow or Got it ('+hs.ph+')');
-        if(b.T){const [l,t,r,bt]=b.r;if(l<b.T.right&&r>b.T.left&&t<b.T.bottom&&bt>b.T.top)note(tag,'bubble covers its target ('+hs.ph+')')}
-        await checks('bubble '+hs.ph);
-        await tapAt(...NEUTRAL);await sleep(120);
-        const g=await p.evaluate(()=>!!document.querySelector('.gxh-bub'));if(g)note(tag,'bubble did not dismiss on a tap ('+hs.ph+')');
-        return true}}
+    // 1) the turn strip says what to do and why: one line, whole, at most 20 words (it replaced the first-time bubbles)
+    if(hs.ph&&!seenPh.has(hs.ph)){seenPh.add(hs.ph);totals.bubbles[hs.ph]=(totals.bubbles[hs.ph]||0)+1;
+      const l=await p.evaluate(()=>{const e=document.querySelector('#tbturn .tbt-line');if(!e||!e.getBoundingClientRect().width)return null;return {t:e.textContent,cut:tbLineOver(e)}});
+      if(!l||wc(l.t)<3)note(tag,'no line in the turn strip ('+hs.ph+')');else{if(l.cut)note(tag,'turn strip line is cut ('+hs.ph+'): '+l.t);if(wc(l.t)>20)note(tag,'turn strip over 20 words: '+l.t);if(/=>|undefined|NaN/.test(l.t))note(tag,'turn strip shows code: '+l.t)}}
     // 2) the lightbulb: now and then (the first time in every phase, then a quarter of the time)
     if(hs.ph&&(!seenPh.has('bulb:'+hs.ph)||Math.random()<.25)&&bulbN<14){seenPh.add('bulb:'+hs.ph);bulbN++;totals.bulbs++;
       const pre=await p.evaluate(()=>{const M=UI.bf;const s=viewSeatForQ();let adv=null;try{adv=UI._rec&&UI._rec.k}catch(e){}   // the game's own cached suggestion (what the glowing suggestion uses)
@@ -212,6 +201,6 @@ async function playGame(browser,W,H,gi){
   let ji=0;const res=[];
   await Promise.all(Array.from({length:WORKERS},async()=>{while(ji<jobs.length){const j=jobs[ji++];try{const r=await playGame(b,...j,j[2]);res.push(r);process.stdout.write('.')}catch(e){note(j[0]+'x'+j[1]+' g'+j[2],'CRASH '+String(e.message).split('\n')[0]);process.stdout.write('x')}}}));
   await b.close();
-  console.log('\nhelp: bubbles '+JSON.stringify(totals.bubbles)+', bulb taps '+totals.bulbs+' ('+totals.bulbNull+' with no suggestion), rules opened '+totals.rulesOpened+', tips-off games '+totals.tipsOffGames+(totals.nullWhy?' null:'+JSON.stringify(totals.nullWhy.slice(0,12)):''));
+  console.log('\nhelp: strip lines '+JSON.stringify(totals.bubbles)+', bulb taps '+totals.bulbs+' ('+totals.bulbNull+' with no suggestion), rules opened '+totals.rulesOpened+', tips-off games '+totals.tipsOffGames+(totals.nullWhy?' null:'+JSON.stringify(totals.nullWhy.slice(0,12)):''));
   console.log(totals.games+' games, '+totals.taps+' taps, finger shown on '+totals.hint+' checks, decision kinds '+JSON.stringify(totals.kinds)+', '+Math.round((Date.now()-T)/1000)+' s');
   console.log(probs.length?'PROBLEMS '+probs.length+'\n  '+probs.join('\n  '):'PROBLEMS 0');process.exit(probs.length?1:0)})();

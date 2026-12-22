@@ -70,6 +70,7 @@ body:has(.dock.tall) .zoom, body:has(#sheet:not([hidden])) .zoom { visibility: h
 .city .disc { fill: #fbf4e4; stroke: var(--grout); stroke-width: 2; }
 .city .ring, .prov .mkring { fill: none; }
 .city.glow .ring, .prov.glow .mkring { stroke: #d08a00; stroke-width: 5; fill: rgba(255,214,90,.55); }
+.prov.glow.mine .mkring { stroke: #5b3206; stroke-width: 8; fill: #ffc21f; }
 .prov.sel .mkring { stroke: #fff; fill: var(--grout); }
 .prov .mk { fill: #fffaf0; stroke: var(--grout); stroke-width: 1.8; }
 .prov.flipped .mk { fill: #e3d8c4; }
@@ -80,7 +81,7 @@ body:has(.dock.tall) .zoom, body:has(#sheet:not([hidden])) .zoom { visibility: h
 .col .halo { fill: none; }
 .col.glow .halo { fill: rgba(255,214,90,.75); stroke: #d08a00; stroke-width: 3; }
 .col.sel .halo { fill: #fff; stroke: var(--grout); stroke-width: 3; }
-.slot { fill: #ffd65a; stroke: var(--grout); stroke-width: 2.5; } .slot.canb { fill: var(--verd); stroke: #fff; }
+.slot { fill: #ffd65a; stroke: var(--grout); stroke-width: 2.5; } .slot.canb { fill: #fff8ec; stroke: #8a5a12; stroke-width: 4; stroke-dasharray: 7 4; } .slotg .plus { stroke: #8a5a12; stroke-width: 4; stroke-linecap: round; pointer-events: none; }
 .slot, .slotg > use { pointer-events: none; }
 .cost > rect { fill: #fffaf0; stroke: var(--grout); stroke-width: 2; } .cost { pointer-events: none; }
 .focus { fill: none; stroke: #ffb800; stroke-width: 6; filter: drop-shadow(0 0 1.5px #2b2018) drop-shadow(0 0 1px #2b2018); pointer-events: none; animation: focus 1.1s ease-in-out infinite; }
