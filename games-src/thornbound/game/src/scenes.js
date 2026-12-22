@@ -1,4 +1,4 @@
-/* ===== Backdrops of the journey's story: the places of the map from close by. Box 1000 x 500, the middle 420 is what a phone sees; people stand on y 455. TBSCENE(name) -> SVG string ===== */
+/* ===== Backdrops of the journey's story: the places of the map from close by. Box 1000 x 500, the middle 420 is what a phone sees; people stand on y 455. TBSCENE.inner(name) -> SVG markup ===== */
 window.TBSCENE=(function(){
   const {defs,use,throne,p,q,l,e,g}=window.TB_PLACE.kit,memo={};
   const sky=(a,b)=>`<linearGradient id="tbs-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><path d="M-600 -600H1600V500H-600z" fill="${a}"/><path d="M-600 0H1600V500H-600z" fill="url(#tbs-sky)"/>`;
@@ -19,5 +19,6 @@ window.TBSCENE=(function(){
     /* the last picture: the throne in the sun, all roses, and the hens have moved in */
     garden:()=>{const hen=(x,y,k,f)=>g(x,y,k,e(0,2,18,4,'rgba(35,23,15,.2)')+l('M-4 0v-8M5 0v-8','#d98a2e',3)+p('M-22 -26q4 20 22 20q22 0 22 -22q0 -10 -4 -20q-8 -4 -10 6q-4 12 -14 10q-10 -4 -16 6z','#f6ecd8',2.4)+p('M8 -46q-1 -8 4 -6q3 -5 6 0q5 0 3 6z','#c03a48',1.8)+p('M19 -40l9 4l-9 4z','#e0912f',1.8)+e(14,-40,2,2.4,'#23170f')+l('M-8 -20q6 6 12 0','#c9b48a',2.4),f);
       return sky('#bfe0e2','#f6f0d0')+row(['oakA','oakB','firA'],300,1.2,90,0)+ground(326,'#b7c883','#a3b86f')+g(500,392,1.22,throne(Array(16).fill(true)))+hen(478,336,.95)+hen(528,337,.85,1)+hen(500,180,.7)+hen(350,412,1.05)+hen(664,408,1,1)+use('bush',180,420,1.8)+use('bush',850,416,2)}};
-  return name=>memo[name]||(memo[name]=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${defs}${(S[name]||S.keep)()}</svg>`);
+  const inner=n=>memo[n]||(memo[n]=defs+(S[n]||S.keep)());
+  return {inner};
 })();
