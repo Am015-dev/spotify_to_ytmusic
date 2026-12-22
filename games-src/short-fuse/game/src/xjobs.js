@@ -2,7 +2,7 @@
 // Data and rule handlers only; the engine calls them like any other job rule. With every switch off nothing here is reachable:
 // the start screen offers these jobs only when their box is on (xui.js), and jobs 1-66 never read this file.
 // Rules and sources: ../EXPANSION-RULES.md. All grids and names are our own.
-const XBOX=[{id:'x1',nm:'Marked reds',jobs:[67]},{id:'x2',nm:'Pencil sheets',jobs:[68,69,70]}];
+const XBOX=[{id:'x1',nm:'Marked reds',jobs:[67]},{id:'x2',nm:'Pencil sheets',jobs:[68,69,70]},{id:'x3',nm:'Two hearts',jobs:[71]}];
 function xJob(n,o,i){MISSIONS[n]=Object.assign({n,pl:[2,3,4,5],blue:12,red:null,yel:null,two:{},dial:'players',eq:{},chars:'standard',chEx:[],timer:null,rules:[],info:'std',tok:'num',audio:false},o,i)}
 // ---------- 67: every stand holds two reds, and their numbers lie beside it ----------
 xJob(67,{red:{m:'exact',n:'two_per_stand',deal:'per_stand'}},{nm:'Marked Reds',rules:[{k:'markedReds'}],
@@ -57,6 +57,24 @@ RH.leftRight=Object.assign({setup(){shSetup('leftRight')},cut(r,ev){shCut(ev)},n
 RH.linkMap=Object.assign({setup(){shSetup('linkMap')},post(){const c=clockFrom(G.captain);for(let i=0;i<3;i++)now('drawLink',{seat:c[i%G.np]})},cut(r,ev){shCut(ev)},
   name(r,seat,v){return shOpen('linkMap',G.ms.sheet,v).length?'':`${boxName(v)} is not linked yet`},
   legalCut(r,seat,m){return m.a==='solo'&&!m.ep&&remaining(m.v)===4&&shOpen('linkMap',G.ms.sheet,m.v).length<2?'all four need both boxes linked':''},pub:shPub},CUPS);
+// ---------- 71: a job for exactly two, with a heart beside one of your two stands ----------
+xJob(71,{pl:[2],red:{m:'exact',n:1},yel:{m:'exact',n:4,deal:'per_stand'},eq:{n:0}},{nm:'Two Hearts',rules:[{k:'hearts'}],
+  text:'For exactly two. One yellow lies on every stand. Each of you puts a heart beside one of your stands. You may only point at the stand with your partner\'s heart. After your turn you may move your own heart, without a word. A couple picks its gear by the years together.'});
+function heartGear(id){const i=G.eqPool.indexOf(id);if(i>=0)G.eqPool.splice(i,1);G.eq.push({id,st:'locked',down:0,cover:null,perm:0})}
+// years together -> the gear: 5 = card 5, 12 = cards 1 and 2; a zero or the same digit twice = the second card is a free choice
+function heartYears(y){const d=String(y).split('').map(Number);const o=[d[0]];if(d.length>1)o.push(d[1]&&d[1]!==d[0]?d[1]:0);return o}
+RH.hearts={setup(){G.ms.heart={at:G.seats.map(()=>null)};const y=G.opts.years;if(!y){heartGear(G.eqPool[0]);return}for(const d of heartYears(y))if(d)heartGear('eq'+d)},
+  pre(){if(G.opts.years&&heartYears(G.opts.years).includes(0))later('heartGear');for(const seat of clockFrom(G.captain))later('heartPlace',{seat})},
+  target(r,seat,si,k,ctx){return ctx.tool!=='eq1111'&&G.ms.heart.at[ownerOf(si)]!==si?'only the stand with the heart':null},
+  postAct(r,seat){const at=G.ms.heart.at[seat],to=standsOf(seat).find(s=>s!==at);if(!G.st[to].w.some(x=>!x.cut))return;
+    ask(seat,'heartMove','Move your heart?',[{l:'Leave it',h:'heartMove',d:{seat,si:at}},{l:'Move it to stand '+heartNo(seat,to),h:'heartMove',d:{seat,si:to}}])},
+  pub(){return G.ms.heart}};
+const heartNo=(seat,si)=>standsOf(seat).indexOf(si)+1;
+AG.heartGear=()=>ask(G.captain,'heartGear','Pick your second gear card',G.eqPool.filter(id=>EQUIP[id].pool==='base').sort((a,b)=>EQUIP[a].v-EQUIP[b].v).map(id=>({l:`${EQUIP[id].v} ${EQUIP[id].n}`,h:'heartGear',d:{id}})));
+QH.heartGear=d=>{heartGear(d.id);lg(`${SP(G.captain).nm} picks ${EQUIP[d.id].n}.`)};
+AG.heartPlace=d=>ask(d.seat,'heartPlace','Put your heart by a stand',standsOf(d.seat).map(si=>({l:'Stand '+heartNo(d.seat,si),h:'heartPlace',d:{seat:d.seat,si}})));
+QH.heartPlace=d=>{G.ms.heart.at[d.seat]=d.si;lg(`${SP(d.seat).nm} puts a heart beside stand ${heartNo(d.seat,d.si)}.`)};
+QH.heartMove=d=>{if(G.ms.heart.at[d.seat]===d.si)return;G.ms.heart.at[d.seat]=d.si;lg(`${SP(d.seat).nm} moves the heart to stand ${heartNo(d.seat,d.si)}.`)};
 // ---------- the computer crew on the sheets (public facts only) ----------
 const shOf=K=>K.ms.dialGrid||K.ms.leftRight||K.ms.linkMap||null;
 function xPlan(K){return !!shOf(K)}
@@ -68,7 +86,11 @@ function xBonus(K,v,n){const S=shOf(K);if(!S)return 0;const can=shOpen(S.k,S,v);
   if(n===4&&all.length===2){const a=shWorth(K,S,all[0].r),b=shWorth(K,S,all[1].r);if(S.k==='dialGrid'&&a+b<-BOOM/2){const f=all.map(x=>S.t[x.r].filter(y=>!y).length>1?0:SHEETS.dialGrid.fx[x.r]);const d=K.dial-f[0]-f[1];return d<1||d>S.start?-BOOM:.2}return a+b}
   return Math.max(...(can.length?can:all).map(b=>shWorth(K,S,b.r)))}
 function xCand(K,m){if(m.a!=='cup')return null;const nx=seatsAfter(K,K.seat);return m.next===nx[0]?{m,ev:-.75,p:0,why:'a break cup passes the turn'}:null}
-function xAnswer(K,q,rnd,L,held,pick){const S=shOf(K);if(!S)return null;
+// my heart goes where my partner can cut best: how clear a wire is to them times the chance that they hold its number
+function heartBest(K,rnd,L,pick){const Z=solve(K,Math.min(L.S,40),rnd),M=sampleMasks(K,Z),Zp=solve(publicK(K),Math.min(L.S,60),rnd);const mate=K.seats.find(q=>q.i!==K.seat).i;
+  return pick(d=>{let best=0,sum=0;const st=K.stands.find(s=>s.i===d.si);st.slots.forEach((x,k)=>{if(x.cut||x.v==null||x.v==='R')return;const p=pAt(Zp,d.si,k,CODE(x.v))*pHolds(M,mate,1<<CODE(x.v));if(p>best)best=p;sum+=p});return best+sum*.05+rnd()*.01})}
+function xAnswer(K,q,rnd,L,held,pick){if(q.kind==='heartPlace'||q.kind==='heartMove')return heartBest(K,rnd,L,pick);if(q.kind==='heartGear')return pick(d=>({eq6:2,eq9:1.8,eq5:1.5,eq3:1.4})[d.id]||rnd());
+  const S=shOf(K);if(!S)return null;
   if(q.kind==='tickBox')return pick(d=>shWorth(K,S,d.r)+rnd()*.01);
   if(q.kind==='cupOrBurn'){const Z=solve(K,Math.min(L.S,40),rnd),M=sampleMasks(K,Z);let mask=0;for(const v of NUMS.concat(['Y']))if(shOpen(S.k,S,v).length&&!K.fin[v])mask|=1<<CODE(v);return pick(d=>d.next==null?-1:pHolds(M,d.next,mask)+rnd()*.01)}
   if(q.kind==='drawLink'){const Z=solve(K,Math.min(L.S,60),rnd,0,L.ch);const D=SHEETS.linkMap;

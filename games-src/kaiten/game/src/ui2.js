@@ -4,6 +4,7 @@ function focusSeat() { const v = viewSeat(); if (v >= 0) UI.focus = v; return UI
 function render() {
   document.documentElement.classList.toggle('kkend', !!(G && UI.started && G.phase === 'over'));   // game over: the trays show their own (dimmed) dish art, never empty outlines
   if (!G || !UI.started) return;
+  soyTags();
   { const b = $('#bulbbtn'); if (b) b.hidden = fgOn(); } fgTurn();   // the first game gives its help by itself, in the line
   renderBar(); renderTable(); renderBelt(); renderDock();
   try { renderDrawers(); } catch (e) { }
@@ -242,6 +243,7 @@ function handTag(v, ty, g) {
   if (NIG[ty]) return [now, c.wasabiUnused ? 'tripled' : 'at once'];
   if (ty === 'wasabi') return ['0', 'next \u00d73'];
   if (ty === 'chop') return ['0', '2 later'];
+  if (ty === 'soy') { const has = tab[v].some(e => tkey(e.id) === 'soy'); return [now, colN(c.colours + (has ? 0 : 1))]; }
   return ['0', 'at end'];
 }
 // ---------- the dock ----------
@@ -314,10 +316,11 @@ function renderRecent() {
 // PC dock: the player aid that lies next to the board in a box game (phones: the Rules button)
 const AID = () => [['squid', NIG.egg > 1 ? 'Sun ' + NIG.egg + ', Sunset 2, Moon 3' : '1, 2 or 3 each', 'Nigiri', 1], ['tempura', 'two make 5', '', 1], ['sashimi', 'three make 10', '', 2], ['dumpling', '1, 3, 6, 10, 15', '', 2], ['roll2', 'most ' + D.makiFirst + ', second ' + D.makiSecond, '', 3], ['wasabi', 'next nigiri ×3', '', 3], ['chop', 'later: take two', '', 4], ['pudding', 'end: most +' + D.puddingMost + ', fewest −' + D.puddingFewest, '', 4]];   // last = the first-game stage that brings it
 function renderCheat() {
-  const c = $('#cheat'); if (!c) return; const on = !isPh() && innerHeight >= 700, st = fgOn() ? FG.stage : 4, sg = on + '|' + st; if (c.dataset.on === sg) return; c.dataset.on = sg; c.replaceChildren(); if (!on) return;
+  const c = $('#cheat'); if (!c) return; const on = !isPh() && innerHeight >= 700, st = fgOn() ? FG.stage : 4, sg = on + '|' + st + '|' + soyOn; if (c.dataset.on === sg) return; c.dataset.on = sg; c.replaceChildren(); if (!on) return;
   c.appendChild(h('h3', 'What dishes score'));
   const d = innerHeight >= 900 ? 64 : 40;
   for (const [k, t, n, s] of AID()) if (s <= st) c.appendChild(h('div.aid', plateN(k, d), h('b', n || TY[k].name), h('span', t)));
+  if (G && G.soy) c.appendChild(h('div.aid', plateN('soy', d), h('b', TY.soy.name), h('span', 'most colours 4')));
   if (st < 4) c.appendChild(h('p.aidn', 'More dishes come later.'));
 }
 function renderSel() {

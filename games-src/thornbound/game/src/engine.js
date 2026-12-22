@@ -18,7 +18,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);const x=a[i];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const own=id=>(id/100)|0;
 const isSim=s=>!!G.sim&&G.sim.s===s;
-const SEEDDEF={};function seedDef(v){return SEEDDEF[v]||(SEEDDEF[v]={id:'seed',nm:'Bid seed '+v,kind:'seed',s:v,ar:'',tr:[],cm:[],v:0,l:0,lc:0,fx:[],txt:''})}
+const SEEDDEF={};function seedDef(v){return SEEDDEF[v]||(SEEDDEF[v]={id:'seed',nm:'seed '+v,kind:'seed',s:v,ar:'',tr:[],cm:[],v:0,l:0,lc:0,fx:[],txt:''})}
 function stat(k){G.stats[k]=(G.stats[k]||0)+1}
 function lg(t,seat,c,m){G.logN++;const e={i:G.logN,r:G.round,t,s:seat==null?-1:seat,c:c||''};if(m)e.m=m;G.log.push(e);if(G.log.length>600)G.log.splice(0,G.log.length-600)}
 const nm=s=>G.pl[s].name;
@@ -221,7 +221,7 @@ AG.enforceHand=d=>{const P=G.pl[d.seat];if(P.hand.length<=P.hs)return;const n=P.
   askSel(d.seat,'discardDown','Your hand is over its limit ('+P.hs+'): choose '+n+' card'+(n>1?'s':'')+' to discard.',P.hand.map(id=>({v:id,label:cardLbl(id)})),'discardDown',{why:'hand size '+P.hs},{min:n,max:n})};
 SELH.discardDown=(seat,ch,d)=>{for(const id of ch)toDisc(id);const why=(d&&d.why)||'hand size';rmLog(nm(seat)+' discards '+ch.map(cname).join(', ')+(why==='hand size'||/^hand size/.test(why)?' to fit their hand size ('+G.pl[seat].hs+').':' ('+why+').'),seat,ch,'disc',why);enforceHand(seat)};
 AG.startYear=()=>{G.phase='start';G.step='draw';
-  if(G.round>1){for(const s of G.order)drawUp(s);
+  if(G.round>1){if(G.sim)TB.solo.year();for(const s of G.order)drawUp(s);
     const prev=G.order.slice();const arr=prev.slice().sort((a,b)=>G.pl[b].inf-G.pl[a].inf||prev.indexOf(b)-prev.indexOf(a));
     const ap=G.pl.findIndex(p=>holds(p.seat,27));
     if(ap>=0){stat('kc27');now('applause',{seat:ap,left:arr.slice(),chosen:[]})}
@@ -231,7 +231,7 @@ AG.applause=d=>{if(d.left.length<=1){G.order=d.chosen.concat(d.left);lg('Order T
 PICKH.applause=(seat,opt,d)=>{const left=d.left.filter(x=>x!==opt.who);now('applause',{seat:d.seat,left,chosen:d.chosen.concat([opt.who])})};
 // ---------------------------------------------------------------- spring: bids
 SIM.bid={ans(q,seat,opt){const P=G.pl[seat];detach(opt.id);P.bid=opt.id;return true},fin(){}};
-AG.bidPlace=()=>{G.phase='spring';G.step='bid';G.bidRev=false;G.taken=false;const seats=G.order.filter(s=>G.pl[s].hand.length);if(!seats.length)return;
+AG.bidPlace=()=>{G.phase='spring';G.step='bid';G.bidRev=false;G.taken=false;if(G.sim)G.pl[G.sim.s].bid=TB.solo.seed();const seats=G.order.filter(s=>G.pl[s].hand.length);if(!seats.length)return;
   const q=mkq('bid','Choose a card from your hand to bid with. It stays secret until everyone has chosen.',seats,true);q.t='simul';q.h='bid';
   for(const s of seats)q.o[s]=G.pl[s].hand.map(id=>({t:'bid',k:'b:'+id,id,label:'Bid with '+cardLbl(id)}));G.q=q};
 function bidStrOf(seat){const P=G.pl[seat];if(P.bid==null)return -1;let s=strOf(P.bid);if(holds(seat,5))s+=5;return s}
@@ -251,8 +251,10 @@ function bidOpts(seat){const o=[];G.road.forEach((kc,i)=>{if(kc)o.push({t:'take'
   if(G.pl[seat].sup.includes(34)){for(let i=0;i<Math.min(2,G.kdeck.length);i++)o.push({t:'take',k:'dk:'+i,kc:G.kdeck[i],dk:i,label:'Take '+kname(G.kdeck[i])+' from the top of the Kingdom Deck (Seer\'s Eye)'})}
   for(const s2 of others(seat))for(let j=0;j<3;j++)if(canSteal(seat,s2,j)){const T=G.pl[s2].ks[j];o.push({t:'steal',k:'st:'+s2+':'+j,s2,j,kc:T.kc,label:'Steal '+kname(T.kc)+' from '+nm(s2)+' (their '+cname(T.occ)+' occupies it, Strength '+(strOf(T.occ)+(holds(s2,5)?5:0))+')'})}
   o.push({t:'return',k:'ret',label:'Take your bidding card back to your hand'});return o}
+AG.solBid=()=>TB.solo.bid();
 AG.bidNext=()=>{if(!G.bq.length)return;const seat=G.bq.shift();
   if(G.bfirst){G.bfirst=false;if(holds(seat,5)){gainInf(seat,1,'Ward Towers: first to resolve a Bid');stat('kc5')}}
+  if(isSim(seat)){now('solBid');now('bidNext',{});return}
   now('bidNext',{});
   askPick(seat,'bidRes',nm(seat)+', resolve your Bid ('+cname(G.pl[seat].bid)+', Strength '+G.bstr[seat]+').',bidOpts(seat),'bidRes',{})};
 PICKH.bidRes=(seat,opt)=>{const P=G.pl[seat],bid=P.bid;
@@ -313,7 +315,7 @@ AG.acqGovern=d=>{const P=G.pl[d.seat];if(d.i>=3)return;const c=COUNCILS[d.i];now
 PICKH.govern3=(seat,opt,d)=>{if(opt.skip)return;toCouncil(seat,opt.id,d.c);stat('acqGovern')};
 function toCouncil(seat,id,c){if(holds(seat,3)&&eff(id).ar==='follower')stat('kc3');detach(id);G.council[c].push(id);lg(nm(seat)+' moves '+cname(id)+' into the '+councilName(c)+'.',seat)}
 // ---------------------------------------------------------------- heralds and face-down cards
-AG.heralds=d=>{G.step='herald';if(d.i>=G.np)return;const s=G.order[d.i];now('heralds',{i:d.i+1});
+AG.heralds=d=>{G.step='herald';if(d.i>=G.np)return;const s=G.order[d.i];if(isSim(s)){TB.solo.herald();now('heralds',{i:d.i+1});return}now('heralds',{i:d.i+1});
   askPick(s,'herald','Place your Herald on a Location (everyone will see it).',[0,1,2,3,4,5].map(l=>({k:'l'+l,loc:l,label:'Place your Herald at '+locName(l)+' ('+regionName(l>>1)+')'})),'herald',{})};
 PICKH.herald=(seat,opt)=>{G.pl[seat].herald=opt.loc;lg(nm(seat)+' places their Herald at '+locName(opt.loc)+'.',seat)};
 function placeOpts(q,seat){const P=G.pl[seat],st=q.st[seat],o=[];
@@ -326,7 +328,9 @@ function mkPlace(seats,small){const q=mkq('place',small?'You hold fewer than thr
   for(const s of seats){q.st[s]={n:0,small,regs:[]};q.o[s]=placeOpts(q,s)}G.q=q}
 AG.placeBig=()=>{const seats=G.order.filter(s=>G.pl[s].hand.length>=3);if(seats.length)mkPlace(seats,false)};
 AG.placeSmall=d=>{if(G.pl[d.seat].hand.length)mkPlace([d.seat],true)};
-AG.placeCards=()=>{G.step='place';const small=G.order.filter(s=>G.pl[s].hand.length<3&&G.pl[s].hand.length>0);for(const s of small)now('placeSmall',{seat:s});now('placeBig')};
+AG.solPlace=()=>TB.solo.place();
+AG.solMenu=d=>TB.solo.menu(d,G);
+AG.placeCards=()=>{G.step='place';const small=G.order.filter(s=>G.pl[s].hand.length<3&&G.pl[s].hand.length>0);for(const s of small)now('placeSmall',{seat:s});now('placeBig');if(G.sim)now('solPlace')};
 // ---------------------------------------------------------------- action steps (menus)
 const ACT={};
 function act(name,step,gen,run,card){ACT[name]={name,step,gen,run,card:!!card}}
@@ -345,7 +349,7 @@ AG.menus=d=>{const list=d.list||G.order;if(d.i>=list.length)return;const seat=li
 QH.menu=(seat,opt,d)=>{if(opt.t==='done'){now('menus',Object.assign({},d,{i:d.i+1,acted:0}));return}
   const A=ACT[opt.a];stat('act:'+opt.a);A.run(seat,opt.p,{step:d.step,seat});now('menus',Object.assign({},d,{acted:1}))};
 // ---------------------------------------------------------------- summer: clashes
-AG.clashOrder=()=>{G.phase='summer';G.step='clashorder';const placer=G.rm.tempests>=0?G.rm.tempests:G.order[G.order.length-1];
+AG.clashOrder=()=>{G.phase='summer';G.step='clashorder';const placer=G.rm.tempests>=0?G.rm.tempests:G.order[G.order.length-1];if(isSim(placer)){PICKH.clashOrder(placer,{order:TB.solo.order()});return}
   const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
   askPick(placer,'clashOrder','Place the Clash Markers. Choose the order the Regions are resolved.',perms.map(p=>({k:'o'+p.join(''),order:p,label:p.map(r=>regionName(r)).join(', then ')})),'clashOrder',{})};
 PICKH.clashOrder=(seat,opt)=>{G.cord=opt.order.slice();lg(nm(seat)+' places the Clash Markers: '+G.cord.map(regionName).join(', then ')+'.',seat)};
@@ -830,6 +834,7 @@ TB.invariants=function(Gx){const E=[];G=Gx;const np=Gx.np;
   for(const id in Gx.cmod)if((Gx.cmod[id].tok||0)<0)E.push('tok<0');
   for(const c of COUNCILS)for(let s=0;s<np;s++){const m=Gx.cmk[c][s];if(m[0]<0||m[1]<0||m[0]>2&&false)E.push('council marker')}
   if(Gx.road.length!==4)E.push('road size');
+  if(Gx.sim){const sim=Gx.sim,P=Gx.pl[sim.s];const n=sim.seeds.length+sim.used.length+1+(P.bid!=null?1:0)+P.ks.filter(T=>T&&T.occ!=null).length;if(n!==8)E.push('seeds')}
   if(Gx.fav.u<1||Gx.fav.u>3)E.push('favour uses');
   return E};
 // ---------------------------------------------------------------- UI helpers
@@ -869,6 +874,6 @@ TB.test={
   answer(Gx,seat,m){const mv=TB.moves(Gx,seat);const f=typeof m==='function'?mv.find(m):mv.find(x=>x.k===m||x.label===m||(x.t===m));if(!f)throw new Error('no such move for seat '+seat+': '+m+' among '+mv.map(x=>x.k).join(','));const r=TB.apply(Gx,f);if(!r.ok)throw new Error('apply failed: '+r.err+(r.stack?'\n'+r.stack:''));return f},
   info:{eff:id=>eff(id),cdef:id=>cdef(id),cname:id=>cname(id)}
 };
-TB.ACT=ACT;TB.internal={eff:id=>eff(id),setG,cdef,cname,own,rnd,shuffle,clone,detach,toHand,gainInf,gainLore,AG,PICKH,SELH,flow,now,later,holds,cvotes,regOf,strOf,locName,regionName,kname,KCD,bidOpts,acquireKC,placeOnSlot,dropKC,askPick,askSel,refillRoad,toCouncil,toLost,toDisc,toBurn,leaveCouncil,doJourney,moveSupporters,slotOf,newRM,lg,nm,isSim,toDeckTop,toDeckBottom,seedUsed,stealInf,shuffle,get G(){return G}};
+TB.ACT=ACT;TB.internal={eff:id=>eff(id),setG,cdef,cname,own,rnd,shuffle,clone,detach,toHand,gainInf,gainLore,AG,PICKH,SELH,flow,now,later,holds,cvotes,regOf,strOf,locName,regionName,kname,KCD,bidOpts,acquireKC,placeOnSlot,dropKC,askPick,askSel,refillRoad,toCouncil,toLost,toDisc,toBurn,leaveCouncil,doJourney,moveSupporters,slotOf,newRM,lg,nm,isSim,toDeckTop,toDeckBottom,seedUsed,stealInf,shuffle,cm,attrition,drawUp,kcLeave,councilName,get G(){return G}};
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

@@ -31,21 +31,21 @@ function legal(G, rnd) {
   });
 });
 
-test('thimble: the next patch costs 3 less (not under 0) and takes 1 more time; the turn goes on', () => {
+test('thimble: the next patch costs 2 less (not under 0) and takes 3 more time; the turn goes on', () => {
   const G = quiet(game('thimble', 1)); G.cur = 1;
   const pid = L.swOffer(G)[0], p = L.PATCHES[pid];
   assert.ok(L.swApply(G, { t: 'tool' }).ok);
   assert.strictEqual(G.cur, 1, 'same player');
-  assert.strictEqual(L.swPriced(G, 1, p).cost, Math.max(0, p.cost - 3));
-  assert.strictEqual(L.swPriced(G, 1, p).time, p.time + 1);
+  assert.strictEqual(L.swPriced(G, 1, p).cost, Math.max(0, p.cost - 2));
+  assert.strictEqual(L.swPriced(G, 1, p).time, p.time + 3);
   // buying with the arm pays the cheaper price and clears the arm
   G.btn[1] = 50;
   const pl = L.swPlacements(G.board[1], L.swPriced(G, 1, p))[0];
   const pos = G.pos[1];
   assert.ok(L.swApply(G, { t: 'buy', k: 0, o: pl[0], x: pl[1], y: pl[2] }).ok);
-  assert.strictEqual(G.ev.find(e => e.k === 'place').cost, Math.max(0, p.cost - 3), 'paid the cheaper price');
+  assert.strictEqual(G.ev.find(e => e.k === 'place').cost, Math.max(0, p.cost - 2), 'paid the cheaper price');
   assert.strictEqual(G.arm, null);
-  assert.strictEqual(G.pos[1], pos + p.time + 1, 'took the longer time');
+  assert.strictEqual(G.pos[1], pos + p.time + 3, 'took the longer time');
 });
 
 test('needle: the next patch costs 2 more and takes 2 less time (not under 1)', () => {
@@ -57,10 +57,10 @@ test('needle: the next patch costs 2 more and takes 2 less time (not under 1)', 
   assert.strictEqual(G.cur, 0);
 });
 
-test('square: pays 3, then places a 1x1 at once and the same player goes on', () => {
+test('square: pays 2, then places a 1x1 at once and the same player goes on', () => {
   const G = quiet(game('square', 0)); G.btn[0] = 9;
   assert.ok(L.swApply(G, { t: 'tool' }).ok);
-  assert.strictEqual(G.btn[0], 6);
+  assert.strictEqual(G.btn[0], 7);
   assert.strictEqual(G.cur, 0);
   const ms = L.swMoves(G, true); assert.ok(ms.length > 0 && ms.every(m => m.t === 'leather'), 'a leather square to choose');
   assert.ok(L.swApply(G, { t: 'leather', x: 4, y: 4 }).ok);
@@ -70,31 +70,31 @@ test('square: pays 3, then places a 1x1 at once and the same player goes on', ()
   assert.strictEqual(L.swCheck(G), null);
 });
 
-test('basket: pays 1 and sends the patches on sale to the back', () => {
+test('basket: pays 2 and sends the patches on sale to the back', () => {
   const G = quiet(game('basket', 1)); G.cur = 1; G.btn[1] = 4;
   const before = L.swOffer(G);
   assert.ok(L.swApply(G, { t: 'tool' }).ok);
-  assert.strictEqual(G.btn[1], 3);
+  assert.strictEqual(G.btn[1], 2);
   assert.strictEqual(G.start, (before.length ? L.SW.OFFER : 0) % G.ring.length, 'start moved past the sale');
   assert.notDeepStrictEqual(L.swOffer(G), before);
   assert.strictEqual(G.cur, 1);
 });
 
-test('purse: +5 buttons now, -7 points at the end, even without a rule', () => {
+test('purse: +3 buttons now, -15 points at the end, even without a rule', () => {
   const G = quiet(game('purse', 0)); G.btn[0] = 2;
   const before = L.swScore(G, 0).total;
   assert.ok(L.swApply(G, { t: 'tool' }).ok);
-  assert.strictEqual(G.btn[0], 7);
-  assert.deepStrictEqual(L.swScore(G, 0).ex, [['Borrowed purse', -7]]);
-  assert.strictEqual(L.swScore(G, 0).total - before, -2);
+  assert.strictEqual(G.btn[0], 5);
+  assert.deepStrictEqual(L.swScore(G, 0).ex, [['Borrowed purse', -15]]);
+  assert.strictEqual(L.swScore(G, 0).total - before, -12);
   assert.strictEqual(G.cur, 0);
 });
 
-test('bell: income is paid once, the token moves 2 and the turn ends', () => {
+test('bell: income is paid once, the token moves 3 and the turn ends', () => {
   const G = quiet(game('bell', 0)); G.inc[0] = 3; G.btn[0] = 5;
   assert.ok(L.swApply(G, { t: 'tool' }).ok);
   assert.strictEqual(G.btn[0], 8);
-  assert.strictEqual(G.pos[0], 2);
+  assert.strictEqual(G.pos[0], 3);
   assert.strictEqual(G.cur, 1, 'the other player moves now');
 });
 
@@ -106,18 +106,18 @@ test('refusals: other seat, leather waits, arm waits, square with no button or n
   G = quiet(game('purse', 0)); G.pend = { seat: 0 };
   assert.strictEqual(L.swToolOk(G, 0), false, 'leather waits');
 
-  G = quiet(game('thimble', 0)); G.arm = { cost: -3, time: 1 };
+  G = quiet(game('thimble', 0)); G.arm = { cost: -2, time: 3 };
   assert.strictEqual(L.swToolOk(G, 0), false, 'arm waits');
 
-  G = quiet(game('square', 0)); G.btn[0] = 2;
-  assert.strictEqual(L.swToolOk(G, 0), false, 'square needs 3 buttons');
+  G = quiet(game('square', 0)); G.btn[0] = 1;
+  assert.strictEqual(L.swToolOk(G, 0), false, 'square needs 2 buttons');
   G.btn[0] = 3; G.board[0] = G.board[0].map(() => 101);
   assert.strictEqual(L.swToolOk(G, 0), false, 'square needs an empty square');
 
   G = quiet(game('basket', 0)); G.ring = G.ring.slice(0, L.SW.OFFER); G.btn[0] = 5;
   assert.strictEqual(L.swToolOk(G, 0), false, 'basket: no patches left beyond the sale');
-  G = quiet(game('basket', 0)); G.btn[0] = 0;
-  assert.strictEqual(L.swToolOk(G, 0), false, 'basket costs 1');
+  G = quiet(game('basket', 0)); G.btn[0] = 1;
+  assert.strictEqual(L.swToolOk(G, 0), false, 'basket costs 2');
 
   G = quiet(game('thimble', 0)); G.board[0] = G.board[0].map(() => 101);
   assert.strictEqual(L.swToolOk(G, 0), false, 'thimble: no patch fits');

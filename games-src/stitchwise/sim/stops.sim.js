@@ -2,8 +2,8 @@
 //   node sim/stops.sim.js [games=200]  report: per stop and level the win rate of the plain player and of the hint player
 //                                      (the string 'hard'), the share of plain games reaching each goal, the average moves.
 //                                      Prints and writes sim/stops-last.txt.
-//   node sim/stops.sim.js tune         finds the rival skill k per stop and level so that the plain player's win rate meets
-//                                      the target (400 games); writes stops[].skill = [easy, medium, hard] into journey.json.
+//   node sim/stops.sim.js tune [games=200]  measures plain against nine strengths of the rival per stop and reads off the skill
+//                                      that meets each target; writes stops[].skill = [easy, medium, hard] into journey.json.
 const { Worker, isMainThread, parentPort } = require('worker_threads');
 const fs = require('fs'), path = require('path'), os = require('os');
 const L = require('./lib.js');
@@ -18,7 +18,6 @@ const LEVEL = ['Easy', 'Medium', 'Hard'];
 const PLAIN = { n: 9, g: .08, r: 0, l: .3 };
 const HINT = 'hard';
 const CAP = 1000;          // turns; a game still running then counts as a loss and is counted in "stuck"
-const TUNE_GAMES = 400;    // at least 400 games at the final k
 const BOSS_1BASED = [6, 12, 18, 24];
 
 const seedOf = (g, i, lvl) => 1 + g * 7919 + i * 131 + lvl * 17;
@@ -46,10 +45,10 @@ function play(i, lvl, seed, player, opp, tools) {
   return { won: !stuck && st.won, g1: goalMet(goals[0], st), g2: goalMet(goals[1], st), moves: G.turns, stuck };
 }
 
-function targetOf(i, lvl) { // Medium: straight line 82 (stop 1) to 40 (stop 30), minus 2 on boss stops; Easy = Medium + 11 (max 90); Hard = Medium - 12
+function targetOf(i, lvl) { // Medium: straight line 82 (stop 1) to 40 (stop 30), minus 2 on boss stops; Easy = Medium + 11 (max 86); Hard = Medium - 12
   let m = 82 + (40 - 82) * i / (NSTOP - 1);
   if (BOSS_1BASED.includes(i + 1)) m -= 2;
-  if (lvl === 0) return Math.min(90, m + 11);
+  if (lvl === 0) return Math.min(86, m + 11);
   if (lvl === 2) return m - 12;
   return m;
 }
@@ -94,7 +93,7 @@ function runPool(tasks) {
   return new Promise((resolve, reject) => {
     const out = new Array(tasks.length);
     if (!tasks.length) return resolve(out);
-    const n = Math.max(1, Math.min(tasks.length, (os.cpus().length || 2) - 1, Number(process.env.WORKERS) || 99));
+    const n = Math.max(1, Math.min(tasks.length, (os.cpus().length || 2), Number(process.env.WORKERS) || 99));
     let next = 0, done = 0;
     const feed = w => { if (next < tasks.length) { w.task = next; w.postMessage(tasks[next++]); } else w.terminate(); };
     for (let j = 0; j < n; j++) {
@@ -111,7 +110,7 @@ function rpad(s, n) { s = String(s); return s.length >= n ? s : ' '.repeat(n - s
 
 async function report(games) {
   const tasks = [];
-  for (let i = 0; i < NSTOP; i++) for (let lvl = 0; lvl < 3; lvl++) tasks.push({ type: 'report', i, lvl, games });
+  for (let i = 0; i < NSTOP; i++) if (!process.env.ONLY || process.env.ONLY.split(',').includes(String(i + 1))) for (let lvl = 0; lvl < 3; lvl++) tasks.push({ type: 'report', i, lvl, games });
   const rows = await runPool(tasks);
   const lines = [];
   lines.push(`Stitchwise stops: ${games} games per cell, seed-fixed. plain = {n:9,g:.08,r:0,l:.3}; hint = 'hard'. Rival = aiSkill(k, style).`);
@@ -124,7 +123,7 @@ async function report(games) {
   lines.push(`games stopped at the turn cap (counted as losses): ${stuck}`);
   const text = lines.join('\n') + '\n';
   process.stdout.write(text);
-  fs.writeFileSync(LAST, text);
+  if (!process.env.ONLY) fs.writeFileSync(LAST, text);
 }
 
 async function tune(games) {
