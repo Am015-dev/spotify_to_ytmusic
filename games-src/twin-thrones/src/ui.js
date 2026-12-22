@@ -261,7 +261,7 @@ var TT_TEST = {};
     } catch (e) { return null; }
   }
   function renderMil() {
-    var G = U.G, pw = $('pawn'); L = shown('loot') || G.loot; pw.style.left = 100 * (shown('mil') + 9.5) / 19 + '%';
+    var G = U.G, pw = $('pawn'), mel = $('mil'), sm = shown('mil'); L = shown('loot') || G.loot; pw.style.left = 100 * (sm + 9.5) / 19 + '%'; if (mel) mel.classList.toggle('left', sm < 0);   // the pawn on the left half: the 'War track' label moves right
     [[3, 0], [6, 1]].forEach(function (z) { var a = $('tg' + z[0]), b = $('tg' + (-z[0])); if (a) a.style.visibility = L[0][z[1]] ? 'hidden' : ''; if (b) b.style.visibility = L[1][z[1]] ? 'hidden' : ''; });
   }
   function renderTokens() {
@@ -280,6 +280,7 @@ var TT_TEST = {};
       var c = BY[cell.id], e = document.createElement('div');
       e.className = 'card v4 ' + d.mode + (d.w < 76 ? ' sm' : d.w >= 150 ? ' lg' : '') + (d.big && d.h < 126 ? ' low' : '') + (d.h < (d.big ? 104 : 84) ? ' tiny' : '') + ' face'; e.style.setProperty('--nmh', d.nmh + 'px'); e.dataset.col = c.col; e.id = 'c' + cell.i; e.style.setProperty('--cw', d.w + 'px'); e.style.setProperty('--cc', 'var(--c-' + c.col + ')');
       e.style.width = d.w + 'px'; e.style.height = d.h + 'px'; e.style.left = (d.ox + cell.x * d.u - d.w / 2) + 'px'; e.style.top = (d.oy + cell.r * d.step) + 'px'; e.style.zIndex = cell.r + 1;
+      if (d.step < d.h - 8 && G.pyr.some(function (q) { return !q.taken && q.r === cell.r + 1 && q.x < cell.x && cell.x - q.x < 1.9; })) e.classList.add('lap');   // the card on top hides this price
       if (cell.taken) e.classList.add('taken');
       else if (!cell.up || (U.flips && U.flips.indexOf(cell.i) >= 0)) { e.classList.add('down', 'a' + G.age); e.innerHTML = slot('back-age' + G.age) + '<div class="dn">Age ' + AGE[G.age] + '</div>'; fillArt(e); }
       else { var open = av.indexOf(cell.i) >= 0, pt = priceTag(G, c); e.innerHTML = cardHtml(c, d.w, pt.h); if (open) e.classList.add('p-' + pt.k); fillArt(e); }
@@ -502,7 +503,7 @@ var TT_TEST = {};
     if (p === 0) { U.marks = []; U.lastRival = []; } else if (U.mode === 'cpu' && !U.tut && !U.replay && G.phase === 'play') U.lastRival.push({ G: E.clone(G), m: m });
     if (U.first && p === 0) TT_FG.before(G);
     if (m.t === 'build') { G.tag = G.tag || {}; G.tag[G.pyr[m.i].id] = priceTag(G, BY[G.pyr[m.i].id]).h; }   // the price the table showed stays on the card
-    var rated = (U.hintsOn && !U.tut && U.mode === 'cpu' && p === 0 && G.phase === 'play' && !G.pend.length && m.i != null) ? rateMove(G, p, m) : null; var say = U.first && rated && rated.g === 'poor' ? TT_FG.comment(G, m) : ''; if (U.first) rated = null;   // the first game says it in its own words, about this card only, before the rival moves
+    var rated = (U.hintsOn && (U.first || U.hintShow) && !U.tut && U.mode === 'cpu' && p === 0 && G.phase === 'play' && !G.pend.length && m.i != null) ? rateMove(G, p, m) : null; var say = U.first && rated && rated.g === 'poor' ? TT_FG.comment(G, m) : ''; if (U.first) rated = null;   // the first game says it in its own words, about this card only, before the rival moves
     if (U.tut && p === 0 && window.TT_TUTOR && TT_TUTOR.beforePlayerMove) TT_TUTOR.beforePlayerMove(G, m);
     E.apply(G, m); U.sel = null; U.wpick = false; U.fingerDone = true; U.seq++; clearRest(); U.hintShow = false; clearTimeout(U.idleT);
     U.busy = true; U.narr = true; U.mover = p; U.disp = snap; U.flips = G.pyr.filter(function (c) { return c.up && !prevUp[c.i] && !c.taken; }).map(function (c) { return c.i; });
@@ -564,7 +565,7 @@ var TT_TEST = {};
     var seg = '<div class="seg" id="lvls">' + ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === lv ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === lv) + '">' + l + '</button>'; }).join('') + '</div>';
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Build the better city. Most points wins.</p>' +
       (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game<small>' + sub + '</small></button>') +
-      '<button class="btn big ' + (fd ? 'go' : 'alt') + '" data-start="1" data-a="play">Quick game</button>' + seg +
+      '<button class="btn big ' + (fd ? 'go' : 'alt') + '" data-start="1" data-a="play">Play<small>The full game</small></button>' + seg +
       '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Story</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
     U.tut = false; SND.sync(); bgSlot($('lid'), 'title-bg');
   }
@@ -605,9 +606,7 @@ var TT_TEST = {};
     if (G.reason === 'military') return wn + (cpu && G.winner === 0 ? ' won' : ' won') + ' by war: the pawn reached the capital.';
     if (G.reason === 'science') return wn + ' won by science: six different symbols.';
     if (G.reason === 'tiebreak') return 'Tie ' + w.total + '-' + l.total + ': ' + wn + win + ' on civic points ' + w.blue + ' to ' + l.blue + '.';
-    var LB = { blue: 'civic cards', green: 'science', yellow: 'trade cards', guild: 'guilds', wonder: 'wonders', token: 'tokens', coins: 'coins', mil: 'war' };
-    var ks = Object.keys(LB).sort(function (x, y) { return (w[y] - l[y]) - (w[x] - l[x]); }).slice(0, 2).filter(function (k) { return w[k] > l[k]; });
-    return wn + ' won ' + w.total + ' to ' + l.total + ' on points' + (ks.length ? '. Biggest gaps: ' + ks.map(function (k) { return LB[k] + ' +' + (w[k] - l[k]); }).join(', ') : '') + '.';
+    return wn + ' won ' + w.total + ' to ' + l.total + ' on points.';   // what decided it stands in resultLine below
   }
   function reasonText(G) {
     var mine = U.mode === 'cpu' ? G.winner === 0 : true; return { military: mine ? 'Military supremacy: the conflict pawn reached the rival capital.' : 'Military supremacy: the conflict pawn reached your capital.', science: 'Science supremacy: six different symbols.', points: 'Victory on points.', tiebreak: 'Tied on points, won on civic points.', draw: 'A perfect draw.' }[G.reason] || G.reason;
@@ -626,7 +625,7 @@ var TT_TEST = {};
     [['Civic cards', 'blue'], ['Science', 'green'], ['Trade cards', 'yellow'], ['Guilds', 'guild'], ['Wonders', 'wonder'], ['Science bonus', 'token'], ['Coins', 'coins'], ['War', 'mil']].forEach(function (k) { if (!a[k[1]] && !b[k[1]]) return; h += '<tr><td>' + k[0] + '</td><td class="cu" data-n="' + a[k[1]] + '">0</td><td class="cu" data-n="' + b[k[1]] + '">0</td></tr>'; });
     h += '<tr class="hl"><td>Points</td><td class="cu" data-n="' + a.total + '">0</td><td class="cu" data-n="' + b.total + '">0</td></tr></table></details>' + (G.reason === 'military' || G.reason === 'science' ? '<p class="sm">An early ' + (G.reason === 'military' ? 'war' : 'science') + ' win: points do not decide this game.</p>' : G.winner < 0 ? '<p class="sm">A tie: same points and same civic points, so nobody wins.</p>' : '');
     var nudge = ''; if (U.first) TT_FG.finished(); if (!U.tut && !U.camp && !U.first && U.mode === 'cpu' && (U.lvl === 'easy' || U.lvl === 'medium')) { var nx = U.lvl === 'easy' ? 'medium' : 'normal', nk = 'tt_w_' + U.lvl, ew = 0; try { ew = G.winner === 0 ? (+localStorage.getItem(nk) || 0) + 1 : 0; localStorage.setItem(nk, ew); } catch (e) { ew = G.winner === 0 ? 1 : 0; } if (ew >= 2) nudge = '<p class="sm">You beat ' + U.lvl[0].toUpperCase() + U.lvl.slice(1) + ' ' + ew + ' times in a row. Try ' + nx[0].toUpperCase() + nx.slice(1) + '?</p><button class="btn alt" data-trylvl="' + nx + '">Play ' + nx[0].toUpperCase() + nx.slice(1) + '</button>'; }
-    h += nudge + '<p class="line">' + esc(resultLine(G)) + '</p><button class="btn" data-again="1">Play again</button><button class="btn alt" data-title="1">Title</button></div>'; r.innerHTML = h; bgSlot($('rcity'), 'city-board-p' + (wp + 1)); fillArt(r); countUp(r); if (U.tut && window.TT_TUTOR && TT_TUTOR.onResult) TT_TUTOR.onResult(G);
+    h += nudge + '<p class="line">' + esc(resultLine(G)) + '</p>' + '<button class="btn" data-again="1">Play again</button><button class="btn alt" data-title="1">Title</button></div>'; r.innerHTML = h; bgSlot($('rcity'), 'city-board-p' + (wp + 1)); fillArt(r); countUp(r); if (U.tut && window.TT_TUTOR && TT_TUTOR.onResult) TT_TUTOR.onResult(G);
   }
 
   // ---------- drawers

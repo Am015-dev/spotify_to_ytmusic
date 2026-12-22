@@ -56,7 +56,7 @@ function renderTable() {
   const tblH = Math.max(120, L.h - (beltH || (L.ph ? 150 : 210)) - 10), tblW = L.w - 16;
   const nrow = L.orows + (hasMe ? meW : 0), rH = Math.max(44, (tblH - 6 * (L.orows + (hasMe ? 1 : 0))) / nrow);
   const rowOther = rH, rowMe = rH * meW;
-  const els = [], oldSeats = {}; for (const c of tbl.children) if (c.dataset && c.dataset.sg) oldSeats[c.dataset.rk] = c;
+  const els = [], fresh = [], oldSeats = {}; for (const c of tbl.children) if (c.dataset && c.dataset.sg) oldSeats[c.dataset.rk] = c;
   const sigAll = [L.cols, np, hasMe ? 1 : 0].join(',');
   for (const s of order) {
     const isMe = hasMe && s === f;
@@ -85,10 +85,12 @@ function renderTable() {
     const sg = seatSig(s, tab, info, pcs, isMe, dm) + '|' + sigAll;
     const old = oldSeats[s];
     if (old && old.dataset.sg === sg) { els.push(old); continue; }
-    const e = seatEl(s, tab, info, pcs, isMe, dm); e.dataset.rk = s; e.dataset.sg = sg; els.push(e);
+    const mk = d => { const x = seatEl(s, tab, info, pcs, isMe, d); x.dataset.rk = s; x.dataset.sg = sg; return x; }, e = mk(dm); els.push(e); if (L.ph) fresh.push({ i: els.length - 1, dm, mk });
   }
   let same = tbl.children.length === els.length; if (same) for (let i = 0; i < els.length; i++) if (tbl.children[i] !== els[i]) { same = false; break; }
   if (!same) tbl.replaceChildren(...els);
+  // phone: stacks and tags differ in width, so the tray is measured; the plates shrink until the last dish is inside
+  for (const f of fresh) for (let d = f.dm; d.pd > 26;) { const c = els[f.i].querySelector('.ctr'); if (c.scrollWidth <= c.clientWidth + 1) break; d = Object.assign({}, d, { pd: Math.max(26, d.pd - 4), tight: true }); const x = f.mk(d); els[f.i].replaceWith(x); els[f.i] = x; }
   if (UI.land && PX.on) for (const k of UI.land) PX.landSet.add(k);
   UI.land = null; markCur();
   if (!tbl.__ap) { tbl.__ap = 1; try { KIT.applyTable($('#bd'), 'day'); } catch (e) { } }

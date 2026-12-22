@@ -46,7 +46,7 @@ function potTap(ev) {
   if (c) { icon = chipHTML(c.c + c.v, 44); title = keyName(c.c + c.v); text = c.c === 'W' ? 'White chip: adds ' + c.v + ' to the limit of ' + CF.limitOf(G, p) + '.' : chipShort(c.c + c.v); }
   else if (i === p.droplet) { icon = ico('drop', 36); title = 'Droplet'; text = 'Every brew starts here. Rubies push it on.'; }
   else if (i === p.rat && p.rat > p.droplet) { icon = ico('rat', 36); title = 'Rat stone'; text = 'A head start for being behind on points.'; }
-  else { title = 'Space ' + i; text = 'Stop here: ' + plural(D.COINS[i], 'coin') + ', ' + plural(D.VP[i], 'point') + (D.RUBY[i] ? ' and a ruby' : '') + '.'; }
+  else { title = 'Space ' + D.COINS[i]; text = 'Stop here: ' + plural(D.COINS[i], 'coin') + ', ' + plural(D.VP[i], 'point') + (D.RUBY[i] ? ' and a ruby' : '') + '.'; }
   lpHide(); const b = h('div#lpb', { role: 'status' }, icon ? h('span.lpi', { html: icon }) : null, h('div.lpt', h('b', title), h('div', text))); document.body.appendChild(b);
   const px = r.left + r.width / 2 + q.x * k, py = r.top + r.height / 2 + q.y * k, bw = b.offsetWidth, bh = b.offsetHeight;
   b.style.left = Math.max(8, Math.min(innerWidth - bw - 8, px - bw / 2)) + 'px'; b.style.top = (py - k - bh > 60 ? py - k * .8 - bh : py + k * .8) + 'px'; LP.src = cw; snd('click'); return true;
@@ -73,7 +73,7 @@ function stgPot(d) {   // the chips this maker pulled today, the same painted ch
   const n = {}; d.pot.forEach(k => { n[k] = (n[k] || 0) + 1; });
   return Object.keys(n).map(k => '<span class="dstk" data-lp="chip:' + k + '">' + chipHTML(k, 40) + (n[k] > 1 ? '<b>×' + n[k] + '</b>' : '') + '</span>').join('');
 }
-const stgSay = d => (d.boom && !d.prot ? 'Exploded, space\u00a0' : 'Space\u00a0') + d.sp;
+const stgSay = d => (d.boom && !d.prot ? 'Exploded, space\u00a0' : 'Space\u00a0') + D.COINS[d.sp];   // the number printed on the pot
 function stgRow(d, v, anim) {
   const p = d.p, me = p.seat === v, q = !anim && me && p.q && p.q.h === 'de' ? p.q : null, lose = d.boom && !d.prot;
   const row = h('div.ds' + (me ? '.me' : '') + (lose ? '.bm' : '') + (anim ? '.pre' : '.lit'), { 'data-seat': p.seat });
@@ -155,7 +155,7 @@ function stgRace(ds, v, play, R) {
   const lead = key => { const ord = ds.slice().sort((a, b) => b[key] - a[key]), a = ord[0], b = ord[1]; return { a, tie: !!b && a[key] === b[key], line: !b ? '' : a[key] === b[key] ? 'Level at ' + a[key] + ' points.' : (a.p.seat === v ? 'You lead' : a.p.name + ' leads') + ' by ' + (a[key] - b[key]) + '.' }; };
   const fresh = !play && STG.raced !== R.round, first = lead(play || fresh ? 'start' : 'after');
   const por = h('img.drpor', { alt: '', width: 112, height: 112, draggable: 'false' }); por.onerror = () => por.remove();
-  const hl = h('span', play ? 'Counting…' : first.line);
+  const hl = h('span', play || fresh ? 'Counting…' : first.line);
   const show = L => { const c = D.CHARS[chefOf(L.a.p.seat) % 4]; por.src = 'media/camp-' + c.id + '.webp'; por.style.setProperty('--rc', c.css); por.style.display = L.tie ? 'none' : ''; hl.textContent = L.line; hl.hidden = !L.line; };
   if (play) por.style.display = 'none'; else show(first);
   box.appendChild(h('div.drhero', por, h('div.drhl', h('b', 'Points after day ' + R.round), hl)));
