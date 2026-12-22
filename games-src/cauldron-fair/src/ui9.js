@@ -156,7 +156,7 @@ function stgRace(ds, v, play, R) {
   const fresh = !play && STG.raced !== R.round, first = lead(play || fresh ? 'start' : 'after');
   const por = h('img.drpor', { alt: '', width: 112, height: 112, draggable: 'false' }); por.onerror = () => por.remove();
   const hl = h('span', play || fresh ? 'Counting…' : first.line);
-  const show = L => { const c = D.CHARS[chefOf(L.a.p.seat) % 4]; por.src = 'media/camp-' + c.id + '.webp'; por.style.setProperty('--rc', c.css); por.style.display = L.tie ? 'none' : ''; hl.textContent = L.line; hl.hidden = !L.line; };
+  const show = L => { const c = D.CHARS[chefOf(L.a.p.seat) % 4]; por.src = campFace(campCast(L.a.p.seat) || c.id); por.style.setProperty('--rc', c.css); por.style.display = L.tie ? 'none' : ''; hl.textContent = L.line; hl.hidden = !L.line; };
   if (play) por.style.display = 'none'; else show(first);
   box.appendChild(h('div.drhero', por, h('div.drhl', h('b', 'Points after day ' + R.round), hl)));
   if (fresh) setTimeout(() => show(lead('after')), 800);

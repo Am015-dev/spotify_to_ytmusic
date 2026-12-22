@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Factions | 4 | 4 | in | BOOK |
 | Basic faction cards (14 for each faction) | 56 | 56 | in | LIST |
-| Advanced faction cards | 14 | 14 | part: one card of 14 has Votes and Lore swapped (published 2 Votes, 0 Lore) | LIST |
+| Advanced faction cards | 14 | 14 | in | LIST |
 | Headquarters cards | 6 | 6 | in | LIST |
 | Tactics (4 for each faction) | 16 | 16 | in | LIST |
 | Favour actions | 4 | 4 | in | LIST |
@@ -38,7 +38,7 @@
 |---|---|---|---|
 | Set-up for 2, 3 and 4 players, game length 4, 5 or 6 Rounds |  | in | logic-test.js 1-11 |
 | Start of the Year: draw to Hand Size, Order Track by Influence, ties turn round |  | in | logic-test.js 12-20 |
-| Attrition: reshuffle and Hand Size -1; if the hand is still not full it happens again, down to 3 |  | part: happens only once in a draw today |  |
+| Attrition: reshuffle and Hand Size -1; if the hand is still not full it happens again, down to 3 |  | in | game/rules-test.js Attrition repeats inside one draw |
 | Bids: strict order, take, steal, take back, occupy, replace |  | in | logic-test.js 21-34 |
 | Great Road: one card or two leave, refill, reshuffle |  | in | game/rules-test.js Great Road refill |
 | Heralds, one face-down card for each Region, short hands place first |  | in | logic-test.js 35-39 |
@@ -46,7 +46,7 @@
 | Clash Markers by the last player, Clash steps, Strength, ties and new Clashes |  | in | logic-test.js 42-63 |
 | Commands: Ambush, Retreat, Flank, Deploy, Rally, Deadly |  | in | logic-test.js 62-73, 94-96 |
 | Traits: Invulnerable, Resilient, Pathfinder |  | in | logic-test.js 64-65, 88 |
-| Rewards: choose a Location, then the Herald Reward, then the Location Reward |  | part: today the Location Reward comes first |  |
+| Rewards: choose a Location, then the Herald Reward, then the Location Reward |  | in | game/rules-test.js Herald Reward comes before the Location Reward |
 | The six Location Rewards |  | in | logic-test.js 49-54 |
 | Kingdom's Favour: claim, take, 3 uses, back after the third |  | in | logic-test.js 74-82 |
 | Govern and Journey, buying Site cards, headquarters to the Supply |  | in | logic-test.js 83-93 |
@@ -56,8 +56,8 @@
 | Printed, gained and blank information |  | in | game/rules-test.js Soot Saboteurs, Bramble Feast |
 | Hidden, private and public information |  | in | game/hidden-test.js |
 | Every Kingdom Card, Tactic, Favour and advanced card does what its text says |  | in | game/rules-test.js card tests |
-| Taking a Kingdom Card with the raid Tactic is not stealing: no steal bonus, no steal ban |  | part: treated as a steal today |  |
-| The Tactic that pays for Eliminating pays once for each Clash |  | part: pays for each killing card today |  |
+| Taking a Kingdom Card with the raid Tactic is not stealing: no steal bonus, no steal ban |  | in | game/rules-test.js Reed Ambush is a move, not a steal |
+| The Tactic that pays for Eliminating pays once for each Clash |  | in | game/rules-test.js Hot Iron pays once per Clash |
 | Advanced Set-up with one mulligan |  | in | logic-test.js 154-155 |
 | Solo S1 Set-up of the opponent |  | missing |  |
 | Solo S2 Start of the Year: threats |  | missing |  |

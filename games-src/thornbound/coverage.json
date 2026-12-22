@@ -25,9 +25,8 @@
      "what": "Advanced faction cards",
      "published": 14,
      "ours": 14,
-     "state": "part",
-     "source": "LIST",
-     "note": "one card of 14 has Votes and Lore swapped (published 2 Votes, 0 Lore)"
+     "state": "in",
+     "source": "LIST"
     },
     {
      "what": "Headquarters cards",
@@ -227,10 +226,9 @@
     },
     {
      "rule": "Attrition: reshuffle and Hand Size -1; if the hand is still not full it happens again, down to 3",
-     "state": "part",
-     "test": "",
-     "source": "FORUM",
-     "note": "happens only once in a draw today"
+     "state": "in",
+     "test": "game/rules-test.js Attrition repeats inside one draw",
+     "source": "FORUM"
     },
     {
      "rule": "Bids: strict order, take, steal, take back, occupy, replace",
@@ -276,10 +274,9 @@
     },
     {
      "rule": "Rewards: choose a Location, then the Herald Reward, then the Location Reward",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "today the Location Reward comes first"
+     "state": "in",
+     "test": "game/rules-test.js Herald Reward comes before the Location Reward",
+     "source": "BOOK"
     },
     {
      "rule": "The six Location Rewards",
@@ -337,17 +334,15 @@
     },
     {
      "rule": "Taking a Kingdom Card with the raid Tactic is not stealing: no steal bonus, no steal ban",
-     "state": "part",
-     "test": "",
-     "source": "FORUM",
-     "note": "treated as a steal today"
+     "state": "in",
+     "test": "game/rules-test.js Reed Ambush is a move, not a steal",
+     "source": "FORUM"
     },
     {
      "rule": "The Tactic that pays for Eliminating pays once for each Clash",
-     "state": "part",
-     "test": "",
-     "source": "FORUM",
-     "note": "pays for each killing card today"
+     "state": "in",
+     "test": "game/rules-test.js Hot Iron pays once per Clash",
+     "source": "FORUM"
     },
     {
      "rule": "Advanced Set-up with one mulligan",
