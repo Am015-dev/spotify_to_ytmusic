@@ -1,7 +1,7 @@
 // coverage: every tile type placed, every feature type scored, every expansion rule fired; mixed AI/random play;
 // checkInvariants after EVERY move, full graph rebuild every 25 moves, probe-vs-real check on every placement
 const fs=require('fs'),vm=require('vm');const D=__dirname+'/src/';
-const src=['data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`;
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`;
 globalThis.__C={};const __c=k=>__C[k]=(__C[k]||0)+1;
 var __rb=0;{const a=rebuildCheck;rebuildCheck=()=>{__rb=1;try{return a()}finally{__rb=0}}}
 {const a=place;place=(t,r,x,y)=>{if(__rb)return a(t,r,x,y);__c('tile:'+TT[t].id);if(TT[t].V.length)__c('river:tile');if(TT[t].lake)__c('river:pond');return a(t,r,x,y)}}

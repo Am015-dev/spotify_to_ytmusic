@@ -8,7 +8,7 @@ engine breakages (monastery 8, pennants dropped, field 2, occupancy ignored, lar
 Sources: the publisher's rulebook text (base game 3rd edition, expansions 1 and 2) via the rules summaries at rules.dized.com, the
 rulebook PDFs at hans-im-glueck.de and the Board Game Arena help page, plus the project's `game/rules-notes.md` for the choices where sources differ.
 Rules 1 to 5 are the box contents; 6 onward are play. Section G covers the expansions that are in the game (river, tavern/basilica, goods/mason/hog).
-Rule 5 (Merchants & Masons tile geometry) is the one **known open** item: see the note at the end.
+Rule 5 (Merchants & Masons tile geometry) was open until 22 Dec: see the note at the end.
 
 Edition: the 3rd edition (2-tile town = 4, farmers 3 per completed town, hog +1 per town).
 
@@ -104,11 +104,9 @@ Edition: the 3rd edition (2-tile town = 4, farmers 3 per completed town, hog +1 
 70. River: the river tile must continue the river; a curve may not bend the same way as the previous curve (no U-turn)
 71. Sixth player is allowed with Taverns & Basilicas
 
-## Note on rule 5 (known open)
-Seven Merchants & Masons field pieces (TB_CcRRx_c x2, TB_CcRR_wG, TB_CcRC_c, TB_CcRC_g, TB_CcRx_w, TB_RCcx_g) list a town as adjacent to a field that,
-by corner geometry, does not reach it (the field lies across a road stub or hedge). The drawn art agrees with the data, and the rulebook text available here does not
-say which is right, so the data was NOT changed: a wrong guess would change farmer scores, and a fix would also need the tile drawings (UI, owned by W426).
-Effect: at game end a farmer on one of those fields might get 3 extra points per such town. Needs the physical tiles to settle.
+## Note on rule 5 (settled 22 Dec)
+Seven Merchants & Masons field pieces lie between a road and the gate it ends at (TB_CcRRx_c x2, TB_CcRR_wG, TB_CcRC_c, TB_CcRC_g, TB_CcRx_w, TB_RCcx_g). Public pictures of
+the tiles show that they touch the town wall, as the research list said. A later corner rule had taken these contacts away; they are back, and a farmer there is paid for that town.
 
 ## Abbot, gardens, start player (checked by game/abbot-test.js)
 - Only the abbot stands on a garden; he may also stand on a priory; nowhere else.

@@ -30,7 +30,9 @@ Five linked scenarios and pieces for every scenario. Same castaways and same num
 - *5 crew cards*, never counted as players: Boy (1 helping pawn, 5 life, weather hurts him, does not eat), Horse (1 helping pawn, any land counts as next to the camp, nothing hurts it), Parrot (first player +2 det in the morale phase, before morale), Lookout (the land pile lies face up), Surgeon (own pawn: one day picks a herb, a later day uses it: anybody heals 1; nothing hurts him).
 - *Missionary*, a castaway for any scenario, not advised alone. Life: 4 hearts, morale UP arrow, 5 hearts, morale down arrow, 1 heart. Own idea: Diary. Skills: 2 det no food spoils tonight; 1 det one castaway gives any number of det to another; 3 det discard any threat card without action or effect; 2 det no adventure card for a "?" just rolled.
 
-**Campaign**
+Built (`ship.js`, tests X1-1 to X1-35): the 14 cards, the marks, the 5 crew members, the Missionary. The Surgeon's pawn has nothing else to do, so he works by himself: herb one day, healing the next time somebody is hurt.
+
+**Campaign** (not built: the goals of its five scenarios stand on a page that no public source shows)
 - *The Naturalist* always plays, extra: 1 pawn, collects det, can be first player, eats, sleeps outside like all; not counted for costs or "number of players". Life 4 hearts, down arrow, 4 hearts (scenario 2 with bonus: 6, arrow, 4). Skills: 3 det cover a morale arrow on any sheet until the end of the scenario; 2 det when hunting: beast strength -1; own pawn + 2 det: remove a black marker from a place next to the camp (usable after the action phase).
 - *Crew* cards drawn per scenario: easy 2, standard 1, hard 0.
 - *6 event cards* only with him: no job today / action 1 pw + 1 det: morale -1, effect no job today; 2 wounds / 1 pw: he loses 1 det, effect 2 wounds; no skills today / 1 pw: 1 det, effect morale -1 and all -1 det; only Rest today / 1 pw + pot-herbs (medicine): 1 det, effect 2 wounds; must eat 1 more tonight or 2 wounds / 1 pw + 1 wood: 1 det, effect all 1 wound; if possible lose 1 find of any kind / 1 pw + 1 det: 1 fossil, effect he loses 2 det.

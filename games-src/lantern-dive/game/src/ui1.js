@@ -73,7 +73,7 @@ function iMustAct() { const v = viewSeat(); return v >= 0 && G && !isOver() && L
 // the dive label in the bar
 function diveLabel() {
   if (UI.mode === 'descent' && G.desc && typeof DESC !== 'undefined') { const Z = DESC[G.desc.zi]; return Z.name + ' · ' + (G.boss ? CHAR[G.boss.id].name : 'dive ' + (G.desc.si + 1) + ' of 3') + (G.desc.tryN > 1 ? ' · try ' + G.desc.tryN : ''); }
-  const m = G.mission; if (m.kind === 'log') return 'Dive ' + m.id; if (m.kind === 'deep') return 'Deep dive ' + m.d; return m.name;
+  const m = G.mission; if (m.kind === 'log') return 'Dive ' + (m.label || m.id); if (m.kind === 'deep') return 'Deep dive ' + m.d; return m.name;
 }
 // W479 messages: pop-up text exists only in Hints mode (and Learn bubbles). Everything else is feedback on the table or the one status line.
 const msgOK = () => !!UI.prefs.hints && UI.mode !== 'tutorial' && !document.querySelector('.gxh-bub.on');
@@ -118,7 +118,7 @@ const Prog = {
     if (m.kind === 'log') {
       p.tries[m.id] = (p.tries[m.id] || 0) + 1;
       if (G.distress) p.flare[m.id] = true;
-      if (G.result.ok) { const n = (p.tries[m.id] || 1) + (p.flare[m.id] ? 1 : 0); if (!p.done[m.id] || n < p.done[m.id]) p.done[m.id] = n; p.att[m.id] = p.done[m.id]; p.cur = Math.max(p.cur, Math.min(33, m.id + 1)); p.tries[m.id] = 0; }
+      if (G.result.ok) { const n = (p.tries[m.id] || 1) + (p.flare[m.id] ? 1 : 0); if (!p.done[m.id] || n < p.done[m.id]) p.done[m.id] = n; p.att[m.id] = p.done[m.id]; if (m.id <= 32) p.cur = Math.max(p.cur, Math.min(33, m.id + 1)); p.tries[m.id] = 0; }
     } else if (m.kind === 'deep') {
       if (G.result.ok) { p.deep.wins++; p.deep.level = m.d + 1; p.deep.best = Math.max(p.deep.best, m.d); p.deep.flare = p.deep.flare || {}; p.deep.flare[m.d] = !!G.distress; }
     }
