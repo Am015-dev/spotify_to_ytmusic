@@ -6,14 +6,15 @@ def face(fam, w, f): return "@font-face{font-family:'%s';font-weight:%s;font-sty
 SH = os.path.join('..', '..', 'shell', 'fonts')   # shared OFL fonts: games-src/shell/fonts/OFL-*.txt
 fonts = '/* Cinzel and Alegreya Sans: SIL Open Font License 1.1 (shell/fonts/OFL-*.txt) */\n' + face('Cinzel', 700, os.path.join(SH, 'cinzel-700.woff2')) + face('Alegreya Sans', 400, os.path.join(SH, 'alegreya-sans-400.woff2')) + face('Alegreya Sans', 700, os.path.join(SH, 'alegreya-sans-700.woff2'))
 SRC = {'gx-scenario.js': os.path.join(SP, 'shell', 'gx-scenario.js')}
-for f in ('scn.js', 'data.js', 'engine.js', 'ai.js', 'art.js', 'ui.js', 'tutor.js', 'story.js'): SRC[f] = os.path.join(S, f)
-SRC['gx-campaign.js'] = os.path.join(SP, 'shell', 'gx-campaign.js'); SRC['gx-stage-end.js'] = os.path.join(SP, 'shell', 'gx-stage-end.js'); SRC['campaign-data.js'] = None   # story mode: shared kit + campaign.json
-h = rd(os.path.join(S, 'head.html')).replace('/*FONTS*/', fonts + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + rd(os.path.join(SP, 'shell', 'gx-stage-end.css')))
+for f in ('scn.js', 'data.js', 'engine.js', 'ai.js', 'art.js', 'ui.js', 'tutor.js', 'people.js', 'place.js', 'backdrops.js', 'story.js'): SRC[f] = os.path.join(S, f)
+for f in ('gx-journey.js', 'gx-campaign.js'): SRC[f] = os.path.join(SP, 'shell', f)   # the journey: shared kits, campaign.json (stops), journey-story.json (words)
+SRC['campaign-data.js'] = None
+h = rd(os.path.join(S, 'head.html')).replace('/*FONTS*/', fonts + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + rd(os.path.join(SP, 'shell', 'gx-journey.css')))
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f
     assert tag in body, f
-    src = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';' if p is None else rd(p)
+    src = ''.join('window.%s = %s;' % (k, json.dumps(json.load(open(os.path.join(D, j), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False)) for k, j in (('CAMPAIGN', 'campaign.json'), ('JSTORY', 'journey-story.json'))) if p is None else rd(p)
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 for _f in (os.path.join(S, 'dev.js'), os.path.join(os.path.join(SP, 'shell'), 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
     body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)
