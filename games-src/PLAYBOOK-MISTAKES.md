@@ -1,9 +1,9 @@
 # Suite playbook and post-mortem (22 Dec 2026, all games except Nightrun)
 
 This file wins over every other rule file in games-src when they disagree. Rules here are numbered so a report can say "3.2 fails".
-START WITH "THE MISTAKES" AND "THE GATES" BELOW: they are the short version, the chapters explain.
+START WITH "THE MISTAKES", "BEFORE I ANSWER" AND "THE GATES" BELOW: they are the short version, the chapters explain.
 Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gameplay, 4 board game feel, 5 the one set of numbers, 6 how we work,
-7 suite scores. Last tidied 22 Dec, 16:00 UTC.
+7 suite scores. Last tidied 22 Dec, 16:35 UTC.
 
 ## THE MISTAKES (do not make them again)
 **The big one: wrong order.** We polished look, lessons and small faults of games whose core was wrong. Vinegrave got a new table, a lesson and three
@@ -29,6 +29,18 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M15 | The real game existed, but Play started our own invention: Redline on a short circuit of ours, the real ones behind "Full race", by the coordinator's order "the basic race stays as it is" | "does not play like the board game, the rules do not apply well" (5th no) | 3.5c: Play = the real game; never protect our old version from a published rule |
 | M16 | The audit found it, called it "some" and "small", and headed the page FAITHFUL | same | judge what the gaps together do to the game; 6.3c |
 | M17 | The coordinator played three rounds looking for faults, without the rule book, and noted "gate F: yes" | same | gate F with the rule book open and one game to its end |
+| M18 | Finished work waited in two containers for a "yes, push", and the coordinator asked the owner three times to open the sessions and type it. Cause: our own rules contradicted each other ("push after each step" and "gate red: push nothing") | "why do you keep bothering me?" | 6.11; REVIEWS/suite-22dec/POSTMORTEM-ASKING.md |
+| M19 | "Deploy is blocked for the coordinator" was repeated for three days as a fixed fact. It was a judgement on single commands of 19 Dec: two deploys that day went through, the next ones, first with the picture check switched off (VIS_SLUGS=","), were refused, and it was not looked at again | "why were the others not blocked, what have you changed?" | 6.12: say what was refused, when and why; never switch a check off in a deploy |
+| M20 | False answers: "Nothing is deployed" 11 times on 22 Dec while picture pushes were going live; "all five expansions are in"; "ready to try"; "blocked for the coordinator". Each was copied from a note, a summary or a worker, none was checked at that moment | "I want you to not repeat the same mistakes and false answers" | BEFORE I ANSWER, below; facts.py; ANSWER-CHECK.md |
+| M21 | From one photo of another game on his table the coordinator concluded "wrong original", stopped the Basileia worker and started a new game, without asking | "no, keep it, do not waste my time" | 1.7: a photo or remark that would throw work away is answered with ONE short question first; nothing is stopped or restarted before his answer |
+
+## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
+One cause behind all false answers: an old note was repeated as if it had just been checked. So:
+- **A fact has a source of this turn**: a command, a page opened, a game played. Else it says "not checked since <time>" or "the worker says".
+- **Live, published, blocked, pushed: only from `scripts/facts.py`** (3 seconds). **A number or "all": only counted.** **"Fixed": only seen working.** **"Because": only proven, else "my guess".**
+- **Wrong before? Say it first**, in one plain sentence, correct the note it came from in the same turn, and look for the same wrong line in the other files.
+- **It does not hang on memory:** ANSWER-CHECK.md is put in front of the coordinator by a hook right before every closing message (.claude/hooks/answer-check.py).
+- **One place per rule.** A rule that changes is changed where it stands and deleted everywhere else (the wrong "deploy is blocked" lived on in COORDINATOR-PROTOCOL.md for three days).
 
 ## THE GATES (in this order; stop at the first "no" and fix that, nothing later)
 - **A. It is the real game.** Table "real rule or count / ours" for every rule, component and card number, checked against public sources by somebody who
@@ -45,6 +57,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | gloamwar (Basileia) | sent a photo of a rich table of a sister game; "no, keep it (the two-player war game), do not waste my time" | the original stays; the photo is a picture of how full and rich a table looks (4.14) |
 | 22 Dec | redline-rally | "plays better but still has gameplay issues, it does not play like the board game, the rules do not apply well" (5th no; Play started a circuit of our own, reactions were three questions) | 3.5c; REVIEWS/suite-22dec/POSTMORTEM-REDLINE.md |
 | 22 Dec | **hoardbreakers** | **"it plays well"** but "needs much better design, e.g. the inventory should be more like a board game or a video game and not a spreadsheet" | play stays; 4.14b |
 | 22 Dec | vale-of-banners | "nice design but very confusing, gamers do not understand what they have to do on their turn; the gameplay is very boring; the rules do not apply correctly" (our review: gameplay 8) | design stays; gates A and B: real tiles, the turn told by the table, a plan (3.13) |
@@ -108,6 +121,9 @@ Rules
 1.5 A test must fail when the game did not load. See it fail once before trusting it.
 1.6 One complaint is a complaint about the whole suite: on the same day look for the same mistake in every game and write the list. He should never
     find it twice.
+
+1.7 **Which game it follows is settled** (Basileia stays the two-player war game, second edition, owner's word 17:10). A sign that it could be
+    another one = one short question, no long list, and the running work goes on until he answers.
 
 ## 2. Tutorials: a staged first game (changed 22 Dec after the owner: "one step actions make the user annoyed")
 Goal: a stranger plays a real game from the first minute, then a full game alone, and can say how to win.
@@ -289,6 +305,16 @@ Hide the text: it must still look like people at a table.
 6.8 Up to 20 workers (owner, 22 Dec), one game each, checked once when due. Finished work is filmed before anyone calls it done.
 6.9 His notes come before everything: read the picture, answer in one line, add the verdict to chapter 0, give it to the game's worker.
 6.10 Restarting a worker throws its unpushed work away. Do it in the first minutes or wait until it is done.
+6.11 **Nobody asks the owner for a go-ahead** (22 Dec): not to push, not to open a session, not to type or press something. A red gate decides one thing only,
+    whether the game may be called ready. No more failures than before the work started = push and list them. More, or unsure = `scripts/save-work.sh <slug> "<what
+    fails>"`, a side branch, always allowed; the coordinator merges or repairs it. A worker ends with a report, never with a question. A worker that is stuck
+    anyway is replaced at the next check from the last pushed state; the owner reads one line about it. A question to him is only about HIS game: taste, what first.
+    A safety refusal is not worked around: one line, once. A new brief is checked against BRIEF-TEMPLATE.md before it is sent. A tool for all workers is tried on the real repository before it is announced
+    (save-work.sh of 16:23 could not push: a branch named "work" existed; the stop hook counted 116 old commits as lost). Side branches are named saved/<game>-<time>.
+6.12 **Publishing.** Every push that changes a file under games/ goes live by itself (.github/workflows/pages.yml). So: pages are changed only by build-all.py --deploy, with all
+    checks on, a few games that passed gates A to G, never VIS_SLUGS="," and never together with a git checkout that throws files away. Workers may ADD pictures under
+    games/<game>/media; they never replace or delete one there, a new picture gets a new name (22 Dec: 248 replaced Wildhaven pictures went live under the old page).
+    If auto mode refuses a deploy: the exact command, the date and the reason go to the owner once; he decides. After his word it is run once, unchanged and in the open.
 
 Worker brief (fill the capitals)
 ```
@@ -300,10 +326,11 @@ One command per Bash call; scripts and commit messages with the Write tool; git 
 git add explicit paths, fetch, merge, push after each fix. No force-push, no deploy, no pull request.
 Commit message: one plain line, no attribution trailers. No original game, publisher or designer names.
 Edit only this game's folder. Restore REVIEWS/gate-wide.md after a gate run. Never weaken a test.
+Never wait, never ask (6.11): red gate and no worse than before = push and list it; worse = scripts/save-work.sh GAME "what fails".
 Report: fixed (frame numbers, rule numbers), not fixed, not looked at, pushed sha.
 ```
 Running workers: at +3 min look once for a permission prompt; before archiving check the commits are on origin; the local test server
-stops after 2 h or a restart, check it before asking the owner to test; deploy is blocked for the coordinator: say it once.
+stops after 2 h or a restart, check it before asking the owner to test; deploys: see 6.12.
 
 ## 7. Suite scores
 **All gameplay and feel scores below are provisional** unless marked: they were given before the rules of 6.3c. Rules audit of all games: RULES-AUDIT-A/B in
@@ -319,7 +346,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | - | - | owner NO (22 Dec): gate A says no, Play starts an invented circuit (3.5c). Real circuit as default and one reaction step: in work. Then its two expansions, FIRST of all expansions (owner, 22 Dec): spec in redline-rally/EXPANSIONS.md; build only after his yes to the base race. The earlier "gate F: yes" is withdrawn |
+| redline-rally | - | - | real circuit; worker played a whole 2 lap race and the first game at both sizes with the book; coordinator 2 rounds on the laptop. Open: hand slides, top line place (in work); last act of the journey reachable in 3 to 13 % (too hard); full race and season not played by hand; owner's word |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work. owner YES to it as it is; Play asks for an extra goal of ours (3.5c): told the owner, not changed |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
@@ -333,11 +360,11 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12. Play stays a 1 against 2 duel for good (3.5c): in work |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
-| gloamwar (Basileia) | - | - | short war played by the coordinator, half a round on the laptop: gate B yes (threat arrows, plans with gain and risk, the rival does what he threatens). To do: battle scene is a form (4.14); "99 in 100" at a stronghold reads as if the city falls (say: field battle, then siege); the headline of a plan opens the rulebook. All in work |
+| gloamwar (Basileia) | - | - | two-player war game, stays. Coordinator 17:30, laptop, short war, first battle: armies face to face, field and walls with their own odds, defender withdraws behind the walls, "stay outside / march in" is a real choice: good. Faults: the war page (flag, or a tap near "Your move") is a form with bars and boxes (4.14); map flat and empty beside the owner's photo; "Throw your dice" was pressed and nobody threw, because the defender withdrew; the row of plans moves up after the roll, so a tap lands elsewhere. Worker running |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
-| thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work. 4 rounds instead of 5 (3.5c): in work; real cards wait unpushed in a blocked session |
+| thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work. 4 rounds instead of 5 (3.5c): in work; real cards: second start 16:23 |
 | shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work. default had no weather, a dog and 4 items too many (3.5c): in work |
 | vinegrave | - | - | gates A and B look good: coordinator played 1.5 rounds of the normal game on the laptop against the real rules, phone opened only; NOT yet gate F. To do: empty title, six white boxes, bare tray, wrong ring after a rival buys: in work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |

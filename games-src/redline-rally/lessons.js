@@ -6,7 +6,7 @@
 //   no heat left when over the limit: you spin out and lose all engine heat ............................... spin
 //   gear 1 cools up to 3 heat back into the engine, gear 2 cools 1, gears 3 and 4 none ................. cool
 //   end beside or just behind a rival: a slipstream glides you 2 more spaces ............................. slip
-//   boost: pay 1 heat after the reveal, flip cards until a speed card shows, add it ...................... boost
+//   boost: pay 1 heat in the reaction step, flip cards until a speed card shows, drive on ...................... boost
 (function () {
   if (!window.GXST) return;
   var $ = function (s) { return document.querySelector(s); };
@@ -47,7 +47,7 @@
   // every lesson: a fresh game, then the staged round, then the start values the judge compares against
   function setup(o) {
     UI.fast = false;
-    startGame({ track: 'practice', laps: 1, hum: 1, opp: 2, diff: 'easy', seed: 7, sup: false, tut: false });
+    startGame({ track: 'canyon', laps: 1, hum: 1, opp: 2, diff: 'easy', seed: 7, sup: false, tut: false });
     stage(o);
     L.n = 0; L.s = { pos: me().pos, eng: me().eng, spins: me().stats.spins, slips: me().stats.slips };
     drawPlan();
@@ -58,7 +58,7 @@
     { id: 'gear', title: 'Gear and speed', par: 1, moves: plays,
       rule: 'Gear = cards you play. The total of those cards is your speed, and you move that many spaces.',
       goal: 'Move 7 or more spaces this turn.',
-      setup: function () { return setup({ pos: 17, gear: 1, eng: 6, hand: ['4', '3', '1', '2', '3', '1', '2'], rivals: [{ pos: 15, cards: ['1', '1'] }, { pos: 14, cards: ['1', '1'] }] }); },
+      setup: function () { return setup({ pos: 14, gear: 1, eng: 6, hand: ['4', '3', '1', '2', '3', '1', '2'], rivals: [{ pos: 12, cards: ['1', '1'] }, { pos: 11, cards: ['1', '1'] }] }); },
       success: function () { return settled() && L.n > 0 && moved() >= 7; },
       fail: function () { return settled() && L.n > 0 && moved() < 7 ? 'You moved ' + moved() + ' spaces. Gear 1 plays one card, gear 2 plays two: more cards, more speed.' : false; },
       hints: ['Gear 1 plays one card. How many cards does a bigger gear play?', { say: 'Shift to gear 2, then tap two cards.', target: gearBtn(2) }],
@@ -66,45 +66,45 @@
     { id: 'corner', title: 'Corner limit', par: 1, moves: plays,
       rule: 'A corner has a speed limit. Every point over the limit burns 1 heat from your engine.',
       goal: 'Pass the corner without losing any heat.',
-      setup: function () { return setup({ pos: 6, gear: 2, eng: 6, hand: ['4', '4', '1', '2', '3', '1', '2'], rivals: [{ pos: 3, cards: ['1', '1'] }, { pos: 2, cards: ['1', '1'] }] }); },
-      success: function () { return settled() && L.n > 0 && me().pos >= 10 && me().eng === 6; },
+      setup: function () { return setup({ pos: 30, gear: 2, eng: 6, hand: ['4', '4', '1', '2', '3', '1', '2'], rivals: [{ pos: 26, cards: ['1', '1'] }, { pos: 25, cards: ['1', '1'] }] }); },
+      success: function () { return settled() && L.n > 0 && me().pos >= 33 && me().eng === 6; },
       fail: function () {
         if (!(settled() && L.n > 0 && me().eng < 6)) return false;
-        return 'Speed ' + moved() + ' at a limit-5 corner burned ' + (L.s.eng - me().eng) + ' heat. Keep your speed at 5 or less.';
+        return 'Speed ' + moved() + ' at a limit-3 corner burned ' + (L.s.eng - me().eng) + ' heat. Keep your speed at 3 or less.';
       },
-      hints: ['The corner at space 10 has limit 5. Which two cards make 5 or less?', { say: 'Tap the 3: with the 2 in gear 2 that is speed 5.', target: cardAt(4) }],
-      debrief: 'Speed 5 is the limit: no heat burned, and you passed the corner.' },
+      hints: ['The next corner has limit 3. Which two cards make 3?', { say: 'Stay in gear 2 and tap the 1 and the 2: speed 3.', target: cardAt(2) }],
+      debrief: 'Speed 3 is the limit: no heat burned, and you passed the corner.' },
     { id: 'spin', title: 'Spin out', par: 1, moves: plays,
       rule: 'Over the corner limit with too little engine heat, you spin out and lose all your engine heat.',
       goal: 'Pass the corner without spinning out.',
-      setup: function () { return setup({ pos: 6, gear: 2, eng: 1, hand: ['4', '4', '1', '2', '3', '1', '2'], rivals: [{ pos: 3, cards: ['1', '1'] }, { pos: 2, cards: ['1', '1'] }] }); },
-      success: function () { return settled() && L.n > 0 && me().pos >= 10 && me().stats.spins === 0; },
+      setup: function () { return setup({ pos: 30, gear: 2, eng: 1, hand: ['4', '4', '1', '2', '3', '1', '2'], rivals: [{ pos: 26, cards: ['1', '1'] }, { pos: 25, cards: ['1', '1'] }] }); },
+      success: function () { return settled() && L.n > 0 && me().pos >= 33 && me().stats.spins === 0; },
       fail: function () { return settled() && L.n > 0 && me().stats.spins > 0 ? 'You spun out: speed over the limit with too little heat loses all your heat.' : false; },
-      hints: ['You have 1 heat. How far over the limit can you go?', { say: 'Keep to speed 5: tap the 2 and the 3 in gear 2.', target: cardAt(4) }],
-      debrief: 'With 1 heat you may not burn more than 1. Speed 5 keeps you on the road.' },
+      hints: ['You have 1 heat. How far over the limit can you go?', { say: 'The limit is 3. Tap the 1 and the 2 in gear 2, or the 1 and the 3 for 1 heat.', target: cardAt(2) }],
+      debrief: 'With 1 heat you may not burn more than 1. Here speed 4 is the most you can pay for.' },
     { id: 'cool', title: 'Cooldown', par: 1, moves: plays,
-      rule: 'Gear 1 cools up to 3 heat from your hand back into the engine. Gear 2 cools 1, gears 3 and 4 none.',
+      rule: 'After your car has moved you may cool. Gear 1: up to 3 Heat cards back into the engine, gear 2: one.',
       goal: 'Refill your engine to full heat.',
-      setup: function () { return setup({ pos: 17, gear: 1, eng: 3, hand: ['H', 'H', 'H', '2', '3', '1', '4'], rivals: [{ pos: 15, cards: ['1', '1'] }, { pos: 14, cards: ['1', '1'] }] }); },
+      setup: function () { return setup({ pos: 14, gear: 1, eng: 3, hand: ['H', 'H', 'H', '2', '3', '1', '4'], rivals: [{ pos: 12, cards: ['1', '1'] }, { pos: 11, cards: ['1', '1'] }] }); },
       success: function () { return settled() && L.n > 0 && me().eng >= 6; },
-      fail: function () { return settled() && L.n > 0 && me().eng < 6 ? 'Only gear 1 cools down 3 heat. Gear 2 cools 1, gears 3 and 4 none.' : false; },
-      hints: ['Which gear cools the most heat back into the engine?', { say: 'Shift to gear 1 and play the 4: it cools all 3 heat.', target: gearBtn(1) }],
+      fail: function () { return settled() && L.n > 0 && me().eng < 6 ? 'Gear 1 cools 3 heat, gear 2 cools 1. Tap Cool after your car has moved, before Done.' : false; },
+      hints: ['Which gear cools the most heat back into the engine?', { say: 'Stay in gear 1 and play the 4. When your car has moved, tap Cool 3.', target: gearBtn(1) }],
       debrief: 'Gear 1 pulled all 3 heat cards back into the engine. Full heat again.' },
     { id: 'slip', title: 'Slipstream', par: 1, moves: plays,
       rule: 'End beside or just behind a rival and the slipstream glides you 2 more spaces, for free.',
       goal: 'Land beside a rival and use the slipstream.',
-      setup: function () { return setup({ pos: 17, gear: 2, eng: 6, hand: ['4', '3', '2', '1', '2', '1', '3'], rivals: [{ pos: 22, cards: ['1', '1'] }, { pos: 10, cards: ['1', '1'] }] }); },
+      setup: function () { return setup({ pos: 14, gear: 2, eng: 6, hand: ['4', '3', '2', '1', '2', '1', '3'], rivals: [{ pos: 19, cards: ['1', '1'] }, { pos: 7, cards: ['1', '1'] }] }); },
       success: function () { return settled() && L.n > 0 && me().stats.slips > 0; },
       fail: function () { return settled() && L.n > 0 && me().stats.slips === 0 ? 'No rival was on or just ahead of your space, so no slipstream.' : false; },
-      hints: ['Where does your move end? Look for a rival on that space.', { say: 'Tap the 4 and the 3 in gear 2: you land on space 24, beside the rival.', target: cardAt(0) }],
+      hints: ['Where does your move end? Look for a rival on that space.', { say: 'Tap the 4 and the 3 in gear 2: you land beside the rival.', target: cardAt(0) }],
       debrief: 'Landing beside a rival lets the slipstream carry you 2 more spaces.' },
     { id: 'boost', title: 'Boost', par: 1, moves: plays,
-      rule: 'Boost: pay 1 heat after the reveal, flip cards until a speed card shows, and add it to your move.',
+      rule: 'Boost: when your car has moved, pay 1 heat, flip cards until a speed card shows and drive that far.',
       goal: 'Cross the finish line using a boost.',
-      setup: function () { return setup({ pos: 24, gear: 2, eng: 4, hand: ['3', '2', '1', '1', '2', '3', '4'], top: ['4'], rivals: [{ pos: 22, cards: ['1', '1'] }, { pos: 20, cards: ['1', '1'] }] }); },
+      setup: function () { return setup({ pos: 63, gear: 2, eng: 4, hand: ['3', '2', '1', '1', '2', '3', '4'], top: ['4'], rivals: [{ pos: 61, cards: ['1', '1'] }, { pos: 59, cards: ['1', '1'] }] }); },
       success: function () { return settled() && L.n > 0 && !!me().fin; },
       fail: function () { return settled() && L.n > 0 && !me().fin ? 'One space short. A boost costs 1 heat and flips a card to add its speed.' : false; },
-      hints: ['Gear 2 leaves you one space short. What can add speed after the reveal?', { say: 'Play the 3 and the 2, then answer Yes to the boost.', target: function () { return document.querySelector('#boostY') || document.querySelector('#goB'); } }],
+      hints: ['Gear 2 leaves you one space short. What can add speed after the reveal?', { say: 'Play the 3 and the 2, then tap Boost.', target: function () { return document.querySelector('#react [data-id="boost"]') || document.querySelector('#goB'); } }],
       debrief: 'The boost flipped the 4, so your move reached the finish line.' },
   ];
 

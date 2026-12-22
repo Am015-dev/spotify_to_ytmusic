@@ -1,0 +1,3 @@
+// Does thinking matter? Random legal play on normal must win under 10 % (playbook 3.13). node random-play.js [games]
+const E = require('./src/engine.js'), D = require('./src/data.js'), N = +process.argv[2] || 60; let line = [];
+for (const k of D.STOPS) { let w = 0; for (let s = 1; s <= N; s++) { const G = E.newGame({ seed: s, adv: k, heroes: [{ id: 'fighter' }, { id: 'cleric' }] }); let r = s * 7919, i = 0; while (!G.over && i++ < 2500) { const L = E.legal(G); r = (r * 16807) % 2147483647; E.apply(G, L[r % L.length]); } if (G.over && G.over.win) w++; } line.push(k + ' ' + Math.round(100 * w / N)); } console.log('random play wins %:', line.join(', '));

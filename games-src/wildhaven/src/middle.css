@@ -29,7 +29,7 @@
 .whm-uni { width: 100%; }
 .whm-projs { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 6px; }
 .whm .whm-proj { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; background: #e4ecd2; box-shadow: inset 0 0 0 2px #2f6b3c; }
-.whm-ph2 { display: flex; align-items: center; gap: 5px; } .whm-ph2 .whm-ic { width: 24px; height: 24px; flex: none; } .whm-want { font-size: 15px; }
+.whm-ph2 { display: flex; align-items: center; gap: 5px; } .whm-ph2 .whm-ic { width: 24px; height: 24px; flex: none; object-fit: cover; border-radius: 4px; } .whm-want { font-size: 15px; }
 .whm-lvs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: auto; } .whm-lv { display: flex; flex-direction: column; align-items: center; border-radius: 6px; background: #fbf6e4; padding: 2px 0; white-space: nowrap; } .whm-lv small { font-size: 15px; }
 .whm-lv.whm-open { box-shadow: inset 0 0 0 3px #2f7a3a; } .whm-lv.whm-took { background: var(--sc); color: #fff; } .whm-lv.whm-shut { background: repeating-linear-gradient(135deg, #b9ab86 0 6px, #a3946e 6px 12px); } .whm-lv.whm-shut > * { visibility: hidden; }
 .whm-low { display: flex; gap: 12px; align-items: center; } .whm .whm-brk { flex: 1 1 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; }
@@ -60,3 +60,64 @@
   #wht.wht-pc:not(.wht-sl) .wht-seats > .whm { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-color: #5a3818 #d2ad72; }
   .whm > * { flex-shrink: 0; }
 }
+/* the race track and my secret goals (full game) */
+.wht-pbot:empty { display: none; }
+.wht-ptop:has(.whm-race) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+.whm-race { min-width: 0; display: flex; flex-direction: column; gap: 6px; color: #3a2a10; }
+.whm-racehd { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 78px 0 86px; }
+#wht .whm-racehd .wht-stlab { flex: none; width: auto; }
+.whm-aim { font-size: 16px; line-height: 1.2; text-align: center; }
+.whm-lane { gap: 8px !important; }
+.whm-lname { flex: 0 0 78px; padding: 1px 6px; box-sizing: border-box; border-radius: 5px; background: var(--sc); color: #fff; font-size: 16px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.whm-gap { flex: 0 0 70px; font-size: 16px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#wht .whm-lane .wht-stcells { gap: 0; margin: 0 8px; }
+.whm-lane .wht-stc { border-radius: 0; background: #f6ecd0; } .whm-lane .whm-ten { box-shadow: inset 1px 0 0 #b49a63; }
+.whm-lane .whm-ga { background: #f2c94c; } .whm-lane .whm-gc { background: #5fb06f; }
+#wht .whm-mk-cons { border-radius: 7px; border-color: #bfe6b4; }
+.wht-goals { flex: 1 1 auto; min-width: 0; } .wht-goals[hidden], .wht-goalb[hidden] { display: none !important; }
+.whm-goals { display: flex; gap: 10px; }
+.whm-goal { flex: 0 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 3px 10px; border-radius: 7px; background: #f6ecd2; color: #2b2418; font-size: 16px; line-height: 1.2; }
+.whm-goal > b { grid-column: 1; } .whm-gtx { grid-column: 1; } .whm-steps { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 4px; }
+.whm-steps i { font-style: normal; font-weight: 700; display: flex; align-items: center; gap: 2px; padding: 3px 5px; border-radius: 5px; background: #e4d3a6; white-space: nowrap; } .whm-steps small { font-size: 16px; font-weight: 800; margin-right: 3px; } .whm-steps small::after { content: ':'; }
+.whm-steps .whm-hit { background: #2f6b3c; color: #fff; } .whm-steps .wh-ic, .whm-steps .wh-ic svg { width: 16px; height: 16px; display: inline-block; }
+.whm-goalwin, .wh-sheet .whm-goals, .whm-goalwin .whm-goals { display: flex; flex-direction: column; gap: 10px; } .whm-goalwin .whm-goal, .wh-sheet .whm-goal { grid-template-columns: 1fr; padding: 10px 12px; row-gap: 4px; } .whm-goalwin .whm-steps, .wh-sheet .whm-steps { grid-column: 1; grid-row: auto; }
+.whm-goalwin p { margin: 0; font-size: 16px; line-height: 1.35; }
+.wht-goalb { flex: 0 0 auto; min-height: 44px; max-width: 78px; padding: 2px 8px; border: 0; border-radius: 7px; background: #f6ecd2; color: #2b2418; font: 700 14px/1.15 system-ui, sans-serif; box-shadow: 3px 3px 0 -1px #cdb67c, 0 3px 6px rgba(0, 0, 0, .4); }
+@media (max-width: 719px) {
+  .wht-ptop:has(.whm-race) { position: relative; display: block; } .wht-ptop:has(.whm-race) > .wht-owner { position: absolute; left: 0; top: 0; }
+  .whm-race { gap: 4px; } .whm-racehd { padding: 0 0 0 114px; min-height: 24px; } #wht.wht-ph .whm-racehd .wht-stlab { font-size: 14px; letter-spacing: -.3px; } .whm-aim { font-size: 14px; white-space: nowrap; }
+  .whm-lname { flex-basis: 60px; font-size: 14px; padding: 0 4px; } .whm-gap { flex-basis: 60px; font-size: 14px; } .whm-lane { gap: 4px !important; }
+}
+/* the conditions of a card: red until I have them */
+.wht-cpic { position: relative; }
+.wh-needs { position: absolute; right: 2px; bottom: 2px; display: flex; gap: 2px; z-index: 1; }
+.wh-needs i { display: inline-flex; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
+.wh-needs i.wh-nono { color: #a3261a; box-shadow: 0 0 0 1px #a3261a; }
+#wht .wh-needs img, .wh-needs .wh-ic, .wh-needs .wh-ic svg { width: 16px !important; height: 16px !important; object-fit: cover; border-radius: 50%; display: block; filter: none; }
+.wh-need { display: flex; align-items: center; gap: 6px; margin: 3px 6px 0; font-size: 16px; font-weight: 700; color: #1f5a2d; } .wh-need.wh-nono { color: #a3261a; } .wh-need .wh-pic, .wh-need .wh-ic, .wh-need .wh-ic svg { width: 24px; height: 24px; }
+.whm .whm-card .wh-needs { right: 1px; bottom: 1px; } .whm .whm-card .wh-needs i { height: 18px; line-height: 18px; padding: 0 2px; }
+#wht.wht-ph.wht-glancehand .wht-hand .wh-needs { bottom: 0; right: 0; } #wht.wht-ph .wht-hand .wh-needs i { height: 18px; line-height: 18px; padding: 0 2px; }
+#wht.wht-ph.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(8):last-child) { --ch: 112px !important; } #wht.wht-ph.wht-short.wht-handon.wht-trayhand:has(.wht-hand.wht-many > .wht-card:nth-child(8):last-child) { --dockR: 342px; }
+#wht.wht-ph.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(8):last-child) .wht-cpic { height: 46px !important; } #wht.wht-ph.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(8):last-child) .wht-cname { top: 46px !important; }
+@media (min-width: 1000px) and (min-height: 1000px) {   /* a tall laptop: the five cards stay cards while a pen or a task is picked */
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-slot { flex: 0 1 92px; height: 92px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts { flex: 0 1 auto; gap: 8px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-act { grid-template-columns: 40% minmax(0, 1fr); }
+}
+/* the piece I am holding over the map: clearly not one of the lit spaces */
+#wht .wh-hex.wh-ghost polygon:first-child { fill: #fff6c9 !important; stroke: #6b3a12 !important; stroke-width: 4 !important; stroke-dasharray: 6 3; opacity: 1 !important; }
+#wht.wht-ph .wht-acts .wht-an { letter-spacing: -.6px; padding-left: 0 !important; padding-right: 0 !important; }
+/* laptop: my X-tokens come out onto the board's edge without shrinking the map (4.6b) */
+#wht.wht-pc:not(.wht-sl) .wht-pbot:has(> .wht-xtray:only-child) { height: 0; min-height: 0; margin: 0; padding: 0; align-items: flex-end; position: relative; z-index: 3; }
+/* laptop hand: continent and kind on the picture, as projects, partner zoos and conditions ask for them */
+#wht.wht-pc:not(.wht-sl) .wht-hand .wht-card .wht-cicons { display: flex; flex-direction: row; top: 54px; right: auto; left: 0; }
+/* phone, a choice in the display: its buttons (stop, swap a hand card) stay under the cards */
+#wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) { --dockR: 322px; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) .wht-dock { display: flex !important; } #wht.wht-ph.wht-mkton:has(.wht-tray .wht-tok) .wht-dock > :not(.wht-tray) { display: none !important; }
+#wht.wht-ph:has(.wht-tile) { --dockR: 262px; } #wht.wht-ph.wht-short:has(.wht-tile) { --dockR: 222px; }
+/* nine or ten starting cards on a phone: always five to a row, the buttons below stay on the screen */
+#wht.wht-ph .wht-hand.wht-many:has(> .wht-card:nth-child(9)) { --cw: calc((100vw - 48px) / 5) !important; gap: 4px !important; padding-left: 4px !important; padding-right: 4px !important; }
+/* phone, three rivals: the race track carries the numbers, so the seats are four name plates in one row */
+#wht.wht-ph .wht-seats[data-n="4"] .wht-seatmap, #wht.wht-ph .wht-seats[data-n="4"] .wht-seattk { display: none; }
+#wht.wht-ph .wht-seats[data-n="4"] .wht-seat { display: flex; align-items: center; justify-content: center; height: 44px; min-height: 44px; min-width: 0; padding: 2px 4px; }
+#wht.wht-ph .wht-seats[data-n="4"] .wht-seatnm { min-width: 0; } #wht.wht-ph .wht-seats[data-n="4"] .wht-seatnm b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -13,7 +13,7 @@ function payWith(i) {   // my own choice of card for the trip that is open: it t
   const T = S.pay.map((o, j) => ({ cards: S.pay.map((z, n) => n === j ? i : z), coins: S.coins })).concat(S.coins ? [{ cards: S.pay.concat(i), coins: S.coins - G.planeCost }] : []), hit = T.find(ok);
   if (!hit) { toast(c.name + ' cannot pay this trip.'); return false; } S.pay = hit.cards; S.coins = hit.coins; S.own = true; sfx.play('tap'); render(); return true;
 }
-function selEl(S) { return S.k === 'site' ? $(`.site[data-i="${S.x}"]`) : S.k === 'hand' ? $(`#hand .cd[data-i="${S.x}"]`) : S.k === 'row' ? $(`#row .cd[data-r="${S.x}"]`) : S.k === 'track' ? $('#track') : S.k === 'res' ? $(`.rc[data-k="${S.x}"]`) : S.k === 'deck' ? $('#deck') : S.k === 'shr' ? $('#shr') : S.k === 'aim' ? $(`#aim [data-k="${S.x}"]`) : S.k === 'who' ? chip(S.x) : S.k === 'pass' ? $('#passw') : S.k === 'plan' ? $('#say') : $(`#extra [data-a="${S.k}"][data-k="${S.x}"]`); }
+function selEl(S) { return S.k === 'site' ? $(`.site[data-i="${S.x}"]`) : S.k === 'hand' ? $(`#hand .cd[data-i="${S.x}"]`) : S.k === 'row' ? $(`#row .cd[data-r="${S.x}"]`) : S.k === 'track' ? $('#track') : S.k === 'res' ? $(`.rc[data-k="${S.x}"]`) : S.k === 'deck' ? $('#deck') : S.k === 'shr' ? $('#shr') : S.k === 'aim' ? $(`#aim [data-k="${S.x}"]`) : S.k === 'who' ? chip(S.x) : S.k === 'got' ? $(`#sayp [data-id="${S.x}"]`) : S.k === 'pass' ? $('#passw') : S.k === 'plan' ? $('#say') : $(`#extra [data-a="${S.k}"][data-k="${S.x}"]`); }
 function peek(k, x) { UI.sel = null; const S = { k, x }; showSlip(slipFor(S, []), selEl(S)); }   // every piece explains itself, also on the rival's turn (3.5b)
 const SOLO = { aim: 1, who: 1, pass: 1, plan: 1 };
 function openSlip() { const S = UI.sel; showSlip(slipFor(S, movesFor(S.k, S.x)), selEl(S)); }
@@ -36,7 +36,24 @@ function whyNotSite(x) {
 }
 const trips = t => t.map(k => `<span class="g">${ic(k)}<b>${V.TNAME[k]}</b></span>`).join('');
 // not now, but this turn: the free actions that make it possible, and one button that does them all
-function chainBtn(key, label) { const c = reach().by[key]; if (!c) return ''; const n = chainNames(c); return `<p class="ch1">First ${esc(list(n))}${n.length > 1 ? '. All free.' : ': free.'}</p><button type="button" class="btn go" id="gobtn" data-a="chain" data-k="${key}">${label}</button>`; }
+const idolStep = c => c.findIndex(m => m.t === 'idol');
+function idolWays(c) {   // every idol and gift with which the rest of the chain still works
+  const j = idolStep(c), H = VG.sim(G); c.slice(0, j).forEach(m => VG.apply(H, m));
+  return VG.moves(H).filter(m => m.t === 'idol').filter(z => { const N = VG.sim(H); VG.apply(N, z); return c.slice(j + 1).every(m => VG.moves(N).some(x => VG.same(x, m)) && VG.apply(N, m).ok); });
+}
+const chainPick = key => (UI.sel && UI.sel.ch && UI.sel.ch.key === key ? UI.sel.ch : {});
+function pickIn(W, key) { const P = chainPick(key), one = f => { const a = [...new Set(W.map(m => m[f]))]; return a.length === 1 ? a[0] : null; }; return { k: P.k != null ? P.k : one('k'), sh: P.sh != null ? P.sh : one('sh') }; }   // what only fits one way needs no question
+function chainWay(key) {   // the chain as I chose it, or null while a choice is open
+  const c = reach().by[key]; if (!c) return null; const j = idolStep(c); if (j < 0) return c; const W = idolWays(c), P = pickIn(W, key), z = W.find(m => m.k === P.k && m.sh === P.sh); return z ? c.map((m, i) => i === j ? z : m) : null;
+}
+function chainBtn(key, label) {
+  const c = reach().by[key]; if (!c) return ''; const me = G.p[UI.view], j = idolStep(c), n = c.length - 1, H = VG.sim(G), st = []; c.slice(0, -1).forEach((m, i) => { const p = H.p[UI.view], x = m.t === 'play' ? [PIC.obj(p.hand[m.i]), V.CARDS[p.hand[m.i]].name] : m.t === 'asst' ? [PIC.help(V.HELP[p.helpers[m.k].id].job, p.helpers[m.k].gold), V.HELP[p.helpers[m.k].id].name] : m.t === 'boon' ? [PIC.guard(p.guards[m.k].id), 'Gift'] : null; if (x) st.push(x); VG.apply(H, m); });
+  let h = !st.length ? '' : `<p class="ch1">First, for free:</p><div class="chain">${st.map(x => `<span>${x[0]}<small>${esc(x[1])}</small></span>`).join('')}</div>`; if (j < 0) return h + `<button type="button" class="btn go" id="gobtn" data-a="chain" data-k="${key}">${label}</button>`;
+  if (c.filter(m => m.t === 'idol').length > 1) return h + '<p>This takes more than one idol. Set them in the shrines yourself, one by one.</p>';
+  const W = idolWays(c), P = pickIn(W, key), ks = [...new Set(W.map(m => m.k))], ss = [...new Set(W.map(m => m.sh))], used = me.idols.filter(d => d.used).length, b = (on, at, inner, l) => `<button type="button" class="btn pickb${on ? ' on' : ''}" data-a="chpick" data-key="${key}" ${at} aria-pressed="${on}" aria-label="${esc(l)}">${inner}</button>`;
+  h += `<p class="ch1">${st.length ? 'And' : 'First'} an idol in a shrine:</p><p><b>Which idol?</b></p><div class="picks">${ks.map(k => b(P.k === k, `data-idk="${k}"`, PIC.idol(me.idols[k].id), V.IDOL[me.idols[k].id].name)).join('')}</div><p><b>Which gift?</b></p><div class="picks">${ss.map(sh => b(P.sh === sh, `data-idsh="${sh}"`, effHTML(V.SHRINE[sh].ops), V.SHRINE[sh].text)).join('')}</div><p class="sm">It fills shrine ${used + 1}. Empty, that one is worth ${pts(V.IDOL_SLOT_VP[used])} at the end.</p>`;
+  return h + (chainWay(key) ? `<button type="button" class="btn go" id="gobtn" data-a="chain" data-k="${key}">${label}</button>` : `<button type="button" class="btn" disabled>Choose ${P.sh == null ? (P.k == null ? 'idol and gift' : 'the gift') : 'the idol'}</button>`);
+}
 const either = (h, no) => h || (no && no[0] === '<' ? no : no ? `<p class="no">${esc(no)}</p>` : '');
 function guardRow(id, x) { const g = V.GUARD[id]; return `<div class="grow">${PIC.guard(id)}<p><b>${esc(g.name)}</b><br>5 points, and once: ${esc(V.opText(g.boon))}.</p></div>`; }
 function slipFor(S, ms) {
@@ -62,6 +79,7 @@ function slipFor(S, ms) {
     h += `<p class="tv">${c.tr.map(k => ic(k)).join('')} ${buy ? (c.t === 'item' ? 'Goes under your deck and comes back later.' : 'Works at once. Later it costs a tablet.') : 'Or keep it for a trip: ' + sg + '.'}${c.vp ? ' ' + pts(c.vp) + '.' : ''}</p>`;
     return h + either(m ? btn(m, buy ? 'Buy it' : 'Play it') : buy && myTurn() ? chainBtn('r' + S.x, 'Do it all') : '', !myTurn() || G.q ? '' : lackHTML(lack(cost)));
   }
+  if (S.k === 'got') { const c = V.CARDS[S.x], z = (UI.got || []).find(z => z.id === S.x); return `<div class="big">${PIC.obj(S.x)}<h3>${esc(c.name)}</h3></div><p><b>${z ? esc(short(z.s)) : 'A rival'} bought it.</b></p><p>${esc(cap1(V.opText(c.ops)))}.${c.vp ? ' ' + pts(c.vp) + '.' : ''}</p>`; }
   if (S.k === 'track') return climbSlip(ms, no);
   if (S.k === 'idol') { const d = me.idols[S.x], I = V.IDOL[d.id], nx = V.IDOL_SLOT_VP[me.idols.filter(z => z.used).length]; return `<div class="big">${PIC.idol(d.id)}<h3>${esc(I.name)}</h3></div><p>3 points, always. ${nx ? `Set it in a shrine for one gift: free. That shrine then no longer gives its ${pts(nx)}.` : ''}</p>` + (ms.length ? `<div class="gifts">${ms.map(q => mvBtn(q, effHTML(V.SHRINE[q.sh].ops), 'gift', '', V.SHRINE[q.sh].text)).join('')}</div>` : ''); }
   if (S.k === 'guard') { const d = me.guards[S.x], I = V.GUARD[d.id]; return `<div class="big">${PIC.guard(d.id)}<h3>${esc(I.name)}</h3></div><p>You beat it: 5 points.</p>` + (d.used ? '<p>Its gift is used.</p>' : `<p>Its gift, once: ${esc(V.opText(I.boon))}.</p>` + (m ? btn(m, 'Use the gift') : '')); }
@@ -77,7 +95,7 @@ function climbSlip(ms, no) {
   const opt = (k, z) => { const mv = ms.find(q => q.t === 'res' && q.k === k && q.n === z.n), VP = k === 'g' ? V.GLASS_VP : V.NOTE_VP, top = z.r === V.TOP, d = (top ? templeVP() : VP[z.r]) - VP[z.r - 1], eff = V.TRACK[z.r][k];
     return `<section>${k === 'g' ? PIC.glass(HEX[UI.view]) : PIC.note(HEX[UI.view])}<div><b>${k === 'g' ? 'Magnifier' : 'Notebook'} to ${top ? 'the temple' : 'step ' + z.r + (V.TRACK[z.r].sp.length > 1 ? ', ' + ['left', V.TRACK[z.r].sp.length > 2 ? 'middle' : 'right', 'right'][z.n] : '')}</b>${pg(W1(z.cost), (d ? star(d) : '') + effHTML(eff) + (z.tile != null ? `<span class="g first"><b>first here:</b></span>${effHTML(V.TILES[z.tile])}` : top ? '<span class="g"><b>an extra of your choice</b></span>' : ''))}${mv ? mvBtn(mv, 'Climb', 'go', 'gobtn') : reach().by[k + z.n] ? chainBtn(k + z.n, 'Do it all') : lackHTML(lack(z.cost))}</div></section>`; };
   VG.steps(G, UI.view, 'g').forEach(z => { h += opt('g', z); }); if (gate() >= 2) { const N = VG.steps(G, UI.view, 'n'); N.forEach(z => { h += opt('n', z); }); if (!N.length && me.note < V.TOP - 1) h += '<p class="sm">Your notebook follows the magnifier, never past it. On steps 1 and 2 it hires helpers.</p>'; }
-  if (me.glass >= V.TOP) h += '<p><b>You are in the temple.</b> A tile a turn:</p><div class="tiles">' + V.TEMPLE.map((t, k) => { const mv = ms.find(q => q.t === 'temple' && q.k === k), l = `<span class="g"><b>${t.vp}</b>${ic('star', 'points')}</span><small>for</small>${price(t.cost)}`; return mv ? mvBtn(mv, l, 'go tile') : reach().by['t' + k] ? `<button type="button" class="btn tile soft" data-a="chain" data-k="t${k}">${l}</button>` : `<button type="button" class="btn tile" disabled>${G.temple[k] ? l : 'All taken'}</button>`; }).join('') + '</div>';
+  if (me.glass >= V.TOP) h += '<p><b>You are in the temple.</b> A tile a turn:</p><div class="tiles">' + V.TEMPLE.map((t, k) => { const mv = ms.find(q => q.t === 'temple' && q.k === k), l = `<span class="g"><b>${t.vp}</b>${ic('star', 'points')}</span><small>for</small>${price(t.cost)}`; return mv ? mvBtn(mv, l, 'go tile') : reach().by['t' + k] ? `<button type="button" class="btn tile soft" data-a="chain" data-k="t${k}">${l}</button>` : `<button type="button" class="btn tile" disabled>${G.temple[k] ? l : 'All taken'}</button>`; }).join('') + '</div>' + (UI.sel && /^t/.test(UI.sel.ask || '') ? chainBtn(UI.sel.ask, 'Take the tile') : '');
   return h.replace(/id="gobtn"/g, (a, i) => i === h.indexOf('id="gobtn"') ? a : '');
 }
 // a touch on the score row: what I have, what the next step costs, what it brings
@@ -136,13 +154,14 @@ function renderQ(q) {
 const idAt = (p, v) => p[v.z][v.i];
 // ---------------------------------------------------------------- input: tap a place, a card, a step; or carry the pawn or card there
 const UIACT = {};
-UIACT.site = t => pick('site', +t.dataset.i); UIACT.hand = t => pick('hand', +t.dataset.i); UIACT.row = t => pick('row', +t.dataset.r); UIACT.track = () => pick('track'); UIACT.idol = t => pick('idol', +t.dataset.k); UIACT.guard = t => pick('guard', +t.dataset.k); UIACT.res = t => peek('res', t.dataset.k); UIACT.deck = () => peek('deck'); UIACT.shr = () => peek('shr');
+UIACT.site = t => pick('site', +t.dataset.i); UIACT.hand = t => pick('hand', +t.dataset.i); UIACT.row = t => pick('row', +t.dataset.r); UIACT.track = () => pick('track'); UIACT.idol = t => pick('idol', +t.dataset.k); UIACT.guard = t => pick('guard', +t.dataset.k); UIACT.res = t => peek('res', t.dataset.k); UIACT.deck = () => peek('deck'); UIACT.shr = () => peek('shr'); UIACT.gotcard = t => peek('got', t.dataset.id);
 UIACT.slipx = () => { UI.sel = null; closeSlip(); if (G) render(); }; UIACT.pawn = () => { UI.sel = null; render(); $$('.site.glow').forEach(e => { e.classList.add('call'); setTimeout(() => e.classList.remove('call'), 900); }); };
 UIACT.help = t => pick('help', +t.dataset.k); UIACT.aim = t => solo('aim', t.dataset.k); UIACT.who = t => solo('who', +t.dataset.s); UIACT.hint = () => solo('plan', 0);
 function solo(k, x) { if (!G || !$('#qbox').hidden) return; if (UI.sel && UI.sel.k === k && UI.sel.x === x) { UI.sel = null; render(); return; } if (!myTurn()) return peek(k, x); UI.sel = { k, x, at: turnKey() }; sfx.play('tap'); render(); }
 UIACT.pass = () => { const me = G.p[UI.view]; if (!me.hand.length && !me.ex && !G.sites.some(x => x.guard && VG.mine(x, UI.view))) act({ t: 'pass' }); else solo('pass', 0); }; UIACT.passgo = () => act({ t: 'pass', keep: UI.sel && UI.sel.keep || [] }); UIACT.keep = t => { const K = UI.sel.keep, i = +t.dataset.i, j = K.indexOf(i); if (j < 0) K.push(i); else K.splice(j, 1); render(); };
 UIACT.freepass = () => { const q = freeLeft().map(x => x.m); if (!q.length) return; UI.auto = q.slice(1).concat({ t: 'pass', keep: [] }); act(q[0]); };
-UIACT.chain = t => { const c = reach().by[t.dataset.k]; if (c) { UI.auto = c.slice(1); act(c[0]); } };
+UIACT.chain = t => { const k = t.dataset.k, c = chainWay(k); if (c && c.filter(m => m.t === 'idol').length < 2) { UI.auto = c.slice(1); act(c[0]); } else if (UI.sel) { UI.sel.ask = k; render(); } };
+UIACT.chpick = t => { if (!UI.sel) return; const d = t.dataset, C = UI.sel.ch = Object.assign({ key: d.key }, chainPick(d.key)); if (d.idk != null) C.k = +d.idk; else C.sh = +d.idsh; const W = idolWays(reach().by[d.key]); if (C.k != null && C.sh != null && !W.some(m => m.k === C.k && m.sh === C.sh)) { if (d.idk != null) delete C.sh; else delete C.k; } sfx.play('tap'); render(); };
 UIACT.stall = () => { UI.stall = !UI.stall; UI.sel = null; render(); }; UIACT.stallx = () => { UI.stall = false; UI.sel = null; render(); };
 UIACT.mv = t => act(UI.mv[+t.dataset.m]);
 UIACT.undo = () => undo(); UIACT.replay = () => replay(); UIACT.skip = () => { UI.skip = true; hurry(); };
@@ -174,13 +193,14 @@ const deep = o => JSON.parse(JSON.stringify(o));
 function hiddenKey(g) { return [g.items.length, g.arts.length, g.s1.length, g.s2.length, g.guards.length, g.helpers.map(a => a.length).join(''), g.tstack.length, g.round, g.p.map(p => p.deck.length).join()].join('|'); }
 const lastUndo = () => UI.undo && UI.undo[UI.undo.length - 1];
 function canUndo() { const u = lastUndo(); return !!u && !G.q && UI.humans.length === 1 && !UI.camp && !inLesson() && (UI.mode === 'first' ? u.round === G.round : hiddenKey(u) === hiddenKey(G)); }
-function undo() { if (!canUndo() || UI.busy) return; G = UI.undo.pop(); UI.seen = []; UI.rung = {}; UI.lastR = ''; UI.tip = ''; UI.sel = null; UI.chain = []; save(); readRivals(); render(); toast('Taken back.'); }
+function undo() { if (!canUndo() || UI.busy) return; G = UI.undo.pop(); UI.seen = []; UI.rung = {}; UI.got = null; UI.lastR = ''; UI.tip = ''; UI.sel = null; UI.chain = []; save(); readRivals(); render(); toast('Taken back.'); }
 function doMove(m) {
   if (!G) return; const s = VG.actor(G), was = deep(G), free = m.free || m.t === 'boon' || m.t === 'idol' || (m.t === 'play' && V.CARDS[G.p[s].hand[m.i]].free) || (m.t === 'asst' && !V.HELP[G.p[s].helpers[m.k].id].main) || m.t === 'ans', v0 = VG.score(G, s).total;
   if (m.t !== 'ans') { UI.undo = (UI.undo || []).slice(-11); UI.undo.push(was); if (!UI.chain.length) UI.v0 = v0; UI.chain.push(m.t); UI.tip = ''; }
-  if (!free) { UI.seen = []; UI.rung = {}; UI.lastR = ''; UI.fresh = null; UI.skip = false; }
+  if (!free) { UI.seen = []; UI.rung = {}; UI.got = null; UI.lastR = ''; UI.fresh = null; UI.skip = false; }
   const wide = !phone(); if (m.t === 'buy' || (m.t === 'ans' && G.q.h === 'buy')) { if (!wide) UI.stallAfter = true; } else UI.stall = false;
-  const F = before(m, s), r = VG.apply(G, m); if (!r.ok) { UI.auto = null; render(); return; } if (m.t === 'ans' || !free) G.told = 1;
+  const F = before(m, s), q0 = G.q, pl0 = m.pay || (m.t === 'dig' || m.t === 'disc' ? VG.payPlan(G, s, VG.digCost(G.sites[m.s])) : m.t === 'beat' ? VG.payPlan(G, s, V.GUARD[G.sites[m.s].guard].tr, V.GUARD[G.sites[m.s].guard].cost.coin) : null); UI.lost = [].concat(m.t === 'play' ? m.i : [], pl0 && pl0.cards || [], q0 && m.v != null && (q0.h === 'use' ? m.v : q0.h === 'exile' && m.v.z === 'hand' ? m.v.i : []) || []);
+  const r = VG.apply(G, m); if (!r.ok) { UI.auto = null; render(); return; } if (m.t === 'ans' || !free) G.told = 1;
   if (G.q && G.q.h === 'buy') { UI.stall = true; UI.stallAfter = false; }
   UI.busy = true; UI.showing = s; save(); render(); say(capMine(m, was), gainLine(was, s)); const d = travel(m, s, was, F); if (!free) UI.open = m.t;
   if (G.p[s].glass === V.TOP && was.p[s].glass < V.TOP) bigTurn(0, 0, 'You are in the temple!', VG.score(G, s).research - V.NOTE_VP[G.p[s].note] + ' points for the climb'); else if (UI.open && !G.q) { if (UI.chain.length >= 3 && UI.open !== 'pass') bigTurn(UI.chain.length, was.round === G.round ? VG.score(G, s).total - UI.v0 : 0); UI.chain = []; UI.open = null; }
@@ -233,19 +253,21 @@ function showStep(m, s, was, run, done) {
   UI.showing = s; tell(s); say(text); if (key) { UI.rung[key] = 1; const e = keyEl(key); if (e) e.classList.add('rung'); }
   if (m.t === 'buy' && phone() && gate() >= 3) { UI.stall = true; document.body.classList.add('stall-open'); }
   wait(beatMs(m.t === 'pass' ? 200 : free ? 350 : 800), () => {
-    const F = before(m, s); run(G); render(); say(text, gainLine(was, s)); const d = travel(m, s, was, F);
-    wait(beatMs(free ? 900 : d + (m.t === 'pass' ? 900 : 1500)), () => { note1(m, s, was, key); UI.stall = false; UI.showing = null; done(); });
+    const F = before(m, s); run(G); if (key[0] === 'm') delete UI.rung[key]; render(); say(text); const g = gainLine(was, s), d = travel(m, s, was, F); setTimeout(() => { if (UI.showing === s && $('#prompt').textContent.trim() === text) say(text, g); }, UI.scale < 1 ? 0 : d);
+    wait(beatMs(free ? Math.max(d + 700, m.t === 'play' ? 2100 : 900) : d + (m.t === 'pass' ? 900 : 1500)), () => { note1(m, s, was, key); UI.stall = false; UI.showing = null; done(); });
   });
 }
 // what stays in the line: his main action and everything it brought, short enough for two lines on a phone
 function note1(m, s, was, key) {
-  if (key) UI.rung[key] = 1; const main = !m.free && m.t !== 'ans', p = was.p[s], N = UI.told || (UI.told = {}); if (main) { N.at = was; N.s = s; N.t = m.t === 'pass' ? 'passed' : m.t === 'play' && V.CARDS[p.hand[m.i]].free ? '' : caption(m, s, was).split(' ').slice(1).join(' ').replace(/^sends an explorer to/, 'digs at').replace(/[.!]$/, ''); }
-  if (N.t && N.s === s) { const t = gainLine(N.at, s); UI.lastR = `${short(s)} ${N.t}${t && N.t !== 'passed' ? ': ' + t : ''}.`; } if (was.round !== G.round) UI.lastR = '';
+  if (key && key[0] !== 'm') UI.rung[key] = 1; const main = !m.free && m.t !== 'ans', p = was.p[s], N = UI.told && UI.told.s === s && UI.told.r === was.round && !(UI.told.shut && (main || m.t !== 'ans')) ? UI.told : (UI.told = { s, r: was.round, at: was, h: haul(s, null), one: 1 }); if (N.one) N.one = 0; else haul(s, N.h);   // one turn = the free actions before the main one, the main one, and the answers after it
+  if (main) { N.shut = 1; N.t = m.t === 'pass' ? 'passed' : m.t === 'play' && V.CARDS[p.hand[m.i]].free ? '' : caption(m, s, was).split(' ').slice(1).join(' ').replace(/^sends an explorer to/, 'digs at').replace(/[.!]$/, ''); }
+  const br = m.t === 'buy' ? m.r : m.t === 'ans' && was.q && was.q.h === 'buy' ? m.v : null; if (br != null && was.row[br]) UI.got = (UI.got || []).filter(z => z.s !== s).concat({ s, id: was.row[br] });
+  if (N.t && N.s === s) { const t = gainLine(N.at, s, N.h); UI.lastR = `${short(s)} ${N.t}${t && N.t !== 'passed' ? ': ' + t : ''}.`; } if (was.round !== G.round) UI.lastR = '';
 }
 const ringKey = (m, g, s) => m.s != null ? 's' + m.s : m.t === 'buy' ? 'm' + m.r : m.t === 'res' && g ? 'r' + ((m.k === 'g' ? g.p[s].glass : g.p[s].note) + 1) + '.' + m.n : '';
 const keyEl = k => k[0] === 's' ? $(`.site[data-i="${k.slice(1)}"]`) : k[0] === 'm' ? $(`#row .cd[data-r="${k.slice(1)}"]`) : k[0] === 'r' ? $(`.st[data-r="${k.slice(1)}"]`) : null;
 function replay() {   // his turn once more, on the same table; nothing changes
-  if (!myTurn() || !UI.seen.length) return; const now = G, L = UI.seen.slice(); UI.busy = true; UI.rivalOn = true; UI.rung = {}; UI.scale = squeeze(L.length); let i = 0;
+  if (!myTurn() || !UI.seen.length) return; const now = G, L = UI.seen.slice(); UI.busy = true; UI.rivalOn = true; UI.rung = {}; UI.got = null; UI.scale = squeeze(L.length); let i = 0;
   const next = () => { if (i >= L.length) { G = now; UI.scale = 1; UI.busy = false; UI.rivalOn = false; render(); return; } const st = L[i++]; G = deep(st.was); render(); showStep(st.m, st.s, st.was, g => VG.apply(g, st.m), next); }; next();
 }
 // ---------------------------------------------------------------- what changed, in words
@@ -258,7 +280,9 @@ function caption(m, s, g) {
   }
 }
 function diff(was, s) { if (s < 0) return { res: {}, vp: 0 }; const a = G.p[s].res, b = was.p[s].res, res = {}; V.RES.forEach(k => { if (a[k] !== b[k]) res[k] = a[k] - b[k]; }); return { res, vp: VG.score(G, s).total - VG.score(was, s).total }; }
-function gainLine(was, s) { const d = diff(was, s), up = Object.keys(d.res).filter(k => d.res[k] > 0).map(k => '+' + d.res[k] + ' ' + rw(k, d.res[k])); if (d.vp && was.round === G.round) up.push((d.vp > 0 ? '+' : '−') + pts(Math.abs(d.vp))); return up.join(', '); }
+// everything one move brought, also what was paid in the same good: summed from the engine's events, not from the difference
+function haul(s, add) { const h = add || { g: {}, idol: 0, card: 0, help: 0 }; (G.ev || []).forEach(e => { if (e.s !== s) return; if (e.g && (e.k === 'gain' || e.k === 'dig' && !V.SITE[G.sites[e.site].tile].use)) Object.keys(e.g).forEach(k => { h.g[k] = (h.g[k] || 0) + e.g[k]; }); if (e.k === 'idolfind' || e.k === 'idolfind2') h.idol++; if (e.k === 'draw') h.card += e.n; if (e.k === 'hire') h.help++; }); return h; }
+function gainLine(was, s, h) { const d = diff(was, s), up = []; h = h || haul(s); V.RES.forEach(k => { const n = Math.max(d.res[k] || 0, h.g[k] || 0); if (n > 0) up.push('+' + n + ' ' + rw(k, n)); }); if (was.round === G.round) [['idol', 'idol'], ['card', 'card'], ['help', 'helper']].forEach(z => { if (h[z[0]]) up.push('+' + h[z[0]] + ' ' + z[1] + (h[z[0]] > 1 ? 's' : '')); }); if (d.vp && was.round === G.round) up.push((d.vp > 0 ? '+' : '−') + pts(Math.abs(d.vp))); return up.join(', '); }
 // ---------------------------------------------------------------- pieces travel: from the mat (or the rival's name) to the place, goods back again
 const Rc = e => e && e.getBoundingClientRect();
 const chip = s => $(`#opp .op[data-s="${s}"]`);
@@ -274,7 +298,7 @@ function before(m, s) {
 }
 function flyTo(html, a, b, o) {
   if (!a || !b || !html) return; o = o || {}; const e = document.createElement('div'), w = o.w || a.width, h = o.h || a.height, ax = a.left + a.width / 2 - w / 2, ay = a.top + a.height / 2 - h / 2, dx = b.left + b.width / 2 - w / 2 - ax, dy = b.top + b.height / 2 - h / 2 - ay;
-  e.className = 'fly'; e.innerHTML = html; e.style.cssText = `left:${ax}px;top:${ay}px;width:${w}px;height:${h}px`; document.body.appendChild(e); if (o.hide) o.hide.style.visibility = 'hidden';
+  e.className = 'fly' + (o.own ? ' got' : ''); e.innerHTML = html; e.style.cssText = `left:${ax}px;top:${ay}px;width:${w}px;height:${h}px;--c:${o.own || 'none'}`; document.body.appendChild(e); if (o.hide) o.hide.style.visibility = 'hidden';
   const end = `translate(${dx}px,${dy}px) scale(${o.end || 1})`, K = [{ transform: 'none', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - (o.arc == null ? 36 : o.arc)}px) scale(${o.mid || 1.12})`, opacity: 1, offset: .5 }, { transform: end, opacity: 1 }];
   if (o.stay) K.push({ transform: end, opacity: 1 }); const dur = (o.dur || 600) + (o.stay || 0); if (o.stay) { K[1].offset = (o.dur || 600) * .5 / dur; K[2].offset = (o.dur || 600) / dur; }
   let an; try { an = e.animate(K, { duration: dur, delay: o.delay || 0, easing: 'ease-in-out', fill: 'both' }); } catch (x) { } const fin = () => { e.remove(); if (o.hide) o.hide.style.visibility = ''; if (o.then) o.then(); };
@@ -293,14 +317,17 @@ function travel(m, s, was, F) {   // returns how long it takes
   }
   if (m.t === 'beat' && F.gd) { flyTo(F.gd.html, F.gd.r, Rc(mine ? $('#extra .fnd:last-of-type') || $('#extra') : chip(s)), { dur: 900, mid: 1.8, hide: mine ? $('#extra .fnd:last-of-type') : null }); sfx.play('win'); t = 700; }
   if (F.card && m.t === 'play') { flyTo(F.card.html, F.card.r, mid, { w: 120, h: 160, dur: 500, stay: mine ? 700 : 1500 }); at = mid; t = 700; }
-  if (F.card && m.t !== 'play') { flyTo(F.card.html, F.card.r, mine ? Rc($('#deck')) : Rc(chip(s)), { end: .3, dur: 800, delay: 250, mid: 1.05 }); at = F.card.r; t = 350; }
+  if (F.card && m.t !== 'play' && !mine) { const big = { left: ch.left + ch.width / 2 - 95, top: ch.top + ch.height / 2 - 125, width: 190, height: 250 }, hue = s >= 0 ? HEX[s] : GREY, w = big.width, h = big.height, c = F.card; flyTo(c.html, c.r, big, { w, h, dur: 700, stay: 1100, mid: 1.05, own: hue, then: () => flyTo(c.html, big, Rc(chip(s)), { w, h, dur: 700, end: .18, mid: .7, arc: 0, own: hue }) }); at = c.r; t = 2500; }
+  if (F.card && m.t !== 'play' && mine) { flyTo(F.card.html, F.card.r, mine ? Rc($('#deck')) : Rc(chip(s)), { end: .3, dur: 800, delay: 250, mid: 1.05 }); at = F.card.r; t = 350; }
   ['g', 'n'].forEach(k => { const e = $(`#track .mk.${k === 'g' ? 'mg' : 'nb'}[data-p="${s}"]`), a = F.mk && F.mk[k + s], r = Rc(e); if (!e || !a || !r || (Math.abs(a.left - r.left) < 3 && Math.abs(a.top - r.top) < 3)) return; if ((k === 'g' ? was.p[s].glass : was.p[s].note) === (k === 'g' ? G.p[s].glass : G.p[s].note)) return; flyTo(e.outerHTML, a, r, { hide: e, dur: 650, mid: 1.6, arc: 20 }); at = r; t = Math.max(t, 550); sfx.play('step'); });
   if (m.t === 'temple') at = Rc($('#track .top')); if (m.t === 'asst') at = Rc($(`#extra [data-a="help"][data-k="${m.k}"]`)) || Rc(chip(s)); if (m.t === 'boon' || m.t === 'idol') at = Rc($('#extra')) || at;
   if (!at) at = mid;
   // goods: paid ones leave my heaps, won ones come to them; the number changes when they land
-  const keys = Object.keys(d.res).filter(() => was.round === G.round || mine); let last = t;
-  keys.forEach((k, i) => { const n = d.res[k], he = mine ? $(`.rc[data-k="${k}"]`) : chip(s), num = mine && $(`[data-rn="${k}"]`), hr = Rc(he), sz = mine ? 34 : 28; if (num && n > 0) num.textContent = was.p[s].res[k];
-    const cnt = Math.min(4, Math.abs(n)); for (let j = 0; j < cnt; j++) { const dl = n > 0 ? t + i * 160 + j * 110 : j * 90; flyTo(PIC.res(k), n > 0 ? at : hr, n > 0 ? hr : at, { w: sz, h: sz, delay: dl, dur: 560, then: j === cnt - 1 && n > 0 ? () => { sfx.play('coin'); if (num && num.isConnected) num.textContent = G.p[s].res[k]; bump(he); } : null }); if (n > 0) last = Math.max(last, dl + 560); } });
+  const H1 = haul(s).g, keys = V.RES.filter(k => (d.res[k] || H1[k]) && (was.round === G.round || mine)); let last = t;
+  keys.forEach((k, i) => { const net = d.res[k] || 0, won = Math.max(net, H1[k] || 0), paid = won - net, he = mine ? $(`.rc[data-k="${k}"]`) : chip(s), hr = Rc(he), sz = mine ? 34 : 28; if (mine && won) setHeap(k, was.p[s].res[k] - paid);
+    for (let j = 0; j < Math.min(4, paid); j++) flyTo(PIC.res(k), hr, at, { w: sz, h: sz, delay: j * 90, dur: 560 });
+    const cnt = Math.min(4, won); for (let j = 0; j < cnt; j++) { const dl = t + i * 160 + j * 110; flyTo(PIC.res(k), at, hr, { w: sz, h: sz, delay: dl, dur: 560, then: j === cnt - 1 ? () => { sfx.play('coin'); if (mine && G.p[s]) setHeap(k, G.p[s].res[k]); bump(he); } : null }); last = Math.max(last, dl + 560); } });
+  const pt = s >= 0 && chip(s) && chip(s).querySelector('.pt'); if (pt && was.round === G.round && d.vp) { const end = pt.textContent; pt.textContent = VG.score(was, s).total; setTimeout(() => { pt.textContent = end; }, last); }   // first the piece moves, then the points change
   if (s >= 0) { const g = gainLine(was, s); if (!mine && g) setTimeout(() => pop(chip(s), g), last); else if (mine && d.vp && was.round === G.round) setTimeout(() => pop(chip(s), (d.vp > 0 ? '+' : '−') + pts(Math.abs(d.vp))), last); }
   return Math.max(last, 500) + 100;
 }
@@ -310,13 +337,13 @@ function pop(e, t) { const r = Rc(e); if (!r || !t || UI.fast) return; const d =
 function found(was, s, next) {
   const e = (G.ev || []).find(x => x.k === 'discover' && x.s === s), g = (G.ev || []).find(x => x.k === 'guardian'), d = (G.ev || []).find(x => x.k === 'idolfind'), two = (G.ev || []).some(x => x.k === 'idolfind2'); if (!e || UI.fast || s !== UI.view) return rivalCrew(was, next);
   const T = V.SITE[e.tile], I = d && V.IDOL[d.idol], X = g && V.GUARD[g.guard], f = $('#fx');
-  f.innerHTML = `<div class="find" role="dialog" aria-label="You found ${esc(T.name)}"><div class="fp">${PIC.site(e.tile)}</div><h2>${esc(T.name)}</h2><p>Loot: ${W1(T.rew)}</p><div class="f2">${I ? `<div>${PIC.idol(d.idol)}<b>${esc(I.name)}</b><span>${two ? 'and a second one: 6 points' : '3 points'}</span><span class="gl">${effHTML(I.gift)}</span></div>` : ''}${X ? `<div>${PIC.guard(g.guard)}<b>${esc(X.name)}</b><span>Beat it: 5 points</span><span class="gl">${price(X.cost)}${X.tr.map(t => ic(t)).join('')}</span></div>` : ''}</div><button type="button" class="btn go">Back to the map</button></div>`;
+  f.innerHTML = `<div class="find" role="dialog" aria-label="You found ${esc(T.name)}"><div class="fp">${PIC.site(e.tile)}</div><h2>${esc(T.name)}</h2><p>Loot: ${W1(T.rew)}</p>${I && I.gift.length ? `<p>The idol gives: ${I.gift.every(o => o.g) ? I.gift.map(o => W1(o.g)).join('') : esc(V.opText(I.gift)) + '.'}</p>` : ''}<div class="f2">${I ? `<div>${PIC.idol(d.idol)}<b>${esc(I.name)}</b><span>${two ? 'and a second one: 6 points' : '3 points'}</span><span class="gl">${effHTML(I.gift)}</span></div>` : ''}${X ? `<div>${PIC.guard(g.guard)}<b>${esc(X.name)}</b><span>Beat it: 5 points</span><span class="gl">${price(X.cost)}${X.tr.map(t => ic(t)).join('')}</span></div>` : ''}</div><button type="button" class="btn go">Back to the map</button></div>`;
   f.hidden = false; f.onclick = () => { fxHide(); rivalCrew(was, next); };
 }
 function fxHide() { const f = $('#fx'); f.hidden = true; f.innerHTML = ''; }
 function rivalCrew(was, next) {   // solo: the rival crew answers inside my move; show its last step on the table
   if (!G.rival || UI.fast) return next(); const L = G.log.filter(l => l.s === -2), n = was.log.filter(l => l.s === -2).length; if (L.length <= n || G.phase === 'over') return next();
-  UI.rivalOn = true; const e = (G.ev || []).filter(x => x.s === -2 && x.site != null).pop(), t = L[L.length - 1].t; UI.rung = {}; G.sites.forEach((x, i) => { if (x.occ === -2 && was.sites[i].occ !== -2) UI.rung['s' + i] = 1; }); if (e) UI.rung['s' + e.site] = 1;
+  UI.rivalOn = true; const e = (G.ev || []).filter(x => x.s === -2 && x.site != null).pop(), t = L[L.length - 1].t; UI.rung = {}; UI.got = null; G.sites.forEach((x, i) => { if (x.occ === -2 && was.sites[i].occ !== -2) UI.rung['s' + i] = 1; }); if (e) UI.rung['s' + e.site] = 1;
   render(); say(t); UI.lastR = t; wait(beatMs(1800), () => { UI.rivalOn = false; next(); });
 }
 function noGain(i) {   // a trip that costs as many coins as the place gives back

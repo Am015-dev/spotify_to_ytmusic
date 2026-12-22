@@ -13,7 +13,7 @@ const SECS = +process.argv[2] || 185, OUT = process.argv[3] || path.join(__dirna
   const shots = { select: 0, attack: 0, monster: 0, camp: 0 };
   const shot = async (k) => { if (!shots[k]) { shots[k] = 1; await p.screenshot({ path: path.join(OUT, 'shot-' + k + '.png') }); } };
   await p.goto('file://' + path.resolve(__dirname, 'wickdeep.html')); await p.waitForTimeout(2500);
-  await p.locator('#playbtn0').tap(); await p.waitForTimeout(2500);
+  for (const c of ['#playbtn0', '.hpick[data-h=warden]', '.hpick[data-h=ringer]', '#startcamp', '#packnext', '#packnext']) await p.locator(c).tap(); await p.waitForTimeout(2500);
   await p.locator('#enterbtn').tap(); await p.waitForTimeout(1500);
   const tapEl = async (loc) => { if (await loc.count()) { await loc.first().tap(); return true; } return false; };
   while (left() > 0) {

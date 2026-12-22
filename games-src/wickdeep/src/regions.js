@@ -51,7 +51,7 @@
     if (L.tr) h.tr = 1;
     ['lo', 'cur', 'hi', 'web', 'mark'].forEach(function (p) { if (L[p] != null) h[p] = L[p]; });
   };
-  // x: extra foes per party size (tune.js), of the kinds that live here, on plain floor well away from where the heroes start
+  // x: extra foes per party size (tune.js), of the kinds that live here, on plain floor well away from where the heroes start; from the sixth on they are elites
   W.setup = function (G, x) {
     init(); var s = sc(G), n = x ? x[G.np - 2] : 0; if (s.water != null) G.water = s.water; if (s.ev) G.evd = {};
     if (s.goal.by) { var k = s.goal.by[G.np - 2]; G.goal = Object.assign({}, s.goal, { n: k, text: s.goal.text.replace(/\d+/, k) }); }
@@ -62,7 +62,7 @@
     if (!types.length) return;
     var away = function (k) { return Math.min.apply(null, G.starts.map(function (z) { return E.dist(k, z); })); }, score = function (k) { var p = E.P(k); return Math.abs(p[0] * 73 + p[1] * 151 + p[0] * p[1] * 17) % 97; };
     var c = keys(G, function (h, k) { return h.t === 'f' && !h.ob && !h.ex && !h.tr && !h.mark && !h.web && h.cur == null && !used[k] && (h.room !== r0 || G.rooms === 1) && away(k) >= 4; }).sort(function (a, b) { return score(a) - score(b) || (a < b ? -1 : 1); });
-    for (var i = 0; i < c.length && n > 0; i++) { if (Object.keys(used).some(function (u) { return E.dist(u, c[i]) < 2; })) continue; used[c[i]] = 1; G.place.push({ k: c[i], L: { m: types[n % types.length] }, elite: false }); n--; }
+    for (var i = 0; i < c.length && n > 0; i++) { if (Object.keys(used).some(function (u) { return E.dist(u, c[i]) < 2; })) continue; used[c[i]] = 1; G.place.push({ k: c[i], L: { m: types[n % types.length] }, elite: n > 5 }); n--; }
   };
   W.lit = function (G, k) { return Object.keys(G.hex).some(function (x) { var o = G.hex[x].ob; return o && o.t === 'candle' && o.lit > 0 && E.dist(x, k) <= 2; }); };
   W.wet = function (G, h) { return !!(h.lo && h.lo <= (G.water || 0)); };

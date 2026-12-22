@@ -8,7 +8,7 @@ const html = fs.readFileSync(path.join(__dirname, 'thornbound.html'));
 const SIZES = (process.argv[2] || '402x874,1366x768').split(',').map(s => s.split('x').map(Number));
 const PROOF = path.join(__dirname, '..', 'proof'); fs.mkdirSync(PROOF, { recursive: true });
 const probs = [], T0 = Date.now();
-const SOLVE = { bid: ['b:10', 'gr:1'], steal: ['b:10', 'st:1:0'], place: ['p:9', 'p:4', 'p:7'], supporters: ['supp|1n3'], tie: ['c10'], herald: ['l5'], journey: ['journey|9', 's:15'], favour: ['l2'], govern: ['govern|1relics'] };
+const SOLVE = { bid: ['b:10', 'gr:1'], steal: ['b:10', 'st:1:0'], place: ['p:9', 'p:4', 'p:7'], supporters: ['supp|1n3'], tie: ['c10'], herald: ['l5'], journey: ['journey|1', 's:14'], favour: ['l2'], govern: ['govern|1relics'] };
 const WRONG = { bid: ['b:2', 'gr:0'], steal: ['b:5', 'gr:0'], place: ['p:4', 'p:9', 'p:7'], supporters: ['supp|1n1'], tie: ['pass'], herald: ['l4'], journey: ['journey|4'], favour: ['l3'], govern: [] };
 async function run(b, W, H) {
   const tag = W + 'x' + H, phone = W < 600, note = m => { probs.push(tag + ': ' + m); if (process.env.DBG) console.log('  NOTE', m, (Date.now() - T0) / 1000); }, stop = budget(60000, 'lessons ' + tag);

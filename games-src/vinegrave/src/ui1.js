@@ -81,8 +81,6 @@ function reach() {
   }
   reach.k = key; return (reach.v = R);
 }
-const stepName = (m, H) => { const p = H.p[UI.view]; return m.t === 'play' ? V.CARDS[p.hand[m.i]].name : m.t === 'asst' ? V.HELP[p.helpers[m.k].id].name : m.t === 'boon' ? 'the gift of ' + V.GUARD[p.guards[m.k].id].name : m.t === 'idol' ? `an idol in a shrine (that shrine's ${pts(V.IDOL_SLOT_VP[p.idols.filter(d => d.used).length])} are gone)` : ''; };
-function chainNames(q) { const H = VG.sim(G), o = []; q.slice(0, -1).forEach(m => { const n = stepName(m, H); if (n) o.push(n); VG.apply(H, m); }); return o; }
 // what is missing for a price, and where to get it now
 function lack(cost, tr) { const me = G.p[UI.view], L = {}; Object.keys(cost || {}).forEach(k => { if (me.res[k] < cost[k]) L[k] = cost[k] - me.res[k]; }); if (tr && tr.length && !VG.payPlan(G, UI.view, tr, (cost && cost.coin) || 0)) L.trip = tr; return L; }
 function sources(k) {
@@ -184,10 +182,12 @@ function table() {   // every player with points and the reason of the leader
   if (lead) { const o = top[1].sc, d = Object.keys(WHYL).map(k => [k, (lead.sc[k] || 0) - (o[k] || 0)]).sort((a, b) => b[1] - a[1])[0]; if (d && d[1] > 0) why = WHYL[d[0]]; }
   return { P, lead, why };
 }
-// the score row: where points come from, mine and the best rival's. A touch says what I have, what the next step costs and brings
+// the field journal: where points come from, my page beside the best rival's, the same drawing at the same place. A pencil ring marks who is ahead. A touch says what the next step costs and brings
 function renderAim(S) {
-  const T = table(), me = T.P.find(x => x.i === UI.view), o = T.P.filter(x => x.i !== UI.view).sort((a, b) => b.n - a.n)[0], g = gate(), n = v => String(v).replace('-', '−'), on = k => k === 'research' || (k === 'cards' ? g >= 3 : k === 'temple' ? 1 : g >= 2);
-  $('#aim').innerHTML = SRC.filter(z => on(z[0])).map(z => `<button type="button" class="am${S.k === 'aim' && S.x === z[0] ? ' sel' : ''}" data-a="aim" data-k="${z[0]}" aria-label="${z[2]}: you ${me.sc[z[0]]}${o ? ', ' + esc(short(o.i)) + ' ' + o.sc[z[0]] : ''} points">${catPic(z[1])}<span class="an">${z[2]}</span><b class="me">${n(me.sc[z[0]])}</b>${o ? `<span class="you" style="--c:${o.i >= 0 ? HEX[o.i] : GREY}">${n(o.sc[z[0]])}</span>` : ''}</button>`).join('');
+  const T = table(), me = T.P.find(x => x.i === UI.view), o = T.P.filter(x => x.i !== UI.view).sort((a, b) => b.n - a.n)[0], g = gate(), n = v => String(v).replace('-', '−'), on = k => k === 'research' || (k === 'cards' ? g >= 3 : k === 'temple' ? 1 : g >= 2), L = SRC.filter(z => on(z[0])), hue = o && o.i >= 0 ? HEX[o.i] : GREY;
+  const cell = (z, x, y) => { const v = x.sc[z[0]], w = y ? y.sc[z[0]] : v; return `<button type="button" class="am${S.k === 'aim' && S.x === z[0] ? ' sel' : ''}${v ? '' : ' nil'}" data-a="aim" data-k="${z[0]}" aria-label="${z[2]}: you ${me.sc[z[0]]}${o ? ', ' + esc(short(o.i)) + ' ' + o.sc[z[0]] : ''} points">${catPic(z[1])}<b class="me${v > w ? ' up1' : ''}">${n(v)}</b>${x === me && o ? `<span class="you${w > v ? ' up1' : ''}" style="--c:${hue}">${n(w)}</span>` : ''}<span class="an">${z[2]}</span></button>`; };
+  const page = (x, y, cls) => `<div class="jp ${cls}"><h4><span class="pw">${PIC.pawn(x.i >= 0 ? HEX[x.i] : GREY)}</span>${esc(short(x.i))}</h4><div class="js">${L.map(z => cell(z, x, y)).join('')}</div></div>`;
+  $('#aim').innerHTML = page(me, o, 'jm') + (o ? page(o, me, 'jr') : ''); $('#aim').classList.toggle('few', L.length < 4);
 }
 function renderScores() {
   const T = table(), a = VG.actor(G), n = T.P.length;
@@ -197,18 +197,28 @@ function renderScores() {
 }
 function renderMat(L, q, me, S, RC) {
   const canGo = !q && L.some(m => m.t === 'dig' || m.t === 'disc'), has = (t, k) => L.some(m => m.t === t && m.k === k);
-  $('#pawns').innerHTML = [0, 1].map(k => k < me.ex ? `<button type="button" class="pawn mine${canGo ? ' glow' : ''}" data-a="pawn" aria-label="Your explorer. Drag it to a place">${PIC.pawn(HEX[UI.view])}</button>` : '<span class="pawn gone" aria-label="This explorer is out"></span>').join('');
-  $('#myres').innerHTML = V.RES.map(k => { const up = (RC.max[k] || 0) > me.res[k] ? RC.max[k] : 0; return `<button type="button" class="rc${me.res[k] ? '' : ' zero'}" data-a="res" data-k="${k}" aria-label="${me.res[k]} ${rw(k, me.res[k])}${up ? ', up to ' + up + ' this turn' : ''}">${ic(k)}<b data-rn="${k}">${me.res[k]}</b>${up ? `<span class="up">${up}</span>` : ''}</button>`; }).join('');
+  $('#pawns').innerHTML = `<span class="camp" aria-hidden="true">${PIC.camp()}</span>` + [0, 1].map(k => k < me.ex ? `<button type="button" class="pawn mine${canGo ? ' glow' : ''}" data-a="pawn" aria-label="Your explorer. Drag it to a place">${PIC.pawn(HEX[UI.view])}</button>` : `<span class="pawn gone" aria-label="This explorer is out">${PIC.steps()}</span>`).join('');
+  $('#myres').innerHTML = V.RES.map(k => { const up = (RC.max[k] || 0) > me.res[k] ? RC.max[k] : 0; return `<button type="button" class="rc" data-a="res" data-k="${k}" aria-label="${me.res[k]} ${rw(k, me.res[k])}${up ? ', up to ' + up + ' this turn' : ''}"><span class="bowl">${PIC.heap(k, me.res[k])}</span><b data-rn="${k}">${me.res[k]}</b></button>`; }).join('');
   $('#deck').innerHTML = `<button type="button" class="pile" data-a="deck" aria-label="Your deck: ${me.deck.length} cards"><i></i><b>${me.deck.length}</b></button>`;
   { const used = me.idols.filter(d => d.used); $('#shr').innerHTML = gate() < 2 ? '' : '<button type="button" class="shrs" data-a="shr" aria-label="Your four shrines">' + V.IDOL_SLOT_VP.map((v, i) => `<span class="nic">${used[i] ? PIC.idol(used[i].id) : `<b>${v}</b>${ic('star', 'points')}`}</span>`).join('') + '</button>'; }
   $('#extra').innerHTML = me.trav.map(t => `<span class="fnd tv" aria-label="${V.TNAME[t]} ready">${ic(t)}</span>`).join('') + me.helpers.map((h, k) => `<button type="button" class="fnd hp${h.used ? ' used' : ''}${has('asst', k) ? ' glow' : ''}" data-a="help" data-k="${k}" aria-label="${esc(helpName(h.id))}${h.gold ? ', gold' : ''}${h.used ? ', rests until next round' : ', ready'}">${PIC.help(V.HELP[h.id].job, h.gold)}</button>`).join('')
     + me.idols.map((d, k) => d.used ? '' : `<button type="button" class="fnd${has('idol', k) ? ' glow' : ''}" data-a="idol" data-k="${k}" aria-label="${esc(V.IDOL[d.id].name)}, not in a shrine yet">${PIC.idol(d.id)}</button>`).join('') + me.guards.map((d, k) => d.used ? '' : `<button type="button" class="fnd${has('boon', k) ? ' glow' : ''}" data-a="guard" data-k="${k}" aria-label="${esc(V.GUARD[d.id].name)}, beaten, gift ready">${PIC.guard(d.id)}</button>`).join('');
+  { const n = $('#extra').children.length; $('#extra').classList.toggle('lots', n > 3); $('#extra').classList.toggle('heaps', n > 8); }
   const play = {}, pay = UI.sel && UI.sel.pay || []; L.forEach(m => { if (m.t === 'play') play[m.i] = 1; if (q && q.h === 'use' && m.v != null) play[m.v] = 1; });
-  const h = $('#hand'); h.style.setProperty('--n', Math.max(5, me.hand.length)); h.classList.toggle('many', me.hand.length > 5);
-  h.innerHTML = me.hand.length ? me.hand.map((id, i) => cardHTML(id, { a: 'hand', i, glow: play[i], sel: S.k === 'hand' && S.x === i, cls: pay.indexOf(i) >= 0 ? 'paying' : '', tag: UI.fresh && UI.fresh.indexOf(id) >= 0 ? 'New' : pay.indexOf(i) >= 0 ? 'Pays' : '' })).join('') : '<span class="empty">Your hand is empty.' + (G.round < G.rounds ? ' You draw 5 cards next round.' : '') + '</span>';
+  const h = $('#hand'), sl = slotsOf(me.hand), N = Math.max(5, ...sl.map(x => x + 1)); h.style.setProperty('--n', N); h.classList.toggle('many', N > 5);
+  h.innerHTML = (me.hand.length ? Array.from({ length: N }, (x, i) => sl.indexOf(i) < 0 ? `<i class="slot" style="--d:${i - (N - 1) / 2}"></i>` : '').join('') : '') + (me.hand.length ? me.hand.map((id, i) => cardHTML(id, { a: 'hand', i, glow: play[i], sel: S.k === 'hand' && S.x === i, cls: pay.indexOf(i) >= 0 ? 'paying' : '', tag: UI.fresh && UI.fresh.indexOf(id) >= 0 ? 'New' : pay.indexOf(i) >= 0 ? 'Pays' : '' }).replace('<button', `<button style="--d:${sl[i] - (N - 1) / 2}"`)).join('') : '<span class="empty">Your hand is empty.' + (G.round < G.rounds ? ' You draw 5 cards next round.' : '') + '</span>');
 }
-function tell(s) { $('#dock').classList.toggle('tell', s != null); $('#sayp').innerHTML = s == null ? '' : PIC.pawn(s === -2 ? GREY : HEX[s]); }   // a move being played: the line fills the ideas' room, with the pawn of who moves
+// a card keeps its place in the fan for the whole round; a gap stays open until a new card fills it
+function slotsOf(hand) {
+  const P = UI.slots, key = G.round + ':' + UI.view, lost = UI.lost || []; UI.lost = null; if (!P || P.key !== key) { UI.slots = { key, ids: hand.slice(), at: hand.map((x, i) => i) }; return UI.slots.at; }
+  const pool = P.ids.map((id, i) => ({ id, at: P.at[i], l: lost.indexOf(i) >= 0 })).sort((a, b) => a.l - b.l || a.at - b.at), at = hand.map(id => { const j = pool.findIndex(z => z.id === id); return j < 0 ? null : pool.splice(j, 1)[0].at; });
+  at.forEach((a, i) => { if (a == null) { let f = 0; while (at.indexOf(f) >= 0) f++; at[i] = f; } }); UI.slots = { key, ids: hand.slice(), at }; return at;
+}
+function setHeap(k, n) { const b = $(`[data-rn="${k}"]`); if (!b) return; b.textContent = n; b.previousElementSibling.innerHTML = PIC.heap(k, n); }   // the bowl and its number change together
+function tell(s) { $('#dock').classList.toggle('tell', s != null); $('#sayp').innerHTML = s == null ? (UI.got || []).slice(-2).map(z => `<button type="button" class="gotc" data-a="gotcard" data-id="${z.id}" style="--c:${z.s >= 0 ? HEX[z.s] : GREY}" aria-label="${esc(short(z.s))} bought ${esc(V.CARDS[z.id].name)}">${PIC.obj(z.id)}</button>`).join('') : PIC.pawn(s === -2 ? GREY : HEX[s]); }   // a move being played: the line fills the ideas' room, with the pawn of who moves
 function say(t, sub) { $('#prompt').innerHTML = `<b>${esc(t)}</b>${sub ? ` <span>${esc(sub)}</span>` : ''}`; }
+const GOODW = { coin: 'coin', compass: 'compass', tablet: 'tablet', arrowhead: 'arrow', jewel: 'jewel', idol: 'idol', card: 'card', helper: 'help', point: 'star' };
+const tokens = t => esc(t).replace(/([+−]\d+) (coin|compass|tablet|arrowhead|jewel|idol|card|helper|point)(?:e?s)?[,.]?/g, (a, n, w) => `<span class="g"><b>${n}</b>${ic(GOODW[w], w)}</span>`);   // the resting line says gains with the pieces themselves
 function situation(L, me) {   // one line about the table, never which button to press
   const gi = G.sites.findIndex(x => x.guard && VG.mine(x, UI.view)); if (UI.tip) return UI.tip; if (UI.lastR) return UI.lastR;
   if (gi >= 0) return V.GUARD[G.sites[gi].guard].name + ' stands beside your explorer.'; const main = L.filter(m => !m.free && m.t !== 'pass').length; if (!me.ex && me.hand.length < 2) return 'Your explorers are out. Spend what you have, then pass.'; return main < 3 ? 'Not much left this round. Goods stay with you.' : 'Any free actions, then one main action.';
@@ -219,9 +229,9 @@ function renderSay(L, q, me) {
   if (over) { say('The expedition is over.'); acts = '<button type="button" class="btn go" data-a="showres">See the result</button>'; }
   else if (q) say({ exile: 'Drop one card for good.', or: q.d.two ? 'Pick two, one after the other.' : 'Choose one.', use: 'Use up one card from your hand.', buy: 'Pick a card from the stall. It is cheaper now.', site: 'Pick a free place. This trip costs nothing.', from: 'Which explorer moves on?', to: 'Where does your explorer go?', act: 'Pick a camp. You get its goods.', beat: 'Pick the guardian you beat.', step: 'Pick a step.', hire: 'Pick your new helper.', skill: 'Whose skill do you use?', up: 'Who gets trained to gold?', wake: 'Who is ready again?', tile: 'You are in the temple. Pick an extra.' }[q.h] || 'Choose.');
   else if (mine) {
-    say('Your turn.', situation(L, me));
+    say('Your turn.', situation(L, me)); if (UI.lastR && !UI.tip) $('#prompt span').innerHTML = tokens(UI.lastR);
     if (canUndo()) acts += `<button type="button" class="btn sq" data-a="undo" aria-label="Take my last move back" title="Take back">${SYM('undo')}</button>`;
-    if (UI.seen.length && !inLesson()) acts += `<button type="button" class="btn sq" data-a="replay" aria-label="Show the rival's turn again" title="Show again">${SYM('again')}</button>`;
+    if (UI.seen.length && !inLesson() && !(canUndo() && innerWidth < 1700)) acts += `<button type="button" class="btn sq" data-a="replay" aria-label="Show the rival's turn again" title="Show again">${SYM('again')}</button>`;
     if (!inLesson()) acts += `<button type="button" class="btn sq" data-a="hint" aria-label="A plan for this round" title="A plan for this round">${SYM('bulb')}</button>`;
   } else if (UI.busy && G.p[UI.view].passed && !inLesson()) acts = '<button type="button" class="btn" data-a="skip">Skip to my turn</button>';
   $('#pacts').innerHTML = acts;

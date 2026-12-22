@@ -159,6 +159,7 @@ function drawNow() {
   try { renderHot(); } catch (e) { }
   CX.setTransform(DPR, 0, 0, DPR, 0, 0); CX.imageSmoothingEnabled = true; CX.imageSmoothingQuality = 'high';
   CX.clearRect(0, 0, BW, BH);   // the painted table shows around the dungeon tiles
+  if (G && window.WDLOOK && WDLOOK.on()) WDAROUND.draw(CX, WDLOOK.on(), G.sc, BW, BH, Math.min(2, DPR));
   if (G) { CX.save(); CX.shadowColor = 'rgba(0,0,0,.6)'; CX.shadowBlur = 14; CX.shadowOffsetY = 6; CX.fillStyle = '#2a1d14'; CX.beginPath(); Object.keys(G.hex).forEach(function (k) { var s = toScreen(k); for (var i = 0; i < 6; i++) { var c = corner(s.x, s.y, CAM.z * 1.04, i); CX[i ? 'lineTo' : 'moveTo'](c[0], c[1]); } CX.closePath(); }); CX.fill(); CX.restore(); }
   if (!G) return;
   var R = CAM.z, view = UI.view, REG = window.WDLOOK && WDLOOK.on(), LK = REG && WDLOOK.col(REG);   // REG: the map has a region with its own floor, walls and things (ui19)

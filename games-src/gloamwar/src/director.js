@@ -10,7 +10,7 @@ var DIR = { log: [], q: [], cur: null, waiting: null, mine: null, cap: '', off: 
 DIR.clock = +((location.search.match(/[?&]dirclock=([\d.]+)/) || [])[1]) || 1;
 DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && !G.win); };
 DIR.auto = function (s) {   // ms a rested move stays by itself, longer for longer words; 0 = until your tap (Speed: Your tap, and the first game's stages)
-  var m = PACE.mode(); if (T2.bagHeld()) return m === 'fast' ? 4000 : 0; if (m === 'tap' || window.FG && FG.on()) return 0; var n = String((s && s.cap) || '').length + String((s && s.note) || '').length + (s && s.card && CARD[s.card] ? CARD[s.card].text.length : 0);
+  var m = PACE.mode(); if (T2.bagHeld()) return m === 'fast' ? 4000 : 0; if (m === 'tap') return 0; if (T2.bs && s && (s.battle2 || s.kind === 'result')) return m === 'fast' ? 900 : s.battle2 ? 1500 : 1700; if (window.FG && FG.on()) return 0; var n = String((s && s.cap) || '').length + String((s && s.note) || '').length + (s && s.card && CARD[s.card] ? CARD[s.card].text.length : 0);
   return (m === 'fast' ? 1500 : 1900) + n * (m === 'fast' ? 12 : 30) + (s && s.side === T2.me() && !s.roll ? 700 : 0);
 };
 DIR.ms = function (x) { return Math.max(1, x / DIR.clock); };
@@ -274,7 +274,7 @@ DIR.stage = function (m, byAI, auto) {
     DIR.push({ kind: 'result', side: side, cap: c2, note: p.note, rids: [to], dur: 900 });
     return true;
   }
-  var silent = !p.cap || (!p.rids.length && p.pri < 5);
+  var silent = !p.cap || (!p.rids.length && p.pri < 5) || p.battle && !byAI && T2.bs && T2.bs.threw;   // my attack: the field of battle is open already
   if (silent) {   // a die choice or a step nobody needs to watch: it starts the next shot (its actor joins that frame)
     if (byAI && m && (m.from || m.rid)) DIR.carry = [m.from || m.rid]; if (!byAI && !auto && p.cap) DIR.mine = { cap: p.cap, note: p.note, rids: p.rids };   // my own small move rests too: it can still be taken back
     return false;
@@ -291,18 +291,18 @@ DIR.stage = function (m, byAI, auto) {
 };
 // battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy)
 DIR.beats = function (s) {
-  if (!s.thrown && !(s.m && s.m.t === 'bcard' && !s.byAI) && !FG.on() && (s.as === T2.me() || REG[s.to] && (s.from ? !!s.as : true) && T2.sceneB(null, s) && T2.sceneB(null, s).ds === T2.me())) {   // a battle of mine: I throw, also when nobody has a card to play
-    s.thrown = 1; DIR.bprev = { to: s.to, from: s.from, B: null, as: s.as, hold: 1 }; try { T2.paint(); } catch (e) { } s.next = function () { DIR.beats(s); }; DIR.waiting = s; document.body.classList.add('dirwait'); if (PACE.mode() === 'fast') DIR.wait(4000, DIR.go); return;
+  if (!s.thrown && !(T2.bs && T2.bs.threw) && (s.as === T2.me() || REG[s.to] && (s.from ? !!s.as : true) && T2.sceneB(null, s) && T2.sceneB(null, s).ds === T2.me())) {   // a battle of mine: I throw, also when nobody has a card to play
+    s.thrown = 1; DIR.bprev = { to: s.to, from: s.from, B: null, round: s.B.round, as: s.as, hold: 1 }; try { T2.paint(); } catch (e) { } s.next = function () { DIR.beats(s); }; DIR.waiting = s; document.body.classList.add('dirwait'); if (PACE.mode() === 'fast') DIR.wait(4000, DIR.go); return;
   }
-  DIR.bprev = { to: s.to, from: s.from, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } DIR.beat(s, 1); T2.sfx('rattle');
-  DIR.wait(1200, function () { DIR.beat(s, 2); T2.sfx('rattle'); DIR.wait(1200, function () { DIR.hits(s); }); });
+  DIR.bprev = { to: s.to, from: s.from, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } DIR.beat(s, 1); if (!T2.bs) T2.sfx('rattle');
+  DIR.wait(1200, function () { DIR.beat(s, 2); if (!T2.bs) T2.sfx('rattle'); DIR.wait(1200, function () { DIR.hits(s); }); });
 };
-DIR.beat = function (s, k) { DIR.bstage = k; var e = document.getElementById('t2bt'); if (e) { e.classList.remove('b1', 'b2', 'b3', 'b4'); e.classList.add('dirb', 'b' + k); } s.log['b' + k] = DIR.vt(); };
+DIR.beat = function (s, k) { DIR.bstage = k; var e = document.getElementById('t2bt'); if (e) { e.classList.remove('b1', 'b2', 'b3', 'b4'); e.classList.add('dirb', 'b' + k); } s.log['b' + k] = DIR.vt(); if (T2.bs) T2.bbeat(k); };
 DIR.hits = function (s) {   // both rolls lie on the table until your tap; then the losses
-  DIR.beat(s, 3); T2.sfx('clack'); DIR.rest(s); s.next = function () {
+  DIR.beat(s, 3); T2.sfx('clack'); DIR.rest(s); s.next = function () { if (T2.bs) { T2.bs.threw = 0; T2.bs.card = null; }
     var lossA = s.B.takenA || 0, lossD = s.B.takenD || 0, ds = s.as === 'D' ? 'G' : 'D', pa = s.from && (TB.tpos('tok-' + s.from + '-' + s.as) || tokPos(s.from)), pd = TB.tpos('tok-' + s.to + '-' + ds) || tokPos(s.to);
     DIR.bprev = null; s.acted = true; DIR.doMove(s); DIR.beat(s, 4);
-    try { if (lossD > 0 && pd) TB.fall(s.to, ds, Math.min(4, lossD), pd, 0); if (lossA > 0 && pa) TB.fall(s.from, s.as, Math.min(4, lossA), pa, 0); } catch (e) { }
+    if (!T2.bs) try { if (lossD > 0 && pd) TB.fall(s.to, ds, Math.min(4, lossD), pd, 0); if (lossA > 0 && pa) TB.fall(s.from, s.as, Math.min(4, lossA), pa, 0); } catch (e) { }
     DIR.done(s);
   };
 };
@@ -345,7 +345,8 @@ aiStep = function () {
 };
 apply = function (m, byAI, auto) {
   if (!DIR.on() || byAI || DIR.inAct || !G || !m) return _dApply.apply(this, arguments);
-  if (DIR.busy()) { var a = arguments, me = this; setTimeout(function () { if (G) apply.apply(me, a); }, DIR.ms(120)); return; }   // a forced step during a shot waits for the shot
+  if (DIR.busy()) { var a = arguments, me = this; clearTimeout(DIR.rt); DIR.rt = setTimeout(function () { if (G) apply.apply(me, a); }, DIR.ms(120)); return; }   // a forced step during a shot waits for the shot; only the newest one waits
+  if (auto && !validMoves(G).some(function (x) { return sEq(x, m); })) return;   // the table moved on while it waited: a stale step would roll a round twice
   DIR.closeDecide(); if (!G.pend) DIR.mine = null;
   if (DIR.stage(m, false, auto)) { DIR.mine = null; return; }
   return _dApply.apply(this, arguments);

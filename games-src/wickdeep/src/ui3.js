@@ -17,37 +17,19 @@ function showTitle() {
   s.appendChild(row);
   var m = el('div', 'menu'); m.style.marginTop = '16px';
   var saved = loadGame(), camp = C.load();
-  m.appendChild(btn(saved ? 'Continue' : 'Start', 'go', function () { quickPlay(); }, 'playbtn0'));
-  m.appendChild(btn('Learn to play', '', function () { startTutorial(); }, 'learnbtn'));
+  m.appendChild(btn(saved || camp ? 'Continue' : 'Play', 'go', function () { quickPlay(); }, 'playbtn0'));
+  m.appendChild(btn('First game: learn while you play', '', function () { WDROOMS.first(); }, 'learnbtn'));
+  if (camp) { var nc = btn('New campaign', 'quiet', function () { if (nc.dataset.sure) { showParty(); return; } nc.dataset.sure = 1; nc.textContent = 'Your campaign ends. Tap again'; }, 'newcampbtn'); m.appendChild(nc); }
   s.appendChild(m);
-  s.appendChild(el('p', 'sub', '<br>1–4 heroes, you control them all. A new campaign: Menu (top right).'));
+  s.appendChild(el('p', 'sub', '2 to 4 heroes. Playing alone? You lead them all.'));
   showOnly('start');
 }
 function quickPlay() {
   var saved = loadGame(); CAMP = C.load();
   if (saved && CAMP) { G = saved.G; UI.goals = saved.goals; UI.tut = false; enterBoard(); return; }
-  if (!CAMP) { CAMP = C.newCamp(['warden', 'ringer'], 0); C.save(CAMP); showBrief(1); return; }
+  if (!CAMP) { showParty(); return; }
   showCamp();
 }
-function showParty() {
-  var s = $('start'); s.innerHTML = ''; var pick = ['warden', 'ringer'];
-  s.appendChild(el('div', 'logo', 'HEROES')); s.appendChild(el('p', 'sub', 'Pick 2 to 4. Playing alone? Run two heroes yourself.'));
-  var grid = el('div', 'heroes');
-  function draw() {
-    grid.innerHTML = '';
-    D.HERO_ORDER.forEach(function (h) {
-      var H = D.HERO[h], d = el('button', 'hpick' + (pick.indexOf(h) >= 0 ? ' on' : '')); d.type = 'button';
-      d.appendChild(el('span', 'ck', '✓')); d.appendChild(tileCanvas(H.tile)); d.appendChild(el('b', '', esc(H.n))); d.appendChild(el('small', '', esc(H.role) + '<br>HP ' + H.hp[0] + ' · ' + H.hand + ' cards'));
-      d.addEventListener('click', function () { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); else pick.push(h); draw(); go.disabled = pick.length < 2 || pick.length > 4; go.textContent = pick.length < 2 ? 'Pick at least 2 heroes' : pick.length > 4 ? 'At most 4 heroes' : 'Start campaign'; });
-      grid.appendChild(d);
-    });
-  }
-  var go = btn('Start campaign', 'go', function () { CAMP = C.newCamp(D.HERO_ORDER.filter(function (h) { return pick.indexOf(h) >= 0; }), 0); C.save(CAMP); try { localStorage.removeItem(GKEY); } catch (e) { } showBrief(1); }, 'startcamp');
-  draw(); s.appendChild(grid);
-  var m = el('div', 'menu'); m.style.marginTop = '12px'; m.appendChild(go); m.appendChild(btn('Back', '', showTitle)); s.appendChild(m);
-  showOnly('start');
-}
-
 // ---------- campaign ----------
 function showCamp() {
   UI.tut = false;
@@ -152,7 +134,7 @@ function storyLine(l) { var m = /^([A-Z][A-Za-z ]{1,16}): (.*)$/.exec(l); return
 function startScenario(id, o) {
   o = o || {};
   var party = o.party || C.partyFor(CAMP, UI.goals);
-  G = E.newScenario(id, party, { start: !o.party && !CAMP.done[id] && CAMP.town ? CAMP.town.next : [], seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, flags: (CAMP && CAMP.flags) || {}, tut: !!o.tut, hands: !o.tut && !(window.GXST && GXST.active && GXST.active()) && !/[?&]scn=/.test(location.search), pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
+  G = E.newScenario(id, party, { start: !o.party && !CAMP.done[id] && CAMP.town ? CAMP.town.next : [], seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, flags: (CAMP && CAMP.flags) || {}, tut: !!o.tut, hands: !o.tut && !(window.GXST && GXST.active && GXST.active()) && !/[?&]scn=/.test(location.search), knock: !o.tut && !(window.GXST && GXST.active && GXST.active()) && !/[?&]scn=/.test(location.search), pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
   G.casual = !o.tut && !!(CAMP && CAMP.done[id]);   // a won scenario replayed: for fun, no campaign rewards (truth SCEN-10)
   UI.busy = false; UI.view = null; UI.actId = null;   // a fresh board: nothing of the last game is still playing out
   UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null;
@@ -228,42 +210,6 @@ function stageEnd(sum, won, wasDone) {
 }
 
 // ---------- hero sheet: new cards, perks, hand, shop ----------
-function showHero(i) {
-  var h = CAMP.party[i], H = D.HERO[h.cls], s = $('camp'); s.innerHTML = ''; s.classList.remove('jmap', 'jfire');
-  var head = el('div', 'camphead'); head.appendChild(el('h2', '', esc(H.n) + ' · Lv ' + C.lvl(h))); head.appendChild(btn('Map', '', showCamp)); s.appendChild(head);
-  var L = C.lvl(h), next = D.XP_LEVEL[L] || null;
-  s.appendChild(el('div', 'panel', '<p>' + esc(H.blurb) + '</p><p>HP ' + H.hp[L - 1] + ' · ' + H.hand + ' cards · ' + h.gold + ' gold · XP ' + h.xp + (next ? ' / ' + next : '') + ' · checks ' + h.checks + '</p>'));
-  if (C.cardPending(h)) {
-    var p = el('div', 'panel lvlup'); p.appendChild(el('h3', '', 'Level up: take a new card'));
-    var g = el('div', 'cardgrid');
-    C.levelChoices(h).forEach(function (c) { var e = cardEl(c); e.addEventListener('click', function () { var out = C.pickCard(h, c); C.save(CAMP); toast(D.CARD[c].n + ' in, ' + (out ? D.CARD[out].n + ' out' : '')); showHero(i); }); g.appendChild(e); });
-    p.appendChild(g); s.appendChild(p);
-  }
-  var pl = C.perksLeft(h);
-  var pp = el('div', 'panel'); pp.appendChild(el('h3', '', 'Perks' + (pl ? ' · ' + pl + ' to take' : '')));
-  H.perks.forEach(function (pk, j) {
-    var r = el('div', 'perk'), has = h.perks.indexOf(j) >= 0;
-    r.appendChild(el('span', '', (has ? '✓ ' : '') + esc(pk.text)));
-    if (!has && pl > 0) r.appendChild(btn('Take', 'go', function () { C.takePerk(h, j); C.save(CAMP); showHero(i); }));
-    pp.appendChild(r);
-  });
-  s.appendChild(pp);
-  var hp = el('div', 'panel'); hp.appendChild(el('h3', '', 'Hand ' + h.hand.length + '/' + H.hand + ' · tap to swap'));
-  var hg = el('div', 'cardgrid');
-  C.pool(h).forEach(function (c) { var e = cardEl(c, { sel: h.hand.indexOf(c) >= 0, dim: h.hand.indexOf(c) < 0 }); e.addEventListener('click', function () { C.toggleHand(h, c); C.save(CAMP); showHero(i); }); hg.appendChild(e); });
-  hp.appendChild(hg); s.appendChild(hp);
-  var sp = el('div', 'panel'); sp.appendChild(el('h3', '', 'Shop · ' + h.gold + ' gold'));
-  h.items.forEach(function (id) { var it = D.ITEM_BY[id], r = el('div', 'shopit'); r.insertAdjacentHTML('afterbegin', artImg('item', id)); r.appendChild(el('div', '', '<b>' + esc(it.n) + '</b> <small>' + it.slot + '</small><br><small>' + esc(it.text) + ' · ' + it.use + '</small>')); r.appendChild(btn('Sell ' + Math.floor(it.cost / 2), '', function () { C.sell(CAMP, h, id); C.save(CAMP); showHero(i); })); sp.appendChild(r); });
-  CAMP.shop.filter(function (id) { return h.items.indexOf(id) < 0; }).forEach(function (id) {
-    var it = D.ITEM_BY[id], why = C.canBuy(CAMP, h, id), r = el('div', 'shopit');
-    r.insertAdjacentHTML('afterbegin', artImg('item', id));
-    r.appendChild(el('div', '', '<b>' + esc(it.n) + '</b> <small>' + it.slot + (it.use === 'lost' ? ' · once' : '') + '</small><br><small>' + esc(it.text) + '</small>'));
-    var b = btn(it.cost + 'g', why ? '' : 'go', function () { var w = C.buy(CAMP, h, id); if (w) toast(w); C.save(CAMP); showHero(i); }); if (why) { b.disabled = true; b.title = why; } r.appendChild(b); sp.appendChild(r);
-  });
-  s.appendChild(sp);
-  showOnly('camp'); s.scrollTop = 0;
-}
-
 // ---------- tutorial ----------
 function startTutorial() {
   UI.tut = true; UI.seen = {}; UI.goals = null;

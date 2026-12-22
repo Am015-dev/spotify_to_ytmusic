@@ -64,7 +64,7 @@ function openVP(side) { try { if (window.TUT && TUT.on) TUT.act({ what: 'vp' });
 }
 function armyText(a) { if (!a) return ''; return natsIn(a).map(function (n) { var x = a[n]; return NATIONS[n].short + ': ' + [x[0] ? x[0] + ' skutatos' : '', x[1] ? x[1] + ' cataphract' : '', x[2] ? x[2] + (n === 'pt' ? ' Lamp Wraith' : ' strategos') : ''].filter(Boolean).join(', '); }).join('<br>'); }
 var WHAT = {
-  t: ['Army', 'A round token: the number is its troops. It moves and attacks with a March die.'],
+  t: ['Army', 'The number on the shield is its troops, the gold disc how many of them ride in armour. A Legion or March die moves it.'],
   'in': ['Besieged garrison', 'Troops shut inside their stronghold walls. Attackers need a siege to get in.'],
   co: ['The Embassy', 'Carries the Relic. Walk it to the Furnace to win; the Watch adds corruption.'],
   s: ['Settlement', 'Its plate colour shows who holds it. Strongholds give 2 points, cities 1.'],

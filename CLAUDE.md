@@ -10,7 +10,7 @@ never main. COORDINATOR: read `games-src/COORDINATOR-PROTOCOL.md` first. Next st
 - Game workers: first load Skills boardgame-builder, fun-game-design, impeccable; read board-first-play.md.
 - Never unwire owner art (assets-inbox/<game>); free art fills empty slots only.
 - Before pushing: `git fetch origin alex/brave-carson-rbpmlk && git merge`; never force-push; `git add` explicit paths only.
-- If a command is blocked, stop and tell the owner. Decide, never ask; never wait.
+- Blocked command: never try it another way; do the rest, push, report it in one line. Decide, never ask; never wait. Red gate: `games-src/scripts/save-work.sh`.
 - Screenshots vs benchmarks (URLs); no visual deploy unless every critic row >= 7 and the orchestrator saw the shots.
 - Nightrun RELEASE (owner, 31 Oct): playable, sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
 
