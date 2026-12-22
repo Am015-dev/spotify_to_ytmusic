@@ -326,9 +326,10 @@
     {
      "what": "Tokens of the leading player (three and four players)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "part",
+     "source": "BOOK",
+     "note": "In the rules; not yet on the page"
     }
    ],
    "rules": [
@@ -808,56 +809,57 @@
     },
     {
      "rule": "Four players: who holds which nations and champions",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "party-test.js: the nations; the champions",
      "source": "BOOK"
     },
     {
      "rule": "Four players: leading player changes every round and decides relic, watch dice and tiles",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "party-test.js: the leading player changes every round; the relic phase",
      "source": "BOOK"
     },
     {
      "rule": "Four players: order of play, other player first, side by side",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "party-test.js: the other player of the Empire first, then in turn",
      "source": "BOOK"
     },
     {
      "rule": "Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "party-test.js: one card from each deck; four in hand; a swap is offered",
      "source": "BOOK"
     },
     {
      "rule": "Four players: only own nations march, fight, rise and step; cards with a player's sign only for him",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "party-test.js: a Levy steps only his own nations; cards for one player",
+     "source": "BOOK",
+     "note": "The printed sign on each card is not public: our 36 one-player cards follow from the nation or champion the card names"
     },
     {
      "rule": "Four players: mixed armies, who leads them",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "party-test.js: a mixed army; more than ten",
      "source": "BOOK"
     },
     {
      "rule": "Four players: elites of Cult and Corsairs lead while the hierophant is in play",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "party-test.js: with the hierophant the elites of the Corsairs lead too",
      "source": "BOOK"
     },
     {
      "rule": "Three players: one Empire player, never twice in a row the same nation or army",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "party-test.js: not the same nation twice running; the same mixed army",
      "source": "BOOK"
     },
     {
      "rule": "Three and four players: who of the winning side has won",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "party-test.js: the Court: own conquests minus own losses; equal: both",
      "source": "BOOK"
     }
    ]
