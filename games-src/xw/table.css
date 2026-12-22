@@ -230,3 +230,9 @@ html #modal .dlg.msn{max-width:760px;margin:auto}
 .dlg.msn .mcard .btn{grid-column:2;grid-row:1/span 3;min-height:48px;min-width:92px}
 .dlg.msn .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dlg.msn .seg .btn{margin:0;min-height:48px;font-size:16px}.dlg.msn .seg small{font-size:14px;display:block}
 html.ph-p .rollrow{flex:1 1 100%;order:-1;justify-content:center;flex-wrap:nowrap}html.ph-p .rollrow input{flex:1 1 auto;width:auto;min-width:0}
+/* two launch buttons side by side; only the lit one wears the gold art */
+html #modal .dlg.start .launchbar.two{gap:10px}
+html #modal .dlg.start .launchbar.two .na-play{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;white-space:normal;font-size:22px!important;line-height:1.15;padding:.4rem .5rem}
+html #modal .dlg.start .launchbar.two .na-play small{font-size:13px;font-weight:600;letter-spacing:0}
+html #modal .dlg.start .launchbar.two .na-play:not(.primary){background:#2a2560;border:2px solid #6a63b8;color:#fff}
+html #modal .dlg.start .launchbar.two .na-play:not(.primary) small{color:#fff}
