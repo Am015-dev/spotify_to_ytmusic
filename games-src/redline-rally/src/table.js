@@ -134,6 +134,17 @@ function carXY(i) { var tk = T(G), v = UI.vis[i], a = tk.space(v.p, 0), b = tk.s
 function placeCar(i) {
   var e = $('#car' + i), v = UI.vis[i]; if (!e) return; if (v.gone) { e.style.display = 'none'; return; } e.style.display = '';
   var q = carXY(i); e.setAttribute('transform', 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (q.a * 57.2958 + (v.rot || 0)).toFixed(1) + ')');
+  if (overview()) spread();
+}
+function overview() { return UI.whole && !isWide() && !!MAP.cam; }
+function spread() {   /* the whole track on a phone: cars that would lie on each other step apart */
+  var P = []; UI.vis.forEach(function (v, i) { var e = $('#car' + i); if (e && !v.gone) { var q = carXY(i); P.push({ e: e, x: q.x, y: q.y, a: q.a * 57.2958 + (v.rot || 0) }); } });
+  var min = 30 / MAP.cam.s;
+  for (var n = 0; n < 12; n++) for (var i = 0; i < P.length; i++) for (var j = i + 1; j < P.length; j++) {
+    var dx = P[j].x - P[i].x, dy = P[j].y - P[i].y, d = Math.hypot(dx, dy); if (d >= min) continue; if (d < 1) { dx = 0; dy = d = 1; }
+    var k = (min - d) / 2 / d; P[i].x -= dx * k; P[i].y -= dy * k; P[j].x += dx * k; P[j].y += dy * k;
+  }
+  P.forEach(function (p) { p.e.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + p.a.toFixed(1) + ')'); });
 }
 function ringCar(i) { document.querySelectorAll('.car .ring').forEach(function (r) { r.setAttribute('stroke', 'none'); r.setAttribute('fill-opacity', 0); }); var e = $('#car' + i + ' .ring'); if (e) { e.setAttribute('stroke', '#fff'); e.setAttribute('stroke-width', 5); e.setAttribute('fill-opacity', .45); e.parentNode.parentNode.parentNode.appendChild(e.parentNode.parentNode); } }
 
@@ -141,7 +152,7 @@ function ringCar(i) { document.querySelectorAll('.car .ring').forEach(function (
 function sizeMap() { var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (G) lookAtMe(true); }
 function wholeFit() { return Math.min(MAP.W / 2040, MAP.H / 1240); }
 function isWide() { return matchMedia('(min-width:900px) and (min-aspect-ratio:5/4)').matches; }   /* the same line as in head.html */
-function wholeCam() { return { x: 1000, y: 600, s: wholeFit() }; }
+function wholeCam() { if (isWide()) return { x: 1000, y: 600, s: wholeFit() }; var k = Math.min(MAP.W / 2040, (MAP.H - 52) / 1240); return { x: 1000, y: 600 + 26 / k, s: k }; }   /* phone: the two buttons stay off the track */
 function zoom() { return Math.max(43, MAP.W / 9.2) / T(G).seg; }   /* the phone's one and only scale: about nine spaces wide. The table never grows or shrinks by itself */
 function frameOf(pts, must) {   /* centre the points; must = the point that has to be on screen */
   var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, s = zoom(), hw = MAP.W / 2 / s, hh = MAP.H / 2 / s, px = 38 / s, py = 40 / s; pts.forEach(function (p) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
@@ -155,9 +166,12 @@ function setCam(c, ms) {
 }
 function applyCam(c) {
   MAP.cam = c; var w = MAP.W / c.s, h = MAP.H / c.s; $('#map').setAttribute('viewBox', (c.x - w / 2).toFixed(1) + ' ' + (c.y - h / 2).toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1));
-  var kc = Math.max(1, 34 / (92 * c.s)), ks = Math.max(.8, 19 / (46 * c.s));   /* a car is never shorter than 34 px, a sign never smaller than 38 */
+  var kc = Math.max(1, (overview() ? 44 : 34) / (92 * c.s)), ks = Math.max(.8, 19 / (46 * c.s));   /* a car is never shorter than 34 px (44 in the overview), a sign never smaller than 38 */
   document.querySelectorAll('#map .cz').forEach(function (e) { e.setAttribute('transform', 'scale(' + kc.toFixed(3) + ')'); });
   document.querySelectorAll('#mSigns .sign').forEach(function (e) { e.setAttribute('transform', 'translate(' + e.dataset.x + ' ' + e.dataset.y + ') scale(' + ks.toFixed(3) + ')'); });
+  var nc = overview() && nextCorner(Math.round(UI.vis[UI.seat].p)), idx = nc && (Math.round(UI.vis[UI.seat].p) + nc.d) % T(G).N;
+  document.querySelectorAll('#mSigns .sign[data-idx]').forEach(function (e) { e.style.display = overview() && +e.dataset.idx !== idx ? 'none' : ''; });
+  UI.vis.forEach(function (v, i) { placeCar(i); });
   drawTags();
 }
 function seen(q, pad) { var c = MAP.cam; return Math.abs(q.x - c.x) * c.s < MAP.W / 2 - pad && (c.y - q.y) * c.s < MAP.H / 2 - pad && (q.y - c.y) * c.s < MAP.H / 2 - pad - 44; }
@@ -177,7 +191,7 @@ function nextCorner(pos) { var tk = T(G), N = tk.N; for (var d = 1; d <= N; d++)
 
 /* ---------- notes on the board: what a corner costs, names. They follow the camera and keep clear of the edges ---------- */
 function drawTags() {
-  var c = MAP.cam, box = $('#tags'); if (!c || !G) return; var list = MAP.tags.slice(), h = '';
+  var c = MAP.cam, box = $('#tags'); if (!c || !G) return; var list = overview() ? nextOnly() : MAP.tags.slice(), h = '';
   list.forEach(function (t, k) { h += '<span class="tag ' + (t.cls || '') + '" data-k="' + k + '">' + esc(t.txt) + '</span>'; }); if (box._h !== h) { box.innerHTML = h; box._h = h; }
   var put = [], low = isWide() ? 5 : 56;   /* on the phone the two buttons lie on the lower edge */
   list.forEach(function (t, k) {
@@ -187,6 +201,9 @@ function drawTags() {
     for (var g = 0; g < 6; g++) { var o = put.filter(function (r) { return x < r.x + r.w + 4 && x + w > r.x - 4 && y < r.y + r.h + 3 && y + hh > r.y - 3; })[0]; if (!o) break; y = o.y + o.h + 4; if (y + hh > MAP.H - low) y = Math.min.apply(null, put.map(function (r) { return r.y; })) - hh - 4; }
     put.push({ x: x, y: y, w: w, h: hh }); e.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; e.style.visibility = (t.x - c.x) * c.s + MAP.W / 2 < -260 || (t.x - c.x) * c.s > MAP.W / 2 + 260 || (t.y - c.y) * c.s + MAP.H / 2 < -260 || (t.y - c.y) * c.s > MAP.H / 2 + 260 ? 'hidden' : '';
   });
+}
+function nextOnly() {   /* overview: only the next corner's limit is named */
+  var pos = Math.round(UI.vis[UI.seat].p), nc = nextCorner(pos), k = nc && T(G).list.filter(function (z) { return z.idx === (pos + nc.d) % T(G).N; })[0]; return k ? [cornerTag(k, 'Limit ' + nc.limit, 'name')] : [];
 }
 function cornerTag(k, txt, cls) { var p = signXY(T(G), k); return { x: p.x, y: p.y, side: [p.x - p.qx, p.y - p.qy], txt: txt, cls: cls }; }   /* beside the sign, on the side away from the road */
 function carTag(i, txt, cls) { var q = carXY(i); return { x: q.x, y: q.y, dy: -34, txt: txt, cls: cls }; }
