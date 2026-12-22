@@ -25,7 +25,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x3: The sister planet
 
-5 rows need pictures. Prompts ready: 0. Pictures in: 0.
+5 rows need pictures. Prompts ready: 54. Pictures in: 0. Prompt cards: `exp-x3-a01`, `exp-x3-a02`, `exp-x3-a03`, `exp-x3-a04`, `exp-x3-a05`, `exp-x3-a06`, `exp-x3-a07`, `exp-x3-a08`, `exp-x3-a09`, `exp-x3-a10`, `exp-x3-a11`, `exp-x3-a12`, `exp-x3-a13`, `exp-x3-a14`, `exp-x3-a15`, `exp-x3-a16`, `exp-x3-a17`, `exp-x3-a18`, `exp-x3-a19`, `exp-x3-a20`, `exp-x3-a21`, `exp-x3-a22`, `exp-x3-a23`, `exp-x3-a24`, `exp-x3-a25`, `exp-x3-a26`, `exp-x3-a27`, `exp-x3-a28`, `exp-x3-a29`, `exp-x3-a30`, `exp-x3-a31`, `exp-x3-a32`, `exp-x3-a33`, `exp-x3-a34`, `exp-x3-a35`, `exp-x3-a36`, `exp-x3-a37`, `exp-x3-a38`, `exp-x3-a39`, `exp-x3-a40`, `exp-x3-a41`, `exp-x3-a42`, `exp-x3-a43`, `exp-x3-a44`, `exp-x3-a45`, `exp-x3-a46`, `exp-x3-a47`, `exp-x3-a48`, `exp-x3-a49`, `exp-x3-af1`, `exp-x3-af2`, `exp-x3-af3`, `exp-x3-af4`, `exp-x3-af5`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x4: Head start
 
-3 rows need pictures. Prompts ready: 0. Pictures in: 0.
+3 rows need pictures. Prompts ready: 47. Pictures in: 0. Prompt cards: `exp-x4-h01`, `exp-x4-h02`, `exp-x4-h03`, `exp-x4-h04`, `exp-x4-h05`, `exp-x4-h06`, `exp-x4-h07`, `exp-x4-hf1`, `exp-x4-hf2`, `exp-x4-hf3`, `exp-x4-hf4`, `exp-x4-hf5`, `exp-x4-o01`, `exp-x4-o02`, `exp-x4-o03`, `exp-x4-o04`, `exp-x4-o05`, `exp-x4-o06`, `exp-x4-o07`, `exp-x4-o08`, `exp-x4-o09`, `exp-x4-o10`, `exp-x4-o11`, `exp-x4-o12`, `exp-x4-o13`, `exp-x4-o14`, `exp-x4-o15`, `exp-x4-o16`, `exp-x4-o17`, `exp-x4-o18`, `exp-x4-o19`, `exp-x4-o20`, `exp-x4-o21`, `exp-x4-o22`, `exp-x4-o23`, `exp-x4-o24`, `exp-x4-o25`, `exp-x4-o26`, `exp-x4-o27`, `exp-x4-o28`, `exp-x4-o29`, `exp-x4-o30`, `exp-x4-o31`, `exp-x4-o32`, `exp-x4-o33`, `exp-x4-o34`, `exp-x4-o35`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x5: Moon outposts
 
-5 rows need pictures. Prompts ready: 0. Pictures in: 0.
+5 rows need pictures. Prompts ready: 66. Pictures in: 0. Prompt cards: `exp-x5-cf1`, `exp-x5-cf2`, `exp-x5-cf3`, `exp-x5-cf4`, `exp-x5-cf5`, `exp-x5-k01`, `exp-x5-k02`, `exp-x5-k03`, `exp-x5-k04`, `exp-x5-k05`, `exp-x5-k06`, `exp-x5-k07`, `exp-x5-k08`, `exp-x5-k09`, `exp-x5-k10`, `exp-x5-k11`, `exp-x5-k12`, `exp-x5-k13`, `exp-x5-k14`, `exp-x5-k15`, `exp-x5-k16`, `exp-x5-k17`, `exp-x5-k18`, `exp-x5-k19`, `exp-x5-k20`, `exp-x5-k21`, `exp-x5-k22`, `exp-x5-k23`, `exp-x5-k24`, `exp-x5-k25`, `exp-x5-k26`, `exp-x5-k27`, `exp-x5-k28`, `exp-x5-k29`, `exp-x5-k30`, `exp-x5-k31`, `exp-x5-k32`, `exp-x5-k33`, `exp-x5-k34`, `exp-x5-k35`, `exp-x5-k36`, `exp-x5-k37`, `exp-x5-k38`, `exp-x5-k39`, `exp-x5-k40`, `exp-x5-k41`, `exp-x5-k42`, `exp-x5-k43`, `exp-x5-k44`, `exp-x5-k45`, `exp-x5-k46`, `exp-x5-k47`, `exp-x5-k48`, `exp-x5-k49`, `exp-x5-outpost-animal`, `exp-x5-outpost-cards`, `exp-x5-outpost-credit`, `exp-x5-outpost-floater`, `exp-x5-outpost-heat`, `exp-x5-outpost-microbe`, `exp-x5-outpost-plant`, `exp-x5-outpost-power`, `exp-x5-outpost-sea`, `exp-x5-outpost-steel`, `exp-x5-outpost-ti`, `exp-x5-ship`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -67,17 +67,17 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Event cards | 31 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Project cards | 16 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Companies | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Parties and policy tiles | 6 | tile, 1:1 (Flow 1:1) | missing |
-| ? | Neutral delegates | 14 |  | missing |
-| ? | Player delegates | 35 |  | missing |
-| **FLOW** | Council board and event board | 2 | board or map, 5:3 (Flow 16:9) | missing |
-| no picture | Dominance marker |  |  | missing |
-| **FLOW** | Rating-goal replacement tile | 1 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Reference cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Promo event cards (need x3 and x5) | 5 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Event cards | 31 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Project cards | 16 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Companies | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Parties and policy tiles | 6 | tile, 1:1 (Flow 1:1) | in |
+| ? | Neutral delegates | 14 |  | in |
+| ? | Player delegates | 35 |  | in |
+| **FLOW** | Council board and event board | 2 | board or map, 5:3 (Flow 16:9) | in |
+| no picture | Dominance marker |  |  | in |
+| **FLOW** | Rating-goal replacement tile | 1 | tile, 1:1 (Flow 1:1) | in |
+| **FLOW** | Reference cards | 2 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Promo event cards (need x3 and x5) | 5 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x7: Head start, second helping
 

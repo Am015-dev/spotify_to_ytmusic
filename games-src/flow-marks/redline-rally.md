@@ -4,7 +4,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: The rain box
 
-11 rows need pictures. Prompts ready: 0. Pictures in: 0.
+11 rows need pictures. Prompts ready: 4. Pictures in: 0. Prompt cards: `exp-x1-car-tangerine`, `exp-x1-card-upgrade-scoop`, `exp-x1-icon-ice`, `exp-x1-portrait-remy`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x2: The tunnel box
 
-11 rows need pictures. Prompts ready: 0. Pictures in: 0.
+11 rows need pictures. Prompts ready: 4. Pictures in: 0. Prompt cards: `exp-x2-car-orchid`, `exp-x2-card-upgrade-nose`, `exp-x2-icon-draft`, `exp-x2-portrait-ines`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x3: The gravel box
 
-11 rows need pictures. Prompts ready: 0. Pictures in: 0.
+11 rows need pictures. Prompts ready: 4. Pictures in: 0. Prompt cards: `exp-x3-car-ivory`, `exp-x3-card-upgrade-skirt`, `exp-x3-icon-again`, `exp-x3-portrait-gus`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
