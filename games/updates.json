@@ -1,6 +1,46 @@
 [
  {
   "date": "2026-12-22",
+  "game": "crown-city-smash",
+  "title": "Crown City Smash: a journey through the city",
+  "items": [
+   "20 stops through the city, Easy, Medium or Hard",
+   "Learn is a staged first game"
+  ],
+  "check": "Start the journey"
+ },
+ {
+  "date": "2026-12-22",
+  "game": "short-fuse",
+  "title": "Short Fuse: work out the wires yourself",
+  "items": [
+   "Your own notes on the wires, a hint only when you ask",
+   "Your crew says why it does something"
+  ],
+  "check": "Play one job"
+ },
+ {
+  "date": "2026-12-22",
+  "game": "onyx-atelier",
+  "title": "Onyx Atelier: clearer rival, clearer prices",
+  "items": [
+   "The rival plays its turn, and you can see it again",
+   "Bought jewels lie on the table"
+  ],
+  "check": "Buy three jewels"
+ },
+ {
+  "date": "2026-12-22",
+  "game": "emberclimb",
+  "title": "Emberclimb: the full climb",
+  "items": [
+   "Play is the full climb, for one to four heroes",
+   "381 cards, 78 relics and three bosses per act"
+  ],
+  "check": "Play one act"
+ },
+ {
+  "date": "2026-12-22",
   "game": "sunglaze",
   "title": "Sunglaze: a journey and a fair market",
   "items": [

@@ -5,6 +5,9 @@
 "axe_pages": [
 "cc-art-phone.json",
 "cc-board-phone.json",
+"cc-camp-map-phone.json",
+"cc-camp-sheet-phone.json",
+"cc-camp-twist-phone.json",
 "cc-dice-end-phone.json",
 "cc-end-turn-phone.json",
 "cc-help-phone.json",

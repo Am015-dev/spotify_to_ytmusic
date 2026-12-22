@@ -14,8 +14,10 @@ function ffPick() {
   if (G.phase === 'brief') return r === 0 && !S.goal ? ['goal', 'You are the pilot. Land with Ravi in round 4. Tap Roll.', '#acts [data-a=ready]'] : null;
   if (G.pend || G.turn !== 0) return null;
   if (typeof UI.sel === 'number' && UI.sel >= 0) return r > 0 && G.coffee > 0 && !S.spend ? ['spend', 'Spend coffee: minus or plus changes this die by one.', '#dock .cof'] : UI.ff.cur;
+  if (r === 3 && !S.gear3) { const i = [0, 1, 2].find(i => open('lg' + i) && !G.pl.sw.lg[i]), d = i >= 0 && FA.unusedDice(G, 0).map(d => G.dice[0][d].v).find(x => FA.SLOT['lg' + i].vals.includes(x)); if (d) return ['gear3', 'One landing gear is still up. Your ' + d + ' lowers it.', ringSlot('lg' + i), d]; }
   if (r === 3 && !S.land) return ['land', 'Landing: the Engines total must not be higher than the brakes.', '#pz .grp[data-g=gBrakes]'];
-  if (open('br0') && !S.brakes) return ['brakes', 'Brakes go 2, then 4, then 6. They limit landing speed.', ringSlot('br0')];
+  const mi = mandInfo(0); if (S.axis && S.engines && mi && (mi.tight || mi.lost)) return null;   // my last dice belong to Axis and Engines: no new rule now, the guide line says it
+  if (open('br0') && !G.pl.sw.br[0] && !S.brakes) return ['brakes', 'Brakes go 2, then 4, then 6. They limit landing speed.', ringSlot('br0')];
   if (open('lg1') && !S.gear) return ['gear', 'All landing gear must be down. A 3 or 4 fits here.', ringSlot('lg1')];
   if (r > 0 && !S.flaps && G.keys.includes('fl0')) return ['flaps', 'Flaps are Ravi’s job. All four must be out to land.', '#pz .grp[data-g=gFlaps]'];
   if (open('ax0') && !S.axis) return ['axis', 'Put a die on Axis. Equal dice keep the wings level.', ringSlot('ax0')];
@@ -39,8 +41,8 @@ function ffLine() {
 function ffAim(c) {
   const ring = c[2], one = /data-slot="(\w+)"/.exec(ring), grp = /data-g=(\w+)/.exec(ring);
   if (one) return { keys: [one[1]], val: c[3] };
-  if (grp) return { keys: Object.keys(FA.SLOT).filter(k => FA.SLOT[k].grp === (grp[1] === 'gBrakes' ? 'brakes' : 'flaps')) };
-  if (/data-a=rr/.test(ring)) return { act: 'rr' };
+  if (grp) return { keys: Object.keys(FA.SLOT).filter(k => FA.SLOT[k].grp === (grp[1] === 'gBrakes' ? 'brakes' : 'flaps') && !(FA.SLOT[k].grp === 'brakes' && G.pl.sw.br[FA.SLOT[k].ix])) };
+  if (/data-a=rr/.test(ring)) return null;   // a rule to know, not a move to make: the advice stays the best move
   if (/data-a=ready/.test(ring)) return { act: 'ready' };
   return { coffee: true, d: UI.sel, keys: Object.keys(FA.SLOT) };
 }
