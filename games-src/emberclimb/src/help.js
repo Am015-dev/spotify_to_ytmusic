@@ -14,10 +14,18 @@
     { title: 'Status effects', text: 'Vulnerable (max 3): takes double damage from the next attack. Weak (max 3): each of its hits deals 1 less damage. One is used up per attack; Weak against Vulnerable cancels both. Poison: its number is the HP lost at end of turn; it stays. Dice: 1-2 low, 3-4 middle, 5-6 high.', pic: svg('status') },
     { title: 'After a fight', text: 'Pick 1 of 3 new cards, or skip to keep your deck lean.', pic: svg('reward') },
     { title: 'Rest and shop', text: 'Campfires heal or upgrade a card. Shops sell cards, relics and potions for gold.', pic: svg('rest') },
-    { title: 'Two heroes', text: 'Two heroes share the map and take turns. Pass the screen.', pic: svg('duo') },
+    { title: 'Two to four heroes', text: 'Everyone shares map, gold and potions.\nEach hero has a row. Foes in your row hit you.\nYour attacks may hit any row, unless a card says "row".\nPlay in any order: tap a hero to switch.\nOne hero at 0 HP ends the climb.', pic: svg('duo') },
+    { title: 'The die', text: 'One die for everybody, rolled at the start of each round.\nIt picks the move of foes with a die on their card.\nIt also wakes die relics: "Die 4" works when a 4 shows.\nAlone you hold a Weighted Die: 4 or 5 gives 1 Block, 6 triggers one of your die relics.', pic: svg('status') },
+    { title: 'Orbs, Shivs, Miracles', text: 'Lightning: 1 damage each turn, 2 when Evoked.\nFrost: 1 Block each turn, 1 when Evoked.\nDark: nothing each turn, 3 damage when Evoked.\nA Shiv is a free knife for 1 damage.\nA Miracle is 1 energy when you need it.', pic: svg('turn') },
+    { title: 'Stances', text: 'Wrath: your hits deal 1 more, and you take 1 damage at the end of your turn.\nCalm: when you leave it you gain 2 energy.\nNeutral: nothing.', pic: svg('turn') },
+    { title: 'Words on cards', text: 'Exhaust: out of your deck until the fight ends.\nEthereal: Exhausts if it is still in your hand.\nRetain: stays in your hand.\nScry: look at your top cards, discard any.\nLift a card and its words are explained above.', pic: svg('reward') },
+    { title: 'Reward decks', text: 'Each hero has an own deck of cards to win: 381 cards in all.\nCards you do not take go under the deck.\nA Gilded Token in that deck turns into a rare card.\nBosses show 3 rare cards.', pic: svg('reward') },
+    { title: 'Blessing', text: 'Each climb starts with a gift and a choice of three.\nEvery hero gets an own blessing card.', pic: svg('event') },
+    { title: 'Three keys', text: 'Only for the finale. Collect all three before the end of act 3.\nRed: do nothing at a campfire.\nBlue: take no relic from an elite or a treasure.\nGreen: beat the burning elite.', pic: svg('boss') },
+    { title: 'Ascension', text: '13 levels, each makes the climb harder in one more way.\nFind them under Quick game, Ascension.\nThe unlock sheet is there too. Nothing is locked unless you want it.', pic: svg('climb') },
     { phase: 'map', title: 'Pick a room', text: 'Glowing rooms are your next step. Fights give cards, campfires heal, shops sell, ? rooms are events.', pic: svg('map') },
     { phase: 'map', title: 'The boss', text: 'The crown room at the top is the boss. Beat it to win the climb.', pic: svg('boss') },
-    { phase: 'battle', title: 'Play cards', text: 'Tap a card once to lift it, again to play it. Pick a target if asked. You have 3 energy a turn.', pic: svg('turn') },
+    { phase: 'battle', title: 'Play cards', text: 'Tap a card once to lift it, again to play it. Pick a target if asked. You have 3 energy a turn. The number on your health track is your HP.', pic: svg('turn') },
     { phase: 'battle', title: 'Intent and block', text: 'The line on an enemy card is its next move. Block cancels attacks this turn.', pic: svg('intent') },
     { phase: 'battle', title: 'Status effects', text: 'Vulnerable: takes double damage. Weak: each hit deals 1 less. One used per attack. Poison: its number is HP lost each turn; it stays.', pic: svg('status') },
     { phase: 'reward', title: 'Pick a card', text: 'Add one of three cards to your deck, or skip to keep it lean. A sharper deck climbs higher.', pic: svg('reward') },
@@ -25,7 +33,7 @@
     { phase: 'shop', title: 'Shop', text: 'Tap an item to see it, then Buy. Cards, relics and potions cost gold.', pic: svg('shop') },
     { phase: 'event', title: 'Event', text: 'A choice with a price or a prize. Read each option, then pick one.', pic: svg('event') },
     { title: 'Real rules or Easy', text: 'A climb uses the real rules unless you choose Easy.\nEasy is our own mode, not the table game: double HP, 3 Healing Draughts, Rest heals 6 (not 3).\nFoes are exactly the same on both.', pic: svg('climb') },
-    { title: 'What is still ours', text: 'Numbers are the table numbers: a Strike deals 1.\nFoes of act 1 follow the published cards. Foes of acts 2 and 3 are still our own.\nThe map is generated, not a printed board.\nSome cards and events roll a die.\nAll enemies, relics and events are our own; some card numbers are tuned.\nPotions drop by chance after fights (max 3).\n1 or 2 heroes, not 4.', pic: svg('climb') }
+    { title: 'What is still ours', text: 'The rules, health, energy, prices and number of cards are those of the table game.\nNot public, so made by us in the same strength: 74 of the 285 different cards in whole or part, 35 relics, 18 blessings, 37 events and some foe moves in acts 2 to 4.\nThe rooms of acts 2 and 3 are our own layout.\nOrbs aim by themselves at the weakest foe.\nPotions and gold are one shared purse.\nAll names, pictures and sentences are our own.', pic: svg('climb') }
   ];
   function phase() { var gg = g(); if (!gg || (window.UI && UI.mode === 'title')) return null; return gg.scr === 'over' ? null : gg.scr; }
   UI.phase = phase;

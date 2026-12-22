@@ -71,7 +71,7 @@ function mapSVG() {
   for (var tk in G.tiles) { var To = G.tiles[tk].o; if (To === -1 || !OH.MAP.spaces[tk]) continue; var txy = hexXY(tk); s += '<rect x="' + (txy[0] + 2.200) + '" y="' + (txy[1] + 3.200) + '" width="5.4" height="5.4" rx="1" fill="' + (To < 0 ? '#9a9a94' : A.PCOL[To]) + '" stroke="#fff" stroke-width=".9" pointer-events="none"/>'; }
   s += '<text x="0" y="88.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f2c3d">Sea ' + G.oceans + ' of 9</text>';
   // cities off the planet
-  Object.keys(OH.MAP.OFFMAP).forEach(function (id, k) { var T = G.tiles[id]; if (T) s += '<g transform="translate(' + (k ? 88 : -88) + ' ' + (k ? 62 : 62) + ') scale(.8)" data-s="' + id + '"><circle r="14" fill="#d2b58c" stroke="#2a1a22"/>' + A.tile('city') + '<rect x="2.6" y="4" width="5.6" height="5.6" rx="1" fill="' + A.PCOL[T.o] + '" stroke="#fff"/></g>'; });
+  Object.keys(OH.MAP.OFFMAP).forEach(function (id, k) { var T = G.tiles[id]; if (T) s += '<g transform="translate(' + (k ? 96 : -96) + ' -66) scale(.75)" data-s="' + id + '"><circle r="14" fill="#d2b58c" stroke="#2a1a22"/>' + A.tile('city') + '<rect x="2.6" y="4" width="5.6" height="5.6" rx="1" fill="' + A.PCOL[T.o] + '" stroke="#fff"/></g>'; });
   return s;
 }
 function spaceSay(id) {   // what I get if I put the waiting tile here, in one line
@@ -153,7 +153,7 @@ function render(v) {
   $('sg').innerHTML = A.gl('cup') + '<span>' + (G.solo ? 'Points' : 'Goals') + '</span>'; $('sp').innerHTML = A.gl('special') + '<span>Projects</span>';
   myMat(v); myHand();
   if (L.wide) {
-    var big = L.W >= 1700; $('left').className = big ? '' : 'slim';
+    var big = L.W >= 1700; $('right').style.setProperty('--mw', (P0().played.length > 18 ? 66 : P0().played.length > 11 ? 82 : 104) * Math.max(.8, L.W / 2048) + 'px'); $('left').className = big ? '' : 'slim';
     $('left').innerHTML = '<div class="sg wood" id="pts" style="flex:' + (big ? 1 : '0 0 178px') + '"><h3>' + (big ? 'How points are made' : 'Points') + '</h3>' + pointsTable(big) + '</div><div class="sg wood" id="goals" style="flex:1.05;overflow-y:auto">' + goalsSign() + '</div>';
     $('right').style.flexDirection = big ? 'row' : 'column'; $('right').innerHTML = '<div class="sg wood" id="proj" style="flex:' + (big ? '0 0 42%' : 'none') + '">' + projSign() + '</div><div class="sg wood" id="mine" style="flex:1"><div class="krows"><h3>My cards</h3>' + cardRows(0) + '</div></div>';
   }

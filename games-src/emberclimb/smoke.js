@@ -33,8 +33,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await pg.screenshot({ path: `shots/${name}-title.png` });
     await pg.evaluate(() => { UI.sub = 'quick'; UI.render(); }); await tap('#play'); await sleep(100);
     { const gb = await pg.$('.ec-goal button'); if (gb) { await tapEl(gb); await sleep(100); } }
-    // W494: quick play opens with the First Ember gift; take the first option, then Continue
-    if (await pg.evaluate(() => EC.E.G().scr === 'event')) { await tap('.reward .opts button'); await sleep(150); await tap('#ev-leave'); await sleep(150); }
+    // W494: quick play opens with a blessing: take the first answer, make its choices, then Continue
+    if (await pg.evaluate(() => EC.E.G().scr === 'event')) { for (let i = 0; i < 12 && await pg.evaluate(() => EC.E.G().scr === 'event' || EC.E.G().td.length > 0); i++) { await (await tap('#upg-ok') || await tap('.ov.tdw .picks > *') || await tap('.ov.tdw .grid .card') || await tap('#ev-leave') || tap('.reward .opts button')); await sleep(150); } }
     if (!(await pg.$('#map'))) fail(name + ': no map after Climb');
     await pg.screenshot({ path: `shots/${name}-map.png` });
     if (await pg.$('#goal-go')) { await tap('#goal-go'); await sleep(200); }   // Addendum 7: the one-card Goal before turn 1

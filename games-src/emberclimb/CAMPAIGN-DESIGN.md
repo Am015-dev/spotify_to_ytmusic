@@ -20,7 +20,7 @@ Data: `campaign.json` (validated with `node -e "console.log(require('../shell/gx
 W420: chapters 3-10 now start in their act (startAct) and meet every guardian; full table in RULES-COVERAGE.md.
 
 Twists (menu): `start-relic` (setup.relic), `tough-foes` (setup.hpPct), `short-climb` (setup.floors). Engine options in `src/engine.js` `newGame`: `floors`, `boss`, `relic`, `hpPct`.
-Difficulty curve: act 1 teaches (short climbs, easy bosses), act 2 normal, act 3 long and tough. Bot win rates per chapter (`node camp-cfg.js 100`, a human wins less):
-ch2 100, ch3 94, ch4 99, ch5 86, ch6 66, ch7 72, ch8 66, ch9 31 percent.
-Goal: reach the top and win. Stars: win, finish with half your HP, finish with 100 gold. "Make it easier" sets enemy HP to 80% and removes the twist.
+Difficulty (22 Dec 2026, table numbers): only chapters 1-3 ship. Simple bot, `node camp-cfg.js 200`: ch2 83 %, ch3 57 % (chapter 3 runs on Easy with foes at 50 % HP).
+Chapters 4-10 start in a later act with a starter deck; the bot wins 0-8 % there. They stay hidden (?story=all) until they are rebuilt.
+Goal: reach the top and win. Stars: win, finish with half your HP, finish with 7 gold. "Make it easier" doubles your HP and cuts foe HP by a fifth more. Chapters unlock nothing: every hero and relic is open from the start.
 Campaign runs are never saved as the Quick game save (`EC_NOSAVE`); chapter progress is saved by the kit.

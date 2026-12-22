@@ -42,6 +42,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | **hoardbreakers** | **"it plays well"** but "needs much better design, e.g. the inventory should be more like a board game or a video game and not a spreadsheet" | play stays; 4.14b |
 | 22 Dec | vale-of-banners | "nice design but very confusing, gamers do not understand what they have to do on their turn; the gameplay is very boring; the rules do not apply correctly" (our review: gameplay 8) | design stays; gates A and B: real tiles, the turn told by the table, a plan (3.13) |
 | 22 Dec | wickdeep | "plays ok; give gamers more of a role in the turns; not much variety in the map tiles; very low number of scenarios and poor narrative; the game is incomplete" (22 scenarios existed, 21 of them behind locks; texts of 100 letters; every floor the same) | 3.15 |
 | 22 Dec | vinegrave | "gameplay is very bad, it is just tap anywhere, no strategy, there is no aim of the game, nothing to understand, not the rules of the real game" (new table; our review gave gameplay 8) | 3.5, 3.12, 3.13; the full real rules before anything else |
@@ -237,6 +238,10 @@ Hide the text: it must still look like people at a table.
     - Things happen: what moves has weight, dust, light, sound and a reaction of the others; at rest something small lives (flags, water, a crowd).
     - Our own proof that drawn shapes are enough: the journey map of crown-city-smash. Put your screen beside it: same richness or not done.
     - Reviewers score FEEL with this rule: a spreadsheet look is 4 at most, however correct the table is.
+4.14b My things are things (Hoardbreakers, 22 Dec: a rich cave, and below it a row of equal boxes with small text). What I own is worn, held or packed: the
+    sword in the hero's hand, the amulet round the neck, the rest in an open backpack; health, potions and trophies are objects, not numbers in a box; cards lie
+    in a fan like a hand and grow when I touch them. The place where I look most (board and figures) gets most of the screen; the squint test counts for the
+    lower third of the screen too.
 
 ## 5. One set of numbers (replaces all others)
 | | Value |

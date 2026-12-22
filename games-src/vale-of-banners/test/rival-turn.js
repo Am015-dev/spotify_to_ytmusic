@@ -7,8 +7,8 @@ const URL = process.argv[2] || 'file://' + path.join(__dirname, '..', '..', 'val
   const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(URL);
   const mine = () => p.waitForFunction(() => !G.over && isHuman(VB.actor(G)) && !UI.busy && G.turn > 0, null, { timeout: 60000 });
   const myTurn_ = () => p.evaluate(async () => { for (let i = 0; i < 8 && !G.over && isHuman(VB.actor(G)); i++) { while (UI.busy) await new Promise(r => setTimeout(r, 100)); if (!isHuman(VB.actor(G))) break; await doMove(VB.aiMove(G)); } });
-  await p.evaluate(() => { startGame({ n: 2, ai: 'gentle', seed: 40 }); closeTile(); window.R = { caps: [], goon: 0 };
-    setInterval(() => { const g = document.getElementById('goon'); if (g && getComputedStyle(g).visibility !== 'hidden') R.goon++; const s = document.getElementById('prompt').firstChild, t = (s ? s.textContent : '').replace(/(, (using|free) | (on|with) a \d)[^:]*?(?=[.:])|[.:].*$/g, '')   /* one move = one step, gains appended or not */, L = R.caps[R.caps.length - 1]; if (!L || L.t !== t) R.caps.push({ t, a: performance.now(), z: performance.now(), his: !isHuman(VB.actor(G)) }); else L.z = performance.now(); }, 50); });
+  await p.evaluate(() => { startGame({ n: 2, ai: 'gentle', seed: 40 }); window.R = { caps: [], goon: 0 };
+    setInterval(() => { const g = document.getElementById('goon'); if (g && getComputedStyle(g).visibility !== 'hidden') R.goon++; const s = document.getElementById('say'), t = (s ? s.textContent : '').replace(/(, (using|free) | (on|with) a \d)[^:]*?(?=[.:])|[.:].*$/g, '')   /* one move = one step, gains appended or not */, L = R.caps[R.caps.length - 1]; if (!L || L.t !== t) R.caps.push({ t, a: performance.now(), z: performance.now(), his: !isHuman(VB.actor(G)) }); else L.z = performance.now(); }, 50); });
   await myTurn_(); await mine();
   const R = await p.evaluate(() => R), moved = R.caps.filter(c => c.his && /^Azure (takes|builds|sells|buys|hires|loads)/.test(c.t));
   assert.equal(R.goon, 0, 'no "Tap to go on" shown'); assert(moved.length, 'his moves are said');
@@ -19,8 +19,8 @@ const URL = process.argv[2] || 'file://' + path.join(__dirname, '..', '..', 'val
   await p.tap('#againB'); await p.waitForFunction(() => UI.replay); await p.waitForFunction(() => !UI.replay && !UI.busy, null, { timeout: 60000 });
   assert.equal(await snap(), S, 'Show again changes nothing'); assert.deepEqual(await marks(), M, 'same marks after it');
   await p.evaluate(() => doMove(VB.aiMove(G))); assert.deepEqual(await marks(), [0, null, false], 'my first move clears them');
-  await p.evaluate(() => { UI.speed = 'wait'; }); await myTurn_();
-  await p.waitForFunction(() => UI.gate, null, { timeout: 10000 }); const t = await p.textContent('#prompt'); await p.waitForTimeout(3000);
-  assert.equal(await p.textContent('#prompt'), t, 'waits for my tap'); assert(await p.isVisible('#goon'));
+  await p.evaluate(() => { UI.speed = 'wait'; }); myTurn_().catch(() => {});   /* not awaited: my own End turn may already wait for the tap */
+  await p.waitForFunction(() => UI.gate, null, { timeout: 10000 }); const t = await p.textContent('#say'); await p.waitForTimeout(3000);
+  assert.equal(await p.textContent('#say'), t, 'waits for my tap'); assert(await p.isVisible('#goon'));
   assert.deepEqual(errs, []); console.log('ok rival turn:', moved.length, 'moves,', M[1]); await b.close();
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

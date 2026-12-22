@@ -58,3 +58,9 @@ Goals: random legal play under 10 %, always following the lamp under 60 %, the t
 
 What it does not prove: the plans are the same thinker with other tastes, not three people. The computer buys more cards (about 14) than we would expect of people. With 90 games a row, 5 points either way are chance.
 A rival's shown wish ("wants to go here") comes true in the same round in 57 % of the cases; the rest is me taking the place, or the plan changing.
+The last run on the final build (60 games a row): random 0 %, lamp 50 %, research 48 %, explore 43 %, cards 47 %, Easy 20 %, Hard 77 %.
+
+## Two whole games played by hand, 22 Dec
+- Phone 402x724, first game against Easy, plan "climb first": temple in round 4 (idol to jewel to guardian, a helper trained to gold gave the last jewel), an 11 point tile in the last round. 68 when I passed against 42; I did not wait for her last moves (45 and counting).
+- Laptop 2048x1085 against Normal, plan "explore and fight": took the ruin Tamsin wanted in round 1, 5 guardians and 6 idols, but only 9 points of cards and step 4. Lost 57 to 74: she stood at 41 when I had 55, and made 33 points during my last turns and after I passed, mostly with the climb and cards.
+  Found on the way and fixed: "Do it all" spent an idol without saying that its shrine loses points; 20 rival moves in 9 seconds.

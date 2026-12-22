@@ -92,7 +92,7 @@ button{font:inherit;color:inherit}
 .card{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px 18px 16px;max-width:460px;width:100%;box-shadow:0 18px 50px #0008;max-height:calc(100dvh - 24px);overflow:auto}
 .card h1{margin:0 0 4px;font-size:2rem;line-height:1.05}.card h2{margin:0 0 6px;font-size:1.25rem}.card p{margin:6px 0;line-height:1.4}
 .card .sub{opacity:.75;margin-bottom:10px;font-size:.95rem}
-.menu{display:flex;flex-direction:column;gap:9px;margin-top:10px}.menu .btn{width:100%;justify-content:flex-start;padding:10px 14px;text-align:left;flex-wrap:wrap}.menu .btn small{display:block;font-weight:400;width:100%;opacity:.8}
+.menu{display:flex;flex-direction:column;gap:9px;margin-top:10px}.menu .btn{width:100%;justify-content:flex-start;padding:10px 14px;text-align:left;flex-wrap:wrap}.menu .btn small{display:block;font-weight:400;width:100%;opacity:.92}
 .menu .btn.go{background:var(--teal)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-height:44px;border-radius:10px;border:2px solid #cdb98f;background:#fff;font-weight:700;cursor:pointer;color:var(--ink)}.seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .row{margin:10px 0}.row label{display:block;font-weight:700;margin-bottom:4px;font-size:.9rem}
@@ -634,5 +634,8 @@ html.lap #rvrest{bottom:270px}
 html.lap #acts{display:grid;grid-template-columns:1fr 1fr;align-content:center}
 html.lap #acts>.grow{grid-column:1/-1}
 html.lap #offers .upchip .shape{display:grid!important}
+/* goal card up: one thing at a time, the rival quilt under it waits */
+body:has(#goalcard) #side .oppwrap{visibility:hidden}
+.offer .of small{color:#33240f!important}#prompt .skipn{opacity:1;color:#4a3420}
 </style>
 </head>

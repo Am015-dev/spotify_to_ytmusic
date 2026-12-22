@@ -430,7 +430,7 @@ T2.line = function () {
   if (P === 'roll') return 'Roll your dice: tap the tray';
   if (P === 'round') { var R0 = SIMPLE.roundNow && SIMPLE.roundNow(), L0 = R0 && R0.B; if (L0 && L0.takenA != null) { var ia = R0.as === me, ml = ia ? L0.takenA : L0.takenD, tl = ia ? L0.takenD : L0.takenA;   /* review 11: a battle always says how it went */
       return (tl > ml ? 'You won the round: ' : tl < ml ? 'You lost the round: ' : 'Even round: ') + 'they lost ' + (tl ? T2.num(tl) : 'none') + ', you ' + (ml ? T2.num(ml) : 'none'); } return 'Battle over: tap the battle dice'; }
-  if (P === 'hunt') { var H = SIMPLE.hunt && SIMPLE.hunt.e; return H && H.hits ? 'The Watch found the relic: tap its dice' : 'The Watch missed the relic: tap its dice'; }
+  if (P === 'hunt') { var H = SIMPLE.hunt && SIMPLE.hunt.e; if (H && H.road) return T2.bagHeld() ? 'One step up the road: draw a tile' : 'The Furnace Road'; return H && H.hits ? 'The Watch found the relic: tap its dice' : 'The Watch missed the relic: tap its dice'; }
   if (!T2.myTurn()) {
     return rv + ' is acting';
   }
@@ -458,7 +458,7 @@ T2.line = function () {
     return tg.die ? 'Tap a glowing place, or tap Done' : 'Tap a glowing place to finish the move';
   }
   if (G.phase === 'company') return tg.road ? 'Tap the road track to enter the Furnace Road' : Object.keys(tg.r).length ? 'Tap the relic to walk, or a city to rest' : 'Tap the relic to start this turn';
-  if (G.phase === 'hunt') return T2.huntN() ? 'Drag more Watch dice in, or tap Done' : 'Put Watch dice in the Watch box';
+  if (G.phase === 'hunt') return 'Tap a die to send it on the hunt';
   if (T2.lamp) return true ? 'Tap the face a die turns to' : '';
   var hg = G.scn && G.scn.goal && G.scn.goal.k === 'hold' ? G.scn.goal.rids || [] : [];
   if (T2.from && hg.indexOf(T2.from) >= 0 && REG[T2.from] && !REG[T2.from].set) return 'Careful: leaving this goal town can lose the chapter';   // review 11: warn before the hold is lost
@@ -726,7 +726,7 @@ T2.figs = function (side, a, dead, flip) {   // one figure per troop, the fallen
   return '<svg class="bfigs" viewBox="0 0 ' + W + ' ' + (n > 5 ? 144 : 88) + '" aria-hidden="true">' + h + '</svg>' + (P.length > max ? '<i class="bmore">and ' + (P.length - max) + ' more</i>' : '');
 };
 T2.BSAY = { cont: function (B, o) { return 'Wins ' + o + ' in 100 from here'; }, cease: function () { return 'Your army stays where it is'; }, stand: function () { return 'Another round in the open'; }, walls: function () { return 'Then only a 6 hits you'; }, field: function () { return 'They hit on 5 or 6'; }, extend: function () { return 'One cataphract steps down for it'; }, stop: function () { return 'The city stays shut in'; }, stay: function () { return 'Your army keeps its place'; },
-  adv: function (B) { var v = VP[REG[B.to].set], e = B.from !== B.to && REG[B.from].set && controller(G, B.from) === T2.me() ? '. ' + rn(B.from) + ' is left empty' : ''; return (inAt(G, B.to) ? 'Shut them in behind their walls' : v && controller(G, B.to) !== T2.me() ? 'Take it: ' + v + (v === 1 ? ' point' : ' points') : 'Your army moves there') + e; } };
+  adv: function (B) { var v = VP[REG[B.to].set], e = B.from !== B.to && REG[B.from].set && controller(G, B.from) === T2.me() ? '. ' + rn(B.from) + ' is left empty' : ''; var ia = inAt(G, B.to); return (ia && armySide(ia) !== T2.me() ? 'Shut them in behind their walls' : ia ? 'Join your garrison there' : v && controller(G, B.to) !== T2.me() ? 'Take it: ' + v + (v === 1 ? ' point' : ' points') : 'Your army moves there') + e; } };
 T2.BWORD = { cont: 'Press on', cease: 'Call it off', stand: 'Stand', walls: 'Behind the walls', field: 'Fight in the open', extend: 'Storm again', stop: 'Hold the siege', stay: 'Stay outside', adv: 'March in' };
 T2.scene = function (el, B0, R) {
   var B = window.PH && PH.on && !(window.FG && FG.on()) ? T2.sceneB(B0, R) : null, me = T2.me(); if (!B || B.as !== me && B.ds !== me || G.win && !DIR.cur || !DIR.on()) { T2.bs = null; return false; }
@@ -849,7 +849,7 @@ T2.zoom = function (html, onPlay) {
   T2.zoomClose(); var z = document.createElement('div'); z.id = 't2zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Card');
   z.innerHTML = '<div class="zc' + (onPlay ? ' play' : '') + '">' + html + '</div><button type="button" class="zx" aria-label="Close">&times;</button>';
   document.body.appendChild(z);
-  z.onclick = function (ev) { var c = ev.target.closest('.zc'); if (c && onPlay) { onPlay(); return; } if (!c || ev.target.closest('.zx')) T2.zoomClose(); };
+  z.onclick = function (ev) { var c = ev.target.closest('.zc'); if (c && onPlay) { onPlay(); return; } if (!c || ev.target.closest('.zx')) { if (window.PH) PH.zx = PH.st; T2.zoomClose(); } };
 };
 T2.zoomClose = function () { var z = document.getElementById('t2zoom'); if (z) z.remove(); };
 T2.cardZoom = function (cid) {
