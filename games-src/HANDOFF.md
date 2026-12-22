@@ -1,10 +1,10 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
-## 22 Dec 18:10 UTC
-- Meadowfold (facts.py 18:03: live) and Sunglaze (pushed 18:05, check facts.py) published after the owner's word. Rows in DEPLOYS.md. `--approve-visual` records the staged build with the
+## 22 Dec 18:00 UTC
+- Meadowfold (facts.py 18:00: live) and Sunglaze (pushed 17:59, check facts.py) published after the owner's word. Rows in DEPLOYS.md. `--approve-visual` records the staged build with the
   checks' own server; the staged build must be the one the owner saw.
-- Paper craft for hoardbreakers: two screens done, sent to the owner 18:10; default only after his yes. Localhost: /hoardbreakers/?dev=1&look=paper
+- Paper craft for hoardbreakers: two screens done, sent to the owner 18:00; default only after his yes. Localhost: /hoardbreakers/?dev=1&look=paper
 - Basileia, owner 17:55 "super confusing, placed like a mess": he saw the OLD map; new map is on localhost. When the running worker ends, start one for ORDER AND CLARITY: cities, flags, figures,
   shields and labels never overlap (measure it), fewer things at once in turn 1, what I can do now lit on the board and the rest quiet, the full war's first turn told by the table.
 - Ochre-horizon still needs a publish worker. First publish verdict files: REVIEWS/publish/.
