@@ -7,7 +7,8 @@ const BF={pick:null,drag:null,eat:0,snap:null,rev:null,kicking:false,fing:null,
 function bfZone(m,me){const c=m.card!=null?cd(m.card):null;const cb=G.cb;const inMine=cb&&(cb.who===me||cb.help===me);
   switch(m.act){
     case 'equip':case 'unequip':case 'use':case 'cheat':return 'hero';
-    case 'berserk':case 'turn':case 'flight':return cb?'fh':'hero';
+    case 'berserk':case 'turn':case 'flight':case 'phantom':return cb?'fh':'hero';
+    case 'enthrall':return 'p'+m.tgt;
     case 'trouble':case 'resurrect':return 'door';
     case 'toss':case 'drop':return 'disc';
     case 'give':return 'p'+m.tgt;
@@ -15,7 +16,7 @@ function bfZone(m,me){const c=m.card!=null?cd(m.card):null;const cb=G.cb;const i
     case 'join':return 'ms';
     case 'bribe':return 'm'+m.tgt;
     case 'play':
-      if(m.tgt==='p')return 'fh';if(m.tgt==='m')return 'ms';if(c.sp==='wander')return 'ms';
+      if(c.sp==='portal')return 'door';if(c.sp==='coward')return 'fh';if(m.tgt==='p')return 'fh';if(m.tgt==='m')return 'ms';if(c.sp==='wander')return 'ms';
       if(typeof m.tgt==='number'){if(cb&&cb.mons[m.tgt]&&(c.t==='enh'||c.t==='oneshot'||['illusion','mate','garlic'].includes(c.sp)))return 'm'+m.tgt;return m.tgt===me?'hero':'p'+m.tgt}
       return 'hero'}
   return null}
@@ -46,7 +47,7 @@ function bfMark(){if(typeof rdLift==='function')setTimeout(rdLift,0);document.qu
 // where the picked card goes and what that does, in whole words
 function bfAim(id,ms){const c=cd(id),m=ms[0].m,z=ms[0].z;
   if(ms.some(x=>x.z!==z&&!BFSIDE.includes(x.m.act))&&z[0]!=='p')return ['the side','help it'];
-  if(m.act==='trouble')return ['the door','fight it'];if(m.act==='resurrect')return ['the door','use the last discard'];
+  if(m.act==='trouble')return ['the door','fight it'];if(m.act==='resurrect')return ['the door','use the last discard'];if(c.sp==='portal')return ['the door','open the portal'];if(m.act==='phantom')return ['your hero','add its level'];if(m.act==='enthrall')return ['a rival','sing for help'];if(c.steed)return ['your hero','ride it'];if(c.sp==='poach')return ['a rival','take their hireling'];
   if(z==='hero')return ['your hero',c.t==='item'?'wear it':c.t==='race'||c.t==='class'?'become '+c.n:c.t==='level'?'go up a level':'use it'];
   if(z[0]==='p')return ['a rival',c.t==='curse'?'curse them':m.act==='give'?'give it':m.act==='backstab'?'backstab them':m.act==='steal'?'steal it':c.t==='level'?'give a level':'use it'];
   if(z==='disc')return ['the discard pile','throw it away'];return [z==='fh'?'the heroes':'the monster',m.act==='toss'?'throw it away':'use it']}
@@ -68,8 +69,8 @@ function bfKick(){const me=viewSeat();if(BF.kicking||!G||me<0||!validMoves(me).s
 function bfHold(on){const h=document.documentElement;clearTimeout(BF.holdT);if(on){h.classList.add('bf-rev');BF.holdT=setTimeout(()=>h.classList.remove('bf-rev'),9000)}else h.classList.remove('bf-rev')}
 function bfReveal(id,who){bfHold(1);BF.ev={door0:0,door1:0,card:0};if(cd(id).t==='monster'&&bfBossClip(id,who))return;bfRevealCard(id,who)}
 function bfRevealCard(id,who){const c=cd(id);const me=viewSeat();const mine=who===me&&G.mode!=='ai';if(!mine){bfHold(0);return}const kind=c.t==='monster'?'mon':c.t==='curse'?'curse':'other';
-  const ban=kind==='mon'?'A MONSTER!':kind==='curse'?'CURSED!':mine?'Into your hand':'Into '+P(who).nm+'’s hand';
-  const sub=kind==='mon'?`Level ${c.lvl}`+(G.cb&&!mine?` · ${P(who).nm} must fight`:G.cb?` · you: ${sideStr(G.cb)}`:''):kind==='curse'?esc(c.x||'').slice(0,60):'No monster this time';
+  const ban=c.asMon&&G.q&&G.q.kind==='wild'?'A WILD STEED!':kind==='mon'?'A MONSTER!':kind==='curse'?'CURSED!':mine?'Into your hand':'Into '+P(who).nm+'’s hand';
+  const sub=kind==='mon'?`Level ${c.lvl}`+(G.cb&&!mine?` · ${P(who).nm} must fight`:G.cb?` · you: ${sideStr(G.cb)}`:''):kind==='curse'?esc(c.x||'').slice(0,60):c.asMon&&G.q&&G.q.kind==='wild'?'Ride it, or fight it?':'No monster this time';
   let o=document.getElementById('bfrev');if(o)o.remove();o=document.createElement('div');o.id='bfrev';o.className=`bfrev k-${kind}${mine?' own':''}`;o.setAttribute('role','status');
   o.innerHTML=`<div class="bfburst"></div><div class="bfd3"><img src="models/door${innerWidth<700?'@512':''}.webp" alt="" draggable="false" onerror="this.remove()"><i class="bfdust" style="--dx:-90px;--dy:-10px"></i><i class="bfdust" style="--dx:90px;--dy:-24px"></i><i class="bfdust" style="--dx:-50px;--dy:-60px"></i><i class="bfdust" style="--dx:60px;--dy:-70px"></i><i class="bfdust" style="--dx:0px;--dy:-96px"></i></div><div class="bfwho">${mine?'You kick':esc(P(who).nm)+' kicks'} the door…</div><div class="bfrc">${cardHTML(id,{attr:'tabindex="-1"',notitle:1})}</div><div class="bfban">${ban}</div><div class="bfsub">${sub}</div>`;
   document.body.appendChild(o);const tut=typeof tutOn==='function'&&tutOn();const dur=tut?(mine?1700:1000):kind==='curse'?3400:2600;let opened=false;
@@ -137,7 +138,7 @@ function bfRead(t){return 4000+Math.ceil(String(t).split(/\s+/).length/10)*1000}
 function bfOne(){document.querySelectorAll('.bfbub').forEach(x=>x.remove())}
 function bfBubble(s,txt){if(!UI.hints&&!(typeof tutOn==='function'&&tutOn()))return;const el=document.querySelector(`#phopps [data-opp="${s}"],#app .opps [data-opp="${s}"]`);if(!el||!BF.motion())return;const r=el.getBoundingClientRect();const b=document.createElement('div');b.className='bfbub';b.style.setProperty('--c',PCOL[s]);b.textContent=txt;b.style.left=Math.max(8,Math.min(innerWidth-208,r.left))+'px';b.style.top=(r.bottom+4)+'px';bfOne();document.body.appendChild(b);setTimeout(()=>b.remove(),bfRead(txt))}
 function bfNote(el,txt,cls){if(!el||!BF.motion())return;const r=el.getBoundingClientRect();if(!r.width)return;const b=document.createElement('div');b.className='bfbub note '+(cls||'');b.style.setProperty('--c',cls==='bad'?'#c0392b':'#2e9e5b');b.textContent=txt;const tb=document.querySelector('.table');const t=tb?tb.getBoundingClientRect():r;b.style.left='50%';b.style.translate='-50% 0';b.style.top=(t.top+6)+'px';bfOne();document.body.appendChild(b);b.addEventListener('click',()=>b.remove());setTimeout(()=>b.remove(),bfRead(txt))}
-function bfSnap(){if(!G)return null;const cb=G.cb;const me=viewSeat();const mp=me>=0&&G.pl[me]?P(me):null;return {gid:G.gid,turn:G.turn,kick:G.kicked,me,eq:mp?mp.eq.map(e=>e.id+':'+(e.on?1:0)):[],lvl:G.pl.map(p=>p.lvl),str:G.pl.map(p=>pStr(p)),
+function bfSnap(){if(!G)return null;const cb=G.cb;const me=viewSeat();const mp=me>=0&&G.pl[me]?P(me):null;return {gid:G.gid,turn:G.turn,dun:G.dun,kick:G.kicked,me,eq:mp?mp.eq.map(e=>e.id+':'+(e.on?1:0)):[],lvl:G.pl.map(p=>p.lvl),str:G.pl.map(p=>pStr(p)),
   cb:cb?{k:G.turn+':'+cb.who,enh:cb.mons.map(m=>m.enh.length),n:cb.mons.length,os:cb.os.length,help:cb.help,a:sideStr(cb),b:monStr(cb)}:null,ln:G.ln}}
 function bfDiff(S,N){if(!S||!N||S.gid!==N.gid)return;const me=viewSeat();const actor=G.log[0]?G.log[0].s:-1;const chip=s=>document.querySelector(`#phopps [data-opp="${s}"],#app .opps [data-opp="${s}"]`);
   const fromRect=s=>{const c=s>=0&&s!==me?chip(s):null;return c?c.getBoundingClientRect():null};
@@ -145,8 +146,9 @@ function bfDiff(S,N){if(!S||!N||S.gid!==N.gid)return;const me=viewSeat();const a
   N.lvl.forEach((l,i)=>{const d=l-S.lvl[i];if(!d)return;const el=document.querySelector(`.trk [data-pawn="${i}"]`)||chip(i);bfFloat(el,(d>0?'+':'')+d+' level',d>0?'up':'down')});
   if(me>=0&&N.me===S.me){const hero=document.querySelector('.mine .bfhero');const was=new Map(S.eq.map(x=>x.split(':')).map(([i,o])=>[+i,o==='1']));const now=new Map(N.eq.map(x=>x.split(':')).map(([i,o])=>[+i,o==='1']));
     const lost=[...was.keys()].filter(i=>!now.has(i));if(lost.length)bfNote(hero,bfCap('Lost: '+lost.map(cname).join(', '),7),'bad');
-    const off=[...now.keys()].filter(i=>!now.get(i)&&(!was.has(i)||was.get(i)));if(off.length){const p=P(me);const w=equipWhy(p,off[0])||bigWhy(p,off[0])||'';bfNote(hero,`Not worn: ${w||'no free slot'}`,'bad')}}
+    const off=[...now.keys()].filter(i=>!cd(i).gear&&!now.get(i)&&(!was.has(i)||was.get(i)));if(off.length){const p=P(me);const w=equipWhy(p,off[0])||bigWhy(p,off[0])||'';bfNote(hero,`Not worn: ${w||'no free slot'}`,'bad')}}
   if(me>=0&&!N.cb&&N.str[me]!==S.str[me]&&N.lvl[me]===S.lvl[me]){const d=N.str[me]-S.str[me];bfFloat(document.querySelector('.mine .bfhero'),(d>0?'+':'')+d+' ⚔',d>0?'up':'down')}
+  if(N.dun!==S.dun&&N.dun)bfFloat(document.querySelector('.dung'),'New dungeon!','up');
   const a=S.cb,b=N.cb;if(!a||!b||a.k!==b.k)return;const cb=G.cb;
   b.enh.forEach((n,j)=>{if(n>(a.enh[j]||0)&&j<a.n){const id=cb.mons[j].enh[n-1];const to=document.querySelector(`.arena .row.mons .mon:nth-child(${j+1})`);const fr=fromRect(actor);if(fr&&to)bfFly(id,fr,to.getBoundingClientRect());if(actor>=0&&actor!==me)bfBubble(actor,cd(id).b>0?'Boost the monster!':'Weaken it!')}});
   if(b.os>a.os){const o=cb.os[b.os-1];const to=document.querySelector(o.side==='p'?'.arena .score.hero':'.arena .score.mons');const fr=fromRect(actor);if(fr&&to)bfFly(o.id,fr,to.getBoundingClientRect());if(actor>=0&&actor!==me)bfBubble(actor,o.side==='p'?'Here, take this!':'Get them!')}
@@ -192,7 +194,7 @@ function bfAv(p,cls){const kind=classes(p)[0]||(races(p)[0]==='halfling'?'half':
       return `<button class="bfdoor" data-a="bfkick" aria-label="Kick open the door"><span class="bfdi">${typeof cardBack==='function'?cardBack('door'):''}</span><span class="bfkick">KICK!</span><span class="bfboot" aria-hidden="true">🥾</span></button>`}
     if(G&&!G.cb&&G.phase==='setup'&&(me>=0&&P(me).human||G.mode==='ai'||me<0||curPl().i!==me)){const mineS=me>=0&&P(me).human&&sideToAct()===me;const p=mineS?P(me):curPl();UI.arRes=40;return `<div class="bfstage"><div class="bfbig" style="--c:${PCOL[p.i]}">${bfAv(p,'bfbav')}<b class="bfbstr">${pStr(p)}</b><span class="bfblv">${p.lvl}</span></div>${mineS?'':`<div class="bfcap">${esc(p.nm.split(/[ ,]/)[0])} gears up…</div>`}</div>`}
     if(G&&!G.cb&&G.kicked!=null&&G.phase!=='main'&&!(G.out&&G.out.turn===G.turn&&['after','post','charity'].includes(G.phase))){const c=cd(G.kicked);const a=curPl();const y=isMe(a.i);UI.arRes=132;
-      return `<div class="bfstage"><div class="bfcap">${y?'You':esc(a.nm)} found:</div><div class="row">${cardHTML(G.kicked,{})}</div><div class="bfcap sm">${c.t==='curse'?'A curse! It hit '+(y?'you':esc(a.nm)):'It went into '+(y?'your':esc(a.nm)+'’s')+' hand'}</div></div>${rollHTML()}`}
+      return `<div class="bfstage"><div class="bfcap">${y?'You':esc(a.nm)} found:</div><div class="row">${cardHTML(G.kicked,{})}</div><div class="bfcap sm">${G.q&&G.q.kind==='wild'?'Ride it, or fight it?':c.t==='curse'?'A curse! It hit '+(y?'you':esc(a.nm)):'It went into '+(y?'your':esc(a.nm)+'’s')+' hand'}</div></div>${rollHTML()}`}
     if(G&&!G.cb&&(G.phase==='main'||G.phase==='window')&&G.kicked==null){const a=curPl();UI.arRes=40;return `<div class="bfstage"><div class="bfdoor small" aria-hidden="true"><span class="bfdi">${typeof cardBack==='function'?cardBack('door'):''}</span></div><div class="bfcap">${isMe(a.i)?'Your':esc(a.nm)+'’s'} door</div></div>${rollHTML()}`}
     return _arena.apply(this,arguments)};
   const _mine=mineHTML;mineHTML=function(me){const h=_mine(me);if(me<0||!G.pl[me])return h;const p=P(me);const av=bfAv(p,'bfav');

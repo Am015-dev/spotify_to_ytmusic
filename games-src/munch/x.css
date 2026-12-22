@@ -1,0 +1,52 @@
+/* ---- expansions: card marks, the dungeon beside the door, the steed's and the hireling's places, the switches ---- */
+.x-a{--xc:#3f7d2c}.x-b{--xc:#8a3d86}.x-c{--xc:#1f6a9a}.x-d{--xc:#8a5a12}.x-e{--xc:#a02f3c}
+.xm{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--xc);color:#fff;font:900 16px/1 var(--title);border:2px solid #fff3d2;box-sizing:border-box;flex:none}
+.card .aw .xm{position:absolute;right:4px;top:4px;z-index:3;width:22px;height:22px;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.card.x3{--frame:linear-gradient(var(--xc),var(--xc));outline:2px solid var(--xc);outline-offset:-2px}
+/* the dungeon in play */
+html.rd .dung{display:grid;color:#2b1a0c;background:#f6e7c4;border:2px solid #a02f3c;border-radius:10px;cursor:pointer;font:500 16px/1.25 var(--hand);text-align:left;padding:0;overflow:hidden;box-sizing:border-box}
+.dung .dpic,.dunbig .dpic{display:block;overflow:hidden;background:#2a1208}
+.dung .dpic img,.dunbig .dpic img,.dung .dpic svg{display:block;width:100%;height:100%;object-fit:cover}
+.dung .dtx{display:block;min-width:0}.dung .dtx b{display:block;font:800 17px/1.15 var(--title);color:#7c1d28}.dung .dtx span{display:block}
+.dung.dnew{animation:dunIn .7s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes dunIn{0%{transform:perspective(700px) rotateY(90deg);opacity:.2}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.dung.dnew{animation:none}}
+html.rd.ph .dung{flex:none;grid-template-columns:54px minmax(0,1fr);height:54px;margin:0 2px;border-width:2px}
+html.rd.ph .dung.none{grid-template-columns:1fr}
+html.rd.ph .dung .dpic{height:50px}
+html.rd.ph .dung .dtx{padding:3px 8px;align-self:center}
+html.rd.ph .dung .dtx b{font-size:15px}html.rd.ph .dung .dtx span{font-size:14px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.rd:not(.ph) .tbl.hasdun .table{position:relative}
+html.rd:not(.ph) .dung{position:absolute;z-index:6;left:var(--dl,176px);top:var(--dt,72px);width:178px;grid-template-rows:104px auto}
+html.rd:not(.ph) .dung .dtx{padding:7px 10px 9px}
+html.rd:not(.ph) .dung.none{grid-template-rows:auto}
+@media (min-width:1500px) and (min-height:850px){html.rd:not(.ph) .dung{--dl:236px;--dt:84px;width:250px;grid-template-rows:170px auto;font-size:19px}html.rd:not(.ph) .dung .dtx b{font-size:22px}}
+.dunbig{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:14px;align-items:start}.dunbig .dpic{border-radius:10px;aspect-ratio:1}.dunbig p{margin:0 0 8px}
+html .arena .sline .dhere{display:block;font:700 14px/1.15 var(--hand);color:#ffe3a8;background:#5c1620;border-radius:8px;padding:3px 9px;margin:2px auto 0;width:max-content;max-width:100%;text-transform:none;letter-spacing:0}
+html.rd:not(.ph) .arena .sline .dhere{font-size:17px;margin:0 0 0 6px;align-self:center}
+html.rd.ph .arena .sline .dhere{display:none}/* phone: the dungeon card sits right above the numbers */
+html.rd.ph:has(.arena>.vs) .dung{box-shadow:0 0 0 2px #ffd76a}
+/* steed and hireling: each has one place beside the hero */
+.stp{position:relative;display:inline-block;box-sizing:border-box;flex:none;border:2px solid #1f6a9a;border-radius:8px;background:#2a1208;padding:0;color:#fff4d8;cursor:pointer}
+.stp .gth{display:block;position:absolute;inset:0;border-radius:6px;overflow:hidden}.stp .gth img{width:100%;height:100%;object-fit:cover;display:block}
+.stp i{font:600 14px/1.05 var(--hand);font-style:normal}
+.stp.empty{border-style:dashed;border-color:#b99a68;background:none;display:inline-grid;place-items:center;cursor:default;text-align:center}
+html.rd .stp b{position:absolute;right:-5px;bottom:-5px;width:28px;height:28px;padding-bottom:4px;box-sizing:border-box;display:grid;place-items:center;clip-path:var(--shield);background:var(--blue);color:#fff;font:800 15px/1 var(--title)}
+html.rd.ph .stp{width:58px;height:50px}html.rd.ph .stp:not(.empty) i{display:none}html.rd.ph .stp.empty i{font-size:14px;color:#f3e2bd}
+html.rd:not(.ph) .stp{height:56px;min-width:64px;padding:0 12px 0 64px;display:inline-flex;align-items:center}html.rd:not(.ph) .stp .gth{right:auto;width:52px}html.rd:not(.ph) .stp i{font-size:16px;max-width:130px}
+html.rd:not(.ph) .stp b{right:auto;left:34px}html.rd:not(.ph) .stp.empty{padding:0 14px;color:#f3e2bd}
+/* the switches in Quick game: one line each */
+.exl{display:grid;gap:6px}
+.exr{display:grid;grid-template-columns:26px minmax(0,1fr) 46px;gap:10px;align-items:center;text-align:left;width:100%;min-height:52px;padding:6px 10px;border-radius:10px;border:2px solid #b08b52;background:#fbf0d3;color:#2b1a0c;cursor:pointer;font:500 15px/1.2 var(--hand)}
+.exr .ext b{display:block;font:800 16px/1.15 var(--title)}.exr .ext span{display:block}
+.exr.on{border-color:var(--xc);background:#fff8e4}
+.exr .sw{width:46px;height:26px;border-radius:13px;background:#8d7a5c;position:relative}.exr .sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .18s}
+.exr.on .sw{background:var(--xc)}.exr.on .sw::after{transform:translateX(20px)}
+.exr:focus-visible,.dung:focus-visible,.stp:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.exn{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:#fff8e4;color:#2b1a0c;font:600 16px/1.3 var(--hand)}
+html.ph .dlg.dk2 .qopts>.btn.primary{position:sticky;bottom:0;z-index:3}
+html.rd:not(.ph) .mine .top .stp{margin:0 4px 0 0}
+.zx{font-size:17px;line-height:1.3;margin:0 0 8px;color:#2b1a0c}
+/* phone with a dungeon: six worn things fit one row, so the table keeps its height */
+html.rd.ph .tbl.hasdun .mine .gear{gap:3px!important;row-gap:4px!important}
+html.rd.ph .tbl.hasdun .mine .gear :is(.gchip,.stp:not(.empty)){width:44px!important;height:46px!important;min-height:46px!important}
