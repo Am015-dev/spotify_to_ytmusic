@@ -102,12 +102,13 @@ var TUBES = ['', 'ruby', 'vp1', 'B1', 'vp2', 'K1', 'vp2', 'R2', 'vp3', 'P1', 'vp
 var DIE = ['vp1', 'vp1', 'vp2', 'ruby', 'drop', 'orange'];   // guessed: the rules list five outcomes for six faces; the fan tool repeats 1 VP
 var DIE_TEXT = { vp1: '1 victory point', vp2: '2 victory points', ruby: '1 ruby', drop: 'droplet one space', orange: 'a Marrow chip in your bag' };
 
-// ---- the four fair-goers. Colours are the player colours of the box (green, yellow, blue, red).
+// ---- the fair-goers. Colours are the player colours of the box (green, yellow, blue, red).
 var CHARS = [
   { id: 'wynne', name: 'Wynne', color: 'green', css: '#3fa04a', title: 'The Moss Herbalist', story: 'Wynne grows every herb on her window sill. She names each plant.', like: 'Choose Wynne if you like steady, patient play.' },
   { id: 'odo', name: 'Odo', color: 'yellow', css: '#e8b425', title: 'The Root Dealer', story: 'Odo digs sunroots at dawn. By noon he swears they are rare.', like: 'Choose Odo if you like a quick sale and a big pot.' },
   { id: 'tamsin', name: 'Tamsin', color: 'blue', css: '#3b82d6', title: 'The Feather Seer', story: 'Tamsin reads the fair in drifting wren feathers. She is often right.', like: 'Choose Tamsin if you like clever tricks.' },
-  { id: 'mirabel', name: 'Mirabel', color: 'red', css: '#d6392f', title: 'The Fire Brewer', story: 'Mirabel says a pot that never bubbles over never tried.', like: 'Choose Mirabel if you like living dangerously.' }
+  { id: 'mirabel', name: 'Mirabel', color: 'red', css: '#d6392f', title: 'The Fire Brewer', story: 'Mirabel says a pot that never bubbles over never tried.', like: 'Choose Mirabel if you like living dangerously.' },
+  { id: 'vesper', name: 'Vesper', color: 'black', css: '#5b4a78', title: 'The Veiled Distiller', story: 'Vesper sells one bottle a day. It is always the last one.', like: 'Choose Vesper if you like to wait for the right moment.' }   // the fifth maker, only with box x2
 ];
 
 // ---- box x2, the Hedge Aunts (switch opts.aunts): more chips, book sets 5 and 6, orange 6, the Moonbell, twelve aunts, bowls, a fifth maker
@@ -132,7 +133,7 @@ var X2 = {
 BOOKS.O[1] = { price: [3, 22], eff: 'none', title: 'Plain filler', text: 'No power. A 1 fills one space, a 6 fills six. An orange chip is never swapped for a bigger one.' };
 BOOKS.G[5] = { price: [5, 9, 16], eff: 'g5', title: 'Early start', text: 'Is a green chip among your last two? Pick one chip of your pot, not bigger than that green. It starts tomorrow in your pot.' };
 BOOKS.G[6] = { price: [4, 8, 14], eff: 'g6', title: 'Dice moss', text: 'After the brew, check your last two chips. Roll the bonus die once per green chip there.' };
-BOOKS.B[5] = { price: [8, 15, 19], eff: 'b5', title: 'Pumpkin perch', text: 'Are there at least as many orange chips in your pot as its number? Score its number in points at once.' };
+BOOKS.B[5] = { price: [8, 15, 19], eff: 'b5', title: 'Marrow perch', text: 'Are there at least as many orange chips in your pot as its number? Score its number in points at once.' };
 BOOKS.B[6] = { price: [5, 10, 18], eff: 'b6', title: 'Pod finder', text: 'Look at the 1, 2 or 4 chips placed just before it. Take a ruby for every white 1 among them.' };
 BOOKS.R[5] = { price: [6, 11, 18], eff: 'r5', title: 'Follow the biggest', text: 'It moves as far as the biggest red chip already in your pot, if that is more than its own number.' };
 BOOKS.R[6] = { price: [7, 11, 17], eff: 'r6', title: 'One aside', text: 'Draw one more chip and lay it aside. You must place it today: when you like, or after you stop.' };
@@ -146,13 +147,37 @@ BOOKS.T = {
   1: { price: [8], eff: 't1', title: 'Rat bell', text: 'It moves 1 space plus the spaces your rat stone gave you today. At most 4.' },
   2: { price: [10], eff: 't2', title: 'Copy bell', text: 'It copies the last coloured chip in your pot: same number, same power. No coloured chip yet? It moves 1.' }
 };
+// ---- box x3, the Night Distillers (switch opts.still): an essence phase after the brew, eight patients, four more Moonbell pages, 30 Moonbells
+// glass[n] = what the distilling board pays at space n: rat = rat stone 1 further tomorrow, vpN = points, nN = the number the patient's rule works with
+var X3 = {
+  supply: { T1: 30 }, top: 10,
+  patients: [
+    { id: 'jitters', name: 'The Jitters', text: 'Tomorrow, first draw that many chips. White goes back. The others lie open: place one whenever you like instead of drawing.', glass: ['', 'rat', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n10'] },
+    { id: 'tune', name: 'Stuck Tune', text: 'Right after the brew, draw that many more chips into your pot. They cannot explode it.', glass: ['', 'n1', 'n1 rat', 'n2', 'n2 rat', 'n3', 'n3 rat', 'n4', 'n4 rat', 'n5', 'n6'] },
+    { id: 'root', name: 'Root Nose', text: 'You start with one more orange 1. Tomorrow, 2 essence put an orange chip you draw on the next ruby space.', start: ['O1'], glass: ['', 'rat', '', 'rat', '', 'rat', '', 'vp1', 'vp1', 'vp2', 'vp2'] },
+    { id: 'kite', name: 'Kite Ears', text: 'Tomorrow, a white chip you draw may move double for 2 essence, or go back for 3. Not one that explodes your pot.', glass: ['', 'rat', '', '', '', '', '', 'vp1', 'vp1', 'vp2', 'vp2'] },
+    { id: 'goose', name: 'Goose Stare', text: 'Take the prize of your glass at once. Each glass has its own.', glass: ['', 'ruby', 'O1', 'up2', 'flask', 'R1', 'ruby3', 'die2', 'drop2', 'up4', 'die4'] },
+    { id: 'camel', name: 'Camel Back', text: 'Tomorrow, a chip that lands on a ruby space may pay you for 2 essence. A 1: a ruby. A 2 or black: the bonus die. A 3 or purple: a yellow 1. A 4 or Moonbell: 3 points.', glass: ['', 'rat', '', 'rat', '', 'rat', '', 'vp1', 'vp1', 'vp2', 'vp2'] },
+    { id: 'thread', name: 'Lost Thread', text: 'You start with one more blue 1 and red 1. Tomorrow, put coloured chips of your pot back in the bag for their number in essence.', start: ['B1', 'R1'], glass: ['', '', '', '', '', '', '', 'vp1', 'vp1', 'vp2', 'vp2'] },
+    { id: 'tooth', name: 'Long Tooth', text: 'Right after the brew, buy one more chip for the coins in your glass.', glass: ['', 'rat', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n10', 'n12', 'n14'] }
+  ],
+  fortune: [
+    { id: 'lastdrop', kind: 'blue', name: 'The Last Drop', text: 'Today your essence rises by the number of the last chip in your pot.' },
+    { id: 'bestnose', kind: 'blue', name: 'The Best Nose', text: 'Most essence tonight? Roll the bonus die, or fill your flask. Ties all may.' },
+    { id: 'pennyworth', kind: 'purple', both: 1, name: 'A Penny\'s Worth', text: 'You may hand in one aunt\'s penny for any chip you like.' }
+  ]
+};
+BOOKS.T[3] = { price: [11], eff: 't3', title: 'Distiller\'s bell', text: 'It moves 1. After the brew it brings 1 more essence, on top of its colour.' };
+BOOKS.T[4] = { price: [16], eff: 't4', title: 'Bouquet bell', text: 'It moves as many spaces as there are colours in your pot, itself counted, white not.' };
+BOOKS.T[5] = { price: [10], eff: 't5', title: 'Take-back bell', text: 'It moves 1. Then you may put one coloured chip of your pot back in the bag. The others stay where they are.' };
+BOOKS.T[6] = { price: [12], eff: 't6', title: 'Bold bell', text: 'It moves as many spaces as your white chips add up to, at least 1.' };
 SET_NAMES[5] = 'Set 5'; SET_NAMES[6] = 'Set 6';
 
 CF.DATA = {
   game: 'Cauldron Fair', rounds: 9, limit: 7, maxPlayers: 4, LAST_CHIP: 52, SPOON: 53, TRACK_LEN: 54,
   COINS: COINS, VP: VP, RUBY: RUBY, RUBY_AT: RUBY_AT,
   COLORS: COLORS, SUPPLY: SUPPLY, START_BAG: START_BAG, SHOP_COLORS: SHOP_COLORS, BOOK_ROUND: BOOK_ROUND,
-  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, CHARS: CHARS, X2: X2,
+  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, CHARS: CHARS, X2: X2, X3: X3,
   startRubies: 1, dropletCost: 2, flaskCost: 2, endCoinsPerVp: 5, endRubiesPerVp: 2, extraWhiteRound: 6,
   rubySpend: 2,
   // rat tails on the printed 50-space loop: between n and n+1 for n = 1, 4, 7 and every even n from 10 to 48

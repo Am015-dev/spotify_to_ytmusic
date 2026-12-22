@@ -63,9 +63,9 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| cauldron-fair | The base game | 28 of 30 | 27 of 29 | 1 | 2 | 0 | 1 | incomplete |
+| cauldron-fair | The base game | 28 of 30 | 28 of 29 | 0 | 2 | 0 | 1 | incomplete |
 | cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
-| cauldron-fair | The Hedge Aunts | 0 of 17 | 0 of 29 | 0 | 0 | 46 | 0 | not started |
+| cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 0 of 10 | 0 of 18 | 0 | 1 | 26 | 1 | not started |
 | emberclimb | The base game | 44 of 58 | 100 of 131 | 41 | 4 | 0 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |

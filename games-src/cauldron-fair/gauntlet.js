@@ -1,4 +1,4 @@
-// AI-vs-AI games.   node gauntlet.js N [players=3] [levelA=normal] [levelB=levelA] [seed0=1] [--sets=1|2|3|4|random] [--used] [--tubes] [--aunts]
+// AI-vs-AI games.   node gauntlet.js N [players=3] [levelA=normal] [levelB=levelA] [seed0=1] [--sets=1|2|3|4|random] [--used] [--tubes] [--aunts] [--still]
 // Seats alternate levelA/levelB (rotating which seat gets which, so seat bias cancels). Reports errors, stalls, scores, win split per seat
 // (ties credited fractionally), win rate per level, game length in steps, explosion rate and decision times.
 const CF = require('./src/engine.js'); require('./src/ai.js');
@@ -13,7 +13,7 @@ for (let g = 0; g < N; g++) {
   const off = g % NP, ai = []; for (let i = 0; i < NP; i++) ai.push((i + off) % 2 === 0 ? LA : LB);
   const seed = S0 * 100000 + g, sm = setsList[g % setsList.length];
   try {
-    const G = CF.newGame({ players: NP, seed, ai, setMode: sm, tubes: process.argv.includes('--tubes'), aunts: AUNTS }); G.nolog = true; let st = 0, stall = 0;
+    const G = CF.newGame({ players: NP, seed, ai, setMode: sm, tubes: process.argv.includes('--tubes'), aunts: AUNTS, still: process.argv.includes('--still') }); G.nolog = true; let st = 0, stall = 0;
     while (G.phase !== 'over') {
       const pend = CF.pending(G); let acted = 0;
       for (const s of pend) {

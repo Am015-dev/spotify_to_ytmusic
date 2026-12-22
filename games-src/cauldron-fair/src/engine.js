@@ -12,7 +12,7 @@
 const CF = g.CF = g.CF || {};
 const D = CF.DATA || (typeof require === 'function' ? require('./data.js') : null);
 const LASTC = D.LAST_CHIP, SPOON = D.SPOON, NAMES = ['Ann', 'Bo', 'Cy', 'Di', 'Eve'];
-const FORT = {}; D.FORTUNE.forEach((f, i) => { FORT[f.id] = f; f.ix = i; });
+const FORT = {}; D.FORTUNE.concat(D.X3.fortune).forEach((f, i) => { FORT[f.id] = f; f.ix = i; });
 const ck = c => c.c + c.v;                         // chip key, e.g. 'W2'
 const clone = o => JSON.parse(JSON.stringify(o));
 
@@ -28,10 +28,13 @@ function use(G, k, n) { G.used[k] = (G.used[k] || 0) + (n === undefined ? 1 : n)
 
 // ---------- small helpers ----------
 const aunts = G => !!G.opts.aunts;                  // box x2 is in the game
+const still = G => !!G.opts.still;                  // box x3 is in the game
+const cardsOf = G => (G.rule && G.rule.deck === 'day' ? D.FORTUNE.filter(f => f.kind === 'blue') : D.FORTUNE).concat(still(G) ? D.X3.fortune.filter(f => !f.both || aunts(G)) : []);
+const PAT = {}; D.X3.patients.forEach(x => { PAT[x.id] = x; });
 const bookOf = (G, c) => c === 'O' ? D.BOOKS.O[aunts(G) ? 1 : 0] : c === 'K' ? D.BOOKS.K[G.sets.K || 0] : D.BOOKS[c][G.sets[c]];
 const valsOf = (G, c) => c === 'O' && aunts(G) ? [1, 6] : D.COLORS[c].vals;
-const shopColors = G => aunts(G) ? D.SHOP_COLORS.concat('T') : D.SHOP_COLORS;
-const supplyOf = G => { const s = clone(D.SUPPLY); if (aunts(G)) for (const k in D.X2.supply) s[k] = (s[k] || 0) + D.X2.supply[k]; return s; };
+const shopColors = G => aunts(G) || still(G) ? D.SHOP_COLORS.concat('T') : D.SHOP_COLORS;
+const supplyOf = G => { const s = clone(D.SUPPLY); if (aunts(G)) for (const k in D.X2.supply) s[k] = (s[k] || 0) + D.X2.supply[k]; if (still(G)) s.T1 = (s.T1 || 0) + D.X3.supply.T1; return s; };
 const effOf = (G, c) => c === 'W' || c === 'O' ? 'none' : bookOf(G, c).eff;
 // a Moonbell that copied a chip carries its key in `as`; a chip in the overflow bowl carries o:1 and has no power
 const cOf = c => c.as ? c.as[0] : c.c, vOf = c => c.as ? +c.as.slice(1) : c.v;
@@ -73,27 +76,32 @@ function newGame(o) {
   o = o || {};
   const np = Math.max(2, Math.min(o.aunts ? 5 : 4, (o.players | 0) || 2));
   const seed = (o.seed === undefined ? Date.now() : o.seed) | 0;
-  const G = { v: 1, np, seed, rng: seed, round: 1, phase: 'prep', start: 0, sets: {}, supply: null, nextId: 1, fdeck: [], fcard: null, fdisc: [], players: [], log: [], logN: 0, events: [], evN: 0, used: {}, hist: [], rep: null, over: false, winner: -1, winners: [], winText: '', ev: null, shopSeat: -1, opts: { setMode: o.setMode || 1, guided: !!o.guided, tubes: !!o.tubes, ...(o.aunts ? { aunts: true } : {}) }, force: o.firstCard || null, last: o.length ? Math.max(1, Math.min(D.rounds, o.length | 0)) : D.rounds };
+  const G = { v: 1, np, seed, rng: seed, round: 1, phase: 'prep', start: 0, sets: {}, supply: null, nextId: 1, fdeck: [], fcard: null, fdisc: [], players: [], log: [], logN: 0, events: [], evN: 0, used: {}, hist: [], rep: null, over: false, winner: -1, winners: [], winText: '', ev: null, shopSeat: -1, opts: { setMode: o.setMode || 1, guided: !!o.guided, tubes: !!o.tubes, ...(o.aunts ? { aunts: true } : {}), ...(o.still ? { still: true } : {}) }, force: o.firstCard || null, last: o.length ? Math.max(1, Math.min(D.rounds, o.length | 0)) : D.rounds };
   G.supply = supplyOf(G);
   const sets = o.sets;
   ['G', 'B', 'R', 'Y', 'P'].forEach(c => { G.sets[c] = sets ? sets[c] : (o.setMode === 'random' ? 1 + rnd(G, o.aunts ? 6 : 4) : (o.aunts ? o.setMode : Math.min(4, o.setMode)) || 1); });
   const rule = o.rule ? clone(o.rule) : null; if (rule) G.rule = rule;
   if (o.aunts) {
     G.sets.K = sets && sets.K != null ? sets.K : o.setMode === 'random' ? [0, 5, 6][rnd(G, 3)] : o.setMode > 4 ? o.setMode : 0;
-    G.sets.T = (sets && sets.T) || 1 + rnd(G, 2);
+    if (!o.still) G.sets.T = (sets && sets.T) || 1 + rnd(G, 2);
     G.aunts = o.auntSet ? clone(o.auntSet) : { s: 1 + rnd(G, 4), b: 1 + rnd(G, 4), g: 1 + rnd(G, 4) };
+  }
+  if (o.still) {
+    G.sets.T = (sets && sets.T) || (o.aunts ? 1 + rnd(G, 6) : 3 + rnd(G, 4));
+    G.patients = o.patients || shuffleG(G, D.X3.patients.map(x => x.id)).slice(0, 3); G.pre = true;
   }
   for (let i = 0; i < np; i++) {
     const p = { seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, char: (o.chars && o.chars[i] != null) ? o.chars[i] : i, vp: 0, rubies: rule && rule.rubies != null ? rule.rubies | 0 : D.startRubies, droplet: 0, tube: 0, tq: 0, flask: true, rat: 0, ratTails: 0,
       rng: (seed ^ Math.imul(i + 1, 0x9E3779B1)) | 0, bag: [], pot: [], side: [], hold: [], newChips: [], q: null, postq: [], acts: [], st: 'draw', boom: false, prot: false, f: {}, res: null, last9: 0, ver: 0, endVp: 0 };
     if (o.aunts) { p.pen = { s: 1, b: 1, g: 1 }; p.aside = []; p.six = []; p.first = null; }
+    if (o.still) { p.pat = null; p.ess = 0; p.openN = 0; p.open = []; p.cam = []; p.xrat = 0; }
     G.players.push(p);
     for (const k of Object.keys(D.START_BAG)) for (let n = 0; n < D.START_BAG[k]; n++) p.bag.push(take(G, k));
     for (let n = 0, w = rule ? rule.white | 0 : 0; n < w; n++) { const c = take(G, 'W1'); if (c) p.bag.push(c); }
   }
-  G.fdeck = shuffleG(G, (rule && rule.deck === 'day' ? D.FORTUNE.filter(f => f.kind === 'blue') : D.FORTUNE).map(f => f.id));
+  G.fdeck = shuffleG(G, cardsOf(G).map(f => f.id));
   lg(G, 'The fair opens: ' + np + ' potion-makers, ' + lastOf(G) + ' days. Books: ' + ['G', 'B', 'R', 'Y', 'P'].map(c => D.COLORS[c].name + ' ' + G.sets[c]).join(', ') + '.');
-  startRound(G);
+  if (o.still) for (const p of G.players) ask(G, p, 'patient'); else startRound(G);
   adv(G);
   return G;
 }
@@ -103,6 +111,7 @@ function resetSeat(G, p) {
   shuffleP(p, p.bag);
   p.pot = []; p.hold = []; p.q = null; p.lock = false; p.h9 = null; p.postq = []; p.acts = []; p.st = 'draw'; p.boom = false; p.prot = false; p.res = null; p.rat = 0; p.ratTails = 0;
   if (p.pen) { p.aside = []; p.six = []; }
+  if (p.open) { p.open = []; p.cam = []; }
   p.f = { dbl: false, safe: 0, doUsed: false, frOpen: false, frUsed: false, canFlask: false, whites: 0, spill: false };
 }
 function startRound(G) {
@@ -121,7 +130,7 @@ function setRats(G) {
   if (G.round < 2) return;
   const lead = leaderVp(G);
   for (const p of G.players) {
-    const t = p.vp < lead ? D.ratTails(p.vp, lead) : 0; p.ratTails = t;
+    const t = (p.vp < lead ? D.ratTails(p.vp, lead) : 0) + (p.xrat || 0); p.ratTails = t; if (p.xrat) p.xrat = 0;
     if (t > 0) { p.rat = Math.min(LASTC, p.droplet + t); ev(G, { t: 'rat', seat: p.seat, tails: t, pos: p.rat }); lg(G, nm(G, p) + ' is behind the leader on points (' + t + ' rat tail' + (t > 1 ? 's' : '') + '), so the rat stone gives a head start of ' + t + ' space' + (t > 1 ? 's' : '') + '.'); use(G, 'rat'); }
   }
 }
@@ -151,6 +160,7 @@ function purple(G, id) {
     case 'bounty': for (const p of P) { if (last || !chipsOfValue(G, 4).length) { if (p.ratTails > 0) addVp(G, p, p.ratTails, 'Rat Bounty'); } else ask(G, p, 'bounty'); } if (last) lg(G, 'Last day: Rat Bounty gives points only (a chip could never be drawn).'); break;
     case 'fork': if (last && !G.opts.tubes) lg(G, 'Last day: a droplet step or chip would never be used, so Fork in the Road is skipped.'); else for (const p of P) ask(G, p, 'fork'); break;
     case 'dice': for (const p of P) rollDie(G, p, 'card'); break;
+    case 'pennyworth': for (const p of P) if (p.pen.s + p.pen.b + p.pen.g > 0 && !last) ask(G, p, 'pennyw'); break;
     case 'haggle': if (last) { lg(G, 'Last day: a chip could never be drawn, so Haggler\'s Hour is skipped.'); break; } for (const p of P) {
       const ch = []; const n = Math.min(4, p.bag.length); for (let i = 0; i < n; i++) ch.push(p.bag.pop()); p.hold = ch;
       ev(G, { t: 'peek', seat: p.seat, chips: ch.map(c => ({ i: c.i, c: c.c, v: c.v })) });
@@ -209,7 +219,11 @@ function moveOf(G, p, chip) {
 }
 // the Moonbell: book 1 counts the spaces of the rat stone, book 2 copies the last coloured chip (its number and what makes that colour move further)
 function bellMove(G, p, chip) {
-  if (effOf(G, 'T') === 't1') return Math.min(4, 1 + Math.max(0, (p.rat || 0) - (p.droplet || 0))) * (p.f.dbl ? 2 : 1);
+  const e = effOf(G, 'T'), x = p.f.dbl ? 2 : 1;
+  if (e === 't1') return Math.min(4, 1 + Math.max(0, (p.rat || 0) - (p.droplet || 0))) * x;
+  if (e === 't3' || e === 't5') return x;
+  if (e === 't4') return new Set(p.pot.filter(c => c.c !== 'W').map(c => c.c).concat('T')).size * x;
+  if (e === 't6') return Math.max(1, whiteSum(p)) * x;
   const as = copyOf(p); return as && as[0] !== 'O' ? moveOf(G, p, { c: as[0], v: +as.slice(1) }) : (as ? +as.slice(1) : 1) * (p.f.dbl ? 2 : 1);
 }
 function copyOf(p) { for (let i = p.pot.length - 1; i >= 0; i--) { const c = p.pot[i]; if (c.c !== 'W') return c.c === 'T' ? c.as || null : ck(c); } return null; }
@@ -236,8 +250,12 @@ function placeChip(G, p, chip, how) {
   if (chip.c === 'W') {
     f.whites++; f.canFlask = true;
     if (G.fcard === 'froth' && !f.frUsed && f.whites === 1) f.frOpen = true;
-    if (whiteSum(p) > limitOf(G, p) && !p.boom) { explode(G, p, covered); return; }
+    if (whiteSum(p) > limitOf(G, p) && !p.boom && !f.tune) { explode(G, p, covered); return; }
+    if (p.pat === 'kite' && p.ess >= 2 && p.st === 'draw') ask(G, p, 'kite', { from: prev ? prev.pos : startPos(p) });
   }
+  if (p.pat === 'camel' && p.st === 'draw') p.cam.push(chip.i);
+  if (p.pat === 'root' && chip.c === 'O' && p.ess >= 2 && p.st === 'draw') { const r = nextRuby(prev ? prev.pos : startPos(p)); if (r && r !== chip.pos) ask(G, p, 'root', { to: r }); }
+  if (eff === 't5') { if (backKeys(G, p, 99).length) ask(G, p, 't5'); return; }
   if (cOf(chip) === 'O') return;
   if (aunts(G) && chip.pos >= LASTC && (eff === 'y2' || eff === 'b1' || eff === 'b2' || eff === 'r6')) return;   // a full pot: a power for the next chip is lost
   if (after && (eff === 'y2' || eff === 'b1' || eff === 'b2' || eff === 'r6')) return;
@@ -247,7 +265,7 @@ function placeChip(G, p, chip, how) {
   else if (eff === 'b2') f.safe = Math.max(f.safe, cv);
   else if (eff === 'b3') { if (D.RUBY[chip.pos]) addRuby(G, p, 1, 'Ruby catcher'); }
   else if (eff === 'b4') { if (D.RUBY[chip.pos]) addVp(G, p, cv, 'Ruby hoard'); }
-  else if (eff === 'b5') { if (count(p.pot, 'O') >= cv) { addVp(G, p, cv, 'Pumpkin perch'); use(G, 'b5'); } }
+  else if (eff === 'b5') { if (count(p.pot, 'O') >= cv) { addVp(G, p, cv, 'Marrow perch'); use(G, 'b5'); } }
   else if (eff === 'b6') { const n = p.pot.slice(0, -1).slice(-cv).filter(c => c.c === 'W' && c.v === 1).length; if (n) { addRuby(G, p, n, 'Pod finder'); use(G, 'b6'); } }
   else if (eff === 'r6') { if (p.bag.length) { const x = p.bag.pop(); p.aside.push(x); ev(G, { t: 'side', seat: p.seat, chip: { i: x.i, c: x.c, v: x.v } }); lg(G, nm(G, p) + ' lays a ' + nameOf(ck(x)) + ' aside for later today.'); use(G, 'r6'); } }
   else if (eff === 'y6') { if (p.rubies >= 1 && chip.pos < LASTC) ask(G, p, 'y6', { id: chip.i }); }
@@ -256,7 +274,7 @@ function placeChip(G, p, chip, how) {
 function intoBowl(G, p, chip, how) {
   const f = p.f, covered = f.safe > 0; f.safe = 0; f.dbl = false; f.canFlask = false; f.frOpen = false;
   chip.pos = LASTC; chip.o = 1; p.pot.push(chip); ev(G, { t: 'place', seat: p.seat, chip: { i: chip.i, c: chip.c, v: chip.v }, pos: LASTC, mv: 0, how: how || 'draw', ruby: false, bowl: true }); use(G, 'bowl');
-  if (chip.c === 'W') { f.whites++; f.canFlask = true; if (whiteSum(p) > limitOf(G, p) && !p.boom) explode(G, p, covered); }
+  if (chip.c === 'W') { f.whites++; f.canFlask = true; if (whiteSum(p) > limitOf(G, p) && !p.boom && !f.tune) explode(G, p, covered); }
 }
 const bowlSum = p => p.pot.reduce((a, c) => a + (c.o ? c.v : 0), 0);
 function explode(G, p, covered) {
@@ -269,7 +287,7 @@ function explode(G, p, covered) {
 }
 function enterPost(G, p) {
   if (p.st === 'post' || p.st === 'done') return;
-  p.st = 'post'; p.postq = []; if (p.six) sixBack(p);
+  p.st = 'post'; p.postq = []; if (p.six) sixBack(p); if (p.open) { for (const c of p.open) bagInsert(p, c); p.open = []; p.cam = []; }
   if (G.fcard === 'doover' && !p.f.doUsed && (p.boom ? p.pot.length <= 5 : p.pot.length === 5)) p.postq.push({ h: 'restart' });   // after an explosion with 5 or fewer chips in the pot the do-over is still offered
   if (p.aside && p.aside.length) p.postq.push({ h: 'asidep' });
   if (G.fcard === 'peek' && !p.boom) p.postq.push({ h: 'peek' });
@@ -293,6 +311,7 @@ function nextPost(G, p) {
 // bag empty = forced stop
 function sixBack(p) { for (const c of p.six) bagInsert(p, c); p.six = []; }
 function settle(G, p) {
+  if (p.cam && p.cam.length && !p.q && p.st === 'draw' && !p.boom) { const c = p.pot.find(x => x.i === p.cam[0]); p.cam.shift(); if (c && D.RUBY[c.pos] && !c.o && p.ess >= 2 && camelPay(c)) { ask(G, p, 'camel', { id: c.i, pay: camelPay(c) }); return; } settle(G, p); return; }
   if (p.six && p.six.length && p.st === 'draw' && !p.q && !p.boom) { ask(G, p, 'six'); return; }
   if (p.st === 'draw' && !p.q && !p.boom && p.bag.length === 0 && p.pot.length > 0) { lg(G, nm(G, p) + '\'s bag is empty.'); enterPost(G, p); }
   else if (p.st === 'post' && !p.q) nextPost(G, p);
@@ -333,6 +352,7 @@ function moves(G, seat) {
     if (G.fcard === 'doover' && !f.doUsed && p.pot.length === 5) out.push(L({ t: 'restart', yes: true }, 'Do-over: tip everything back'));
     if (p.pot.length === 0 && p.rat > p.droplet) for (let n = 0; n < p.rat - p.droplet; n++) out.push(L({ t: 'ratset', n }, 'Rat stone: use only ' + n + ' of its ' + (p.rat - p.droplet) + ' space' + (p.rat - p.droplet > 1 ? 's' : '')));
     if (p.pen) brewAunts(G, p, out);
+    if (p.open) brewStill(G, p, out);
     return out;
   }
   if (!p.q) {
@@ -340,7 +360,7 @@ function moves(G, seat) {
     return out;
   }
   const q = p.q, d = q.d;
-  if (auntMoves(G, p, q, out)) return out;
+  if (auntMoves(G, p, q, out) || stillMoves(G, p, q, out)) return out;
   switch (q.h) {
     case 'pick': {
       out.push(L({ t: 'pick', o: 'K1' }, 'Take a Cinder Moth')); for (const k of chipsOfValue(G, 2)) out.push(L({ t: 'pick', o: k }, 'Take a ' + nameOf(k))); out.push(L({ t: 'pick', o: 'rubies' }, 'Take 3 rubies')); break;
@@ -366,9 +386,9 @@ function moves(G, seat) {
     case 'p1': for (let k = d.n; k >= 1; k--) out.push(L({ t: 'p1', k }, k === 1 ? 'Gentle sigh, lowest: 1 point' : k === 2 ? 'Gentle sigh, middle: 1 point and a ruby' : 'Gentle sigh, best: 2 points and a droplet step')); break;
     case 'g3': out.push(L({ t: 'g3', yes: true }, 'Slide the last chip ' + d.s + ' space' + (d.s > 1 ? 's' : '')), L({ t: 'g3', yes: false }, 'Stay (keep the ruby on this space)')); break;
     case 'p2': for (const s of d.sets) out.push(L({ t: 'p2', set: s }, s.length ? 'Trade ' + s.map(k => k + ' purple').join(' + ') : 'Keep my purples')); break;
-    case 'p4': out.push(L({ t: 'p4', from: '', to: '' }, 'No upgrade')); for (const u of d.opts) out.push(L({ t: 'p4', from: u.from, to: u.to }, 'Swap a ' + nameOf(u.from) + ' for a ' + nameOf(u.to))); break;
+    case 'p4': out.push(L({ t: 'p4', from: '', to: '' }, 'No upgrade')); for (const u of d.opts.filter(x => G.supply[x.to] > 0)) out.push(L({ t: 'p4', from: u.from, to: u.to }, 'Swap a ' + nameOf(u.from) + ' for a ' + nameOf(u.to))); break;
     case 'de': out.push(L({ t: 'de', o: 'vp' }, 'Take ' + d.vp + ' victory point' + (d.vp === 1 ? '' : 's')), L({ t: 'de', o: 'buy' }, 'Go shopping with ' + d.coins + ' coins')); break;
-    case 'shop': for (const o of buyOptions(G, p, d.coins)) out.push(L({ t: 'buy', items: o }, o.length ? 'Buy ' + o.map(nameOf).join(' + ') : 'Buy nothing')); break;
+    case 'shop': for (const o of buyOptions(G, p, d.coins).filter(x => !d.one || x.length < 2)) out.push(L({ t: 'buy', items: o }, o.length ? 'Buy ' + o.map(nameOf).join(' + ') : 'Buy nothing')); break;
     case 'ruby': { const r = p.rubies, rc = rubyCost(p), mx = Math.floor(r / rc); for (let n = 0; n <= mx; n++) { out.push(L({ t: 'ruby', drop: n, flask: false }, n ? 'Spend ' + n * rc + (n * rc > 1 ? ' rubies' : ' ruby') + ': start ' + n + ' space' + (n > 1 ? 's' : '') + ' further on each day' : 'Keep my rubies')); if (!p.flask && n < mx) out.push(L({ t: 'ruby', drop: n, flask: true }, 'Spend ' + (n + 1) * rc + ((n + 1) * rc > 1 ? ' rubies' : ' ruby') + ': refill the flask' + (n ? ' and start ' + n + ' further on' : ''))); } break; }
     default: break;
   }
@@ -445,12 +465,14 @@ function H(G, p, m) {
       p.rat = m.n === 0 ? 0 : p.droplet + m.n; ev(G, { t: 'rat', seat: p.seat, tails: p.ratTails, pos: p.rat }); return null;
     }
     if (p.pen && (t === 'aunt' || t === 'aside')) return brewAunt(G, p, m);
+    if (p.open && (t === 'open' || t === 'lost')) return brewStillDo(G, p, m);
     return 'not a legal move now';
   }
   if (!p.q) return 'nothing to decide';
   const q = p.q, d = q.d, ph = G.phase;
   if (t !== q.h && !(t === 'buy' && q.h === 'shop')) return 'the game is asking something else';
   if (AUNTQ[q.h]) return auntAnswer(G, p, m, q.h, d);
+  if (STILLQ[q.h]) return stillAnswer(G, p, m, q.h, d);
   switch (q.h) {
     case 'pick': {
       const o = m.o;
@@ -553,8 +575,8 @@ function H(G, p, m) {
         const c = k[0], v = +k[1]; if (shopColors(G).indexOf(c) < 0 || valsOf(G, c).indexOf(v) < 0) return 'not in the shop';
         if (!bookOut(G, c)) return 'that book is not out yet'; if (!(G.supply[k] > 0)) return 'sold out'; cost += price(G, c, v);
       }
-      if (cost > d.coins) return 'not enough coins';
-      for (const k of items) { if (k === 'K1' && effOf(G, 'K') === 'k5') { p.res.bought.push(k); use(G, 'buy_K1'); mothGift(G, p, false); continue; } const c = take(G, k); p.newChips.push(c); p.res.bought.push(k); use(G, 'buy_' + k); ev(G, { t: 'buy', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, price: price(G, k[0], +k[1]) }); }
+      if (cost > d.coins) return 'not enough coins'; if (d.one && items.length > 1) return 'one chip only';
+      for (const k of items) { if (k === 'K1' && effOf(G, 'K') === 'k5') { p.res && p.res.bought.push(k); use(G, 'buy_K1'); mothGift(G, p, false); continue; } const c = take(G, k); p.newChips.push(c); if (p.res) p.res.bought.push(k); use(G, 'buy_' + k); ev(G, { t: 'buy', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, price: price(G, k[0], +k[1]) }); }
       if (items.length) lg(G, nm(G, p) + ' buys ' + items.map(nameOf).join(' and ') + ' for ' + cost + ' coins.'); else lg(G, nm(G, p) + ' buys nothing.');
       if (!d.extra) p.res.shop = items.slice(); p.q = null; break;
     }
@@ -589,7 +611,7 @@ function p2reward(G, p, k) {
 // ---------- box x2: the aunts and the powers of books 5 and 6 ----------
 const rubyCost = p => p.res && p.res.thrift ? 1 : D.rubySpend;
 const AUNTQ = { s1: 1, s4: 1, six: 1, asidep: 1, y6: 1, g5: 1, gold: 1, coins: 1, polish: 1, again: 1 };
-function spend(G, p, k) { p.pen[k] = 0; const n = G.aunts[k]; ev(G, { t: 'aunt', seat: p.seat, k, n }); lg(G, nm(G, p) + ' pays a penny to ' + D.X2.aunts[k][n].name + '.'); use(G, 'aunt_' + k + n); }
+function spend(G, p, k) { p.pen[k] = 0; const n = G.aunts[k]; ev(G, { t: 'aunt', seat: p.seat, k, who: n }); lg(G, nm(G, p) + ' pays a penny to ' + D.X2.aunts[k][n].name + '.'); use(G, 'aunt_' + k + n); }
 const whitesAt = p => p.pot.map((c, i) => c.c === 'W' ? i : -1).filter(i => i >= 0).slice(-2);
 // extra moves while brewing: a chip laid aside, the silver aunts 2 and 3
 function brewAunts(G, p, out) {
@@ -668,19 +690,114 @@ function auntAnswer(G, p, m, h, d) {
   return null;
 }
 
+// ---------- box x3: patients, essence and the distilling board ----------
+const STILLQ = { patient: 1, ess: 1, kite: 1, root: 1, camel: 1, t5: 1, nose: 1, pennyw: 1 };
+const nextRuby = pos => D.RUBY_AT.find(i => i > pos) || 0;
+const camelPay = c => c.c === 'T' || c.v === 4 ? 'vp3' : c.c === 'P' || c.v === 3 ? 'Y1' : c.c === 'K' || c.v === 2 ? 'die' : c.v === 1 ? 'ruby' : '';
+const backKeys = (G, p, max, noBell) => [...new Set(p.pot.filter(c => c.c !== 'W' && !c.o && c.v <= max && !(noBell && c.c === 'T')).map(ck))];
+function chipBack(G, p, key) { let i = -1; p.pot.forEach((c, k) => { if (ck(c) === key && !c.o && (i < 0 || k < p.pot.length - 1)) i = k; }); const c = p.pot.splice(i, 1)[0]; bagInsert(p, c); p.f.canFlask = false; ev(G, { t: 'flask', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, free: true }); lg(G, nm(G, p) + ' puts a ' + nameOf(key) + ' back in the bag.'); }
+// the Jitters: at the start of the brew the chips of yesterday's glass are drawn; white goes back, the rest lies open
+function openUp(G, p) {
+  if (!p.openN) return; const n = Math.min(p.openN, p.bag.length); p.openN = 0; const ch = []; for (let i = 0; i < n; i++) ch.push(p.bag.pop());
+  ev(G, { t: 'peek', seat: p.seat, chips: ch.map(c => ({ i: c.i, c: c.c, v: c.v })) });
+  for (const c of ch) if (c.c === 'W') bagInsert(p, c); else if (c.c === 'R' && effOf(G, 'R') === 'r2') p.side.push(c); else p.open.push(c);
+  lg(G, nm(G, p) + ' draws ' + n + ' chip' + (n > 1 ? 's' : '') + ' and lays ' + p.open.length + ' open.'); use(G, 'pat_jitters');
+}
+function brewStill(G, p, out) {
+  for (const c of p.open) out.push(L({ t: 'open', i: c.i }, 'Place the open ' + nameOf(ck(c))));
+  if (p.pat === 'thread' && p.ess > 0) for (const k of backKeys(G, p, p.ess, true)) out.push(L({ t: 'lost', o: k }, 'Put the ' + nameOf(k) + ' back for ' + k.slice(1) + ' essence'));
+}
+function brewStillDo(G, p, m) {
+  if (!moves(G, p.seat).some(x => x.t === m.t && x.i === m.i && x.o === m.o)) return 'not possible now';
+  if (m.t === 'lost') { p.ess -= +m.o.slice(1); chipBack(G, p, m.o); use(G, 'pat_thread'); return null; }
+  const c = p.open.splice(p.open.findIndex(x => x.i === m.i), 1)[0]; ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, how: 'side' }); placeChip(G, p, c, 'open'); return null;
+}
+// how far the marker rises: colours in the pot, whites exactly 7, exploded neighbours, bells of page 3, one card
+function essenceOf(G, p) {
+  const col = new Set(p.pot.filter(c => c.c !== 'W').map(c => c.c)).size, nb = [...new Set([left(G, p.seat), right(G, p.seat)])].filter(s => s !== p.seat && G.players[s].boom).length, l = p.pot[p.pot.length - 1];
+  return Math.min(D.X3.top, col + (whiteSum(p) === 7 ? 1 : 0) + nb + (effOf(G, 'T') === 't3' ? count(p.pot, 'T') : 0) + (G.fcard === 'lastdrop' && l ? l.v : 0));
+}
+const glassOf = (p, n) => PAT[p.pat].glass[n].split(' ').filter(Boolean);
+// is a lower glass worth a question? a rat stone just below, or the prizes of the Goose Stare
+const lowerPays = (p, n) => n >= 2 && (p.pat === 'goose' || !glassOf(p, n).includes('rat') && [n - 1, n - 2].some(k => k > 0 && glassOf(p, k).includes('rat')));
+function essStep(G, E, order) {
+  if (hasQ(G)) return 'wait';
+  if (!E.essN) { E.essN = 1; for (const p of G.players) p.essT = essenceOf(G, p); for (const p of order) { p.ess = p.essT; delete p.essT; p.essMax = p.ess; ev(G, { t: 'essence', seat: p.seat, ess: p.ess }); lg(G, nm(G, p) + ' reaches essence ' + p.ess + '.'); }
+    if (G.round === lastOf(G)) { for (const p of order) { addVp(G, p, p.ess, 'essence, last day'); p.ess = 0; } E.step = 'start'; return 'go'; }
+    for (const p of order) { if (lowerPays(p, p.ess)) ask(G, p, 'ess', { max: p.ess }); else payGlass(G, p); }
+    return 'go'; }
+  for (const p of order) if (p.tuneN > 0 || p.f.tune) { tuneOn(G, p); if (p.q) return 'wait'; }
+  if (G.fcard === 'bestnose' && !E.nose) { E.nose = 1; const m = Math.max(...G.players.map(p => p.essMax)); for (const p of order) if (p.essMax === m) { if (p.flask) rollDie(G, p, 'The Best Nose'); else ask(G, p, 'nose'); } if (hasQ(G)) return 'wait'; }
+  E.step = 'start'; return 'go';
+}
+function payGlass(G, p) {
+  const g = glassOf(p, p.ess), name = PAT[p.pat].name; use(G, 'glass_' + p.pat + p.ess);
+  for (const x of g) {
+    if (x === 'rat') { p.xrat = 1; lg(G, nm(G, p) + ': the rat stone starts 1 further tomorrow.'); }
+    else if (/^vp/.test(x)) addVp(G, p, +x[2], name);
+    else if (x[0] === 'n') { const n = +x.slice(1); if (p.pat === 'jitters') p.openN = n; else if (p.pat === 'tune') { p.tuneN = n; p.f.tune = 1; } else if (buyList(G, p, n).length) ask(G, p, 'shop', { coins: n, extra: 1, one: 1 }); }
+    else if (x === 'ruby') addRuby(G, p, 1, name); else if (x === 'ruby3') addRuby(G, p, 3, name);
+    else if (x === 'O1' || x === 'R1') give(G, p, x, false, name);
+    else if (x === 'flask') { if (!p.flask) { p.flask = true; ev(G, { t: 'refill', seat: p.seat, free: true }); lg(G, nm(G, p) + ' fills the flask (' + name + ').'); } }
+    else if (x === 'drop2') drop(G, p, 2, name);
+    else if (x === 'die2' || x === 'die4') for (let i = 0; i < +x[3]; i++) rollDie(G, p, name);
+    else if (x === 'up2' || x === 'up4') { const to = x[2], opts = ['G', 'B', 'R', 'Y'].filter(c => p.pot.some(q => q.c === c && q.v === 1) && G.supply[c + to] > 0).map(c => ({ from: c + 1, to: c + to })); if (opts.length) ask(G, p, 'p4', { opts, goose: 1 }); }
+  }
+}
+// the Stuck Tune: draw on into the pot, chip by chip; nothing can explode now
+function tuneOn(G, p) {
+  while (!p.q) {
+    if (p.aside && p.aside.length && !(p.tuneN > 0 && p.bag.length)) { ask(G, p, 'asidep'); return; }
+    if (!(p.tuneN > 0) || !p.bag.length) { p.tuneN = 0; p.f.tune = 0; p.postq = []; return; }
+    p.tuneN--; const c = p.bag.pop(), n = p.side.length; ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v } }); use(G, 'pat_tune'); lg(G, nm(G, p) + ' hums on and draws a ' + nameOf(ck(c)) + '.');
+    placeChip(G, p, c, 'tune'); if (p.side.length > n && !p.q) ask(G, p, 'side', { id: c.i });
+  }
+}
+const glassText = x => ({ rat: 'rat stone 1 further tomorrow', ruby: 'a ruby', ruby3: '3 rubies', O1: 'a Marrow 1', R1: 'a Scarlet Cap 1', flask: 'a full flask', drop2: '2 droplet steps', die2: 'roll the die twice', die4: 'roll the die 4 times', up2: 'a 1 becomes a 2', up4: 'a 1 becomes a 4', vp1: '1 point', vp2: '2 points' })[x];
+function glassLine(id, n) { const g = PAT[id].glass[n].split(' ').filter(Boolean), t = g.map(x => x[0] === 'n' ? (id === 'tooth' ? x.slice(1) + ' coins for a chip' : x.slice(1) + (x === 'n1' ? ' chip' : ' chips')) : glassText(x)); return t.join(' and ') || 'no prize'; }
+function stillMoves(G, p, q, out) {
+  const d = q.d;
+  switch (q.h) {
+    case 'patient': for (const id of G.patients) out.push(L({ t: 'patient', o: id }, PAT[id].name)); break;
+    case 'ess': for (let n = d.max; n >= 1; n--) out.push(L({ t: 'ess', n }, 'Glass ' + n + ': ' + glassLine(p.pat, n))); break;
+    case 'kite': out.push(L({ t: 'kite', o: '' }, 'Leave it there')); { const c = p.pot[p.pot.length - 1]; out.push(L({ t: 'kite', o: 'double' }, 'Move it ' + c.v * 2 + ' spaces, for 2 essence')); if (p.ess >= 3) out.push(L({ t: 'kite', o: 'back' }, 'Back in the bag, for 3 essence')); } break;
+    case 'root': out.push(L({ t: 'root', yes: false }, 'Leave it there'), L({ t: 'root', yes: true }, 'On the ruby space ' + D.COINS[d.to] + ', for 2 essence')); break;
+    case 'camel': out.push(L({ t: 'camel', yes: true }, 'Take ' + { vp3: '3 points', Y1: 'a Sunroot 1', die: 'a roll of the bonus die', ruby: 'a ruby' }[d.pay] + ' for 2 essence'), L({ t: 'camel', yes: false }, 'Keep the essence')); break;
+    case 't5': out.push(L({ t: 't5', o: '' }, 'Put nothing back')); for (const k of backKeys(G, p, 99)) out.push(L({ t: 't5', o: k }, 'Put the ' + nameOf(k) + ' back')); break;
+    case 'nose': out.push(L({ t: 'nose', o: 'flask' }, 'Fill my flask'), L({ t: 'nose', o: 'die' }, 'Roll the bonus die')); break;
+    case 'pennyw': { out.push(L({ t: 'pennyw', o: '', k: '' }, 'Keep my pennies')); const ks = ['s', 'b', 'g'].filter(k => p.pen[k]), it = Object.keys(G.supply).filter(k => G.supply[k] > 0 && k[0] !== 'W' && bookOut(G, k[0])); for (const k of ks) for (const o of it) out.push(L({ t: 'pennyw', o, k }, { s: 'Silver', b: 'Bronze', g: 'Gold' }[k] + ' penny for a ' + nameOf(o))); break; }
+    default: return false;
+  }
+  return true;
+}
+function stillAnswer(G, p, m, h, d) {
+  if (!moves(G, p.seat).some(x => x.o === m.o && x.n === m.n && x.yes === m.yes && x.k === m.k)) return 'bad choice';
+  p.q = null; const l = p.pot[p.pot.length - 1];
+  if (h === 'patient') { p.pat = m.o; for (const k of PAT[m.o].start || []) give(G, p, k, true); lg(G, nm(G, p) + ' treats ' + PAT[m.o].name + '.'); use(G, 'treat_' + m.o); }
+  else if (h === 'ess') { p.ess = m.n; payGlass(G, p); }
+  else if (h === 'kite') { if (m.o === 'double') { p.ess -= 2; l.pos = Math.min(LASTC, d.from + l.v * 2); ev(G, { t: 'slide', seat: p.seat, chip: l.i, pos: l.pos }); use(G, 'pat_kite2'); } else if (m.o === 'back') { p.ess -= 3; p.pot.pop(); bagInsert(p, l); p.f.canFlask = false; p.f.frOpen = false; ev(G, { t: 'flask', seat: p.seat, chip: { i: l.i, c: l.c, v: l.v }, free: true }); use(G, 'pat_kite3'); } }
+  else if (h === 'root') { if (m.yes) { p.ess -= 2; l.pos = d.to; ev(G, { t: 'slide', seat: p.seat, chip: l.i, pos: l.pos }); use(G, 'pat_root'); } }
+  else if (h === 'camel') { if (m.yes) { p.ess -= 2; use(G, 'pat_camel'); if (d.pay === 'vp3') addVp(G, p, 3, 'Camel Back'); else if (d.pay === 'ruby') addRuby(G, p, 1, 'Camel Back'); else if (d.pay === 'Y1') give(G, p, 'Y1', true, 'Camel Back'); else rollDie(G, p, 'Camel Back'); } }
+  else if (h === 't5') { if (m.o) { chipBack(G, p, m.o); use(G, 't5'); } }
+  else if (h === 'nose') { if (m.o === 'die') rollDie(G, p, 'The Best Nose'); else { p.flask = true; ev(G, { t: 'refill', seat: p.seat, free: true }); } }
+  else if (h === 'pennyw') { if (m.o) { p.pen[m.k] = 0; ev(G, { t: 'aunt', seat: p.seat, k: m.k, who: 0 }); give(G, p, m.o, true, 'A Penny\'s Worth'); } }
+  return null;
+}
+
 // ---------- the state machine ----------
 const hasQ = G => G.players.some(p => p.q);
 function adv(G) {
   for (let guard = 0; guard < 200; guard++) {
     if (G.phase === 'over') return;
     flushTubes(G);
-    if (G.phase === 'prep') { for (const p of G.players) if (!p.q) { /* nothing */ } if (hasQ(G)) return; G.phase = 'brew'; ev(G, { t: 'brew' }); lg(G, 'Everyone brews at once: draw, or stop.');
+    if (G.phase === 'prep') { for (const p of G.players) if (!p.q) { /* nothing */ } if (hasQ(G)) return; if (G.pre) { G.pre = false; startRound(G); continue; } G.phase = 'brew'; ev(G, { t: 'brew' }); lg(G, 'Everyone brews at once: draw, or stop.');
       for (const p of G.players) if (p.first) { const c = p.first; p.first = null; lg(G, nm(G, p) + ' starts with the ' + nameOf(ck(c)) + ' of yesterday.'); placeChip(G, p, c, 'first'); }   // green book 5
+      if (still(G)) for (const p of G.players) openUp(G, p);
       continue; }
     if (G.phase === 'brew') {
       for (const p of G.players) settle(G, p);
       if (!G.players.every(p => p.st === 'done')) return;
-      G.phase = 'eval'; G.ev = { step: 'start' }; G.rep = { round: G.round, logFrom: G.logN, logTo: 0 }; ev(G, { t: 'eval' }); continue;
+      G.phase = 'eval'; G.ev = { step: still(G) ? 'ess' : 'start' }; G.rep = { round: G.round, logFrom: G.logN, logTo: 0 }; ev(G, { t: 'eval' }); continue;
     }
     if (G.phase === 'eval') { if (G.players.some(p => p.q && p.q.h === 'tube')) return; const w = evalStep(G); flushTubes(G); if (w === 'wait' || G.players.some(p => p.q && p.q.h === 'tube')) return; continue; }
   }
@@ -695,6 +812,7 @@ function bestTie(G, cand) {
 function evalStep(G) {
   const E = G.ev, P = G.players, order = []; for (let i = 0; i < G.np; i++) order.push(P[(G.start + i) % G.np]);
   switch (E.step) {
+    case 'ess': return essStep(G, E, order);
     case 'start': {
       for (const p of P) {
         p.res = { vp0: p.vp, ru0: p.rubies, pos: lastPos(p), space: spaceOf(p), boom: p.boom, prot: p.prot, die: [], bought: [], mode: 'both', vp: 0, coins: 0, ruby: 0, white: whiteSum(p), chips: p.pot.length, pot: p.pot.map(ck) };
@@ -896,6 +1014,7 @@ function checkInvariants(G) {
   const add = (c, where) => { if (!c || !c.c) { e.push('bad chip in ' + where); return; } cnt[ck(c)] = (cnt[ck(c)] || 0) + 1; if (ids.has(c.i)) e.push('duplicate chip id ' + c.i + ' in ' + where); ids.add(c.i); };
   for (const p of G.players) {
     p.bag.forEach(c => add(c, 'bag')); p.pot.forEach(c => add(c, 'pot')); p.hold.forEach(c => add(c, 'hold')); p.side.forEach(c => add(c, 'side')); p.newChips.forEach(c => add(c, 'new'));
+    if (p.open) p.open.forEach(c => add(c, 'open'));
     if (p.pen) { p.aside.forEach(c => add(c, 'aside')); p.six.forEach(c => add(c, 'six')); if (p.first) add(p.first, 'first'); }
     if (p.vp < 0 || !Number.isInteger(p.vp)) e.push('vp ' + p.vp); if (p.rubies < 0 || !Number.isInteger(p.rubies)) e.push('rubies ' + p.rubies);
     if (p.droplet < 0 || p.droplet > LASTC) e.push('droplet ' + p.droplet); if (p.tube < 0 || p.tube >= D.TUBES.length || (p.tube && !G.opts.tubes)) e.push('tube ' + p.tube);
@@ -905,7 +1024,7 @@ function checkInvariants(G) {
   }
   const box = supplyOf(G);
   for (const k of Object.keys(box)) { const tot = (G.supply[k] || 0) + (cnt[k] || 0); if (tot !== box[k]) e.push('chip ' + k + ': supply ' + G.supply[k] + ' + play ' + (cnt[k] || 0) + ' != ' + box[k]); if (G.supply[k] < 0) e.push('negative supply ' + k); }
-  const pool = G.rule && G.rule.deck === 'day' ? D.FORTUNE.filter(f => f.kind === 'blue').length : D.FORTUNE.length;
+  const pool = cardsOf(G).length;
   if (G.fdeck.length + G.fdisc.length !== pool) e.push('fortune deck ' + (G.fdeck.length + G.fdisc.length));
   return e;
 }
@@ -927,6 +1046,7 @@ function render_game_to_text(G) {
 CF.tubeText = tubeText; CF.lastOf = lastOf; CF.newGame = newGame; CF.moves = moves; CF.apply = apply; CF.pending = pending; CF.sideToAct = sideToAct; CF.stripView = stripView; CF.score = score;
 CF.checkInvariants = checkInvariants; CF.render_game_to_text = render_game_to_text; CF.risk = risk;
 CF.whiteSum = whiteSum; CF.limitOf = limitOf; CF.spaceOf = spaceOf; CF.lastPos = lastPos; CF.startPos = startPos; CF.price = price; CF.bookOut = bookOut; CF.effOf = effOf; CF.nameOf = nameOf; CF.buyOptions = buyOptions; CF.buyList = buyList; CF.upgrades = upgrades; CF.moveOf = moveOf; CF.chipsOfValue = chipsOfValue;
+CF.cardsOf = cardsOf; CF.essenceOf = essenceOf; CF.glassLine = glassLine; CF.PAT = PAT; CF.backKeys = backKeys;
 CF.bookOf = bookOf; CF.valsOf = valsOf; CF.shopColors = shopColors; CF.supplyOf = supplyOf; CF.cOf = cOf; CF.vOf = vOf; CF.pcount = pcount; CF.goldPts = goldPts; CF.copyOf = copyOf; CF.rubyCost = rubyCost; CF.bowlSum = bowlSum;
 CF._ = { rnd, prnd, shuffleG, shuffleP, take, give, bagInsert, ev, lg, adv, startRound, placeChip, mkChip, ck, enterPost, evalStep, cleanup, rollDie, settle, putBack };
 if (typeof module === 'object' && module.exports) module.exports = CF;
