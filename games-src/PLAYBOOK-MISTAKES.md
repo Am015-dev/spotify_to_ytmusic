@@ -276,7 +276,7 @@ Hide the text: it must still look like people at a table.
 | | Value |
 |---|---|
 | Owner's phone (first) | 402x724, dpr 3, touch, Safari |
-| Owner's laptop (same weight, he uses both) | 2048x1085, dpr 1.25 |
+| Owner's laptop (same weight, he uses both) | 2048x1146 and 2048x1085, dpr 1.25 |
 | Must not break | 375x667 and 1366x768 |
 | Text | body 16, nothing under 14 on a phone; 16 on PC; contrast 4.5:1 |
 | Touch target / board piece | 44 px / 32 px |

@@ -1,6 +1,13 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
+## 22 Dec 17:45 UTC
+- Owner note 17:27 on Vinegrave's First game (half the box hidden, no aim, "UNPLAYABLE UNFAIR"): own worker since 17:38; the pair worker vinegrave + ochre was stopped, so OCHRE-HORIZON HAS NO
+  PUBLISH WORKER YET: start one at the next free place.
+- First-game button pressed in 13 games at 2048x1146 (17:42, first screen only): nearly empty table in eternal-decks and twin-thrones (their publish workers started BEFORE rule 2.3 changed:
+  check their result against it, else a short follow-up worker); redline-rally hides the engine; less in vale, tidewake, kaiten. Not pressed: perch, final-approach, hollowbough.
+- The owner's laptop window is 2048x1146 (his note), not 1085: test both.
+
 ## 22 Dec 17:36 UTC
 - Owner 17:28: "use all workers and speed up to publish". 17 publish workers started 17:34 (BRIEF-PUBLISH.md, all 28 games without another worker), plus gloamwar, hand-still, nebula-aces/thornbound = 20.
 - Their verdicts land in REVIEWS/publish/<slug>.md (READY or NOT READY) with two pictures each. READY games go on ONE page for the owner's look; the games he names are recorded
