@@ -1,0 +1,153 @@
+// ===== The rules book (shell/gx-rules.js). Content follows ../rules-notes.md; at most 90 words a page. Pictures are the game's own. =====
+(function(){
+const m=f=>'media/'+f+'.webp';
+const me=()=>G&&vs()>=0?fk(vs()):'heath';
+// a basic card as the hand shows it, without a game running
+const card=(f,k,w)=>{const b=DD.BASIC[k],fac=Object.keys(FK).find(x=>FK[x]===f);
+  return TBKit.card({faction:f,title:DD.BASICNAMES[fac][k],value:b.s,cost:null,type:ARCH_TYPE[b.ar]||'unit',typeLabel:ARCH_LBL[b.ar]||'Card',art:'c_'+f+'_'+k,img:'c_'+f+'_'+k,text:b.txt,tag:[b.v&&b.v+' vote'+(b.v>1?'s':''),b.l&&b.l+' lore'].filter(Boolean).join(' · ')||undefined},w||64)};
+const C=(k,f)=>()=>card(f||me(),k),road=n=>()=>TBKit.card(kcSpec(n),64),back=()=>TBKit.cardBack(me(),64),H=(k,a)=>()=>HP[k](a);
+const places=[0,1,2,3,4,5];
+const exClash=()=>{const pawn=(col,t)=>pawnSVG(col,t,56),num=(n,l)=>`<div style="text-align:center;font-weight:700;font-size:15px;color:#231a10">${l}<br><span style="font-size:34px;line-height:1.1">${n}</span></div>`,F=TBKit.FACTIONS;
+  return `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px;line-height:1.2"><div style="display:flex;align-items:center;gap:2px">${card('heath',7,84).outerHTML}<div>${pawn(F.heath.main,'+1')}<br>${pawn(F.heath.main,'+1')}</div></div>${num(7,'You')}${num(6,'Rival')}${card('lantern',9,84).outerHTML}</div>`};
+const PAGES=[
+ {id:'win',title:'How you win',blocks:[
+  ['line','Four factions compete for the throne over a fixed number of rounds.'],
+  ['row',m('icon-influence'),'Influence','Your score. The most Influence after the last round wins.'],
+  ['row',H('star'),'A tie','The holder of the Kingdom\'s Favour wins. If none of the tied players holds it, the one higher on the Order Track wins.'],
+  ['row',m('throne'),'Game length','Short is 4 rounds, standard is 5, extended is 6.'],
+  ['line','Reaching a score early does not end the game.']]},
+ {id:'round',title:'A round in steps',blocks:[
+  ['step','<b>New year.</b> Refill your hand. The Order Track is set. Skipped in round 1.'],
+  ['step','<b>[[bid|Bid]].</b> Everyone bids one hidden card.'],
+  ['step','<b>[[herald|Herald and cards]].</b> Place your Herald, then hide a card at each region.'],
+  ['step','<b>[[spring|Spring]].</b> Send Supporters and use Spring powers.'],
+  ['step','<b>[[clash|Clashes]].</b> Fight the three regions one by one.'],
+  ['step','<b>Autumn.</b> [[govern|Govern]] and [[journey|Journey]].'],
+  ['step','<b>[[winter|Winter]].</b> Clean up. A new round starts.']]},
+ {id:'bid',title:'Bidding',blocks:[
+  ['line','Everyone picks one hand card in secret. Its Strength is the bid. Highest first, each player does one of these:'],
+  ['row',road(1),'Take a Kingdom Card','Pick one of the four on the Great Road.'],
+  ['row',back,'Steal one','Only if your bid beats the Strength of the card under it. Its owner gets that card back.'],
+  ['row',C(3),'Keep your card','Take your bid back to your hand.'],
+  ['note','On a tie, the player higher on the Order Track goes first.']],size:[64,92]},
+ {id:'kingdom',title:'Kingdom Cards',blocks:[
+  ['row',road(1),'On your board','Your bid card is tucked under it. That card cannot fight. You may hold two.'],
+  ['row',road(2),'A third one','Replaces one you hold. The old one is thrown away and its card returns to you.'],
+  ['row',road(18),'Some go elsewhere','To your supply, a region or a place. The card says so.'],
+  ['line','Cards nobody takes slide along the Great Road. The oldest is thrown away, or two if nobody took one. Then new cards come.'],
+  ['note','There are 51: Purse, Veil and Bond.']],size:[64,92]},
+ {id:'herald',title:'Herald and hidden cards',blocks:[
+  ['row',H('herald'),'Your Herald','In turn order, put it on one of the six [[places|places]]. Everyone sees it, so it can bluff. Any number may share a place.'],
+  ['row',back,'Three hidden cards','Everyone secretly places one card at each region. You may look at your own.'],
+  ['row',H('hand'),'Short of cards','With fewer than three cards, you place yours before the others.'],
+  ['line','Your Herald pays only if you win its region and claim its place.']],size:[64,92]},
+ {id:'spring',title:'Supporters and Spring',blocks:[
+  ['row',H('supp'),'Supporters','You have five. In Spring, send any number to any regions.'],
+  ['row',H('swords'),'One strong Clash','Each adds 1 Strength in your first Clash in that region.'],
+  ['row',H('pass'),'Lost in Winter','Supporters on the map go to the Lost Pile. A [[govern|Bond Council]] can bring them back.'],
+  ['row',H('star'),'Powers','Spring is also the time for Spring [[factions|Tactics and Favour]] powers.']]},
+ {id:'clash',title:'A Clash',blocks:[
+  ['line','The player last on the Order Track sets which region fights first, second and third. Then, in each region:'],
+  ['step','<b>Reveal.</b> The hidden cards there turn face up. They are now Active.'],
+  ['step','<b>Day.</b> In turn order, use [[powers|Ambush, Retreat or Flank]].'],
+  ['step','<b>Night.</b> [[powers|Deadly]] cards strike.'],
+  ['step','<b>Count.</b> Card Strength, plus 1 per Supporter, plus bonuses.'],
+  ['step','<b>Claim.</b> The highest total wins and claims a [[places|place]].'],
+  ['note','See [[example|a worked Clash]] and [[tie|ties]].']]},
+ {id:'powers',title:'Day and Night powers',blocks:[
+  ['row',C(0),'Ambush','Add a hidden card from your hand to this Clash.'],
+  ['row',C(0),'Retreat','Take your cards here back to hand, and your Herald or Supporters back to your board.'],
+  ['row',C(7),'Flank','Move this card to a region that has not fought yet.'],
+  ['row',C(6),'Deadly','At Night, every rival Active card here is Eliminated. Two Deadly cards eliminate each other.'],
+  ['note','Eliminated cards go to the shared Lost Pile. Resilient ones go to your discard pile. Invulnerable ones stay.']],size:[64,92]},
+ {id:'tie',title:'A tied Clash',blocks:[
+  ['row',H('card','+1'),'One more card','Each tied player, in turn order, may add one hidden card or pass.'],
+  ['row',H('swords'),'A new Clash','If anyone adds a card, the tied players fight again. Only the new cards count.'],
+  ['row',H('pass'),'Nobody wins','If all pass, the region gives no reward this round.'],
+  ['note','Those who passed still take part in the new Clash. Earlier Supporters do not count again.']]},
+ {id:'places',title:'The six places',blocks:[
+  ['line','Two places each: North Reach, Crossroads, South Weald.'],
+  ['line','Win a region and pick one of its places. Take its Influence; the extra is optional.'],
+  ['table',[['Place','Pays','Extra'],
+    ['Bell Tower','+1','Govern with an Active or hand card. Other cards in that Council are discarded.'],
+    ['Standing Stones','+1','Journey with an Active or hand card.'],
+    ['Market Cross','+1','Claim the Favour disc.'],
+    ['Broken Shield','+2','Nothing else.'],
+    ['Wishing Well','+1','Up to three cards under your deck.'],
+    ['Ash Heap','+1','Draw up to three discards, then discard any.']]]]},
+ {id:'herald2',title:'The Herald reward',blocks:[
+  ['row',H('herald'),'Your Herald stands there','Claim that place and gain 1 extra Influence.'],
+  ['row',H('loc','1'),'Take from rivals','Also take 1 Influence from each rival whose Herald stands there.'],
+  ['row',H('pass'),'Not there','No Herald reward. A rival\'s Herald is safe if you claim the other place.'],
+  ['note','You can only take Influence a rival has. Nobody goes below zero.']]},
+ {id:'example',title:'One Clash',blocks:[
+  ['example',exClash,'The Crossroads. Your Otter Riders (5) and two Supporters. The rival has a Furnace Boss (6).'],
+  ['step','Your total is 5 + 1 + 1 = <b>7</b>. Theirs is 6. You win.'],
+  ['step','You claim the Broken Shield: <b>+2</b> Influence.'],
+  ['step','Your Herald is there: <b>+1</b>.'],
+  ['step','The rival Herald is there too: you take <b>1</b> from them.'],
+  ['line','You are 4 Influence richer. They are 1 poorer.']]},
+ {id:'govern',title:'Govern and Councils',blocks:[
+  ['line','Once each Autumn, move a hand card with votes into a Council. It stays there.'],
+  ['row',road(1),'Purse','With a Herald reward, you may remove your cards here: 1 Influence per vote.'],
+  ['row',road(18),'Veil','In Autumn, place one marker per vote on places. Four on one place: clear them and take its extra, without Influence.'],
+  ['row',road(35),'Bond','In Autumn, bring back one Supporter per vote from the map or Lost Pile. One more if you have most votes.']],size:[64,92]},
+ {id:'journey',title:'Journey and Lore',blocks:[
+  ['row',m('icon-lore'),'Journey','Once each Autumn, send away a hand card that shows Lore. Gain that much Lore.'],
+  ['row',C(9),'Where it goes','The Lost Pile. A Pathfinder card goes to your discard pile instead.'],
+  ['row',H('kc'),'Site of Power','Then buy your faction\'s cards with Lore. Cards with Strength go to your hand. HQ cards stay in front of you.'],
+  ['line','Lore you keep can be spent only when you next gain Lore. Bought them all? At the end, every 2 Lore becomes 1 Influence.']],size:[64,92]},
+ {id:'winter',title:'Rally, Deploy and Winter',blocks:[
+  ['row',C(1),'Rally (Autumn)','Return Active cards to your hand.'],
+  ['row',C(8),'Deploy (Autumn)','Put a hand card face up at any region, with that many tokens. It stays Active.'],
+  ['row',H('herald'),'Winter','Heralds go home. Supporters on the map go to the Lost Pile.'],
+  ['row',H('back'),'Active cards','They go to your discard pile. A card with tokens loses one and stays instead.'],
+  ['note','After the last round, the game ends and Influence is counted.']],size:[64,92]},
+ {id:'cards',title:'Reading your cards',blocks:[
+  ['example',()=>`<div style="padding:12px;display:flex;gap:12px;justify-content:center">${card(me(),7,120).outerHTML}${card(me(),13,120).outerHTML}</div>`,'Strength is top left. Votes and Lore are on the bottom line. Site of Power cards show their Lore cost top right.'],
+  ['table',[['Word','It means'],['Invulnerable','Cannot be Eliminated.'],['Resilient','If Eliminated, goes to your discard pile.'],['Pathfinder','Goes to your discard pile after a Journey.']]]]},
+ {id:'deck',title:'Your 14 basic cards',blocks:[
+  ['line','Every faction starts with the same 14, under its own names.'],
+  ['table',[['Card','Strength','Power'],['Ruse','0','Ambush or Retreat'],['Trader','0','Rally two cards'],['Four Followers','1 to 4','Invulnerable'],['Agent','5','Deadly, but a rival Follower Eliminates it'],['Cavalry','5','Flank'],['War machine','5','Deploy (1)'],['Four Captains','6 to 9','Pathfinder'],['Heir','10','Rallies itself. Starts in your hand']]]]},
+ {id:'hand',title:'Hand size and turn order',blocks:[
+  ['row',H('hand'),'Hand size','It starts at 6, and stays between 3 and 8. Extra cards go on top of your deck.'],
+  ['row',H('back'),'Empty deck','When you must draw, shuffle your discard pile into a new deck. Your hand size drops by one.'],
+  ['row',H('crown'),'Order Track','Each new year, most Influence goes first. Tied players swap their old places.'],
+  ['row',H('region','1st'),'Last place','Sets the order of the Clashes.'],
+  ['note','Cards in the Lost Pile are not shuffled back.']]},
+ {id:'setup',title:'Setting up',blocks:[
+  ['line','Two to four players. Choose a faction and a game length.'],
+  ['row',H('herald'),'Your pieces','One Herald and five Supporters.'],
+  ['row',C(13),'Your hand','The Heir and five cards from your deck.'],
+  ['row',H('kc'),'Your Site of Power','Five cards you can buy with Lore.'],
+  ['row',road(1),'The Great Road','Four Kingdom Cards, face up.'],
+  ['row',H('star'),'Favour disc','It waits on the Market Cross.'],
+  ['note','The first Order Track is random. Clear the first game with the guide.']],size:[64,92]},
+ {id:'special',title:'Special cases',blocks:[
+  ['heading','Card text wins'],['line','If a card says otherwise, follow the card.'],
+  ['heading','Same moment'],['line','Effects that clash are used in turn order.'],
+  ['heading','Who is Active'],['line','Only face-up cards at a region. Cards in hand, under Kingdom Cards or in Councils are not.'],
+  ['heading','Story mode'],['line','A stop may change a rule. The stop tells you before you start.']]},
+ {id:'factions',title:'The four factions',size:[72,72],blocks:[
+  ...FIDS.map(f=>['row',m('emblem-'+f),DD.FNAME[f],DD.FAVOUR[f].nm+': '+DD.FAVOUR[f].txt])]},
+ {id:'favour',title:'Tactics and Favour',blocks:[
+  ['line','Every faction has its own [[factions|Favour power]], four Tactics and Site of Power cards.'],
+  ['row',H('star'),'Kingdom\'s Favour','Claim the disc at the Market Cross, even from a rival. While you hold it, use your faction\'s Favour power.'],
+  ['row',H('loc','3'),'Three uses','Then it returns to the Market Cross. Claiming it again restores three.'],
+  ['row',m('icon-pledge'),'Tactics','Your four special powers. Most work once a game. Tap Powers to see which can act now.']]},
+ {id:'screen',title:'On this screen',blocks:[
+  ['row',H('tap'),'Details','Tap a place or a region\'s card slots.'],
+  ['row',road(1),'Great Road and Councils','Tap a Council or the Favour chip.'],
+  ['row',C(13),'Your cards','Tap a card in your hand for a large view and its actions.'],
+  ['row',H('crown'),'Seven steps','The dots in the top bar show where the round is.'],
+  ['row',H('star'),'Suggestion','The gold button is what a strong computer player would do. The line above says why.'],
+  ['note','Underlined words explain themselves when tapped.']],size:[56,80]},
+ {id:'about',title:'About this version',blocks:[
+  ['line','Every place, Council, faction card and Kingdom Card has the published function and numbers.'],
+  ['line','The names, sentences and pictures are our own.'],
+  ['line','Our own reading, where nothing is public: a starting hand of 6, what the trait icons mean, and that Reed Ambush counts as a steal.'],
+  ['line','Not included: a solo mode against a dummy, and the advanced setup. Play alone against computer players instead.'],
+  ['note','Credits for fonts, art and music are in the Menu.']]}];
+GXR.init({key:'thornbound',title:'How to play',pages:PAGES,opens:'[data-a="rules"]',drawer:'rulesd',onClose:()=>pump(),
+  colors:{paper:'#fbf4df',ink:'#231a10',soft:'#55412a',line:'#d8c596',head:'#5a1626',headInk:'#fff3c4',go:'#e8c867',goInk:'#231a10',tile:'#eadcb4'}});
+})();
