@@ -33,23 +33,25 @@ The "normal" computer in seat 0 stands in for an average player, with Osk's char
 
 | Voyage | On: Easy | Medium | Hard | Off: Easy | Medium | Hard |
 |---|---|---|---|---|---|---|
-| 1 First Light | 88 | 85 | 63 | – | – | – |
-| 2 Something Below | 86 | 82 | 60 | – | – | – |
-| 3 The Toll Boats | 82 | 73 | 50 | – | – | – |
-| 4 Night Watch | 91 | 77 | 50 | – | – | – |
-| 5 Harrow's Toll | 84 | 72 | 53 | – | – | – |
-| 6 Powder and Shot | 86 | 77 | 58 | 83 | 71 | 39 |
-| 7 The Patrol | 81 | 75 | 48 | 82 | 78 | 51 |
-| 8 The Loose Gate | 78 | 64 | 46 | 76 | 48 | 32 |
-| 9 Side by Side | 84 | 66 | 42 | 87 | 61 | 43 |
-| 10 The Riftwright | 82 | 62 | 46 | 84 | 70 | 50 |
-| 11 The Great Wave | 77 | 60 | 45 | 82 | 67 | 42 |
-| 12 Running Before It | 78 | 58 | 36 | 87 | 70 | 47 |
-| 13 The Maelstrom | 75 | 63 | 36 | 79 | 60 | 39 |
-| 14 The Flame Alone | 83 | 55 | 32 | 84 | 74 | 48 |
-| 15 Harrow's Grudge | 77 | 57 | 36 | 80 | 65 | 40 |
-| 16 Five Sails | 64 | 50 | 29 | 72 | 52 | 28 |
-| 17 Sabel's Way | 76 | 48 | 28 | 68 | 52 | 33 |
-| 18 All the Deep | 72 | 47 | 32 | 75 | 52 | 31 |
-| 19 The Last Night | 64 | 49 | 34 | 69 | 62 | 42 |
-| 20 The Admiral | 64 | 47 | 20 | 73 | 49 | 26 |
+| 1 First Light | 88 | 85 | 47 | – | – | – |
+| 2 Something Below | 86 | 82 | 50 | – | – | – |
+| 3 The Toll Boats | 82 | 73 | 44 | – | – | – |
+| 4 Night Watch | 91 | 77 | 33 | – | – | – |
+| 5 Harrow's Toll | 84 | 72 | 38 | – | – | – |
+| 6 Powder and Shot | 86 | 77 | 59 | 83 | 71 | 41 |
+| 7 The Patrol | 81 | 75 | 31 | 82 | 78 | 30 |
+| 8 The Loose Gate | 78 | 64 | 39 | 76 | 48 | 29 |
+| 9 Side by Side | 84 | 66 | 39 | 87 | 61 | 40 |
+| 10 The Riftwright | 82 | 62 | 38 | 84 | 70 | 45 |
+| 11 The Great Wave | 77 | 60 | 40 | 82 | 67 | 33 |
+| 12 Running Before It | 78 | 58 | 27 | 87 | 70 | 31 |
+| 13 The Maelstrom | 75 | 63 | 29 | 79 | 60 | 31 |
+| 14 The Flame Alone | 83 | 55 | 20 | 84 | 74 | 34 |
+| 15 Harrow's Grudge | 77 | 57 | 28 | 80 | 65 | 31 |
+| 16 Five Sails | 64 | 50 | 22 | 72 | 52 | 25 |
+| 17 Sabel's Way | 76 | 48 | 30 | 68 | 52 | 32 |
+| 18 All the Deep | 72 | 47 | 29 | 75 | 52 | 29 |
+| 19 The Last Night | 64 | 49 | 27 | 69 | 62 | 34 |
+| 20 The Admiral | 64 | 47 | 20 | 73 | 49 | 22 |
+
+Hard was tuned again on 22 Dec (before: 63 falling to 20): the rivals make almost no mistakes, the lonely nights are longer, and there is no Hint. Voyages 2 and 6 stay near 50 and 60 because they are duels, and on 6 you hold the only cannon at the start.

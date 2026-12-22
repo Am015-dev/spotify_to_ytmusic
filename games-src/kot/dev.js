@@ -48,4 +48,4 @@
   };
 })();
 // the one and only first draw of the title: every game script (tutor.js, campaign.js, paint.js ...) has run by now
-TITLE_READY=true;render();
+TITLE_READY=true;tutMenus();render();

@@ -10,7 +10,7 @@ async function mk(b, seedDone) {
   await ctx.route('**/*', r => new URL(r.request().url()).host === 'gns.test' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : r.abort());
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|favicon/.test(m.text())) errs.push(m.text().slice(0, 140)); });
   await p.goto('https://gns.test/?phone=1'); await sleep(700);
-  await p.evaluate(done => { try { localStorage.clear(); if (done) localStorage.setItem('gxt-kaiten-kitchen', JSON.stringify({ done: true })); } catch (e) { } }, seedDone); await p.reload(); await sleep(900);
+  await p.evaluate(done => { try { localStorage.clear(); localStorage.setItem('kk_seen', '1'); if (done) localStorage.setItem('gxt-kaiten-kitchen', JSON.stringify({ done: true })); } catch (e) { } }, seedDone); await p.reload(); await sleep(900);
   return { ctx, p, errs };
 }
 // tap the first element matching sel that is visible AND uncovered at its centre; returns false when none

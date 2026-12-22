@@ -120,3 +120,12 @@ document.addEventListener('click',e=>{if(!G||!e.target.closest)return;if(e.targe
   if(me<0||!P(me))return;const m=e.target.closest('.mine .lv,.mine .bfstr');if(m)rdTip(m,m.classList.contains('lv')?`Gold coin: you are level ${P(me).lvl} of ${R.WIN}.`:`Blue shield: strength ${pStr(P(me))} = level ${P(me).lvl} + items ${itemBonus(P(me))}.`)});
 // ---- the same pieces, explained at the top of the rules ----
 const p2Legend=()=>`<h3>The pieces</h3><ul class="p2leg"><li><b class="tkc">3</b><span>Gold coin: a hero’s level.</span></li><li><b class="tks">5</b><span>Blue shield: a hero’s strength, or what an item adds to it.</span></li><li><b class="tks mon">8</b><span>Red shield: a monster’s strength, or what a boost adds.</span></li><li>${p2Die(5)}<span>Die: roll 5 or more to run away.</span></li></ul>`;
+// ---- the rivals' worn cards lie on the table in front of them (laptop only: on a phone the rivals' panels show them) ----
+function matHTML(p){const sid=steedId(p),rs=races(p),tr=rs.filter(r=>r!=='human'||rs.length>1).concat(classes(p)),T=[];const add=(id,on)=>{if(id!=null)T.push({id,on})};
+  p.race.forEach(id=>add(id,true));p.cls.forEach(id=>add(id,true));add(p.half,true);add(p.sup,true);add(sid,(p.eq.find(e=>e.id===sid)||{on:true}).on);add(p.hire,true);p.eq.filter(e=>e.id!==sid).forEach(e=>add(e.id,e.on));p.curse.forEach(id=>add(id,true));
+  const tile=({id,on})=>{const c=cd(id),b=(c.t==='monster'?c.tr:c.b)||0,off=on===false;return `<button class="rmt${c.x3?' x3 x-'+c.x3:''}${off?' off':''}" data-card="${id}" title="${esc(c.n)}: ${esc(c.x||'')}" aria-label="${esc(c.n)}${b>0?', strength +'+b:''}${off?', not worn':''}"><span class="gth">${svgArt(c,c.k)}</span>${b>0?`<b>+${b}</b>`:''}<i>${esc(c.n)}</i></button>`};
+  return `<section class="rmat${T.length>4?' many':''}" data-opp="${p.i}" role="button" tabindex="0" style="--c:${PCOL[p.i]}" aria-label="${esc(p.nm)}, level ${p.lvl}, ${T.length} in play. Tap for their panel.">`+
+    `<div class="rmh"><b>${esc(p.nm.split(/[ ,]/)[0])}</b> <span>Level ${p.lvl}${tr.map(r=>' · '+esc(TRAITNAME[r]||r)).join('')}</span></div>`+
+    `<div class="rmc">${T.length?T.map(tile).join(''):'<span class="rme">Nothing in play yet</span>'}</div></section>`}
+function matsHTML(me){if(!G||phOn())return '';const cols={l:[],r:[]};G.pl.filter(p=>p.i!==me&&!p.gone).forEach((p,k,a)=>cols[(k+(a.length>4?1:0))%2?'r':'l'].push(matHTML(p)));
+  return `<div class="rmats l${cols.l.length>1?' two':''}">${cols.l.join('')}</div><div class="rmats r${cols.r.length>1?' two':''}">${cols.r.join('')}</div>`}

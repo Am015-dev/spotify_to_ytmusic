@@ -6,11 +6,13 @@ const fingerSVG = '<svg viewBox="0 0 48 62" width="100%" height="100%"><path d="
 // ---- the small buttons on the belt's label row (portrait phones: the dock is gone)
 function renderLabActs() {
   const la = $('#labacts'); if (!la) return;
-  const v = viewSeat(), can = ppMode() && G && v >= 0 && canPick();
-  const n = UI.sel.length, sig = [can ? 1 : 0, n, UI.twin ? 1 : 0, UI.prefs.grab1 === false ? 1 : 0].join();
+  const v = viewSeat(), can = !document.documentElement.classList.contains('ph-l') && G && v >= 0 && canPick();
+  const n = UI.sel.length, sig = [can ? 1 : 0, n, UI.twin ? 1 : 0, UI.prefs.grab1 === false ? 1 : 0, UI.again ? 1 : 0, canUndo() ? 1 : 0].join();
   if (la.dataset.sg === sig) return; la.dataset.sg = sig; la.replaceChildren();
   if (!can) return;
-  if (n && (UI.prefs.grab1 === false || n === 2)) la.appendChild(h('button.lbtn.go', { 'data-a': 'serve', type: 'button' }, n === 2 ? 'Serve both' : 'Serve'));
+  if (n && (UI.prefs.grab1 === false || n === 2)) { la.appendChild(h('button.lbtn.go', { 'data-a': 'serve', type: 'button' }, n === 2 ? 'Serve both' : 'Serve')); return; }
+  if (canUndo()) la.appendChild(h('button.lbtn', { 'data-a': 'undo', type: 'button', 'aria-label': 'Undo: take my last dish back' }, 'Undo'));
+  if (UI.again) la.appendChild(h('button.lbtn', { 'data-a': 'replay', type: 'button', 'aria-label': 'Show the last picks again' }, 'Again'));
 }
 // ---- after every render: place the ghost finger and the tip bubble on the board
 let fxQ = 0;
@@ -122,57 +124,81 @@ function anim(el, kf, o) { if (!el.animate || pxRM()) return Promise.resolve(); 
 // ---- the reveal stage: every diner's covered dish in a row in the middle of the table, a drum roll, all covers up at once
 function stageOK() { return !!$('#tbl') && !!document.body.animate; }
 function stageClear() { const s = $('#stage'); if (s) s.remove(); UI.cur = null; }
-const cap1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+const dishName = k => ICONS[k] ? ICONS[k] + (ICONS[k] === 1 ? ' Roll' : ' Rolls') : TY[k].name;
 const signed = d => (d > 0 ? '+' : '\u2212') + Math.abs(d);
-const whyOf = l => l ? l.why.map(w => w.replace(/^[+\u2212]\d+ /, '')).join(' and ') : '';
-function revealCaption(sd, l, d) {
-  const me = sd === viewSeat(), nm = me ? 'You' : pname(sd), why = whyOf(l);
-  return nm + '|' + nm + (me ? ' serve ' : ' serves ') + (l ? l.served : 'a dish') + (d ? ': ' + signed(d) + (why ? ', ' + why : '') : '') + '.';
+const gapPop = async (s, k, d) => { const e = trayEl(s, k); if (e) await tallyPop(signed(d), e, chipOf(s), d < 0 ? 'neg' : ''); };
+// one line for a revealed dish: who took it, what it scores now and why, or what it is building towards
+function revealLine(s, pk, d, t1) {
+  const me = s === viewSeat() && !hotSeat(), nm = me ? 'You' : pname(s), c = KK.tableCounts(t1[s]), k = pk.cards[0].key, n = pk.cards.length;
+  const what = pk.cards.map(x => dishName(x.key) + (NIG[x.key] && x.w >= 0 ? ' on Fire Paste' : '')).join(' and ');
+  let why = '';
+  if (n === 1) {
+    if (k === 'tempura') why = d ? 'a pair' : 'a second one makes 5';
+    else if (k === 'sashimi') why = d ? 'a set of three' : c.sashimi % 3 + ' of 3';
+    else if (k === 'dumpling') why = c.dumpling > 1 ? 'bun number ' + c.dumpling : '';
+    else if (ICONS[k]) why = d > 0 ? makiRank(liveScores(t1).map(r => r.icons))[s].rank === 1 ? 'most rolls' : 'second on rolls' : 'still not enough rolls';
+    else if (k === 'wasabi') why = 'the next nigiri triples'; else if (k === 'chop') why = 'two dishes on a later turn'; else if (k === 'pudding') why = 'it counts at the end';
+  }
+  return nm + '|' + nm + (me ? ' take ' : ' takes ') + what + ': ' + (d ? signed(d) + (why ? ', ' + why : '') : why || 'no points yet') + '.';
 }
-// The reveal plays in the hand's place, so every tray stays in view. ONE diner at a time: their covered dish, the cover lifts, what it scores
-// in words, then the dish travels to their tray and their score changes. Only then the next diner. A tap hurries the current step.
+// The reveal plays in the hand's place, so every tray stays in view. Like at a table, everybody turns their pick over at the same moment; then one dish after
+// the other goes to its diner: ring, one line, the dish travels, the score changes, rest. A tap hurries. What the rivals changed stays ringed until my move.
 async function stageReveal(picks, tok, before, after) {
   stageClear();
-  const bd = $('#bd'), bw = $('#beltw'), f = focusSeat(), np = picks.length, done = new Set(), partial = () => before.map((t, i) => done.has(i) ? after[i] : t);
-  const B = bd.getBoundingClientRect(), Z = bw.getBoundingClientRect(), st = h('div#stage', { 'aria-label': 'Reveal' });
-  st.style.top = Math.round(Z.top - B.top) + 'px'; st.style.height = Math.round(B.bottom - Z.top) + 'px'; bd.appendChild(st);
-  if (PX.on) for (const o of [...PX.objs.values()]) if (o.kind === 'card' && o.detached) pxKill(o);   // your dish is on the stage now
-  const SH = Z.height, big = Math.max(56, Math.min(isPh() ? 150 : 170, Math.floor((SH - 24) / 1.4)));
-  for (let k = 0; k < np; k++) {
-    const s = (f + k) % np, pk = picks.find(p => p.seat === s); if (!pk) continue;
-    UI.fast = false; UI.cur = s; if (UI.fz.slots) UI.fz.slots[s] = { mode: 'gone' }; render();
-    // what THIS dish changes, with the trays as they stand right now
-    const t0 = partial(); done.add(s); const t1 = partial(), news = buildNews(t0, t1, [pk], UI.fz.scoring);
-    const n = pk.cards.length, cw = n > 1 ? Math.min(big, Math.floor(B.width * .27)) : big, l = news.lines[0], d = l.d;
-    const host = h('div.shost'); host.style.width = (n > 1 ? cw * 2 + 4 : cw) + 'px'; host.style.height = Math.round(cw * 1.4) + 'px';
-    pk.cards.forEach(c => { const e = h('div.sdish'); e.style.width = cw + 'px'; e.style.height = Math.round(cw * 1.4) + 'px'; e.appendChild(cardNode(c.key, cw)); host.appendChild(e); });
-    const av = h('div.sav'); av.appendChild(avN(s, 96));
-    const side = h('div.sside', h('div.snm', av, h('span', pname(s))));
-    const pod = h('div.pod.cur' + (s === viewSeat() ? '.me' : ''), { style: '--pc:' + pcol(s).c }, host, side);
-    st.replaceChildren(pod);
-    if (s !== viewSeat() || hotSeat()) { const cover = KIT.clocheOn(host); say(pname(s) + '|' + pname(s) + ' serves \u2026'); await hold(400); if (tok !== UI.seq) return stageClear(); snd('cloche'); cover.lift({ delay: 0 }); }   // no cover on your own dish: you know it
-    say(revealCaption(s, l, d));
-    const why = whyOf(l);
-    side.appendChild(h('div.sgain' + (d < 0 ? '.neg' : d === 0 ? '.z' : ''), d ? signed(d) + (Math.abs(d) === 1 ? ' point' : ' points') : 'No points yet', d && why ? h('small', cap1(why)) : !d && l && l.notes[0] ? h('small', cap1(l.notes[0])) : null));
-    pod.classList.add('done'); if (d > 0) snd('coin', { vol: .5 });
-    await hold(1300); if (tok !== UI.seq) return stageClear();
-    // the dish travels to its diner's tray
+  const bd = $('#bd'), bw = $('#beltw'), f = focusSeat(), v = viewSeat(), done = new Set(), partial = () => before.map((t, i) => done.has(i) ? after[i] : t);
+  const B = bd.getBoundingClientRect(), Z = bw.getBoundingClientRect(), st = h('div#stage', { 'aria-label': 'Reveal' }), row = h('div.srow');
+  st.style.top = Math.round(Z.top - B.top) + 'px'; st.style.height = Math.round(B.bottom - Z.top) + 'px'; st.appendChild(row); bd.appendChild(st);
+  if (PX.on) for (const o of [...PX.objs.values()]) if (o.kind === 'card' && o.detached) pxKill(o);
+  const order = []; for (let k = 0; k < G.np; k++) { const pk = picks.find(p => p.seat === (f + k) % G.np); if (pk) order.push(pk); }
+  const nd = order.reduce((a, p) => a + p.cards.length, 0), cw = Math.max(44, Math.min(isPh() ? 120 : 150, Z.height - 124, Math.floor((B.width - 24 - 14 * order.length) / nd) - 4));
+  const pods = order.map(pk => {
+    const s = pk.seat, host = h('div.shost'), av = h('div.sav'); av.appendChild(avN(s, 96)); host.style.width = pk.cards.length * (cw + 4) - 4 + 'px'; host.style.height = cw + 'px';
+    pk.cards.forEach(c => { const e = h('div.sdish'); e.style.width = e.style.height = cw + 'px'; e.appendChild(plateN(c.key, cw)); host.appendChild(e); });
+    const pod = h('div.pod' + (s === v ? '.me' : ''), { style: '--pc:' + pcol(s).c }, h('div.snm', av, h('span', s === v && !hotSeat() ? 'You' : pname(s))), host, h('div.slab', pk.cards.map(c => dishName(c.key)).join(' + '))); row.appendChild(pod);
+    return { s, pk, pod, host, cover: s === v && !hotSeat() ? null : KIT.clocheOn(host) };
+  });
+  UI.fast = false; if (UI.fz.slots) UI.fz.slots = UI.fz.slots.map(() => ({ mode: 'gone' })); render();
+  const mine = pods.find(p => !p.cover), at = UI.pickAt; UI.pickAt = null;
+  if (mine) {   // my dish comes from where I took it
+    mine.pod.classList.add('done'); const r = mine.host.getBoundingClientRect();
+    if (at && at.width) await anim(mine.host, [{ transform: 'translate(' + (at.left + at.width / 2 - r.left - r.width / 2) + 'px,' + (at.top + at.height / 2 - r.top - r.height / 2) + 'px) scale(' + at.width / cw + ')' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,.1,.2,1)' });
+  }
+  if (pods.some(p => p.cover)) { await hold(300); if (tok !== UI.seq) return stageClear(); snd('cloche'); for (const p of pods) if (p.cover) { p.cover.lift({ delay: 0 }); p.pod.classList.add('done'); } await hold(700); }
+  const chg = new Set();
+  for (const { s, pk, pod, host } of pods) {
+    if (tok !== UI.seq) return stageClear(); UI.fast = false; markCur(s); pod.classList.add('cur');
+    const t0 = partial(); done.add(s); const t1 = partial(), a = liveScores(t0), b = liveScores(t1), d = b[s].total - a[s].total, me = s === v && !hotSeat();
+    // the roll race can also take points from (or give points to) somebody else: say it, never let a score change in silence
+    const others = b.map((x, i) => ({ i, d: x.total - a[i].total, was: a[i].maki, now: x.maki })).filter(x => x.i !== s && x.d);
+    let line = revealLine(s, pk, d, t1); if (me && fgOn() && FG.note) line += ' ' + FG.note; if (me) FG.note = '';
+    const rest = others.filter(x => x.i !== v || hotSeat()); if (rest.length) line = line.replace(/\.$/, '') + '. ' + rest.map(x => pname(x.i) + ' ' + signed(x.d)).join(', ') + '.';
+    say(line); await hold(me ? 250 : 450); if (tok !== UI.seq) return stageClear();
     const ctr = document.querySelector('.seat[data-seat="' + s + '"] .ctr'), to = ctr && ctr.getBoundingClientRect(), fr = host.getBoundingClientRect(), pd = ctr ? parseFloat(getComputedStyle(ctr).getPropertyValue('--pd')) || 44 : 44;
     if (to && to.width) {
-      const cx = to.left + to.width / 2, cy = to.top + to.height / 2, sc = pd / cw;
+      const g = ctr.querySelector('.grp[data-k="' + keyOfCard(pk.cards[0]) + '"]'), gr = g && g.getBoundingClientRect(), cx = gr ? gr.right - pd / 2 : Math.min(to.right - pd, [...ctr.querySelectorAll('.grp:not(.shelf)')].reduce((x, e) => Math.max(x, e.getBoundingClientRect().right), to.left) + pd * .7), cy = gr ? gr.top + pd / 2 : to.top + to.height / 2, sc = pd / cw;
       const fl = h('div.flyc.serve'); fl.style.cssText = 'left:' + fr.left + 'px;top:' + fr.top + 'px;width:' + fr.width + 'px;height:' + fr.height + 'px;display:flex;gap:4px';
       pk.cards.forEach(c => { const e = h('div'); e.style.width = cw + 'px'; e.appendChild(plateN(c.key, cw)); fl.appendChild(e); }); document.body.appendChild(fl); host.style.visibility = 'hidden';
       await anim(fl, [{ transform: 'none' }, { transform: 'translate(' + (cx - fr.left - fr.width / 2) + 'px,' + (cy - fr.top - cw / 2) + 'px) scale(' + sc + ')' }], { duration: 500, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both' });
-      fl.remove(); if (tok !== UI.seq) return stageClear();
+      fl.remove(); PX.nServe = (PX.nServe || 0) + 1; if (tok !== UI.seq) return stageClear();
       if (PX.on) PX.landFrom = { x: cx - B.left - pd / 2, y: cy - B.top - pd / 2, w: pd, h: pd * 1.4 };
     }
     UI.fz.tables = t1; UI.land = new Set(pk.cards.map(c => s + '|' + keyOfCard(c)));
-    render(); snd('clink'); await hold(300); if (tok !== UI.seq) return stageClear();
+    if (!me) pk.cards.forEach(c => chg.add(s + '|' + keyOfCard(c))); UI.chg = new Set(chg);
+    render(); snd(d > 0 ? 'coin' : 'clink', { vol: .6 }); others.forEach(x => gapPop(x.i, 'roll', x.d));
+    await hold(me ? 600 : 1500); if (tok !== UI.seq) return stageClear();
+    const hit = !me && others.find(x => x.i === v && !hotSeat());
+    if (hit) { chg.add(v + '|roll'); UI.chg = new Set(chg); render(); say('You|' + pname(s) + ' changed the roll race: your +' + hit.was + ' is now ' + (hit.now ? '+' + hit.now : '0') + '.'); await hold(1500); if (tok !== UI.seq) return stageClear(); }
+    pod.classList.remove('cur');
+    if (!me && UI.prefs.waitTap && v >= 0 && !hotSeat() && !NET.on) { await tapToGoOn(st, tok); if (tok !== UI.seq) return stageClear(); }
   }
-  // the rivals' dishes are on their trays: the table waits for a tap (Menu > Speed > Fast plays on by itself)
-  if (picks.some(p => p.seat !== viewSeat()) && viewSeat() >= 0 && !hotSeat() && !NET.on && UI.mode !== 'tutorial' && AIDELAY > 150 && !(window.GXST && GXST.active())) await tapToGoOn(st, tok);
-  if (tok !== UI.seq) return stageClear();
   markCur(null);
+}
+// "Again": the rivals' last picks once more, from the table as it was; nothing in the game changes
+async function replayReveal() {
+  const R = UI.again, v = viewSeat(); if (!R || !canPick() || !stageOK()) return; const tok = UI.seq; closePop(); clearTimeout(UI.tm);
+  UI.sel = []; UI.twin = false; UI.busy = true; UI.fz = { tables: R.before.map((t, s) => s === v ? R.after[s] : t), slots: null, hand: G.players[v].hand.slice(), backN: 0, pudSub: new Array(G.np).fill(0) };
+  try { render(); await stageReveal(R.picks.filter(p => p.seat !== v), tok, UI.fz.tables, R.after); } catch (e) { console.error(e); }
+  if (tok !== UI.seq) return; stageClear(); UI.fz = null; UI.busy = false; render(); schedule();
 }
 // a tap anywhere goes on; the top bar, menus and drawers keep working while the table waits
 function tapToGoOn(st, tok) {
@@ -197,7 +223,7 @@ async function passAlong(sizes) {
   UI.fast = false; snd('pass');
   if (PX.on) for (const o of [...PX.objs.values()]) if (o.kind === 'card' && !o.detached) pxKill(o);
   belt.style.visibility = 'hidden';
-  say('Hands pass|' + (me ? 'You pass ' + dishes(cnt(f)) + ' to ' + pname(nx) + '.' : 'Every hand moves one diner on.'));
+  say('Hands pass|' + (!me ? 'Every hand moves one diner on.' : np === 2 ? 'You and ' + pname(nx) + ' swap hands.' : 'Yours goes to ' + pname(nx) + ', ' + pname(pv) + '\u2019s comes to you.'));
   const to = avR(nx), from = avR(pv), jobs = [];
   cards.forEach((b, k) => {
     const r = b.getBoundingClientRect(), id = b.dataset.id, c = h('div.flyc.pass'); c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
@@ -209,28 +235,19 @@ async function passAlong(sizes) {
     if (s === f || s === pv && me) continue; const a = avR(s), b = avR((s + 1) % np); if (!a || !b) continue; const w = 40;
     jobs.push(anim(packet(w, cnt(s)), [{ transform: at(a, w), opacity: 1 }, { transform: at(b, w), opacity: 1, offset: .92 }, { transform: at(b, w), opacity: 0 }], { duration: D1, easing: 'ease-in-out', fill: 'both' }));
   }
-  await Promise.all(jobs); keep.splice(0).forEach(e => e.remove()); await hold(400);
-  if (!me || !from || np < 2) return;
-  UI.fast = false; say('Hands pass|' + pname(pv) + ' passes ' + dishes(cnt(pv)) + ' to you.');
-  const w = Math.min(120, Math.round(bw.height * .5)), mid = { x: bw.left + bw.width / 2, y: bw.top + bw.height / 2 };
-  await anim(packet(w, cnt(pv)), [{ transform: at(from, w, .35) }, { transform: at(mid, w) }], { duration: D1, easing: 'cubic-bezier(.3,.1,.2,1)', fill: 'both' });
-  if (pxRM()) { const e = keep[keep.length - 1]; if (e) e.style.transform = at(mid, w); }
-  await hold(450);
+  if (me && from && np > 1) {   // at the same time the previous diner's hand comes to me
+    const w = Math.min(120, Math.round(bw.height * .5)), mid = { x: bw.left + bw.width / 2, y: bw.top + bw.height / 2 };
+    jobs.push(anim(packet(w, cnt(pv)), [{ transform: at(from, w, .35) }, { transform: at(mid, w) }], { duration: D1, easing: 'cubic-bezier(.3,.1,.2,1)', delay: 250 * sp, fill: 'both' }));
+    if (pxRM()) keep[keep.length - 1].style.transform = at(mid, w);
+  }
+  await Promise.all(jobs); await hold(350);
 }
 function passDone() {
   const b = $('#belt'); if (b) b.style.visibility = '';
   if (UI.passKeep) { const k = UI.passKeep; UI.passKeep = null; setTimeout(() => k.forEach(e => e.remove()), 120); }
 }
-// ---- the guide card: a portrait and two short lines (the tutorial reaction beats, the quick game opening, the result)
+// ---- a portrait disc (the Goal card, the result)
 function portraitEl(who, px) {
   const w = who || ST.guide, el = h('span.kkport', { style: 'width:' + px + 'px;height:' + px + 'px;background:' + w.color }, h('i', w.name.replace(/^Auntie /, '').charAt(0)));
   const im = new Image(); im.alt = ''; im.src = MEDIA + w.portrait; im.onload = () => { el.appendChild(im); }; return el;
 }
-function guideSay(text, ms, who) {
-  let g = $('#kkguide'); if (!g) { g = h('div#kkguide', { role: 'status', 'aria-live': 'polite' }); document.body.appendChild(g); }
-  clearTimeout(guideSay.t); g.replaceChildren(portraitEl(who, 40), h('div.kgt', h('b', (who || ST.guide).name), h('span', text))); g.classList.remove('on'); void g.offsetWidth; g.classList.add('on');
-  guideSay.t = setTimeout(() => g.classList.remove('on'), ms || 3200);
-}
-function guideHide() { const g = $('#kkguide'); if (g) g.classList.remove('on'); }
-// the tutorial bubble gets the guide's portrait (code-drawn disc, painted portrait on top when the file is there)
-new MutationObserver(() => { const b = document.querySelector('.gxt-bub'); if (b && !b.querySelector('.kkport')) b.insertBefore(portraitEl(null, 40), b.firstChild); }).observe(document.body, { childList: true, subtree: true });

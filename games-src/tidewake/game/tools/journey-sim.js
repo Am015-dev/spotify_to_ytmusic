@@ -19,6 +19,6 @@ if(process.env.TUNE){V.VOYAGES.forEach((v,vi)=>{if(vi%pn!==pt||only&&!only.inclu
     v[f][L]=best.x;(out[f]=out[f]||[]).push(best.x);(out.r=out.r||[]).push(best.r);(out.goal=out.goal||[]).push(Math.round(T))}
   console.log(JSON.stringify(out))});process.exit(bad?1:0)}
 V.VOYAGES.forEach((v,vi)=>{if(vi%pn!==pt||only&&!only.includes(v.id))return;const r={id:v.id};
-  for(const on of which==='both'?[1,0]:[which==='on'?1:0]){if(!on&&!v.ex)continue;r[on?'on':'off']=[0,1,2].map(L=>rate(v,vi,L,on,N,900001))}
+  for(const on of which==='both'?[1,0]:[which==='on'?1:0]){if(!on&&!v.ex)continue;r[on?'on':'off']=(process.env.LV?[+process.env.LV]:[0,1,2]).map(L=>rate(v,vi,L,on,N,900001))}
   console.log(JSON.stringify(r))});
 if(bad){console.error('BAD',bad);process.exit(1)}

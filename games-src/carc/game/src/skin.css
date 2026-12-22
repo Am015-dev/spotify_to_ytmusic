@@ -499,3 +499,8 @@ html.sk #modal .card .btn.big{background-color:#a8431f}
 #status:empty{display:none!important}
 /* the camera is moved by script: a blanket transition rule must not make it lag behind its own numbers */
 #world,#ov>*:not(.pop):not(.homing){transition:none!important}
+
+/* wide screens: narrower mats so the valley gets the room; followers live on the mats only */
+@media (min-width:1200px){html body .mats{flex:0 0 clamp(190px,15vw,310px)}html body .mat{border-width:14px;border-image-width:14px;padding:10px}html body .mat h2{font-size:24px}html body .mhead{gap:8px}html body .mhead img{width:56px;border-width:3px}html body #seats .seat .fl{display:none}}
+/* the lesson card sits on the empty board corner, not over the rival mat */
+@media (min-width:1200px){html body .gxst-card{translate:calc(-1 * clamp(190px,15vw,310px) - 12px) 0}}
