@@ -9,6 +9,7 @@ function swNew(opt) {
   var G = { seed: seed, rs: (rnd() * 4e9) >>> 0, ring: ids, start: start, pos: [0, 0], stamp: [1, 0], tick: 1, btn: [SW.START_BTN, SW.START_BTN], inc: [inc0, inc0], board: [[], []], owned: [[], []], leather: SW.LEATHER_SPOTS.map(function () { return null; }), bonus: null,
     cur: opt.first != null ? opt.first : 0, pend: null, over: false, turns: 0, log: [], lvl: opt.lvl || ['human', 'normal'], ev: [] };
   if (rule) G.rule = rule;
+  if (opt.tool) G.tool = [opt.tool[0] || null, opt.tool[1] || null]; else if (rule && rule.tool) G.tool = [rule.tool, rule.tool];
   for (var s = 0; s < 2; s++) { G.board[s] = []; for (var k = 0; k < 81; k++) G.board[s].push(-1); if (rule) { if (rule.off) swMap(rule.off).forEach(function (i) { G.board[s][i] = -2; }); if (rule.torn) swMap(rule.torn).forEach(function (i) { G.board[s][i] = 99; }); if (rule.pre) swMap(rule.pre).forEach(function (i) { G.board[s][i] = 101; }); } }
   if (G.cur === 1) { G.stamp = [0, 1]; }
   if (rule) { G.rx = { pat: [null, null], patFirst: null, rows: [[], []], rain: [0, 0], fin: null, mend: [0, 0] }; for (var t = 0; t < 2; t++) for (var yy = 0; yy < 9; yy++) if (swRowFull(G.board[t], yy)) G.rx.rows[t].push(yy); }
@@ -45,7 +46,8 @@ function swRuleCheck(G, s) { // after a patch or leather is sewn: pattern and fu
   if (R.rows) { var n = 0; for (var y = 0; y < 9; y++) if (rx.rows[s].indexOf(y) < 0 && swRowFull(b, y)) { rx.rows[s].push(y); n++; } if (n) { var pay = n * R.rows; G.btn[s] += pay; G.ev.push({ k: 'rows', s: s, n: n, pay: pay }); } }
 }
 function swExtra(G, s) { // points beyond buttons and the empty penalty: [[label, points], ...], only non-zero; [] without a rule
-  if (!G.rule) return []; var R = G.rule, rx = G.rx, b = G.board[s], ex = [];
+  var ex = []; if (G.purse && G.purse[s]) ex.push(['Borrowed purse', -7]); // the purse tool works without a rule too
+  if (!G.rule) return ex; var R = G.rule, rx = G.rx, b = G.board[s];
   if (R.pat && rx.pat[s]) ex.push([R.pat.name, rx.pat[s]]);
   if (R.incpts && G.inc[s]) ex.push(['Income', G.inc[s]]);
   if (R.lonely) { var l = swLonely(b); if (l) ex.push(['Lonely holes', -l * R.lonely]); }
@@ -66,11 +68,24 @@ function swNext(G) { // the player further back moves; on a tie the one on top (
   if (a >= SW.TRACK && b >= SW.TRACK) return -1; if (a >= SW.TRACK) return 1; if (b >= SW.TRACK) return 0;
   if (a !== b) return a < b ? 0 : 1; return G.stamp[0] > G.stamp[1] ? 0 : 1;
 }
-function swCanBuy(G, s, pid) { var p = PATCHES[pid]; return G.btn[s] >= p.cost && swPlacements(G.board[s], p).length > 0; }
+var TOOL_ARM = { thimble: { cost: -3, time: 1 }, needle: { cost: 2, time: -2 } }; // price change for the next patch (deltas)
+function swPriceAs(p, a) { return a ? Object.assign({}, p, { cost: Math.max(0, p.cost + a.cost), time: Math.max(1, p.time + a.time) }) : p; }
+function swPriced(G, s, p) { return swPriceAs(p, G && G.arm); } // the patch as s would pay for it now
+function swCanBuyAs(G, s, pid, arm) { var p = swPriceAs(PATCHES[pid], arm); return G.btn[s] >= p.cost && swPlacements(G.board[s], p).length > 0; }
+function swCanBuy(G, s, pid) { return swCanBuyAs(G, s, pid, G.arm || null); }
+function swToolOk(G, s) { // may s use the tool it holds now
+  var id = G.tool && G.tool[s]; if (id == null || G.over || swWho(G) !== s || G.pend || G.pendQ > 0 || G.arm) return false;
+  if (id === 'square') return G.btn[s] >= 3 && G.board[s].indexOf(-1) >= 0;
+  if (id === 'basket') return G.btn[s] >= 1 && G.ring.length > SW.OFFER;
+  if (id === 'thimble' || id === 'needle') return swOffer(G).some(function (pid) { return swCanBuyAs(G, s, pid, TOOL_ARM[id]); });
+  return id === 'purse' || id === 'bell';
+}
+function swPendOk(G, s, i, tool) { return tool === 'square' ? G.board[s][i] === -1 : swLeaOk(G, s, i); } // a square tool needs an empty square
 function swAdvSteps(G, s) { var o = 1 - s, t = Math.min(SW.TRACK, G.pos[o] + 1); if (G.pos[o] <= G.pos[s]) t = Math.min(SW.TRACK, G.pos[s] + 1); return Math.max(0, t - G.pos[s]); }
-function swMoves(G) { // list of legal moves for the player to act (placements for a buy are expanded only when asked: expand=true)
+function swMoves(G, tools) { // list of legal moves for the player to act; tools=true adds {t:'tool'} when the held tool can be used now
   if (G.over) return []; var s = swWho(G), m = [];
-  if (G.pend) { for (var i = 0; i < 81; i++) if (swLeaOk(G, s, i)) m.push({ t: 'leather', x: i % 9, y: (i / 9) | 0 }); if (!m.length) m.push({ t: 'leather', skip: true }); return m; }
+  if (G.pend) { for (var i = 0; i < 81; i++) if (swPendOk(G, s, i, G.pend.tool)) m.push({ t: 'leather', x: i % 9, y: (i / 9) | 0 }); if (!m.length) m.push({ t: 'leather', skip: true }); return m; }
+  if (tools && swToolOk(G, s)) m.push({ t: 'tool' });
   var off = swOffer(G); off.forEach(function (pid, k) { if (swCanBuy(G, s, pid)) m.push({ t: 'buy', k: k, pid: pid }); });
   m.push({ t: 'adv' }); return m;
 }
@@ -79,7 +94,7 @@ function swPassInc(G, s, from, to) { // income and leather for the spaces in (fr
   SW.LEATHER_SPOTS.forEach(function (l, i) { if (l > from && l <= to && G.leather[i] === null && lea === null) lea = i; });
   return { inc: got, lea: lea };
 }
-function swMoveTok(G, s, to, why) { // advance s's token to `to`, collecting income; may open a leather placement. Returns the income got.
+function swMoveTok(G, s, to) { // advance s's token to `to`, collecting income; may open a leather placement. Returns the income got.
   var from = G.pos[s]; to = Math.min(to, SW.TRACK); var r = swPassInc(G, s, from, to); G.pos[s] = to; G.stamp[s] = ++G.tick; G.btn[s] += r.inc;
   var ev = { k: 'move', s: s, from: from, to: to, inc: r.inc }; G.ev.push(ev);
   if (G.rule) swRuleMove(G, s, from, to);
@@ -95,16 +110,23 @@ function swSettle(G) { // after a move: leather placement pending? else who goes
 }
 function swApply(G, m) { // returns {ok, why}. Mutates G.
   if (G.over) return { ok: false, why: 'over' }; var s = swWho(G); G.ev = []; G.turns++;
-  if (m.t === 'leather') { if (!G.pend) return { ok: false, why: 'no leather' }; if (m.skip) { if (G.board[s].some(function (c, i) { return swLeaOk(G, s, i); })) return { ok: false, why: 'must place' }; G.pend = null; swSettle(G); return { ok: true }; }
-    if (!(m.x >= 0 && m.x <= 8 && m.y >= 0 && m.y <= 8 && m.x % 1 === 0 && m.y % 1 === 0) || !swLeaOk(G, s, m.y * 9 + m.x)) return { ok: false, why: 'taken' };
-    var was = G.board[s][m.y * 9 + m.x]; G.board[s][m.y * 9 + m.x] = 100; G.ev.push({ k: 'place', s: s, pid: 100, cells: [[m.x, m.y]] }); if (was === 99 && G.rule) { G.rx.mend[s]++; G.ev.push({ k: 'mend', s: s }); } swBonus(G, s); if (G.rule) swRuleCheck(G, s); G.pend = null; swSettle(G); return { ok: true }; }
+  if (m.t === 'leather') { if (!G.pend) return { ok: false, why: 'no leather' }; var tool = G.pend.tool; if (m.skip) { if (G.board[s].some(function (c, i) { return swPendOk(G, s, i, tool); })) return { ok: false, why: 'must place' }; G.pend = null; if (!tool) swSettle(G); return { ok: true }; }
+    if (!(m.x >= 0 && m.x <= 8 && m.y >= 0 && m.y <= 8 && m.x % 1 === 0 && m.y % 1 === 0) || !swPendOk(G, s, m.y * 9 + m.x, tool)) return { ok: false, why: 'taken' };
+    var was = G.board[s][m.y * 9 + m.x]; G.board[s][m.y * 9 + m.x] = 100; G.ev.push({ k: 'place', s: s, pid: 100, cells: [[m.x, m.y]] }); if (was === 99 && G.rule) { G.rx.mend[s]++; G.ev.push({ k: 'mend', s: s }); } swBonus(G, s); if (G.rule) swRuleCheck(G, s); G.pend = null; if (!tool) swSettle(G); return { ok: true }; } // a square tool keeps the turn with the same player
   if (G.pend) return { ok: false, why: 'leather first' };
-  if (m.t === 'adv') { var st = swAdvSteps(G, s); var to = G.pos[s] + st; var before = G.btn[s]; swMoveTok(G, s, to); G.btn[s] += st; G.ev[0].gain = st; if (G.rule && G.rule.jump && G.ring.length) G.start = (G.start + G.rule.jump) % G.ring.length; G.log.push([s, 'adv', st]); swSettle(G); return { ok: true }; }
-  if (m.t === 'buy') { var off = swOffer(G), pid = off[m.k]; if (pid == null) return { ok: false, why: 'no such patch' }; var p = PATCHES[pid]; if (G.btn[s] < p.cost) return { ok: false, why: 'cost' };
+  if (m.t === 'tool') { if (!swToolOk(G, s)) return { ok: false, why: 'tool' }; var id = G.tool[s]; G.tool[s] = null; G.ev.push({ k: 'tool', s: s, id: id }); G.log.push([s, 'tool', id]);
+    if (id === 'thimble' || id === 'needle') G.arm = Object.assign({}, TOOL_ARM[id]); // the same player goes on with the turn
+    else if (id === 'square') { G.btn[s] -= 3; G.pend = { seat: s, tool: 'square' }; }
+    else if (id === 'basket') { G.btn[s] -= 1; G.start = (G.start + SW.OFFER) % G.ring.length; }
+    else if (id === 'purse') { G.btn[s] += 5; G.purse = G.purse || [0, 0]; G.purse[s] = 1; }
+    else if (id === 'bell') { G.btn[s] += G.inc[s]; swMoveTok(G, s, G.pos[s] + 2); swSettle(G); } // income paid once now; the move ends the turn
+    return { ok: true }; }
+  if (m.t === 'adv') { var st = swAdvSteps(G, s); var to = G.pos[s] + st; var before = G.btn[s]; swMoveTok(G, s, to); G.btn[s] += st; G.ev[0].gain = st; if (G.rule && G.rule.jump && G.ring.length) G.start = (G.start + G.rule.jump) % G.ring.length; if (G.arm) G.arm = null; G.log.push([s, 'adv', st]); swSettle(G); return { ok: true }; }
+  if (m.t === 'buy') { var off = swOffer(G), pid = off[m.k]; if (pid == null) return { ok: false, why: 'no such patch' }; var p = swPriced(G, s, PATCHES[pid]); if (G.btn[s] < p.cost) return { ok: false, why: 'cost' };
     var c = p.or[m.o]; if (!c || !swFits(G.board[s], c, m.x, m.y)) return { ok: false, why: 'fit' };
     G.btn[s] -= p.cost; var cells = c.map(function (q) { return [m.x + q[0], m.y + q[1]]; }); cells.forEach(function (q) { G.board[s][q[1] * 9 + q[0]] = pid; });
     G.owned[s].push(pid); G.inc[s] += p.inc; var idx = (G.start + m.k) % G.ring.length; G.ring.splice(idx, 1); G.start = G.ring.length ? idx % G.ring.length : 0;
-    G.ev.push({ k: 'place', s: s, pid: pid, cells: cells, cost: p.cost }); swBonus(G, s); swMoveTok(G, s, G.pos[s] + p.time); if (G.rule) swRuleCheck(G, s); G.log.push([s, 'buy', pid]); swSettle(G); return { ok: true }; }
+    if (G.arm) G.arm = null; G.ev.push({ k: 'place', s: s, pid: pid, cells: cells, cost: p.cost }); swBonus(G, s); swMoveTok(G, s, G.pos[s] + p.time); if (G.rule) swRuleCheck(G, s); G.log.push([s, 'buy', pid]); swSettle(G); return { ok: true }; }
   return { ok: false, why: 'bad move' };
 }
 function swScore(G, s) { var b = G.btn[s], e = swEmpty(G.board[s]), bonus = G.bonus === s ? SW.BONUS_PTS : 0, ex = swExtra(G, s), extra = 0; ex.forEach(function (x) { extra += x[1]; });
