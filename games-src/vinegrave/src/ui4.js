@@ -39,7 +39,7 @@ function tutSetup() {   /* a REAL 2-round game, stacked so every case comes up o
   startGame('tutorial', { np: 2, seed: 77, lvl: 'easy', names: ['Tamsin Reed'], rounds: 1 });   /* one short round: a newcomer (or a random tapper) reaches the final count quickly */
   const me = G.p[0], tm = G.p[1];
   me.hand = ['trail', 'dread', 'grant', 'dread', 'trail']; me.deck = ['grant'];
-  me.res = { coin: 2, compass: 2, tablet: 1, arrow: 0, jewel: 1 };
+  UI.lastRival = null; me.res = { coin: 3, compass: 2, tablet: 1, arrow: 0, jewel: 1 };
   tm.hand = ['dread', 'grant', 'dread', 'trail', 'grant']; tm.deck = ['trail'];
   const gi = G.guards.indexOf('glass-moth'); if (gi >= 0) { G.guards.splice(gi, 1); G.guards.push('glass-moth'); }
   const li = G.items.indexOf('lamp'); if (li >= 0) { G.items[li] = G.row[0]; G.row[0] = 'lamp'; } else { const ri = G.row.indexOf('lamp'); if (ri > 0) { G.row[ri] = G.row[0]; G.row[0] = 'lamp'; } }
@@ -57,14 +57,10 @@ function coachSay(id, text) {   /* one bubble at a time; never blocks input; × 
 function coachPump() {
   if (CO.cur || !CO.q.length) return; if ((!$('#fx').hidden) || $('#toast.on') || document.querySelector('.gxt-bub') || UI.busy || (G && !myTurn() && G.phase === 'play')) { clearTimeout(CO.w); CO.w = setTimeout(coachPump, 600); return; }
   const it = CO.q.shift(); CO.cur = it; if (it.id) CO.seen[it.id] = 1;
-  let e = $('#coach'); if (!e) { e = document.createElement('div'); e.id = 'coach'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
-  e.innerHTML = `<span class="cpor" aria-hidden="true">${esc(V.STORY.guide.mark)}</span><span class="ctx"><b>${esc(V.STORY.guide.short)}</b> ${esc(it.text)}</span><button type="button" class="cx" aria-label="Dismiss tip">×</button>`;
-  e.className = 'on'; e.querySelector('.cx').onclick = coachHide;
-  try { const d = $('#dock').getBoundingClientRect(), b = $('#board').getBoundingClientRect(), ph = innerWidth < 1000;   /* phone: just above the hand tray; desktop: top of the board */
-    e.style.top = (ph ? Math.max(60, d.top - e.offsetHeight - 8) : b.top + 8) + 'px'; e.style.left = (ph ? innerWidth / 2 : b.left + b.width / 2) + 'px'; } catch (x) { }
-  clearTimeout(CO.t); CO.t = setTimeout(coachHide, readMs('Pell ' + it.text) + 600);   /* readable: 4 s + 1 s per 10 words; × closes it sooner */
+  if (!UI.sel && !G.q && G.phase === 'play') $('#prompt').textContent = it.text;
+  clearTimeout(CO.t); CO.t = setTimeout(coachHide, readMs(it.text) + 600);
 }
-function coachHide() { clearTimeout(CO.t); const e = $('#coach'); if (e) e.className = ''; CO.cur = null; setTimeout(coachPump, 500); }
+function coachHide() { clearTimeout(CO.t); const was = CO.cur; CO.cur = null; if (was && G && $('#prompt').textContent === was.text) render(); setTimeout(coachPump, 500); }
 function coachCheck(L) {   /* called from render: explain a rule the first time it is a real option for you */
   if (!coachOn() || !myTurn() || UI.busy) return; const t = {}; L.forEach(m => { t[m.t] = 1; });
   const me = G.p[UI.view];
@@ -89,21 +85,10 @@ function coachEvent(e, s) {   /* events: guardian wakes, round end, fleeing, the
   if (e.k === 'guardian') coachSay('guardian'); if (e.k === 'round') coachSay('roundend'); if (e.k === 'fear') coachSay('fear');
   if (e.k === 'idolfind' && s === UI.view) coachSay('idol');
 }
-function coachRival(m) {   /* a short lesson on every rival move */
-  if (!coachOn() || !m || !G || G.phase !== 'play') return; coachSay('rival'); if (m.t === 'pass') { coachSay('pass'); return; }
-  const L = { dig: 'Tamsin dug a camp. It is closed to you this round.', disc: 'Tamsin explored a ruin. She gets an idol, and a guardian wakes.',
-    beat: 'Tamsin overcame a guardian: 5 points and a boon.', buy: 'Tamsin bought a card. A new one slides in.', play: 'Tamsin played a card.',
-    res: 'Tamsin climbed the research track. Those rows score at the end.', temple: 'Tamsin bought a temple tile for big points.', boon: 'Tamsin used a guardian boon.', idol: 'Tamsin set an idol in a shrine for a boon.' };
-  if (L[m.t]) coachSay(null, L[m.t]);
+function coachRival(m) {   /* the caption already says what she did; only the rules behind it are new */
+  if (!coachOn() || !m || !G || G.phase !== 'play') return; coachSay('rival'); if (m.t === 'pass') coachSay('pass');
 }
 window.GXCOACH = { get running() { return !!(G && UI.mode === 'tutorial' && UI.coachFree); }, get explained() { return Object.keys(CO.seen).filter(id => CO.seen[id]); }, get done() { return !!CO.over || (typeof GXT !== 'undefined' && GXT.isDone(TUT_GAME)); } };
-function coachMove(m, best) {   /* one line why, for a strong or a weaker move (first few times) */
-  if (!coachOn() || !best || m.free || m.t === 'ans' || CO.fb >= 2 || CO.q.length > 1) return; CO.fb++;
-  const same = VG.same ? VG.same(m, best) : JSON.stringify(m) === JSON.stringify(best);
-  let why = ''; try { why = VAI.why(G, best) || ''; } catch (x) { }
-  if (same) coachSay(null, V.STORY.coachGood + (why || 'that was the strongest option.'));
-  else if (best.t !== 'pass') coachSay(null, V.STORY.coachTip + (why || 'see what each glowing thing gives.'));
-}
 const COVER = () => Object.keys(V.STORY.coach);
 window.coachReport = () => { const all = COVER(), seen = all.filter(id => CO.seen[id]); return { all, seen, later: all.filter(id => !CO.seen[id]) }; };
 function coachScoreStart() {   /* game over in the coached game: a second tutor run walks the score and shows the end card */
@@ -112,15 +97,33 @@ function coachScoreStart() {   /* game over in the coached game: a second tutor 
   const steps = tutSteps().filter(x => /^score/.test(x.id)), c = Object.assign({}, TUTCFG, { steps, setup: () => { } });
   TUTCFG = c; GXT.start(c);
 }
+const tavoid = sel => { const e = $(sel); return e ? [e.getBoundingClientRect()] : []; };
+/* the rival's move stays on the table until the player taps on */
+const trival = id => ({ id, title: 'Tamsin moved', say: () => UI.lastRival ? UI.lastRival.cap : 'Tamsin moved.', wait: null, ready: () => tmine(),
+  target: () => { const r = UI.lastRival; return (r && r.m && moveEl(r.m, 1)) || chipOf(1); } });
 function tutSteps() {
   const sc = () => { const a = VG.score(G, 0), b = VG.score(G, 1); return [a, b]; };
   const scoreTarget = () => (G && G.phase === 'over' && !$('#rs').hidden && $('#rs .rplayers')) || $('#opp');
   return [
-    { id: 'goal', title: 'How to win', say: 'Most points after the last round wins. Score with research, ruins and cards.', target: tq('#opp'), wait: null, ready: () => tmine(), onEnter: () => { CO.seen.setup = CO.seen.oneaction = 1; } },
-    { id: 'hand', title: 'Your first move', say: 'Each turn you do one thing. Tap Trail Notes in your hand.', target: tq(() => $('#hand .cd[data-id="trail"]')),
+    { id: 'goal', title: 'Your goal', say: 'You lead a dig. Most points wins.', target: tq('#opp'), wait: null, ready: () => tmine(), onEnter: () => { CO.seen.setup = CO.seen.oneaction = 1; } },
+    { id: 'hand', title: 'Your turn', say: 'One action a turn. Tap Trail Notes.', wrong: 'Not that one: tap Trail Notes.', target: tq(() => $('#hand .cd[data-id="trail"]')),
       wait: { type: 'tap', match: a => a.what === 'hand' && a.id === 'trail' }, ready: () => tmine() },
-    { id: 'play', title: 'Your first move', say: 'It gives 1 compass. Tap it again, or drag it up.', target: tq(() => $('#hand .cd.sel') || $('#gobtn')),
+    { id: 'play', title: 'Your turn', say: 'It gives 1 compass. Tap it again.', wrong: 'Tap Trail Notes again.', target: tq(() => $('#hand .cd.sel') || $('#gobtn')),
       wait: { type: 'tap', match: a => a.what === 'mv' && a.m.t === 'play' }, ready: () => !!(UI.sel && UI.sel.k === 'hand' && $('#hand .cd.sel')), onEnter: () => { CO.seen.play = 1; } },
+    trival('rival1'),
+    { id: 'dig', title: 'Dig', say: 'Pick a camp: each pays differently. Then Dig.', wrong: 'Not that one: pick a glowing camp.', target: tq('#map .ter.t0'), also: tq('#gobtn'), avoid: () => tavoid('#promptrow'),
+      pick: a => a.what === 'site' && G.sites[a.x].lvl === 0 && movesFor('site', a.x).length > 0,
+      wait: { type: 'tap', match: a => a.what === 'mv' && a.m.t === 'dig' }, ready: () => tmine(), onEnter: () => { CO.seen.travel = CO.seen.dig = 1; } },
+    trival('rival2'),
+    { id: 'research', title: 'Research', say: 'Research scores at the end. Tap it, then Climb.', wrong: 'Not that one: tap the research track.', target: tq('#track'), also: tq('#gobtn'), avoid: () => tavoid('#promptrow'),
+      pick: a => a.what === 'track' && movesFor('track').length > 0,
+      wait: { type: 'tap', match: a => a.what === 'mv' && a.m.t === 'res' }, ready: () => tmine(), onEnter: () => { CO.seen.research = 1; } },
+    trival('rival3'),
+    { id: 'buy', title: 'Shop', say: 'Coins buy cards for your deck. Pick one.', wrong: 'Not that one: pick a glowing coin card.', target: tq('#row'), also: tq('#gobtn'), avoid: () => tavoid('#promptrow'),
+      pick: a => a.what === 'row' && V.CARDS[G.row[a.x]].t === 'item' && movesFor('row', a.x).length > 0,
+      wait: { type: 'tap', match: a => a.what === 'mv' && a.m.t === 'buy' && V.CARDS[G.row[a.m.r]].t === 'item' }, ready: () => tmine(), onEnter: () => { CO.seen.buyitem = 1; } },
+    trival('rival4'),
+    { id: 'alone', title: 'Your turn', say: 'Now you play alone. Tap what glows.', target: tq('#hand'), wait: null, ready: () => tmine() },
     { id: 'free', title: 'Your expedition', say: 'Free play.', target: tq('#map'), wait: null, ready: () => true,
       onEnter: () => { UI.coachFree = true; setTimeout(() => { try { GXT.stop(); } catch (x) { } render(); }, 0); } },   /* the tutor steps aside: free play, Pell coaches */
     { id: 'score1', title: 'The count', say: () => { const [a, b] = sc(); document.body.classList.remove('vg-coached'); coachHide(); CO.seen.score = 1; return `Research: you ${a.research + a.temple}, Tamsin ${b.research + b.temple}. Higher rows score more.`; },

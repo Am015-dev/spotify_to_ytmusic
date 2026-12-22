@@ -125,3 +125,18 @@ html body #seats .sch .ss.bump{animation:none!important}   /* the growing star c
  html body .gx-drawer-body .stat .st small,html body .gx-drawer-body .sheet,html body .gx-drawer-body .sheet .small,html body .gx-drawer-body .log li{font-size:16px!important}}
 html body #bd#bd .bidt .spot .sp-c{overflow:visible!important;line-height:1.2!important}
 html.land body #bd#bd #mkt .mcard .mn{letter-spacing:-.6px;overflow:visible}
+/* 22 Dec: the 3 best starts / ends carry the ring and their points; other legal tiles stay plain */
+html body #bd #grid#grid#grid.rec .tile.glow:not(.top){box-shadow:none!important}
+html body #bd #grid#grid#grid .tile.top{box-shadow:0 0 0 3px #ffd34d,0 0 0 5px #5a2a08,0 3px 8px rgba(30,15,5,.6)!important;z-index:3}
+html body #bd #grid#grid#grid .tile.f3end:not(.top){box-shadow:none!important;animation:none!important}
+html body #bd #grid#grid#grid .tile .why{left:2px;top:2px;z-index:9;font-size:15px!important;line-height:20px;padding:0 6px}
+.cgo{justify-self:start;border:0;background:none;padding:0;font:700 15px/1.2 var(--ff-b,system-ui);color:#fff6dc;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html body #bd #grid#grid#grid:has(.tile.top):not(.rec) .tile.glow:not(.top){box-shadow:0 0 0 2px #fff1c4,0 0 0 3px #5a2a08!important;animation:none!important}
+html body #bd#bd #acts .ab.f3opt:not(.on),html body #bd#bd #acts .ab.f3opt:not(.on) small{color:#fff3d8!important}
+html body #bd#bd #acts .ab.f3opt{max-width:none;padding:2px 10px}html body #bd#bd #acts .ab.f3opt small{font-size:15px!important}
+html:not(.land) body #bd #grid#grid#grid .tile .f3num{left:auto!important;right:1px!important;top:1px!important;transform:none!important;z-index:9}
+html.land body #bd#bd #acts:has(.f3opts),html.land body #bd#bd #acts:has(.chand){flex-direction:row!important;flex-wrap:nowrap;align-items:center}
+html.land body #bd#bd #acts:has(.f3opts)>.arow,html.land body #bd#bd #acts:has(.chand)>*{flex:0 0 auto;width:auto!important;max-width:none;margin:0!important}
+html body #bd #grid#grid#grid:has(.f3start) .tile.glow{box-shadow:0 0 0 2px #fff1c4,0 0 0 3px #5a2a08!important;animation:none!important}
+body.lesson .gxst-inslot.gxst-win .gxst-goal,body.lesson .gxst-inslot.gxst-win .gxst-rule{display:none}   /* won: the stars, why it worked and Next all fit */
+html:not(.land) body.lesson .gxst-inslot.gxst-win .gxst-stars{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;pointer-events:none}

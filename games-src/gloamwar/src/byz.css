@@ -62,8 +62,6 @@ body.gws #tbar,#tbar{background:linear-gradient(#3a1450,#22092f)!important;borde
 .d3.hit .fc:first-child{background:var(--byz-leaf);border-color:#fff0c0;box-shadow:0 0 14px 4px rgba(242,210,122,.85)}
 /* banners and beats: porphyry ribbons edged in gold, Cinzel letters */
 #gwban{font-family:var(--byz-disp)!important;font-weight:700;letter-spacing:.06em;color:var(--byz-gold2);background:linear-gradient(90deg,transparent,rgba(42,13,56,.92) 18%,rgba(42,13,56,.92) 82%,transparent);border-top:1px solid rgba(212,169,55,.7);border-bottom:1px solid rgba(212,169,55,.7)}
-#pbeat{font-family:var(--byz-disp)!important;font-weight:700;background:rgba(42,13,56,.94);border-color:var(--byz-gold);color:var(--byz-ivory)}
-#pbeat.d{background:rgba(18,40,90,.95);border-color:var(--byz-gold)}#pbeat.g{background:rgba(70,10,12,.95);border-color:var(--byz-gold)}
 #ribbons .ribbon{background:linear-gradient(var(--byz-ivory),var(--byz-ivory2));border-color:var(--byz-gold3);color:var(--byz-ink)}
 #tbar .rb.sall{background:rgba(242,210,122,.12);color:var(--byz-gold2)}
 /* PC: seven dice chips in a narrow rail clipped their words; let them take two rows instead */

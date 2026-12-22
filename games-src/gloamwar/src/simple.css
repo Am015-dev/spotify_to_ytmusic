@@ -78,14 +78,7 @@ body.gws:not(.gws-all) #dyn .tok:not(.fx){opacity:.82}
 .ssub2{margin:0;text-align:center;font-size:15px;color:#e9dcc0}.sdr.sdrc{justify-content:center}.sdrc>div{justify-content:center;flex:0 1 auto}
 .slog{margin-top:14px;padding:12px 16px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--hudln)}.slog h4{margin:0 0 6px;font-size:16px;color:var(--gold2)}.slog p{margin:0 0 4px;font-size:16px;line-height:1.3;color:var(--hudtx)}.slog p.g{color:#ffb3a8}.slog p.d{color:#b9d0ff}
 /* pacing (pace.js): beat banner, what-just-happened chip, animations. Motion 300-900 ms; none under nofx / reduced motion */
-#pbeat{position:fixed;left:50%;top:clamp(200px,30vh,270px);z-index:62;transform:translate(-50%,-14px);opacity:0;pointer-events:none;max-width:min(92vw,620px);padding:12px 22px;border-radius:12px;background:rgba(24,16,8,.92);border:2px solid #d9b45a;color:#fff3d6;font-family:var(--gx-title,serif);font-size:clamp(18px,4.6vw,26px);line-height:1.2;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.55);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.3,1.2)}
-#pbeat.on{opacity:1;transform:translate(-50%,0)}
-#pbeat.g{border-color:#d0584a;background:rgba(48,12,10,.93)}#pbeat.d{border-color:#6aa0e0;background:rgba(10,24,48,.93)}
-#pbeat.big{font-size:clamp(30px,8vw,52px);top:36%}#pbeat.turn{font-size:clamp(24px,6vw,36px)}
 .psaid{margin:0 0 4px;font-size:14px;color:#ffe9a8;font-weight:700}
-.pwhat{display:block;margin:8px auto 0;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #c9a352;background:rgba(40,28,12,.9);color:#ffe9b8;font:inherit;font-size:14px;cursor:pointer}
-#pwhatb{position:fixed;left:50%;bottom:calc(var(--dockh,220px) + 12px);transform:translateX(-50%);z-index:64;max-width:min(90vw,460px);padding:14px 18px;border-radius:12px;background:#f6ecd2;color:#1f1812;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:15px}
-#pwhatb p{margin:0}#pwhatb .pl{margin-top:6px;font-size:14px;color:#3a2c1c}
 .pa{position:fixed;z-index:61;pointer-events:none}
 .pa-move{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.6);transition:transform .75s cubic-bezier(.45,.05,.3,1)}
 .pa-move.d{background:#2f62b5}.pa-move.g{background:#a5271e}.pa-move b{position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#111;font-size:13px;line-height:20px;text-align:center}
@@ -112,7 +105,6 @@ body.pa-shake #app,body.pa-shake #sscene .sbox{animation:paShake .4s cubic-bezie
 .uic.plost{opacity:1;animation:paLost .45s ease-in forwards}
 @keyframes paLost{0%{opacity:1;transform:none}40%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(10px) scale(.4);width:0;margin:0}}
 .nofx .uic.plost{display:none}@media (prefers-reduced-motion:reduce){.uic.plost{display:none}}
-body:has(#sheet.on) #pbeat{opacity:0}
 /* ---- rolls you can follow (roll.js): one die at a time, hits counted, losses one by one ---- */
 #dtray .dt-row.seq .d3{opacity:.5;transition:opacity .2s,transform .2s,filter .2s}
 #dtray .dt-row.seq .d3.lit{opacity:1;transform:translateY(-8px) scale(1.16);filter:drop-shadow(0 0 10px rgba(255,224,138,.9))}
@@ -134,19 +126,8 @@ body:has(#sheet.on) #pbeat{opacity:0}
 .uic.plost.rpend{opacity:1;animation:none}
 .sbtn.rready{animation:spop .3s ease-out}
 .pspeed{display:block;margin:8px auto 0;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #c9a352;background:rgba(40,28,12,.9);color:#ffe9b8;font:inherit;font-size:14px;cursor:pointer}
-body.rivcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
 /* the rival's card: a compact banner (type icon 64 px, name, one-line effect), no art box */
-#rivcard{position:fixed;left:50%;z-index:61;pointer-events:none;transform:translateX(-50%);width:min(380px,calc(100vw - 24px));animation:rfade .25s ease-out}
 @keyframes rfade{from{opacity:0}}
-#rivcard .rcb{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:12px;border:2px solid #2a1f15;background:linear-gradient(#f3e6c4,#e8d6aa);color:#1f1812;box-shadow:0 2px 0 #2a1f15,0 8px 20px rgba(0,0,0,.5)}
-#rivcard .rcb.g{background:linear-gradient(#ecd3bd,#dcb597)}
-#rivcard .rci{flex:0 0 64px;width:64px;height:64px;display:grid;place-items:center;border-radius:10px;background:#1d4fae}
-#rivcard .rcb.g .rci{background:#8f1f22}
-#rivcard .rci svg{width:44px;height:44px}
-#rivcard .rct{min-width:0;display:flex;flex-direction:column;gap:2px}
-#rivcard .rct em{font:700 13px/1.1 'Alegreya Sans',Arial,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:#8f1f22}
-#rivcard .rct b{font:700 18px/1.15 var(--fell,Georgia,serif)}
-#rivcard .rct span{font:600 13px/1.25 'Alegreya Sans',Arial,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* after turn 1 the dice cast is a small strip at the top right (both rows), never a panel over the board */
 #dtray.mini,#dtray.mini.on,#dtray.mini.out{left:auto!important;right:8px;transform:none;padding:4px 8px 6px;border-width:2px;border-radius:12px;max-width:calc(100vw - 16px)}
 #dtray.mini .dt-row{flex-wrap:nowrap;gap:6px;padding:2px 0;justify-content:flex-end}
@@ -167,7 +148,6 @@ body.rivcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
   #setd.gx-drawer::before{content:'';position:absolute;top:0;bottom:0;left:calc((100vw - var(--pw)) / 2 - 31px);width:calc(var(--pw) + 62px);background:rgb(239,226,191);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);pointer-events:none}}
 /* windows (#sheet) sit in a full-screen click-through layer: a window over the board, never text half-covering the map */
 #sheetlayer{position:fixed;inset:0;z-index:40;pointer-events:none}#sheetlayer>.sheet{pointer-events:auto}
-body.rivcard-on .cfly,body.rivcard-on #gwban,body.rivcard-on #toast{display:none}   /* the face-up rival card is the one thing on screen */
 @media (min-width:1000px){#rivcard{width:460px}#rivcard .rct b{font-size:21px}#rivcard .rct span,#rivcard .rct em{font-size:16px}}
 /* battle panel: each side is its own miniature formation on plain painted ground (no photos), fits the screen, shows the number needed to hit */
 #sscene .sbox{background:linear-gradient(#2a1e12,#1a1209);max-height:92vh;max-height:92dvh;overflow-y:auto}

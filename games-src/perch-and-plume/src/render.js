@@ -184,7 +184,8 @@ function renderDock(p, vs, cur) {
   document.body.classList.toggle('idle4', !!idle);
   document.body.classList.toggle('deciding', !!(mine && Q));
   document.body.classList.toggle('picking', !!(mine && !Q && (UI.pickBird || UI.sel != null)));
-  $('#prompt').textContent = promptText(mine);
+  var lt = lessonText(), pr = $('#prompt'); if (lt) { if (!pr.firstElementChild) pr._h = null; setH(pr, lessonHTML(lt)); } else pr.textContent = promptText(mine);
+  document.body.classList.toggle('lsnon', !!lt);
   document.body.classList.toggle('confirming', !!(mine && UI.pend));   // the confirm's hint rides inside #acts (in flow, above Play/Cancel), never as the sticky line over them
   setH($('#acts'), mine ? (idle ? act4HTML() : actsHTML()) : Q && UI.busy && UI.show == null && cur === UI.view && isHuman(cur) ? actsHTML() : UI.show != null && UI.mode !== 'tutfree' ? '<button type="button" class="btn" data-a="skiprv">Skip to my turn</button>' : '');
   var ok = {}; if (mine && (!Q || Q.h === 'play2')) PP.playable(G, vs, Q && Q.h === 'play2' ? Q.d.hab : null).forEach(function (x) { ok[x.i] = 1; });
