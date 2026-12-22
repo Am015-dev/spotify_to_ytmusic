@@ -2,6 +2,7 @@
  "game": "perch-and-plume",
  "title": "A Naturalist's Year",
  "version": 1,
+ "journey": true,
  "cast": {
   "ottilie": {
    "name": "Aunt Ottilie",
@@ -44,6 +45,12 @@
    "portrait": "portrait-barnaby.webp",
    "emoji": "🧐",
    "color": "#7a5a32"
+  },
+  "flock": {
+   "name": "Rival Flock",
+   "portrait": "portrait-corvin.webp",
+   "emoji": "🐦",
+   "color": "#3f4a5a"
   }
  },
  "acts": [
@@ -126,7 +133,8 @@
     "aiStyle": "standard"
    },
    "setup": {
-    "players": 2
+    "players": 2,
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -165,7 +173,12 @@
     "maxStars": 2,
     "text": "The rivals play more gently."
    },
-   "unlock": []
+   "unlock": [],
+   "stop": {
+    "line": "Spring, and your notebook is empty. Pip next door wants to fill his first.",
+    "new": "The whole game: birds, food, eggs and cards.",
+    "after": "Your first pages are full. Pip asks to come along."
+   }
   },
   {
    "id": "c2",
@@ -198,7 +211,8 @@
     "aiStyle": "standard"
    },
    "setup": {
-    "players": 2
+    "players": 2,
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -238,7 +252,12 @@
     "maxStars": 2,
     "text": "The rivals play more gently."
    },
-   "unlock": []
+   "unlock": [],
+   "stop": {
+    "line": "A full forest feeds everything. Pip races you to the feeder.",
+    "new": "One long row: three birds in your forest.",
+    "after": "The woods are loud with your birds."
+   }
   },
   {
    "id": "c3",
@@ -273,7 +292,8 @@
     "praise": "Hmph. Your nests were fuller than mine."
    },
    "setup": {
-    "players": 2
+    "players": 2,
+    "n": 2
    },
    "twist": {
     "id": "boss-eggs",
@@ -328,7 +348,12 @@
      "id": "2",
      "text": "Act 2: Summer on the Saltmarsh"
     }
-   ]
+   ],
+   "stop": {
+    "line": "Corvin Ashdown collects eggs and gives none back.",
+    "new": "Boss: Corvin starts 4 points ahead.",
+    "after": "Corvin opens the gate to the marsh."
+   }
   },
   {
    "id": "c4",
@@ -361,7 +386,8 @@
     "aiStyle": "standard"
    },
    "setup": {
-    "players": 2
+    "players": 2,
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -401,7 +427,12 @@
     "maxStars": 2,
     "text": "The rivals play more gently."
    },
-   "unlock": []
+   "unlock": [],
+   "stop": {
+    "line": "Mags sorted post for thirty years. She counts everything twice.",
+    "new": "Mags chases the round goals. Keep an eye on them.",
+    "after": "Mags waves you on along the boardwalk."
+   }
   },
   {
    "id": "c5",
@@ -441,7 +472,8 @@
       "face": "tobias",
       "lvl": "normal"
      }
-    ]
+    ],
+    "n": 3
    },
    "twist": null,
    "goal": {
@@ -481,7 +513,12 @@
     "maxStars": 2,
     "text": "The rivals play more gently."
    },
-   "unlock": []
+   "unlock": [],
+   "stop": {
+    "line": "Tobias only wants photographs, he says. Now two rivals share one feeder.",
+    "new": "Three players.",
+    "after": "Tobias has a picture of you winning."
+   }
   },
   {
    "id": "c6",
@@ -514,7 +551,8 @@
     "aiStyle": "standard"
    },
    "setup": {
-    "players": 2
+    "players": 2,
+    "n": 2
    },
    "twist": {
     "id": "lean-start",
@@ -558,7 +596,12 @@
     "maxStars": 2,
     "text": "The rivals play more gently and the boss rule is off."
    },
-   "unlock": []
+   "unlock": [],
+   "stop": {
+    "line": "A storm took the stores. Tobias still has dry socks.",
+    "new": "You start with 2 fewer food.",
+    "after": "The sky clears, and the pantry fills again."
+   }
   },
   {
    "id": "c7",
@@ -572,7 +615,7 @@
     },
     {
      "who": "delphine",
-     "text": "My forest already has a feeder bird working. You'll need more than luck."
+     "text": "My baskets are full before you even wake. You'll need more than luck."
     }
    ],
    "outro": [
@@ -597,17 +640,18 @@
     "praise": "You out-fished me. Well done."
    },
    "setup": {
-    "players": 2
+    "players": 2,
+    "n": 2
    },
    "twist": {
-    "id": "boss-bird",
-    "param": 1,
-    "text": "Boss rule: Delphine starts with a feeder bird in her forest."
+    "id": "boss-food",
+    "param": 3,
+    "text": "Boss rule: Delphine starts with 3 more food."
    },
    "goal": {
-    "type": "margin",
-    "value": 5,
-    "text": "Win by 5 points or more."
+    "type": "win",
+    "value": null,
+    "text": "Win the year."
    },
    "stars": [
     {
@@ -625,11 +669,11 @@
      }
     },
     {
-     "text": "Win by 15 or more",
+     "text": "Win by 5 or more",
      "test": {
       "k": "margin",
       "op": ">=",
-      "v": 15
+      "v": 5
      }
     }
    ],
@@ -652,7 +696,12 @@
      "id": "3",
      "text": "Act 3: Autumn on the High Meadows"
     }
-   ]
+   ],
+   "stop": {
+    "line": "Delphine Reedly runs the marsh like a fishing fleet. The ferry is hers.",
+    "new": "Boss: Delphine starts with 3 more food.",
+    "after": "Delphine rows you across to the meadows."
+   }
   },
   {
    "id": "c8",
@@ -685,7 +734,8 @@
     "aiStyle": "standard"
    },
    "setup": {
-    "players": 2
+    "players": 2,
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -725,7 +775,12 @@
     "maxStars": 2,
     "text": "The rivals play more gently."
    },
-   "unlock": []
+   "unlock": [],
+   "stop": {
+    "line": "Corvin is back, and he has learned from spring.",
+    "new": "A sharper Corvin who plans every egg.",
+    "after": "Corvin tips his hat and walks home."
+   }
   },
   {
    "id": "c9",
@@ -749,17 +804,18 @@
     }
    ],
    "opponent": {
-    "name": "Tobias",
-    "portrait": "portrait-tobias.webp",
-    "emoji": "📷",
-    "cast": "tobias",
+    "name": "Rival Flock",
+    "portrait": "portrait-corvin.webp",
+    "emoji": "🐦",
+    "cast": "flock",
     "personality": "The wild flock: steady, takes dice, lays eggs.",
-    "aiLevel": "hard",
+    "aiLevel": "normal",
     "aiStyle": "standard"
    },
    "setup": {
     "players": 2,
-    "solo": true
+    "solo": true,
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -793,13 +849,18 @@
    ],
    "hints": false,
    "easier": {
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
     "text": "The rivals play more gently."
    },
-   "unlock": []
+   "unlock": [],
+   "stop": {
+    "line": "Nobody to talk to up here. A wild flock races you to the feeder.",
+    "new": "The Rival Flock plays by its own cards.",
+    "after": "The flock settles on your fence."
+   }
   },
   {
    "id": "c10",
@@ -849,7 +910,8 @@
       "face": "mags",
       "lvl": "hard"
      }
-    ]
+    ],
+    "n": 3
    },
    "twist": {
     "id": "boss-cards",
@@ -899,7 +961,12 @@
      "id": "barnaby",
      "text": "Lord Barnaby Quill's portrait"
     }
-   ]
+   ],
+   "stop": {
+    "line": "Lord Quill has won the County Notebook nine years running. Mags plays too.",
+    "new": "Boss: Quill starts with 3 extra birds in hand.",
+    "after": "The County Notebook has your name in it."
+   }
   }
  ]
 }

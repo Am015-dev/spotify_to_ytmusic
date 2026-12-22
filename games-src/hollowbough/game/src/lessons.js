@@ -131,6 +131,7 @@
     var oa = aiStep; aiStep = function () { if (GXST.active() && GXST.state().phase !== 'play') { UI.tm = 0; return; } return oa.apply(this, arguments); };
     // title card, Menu, Rules and the first-time offer all open the same lesson picker (no floating tour any more)
     tutStart = function () { try { GX.close(); } catch (e) { } closePop(); GXST.picker(); };
+    var pk = GXST.picker; GXST.picker = function () { var r = pk.apply(this, arguments), e = $('.gxst-card .gxst-say'); if (e) e.textContent = 'You win with the most points after Autumn. Short games on the real board, each teaches one rule.'; return r; };
     tutOffer = function () { return false; };
     tutDone = function () { try { var b = JSON.parse(localStorage.getItem('gxst-hollowbough') || '{}').best || {}; return Object.keys(b).length >= lessons.length; } catch (e) { return false; } };
     GXST.init({ game: 'hollowbough', scenarios: lessons, storageKey: 'gxst-hollowbough', qParent: '.gx-bar', recheck: true, keepClear: ['#barprompt', '.pv-hud', '.pv-tabs', '#bd .pv-panel', '#bd .strip.hand .hc', '#acts'], keepPlace: true,

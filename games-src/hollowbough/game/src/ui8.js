@@ -17,16 +17,16 @@ const ACH = [
 function kitSettings() {
   GX.settings({
     id: 'setd', title: 'Menu',
+    menu: () => [['Rules', () => GX.show('rulesd')]].concat(typeof GXST !== 'undefined' && GXST.picker ? [['Lessons', () => { GX.close(); GXST.picker(); }]] : [], NET.on ? [] : [['New game', () => { GX.close(); UI.camp = null; showStart(); }]]),
     game: S => {
       if (NET.on) S.appendChild(GX.row('Online', [h('button.gx-sb', { 'data-a': 'netopen', type: 'button' }, 'Lobby'), h('button.gx-sb', { 'data-a': 'netleave', type: 'button' }, isHost() ? 'Close the room' : 'Leave the room')]));
-      else S.appendChild(GX.row('This game', [h('button.gx-sb', { 'data-a': 'menu', type: 'button' }, 'New game'), h('button.gx-sb', { 'data-a': 'save', type: 'button' }, 'Save'), h('button.gx-sb', { 'data-a': 'loadsave', type: 'button', disabled: hasSave() ? null : true }, 'Load')]));
+      else S.appendChild(GX.row('This game', [h('button.gx-sb', { 'data-a': 'save', type: 'button' }, 'Save'), h('button.gx-sb', { 'data-a': 'loadsave', type: 'button', disabled: hasSave() ? null : true }, 'Load')]));
       S.appendChild(GX.row('Undo', h('button.gx-sb', { 'data-a': 'undo', type: 'button', disabled: GX.undo.can() ? null : true }, 'Undo my last step'), 'Works until a card is drawn or the turn passes'));
     },
     sound: S => { S.appendChild(GX.row('Sound', GX.onoff(UI.sound !== false, v => { UI.sound = v; try { if (window.GA) { GA.setSfx(v); GA.setMusic(v); } } catch (e) { } sndMusic(); }, 'Sound and music')));
       S.appendChild(GX.row('Music', h('button.gx-sb', { 'data-a': 'musicopen', type: 'button' }, 'Pick the songs\u2026'))); },
     help: S => {
-      S.appendChild(GX.row('Read', [h('button.gx-sb', { 'data-a': 'rules', type: 'button' }, 'How to play'), h('button.gx-sb', { 'data-a': 'refopen', type: 'button' }, 'Cards & places')]));
-      if (typeof GXST !== 'undefined' && GXST.picker) S.appendChild(GX.row('Lessons', h('button.gx-sb', { 'data-a': 'lessons', type: 'button' }, 'Learn by playing')));
+      S.appendChild(GX.row('Read', [h('button.gx-sb', { 'data-a': 'refopen', type: 'button' }, 'Cards & places')]));
       if (typeof GXT !== 'undefined') { const tb = tutNode('gx-sb'); if (tb) { tb.querySelector('span') && tb.querySelector('span').remove(); S.appendChild(GX.row('Tutorial', tb)); } }
       if (typeof hlpInit === 'function') { hlpInit(); if (typeof GXH !== 'undefined') S.appendChild(GXH.settingsRow({ rowClass: 'gx-row', btnClass: 'gx-sb' })); }
       S.appendChild(GX.row('Hints', GX.onoff(!!UI.hints, v => { UI.hints = !!v; try { localStorage.setItem('hb_hints', v ? '1' : '0'); } catch (x) { } UI.gtop = null; UI.recKey = ''; render(); }, 'Hints'), 'Finger on the best move, previews and ratings'));

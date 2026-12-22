@@ -141,5 +141,42 @@ var WHM = (function () {
     WHP.openWin('Your secret goals', w);
   }
   function full(G) { return !G.scn && !G.roundLim && !(window.WHL && WHL.cur && WHL.cur()); }
-  return { board: board, race: race, goals: goals, goalsWin: goalsWin, full: full };
+  /* what is printed on the edges of a zoo map: 7 bonuses on the left (a project support takes one marker away and pays it),
+     on the right the spaces for partner zoos, universities and helpers. Laptop: beside the map; phone: a tap on the zoo's name. */
+  function tokIcon(code) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 36 37'); s.setAttribute('aria-hidden', 'true'); s.appendChild(WHR.bonusG(code, 17, 17)); return s; }
+  function edgeData(G, seat) {
+    var p = G.pl[seat], m = WH.MAP.info(p.map).m, inc = /^i(?!con)|^tuck2$/, ord = ['1st', '2nd', '3rd', '4th'];
+    var row = function (code, used, lab) { var b = code && WHR.BONUS[code]; return { code: code, used: used, lab: lab || '', name: b ? b[1] : '', text: b ? b[2] : 'Nothing extra.' }; };
+    var L = p.left.map(function (c, i) { var r = row(c, p.leftUsed[i]); r.inc = inc.test(c); return r; });
+    return [
+      { h: 'Now and every break', k: 'inc', rows: L.filter(function (r) { return r.inc; }), say: 'Support a project: take one marker away and gain what lies under it, now and again in every break.' },
+      { h: 'Once', k: 'once', rows: L.filter(function (r) { return !r.inc; }), say: 'Support a project: take one marker away and gain this once.' },
+      { h: 'Partner zoos', k: 'zoo', rows: [null].concat(m.zooBonus).map(function (c, i) { return row(c, p.partners.length > i, ord[i]); }), say: 'Each new partner zoo covers the next space and pays what is printed there.' },
+      { h: 'Universities', k: 'uni', rows: [null].concat(m.uniBonus).map(function (c, i) { return row(c, p.unis.length > i, ord[i]); }), say: 'Each new university covers the next space and pays what is printed there.' },
+      { h: 'Helpers', k: 'help', rows: [null, null, m.helperBonus].map(function (c, i) { return row(c, p.wTotal > i + 1, ord[i + 1]); }), say: 'You start with one helper and can wake three more.' }];
+  }
+  function edge(G, seat, box, svg) {   // laptop: into the free board left and right of the map
+    [].slice.call(box.querySelectorAll('.whm-edge')).forEach(function (e) { e.remove(); });
+    if (!full(G)) return;
+    var b = box.getBoundingClientRect(), s = svg.getBoundingClientRect(), w = Math.floor((b.width - Math.min(s.width, s.height * svg.viewBox.baseVal.width / svg.viewBox.baseVal.height)) / 2) - 8; if (w < 92) return;
+    var D = edgeData(G, seat);
+    [[D[0], D[1]], [D[2], D[3], D[4]]].forEach(function (g, side) {
+      var c = el('button', 'whm-edge whm-edge' + side); c.type = 'button'; c.style.width = Math.min(w, 132) + 'px'; c.setAttribute('aria-label', side ? 'Spaces for partner zoos, universities and helpers' : 'Bonuses for supporting projects');
+      g.forEach(function (x) {
+        var d = el('span', 'whm-eg whm-eg-' + x.k); d.appendChild(el('b', '', x.h)); var r = el('span', 'whm-er');
+        x.rows.forEach(function (q) { var i = el('i', 'whm-et' + (q.used ? ' whm-eu' : '')); if (q.code) i.appendChild(tokIcon(q.code)); else i.appendChild(el('small', '', q.lab.slice(0, 1))); if (side === 0 && !q.used) i.appendChild(el('u')); if (side && q.used) i.appendChild(el('em', '', '\u2713')); r.appendChild(i); });
+        d.appendChild(r); c.appendChild(d);
+      });
+      c.onclick = function (e) { e.stopPropagation(); edgeWin(G, seat); }; box.appendChild(c);
+    });
+  }
+  function edgeWin(G, seat) {
+    var w = el('div', 'whm-ew'), mi = WHR.mapInfo(G.pl[seat].map); w.appendChild(el('p', 'whm-ewt', mi.name + '. ' + mi.text));
+    edgeData(G, seat).forEach(function (x) {
+      w.appendChild(el('h3', '', x.h)); w.appendChild(el('p', 'whm-ews', x.say));
+      x.rows.forEach(function (q) { if (!q.code) return; var r = el('div', 'whm-ewr' + (q.used ? ' whm-eu' : '')); r.appendChild(tokIcon(q.code)); var tx = el('span'); tx.appendChild(el('b', '', (q.lab ? q.lab + ': ' : '') + q.name)); tx.appendChild(document.createTextNode(' ' + q.text + (q.used ? ' (taken)' : ''))); r.appendChild(tx); w.appendChild(r); });
+    });
+    WHP.openWin('The edges of this zoo', w);
+  }
+  return { edge: edge, edgeWin: edgeWin, board: board, race: race, goals: goals, goalsWin: goalsWin, full: full };
 })();

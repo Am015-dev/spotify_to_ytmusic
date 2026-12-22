@@ -59,7 +59,8 @@ var WHW = (function () {
       'Tasks cost strength: reputation 2 (gain 2 reputation), partner zoo 3, university 4, conservation project 5.',
       'Side I: one task. Side II: several different tasks within your strength, and one donation after a task. Donation cost goes up: 2, 2, 5, 5, 7, 7, 10, 10, then 12 (2 players: 2, 5, 7, 10, 12).',
       'A second worker on the same task costs 2 workers. The 3rd and 4th partner zoos need side II.',
-      'Project support: once per project, you may take a free level if you meet its condition. Move a left-edge token to gain its bonus. Played projects above the board are capped at the player count (at least 2); the oldest is discarded.',
+      'The 2nd partner zoo and the 2nd university upgrade an action card, the 3rd partner zoo wakes a helper. The 4th partner zoo, the 3rd university and the last helper pay conservation on some maps.',
+      'Project support: once per project, you may take a free level if you meet its condition. Move a left-edge token to gain its bonus: some pay once, others now and again at every break. Played projects above the board are capped at the player count (at least 2); the oldest is discarded.',
       'Return projects need an enclosure of size 4+, 3 or 2- for their level. Lose the animal\'s appeal first, then gain conservation. The enclosure flips to empty.'
     ] },
     { h: 'Sponsors card', p: [
@@ -69,6 +70,11 @@ var WHW = (function () {
     ] },
     { h: 'X-tokens', p: [
       'Spend an X-token to add +1 strength to an action. You can also take one as your whole turn, as described in Your turn.'
+    ] },
+    { h: 'Sting and Squeeze tokens', p: [
+      'They hit zoos with 5 appeal or more. A card never holds two of the same kind, using the card removes them, and so does the break.',
+      'Sting lies on the cards in the lowest slots. If your turn removes none while one still lies there, you pay 2 money.',
+      'Squeeze lies on the cards in the highest slots. That card has 2 strength less the next time.'
     ] },
     { h: 'Appeal track', p: [
       'Appeal runs from 0 to 113. Your appeal is your main score and pays income at each break.',
@@ -114,7 +120,7 @@ var WHW = (function () {
       'Everyone has 1 active helper (4 at most). One Animals card goes in slot 1 of your action row; the other cards are shuffled into the rest.',
       'Draw 8 cards and keep 4. Take 2 final scoring cards. The display has 6 cards. Put 3 base projects out (4 with 4 players).',
       'With 2 players, three base project levels and the left donation column are not used. Zoo map: you are dealt two of the eight special maps and keep one, before you see your cards. The first-game map starts with a kiosk and an empty size-3 enclosure.',
-      'What each special map does follows the published rules. How its spaces lie and which small bonuses are printed on it is our own drawing.'
+      'Nine of the ten zoo maps have the published spaces: where rock, water, locked and bonus spaces lie, what each map can do, and every bonus on its edges. River Bend is our own drawing on the same grid, because we found no public picture of that one.'
     ] },
     { h: 'Map bonus spaces', bonus: true }
   ];
@@ -213,14 +219,9 @@ var WHW = (function () {
   function menuOpts() {
     return {
       id: 'setd', title: 'Menu',
+      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Lessons', function () { closeAll(); try { WHL.listWin(); } catch (e) { } }],
+        ['New game', function () { closeAll(); try { WHP.newGame(WHP.opts()); } catch (e) { } }, true], ['Leave', function () { closeAll(); try { WHP.title(); } catch (e) { } }]]; },
       game: function (S) {
-        var nw = el('button', 'gx-sb', 'New game'); nw.type = 'button';
-        nw.onclick = function () { closeAll(); try { WHP.newGame(WHP.opts()); } catch (e) { } };
-        var tt = el('button', 'gx-sb', 'Title'); tt.type = 'button';
-        tt.onclick = function () { closeAll(); try { WHP.title(); } catch (e) { } };
-        var ls = el('button', 'gx-sb', 'Lessons'); ls.type = 'button';
-        ls.onclick = function () { closeAll(); try { WHL.listWin(); } catch (e) { } };
-        S.appendChild(GX.row('Play', [nw, ls, tt]));   // not 'Game' again under the Game section heading
         tableRows(S);
       },
       sound: function (S) {

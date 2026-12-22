@@ -46,6 +46,14 @@
     setup: function () { begin(['w'], 13); var g = G(), bn = g.map.filter(function (n) { return n.t === 'b'; })[0], pre = g.map.filter(function (n) { return n.nx.indexOf(bn.id) >= 0; })[0]; g.at = pre.id; g.floor = pre.f; E().performMove({ t: 'go', n: bn.id }); UI.render(); var be = G().b && G().b.en.filter(function (e) { return D_().ENEMIES[e.id].boss; })[0]; UI.bossIntro(be ? be.id : G().boss, function () { }); },
     checks: [{ kind: 'visible', sel: '.w4boss .w4bt h1', name: 'boss name' }, { kind: 'visible', sel: '#boss-skip', name: 'Skip button' },
       { kind: 'tap', sel: '#boss-skip', name: 'skip the intro', state: function () { return !!document.querySelector('.w4boss'); }, expect: function (b, a) { return b && !a; } }] });
+  // the two proof screens of the tavern look (?look=tavern): a fight in play and the tower map
+  GXS.add({ id: 'ec-tav-fight', name: 'Fight in play: two heroes, two foes', ask: 'Can you read every token?', seed: 21, when: booted,
+    setup: function () { begin(['w', 's'], 21); E().debug.foes(['gnawer', 'hex-acolyte']); var g = G(), b = g.b, w = g.hs[0], s = g.hs[1]; b.die = 4; b.turn = 3; E().debug.die(4); g.gold = 7; g.pots = ['healing-draught', 'fire-flask'];
+      w.hp = 7; w.blk = 2; w.st.str = 1; w.st.weak = 1; w.en = 2; s.hp = 6; s.blk = 1; s.st.vuln = 1; b.en[0].hp = 8; b.en[0].blk = 1; b.en[0].st.vuln = 2; b.en[1].hp = 6; b.en[1].st.poison = 3; b.en[1].st.str = 2; UI.render(); },
+    checks: [{ kind: 'visible', sel: '#end', name: 'End turn button' }, { kind: 'visible', sel: '.hand .card', name: 'a card in hand' }, { kind: 'visible', sel: '.en[data-w="e1"]', name: 'second foe' }] });
+  GXS.add({ id: 'ec-tav-map', name: 'Tower map, some rooms behind us', ask: 'Can you see where you are and where you can go?', seed: 21, when: booted,
+    setup: function () { begin(['w', 's'], 21); var g = G(), at = E().reachable()[0]; for (var k = 0; k < 4; k++) { g.map[at].vis = 1; g.at = at; g.floor = g.map[at].f; at = g.map[at].nx[g.map[at].nx.length - 1]; } g.gold = 7; g.pots = ['healing-draught', 'fire-flask']; UI.render(); },
+    checks: [{ kind: 'visible', sel: '.node.glow', name: 'glowing room' }] });
   GXS.add({ id: 'ec-result', name: 'Result screen', ask: 'Can you start a new climb?', seed: 12, when: booted,
     setup: function () { begin(['w'], 12); E().debug.over(true); UI.render(); }, checks: [{ kind: 'visible', sel: '#again', name: 'Play again button' }] });
 })();

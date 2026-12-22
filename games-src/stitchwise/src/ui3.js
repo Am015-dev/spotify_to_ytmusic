@@ -1,6 +1,8 @@
 // ui3: title, setup, rules drawer, patch pictures, menu, result screen
 function logoHtml() { var cols = ['#c0527a', '#e0a82e', '#2a8a80', '#4a86b8', '#c8553d', '#6b8e4e', '#8a5ba6', '#d98a3d', '#3f6fa0', '#b0486a']; var s = ''; for (var i = 0; i < 10; i++) s += '<i style="background:' + cols[(i * 3) % 10] + '"></i>'; return '<div class="qlogo">' + s + '</div>'; }
 function firstTime() { try { return !localStorage.getItem('sw_seen'); } catch (e) { return true; } }
+// two looks, the owner keeps both (22 Dec): the choice loads the page again, a running quick game is saved and waits under Continue
+function lookRow() { return GX.row('Look', GX.seg([['classic', 'Classic'], ['fabric', 'Fabric']], CLOTH.on ? 'fabric' : 'classic', function (v) { try { localStorage.setItem('sw_look', v); } catch (e) { } saveGame(); location.replace(location.pathname + location.search.replace(/([?&])look=\w+&?/, '$1').replace(/[?&]$/, '')); }, 'Look')); }
 function showStart(view) {
   endRest(); var st = $('#start'); st.hidden = false; UI.started = UI.started && !!G; $('#rs').hidden = true; try { GX.close(); } catch (e) { } artBg(st, 'bg-title');
   if (view === 'setup') { artBg(st, 'bg-map'); st.style.backgroundSize = 'cover'; return renderSetup(st); }
@@ -10,11 +12,11 @@ function showStart(view) {
   var m = h('div.menu');
   if (hasSave()) m.appendChild(h('button.btn.go', { type: 'button', 'data-a': 'resume' }, 'Continue your game', h('small', 'Pick up where you stopped')));
   m.appendChild(h('button.btn' + (hasSave() ? '' : '.go'), { type: 'button', 'data-a': 'learn', 'data-tut': '1' }, 'Learn to play', h('small', 'Every rule in 5 minutes, then a real game'))); /* R16: Learn is the first, highlighted title button; Story second */
-  if (window.CAMPAIGN && typeof GXC !== 'undefined') m.appendChild(h('button.btn', { type: 'button', 'data-a': 'story' }, 'Story: The Quilter’s Year', h('small', camp || 'Three county fairs, ten stages, three champions')));
+  if (window.CAMPAIGN && typeof GXC !== 'undefined') m.appendChild(h('button.btn', { type: 'button', 'data-a': 'story' }, 'Story: The Quilter’s Year', h('small', 'Old version. A new journey is being sewn')));
   m.appendChild(h('button.btn', { type: 'button', 'data-a': 'start' }, 'Play', h('small', 'The full game, against the computer or a friend here')));
   m.appendChild(h('button.btn.alt', { type: 'button', 'data-a': 'rules' }, 'How to play'));
-  card.appendChild(m); st.innerHTML = ''; st.appendChild(card);
-  try { GX.showDock && 0; } catch (e) { }
+  var lr = lookRow(); lr.classList.add('lookrow'); card.appendChild(m); card.appendChild(lr); st.innerHTML = ''; st.appendChild(card);
+  if (FAB) FAB.title(); try { GX.showDock && 0; } catch (e) { }
 }
 function renderSetup(st) {
   var card = h('div.card'); card.innerHTML = '<h2>Play</h2><p class="sub">Pick your opponent. 33 patches, 9\u00D79 quilts, 53 spaces of time.</p>';
@@ -45,7 +47,7 @@ function showPatch(pid) {
 function buildPatchList() {
   var live = G && !G.over && G.ring && G.ring.length > 3, L = live ? G.ring.length : 0, g = h('div.refgrid' + (live ? '.live' : '')); /* W767: during a game, the patches in sale order (the 3 for sale first) */
   (live ? G.ring.map(function (_, k) { return PATCHES[G.ring[(G.start + k) % L]]; }) : PATCHES).forEach(function (p) { var b = h('button', { type: 'button', 'aria-label': p.name }, patchShape(p.id, '', 9), h('div.meta', { style: 'display:flex;gap:6px;font-weight:700;font-size:14px', html: facts(p) })); b.onclick = function () { showPatch(p.id); }; g.appendChild(b); });
-  var w = h('div', h('p.sub', { style: 'font-size:.9rem' }, live ? 'Patches in sale order: the first 3 are for sale now, the rest come up as the spool moves. Tap one to see it large.' : 'All 33 patches, in every game. Tap one to see it large. Icons: cost in buttons, time, buttons it earns at each button spot.'), g); GX.drawer('patchd', 'All patches', w, true); var dr = $('#patchd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(w);
+  var w = h('div', h('p.sub', { style: 'font-size:.9rem' }, live ? 'Patches in sale order: the first 3 are for sale now, the rest come up as the spool moves. Tap one to see it large.' : 'All 33 patches, in every game. Tap one to see it large. Icons: cost in buttons, time, buttons it earns at each button spot.'), g); GX.drawer('patchd', 'All patches', w, true); var dr = $('#patchd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(w); if (FAB) FAB.circle();
 }
 function rulesHtml() {
   return '<div class="rules"><h3>How a turn works</h3><ol class="howturn"><li>The player further back on the track takes the turn.</li><li>Tap a glowing patch, drag it onto your quilt, tap Sew it on.</li><li>You pay its buttons and your token moves its time.</li><li>Or tap Advance: jump past your rival, +1 button per space.</li><li>At the end: buttons minus 2 per empty square. Most wins.</li></ol><h3>The goal</h3><p>Finish with the most points. Points are your buttons, plus 7 if you complete a 7×7 square on your quilt, minus 2 for every empty square.</p>' +
@@ -62,9 +64,9 @@ function buildRules() { var w = h('div', { html: rulesHtml() }); var rb = h('but
 function buildMenu() {
   var btn = function (txt, f, cls) { var b = h('button.btn.alt.sm' + (cls || ''), { type: 'button' }, txt); b.onclick = f; return b; };
   GX.settings({ id: 'setd', title: 'Menu',
-    game: function (S) { S.appendChild(GX.row('This game', [btn('Rules', function () { GX.show('rulesd'); }), btn('Tutorial', function () { GX.close(); tutStart(); }), btn('Restart', function () { var b = this; if (G && UI.started && !G.over && !UI.tutorial && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to restart'; setTimeout(function () { delete b.dataset.sure; b.textContent = 'Restart'; }, 3000); return; } restart(); }), btn('Title', function () { GX.close(); showStart(); })])); },
+    menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['First game', function () { GX.close(); tutStart(); }, !!(G && UI.started && !G.over && !UI.tutorial)], ['New game', restart, !!(G && UI.started && !G.over && !UI.tutorial)], ['Leave', function () { GX.close(); showStart(); }]]; },
     sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(UI.sound, function (v) { UI.sound = !!v; try { localStorage.setItem('sw_sound', v ? '1' : '0'); } catch (e) { } if (v) sfx('pick'); }))); if (window.SW_MUSIC && window.SW_MUSIC.length) S.appendChild(GX.row('Music', [btn('Music picker', function () { try { GXMUS.open(); } catch (e) { } })])); },
-    help: function (S) { try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
+    help: function (S) { if (!UI.camp && !UI.tutorial) S.appendChild(lookRow()); try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
     about: { name: 'Stitchwise', version: '1.0', text: 'An original quilting duel. All names, patches and art are our own.' }, shelf: '../' });
 }
 function restart() { GX.close(); if (UI.tutorial || UI.coach) { tutStart(); return; } if (UI.camp && typeof GXC !== 'undefined') { var id = UI.camp.id; GXC.play(id); return; } newGame(UI.mode === 'hot' ? 'hot' : 'vs', { lvl: UI.lvl }); }

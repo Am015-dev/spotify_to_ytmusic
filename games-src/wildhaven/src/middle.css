@@ -91,7 +91,7 @@
 /* the conditions of a card: red until I have them */
 .wht-cpic { position: relative; }
 .wh-needs { position: absolute; right: 2px; bottom: 2px; display: flex; gap: 2px; z-index: 1; }
-.wh-needs i { display: inline-flex; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
+.wh-needs i { display: inline-flex; white-space: nowrap; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
 .wh-needs i.wh-nono { color: #a3261a; box-shadow: 0 0 0 1px #a3261a; }
 #wht .wh-needs img, .wh-needs .wh-ic, .wh-needs .wh-ic svg { width: 16px !important; height: 16px !important; object-fit: cover; border-radius: 50%; display: block; filter: none; }
 .wh-need { display: flex; align-items: center; gap: 6px; margin: 3px 6px 0; font-size: 16px; font-weight: 700; color: #1f5a2d; } .wh-need.wh-nono { color: #a3261a; } .wh-need .wh-pic, .wh-need .wh-ic, .wh-need .wh-ic svg { width: 24px; height: 24px; }
@@ -129,3 +129,30 @@
   #wht.wht-pc:not(.wht-sl) .wht-hand:has(> .wht-card:nth-child(8):last-child) .wht-cicons { display: none !important; }   /* no room: the card itself says its kinds at a tap */
   #wht.wht-pc .wht-card:has(.wh-needs) .wht-cicons { transform: translateY(-20px) scale(.75); transform-origin: 0 0; }
 }
+
+/* the printed edges of a zoo map (middle.js edge) */
+.whm-edge { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0; border: 0; background: none; color: #2b2418; font: inherit; cursor: pointer; }
+.whm-edge0 { left: 0; } .whm-edge1 { right: 0; }
+.whm-eg { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border-radius: 10px; border: 2px solid #8a6a34; background: #f1e2bd; }
+.whm-eg > b { font-size: 16px; line-height: 1.1; text-align: center; } .whm-er { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.whm-eg-inc { background: #e3d3ea; border-color: #7a5aa8; } .whm-eg-once { background: #fbeeb9; border-color: #b18a22; } .whm-eg-zoo, .whm-eg-uni { background: #d5e6f0; border-color: #4a7d9c; } .whm-eg-help { background: #f3d2b8; border-color: #b0672f; }
+.whm-et { font-style: normal; position: relative; width: 44px; height: 45px; display: grid; place-items: center; } .whm-et svg { width: 44px; height: 45px; display: block; }
+.whm-et small { width: 36px; height: 36px; border-radius: 50%; border: 2px dashed rgba(60, 40, 15, .5); display: grid; place-items: center; font-size: 16px; font-style: normal; font-weight: 700; }
+.whm-et u { position: absolute; left: -3px; top: -3px; width: 15px; height: 15px; border-radius: 3px; background: var(--sc, #2f66ab); border: 1.5px solid #fffaf0; box-shadow: 0 2px 2px rgba(0, 0, 0, .4); }   /* my wooden marker still lies on it */
+.whm-et em { position: absolute; inset: 4px; border-radius: 50%; display: grid; place-items: center; background: #2f7d3b; color: #fff; font: 800 22px/1 system-ui, sans-serif; }
+.whm-edge0 .whm-eu svg { opacity: .45; }
+.whm-ew { color: #2b2418; font-size: 16px; line-height: 1.35; } .whm-ew h3 { margin: 14px 0 2px; font-size: 18px; } .whm-ew p { margin: 0 0 6px; }
+.whm-ewr { display: flex; align-items: center; gap: 10px; padding: 4px 0; } .whm-ewr svg { width: 40px; height: 41px; flex: none; } .whm-ewr.whm-eu { color: #6a5f4c; }
+button.wht-owner { border: 0; font-family: inherit; min-height: 0 !important; min-width: 0; cursor: pointer; }
+#wht.wht-ph button.wht-owner::after { content: " \203A"; } #wht.wht-ph button.wht-owner::before { content: ''; position: absolute; inset: -11px -8px; }
+/* phone (4.6b): the map keeps its size and its place through a whole turn. One tray height for every step; only the starting hand, before the game, has more */
+#wht.wht-ph.wht-v-zoo:not(.wht-evon):not(.wht-actson.wht-trayhand) { --dockR: 326px !important; }
+#wht.wht-ph.wht-short.wht-v-zoo:not(.wht-evon):not(.wht-actson.wht-trayhand) { --dockR: 262px !important; }
+#wht.wht-ph .wht-boardwrap.wht-big:not(.wht-measure) { align-content: start; }
+/* many cards beside a tray: one row that slides, the next card peeks in at the edge */
+#wht.wht-ph.wht-v-zoo.wht-trayhand:not(.wht-actson) .wht-hand.wht-many { --ch: 112px !important; flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x proximity; --cw: 82px; -webkit-overflow-scrolling: touch; }
+#wht.wht-ph.wht-v-zoo.wht-trayhand:not(.wht-actson) .wht-hand.wht-many > .wht-card { flex: 0 0 auto; scroll-snap-align: start; }
+
+/* the journey: a drawn valley (valley.js) in the shared journey kit */
+.gxc.gxj-on { --gxj-head: #3a2614; --gxj-go: #2f7d3b; --gxj-road: #e9d3a0; --gxj-road-edge: #8a6a3a; --gxj-walk: #f2b01e; --gxj-walk-edge: #a8700f; --gxj-ahead: #b08a4e; --gxj-next: #d8562f; --gxj-done: #7cc68f; --gxj-ink: #2b2418; --gxj-dim: #5e5038; }
+.gxj-lv { background: #20140a !important; }

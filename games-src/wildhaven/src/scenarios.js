@@ -138,6 +138,7 @@ var WH_SCEN = (function () {
     var P = mergeParams(c, flags, o.easier), eff = perkEffects(perks || {});
     var np = P.np || 2, seed = o.seed || P.seed || (1000 + hashStr(id) % 90000);
     var rv = (P.rival || ['easy']).slice(); if (o.easier && c.easier && c.easier.rival) rv = rv.map(function () { return c.easier.rival; });
+    if (o.step) rv = rv.map(function (a) { var T = ['easy', 'normal', 'hard']; return T[Math.max(0, Math.min(2, T.indexOf(a) + o.step))]; });   // Easy / Medium / Hard of the whole journey
     var rn = P.rnames || (c.opponent && c.opponent.names) || [c.opponent ? c.opponent.name : 'Rival'];
     var seats = [{ ai: null, name: 'You' }];
     for (var i = 1; i < np; i++) seats.push({ ai: rv[(i - 1) % rv.length], name: rn[(i - 1) % rn.length] });

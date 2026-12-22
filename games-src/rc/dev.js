@@ -16,7 +16,7 @@
   // planning game: a legal move = one free pawn placed on one job (the places the table lights up for that pawn)
   function rows() {
     var placed = placedIds(), out = [], ids = campIds().filter(function (i) { return i !== 'work' && i !== 'pile' && i !== 'goal'; });
-    if (!G.lesson || G.lesson > 2) workIds().forEach(function (k) { ids.push('b_' + k); }); if (G.kept.m_tmap) ids.push('tmap');
+    workIds().forEach(function (k) { ids.push('b_' + k); }); if (G.kept.m_tmap) ids.push('tmap');
     MAP.forEach(function (m) { if (!tileAt(m.id)) ids.push('x' + m.id); else { srcs(m.id).forEach(function (s) { ids.push('g' + m.id + '_' + s.i); }); if (G.scen === 'hexed') ids.push('c' + m.id); if (G.sc.temple === m.id) ids.push('s_temple'); } });
     allPawns().filter(function (p) { return !placed.has(p.id) && mine(p); }).forEach(function (p) { ids.forEach(function (id) { var j = jobOf(id); if (j && !placeWhy(p.id, j.type, j.tgt, j.alt)) out.push({ pawn: p.id, tile: id, type: j.type, tgt: j.tgt, alt: j.alt || 0, title: jobName(j.type, j.tgt) }); }); });
     return out;

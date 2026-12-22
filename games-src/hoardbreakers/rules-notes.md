@@ -66,12 +66,15 @@ Power cards: the hero card says how many of each kind; the player picks them, or
 | bear | 14 | 2 | 2 | same tile: every hero there, +6, 2. Within 1: steps up, +8, 2 and dazed. Else closer |
 | viper | 13 | 1 | 1 | within 1: steps up, +7, poisoned. Else closer |
 | chief (villain) | 17 | 6 | 5 | next to: +8, 2, then slips away up to 1 tile. Within 1: steps up, +8, 2. Else 1 tile towards the hero with most hit points |
-| captain | 17 | 6 | 5 | ours: next to: +9, 2. Within 1: steps up, +7, 1 and dazed |
+| captain | 16 | 8 | 5 | next to: +8, 1, pushed 1 tile. Within 1: thrown, +8, 1 and poison, then steps up |
+| caller | 14 | 7 | 5 | a tile within 1 with more than one hero: each +8, 1, blown 1 tile along the arrow. One hero within 1: +8, 1 |
+| eye | 17 | 9 | 6 | next to: a ray, then backs off. Within 3: a ray at the hero with most hit points. Rays by d20: 1-4 +8, 1 and a treasure lost; 5-8 +8, 2, miss 1; 9-12 +8, 1 dazed; 13-16 +8, 1 poison; 17-20 +8, 1 pushed |
+| maw | 14 | 10 | 5 | next to: the one with most hit points, +12, 3, miss 1. Within 2: +10, 2, dazed, pulled close |
 | ogre | 14 | 8 | 6 | ours: same tile: every hero there, +7, 2. Within 1: steps up, +9, 2 |
 | witch | 15 | 6 | 6 | ours: next to: +7, 1 and poisoned, slips away. Within 2: +8, 2, miss 1 |
-| statue | 16 | 10 | 7 | ours, turning over after 6 damage is published for one villain: next to or within 1: +8, 1. From 4 hit points down: same tile all +10, 3; within 1 +9, 2 |
+| statue | 13, then 15 | 10 | 5 | next to: +8, 1, pushed. Within 1: steps up, +10, 1, dazed. After 6 damage: within 1 steps up, all next to it +10, 2, thrown 2 tiles; within 2 runs up, +12, 3, dazed; else 2 tiles |
 | shade | 15 | 7 | 7 | ours: every hero within 1: +7, 1 and dazed. Within 2: +8, 2 |
-| dragon | 17 | 12 | 10 | ours, stands on 2 x 2: same tile all +10, 2; within 1 all +8, 2, miss 1; else 2 tiles closer |
+| dragon | 16 | 12 | 6 | 2 x 2. Next to more than one hero: each +10, 1, pushed. Within 1: the farthest there, +10, 1, dazed, pulled close. Else 1 tile to the hero with most hit points |
 
 ## Published / ours, counted
 Counted by `node count.js` (22 Dec). Published numbers: component list and set-up pages of the published rule book, read again on 22 Dec; the split of the encounters into
@@ -98,21 +101,39 @@ kinds comes from a public card index (second hand).
 | - environments | 6 | 6 |
 | - hazards | 3 | 3 |
 | - traps | 4 | 4 |
-| Adventure encounters | 4 | 0 (differs) |
+| Adventure encounters | 4 | 4 |
 | Treasures | 33 | 33 |
 | - kinds | 29 | 29 |
 | Chamber cards | 14 | 14 |
-| Boons | 6 | 0 (differs) |
+| Boons | 6 | 6 |
 | Doors | 8 | 8 |
-| Adventures | 13 | 0 (differs) |
+| Adventures | 13 | 13 |
 
-Published only in number or name, so ours in the same kind and strength: 25 power cards (the second five of each hero, 4 at will / 3 once / 3 helping per hero is our split),
-7 encounters, 8 treasures, all numbers of the six villains besides the chief, the text of the 14 chamber cards, the mix of the 8 doors (3 open, 2 trapped, 3 locked), all tile drawings and
+`count.js` also compares by FUNCTION, card number by card number: 50 of 50 powers, 53 of 53 encounters, 4 of 4 adventure encounters, 33 of 33 treasures. The 36 cards of our own that used to sit in
+the decks are the extra pack "The Attic Box" (`D.EXTRA`: 6 encounters, 5 treasures, 25 hero cards), shut until it is opened in the camp. Every new or changed card: `node decks-test.js`, seen with `node see-cards.js`.
+
+Published only in number or name, so ours in the same kind and strength: all numbers of the six villains besides the chief, the text of the 14 chamber cards, the mix of the 8 doors (3 open, 2 trapped, 3 locked), all tile drawings and
 the share of black arrows (10 of 22). Two long halls among the 22: second hand (a rules site quoting players).
 
-## The adventures (ours; the published book was not public to read)
-Known from public pages: 13 adventures; a first one for one hero, a monster hunt, one with villagers, a small campaign in stages, a treasure hoard, a gate, the dragon near the end; chambers and
-doors only from the third on; the hero ends his move on the way out to escape; things are picked up for free. Ours follow these kinds.
+## The thirteen adventures of the road (published goal, set-up, special rule; story and names ours)
+Data: `D.ROADS`. All use the full stack of 22 tiles; the goal tile is number 9 to 12 unless it says otherwise. Easy, Normal and Hard differ only in the surges (3, 2, 1).
+| No | Id, our name | Goal | Special rule |
+|---|---|---|---|
+| 1 | alone, Left Behind | beat the chief at the tunnel, leave by its stairs | one hero; the tunnel is tile 7 |
+| 2 | dozen, Twelve Before Dawn | beat 12 figures | each of three counts; a beaten figure is gone |
+| 3 | satchel, The Satchel | guards of the vault beaten, satchel in hand | from then on an encounter every turn |
+| 4 | first, Behind the First Gate | what the chamber card says | any of the 14 cards |
+| 5 | shut, Shut Doors | beat all with the eye | battlefield, doors, the gate has a door too |
+| 6 | clans, Three Masters | captain, chief, caller, in any order | campaign of three, one loss ends it |
+| 7 | guard, The Old Guard | beat the elite, all out by the ladder | doors |
+| 8 | five, Five from Emberhold | beat all, one villager alive | doors, five villagers |
+| 9 | crown, The Dragon's Crown | one hero carries the crown out | no chamber card; hidden tokens; the dragon comes in behind |
+| 10 | candles, Five Candles | beat all and break the gate | a candle with every encounter |
+| 11 | out, Out, All of You! | all out by the tunnel behind the second gate | a monster from the open gate after every tile |
+| 12 | wake, The Red One | beat the dragon | two chambers, the first one unknown |
+| 13 | whole, The Whole Mountain | chamber after chamber until the dragon is beaten | up to 14 games, market, boons, one second chance |
+
+## The thirteen places beside the road (all ours, marked "extra")
 | No | Adventure | Goal | Own rule | Set-up |
 |---|---|---|---|---|
 | 1 | The Stolen Bell | beat the chief at the bell | he slips away after every stab | bell tile in the stack |
@@ -132,17 +153,19 @@ Five choices, ten answers, six of them the boon cards; each changes a later adve
 
 ## Ours (not the published rule, or not public)
 1. Tile layouts, names and the share of black arrows (10 of 22).
-2. All adventures, their numbers per level and number of heroes, and villains' hit points in them (chosen by simulation).
+2. The thirteen places beside the road, their numbers per level and number of heroes, and villains' hit points in them (chosen by simulation).
 3. Levels: easy 3 surges, normal 2, hard 1 is the published way to change difficulty; the adventures also change goals, distances and hit points.
 4. First game: a fixed start of the stacks and fewer kinds of cards, so that one new thing comes at a time. Heroes start it without a treasure.
-5. Loads (miner, sack, gold) are taken at the end of a move on their tile when no monster is left there; published: from the next space, at any time in the hero phase.
+5. Loads (miner, sack, gold) of the places beside the road are taken at the end of a move on their tile. On the road tokens are taken as published: from the next space, at any time in the hero phase.
 6. Ending the hero phase by touching the tile stack or the encounter pile: same rule, no button.
 7. A tile that would close the last way on is laid under a later one, so that no game gets stuck.
 8. Long Night: the encounter comes every second turn without a tile, not every turn.
 9. Both tiles of a long hall get a monster.
 
+10. Decided where the card text leaves room: the carpet lies on a whole tile and takes its marker place; all monsters that flee go to one tile the player chooses; the game chooses the next lava tile; the discus can be thrown once a turn.
+11. Still chosen by the game, where the card lets the player choose: which card (ghost), which monster (hurry, mend, scream), which treasure (thief).
+
 ## Open points
 - Which printed tiles have which arrow and walls. What the thirteen adventures ask, beyond a few names.
 - "Closest hero" with a tie: the rules let the active player choose; ours takes fewer spaces, then fewer hit points.
-- Second-hand source: the card texts come from a public fan index, not from the printed cards.
-- "Reroll any die" (Rabbit's Foot) works on my missed attacks only, so far.
+- Second-hand source: the card texts and prices come from a public fan index, not from the printed cards.

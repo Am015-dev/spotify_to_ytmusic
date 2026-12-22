@@ -4,26 +4,26 @@
 // and a one-line good / okay / poor rating after each of your turns. Values come from ONE estimate (actVal) so badges,
 // previews and ratings always agree.
 var FOODW = { seed: 'seed', fish: 'fish', berry: 'berry', grub: 'grub', rodent: 'rodent', any: 'any food' };
-var NESTW = { cup: 'cup', bowl: 'bowl', cavity: 'hole', ground: 'ground', platform: 'platform', star: 'any', wild: 'any' };
+var NESTW = { cup: 'cup', bowl: 'bowl', cavity: 'hole', ground: 'ground', platform: 'platform', star: 'any', wild: 'any', none: 'no' };
 // the power as one short sentence: "When played: draw 1 card."
 function shortPower(id) {
   var pw = PP.power(id), k = pw.k, x = pw.x || [];
   if (!k) return { col: 'none', when: '', txt: 'No power. Just points.' };
   var f = FOODW[x[0]] || x[0], hab = function (c) { return PP.HABS['FGW'.indexOf(c)] || 'row'; };
   var T = {
-    gainF: 'take 1 ' + f + ' from the feeder.', gainS: 'gain 1 ' + f + '.', cacheS: 'store 1 ' + f + ' here (1 point).',
-    cacheF: 'store 1 ' + f + ' from the feeder here (1 point).', tuckDraw: 'tuck a card here, then draw 1.', tuckEgg: 'tuck a card here, then lay 1 egg.',
-    tuckFood: 'tuck a card here, then gain 1 ' + f + '.', flock: 'tuck the top deck card here (1 point).', laySelf: 'lay 1 egg on this bird.',
-    layNest: 'lay 1 egg on each ' + (NESTW[x[0]] || x[0]) + '-nest bird.', draw1: 'draw 1 card.', hunt: 'maybe tuck the top deck card (1 point).',
+    gainF: 'take 1 ' + f + (x[1] ? ' or ' + x[1] : '') + ' from the feeder.', gainS: 'gain 1 ' + f + '.', cacheS: 'store 1 ' + f + ' here (1 point).',
+    cacheF: 'take 1 ' + f + ' from the feeder, keep it or store it here (1 point).', tuckDraw: 'tuck a card here, then draw 1.', tuckEgg: 'tuck a card here, then lay 1 egg.',
+    tuckFood: 'tuck a card here, then gain 1 ' + f + (x[1] ? ' or ' + x[1] : '') + '.', laySelf: 'lay 1 egg on this bird.',
+    draw1: 'draw 1 card.', hunt: 'maybe tuck the top deck card (1 point).',
     huntDie: 'roll for ' + f + ', maybe store 1 here.', allFood: 'everyone gains 1 ' + f + '.', allDraw: 'everyone draws 1 card.', trade: 'pay 1 egg to draw 2 cards.',
-    roam: 'if last in its row, it may move to another habitat.', echo: 'use another brown power in this row again.', mimic: 'use a brown power from the next player\'s ' + hab(x[0]) + '.',
-    share: 'everyone takes 1 die. You pick who starts.', fewest: 'fewest birds in the ' + hab(x[0]) + (x[1] === 'card' ? ': draw 1 card.' : ': gain 1 ' + x[1] + '.'), swap: 'swap 1 food for any other.',
-    eggFood: 'pay 1 egg to gain any ' + x[0] + ' food.', payTuck: 'pay 1 ' + f + ' to tuck 2 cards here (2 points).', fan: 'turn up 1 card per player plus 1. All pick 1, you get 2.', sift: 'draw 2 cards, discard 1 when your turn ends.',
-    layAll: 'everyone lays 1 egg on a ' + (NESTW[x[0]] || x[0]) + ' nest, you lay 2.', layAny: 'lay 1 egg on any bird.', either: 'gain 1 ' + f + ' or 1 ' + (FOODW[x[1]] || x[1]) + '.', pickF: 'take any 1 die from the feeder.', pHunt: 'when a rival\'s hunt succeeds, take 1 die.',
-    wDraw: 'draw ' + x[0] + ' card' + (x[0] > 1 ? 's' : '') + '.', wFood: 'gain ' + x[1] + ' ' + (FOODW[x[0]] || x[0]) + '.', wLaySelf: 'lay ' + x[0] + ' eggs here.',
+    roam: 'if last in its row, it may move to another habitat.', echo: x[0] === 'hunt' ? 'one hunter in this row hunts again.' : 'use another brown power in this row again.',
+    share: 'everyone takes 1 die. You pick who starts.', fewest: 'fewest birds in the ' + hab(x[0]) + (x[1] === 'card' ? ': draw 1 card.' : ': take 1 die.'), swap: 'swap 1 food for any other.',
+    eggFood: 'pay 1 egg to gain any ' + x[0] + ' food.', payTuck: 'pay 1 ' + f + ' to tuck 2 cards here (2 points).', wFan: 'turn up 1 card per player plus 1. All pick 1, you get 2.', sift: 'draw ' + x[0] + ' card' + (x[0] > 1 ? 's' : '') + ', discard 1 when your turn ends.',
+    layAll: 'everyone lays 1 egg on a ' + (NESTW[x[0]] || x[0]) + ' nest, you lay 2.', layAny: 'lay 1 egg on any bird.', pHunt: 'when a rival\'s hunt succeeds, take 1 die.',
+    wDraw: 'draw ' + x[0] + ' card' + (x[0] > 1 ? 's' : '') + '.', wFood: 'gain ' + x[1] + ' ' + (FOODW[x[0]] || x[0]) + '.',
     wLayNest: 'lay 1 egg on each ' + (NESTW[x[0]] || x[0]) + '-nest bird.', wBonus: 'pick 1 of 2 bonus cards.', wFeeder: 'take every ' + f + ' in the feeder.',
-    wPlay: 'play another bird in your ' + hab(x[0]) + '.', pEgg: 'when a rival lays eggs, lay 1 here.', pFood: 'when a rival gains food, gain 1 ' + f + '.',
-    pTuck: 'when a rival plays in their ' + hab(x[0]) + ', tuck 1 card here.'
+    wPlay: 'play another bird in ' + (x[0] === '*' ? 'the same row.' : 'your ' + hab(x[0]) + '.'), pEgg: 'when a rival lays eggs, lay 1 on another ' + (NESTW[x[0]] || x[0]) + ' nest.', pPlay: 'when a rival plays in their ' + hab(x[0]) + ', gain 1 ' + x[1] + '.', pCache: 'when a rival gathers any ' + f + ', store 1 here (1 point).',
+    pTuck: 'when a rival plays in their ' + hab(x[0]) + ', you may tuck 1 hand card here.'
   };
   var when = pw.col === 'white' ? 'When played' : pw.col === 'pink' ? "On a rival's turn" : 'When its row is used';
   var solo = typeof G !== 'undefined' && G && G.pl && G.pl.some(function (q) { return q.auto; });
@@ -112,12 +112,6 @@ var ACTDEF = [
   { k: 'eggs', ic: 'eggs', t: 'Lay eggs' },
   { k: 'cards', ic: 'cards', t: 'Draw birds' }
 ];
-function actIcon(k) {
-  if (k === 'food') return foodIcon('any');
-  if (k === 'eggs') return eggIcon();
-  if (k === 'cards') return '<svg class="ai4" viewBox="0 0 24 24"><rect x="4" y="5" width="11" height="15" rx="2" fill="#3f8193" stroke="#fff" stroke-width="1.4"/><rect x="9" y="3" width="11" height="15" rx="2" fill="#f6eedb" stroke="#2a2116" stroke-width="1.4"/></svg>';
-  return '<svg class="ai4" viewBox="0 0 24 24"><path d="M4 18c4-1 7-4 9-9 1-2 3-4 6-4-1 3-1 6-3 8-2 3-6 5-12 5z" fill="#e3b75a" stroke="#2a2116" stroke-width="1.2"/></svg>';
-}
 function act4HTML() {
   var inf = actInfo(G, UI.view), tp = tutPoint();
   return '<div id="act4" role="group" aria-label="Choose one action">' + ACTDEF.map(function (d) {
@@ -176,12 +170,6 @@ function trGoalHTML() {
   var me = UI.view, cnt = G.pl.map(function (p, i) { return (i === me ? 'you ' : p.name + ' ') + PP.goalCount(G, i, gid); });
   cnt.unshift(cnt.splice(me, 1)[0]);
   return '<span class="tr-g" data-a="trgoal"><b>Goal at round end:</b> ' + esc(g.n) + ' · ' + esc(cnt.join(', ')) + '</span>';
-}
-function goalLineHTML() {   // phones: the round and its goal, beside the scores
-  if (UI.mode === 'tutfree' || G.phase === 'over' || !G.goals || !G.goals[G.round]) return '';
-  var gid = G.goals[G.round], me = UI.view, cnt = G.pl.map(function (p, i) { return (i === me ? 'you ' : p.name + ' ') + PP.goalCount(G, i, gid); }); cnt.unshift(cnt.splice(me, 1)[0]);
-  if (cnt.length > 2) cnt = [cnt[0], 'best rival ' + Math.max.apply(null, G.pl.map(function (p, i) { return i === me ? 0 : PP.goalCount(G, i, gid); }))];
-  return '<button type="button" class="goalln" data-gx="goalsd"><b>Round ' + (G.round + 1) + ' of ' + G.rounds + ' goal: ' + esc(cnt.join(', ')) + '</b><span>' + esc(PP.GOL[gid].n) + '</span></button>';
 }
 function scoreHTML() {   // F2: real points now, in plain words ("You 32 · Fern 28"); tap a name: you = how it adds up, a rival = their board
   var sc = G.pl.map(function (p, i) { return PP.scoreOf(G, i).total; }), me = UI.view, ord = G.pl.map(function (p, i) { return i; });

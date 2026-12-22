@@ -17,18 +17,18 @@
  "rules": [
   {
    "id": "stack-limit-dawn",
-   "text": "A region holds at most 10 Dawn army units (regulars + elites; leaders do not count)",
-   "predicate": "Object.keys(A.A).every(r => ['gr','df','au','hl','va'].reduce((t,n)=>t+(A.A[r][n]?A.A[r][n][0]+A.A[r][n][1]:0),0) <= 10)"
+   "text": "A region holds at most 10 Dawn army units (regulars + elites; leaders do not count); checked when no question is open (the extra units are taken off by a question)",
+   "predicate": "!!A.pend || Object.keys(A.A).every(r => ['gr','df','au','hl','va'].reduce((t,n)=>t+(A.A[r][n]?A.A[r][n][0]+A.A[r][n][1]:0),0) <= 10)"
   },
   {
    "id": "stack-limit-gloam",
-   "text": "A region holds at most 10 Gloam army units (regulars + elites; leaders do not count)",
-   "predicate": "Object.keys(A.A).every(r => ['pt','cv','sh'].reduce((t,n)=>t+(A.A[r][n]?A.A[r][n][0]+A.A[r][n][1]:0),0) <= 10)"
+   "text": "A region holds at most 10 Gloam army units (regulars + elites; leaders do not count); checked when no question is open (the extra units are taken off by a question)",
+   "predicate": "!!A.pend || Object.keys(A.A).every(r => ['pt','cv','sh'].reduce((t,n)=>t+(A.A[r][n]?A.A[r][n][0]+A.A[r][n][1]:0),0) <= 10)"
   },
   {
    "id": "unit-conservation",
-   "text": "Every nation's units per type (regular, elite, leader) are conserved across map + reserve + casualties",
-   "predicate": "Object.keys(B.R).every(n => [0,1,2].every(k => { const s=X=>[X.A,X.IN||{}].reduce((u,M)=>u+Object.keys(M).reduce((t,r)=>t+(M[r][n]?M[r][n][k]:0),0),0)+X.R[n][k]+X.dead[n][k]; return s(B)===s(A); }))"
+   "text": "Every nation's units per type (regular, elite, leader) are conserved across map + reserve + casualties + the rearguard of a battle",
+   "predicate": "Object.keys(B.R).every(n => [0,1,2].every(k => { const rear=X=>{let t=0;for(let p=X.pend;p;p=p.d&&p.d.back)if(p.h==='battle'&&p.d.rear&&p.d.rear[n])t+=p.d.rear[n][k];return t}; const s=X=>[X.A,X.IN||{}].reduce((u,M)=>u+Object.keys(M).reduce((t,r)=>t+(M[r][n]?M[r][n][k]:0),0),0)+X.R[n][k]+X.dead[n][k]+rear(X)+(n==='pt'&&k===2?Object.keys(X.N).reduce((t,r)=>t+X.N[r],0):0); return s(B)===s(A); }))"
   },
   {
    "id": "taint-range",

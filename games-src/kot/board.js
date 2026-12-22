@@ -28,10 +28,7 @@ function bfBuild(){if($bf('bfx'))return;const fx=document.createElement('div');f
     const mk=document.createElement('div');mk.id='bmarks';mk.setAttribute('aria-hidden','true');b.appendChild(mk);
     const tp=document.createElement('div');tp.id='btip';tp.setAttribute('aria-live','polite');b.appendChild(tp)}
   const f=document.createElement('div');f.id='bfinger';f.setAttribute('aria-hidden','true');f.innerHTML='<i></i>';document.body.appendChild(f);
-  // the score strip lives in the top bar; the menu gets the rows the hidden bar buttons used to open
-
-  const menu=document.querySelector('#menuwrap .menu');if(menu&&!menu.querySelector('[data-bfm]')){const rows=[['dr-market','🃏 Cards for sale','Every card in the shop, with its full text'],['dr-mine',' Your cards','What you own and what it does'],['dr-mons',' Monsters','Every monster’s cards and stats'],['dr-log',' What happened','Every event, newest first']];
-    menu.insertAdjacentHTML('afterbegin',rows.map(([g,t,s])=>`<button class="btn mrow" data-gx="${g}" data-bfm="1">${t}<small>${s}</small></button>`).join(''))}}
+}
 // ---- the one line on the board ----
 function bfOut(){if(!G||G.winner||G.mode!=='solo')return false;const me=meSeat();return me>=0&&!G.pl[me].alive}
 function bfLineText(){return typeof ppLine==='function'?ppLine(bfLineText0()):bfLineText0()}
@@ -199,7 +196,7 @@ function bfRace(){const dk=document.querySelector('.gx-dock');if(!dk)return;let 
   if(!G||PHONE.land){el.hidden=true;return}el.hidden=false;
   const me=meSeat(),live=G.pl.filter(q=>q.alive),top=live.slice().sort((a,b)=>b.vp-a.vp)[0],mine=me>=0?G.pl[me]:null;
   let who='';const wq=typeof G.winner==='string'&&/^P\d+$/.test(G.winner)?G.pl[+G.winner.slice(1)-1]:null;if(G.winner)who=wq?(wq===mine?'You win!':`${esc(mname(wq))} wins`):'Nobody wins';else if(top&&top.vp>0){const tie=live.filter(q=>q.vp===top.vp).length>1;who=tie?`Tied at ${top.vp} ★`:top===mine?` You lead`:` ${esc(mname(top))} <b>${top.vp} ★</b>`}
-  const html=`<span class="g">Goal <b>${GOAL()} ★</b></span>${mine?`<span class="y">You <b>${mine.vp} ★</b></span>`:''}${who?`<span class="l">${who}</span>`:''}`;
+  const html=`${mine?`<span class="y">You <b>${mine.vp}/${GOAL()} ★</b></span>`:`<span class="g">Goal <b>${GOAL()} ★</b></span>`}${who?`<span class="l">${who}</span>`:''}<button type="button" data-gx="dr-market" aria-label="Cards for sale">Cards</button><button type="button" data-gx="dr-log" aria-label="What happened">Log</button>`;
   if(el.innerHTML!==html)el.innerHTML=html}
 // ---- wiring ----
 {const _pr=phRender;phRender=function(){_pr.apply(this,arguments);try{bfRender()}catch(e){console.error(e)}};
