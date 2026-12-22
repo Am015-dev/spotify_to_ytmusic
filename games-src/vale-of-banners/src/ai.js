@@ -5,7 +5,7 @@
   function fclone(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   V.fclone = fclone;
   function rem(G) { return Math.max(0, 1 - (G.phase * 5 + G.round) / (G.nPhases * 5)); }
-  var STYLE = { keeps: { castle: 2.5 }, barges: { ship: 1.8, goods: 0.12 }, flocks: { pas: 2.5 }, silver: { mine: 2.5, silver: 0.3 } };
+  var STYLE = { keeps: { castle: 2.5 }, barges: { ship: 1.2, goods: 0.12 }, flocks: { pas: 2.5 }, silver: { mine: 2.5, silver: 0.3 } };
   function tileVal(G, p, t, r, st) {
     var phasesLeft = G.nPhases - G.phase - 1, b;
     switch (t.t) {

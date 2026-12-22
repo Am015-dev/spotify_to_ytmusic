@@ -82,7 +82,7 @@ D.MON = {
   ogre: { nm: 'Grub', ac: 14, hp: 8, xp: 6, fam: 'tusk', villain: 1, o: [{ at: 'tile', do: 'all', b: [7, 2], t: 'On a hero\'s tile: swings at all there. +7, 2 damage' }, { at: 1, do: 'step', b: [9, 2], t: 'Within 1 tile: steps up and grabs. +9, 2 damage' }] },
   witch: { nm: 'Mother Sallow', ac: 15, hp: 6, xp: 6, fam: 'hood', villain: 1, o: [{ at: 'adj', do: 'hit', b: [7, 1, 0, 'poison'], slip: 1, t: 'Next to a hero: hot ladle, then slips away. +7, 1 damage, poison' }, { at: 2, do: 'hit', b: [8, 2, 1], shot: 1, t: 'Within 2 tiles: throws a jar. +8, 2 damage, miss 1' }] },
   statue: { nm: 'The Stone King', the: 1, ac: 16, hp: 10, xp: 7, fam: 'deep', villain: 1, rage: 4, o: [{ at: 'adj', do: 'hit', b: [8, 1], t: 'Next to a hero: a slow fist. +8, 1 damage' }, { at: 1, do: 'step', b: [8, 1], t: 'Within 1 tile: steps up, slow fist. +8, 1 damage. Cracked at 4 hit points: faster and harder' }], o2: [{ at: 'tile', do: 'all', b: [10, 3], t: 'Cracked, on a hero\'s tile: stamps on all there. +10, 3 damage' }, { at: 1, do: 'step', b: [9, 2], t: 'Cracked, within 1 tile: runs up. +9, 2 damage' }] },
-  shade: { nm: 'The Man Without a Lamp', the: 1, ac: 15, hp: 7, xp: 7, fam: 'odd', villain: 1, o: [{ at: 1, do: 'all', b: [7, 1, 0, 'daze'], t: 'Within 1 tile: touches all heroes. +7, 1 damage, dazed' }, { at: 2, do: 'hit', b: [8, 2], shot: 1, t: 'Within 2 tiles: calls a name. +8, 2 damage' }] },
+  shade: { nm: 'The Man Without a Lamp', the: 1, ac: 15, hp: 7, xp: 7, fam: 'odd', villain: 1, o: [{ at: 'tile', do: 'all', b: [7, 1, 0, 'daze'], t: 'On a hero\'s tile: touches all there. +7, 1 damage, dazed' }, { at: 1, do: 'hit', b: [8, 2], shot: 1, t: 'Within 1 tile: calls a name. +8, 2 damage' }] },
   dragon: { nm: 'The Red One', the: 1, ac: 17, hp: 12, xp: 10, fam: 'scale', villain: 1, big: 1, walk: 2, o: [{ at: 'tile', do: 'all', b: [10, 2], t: 'On a hero\'s tile: claws at all there. +10, 2 damage' }, { at: 1, do: 'all', b: [8, 2, 1], t: 'Within 1 tile: fire on all heroes. +8, 2 damage, miss 1. Else 2 tiles closer' }] }
 };
 D.CLOSER = 'Else: 1 tile closer';
@@ -201,8 +201,76 @@ D.ITEMS = [
   I('horn', 'Old Horn', 'Once: every hero on your tile heals 1.', { when: 'hero', fx: 'horn' }), I('cloak', 'Grey Cloak', 'Once: when a monster hits you, it misses.', { when: 'struck' })
 ];
 D.ITEM = {}; D.ITEMS.forEach(function (c) { D.ITEM[c.id] = c; });
-// ---- levels: surges are the published dial. The adventure is ours: at = where the bell tile lies in the stack (first, last), chief = his hit points for 1 to 5 heroes
-D.LEVELS = { easy: { nm: 'Easy', surges: 3, at: [4, 6] }, normal: { nm: 'Normal', surges: 2, at: [5, 7] }, hard: { nm: 'Hard', surges: 1, at: [6, 8] } };
-D.ADV = { bell: { nm: 'The Stolen Bell', goal: 'Find the bell. Beat Chief Skrit.', size: 13, chief: [3, 4, 7, 9, 10] } };
+// ---- levels: surges are the published dial, everything else that differs stands in the adventure (tune)
+D.LEVELS = { easy: { nm: 'Easy', surges: 3 }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
+// ---- the four encounters that only their adventure brings. sure = cannot be bought off (as published)
+D.ENCA = [
+  C('song', 'event', 'They Sing Louder', 'The gate opens wider: it must be closed once more, but never more than four times.', { fx: 'song', sure: 1 }), C('flare', 'event', 'The Gate Flares', 'Every hero within 1 tile of the gate loses 1. Gate not found yet: a monster comes to the nearest open edge.', { fx: 'flare', sure: 1 }),
+  C('comes', 'event', 'It Turns Over', 'Two more noises. If the dragon is awake, it walks to you.', { fx: 'comes', sure: 1 }), C('breath', 'event', 'Hot Wind', 'Dragon awake: +8, 2 damage, miss 1 on all within 1 tile of it. Asleep: one more noise.', { fx: 'breath', sure: 1 })
+];
+D.ENCA.forEach(function (c) { D.E[c.id] = c; });
+// things that adventures put on tiles. load = carried away by whoever ends a move there with no monster left; need = the die for working on it instead of a blow
+[C('miner', 'thing', 'Lost Miner', 'End a move here with no monster left on the tile: he comes along.', { load: 1 }), C('sack', 'thing', 'Sack of Brew', 'End a move here with no monster left on the tile: you carry it.', { load: 1 }), C('gold', 'thing', 'Morrow\'s Gold', 'End a move here with no monster left on the tile: you take it.', { load: 1 }),
+  C('fire', 'thing', 'Kettle Fire', 'Instead of a blow: 8 or more on the die puts it out.', { need: 8 }), C('seal', 'thing', 'Stone Seal', 'Instead of a blow: 8 or more on the die breaks it.', { need: 8 }), C('lamp', 'thing', 'Old Lamp', 'Instead of a blow: you light it. No die.', { need: 0, to: 'lit' }), C('lit', 'thing', 'Burning Lamp', 'He can be struck on this tile and 1 tile around it.'),
+  C('rift', 'thing', 'The Red Gate', 'First beat all who guard it. Then, instead of a blow: 10 or more on the die closes it a little.', { need: 10 }), C('smoke', 'thing', 'Smoke', 'End a move here: lose 1.')].forEach(function (c) { D.THINGS.push(c); D.E[c.id] = c; });
+// ---- the thirteen adventures, one story. Arrays of five = for 1 to 5 heroes. Goals, rules and texts are ours.
+// win: beat (the foe) | hunt (n monsters) | bring (n loads to the stairs) | gather (n loads in hand) | out (all on the way out, with n loads) | work (n times) | last (n rounds)
+// size = tiles, the way in included; tile = the special one, at = where it lies in the stack (first, last); strew = the numbers of the laid tiles on which the thing lies
+D.ADV = {
+  bell: { no: 1, nm: 'The Stolen Bell', where: 'The upper mine', goal: 'Find the bell. Beat Chief Skrit.', rule: ['He guards what he stole', 'Skrit stands where the bell lies, and slips away after every stab.'], size: 13, tile: 'bell', win: 'beat', foe: 'chief',
+    tune: { easy: { at: [4, 6], hp: [3, 4, 7, 10, 12] }, normal: { at: [5, 7], hp: [3, 4, 7, 10, 12] }, hard: { at: [6, 8], hp: [3, 4, 7, 10, 12] } },
+    before: ['The bell of Emberhold warned of the dragon.', 'Last night Chief Skrit stole it.'], after: 'The bell hangs again, and Skrit swears that somebody paid him.', lost: 'Below, somebody rings the bell and laughs.',
+    ask: { q: 'What happens to Skrit?', a: [{ id: 'skrit-free', t: 'Let him run' }, { id: 'skrit-jail', t: 'Lock him up' }] } },
+  tails: { no: 2, nm: 'A Price on Tails', where: 'The mine road', goal: 'Beat {n} monsters.', rule: ['They hunt in pairs', 'On a tile with a black arrow stand two monsters.'], size: 16, pairs: 1, win: 'hunt',
+    tune: { easy: { n: [6, 10, 13, 17, 21] }, normal: { n: [8, 11, 14, 19, 23] }, hard: { n: [8, 11, 15, 19, 24] } },
+    before: ['Odile, the mayor, pays for every tail.', 'The road must be safe before the snow comes.'], after: 'The road is quiet, but three miners did not come home.', lost: 'Odile keeps her purse shut, and the road stays empty.' },
+  miners: { no: 3, nm: 'Three Lamps Below', where: 'The old shafts', goal: 'Bring {n} miners to the stairs.', rule: ['Tired legs', 'A hero is 1 slower for every miner who walks with him.'], size: 13, thing: 'miner', slow: 1, win: 'bring',
+    tune: { easy: { n: [2, 3, 4, 4, 5], strew: [2, 4, 7, 8, 9] }, normal: { n: [2, 3, 4, 4, 5], strew: [3, 5, 8, 9, 10] }, hard: { n: [2, 3, 4, 4, 5], strew: [4, 7, 9, 10, 11] } },
+    before: ['The father of little Tam is below, and two more.', 'Find them and bring them up.'], after: 'Tam has his father back, and he says: Captain Morrow locked us in.', lost: 'Tam sits on the stairs and waits.',
+    ask: { q: 'What do the miners do now?', a: [{ id: 'miners-rest', t: 'Rest at home' }, { id: 'miners-dig', t: 'Dig towards the vault' }] } },
+  toll: { no: 4, nm: 'The Captain\'s Toll', where: 'The iron doors', goal: 'Find the Iron Gate. Beat Captain Morrow.', rule: ['Doors', 'Some ways are shut. Stand beside a door and try it: open, trapped or locked.'], size: 12, start: 't36', tile: 't23', room: 'den-captain', doors: 1, win: 'beat', foe: 'captain',
+    tune: { easy: { at: [4, 5], hp: [4, 5, 6, 7, 9] }, normal: { at: [5, 6], hp: [5, 6, 7, 8, 11] }, hard: { at: [6, 7], hp: [5, 6, 7, 9, 11] } },
+    before: ['Captain Morrow sits behind iron doors and takes a toll from everybody.', 'Go down and do not pay.'], after: 'In his coat is a letter from Mother Sallow: the dragon must wake by spring.', lost: 'Morrow counts your coins and sends you home.' },
+  kettle: { no: 5, nm: 'The Kettle', where: 'The warm caves', goal: 'Beat Mother Sallow. Her fires heal her.', rule: ['Fires', 'As long as a fire burns, she heals 1 after every round. 8 or more puts a fire out.'], size: 12, tile: 't32', thing: 'fire', brew: 1, win: 'beat', foe: 'witch',
+    tune: { easy: { at: [3, 4], strew: [1], hp: [3, 4, 7, 9, 10] }, normal: { at: [4, 5], strew: [2], hp: [4, 5, 8, 10, 11] }, hard: { at: [4, 5], strew: [1, 3], hp: [3, 4, 7, 9, 11] } },
+    before: ['Mother Sallow cooks the brew that wakes the dragon.', 'Put out her fires, then stop her.'], after: 'She laughs: half of the brew is already in the larder.', lost: 'It smells of soup and sulphur, all the way up to Emberhold.',
+    ask: { q: 'What about her kettle?', a: [{ id: 'kettle-take', t: 'Take it along' }, { id: 'kettle-break', t: 'Break it' }] } },
+  larder: { no: 6, nm: 'Out of the Larder', where: 'Grub\'s larder', goal: 'Take {n} sacks and get out through the tunnel, all of you.', rule: ['Grub hunts', 'Grub comes in the third round. Beaten, he only sleeps for two moves and gets up again.'], size: 12, start: 't37', tile: 't38', thing: 'sack', hunter: 3, win: 'out', foe: 'ogre',
+    tune: { easy: { at: [4, 5], n: [1, 2, 2, 2, 2], strew: [2, 3], hp: [3, 4, 6, 8, 9], hunter: 4 }, normal: { at: [5, 7], n: [1, 2, 2, 2, 2], strew: [2, 4, 6], hp: [3, 5, 7, 9, 9], hunter: 3 }, hard: { at: [6, 7], n: [1, 2, 2, 2, 2], strew: [2, 4, 5], hp: [4, 5, 8, 10, 10], hunter: 3 } },
+    before: ['The sacks with the brew lie in Grub\'s larder.', 'Carry them out, and do not stay for dinner.'], after: 'The brew burns in the yard, and its smoke goes down, not up.', lost: 'Grub has not had such good company for years.' },
+  smoke: { no: 7, nm: 'Smoke in the Shafts', where: 'The deep shafts', goal: 'Get everybody to the Safe Door.', rule: ['Smoke', 'It comes from the stairs, tile by tile. Whoever ends a move in it loses 1.'], size: 20, tile: 't39', smoke: [3, 1], win: 'out',
+    tune: { easy: { at: [10, 11], smoke: [3, 1] }, normal: { at: [11, 13], smoke: [3, 1], twice: 6 }, hard: { at: [12, 14], smoke: [2, 1], twice: 5 } },
+    before: ['The shafts fill with smoke, and the stairs are gone.', 'There is one safe door. Find it together.'], after: 'Behind the safe door a king of stone sits on the only way down.', lost: 'The smoke goes home. You do not.' },
+  king: { no: 8, nm: 'The Stone King', where: 'The old battlefield', goal: 'Break {n} seals. Then beat the Stone King.', rule: ['Seals', 'He sleeps and cannot be hurt until the seals are broken. 8 or more breaks one.'], size: 12, start: 't35', thing: 'seal', sleeper: 1, win: 'beat', foe: 'statue',
+    tune: { easy: { n: [1, 1, 2, 2, 2], strew: [1, 3], hp: [4, 4, 5, 7, 8] }, normal: { n: [1, 2, 2, 2, 2], strew: [1, 3, 4], hp: [5, 4, 5, 7, 7] }, hard: { n: [2, 2, 2, 3, 3], strew: [1, 3, 5], hp: [4, 5, 6, 7, 8] } },
+    before: ['The Stone King sleeps on the only stair down.', 'Three seals hold him: break them and beat him.'], after: 'Under his throne the stair goes on, and gold glitters below.', lost: 'He sits down again. He has time.' },
+  vault: { no: 9, nm: 'The Open Vault', where: 'Morrow\'s vault', goal: 'Take {n} heaps of gold.', rule: ['Every coin has a guard', 'Whoever takes gold wakes a monster on that tile.'], size: 16, tile: 't40', thing: 'gold', greed: 1, win: 'gather',
+    tune: { easy: { at: [6, 8], n: [3, 4, 5, 5, 6], strew: [1, 3, 5, 6, 8, 9, 11] }, normal: { at: [6, 8], n: [4, 4, 5, 6, 6], strew: [1, 4, 6, 8, 9, 10, 12] }, hard: { at: [6, 8], n: [3, 4, 5, 6, 7], strew: [2, 4, 6, 8, 10, 11, 12, 13] } },
+    before: ['Morrow\'s vault stands open.', 'Take enough to pay for the last way down.'], after: 'Odile counts it twice, and then she smiles.', lost: 'The gold stays where it is. It always does.',
+    ask: { q: 'What is the gold for?', a: [{ id: 'gold-walls', t: 'Walls for Emberhold' }, { id: 'gold-gear', t: 'Better gear for you' }] } },
+  lamp: { no: 10, nm: 'The Man Without a Lamp', where: 'The unlit rooms', goal: 'Light the lamps. Beat the Man Without a Lamp.', rule: ['Only in the light', 'He can be struck only on the tile of a burning lamp and 1 tile around it.'], size: 13, thing: 'lamp', dark: 3, win: 'beat', foe: 'shade',
+    tune: { easy: { strew: [2, 4, 5], hp: [3, 5, 6, 8, 9], dark: 5 }, normal: { strew: [3, 5, 7], hp: [3, 6, 7, 8, 9], dark: 4 }, hard: { strew: [3, 6, 8], hp: [3, 6, 7, 8, 9], dark: 4 } },
+    before: ['Down here a man without a lamp calls the miners by name.', 'Light the old lamps, or you will not hit him.'], after: 'He leaves one lamp behind, and it never goes out.', lost: 'Now he knows your names too.',
+    ask: { q: 'Where does his lamp go?', a: [{ id: 'lamp-us', t: 'With you' }, { id: 'lamp-gate', t: 'Down to the gate' }] } },
+  gate: { no: 11, nm: 'The Red Gate', where: 'The Bone Gate', goal: 'Beat the guards. Close the Red Gate {n} times.', rule: ['It stands open', 'Every {every} rounds a monster comes through the gate, until it is closed.'], size: 11, tile: 't29', room: ['cells', 'camp', 'bears', 'choir', 'nest', 'spoils'], thing: 'rift', rift: 1, enca: ['song', 'flare'], win: 'work',
+    tune: { easy: { at: [2, 3], n: [1, 1, 2, 3, 4], every: 6, room: ['cells', 'camp', 'choir'] }, normal: { at: [2, 4], n: [1, 1, 2, 3, 4], every: 4 }, hard: { at: [2, 4], n: [1, 2, 2, 3, 4], every: 4 } },
+    before: ['Red Hoods hold a gate open for the dragon\'s guards.', 'Clear the hall and close it.'], after: 'The gate is shut, and far above you the bell is ringing.', lost: 'The gate stands open, and more are coming.' },
+  night: { no: 12, nm: 'The Long Night', where: 'Emberhold', goal: 'Hold the yard for {n} rounds.', rule: ['No way on', 'No tiles tonight. Every turn a monster climbs in, from round {wave} on two. Every second turn an encounter comes too.'], size: 0, laid: [['0,-1', 't16', 0], ['1,-1', 't04', 0], ['0,1', 't11', 2], ['1,1', 't03', 2]], siege: 1, win: 'last',
+    tune: { easy: { n: [10, 7, 6, 6, 6], wave: [5, 5, 5, 6, 6] }, normal: { n: [11, 7, 6, 6, 6], wave: [5, 5, 5, 6, 6] }, hard: { n: [11, 7, 6, 6, 6], wave: [5, 5, 5, 5, 5] } },
+    before: ['All that still walks is at the walls of Emberhold.', 'Hold the yard until morning.'], after: 'The sun comes up, and the mountain opens one eye.', lost: 'The bell rings on, but nobody hears it.' },
+  dragon: { no: 13, nm: 'The Hoard', where: 'The heart of the mountain', goal: 'Find the Bone Gate. Beat the Red One.', rule: ['Noise', 'Every encounter is a noise. At {noise} noises the dragon wakes and comes to you.'], size: 13, tile: 't29', room: 'hoard', enca: ['comes', 'breath'], win: 'beat', foe: 'dragon',
+    tune: { easy: { at: [3, 5], noise: 9, hp: [4, 5, 7, 8, 9] }, normal: { at: [4, 6], noise: 8, hp: [6, 6, 7, 8, 9] }, hard: { at: [4, 6], noise: 7, hp: [5, 6, 7, 8, 9] } },
+    before: ['The Red One turns in its sleep, and every noise counts.', 'Go down and end it, before it comes up.'], after: 'The bell rings over Emberhold, and this time nobody is afraid.', lost: 'It goes back to sleep. For now.' }
+};
+D.STOPS = Object.keys(D.ADV).sort(function (a, b) { return D.ADV[a].no - D.ADV[b].no; });
+// ---- what a choice brings later: adv = where it comes back, add = added to the numbers there. The six boons are gifts you can hold; the others change the place
+D.GIFTS = {
+  'skrit-jail': { adv: 'toll', boon: 'Skrit\'s Tip', add: { hp: -1 }, t: 'Skrit talks: the captain favours his left leg. Morrow has 1 hit point less.' }, 'skrit-free': { adv: 'larder', add: { at: -1 }, t: 'Skrit has not forgotten you. The tunnel lies 1 tile nearer.' },
+  'miners-rest': { adv: 'night', add: { n: -1 }, t: 'The miners stand on the wall with you. One round less.' }, 'miners-dig': { adv: 'vault', boon: 'The First Heap', add: { n: -1 }, t: 'The miners have dug up the first heap. One less to find.' },
+  'kettle-take': { adv: 'lamp', boon: 'The Good Kettle', add: { salve: 1 }, t: 'You cooked something better in her kettle. Every hero has a Healing Salve.' }, 'kettle-break': { adv: 'king', add: { n: -1 }, t: 'A shard of her kettle has cracked one seal already.' },
+  'gold-walls': { adv: 'night', boon: 'Odile\'s Wall', add: { surge: 1 }, t: 'The new wall holds. One more surge.' }, 'gold-gear': { adv: 'dragon', boon: 'Paid in Full', add: { items: 1 }, t: 'The smith was paid. Every hero has one more treasure.' },
+  'lamp-us': { adv: 'dragon', boon: 'The Lamp', add: { noise: 2 }, t: 'His lamp shows you where to step. The dragon sleeps 2 noises longer.' }, 'lamp-gate': { adv: 'gate', add: { n: -1 }, t: 'His lamp burns at the gate and holds it. One time less to close.' }
+};
+D.BOONS = Object.keys(D.GIFTS).filter(function (k) { return D.GIFTS[k].boon; });
 if (typeof module !== 'undefined') module.exports = D; else root.HBD = D;
 })(typeof window !== 'undefined' ? window : globalThis);

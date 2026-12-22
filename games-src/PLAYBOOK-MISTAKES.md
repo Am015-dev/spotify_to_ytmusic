@@ -330,13 +330,13 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12 |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
-| gloamwar (Basileia) | - | - | short war played by the coordinator, half a round on the laptop: gate B yes (threat arrows, plans with gain and risk, the rival does what he threatens). To do: battle scene is a form (4.14); "99 in 100" at a stronghold reads as if the city falls (say: field battle, then siege); the headline of a plan opens the rulebook |
+| gloamwar (Basileia) | - | - | short war played by the coordinator, half a round on the laptop: gate B yes (threat arrows, plans with gain and risk, the rival does what he threatens). To do: battle scene is a form (4.14); "99 in 100" at a stronghold reads as if the city falls (say: field battle, then siege); the headline of a plan opens the rulebook. All in work |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
 | thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work |
 | shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work |
-| vinegrave | - | - | real rules, points by source, no idea cards; opened only. To do: six white boxes for the points (4.14); to be played |
+| vinegrave | - | - | gates A and B look good: coordinator played 1.5 rounds of the normal game on the laptop against the real rules, phone opened only; NOT yet gate F. To do: empty title, six white boxes, bare tray, wrong ring after a rival buys: in work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work |

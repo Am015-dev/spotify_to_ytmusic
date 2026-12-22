@@ -10,17 +10,20 @@ Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, fold
   The other new bases of the block below still have to be copied with the next deploy.
 - Tests: `logic-test.js` (208 published rules), `rules-test.js`, `tools/rules-sim.js mix 0-5 | lore | levels | styles`.
 
-## 22 Dec 2026: the phone turn is redesigned (read this first; it replaces every older layout note below)
-- DESIGN-TURN.md = the drawing. Strip, one big place (my estate, or the market I walk to), my mat, one line, one dice tray, two buttons.
-- Gone: view tabs, second dice row, turn banner, round and "turn over" cards, peek card, chain bar, star line, toast lane.
-- One gate for everything that is not my move: `tapOn()` / `gateOff()` in ui.js. `UI.across` = whose side of the table is shown;
-  `UI.cap` = the line while something happens; `UI.ring` = pieces pointed at; `UI.vpHold` = scores until their points land.
-- One name per tile (`VB.tileName`), goods are one round token everywhere (`crateEl`).
+## 22 Dec 2026, evening: the turn is told by the table (read this first; it replaces every older layout note below)
+- DESIGN-TURN.md = the drawing. One table, no tabs. `UI.die` = what is in my hand (0, 1 or 's' for silver), `UI.sel` = a stored tile, `lit()` = everything it can
+  do; whatever is lit has `.glow` and one touch does it. No star, no rating, no best move: the bulb answers only when asked (`hintMove`).
+- Files: `plan.js` (fields, colour race, lore goals, what a rival wants, the sentence of the turn; pure), `first.js` (staged first game, pure part `VB.FIRST`, page
+  part `FG`), `feel.js` (drag, the moment of each tile, chain party), `table.css` (all of the table), `ui.js` (the rest). `phone.js` is gone.
+- Laptop: the rival's own table is at the side; its pieces have an x before the id (`pid(seat, id)`). Phone: his estate comes to the middle (`UI.across`).
+- First game: three short seasons of one game, then the full game. Lessons only under Rules > Practise one rule.
+- One gate for everything that is not my move: `tapOn()` / `gateOff()`. `UI.cap` = the line while something happens; `UI.vpHold` = scores until their points land.
 - Pictures: free-art/ has new tile bases, a burning Beacon, a boat for the Barge and a light table (recolor-bases.py). They are NOT in games/ yet:
   the live page still has the old dark layout. With the next deploy, from games-src/vale-of-banners/free-art:
   `cp bg-table.webp tile-keep.webp tile-mine.webp tile-barge.webp tile-bld-*.webp ../../../games/vale-of-banners/media/`
-- Tests: `node tools/gate-test.js` (whole games through the gate), `tools/lessons-test.js`, `smoke.js`, `story-test.js`.
-  Older scripts that look for tabs or banners (shoot*, dock-*, touch-bench, phone-play, drag-play, hud-test) were not updated.
+- Tests: `test/table-test.js` (both games by touch at both sizes), `test/first-test.js`, `test/plans-test.js` (gate B numbers), `test/rival-turn.js`,
+  `tools/gate-test.js`, `tools/lessons-test.js`, `smoke.js`, `story-test.js`, `logic-test.js`, `rules-test.js`. `test/player.js` = the touching player they share.
+  Older scripts that look for tabs or banners (shoot*, dock-*, touch-bench, phone-play, play-ui, drag-play, hud-test, newbie-test) were not updated.
 
 ## What plays
 - Full rules: 5 seasons x 5 rounds, 2 dice each, take / build / sell / workers, workers bend dice (6<->1 wraps), back lane for silver,
