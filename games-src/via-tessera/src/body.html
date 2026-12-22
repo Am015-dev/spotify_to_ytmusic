@@ -2,21 +2,19 @@
 <div class="gx-app" id="app">
 <main class="board gx-board" id="board" data-board aria-label="The map">
   <svg id="map" viewBox="0 0 980 600" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map"></svg>
-  <svg id="lbl" aria-hidden="true"></svg>
   <div id="banner" aria-live="polite"></div>
 </main>
 <div class="strips" id="race" aria-live="polite"></div>
-<div id="rivalcard" aria-live="polite"></div>
 <nav class="hud-r" aria-label="Game buttons">
-  <button class="ib" id="mktb" type="button" aria-label="Market"><svg viewBox="0 0 512 512" class="ic"><use href="#i-amphora"/></svg><b id="mktn"></b></button>
+  <button class="ib" id="mktb" type="button" aria-label="Market"><svg viewBox="0 0 512 512" class="ic"><use href="#i-cards"/></svg><b id="mktn"></b></button>
   <button class="ib" id="plb" type="button" aria-label="Points"><svg viewBox="0 0 512 512" class="ic"><use href="#i-laurel"/></svg></button>
-  <button class="ib" id="helpb" type="button" aria-label="Rules">?</button>
+  <button class="ib" id="helpb" type="button" aria-label="Rules"><svg viewBox="0 0 24 24" class="ic ln"><path d="M9 9a3 3 0 1 1 4.5 2.6C12.4 12.3 12 13 12 14M12 17.5v.1"/></svg></button>
+  <button class="ib gxst-q" id="lesb" type="button" aria-label="Lessons: learn by playing">Lessons</button>
   <button class="ib" id="menub" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" class="ic ln"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
 <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
-<div class="ptop"><p id="prompt" aria-live="polite"></p><button type="button" class="ib sm" id="promptq" aria-label="What does this card do?" hidden>?</button></div>
 <section class="dock" id="dock" aria-label="Your turn">
-  <div class="prow"><button type="button" class="round" id="undob" aria-label="Undo" hidden><svg viewBox="0 0 24 24" class="ic ln"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 8"/></svg></button><div id="acts"></div></div>
+  <div class="prow"><button type="button" class="round" id="undob" aria-label="Undo" hidden><svg viewBox="0 0 24 24" class="ic ln"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 8"/></svg></button><div id="rivalcard" aria-hidden="true"></div><div class="ptop"><p id="prompt" aria-live="polite"></p><button type="button" class="ib sm" id="promptq" aria-label="What does this card do?" hidden>?</button></div><div id="acts"></div></div>
   <div id="hand" role="group" aria-label="Your cards"></div>
   <div id="store" aria-label="Your storehouse"></div>
 </section>
