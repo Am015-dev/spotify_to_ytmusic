@@ -53,30 +53,30 @@ Miners' bell stolen from the village of Emberhold; it warned of the dragon. Bert
 | 3 The mountain wakes | all | staying or a black arrow = encounter; 0 hit points = surge | - |
 Stage 3 runs to the end: the bell tile, the chief, win or lose. The rules are the real ones all the time; only the start of the stacks is set.
 
-## Win rates of the road, simulated at printed numbers (22 Dec, evening)
+## Win rates of the road, simulated at printed numbers (22 Dec, night, complete decks)
 `node sim-road.js [numbers] [heroes] [games] [level]`, companion brain in every seat, Normal (2 surges), 200 games a number (campaigns: 200 whole campaigns), so give or take 3 to 7 points. Printed numbers are not changed.
-| No | Adventure | 1 hero | 2 heroes | 4 heroes | Campaign, 4 heroes |
-|---|---|---|---|---|---|
-| 1 | Left Behind | 24% | - | - |  |
-| 2 | Twelve Before Dawn | 57% | 74% | 98% |  |
-| 3 | The Satchel | 23% | 37% | 73% |  |
-| 4 | Behind the First Gate | 14% | 15% | 25% |  |
-| 5 | Shut Doors | 3% | 3% | 6% |  |
-| 6 | Three Masters | 1% | 0% | 0% | 12% of 228 games, 0.1 chambers a campaign |
-| 7 | The Old Guard | 25% | 38% | 48% |  |
-| 8 | Five from Emberhold | 5% | 10% | 18% |  |
-| 9 | The Dragon's Crown | 23% | 24% | 9% |  |
-| 10 | Five Candles | 9% | 13% | 17% |  |
-| 11 | Out, All of You! | 34% | 4% | 4% |  |
-| 12 | The Red One | 4% | 0% | 2% |  |
-| 13 | The Whole Mountain | 0% | 0% | 0% | 14% of 465 games, 0.3 chambers a campaign |
+| No | Adventure | 1 hero | 2 heroes | 4 heroes | Campaigns | Before the last 42 published cards |
+|---|---|---|---|---|---|---|
+| 1 | Left Behind | 19% | - | - |  | 24% / - / - |
+| 2 | Twelve Before Dawn | 54% | 72% | 97% |  | 57% / 74% / 98% |
+| 3 | The Satchel | 19% | 31% | 58% |  | 23% / 37% / 73% |
+| 4 | Behind the First Gate | 15% | 18% | 17% |  | 14% / 15% / 25% |
+| 5 | Shut Doors | 11% | 6% | 3% |  | 3% / 3% / 6% |
+| 6 | Three Masters | 1% | 0% | 0% | 1 hero 4%, 2 heroes 0%, 4 heroes 8% of single games won | 1% / 0% / 0% |
+| 7 | The Old Guard | 29% | 31% | 27% |  | 25% / 38% / 48% |
+| 8 | Five from Emberhold | 15% | 12% | 11% |  | 5% / 10% / 18% |
+| 9 | The Dragon's Crown | 21% | 14% | 9% |  | 23% / 24% / 9% |
+| 10 | Five Candles | 17% | 17% | 8% |  | 9% / 13% / 17% |
+| 11 | Out, All of You! | 28% | 8% | 4% |  | 34% / 4% / 4% |
+| 12 | The Red One | 7% | 2% | 2% |  | 4% / 0% / 2% |
+| 13 | The Whole Mountain | 0% | 0% | 0% | 1 hero 3%, 2 heroes 5%, 4 heroes 11% of single games won | 0% / 0% / 0% |
 
 What it says, and what it does not:
 - Half of all two-hero games never see the chamber: a turn costs 1.4 hit points (monsters .8, encounters .5, poison .1) and gives back .8.
 - In the campaigns monsters leave gold instead of treasure (published), and most games are lost without better things: 12 of 60 becomes 2 of 60 with the same three chambers.
 - It is not a matter of the brain's weights: 25 settings, bolder and more careful, are all within a few points or worse. Playing four options ahead over two rounds with shuffled piles was no better (0 of 24): it stays put too often.
 - What helped: once the chamber is open the team goes for those who must be beaten (13 to 22 % over six places).
-- Measured BEFORE the 25 missing published powers, 11 treasures and 6 encounters are in (slices 1, 2, 4). Measure again then; that is the honest lever, together with Easy (3 surges).
+- Measured again with all published powers, treasures and encounters in. They did not make the road easier: with 4 heroes No 3 fell from 73 to 58 %, No 7 from 48 to 27 %, the rest is within the give or take or slightly lower. So 4 to 13 are mostly or nearly always lost at printed numbers with this brain (6 to 31 % with two heroes, the red one 2 %, both campaigns 0 %). How a person fares is not known. Untried levers: a stronger brain for the new cards, Easy (3 surges), a better opening set of cards.
 
 ## Win rates of the thirteen places beside the road, simulated
 `node sim-adv.js <id> <levels> <heroes> <games>`, companion brain in every seat, 22 Dec, with the published decks and the new brain. Our own thirteen places. Two heroes: 100 games a number (give or take 10 points); other party sizes: 24 to 30 (give or take 18).

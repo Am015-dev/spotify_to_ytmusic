@@ -152,7 +152,7 @@ async function run(browser,W,H,mode){const tag=W+'x'+H+' '+mode;const t0=Date.no
     const e=await p.evaluate(()=>{const c=document.querySelector('.gxt-end');return c&&[...c.querySelectorAll('[data-gxt-end]')].map(b=>({t:b.textContent,k:b.dataset.gxtEnd,r:(()=>{const q=b.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom]})()}))});
     if(!e||e.length!==1||e[0].k!=='chapter'||!/Start the journey/.test(e[0].t))note(tag,'story prologue end card buttons: '+JSON.stringify(e));
     else{await p.touchscreen.tap((e[0].r[0]+e[0].r[2])/2,(e[0].r[1]+e[0].r[3])/2);await sleep(900);
-      {for(let k=0;k<8;k++){const q=await p.evaluate(()=>({camp:!!UI.camp&&!!G&&UI.started,skip:(()=>{const b=document.querySelector('.gxst-skip');if(!b)return null;const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})(),go:(()=>{const b=document.querySelector('.gxj-row .gxj-go');if(!b)return null;const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()}));
+      {for(let k=0;k<8;k++){const q=await p.evaluate(()=>({camp:!!UI.camp&&!!G&&UI.started,skip:(()=>{const b=document.querySelector('.gxs-skip');if(!b)return null;const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})(),go:(()=>{const b=document.querySelector('.gxj-row .gxj-go');if(!b)return null;const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()}));
         if(q.camp)break;const t=q.skip||q.go;if(t)await p.touchscreen.tap(t[0],t[1]);await sleep(500)}
         const ok=await p.evaluate(()=>!!UI.camp&&!!G&&UI.started&&!G.over&&G.round===1&&!(UI.cfg&&UI.cfg.tutorial));
         if(!ok)note(tag,'chapter 1 did not start after its intro')}}

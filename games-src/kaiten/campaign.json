@@ -1,368 +1,1758 @@
 {
-  "game": "kaiten",
-  "title": "The Golden Plate",
-  "version": 1,
-  "cast": {
-    "suzu":  { "name": "Auntie Suzu", "portrait": "camp-suzu.webp", "emoji": "🍵", "color": "#b5452a" },
-    "mina":  { "name": "Mina", "portrait": "camp-mina.webp", "emoji": "🍣", "color": "#e5553a" },
-    "pip":   { "name": "Pip", "portrait": "camp-pip.webp", "emoji": "🥟", "color": "#5aa83c" },
-    "kofi":  { "name": "Kofi", "portrait": "camp-kofi.webp", "emoji": "🚌", "color": "#7a5ac8" },
-    "odile": { "name": "Odile", "portrait": "camp-odile.webp", "emoji": "🍮", "color": "#e0a31c" },
-    "taro":  { "name": "Taro", "portrait": "camp-taro.webp", "emoji": "🍜", "color": "#2a97a0" }
+ "game": "kaiten",
+ "title": "Who Took the Bite?",
+ "version": 2,
+ "journey": true,
+ "cast": {
+  "suzu": {
+   "name": "Auntie Suzu",
+   "portrait": "camp-suzu.webp",
+   "emoji": "",
+   "color": "#b5452a"
   },
-  "acts": [
-    { "act": 1, "title": "The Lunch Belt", "blurb": "Learn what every plate is worth, one dish at a time." },
-    { "act": 2, "title": "The Dinner Rush", "blurb": "Fuller tables, sharper regulars, and dessert on the line." },
-    { "act": 3, "title": "The Midnight Belt", "blurb": "Only the night-shift regulars remain. Win the Golden Plate." },
-    {"act": 4, "title": "The Late Menu", "blurb": "The regulars bring their own house rules."}
-  ],
-  "twists": [
-    { "id": "roll-fever", "where": "ai", "how": "While the chapter is played, multiply the computer's roll-race weight (AI.params.makiFut) by `param`, so it chases Seaweed Rolls harder." },
-    { "id": "sweet-tooth", "where": "ai", "how": "While the chapter is played, multiply the computer's custard weight (AI.params.pudFut) by `param`, so it hoards Custard Cups." },
-    { "id": "long-think", "where": "ai", "how": "Hard computer seats pass opts.units = `param` (default 250) to KK.AI.choose, so they test more possible hands before each pick." }
-  ],
-  "chapters": [
+  "mina": {
+   "name": "Mina",
+   "portrait": "camp-mina.webp",
+   "emoji": "",
+   "color": "#e5553a"
+  },
+  "pip": {
+   "name": "Pip",
+   "portrait": "camp-pip.webp",
+   "emoji": "",
+   "color": "#5aa83c"
+  },
+  "kofi": {
+   "name": "Kofi",
+   "portrait": "camp-kofi.webp",
+   "emoji": "",
+   "color": "#7a5ac8"
+  },
+  "odile": {
+   "name": "Odile",
+   "portrait": "camp-odile.webp",
+   "emoji": "",
+   "color": "#e0a31c"
+  },
+  "taro": {
+   "name": "Taro",
+   "portrait": "camp-taro.webp",
+   "emoji": "",
+   "color": "#2a97a0"
+  },
+  "ume": {
+   "name": "Mr Ume",
+   "portrait": "camp-ume.webp",
+   "emoji": "",
+   "color": "#7d5a86"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "Lantern Street",
+   "blurb": "One note, one word, and the first suspects."
+  },
+  {
+   "act": 2,
+   "title": "The Harbour",
+   "blurb": "People here go red when you ask."
+  },
+  {
+   "act": 3,
+   "title": "The Night Market",
+   "blurb": "Everybody has a note and nobody says so."
+  },
+  {
+   "act": 4,
+   "title": "The Hill",
+   "blurb": "Up the belt, to the one seat at the top."
+  }
+ ],
+ "twists": [
+  {
+   "id": "roll-fever",
+   "where": "ai",
+   "how": "While the chapter is played, multiply the computer's roll-race weight (AI.params.makiFut) by `param`, so it chases Seaweed Rolls harder."
+  },
+  {
+   "id": "sweet-tooth",
+   "where": "ai",
+   "how": "While the chapter is played, multiply the computer's custard weight (AI.params.pudFut) by `param`, so it hoards Custard Cups."
+  },
+  {
+   "id": "long-think",
+   "where": "ai",
+   "how": "Hard computer seats pass opts.units = `param` (default 250) to KK.AI.choose, so they test more possible hands before each pick."
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "The First Suspect",
+   "boss": false,
+   "stop": {
+    "line": "Pip was hungry at noon, so Pip is the first suspect.",
+    "new": "Take one plate, pass the rest on. Three rounds.",
+    "after": "Pip eats everything he touches. It was not him."
+   },
+   "opponent": {
+    "name": "Pip",
+    "portrait": "camp-pip.webp",
+    "emoji": "",
+    "cast": "pip",
+    "personality": "Hungry. That is all.",
+    "aiLevel": "easy",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     4
+    ],
+    "skill": [
+     -0.8,
+     0.07,
+     0.42
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": true,
+   "stars": [
     {
-      "id": "c1", "act": 1, "title": "First Plates", "boss": false,
-      "intro": [
-        { "who": "suzu", "text": "Welcome to the Turning Plate, Mina. Lunch is quiet, so let's practise." },
-        { "who": "suzu", "text": "Pick one plate, then pass the rest of your hand along the belt. That's all there is to it." },
-        { "who": "pip", "text": "I want one of everything! Hi! Can I sit here?" }
-      ],
-      "outro": [
-        { "who": "suzu", "text": "See? Steam Buns get better the more you stack. Remember that ladder." },
-        { "who": "pip", "text": "You beat me! Next time I'm taking ALL the buns." }
-      ],
-      "opponent": { "name": "Pip", "portrait": "camp-pip.webp", "emoji": "🥟", "cast": "pip",
-        "personality": "Cheerful and hungry, picks whichever plate looks happiest.",
-        "aiLevel": "easy", "aiStyle": "standard" },
-      "setup": { "np": 2, "seats": [4], "level": "easy", "lv": ["easy", "easy", "easy", "easy"] },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win the meal against Pip." },
-      "hints": true,
-      "stars": [
-        { "text": "Win the meal", "test": { "k": "won" } },
-        { "text": "Score 6 or more from Steam Buns", "test": { "k": "bunPts", "op": ">=", "v": 6 } },
-        { "text": "Score 40 points or more", "test": { "k": "score", "op": ">=", "v": 40 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Pip is already as gentle as can be; the hints stay on." },
-      "unlock": [ { "type": "portrait", "id": "pip", "text": "Pip's portrait" } ]
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
     },
     {
-      "id": "c2", "act": 1, "title": "Sets of Three", "boss": false,
-      "intro": [
-        { "who": "suzu", "text": "Fish Slices are fussy: one or two score nothing, three make 10 points." },
-        { "who": "suzu", "text": "If you start a set, watch what's coming round. Finish it or don't start it." },
-        { "who": "pip", "text": "I don't get it, but fish are pretty." }
-      ],
-      "outro": [
-        { "who": "suzu", "text": "A finished set is the biggest single plate on the belt. Well timed." }
-      ],
-      "opponent": { "name": "Pip", "portrait": "camp-pip.webp", "emoji": "🥟", "cast": "pip",
-        "personality": "Grabs what looks nice, so half-built sets often survive the trip round.",
-        "aiLevel": "easy", "aiStyle": "standard" },
-      "setup": { "np": 2, "seats": [4], "level": "easy", "lv": ["easy", "easy", "easy", "easy"] },
-      "twist": null,
-      "goal": { "type": "custom", "value": 10, "text": "Win, scoring at least 10 points from Fish Slices." },
-      "hints": true,
-      "stars": [
-        { "text": "Win with 10+ points from Fish Slices", "test": { "k": "fishPts", "op": ">=", "v": 10 } },
-        { "text": "Score 20 or more from Fish Slices", "test": { "k": "fishPts", "op": ">=", "v": 20 } },
-        { "text": "Win by 10 or more", "test": { "k": "margin", "op": ">=", "v": 10 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Just win the meal; the Fish Slice target becomes a bonus star." },
-      "unlock": [ { "type": "title", "id": "set-builder", "text": "Title: Set Builder" } ]
+     "text": "Score 6 or more from Steam Buns",
+     "test": {
+      "k": "bunPts",
+      "op": ">=",
+      "v": 6
+     }
     },
     {
-      "id": "c3", "act": 1, "title": "The Roll Race", "boss": false,
-      "intro": [
-        { "who": "kofi", "text": "Room for one more? I just finished my bus route and I want rolls!" },
-        { "who": "suzu", "text": "Each round, most roll icons scores 6 and second most scores 3. Count the icons, not the cards." },
-        { "who": "suzu", "text": "Three diners now: hands pass round faster than you think." }
-      ],
-      "outro": [
-        { "who": "kofi", "text": "Ha! You out-rolled me. I'm cheering anyway!" },
-        { "who": "suzu", "text": "Rolls are a race. Sometimes the smart move is second place for 3." }
-      ],
-      "opponent": { "name": "Kofi", "portrait": "camp-kofi.webp", "emoji": "🚌", "cast": "kofi",
-        "personality": "Loud, friendly, and he loves a roll race.",
-        "aiLevel": "easy", "aiStyle": "standard" },
-      "setup": { "np": 3, "seats": [3, 4], "level": "easy", "lv": ["easy", "easy", "easy", "easy"] },
-      "twist": null,
-      "goal": { "type": "custom", "value": 2, "text": "Win, taking the 6-point roll prize in at least 2 of the 3 rounds." },
-      "hints": true,
-      "stars": [
-        { "text": "Take the roll prize in 2 rounds", "test": { "k": "rollWins", "op": ">=", "v": 2 } },
-        { "text": "Score 12 or more from Seaweed Rolls", "test": { "k": "rollPts", "op": ">=", "v": 12 } },
-        { "text": "Score 40 points or more", "test": { "k": "score", "op": ">=", "v": 40 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "np": 2, "seats": [3] }, "maxStars": 2, "text": "Just you and Kofi, so there is only one rival in the roll race." },
-      "unlock": [ { "type": "portrait", "id": "kofi", "text": "Kofi's portrait" } ]
-    },
-    {
-      "id": "c4", "act": 1, "title": "Kofi's Lunch Rush", "boss": true,
-      "intro": [
-        { "who": "kofi", "text": "Lunch rush! Everyone on my route comes here. Let's make it a contest." },
-        { "who": "suzu", "text": "Fire Paste triples the next nigiri you serve on it. A Moon Nigiri becomes 9." },
-        { "who": "suzu", "text": "Kofi will chase rolls. Let him, and feed your paste instead." }
-      ],
-      "outro": [
-        { "who": "suzu", "text": "You've learned every plate on the lunch belt. The dinner crowd is tougher." },
-        { "who": "kofi", "text": "Best lunch of the week, even though I lost. Come for dinner!" }
-      ],
-      "opponent": { "name": "Kofi", "portrait": "camp-kofi.webp", "emoji": "🚌", "cast": "kofi",
-        "personality": "Bus driver, knows every regular, throws everything at the roll race.",
-        "aiLevel": "easy", "aiStyle": "roll-fever",
-        "taunt": "Ding ding! All aboard the roll express. Better luck next stop!",
-        "praise": "Ha! You cleaned me out. That's the best ride I've had all week." },
-      "setup": { "np": 2, "seats": [3], "level": "easy", "lv": ["easy", "easy", "easy", "easy"] },
-      "twist": { "id": "roll-fever", "param": 1.4, "text": "Boss rule: Kofi chases Seaweed Rolls even harder than usual." },
-      "goal": { "type": "win", "value": null, "text": "Win the meal against Kofi." },
-      "hints": true,
-      "stars": [
-        { "text": "Win the meal", "test": { "k": "won" } },
-        { "text": "Earn 4 or more bonus points from Fire Paste", "test": { "k": "pasteBonus", "op": ">=", "v": 4 } },
-        { "text": "Score 45 points or more", "test": { "k": "score", "op": ">=", "v": 45 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Kofi plays his usual game; no extra roll chasing." },
-      "unlock": [ { "type": "act", "id": "2", "text": "Act 2: The Dinner Rush" }, { "type": "cardback", "id": "lunch-belt", "text": "Lunch Belt card back" } ]
-    },
-    {
-      "id": "c5", "act": 2, "title": "Dessert First", "boss": false,
-      "intro": [
-        { "who": "odile", "text": "Young lady, I have never left this belt without dessert. Not once in forty years." },
-        { "who": "suzu", "text": "Custard Cups stay with you to the end. With two diners, most cups scores 6." },
-        { "who": "suzu", "text": "The dinner regulars play properly. No more gentle passes." }
-      ],
-      "outro": [
-        { "who": "odile", "text": "Well! You ate your vegetables and your dessert. I approve." }
-      ],
-      "opponent": { "name": "Odile", "portrait": "camp-odile.webp", "emoji": "🍮", "cast": "odile",
-        "personality": "Retired baker in a tall hat; fair, steady, never skips dessert.",
-        "aiLevel": "normal", "aiStyle": "standard" },
-      "setup": { "np": 2, "seats": [2], "level": "normal", "lv": ["normal", "normal", "normal", "normal"] },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win the meal against Odile." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the meal", "test": { "k": "won" } },
-        { "text": "Score the 6 custard points", "test": { "k": "custardPts", "op": ">=", "v": 6 } },
-        { "text": "Win by 5 or more", "test": { "k": "margin", "op": ">=", "v": 5 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Odile is in a generous mood tonight." },
-      "unlock": [ { "type": "portrait", "id": "odile", "text": "Odile's portrait" } ]
-    },
-    {
-      "id": "c6", "act": 2, "title": "Table for Three", "boss": false,
-      "intro": [
-        { "who": "kofi", "text": "Dinner shift's over. Budge up, Odile!" },
-        { "who": "suzu", "text": "Three at the belt again, and now both of them play well." },
-        { "who": "suzu", "text": "With three diners, fewest Custard Cups loses 6. Don't end with none." }
-      ],
-      "outro": [
-        { "who": "suzu", "text": "Forty points at a full dinner table. The midnight crowd has noticed you." }
-      ],
-      "opponent": { "name": "Kofi and Odile", "portrait": "camp-kofi.webp", "emoji": "🚌", "cast": "kofi",
-        "personality": "Kofi races for rolls while Odile quietly collects dessert.",
-        "aiLevel": "normal", "aiStyle": "standard" },
-      "setup": { "np": 3, "seats": [2, 3], "level": "normal", "lv": ["normal", "normal", "normal", "normal"] },
-      "twist": null,
-      "goal": { "type": "score", "value": 40, "text": "Win with at least 40 points." },
-      "hints": false,
-      "stars": [
-        { "text": "Win with 40 or more", "test": { "k": "score", "op": ">=", "v": 40 } },
-        { "text": "Don't lose points for fewest Custard Cups", "test": { "k": "custardPts", "op": ">=", "v": 0 } },
-        { "text": "Score 20 or more in a single round", "test": { "k": "bestRound", "op": ">=", "v": 20 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Kofi and Odile have had a long day and play more loosely." },
-      "unlock": [ { "type": "table", "id": "dinner-counter", "text": "Dinner counter table skin" } ]
-    },
-    {
-      "id": "c7", "act": 2, "title": "Odile's Sweet Table", "boss": true,
-      "intro": [
-        { "who": "odile", "text": "Tonight I am here for the custard, dear. Every cup of it." },
-        { "who": "suzu", "text": "She'll hoard cups. You can fight her for them, or out-score the 6 points she wins." },
-        { "who": "suzu", "text": "Either way, count her cups before you pass her a hand full of dessert." }
-      ],
-      "outro": [
-        { "who": "odile", "text": "Forty years, and you are the first to beat me at my own dessert." },
-        { "who": "suzu", "text": "There's one regular left. He only comes in after midnight." }
-      ],
-      "opponent": { "name": "Odile", "portrait": "camp-odile.webp", "emoji": "🍮", "cast": "odile",
-        "personality": "Polite, patient, and utterly unwilling to give up a Custard Cup.",
-        "aiLevel": "normal", "aiStyle": "sweet-tooth",
-        "taunt": "Dessert always wins, dear. Do come again tomorrow.",
-        "praise": "Bravo. Take the last custard, you've earned it." },
-      "setup": { "np": 2, "seats": [2], "level": "normal", "lv": ["normal", "normal", "normal", "normal"] },
-      "twist": { "id": "sweet-tooth", "param": 1.4, "text": "Boss rule: Odile hunts Custard Cups harder than usual." },
-      "goal": { "type": "win", "value": null, "text": "Win the meal against Odile." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the meal", "test": { "k": "won" } },
-        { "text": "Score 50 points or more", "test": { "k": "score", "op": ">=", "v": 50 } },
-        { "text": "Win by 8 or more", "test": { "k": "margin", "op": ">=", "v": 8 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Odile plays gently and leaves some custard for you." },
-      "unlock": [ { "type": "act", "id": "3", "text": "Act 3: The Midnight Belt" }, { "type": "cardback", "id": "custard", "text": "Custard card back" } ]
-    },
-    {
-      "id": "c8", "act": 3, "title": "The Night Shift", "boss": false,
-      "intro": [
-        { "who": "taro", "text": "Suzu says you're good. I count every plate. Let's see." },
-        { "who": "suzu", "text": "Taro remembers every hand he has seen. Don't leave him easy pairs." },
-        { "who": "suzu", "text": "No tricks tonight: just you, him, and a clean belt." }
-      ],
-      "outro": [
-        { "who": "taro", "text": "Hm. You took the last prawn on purpose. I noticed." }
-      ],
-      "opponent": { "name": "Taro", "portrait": "camp-taro.webp", "emoji": "🍜", "cast": "taro",
-        "personality": "Quiet noodle cook who eats at midnight and punishes every loose plate.",
-        "aiLevel": "hard", "aiStyle": "standard" },
-      "setup": { "np": 2, "seats": [1], "level": "hard", "lv": ["hard", "hard", "hard", "hard"] },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win the meal against Taro." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the meal", "test": { "k": "won" } },
-        { "text": "Score 50 points or more", "test": { "k": "score", "op": ">=", "v": 50 } },
-        { "text": "Never leave Fire Paste unused at a round's end", "test": { "k": "wastedPaste", "op": "<=", "v": 0 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "level": "normal", "lv": ["normal", "normal", "normal", "normal"] }, "maxStars": 2, "text": "Taro is tired after his shift and plays at normal strength." },
-      "unlock": [ { "type": "portrait", "id": "taro", "text": "Taro's portrait" } ]
-    },
-    {
-      "id": "c9", "act": 3, "title": "Full Belt at Midnight", "boss": false,
-      "intro": [
-        { "who": "kofi", "text": "Night bus is parked! Is this the big one? I brought Odile and Pip." },
-        { "who": "suzu", "text": "Five diners, seven cards each. Plates come back to you far less often." },
-        { "who": "suzu", "text": "Taro plays at full strength; the others are here for fun, mostly." }
-      ],
-      "outro": [
-        { "who": "pip", "text": "That was the loudest dinner ever. You won it!" },
-        { "who": "taro", "text": "Tomorrow, the Golden Plate. Just us." }
-      ],
-      "opponent": { "name": "Taro and friends", "portrait": "camp-taro.webp", "emoji": "🍜", "cast": "taro",
-        "personality": "Taro hunts points while the regulars scramble for rolls and custard.",
-        "aiLevel": "hard", "aiStyle": "standard" },
-      "setup": { "np": 5, "seats": [1, 2, 3, 4], "level": "hard", "lv": ["hard", "normal", "normal", "easy"] },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win the meal with all five diners at the belt." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the meal", "test": { "k": "won" } },
-        { "text": "Don't lose points for fewest Custard Cups", "test": { "k": "custardPts", "op": ">=", "v": 0 } },
-        { "text": "Win by 5 or more", "test": { "k": "margin", "op": ">=", "v": 5 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "level": "normal", "lv": ["normal", "normal", "easy", "easy"] }, "maxStars": 2, "text": "Taro plays at normal strength and Kofi and Pip play gently." },
-      "unlock": [ { "type": "table", "id": "midnight-belt", "text": "Midnight belt table skin" } ]
-    },
-    {
-      "id": "c10", "act": 3, "title": "The Golden Plate", "boss": true,
-      "intro": [
-        { "who": "suzu", "text": "Once a year, the best diner at my belt eats from the Golden Plate." },
-        { "who": "taro", "text": "I've held it three years. I count every dish that goes round." },
-        { "who": "suzu", "text": "He's sharp, Mina, but he can only take one plate a turn. Same as you." }
-      ],
-      "outro": [
-        { "who": "taro", "text": "The plate is yours. I'll be here tomorrow night. And the next." },
-        { "who": "suzu", "text": "The Golden Plate, Mina. The whole belt is clapping." }
-      ],
-      "opponent": { "name": "Taro", "portrait": "camp-taro.webp", "emoji": "🍜", "cast": "taro",
-        "personality": "Three-time champion; silent, exact, never wastes a pick.",
-        "aiLevel": "hard", "aiStyle": "standard",
-        "taunt": "Every plate counted. Every plate mine. Come back next year.",
-        "praise": "You counted better than me tonight. Eat well, champion." },
-      "setup": { "np": 2, "seats": [1], "level": "hard", "lv": ["hard", "hard", "hard", "hard"] },
-      "twist": { "id": "long-think", "param": 500, "text": "Boss rule: Taro thinks longer about every dish." },
-      "goal": { "type": "win", "value": null, "text": "Win the meal against Taro, the reigning champion." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the Golden Plate", "test": { "k": "won" } },
-        { "text": "Score 55 points or more", "test": { "k": "score", "op": ">=", "v": 55 } },
-        { "text": "Win by 5 or more", "test": { "k": "margin", "op": ">=", "v": 5 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "level": "normal", "lv": ["normal", "normal", "normal", "normal"] }, "maxStars": 2, "text": "Taro plays at normal strength and does not think longer." },
-      "unlock": [ { "type": "title", "id": "golden-plate", "text": "Title: Keeper of the Golden Plate" }, { "type": "cardback", "id": "golden", "text": "Golden card back" } ]
-    },
-    {
-      "id": "c11",
-      "act": 4,
-      "title": "Kofi's Banner",
-      "boss": false,
-      "intro": [{"who": "suzu", "text": "You hold the Golden Plate, Mina. Now the regulars want rematches, with house rules."}, {"who": "kofi", "text": "My bus banner says it all: rolls first, everything else later!"}, {"who": "suzu", "text": "He will spend his picks on rolls. Let him have them and build sets."}],
-      "outro": [{"who": "kofi", "text": "You let me win the rolls and still beat me? That's cheeky. I like it."}],
-      "opponent": {"name": "Kofi", "portrait": "camp-kofi.webp", "emoji": "🚌", "cast": "kofi", "personality": "Waves his banner and throws everything at the roll race.", "aiLevel": "normal", "aiStyle": "standard"},
-      "setup": {"np": 2, "seats": [3], "level": "normal", "lv": ["normal", "normal", "normal", "normal"]},
-      "twist": {"id": "roll-fever", "param": 1.6, "text": "House rule: Kofi chases Seaweed Rolls much harder than usual."},
-      "goal": {"type": "win", "value": null, "text": "Win the meal against Kofi and his banner."},
-      "hints": false,
-      "stars": [{"text": "Win the meal", "test": {"k": "won"}}, {"text": "Score 45 points or more", "test": {"k": "score", "op": ">=", "v": 45}}, {"text": "Waste no Fire Paste", "test": {"k": "wastedPaste", "op": "<=", "v": 0}}],
-      "easier": {"aiLevel": "easy", "setup": {"level": "easy", "lv": ["easy", "easy", "easy", "easy"]}, "maxStars": 2, "text": "Kofi plays at easy strength."},
-      "unlock": []
-    },
-    {
-      "id": "c12",
-      "act": 4,
-      "title": "Custard Debt",
-      "boss": false,
-      "intro": [{"who": "odile", "text": "I will have my custard tonight, dear. All of it, if I can."}, {"who": "suzu", "text": "Three at the table, so the fewest cups LOSES 6. Do not end up last in custard."}],
-      "outro": [{"who": "odile", "text": "You kept your custard up. Pip, darling, you owe the kitchen six points."}],
-      "opponent": {"name": "Odile and Pip", "portrait": "camp-odile.webp", "emoji": "🍮", "cast": "odile", "personality": "Odile never lets a cup go by; Pip grabs anything sweet.", "aiLevel": "normal", "aiStyle": "standard"},
-      "setup": {"np": 3, "seats": [2, 4], "level": "normal", "lv": ["normal", "easy", "easy", "easy"]},
-      "twist": {"id": "sweet-tooth", "param": 1.6, "text": "House rule: Odile hunts Custard Cups much harder than usual."},
-      "goal": {"type": "win", "value": null, "text": "Win a three-diner meal while Odile hunts the custard."},
-      "hints": false,
-      "stars": [{"text": "Win the meal", "test": {"k": "won"}}, {"text": "Do not lose points for custard", "test": {"k": "custardPts", "op": ">=", "v": 0}}, {"text": "Score 40 points or more", "test": {"k": "score", "op": ">=", "v": 40}}],
-      "easier": {"aiLevel": "easy", "setup": {"level": "easy", "lv": ["easy", "easy", "easy", "easy"]}, "maxStars": 2, "text": "Odile plays at easy strength."},
-      "unlock": []
-    },
-    {
-      "id": "c13",
-      "act": 4,
-      "title": "Four at the Counter",
-      "boss": false,
-      "intro": [{"who": "suzu", "text": "Four diners tonight. Hands are smaller and sets are harder to finish."}, {"who": "odile", "text": "And I shall be taking every Custard Cup on the belt. Every single one."}, {"who": "suzu", "text": "Let her hoard. Steam Buns climb fast when nobody else wants them."}],
-      "outro": [{"who": "suzu", "text": "Four diners, one winner. You read that table like a menu."}],
-      "opponent": {"name": "Odile, Kofi and Pip", "portrait": "camp-odile.webp", "emoji": "🍮", "cast": "odile", "personality": "Odile hoards custard, Kofi races rolls, Pip snacks.", "aiLevel": "normal", "aiStyle": "sweet-tooth"},
-      "setup": {"np": 4, "seats": [2, 3, 4], "level": "normal", "lv": ["normal", "normal", "easy", "easy"]},
-      "twist": {"id": "sweet-tooth", "param": 1.6, "text": "House rule: Odile hunts Custard Cups much harder than usual."},
-      "goal": {"type": "score", "value": 35, "text": "Win a four-diner meal with at least 35 points."},
-      "hints": false,
-      "stars": [{"text": "Win with 35 or more", "test": {"k": "score", "op": ">=", "v": 35}}, {"text": "Score 6 or more from Steam Buns", "test": {"k": "bunPts", "op": ">=", "v": 6}}, {"text": "Win by 3 or more", "test": {"k": "margin", "op": ">=", "v": 3}}],
-      "easier": {"aiLevel": "easy", "twist": null, "setup": {"level": "easy", "lv": ["easy", "easy", "easy", "easy"]}, "maxStars": 2, "text": "Everyone plays at easy strength and Odile eats normally."},
-      "unlock": []
-    },
-    {
-      "id": "c14",
-      "act": 4,
-      "title": "First Class",
-      "boss": false,
-      "intro": [{"who": "kofi", "text": "Rematch! I ride first class now: I have watched every dish you take."}, {"who": "suzu", "text": "He plays his very best tonight. You need a big round of your own, Mina."}],
-      "outro": [{"who": "kofi", "text": "My best meal, and you still caught me. Next stop: Taro."}],
-      "opponent": {"name": "Kofi", "portrait": "camp-kofi.webp", "emoji": "🚌", "cast": "kofi", "personality": "Plays his best meal and dares you to catch up.", "aiLevel": "hard", "aiStyle": "standard"},
-      "setup": {"np": 2, "seats": [3], "level": "hard", "lv": ["hard", "hard", "hard", "hard"]},
-      "twist": null,
-      "goal": {"type": "win", "value": null, "text": "Win against Kofi at his best."},
-      "hints": false,
-      "stars": [{"text": "Win the meal", "test": {"k": "won"}}, {"text": "Score 20 or more in one round", "test": {"k": "bestRound", "op": ">=", "v": 20}}, {"text": "Score 50 points or more", "test": {"k": "score", "op": ">=", "v": 50}}],
-      "easier": {"aiLevel": "normal", "twist": null, "setup": {"level": "normal", "lv": ["normal", "normal", "normal", "normal"]}, "maxStars": 2, "text": "Kofi plays at normal strength."},
-      "unlock": []
-    },
-    {
-      "id": "c15",
-      "act": 4,
-      "title": "Taro's Rematch",
-      "boss": true,
-      "intro": [{"who": "taro", "text": "You took my plate. Tonight I think longer before every pick."}, {"who": "suzu", "text": "He tests far more hands than before. Keep your sets flexible and deny his best plate."}, {"who": "taro", "text": "No favourites. No guessing. Just counting."}],
-      "outro": [{"who": "taro", "text": "Twice now. The plate stays with you, Mina."}, {"who": "suzu", "text": "The whole late menu, cleared. The belt is yours."}],
-      "opponent": {"name": "Taro", "portrait": "camp-taro.webp", "emoji": "🍜", "cast": "taro", "personality": "Former champion; thinks through hundreds of hands before every pick.", "aiLevel": "hard", "aiStyle": "standard", "taunt": "Every plate counted twice tonight. The Golden Plate comes home.", "praise": "You out-thought a man who thinks all night. Well eaten."},
-      "setup": {"np": 2, "seats": [1], "level": "hard", "lv": ["hard", "hard", "hard", "hard"]},
-      "twist": {"id": "long-think", "param": 400, "text": "Boss rule: Taro tests 400 possible hands before each pick."},
-      "goal": {"type": "win", "value": null, "text": "Beat Taro at his sharpest."},
-      "hints": false,
-      "stars": [{"text": "Win the rematch", "test": {"k": "won"}}, {"text": "Score 50 points or more", "test": {"k": "score", "op": ">=", "v": 50}}, {"text": "Win by 5 or more", "test": {"k": "margin", "op": ">=", "v": 5}}],
-      "easier": {"aiLevel": "normal", "twist": null, "setup": {"level": "normal", "lv": ["normal", "normal", "normal", "normal"]}, "maxStars": 2, "text": "Taro plays at normal strength and thinks at the usual pace."},
-      "unlock": [{"type": "title", "id": "late-menu", "text": "Title: Master of the Late Menu"}]
+     "text": "Score 45 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 45
+     }
     }
-  ]
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-1",
+     "text": "A crate: your second seat"
+    },
+    {
+     "type": "portrait",
+     "id": "pip",
+     "text": "Pip's portrait"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "A List of Three",
+   "boss": false,
+   "stop": {
+    "line": "Suzu's shopping list only says \"Three\".",
+    "new": "Three Fish Slices make 10 points. One or two make nothing.",
+    "after": "Suzu buys three of everything, to be safe."
+   },
+   "opponent": {
+    "name": "Auntie Suzu",
+    "portrait": "camp-suzu.webp",
+    "emoji": "",
+    "cast": "suzu",
+    "personality": "Runs the town belt and saves on everything.",
+    "aiLevel": "easy",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     5
+    ],
+    "skill": [
+     -0.75,
+     0.16,
+     0.42
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 10 or more from Fish Slices",
+     "test": {
+      "k": "fishPts",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "Score 20 or more from Fish Slices",
+     "test": {
+      "k": "fishPts",
+      "op": ">=",
+      "v": 20
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-2",
+     "text": "A curtain for your door"
+    },
+    {
+     "type": "title",
+     "id": "set-builder",
+     "text": "Title: Set Builder"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "Mayor Falls",
+   "boss": false,
+   "stop": {
+    "line": "Kofi has read the headline, and only the headline.",
+    "new": "The roll race: most roll icons score 6, second most 3.",
+    "after": "Nobody knows what the mayor fell off."
+   },
+   "opponent": {
+    "name": "Kofi",
+    "portrait": "camp-kofi.webp",
+    "emoji": "",
+    "cast": "kofi",
+    "personality": "Always in a hurry, never at the end of a sentence.",
+    "aiLevel": "easy",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 3,
+    "n": 3,
+    "seats": [
+     3,
+     4
+    ],
+    "skill": [
+     -0.85,
+     -0.12,
+     0.16
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Take the roll prize in 2 rounds",
+     "test": {
+      "k": "rollWins",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Score 40 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 40
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-3",
+     "text": "The old bus bell"
+    },
+    {
+     "type": "portrait",
+     "id": "kofi",
+     "text": "Kofi's portrait"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "act": 1,
+   "title": "Angry Ice Cream",
+   "boss": false,
+   "stop": {
+    "line": "Pip has found some very green ice cream.",
+    "new": "Fire Paste triples the next nigiri you put on it.",
+    "after": "Pip can feel his tongue again."
+   },
+   "opponent": {
+    "name": "Pip",
+    "portrait": "camp-pip.webp",
+    "emoji": "",
+    "cast": "pip",
+    "personality": "Hungry. That is all.",
+    "aiLevel": "easy",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     4
+    ],
+    "skill": [
+     -0.8,
+     0.16,
+     0.42
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "value": 2,
+    "text": "Win, and earn points with Fire Paste.",
+    "key": "pasteBonus"
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win, and earn points with Fire Paste",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Earn 8 or more with Fire Paste",
+     "test": {
+      "k": "pasteBonus",
+      "op": ">=",
+      "v": 8
+     }
+    },
+    {
+     "text": "Never waste a Fire Paste",
+     "test": {
+      "k": "wastedPaste",
+      "op": "<=",
+      "v": 0
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-4",
+     "text": "A red lantern"
+    },
+    {
+     "type": "cardback",
+     "id": "lunch-belt",
+     "text": "Lunch Belt card back"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "act": 1,
+   "title": "Race Day",
+   "boss": true,
+   "stop": {
+    "line": "Beat Kofi on race day and he drives you to the harbour.",
+    "new": "Today the roll race pays 10 and 5, for everybody.",
+    "after": "All aboard for the harbour."
+   },
+   "opponent": {
+    "name": "Kofi",
+    "portrait": "camp-kofi.webp",
+    "emoji": "",
+    "cast": "kofi",
+    "personality": "Always in a hurry, never at the end of a sentence.",
+    "aiLevel": "easy",
+    "aiStyle": "standard",
+    "taunt": "Beat Kofi on race day and he drives you to the harbour.",
+    "praise": "All aboard for the harbour."
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     3
+    ],
+    "skill": [
+     -0.57,
+     0.07,
+     0.49
+    ],
+    "house": {
+     "rolls": [
+      10,
+      5
+     ]
+    }
+   },
+   "twist": {
+    "id": "roll-fever",
+    "param": 1.3,
+    "text": "Kofi wants every roll there is."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 20 or more from rolls",
+     "test": {
+      "k": "rollPts",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-5",
+     "text": "A bus bench"
+    },
+    {
+     "type": "portrait",
+     "id": "odile",
+     "text": "Odile's portrait"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "The Duty of Dessert",
+   "boss": false,
+   "stop": {
+    "line": "Odile went red when she heard the word. Ask her over dessert.",
+    "new": "At the end the most Custard Cups score 6, the fewest lose 6.",
+    "after": "Odile says it was the oven."
+   },
+   "opponent": {
+    "name": "Odile",
+    "portrait": "camp-odile.webp",
+    "emoji": "",
+    "cast": "odile",
+    "personality": "Forty years a baker. Never skips dessert.",
+    "aiLevel": "normal",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 3,
+    "n": 3,
+    "seats": [
+     2,
+     3
+    ],
+    "skill": [
+     -0.82,
+     -0.12,
+     0.21
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Lose nothing for custard",
+     "test": {
+      "k": "custardPts",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Score 20 or more in one round",
+     "test": {
+      "k": "bestRound",
+      "op": ">=",
+      "v": 20
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-6",
+     "text": "A cake stand"
+    },
+    {
+     "type": "table",
+     "id": "dinner-counter",
+     "text": "Dinner counter table skin"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "Low Tide",
+   "boss": false,
+   "stop": {
+    "line": "The tide pulls the belt backwards for a while.",
+    "new": "In round 2 the hands go the other way.",
+    "after": "Everything washed up where it began."
+   },
+   "opponent": {
+    "name": "Kofi",
+    "portrait": "camp-kofi.webp",
+    "emoji": "",
+    "cast": "kofi",
+    "personality": "Always in a hurry, never at the end of a sentence.",
+    "aiLevel": "normal",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 3,
+    "n": 3,
+    "seats": [
+     3,
+     4
+    ],
+    "skill": [
+     -0.52,
+     0.04,
+     0.28
+    ],
+    "alt": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 40 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 40
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-7",
+     "text": "A net with glass floats"
+    },
+    {
+     "type": "cardback",
+     "id": "custard",
+     "text": "Custard card back"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "act": 2,
+   "title": "The Man Who Counts",
+   "boss": false,
+   "stop": {
+    "line": "Taro has counted your questions. Eleven, no answers.",
+    "new": "No extras: you, Taro and a clean belt.",
+    "after": "Taro has added one plate to his count."
+   },
+   "opponent": {
+    "name": "Taro",
+    "portrait": "camp-taro.webp",
+    "emoji": "",
+    "cast": "taro",
+    "personality": "Counts every plate and says very little.",
+    "aiLevel": "normal",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     1
+    ],
+    "skill": [
+     0.07,
+     0.35,
+     0.58
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 50 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 50
+     }
+    },
+    {
+     "text": "Never waste a Fire Paste",
+     "test": {
+      "k": "wastedPaste",
+      "op": "<=",
+      "v": 0
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-8",
+     "text": "An abacus"
+    },
+    {
+     "type": "portrait",
+     "id": "taro",
+     "text": "Taro's portrait"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "act": 2,
+   "title": "Kindly Tell That Man",
+   "boss": false,
+   "stop": {
+    "line": "Odile and Taro do not speak. You sit in the middle.",
+    "new": "Four at the table, eight plates each.",
+    "after": "No plates were thrown."
+   },
+   "opponent": {
+    "name": "Odile",
+    "portrait": "camp-odile.webp",
+    "emoji": "",
+    "cast": "odile",
+    "personality": "Forty years a baker. Never skips dessert.",
+    "aiLevel": "normal",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 4,
+    "n": 4,
+    "seats": [
+     2,
+     5,
+     1
+    ],
+    "skill": [
+     -0.47,
+     -0.12,
+     0.18
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Lose nothing for custard",
+     "test": {
+      "k": "custardPts",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Score 40 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 40
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-9",
+     "text": "Lamps from the quay"
+    },
+    {
+     "type": "table",
+     "id": "midnight-belt",
+     "text": "Midnight belt table skin"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "act": 2,
+   "title": "Double Dessert",
+   "boss": true,
+   "stop": {
+    "line": "Win, and Odile tells you why she went red.",
+    "new": "Today the most Custard Cups score 12, for everybody.",
+    "after": "She has had the same note for forty years."
+   },
+   "opponent": {
+    "name": "Odile",
+    "portrait": "camp-odile.webp",
+    "emoji": "",
+    "cast": "odile",
+    "personality": "Forty years a baker. Never skips dessert.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "taunt": "Win, and Odile tells you why she went red.",
+    "praise": "She has had the same note for forty years."
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     2
+    ],
+    "skill": [
+     0.25,
+     0.44,
+     0.75
+    ],
+    "house": {
+     "custard": 12
+    }
+   },
+   "twist": {
+    "id": "sweet-tooth",
+    "param": 1.4,
+    "text": "Odile wants every cup there is."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Take the custard prize",
+     "test": {
+      "k": "custardPts",
+      "op": ">=",
+      "v": 6
+     }
+    },
+    {
+     "text": "Score 55 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-10",
+     "text": "A cake counter"
+    },
+    {
+     "type": "title",
+     "id": "golden-plate",
+     "text": "Title: Keeper of the Golden Plate"
+    },
+    {
+     "type": "cardback",
+     "id": "golden",
+     "text": "Golden card back"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "act": 3,
+   "title": "Better Notes",
+   "boss": false,
+   "stop": {
+    "line": "Pip sells better notes. Kofi buys one that says \"Very\".",
+    "new": "Kofi goes for every roll. Decide whether to race him.",
+    "after": "Pip's stall is closed. By Suzu."
+   },
+   "opponent": {
+    "name": "Kofi",
+    "portrait": "camp-kofi.webp",
+    "emoji": "",
+    "cast": "kofi",
+    "personality": "Always in a hurry, never at the end of a sentence.",
+    "aiLevel": "normal",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 3,
+    "n": 3,
+    "seats": [
+     3,
+     4
+    ],
+    "skill": [
+     -0.24,
+     0.11,
+     0.35
+    ]
+   },
+   "twist": {
+    "id": "roll-fever",
+    "param": 1.4,
+    "text": "Kofi goes for every roll."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 20 or more in one round",
+     "test": {
+      "k": "bestRound",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-11",
+     "text": "A string of flags"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "act": 3,
+   "title": "The Empty Table",
+   "boss": false,
+   "stop": {
+    "line": "One table is laid every night, and nobody ever comes.",
+    "new": "You both also serve a third table. It counts for rolls and custard.",
+    "after": "An old man knocks there at midnight. They close at eleven."
+   },
+   "opponent": {
+    "name": "Odile",
+    "portrait": "camp-odile.webp",
+    "emoji": "",
+    "cast": "odile",
+    "personality": "Forty years a baker. Never skips dessert.",
+    "aiLevel": "normal",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     2
+    ],
+    "skill": [
+     0.21,
+     0.51,
+     0.75
+    ],
+    "dummy": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Lose nothing for custard",
+     "test": {
+      "k": "custardPts",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Score 45 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 45
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-12",
+     "text": "A table with a cloth"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "act": 3,
+   "title": "Five at One Table",
+   "boss": false,
+   "stop": {
+    "line": "Everybody wants to help you now. All at the same time.",
+    "new": "Five at the table, seven plates each. A hand comes back once.",
+    "after": "The whole table paid for your belt."
+   },
+   "opponent": {
+    "name": "Taro",
+    "portrait": "camp-taro.webp",
+    "emoji": "",
+    "cast": "taro",
+    "personality": "Counts every plate and says very little.",
+    "aiLevel": "normal",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 5,
+    "n": 5,
+    "seats": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "skill": [
+     -0.5,
+     -0.14,
+     0.16
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Lose nothing for custard",
+     "test": {
+      "k": "custardPts",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Win by 3 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-13",
+     "text": "A longer belt"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "act": 3,
+   "title": "It Saves on Scissors",
+   "boss": false,
+   "stop": {
+    "line": "There is a tunnel on the hill, and Suzu talks about parsley.",
+    "new": "Twin Sticks: on a later turn, take two plates at once.",
+    "after": "Suzu gave you a teapot and no answer."
+   },
+   "opponent": {
+    "name": "Auntie Suzu",
+    "portrait": "camp-suzu.webp",
+    "emoji": "",
+    "cast": "suzu",
+    "personality": "Runs the town belt and saves on everything.",
+    "aiLevel": "normal",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     5
+    ],
+    "skill": [
+     0.32,
+     0.54,
+     0.89
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 50 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 50
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-14",
+     "text": "A good teapot"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "act": 3,
+   "title": "The Golden Plate",
+   "boss": true,
+   "stop": {
+    "line": "The champion eats alone from a very big plate.",
+    "new": "Taro plays better than anybody so far.",
+    "after": "Taro gave the plate away. He looks lighter."
+   },
+   "opponent": {
+    "name": "Taro",
+    "portrait": "camp-taro.webp",
+    "emoji": "",
+    "cast": "taro",
+    "personality": "Counts every plate and says very little.",
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "taunt": "The champion eats alone from a very big plate.",
+    "praise": "Taro gave the plate away. He looks lighter."
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     1
+    ],
+    "skill": [
+     0.42,
+     0.63,
+     0.89
+    ]
+   },
+   "twist": {
+    "id": "long-think",
+    "param": 400,
+    "text": "Taro thinks long about every dish."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 50 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 50
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-15",
+     "text": "The Golden Plate"
+    },
+    {
+     "type": "title",
+     "id": "late-menu",
+     "text": "Title: Master of the Late Menu"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "act": 4,
+   "title": "Half a Hat",
+   "boss": false,
+   "stop": {
+    "line": "A hat went into the tunnel and half a hat came out.",
+    "new": "The knife takes one plate off every hand: seven each.",
+    "after": "Every note in town was only a beginning."
+   },
+   "opponent": {
+    "name": "Auntie Suzu",
+    "portrait": "camp-suzu.webp",
+    "emoji": "",
+    "cast": "suzu",
+    "personality": "Runs the town belt and saves on everything.",
+    "aiLevel": "hard",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 4,
+    "n": 4,
+    "seats": [
+     5,
+     1,
+     4
+    ],
+    "skill": [
+     -0.36,
+     0.08,
+     0.3
+    ],
+    "house": {
+     "fewer": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 30 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 30
+     }
+    },
+    {
+     "text": "Win by 3 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-16",
+     "text": "A pot of parsley"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "act": 4,
+   "title": "The Rest of Never",
+   "boss": false,
+   "stop": {
+    "line": "Taro finally says what stood on that card.",
+    "new": "Two rivals who both go for the custard.",
+    "after": "They planted a flower box. Together."
+   },
+   "opponent": {
+    "name": "Odile",
+    "portrait": "camp-odile.webp",
+    "emoji": "",
+    "cast": "odile",
+    "personality": "Forty years a baker. Never skips dessert.",
+    "aiLevel": "hard",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 3,
+    "n": 3,
+    "seats": [
+     2,
+     1
+    ],
+    "skill": [
+     0.0,
+     0.27,
+     0.52
+    ]
+   },
+   "twist": {
+    "id": "sweet-tooth",
+    "param": 1.4,
+    "text": "Odile and Taro both go for the custard."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Lose nothing for custard",
+     "test": {
+      "k": "custardPts",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Score 42 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 42
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-17",
+     "text": "A flower box"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "act": 4,
+   "title": "Uphill in Reverse",
+   "boss": false,
+   "stop": {
+    "line": "The bus climbs the hill after all. Backwards.",
+    "new": "All day the hands go the other way.",
+    "after": "Kofi listened to a whole sentence."
+   },
+   "opponent": {
+    "name": "Kofi",
+    "portrait": "camp-kofi.webp",
+    "emoji": "",
+    "cast": "kofi",
+    "personality": "Always in a hurry, never at the end of a sentence.",
+    "aiLevel": "hard",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 4,
+    "n": 4,
+    "seats": [
+     3,
+     1,
+     4
+    ],
+    "skill": [
+     -0.12,
+     0.28,
+     0.46
+    ],
+    "alt": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 38 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 38
+     }
+    },
+    {
+     "text": "Win by 4 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-18",
+     "text": "A bus lamp"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "act": 4,
+   "title": "One Seat",
+   "boss": false,
+   "stop": {
+    "line": "The Counter has one seat, and four people want it.",
+    "new": "All three play their best game yet.",
+    "after": "You go in, for all of them."
+   },
+   "opponent": {
+    "name": "Taro",
+    "portrait": "camp-taro.webp",
+    "emoji": "",
+    "cast": "taro",
+    "personality": "Counts every plate and says very little.",
+    "aiLevel": "hard",
+    "aiStyle": "standard"
+   },
+   "setup": {
+    "np": 4,
+    "n": 4,
+    "seats": [
+     1,
+     2,
+     5
+    ],
+    "skill": [
+     0.09,
+     0.3,
+     0.49
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Lose nothing for custard",
+     "test": {
+      "k": "custardPts",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "text": "Score 40 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 40
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-19",
+     "text": "A proper roof"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "act": 4,
+   "title": "The Counter",
+   "boss": true,
+   "stop": {
+    "line": "One seat, one old man, and the end of the belt.",
+    "new": "Here the Sun Nigiri counts 4, for everybody.",
+    "after": "Now you know what he nearly did."
+   },
+   "opponent": {
+    "name": "Mr Ume",
+    "portrait": "camp-ume.webp",
+    "emoji": "",
+    "cast": "ume",
+    "personality": "Slow with his words, quick with his plates.",
+    "aiLevel": "hard",
+    "aiStyle": "standard",
+    "taunt": "One seat, one old man, and the end of the belt.",
+    "praise": "Now you know what he nearly did."
+   },
+   "setup": {
+    "np": 2,
+    "n": 2,
+    "seats": [
+     6
+    ],
+    "skill": [
+     0.61,
+     0.89,
+     1.07
+    ],
+    "house": {
+     "sun": 4
+    }
+   },
+   "twist": {
+    "id": "long-think",
+    "param": 500,
+    "text": "Mr Ume takes his time over every dish."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the meal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the meal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 50 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 50
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play a gentler game."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "gift-20",
+     "text": "A name over your door"
+    }
+   ]
+  }
+ ]
 }

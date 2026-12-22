@@ -1,0 +1,578 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/nebula-aces/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-22T20:54:19.612Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1146,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "action",
+   "round": 2,
+   "turn": 2,
+   "cur": "s1",
+   "seed": 4096139274,
+   "mode": "solo",
+   "winner": null,
+   "ask": null,
+   "pts": [
+    23,
+    27
+   ],
+   "ships": 3,
+   "lastLog": [
+    {
+     "s": 0,
+     "t": "Free Compact places an asteroid."
+    },
+    {
+     "s": 0,
+     "t": "Free Compact places an asteroid."
+    },
+    {
+     "s": 0,
+     "t": "Free Compact places an asteroid."
+    },
+    {
+     "s": -1,
+     "t": "Free Compact has the lower squad total and so has initiative."
+    },
+    {
+     "s": -1,
+     "t": "Free Compact (23 pts) vs Iron Armada (27 pts)."
+    }
+   ]
+  },
+  "G": {
+   "v": 2,
+   "seed": 4096139274,
+   "rng": 4137351571,
+   "round": 2,
+   "turn": 2,
+   "phase": "action",
+   "step": 2,
+   "log": [
+    {
+     "s": 1,
+     "t": "Drill Wing Pilot flies through an asteroid: rolls blank."
+    },
+    {
+     "s": -1,
+     "t": "All dials set. Ships move from lowest pilot skill up."
+    },
+    {
+     "s": -1,
+     "t": "Round 2: set your maneuver dials."
+    },
+    {
+     "s": -1,
+     "t": "End of round 1."
+    },
+    {
+     "s": 0,
+     "t": "Ember Squadron Pilot holds fire."
+    },
+    {
+     "s": 1,
+     "t": "\"Nightjar\" hits Ember Squadron Pilot: 1 damage and 1 critical."
+    },
+    {
+     "s": 0,
+     "t": "Ember Squadron Pilot rolls 3 defense dice: 3 blank."
+    },
+    {
+     "s": 1,
+     "t": "\"Nightjar\" fires at Ember Squadron Pilot (range 3): 1 crit, 1 hit."
+    },
+    {
+     "s": -1,
+     "t": "Combat: ships fire from highest pilot skill down."
+    },
+    {
+     "s": 1,
+     "t": "\"Nightjar\" barrel rolls left."
+    },
+    {
+     "s": 0,
+     "t": "Ember Squadron Pilot focuses."
+    },
+    {
+     "s": 1,
+     "t": "Drill Wing Pilot focuses."
+    },
+    {
+     "s": -1,
+     "t": "All dials set. Ships move from lowest pilot skill up."
+    },
+    {
+     "s": -1,
+     "t": "Round 1: set your maneuver dials."
+    },
+    {
+     "s": 0,
+     "t": "Free Compact places an asteroid."
+    },
+    {
+     "s": 0,
+     "t": "Free Compact places an asteroid."
+    },
+    {
+     "s": 0,
+     "t": "Free Compact places an asteroid."
+    },
+    {
+     "s": -1,
+     "t": "Free Compact has the lower squad total and so has initiative."
+    },
+    {
+     "s": -1,
+     "t": "Free Compact (23 pts) vs Iron Armada (27 pts)."
+    }
+   ],
+   "ships": [
+    {
+     "id": "s1",
+     "side": 0,
+     "token": false,
+     "pilot": "ember",
+     "type": "lancer",
+     "name": "Ember Squadron Pilot",
+     "ps": 4,
+     "atk": 3,
+     "agi": 2,
+     "hull": 3,
+     "sh": 0,
+     "shMax": 2,
+     "base": "S",
+     "arc": "F",
+     "x": 565.25,
+     "y": 395,
+     "h": 1.5707963267948966,
+     "dmg": [],
+     "crits": [],
+     "stress": 0,
+     "focus": 0,
+     "evade": 0,
+     "ion": 0,
+     "tl": null,
+     "tl2": null,
+     "dial": 5,
+     "alive": true,
+     "ups": [],
+     "doneR": [],
+     "flags": {
+      "unplaced": false,
+      "noAtk": false,
+      "juke": false,
+      "dead": false,
+      "bonus": 0,
+      "skipAct": false,
+      "adren": false,
+      "second": false,
+      "redline": false,
+      "redlining": false,
+      "gunned": false,
+      "gunnerFocus": false,
+      "captive": false,
+      "psT": null,
+      "peek": null,
+      "ionMove": false,
+      "allin": false
+     },
+     "bumped": false,
+     "rockHit": false,
+     "fired": false,
+     "moved": true,
+     "cost": 23,
+     "acted": false,
+     "revR": 2,
+     "rev": {
+      "s": 2,
+      "t": "S",
+      "d": 0,
+      "c": "g"
+     }
+    },
+    {
+     "id": "s2",
+     "side": 1,
+     "token": false,
+     "pilot": "nightjar",
+     "type": "talon",
+     "name": "\"Nightjar\"",
+     "ps": 5,
+     "atk": 2,
+     "agi": 3,
+     "hull": 3,
+     "sh": 0,
+     "shMax": 0,
+     "base": "S",
+     "arc": "F",
+     "x": 452,
+     "y": 589,
+     "h": -1.5707963267948966,
+     "dmg": [],
+     "crits": [],
+     "stress": 0,
+     "focus": 0,
+     "evade": 0,
+     "ion": 0,
+     "tl": null,
+     "tl2": null,
+     "dial": 13,
+     "alive": true,
+     "ups": [],
+     "doneR": [],
+     "flags": {
+      "noAtk": false,
+      "juke": false,
+      "dead": false,
+      "bonus": 0,
+      "skipAct": false,
+      "adren": false,
+      "second": false,
+      "redline": false,
+      "redlining": false,
+      "gunned": false,
+      "gunnerFocus": false,
+      "captive": false,
+      "psT": null,
+      "peek": null,
+      "ionMove": false,
+      "allin": false
+     },
+     "bumped": false,
+     "rockHit": false,
+     "fired": false,
+     "moved": false,
+     "cost": 15,
+     "acted": false,
+     "revR": 1,
+     "rev": {
+      "s": 5,
+      "t": "S",
+      "d": 0,
+      "c": "w"
+     }
+    },
+    {
+     "id": "s3",
+     "side": 1,
+     "token": false,
+     "pilot": "drill",
+     "type": "talon",
+     "name": "Drill Wing Pilot",
+     "ps": 1,
+     "atk": 2,
+     "agi": 3,
+     "hull": 3,
+     "sh": 0,
+     "shMax": 0,
+     "base": "S",
+     "arc": "F",
+     "x": 542,
+     "y": 479,
+     "h": -1.5707963267948966,
+     "dmg": [],
+     "crits": [],
+     "stress": 0,
+     "focus": 0,
+     "evade": 0,
+     "ion": 0,
+     "tl": null,
+     "tl2": null,
+     "dial": 9,
+     "alive": true,
+     "ups": [],
+     "doneR": [],
+     "flags": {
+      "noAtk": false,
+      "juke": false,
+      "dead": false,
+      "bonus": 0,
+      "skipAct": false,
+      "adren": false,
+      "second": false,
+      "redline": false,
+      "redlining": false,
+      "gunned": false,
+      "gunnerFocus": false,
+      "captive": false,
+      "psT": null,
+      "peek": null,
+      "ionMove": false,
+      "allin": false
+     },
+     "bumped": false,
+     "rockHit": true,
+     "fired": false,
+     "moved": true,
+     "cost": 12,
+     "acted": true,
+     "revR": 2,
+     "rev": {
+      "s": 3,
+      "t": "S",
+      "d": 0,
+      "c": "g"
+     }
+    }
+   ],
+   "rocks": [
+    {
+     "x": 566,
+     "y": 566,
+     "r": 37,
+     "n": 9,
+     "rot": 1.33,
+     "k": [
+      0.83,
+      0.89,
+      0.9099999999999999,
+      0.72,
+      1,
+      0.96,
+      0.89,
+      0.84,
+      0.9099999999999999
+     ]
+    },
+    {
+     "x": 333,
+     "y": 507,
+     "r": 33,
+     "n": 8,
+     "rot": 1.13,
+     "k": [
+      0.99,
+      0.85,
+      0.99,
+      0.9299999999999999,
+      0.8999999999999999,
+      0.89,
+      0.8099999999999999,
+      0.8099999999999999
+     ]
+    },
+    {
+     "x": 457,
+     "y": 684,
+     "r": 28,
+     "n": 7,
+     "rot": 5.61,
+     "k": [
+      0.96,
+      0.85,
+      1,
+      0.9299999999999999,
+      0.9199999999999999,
+      0.99,
+      0.97
+     ]
+    },
+    {
+     "x": 293,
+     "y": 230,
+     "r": 24,
+     "n": 9,
+     "rot": 3.4,
+     "k": [
+      0.75,
+      0.95,
+      0.83,
+      0.77,
+      0.95,
+      0.98,
+      0.97,
+      0.96,
+      0.96
+     ]
+    },
+    {
+     "x": 680,
+     "y": 680,
+     "r": 32,
+     "n": 8,
+     "rot": 4.19,
+     "k": [
+      0.72,
+      0.9099999999999999,
+      0.7999999999999999,
+      0.95,
+      0.85,
+      0.88,
+      0.72,
+      0.9099999999999999
+     ]
+    },
+    {
+     "x": 235,
+     "y": 673,
+     "r": 25,
+     "n": 9,
+     "rot": 3.32,
+     "k": [
+      0.82,
+      0.85,
+      0.88,
+      0.83,
+      1,
+      0.85,
+      0.72,
+      0.82,
+      0.94
+     ]
+    }
+   ],
+   "deck": [
+    "glitch",
+    "breach",
+    "rupture",
+    "jam",
+    "rupture",
+    "cfire",
+    "canopy",
+    "jam",
+    "rupture",
+    "blast",
+    "rupture",
+    "wound",
+    "blast",
+    "stutter",
+    "flare",
+    "rupture",
+    "flash",
+    "blackout",
+    "frame",
+    "rupture",
+    "concuss",
+    "canopy",
+    "glitch",
+    "flash",
+    "blackout",
+    "frame",
+    "wound",
+    "flare",
+    "cfire",
+    "rupture",
+    "concuss",
+    "stutter",
+    "breach"
+   ],
+   "disc": [],
+   "winner": null,
+   "winText": "",
+   "fac": [
+    0,
+    1
+   ],
+   "players": [
+    {
+     "human": true,
+     "lvl": "normal"
+    },
+    {
+     "human": false,
+     "lvl": "easy"
+    }
+   ],
+   "ex": {},
+   "mission": "dogfight",
+   "init": 0,
+   "bombs": [],
+   "nb": 0,
+   "q": null,
+   "order": [
+    "s3",
+    "s1",
+    "s2"
+   ],
+   "oi": 1,
+   "cur": "s1",
+   "touch": [],
+   "moves": [
+    {
+     "id": "s3",
+     "m": {
+      "s": 4,
+      "t": "S",
+      "d": 0,
+      "c": "w"
+     },
+     "bump": false
+    },
+    {
+     "id": "s1",
+     "m": {
+      "s": 4,
+      "t": "S",
+      "d": 0,
+      "c": "w"
+     },
+     "bump": false
+    },
+    {
+     "id": "s2",
+     "m": {
+      "s": 5,
+      "t": "S",
+      "d": 0,
+      "c": "w"
+     },
+     "bump": false
+    },
+    {
+     "id": "s3",
+     "m": {
+      "s": 3,
+      "t": "S",
+      "d": 0,
+      "c": "g"
+     },
+     "bump": false
+    },
+    {
+     "id": "s1",
+     "m": {
+      "s": 2,
+      "t": "S",
+      "d": 0,
+      "c": "g"
+     },
+     "bump": false
+    }
+   ],
+   "pts": [
+    23,
+    27
+   ],
+   "stats": {
+    "s2": {
+     "shots": 1,
+     "dmg": 2
+    }
+   },
+   "pendS": [],
+   "inCombat": false,
+   "bonus": null,
+   "again": false,
+   "close": false,
+   "logN": 19,
+   "seats": null,
+   "sortie": 0,
+   "fired": {
+    "ask:rock": 3,
+    "ask:deploy": 1,
+    "act:F": 2,
+    "act:BR": 1,
+    "wpn:Primary weapon": 1
+   },
+   "atk": null
+  }
+ }
+}

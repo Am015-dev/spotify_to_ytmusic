@@ -107,7 +107,7 @@ function seatEl(s, tab, info, pcs, isMe, dm) {
   const p = G.players[s], col = pcol(s), picking = G.phase === 'pick' && !p.picked && !p.dummy && !UI.fz;
   const gs = groupsOf(s, tab, info), total = totalOf(s, info);
   const el = h('section.seat' + (isMe ? '.me' : '') + (picking ? '.choose' : '') + (dm.wrap ? '.wrap' : '') + (dm.tight ? '.tight' : '') + (dm.sl ? '' : '.cnt') + (dm.cmp ? '.low' : ''), { 'data-seat': s, 'aria-label': p.name + (p.ai ? ', computer' : '') + ', ' + total + ' points' });
-  el.style.setProperty('--pd', dm.pd + 'px'); el.style.setProperty('--shw', dm.shw + 'px'); el.style.setProperty('--av', dm.av + 'px'); el.style.setProperty('--sl', dm.sl + 'px'); el.style.setProperty('--ctr', counterURL(s)); { const c = pcol(s).name, t = { Mina: ['red', 1], Taro: ['teal', 1], Odile: ['gold', 0], Kofi: ['purple', 1], Pip: ['green', 0] }[c]; if (t) { el.style.setProperty('--nt', 'url(media/ui-nametag-' + t[0] + '.webp)'); el.style.setProperty('--nti', t[1] ? '#fff' : '#3a1a10'); el.style.setProperty('--nto', t[1] ? 'linear-gradient(rgba(30,10,0,.45),rgba(30,10,0,.45))' : 'none'); } }
+  el.style.setProperty('--pd', dm.pd + 'px'); el.style.setProperty('--shw', dm.shw + 'px'); el.style.setProperty('--av', dm.av + 'px'); el.style.setProperty('--sl', dm.sl + 'px'); el.style.setProperty('--ctr', counterURL(s)); { const c = pcol(s).name, t = { Mina: ['red', 1], Taro: ['teal', 1], Odile: ['gold', 0], Kofi: ['purple', 1], Pip: ['green', 0], Suzu: ['red', 1], Ume: ['purple', 1] }[c]; if (t) { el.style.setProperty('--nt', 'url(media/ui-nametag-' + t[0] + '.webp)'); el.style.setProperty('--nti', t[1] ? '#fff' : '#3a1a10'); el.style.setProperty('--nto', t[1] ? 'linear-gradient(rgba(30,10,0,.45),rgba(30,10,0,.45))' : 'none'); } }
   const crowned = G.phase === 'over' && (G.winners || []).indexOf(s) >= 0 && (UI.overShown || (UI.fz && UI.fz.crown));
   const av = h('div.av' + (picking ? '.act' : '') + (crowned ? '.win' : '')); av.appendChild(avN(s, 96));
   av.appendChild(h('span.sc', String(total)));
@@ -137,7 +137,7 @@ function grpEl(g, pd, landing) {
 }
 const twinReady = () => { const v = viewSeat(); return v >= 0 && canPick() && KK._.hasChop(G.players[v]) && G.players[v].hand.length >= 2; };
 function shelfEl(s, n, pd, landing) {
-  const tip = n + ' Custard Cup' + (n === 1 ? '' : 's') + ' kept for the end of the game (most scores 6, fewest loses 6; no penalty with 2 players).';
+  const tip = n + ' Custard Cup' + (n === 1 ? '' : 's') + ' kept for the end of the game (most scores ' + D.puddingMost + ', fewest loses ' + D.puddingFewest + '; no penalty with 2 players).';
   const b = h('button.grp.shelf' + (landing ? '.land' : '') + (UI.chg && UI.chg.has(s + '|pud') ? '.chg' : ''), { type: 'button', 'data-a': 'grp', 'data-seat': s, 'data-k': 'pud', 'data-type': 'pudding', 'data-n': n, 'data-pts': 0, 'aria-label': tip, title: tip });
   const pl = h('div.pl'); pl.appendChild(plateN('pudding', pd)); if (!n) pl.style.opacity = '.45';
   const st = pudStand(s); b.appendChild(pl); b.appendChild(h('span.bg', String(n))); b.appendChild(h('span.hn' + (st.indexOf('−') > 0 ? '.neg' : st.indexOf('+') > 0 ? '.pos' : ''), st));
@@ -312,12 +312,12 @@ function renderRecent() {
   r.appendChild(h('div.rh', 'Last moves')); for (const e of L) r.appendChild(h('div.ri', e.t));
 }
 // PC dock: the player aid that lies next to the board in a box game (phones: the Rules button)
-const AID = [['squid', '1, 2 or 3 each', 'Nigiri', 1], ['tempura', 'two make 5', '', 1], ['sashimi', 'three make 10', '', 2], ['dumpling', '1, 3, 6, 10, 15', '', 2], ['roll2', 'most 6, second 3', '', 3], ['wasabi', 'next nigiri ×3', '', 3], ['chop', 'later: take two', '', 4], ['pudding', 'end: most +6, fewest −6', '', 4]];   // last = the first-game stage that brings it
+const AID = () => [['squid', NIG.egg > 1 ? 'Sun ' + NIG.egg + ', Sunset 2, Moon 3' : '1, 2 or 3 each', 'Nigiri', 1], ['tempura', 'two make 5', '', 1], ['sashimi', 'three make 10', '', 2], ['dumpling', '1, 3, 6, 10, 15', '', 2], ['roll2', 'most ' + D.makiFirst + ', second ' + D.makiSecond, '', 3], ['wasabi', 'next nigiri ×3', '', 3], ['chop', 'later: take two', '', 4], ['pudding', 'end: most +' + D.puddingMost + ', fewest −' + D.puddingFewest, '', 4]];   // last = the first-game stage that brings it
 function renderCheat() {
   const c = $('#cheat'); if (!c) return; const on = !isPh() && innerHeight >= 700, st = fgOn() ? FG.stage : 4, sg = on + '|' + st; if (c.dataset.on === sg) return; c.dataset.on = sg; c.replaceChildren(); if (!on) return;
   c.appendChild(h('h3', 'What dishes score'));
   const d = innerHeight >= 900 ? 64 : 40;
-  for (const [k, t, n, s] of AID) if (s <= st) c.appendChild(h('div.aid', plateN(k, d), h('b', n || TY[k].name), h('span', t)));
+  for (const [k, t, n, s] of AID()) if (s <= st) c.appendChild(h('div.aid', plateN(k, d), h('b', n || TY[k].name), h('span', t)));
   if (st < 4) c.appendChild(h('p.aidn', 'More dishes come later.'));
 }
 function renderSel() {
@@ -343,7 +343,7 @@ function openGroup(seat, k) {
   const tab = tables(), info = seatScoreInfo(tab), gs = groupsOf(seat, tab, info).list, g = gs.find(x => x.k === k);
   const p = G.players[seat];
   let type, title, line;
-  if (k === 'pud') { type = 'pudding'; title = 'Custard Cups'; line = 'End: most +6, fewest −6'; }
+  if (k === 'pud') { type = 'pudding'; title = 'Custard Cups'; line = 'End: most +' + D.puddingMost + ', fewest −' + D.puddingFewest; }
   else if (g) { type = g.k === 'roll' ? 'roll2' : g.type; title = g.k === 'roll' ? 'Seaweed Rolls' : g.on ? 'Fire Paste + ' + TY[g.on].name : TY[g.type].name + (g.n > 1 ? 's' : ''); line = g.pts > 0 ? 'Scores ' + g.pts + (g.pts === 1 ? ' point' : ' points') + ' now' : g.hint.charAt(0).toUpperCase() + g.hint.slice(1); if (g.k === 'wasabi') line = 'Next nigiri scores triple'; if (g.k === 'chop') line = 'Later: take two dishes in one turn'; }
   else return;
   UI.pop = { kind: 'group', seat, k }; clearTimeout(UI.popT); UI.popT = setTimeout(() => { if (UI.pop && UI.pop.k === k) closePop(); }, 3500);

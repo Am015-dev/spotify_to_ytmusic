@@ -86,6 +86,8 @@ var TT_FIG = (function () {
   function arm(who) { var w = WHO[who] || WHO.you, c = w[6] === 'plate' ? '#aab3bf' : lt(w[3], .1); return P('8 46L14 43L20 46L21 54L14 60L7 54', w[0]) + P('14 43L20 46L21 54L14 60', dk(w[0], .14)) + P('5 10L14 3L23 10L22 44L14 48L6 44', c) + P('14 3L23 10L22 44L14 48', dk(c, .2)) + P('6 40L14 44L22 40L22 45L14 49L6 45', w[4]); }
   function full(who, mood) { return '<g transform="translate(24 82) rotate(12 14 10)">' + arm(who) + '</g>' + body(who, mood) + '<g transform="translate(68 82) rotate(-12 14 10)">' + arm(who) + '</g>'; }
   function wrap(s, vb) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '">' + s + '</svg>'; }
+  // for the shared stage (shell/gx-story.js): the same person with loose arms
+  function actor(who) { return { box: [120, 194], moods: ['oh', 'sad', 'cross', 'sly', 'flat'], svg: function (m) { return '<g transform="translate(0 10)">' + body(who, m) + '</g>'; }, arms: { box: [28, 62], pivot: [14, 10], hand: [14, 55], at: [[39, 102], [81, 102]], svg: arm(who) } }; }
   var memo = {};
   function src(who, mood) { var k = who + (mood || ''); return memo[k] || (memo[k] = 'data:image/svg+xml,' + encodeURIComponent(wrap(full(who, mood), '0 -10 120 196'))); }
 
@@ -99,6 +101,6 @@ var TT_FIG = (function () {
     key: function () { return '<path d="M28 20L46 20L56 32V46L46 58H28L18 46V32zM32 30L26 36V42L32 48H42L48 42V36L42 30z" fill="' + GOLD + '" fill-rule="evenodd"/>' + P('52 34H94V56H84V46H76V54H67V45H54', dk(GOLD, .14)); },
     crown: function () { return P('14 78L8 24L32 48L50 12L68 48L92 24L86 78L50 88', GOLD) + P('50 12L68 48L92 24L86 78L50 88', dk(GOLD, .2)) + P('50 48L60 60L50 74L40 60', '#2f74c0'); }
   };
-  return { WHO: WHO, body: body, arm: arm, full: full, src: src, thing: function (n) { return THING[n] ? THING[n]() : ''; }, wrap: wrap, mix: mix, dk: dk, lt: lt };
+  return { WHO: WHO, body: body, arm: arm, full: full, src: src, actor: actor, thing: function (n) { return THING[n] ? THING[n]() : ''; }, wrap: wrap, mix: mix, dk: dk, lt: lt };
 })();
 if (typeof module !== 'undefined') module.exports = TT_FIG;

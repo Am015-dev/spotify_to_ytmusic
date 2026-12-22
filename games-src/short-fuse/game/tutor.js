@@ -129,7 +129,7 @@ function tutStart(o){if(typeof lessonsOpen==='function'){try{GXC.close()}catch(e
   try{const d=document.getElementById('offer');if(d)d.remove()}catch(e){}
   GXT.start({game:TUT_GAME,steps:tutSteps(),story:!!(window.CAMPAIGN&&typeof GXC!=='undefined'),
     endTitle:STORY.tut.endTitle,endText:o?STORY.tut.endText:STORY.tut.endTextPlain,
-    endButtons:o&&first?[{id:'chapter',label:'Start chapter 1'}]:[{id:'job1',label:'Play job 1'}],   // the guided job ends in a real one
+    endButtons:o&&first?[{id:'chapter',label:'Start the journey'}]:[{id:'job1',label:'Play job 1'}],   // the guided job ends in a real one
     setup:tutNew,
     onDone:r=>{tutLeave();const c=r&&r.choice;
       if(c==='chapter'&&first){showStart();GXC.play(first.id)}

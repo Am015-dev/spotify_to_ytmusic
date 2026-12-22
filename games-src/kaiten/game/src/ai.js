@@ -10,7 +10,7 @@ const AI = KK.AI = KK.AI || {};
 const D = KK.DATA, NC = KK.NCARDS, key = KK.cardKey;
 const KEYS = D.types.map(t => t.id), KI = {}; KEYS.forEach((k, i) => KI[k] = i);
 const COPIES = D.types.map(t => t.copies);
-const NIG = { salmon: 2, squid: 3, egg: 1 }, ICON = { roll1: 1, roll2: 2, roll3: 3 };
+const NIG = KK._.NIGIRI, ICON = { roll1: 1, roll2: 2, roll3: 3 };   // the engine's own table, so house rules reach the AI
 const TEMPURA_F = k => 5 * Math.floor(k / 2), SASHIMI_F = k => 10 * Math.floor(k / 3), DUMP_F = k => D.dumplingPts[Math.min(k, 5)];
 // tunable policy knobs (kept in one place so balance experiments can change a single lever)
 const P = AI.params = { contest: 0.65, surv: 0.6, chopBase: 0.9, chopSlope: 0.2, chopCap: 4, chopHandoff: 0.3, makiFut: 0.9, pudFut: 1.0, hardWorlds: 250, hardTop: 4 };
@@ -260,10 +260,18 @@ function pairPick(G, seat, level) {
   }
   return best;
 }
+// computer strength G.skill (-1..2) for one pick: a seeded draw of the level. 'random' = any legal move (with a third table: easy).
+function drawLevel(G, seat, ms) {
+  const r = mkRng(seedOf(G, seat, 23)), s = Math.max(-1, Math.min(2, G.skill));
+  let level = s <= 0 ? (r() < -s ? 'random' : 'easy') : s <= 1 ? (r() < s ? 'normal' : 'easy') : (r() < s - 1 ? 'hard' : 'normal');
+  if (level === 'random') { if (!G.dummy) return { move: ms[Math.floor(r() * ms.length)] }; level = 'easy'; }
+  return { level };
+}
 function choose(G, seat, level, opts) {
-  level = level || G.players[seat].ai || 'normal';
   const ms = KK.moves(G, seat); if (!ms.length) return null;
   if (ms.length === 1) return ms[0];
+  if (!level && typeof G.skill === 'number') { const d = drawLevel(G, seat, ms); if (d.move) return d.move; level = d.level; }
+  level = level || G.players[seat].ai || 'normal';
   if (G.dummy) return pairPick(G, seat, level) || ms[0];
   let pk = level === 'easy' ? easyPick(G, seat) : level === 'hard' ? hardPick(G, seat, opts) : normalPick(G, seat);
   return asMove(G, seat, pk) || ms[0];
