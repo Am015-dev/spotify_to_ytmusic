@@ -7,7 +7,9 @@ Play starts the full game against one rival with the published set-up. First gam
 - Then on by a script that uses only real taps on the page and lets the computer player pick the moves: both sizes over seven breaks to the real end
   (phone 2 to -3, laptop 12 to 3, both lost to the Normal rival). It is not the same as a person playing with a plan: gate B and gate F are open.
 - The journey by taps on the lit targets: lessons 1 to 3 to their end card and scenario 1 up to its first break, both sizes. Nothing hung.
-- Checked against our notes of the published rules (REAL-GAME-DIFF.md, rules-notes.md). No rule summary was opened on the web in this round.
+- After playing, compared with the text of the published rule book (public PDF): map advice, set-up, blocked levels, break order, income at 7 appeal, kiosks,
+  end trigger, last turns, both score examples, one support per project: the same. Missing was the drawn start player (I always began): built. The glossary of
+  card effects is not in that file and was not compared.
 
 ## Not done
 - The starting hand is still marked for me ("Marked: ... can move in first"). It is a hint nobody asked for (3.12); "Choose my own" is beside it.
