@@ -120,7 +120,8 @@ PH.plans = function () {   // asked anew only when the table changed
   try { PH._pl = WAR.plans(G, T2.me(), validMoves(G).filter(function (m) { return m.t === 'die' && T2.inPlayMove(m); })); PH._th = WAR.threats(G, T2.me()).slice(0, 3); } catch (e) { PH._pl = []; PH._th = []; } return PH._pl;
 };
 PH.plan = function () { return T2.sel < 0 && !T2.lamp && PH.free() && PH.plans().filter(function (p) { return p.k === PH.pk; })[0] || null; };   // the plan I touched: it stays until I let it go
-PH.step = function (x) {   // one touch on a marked place does the step
+PH.step = function (x) {   // one touch on a marked place does the step; then all plans lie open again
+  PH.pk = null;
   if (x.k === 'attack') { T2.play(x.m, x.m.a === 'sortie' ? null : { to: x.to, from: x.from }); return; }   // the plan already says the odds and the price
   PH.rest = x.k === 'march' && x.u ? { from: x.from, to: x.to, u: JSON.stringify(x.u) } : null; if (x.k === 'card') { T2.sfx('card'); T2.cardZoom(x.c); return; }
   T2.play(x.m, x.k === 'march' ? { from: x.from, to: x.to } : null);
@@ -225,7 +226,7 @@ PH.say = function (old) {
   if (G.phase === 'company') return Object.keys(tg.r || {}).length ? 'Roll, or rest the relic in a lit place' : 'Turn ' + G.turn + ': roll your dice';
   if (G.phase === 'hunt') return old.call(T2);
   if (T2.lamp) return 'The lamp turns ' + (T2.sel >= 0 ? 'this die' : 'your weakest die') + ' into:';
-  if (T2.fateOk() && T2.sel < 0) return 'A fate card lies here: tap it'; if (T2.sel < 0) { n = TW.left(T2.me()); var pn = PH.plan(); return pn ? pn.t : n ? (PH.wide() ? 'Your move: a plan, or any die. ' : 'Your move, ') + n + (n === 1 ? ' die left' : ' dice left') : 'No dice left'; }
+  if (T2.fateOk() && T2.sel < 0) return 'A fate card lies here: tap it'; if (T2.sel < 0) { n = TW.left(T2.me()); var pn = PH.plan(); return pn ? pn.t : n ? 'Your move, ' + n + (n === 1 ? ' die left' : ' dice left') : 'No dice left'; }
   if (T2.from) return Object.keys(tg.r).some(function (r) { return tg.r[r][0].kind === 'atk'; }) ? 'From ' + rn(T2.from) + ': gold is a march, red an attack' : 'From ' + rn(T2.from) + ': tap where to march';
   w = DICE.word(T2.as && T2.as !== 'W' ? T2.as : G.dice[T2.me()][T2.sel]); if (tg.faces && !T2.as) return 'Which die shall it be?';
   k = { army: 'tap a lit army', raise: 'tap a lit city', nation: 'tap a lit capital', hero: 'tap a lit hero', call: 'tap a lit place' }[tg.kind];

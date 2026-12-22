@@ -268,7 +268,7 @@ DIR.stage = function (m, byAI, auto) {
   if (byAI && SIMPLE.skip) return false;   // Skip to my turn: the rest is applied at once
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = p.round.as || (G.pend && G.pend.d && G.pend.d.as) || side, from = p.round.from || G.pend && G.pend.d && G.pend.d.from;
-    var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
+    var me = T2.me(), bb = T2.sceneB(null, { to: to, from: from, as: as, B: B }), ba = bb && bArmies(G, bb), cap2 = function (n, a) { return n == null || !a ? n : Math.min(n, units(a)); }, tA = cap2(B.takenA, ba && ba.att), tD = cap2(B.takenD, ba && ba.def), myLoss = as === me ? tA : tD, foeLoss = as === me ? tD : tA, nm = rn(to);
     var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + (myLoss ? T2.num(myLoss) : 'none') + ', ' + T2.rival() + ' loses ' + (foeLoss ? T2.num(foeLoss) : 'none')), 'The battle round is over');
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });
     DIR.push({ kind: 'result', side: side, cap: c2, note: p.note, rids: [to], dur: 900 });
