@@ -272,3 +272,41 @@ html body.gwp #phSheet #twActs .twr.quiet { background: #3a2110; color: #fff3d2;
 }
 @media (orientation: landscape) { html body.dkfull.trow #phSheet > #dkTroop { grid-area: 3 / 2 / 5 / 3 !important; place-self: end start; } html body.dkfull.trow #phSheet > #twActs { justify-self: end; } }
 @media (orientation: landscape) { html body.dkfull.trow #phSheet > #dkAim:not([hidden]) { display: block; } }
+/* ---------------------------------------------------------------- the aim before the first die; the coach's line and what it is about */
+#t2zoom .aimw { max-width: 900px; } .aimw h4 { margin: 12px 0 6px; font: 700 18px/1.2 var(--ui, sans-serif); color: #1f4f9a; } body.meG .aimw h4 { color: #8e1b1b; } .aimw h4.bad { color: #8e1b1b; } body.meG .aimw h4.bad { color: #1f4f9a; }
+.aimg { display: grid; gap: 14px; margin: 8px 0 16px; } .aimap { display: grid; place-items: center; border-radius: 10px; background: #a9c9d0; padding: 8px; } .aimap svg { display: block; width: 100%; max-height: 46vh; } .aimap .rd { fill: none; stroke: #b0761a; stroke-linecap: round; stroke-linejoin: round; }
+.aimap circle { stroke: #24180e; stroke-width: 4; } .aimap .g circle { fill: #a81e14; } .aimap .d circle { fill: #1f4f9a; } .aimap .k circle { fill: #ffd24a; } .aimap .k .f { fill: #ff7a2a; } .aimap text { text-anchor: middle; font-family: var(--ui, sans-serif); font-weight: 700; fill: #fff; }
+.aimw ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .aimw li { display: flex; gap: 10px; align-items: flex-start; font: 17px/1.3 var(--ui, sans-serif); } .aimw li i { flex: 0 0 20px; height: 20px; margin-top: 1px; border-radius: 50%; border: 2px solid #24180e; box-sizing: border-box; } .aimw .k i { background: linear-gradient(90deg, #ffd24a 50%, #ff7a2a 50%); } .aimw .t i { background: #6b2f7a; } .aimw .g i { background: #a81e14; } .aimw .d i { background: #1f4f9a; }
+@media (orientation: landscape) { .aimg { grid-template-columns: 1.25fr 1fr; gap: 24px; } }
+@media (orientation: portrait) { .aimap svg { max-height: 30vh; } .aimw li { font-size: 16px; } }
+#phSheet #dkAim.coach { display: block !important; box-sizing: border-box; width: fit-content; max-width: 100%; padding: 7px 14px; border-radius: 4px 12px 12px 12px; background: #f6ead0; color: #24180e !important; text-shadow: none !important; font-weight: 700; }
+.ckring { outline: 3px solid var(--au) !important; outline-offset: 3px; border-radius: 10px; } #company.ckring { outline: none !important; }
+#t2zoom .zc:has(.aimw) { width: min(960px, calc(100vw - 32px)) !important; max-width: none !important; } .aimw .phdo { width: 100%; } @media (orientation: landscape) { .aimap { align-self: start; } .aimw .phdo { width: auto; min-width: 260px; display: block; margin: 0 auto; } }
+html body.gwp #dkSide button { background: #3a2110; border-color: #c99a55; color: #fff3d2; }
+@media (orientation: portrait) {   /* six dice and the lamp stay in one row */
+  html body.gwp #t2tray .t2dice:has(.t2d[data-i]:nth-child(6)) { gap: 6px; flex-wrap: nowrap; } html body.gwp #t2tray .t2dd:has(.t2d:nth-child(6)) { gap: 6px; }
+  html body.gwp #t2tray .t2dice:has(.t2d[data-i]:nth-child(6)) :is(.t2d[data-i], .t2lamp) { width: 47px !important; height: 47px !important; flex: 0 1 47px; }
+  html body.gwp #t2tray .t2dice:has(.t2d[data-i]:nth-child(7)) :is(.t2d[data-i], .t2lamp) { width: 39px !important; height: 39px !important; flex-basis: 39px; } html body.gwp #t2tray .t2dice:has(.t2d[data-i]:nth-child(7)) .t2d[data-i]::after { font-size: 0; }
+}
+@media (orientation: landscape) { html body.gwp #phSheet #dkSide { position: relative; z-index: 2; } }
+/* ---------------------------------------------------------------- windows: a line has room, a button only what it needs */
+#t2zoom .zc .hrow .phdo { display: inline-block; flex: 0 0 auto; width: auto; min-width: 84px; margin: 0; padding: 0 16px; font-size: 17px; } #dkPop p { margin: 4px; max-width: 330px; font: 16px/1.35 var(--ui); }
+.dklp { display: flex; align-items: center; gap: 4px; min-height: 44px; cursor: pointer; color: var(--f); font: 16px/1 var(--ui); } .dklp i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #f6ead0; box-sizing: border-box; background: #1f4f9a; } .dklp i.g { background: #8e1b1b; }
+@media (orientation: landscape) {
+  html body.gwp #t2zoom .zc:has(.dkwin) { width: min(860px, 92vw); max-width: none; } html body.gwp #t2zoom .zc:has(.scard):not(:has(.dkwin, .aimw, .card)) { width: min(480px, 92vw); max-width: none; } #t2zoom .scard p, #t2zoom .scard li, #t2zoom .dkwin .hrow, #t2zoom .dkwin .hrow em { font-size: 17px !important; line-height: 1.35; }
+  .phcard b { font-size: 17px !important; } .phcard em, #t2zoom .sk, .bk-tab { font-size: 16px !important; } #t2zoom .zbtn { font-size: 17px; } .dkdraw .phdo { width: auto !important; flex: 1; } body #title .trow .btn { font-size: 21px; } body #title .trow .btn small, body #title .qrow .seg button { font-size: 20px !important; } .company text, #company text { font-size: 105%; }
+}
+@media (orientation: portrait) { #t2zoom .sk { font-size: 14px !important; } .dklp { min-height: 32px; gap: 2px; } .dklp b { display: none; } .dklp i { width: 19px; height: 19px; } .dklp i svg { width: 12px; height: 12px; } #t2rim .dkrv .rd:has(.t2d:nth-child(7)) { gap: 1px; } html body.gwp #t2rim .dkrv .rd:has(.t2d:nth-child(7)) .t2d { width: 18px !important; height: 18px !important; } #dkSide button { min-height: 30px !important; } }
+@media (orientation: portrait) { #phSheet #dkAim.coach { padding: 4px 10px; font-size: 15px; line-height: 1.15; } }
+@media (orientation: landscape) { html body.gwp #phSheet > #dkLast:not([hidden]) { position: static; grid-area: 4 / 2; justify-self: start; align-self: end; max-width: 100%; } }
+@media (orientation: portrait) { html body.gwp.dkfull #t2rules { display: none; } }   /* the strip of phases opens the rules, and so does the menu */
+#t2zoom .card.face .cb b, #t2zoom .phcard.g b { color: #ffd98a !important; } #t2zoom .card.face:not(.g):not(.gc) .cb b { color: inherit !important; }
+@media (orientation: portrait) {   /* the hunt: my dice in one row, box and button under them, each in its place */
+  html body.gwp.dkfull #t2tray .t2dice:has(.t2hds) { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; } html body.t2.gwp #t2tray .t2hds { grid-column: 1 / 3; display: flex !important; flex-wrap: nowrap; gap: 6px; min-height: 40px; } html body.gwp #t2tray .t2hds .t2hd { width: 40px !important; height: 40px !important; flex: 0 1 40px; } html body.gwp #t2tray #t2wbox { height: 48px !important; min-height: 0 !important; margin: 0 !important; } html body.gwp #t2tray #t2cup { justify-self: end; margin: 0; }
+}
+@media (orientation: landscape) { .hand .fan { padding-right: 34px !important; } }
+@media (orientation: landscape) { html body.dkfull.trow #phSheet > #dkTroop { max-width: calc(100% - 300px); flex-wrap: nowrap; gap: 2px; } #dkTroop .trf { flex: 0 1 46px; min-width: 0; } #dkTroop .trf svg { width: 46px; margin: 0 -8px; } }   /* ten men stand closer, never on the buttons */
+#dkObj { align-self: end; } @media (orientation: portrait) { html body.gwp.dkfull #phSheet:has(.t2hds) { gap: 4px; } html body.gwp #t2tray #t2wbox { height: 42px !important; } html body.gwp #t2tray #t2cup { min-height: 42px; } }
+@media (orientation: portrait) { html body.gwp.dkfull.trow #t2tray { display: none !important; } html body.dkfull.trow #phSheet #dkTroop { flex-wrap: nowrap; gap: 2px; } html body.dkfull.trow #dkTroop .trf { flex: 0 1 40px; min-width: 0; } #dkTroop .trf svg { width: 40px; margin: 0 -8px; } #dkTroop .trf:has(b) { flex-basis: 49px !important; } }
+html body.gwp #phSheet > #dkSide { z-index: 60 !important; } html body.gwp #t2mat { z-index: 1 !important; }
+@media (orientation: portrait) { #dkObj { align-self: stretch !important; } html body.gwp.dkfull.dirshot #phFoot { position: absolute; right: 12px; bottom: calc(56px + var(--sab, 0px)); min-height: 0; } html body.gwp.dkfull.dirshot #t2tray .t2rvrow.show { justify-content: flex-start; } #phFoot button { min-height: 40px; } }

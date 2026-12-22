@@ -103,6 +103,7 @@
       return table(21).then(function () {
         ['ui-row-c', 'ui-bubble-tail'].forEach(function (n) { var i = new Image(); i.onload = function () { artLoad[n] = i.naturalWidth > 0 ? 'ok' : 'empty'; }; i.onerror = function () { artLoad[n] = 'failed'; }; i.src = 'media/' + n + '.webp'; });
         GX.show('setd');
+        var sm = $('#setd [data-gx-page=settings]'); if (sm) sm.click();
         var row = $('#setd .btn.gxt-menu'); if (row) row.scrollIntoView({ block: 'center' });
         var b = document.createElement('div'); b.id = 'art-bub'; b.className = 'gxh-bub on gxh-a-bottom'; var rr = row ? row.getBoundingClientRect() : { left: 40, top: 160 }; b.style.cssText = 'left:' + Math.round(rr.left + 8) + 'px;top:' + Math.max(60, Math.round(rr.top - 62)) + 'px;pointer-events:none';   // points at the row it names, never over the panel header
         b.innerHTML = '<i class="gxh-arr"></i><div class="gxh-tx">Learn by doing</div>'; document.body.appendChild(b);
@@ -117,7 +118,7 @@
     ]
   });
 
-  // Story mode, Act 4 "The Late Menu" (W758): ?scn=kk-story-map shows the road at Act 4; ?scn=kk-story-c11..c15 opens that stage's intro
+  // The journey: ?scn=kk-story-map shows the map at stop 11; ?scn=kk-story-c1, c10, c20 plays that stop
   function storyUnlock(upTo) {
     var ch = (window.CAMPAIGN && CAMPAIGN.chapters) || [], p = { v: 1, ch: {}, unlocked: [], last: null };
     for (var i = 0; i < ch.length && ch[i].id !== upTo; i++) p.ch[ch[i].id] = { beaten: true, stars: 3, best: 50, tries: 1, losses: 0, easy: false };
@@ -125,28 +126,18 @@
   }
   function storyReady() { return booted() && typeof GXC !== 'undefined' && !!window.CAMPAIGN; }
   GXS.add({
-    id: 'kk-story-map', name: 'Story map at Act 4', ask: 'Is the Late Menu act readable on the road?', seed: 1, when: storyReady,
-    setup: function () {
-      try { GXH.setEnabled(false); GX.close(); } catch (e) { }
-      storyUnlock('c11'); GXC.open();
-      return idle(400).then(function () { var b = [].filter.call(document.querySelectorAll('.gxc-act'), function (e) { return /Act 4/.test(e.textContent); })[0]; if (b) b.scrollIntoView({ block: 'start' }); return idle(400); });
-    },
+    id: 'kk-story-map', name: 'Journey map at stop 11', ask: 'Does the map look like a place, with my restaurant at its start?', seed: 1, when: storyReady,
+    setup: function () { try { GXH.setEnabled(false); GX.close(); } catch (e) { } storyUnlock('c11'); GXC.load(); GXC.open(); return idle(500); },
     checks: [
-      { kind: 'fn', name: 'Act 4 banner on the road', fn: function () { return [].some.call(document.querySelectorAll('.gxc-act'), function (e) { return /Act 4/.test(e.textContent); }) || 'no Act 4 banner'; } },
+      { kind: 'fn', name: '20 stops on the map', fn: function () { var n = document.querySelectorAll('.gxj-stop').length; return n === 20 || n + ' stops'; } },
       { kind: 'fn', name: 'campaign data validates', fn: function () { var b = GXC.validate(window.CAMPAIGN); return !b.length || b[0]; } }
     ]
   });
-  ['c11', 'c12', 'c13', 'c14', 'c15'].forEach(function (id) {
+  ['c1', 'c10', 'c20'].forEach(function (id) {
     GXS.add({
-      id: 'kk-story-' + id, name: 'Story stage ' + id, ask: 'Are the intro line and the goal clear?', seed: 1, when: storyReady,
-      setup: function () {
-        try { GXH.setEnabled(false); GX.close(); } catch (e) { }
-        storyUnlock(id); GXC.open(); GXC.play(id);
-        return idle(900);
-      },
-      checks: [
-        { kind: 'fn', name: 'stage intro is showing', fn: function () { var t = document.body.innerText, c = CAMPAIGN.chapters.filter(function (x) { return x.id === id; })[0]; return t.toLowerCase().indexOf(c.title.toLowerCase()) >= 0 || 'title ' + c.title + ' not on screen'; } }
-      ]
+      id: 'kk-story-' + id, name: 'Journey stop ' + id, ask: 'Are the rivals and the goal clear?', seed: 1, when: storyReady,
+      setup: function () { try { GXH.setEnabled(false); GX.close(); } catch (e) { } storyUnlock(id); GXC.load(); GXC.open(); GXC.play(id); return idle(300).then(function () { GXStory.close(); return idle(900); }); },
+      checks: [{ kind: 'fn', name: 'the stop is being played', fn: function () { var d = CAMPAIGN.chapters.filter(function (x) { return x.id === id; })[0]; return !!(UI.camp && UI.camp.id === id && G && G.players.length === d.setup.np) || 'no game of ' + id; } }]
     });
   });
 

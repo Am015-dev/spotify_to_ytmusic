@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rules book: test page</title>
+<link rel="stylesheet" href="gx-rules.css"><body style="margin:0;padding:24px;background:#2b3040;color:#fff;font:18px system-ui">
+<p><button type="button" id="r">Rules</button> <button type="button" data-gxr-open="dice">What do the dice do?</button></p>
+<script src="gx-rules.js"></script><script>
+var sq = function (c) { return '<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="10" fill="' + c + '"/></svg>'; };
+GXR.init({ key: 'test', title: 'Rules', opens: '#r', pages: [
+  { id: 'win', title: 'How you win', blocks: [['line', 'Collect the most points. The [[dice|dice]] give you points.'], ['row', sq('#c33'), 'Red stone', 'Worth 2 points.'], ['row', sq('#36c'), 'Blue stone', 'Worth 1 point.']] },
+  { id: 'turn', title: 'Your turn', blocks: [['step', '<b>Roll.</b> Throw two dice.'], ['step', '<b>Take.</b> Take stones for them.'], ['note', 'Then the next player goes.']] },
+  { id: 'dice', title: 'Dice', blocks: [['table', [['Roll', 'You take'], ['1 to 3', 'A blue stone'], ['4 to 6', 'A red stone']]], ['example', '<svg viewBox="0 0 400 90"><rect width="400" height="90" fill="#dde"/><rect x="20" y="20" width="50" height="50" rx="8" fill="#c33"/></svg>', 'You roll a 5 and take a red stone.']] },
+  { id: 'extra', title: 'Hidden page', on: function () { return false; }, blocks: [] }] });
+</script></body></html>

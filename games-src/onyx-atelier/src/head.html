@@ -150,6 +150,15 @@ html.sheet #app,html.sheet #app *{pointer-events:none!important}
 .modal p,.modal li{margin:0 0 7px}.modal ul{padding-left:18px;margin:0 0 6px}
 .mapb{display:block;margin:0 auto;padding:4px 18px}
 .menul{display:flex;flex-direction:column;gap:9px}
+/* the short menu (GX.menuList) and its settings page: flat ground, words on one left edge */
+.gx-menu{display:grid;gap:10px}
+.gx-mi{appearance:none;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:8px 20px;border:2px solid var(--line);border-radius:10px;background:var(--card);box-shadow:none;color:var(--ink);font:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer}
+.gx-mi.go{background:var(--you);border-color:var(--ink);color:#fff}
+.menul .btn{background:var(--card);border:2px solid var(--line);box-shadow:none;text-align:left;padding:8px 20px}
+.modal:has(.gx-menu,.menul,.log,.tokens) h2{text-align:left;padding:0 44px 0 0}.modal .mapb{margin:0}.modal:has(.gx-menu,.menul) h2{padding-left:22px}   /* over the words on the buttons */
+
+.modal:has(.tokens) .tokens{grid-template-columns:repeat(2,1fr)}.modal .tokens>span{display:flex;align-items:center;gap:8px;text-align:left}.modal .tokens .gm{margin:0;flex:none}
+@media (min-width:1024px){.modal:has(.gx-menu,.menul,.log,.tokens){width:min(94vw,680px);padding:24px}.modal:has(.log,.tokens) :is(p,li,.tokens){font-size:18px;line-height:1.5;max-width:29em}}
 .zoom{display:flex;gap:14px;align-items:flex-start}.zoom .card{--cw:124px;--ch:168px}.zoom .card.back{--dw:90px}
 .zoom .info{flex:1 1 auto;min-width:0}.zoom h3{margin:0 0 6px;font-family:var(--deco);font-size:20px;line-height:1.1;padding-right:36px}.zoom p{margin:0 0 7px}
 .goldswap p{margin:6px 0 4px;font-size:16px}.gsr{display:flex;flex-wrap:wrap;gap:6px}.gsw{width:44px;height:44px;padding:5px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit}.gsw>*{display:block;width:100%;height:100%}.gsw.on{border-color:#e3b23c;box-shadow:0 0 0 2px #e3b23c}.gsw:disabled{opacity:.45}
@@ -189,7 +198,13 @@ body:has(#title:not([hidden])) #app{visibility:hidden}
 #obj{position:fixed;left:50%;top:54px;transform:translateX(-50%);z-index:25;pointer-events:none;width:max-content;max-width:min(96vw,560px);padding:3px 12px 4px;border-radius:8px;background:var(--paper);text-align:center;font-size:15px;line-height:1.15;color:var(--ink)}
 #obj b,#obj span{display:block}#obj span{font-size:14px;color:var(--mute)}#obj i{font-style:normal}#obj.bad{background:#fbdcd2}#obj.bad span{color:#8a1c12}
 @media (orientation:portrait) and (max-width:999px){#obj{padding:1px 8px;font-size:14px;white-space:nowrap}#obj b,#obj span{display:inline}#obj b{margin-right:8px}#obj i,#obj.tip b,#obj.bad b{display:none}}   /* one line: the market keeps its place on the table */
-.oa-pt{width:100%;height:100%;display:block}.gxc .oa-story-out{margin:2px 0 8px;text-align:center;font-style:italic}
+@media (min-width:1600px){#obj,#obj span{font-size:20px}}
+/* the journey map and the story stage in the game's colours */
+.gxs-root{--gxs-room:#21433a;--gxs-cloth:#8f2f35;--gxs-cloth2:#7a262c;--gxs-paper:#fffaf0;--gxs-ink:var(--ink);--gxs-go:var(--you);--gxs-mark:#8a6010;--gxs-mark-off:#e6d5b2;--gxs-font:var(--body)}
+.gxc.gxj-on{--gxj-card:#fffaf0;--gxj-ink:var(--ink);--gxj-dim:var(--mute);--gxj-line:#e6d5b2;--gxj-go:var(--you);--gxj-road:#ecd9ac;--gxj-road-edge:#8a6a3c;--gxj-walk:#e0ad3c;--gxj-walk-edge:#8a6010;--gxj-ahead:#8a6a3c;--gxj-next:#c8402c;--gxj-head:#5a3719;--gxj-title:var(--deco);font-family:var(--body)}
+.gxj-on .gxj-lv{background:#331e0c}.gxj-on .gxj-t p{color:#f3dfb4}.gxj-on .gxj-svg{font-family:var(--body)}.gxj-on .gxj-card dt{color:#96360f}
+.oa-chain{display:block;width:100%;max-height:44vh;margin:6px 0 4px}.oa-cn{font:700 60px var(--deco);fill:var(--ink)}.oa-ct{font:700 22px var(--body);fill:var(--mute)}
+.oa-backs{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0 8px}.oa-backs button{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 8px;border:2px solid #cdb98c;border-radius:10px;background:#fffaf0;font-size:18px;font-weight:700}.oa-backs button[aria-pressed=true]{border-color:var(--you);box-shadow:0 0 0 2px var(--you)}.oa-backs i{width:26px;height:34px;border-radius:4px;border:2px solid #d9b45c}
 #coach{position:fixed;left:0;top:0;width:0;height:0;z-index:45}
 #coach .tmap{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;overflow:visible}
 #coach .tmap line{stroke:#fff;stroke-width:2.5}#coach .tmap circle{fill:#fff}

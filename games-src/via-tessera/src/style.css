@@ -321,3 +321,10 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 @media (min-width: 1600px) and (min-height: 860px) { body.many .strip .held { display: flex; } body.many .strip .hg { font-size: 15px; } body.many .strip .hg .g { width: 20px; height: 20px; } }
 @media (max-width: 899px) { .prow:has(#ptrow) { gap: 0; padding: 3px 6px; } .prow:has(#ptrow) #prompt { line-height: 22px; } .prow:has(#ptrow) #prompt small { display: none; } #ptrow { min-height: 34px; align-items: center; position: relative; } #ptrow::after { content: ''; position: absolute; inset: -6px 0 -4px; } }
 @media (min-width: 900px) and (max-width: 1599px) { body.many #pts small { font-size: 0; } body.many #pts small i { font-size: 14px; } }
+/* the short menu (GX.menuList) and its settings page: flat ground, words on one left edge */
+.gx-menu{display:grid;gap:10px}
+.gx-mi{appearance:none;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:8px 20px;border:2px solid var(--grout);border-radius:10px;background:var(--marble2);box-shadow:none;color:#2a1d12;font:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer}
+.gx-mi.go{background:#e9b949;border-color:#2a1d12;color:#2a1d12}
+#drawer .panel:has(.gx-menu,#mback) h2{font-size:24px}#drawer .panel:has(.gx-menu,#mback){width:min(560px,100%)}
+@media (min-width:1024px){#drawer .panel :is(p,li){font-size:max(18px,1em)}}#drawer .panel :is(p,li,small){max-width:29em}
+@media (min-width:1024px){#drawer .panel p.small{font-size:18px}}@media (max-width:1023px){#drawer .panel p.small{font-size:16px}}

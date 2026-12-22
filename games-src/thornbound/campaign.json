@@ -1,311 +1,1326 @@
 {
-  "game": "thornbound",
-  "title": "The Heir of the Reeds",
-  "version": 1,
-  "cast": {
-    "ysolde": { "name": "Old Ysolde the Bog Chieftain", "portrait": "camp-ysolde.webp", "emoji": "🪶", "color": "#2a9d8f" },
-    "tamsin": { "name": "Tamsin of the Gate", "portrait": "camp-tamsin.webp", "emoji": "🗝️", "color": "#3b6fc0" },
-    "fennick": { "name": "Brother Fennick", "portrait": "camp-fennick.webp", "emoji": "🕯️", "color": "#8e5bb5" },
-    "halvard": { "name": "Pan Steward Halvard Crane", "portrait": "camp-halvard.webp", "emoji": "🏰", "color": "#3b6fc0" },
-    "quill": { "name": "Mother Quill", "portrait": "camp-quill.webp", "emoji": "🦉", "color": "#8e5bb5" },
-    "rook": { "name": "Captain Rook Ashby", "portrait": "camp-rook.webp", "emoji": "⛴️", "color": "#c0392b" },
-    "sable": { "name": "Sable, the Ember Heir", "portrait": "camp-sable.webp", "emoji": "🎭", "color": "#c0392b" },
-    "ida": { "name": "Tide Marshal Ida Marsh", "portrait": "camp-ida.webp", "emoji": "🛡️", "color": "#3b6fc0" },
-    "orlen": { "name": "Orlen the Night Prior", "portrait": "camp-orlen.webp", "emoji": "🦋", "color": "#8e5bb5" },
-    "stag": { "name": "The Hierophant", "portrait": "camp-stag.webp", "emoji": "🦌", "color": "#8e5bb5" }
+ "game": "thornbound",
+ "title": "The Warm Egg",
+ "version": 2,
+ "journey": true,
+ "cast": {
+  "tamsin": {
+   "name": "Tamsin of the Gate",
+   "portrait": "camp-tamsin.webp",
+   "emoji": "",
+   "color": "#3b6fc0"
   },
-  "acts": [
-    { "act": 1, "title": "Spring in the Reeds", "blurb": "Learn one thing at a time. Clashes, Heralds, the Great Road, then Lore." },
-    { "act": 2, "title": "Summer of Knives", "blurb": "Three rivals at the table. Councils, the Favour and Deadly agents." },
-    { "act": 3, "title": "The Long Winter", "blurb": "The sharpest rivals. A boss rule in every crowning fight. Then the Throne." }
-  ],
-  "twists": [
-    { "id": "boss-lore", "where": "setup", "how": "After TB.newGame returns, set G.pl[bossSeat].lore = param (default 2). Nothing else changes." },
-    { "id": "boss-first", "where": "setup", "how": "Pass order [bossSeat, ...the other seats in random order] to TB.newGame. The boss starts first on the Order Track. Later rounds re-sort by Influence as normal." },
-    { "id": "boss-favour", "where": "setup", "how": "Right after TB.newGame returns, set G.fav = { h: bossSeat, u: 3 } so the boss starts holding the Favour disc with three uses instead of it lying on the Market Cross." },
-    { "id": "sharp-mind", "where": "ai", "how": "When the boss seat moves, call TB.AI.choose(G, bossSeat, 'hard', { budget: TB.AI.budgetMs * param }) so its rollouts get param times the normal thinking time (default 2)." }
-  ],
-  "chapters": [
+  "rook": {
+   "name": "Captain Rook",
+   "portrait": "camp-rook.webp",
+   "emoji": "",
+   "color": "#c0392b"
+  },
+  "fennick": {
+   "name": "Brother Fennick",
+   "portrait": "camp-fennick.webp",
+   "emoji": "",
+   "color": "#8e5bb5"
+  },
+  "ida": {
+   "name": "Marshal Ida Marsh",
+   "portrait": "camp-ida.webp",
+   "emoji": "",
+   "color": "#3b6fc0"
+  },
+  "quill": {
+   "name": "Mother Quill",
+   "portrait": "camp-quill.webp",
+   "emoji": "",
+   "color": "#8e5bb5"
+  },
+  "halvard": {
+   "name": "Steward Halvard Crane",
+   "portrait": "camp-halvard.webp",
+   "emoji": "",
+   "color": "#3b6fc0"
+  },
+  "sable": {
+   "name": "Sable of the Mask",
+   "portrait": "camp-sable.webp",
+   "emoji": "",
+   "color": "#c0392b"
+  },
+  "orlen": {
+   "name": "Orlen the Night Prior",
+   "portrait": "camp-orlen.webp",
+   "emoji": "",
+   "color": "#8e5bb5"
+  },
+  "stag": {
+   "name": "The Hierophant",
+   "portrait": "camp-stag.webp",
+   "emoji": "",
+   "color": "#8e5bb5"
+  },
+  "ysolde": {
+   "name": "Old Ysolde",
+   "portrait": "camp-ysolde.webp",
+   "emoji": "",
+   "color": "#2a9d8f"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "The Reed Mere",
+   "blurb": ""
+  },
+  {
+   "act": 2,
+   "title": "The White Keep",
+   "blurb": ""
+  },
+  {
+   "act": 3,
+   "title": "The Ember Wood",
+   "blurb": ""
+  },
+  {
+   "act": 4,
+   "title": "The Thorn Heart",
+   "blurb": ""
+  }
+ ],
+ "twists": [
+  {
+   "id": "way",
+   "where": "ai",
+   "how": "The boss plays the plan in setup.way (src/journey-rules.js). It is no advantage: the same cards, the same rules."
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "The Warm Egg",
+   "boss": false,
+   "stop": {
+    "line": "Tamsin kept the gate the morning the king left. She says she saw nobody, before you ask.",
+    "new": "Clashes: hide one card at each region. The highest total there claims a place.",
+    "after": "The king went out without his boots on. Tamsin did not tell you that."
+   },
+   "opponent": {
+    "name": "Tamsin of the Gate",
+    "portrait": "camp-tamsin.webp",
+    "cast": "tamsin",
+    "personality": "Denies things nobody asked about.",
+    "taunt": "I win! So nobody stays nobody. Come again!",
+    "praise": "That was so close, I nearly kept quiet.",
+    "aiLevel": "easy"
+   },
+   "setup": {
+    "n": 2,
+    "length": "short",
+    "rivals": [
+     [
+      "tamsin",
+      "nobility"
+     ]
+    ],
+    "skill": [
+     0,
+     2.5,
+     6.1
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": true,
+   "stars": [
     {
-      "id": "c1", "act": 1, "title": "First Muster",
-      "boss": false,
-      "intro": [
-        { "who": "ysolde", "text": "Three regions, three fights each round. Put a card face-down by each one." },
-        { "who": "ysolde", "text": "Cards flip. The bigger total takes the region and its Influence." },
-        { "who": "tamsin", "text": "I keep the Crown's gate. Come and knock, little heir, if you dare." }
-      ],
-      "outro": [
-        { "who": "ysolde", "text": "Big card where it matters, small card where it doesn't. That is the whole trick." }
-      ],
-      "opponent": { "name": "Tamsin of the Gate", "portrait": "camp-tamsin.webp", "emoji": "🗝️", "cast": "tamsin",
-        "personality": "Cheerful and careless; drops her cards wherever there is room.",
-        "aiLevel": "easy", "aiStyle": "nobility" },
-      "setup": { "np": 2, "length": "short", "faction": "clans", "seatFactions": ["clans", "nobility"], "seed": null },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win a short game (4 rounds) with more Influence than Tamsin." },
-      "hints": true,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Win at least 5 clashes", "test": { "k": "clashWins", "op": ">=", "v": 5 } },
-        { "text": "Finish with 8 or more Influence", "test": { "k": "score", "op": ">=", "v": 8 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Tamsin plays even more loosely and every suggestion stays on." },
-      "unlock": [ { "type": "portrait", "id": "tamsin", "text": "Tamsin's portrait" } ]
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
     },
     {
-      "id": "c2", "act": 1, "title": "The Herald's Call",
-      "boss": false,
-      "intro": [
-        { "who": "ysolde", "text": "Before the fights, stand your Herald on one Location. Everyone can see it." },
-        { "who": "ysolde", "text": "Win that region and pick that Location. Gain +1 Influence, and 1 more from each rival there." },
-        { "who": "tamsin", "text": "I will stand mine on the Broken Shield. Two Influence! Who could resist?" }
-      ],
-      "outro": [
-        { "who": "ysolde", "text": "Your Herald is a promise. Back it with your strongest card." }
-      ],
-      "opponent": { "name": "Tamsin of the Gate", "portrait": "camp-tamsin.webp", "emoji": "🗝️", "cast": "tamsin",
-        "personality": "She always sends her Herald to the richest Location. She forgets to defend it.",
-        "aiLevel": "easy", "aiStyle": "nobility" },
-      "setup": { "np": 2, "length": "short", "faction": "clans", "seatFactions": ["clans", "nobility"], "seed": null },
-      "twist": null,
-      "goal": { "type": "custom", "value": 2, "text": "Win, and collect your Herald Reward at least 2 times." },
-      "hints": true,
-      "stars": [
-        { "text": "Win with 2+ Herald Rewards", "test": { "k": "heraldHits", "op": ">=", "v": 2 } },
-        { "text": "Collect 4 Herald Rewards", "test": { "k": "heraldHits", "op": ">=", "v": 4 } },
-        { "text": "Win by 4 or more", "test": { "k": "margin", "op": ">=", "v": 4 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Tamsin plays more loosely. The coach points at the best Location for your Herald." },
-      "unlock": [ { "type": "title", "id": "herald-caller", "text": "Title: Herald-Caller" } ]
+     "text": "Win 5 Clashes",
+     "test": {
+      "k": "clashWins",
+      "op": ">=",
+      "v": 5
+     }
     },
     {
-      "id": "c3", "act": 1, "title": "Coins on the Great Road",
-      "boss": false,
-      "intro": [
-        { "who": "ysolde", "text": "Each spring you bid one card. The highest bid picks first from the Great Road." },
-        { "who": "ysolde", "text": "A Kingdom Card works every round. The card you bid stays tucked under it." },
-        { "who": "fennick", "text": "The Synod collects what others leave behind. Bid low, friend. I'll wait." }
-      ],
-      "outro": [
-        { "who": "fennick", "text": "Two banners on your board already. The road remembers you now." },
-        { "who": "ysolde", "text": "Remember: a bigger bid can steal a card you hold. Tuck a strong one." }
-      ],
-      "opponent": { "name": "Brother Fennick", "portrait": "camp-fennick.webp", "emoji": "🕯️", "cast": "fennick",
-        "personality": "Patient and thrifty; bids his weakest card and hopes for scraps.",
-        "aiLevel": "easy", "aiStyle": "gathering" },
-      "setup": { "np": 2, "length": "short", "faction": "clans", "seatFactions": ["clans", "gathering"], "seed": null },
-      "twist": null,
-      "goal": { "type": "custom", "value": 2, "text": "Win, and end the game holding 2 Kingdom Cards." },
-      "hints": true,
-      "stars": [
-        { "text": "Win holding 2 Kingdom Cards", "test": { "k": "kingdomCards", "op": ">=", "v": 2 } },
-        { "text": "Steal a Kingdom Card with a bigger bid", "test": { "k": "steals", "op": ">=", "v": 1 } },
-        { "text": "Finish with 10 or more Influence", "test": { "k": "score", "op": ">=", "v": 10 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Fennick bids even more timidly, so the Great Road is nearly yours." },
-      "unlock": [ { "type": "portrait", "id": "fennick", "text": "Brother Fennick's portrait" } ]
-    },
-    {
-      "id": "c4", "act": 1, "title": "The Pan Steward's Toll",
-      "boss": true,
-      "intro": [
-        { "who": "ysolde", "text": "In autumn you may Journey. Send away a card with scrolls and gain that much Lore." },
-        { "who": "ysolde", "text": "Spend Lore on your Site of Power. Those cards are stronger than anything you start with." },
-        { "who": "halvard", "text": "The marsh pays toll to the Crown. Every card you send away is one fewer to fight me." }
-      ],
-      "outro": [
-        { "who": "halvard", "text": "The toll is waived. This once. The Crown will remember your face." },
-        { "who": "ysolde", "text": "Spring is over. Now the other houses notice you." }
-      ],
-      "opponent": { "name": "Pan Steward Halvard Crane", "portrait": "camp-halvard.webp", "emoji": "🏰", "cast": "halvard",
-        "personality": "Stiff and careful. Defends the Broken Shield. Never wastes a strong card.",
-        "aiLevel": "easy", "aiStyle": "nobility",
-        "taunt": "Tolls are paid in full. Come back when your cards have grown teeth.",
-        "praise": "Well. A marsh-born heir with a Site of Power. Pass, and be welcome." },
-      "setup": { "np": 2, "length": "short", "faction": "clans", "seatFactions": ["clans", "nobility"], "seed": null },
-      "twist": null,
-      "goal": { "type": "custom", "value": 1, "text": "Win, and buy 1 or more Site of Power cards with Lore." },
-      "hints": true,
-      "stars": [
-        { "text": "Win and buy a Site of Power card", "test": { "k": "siteBought", "op": ">=", "v": 1 } },
-        { "text": "Buy 2 Site of Power cards", "test": { "k": "siteBought", "op": ">=", "v": 2 } },
-        { "text": "Win by 3 or more", "test": { "k": "margin", "op": ">=", "v": 3 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Halvard plays more loosely, leaving you time to Journey and buy." },
-      "unlock": [
-        { "type": "portrait", "id": "halvard", "text": "Pan Steward Halvard's portrait" },
-        { "type": "act", "id": "2", "text": "Act 2: Summer of Knives" }
-      ]
-    },
-    {
-      "id": "c5", "act": 2, "title": "The Three Councils",
-      "boss": false,
-      "intro": [
-        { "who": "ysolde", "text": "Three houses at the table now. Each Council rewards cards with Votes on them." },
-        { "who": "ysolde", "text": "In autumn, Govern. Place a Vote card in the Purse Council, Whispers or Pledges." },
-        { "who": "quill", "text": "Votes are patient things, child. They pay long after the fighting is done." }
-      ],
-      "outro": [
-        { "who": "quill", "text": "You voted, and the vote paid. Now you know why old women sit in councils." }
-      ],
-      "opponent": { "name": "Mother Quill", "portrait": "camp-quill.webp", "emoji": "🦉", "cast": "quill",
-        "personality": "Slow and calculating; fills the Councils and trades them for Influence late.",
-        "aiLevel": "normal", "aiStyle": "gathering" },
-      "setup": { "np": 3, "length": "standard", "faction": "clans", "seatFactions": ["clans", "gathering", "nobility"], "seed": null },
-      "twist": null,
-      "goal": { "type": "custom", "value": 2, "text": "Win a 5-round game with 2 or more cards Governed into Councils." },
-      "hints": false,
-      "stars": [
-        { "text": "Win with 2+ cards Governed", "test": { "k": "governs", "op": ">=", "v": 2 } },
-        { "text": "Finish with 15 or more Influence", "test": { "k": "score", "op": ">=", "v": 15 } },
-        { "text": "Win by 3 or more", "test": { "k": "margin", "op": ">=", "v": 3 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "length": "short" }, "maxStars": 2, "text": "A 4-round game against easier rivals." },
-      "unlock": [ { "type": "cardback", "id": "council-seal", "text": "Council Seal card back" } ]
-    },
-    {
-      "id": "c6", "act": 2, "title": "The Meadow Favour",
-      "boss": false,
-      "intro": [
-        { "who": "ysolde", "text": "Win the Tablelands and take the Market Cross. That claims the Kingdom's Favour." },
-        { "who": "ysolde", "text": "The Favour gives your house a special action three times. It wins every tie." },
-        { "who": "rook", "text": "My ferrymen already carry some Lore aboard. Catch us on the water if you can." }
-      ],
-      "outro": [
-        { "who": "rook", "text": "Fair winds. I'll want that disc back before the summer's out." }
-      ],
-      "opponent": { "name": "Captain Rook Ashby", "portrait": "camp-rook.webp", "emoji": "⛴️", "cast": "rook",
-        "personality": "Bold and fast. Buys his Site of Power early. Races for the Meadow.",
-        "aiLevel": "normal", "aiStyle": "uprising" },
-      "setup": { "np": 3, "length": "standard", "faction": "clans", "seatFactions": ["clans", "uprising", "gathering"], "seed": null },
-      "twist": { "id": "boss-lore", "param": 2, "text": "Rule: Captain Rook starts with 2 Lore." },
-      "goal": { "type": "custom", "value": 1, "text": "Win, and use your Favour action at least once." },
-      "hints": false,
-      "stars": [
-        { "text": "Win and use the Favour", "test": { "k": "favourUses", "op": ">=", "v": 1 } },
-        { "text": "Hold the Favour disc at the end", "test": { "k": "favourHeld" } },
-        { "text": "Finish with 16 or more Influence", "test": { "k": "score", "op": ">=", "v": 16 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Rook starts with no extra Lore and plays more loosely." },
-      "unlock": [ { "type": "portrait", "id": "rook", "text": "Captain Rook's portrait" } ]
-    },
-    {
-      "id": "c7", "act": 2, "title": "Masks in the Sinks",
-      "boss": true,
-      "intro": [
-        { "who": "ysolde", "text": "The Ember Guild hide Deadly agents. When one flips, enemy cards in that clash die." },
-        { "who": "ysolde", "text": "Deadly fails if any of your Followers stands there. Low cards can guard high ones." },
-        { "who": "sable", "text": "You will never see my knife. Only the empty place where your champion stood." }
-      ],
-      "outro": [
-        { "who": "sable", "text": "Unmasked by a marsh-born upstart. My people will sing about it. Badly." },
-        { "who": "ysolde", "text": "Summer ends. Winter brings the ones who want the Throne itself." }
-      ],
-      "opponent": { "name": "Sable, the Ember Heir", "portrait": "camp-sable.webp", "emoji": "🎭", "cast": "sable",
-        "personality": "Sly and theatrical. Bluffs with Ruses. Strikes with Deadly agents in the Sinks.",
-        "aiLevel": "normal", "aiStyle": "uprising",
-        "taunt": "Every mask you tore off had another under it. Better luck in the dark.",
-        "praise": "You read my masks like a printed broadsheet. Take the road north." },
-      "setup": { "np": 3, "length": "standard", "faction": "clans", "seatFactions": ["clans", "uprising", "nobility"], "seed": null },
-      "twist": { "id": "boss-first", "param": null, "text": "Boss rule: Sable starts first on the Order Track in round 1." },
-      "goal": { "type": "score", "value": 15, "text": "Win with at least 15 Influence." },
-      "hints": false,
-      "stars": [
-        { "text": "Win with 15+ Influence", "test": { "k": "score", "op": ">=", "v": 15 } },
-        { "text": "Lose no card to Elimination", "test": { "k": "eliminated", "op": "<=", "v": 0 } },
-        { "text": "Win by 5 or more", "test": { "k": "margin", "op": ">=", "v": 5 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Sable loses the first seat and plays more loosely." },
-      "unlock": [
-        { "type": "portrait", "id": "sable", "text": "Sable's portrait" },
-        { "type": "table", "id": "lantern-night", "text": "Lantern-Night table" },
-        { "type": "act", "id": "3", "text": "Act 3: The Long Winter" }
-      ]
-    },
-    {
-      "id": "c8", "act": 3, "title": "The Warden's Wall",
-      "boss": false,
-      "intro": [
-        { "who": "ysolde", "text": "Winter. The Crown sends its best, and she counts every card you play." },
-        { "who": "ida", "text": "One rival, four rounds, no mercy. The wall has never fallen." },
-        { "who": "ysolde", "text": "Just the two of you, and a short year. Everything you've learned, used at once." }
-      ],
-      "outro": [
-        { "who": "ida", "text": "The wall stands. You simply walked around it. I'll report that honestly." }
-      ],
-      "opponent": { "name": "Tide Marshal Ida Marsh", "portrait": "camp-ida.webp", "emoji": "🛡️", "cast": "ida",
-        "personality": "Methodical and stubborn; samples every possible hand before she commits.",
-        "aiLevel": "hard", "aiStyle": "nobility" },
-      "setup": { "np": 2, "length": "short", "faction": "clans", "seatFactions": ["clans", "nobility"], "seed": null },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win a short game (4 rounds) against the Tide Marshal." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Finish with 12 or more Influence", "test": { "k": "score", "op": ">=", "v": 12 } },
-        { "text": "Win by 4 or more", "test": { "k": "margin", "op": ">=", "v": 4 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": {}, "maxStars": 2, "text": "Ida thinks less deeply about each move." },
-      "unlock": [ { "type": "portrait", "id": "ida", "text": "Tide Marshal Ida's portrait" } ]
-    },
-    {
-      "id": "c9", "act": 3, "title": "Moths at the Ash Heap",
-      "boss": false,
-      "intro": [
-        { "who": "orlen", "text": "The Synod has dreamt your every move. Twice over, and slowly." },
-        { "who": "ysolde", "text": "Four houses now. Orlen thinks longer than anyone; give him nothing to read." },
-        { "who": "ysolde", "text": "Shrine and Ash Heap keep your deck fresh. An empty deck shrinks the careless hand." }
-      ],
-      "outro": [
-        { "who": "orlen", "text": "The dream was wrong. How... refreshing. The Hierophant will want to meet you." }
-      ],
-      "opponent": { "name": "Orlen the Night Prior", "portrait": "camp-orlen.webp", "emoji": "🦋", "cast": "orlen",
-        "personality": "Dreamy and unhurried; recycles the Lost Pile and outlasts everyone.",
-        "aiLevel": "hard", "aiStyle": "gathering" },
-      "setup": { "np": 4, "length": "standard", "faction": "clans", "seatFactions": ["clans", "gathering", "nobility", "uprising"], "seed": null },
-      "twist": { "id": "sharp-mind", "param": 2, "text": "Rule: Orlen takes twice as long to think through each big decision." },
-      "goal": { "type": "score", "value": 14, "text": "Win a 4-player game with at least 14 Influence." },
-      "hints": false,
-      "stars": [
-        { "text": "Win with 14+ Influence", "test": { "k": "score", "op": ">=", "v": 14 } },
-        { "text": "Keep your Hand Size at 5 or more", "test": { "k": "handSize", "op": ">=", "v": 5 } },
-        { "text": "Win by 4 or more", "test": { "k": "margin", "op": ">=", "v": 4 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "np": 3, "seatFactions": ["clans", "gathering", "nobility"] }, "maxStars": 2, "text": "Three houses instead of four, and Orlen thinks at the normal pace." },
-      "unlock": [ { "type": "portrait", "id": "orlen", "text": "Orlen's portrait" }, { "type": "cardback", "id": "moth-wing", "text": "Moth-Wing card back" } ]
-    },
-    {
-      "id": "c10", "act": 3, "title": "The Thornbound Throne",
-      "boss": true,
-      "intro": [
-        { "who": "stag", "text": "I have held the Favour since before your mother's mother. I will hold it at the end." },
-        { "who": "ysolde", "text": "Six rounds, four houses. Ties go to the Favour, so take the Meadow or win clearly." },
-        { "who": "ysolde", "text": "Whatever happens, child of the marsh: you got here. Now take the chair." }
-      ],
-      "outro": [
-        { "who": "stag", "text": "The thorns let you sit. They never let me. Rule kindly." },
-        { "who": "ysolde", "text": "The Reedfolk sit the Throne. Tell it slowly; we'll be singing it for years." }
-      ],
-      "opponent": { "name": "The Hierophant", "portrait": "camp-stag.webp", "emoji": "🦌", "cast": "stag",
-        "personality": "Ancient and serene; hoards the Favour and wins on ties.",
-        "aiLevel": "hard", "aiStyle": "gathering",
-        "taunt": "The Favour stays where it has always been. Kneel, and try another winter.",
-        "praise": "The antlers bow. The Throne is yours, Heir of the Reeds." },
-      "setup": { "np": 4, "length": "extended", "faction": "clans", "seatFactions": ["clans", "gathering", "nobility", "uprising"], "seed": null },
-      "twist": { "id": "boss-favour", "param": null, "text": "Boss rule: the Hierophant starts holding the Kingdom's Favour (3 uses)." },
-      "goal": { "type": "score", "value": 20, "text": "Win a 6-round, 4-player game with at least 20 Influence." },
-      "hints": false,
-      "stars": [
-        { "text": "Win with 20+ Influence", "test": { "k": "score", "op": ">=", "v": 20 } },
-        { "text": "Hold the Favour disc at the end", "test": { "k": "favourHeld" } },
-        { "text": "Win by 5 or more", "test": { "k": "margin", "op": ">=", "v": 5 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "length": "standard" }, "maxStars": 2, "text": "Five rounds. The Favour starts on the Meadow. Rivals play at normal strength." },
-      "unlock": [
-        { "type": "portrait", "id": "stag", "text": "The Hierophant's portrait" },
-        { "type": "title", "id": "thornbound-sovereign", "text": "Title: Thornbound Sovereign" },
-        { "type": "table", "id": "throne-hall", "text": "Throne Hall table" }
-      ]
+     "text": "Finish with 14 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 14
+     }
     }
-  ]
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "The Ferry Toll",
+   "boss": false,
+   "stop": {
+    "line": "Captain Rook rows people over the mere. The king promised him the toll, for ever.",
+    "new": "The Herald: stand him on a place. Win there and he earns 1 more, and takes 1 from each rival Herald beside him.",
+    "after": "Rook rowed the king over. The king paid with a boot button."
+   },
+   "opponent": {
+    "name": "Captain Rook",
+    "portrait": "camp-rook.webp",
+    "cast": "rook",
+    "personality": "Everything has a price, most of it small change.",
+    "taunt": "Swim, then! Or try again, that is drier.",
+    "praise": "By a hair! Even the river held its breath.",
+    "aiLevel": "easy"
+   },
+   "setup": {
+    "n": 2,
+    "length": "short",
+    "rivals": [
+     [
+      "rook",
+      "uprising"
+     ]
+    ],
+    "skill": [
+     3.0,
+     6.1,
+     7.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Collect 3 Herald Rewards",
+     "test": {
+      "k": "heraldHits",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 4 Influence",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "Supper on the Road",
+   "boss": false,
+   "stop": {
+    "line": "Brother Fennick collects road cards, and suppers. He was in the royal kitchen that morning.",
+    "new": "The road: the highest bid picks a road card first. Its power stays with you.",
+    "after": "Fennick knows how warm the egg was. How does he know?"
+   },
+   "opponent": {
+    "name": "Brother Fennick",
+    "portrait": "camp-fennick.webp",
+    "cast": "fennick",
+    "personality": "Tells the time in meals.",
+    "taunt": "I win! That calls for a small supper.",
+    "praise": "So close! I could taste it.",
+    "aiLevel": "easy"
+   },
+   "setup": {
+    "n": 2,
+    "length": "short",
+    "rivals": [
+     [
+      "fennick",
+      "gathering"
+     ]
+    ],
+    "skill": [
+     1.5,
+     6.8,
+     10.1
+    ],
+    "way": "bids"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "End with 2 road cards",
+     "test": {
+      "k": "kingdomCards",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win by 5 Influence",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c4",
+   "act": 1,
+   "title": "The Wall of Shields",
+   "boss": true,
+   "stop": {
+    "line": "Marshal Ida sends all her Supporters out early. The king promised her the White Gate.",
+    "new": "Supporters: each gives 1 strength in a region's first Clash.",
+    "after": "Ida lets you pass, and gives you the king's promise in writing."
+   },
+   "opponent": {
+    "name": "Marshal Ida Marsh",
+    "portrait": "camp-ida.webp",
+    "cast": "ida",
+    "personality": "Early for everything.",
+    "taunt": "Up, dust off, again. That is how it is done.",
+    "praise": "A narrow thing. I shall drill the left side.",
+    "aiLevel": "easy"
+   },
+   "setup": {
+    "n": 2,
+    "length": "short",
+    "rivals": [
+     [
+      "ida",
+      "nobility"
+     ]
+    ],
+    "skill": [
+     1.7,
+     4.7,
+     7.2
+    ],
+    "way": "supporters"
+   },
+   "twist": {
+    "id": "way",
+    "param": "supporters",
+    "text": "Supporters: each gives 1 strength in a region's first Clash."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win 7 Clashes",
+     "test": {
+      "k": "clashWins",
+      "op": ">=",
+      "v": 7
+     }
+    },
+    {
+     "text": "Win by 5 Influence",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "A Card for Everything",
+   "boss": false,
+   "stop": {
+    "line": "Mother Quill has a card for everything that was ever promised. She is running out of cupboard.",
+    "new": "Lore: send a card away in autumn, buy a stronger one with it.",
+    "after": "Quill puts two promises side by side. The same hand wrote both.",
+    "also": "Own rule: everybody starts with 2 Lore."
+   },
+   "opponent": {
+    "name": "Mother Quill",
+    "portrait": "camp-quill.webp",
+    "cast": "quill",
+    "personality": "Files people as well.",
+    "taunt": "I file you under later. Do come back.",
+    "praise": "One card in it! I shall file that under luck.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "length": "standard",
+    "rivals": [
+     [
+      "quill",
+      "gathering"
+     ]
+    ],
+    "skill": [
+     4.2,
+     7.4,
+     10.3
+    ],
+    "way": "lore",
+    "rule": "lore2"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Buy 2 stronger cards",
+     "test": {
+      "k": "siteBought",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Finish with 18 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 18
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "council-seal",
+     "text": "Council Seal card back"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "act": 2,
+   "title": "The Kitchen Council",
+   "boss": false,
+   "stop": {
+    "line": "Tamsin wants to leave her gate for once. The kitchen must vote on it, and the cook hates voting.",
+    "new": "Councils: a card with votes works there round after round.",
+    "after": "Tamsin may go! She takes a lantern, a spear and nine pairs of socks."
+   },
+   "opponent": {
+    "name": "Tamsin of the Gate",
+    "portrait": "camp-tamsin.webp",
+    "cast": "tamsin",
+    "personality": "Denies things nobody asked about.",
+    "taunt": "The cook said no. He says that to everything. Again?",
+    "praise": "One vote! The cook changed his mind.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "length": "standard",
+    "rivals": [
+     [
+      "tamsin",
+      "nobility"
+     ]
+    ],
+    "skill": [
+     3.2,
+     7.3,
+     8.8
+    ],
+    "way": "councils"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Send 2 cards to Councils",
+     "test": {
+      "k": "governs",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win by 5 Influence",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "One Gate, Two Owners",
+   "boss": false,
+   "stop": {
+    "line": "The king promised the White Gate to Ida. He promised it to Rook as well, on the same day.",
+    "new": "Three at the table: two Heralds can stand on one place, and you can take from both.",
+    "after": "They share the gate now. She gets the left half."
+   },
+   "opponent": {
+    "name": "Marshal Ida Marsh",
+    "portrait": "camp-ida.webp",
+    "cast": "ida",
+    "personality": "Early for everything.",
+    "taunt": "My gate, until Thursday! Then we play again.",
+    "praise": "That was very nearly my gate.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 3,
+    "length": "short",
+    "rivals": [
+     [
+      "ida",
+      "nobility"
+     ],
+     [
+      "rook",
+      "uprising"
+     ]
+    ],
+    "skill": [
+     1.0,
+     3.4,
+     6.3
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Collect 3 Herald Rewards",
+     "test": {
+      "k": "heraldHits",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Finish with 12 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 12
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "Paragraph Nine",
+   "boss": true,
+   "stop": {
+    "line": "Steward Halvard has a form for everything. A missing king has no form, so he wrote: dead.",
+    "new": "The Steward fills the Councils and cashes them in with his Herald. Fight for the place his Herald stands on.",
+    "after": "The king never promised anything. Halvard wrote it all."
+   },
+   "opponent": {
+    "name": "Steward Halvard Crane",
+    "portrait": "camp-halvard.webp",
+    "cast": "halvard",
+    "personality": "Cannot say the word no.",
+    "taunt": "Refused, with regret. The counter opens again now.",
+    "praise": "Narrow. I shall allow it. I always do.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "length": "standard",
+    "rivals": [
+     [
+      "halvard",
+      "nobility"
+     ]
+    ],
+    "skill": [
+     6.6,
+     8.4,
+     10.05
+    ],
+    "way": "councils"
+   },
+   "twist": {
+    "id": "way",
+    "param": "councils",
+    "text": "The Steward fills the Councils and cashes them in with his Herald. Fight for the place his Herald stands on."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win 8 Clashes",
+     "test": {
+      "k": "clashWins",
+      "op": ">=",
+      "v": 8
+     }
+    },
+    {
+     "text": "Win by 5 Influence",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "lantern-night",
+     "text": "Lantern Night table"
+    },
+    {
+     "type": "court",
+     "id": "nobility",
+     "text": "You may lead the Salt Crown from now on"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "Whose Favour",
+   "boss": false,
+   "stop": {
+    "line": "Rook's guild lives in the red wood. Somebody bought fresh boots there, and paid with a crown jewel.",
+    "new": "The Favour: claim it at the Market Cross. Three times it gives you a power only your court has.",
+    "after": "The jewel is real. So the king is alive, and his feet are dry."
+   },
+   "opponent": {
+    "name": "Captain Rook",
+    "portrait": "camp-rook.webp",
+    "cast": "rook",
+    "personality": "Everything has a price, most of it small change.",
+    "taunt": "The book stays shut. My ears are open for another game.",
+    "praise": "I nearly kept that page shut.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "length": "standard",
+    "rivals": [
+     [
+      "rook",
+      "uprising"
+     ]
+    ],
+    "skill": [
+     6.9,
+     7.7,
+     10.3
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Use the Favour once",
+     "test": {
+      "k": "favourUses",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win by 5 Influence",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n2",
+   "act": 3,
+   "title": "Borrowed Colours",
+   "boss": false,
+   "stop": {
+    "line": "Ida lends you her whole court for a day. Fennick has something on his conscience, and on his chin.",
+    "new": "Another court: you lead the Salt Crown's cards. Sturdy people, slow and steady coin.",
+    "after": "Fennick ate the king's egg. It was still warm, and the chair was already empty."
+   },
+   "opponent": {
+    "name": "Brother Fennick",
+    "portrait": "camp-fennick.webp",
+    "cast": "fennick",
+    "personality": "Tells the time in meals.",
+    "taunt": "Saved! I mean, what a pity.",
+    "praise": "You won by a crumb! I know crumbs.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "length": "standard",
+    "rivals": [
+     [
+      "fennick",
+      "gathering"
+     ]
+    ],
+    "skill": [
+     7.1,
+     10.12,
+     10.65
+    ],
+    "way": "bids",
+    "lead": "nobility"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Finish with 18 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 18
+     }
+    },
+    {
+     "text": "Win 8 Clashes",
+     "test": {
+      "k": "clashWins",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n3",
+   "act": 3,
+   "title": "The Lost Three",
+   "boss": false,
+   "stop": {
+    "line": "Ida's people are lost in the smoke, and so are yours. Everybody wants them home for soup.",
+    "new": "The Lost Pile: cards and Supporters lie there until a power brings them back. The Bond Council does it.",
+    "after": "All found. One of them had met a very tall man, picking mushrooms.",
+    "also": "Own rule: everybody starts with 2 Supporters. The other 3 lie in the Lost Pile."
+   },
+   "opponent": {
+    "name": "Marshal Ida Marsh",
+    "portrait": "camp-ida.webp",
+    "cast": "ida",
+    "personality": "Early for everything.",
+    "taunt": "Count again. There is always one behind a tree.",
+    "praise": "The last one came home with the last card.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "length": "standard",
+    "rivals": [
+     [
+      "ida",
+      "nobility"
+     ]
+    ],
+    "skill": [
+     7.1,
+     9.0,
+     10.4
+    ],
+    "way": "supporters",
+    "rule": "supp2"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win 7 Clashes",
+     "test": {
+      "k": "clashWins",
+      "op": ">=",
+      "v": 7
+     }
+    },
+    {
+     "text": "Win by 5 Influence",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n6",
+   "act": 3,
+   "title": "The Masked Heir",
+   "boss": true,
+   "stop": {
+    "line": "Sable has played the king's heir for years, every night. Nobody has ever said curtain.",
+    "new": "A bluffer: Sable stands the Herald in one place and hides the big card in another. Watch for knives at night.",
+    "after": "Under the mask is the cook's child, and a very good actor."
+   },
+   "opponent": {
+    "name": "Sable of the Mask",
+    "portrait": "camp-sable.webp",
+    "cast": "sable",
+    "personality": "Speaks in stage directions.",
+    "taunt": "Applause! Flowers! You may throw them now.",
+    "praise": "What a finale! They stood on their chairs.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "length": "standard",
+    "rivals": [
+     [
+      "sable",
+      "uprising"
+     ]
+    ],
+    "skill": [
+     8.2,
+     10.3,
+     10.8
+    ],
+    "way": "bluff"
+   },
+   "twist": {
+    "id": "way",
+    "param": "bluff",
+    "text": "A bluffer: Sable stands the Herald in one place and hides the big card in another. Watch for knives at night."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win 8 Clashes",
+     "test": {
+      "k": "clashWins",
+      "op": ">=",
+      "v": 8
+     }
+    },
+    {
+     "text": "Finish with 18 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 18
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": [
+    {
+     "type": "court",
+     "id": "uprising",
+     "text": "You may lead the Ember Guild from now on"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "act": 4,
+   "title": "The Man Who Must Not Look",
+   "boss": false,
+   "stop": {
+    "line": "Prior Orlen wears a blindfold. He has promised not to see who came to live with the Synod.",
+    "new": "A head start for all: before round 1 everybody keeps one of five road cards.",
+    "after": "The Hierophant wears antlers, a beard and new boots. He is the king.",
+    "also": "Published variant: everybody gets a road card first."
+   },
+   "opponent": {
+    "name": "Orlen the Night Prior",
+    "portrait": "camp-orlen.webp",
+    "cast": "orlen",
+    "personality": "Has not seen anything.",
+    "taunt": "I have not seen who won. I believe it was me.",
+    "praise": "That was close. I heard it.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "length": "standard",
+    "rivals": [
+     [
+      "orlen",
+      "gathering"
+     ]
+    ],
+    "skill": [
+     6.0,
+     10.1,
+     10.7
+    ],
+    "rule": "advanced"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "End with 2 road cards",
+     "test": {
+      "k": "kingdomCards",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Finish with 18 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 18
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "moth-wing",
+     "text": "Moth-Wing card back"
+    },
+    {
+     "type": "court",
+     "id": "gathering",
+     "text": "You may lead the Hollow Synod from now on"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "act": 4,
+   "title": "Sit Down, Please",
+   "boss": false,
+   "stop": {
+    "line": "Halvard has counted your promises. Whoever promises most must sit, he says, and the chair is dusted.",
+    "new": "Two rivals who play well. The suggestions stay in the pocket: ask for them with the bulb.",
+    "after": "You said no. Halvard asks you to say it again, slowly."
+   },
+   "opponent": {
+    "name": "Steward Halvard Crane",
+    "portrait": "camp-halvard.webp",
+    "cast": "halvard",
+    "personality": "Cannot say the word no.",
+    "taunt": "You said perhaps. That counts as yes. Once more?",
+    "praise": "Mmmaybe... no. No!",
+    "aiLevel": "hard"
+   },
+   "setup": {
+    "n": 3,
+    "length": "standard",
+    "rivals": [
+     [
+      "halvard",
+      "nobility"
+     ],
+     [
+      "quill",
+      "gathering"
+     ]
+    ],
+    "skill": [
+     6.1,
+     8.2,
+     10.15
+    ],
+    "way": "councils"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Finish with 16 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 16
+     }
+    },
+    {
+     "text": "Win by 4 Influence",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n5",
+   "act": 4,
+   "title": "All the Courts",
+   "boss": false,
+   "stop": {
+    "line": "Four courts, one road to the throne. They have agreed on one thing: after you.",
+    "new": "Four at the table, every court there is.",
+    "after": "They let you through. Nobody wants that chair. Nobody ever did.",
+    "also": "Own rule: everybody starts with 3 Influence, so there is something to take from round 1."
+   },
+   "opponent": {
+    "name": "Marshal Ida Marsh",
+    "portrait": "camp-ida.webp",
+    "cast": "ida",
+    "personality": "Early for everything.",
+    "taunt": "The loser sits. No? Then we play again.",
+    "praise": "So close that I nearly had to sit.",
+    "aiLevel": "hard"
+   },
+   "setup": {
+    "n": 4,
+    "length": "standard",
+    "rivals": [
+     [
+      "ida",
+      "nobility"
+     ],
+     [
+      "sable",
+      "uprising"
+     ],
+     [
+      "orlen",
+      "gathering"
+     ]
+    ],
+    "skill": [
+     1.2,
+     5.8,
+     10.0
+    ],
+    "rule": "inf3"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Collect 3 Herald Rewards",
+     "test": {
+      "k": "heraldHits",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Finish with 16 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 16
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c10",
+   "act": 4,
+   "title": "Good Morning",
+   "boss": true,
+   "stop": {
+    "line": "He will tell you why he left, if you win. If he wins, he goes on picking mushrooms.",
+    "new": "Six rounds. The Hierophant gathers Lore and gets stronger every year. Do not wait for him.",
+    "after": "He left because somebody came in and wanted nothing."
+   },
+   "opponent": {
+    "name": "The Hierophant",
+    "portrait": "camp-stag.webp",
+    "cast": "stag",
+    "personality": "Slow as a tree, and as friendly.",
+    "taunt": "The mushrooms are nearly done. Once more after supper?",
+    "praise": "One leaf in it. Very good.",
+    "aiLevel": "hard"
+   },
+   "setup": {
+    "n": 2,
+    "length": "extended",
+    "rivals": [
+     [
+      "stag",
+      "gathering"
+     ]
+    ],
+    "skill": [
+     10.1,
+     10.4,
+     11
+    ],
+    "way": "lore"
+   },
+   "twist": {
+    "id": "way",
+    "param": "lore",
+    "text": "Six rounds. The Hierophant gathers Lore and gets stronger every year. Do not wait for him."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have the most Influence at the end."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win 10 Clashes",
+     "test": {
+      "k": "clashWins",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "Finish with 22 Influence",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 22
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "text": "The rivals play more loosely."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "throne-hall",
+     "text": "Throne Hall table"
+    }
+   ]
+  }
+ ]
 }

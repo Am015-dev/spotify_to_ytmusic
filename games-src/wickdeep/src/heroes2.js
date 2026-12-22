@@ -1,5 +1,5 @@
 // Wickdeep unlockable heroes (retirement rewards): the Gravedigger (12 cards, earth, traps the floor with rubble and pins foes)
-// and the Veil (8 cards, hides and strikes hard). Original designs; same card language as data.js. Loads after content.js.
+// and the Veil (8 cards, hides and strikes hard). Original designs; same card language as data.js. Loads after cards.js.
 (function (g) {
   'use strict';
   var D = g.WDD;

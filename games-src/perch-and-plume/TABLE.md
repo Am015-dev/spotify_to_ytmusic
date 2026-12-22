@@ -1,0 +1,47 @@
+# The table (gate B): every object of the real table, where it lies here, what I do with it
+
+Written before the code, 22 Dec 2026. One rule above all: **my mat, my hand and my things never move, and nobody else's things ever lie on their place.**
+
+## The objects
+| Object on the real table | Laptop | Phone (402x724) | What I do with it |
+|---|---|---|---|
+| My mat: three habitat rows, five spaces each, a sixth mark at the right end | middle, the largest thing | middle, always there | touch a row = use it; touch a lit space = play the chosen bird there |
+| Printed on each free space: what the row gives when this is its first free space, and the trade | on the space, in words ("2 food", "+1 for a card") | on the space, number and picture | read it: the first free space from the left counts |
+| The strip along the top of the mat: what a bird costs in eggs in each column | first line of the mat | same | cubes for "played a bird" lie at its left end |
+| My action cubes, one per turn left | a heap left of the mat | small heap over the hand | drag one to a row, or just touch the row |
+| Used cubes | lie at the head of the row they were used for | same | they show what I did this round |
+| My food | pieces left of the mat | row of pieces over the hand | the ones that pay lift up before I confirm |
+| My eggs | in the nests of my birds; the box they come from stands beside the mat | in the nests | touch a bird to lay there, or to take the egg that pays |
+| My bonus card | face up at my edge, left | one touch: Goals | read it; a star marks the birds that count |
+| My hand | below the mat, in the order I give it | same, slides sideways | touch = choose; drag up = play; drag sideways = put in order |
+| Bird feeder with five dice | above, left | touch "Feeder" | touch a die = take that food |
+| Three birds for sale, and the deck | above, middle | touch "Birds" | touch a bird, or the deck |
+| Rival's mat with birds, eggs, cubes, food, cards | across the table, above right, smaller | touch the rival's face | touch a bird to read it; "Show again" replays the last turn |
+| Goal board: four round goals, points for the 1st and 2nd place | right of my mat | touch "Goals" | see who is ahead; at the end of a round a cube goes on the place |
+| Score pad: the six sources of points, mine and the rival's | under the goal board | with the goals | watch where points come from |
+
+## The one line
+What to do now stands in one line directly above my hand, and nowhere else. Its buttons (Do it, Cancel, Undo, a payment) stand in the same line.
+What the rival does stands in one line on the rival's own mat.
+
+## My turn with a row
+1. I touch the row (or drag a cube there). A pale cube stands on the first free space, the birds that will use their power are numbered 1, 2, 3 from the right. Nothing has happened yet.
+2. I touch it again, or the button. The cube is put there and I take what the space says: a die, eggs, cards. They fly to where they belong.
+3. The cube walks left, bird by bird. Each bird whose power says "row used" does it and says so in one line at the bird.
+4. The cube comes to rest at the head of the row. Undo is there until dice are rolled or a hidden card is seen.
+
+## My turn with a bird
+1. I touch a card. The spaces where it can live light up; the food that pays lifts out of my supply. If only one space is possible the bird stands there already, pale.
+2. Another way to pay, or eggs from another bird: touch it. Then "Play it".
+3. Food goes back to the supply, eggs leave the nests, the card flies to its space, a cube goes to the strip above.
+4. A bird I cannot play says what is missing and where to get it.
+
+## The rival's turn
+On the rival's mat, with the same steps, about 1.5 s each: cube, things that fly, one line. No window. A touch hurries it. My mat and hand stay as they are.
+
+## End of a round
+The goal is counted on the goal board, a cube goes on the place, points go to the score pad. The other cubes come back to the heap: one less than before.
+
+## First game
+A whole real game, from 0 points. It opens with the aim and the six sources of points, each shown on the thing it comes from. After that the coach speaks only when
+a thing matters for the first time, beside that thing, at most 12 words, at most two in a turn, and never blocks a touch. "A plan?" gives one plan for this turn, when I ask.

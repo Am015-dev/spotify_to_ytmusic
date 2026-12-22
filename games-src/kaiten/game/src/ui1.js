@@ -21,9 +21,13 @@ const $ = s => /^#[\w-]+$/.test(s) ? document.getElementById(s.slice(1)) : docum
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PN = KIT.PLAYERS.map(p => p.name);
+// two people sit down only on the journey: chef 5 and 6
+const GUESTS = { 5: { id: 'suzu', name: 'Suzu', c: '#b5452a', d: '#7a2a18', t: '#f3cdb8' }, 6: { id: 'ume', name: 'Ume', c: '#7d5a86', d: '#4f3558', t: '#e2d2e8' } };
+const chefP = c => GUESTS[c] || KIT.PLAYERS[c % 5];
+const faceSVG = (c, size) => GUESTS[c] ? `<svg xmlns="http://www.w3.org/2000/svg" class="kk-avatar" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="${GUESTS[c].name}"><circle cx="50" cy="50" r="46" fill="${GUESTS[c].t}"/><image href="${KK_FIG.head(GUESTS[c].id)}" x="4" y="4" width="92" height="92"/><circle cx="50" cy="50" r="46" fill="none" stroke="${GUESTS[c].c}" stroke-width="6"/></svg>` : KIT.avatarSVG(c % 5, { size });
 const DEF = { np: 3, level: 'easy', lv: ['easy', 'easy', 'easy', 'easy'], seats: [2, 3] };   // easy chefs until the player has won once (bench-newplayer.js)
 const DEF_WON = { level: 'normal', lv: ['hard', 'normal', 'normal', 'easy'] };
-const NIG = { salmon: 2, squid: 3, egg: 1 };
+const NIG = KK._.NIGIRI;   // the engine's own table, so a house rule shows in every number
 const ICONS = { roll1: 1, roll2: 2, roll3: 3 };
 const tkey = id => KK.cardKey(id);
 const cname = id => KK.cardName(id);
@@ -48,16 +52,16 @@ function artNode(key, strFn) { let t = _nodes.get(key); if (!t) { t = svgEl(strF
 const plateN = (type, d, on) => artNode('p|' + type + '|' + d + '|' + (on || ''), () => KIT.plateSVG(type, on ? { d, on } : { d }));
 // seat -> diner (chef portrait / colour). Local games may seat any of the chefs; online games use the seat number.
 const chefOf = s => UI.chefs && UI.chefs[s] != null ? UI.chefs[s] : s;
-const avC = (c, size) => artNode('a|' + c + '|' + size, () => KIT.avatarSVG(c % 5, { size }));
+const avC = (c, size) => artNode('a|' + c + '|' + size, () => faceSVG(c, size));
 const avN = (i, size) => G && G.players[i] && G.players[i].dummy ? h('span.thirdav', { html: KIT.clocheImg({ w: size }) }) : avC(chefOf(i), size);   // nobody sits at the third table: a covered dish
 const backN = w => artNode('b|' + w, () => KIT.backSVG({ w }));
 const plateS = (type, d, on) => cached('p|' + type + '|' + d + '|' + (on || ''), () => KIT.plateSVG(type, on ? { d, on } : { d }));
-const avatarC = (c, size) => cached('a|' + c + '|' + size, () => KIT.avatarSVG(c % 5, { size }));
+const avatarC = (c, size) => cached('a|' + c + '|' + size, () => faceSVG(c, size));
 const avatarS = (i, size) => avatarC(chefOf(i), size);
 // the painted portrait of chef c (media/camp-<name>.webp) inside el; el keeps the drawn avatar until the picture has loaded
 function campPic(el, c) { const im = new Image(); im.alt = ''; im.className = 'campp'; im.decoding = 'async'; im.onload = () => { el.replaceChildren(im); }; im.src = 'media/camp-' + PN[c % 5].toLowerCase() + '.webp'; return el; }
 const iconS = (name, size, type) => cached('i|' + name + '|' + size + '|' + (type || ''), () => KIT.iconSVG(name, type ? { size, type } : { size }));
-const counterURL = s => { const seat = chefOf(s); return KIT.ART.counter ? 'linear-gradient(180deg,rgba(42,18,12,.16),rgba(42,18,12,0) 22%),linear-gradient(0deg,' + KIT.PLAYERS[seat % 5].c + ' 6px,transparent 6px),url("' + KIT.ART.counter + '") 0 0/auto 100% repeat-x' : cached('c|' + seat, () => 'url("' + KIT.dataURL(KIT.counterSVG({ w: 360, h: 120, seat, standalone: true }).replace('<svg ', '<svg preserveAspectRatio="none" ')) + '") center/100% 100%'); };
+const counterURL = s => { const seat = chefOf(s); return KIT.ART.counter ? 'linear-gradient(180deg,rgba(42,18,12,.16),rgba(42,18,12,0) 22%),linear-gradient(0deg,' + chefP(seat).c + ' 6px,transparent 6px),url("' + KIT.ART.counter + '") 0 0/auto 100% repeat-x' : cached('c|' + seat, () => 'url("' + KIT.dataURL(KIT.counterSVG({ w: 360, h: 120, seat, standalone: true }).replace('<svg ', '<svg preserveAspectRatio="none" ')) + '") center/100% 100%'); };
 function cardNode(type, w, on) { return KIT.cardEl(type, on ? { w, variant: 'nigiri', on } : { w }); }
 function cardDiv(type, w, on) { const d = h('div.cd'); d.style.width = w + 'px'; d.style.height = Math.round(w * 1.4) + 'px'; d.appendChild(cardNode(type, w, on)); return d; }
 // a small row of cards (one per dish, each w px wide), e.g. the Seaweed Rolls on a counter
@@ -68,7 +72,7 @@ const hotSeat = () => !!G && !NET.on && humans().length > 1;
 const watching = () => !!G && humans().length === 0;
 function viewSeat() { if (!G) return -1; if (NET.on) return NET.mySeat; if (hotSeat()) return UI.holder; const hs = humans(); return hs.length ? hs[0] : -1; }
 const pname = s => G && G.players[s] ? G.players[s].name : '?';
-const pcol = s => KIT.PLAYERS[chefOf(s) % 5];
+const pcol = s => chefP(chefOf(s));
 const nameList = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 // the tables as displayed: a frozen copy during the reveal sequence, otherwise the real ones
 function tables() { return UI.fz && UI.fz.tables ? UI.fz.tables : G.players.map(p => p.table); }
@@ -148,7 +152,7 @@ function whyPick(ids) {
   if (NIG[x]) return c.wasabiUnused ? 'Your Fire Paste is waiting: this nigiri scores triple (+' + NIG[x] * 3 + ').' : 'A nigiri is worth ' + NIG[x] + ' point' + (NIG[x] > 1 ? 's' : '') + ' straight away.';
   if (x === 'wasabi') return 'Fire Paste triples the next nigiri you serve.';
   if (x === 'chop') return 'Twin Sticks let you serve two plates on a later turn.';
-  if (x === 'pudding') return 'Custard is kept to the end of the game: most scores +6, fewest loses 6.';
+  if (x === 'pudding') return 'Custard is kept to the end of the game: most scores +' + D.puddingMost + ', fewest loses ' + D.puddingFewest + '.';
   return '';
 }
 function logSince(i) { return G.log.filter(x => x.i > i).map(x => x.t); }

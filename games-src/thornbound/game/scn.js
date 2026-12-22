@@ -36,15 +36,15 @@
 
   GXS.add({
     // the tutorial is the spotlight walk (GXT) since W489; the old coached game (GXCOACH) still counts
-    id: 'tb-story-start', name: 'Story opens the chapter map', ask: 'Story button: is the chapter map next, with Tutorial and chapter 1 to play?', seed: 6, when: function () { return booted() && typeof storyOpen === 'function' && typeof GXC !== 'undefined' && !!window.CAMPAIGN; },
+    id: 'tb-story-start', name: 'Story opens the journey', ask: 'Story button: is the forest map next, with stop 1 to play?', seed: 6, when: function () { return booted() && typeof storyOpen === 'function' && typeof GXC !== 'undefined' && !!window.CAMPAIGN; },
     setup: function () {
       try { GXH.setEnabled(false); } catch (e) { }
-      showStart(); storyOpen();   // what the Story button does: the tutorial is now a scenario lesson row on the chapter map, no spotlight walk
-      return GXS.wait(function () { return document.querySelector('.gxc-map-on .gxc-map'); }, 10000).then(function () { return new Promise(function (r) { setTimeout(r, 500); }); });
+      showStart(); storyOpen();   // what the Story button does: the drawn journey, no spotlight walk
+      return GXS.wait(function () { return document.querySelector('.gxj-call .gxj-go'); }, 10000).then(function () { return new Promise(function (r) { setTimeout(r, 500); }); });
     },
     checks: [
-      { kind: 'visible', sel: '.gxc-map-on .gxc-map', name: 'chapter map' },
-      { kind: 'fn', name: 'map has the Tutorial row and chapter 1 to play, and no spotlight strip', fn: function () { var m = document.querySelector('.gxc-map-on'), n = document.querySelectorAll('.gxc-map-on button, .gxc-map-on [data-ch]').length; return (m && /tutorial/i.test(m.textContent) && n >= 2 && !document.querySelector('.gxt-top')) || (n < 2 ? 'chapter map is empty' : 'no Tutorial row or a spotlight strip is left'); } }
+      { kind: 'visible', sel: '.gxj-map', name: 'journey map' },
+      { kind: 'fn', name: 'every stop is on the map, one can be played, and no spotlight strip', fn: function () { var n = document.querySelectorAll('.gxj-stop').length; if (n !== CAMPAIGN.chapters.length) return n + ' stops on the map'; return (!!document.querySelector('.gxj-call .gxj-go') && !document.querySelector('.gxt-top')) || 'no Play at the next stop, or a spotlight strip is left'; } }
     ]
   });
 
@@ -113,6 +113,7 @@
       return table(21).then(function () {
         ['ui-row-c', 'ui-bubble-tail', 'ui-sheet-c'].forEach(function (n) { var i = new Image(); i.onload = function () { artLoad[n] = i.naturalWidth > 0 ? 'ok' : 'empty'; }; i.onerror = function () { artLoad[n] = 'failed'; }; i.src = 'media/' + n + '.webp'; });
         GX.show('setd');
+        var sm = $('#setd [data-gx-page=settings]'); if (sm) sm.click();
         var row = $('#setd .btn.gxt-menu'); if (row) row.scrollIntoView({ block: 'center' });
         var b = document.createElement('div'); b.id = 'art-bub'; b.className = 'gxh-bub on gxh-a-bottom'; b.style.cssText = 'left:40px;top:70px';
         b.innerHTML = '<i class="gxh-arr"></i><div class="gxh-tx">Tap a glowing card</div>'; document.body.appendChild(b);
