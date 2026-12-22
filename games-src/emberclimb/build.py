@@ -5,7 +5,7 @@ rd = lambda p: open(p, encoding='utf-8').read()
 core = 'var EC = (typeof EC !== "undefined") ? EC : {};\n' + '\n'.join(rd(os.path.join(S, f)) for f in ('cards.js', 'items.js', 'events.js', 'foes.js', 'data.js', 'engine.js', 'ai.js'))
 cj = os.path.join(D, 'core.js'); open(cj + '.%d' % os.getpid(), 'w', encoding='utf-8').write(core + '\nif (typeof module !== "undefined") module.exports = EC;\n'); os.replace(cj + '.%d' % os.getpid(), cj)   # in one step: tests load it while another test builds
 assets = rd(os.path.join(D, 'assets.json')) if os.path.exists(os.path.join(D, 'assets.json')) else '{"items":[]}'
-ui = rd(os.path.join(S, 'ui.js')).replace('/*PART:ui-screens.js*/', rd(os.path.join(S, 'ui-screens.js')))
+ui = rd(os.path.join(S, 'ui.js')).replace('/*PART:ui-screens.js*/', rd(os.path.join(S, 'ui-screens.js')) + '\n' + rd(os.path.join(S, 'tavern.js')))
 SP = os.path.abspath(os.path.join(D, '..'))
 gxs = rd(os.path.join(SP, 'shell', 'gx-scenario.js'))
 sh = lambda *p: rd(os.path.join(SP, *p))
@@ -25,7 +25,8 @@ for d in (os.path.join(D, 'music'), os.path.join(SP, '..', 'games', 'emberclimb'
 vid = set()   # boss intro videos (games/emberclimb/media/boss-<id>.mp4, owner art from owner-art/install.py)
 for d in (os.path.join(D, 'media'), os.path.join(SP, '..', 'games', 'emberclimb', 'media')):
     if os.path.isdir(d): vid |= {os.path.splitext(f)[0] for f in os.listdir(d) if f.endswith('.mp4')}
-out = rd(os.path.join(S, 'head.html')).replace('/*SHELLCSS*/', shellcss).replace('/*CARDSCSS*/', rd(os.path.join(S, 'cards.css'))) + rd(os.path.join(S, 'body.html'))
+# ?look=tavern switches the older game styles off while one of its own screens is shown, so they stand in tags of their own around the shared shell styles
+out = rd(os.path.join(S, 'head.html')).replace('<style>', '<style class="ec-old">', 1).replace('/*SHELLCSS*/', '</style><style>\n' + shellcss + '\n</style><style class="ec-old">').replace('/*CARDSCSS*/', rd(os.path.join(S, 'cards.css')) + '\n</style><style id="ec-tav" media="not all">\n' + rd(os.path.join(S, 'tavern.css'))) + rd(os.path.join(S, 'body.html'))
 out = out.replace('/*DEV*/', rd(os.path.join(S, 'dev.js'))).replace('/*DEVREPORT*/', sh('shell', 'gx-devreport.js'))
 out = out.replace('/*ASSETS*/', 'window.ASSETS=' + json.dumps({'items': [{k: x[k] for k in ('stem', 'kind', 'alpha') if k in x} for x in json.loads(assets)['items']]}, separators=(',', ':')) + ';window.MEDIA_PRESENT=' + json.dumps(sorted(present)) + ';window.MEDIA_VIDEO=' + json.dumps(sorted(vid)) + ';').replace('/*CORE*/', core.replace('</script', '<\\/script')).replace('/*GXSCN*/', gxs.replace('</script', '<\\/script')).replace('/*SCN*/', scn.replace('</script', '<\\/script')).replace('/*UI*/', (rd(os.path.join(S, 'story.js')) + '\n' + ui).replace('</script', '<\\/script')).replace('/*SOUND*/', 'window.MUSIC_PRESENT=' + json.dumps(sorted(mus)) + ';' + sound).replace('/*HELP*/', rd(os.path.join(S, 'help.js'))).replace('/*TUTOR*/', tutor).replace('/*CAMP*/', 'window.CAMPAIGN=' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'))), separators=(',', ':')) + ';' + camp)
 import base64   # shelf menu faces (same block build-all injects; id gx-menu keeps it idempotent)

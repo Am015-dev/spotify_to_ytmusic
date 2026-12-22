@@ -11,10 +11,11 @@ OH.TAGS_ = OH.TAGS;
 // the sentence of a card with its condition in words
 function reqSay(q) {
   var o = []; if (!q) return ''; [['temp', '°'], ['oxy', ' % oxygen'], ['ocean', ' oceans']].forEach(function (x) { var v = q[x[0]]; if (v) o.push(v.max !== undefined ? 'at most ' + v.max + x[1] : v.min + x[1].replace('oceans', v.min === 1 ? 'ocean' : 'oceans')); });
-  for (var t in q.tags || {}) o.push(q.tags[t] + ' ' + t + ' tag' + (q.tags[t] > 1 ? 's' : '')); for (var r in q.prod || {}) o.push(A.RES[r].one + ' production'); if (q.cities) o.push('a city of yours'); if (q.greeneries) o.push('a greenery of yours');
+  for (var t in q.tags || {}) o.push(q.tags[t] + ' ' + t + ' tag' + (q.tags[t] > 1 ? 's' : '')); for (var r in q.prod || {}) o.push(A.RES[r].one + ' production'); if (q.citiesAll) o.push(q.citiesAll + ' cities in play'); if (q.greeneries) o.push('a greenery of yours');
   return 'Needs ' + o.join(' and ') + '. ';
 }
 function say(c) { return esc(reqSay(c.req) + c.text); }
+function opsSay(l, c) { return l.map(function (o) { var k = c.res || o.kind, n = o.n || 1, r = o.r && (o.r === 'mc' || o.r === 'plant' ? A.RES[o.r].one + (n > 1 ? 's' : '') : A.RES[o.r].name), t = function (k) { return n + ' ' + k + (n > 1 && k !== 'science' ? 's' : ''); }; return { gain: 'Gain ' + n + ' ' + r, prod: '+' + n + ' ' + (o.r && A.RES[o.r].one || r) + ' production', rres: 'Remove up to ' + n + ' ' + r, steal: 'Steal up to ' + n + ' ' + r, rcard: 'Remove up to ' + t(o.kind), draw: 'draw ' + n + ' card' + (n > 1 ? 's' : ''), useres: 'Take ' + t(k) + ' from here', addres: o.to === 'self' ? 'Add ' + t(k) + ' here' : o.to === 'played' ? 'Add 1 to the card just played' : 'Add ' + t(o.kind) + ' to a card' }[o.op]; }).join(' and '); }   // one choice in words
 // ---------- layout ----------
 var L = {};
 function box(id, x, y, w, h) { var s = $(id).style; s.left = x + 'px'; s.top = y + 'px'; s.width = w + 'px'; if (h) s.height = h + 'px'; else s.height = ''; }
@@ -70,6 +71,7 @@ function mapSVG() {
   });
   for (var tk in G.tiles) { var To = G.tiles[tk].o; if (To === -1 || !OH.MAP.spaces[tk]) continue; var txy = hexXY(tk); s += '<rect x="' + (txy[0] + 2.200) + '" y="' + (txy[1] + 3.200) + '" width="5.4" height="5.4" rx="1" fill="' + (To < 0 ? '#9a9a94' : A.PCOL[To]) + '" stroke="#fff" stroke-width=".9" pointer-events="none"/>'; }
   s += '<text x="0" y="88.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f2c3d">Sea ' + G.oceans + ' of 9</text>';
+  for (var ck in G.claims || {}) { var cxy = hexXY(ck); s += '<g transform="translate(' + cxy[0] + ' ' + cxy[1] + ')" pointer-events="none"><path d="M-3 6V-6h7l-2 2.500 2 2.500h-7" fill="' + A.PCOL[G.claims[ck]] + '" stroke="#fff" stroke-width=".9"/></g>'; }   // a marked space
   // cities off the planet
   Object.keys(OH.MAP.OFFMAP).forEach(function (id, k) { var T = G.tiles[id]; if (T) s += '<g transform="translate(' + (k ? 96 : -96) + ' -66) scale(.75)" data-s="' + id + '"><circle r="14" fill="#d2b58c" stroke="#2a1a22"/>' + A.tile('city') + '<rect x="2.6" y="4" width="5.6" height="5.6" rx="1" fill="' + A.PCOL[T.o] + '" stroke="#fff"/></g>'; });
   return s;

@@ -8,5 +8,7 @@
 - [x] Payment mix, steel 2, titanium 3; broken amounts refused
 - [x] Solo: rating 14, neutral towns, 14 generations, won only with a finished planet
 - [x] Tracks and their bonuses, tile rules, sea bonus, projects, scoring, last greenery, shared win
+- [x] All 208 cards and 13 companies have the published price, tags, requirement, effect and points (data/compare.js)
+- [x] Every kind of effect, question and tile place, and each company, with exact numbers (game/effects-test.js)
 - [x] Every card does what its sentence says
 - [x] 100 random games (1 to 5 players) without a broken state

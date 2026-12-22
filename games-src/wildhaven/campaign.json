@@ -661,18 +661,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.5,
-    "p3": 0.214,
-    "dec": 21.9,
-    "decWin": 20.3,
-    "decLoss": 23.6,
-    "rounds": 9,
-    "minWin": 8.3,
-    "minLoss": 9.5,
-    "tries": 1.71,
-    "minutes": 15.2
+    "n": 8,
+    "p": 0.75,
+    "p2": 0.75,
+    "p3": 0.25,
+    "dec": 15.3,
+    "decWin": 13.7,
+    "decLoss": 20,
+    "rounds": 6.6,
+    "minWin": 5.9,
+    "minLoss": 8.3,
+    "tries": 1.25,
+    "minutes": 7.9
    },
    "s3metric": "money",
    "event": {
@@ -764,7 +764,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Welcome 3 animals of 2 kinds and reach 11 appeal within 10 rounds",
+    "text": "Welcome 3 animals of 2 kinds and reach 13 appeal within 10 rounds",
     "tests": [
      {
       "m": "animals",
@@ -780,7 +780,7 @@
      {
       "m": "appeal",
       "op": ">=",
-      "v": 11
+      "v": 13
      }
     ],
     "lim": 10
@@ -788,9 +788,9 @@
    "hints": true,
    "stars": [
     {
-     "text": "Welcome 3 animals of 2 kinds and reach 11 appeal",
-     "want": "Welcome 3 animals of 2 kinds and reach 11 appeal within 10 rounds",
-     "how": "Welcome 3 animals of 2 kinds and reach 11 appeal within 10 rounds",
+     "text": "Welcome 3 animals of 2 kinds and reach 13 appeal",
+     "want": "Welcome 3 animals of 2 kinds and reach 13 appeal within 10 rounds",
+     "how": "Welcome 3 animals of 2 kinds and reach 13 appeal within 10 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -830,18 +830,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.357,
-    "p3": 0.5,
-    "dec": 16.8,
-    "decWin": 14,
-    "decLoss": 19.6,
-    "rounds": 7.6,
-    "minWin": 6,
-    "minLoss": 8.2,
-    "tries": 1.71,
-    "minutes": 12
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.25,
+    "p3": 0.625,
+    "dec": 19.9,
+    "decWin": 18.2,
+    "decLoss": 22.7,
+    "rounds": 8.5,
+    "minWin": 7.6,
+    "minLoss": 9.2,
+    "tries": 1.38,
+    "minutes": 11
    },
    "s3metric": "appeal",
    "event": {
@@ -926,12 +926,12 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach 11 appeal with animals from 2 continents within 15 rounds",
+    "text": "Reach 12 appeal with animals from 2 continents within 15 rounds",
     "tests": [
      {
       "m": "appeal",
       "op": ">=",
-      "v": 11
+      "v": 12
      },
      {
       "m": "conts",
@@ -945,9 +945,9 @@
    "hints": true,
    "stars": [
     {
-     "text": "Reach 11 appeal with animals from 2 continents",
-     "want": "Reach 11 appeal with animals from 2 continents within 15 rounds",
-     "how": "Reach 11 appeal with animals from 2 continents within 15 rounds",
+     "text": "Reach 12 appeal with animals from 2 continents",
+     "want": "Reach 12 appeal with animals from 2 continents within 15 rounds",
+     "how": "Reach 12 appeal with animals from 2 continents within 15 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -987,18 +987,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.286,
-    "p3": 0.571,
-    "dec": 22,
-    "decWin": 21.3,
-    "decLoss": 23,
-    "rounds": 11.2,
-    "minWin": 8.8,
-    "minLoss": 9.5,
-    "tries": 1.57,
-    "minutes": 14.3
+    "n": 8,
+    "p": 0.375,
+    "p2": 0,
+    "p3": 0.375,
+    "dec": 29.1,
+    "decWin": 28,
+    "decLoss": 29.8,
+    "rounds": 14.4,
+    "minWin": 11.2,
+    "minLoss": 11.9,
+    "tries": 1.88,
+    "minutes": 21.9
    },
    "s3metric": "animals",
    "event": {
@@ -1075,7 +1075,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Welcome 2 animals and reach 8 appeal within 14 rounds",
+    "text": "Welcome 2 animals and reach 11 appeal within 13 rounds",
     "tests": [
      {
       "m": "animals",
@@ -1085,17 +1085,17 @@
      {
       "m": "appeal",
       "op": ">=",
-      "v": 8
+      "v": 11
      }
     ],
-    "lim": 14
+    "lim": 13
    },
    "hints": true,
    "stars": [
     {
-     "text": "Welcome 2 animals and reach 8 appeal",
-     "want": "Welcome 2 animals and reach 8 appeal within 14 rounds",
-     "how": "Welcome 2 animals and reach 8 appeal within 14 rounds",
+     "text": "Welcome 2 animals and reach 11 appeal",
+     "want": "Welcome 2 animals and reach 11 appeal within 13 rounds",
+     "how": "Welcome 2 animals and reach 11 appeal within 13 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1141,18 +1141,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.429,
-    "p3": 0.214,
-    "dec": 27.2,
-    "decWin": 24,
-    "decLoss": 31.5,
-    "rounds": 11.6,
-    "minWin": 9.7,
-    "minLoss": 12.4,
-    "tries": 1.93,
-    "minutes": 21.4
+    "n": 16,
+    "p": 0.75,
+    "p2": 0.5,
+    "p3": 0.063,
+    "dec": 23.9,
+    "decWin": 22.8,
+    "decLoss": 27.3,
+    "rounds": 10.2,
+    "minWin": 9.2,
+    "minLoss": 11,
+    "tries": 1.25,
+    "minutes": 12.2
    },
    "s3metric": "money",
    "event": {
@@ -1300,18 +1300,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.714,
+    "n": 8,
+    "p": 0.625,
     "p2": 0.5,
-    "p3": 0.214,
-    "dec": 26.5,
-    "decWin": 23.3,
-    "decLoss": 34.5,
-    "rounds": 11.2,
-    "minWin": 9.4,
-    "minLoss": 13.6,
-    "tries": 1.36,
-    "minutes": 14.9
+    "p3": 0.5,
+    "dec": 30.9,
+    "decWin": 29,
+    "decLoss": 34,
+    "rounds": 12.8,
+    "minWin": 11.4,
+    "minLoss": 13.4,
+    "tries": 1.38,
+    "minutes": 16.2
    },
    "s3metric": "appeal",
    "event": {
@@ -1390,7 +1390,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach reputation 5 with animals from 2 continents within 16 rounds",
+    "text": "Reach reputation 5 with animals from 2 continents within 14 rounds",
     "tests": [
      {
       "m": "rep",
@@ -1409,14 +1409,14 @@
       "label": "continents"
      }
     ],
-    "lim": 16
+    "lim": 14
    },
    "hints": true,
    "stars": [
     {
      "text": "Reach reputation 5 with animals from 2 continents",
-     "want": "Reach reputation 5 with animals from 2 continents within 16 rounds",
-     "how": "Reach reputation 5 with animals from 2 continents within 16 rounds",
+     "want": "Reach reputation 5 with animals from 2 continents within 14 rounds",
+     "how": "Reach reputation 5 with animals from 2 continents within 14 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1462,18 +1462,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.786,
-    "p2": 0.429,
-    "p3": 0.286,
-    "dec": 28.4,
-    "decWin": 27.3,
-    "decLoss": 32.3,
-    "rounds": 13,
-    "minWin": 10.9,
-    "minLoss": 12.8,
-    "tries": 1.21,
-    "minutes": 13.6
+    "n": 16,
+    "p": 0.75,
+    "p2": 0.625,
+    "p3": 0.063,
+    "dec": 24.4,
+    "decWin": 22.8,
+    "decLoss": 29.3,
+    "rounds": 10.8,
+    "minWin": 9.3,
+    "minLoss": 11.7,
+    "tries": 1.31,
+    "minutes": 12.7
    },
    "s3metric": "money",
    "event": {
@@ -1604,18 +1604,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.357,
-    "p3": 0.214,
-    "dec": 37.6,
-    "decWin": 34.7,
-    "decLoss": 40.4,
-    "rounds": 16.4,
-    "minWin": 13.6,
-    "minLoss": 15.7,
-    "tries": 2.21,
-    "minutes": 31.7
+    "n": 8,
+    "p": 0.75,
+    "p2": 0.25,
+    "p3": 0.5,
+    "dec": 38.3,
+    "decWin": 37,
+    "decLoss": 42,
+    "rounds": 17.4,
+    "minWin": 14.4,
+    "minLoss": 16.5,
+    "tries": 1.38,
+    "minutes": 19.4
    },
    "s3metric": "rep",
    "event": {
@@ -1767,18 +1767,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.143,
-    "dec": 56.6,
-    "decWin": 56.7,
-    "decLoss": 56.4,
-    "rounds": 28.9,
-    "minWin": 21.8,
-    "minLoss": 21.8,
-    "tries": 1.93,
-    "minutes": 43.2
+    "n": 8,
+    "p": 0.375,
+    "p2": 0,
+    "p3": 0,
+    "dec": 43.1,
+    "decWin": 44.3,
+    "decLoss": 42.4,
+    "rounds": 20.1,
+    "minWin": 17.1,
+    "minLoss": 16.5,
+    "tries": 2.88,
+    "minutes": 46.3
    },
    "s3metric": "margin",
    "event": {
@@ -1957,18 +1957,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 35.6,
-    "decWin": 24,
-    "decLoss": 47.1,
-    "rounds": 16,
-    "minWin": 9.7,
-    "minLoss": 18.2,
-    "tries": 1.64,
-    "minutes": 20.6
+    "n": 8,
+    "p": 0.75,
+    "p2": 0,
+    "p3": 0.5,
+    "dec": 40,
+    "decWin": 37,
+    "decLoss": 49,
+    "rounds": 17.4,
+    "minWin": 14.4,
+    "minLoss": 18.8,
+    "tries": 1.25,
+    "minutes": 18.8
    },
    "s3metric": "money",
    "event": {
@@ -2124,18 +2124,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 44.1,
-    "decWin": 34.4,
-    "decLoss": 53.9,
-    "rounds": 19.9,
-    "minWin": 13.5,
-    "minLoss": 20.6,
-    "tries": 1.86,
-    "minutes": 30.4
+    "n": 8,
+    "p": 0.375,
+    "p2": 0.25,
+    "p3": 0.375,
+    "dec": 47.5,
+    "decWin": 34.3,
+    "decLoss": 55.4,
+    "rounds": 20,
+    "minWin": 13.3,
+    "minLoss": 21.1,
+    "tries": 2,
+    "minutes": 33.7
    },
    "s3metric": "appeal",
    "event": {
@@ -2299,18 +2299,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.429,
-    "p3": 0.286,
-    "dec": 47.1,
-    "decWin": 42.6,
-    "decLoss": 53.2,
-    "rounds": 20.2,
-    "minWin": 16.4,
-    "minLoss": 20.3,
-    "tries": 1.86,
-    "minutes": 33.5
+    "n": 8,
+    "p": 0.5,
+    "p2": 0.375,
+    "p3": 0.125,
+    "dec": 48.3,
+    "decWin": 43,
+    "decLoss": 53.5,
+    "rounds": 20.6,
+    "minWin": 16.5,
+    "minLoss": 20.4,
+    "tries": 1.75,
+    "minutes": 31.2
    },
    "s3metric": "cells"
   },
@@ -2460,18 +2460,18 @@
     }
    ],
    "bal": {
-    "n": 14,
+    "n": 8,
     "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 72.5,
-    "decWin": 74.3,
-    "decLoss": 70.7,
-    "rounds": 26.7,
-    "minWin": 27.5,
-    "minLoss": 26.4,
-    "tries": 1.79,
-    "minutes": 49
+    "p2": 0.5,
+    "p3": 0.5,
+    "dec": 69,
+    "decWin": 66.3,
+    "decLoss": 71.8,
+    "rounds": 24.4,
+    "minWin": 24.5,
+    "minLoss": 26.8,
+    "tries": 1.63,
+    "minutes": 40.3
    },
    "s3metric": "appeal"
   },
@@ -2540,13 +2540,13 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Reach 30 appeal within 26 rounds",
+    "text": "Reach 26 appeal within 26 rounds",
     "tpl": "Reach {n} appeal within 26 rounds",
     "tests": [
      {
       "m": "appeal",
       "op": ">=",
-      "v": 30
+      "v": 26
      }
     ],
     "lim": 26,
@@ -2560,9 +2560,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Reach 30 appeal",
-     "want": "Reach 30 appeal within 26 rounds",
-     "how": "Reach 30 appeal within 26 rounds",
+     "text": "Reach 26 appeal",
+     "want": "Reach 26 appeal within 26 rounds",
+     "how": "Reach 26 appeal within 26 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -2612,18 +2612,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
+    "n": 8,
     "p": 0.5,
-    "p2": 0.357,
-    "p3": 0.214,
-    "dec": 56.5,
-    "decWin": 52.7,
-    "decLoss": 60.3,
-    "rounds": 24.1,
-    "minWin": 20,
-    "minLoss": 22.8,
-    "tries": 2.57,
-    "minutes": 56.8
+    "p2": 0.5,
+    "p3": 0.5,
+    "dec": 56.1,
+    "decWin": 50.3,
+    "decLoss": 62,
+    "rounds": 23.5,
+    "minWin": 19.1,
+    "minLoss": 23.4,
+    "tries": 1.75,
+    "minutes": 36.8
    },
    "s3metric": "money"
   },
@@ -2772,18 +2772,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.643,
-    "p2": 0.357,
-    "p3": 0.214,
-    "dec": 80,
-    "decWin": 76.3,
-    "decLoss": 86.6,
-    "rounds": 25.5,
-    "minWin": 28.1,
-    "minLoss": 31.7,
-    "tries": 1.43,
-    "minutes": 41.4
+    "n": 8,
+    "p": 0.375,
+    "p2": 0,
+    "p3": 0.25,
+    "dec": 83.5,
+    "decWin": 84.7,
+    "decLoss": 82.8,
+    "rounds": 27.5,
+    "minWin": 31,
+    "minLoss": 30.5,
+    "tries": 2.13,
+    "minutes": 65.4
    },
    "s3metric": "rep"
   },
@@ -2934,18 +2934,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.357,
-    "p3": 0.214,
-    "dec": 81.5,
-    "decWin": 79.1,
-    "decLoss": 83.9,
-    "rounds": 26.3,
-    "minWin": 30.7,
-    "minLoss": 32.7,
-    "tries": 1.79,
-    "minutes": 56.5
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.375,
+    "p3": 0,
+    "dec": 74.6,
+    "decWin": 70,
+    "decLoss": 82.3,
+    "rounds": 24.8,
+    "minWin": 27.4,
+    "minLoss": 32.2,
+    "tries": 1.5,
+    "minutes": 44.1
    },
    "s3metric": "margin"
   },
@@ -3104,18 +3104,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.429,
-    "p2": 0.214,
-    "p3": 0.143,
-    "dec": 92.6,
-    "decWin": 93.2,
-    "decLoss": 92.1,
-    "rounds": 32.6,
-    "minWin": 34.1,
-    "minLoss": 34,
-    "tries": 2,
-    "minutes": 67.9
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.375,
+    "p3": 0.125,
+    "dec": 92.4,
+    "decWin": 89,
+    "decLoss": 98,
+    "rounds": 30.4,
+    "minWin": 32.5,
+    "minLoss": 35.9,
+    "tries": 1.38,
+    "minutes": 45.5
    },
    "s3metric": "margin"
   },
@@ -3182,7 +3182,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Gather a research icon and welcome 7 animals within 30 rounds",
+    "text": "Gather a research icon and welcome 5 animals within 30 rounds",
     "tpl": "Gather a research icon and welcome {n} animals within 30 rounds",
     "tests": [
      {
@@ -3193,7 +3193,7 @@
      {
       "m": "animals",
       "op": ">=",
-      "v": 7
+      "v": 5
      }
     ],
     "lim": 30,
@@ -3207,9 +3207,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Gather a research icon and welcome 7 animals",
-     "want": "Gather a research icon and welcome 7 animals within 30 rounds",
-     "how": "Gather a research icon and welcome 7 animals within 30 rounds",
+     "text": "Gather a research icon and welcome 5 animals",
+     "want": "Gather a research icon and welcome 5 animals within 30 rounds",
+     "how": "Gather a research icon and welcome 5 animals within 30 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -3265,18 +3265,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 86.7,
-    "decWin": 82.7,
-    "decLoss": 90.7,
-    "rounds": 28.2,
-    "minWin": 30.3,
-    "minLoss": 33.2,
-    "tries": 1.93,
-    "minutes": 60
+    "n": 8,
+    "p": 0.75,
+    "p2": 0.5,
+    "p3": 0,
+    "dec": 78.1,
+    "decWin": 72.8,
+    "decLoss": 94,
+    "rounds": 24.9,
+    "minWin": 26.8,
+    "minLoss": 34.3,
+    "tries": 1.25,
+    "minutes": 35.5
    },
    "s3metric": "appeal"
   },
@@ -3342,7 +3342,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "House 4 different kinds of animals and welcome 5 animals within 32 rounds",
+    "text": "House 4 different kinds of animals and welcome 6 animals within 32 rounds",
     "tpl": "House 4 different kinds of animals and welcome {n} animals within 32 rounds",
     "tests": [
      {
@@ -3353,7 +3353,7 @@
      {
       "m": "animals",
       "op": ">=",
-      "v": 5
+      "v": 6
      }
     ],
     "lim": 32,
@@ -3367,9 +3367,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "House 4 different kinds of animals and welcome 5 animals",
-     "want": "House 4 different kinds of animals and welcome 5 animals within 32 rounds",
-     "how": "House 4 different kinds of animals and welcome 5 animals within 32 rounds",
+     "text": "House 4 different kinds of animals and welcome 6 animals",
+     "want": "House 4 different kinds of animals and welcome 6 animals within 32 rounds",
+     "how": "House 4 different kinds of animals and welcome 6 animals within 32 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -3419,18 +3419,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.5,
-    "dec": 86.9,
-    "decWin": 76.1,
-    "decLoss": 97.7,
-    "rounds": 28.5,
-    "minWin": 28,
-    "minLoss": 35.7,
-    "tries": 1.79,
-    "minutes": 56.5
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.25,
+    "p3": 0.625,
+    "dec": 88,
+    "decWin": 81,
+    "decLoss": 99.7,
+    "rounds": 27.4,
+    "minWin": 29.6,
+    "minLoss": 36.4,
+    "tries": 1.75,
+    "minutes": 55.3
    },
    "s3metric": "animals"
   },
@@ -3506,13 +3506,13 @@
    },
    "goal": {
     "type": "custom",
-    "text": "House 4 reptiles within 30 rounds",
+    "text": "House 3 reptiles within 30 rounds",
     "tpl": "House {n} reptiles within 30 rounds",
     "tests": [
      {
       "m": "rept",
       "op": ">=",
-      "v": 4
+      "v": 3
      }
     ],
     "lim": 30,
@@ -3526,9 +3526,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "House 4 reptiles",
-     "want": "House 4 reptiles within 30 rounds",
-     "how": "House 4 reptiles within 30 rounds",
+     "text": "House 3 reptiles",
+     "want": "House 3 reptiles within 30 rounds",
+     "how": "House 3 reptiles within 30 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -3578,18 +3578,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.429,
-    "dec": 71.6,
-    "decWin": 60,
-    "decLoss": 83.3,
-    "rounds": 25.9,
-    "minWin": 22.4,
-    "minLoss": 30.8,
-    "tries": 1.71,
-    "minutes": 45.5
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.5,
+    "p3": 0.125,
+    "dec": 60.9,
+    "decWin": 49,
+    "decLoss": 80.7,
+    "rounds": 22.1,
+    "minWin": 18.5,
+    "minLoss": 29.9,
+    "tries": 1.75,
+    "minutes": 42.4
    },
    "s3metric": "animals"
   },
@@ -3733,18 +3733,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.643,
-    "p2": 0.357,
-    "p3": 0.143,
-    "dec": 107.2,
-    "decWin": 107.7,
-    "decLoss": 106.4,
-    "rounds": 34.6,
-    "minWin": 39.1,
-    "minLoss": 38.9,
-    "tries": 1.57,
-    "minutes": 60.9
+    "n": 8,
+    "p": 0.5,
+    "p2": 0.125,
+    "p3": 0,
+    "dec": 105.3,
+    "decWin": 106.8,
+    "decLoss": 103.8,
+    "rounds": 34.3,
+    "minWin": 38.8,
+    "minLoss": 37.9,
+    "tries": 1.88,
+    "minutes": 73.1
    },
    "s3metric": "margin"
   },
@@ -3810,13 +3810,13 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Upgrade 5 action cards within 30 rounds",
+    "text": "Upgrade 4 action cards within 30 rounds",
     "tpl": "Upgrade {n} action cards within 30 rounds",
     "tests": [
      {
       "m": "upgrades",
       "op": ">=",
-      "v": 5
+      "v": 4
      }
     ],
     "lim": 30,
@@ -3830,9 +3830,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Upgrade 5 action cards",
-     "want": "Upgrade 5 action cards within 30 rounds",
-     "how": "Upgrade 5 action cards within 30 rounds",
+     "text": "Upgrade 4 action cards",
+     "want": "Upgrade 4 action cards within 30 rounds",
+     "how": "Upgrade 4 action cards within 30 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -3888,18 +3888,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 80.2,
-    "decWin": 70.9,
-    "decLoss": 89.6,
-    "rounds": 26.6,
-    "minWin": 26.2,
-    "minLoss": 32.9,
-    "tries": 2,
-    "minutes": 59
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.5,
+    "p3": 0.25,
+    "dec": 73.9,
+    "decWin": 59.8,
+    "decLoss": 97.3,
+    "rounds": 23.9,
+    "minWin": 22.3,
+    "minLoss": 35.4,
+    "tries": 1.5,
+    "minutes": 40.7
    },
    "s3metric": "appeal"
   },
@@ -4047,18 +4047,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.357,
-    "p3": 0.214,
-    "dec": 76.3,
-    "decWin": 64.1,
-    "decLoss": 92.5,
-    "rounds": 27,
-    "minWin": 23.9,
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.375,
+    "p3": 0.25,
+    "dec": 80.8,
+    "decWin": 73.6,
+    "decLoss": 92.7,
+    "rounds": 27.4,
+    "minWin": 27.2,
     "minLoss": 34,
-    "tries": 1.71,
-    "minutes": 46.2
+    "tries": 1.75,
+    "minutes": 55.5
    },
    "s3metric": "animals"
   },
@@ -4196,18 +4196,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.714,
-    "p2": 0.429,
-    "p3": 0.214,
-    "dec": 75.6,
-    "decWin": 68.9,
-    "decLoss": 92.3,
-    "rounds": 26.8,
-    "minWin": 25.6,
-    "minLoss": 33.9,
-    "tries": 1.36,
-    "minutes": 37.9
+    "n": 8,
+    "p": 0.75,
+    "p2": 0.625,
+    "p3": 0.25,
+    "dec": 72,
+    "decWin": 66,
+    "decLoss": 90,
+    "rounds": 23.3,
+    "minWin": 24.4,
+    "minLoss": 33.1,
+    "tries": 1.38,
+    "minutes": 35.5
    },
    "s3metric": "appeal"
   },
@@ -4362,18 +4362,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.643,
-    "p2": 0.357,
-    "p3": 0.143,
-    "dec": 105.7,
-    "decWin": 107,
-    "decLoss": 103.4,
-    "rounds": 33.9,
-    "minWin": 38.9,
-    "minLoss": 37.7,
-    "tries": 1.43,
-    "minutes": 55.2
+    "n": 8,
+    "p": 0.375,
+    "p2": 0.375,
+    "p3": 0.125,
+    "dec": 97.6,
+    "decWin": 105.3,
+    "decLoss": 93,
+    "rounds": 32.3,
+    "minWin": 38.4,
+    "minLoss": 34.1,
+    "tries": 2.88,
+    "minutes": 99.8
    },
    "s3metric": "margin"
   },
@@ -4521,18 +4521,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.286,
-    "p3": 0.143,
-    "dec": 124.2,
-    "decWin": 128.1,
-    "decLoss": 119,
-    "rounds": 39.4,
-    "minWin": 49,
-    "minLoss": 45.9,
-    "tries": 1.57,
-    "minutes": 74.4
+    "n": 8,
+    "p": 0.5,
+    "p2": 0.125,
+    "p3": 0,
+    "dec": 114.6,
+    "decWin": 123,
+    "decLoss": 106.3,
+    "rounds": 36.6,
+    "minWin": 47.2,
+    "minLoss": 41,
+    "tries": 1.75,
+    "minutes": 78.3
    },
    "s3metric": "margin"
   },
@@ -4680,18 +4680,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.357,
-    "p3": 0.214,
-    "dec": 85.2,
-    "decWin": 66.9,
-    "decLoss": 109.7,
-    "rounds": 29.2,
-    "minWin": 24.9,
-    "minLoss": 40,
-    "tries": 1.57,
-    "minutes": 46.5
+    "n": 8,
+    "p": 0.375,
+    "p2": 0.125,
+    "p3": 0,
+    "dec": 92,
+    "decWin": 77,
+    "decLoss": 101,
+    "rounds": 32.9,
+    "minWin": 28.5,
+    "minLoss": 37.1,
+    "tries": 2.13,
+    "minutes": 66.9
    },
    "s3metric": "appeal"
   },
@@ -4830,18 +4830,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
+    "n": 8,
     "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.429,
-    "dec": 65.2,
-    "decWin": 63.6,
-    "decLoss": 66.9,
-    "rounds": 23,
-    "minWin": 22.2,
-    "minLoss": 23.3,
-    "tries": 1.93,
-    "minutes": 44.1
+    "p2": 0.25,
+    "p3": 0.5,
+    "dec": 67.3,
+    "decWin": 66.8,
+    "decLoss": 67.8,
+    "rounds": 22.4,
+    "minWin": 23.3,
+    "minLoss": 23.6,
+    "tries": 1.63,
+    "minutes": 38.1
    },
    "s3metric": "animals"
   },
@@ -4984,18 +4984,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.5,
-    "dec": 100,
-    "decWin": 91.6,
-    "decLoss": 108.4,
-    "rounds": 33.6,
-    "minWin": 33.6,
-    "minLoss": 39.5,
-    "tries": 1.93,
-    "minutes": 72.1
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.5,
+    "p3": 0.625,
+    "dec": 98.1,
+    "decWin": 93.8,
+    "decLoss": 105.3,
+    "rounds": 32,
+    "minWin": 34.2,
+    "minLoss": 38.5,
+    "tries": 1.38,
+    "minutes": 47.8
    },
    "s3metric": "animals"
   },
@@ -5133,18 +5133,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
+    "n": 8,
     "p": 0.5,
-    "p2": 0.357,
-    "p3": 0.214,
-    "dec": 108.1,
-    "decWin": 106,
-    "decLoss": 110.3,
-    "rounds": 37.9,
-    "minWin": 38.7,
-    "minLoss": 40.4,
-    "tries": 1.93,
-    "minutes": 76.9
+    "p2": 0.5,
+    "p3": 0,
+    "dec": 96.3,
+    "decWin": 94,
+    "decLoss": 98.5,
+    "rounds": 35.9,
+    "minWin": 34.5,
+    "minLoss": 36.5,
+    "tries": 1.88,
+    "minutes": 65.4
    },
    "s3metric": "appeal"
   },
@@ -5288,18 +5288,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
+    "n": 8,
     "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.143,
-    "dec": 124.3,
-    "decWin": 121,
-    "decLoss": 127.6,
-    "rounds": 38.8,
-    "minWin": 43.8,
-    "minLoss": 46.2,
-    "tries": 2,
-    "minutes": 88.7
+    "p2": 0.25,
+    "p3": 0.125,
+    "dec": 119,
+    "decWin": 117,
+    "decLoss": 121,
+    "rounds": 36.1,
+    "minWin": 42.3,
+    "minLoss": 43.9,
+    "tries": 1.88,
+    "minutes": 80.2
    },
    "s3metric": "margin"
   },
@@ -5449,18 +5449,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.643,
-    "p2": 0.357,
-    "p3": 0.143,
-    "dec": 120.1,
-    "decWin": 119.4,
-    "decLoss": 121.2,
-    "rounds": 37.9,
-    "minWin": 43.3,
-    "minLoss": 44.1,
-    "tries": 1.57,
-    "minutes": 68.5
+    "n": 8,
+    "p": 0.375,
+    "p2": 0.125,
+    "p3": 0,
+    "dec": 121.8,
+    "decWin": 124.7,
+    "decLoss": 120,
+    "rounds": 41.6,
+    "minWin": 45.3,
+    "minLoss": 43.8,
+    "tries": 2.38,
+    "minutes": 106.6
    },
    "s3metric": "margin"
   },
@@ -5617,18 +5617,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.643,
-    "p2": 0.357,
-    "p3": 0.214,
-    "dec": 103.6,
-    "decWin": 95.8,
-    "decLoss": 117.6,
-    "rounds": 34.7,
-    "minWin": 35,
-    "minLoss": 42.9,
-    "tries": 1.57,
-    "minutes": 59.7
+    "n": 8,
+    "p": 0.5,
+    "p2": 0.25,
+    "p3": 0,
+    "dec": 92.6,
+    "decWin": 80.5,
+    "decLoss": 104.8,
+    "rounds": 31.8,
+    "minWin": 29.6,
+    "minLoss": 38.3,
+    "tries": 1.63,
+    "minutes": 55.7
    },
    "s3metric": "cells"
   },
@@ -5784,18 +5784,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.429,
-    "p3": 0.214,
-    "dec": 75.9,
-    "decWin": 72.9,
-    "decLoss": 80,
-    "rounds": 23.6,
-    "minWin": 25.3,
-    "minLoss": 27.7,
-    "tries": 1.71,
-    "minutes": 44
+    "n": 8,
+    "p": 0.75,
+    "p2": 0.75,
+    "p3": 0.5,
+    "dec": 65.1,
+    "decWin": 59.8,
+    "decLoss": 81,
+    "rounds": 20,
+    "minWin": 20.9,
+    "minLoss": 28,
+    "tries": 1.25,
+    "minutes": 27.5
    },
    "s3metric": "cons"
   },
@@ -5965,18 +5965,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.357,
-    "p2": 0.214,
-    "p3": 0.143,
-    "dec": 105.8,
-    "decWin": 88.2,
-    "decLoss": 115.6,
-    "rounds": 37.1,
-    "minWin": 32.5,
-    "minLoss": 42.2,
-    "tries": 2.5,
-    "minutes": 98.5
+    "n": 8,
+    "p": 0.5,
+    "p2": 0.25,
+    "p3": 0.125,
+    "dec": 102.8,
+    "decWin": 92,
+    "decLoss": 113.5,
+    "rounds": 36.3,
+    "minWin": 33.8,
+    "minLoss": 41.5,
+    "tries": 1.88,
+    "minutes": 66.9
    },
    "s3metric": "money"
   },
@@ -6139,18 +6139,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 83.1,
-    "decWin": 50.4,
-    "decLoss": 115.7,
-    "rounds": 28.2,
-    "minWin": 18.9,
-    "minLoss": 42.2,
-    "tries": 2,
-    "minutes": 64.2
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.125,
+    "p3": 0.5,
+    "dec": 87.1,
+    "decWin": 68.4,
+    "decLoss": 118.3,
+    "rounds": 28.5,
+    "minWin": 25.3,
+    "minLoss": 43.1,
+    "tries": 1.38,
+    "minutes": 40.5
    },
    "s3metric": "appeal"
   },
@@ -6231,13 +6231,13 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach 63 appeal before break 7 within 52 rounds",
+    "text": "Reach 42 appeal before break 7 within 52 rounds",
     "tpl": "Reach {n} appeal before break 7 within 52 rounds",
     "tests": [
      {
       "m": "appeal",
       "op": ">=",
-      "v": 63
+      "v": 42
      },
      {
       "m": "breaks",
@@ -6256,9 +6256,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Reach 63 appeal before break 7",
-     "want": "Reach 63 appeal before break 7 within 52 rounds",
-     "how": "Reach 63 appeal before break 7 within 52 rounds",
+     "text": "Reach 42 appeal before break 7",
+     "want": "Reach 42 appeal before break 7 within 52 rounds",
+     "how": "Reach 42 appeal before break 7 within 52 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -6308,18 +6308,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 121.4,
-    "decWin": 117.3,
-    "decLoss": 125.4,
-    "rounds": 39.4,
-    "minWin": 42.7,
-    "minLoss": 45.5,
-    "tries": 1.86,
-    "minutes": 80.7
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.625,
+    "p3": 0.25,
+    "dec": 105,
+    "decWin": 102.6,
+    "decLoss": 109,
+    "rounds": 35.1,
+    "minWin": 37.3,
+    "minLoss": 40,
+    "tries": 1.75,
+    "minutes": 68.9
    },
    "s3metric": "money"
   },
@@ -6400,13 +6400,13 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "House 3 large animals within 44 rounds",
+    "text": "House 2 large animals within 44 rounds",
     "tpl": "House {n} large animals within 44 rounds",
     "tests": [
      {
       "m": "large",
       "op": ">=",
-      "v": 3
+      "v": 2
      }
     ],
     "lim": 44,
@@ -6420,9 +6420,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "House 3 large animals",
-     "want": "House 3 large animals within 44 rounds",
-     "how": "House 3 large animals within 44 rounds",
+     "text": "House 2 large animals",
+     "want": "House 2 large animals within 44 rounds",
+     "how": "House 2 large animals within 44 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -6472,18 +6472,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.429,
-    "p2": 0.286,
-    "p3": 0.143,
-    "dec": 118.7,
-    "decWin": 100.8,
-    "decLoss": 132.1,
-    "rounds": 37.9,
-    "minWin": 36.8,
-    "minLoss": 47.9,
-    "tries": 2.71,
-    "minutes": 113.1
+    "n": 8,
+    "p": 0.375,
+    "p2": 0.25,
+    "p3": 0.125,
+    "dec": 107,
+    "decWin": 83.3,
+    "decLoss": 121.2,
+    "rounds": 35.1,
+    "minWin": 30.5,
+    "minLoss": 44.1,
+    "tries": 2.88,
+    "minutes": 110.2
    },
    "s3metric": "appeal"
   },
@@ -6542,7 +6542,7 @@
      "Juniper",
      "Ferris"
     ],
-    "edge": 0
+    "edge": 5
    },
    "ifs": [
     {
@@ -6658,18 +6658,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.286,
-    "p3": 0.143,
-    "dec": 121.6,
-    "decWin": 123.9,
-    "decLoss": 118.5,
-    "rounds": 37.7,
-    "minWin": 47.3,
-    "minLoss": 45.6,
-    "tries": 1.5,
-    "minutes": 70.5
+    "n": 8,
+    "p": 0.5,
+    "p2": 0.375,
+    "p3": 0,
+    "dec": 99.6,
+    "decWin": 99,
+    "decLoss": 100.3,
+    "rounds": 31.9,
+    "minWin": 38.1,
+    "minLoss": 38.8,
+    "tries": 1.88,
+    "minutes": 72.3
    },
    "s3metric": "margin"
   },
@@ -6736,13 +6736,13 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Cover 48 map spaces within 56 rounds",
+    "text": "Cover 42 map spaces within 56 rounds",
     "tpl": "Cover {n} map spaces within 56 rounds",
     "tests": [
      {
       "m": "cells",
       "op": ">=",
-      "v": 48
+      "v": 42
      }
     ],
     "lim": 56,
@@ -6756,9 +6756,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Cover 48 map spaces",
-     "want": "Cover 48 map spaces within 56 rounds",
-     "how": "Cover 48 map spaces within 56 rounds",
+     "text": "Cover 42 map spaces",
+     "want": "Cover 42 map spaces within 56 rounds",
+     "how": "Cover 42 map spaces within 56 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -6808,18 +6808,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.5,
-    "p2": 0.357,
-    "p3": 0.286,
-    "dec": 125.7,
-    "decWin": 121.4,
-    "decLoss": 130,
-    "rounds": 48.4,
-    "minWin": 44.7,
-    "minLoss": 47.5,
-    "tries": 1.64,
-    "minutes": 75.7
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.625,
+    "p3": 0,
+    "dec": 112.4,
+    "decWin": 108.6,
+    "decLoss": 118.7,
+    "rounds": 41,
+    "minWin": 40,
+    "minLoss": 43.2,
+    "tries": 1.75,
+    "minutes": 70.2
    },
    "s3metric": "appeal"
   },
@@ -6886,13 +6886,13 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach 22 conservation within 56 rounds",
+    "text": "Reach 20 conservation within 56 rounds",
     "tpl": "Reach {n} conservation within 56 rounds",
     "tests": [
      {
       "m": "cons",
       "op": ">=",
-      "v": 22
+      "v": 20
      }
     ],
     "lim": 56,
@@ -6906,9 +6906,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Reach 22 conservation",
-     "want": "Reach 22 conservation within 56 rounds",
-     "how": "Reach 22 conservation within 56 rounds",
+     "text": "Reach 20 conservation",
+     "want": "Reach 20 conservation within 56 rounds",
+     "how": "Reach 20 conservation within 56 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -6958,18 +6958,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
+    "n": 8,
     "p": 0.5,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 132.3,
-    "decWin": 139.3,
-    "decLoss": 125.3,
-    "rounds": 46.9,
-    "minWin": 50.6,
-    "minLoss": 45.8,
-    "tries": 1.79,
-    "minutes": 86
+    "p2": 0.375,
+    "p3": 0.25,
+    "dec": 135.9,
+    "decWin": 141.8,
+    "decLoss": 130,
+    "rounds": 47.5,
+    "minWin": 51.3,
+    "minLoss": 47.7,
+    "tries": 1.88,
+    "minutes": 95.1
    },
    "s3metric": "appeal"
   },
@@ -7282,18 +7282,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.357,
-    "p3": 0.286,
-    "dec": 88.6,
-    "decWin": 63.6,
-    "decLoss": 122,
-    "rounds": 31.4,
-    "minWin": 23.7,
-    "minLoss": 44.5,
-    "tries": 1.71,
-    "minutes": 58.5
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.125,
+    "p3": 0.5,
+    "dec": 94.1,
+    "decWin": 77.2,
+    "decLoss": 122.3,
+    "rounds": 34.3,
+    "minWin": 28.7,
+    "minLoss": 44.6,
+    "tries": 1.5,
+    "minutes": 53.1
    },
    "s3metric": "animals"
   },
@@ -7441,18 +7441,18 @@
    },
    "unlock": [],
    "bal": {
-    "n": 14,
+    "n": 8,
     "p": 0.5,
-    "p2": 0.357,
-    "p3": 0.143,
-    "dec": 115.6,
-    "decWin": 113,
-    "decLoss": 118.3,
-    "rounds": 36,
-    "minWin": 41,
-    "minLoss": 42.9,
-    "tries": 1.71,
-    "minutes": 72
+    "p2": 0.375,
+    "p3": 0.375,
+    "dec": 121.6,
+    "decWin": 121.8,
+    "decLoss": 121.5,
+    "rounds": 38.3,
+    "minWin": 44,
+    "minLoss": 44.2,
+    "tries": 1.63,
+    "minutes": 71.4
    },
    "s3metric": "margin"
   },
@@ -7653,7 +7653,7 @@
      "normal"
     ],
     "ff": 8,
-    "edge": 0
+    "edge": -4
    },
    "ifs": [
     {
@@ -7757,18 +7757,18 @@
     }
    ],
    "bal": {
-    "n": 14,
-    "p": 0.571,
-    "p2": 0.286,
-    "p3": 0.214,
-    "dec": 122.1,
-    "decWin": 130.4,
-    "decLoss": 111.2,
-    "rounds": 38.7,
-    "minWin": 47.1,
-    "minLoss": 40.5,
-    "tries": 2.14,
-    "minutes": 93.6
+    "n": 8,
+    "p": 0.625,
+    "p2": 0.375,
+    "p3": 0.375,
+    "dec": 111.5,
+    "decWin": 113.2,
+    "decLoss": 108.7,
+    "rounds": 33.3,
+    "minWin": 40.9,
+    "minLoss": 39.4,
+    "tries": 1.75,
+    "minutes": 70.2
    },
    "s3metric": "margin"
   }
