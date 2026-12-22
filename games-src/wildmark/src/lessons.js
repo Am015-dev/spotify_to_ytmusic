@@ -47,14 +47,14 @@
   }
   var lessons = [
     { id: 'pair', title: 'Take and settle', par: 3,
-      rule: 'Most points after 20 turns wins. A turn: take one column (tile + animal), place the tile, then settle the animal on a tile showing it.',
-      goal: 'Take the bear and its tile. Settle it beside your bear.',
+      rule: 'Most points after 20 turns wins. A turn: take a tile and the animal under it, place the tile, then put the animal on an empty tile that shows it.',
+      goal: 'Take the bear and its tile. Put the bear on a bear tile next to your bear.',
       setup: function () {
         var e = { '0,0': sp(['bear', 'elk'], 'bear', ['forest', 'peak']), '0,1': sp(['salmon', 'hawk'], null, ['meadow', 'marsh']), '1,0': sp(['bear', 'fox'], null, ['forest', 'meadow']) };
         stage({ env: e, tiles: [[['river', 'marsh'], ['salmon', 'hawk']], [['meadow', 'peak'], ['elk', 'fox']], [['forest', 'river'], ['hawk', 'elk']], [['marsh', 'meadow'], ['fox', 'salmon']]], toks: ['elk', 'salmon', 'bear', 'fox'], need: 'bear', cannot: 'cannot make a bear pair' }); },
       success: function () { return WM.score(me().env, 0).ani.bear >= 4; },
-      fail: function () { return turnOver() ? 'No pair. Only the bear animal makes a bear pair: take its column and settle it next to the other bear.' : false; },
-      hints: ['Which column carries a bear animal? The bear needs a neighbour.', { say: 'Take the third column, place its tile, then tap the glowing bear spot.', target: guide(2) }],
+      fail: function () { return turnOver() ? 'No pair. Take the bear from the market and put it on a bear tile next to your bear.' : false; },
+      hints: ['Find the bear in the market. Your bear needs a second bear next to it.', { say: 'Take the third tile and its bear. Place the tile, then tap the ringed tile next to your bear.', target: guide(2) }],
       debrief: 'Two bears side by side: 4 points. Take, place, settle.' },
     { id: 'key', title: 'Keystone acorn', par: 3,
       rule: 'An animal settled on a gold-rimmed one-land keystone earns an acorn.',

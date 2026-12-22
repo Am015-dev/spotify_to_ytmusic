@@ -10,11 +10,11 @@ try { UI.prefs = JSON.parse(localStorage.getItem('wm-prefs') || '{}') || {}; } c
 // a tap anywhere on the table goes on with the rival's turn; the scoring sheet, the bar and touching an animal never do
 function tokAt(e) { var h = e.target.closest && e.target.closest('#map .hx'), x = h && G && G.seats[UI.view].env[h.getAttribute('data-c')]; return !!(x && x.tok); }
 document.addEventListener('pointerdown', function (e) {
-  if (!e.target.closest || e.target.closest('.gx-bar, .gx-drawer, #whyp, .cc, #line.more, #full')) return;
+  if (!e.target.closest || e.target.closest('.gx-bar, .gx-drawer, #whyp, .cc, #line.more, #full, #replayB')) return;
   if (UI.whyA) { UI.whyA = null; UI.eatClick = Date.now() + 500; setTimeout(function () { if (G) render(); }, 0); return; }   // a tap beside the scoring sheet only closes it
   if (UI.aiHold && !e.target.closest('#skipB, #rivv, #seats') && !tokAt(e)) { UI.eatClick = Date.now() + 500; setTimeout(UI.aiHold, 0); }
 }, true);
-document.addEventListener('click', function (e) { if (!e.target.closest) return; if (e.target.closest('#skipB')) { UI.aiSkip = true; if (UI.aiHold) UI.aiHold(); } else if (e.target.closest('#goOn') && UI.aiHold) UI.aiHold(); });
+document.addEventListener('click', function (e) { if (!e.target.closest) return; if (e.target.closest('#skipB')) { UI.aiSkip = true; if (UI.aiHold) UI.aiHold(); } else if (e.target.closest('#replayB')) replay(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && UI.whyA && G) { UI.whyA = null; render(); } });
 document.addEventListener('click', function (e) { if (UI.eatClick && Date.now() < UI.eatClick) { UI.eatClick = 0; e.stopImmediatePropagation(); e.preventDefault(); } }, true);   // the tap that skips the rival summary does nothing else   // tap during a rival turn: play it faster; tap on its summary: go on   // tap during a rival turn: play it faster
 function savePrefs() { try { localStorage.setItem('wm-prefs', JSON.stringify(UI.prefs)); } catch (e) { } }
@@ -71,7 +71,7 @@ function tileSvg(tile, x, y, s, rot, opt) {
 function seatHuman(i) { return G && !G.seats[i].ai; }
 function meSeat() { if (!G) return 0; if (UI.humans > 1) return seatHuman(G.cur) ? G.cur : UI.lastHuman || 0; return 0; }
 function newGame(cfg) {
-  UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.aiKey = null; UI.side = null; UI.turn0 = null; UI.showAI = null; UI.ring = null; UI.rivPick = null; UI.pans = {}; UI.whyA = null;
+  UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.aiKey = null; UI.side = null; UI.turn0 = null; UI.showAI = null; UI.ring = null; UI.rivPick = null; UI.pans = {}; UI.whyA = null; UI.rec = UI.last = UI.replay = null;
   cfg = Object.assign({ np: 2, ai: 'gentle', humans: 1, seed: null, turns: 20 }, cfg || {});
   var ai = [], names = [];
   for (var i = 0; i < cfg.np; i++) { ai.push(i < cfg.humans ? null : (cfg.lvBy && cfg.lvBy[i]) || cfg.ai); names.push(i < cfg.humans ? (cfg.humans > 1 ? 'Ranger ' + (i + 1) : 'You') : (cfg.names && cfg.names[i]) || WM.RIVALS[(i - cfg.humans) % WM.RIVALS.length]); }
@@ -88,7 +88,7 @@ function newGame(cfg) {
 function quickLine() { var q = window.CAMPAIGN && CAMPAIGN.quick; if (!q || UI.mode !== 'quick' || !G) return ''; var t = G.solo ? q.solo : G.winner === -2 ? q.tie : G.winner === 0 ? q.win : q.lose; return t ? '<p class="qline">' + esc(t) + '</p>' : ''; }
 function save() { if (!G || UI.mode !== 'quick' || G.over) { if (G && G.over && UI.mode === 'quick') try { localStorage.removeItem('wm-save'); } catch (e) { } return; } try { localStorage.setItem('wm-save', JSON.stringify({ G: G, cfg: UI.cfg })); } catch (e) { } }
 function loadSave() { try { var s = JSON.parse(localStorage.getItem('wm-save') || 'null'); return s && s.G && !s.G.over ? s : null; } catch (e) { return null; } }
-function resume() { var s = loadSave(); if (!s) return; G = s.G; UI.aiRun = false; UI.aiHold = null; UI.cfg = s.cfg; UI.humans = s.cfg.humans || 1; UI.mode = 'quick'; UI.view = meSeat(); UI.ghost = UI.free = UI.wipe = UI.undo = null; UI.camp = null; $('#start').hidden = true; fitView(true); render(); step(); musicSync(); }
+function resume() { var s = loadSave(); if (!s) return; G = s.G; UI.rec = UI.last = UI.replay = null; UI.aiRun = false; UI.aiHold = null; UI.cfg = s.cfg; UI.humans = s.cfg.humans || 1; UI.mode = 'quick'; UI.view = meSeat(); UI.ghost = UI.free = UI.wipe = UI.undo = null; UI.camp = null; $('#start').hidden = true; fitView(true); render(); step(); musicSync(); }
 // ---------------------------------------------------------------- the flow
 function step() {
   clearTimeout(UI.aiT);
@@ -136,15 +136,22 @@ function bonusWhy(f0, f1) {
   });
   return out;
 }
-function aiAuto() { try { return (GX.pref().ai) === 'fast'; } catch (e) { return false; } }   // Menu > Speed > Computer players > Fast runs on by itself
-// one rest of the rival's turn: shown on the table, said in one line, then a tap anywhere goes on (no timer by default)
+// one rest of the rival's turn: shown on the table, said in one line, left there, then it goes on by itself; a tap hurries it
+function restMs() { try { return GX.aiDelay(1500); } catch (e) { return 1500; } }   // Menu > Speed
 function rivalStep(text, sub, next, last) {
   var g = G, run = true, go = function () { if (!run) return; run = false; if (UI.aiHold === go) UI.aiHold = null; clearTimeout(UI.aiT); if (G === g) next(); };
   if (UI.aiSkip) { UI.aiT = setTimeout(go, 0); return; }
   ['pop', 'verdict', 'why', 'toast'].forEach(hqDrop);
   UI.showAI = { text: text, sub: sub, last: last }; UI.aiHold = go; render();
-  if (aiAuto()) UI.aiT = setTimeout(go, 1500);
+  var wait = function (ms) { UI.aiT = setTimeout(function () { if (UI.whyA || document.querySelector('.gx-drawer.on, #full')) wait(400); else go(); }, ms); };   // never goes on under an open sheet
+  wait(restMs());
 }
+// Show again: the same moves on a copy of the table as it was; the live game waits and comes back untouched
+function replay() {
+  var L = UI.last; if (!L || !myTurn() || G.stage !== 'pick') return;
+  UI.replay = { live: G, moves: L.moves, i: 0 }; G = WM.clone(L.before); UI.ghost = UI.free = UI.wipe = null; UI.acornMenu = false; aiStep();
+}
+function endReplay() { if (!UI.replay) return; G = UI.replay.live; UI.replay = null; }
 function moving() { return ANIM && !UI.fast && !UI.aiSkip && !matchMedia('(prefers-reduced-motion:reduce)').matches; }
 // a piece travels from where it lay (a screen rectangle) to its hex on the board
 function flyTo(html, from, c, size, done) {
@@ -158,7 +165,9 @@ function flyTo(html, from, c, size, done) {
 function aiStep() {
   if (!G || G.over || !G.seats[G.cur].ai || UI.tutor) return;
   var nm = G.seats[G.cur].name, seat = G.cur, me = meSeat(), slow = !UI.fast && UI.humans === 1 && UI.mode !== 'tutorial', g = G;
-  var m = WM.AI.choose(G);
+  if (slow && !UI.replay && !UI.rec) { UI.rec = { before: WM.clone(G), moves: [], cells: {}, cols: [], said: [] }; UI.last = null; }
+  var next = function () { if (UI.replay) return UI.replay.moves[UI.replay.i++]; var x = WM.AI.choose(G); if (slow) UI.rec.moves.push(x); return x; };
+  var m = next();
   if (G.stage !== 'pick') { WM.apply(G, m); render(); step(); return; }
   if (!slow) {
     UI.aiT = setTimeout(function () {
@@ -175,34 +184,38 @@ function aiStep() {
   var f0 = WM.final(G), mine = UI.side || ''; UI.side = null;
   var look = function (i) { if (!UI.aiSkip && UI.view !== i) { UI.view = i; render(); fitView(true); } };
   var finish = function () {
-    UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.showAI = null; UI.ring = null; look(me); UI.view = me; render(); fitView(true); step();
+    UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.showAI = null; UI.ring = null; look(me); UI.view = me;
+    if (UI.replay) { if (G.seats[G.cur].ai && UI.replay.i < UI.replay.moves.length) { aiStep(); return; } endReplay(); render(); fitView(true); return; }
+    if (UI.rec && !G.seats[G.cur].ai) { UI.last = UI.rec; UI.rec = null; }
+    render(); fitView(true); step();
   };
   var move = function () {
     if (G !== g) return;
     if (m.t === 'wipe3' || m.t === 'wipe') {   // a sweep is said and shown, then the turn goes on by itself: only the two rests wait
-      WM.apply(G, m); sfx('wipe'); UI.showAI = { text: nm + (m.t === 'wipe3' ? ' sweeps three matching animals away' : ' spends an acorn on new animals'), sub: '' }; render(); m = WM.AI.choose(G);
-      UI.aiT = setTimeout(move, UI.aiSkip ? 0 : 1500); return;
+      WM.apply(G, m); sfx('wipe'); UI.showAI = { text: nm + (m.t === 'wipe3' ? ' sweeps three matching animals away' : ' spends an acorn on new animals'), sub: '' }; render(); m = next();
+      UI.aiT = setTimeout(move, UI.aiSkip ? 0 : restMs()); return;
     }
     var col = m.t === 'free' ? [m.ti, m.ki] : [m.i, m.i], tile = G.market.tiles[col[0]], a = G.market.toks[col[1]];
     UI.rivPick = col;
     rivalStep(nm + (m.t === 'free' ? ' spends an acorn: ' : ' takes ') + an(a) + ' and a ' + terrText(tile) + ' tile', mine, function () {
       var box = function (q, i) { var e = $('#mk ' + q + '[data-i="' + i + '"] svg'); return e && e.getBoundingClientRect(); }, tr = box('.mt', col[0]), kr = box('.mk', col[1]);
       var s0 = pvScore(G.seats[seat].env), ac0 = G.seats[seat].acorns - (m.t === 'free' ? 1 : 0);
-      UI.rivPick = null; WM.apply(G, m); UI.showAI = { text: nm + ' builds', sub: '' }; UI.ring = []; look(seat); render();
-      var mp = WM.AI.choose(G);
+      UI.rivPick = null; WM.apply(G, m); UI.showAI = { text: nm + ' lays the tile', sub: '' }; UI.ring = []; look(seat); render();
+      var mp = next();
       flyTo(mkTile(G.hold.tile, 30, mp.rot), tr, mp.c, SZ * 2, function () {
         if (G !== g) return;
-        WM.apply(G, mp); UI.ring = [mp.c]; sfx('place'); render();
-        var m2 = WM.AI.choose(G), end = function () {
+        WM.apply(G, mp); UI.ring = [mp.c]; sfx('place'); if (G.hold) UI.showAI = { text: nm + ' settles the ' + WM.ANI_NAME[a], sub: '' }; render();
+        var m2 = next(), end = function () {
           if (G !== g) return;
           WM.apply(G, m2); if (m2.t === 'tok') UI.ring.push(m2.c); sfx(G.last && G.last.acorn ? 'acorn' : m2.t === 'tok' ? 'tok' : 'tap');
           var f1 = WM.final(G), d = f1[seat].total - f0[seat].total, ps = pvParts(s0, pvScore(G.seats[seat].env)), ac = G.seats[seat].acorns - ac0, news = bonusWhy(f0, f1);
           if (ac > 0) ps.push({ d: ac });
           var why = (m2.t === 'tok' ? '' : 'The ' + WM.ANI_NAME[a] + ' went back to the bag. ') + pvPop(ps, 4) + (ps.length ? '. ' : '') + news.join(' ');
+          if (!UI.replay) { UI.rec.cells[seat] = UI.ring.slice(); UI.rec.cols.push(col[0], col[1]); UI.rec.said.push(nm + ' took ' + WM.ANI_NAME[a] + ': ' + (d > 0 ? '+' + d : d < 0 ? '\u2212' + -d : 'no points') + '.'); }
           rivalStep(nm + (d > 0 ? ' scores ' + d : d < 0 ? ' loses ' + -d : ' scores 0') + ', ' + f1[seat].total + ' to your ' + f1[me].total, why.trim(), finish, true);
         };
         if (m2.t !== 'tok') { end(); return; }
-        UI.aiT = setTimeout(function () { flyTo(mkTok(a), kr, m2.c, SZ * 1.24, end); }, moving() ? 350 : 0);
+        UI.aiT = setTimeout(function () { flyTo(mkTok(a), kr, m2.c, SZ * 1.24, end); }, moving() ? 700 : 0);
       });
     });
   };
@@ -265,7 +278,7 @@ function onMarket(kind, i) {
   if (!tutOK({ what: 'take', i: i })) return;
   take({ t: 'take', i: i });
 }
-function take(m) { hqDrop('toast'); if (G._plan && JSON.stringify(G._plan.pick) !== JSON.stringify(m)) G._plan = null; UI.undo = WM.clone(G); UI.turn0 = WM.final(G); sfx('tap'); pvTurnStart(m); UI.verdict = null; WM.apply(G, m); UI.ghost = null; render(); fitView(); }
+function take(m) { UI.last = null; hqDrop('toast'); if (G._plan && JSON.stringify(G._plan.pick) !== JSON.stringify(m)) G._plan = null; UI.undo = WM.clone(G); UI.turn0 = WM.final(G); sfx('tap'); pvTurnStart(m); UI.verdict = null; WM.apply(G, m); UI.ghost = null; render(); fitView(); }
 function onCell(c, isSpot) {
   var vx = G && G.seats[UI.view].env[c];
   if (G && myTurn() && quickTarget(c)) { if (!tutOK({ what: 'tok', c: c })) return; sfx('tap'); quickPlace(c); return; }
@@ -379,7 +392,7 @@ function drawMap() {
   keys.forEach(function (c) {
     var x = env[c], p = pix(c), tgt = mine && (G.stage === 'tok' || (G.stage === 'tile' && UI.ghost && quickTok())) && !x.tok && x.a.indexOf(G.hold.tok) >= 0, isLast = G.last && G.last.seat === UI.view && (G.last.tile === c);
     if (tgt && hon) { var tq = pvTok(env, c, G.hold.tok), tv = tq.d; if (tv < 0 && (!neg || tv < neg.d)) neg = { d: tv, c: c, parts: tq.parts }; bad += pvBadge(p[0] + SZ * 0.5, p[1] - SZ * 0.55, tv, c); }
-    out += '<g class="hx' + (tgt ? ' tgt' : '') + (lit.indexOf(c) >= 0 ? ' lit' : '') + (pvl.indexOf(c) >= 0 ? ' pvlit' : '') + (brk.indexOf(c) >= 0 ? ' pvbrk' : '') + (isLast ? ' last' : '') + (an1 && an1.c === c && an1.k === 'drop' ? ' drop' : '') + '" data-c="' + c + '">' + tileSvg(x, p[0], p[1], SZ - 1, x.rot, { tok: x.tok, map: 1, hop: an1 && an1.c === c && an1.k === 'hop' }) + (tgt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + (UI.ring && UI.aiRun && UI.view !== meSeat() && UI.ring.indexOf(c) >= 0 ? '<polygon class="nwr" points="' + poly(p[0], p[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>';
+    out += '<g class="hx' + (tgt ? ' tgt' : '') + (lit.indexOf(c) >= 0 ? ' lit' : '') + (pvl.indexOf(c) >= 0 ? ' pvlit' : '') + (brk.indexOf(c) >= 0 ? ' pvbrk' : '') + (isLast ? ' last' : '') + (an1 && an1.c === c && an1.k === 'drop' ? ' drop' : '') + '" data-c="' + c + '">' + tileSvg(x, p[0], p[1], SZ - 1, x.rot, { tok: x.tok, map: 1, hop: an1 && an1.c === c && an1.k === 'hop' }) + (tgt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + (ringed(UI.view).indexOf(c) >= 0 ? '<polygon class="nwr" points="' + poly(p[0], p[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>';
   });
   if (!(mine && G.stage === 'tile') && !G.over) out = WM.spots(env).map(function (c) { var p = pix(c); return '<polygon class="plot" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; }).join('') + out;   // the empty plots around the valley always show
   if (mine && G.stage === 'tile') {
@@ -422,8 +435,8 @@ function tileName(t) { return t.t.map(function (x) { return WM.TER_NAME[x]; }).j
 function renderDock() {
   var swap = myTurn() && G.stage === 'tile' && !!UI.undo && !UI.free && !UI.wipe, mk = $('#mk'), mine = myTurn() && G.stage === 'pick' || swap, s = G.seats[G.cur], h = '', rp = UI.aiRun && UI.rivPick;
   for (var i = 0; i < 4; i++) {
-    var t = G.market.tiles[i], k = G.market.toks[i], fr = UI.free, sel = fr && (fr.ti === i), selk = fr && fr.ki === i, w = UI.wipe && UI.wipe.indexOf(i) >= 0;
-    h += '<div class="pair' + (rp && (rp[0] === i || rp[1] === i) ? ' rpick' + (rp[0] === i ? ' rt' : '') + (rp[1] === i ? ' rk' : '') : '') + (mine && !UI.free && !UI.wipe ? ' live' : '') + '" data-i="' + i + '">';
+    var t = G.market.tiles[i], k = G.market.toks[i], fr = UI.free, sel = fr && (fr.ti === i), selk = fr && fr.ki === i, w = UI.wipe && UI.wipe.indexOf(i) >= 0, his = mine && UI.last && UI.last.cols.indexOf(i) >= 0;
+    h += '<div class="pair' + (rp && (rp[0] === i || rp[1] === i) ? ' rpick' + (rp[0] === i ? ' rt' : '') + (rp[1] === i ? ' rk' : '') : '') + (mine && !UI.free && !UI.wipe ? ' live' : '') + (his ? ' his' : '') + '" data-i="' + i + '">';
     h += t ? '<button type="button" class="mt' + (sel ? ' sel' : '') + '" data-i="' + i + '" aria-label="' + esc(tileName(t)) + '"' + (mine && !UI.wipe ? '' : ' disabled') + '>' + mkTile(t, 30) + '</button>' : swap && G.hold && G.hold.ti === i ? '<button type="button" class="mt gone back" data-i="' + i + '" aria-label="Put the tile back">' + mkTile(G.hold.tile, 30) + '</button>' : '<span class="mt gone"></span>';
     h += k ? '<button type="button" class="mk' + (selk ? ' sel' : '') + (w ? ' wsel' : '') + '" data-i="' + i + '" aria-label="Column ' + (i + 1) + ': ' + esc(WM.ANI_NAME[k]) + '"' + (mine ? '' : ' disabled') + '>' + mkTok(k) + '<i>' + esc(WM.ANI_NAME[k]) + '</i></button>' : swap && G.hold && G.hold.ki === i ? '<button type="button" class="mk gone back" data-i="' + i + '" aria-label="Put the animal back">' + mkTok(G.hold.tok) + '<i>Put back</i></button>' : '<span class="mk gone"></span>';
     h += '</div>';
@@ -431,7 +444,7 @@ function renderDock() {
   mk.innerHTML = h;
   // the buttons: beside the prompt while you choose a pair, in the tray while you hold one
   var a = '', b = '', me = G.seats[G.cur];
-  if (UI.aiRun) b = (UI.showAI && UI.showAI.last ? '' : '<button type="button" class="ab" id="skipB">Skip</button>') + (UI.aiHold ? '<button type="button" class="ab pri" id="goOn">Continue</button>' : '');
+  if (UI.aiRun) b = UI.showAI && UI.showAI.last ? '' : '<button type="button" class="ab" id="skipB">Skip</button>';
   else if (myTurn()) {
     if (G.stage === 'pick') {
       if (UI.wipe) b += '<button type="button" class="ab" id="cancelB">Cancel</button><button type="button" class="ab pri" id="wokB"' + (UI.wipe.length ? '' : ' disabled') + '>Replace ' + UI.wipe.length + '</button>';
@@ -460,7 +473,7 @@ function lineText(pv) {
   if (UI.aiRun || s.ai) return o(s.name + ' is choosing');
   if (UI.view !== G.cur) return o(valleyName(UI.view), 'Tap ' + s.name + ' to go back to your turn.');
   var A = G.hold && WM.ANI_NAME[G.hold.tok];
-  if (G.stage === 'pick') return UI.wipe ? o('Tap the animals to replace') : UI.free ? o(UI.free.ti == null ? 'Tap any tile' : 'Now tap any animal', 'The acorn joins any two.') : UI.acornMenu ? o('Spend an acorn') : o('Take a tile and its animal');
+  if (G.stage === 'pick') return UI.wipe ? o('Tap the animals to replace') : UI.free ? o(UI.free.ti == null ? 'Tap any tile' : 'Now tap any animal', 'The acorn joins any two.') : UI.acornMenu ? o('Spend an acorn') : o('Take a tile and its animal', UI.last && !L0 ? UI.last.said.join(' ') : '');
   if (hint && UI.negT && (G.stage === 'tok' || UI.ghost)) var neg = '\u2212' + Math.abs(UI.negT.d) + ' ' + pvNegWhy(UI.negT.parts);
   if (G.stage === 'tile') return UI.ghost ? o(quickTok() && (ghostTakes() || WM.tokSpots(s.env, G.hold.tok).length) ? 'Place it, or tap a ring for the ' + A : 'Place it here', hint && pv ? pvReason(pv) : '') : o('Tap a spot for the tile', hint ? pv ? pvReason(pv) : 'The number is what it scores there.' : '');
   return WM.tokSpots(s.env, G.hold.tok).length ? o('Settle the ' + A + ' on a ringed tile', hint && pv ? pvReason(pv) : neg || 'Or skip it: it goes back to the bag.') : o('No tile takes the ' + A, 'It goes back to the bag.');
@@ -488,7 +501,8 @@ function renderTop() {
   $('#seats').innerHTML = G.seats.map(function (s, i) { return '<button type="button" class="seat s' + i + (i === UI.view ? ' on' : '') + (i === G.cur ? ' cur' : '') + '" data-seat="' + i + '" aria-label="' + esc(s.name) + ', ' + fin[i].total + ' points"><i class="dot" aria-hidden="true"></i><span>' + esc(s.name.replace(/^((The|Ward|Elder) )+/, '').split(' ')[0]) + '</span> <b>' + fin[i].total + '</b></button>'; }).join('');
   $('#barstat').innerHTML = '<i>Turn</i> <b>' + Math.min(G.turns, G.seats[G.cur].done + 1) + '/' + G.turns + '</b>';
   de.classList.toggle('wm-rivmat', !!UI.aiRun || away);
-  $('#vsign').hidden = !away; $('#vsign').textContent = away ? valleyName(UI.view) : '';
+  $('#vsign').hidden = !away; $('#vsign').textContent = away ? valleyName(UI.view) + ' and numbers' : ''; de.classList.toggle('wm-away', away);
+  $('#replayB').hidden = !(UI.last && !UI.replay && myTurn() && G.stage === 'pick' && !UI.lesson);
   var te = $('#toast'); if (te && te.classList.contains('on')) toastPlace(te);
 }
 function render() {
@@ -500,6 +514,8 @@ function render() {
   if (typeof coachCheck === 'function') coachCheck();
 }
 UI.redraw = function () { if (G) render(); };
+// the cells the rival changed: during their turn, and afterwards until my move
+function ringed(seat) { if (seat === meSeat()) return []; return (UI.aiRun ? G.cur === seat || G.last && G.last.seat === seat ? UI.ring : null : UI.last && UI.last.cells[seat]) || []; }
 // PC side panel: each rival's valley
 function rivSvg(seat, ring) {   // a rival's whole valley as one small SVG (new tile + animal ringed)
   var env = G.seats[seat].env, out = '', x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -513,7 +529,7 @@ function rivSvg(seat, ring) {   // a rival's whole valley as one small SVG (new 
 function rivpRender() {
   var e = $('#rivv'); if (!e) return; if (!G || innerWidth < 1000 || G.np < 2) { e.innerHTML = ''; return; }
   var fin = G.over ? G.res : WM.final(G), h = '';
-  G.seats.forEach(function (s, i) { if (i === UI.view) return; var L = G.last && G.last.seat === i && s.ai ? [G.last.tile, G.last.tok] : [];
+  G.seats.forEach(function (s, i) { if (i === UI.view) return; var L = ringed(i);
     h += '<button type="button" class="rv1" data-seat="' + i + '"><span class="rvh">' + esc(valleyName(i)) + ' <b>' + fin[i].total + '</b></span>' + rivSvg(i, L) + '</button>'; });
   e.innerHTML = h; e.className = 'n' + (G.np - 1);
 }
@@ -654,27 +670,22 @@ function showTitle() {
   }
   var p = window.GXC ? GXC.progress() : null, n = p && window.CAMPAIGN ? CAMPAIGN.chapters.filter(function (x) { return p.ch[x.id] && p.ch[x.id].beaten; }).length : 0;
   var tb = c.opp + c.humans < 2 ? 1 : c.opp + c.humans;   // "Table for": 1 = solo, 2-4 = you + rivals
-  st.innerHTML = '<div class="tcard"><div class="tban" data-art="title-bg">' + TITLE_SCENE + '</div><div class="ttop"><div class="tlogo" data-art="icon-logo" aria-hidden="true"><span class="crest">' + mkTok('elk') + '</span></div><div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p></div></div>' +
+  var rv = tb === 1 ? 'solo' : (tb - 1) + ' ' + c.ai + ' rival' + (tb > 2 ? 's' : '');
+  st.innerHTML = '<div class="tcard"><div class="tban">' + titleTiles() + '</div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p>' +
     '<div class="tbot">' +
-    (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
     (sv ? '<button type="button" class="ab wide tres" id="resumeB">Resume game</button>' : '') +
     '<button type="button" class="big" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + '</small></button>' +
-    '<div class="tsize" role="group" aria-label="Table size"><span>Table for</span>' + [1, 2, 3, 4].map(function (k) { return '<button type="button" class="tsz' + (k === tb ? ' on' : '') + '" data-n="' + k + '" aria-pressed="' + (k === tb) + '">' + (k === 1 ? 'Solo' : k) + '</button>'; }).join('') + '</div>' +
-    '<div class="trow"><button type="button" class="ab" id="quickB">More options</button><button type="button" class="ab tstory" id="storyB">Story<small>' + (n ? n + '/' + CAMPAIGN.chapters.length + ' regions' : 'Ten chapters') + '</small></button><button type="button" class="ab" id="howB">How to play</button></div></div></div>'; artApply(st);
+    (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, sub: false, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
+    '<div class="trow"><button type="button" class="ab tstory" id="storyB">Story<small>' + (n ? n + '/' + CAMPAIGN.chapters.length + ' regions' : 'Ten chapters') + '</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
+    '<button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button></div></div>';
 }
-// code-drawn title scene (shown under the painted title picture; it is the whole scene when no picture exists): dusk valley, river, pines, a hawk
-var TITLE_SCENE = '<svg class="tscene" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
-  '<linearGradient id="tsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3b5a"/><stop offset=".45" stop-color="#c9875a"/><stop offset=".62" stop-color="#f1c27a"/></linearGradient>' +
-  '<linearGradient id="trv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#5f9bb8"/></linearGradient></defs>' +
-  '<rect width="390" height="760" fill="url(#tsk)"/><circle cx="270" cy="300" r="46" fill="#fbe2a6" opacity=".9"/>' +
-  '<path d="M0 360 L60 290 L110 330 L170 250 L230 320 L290 270 L350 330 L390 300 V760 H0Z" fill="#6c6f8a"/>' +
-  '<path d="M0 400 L70 350 L140 390 L210 340 L280 395 L340 360 L390 380 V760 H0Z" fill="#4f6a5e"/>' +
-  '<path d="M0 470 Q100 420 200 455 T390 440 V760 H0Z" fill="#3c5a40"/>' +
-  '<path d="M180 455 Q215 520 160 580 Q100 650 190 760 H250 Q170 650 230 585 Q285 520 215 455Z" fill="url(#trv)" opacity=".85"/>' +
-  '<path d="M0 560 Q120 520 170 560 L150 760 H0Z M390 540 Q300 520 250 570 L270 760 H390Z" fill="#2c4a31"/>' +
-  [[30, 520, 1.3], [62, 540, 1], [330, 505, 1.4], [362, 530, 1.1], [300, 545, .9], [95, 575, .8]].map(function (t) { return '<g transform="translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ')"><path d="M0 -60 L18 -18 H8 L24 12 H-24 L-8 -18 H-18Z" fill="#1d3523"/><rect x="-3" y="12" width="6" height="10" fill="#3a2a1a"/></g>'; }).join('') +
-  '<path d="M120 200 q10 -8 20 0 q10 -8 20 0" fill="none" stroke="#2a2a30" stroke-width="3" stroke-linecap="round"/>' +
-  '<rect width="390" height="760" fill="url(#tsk)" opacity="0" /></svg>';
+// the title shows the game's own pieces: a few land tiles with their animals, on the wooden table
+function titleTiles() {
+  var w = SZ * SQ3, at = function (t, a, tok, col, row, i) { return tileSvg({ t: t, a: a, key: t.length === 1 }, col * w + row * w / 2, row * SZ * 1.5, SZ - 1, i, { tok: tok }); };
+  return '<svg viewBox="' + (-w) + ' ' + (-SZ - 4) + ' ' + 4 * w + ' ' + (SZ * 3.5 + 12) + '" role="img" aria-label="Land tiles with a bear, a salmon, a hawk, an elk and a fox">' + terrainDefs() +
+    at(['forest'], ['bear'], 'bear', 0, 0, 0) + at(['river', 'meadow'], ['salmon'], 'salmon', 1, 0, 1) + at(['peak'], ['hawk'], 'hawk', 2, 0, 0) +
+    at(['meadow', 'marsh'], ['fox'], 'fox', 0, 1, 2) + at(['forest', 'river'], ['elk'], 'elk', 1, 1, 4) + '</svg>';
+}
 function setupSum(c) { return (c.cards === 'mix' ? 'Variant cards B-D. ' : '') + (c.opp === 0 && c.humans === 1 ? 'Solo: 20 turns, beat your best score.' : (c.humans > 1 ? c.humans + ' players on this device' : 'You') + (c.opp ? ' vs ' + c.opp + ' ' + c.ai + ' rival' + (c.opp > 1 ? 's' : '') : '') + ', 20 turns each.'); }
 // ---------------------------------------------------------------- events
 document.addEventListener('click', function (e) {
@@ -684,7 +695,6 @@ document.addEventListener('click', function (e) {
   if (t.classList.contains('mk')) return onMarket('k', +t.dataset.i);
   if (t.classList.contains('rot') && t.parentNode.classList.contains('rots')) return setRot(+t.dataset.rot);
   if (t.classList.contains('sg')) { var k = t.parentNode.dataset.k, v = t.dataset.v; UI.setup[k] = k === 'ai' || k === 'cards' ? v : +v; if (UI.setup.humans + UI.setup.opp > 4) UI.setup.opp = 4 - UI.setup.humans; if (UI.setup.humans + UI.setup.opp < 1) UI.setup.opp = 0; showTitle(); return; }
-  if (t.classList.contains('tsz')) { UI.setup.opp = +t.dataset.n - 1; UI.setup.humans = 1; showTitle(); return; }
   if (t.classList.contains('ea')) { panTo(t.dataset.c); return; }
   if (t.classList.contains('cc')) { cardWhy(t.getAttribute('data-card')); return; }
   if (t.classList.contains('seat') || t.classList.contains('rv1')) { UI.view = +t.dataset.seat; render(); fitView(false, true); return; }
