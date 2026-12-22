@@ -121,14 +121,13 @@
   p('dizzy-oil', 'Dizzy Oil', 1, 2, 'Draw 5, then 2 Dazed on your draw pile.', [['draw', 5], ['daze', 2]], 'yellow oil with a spiral', { img: 'fortune-die' });
   p('venom-vial', 'Venom Vial', 0, 2, 'Poison 3 on a foe.', [['poison', 3]], 'skull-stoppered green vial', { tgt: 1, pub: 0 });   // the poison lesson only, not in the potion deck
 
-  // blessings: gain `red`, then choose one of three. 20 cards (14 + 6 that come with the colourless cards)
-  var B = [], o = function (t, d) { return { t: t, do: d }; };
-  var GC = { t: '3 gold and a card', do: { gold: 3, card: 1 } }, G5 = { t: '5 gold', do: { gold: 5 } }, CC = { t: '2 cards', do: { card: 2 } }, PG = { t: 'a potion and 3 gold', do: { pot: 1, gold: 3 } }, UG = { t: 'upgrade a card', do: { upg: 1 } };
-  function b(red, a, pub) { B.push({ red: red, o: a, pub: pub || 0 }); }
-  var REM = o('Remove a card', { rem: 1 }), UPG = o('Upgrade a card', { upg: 1 }), XF = o('Transform a card', { xform: 1 }), RARE2 = o('Lose 2 HP: a rare card', { hp: -2, rare: 1 }), CL = o('A colourless card', { cless: 1 }), GOLD10 = o('Lose 2 HP: 10 gold', { hp: -2, gold: 10 }),
-    REL = o('A relic and a Curse', { relic: 1, curse: 1 }), P2 = o('2 potions', { pot: 2 }), U2 = o('Lose 1 HP: upgrade 2 cards', { hp: -1, upg: 2 }), X2 = o('Lose 2 HP: transform 2 cards', { hp: -2, xform: 2 }), R2 = o('Lose 2 HP: remove 2 cards', { hp: -2, rem: 2 }), UC = o('An upgraded card', { ucard: 1 }), C3 = o('3 random cards', { rnd: 3 });
-  b(GC, [CL, REM, RARE2], 1); b(GC, [UPG, XF, GOLD10], 1); b(GC, [UPG, REM, REL]); b(GC, [XF, P2, U2]); b(GC, [UC, REM, X2]); b(G5, [UPG, REM, RARE2]); b(G5, [XF, UC, REL]);
-  b(G5, [REM, P2, X2]); b(CC, [REM, UPG, GOLD10]); b(CC, [XF, U2, REL]); b(PG, [UPG, XF, RARE2]); b(PG, [REM, UC, R2]); b(UG, [REM, XF, GOLD10]); b(UG, [C3, P2, REL]);
-  b(GC, [CL, UPG, R2]); b(G5, [CL, XF, REL]); b(CC, [CL, REM, U2]); b(PG, [CL, UPG, X2]); b(UG, [CL, P2, RARE2]); b(GC, [CL, C3, GOLD10]);
+  // blessings: every card gives the same red gift, then one of its three. 20 cards as printed: 14, and 6 that come with the colourless cards
+  var B = [], o = function (t, d) { return { t: t, do: d }; }, RED = { t: '3 gold and a card', do: { gold: 3, card: 1 } };
+  function b(x, y, z) { B.push({ red: RED, o: [x, y, z], pub: 1 }); }
+  var UPG = o('Upgrade a card', { upg: 1 }), REM = o('Remove a card', { rem: 1 }), XF = o('Transform a card', { xform: 1 }), G5 = o('5 gold', { gold: 5 }), P3 = o('3 potions', { pot: 3 }), RR = o('The top rare card', { rnd1r: 1 }), CA = o('A card', { card: 1 }), CL = o('A colourless card', { cless: 1 });
+  b(UPG, REM, o('Lose 2 HP: 10 gold', { hp: -2, gold: 10 })); b(UPG, RR, o('10 gold and a Curse', { gold: 10, curse: 1 })); b(UPG, G5, o('A relic and a Curse', { relic: 1, curse: 1 })); b(UPG, P3, o('A Curse: a rare card', { curse: 1, rare: 1 })); b(P3, CA, o('Lose 3 gold: a relic', { gold: -3, relic: 1 }));
+  b(REM, XF, o('Lose 2 HP: a relic', { hp: -2, relic: 1 })); b(G5, RR, o('Lose 3 gold: a rare card', { gold: -3, rare: 1 })); b(UPG, P3, o('Lose 2 HP: upgrade 2 random cards', { hp: -2, rupg: 2 })); b(XF, G5, o('Lose 3 HP: remove 2 cards', { hp: -3, rem: 2 })); b(RR, CA, o('Lose 2 HP: remove 2 cards', { hp: -2, rem: 2 }));
+  b(RR, XF, o('A Curse: upgrade 2 random cards', { curse: 1, rupg: 2 })); b(REM, G5, o('Lose 3 gold: upgrade 2 random cards', { gold: -3, rupg: 2 })); b(REM, XF, o('Lose 3 HP: transform 2 cards', { hp: -3, xform: 2 })); b(REM, P3, o('5 gold, a card and a Curse', { gold: 5, card: 1, curse: 1 }));
+  b(CL, XF, o('Lose 2 HP: 10 gold', { hp: -2, gold: 10 })); b(CL, REM, o('Lose 2 HP: a rare card', { hp: -2, rare: 1 })); b(CL, RR, o('Lose 3 gold: a relic', { gold: -3, relic: 1 })); b(CL, UPG, o('Lose 3 gold: remove 2 cards', { gold: -3, rem: 2 })); b(CL, P3, o('A Curse: transform 2 cards', { curse: 1, xform: 2 })); b(XF, G5, o('A Curse: 2 colourless cards', { curse: 1, cless: 2 }));
   EC.ITEMS = { RELICS: R, POTIONS: P, BLESS: B };
 })();
