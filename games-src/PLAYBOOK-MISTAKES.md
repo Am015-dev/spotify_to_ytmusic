@@ -29,6 +29,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M15 | The real game existed, but Play started our own invention: Redline on a short circuit of ours, the real ones behind "Full race", by the coordinator's order "the basic race stays as it is" | "does not play like the board game, the rules do not apply well" (5th no) | 3.5c: Play = the real game; never protect our old version from a published rule |
 | M16 | The audit found it, called it "some" and "small", and headed the page FAITHFUL | same | judge what the gaps together do to the game; 6.3c |
 | M17 | The coordinator played three rounds looking for faults, without the rule book, and noted "gate F: yes" | same | gate F with the rule book open and one game to its end |
+| M18 | Finished work waited in two containers for a "yes, push", and the coordinator asked the owner three times to open the sessions and type it. Cause: our own rules contradicted each other ("push after each step" and "gate red: push nothing") | "why do you keep bothering me?" | 6.11; REVIEWS/suite-22dec/POSTMORTEM-ASKING.md |
 
 ## THE GATES (in this order; stop at the first "no" and fix that, nothing later)
 - **A. It is the real game.** Table "real rule or count / ours" for every rule, component and card number, checked against public sources by somebody who
@@ -289,6 +290,11 @@ Hide the text: it must still look like people at a table.
 6.8 Up to 20 workers (owner, 22 Dec), one game each, checked once when due. Finished work is filmed before anyone calls it done.
 6.9 His notes come before everything: read the picture, answer in one line, add the verdict to chapter 0, give it to the game's worker.
 6.10 Restarting a worker throws its unpushed work away. Do it in the first minutes or wait until it is done.
+6.11 **Nobody asks the owner for a go-ahead** (22 Dec): not to push, not to open a session, not to type or press something. A red gate decides one thing only,
+    whether the game may be called ready. No more failures than before the work started = push and list them. More, or unsure = `scripts/save-work.sh <slug> "<what
+    fails>"`, a side branch, always allowed; the coordinator merges or repairs it. A worker ends with a report, never with a question. A worker that is stuck
+    anyway is replaced at the next check from the last pushed state; the owner reads one line about it. A question to him is only about HIS game: taste, what first.
+    A safety refusal is not worked around: one line, once. A new brief is checked against BRIEF-TEMPLATE.md before it is sent.
 
 Worker brief (fill the capitals)
 ```
@@ -300,6 +306,7 @@ One command per Bash call; scripts and commit messages with the Write tool; git 
 git add explicit paths, fetch, merge, push after each fix. No force-push, no deploy, no pull request.
 Commit message: one plain line, no attribution trailers. No original game, publisher or designer names.
 Edit only this game's folder. Restore REVIEWS/gate-wide.md after a gate run. Never weaken a test.
+Never wait, never ask (6.11): red gate and no worse than before = push and list it; worse = scripts/save-work.sh GAME "what fails".
 Report: fixed (frame numbers, rule numbers), not fixed, not looked at, pushed sha.
 ```
 Running workers: at +3 min look once for a permission prompt; before archiving check the commits are on origin; the local test server
