@@ -108,7 +108,7 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
     f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y-36)+')"><circle r="34" fill="#f0c860" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#2a1608">+'+inf+'</text></g>');
     // the Favour disc waits on its Location until somebody takes it
     if(l===2&&V.fav.h<0&&taught('favour'))f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
-    const kl=V.loc[l].kc.length;if(kl)f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y+38)+')"><rect x="-26" y="-32" width="52" height="64" rx="7" fill="#f0dfb2" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#3a1a0c" font-family="'+F+'">K</text></g>');
+    const kl=V.loc[l].kc.length;if(kl)f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y+26)+')"><rect x="-22" y="-24" width="44" height="48" rx="7" fill="#f0dfb2" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#3a1a0c" font-family="'+F+'">K</text></g>');
     const w=LOCN[l].split(' '),lines=w.length>1?[w[0],w.slice(1).join(' ')]:w;
     // a long name moves inwards, so it stays on its region
     const lx=Math.round(p.x-side*Math.max(0,Math.max(...lines.map(t=>t.length))*fs*.35-84));
