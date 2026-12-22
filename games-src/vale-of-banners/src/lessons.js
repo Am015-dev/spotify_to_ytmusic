@@ -66,11 +66,11 @@
       fail: function () { return filled() <= L.base && spent() ? 'Both dice are spent. A Building goes on a Building space next to your land whose number matches the die: the 3 fits.' : false; },
       hints: ['Which Building space next to your Keep shows a number you have?', { say: 'Tap the Beacon in storage, then a glowing space numbered 3.', target: function () { return UI.sel == null ? $('#st-0') : $('#ec-11'); } }],
       debrief: 'Colour, touching, number: the Beacon fits a 3 beside your Keep.' },
-    { id: 'region', title: 'Fill a region', rule: 'A region scores the moment every space of it is built. Big regions and early seasons pay more.', par: 1,
+    { id: 'region', title: 'Close a field', rule: 'A region scores the moment every space of it is built. Big regions and early seasons pay more.', par: 1,
       goal: 'Build the one tile that fills a whole outline.',
       setup: function () { stage({ tab: 'estate', dice: [3, 5], store: ['mine', 'tower'], estate: { 11: 'inn', 24: 'mine', 29: 'mine' } }); },
       success: function () { return me().vp >= 10; },
-      fail: function () { var v = me().vp; return v > 0 && v < 10 ? 'That scored only ' + v + '. A region pays when every space of it is full: the last grey space needs your Mine.' : (spent() ? 'Both dice are spent with no region filled. One grey space is still empty: the Mine fills it.' : false); },
+      fail: function () { var v = me().vp; return v > 0 && v < 10 ? 'That scored only ' + v + '. A field pays when every space of it is full: the last grey space needs your Mine.' : (spent() ? 'Both dice are spent with no field closed. One grey space is still empty: the Mine fills it.' : false); },
       hints: ['One outline on your land has a single empty space left. Which colour?', { say: 'Build the Mine on the last grey Mine space, number 3.', target: function () { return UI.sel == null ? $('#st-0') : $('#ec-33'); } }],
       debrief: '3 spaces pay 6, season 1 adds 10. All grey spaces first: 5 more.' },
     { id: 'pasture', title: 'Pasture animals', rule: 'Animals of one kind in one meadow add up when you place them. Other kinds score apart.', par: 1,
@@ -119,9 +119,9 @@
       goal: 'Play a short season. Reach 13 points.',
       setup: function () { stage({ free: 1, seed: 5, phases: 1, rounds: 3 }); },
       success: function () { return G.over && G.P[0].vp >= 13; },
-      fail: function () { return G.over && G.P[0].vp < 13 ? 'You finished on ' + G.P[0].vp + '. Full regions score at once and sold goods add up: fill small regions first and try again.' : false; },
-      hints: ['Fill small regions first: they score the moment they are full.', { say: 'Not sure? The bulb at the top suggests a move.', target: function () { return $('#bulbbtn'); } }],
-      debrief: 'Regions and sales made the points: season done.' }
+      fail: function () { return G.over && G.P[0].vp < 13 ? 'You finished on ' + G.P[0].vp + '. Full fields score at once and sold goods add up: close small fields first and try again.' : false; },
+      hints: ['Close small fields first: they score the moment they are full.', { say: 'Not sure? The bulb at the top suggests a move.', target: function () { return $('#bulbbtn'); } }],
+      debrief: 'Fields and sales made the points: season done.' }
   ];
   // phone portrait: the goal lies on the strip the board keeps free for it (ui.js layout); the open card, the win and the "not quite" lie on the
   // line, dice and buttons, so the board, my mat and what just happened stay in view

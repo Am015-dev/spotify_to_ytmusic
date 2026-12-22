@@ -32,10 +32,11 @@
   // count real card plays / potions (par)
   var op = E.performMove; E.performMove = function (m) { var r = op.apply(this, arguments); if (r && L.on && m && (m.t === 'play' || m.t === 'pot')) L.n++; return r; };
   // stage a fight: foes = [{id, hp, blk, atk}], hand = card ids, extra = {pots, draw}
+  function calm() { UI.busy = false; UI.rolling = 0; UI.phaseE = 0; UI.fxEnd = 0; UI.acted = null; UI.note = null; }   // Retry or Next in the middle of a foe's turn: the new table waits for nothing
   function noDie() { var g = G(); g.hs[0].rel = ['ember-brand']; g.relics = ['ember-brand']; }   // lessons run without the solo die: one rule at a time
   function stage(sp) {
     try { var sk = document.querySelector('[data-gxt-skip]'); if (sk) sk.click(); GX.close(); if (window.GXC) GXC.close(); } catch (e) { }
-    window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; window.ANIM = false; try { UI.coach.on = false; UI.coach.q = []; UI.say(''); } catch (e) { }
+    window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; calm(); try { UI.coach.on = false; UI.coach.q = []; UI.say(''); } catch (e) { }
     E.newGame({ heroes: ['w'], seed: sp.seed || 7, floors: 6, hpPct: 100 }); noDie();
     E.performMove({ t: 'go', n: 0 });
     var g = G(), e0 = (E.debug.foes(['ooze-drop']), g.b.en[0]), mk = E.mk, h = g.hs[0];
@@ -111,7 +112,7 @@
       goal: 'You are hurt. Tap Rest to heal 3 HP.',
       setup: function () {
         try { var sk = document.querySelector('[data-gxt-skip]'); if (sk) sk.click(); GX.close(); } catch (e) { }
-        window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; E.newGame({ heroes: ['w'], seed: 9 }); noDie(); E.debug.rest(); L.n = 0; L.on = true; L.hp0 = hero().hp; UI.mode = 'game'; UI.render(); },
+        window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; calm(); E.newGame({ heroes: ['w'], seed: 9 }); noDie(); E.debug.rest(); L.n = 0; L.on = true; L.hp0 = hero().hp; UI.mode = 'game'; UI.render(); },
       success: function () { return hero().hp > L.hp0; },
       fail: function () { return G().scr !== 'rest' && hero().hp <= L.hp0 ? 'Smithing upgrades a card but heals nothing. Choose Rest to get 3 HP back.' : false; },
       hints: ['Two choices on the fire. Which one fixes low HP?', { say: 'Tap Rest: heal.', target: '#rest-heal' }],
@@ -120,7 +121,7 @@
       goal: 'Play cards, then End turn. Block the hits and win.',
       setup: function () {
         try { var sk = document.querySelector('[data-gxt-skip]'); if (sk) sk.click(); GX.close(); } catch (e) { }
-        window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; try { UI.coach.on = false; } catch (e) { }
+        window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; calm(); try { UI.coach.on = false; } catch (e) { }
         E.newGame({ heroes: ['w'], seed: 21, floors: 6, hpPct: 100 }); noDie(); E.performMove({ t: 'go', n: 0 }); L.n = 0; L.on = true; L.hp0 = hero().hp; UI.mode = 'game'; UI.render(); },
       success: function () { return G().scr !== 'battle' && G().scr !== 'over' && !hero().dead; },
       fail: function () { return G().scr === 'over' || hero().hp <= 0 ? 'You fell. Block when the sign shows a hit, strike when it is safe.' : false; },

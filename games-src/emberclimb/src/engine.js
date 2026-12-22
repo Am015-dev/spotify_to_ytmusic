@@ -232,7 +232,7 @@
     var up = h.pw.evokeup || 0; fx('evoke', hx(h), 0, o.k);
     if (o.k === 'F') gain(h, 1 + up); else if (o.k === 'L' && h.pw.electro) rawRow(2 + up); else if (alive().length === 1) rawHit(alive()[0], o.k === 'L' ? 2 + up : darkV(h)); else if (alive().length) run(h, [['foe', ['raw', o.k === 'L' ? 2 + up : darkV(h)]]]);
   }
-  function orbEnd(h, o) { if (o.k === 'F') gain(h, 1 + (h.pw.orbeot || 0)); else if (o.k === 'L' && alive().length) { var n = 1 + (h.pw.orbeot || 0) + (h.pw.staticd || 0); if (h.pw.electro) rawRow(n); else rawHit(lowest(), n); } }   // end of turn: the orb takes the weakest foe
+  function orbEnd(h, o) { if (o.k === 'F') gain(h, 1 + (h.pw.orbeot || 0)); else if (o.k === 'L' && alive().length) { var n = 1 + (h.pw.orbeot || 0) + (h.pw.staticd || 0); if (h.pw.electro) rawRow(n); else if (alive().length === 1) rawHit(alive()[0], n); else run(h, [['foe', ['raw', n]]]); } }   // end of turn: the player aims, as in the book
   function setStance(h, s) {
     if (h.stance === s) return; if (h.stance === 'c') gainEn(h, 2); h.stance = s; h.tn.sw = 1; fx('stance', hx(h), 0, s);
     if (h.pw.mental) gain(h, h.pw.mental); if (s === 'w' && h.pw.rush && !h.tn.ru) { h.tn.ru = 1; draw(h, h.pw.rush); }
@@ -258,7 +258,7 @@
       ATK = f.a || null; var o = f.ops[f.i++]; exec(h, o, f); ATK = null; check();
     }
   }
-  function endAtk(h, a) { if (!a.any) return; if (a.weak && h.st.weak > 0) h.st.weak--; Object.keys(a.vt).forEach(function (i) { var t = G.b.en[i]; if (a.vt[i] && t && !t.dead && t.st.vuln > 0) t.st.vuln--; }); a.any = 0; a.vt = {}; }   // a whole card spends one Weak and one Vulnerable per target
+  function endAtk(h, a) { if (!a.any || !G.b) return; if (a.weak && h.st.weak > 0) h.st.weak--; Object.keys(a.vt).forEach(function (i) { var t = G.b.en[i]; if (a.vt[i] && t && !t.dead && t.st.vuln > 0) t.st.vuln--; }); a.any = 0; a.vt = {}; }   // a whole card spends one Weak and one Vulnerable per target
   function ask(h, k, act, min, max, o) { G.b.pk = Object.assign({ h: G.hs.indexOf(h), k: k, act: act, min: min, max: max, n: 0 }, o || {}); }
   function src(p) { var h = G.hs[p.h]; if (p.k === 'foe') return G.b.en; if (p.k === 'hero') return G.hs; if (p.k === 'orb') return h.orbs; if (p.k === 'opt') return p.op; return h[p.k]; }
   function okPick(p, i) {
@@ -312,7 +312,7 @@
   }
   function sub(f) { return { t: f.t, X: f.X, c: f.c, a: f.a, paid: f.paid }; }
   function atk0(h) { return { weak: st(h, 'weak') > 0, vt: {}, any: 0 }; }
-  function shivHit(h, e, up) { if (!e || e.dead) return; var k = ATK; ATK = atk0(h); h.tn.atk++; hitEnemy(h, e, 1, null, { shiv: 1, up: up }); endAtk(h, ATK); ATK = k; thorn(h, e); check(); }
+  function shivHit(h, e, up) { if (!e || e.dead) return; var k = ATK, at = ATK = atk0(h); h.tn.atk++; hitEnemy(h, e, 1, null, { shiv: 1, up: up }); endAtk(h, at); ATK = k; thorn(h, e); check(); }
   function thorn(h, e) { if (G.b && e && FD(e).thorn && !e.dead && !h.dead) { var n = FD(e).thorn + (e.th || 0); fx('hitme', hx(h), n, 'spikes'); hurtHero(h, n); } }
   function healH(h, n) { if (h.dead) return; var m = own(h, 'pain-mark') ? Math.min(6, h.mhp) : h.mhp, a = Math.min(n, Math.max(0, m - h.hp)); h.hp += a; if (a) fx('heal', hx(h), a); return a; }
   function evokeN(h, i, n, again) { var o = h.orbs.splice(i, 1)[0]; if (again) run(h, [['chan', o.k]]); while (n--) evokeOne(h, o); }
