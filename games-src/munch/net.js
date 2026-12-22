@@ -65,7 +65,7 @@ function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCo
 function unb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 async function packStr(s){if(window.CompressionStream){try{const cs=new CompressionStream('deflate-raw');const w=cs.writable.getWriter();w.write(new TextEncoder().encode(s));w.close();return 'z'+b64(new Uint8Array(await new Response(cs.readable).arrayBuffer()))}catch(e){}}return 'j'+b64(new TextEncoder().encode(s))}
 async function unpackStr(s){const u=unb64(s.slice(1));if(s[0]==='z'){const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(u);w.close();return await new Response(ds.readable).text()}return new TextDecoder().decode(u)}
-function lobbyOpts(){return {n:Math.min(6,Math.max(UI.n||DEFN,3)),lvl:UI.lvl||'normal',ex:EXPS.filter(e=>DEFEX[e.k]).map(e=>e.n)}}
+function lobbyOpts(){return {n:Math.min(6,Math.max(UI.n||DEFN,3)),lvl:UI.lvl||'normal',ex:EXPS.filter(e=>DEFEX[e.k]).map(e=>e.n).concat(DEFEX.ep?['Beyond Level Ten']:[])}}
 function netPush(force){if(!isHost()||!NET.room)return;const now=Date.now();
   if(!force&&now-NET.last<300){if(!NET.timer)NET.timer=setTimeout(()=>{NET.timer=null;netPush(true)},310);return}
   NET.last=now;const seq=++NET.seq;const net=G&&G.mode==='net';

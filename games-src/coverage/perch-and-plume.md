@@ -234,60 +234,60 @@
 | Round end order | combination: With x1: round-end powers, discard nectar, score goal, remove cubes, new tray, then game-end powers or pass first player | in | tests/box-rules.js B85 |
 | One deck | combination: Old decks mix with this one or any two decks may be chosen; all are balanced for base bonus cards | in | tests/box-rules.js B5 B6 |
 
-### Eastern birds, pairs and big table (2022, off by default): not started
+### Eastern birds, pairs and big table (2022, off by default; the pair map has its own switch (2 players); 6 and 7 players appear when it is on): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Bird cards | 90 | 0 | missing | LIST |
-| Bonus cards (3 are reprints of the base name-word cards; one source says 13) | 14 | 0 | missing | LIST |
-| Pair map with big-table goal board on the back | 1 | 0 | missing | LIST |
-| Pair-mode goal tiles | 6 | 0 | missing | LIST |
-| Pair-mode map tokens (15 each) | 30 | 0 | missing | LIST |
-| Big-table turn dial | 1 | 0 | missing | LIST |
-| Food dice | 5 | 0 | missing | LIST |
-| Dice feeder | 1 | 0 | missing | LIST |
-| Card tray | 1 | 0 | missing | LIST |
-| Player mats | 2 | 0 | missing | LIST |
-| Action cubes | 16 | 0 | missing | LIST |
-| Egg pieces | 30 | 0 | missing | LIST |
-| Food tokens | 81 | 0 | missing | LIST |
-| First player token | 1 | 0 | missing | LIST |
-| Reference tile | 1 | 0 | missing | LIST |
-| Score pad | 1 | 0 | missing | LIST |
-| Pair-mode learner guides | 2 | 0 | missing | LIST |
-| Solo rival cards | 10 | 0 | missing | BOOK |
-| Solo-only pair-mode card | 1 | 0 | missing | BOOK |
-| Solo-only bonus cards | 2 | 0 | missing | BOOK |
-| Solo summary cards | 3 | 0 | missing | BOOK |
-| Solo tracker cards (round and map) | 2 | 0 | missing | BOOK |
-| The pair-mode goals and map spaces | not public | 0 | not public: searched the online rule page and the publisher FAQ: not listed | LIST |
-| New bonus card conditions and how many birds carry each power | not public | 0 | not public: appendix not found; online rule page lists none | LIST |
+| Bird cards | 90 | 90 | in | LIST |
+| Bonus cards (11 new; 3 are reprints of the base name-word cards, which already carry all words) | 11 new, 3 reprints | 11 new, 3 reprints | in | LIST |
+| Pair map with big-table goal board on the back | 1 | 1 | in | LIST |
+| Pair-mode goal tiles | 6 | 6 | in | LIST |
+| Pair-mode map tokens (15 each) | 30 | 30 | in | LIST |
+| Big-table turn dial | 1 | 1 | ours: the page moves the turn on; no dial is drawn (B122 B123) | LIST |
+| Food dice | 5 | 5 | in | LIST |
+| Dice feeder | 1 | 1 | in | LIST |
+| Card tray | 1 | 1 | in | LIST |
+| Player mats | 2 | 2 | in | LIST |
+| Action cubes | 16 | one set each | ours: cubes for 7 players | LIST |
+| Egg pieces | 30 | unlimited | ours: drawn eggs | LIST |
+| Food tokens | 81 | unlimited | ours: screen counters | LIST |
+| First player token | 1 | 1 | in | LIST |
+| Reference tile | 1 | 1 | ours: our rules pages | LIST |
+| Score pad | 1 | 1 | ours: the live table has a line for the map | LIST |
+| Pair-mode learner guides | 2 | 0 | ours: one hint when the map first lies there and a rules page; no guided game on the map | LIST |
+| Solo rival cards | 10 | 0 | part: the rival plays with its base cards here; the 10 cards of this box could not be read | BOOK |
+| Solo-only pair-mode card | 1 | 0 | part: the token search order follows the book, the drawn habitat and kind are thrown by the page (B144) | BOOK |
+| Solo-only bonus cards | 2 | 2 | in | BOOK |
+| Solo summary cards | 3 | 0 | ours: the rules page of the Flock | BOOK |
+| Solo tracker cards (round and map) | 2 | 0 | ours: kept by the page | BOOK |
+| The pair-mode goals and map spaces | 12 goals, 36 spaces | 12 goals, 36 spaces | in | LIST |
+| New bonus card conditions and how many birds carry each power | card table | card table | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base box needed | adds: This box plays alone for 1-2, or mixes with base and other boxes | missing |  |
-| Set-up goal tiles | replaces: Pair mode (exactly 2): 4 of 6 pair goals replace the 4 goal tiles | missing |  |
-| Play a bird | adds: Pair mode: each player covers the 15 bird spaces with map tokens; playing a bird places one on a free map space | missing |  |
-| Play a bird | adds: Map space must match the row's region and one of: nest type (wild nest fits), a food actually spent (2-for-1 counts as the food needed), wing width 50 cm or more / under 50 | missing |  |
-| Feeder and tray resets | adds: One token per space; if you cannot or will not place, use the reset space; later you may take it back to reset tray or feeder | missing |  |
-| Gains come from actions | adds: Some spaces give an egg, a card or a die when used | missing |  |
-| Place goals | replaces: Pair goals: only the leader scores; second scores 0 and takes the first-player token next round; on a tie both score and the token goes to the one without it | missing |  |
-| Final score | adds: Game end: 1 point per token in your largest connected group on the map | missing |  |
-| One token per bird | combination: With x1: double-counting birds place 2 tokens on different spaces | missing |  |
-| Sets mix freely | exception: Pair goals are only for pair mode; any birds and bonus cards may be used with it; pair mode is optional at 2 | missing |  |
-| 1-5 players | adds: Big table (6-7): two groups (3+3 or 3+4), fixed for the game, seats set by the dial | missing |  |
-| One deck, tray, feeder | replaces: Each group has its own half deck, tray and feeder with 5 dice (with x2: 2 new dice and 3 old per feeder) | missing |  |
-| Turns clockwise | replaces: Two players take turns at once; the dial moves when both finish | missing |  |
-| Two active players | exception: 7 players: in rounds 2 and 4 one player takes a last turn alone, and paired turns resolve one after the other | missing |  |
-| Pink powers | exception: Pink powers never fire for an active player but any active player can trigger them | missing |  |
-| All players | exception: All-player powers affect the whole table, the other active player after their turn; dice and tray powers only your group | missing |  |
-| Goal ties skip places | replaces: One bonus deck without the person-name card; shared goal board on the back of the map; goal ties are friendly (next place still paid) | missing |  |
-| Big-table goal board points |  | not public: picture on the board; not in the online rule page |  |
-| Base word cards | replaces: Name-word bonus cards are reprinted with fuller text; leave out the base person-name card when mixing | missing |  |
-| Power kinds | adds: New power shapes: players may pay, discard, tuck or store to join your power; give a card to draw; others keep a drawn card only if it matches; borrow another player's bonus cards or a power from a tray bird | missing |  |
-| Solo rival | adds: Solo: rival plays both board types, places pair tokens by map order, gets tokens when your power gives it something; at end 1 egg per 5/4/3 tokens by level | missing |  |
-| Solo rival | adds: Solo variant: rival hoard tokens per resource (other weights) instead of the token store | missing |  |
-| Unused nectar is discarded | combination: With x2: nectar may be stored where a bird stores any food and is not thrown away | missing |  |
+| Base box needed | adds: This box plays alone for 1-2, or mixes with base and other boxes | in | tests/box-rules.js B101 |
+| Set-up goal tiles | replaces: Pair mode (exactly 2): 4 of 6 pair goals replace the 4 goal tiles | in | tests/box-rules.js B103 |
+| Play a bird | adds: Pair mode: each player covers the 15 bird spaces with map tokens; playing a bird places one on a free map space | in | tests/box-rules.js B104 |
+| Play a bird | adds: Map space must match the row's region and one of: nest type (wild nest fits), a food actually spent (2-for-1 counts as the food needed), wing width 50 cm or more / under 50 | in | tests/box-rules.js B104 B105 |
+| Feeder and tray resets | adds: One token per space; if you cannot or will not place, use the reset space; later you may take it back to reset tray or feeder | in | tests/box-rules.js B106 B107 |
+| Gains come from actions | adds: Some spaces give an egg, a card or a die when used | in | tests/box-rules.js B108 |
+| Place goals | replaces: Pair goals: only the leader scores; second scores 0 and takes the first-player token next round; on a tie both score and the token goes to the one without it | in | tests/box-rules.js B109 B110 |
+| Final score | adds: Game end: 1 point per token in your largest connected group on the map | in | tests/box-rules.js B111 |
+| One token per bird | combination: With x1: double-counting birds place 2 tokens on different spaces | in | tests/box-rules.js B113 |
+| Sets mix freely | exception: Pair goals are only for pair mode; any birds and bonus cards may be used with it; pair mode is optional at 2 | in | tests/box-rules.js B103 B115 |
+| 1-5 players | adds: Big table (6-7): two groups (3+3 or 3+4), fixed for the game, seats set by the dial | in | tests/box-rules.js B121 |
+| One deck, tray, feeder | replaces: Each group has its own half deck, tray and feeder with 5 dice (with x2: 2 new dice and 3 old per feeder) | in | tests/box-rules.js B121 B126 B128 |
+| Turns clockwise | replaces: Two players take turns at once; the dial moves when both finish | in | tests/box-rules.js B122 |
+| Two active players | exception: 7 players: in rounds 2 and 4 one player takes a last turn alone, and paired turns resolve one after the other | in | tests/box-rules.js B123 |
+| Pink powers | exception: Pink powers never fire for an active player but any active player can trigger them | in | tests/box-rules.js B124 |
+| All players | exception: All-player powers affect the whole table, the other active player after their turn; dice and tray powers only your group | in | tests/box-rules.js B125 B126 |
+| Goal ties skip places | replaces: One bonus deck without the person-name card; shared goal board on the back of the map; goal ties are friendly (next place still paid) | in | tests/box-rules.js B127 |
+| Big-table goal board points |  | in | tests/box-rules.js B127 |
+| Base word cards | replaces: Name-word bonus cards are reprinted with fuller text; leave out the base person-name card when mixing | in | tests/box-rules.js B129 |
+| Power kinds | adds: New power shapes: players may pay, discard, tuck or store to join your power; give a card to draw; others keep a drawn card only if it matches; borrow another player's bonus cards or a power from a tray bird | in | tests/box-rules.js B131 B133 B134 B135 B137 |
+| Solo rival | adds: Solo: rival plays both board types, places pair tokens by map order, gets tokens when your power gives it something; at end 1 egg per 5/4/3 tokens by level | in | tests/box-rules.js B143 B144 |
+| Solo rival | adds: Solo variant: rival hoard tokens per resource (other weights) instead of the token store | part: the stored tokens are in; the other count (hoard) is not offered | tests/box-rules.js B143 |
+| Unused nectar is discarded | combination: With x2: nectar may be stored where a bird stores any food and is not thrown away | in | tests/box-rules.js B145 |
 
 ### Guest painters pack (2023, off by default): not started
 

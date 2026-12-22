@@ -323,3 +323,43 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 - B86 Goals of the box: foods on the cards, small birds, beaks, cubes on Play a bird.
 - B87 Bonus cards of the box: sets of nests, columns with matching nests.
 - B90 With every box off a game is the game without boxes, move for move.
+- B101 The Eastern birds alone are enough for a game of 1 or 2, and they mix with every other box.
+- B102 Pair map: 36 spaces, 12 in each habitat, 9 with a bonus: 3 dice, 3 cards, 3 eggs.
+- B103 Pair map: only for exactly 2; 4 of the 6 pair tiles take the place of the goals.
+- B104 Playing a bird puts a token on a free space of the row's habitat that fits its nest, a food that was paid, its wings or its beak.
+- B105 Pair map: a star nest fits any nest space; 2 food for 1 counts as the food that was needed.
+- B106 Pair map: one token on a space; a token that finds none, or that I keep back, waits beside the map and later buys new dice or new birds.
+- B107 Pair map: a kept token cannot be used in the turn it was kept, and may be used in the middle of taking food.
+- B108 Pair map: a space with a bonus gives a die, an egg or a card.
+- B109 Pair goals pay 2, 3, 4 and 5 to the leader only; the other one gets nothing and begins the next round.
+- B110 A tie at a pair goal pays both, and the one who did not begin this round begins the next.
+- B111 At the end 1 point for each token of the largest group; spaces touch along the six lines of the map.
+- B112 The twelve pair goals count what they say; 20 spaces lie on the edge, 16 inside.
+- B113 A bird that counts double puts 2 tokens on different spaces; a wide bird only 1.
+- B114 Nectar that stood for a food counts as that food on the pair map.
+- B115 Pair goals belong to the pair map: without it no game draws one.
+- B121 Big table: 6 play in two groups of 3, 7 in 3 and 4; each group has its own half of the deck, 3 birds for sale and 5 dice.
+- B122 Big table: the two players across from each other take their turns together, then the dial moves on.
+- B123 Seven players: in a round with 7 turns the one to the right of the first player takes the last turn alone.
+- B124 Big table: a between-turns power never works for a player who is at work, and works for all others of both groups.
+- B125 Big table: what a power gives to the other player at work comes when that turn is done.
+- B126 Big table: everyone draws from the cards of their own group; dice and birds for sale of the other group stay as they are.
+- B127 Big table goals: 5 2 1, 6 3 2 1, 7 4 3 2 1, 8 5 4 3 2; ties are friendly, the next place is still paid.
+- B128 Big table with box x2: 2 new dice and 3 old ones in each feeder; nectar is scored with friendly ties.
+- B129 With these birds the card for names from the sky stays in the box.
+- B131 Others may join a power by paying: a card for a fish, an egg for a card, a seed for an egg.
+- B132 Pushing luck: up to 3 throws, 1 stored for each lucky one, a miss loses all of this turn; the wings together must stay under 110 cm.
+- B133 A card given away: 2 cards for me, or 2 eggs here.
+- B134 All others draw too, and keep the card only if it can live in the wetland.
+- B135 At the end of the game a bonus card of a neighbour counts for me, on my own birds.
+- B136 A bonus card scored now: 1 food stored here for each point, and it counts again at the end.
+- B137 A "when played" power of a neighbour's bird can be copied.
+- B138 Over the limit: an egg laid by the cuckoo may go 2 over, the one of the koel 3 over.
+- B139 A bird that is last in its row may move to a neighbour, only the card: I draw 3.
+- B140 All 4 actions used in the round: any 1 food, 1 egg and 1 card.
+- B141 Bonus cards: full nests, birds with bonus powers, nest types and points in a row, stored fish and rodents, small nests, food left.
+- B142 Solo: the rival looks for birds by level, 3 or 4 (keeps 2) or 5 to 7 (keeps the lowest one).
+- B143 Solo: a power of mine that gives something to others gives the rival 2 tokens each (1 if it would pay); at the end 1 egg for 5, 4 or 3 tokens by level.
+- B144 Solo on the pair map: the rival puts a token down after a bird and after cards, at most 15, and gets no bonus.
+- B145 With nectar: stored on a bird it is not thrown away at the end of a round.
+- B146 An egg on a whole group of neighbours with the same nest; an egg on both sides; one for each bird to the left.

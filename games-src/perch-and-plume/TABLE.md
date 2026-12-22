@@ -53,3 +53,5 @@ Switched on where the players are chosen, off in the first game, remembered. Not
 - The new mats are printed on my own mat, in the same spaces.
 - A power that shows cards (birds or bonus cards) lays them over my hand; everything else is answered on the table: a die, a bird, a card, a row.
 - A new thing is explained once, beside it, when it first lies there.
+- The pair map lies on the goal board (big screen) or, small, on the Goals page (phone); on the phone it comes up over my cards while I put a token down. The goal lines stand beside it.
+- A full table (6 or 7): I always see the feeder, the birds for sale and the deck of my own group; the rivals stand as faces with their points on the rival's mat.

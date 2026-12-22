@@ -43,6 +43,7 @@
     var free = p.idols.filter(function (d) { return !d.used; }).length, used = p.idols.length - free; var SL = p.lead ? VG.slotsOf(p) : null, FS = SL ? VG.freeSlots(p).map(function (i) { return SL[i].v; }) : V.IDOL_SLOT_VP.slice(used); if (left || on) for (k = 0; k < free && k < FS.length; k++) v += Math.max(0, (w.jewel - w.coin) * Math.max(0.35, f) * 0.9 - FS[k]);
     G.sites.forEach(function (z) { if (z.guard && VG.mine(z, s)) { v -= 1.5; if (on) v += VG.canGuard(G, s, z.guard) ? w.guard + 1.2 : 0.5; } });
     if (VG.onStep(G, s)) { v -= 1.2 * ((p.glass === G.tg.r) + (p.note === G.tg.r)); if (on && VG.canGuard(G, s, G.tg.id)) v += w.guard + 1.2; }
+    if (G.goals) G.goals.forEach(function (g) { if (g.by === s) v += 0.6 * g.vp; });   // alone: what I do first the crew cannot score
     if (G.q && G.q.seat === s) v -= 0.01; return v;
   }
   // what a leader's own pieces are still worth
