@@ -196,4 +196,23 @@
 
   D.SCEN = {}; S.forEach(function (s) { D.SCEN[s.id] = s; });
   D.SCEN_LIST = S;
+
+  // ===== The first game: three small fights before scenario 1. Each adds ONE thing; the foes' card lies open; every legal move is allowed. =====
+  // cards: hands per hero; deck: which of the foe's 8 ability cards are in (the last one is turned over first); say: first line; next: what the next room adds.
+  var W1 = ['ww01', 'ww02', 'ww03', 'ww04', 'ww05', 'ww07'], W2 = W1.concat('ww09', 'ww13');
+  function room(id, n, text, map, legend) { return { id: id, n: n, act: 0, goal: { t: 'kill', text: text }, intro: [], outro: '', unlock: [], reward: {}, map: map, legend: legend }; }
+  D.ROOMS = {
+    1: { sc: room(101, 'Two Rats', 'Beat both rats', ['.......', '.S...a.', '....a..'], { a: M('rat', 'n', 'n', 'n') }), cards: { warden: W1 }, deck: { rat: [0, 2, 1, 3] },
+      say: 'Beat both rats to win. Pick 2 cards.', next: 'Next: a stronger foe. The lower number acts first.' },
+    2: { sc: room(102, 'The Wight', 'Beat the wight', ['.......', '.S...b.', '...o...'], { b: M('wight', 'n', 'n', 'n') }), cards: { warden: W2 }, deck: { wight: [1, 5, 3] },
+      say: 'Beat the wight to win. Lower numbers act first.', next: 'Next: a second hero fights beside you.' },
+    3: { sc: room(103, 'Two Heroes', 'Beat all 3 rats', ['........', '.S.S..$.', '.....a.a', '..a.....'], { a: M('rat', 'n', 'n', 'n') }), cards: { warden: W2, ringer: ['br01', 'br02', 'br03', 'br04', 'br05', 'br07', 'br08', 'br09'] }, deck: { rat: [0, 2, 1, 3] },
+      say: 'Beat all 3 rats. Each hero picks 2 cards.', next: 'Next: the full game, with all your cards.' }
+  };
+  D.newRoom = function (E, n, seed) {
+    var R = D.ROOMS[n], G = E.newScenario(R.sc.id, Object.keys(R.cards).map(function (c) { return { cls: c, lvl: 1, cards: R.cards[c] }; }), { seed: seed, diff: -2 });
+    Object.keys(R.deck).forEach(function (t) { if (G.md[t]) G.md[t].draw = R.deck[t].slice(); });
+    return G;
+  };
+  [1, 2, 3].forEach(function (n) { D.SCEN[100 + n] = D.ROOMS[n].sc; });
 })(typeof window !== 'undefined' ? window : globalThis);
