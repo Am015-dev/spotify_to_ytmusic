@@ -1,0 +1,16 @@
+{
+ "box": "x1",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Hand-painted gouache illustration for a glazed-tile mosaic workshop, jewel-bright glaze colours, warm kiln glow, matte texture, slightly wobbly dark ink outline, simple readable silhouette. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x1-tile-prism",
+   "Hand-painted gouache illustration for a glazed-tile mosaic workshop, jewel-bright glaze colours, warm kiln glow, matte texture, slightly wobbly dark ink outline, simple readable silhouette. No text, no letters, no numbers, no logos. A square glazed tile seen straight from above with a rainbow sunburst of all glaze colours. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ]
+ ],
+ "skipped": [
+  "removed tile counts: rule"
+ ]
+}

@@ -21,18 +21,20 @@ const QINFO = {
   p1: ['Gentle sigh', d => 'Take up to ' + d.n + ' rewards'],
   g3: ['Lucky-seven moss', d => 'Slide ' + d.s + ' spaces, or stay'],
   p2: ['Trade wind', () => 'Trade purple chips for rewards'],
-  p4: ['Upgrade sigh', () => 'Swap one pot chip for a bigger'],
+  p4: ['A bigger chip', () => 'Swap one pot chip for a bigger'],
   de: ['Your cauldron exploded', (p, d) => 'Take ' + d.vp + ' points or shop'],
   shop: ['The fair stalls', (p, d) => 'Buy up to 2 chips'],
   ruby: ['Rubies', () => 'Rubies: move droplet +1']
 };
+const evalQ = p => !!p.q && (!!EVAL_Q[p.q.h] || G.phase === 'eval');   // a question of the evening is asked in the day report
 const EVAL_Q = { tube: 1, gift: 1, g2: 1, g4: 1, p1: 1, g3: 1, p2: 1, p4: 1, de: 1, shop: 1, ruby: 1 };
 function qKeys(m, p) {   // chips to show on an option button
   const out = [];
   if (m.items) m.items.forEach(k => out.push(k));
   else if (m.k && /^tube/.test(m.t)) D.TUBES.slice(p.tube + 1, p.tube + 1 + m.k).forEach(k => { if (/^[A-Z]/.test(k)) out.push(k); });
-  else if (m.o && /^[A-Z][1-4]$/.test(m.o)) out.push(m.o);
+  else if (m.o && /^[A-Z][1-46]$/.test(m.o)) out.push(m.o);
   else if (m.to) out.push(m.to);
+  else if (m.i > 0) { const c = (p.six || []).concat(p.aside || []).find(x => x && x.i === m.i); if (c) out.push(c.c + c.v); }
   else if (typeof m.idx === 'number' && m.idx >= 0 && p.hold[m.idx] && p.hold[m.idx].c) out.push(p.hold[m.idx].c + p.hold[m.idx].v);
   return out;
 }
@@ -48,7 +50,7 @@ function promptInfo() {
   if (v < 0) return { text: G.phase === 'brew' ? 'The computers are brewing.' : 'The fair goes on.' };
   const p = G.players[v];
   if (hotSeat() && UI.holder < 0) return { text: 'Pass the device.' };
-  if (p.q && !EVAL_Q[p.q.h]) return { text: QINFO[p.q.h][0] + ': ' + QINFO[p.q.h][1](p, p.q.d), mine: true };
+  if (p.q && !evalQ(p)) return { text: QINFO[p.q.h][0] + ': ' + QINFO[p.q.h][1](p, p.q.d), mine: true };
   if (G.phase === 'brew') {
     if (p.st === 'draw' && p.lock) return { text: wn.length ? 'Decided. Waiting for others...' : 'Revealing...' };
     if (p.st === 'draw') return { text: (G.round === LASTD() ? 'Last day: Draw or Stop, secretly.' : p.pot.length ? 'Draw another, or stop.' : 'Tap Draw for your first chip.'), mine: true };
@@ -71,7 +73,7 @@ function limitNote(p) {
 function seatCls(p) { const s = seatState(p); return s === 'draw' || s === 'choose' || s === 'post' ? 'dr' : s === 'boom' ? 'bm' : s === 'done' ? 'dn' : ''; }
 function potOpts(p, mini) {
   const shown = p.pot.length > 0 || G.phase === 'brew';
-  return { pot: p.pot, droplet: p.droplet, rat: p.rat > 0 && p.rat > p.droplet ? p.rat : 0, space: shown && (p.pot.length || !mini) ? CF.spaceOf(p) : null, boom: p.boom, mini: !!mini, uid: p.seat, label: p.name + '\'s cauldron' };
+  return { pot: X2ON() ? p.pot.filter(c => !c.o) : p.pot, droplet: p.droplet, rat: p.rat > 0 && p.rat > p.droplet ? p.rat : 0, space: shown && (p.pot.length || !mini) ? CF.spaceOf(p) : null, boom: p.boom, mini: !!mini, uid: p.seat, label: p.name + '\'s cauldron' };
 }
 // ---------- board ----------
 UI.thN = UI.thN || {};
@@ -112,7 +114,7 @@ function renderTubes() {
   if (!e) { e = h('div#tubes'); $('#me').after(e); } const p = G.players[focusSeat()]; e.innerHTML = ''; e.appendChild(tubesEl(p, p.q && /^tube/.test(p.q.h) ? p.q.d.max : 0));
 }
 function renderStage() {
-  renderTubes();
+  renderTubes(); renderStill(); renderAunts();
   const f = focusSeat(), p = G.players[f], cp = $('#cpot'); if (!cp) return;
   const sig = JSON.stringify([f, p.pot.map(c => c.i + ':' + c.pos), p.droplet, p.rat, p.boom, G.phase === 'brew' ? 1 : 0]);
   if (UI.potSig !== sig) { UI.potSig = sig; cp.innerHTML = KIT.potSVG(potOpts(p, false)); cp.setAttribute('aria-label', (f === viewSeat() ? 'Your' : p.name + '\'s') + ' cauldron: ' + p.pot.length + ' chips'); }
@@ -150,7 +152,7 @@ function renderRisk() {
   }
 }
 function renderFort() {
-  const e = $('#fort'); if (!e) return; const c = D.FORTUNE.find(x => x.id === G.fcard);
+  const e = $('#fort'); if (!e) return; const c = fcardOf(G.fcard);
   let fc = $('#fortchip'); if (!fc) { const bd = $('#bd'); if (bd) { fc = h('button#fortchip', { type: 'button', 'data-a': 'fortchip', 'data-lp': 'fort' }); bd.appendChild(fc); } }
   if (!c || G.phase === 'over') { e.hidden = true; if (fc) fc.hidden = true; return; } e.hidden = false; e.className = c.kind; e.setAttribute('data-lp', 'fort');
   e.innerHTML = ''; e.setAttribute('data-a', 'fort'); e.append(fortImg(c, 'fpic'), h('span.fk', c.kind === 'blue' ? 'ALL DAY' : 'NOW'), h('div', h('b', 'Fortune: ' + c.name + ' '), h('span.fx', fortShort(c))));
@@ -170,7 +172,8 @@ function renderActs() {
   if (hotSeat() && UI.holder < 0) return;
   const p = G.players[v]; const legal = mvList(v); UI.legal[v] = legal;
   if (typeof NET !== 'undefined' && NET.on && NET.pend && Date.now() - NET.pendT < 700) { /* a move is in flight */ }
-  if (p.q && !EVAL_Q[p.q.h]) { renderQ(p, legal, qb); if (document.documentElement.classList.contains('ph-p') || qSide()) a.appendChild(brewDeck(p, v, [])); return; }   // the sheet lies over the bag (phone) or beside the pot (laptop); bag, tray and pot keep their size
+  if (p.q && p.q.h === 'patient') { patientAsk(); return; }
+  if (p.q && !evalQ(p)) { renderQ(p, legal, qb); if (document.documentElement.classList.contains('ph-p') || qSide()) a.appendChild(brewDeck(p, v, [])); return; }   // the sheet lies over the bag (phone) or beside the pot (laptop); bag, tray and pot keep their size
   if (focusSeat() !== v) { a.appendChild(watchDeck(G.players[focusSeat()], v)); return; }
   if (G.phase !== 'brew' && G.phase !== 'prep') return;
   a.appendChild(brewDeck(p, v, G.phase === 'brew' && p.st === 'draw' ? legal : []));   // the bag and the tray stay on the table while others choose
@@ -179,8 +182,9 @@ function qSide() { return innerWidth >= 1200 && !document.documentElement.classL
 function renderQ(p, legal, qb) {
   const q = p.q, info = QINFO[q.h]; if (qb.hidden) { UI.qT = tapMark(); qb.classList.toggle('late', bfAnim() && !!BF.launch && Date.now() - BF.launch.t < 300); } qb.hidden = false;   // late: the drawn chip lands first, then its question slides in
   const fromCard = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1 }[q.h];
-  qb.append(h('div.qt', fromCard && G.fcard ? fortImg(D.FORTUNE.find(x => x.id === G.fcard) || { id: G.fcard }, 'qfimg') : null, h('b', info[0]), h('div.qx', info[1](p, q.d))));
+  qb.append(h('div.qt', fromCard && G.fcard ? fortImg(fcardOf(G.fcard) || { id: G.fcard }, 'qfimg') : null, h('b', info[0]), h('div.qx', info[1](p, q.d))));
   if (p.hold.length && p.hold[0] && p.hold[0].c) qb.append(h('div.hold', { 'data-priv': p.seat }, p.hold.map((c, i) => h('span.cb', chipN(c.c + c.v, 34)))));
+  if (q.h === 'six') qb.classList.add('q-six'); else qb.classList.remove('q-six');
   if (q.h === 'tubep') qb.append(tubesEl(p, q.d.max));
   const opts = h('div.opts' + (legal.length > 3 ? '.g2' : ''));
   legal.forEach(m => opts.appendChild(moveBtn(m, p)));
@@ -208,7 +212,7 @@ function render() {
   if (!G || !UI.started) return;
   try {
     autoWatch(); focusSeat(); placePrompt();
-    renderBar(); renderOthers(); renderMe(); renderStage(); renderActs(); renderRisk(); renderFort(); renderRoster();
+    renderBar(); renderOthers(); renderMe(); renderStage(); renderActs(); if (BOXES()) x2Extras(); renderRisk(); renderFort(); renderRoster();
     const pi = promptInfo(), pr = $('#prompt'); if (pr) { pr.textContent = pi.text; pr.className = pi.mine ? 'mine' : ''; }
     renderHint(); renderLegend(); renderBlg(); renderDrawers(); renderNetBadge && renderNetBadge();
     bfHeat(); const db = $('#dockbody'); if (db) db.classList.toggle('deckon', !!document.querySelector('#acts .bdeck')); requestAnimationFrame(bfGhost);

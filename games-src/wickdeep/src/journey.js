@@ -7,6 +7,14 @@
     6: [2, .13, .62], 7: [2, .36, .45], 8: [2, .36, .76], 9: [2, .12, .88], 10: [2, .6, .62], 11: [2, .87, .5], 26: [2, .48, .93], 27: [2, .08, .35], 28: [2, .72, .83],
     12: [3, .13, .4], 13: [3, .4, .26], 14: [3, .15, .72], 15: [3, .46, .73], 16: [3, .8, .54], 17: [3, .64, .92], 29: [3, .62, .4], 30: [3, .3, .55], 31: [3, .92, .74],
     18: [4, .13, .6], 19: [4, .36, .47], 20: [4, .63, .39], 21: [4, .87, .56], 22: [4, .12, .88], 32: [4, .47, .91], 33: [4, .5, .66], 34: [4, .76, .83] };
+  // the road (the published 25, ids 301 to 325) uses the same land with its own stops; m = whose landmark stands there
+  var EXTRA = AT, ROAD = { 301: [1, .15, .64], 302: [1, .35, .46], 303: [1, .59, .62], 304: [1, .85, .47], 305: [1, .8, .82], 320: [1, .42, .78], 323: [1, .11, .9], 306: [2, .13, .62], 307: [2, .36, .45], 308: [2, .36, .76], 309: [2, .6, .62], 310: [2, .87, .5], 321: [2, .72, .83], 322: [2, .12, .88],
+    311: [3, .13, .4], 312: [3, .15, .72], 313: [3, .4, .26], 314: [3, .46, .73], 315: [3, .8, .54], 318: [3, .64, .92], 319: [3, .3, .55], 325: [3, .92, .74], 316: [4, .3, .5], 317: [4, .87, .56], 324: [4, .47, .91] },
+    LM = { 301: 28, 302: 2, 303: 7, 304: 4, 305: 5, 320: 24, 323: 23, 306: 1, 307: 25, 308: 3, 309: 6, 310: 11, 321: 9, 322: 26, 311: 8, 312: 12, 313: 10, 314: 27, 315: 16, 318: 17, 319: 15, 325: 13, 316: 18, 317: 21, 324: 22 };
+  var ACTS = { road: ['The Missing', 'The Engines', 'The Drains', 'The Water'] };
+  function book() { return CAMP && CAMP.book || (CAMP && CAMP.road ? 'road' : 'extra'); }
+  function turn() { AT = book() === 'road' ? ROAD : EXTRA; return AT; }
+  function all() { return book() === 'road' ? D.PUB_LIST : D.SCEN_LIST; }
   var BAND = 780, O = '#1a1210', NIGHT = ['#20304a', '#263f52', '#3f5560', '#8c7a78'];
   function wide() { return innerWidth >= 900 && innerWidth > innerHeight * 1.15; }
   function size(w) { return w ? [2048, 1000] : [402, BAND * 4]; }
@@ -85,13 +93,13 @@
   // ---- roads ----
   function road(a, b, i) { var dx = b[0] - a[0], dy = b[1] - a[1], q = (i % 2 ? .16 : -.16); return 'M' + n(a[0]) + ' ' + n(a[1]) + 'Q' + n((a[0] + b[0]) / 2 - dy * q) + ' ' + n((a[1] + b[1]) / 2 + dx * q) + ' ' + n(b[0]) + ' ' + n(b[1]); }
   function pts(a, b, i) { var dx = b[0] - a[0], dy = b[1] - a[1], q = (i % 2 ? .16 : -.16), c = [(a[0] + b[0]) / 2 - dy * q, (a[1] + b[1]) / 2 + dx * q], o = []; for (var t = 0; t <= 1; t += .1) o.push([(1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]]); return o; }
-  function edges() { var out = []; D.SCEN_LIST.forEach(function (s) { (s.unlock || []).forEach(function (t) { out.push([s.id, t]); }); Object.keys(s.unlockIf || {}).forEach(function (f) { s.unlockIf[f].forEach(function (t) { out.push([s.id, t]); }); }); }); return out.filter(function (e) { return AT[e[0]] && AT[e[1]]; }); }
+  function edges() { var out = []; all().forEach(function (s) { (s.unlock || []).forEach(function (t) { out.push([s.id, t]); }); Object.keys(s.unlockIf || {}).forEach(function (f) { s.unlockIf[f].forEach(function (t) { out.push([s.id, t]); }); }); }); return out.filter(function (e) { return AT[e[0]] && AT[e[1]]; }); }
   function pos(id, w) { var a = AT[id]; return at(a[0], a[1], a[2], w); }
 
   // ---- the picture (cached: only roads change with the save) ----
   var MEMO = {};
   function scenery(w) {
-    var key = w ? 'w' : 't'; if (MEMO[key]) return MEMO[key];
+    var key = (w ? 'w' : 't') + book()[0]; if (MEMO[key]) return MEMO[key];
     var S = size(w), W0 = S[0], H = S[1], out = [], s = '', r = rng(41), X0 = -900, X1 = W0 + 900, Y0 = -700, Y1 = H + 700, ids = Object.keys(AT).filter(function (i) { return D.SCEN[i]; });
     var col = ['#5b5f5e', '#4a6a5c', '#5f7458', '#8a7f7c'], rim = ['#33394a', '#24434a', '#37493e', '#4a3f4e'];
     // sea first, then the four lands with ragged edges
@@ -114,7 +122,7 @@
           a === 2 ? (z < .46 ? reeds(px, py, kk) : z < .58 ? tree(px, py, .75, '#44614a') : z < .64 ? L('M' + n(px - 12) + ' ' + n(py) + 'v-13m12 14v-13m12 12v-13M' + n(px - 16) + ' ' + n(py - 8) + 'h32', '#6a4f34', 3.4) : z < .69 ? house(px, py, 30, 22, '#7a7466', '#48505a', { dark: 1 }) : '') :
           a === 3 ? (z < .55 ? tree(px, py, .8 + z2 * .5, z2 > .5 ? '#2f5348' : '#3b6350') : z < .68 ? rock(px, py, .5 + z2 * .3, '#6d766e') : z < .78 ? grave(px, py, .8) : z < .83 ? arch(px, py, 24, 32, '#8e8c82') : '') :
           (z < .42 ? rock(px, py, .5 + z2 * .6, z2 > .5 ? '#6e6670' : '#7d747a') : z < .5 ? lamp(px, py, z2 > .4) : z < .58 ? L('M' + n(px) + ' ' + n(py) + 'l3 -24m0 10l-9 -10m9 4l9 -9', '#40353c', 3.6) : '')]); } }
-    ids.forEach(function (id) { var p = pos(id, w), kk = w ? 1 : .74, up = w ? 30 : 24; if (MARK[id]) out.push([p[1] - up, '<g transform="translate(' + n(p[0]) + ' ' + n(p[1] - up) + ') scale(' + kk + ')">' + MARK[id](0, 0) + '</g>']); });
+    ids.forEach(function (id) { var p = pos(id, w), kk = w ? 1 : .74, up = w ? 30 : 24; var mk = LM[id] || id; if (MARK[mk]) out.push([p[1] - up, '<g transform="translate(' + n(p[0]) + ' ' + n(p[1] - up) + ') scale(' + kk + ')">' + MARK[mk](0, 0) + '</g>']); });
     (w ? [[140, 250, 1.2, 1], [330, 215, .8, 1], [500, 160, .7], [730, 180, 1], [980, 205, .8, 1], [1720, 190, .9], [1930, 215, .7]] : []).forEach(function (b) { out.push([b[1], boat(b[0], b[1], b[2], b[3] ? '#6a4430' : '#54443e', b[3])]); });
     out.sort(function (p, q2) { return p[0] - q2[0]; });
     return (MEMO[key] = [s, out.map(function (o) { return o[1]; }).join('') + '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" fill="url(#jair)" pointer-events="none"/>']);
@@ -133,33 +141,33 @@
   function minsOf(s) { return s.mins || 30; }
   function build() {
     var w = wide(), S = size(w), sc = scenery(w), box = el('div', 'jm ' + (w ? 'wide' : 'tall')), id, svg, open = function (s) { return /open|done/.test(W.state(CAMP, s)); };
-    var nx = CAMP.story && CAMP.story.next, list = D.SCEN_LIST.filter(function (s) { return AT[s.id]; }), todo = list.filter(function (s) { return W.state(CAMP, s) === 'open'; }), main = todo.filter(function (s) { return !s.side; }), cur = nx && todo.some(function (s) { return s.id === +nx; }) ? +nx : (main[0] || todo[0] || {}).id;
+    var nx = CAMP.story && CAMP.story.next, list = all().filter(function (s) { return AT[s.id]; }), todo = list.filter(function (s) { return W.state(CAMP, s) === 'open'; }), main = todo.filter(function (s) { return !s.side; }), cur = nx && todo.some(function (s) { return s.id === +nx; }) ? +nx : (main[0] || todo[0] || {}).id;
     var rd = ''; edges().forEach(function (e, i) { var A = D.SCEN[e[0]], T = D.SCEN[e[1]], d = road(pos(e[0], w), pos(e[1], w), i), won = CAMP.done[e[0]], shut = W.state(CAMP, T) === 'locked'; rd += L(d, 'rgba(12,10,16,.55)', w ? 21 : 16) + L(d, shut ? '#4c4a4c' : won ? '#e0b45c' : '#8d8878', w ? 15 : 11) + L(d, shut ? '#33313a' : won ? '#fff0bc' : '#c2bca8', w ? 3.4 : 2.6, ' stroke-dasharray="' + (won ? '1 0' : w ? '7 13' : '5 10') + '"'); });
     svg = '<svg class="jsvg" viewBox="0 0 ' + S[0] + ' ' + S[1] + '" aria-hidden="true">' + sc[0] + rd + sc[1] + '</svg>'; box.innerHTML = svg;
-    [1, 2, 3, 4].forEach(function (a) { var p = w ? [(a - 1) * 512 + 256, [300, 225, 82, 178][a - 1]] : [201, S[1] - a * BAND + 34], h = el('h3', 'jact', '<small>' + ['I', 'II', 'III', 'IV'][a - 1] + '</small> ' + esc(W.ACTS[a - 1].title)); h.style.cssText = 'left:' + p[0] / S[0] * 100 + '%;top:' + p[1] / S[1] * 100 + '%'; box.appendChild(h); });
+    [1, 2, 3, 4].forEach(function (a) { var p = w ? [(a - 1) * 512 + 256, [300, 225, 82, 178][a - 1]] : [201, S[1] - a * BAND + 34], h = el('h3', 'jact', '<small>' + ['I', 'II', 'III', 'IV'][a - 1] + '</small> ' + esc((ACTS[book()] || [])[a - 1] || W.ACTS[a - 1].title)); h.style.cssText = 'left:' + p[0] / S[0] * 100 + '%;top:' + p[1] / S[1] * 100 + '%'; box.appendChild(h); });
     list.forEach(function (s) {
       var st = W.state(CAMP, s), p = pos(s.id, w), b = el('button', 'node pin' + (st === 'done' ? ' done' : st === 'open' ? ' open' : ' locked') + (st === 'locked' ? ' shut' : '') + (s.boss ? ' boss' : '') + (s.side ? ' side' : '') + (s.id === cur ? ' cur' : ''));
       b.type = 'button'; b.dataset.id = s.id; b.style.left = p[0] / S[0] * 100 + '%'; b.style.top = p[1] / S[1] * 100 + '%'; var img = st === 'done' ? 'node-done' : st !== 'open' ? 'node-locked' : s.boss ? 'node-boss' : 'node-open';
       b.setAttribute('aria-label', s.n + (st === 'done' ? ', won' : st === 'open' ? ', open' : ', closed. ' + W.opensBy(s))); b.innerHTML = '<span class="pcoin" style="background-image:url(' + WD_MAP[img] + ')"></span><span class="no" hidden>' + s.id + '</span><span class="pname">' + esc(s.n) + '</span>';
       b.addEventListener('click', function () { card(s, box); }); box.appendChild(b);
     });
-    if (window.WDDELVE) { var dp = w ? [1040, 940] : [68, S[1] - BAND + 300], wl = el('button', 'node pin open delve'); wl.type = 'button'; wl.style.left = dp[0] / S[0] * 100 + '%'; wl.style.top = dp[1] / S[1] * 100 + '%'; wl.setAttribute('aria-label', 'The Old Well: a new dungeon every time'); wl.innerHTML = '<span class="wellp"><svg viewBox="-50 -78 100 100">' + E(0, 8, 42, 13, 'rgba(8,8,16,.4)') + P([-34, 4, -34, -20, 34, -20, 34, 4], '#8b909a') + L('M-20 -20v24M0 -20v24M20 -20v24M-34 -8h68', '#5a606c', 2) + E(0, -20, 34, 11, '#a7acb6', 2.4) + E(0, -20, 25, 7, '#0c0e18', 2) + L('M-30 -22v-36M30 -22v-36', '#7a5636', 5) + P([-40, -54, 0, -76, 40, -54], '#5c3440') + L('M0 -58v30', '#d8c79c', 2.2) + '</svg></span><span class="pname">The Old Well</span>'; wl.addEventListener('click', function () { WDDELVE.open(box); }); box.appendChild(wl); }
+    if (window.WDDELVE && book() !== 'road') { var dp = w ? [1040, 940] : [68, S[1] - BAND + 300], wl = el('button', 'node pin open delve'); wl.type = 'button'; wl.style.left = dp[0] / S[0] * 100 + '%'; wl.style.top = dp[1] / S[1] * 100 + '%'; wl.setAttribute('aria-label', 'The Old Well: a new dungeon every time'); wl.innerHTML = '<span class="wellp"><svg viewBox="-50 -78 100 100">' + E(0, 8, 42, 13, 'rgba(8,8,16,.4)') + P([-34, 4, -34, -20, 34, -20, 34, 4], '#8b909a') + L('M-20 -20v24M0 -20v24M20 -20v24M-34 -8h68', '#5a606c', 2) + E(0, -20, 34, 11, '#a7acb6', 2.4) + E(0, -20, 25, 7, '#0c0e18', 2) + L('M-30 -22v-36M30 -22v-36', '#7a5636', 5) + P([-40, -54, 0, -76, 40, -54], '#5c3440') + L('M0 -58v30', '#d8c79c', 2.2) + '</svg></span><span class="pname">The Old Well</span>'; wl.addEventListener('click', function () { WDDELVE.open(box); }); box.appendChild(wl); }
     return box;
   }
   function card(s, box) {
     var old = document.querySelector('.jcard'); if (old) old.remove(); var st = W.state(CAMP, s), c = el('div', 'jcard'), best = (CAMP.stars || {})[s.id] || 0; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', s.n);
-    if (s.reg && window.WDLOOK) c.appendChild(WDLOOK.icon(s.reg, 160));
-    var t = el('div', 'jt', '<h3>' + esc(s.n) + '</h3><p class="jp">' + esc(s.place || '') + '</p><p><b>' + esc(s.kind || s.goal.text) + '</b> · about ' + minsOf(s) + ' minutes' + (st === 'done' ? ' · ' + best + ' of 3 stars' : '') + '</p><p class="jr">' + esc(st === 'open' || st === 'done' ? (D.REGION[s.reg] || {}).rule || '' : st === 'locked' ? 'Closed: ' + W.lockText(s) + '.' : W.opensBy(s) + '.') + '</p>'), r = el('div', 'jb');
-    r.appendChild(btn('Close', '', function () { c.remove(); })); if (st === 'open' || st === 'done') r.appendChild(btn(st === 'done' ? 'Play again' : 'Go', 'go', function () { showBrief(s.id); }, 'gobtn')); t.appendChild(r); c.appendChild(t); $('camp').appendChild(c);
+    if ((s.reg || s.look) && window.WDLOOK) c.appendChild(WDLOOK.icon(s.reg || s.look, 160)); var no = s.pub && st !== 'locked' ? C.roadOpen(CAMP, s) : '';
+    var t = el('div', 'jt', '<h3>' + esc(s.n) + '</h3><p class="jp">' + esc(s.place || '') + '</p><p><b>' + esc(s.kind || s.goal.text) + '</b> · about ' + minsOf(s) + ' minutes' + (st === 'done' ? ' · ' + best + ' of 3 stars' : '') + '</p><p class="jr">' + esc(no && st !== 'hidden' ? 'Not now: ' + no + '.' : st === 'open' || st === 'done' ? s.note || (D.REGION[s.reg] || {}).rule || '' : st === 'locked' ? 'Closed: ' + W.lockText(s) + '.' : W.opensBy(s) + '.') + '</p>'), r = el('div', 'jb');
+    r.appendChild(btn('Close', '', function () { c.remove(); })); if ((st === 'open' || st === 'done') && !no) r.appendChild(btn(st === 'done' ? 'Play again' : 'Go', 'go', function () { showBrief(s.id); }, 'gobtn')); t.appendChild(r); c.appendChild(t); $('camp').appendChild(c);
     document.querySelectorAll('.jm .pin.sel').forEach(function (x) { x.classList.remove('sel'); }); var b = box.querySelector('.pin[data-id="' + s.id + '"]'); if (b) b.classList.add('sel');
   }
   window.JOURNEY = { draw: function () {   // called by the last step of showCamp (ui17): takes the place of the plain list
     var s = $('camp'); if (!s || !CAMP) return; var old = s.querySelectorAll('.chap, .sact, .nodes'); if (!old.length) { s.classList.remove('jmap'); return; }
-    s.classList.add('jmap'); var m = build(), v = el('div', 'jview'); v.appendChild(m); s.insertBefore(v, old[0]); old.forEach(function (e) { e.remove(); });
+    turn(); s.classList.add('jmap'); var m = build(), v = el('div', 'jview'); v.appendChild(m); s.insertBefore(v, old[0]); old.forEach(function (e) { e.remove(); });
     var hd = s.querySelector('.camphead'), pa = s.querySelector('.party'); if (hd && pa) { var tb = el('div', 'jtop'); s.insertBefore(tb, hd); tb.appendChild(hd); tb.appendChild(pa); }
     // everything else on this screen (town, quests, events) lives in one window behind the Town button; a waiting town event is its own card
     var rest = [].slice.call(s.children).filter(function (c) { return !/jtop|jview|jcard|tev/.test(c.className); });
-    if (rest.length) { var tw = el('div', 'jtown'); tw.hidden = true; tw.setAttribute('role', 'dialog'); tw.setAttribute('aria-label', 'Town'); var inn = el('div', 'jtin'); rest.forEach(function (c) { inn.appendChild(c); }); inn.insertBefore(btn('Back to the map', 'go x', function () { tw.hidden = true; }, 'townclose'), inn.firstChild); tw.appendChild(inn); s.appendChild(tw); var tg = btn('Town', '', function () { tw.hidden = !tw.hidden; }, 'townbtn'); if (hd) hd.insertBefore(tg, hd.querySelector('button')); }
+    if (rest.length) { var tw = el('div', 'jtown'); tw.hidden = true; tw.setAttribute('role', 'dialog'); tw.setAttribute('aria-label', 'Town'); var inn = el('div', 'jtin'); rest.forEach(function (c) { inn.appendChild(c); }); inn.insertBefore(btn('Back to the map', 'go x', function () { tw.hidden = true; }, 'townclose'), inn.firstChild); tw.appendChild(inn); s.appendChild(tw); var bk = btn(book() === 'road' ? 'Extra adventures' : 'The road', '', function () { CAMP.book = book() === 'road' ? 'extra' : 'road'; C.save(CAMP); showCamp(); }, 'bookbtn'); if (hd) hd.insertBefore(bk, hd.querySelector('button')); var tg = btn('Town', '', function () { tw.hidden = !tw.hidden; }, 'townbtn'); if (hd) hd.insertBefore(tg, hd.querySelector('button')); }
     fit(m, v); setTimeout(function () { fit(m, v); var c = m.querySelector('.pin.cur') || m.querySelector('.pin.open'); if (c && m.classList.contains('tall')) v.scrollTop = Math.max(0, c.offsetTop - v.clientHeight * .55); }, 30);
   } };
   function fit(m, v) { var S = size(m.classList.contains('wide')); if (m.classList.contains('wide')) { var k = Math.min(v.clientWidth / S[0], v.clientHeight / S[1]); m.style.width = S[0] * k + 'px'; m.style.height = S[1] * k + 'px'; } else { var q = Math.min(1.5, v.clientWidth / S[0]); m.style.width = S[0] * q + 'px'; m.style.height = S[1] * q + 'px'; } }

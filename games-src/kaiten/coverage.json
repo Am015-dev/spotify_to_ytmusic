@@ -1,63 +1,421 @@
-{"slug":"kaiten-kitchen","boxes":[
- {"id": "base", "name": "The base game", "year": 2013, "switch": "always",
-  "items":[
-   {"what": "Playing cards in all", "published": 108, "ours": 108, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Crispy Prawn", "published": 14, "ours": 14, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Fish Slice", "published": 14, "ours": 14, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Steam Bun", "published": 14, "ours": 14, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Seaweed Roll, 2 icons", "published": 12, "ours": 12, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1, 26"},
-   {"what": "Seaweed Roll, 3 icons", "published": 8, "ours": 8, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1, 26"},
-   {"what": "Seaweed Roll, 1 icon", "published": 6, "ours": 6, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1, 26"},
-   {"what": "Sunset Nigiri", "published": 10, "ours": 10, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Moon Nigiri", "published": 5, "ours": 5, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Sun Nigiri", "published": 5, "ours": 5, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Fire Paste", "published": 6, "ours": 6, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Twin Sticks", "published": 4, "ours": 4, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Custard Cup", "published": 10, "ours": 10, "state": "in", "source": "BOOK", "note": "test: logic-test.js R1"},
-   {"what": "Rule sheet", "published": 1, "ours": 1, "state": "ours", "source": "BOOK", "note": "our own rules page and lessons, own words"}],
-  "rules":[
-   {"rule": "2 to 5 diners; deal 10 / 9 / 8 / 7 cards", "state": "in", "test": "logic-test.js R2-5", "source": "BOOK"},
-   {"rule": "Three rounds", "state": "in", "test": "logic-test.js R6", "source": "BOOK"},
-   {"rule": "All pick one card in secret, then reveal together", "state": "in", "test": "logic-test.js R7-8", "source": "BOOK"},
-   {"rule": "Pass the rest to the left", "state": "in", "test": "logic-test.js R9-10", "source": "BOOK"},
-   {"rule": "A round ends when the last card is on the table", "state": "in", "test": "logic-test.js R11", "source": "BOOK"},
-   {"rule": "Crispy Prawn: 5 per pair", "state": "in", "test": "logic-test.js R15-18", "source": "BOOK"},
-   {"rule": "Fish Slice: 10 per set of three", "state": "in", "test": "logic-test.js R19-22", "source": "BOOK"},
-   {"rule": "Steam Bun: 1 / 3 / 6 / 10 / 15", "state": "in", "test": "logic-test.js R23-24", "source": "BOOK"},
-   {"rule": "Most roll icons 6, second 3", "state": "in", "test": "logic-test.js R25-26, 32-34", "source": "BOOK"},
-   {"rule": "Tie for most splits 6, rounded down, no second place", "state": "in", "test": "logic-test.js R27-29", "source": "BOOK"},
-   {"rule": "Tie for second splits 3, rounded down", "state": "in", "test": "logic-test.js R30-31", "source": "BOOK"},
-   {"rule": "Nigiri 1 / 2 / 3 points", "state": "in", "test": "logic-test.js R35-37", "source": "BOOK"},
-   {"rule": "A nigiri on Fire Paste is tripled; one nigiri per paste; an empty paste scores 0", "state": "in", "test": "logic-test.js R38-44, 46", "source": "BOOK"},
-   {"rule": "Twin Sticks: on a later turn take two cards, then the sticks go back into the hand and pass on", "state": "in", "test": "logic-test.js R48-53, 55-57", "source": "BOOK"},
-   {"rule": "Only one Twin Sticks may be used in a turn", "state": "in", "test": "logic-test.js R51-55", "source": "BOOK"},
-   {"rule": "Round end: score, discard all but Custard Cups, deal the same number again from the rest", "state": "in", "test": "logic-test.js R13-14, 75", "source": "BOOK"},
-   {"rule": "Game end: Custard Cups most +6 (ties split, rounded down)", "state": "in", "test": "logic-test.js R60-64, 70", "source": "BOOK"},
-   {"rule": "Fewest Custard Cups, none included, lose 6 (ties split)", "state": "in", "test": "logic-test.js R65-68", "source": "BOOK"},
-   {"rule": "With 2 diners nobody loses custard points", "state": "in", "test": "logic-test.js R69", "source": "BOOK"},
-   {"rule": "All equal in Custard Cups: nobody scores", "state": "in", "test": "logic-test.js R71-72", "source": "BOOK"},
-   {"rule": "Cards left in the deck are ignored", "state": "in", "test": "logic-test.js R13", "source": "BOOK"},
-   {"rule": "Highest total wins; a tie goes to most Custard Cups", "state": "in", "test": "logic-test.js R76-78, 80", "source": "BOOK"},
-   {"rule": "Twin Sticks user calls out a phrase", "state": "ours", "test": "", "source": "BOOK", "note": "no spoken call on a screen; the pick is shown at the reveal"},
-   {"rule": "Nigiri is laid onto a waiting Fire Paste", "state": "in", "test": "logic-test.js R38, R43", "source": "BOOK", "note": "placed automatically, oldest paste first"},
-   {"rule": "Full tie after the custard tie-break", "state": "ours", "test": "logic-test.js R79", "source": "BOOK", "note": "sheet does not say; the win is shared"},
-   {"rule": "Variant: pass left in rounds 1 and 3, right in round 2", "state": "in", "test": "game/variant-test.js (direction in round)", "source": "BOOK"},
-   {"rule": "Variant for two: three hands of 9, the third kept face down as a draw pile", "state": "in", "test": "game/variant-test.js (3 hands of 9)", "source": "BOOK"},
-   {"rule": "Variant for two: the controller draws the top card, then picks one card for their own table and one for the third", "state": "in", "test": "game/variant-test.js (the controller must serve the third table)", "source": "BOOK"},
-   {"rule": "Variant for two: after the reveal the two players swap hands; control alternates; three rounds, normal scoring", "state": "in", "test": "game/variant-test.js (control changes)", "source": "BOOK"},
-   {"rule": "Variant for two: no custard points are lost in a two-player game", "state": "part", "test": "game/variant-test.js", "source": "BOOK", "note": "MISMATCH TO CHECK: engine.js treats the third table as a third diner, so fewest cups lose 6; the sheet says no custard loss with two players and names no exception for this variant"},
-   {"rule": "Variant for two: Twin Sticks on the third table, and whether it can win", "state": "not public", "test": "", "source": "BOOK", "note": "sheet does not say; ours never uses them and never wins"}]},
- {"id": "x1", "name": "Dipping Bowl promo", "year": 2014, "switch": "off by default",
-  "items":[
-   {"what": "Dipping Bowl cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST"}],
-  "rules":[
-   {"rule": "The deck has 108 cards", "state": "missing", "test": "", "source": "LIST", "change": "four Dipping Bowl cards join it", "kind": "adds"},
-   {"rule": "Deal, passing, three rounds, player counts 2-5", "state": "missing", "test": "", "source": "FORUM", "change": "no change found", "kind": "exception"},
-   {"rule": "Cards score by their own set", "state": "missing", "test": "", "source": "FORUM", "change": "at round end a Dipping Bowl scores 4 if its owner has the most different card background colours on the table among all diners (diners without a bowl are compared too)", "kind": "adds"},
-   {"rule": "Card colour has no meaning", "state": "missing", "test": "", "source": "FORUM", "change": "the background colour of each card now counts; the bowl's own colour counts too", "kind": "adds"},
-   {"rule": "Custard Cups are kept to the end", "state": "missing", "test": "", "source": "FORUM", "change": "a Custard Cup counts as a colour only in the round it was played", "kind": "exception"},
-   {"rule": "Ties are split (rolls, custard)", "state": "not public", "test": "", "source": "FORUM", "change": "tie for most colours: sources disagree (each tied owner scores 4 / the 4 are split rounded down)", "kind": "exception", "note": "searched publisher-style rules of the later standalone box, retailer pages and forum reports; the promo sheet itself was not found"},
-   {"rule": "Each card scores", "state": "not public", "test": "", "source": "FORUM", "change": "several Dipping Bowls with one diner: sources disagree (each scores / only one)", "kind": "exception", "note": "same search"},
-   {"rule": "Deck composition by card", "state": "not public", "test": "", "source": "FORUM", "change": "how many bowls are shuffled in for each player count, and any set-up change", "kind": "exception", "note": "only the number of cards in the promo (4) is public"},
-   {"rule": "Card colours", "state": "not public", "test": "", "source": "FORUM", "change": "which base cards share a background colour (needed to score)", "kind": "adds", "note": "no written source found; needs a photo of the cards"},
-   {"rule": "Printed variants", "state": "not public", "test": "", "source": "FORUM", "change": "how the bowl counts for the third table in the two-player variant", "kind": "combination", "note": "no source found"}]}]}
+{
+ "slug": "kaiten-kitchen",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2013,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Playing cards in all",
+     "published": 108,
+     "ours": 108,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Crispy Prawn",
+     "published": 14,
+     "ours": 14,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Fish Slice",
+     "published": 14,
+     "ours": 14,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Steam Bun",
+     "published": 14,
+     "ours": 14,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Seaweed Roll, 2 icons",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1, 26"
+    },
+    {
+     "what": "Seaweed Roll, 3 icons",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1, 26"
+    },
+    {
+     "what": "Seaweed Roll, 1 icon",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1, 26"
+    },
+    {
+     "what": "Sunset Nigiri",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Moon Nigiri",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Sun Nigiri",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Fire Paste",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Twin Sticks",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Custard Cup",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Rule sheet",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "our own rules page and lessons, own words"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "2 to 5 diners; deal 10 / 9 / 8 / 7 cards",
+     "state": "in",
+     "test": "logic-test.js R2-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Three rounds",
+     "state": "in",
+     "test": "logic-test.js R6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All pick one card in secret, then reveal together",
+     "state": "in",
+     "test": "logic-test.js R7-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pass the rest to the left",
+     "state": "in",
+     "test": "logic-test.js R9-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A round ends when the last card is on the table",
+     "state": "in",
+     "test": "logic-test.js R11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Crispy Prawn: 5 per pair",
+     "state": "in",
+     "test": "logic-test.js R15-18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fish Slice: 10 per set of three",
+     "state": "in",
+     "test": "logic-test.js R19-22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Steam Bun: 1 / 3 / 6 / 10 / 15",
+     "state": "in",
+     "test": "logic-test.js R23-24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Most roll icons 6, second 3",
+     "state": "in",
+     "test": "logic-test.js R25-26, 32-34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tie for most splits 6, rounded down, no second place",
+     "state": "in",
+     "test": "logic-test.js R27-29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tie for second splits 3, rounded down",
+     "state": "in",
+     "test": "logic-test.js R30-31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Nigiri 1 / 2 / 3 points",
+     "state": "in",
+     "test": "logic-test.js R35-37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A nigiri on Fire Paste is tripled; one nigiri per paste; an empty paste scores 0",
+     "state": "in",
+     "test": "logic-test.js R38-44, 46",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Twin Sticks: on a later turn take two cards, then the sticks go back into the hand and pass on",
+     "state": "in",
+     "test": "logic-test.js R48-53, 55-57",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only one Twin Sticks may be used in a turn",
+     "state": "in",
+     "test": "logic-test.js R51-55",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Round end: score, discard all but Custard Cups, deal the same number again from the rest",
+     "state": "in",
+     "test": "logic-test.js R13-14, 75",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game end: Custard Cups most +6 (ties split, rounded down)",
+     "state": "in",
+     "test": "logic-test.js R60-64, 70",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fewest Custard Cups, none included, lose 6 (ties split)",
+     "state": "in",
+     "test": "logic-test.js R65-68",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With 2 diners nobody loses custard points",
+     "state": "in",
+     "test": "logic-test.js R69",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All equal in Custard Cups: nobody scores",
+     "state": "in",
+     "test": "logic-test.js R71-72",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards left in the deck are ignored",
+     "state": "in",
+     "test": "logic-test.js R13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Highest total wins; a tie goes to most Custard Cups",
+     "state": "in",
+     "test": "logic-test.js R76-78, 80",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Twin Sticks user calls out a phrase",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "no spoken call on a screen; the pick is shown at the reveal"
+    },
+    {
+     "rule": "Nigiri is laid onto a waiting Fire Paste",
+     "state": "in",
+     "test": "logic-test.js R38, R43",
+     "source": "BOOK",
+     "note": "placed automatically, oldest paste first"
+    },
+    {
+     "rule": "Full tie after the custard tie-break",
+     "state": "ours",
+     "test": "logic-test.js R79",
+     "source": "BOOK",
+     "note": "sheet does not say; the win is shared"
+    },
+    {
+     "rule": "Variant: pass left in rounds 1 and 3, right in round 2",
+     "state": "in",
+     "test": "game/variant-test.js (direction in round)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Variant for two: three hands of 9, the third kept face down as a draw pile",
+     "state": "in",
+     "test": "game/variant-test.js (3 hands of 9)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Variant for two: the controller draws the top card, then picks one card for their own table and one for the third",
+     "state": "in",
+     "test": "game/variant-test.js (the controller must serve the third table)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Variant for two: after the reveal the two players swap hands; control alternates; three rounds, normal scoring",
+     "state": "in",
+     "test": "game/variant-test.js (control changes)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Variant for two: no custard points are lost in a two-player game",
+     "state": "in",
+     "test": "rules-test.js third table: two diners",
+     "source": "BOOK",
+     "note": "rule sheet read again: with two players nobody loses points; no exception for the variant. Corrected."
+    },
+    {
+     "rule": "Variant for two: Twin Sticks on the third table, and whether it can win",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "sheet does not say; ours never uses them and never wins"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Dipping Bowl promo",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Dipping Bowl cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: rules-test.js x1 X1"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "The deck has 108 cards",
+     "state": "in",
+     "test": "rules-test.js x1 X1",
+     "source": "LIST",
+     "change": "four Dipping Bowl cards join it",
+     "kind": "adds"
+    },
+    {
+     "rule": "Deal, passing, three rounds, player counts 2-5",
+     "state": "in",
+     "test": "rules-test.js x1 X2",
+     "source": "FORUM",
+     "change": "no change found",
+     "kind": "exception"
+    },
+    {
+     "rule": "Cards score by their own set",
+     "state": "in",
+     "test": "rules-test.js x1 X3",
+     "source": "FORUM",
+     "change": "at round end a Dipping Bowl scores 4 if its owner has the most different card background colours on the table among all diners (diners without a bowl are compared too)",
+     "kind": "adds"
+    },
+    {
+     "rule": "Card colour has no meaning",
+     "state": "in",
+     "test": "rules-test.js x1 X3",
+     "source": "FORUM",
+     "change": "the background colour of each card now counts; the bowl's own colour counts too",
+     "kind": "adds"
+    },
+    {
+     "rule": "Custard Cups are kept to the end",
+     "state": "in",
+     "test": "rules-test.js x1 X6",
+     "source": "FORUM",
+     "change": "a Custard Cup counts as a colour only in the round it was played",
+     "kind": "exception"
+    },
+    {
+     "rule": "Ties are split (rolls, custard)",
+     "state": "ours",
+     "test": "rules-test.js x1 X4",
+     "source": "FORUM",
+     "change": "tie for most colours: every tied bowl scores 4",
+     "kind": "exception",
+     "note": "sources disagree and the promo sheet was not found; we follow the rules of the later stand-alone box"
+    },
+    {
+     "rule": "Each card scores",
+     "state": "ours",
+     "test": "rules-test.js x1 X5",
+     "source": "FORUM",
+     "change": "each of several bowls with one diner scores 4",
+     "kind": "exception",
+     "note": "sources disagree; we follow the later stand-alone box"
+    },
+    {
+     "rule": "Deck composition by card",
+     "state": "ours",
+     "test": "rules-test.js x1 X1",
+     "source": "FORUM",
+     "change": "all 4 bowls are shuffled in at every player count; no other set-up change",
+     "kind": "exception",
+     "note": "only the number of cards in the promo is public"
+    },
+    {
+     "rule": "Card colours",
+     "state": "ours",
+     "test": "rules-test.js x1 X3",
+     "source": "PHOTO",
+     "change": "colours: nigiri and Fire Paste yellow, rolls red, prawn purple, fish green, bun blue, sticks teal, custard pink, the bowl its own brown",
+     "kind": "adds",
+     "note": "base colours read from the card pictures on the published rule sheet (PHOTO); the bowl's own colour is our own (no picture read)"
+    },
+    {
+     "rule": "Printed variants",
+     "state": "ours",
+     "test": "rules-test.js x1 X7",
+     "source": "FORUM",
+     "change": "with the third table, its counter is compared like a diner's",
+     "kind": "combination",
+     "note": "no source found"
+    }
+   ]
+  }
+ ]
+}

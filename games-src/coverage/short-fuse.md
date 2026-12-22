@@ -165,86 +165,86 @@
 | Opening info token per player | exception: Still placed, chosen from the tokens left in the supply | in | game/x-test.js x1-4 |
 | A miss or the note card places a token | exception: If no token of that value is left, the value is said aloud and no token is placed | in | game/x-test.js x1-5 x1-6 |
 
-### Three pencil jobs (68-70) (2024, off by default): not started
+### Three pencil jobs (68-70) (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Job cards 68, 69, 70 | 3 | 0 | missing | BOOK |
-| Tracking sheet for job 68 (13 two-box rows) | 1 | 0 | missing | BOOK |
-| Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups) | 1 | 0 | missing | BOOK |
-| Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links) | 1 | 0 | missing | BOOK |
-| Pencil (players supply) | 1 | 0 | missing | BOOK |
+| Job cards 68, 69, 70 | 3 | 3 | in: test game/x-test.js x2-1 x2-8 x2-14 | BOOK |
+| Tracking sheet for job 68 (13 two-box rows) | 1 | 1 | in: our own grid, same counts; test game/x-test.js x2-1 x2-2 | BOOK |
+| Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups) | 1 | 1 | in: our own grid, same counts; test game/x-test.js x2-8 x2-11 | BOOK |
+| Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links) | 1 | 1 | in: our own map, same counts; test game/x-test.js x2-14 | BOOK |
+| Pencil (players supply) | 1 | 1 | in: the page ticks the boxes you choose; test game/x-test.js x2-3 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 68 set-up: wire mix | adds: 1 red, 4 yellow; a shared grid of 13 rows of two boxes (each blue value twice, two boxes for yellow pairs) | missing |  |
-| 68: a cut has no side effect | adds: After each cut pair, one box of that value must be ticked (cutter chooses which); a four-wire solo ticks both | missing |  |
-| 68: the dial moves only on misses | adds: A completed row forces its printed effect: 6 rows push the dial on one step, 6 pull it back one, 1 row does nothing | missing |  |
-| 68: the dial may not be turned past its start by the rewind card | replaces: Being pushed back past the starting space also loses (as does reaching the end) | missing |  |
-| 69 set-up: wire mix | adds: 1 red, 2 yellow; five rows of five boxes holding each blue pair once or twice and the yellow pair | missing |  |
-| Any value you hold may be cut | exception: 69: only a value that is the left-most unticked box of some row may be cut | missing |  |
-| 69: solo cut | exception: A four-wire solo ticks both boxes even if only one is open; at least one must be open | missing |  |
-| 69: finishing a row | adds: Makes one break cup usable; one cup is usable from the start | missing |  |
-| 69/70: you must act | adds: At the start of your turn you may spend a usable cup to pass and name the next player; with no legal cut and no cup the dial advances 1 | missing |  |
-| 70 set-up | adds: 1 red, 4 yellow; a map of 13 two-box nodes around a start square. After the opening tokens, the first player and the next two each draw one link from the start to a node | missing |  |
-| Any value you hold may be cut | exception: 70: only values written in a node linked to the start (directly or through finished nodes); order inside a node is free | missing |  |
-| 70: finishing a node | adds: The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link | missing |  |
-| 70: solo cut of four | exception: Both boxes of that value must be reachable | missing |  |
+| 68 set-up: wire mix | adds: 1 red, 4 yellow; a shared grid of 13 rows of two boxes (each blue value twice, two boxes for yellow pairs) | in | game/x-test.js x2-1 |
+| 68: a cut has no side effect | adds: After each cut pair, one box of that value must be ticked (cutter chooses which); a four-wire solo ticks both | in | game/x-test.js x2-3 x2-4 |
+| 68: the dial moves only on misses | adds: A completed row forces its printed effect: 6 rows push the dial on one step, 6 pull it back one, 1 row does nothing | in | game/x-test.js x2-2 x2-5 x2-6 |
+| 68: the dial may not be turned past its start by the rewind card | replaces: Being pushed back past the starting space also loses (as does reaching the end) | in | game/x-test.js x2-7 |
+| 69 set-up: wire mix | adds: 1 red, 2 yellow; five rows of five boxes holding each blue pair once or twice and the yellow pair | in | game/x-test.js x2-8 |
+| Any value you hold may be cut | exception: 69: only a value that is the left-most unticked box of some row may be cut | in | game/x-test.js x2-9 |
+| 69: solo cut | exception: A four-wire solo ticks both boxes even if only one is open; at least one must be open | in | game/x-test.js x2-10 |
+| 69: finishing a row | adds: Makes one break cup usable; one cup is usable from the start | in | game/x-test.js x2-11 |
+| 69/70: you must act | adds: At the start of your turn you may spend a usable cup to pass and name the next player; with no legal cut and no cup the dial advances 1 | in | game/x-test.js x2-12 x2-13 |
+| 70 set-up | adds: 1 red, 4 yellow; a map of 13 two-box nodes around a start square. After the opening tokens, the first player and the next two each draw one link from the start to a node | in | game/x-test.js x2-14 x2-15 |
+| Any value you hold may be cut | exception: 70: only values written in a node linked to the start (directly or through finished nodes); order inside a node is free | in | game/x-test.js x2-16 |
+| 70: finishing a node | adds: The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link | in | game/x-test.js x2-17 |
+| 70: solo cut of four | exception: Both boxes of that value must be reachable | in | game/x-test.js x2-18 |
 
-### Pair job for two (71) (2025, off by default): not started
+### Pair job for two (71) (2025, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Job card 71 | 1 | 0 | missing | BOOK |
-| Heart-shaped position tokens | 2 | 0 | missing | BOOK |
+| Job card 71 | 1 | 1 | in: test game/x-test.js x3-1 | BOOK |
+| Heart-shaped position tokens | 2 | 2 | in: test game/x-test.js x3-3 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 2 to 5 players | replaces: Exactly 2 players (two stands each) | missing |  |
-| Wire mix and deal | replaces: All blue, 1 red, 4 yellow; the yellows are dealt first, one face down to each stand | missing |  |
-| Set-up | adds: Each player puts their token beside one of their own stands | missing |  |
-| Equipment count equals player count | replaces: A real couple takes 1 or 2 cards picked by the digits of their years together (0 or a repeated digit: free choice of the second); others take 1 at random | missing |  |
-| Dual cut may target any teammate wire | exception: Only a wire on the partner stand that carries the partner token; your own matching wire may come from either stand | missing |  |
-| End of turn | adds: You may move your own token to your other stand, without any communication | missing |  |
-| Misses | adds: If you notice you cut on a stand without the token, the dial advances 1 | missing |  |
+| 2 to 5 players | replaces: Exactly 2 players (two stands each) | in | game/x-test.js x3-1 |
+| Wire mix and deal | replaces: All blue, 1 red, 4 yellow; the yellows are dealt first, one face down to each stand | in | game/x-test.js x3-2 |
+| Set-up | adds: Each player puts their token beside one of their own stands | in | game/x-test.js x3-3 |
+| Equipment count equals player count | replaces: A real couple takes 1 or 2 cards picked by the digits of their years together (0 or a repeated digit: free choice of the second); others take 1 at random | in: the second card is picked from the numbered base cards | game/x-test.js x3-4 x3-5 |
+| Dual cut may target any teammate wire | exception: Only a wire on the partner stand that carries the partner token; your own matching wire may come from either stand | in | game/x-test.js x3-6 x3-7 |
+| End of turn | adds: You may move your own token to your other stand, without any communication | in | game/x-test.js x3-8 |
+| Misses | adds: If you notice you cut on a stand without the token, the dial advances 1 | ours: the page does not let you point at a stand without the heart, so the slip and its fuse step cannot happen | game/x-test.js x3-6 |
 
 ### Big crowd job (12-30 players, print-and-play) (2025, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Instruction sheets (coordinator) | 1 | 0 | missing | BOOK |
-| Job card (printed once per table plus one) | 4 | 0 | missing | BOOK |
-| Value fuse cards, one per value 1-12 | 12 | 0 | missing | BOOK |
-| Two-value wire cards | 18 | 0 | missing | BOOK |
-| Shared dial with an end mark on both sides | 1 | 0 | missing | BOOK |
-| Small markers per table, one per value (players supply) | 12 | 0 | missing | BOOK |
+| Instruction sheets (coordinator) | 1 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Job card (printed once per table plus one) | 4 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Value fuse cards, one per value 1-12 | 12 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Two-value wire cards | 18 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Shared dial with an end mark on both sides | 1 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Small markers per table, one per value (players supply) | 12 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 2 to 5 players at one table | replaces: 12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together | missing |  |
-| Each table has its own dial | replaces: One shared dial starting at a printed start space; every miss at any table advances it | missing |  |
-| Set-up per table | exception: Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn | missing |  |
-| Equipment in play | adds: In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards | missing |  |
-| Card unlock | adds: A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice) | missing |  |
-| Two-value card effect | adds: Any time: move the shared dial one step, either way | missing |  |
-| Fuse card effect | adds: When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker | missing |  |
-| Cutting the second pair of a value | adds: At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1 | missing |  |
-| Difficulty | adds: First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table | missing |  |
-| Lose on red or dial end | replaces: No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on | missing |  |
-| Win/lose | replaces: Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor | missing |  |
+| 2 to 5 players at one table | replaces: 12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Each table has its own dial | replaces: One shared dial starting at a printed start space; every miss at any table advances it | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Set-up per table | exception: Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Equipment in play | adds: In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Card unlock | adds: A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice) | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Two-value card effect | adds: Any time: move the shared dial one step, either way | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Fuse card effect | adds: When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Cutting the second pair of a value | adds: At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Difficulty | adds: First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Lose on red or dial end | replaces: No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Win/lose | replaces: Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
 
-### Upright wires and end wires kit (2026, off by default): not started
+### Upright wires and end wires kit (2026, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Replacement upright wire tiles, blue | 48 | 0 | missing | BOOK |
-| Replacement upright wire tiles, red | 11 | 0 | missing | BOOK |
-| Replacement upright wire tiles, yellow | 11 | 0 | missing | BOOK |
-| End wires (one sorts as 0, one as 13) | 2 | 0 | missing | BOOK |
-| Draw bags (red, yellow, black) | 3 | 0 | missing | BOOK |
-| New job cards | 11 | 0 | missing | BOOK |
-| Rule and job booklet | 1 | 0 | missing | BOOK |
-| Score sheet | 1 | 0 | missing: one shop list only | LIST |
+| Replacement upright wire tiles, blue | 48 | 48 | in: the same 48 wires stand on the table when the kit is on; test game/x-test.js x5-1 x5-2 | BOOK |
+| Replacement upright wire tiles, red | 11 | 11 | in: as above; test game/x-test.js x5-2 | BOOK |
+| Replacement upright wire tiles, yellow | 11 | 11 | in: as above; test game/x-test.js x5-2 | BOOK |
+| End wires (one sorts as 0, one as 13) | 2 | 2 | in: test game/x-test.js x5-1 | BOOK |
+| Draw bags (red, yellow, black) | 3 | 0 | ours: the page mixes and deals; there is nothing to draw from by hand | BOOK |
+| New job cards | 11 | 0 | not public: the 11 kit jobs are on sealed cards, one row each below; searched the kit rule book, publisher pages, shops | BOOK |
+| Rule and job booklet | 1 | 0 | part: the public rules are on our own page (game/rules.js, page x5); the job part is not public | BOOK |
+| Score sheet | 1 | 0 | ours: the job list on the start page ticks what you have won | LIST |
 | Kit job 1 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
 | Kit job 2 of 11 (end wires must be a player's last cut) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
 | Kit job 3 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
@@ -259,18 +259,18 @@
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Wires sit in plastic stands | replaces: Tiles stand upright in a row on the table; "stand" means such a row (two rows for a two-stand player) | missing |  |
-| Mission reds/yellows are drawn from the face-down pile | adds: Bags hold the extra wires; they are mixed in the black bag before dealing | missing |  |
-| Sorting uses blue numbers and decimals | adds: End wires sort as 0 (far left) and 13 (far right) | missing |  |
-| Wire values: 1-12, red, yellow | adds: Once play starts both end wires share one value of their own and must be cut together | missing |  |
-| Jobs 1-66 (optional spice, level 1) | combination: End wires may be added; they act like blue, but a miss on one places no token: the holder just says it is an end wire | missing |  |
-| Jobs 1-66 (optional spice, level 2) | combination: As level 1, and naming a wrong value on an end wire explodes, like red | missing |  |
-| Some jobs | exception: Jobs with very special rules do not allow the added end wires (list not public) | missing |  |
-| Multi-wire probes | exception: May search for an end wire. Aimed with another value at only end and red wires: owner says end wire (level 1) or boom (level 2) | missing |  |
-| Note card (4) | exception: May not be used on an end wire | missing |  |
-| Sweep card (8) | exception: Asks only blue 1-12, never end wires | missing |  |
-| Damper card (9) | adds: Also prevents the explosion from a wrong call on an end wire (level 2 or jobs where that explodes) | missing |  |
-| Swap card (2) and hook card (11-11) | combination: Official answers for kit jobs 1, 3 and 4: end wires may be moved by them | missing |  |
-| Upright/lying wires (kit job 10) | exception: Probes only point at standing wires; moved wires keep their posture; vaporiser (10-10) cuts lying ones too | missing |  |
-| Two towers (kit job 11) | exception: Equipment cannot be used on tower wires | missing |  |
-| Order of play | adds: No need to finish jobs 1-66 before the kit jobs | missing |  |
+| Wires sit in plastic stands | replaces: Tiles stand upright in a row on the table; "stand" means such a row (two rows for a two-stand player) | in: look of the table, class "up" | game/x-test.js x5-1 x5-2 |
+| Mission reds/yellows are drawn from the face-down pile | adds: Bags hold the extra wires; they are mixed in the black bag before dealing | ours: the end wires go into the same shuffled pool as the reds and yellows; no bags to handle | game/x-test.js x5-1 |
+| Sorting uses blue numbers and decimals | adds: End wires sort as 0 (far left) and 13 (far right) | in | game/x-test.js x5-1 |
+| Wire values: 1-12, red, yellow | adds: Once play starts both end wires share one value of their own and must be cut together | in | game/x-test.js x5-3 |
+| Jobs 1-66 (optional spice, level 1) | combination: End wires may be added; they act like blue, but a miss on one places no token: the holder just says it is an end wire | in | game/x-test.js x5-4 |
+| Jobs 1-66 (optional spice, level 2) | combination: As level 1, and naming a wrong value on an end wire explodes, like red | in | game/x-test.js x5-5 |
+| Some jobs | exception: Jobs with very special rules do not allow the added end wires (list not public) | ours: which jobs is not public; ours: jobs whose own rule picks the number, turns wires round or changes what a token means (32 of 66) | game/x-test.js x5-6 |
+| Multi-wire probes | exception: May search for an end wire. Aimed with another value at only end and red wires: owner says end wire (level 1) or boom (level 2) | in | game/x-test.js x5-7 x5-8 |
+| Note card (4) | exception: May not be used on an end wire | in | game/x-test.js x5-9 |
+| Sweep card (8) | exception: Asks only blue 1-12, never end wires | in | game/x-test.js x5-10 |
+| Damper card (9) | adds: Also prevents the explosion from a wrong call on an end wire (level 2 or jobs where that explodes) | in | game/x-test.js x5-11 |
+| Swap card (2) and hook card (11-11) | combination: Official answers for kit jobs 1, 3 and 4: end wires may be moved by them | in: the official answer is for kit jobs; ours: the same in jobs 1 to 66 | game/x-test.js x5-12 |
+| Upright/lying wires (kit job 10) | exception: Probes only point at standing wires; moved wires keep their posture; vaporiser (10-10) cuts lying ones too | not public: only a hint about kit job 10; its set-up is on a sealed card |  |
+| Two towers (kit job 11) | exception: Equipment cannot be used on tower wires | not public: only a hint about kit job 11; its set-up is on a sealed card |  |
+| Order of play | adds: No need to finish jobs 1-66 before the kit jobs | in | logic-test.js R167 |

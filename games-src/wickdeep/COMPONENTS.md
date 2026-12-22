@@ -8,7 +8,7 @@ All content is original (names, card effects, monsters, maps, story). Counts and
 | Heroes | 4 | Wickwarden, Bellringer, Ratcatcher, Lamplighter | 4 starting classes |
 | Hand size | 10 / 10 / 9 / 11 | Wickwarden 10, Bellringer 10, Ratcatcher 9, Lamplighter 11 | same hand sizes [unverified exact pairing] |
 | HP curve (L1..L9) | high / medium / medium / low | 10..26, 8..20, 8..20, 6..14 | same three curves |
-| Ability cards per hero | 6 A + 2 B opening cards, level 1 and X, one or two per level 2-9 | 36 / 36 / 35 / 37 (144 total) | the published cards by function; one level-5 card per hero is missing in the public list |
+| Ability cards per hero | 6 A + 2 B opening cards, level 1 and X, one or two per level 2-9 | 36 / 36 / 35 / 37 (144 total) | the published cards by function; two public lists agree: one level-5 card per hero, none missing |
 | Initiative | 1..99 per card | the published numbers | same |
 | Summons | 0 for heroes | friends of the story only (Wren, Hobb, Ansel) | the four heroes have none |
 | Monster types | 13 | Mire Rat, Loom Spider, Saltknife, Ash Acolyte, Hush, Bell Bat, Ink Ooze, Chain Ghoul, Rat Mother, Tide Thrall, Tallow Wight, Drowned Monk, Quarry Ogre | same 13 by function, values per level (test/published.js) |
@@ -19,9 +19,10 @@ All content is original (names, card effects, monsters, maps, story). Counts and
 | Elements | 6 | Fire, Frost, Wind, Earth, Light, Dark | 6 elements, strong / waning / inert |
 | Conditions | 10 | Poison, Wound, Stuck, Disarm, Stun, Muddle, Hidden, Strong, Curse, Bless | identical set |
 | Perks | the published list per hero | modifier-deck changes | same |
-| Secret goals | 32 | 5 published kinds, 27 our own | battle goal deck, 1 check each |
+| Secret goals | 32 | the 32 published conditions, 1 check each (test/goals.test.js) | the same |
 | Items | 36 kinds, 52 cards | src/gear.js: head, body, legs, hand, small | same by function |
-| Scenarios | 25 | 4 acts, branching unlocks, 4 boss fights | 25-scenario campaign |
+| Adventures | 25 on the road (src/pub.js) + 34 extra ones of our own | foes, things, rules, goals, rewards, links as published; map shapes ours | 25-scenario campaign |
+| Town events | 22 on the road (src/pubevents.js) | published effects, own story | the same |
 | Map tiles | per scenario ASCII hex maps | rooms, doors, obstacles, traps, brine, rubble, coins, chests, exits | hex map tiles and overlays |
 | Goals used | kill all, boss, loot N chests, escape, reach, survive N rounds, destroy N objectives | same kinds of goals |
 | Level table | L0-7 | trap 2+L, coin 2,2,3,3,4,4,5,6, bonus XP 4+2L | identical formulas |

@@ -6,14 +6,15 @@ function dkHero3d(nm,cls){const k=String(nm||'').split(/[ ,]/)[0].toLowerCase();
 function dkPortrait(nm,cls){const k=String(nm||'').split(/[ ,]/)[0].toLowerCase();if(!DK_PORT.has(k))return '';return `<img class="${cls||''}" src="media/camp-${k}.webp" alt="" draggable="false" decoding="async">`}
 // ---------- coach: hints, warnings and the story layer. It only READS the game: every "what if" runs on a throw-away copy of G. ----------
 const PERSONA={Pip:['the Plucky','first through every door, rarely first out'],Morwen:['the Grudge-Keeper','never forgets a curse, and always pays it back'],Grub:['the Mercenary','helps anyone… for a price'],
-  Tansy:['the Lucky','trips over treasure wherever she goes'],Bodkin:['the Braggart','loud, proud and usually wrong'],Wrenna:['the Schemer','smiles sweetly and plans three turns ahead']};
+  Tansy:['the Lucky','trips over treasure wherever she goes'],Bodkin:['the Braggart','loud, proud and usually wrong'],Wrenna:['the Schemer','smiles sweetly and plans three turns ahead'],Hobb:['the Doorwarden','sells the tickets, and keeps you from the last door']};
 const BARKS={
   Pip:{curse:['Sorry! Not sorry.','It had to be someone.'],help:['Heroes stick together!'],refuse:['Maybe next time!'],boost:['Oops, did I do that?'],stab:['Just a little poke!'],steal:['Your problem now!']},
   Morwen:{curse:['Oh, you wanted to WIN that?','I keep a list. You’re on it.','Nothing personal. Well… a little personal.'],help:['Fine. But I’ll remember this.'],refuse:['Help you? I’d rather hug the Nerd.'],boost:['Let’s make this interesting.','A little extra for your friend there.'],stab:['That’s for last time.'],steal:['Here, have my problem.']},
   Grub:{curse:['Business is business.','Nobody paid me not to.'],help:['One treasure and my axe is yours.','Pleasure doing business.'],refuse:['Not for that price, friend.','Grub works for pay.'],boost:['Somebody paid me to say: surprise!'],stab:['Nothing personal. Just coin.'],steal:['This one’s on the house.']},
   Tansy:{curse:['Whoops! Clumsy me.','Luck of the draw!'],help:['Lucky for you I’m here!'],refuse:['Not feeling lucky today.'],boost:['Feeling lucky, monster?'],stab:['Butterfingers!'],steal:['Lucky you!']},
   Bodkin:{curse:['Behold my mighty curse!'],help:['Stand back, I’ll handle this!'],refuse:['Beneath me, frankly.'],boost:['Even the monster needs a hero. Me.'],stab:['A masterful stab, if I say so myself.'],steal:['Watch and learn!']},
-  Wrenna:{curse:['All part of the plan.','Did that hurt? Good.'],help:['Of course, darling. For now.'],refuse:['That doesn’t suit my plans.'],boost:['Just evening the odds.'],stab:['Shh. You didn’t see that.'],steal:['Exactly as planned.']}};
+  Wrenna:{curse:['All part of the plan.','Did that hurt? Good.'],help:['Of course, darling. For now.'],refuse:['That doesn’t suit my plans.'],boost:['Just evening the odds.'],stab:['Shh. You didn’t see that.'],steal:['Exactly as planned.']},
+  Hobb:{curse:['Mind the step.','I swept up after better heroes.'],help:['Only this once.'],refuse:['Not near that door.','I have my orders. From me.'],boost:['Nobody goes further. Thank you.'],stab:['Tickets, please.'],steal:['That is staff only.']}};
 function heroTitle(p){const x=PERSONA[p.nm];return x?`${p.nm} ${x[0]}`:p.nm}
 const isMe=i=>G&&i>=0&&G.mode!=='ai'&&P(i)&&P(i).human&&(G.mode!=='hot'||i===viewSeat())&&i===viewSeat();
 const nmY=i=>esc(P(i).nm)+(isMe(i)?' (you)':'');
@@ -207,7 +208,7 @@ function sinceHTML(me){if((typeof tutOn==='function'&&tutOn())||!UI.since||!G||G
   return `<div class="since"><b>While you waited</b><ul>${UI.since.slice(0,2).map(x=>`<li>${x.replace(/ ?<span class="muted">.*?<\/span>/g,'')}</li>`).join('')}</ul></div>`}
 // ---- learn as you play: one short idea, the first time it matters (only in a "teach me" game) ----
 const LESSONS={
-  setup:'<b>Goal:</b> reach level 10. Tap glowing cards.',
+  get setup(){return `<b>Goal:</b> reach level ${R.WIN}. Tap glowing cards.`},
   main:'<b>Kick open the door.</b>',
   win:'<b>You are stronger.</b> Press Fight.',
   lose:'<b>Monster is stronger.</b> Play a card or run.',

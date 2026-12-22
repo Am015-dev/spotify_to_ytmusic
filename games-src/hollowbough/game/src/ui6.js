@@ -36,6 +36,8 @@ function renderDrawers() {
   if (GX.open === 'rivald') renderRival();
 }
 // ---- start screen
+// the add-on boxes switched on at the title (remembered on this device)
+function boxesOn() { try { return JSON.parse(localStorage.getItem('hb_boxes') || '{}') || {}; } catch (e) { return {}; } }
 function renderStart() {
   const s = $('#start'); s.hidden = false; s.innerHTML = '';
   if (NET.on) { netStartScreen(s); return; }
@@ -54,7 +56,8 @@ function renderStart() {
       h('div.seg', h('span.lbl', 'Mode'), modes.map(m => h('button.chipb' + (mode === m[0] ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'mode', 'data-v': m[0], type: 'button' }, m[1]))),
       mode === 'vs' || mode === 'hot' ? seg('Players', 'np', [2, 3, 4]) : null,
       mode === 'vs' ? seg('Computer', 'level', ['easy', 'normal', 'hard']) : null,
-      mode === 'solo' ? seg('Rival', 'solo', [1, 2, 3], v => D.soloLevels[v - 1]) : null),
+      mode === 'solo' ? seg('Rival', 'solo', [1, 2, 3, 'run'], v => v === 'run' ? 'All three in a row' : D.soloLevels[v - 1]) : null),
+    ['vs', 'solo', 'hot', 'ai'].includes(mode) ? h('div.opts', h('div.seg', h('span.lbl', 'Extra box'), h('button.chipb' + (boxesOn().water ? '.on' : ''), { 'data-a': 'box', 'data-v': 'water', type: 'button', 'aria-pressed': boxesOn().water ? 'true' : 'false' }, 'High Water: ' + (boxesOn().water ? 'on' : 'off')))) : null,
     netBlock(),
     hasSave() ? h('button.btn', { 'data-a': 'loadsave', type: 'button' }, 'Continue saved game') : null);
   s.appendChild(h('div.skylogo', { 'aria-hidden': 'true' }, 'Hollowbough', h('small', 'Build a woodland city. Outlast the winter.')));
@@ -87,7 +90,7 @@ document.addEventListener('click', ev => {
     case 'cont': nextCard(); break;
     case 'reresult': if (G && G.phase === 'over' && !UI.cards.length) { UI.resultDone = true; queueOver(); } break;
     case 'take': takeDevice(); break;
-    case 'again': { if (campOn()) { const dd = UI.camp; UI.cards = []; GXC.play(dd.id); break; } const m = UI.mode, c = UI.cfg || {}; UI.cards = []; newGame(m, { np: c.np, level: c.level, solo: c.solo }); break; }
+    case 'again': { if (campOn()) { const dd = UI.camp; UI.cards = []; GXC.play(dd.id); break; } const m = UI.mode, c = UI.cfg || {}; UI.cards = []; newGame(m, { np: c.np, level: c.level, boxes: c.boxes, solo: c.run ? 'run' : c.solo, run: c.run ? runNext(c.run, !!(G && G.over && G.over.win)) : 0 }); break; }
     case 'menu': UI.camp = null; showStart(); break;
     case 'story': storyOpen(); break;
     case 'campfin': campFinish(); break;
@@ -96,6 +99,8 @@ document.addEventListener('click', ev => {
     case 'learn': tutStart(); break;
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
     case 'opt': { UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
+    case 'wsw': UI.wStream = d.v === 'stream'; snd('click', { vol: .4 }); render(); break;
+    case 'box': { const b = boxesOn(); b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;

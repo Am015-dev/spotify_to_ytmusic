@@ -7,9 +7,9 @@
 'use strict';
 const KK = g.KK || (typeof require === 'function' ? require('./engine.js') : null);
 const AI = KK.AI = KK.AI || {};
-const D = KK.DATA, NC = KK.NCARDS, key = KK.cardKey;
-const KEYS = D.types.map(t => t.id), KI = {}; KEYS.forEach((k, i) => KI[k] = i);
-const COPIES = D.types.map(t => t.copies);
+const D = KK.DATA, key = KK.cardKey;
+const KEYS = KK.TYPES.map(t => t.id), KI = {}; KEYS.forEach((k, i) => KI[k] = i);
+const COPIES = KK.TYPES.map(t => t.copies), NT = KEYS.length, COL = KK.COLOUR;
 const NIG = KK._.NIGIRI, ICON = { roll1: 1, roll2: 2, roll3: 3 };   // the engine's own table, so house rules reach the AI
 const TEMPURA_F = k => 5 * Math.floor(k / 2), SASHIMI_F = k => 10 * Math.floor(k / 3), DUMP_F = k => D.dumplingPts[Math.min(k, 5)];
 // tunable policy knobs (kept in one place so balance experiments can change a single lever)
@@ -25,11 +25,13 @@ function seedOf(G, seat, salt) {
 }
 function shuf(a, rng) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function tc(table) {
-  const c = { tempura: 0, sashimi: 0, dumpling: 0, icons: 0, u: 0, pud: 0, chop: 0, nig: 0, wb: 0 };
+  const c = { tempura: 0, sashimi: 0, dumpling: 0, icons: 0, u: 0, pud: 0, chop: 0, nig: 0, wb: 0, soy: 0, cols: {}, nc: 0 };
   let used = 0; const w = [];
   for (const e of table) { const k = key(e.id); if (NIG[k] && e.w >= 0) used++; }
   for (const e of table) {
     const k = key(e.id);
+    if (!c.cols[COL[k]]) { c.cols[COL[k]] = 1; c.nc++; }
+    if (k === 'soy') c.soy++;
     if (k === 'tempura') c.tempura++; else if (k === 'sashimi') c.sashimi++; else if (k === 'dumpling') c.dumpling++;
     else if (ICON[k]) c.icons += ICON[k]; else if (k === 'wasabi') c.u++; else if (k === 'pudding') c.pud++; else if (k === 'chop') c.chop++;
   }
@@ -50,18 +52,18 @@ const jit = (s, j) => 0.6 + 0.8 * (((s * 7 + j * 5 + 3) % 5) / 4);
 // ---------- what a seat knows ----------
 function makeCtx(G, seat) {
   const np = G.np, me = G.players[seat], L = me.hand.length;
-  const seen = new Array(12).fill(0), own = new Array(12).fill(0);
+  const seen = new Array(NT).fill(0), own = new Array(NT).fill(0);
   const sums = G.players.map(p => { const c = tc(p.table); for (const e of p.table) seen[KI[key(e.id)]]++; for (const id of p.pud) seen[KI[key(id)]]++; c.pud += p.pud.length; return c; });
   for (const id of G.discard) seen[KI[key(id)]]++;
   for (const id of me.hand) { const k = KI[key(id)]; seen[k]++; own[k]++; }
-  let nun = 0; const un = new Array(12);
-  for (let i = 0; i < 12; i++) { un[i] = Math.max(0, COPIES[i] - seen[i]); nun += un[i]; }
+  let nun = 0; const un = new Array(NT);
+  for (let i = 0; i < NT; i++) { un[i] = Math.max(0, (KEYS[i] === 'soy' && !G.soy ? 0 : COPIES[i]) - seen[i]); nun += un[i]; }
   let snew = 0; for (let k = 1; k <= Math.min(np - 1, L - 1); k++) snew += L - k;
   const sv = L > np ? (L - np) / (L - 1) * P.surv : 0;
   // pudding future per seat for the rest of the game
   const dealtLater = np * G.hand * (3 - G.round) + (np - 1) * L;
   const futPud = G.round === 3 && L <= 1 ? 0 : un[KI.pudding] * Math.min(1, dealtLater / Math.max(1, nun)) / np;
-  return { G, seat, np, L, round: G.round, un, nun: Math.max(1, nun), own, snew, sv, sums, me: sums[seat], futPud };
+  return { G, seat, np, pnp: KK.diners(G), L, round: G.round, un, nun: Math.max(1, nun), own, snew, sv, sums, me: sums[seat], futPud };
 }
 const lam = (c, ki, minusOwn) => P.contest * (c.un[ki] / c.nun * c.snew + Math.max(0, c.own[ki] - (minusOwn || 0)) * c.sv);
 const chopVal = (c, havingChop) => { const L = c.L; return L < 3 ? 0 : (P.chopBase + P.chopSlope * Math.min(L - 3, P.chopCap)); };
@@ -90,13 +92,24 @@ function pudMarg(c, S) {
       if (j === c.seat) { a.push(S.pud + fp); b.push(S.pud + fp + 1); }
       else { const v = sums[j].pud + fp * SC_M[s] * jit(s, j); a.push(v); b.push(v); }
     }
-    tot += SC_W[s] * (KK.puddingPoints(b, np)[c.seat] - KK.puddingPoints(a, np)[c.seat]);
+    tot += SC_W[s] * (KK.puddingPoints(b, c.pnp)[c.seat] - KK.puddingPoints(a, c.pnp)[c.seat]);
   }
   c.pm = tot; c.pmS = S.pud;
   return tot;
 }
 // expected marginal points of adding card key k to table summary S (S = {tempura,sashimi,dumpling,icons,u,pud,chop})
+// x1: the chance that a counter with `n` colours is (one of) the most colourful at the end of the round
+function mostCol(c, n) {
+  let best = 0; for (let j = 0; j < c.np; j++) if (j !== c.seat) best = Math.max(best, c.sums[j].nc);
+  const more = Math.min(3, (c.L - 1) * 0.35), room = m => Math.min(8, m + more * (1 - m / 9));
+  return 1 / (1 + Math.exp(-1.6 * (room(n) - room(best) + 0.2)));
+}
 function value(c, S, k) {
+  if (!c.G.soy) return base(c, S, k);
+  const n = S.nc + (S.cols[COL[k]] ? 0 : 1), now = mostCol(c, S.nc), then = mostCol(c, n);
+  return (k === 'soy' ? D.x1.pts * then : base(c, S, k)) + D.x1.pts * S.soy * (then - now);
+}
+function base(c, S, k) {
   const cap = c.L - 1, ki = KI[k];
   switch (k) {
     case 'tempura': return poissonExp(TEMPURA_F, S.tempura, lam(c, ki, 1), cap);
@@ -123,6 +136,8 @@ function wasabiGain(c, u) { const n = nigInfo(c, -1); return pAtLeast(n.tot, u +
 function wasabiFuture(c, u, minusKi) { const n = nigInfo(c, minusKi); return 2 * pAtLeast(n.tot, u + 1) * Math.max(0.5, n.vbar + (u === 0 ? 0.3 : -0.15 * u)); }
 function addCard(S, k) {
   const o = Object.assign({}, S);
+  if (!S.cols[COL[k]]) { o.cols = Object.assign({}, S.cols); o.cols[COL[k]] = 1; o.nc++; }
+  if (k === 'soy') o.soy++;
   if (k === 'tempura' || k === 'sashimi' || k === 'dumpling') o[k]++; else if (ICON[k]) o.icons += ICON[k];
   else if (k === 'wasabi') o.u++; else if (NIG[k]) { if (o.u > 0) o.u--; } else if (k === 'pudding') o.pud++; else if (k === 'chop') o.chop++;
   return o;
@@ -164,7 +179,7 @@ function easyPick(G, seat) {
       case 'dumpling': v = DUMP_F(t.dumpling + 1) - DUMP_F(t.dumpling) + 0.5; break;
       case 'roll1': v = 1.2; break; case 'roll2': v = 2.2; break; case 'roll3': v = 3.2; break;
       case 'salmon': case 'squid': case 'egg': v = NIG[k] * (t.u > 0 ? 3 : 1); break;
-      case 'wasabi': v = 2.2; break; case 'chop': v = 1.2; break; case 'pudding': v = 2; break;
+      case 'soy': v = 2; break; case 'wasabi': v = 2.2; break; case 'chop': v = 1.2; break; case 'pudding': v = 2; break;
     }
     return v + (rng() - 0.5) * 2.4;
   });
@@ -193,15 +208,15 @@ function knownHands(G, seat) {
   return out;
 }
 function simBase(G) {
-  return { np: G.np, alt: G.alt, round: G.round, turn: G.turn, hand: G.hand, phase: 'pick', rng: 1, nolog: true, sim: true, log: [], logN: 0, evN: 0, events: [], used: {}, hist: [], rs: [], deck: [], discard: G.discard.slice() };
+  return { np: G.np, soy: G.soy, alt: G.alt, round: G.round, turn: G.turn, hand: G.hand, phase: 'pick', rng: 1, nolog: true, sim: true, log: [], logN: 0, evN: 0, events: [], used: {}, hist: [], rs: [], deck: [], discard: G.discard.slice() };
 }
 function buildWorld(G, seat, rng, known) {
-  const W = simBase(G), np = G.np, taken = new Uint8Array(NC);
+  const W = simBase(G), np = G.np, taken = new Uint8Array(KK.NALL);
   const mark = id => { taken[id] = 1; };
   for (const p of G.players) { p.table.forEach(e => mark(e.id)); p.pud.forEach(mark); }
   G.discard.forEach(mark); G.players[seat].hand.forEach(mark);
   known.forEach(h => h && h.forEach(mark));
-  const pool = []; for (let i = 0; i < NC; i++) if (!taken[i]) pool.push(i);
+  const pool = []; for (let i = 0; i < KK.deckSize(G); i++) if (!taken[i]) pool.push(i);
   shuf(pool, rng); let k = 0;
   W.players = G.players.map((p, j) => ({ seat: j, name: '', hand: j === seat ? p.hand.slice() : known[j] ? known[j].slice() : pool.slice(k, (k += p.hand.length)), table: p.table.map(e => ({ id: e.id, w: e.w })), pud: p.pud.slice(), pick: null, picked: false, mem: [] }));
   return W;

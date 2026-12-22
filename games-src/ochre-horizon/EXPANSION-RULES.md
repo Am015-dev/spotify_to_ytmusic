@@ -173,7 +173,7 @@ a02 7 e: req 5 fl -> +1 mc per city in play; 1
 a03 13 e zoh: Z1, fl 3 on one zoh card
 a04 10 a zoh sci: req 3 sci -> draw 2; 2
 a05 22 a jov spc: req 3 sci -> T2 or Z2; fl>any 2; 1
-a06 11 e spc: Z1; take up to 4 mc from a player with a zoh tag
+a06 11 e spc: Z1; remove up to 4 mc from a player with a zoh tag (both lists)
 a07 8 a zoh: P mc+2; 1 resource>any zoh card
 a08 15 a cit spc: req 4 sci -> P en-1 ti+1, city on the dawn space; 3
 a09 11 l spc zoh pow: act: +fl here / spend 1: P en+1
@@ -204,7 +204,7 @@ a33 7 a: req zoh ear jov -> draw 2; 1
 a34 16 e spc: req Z10 or less -> Z2
 a35 9 a ear sci: discard 1, draw 3; each rival draws 1; 1
 a36 22 l cit zoh: req 2 sci -> P mc+2, city on cloud space; act: fl 2 on any zoh card; 1 per 3 fl
-a37 12 l zoh ani: req Z12 -> act: +ani; 1 per ani
+a37 12 l zoh ani: req Z12 and spend 1 floater from any card of mine -> act: +ani; 1 per ani
 a38 6 l zoh mic: req Z6 -> act: +mic here / spend any mic: 3 mc each
 a39 21 a zoh spc: Z1, P mc+1 per zoh tag (this too)
 a40 8 a ear: req TR 25 -> P mc+4
@@ -233,55 +233,55 @@ o25: T3, pay 5 | o26: P mc+1 st+1 ti+1 | o27: 30 mc, P mc-2 | o28 bld: P ht+3, 3
 o32 wld: P mc+1, draw 3 | o33: play a hand card for 25 mc less | o34 plt mic: P pl+1, play a hand card ignoring planet requirements | o35 plt: green (with O), draw 2 plt
 
 ## x5: 49 projects, 5 companies
-c01 11 a: req 3 fl -> P mc+2, fl>any 2; 1
-c02 0 e: lose 1 fl; take 5 mc from a player
-c03 15 l: fl>any 2; act: +1 fl here / spend 1: 2 ti / 3 en / 4 ht
-c04 13 a: P mc+1 per untagged card (this too); 1
-c05 5 e ear: req 2 ear -> next card -16; -1
-c06 10 a spc pow: req 4 sci -> P en+4
-c07 10 l sci: trades cost 1 less resource; 1
-c08 43 a spc ear: P ti+3; 4
-c09 21 a sci plt ani mic: P pl+1 per own outpost; ani 1 and mic 2 on other cards; 1
-c10 3 a: P mc+1 per 3 fl I have
-c11 2 e sci: fl>another 2
-c12 7 l sci: act: fl>another 1
-c13 15 a spc: P mc+1 per jov tag in all play; 1
-c14 3 a ear: req 2 ear -> P mc+2, 4 mc; -1
-c15 23 a spc: settle, sea
-c16 11 e spc: req 2 jov -> 12 ht, remove up to 2 pl from a player
-c17 12 e spc ear: settle
-c18 20 l jov: req 1 jov -> TR 1, fl>any 2; act: ti 1: +2 fl here; 1 per 2
-c19 9 l jov: req 3 sci -> act: fl 1 on a jov card / 1 mc per fl here (max 4); 1
-c20 4 a ear ear: req 3 ear -> P mc+2
-c21 19 a ear spc: P mc+5 or pl+2
-c22 11 a ear: P ti+1 per 2 ear tags (this too)
-c23 1 e ear: one tile marker +1, another -1
-c24 12 l ani bld: req 2 cities in play -> +1 ani per ear tag played; act: 1 mc per ani here; 1
-c25 20 a spc: P ti+1, settle
-c26 5 a spc: P mc-2, settle
-c27 11 a sci: 1 mc per city in play and per outpost in play; 1
-c28 25 a jov spc: TR 2, fl 2 on a jov card; 1
-c29 13 a spc: req 1 outpost at most -> P mc-2, settle; 2
-c30 0 a: take all my settler bonuses
-c31 8 a: req 4 sci -> P mc+1 per outpost in play; 1
-c32 17 l jov sci: req 3 sci -> draw 2; act: +fl here / spend 1: draw 1; 2
-c33 10 l ear: act: P mc-1: camp cube here; 1 per cube
-c34 20 a spc sci: settle (even where I have one), draw 2
-c35 4 l spc: trades cost 1 less
-c36 18 l spc ear: req 2 ear -> +1 fleet; all my cards -1; 2
-c37 9 e spc sci: draw 1 per 3 sci tags (this too); 1
-c38 23 a spc: P ht+5
-c39 22 a cit bld: req 1 outpost -> P en-1 mc+4, city, +1 fleet
-c40 27 a spc: req 1 outpost -> settle (even where I have one), +1 fleet; 1 per 2 outposts in play
-c41 10 l bld: P mc+2; draw 1 per card costing 20+ that I play
-c42 5 l ani: req T-6 -> a rival loses 1 plant production; act: +ani; 1 per 2
-c43 21 l jov: act: ti 1: +2 fl here / spend 2: TR 1; 2
-c44 18 l jov: fl 2 on a jov card; act: spend 1 fl here: trade free; 1
-c45 23 l jov spc: act: fl 2 on a jov card / spend any fl here for that many ti; 1
-c46 6 l: before trading, marker may go +1
-c47 18 l spc: same, and settle
-c48 6 a mic: req 1 own city and 1 outpost -> P pl+1, mic 2 on another
-c49 14 l sci: req 5 sci -> spc cards -4; 2
+k01 11 a: req 3 fl -> P mc+2, fl>any 2; 1
+k02 0 e: lose 1 fl; take 5 mc from a player
+k03 15 l: fl>any 2; act: +1 fl here / spend 1: 2 ti / 3 en / 4 ht
+k04 13 a: P mc+1 per untagged card (this too); 1
+k05 5 e ear: req 2 ear -> next card -16; -1
+k06 10 a spc pow: req 4 sci -> P en+4
+k07 10 l sci: trades cost 1 less resource; 1
+k08 43 a spc ear: P ti+3; 4
+k09 21 a sci plt ani mic: P pl+1 per own outpost; ani 1 and mic 2 on other cards; 1
+k10 3 a: P mc+1 per 3 fl I have
+k11 2 e sci: fl>another 2
+k12 7 l sci: act: fl>another 1
+k13 15 a spc: P mc+1 per jov tag in all play; 1
+k14 3 a ear: req 2 ear -> P mc+2, 4 mc; -1
+k15 23 a spc: settle, sea
+k16 11 e spc: req 2 jov -> 12 ht, remove up to 2 pl from a player
+k17 12 e spc ear: settle
+k18 20 l jov: req 1 jov -> TR 1, fl>any 2; act: ti 1: +2 fl here; 1 per 2
+k19 9 l jov: req 3 sci -> act: fl 1 on a jov card / 1 mc per fl here (max 4); 1
+k20 4 a ear ear: req 3 ear -> P mc+2
+k21 19 a ear spc: P mc+5 or pl+2
+k22 11 a ear: P ti+1 per 2 ear tags (this too)
+k23 1 e ear: one tile marker +1, another -1
+k24 12 l ani bld: req 2 cities in play -> +1 ani per ear tag played; act: 1 mc per ani here; 1
+k25 20 a spc: P ti+1, settle
+k26 5 a spc: P mc-2, settle
+k27 11 a sci: 1 mc per city in play and per outpost in play; 1
+k28 25 a jov spc: TR 2, fl 2 on a jov card; 1
+k29 13 a spc: req 1 outpost at most -> P mc-2, settle; 2
+k30 0 a: take all my settler bonuses
+k31 8 a: req 4 sci -> P mc+1 per outpost in play; 1
+k32 17 l jov sci: req 3 sci -> draw 2; act: +fl here / spend 1: draw 1; 2
+k33 10 l ear: act: P mc-1: camp cube here; 1 per cube
+k34 20 a spc sci: settle (even where I have one), draw 2
+k35 4 l spc: trades cost 1 less
+k36 18 l spc ear: req 2 ear -> +1 fleet; all my cards -1; 2
+k37 9 e spc sci: draw 1 per 3 sci tags (this too); 1
+k38 23 a spc: P ht+5
+k39 22 a cit bld: req 1 outpost -> P en-1 mc+4, city, +1 fleet
+k40 27 a spc: req 1 outpost -> settle (even where I have one), +1 fleet; 1 per 2 outposts in play
+k41 10 l bld: P mc+2; draw 1 per card costing 20+ that I play
+k42 5 l ani: req T-6 -> a rival loses 1 plant production; act: +ani; 1 per 2
+k43 21 l jov: act: ti 1: +2 fl here / spend 2: TR 1; 2
+k44 18 l jov: fl 2 on a jov card; act: fl 1 on a jov card / spend 1 fl here: trade free; 1
+k45 23 l jov spc: act: fl 2 on a jov card / spend any fl here for that many ti; 1
+k46 6 l: before trading, marker may go +1
+k47 18 l spc: same, and settle
+k48 6 a mic: req 1 own city and 1 outpost -> P pl+1, mic 2 on another
+k49 14 l sci: req 5 sci -> spc cards -4; 2
 Companies: cf1 40: first action add an extra outpost tile of my choice; P mc+1 for each new tag kind I get (not events). cf2 45 ani: P mc+2; +1 ani here per ani/plt tag; 1 per 2.
 cf3 50: P mc+5, 5 ti; buying a card costs 5. cf4 45: first action settle; P mc+1 for every outpost anyone builds. cf5 48 jov: act: fl>any 1; floaters here pay 2 heat each.
 

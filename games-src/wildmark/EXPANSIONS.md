@@ -48,14 +48,15 @@ Parts: 45 tiles (15 keystones), 5 starting triads, 35 animals (7 each), 15 acorn
 Bear E: 3 per bear beside no other bear and beside a free space. F: 12 per group of 3+ that touches all four other animals. G: pairs (exactly 2) with at least one on forest: 5 12 20 29.
 Elk E: half ring of exactly 3 (alone, in no larger group): 1 2 3+ = 10 21 33. F: triangle of 3 = 13, minus 1 per animal beside it. G: shapes of 1 2 3 4 as card B with at least one on meadow: 3 6 10 14.
 Salmon E: zig-zag run: 1 to 6+ = 2 5 9 13 17 21. F: run 1 to 7+ = 1 3 7 10 13 17 22, plus 1 per bear beside it. G: run 1 to 5+ = 2 4 7 10 14, plus 1 per salmon on river.
-Hawk E: 7 per pair that see only each other, not beside each other. F: hawks that see a fox over a gap: 1 to 7+ = 2 5 8 10 15 18 25 (first animal on the line counts only if it is a hawk or fox). G: pairs with 3+ lands on
+Hawk E: 7 per pair that see only each other, not beside each other. F: hawks that see a fox over a gap: 1 to 7+ = 2 5 8 10 16 18 25 (first animal on the line counts only if it is a hawk or fox). G: pairs with 3+ lands on
 the tiles between them: 7 14 22 30.
 Fox E: six animals around it 4, four or five 2. F: exactly two kinds around it (foxes count): the card says 4, the text of the book 3; we use the card. G: lands touching the edges of its tile: 1 each.
 ### The 12 waymark cards of each land
 A, B, C: 1 per animal of one kind on that land. D: 1 per animal of the two other kinds. E: 1 per different animal in the largest group of the land. F: 3 per two keystones of the land with an animal.
 G: 1 per group of the land. H: 2 per group of 2+. I: the two largest groups count together. J: the largest group counts 2 more. K: 6 minus the number of groups. L: 3.
 Which animals: peak hawk, bear, elk (all seen). Forest bear, elk, fox (seen). Meadow elk, ?, salmon. Marsh fox, salmon, ?. River salmon, ?, ?. The seen ones are always the three animals of that land's keystones in the base
-box, each animal once in B and once in C; that leaves one way only: meadow B fox, marsh C hawk, river B hawk, C bear.
+box, each animal once in B and once in C; that leaves one way only: meadow B fox, marsh C hawk, river B hawk, C bear. D was seen for peak only (the two kinds that are left);
+the other four D cards follow it. So 8 of the 60 cards are worked out, not seen.
 ### The 45 tiles
 Seen: 5 of the keystones with three lands, about ten others in part. No public list exists. The counts allow one plain set: 20 tiles split 4 to 2 (every ordered pair of lands), 10 with three lands (every trio),
 10 keystones with three lands (every trio), 5 with one land. We use that; the animals we could not read are ours, always animals that live in one of the tile's lands.

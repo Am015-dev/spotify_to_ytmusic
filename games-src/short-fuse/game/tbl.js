@@ -5,7 +5,7 @@
 const TBL={fxq:[],lay:null,sig:'',ann:null,drag:null,sayT:0,ghostSig:'',tray:'',lastG:null,vsig:''};
 const TOKC={n:'b',y:'y',p:'p',c:'c',f:'f'};
 function tokInfo(t){if(!t)return null;if(t.t==='n')return t.v==='Y'?{c:'y',s:'Y'}:{c:'b',s:String(t.v),sp:t.sp};if(t.t==='y')return {c:'y',s:'Y'};
-  if(t.t==='p')return {c:'p',s:t.v==='e'?'E':'O'};if(t.t==='c')return {c:'c',s:'×'+t.v};if(t.t==='f')return {c:'f',s:'≠'+(t.v==='Y'?'Y':t.v)};return null}
+  if(t.t==='w')return {c:'e',s:'E'};if(t.t==='p')return {c:'p',s:t.v==='e'?'E':'O'};if(t.t==='c')return {c:'c',s:'×'+t.v};if(t.t==='f')return {c:'f',s:'≠'+(t.v==='Y'?'Y':t.v)};return null}
 // ---------- what glows ----------
 // returns {u:Map(uid -> kind), plates:Set(seat), solo:Set(value)}; kinds: val (a number I can say), solo (a solo cut), tgt (a wire to point at), opt (an answer), flip (my face-down wire), rev (reveal)
 function glowInfo(V){const g={u:new Map(),plates:new Set()};
@@ -40,10 +40,10 @@ function glowInfo(V){const g={u:new Map(),plates:new Set()};
   if(L.other.some(m=>m.a==='reveal'))for(const m of mineSlots)if(!m.x.cut)add(m.x.u,'rev');
   return g}
 // ---------- tiles ----------
-function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c==='r'?'r':x.c==='y'?'y':'b'):'';
+function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c==='r'?'r':x.c==='y'?'y':x.c==='e'?'e':'b'):'';
   const gk=g.u.get(x.u);let cls='tile '+(mine?'mine':'crew')+(known?' known '+col:' back')+(x.cut?' cut':'')+(x.flip?' flip':'')+(x.x?' xw':'')+(gk&&gk!=='sel'?' glow g-'+gk:'')+(gk==='sel'?' sel':'')+(TBL.hot&&TBL.hot.has(x.u)?' just':'')+(TBL.chg&&TBL.chg.has(x.u)?' chg':'');
-  const face=known?(x.c==='r'?'R':x.c==='y'?'Y':String(x.v)):(mine&&!x.cut?'?':'');
-  const small=known&&x.c!=='b'&&x.s!=null?`<small>${esc(String(x.s))}</small>`:'';
+  const face=known?(x.c==='r'?'R':x.c==='y'?'Y':x.c==='e'?'E':String(x.v)):(mine&&!x.cut?'?':'');
+  const small=known&&x.c!=='b'&&x.s!=null?`<small>${x.c==='e'?'end':esc(String(x.s))}</small>`:'';
   const toks=(x.tok||[]).map(tokInfo).filter(Boolean).slice(0,2).map(t=>`<i class="coin c-${t.c}${t.sp?' said':''}">${esc(t.s)}</i>`).join('');
   const not=(x.not||[]).length?`<em class="nt">≠${esc((x.not||[]).slice(0,3).map(VNm).map(s=>s==='yellow'?'Y':s).join(','))}</em>`:'';
   const lab=(mine?'Your wire ':(who?who+'\u2019s wire ':'Wire '))+LET(k)+(known&&x.v!=null&&(mine||x.cut)?', '+VNm(x.v):'')+(x.cut?', cut':'');
@@ -53,7 +53,7 @@ function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c=
 function sideHTML(st){if(!st.side||!st.side.length)return '';return `<span class="side">${st.side.map(t=>`<i class="coin c-${t.mean==='red'?'r':t.t==='y'||t.v==='Y'?'y':'b'}${t.mean==='none'?' no':''}"${t.mean==='red'?` title="Red ${t.v}.5 is on this stand"`:''}>${t.v==='Y'?'Y':esc(t.v)}</i>`).join('')}</span>`}
 // review R1 (row 4): every stand is its own framed rack; a seat with two stands labels them "Stand 1" / "Stand 2"; a stand that wraps onto
 // more rows shows a return arrow from the end of row 1 to the start of row 2, so it reads as ONE stand, low to high like a line of text
-function standHTML(V,st,mine,g,lab,who){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g,who)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
+function standHTML(V,st,mine,g,lab,who){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${xHeart(V,st)}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g,who)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
 function standsHTML(V,sts,mine,g,who){return sts.map((st,j)=>standHTML(V,st,mine,g,sts.length>1?'Stand '+(j+1):'',who)).join('')}
 function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.oxygen?`<u class="ox">O₂${q.ox}</u>`:'';const con=q.con&&!V.ms.mole?`<u class="cn${q.conDown?' dn':''}">${esc(q.con)}</u>`:'';
   const gl=g.plates.has(q.i);const star=q.i===G.captain?'<span class="star" title="Foreman">★</span>':'';
@@ -62,7 +62,7 @@ function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.
   return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${campFace(q)||(q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:'')}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em${q.nUncut===1?' class="one"':''}>${q.nUncut}</em>${mine?'':plateHolds(V,q.i)}${tool}${con}${ox}</${tag}>`}
 // a miss proves its speaker holds that number: a public fact, shown until one of that number is cut on their stands
 function plateHolds(V,s){const cut=v=>V.stands.reduce((n,st)=>n+(st.owner===s?st.slots.filter(x=>x.cut&&x.v===v).length:0),0);
-  const vs=[...new Set(V.hist.filter(h=>h.seat===s&&h.kind==='dual'&&!h.ok&&h.v!=null&&cut(h.v)<=(h.done||0)).map(h=>h.v))];return vs.length?`<u class="hld">holds ${vs.map(v=>v==='Y'?'yellow':esc(v)).join(', ')}</u>`:''}
+  const vs=[...new Set(V.hist.filter(h=>h.seat===s&&h.kind==='dual'&&!h.ok&&h.v!=null&&cut(h.v)<=(h.done||0)).map(h=>h.v))];return vs.length?`<u class="hld">holds ${vs.map(v=>v==='Y'?'yellow':v==='E'?'an end wire':esc(v)).join(', ')}</u>`:''}
 function crewOrder(V){const me=V.seat>=0?V.seat:kitMe();const o=[];for(let j=1;j<G.np;j++)o.push(G.pos.indexOf((posOf(me)+j)%G.np));return V.seat>=0?o:(function(){const a=[];for(let p=0;p<G.np;p++)a.push(G.pos.indexOf(p));return a})()}
 // ---------- the fuse ----------
 function fuseTotal(){if(G.dial==null)return G.ms.robotFuse?12:0;const M=MISSIONS[G.mission];let st=M.dial==='players'?G.np:M.dial==='players+1'?Math.min(DIAL_MAX,G.np+1):M.dial;if(G.twist&&G.twist.id==='short-fuse')st-=G.twist.param||1;st=Math.max(1,st);UI.fuseMax=Math.max(UI.fuseMax||0,st,G.dial);if(UI.fuseG!==G.seed+':'+G.mission){UI.fuseG=G.seed+':'+G.mission;UI.fuseMax=Math.max(st,G.dial)}return UI.fuseMax}
@@ -93,13 +93,13 @@ function gearHTML(V){let h='';
   if(ms.oxygen)h+=`<div class="jc ox" data-gx="missiond" role="button" tabindex="0" aria-label="Oxygen">${ico('bubble')}<b>${ms.oxygen.res}</b></div>`;
   if(ms.bunker)h+=`<div class="jc bk" data-gx="missiond" role="button" tabindex="0" aria-label="Bunker floor">${ico('map')}<b>${(ms.bunker.f||0)+1}</b></div>`;
   const M=V.markers||{};if(!V.validOff&&((M.red||[]).length||(M.yel||[]).length))h+=`<div class="jc mk" data-gx="missiond" role="button" tabindex="0" aria-label="Where the red and yellow wires hide">${(M.red||[]).length?'<b class="mkl">Red</b>':''}${(M.red||[]).map(s=>`<i class="mkr r">${esc(s)}</i>`).join('')}${(M.yel||[]).length?'<b class="mkl">Yellow</b>':''}${(M.yel||[]).map(s=>`<i class="mkr y">${esc(s)}</i>`).join('')}</div>`;
-  return h}
+  return h+xSheet(V)}
 // ---------- the tray: answers that are not wires ----------
 function shortOpt(l){let s=String(l||'');s=s.replace(/^Take /,'').replace(/ - .*$/,'').replace(/\s*\(.*\)\s*$/,'');const w=s.split(/\s+/);return w.length>6?w.slice(0,6).join(' ')+'…':s}
 function chipLabelOpt(o,q){const d=o.d||{};let m=/hold no (\w+)/.exec(o.l||'');if(m)return 'No '+m[1];m=/^Give token (\w+) to (.+)$/.exec(o.l||'');if(m)return m[1]+' to '+m[2];m=/^(?:Token|Take|Lay a token for|Place)\s+(\w+)$/.exec(o.l||'');if(m)return m[1];if(q.kind==='draftCon'&&d.c&&CONSTRAINTS[d.c])return d.c+' '+CONSTRAINTS[d.c].n;return shortOpt(nice(o.l,UI.V))}
 function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||passTo()>=0)return items;const sel=UI.sel;const L=V.legal;
   const grp=(moves,off)=>{const gs={};for(const m of moves){const k=moveKey(m);(gs[k]=gs[k]||[]).push(m)}return Object.keys(gs).map(k=>({k,ms:gs[k],off}))};
-  if(V.q&&V.q.who===me&&V.q.opts){const q=V.q;if(q.kind==='designate')return items;
+  if(V.q&&V.q.who===me&&V.q.opts){const q=V.q;if(q.kind==='designate'||X_ONSHEET[q.kind])return items;
     q.opts.forEach((o,i)=>{const d=o.d||{};if(d.u!=null||(d.st!=null&&d.k!=null))return;items.push({t:'q',i,label:chipLabelOpt(o,q)})});return items}
   if(sel&&sel.mode==='choose'){const step=nextStep(sel);const rem=selRemaining(sel);const m0=sel.opts[0];
     if(step&&step.key&&!(step.key==='who'||step.key==='to'||step.key==='next')){const vals=[...new Set(rem.map(m=>JSON.stringify(m[step.key])))].map(x=>JSON.parse(x));vals.forEach(v=>items.push({t:'param',key:step.key,v,label:paramLabel(step.key,v,m0,V)}))}
@@ -110,7 +110,7 @@ function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||
   if(sel&&sel.mode==='flipown'){items.push({t:'cancel',label:'✕',mine:1});return items}
   if(L&&decider()===me){
     for(const m of L.special)items.push({t:'multi',kind:m.kind,n:m.tg.length,label:multiName(m.kind)});
-    for(const g of grp(L.other.filter(m=>m.a!=='reveal'&&m.a!=='eq'&&!(noGear()&&m.a==='item')),false))items.push({t:'grp',k:g.k,label:keyName(g.ms[0])});
+    for(const g of grp(L.other.filter(m=>m.a!=='reveal'&&m.a!=='eq'&&m.a!=='cup'&&!(noGear()&&m.a==='item')),false))items.push({t:'grp',k:g.k,label:keyName(g.ms[0])});
     const T=L.tools;const toolOn=t=>sel&&sel.tool===t;
     for(const t of ['dd','pt3','eq3','eq5'])if(T[t])items.push({t:'tool',tool:t,on:toolOn(t),label:toolName(t),mine:1});
     for(const t of ['pt10','eq10'])if(T[t])items.push({t:'two',tool:t,on:sel&&sel.two===t,label:toolName(t),mine:1});
@@ -160,7 +160,7 @@ function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!
   set('fuse',fuseHTML(),fuseHTML());set('cutc',cutCountHTML(V));set('track',trackHTML(V));set('clk',clockHTML(V));
   set('gear',gearHTML(V));set('crew',crew+'<div class="mcue" aria-hidden="true"><span>&#9662; more wires below</span></div>');set('mine',mine);
   const trh=trayHTML(V,items,false);const tr=set('tray',trh);tr.classList.toggle('on',trh.length>0);
-  tb.classList.toggle('over',!!G.over);tb.classList.toggle('mineon',!!mine);tb.classList.toggle('dng',G.dial!=null&&G.dial<=1&&!G.over);
+  tb.classList.toggle('over',!!G.over);tb.classList.toggle('up',!!G.up);tb.classList.toggle('mineon',!!mine);tb.classList.toggle('dng',G.dial!=null&&G.dial<=1&&!G.over);
   setSay(sayText(V));
   renderOverlays(V);
   layoutTable();flushFx();placeGhost(V);
@@ -271,12 +271,12 @@ function renderOverlays(V){const ov=document.getElementById('over'),cv=document.
   else{ov.hidden=true;ov._s=''}}
 function paintHTML(h){return h}
 // pacing: a coach tip for the first jobs, and a clean-job goal (few misses) that gives every job a second thing to aim for
-const JOBTIP={67:'A red coin 2 is red 2.5: it sits between the 2s and the 3s of that stand.',2:'Yellows match only yellow. Guess a yellow only if you hold one.',
+const JOBTIP={71:'You may only point at the stand with the heart.',68:'The fuse must not go back past its start: burn a step first.',69:'Look which rows your numbers would open next.',70:'Link pairs that you and the crew hold or have shown.',67:'A red coin 2 is red 2.5: it sits between the 2s and the 3s of that stand.',2:'Yellows match only yellow. Guess a yellow only if you hold one.',
   3:'One red is in play. Point only where a token or count is sure.',4:'Big job: cut sure pairs and solos first, guess last.'};
 function cleanCap(n){return n<=1?0:n<=4?1:2}
 // the loss line names who did it: a crewmate's red is theirs, never the player's
 function redBy(w,by){return /pointed at|probe pointed|called red/.test(w)&&by!=null&&G.seats[by]?by:null}
-function overWhy(w,by,V){w=String(w||'');if(/fuse|step|burn/i.test(w))return 'The fuse ran out';const s=redBy(w,by);
+function overWhy(w,by,V){w=String(w||'');if(/end wire/.test(w))return (V&&V.seat===by?'You':G.seats[by]?G.seats[by].nm:'Someone')+' said a wrong number at an end wire';if(/fuse|step|burn/i.test(w))return 'The fuse ran out';const s=redBy(w,by);
   if(s!=null){const me=V&&V.seat===s;const nmS=me?'You':G.seats[s].nm;return nmS+(/called red/.test(w)?' called red on a wire that was not red':' cut a red wire')}
   if(/red/i.test(w))return 'A red wire was cut';return w.split(/\s+/).slice(0,6).join(' ')}
 function blameCrew(w,by,V){if(/fuse|step|burn/i.test(String(w||''))&&G.stats.miss&&G.seats.some(q=>q.human)&&!G.hist.some(h=>h.ok===0&&G.seats[h.seat].human))return 'None of the misses were yours. The crew guessed wrong. Go again.';

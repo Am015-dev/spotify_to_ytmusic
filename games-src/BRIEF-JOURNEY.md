@@ -5,7 +5,7 @@ Earlier: "This is very bad. It looks very ugly and irrelevant to a journey menti
 
 **Models to open first:** crown-city-smash (the drawn city, Easy / Medium / Hard, 20 stops: `kot/place.js`, `kot/campaign.json`, `kot/campsim.js`, `kot/journey-test.js`),
 `shell/CAMPAIGN.md` chapter 5 (how to plug in `gx-journey.js`), stitchwise `STORY-JOURNEY.md` + `journey-story.json` + `proof/story/sheet.jpg` (how a story is told).
-Playbook: 3.9 to 3.12, 4.4b, 4.4c (the eye stays), 4.10 to 4.14b, the gates, every row of the owner's table about your game.
+**THE FOUR LAWS at the top of PLAYBOOK-MISTAKES.md come first: your report starts with these four lines, your numbers go into laws.json.** Playbook: 3.9 to 3.12, 4.4b, 4.4c (the eye stays), 4.10 to 4.14b, the gates, every row of the owner's table about your game.
 
 ## What the player gets
 1. **A place, not a list.** One drawn map in the game's own picture style: 3 to 5 regions, a road, figures and boss at their stops, my piece moves along it. The old
