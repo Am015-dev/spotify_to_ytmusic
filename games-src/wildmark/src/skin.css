@@ -76,9 +76,11 @@ html body .gx-main{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1
 /* the tray at your edge: prompt, then the market or the pair you hold; it never changes size */
 html body .gx-app .gx-dock{display:flex;flex-direction:column;gap:8px;box-sizing:border-box;height:calc(250px + var(--sab,env(safe-area-inset-bottom,0px)));max-height:none;padding:8px 8px calc(8px + var(--sab,env(safe-area-inset-bottom,0px)));background:#8d5d33;border-top:4px solid #6b4221;border-radius:16px 16px 0 0;box-shadow:0 -4px 12px rgba(60,35,10,.35);overflow:hidden}
 html.wm-rivmat body .gx-app .gx-dock{background:#2b5f86;border-top-color:#1c4461}
-#trow{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:54px;box-sizing:border-box;padding:3px 5px 3px 12px;background:var(--paper);border-radius:10px}
+#trow{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:56px;box-sizing:border-box;padding:3px 5px 3px 12px;background:var(--paper);border-radius:10px}
 #line{flex:1 1 auto;min-width:0;text-align:left;line-height:1.15}
 #line b{display:block;font-size:18px;font-weight:800}#line span{display:block;color:var(--soft);margin-top:1px}
+.lt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#line.more{cursor:pointer}   /* two lines, never more: the tray keeps its size */
+#full{position:fixed;left:8px;right:8px;bottom:calc(8px + var(--sab,env(safe-area-inset-bottom,0px)));z-index:36;margin:0;padding:14px;background:var(--paper);border:2px solid var(--edge);border-radius:14px;box-shadow:0 8px 24px rgba(60,35,10,.45);font-size:18px}#full b,#full span{display:block}
 #tside{flex:0 0 auto;display:flex;gap:6px}#tside .ab{padding:4px 11px;min-height:46px}
 #tside:has(#acornX) .ab{padding:4px 8px}
 .ab{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 14px;background:var(--paper);color:var(--ink);border:2px solid #cdb389;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -227,7 +229,7 @@ html.wm-clean #cards .ladder,html.wm-clean .gain,html.wm-clean .gwhy,html.wm-cle
   .rvh{align-self:flex-start;font-size:18px;font-weight:700}.rvh b{font-size:20px}
   .rv1 svg{flex:1 1 0;min-height:0;width:100%}
   html body .gx-app .gx-dock{height:clamp(250px,34vh,380px)}
-  #trow{min-height:62px}
+  #trow{height:64px}
   #mk{gap:8px}.pair{padding:5px}.gain{font-size:18px;line-height:22px}.gwhy{font-size:16px;line-height:19px}
   .mk svg{width:46px;height:46px}.mk i{font-size:17px}.trow small,.st small{font-size:16px}
   .mt svg{max-height:none}.held svg{width:132px}.rots{grid-template-columns:repeat(6,54px);gap:6px}.rot{min-height:54px;font-size:18px}
@@ -245,7 +247,7 @@ html.wm-clean #cards .ladder,html.wm-clean .gain,html.wm-clean .gwhy,html.wm-cle
   .gx-app .gx-bar{padding-top:4px}
   html body .gx-app .gx-dock{height:min(222px,56dvh);gap:4px;padding:4px 6px}
   .ccp,#terr,#rivv,.ccn,#cards .ladder{display:none}.cc{display:flex}.mk i{display:none}
-  #trow{min-height:44px}#line b{font-size:16px}#line span{display:none}.gwhy{display:none}
+  #trow{height:52px}#line b{font-size:16px}#line span{display:none}.gwhy{display:none}
 }
 /* small phones */
 @media (max-width:380px) and (orientation:portrait){.seat{gap:2px;padding:0 2px}.seat b{font-size:17px}.seat .dot{display:none}.seat{border-left:6px solid var(--sc)}.rots{grid-template-columns:repeat(6,33px)}.held svg{width:58px}.gwhy{letter-spacing:-.2px}}

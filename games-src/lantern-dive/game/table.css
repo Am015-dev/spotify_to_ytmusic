@@ -16,6 +16,7 @@
 .av .pk{position:absolute;left:-10px;bottom:-2px;width:20px;height:20px;display:block}.av .pk svg,.av .cm svg{width:100%;height:100%}
 .av .pg{position:absolute;left:calc(100% - 8px);top:0;z-index:2}.av .pg .shownw{flex-direction:column}
 .av .pg .spill{border-radius:8px;padding:0 6px;font-weight:800;line-height:1.45;white-space:nowrap;border:1.5px solid #fff}
+#opp>.seat:last-child:not(:first-child) .av .pg{left:auto;right:calc(100% - 8px)}#opp>.seat:last-child:not(:first-child) .av .cm{left:auto;right:-13px}   /* the right-hand seat shows its signal inwards */
 .seat .nm,.me .nm{display:block;max-width:100%;padding:0 9px;border-radius:7px;background:var(--plate);color:#fff;font-size:15px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seat.act .face,.me.act .face{border-color:#ffd97a}.seat.act .av,.me.act .av{box-shadow:0 0 0 3px #ffd97a,0 3px 8px rgba(0,0,0,.6)}.seat.act .nm,.me.act .nm{background:#ffd97a;color:#2a1800}
 .seat.glow .av,.me.glow .av{animation:seatpick 1.3s ease-in-out infinite}@keyframes seatpick{50%{box-shadow:0 0 0 6px #ffd97a}}
@@ -32,6 +33,7 @@
 .jc{border-color:#4a2c14;box-shadow:0 2px 4px rgba(20,8,2,.45)}
 .seat .jc{width:auto;max-width:100%;min-height:24px;font-size:14px;line-height:1.1;padding:2px 6px 2px 3px;gap:4px;cursor:inherit;overflow:visible}
 .seat .jc .t{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.seat .jc .stamp,#mine .jc .stamp{left:auto;right:-11px;top:-13px;width:22px;height:22px}
 .seat .jc .sm{width:16px;height:16px}
 
 #table.k4 .seat .jc .sm{display:none}#table.k4 .seat .jc{padding-left:6px}#table.k4 .seat .bdg.n i:nth-child(n+3){display:none}#table.k4 .seat .st{gap:5px}
@@ -77,6 +79,7 @@
 #mine{flex:0 0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:3px 8px 0;min-height:48px}
 #mine>.me{flex:0 0 auto;display:flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:0;min-height:46px;color:inherit;font:inherit}
 #mine .me .av{width:44px;height:44px}
+#mine .av .cm{left:-7px}#mine .av .pk{left:-4px}
 #mine .sigst{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:800;color:#fff;white-space:nowrap;background:var(--plate);border-radius:9px;padding:3px 9px 3px 5px}
 #mine .sigst .tok{width:22px;height:22px;flex:0 0 22px}#mine .sigst.used .tok{filter:grayscale(1)}
 #mine .mjobs{flex:1 1 0;display:flex;flex-wrap:wrap;gap:4px;min-width:100px}#mine .mjobs:empty{display:none}
@@ -89,18 +92,19 @@ html.ph-short #mine .mjobs .jc{min-height:34px}
 html.dk #bd #dock{background:none;border-top:0}
 
 /* a phone on its side and very short screens: the crew's names on one line, no arc */
-#table.flat .seat:not(.drone),html.ph-short .seat:not(.drone){display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:6px;row-gap:1px}
-#table.flat .seat:not(.drone) .av,html.ph-short .seat .av{width:38px;height:38px;grid-row:1/3}
-#table.flat .seat .nm,html.ph-short .seat .nm{justify-self:start;font-size:14px;padding:0 6px}
-#table.flat .seat .st,html.ph-short .seat .st{justify-content:flex-start;gap:5px;min-height:20px}
-#table.flat .seat:not(.drone) .jobs,html.ph-short .seat .jobs{grid-column:1/3}
+#table:is(.flat,.low) .seat:not(.drone),html.ph-short .seat:not(.drone){display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:6px;row-gap:1px}
+#table:is(.flat,.low) .seat:not(.drone) .av,html.ph-short .seat .av{width:38px;height:38px;grid-row:1/3}
+#table:is(.flat,.low) .seat .nm,html.ph-short .seat .nm{justify-self:start;font-size:14px;padding:0 6px}
+#table:is(.flat,.low) .seat .st,html.ph-short .seat .st{justify-content:flex-start;gap:5px;min-height:20px}
+#table:is(.flat,.low) .seat:not(.drone) .jobs,html.ph-short .seat .jobs{grid-column:1/3}
+#table.flat .seat .av .cm,html.ph-short .seat .av .cm{left:-5px;top:-6px}#table.flat .seat .av .pk,html.ph-short .seat .av .pk{left:-4px}
 html.ph-short .seat .bdg.n i:nth-child(n+3),#table.flat .seat .bdg.n i:nth-child(n+3){display:none}
 #bd.side #mine{position:absolute;left:6px;bottom:4px;width:204px;gap:3px 6px;z-index:7;pointer-events:none;padding:0}
 #bd.side #mine>*{pointer-events:auto}#bd.side #mine .mjobs{flex:1 1 100%}
 #bd.side #handz{padding-left:212px}
 
 @media (min-width:1024px){
-  .seat{gap:3px}
+  .seat{gap:3px}.av .pg .spill{font-size:18px!important}
   .seat .av,#mine .me .av{width:68px;height:68px}.av .cm{width:34px;height:34px;left:-20px}.av .pk{width:26px;height:26px;left:-12px}
   html body .seat .nm,html body .me .nm{font-size:20px;padding:1px 12px}
   .bdg i{width:17px;height:26px;margin-left:-13px}.bdg.t i{width:30px;height:21px}html body .bdg b{font-size:18px}
@@ -117,4 +121,5 @@ html.ph-short .seat .bdg.n i:nth-child(n+3),#table.flat .seat .bdg.n i:nth-child
   #bd.side #mine{left:calc(50% - var(--tw)/2 + 18px);bottom:20px;width:236px}
   #bd.side #handz{padding:0 0 0 calc(50% - var(--tw)/2 + 262px);padding-right:calc(50% - var(--tw)/2 + 20px)}
 }
+@media (min-width:1024px){#table.low .seat:not(.drone) .av{width:58px;height:58px}#table.low .seat .st{min-height:28px}}
 @media (prefers-reduced-motion:reduce){.seat.glow .av,.me.glow .av,.tslot .wtag{animation:none}}

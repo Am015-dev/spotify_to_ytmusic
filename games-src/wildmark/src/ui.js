@@ -10,7 +10,7 @@ try { UI.prefs = JSON.parse(localStorage.getItem('wm-prefs') || '{}') || {}; } c
 // a tap anywhere on the table goes on with the rival's turn; the scoring sheet, the bar and touching an animal never do
 function tokAt(e) { var h = e.target.closest && e.target.closest('#map .hx'), x = h && G && G.seats[UI.view].env[h.getAttribute('data-c')]; return !!(x && x.tok); }
 document.addEventListener('pointerdown', function (e) {
-  if (!e.target.closest || e.target.closest('.gx-bar, .gx-drawer, #whyp, .cc')) return;
+  if (!e.target.closest || e.target.closest('.gx-bar, .gx-drawer, #whyp, .cc, #line.more, #full')) return;
   if (UI.whyA) { UI.whyA = null; UI.eatClick = Date.now() + 500; setTimeout(function () { if (G) render(); }, 0); return; }   // a tap beside the scoring sheet only closes it
   if (UI.aiHold && !e.target.closest('#skipB, #rivv, #seats') && !tokAt(e)) { UI.eatClick = Date.now() + 500; setTimeout(UI.aiHold, 0); }
 }, true);
@@ -467,7 +467,13 @@ function lineText(pv) {
   if (G.stage === 'tile') return UI.ghost ? o(quickTok() && (ghostTakes() || WM.tokSpots(s.env, G.hold.tok).length) ? 'Place it, or tap a ring for the ' + A : 'Place it here', hint && pv ? pvReason(pv) : '') : o('Tap a spot for the tile', hint ? pv ? pvReason(pv) : 'The number is what it scores there.' : '');
   return WM.tokSpots(s.env, G.hold.tok).length ? o('Settle the ' + A + ' on a ringed tile', hint && pv ? pvReason(pv) : neg || 'Or skip it: it goes back to the bag.') : o('No tile takes the ' + A, 'It goes back to the bag.');
 }
-function renderLine(pv) { if (!G) return; var t = lineText(pv); $('#line').innerHTML = '<b>' + esc(t.b) + '</b>' + (t.s ? '<span>' + esc(t.s) + '</span>' : ''); }
+function renderLine(pv) { if (!G) return; var t = lineText(pv); var l = $('#line'); l.innerHTML = '<div class="lt"><b>' + esc(t.b) + '</b>' + (t.s ? '<span>' + esc(t.s) + '</span>' : '') + '</div>'; l.classList.toggle('more', l.firstChild.scrollHeight > l.firstChild.clientHeight + 1); }
+// a cut line opens in full on a tap; the next tap anywhere closes it
+document.addEventListener('click', function (e) {
+  var f = $('#full'); if (f) { f.remove(); return; }
+  var l = e.target.closest && e.target.closest('#line.more'); if (!l) return;
+  f = document.createElement('p'); f.id = 'full'; f.innerHTML = l.firstChild.innerHTML; document.body.appendChild(f);
+});
 function rivalOf(i) { var b = -1, fin = G.over ? G.res : WM.final(G); G.seats.forEach(function (s, j) { if (j !== i && (b < 0 || fin[j].total > fin[b].total)) b = j; }); return b; }
 // the values of an animal's card as small steps, the one reached marked
 function ladder(a, seat) {

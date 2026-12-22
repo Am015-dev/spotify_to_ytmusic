@@ -41,7 +41,7 @@ function bfMark(){if(typeof rdLift==='function')setTimeout(rdLift,0);document.qu
     bfSay('Tap a rival to ask for help');return}}
   const id=BF.drag?BF.drag.id:BF.pick;const back=()=>{const t=bfLine(viewSeat());if(t)bfSay(t)};if(id==null){back();return}const me=viewSeat();const ms=bfMoves(me,id);if(!ms.length){BF.pick=null;back();return}
   document.documentElement.classList.add('bf-holding');document.querySelectorAll(`.mine [data-card="${id}"]`).forEach(e=>e.classList.add('bf-picked'));
-  const seen={};for(const x of ms){if(seen[x.z])continue;seen[x.z]=1;const lab=x.m.act==='trouble'?'Fight it':ms.filter(y=>y.z===x.z).length>1?bfShort(moveLabel(x.m)).replace(/ .*/,'')+'…':bfShort(moveLabel(x.m));
+  const seen={};for(const x of ms){if(seen[x.z])continue;seen[x.z]=1;const lab=x.m.act==='trouble'?'Fight it':x.m.card!=null&&cd(x.m.card).sp==='portal'?'Open it':ms.filter(y=>y.z===x.z).length>1?bfShort(moveLabel(x.m)).replace(/ .*/,'')+'…':bfShort(moveLabel(x.m));
     bfEls(x.z).forEach((e,k)=>{if(e.dataset.bfz)return;e.dataset.bfz=x.z;e.classList.add('bf-tgt');if(!k)e.dataset.bfl=lab})}
   const [to,why]=bfAim(id,ms);bfSay(BF.drag?`Drop it on ${to} to ${why}`:`Tap ${to} to ${why}`)}
 // where the picked card goes and what that does, in whole words
