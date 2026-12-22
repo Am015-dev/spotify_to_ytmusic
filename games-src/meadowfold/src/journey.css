@@ -22,7 +22,7 @@
 #jmap .pop{transform-box:fill-box;transform-origin:center;animation:jpop .7s cubic-bezier(.2,.9,.3,1) .25s both}
 @keyframes jpop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 .fl{fill:#d9c8a4;stroke:#8f7748;stroke-width:1}.fl.on{fill:#e2557a;stroke:#8e2444}.fl .fc{fill:#c4ae80;stroke:none}.fl.on .fc{fill:#ffd23f}
-#jres{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:52px;max-width:calc(100% - 24px);box-shadow:0 4px 14px rgba(40,25,10,.45)}
+#jres{flex:0 0 auto;align-self:center;margin:6px 12px calc(8px + env(safe-area-inset-bottom,0px));min-height:52px;max-width:calc(100% - 24px);box-shadow:0 4px 14px rgba(40,25,10,.45)}
 /* sheets */
 .jover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(40,26,10,.45);padding:12px 8px calc(8px + env(safe-area-inset-bottom,0px))}
 .jresv .jover{background:rgba(211,173,124,.9)}

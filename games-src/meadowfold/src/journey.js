@@ -133,6 +133,7 @@ var JY = (function () {
     return h + '</g>';
   }
   function num(x, y, r, n) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fffaf0" stroke="#33291c" stroke-width="1.6"/><text class="sn" x="' + x + '" y="' + (y + r * .4) + '" font-size="' + r * 1.18 + '" fill="#33291c">' + n + '</text>'; }
+  function unfinished() { var sv = saved(); return sv && sv.cfg && S[sv.cfg.jstop]; }
   function flag(L, i) {   // the label over the next stop: its name, and the word Play
     if (i < 0) return ''; var q = L.p[i], f = L.w ? 24 : 18, t = S[i].name, w = t.length * f * .56 + 92, h = f * 2, up = L.w ? 58 : 42, x, y, tip = '';
     var rb = (L.w ? 33 : 27) * 1.18, m = Math.ceil(rb * 1.28) + 2;   // clearance from a neighbour: its number badge reaches 1.28 x its radius, and a boss is 1.18 x
@@ -145,7 +146,7 @@ var JY = (function () {
     x = at[0]; y = at[1];
     if (y === A) tip = 'M' + (q[0] - 9) + ',' + (y + h - 1) + ' h18 l-9,11z'; else if (y === B) tip = 'M' + (q[0] - 9) + ',' + (y + 1) + ' h18 l-9,-11z';
     else tip = x > q[0] ? 'M' + (x + 1) + ',' + (q[1] - 9) + ' v18 l-11,-9z' : 'M' + (x + w - 1) + ',' + (q[1] - 9) + ' v18 l11,-9z';
-    return '<g class="flag" data-stop="' + i + '"><path d="' + tip + '" fill="#fffaf0"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="#fffaf0" filter="url(#jmsh)"/><text x="' + (x + 12) + '" y="' + (y + h * .66) + '" font-size="' + f + '" text-anchor="start" fill="#33291c">' + esc(t) + '</text><rect x="' + (x + w - 66) + '" y="' + (y + 5) + '" width="60" height="' + (h - 10) + '" rx="7" fill="#a83c28"/><text x="' + (x + w - 36) + '" y="' + (y + h * .66) + '" font-size="' + f + '" fill="#fff">Play</text></g>';
+    return '<g class="flag" data-stop="' + i + '"><path d="' + tip + '" fill="#fffaf0"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="#fffaf0" filter="url(#jmsh)"/><text x="' + (x + 12) + '" y="' + (y + h * .66) + '" font-size="' + f + '" text-anchor="start" fill="#33291c">' + esc(t) + '</text><rect x="' + (x + w - 66) + '" y="' + (y + 5) + '" width="60" height="' + (h - 10) + '" rx="7" fill="#a83c28"/><text x="' + (x + w - 36) + '" y="' + (y + h * .66) + '" font-size="' + f + '" fill="#fff">' + (unfinished() ? 'Next' : 'Play') + '</text></g>';
   }
   function mapSVG() {
     var L = layout(), nx = next(), h = ART.defs('jm') + land(L), i;
@@ -160,10 +161,10 @@ var JY = (function () {
   function map(at) {
     try { if (window.GXST && GXST.active && GXST.active()) GXST.close(); } catch (e) { }
     clearTimeout(UI.aiT); UI.go = UI.next = null; UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
-    var j = el(), sv = saved(), nx = next(); j.hidden = false; j.className = 'jmapv';
-    var set = sv && sv.cfg && S[sv.cfg.jstop];
+    var j = el(), nx = next(); j.hidden = false; j.className = 'jmapv';
+    var set = unfinished();
     j.innerHTML = '<header class="jh"><button type="button" class="btn" data-j="title" aria-label="Back to the title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="jt"><h2>Journey</h2><p>' + (nx < 0 ? 'All ' + N + ' stops done' : 'Stop ' + (nx + 1) + ' of ' + N) + '<i>, </i><br>' + total() + ' of ' + N * 3 + ' flowers</p></div><button type="button" class="btn" data-j="album">Album</button><button type="button" class="btn" data-j="table">My table</button></header>' +
-      '<div class="jscroll">' + mapSVG() + '</div>' + (set ? '<button type="button" class="btn primary" id="jres" data-j="resume">Continue stop ' + (set.i + 1) + '</button>' : '');
+      '<div class="jscroll">' + mapSVG() + '</div>' + (set ? '<button type="button" class="btn primary" id="jres" data-j="resume">Continue unfinished stop ' + (set.i + 1) + '</button>' : '');
     var sc = $('.jscroll', j), svg = $('#jmap', j), i = at != null ? at : nx < 0 ? N - 1 : nx, L = layout();
     $$('[data-stop]', svg).forEach(function (g) { g.onclick = function () { card(+g.dataset.stop); }; g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card(+g.dataset.stop); } }; });
     sc.scrollTop = L.p[i][1] / L.H * svg.getBoundingClientRect().height - sc.clientHeight * .55; pop = -1;
