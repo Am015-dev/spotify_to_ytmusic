@@ -257,10 +257,29 @@ html.desk body .gxst-card.gxst-picker .gxst-say{font-size:18px}
 html.desk body .gxst-card.gxst-picker .gxst-n{width:34px;height:34px;font-size:17px}
 
 /* phone: the four cards everyone bids for, on the table while you bid */
-.bidroad{display:flex;gap:4px;width:100%}
-.brc{flex:1 1 0;min-width:0;height:44px;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:2px;border:2px solid #6b4a1c;border-radius:8px;background:#f0dfb2;color:#3a1a0c;text-align:left}
-.brc .kt{flex:0 0 28px;height:100%;border-radius:5px;background:#2a1712 center/cover}
-.brc .brn{font:700 14px/1.05 'Alegreya Sans',system-ui,sans-serif;letter-spacing:-.2px}
+.bidroad{display:grid;grid-template-columns:1fr 1fr;gap:3px 4px;width:100%}
+/* a road card as a strip: picture, name, what it does (the road while you bid, my place on a phone, small places on a laptop) */
+.brc,.mk{min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:2px;border:2px solid #6b4a1c;border-radius:8px;background:#f0dfb2;color:#3a1a0c;text-align:left;cursor:pointer;font:500 14px/1.05 'Alegreya Sans',system-ui,sans-serif}
+.brc{height:40px}
+.brc .kt,.mk .kt{flex:0 0 34px;align-self:stretch;border-radius:5px;background:#2a1712 center/cover}
+.mt{flex:1 1 auto;min-width:0;display:block;letter-spacing:-.2px}.mt b,.mt>span{display:block;font-size:14px!important;line-height:1.08}
+#mine{flex:0 0 auto;display:flex;gap:4px;height:40px;box-sizing:border-box;padding:0 6px}#mine[hidden]{display:none}
+#mine .mk{flex:1 1 0;max-width:260px;height:40px;padding:0 3px 0 2px}
+.mk.use{border-color:#ffb300;box-shadow:0 0 0 2px #ffb300}.mk.nw{border-color:var(--fc);box-shadow:0 0 0 3px var(--fc),0 0 0 5px #fff3c4}
+.mk0{flex:1 1 auto;display:grid;place-items:center;box-sizing:border-box;min-height:38px;padding:2px 8px;border:2px dashed rgba(240,223,178,.45);border-radius:8px;color:#f6ecd2;font:500 15px/1.1 'Alegreya Sans',system-ui,sans-serif;text-align:center}
+#rivals .rv-k{flex:0 0 22px;height:32px;border-radius:5px;border:2px solid #6b4a1c;box-sizing:border-box;background:#2a1712 center/cover}#rivals .rv-k.nw{border-color:#fff3c4;box-shadow:0 0 0 2px var(--fc)}
+html:not(.desk) #rivals .rv{height:46px;padding:2px 4px;gap:4px}html:not(.desk) #rivals .rv-e svg{width:28px;height:28px}html:not(.desk) #rivals .bidc{width:24px;height:34px}
+#rivals .many .rv-k{flex-basis:20px;height:28px}#rivals .many .rv:has(.bidc) .rv-k{display:none}html:not(.desk) #rivals .four .rv.me:has(.rv-k) .rv-e{display:none!important}
+html.tb-road:not(.bf-w) #act{min-height:86px}html.tb-road:not(.bf-w) #act:not(:has(.bidroad)){min-height:46px}
+html.tb-road:not(.bf-w) #handw:has(.roadrow){height:calc(var(--ch,72px) + 52px)}
+.kcb .ke{flex:0 0 auto;width:100%;font:500 14px/1.05 'Alegreya Sans',system-ui,sans-serif;color:#3a1a0c;text-align:center;letter-spacing:-.2px}
+html:not(.bf-w) .kcb .kn{font-size:14px!important}html:not(.bf-w) .kcb .ks{display:none}
+html.desk .kcb .ke{font-size:16px}
+/* laptop: each seat's place under its plate */
+html.desk .mat{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+html.desk .mat .mk{flex:1 1 45%;height:48px}
+html.desk .mat.big{min-height:206px}html.desk .mat.big .mk{flex:0 0 calc(33.3% - 4px);height:206px;flex-direction:column;align-items:stretch;gap:3px;padding:4px;text-align:center}
+html.desk .mat.big .kt{flex:1 1 auto}html.desk .mat.big .mt{flex:0 0 auto}html.desk .mat .mt b,html.desk .mat .mt>span{font-size:16px!important}
 .fcard .fpic{display:block;width:100%;height:96px;margin-bottom:8px;border-radius:8px;background:center 55%/cover}
 html:not(.desk) #rivals .rv{min-height:48px}   /* the row keeps its height with and without bid cards */
 html.desk .kcb .ks{font-size:16px}
@@ -268,3 +287,5 @@ html.ph-p #act [data-a=powers]{display:inline-flex;flex-direction:row;align-item
 html.desk .kcb.gone{background:rgba(8,4,6,.35)!important;border:2px dashed rgba(240,223,178,.4)!important}
 /* what a rival gained since your last move, beside his score */
 #rivals .rv-d{flex:0 0 auto;margin-right:-2px;padding:2px 5px;border-radius:8px;background:var(--fc);color:#fff;font:700 15px/1.1 'Alegreya Sans',system-ui,sans-serif}
+#start .tlink.gxt-menu{width:auto;min-width:0}#start .tlink.gxt-menu b{font:400 16px var(--fb)}#start .tlink.gxt-menu span{display:none!important}
+#start .exrow .seg{flex-wrap:wrap}#start .exrow .seg button{white-space:nowrap}

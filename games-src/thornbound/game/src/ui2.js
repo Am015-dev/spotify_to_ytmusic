@@ -107,7 +107,7 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
     // what the Location pays: a gold Influence coin on its outer shoulder
     f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y-36)+')"><circle r="34" fill="#f0c860" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#2a1608">+'+inf+'</text></g>');
     // the Favour disc waits on its Location until somebody takes it
-    if(l===2&&V.fav.h<0)f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
+    if(l===2&&V.fav.h<0&&taught('favour'))f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
     const kl=V.loc[l].kc.length;if(kl)f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y+38)+')"><rect x="-26" y="-32" width="52" height="64" rx="7" fill="#f0dfb2" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#3a1a0c" font-family="'+F+'">K</text></g>');
     const w=LOCN[l].split(' '),lines=w.length>1?[w[0],w.slice(1).join(' ')]:w;
     f.push('<g class="locname">'+lines.map((t,i)=>'<text x="'+p.x+'" y="'+Math.round(p.y+58-(fs-36)*.6+fs*.76+i*fs*.92)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#3a1a0c">'+esc(t)+'</text>').join('')+'</g>')}
@@ -163,4 +163,4 @@ function regionChips(f){if(!G||!UI.V||G.phase==='setup')return;const V=UI.V,me=v
 function renderCouncils(){const el=$('#cstrip');if(!el)return;const V=UI.V;if(!V||!G){el.innerHTML='';return}const me=vs();
   const n=DD.COUNCILS.reduce((a,c)=>a+V.council[c].length,0);const all='<button class="cs-c cs-f" data-a="road4" aria-label="Councils and Favour"><b>Councils</b><span>'+(n?n+(n>1?' cards':' card'):'empty')+'</span></button>';
   let tac='';if(me>=0){const P=V.pl[me];const left=P.tac.filter(t=>!t.ex&&!t.burn).length;tac='<button class="cs-c cs-t" data-a="rival" data-s="'+me+'" aria-label="Your Tactics"><b>Tactics</b><span>'+left+' left</span></button>'}
-  const h=all+tac;if(el._h!==h){el._h=h;el.innerHTML=h}}
+  const h=(taught('council')?all:'')+(taught('tactic')?tac:'');if(el._h!==h){el._h=h;el.innerHTML=h}}
