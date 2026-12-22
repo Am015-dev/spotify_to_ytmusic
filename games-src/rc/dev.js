@@ -32,7 +32,6 @@
     return o; }
   function boost(m) { var e = m.pile ? pileAdd(m.pile) : m.skill ? useSkill(m.who, m.skill) : m.item ? useItem(m.item) : discUse(m.disc); if (e) throw new Error(e); return { boosted: m.title }; }
   window.GXDEV_ACT = function (name, args) {
-    ANIM = 0; // bot/dev driving: nothing walks or waits
     args = args || {};
     if (name === 'list') return { actions: { legal: 'while planning: place-a-pawn moves [{i, move:{pawn, tile, type, tgt, alt, title}}]', move: '{index} or {move}: place that pawn on that job (place(), then refresh)', suggest: 'plan it for me (suggestPlan)', press: 'play the story on to the next decision (Start day / Continue / Next day)', newGame: '{scen?, diff?}: start a game from the current setup (beginGame)' } };
     if (name === 'newGame') { if (args.scen) UI.setup.scen = args.scen; if (args.diff) UI.setup.diff = args.diff; if (args.seed != null) DEFSEED = args.seed; beginGame(); return { ok: true }; }
@@ -45,7 +44,8 @@
     if (name === 'move') { var L = legal(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (m.answer != null) { var q = G.q; if (!q || !q.opts[m.answer]) throw new Error('no such answer'); G.q = null; pickOpt(q.opts[m.answer]); run(); redraw(); return { answered: m.answer }; } if (!planOpen()) throw new Error('not planning now'); if (m.start) return GXDEV_ACT('press'); if (!m.pawn) { var r = boost(m); redraw(); return r; } var e = place(m.pawn, m.type, m.tgt, m.alt); if (e) throw new Error(e); redraw(); return { applied: m }; }
     if (name === 'suggest') { var t = suggestPlan(); refresh(); return { plan: t }; }
     // press: end the scenes that play (or stop at your question), then start the day as planned
-    if (name === 'press') { if (UI.modal === 'intro') { UI.modal = null; renderModal(); } if (T.next) { T.next(); return { pressed: 1 }; } if (T.wake) { T.skip = true; T.wake(); return { pressed: 1 }; }
+    if (name === 'press') { ANIM = 0; // a bot presses on: nothing walks or waits from here
+      if (UI.modal === 'intro') { UI.modal = null; renderModal(); } if (T.next) { T.next(); return { pressed: 1 }; } if (T.wake) { T.skip = true; T.wake(); return { pressed: 1 }; }
       if (G.q || legal().some(function (x) { return !x.start; })) return { pressed: 0 }; if (planOpen()) { var pb = planProblems(); if (pb.length) throw new Error(pb[0]); var r2 = act({ t: 'start' }); if (r2) throw new Error(r2); return { pressed: 1 }; }
       var gb = goBtn(); if (!gb) throw new Error('no main button shown'); gb.click(); return { pressed: 1 }; }
     throw new Error('unknown action ' + name + ' (try list)');
