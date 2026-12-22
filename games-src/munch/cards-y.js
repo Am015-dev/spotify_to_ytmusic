@@ -4,6 +4,7 @@
 // hl = hold more cards, bigx = one more Big item, trw = extra treasure for a win, und = makes undead, do = what a special card does (engine.js applyOp).
 // These sets hold a card of the other sets' races and classes, whichever switches are on.
 for(const e in XCOPY)XCOPY[e]=XCOPY[e].map(x=>Array.isArray(x)?x[0]:x);
+XCOPY.b.push('porter');
 (function(){
 let X='';const reg=c=>{c.k='x'+X+'-'+c.ref;c.ref='dk-'+c.k;c.x3=X;c.y=1;c.cp=1;if(c.t==='monster'&&c.lv==null)c.lv=1;if(c.t==='oneshot'&&c.b&&!c.sp)c.cb=1;if(DEF[c.k])throw new Error('duplicate key '+c.k);CARDS.push(c);DEF[c.k]=c};
 const by=f=>(pic,...a)=>{const c=f(...a);c.pic=pic;reg(c)},m=by(M),i=by(I),o=by(O),cu=by(C),l=by(L);
@@ -72,4 +73,57 @@ l('l9','blame','Blame the Goblin');
 l('nerd','expert','Let Him Finish');
 l('parrot','name','Teach a Parrot');
 l('troll','form','File a Formal Complaint','Go up a level, unless you are already the highest.',{sp:'whine'});
+
+X='b';// ---- Songs and Small Folk: to the published 66 door and 46 treasure cards ----
+m('amazon','aunt','Aunt in Full Armor',14,4,'+4 against Thieves. She counts the spoons.','She sends you to your room: lose 2 levels and a random card.',[['lvl',2],['hand',1]],{vs:[{cls:'thief',b:4}]});
+m('plusone','mob','The Fluffy Mob',10,3,'+4 if you have a helper. They like a crowd.','They borrow things: lose 600 gold worth of items, or all of them.',[['gold',600]],{vs:[{help:1,b:4}]});
+m('hatmuncher','unbrushed','Unbrushed Thing',6,2,'-3 if a Gnome fights. Gnomes carry combs.','Tangled: lose the headgear you wear, or a level with none.',[['itemOr','headW',1]],{vs:[{race:'gnome',b:-3}]});
+m('hexgoose','cloud','Weather Goose',4,2,'+1 to run away.','Rained on: lose a level.',[['lvl',1]],{runm:1});
+m('rooster','early','Four A.M. Rooster',2,1,'Beat it with fire: an extra level.','No sleep: lose a level.',[['lvl',1]],{sp:'fire'});
+m('slugs','speed','Slugs in a Hurry',3,1,'-2 to run away. They really are fast.','Slimed: lose the footgear you wear.',[['item','footW']],{runm:-2});
+m('primordial','head','Head of the Household',16,4,'Won’t chase anyone of level 3 or lower.','House rules apply. Dead.',[['death']],{lv:2,nop:3});
+m('leech','clingy','Clingy Worm',1,1,'You can’t run away from it.','It will never leave you. Lose a level.',[['lvl',1]],{sp:'noescape'});
+m('skygrif','overdue','The Overdue Griffin',12,3,'+3 against Elves.','It takes the item with your biggest bonus.',[['item','best']],{vs:[{race:'elf',b:3}]});
+m('tentacles','drummer','Eight-Arm Drummer',18,5,'Won’t chase anyone of level 4 or lower. -4 if a Bard fights.','Drum solo. Nobody survives a drum solo.',[['death']],{lv:2,nop:4,vs:[{cls:'bard',b:-4}]});
+m('twins','copy','The Copycats',5,2,'They also get the bonus of your best item.','They keep the original: lose a small item of your choice.',[['pick','small']],{copy:1});
+m('furious','temper','Somebody’s Lost Temper',10,3,'+3 if you have no helper.','You lose yours too: lose 2 levels.',[['lvl',2]],{vs:[{alone:1,b:3}]});
+m('toads','quartet','The Croak Quartet',8,2,'+4 against Bards. Professional envy.','Discard 2 cards of your choice as a tip.',[['handpick',2]],{vs:[{cls:'bard',b:4}]});
+e('hexrust','plate2','In Rusty Full Plate',5,1,'+5 to a monster. If it is beaten, 1 more treasure.');
+e('wyrm','dragon','With Its Own Dragon',10,2,'+10 to a monster. If it is beaten, 2 more treasures.');
+e('cloak','sad','Terribly Sad',-5,0,'-5 to a monster (never below level 1). Same treasure.');
+e('gnawers','back','Back from the Grave',5,1,'+5 to a monster, and it is undead now. 1 more treasure.',{und:1});
+e('poser','snob','Class Snob',2,1,'+2 to a monster, or +6 if a Wizard or Bard fights. 1 more treasure.',{vs:[{any:['wizard','bard'],b:4}]});
+cu('hexgrab','mixup','Somebody Else’s Cards','Swap hands with the player on your left.',[['swapleft']]);
+cu('hexhen','brew','Dwarven Breakfast','-3 in your next fight.',[['pers']],{pers:{str:-3,once:1}});
+cu('hexrotten','through','Rusted Through','Lose a weapon you hold. With none, lose a level.',[['weapOr',1]]);
+cu('hextax','shop','The Souvenir Shop','Lose 500 gold worth of items, or all of them.',[['gold',500]]);
+d('l3','hours','Goblin Office Hours','On your turn, draw 3 door cards.',[['drawd',3]]);
+d('loophole','typo','Slip of the Quill','On your turn, pick a rival to lose a level.',[['rival','down']]);
+i('mace','bless','…Properly Blessed','-',3,400,'A booster: counts only while you wear a weapon.',{att:'weapon',pub:1});
+i('pole','handle','…with Soft Grip','-',2,300,'A booster: counts only while you wear a weapon.',{att:'weapon'});
+i('jerkin','waist','…Let Out at the Waist','-',2,300,'A booster: counts only while you wear armor.',{att:'armor'});
+i('fizz','dipped','…Dipped in Something','-',3,400,'A booster: counts only while you wear a weapon.',{att:'weapon',pub:1});
+i('stompy','flail','Foot Flail','foot',3,500,'Not for Halflings.',{req:'!halfling'});
+i('wallshield','portable','Portable Front Door','1h',4,600,'',{big:true});
+i('stubby','pyjamas','Full-Plate Pyjamas','armor',3,500,'Not for Bards.',{req:'!bard'});
+i('shinhammer','both','Hammer for Both Hands','2h',4,600,'');
+i('bucket','ears','Bucket with Pointed Ears','head',1,300,'+3 instead for Elves.',{elfb:3});
+i('wildfire','ideas','Torch of Bright Ideas','1h',3,500,'Wizards only. Fire and flame.',{req:'wizard',tags:['fire']});
+i('undoring','spare','The Spare Ring','-',1,500,'You may hold 1 more card at the end of your turn.',{hl:1});
+i('antler','grand','Very Large Hat','head',3,600,'Not for Gnomes.',{req:'!gnome'});
+o('hotsauce','regret','Sauce of Regret',3,200,'+3 to either side in any fight.');
+o('sandwich','takeaway','Monster Takeaway',0,300,'One monster leaves with it. Take its treasure, no level.',{sp:'poly'});
+o('courage','royal','Royal Bubbles',2,300,'+2 to either side, or +5 for the heroes against undead.',{vu:3});
+o('dart','feather','Feather Dart',4,300,'+4 to either side in any fight.');
+o('hound','fetch','Fetch!',0,200,'When you are losing: +3 to run away in this fight.',{sp:'legs'});
+o('gargantuan','last','One Last Swing',0,500,'In your fight your best item counts three times. Then roll: only a 6 saves it.',{sp:'triple',risk:1,pub:2});
+dt('weighted','casino','The Goblin Casino','On your turn, roll. 1-2: lose a level. 3-4: draw a treasure. 5-6: draw 2.',[['gamble']]);
+dt('thief','give','Finders, Keepers','On your turn, pick a rival and take a random card from their hand.',[['rival','card']]);
+dt('hexsex','fresh','A Fresh Start','On your turn: discard your hand, draw 3 treasures.',[['hand','all'],['drawt',3]]);
+dt('l7','lost','Lost and Found','On your turn, draw a door card and a treasure.',[['drawd',1],['drawt',1]]);
+l('title','title','Print a Diploma');
+l('nerd','quote','Quote the Rulebook');
+l('l6','toast','Toast to Yourself');
+l('pitchman','sign','Sign Before Reading');
+l('l5','note','Find a Footnote','Go up a level. Only right after you win a fight.',{sp:'after'});
 })();
