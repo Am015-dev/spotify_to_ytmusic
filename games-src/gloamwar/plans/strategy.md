@@ -1,21 +1,12 @@
 # Strategy rebuild
 Design: ../STRATEGY-DESIGN.md. Plain ES5 like the files around it. No new layer files in src/: change the owner of the code. No model names, no original game's names.
 
-## s1 The war player (src/ai.js) for the free war
-files: games-src/gloamwar/src/ai.js, games-src/gloamwar/load.js
-difficulty: hard
-kind: change
-do: Add an object `WAR` to src/ai.js and use it for every decision of both sides when `!G.scn && !G.st` (the free war). Chapters (G.scn) and stages (G.st) keep the old code path untouched, move for move. Follow the section "Spec S1" of games-src/gloamwar/plans/strategy-spec.md exactly. All weights live in one table WAR.W so they can be tuned.
-done-when: `cd games-src/gloamwar && node gauntlet.js 12 normal normal` and `cd games-src/gloamwar && node rules-test.js`
-dont: change rules in engine.js, combat.js or effects.js; clone the whole game state per candidate march; leave the old top-level scoring reachable for the free war
-
 ## s2 The short war (src/data.js, src/engine.js) and its simulator
 files: games-src/gloamwar/src/data.js, games-src/gloamwar/src/engine.js, games-src/gloamwar/tools/war-sim.js
-needs: s1
 difficulty: medium
 kind: change
-do: Follow the section "Spec S2" of games-src/gloamwar/plans/strategy-spec.md.
-done-when: `cd games-src/gloamwar && node tools/war-sim.js --quick`
+do: Follow the section "Spec S2" of games-src/gloamwar/plans/strategy-spec.md. Start writing files early: first the WARS data and warDeal, then the tool. The computer player it uses is WAR in src/ai.js (WAR.rank(G, s, validMoves(G)) returns the scored die moves, G.plan.D = {k} forces the Empire plan); do not change ai.js.
+done-when: `cd games-src/gloamwar && node tools/war-sim.js --quick` and `cd games-src/gloamwar && node -e "const W=require('./load.js')();const G=W.newGame({seed:3,deal:W.warDeal('gold')});if(G.war!=='gold'||G.F.taint!==3||W.vpOf(G,'G')!==3)process.exit(1)"`
 dont: change any rule of the war itself; the short war is only another starting position
 
 ## s3 Plans on the map and a rival you can read
