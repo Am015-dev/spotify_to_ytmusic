@@ -68,7 +68,7 @@ window.junkURL=(color,o,z)=>url(`<svg xmlns="${NS}" width="${z||96}" height="${z
 const mine=s=>{try{return s.id==='s'+youSeat()&&!hotSeat()}catch(e){return false}};
 // ---------------------------------------------------------------- the board itself
 R.build=function(){const host=K.fallback;if(!host)return;const c=style();host.innerHTML='';host.setAttribute('data-tw2d','1');
-  const svg=document.createElementNS(NS,'svg');R.svg=svg;for(const [k,v] of [['viewBox',`${-V} ${-V} ${2*V} ${2*V}`],['role','img'],['data-gx-skip','1'],['aria-label','The sea chart, 7 by 7 squares'],['style','width:100%;height:100%;display:block;touch-action:manipulation;user-select:none']])svg.setAttribute(k,v);host.appendChild(svg);
+  const svg=document.createElementNS(NS,'svg');R.svg=svg;svg.style.background='#ecd9b0';for(const [k,v] of [['viewBox',`${-V} ${-V} ${2*V} ${2*V}`],['role','img'],['data-gx-skip','1'],['aria-label','The sea chart, 7 by 7 squares'],['style','width:100%;height:100%;display:block;touch-action:manipulation;user-select:none']])svg.setAttribute(k,v);host.appendChild(svg);
   const sty=document.createElementNS(NS,'style');sty.textContent='.tw-spin{animation:twspin 7s linear infinite}@keyframes twspin{to{transform:rotate(-360deg)}}.tw-fade{transition:opacity .3s}@media (prefers-reduced-motion:reduce){.tw-spin{animation:none}}';svg.appendChild(sty);
   let h=`<rect x="${-V}" y="${-V}" width="${2*V}" height="${2*V}" fill="${c.paper}"/>`;
   // the chart border: a ruled map scale, black and white by half squares
@@ -79,7 +79,7 @@ R.build=function(){const host=K.fallback;if(!host)return;const c=style();host.in
   // row 7 and column 7 are the shoals: the dice only say 1 to 6, so no leviathan can rise there
   h+=`<path d="M${G-1} ${-G}V${G-1}H${-G}" fill="none" stroke="${c.ink}" stroke-width=".035" stroke-dasharray=".12 .1"/><rect x="${-G}" y="${-G}" width="7" height="7" fill="none" stroke="${c.ink}" stroke-width=".05"/>`;
   const T=`font-family="'Alegreya Sans',sans-serif" font-size=".290" fill="${c.ink}"`;
-  h+=`<text x="-.5" y="${G+.37}" text-anchor="middle" ${T} data-shoal="1">Row 7: no leviathan rises here</text><text transform="translate(${G+.2} -.5) rotate(90)" text-anchor="middle" ${T}>Column 7: none rises here</text>`;
+  h+=`<text x="0" y="${G+.37}" text-anchor="middle" ${T} data-shoal="1">Row 7 and column 7: no leviathan rises here</text>`;
   // gold die = column, blue die = row: the numbers wear the colours of the dice
   for(let i=1;i<=6;i++){const u=i-4;h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".3" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${u+.1}" fill="#fff">${i}</text></g>`}
   let sm='';for(let i=0;i<N;i++)for(const k of [1/3,2/3]){const u=i+k-G;sm+=`M${f(u-.07)} ${-G-.13}h.14l-.07 .13zM${f(u-.07)} ${G+.13}h.14l-.07-.13zM${-G-.13} ${f(u-.07)}v.14l.13-.07zM${G+.13} ${f(u-.07)}v.14l-.13-.07z`}h+=`<path d="${sm}" fill="#fff" stroke="${c.ink}" stroke-width=".025" stroke-linejoin="round"/>`;
