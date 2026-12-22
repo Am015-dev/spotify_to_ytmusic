@@ -222,7 +222,7 @@ PH.say = function (old) {
     if (p.h === 'recruit') return 'Tap a lit city: ' + { r: 'a skutatos', e: 'a cataphract', l: 'a strategos' }[T2.recK] + ' joins there';
     if (p.h === 'sep' && TR.hs.length) return TR.names(TR.hs) + (TR.hs.length > 1 ? ' leave' : ' leaves') + ' the relic. Tap where to';
     if (p.h === 'guide') return 'Who guides the relic now?';
-    if (p.h === 'trim') return (p.d.k === 'IN' ? 'Only 5 fit behind the walls of ' : 'Only 10 may stand in ') + rn(p.d.rid) + ': who goes?';
+    if (p.h === 'trim') { var mx = p.d.k === 'IN' ? 5 : 10 - (G.pp ? ppHuge(G, p.d.rid) : 0); return rn(p.d.rid) + (p.d.k === 'IN' ? ' shelters ' : ' holds ') + mx + ': ' + (units(G[p.d.k][p.d.rid]) - mx) + ' must go. Who?'; }
     if (p.h === 'charmove') return T2.cm ? 'Tap where ' + (TR.hs.length > 1 ? TR.names(TR.hs) + ' go' : CHARS[T2.cm].short + ' goes') : 'Tap the hero who moves';
     if (p.h === 'nzmove') return T2.from ? 'Tap where the Wraith flies' : 'Tap a Wraith, then where it flies';
     if (p.h === 'amove' || p.h === 'lmove') return T2.from ? 'Tap where the army from ' + rn(T2.from) + ' marches' : p.d.n ? 'One more army may march with this die' : 'Tap the army that marches';
