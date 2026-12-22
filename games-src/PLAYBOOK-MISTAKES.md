@@ -62,6 +62,11 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 21:40 | all games | "fix the incomplete games first, assign max 50 workers and work on all expansions items. Make sure you do not miss rules and items, the rules will change with the expansions some times. Include a table with what we have covered and what is missing" | BRIEF-COMPLETE.md; per game coverage.json, checked and shown by scripts/coverage.py in COVERAGE.md; base box before expansions; rule changes written before code |
+| 22 Dec 21:05 | gloamwar (laptop) | "I see old styles inside until they load" / "Hint is blocking the whole game, very badly written and shown" | nothing is shown before its own picture is ready, never an old one first; an info page is a slip at the side, never over the board |
+| 22 Dec 21:00 | nebula-aces | "The missions has the old zig zag, include journey with difficulties level" | star map with 20 stops, Easy / Medium / Hard, acted story; pushed 21:17 |
+| 22 Dec 21:14 | wildhaven | "use the drawn animal style everywhere in wildhaven (I think I told you, like childrens book or toys)" | he had said it before and it was not in this table: lost. Picture-book animals of the journey map are the style of the whole game, engravings go |
+| 22 Dec 20:55 | nebula-aces rules (laptop) | "Rules are unreadable and misaligned, use the crush kings menu style so it is more readable and easy to follow with nav buttons to jump" | one rules book for all games (shell/gx-rules.js): contents, one short page at a time, pictures, Next |
 | 22 Dec 20:42 | all games | "update the playbook on the mistakes (eyes jump around is restrictive)" | M24, M25, 4.4c, gate D |
 | 22 Dec 20:42 | emberclimb | "Tavern look, yes" | tavern table is the look of the game; ?look=old only until the old styles are deleted |
 | 22 Dec 20:35 | perch-and-plume (comic look) | "looks better but the gameplay and tutorials are bad, are very difficult to follow. It is not going like a real board game, it is very badly placed" | a new look is not a new table: order, turn flow and lesson are their own task, done and played BEFORE the look |

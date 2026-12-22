@@ -4,9 +4,10 @@ var OAI = (function () {
   var COLS = E.COLS;
   function worth(c) { return c.pts * 1.25 + c.cr * 1.4 + c.n * 1.6 + (c.ab === 'again' ? 2.2 : c.ab ? 1.1 : 0) + (c.b === 'x' ? 0.6 : 0); }
   function side(G, p) {
-    var P = G.pl[p], b = E.bonuses(P), pts = E.points(P), cr = E.crowns(P), bc = E.bestColour(P).v, v = 0;
-    if (E.winOf(P)) return 1000;
-    v += pts * 2.4 + cr * 1.6 + bc * 1.4 + Math.max(pts / 20, cr / 10, bc / 10) * 18;
+    var P = G.pl[p], b = E.bonuses(P), pts = E.points(P), cr = E.crowns(P), bc = E.bestColour(P).v, v = 0, W = E.lim(G).win;
+    if (E.winOf(P, G)) return 1000;
+    // a target of 99 is no way to win: points and colour points are then worth little
+    v += pts * 2.4 * (W.pts >= 99 ? 0.15 : 1) + cr * 1.6 + bc * 1.4 * (W.colour >= 99 ? 0.15 : 1) + Math.max(pts / W.pts, cr / W.crowns, bc / W.colour) * 18;
     if (cr >= 2 && P.roy.length < 1 && G.royals.length) v += 1.5;
     COLS.forEach(function (c) { v += Math.min(b[c], 4) * 1.5 + Math.max(0, b[c] - 4) * 0.5; });
     v += (P.t.w + P.t.u + P.t.g + P.t.r + P.t.k) * 0.55 + P.t.p * 0.95 + P.t.o * 1.0 + P.fav * 0.9;
@@ -18,7 +19,7 @@ var OAI = (function () {
     v += (near[0] || 0) * 0.6 + (near[1] || 0) * 0.3;
     v += P.res.length * 0.3;
     var S = G.sty && G.sty[p];   // story rivals only: a play style as extra weights (quick game has no G.sty)
-    if (S) v += (S.tok || 0) * E.tokens(P) + (S.res || 0) * P.res.length + (S.cr || 0) * cr + (S.pts || 0) * pts + (S.fav || 0) * P.fav + (S.roy || 0) * P.roy.length;
+    if (S) v += (S.tok || 0) * E.tokens(P) + (S.res || 0) * P.res.length + (S.cr || 0) * cr + (S.pts || 0) * pts + (S.fav || 0) * P.fav + (S.roy || 0) * P.roy.length + (S.col || 0) * bc;
     return v;
   }
   function evalFor(G, p) {
@@ -65,9 +66,22 @@ var OAI = (function () {
     }
     return v;
   }
+  // a journey rival: skill 0..1. Up to 0.9 he plays one of his best 8 plans at random with chance 1 - skill/0.9, else the best; from 0.5 on the best is one
+  // that does not hand over the win (= normal); above 0.9 he also weighs my best answer (= hard)
+  function rival(G, ps, p, skill) {
+    var L = ps.map(function (s) { return { s: s, v: score(G, s, p, 0) }; }).sort(function (a, b) { return b.v - a.v; }), i;
+    if (G.n > 100) { var buy = L.filter(function (o) { return o.s.some(function (m) { return m.t === 'buy'; }); }); return (buy[0] || L[Math.floor(E.rnd(G) * Math.min(L.length, 8))]).s; }   // see pick
+    if (skill <= 0.9 && E.rnd(G) < 1 - skill / 0.9) return L[Math.floor(E.rnd(G) * Math.min(L.length, 8))].s;
+    if (skill < 0.5 || L[0].v >= 4000) return L[0].s;
+    if (skill > 0.9) { var T = L.slice(0, 10); T.forEach(function (o) { o.v = score(G, o.s, p, 2); }); return T.sort(function (a, b) { return b.v - a.v; })[0].s; }
+    for (i = 0; i < L.length; i++) if (score(G, L[i].s, p, 1) > L[i].v - 1) return L[i].s;   // the first plan without a threat
+    return L[0].s;
+  }
   function pick(G, level) {
-    var p = G.turn, lvl = level === 'easy' ? 0 : level === 'hard' ? 2 : 1, ps = plans(G);
+    var skill = typeof level === 'number' ? level : null;
+    var p = G.turn, lvl = skill !== null ? 0 : level === 'easy' ? 0 : level === 'hard' ? 2 : 1, ps = plans(G);
     if (!ps.length) return [];
+    if (skill !== null) return rival(G, ps, p, skill);
     var scored = ps.map(function (s) { return { s: s, v: score(G, s, p, lvl === 2 ? 1 : lvl) }; });
     scored.sort(function (a, b) { return b.v - a.v; });
     if (lvl === 2) {   // deeper look at the best few

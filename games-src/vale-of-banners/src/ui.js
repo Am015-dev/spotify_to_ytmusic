@@ -710,9 +710,9 @@ function onTurnChange() {   /* what happens to the table between turns, one thin
   });
 }
 function schedule() {
-  clearTimeout(UI.aiT); if (!G || G.over || UI.busy || UI.replay || tvOpen()) return;
+  clearTimeout(UI.aiT); if (!G || G.over || UI.busy || UI.replay || tvOpen() || (window.GXR && GXR.isOpen())) return;
   if (isHuman(VB.actor(G))) return;
-  UI.aiT = setTimeout(function () { if (UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(UI.first ? VB.FIRST.rival(G) : VB.aiMove(G)); }, UI.fast ? 5 : UI.quick ? 60 : 180);
+  UI.aiT = setTimeout(function () { if (window.GXR && GXR.isOpen() || UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(UI.first ? VB.FIRST.rival(G) : VB.aiMove(G)); }, UI.fast ? 5 : UI.quick ? 60 : 180);
 }
 
 /* ---------------- game start / end ---------------- */
@@ -836,31 +836,8 @@ function showEstates() {   /* the nine estates of the box: pick one, then the da
   st.appendChild(c);
 }
 
-/* ---------------- rules in our words ---------------- */
-var RULES_HTML = '<div class="rules"><h3>Your turn</h3><p>You roll two dice. Each die does one thing. Touch a die and everything it can do lights up:</p>' +
-  '<ul><li><b>Take</b> a tile from the stall with its number. It waits in your storage (3 places).</li>' +
-  '<li><b>Build</b> a stored tile on a space of its colour, with the die\'s number, next to your land.</li>' +
-  '<li><b>Sell</b> all crates of its number: 2 points each with 2 players (3 with 3, 4 with 4) and 1 silver.</li>' +
-  '<li><b>Hire</b>: trade the die for 2 workers.</li></ul>' +
-  '<p>A worker turns a die one up or down. 6 and 1 touch. Once a turn, 2 silver buy a tile in the back lane, without a die.</p>' +
-  '<h3>Tiles</h3><ul><li><b>' + VB.COLNAME.castle + '</b> (dark green): a free action at once, any number.</li><li><b>Mine</b> (grey): 1 silver after every season.</li>' +
-  '<li><b>Lore</b> (yellow): changes one rule for you, or scores at the end. There are 26, all different.</li>' +
-  '<li><b>Buildings</b> (tan): work when you build them. No two the same inside one field.</li>' +
-  '<li><b>Pasture</b> (light green): scores its animals, and all of the same kind already in that meadow again.</li>' +
-  '<li><b>' + VB.COLNAME.ship + '</b> (blue): load all crates of one stall. You also move up in the turn order.</li></ul>' +
-  '<h3>Points</h3><p>Close a field (an outline) by filling every space: 1, 3, 6, 10, 15, 21, 28 or 36 points for 1 to 8 spaces. The season adds 10, 8, 6, 4 or 2.</p>' +
-  '<p>First to fill every space of one colour gets 5 to 7 points, second 2 to 4.</p>' +
-  '<p>At the end: 1 per silver, 1 per crate, 1 per 2 workers, and your lore. A tie goes to the emptier estate.</p>' +
-  '<h3>Seasons</h3><p>5 seasons of 5 rounds. Each round the white die brings one crate to its stall. You hold at most 3 kinds: a fourth stays on the stall. Each season brings new tiles; crates stay.</p>' +
-  '<h3>The market</h3><p>Every stall space has a fixed tile colour, so an empty space shows what comes there next season. With 3 players stall 6 offers a Keep in seasons 1, 3 and 5, and a Mine in 2 and 4.</p><p>Storage holds 3 tiles. When it is full, throw an older one away to make room.</p>' +
-  '<h3>Estates</h3><p>There are nine. Number 1 is the first-game estate: everybody plays it and starts in the middle. Choose another before the game, and the dark green space you start from.</p>' +
-  '<h3>Solo and teams</h3><p><b>Solo</b>: 25 rounds, build all 37 spaces. <b>Teams</b> (4 players): partners share silver, workers and crates.</p>' +
-  '<h3>What is ours</h3><p>All names, words and pictures. Also which 6 of the 26 lore tiles lie only in the back lane, and how many animals each pasture tile shows (2, 3 or 4).</p></div>';
-
 /* ---------------- rules / plan / menu drawers ---------------- */
 function drawers() {
-  var r = h('div', { html: RULES_HTML }); GX.drawer('rulesd', 'Rules', r);
-  r.insertBefore(h('div.practise', {}, [h('button.btn', { type: 'button', id: 'firstM', text: 'Play the first game', onclick: function () { GX.close(); FG.start(); } }), h('button.btn.alt', { type: 'button', id: 'lessM', text: 'Practise one rule', onclick: function () { GX.close(); lessonsOpen(); } })]), r.firstChild);
   GX.drawer('scored', 'My plan', h('div', { id: 'scorebody' }));
   GX.drawer('seatd', 'Estate', h('div', { id: 'seatbody' }), true);
   try {

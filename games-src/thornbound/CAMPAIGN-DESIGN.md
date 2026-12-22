@@ -1,3 +1,5 @@
+> Retired on 22 Dec 2026: the ten chapters below were replaced by the journey in JOURNEY.md (ids c1 to c10 live on there as the save).
+
 # Thornbound campaign: The Heir of the Heath
 
 ## Premise

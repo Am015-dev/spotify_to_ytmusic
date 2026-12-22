@@ -41,7 +41,7 @@ function buildRules() {
     'Twin Sticks: your two dishes are put down in the best order automatically (Fire Paste first, then the best nigiri). You cannot choose the order.',
     'A nigiri goes on your oldest unused Fire Paste. All pastes triple the same, so the score never changes.',
     'A tie for fewest Custard Cups splits the 6-point loss, rounded down.',
-    'In story mode some rivals have a favourite dish and chase it. Nobody starts with extra points, cups or icons.'].map(t => h('li', t))));
+    'On the journey some stops have a house rule. It holds for everybody at the table, and nobody starts ahead.'].map(t => h('li', t))));
   sec('Two more ways to play', h('ul', ...[
     'Hands go the other way in round 2: hands pass to the left in rounds 1 and 3 and to the right in round 2.',
     'A third table for two diners: deal three hands of 9. The third hand is a face-down pile. In turn, one diner draws its top card, serves himself one dish and the third table one dish. Then the two of you swap hands.',
@@ -130,7 +130,7 @@ function titleEl() {
       sv ? h('button.tbtn.go', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Resume'), h('span', (si => si ? 'your meal, round ' + si.round + ' of ' + D.rounds + ' · ' + si.np + ' diners' : 'your saved meal')(saveInfo()))) : null,
       !lsGet('kk_seen') && !sv ? h('button.tbtn', { 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Play'), h('span', 'the full game, two easy chefs'))   // the very first visit: one tap, no setup
         : h('button.tbtn' + (sv || firstTime() ? '' : '.go'), { 'data-a': 'play', type: 'button' }, h('b', sv ? 'New game' : 'Play'), h('span', 'the full game, choose your rivals')),
-      h('button.tbtn.story', { 'data-a': 'story', type: 'button' }, h('b', 'Story'), h('span', campLine())),
+      h('button.tbtn.story', { 'data-a': 'story', type: 'button' }, h('b', 'Journey'), h('span', campLine())),
       h('button.tbtn', { 'data-a': 'online', type: 'button' }, h('b', 'Online'), h('span', 'with friends, free')))));
 }
 function dinerCard(c, o) {

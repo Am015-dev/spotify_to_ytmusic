@@ -54,17 +54,16 @@ async function play(b, size, id) {
   const t = await open(b, size, id), { p, J, ok, tap } = t, i = await J(id => CAMPAIGN.chapters.findIndex(c => c.id === id), id), t0 = Date.now(), shots = process.env.SHOTS;
   await J(([k, KEY]) => { const ch = {}; CAMPAIGN.chapters.slice(0, k).forEach(c => ch[c.id] = { beaten: true, stars: 2, tries: 1, losses: 0 }); localStorage.setItem(KEY, JSON.stringify({ v: 1, road: 1, level: 'easy', ch, unlocked: [] })); GXC.load(); window.AIDELAY = 0; }, [i, KEY]);
   await tap('[data-story]'); await tap('.gxj-call .gxj-go'); await tap('.gxj-row .gxj-go'); while (await p.waitForSelector('.gxs-go', { timeout: 1200 }).catch(() => null)) await tap('.gxs-go'); await p.waitForFunction(() => GXC.active() && TT_UI.U.G);
-  let taps = 0, last = '', same = 0; const hit = async s => { const e = p.locator(s).first(); if (!(await e.count()) || !(await e.isVisible())) return false; const q = await e.boundingBox(); if (!q) return false; t.touch ? await p.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2) : await p.mouse.click(q.x + q.width / 2, q.y + q.height / 2); taps++; return true; };
+  let taps = 0, last = '', same = 0; const hit = async s => { const e = p.locator(s).first(); if (!(await e.count()) || !(await e.isVisible())) return false; await e.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => 0); const q = await e.boundingBox(); if (!q) return false; t.touch ? await p.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2) : await p.mouse.click(q.x + q.width / 2, q.y + q.height / 2); taps++; return true; };
   while (Date.now() - t0 < 150000) {
     const s = await J(() => { const G = TT_UI.U.G, k = G.log.length + ':' + G.phase + ':' + G.age + ':' + G.pend.length + ':' + G.draft.n + ':' + G.players[0].cards.length + ':' + G.pyr.filter(c => c.taken).length; if (G.over) return { over: 1 }; if (!TT_UI.canAct()) return { k }; const m = TT.AI.pick(G, 'hint', () => .5); return { k, m, age: G.age }; }); if (s.over) break;
     same = s.k === last && s.m ? same + 1 : 0; last = s.k; if (same > 60) { ok(false, 'stands still at ' + s.k + ' ' + JSON.stringify(s.m)); if (shots) await p.screenshot({ path: path.join(shots, 'stuck-' + id + '-' + t.W + '.png') }); break; }
     if (shots && s.age === 2 && !t.shot) { t.shot = 1; await p.screenshot({ path: path.join(shots, 'play-' + id + '-' + t.W + '.png') }); }
     const m = s.m; if (m) {
       if (m.t === 'pick') { if (!(await hit('#draft [data-pick="' + m.w + '"]'))) await hit('#draft [data-pick]:not([disabled])'); }
-      else if (m.t === 'first') { (await hit('[data-first="' + m.who + '"]')) || (await hit('[data-who="' + m.who + '"]')) || (await hit('#dock button')); }
-      else if (m.t === 'token') { (await hit('.tok.pickable[data-tok="' + m.id + '"]')) || (await hit('[data-tok="' + m.id + '"]')); }
-      else if (m.t === 'destroy' || m.t === 'revive') { (await hit('#zoom [data-id="' + m.id + '"]')) || (await hit('#dock [data-pc="' + m.id + '"]')) || (await hit('[data-choose="' + m.id + '"]')) || (await hit('#dock button')); }
-      else { await hit('#c' + m.i); await p.waitForTimeout(60); const a = m.t === 'wonder' ? ['[data-w="' + m.w + '"]', '#zoom [data-a="wonder"]', '#zoom [data-wonder="' + m.w + '"]', '[data-bw="' + m.w + '"]'] : ['#zoom [data-a="' + (m.t === 'build' ? 'build' : 'discard') + '"]']; let done = false; for (const q of a) if (!done) done = await hit(q); if (m.t === 'wonder') { await p.waitForTimeout(60); for (const q of a) await hit(q); } }
+      else if (m.t === 'first') await hit('[data-first="' + m.who + '"]');
+      else if (m.t === 'token' || m.t === 'destroy' || m.t === 'revive') { (await hit('[data-' + m.t + '="' + m.id + '"]')) || (await hit('.tok.pickable[data-tok="' + m.id + '"]')); }
+      else { await hit('#c' + m.i); await p.waitForTimeout(60); if (m.t !== 'wonder') await hit('#zoom [data-a="' + (m.t === 'build' ? 'build' : 'discard') + '"]'); else { if (await hit('#zoom [data-wpick]')) await p.waitForTimeout(60); await hit('#zoom [data-a="wonder"][data-w="' + m.w + '"]'); } }
     } await p.waitForTimeout(m ? 60 : 30);
   }
   const g = await J(() => { const G = TT_UI.U.G; return { over: G.over, w: G.winner, r: G.reason, s: [TT.E.score(G, 0).total, TT.E.score(G, 1).total], left: G.pyr.filter(c => !c.taken).length }; }); ok(g.over, 'the game does not end');

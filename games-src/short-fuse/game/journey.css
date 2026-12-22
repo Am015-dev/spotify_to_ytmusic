@@ -1,0 +1,4 @@
+/* the journey's look: night blue, lamplight, cream paper (shell/gx-journey.css and gx-story.css have the layout) */
+.gxc.gxj-on{--gxj-card:#fdf6e4;--gxj-ink:#1a1f42;--gxj-dim:#4a4f78;--gxj-line:#e0d3b4;--gxj-go:#b8432c;--gxj-road:#7f88c0;--gxj-road-edge:#2c3566;--gxj-walk:#ffd05a;--gxj-walk-edge:#a86f14;--gxj-ahead:#fdf0d2;--gxj-next:#e0604a;--gxj-done:#c98a2a;--gxj-head:#232b5c}
+.gxc.gxj-on .gxj-puck.done .rim{fill:#7a5320}.gxc.gxj-on .gxj-puck.done .in{fill:#e6bd63}
+.sf-story{--gxs-room:#232b5c;--gxs-cloth:#8e3b5c;--gxs-cloth2:#76304c;--gxs-sky:#5866ae;--gxs-paper:#fdf6e4;--gxs-ink:#1a1f42;--gxs-go:#b8432c;--gxs-mark:#a86f14;--gxs-mark-off:#e0d3b4}

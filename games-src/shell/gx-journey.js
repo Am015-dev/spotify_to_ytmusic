@@ -119,6 +119,7 @@
     keep.push([p[0] - 52 * k, p[1] - up, p[0] + 52 * k, p[1] + 36 * k, 9]);
     Object.keys(L.boss).forEach(function (i) { if (st(list[i]).beaten) return; var b = L.boss[i], a = px(b[0], b[1]), hh = b[2] * p[2]; keep.push([a[0] - hh * .5, a[1] - hh, a[0] + hh * .5, a[1], 2]); });
     W.world.querySelectorAll('.gxj-sign').forEach(function (n) { keep.push([n.offsetLeft, n.offsetTop, n.offsetLeft + n.offsetWidth, n.offsetTop + n.offsetHeight, 2]); });
+    (L.quiet || []).forEach(function (q) { var a = px(q[0], q[1]), z = px(q[2], q[3]); keep.push([a[0], a[1], z[0], z[1], 6]); });   // scenery that must stay in sight
     for (var n = 0; n < 72; n++) {   // places round the stop, near ones first
       var an = (n % 24) / 24 * Math.PI * 2, far = 1 + Math.floor(n / 24) * .45, cx = p[0] + Math.cos(an) * (R + 8 + w / 2) * far, cy = p[1] - 30 * k + Math.sin(an) * (66 * k + 8 + h / 2) * far;
       var x = Math.max(8, Math.min(cx - w / 2, bw - w - 8)), y = Math.max(top + 8, Math.min(cy - h / 2, bh - h - 8)), cost = Math.floor(n / 24) * 500 + Math.abs(Math.sin(an)) * 120;
@@ -164,7 +165,7 @@
     if (!W || !W.svg.isConnected) GXJ.map();
     var list = A.chapters(), i = list.indexOf(c), open = A.isOpen(c), s = st(c), d = GXJ.prepare(c), n = (c.setup && c.setup.n) || 2;
     var start = [c.stop.also, J().startLine && J().startLine(d)].filter(Boolean).join(' '), rw = s.beaten ? [] : reward(c), more = c.stars.slice(1).map(function (x) { return low(x.text); });
-    var h = '<p class="gxj-k">Stop ' + (i + 1) + ', ' + esc(actOf(c).title) + '</p><h3>' + esc(c.title) + '</h3><div class="gxj-who">' + face(c) + '<div><b>' + esc(c.opponent.name) + '</b><span>' + (c.boss ? 'Boss. ' : '') + STRENGTH[d.opponent.aiLevel] + (n > 2 ? ' and ' + (n - 2) + ' more ' + (J().extra || 'rival') + (n > 3 ? 's' : '') : '') + '</span></div></div>' +
+    var h = '<p class="gxj-k">Stop ' + (i + 1) + ', ' + esc(actOf(c).title) + '</p><h3>' + esc(c.title) + '</h3><div class="gxj-who">' + face(c) + '<div><b>' + esc(c.opponent.name) + '</b><span>' + (c.boss ? 'Boss. ' : '') + (J().whoLine ? esc(J().whoLine(d)) : STRENGTH[d.opponent.aiLevel] + (n > 2 ? ' and ' + (n - 2) + ' more ' + (J().extra || 'rival') + (n > 3 ? 's' : '') : '')) + '</span></div></div>' +
       '<p class="gxj-line">' + esc(c.stop.line) + '</p><dl><dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd><dt>New</dt><dd>' + esc(c.stop.new) + '</dd>' + (start ? '<dt>Start</dt><dd>' + esc(start) + '</dd>' : '') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + '</dl>' +
       '<div class="gxj-more">' + marks(s.stars || 0) + '<span>' + (s.beaten && s.lv ? 'Won on ' + cap(s.lv) + '. ' : '') + (s.stars === 3 ? 'All three ' + J().markName + 's.' : '1 for the goal. More: ' + esc(more.join(', ')) + '.') + '</span></div>';
     var b = [];
@@ -194,7 +195,7 @@
       var once = false, pick = function (v) { return function () { if (once) return; once = true; shut(); (r.won && r.first ? walk(i, i + 1) : Promise.resolve()).then(function () { done(v); }); }; };
       var more = c.stars.map(function (x, k) { return r.got && !r.got[k] ? low(x.text) : null; }).filter(Boolean);
       var h = '<p class="gxj-k">' + esc(c.title) + '</p><h3>' + (r.won ? 'Stop ' + (i + 1) + ' done' : 'Not this time') + '</h3><div class="gxj-who res">' + face(c) + (r.won ? marks(r.stars) : '') + (r.won && J().built ? J().built(r.def, r) : '') + '</div>' +
-        '<p class="gxj-line">' + esc(r.won ? c.stop.after : (c.boss || c.setup.n < 3 ? c.opponent.name + ' keeps' : 'The rivals keep') + ' the road closed for now.') + '</p><dl>' + (r.won ? '' : '<dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd>') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + (r.won && more.length ? '<dt>Next time</dt><dd>' + esc(cap(more.join(', '))) + '.</dd>' : '') + '</dl>';
+        '<p class="gxj-line">' + esc(r.won ? c.stop.after : (J().lostLine ? J().lostLine(c) : (c.boss || c.setup.n < 3 ? c.opponent.name + ' keeps' : 'The rivals keep') + ' the road closed for now.')) + '</p><dl>' + (r.won ? '' : '<dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd>') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + (J().earned && J().earned(r) ? '<dt>Earned</dt><dd>' + esc(J().earned(r)) + '</dd>' : '') + (r.won && more.length ? '<dt>Next time</dt><dd>' + esc(cap(more.join(', '))) + '.</dd>' : '') + '</dl>';
       var b = r.won ? [btn('gxj-go', last ? 'See the map' : 'On to stop ' + n, pick(last ? 'map' : 'next'))] : [btn('gxj-go', 'Try again', pick('retry'))];
       if (!r.won && r.losses >= 2) { b.push(btn('gxj-sec', 'Easier game', pick('easier'))); if (!last && !st(c).beaten) b.push(btn('gxj-sec', 'Go on', function () { if (once) return; once = true; pass(c); shut(); walk(i, i + 1).then(function () { done('next'); }); })); }
       if (!last || !r.won) b.push(btn('gxj-sec', 'Map', pick('map')));

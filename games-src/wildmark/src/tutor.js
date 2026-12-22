@@ -211,7 +211,7 @@ function coachEnd() {   // after the result is drawn: the tutorial counts as don
   if (UI.mode !== 'coach') return; try { GXT.markDone(TUT_GAME); } catch (e) { } coachHide(); UI.tut = null;
   var pro = UI.coachPrologue; UI.mode = 'quick'; UI.cfg = { np: 2, humans: 1, ai: 'gentle', turns: 20 };
   var a = $('#againB'); if (a) a.textContent = 'Play a real game';
-  if (pro && window.GXC && CAMPAIGN.chapters[0]) { var t = $('#titleB'); if (t) { t.textContent = 'Start the story'; t.id = 'coachStory'; } }
+  if (pro && window.GXC && CAMPAIGN.chapters[0]) { var t = $('#titleB'); if (t) { t.textContent = 'Start the journey'; t.id = 'coachStory'; } }
 }
 document.addEventListener('click', function (e) {
   var t = e.target.closest && e.target.closest('#coachStory'); if (!t) return;

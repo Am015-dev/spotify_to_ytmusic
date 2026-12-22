@@ -61,6 +61,7 @@ var VBJ = (function () {
         mark: function (on) { return '<path d="M5 19V2" stroke="' + (on ? '#6b4326' : '#a8976f') + '" stroke-width="2.400" stroke-linecap="round"/><path d="M6 2.500h15l-4 4.500 4 4.500H6z" fill="' + (on ? '#c0392b' : '#dccca4') + '" stroke="' + (on ? '#7d1f16' : '#a8976f') + '" stroke-width="1.200" stroke-linejoin="round"/>'; },
         levelSetup: function (d, l) { d.skill = d.opponent.skill[['easy', 'medium', 'hard'].indexOf(l)] - (d.easy ? 8 : 0); d.opponent.aiLevel = d.skill < -6 ? 'easy' : d.skill < 2 ? 'normal' : 'hard'; },
         startLine: function (d) { var L = d.setup.rule.lore; return L ? L.length + ' of the 26 lore tiles are in play.' : ''; },
+        lostLine: function () { return 'The field is still there tomorrow.'; },
         built: function (d) { var i = VB_PLACE.ESTATE.findIndex(function (e) { return e.at === d.id; }); return '<img class="vb-built" alt="New on your estate" src="' + pic('est-' + String(i).padStart(2, '0') + '-wide') + '">'; },
         beforeStop: function (d) { return ready(d).then(function () { return story.beforeStop(d); }).then(function () { return d.id === 'c9' ? barn(d) : null; }); },
         afterStop: function (d, r) { return Promise.resolve(story.afterStop(d, r)).then(grow, grow); } },

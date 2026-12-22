@@ -1,3 +1,5 @@
+> 22 Dec: replaced by the 20-stop journey, see JOURNEY.md. The text below is the old 15-chapter story.
+
 # Kaiten Kitchen campaign: The Golden Plate
 
 ## Premise
