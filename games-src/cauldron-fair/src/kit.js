@@ -40,8 +40,8 @@ const ART = {};   // id -> url (blob) of the painted pictures
 function chipSVG(c, v, o) {
   o = o || {}; const col = COL[c].css, ink = COL[c].ink, dk = shade(col, -.38), lt = shade(col, .3), size = o.size || 40;
   const painted = ART['chip-' + c];
-  const num = v ? `<text x="50" y="${c === 'W' ? 77 : 71}" text-anchor="middle" font-family="Nunito,Trebuchet MS,Segoe UI,sans-serif" font-weight="900" font-size="${o.big ? 52 : o.small ? 40 : 46}" fill="${c === 'W' || c === 'Y' ? '#3a2616' : '#fff'}" stroke="${c === 'W' || c === 'Y' ? '#fff' : '#2a1608'}" stroke-width="${c === 'W' || c === 'Y' ? 2 : 3.2}" paint-order="stroke" stroke-linejoin="round">${v}</text>` : '';
-  const body = painted ? `<image href="${painted}" x="0" y="0" width="100" height="100"/>` :
+  const num = v ? `<text x="50" y="${c === 'W' ? 74 : 71}" text-anchor="middle" font-family="Nunito,Trebuchet MS,Segoe UI,sans-serif" font-weight="900" font-size="${o.big ? 52 : o.small ? 40 : 46}" fill="${c === 'W' || c === 'Y' ? '#3a2616' : '#fff'}" stroke="${c === 'W' || c === 'Y' ? '#fff' : '#2a1608'}" stroke-width="${c === 'W' || c === 'Y' ? 2 : 3.2}" paint-order="stroke" stroke-linejoin="round">${v}</text>` : '';
+  const body = painted ? `<image href="${painted}" ${c === 'W' ? 'x="-14" y="-28" width="128" height="128"' : 'x="0" y="0" width="100" height="100"'}/>` :
     `<circle cx="50" cy="50" r="47" fill="${dk}"/><circle cx="50" cy="50" r="44" fill="${col}"/><circle cx="50" cy="50" r="44" fill="none" stroke="${lt}" stroke-width="3" opacity=".75"/><circle cx="50" cy="50" r="35" fill="none" stroke="${dk}" stroke-width="1.5" opacity=".5" stroke-dasharray="3 4"/><path d="M18 36 A38 38 0 0 1 56 12" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/>${glyph(c, col, ink)}`;
   return `<svg class="chip" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${COL[c].name} ${v || ''}" data-c="${c}" data-v="${v || ''}">${body}${num}</svg>`;
 }
@@ -63,21 +63,23 @@ const ICON = {
 function chipInner(c) { return `<g transform="translate(4.5 4.5) scale(.15)">${glyph(c, COL[c].css, COL[c].ink)}</g>`; }
 const icon = (name, size, a) => ICON[name](size || 18, a);
 // ---------------- people (the four fair-goers) ----------------
+let avN = 0;
 function avatarSVG(i, o) {
-  o = o || {}; const ch = D.CHARS[i % 4], size = o.size || 48, painted = ART['char-' + ch.id];
-  if (painted) return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${ch.name}"><clipPath id="avc${i}"><circle cx="50" cy="50" r="48"/></clipPath><circle cx="50" cy="50" r="48" fill="${shade(ch.css, .55)}"/><image href="${painted}" x="0" y="0" width="100" height="100" clip-path="url(#avc${i})"/><circle cx="50" cy="50" r="48" fill="none" stroke="${ch.css}" stroke-width="4"/></svg>`;
+  o = o || {}; const ch = D.CHARS[i % 4], cid = 'avc' + i + '_' + (avN++), size = o.size || 48, painted = ART['char-' + ch.id];
+  if (painted) return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${ch.name}"><clipPath id="${cid}"><circle cx="50" cy="50" r="48"/></clipPath><circle cx="50" cy="50" r="48" fill="${shade(ch.css, .55)}"/><image href="${painted}" x="0" y="0" width="100" height="100" clip-path="url(#${cid})"/><circle cx="50" cy="50" r="48" fill="none" stroke="${ch.css}" stroke-width="4"/></svg>`;
   const skin = ['#f1c9a0', '#e2b084', '#f3d2b0', '#d9a07a'][i % 4], hair = ['#7a4a2a', '#3a2a1a', '#c97a2a', '#2a1a14'][i % 4];
   const hat = [`<path d="M20 38 Q50 4 80 38 Q50 30 20 38Z" fill="${ch.css}" stroke="#3a2616" stroke-width="2.5"/>`, `<path d="M16 36 L84 36 L74 22 L26 22Z" fill="${ch.css}" stroke="#3a2616" stroke-width="2.5"/><rect x="26" y="30" width="48" height="6" fill="#6a4a1a"/>`, `<path d="M18 40 Q50 -4 82 40 Z" fill="${ch.css}" stroke="#3a2616" stroke-width="2.5"/><path d="M50 8 L56 20" stroke="#fff" stroke-width="3"/>`, `<path d="M22 40 C24 14 76 14 78 40 Q50 32 22 40Z" fill="${ch.css}" stroke="#3a2616" stroke-width="2.5"/><circle cx="50" cy="14" r="5" fill="#f2c230" stroke="#3a2616" stroke-width="2"/>`][i % 4];
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${ch.name}"><circle cx="50" cy="50" r="48" fill="${shade(ch.css, .6)}" stroke="${ch.css}" stroke-width="4"/><path d="M18 100 C18 74 34 68 50 68 C66 68 82 74 82 100Z" fill="${ch.css}" stroke="#3a2616" stroke-width="2.5"/><ellipse cx="50" cy="48" rx="21" ry="24" fill="${skin}" stroke="#3a2616" stroke-width="2.5"/><path d="M29 44 C29 30 71 30 71 44 C62 38 38 38 29 44Z" fill="${hair}"/>${hat}<circle cx="42" cy="50" r="2.8" fill="#2a1a14"/><circle cx="58" cy="50" r="2.8" fill="#2a1a14"/><path d="M42 62 Q50 69 58 62" stroke="#7a2a22" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="36" cy="58" r="4" fill="#f09090" opacity=".5"/><circle cx="64" cy="58" r="4" fill="#f09090" opacity=".5"/></svg>`;
 }
 // ---------------- the cauldron as an SVG (the plain view, thumbnails and tests) ----------------
 // opts: {pot, droplet, rat, space, boom, size, mini, showNums}
+const POOL = 1.76;   // how much bigger than the track the painting is drawn, so all 53 spaces lie IN the potion and the copper rim goes round them
 function potSVG(o) {
   const pts = GEO.pts, R = GEO.R, mini = !!o.mini, size = o.size || 320, uid = 'p' + (o.uid || 0);
   const pad = i => { const rb = D.RUBY[i], sp = i === D.SPOON; return sp ? '#f0d8a0' : rb ? '#f4c6cc' : (D.VP[i] >= 10 ? '#cde6c4' : D.VP[i] >= 5 ? '#e3efc8' : D.VP[i] >= 1 ? '#f3efd0' : '#efe6cf'); };
   let s = `<svg class="pot${o.boom ? ' boom' : ''}" viewBox="${f2(-R)} ${f2(-R)} ${f2(2 * R)} ${f2(2 * R)}" width="${size}" height="${size}" role="img" aria-label="${o.label || 'cauldron'}">`;
   s += `<defs><radialGradient id="${uid}w" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${o.boom ? '#6a3a2a' : '#5fc6a8'}"/><stop offset="1" stop-color="${o.boom ? '#3a1a10' : '#2a7a72'}"/></radialGradient></defs>`;
-  if (!ART.cauldron || mini) s += `<circle r="${f2(R)}" fill="#4a3a30" stroke="#2a1a10" stroke-width=".18"/><circle r="${f2(R - .35)}" fill="url(#${uid}w)"/>`; else s += `<image href="${ART.cauldron}" x="${f2(-R)}" y="${f2(-R)}" width="${f2(2 * R)}" height="${f2(2 * R)}"/>`;
+  if (!ART.cauldron || mini) s += `<circle r="${f2(R)}" fill="#4a3a30" stroke="#2a1a10" stroke-width=".18"/><circle r="${f2(R - .35)}" fill="url(#${uid}w)"/>`; else s += `<image href="${ART.cauldron}" x="${f2(-R * POOL)}" y="${f2(-R * POOL)}" width="${f2(2 * R * POOL)}" height="${f2(2 * R * POOL)}"/>`;
   if (!mini) { let d = ''; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1]; d += `<path d="M${f2(a.x)} ${f2(a.y)} L${f2(b.x)} ${f2(b.y)}" stroke="#fff6dc" stroke-opacity=".5" stroke-width=".09" stroke-dasharray=".1 .12" fill="none"/>`; } s += d; }
   if (!mini || o.showPads) for (let i = 0; i < pts.length; i++) {
     const p = pts[i], isSp = i === D.SPOON;
@@ -102,6 +104,6 @@ function potSVG(o) {
   const dp = pts[o.droplet || 0]; s += `<g transform="translate(${f2(dp.x - (mini ? .32 : .36))} ${f2(dp.y - (mini ? .42 : .48))}) scale(${mini ? .028 : .03})">${ICON.drop(24).replace(/<\/?svg[^>]*>/g, '')}</g>`;
   return s + '</svg>';
 }
-const KIT = g.KIT = { GEO, COL, ART, chipSVG, icon, ICON, avatarSVG, potSVG, shade, glyph, setArt: m => { Object.keys(ART).forEach(k => delete ART[k]); Object.assign(ART, m); } };
+const KIT = g.KIT = { POOL, GEO, COL, ART, chipSVG, icon, ICON, avatarSVG, potSVG, shade, glyph, setArt: m => { Object.keys(ART).forEach(k => delete ART[k]); Object.assign(ART, m); } };
 if (typeof module === 'object' && module.exports) module.exports = KIT;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

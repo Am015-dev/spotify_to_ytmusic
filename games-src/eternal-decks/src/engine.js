@@ -1,9 +1,9 @@
-// Eternal Decks rules engine, Stage A (REAL-GAME-SPEC.md, rule ids R1..R48 in comments). DOM-free, seeded, JSON-safe state.
+// Nine Sleepers rules engine, Stage A (REAL-GAME-SPEC.md, rule ids R1..R48 in comments). DOM-free, seeded, JSON-safe state.
 // Node: const ED = require('./engine.js'). Page: window.ED.
 (function (root) {
   var COLS = ['red', 'blue', 'green', 'yellow', 'purple'];
   var SEATC = ['red', 'blue', 'green', 'yellow'];
-  // Eternals of Stage A (R7, our names). curse: n = blocked numbers, c = blocked colours (a two-colour card with that colour too), prism = Prism cards
+  // Sleepers of Stage A (R7, our names). curse: n = blocked numbers, c = blocked colours (a two-colour card with that colour too), prism = Prism cards
   var ETERNALS = {
     ash:    { name: 'Ashwing',      row: 0, curse: { n: [1] },    ab: 'crown', pow: 'Crown stand piece' },
     salt:   { name: 'Saltsinger',   row: 0, curse: { n: [4] },    ab: 'crown', pow: 'Crown stand piece' },
@@ -14,7 +14,7 @@
     mirror: { name: 'Mirrorveil',   row: 2, curse: { c: ['red'] },   ab: 'mirror', pow: 'A used Prism goes back to the River pile' },
     maze:   { name: 'Mazehorn',     row: 2, curse: { c: ['blue'] },  ab: 'maze', pow: 'Swap with a Field card' },
     coil:   { name: 'Deepcoil',     row: 2, curse: { c: ['green'] }, ab: 'coil', pow: 'Take up to two River cards' },
-    // Stage B (REAL-GAME-SPEC.md B1-B14): the four Ghost Quarter Eternals of the top row; each carries a Key
+    // Stage B (REAL-GAME-SPEC.md B1-B14): the four Ghost Quarter Sleepers of the top row; each carries a Key
     shade:  { name: 'Wailing Shade', row: 0, curse: { n: [5, 7] },     ab: 'lantern', pow: 'Everyone shows their hand', b: 1 },
     warden: { name: 'Bone Warden',   row: 0, curse: { n: [2, 8] },     ab: 'bones', pow: 'Get back one Favor', b: 1 },
     hex:    { name: 'Hex Mother',    row: 0, curse: { prism: 1 },      ab: 'brew', pow: 'Make a Gem for free', b: 1 },
@@ -32,8 +32,8 @@
     col3: { name: 'Three of one colour', n: 3 }, dif3: { name: 'Three different colours', n: 3 }, n19: { name: 'One 1 or 9', n: 1 },
     pair: { name: 'A pair', n: 2 }, trip: { name: 'Three of a kind', n: 3 }, r159: { name: 'A 1, a 5 and a 9', n: 3 }
   };
-  var STARS_B = { g13: 'Gem on Eternal 1-3', g46: 'Gem on Eternal 4-6', g79: 'Gem on Eternal 7-9', r159: 'The 1-5-9 Gem' };   // B10
-  var STARS = { g13: 'Gem on Eternal 1-3', g46: 'Gem on Eternal 4-6', e9: 'Ninth Eternal wakes', r159: 'The 1-5-9 Gem', lap4: 'Hearth row 4th lap', crown3: 'Third crown piece' };
+  var STARS_B = { g13: 'Gem on Sleeper 1-3', g46: 'Gem on Sleeper 4-6', g79: 'Gem on Sleeper 7-9', r159: 'The 1-5-9 Gem' };   // B10
+  var STARS = { g13: 'Gem on Sleeper 1-3', g46: 'Gem on Sleeper 4-6', e9: 'Ninth Sleeper wakes', r159: 'The 1-5-9 Gem', lap4: 'Any row 4th lap', crown3: 'Third crown piece' };
 
   // Stage C (REAL-GAME-SPEC.md C1-C8): four Riddles, each solved once by the six (or fewer) cards of a finished row; each gives a Key. test(cards) gets [{card, flip}].
   function nrow(cs) { return cs.filter(function (x) { return x.card.k === 'n'; }); }
@@ -54,7 +54,7 @@
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
-  // R10 (DESIGNED): the nine Eternal decks, built by a fixed formula so every game has the same decks.
+  // R10 (DESIGNED): the nine Sleeper decks, built by a fixed formula so every game has the same decks.
   var NUMS = [6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 3, 5];
   function eternalDeck(id, k) {
     var out = ETERNALS[id].ab ? [{ id: id + '-ab', k: 'ab', ab: ETERNALS[id].ab, of: id }] : [];
@@ -288,7 +288,7 @@
     if (row.et.length) {                                                                  // R22-R25
       var id = mv.wake && row.et.indexOf(mv.wake) >= 0 ? mv.wake : row.et[0];
       row.et.splice(row.et.indexOf(id), 1);
-      if (ETERNALS[id].b) {                                                                  // B5, B8: Key; the old Stage card Eternal moves to the Waking line, curse back on
+      if (ETERNALS[id].b) {                                                                  // B5, B8: Key; the old Stage card Sleeper moves to the Waking line, curse back on
         if (G.bStage) G.woke.push({ id: G.bStage, gem: null, by: G.bBy });
         G.bStage = id; G.bGem = null; G.bBy = G.cur; G.keys++; G.log.push({ ev: 'key', id: id });
       } else G.woke.push({ id: id, gem: null, by: G.cur });
@@ -336,7 +336,7 @@
     while (S.hand.length < 3 && S.deck.length) S.hand.push(S.deck.shift());                // R13
     if (G.stage === 'D') { if (G.hp <= 0) { G.over = 'win'; G.why = 'The Gatekeeper falls. The way is open.'; return true; } }   // D1, D8 (win beats loss, R15)
     else if (G.stage === 'B' || G.stage === 'C') { if (G.keys >= 4) { G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return true; } }   // B1, B13
-    else if (nStars(G) >= 4) { G.over = 'win'; G.why = 'Four Stars shine. You woke the Eternals together.'; return true; }   // R15
+    else if (nStars(G) >= 4) { G.over = 'win'; G.why = 'Four Stars shine. You woke the Sleepers together.'; return true; }   // R15
     if (G.lost) { G.over = 'lose'; G.why = G.lost; return true; }
     G.turn++; G.cur = (G.cur + 1) % G.np;                                                   // R11
     if (!G.seats[G.cur].hand.length) { G.over = 'lose'; G.why = 'A player had no card to use.'; }   // R14
