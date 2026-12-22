@@ -44,8 +44,8 @@ def judge(g):
             elif inn and op and x['offered']: bad.append(f"box \"{x.get('name')}\" is offered with {op} rows open")
     r.append(bad)
     return r
-want = [g for g in sys.argv[1:] if not g.startswith('mainhattan')]   # the two Mainhattan games have their own rules
-if len(sys.argv) > 1 and not want: sys.exit(0); games = want or sorted(set(L) | set(C)); H = ['1 The eye stays', '2 Always clear what next', '3 Random taps lose', '4 Nothing missing']
+want = [g for g in sys.argv[1:] if not g.startswith('mainhattan')]; games = want or sorted(set(L) | set(C)); H = ['1 The eye stays', '2 Always clear what next', '3 Random taps lose', '4 Nothing missing']
+if len(sys.argv) > 1 and not want: sys.exit(0)   # the two Mainhattan games have their own rules
 if not want:
     t = ['# The four laws, game by game (made by scripts/laws.py, do not edit by hand)', '', 'yes = measured and kept. Everything else says what breaks it.', '', '| Game | ' + ' | '.join(H) + ' |', '|---|---|---|---|---|']
     ok = 0
