@@ -90,14 +90,14 @@ function fightAdvice(me){const cb=G.cb,p=P(me);const a=sideStr(cb),b=monStr(cb);
 // ---- reasons for calm-phase suggestions ----
 function firstSentence(t){const m=String(t||'').match(/^[^.!]*[.!]/);return m?m[0]:t}
 function reasonPlay(m,me){const c=m.card!=null?cd(m.card):null;const p=P(me);switch(m.act){
-  case 'play':if(c.t==='race'||c.t==='class'){const x=String(c.x||'');return esc(x.length>72?x.slice(0,x.lastIndexOf(' ',70))+'…':x)}if(c.t==='level')return m.tgt===me?'a free level':'';if(c.t==='item'){const b=(c.elfb&&isRace(p,'elf'))?c.elfb:(c.b||0);return equipWhy(p,m.card)?'carried: sell it later':`+${b} strength`}
+  case 'play':if(c.t==='race'||c.t==='class'){const x=String(c.x||'');return esc(x.length>72?x.slice(0,x.lastIndexOf(' ',70))+'…':x)}if(c.t==='level')return m.tgt===me?'a free level':'';if(c.t==='item'){const b=ownB(p,c);return equipWhy(p,m.card)?'carried: sell it later':`+${b} strength`}
     if(c.t==='curse')return `hurts ${esc(P(m.tgt).nm)}, who leads`;if(c.sp==='half'||c.sp==='super'||c.sp==='hire'||c.sp==='portal')return firstSentence(c.x);if(c.sp==='steal')return 'a level from the leader';return '';
   case 'equip':return `+${cd(m.card).b||0} strength`;case 'unequip':return 'makes room for something better';case 'sell':return 'junk for a level';default:return ''}}
 function planLabel(m,me){if(m.act==='play'&&m.card!=null&&cd(m.card).t==='special'&&/^Play/.test(moveLabel(m)))return `Play ${esc(cname(m.card))}`;if(m.act==='sell')return `Sell ${m.cards.split(',').map(x=>esc(cname(+x))).join(' + ')}`;const l=moveLabel(m);const c=m.card!=null?cd(m.card):null;
   if(m.act==='play'&&c)return c.t==='race'||c.t==='class'?`Become ${esc(c.n)}`:c.t==='item'?`Put on ${esc(c.n)}`:c.t==='level'?`${esc(c.n)}`:`${l} (${esc(c.n)})`;
   if(m.act==='equip')return `Wear ${esc(cname(m.card))}`;return l}
 function calmPlan(me){return sim(()=>{const out=[];for(let k=0;k<7;k++){if(sideToAct()!==me||G.q)break;const m=aiSafe(me);if(!m)break;
-  const r=reasonPlay(m,me);out.push({m,label:planLabel(m,me),why:r});if(!['play','equip','unequip','sell','drop'].includes(m.act))break;const x=performMove(m,me);if(!x.success)break}return out})||[]}
+  const r=reasonPlay(m,me);out.push({m,label:planLabel(m,me),why:r});if(m.act==='play'&&cd(m.card).sp==='do')break;if(!['play','equip','unequip','sell','drop'].includes(m.act))break;const x=performMove(m,me);if(!x.success)break}return out})||[]}
 function discardWhy(id,me){const c=cd(id),p=P(me);if(c.t==='monster')return c.lvl>=pStr(p)+3?`Lv ${c.lvl}: you can’t beat it`:'a monster you can fight later, but weakest here';if(c.t==='curse')return 'weakest card left';
   if(c.t==='item')return !reqOK(p,c)?'you can’t use it':`only +${c.b||0}`;if(c.t==='oneshot')return `only +${c.b||0}`;if(c.t==='race'||c.t==='class')return 'you already have one';return 'weakest card'}
 // ---- one coach result per game state (renders happen often) ----

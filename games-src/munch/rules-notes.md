@@ -130,27 +130,65 @@ Treasures:
 - Online play. It needs private hands per player, so it's left for a later version. Friends on one device use a pass-the-device screen that hides hands.
 
 ## Expansions
-Five switches in Quick game (`cards-x.js`), any combination. All off = the 168-card game, unchanged: 600 seeded games gave the same length and the same winners' shares before and after.
+Five switches in Quick game (`cards-x.js` and `cards-y.js`), any combination. All off = the 168-card game, unchanged: 600 seeded games gave the same length and the same winners' shares before and after.
 
 | Switch | Brings | New cards | Copies of base cards | Total |
 |---|---|---|---|---|
-| A Orcs at the Door | Orc; monsters, curses, items | 37 (34 kinds) | 15 | 52 |
-| B Songs and Small Folk | Gnome, Bard | 45 (37 kinds) | 14 (+1 Orc with A) | 59 |
-| C Saddle Up | 9 steeds, 8 hirelings, steed gear | 44 (44 kinds) | 15 (+3 with A and B) | 59 |
-| D Wild Things | Ranger, 5 steeds, 2 hirelings | 43 (36 kinds) | 11 (+2 with A and B) | 54 |
-| E Shifting Cellars | 18 dungeons, 16 portals | 16 portals (8 kinds) + 18 dungeons | 0 | 34 |
+| A Orcs at the Door | Orc; monsters, curses, items | 97 | 15 | 112 |
+| B Songs and Small Folk | Gnome, Bard | 96 | 16 | 112 |
+| C Saddle Up | 9 steeds, 13 hirelings, steed gear | 94 | 18 | 112 |
+| D Wild Things | Ranger, 5 steeds, 2 hirelings | 99 | 13 | 112 |
+| E Shifting Cellars | 20 dungeons, 16 portals | 16 portals (8 kinds) + 20 dungeons | 0 | 36 |
+
+### Complete sets: published / ours / missing (22 Dec)
+The owner has the real game and said cards were missing. He was right: about half of each set was. Now nothing is missing by number.
+
+| Set | Published: doors + treasures | Ours before | Ours now | Missing by number |
+|---|---|---|---|---|
+| A | 66 + 46 = 112 | 52 | 66 + 46 = 112 | 0 |
+| B | 66 + 46 = 112 | 59 (60 with A) | 66 + 46 = 112 | 0 |
+| C | 78 + 34 = 112 | 59 (62 with A and B) | 78 + 34 = 112 | 0 |
+| D | 60 + 52 = 112 | 54 (56 with A and B) | 60 + 52 = 112 | 0 |
+| E | 20 dungeons + 16 portals = 36 | 18 + 16 = 34 | 20 + 16 = 36 | 0 |
+
+- **Published numbers:** totals, the door and treasure split, and the number of copies of base cards. Source: the card-name lists on the publisher's product pages, read 22 Dec.
+- **Set A holds 4 blank cards** (2 doors, 2 treasures) in the published 112. We filled them with 4 cards of our own.
+- **Older printings:** a second source gives set A as 64 doors, 44 treasures and 4 blanks: the same 112. We found no source for a printing with fewer cards. The errata pages talk about corrected texts, not about numbers.
+- **Set E:** 20 large and 16 normal cards are published. A second box of the same size (20 + 16) exists and is not in our game.
+- **A set no longer depends on other switches:** as in the box, set B always holds 1 Orc, set C an Orc, a Gnome and a Bard, set D an Orc and a Gnome. Set B also holds its second Porter now.
+
+Kinds. **These are our own estimate:** the lists give names only, so we sorted the names by what they are. Expect an error of 1 to 3 per row. Format: published estimate / ours now.
+
+| Kind | A | B | C | D |
+|---|---|---|---|---|
+| Copies of base and other sets' cards | 15 / 15 | 15 / 16 | 18 / 18 | 13 / 13 |
+| New race and class cards | 4 / 4 | 10 / 10 | 0 / 0 | 6 / 6 |
+| Monsters | 28 / 28 | 26 / 26 | 28 / 28 | 26 / 23 |
+| Monster boosts | 6 / 7 | 7 / 7 | 8 / 8 | 5 / 5 |
+| Curses | 11 / 12 | 8 / 8 | 5 / 5 | 9 / 9 |
+| Steeds | 0 / 0 | 0 / 0 | 9 / 9 | 3 / 5 |
+| Hirelings | 0 / 0 | 0 / 0 | 13 / 13 | 1 / 2 |
+| Items | 23 / 23 | 18 / 18 | 11 / 11 | 25 / 25 |
+| Item boosters | 1 / 2 | 4 / 4 | 3 / 3 | 2 / 2 |
+| Steed gear | 0 / 0 | 0 / 0 | 3 / 3 | 3 / 3 |
+| One-shots | 9 / 10 | 10 / 10 | 7 / 7 | 9 / 9 |
+| Level cards | 7 / 7 | 7 / 7 | 4 / 4 | 7 / 7 |
+| Special cards | 4 / 4 | 7 / 6 | 3 / 3 | 3 / 3 |
+| Blank | 4 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+What the added cards do: 217 new kinds in `cards-y.js`. Effects are hardly published: 2 cards follow a published effect with its numbers (`pub:2`), 14 a published effect or purpose with our numbers (`pub:1`). All others are our design in the published mix of kinds; the owner can correct any of them from his own box.
 
 ### What is public and what is designed (read this before calling anything original)
 - **Public rules, followed:** Orc, Gnome, Bard and Ranger powers; steeds; hirelings taking the fall; dungeons, portals and the four-card exit. Sources: the publisher's free rule sheets for the numbered sets (PDF), its product pages with the list of card names per set, its FAQ, and two public fan summaries.
 - **Public composition:** which base cards each set repeats and how many race and class copies it has.
 - **Public card, numbers and effect (`pub:2` in `cards-x.js`):** 19 kinds and 4 dungeons, the 4 races and classes among them.
 - **Public effect, our numbers (`pub:1`):** 13 kinds and 9 dungeons.
-- **DESIGNED by us:** all other 127 card kinds and 5 dungeons. We found no public list of levels, bonuses and gold for these sets, so these cards are ours and copy nothing. Do not call them original data.
+- **DESIGNED by us:** all other 127 card kinds of `cards-x.js`, 5 of the first 18 dungeons, both dungeons of `cards-y.js`, and its cards without `pub`. We found no public list of levels, bonuses and gold for these sets, so these cards are ours and copy nothing. Do not call them original data.
 - All names and texts are ours.
 
 ### How we play them
 - **[X1]** One dungeon at a time. The real rules let a portal add a second one.
-- **[X2]** Steed gear is a normal item that counts only while you ride. The real sets attach enhancers to a steed or an item for good; enhancers for other items are left out.
+- **[X2]** Steed gear is a normal item that counts only while you ride. The real sets attach enhancers to a steed or an item for good; boosters for other items: X11.
 - **[X3]** Hirelings add their own bonus and never carry items. Public rules let some carry one.
 - **[X4]** The exit for four cards always takes your four weakest cards.
 - **[X5]** The Gnome uses the current printing (no penalty to run). An illusion also rules out asking for help in that fight.
@@ -160,11 +198,15 @@ Five switches in Quick game (`cards-x.js`), any combination. All off = the 168-c
 - **[X9]** A steed cannot be doubled with the Loophole card, which the real rules allow.
 - **[X10]** The computer fights a wild steed only from level 3 up and when it wins by itself.
 
+- **[X11]** An item booster (a name that starts with "…") counts only while you wear a thing of its kind. In the real sets it is fixed to one item for good and leaves with it; here it moves on to the next one. Several boosters may count at once.
+- **[X12]** Coat with Spare Arms: when it goes, the weapons over two hands come off and are carried.
+- **[X13]** A monster removed by Struck Off the List leaves no treasure and gives no level.
+
 ### Story
 One expansion per chapter, with its key card in your opening hand: chapter 6 Orcs (Morwen's curses), 7 steeds, 8 Bard, 9 Ranger, 10 dungeons. The other chapters, the lessons and the tutorial always use the base deck.
 
 ### Tests
-- `node x-test.js`: 77 positions, one rule each. `node x-test.js force`: each of the 159 new kinds forced into 3 games and each dungeon into 6. No error.
+- `node x-test.js`: 133 positions, one rule each. `node x-test.js force`: each of the 376 new kinds forced into 3 games and each dungeon into 6. No error.
 - `node xsim.js <none|a,b,...> <games> <seats>`: length, stuck games and win rate per race and class. 1,000 games each, 4 seats, normal skill:
 
 | Set | Cards | Turns (mean) | Against base | Stuck | Win rate: lowest to highest (25% = fair) |
@@ -178,6 +220,18 @@ One expansion per chapter, with its key card in your opening hand: chapter 6 Orc
 | all five | 414 | 38.9 | -19% | 0 | Thief 17, Cleric 28 |
 
   The Cleric's lead and the Thief's gap are in the base game already; no expansion makes them bigger by more than 2 points. A race or class counts for the hero who held it longest.
+- **With the complete sets** (22 Dec), before / after, the same seeds, 8,000 games per set, 4 seats, normal skill. No stuck game, no error, no rule-check failure. All switches off: move for move the same as before.
+
+| Set | Cards | Turns before / after | Biggest changes in win rate (points) |
+|---|---|---|---|
+| A | 280 | 51.0 / 48.8 | Warrior +1.9, Elf +1.8, Halfling -1.3 |
+| B | 280 | 47.0 / 45.4 | Gnome +1.6, Cleric -1.3, Thief +1.1 |
+| C | 280 | 39.4 / 36.6 | Cleric -1.0, Thief -0.9 |
+| D | 280 | 40.6 / 41.8 | no class -1.4, Thief +1.3 |
+| E | 184 | 39.9 / 40.2 | Cleric -1.2 |
+| all five | 632 | 38.5 / 37.4 | Halfling -1.8, Ranger +1.7, Cleric +1.6 |
+
+  1,000 games are too few for this question: the chance error of one comparison is almost 3 points, with 8,000 games it is 1. Measured before the rule "new cards come early" was merged. The table above this one is the state before the complete sets.
 - Pictures: every new card borrows an existing picture and has its own empty slot (`ART-FLOW-EXPANSIONS.md`, made by `slots.js`).
 
 ## Tests (headless)

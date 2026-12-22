@@ -262,7 +262,7 @@ function run(){
     if(r.opt.todo){pass++;continue}
     let res;
     try{
-      w.eval('RIG.length=0;setSeed(5);newGame("hot",4)');
+      w.eval('EXPS.forEach(e=>DEFEX[e.k]=false);RIG.length=0;setSeed(5);newGame("hot",4)');
       if(!r.opt.raw&&!r.opt.setup)w.eval('clearAll()');
       if(r.opt.setup){w.eval('G.phase="setup";G.setupOrd=[0,1,2,3];G.setupI=0;for(const p of G.pl){p.hand.forEach(id=>(cd(id).d==="door"?G.door:G.tr).unshift(id));p.hand=[]}')}
       res=w.eval('(function(){'+r.code+'})()');
