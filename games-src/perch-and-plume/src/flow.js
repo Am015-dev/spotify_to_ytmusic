@@ -5,8 +5,10 @@ document.addEventListener('click', function (e) { var f = e.target.closest && e.
 try { document.body.onclick = function () { }; } catch (e) { }   // iOS Safari sends no click to a plain div (board slot, die) when the only handler is delegated on document: a glowing slot was a dead tap on iPhone
 document.addEventListener('click', function (e) {   // a tap ends the step on screen and shows the next one; "Skip to my turn" plays the rest fast
   if (!UI.wake || (e.target.closest && e.target.closest('.gx-bar,.gx-drawer,#pop'))) return;
+  var rvTap = !!UI.rvWait;   // read before wake() clears it
   if (e.target.closest && e.target.closest('[data-a="skiprv"]')) UI.speed = 25;
   UI.wake();
+  if (rvTap) e.stopImmediatePropagation();   // the rival recap's tap only goes on: it does nothing else
 }, true);
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-a]'); if (!t) return;
@@ -17,7 +19,6 @@ document.addEventListener('click', function (e) {
   if (a === 'fd') { toast(cap1(t.dataset.f) + ' food: ' + G.pl[matSeat()].food[t.dataset.f] + ' in supply. Food pays for birds.', 3500, 1); return; }
   if (a === 'cub') { toast('Action cubes: each turn uses one. When everyone has none left, the round ends.', 4500, 1); return; }
   if (!G) return;
-  if (a === 'rvsum') return;
   var mine = myTurn(), Q = G.q, p = G.pl[UI.view];
   // F2: a finger tap that lands within 250 ms of the prompt changing is dropped, so a double tap never falls into the next question
   // (only a REPEAT tap near the previous one is dropped; a tap on another thing always counts, so no glowing target is ever dead)
@@ -32,7 +33,7 @@ document.addEventListener('click', function (e) {
   }
   if (e.isTrusted && Date.now() - (UI.rvGone || 0) < 400 && /^(die|deck|tray|bird|hand|ract|a4)$/.test(a)) return;   // F2: the tap meant for the rival summary's button, which just closed
   // F2: while a question waits, the feeder, deck and tray never open tips or the big card: a shake says "answer the question"
-  if (mine && Q && ((a === 'tray' && Q.h !== 'draw') || (a === 'deck' && Q.h !== 'draw') || (a === 'die' && Q.h !== 'die'))) { nope(t, 'Answer the question first'); return; }
+  if (mine && Q && ((a === 'tray' && Q.h !== 'draw') || (a === 'deck' && Q.h !== 'draw') || (a === 'die' && Q.h !== 'die'))) { nope(t, qWhy(Q)); return; }
   sfx('tap');
   if (a === 'zoom') { showCard(p.hand[i]); return; }
   if (a === 'die' && !(mine && Q && Q.h === 'die')) { toast('Feeder: ' + (G.feeder[i] === 'gs' ? 'grub or seed' : G.feeder[i]) + ' die. Get food takes dice from here.', 0, 1); return; }
@@ -77,7 +78,7 @@ document.addEventListener('click', function (e) {
       if (a === 'slot' && UI.sel != null && legal.some(function (m) { return m.t === 'play' && m.i === UI.sel && m.h === h; })) { UI.pend = { i: UI.sel, h: h, k: 0 }; render(); return; }
       break;
   }
-  if (!m2) { if (/^(bird|tray|hand|die|slot)$/.test(a)) nope(t, a === 'bird' && Q.h === 'egg' ? eggWhy(h, c) : 'Not this one'); return; }
+  if (!m2) { if (/^(bird|tray|hand|die|slot)$/.test(a)) nope(t, a === 'bird' && Q.h === 'egg' ? eggWhy(h, c) : qWhy(Q)); return; }
   if (!tutGate(Object.assign({ type: 'tap', what: a }, m2))) return;
   human(m2);
 });
@@ -99,7 +100,9 @@ function nope(el, word) {   // a short sideways shake and one word where you tap
   var r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'nopefx'; d.textContent = word; d.setAttribute('data-volatile', ''); d.setAttribute('role', 'status');
   d.style.left = Math.min(window.innerWidth - 70, Math.max(70, r.left + r.width / 2)) + 'px'; d.style.top = Math.max(56, r.top + 4) + 'px'; document.body.appendChild(d); setTimeout(function () { dropEl(d); }, 1000);
 }
-function eggWhy(h, c) { var st = G.pl[UI.view].board[h] && G.pl[UI.view].board[h][c]; if (!st) return 'Not this one'; return st.eggs >= B[st.id].e ? 'Nest full' : 'Not this one'; }
+// the reason a refused tap gives, by the question that is open now
+function qWhy(Q) { var w = { die: 'Take a food die first', egg: 'Lay the egg on a lit bird', draw: 'Take a bird first', pwTuck: 'Tap a hand card', pwTrade: 'Tap a bird with an egg' }; return w[Q.h] || 'Answer the question first'; }
+function eggWhy(h, c) { var st = G.pl[UI.view].board[h] && G.pl[UI.view].board[h][c]; if (!st) return 'Lay the egg on a lit bird'; return st.eggs >= B[st.id].e ? 'Nest full' : 'Lay the egg on a lit bird'; }
 // "Lay all on best": the next egg goes where Best would put it (the hint; with hints off the same quick choice the computer makes)
 function eggPick() {
   if (!G || !G.q || G.q.h !== 'egg' || PP.sideToAct(G) !== UI.view) return null;
@@ -125,6 +128,7 @@ function apply(m, s) {
   if (!r.ok) { toast('Not allowed: ' + r.err, 0, 1); render(); return false; }
   var fx = G.fx.slice(); G.fx = [];
   if (isHuman(s)) UI.lastHuman = s;
+  UI.lastMover = s;   // who made the last step: a rival's turn that follows your own move waits a moment on your mat
   UI.pre = G.phase === 'play' || fx.length ? pre : null; UI.cap = null; if (!UI.fast && !isHuman(s) && humans().length) UI.show = s;
   save(); UI.busy = true; render();
   UI.animSeat = s; UI.animPw = fx.some(function (e) { return e.k === 'pw' && e.seat === s; }); $('#prompt').textContent = promptText(false);
@@ -172,11 +176,11 @@ function playFx(list, actor) {
   var chain = Promise.resolve(), view = UI.view;
   list.forEach(function (e) {
     chain = chain.then(function () {
+      try { lessonFx(e, e.seat === view); } catch (er) { }
       if (UI.fast) return;
       $$('.firing').forEach(function (x) { x.classList.remove('firing'); });   // one step, one thing lit
       var mine = e.seat === view, who = e.seat != null ? (mine ? 'You' : G.pl[e.seat].name) : '';
       try { coachFx(e, mine); } catch (er) { }
-      try { lessonFx(e, mine); } catch (er) { }
       if (e.seat != null && matSeat() !== e.seat) showMatOf(e.seat);
       switch (e.k) {
         case 'action': {
@@ -200,9 +204,9 @@ function playFx(list, actor) {
         }
         case 'pwAsk': { lit(slotEl(e.seat, e.h, e.c)); return mine ? wait(aMs(300)) : null; }
         case 'play': {
-          sfx('play'); var pts = B[e.id].p + (B[e.id].p === 1 ? ' point' : ' points');
+          sfx('play'); var pts = B[e.id].p + (B[e.id].p === 1 ? ' point' : ' points'), paid = e.paid;   // eggs paid are points lost: say so
           var land = function () { showStep(e); var s2 = slotEl(e.seat, e.h, e.c); if (s2) s2.classList.add('landed'); popAt(s2, '+' + pts); return wait(aMs(mine ? 900 : STEP)); };
-          caption(who + (mine ? ' play ' : ' plays ') + B[e.id].n + ' in the ' + HABN[e.h] + ': +' + pts + '.');
+          caption(who + (mine ? ' play ' : ' plays ') + B[e.id].n + ' in the ' + HABN[e.h] + ': +' + pts + (paid > 0 ? ', and pay' + (mine ? ' ' : 's ') + paid + (paid === 1 ? ' egg' : ' eggs') + ' (\u2212' + paid + ')' : '') + '.');
           return mine ? land() : reveal(e.id).then(land);
         }
         case 'food': {
@@ -261,29 +265,35 @@ function caption(t) {
   t = t.replace(/\.\.$/, '.'); UI.cap = t; var p = $('#prompt'); if (p) p.textContent = t;
   var rs = UI.animSeat; if (rs != null && !isHuman(rs) && UI.rv.seat === rs && !/^New dice|rolled again/.test(t)) UI.rv.lines.push(t);
 }
-// F2: after a rival's turn, one readable card: what it did and the points it made; stays until tapped or about 2.5 s; one tap shows its board
+// F2: after a rival's turn, one readable card: what it did and the points it made; it stays until a tap anywhere (the tap only goes on),
+// or 1.5 s when the computer speed is Fast. Skip to my turn (speed > 1) shows nothing and goes on at once.
 function rvSummary(s, done) {
   var R = UI.rv; UI.rv = { seat: null, lines: [] };
-  if (UI.fast || !R || R.seat !== s || !R.lines.length || UI.mode === 'tutfree') { done(); return; }   // no step was taken: nothing to summarise (never a false "passed")
+  if (UI.fast || UI.speed > 1 || !R || R.seat !== s || !R.lines.length) { done(); return; }   // no step was taken: nothing to summarise (never a false "passed")
   var nm = G.pl[s].name, gain = PP.scoreOf(G, s).total - R.s0, seen = {};
   var lines = R.lines.map(function (t) { return t.indexOf(nm + "'s ") === 0 ? t.slice(nm.length + 3) : t.indexOf(nm + ' ') === 0 ? t.slice(nm.length + 1) : t; })
     .filter(function (t) { if (seen[t]) return false; seen[t] = 1; return true; });
   if (lines.length > 4) lines = lines.slice(0, 3).concat(['and ' + (lines.length - 3) + ' more steps']);
   $$('.rvsum').forEach(dropEl);
-  var d = document.createElement('div'); d.className = 'rvsum'; d.setAttribute('data-volatile', ''); d.setAttribute('role', 'status'); d.setAttribute('data-a', 'rvsum');
+  var d = document.createElement('div'); d.className = 'rvsum'; d.setAttribute('data-volatile', ''); d.setAttribute('role', 'status');
   d.innerHTML = '<b>' + esc(nm) + ' played</b><ul>' + (lines.length ? lines : ['passed']).map(function (t) { return '<li>' + esc(cap1(t)) + '</li>'; }).join('') + '</ul>' +
     '<p class="rvpts">' + (gain > 0 ? '+' + gain : gain) + (Math.abs(gain) === 1 ? ' point' : ' points') + ' this turn · ' + esc(nm) + ' ' + PP.scoreOf(G, s).total + ', you ' + PP.scoreOf(G, UI.view).total + '</p>' +
-    '<div class="rvb"><button type="button" class="btn" data-rv="board">See ' + esc(nm) + '’s board</button><button type="button" class="btn pri" data-rv="ok">OK</button></div>';
-  var dk = $('#dock').getBoundingClientRect(); if (dk.width > 200 && dk.height > 120) { d.classList.add('indock'); d.style.left = dk.left + 6 + 'px'; d.style.width = dk.width - 12 + 'px'; if (dk.height < 400) d.style.minHeight = dk.height - 12 + 'px'; }   // the recap sits on the panel: the rival's mat stays in full view
+    '<p class="rvgo">Tap to go on</p>';
+  var dk = $('#dock').getBoundingClientRect(); if (dk.width > 200 && dk.height > 120) { d.classList.add('indock'); d.style.left = dk.left + 6 + 'px'; d.style.width = dk.width - 12 + 'px'; if (dk.height < 400) d.style.minHeight = dk.height - 12 + 'px'; else d.style.setProperty('--rvt', $('#prompt').getBoundingClientRect().top - 6 + 'px'); }   // the recap sits on the panel: the rival's mat stays in full view
   document.body.appendChild(d);
-  var tm = 0, fin = function (auto) { if (!d.isConnected) return; dropEl(d); clearTimeout(tm); if (auto === true) UI.rvGone = Date.now(); done(); };
-  d.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('[data-rv]'); fin(); if (b && b.dataset.rv === 'board') openOpp(s); });
-  tm = setTimeout(function () { fin(true); }, UI.speed > 1 ? 1200 : 1800 + 150 * lines.length); UI.timers.push(tm);
+  var tm = 0, fin = function (auto) { if (!d.isConnected) return; dropEl(d); clearTimeout(tm); UI.wake = null; UI.rvWait = null; if (auto === true) UI.rvGone = Date.now(); done(); };
+  UI.wake = function () { fin(); }; UI.rvWait = true;   // the document listener at the top sends every tap here (board, recap, panel)
+  var ai = ''; try { ai = GX.pref('ai'); } catch (e) { }
+  if (ai === 'fast') { tm = setTimeout(function () { fin(true); }, 1500); UI.timers.push(tm); }
 }
 function dropEl(x) { if (x && x.parentNode) x.parentNode.removeChild(x); }
 // the turn hand-over: a rival's mat comes onto the table under its name; your own turn starts with one short banner. A tap goes on.
 function turnBanner(s) {
   if (UI.fast || (isHuman(s) && UI.mode === 'tutfree')) { UI.show = null; pump(); return; }   // the guided game says it itself
+  if (!isHuman(s) && isHuman(UI.lastMover) && UI.lastMover !== s && UI.speed <= 1) {   // your own move just landed: your mat stays up with the bird for a moment
+    UI.lastMover = null; UI.busy = true; UI.show = null; render();
+    var ht = setTimeout(function () { turnBanner(s); }, 1200); UI.timers.push(ht); return;
+  }
   var me = isHuman(s), solo = humans().length <= 1, nm = me && solo ? 'Your turn' : G.pl[s].name + "'s turn", cb = G.pl[s].cubes;
   UI.busy = true; UI.show = me || !humans().length && s === UI.view ? null : s; UI.cap = me ? null : nm + ': choosing an action.'; render();
   var fresh = UI.banRound !== G.seed + ':' + G.round; if (me) UI.banRound = G.seed + ':' + G.round;   // the round's goal is said once, when the round starts
@@ -351,7 +361,7 @@ function save() {
 }
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } try { if (window.GNS) GNS.saved('perch-and-plume', false); } catch (e) { } }
 function loadSave() { try { var s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return s && s.G && s.G.phase !== 'over' && !s.camp ? s : null; } catch (e) { return null; } }
-function stopTimers() { try { coachHide(); COACH.on = false; } catch (e) { } $$('.turnban,.reveal,.rvsum').forEach(dropEl); UI.rv = { seat: null, lines: [] }; UI.eggAll = false; UI.turnKey = null; UI.pre = null; UI.show = null; UI.wake = null; UI.speed = 1; clearTimeout(UI.pumpT); UI.timers.forEach(clearTimeout); UI.timers = []; UI.busy = false; }
+function stopTimers() { try { coachHide(); COACH.on = false; } catch (e) { } $$('.turnban,.reveal,.rvsum').forEach(dropEl); UI.rv = { seat: null, lines: [] }; UI.eggAll = false; UI.turnKey = null; UI.pre = null; UI.show = null; UI.wake = null; UI.rvWait = null; UI.lastMover = null; UI.speed = 1; clearTimeout(UI.pumpT); UI.timers.forEach(clearTimeout); UI.timers = []; UI.busy = false; }
 // ---------------- start a game
 // o: {seats:[{name,kind,lvl}], mode, seed, twist, camp, hands, cubes, rounds, tutorial}
 function startGame(o) {

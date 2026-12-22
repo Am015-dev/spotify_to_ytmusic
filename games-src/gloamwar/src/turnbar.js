@@ -95,7 +95,6 @@ TW.paint = function () {
   var lg = TW.wide() ? TW.log() : [];
   if (lg.length) h += '<p class="twh">' + T2.rival() + ' last did</p><ol class="twl">' + lg.map(function (t) { return '<li>' + T2.esc(t) + '</li>'; }).join('') + '</ol>';
   if (TW.wide()) h += TW.howHtml(false);   // critic 7: collapsed in every state
-  if (h && TW.wide() && !T2.wide3()) h += TW.facesHtml();   // G3: what each of your die faces does fills the column's free bottom (wide PC: the left column, T2.side)
   el.innerHTML = h; el.hidden = !h;
   if (!TW.wide()) { var bd = document.getElementById('board'), r = bd && bd.getBoundingClientRect(); el.style.bottom = r ? Math.max(0, innerHeight - r.bottom) + 'px' : ''; el.style.top = '';
     var eh = el.hidden ? 0 : el.offsetHeight; if (Math.abs(eh - (TW.lastH || 0)) > 8) { TW.lastH = eh; try { if (!T2.userCam || Date.now() - T2.userCam > 20000) T2.fitAll(); } catch (e) { } } }   // critic 7: the taller two-row strip never covers the map's foot
@@ -175,7 +174,7 @@ TW.guide.tick = function () {
   if (st.done && st.done(g)) { g.go(); return; }
   var t = g.target(), app = document.getElementById('app');
   var c = T2.el('twCoach', 'div', app), p = T2.el('twPtr', 'div', app); c.setAttribute('role', 'status');
-  c.innerHTML = '<p>' + T2.esc(st.say) + '</p><span class="twcb">' + (st.next ? '<button type="button" class="twnx">' + (st.last ? 'Play on' : 'Next') + '</button>' : '') +
+  c.innerHTML = '<p>' + T2.esc(typeof st.say === 'function' ? st.say() : st.say) + '</p><span class="twcb">' + (st.next ? '<button type="button" class="twnx">' + (st.last ? 'Play on' : 'Next') + '</button>' : '') +
     '<button type="button" class="twsk">Skip guide</button></span>';
   c.querySelector('.twsk').onclick = g.end; var nx = c.querySelector('.twnx'); if (nx) nx.onclick = g.go;
   c.setAttribute('data-step', st.id); p.hidden = !t;
@@ -215,5 +214,7 @@ addEventListener('load', function () {
   var row = sb && sb.parentNode; if (row && !document.getElementById('chapB')) {   // the story chapters stay one tap away
     var b = document.createElement('button'); b.type = 'button'; b.id = 'chapB'; b.className = 'btn big'; b.textContent = 'Chapters';
     b.onclick = function () { try { localStorage.setItem('gw-played', '1'); } catch (e) { } if (window.CAMP && CAMP.open) CAMP.open(); }; row.appendChild(b);
+    var l = document.createElement('button'); l.type = 'button'; l.id = 'learnB'; l.className = 'btn big'; l.textContent = 'Learn to play';
+    l.onclick = function () { TW.start(); if (!TW.guide.on) TW.guide.begin(); }; row.insertBefore(l, b);
   }
 });

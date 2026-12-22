@@ -77,7 +77,9 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
 3.6 Undo until something hidden is revealed or dice are rolled.
 3.7 The rival plays to win, and I can see why its move was good.
 3.8 Owner yes = the pattern: meadowfold's rival turn, one wooden token family, calm table. Copy it.
-3.9 Quick game first. A journey with rising difficulty and rewards comes after the quick game is good.
+3.9 Quick game first. When the owner says a game plays well, it gets a JOURNEY (owner, 22 Dec, for meadowfold and tidewake):
+    about 20 full games on a map that is a place; one new thing per stop; Easy / Medium / Hard for the whole journey; expansions brought in one
+    at a time and switchable on / off; a boss per region; rewards seen on the table; win rates simulated per stop and level, rising.
 
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.
@@ -91,7 +93,13 @@ Hide the text: it must still look like people at a table.
     follow each other inside that move, then it rests until I tap ANYWHERE (small "Tap to go on" at the table edge, not a pop-up).
     A rival turn needs at most 2 taps; longer turns end with a one-line summary. After 3 rounds offer once: "Let the rival play on by itself?"
     Menu > Speed holds the choice. One "Skip to my turn".
+    A stop must earn itself: never for housekeeping (refilling, shuffling), never a "Continue" among MY action buttons (owner, 22 Dec, on
+    Onyx Atelier: "what is the point of continue button?"). ON TRIAL in onyx-atelier: no stop at all. Each rival move plays by itself,
+    rests at least 1.5 s, and everything he changed stays ringed with one summary line until I make my move; a small "Show again" replays
+    it; tapping hurries it. Meadowfold keeps its Continue: he likes how it plays. Others wait for his verdict on Onyx.
 4.6 The camera holds still during a turn. It moves only to show something off screen, once, and stays there until I tap.
+4.6b The page and the board keep their size during a turn. Size may change only with a new screen that my own tap opened. Check:
+    `node scripts/zoom-stable.js http://localhost:8780 <slug>` (22 Dec: 9 of 28 games rescaled by themselves on the laptop).
 4.7 Secondary things (log, rules, scores, settings) are windows that open and close. No dashboard of boxes and tabs instead of a table.
 4.8 No decoration that competes with pieces: no glow on everything, no purple gradients, no dark text on strong colour.
 
@@ -152,7 +160,7 @@ played to the end. Bold = 7 or more in every row, waiting for the owner's retest
 | **sunglaze** | 8 | 8 | 7 | 8 | 9 | 8 |
 | **meadowfold** (owner YES 22 Dec: "plays well") | 7 | 7 | 9 | 9 | 8 | 7 |
 | kaiten-kitchen | 9 | 8 | 8 | 6 | 8 | 9 |
-| tidewake | 6 | 7 | 8 | 7 | 7 | 7 |
+| tidewake (owner 22 Dec: "plays ok", look rejected) | 6 | 7 | 8 | 7 | 7 | 7 |
 | onyx-atelier | 6 | 8 | 9 | 9 | 7 | 6 |
 | wildmark | 6 | 8 | 7 | 9 | 6 | 8 |
 | crown-city-smash | 6 | 7 | 6 | 8 | 8 | 7 |

@@ -13,7 +13,7 @@ const CK_TICK = '<svg viewBox="0 0 16 16"><path d="M3 8.500l3.200 3.200L13 4.500
 const CK_CROSS = '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></svg>';
 function ckNum(it) { return it.k === 'gear' ? String(it.n) : it.k === 'flaps' ? String(it.n) : it.k === 'planes' ? (it.n ? String(it.n) : '') : it.k === 'speed' ? '≤' + it.n : it.k === 'air' ? (it.n ? String(it.n) : '') : ''; }
 function ckLabel(it) { return CK_NAME[it.k] + ': ' + (it.ok ? 'yes' : 'not yet') + (it.k === 'speed' ? ' (brakes ' + it.n + ')' : it.k === 'planes' && it.n ? ' (' + it.n + ' left)' : it.k === 'air' && it.n ? ' (' + it.n + ' spaces to go)' : it.k === 'gear' || it.k === 'flaps' ? ' (' + it.n + ')' : ''); }
-const CK_WORD = it => it.k === 'axis' ? 'Level' : it.k === 'gear' ? (it.ok ? 'Gear' : 'Gear ' + it.n + '/3') : it.k === 'flaps' ? (it.ok ? 'Flaps' : 'Flaps ' + it.n + '/4') : it.k === 'planes' ? (it.n ? it.n + ' plane' + (it.n > 1 ? 's' : '') : 'Clear') : it.k === 'speed' ? 'Speed ≤' + it.n : it.k === 'air' ? (it.n ? it.n + ' to go' : 'At airport') : it.k === 'intern' ? 'Trainee' : it.k === 'ice' ? 'Ice ' + it.n + '/4' : '';
+const CK_WORD = it => it.k === 'axis' ? 'Level' : it.k === 'gear' ? (it.ok ? 'Gear' : 'Gear ' + it.n + '/3') : it.k === 'flaps' ? (it.ok ? 'Flaps' : 'Flaps ' + it.n + '/4') : it.k === 'planes' ? (it.n ? (innerWidth < 390 ? it.n + ' plane' + (it.n > 1 ? 's' : '') : 'Clear ' + it.n + '✈') : 'Clear') : it.k === 'speed' ? 'Speed ≤' + it.n : it.k === 'air' ? (it.n ? (innerWidth < 390 ? it.n + ' to go' : 'Airport ' + it.n) : 'At airport') : it.k === 'intern' ? 'Trainee' : it.k === 'ice' ? 'Ice ' + it.n + '/4' : '';
 function ckChips() {
   // phones: the landing-speed chip waits for the landing round (it cannot be met before) and the airport chip leaves once the landing round starts (it is met by then), so the words fit on one row
   return FA.checklist(G).filter(it => !(it.k === 'speed' && isPh() && !FA.isFinal(G)) && !(it.k === 'air' && it.ok && isPh() && FA.isFinal(G))).map(it => h('span.ck.' + (it.ok ? 'ok' : 'no'), { 'data-k': it.k, 'aria-label': ckLabel(it), title: ckLabel(it) },
@@ -99,12 +99,14 @@ function slotPreview(k, v, val) {
   return null;
 }
 // ---------- the co-pilot's placement: a short reason (8 words or fewer) on the slot it used, worked out from the state before the move ----------
+// "Yours" only when the mover is the computer and the other seat is the human; otherwise the partner's name
+const partnerOwn = (seat, o) => G.ai[seat] && !G.ai[o] ? 'Yours' : name(o) + "'s";
 function aiChip(m, seat) {
   if (!m || m.t !== 'place' || m.d === 'p') return null;
   const S = FA.SLOT[m.to], val = G.dice[seat][m.d].v + (m.c || 0), o = 1 - seat, last = FA.isFinal(G), wm = FA.windMod(G);
   switch (S.grp) {
-    case 'axis': { const x = G.slots['ax' + o]; if (!x) return 'Axis die down. Yours decides the tilt.'; const nx = G.pl.axis + (seat === 0 ? x.v - val : val - x.v); return nx === 0 ? 'Keeps the plane level.' : 'Tilt ' + Math.abs(nx) + (nx < 0 ? ' left.' : ' right.') + (Math.abs(nx) >= 2 ? ' Watch it!' : ''); }
-    case 'engines': { const x = G.slots['en' + o]; if (!x) return 'Engine die down. Yours adds to it.'; const sm = val + x.v + wm; if (last) return FA.slowOk(G, sm) ? 'Speed ' + sm + '. Slow enough.' : 'Speed ' + sm + '. Too fast!'; const adv = sm <= G.pl.aeroB ? 0 : sm <= G.pl.aeroO ? 1 : 2; return 'Speed ' + sm + (adv ? ': moves ' + adv + (adv > 1 ? ' spaces.' : ' space.') : ': holds position.'); }
+    case 'axis': { const x = G.slots['ax' + o]; if (!x) return 'Axis die down. ' + partnerOwn(seat, o) + ' decides the tilt.'; const nx = G.pl.axis + (seat === 0 ? x.v - val : val - x.v); return nx === 0 ? 'Keeps the plane level.' : 'Tilt ' + Math.abs(nx) + (nx < 0 ? ' left.' : ' right.') + (Math.abs(nx) >= 2 ? ' Watch it!' : ''); }
+    case 'engines': { const x = G.slots['en' + o]; if (!x) return 'Engines die down. ' + partnerOwn(seat, o) + ' adds to it.'; const sm = val + x.v + wm; if (last) return FA.slowOk(G, sm) ? 'Speed ' + sm + '. Slow enough.' : 'Speed ' + sm + '. Too fast!'; const adv = sm <= G.pl.aeroB ? 0 : sm <= G.pl.aeroO ? 1 : 2; return 'Speed ' + sm + (adv ? ': moves ' + adv + (adv > 1 ? ' spaces.' : ' space.') : ': holds position.'); }
     case 'radio': { const at = G.pl.pos + val - 1, n = at >= 1 && at <= G.planes.length ? G.planes[at - 1] : 0; return n ? 'Radio clears the plane ahead.' : 'Radio: nothing to clear.'; }
     case 'gear': return G.pl.sw.lg[S.ix] ? 'Gear already down.' : 'Lowers a landing gear.';
     case 'flaps': return G.pl.sw.fl[S.ix] ? 'Flap already out.' : 'Extends a flap.';

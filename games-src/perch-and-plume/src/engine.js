@@ -637,7 +637,7 @@
     p.board[m.h].push({ id: id, eggs: 0, cache: 0, tuck: 0 });
     var col = p.board[m.h].length - 1;
     log(G, nameOf(G, seat) + ' plays ' + B[id].n + ' in the ' + HABS[m.h] + '.');
-    fx(G, { k: 'play', seat: seat, h: m.h, c: col, id: id });
+    fx(G, { k: 'play', seat: seat, h: m.h, c: col, id: id, paid: eggs.length });
     G.q = null; G.work = G.work || [];
     var tasks = [];
     if (power(id).col === 'white') tasks.push({ k: 'white', seat: seat, h: m.h, c: col });

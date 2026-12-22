@@ -273,8 +273,8 @@ function onCell(c, isSpot) {
     if (UI.ghost && UI.ghost.c === c) { rotate(); return; }
     if (!isSpot) return;
     if (!tutOK({ what: 'spot', c: c })) return;
-    var tr = UI.tipRot && UI.tipRot.k === G.seats[G.cur].done ? UI.tipRot : null; if (!tr) { try { var tc = WM.AI.choose(WM.clone(G), 'hard'); tr = tc && tc.t === 'place' ? { c: tc.c, rot: tc.rot, k: G.seats[G.cur].done } : null; } catch (e) { tr = null; } UI.tipRot = tr; }
-    UI.ghost = { c: c, rot: tr && String(tr.c) === String(c) ? tr.rot : bestRot(c) }; sfx('tap'); render(); return;   // following the Tip: the tile opens turned the way the Tip meant
+    UI.ghost = { c: c, rot: pvSpot(G.seats[G.cur].env, c).rot }; sfx('tap'); render(); return;   // opens turned the way its badge promised
+
   }
   if (G.stage === 'tok') {
     var x = G.seats[G.cur].env[c]; if (x && (x.tok || x.a.indexOf(G.hold.tok) < 0) && !isSpot) { showBig('tile', x, x.tok); return; } if (!x || x.tok || x.a.indexOf(G.hold.tok) < 0) { toast(an(G.hold.tok).replace(/^a/, 'A') + ' needs an empty tile showing it.'); return; }
@@ -287,12 +287,9 @@ function quickTok() { return UI.mode !== 'tutorial' && !UI.fast; }   // F3: the 
 function ghostTakes() { return !!(UI.ghost && G.hold && G.hold.tile.a.indexOf(G.hold.tok) >= 0); }
 function quickTarget(c) { if (!UI.ghost || !quickTok() || G.stage !== 'tile') return false; if (c === UI.ghost.c) return ghostTakes(); var x = G.seats[G.cur].env[c]; return !!(x && !x.tok && x.a.indexOf(G.hold.tok) >= 0); }
 function quickPlace(c) { var g = UI.ghost; if (!g) return; act({ t: 'place', c: g.c, rot: g.rot }); clearTimeout(UI.autoT); if (G && myTurn() && G.stage === 'tok') act({ t: 'tok', c: c }); }
-function bestRot(c) {   // the rotation that joins the most matching edges (a friendly default; the player can turn it)
-  var t = G.hold.tile; if (t.t.length === 1) return 0; var env = G.seats[G.cur].env, best = 0, bv = -1;
-  for (var r = 0; r < 6; r++) { var v = 0, cell = { t: t.t, rot: r }; WM.nb(c).forEach(function (n, d) { if (env[n] && WM.edgeT(env[n], (d + 3) % 6) === WM.edgeT(cell, d)) v++; }); if (v > bv) { bv = v; best = r; } }
-  return best;
-}
 function rotate(dir) { if (!UI.ghost || !tutOK({ what: 'rot' })) return; if (G.hold.tile.t.length > 1) { UI.ghost.rot = (UI.ghost.rot + (dir < 0 ? 5 : 1)) % 6; sfx('tap'); } else toast('One terrain: no need to turn it.'); render(); }
+// the point button for one way to turn the ghost: same as rotate, to that way
+function setRot(r) { if (!UI.ghost || !tutOK({ what: 'rot' })) return; if (G.hold.tile.t.length > 1) { UI.ghost.rot = r; sfx('tap'); } render(); }
 function confirmPlace() { if (!UI.ghost || !tutOK({ what: 'ok' })) return; act({ t: 'place', c: UI.ghost.c, rot: UI.ghost.rot }); fitView(); }
 function undoTake() { if (!UI.undo || !tutOK({ what: 'undo' })) return; G = UI.undo; UI.undo = null; UI.ghost = null; sfx('tap'); render(); fitView(); }
 // ---------------------------------------------------------------- pan and zoom
@@ -403,7 +400,7 @@ function drawMap() {
     out += '<g class="hx' + (tgt ? ' tgt' : '') + (lit.indexOf(c) >= 0 ? ' lit' : '') + (pvl.indexOf(c) >= 0 ? ' pvlit' : '') + (brk.indexOf(c) >= 0 ? ' pvbrk' : '') + (isLast ? ' last' : '') + (an1 && an1.c === c && an1.k === 'drop' ? ' drop' : '') + '" data-c="' + c + '">' + tileSvg(x, p[0], p[1], SZ - 1, x.rot, { tok: x.tok, map: 1, hop: an1 && an1.c === c && an1.k === 'hop' }) + (tgt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + (UI.ring && UI.aiRun && UI.view !== meSeat() && UI.ring.indexOf(c) >= 0 ? '<polygon class="nwr" points="' + poly(p[0], p[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>';
   });
   if (mine && G.stage === 'tile') {
-    var sb = {}, top = 0; if (hon) WM.spots(env).forEach(function (c) { sb[c] = pvSpotBest(env, c); top = Math.max(top, sb[c]); });
+    var sb = {}, top = 0; if (hon) WM.spots(env).forEach(function (c) { sb[c] = pvSpot(env, c).d; top = Math.max(top, sb[c]); });
     WM.spots(env).forEach(function (c) { var bst = top > 0 && sb[c] === top; if (UI.ghost && UI.ghost.c === c) return; var p = pix(c); out += '<polygon class="spot' + (UI.hov === c ? ' hov' : '') + (bst ? ' best' : '') + '" data-c="' + c + '" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; if (hon) bad += pvBadge(p[0], p[1], sb[c], c, 1, 0, bst); });
     if (UI.ghost) { var p = pix(UI.ghost.c), gt = quickTok() && ghostTakes(); out += '<g class="ghost' + (gt ? ' tgt' : '') + '" data-c="' + UI.ghost.c + '">' + tileSvg(G.hold.tile, p[0], p[1], SZ - 1, UI.ghost.rot) + '<polygon class="gring" points="' + poly(p[0], p[1], SZ + 2, [0, 1, 2, 3, 4, 5]) + '"/>' + (gt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>'; }
   }
@@ -464,7 +461,12 @@ function renderDock() {
       }
     } else if (G.stage === 'tile') {
       a += '<span class="held">' + mkTile(G.hold.tile, 24) + mkTok(G.hold.tok) + '</span>';
-      if (UI.ghost) { if (G.hold.tile.t.length > 1) a += (quickTok() ? '<button type="button" class="ab rb" id="rotL" aria-label="Turn the tile left">&#8634;</button>' : '') + '<button type="button" class="ab' + (quickTok() ? ' rb' : '') + '" id="rotB" aria-label="Turn the tile right">&#8635;' + (quickTok() ? '' : ' Turn') + '</button>'; a += '<button type="button" class="ab pri" id="okB">' + (quickTok() && WM.tokSpots(G.seats[G.cur].env, G.hold.tok).length + (ghostTakes() ? 1 : 0) ? 'Place tile' : 'Place') + '</button>'; }
+      if (UI.ghost) {
+        if (G.hold.tile.t.length > 1) {
+          if (hintsOn()) a += '<div class="rots" role="group" aria-label="Points for each way to turn it">' + pvSpot(s.env, UI.ghost.c).all.map(function (x) { return '<button type="button" class="rot' + (x.rot === UI.ghost.rot ? ' on' : '') + '" data-rot="' + x.rot + '" aria-pressed="' + (x.rot === UI.ghost.rot ? 'true' : 'false') + '">' + (x.d > 0 ? '+' : x.d < 0 ? '\u2212' : '') + Math.abs(x.d) + '</button>'; }).join('') + '</div>';
+          a += '<button type="button" class="ab" id="rotB" aria-label="Turn the tile">&#8635; Turn</button>';
+        }
+        a += '<button type="button" class="ab pri" id="okB">' + (quickTok() && WM.tokSpots(G.seats[G.cur].env, G.hold.tok).length + (ghostTakes() ? 1 : 0) ? 'Place tile' : 'Place') + '</button>'; }
       if (UI.undo) a += '<button type="button" class="ab" id="undoB">Back</button>';
     } else if (G.stage === 'tok') {
       a += '<span class="held">' + mkTok(G.hold.tok) + '</span><button type="button" class="ab" id="backB" aria-label="Skip the animal: it goes back to the bag">Skip animal</button>';
@@ -746,6 +748,7 @@ document.addEventListener('click', function (e) {
   var id = t.id;
   if (t.classList.contains('mt')) return onMarket('t', +t.dataset.i);
   if (t.classList.contains('mk')) return onMarket('k', +t.dataset.i);
+  if (t.classList.contains('rot') && t.parentNode.classList.contains('rots')) return setRot(+t.dataset.rot);
   if (t.classList.contains('sg')) { var k = t.parentNode.dataset.k, v = t.dataset.v; UI.setup[k] = k === 'ai' || k === 'cards' ? v : +v; if (UI.setup.humans + UI.setup.opp > 4) UI.setup.opp = 4 - UI.setup.humans; if (UI.setup.humans + UI.setup.opp < 1) UI.setup.opp = 0; showTitle(); return; }
   if (t.classList.contains('tsz')) { UI.setup.opp = +t.dataset.n - 1; UI.setup.humans = 1; showTitle(); return; }
   if (t.classList.contains('ea')) { panTo(t.dataset.c); return; }
@@ -771,7 +774,6 @@ document.addEventListener('click', function (e) {
     case 'wokB': if (!UI.wipe || !UI.wipe.length || !tutOK({ what: 'wok' })) break; WM.apply(G, { t: 'wipe', idx: UI.wipe.slice() }); UI.wipe = null; sfx('wipe'); render(); break;
     case 'cancelB': if (!tutOK({ what: 'cancel' })) break; UI.free = null; UI.wipe = null; render(); break;
     case 'rotB': rotate(1); break;
-    case 'rotL': rotate(-1); break;
     case 'okB': confirmPlace(); break;
     case 'undoB': undoTake(); break;
     case 'backB': if (!tutOK({ what: 'back' })) break; act({ t: 'back' }); break;

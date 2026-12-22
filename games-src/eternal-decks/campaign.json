@@ -213,9 +213,10 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {
-     "favors": 3
+     "favors": 3,
+     "gentle": true
     },
-    "text": "You start with all 3 Favors."
+    "text": "All 3 Favors, and gentle rows: one space shorter."
    },
    "unlock": [
     {
@@ -730,10 +731,11 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {
-     "favors": 2
+     "favors": 2,
+     "gentle": true
     },
     "twist": null,
-    "text": "Two Favors."
+    "text": "Two Favors, and gentle rows: one space shorter."
    },
    "unlock": [
     {

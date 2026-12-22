@@ -75,7 +75,6 @@ body.t2 #t2roll .t2rlab { font-size: 16px; color: #fff3c4; text-shadow: 0 1px 3p
   body.t2 #t2roll > .t2dd > .t2p, body.t2 #t2roll .t2d { width: 88px !important; height: 88px !important; border-radius: 14px; }
   body.t2 #t2roll .t2d svg, body.t2 #t2roll .t2d .t2p { width: 66px !important; height: 66px !important; }
   body.t2 #t2roll .t2rlab { font-size: 28px; font-weight: 800; letter-spacing: .02em; }
-  #gwSide .gwev { flex: 1 1 auto; } #gwSide .gwev p { font-size: 19px; }
 }
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   body.t2 #t2tray .t2hand { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 14px 8px; width: 100%; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
@@ -92,11 +91,6 @@ body.t2 #t2top .t2i.off { opacity: .9; filter: saturate(.75); }   /* M4: undo st
   html body.t2 .t2turn .tt .tl, html body.t2 .t2turn .tt.past .tl { color: #f2e3bf; font-size: 16px; }
   html body.t2 .t2turn .tt.now .tl { color: #ffd76a; }
   html body.t2 .t2turn .tt:not(.now) i svg { filter: brightness(0) invert(.9); } html body.t2 .t2turn .tt.past i { opacity: .8; } html body.t2 .t2turn .tt.now i svg * { stroke: #1a0d05; }
-  #gwSide .gwev { flex: 0 0 auto !important; }
-  #gwSide .gwmore { margin-top: 4px; min-height: 44px; padding: 6px 16px; border-radius: 8px; border: 1px solid #c9a24a; background: #3a2414; color: #ffe9a8; font: 700 16px 'Alegreya Sans', sans-serif; cursor: pointer; }
-  #gwSide .twfs { margin-top: 0 !important; flex: 1 1 auto; display: flex; flex-direction: column; }
-  #gwSide .twfs ul { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly; }
-  #gwSide .twfs li { margin: 0; font-size: 20px; } #gwSide .twfs .twd { width: 56px; height: 56px; }
   #twActs .twr { flex: 1 1 auto; max-height: 110px; }
 }
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
@@ -125,9 +119,6 @@ body.t2 #t2top .t2i.off { opacity: .9; filter: saturate(.75); }   /* M4: undo st
 .twhow ol { padding: 0 18px 8px; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   html body.t2 .t2turn .tt.now .tl { font-size: 16px; }   /* N7: every step label >= 16px */
-  #gwSide .twfs { flex: 0 0 auto !important; }   /* N4: a tight legend, not 140px gaps */
-  #gwSide .twfs ul { flex: 0 0 auto !important; justify-content: flex-start !important; display: block; }
-  #gwSide .twfs li { margin: 0 0 12px; } #gwSide .twfs li:last-child { margin-bottom: 0; }
   body.t2 #t2tray .t2dice.now { width: fit-content; min-width: 300px; max-width: 100%; margin-inline: auto; box-sizing: border-box; }   /* N6: the dish hugs its dice */
   body.t2 #t2tray .t2cards { justify-content: center; }
 }
