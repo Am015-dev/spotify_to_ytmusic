@@ -362,7 +362,7 @@ function render() {
   try { GXH.phase(myTurn() ? helpPhase() : null); } catch (e) { }
 }
 /* every ★ says why (R21): one short reason line under the prompt, also in the tile card and the bulb */
-var TWHY = { castle: 'a free action when built', mine: 'pays silver every season', ship: 'loads goods, banner up the track', pas: 'animals score when the region fills', know: 'bends one rule for you',
+var TWHY = { castle: 'a free action when built', mine: 'pays silver every season', ship: 'loads goods, banner up the track', pas: 'its animals score when built', know: 'bends one rule for you',
   hall: 'build one more tile at once', carp: 'then take any Building', chapel: 'then take a Keep, Mine or Lore', mkt: 'then take a Barge or Pasture', inn: 'gives 4 workers', mint: 'gives 2 silver', tower: 'scores 4 points', store: 'sell goods with any die' };
 function tileWhy(t) { return t ? (t.t === 'bld' ? TWHY[t.k] : TWHY[t.t]) || 'more land' : ''; }
 function starWhy(m) {
@@ -588,11 +588,11 @@ function promptText() {   /* the one line: at most 12 words */
     return 'Your ' + v + ' can ' + (o.length ? o.join(', ') + ' or ' : 'only ') + 'hire.';
   }
   var m = hints() ? hardMove() : null, w = m && m.w ? 'A worker helps: ' : '';   /* with hints on, the line names the ★ move */
-  var wy = whyOf(m), tail = wy ? ': ' + wy + '.' : '.';
-  if (m && m.k === 'take') return w ? w + 'take the ' + tlabel(G.depots[m.v][m.slot]) + ' from stall ' + m.v + tail : (far ? 'At the market, your ' + m.v + ' takes the ' : 'Your ' + m.v + ' takes the ') + tlabel(G.depots[m.v][m.slot]) + tail;
-  if (m && m.k === 'buy') return (far ? 'To the market: buy the ' : m.v ? 'Stall ' + m.v + ': buy the ' : 'Back lane: buy the ') + tlabel(VB.buyTile(G, m)) + ' for silver' + tail;
-  if (m && m.k === 'place') return 'Tap the ' + tlabel(p.store[m.s]) + ' in storage to build' + tail;
-  if (m && m.k === 'sell') return (w ? w + 'tap' : 'Tap') + ' your ' + VB.GOODS[m.v] + ' to sell' + tail;
+  var wy = whyOf(m), hint = function (what) { var l = what + (wy ? ': ' + wy : '') + '.'; return l.split(' ').length > 12 ? what + '.' : l; };   /* the reason only when the line stays at 12 words */
+  if (m && m.k === 'take') return hint(w ? w + 'take the ' + tlabel(G.depots[m.v][m.slot]) + ' from stall ' + m.v : (far ? 'At the market, your ' + m.v + ' takes the ' : 'Your ' + m.v + ' takes the ') + tlabel(G.depots[m.v][m.slot]));
+  if (m && m.k === 'buy') return hint((far ? 'To the market: buy the ' : m.v ? 'Stall ' + m.v + ': buy the ' : 'Back lane: buy the ') + tlabel(VB.buyTile(G, m)) + ' for silver');
+  if (m && m.k === 'place') return hint('Tap the ' + tlabel(p.store[m.s]) + ' in storage to build');
+  if (m && m.k === 'sell') return hint((w ? w + 'tap' : 'Tap') + ' your ' + VB.GOODS[m.v] + ' to sell');
   if (m && m.k === 'workers') return 'Tap your ' + p.dice[m.die] + ', then swap it for workers to change dice later.';
   return UI.mode === 'lesson' && G.nPhases > 1 ? 'Your turn. The goal is on the lesson card.' : 'Your turn. Tap a die to see what it can do.';
 }
@@ -761,7 +761,7 @@ function doMove(m) {
   var g0 = G;
   var seq = Promise.resolve();
   var why0 = m.k === 'sell' ? 'goods sold' : m.k === 'buy' ? 'back lane' : m.k === 'workers' ? 'hired' : '';
-  function gain(id, txt, why) { if (riv) { if (/^-/.test(txt)) return; parts.push(txt); setCap(said.replace(/, (using|free) .*$| (on|with) a \d.*$/, '') + ': ' + parts.join(', ') + '.'); } else if (sold) sold.push(txt); else popAt(rectOf(id), txt + (why ? ', ' + why : '')); }
+  function gain(id, txt, why) { if (riv) { if (/^-/.test(txt)) return; parts.push(txt); var hd = said.replace(/, (using|free) .*$| (on|with) a \d.*$/, '') + ': ', ln = hd + parts.join(', ') + '.'; setCap(ln.split(' ').length > 12 ? hd + parts.slice(0, -1).map(function (x) { return x.split(', ')[0]; }).concat(parts.length > 2 ? txt.split(', ')[0] : txt).join(', ') + '.' : ln); } else if (sold) sold.push(txt); else popAt(rectOf(id), txt + (why ? ', ' + why : '')); }
   r.ev.forEach(function (ev) {
     seq = seq.then(function () {
       if (G !== g0) return;   /* a new game started meanwhile */
@@ -944,13 +944,13 @@ function estateSvg(no, w, keep) {   /* one estate as a small drawn map; keep = s
   return '<svg width="' + w + '" height="' + H + '" viewBox="0 0 ' + w + ' ' + H + '" aria-hidden="true">' + out + '</svg>';
 }
 function showEstates() {   /* the nine estates of the box: pick one, then the dark green space to start from */
-  var st = $('#start'); st.innerHTML = ''; var c = h('div.tcard.estc'), M = VB.MAPS[SET.map - 1], keep = SET.keep == null ? M.HOME : SET.keep, w = Math.min(330, innerWidth - 72);
+  var st = $('#start'); st.innerHTML = ''; var c = h('div.tcard.estc'), M = VB.MAPS[SET.map - 1], keep = SET.keep == null ? M.HOME : SET.keep, ph = innerWidth < 600, w = ph ? 258 : 330;
   c.appendChild(h('h1', { text: 'Estate ' + SET.map }));
   var big = h('div.estbig', { html: estateSvg(SET.map, w, keep) }); c.appendChild(big);
   big.addEventListener('click', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-keep'); if (k != null) { SET.keep = +k; showEstates(); } });
   c.appendChild(h('p.tip', { text: 'The ring is your start keep. Tap another dark green space to start there.' + (SET.map === 1 ? ' On this one everybody starts alike.' : SET.map === 8 ? ' Many players find this estate the strongest.' : '') }));
   var g = h('div.estgrid'); c.appendChild(g);
-  VB.MAPS.forEach(function (m) { g.appendChild(h('button' + (m.no === SET.map ? '.on' : ''), { type: 'button', 'aria-label': 'Estate ' + m.no, 'aria-pressed': m.no === SET.map ? 'true' : 'false', html: estateSvg(m.no, 78) + '<b>' + m.no + '</b>', onclick: function () { SET.map = m.no; SET.keep = null; showEstates(); } })); });
+  VB.MAPS.forEach(function (m) { g.appendChild(h('button' + (m.no === SET.map ? '.on' : ''), { type: 'button', 'aria-label': 'Estate ' + m.no, 'aria-pressed': m.no === SET.map ? 'true' : 'false', html: estateSvg(m.no, ph ? 62 : 78) + '<b>' + m.no + '</b>', onclick: function () { SET.map = m.no; SET.keep = null; showEstates(); } })); });
   c.appendChild(h('button.btn.big', { type: 'button', id: 'estOk', text: 'Take this estate', onclick: showSetup }));
   st.appendChild(c);
 }
