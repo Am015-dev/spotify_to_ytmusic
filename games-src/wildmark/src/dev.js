@@ -21,6 +21,7 @@
     if (name === 'legal') return WM.moves(G).map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') {
       if (G.over) throw new Error('game over');
+      if (UI.aiHold) { UI.aiHold(); return { applied: 'tap to go on' }; }   // a waiting rival step: this is the player's tap
       if (G.seats[G.cur].ai) throw new Error('rival is to move; wait for it');
       var L = WM.moves(G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move');
       if (!L.some(function (x) { return JSON.stringify(x) === JSON.stringify(m); })) throw new Error('not a legal move');
