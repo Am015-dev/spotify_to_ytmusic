@@ -61,7 +61,7 @@
 "ume(sad): No, no. Completely. | ume!laugh"]}
 },
 "stops":{
-"c1":{"foe":"pip","pre":"open","before":[
+"c1":{"foe":"pip","pre":"open","cast":"you@20 suzu@46 pip@78","before":[
 "you: One bite, and no name. Where were you at noon, Pip? | you!point",
 "pip(oh): Me? One bite? I have never stopped at one bite in my life! | pip!jump",
 "suzu: Play him for it. Take one plate, pass the rest on. He grabs what shines."],

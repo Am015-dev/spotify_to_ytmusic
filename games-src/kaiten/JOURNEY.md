@@ -40,7 +40,7 @@ Win rates in %, 200 games per stop and level, `node game/campsim.js 200`. The pl
 | 9 | Kindly Tell That Man | Odile, 4 at the table | Four at the table, eight plates each. | Lamps from the quay | 80 | 71 | 51 |
 | 10 boss | Double Dessert | Odile | Today the most Custard Cups score 12, for everybody. | A cake counter | 78 | 67 | 49 |
 | 11 | Better Notes | Kofi, 3 at the table | Kofi goes for every roll. Decide whether to race him. | A string of flags | 81 | 64 | 45 |
-| 12 | The Empty Table | Odile | You and Odile also serve a third table. It counts for rolls and custard but cannot win. | A table with a cloth | 77 | 60 | 55 |
+| 12 | The Empty Table | Odile | You both also serve a third table. It counts for rolls and custard. | A table with a cloth | 77 | 60 | 55 |
 | 13 | Five at One Table | Taro, 5 at the table | Five at the table, seven plates each. A hand comes back once. | A longer belt | 76 | 63 | 46 |
 | 14 | It Saves on Scissors | Auntie Suzu | Twin Sticks: on a later turn, take two plates at once. | A good teapot | 71 | 59 | 43 |
 | 15 boss | The Golden Plate | Taro | Taro plays better than anybody so far. | The Golden Plate | 69 | 55 | 37 |

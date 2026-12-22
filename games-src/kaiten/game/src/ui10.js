@@ -43,11 +43,11 @@ function hlpWhy(v, mv) {
   if (k === 'tempura') t = g > 0 ? 'Pairs up with your Crispy Prawn:' + plus : 'Two Crispy Prawns score 5; you need a partner.';
   else if (k === 'sashimi') t = g > 0 ? 'Completes three Fish Slices:' + plus : 'Three Fish Slices score 10; this starts a set.';
   else if (k === 'dumpling') t = 'Every Steam Bun scores more than the last.' + plus;
-  else if (k === 'roll1' || k === 'roll2' || k === 'roll3') t = 'Roll icons: the most this round scores 6.';
+  else if (k === 'roll1' || k === 'roll2' || k === 'roll3') t = 'Roll icons: the most this round scores ' + D.makiFirst + '.';
   else if (k === 'salmon' || k === 'squid' || k === 'egg') t = c.wasabiUnused > 0 ? 'Lands on your Fire Paste and scores triple:' + plus : TY[k].name + ' scores' + plus.replace(' now.', ' now.');
   else if (k === 'wasabi') t = 'Fire Paste triples the next nigiri you take.';
   else if (k === 'chop') t = 'Twin Sticks let you take two dishes later.';
-  else if (k === 'pudding') t = 'Custard Cups pay at the end: most scores 6.';
+  else if (k === 'pudding') t = 'Custard Cups pay at the end: most scores ' + D.puddingMost + '.';
   else t = 'The best dish for you right now.';
   return hlpCap(t.replace(/:\s*\+/, ': +'), 15);
 }

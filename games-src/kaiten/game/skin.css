@@ -316,3 +316,17 @@ html.ph #stage .srow:has(.pod:nth-child(4)) .slab{font-size:14px;padding:2px 3px
 /* setup: the two printed variants; the third table has a covered dish for a face */
 .variants{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.variants .chipb{width:auto;min-height:44px;padding:6px 14px;font-size:16px}.variants .sm{flex:1 0 100%;margin:0;font-size:16px}
 .thirdav{display:grid;place-items:center;width:100%;height:100%}.thirdav>*{max-width:90%;max-height:90%}
+
+/* ---- the journey: map kit and story stage in the colours of the restaurant; the road is the conveyor belt ---- */
+.gxc.gxj-on{--gxj-head:#5a2a20;--gxj-card:#fffaf0;--gxj-ink:#3a1d18;--gxj-dim:#6b4a40;--gxj-line:#e6d3b0;--gxj-go:#b5342a;--gxj-road:#5b5360;--gxj-road-edge:#33262c;--gxj-ahead:#fff1d6;--gxj-walk:#e5553a;--gxj-walk-edge:#7d2216;--gxj-next:#e5553a}
+.gxj-on .gxj-lv{background:#3f1b14}
+.gxj-on .gxj-road .ahead{stroke-width:20;stroke-dasharray:.1 46}
+.gxj-on .gxj-map.tall .ahead{stroke-width:15;stroke-dasharray:.1 36}
+.kk-place{display:block;width:100%;max-height:42vh;border-radius:14px;background:linear-gradient(#f7c08e 0 92%,#e2bd88 92%)}
+.gxj-on .gxj-lv button[aria-pressed=true]{background:#b5342a;color:#fff}
+.kk-pl{margin-right:52px}
+.kk-cloth{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.gxc.gxj-on .kk-cloth button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 9px;border:2px solid var(--gxj-line);border-radius:12px;background:var(--gxj-card);color:var(--gxj-ink);font-size:16px;font-weight:700}
+.gxc.gxj-on .kk-cloth button[aria-pressed=true]{border-color:var(--gxj-go)}
+.kk-cloth i{width:22px;height:22px;border-radius:50%}
+.kk-story{--gxs-room:#4a2018;--gxs-cloth:#b5342a;--gxs-cloth2:#9c2a22;--gxs-paper:#fffaf0;--gxs-ink:#3a1d18;--gxs-go:#b5342a;--gxs-mark:#b5342a;--gxs-mark-off:#e6d3b0;--gxs-font:inherit}

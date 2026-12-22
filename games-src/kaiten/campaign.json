@@ -1029,7 +1029,7 @@
    "boss": false,
    "stop": {
     "line": "One table is laid every night, and nobody ever comes.",
-    "new": "You and Odile also serve a third table. It counts for rolls and custard but cannot win.",
+    "new": "You both also serve a third table. It counts for rolls and custard.",
     "after": "An old man knocks there at midnight. They close at eleven."
    },
    "opponent": {
