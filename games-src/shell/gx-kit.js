@@ -124,22 +124,11 @@
     GX.drawer(id, o.title || 'Menu', body, false);
     if (o.menu) doc.documentElement.classList.add('gx-read');   // the same reading size and line length for the rules page
     var page = 'menu', head = function (t) { var d = doc.getElementById(id), h = d && d.querySelector('.gx-drawer-head h2'); if (h) h.textContent = t; };
-    var menuPage = function (list) {
-      var m = el('div', 'gx-menu'), add = function (label, fn, sure, cls) {
-        var b = btn('gx-mi' + (cls || ''), label, function () {
-          if (sure && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again: ' + label; return; }
-          fn(); }); m.appendChild(b); return b; };
-      add('Continue', function () { GX.close(); }, 0, ' go');
-      var set = function () { var b = add('Settings', function () { GX.menuPage('settings'); }); b.dataset.gxPage = 'settings'; }, done = 0;
-      list.forEach(function (x) { if (!done && /^(New |Restart|Leave)/.test(x[0])) { set(); done = 1; } add(x[0], x[1], x[2]); });
-      if (!done) set();
-      return m;
-    };
     GX.menuPage = function (p) { page = p; if (GX.open !== id) GX.show(id); page = p; render(); var d = doc.getElementById(id), f = d && d.querySelector(p === 'menu' ? '.gx-mi' : '.gx-set-back'); if (d) d.querySelector('.gx-drawer-body').scrollTop = 0; if (f) f.focus({ preventScroll: true }); };
     var render = function () {
       body.innerHTML = '';
       if (o.menu) {
-        if (page === 'menu') { head(o.title || 'Menu'); body.appendChild(menuPage(o.menu())); return; }
+        if (page === 'menu') { head(o.title || 'Menu'); body.appendChild(GX.menuList(o.menu(), function () { GX.menuPage('settings'); })); return; }
         head('Settings'); var back = btn('gx-sb gx-set-back', 'Back to the menu', function () { GX.menuPage('menu'); }); body.appendChild(back);
       }
       var nav = el('nav', 'gx-set-nav'); nav.setAttribute('aria-label', 'Menu sections'); if (!o.menu) body.appendChild(nav);

@@ -1,4 +1,4 @@
-// UI-only play (W394): a Quick game and Story stage 1 played to the result by TAPS ON VISIBLE, UNCOVERED UI at 390x763 (no engine shortcuts:
+// UI-only play (W394): a Quick game played to the result (the journey: journey-test.js --play) by TAPS ON VISIBLE, UNCOVERED UI at 390x763 (no engine shortcuts:
 // every tap is a touchscreen tap at the centre of an element whose elementFromPoint is that element). Only pre-seeded storage: tutorial marked done.
 //   node play-ui.js     prints PASS/FAIL lines, exit 1 on a problem
 const PW = (() => { try { return require('playwright'); } catch (e) { return require('../../node_modules/playwright'); } })();
@@ -49,16 +49,4 @@ async function playMeal(p, tag, until) {
     if (SHOTS && res) await p.screenshot({ path: path.join(SHOTS, 'result.png') });
     if (errs.length) note(tag, 'console errors: ' + errs.slice(0, 3).join(' | '));
     console.log((probs.some(x => x.startsWith(tag)) ? 'FAIL' : 'PASS') + ' quick game by UI taps, ' + r.picks + ' picks, ' + r.taps + ' taps'); await ctx.close(); }
-  // ---- Story stage 1: title -> Story -> chapter 1 -> intro -> meal -> outro -> result
-  { const tag = 'story'; const { ctx, p, errs } = await mk(b, true);
-    if (!await tapSel(p, '#start .tbtn.story')) note(tag, 'no Story button'); await sleep(900);
-    if (!await tapSel(p, '.gxc-node')) note(tag, 'no chapter node on the map'); await sleep(600);
-    if (!await tapSel(p, '.gxc-btn.go')) note(tag, 'no Play on the chapter sheet'); await sleep(800);
-    let intro = 0; for (let k = 0; k < 12; k++) { const sc = await p.evaluate(() => !!document.querySelector('.gxc-scene-on')); if (!sc) break; if (!await tapSel(p, '.gxc-scene-on .gxc-btn.go')) await sleep(300); else intro++; await sleep(500); }
-    if (intro < 2) note(tag, 'chapter intro scene had ' + intro + ' beats');
-    const r = await playMeal(p, tag, async () => p.evaluate(() => !!document.querySelector('.gxc-res-on')));
-    const res = await p.evaluate(() => { const c = document.querySelector('.gxc-res-on'); return c && c.innerText.replace(/\n+/g, ' / ').slice(0, 160); });
-    if (!res) note(tag, 'no stage result screen'); else if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'story-result.png') });
-    if (errs.length) note(tag, 'console errors: ' + errs.slice(0, 3).join(' | '));
-    console.log((probs.some(x => x.startsWith(tag)) ? 'FAIL' : 'PASS') + ' story stage 1 by UI taps, ' + r.picks + ' picks, result: ' + res); await ctx.close(); }
   await b.close(); console.log(probs.length ? 'PROBLEMS ' + probs.length + '\n  ' + probs.join('\n  ') : 'PROBLEMS 0'); process.exit(probs.length ? 1 : 0); })();

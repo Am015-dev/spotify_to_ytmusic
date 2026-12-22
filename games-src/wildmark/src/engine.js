@@ -35,7 +35,7 @@
     for (var s = 0; s < np; s++) {
       var env = {}, tri = W.STARTERS[st[s]], pos = [[0, 0], [-1, 1], [0, 1]];
       tri.forEach(function (t, i) { env[k(pos[i][0], pos[i][1])] = { id: -1 - s * 3 - i, t: t.t.slice(), a: t.a.slice(), key: !!t.key, rot: t.r || 0, tok: null }; });
-      G.seats.push({ name: names[s] || (s === 0 ? 'You' : W.RIVALS[(s - 1) % W.RIVALS.length]), ai: (o.ai && o.ai[s]) || null, env: env, acorns: (o.acorns && o.acorns[s]) || 0, done: 0 });
+      G.seats.push({ name: names[s] || (s === 0 ? 'You' : W.RIVALS[(s - 1) % W.RIVALS.length]), ai: (o.ai && o.ai[s]) || null, skill: (o.skills && o.skills[s]) || null, env: env, acorns: (o.acorns && o.acorns[s]) || 0, done: 0 });
     }
     var need = (G.solo ? 2 : np) * G.turns + 3 + (G.solo ? 0 : 0);
     var pool = shuffle(G, clone(W.TILES)); G.supply = pool.slice(0, Math.min(pool.length, need));

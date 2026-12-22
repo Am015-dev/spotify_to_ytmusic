@@ -319,3 +319,8 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .win.small.setup p { margin: 12px 0 6px; font-weight: 700; }
 .win.small.setup .edj-how { font-weight: 400; }
 .seat .slong { left: 122px; right: 8px; top: 22px; color: var(--dk); font-size: calc(17px * var(--tz, 1)); line-height: 1.2; }
+/* the short menu (GX.menuList) and its settings page: flat ground, words on one left edge */
+.gx-menu{display:grid;gap:10px}
+.gx-mi{appearance:none;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:8px 20px;border:2px solid #c9a55a;border-radius:10px;background:#fff8e6;box-shadow:none;color:#2a1d12;font:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer}
+.gx-mi.go{background:#e9b949;border-color:#2a1d12;color:#2a1d12}
+.win:has(.gx-menu) h3 { padding-left: 22px; }   /* over the words on the buttons */

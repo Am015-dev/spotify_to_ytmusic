@@ -8,7 +8,9 @@
 *{box-sizing:border-box}
 :root{--fs:15px;--ink:#2a2116;--paper:#f6eedb;--paper2:#ebdfc2;--moss:#23412f;--moss2:#2f5640;--F:#4f7a45;--G:#c9a443;--W:#3f8193;--acc:#e0a948;--red:#b8423a;
   --gx-bg:#1c2a20;--gx-bar:#16221a;--gx-panel:#f6eedb;--gx-ink:#2a2116;--gx-accent:#e0a948;--gx-sheet-h:47dvh;--sw:62px;--gxc-accent:#e0a948}
-@media (min-width:1024px){:root{--fs:16px;--gx-dock-w:clamp(380px,39vw,580px)}}
+@media (min-width:1024px){
+:root{--fs:16px;--gx-dock-w:clamp(380px,39vw,580px)}
+}
 html,body{margin:0;height:100%;overflow:hidden;font-size:var(--fs);color:var(--ink);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#1c2a20}
 button{font:inherit;color:inherit}
 svg{display:block}
@@ -19,155 +21,72 @@ svg{display:block}
 .gx-bar h1 .ic{width:26px;height:26px;display:inline-block}
 .gx-bar .gx-ibtn{color:var(--paper);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);font-size:var(--fs)}
 .gx-ibtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#barstat{font-size:var(--fs);font-weight:700;white-space:nowrap;background:rgba(224,169,72,.18);border:1px solid rgba(224,169,72,.5);border-radius:12px;padding:2px 8px}
-@media (max-width:640px){.gx-bar h1 .tt,.gx-bar .gx-ibtn span{display:none}.gx-bar{padding-left:6px;padding-right:6px;gap:4px}}
+@media (max-width:640px){
+.gx-bar h1 .tt,.gx-bar .gx-ibtn span{display:none}
+.gx-bar{padding-left:6px;padding-right:6px;gap:4px}
+}
 .gx-board{background:#2c3b28}
-#bd{position:absolute;inset:0;display:flex;flex-direction:column;gap:4px;padding:4px 6px 6px;background:radial-gradient(ellipse at 50% 30%,#3d5a3a,#22311f 75%)}
-/* ---- other players */
-#opps{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-height:44px}
-#opps::-webkit-scrollbar{display:none}
-.opp{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:2px 10px 2px 4px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.28);color:var(--paper);cursor:pointer;font-size:var(--fs)}
-.opp .pt{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:0 0 auto;display:block}
-.opp .pt svg,.opp .pt img{width:100%;height:100%}
-.opp b{font-weight:700}
-.opp.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.opp.pulse{animation:pulse .6s ease 2}
-@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 14px var(--acc)}}
-/* ---- feeder, tray, deck */
-#mid{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:60px}
-#feeder{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:4px;border-radius:12px;background:rgba(120,84,46,.75);border:2px solid #8a6238;flex:0 0 auto;width:min(40%,240px)}
-.die{appearance:none;border:0;padding:2px;aspect-ratio:1;border-radius:8px;background:#f6eedb;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;min-width:0}
-.die .fi{width:100%;height:100%}
-.die.gone{visibility:hidden}
-#tray{flex:1 1 auto;display:flex;gap:4px;min-width:0;justify-content:center}
-.deck{appearance:none;flex:0 0 auto;width:52px;min-height:56px;border-radius:8px;border:2px solid var(--paper);background:var(--moss2);color:var(--paper);font-size:var(--fs);font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:2px}
-/* ---- the mat: three habitat rows */
-#mat{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
-@media (max-width:999px) and (orientation:portrait){.row{min-height:52px}#mat{min-height:168px}}   /* rows never collapse; the panel scrolls instead (render.js fitDock) */
-.row{flex:1 1 0;min-height:0;display:grid;grid-template-columns:var(--rh,64px) repeat(5,var(--sw,minmax(0,1fr)));justify-content:center;gap:4px;padding:3px;border-radius:12px;position:relative}
-.row[data-h="0"]{background:linear-gradient(90deg,rgba(79,122,69,.95),rgba(79,122,69,.55))}
-.row[data-h="1"]{background:linear-gradient(90deg,rgba(201,164,67,.95),rgba(201,164,67,.55))}
-.row[data-h="2"]{background:linear-gradient(90deg,rgba(63,129,147,.95),rgba(63,129,147,.55))}
-.row .rowart{position:absolute;inset:0;border-radius:12px;overflow:hidden;z-index:0;opacity:.6}
-.row .rowart .art{width:100%;height:100%}
-.row>*:not(.rowart){position:relative;z-index:1}
-.ract{appearance:none;border:2px solid rgba(255,255,255,.65);border-radius:10px;background:rgba(20,28,18,.62);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:2px;min-height:44px;line-height:1.1;font-size:var(--fs)}
-.ract b{font-size:calc(var(--fs)*1.15)}
-.ract .bon{font-size:var(--fs);opacity:.95;color:#ffe2a0}
-.ract:disabled{opacity:.55;cursor:default}
-.ract.fire{animation:fire .7s ease}
-@keyframes fire{40%{background:var(--acc);color:var(--ink);transform:scale(1.06)}}
-.slot{border-radius:8px;border:2px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;color:var(--paper);font-size:var(--fs);min-width:0;min-height:0;background:rgba(0,0,0,.12);position:relative}
-.slot .ec{display:flex;align-items:center;gap:2px;font-weight:700;background:#1b2519;color:#fff8e6;border-radius:9px;padding:2px 8px}
-.slot .ec .egi{width:12px;height:15px}
-.slot.next{border-style:solid;border-color:rgba(255,255,255,.75)}
-/* ---- bird cards */
 .bc{position:relative;border-radius:8px;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,.35);border:2px solid #fff8e6;display:flex;flex-direction:column;cursor:pointer;min-width:0;min-height:0}
 .bc .pic{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#ddd}
-.bc .pic .art,.slot .bc .pic .art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bc .pic .art{position:absolute;inset:0;width:100%;height:100%;display:block}
 img.art.fi,img.art.egi,img.art.nsi{position:static;display:inline-block;object-fit:contain}
 .bc .pic .art svg{position:absolute;inset:0;width:100%;height:100%}
-.bc .pic .art.ph svg:not(.phbg){left:8%;top:12%;width:84%;height:84%}
 .bc .vp{position:absolute;right:2px;top:2px;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:var(--moss);color:#fff;font-weight:700;font-size:var(--fs);display:flex;align-items:center;justify-content:center;line-height:1}
-.bc .pwbar{flex:0 0 5px}
-.bc .pwbar.brown{background:#8a5a32}.bc .pwbar.pink{background:#d77aa0}.bc .pwbar.white{background:#e9e4d6;border-top:1px solid #bbb}.bc .pwbar.none{background:#bbb}
 .bc .meta{display:flex;align-items:center;gap:2px;padding:1px 3px;font-size:var(--fs);min-height:18px;flex-wrap:wrap}
 .bc .egi{width:12px;height:15px;display:inline-block}
 .bc .egi svg{width:100%;height:100%}
-.bc .tk{font-weight:700;font-size:var(--fs);padding:0 3px;border-radius:6px;background:#e8dcc0}
-.slot .bc{position:absolute;inset:0}
-.bc.on-board .meta{justify-content:center}
 .bc .nm{font-weight:700;font-size:var(--fs);line-height:1.12;padding:2px 4px 0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bc .cost{display:flex;gap:1px;align-items:center;padding:0 3px;flex-wrap:wrap}
 .bc .cost .fi{width:18px;height:18px}
 .bc .cost i{font-style:normal;font-size:var(--fs);font-weight:700;padding:0 1px}
-.bc .habs{display:flex;gap:2px;padding:1px 3px 3px}
-.bc .habs i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.3)}
-.hF{background:var(--F)}.hG{background:var(--G)}.hW{background:var(--W)}
 .fi{display:inline-block;width:20px;height:20px;flex:0 0 auto}
 .fi svg{width:100%;height:100%}
 .nsi{display:inline-block;width:16px;height:16px}
 .nsi svg{width:100%;height:100%}
-.tcard{width:min(62px,30%);aspect-ratio:3/4;flex:0 1 auto;position:relative}
-.tcard .bc{position:absolute;inset:0}
-/* chapter goal tracker + result */
-#goalbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:30px;padding:3px 10px;border-radius:15px;background:rgba(224,169,72,.22);border:2px solid var(--acc);color:#fff3d6;font-size:var(--fs);font-weight:700}
-#goalbar .gk{background:var(--acc);color:var(--ink);border-radius:9px;padding:0 7px;font-size:calc(var(--fs)*.85);text-transform:uppercase;letter-spacing:.04em}
-#goalbar .gt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#goalbar.met{background:rgba(110,180,90,.35);border-color:#9fd37f}
-#goalbar .gm{color:#bff0a0}
 .goalres{width:min(520px,100%);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:4px;text-align:center;font-size:var(--fs)}
-.goalres.met{background:rgba(110,180,90,.3);border:2px solid #9fd37f}.goalres.miss{background:rgba(184,66,58,.3);border:2px solid #e08a82}
+.goalres.met{background:rgba(110,180,90,.3);border:2px solid #9fd37f}
+.goalres.miss{background:rgba(184,66,58,.3);border:2px solid #e08a82}
 .goalres b{font-size:calc(var(--fs)*1.15)}
 .goalstars{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;align-items:center}
-.goalstars li{opacity:.55}.goalstars li.on{opacity:1;color:#ffe08a;font-weight:700}
+.goalstars li{opacity:.55}
+.goalstars li.on{opacity:1;color:#ffe08a;font-weight:700}
 .ovl .yr{font-size:calc(var(--fs)*1.1);font-weight:700}
-/* title keeps the top bar (Rules, Menu, sound) like the other shelf games; Goals/Log/hint only exist in a game */
 #title{top:var(--gx-bar-h,52px)}
 #title .art.bgart{top:var(--gx-bar-h,52px);height:auto;bottom:0}
-body:has(#title:not([hidden])) #goalsbtn,body:has(#title:not([hidden])) [data-gx="logd"],body:has(#title:not([hidden])) #bulbbtn{display:none}
+body:has(#title:not([hidden])) [data-gx="logd"]{display:none}
 .goalline{background:rgba(224,169,72,.22);border:2px solid var(--acc);border-radius:12px;padding:6px 10px}
-body:has(#title:not([hidden])) #barstat{display:none}
 .gx-set-nav{flex-wrap:wrap}
 .gx-set-nav .gx-chip{flex:0 0 auto;white-space:nowrap;padding:2px 12px}
-.tbirds{gap:10px;margin-top:16px}.tbirds .bc{width:92px;height:116px}
-/* drawers and their scrim sit above every overlay (the title keeps the top bar) */
-.gx-scrim{z-index:56}.gx-drawer{z-index:57}
-@media (max-width:640px){.gx-drawer{bottom:0;right:0;width:100%;border-radius:14px 14px 0 0}}
-/* bubbles are always opaque; story-map title never breaks mid-word */
+.gx-scrim{z-index:56}
+.gx-drawer{z-index:57}
+@media (max-width:640px){
+.gx-drawer{bottom:0;right:0;width:100%;border-radius:14px 14px 0 0}
+}
 .gxh-bub,.gxh-bub.gxt-bub{animation:none!important;opacity:1!important;background:#f3e6bf!important}
 .gxc-htitle{font-size:14px;overflow-wrap:normal;word-break:normal;text-wrap:balance;hyphens:none}
 .gxc-head .gxc-ib,.gxc-head button{white-space:nowrap}
-@media (min-width:1024px){.gxc-htitle,.gxc-htitle b{font-size:19px!important}}
-/* card finish: habitat colour band, power text laid out like a real card */
-.bc .hband{position:absolute;left:0;right:0;top:0;height:6px;display:flex;z-index:2}
-.bc .hband i{flex:1;display:block}
-.bc .pwt{margin:1px 3px 0;padding:2px 4px;border-radius:5px;font-size:10.5px;line-height:1.15;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;border-left:4px solid #bbb;background:#efe5cb}
-.bc .pwt.brown{border-left-color:#8a5a32;background:#f1e0c8}.bc .pwt.pink{border-left-color:#d77aa0;background:#f8e2ec}.bc .pwt.white{border-left-color:#c9c3b2;background:#f4f1e8}
-.bc.on-board .hband{height:4px}
-/* glowing legal targets */
-.glow{outline:3px solid #ffd76a;outline-offset:1px;box-shadow:0 0 14px 3px rgba(255,215,106,.85);animation:gl 1.2s ease-in-out 3}   /* the ONE suggested target (hints on): 3 pulses, then a still outline */
-#goalsbtn,#mapbtn{display:none!important}   /* top bar keeps 4: Hints, Log, Rules, Menu (Goals and Screen map live in Menu) */
-[data-a],.die,.slot,.bc,.a4{cursor:pointer;-webkit-tap-highlight-color:transparent}   /* iOS Safari sends no click to a plain div unless it looks clickable: glowing slots were dead taps on iPhone */
-.slot[data-legal]{outline:2px dashed rgba(255,215,106,.9);outline-offset:-3px}   /* where a chosen bird can go: a still dashed edge, no glow */
+@media (min-width:1024px){
+.gxc-htitle,.gxc-htitle b{font-size:19px!important}
+}
+[data-a],.bc{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes gl{50%{box-shadow:0 0 4px 1px rgba(255,215,106,.5)}}
-.sel{transform:translateY(-6px);outline:3px solid #fff;box-shadow:0 0 16px #fff}
-.firing{animation:firing .65s ease;z-index:5}
-@keyframes firing{0%{transform:scale(1)}35%{transform:scale(1.14);box-shadow:0 0 22px 6px #ffd76a}100%{transform:scale(1)}}
-.popfx{position:fixed;z-index:70;pointer-events:none;padding:3px 9px;border-radius:12px;background:var(--moss);color:#fff;font-weight:700;font-size:var(--fs);white-space:nowrap;animation:popup 1.1s ease forwards;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-@keyframes popup{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1;transform:translate(-50%,-10px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
-.chainline{position:fixed;z-index:69;pointer-events:none;border-radius:10px;border:3px solid #ffd76a;box-shadow:0 0 18px #ffd76a;animation:chain 1.2s ease forwards}
-@keyframes chain{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
-/* ---- dock */
-.gx-dock{background:var(--paper);color:var(--ink)}
-.gx-dock-head{font-size:var(--fs)}
-.gx-dock-head .gx-ibtn{background:rgba(0,0,0,.06)}
-#dockbody{padding:0 8px 8px;display:flex;flex-direction:column;gap:6px}
-#prompt{font-weight:700;font-size:calc(var(--fs)*1.08);line-height:1.25;min-height:1.3em}
-#acts{display:flex;flex-wrap:wrap;gap:6px}
 .btn{appearance:none;border:1px solid rgba(0,0,0,.25);border-radius:10px;background:#fffaf0;color:var(--ink);min-height:44px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:var(--fs);display:inline-flex;align-items:center;gap:6px}
 .btn.pri{background:var(--moss);color:#fff;border-color:var(--moss)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn .fi,.btn .egi,.btn .nsi{width:22px;height:22px;vertical-align:middle}
-#foodrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:var(--fs)}
-#foodrow .fd{display:inline-flex;align-items:center;gap:3px;font-weight:700}
-#foodrow .fd.zero{opacity:1;color:#5e5442}
-.fd.zero .fi{opacity:.45;filter:grayscale(1)}
-#foodrow .fd .fi{width:24px;height:24px}
-#hand{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;min-height:248px}
-#hand::-webkit-scrollbar{display:none}
-#hand .bc{flex:0 0 auto;width:calc((100% - 16px) / 3);height:238px}
-#hand .bc .pic{flex:0 0 56px}
-#hand .bc .nm{font-size:14px}
-#hand .bc .pwt{font-size:13px;line-height:1.15;-webkit-line-clamp:6;margin:2px 3px;padding:2px 3px}
-#hand .bc.cant{filter:saturate(.45) brightness(.92)}
-#hand .empty{font-size:var(--fs);opacity:.7;padding:8px}
-@media (max-width:999px){#feeder{grid-template-columns:repeat(3,44px);width:auto;gap:4px;padding:5px}.die{width:44px;height:44px;padding:4px}}
-@media (max-width:999px) and (max-height:700px){:root{--gx-sheet-h:41dvh}#feeder{grid-template-columns:repeat(5,36px);gap:2px;padding:4px}.die{width:36px;height:36px;padding:2px}.tcard{width:36px}.deck{width:44px;min-height:48px}#mid{min-height:0;gap:4px}#opps{min-height:40px}.opp{min-height:40px}#goalbar{min-height:26px;padding:1px 8px}#hand{min-height:200px}#hand .bc{height:196px;width:calc((100% - 16px) / 3)}#hand .bc .pwt{-webkit-line-clamp:3}}
-@media (max-width:999px) and (orientation:landscape) and (max-height:520px){.gx-main{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr)}html body .gx-app .gx-dock{max-height:none;height:100%;border-radius:0}.gx-grab{display:none}.gx-dock-head .gx-ibtn{display:none}
-#hand{flex-wrap:wrap;overflow-x:hidden;min-height:0}#hand .bc{width:calc((100% - 12px) / 3);height:176px}.gx-drawer{top:calc(var(--gx-bar-h) + 6px);left:auto;right:6px;bottom:6px;width:min(520px,calc(100vw - 12px));height:auto;max-height:none;border-radius:var(--gx-radius);transform:translateX(calc(100% + 16px))}.ttl{margin-top:8px;font-size:30px}.tbirds{display:none}.tmenu{margin-top:8px;gap:8px}.tmenu .btn,.tmenu button[data-gxt-open]{min-height:48px}}
-@media (min-width:1000px){#hand{flex-wrap:wrap;overflow-x:hidden;overflow-y:visible}#hand .bc{width:172px;height:300px}#hand .bc .pic{flex-basis:110px}#hand .bc .nm{font-size:16px}#hand .bc .pwt{font-size:16px;-webkit-line-clamp:6;margin:2px 4px}.tcard{width:min(96px,30%)}#feeder{width:min(36%,300px)}.deck{width:72px;min-height:80px}#opps{min-height:52px}:root{--rh:96px}}
-/* ---- overlays */
+@media (max-width:999px) and (max-height:700px){
+:root{--gx-sheet-h:41dvh}
+}
+@media (max-width:999px) and (orientation:landscape) and (max-height:520px){
+.gx-main{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr)}
+.gx-drawer{top:calc(var(--gx-bar-h) + 6px);left:auto;right:6px;bottom:6px;width:min(520px,calc(100vw - 12px));height:auto;max-height:none;border-radius:var(--gx-radius);transform:translateX(calc(100% + 16px))}
+.ttl{margin-top:8px;font-size:30px}
+.tmenu{margin-top:8px;gap:8px}
+.tmenu .btn,.tmenu button[data-gxt-open]{min-height:48px}
+}
+@media (min-width:1000px){
+:root{--rh:96px}
+}
 .ovl{position:fixed;inset:0;z-index:50;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#3d5a3a,#16221a 80%);color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:16px 16px calc(16px + var(--sab,env(safe-area-inset-bottom,0px)))}
 .ovl .art.bgart{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
 .ovl h2{margin:6px 0;font-size:calc(var(--fs)*1.5);text-align:center}
@@ -179,7 +98,6 @@ body:has(#title:not([hidden])) #barstat{display:none}
 .tmenu .btn.big{min-height:60px;font-size:calc(var(--fs)*1.35);background:var(--acc);border-color:#b07a2a;color:var(--ink)}
 .tmenu .btn small{font-weight:400;opacity:.85}
 .tmenu button[data-gxt-open]{appearance:none;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.1);color:var(--paper);min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs)}
-.tbirds{display:flex;gap:6px;margin-top:10px;justify-content:center}
 .cfg{width:min(520px,100%);background:rgba(0,0,0,.25);border-radius:14px;padding:10px;margin-top:10px;display:flex;flex-direction:column;gap:8px}
 .cfg .lab{font-weight:700;font-size:var(--fs)}
 .seg{display:flex;gap:4px;flex-wrap:wrap}
@@ -190,19 +108,41 @@ body:has(#title:not([hidden])) #barstat{display:none}
 .keepgrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
 .keepgrid .bc{width:104px;height:150px}
 .keepgrid .bc .pic{flex:0 0 58px}
-/* starting hand: each bird is one full-width row (picture, name, cost, power in 2 lines), so 5 birds fit a 375x667 phone */
 .keepgrid .bc.big{flex:0 0 100%;width:auto;height:auto;min-height:0;overflow:hidden;border-width:2px}
 .keepgrid .bc.big .bk-pic{flex:0 0 74px;min-height:0;border-radius:6px 0 0 6px}
 .keepgrid .bc.big .bk-body{gap:2px;padding:4px 8px}
-.keepgrid .bc.big .bk-hab{display:flex;gap:4px}.keepgrid .bc.big .bk-hab .hb{font-size:12px;padding:0 6px}
-.keepgrid .bc.big .vpb{min-width:0;padding:2px 6px;flex-direction:row;gap:3px;align-items:baseline;border-radius:9px}.keepgrid .bc.big .vpb b{font-size:18px}.keepgrid .bc.big .vpb small{font-size:12px}
-.keepgrid .bc.big .bk-cost{gap:8px}.keepgrid .bc.big .bk-cost .ci{flex-direction:row;gap:2px;min-width:0}.keepgrid .bc.big .bk-cost .ci .fi{width:20px;height:20px}.keepgrid .bc.big .bk-cost .ci small{font-size:13px}
+.keepgrid .bc.big .vpb{min-width:0;padding:2px 6px;flex-direction:row;gap:3px;align-items:baseline;border-radius:9px}
+.keepgrid .bc.big .vpb b{font-size:18px}
+.keepgrid .bc.big .vpb small{font-size:12px}
+.keepgrid .bc.big .bk-cost{gap:8px}
+.keepgrid .bc.big .bk-cost .ci{flex-direction:row;gap:2px;min-width:0}
+.keepgrid .bc.big .bk-cost .ci .fi{width:20px;height:20px}
+.keepgrid .bc.big .bk-cost .ci small{font-size:13px}
 .keepgrid .bc.big .bk-nm{font-size:16px}
 .keepgrid .bc.big .bk-pw{font-size:13px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .keepgrid .bc.big.off{filter:grayscale(.7)}
 body:has(#setup:not([hidden])) .gx-app,body:has(#pass:not([hidden])) .gx-app,body:has(#result:not([hidden])) .gx-app{visibility:hidden}
-@media (min-width:1000px){#setup{padding-left:3vw;padding-right:3vw}#setup .keepgrid{gap:14px;width:100%}#setup .keepgrid .bc.big{flex:0 0 calc(50% - 7px);min-width:0;min-height:0}#setup>.keepgrid:nth-of-type(1){flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}#setup>.keepgrid:nth-of-type(1) .bc.big{width:auto;height:auto}#setup>.keepgrid:nth-of-type(1) .bc.big:last-child:nth-child(odd){grid-column:1/-1}#setup .bonc{flex:1 1 calc(50% - 7px);width:auto}#setup .keepgrid .bc.big .bk-pic{flex-basis:20%}#setup .keepgrid .bc.big .bk-nm{font-size:20px}#setup .keepgrid .bc.big .bk-pw{font-size:16px;-webkit-line-clamp:3}#setup .keepgrid .fbtn{width:88px;height:88px}#setup .keepgrid .fbtn .fi{width:60px;height:60px}#setup .bonc{padding:14px;font-size:18px}#setup .tmenu .btn.big{min-height:72px}}
-@media (min-width:1000px) and (min-height:1000px){#setup .bonc{padding:20px;font-size:20px}#setup .bonc{font-size:17px}#setup .tmenu:last-child{width:100%}}
+@media (min-width:1000px){
+#setup{padding-left:3vw;padding-right:3vw}
+#setup .keepgrid{gap:14px;width:100%}
+#setup .keepgrid .bc.big{flex:0 0 calc(50% - 7px);min-width:0;min-height:0}
+#setup>.keepgrid:nth-of-type(1){flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}
+#setup>.keepgrid:nth-of-type(1) .bc.big{width:auto;height:auto}
+#setup>.keepgrid:nth-of-type(1) .bc.big:last-child:nth-child(odd){grid-column:1/-1}
+#setup .bonc{flex:1 1 calc(50% - 7px);width:auto}
+#setup .keepgrid .bc.big .bk-pic{flex-basis:20%}
+#setup .keepgrid .bc.big .bk-nm{font-size:20px}
+#setup .keepgrid .bc.big .bk-pw{font-size:16px;-webkit-line-clamp:3}
+#setup .keepgrid .fbtn{width:88px;height:88px}
+#setup .keepgrid .fbtn .fi{width:60px;height:60px}
+#setup .bonc{padding:14px;font-size:18px}
+#setup .tmenu .btn.big{min-height:72px}
+}
+@media (min-width:1000px) and (min-height:1000px){
+#setup .bonc{padding:20px;font-size:20px}
+#setup .bonc{font-size:17px}
+#setup .tmenu:last-child{width:100%}
+}
 #setup .tmenu:last-child{position:sticky;bottom:0;padding:8px 0;margin-top:4px}
 .keepgrid .bc.off{filter:grayscale(.7)}
 .keepgrid .fbtn{appearance:none;width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -218,15 +158,13 @@ body:has(#setup:not([hidden])) .gx-app,body:has(#pass:not([hidden])) .gx-app,bod
 .stand tr.win td{color:#ffe2a0;font-weight:700}
 .pop{position:fixed;inset:0;z-index:55;background:rgba(10,14,10,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .pop .card{width:min(340px,100%);max-height:100%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:16px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.pop .bigpic{position:relative;width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden}
-.pop .bigpic .art{position:absolute;inset:0;width:100%;height:100%}
-.pop .bigpic .art svg{position:absolute;inset:0;width:100%;height:100%}
-.pop .bigpic .art.ph svg:not(.phbg){left:10%;top:12%;width:80%;height:84%}
 .pop h3{margin:8px 0 4px;font-size:calc(var(--fs)*1.3)}
 .pop .facts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:var(--fs);margin:4px 0}
 .pop .pw{border-radius:10px;padding:8px;font-size:var(--fs);margin:6px 0;line-height:1.35}
-.pop .pw.brown{background:#ead7c2;border-left:6px solid #8a5a32}.pop .pw.pink{background:#f6dce6;border-left:6px solid #d77aa0}.pop .pw.white{background:#fff;border-left:6px solid #bbb}.pop .pw.none{background:#eee}
-.pop .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.pop .pw.brown{background:#ead7c2;border-left:6px solid #8a5a32}
+.pop .pw.pink{background:#f6dce6;border-left:6px solid #d77aa0}
+.pop .pw.white{background:#fff;border-left:6px solid #bbb}
+.pop .pw.none{background:#eee}
 #toast{position:fixed;left:50%;top:calc(var(--gx-bar-h) + 10px);transform:translateX(-50%);z-index:65;pointer-events:none;display:flex;flex-direction:column;gap:6px;align-items:center;width:min(92vw,520px)}
 #toast .t{background:rgba(22,34,26,.94);color:var(--paper);padding:8px 14px;border-radius:12px;font-size:var(--fs);font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.4);text-align:center;animation:tin 2.6s ease forwards}
 @keyframes tin{0%{opacity:0;transform:translateY(-8px)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
@@ -235,60 +173,31 @@ body:has(#setup:not([hidden])) .gx-app,body:has(#pass:not([hidden])) .gx-app,bod
 .dr p,.dr li{margin:4px 0}
 .dr .gl{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.05);margin:4px 0}
 .dr .gl.now{background:rgba(224,169,72,.25);font-weight:700}
-.dr .minirow{display:grid;grid-template-columns:70px repeat(5,1fr);gap:3px;margin:4px 0;height:84px}
-.dr .minirow .rl{display:flex;align-items:center;font-weight:700;color:#fff;border-radius:6px;padding:2px 4px}
-.dr .minirow .slot{border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.06)}
 .logl{font-size:var(--fs);padding:3px 0;border-bottom:1px solid rgba(0,0,0,.08)}
-/* shared-kit gaps worked around here: 16 px text on wide screens, readable story discs, active settings chip */
-@media (min-width:1024px){.gx-drawer,.gx-drawer .gx-chip,.gx-drawer small,.gx-row-l small,.gx-drawer .gx-row-l{font-size:16px!important}}
+@media (min-width:1024px){
+.gx-drawer,.gx-drawer .gx-chip,.gx-drawer small,.gx-row-l small,.gx-drawer .gx-row-l{font-size:16px!important}
+}
 :root{--gxc-a1:#24481f;--gxc-a2:#1f5566;--gxc-a3:#6a4a12}
-@media (min-width:1024px){.gxc-small,.gxc-tag,.gxc-act b,.gxc-act small,.gxc-node .gxc-st,.gxc-sh-t small,.gxc-twist,.gxc-twist b,.gxc-slist,.gxc-sc-title,.gxc-boss-tag,.gxc-res-k,.gxc-quote b,.gxc-quote p,.gxc-unl>b,.gxc-unl-i,.gxc-lab,.gxc-node{font-size:16px!important}}
-
+@media (min-width:1024px){
+.gxc-small,.gxc-tag,.gxc-act b,.gxc-act small,.gxc-node .gxc-st,.gxc-sh-t small,.gxc-twist,.gxc-twist b,.gxc-slist,.gxc-sc-title,.gxc-boss-tag,.gxc-res-k,.gxc-quote b,.gxc-quote p,.gxc-unl>b,.gxc-unl-i,.gxc-lab,.gxc-node{font-size:16px!important}
+}
 .gx-drawer .gx-sb{color:#2a2116;background:#fffaf0}
 .gx-drawer .gx-sb[aria-pressed=true]{background:#e0a948;color:#1d140b}
 .gx-drawer .gx-row-l{background:var(--paper)}
 .gx-drawer .gx-row,.gx-drawer .gx-row-l{opacity:1!important;color:var(--ink)}
-@media (min-width:1024px){.gx-bar .gx-ibtn span,.gx-bar .gx-ibtn,.gxh-tt,.gxh-tx,.gxh-bd,.gxh-bd button,.gxt-bar,.gxt-bar *{font-size:16px!important}}
+@media (min-width:1024px){
+.gx-bar .gx-ibtn span,.gx-bar .gx-ibtn,.gxh-tt,.gxh-tx,.gxh-bd,.gxh-bd button{font-size:16px!important}
+}
 .gxc-lock{color:#fff!important;background:#1d1510;border-radius:50%;padding:1px;font-style:normal}
 .gx-set-nav .gx-chip[data-on]{background:var(--acc);color:var(--ink);font-weight:700}
 .gx-drawer .gx-x{background:var(--paper)}
 .gx-drawer{transition:none!important}
-html.gx-noanim .firing,html.gx-noanim .popfx,html.gx-noanim .glow,html.gx-reduce .glow{animation:none}
-
-/* playable pass: turn banner, rival reveal, focus dimming, worded food */
-.turnban{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:80;min-width:min(86vw,420px);padding:16px 24px;border-radius:16px;text-align:center;display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 40px rgba(0,0,0,.55);animation:banin .32s ease-out;cursor:pointer}
-.turnban b{font-size:28px;line-height:1.15}
-.turnban span{font-size:15px;font-weight:700}
-.turnban.me{background:#f2c35b;color:#2a1d05}
-.turnban.rv{background:#24382c;color:#f6eedb;border:2px solid #f6eedb}
-@keyframes banin{from{opacity:0;transform:translate(-50%,-30%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.reveal{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:79;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;animation:revin .35s ease-out;transition:transform .35s ease-in,opacity .35s ease-in}
-.reveal .rvl{background:#24382c;color:#f6eedb;font-weight:700;font-size:16px;padding:6px 14px;border-radius:12px}
-.reveal .bc{position:relative;inset:auto;width:190px!important;height:270px;max-width:none;box-shadow:0 14px 40px rgba(0,0,0,.6)}
-.reveal .bc .pic{flex:0 0 130px}
-.reveal .bc .nm{font-size:16px}
-.reveal .bc .pwt{font-size:14px;-webkit-line-clamp:6}
-.reveal.out{opacity:0;transform:translate(-50%,-140%) scale(.4)}
-@keyframes revin{from{opacity:0;transform:translate(-50%,-20%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-body.focus .ract:not([data-legal]),body.focus #hand .bc:not([data-legal]),body.focus .die:not([data-legal]),body.focus .bc[data-a="tray"]:not([data-legal]),body.focus #deckb:not([data-legal]),body.focus .bc[data-a="bird"]:not([data-legal]){filter:brightness(.72) saturate(.55);transition:filter .25s}
-.bc.landed{animation:landin .42s ease-out}
-@keyframes landin{from{transform:translateY(-40px) scale(1.15);opacity:.3}to{transform:none;opacity:1}}
-.die{flex-direction:column;gap:0;height:auto!important;min-height:44px;padding:3px 2px!important;width:48px!important}
-.die .fi{width:26px!important;height:26px!important;flex:none}
-.die small{font-size:14px;line-height:1.05;font-weight:700;color:#2a2418;white-space:nowrap}
 .fd small{font-size:14px;font-weight:700;margin-left:1px}
-@media (min-width:1000px){.die small,.fd small{font-size:16px}}
-.ract span{background:rgba(16,28,20,.92);color:#f6eedb;border-radius:6px;padding:0 5px}
-@media (max-height:640px){.ract{flex-direction:row;flex-wrap:wrap;gap:0 4px;min-height:0;height:100%;max-height:100%;overflow:hidden;line-height:1}.ract b{font-size:var(--fs)}.ract span{background:none;padding:0}}
-#prompt{font-size:16px;background:#f2c35b;color:#2a1d05;padding:6px 10px;border-radius:10px;line-height:1.3;flex:none}
-#prompt{position:sticky;top:0;z-index:4;box-shadow:0 4px 8px -4px rgba(0,0,0,.35)}   /* the one line saying what to do now never scrolls away */
-#dockbody{scroll-padding-top:52px}
-#foodrow,#acts{flex:none}
-@media (max-width:999px){#feeder{grid-template-columns:repeat(3,56px)}}
-.die{width:auto!important}
+@media (min-width:1000px){
+.fd small{font-size:16px}
+}
 .howturn{margin:4px 0 10px 20px;padding:0}
 .howturn li{margin:3px 0}
-
 .saycard{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--gx-bar-h, 52px) + 54px);z-index:66;pointer-events:none;display:flex;gap:10px;align-items:center;width:min(92vw,460px);background:#fbf3df;color:#2a2418;border:2px solid #4f7a45;border-radius:14px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:banin2 .3s ease-out}
 @keyframes banin2{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 .sayface{flex:none;width:38px;height:38px;border-radius:50%;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
@@ -299,95 +208,32 @@ body.focus .ract:not([data-legal]),body.focus #hand .bc:not([data-legal]),body.f
 p.voice{font-size:16px;font-style:italic;margin:6px 0 10px}
 .gxt-bub .gxh-tt::before{content:'O';display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#4f7a45;color:#fff;font-weight:700;margin-right:8px;vertical-align:middle;font-style:normal}
 .sayface{overflow:hidden}
-.sayface .sayimg,.sayface img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-/* text over the title picture gets a solid backing */
+.sayface img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 #title .ttl,#title .sub{background:rgba(16,28,20,.88);border-radius:12px;padding:2px 14px;width:fit-content;margin-left:auto;margin-right:auto}
 #title .gxt-menu{background:#1d3024!important;color:#f6eedb!important;border-color:#f6eedb!important}
 #title .gxt-menu b,#title .gxt-menu span{color:#f6eedb!important}
-#title .gxt-menu.primary{background:#e0a948!important;border-color:#e0a948!important}#title .gxt-menu.primary b,#title .gxt-menu.primary span{color:#2a1d05!important}
-
-.coachb{position:relative;flex:none;display:flex;gap:10px;align-items:center;background:#fbf3df;color:#2a2418;border:2px solid #4f7a45;border-radius:14px;padding:8px 40px 8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.coachb .saytx{font-size:15px}
-.coachx{pointer-events:auto;position:absolute;right:4px;top:4px;width:32px;height:32px;border:0;border-radius:50%;background:#4f7a45;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#title .gxt-menu.primary{background:#e0a948!important;border-color:#e0a948!important}
+#title .gxt-menu.primary b,#title .gxt-menu.primary span{color:#2a1d05!important}
 .walk,.later{background:#fbf3df;color:#2a2418;border-radius:14px;padding:10px 14px;margin:8px 0;text-align:left}
-.walk ol{list-style:none;margin:6px 0 0;padding:0}
-.walk li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:4px 0;border-bottom:1px solid #e3d6b8}
-.walk li b{font-size:18px}
-.walk li small{grid-column:1/-1;font-size:14px;color:#4d4536}
-.walk li.tot{border-bottom:0;font-size:17px}
 .later ul{margin:6px 0 0 18px;padding:0}
 .later li{margin:4px 0;font-size:14px}
-
-#barstat:empty{display:none}
-@media (max-width:999px){.ract .bon{display:none}}
-@media (max-width:999px) and (min-height:701px){:root{--gx-sheet-h:calc(57dvh - 144px)}body.idle4 #prompt{display:none}.a4{min-height:50px;padding:3px 8px;line-height:1.15}#act4{gap:6px}#dockbody{gap:4px}#trk .trk{padding:4px 10px;gap:2px 8px}#trk .tr-w{display:none}#trk .cube{width:11px;height:11px}#trk .cubes{gap:2px}#foodrow{margin:0}.coachb{padding:4px 8px}}
-@media (max-width:999px) and (max-height:700px){:root{--gx-sheet-h:45dvh}body.idle4 #prompt{display:none}.a4{min-height:50px;padding:3px 8px;line-height:1.15}#act4{gap:6px}#dockbody{gap:4px}#trk .trk{padding:4px 10px;gap:2px 8px}#trk .tr-w{display:none}#trk .cube{width:11px;height:11px}#trk .cubes{gap:2px}.sr::after{display:none}.sr{min-height:36px}.die{min-height:44px!important;max-height:46px;aspect-ratio:auto;padding:1px 2px!important}.die .fi{width:20px!important;height:20px!important}#trk .tr-why{font-size:14px}}
-body.picking #trk,body.picking .coachb,body.picking #rate{display:none}
-/* ===== v3 readable phone UI (turnui.js): tracker, 4 big actions, one big card at a time, score breakdown ===== */
-#trk .trk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 10px;border-radius:12px;background:#23412f;color:#fff6e0;font-size:15px}
-#trk .tr-r{display:flex;gap:8px;align-items:baseline}
-#trk .tr-r b{font-size:16px}
-#trk .tr-w{padding:1px 8px;border-radius:10px;background:rgba(255,255,255,.14);font-weight:700}
-#trk .tr-w.me{background:#e0a948;color:#2a2116}
-#trk .tr-c{display:flex;align-items:center;gap:6px;font-weight:700}
-#trk .cubes{display:flex;gap:3px}
-#trk .cube{width:14px;height:14px;border-radius:4px;border:2px solid #e0a948;display:block}
-#trk .cube.on{background:#e0a948}
-#trk .tr-why{flex:1 1 100%;font-size:14px;color:#dfe9d6}
-#trk .tr-g{flex:1 1 100%;font-size:14px;line-height:1.2;color:#fff6e0}#trk .tr-g b{color:#e0a948;font-size:14px}
-.rate{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:10px;font-size:15px;line-height:1.3;border-left:6px solid}
-.rate b{font-size:16px;flex:0 0 auto}
-.rate.r-good{background:#e3f0d8;border-color:#4f7a45}.rate.r-okay{background:#f6ead0;border-color:#c9a443}.rate.r-poor{background:#f6dcd6;border-color:#b8423a}
-#acts{display:block}
-#acts .btn{margin:0 6px 6px 0;min-height:44px}
-.cfhint{font-weight:700;font-size:16px;background:#f2c35b;color:#2a1d05;padding:6px 10px;border-radius:10px;line-height:1.3;margin:0 0 8px;width:100%;box-sizing:border-box}
-body.confirming #prompt{display:none}
-#act4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.a4{appearance:none;position:relative;display:flex;align-items:center;gap:8px;min-height:68px;padding:8px 10px;border-radius:14px;border:2px solid #23412f;background:#fffaf0;color:#2a2116;text-align:left;cursor:pointer;font-size:14px;line-height:1.25}
-.a4 .a4i{flex:0 0 34px;height:34px;display:flex;align-items:center;justify-content:center}
-.a4 .a4i .fi,.a4 .a4i svg,.a4 .a4i .egi{width:32px;height:32px;display:block}
-.a4 .a4t{display:flex;flex-direction:column;min-width:0}
-.a4 .a4t b{font-size:16px}
-.a4-play{background:#fff3d6}.a4-food{background:#e6f0dd}.a4-eggs{background:#fbf0d0}.a4-cards{background:#dcecef}
-.a4[aria-disabled="true"]{background:#e9e4d8;border-color:#a59c88;color:#4d4536}
-.a4[aria-disabled="true"] .a4i{filter:grayscale(1);opacity:.55}
-.a4.best{border-color:#7a4a06;box-shadow:0 0 0 2px #e0a948}
-.bestt{position:relative;outline:3px solid #7a4a06;outline-offset:2px}.bestx{z-index:3;pointer-events:none}
-.bestb{position:absolute;top:-8px;right:8px;font-style:normal;font-weight:800;font-size:14px;background:#7a4a06;color:#fff;border-radius:9px;padding:0 8px;line-height:20px}
-.tutpoint{min-width:44px;min-height:44px;box-sizing:border-box;outline:4px solid #e0a948!important;outline-offset:2px;animation:tutp 1.2s ease-in-out 3}
-.tutpulse{animation:tutpz .45s ease-out 2}
-@keyframes tutpz{50%{box-shadow:0 0 0 3px #fff,0 0 14px 4px #ffd76a}}
-.need{position:relative;min-width:44px;min-height:44px;box-sizing:border-box;outline:4px solid #e0a948!important;outline-offset:2px;animation:tutp 1.2s ease-in-out 3}
-.wdots{display:flex;gap:6px;justify-content:center;margin-top:6px}.wdots u{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25;animation:wd .6s ease-in-out 3 both}.wdots u:nth-child(2){animation-delay:.2s}.wdots u:nth-child(3){animation-delay:.4s}@keyframes wd{50%{opacity:1}}
-.a4.tutpoint{outline:4px solid #e0a948;outline-offset:2px;animation:tutp 1.2s ease-in-out 3}
-.a4.tutpoint::after{content:"\25B6  Ottilie";position:absolute;left:-4px;top:-12px;background:#4f7a45;color:#fff;font-size:14px;font-weight:700;border-radius:9px;padding:0 7px;line-height:20px}
-@keyframes tutp{50%{outline-color:#fff}}
-#foodrow{gap:8px}
-#foodrow .fl{font-weight:700;font-size:15px}
-#foodrow .fd{font-size:15px;gap:4px}
-#foodrow .fd small{font-size:14px;font-weight:400}
-#foodrow .fd.bon{appearance:none;border:1px solid #8a6f2e;border-radius:10px;background:#fff3d6;min-height:44px;padding:0 10px;cursor:pointer;color:#2a2116;font-weight:700}
-#foodrow .fd.none{font-weight:400}
-/* the hand: one big readable card at a time */
-#hand{flex:0 0 auto;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:12px 6px 6px;min-height:0;scrollbar-width:none}
-#hand .bc.big{flex:0 0 100%;width:auto;height:auto;scroll-snap-align:start}
-#hpg,#foodrow,#acts,#trk,#prompt{flex:0 0 auto}
-#hpg{display:flex;align-items:center;justify-content:center;gap:12px;font-size:15px;font-weight:700}
-#hpg:empty{display:none}
-.hpb{appearance:none;width:48px;height:44px;border-radius:12px;border:1px solid rgba(0,0,0,.3);background:#fffaf0;font-size:26px;line-height:1;cursor:pointer;color:#2a2116}
-.hpb:disabled{opacity:.35}
+@media (max-width:999px) and (min-height:701px){
+:root{--gx-sheet-h:calc(57dvh - 144px)}
+}
+@media (max-width:999px) and (max-height:700px){
+:root{--gx-sheet-h:45dvh}
+.sr::after{display:none}
+.sr{min-height:36px}
+}
+.a4-play{background:#fff3d6}
 .bc.big{flex-direction:row;align-items:stretch;min-height:180px;border-width:3px;overflow:visible}
 .bc.big .bk-pic{position:relative;flex:0 0 38%;border-radius:6px 0 0 6px;overflow:hidden;background:#ddd;min-height:170px}
 .bc.big .bk-pic .art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bc.big .bk-pic .art img,.bc.big .bk-pic .art svg{width:100%;height:100%;object-fit:cover}
-.bk-hd{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
 .vpb{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:46px;padding:2px 6px;border-radius:12px;background:#23412f;color:#fff;line-height:1}
 .vpb b{font-size:28px}
 .vpb small{font-size:14px}
 .bc.big .bk-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px;padding:7px 9px 8px}
-.bk-hab{display:flex;gap:4px;flex-wrap:wrap}
-.bk-hab .hb{font-size:14px;font-weight:700;color:#fff;border-radius:8px;padding:1px 8px}
-.hb.hF{background:#4f7a45}.hb.hG{background:#8a6d1f}.hb.hW{background:#2f6878}
 .bk-nm{font-size:18px;font-weight:800;line-height:1.15}
 .bk-cost{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
 .bk-cost .ci{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:40px}
@@ -397,313 +243,140 @@ body.confirming #prompt{display:none}
 .bk-cost .ci small{font-size:14px;font-weight:600;white-space:nowrap}
 .bk-cost .ci.free,.bk-cost .ci.more{font-size:15px;font-weight:700;align-self:center}
 .bk-pw{font-size:15px;line-height:1.3;padding:4px 8px;border-radius:8px;border-left:5px solid #9b927f;background:#efe5cb}
-.bk-pw.brown{border-left-color:#8a5a32;background:#f1e0c8}.bk-pw.pink{border-left-color:#c45d87;background:#f8e2ec}.bk-pw.white{border-left-color:#9b9584;background:#f7f4ec}
-.bk-st{font-size:15px;font-weight:700;padding:5px 8px;border-radius:8px;margin-top:auto}
-.bk-st.go{background:#23412f;color:#fff}
-.bk-st.no{background:#efe7d6;color:#6a2e22}
-.bc.big .bestb{top:-10px;right:10px}
-.bc.big.cant{filter:none}
-.bc.big.cant .bk-pic{filter:saturate(.5)}
-.bc.big.sel{border-color:#e0a948;box-shadow:0 0 0 3px #e0a948}
-.bc.big.glow{box-shadow:0 0 0 3px #ffd76a,0 0 14px #ffd76a}
+.bk-pw.brown{border-left-color:#8a5a32;background:#f1e0c8}
+.bk-pw.pink{border-left-color:#c45d87;background:#f8e2ec}
+.bk-pw.white{border-left-color:#9b9584;background:#f7f4ec}
 .bc.big .facts{display:flex;flex-direction:column;gap:2px;font-size:15px}
 .pop .card{width:min(420px,100%)}
 .pop .card .bc.big{min-height:240px;box-shadow:none}
 .pop .card .bc.big .bk-pic{min-height:230px}
-/* board: fewer tokens */
-.bc.on-board .meta{position:absolute;left:0;right:0;bottom:0;display:flex;gap:3px;justify-content:center;background:rgba(246,238,219,.92);padding:0 2px;min-height:0}
-.bc.on-board .meta .mt{display:inline-flex;align-items:center;gap:1px;font-size:14px}
-.bc.on-board .meta .fi{width:13px;height:13px}
 .bc .vp{font-size:14px}
-/* score breakdown */
-#opps{min-height:0}
-.scb{display:flex;gap:6px;width:100%}
 .sr{appearance:none;flex:1 1 0;min-width:0;display:grid;grid-template-columns:auto repeat(3,auto) 1fr;align-items:center;gap:2px 8px;padding:4px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff6e0;cursor:pointer;text-align:left;font-size:14px;min-height:44px}
 .sr.me{background:rgba(35,65,47,.9)}
 .sr.lead{border:2px solid #e0a948}
-.sr .sn{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr .crown{font-style:normal;color:#e0a948;margin-right:2px}
 .sr .sp,.sr .st{display:flex;flex-direction:column;align-items:center;line-height:1.05}
-.sr .sp b{font-size:15px}.sr .sp small,.sr .st small{font-size:14px;opacity:.95}
-.sr .st{justify-self:end}.sr .st b{font-size:22px;color:#ffe2a0}
-@media (max-width:640px){.sr{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 6px;padding:3px 8px}.sr .sp{display:none}.sr .sn{grid-column:1}.sr .st{grid-row:1;grid-column:2;flex-direction:row;gap:4px;align-items:baseline}.sr .st b{font-size:20px}
-.sr::after{content:attr(data-br);grid-column:1/-1;font-size:14px;opacity:.95;line-height:1.2}}
-@media (max-width:999px) and (orientation:landscape) and (max-height:520px){.sr{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 6px;padding:3px 8px}.sr .sp{display:none}.sr .sn{grid-column:1}.sr .st{grid-row:1;grid-column:2;flex-direction:row;gap:4px;align-items:baseline}.sr .st b{font-size:20px}.sr::after{content:attr(data-br);grid-column:1/-1;font-size:14px;opacity:.95;line-height:1.2}}
-@media (min-width:1000px){#hand{flex-wrap:nowrap;overflow-x:auto}#hand .bc.big{flex:0 0 100%;height:auto}.bc.big .bk-pic{flex-basis:40%;min-height:220px}.bk-nm{font-size:20px}.bk-pw,.bk-st{font-size:16px}#trk .trk{font-size:16px}#trk .tr-why{font-size:16px}.a4{font-size:16px}.a4 .a4t b{font-size:18px}.sr,.sr .sp small,.sr .st small{font-size:16px}.rate{font-size:16px}#foodrow .fd small{font-size:16px}.bk-cost .ci small{font-size:16px}.bk-hab .hb{font-size:16px}.vpb small{font-size:16px}#foodrow .fl,#foodrow .fd,#hpg{font-size:16px}.bestb,.a4.tutpoint::after{font-size:16px}.bc .vp,.sr .sp b,.sr .sn{font-size:16px}}
-
-/* Addendum 7: clean Play */
-.sline{appearance:none;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:4px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff6e0;font-size:16px;cursor:pointer}
-.sline .sl b{font-size:20px;color:#ffe2a0}.sline .sl.me{font-weight:700}.sline em{font-style:normal;color:#e0a948;margin-right:3px}.sline i{font-style:normal;opacity:.85;font-size:14px}
-.sline .slw{margin-left:auto;font-size:14px;text-decoration:underline;opacity:.95}
-#bulbbtn .hst{font-size:14px;font-weight:700;margin-left:2px}
-#bulbbtn.on{background:#e0a948;color:#2a2116;border-color:#e0a948}
-#bulbbtn svg{fill:none;stroke:currentColor;stroke-width:1.8}
-@media (max-width:640px){#bulbbtn span{display:none}}
-#whatbtn{align-self:flex-start}
-.pop .card.scored h3,.pop .card.goalc h3{margin:0 0 8px;font-size:19px;line-height:1.25}
+.sr .sp b{font-size:15px}
+.sr .sp small,.sr .st small{font-size:14px;opacity:.95}
+.sr .st{justify-self:end}
+.sr .st b{font-size:22px;color:#ffe2a0}
+@media (max-width:640px){
+.sr{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 6px;padding:3px 8px}
+.sr .sp{display:none}
+.sr .st{grid-row:1;grid-column:2;flex-direction:row;gap:4px;align-items:baseline}
+.sr .st b{font-size:20px}
+.sr::after{content:attr(data-br);grid-column:1/-1;font-size:14px;opacity:.95;line-height:1.2}
+}
+@media (max-width:999px) and (orientation:landscape) and (max-height:520px){
+.sr{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 6px;padding:3px 8px}
+.sr .sp{display:none}
+.sr .st{grid-row:1;grid-column:2;flex-direction:row;gap:4px;align-items:baseline}
+.sr .st b{font-size:20px}
+.sr::after{content:attr(data-br);grid-column:1/-1;font-size:14px;opacity:.95;line-height:1.2}
+}
+@media (min-width:1000px){
+.bc.big .bk-pic{flex-basis:40%;min-height:220px}
+.bk-nm{font-size:20px}
+.bk-pw{font-size:16px}
+.sr,.sr .sp small,.sr .st small{font-size:16px}
+.bk-cost .ci small{font-size:16px}
+.vpb small{font-size:16px}
+.bc .vp,.sr .sp b{font-size:16px}
+}
+.pop .card.scored h3{margin:0 0 8px;font-size:19px;line-height:1.25}
 .sctab{width:100%;border-collapse:collapse;font-size:15px}
 .sctab th,.sctab td{padding:5px 4px;border-bottom:1px solid #e3d6b8;text-align:center}
-.sctab td:first-child{text-align:left}.sctab td small{display:block;font-size:14px;color:#4d4536}
+.sctab td:first-child{text-align:left}
+.sctab td small{display:block;font-size:14px;color:#4d4536}
 .sctab tr.tot td{font-weight:800;font-size:17px}
-.goalc ul{margin:0 0 8px;padding-left:20px;font-size:16px;line-height:1.4}.goalc p{font-size:15px;margin:0 0 6px}
-@media (min-width:1000px){.sctab,.sctab td small,.goalc p,#bulbbtn .hst,.sline i,.sline .slw{font-size:16px}}
-/* phones: a compact hand strip (picture, name, points, cost); the chosen bird opens full width with its power; any other bird opens big on tap */
-@media (max-width:999px){#trk .tr-why{display:none}body.deciding #trk{display:none}#hpg{display:none}
-#hand{gap:8px;padding:8px 4px 4px;scroll-snap-type:x proximity}
-#hand .bc.big{flex:0 0 128px;flex-direction:column;min-height:0;height:122px;border-width:2px;scroll-snap-align:start}
-#hand .bc.big .bk-pic{flex:0 0 44px;min-height:0;border-radius:6px 6px 0 0}
-#hand .bc.big .bk-body{padding:3px 6px 4px;gap:3px}
-#hand .bc.big .bk-hab,#hand .bc.big .bk-pw,#hand .bc.big .bk-st{display:none}
-#hand .bc.big .bk-hd{gap:4px}
-#hand .bc.big .bk-nm{font-size:14px;line-height:1.1;display:block;overflow-wrap:normal;hyphens:none}
-#hand .bc.big:not(.sel) .bk-hd{display:block}#hand .bc.big:not(.sel) .vpb{position:absolute;top:4px;right:4px;background:rgba(255,250,238,.92);border-radius:8px;padding:0 4px}
-#hand .bc.big .vpb{transform:scale(.8);transform-origin:top right}
-#hand .bc.big .bk-cost{gap:3px;flex-wrap:nowrap}#hand .bc.big .bk-cost .ci{min-width:0}#hand .bc.big .bk-cost .ci small{display:none}#hand .bc.big .bk-cost .ci .fi{width:20px;height:20px}#hand .bc.big .bk-cost .ci.free{font-size:14px}
-#hand .bc.big.sel{flex:0 0 calc(100% - 8px);flex-direction:row;height:auto;min-height:112px}
-#hand .bc.big.sel .bk-pic{flex:0 0 28%;border-radius:6px 0 0 6px}
-#hand .bc.big.sel .bk-pw{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.25;padding:2px 6px}
-#hand .bc.big .bestb{top:-8px;right:4px}
-#hand .empty{padding:6px}}
-.coachb .coachnext{flex:none;min-height:44px;min-width:64px;font-weight:800;font-size:15px;border-radius:10px;background:#4f7a45;color:#fff;border:0;padding:6px 12px}
-.coachb .skipw{flex:none;align-self:center;font-style:normal;font-weight:800;font-size:14px;background:#4f7a45;color:#fff;border-radius:10px;padding:6px 10px;min-height:32px;display:inline-flex;align-items:center}
-@media (max-width:999px) and (max-height:700px){.a4 .a4t span{font-size:14px;line-height:1.15}.a4{min-height:48px}#act4{gap:5px}#foodrow{min-height:40px}}
-.sline .slw.goal1{text-decoration:none;font-weight:800;color:#ffe3a3;font-size:14px;white-space:nowrap}
-.flyfx{position:fixed;z-index:60;width:32px;height:32px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}.flyfx>*,.flyfx .fi,.flyfx svg{width:32px;height:32px;display:block}
-.bump{animation:bump .42s ease-out}@keyframes bump{40%{transform:scale(1.12)}}
-@media (prefers-reduced-motion:reduce){.flyfx{display:none}.bump{animation:none}}
-.ovl p.rnote{font-size:15px!important;line-height:1.4;opacity:1}
-.gbreak{margin:8px 0;font-size:14px;line-height:1.35;text-align:left}.gbreak p{margin:2px 0}.gbreak span{opacity:.85}.gnote{font-size:14px;margin:0 0 8px;opacity:.9}
-.a4.glow{box-shadow:0 0 0 3px #ffd76a,0 0 12px #ffd76a}
-/* R19 phone sizes: the feeder takes one full row; the tray gets its own row of named cards (name, points, habitats), every card
-   and board bird at least 44 px to tap. */
-@media (max-width:999px){#mid{flex-wrap:wrap;gap:4px;min-height:0}
-#feeder{width:100%!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;padding:4px!important;box-sizing:border-box}
-#feeder .die{width:auto!important;height:auto!important;min-height:44px!important;max-height:48px;aspect-ratio:auto}
-#tray{flex:1 1 0;gap:4px;justify-content:stretch}
-.tcard{width:auto!important;flex:1 1 0;aspect-ratio:auto;min-height:64px}
-.tcard .bc .pic{flex:0 0 26px}
-.tcard .bc .nm{font-size:14px;line-height:1.1;padding:2px 4px 3px;-webkit-line-clamp:2}
-.tcard .bc .vp{top:1px;right:1px;min-width:20px;height:20px;font-size:14px}
-.deck{width:56px!important;min-height:64px!important}
-.slot .bc{inset:-2px}
-#toast{top:calc(var(--sat,env(safe-area-inset-top,0px)) + 4px);bottom:auto;z-index:90}   /* phones: pills sit over the top bar, never over the board rows, the keep cards or the score */
-#toast .t{padding:6px 12px}}
-/* R27: a turn opens on the 4 actions. The dock never anchors-scrolls, "What should I do?" sits under them, and on short screens the
-   2x2 is compact (one-line note) so tracker, food and all 4 actions fit without scrolling */
-#dockbody{overflow-anchor:none}
-#whatbtn{order:1}#hand{order:2}#hpg{order:3}
-#act4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.a4{min-width:0}
-@media (max-width:999px) and (max-height:900px),(max-height:500px){.a4{min-height:46px;padding:2px 8px;gap:6px}.a4 .a4i{flex-basis:26px;height:26px}.a4 .a4i .fi,.a4 .a4i svg,.a4 .a4i .egi{width:24px;height:24px}.a4 .a4t b{font-size:15px;line-height:1.1}.a4 .a4t span{font-size:14px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-/* FIXED6 short-portrait dock: the turn opens with round + goal, food + hint, all 4 actions and the hand strip on screen, no scroll.
-   The hide button rides beside a two-line round/goal panel (no separate head row), food shares a row with "What should I do?",
-   and the hand is a one-row strip of two whole 58 px cards (no half card cut by the edge) (picture, name, points, cost); tapping a bird still opens it big. */
-@media (max-width:999px) and (orientation:portrait){
-.gx-dock{position:relative}
-.gx-app:not(.gx-dock-min) .gx-dock-head{position:absolute;top:0;left:0;right:0;height:0;padding:0;z-index:3}
-.gx-app:not(.gx-dock-min) .gx-dock-head .gx-grab{position:absolute;top:4px;left:50%;margin-left:-22px}
-.gx-app:not(.gx-dock-min) .gx-dock-head .gx-dt{display:none}
-.gx-app:not(.gx-dock-min) .gx-dock-head .gx-ibtn{position:absolute;top:12px;right:8px;width:44px;height:44px;min-height:44px;padding:0}
-#dockbody{flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:4px;padding:12px 8px 8px}
-#dockbody>*{flex:1 1 100%;min-width:0}
-#dockbody>#trk{order:-3;flex:1 1 100%;margin-right:52px}
-#trk .trk{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:2px 10px;min-height:44px;padding:4px 10px;box-sizing:border-box;font-size:14px;line-height:1.2}
-#trk .tr-r b{font-size:14px}#trk .tr-c{font-size:14px}#trk .tr-w,#trk .cubes,#trk .tr-why{display:none}
-#trk .tr-g{grid-column:1 / -1;font-size:14px;line-height:1.2}#trk .tr-g b{display:none}#trk .tr-g::before{content:"Goal: ";font-weight:800;color:#e0a948}
-#dockbody>#foodrow{order:-2;flex:1 1 0;min-height:44px;gap:6px;margin:0}
-#foodrow .fl,#foodrow .fd small{display:none}
-#foodrow .fd.bon{min-height:44px;font-size:14px;padding:0 8px}
-#dockbody>#whatbtn:not([hidden]){order:-2;flex:0 0 auto;align-self:center;min-height:44px;padding:0 10px;font-size:14px;gap:4px}
-#whatbtn svg{width:20px;height:20px}
-#hand{padding:8px 2px 4px;gap:12px}
-#hand .bc.big:not(.sel){flex:0 0 calc((100% - 12px) / 2);scroll-snap-align:start;flex-direction:row;height:58px;min-height:0;overflow:visible}
-#hand .bc.big:not(.sel) .bk-pic{flex:0 0 44px;min-height:0;border-radius:6px 0 0 6px}
-#hand .bc.big:not(.sel) .bk-body{flex:1 1 0;min-width:0;padding:3px 5px;gap:2px;justify-content:space-between}
-#hand .bc.big:not(.sel) .bk-hd{display:block}
-#hand .bc.big:not(.sel) .bk-nm{font-size:14px;line-height:1.1;display:block}
-#hand .bc.big:not(.sel) .vpb{position:absolute;top:auto;bottom:3px;left:auto;right:3px;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:#23412f;color:#fff;transform:none;justify-content:center}
-#hand .bc.big:not(.sel) .vpb b{font-size:14px}#hand .bc.big:not(.sel) .vpb small{display:none}
-#hand .bc.big:not(.sel) .bk-cost .ci .fi{width:18px;height:18px}
-#hand .bc.big:not(.sel) .bk-st{display:none}
-#hand .bc.big:not(.sel) .bestb{top:-8px;left:2px;right:auto}
+@media (min-width:1000px){
+.sctab,.sctab td small{font-size:16px}
 }
-body:has(.gxh-bulbb) .bestb{display:none}
-@media (max-height:620px){.gx-app:not(.gx-dock-min) .gx-dock-head .gx-ibtn{top:0}
-#setup .tmenu:last-child{flex-direction:row;gap:8px;width:100%;background:linear-gradient(to top,#16231b 78%,rgba(22,35,27,0));z-index:3;padding:10px 0 6px}#setup .tmenu:last-child .btn{flex:1;min-height:48px;font-size:calc(var(--fs)*1.1)}#setup .tmenu:last-child .btn.big{flex:1.6}}
-@media (min-width:1000px){#opps .scnow{display:none}}
-.rvsum{pointer-events:none}.rvsum button{pointer-events:auto}   /* a tap on the board while the rival recap is up goes through to the board: never a dead tap */
-@media (max-width:520px){#result .stand th,#result .stand td{padding:6px 2px;font-size:14px}#result .stand th:first-child,#result .stand td:first-child{max-width:64px;overflow:hidden;text-overflow:ellipsis}}
+.ovl p.rnote{font-size:15px!important;line-height:1.4;opacity:1}
+.gbreak{margin:8px 0;font-size:14px;line-height:1.35;text-align:left}
+.gbreak p{margin:2px 0}
+.gbreak span{opacity:.85}
+.gnote{font-size:14px;margin:0 0 8px;opacity:.9}
+@media (max-width:999px){
+#toast{top:calc(var(--sat,env(safe-area-inset-top,0px)) + 4px);bottom:auto;z-index:90}
+#toast .t{padding:6px 12px}
+}
+@media (max-height:620px){
+#setup .tmenu:last-child{flex-direction:row;gap:8px;width:100%;background:linear-gradient(to top,#16231b 78%,rgba(22,35,27,0));z-index:3;padding:10px 0 6px}
+#setup .tmenu:last-child .btn{flex:1;min-height:48px;font-size:calc(var(--fs)*1.1)}
+#setup .tmenu:last-child .btn.big{flex:1.6}
+}
+@media (max-width:520px){
+#result .stand th,#result .stand td{padding:6px 2px;font-size:14px}
+#result .stand th:first-child,#result .stand td:first-child{max-width:64px;overflow:hidden;text-overflow:ellipsis}
+}
 #keepgo{box-shadow:0 -10px 14px 6px rgba(22,35,27,.85)}
-/* F3: bonus-card progress chip, birds that advance it, "Always skip" */
-#foodrow .fd.bon{min-width:44px;max-width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;flex:0 1 auto;min-width:0}
-.bc.bonadv,.tcard.bonadv .bc{outline:3px solid #e0a948;outline-offset:-1px}
-.bc.bonadv .bk-nm::before{content:"\2605 ";color:#b8801f}
-.bonb{position:absolute;left:4px;top:4px;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3;background:#e0a948;color:#2a2116;font:700 12px/1.2 system-ui,sans-serif;padding:3px 6px;border-radius:7px;font-style:normal;text-align:center;pointer-events:none}
-.tcard.bonadv{position:relative}.tcard.bonadv::after{content:"\2605";position:absolute;top:2px;right:4px;background:#e0a948;color:#2a2116;border-radius:50%;width:20px;height:20px;font-size:13px;line-height:20px;text-align:center;font-weight:700;pointer-events:none;z-index:3}
-.btn.alw{font-size:14px;opacity:.9}
 #toast .t{max-width:100%}
 .hb.hA{background:linear-gradient(90deg,#2f5a34,#75590f,#22586a);color:#fff}
-#side{display:none}
-@media (max-width:1099px),(max-height:599px){.tcx,#deckb .art{display:none}}
-/* ===== F2 (Nov 2026): plain score line, tap feedback, egg targets, rival summary, tutorial goals ===== */
-#opps .scb{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:2px 8px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3)}
-#opps .scb>i{font-style:normal;color:#fff6e0;opacity:.8;font-size:18px}
-.sr2{appearance:none;display:inline-flex;align-items:baseline;gap:6px;min-height:44px;padding:0 8px;border:0;border-radius:10px;background:none;color:#fff6e0;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-.sr2 b{font-size:22px;color:#ffe2a0}.sr2.me span{text-decoration:none}
-.sr2 small{font-size:14px;font-weight:600;opacity:.9;text-decoration:underline}
-.sr2:active{background:rgba(255,255,255,.12)}
-#opps .scnow{margin-left:auto;font-size:14px;font-weight:700;color:#fff6e0;opacity:.9;white-space:nowrap}
 .nope{animation:nope .36s ease-in-out 1}
 @keyframes nope{20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
 .nopefx{position:fixed;z-index:90;transform:translate(-50%,-100%);background:#3a1e14;color:#fff3e0;font-weight:800;font-size:14px;padding:4px 10px;border-radius:10px;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.4);white-space:nowrap}
-/* egg question: each bird that can take an egg wears a big "+1 egg" tag; empty spaces drop their egg-cost labels so the two never look alike */
-body.q-egg .slot .ec{visibility:hidden}
-body.q-egg .bc[data-a="bird"][data-legal]{outline:3px solid #ffd76a;outline-offset:-3px}
-body.q-egg .bc[data-a="bird"][data-legal]::after{content:"+1 egg";position:absolute;left:50%;bottom:2px;transform:translateX(-50%);min-width:44px;min-height:22px;padding:1px 6px;border-radius:11px;background:#fff4d2;color:#3b2a08;font-weight:800;font-size:13px;line-height:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
-#acts .btn.eggall{display:inline-flex;align-items:center;gap:6px}
-#acts .btn.eggall .egi{width:14px;height:18px}
-.rvsum{position:fixed;left:50%;top:max(150px,26dvh);transform:translateX(-50%);z-index:78;width:min(92vw,400px);background:#fbf3df;color:#2a2418;border:2px solid #4f7a45;border-radius:14px;padding:10px 14px;box-shadow:0 12px 34px rgba(0,0,0,.5);animation:banin2 .25s ease-out 1;cursor:pointer}
-.rvsum>b{font-size:17px}
-.rvsum ul{margin:4px 0 4px 18px;padding:0;font-size:15px;line-height:1.35}
-.rvsum .rvpts{margin:2px 0 8px;font-weight:700;font-size:14px}
-/* the panel's hide button sits top-right: the lines that can reach the panel top keep clear of it, so nothing overlaps on a phone */
-@media (max-width:999px) and (orientation:portrait){.gx-app:not(.gx-dock-min) #dockbody>#prompt,body:not(.idle4) .gx-app:not(.gx-dock-min) #dockbody>#acts,.gx-app:not(.gx-dock-min) #dockbody>#foodrow,.gx-app:not(.gx-dock-min) #dockbody>#rate,.gx-app:not(.gx-dock-min) #dockbody>#trk{margin-right:52px}
-.gx-app:not(.gx-dock-min) #dockbody>#whatbtn:not([hidden]){align-self:flex-start;margin-right:52px}}
-#result .tmenu{position:sticky;bottom:0;z-index:3;flex-direction:row;gap:8px;width:min(560px,100%);padding:10px 0 6px;background:linear-gradient(to top,#16231b 78%,rgba(22,35,27,0))}#result .tmenu .btn{flex:1 1 auto;width:auto;min-height:52px;font-size:18px}   /* the way on is always in sight */
+#result .tmenu{position:sticky;bottom:0;z-index:3;flex-direction:row;gap:8px;width:min(560px,100%);padding:10px 0 6px;background:linear-gradient(to top,#16231b 78%,rgba(22,35,27,0))}
+#result .tmenu .btn{flex:1 1 auto;width:auto;min-height:52px;font-size:18px}
 #result .stand{box-sizing:border-box;max-width:calc(100% - 24px);margin-left:auto;margin-right:auto}
 #result h2{font-size:clamp(28px,7vw,44px);line-height:1.1;margin:8px 12px 4px}
 #result .hero{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}
-#result .hport{width:84px;height:84px;border-radius:50%;overflow:hidden;border:3px solid #ffe2a0;background:rgba(0,0,0,.3);display:block}#result .hport .art,#result .hport svg,#result .hport img{width:100%;height:100%;object-fit:cover}
-#result .hbig{font-size:clamp(26px,6vw,36px);font-weight:800;color:#ffe2a0}#result .hsc{font-size:18px}
-#result .hl{list-style:none;padding:0;margin:4px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#result .hl li{background:rgba(0,0,0,.3);border-radius:999px;padding:6px 14px;font-size:16px}
-#result details.det{margin:6px 12px;font-size:16px}#result details.det summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700;text-decoration:underline}
-.bc.on-board .meta .fi{width:15px;height:15px}
-.coachb .saytx .stepn{display:block;font-size:13px;opacity:.85}
-.coachb .saytx .tgoal{display:block;font-size:15px;color:#2f5a27}
-@media (min-width:1000px){.sr2{font-size:18px}.sr2 b{font-size:24px}#opps .scnow,.sr2 small{font-size:14px}.rvsum{top:120px}}
-@media (max-width:640px){#foodrow .fd.bon .bcn,#foodrow .fd.bon .bcp{display:none}}
-/* F5: no empty picture box in rule tips; the hand shows it scrolls (edge fade) */
+#result .hport{width:84px;height:84px;border-radius:50%;overflow:hidden;border:3px solid #ffe2a0;background:rgba(0,0,0,.3);display:block}
+#result .hport .art,#result .hport svg,#result .hport img{width:100%;height:100%;object-fit:cover}
+#result .hbig{font-size:clamp(26px,6vw,36px);font-weight:800;color:#ffe2a0}
+#result .hsc{font-size:18px}
+#result .hl{list-style:none;padding:0;margin:4px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#result .hl li{background:rgba(0,0,0,.3);border-radius:999px;padding:6px 14px;font-size:16px}
+#result details.det{margin:6px 12px;font-size:16px}
+#result details.det summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700;text-decoration:underline}
 .gxh-rules .gxh-pic:empty{display:none}
-#hand.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
-#hand.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 36px),transparent)}
-#hand.more-l:not(.more-r){-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px);mask-image:linear-gradient(90deg,transparent,#000 24px)}
-
-/* ---- W602 clarity: the guided first game shows only what the current step needs ---- */
-body.tutlite .tr-g,body.tutlite .tr-why,body.tutlite .fd.bon,body.tutlite .sr2.opp small,body.tutlite .scnow,body.tutlite .deck{display:none!important}
-body.tutlite:not(.tl-feed) #feeder,body.tutlite:not(.tl-feed) #foodrow{display:none!important}
-body.tutlite:not(.tl-tray) #tray{display:none!important}
-body.tutlite:not(.tl-feed):not(.tl-tray) #mid{display:none!important}
-body.tutlite.tl-play .a4:not(.a4-play){display:none!important}
-body.tutlite.tl-play #act4,body.tutlite.tl-play #acts{grid-template-columns:1fr}
-body.tutlite .a4:not(.tutpoint):not(.a4-play){opacity:.5}
-body.tutlite #goalbar{font-size:15px;min-height:36px}
-body.tutlite .ract{min-width:64px;font-size:13px}
-body.tutlite .ract .rn{font-size:13px;letter-spacing:-.3px}
-body.tutlite .ract span{font-size:13px}
-body.tutlite .slot .ec{font-size:13px}
-body.tutlite .trk-l{display:flex;justify-content:space-between;font-size:16px}
-body.tutlite .coachb .saytx .tgoal{font-size:17px;color:#1f3d1a}
-body.tutlite .coachb .saytx .tres{font-size:14px;color:#2f6a22;font-weight:800;min-height:0}
-body.tutlite .coachb .saytx .tres:empty{display:none}
-/* W618 audit B: point badge always dark plate + white text */
 .bc .vp{background:#0b1a11;color:#fff}
-/* W649: a printed-mat look (egg cost on top, the row action below each space), dice that look like dice, floating lessons + screen map */
-.ract .rn{font-size:13px;letter-spacing:0;background:none!important;padding:0!important;opacity:.95}
-@media (max-width:999px){.ract{line-height:1;gap:0;padding:1px}.ract b{font-size:15px}}
-@media (min-width:1000px){.ract .rn{font-size:13px}}
-.slot{flex-direction:column;justify-content:space-between;padding:3px 1px}
-.slot .ec{font-size:13px;padding:1px 6px;opacity:.85}
-.slot.next .ec{opacity:1;background:#2c3a1e;box-shadow:0 0 0 2px rgba(255,226,160,.7)}
-.slot .yl{font-size:13px;font-weight:700;color:#fff8e6;background:rgba(10,18,10,.55);border-radius:6px;padding:0 4px;white-space:nowrap;opacity:.7}
-.slot.next .yl{opacity:1}
-.slot .yl i{font-style:normal;color:#ffe2a0}
-.slot>.bc~*{display:none}
-@media (max-width:999px){.slot .yl u{display:none}}
-@media (min-width:1000px){.slot .ec,.slot .yl{font-size:14px}}
-#feeder{background:linear-gradient(180deg,#8a6238,#6b4a28);box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.3)}
-.die{background:linear-gradient(145deg,#fffaf0,#e9dcc0);border:1px solid #c9b48a;border-radius:10px;box-shadow:0 3px 0 #b39a6c,0 4px 6px rgba(0,0,0,.35)}
-.die:nth-child(2){transform:rotate(-4deg)}.die:nth-child(3){transform:rotate(3deg)}.die:nth-child(4){transform:rotate(-2deg)}.die:nth-child(5){transform:rotate(5deg)}
-.fbc{display:inline-block;background:#f6eedb;color:#2a2418;border-radius:6px;padding:2px 6px;margin:1px 2px;border-left:4px solid #e3b75a;box-shadow:0 1px 2px rgba(0,0,0,.3)}
-.fbc b{color:#2a2418}
-.gx-dock-head .gx-ibtn{min-width:44px;min-height:44px}
-.lsn{position:fixed;z-index:9000;background:#fffaf0;color:#2a2418;border:2px solid #e3b75a;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 16px);font-size:15px;line-height:1.35}
-.lsn-body{padding:8px 12px 10px}
-.lsn-t{display:block;font-size:17px;margin-bottom:2px}
-.lsn-s{margin:2px 0}
-.lsn-f{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.lsn-f .btn{min-height:44px;min-width:88px}
-.lsnring{position:fixed;z-index:8990;pointer-events:none;border:3px solid #ffd76a;border-radius:12px;animation:lsnp 1.6s ease-in-out infinite}
-@keyframes lsnp{0%,100%{box-shadow:0 0 0 0 rgba(255,215,106,.55)}50%{box-shadow:0 0 0 8px rgba(255,215,106,0)}}
-@media (prefers-reduced-motion:reduce){.lsnring{animation:none}}
-.hudmap{position:fixed;inset:0;z-index:8980;pointer-events:none}
-.hm-svg{position:absolute;inset:0;width:100%;height:100%}
-.hm-svg line{stroke:#ffd76a;stroke-width:2;filter:drop-shadow(0 0 1px #000)}
-.hm-svg circle{fill:#ffd76a;stroke:#1f3324;stroke-width:1.5}
-.hm-l{position:absolute;pointer-events:auto;appearance:none;border:2px solid #ffd76a;background:#1f3324;color:#fff8e6;border-radius:8px;font:700 13px/1 inherit;font-family:inherit;padding:0 6px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-.hm-l.on{background:#ffd76a;color:#1f3324}
-@media (min-width:1000px){.hm-l{font-size:15px}}
-/* round-3 review fixes */
-#opps .scnow{display:none!important}   /* round + actions left are in the dock header: said once */
-@media (max-width:999px){.row{--rh:74px}.ract .rn{font-size:13.5px;letter-spacing:-.4px;white-space:nowrap}}
 @media (min-width:1000px){
-#side,#side h3,#fernbd .fb,#sidegoals .sg,#fernbd .fbn,#fernbd .fbc,#fernbd .fbe,#sidegoals .sg b,#sidegoals .sg span{font-size:16px}
-#fernbd .fb{min-height:32px;padding:3px 6px}
-#fernbd .fbn{min-width:78px}
-html body .gx-app .ract .rn,html body .gx-app .ract span,html body .gx-app .ract b,html body .gx-app .slot .ec,html body .gx-app .slot .yl,html body .gx-app .slot .yl *,html body #trk .tr-g,html body #trk .tr-g b,html body .fd.bon,html body .bcn,html body .bcp,html body .sr2 small,html body #opps small,html body small{font-size:16px!important}
+html body small{font-size:16px!important}
 }
-@media (min-width:1000px) and (max-width:1500px){.slot .yl u{display:none}}
-/* landscape phone title: two columns so every button is on screen without scrolling */
 @media (max-width:999px) and (orientation:landscape) and (max-height:520px){
 #title:not([hidden]){display:grid;grid-template-columns:1fr minmax(250px,44%);grid-template-rows:1fr auto auto 1fr;column-gap:20px;align-items:center;justify-items:center;padding:8px 20px}
 #title .ttl{grid-column:1;grid-row:2;margin:0;font-size:32px}
 #title .sub{grid-column:1;grid-row:3;margin:6px 0 0;font-size:16px}
-#title .tbirds{display:none}
 #title .tmenu{grid-column:2;grid-row:1/5;margin:0;gap:8px;align-self:center}
 #title .tmenu .btn,#title .tmenu button[data-gxt-open]{min-height:46px}
 #title .tmenu .btn.big{min-height:52px}
 }
-/* landscape phone board (734x343): one thin score row, feeder + tray + deck in ONE row, three real habitat rows */
 @media (max-width:999px) and (orientation:landscape) and (max-height:520px){
 .gx-main{grid-template-columns:minmax(0,1fr) 300px}
-#opps,#opps .scb{min-height:0;height:34px}#opps .scb{padding:0 10px;gap:8px}
-.sr2{min-height:0;height:32px}.sr2 b{font-size:20px}
-#mid{flex-wrap:nowrap;gap:6px;height:66px;min-height:0;align-items:stretch}
-html body #feeder{flex:0 0 auto;width:178px!important;grid-template-columns:repeat(5,30px)!important;gap:2px!important;padding:3px!important}
-#feeder .die small{display:none}#feeder .die{width:30px!important}
-#tray{flex:1 1 0;height:100%}.tcard{min-height:0;height:100%}.tcard .bc .pic{flex:0 0 16px!important}
-.deck{height:100%;min-height:0;width:48px}
-#mat{flex:1 1 0;min-height:0}
-.row{min-height:48px}
 }
-@media (min-width:1000px){html body #result p,html body #result .voice{font-size:16px}}
-html body #foodrow .fd.bon{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;min-height:44px;height:auto;padding:4px 10px;line-height:1.25;flex-wrap:wrap}
-@media (max-width:999px) and (min-height:701px),(max-width:999px) and (orientation:landscape) and (max-height:520px){html body .a4 .a4t span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}}
-@media (max-width:999px) and (orientation:landscape) and (max-height:520px){html body #tray .tcard .nm{font-size:13px;letter-spacing:-.3px;overflow:visible}#opps,#opps .scb{height:34px}}
-@media (max-width:999px) and (orientation:portrait){#opps .scb{min-height:0}.sr2{min-height:44px}}
-html body .a4 .bestb{top:-13px;right:6px;line-height:18px}
-/* small portrait phones (375x553): thinner score row, feeder and tray, so the hand is on screen without scrolling the dock */
-@media (max-width:999px) and (orientation:portrait) and (max-height:600px){
-html body #opps,html body #opps .scb{height:34px;min-height:0}.sr2{min-height:34px}.sr2 b{font-size:20px}
-html body #feeder{padding:2px!important;gap:2px!important}#feeder .die{min-height:36px!important;max-height:38px!important}
-html body #mid{gap:3px;min-height:0}
-html body .tcard{min-height:0;height:44px}html body .tcard .bc .pic{flex:0 0 22px!important}html body .deck{min-height:44px;height:44px}
-.row{min-height:38px}
-html body #act4{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}html body .a4{min-height:44px;padding:2px 3px;justify-content:center;text-align:center}html body .a4 .a4i,html body .a4 .a4t span{display:none}html body .a4 .a4t b{font-size:14px;line-height:1.05}
-html body #trk .tr-g,html body #trk .tr-why,html body #trk .tr-w,html body #trk .cubes{display:none}html body #trk .trk{min-height:0;padding:3px 10px;flex-wrap:wrap;gap:0 10px}
-html body .ract{min-height:0;padding:1px;line-height:1.05}html body #foodrow{min-height:0}html body #dockbody{gap:2px}html body #hand .bc{height:40px!important}html body #hand{padding-top:2px;padding-bottom:2px}html body #foodrow .fd.bon{min-height:34px;padding:2px 10px}html body #foodrow .fd{min-height:0}html body .a4{min-height:40px}html body #opps,html body #opps .scb{height:30px}html body .sr2{min-height:30px}
+@media (min-width:1000px){
+html body #result p,html body #result .voice{font-size:16px}
 }
-@media (min-width:1000px){html body .gx-drawer,html body .gx-drawer.wide{width:max(520px,66vw)}html body .gx-drawer .gx-drawer-body{font-size:16px}}   /* a panel covers most of the screen like a card on the table, so nothing half-hidden shows around it */
-@media (max-width:999px) and (orientation:landscape) and (max-height:520px){html body #result .hport{display:none}html body #result h2{font-size:28px;margin:2px 12px}html body #result .hbig{font-size:26px}html body #result .hero{gap:2px;margin:2px 0}html body #result .hl{margin:2px 0}html body #result details.det summary{min-height:36px;line-height:36px}html body #result .tmenu{margin-top:6px;flex-direction:row;width:min(560px,100%)}html body #result .tmenu .btn{min-height:46px}}
-/* R5: played birds carry their name; score row divider instead of a dot; PC small text 16px; result rows say whose number; setup footer never covers a row */
-.bc.on-board .bnm{position:absolute;left:0;right:0;bottom:0;padding:1px 2px;background:rgba(27,37,25,.86);color:#fff8e6;font-size:13px;font-weight:700;line-height:1.05;text-align:center;overflow-wrap:anywhere;hyphens:auto;pointer-events:none}
-.bc.on-board .meta{bottom:auto;top:0;left:0;right:auto;border-radius:0 0 8px 0}
-#opps .sr2.opp{border-left:1px solid rgba(255,255,255,.3);border-radius:0;padding-left:12px}
-@media (min-width:1000px){html body div.gx-app small,html body div.gx-app .sr2 small,html body #result small{font-size:16px!important}.bc.on-board .bnm{font-size:16px}}
-@media (min-width:1000px){html body .gxc-path .gxc-act small{font-size:16px!important;line-height:1.15}}
-@media (max-width:999px){.bc.on-board .bnm{font-size:12px;hyphens:manual;overflow-wrap:normal;word-break:normal;text-wrap:balance;letter-spacing:-.4px}}
-#result .hl{flex-direction:column;align-items:stretch;width:min(440px,100%);margin:6px auto}#result .hl li{display:flex;gap:12px;align-items:baseline;border-radius:12px}#result .hl li em{font-style:normal;flex:1 1 auto;text-align:left}#result .hl li span{opacity:.85;white-space:nowrap}#result .hl li span.w{opacity:1;color:#ffe2a0}
+@media (min-width:1000px){
+html body .gx-drawer,html body .gx-drawer.wide{width:max(520px,66vw)}
+html body .gx-drawer .gx-drawer-body{font-size:16px}
+}
+@media (max-width:999px) and (orientation:landscape) and (max-height:520px){
+html body #result .hport{display:none}
+html body #result h2{font-size:28px;margin:2px 12px}
+html body #result .hbig{font-size:26px}
+html body #result .hero{gap:2px;margin:2px 0}
+html body #result .hl{margin:2px 0}
+html body #result details.det summary{min-height:36px;line-height:36px}
+html body #result .tmenu{margin-top:6px;flex-direction:row;width:min(560px,100%)}
+html body #result .tmenu .btn{min-height:46px}
+}
+@media (min-width:1000px){
+html body div.gx-app small,html body #result small{font-size:16px!important}
+}
+@media (min-width:1000px){
+html body .gxc-path .gxc-act small{font-size:16px!important;line-height:1.15}
+}
+#result .hl{flex-direction:column;align-items:stretch;width:min(440px,100%);margin:6px auto}
+#result .hl li{display:flex;gap:12px;align-items:baseline;border-radius:12px}
+#result .hl li em{font-style:normal;flex:1 1 auto;text-align:left}
+#result .hl li span{opacity:.85;white-space:nowrap}
+#result .hl li span.w{opacity:1;color:#ffe2a0}
 #setup .tmenu:last-child{box-shadow:0 -8px 12px -6px rgba(0,0,0,.5)}
-@media (min-width:1000px){html body div.gx-app .die small{font-size:17px!important}#result .hl li{font-size:18px}}   /* dice tilt a few degrees: 17px keeps the label >= 16px after the turn */
-/* wide title: menu left, three large birds right, the painted landscape instead of bare sky */
+@media (min-width:1000px){
+#result .hl li{font-size:18px}
+}
 #title .art.bgart,#title .art.bgart img{background-position:center bottom;object-position:center bottom}
 @media (min-width:1200px) and (min-height:640px){
 html body #title:not([hidden]){display:grid;grid-template-columns:minmax(0,560px) auto;grid-template-rows:auto auto auto;column-gap:56px;justify-content:center;align-content:center;justify-items:center}
@@ -712,10 +385,7 @@ html body #title:not([hidden]){display:grid;grid-template-columns:minmax(0,560px
 #title .tmenu{grid-column:1;grid-row:3;width:100%;margin-top:28px;gap:14px}
 html body #title .tmenu .btn,html body #title .tmenu button[data-gxt-open]{min-height:76px;font-size:22px}
 html body #title .tmenu .btn.big{min-height:92px;font-size:27px}
-#title .tbirds{grid-column:2;grid-row:1/4;align-self:center;margin:0;gap:20px}
-#title .tbirds .bc{width:clamp(200px,15vw,320px);height:clamp(300px,23vw,480px)}
-html body #title .tbirds .bc .bnm,html body #title .tbirds .bc .nm{font-size:22px;padding:6px}}
-/* wide quick-game setup: panel and buttons share one centred width */
+}
 @media (min-width:1000px){
 html body #setup:has(.cfg){justify-content:safe center}
 html body #setup:has(.cfg) h2{font-size:40px}
@@ -723,233 +393,23 @@ html body #setup .cfg{width:min(760px,100%);padding:20px;gap:12px;font-size:20px
 html body #setup .cfg .btn{min-height:58px;font-size:20px}
 html body #setup .cfg .lab,html body #setup .cfg .seatrow{font-size:20px}
 html body #setup:has(.cfg) .tmenu:last-child{width:min(760px,100%);box-shadow:none}
-html body .a4 .bestb{top:-8px}
-html body #act4{margin-top:10px}}
-/* art is full strength only on filled slots */
-.row .rowart{background:center/cover no-repeat}.row[data-h="0"] .rowart{background-image:var(--row0)}.row[data-h="1"] .rowart{background-image:var(--row1)}.row[data-h="2"] .rowart{background-image:var(--row2)}
-.row .rowart{opacity:.6}
-.row .rowart::after{content:"";position:absolute;inset:0;background:rgba(12,20,14,.55)}
-/* phone: board text at 13px or more, one whole row of hand cards inside the sheet, third bird peeking */
-@media (max-width:999px) and (orientation:portrait){
-html body .bc.on-board .bnm{font-size:13px;letter-spacing:-.6px}
-html body .slot .ec,html body .slot .yl{font-size:14px;opacity:1}
-html body #trk .tr-g,html body #trk .tr-g *,html body #trk .gk{font-size:13px}}
+}
 @media (max-width:999px) and (min-height:701px) and (orientation:portrait){
 :root{--gx-sheet-h:calc(57dvh - 132px)}
-html body #hand{padding-top:4px;padding-bottom:2px}
-html body #hand .bc.big:not(.sel){flex-basis:46%}}
-/* ===== Design pass 2 (Dec 2026): a printed mat on a table. One token family, one type scale (14 / 16 / 20), one layout that never jumps.
-   Inks: cream paper on dark table; row colours are dark enough for white text. ===== */
+}
 :root{--rowF:#2f5a34;--rowG:#75590f;--rowW:#22586a;--gold:#f2c35b}
-#bd{background:#26382b}
-/* scores and the round goal: one line */
-#opps .scb{background:none;border:0;padding:0;min-height:44px;gap:4px}
-#opps .sr2{padding:0 8px;background:rgba(0,0,0,.28);border-radius:10px;border:0;align-items:center}
-#opps .sr2.opp{padding-left:8px;border:0;border-radius:10px}
-#opps .sr2 small{display:none}
-.goalln{display:none}
-/* dice: ivory cubes, all square to the table, the same food disc as everywhere else */
-html body #feeder .die{transform:none;background:linear-gradient(160deg,#fffdf6,#efe4c9);border:1px solid #a8916085;border-radius:12px;box-shadow:0 3px 0 #b39a6c,0 5px 8px rgba(0,0,0,.35)}
-html body #feeder .die .fi{width:34px!important;height:34px!important}
-.die.taken,.bc.taken{opacity:.25;transition:opacity .3s}
-.die.rolling{animation:dieroll .75s cubic-bezier(.2,.7,.3,1) both!important}
-.die.rolling>*{animation:dieface .75s steps(1) both}
-@keyframes dieroll{0%{rotate:0deg;translate:0 -10px}35%{rotate:170deg;translate:0 -16px}70%{rotate:330deg;translate:0 -4px}100%{rotate:360deg;translate:0 0}}
-@keyframes dieface{0%{opacity:0}70%{opacity:1}}
-/* bird cards on the table: one design for the tray and the mat (picture, name plate, points) */
-.tcard .bc{position:relative;height:100%;overflow:hidden;padding:0;border:2px solid #f6eedb;border-radius:8px}
-.tcard .bc .pic,.slot .bc .pic{position:absolute;inset:0;flex:none;height:auto}
-.tcard .bc .pic .art,.slot .bc .pic .art{width:100%;height:100%;object-position:50% 30%}
-html body .tcard .bc .nm,html body .slot .bc .bnm{position:absolute;left:0;right:0;bottom:0;display:block;padding:2px 3px 3px;background:#1b2519;color:#fff8e6;font-size:14px;font-weight:700;line-height:1.05;letter-spacing:-.2px;text-align:center;-webkit-line-clamp:none;overflow:visible}
 html body .bc .vp{top:2px;right:2px;left:auto;min-width:24px;height:24px;line-height:24px;padding:0 4px;border-radius:12px;font-size:16px;font-weight:800;background:#0b1a11;color:#fff;display:flex;align-items:center;justify-content:center}
-.tcard.bonadv::after{right:auto;left:3px;top:3px;width:22px;height:22px;line-height:22px;font-size:14px}
-.tcard.bonadv .bc{outline:0}
-html body .bc.on-board .meta{position:absolute;inset:0;display:block;background:none;padding:0;pointer-events:none;border-radius:0}
-html body .bc.on-board .meta .mt{position:absolute;display:block;width:26px;height:26px;background:none;padding:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
-html body .bc.on-board .meta .mt.e{left:0;top:0;width:28px;height:32px}
-html body .bc.on-board .meta .mt.t{right:1px;top:25px}html body .bc.on-board .meta .mt.f{left:1px;top:32px}
-html body .bc.on-board .meta .mt>*{position:absolute;inset:0;margin:auto;width:100%;height:100%}
-html body .bc.on-board .meta .mt svg{width:100%;height:100%}
-html body .bc.on-board .meta .mt .egi circle{display:none}
-html body .bc.on-board .meta .mt b{display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1;color:#14232a}
-html body .bc.on-board .meta .mt.f b{width:17px;height:17px;border-radius:50%;background:#fff6e0}
-html body .bc.on-board .meta .mt.t b{color:#fff}html body .bc.on-board .meta .mt .cardback{width:20px;height:26px;border-width:2px}
-@media (max-width:999px){html body .slot .bc .bnm.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}html body .bc.on-board .meta .mt.f{width:22px;height:22px;top:31px}}
-/* starting hand: a flat footer and a plain gold edge on what you keep */
 #keepgo{box-shadow:0 0 0 5px #16231b!important}
-#fernbd .fbc,#fernbd .fbc b{background:#f6eedb!important;color:#2a2418!important;border-left:0}#fernbd .fb.h0{background:var(--rowF)}#fernbd .fb.h1{background:var(--rowG)}#fernbd .fb.h2{background:var(--rowW)}#fernbd .fbe{opacity:1;color:#fff}
-/* the mat */
-#mat{gap:4px;padding:5px;border-radius:12px;background:#e9dcbd;box-shadow:0 0 0 1px #8d7440,0 6px 14px rgba(0,0,0,.4)}
-.row{padding:3px;border-radius:8px}
-html body .row[data-h="0"]{background:var(--rowF)}html body .row[data-h="1"]{background:var(--rowG)}html body .row[data-h="2"]{background:var(--rowW)}
-.row .rowart{border-radius:8px;opacity:.5}.row .rowart::after{display:none}
-.ract{border:0;border-radius:6px;background:none;color:#fff;gap:2px;overflow:hidden}
-html body .gx-app .ract b{font-size:14px;line-height:1.1;font-weight:700;color:#fff;opacity:1;letter-spacing:-.2px;white-space:nowrap}
-html body .gx-app .ract .ry{font-size:16px;font-weight:800}
-html body .ract .ri,html body .ract .ri span{display:block;background:none;padding:0}.ract .ri svg,.ract .ri .fi,.ract .ri .egi{width:24px;height:24px;display:block}
-.row[data-h="0"] .ract{background:var(--rowF)}.row[data-h="1"] .ract{background:var(--rowG)}.row[data-h="2"] .ract{background:var(--rowW)}
-.ract[data-legal]{box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
-html body .slot{border:1px solid rgba(42,33,22,.35);border-radius:8px;background:rgba(246,238,219,.72);color:#2a2116;justify-content:center;gap:0;padding:2px}
-html body .slot .ec{font-size:16px;font-weight:700;background:none!important;box-shadow:none!important;color:#2a2116;padding:0;opacity:1;gap:3px}
-html body .slot .ec .egi{width:20px;height:24px}
-html body .slot .yl{font-size:16px;line-height:1;background:none;color:#2a2116;padding:0;opacity:1}
-html body .slot .yl i{color:#2a2116}
-html body .slot.next{background:#f6eedb;border:2px solid #fff}
-html body .slot:has(>.bc){background:none;border-color:transparent}
-html body .slot>.bc{inset:0;border:2px solid #f6eedb;border-radius:8px;overflow:hidden}
-/* one way to say "you may tap this": a gold edge. Nothing is greyed out. */
-html body.focus .ract:not([data-legal]),html body.focus #hand .bc:not([data-legal]),html body.focus .die:not([data-legal]),html body.focus .bc[data-a="tray"]:not([data-legal]),html body.focus #deckb:not([data-legal]),html body.focus .bc[data-a="bird"]:not([data-legal]){filter:none}
-html body.focus .die[data-legal],html body.focus .tcard .bc[data-legal],html body.focus #deckb[data-legal],html body.focus .slot.next[data-legal],html body.focus .slot>.bc[data-legal],html body #hand .bc[data-legal]{outline:3px solid var(--gold);outline-offset:0;box-shadow:0 0 0 5px rgba(42,33,22,.55)}
-html body.q-egg .slot .ec{visibility:visible}
-html body.q-egg .bc[data-a="bird"][data-legal]::after{display:none}
-.firing{animation:none!important;outline:4px solid var(--gold)!important;outline-offset:0;z-index:5}
-.ract.firing,.opp.firing{outline-offset:-3px!important}
-.bc.landed{animation:landin .5s cubic-bezier(.2,.8,.3,1)!important}
-html body .popfx{font-size:16px;font-weight:800;background:#fff8e6;color:#2a2116;border:2px solid #2a2116;border-radius:12px;padding:3px 10px;animation:popin .25s ease-out both;opacity:1}
-@keyframes popin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 .cardback{display:block;width:30px;height:40px;border-radius:5px;background:#2f5640;border:3px solid #f6eedb;box-shadow:0 3px 6px rgba(0,0,0,.45)}
-.deck{background:#2f5640;box-shadow:3px 3px 0 #1a3224,3px 3px 0 1px #f6eedb80}
-/* the strip above the mat: name, food discs, bonus card, action cubes */
-#foodrow{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:40px;padding:0 2px;color:#fff6e0}
-#foodrow .fl{display:block!important;font-size:16px;font-weight:800;white-space:nowrap;margin-right:2px}
-html body #foodrow .fd{appearance:none;display:inline-flex;align-items:center;gap:2px;min-height:40px;min-width:0;padding:0;border:0;background:none;color:#fff6e0;font-size:16px;font-weight:800;white-space:nowrap}
-#foodrow button.fd{cursor:pointer}
-html body #foodrow .fd .fi{width:32px;height:32px}
-html body #foodrow .fd.none{font-weight:400;font-size:14px}
-html body #foodrow .fd.bon{margin-left:auto;min-height:32px;height:32px;padding:0 8px;border-radius:8px;background:#fff3d6;color:#2a2116;font-size:14px;overflow:visible;flex:0 0 auto}
-html body #foodrow .fd.cub{gap:3px}#foodrow .fd.cub:not(.bon~*){margin-left:auto}
-.cubei{width:28px;height:28px}
-#foodrow .fd small{font-weight:400}
-.bcs{display:none}
-/* a rival at work: its mat is on the table, framed and named */
-body.rivalmat #mat{box-shadow:0 0 0 4px var(--gold),0 6px 14px rgba(0,0,0,.4)}
-body.rivalmat #foodrow .fl{background:var(--gold);color:#2a1d05;border-radius:8px;padding:4px 8px}
-body.rivalmat .slot.next{background:rgba(246,238,219,.72);border:1px solid rgba(42,33,22,.35)}
-/* panel */
-html body #prompt{display:block;font-size:16px;background:none;box-shadow:none;color:#2a1d05;padding:2px 0;position:static}
-html body.idle4 #dockbody>#prompt{display:block}
-html body.confirming #dockbody>#prompt{display:none}
-.ci em{font-style:normal;font-size:14px;font-weight:600}html body .bk-cost .ci.or{flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px}html body #hand .bc.big .bk-cost{align-items:center}
-.cfhint{background:none;padding:2px 0;margin:0 0 6px}
-.a4s{display:none;font-style:normal}
-html body .a4{background:#fffaf0;border:2px solid #6d5a33;box-shadow:0 2px 0 #b9a573}
-html body .a4[aria-disabled="true"]{background:#e6dcc3;border-color:#b9a573;box-shadow:none;color:#5a4e38}
-.bc.bonadv{outline:0}
+.ci em{font-style:normal;font-size:14px;font-weight:600}
+html body .bk-cost .ci.or{flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px}
 .bk-pw{border-left:0!important}
-.rate{border-left:0}
-/* the turn card and the recap */
-.turnban{padding:14px 20px;border-radius:12px}.turnban b{font-size:22px}.turnban span{font-size:16px;font-weight:600}
-.reveal .bc.big{width:min(86vw,360px)!important;height:auto;min-height:190px}
-.reveal .bc.big .bk-pic{flex:0 0 40%!important}
-.rvsum.indock[style*='--rvt']{bottom:auto!important;min-height:200px}   /* laptop: where the instruction line was, not in the far corner */
-.rvsum.indock{top:var(--rvt,auto)!important;bottom:6px;transform:none;animation:none;display:flex;flex-direction:column;border:0;box-shadow:none;background:#fffaf0;box-sizing:border-box;padding:10px 12px}
-.rvsum ul{list-style:none;margin:4px 0;font-size:16px;line-height:1.3}.rvsum .rvpts{font-size:16px;margin:4px 0}.rvsum .rvgo{margin:auto 0 0;padding-top:4px;font-size:14px;font-weight:700;text-align:right}
-/* the lesson is the panel's instruction line: what to tap, why, and a way out */
-html body.lsnon:not(.confirming) #dockbody>#prompt{display:flex;align-items:center;gap:8px}
-.lsnp{flex:1 1 0;min-width:0;font-weight:500;line-height:1.25}.lsnp small{display:block;font-size:14px;color:#5a4a2a}.lsnp b{font-weight:800}
-html body #prompt .lsnskip{flex:none;min-height:44px;margin:0;padding:0 10px;font-size:14px}
-@media (max-width:999px){#feeder{padding:5px 6px 8px!important}#feeder .die{height:52px!important;max-height:none!important}
-.goalln{appearance:none;display:flex;flex-direction:column;justify-content:center;margin-left:auto;min-height:44px;min-width:0;border:0;background:none;color:#fff6e0;font:inherit;text-align:right;padding:0;line-height:1.2;cursor:pointer}
-.goalln b,.goalln span{font-size:14px}.goalln b{font-weight:700;color:var(--gold)}
-#opps .scb{flex-wrap:wrap}
-.a4 .a4t>span{display:none!important}.a4s{display:block;font-size:14px;line-height:1.1}
-#foodrow .fd small{display:none!important}
-.bcs{display:inline}
+@media (min-width:1000px){
+html body .bc .vp{min-width:32px;height:32px;border-radius:16px;font-size:20px}
 }
-@media (max-width:999px) and (orientation:portrait){
-#bd{gap:4px;padding:2px 6px 5px}
-body:not(.tutlite) .goalln{flex:1 1 100%;flex-direction:row;justify-content:space-between;align-items:center;gap:6px;min-height:24px;margin:0;white-space:nowrap}
-body:not(.p2) #opps .scb{gap:2px 4px;min-height:0}body:not(.p2) #opps .sr2{flex:1 1 0;justify-content:center;min-height:44px;padding:0 3px;gap:4px;font-size:14px}body:not(.p2) #opps .sr2 b{font-size:18px}
-#mat.low .ract .ri{display:none}#mat.low .bc .bnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}#mat.low .bc .meta .mt.e{width:24px;height:27px}#mat.low .bc .meta .mt.t{top:24px;width:20px;height:22px}#mat.low .bc .meta .mt.f{top:26px;left:0}#mat.low .bc .bnm.one{display:none}#mat.low .slot .yl{font-size:14px}
-#foodrow.n4.me .fl,#foodrow.n5.me .fl,#foodrow.n5.me .bcs{display:none!important}
-body.p2:not(.tutlite) #opps .scb{min-height:24px}
-body.p2:not(.tutlite) #opps .sr2{position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);left:34px;z-index:6;padding:0 6px;background:none;gap:4px}
-body.p2:not(.tutlite) #opps .sr2.opp{left:102px}
-#foodrow{min-height:36px}html body #foodrow .fd{min-height:36px}
-#feeder{padding:3px 6px 6px!important}
-html body #tray .tcard{height:70px;min-height:0}
-html body .deck{width:58px!important;height:70px;min-height:0!important;margin-right:3px;font-size:16px}
-#trk{display:none!important}
-html body:not(.tutlite) .gx-app:not(.gx-dock-min) .gx-dock{height:var(--gx-sheet-h)!important;max-height:var(--gx-sheet-h)!important}
-html body.confirming #acts{display:flex;align-items:center;gap:6px}html body.confirming #acts .btn{margin:0!important;flex:0 0 auto}
-html body.confirming .cfhint{flex:1 1 0;width:auto;margin:0;padding:0;line-height:1.2}
-html body #hand .bc.big.sel{height:112px;min-height:0;overflow:hidden}html body #hand .bc.big.sel .bk-body{gap:4px;padding:6px 8px}html body #hand .bc.big.sel .bk-nm{font-size:16px}html body #hand .bc.big.sel .vpb{flex-direction:row;gap:4px;transform:none;padding:4px 8px}html body #hand .bc.big.sel .vpb b{font-size:16px}html body #hand .bc.big.sel .bk-cost .ci .fi{width:24px;height:24px}
-.row{--rh:66px;gap:3px;padding:3px 2px}#mat{--rh:66px;padding:4px}
-html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel){flex:0 0 82%;height:112px}html body:not(.idle4):not(.tutlite) #hand .bc.big.sel{flex:0 0 82%}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-pic{flex:0 0 86px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-nm{font-size:16px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel) .bk-pw{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.25;padding:2px 6px}
-html body .gx-app .gx-dock-head .gx-ibtn[data-gx="dock"]{display:none}
-html body .gx-app #dockbody>*{margin-right:0!important}
-html body #dockbody{padding:14px 8px 4px;gap:5px}
-html body #dockbody>#prompt{order:-4;flex:1 1 0;align-self:center}
-html body:not(.idle4) #dockbody>#acts:not(:empty){order:-3;flex:0 1 auto;margin:0}
-html body.confirming #dockbody>#acts:not(:empty){flex:1 1 100%}
-html body.idle4 #dockbody>#prompt{flex:1 1 60%}
-html body #acts .btn{margin:0 0 0 6px}html body.confirming #acts .btn{margin:0 6px 0 0}
-html body:not(.tutlite) #act4{margin-top:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-html body:not(.tutlite) .a4{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1px;min-height:70px;padding:2px}
-html body:not(.tutlite) .a4 .a4i{flex:0 0 28px;height:28px}
-html body:not(.tutlite) .a4 .a4i .fi,html body:not(.tutlite) .a4 .a4i svg,html body:not(.tutlite) .a4 .a4i .egi{width:28px;height:28px}
-html body:not(.tutlite) .a4 .a4t{align-items:center}
-html body:not(.tutlite) .a4 .a4t b{font-size:15px;white-space:nowrap}
-html body #hand .bc.big:not(.sel){height:62px;border-color:#6d5a33}
-html body #hand .bc.big:not(.sel) .bk-pic{flex:0 0 54px}
-html body #hand .bc.big:not(.sel) .bk-cost .ci .fi{width:24px;height:24px}
-html body #hand .bc.big:not(.sel) .vpb{min-width:24px;height:24px}html body #hand .bc.big:not(.sel) .vpb b{font-size:16px}
+@media (min-width:1000px) and (min-height:900px){
+html body #result{justify-content:safe center;zoom:1.25}
 }
-@media (min-width:1000px){html body .slot .ec{font-size:20px}html body .slot .ec .egi{width:26px;height:31px}html body .slot .yl{font-size:20px}
-html body .gx-app .ract b{font-size:16px!important}html body .gx-app .ract .ry{font-size:20px!important}.ract .ri svg,.ract .ri .fi,.ract .ri .egi{width:40px;height:40px}
-html body .bc .vp{min-width:32px;height:32px;border-radius:16px;font-size:20px}html body .bc.on-board .meta .mt.e{width:34px;height:40px}html body .bc.on-board .meta .mt.t{top:38px;width:30px;height:36px}html body .bc.on-board .meta .mt.t .cardback{width:26px;height:34px}html body .bc.on-board .meta .mt.f{top:42px;width:34px;height:34px}html body .bc.on-board .meta .mt b{font-size:18px}
-html body .slot .bc .bnm,html body .tcard .bc .nm{font-size:16px}
-html body #feeder .die .fi{width:30px!important;height:30px!important}
-#foodrow .fd small{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.die.rolling,.die.rolling>*,.bc.landed,html body .popfx,.turnban,.reveal{animation:none!important}}
-@media (max-width:999px) and (orientation:portrait) and (max-height:600px){html body .row{min-height:44px}html body #mat{min-height:0}html body .gx-app .ract b{font-size:14px}html body .gx-app .ract .ry{font-size:14px}
-html body #tray .tcard,html body .deck{height:50px}html body .tcard .bc .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body #feeder .die{height:42px!important;min-height:0!important}html body #feeder .die .fi{width:24px!important;height:24px!important}
-html body:not(.tutlite) .a4{min-height:48px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel),html body #hand .bc.big.sel{height:104px}}
-@media (max-width:999px) and (orientation:landscape){.goalln{display:none}html body #dockbody #foodrow{flex-wrap:wrap;color:var(--ink)}html body #dockbody #foodrow .fd{color:var(--ink)}#dockbody #foodrow .bcn,#dockbody #foodrow .bcp{display:none}
-html body #feeder .die{height:auto!important;padding:2px!important}html body #feeder .die .fi{width:28px!important;height:28px!important}html body #feeder .die small{display:none}
-.row .ri{display:none!important}}
-.dr .minirow .rl.hF{background:var(--rowF)}.dr .minirow .rl.hG{background:var(--rowG)}.dr .minirow .rl.hW{background:var(--rowW)}
-/* a question with many answers (pick a food, a card, a power): own line, clear gaps */
-html body.q-many #dockbody>#acts:not(:empty){flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;margin-right:0}
-html body.q-many #acts .btn{margin:0;display:inline-flex;align-items:center;gap:6px}
-html body.q-many #acts .bonc{flex:1 1 calc(50% - 8px);width:auto;max-width:320px;margin:0;border:2px solid #b99a63}
-/* a bird painting is framed on its bird: as big as the frame needs, small enough that the whole bird stays in when the shape allows */
-html body .art.bfocus{display:block;overflow:hidden;container-type:size}
-html body .art.bfocus img{position:absolute;display:block;max-width:none;--s:max(100cqw,100cqh,min(100cqw / var(--w),100cqh / var(--h)));width:var(--s)!important;height:var(--s)!important;
-  left:clamp(100cqw - var(--s),50cqw - (var(--x) + var(--w) / 2) * var(--s),0px);top:clamp(100cqh - var(--s),max(50cqh - (var(--y) + var(--h) / 2) * var(--s),0px - var(--y) * var(--s)),0px)}   /* taller than the frame: the head end shows */
-/* phone and small screens: the same marks as the laptop for the spaces that take the bird (amber, the others dim) and the chosen one (green, in words) */
-@media (max-width:1099px),(max-height:599px){
-html body #mat:has(.slot[data-legal]) .slot:not([data-legal]):not(:has(.bc)){filter:brightness(.6) saturate(.5)}
-html body #mat .slot[data-legal]{outline:4px solid #e08a12;outline-offset:-4px;background:#ffe7a3}
-html body #mat .slot.pend{outline:4px solid #1f6b34;outline-offset:-4px;background:#d6f0c4;opacity:1}
-html body #mat .slot.pend>*{display:none}
-html body #mat .slot.pend::after{content:"Your bird here";font-size:14px;line-height:1.15;font-weight:800;color:#153d20;text-align:center}
-}
-/* the confirm step: which food pays (one line, scrolls sideways) and which birds give the eggs (wraps); the chosen one has a dark green outline and a check mark */
-html body.confirming #acts .payrow{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:8px;margin:0}
-html body .payrow .pl{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--ink)}
-html body .pbs{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-html body .pbs.pscroll{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:8px 8px 4px 3px}
-html body .pb{appearance:none;position:relative;flex:0 0 auto;display:inline-flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:44px;padding:4px 10px 4px 8px;border-radius:10px;border:2px solid rgba(0,0,0,.25);background:#fffaf0;color:var(--ink);font:inherit;font-size:14px;font-weight:700;line-height:1.1;cursor:pointer;text-align:center;box-sizing:border-box}
-html body .pb .fi,html body .pb .egi{width:22px;height:22px;flex:0 0 auto}
-html body .pb small{font-size:14px;font-weight:600}
-html body .pb b{font-size:14px;font-weight:800}
-html body .pb[aria-pressed="true"]{background:#d6f0c4;border:3px solid #1f6b34;box-shadow:inset 0 0 0 1px #fffaf0;padding-right:10px}
-html body .pb .ck{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:10px;background:#1f6b34;color:#fff;font-style:normal;font-size:14px;font-weight:800;line-height:20px;text-align:center}
-html body .pb:focus-visible{outline:3px solid #e0a948;outline-offset:2px}
-html body .pb b{white-space:nowrap}
-@media (min-width:1000px){html body .pbs.pscroll{flex-wrap:wrap;overflow:visible}html body.confirming #acts .payrow{align-items:flex-start}html body .payrow .pl{padding-top:22px}}
-/* the points badge of a card in the tray stands clear of the habitat band; played birds on a phone show more picture, whole names */
-html body .tcard .bc .vp{top:5px;z-index:2}
-@media (max-width:999px){html body .bc.on-board .vp{min-width:20px;height:20px;line-height:20px;font-size:14px;top:1px;right:1px}html body .bc.on-board .meta .mt.e{width:22px;height:25px}html body .slot .bc .bnm{letter-spacing:-.6px;padding:1px 0 2px}}
-/* small laptop: the row signs and the food strip have no room for icon or names */
-@media (min-width:1000px) and (max-height:899px){html body .ract .ri,html body #foodrow .fd:not(.cub) small{display:none}}
-/* the bird is framed in the part of the card above the name strip, never behind it */
-html body .tcard .bc .pic .art,html body .slot .bc .pic .art{height:calc(100% - 18px)}
-@media (min-width:1000px) and (min-height:900px){html body #result{justify-content:safe center;zoom:1.25}}
-/* lesson mat: low rows have no height for three lines */
-html body #mat.low .slot.pend::after{content:"Here"}
-/* laptop starting hand: five cards side by side with the picture on top, like cards on a table */
 @media (min-width:1000px){
 html body #setup>.keepgrid:nth-of-type(1){grid-template-columns:repeat(5,minmax(0,1fr));width:min(88vw,100%);max-height:54vh}
 html body #setup>.keepgrid:nth-of-type(1) .bc.big,html body #setup>.keepgrid:nth-of-type(1) .bc.big:last-child:nth-child(odd){grid-column:auto;display:flex;flex-direction:column}
@@ -957,129 +417,22 @@ html body #setup>.keepgrid:nth-of-type(1) .bc.big .bk-pic{flex:1 1 0;width:100%;
 html body #setup>.keepgrid:nth-of-type(1) .bc.big .bk-body{flex:0 0 auto;width:100%}
 html body #setup .keepgrid:has(.bonc),html body #setup .tmenu:last-child{width:min(88vw,100%)}
 }
-/* ===== laptop table (22 Dec 2026): a naturalist's desk that fills the screen. Left the feeder house, the birds for sale and the deck; in the middle
-   my mat with my hand fanned below it; right the rival's mat, the four goal plaques and the notebook page with what to do now. ===== */
 @media (min-width:1100px) and (min-height:600px){
 html:root{--L:clamp(252px,18.5vw,372px);--R:clamp(318px,23.5vw,468px);--dh:clamp(296px,37vh,430px);--hh:clamp(236px,31vh,352px);--paper2:#f3e8cf}
-html body .gx-app .gx-main,html body .gx-app.gx-dock-min .gx-main{display:block;position:relative}
+html body .gx-app .gx-main{display:block;position:relative}
 html body .gx-board{position:absolute;inset:0;background:#6b4527 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17  0 0 0 0 .09  0 0 0 0 .04  0 .9 .5 0 -.42'/%3E%3C/filter%3E%3Crect width='900' height='600' fill='%237a5230'/%3E%3Crect width='900' height='150' fill='%23825937'/%3E%3Crect y='300' width='900' height='150' fill='%2373492a'/%3E%3Crect width='900' height='600' filter='url(%23g)'/%3E%3Cpath d='M0 150H900M0 300H900M0 450H900M0 599.500H900M220 0V150M610 150V300M340 300V450M760 450V600' stroke='%233c2413' stroke-width='2.500' fill='none'/%3E%3Cpath d='M0 152H900M0 302H900M0 452H900' stroke='%23a87a4e' stroke-width='1' opacity='.5' fill='none'/%3E%3C/svg%3E")}
-html body #bd{position:absolute;inset:0;display:grid;background:radial-gradient(120% 90% at 50% 42%,rgba(255,226,170,.16),rgba(20,10,4,.5));grid-template-columns:var(--L) minmax(0,1fr) var(--R);grid-template-rows:auto 50px minmax(0,1fr) var(--hh);gap:8px 16px;padding:10px 14px 0;align-content:stretch;overflow:hidden}
-html body #goalbar{grid-column:2;grid-row:1}
-html body #opps{grid-column:1;grid-row:2;overflow:visible}
-html body #foodrow{grid-column:2;grid-row:2;min-height:0;margin:0;padding:3px 12px;border-radius:12px;background:#2c1a0d;border:2px solid #94643a;box-shadow:inset 0 3px 8px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.35)}
-html body #foodrow .fd .fi,html body #foodrow .fd .fi svg{width:34px;height:34px}
-html body #mat{grid-column:2;grid-row:3;box-shadow:0 10px 24px rgba(20,8,0,.55),0 2px 0 #fff4d6 inset}
-/* the feeder: a wooden house with the dice lying in its tray */
-html body #mid{grid-column:1;grid-row:3/5;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;padding:0 0 14px;margin:0;background:none;border:0;min-height:0}
-html body #feeder{flex:0 0 auto;width:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0;padding:calc(var(--L)*.2 + 4px) 24px 16px!important;border:0;border-radius:0 0 12px 12px;box-shadow:none;filter:drop-shadow(0 8px 8px rgba(20,8,0,.5));
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 74' preserveAspectRatio='none'%3E%3Cpath d='M26 72 62 12H278L314 72Z' fill='%236d3f22' stroke='%232f1a0c' stroke-width='3'/%3E%3Cpath d='M34 58H306M44 42H296M53 27H287' stroke='%233f2210' stroke-width='2.500'/%3E%3Cpath d='M80 12 70 27M120 12 114 27M160 12 158 27M200 12 202 27M240 12 246 27M72 27 62 42M100 27 92 42M140 27 135 42M180 27 180 42M220 27 224 42M258 27 266 42M56 42 47 58M88 42 80 58M124 42 118 58M162 42 160 58M200 42 202 58M238 42 243 58M272 42 281 58M42 58 34 71M74 58 67 71M110 58 105 71M150 58 148 71M190 58 192 71M230 58 235 71M266 58 274 71' stroke='%233f2210' stroke-width='2'/%3E%3Cpath d='M4 73 30 58 62 8H278L310 58 336 73' fill='none' stroke='%238d5a31' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M150 8q20-14 40 0' fill='none' stroke='%232f1a0c' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% calc(var(--L)*.2) no-repeat,linear-gradient(#a8733f,#7a4c27) 0 100%/100% 14px no-repeat,linear-gradient(90deg,transparent 12px,#6d3f22 12px,#8d5a31 22px,transparent 22px,transparent calc(100% - 22px),#8d5a31 calc(100% - 22px),#6d3f22 calc(100% - 12px),transparent calc(100% - 12px)) 0 calc(var(--L)*.2)/100% calc(100% - var(--L)*.2 - 12px) no-repeat,linear-gradient(#3b2413,#4d2f18) 50% calc(var(--L)*.2)/calc(100% - 40px) calc(100% - var(--L)*.2 - 12px) no-repeat}
-html body #feeder .die{width:100%!important;min-width:0!important;box-sizing:border-box;margin:0;transform:none;height:calc(var(--L)*.19)!important;min-height:0!important;max-height:none!important;padding:3px 0!important}
-html body #feeder .die .fi,html body #feeder .die .fi svg{width:calc(var(--L)*.1)!important;height:calc(var(--L)*.1)!important}
-html body div.gx-app #feeder .die small{font-size:16px!important;line-height:1;letter-spacing:-.4px}
-/* birds for sale: three whole cards, the picture left, what they cost and do right; below them the deck as a pile */
-html body #tray{flex:1 1 0;min-height:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:9px;margin:0}
-html body #tray .tcard{flex:1 1 0;width:100%!important;height:auto;min-height:0;aspect-ratio:auto;border-radius:10px;background:rgba(30,14,4,.35);box-shadow:0 5px 10px rgba(20,8,0,.45)}
-html body #tray .tcard .bc{width:100%;height:100%;display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);background:var(--paper2);border:3px solid #fffaf0;border-radius:10px;box-sizing:border-box;overflow:hidden}
-html body #tray .tcard .bc .pic{grid-row:1/3;height:100%;min-height:0;position:relative}
-html body #tray .tcard .bc .pic .art{height:100%}
-html body #tray .tcard .bc .vp{left:4px;right:auto;top:8px}
-html body #tray .tcard .bc .nm{position:static;background:none;color:#2a2116;text-align:left;font-size:17px;font-weight:800;line-height:1.1;padding:6px 6px 2px 8px;white-space:normal;text-shadow:none}
-html body #tray .tcx{padding:0 6px 4px 8px;min-height:0;overflow:hidden;color:#2a2116}
-html body #tray .tcx .bk-cost{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0;font-weight:800;font-size:16px}
-html body #tray .tcx .bk-cost .fi,html body #tray .tcx .bk-cost .fi svg{width:26px;height:26px}
-html body #tray .tcx .bk-cost i{font-style:normal;font-size:16px}
-html body #tray .tcx p{margin:3px 0 0;font-size:16px;line-height:1.16;border-left:4px solid #a8743f;padding-left:6px}
-html body #tray .tcx p.white{border-color:#9b9484}html body #tray .tcx p.pink{border-color:#c4568a}html body #tray .tcx p.none{border-color:transparent;padding-left:0}
-html body #tray .tcard.bonadv::after{left:auto;right:4px}html body #tray .tcard.bonadv .bc .nm{padding-right:26px}
-html body #mid .deck{flex:0 0 auto;align-self:center;width:62%!important;height:clamp(64px,9.5vh,108px)!important;min-height:0!important;margin:0 0 6px;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;overflow:visible;border:3px solid #fffaf0;border-radius:10px;background:#23412f;color:#fff6e0;box-shadow:0 4px 0 #e8dcc0,0 6px 0 #6d5a3a,0 10px 0 #e8dcc0,0 12px 0 #6d5a3a,0 18px 14px rgba(20,8,0,.5)}
-html body #mid .deck .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7px}
-html body #mid .deck span:not(.art){position:relative;background:#16231b;padding:3px 10px;border-radius:8px;font-size:18px;font-weight:800}
-/* my mat: the painted landscapes at full strength, an empty space is a printed frame with its price on a small tag */
-html body .row .rowart{opacity:1}html body .row .rowart::after{background:linear-gradient(90deg,rgba(12,20,14,.45),rgba(12,20,14,.08) 30%,rgba(12,20,14,.08))}
-html body #mat .slot:not(:has(.bc)){background:rgba(20,26,16,.22);border:3px dashed rgba(255,248,224,.75);box-shadow:none;opacity:1}
-html body #mat .slot.next:not(:has(.bc)){background:rgba(255,244,214,.3);border-style:solid;border-color:#fff4d6}
-html body #mat .slot .ec{background:#f6eedb!important;color:#2a2116;border-radius:10px;padding:3px 10px;box-shadow:0 2px 4px rgba(0,0,0,.35)}
-html body #mat .slot .yl{background:#f6eedb;color:#2a2116;border-radius:8px;padding:0 8px;margin-top:4px}
-html body #mat .slot .bc{box-shadow:0 6px 12px rgba(10,6,0,.5)}
-html body #mat:has(.slot[data-legal]) .slot:not([data-legal]):not(:has(.bc)){filter:brightness(.7)}
-html body #mat .slot[data-legal]{outline:5px solid #e08a12;outline-offset:-5px;background:#ffe7a3!important}
-html body #mat .slot.pend{outline-color:#1f6b34;background:#d6f0c4!important}
-html body #mat .slot.pend>*{display:none}
-html body #mat .slot.pend::after{content:"Your bird goes here";font-size:18px;font-weight:800;color:#153d20;text-align:center}
-/* my hand: a fan on the desk edge; a card comes up when I point at it */
-html body #bd>#hand{grid-column:2;grid-row:4;display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:0;overflow:visible;min-width:0;min-height:0;height:auto;margin:0;padding:6px 0 22px;-webkit-mask-image:none;mask-image:none}
-html body #bd>#hand .bc.big{--w:clamp(162px,min(13.4vw,(100vw - var(--L) - var(--R) - 96px)/var(--n)),264px);flex:0 0 var(--w);width:var(--w);height:auto;min-height:0;margin:0 calc(min(10px,(100% - var(--n)*var(--w))/(var(--n)*2)));display:flex;flex-direction:column;box-sizing:border-box;border:3px solid #fffaf0;border-radius:12px;background:var(--paper2);box-shadow:0 8px 16px rgba(20,8,0,.5);transform-origin:50% 120%;transform:translateY(calc(var(--k)*var(--k)*56px)) rotate(calc(var(--k)*7deg));opacity:1}
-html body #bd>#hand .bc.big:hover,html body #bd>#hand .bc.big:focus-visible{z-index:5;box-shadow:0 14px 26px rgba(20,8,0,.7)}
-html body #bd>#hand .bc.big.sel{z-index:6;outline:5px solid #e0a948;outline-offset:-3px}
-html body #bd>#hand .hb.hA{background:linear-gradient(90deg,var(--rowF),var(--rowG),var(--rowW));color:#fff}
-html body #bd>#hand .bc.big.cant{filter:none;opacity:1;background:#e6dac0}html body #bd>#hand .bc.big.cant .bk-pic{filter:saturate(.7) brightness(.9)}
-html body #bd>#hand .bc.big .bk-pic{flex:1 1 0;min-height:30px;height:auto;width:100%}
-html body #bd>#hand .bc.big .bk-body{flex:0 0 auto;padding:5px 8px 7px;gap:3px}
-html body #bd>#hand .bc.big .bk-hd{gap:4px}
-html body #bd>#hand .bc.big .bk-cost{flex-wrap:nowrap;gap:6px}
-html body #bd>#hand .bc.big .bk-nm{font-size:17px;line-height:1.1}
-html body #bd>#hand .bc.big{position:relative}
-html body #bd>#hand .bc.big .vpb{position:absolute;left:5px;top:5px;z-index:2;min-width:38px;width:auto;height:38px;padding:0 6px;box-sizing:border-box;border-radius:19px;display:flex;align-items:center;justify-content:center;transform:none;background:#16231b;border:2px solid #fffaf0}
-html body #bd>#hand .bc.big .vpb b{font-size:22px;line-height:1}
-html body #bd>#hand .bc.big .vpb small,html body #bd>#hand .bc.big .adv,html body #bd>#hand .bc.big:not(.sel) .bk-st.go{display:none}
-html body #bd>#hand .bc.big .bk-pw{font-size:16px;line-height:1.18;margin:0;padding:3px 5px}
-html body #bd>#hand .bc.big .bk-st{font-size:16px;line-height:1.2;margin-top:auto;padding:3px 6px}
-html body #bd>#hand .bc.big .bk-st.no{order:-1;margin:-32px -8px 2px;padding:2px 8px;border-radius:0;background:rgba(74,24,14,.9);color:#fff3e0;font-weight:700;text-align:center;position:relative;z-index:1}   /* on the picture's lower edge */
-html body #bd>#hand .empty{color:#fff6e0;background:#2c1a0d;border-radius:12px;padding:14px 20px;align-self:center;flex:0 0 auto}
-html body #dockbody>#hpg{display:none}
-/* the rival's mat and the goal plaques */
-html body #side{grid-column:3;grid-row:2/5;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden;margin-bottom:calc(var(--dh) + 26px);color:var(--ink)}
-#fernbd{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
-.fm{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:3px;padding:5px;box-sizing:border-box;border-radius:12px;background:#efe2c4;border:2px solid #fffaf0;box-shadow:0 6px 14px rgba(20,8,0,.5)}
-.fmh{appearance:none;flex:0 0 44px;display:flex;align-items:center;gap:10px;width:100%;padding:0 6px 0 2px;border:0;background:none;color:#2a2116;font:inherit;font-size:18px;text-align:left;cursor:pointer}
-.fmh .fmp{flex:0 0 40px;width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #7a5230;box-sizing:border-box}.fmh .fmp .art,.fmh .fmp svg{width:100%;height:100%;object-fit:cover;display:block}
-.fmh b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fmx{display:inline-flex;align-items:center;gap:3px;font-size:16px;font-weight:700;white-space:nowrap}.fmx .fi,.fmx .fi svg{width:22px;height:22px}.fmx .cardback{width:15px;height:20px}
-.fmr{flex:1 1 0;min-height:0;display:grid;grid-template-columns:30px repeat(5,minmax(0,1fr));gap:4px;padding:3px;border-radius:7px;align-items:stretch}
-.fmr{background:center/cover no-repeat}.fmr.h0{background-image:var(--row0);box-shadow:inset 0 0 0 2px var(--rowF)}.fmr.h1{background-image:var(--row1);box-shadow:inset 0 0 0 2px var(--rowG)}.fmr.h2{background-image:var(--row2);box-shadow:inset 0 0 0 2px var(--rowW)}
-.fmi{display:flex;align-items:center;justify-content:center;border-radius:6px}.fmr.h0 .fmi{background:var(--rowF)}.fmr.h1 .fmi{background:var(--rowG)}.fmr.h2 .fmi{background:var(--rowW)}.fmi svg,.fmi .fi,.fmi .egi{width:26px;height:26px}
-.fms{position:relative;border-radius:6px;border:2px dashed rgba(59,44,28,.45);background:rgba(255,248,224,.28);box-sizing:border-box;overflow:hidden;min-width:0;min-height:0}
-.fms.on{border:2px solid #fffaf0;background:#f6eedb;cursor:pointer}.fms .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fms>b{position:absolute;right:1px;top:1px;min-width:22px;height:22px;border-radius:11px;background:#16231b;color:#fff;font-size:16px;line-height:22px;text-align:center}
-.fms>em{position:absolute;left:1px;bottom:1px;width:24px;height:28px;font-style:normal}.fms>em .egi,.fms>em svg{position:absolute;inset:0;width:24px;height:28px}.fms>em u{position:absolute;inset:4px 0 0;text-decoration:none;text-align:center;font-size:16px;font-weight:800;color:#16323f}
-.fmf{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));grid-auto-rows:minmax(52px,1fr);gap:4px;overflow:auto;background:var(--rowF);border-radius:8px;padding:4px}
-/* two rivals or more: each mat is one line, its three rows side by side, the birds as a small overlapping pile */
-#side .n2 .fm,#side .n3 .fm,#side .n4 .fm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:36px minmax(0,1fr);gap:4px}
-.n2 .fmh,.n3 .fmh,.n4 .fmh{grid-column:1/4;height:36px}.n2 .fmh .fmp,.n3 .fmh .fmp,.n4 .fmh .fmp{flex-basis:34px;width:34px;height:34px}
-.n2 .fmr,.n3 .fmr,.n4 .fmr{display:flex;gap:0;padding:2px}.n2 .fmi,.n3 .fmi,.n4 .fmi{flex:0 0 22px;margin-right:3px}.n2 .fmi svg,.n3 .fmi svg,.n4 .fmi svg,.n3 .fmi .fi,.n2 .fmi .fi,.n4 .fmi .fi{width:18px;height:18px}
-.n2 .fms,.n3 .fms,.n4 .fms{display:none}.n2 .fms.on,.n3 .fms.on,.n4 .fms.on{display:block;flex:0 1 46px;min-width:0;margin-right:-14px}.n2 .fms.on:last-of-type,.n3 .fms.on:last-of-type{margin-right:0}
-.n2 .fms>em,.n3 .fms>em,.n4 .fms>em,.n3 .fms>b,.n4 .fms>b{display:none}
-.fms>em circle{display:none}
-html body:not(.p2) #opps .sr2{padding:0 5px;font-size:16px;gap:4px}html body:not(.p2) #opps .sr2 b{font-size:19px}html body:not(.p2) #opps .scb{gap:3px}
-#sidegoals{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
-#sidegoals .sg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:clamp(34px,4.6vh,50px);padding:2px 12px 2px 5px;border-radius:8px;background:linear-gradient(#c79a63,#a9793f);border:2px solid #6b4220;color:#24140a;font-size:16px;line-height:1.1;box-shadow:0 3px 6px rgba(20,8,0,.45)}
-#sidegoals .sg i{width:30px;height:30px;border-radius:50%;background:#2c1a0d;color:#ffe2a0;font-style:normal;font-weight:800;line-height:30px;text-align:center}
-#sidegoals .sg span{font-weight:700;white-space:nowrap}
-#sidegoals .sg.now{background:linear-gradient(#ffe9b0,#f3cd77);border-color:#fff6dc;box-shadow:0 0 0 3px #e08a12,0 4px 8px rgba(20,8,0,.5)}
-#sidegoals .sg.done{filter:saturate(.6) brightness(.86)}
-/* the notebook page: what to do now */
-html body .gx-app .gx-dock,html body .gx-app.gx-dock-min .gx-dock{visibility:visible;position:absolute;right:14px;bottom:14px;width:var(--R);height:var(--dh);max-height:none;box-sizing:border-box;border-radius:6px 14px 14px 6px;padding:0 0 0 26px;color:var(--ink);background:radial-gradient(circle at 13px 13px,#3c2413 0 5px,transparent 5.500px) 0 0/26px 30px repeat-y,linear-gradient(90deg,#e4d3ad 26px,#c98f86 26px,#c98f86 28px,transparent 28px),#f6eedb;box-shadow:0 10px 22px rgba(20,8,0,.6),3px 3px 0 #e2d2ae,6px 6px 0 #cdbb93;z-index:4}
-html body .gx-app .gx-dock-head,html body .gx-app .gx-ibtn.gx-reopen{display:none!important}
-html body .gx-app .gx-dock-body,html body .gx-app.gx-dock-min .gx-dock-body{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;box-sizing:border-box}
-html body #trk .trk{background:none;color:var(--ink);padding:0 0 4px;border-radius:0;border-bottom:2px solid #c9b48a}
-html body #trk .tr-g,html body #trk .tr-why{display:none}
-html body #trk .tr-w,html body #trk .tr-w.me{color:#2a2116}
-html body #dockbody>#prompt{position:static;background:none;font-size:20px;font-weight:800;margin:0;padding:0}
-html body #dockbody #act4{margin:0;gap:10px;grid-template-columns:1fr 1fr}
-html body.idle4 #dockbody>#acts{flex:1 1 0;min-height:0;display:grid}html body.idle4 #dockbody #act4{height:100%;min-height:0;grid-auto-rows:minmax(0,1fr)}
-html body .a4{min-height:60px}
 }
-@media (min-width:1100px) and (min-height:600px) and (max-width:1500px),(min-width:1100px) and (min-height:600px) and (max-height:820px){html body #tray .tcx p{display:none}html body #bd{gap:6px 12px;padding:6px 10px 0}html body .gx-app .gx-dock{right:10px;bottom:10px}html body #dockbody .a4 .a4t span{font-size:16px;line-height:1.1}html body #dockbody .a4{padding:3px 8px;min-height:0}html body #bd>#hand .bc.big .ci small{display:none}html body div.gx-app #feeder .die small{font-size:14px!important;letter-spacing:-.5px}html body #bd>#hand .bc.big .ci small,html body #bd>#hand .bc.big .bk-hab{flex-wrap:nowrap;gap:2px;overflow:hidden}html body #bd>#hand .bc.big .hb{padding:0 4px;font-size:14px;letter-spacing:-.3px}html body #bd>#hand .bc.big .bk-nm{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body #bd>#hand .bc.big .bk-pw{line-height:1.12}html body #bd>#hand .bc.big .bk-body{padding:3px 6px 5px;gap:2px}html body #bd>#hand .bc.big .bk-st.no{margin:-28px -6px 2px}html body #bd>#hand{padding-bottom:16px}.fms>b{min-width:18px;height:18px;line-height:18px;font-size:14px}.fms>em,.fms>em .egi,.fms>em svg{width:18px;height:21px}.fms>em u{font-size:14px;inset:2px 0 0}}
-/* laptops lower than 1000 px: the food icon alone, and the colour stripe says "when its row is used" as on the birds for sale */
-@media (min-width:1100px) and (min-height:600px) and (max-height:999px){html:root{--hh:clamp(236px,33vh,352px)}html body #bd>#hand .bc.big .ci small{display:none}html body #bd>#hand .bc.big .bk-pw.brown{border-left:4px solid #a8743f!important;padding-left:6px}html body #bd>#hand .bc.big .bk-pw.brown::first-letter{text-transform:uppercase}html body #bd>#hand .bc.big .bk-pw.brown b{display:none}html body #bd>#hand .bc.big .bk-cost{min-height:0}}
-@media (min-width:1600px) and (min-height:1000px){html body #tray .tcx p{font-size:18px}html body #tray .tcard .bc .nm{font-size:19px}html body #dockbody .a4 .a4i,html body #dockbody .a4 .a4i svg,html body #dockbody .a4 .a4i .fi,html body #dockbody .a4 .a4i .egi{width:52px;height:52px;flex:0 0 52px}html body #dockbody .a4 .a4t b{font-size:21px}html body #dockbody .a4 .a4t span{font-size:18px}}
-/* ===== the journey (shell/gx-journey.css), themed as a spread in a travel book ===== */
+@media (min-width:1100px) and (min-height:600px) and (max-height:999px){
+html:root{--hh:clamp(236px,33vh,352px)}
+}
 .gxc.gxj-on{--gxj-card:#fbf4e1;--gxj-ink:#2a1d10;--gxj-dim:#5f4c33;--gxj-line:#d9c79d;--gxj-go:#a83a1c;--gxj-road:#e3cd99;--gxj-road-edge:#5b4526;--gxj-walk:#c9562f;--gxj-walk-edge:#6f2a14;--gxj-ahead:#6b4a26;--gxj-next:#c9562f;--gxj-done:#4f7a45;--gxj-head:#23412f}
-.gxj-lv{background:#16291e}.gxj-lv button[aria-pressed=true]{background:#e6b64f}
+.gxj-lv{background:#16291e}
+.gxj-lv button[aria-pressed=true]{background:#e6b64f}
 .gxj-map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 10px #f3e8cf,inset 0 0 0 12px #5b4526,inset 0 0 0 16px #f3e8cf,inset 0 0 0 17px #a98f5c,inset 0 0 60px 16px rgba(90,60,20,.28)}
 .gxj-map.tall::after{display:none}
 .gxj-sign{background:#f8f0dc!important;color:#2a1d10!important;border:2px solid #5b4526;border-radius:4px!important}
 .gxj-card{border:3px solid #5b4526}
-.art.pbird{display:block;width:100%;height:100%}.art.pbird svg{display:block;width:100%;height:100%}
+.art.pbird{display:block;width:100%;height:100%}
+.art.pbird svg{display:block;width:100%;height:100%}
 </style>
 </head>
