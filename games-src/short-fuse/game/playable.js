@@ -4,14 +4,16 @@
 const PL={pt:0};
 const plSeat=()=>{const v=UI.V;return v&&v.seat>=0?v.seat:-1};
 const plEsc=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+// job 25: no number is spoken, the crew shows it with its hands
+const signs=()=>!!G&&(hasRule(G.mission,'speech')||{}).what==='numbers';
 // "Amber" (the viewer) becomes "you"/"your": the log is written for everyone, the caption for the person holding the phone
 function plain(t){const me=plSeat();t=String(t||'');
   t=t.replace(/All four (\S+)s are cut: validation token \S+ goes on the track\./,'All four $1s are done.').replace(/solo-cuts 2 × (\S+)\./,'cuts both $1s alone.').replace(/solo-cuts 4 × (\S+)\./,'cuts all four $1s alone.')
-    .replace(/(\d+) wires of (\w+)\b/g,"$1 of $2's wires").replace(/a wire of (\w+)\b/g,"one of $1's wires").replace(/says "([^"]+)"/,'says $1');
+    .replace(/(\d+) wires of (\w+)\b/g,"$1 of $2's wires").replace(/a wire of (\w+)\b/g,"one of $1's wires").replace(/says "([^"]+)"/,(signs()?'signs':'says')+' $1');
   if(me<0)return t;const n=plEsc(nm(me));
   return t.replace(new RegExp("one of "+n+"'s wires",'g'),'one of your wires').replace(new RegExp("of "+n+"'s wires",'g'),'of your wires')
     .replace(new RegExp('^'+n+' (points|cuts|uses)','g'),(m,a)=>'You '+({points:'point',cuts:'cut',uses:'use'})[a]).replace(new RegExp('(; |, )'+n+' cuts','g'),'$1you cut')
-    .replace(/^You point(.*) and says/,'You point$1 and say').replace(new RegExp('^'+n+"'s",'g'),'Your').replace(new RegExp(n+"'s",'g'),'your').replace(new RegExp('\\b'+n+'\\b','g'),'you')}
+    .replace(/^You point(.*) and (say|sign)s/,'You point$1 and $2').replace(new RegExp('^'+n+"'s",'g'),'Your').replace(new RegExp(n+"'s",'g'),'your').replace(new RegExp('\\b'+n+'\\b','g'),'you')}
 // ---------- reading time: every step of the crew stays on show long enough to read; a tap on the table ends the step on show ----------
 function plLines(n0){const out=[];for(const e of G.log){if(e.i<=n0)break;if(e.c!=='turn'&&!/opening token|fuse is lit/i.test(e.t))out.unshift(e)}return out}   // the log lines a move just wrote (coach.js)
 function plRead(t){const w=String(t||'').trim().split(/\s+/).filter(Boolean).length;return Math.min(4000,Math.max(2200,1000+w*220))/(UI.speed||1)}
@@ -55,7 +57,7 @@ function plPop(big,cls){const c=document.getElementById('strip');if(!c)return;le
 (function(){const o=sayText;sayText=function(V){const t=o(V);if(!G||G.over||UI.brief||!V||V.seat<0)return t;const me=V.seat,s=decider();if(UI.tut)return t;
   if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Show one wire: it helps your crew place the rest.';
   if(V.legal&&s===me&&!(V.q&&V.q.who===me)){const sel=UI.sel;
-    if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return 'Now tap your number to say it.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
+    if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return signs()?'Now tap your number to sign it.':'Now tap your number to say it.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
     if(!sel&&t==='Tap a glowing wire')return 'Your turn: tap a crew wire to guess.';
     if(!sel&&t==='Tap your glowing wires')return 'You hold them all: tap to cut.'}
   if(s>=0&&s!==me&&!isHuman(s)&&!G.q)return nm(s)+' is thinking… tap to skip';return t}})();

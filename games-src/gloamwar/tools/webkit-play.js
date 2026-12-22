@@ -22,7 +22,7 @@ fs.mkdirSync(OUT, { recursive: true });
       const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; };
       const ctr = e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; };
       const dlg = document.querySelector('#arcev [data-primary], .gxc-btn.go'); if (dlg && vis(dlg)) return { tap: ctr(dlg), what: 'dialog' };
-      const bk = document.getElementById('bk'); if (bk && !bk.hidden && bk.querySelector('.bk-x')) return { tap: ctr(bk.querySelector('.bk-x')), what: 'book-close', book: 1 };
+      const bk = document.getElementById('gxr'); if (bk && !bk.hidden) return { tap: ctr(bk.querySelector('.gxr-x')), what: 'book-close', book: 1 };
       const z = document.getElementById('t2zoom'); if (z) { const pl = z.querySelector('.zc.play'); if (pl && vis(pl)) return { tap: ctr(pl), what: 'zoom-play' }; return { close: 1 }; }
       if (G.win) return { win: { winner: G.win.side, why: G.win.why, turn: G.turn } };
       if (window.DIR && DIR.busy()) return { busy: 1, turn: G.turn, why: [DIR.cur ? 'shot:' + DIR.cur.cap : '', 'q' + DIR.q.length, DIR.homing ? 'homing' : '', DIR.settling ? 'settling' : '', 'pend:' + SIMPLE.pending, 'act:' + sideToAct(G), document.body.classList.contains('scr-on') ? 'covered' : '', T2.fitted ? '' : 'unfitted'].filter(Boolean).join(' ') };

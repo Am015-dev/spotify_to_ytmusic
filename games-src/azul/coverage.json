@@ -318,10 +318,9 @@
     },
     {
      "rule": "Blank side: a moved tile may go on any free space of its row",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (engine wallCells); no test asserts that every free space is offered"
+     "state": "in",
+     "test": "sim/boxes.test.js B1",
+     "source": "BOOK"
     },
     {
      "rule": "Blank side: a colour appears once per column (and per row)",
@@ -331,10 +330,9 @@
     },
     {
      "rule": "Blank side: a full line with no legal space sends all its tiles to the floor",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (engine lineToFloor) as the later edition book states it; no direct test"
+     "state": "in",
+     "test": "sim/boxes.test.js B2",
+     "source": "BOOK"
     },
     {
      "rule": "Blank side: all other rules as normal",
@@ -345,9 +343,9 @@
     {
      "rule": "Marker taken when the floor is already full (not covered by the book)",
      "state": "ours",
-     "test": "",
+     "test": "sim/boxes.test.js B3",
      "source": "BOOK",
-     "note": "last floor tile goes to the lid, the marker takes its space; no test"
+     "note": "last floor tile goes to the lid, the marker takes its space"
     },
     {
      "rule": "Blank side: two rounds with no tile set end the game (not in the book)",
@@ -368,25 +366,22 @@
      "what": "Wild tiles, 3 or 4 players",
      "published": 10,
      "ours": 10,
-     "state": "part",
-     "source": "BOOK",
-     "note": "built (data.js PRISMSET); no test counts them"
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Wild tiles, 2 players",
      "published": 5,
      "ours": 5,
-     "state": "part",
-     "source": "BOOK",
-     "note": "built; no test counts them"
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Coloured tiles removed per colour (2 players / 3-4 players: 1 / 2)",
      "published": 2,
      "ours": 2,
-     "state": "part",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -394,82 +389,74 @@
      "rule": "Set-up: 20 tiles of each colour",
      "change": "remove 2 per colour and add 10 wild (3-4 players), or remove 1 and add 5 (2 players)",
      "kind": "replaces",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P1",
+     "source": "BOOK"
     },
     {
      "rule": "Take one colour from one place",
      "change": "you may take all wild tiles of one place, and with them all of one other colour of that place",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (takeSets); no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P2",
+     "source": "BOOK"
     },
     {
      "rule": "A pattern line holds one colour",
      "change": "a line holds one colour plus any wild tiles; all go to one line, overflow to floor",
      "kind": "exception",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P3",
+     "source": "BOOK"
     },
     {
      "rule": "Move the rightmost tile to the wall",
      "change": "a full line with a wild tile is re-ordered so that a wild tile is the one that moves",
      "kind": "replaces",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (placeWall); no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P4",
+     "source": "BOOK"
     },
     {
      "rule": "Tile goes on its colour space",
      "change": "wild from a line with a colour goes on that colour space; from an all-wild line on any free space of the row",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P4 P5",
+     "source": "BOOK"
     },
     {
      "rule": "No colour already in the row",
      "change": "a wild tile standing on a colour space closes that colour for that line",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (eff); no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P4",
+     "source": "BOOK"
     },
     {
      "rule": "Scoring of a placed tile",
      "change": "unchanged; a row or column may hold several wild tiles and they count for rows and columns",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P6",
+     "source": "BOOK"
     },
     {
      "rule": "+10 per colour with all 5 tiles",
      "change": "a wild tile never counts as a colour, so a covered colour space loses that bonus",
      "kind": "exception",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (endBonus); no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P6",
+     "source": "BOOK"
     },
     {
      "rule": "Blank wall side with wild tiles (book only speaks of the painted side for the colour space)",
      "change": "we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour",
      "kind": "combination",
-     "state": "part",
-     "test": "",
+     "state": "ours",
+     "test": "sim/boxes.test.js P7",
      "source": "BOOK",
-     "note": "our reading; random-mix test only checks no crash and no repeats"
+     "note": "the sheet only speaks of the painted side: a prism from a colour rack counts as that colour, one from an all-prism rack as none"
     }
    ]
   },

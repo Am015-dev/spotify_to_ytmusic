@@ -235,18 +235,18 @@
     {
      "what": "Status cards (two-sided: burn or slime)",
      "published": 36,
-     "ours": 0,
-     "state": "part",
+     "ours": 36,
+     "state": "in",
      "source": "BOOK",
-     "note": "the effects exist, but the game makes them without a supply limit; no test of the number"
+     "note": "test: rules-test.js \"10 Daze and 36 Status cards in the box\""
     },
     {
      "what": "Daze cards",
      "published": 10,
-     "ours": 0,
-     "state": "part",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK",
-     "note": "effect exists, no supply limit of 10; no test"
+     "note": "test: rules-test.js \"10 Daze and 36 Status cards in the box\""
     },
     {
      "what": "First-encounter cards",
@@ -355,10 +355,10 @@
     {
      "what": "Relic for using another hero's orbs or stances (indicator cards)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK",
-     "note": "no such relic in items.js"
+     "note": "2 orb slots and a stance mark, read from the card picture on the component page; test: rules-test.js \"orbs of another hero\""
     },
     {
      "what": "Act boards (2 main boards)",
@@ -604,7 +604,7 @@
      "state": "ours",
      "test": "",
      "source": "BOOK",
-     "note": "the engine resolves them in a fixed order"
+     "note": "the engine resolves them in the order a player would pick (block before damage); no chooser"
     },
     {
      "rule": "Play cards, potions and abilities in any order; discuss",
@@ -649,7 +649,7 @@
      "state": "part",
      "test": "",
      "source": "BOOK",
-     "note": "order is fixed in the engine; discard tested in \"hand is discarded, Dazed exhausts, Retain stays\""
+     "note": "fixed to the order a player would pick: Dull Rock first, then orbs, Block, relics, then Wrath and Burn damage"
     },
     {
      "rule": "Enemy turn: foes lose leftover block",
@@ -706,10 +706,9 @@
     },
     {
      "rule": "Players may switch rows between a combat and the next combat room",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "rows change only through card effects"
+     "state": "in",
+     "test": "rules-test.js \"Rows may be switched between fights, not inside one\"",
+     "source": "BOOK"
     },
     {
      "rule": "Each player has a row; one encounter card per row; summons to the right of their summoner",
@@ -894,31 +893,27 @@
     },
     {
      "rule": "Tokens gained from another hero follow that hero's rules; their limit is shared by all players",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "poison limit is shared and tested; shiv and miracle limits are per hero"
+     "state": "in",
+     "test": "rules-test.js \"Shivs and Miracles are one supply for the table\"",
+     "source": "BOOK"
     },
     {
      "rule": "Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "no such relic"
+     "state": "in",
+     "test": "rules-test.js \"orbs of another hero: the special relic\" + \"a stance from another hero\"",
+     "source": "BOOK"
     },
     {
      "rule": "Golden ticket of another hero draws from that hero's rare deck",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "tickets use the deck they lie in; no test with another hero"
+     "state": "in",
+     "test": "rules-test.js \"a foreign ticket draws that hero's rare\"",
+     "source": "BOOK"
     },
     {
      "rule": "Transforming a colourless or foreign card gives a card from your own reward deck",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built in the transform rule; only own cards tested (\"transform: a card leaves, the top reward card comes; not for Curses\")"
+     "state": "in",
+     "test": "rules-test.js \"transform of another hero's card gives your own\"",
+     "source": "BOOK"
     },
     {
      "rule": "Played copies: free, same X, own targets; only one \"play twice\" effect per card; no copy of a copy",
@@ -1147,92 +1142,92 @@
     },
     {
      "rule": "Daily climb: roll twice, one modifier from each of two lists",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"daily climb: one modifier of each list\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with 5 random colourless cards",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with 5 random rares",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with a random boss relic",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
      "source": "BOOK"
     },
     {
-     "rule": "Daily modifier: all upgrade rewards become transforms",
-     "state": "missing",
-     "test": "",
+     "rule": "Daily modifier: all card rewards become transforms",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
      "source": "BOOK"
     },
     {
-     "rule": "Daily modifier: card rewards from encounters become another reward (icon not readable in our text copy)",
-     "state": "missing",
-     "test": "",
+     "rule": "Daily modifier: card rewards from encounters become relics",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with the other-hero relic; rewards come from other heroes' decks",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifier Many Colours\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: lose 1 HP at the end of combat",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: transform a random card at the end of combat",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers after a fight\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: map tokens stay face down until you land",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: start with 2 curses",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers at set-up\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: lose 2 HP after each event",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
      "source": "BOOK"
     },
     {
      "rule": "Daily modifier: no resting",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"modifiers on the way\"",
      "source": "BOOK"
     },
     {
      "rule": "Custom run: pick modifiers instead of rolling",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"daily climb: one modifier of each list; custom run\"",
      "source": "BOOK"
     },
     {
      "rule": "Achievements: 19 goals (limits reached, boss on turn 1, party of 4, tiny deck, each hero beats act 3, and so on)",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"19 goals of the box, seen at the table\" (the infinite combo is ticked by the player)",
      "source": "BOOK"
     },
     {
@@ -1256,10 +1251,9 @@
     },
     {
      "rule": "Green key: beat the burning elite; each player shuffles a status card into the deck first",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "we shuffle 2 burns; number of cards is an icon in the book and was not readable here"
+     "state": "in",
+     "test": "rules-test.js \"the green key: the burning elite shuffles 2 Status cards into each deck\"",
+     "source": "BOOK"
     },
     {
      "rule": "Act 4 map: campfire, merchant, elite (rows may be swapped into), last boss; heal at the start",
@@ -1269,28 +1263,26 @@
     },
     {
      "rule": "Quick start in act 2, 3 or 4: bonus blessing, gold, card rewards, transforms, die rolls, potion, relic, rare rewards, boss relics, removals 0/1/2, upgrades 2/4/6, merchant",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "startAct option only starts in a later act with the starter deck"
+     "state": "in",
+     "test": "rules-test.js \"quick start in act 2 and 3\" + \"the quick start table as printed\"",
+     "source": "BOOK"
     },
     {
      "rule": "Catch up: a new player joins at an act start using the quick start table",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"catch up: a new hero joins at an act start\"",
      "source": "BOOK"
     },
     {
      "rule": "Last Stand (optional): others fight on; foes of an empty row target the nearest row below, else above; surviving counts as act beaten, no next act",
-     "state": "part",
-     "test": "rules-test.js \"any hero at 0 HP: the party loses; optional rule for bosses\"",
-     "source": "BOOK",
-     "note": "fight goes on and the climb ends after that boss; retargeting order not tested"
+     "state": "in",
+     "test": "rules-test.js \"Last Stand: foes of an empty row turn to the nearest row below\"",
+     "source": "BOOK"
     },
     {
      "rule": "Sequential turns (optional): one player turn at a time from the bottom row, die rolled once",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"Sequential turns: one hero at a time from the bottom row\"",
      "source": "BOOK"
     },
     {
