@@ -54,7 +54,7 @@
   function q(s) { return document.querySelector(s); }
   // ---------- banners (never block: no taps, fade out) ----------
   var ban = document.createElement('div'); ban.id = 'sbanner'; ban.setAttribute('role', 'status'); ban.hidden = true; document.body.appendChild(ban);
-  function banner(html) { ban.innerHTML = html; ban.hidden = false; ban.classList.remove('off'); clearTimeout(banner.t); banner.t = setTimeout(function () { ban.classList.add('off'); banner.t = setTimeout(function () { ban.hidden = true; }, 500); }, 3600); }
+  function banner(html) { ban.innerHTML = html; ban.hidden = false; ban.classList.remove('off'); clearTimeout(banner.t); banner.t = setTimeout(function () { ban.classList.add('off'); banner.t = setTimeout(function () { ban.hidden = true; }, 500); }, 2200); }
   window.WD_BANNER = banner;
   var TR = { sc: null };
   var _ref = refresh; refresh = function () {

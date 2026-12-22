@@ -439,7 +439,6 @@ html body.ec-stage #stage .en .stc span,html body.ec-stage #stage .hfig .stc spa
 html body.ec-stage #stage .w4inc,html body.ec-stage #stage .w4hb,html body.ec-stage #stage .w4pv,html body.ec-stage #stage .w485stance,html body.ec-stage #stage .orbs{order:5}
 html body.ec-stage #stage .en>.blkchip{display:none}
 html body.ec-stage #stage .spkchip{position:absolute;top:30%;right:0;z-index:4}
-.w485shield{position:absolute;left:-14px;top:50%;transform:translateY(-50%);width:30px;height:32px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(#5fa6ec,#2a62a8);clip-path:polygon(50% 0,100% 14%,100% 52%,50% 100%,0 52%,0 14%);text-shadow:0 1px 2px #000;z-index:3}
 html body.ec-stage #stage .intent{order:0;position:relative;z-index:4;background:none!important;border:none;padding:0;margin:0 0 -8px;min-height:34px;gap:2px;filter:drop-shadow(0 2px 2px #000)}
 html body.ec-stage #stage .intent>span{background:none!important;font-size:22px!important;font-weight:900;line-height:1;-webkit-text-stroke:1px #1a0a04;paint-order:stroke fill}
 html body.ec-stage #stage .intent.atk>span{color:#ff6a55!important}html body.ec-stage #stage .intent.def>span{color:#9fd0ff!important}html body.ec-stage #stage .intent.buf>span{color:#ffd36a!important}html body.ec-stage #stage .intent.deb>span{color:#d9a2ff!important}
@@ -462,18 +461,6 @@ html body.ec-stage #stage>.energy .enl{display:none}
 html body.ec-stage #stage .w485end{position:absolute;z-index:9;right:8px;bottom:calc(var(--hh) + 10px);min-width:112px;min-height:48px;padding:0 14px;font-size:17px;font-weight:800;border-radius:12px}
 .w485wait{display:flex;align-items:center;justify-content:center;background:#2a1d16;color:var(--mute);border:1px solid var(--line)}
 /* the fanned hand */
-html body.ec-stage #stage .hand.fan{z-index:10!important;position:absolute;left:0;right:0;bottom:0;height:var(--hh);margin:0;padding:6px 4px 0;align-items:flex-start;justify-content:center;overflow:visible}
-html body.ec-stage #stage .hand.fan .card{height:calc(var(--cw)*1.5)!important;margin:0 calc(var(--cw)*-.15)!important;transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))!important;transform-origin:50% 130%;transition:transform .16s ease-out,box-shadow .16s;border-radius:9px;box-shadow:0 4px 10px rgba(0,0,0,.6)}
-html body.ec-stage #stage .hand.fan .card.ok{box-shadow:0 0 0 2px #7dff9a,0 0 12px #7dff9a99,0 4px 10px rgba(0,0,0,.6)}
-html body.ec-stage #stage .hand.fan .card.sel{transform:translate(var(--sx,0px),var(--sy,calc(var(--cw)*-1.05))) scale(1.32) rotate(0deg)!important;z-index:40!important;box-shadow:0 0 0 3px #ffd36a,0 0 22px #ffb35c,0 10px 26px #000}
-html body.ec-stage #stage .hand.fan .card .cart{height:calc(var(--cw)*.6)!important}
-html body.ec-stage #stage .hand.fan .card .cb{display:block!important;font-size:13px!important;line-height:1.12;padding:3px 5px;font-weight:700;color:#2a1a0e}
-html body.ec-stage #stage .hand.fan .card .cl:not(:first-child){display:none}
-html body.ec-stage #stage .hand.fan .card.sel .cl:not(:first-child){display:block}
-html body.ec-stage #stage .hand.fan .card .ck,html body.ec-stage #stage .hand.fan .card .cty{display:none!important}
-html body.ec-stage #stage .hand.fan .card .ct{font-size:13px!important;padding-left:calc(var(--cw)*.3);min-height:calc(var(--cw)*.24)}
-html body.ec-stage #stage .hand.fan .card .cx{width:30px;height:30px;font-size:17px!important;left:1px;top:1px;border:2px solid #2b1700;box-shadow:0 2px 4px #000;z-index:4}
-html body.ec-stage #stage .hand.fan .card .ct{padding-left:34px}
 html body.ec-stage #stage .w4ghost{transform-origin:50% 50%}
 /* map: tall scroll with clear room icons */
 html body.ec-stagemap #map{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
@@ -583,7 +570,6 @@ html body .ec-phase{top:44%}
 @media (max-width:1023px){
 html body #hud .chip,html body .chip,html body .w485fl,html body .w485nl,html body .w485lgi,html body .item.shoptile .sty{font-size:14px!important}
 html body.ec-stage #stage .en .nm,html body.ec-stage #stage .hfig .nm,html body .en .nm,html body .bar b,html body .stc span{font-size:14px!important}
-html body.ec-stage #stage .hand.fan .card .ct,html body .card .ct{font-size:14px!important;line-height:1.05}
 }
 @media (max-width:1023px){html body.ec-stage #stage .bar b,html body.ec-stage #stage .en .stc span,html body.ec-stage #stage .hfig .stc span{font-size:14px!important}}
 .reward .rwact{position:sticky;bottom:0;display:flex;gap:10px;justify-content:center;padding:8px 0 2px;width:100%;background:linear-gradient(rgba(20,16,14,0),rgba(20,16,14,.92) 40%);z-index:3}
@@ -637,13 +623,6 @@ html body #title.pick .btn{min-height:44px!important;padding-top:4px!important;p
 @keyframes w24n0{from{transform:scale(1.08)}to{transform:none}}@keyframes w24n1{from{transform:scale(1.08)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.refline.w24n0,.refline.w24n1{animation:none}}
 /* R24: stage on a short landscape phone: hand low between the corner controls, the arena gets the height */
-html body.ec-stage #stage.w24ls .arena{margin-bottom:calc(var(--hh) + 6px)!important;padding-bottom:0!important}
-html body.ec-stage #stage.w24ls .hand.fan{left:150px!important;right:150px!important}
-html body.ec-stage #stage.w24ls>.energy{bottom:6px!important;left:8px!important;width:54px!important;height:54px!important}
-html body.ec-stage #stage.w24ls .w485end{bottom:8px!important;right:8px!important;min-width:104px!important}
-html body.ec-stage #stage.w24ls .w485pile{bottom:4px!important}html body.ec-stage #stage.w24ls .w485pile.draw{left:68px!important}html body.ec-stage #stage.w24ls .w485pile.disc{right:118px!important}html body.ec-stage #stage.w24ls .hand.fan{left:126px!important;right:172px!important}
-html body.ec-stage #stage.w24ls .en>.art,html body.ec-stage #stage.w24ls .w485fig .art{max-width:min(96px,calc(100dvh - 300px))!important;margin-left:auto!important;margin-right:auto!important}
-html body.ec-stage #stage.w24ls .enemies.w24many .en>.art{max-width:min(70px,calc((100dvh - 300px) / 2))!important}
 .itip-scrim{position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.18)}
 .itip-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.08);color:#ffd9b0;font-size:20px;cursor:pointer}
 
@@ -659,8 +638,6 @@ html body aside.gx-dock #dockt,html body aside.gx-dock #dockmsg{background:#1410
 /*W770 critic fixes*/
 .pots .pot:not(.full){display:none}
 html body.w770nf .reward{justify-content:safe center}
-html body.ec-stage #stage .hand.fan.w770two{flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:6px;padding:6px 8px 0}
-html body.ec-stage #stage .hand.fan.w770two .card{margin:0!important}
 .gxc.gxc-scene-on{background:#140d08 url(media/bg-title.webp) center/cover no-repeat}
 @media (min-width:1024px){
   html body.w770nf:not(.learn):not(.hints-on) .gx-dock,html body.w770nf:not(.learn):not(.hints-on) .gx-reopen{display:none!important}
@@ -693,5 +670,224 @@ html body.ec-stage #stage .hand.fan.w770two .card{margin:0!important}
   html body #stage:has(> .mid) .en .nm{font-size:20px}
   html body #stage:has(> .mid)>.ctl{grid-area:ctl;max-width:none;width:100%;justify-content:center;gap:40px}
   html body #stage:has(> .mid)>.hand{grid-area:hand;--cw:min(176px,15vw,24vh)}
+}
+}
+/* ===== Design pass 2: a table you can read. One token family (.ip round icon + word), one die (.ecdie), one tray, cards laid on the table ===== */
+:root{--t-atk:#b3261e;--t-blk:#1f5f9e;--t-str:#8a5a00;--t-deb:#6a3a96;--t-poi:#2c6e2f;--t-unk:#4a4038;--paper:#f3e6c8;--inkd:#2a1a0e}
+body.ec-nolesson .gxst-q.gxst-qfix{display:none!important}   /* Lessons floated over relics, foes and the setup title: during a fight it is in the Menu (Tutorial) */
+/* tokens: round disc, white picture, word beside it; colour = meaning, everywhere */
+.ip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ip>.art,.flytok,.irow>.art{border-radius:50%!important;color:#fff!important;background-color:var(--tk,var(--t-unk));flex:none}
+.ic-atk{--tk:var(--t-atk)}.ic-blk{--tk:var(--t-blk)}.ic-str{--tk:var(--t-str)}.ic-weak,.ic-vuln,.ic-frail,.ic-daze,.ic-slime{--tk:var(--t-deb)}.ic-poison{--tk:var(--t-poi)}.ic-burn{--tk:#a8431f}
+html body .ip>.art .ph{display:block;padding:14%;color:#fff!important;background:none!important}.ip>.art .ph::before{display:none}
+html body #stage .intent>.ip>.art,html body #stage .stc .ip>.art{width:26px!important;height:26px!important;max-width:none!important;margin:0!important;aspect-ratio:1!important;-webkit-mask:none!important;mask:none!important;border:2px solid #fff!important;box-shadow:0 1px 2px #0008!important}
+html body #stage .stc{gap:4px;min-height:0}html body #stage .stc>.ip{background:var(--paper);color:var(--inkd);border-radius:14px;padding:1px 8px 1px 1px!important;font-size:14px!important;font-weight:700}
+html body #stage .stc>.ip>span{background:none;padding:0;font-size:inherit!important;color:inherit}
+html body.ec-stage #stage :is(.en,.hfig) .ip>.art{border-radius:50%!important;background-size:cover!important}
+html body #stage .stc .ico{display:block!important;background:none!important;padding:0!important;border-radius:0}
+html body #stage .stc>.ip.none{background:#0004;color:#e9d8bf}
+html body #stage .stc .ip>.art{width:22px!important;height:22px!important}
+.flytok{position:fixed;left:0;top:0;z-index:92;width:52px;height:52px;padding:9px;border:3px solid #fff;box-shadow:0 8px 14px #000a;pointer-events:none}
+.itip{background:var(--paper)!important;color:var(--inkd);border:3px solid #6b4a2e!important;top:auto!important;bottom:calc(14px + var(--safe));box-shadow:0 10px 26px #000b;padding:14px 16px!important}
+.itip>b{color:#8a2e14!important;font-size:18px;padding-right:44px}.irow span{font-size:16px;line-height:1.3}.irow .art{width:36px!important;height:36px!important;background-size:cover}.itip-x{background:#6b4a2e!important;color:#fff!important}
+.irow .art .ph{padding:16%!important;background:none!important}.irow .art .ph::before{display:none}
+/* the one die */
+.ecdie{display:block;width:44px;height:44px;filter:drop-shadow(0 3px 2px #0009)}
+.ecdie.big{position:fixed;left:calc(50% - 44px);top:46%;width:88px;height:88px;z-index:93;pointer-events:none}
+/* what happens now: one strip, always in the same place */
+html body #stage .w7now{display:flex!important;position:relative;left:auto;top:auto;transform:none;z-index:9;flex:none;align-items:center;justify-content:center;width:100%;max-width:none;height:46px;min-height:46px;margin:0;padding:2px 12px;border:0;border-radius:0;background:#f3e6c8;color:#2a1a0e;font-size:17px;font-weight:700;line-height:1.15;text-align:center;box-shadow:0 3px 8px #0008;white-space:normal}
+/* foes: printed cards on the table */
+#stage .en{cursor:pointer}
+html body #stage .en{background:var(--paper)!important;border:3px solid #6e2a1c;border-radius:12px!important;padding:0!important;overflow:visible;box-shadow:0 6px 12px #000a;color:var(--inkd)}
+html body #stage .en::after,html body #stage .hfig::after{display:none!important}
+html body #stage .en>.nm{order:0!important;width:100%;max-width:none!important;margin:0!important;padding:3px 6px!important;border-radius:8px 8px 0 0;background:#6e2a1c!important;color:#fff!important;font-size:16px!important;font-weight:700;line-height:1.2;text-align:center;text-shadow:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #stage .en>.pic{order:1;flex:1 1 0;min-height:44px;width:100%!important;max-width:none!important;height:auto!important;max-height:none;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;background-size:cover!important;background-position:50% 30%!important}
+html body #stage .en>.intent{order:2;width:100%;max-width:none!important;min-height:44px!important;margin:0!important;padding:3px 6px!important;border:0!important;border-top:2px solid #6e2a1c!important;border-radius:0;background:var(--paper)!important;color:var(--inkd)!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:none!important;filter:none}
+html body #stage .intent>.ip{background:none!important;padding:0;color:var(--inkd)!important}
+html body #stage .intent>.ip>span{background:none!important;color:var(--inkd)!important;font-size:16px!important;font-weight:800;padding:0;-webkit-text-stroke:0}
+html body #stage .en>.bar{order:3;width:calc(100% - 10px)!important;margin:0 5px 5px!important}
+html body #stage .bar{height:22px!important;border:2px solid #2a1a0e;border-radius:6px;background:#4b2020;overflow:visible!important}
+html body #stage .bar i{border-radius:3px!important;background:#b3261e!important}
+html body #stage .bar b{font-size:15px!important;line-height:18px!important;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000}
+html body #stage .en>.stc{order:4;margin:0 2px 5px;color:var(--inkd)}
+html body #stage .en>.blkchip{display:none}
+html body #stage .en>.spkchip{top:32px!important;left:4px!important;right:auto!important;background:#6e2a1c;color:#fff;font-size:14px!important}
+html body #stage .en.glow{outline:4px solid #ffc24a!important;outline-offset:2px;animation:ecglow 1.1s ease-in-out infinite;filter:none!important}
+@keyframes ecglow{50%{outline-color:#fff2c0}}
+html body #stage .en.w4drop{outline:5px solid #fff!important}
+html body #stage .en.acting,html body #stage .en.told{outline:4px solid #ff7a5c!important;outline-offset:2px;filter:none;transform:none}
+html body #stage .en.dead{opacity:.35}html body #stage .fallen{transition:transform .6s ease-in,opacity .6s ease-in;transform:rotate(9deg) translateY(16px)!important;opacity:.25!important;filter:grayscale(1)!important}
+html body #stage :is(.hfig,.heropan).aimed{outline:4px solid #ff7a5c!important;outline-offset:1px}
+/* the hero: a wooden player mat */
+html body #stage.tbl .hfig{display:grid!important;grid-template-columns:72px minmax(0,1fr);grid-auto-rows:min-content;align-content:center;column-gap:10px;row-gap:3px;width:100%;max-width:560px!important;min-height:86px;padding:6px 14px 6px 6px!important;border:3px solid #a9783f;border-radius:12px!important;background:linear-gradient(#6b4527,#4a2d18)!important;box-shadow:0 5px 10px #0009,inset 0 0 0 1px #2a1609}
+html body #stage.tbl .hfig>*{grid-column:2}
+html body #stage.tbl .w485fig{grid-column:1;grid-row:1/9;width:72px!important;align-self:center;filter:none!important}
+html body #stage.tbl .w485fig .art{width:72px!important;height:72px!important;max-width:none!important;margin:0!important;aspect-ratio:1!important;border:2px solid #e2c078!important;border-radius:8px!important;-webkit-mask-image:none!important;mask-image:none!important;background-size:cover!important;background-position:50% 20%!important}
+html body #stage.tbl .hfig>.nm{order:0;grid-row:1;font-size:17px!important;font-weight:700;color:#fff4dc;text-align:left;justify-self:start}
+html body #stage.tbl .hfig>.bar{grid-row:2;width:100%!important;margin:0!important}
+html body #stage.tbl .hfig>.stc{justify-content:flex-start;margin:0;color:#fff4dc}html body #stage.tbl .hfig>.stc>span:not(.ip){font-size:14px!important;color:#fff4dc}
+html body #stage.tbl .hfig>.w4inc{justify-self:start;font-size:14px!important}
+html body #stage .orbs{gap:4px}html body #stage .orb{width:26px;height:26px;font-size:14px!important;line-height:24px;color:#fff;border:2px solid #fff}
+.orb.L{background:#2f55c9!important}.orb.F{background:#1c6f88!important}.orb.D{background:#5a2f94!important}
+/* the tray: every loose piece in one strip */
+.tray{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;z-index:9;position:relative}
+.tray .enl{position:static!important;transform:none!important;display:block!important;font:700 14px/1 'Alegreya Sans',sans-serif!important;color:#fff4dc!important;background:none!important;padding:0!important;margin-top:3px;white-space:nowrap;font-style:normal}
+.tray>:not(.btn):not(.w485wait){display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;position:relative!important;inset:auto!important;width:auto!important;height:62px!important;min-width:46px;margin:0!important;flex:none;cursor:pointer}
+.tray .energy{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-width:52px!important}.tray .energy .art{display:none}
+html body .tray .energy>span,.mirtok>b{width:46px!important;height:46px!important;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffe9a0,#f2b32b 62%,#c98a10);border:3px solid #7a4a08;color:#2b1700;font-size:18px!important;font-weight:800;box-shadow:0 3px 4px #0008}
+.mirtok>b{background:#fff4dc;border-color:#a9783f}
+.tray .w485pc{position:relative!important;inset:auto!important;display:block;width:32px;height:42px;border:2px solid #e2c078!important;border-radius:5px;background:#5a2a16!important;box-shadow:3px 3px 0 -1px #3a1a0c,3px 3px 0 0 #e2c078!important}
+.tray .w485pc .art{position:absolute;inset:0;border-radius:3px;background-size:cover}
+.tray .disc .w485pc{transform:rotate(7deg)}.tray .disc .w485pc .art{opacity:.45}
+.tray .w485pile b{right:-2px!important;bottom:17px!important;border-color:#e2c078!important;background:#2a1609!important;font-size:15px!important}
+html body .tray .w485end{position:static!important;flex:0 1 128px;min-width:88px!important;min-height:50px!important;padding:0 8px!important;font-size:18px!important;font-family:'Alegreya Sans',sans-serif;text-align:center;white-space:nowrap}
+html body .tray .w485wait{color:#f5e9d8!important;font-size:16px!important;font-weight:700}
+html body.ec-stage #stage.tbl{background:#2a1609}
+html body.ec-stage #stage.tbl>.bg{filter:brightness(.6)}
+html body.ec-stage #stage.tbl .arena{display:flex;flex-direction:column-reverse;align-items:stretch;justify-content:flex-start;gap:8px;flex:1 1 0;min-height:0;margin:0 auto!important;padding:10px 8px 8px!important;width:100%;max-width:760px}
+html body.ec-stage #stage.tbl .arena::before{display:none}
+html body.ec-stage #stage.tbl .hside{flex:none!important;display:flex;flex-direction:row!important;gap:8px;align-items:stretch!important;justify-content:center;width:100%}
+html body.ec-stage #stage.tbl .enemies{flex:1 1 0!important;min-height:0;display:flex;flex-flow:row nowrap;align-items:stretch;justify-content:center;gap:10px;padding:0;height:auto}
+html body.ec-stage #stage.tbl .en{flex:1 1 0!important;max-width:236px!important;min-width:0;max-height:340px;align-self:center;height:100%}
+html body.ec-stage #stage.tbl .tray{width:100%;max-width:640px;margin:0 auto;padding:4px 10px 6px}
+html body.ec-stage #stage.tbl .hside[style*="--n: 2"] .hfig,html body.ec-stage #stage.tbl .hside[style*="--n:2"] .hfig{grid-template-columns:44px minmax(0,1fr);column-gap:6px}
+html body.ec-stage #stage.tbl .hside[style*="n:2"] .w485fig,html body.ec-stage #stage.tbl .hside[style*="n: 2"] .w485fig,html body.ec-stage #stage.tbl .hside[style*="n:2"] .w485fig .art,html body.ec-stage #stage.tbl .hside[style*="n: 2"] .w485fig .art{width:44px!important;height:44px!important}
+html body.ec-stage #stage.tbl .hfig.act{border-color:#ffc24a}
+/* many foes: two rows, small pictures, all words kept */
+html body.ec-stage #stage.tbl .enemies.w24many{flex-wrap:wrap!important;gap:6px;align-content:stretch}
+html body.ec-stage #stage.tbl .enemies.w24many .en{flex:1 1 calc(50% - 6px)!important;max-width:calc(50% - 3px)!important;height:calc(50% - 3px);min-height:0}
+html body.ec-stage #stage.tbl .enemies.w24six .en{flex:1 1 calc(33% - 6px)!important;max-width:calc(33.3% - 4px)!important}
+html body.ec-stage #stage.tbl .enemies.w24many .en>.pic{min-height:0}
+html body.ec-stage #stage.tbl .enemies.w24many .intent{min-height:26px!important;overflow:visible}
+html body.ec-stage #stage.tbl .enemies.w24many :is(.nm,.intent>.ip>span){font-size:14px!important}
+html body.ec-stage #stage.tbl .enemies.w24many .en>.bar{height:18px!important;margin-bottom:3px!important;width:calc(100% - 10px)!important}html body.ec-stage #stage.tbl .enemies.w24many .en .bar b{font-size:14px!important;line-height:14px!important}
+html body.ec-stage #stage.tbl .enemies.w24many .intent>.ip>.art{width:20px!important;height:20px!important}
+/* the hand: whole cards side by side, nothing covered */
+html body.ec-stage #stage.tbl .hand.row{position:relative!important;inset:auto;flex:none;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:5px;width:100%;max-width:730px;margin:0 auto;height:auto!important;min-height:166px;padding:4px 5px calc(8px + var(--safe))!important;overflow:visible;z-index:10}
+html body.ec-stage #stage.tbl .hand.row.two{flex-wrap:wrap}
+html body #stage.tbl .hand.row .card{width:var(--cw);height:154px!important;margin:0!important;transform:none;border:2px solid #2a1a0e;border-radius:8px;transform-origin:50% 100%;transition:transform .16s ease-out}
+html body #stage.tbl .hand.row.two .card{height:98px!important}html body #stage.tbl .hand.row.two .card .cart{display:none!important}
+html body #stage .hand .card .ct{font:700 14px/1.05 'Alegreya Sans',sans-serif!important;min-height:32px;padding:2px 3px 2px 31px!important;display:flex!important;align-items:center;white-space:normal}
+html body #stage .hand .card .cx{width:28px!important;height:28px!important;left:1px!important;top:2px!important;font-size:17px!important;border:2px solid #7a4a08!important;background:radial-gradient(circle at 35% 30%,#ffe9a0,#f2b32b 62%,#c98a10);box-shadow:none}
+html body #stage.tbl .hand.row .card .cart{flex:1 1 30px;height:auto!important;min-height:22px}
+html body #stage.tbl .hand.row .card .cb{flex:0 1 auto!important;display:block!important;min-height:38px;padding:3px 4px 4px!important;font-size:14px!important;line-height:1.12;font-weight:700;overflow:hidden;color:var(--inkd)}
+html body #stage.tbl .hand.row .card .cl{display:block!important}
+html body #stage.tbl .hand.row .card :is(.ck,.cty){display:none!important}
+html body #stage .hand .card .cart{flex:1 1 30px;height:auto!important;min-height:22px}html body #stage .hand .card .cb{flex:0 1 auto!important;min-height:38px}
+html body #stage .hand .card.ok{box-shadow:0 0 0 2px #ffc24a,0 4px 8px #0009!important}
+html body #stage.tbl .hand.row .card.no{filter:none!important;opacity:1}html body #stage .hand .card.no .cart{filter:grayscale(1) brightness(.6)}html body #stage .hand .card.no .ct{background:#4a4038}html body #stage .hand .card.no .cb{background:#b9ad95}
+html body #stage .hand.hassel .card:not(.sel){opacity:1;filter:brightness(.62)!important}
+html body #stage.tbl .hand.row .card.sel{height:auto!important;min-height:154px;transform:translate(var(--sx,0px),0) scale(1.1)!important;z-index:40!important;box-shadow:0 0 0 4px #ffc24a,0 12px 20px #000!important}
+html body #stage.tbl .hand.row.two .card.sel{min-height:98px}
+.w485play{box-shadow:0 0 0 3px #ffc24a,0 14px 24px #000!important;border:2px solid #2a1a0e}
+.fly.w485play .ck,.w4ghost .ck{display:none!important}
+.w4num i{font-size:15px!important}.pop{font-size:18px!important}
+/* between hands the mat shows its empty card slots */
+.slot{width:var(--cw,110px);height:calc(100% - 12px);min-height:120px;flex:none;border:2px dashed #e2c07877;border-radius:8px;background:#0003}
+html body #stage .hand:has(.slot){gap:6px;align-items:center}
+/* the older stage rules carry body.ec-stage: same weight here */
+html body.ec-stage #stage .en>.pic{background-size:cover!important;background-position:50% 30%!important;max-width:none!important;margin:0!important;width:100%!important;border-radius:0!important}
+html body.ec-stage #stage .en>.nm{font-size:16px!important;overflow:hidden}
+.wd{font-style:normal}
+/* two heroes or six foes: tokens keep icon + number, the word shows on tap */
+.hside[style*="n: 2"] .wd,.enemies.w24six .stc .wd{display:none}
+html body.ec-stage #stage.tbl .hside[style*="n: 2"] .hfig{min-height:74px;padding:4px 8px 4px 5px!important}
+html body.ec-stage #stage.tbl .enemies.w24many .stc>.ip,html body.ec-stage #stage.tbl .enemies.w24many .stc>.ip>span{font-size:14px!important}
+html body.ec-stage #stage.tbl .enemies.w24six .en>.stc{position:absolute;top:23px;right:0;left:0;z-index:3;margin:0;gap:1px}
+html body.ec-stage #stage.tbl .enemies.w24six .en>.nm{padding:0 3px!important}
+html body.ec-stage #stage.tbl .enemies.w24six .en>.intent{min-height:24px!important;padding:0!important}
+/* short phones */
+@media (max-height:700px){html body.ec-stage #stage.tbl .hfig{min-height:74px;grid-template-columns:56px minmax(0,1fr)}html body.ec-stage #stage.tbl .w485fig,html body.ec-stage #stage.tbl .w485fig .art{width:56px!important;height:56px!important}
+html body.ec-stage #stage.tbl .hand.row{min-height:148px}html body #stage.tbl .hand.row:not(.two) .card{height:138px!important}html body #stage.tbl .hand.row.two .card{height:86px!important}
+html body #stage.tbl .en>.pic{min-height:20px}html body.ec-stage #stage .w7now{height:40px;min-height:40px}html body.ec-stage #stage.tbl .arena{gap:6px;padding:7px 8px 4px!important}html body.ec-stage #stage .en>.intent{min-height:34px!important}}
+/* narrow cards: the name gets the full width, the cost coin sits on the picture */
+html body #stage.tbl .hand.row .card .ct{padding:2px 3px!important;justify-content:center;text-align:center}
+html body #stage.tbl .hand.row .card .cx{left:2px!important;top:35px!important}html body #stage.tbl .hand.row.two .card .ct{padding-left:30px!important}html body #stage.tbl .hand.row.two .card .cx{top:2px!important}
+html body #stage.tbl .hand.row .card .cb{padding:3px 3px 4px!important;letter-spacing:-.02em}
+html body #stage .en>*{flex-shrink:0}html body.ec-stage #stage.tbl .en>.pic{min-height:0;flex-shrink:1}
+html body.ec-stage #stage.tbl .enemies .en>.pic.pic.pic.pic{width:100%!important}
+html body.ec-stage.ec-fight.ec-fight .gx-dock,html body.ec-stage.ec-fight.ec-fight .gx-reopen{display:none!important}   /* the strip on the table says it, in every mode */
+/* a phone held sideways: mat left, foes right, tray left of the hand */
+html body.ec-stage:has(#stage.low) .gx-main{grid-template-columns:minmax(0,1fr)!important}
+html body.ec-stage #stage.low{display:grid!important;grid-template-columns:300px minmax(0,1fr);grid-template-rows:46px minmax(0,1fr) auto}
+html body.ec-stage #stage.low>.w485top{grid-area:1/1;min-height:46px;padding:0 6px}html body.ec-stage #stage.low>.w7now{grid-area:1/2;height:46px}
+html body.ec-stage #stage.low>.arena{grid-area:2/1/3/3;max-width:none;flex-direction:row;padding:7px 8px 4px!important}
+html body.ec-stage #stage.low .hside{flex:0 0 290px!important;align-items:stretch}html body.ec-stage #stage.low .hfig{min-height:0}
+html body.ec-stage #stage.low .en{display:grid!important;grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;max-width:300px!important;height:100%;align-items:center}
+html body.ec-stage #stage.low .en>.nm{grid-area:1/1/2/3;font-size:14px!important;padding:0 4px!important}html body.ec-stage #stage.low .en>.pic{grid-area:2/1/5/2;height:100%!important;min-height:0;border-radius:0 0 0 8px!important}
+html body.ec-stage #stage.low .en>.intent{grid-area:2/2;border:0!important;min-height:24px!important;padding:0 2px!important}html body.ec-stage #stage.low .intent>.ip>span{font-size:14px!important}
+html body.ec-stage #stage.low .en>.bar{grid-area:3/2}html body.ec-stage #stage.low .en>.stc{grid-area:4/2;margin:0 0 2px;position:static}
+html body.ec-stage #stage.low .en .wd{display:none}
+html body.ec-stage #stage.low .enemies.w24six .en{grid-template-columns:0 minmax(0,1fr)}
+html body.ec-stage #stage.low>.tray{grid-area:3/1;flex-wrap:wrap;align-content:center;padding:2px 8px 4px}html body.ec-stage #stage.low>.tray .w485end{flex:1 1 100%;min-height:46px!important}
+html body.ec-stage #stage.low>.hand.row{grid-area:3/2;min-height:140px;padding:2px 5px 6px!important;justify-content:safe center}html body #stage.low .hand.row:not(.two) .card{height:130px!important}
+html body #stage .hand .card.no{filter:none!important;opacity:1!important}
+/* map: cream room tokens with one icon family on every size; the hero's pawn stands on the room */
+html body #map .node{background:#fff4dc!important;border:3px solid #6b4a2e;box-shadow:0 3px 6px #0009;opacity:1!important}
+html body #map .node .art{opacity:.12!important;filter:none!important}
+html body #map .node .w485ni{position:absolute;inset:20%;z-index:2;color:#3a2414}
+html body #map .node.t-e .w485ni,html body #map .node.t-b .w485ni,.w485lgi.t-e .w485ni{color:#9a1f1f}html body #map .node.t-r .w485ni,.w485lgi.t-r .w485ni{color:#a8430a}html body #map .node.t-s .w485ni,.w485lgi.t-s .w485ni{color:#1f5f8a}html body #map .node.t-t .w485ni,.w485lgi.t-t .w485ni{color:#7a5a08}html body #map .node.t-v .w485ni,.w485lgi.t-v .w485ni{color:#5a3a86}
+html body #map .node.vis{background:#cbbb98!important}
+html body #map .node.glow,html body #map .node.goal{border-color:#f2872b;box-shadow:0 0 0 5px #ffc24a,0 4px 8px #000}
+html body #map .w485nl{font-size:15px!important;margin-top:7px}
+.pawn{position:absolute;width:42px;height:52px;margin:-40px 0 0 -21px;z-index:5;pointer-events:none;transition:left .85s ease-in-out,top .85s ease-in-out;filter:drop-shadow(0 4px 3px #000b)}
+.pawn .art{width:42px;height:42px;border-radius:50%;border:3px solid #ffc24a;background-size:cover!important;background-position:50% 15%}
+.pawn::after{content:'';position:absolute;left:13px;top:39px;border:8px solid transparent;border-top:13px solid #ffc24a;border-bottom:0}
+html body .w485leg{gap:4px 8px}html body .w485lgi .w485ni{width:20px;height:20px}
+/* rooms: text on plates, 16 px, pictures not cut through the face */
+html body .reward>.sub,html body .ov .sub{background:rgba(20,12,8,.9);color:#fff4dc!important;border-radius:8px;padding:4px 14px;font-size:16px!important}
+html body .reward>h2{background:rgba(20,12,8,.86);color:#ffd9a0;border-radius:10px;padding:4px 18px}
+html body .reward .host p,html body .opts .btn,html body #dockmsg,html body #dockt,html body .reward>.chip,html body .refline{font-size:16px!important}
+html body .reward .rwact{background:none;flex:none}
+html body .reward .evart{flex:0 1 auto;min-height:96px;background-size:cover!important;background-position:50% 80%!important}
+html body .picks .card :is(.cb,.cl){font-size:15px!important;line-height:1.2!important}html body .picks .card .ct{font:700 15px/1.1 'Alegreya Sans',sans-serif!important}
+#hud .chip{font-size:14px!important;font-weight:700}
+@media (min-width:1024px){
+  html body.ec-fight .gx-dock-head,html body.ec-fight #dockmsg{display:none!important}   /* the strip on the table says it */
+  html body #stage.wide{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);grid-template-rows:auto minmax(0,1fr) auto auto!important;grid-template-areas:"say say" "hero en" "ctl ctl" "hand hand"!important}
+  html body #stage.wide>.w7now{grid-area:say;height:52px;font-size:20px}
+  html body #stage.wide>.enemies{min-height:0;align-items:center;gap:20px;padding:14px 20px 6px 0!important}
+  html body #stage.wide>.enemies.w24many{flex-wrap:wrap;gap:10px;align-content:center}html body #stage.wide>.enemies.w24many .en{flex:0 1 calc(33% - 10px);height:calc(50% - 6px)}html body #stage.wide>.enemies.w24many .en>.pic{min-height:20px}
+  html body #stage.wide>.enemies.w24many .wd{display:none}
+  html body #stage.wide .en{height:100%;max-height:400px;max-width:270px!important}
+  html body #stage.wide .en>.pic.k-portrait{width:100%!important;height:auto!important}
+  html body #stage.wide .en>.nm{font-size:19px!important}html body #stage.wide .intent>.ip>span{font-size:18px!important}html body #stage.wide .stc>.ip{font-size:16px!important}
+  html body #stage.wide>.mid{padding:14px 0 6px 20px!important;min-height:0}
+  html body #stage.wide .heropan{height:100%;max-height:400px;justify-content:flex-end;border:3px solid #a9783f;background:linear-gradient(#6b4527,#4a2d18);cursor:pointer}
+  html body #stage.wide .heropan.act{border-color:#ffc24a}
+  html body #stage.wide .heropan>.art.k-portrait{flex:1 1 0;min-height:0;max-height:none!important;aspect-ratio:auto!important;border:2px solid #e2c078!important;box-shadow:none;background-size:cover!important;background-position:50% 20%}
+  html body #stage.wide .heropan .inf{flex:none}html body #stage.wide .heropan .nm{color:#fff4dc}
+  html body #stage.wide>.ctl{padding:8px 20px}
+  .ctl>.tray{width:min(720px,100%);margin:0 auto}
+  .tray .enl{font-size:16px!important}.tray>:not(.btn):not(.w485wait){height:70px!important;min-width:64px}
+  html body .tray .w485end{flex:0 0 180px;min-height:56px!important;font-size:20px!important}
+  html body #stage.wide .hand{padding-bottom:10px}
+  html body #stage.wide .hand .card .ct{font-size:16px!important}
+  html body #stage.wide .hand .card.sel{transform:translate(var(--sx,0px),-6px) scale(1.1)!important;box-shadow:0 0 0 4px #ffc24a,0 12px 20px #000!important}
+  html body #map .w485nl{font-size:16px!important}
+}
+@media (min-width:1600px){
+  html body #stage.wide .en{max-width:380px!important;max-height:600px}html body #stage.wide .heropan{flex:0 1 340px!important;width:340px!important;max-width:340px!important;max-height:600px}
+  html body #stage.wide>.hand{--cw:min(220px,13vw,26vh)!important}.ctl>.tray{width:min(980px,100%)}
+}
+@media (prefers-reduced-motion:reduce){.pawn{transition:none}html body #stage .en.glow{animation:none}}
+html body .reward .evart{background-position:50% 58%!important}
+.gxt-menu span,.tmain .btn span{opacity:1!important;color:#1a0e06}
+/* big screens: title and room text grow with the table; the Goal is a rule sheet beside the first choice, it covers nothing */
+@media (min-width:1024px){
+  #title:not(.pick){justify-content:space-evenly;padding:2vh 4vw}
+  #title:not(.pick) h1{font-size:min(7.2vw,17vh);letter-spacing:.1em}#title:not(.pick) .sub{font-size:max(18px,1.5vw);text-align:center}
+  #title:not(.pick)>div:nth-child(2){display:flex;flex-direction:column;align-items:center;gap:1vh}
+  #title:not(.pick) .tmain{width:58vw;gap:2vh}#title:not(.pick) .tmain>.btn{font-size:max(22px,1.6vw);min-height:12vh}
+  #title:not(.pick) .trow{gap:1.4vh 1.2vw}#title:not(.pick) .trow .btn{width:calc(50% - .6vw);min-height:9vh;font-size:max(18px,1.25vw)}
+  .ec-goal{inset:52px 50% 0 0;background:none;pointer-events:none;padding:3vh 2vw 4vh 5vw}
+  .ec-goalc{pointer-events:auto;max-width:none;height:100%;display:flex;flex-direction:column;justify-content:space-evenly;padding:3vh 3vw;border:6px solid #a9783f;border-radius:14px}
+  .ec-goalc h2{font-size:max(32px,3vw)}.ec-goalc .lead{font-size:max(22px,1.7vw)}.ec-goalc li{font-size:max(19px,1.4vw)!important;margin:1.4vh 0}.ec-goalc .btn{min-height:9vh;font-size:max(20px,1.4vw)}
+  body:has(.ec-goal) #app .reward{padding-left:51%;padding-right:5%;align-items:stretch;text-align:center}
+  html body.w770nf .reward{gap:min(18px,2vh)}
+  html body .reward>h2{font-size:max(26px,2vw);align-self:center}html body .reward .host{max-width:none;margin:0 auto}html body .reward .host p{font-size:max(18px,1.2vw)!important}
+  body:has(.ec-goal) #app .reward .host{width:100%;justify-content:center}
+  html body .reward .evart{width:min(760px,100%);flex:0 1 33vh;aspect-ratio:auto;height:33vh;align-self:center;background-size:cover!important}
+  html body .reward .opts{max-width:760px;align-self:center}html body .reward .opts .btn{min-height:7vh;font-size:max(18px,1.2vw)!important}
 }
 </style></head>

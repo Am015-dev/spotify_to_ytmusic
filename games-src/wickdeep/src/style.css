@@ -1009,3 +1009,87 @@ html.desk #tray.hand3 .fan.grid .cd.wc .half{overflow:visible;padding-top:1px!im
   #tray.hand3 .fan.grid .cd.wc .nm{font-size:14px}
   #tray.hand3 .fan.grid .cd.wc .av{font-size:16px}
 }
+
+/* ===== design pass 2: one readable table =====
+   type scale 14 / 16 / 20 / 28. One highlight: a plain amber outline. Text on cards is dark ink on cream, text on the dock is cream on dark. */
+html:not(.desk) #board{background:#5b4630 var(--table-vault-stone) center/cover no-repeat}
+#nstrip{font-size:16px;line-height:1.25;min-height:40px;display:flex;align-items:center;justify-content:center}
+#nstrip[hidden]{display:none}
+#nring{box-sizing:border-box;border:3px solid #ffb52e;box-shadow:none;animation:nxp 1.2s ease-in-out infinite alternate}
+@keyframes nxp{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){#nring{animation:none}}
+body.nx-dim #tray .cd:not(.nx-t):not(:has(.nx-t)):not(.cdbig .cd),body.nx-dim #pbtns .btn:not(.nx-t),body.nx-dim #zoombox,body.nx-dim #tray .itm:not(.nx-t),
+body.nx-dim #tray .cd:not(.cdbig .cd) .half:not(.nx-t),body.nx-dim #tray .cd .basic button:not(.nx-t){filter:none}
+.fl{font:800 28px/1 var(--tx)}
+#goalchip,.gx-bar #goalchip{font:700 14px/1.2 var(--tx)}
+.chip.rnum{font:700 16px/1 var(--tx)!important;color:#ffe7b0}
+.gx-bar h1{font-family:var(--tx);font-size:16px}
+.btn,#prompt,.plan .sn,.plan .sc b,.pile b,.cd .in,.cd.wc .ord1,.itm,.info,.inspd .it,#toast,.wdcard,#order .ord b{font-family:var(--tx)!important}
+.btn{font-size:16px}
+#toast{font-size:16px!important}
+/* the attack card: the flipped card, then the sum in words */
+#modc{flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#2a1a10;border:2px solid #c9923a;box-shadow:0 8px 20px rgba(0,0,0,.5);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box}
+.mod{width:52px;height:70px;border:2px solid #1d1008;box-shadow:0 2px 6px rgba(0,0,0,.5);font:800 28px/1 var(--tx)}
+.mod.crit{box-shadow:0 2px 6px rgba(0,0,0,.5)}.mod.miss{font-size:18px}
+.mod small{font:700 14px/1 var(--tx)}.mod small:empty{display:none}
+.mod.off{opacity:1;background:#b9ac93;color:#3a2c1e}
+.modlab{font:700 20px/1.2 var(--tx);color:#fff0cc;background:none;padding:0}
+/* ability cards: words first, number second, the detail on its own line */
+.cd.wc .ar{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+.cd.wc .ar .aw{order:1;font:700 16px/1.1 var(--tx)}.cd.wc .ar .av{order:2;font:800 20px/1 var(--tx)}
+.cd.wc .ar .am{order:3;flex:0 1 auto;margin:0!important;font:400 14px/1.15 var(--tx);color:#3d2b1a}.cd.wc .ar>svg{order:4}
+.cd.wc .ar.atk .aw,.cd.wc .ar.atk .av{color:#8a1a12}.cd.wc .ar.move .aw,.cd.wc .ar.move .av{color:#1c4470}.cd.wc .ar.heal .aw,.cd.wc .ar.heal .av{color:#1f5a22}
+.cd.wc .tg{font-size:14px;font-weight:400}
+.cd.wc .nm{font-size:16px}
+.cd.wc .in{font-size:16px!important;line-height:20px}
+.cd.wc.play .half.can{box-shadow:inset 0 0 0 2px #c9923a}
+.cd.wc.play .half.no{opacity:1;background:#cfc3a8}.cd.wc.play .half.no .ar>*,.cd.wc.play .half.no .tg{color:#5a4c3c}
+.cd.wc .basic{padding:6px 6px 7px;gap:6px}
+.cd.wc .basic button{font:700 14px/1 var(--tx);gap:3px;white-space:nowrap}.cd.wc .basic button:disabled{color:#5a4c3c}
+.plan .sn{font-size:14px!important}.plan .sc{font-size:16px!important}.plan .sc.empty{color:#cdbb9c}
+@media (max-width:700px){
+  .gx-bar{padding-top:3px;padding-bottom:3px;min-height:52px;box-sizing:border-box}
+  #herobar .hcard{opacity:1;min-height:40px}#herobar .hcard:not(.on) .hp-por{filter:saturate(.7)}
+  #herobar .hcard.on{box-shadow:none}
+  #herobar .hpb{display:none}#herobar .hinfo{flex:1;justify-content:space-between;font-size:16px;min-width:0}
+  #herobar .hinfo b{font-size:16px!important;flex:0 1 auto!important;overflow:hidden}#herobar .hst{font-size:16px!important}
+  #herobar:has(.hcard:nth-child(2)) .hinfo b,#herobar:has(.hcard:nth-child(2)) .hst{font-size:14px!important}
+  #herobar:has(.hcard:nth-child(3)) .hinfo b{display:none}
+  #dock .mcardv{display:none}   /* the strip names the acting foe and its card */
+  /* a question: words, then full-width answers */
+  .gx-dock.askd .gx-dock-body{display:flex;flex-direction:column}
+  .gx-dock.askd #tray{order:1;display:flex!important;flex-wrap:wrap;gap:8px;height:auto;flex:0 1 auto;overflow:visible;padding:8px 4px}
+  .gx-dock.askd #tray:has(.cd){flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;flex:1 1 auto;order:3}
+  .gx-dock.askd #tray>.info{flex:1 0 100%;font:400 16px/1.35 var(--tx);color:#fbeed2;text-align:center;align-self:center}
+  .gx-dock.askd #tray:has(.cd){display:grid!important;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:auto auto;align-content:start}
+  .gx-dock.askd #tray:has(.cd)>.info{position:sticky;left:0;grid-row:1;grid-column:1;width:calc(100vw - 32px);margin-right:calc(32px - 100vw)}.gx-dock.askd #tray>.cd{grid-row:2}
+  html.gx-play #order,html.gx-play #goalchip{top:calc(var(--nsh,40px) + 4px)}
+  .gx-dock.askd #promptrow{order:2}.gx-dock.askd #pbtns{flex:1;gap:8px}.gx-dock.askd #pbtns .btn{flex:1}
+  .gx-dock.askd #herobar{order:4}
+  /* picking cards: every card says its two actions in words */
+  #tray.hand3 .fan.grid{grid-template-rows:none!important;grid-auto-rows:max-content;align-content:start;min-height:0;overflow-x:hidden;overflow-y:auto;gap:5px;flex:1 1 auto!important}
+  #tray.hand3 .fan.grid .cd.wc .hd{padding:2px 3px}
+  #tray.hand3 .fan.grid .cd.wc .in{font:800 16px/18px var(--tx)!important;border:0;background:none;padding:0;color:#ffcf6a}
+  #tray.hand3 .fan.grid .cd.wc .nm{font:700 14px/1.05 var(--tx)!important;min-height:29px;letter-spacing:0}
+  #tray.hand3 .fan.grid .cd.wc .ar{display:flex;flex-wrap:nowrap;gap:3px}
+  #tray.hand3 .fan.grid .cd.wc .ar .ai{display:none}#tray.hand3 .fan.grid .cd.wc .aw{display:inline;font:700 14px/1.05 var(--tx)!important}
+  #tray.hand3 .fan.grid .cd.wc .ar .av{font:800 16px/1 var(--tx)}
+  #tray.hand3 .fan.grid .cd.wc .half{flex:1 1 auto;padding:3px 4px 3px 7px!important;min-height:26px!important;overflow:visible;gap:1px 4px}
+  #tray.hand3 .fan.grid .cd.wc .ord1{font:800 14px/18px var(--tx);height:18px;top:3px;bottom:auto;right:3px}
+  #tray.playrow{align-items:flex-start!important;height:auto!important}#tray.playrow .cd.wc{max-height:none!important}
+  .gx-dock.slim #promptrow,.gx-dock.slim #tray{display:none!important}
+  #herobar:has(.hcard:nth-child(2)) .hinfo{flex-direction:column;align-items:flex-start;gap:2px}
+  #herobar:has(.hcard:nth-child(3)) .hst{flex-direction:column;align-items:flex-start;gap:2px}#herobar .hst>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  body:has(.kwtip) #sbanner{visibility:hidden}
+  .gx-dock.askd #tray .cd .art{display:none}.gx-dock.askd #tray .cd.wc{min-height:0!important;align-self:start}
+  .gx-dock.askd #tray>.inspd{flex:1 0 100%;font-size:16px;line-height:1.35}.gx-dock.askd .inspd p{margin:4px 0}.gx-dock.askd #tray:has(>.inspd){overflow-y:auto;flex:0 1 auto}
+  .kwtip{max-width:calc(100vw - 16px)!important;font-size:16px}
+  #tray.playrow .cd.wc .half{min-height:48px!important}
+  #tray.playrow .cd.wc .aw{font-size:16px!important}#tray.playrow .cd.wc .am,#tray.playrow .cd.wc .tg{font-size:14px!important}
+}
+/* PC: 2 rows of cards, every word on its own line */
+html.desk #tray.hand3 .fan.grid2 .cd.wc .nm{white-space:normal;overflow:visible}
+html.desk #tray.hand3 .fan.grid2 .cd.wc .half{gap:0 8px;overflow:visible;line-height:1.05}
+html.desk #tray.hand3 .fan.grid2 .cd.wc .ar{display:flex;flex-wrap:wrap;white-space:normal;gap:0 4px;flex:0 1 auto;max-width:100%}
+html.desk #tray#tray .fan.grid2 .cd.wc .am{font-size:14px!important;line-height:1.05}
+html.desk #tray.playrow .cd.wc{--cw:210px}
