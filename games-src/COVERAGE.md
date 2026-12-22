@@ -125,8 +125,8 @@ Things and rules: how many are in with the published number and function. A box 
 | crown-city-smash | Mask pack | 5 of 7 | 9 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Brainjack | 11 of 12 | 8 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Stray gifts (later promo cards and monsters) | 1 of 6 | 0 of 1 | 0 | 0 | 0 | 6 | incomplete |
-| lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
-| lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
+| lantern-dive | The base game | 31 of 32 | 54 of 58 | 1 | 3 | 0 | 1 | incomplete |
+| lantern-dive | Stand-in Commander dives | 2 of 2 | 9 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
 | meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
 | meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
