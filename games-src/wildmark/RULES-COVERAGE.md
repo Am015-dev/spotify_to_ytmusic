@@ -15,7 +15,7 @@ Sources: `games-src/rules-check/wildmark.md` (rules check), `rules-notes.md`. Te
 | Fox A: 1 point per different animal next to each fox (foxes count as a kind) | engine.js | rules-a-test: repeats, five kinds, lonely fox |
 | Corridors: 1 point per tile in the largest joined area (matching edges); majority bonus 2p 2 / tie 1, 3-4p 3 and 1, solo +2 at 7+ | engine.js corridor, bonus | rules-test corridor + 3p majority cases |
 | 4 alike wipe automatically, 3 alike optional once per turn; acorn = free pick or wipe any tokens | engine.js apply/overpop | rules-test invariants over 240 games |
-| Default game uses card set A only; B-D behind "Variant cards (house tables)" (setup), Story follows the same switch | ui.js setup + newGame, campaign.js | rules-a-test "default game uses card set A" |
+| Normal game draws one card A-D per animal; all A, Family, Middle and the 15 scenarios are choices in the options | ui.js setup + newGame, scenarios.js | gate-a-test |
 | Tie-break: most acorns, then shared win; 1 point per unused acorn | engine.js finish/final | rules-test |
 
-Still simplified (documented in the Rules drawer): our own tile animal set; elk lines counted longest first; variant card tables are house tables.
+Still simplified (documented in the Rules drawer): our own tile animal set.
