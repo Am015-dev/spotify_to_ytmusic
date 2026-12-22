@@ -57,7 +57,7 @@
       [].some.call(document.querySelectorAll('.rows .tvt'), function (n) { var t = n.tip, w = n.closest('[data-w]'); if (!t || !w || C.seen[({ str: 'strength' })[t.k] || t.k] || !once('tok-' + t.k)) return false; show('[data-w="' + w.getAttribute('data-w') + '"] .k-' + t.k, t.t, t.say); return true; });
   }
   setInterval(function () {
-    if (T && Date.now() > T.end) drop(); var G = g(); C.on = UI.coachOn(); if (!G || UI.mode !== 'game' || G.scr === 'over' || T || window.EC_NOSAVE || UI.ov || $('.itip,.ec-potpop,.ec-say,.gx-drawer.on,.gxh-rules,.w4boss,.gxst-card') || (/[?&]scn=/.test(location.search) && !/[?&]tips=1/.test(location.search))) return;
+    if (T && Date.now() > T.end) drop(); var G = g(); C.on = UI.coachOn(); if (!G || UI.mode !== 'game' || G.scr === 'over' || T || window.EC_NOSAVE || UI.ov || $('.itip,.ec-potpop,.ec-say,.gx-drawer.on,#gxr:not([hidden]),.w4boss,.gxst-card') || (/[?&]scn=/.test(location.search) && !/[?&]tips=1/.test(location.search))) return;
     if (!(C.on && tick())) tips();
   }, 400);
   // after a good or a poor play (ui.js calls this), only while learning

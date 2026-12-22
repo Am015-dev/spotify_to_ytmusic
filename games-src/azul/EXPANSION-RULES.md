@@ -71,3 +71,21 @@ Alternate 20-tile sets replacing one colour's look; a solid first-player marker.
 ## Using boxes together
 The sheets state almost nothing about combining. Only stated: x2 walled kiln may receive from the sharing kiln.
 Ours (to test one by one): x1 and x3 with anything; x2, x4 and x5 are all "special kiln" boxes, so allow one of them at a time. A chip on an x2 space of x3 doubles twice (x4), or forbid x2 + x3.
+
+## Second sources (checked 22 Dec)
+- x3 floor values: a published review states -1 0 -1 -2 -1 -2 -3 for both sides, and 3 / 10 / 12 for the bonus side. Same as our first source. FORUM
+- x4 counts: a published review counts 1 extra, 5 pulling, 1 keeping, 1 sharing, 1 spare = 9. Same as the icons. The rule text of the five effects was read in the edition's rule book. BOOK
+- Not public: order of the x4 set-up effects; the Sun token on the spare kiln; a printed x3 colour set elsewhere in its row.
+
+## How it is built (engine contract, decided before the code)
+Nothing below exists in `G` when its switch is off, and no extra random number is drawn then: the plain game stays move for move the same.
+- `G.ex.kilns`: `'odd'` (x2), `'gold'` (x4), `'mix'` or `'big'` (x5). One at a time, because all three boxes replace kilns (ours). `G.ex.glass`: `'x2'` or `'bonus'` (x3). `ex.prism`, `ex.gray` as before.
+- `G.fk[i]`: kind of kiln i: null, `'keep'`, `'share'`, `'extra'`, `'pull0'`..`'pull4'`, `'spare'`, `'mix'`, `'big'`. Only there with `ex.kilns`. Helper `kindOf(S,src)`.
+- **Turn that goes on:** `G.go={p,src,t}`: the same seat must finish with kiln `src` before the turn passes. `t:'share'`: left-overs wait on the sharing kiln; moves `{act:'share',c,to}`: all tiles of colour c go to kiln `to` (left or right neighbour, ring order), one colour per move. `t:'mix'`: the taken tiles wait on the mixed kiln; moves are normal takes from that kiln only.
+- **keep:** left-overs stay on the kiln. **share:** left-overs stay until the share moves. An emptied neighbour may be filled again; a kiln may hold more than 4 (ours).
+- **Chips (x2):** `G.chips` lists the colours still in the supply, `p.chip` the colour a player took (null before). At tiling, if the player has no chip and the chip of the tile's colour is there, the wall step always asks: moves `{act:'wall',r,c}` and `{act:'wall',r,c,x2:1}`. A prism counts as the colour it stands for; one without a colour has no chip. The points of that placement are doubled.
+- **Gold kilns (x4):** `G.fk` is drawn anew each round: shuffle the 9 kinds, lay the first 5 / 7 / 9, turn as many gold as players. After filling: first the extra tile, then the pulls in ring order from kiln 1 (ours).
+- **Spare (x4):** `p.sp` = -1 (empty) or the tile on it; gone at the end of the round (tile to the shard box). The left-overs go to the middle, the kiln goes to the player, then the taken tiles are placed: so an overflow of the same take may already lie on it. The Sun token never does (ours).
+- **Mixed kiln (x5):** the first take from it leaves one tile of each kind on it (a prism counts as a kind) and moves the others to the middle; then the player places the waiting tiles one by one, in any order.
+- **Big kiln (x5):** 6 tiles; no take from it while another kiln has tiles.
+- **Glass boards (x3):** played as the blank wall (`ex.gray` is set too). `PRINT[side]` holds the 5 printed spaces: only that colour may go there; a prism from an all-prism rack counts as the printed colour there. A colour may also be set elsewhere in its row; the printed space then stays empty (ours). The doubling sits in `adjPts`. With an x2 chip on an x2 space the points are x4 (ours).

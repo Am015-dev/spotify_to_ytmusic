@@ -1,0 +1,336 @@
+{
+ "slug": "via-tessera",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2013,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Starting cards, 7 kinds for 5 players",
+     "published": 35,
+     "ours": 35,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Market deck I",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Market deck II",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Market deck III (3+ players)",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Market deck IV (4+ players)",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Market deck V (5 players)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Laurel, the 7-point end card",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Grand Governor tile",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Large map: cities with the capital",
+     "published": 31,
+     "ours": 31,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Large map: regions",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Large map: roads",
+     "published": 44,
+     "ours": 44,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Large map: sea lanes",
+     "published": 35,
+     "ours": 35,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Small map: cities with the capital",
+     "published": 26,
+     "ours": 26,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Small map: regions",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Small map: roads",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Small map: sea lanes",
+     "published": 23,
+     "ours": 23,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "City tokens (A 7, B 8, C 10, D 5)",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Houses per player",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Carts and ships per player",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Storehouse spaces",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Player seats",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: one random token of its letter per city",
+     "state": "in",
+     "test": "rules-test.js: one token per lettered city",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: each region gets a marker of its dearest good",
+     "state": "in",
+     "test": "rules-test.js: one token per lettered city; gauntlet base",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: decks up to the number of players, I on top, 7 face up",
+     "state": "in",
+     "test": "rules-test.js: market: 15 / 21 / 26 / 30 cards",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: 2 grain and 1 of each other good, 1 cart and 1 ship in the capital",
+     "state": "in",
+     "test": "rules-test.js: start goods; storehouse starts with 10 of 12 used",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Start coins 5 to 9 in turn order; the tile starts with the last player",
+     "state": "in",
+     "test": "rules-test.js: coins 5 to 9 in turn order",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Herald: all cards back, 1 coin per card over 3",
+     "state": "in",
+     "test": "rules-test.js: Herald: 5 cards back = 2 coins",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Herald: then 1 new cart or ship in the capital for 1 grain and 1 tool",
+     "state": "in",
+     "test": "rules-test.js: Herald colonist goes to the capital",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Builder: steps = carts and ships on the map, freely shared",
+     "state": "in",
+     "test": "rules-test.js: Builder steps",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Builder: roads for carts, lanes for ships, one piece per line, passing allowed",
+     "state": "in",
+     "test": "rules-test.js: cannot stop on an occupied line",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Builder: house costs, coins times the houses there",
+     "state": "in",
+     "test": "rules-test.js: wine city with 1 house: 8 coins",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Builder: one own house per city, none in the capital",
+     "state": "in",
+     "test": "rules-test.js: one house per player per city",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Governor: a region with its good showing makes goods for all, 1 bonus good",
+     "state": "in",
+     "test": "rules-test.js: each house makes 1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Governor: or 1 coin per coin shown, all markers flip back",
+     "state": "in",
+     "test": "rules-test.js: taxes",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The coin side: 1 for cloth, 2 for all others",
+     "state": "in",
+     "test": "rules-test.js: tax coins: cloth 1, every other good 2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Settler: new pieces in the capital or own cities, 1 grain and 1 tool each",
+     "state": "in",
+     "test": "rules-test.js: Settler places in the capital or own-house cities",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Settler: or 5 coins and 1 per piece on the map",
+     "state": "in",
+     "test": "rules-test.js: Settler coins",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Trader: 3 coins (5 if bought), then 2 kinds of goods at fixed prices",
+     "state": "in",
+     "test": "rules-test.js: trade at most 2 kinds",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Envoy: the top card of any other pile, never an Envoy or an empty pile",
+     "state": "in",
+     "test": "rules-test.js: Envoy can copy the rival top card",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Patron: up to 2 cards, printed cost and the extra of the place",
+     "state": "in",
+     "test": "rules-test.js: slot 7 costs two extra cloth",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Censor: 1 card at its printed cost",
+     "state": "in",
+     "test": "rules-test.js: Censor pays only the printed cost",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Makers: own houses of one good make 1 each",
+     "state": "in",
+     "test": "rules-test.js: Potter: only your brick houses produce",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Grand Governor: double bonus good, then to the right; not for coins; must be used",
+     "state": "in",
+     "test": "rules-test.js: Grand Governor doubles the bonus good and passes on",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Storehouse: nothing thrown away, the owner picks what comes in, no space left empty",
+     "state": "in",
+     "test": "rules-test.js: too many goods: the owner picks",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: last market card or 15th house takes the Laurel; one last turn each",
+     "state": "in",
+     "test": "rules-test.js: the other player gets exactly one more turn",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring of the six patrons",
+     "state": "in",
+     "test": "rules-test.js: Hearth; Eagle; Sickle; Wing; Shield; Owl values",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tie: holder of the tile, else the one it reaches next",
+     "state": "in",
+     "test": "rules-test.js: tie rule for more than 2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Small map for 2 to 4 players, large map for 3 to 5",
+     "state": "in",
+     "test": "rules-test.js: 2 players use the small map",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Option: early scoring at the first Herald, 2 coins and 1 coin",
+     "state": "in",
+     "test": "rules-test.js: early scoring",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Option: start without goods, 25 coins and up",
+     "state": "in",
+     "test": "rules-test.js: coins, no goods",
+     "source": "BOOK"
+    }
+   ]
+  }
+ ]
+}
