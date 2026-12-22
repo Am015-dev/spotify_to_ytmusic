@@ -15,7 +15,9 @@ const REF=[
   {s:'Variants',n:'Unmarked wall',tags:['official variant'],t:'Grey wall: set each tile on any empty space of its row. Never repeat a colour in a row or column. A full rack with no legal space drops all tiles to the floor.',c:null},
   {s:'Variants',n:'Prism tiles',tags:['promo'],t:'Adds the wild prism tiles (see Tiles).',c:null},
   {s:'Variants',n:'Expansion wall boards',tags:['expansion','not included'],t:'Not included. We could not confirm where its pre-coloured spaces sit.',c:null},
-  {s:'Variants',n:'Special kilns promo',tags:['promo','not included'],t:'Not included. Its kiln powers are undocumented in sources we could reach.',c:null}];
+   {s:'Variants',n:'Walled kiln',tags:['expansion','kilns'],t:'The tiles you leave stay on the kiln. It is empty only when all are taken.',c:1},
+   {s:'Variants',n:'Sharing kiln',tags:['expansion','kilns'],t:'You send the tiles you leave to the kiln on your left or right. You may split them, but one colour stays together.',c:1},
+   {s:'Variants',n:'Doubling chip',tags:['expansion','kilns'],t:'Once a game, when a tile goes to your wall, you may take the chip of its colour. That tile scores double, but never the end bonuses or the floor.',c:5,sub:['one of each colour','one per player and game']}];
 function refHtml(){const secs=[...new Set(REF.map(e=>e.s))];return secs.map(s=>`<h3>${s}</h3><div class="cgrid">${REF.filter(e=>e.s===s).map(e=>{const k=TNAME.indexOf(e.n.replace(' tile',''));
   return `<div class="card"><h4>${k>=0?tileChip(k)+' ':''}${esc(e.n)}${e.c?` <small>×${e.c}</small>`:''}</h4><div>${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</div><p>${esc(e.t)}</p>${e.sub&&e.sub.length?`<ul class="sub">${e.sub.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}).join('')}</div>`).join('')+
   `<h3>Wall layout (printed side)</h3><div class="wallref">${[0,1,2,3,4].map(r=>`<div>${[0,1,2,3,4].map(c=>`<svg viewBox="0 0 100 100" width="26" height="26"><use href="#gz${WALLC(r,c)}"/></svg>`).join('')}</div>`).join('')}</div>`}
