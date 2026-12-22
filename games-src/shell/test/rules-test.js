@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // rules-test: the rules book (gx-rules) of one or more staged games, on the laptop and the phone, with real taps.
-//   node shell/test/rules-test.js slug[,slug] [--shots DIR] [--html FILE]      (build first: scripts/build-all.py <slug> --no-check)
+//   node shell/test/rules-test.js slug[,slug] [--shots DIR] [--html FILE] [--only phone|laptop]      (build first: scripts/build-all.py <slug> --no-check)
 // Starts a game, opens the book the way a player does, taps every entry of the contents and every Next, and fails on: a page over 90 words or without content,
 // a picture that did not load, something wider than the page or cut, a dead jump link, small text, a book that does not close back to the same game or forgets its page.
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright'), gx = require('../../scripts/gx-serve');
@@ -21,14 +21,14 @@ const LOOK = () => {
 };
 (async () => {
   const br = await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}); let fails = 0;
-  for (const slug of A[0].split(',')) await Promise.all(Object.keys(SIZES).map(async size => {
+  for (const slug of A[0].split(',')) await Promise.all(Object.keys(SIZES).filter(z => !A.includes('--only') || A[A.indexOf('--only') + 1] === z).map(async size => {
     const F = [], ctx = await br.newContext(SIZES[size]), p = await ctx.newPage(); p.on('pageerror', e => F.push('error ' + e.message.slice(0, 80)));
     await p.goto(await gx.url(slug, { query: '?dev=1', ...(HTML ? { file: HTML } : {}) }), { waitUntil: 'load' }); await p.waitForFunction(() => window.GXDEV_ACT && window.GXR, null, { timeout: 30000 }); await p.waitForTimeout(800);
     await p.evaluate(async () => { try { await GXDEV_ACT('newGame', {}); } catch (e) { } await new Promise(r => setTimeout(r, 700)); try { await GXDEV_ACT('move', { index: 0 }); } catch (e) { } }); await p.waitForTimeout(700);
     await p.addStyleTag({ content: '[id^=gxdev],[class*=gxdev]{display:none!important}' });
     await p.evaluate(() => { GXR.open(); window.requestAnimationFrame = () => 0; const c = document.createElement('style'); c.textContent = 'canvas,video{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important}'; document.head.appendChild(c); });    // the table stands still and hidden from here: software 3D takes minutes
     const N = await p.evaluate(() => GXR.pages().length), rows = [];
-    const tap = s => p.click(s, { timeout: 15000 }).catch(e => F.push('cannot tap ' + s)), cur = () => p.evaluate(() => document.querySelector('#gxr article h2').textContent);
+    const tap = s => p.click(s, { timeout: 15000 }).catch(e => F.push('cannot tap ' + s + ': ' + ((e.message.match(/.*intercepts.*|.*not stable.*|.*not visible.*|.*detached.*/) || ['too slow'])[0].trim().slice(0, 160)))), cur = () => p.evaluate(() => document.querySelector('#gxr article h2').textContent);
     for (let i = 0; i < N; i++) {
       const id = await p.evaluate(i => GXR.pages()[i].id, i); if (size === 'phone') await tap('#gxr .gxr-toc'); if (SHOTS && size === 'phone' && !i) await p.screenshot({ path: path.join(SHOTS, `${slug}-phone-contents.png`) });
       await tap(`#gxr nav [data-gxr="${id}"]`); await p.waitForFunction(() => [...document.querySelectorAll('#gxr article img')].every(i => i.complete), null, { timeout: 5000 }).catch(() => { });

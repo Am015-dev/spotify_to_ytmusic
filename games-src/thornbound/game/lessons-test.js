@@ -51,8 +51,8 @@ async function run(b, W, H) {
     const cov = await p.evaluate(() => [...document.querySelectorAll('#handw .hc, #act button, #cstrip')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 4) return false; const u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return u && u.closest('.gxst-card'); }).length);
     if (cov) note(id + ': ' + cov + ' hand cards under the lesson card');
     if (id === 'bid') {
-      const open = await p.evaluate(() => { const b = document.querySelector('[data-gx="rulesd"]'); if (!b) return -1; b.click(); return document.querySelector('.gx-drawer') ? 1 : 0; }); if (open !== 1) note('Rules did not open mid-lesson (' + open + ')');
-      await p.evaluate(() => { try { GX.close(); } catch (e) { } });
+      const open = await p.evaluate(() => { const b = document.querySelector('[data-gx="rulesd"]'); if (!b) return -1; b.click(); return window.GXR && GXR.isOpen() ? 1 : 0; }); if (open !== 1) note('Rules did not open mid-lesson (' + open + ')');
+      await p.evaluate(() => { try { GXR.close(); } catch (e) { } });
       await p.evaluate(() => GXST.hint()); await p.evaluate(() => GXST.hint()); s = await st(); if (s.hint !== 2) note('hint did not reach show');
     }
     // 2) a wrong move fails with a message; Retry restarts
