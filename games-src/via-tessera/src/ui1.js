@@ -40,7 +40,7 @@ function installIcons() {
 function cardHTML(id, cls, extra) {
   var c = D.CARDS[id], kind = c.act === 'spec' ? c.spec : c.deck ? 'mkt' : 'own';
   return '<button type="button" class="cd ' + (cls || '') + '" data-card="' + id + '" ' + (extra || '') + ' aria-label="' + esc(c.n + ': ' + cardWhat(c) + '. Scores for ' + godName(c.god)) + '">' +
-    '<span class="nm top ' + kind + '">' + esc(c.n) + '</span>' + icon(cardActIcon(c), 'art') + '<span class="god" title="' + godName(c.god) + '">' + icon(godIcon(c.god)) + '</span></button>';
+    '<span class="nm top ' + kind + '">' + esc(c.n) + '</span>' + icon(cardActIcon(c), 'art') + '<span class="does">' + D.ACTS[c.act].w + '</span><span class="god" title="' + godName(c.god) + '">' + icon(godIcon(c.god)) + '</span></button>';
 }
 function cardWhat(c) {
   if (c.act === 'spec') return 'Your ' + D.GOOD_NAME[c.spec] + ' cities make ' + D.GOOD_NAME[c.spec];
