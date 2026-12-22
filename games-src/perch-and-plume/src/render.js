@@ -190,6 +190,7 @@ function renderDock(p, vs, cur) {
   var idle = mine && !Q && UI.sel == null && !UI.pend && UI.gsDie == null && !UI.pickBird;
   document.body.classList.toggle('idle4', !!idle);
   document.body.classList.toggle('deciding', !!(mine && Q));
+  var picking = document.body.classList.contains('picking');
   document.body.classList.toggle('picking', !!(mine && !Q && (UI.pickBird || UI.sel != null)));
   var lt = lessonText(), pr = $('#prompt'); if (lt) { if (!pr.firstElementChild) pr._h = null; setH(pr, lessonHTML(lt)); } else pr.textContent = promptText(mine);
   document.body.classList.toggle('lsnon', !!lt);
@@ -213,8 +214,8 @@ function renderDock(p, vs, cur) {
   }).join('') : '<span class="empty">' + (G.phase === 'setup' ? 'Your starting birds are being chosen in the window above.' : !mine ? 'Your hand is empty right now.' : 'No birds in hand. Use Draw birds to get some.') + '</span>');
   if (UI.hix == null || UI.hix >= p.hand.length) UI.hix = 0;
   handScrollSync(); handPager();
-  var hc = $('#hand').querySelectorAll('.bc')[UI.hix]; if (hc) $('#hand').scrollLeft = hc.offsetLeft - $('#hand').offsetLeft - 6;
-  var sc = $('#hand .bc.sel'); if (sc) $('#hand').scrollLeft = sc.offsetLeft - $('#hand').offsetLeft - 4;
+  var hc = $('#hand').querySelectorAll('.bc')[UI.hix]; if (hc && !(picking && UI.sel != null)) $('#hand').scrollLeft = hc.offsetLeft - $('#hand').offsetLeft - 6;
+  var sc = $('#hand .bc.sel'); if (sc) { if (!picking) $('#hand').scrollLeft = sc.offsetLeft - $('#hand').offsetLeft - 4; }   // already picking: the cards lie still
   else { var bc = $('#hand .bc.bestc'); if (bc && (bc.offsetLeft - $('#hand').offsetLeft + bc.offsetWidth > $('#hand').scrollLeft + $('#hand').clientWidth || bc.offsetLeft - $('#hand').offsetLeft < $('#hand').scrollLeft)) $('#hand').scrollLeft = bc.offsetLeft - $('#hand').offsetLeft - 4; }   // the Best bird is never hidden off the strip
 }
 // keep the step's buttons (Play / Other food / Cancel, Skip, No thanks) just under the sticky prompt, never scrolled out of sight
