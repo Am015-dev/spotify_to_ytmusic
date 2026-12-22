@@ -1,123 +1,98 @@
 {
  "game": "onyx-atelier",
- "title": "The Guild Throne",
- "version": 1,
- "note": "All Onyx Atelier story text. Plain words. Rival play styles are extra AI weights (opponent.ai).",
+ "title": "The Locked Box",
+ "version": 2,
+ "note": "The journey: stops, own rules (they bind both sides) and how well the rival plays. skill = [Easy, Medium, Hard], 0 = careless, 1 = the best the computer can; fitted by journey-sim.js. The story words are in journey-story.json.",
  "cast": {
-  "odile": {
-   "name": "Mistress Odile",
-   "color": "#8f7231",
-   "role": "Your teacher. Kind, dry, and never wrong about a stone."
-  },
   "pip": {
-   "name": "Pip Larkin",
-   "color": "#5a7f9a",
-   "role": "The other apprentice on your street. Eager, a little careless."
+   "name": "Pip Larkin"
   },
-  "bastien": {
-   "name": "Bastien Coil",
-   "color": "#4c5a3a",
-   "role": "The Hoarder. Sits on gems and keeps jewels so you cannot have them."
+  "marta": {
+   "name": "Marta Flint"
   },
   "saffi": {
-   "name": "Saffi Vane",
-   "color": "#a3402d",
-   "role": "The Rusher. Buys anything cheap, as fast as she can."
+   "name": "Saffi Vane"
   },
   "verena": {
-   "name": "Lady Verena",
-   "color": "#5b3a6e",
-   "role": "The Patron Collector. Wins friends at court and takes your Favours."
+   "name": "Lady Verena"
+  },
+  "bastien": {
+   "name": "Bastien Coil"
   },
   "corwin": {
-   "name": "Corwin Thale",
-   "color": "#2e5d6b",
-   "role": "The Crown Chaser. Wants crowns, and nothing else."
+   "name": "Corwin Thale"
   },
   "master": {
-   "name": "The Guild Master",
-   "color": "#1d1a1f",
-   "role": "Head of every atelier in the city. Plays every style at once."
+   "name": "The Guild Master"
+  },
+  "odile": {
+   "name": "Mistress Odile"
   }
  },
  "cardbacks": {
   "ruby": "#4a1018",
   "sapphire": "#10284a",
-  "gold": "#5a4512"
+  "gold": "#5a4512",
+  "emerald": "#0e3b28"
  },
  "acts": [
   {
    "act": 1,
-   "title": "Lantern Row",
-   "blurb": "An apprentice learns the trade."
+   "title": "The Mine",
+   "blurb": "Where the stones come from."
   },
   {
    "act": 2,
-   "title": "The Market and the Court",
-   "blurb": "Faster rivals, richer friends."
+   "title": "The Market",
+   "blurb": "Where everybody wants your box."
   },
   {
    "act": 3,
-   "title": "The Guild Hall",
-   "blurb": "The road to the guild's throne."
+   "title": "The Port",
+   "blurb": "Where the box comes open."
+  },
+  {
+   "act": 4,
+   "title": "The Palace",
+   "blurb": "Where somebody is waiting."
   }
  ],
  "twists": [
   {
-   "id": "rival-gems",
-   "how": "rival starts with param gems from the board"
-  },
-  {
-   "id": "rival-favours",
-   "how": "rival starts with param Favours from the supply"
-  },
-  {
-   "id": "rival-ring",
-   "how": "rival starts with param Rings from the deck already bought"
+   "id": "style",
+   "how": "no change to the rules or the start: the rival follows one plan (opponent.ai)"
   }
  ],
  "chapters": [
   {
    "id": "c1",
    "act": 1,
-   "title": "The First Bench",
+   "title": "The Mine Gate",
    "boss": false,
-   "lesson": "take",
-   "intro": [
-    {
-     "who": "odile",
-     "text": "Welcome to my atelier. A bench, a lamp, and a bag of gems. That is all a jeweller needs."
-    },
-    {
-     "who": "odile",
-     "text": "Take gems in a straight line, then buy a jewel. Pip will sit across from you today."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odile",
-     "text": "Clean work. Pip is still sweeping up his spilled pearls."
-    }
-   ],
-   "lose": "Pip got there first. Take gems in a line and buy the cheap jewels early.",
+   "stop": {
+    "line": "Pip has a lucky diamond and an empty stomach. Win the diamond.",
+    "new": "Take 1 to 3 gems that touch in a line, then buy a jewel.",
+    "after": "The first stone hangs on your chain."
+   },
    "opponent": {
     "name": "Pip Larkin",
     "cast": "pip",
-    "color": "#5a7f9a",
-    "personality": "Friendly and careless. Takes whatever is shiny.",
+    "personality": "Eager and hungry. Takes whatever is shiny.",
     "aiLevel": "easy",
-    "aiStyle": "gentle",
-    "taunt": "Ha! Beat you to it. Again?",
-    "praise": "You are quick. I need more practice."
+    "skill": [
+     0,
+     0.18,
+     0.39
+    ]
    },
    "setup": {
-    "seed": 101,
-    "first": 0
+    "n": 2
    },
    "twist": null,
    "goal": {
     "type": "win",
-    "text": "Win the duel."
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Beat Pip"
    },
    "hints": true,
    "stars": [
@@ -129,25 +104,24 @@
      }
     },
     {
-     "text": "Win within 18 turns",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 18
-     }
-    },
-    {
      "text": "Own 6 or more jewels",
      "test": {
       "k": "jewels",
       "op": ">=",
       "v": 6
      }
+    },
+    {
+     "text": "Win within 22 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 22
+     }
     }
    ],
    "easier": {
-    "text": "Pip plays even more loosely",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": [
     {
@@ -156,49 +130,43 @@
      "text": "Title: Apprentice"
     }
    ],
-   "tip": "Lesson 2: tap 1-3 gems in a line, then Take."
+   "tip": "Tap 1 to 3 gems in a line, then Take."
   },
   {
    "id": "c2",
    "act": 1,
-   "title": "Cheaper by the Colour",
+   "title": "The Lamp Room",
    "boss": false,
-   "lesson": "bonus",
-   "intro": [
-    {
-     "who": "odile",
-     "text": "Every jewel you own makes the next one of its colour cheaper. That is your bonus."
-    },
-    {
-     "who": "odile",
-     "text": "Build one colour and watch the big pieces fall into your hands."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odile",
-     "text": "See? The third Sapphire nearly paid for itself."
-    }
-   ],
-   "lose": "Pick one colour and keep buying it. The bonus does the rest.",
+   "stop": {
+    "line": "Marta Flint runs the mine and shouts. She lends each of you a ring.",
+    "new": "Both start with a Ring. A jewel makes its own colour cheaper.",
+    "after": "Marta knows a box like yours."
+   },
    "opponent": {
-    "name": "Pip Larkin",
-    "cast": "pip",
-    "color": "#5a7f9a",
-    "personality": "Still eager. Now he copies what you buy.",
+    "name": "Marta Flint",
+    "cast": "marta",
+    "personality": "Digs one colour until it is empty.",
     "aiLevel": "easy",
-    "aiStyle": "gentle",
-    "taunt": "My colours beat your colours!",
-    "praise": "All right, all right. Bonuses matter."
+    "skill": [
+     0,
+     0.19,
+     0.39
+    ],
+    "ai": {
+     "col": 1.4
+    }
    },
    "setup": {
-    "seed": 202,
-    "first": 0
+    "n": 2,
+    "rule": {
+     "ring": 1
+    }
    },
    "twist": null,
    "goal": {
     "type": "win",
-    "text": "Win the duel."
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "You each start with a Ring"
    },
    "hints": true,
    "stars": [
@@ -218,62 +186,49 @@
      }
     },
     {
-     "text": "Win within 18 turns",
+     "text": "Win within 22 turns",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 18
+      "v": 22
      }
     }
    ],
    "easier": {
-    "text": "Pip plays even more loosely",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": [],
-   "tip": "Lesson 4: each jewel you own is a bonus gem of its colour."
+   "tip": "Each jewel you own is a bonus gem of its colour."
   },
   {
    "id": "c3",
    "act": 1,
-   "title": "Gold in the Drawer",
+   "title": "The Gold Seam",
    "boss": false,
-   "lesson": "keep",
-   "intro": [
-    {
-     "who": "odile",
-     "text": "Gold is the only wild gem. You get it by keeping a jewel for later."
-    },
-    {
-     "who": "odile",
-     "text": "A kept jewel is safe in your drawer. Keep one today, and buy it before the end."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odile",
-     "text": "A jeweller who plans ahead never runs short. Good."
-    }
-   ],
-   "lose": "Take a gold coin to keep a jewel, then save up and buy it.",
+   "stop": {
+    "line": "Pip found gold and bit it.",
+    "new": "Take a gold coin to keep a jewel for later.",
+    "after": "There are tooth marks on the box."
+   },
    "opponent": {
     "name": "Pip Larkin",
     "cast": "pip",
-    "color": "#5a7f9a",
-    "personality": "Has started to think. Watch the jewel you want.",
-    "aiLevel": "normal",
-    "aiStyle": "steady",
-    "taunt": "I took the one you wanted, didn't I?",
-    "praise": "You saw that coming. Clever."
+    "personality": "Eager and hungry. Takes whatever is shiny.",
+    "aiLevel": "easy",
+    "skill": [
+     0,
+     0.19,
+     0.38
+    ]
    },
    "setup": {
-    "seed": 303,
-    "first": 0
+    "n": 2
    },
    "twist": null,
    "goal": {
     "type": "win",
-    "text": "Win the duel."
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Beat Pip"
    },
    "hints": true,
    "stars": [
@@ -285,7 +240,7 @@
      }
     },
     {
-     "text": "Keep at least one jewel",
+     "text": "Keep a jewel",
      "test": {
       "k": "kept",
       "op": ">=",
@@ -293,79 +248,59 @@
      }
     },
     {
-     "text": "Win within 20 turns",
+     "text": "Own 7 or more jewels",
      "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 20
+      "k": "jewels",
+      "op": ">=",
+      "v": 7
      }
     }
    ],
    "easier": {
-    "aiLevel": "easy",
-    "text": "Pip goes back to playing loosely",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": [],
-   "tip": "Lesson 5: tap a gold coin, then a jewel, to keep it."
+   "tip": "Tap a gold coin, then a jewel, to keep it."
   },
   {
-   "id": "c4",
+   "id": "n1",
    "act": 1,
-   "title": "The Hoarder of Lantern Row",
-   "boss": true,
-   "lesson": "fav",
-   "intro": [
-    {
-     "who": "odile",
-     "text": "Bastien Coil runs the shop at the end of the row. He hoards gems so nobody else can buy."
-    },
-    {
-     "who": "bastien",
-     "text": "Your teacher sends a child? Fine. Everything on this board will end up in my drawer."
-    },
-    {
-     "who": "odile",
-     "text": "Watch the Favours. Each greedy grab of his hands you a free gem."
-    }
-   ],
-   "outro": [
-    {
-     "who": "bastien",
-     "text": "Hmph. Keep the street, then. I keep my stones."
-    },
-    {
-     "who": "odile",
-     "text": "Lantern Row knows your name now."
-    }
-   ],
-   "lose": "Bastien sits on gems. Buy cheap jewels so you need fewer of them.",
+   "title": "The Short Shift",
+   "boss": false,
+   "stop": {
+    "line": "The bell rings early today.",
+    "new": "A short game: both of you need less to win.",
+    "after": "The lift goes up, and so does breakfast."
+   },
    "opponent": {
-    "name": "Bastien Coil",
-    "cast": "bastien",
-    "color": "#4c5a3a",
-    "personality": "Holds lots of gems and keeps jewels you want.",
-    "aiLevel": "normal",
-    "aiStyle": "hoarder",
-    "taunt": "Every stone you need is in my drawer.",
-    "praise": "You found a way past my drawer. Well done.",
+    "name": "Marta Flint",
+    "cast": "marta",
+    "personality": "Digs one colour until it is empty.",
+    "aiLevel": "easy",
+    "skill": [
+     0,
+     0.29,
+     0.47
+    ],
     "ai": {
-     "tok": 0.6,
-     "res": 1.4
+     "col": 1.4
     }
    },
    "setup": {
-    "seed": 404,
-    "first": 0
+    "n": 2,
+    "rule": {
+     "win": {
+      "pts": 12,
+      "crowns": 6,
+      "colour": 7
+     }
+    }
    },
-   "twist": {
-    "id": "rival-gems",
-    "param": 2,
-    "text": "Bastien starts with 2 gems in his hand."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
-    "text": "Win the duel against Bastien."
+    "text": "Win first: 12 points, 6 crowns, or 7 points on one colour.",
+    "short": "12 points, 6 crowns or 7 on one colour win"
    },
    "hints": true,
    "stars": [
@@ -377,7 +312,73 @@
      }
     },
     {
-     "text": "Use at least one Favour",
+     "text": "Win within 14 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 14
+     }
+    },
+    {
+     "text": "Buy a jewel with a power",
+     "test": {
+      "k": "powers",
+      "op": ">=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rival plays much more loosely"
+   },
+   "unlock": []
+  },
+  {
+   "id": "c4",
+   "act": 1,
+   "title": "The Deep Vein",
+   "boss": true,
+   "stop": {
+    "line": "Marta digs one vein until it is empty. So watch her colour.",
+    "new": "A rival with a plan: 10 points on one colour win the game.",
+    "after": "Marta can whisper."
+   },
+   "opponent": {
+    "name": "Marta Flint",
+    "cast": "marta",
+    "personality": "Digs one colour until it is empty.",
+    "aiLevel": "easy",
+    "skill": [
+     0.06,
+     0.32,
+     0.5
+    ],
+    "ai": {
+     "col": 1.4
+    },
+    "taunt": "Not this time.",
+    "praise": "The road is open."
+   },
+   "setup": {
+    "n": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Beat Marta: watch her colour"
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the duel",
+     "test": {
+      "k": "won",
+      "op": "truthy"
+     }
+    },
+    {
+     "text": "Use a Favour",
      "test": {
       "k": "favUsed",
       "op": ">=",
@@ -385,17 +386,16 @@
      }
     },
     {
-     "text": "Win within 20 turns",
+     "text": "Win within 22 turns",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 20
+      "v": 22
      }
     }
    ],
    "easier": {
-    "text": "Bastien plays one level gentler and starts with no gems",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": [
     {
@@ -403,59 +403,41 @@
      "id": "ruby",
      "text": "Ruby card backs"
     }
-   ],
-   "tip": "Lesson 6: a Favour takes any one gem before your move."
+   ]
   },
   {
    "id": "c5",
    "act": 2,
-   "title": "The Market Arcade",
+   "title": "The Fast Cart",
    "boss": false,
-   "lesson": "power",
-   "intro": [
-    {
-     "who": "odile",
-     "text": "The arcade is loud and fast. Saffi Vane sells more rings than anyone."
-    },
-    {
-     "who": "saffi",
-     "text": "Slow hands, empty shelves. Try to keep up."
-    },
-    {
-     "who": "odile",
-     "text": "Some jewels have powers. Encore gives you another turn. Use them."
-    }
-   ],
-   "outro": [
-    {
-     "who": "saffi",
-     "text": "Fine. You are faster than you look."
-    }
-   ],
-   "lose": "Saffi buys fast. Grab jewels with powers to get extra gems and turns.",
+   "stop": {
+    "line": "Saffi plays while she loads her cart.",
+    "new": "Powers: some jewels do a trick once, when you buy them.",
+    "after": "Saffi does not like bridges."
+   },
    "opponent": {
     "name": "Saffi Vane",
     "cast": "saffi",
-    "color": "#a3402d",
-    "personality": "Buys the cheapest jewel every turn. Races for 20 points.",
+    "personality": "Buys anything cheap, as fast as possible.",
     "aiLevel": "normal",
-    "aiStyle": "rusher",
-    "taunt": "Too slow, apprentice!",
-    "praise": "You out-ran me. That never happens.",
+    "skill": [
+     0.06,
+     0.3,
+     0.47
+    ],
     "ai": {
-     "pts": 1.6,
+     "pts": 1.0,
      "tok": -0.25
     }
    },
    "setup": {
-    "seed": 505,
-    "first": 0,
-    "favours": 1
+    "n": 2
    },
    "twist": null,
    "goal": {
     "type": "win",
-    "text": "Win the duel. You start with a Favour."
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Beat Saffi"
    },
    "hints": false,
    "stars": [
@@ -475,67 +457,121 @@
      }
     },
     {
-     "text": "Win within 20 turns",
+     "text": "Win within 22 turns",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 20
+      "v": 22
      }
     }
    ],
    "easier": {
-    "aiLevel": "easy",
-    "text": "Saffi plays loosely",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": [],
-   "tip": "Lesson 7: a jewel's power happens once, when you buy it."
+   "tip": "A jewel's power happens once, when you buy it."
   },
   {
-   "id": "c6",
+   "id": "n2",
    "act": 2,
-   "title": "A Word at Court",
+   "title": "A Favour for a Favour",
    "boss": false,
-   "lesson": "patron",
-   "intro": [
-    {
-     "who": "odile",
-     "text": "Crowns on a jewel catch the eye of the court. At 3 crowns a patron joins you."
-    },
-    {
-     "who": "odile",
-     "text": "A patron is free points. Win one today."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odile",
-     "text": "A patron's name opens doors. Lady Verena will have heard."
-    }
-   ],
-   "lose": "Look for jewels with crowns. Three crowns brings a patron.",
+   "stop": {
+    "line": "Lady Verena begins as a friend. That is the dangerous part.",
+    "new": "Both start with a Favour: it takes any one gem before your move.",
+    "after": "Somebody once swapped such a box for a dance."
+   },
    "opponent": {
-    "name": "Saffi Vane",
-    "cast": "saffi",
-    "color": "#a3402d",
-    "personality": "Still rushing. She ignores the court.",
+    "name": "Lady Verena",
+    "cast": "verena",
+    "personality": "Collects Favours and patrons.",
     "aiLevel": "normal",
-    "aiStyle": "rusher",
-    "taunt": "Patrons? I just sell rings.",
-    "praise": "Huh. Maybe crowns are worth it.",
+    "skill": [
+     0.29,
+     0.52,
+     0.68
+    ],
     "ai": {
-     "pts": 1.6,
-     "tok": -0.25
+     "fav": 1.6,
+     "roy": 3
     }
    },
    "setup": {
-    "seed": 606,
-    "first": 0
+    "n": 2,
+    "rule": {
+     "fav": 1
+    }
    },
    "twist": null,
    "goal": {
     "type": "win",
-    "text": "Win the duel."
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "You each start with a Favour"
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the duel",
+     "test": {
+      "k": "won",
+      "op": "truthy"
+     }
+    },
+    {
+     "text": "Use 2 Favours",
+     "test": {
+      "k": "favUsed",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "End with a Favour in hand",
+     "test": {
+      "k": "favours",
+      "op": ">=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rival plays much more loosely"
+   },
+   "unlock": [],
+   "tip": "Tap your scroll, then any gem."
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "Tea with the Duchess",
+   "boss": false,
+   "stop": {
+    "line": "The Duchess only sees people with crowns. Pip only sees cake.",
+    "new": "Both start with a Ring with 1 crown. At 3 crowns you choose a patron.",
+    "after": "There was nobody behind the curtain."
+   },
+   "opponent": {
+    "name": "Pip Larkin",
+    "cast": "pip",
+    "personality": "Eager and hungry. Takes whatever is shiny.",
+    "aiLevel": "normal",
+    "skill": [
+     0.17,
+     0.37,
+     0.54
+    ]
+   },
+   "setup": {
+    "n": 2,
+    "rule": {
+     "crownRing": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "You each start with 1 crown"
    },
    "hints": false,
    "stars": [
@@ -564,63 +600,47 @@
     }
    ],
    "easier": {
-    "aiLevel": "easy",
-    "text": "Saffi plays loosely",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": [],
-   "tip": "Lesson 7: at 3 crowns, choose a patron."
+   "tip": "At 3 crowns, choose a patron."
   },
   {
    "id": "c7",
    "act": 2,
-   "title": "Open Hands",
+   "title": "Full Drawers",
    "boss": false,
-   "intro": [
-    {
-     "who": "saffi",
-     "text": "A rematch, here in the open. No keeping jewels in drawers. Only what is on the table."
-    },
-    {
-     "who": "odile",
-     "text": "She wants a clean race. Buy straight from the table and stay ahead."
-    }
-   ],
-   "outro": [
-    {
-     "who": "saffi",
-     "text": "No tricks, and you still won. I will tell the arcade."
-    },
-    {
-     "who": "odile",
-     "text": "Good. Now the court is watching."
-    }
-   ],
-   "lose": "No keeping this time. Plan two buys ahead so you never need the drawer.",
+   "stop": {
+    "line": "Bastien throws nothing away, so his shop is full.",
+    "new": "Nobody can keep a jewel here, so nobody gets gold.",
+    "after": "Bastien lets go of one stone."
+   },
    "opponent": {
-    "name": "Saffi Vane",
-    "cast": "saffi",
-    "color": "#a3402d",
-    "personality": "Races for points. Never keeps a jewel.",
+    "name": "Bastien Coil",
+    "cast": "bastien",
+    "personality": "Hoards gems and keeps the jewels you want.",
     "aiLevel": "normal",
-    "aiStyle": "rusher",
-    "taunt": "Told you. Speed wins.",
-    "praise": "Fair and square. Well played.",
+    "skill": [
+     0.31,
+     0.5,
+     0.66
+    ],
     "ai": {
-     "pts": 1.6,
-     "tok": -0.25
+     "tok": 0.25,
+     "res": 0.6
     }
    },
    "setup": {
-    "seed": 707,
-    "first": 0
+    "n": 2,
+    "rule": {
+     "keep": 0
+    }
    },
    "twist": null,
    "goal": {
-    "type": "custom",
-    "key": "kept",
-    "max": 0,
-    "text": "Win without keeping any jewel."
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Nobody can keep a jewel"
    },
    "hints": false,
    "stars": [
@@ -632,85 +652,62 @@
      }
     },
     {
-     "text": "Win within 20 turns",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 20
-     }
-    },
-    {
-     "text": "Own 7 or more jewels",
+     "text": "Own 8 or more jewels",
      "test": {
       "k": "jewels",
       "op": ">=",
-      "v": 7
+      "v": 8
+     }
+    },
+    {
+     "text": "Win within 24 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 24
      }
     }
    ],
    "easier": {
-    "aiLevel": "easy",
-    "text": "Saffi plays loosely",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": []
   },
   {
    "id": "c8",
    "act": 2,
-   "title": "The Lady's Salon",
+   "title": "The Hoarder",
    "boss": true,
-   "intro": [
-    {
-     "who": "verena",
-     "text": "So you are the apprentice everyone whispers about. Sit. Let us see your manners."
-    },
-    {
-     "who": "odile",
-     "text": "Verena collects patrons and Favours. She starts with two of them already."
-    },
-    {
-     "who": "odile",
-     "text": "Do not hand her more. Avoid big refills and greedy grabs."
-    }
-   ],
-   "outro": [
-    {
-     "who": "verena",
-     "text": "Charming. You may call on me again."
-    },
-    {
-     "who": "odile",
-     "text": "The court is yours. Next, the Guild Hall."
-    }
-   ],
-   "lose": "Verena feeds on Favours. Take smaller handfuls and refill less.",
+   "stop": {
+    "line": "Bastien wants your box. He has cleared three drawers.",
+    "new": "A rival who keeps what you need. Buy it before he can.",
+    "after": "He wanted it back. Back?"
+   },
    "opponent": {
-    "name": "Lady Verena",
-    "cast": "verena",
-    "color": "#5b3a6e",
-    "personality": "Hoards Favours and chases patrons. Smiles while she steals.",
+    "name": "Bastien Coil",
+    "cast": "bastien",
+    "personality": "Hoards gems and keeps the jewels you want.",
     "aiLevel": "normal",
-    "aiStyle": "patron collector",
-    "taunt": "Thank you for the Favours, dear.",
-    "praise": "You kept your Favours and your nerve. Impressive.",
+    "skill": [
+     0.34,
+     0.53,
+     0.69
+    ],
     "ai": {
-     "fav": 2.2,
-     "roy": 4
-    }
+     "tok": 0.25,
+     "res": 0.6
+    },
+    "taunt": "Not this time.",
+    "praise": "The road is open."
    },
    "setup": {
-    "seed": 808,
-    "first": 0
+    "n": 2
    },
-   "twist": {
-    "id": "rival-favours",
-    "param": 2,
-    "text": "Lady Verena starts with 2 Favours."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
-    "text": "Win the duel against Lady Verena."
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Beat Bastien the hoarder"
    },
    "hints": false,
    "stars": [
@@ -719,14 +716,6 @@
      "test": {
       "k": "won",
       "op": "truthy"
-     }
-    },
-    {
-     "text": "End with a Favour in hand",
-     "test": {
-      "k": "favours",
-      "op": ">=",
-      "v": 1
      }
     },
     {
@@ -736,11 +725,18 @@
       "op": ">=",
       "v": 1
      }
+    },
+    {
+     "text": "Win within 24 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 24
+     }
     }
    ],
    "easier": {
-    "text": "Verena plays one level gentler and starts with no Favours",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": [
     {
@@ -751,52 +747,245 @@
    ]
   },
   {
-   "id": "c9",
+   "id": "n3",
    "act": 3,
-   "title": "The Guild Hall Steps",
+   "title": "Low Tide",
    "boss": false,
-   "intro": [
-    {
-     "who": "corwin",
-     "text": "Crowns, apprentice. Ten of them, and the hall bows. Nothing else matters."
-    },
-    {
-     "who": "odile",
-     "text": "Corwin got here first and he has a head start. Do not chase his crowns. Race your own way."
-    }
-   ],
-   "outro": [
-    {
-     "who": "corwin",
-     "text": "Points? You beat me with points? Unthinkable."
-    }
-   ],
-   "lose": "Corwin starts ahead. Buy cheap jewels early and catch up with bonuses.",
+   "stop": {
+    "line": "The tide is out and Saffi has the only boat.",
+    "new": "Only 9 gems lie on the board. Refill brings the rest, and gives your rival a Favour.",
+    "after": "The pebble fell into the harbour. Pip got it out."
+   },
    "opponent": {
-    "name": "Corwin Thale",
-    "cast": "corwin",
-    "color": "#2e5d6b",
-    "personality": "Chases crowns above all. Grabs every jewel with a crown.",
+    "name": "Saffi Vane",
+    "cast": "saffi",
+    "personality": "Buys anything cheap, as fast as possible.",
     "aiLevel": "normal",
-    "aiStyle": "crown chaser",
-    "taunt": "Ten crowns. Kneel.",
-    "praise": "You never chased my crowns. Smart.",
+    "skill": [
+     0.32,
+     0.5,
+     0.66
+    ],
     "ai": {
-     "cr": 2.6
+     "pts": 1.0,
+     "tok": -0.25
     }
    },
    "setup": {
-    "seed": 909,
-    "first": 0
+    "n": 2,
+    "rule": {
+     "board": 9
+    }
    },
-   "twist": {
-    "id": "rival-gems",
-    "param": 3,
-    "text": "Corwin starts with 3 gems in his hand."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
-    "text": "Win the duel against Corwin."
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Nine gems, the rest is in the bag"
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the duel",
+     "test": {
+      "k": "won",
+      "op": "truthy"
+     }
+    },
+    {
+     "text": "Own 7 or more jewels",
+     "test": {
+      "k": "jewels",
+      "op": ">=",
+      "v": 7
+     }
+    },
+    {
+     "text": "Win within 24 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 24
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rival plays much more loosely"
+   },
+   "unlock": [],
+   "tip": "Tap the bag to refill the board."
+  },
+  {
+   "id": "c9",
+   "act": 3,
+   "title": "Customs",
+   "boss": false,
+   "stop": {
+    "line": "Inspector Thale counts everything twice.",
+    "new": "Nobody may hold more than 8 gems at the end of a turn.",
+    "after": "Did the pebble always have a stripe?"
+   },
+   "opponent": {
+    "name": "Corwin Thale",
+    "cast": "corwin",
+    "personality": "Counts crowns, and nothing else.",
+    "aiLevel": "normal",
+    "skill": [
+     0.32,
+     0.49,
+     0.65
+    ],
+    "ai": {
+     "cr": 2.0
+    }
+   },
+   "setup": {
+    "n": 2,
+    "rule": {
+     "hand": 8
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Nobody holds more than 8 gems"
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the duel",
+     "test": {
+      "k": "won",
+      "op": "truthy"
+     }
+    },
+    {
+     "text": "Win within 24 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 24
+     }
+    },
+    {
+     "text": "Win without keeping a jewel",
+     "test": {
+      "k": "kept",
+      "op": "<=",
+      "v": 0
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rival plays much more loosely"
+   },
+   "unlock": []
+  },
+  {
+   "id": "n4",
+   "act": 3,
+   "title": "Seasick",
+   "boss": false,
+   "stop": {
+    "line": "The sea is rough and the patrons lie down.",
+    "new": "No patrons today. Crowns only count towards 10.",
+    "after": "Verena will not tell the court about the life vest."
+   },
+   "opponent": {
+    "name": "Lady Verena",
+    "cast": "verena",
+    "personality": "Collects Favours and patrons.",
+    "aiLevel": "normal",
+    "skill": [
+     0.47,
+     0.64,
+     0.8
+    ],
+    "ai": {
+     "fav": 1.6,
+     "roy": 3
+    }
+   },
+   "setup": {
+    "n": 2,
+    "rule": {
+     "royals": 0
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "No patrons today"
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the duel",
+     "test": {
+      "k": "won",
+      "op": "truthy"
+     }
+    },
+    {
+     "text": "Reach 20 points",
+     "test": {
+      "k": "points",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "End with a Favour in hand",
+     "test": {
+      "k": "favours",
+      "op": ">=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rival plays much more loosely"
+   },
+   "unlock": []
+  },
+  {
+   "id": "c10",
+   "act": 3,
+   "title": "The Gold Fare",
+   "boss": false,
+   "stop": {
+    "line": "The captain wants gold before the ship leaves.",
+    "new": "Both start with a gold coin. It pays for any gem, pearls too.",
+    "after": "Saffi lost a race, and liked it."
+   },
+   "opponent": {
+    "name": "Saffi Vane",
+    "cast": "saffi",
+    "personality": "Buys anything cheap, as fast as possible.",
+    "aiLevel": "normal",
+    "skill": [
+     0.44,
+     0.61,
+     0.76
+    ],
+    "ai": {
+     "pts": 1.0,
+     "tok": -0.25
+    }
+   },
+   "setup": {
+    "n": 2,
+    "rule": {
+     "gold": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "You each start with 1 gold"
    },
    "hints": false,
    "stars": [
@@ -816,71 +1005,56 @@
      }
     },
     {
-     "text": "Win without keeping a jewel",
+     "text": "Buy 2 jewels with a power",
      "test": {
-      "k": "kept",
-      "op": "<=",
-      "v": 0
+      "k": "powers",
+      "op": ">=",
+      "v": 2
      }
     }
    ],
    "easier": {
-    "aiLevel": "easy",
-    "text": "Corwin plays loosely, head start stays",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": []
   },
   {
-   "id": "c10",
+   "id": "n5",
    "act": 3,
-   "title": "The Short Commission",
-   "boss": false,
-   "intro": [
-    {
-     "who": "odile",
-     "text": "A buyer from the palace wants a finished piece by nightfall. Work fast."
-    },
-    {
-     "who": "bastien",
-     "text": "I am back, and I am bidding too. My drawer is full again."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odile",
-     "text": "Delivered before the bells. The palace will remember."
-    },
-    {
-     "who": "bastien",
-     "text": "Next time, apprentice."
-    }
-   ],
-   "lose": "Win within 20 turns. Buy jewels with points and skip slow plans.",
+   "title": "Rule Six",
+   "boss": true,
+   "stop": {
+    "line": "Corwin will not let a pebble into the palace.",
+    "new": "A rival who counts only crowns. Ten of them win.",
+    "after": "Corwin carried that box once."
+   },
    "opponent": {
-    "name": "Bastien Coil",
-    "cast": "bastien",
-    "color": "#4c5a3a",
-    "personality": "Hoards gems and keeps jewels. Harder than before.",
-    "aiLevel": "hard",
-    "aiStyle": "hoarder",
-    "taunt": "Too slow. The palace buys from me.",
-    "praise": "Fast and sharp. I underrated you.",
+    "name": "Corwin Thale",
+    "cast": "corwin",
+    "personality": "Counts crowns, and nothing else.",
+    "aiLevel": "normal",
+    "skill": [
+     0.38,
+     0.54,
+     0.7
+    ],
     "ai": {
-     "tok": 0.6,
-     "res": 1.4
-    }
+     "cr": 2.0
+    },
+    "taunt": "Not this time.",
+    "praise": "The road is open."
    },
    "setup": {
-    "seed": 1010,
-    "first": 0
+    "n": 2
    },
-   "twist": null,
+   "twist": {
+    "id": "style",
+    "text": "Counts crowns, and nothing else."
+   },
    "goal": {
-    "type": "custom",
-    "key": "turns",
-    "max": 20,
-    "text": "Win within 20 of your turns."
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Beat Corwin: watch his crowns"
    },
    "hints": false,
    "stars": [
@@ -892,78 +1066,144 @@
      }
     },
     {
-     "text": "Win within 16 turns",
+     "text": "Reach 5 crowns",
      "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 16
+      "k": "crowns",
+      "op": ">=",
+      "v": 5
      }
     },
     {
-     "text": "Reach 20 points",
+     "text": "Win within 24 turns",
      "test": {
-      "k": "points",
+      "k": "turns",
+      "op": "<=",
+      "v": 24
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rival plays much more loosely"
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "emerald",
+     "text": "Emerald card backs"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "act": 4,
+   "title": "One Colour at Court",
+   "boss": false,
+   "stop": {
+    "line": "At court one wears one colour. Pip wears mud.",
+    "new": "One colour is enough today, for both of you.",
+    "after": "Verena has practised an apology for nine years."
+   },
+   "opponent": {
+    "name": "Lady Verena",
+    "cast": "verena",
+    "personality": "Collects Favours and patrons.",
+    "aiLevel": "hard",
+    "skill": [
+     0.5,
+     0.66,
+     0.82
+    ],
+    "ai": {
+     "fav": 1.6,
+     "roy": 3
+    }
+   },
+   "setup": {
+    "n": 2,
+    "rule": {
+     "win": {
+      "pts": 20,
+      "crowns": 10,
+      "colour": 7
+     }
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "text": "Win first: 7 points on one colour, 20 points or 10 crowns.",
+    "short": "7 points on one colour win"
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the duel",
+     "test": {
+      "k": "won",
+      "op": "truthy"
+     }
+    },
+    {
+     "text": "Win with one colour",
+     "test": {
+      "k": "colourWin",
       "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win within 20 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
       "v": 20
      }
     }
    ],
    "easier": {
-    "aiLevel": "normal",
-    "text": "Bastien plays one level gentler",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": []
   },
   {
    "id": "c11",
-   "act": 3,
-   "title": "Ten Crowns",
+   "act": 4,
+   "title": "The Palace Guard",
    "boss": false,
-   "intro": [
-    {
-     "who": "corwin",
-     "text": "A rematch, on my terms. Crowns only. Win with ten crowns, or do not win at all."
-    },
-    {
-     "who": "odile",
-     "text": "Then beat him at his own game. Every crown you take is one he cannot."
-    }
-   ],
-   "outro": [
-    {
-     "who": "corwin",
-     "text": "Ten crowns, on your head. I yield."
-    },
-    {
-     "who": "odile",
-     "text": "Only one door is left. The Guild Master's."
-    }
-   ],
-   "lose": "Count crowns. Patrons help you reach ten faster.",
+   "stop": {
+    "line": "The guard at the gate counts crowns and cannot read points.",
+    "new": "No points today: both of you race for crowns.",
+    "after": "Forty rules, and not one about lunch."
+   },
    "opponent": {
     "name": "Corwin Thale",
     "cast": "corwin",
-    "color": "#2e5d6b",
-    "personality": "Chases crowns, now at full strength.",
+    "personality": "Counts crowns, and nothing else.",
     "aiLevel": "hard",
-    "aiStyle": "crown chaser",
-    "taunt": "The crowns are mine. They always were.",
-    "praise": "You out-crowned the crown chaser. Remarkable.",
+    "skill": [
+     0.37,
+     0.53,
+     0.7
+    ],
     "ai": {
-     "cr": 2.6
+     "cr": 2.0
     }
    },
    "setup": {
-    "seed": 1111,
-    "first": 0
+    "n": 2,
+    "rule": {
+     "win": {
+      "pts": 99,
+      "crowns": 7,
+      "colour": 99
+     }
+    }
    },
    "twist": null,
    "goal": {
-    "type": "custom",
-    "key": "crownWin",
-    "min": 1,
-    "text": "Win by reaching 10 crowns."
+    "type": "win",
+    "text": "Win first: 7 crowns. Points do not count.",
+    "short": "Only crowns count: 7 win"
    },
    "hints": false,
    "stars": [
@@ -983,18 +1223,16 @@
      }
     },
     {
-     "text": "Win within 24 turns",
+     "text": "Win within 22 turns",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 24
+      "v": 22
      }
     }
    ],
    "easier": {
-    "aiLevel": "normal",
-    "text": "Corwin plays one level gentler",
-    "twist": null
+    "text": "The rival plays much more loosely"
    },
    "unlock": [
     {
@@ -1005,68 +1243,41 @@
    ]
   },
   {
-   "id": "c12",
-   "act": 3,
-   "title": "The Guild Throne",
-   "boss": true,
-   "intro": [
-    {
-     "who": "master",
-     "text": "Every atelier in this city answers to me. You want my chair? Earn it."
-    },
-    {
-     "who": "odile",
-     "text": "The Master hoards, rushes and chases crowns, all at once. And already owns a Ring."
-    },
-    {
-     "who": "odile",
-     "text": "Everything I taught you, use it now. I will be watching from the gallery."
-    }
-   ],
-   "outro": [
-    {
-     "who": "master",
-     "text": "The chair is yours. Guard it better than I did."
-    },
-    {
-     "who": "odile",
-     "text": "Guild Master. I always knew."
-    },
-    {
-     "who": "pip",
-     "text": "Can I be your apprentice now?"
-    }
-   ],
-   "lose": "The Master starts ahead. Build bonuses early and guard your Favours.",
+   "id": "n7",
+   "act": 4,
+   "title": "The Cloakroom",
+   "boss": false,
+   "stop": {
+    "line": "Bastien guards the coats, and had to hand in a ladder.",
+    "new": "Each of you can keep only 1 jewel at a time.",
+    "after": "Bastien lets go. He would like it back on Sundays."
+   },
    "opponent": {
-    "name": "The Guild Master",
-    "cast": "master",
-    "color": "#1d1a1f",
-    "personality": "Plays every style at once. Starts with a Ring and a Favour.",
+    "name": "Bastien Coil",
+    "cast": "bastien",
+    "personality": "Hoards gems and keeps the jewels you want.",
     "aiLevel": "hard",
-    "aiStyle": "every style",
-    "taunt": "Sit down, apprentice. The chair is not for you.",
-    "praise": "Well played. The guild is yours.",
+    "skill": [
+     0.61,
+     0.77,
+     0.94
+    ],
     "ai": {
-     "tok": 0.3,
-     "res": 0.5,
-     "cr": 1.0,
-     "pts": 0.6,
-     "fav": 0.8
+     "tok": 0.25,
+     "res": 0.6
     }
    },
    "setup": {
-    "seed": 1212,
-    "first": 0
+    "n": 2,
+    "rule": {
+     "keep": 1
+    }
    },
-   "twist": {
-    "id": "rival-ring",
-    "param": 1,
-    "text": "The Guild Master starts with one Ring already bought."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
-    "text": "Beat the Guild Master."
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Keep only 1 jewel at a time"
    },
    "hints": false,
    "stars": [
@@ -1078,11 +1289,64 @@
      }
     },
     {
+     "text": "Own 8 or more jewels",
+     "test": {
+      "k": "jewels",
+      "op": ">=",
+      "v": 8
+     }
+    },
+    {
      "text": "Win within 24 turns",
      "test": {
       "k": "turns",
       "op": "<=",
       "v": 24
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rival plays much more loosely"
+   },
+   "unlock": []
+  },
+  {
+   "id": "n8",
+   "act": 4,
+   "title": "The Last Evening",
+   "boss": false,
+   "stop": {
+    "line": "Pip has watched you for eighteen stops. Tonight he plays for real.",
+    "new": "No new rule: Pip has learned from you.",
+    "after": "Pip wants to tell you something. Tomorrow."
+   },
+   "opponent": {
+    "name": "Pip Larkin",
+    "cast": "pip",
+    "personality": "Eager and hungry. Takes whatever is shiny.",
+    "aiLevel": "hard",
+    "skill": [
+     0.45,
+     0.61,
+     0.78
+    ]
+   },
+   "setup": {
+    "n": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Beat Pip, he has learned"
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the duel",
+     "test": {
+      "k": "won",
+      "op": "truthy"
      }
     },
     {
@@ -1092,12 +1356,91 @@
       "op": ">=",
       "v": 1
      }
+    },
+    {
+     "text": "Win within 24 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 24
+     }
     }
    ],
    "easier": {
-    "aiLevel": "normal",
-    "text": "The Master plays one level gentler and starts with no Ring",
-    "twist": null
+    "text": "The rival plays much more loosely"
+   },
+   "unlock": []
+  },
+  {
+   "id": "c12",
+   "act": 4,
+   "title": "The Guild Throne",
+   "boss": true,
+   "stop": {
+    "line": "The Guild Master plays for the last stone. The voice sounds familiar.",
+    "new": "A rival who can win in all three ways. Watch every counter.",
+    "after": "The throne does not wobble any more."
+   },
+   "opponent": {
+    "name": "The Guild Master",
+    "cast": "master",
+    "personality": "Plays every way there is.",
+    "aiLevel": "hard",
+    "skill": [
+     0.64,
+     0.8,
+     0.98
+    ],
+    "ai": {
+     "tok": 0.2,
+     "res": 0.3,
+     "cr": 0.6,
+     "pts": 0.4,
+     "fav": 0.6
+    },
+    "taunt": "Not this time.",
+    "praise": "The road is open."
+   },
+   "setup": {
+    "n": 2
+   },
+   "twist": {
+    "id": "style",
+    "text": "Plays every way there is."
+   },
+   "goal": {
+    "type": "win",
+    "text": "Win first: 20 points, 10 crowns, or 10 points on one colour.",
+    "short": "Beat the Guild Master"
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the duel",
+     "test": {
+      "k": "won",
+      "op": "truthy"
+     }
+    },
+    {
+     "text": "Win a patron",
+     "test": {
+      "k": "patrons",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win within 24 turns",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 24
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rival plays much more loosely"
    },
    "unlock": [
     {
@@ -1107,5 +1450,6 @@
     }
    ]
   }
- ]
+ ],
+ "journey": true
 }

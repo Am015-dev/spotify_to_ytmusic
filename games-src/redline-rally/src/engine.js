@@ -143,7 +143,7 @@ function sideToAct(G) { if (G.phase === 'plan') return needPlans(G)[0]; if (G.pe
    Every race runs through here; G.full only says that garage, weather, road signs, automated rivals or an event are in it.
    A turn: reveal (choose speeds of brake cards) -> move -> react in ANY order (fullDo) -> slipstream (how far) -> corners -> discard -> come-back cards -> draw.
    Questions (G.pend.t): 'value' 'react' 'slip' 'disc' 'back'. Answers: fullValue, fullDo, fullSlip, discardChoice, fullBack; slipChoice(G) answers any of them like a computer. */
-function isFull(o) { return !!(o.garage || o.weather || o.road || o.legends || o.event); }
+function isFull(o) { return !!(o.garage || o.weather || o.road || o.legends || o.event || o.kit); }
 function handSize(G) { return G.hand || HAND; }
 function heats(c) { return c.hand.filter(function (x) { return x === 'H'; }).length; }
 function roadAt(G, idx) { var id = G.roads && G.roads[idx]; return id && !ROADS[id].sector ? ROADS[id] : {}; }
@@ -151,6 +151,7 @@ function zoneAt(G, p) {   /* what the sector of space p does: a sign counts from
   if (!G.roads) return {}; var tk = T(G), i = ((p % tk.N) + tk.N) % tk.N, k = tk.list[tk.list.length - 1].idx; tk.list.forEach(function (q) { if (q.idx <= i) k = q.idx; });
   var r = ROADS[G.roads[k]] || {}; return !r.sector ? {} : r.sky ? (G.weather ? WEATHERS[G.weather].zone : {}) : r;
 }
+var MIXLVL = { g: 'gentle', e: 'easy', m: 'mild', n: 'normal', h: 'hard' };   /* letters of o.mix: the level of rival car k+1 */
 function fullGame(o) {
   var e = o.event ? EVENTS.filter(function (x) { return x.id === o.event; })[0] : null, fx = e ? e.fx : {}, ch = o.season || null, id = e ? e.track : o.track || 'canyon', def = TRACKDEFS[id];
   var nl = Math.max(0, Math.min(5, o.legends | 0)), n = Math.max(nl ? 1 : 2, Math.min(6 - nl, o.n || 5)), tot = n + nl, humans = Math.max(0, Math.min(n, o.humans == null ? 1 : o.humans)), i, k;
@@ -158,12 +159,17 @@ function fullGame(o) {
     diff: o.diff || 'normal', hot: humans > 1, drafting: false, cl: o.climit || 0, cmp: o.cmp || null, sup: false, hand: HAND + (fx.hand || 0), event: e ? e.id : null, press: e ? e.press.map(function (q) { return TK[id].list[q].idx; }) : [], legTop: o.legTop | 0, got: {}, out: !!fx.out };
   var di = []; for (i = 0; i < DRIVERS.length; i++) di.push(i); shuffle(G, di);
   var rv = o.rival;   /* a journey race: this driver is in it, as car 1, and drives at his own level */
-  if (rv) { var rd = DRIVERS.findIndex(function (d) { return d.id === rv.drv; }); di.splice(di.indexOf(rd), 1); di.splice(1, 0, rd); }
+  if (rv) { var rd = DRIVERS.findIndex(function (d) { return d.id === rv.drv; }); di.splice(di.indexOf(rd), 1); di.splice(1, 0, rd);
+    if (rv.without) { var no = DRIVERS.findIndex(function (d) { return d.id === rv.without; }); di = [no, rd].concat(di.filter(function (k) { return k !== no && k !== rd; })); } }   /* a driver who stays away from this race: place 0 is mine and never read */
   for (i = 0; i < tot; i++) {
     var row = ch ? ch.rows[i] : null, L = i >= n, dr = row ? DRIVERS.filter(function (d) { return d.id === row.drv; })[0] : DRIVERS[i < humans ? i : di[i % 6]];
     G.cars.push({ i: i, col: i, upg: row ? row.upg.slice() : [], sup: [], xh: 0, name: L ? LEGEND_NAMES[i - n] : dr.name, drv: L ? 'legend' + (i - n) : dr.id, human: i < humans, legend: L, deck: [], hand: [], disc: [], played: [], play: [], eng: ENGINE0, gear: 1, pos: 0, plan: null, tie: 0, stats: { heat: 0, spins: 0, slips: 0, boosts: 0, spon: 0 } });
   }
   if (rv) G.cars[1].lvl = rv.lvl;
+  /* o.mix: letter k sets the level of car k+1 (g gentle, e easy, m mild, n normal, h hard); it overrides the named rival's level for car 1 */
+  if (o.mix) String(o.mix).split('').forEach(function (ch, k) { if (!MIXLVL[ch]) throw Error('mix: ' + ch + ' is not g, e, m, n or h'); var c = G.cars[k + 1]; if (c && !c.legend) c.lvl = MIXLVL[ch]; });
+  /* o.styles: every driver plays in his own style (ai.js STY); the style only changes the weights of the computer's choices */
+  if (o.styles) G.cars.forEach(function (c) { if (!c.legend && !c.human) c.sty = c.drv; });
   /* grid: pole first. A season lines up by points, everything else by lot */
   var grid = ch && ch.race > 0 ? seasonTable(ch).map(function (r) { return r.i; }) : shuffle(G, G.cars.map(function (c) { return c.i; })), front = def.behind ? -1 : Math.ceil(tot / 2) - 1;
   grid.forEach(function (ci, q) { G.cars[ci].pos = front - Math.floor(q / 2); G.cars[ci].tie = q; G.cars[ci].spot = q % 2; }); G.grid = grid;
@@ -172,7 +178,7 @@ function fullGame(o) {
   if (o.road) { var bag = []; Object.keys(ROADS).forEach(function (r) { for (k = 0; k < ROAD_COPIES; k++) bag.push(r); }); shuffle(G, bag); G.roads = {}; T(G).list.forEach(function (q) { G.roads[q.idx] = bag.pop(); }); }
   if (nl) G.leg = { deck: shuffle(G, LEGEND_CARDS.map(function (x, q) { return q; })), card: null, round: 0 };
   if (e) { var sp = []; SPONSOR.forEach(function (q) { for (k = 0; k < SPONSOR_COPIES; k++) sp.push(q[0]); }); if (ch) ch.rows.forEach(function (r) { r.spon.forEach(function (s) { sp.splice(sp.indexOf(s), 1); }); G.cars[r.i].spon0 = r.spon.slice(); }); G.spon = { deck: shuffle(G, sp), used: [] }; }
-  if (o.garage) { garageOpen(G, o.garage, ch); garageRun(G); } else { if (!e && o.sup !== false) G.cars.forEach(function (c) { if (!c.legend) c.sup = START_UPG.slice(); }); fullDeal(G); }
+  if (o.kit) kitDeal(G, o); else if (o.garage) { garageOpen(G, o.garage, ch); garageRun(G); } else { if (!e && o.sup !== false) G.cars.forEach(function (c) { if (!c.legend) c.sup = START_UPG.slice(); }); fullDeal(G); }
   if (o.lowheat) G.cars.forEach(function (c) { if (c.human) { c.eng -= 2; c.disc.push('H', 'H'); } });   /* campaign twist: you start with 4 heat, 2 heat cards already in the discard */
   return G;
 }
@@ -229,6 +235,19 @@ function garageRun(G) {   /* computer drivers pick at once; stops when a human h
     var up = garageBest(G, last, g.market), low = last.upg.slice().sort(function (a, b) { return garageWorth(G, last, a) - garageWorth(G, last, b); })[0], go = garageWorth(G, last, up) > garageWorth(G, last, low) + 1;
     garageSwap(G, last.i, go ? low : null, up); return;
   }
+}
+
+/* o.kit: the human (car 0) brings exactly these 3 garage cards; every computer car draws 3 from the pile of o.kitSet (regular, advanced, all).
+   Like a garage race: no start cards, no draft. A kit card leaves one copy in the pile. Then the normal deal. */
+function kitDeal(G, o) {
+  var kit = o.kit || [], pile = shuffle(G, garageCards(o.kitSet === 'advanced' || o.kitSet === 'all' ? o.kitSet : 'regular'));
+  if (kit.length !== 3 || kit.some(function (id) { var u = UPG[id]; return !u || u.once || u.start; })) throw Error('kit: 3 garage card ids expected');
+  kit.forEach(function (id) { var q = pile.indexOf(id); if (q >= 0) pile.splice(q, 1); });
+  G.cars.forEach(function (c) {
+    if (c.legend) return;
+    if (c.i === 0) c.upg = kit.slice(); else { c.upg = []; for (var k = 0; k < 3; k++) c.upg.push(pile.pop()); }
+  });
+  G.drafting = false; fullDeal(G);
 }
 
 /* ---- a full turn ---- */

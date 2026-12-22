@@ -10,10 +10,10 @@ function newGame(mode, o) {
   if (mode === 'vs' || mode === 'guided') ai[1 - cfg.role] = lv; else if (mode === 'watch') { ai[0] = lv; ai[1] = lv; }
   else if (mode === 'net') { (cfg.ai || []).forEach((l, i) => ai[i] = l || null); }
   const seed = (UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0);
-  const names = [D.crew[0].name, D.crew[1].name];
+  const names = o.camp && cfg.role ? [D.crew[1].name, D.crew[0].name] : [D.crew[0].name, D.crew[1].name];
   G = FA.newGame(Object.assign({ scenario: sc.id, seed, abil: mode === 'guided' ? [] : abil, names, ai, lad: mode === 'vs' ? (cfg.lad || 0) : 0 }, cfg.tutorial ? TUT_SETUP : {}));
   if (mode === 'guided') { G.script = GUIDED_SCRIPT.slice(); }
-  if (o.camp && typeof campTwist === 'function') campTwist(G, o.camp.twist);
+  if (o.camp) campSetup(G, o.camp);
   UI.mode = mode; UI.seat = mode === 'guided' ? 0 : cfg.role; UI.holder = mode === 'hot' ? -1 : UI.seat; UI.started = true; UI.sel = -1; UI.cof = 0; UI.hint = null; UI.over = null; UI.overShown = false; UI.rrm = [false, false, false, false];
   UI.coach = { level: o.tipsOff ? 'off' : mode === 'guided' ? 'full' : (UI.prefs.guide || 'off'), seen: {}, tip: '', queue: [] }; UI.lastPlace = null; UI.rt = G.mods.real ? { left: 60000, last: 0 } : null;
   const st = $('#start'); if (st) st.hidden = true; closeRS(); try { GX.close(); } catch (e) { } closePass(); hideRecap();

@@ -37,4 +37,4 @@ save goes on at its place.
 ## Win rates (`node campsim.js 100`)
 The player is a sensible beginner: takes the points the screen shows now, looks a little loosely, plans nothing ahead.
 
-TABLE
+Being measured.

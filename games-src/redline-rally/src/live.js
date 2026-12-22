@@ -37,6 +37,7 @@ function drawCar(c, col, X, Y, a, o) {
   if (T1.roof) for (i = 0; i < 6; i++) at(top + 1 + i * 1.6, function () { c.fillStyle = i < 4 ? (i ? '#cfeaf0' : ink) : i === 5 ? mix(hex, '#ffe7a6', .3) : hex; c.beginPath(); c.ellipse(-10, 0, 20 - i * 1.5, 14 - i * .9, 0, 0, 7); c.fill(); });
   else {
     for (i = 0; i < 4; i++) at(top + 1 + i * 1.8, function () { c.strokeStyle = i === 3 ? '#fffdf2' : 'rgba(214,240,240,.85)'; c.lineWidth = 2.4; c.beginPath(); c.ellipse(-6, 0, 11 - i * .6, 9, 0, -1.15, 1.15); c.stroke(); });
+    if (o.empty) return;   /* parked, nobody in it (the stage of the story) */
     at(top + 3, function () { c.fillStyle = mix(hex, '#2a1840', .45); c.beginPath(); c.ellipse(-11, 0, 6, 8, 0, 0, 7); c.fill(); });
     c.save(); c.translate(X, Y - (top + 10) * .72 * k); c.scale(k, k); var hx = Math.cos(a), hy = Math.sin(a), cx = -11 * hx - Math.sin(a) * ln * 24, cy = (-11 * hy + Math.cos(a) * ln * 24) * K;
     c.fillStyle = mix(T1.hel, '#2a1840', .35); c.beginPath(); c.arc(cx, cy, 7.4, 0, 7); c.fill(); c.fillStyle = T1.hel; c.beginPath(); c.arc(cx + .9, cy - .9, 6.4, 0, 7); c.fill(); c.fillStyle = hex; c.save(); c.translate(cx, cy); c.rotate(Math.atan2(hy * K, hx)); c.fillRect(-6, -1.4, 11, 2.8); c.restore();

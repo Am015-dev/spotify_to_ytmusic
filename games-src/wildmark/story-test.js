@@ -1,9 +1,9 @@
 // Every scene of the journey at both of the owner's sizes: node story-test.js. No line cut, letters big enough, everybody who speaks is on the stage, words under 60 KB.
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), D = require('./journey-story.json'), C = require('./campaign.json').chapters;
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), D = require('./journey-story.json'), C = require('./campaign.json').chapters, { EXE } = require('./smoke.js');
 let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('  FAIL ' + m); } };
 ok(fs.statSync(path.join(__dirname, 'journey-story.json')).size < 60000, 'words over 60 KB'); ok(C.map(c => c.id).join() === Object.keys(D.stops).join(), 'stops and scenes differ');
 (async () => {
-  const b = await chromium.launch(); await Promise.all([[402, 724, 14], [2048, 1146, 16]].map(async ([w, h, min]) => {
+  const b = await chromium.launch(EXE); await Promise.all([[402, 724, 14], [2048, 1146, 16]].map(async ([w, h, min]) => {
     const p = await (await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' })).newPage(); p.on('pageerror', e => ok(false, w + ' ' + e.message)); p.on('console', m => { if (m.type() === 'error' && /story/.test(m.text())) ok(false, w + ' ' + m.text()); });
     await p.goto('file://' + path.join(__dirname, 'wildmark.html')); await p.waitForFunction(() => window.GXStory && window.GXC);
     const list = Object.keys(D.scenes).map(s => [s, '', '']).concat(...C.map(c => ['before', 'won', 'lost'].map(f => [c.id, f, '']).concat(['close', 'big'].filter(k => D.stops[c.id][k]).map(k => [c.id, 'won', k]))));
