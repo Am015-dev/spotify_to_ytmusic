@@ -70,7 +70,7 @@ const crewN=()=>XCREW[G.crew.k].n,crewUp=()=>!!(G.crew&&!G.crew.dead),crewIs=k=>
 const handN=()=>G.hand==='crew'&&G.crew?'The '+crewN():'Friday';
 const hand=()=>G.hand==='crew'&&crewUp()?G.crew:G.fri;
 function crewWound(n,why){const c=G.crew;if(!crewUp()||!XCREW[c.k].die||n<=0)return;c.w+=n;if(c.w>=XCREW[c.k].die){c.dead=true;lg(`The ${crewN()} is killed${why?' ('+why+')':''}. The others carry on.`,'bad')}else lg(`The ${crewN()} takes ${n} wound${n>1?'s':''}${why?' ('+why+')':''}.`,'bad')}
-const crewWx=(n,why)=>{if(crewUp()&&XCREW[G.crew.k].wx)crewWound(n,why)};
+const crewWx=(n,why)=>{boyWx(n,why);if(crewUp()&&XCREW[G.crew.k].wx)crewWound(n,why)};
 // ---------- traits and secrets ----------
 const tr=(c,k)=>!!c&&c.tr===k&&!c.dead,trOf=k=>G.chars.find(c=>tr(c,k)),sec=c=>c&&c.sec?XSECRETS[c.sec]:null;
 function secEnd(c,how){if(!c.sec)return;lg(`${c.nm}: “${XSECRETS[c.sec].n}” is over${how?': '+how:''}.`,'good');c.sec=null}
@@ -81,7 +81,7 @@ const skillsOf=c=>CHARS[c.k].skills.concat(c.tr&&XTRAITS[c.tr].sk?[XTRAITS[c.tr]
 function xSetup(o){const X1=G.x;
  if(X1.spy)for(let i=0;i<3;i++)G.own.push({k:'d_spy',fut:false});
  if(X1.beach)G.beach=Object.keys(XBEACH).flatMap(k=>Array(XBEACH[k].cp).fill(k));
- if(X1.garden)G.herb=G.pen=0;
+ if(X1.garden)G.herb=G.pen=0;if(X1.boy)G.boy=0;
  if(X1.crew){G.crew={k:X1.crew,w:0,dead:false};if(X1.crew==='quarter')for(const i of G.items)i.uses=4}
  if(X1.traits){const l=shuffle(Object.keys(XTRAITS));G.chars.forEach((c,i)=>{c.tr=l[i];if(c.tr==='elder')c.trN=2;if(c.tr==='bull')G.camp.pal+=1;if(c.tr==='moaner')G.morale=-2;lg(`${c.nm}: ${XTRAITS[c.tr].n}. ${XTRAITS[c.tr].x} ${XTRAITS[c.tr].y}`)})}
  if(X1.secrets){const l=shuffle(Object.keys(XSECRETS));G.chars.forEach(c=>{const i=l.findIndex(k=>!XSECRETS[k].own||CHARS[c.k].inv);c.sec=l.splice(i,1)[0]})}}

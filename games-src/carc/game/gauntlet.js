@@ -1,6 +1,6 @@
 // headless computer-vs-computer games: node gauntlet.js N np [river,ic,tb] [levels e.g. normal,hard]; env SEED
 const fs=require('fs'),vm=require('vm');const D=__dirname+'/src/';
-const src=['data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},newGame,setSeed,sideToAct,validMoves,performMove,aiMove,checkInvariants,UI,tilesLeft};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},newGame,setSeed,sideToAct,validMoves,performMove,aiMove,checkInvariants,UI,tilesLeft};';
 const N=+process.argv[2]||10,np=+process.argv[3]||2,exl=(process.argv[4]||'').split(',').filter(x=>x&&x!=='base');const ex={};for(const e of exl)ex[e]=true;
 const lvs=(process.argv[5]||'').split(',').filter(Boolean);
 let errs=0,viol={},wins={},turns=0,scores=[],t0=Date.now(),stalls=0,disc=0,bonus=0,figsLeft=0,margins=0;const parts={};

@@ -1,8 +1,8 @@
 # Perch & Plume: story
 
 All the lines live in two data files.
-- `src/story.js` (`STORY`) holds the tutorial prologue, the guide's reactions, the Quick game intro and result lines, Story loss lines and bosses' last words.
-- `campaign.json` (made by `gen-campaign.py`) holds the Story chapter intros and win outros, which the shared campaign kit shows.
+- `src/story.js` (`STORY`) holds the tutorial prologue, the guide's reactions, the Quick game intro and result lines.
+- `journey-story.json` holds the journey, which the shared stage shows.
 
 Every name is original.
 
@@ -27,10 +27,7 @@ Every name is original.
   5. The evening count: goals, final scoring, and the race against Pip.
 
   The climax is the count: the totals count up and Ottilie reacts to a win or a loss.
-- **Act 1, Spring in the Larchwood (c1-c3).** You learn the woods with Pip, then face Corvin's egg hoard.
-- **Act 2, Summer on the Saltmarsh (c4-c7).** Mags and Tobias at the reed beds, a lean season, then Delphine's fish run.
-- **Act 3, Autumn on the High Meadows (c8-c10).** Corvin again on the windy heath, the Rival Flock, then the County Notebook against Lord Quill.
 
-Each chapter opens with an intro scene: a portrait and 2-3 lines saying who you face, what is at stake and the twist rule. A win plays its outro, which leads to the map and the next chapter. A loss shows that chapter's loss line from the speaker on the result screen. Bosses speak in their intro (before) and in their outro or the result line (after, win or loss).
+The journey (Story on the title) has its own words and people: `JOURNEY.md`, `journey-story.json`.
 
 Quick game: a one-line flavour toast at the start and a result line in the game's voice (win, loss or tie).
