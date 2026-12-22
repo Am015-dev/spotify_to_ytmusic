@@ -3,7 +3,7 @@
 const WH = require('./src/engine.js'), AI = require('./src/ai.js'), fs = require('fs');
 const N = +process.argv[2] || (process.env.QUICK ? 2 : 12);
 function play(levels, seed, solo) {
-  const G = WH.newGame({ players: levels.length, seed, seats: levels.map(a => ({ ai: a })), solo, map: 'ABCD'[seed % 4] });
+  const G = WH.newGame({ players: levels.length, seed, seats: levels.map(a => ({ ai: a })), solo, map: 'ABCDEFGHIJ'[seed % 10] });
   let s = 0; while (!G.over && s++ < 40000) WH.apply(G, AI.choose(G, levels[WH.toMove(G)]));
   return G;
 }

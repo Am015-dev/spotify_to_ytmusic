@@ -107,7 +107,8 @@ def one(a,card):
     return (cost(a['cost'],card)+' to '+low(s).replace('+','get +',1) if a['cost'] else low(s)).rstrip('.')
 def vp(card):
     v=card.get('vp')
-    if not v or not isinstance(v,dict): return ''
+    if not v: return ''
+    if not isinstance(v,dict): return 'Costs you %d point at the end.'%-v if v<0 else 'Worth %d point%s.'%(v,'' if v==1 else 's')
     if v['per']=='res':
         k=card['res'];return '1 point per %s here.'%k if v.get('every',1)==1 else '1 point per %d %s here.'%(v['every'],k if k=='science' else k+'s')
     if v['per']=='adjOcean': return '1 point per ocean next to it.'
@@ -118,7 +119,7 @@ def sentence(x):
     t=[ops(x.get('play',[]),x)]+[eff(e,x) for e in x.get('effect',[])]
     if x.get('action'): t.append('Action: '+', or '.join(one(a,x) for a in x['action'])+'.')
     t.append(vp(x));s=' '.join(p for p in t if p)
-    return s or 'Worth %d point%s at the end.'%(x['vp'],'' if x['vp']==1 else 's')
+    return s
 if __name__=='__main__':
     for x in c: x['text']=sentence(x)
     json.dump(c,open(P,'w',encoding='utf-8'),indent=1,ensure_ascii=False)

@@ -50,3 +50,16 @@ the hand; roll-race ties; custard most / fewest and the 2-diner exception; custa
 
 ## Variants
 None are implemented: the base deck in our reference has no optional rules.
+
+## The two printed variants, no head starts (22 Dec 2026)
+Source kind: the printed rule sheet as a public PDF, and two public rules summaries.
+| Published | Ours before | Ours now |
+|---|---|---|
+| Variant: hands pass left in rounds 1 and 3, right in round 2 | missing | switch in the setup, off (it changes the basic game) |
+| Variant for two: three hands of 9, the third face down between the diners; in turn one diner draws its top card, plays one card for himself and one for the third table; then the two swap hands | missing | switch in the setup when two diners play, off |
+| Everybody starts equal | story rivals had extra custard, extra points or an extra roll icon | gone; those chapters use a favourite dish, longer thinking or a stronger rival |
+Ours, because the sheet does not say it: the third table counts in the roll and custard races like a third diner (so the fewest cups lose 6), never uses
+Twin Sticks and cannot win; who controls it first is drawn. The third table is not offered online.
+500 computer games each: other way in round 2: none stuck, 35.5 points; third table: none stuck, 44.9 points for a diner, 27.6 for the third table, wins 244 to 256.
+Changed chapters, a normal player wins: c7 49 %, c11 48 %, c12 88 %; against the hard rivals of c10, c14 and c15 under 10 % (few games), a hard player about half.
+Test: `node game/variant-test.js [games]`.

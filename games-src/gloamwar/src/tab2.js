@@ -430,7 +430,7 @@ T2.line = function () {
   if (P === 'roll') return 'Roll your dice: tap the tray';
   if (P === 'round') { var R0 = SIMPLE.roundNow && SIMPLE.roundNow(), L0 = R0 && R0.B; if (L0 && L0.takenA != null) { var ia = R0.as === me, ml = ia ? L0.takenA : L0.takenD, tl = ia ? L0.takenD : L0.takenA;   /* review 11: a battle always says how it went */
       return (tl > ml ? 'You won the round: ' : tl < ml ? 'You lost the round: ' : 'Even round: ') + 'they lost ' + (tl ? T2.num(tl) : 'none') + ', you ' + (ml ? T2.num(ml) : 'none'); } return 'Battle over: tap the battle dice'; }
-  if (P === 'hunt') { var H = SIMPLE.hunt && SIMPLE.hunt.e; return H && H.hits ? 'The Watch found the relic: tap its dice' : 'The Watch missed the relic: tap its dice'; }
+  if (P === 'hunt') { var H = SIMPLE.hunt && SIMPLE.hunt.e; if (H && H.road) return T2.bagHeld() ? 'One step up the road: draw a tile' : 'The Furnace Road'; return H && H.hits ? 'The Watch found the relic: tap its dice' : 'The Watch missed the relic: tap its dice'; }
   if (!T2.myTurn()) {
     return rv + ' is acting';
   }
@@ -458,7 +458,7 @@ T2.line = function () {
     return tg.die ? 'Tap a glowing place, or tap Done' : 'Tap a glowing place to finish the move';
   }
   if (G.phase === 'company') return tg.road ? 'Tap the road track to enter the Furnace Road' : Object.keys(tg.r).length ? 'Tap the relic to walk, or a city to rest' : 'Tap the relic to start this turn';
-  if (G.phase === 'hunt') return T2.huntN() ? 'Drag more Watch dice in, or tap Done' : 'Put Watch dice in the Watch box';
+  if (G.phase === 'hunt') return 'Tap a die to send it on the hunt';
   if (T2.lamp) return true ? 'Tap the face a die turns to' : '';
   var hg = G.scn && G.scn.goal && G.scn.goal.k === 'hold' ? G.scn.goal.rids || [] : [];
   if (T2.from && hg.indexOf(T2.from) >= 0 && REG[T2.from] && !REG[T2.from].set) return 'Careful: leaving this goal town can lose the chapter';   // review 11: warn before the hold is lost
@@ -726,7 +726,7 @@ T2.figs = function (side, a, dead, flip) {   // one figure per troop, the fallen
   return '<svg class="bfigs" viewBox="0 0 ' + W + ' ' + (n > 5 ? 144 : 88) + '" aria-hidden="true">' + h + '</svg>' + (P.length > max ? '<i class="bmore">and ' + (P.length - max) + ' more</i>' : '');
 };
 T2.BSAY = { cont: function (B, o) { return 'Wins ' + o + ' in 100 from here'; }, cease: function () { return 'Your army stays where it is'; }, stand: function () { return 'Another round in the open'; }, walls: function () { return 'Then only a 6 hits you'; }, field: function () { return 'They hit on 5 or 6'; }, extend: function () { return 'One cataphract steps down for it'; }, stop: function () { return 'The city stays shut in'; }, stay: function () { return 'Your army keeps its place'; },
-  adv: function (B) { var v = VP[REG[B.to].set]; return inAt(G, B.to) ? 'Shut them in behind their walls' : v && controller(G, B.to) !== T2.me() ? 'Take it: ' + v + (v === 1 ? ' point' : ' points') : 'Your army moves there'; } };
+  adv: function (B) { var v = VP[REG[B.to].set], e = B.from !== B.to && REG[B.from].set && controller(G, B.from) === T2.me() ? '. ' + rn(B.from) + ' is left empty' : ''; var ia = inAt(G, B.to); return (ia && armySide(ia) !== T2.me() ? 'Shut them in behind their walls' : ia ? 'Join your garrison there' : v && controller(G, B.to) !== T2.me() ? 'Take it: ' + v + (v === 1 ? ' point' : ' points') : 'Your army moves there') + e; } };
 T2.BWORD = { cont: 'Press on', cease: 'Call it off', stand: 'Stand', walls: 'Behind the walls', field: 'Fight in the open', extend: 'Storm again', stop: 'Hold the siege', stay: 'Stay outside', adv: 'March in' };
 T2.scene = function (el, B0, R) {
   var B = window.PH && PH.on && !(window.FG && FG.on()) ? T2.sceneB(B0, R) : null, me = T2.me(); if (!B || B.as !== me && B.ds !== me || G.win && !DIR.cur || !DIR.on()) { T2.bs = null; return false; }
@@ -736,17 +736,18 @@ T2.scene = function (el, B0, R) {
   if (!S || S.to !== B.to) S = T2.bs = { to: B.to, A: cp(ar.att), D: cp(ar.def) };
   if (R && !hold && S.rk !== rk) { S.rk = rk; if (window.DIR && DIR.bprev || !S.A) { S.A = cp(ar.att); S.D = cp(ar.def); } } else if (ask || hold) { S.A = cp(ar.att); S.D = cp(ar.def); }
   var done = R && !hold && !(window.DIR && DIR.bprev), fa = done ? L.takenA || 0 : 0, fd = done ? L.takenD || 0 : 0, r = REG[B.to], own = controller(G, B.to), v = VP[r.set], wall = r.set && r.set !== 'town' && (own === B.ds || B.siege);
-  var p = null, ok = units(S.A) && units(S.D) && units(ar.att) && units(ar.def) && !(ask && B.stage === 'advance'); if (ok && (ask || hold)) { var pk = G.log.length + B.stage + units(ar.att) + units(ar.def); if (S.pk !== pk) { S.pk = pk; S.p = Math.round(WAR.here(G, B).p * 100); } p = B.as === me ? S.p : 100 - S.p; }
+  var p = null, ok = units(S.A) && units(S.D) && units(ar.att) && units(ar.def) && !(ask && /^(advance|cas)$/.test(B.stage)); if (ok && (ask || hold)) { var pk = G.log.length + B.stage + units(ar.att) + units(ar.def); if (S.pk !== pk) { S.pk = pk; S.p = Math.round(WAR.here(G, B).p * 100); } p = Math.max(1, Math.min(99, B.as === me ? S.p : 100 - S.p)); }
   var army = function (side, a, dead, att) { var n = units(a), ns = natsIn(a).map(function (x) { return NATIONS[x].short; }).join(', '); return '<div class="bs ' + (att ? 'l' : 'rt') + ' ' + side.toLowerCase() + '"><p><b>' + (side === me ? 'You' : T2.rival()) + '</b> <em>' + (att ? 'attack' : B.siege || shut ? 'behind the walls' : 'defend') + '</em></p><div class="bfield' + (wall && !att ? ' wall' + (B.siege || shut ? ' in' : '') : '') + '">' + T2.figs(side, a, dead, !att) + '</div><p class="bn"><strong>' + Math.max(0, n - dead) + '</strong> ' + (n - dead === 1 ? 'troop' : 'troops') + (dead ? ' <u>' + dead + ' fell</u>' : '') + '<small>' + T2.esc(ns) + '</small></p></div>'; };
   var row = function (x, side) { var hits = x.r.filter(function (q) { return q !== 1 && q >= x.need; }).length; return '<b class="bwho">' + (side === me ? 'You' : T2.rival()) + ' <em>' + x.need + (x.need < 6 ? ' or 6 hits' : ' hits').replace('5 or 6', 'or 6') + '</em></b><span class="bdd">' + x.r.map(function (q, k) { return T2.pips(q, (side === 'D' ? 'd' : 'g') + (q !== 1 && q >= x.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('') + '</span><span class="bhits">' + (hits ? hits + (hits === 1 ? ' hit' : ' hits') : 'No hit') + '</span>'; };
   var mid = B.stage === 'advance' ? '<p class="bwait big">' + (shut ? 'They fell back behind the walls. ' + units(G.IN[B.to]) + (units(G.IN[B.to]) === 1 ? ' troop holds' : ' troops hold') + ' out.' : B.as === me ? 'The field is yours.' : 'The field is theirs.') + '</p>' : L ? '<div class="bdr a">' + row(L.ra, B.as) + '</div><div class="bdr d">' + row(L.rd, B.ds) + '</div>' : '<p class="bwait">Each troop throws a die, five at most.' + (wall && !B.sortie ? ' The walls help: ' + (B.siege || r.set === 'strong' ? B.siege ? 'the attacker needs a 6.' : 'the defender can fall back behind them.' : 'the attacker needs a 6 at first.') : ' 5 or 6 hits.') + '</p>';
-  var odds = p == null ? '' : '<p class="bodds">' + (B.siege ? (B.as === me ? 'This storm takes it ' + S.p : 'This storm breaks in ' + S.p) : 'You win ' + p) + ' in 100</p>', tg = T2.tg || {}, act = [], cs = '';
+  var odds = p == null ? '' : '<p class="bodds">' + (B.siege ? (B.as === me ? 'This storm takes it ' + p : 'This storm breaks in ' + (100 - p)) : 'You win ' + p) + ' in 100</p>', tg = T2.tg || {}, act = [], cs = '';
   if (ask) {
     Object.keys(tg.card || {}).forEach(function (c) { var i = window.CARDART && CARDART[c] && CARDIMG[CARDART[c]]; cs += '<button type="button" class="bcd" data-bc="' + c + '"><i' + (i ? ' style="background-image:url(' + i + ')"' : '') + '></i><b>' + T2.esc(CARD[c].cb.t) + '</b><em>' + T2.esc(CARD[c].cb.text) + '</em></button>'; });
     (tg.btok || []).forEach(function (o) { var t = o.m.t; act.push({ t: T2.BWORD[t] || o.w, s: T2.BSAY[t] ? T2.BSAY[t](B, p) : o.s || '', go: function () { T2.play(o.m); }, gold: /^(cont|adv|extend)$/.test(t) }); });
     if (tg.bdice) act.push({ t: tg.bdice.cont ? 'Go on' : 'Throw your dice', s: cs ? 'Without a card' : '', gold: 1, go: function () { if (tg.bdice.cont) SIMPLE.act('cont'); else T2.play(tg.bdice.m); } });
     if (B.stage === 'retreat' && Object.keys(tg.r || {}).length) cs += '<p class="bret">Or tap a lit place on the map to fall back to it.</p>';
   } else if (hold) act.push({ t: 'Throw your dice', s: '', gold: 1 });
+  else if (SIMPLE.pending === 'round' && !DIR.busy()) { act.push({ t: 'Go on', s: '', gold: 1, go: function () { SIMPLE.act('cont'); } }); var R0 = SIMPLE.round; clearTimeout(T2.goT); T2.goT = setTimeout(function () { if (SIMPLE.pending === 'round' && SIMPLE.round === R0 && !DIR.busy()) SIMPLE.act('cont'); }, 1500); }   // both rolls were shown already: the scene closes by itself
   var side = ask && B.stage === 'retreat' && Object.keys(tg.r || {}).length, h = '<div class="bscene' + (L ? ' rolled' : '') + '"><header><b>' + T2.esc(rn(B.to)) + '</b>' + (v ? '<span>' + (own === me ? 'your ' : '') + v + (v === 1 ? ' point' : ' points') + (own === me ? ' at stake' : ' to win') + '</span>' : '') + '<em>Round ' + Math.max(1, L ? L.round : (B.round || 0) + (hold ? 0 : 1)) + '</em></header>' + army(B.as, S.A, fa, 1) + '<div class="bmid" id="t2bdice">' + odds + mid + '</div>' + army(B.ds, S.D, fd, 0)
     + (cs ? '<div class="bcds">' + cs + '</div>' : '') + (act.length ? '<div class="bact">' + act.map(function (x, k) { return '<button type="button" class="bbt' + (x.gold ? ' gold' : '') + '" data-ba="' + k + '"><b>' + T2.esc(x.t) + '</b>' + (x.s ? '<em>' + T2.esc(x.s) + '</em>' : '') + '</button>'; }).join('') + '</div>' : '') + '</div>';
   document.body.classList.toggle('bsc', true); el.classList.add('on'); el.classList.remove('hunt', 'fresh'); el.classList.toggle('side', !!side); if (!R || hold) el.classList.remove('dirb', 'b1', 'b2', 'b3', 'b4');
@@ -848,7 +849,7 @@ T2.zoom = function (html, onPlay) {
   T2.zoomClose(); var z = document.createElement('div'); z.id = 't2zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Card');
   z.innerHTML = '<div class="zc' + (onPlay ? ' play' : '') + '">' + html + '</div><button type="button" class="zx" aria-label="Close">&times;</button>';
   document.body.appendChild(z);
-  z.onclick = function (ev) { var c = ev.target.closest('.zc'); if (c && onPlay) { onPlay(); return; } if (!c || ev.target.closest('.zx')) T2.zoomClose(); };
+  z.onclick = function (ev) { var c = ev.target.closest('.zc'); if (c && onPlay) { onPlay(); return; } if (!c || ev.target.closest('.zx')) { if (window.PH) PH.zx = PH.st; T2.zoomClose(); } };
 };
 T2.zoomClose = function () { var z = document.getElementById('t2zoom'); if (z) z.remove(); };
 T2.cardZoom = function (cid) {

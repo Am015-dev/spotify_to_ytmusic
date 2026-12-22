@@ -94,6 +94,8 @@ Status before this pass: 8 wrong/missing (6 core). After: 0 wrong, 0 missing cor
 - Splits are three sizes, not any split: keeps the table to one row of up to three tokens (TABLETOP-SPEC: no overlays, one line).
 - No rearguard at the moment of attack and no partial advance: both would need a second split step inside the battle; march part away first.
 - No online or hot-seat play.
+- The short war (default since 22 Dec) starts in the middle of the war from our own positions (`WARS` in data.js). The rules are the full rules, no turn limit. Said on the rules page.
+- The long war ends after round 10 and the side nearer to its goals wins: our rule, not the original's. Said on the rules page.
 
 ## UI impact
 - New tray tokens: loss tokens beside the battle (up to 3, only when the army has both Skutatoi and Cataphracts) and split tokens (pips = figures that march, up to 3) after a march target is tapped. One prompt line each ("Hits! Choose which of your troops fall", "How many march? Tap a token").

@@ -15,8 +15,8 @@ function warStory(G, me) {   // {lines: at most five things that really happened
     switch (e.k) {
       case 'capture': return (e.s === 'D' ? 'The Empire took ' : 'The Court took ') + nm(e.rid) + (e.v ? ', ' + e.v + (e.v === 1 ? ' point.' : ' points.') : '.'); case 'death': return CHARS[e.c].short + (e.w === 'hunt' ? ' fell so that the relic could go on.' : ' fell' + (e.w === 'battle' ? ' in battle.' : '.')); case 'taint': return 'The Watch found the relic: ' + e.n + ' corruption, ' + e.to + ' of ' + TAINT_MAX + '.';
       case 'war': return NATIONS[e.n].n.replace(/^The /, '').replace(/^/, 'The ') + ' went to war.'; case 'hero': return CHARS[e.c].n.replace(/,.*/, '') + (e.c === 'queen' ? ' was crowned in ' : ' rose again at ') + nm(e.rid) + '.'; case 'minion': return CHARS[e.c].n.replace(/^The /, 'The ') + ' entered the war.'; case 'road': return 'The relic set foot on the Furnace Road.';
-    } return ''; }, seen = {}, L = T.map(function (e) { return { t: e.t, x: say(e), w: Math.abs(e.d) + (base[e.k] || 0), d: e.d }; }).filter(function (l) { if (!l.x || seen[l.x]) return false; seen[l.x] = 1; return true; });
-  var top = L.slice().sort(function (a, b) { return b.w - a.w; }).slice(0, 5), sg = G.win && G.win.side === 'G' ? -1 : 1, key = L.slice().sort(function (a, b) { return b.d * sg - a.d * sg; })[0];
+    } return ''; }, seen = {}, L = T.map(function (e) { return { t: e.t, k: e.k, x: say(e), w: Math.abs(e.d) + (base[e.k] || 0), d: e.d }; }).filter(function (l) { if (!l.x || seen[l.x]) return false; seen[l.x] = 1; return true; });
+  var top = L.slice().sort(function (a, b) { return b.w - a.w; }).slice(0, 5), sg = G.win && G.win.side === 'G' ? -1 : 1, key = L.filter(function (l) { return l.k !== 'death' && l.k !== 'war'; }).sort(function (a, b) { return b.d * sg - a.d * sg; })[0];
   return { lines: L.filter(function (l) { return top.indexOf(l) >= 0; }), key: key && key.d * sg > 0 ? key : null };
 }
 

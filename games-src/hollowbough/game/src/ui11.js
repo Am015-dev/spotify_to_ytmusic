@@ -71,7 +71,7 @@ function hlpPhase() {
     const p = G.players[a];
     if (mm.some(m => m.type === 'prepare')) return 'prepare';
     if (availW(p) > 0) return 'turn';
-    return mm.some(m => m.type === 'pass') ? 'lastCall' : null;
+    return p.season >= 3 && mm.some(m => m.type === 'pass') ? 'lastCall' : null;
   } catch (e) { return null; }
 }
 // ---------------------------------------------------------------- the bulb: the helper's move, where it is on the board, and why (<= 15 words)

@@ -4,7 +4,9 @@
 //   KK.moves(G, seat) -> [{pick:[i] | [i,j], ids:[cardId..], label}]   (indexes into G.players[seat].hand)
 //   KK.apply(G, seat, move) -> {ok:true} | {ok:false, error}           (stores the hidden pick; resolves when all seats have picked)
 //   KK.stripView(G, seat) / KK.score(G) / KK.pending(G) / KK.checkInvariants(G)
-// Cards are instance ids 0..107, type via KK.cardKey(id). Hands pass to seat (i+1) % np ("left").
+// Cards are instance ids 0..107, type via KK.cardKey(id). Hands pass to KK.nextSeat(G, i): seat i+1 ("left"); to the right in round 2 with the printed variant alt.
+// Printed variant for two (dummy): seat 2 is a third table without a diner. Its 9 cards lie in G.pile; the controller G.ctl (changes every turn)
+// draws the top one into his hand and plays one card for himself and one for the third table (move.give); then the two diners swap hands.
 (function (g) {
 'use strict';
 const KK = g.KK = g.KK || {};
@@ -71,7 +73,7 @@ function tableCounts(table) {
 // round scores for every seat from the tables
 function roundScores(G) {
   const cs = G.players.map(p => tableCounts(p.table));
-  const mk = makiPoints(cs.map((c, i) => c.icons + (G.tw && G.tw.id === 'roll-banner' && i === 1 && c.icons > 0 ? G.tw.param : 0)));
+  const mk = makiPoints(cs.map(c => c.icons));
   return cs.map((c, i) => {
     const o = { maki: mk[i], tempura: Math.floor(c.tempura / 2) * DATA.tempuraPair, sashimi: Math.floor(c.sashimi / 3) * DATA.sashimiSet, dumpling: dumplingPts(c.dumpling), nigiri: c.nigiri, wasabi: c.wasabiBonus };
     o.total = o.maki + o.tempura + o.sashimi + o.dumpling + o.nigiri + o.wasabi;
@@ -83,17 +85,19 @@ function roundScores(G) {
 // ---------- setup ----------
 function newGame(o) {
   o = o || {};
-  const np = Math.max(2, Math.min(5, (o.players | 0) || 2));
+  const dummy = !!o.dummy && (o.players | 0) === 2, np = dummy ? 3 : Math.max(2, Math.min(5, (o.players | 0) || 2));
   const seed = (o.seed === undefined ? Date.now() : o.seed) | 0;
   const G = { v: 1, np, seed, rng: seed, round: 1, turn: 1, hand: DATA.handSize[np], phase: 'pick', deck: [], discard: [], players: [], hist: [], rs: [], log: [], logN: 0, events: [], evN: 0, used: {}, winner: -1, winners: [], winText: '', final: null };
+  if (o.alt) G.alt = 1;
+  if (dummy) { G.dummy = 1; G.pile = []; G.ctl = rnd(G, 2); }
   if (o.deals) { G.deals = clone(o.deals); G.len = Math.min(DATA.rounds, G.deals.length); }   // first game only: chosen dishes, one [hand per seat] per round
   for (let i = 0; i < np; i++) G.players.push({ seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, hand: [], table: [], pud: [], pick: null, picked: false, mem: [] });
+  if (dummy) Object.assign(G.players[2], { name: 'Third', ai: null, dummy: 1 });
   for (let i = 0; i < NCARDS; i++) G.deck.push(i);
   shuffle(G, G.deck);
-  lg(G, 'A new meal begins: ' + np + ' diners, 3 rounds.');
+  lg(G, 'A new meal begins: ' + (dummy ? '2 diners and a third table' : np + ' diners') + ', 3 rounds.');
   deal(G);
-  // story-mode twists (campaign only): custard-head-start / roll-banner / boss-head-start apply to the boss seat (seat 1)
-  if (o.twist && o.twist.id) { G.tw = { id: o.twist.id, param: +o.twist.param || 0 }; if (G.tw.id === 'custard-head-start') for (let n = 0; n < G.tw.param; n++) { const i = G.deck.findIndex(c => key(c) === 'pudding'); if (i >= 0) G.players[1].pud.push(G.deck.splice(i, 1)[0]); } }
+  if (o.twist && o.twist.id) G.tw = { id: o.twist.id, param: +o.twist.param || 0 };   // story only: a playing style of the rival, never points or cards
   return G;
 }
 function deal(G) {
@@ -102,26 +106,36 @@ function deal(G) {
   const H = G.hand, take = k => G.deck.splice(G.deck.findIndex(id => key(id) === k), 1)[0];
   for (const p of G.players) { p.hand = set ? shuffle(G, set[p.seat].map(take)) : G.deck.splice(G.deck.length - H, H); p.table = []; p.pick = null; p.picked = false; p.mem = [{ turn: 1, hand: p.hand.slice().sort((a, b) => a - b) }]; }
   G.turn = 1; G.hist = []; G.phase = 'pick';
+  if (G.dummy) { const d = G.players[2]; G.pile = d.hand; d.hand = []; d.mem = []; ctlDraw(G); }
   ev(G, { t: 'deal', round: G.round, size: H });
   lg(G, 'Round ' + G.round + ': everyone is dealt ' + H + ' cards.');
 }
 
+// who gets my hand, and whose hand comes to me
+const dirOf = G => G.alt && G.round === 2 ? -1 : 1;
+const nextSeat = (G, s) => G.dummy ? 1 - s : (s + dirOf(G) + G.np) % G.np;
+const prevSeat = (G, s) => G.dummy ? 1 - s : (s - dirOf(G) + G.np) % G.np;
+// the controller of the third table draws the top card of its pile
+function ctlDraw(G) { if (!G.pile.length) return; const p = G.players[G.ctl]; p.hand.push(G.pile.pop()); lg(G, p.name + (p.name === 'You' ? ' draw' : ' draws') + ' a card from the third table and will serve it one.'); ev(G, { t: 'ctl', seat: G.ctl }); }
+const isCtl = (G, seat) => !!G.dummy && G.phase === 'pick' && G.ctl === seat;
 // ---------- moves ----------
 const hasChop = p => p.table.some(e => key(e.id) === 'chop');
 function moves(G, seat) {
   if (!G || G.phase !== 'pick' || !Number.isInteger(seat) || seat < 0 || seat >= G.np) return [];
-  const p = G.players[seat]; if (p.picked || !p.hand.length) return [];
+  const p = G.players[seat]; if (p.dummy || p.picked || !p.hand.length) return [];
   const out = [], h = p.hand;
   for (let i = 0; i < h.length; i++) out.push({ pick: [i], ids: [h[i]], label: 'Take ' + cname(h[i]) });
   if (h.length >= 2 && hasChop(p)) for (let i = 0; i < h.length; i++) for (let j = i + 1; j < h.length; j++) out.push({ pick: [i, j], ids: [h[i], h[j]], label: 'Twin Sticks: take ' + cname(h[i]) + ' and ' + cname(h[j]) });
+  if (isCtl(G, seat)) { const o2 = []; for (const m of out) for (let g = 0; g < h.length; g++) if (!m.pick.includes(g)) o2.push(Object.assign({}, m, { give: g, label: m.label + ', the third table gets ' + cname(h[g]) })); return o2; }
   return out;
 }
-function pending(G) { return G.phase !== 'pick' ? [] : G.players.filter(p => !p.picked).map(p => p.seat); }
+function pending(G) { return G.phase !== 'pick' ? [] : G.players.filter(p => !p.picked && !p.dummy).map(p => p.seat); }
 
 function apply(G, seat, move) {
   if (!G || G.phase !== 'pick') return { ok: false, error: 'the game is not waiting for picks' };
   if (!Number.isInteger(seat) || seat < 0 || seat >= G.np) return { ok: false, error: 'bad seat' };
   const p = G.players[seat];
+  if (p.dummy) return { ok: false, error: 'nobody sits there' };
   if (p.picked) return { ok: false, error: 'seat already picked' };
   const pk = move && move.pick;
   if (!Array.isArray(pk) || pk.length < 1 || pk.length > 2) return { ok: false, error: 'bad pick' };
@@ -131,10 +145,13 @@ function apply(G, seat, move) {
     if (!hasChop(p)) return { ok: false, error: 'no Twin Sticks on the table' };
     if (p.hand.length < 2) return { ok: false, error: 'need two cards' };
   }
+  const gv = move.give;
+  if (isCtl(G, seat) ? !Number.isInteger(gv) || gv < 0 || gv >= p.hand.length || pk.includes(gv) : gv != null) return { ok: false, error: isCtl(G, seat) ? 'the third table needs one card too' : 'no third table to serve' };
   G.events = [];
   p.pick = pk.map(i => p.hand[i]); p.picked = true;
+  if (gv != null) G.players[2].pick = [p.hand[gv]];
   ev(G, { t: 'picked', seat });
-  if (G.players.every(q => q.picked)) resolve(G);
+  if (G.players.every(q => q.picked || q.dummy)) resolve(G);
   return { ok: true };
 }
 
@@ -154,12 +171,13 @@ function place(p, id) {
   p.table.push(e); return e;
 }
 function resolve(G) {
-  const np = G.np, picks = [];
+  const picks = [];
   for (const p of G.players) {
+    if (p.dummy) G.players[G.ctl].hand.splice(G.players[G.ctl].hand.indexOf(p.pick[0]), 1);   // the card its controller chose for it
     const used = p.pick.length === 2; let chopId = -1;
     if (used) { const ci = p.table.findIndex(e => key(e.id) === 'chop'); chopId = p.table[ci].id; p.table.splice(ci, 1); }
     const ids = orderPick(p.pick), cards = [];
-    for (const id of ids) { p.hand.splice(p.hand.indexOf(id), 1); const e = place(p, id); cards.push({ id, key: key(id), w: e.w }); use(G, 'take_' + key(id)); if (e.w >= 0) use(G, 'wasabiNigiri'); }
+    for (const id of ids) { if (!p.dummy) p.hand.splice(p.hand.indexOf(id), 1); const e = place(p, id); cards.push({ id, key: key(id), w: e.w }); use(G, 'take_' + key(id)); if (e.w >= 0) use(G, 'wasabiNigiri'); }
     if (used) { p.hand.push(chopId); use(G, 'chopUsed'); }
     picks.push({ seat: p.seat, cards, chop: chopId });
     if (!G.nolog) {
@@ -174,10 +192,11 @@ function resolve(G) {
   const left = G.players[0].hand.length;
   if (left === 0) { endRound(G); return; }
   const hs = G.players.map(p => p.hand);
-  G.players.forEach((p, i) => { p.hand = hs[(i - 1 + np) % np]; });
+  G.players.forEach((p, i) => { if (!p.dummy) p.hand = hs[prevSeat(G, i)]; });
   G.turn++;
-  for (const p of G.players) p.mem.push({ turn: G.turn, hand: p.hand.slice().sort((a, b) => a - b) });
-  ev(G, { t: 'pass', round: G.round, turn: G.turn - 1, dir: 1, sizes: G.players.map(p => p.hand.length) });
+  if (G.dummy) { G.ctl = 1 - G.ctl; ctlDraw(G); }
+  for (const p of G.players) if (!p.dummy) p.mem.push({ turn: G.turn, hand: p.hand.slice().sort((a, b) => a - b) });
+  ev(G, { t: 'pass', round: G.round, turn: G.turn - 1, dir: dirOf(G), sizes: G.players.map(p => p.dummy ? G.pile.length : p.hand.length) });
 }
 
 function endRound(G) {
@@ -206,11 +225,13 @@ function makiHadTie(sc) { const m = {}; let max = 0; for (const s of sc) { m[s.i
 function finish(G) {
   G.phase = 'over';
   const counts = G.players.map(p => p.pud.length), pts = puddingPoints(counts, G.np);
-  const totals = G.players.map((p, i) => G.rs.reduce((a, r) => a + r[i].total, 0) + pts[i] + (G.tw && G.tw.id === 'boss-head-start' && i === 1 ? G.tw.param : 0));
+  const totals = G.players.map((p, i) => G.rs.reduce((a, r) => a + r[i].total, 0) + pts[i]);
   G.final = { pudding: counts, puddingPts: pts, totals };
   if (new Set(counts).size > 1) use(G, 'puddingScored');
   if (G.np > 2 && Math.min(...counts) !== Math.max(...counts)) use(G, 'puddingPenalty');
-  let best = Math.max(...totals), w = totals.map((t, i) => t === best ? i : -1).filter(i => i >= 0);
+  // the third table is counted in the races but nobody sits there: it cannot win
+  const real = totals.map((t, i) => G.players[i].dummy ? -1e9 : t);
+  let best = Math.max(...real), w = real.map((t, i) => t === best ? i : -1).filter(i => i >= 0);
   let tie = false;
   if (w.length > 1) { const bp = Math.max(...w.map(i => counts[i])); const w2 = w.filter(i => counts[i] === bp); if (w2.length < w.length) { w = w2; tie = true; use(G, 'tieBreak'); } }
   G.winners = w; G.winner = w.length === 1 ? w[0] : -1;
@@ -241,6 +262,7 @@ function stripView(G, seat) {
   const V = clone(G);
   V.rng = 0; V.seed = 0;
   V.deck = V.deck.map(() => -1);
+  if (V.pile) V.pile = V.pile.map(() => -1);
   V.players.forEach((p, i) => {
     if (i === seat) return;
     p.hand = p.hand.map(() => -1);
@@ -253,23 +275,24 @@ function stripView(G, seat) {
 function checkInvariants(G) {
   const e = [], seen = new Array(NCARDS).fill(0);
   const mark = (id, w) => { if (!Number.isInteger(id) || id < 0 || id >= NCARDS) e.push('bad card ' + id + ' in ' + w); else seen[id]++; };
-  G.deck.forEach(x => mark(x, 'deck')); G.discard.forEach(x => mark(x, 'discard'));
+  (G.pile || []).forEach(x => mark(x, 'pile')); G.deck.forEach(x => mark(x, 'deck')); G.discard.forEach(x => mark(x, 'discard'));
   for (const p of G.players) { p.hand.forEach(x => mark(x, 'hand')); p.table.forEach(x => mark(x.id, 'table')); p.pud.forEach(x => mark(x, 'pud')); }
   for (let i = 0; i < NCARDS; i++) if (seen[i] !== 1) e.push('card ' + i + ' appears ' + seen[i] + ' times');
   if (G.phase === 'pick') {
-    const n = G.players[0].hand.length;
+    const n = G.hand - G.turn + 1;
+    if (G.dummy && G.pile.length !== n - 1) e.push('third table pile ' + G.pile.length);
     for (const p of G.players) {
-      if (p.hand.length !== n) e.push('hand sizes differ');
+      if (p.dummy) { if (p.hand.length) e.push('the third table holds cards'); continue; }
+      if (p.hand.length !== n + (isCtl(G, p.seat) ? 1 : 0)) e.push('hand sizes differ');
       if (p.pick) for (const id of p.pick) if (!p.hand.includes(id)) e.push('pick not in hand');
       const taken = new Set(); for (const x of p.table) if (NIGIRI[key(x.id)] && x.w >= 0) { if (taken.has(x.w)) e.push('wasabi used twice'); taken.add(x.w); if (!p.table.some(y => y.id === x.w)) e.push('nigiri on missing wasabi'); }
       for (const x of p.table) if (x.w >= 0 && !NIGIRI[key(x.id)]) e.push('w on a non-nigiri');
     }
-    if (G.players[0].hand.length + G.turn - 1 !== G.hand) e.push('turn/hand mismatch');
   }
   return e;
 }
 
-Object.assign(KK, { newGame, moves, apply, pending, stripView, score, checkInvariants, clone, NCARDS, TYPES, HAND: DATA.handSize,
+Object.assign(KK, { nextSeat, prevSeat, dirOf, isCtl, newGame, moves, apply, pending, stripView, score, checkInvariants, clone, NCARDS, TYPES, HAND: DATA.handSize,
   cardKey: key, cardName: cname, cardType: id => T[CARD_KEY[id]], makiPoints, puddingPoints, dumplingPts, roundScores, tableCounts, placeOrder: orderPick,
   _: { rnd, shuffle, resolve, endRound, hasChop, place, NIGIRI, ICONS, CATS, T } });
 if (typeof module === 'object' && module.exports) module.exports = KK;
