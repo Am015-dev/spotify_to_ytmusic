@@ -11,12 +11,12 @@ const SIZES = (process.argv[2] || '402x874,1366x768').split(',').map(s => s.spli
 const PROOF = path.join(__dirname, 'proof'); fs.mkdirSync(PROOF, { recursive: true });
 const probs = []; const dbg = m => { if (process.env.DBG) console.log(((Date.now() - T0) / 1000).toFixed(1) + 's ' + m); }; const T0 = Date.now();
 const gear = n => ({ c: '#gears .gb[data-g="' + n + '"]' }), card = i => ({ c: '#hand .cd[data-i="' + i + '"]' });
-const GO = { c: '#goB' }, BOOSTY = { c: '#boostY' }, BOOSTN = { c: '#boostN' }, SLIPY = { c: '#slipY' };
+const GO = { c: '#goB' }, does = id => ({ c: '#react [data-id="' + id + '"]' }), BOOSTY = does('boost'), BOOSTN = { c: '#endB' }, SLIPY = does('2'), COOL = does('cool');
 const SOLVE = {
   gear: { wrong: [card(0), GO], right: [gear(2), card(0), card(1), GO] },
-  corner: { wrong: [gear(2), card(0), card(1), GO], right: [gear(2), card(0), card(2), GO] },
-  spin: { wrong: [gear(2), card(0), card(1), GO], right: [gear(2), card(0), card(2), GO] },
-  cool: { wrong: [gear(2), card(3), card(4), GO], right: [card(3), GO] },
+  corner: { wrong: [gear(2), card(0), card(1), GO], right: [gear(2), card(2), card(3), GO] },
+  spin: { wrong: [gear(2), card(0), card(1), GO], right: [gear(2), card(2), card(3), GO] },
+  cool: { wrong: [gear(2), card(3), card(4), GO, COOL], right: [card(6), GO, COOL] },
   slip: { wrong: [gear(2), card(0), card(3), GO], right: [gear(2), card(0), card(1), GO, SLIPY] },
   boost: { wrong: [gear(2), card(0), card(1), GO, BOOSTN], right: [gear(2), card(0), card(1), GO, BOOSTY] }
 };
@@ -52,9 +52,9 @@ async function run(b, W, H) {
   // after a Go tap: answer boost / discard questions until the round settles (plan phase, UI idle). pick = the boost step the script names, default No boost
   const settle = async pick => {
     for (let n = 0; n < 90; n++) {   // a round is shown one step at a time (about 20 s of game time)
-      const q = await p.evaluate(() => ({ settled: G.phase === 'plan' && !UI.busy, over: G.phase === 'over' || G.over, boost: !!document.querySelector('#noB'), disc: !!document.querySelector('#discB') }));
+      const q = await p.evaluate(() => ({ settled: G.phase === 'plan' && !UI.busy, over: G.phase === 'over' || G.over, boost: !!document.querySelector('#endB'), disc: !!document.querySelector('#discB') }));
       if ((q.settled || q.over) && !q.boost && !q.disc) return;   // a finished race (the winning move) is settled too
-      if (q.boost) { const want = await p.evaluate(s => !!document.querySelector(s), pick); await tapStep({ c: want ? pick : '#noB' }); }
+      if (q.boost) { const want = await p.evaluate(s => !!document.querySelector(s), pick); await tapStep({ c: want ? pick : '#endB' }); }
       else if (q.disc) await tapStep({ c: '#discB' });
       else await tick(p, 300);
     }
@@ -63,9 +63,9 @@ async function run(b, W, H) {
   const play = async (id, steps) => {
     for (let k = 0; k < steps.length; k++) {
       const s = steps[k];
-      if (/^#(boost|slip)/.test(s.c)) continue;   // a boost answer: the settle loop after the Go before it taps it
+      if (/^#(react|endB)/.test(s.c)) continue;   // a boost answer: the settle loop after the Go before it taps it
       await myTurn(); await tapStep(s);
-      if (s.c === '#goB') { const nb = steps.slice(k + 1).find(x => /^#(boost|slip)/.test(x.c)); await settle(nb ? nb.c : '#boostN'); }
+      if (s.c === '#goB') { const nb = steps.slice(k + 1).find(x => /^#(react|endB)/.test(x.c)); await settle(nb ? nb.c : '#endB'); }
     }
   };
   // 1) picker

@@ -18,7 +18,7 @@ const CR = SUN.list[0].idx, CL = SUN.list[0].limit;   // first corner on the tes
 /* Build a game with car 0 under test. Others sit far ahead (spaces 60+) unless told. laps=2 on sunline = 96 spaces. */
 function mk(n, o) {
   o = o || {};
-  const G = X.newGame({ track: 'sunline', laps: o.laps || 2, n: n || 3, humans: 0, seed: o.seed || 1, diff: 'normal' });
+  const G = X.newGame({ track: 'sunline', laps: o.laps || 2, n: n || 3, humans: 0, seed: o.seed || 1, diff: 'normal', sup: false });   // sup:false: no starting upgrade cards in the decks
   G.cars.forEach((c, i) => { c.pos = i === 0 ? 0 : 60 + i * 3; c.tie = i; });
   G.cars[0].human = true;   // so the slipstream question is asked (play() answers it) instead of the computer deciding
   return G;
@@ -37,11 +37,23 @@ function play(G, plan, o) {                              // resolve car 0 alone 
   c.plan = { gear: plan.gear, cards: plan.cards, boost: !!plan.boost };
   G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = o.adr || [];
   let ev = X.resolveNext(G), asked = false, askedBoost = false, askedDisc = false;
-  for (let k = 0; k < 4 && G.pend; k++) {                // answer the human's questions in step order: boost (react), slipstream, discard
-    if (G.pend.t === 'boost') { askedBoost = true; ev = ev.concat(X.boostChoice(G, !!plan.boost)); }
-    else if (G.pend.t === 'adr') { ev = ev.concat(X.adrChoice(G, o.adrUse != null ? !!o.adrUse : X.adrAuto(G, c, G.pend.speed))); }   /* adrenaline: the old automatic rule unless the test says otherwise */
-    else if (G.pend.t === 'slip') { asked = true; ev = ev.concat(X.slipChoice(G, !!o.slip)); }
-    else { askedDisc = true; const r = X.discardChoice(G, 0, o.disc || []); if (typeof r === 'string') return { ev, asked, err: r }; ev = ev.concat(r); }
+  /* the new order: reveal, move, react (any order), slipstream, corners, discard. Answer each question in turn, at most 12 times */
+  for (let k = 0; k < 12 && G.pend; k++) {
+    const p = G.pend, has = id => p.opts.some(y => y.id === id); let r;
+    if (p.t === 'react') {
+      if (has('boost')) askedBoost = true;   // the boost was offered (it may be offered with no heat in the engine)
+      const q = c.pl2, adrCheap = X.cornerCost(G, q.from, c.pos + 1, q.speed + 1, 0) <= X.cornerCost(G, q.from, c.pos, q.speed, 0);
+      let pick = 'end';
+      if (has('cool') && !o.noCool) pick = 'cool';
+      else if (has('adrcool') && !o.noCool) pick = 'adrcool';
+      else if (has('adr') && (o.adrUse === undefined || o.adrUse === true) && adrCheap) pick = 'adr';
+      else if (has('boost') && plan.boost) pick = 'boost';
+      else if (has('heat') || has('scrap')) pick = has('heat') ? 'heat' : 'scrap';   // musts: paid or scrapped before the end
+      r = X.fullDo(G, pick);
+    } else if (p.t === 'slip') { asked = true; r = X.fullSlip(G, o.slip ? p.opts[0].n : 0); }
+    else { askedDisc = true; r = X.discardChoice(G, 0, o.disc || []); }
+    if (typeof r === 'string') return { ev, asked, askedBoost, askedDisc, err: r };
+    ev = ev.concat(r);
   }
   return { ev, asked, askedBoost, askedDisc };
 }
@@ -52,7 +64,7 @@ const R = {};   // rule number -> function returning true or [expected, got]
 /* ---- Setup ---- */
 R[1] = () => { const G = X.newGame({ n: 4, humans: 0, seed: 3 }); const bad = []; G.cars.forEach(c => { const all = c.deck.concat(c.hand, c.disc); ['1', '2', '3', '4'].forEach(v => { if (cnt(all, v) !== 3) bad.push(c.i + ':' + v + 'x' + cnt(all, v)); }); }); return eq([], bad); };
 R[2] = () => { const G = X.newGame({ n: 4, humans: 0, seed: 3 }); return eq([3, 3, 3, 3], G.cars.map(c => cnt(c.deck.concat(c.hand, c.disc), 'X'))); };
-R[3] = () => { const G = X.newGame({ n: 3, humans: 0, seed: 3 }); return eq([[6, 6, 6], [0, 0, 0]], [G.cars.map(c => c.eng), G.cars.map(c => cnt(c.deck.concat(c.hand, c.disc), 'H'))]); };
+R[3] = () => { const G = X.newGame({ n: 3, humans: 0, seed: 3, sup: false }); return eq([[6, 6, 6], [0, 0, 0]], [G.cars.map(c => c.eng), G.cars.map(c => cnt(c.deck.concat(c.hand, c.disc), 'H'))]); };
 R[4] = () => { const G = X.newGame({ n: 5, humans: 0, seed: 4 }); return eq([7, 7, 7, 7, 7], G.cars.map(c => c.hand.length)); };
 R[5] = () => { const G = X.newGame({ n: 5, humans: 0, seed: 4 }); return eq([1, 1, 1, 1, 1], G.cars.map(c => c.gear)); };
 R[6] = () => { const out = []; for (let n = 2; n <= 6; n++) { const G = X.newGame({ n, humans: 0, seed: n }); const per = {}; G.cars.forEach(c => { per[c.pos] = (per[c.pos] || 0) + 1; }); out.push(G.cars.length + ':' + Math.max.apply(null, Object.keys(per).map(k => per[k]))); } return eq(['2:2', '3:2', '4:2', '5:2', '6:2'], out.map(x => x.split(':')[0] + ':' + Math.min(2, +x.split(':')[1])).map((x, k) => out[k].split(':')[1] <= 2 ? x : out[k])); };
@@ -76,7 +88,7 @@ R[17] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(6), 
 R[18] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(7), deck: filler(10), gear: 1, pos: 3, eng: 0 }); const e0 = X.planError(c, { gear: 1, idx: [0], boost: true }); cfg(c, { hand: filler(7), deck: ['1', '2', '3'], gear: 1, pos: 3, eng: 3 }); const h0 = cnt(c.disc, 'H'); const e1 = X.planError(c, { gear: 1, idx: [0], boost: true }); play(G, { gear: 1, cards: ['1'], boost: true }); return eq(['heat', '', 2, 1], [e0, e1, c.eng, cnt(c.disc, 'H') - h0]); };
 R[19] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(7), deck: ['4', '2', 'X', '3'], gear: 1, pos: 3 }); const r = play(G, { gear: 1, cards: ['1'], boost: true }); return eq([3, 4, 7], [evOf(r, 'boost')[0].add, evOf(r, 'boost')[0].speed, c.pos]); };
 R[20] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(7), deck: ['1', '1', '2'], gear: 1, pos: CR - 3 }); const r = play(G, { gear: 1, cards: ['4'], boost: true }); /* speed 4+2=6, limit 5 at 14: pays 1; boost cost 1 */ return eq(4, c.eng); };
-R[21] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(7), deck: [], disc: ['H', 'H'], gear: 1, pos: 3, eng: 4 }); const r = play(G, { gear: 1, cards: ['2'], boost: true }); return eq(0, evOf(r, 'boost')[0].add); };
+R[21] = () => { const G = mk(2); const c = G.cars[0]; /* the old setup had no speed card in deck or discard: a boost flip can never end then (12 speed cards always exist), so one is put in the deck. The boost flips it: +2, one heat paid */ cfg(c, { hand: filler(7), deck: ['2'], disc: ['H', 'H'], gear: 1, pos: 3, eng: 4 }); const r = play(G, { gear: 1, cards: ['2'], boost: true }); return eq([2, 3, 7], [evOf(r, 'boost')[0].add, c.eng, c.pos]); };
 
 /* ---- Cooldown ---- */
 R[22] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: ['H', 'H', 'H', 'H', '2', '3'], deck: filler(10), gear: 1, pos: 3, eng: 2 }); play(G, { gear: 1, cards: ['1'] }); return eq(5, c.eng); };
@@ -136,9 +148,13 @@ R[59] = () => { const G = mk(3); G.cars[0].fin = 1; G.cars[0].pos = 100; X.start
 R[60] = () => { const run = (hum1) => { const G = mk(3, { laps: 1 }); const c = G.cars[0]; cfg(c, { hand: filler(4), deck: filler(10), gear: 3, pos: 46 }); G.cars[1].pos = 10; G.cars[2].pos = 20; G.cars[1].human = hum1; c.plan = { gear: 3, cards: ['4', '4', '4'], boost: false }; if (hum1) G.cars[1].plan = { gear: 1, cards: [G.cars[1].hand.splice(G.cars[1].hand.findIndex(x => x !== 'H' && x !== 'X'), 1)[0]], boost: false }; X.startResolve(G); let guard = 0; while (G.phase === 'resolve' && guard++ < 20) { if (G.pend) X.slipChoice(G, false); else X.resolveNext(G); } return [G.over, G.cars.filter(k => k.fin).map(k => k.i).sort(), G.over ? G.rank[0] : -1]; }; /* the race goes on until every car has finished */ return eq([[true, [0, 1, 2], 0], [false, [0], -1]], [run(false), run(true)]); };
 R[61] = () => { const G = mk(3, { laps: 1 }); const a = G.cars[0], b = G.cars[1]; cfg(a, { hand: filler(5), deck: filler(10), gear: 2, pos: 45 }); cfg(b, { hand: filler(4), deck: filler(10), gear: 3, pos: 44 }); G.cars[2].pos = 10; a.plan = { gear: 2, cards: ['2', '2'], boost: false }; b.plan = { gear: 3, cards: ['4', '4', '4'], boost: false }; X.startResolve(G); let guard = 0; while (G.phase === 'resolve' && guard++ < 20) { if (G.pend) X.slipChoice(G, false); else X.resolveNext(G); } return eq([1, 0, 2], G.rank.slice(0, 3)); };
 R[62] = () => { const G = mk(4); G.cars[0].fin = 1; G.cars[0].pos = 100; G.cars[1].pos = 10; G.cars[2].pos = 30; G.cars[3].pos = 20; return eq([0, 2, 3, 1], X.rankList(G)); };
-R[63] = () => { const G = mk(3); G.cars[1].pos = 30; G.cars[2].pos = 30; G.cars[1].tie = 5; G.cars[2].tie = 2; G.cars[0].pos = 5; return eq([2, 1, 0], X.rankList(G)); };
+R[63] = () => { /* same space: the inside car (spot 0) is ahead of the outside car (spot 1). The tie is set the other way round, so only c.spot can give this order */ const G = mk(3); G.cars[1].pos = 30; G.cars[2].pos = 30; G.cars[1].spot = 1; G.cars[2].spot = 0; G.cars[1].tie = 2; G.cars[2].tie = 5; G.cars[0].pos = 5; return eq([2, 1, 0], X.rankList(G)); };
 R[68] = () => { const G = mk(3); G.cars[1].fin = 1; G.cars[1].pos = 12; G.cars[2].fin = 1; G.cars[2].pos = 12; G.round = 2; /* two finishers left the track last round: space 12 is free again */ return eq([12, 0], [X.landing(G, G.cars[0], 12), X.occ(G, 12, G.cars[0])]); };
-R[69] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(6), deck: ['3', '2'], gear: 1, pos: 3 }); c.plan = { gear: 1, cards: ['X'], boost: false }; G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = []; const ev = X.resolveNext(G); /* boost is asked after the reveal: the stress flip already showed speed 2 */ const a = [ev.some(e => e.t === 'play' && e.speed === 2), G.pend && G.pend.t, G.pend && G.pend.speed]; X.boostChoice(G, true); if (G.pend && G.pend.t === 'disc') X.discardChoice(G, 0, []); return eq([[true, 'boost', 2], 8, 5], [a, c.pos, c.eng]); };
+R[69] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(6), deck: ['3', '2'], gear: 1, pos: 3 }); c.plan = { gear: 1, cards: ['X'], boost: false }; G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = []; const ev = X.resolveNext(G);
+  /* new step order: the stress flip shows speed 2, the car moves at once (3 to 5), then it is asked to react; boost is offered */
+  const pend = G.pend, a = [ev.some(e => e.t === 'play' && e.speed === 2), c.pos, pend && pend.t, pend && pend.speed, !!(pend && pend.opts.some(o => o.id === 'boost'))];
+  X.fullDo(G, 'boost'); /* boost: one more flip (3) moves the car 3 more, 1 heat paid */
+  return eq([[true, 5, 'react', 2, true], 8, 5], [a, c.pos, c.eng]); };
 
 /* ---- Automated rivals (option legends:k) and the garage (option garage), published rules. Every detail is in full-test.js ---- */
 R[66] = () => { const G = X.newGame({ track: 'sunline', n: 3, humans: 0, seed: 2, legends: 2 }), L = G.cars[3]; G.cars.forEach((c, i) => { c.pos = 30 - i; }); L.pos = 0;
@@ -149,7 +165,9 @@ R[67] = () => { const G = X.newGame({ track: 'sunline', n: 3, humans: 1, seed: 5
    before any car moves; the human's plan (cards, gear) cannot change what the rivals committed. */
 R[70] = () => { const plans = []; [{ gear: 1, n: 1 }, { gear: 3, n: 3 }].forEach(hp => { const G = X.newGame({ track: 'sunline', laps: 2, n: 4, humans: 1, seed: 77, diff: 'normal' }); const h = G.cars.find(c => c.human); const idx = []; h.hand.forEach((x, j) => { if (x !== 'H' && x !== 'X' && idx.length < hp.n) idx.push(j); }); X.submitPlan(G, h.i, { gear: Math.min(hp.gear, 2), idx: idx.slice(0, Math.min(hp.gear, 2)), boost: false }); X.startResolve(G); const committed = G.cars.filter(c => !c.human).every(c => c.plan && c.plan.cards.length && c.hand.length === 7 - c.plan.cards.length); plans.push([committed, G.cars.filter(c => !c.human).map(c => [c.plan.gear, c.plan.cards.slice().sort()])]); }); return eq([true, true, plans[0][1]], [plans[0][0], plans[1][0], plans[1][1]]); };
 R[71] = () => { const G = X.newGame({ track: 'sunline', laps: 2, n: 4, humans: 0, seed: 31, diff: 'normal' }); X.startResolve(G); const before = G.order.map(i => J(G.cars[i].plan)); const first = G.order[0]; let guard = 0; while (G.ri === 0 && guard++ < 5) { if (G.pend) X.slipChoice(G, false); else X.resolveNext(G); } /* the first car has moved: the rest keep the plans they committed before it moved */ return eq(before.slice(1), G.order.slice(1).map(i => J(G.cars[i].plan))); };
-R[72] = () => { const G = mk(2); const c = G.cars[0]; c.human = false; cfg(c, { hand: filler(6), deck: ['4', '4', '4'], gear: 1, pos: 3, eng: 3 }); c.plan = { gear: 1, cards: ['1'], boost: false }; G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = []; const ev = X.resolveNext(G); /* a computer car that did not plan a boost never boosts; one that did boosts in its react step, after its cards are shown */ const G2 = mk(2); const d = G2.cars[0]; d.human = false; cfg(d, { hand: filler(6), deck: ['2', '2', '2'], gear: 1, pos: 3, eng: 3 }); d.plan = { gear: 1, cards: ['1'], boost: true }; G2.phase = 'resolve'; G2.order = [0]; G2.ri = 0; G2.adr = []; const ev2 = X.resolveNext(G2); const t2 = ev2.map(e => e.t); return eq([false, true, true], [ev.some(e => e.t === 'boost'), t2.indexOf('play') < t2.indexOf('boost'), t2.indexOf('boost') >= 0]); };
+R[72] = () => { const run = eng => { const G = mk(2); const c = G.cars[0]; c.human = false; cfg(c, { hand: filler(6), deck: ['4', '4', '4'], gear: 1, pos: 3, eng }); c.plan = { gear: 1, cards: ['1'], boost: false }; G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = []; const t = X.resolveNext(G).map(e => e.t); return { t, pend: G.pend, done: G.ri }; };
+  /* a computer car reacts by itself, in the book's order: cards, move, then the boost that moves it again; with an empty engine it cannot boost */
+  const a = run(3), b = run(0); return eq([['play', 'move', 'boost', 'move'], null, 1, false], [a.t.slice(0, 4), a.pend, a.done, b.t.includes('boost')]); };
 const NB = {};
 /* Season: points 9-6-4-3-2-1 per place; level: the better place in the last race. Weather: 6 published setups (all of them in full-test.js) */
 R[64] = () => { const ch = X.seasonNew({ season: 1, n: 6, humans: 0, seed: 1 }); [[0, 1, 2, 3, 4, 5], [1, 0, 2, 3, 4, 5]].forEach(r => { const G = X.seasonRace(ch, {}); G.rank = r; X.seasonAward(ch, G); }); const e = ch.rows.map(r => r.pts); return eq([[15, 15, 8, 6, 4, 2], [1, 0]], [e, X.seasonTable(ch).slice(0, 2).map(r => r.i)]); };
@@ -162,9 +180,9 @@ R[76] = () => { const out = []; ['easy', 'normal', 'hard'].forEach(diff => { con
 /* ---- R9 re-review: discard every round, boost after the reveal (rulebook wording quoted in rules-notes.md) ---- */
 R[73] = () => { const G = mk(2); const c = G.cars[0]; const out = []; [3, 8].forEach(pos => { cfg(c, { hand: ['3', '4', '3', '4', '2', '3', '4'], deck: filler(10), gear: 1, pos }); const r = play(G, { gear: 1, cards: ['2'] }, { disc: [0] }); out.push([r.askedDisc, c.disc.includes('3')]); }); /* no slow cards in hand: the discard step is still offered, every round, and a 3 may go */ return eq([[true, true], [true, true]], out); };
 R[74] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(6), deck: filler(10), gear: 1, pos: 3, eng: 2 }); const a = play(G, { gear: 1, cards: ['1'] }); cfg(c, { hand: filler(6), deck: filler(10), gear: 1, pos: 10, eng: 0 }); const b = play(G, { gear: 1, cards: ['1'] }); /* the human is asked to boost after the reveal when 1+ heat is in the engine, never when it is empty; a planned boost flag alone does nothing */ return eq([true, false], [a.askedBoost, b.askedBoost]); };
-R[75] = () => { /* the page: no question has a countdown or a default; boost is skipped only when every card would spin you, discard always comes */
-  const ui = fs.readFileSync(path.join(__dirname, 'src', 'play.js'), 'utf8'), ad = ui.slice(ui.indexOf('function askDiscard'), ui.indexOf('/* "Show again"')), ab = ui.slice(ui.indexOf('function askBoost'), ui.indexOf('function askAdr')), noT = t => t.replace(/if \(UI\.fast\) setTimeout\([^;]*;[^;]*;?/g, '').includes('setTimeout');
-  return eq([true, true, false, false, true, true], [ad.length > 200, ab.length > 200, noT(ad), noT(ab), ab.includes('bad === vals.length'), !/G\.round\s*%/.test(ad)]); };
+R[75] = () => { /* the page: one reaction step with a Done, no countdown, no default; all four reactions are in it; the discard always comes */
+  const src = f => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), ui = src('play.js'), fu = src('full.js'), ad = ui.slice(ui.indexOf('function askDiscard'), ui.indexOf('/* "Show again"')), as = fu.slice(fu.indexOf('async function fullAsk'), fu.indexOf('function valCost')), noT = t => t.replace(/if \(UI\.fast\) setTimeout\([^;]*;[^;]*;?/g, '').includes('setTimeout');
+  return eq([true, true, false, false, true, true, true], [ad.length > 200, as.length > 200, noT(ad), noT(as), ["'boost'", "'cool'", "'adr'", "'adrcool'"].every(k => as.includes('id: ' + k)), as.includes("['Done'"), !/G\.round\s*%/.test(ad)]); };
 /* 7b: starting upgrades On (default in the setup screen): Speed 0, Speed 5 and 1 Heat card join the 15-card deck = 18 cards; engine still 6 */
 R[77] = () => { const G = X.newGame({ n: 3, humans: 0, seed: 3, sup: true }); return eq([[18, 18, 18], [1, 1, 1], [1, 1, 1], [6, 6, 6]], [G.cars.map(c => c.deck.length + c.hand.length + c.disc.length), G.cars.map(c => cnt(c.deck.concat(c.hand, c.disc), 'u:zero')), G.cars.map(c => cnt(c.deck.concat(c.hand, c.disc), 'H')), G.cars.map(c => c.eng)]); };
 /* W497: commitRivals. Rivals fix gear and cards in the plan phase, before the human chooses; the human's plan cannot change them. */
@@ -186,21 +204,26 @@ R[78] = () => {
   return eq([[null, null, null, null], rsD, [null, null, null, null]], [D.cars.map(c => c.plan), D.rs, E.cars.map(c => c.plan)]); };
 /* W497: optional adrenaline speed for a human. The last car is asked (G.pend adr -> adrChoice); a computer car keeps the automatic rule. */
 const adrGame = (pos, gear, cards, human) => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(5), deck: filler(10), gear, pos }); G.cars[1].pos = 30; c.human = human;   /* rival at 30: not next to the landing (no slipstream question) */ c.plan = { gear, cards, boost: false }; G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = [0]; return G; };
-const adrTo = G => { let ev = X.resolveNext(G); if (G.pend && G.pend.t === 'boost') ev = ev.concat(X.boostChoice(G, false)); return ev; };   /* reveal, then the boost question (no boost) */
-R[79] = () => { const G = adrGame(3, 2, ['2', '2'], true); const ev = adrTo(G); const c = G.cars[0];   /* a human last car is asked; no move yet */
-  return eq([{ t: 'adr', speed: 4 }, 3, []], [{ t: G.pend && G.pend.t, speed: G.pend && G.pend.speed }, c.pos, ev.filter(e => e.t === 'move')]); };
-R[80] = () => { const G = adrGame(9, 2, ['3', '2'], true); adrTo(G); const ev = X.adrChoice(G, true), c = G.cars[0];   /* yes: 5 becomes 6; landing 15 crosses the limit-5 corner at 14: 1 heat */
-  const ad = ev.filter(e => e.t === 'adr')[0], k = ev.filter(e => e.t === 'corner')[0];
-  return eq([1, 15, 5, 1], [ad.used, c.pos, c.eng, k.cost]); };
-R[81] = () => { const G = adrGame(9, 2, ['3', '2'], true); adrTo(G); const ev = X.adrChoice(G, false), c = G.cars[0];   /* no: moves exactly the 5, the corner costs nothing */
-  const ad = ev.filter(e => e.t === 'adr')[0], k = ev.filter(e => e.t === 'corner')[0];
-  return eq([0, 14, 6, 0], [ad.used, c.pos, c.eng, k.cost]); };
+const ids = G => (G.pend && G.pend.opts || []).map(o => o.id);
+R[79] = () => { const G = adrGame(3, 2, ['2', '2'], true); G.cars[0].hand[0] = 'H'; G.cars[0].eng = 5; const ev = X.resolveNext(G), c = G.cars[0];   /* the last car: it has moved already, then all its reactions lie open together */
+  return eq([['react', 4], 7, 1, ['cool', 'adrcool', 'boost', 'adr'].sort()], [[G.pend.t, G.pend.speed], c.pos, ev.filter(e => e.t === 'move').length, ids(G).slice().sort()]); };
+R[80] = () => { const G = adrGame(9, 2, ['3', '2'], true); X.resolveNext(G); const at = G.cars[0].pos, ev = X.fullDo(G, 'adr'), c = G.cars[0], on = c.pos; const ev2 = X.fullDo(G, 'end');   /* yes: 14 becomes 15 at once, speed 5 becomes 6; the limit-5 corner at 14 costs 1 heat after the reactions */
+  const ad = ev.filter(e => e.t === 'adr')[0], k = ev2.filter(e => e.t === 'corner')[0];
+  return eq([1, 14, 15, 15, 5, 1], [ad.used, at, on, c.pos, c.eng, k.cost]); };
+R[81] = () => { const G = adrGame(9, 2, ['3', '2'], true); X.resolveNext(G); const ev = X.fullDo(G, 'end'), c = G.cars[0];   /* no: moved exactly the 5, the corner costs nothing, nothing is saved for later */
+  const k = ev.filter(e => e.t === 'corner')[0];
+  return eq([0, 14, 6, 0], [ev.filter(e => e.t === 'adr').length, c.pos, c.eng, k.cost]); };
 R[82] = () => { const G = adrGame(3, 2, ['2', '2'], false); const ev = X.resolveNext(G), c = G.cars[0];   /* a computer car is not asked: the automatic rule takes the +1 (it costs no corner heat) */
   return eq([null, 1, 8], [G.pend ? G.pend.t : null, evOf({ ev }, 'adr')[0].used, c.pos]); };
-R[83] = () => {   /* the question survives a JSON round trip (state lives on pend and pl2); the generic slipChoice answers with the automatic rule */
-  const G = adrGame(9, 2, ['3', '2'], true); adrTo(G); const copy = JSON.parse(JSON.stringify(G)); const ev1 = X.adrChoice(copy, true);
-  const H = adrGame(9, 2, ['3', '2'], true); adrTo(H); const ev2 = X.slipChoice(H, false);   /* automatic: +1 costs 1 corner heat, so it is declined */
-  return eq([[15, 1], [14, 0]], [[copy.cars[0].pos, ev1.find(e => e.t === 'adr').used], [H.cars[0].pos, ev2.find(e => e.t === 'adr').used]]); };
+R[83] = () => {   /* the open step survives a JSON round trip; the generic slipChoice answers like a computer driver */
+  const G = adrGame(9, 2, ['3', '2'], true); X.resolveNext(G); const copy = JSON.parse(JSON.stringify(G)); X.fullDo(copy, 'adr'); X.fullDo(copy, 'end');
+  const H = adrGame(9, 2, ['3', '2'], true); H.cars[0].eng = 0; X.resolveNext(H); const ev2 = X.slipChoice(H, false);   /* no heat left: 1 further would spin it, so it is declined */
+  return eq([15, 14, false], [copy.cars[0].pos, H.cars[0].pos, ev2.some(e => e.t === 'adr')]); };
+/* the order of the reactions is mine: cool first or boost first, each done at once; the last two still get help when 5 started and 3 race on; corners after the line are free */
+R[84] = () => { const run = seq => { const G = mk(2), c = G.cars[0]; cfg(c, { hand: ['H', 'H', '2', '2', '2', '2'], deck: ['1', '1', '1', '1', '3'], gear: 1, pos: 3, eng: 4 }); c.plan = { gear: 1, cards: ['2'], boost: false }; G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = []; X.resolveNext(G); return seq.map(id => { X.fullDo(G, id); return [c.pos, c.eng]; }); };
+  return eq([[[5, 6], [8, 5]], [[8, 3], [8, 5]]], [run(['cool', 'boost']), run(['boost', 'cool'])]); };
+R[85] = () => { const G = mk(5); G.cars[3].fin = 1; G.cars[4].fin = 1; G.round = 2; X.startResolve(G); return eq([3, 2], [G.order.length, G.adr.length]); };
+R[86] = () => { const G = mk(2, { laps: 1 }), c = G.cars[0]; cfg(c, { hand: filler(3), deck: filler(10), gear: 4, pos: 47, eng: 0 }); G.cars[1].pos = 20; play(G, { gear: 4, cards: ['4', '4', '4', '4'] }); /* 63: over the line at 48, past the limit-5 corner at 14 of the next lap */ return eq([63, 1, 0], [c.pos, c.fin, c.stats.spins]); };
 
 let pass = 0, fail = 0;
 Object.keys(R).map(Number).sort((a, b) => a - b).forEach(n => {
