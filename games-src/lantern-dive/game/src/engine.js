@@ -166,8 +166,9 @@ function condBroken(S) {
   if (m.m23 && S.tricks.length) { const w0 = S.tricks[0].w, w = tw(S); for (let i = 0; i < S.np; i++) if (i !== w0 && w[i] >= w[w0]) return 'After trick ' + S.tricks.length + ' the winner of the first trick no longer has more tricks than everybody else.'; }
   return '';
 }
-// only dive 27 must be played to the last card (its Sunstar 5 rule needs the final card); every other dive ends the moment the last job is done
-const holdsMission = m => !!m.m27;
+// a dive without job cards is a rule that must hold to the last trick; every dive with jobs ends the moment the last job is done
+const noJobs = m => m.kind === 'log' && !m.d && m.sel !== 'fixed';
+const holdsMission = m => !!m.m27 || noJobs(m);
 
 // ---------- helpers on the state ----------
 const ctl = (G, s) => G.players[s].helper ? G.cap : s;
@@ -240,12 +241,6 @@ function conflict(a, b) {
   if (na && nb && na.v === nb.v && na.n + nb.n > 4) return true;
   return false;
 }
-// a job the dive's own limit (no diver two more Ns than another) can never allow: the owner needs n copies, each other diver n - gap + 1
-function limitBlocks(G, id) {
-  const g = G.mission.gap; if (!g) return false;
-  const nc = needCopies(id); if (!nc || nc.v !== g.v) return false;
-  return nc.n + (G.np - 1) * Math.max(0, nc.n - g.gap + 1) > 4;
-}
 // can the jobs be split among the seats the way the draft needs? (every seat gets one when there are enough jobs)
 function splitOK(G, ids) {
   const n = ids.length;
@@ -268,11 +263,18 @@ function drawTasks(G) {
     while (sum < target && guard++ < 400) {
       if (!G.tdeck.length) { G.tdeck = shuffle(G, G.tdisc.concat(skipped.splice(0)).filter(x => !out.includes(x))); G.tdisc = []; if (!G.tdeck.length) G.tdeck = shuffle(G, Array.from({ length: 96 }, (_, i) => i).filter(x => !out.includes(x))); }
       const id = G.tdeck.shift(), d = TASKS[id].d[col];
-      if (sum + d > target || (noCap && !TASKS[id].cap) || limitBlocks(G, id)) { skipped.push(id); continue; }
+      if (sum + d > target || (noCap && !TASKS[id].cap)) { skipped.push(id); continue; }
       out.push(id); sum += d;
     }
     G.tdeck = G.tdeck.concat(skipped);
     if (sum === target && splitOK(G, out)) return out;
+    // the published way out of an impossible pair: put one of the two back (the one drawn last) and draw another job of the same value.
+    // Pairs that are only hard or unlucky stay: seeing them is part of the briefing.
+    if (sum === target) for (let j = out.length - 1; j >= 0; j--) {
+      const v = TASKS[out[j]].d[col], k = G.tdeck.findIndex(id => TASKS[id].d[col] === v && !(noCap && !TASKS[id].cap) && splitOK(G, out.map((x, i) => i === j ? id : x)));
+      if (k < 0) continue;
+      const back = out[j]; out[j] = G.tdeck.splice(k, 1)[0]; G.tdeck.splice(rnd(G, G.tdeck.length + 1), 0, back); return out;
+    }
     G.tdisc = G.tdisc.concat(out);
   }
   return []; // cannot happen with 96 cards
@@ -338,7 +340,8 @@ function initAssign(G) {
   if (m.sel === 'cmd') { A.mode = 'cmd'; A.stage = 'keep'; A.actor = G.cap; }
   if (m.sel === 'vote') { A.mode = 'vote'; A.actor = -1; }
   if (m.sel === 'one' || m.sel === 'two') { A.mode = 'vol'; A.need = m.sel === 'one' ? 1 : 2; A.cands = orderFrom(G, (G.cap + 1) % G.np).filter(s => s !== G.cap && isDiver(G, s)).concat([G.cap]); A.ci = 0; A.actor = A.cands[0]; }
-  if (m.sel === 'free') { A.mode = 'free'; }
+  // an open briefing has no fixed order: after everybody has said what they would like, the people choose before the computer divers
+  if (m.sel === 'free') { A.mode = 'free'; A.order = A.order.filter(s => isDiver(G, s) && !G.players[s].ai).concat(A.order.filter(s => !isDiver(G, s) || G.players[s].ai)); }
   if (A.mode === 'draft' || A.mode === 'free') A.actor = A.order[0];
   if (K === 0) { endAssign(G); return; }
   if (A.mode === 'draft' && K < G.np && !(G.stack && G.stack.nopass)) A.pass = true;   // the guided deal cannot be passed: the Captain takes the one job
@@ -432,6 +435,19 @@ function assignApply(G, c, m) {
   }
   if (!rem(G).length) endAssign(G);
   return '';
+}
+// open briefing (dives 17, 28-31, deep dives): the divers talk about who takes which job, never about cards. w: 1 = "I would like it",
+// -1 = "rather not", 2 = "agreed, I take it", 0 = takes the word back. Talk binds nobody; anyone may speak at any moment of the briefing.
+const talking = G => G.phase === 'assign' && !!G.as && G.as.mode === 'free';
+function wish(G, seat, m) {
+  const t = G.tasks[m.i];
+  if (!talking(G) || !isDiver(G, seat) || !t || t.owner >= 0 || ![-1, 0, 1, 2].includes(m.w)) return { ok: false, error: 'Nothing to say about that now.' };
+  if (m.w > 0 && !canTake(G, seat, m.i)) return { ok: false, error: 'The Captain cannot take that job.' };
+  t.want = t.want || {}; if (m.w) t.want[seat] = m.w; else delete t.want[seat];
+  ev(G, { t: 'wish', i: m.i, seat, w: m.w });
+  const q = '\u201c' + TASKS[t.id].t.replace(/\.$/, '') + '\u201d';
+  if (m.w) lg(G, G.players[seat].name + ': ' + (m.w === 2 ? 'I will take ' : m.w === 1 ? 'I would like ' : 'Not for me, please: ') + q + '.');
+  return { ok: true };
 }
 function finishVol(G) {
   const A = G.as;
@@ -686,6 +702,7 @@ function apply(G, seat, m) {
   if (!G || !m || typeof m.t !== 'string') return { ok: false, error: 'No move.' };
   if (G.phase === 'over') return { ok: false, error: 'The dive is over.' };
   G.events = [];
+  if (m.t === 'wish') return wish(G, seat, m);
   const legal = moves(G, seat).find(x => x.t === m.t && same(x, m) && same(m, x));
   if (!legal) return { ok: false, error: 'That move is not allowed now.' };
   switch (G.phase) {
@@ -758,7 +775,7 @@ function checkInvariants(G) {
   if (G.phase === 'play' && G.cap >= 0 && !G.players[G.cap].hand.length && G.tricks.length === 0) e.push('captain lost lantern 4');
   return e;
 }
-Object.assign(LD, { curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, conflict, splitOK, claims, needRedeal,
+Object.assign(LD, { curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
   validMoves: moves, performMove: (G, m, s) => apply(G, s, m), sideToAct: pending, render_game_to_text: text,
   _: { rnd, shuffle, KIND, tw, ntrOf, startPlay, finish, afterTrick, dealHands, drawTasks, holdsMission, statusAll, doPlay, playable, remVal, remSuit, wonBy, cardsWon, longestRun, startAttempt, TASKS } });
 // the status functions read S.tricks: make G answer to it

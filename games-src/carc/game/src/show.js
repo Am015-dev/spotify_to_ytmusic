@@ -24,13 +24,13 @@ function travel(html,cls,from,to,ms,turn){const e=document.createElement('div');
 // ---------- the rival's move: it draws (schedAI), lays the tile, then sends a follower or keeps it ----------
 function showAI(m,s){UI.aiFly=true;
   const end=()=>{UI.aiFly=false;if(sideToAct()!==s)return;UI.flown=!UI.reduce;const r=performMove(m,s);UI.flown=false;for(const e of document.querySelectorAll('.flyer,.aim,.spotring'))e.remove();if(!r.success)console.error('ai move failed',r.error)};
-  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
+  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
 function aiPlace(m,s,end){const t=G.cur.t;showCap(s,`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
   const a=document.createElement('div');a.className='aim';a.style.left=m.x*100+'px';a.style.top=m.y*100+'px';a.style.setProperty('--pc',PCOL[s]);$('#world').appendChild(a);
   beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
     const f=travel(tileSvg(t,0),'tile',boxOf(h),boxOf(a),1100,m.r===3?-90:m.r*90);f.style.setProperty('--c',PCOL[s]);h.classList.add('sent');sfx('turn');beat(1120,end)})}
 function aiFig(m,s,end){const k=G.cur.k,ty=TSEG[G.tiles[k].t][m.l].ty,[wx,wy]=spotWorld(k,m.l);
-  showCap(s,`${who(s)} puts a ${m.k==='f'?ROLE[ty]:FIGN[m.k]} on the ${FEATW[ty]}.`);
+  showCap(s,`${who(s)} puts ${m.k==='abb'?'an':'a'} ${m.k==='f'?ROLE[ty]:FIGN[m.k]} on the ${FEATW[ty]}.`);
   const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
   beat(500,()=>{const c=document.querySelector(`.seat[data-i="${s}"] .fl`);if(UI.reduce||!c){beat(900,end);return}
     travel(pcHtml(FIGICON[m.k],s),'piece'+(ty==='F'&&m.k!=='pig'?' lie':''),{...boxOf(c),w:30},{...boxOf(r),w:mpSize()},900,0);sfx('fig');beat(1650,end)})}
@@ -67,7 +67,7 @@ function finalSteps(){const L=[];
 function finalShow(done){UI.owe={};for(const p of G.pl)UI.owe[p.i]=Object.values(p.end).reduce((a,b)=>a+b,0);renderTop();
   beat(600,()=>runSteps(finalSteps(),()=>{UI.owe={};renderTop();done()}))}
 // ---------- tap a piece on the board: whose it is and what it does ----------
-const PIECEDO={C:'Scores when this town is finished.',R:'Scores when this road is finished.',M:'Scores when eight tiles surround it.',F:'Scores 3 per finished town, at the end.',big:'Counts as two followers here.',bld:'Extra turn each time this grows.',pig:'Each finished town here scores one more.'};
+const PIECEDO={abb:'Scores 9 when eight tiles surround it. May come home early for fewer.',C:'Scores when this town is finished.',R:'Scores when this road is finished.',M:'Scores when eight tiles surround it.',F:'Scores 3 per finished town, at the end.',big:'Counts as two followers here.',bld:'Extra turn each time this grows.',pig:'Each finished town here scores one more.'};
 function showPiece(e){const f=e._f;if(!f)return;const ty=G.fd[find(f.s)]?G.fd[find(f.s)].ty:'R',old=$('#pinfo');if(old)old.remove();
   const d=document.createElement('button');d.type='button';d.id='pinfo';d.style.setProperty('--c',PCOL[f.p]);const nm=f.k==='f'?ROLE[ty]:FIGN[f.k];
   d.innerHTML=`${pcHtml(FIGICON[f.k],f.p)}<span><b>${esc(who(f.p)==='You'?'Your '+nm:who(f.p)+'’s '+nm)}</b><i>${PIECEDO[f.k==='f'?ty:f.k]}</i></span>`;
