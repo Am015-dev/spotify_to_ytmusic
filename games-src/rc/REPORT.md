@@ -22,7 +22,7 @@ rain die on days 4-6, all three weather dice from day 7. Table "published / befo
 - The castaways come in a fixed order; the book lets you draw or choose them.
 - After closing the page in the evening, "go on with the last game" shows the header "Morning" until the next step.
 - "It cost nobody any life" counts the day's net: a loss healed the same night is not named.
-- gate-wide: 39 before, 39 now. The findings are the start card lying over the table (meant), hexes whose square boxes touch, and the title's
+- gate-wide: 39 before, 39 now. prepush-gate.sh itself stops since the last merge: the guard finds hoardbreakers/src/art.js too big (not this game). The findings are the start card lying over the table (meant), hexes whose square boxes touch, and the title's
   free sides. net-test.js times out here, it did before this work too.
 
 ## Played by hand (real taps, a public rule summary beside it)
