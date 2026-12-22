@@ -6,9 +6,12 @@
   var idle = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var inView = function (e) { var r = e.getBoundingClientRect(); return r.width > 2 && r.left >= -2 && r.right <= innerWidth + 2 && r.top >= -2 && r.bottom <= innerHeight + 2; };
   var fn = function (name, f) { return { kind: 'fn', name: name, fn: f }; };
+  // sounds and pictures draw from the same Math.random as the rival, so its opening changed from load to load: its thinking gets its own fixed row
+  var calmRival = function (seed) { if (calmRival.on) { calmRival.n = seed; return; } calmRival.on = true; calmRival.n = seed; var f = window.aiMove, own = function () { var x = Math.sin(++calmRival.n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    window.aiMove = function () { var r = Math.random; Math.random = own; try { return f.apply(this, arguments); } finally { Math.random = r; } }; };
   // you against one rival, everything skipped to your first bid (bid) or your first walk
   function table(seed, walk) {
-    try { GX.close(); GXSE.close(); } catch (e) { } hideInfo(); setSeed(seed); beginGame({ seats: ['human', 'ai'], lv: ['normal', 'normal'], ex: {} }); DEFSEED = null;
+    try { GX.close(); GXSE.close(); } catch (e) { } hideInfo(); setSeed(seed); calmRival(seed); beginGame({ seats: ['human', 'ai'], lv: ['normal', 'normal'], ex: {} }); DEFSEED = null;
     return GXS.wait(function () { if (!me()) { UI.skip = true; UI.rest = 0; kick(); return false; } if (walk && G.phase === 'bid') { var v = validMoves(); go(v[v.length - 1]); return false; } return true; }, 20000).then(function () { return idle(500); });
   }
   GXS.boardOpen = function () { if (booted()) return table(5, true); };

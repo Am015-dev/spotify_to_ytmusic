@@ -119,7 +119,7 @@ function hlpWhy(m, v) {
   switch (S.grp) {
     case 'radio': { const at = G.pl.pos + val - 1, n = at >= 1 && at <= G.planes.length ? G.planes[at - 1] : 0; return n ? 'A ' + val + ' on the radio clears the plane on ' + (at === G.planes.length ? 'the airport' : 'space ' + at) + '.' : 'The radio clears nothing here: this just uses up a spare die.'; }
     case 'axis': { const x = G.slots['ax' + o]; if (x) { const nx = G.pl.axis + (v === 0 ? x.v - val : val - x.v); return 'Axis ' + val + ' against ' + x.v + ': the plane ends ' + (nx === 0 ? 'level' : 'tilted ' + Math.abs(nx) + (nx < 0 ? ' left' : ' right')) + '.'; } return 'Your partner\'s axis die decides the tilt.'; }
-    case 'engines': { const x = G.slots['en' + o]; if (x) { const sm = val + x.v + FA.windMod(G); if (FA.isFinal(G)) return 'Landing speed ' + sm + ' against brakes ' + FA.brakeVal(G) + '.'; const adv = sm <= G.pl.aeroB ? 0 : sm <= G.pl.aeroO ? 1 : 2; return 'Engines total ' + sm + ': the plane ' + (adv ? 'moves ' + adv + (adv > 1 ? ' spaces' : ' space') : 'stays put') + '.'; } return 'Engines: you set half the speed, your partner adds the rest.'; }
+    case 'engines': { const x = G.slots['en' + o]; if (x) { const sm = val + x.v + FA.windMod(G); if (FA.isFinal(G)) return 'Landing speed ' + sm + ' against brakes ' + FA.brakeVal(G) + '.'; const adv = sm <= G.pl.aeroB ? 0 : sm <= G.pl.aeroO ? 1 : 2; return 'Engines total ' + sm + ': the plane ' + (adv ? 'moves ' + adv + (adv > 1 ? ' spaces' : ' space') : 'stays put') + '.'; } return 'You set half the speed, your partner adds the rest.'; }
     case 'gear': return 'Lowers a landing gear. All three must be down to land.';
     case 'flaps': return 'Extends a flap. All four must be out to land.';
     case 'brakes': case 'ice': return 'Sets a brake. The last-round speed must stay within it.';
@@ -163,7 +163,7 @@ function hlpPlan(opt) {
   const slotEl = () => document.querySelector('#pz .slot[data-slot="' + m.to + '"]');
   if (m.c) {
     // a coffee move, shown step by step: pick the die, tap + or - until the face is right, then the space
-    const base = m.d === 'p' ? G.pend.d.val : G.dice[v][m.d].v, n = Math.abs(m.c), cw = 'Spend ' + n + ' coffee: ' + base + ' becomes ' + (base + m.c) + ', then ' + slotName(m.to) + '. ' + why;
+    const base = m.d === 'p' ? G.pend.d.val : G.dice[v][m.d].v, n = Math.abs(m.c), cw = 'Spend ' + n + ' coffee: ' + base + ' becomes ' + (base + m.c) + ', then ' + slotName(m.to) + '.';
     const btn = () => document.querySelector('[data-a=cof][aria-label="' + (m.c > 0 ? 'One more' : 'One less') + '"]');
     if (sel !== m.d) return { m, why: cw, to: () => hlpDie(v, m.d), from: null };
     if ((UI.cof || 0) !== m.c) return { m, why: cw, to: btn, from: null };
@@ -204,6 +204,6 @@ document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('[data-a=ask]'); if (a) { e.stopPropagation(); e.preventDefault();
     // a coach line this seat cannot act on (Ravi's flaps, a die you do not hold) goes away before other advice is given
     if (tutGame() && UI.ff && UI.ff.cur && UI.aim && !aimMove(actSeat(), UI.aim)) { UI.ff.off = UI.ff.key; UI.ff.cur = null; render(); }
-    const p = hlpPlan(true); if (p && p.m) { UI.cpt = p.m.t === 'place' ? { k: p.m.to, d: p.m.d, c: p.m.c || 0 } : null; if (p.rr) UI.rrm = [0, 1, 2, 3].map(i => p.rr.includes(i)); UI.askWhy = p.m.t === 'place' && p.m.c ? p.why : (p.m.t === 'place' ? 'Try your ' + (p.m.d === 'p' ? '' : G.dice[actSeat()][p.m.d].v + ' on ') + slotName(p.m.to) + ': ' : '') + p.why; } else UI.askWhy = 'Any open job is fine: no move is clearly better.'; render(); }
+    const p = hlpPlan(true); if (p && p.m) { UI.cpt = p.m.t === 'place' ? { k: p.m.to, d: p.m.d, c: p.m.c || 0 } : null; if (p.rr) UI.rrm = [0, 1, 2, 3].map(i => p.rr.includes(i)); UI.askWhy = p.m.t === 'place' && p.m.c ? p.why : (p.m.t === 'place' ? 'Try your ' + (p.m.d === 'p' ? '' : G.dice[actSeat()][p.m.d].v + ' on ') + slotName(p.m.to) + ': ' + p.why.charAt(0).toLowerCase() + p.why.slice(1) : p.why); } else UI.askWhy = 'Any open job is fine: no move is clearly better.'; render(); }
 }, true);
 setTimeout(hintsSync, 300);
