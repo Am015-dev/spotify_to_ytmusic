@@ -1,6 +1,6 @@
   // Part of ui.js (same closure, put in by build.py behind ui-screens.js): the tavern look, ?look=tavern. The heroes play their own adventure on a tavern table:
   // every piece is a thing that lies on it. Pictures: media/tav-<name>.webp, made by tools/tavern/ (list and meaning: ART-BIBLE.md). Rules, texts, ids and gestures are those of ui.js.
-  var TAV = /[?&]look=tavern/.test(Q), TV = {}; if (TAV) UI.TV = TV;
+  var TAV = !/[?&]look=old/.test(Q), TV = {}; if (TAV) UI.TV = TV;
   if (TAV) (function () {
     var HAVE = {}; (window.MEDIA_PRESENT || []).forEach(function (s) { if (s.indexOf('tav-') === 0) HAVE[s.slice(4)] = 1; });
     window.MEDIA_VIDEO = [];   // the carved boss steps on the table himself; the films belong to the older look
