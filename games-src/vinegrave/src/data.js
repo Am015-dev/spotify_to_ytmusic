@@ -227,7 +227,7 @@
       rival: 'Tamsin follows the same rules as you.',
       travel: 'A card pays a travel icon, then is discarded.',
       dig: 'Glowing camps are open. One explorer per site.',
-      discover: '3 compasses! You can explore a hidden ruin.',
+      discover: 'Enough compasses: you can explore a hidden ruin.',
       deep: 'Deep ruins pay more but cost 6 compasses.',
       plane: 'Missing an icon? 2 coins buy a Plane.',
       idol: 'An idol: 3 points at the end.',

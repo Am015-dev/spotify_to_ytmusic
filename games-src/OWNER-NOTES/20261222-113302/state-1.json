@@ -1,0 +1,223 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/onyx-atelier/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-22T11:32:48.794Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "turn": 1,
+   "seed": -1527012327,
+   "over": false,
+   "winner": null,
+   "lastLog": [
+    "0 take u",
+    "1 refill",
+    "1 take rpw",
+    "0 buy 17",
+    "1 refill"
+   ]
+  },
+  "G": {
+   "seed": -1527012327,
+   "turn": 1,
+   "first": 0,
+   "bag": [],
+   "board": [
+    null,
+    "g",
+    "r",
+    "r",
+    "r",
+    null,
+    "g",
+    "k",
+    "p",
+    "u",
+    null,
+    "g",
+    "o",
+    "g",
+    "u",
+    null,
+    "w",
+    "u",
+    "u",
+    null,
+    null,
+    null,
+    null,
+    "k",
+    "w"
+   ],
+   "decks": [
+    [
+     8,
+     15,
+     12,
+     19,
+     7,
+     23,
+     5,
+     25,
+     6,
+     14,
+     4,
+     26,
+     16,
+     18,
+     20,
+     24,
+     0,
+     9,
+     2,
+     3,
+     27
+    ],
+    [
+     43,
+     46,
+     41,
+     50,
+     49,
+     47,
+     30,
+     38,
+     35,
+     33,
+     31,
+     48,
+     34,
+     42,
+     36,
+     52,
+     40,
+     53,
+     32
+    ],
+    [
+     54,
+     57,
+     66,
+     65,
+     58,
+     59,
+     55,
+     62,
+     63
+    ]
+   ],
+   "pyr": [
+    [
+     1,
+     13,
+     21,
+     10,
+     28
+    ],
+    [
+     45,
+     51,
+     39,
+     37
+    ],
+    [
+     61,
+     56,
+     60
+    ]
+   ],
+   "royals": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fav": 1,
+   "pl": [
+    {
+     "t": {
+      "w": 1,
+      "u": 0,
+      "g": 0,
+      "r": 0,
+      "k": 2,
+      "p": 0,
+      "o": 0
+     },
+     "cards": [
+      29,
+      17
+     ],
+     "att": {},
+     "res": [],
+     "fav": 2,
+     "roy": []
+    },
+    {
+     "t": {
+      "w": 1,
+      "u": 0,
+      "g": 0,
+      "r": 1,
+      "k": 0,
+      "p": 1,
+      "o": 2
+     },
+     "cards": [
+      44
+     ],
+     "att": {},
+     "res": [
+      11,
+      22,
+      64
+     ],
+     "fav": 0,
+     "roy": []
+    }
+   ],
+   "pend": null,
+   "q": [],
+   "again": false,
+   "over": null,
+   "n": 15,
+   "log": [
+    "0 take wrp",
+    "1 take wuu",
+    "0 take rrg",
+    "1 reserve 11",
+    "0 take kgg",
+    "1 reserve 22",
+    "0 take r",
+    "1 reserve 64",
+    "0 buy 29",
+    "1 take pg",
+    "0 take ku",
+    "1 fav w",
+    "1 buy 44",
+    "0 take u",
+    "1 refill",
+    "1 take rpw",
+    "0 buy 17",
+    "1 refill"
+   ],
+   "last": {
+    "p": 1,
+    "m": {
+     "t": "refill"
+    },
+    "placed": 5,
+    "fav": "supply"
+   },
+   "acted": false,
+   "refilled": true
+  }
+ }
+}
