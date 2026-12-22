@@ -44,7 +44,7 @@
     return (UI.open = o);
   }
   function render() {
-    var F = UI.foe; again.hidden = !(G && F && F.evs.length && !UI.busy && !G.done && UI.mode === 'play' && !(G.ask && G.ask.h === 'block'));
+    var F = UI.foe; again.hidden = !(G && F && F.evs.length && !UI.busy && !G.done && UI.mode === 'play' && !(G.ask && /^(block|place)$/.test(G.ask.h)));
     var desk = isDeskUI(), home = desk ? $('dockbody') : $('board'); if (box.parentNode !== home) home.appendChild(box); else if (desk && box !== home.lastElementChild) home.appendChild(box);
     box.innerHTML = ''; box.hidden = true; if (!G || (G.done && !UI.busy) || (!desk && !UI.room) || (window.GXST && GXST.active && GXST.active())) return;
     var op = openCards(), figs = (UI.view ? UI.view.list() : G.figs).filter(function (f) { return (f.kind === 'mon' || f.kind === 'boss') && f.hp > 0 && f.pos && E.seen(G, f.pos); });

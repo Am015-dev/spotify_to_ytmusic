@@ -10,18 +10,18 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'vale-of-banners.html'))
 const SIZES = (process.argv[2] || '402x874,1366x768').split(',').map(s => s.split('x').map(Number));
 const PROOF = path.join(__dirname, '..', 'proof'); fs.mkdirSync(PROOF, { recursive: true });
 const probs = [];
-const B = '#tv .acts .btn:not(.alt)', MK = { tab: 'market' }, ES = { tab: 'estate' };
-// taps per lesson: strings are selectors, {tab} switches the phone tab (skipped when there are no tabs), 'game:ai' / 'game:dumb' play the whole season
+const B = '#tv .acts .btn:not(.alt)', AT = d => ({ stall: d });   // a stall must be open before its tiles can be touched on a phone
+// taps per lesson: strings are selectors, {stall} opens that stall on a phone, 'game:ai' / 'game:dumb' play the whole season
 const SOLVE = {
-  take: { wrong: [MK, '#mt-2-0', B], right: [MK, '#mt-4-0', B] },
-  build: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-11'] },
+  take: { wrong: [AT(2), '#mt-2-0', B], right: ['#die-0', '#mt-4-0'] },
+  build: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-11'] },
   region: { wrong: ['#st-1', '#ec-25'], right: ['#st-0', '#ec-33'] },
   pasture: { wrong: ['#st-0', '#ec-5'], right: ['#st-1', '#ec-5'] },
-  sell: { wrong: ['#gd-1', B], right: ['#gd-3', B] },
-  bend: { wrong: [MK, '#mt-3-0', B], right: [MK, '#mt-1-0', B] },
-  lane: { wrong: ['#die-0', '#wk0'], right: [MK, '#bl-0', B] },
-  hall: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-11', '#st-0', '#ec-24'] },
-  barge: { wrong: ['#die-0', '#wk0', '#wk1'], right: ['#st-0', '#ec-17', MK, '#gs-3'] },
+  sell: { wrong: ['#gd-1', B], right: ['#die-0', '#gd-3'] },
+  bend: { wrong: ['#die-1', '#mt-3-0'], right: ['#die-0', '#up-0', '#mt-1-0'] },
+  lane: { wrong: ['#die-0', '#r-workers'], right: ['#r-silver', '#bl-0'] },
+  hall: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-11', '#ec-24'] },
+  barge: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-17', AT(3), '#gs-3'] },
   game: { wrong: ['game:dumb'], right: ['game:ai'] }
 };
 async function run(b, W, H) {
@@ -39,18 +39,17 @@ async function run(b, W, H) {
   const tapSel = async sel => {   // the lesson card re-places itself when its text changes: tap only once the target has stopped moving and is reachable
     let pt = await where(sel);
     for (let k = 0; k < 6 && !pt; k++) { await tick(p, 400); pt = await where(sel); }   // a tab or dialog may still be opening
-    if (!pt && /^#(gs|mt|bl)-/.test(sel) && phone) { await tapSel('#tab-market'); pt = await where(sel); }   // a player whose market view closed taps the Market tab
     for (let k = 0; k < 10 && pt; k++) { await tick(p, 300); const q = await where(sel); if (!q) { pt = q; break; } const still = Math.abs(q.x - pt.x) < 1 && Math.abs(q.y - pt.y) < 1; pt = q; if (still && pt.ok) break; }
     if (!pt) { await dbgSel(sel); note('nothing to tap: ' + sel); return false; } if (!pt.ok) note('something covers ' + sel + ' (' + pt.by + ')');
     await p.touchscreen.tap(pt.x, pt.y); await tick(p, 400); return true;
   };
-  const dbgSel = async sel => process.env.DBG && console.log('SEL', JSON.stringify(await p.evaluate(() => ({ tab: UI.tab, busy: UI.busy, pend: G.pend.length, sel: [...document.querySelectorAll('.tab')].map(t => t.id + ':' + t.getAttribute('aria-selected')) }))), sel, JSON.stringify(await p.evaluate(sel => [...document.querySelectorAll(sel)].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), !!e.offsetParent, e.className]; }), sel)));
+  const dbgSel = async sel => process.env.DBG && console.log('SEL', JSON.stringify(await p.evaluate(() => ({ busy: UI.busy, pend: G.pend.length, sel: [...document.querySelectorAll('.tab')].map(t => t.id + ':' + t.getAttribute('aria-selected')) }))), sel, JSON.stringify(await p.evaluate(sel => [...document.querySelectorAll(sel)].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), !!e.offsetParent, e.className]; }), sel)));
   const myTurn = () => p.waitForFunction(() => { if (UI.gate) document.getElementById('goon').click(); return G && !G.over && isHuman(VB.actor(G)) && !UI.busy; }, null, { timeout: 5000 })   /* each rival step waits for a tap */
     .then(() => true, () => false);
   const live = id => p.waitForFunction(id => { const s = GXST.state(); return s.id === id && s.phase === 'play' && s.live; }, id, { timeout: 20000 });
   const phase = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 12000 }).then(async ok => { await tick(p, 1500); return ok; }, () => false);   // the card re-places itself within 250 ms of a change: let it settle like a human would
   const step = async s => {
-    if (typeof s === 'object') { const has = await p.$('#tab-' + s.tab); for (let k = 0; k < 3 && has && await has.isVisible() && (await has.getAttribute('aria-selected')) !== 'true'; k++) await tapSel('#tab-' + s.tab); return; }
+    if (typeof s === 'object') { if (phone && !(await p.$('.stall.open[data-stall="' + s.stall + '"]'))) await tapSel('.stall[data-stall="' + s.stall + '"]'); return; }
     if (s.startsWith('game:')) {
       for (let n = 0; n < 60; n++) {
         if (!(await myTurn())) break;
@@ -107,8 +106,8 @@ async function run(b, W, H) {
   await p.mouse.move(hd[0], hd[1]); await p.mouse.down(); await p.mouse.move(hd[0] + 4, hd[1] + 30, { steps: 4 }); await p.mouse.move(hd[0] + 8, hd[1] + 60, { steps: 4 }); await p.mouse.up(); await tick(p, 300);
   if (!(await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('gxst-vale-of-banners')).pos; } catch (e) { return null; } }))) note('drag position not saved');
   await tick(p, 1500); await tapSel('.gxst-hd .gxst-ib[aria-label="Close"]'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
-  if (phone) { if (await p.$('.gxst-q')) note('phone: Lessons belongs in Menu, not the bar'); await tapSel('.gx-bar [data-gx="setd"]'); await tick(p, 600); await p.evaluate(() => { const b = document.getElementById('lessM'); b.click(); if (b.dataset.sure) b.click(); }); await tick(p, 300); }   /* phones: Menu > Lessons */
-  else await tapSel('.gxst-q'); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
+if (await p.$('.gxst-q')) note('Lessons belong in Rules, not the bar'); await tapSel('.gx-bar [data-gx="rulesd"]'); await new Promise(r => setTimeout(r, 200)); await tapSel('#lessM'); await tick(p, 1500);
+  s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   const cols = phone ? 5 : 3, cw = phone ? 250 : 455, ch = Math.round(cw * H / W);
   const cells = shots.map((bf, i) => '<figure><img src="data:image/jpeg;base64,' + bf.toString('base64') + '"><figcaption>' + (i + 1) + ' ' + ids[i] + '</figcaption></figure>').join('');

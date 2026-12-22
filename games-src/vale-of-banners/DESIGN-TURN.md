@@ -1,24 +1,34 @@
-# The phone turn, drawn before code (22 Dec 2026)
+# The turn, drawn before code (22 Dec 2026, second drawing: "gamers do not understand what they have to do on their turn")
 
-One light wooden table, 402x724. From top to bottom, and nothing ever changes place:
+One table, no tabs, nothing hidden behind a button. The dice are the turn.
 
-    bar        scores (tap a rival's score = look at their estate), rules, menu
-    strip      where I am: "Your estate" / "The market" / "Azure's estate", and "Spring, round 1 of 5"
-    PLACE      the big thing. My estate, or the market when I walk there. In lessons the goal sits on the strip.
-    my mat     3 storage slots, then my goods crates
-    line       one sentence, max 12 words
-    tray       my two dice, silver, workers. The only dice on the screen.
-    2 buttons  left: walk (To the market / Back to my estate). Right: Hire workers, then End turn.
+```
+LAPTOP 2048x1085                                                   PHONE 402x724
++ bar: scores, bulb, rules, menu ------------------------------+   + bar: scores, bulb, rules, menu +
+| season track: Spring o o . . . +10 | Summer +8 | ...  | side |   | whose turn, season, "Plan"     |
+| MARKET 2x3 stalls |  MY ESTATE                         | rival|   | MARKET one row: 1 2 3 4 5 6 $  |
+| each: number,     |  big numbers only where I can      | his  |   | the stall of my die opens      |
+| my dice mark,     |  reach; a tag on each field I can  | dice,|   | MY ESTATE                      |
+| rival dice mark,  |  start: 2/5 +25                    | tiles|   |                                |
+| two tiles, crates |                                    | PLAN |   | storage 3, crates              |
+| back lane         |                                    | race |   | one line                       |
++--------------------------------------------------------+ goals|   | DICE  silver workers  End turn |
+| MY DICE (large, - and +) | one line, storage | crates, | pts  |   +--------------------------------+
+|                          |                   | silver, workers, End turn                      |
+```
 
-| # | Screen | On the table | What moves | What I tap |
-|---|---|---|---|---|
-| 1 | My turn starts | my estate, mat, tray | my two dice tumble in the tray and rest | a die, a stored tile, or "To the market" |
-| 2 | The market | six stalls with awnings, back lane; mat and tray stay | nothing until I tap | a tile: its card shows cost and what it does; "Take" |
-| 3 | I took a tile | market stays | tile slides from stall to my storage slot, the die goes pale | the stored tile (walks home) or the other die |
-| 4 | I build | my estate, legal spaces lit with the points they give | tile slides from storage to the space, points fly to my score with the reason | a lit space |
-| 5 | Both dice pale | same table | nothing | "End turn" |
-| 6 | Rival's turn, one step at a time | the rival's side of the table: their mat, crates and dice in their colour; market or their estate as the place | ring on the piece, it travels, it rests, the line says who, what, why | anywhere, "Tap to go on" at the edge; or "Skip to my turn" |
-| 7 | New round | the market, white die on its stall | the crate drops on that stall | anywhere; then screen 1 |
+| I do | The table answers |
+|---|---|
+| nothing yet | both dice breathe; the line says what is at stake, never which move is best |
+| touch a die | it rises; its stall, the spaces with its number where a stored tile fits, crates of its number and the workers pile light up, everything else goes quiet |
+| touch - or + on the die | one worker goes onto the die, the number changes, the lights follow |
+| touch a lit thing | the die does it and turns over |
+| touch my silver | the back lane lights up |
+| build a castle, hall, barge ... | the chain: a gold free die, or the stalls that may give a tile, light up at once; "Chain 2", "Chain 3" |
+| both dice turned over | End turn |
 
-One window at a time: a tile card, a goods card, scores, rules or menu. No turn banner, round card, "turn over" card, peek card, view tabs or
-second row of dice.
+Rival: his dice lie open and mark the stalls they can reach; a small banner marks the tile he would take if I leave it. His turn is played on
+his own table (laptop: his estate at the side, phone: his estate comes to the middle), one move after the other.
+
+First game: src/first.js. Three short seasons of one game (take, build, close a field; castle and workers; goods, barge, animals), then the full
+game. The ten one-rule lessons are in Rules > Practise one rule.

@@ -124,7 +124,7 @@ function stake() {   // one true sentence about the table: what threatens me, wh
   if (G.solo) return left ? left + ' steps to go in ' + (15 - G.gen) + ' generations.' : 'The planet is ready. Now collect points.';
   if (!left) return 'The planet is finished: last generation.';
   if (Object.keys(G.milestones).length < 3) OH.MAP.MILESTONES.forEach(function (m) { if (G.milestones[m.k] !== undefined) return; var me = OH.mileMetric(0, m.m); OH.others(0).forEach(function (p) { var v = OH.mileMetric(p, m.m); if (v >= m.need) o.push([9, who(p) + ' can claim ' + m.name + ' now.']); else if (v === m.need - 1 && m.k !== 'terra') o.push([6, who(p) + ' is one short of ' + m.name + '.']); }); if (me < m.need && me >= m.need - 1 && m.k !== 'terra') o.push([5, 'You are one short of ' + m.name + '.']); });
-  if (left <= 8) o.push([8, 'Only ' + left + ' steps until the planet is finished.']);
+  if (left <= 8) o.push([8, left === 1 ? 'One more step and the planet is finished.' : 'Only ' + left + ' steps until the planet is finished.']);
   if (G.temp === -26 || G.temp === -22) o.push([3, 'The next temperature step also gives 1 heat production.']); if (G.temp === -2) o.push([7, 'The next temperature step also brings an ocean.']); if (G.oxy === 7) o.push([7, 'The next oxygen step also warms the planet.']);
   if (P0().energy > 0) o.push([1, 'Unused energy turns into heat at the harvest.']);
   var s = OH.G.pl.map(function (P, i) { return OH.score(i).total; }), best = Math.max.apply(null, s.slice(1)); o.push([2, s[0] > best ? 'You lead by ' + (s[0] - best) + '.' : s[0] < best ? who(s.indexOf(best, 1)) + ' leads by ' + (best - s[0]) + '.' : 'You are level.']);
@@ -139,16 +139,16 @@ function mine() {
     else act({ t: 'choose', i: pd.d.ok[0] });
     return;
   }
-  if (G.phase === 'setup') return setupWin(); if (G.phase === 'draft') return draftWin(); if (G.phase === 'research') return buyWin();
-  if (G.phase === 'final') { setLine('Last chance: turn 8 plants into a greenery.', OH.validMoves().some(function (m) { return m.t === 'green'; }) ? [['done', 'Finish', ''], ['green', 'Plant', 'go']] : [['done', 'Count the points', 'go']]); return; }
+  if (G.phase === 'setup') return setupWin(); if (G.phase === 'draft') { if (G.draft.hands[0].length === 1) { act({ t: 'draft', id: G.draft.hands[0][0] }); return; } return draftWin(); } if (G.phase === 'research') return buyWin();
+  if (G.phase === 'final') { setLine('Last chance: ' + OH.greenCost(0) + ' plants make a greenery.', OH.validMoves().some(function (m) { return m.t === 'green'; }) ? [['done', 'Finish', ''], ['green', 'Plant', 'go']] : [['done', 'Count the points', 'go']]); return; }
   myLine();
 }
 var idleT = 0;
 function myLine() {
-  var G = OH.G, b = [], tell = UI.fg ? fgLine() : null, last = UI.steps.length;
+  var G = OH.G, alone = OH.others(0).every(function (p) { return G.pl[p].passed; }), b = [], tell = UI.fg ? fgLine() : null, last = UI.steps.length;
   if (UI.undo.length) b.push(['undo', A.gl('undo').replace('class="gl"', 'width="22" height="22"'), '', 'Undo']); else if (last && !UI.fg) b.push(['again', 'Show again', '']);
-  b.push(['hint', A.gl('bulb').replace('class="gl"', 'width="22" height="22"'), '', 'Ask for an idea']); b.push(G.acts ? ['end', 'End turn', 'go'] : ['pass', 'Pass', '']);
-  setLine(UI.note || tell || (G.acts ? 'One more action, or end your turn.' : 'Your turn. ' + stake()), b, UI.note || tell ? '' : G.acts ? stake() : summary() || 'Take 1 or 2 actions.'); UI.note = '';
+  b.push(['hint', A.gl('bulb').replace('class="gl"', 'width="22" height="22"'), '', 'Ask for an idea']); b.push(G.acts && !alone ? ['end', 'End turn', 'go'] : ['pass', 'Pass', '']);
+  setLine(UI.note || tell || (alone && !G.solo ? 'The others have passed: go on, or pass.' : G.acts ? 'One more action, or end your turn.' : 'Your turn. ' + stake()), b, UI.note || tell ? '' : G.acts ? stake() : summary() || 'Take 1 or 2 actions.'); UI.note = '';
   if (UI.fg) fgIdle();
 }
 function summary() { var by = {}; UI.steps.forEach(function (s) { (by[s.p] = by[s.p] || []).push(s.short); }); return Object.keys(by).map(function (p) { return who(+p) + ': ' + by[p].join(', '); }).join('. '); }
@@ -193,7 +193,7 @@ function look(id, p) {
 function sellWin() { openWin('Sell cards', '<p>Each card brings 1 credit. Selling is one action.</p><div class="deal" style="--dw:' + (L.wide ? 170 : 112) + 'px">' + P0().hand.map(function (id) { return '<button class="dc" data-pick="' + id + '">' + A.face(C[id], { flat: 1 }) + '</button>'; }).join('') + '</div>', '<span class="sp" id="cnt">Choose cards to sell.</span><button class="btn go" data-do="sell" disabled id="okb">Sell</button>', { k: 'sell', w: 1100 }); UI.pick = {}; }
 // ---------- companies, buying, drafting ----------
 function dealCard(id, o) { return '<button class="dc' + (o.on ? ' on' : '') + '" data-' + o.d + '="' + id + '">' + A.face(OH.card(id), { flat: 1, cost: C[id] ? OH.cardCost(0, id) : undefined }) + '<span class="say">' + (L.wide || !C[id] ? '' : '<b>' + esc(C[id].name) + '.</b> ') + say(OH.card(id)) + '</span><span class="pick">' + o.t + '</span></button>'; }
-function dw(n) { return L.wide ? Math.min(Math.round(n > 4 ? ((L.H * .92 - 225) / 2 - 125) / 1.42 + 16 : L.H * .24), Math.floor((L.W * .92 - 60) / n - 14)) : Math.floor((L.W - 46) / 2); }
+function dw(n) { return L.wide ? Math.min(Math.round(n > 4 ? Math.max(172, ((L.H * .92 - 225) / 2 - 125) / 1.42 + 16) : L.H * .24), Math.floor((L.W * .92 - 60) / n - 14)) : Math.floor((L.W - 46) / 2); }
 function setupWin() {
   var P = P0(), S = UI.setup = UI.setup || { corp: null, buy: {} };
   if (!S.corp || S.step !== 2) { openWin('Choose your company', '<p>It gives you your first credits and one power for the whole game.</p><div class="deal comp" style="--dw:' + (L.wide ? Math.round(Math.min(L.W * .21, L.H * .36)) : L.W - 32) + 'px">' + P.offer.corps.map(function (id) { return dealCard(id, { d: 'corp', t: OH.CORPS[id].mc + ' credits' + (OH.CORPS[id].beginner ? ', all cards free' : '') }); }).join('') + '</div>', '', { stay: true, k: 'corp', w: 2400 }); setLine('Choose your company.', []); return; }
@@ -211,7 +211,7 @@ function buyWin() {
 }
 function draftWin() {
   var G = OH.G, h = G.draft.hands[0], got = G.draft.picked[0], to = who(G.gen % 2 ? G.pl.length - 1 : 1);
-  openWin('Generation ' + G.gen + ': take one card', '<p>' + (h.length > 1 ? 'The others go to ' + to + '. You buy at the end.' : 'The last one is yours.') + '</p><div class="deal comp few" style="--dw:' + dw(4) + 'px">' + h.map(function (id) { return dealCard(id, { d: 'draft', t: 'Take it' }); }).join('') + '</div>' + (got.length ? '<p style="margin-top:10px"><b>Taken so far:</b> ' + got.map(function (id) { return esc(C[id].name); }).join(', ') + '</p>' : ''), '', { peek: true, stay: true, k: 'draft', w: 2400 }); setLine('Take one card, pass the rest on.', []);
+  openWin('Generation ' + G.gen + ': take one card', '<p>' + (h.length > 2 ? 'The others go to ' + to + '.' : 'The other goes to ' + to + ', and the last one comes to you.') + ' You buy at the end.' + '</p><div class="deal comp few" style="--dw:' + dw(4) + 'px">' + h.map(function (id) { return dealCard(id, { d: 'draft', t: 'Take it' }); }).join('') + '</div>' + (got.length ? '<p style="margin-top:10px"><b>Taken so far:</b> ' + got.map(function (id) { return esc(C[id].name); }).join(', ') + '</p>' : ''), '', { peek: true, stay: true, k: 'draft', w: 2400 }); setLine('Take one card, pass the rest on.', []);
 }
 function peek() { $('win').classList.remove('on'); $('shade').classList.remove('on'); setLine('Look around. The cards wait.', [['back', 'Back to the cards', 'go']]); }
 // ---------- goals, prizes, projects, tables of others ----------
@@ -223,17 +223,19 @@ function prizeWin(k) {
   var a = OH.MAP.AWARDS.filter(function (x) { return x.k === k; })[0], G = OH.G, f = G.awards.indexOf(k) >= 0, ok = myTurn() && OH.awardOk(0, k), cost = OH.AWARD_COST[G.awards.length], why = f ? '' : G.awards.length >= 3 ? 'Three prizes are funded. No more this game.' : P0().mc < cost ? 'Funding costs ' + cost + ' credits.' : !myTurn() ? 'On your turn.' : '';
   openWin(a.name, '<p style="font-size:1.12em"><b>' + a.text + '</b> when the game ends: 5 points' + (G.pl.length > 2 ? ', second place 2' : '') + '. It counts for everybody, whoever paid.</p><p>Now: ' + G.pl.map(function (P, i) { return chip(i, who(i)) + ' ' + OH.awardMetric(i, a.m); }).join('   ') + '</p>' + (f ? '<p><b>Funded.</b> It counts at the end.</p>' : '<p>The first prize costs 8, the second 14, the third 20.</p>') + (why ? '<p class="why">' + why + '</p>' : ''), f ? '' : '<span class="sp"></span><button class="btn go" data-fund="' + k + '"' + (ok ? '' : ' disabled') + '>Fund for ' + (cost || 20) + '</button>', { w: 560 });
 }
+// a word about something I touched: my own buttons stay where they are
+function info(t) { if (myTurn()) { UI.note = t; myLine(); } else setLine(t, []); }
 function stdTap(k) {
   if (k === 'sell') { if (P0().hand.length && myTurn()) sellWin(); return; }
   var ok = myTurn() && OH.stdOk(0, k), c = OH.stdCost(0, k), n = PRJ.filter(function (p) { return p[0] === k; })[0], why = ok ? '' : !myTurn() ? 'On your turn.' : P0().mc < c ? 'You are ' + (c - P0().mc) + ' credits short.' : k === 'asteroid' || k === 'aquifer' ? 'That track is full.' : 'No free space for it.';
-  if (ok) { closeWin(); act({ t: 'std', k: k }); return; } setLine(n[1] + ': ' + why, [['ok', 'Good', '']]);
+  if (ok) { closeWin(); act({ t: 'std', k: k }); return; } info(n[1] + ': ' + why);
   if (UI.win) { closeWin(); }
 }
 function wellTap(r) {
   var P = P0(), n = { mc: 'Credits pay for everything. Each harvest: rating ' + P.tr + ' and production ' + P.prod.mc + '.', steel: 'Steel pays ' + OH.steelVal(0) + ' credits each for building cards.', ti: 'Titanium pays ' + OH.tiVal(0) + ' credits each for space cards.', plant: OH.greenCost(0) + ' plants make a greenery. You have ' + P.plant + '.', energy: 'Energy runs card actions. What is left turns into heat.', heat: '8 heat raise the temperature 1 step. You have ' + P.heat + '.' }[r];
   if (OH.G.phase === 'final' && r === 'plant') { act({ t: 'green' }); return; }
   if (r === 'plant' && canGreen()) { act({ t: 'green' }); return; } if (r === 'heat' && canHeat()) { act({ t: 'heat' }); return; }
-  if (!UI.busy) setLine(n, [['ok', 'Good', '']]); else floatAt('.well.' + r, esc(n));
+  if (!UI.busy) info(n); else floatAt('.well.' + r, esc(n));
 }
 function rivalWin(p) { var P = OH.G.pl[p], pl = OHAI.PLANS[P.plan]; openWin(esc(P.name), '<div class="hc" style="align-items:center">' + A.portrait(p) + '<div class="tx"><b>Plan: ' + (pl ? pl.name : '?') + '</b><br>Goes for ' + (pl ? pl.aim : '?') + '.</div></div><p>' + RL.map(function (r) { return A.cube(r) + ' <b>' + P[r] + '</b> (' + sgn(P.prod[r]) + ')'; }).join('  ') + '</p><p>Rating ' + P.tr + ', ' + P.hand.length + ' cards in hand.</p>' + cardRows(p), '', { w: 1100 }); }
 function pointsWin() { openWin('How points are made', pointsTable(true) + '<p style="margin-top:10px">The game ends when the planet has 8°, 14 % oxygen and 9 oceans. Most points wins.</p>' + (L.wide ? '' : '<div>' + goalsSign() + '</div>'), '', { w: 720 }); }
@@ -275,7 +277,7 @@ var DO = {
   close: function () { closeWin(); if (UI.on && !UI.busy && OH.sideToAct() === 0) mine(); }, menu: menu, rules: rules, settings: settings, allcards: function () { allCards(); }, title: title, 'continue': cont, quick: newWin, 'new': function () { newWin(); }, first: function () { fgStart(); },
   start: function () { LS.set('oh3_ng', NG); begin({ players: NG.players, lv: NG.lv, draft: NG.draft }); }, same: function () { begin(UI.last || {}); }, look: function () { closeWin(); setLine('The game is over.', [['new', 'New game', 'go']]); }, peek: peek, back: function () { mine(); }, ok: function () { mine(); render(); },
   undo: undo, hint: hint, again: again, hurry: function () { if (hurry) hurry(); }, skip: function () { UI.skip = true; if (hurry) hurry(); }, end: function () { act({ t: 'end' }); }, done: function () { act({ t: 'done' }); }, green: function () { act({ t: 'green' }); },
-  pass: function () { var n = OH.validMoves().filter(function (m) { return m.t === 'play' || m.t === 'act' || m.t === 'mile'; }).length; if (n && !UI.sure) { UI.sure = true; setLine('Pass? You are out until the harvest.', [['ok', 'Not yet', ''], ['pass', 'Pass', 'go']], 'You could still do ' + n + ' thing' + (n > 1 ? 's' : '') + '.'); return; } UI.sure = false; act({ t: 'pass' }); },
+  pass: function () { var n = OH.validMoves().filter(function (m) { return m.t === 'play' || m.t === 'mile' || m.t === 'act' && !OH.card(m.id).action[m.i].do.every(function (o) { return o.per === 'citiesAll' && !OH.cities(0, true); }); }).length; if (n && !UI.sure) { UI.sure = true; setLine('Pass? You are out until the harvest.', [['ok', 'Not yet', ''], ['pass', 'Pass', 'go']], 'You could still do ' + n + ' thing' + (n > 1 ? 's' : '') + '.'); return; } UI.sure = false; act({ t: 'pass' }); },
   place: function () { if (UI.sel) act({ t: 'place', s: UI.sel }); }, corps: function () { UI.setup.step = 1; setupWin(); }, found: function () { var S = UI.setup, m = { t: 'setup', corp: S.corp, buy: Object.keys(S.buy).filter(function (k) { return S.buy[k]; }) }; closeWin(); act(m); }, buy: function () { var ids = P0().research.filter(function (id) { return UI.buy.sel[id]; }); closeWin(); act({ t: 'buy', ids: ids }); },
   sell: function () { var ids = Object.keys(UI.pick).filter(function (k) { return UI.pick[k]; }); closeWin(); act({ t: 'sell', ids: ids }); }, stage: function () { closeWin(); fgNext(); }, know: function () { closeWin(); fgSkip(); }
 };
@@ -300,7 +302,7 @@ function tap(e) {
   if (el = q('.hex')) {
     var id = el.dataset.s, pd = OH.G.pending;
     if (pd && pd.p === 0 && pd.h === 'place') { if (pd.d.spaces.indexOf(id) < 0) { setLine(whyNotSpace(id, pd.d.t), []); return; } if (UI.sel === id) { act({ t: 'place', s: id }); return; } UI.sel = id; sfx('tap'); render(); mine(); return; }
-    if (!UI.busy) { var S = OH.MAP.spaces[id], T = OH.G.tiles[id]; setLine((S.name ? S.name + ': ' : '') + (T ? (T.t === 'ocean' ? 'an ocean' : (T.o === 0 ? 'your ' : T.o > 0 ? who(T.o) + '’s ' : 'a neutral ') + (T.t === 'special' ? OH.card(T.card || 'p050').name : T.t)) : (S.ocean ? 'only an ocean can lie here. ' : S.reserved ? 'kept for one city card. ' : S.volcanic ? 'a volcano. ' : '') + 'Bonus: ' + (spaceSay(id))), [['ok', 'Good', '']]); return; }
+    if (!UI.busy) { var S = OH.MAP.spaces[id], T = OH.G.tiles[id]; info((S.name ? S.name + ': ' : '') + (T ? (T.t === 'ocean' ? 'an ocean' : (T.o === 0 ? 'your ' : T.o > 0 ? who(T.o) + '’s ' : 'a neutral ') + (T.t === 'special' ? OH.card(T.card || 'p050').name : T.t)) : (S.ocean ? 'only an ocean can lie here. ' : S.reserved ? 'kept for one city card. ' : S.volcanic ? 'a volcano. ' : '') + 'Bonus: ' + (spaceSay(id)))); return; }
   }
   if (hurry && UI.speed !== 'wait') hurry();
 }

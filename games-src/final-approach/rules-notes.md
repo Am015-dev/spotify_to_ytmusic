@@ -119,3 +119,6 @@ that kerosene below 0 (not 0) is the loss, that the third reroll token sits in t
 Researched only from the digital implementation's data, so only partly reliable: about 20 more scenarios with new airports, and new modules: alarms (six alarm tokens: concentration, brakes, landing gear, flaps, pilot radio, co-pilot radio),
 total trust (a round with no briefing), turbulence, bad visibility (two dice set aside), stuck landing gear, penguins on the runway, a shortened altitude track, head-on wind, and engine loss (engine spaces blocked, auto-advance one space).
 Each is a flag on top of this engine (`G.mods`), so the expansion is a data and rule-hook job, not a rewrite. Website extras (Ready-to-Play remixes, promo airports) are also later.
+
+## 22 Dec 2026
+The symbols on the approach strips (planes, traffic, turns) were searched again: only the number of airports (11) and flights (21) is public as text. The rules page says that they are unchecked and that talk is a list of phrases.
