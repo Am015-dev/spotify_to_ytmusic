@@ -98,5 +98,9 @@ Source kinds: RB = public rulebook PDF, G = public guides and reviews (fan wiki 
 | Casual replay without rewards | rewards again | Replay (no rewards); only the stars can improve (SCEN-10) | RB |
 | Town level, reputation, retirement, personal quests, card upgrades | not said that they are from elsewhere | the rules page says they come from the bigger sister of this box | audit |
 
-Not verified: the real hero cards one by one, the other published goals, the exact events. Boss HP factors went up (matron 1.35, engine .75,
+Not verified: the real hero cards one by one, the other published goals, the exact events. Boss HP factors went up (matron 1.35, engine .6,
 abbot .75, unlit .5) because the heroes hit harder; these factors were always our own tuning.
+
+Simulated with the helper playing (5 parties of 2, 3 and 4 heroes, all 22 scenarios): 880 games, 614 won (70 %; the same helper before: 71 % of 176),
+then 660 games, 462 won (70 %). No stuck game, no illegal move. Average length 4 to 15 rounds. Hardest for the helper: scenarios 11, 18, 19 (40 to 50 %).
+Three heroes in scenario 11: the helper won 0 of 12, the same as before this change.

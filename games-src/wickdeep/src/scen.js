@@ -102,7 +102,7 @@
     outro: 'The Engine shudders and stops. Its great bell hangs by one chain.',
     lines: { door: ['The bell swings toward you. The floor shakes.'], boss: 'Corvane: My Engine never stops. It rings for you now.' },
     map: ['   ..S.S..   ', '  ..S...S..  ', '  .........  ', '######D######', '.a.o.....o.b.', '...:..B..:...', '.^...o.o...^.', '..c.......c..', '...$.....$...'],
-    legend: { B: { boss: 'engine', hpx: 0.75 }, a: M('archer', 'n', 'n', 'e'), b: M('archer', '-', 'n', 'e'), c: M('crab', '-', 'n', 'n') },
+    legend: { B: { boss: 'engine', hpx: 0.6 }, a: M('archer', 'n', 'n', 'e'), b: M('archer', '-', 'n', 'e'), c: M('crab', '-', 'n', 'n') },
     unlock: [], unlockIf: { free: [12], smash: [14] }, reward: { gold: 20 } });
 
   // ===== ACT III · Lantern Hill: the Drowned Abbot =====
