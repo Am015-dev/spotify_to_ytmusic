@@ -2,7 +2,7 @@
 // Owner rule (24 Nov): a tutorial is a set of short GAMES. Each lesson stacks a tiny real position on the real board with ONE goal;
 // you make real moves and learn the rule from the consequence. Engine: shell/gx-scenario-tutor.js (docs shell/GXST.md).
 // The rival's picks are scripted while a lesson runs, and a lesson game is never saved over your real game (refresh() checks __lessons).
-// RULE -> LESSON (every rule in rules-html.js has a lesson):
+// RULE -> LESSON (every rule in rules.js has a lesson):
 //   take every tile of one colour from a kiln, the rest slide to the middle ......... take
 //   a rack holds ONE colour and a fixed number of tiles; extra tiles fall to the floor . racks
 //   a rack is shut if its wall row already has that colour ............................ blocked
