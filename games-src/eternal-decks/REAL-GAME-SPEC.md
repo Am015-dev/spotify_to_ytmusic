@@ -31,7 +31,7 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 - R7 Beginner rows: top = Summit (each number higher than the last), middle = Hollow (each lower), bottom = Hearth (no order), the same on all four laps. Other levels: see L1-L4. STATED(HTP, RB, CO)
 - R8 The River Bonus pile holds 3 River Prisms on top of the Last Light card. STATED(RB)
 - R9 3 Favor tokens, 8 Gems (one per recipe), 6 Stars on the board. STATED(RB)
-- R10 Each Eternal's deck is 8 cards: 1 ability card + 7 number cards (Night Count: 8 number cards). The deck is shuffled at setup and not again when it is won. Its name, curse, power and the list of its 8 cards are public BEFORE it wakes; their order is not. STATED(CO, RB: shuffled at setup); which numbers and colours each deck holds is DESIGNED (no source lists them): 6-9 come most often, purple only appears here, two cards per deck are two-colour
+- R10 Each Eternal's deck is 8 cards: 1 ability card + 7 number or Prism cards (Night Count: no ability card, 6 numbers + 2 Prisms; Pale Lantern and Rattlebones: 6 numbers + 1 Prism). The deck is shuffled at setup and not again when it is won. Its name, curse, power and the list of its 8 cards are public BEFORE it wakes; their order is not. STATED(CO, RB: shuffled at setup). Numbers and colours of all 12 decks: PUBLISHED, read from the rulebook pictures on the publisher's product page (gamemarket.jp/game/184921, pictures dated Dec 2024; curse pages 11-12 show the cards). All 12 curses there match ours. Later printings changed some colours (the page says so for the 4th edition); not compared.
 
 ## The turn
 - R11 Turns go clockwise from the starting player. STATED(HTP)
@@ -91,7 +91,7 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 
 ## The fourth family members
 - F1 Foxglove (Summit family): curse no 9s. Its power card is a crown piece like the other three (R35). STATED(CO, RB)
-- F2 Night Count (Hollow family): curse no purple cards. No power card: 8 number cards. STATED(CO, RB)
+- F2 Night Count (Hollow family): curse no purple cards. No power card: its 8 cards are 6 numbers and 2 Prisms. STATED(CO, RB); cards PUBLISHED (R10)
 - F3 Dustwrap (Hearth family): curse no yellow cards and no blue/yellow cards. Power: draw 3 cards from the top of any players' decks, in any mix, into your hand (fewer only when all decks together hold fewer). STATED(CO, RB)
 - F4 Outside Beginner, one of the four in each family is left out at random at setup. STATED(CO, RB)
 
@@ -137,7 +137,7 @@ Hex Mother [no Prism cards; make a Gem for free], Night Count [no purple; no pow
 - B11 Each Star gives a Star Bonus: the active player takes one of the 9 purple Star cards (1-9) of their choice into hand. STATED(RB); numbers 1-9 are DESIGNED
 - B12 The Hearth 4th-lap Star is not used. STATED(RB)
 - B13 The 4th Key wins at once (R15 order applies). STATED(FAQ)
-- B14 Night Count has no power card, so its deck is 8 number cards. DESIGNED (RB: "Ability: none")
+- B14 Night Count has no power card: 6 numbers and 2 Prisms. PUBLISHED (R10). The four Ghost Quarter Eternals use the same decks as their Stage A selves.
 
 Stage B balance (node rules-test.js, 200 games each): random 0/0/0%; habits bot 15% (2p), 2% (3p), 1% (4p). It has no screens yet, so it stays off in the UI.
 
