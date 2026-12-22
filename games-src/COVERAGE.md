@@ -18,7 +18,7 @@ Things and rules: how many are in with the published number and function. A box 
 | kaiten-kitchen | Dipping Bowl promo | 0 of 1 | 0 of 10 | 0 | 0 | 6 | 5 | not started |
 | lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
-| onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
+| onyx-atelier | The base game | 29 of 29 | 52 of 53 | 0 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
 | stitchwise | The base game | 9 of 16 | 21 of 23 | 3 | 6 | 0 | 0 | incomplete |
@@ -648,7 +648,7 @@ Things and rules: how many are in with the published number and function. A box 
 |---|---|---|---|---|
 | Goal tile showing the three ways to win | 1 | 1 | in: test: rules-test.js 'win text: 20 points, 10 crowns, 10 points in one colour' | BOOK |
 | Jewel cards | 67 | 67 | in: test: rules-test.js '67 jewels: 30 / 24 / 13' | BOOK |
-| Cost, bonus, points, crowns and power of each single jewel | 67 | 67 | part: second public list of all 67 cards compared once by script on 22 Dec: no difference in level, bonus, cost, points, crowns or power; rules-test.js checks only the totals, not card by card | LIST |
+| Cost, bonus, points, crowns and power of each single jewel | 67 | 67 | in: test: rules-test.js 'every single jewel matches the public list' (test/jewels-list.txt, 67 cards one by one) | LIST |
 | Level 1 jewels (Rings) | 30 | 30 | in: test: rules-test.js '67 jewels: 30 / 24 / 13' | LIST |
 | Level 2 jewels (Brooches) | 24 | 24 | in: test: rules-test.js '67 jewels: 30 / 24 / 13' | LIST |
 | Level 3 jewels (Tiaras) | 13 | 13 | in: test: rules-test.js '67 jewels: 30 / 24 / 13' | LIST |
@@ -670,7 +670,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Gold tokens | 3 | 3 | in: test: rules-test.js 'tokens: 4 of each gem, 2 pearls, 3 gold' | BOOK |
 | Token board (5 x 5 with a printed spiral) | 1 | 1 | in: test: rules-test.js 'refill spiral covers 25 spaces from the centre'; the book's board picture shows the same spiral as ours turned a quarter, which does not change play | BOOK |
 | Player aid sheet (our rules panel) | 1 | 1 | in: test: rules-test.js 'Rules panel uses every shared rule sentence' | BOOK |
-| Players | 2 | 1 | part: one person against the computer only; no two people on one device | BOOK |
+| Players | 2 | 2 | in: 1 person against the computer, or 2 people on one device (title: 2 people); test: test/table-ui.js two | BOOK |
 | Patron: 3 points, no power | 1 | 1 | in: test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' | LIST |
 | Patron: 2 points and another turn | 1 | 1 | in: test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' | LIST |
 | Patron: 2 points and a Favour | 1 | 1 | in: test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' | LIST |
@@ -682,13 +682,13 @@ Things and rules: how many are in with the published number and function. A box 
 | Set-up: face up 3 of level 3, 4 of level 2, 5 of level 1 |  | in | rules-test.js: 'pyramid 5 / 4 / 3' |
 | Set-up: all 25 tokens placed at random from the centre along the spiral |  | in | rules-test.js: 'setup: all 25 tokens on the board' |
 | Set-up: 3 Favours above the board, 4 patrons below |  | in | rules-test.js: '4 patrons on show' |
-| Set-up: first player at random |  | part: ui.js newGame picks at random; no test |  |
+| Set-up: first player at random |  | in | test/table-ui.js facts: 'the first player is picked at random' |
 | Set-up: the second player takes 1 Favour |  | in | rules-test.js: 'the second player starts with 1 Favour' |
 | Turn: optional actions first (Favour, then refill), then exactly one mandatory action |  | in | rules-test.js: 'no Favour after a refill' |
 | Favour: return one or more, take 1 gem or pearl each, never gold |  | in | rules-test.js: 'a Favour takes any one gem, never gold' |
-| Tokens a player holds are visible to the rival |  | part: shown in the rival strip (ui.js); no test |  |
+| Tokens a player holds are visible to the rival |  | in | test/table-ui.js facts: 'the rival's tokens are on show' |
 | Refill: not with an empty bag |  | in | rules-test.js: 'empty bag: no refill' |
-| Refill: bag mixed, empty spaces filled along the spiral until the bag is empty, rival takes a Favour |  | in | rules-test.js: 'refill: bag onto board, rival gains a Favour' |
+| Refill: bag mixed, empty spaces filled along the spiral until the bag is empty, rival takes a Favour |  | in | rules-test.js: 'refill: bag onto board, rival gains a Favour', 'refill: the bag is mixed first, so the same bag never comes back in a known order' |
 | Favour to take with none above the board: from the rival |  | in | rules-test.js: 'none in the supply: Favour taken from the player' |
 | Already holding all 3 Favours: nothing happens |  | in | rules-test.js: 'rival already holds all 3: nothing happens' |
 | If no mandatory action is possible you must refill first |  | in | rules-test.js: 'no action possible: you must refill' |
@@ -699,31 +699,31 @@ Things and rules: how many are in with the published number and function. A box 
 | Keep: not without gold on the board |  | in | rules-test.js: 'keep: impossible with no gold on the board' |
 | Keep: never more than 3 kept jewels |  | in | rules-test.js: 'at most 3 kept jewels' |
 | Keep: take a gold of your choice, then a jewel from the pyramid or the top of any deck |  | in | rules-test.js: 'reserve blind from the deck, take a gold' |
-| Kept jewels are secret from the rival; the owner may look at any time |  | part: ui.js shows only the number for the rival and a blind draw as hidden; no test |  |
+| Kept jewels are secret from the rival; the owner may look at any time |  | in | test/table-ui.js facts: 'kept jewels are secret: only their number is shown' |
 | Keeping is the only way to get gold |  | in | rules-test.js: 'gold never taken with the take action' |
-| Kept jewels have no effect until bought and no penalty at the end |  | part: engine.js counts only bought cards; no test |  |
+| Kept jewels have no effect until bought and no penalty at the end |  | in | rules-test.js: 'a kept jewel has no effect until it is bought' |
 | Taken or bought pyramid card is replaced from its deck |  | in | rules-test.js: 'keep from the pyramid: the slot refills from its deck' |
 | Empty deck: the space stays empty |  | in | rules-test.js: 'empty deck: the slot stays empty' |
-| Buy from the pyramid or your kept jewels |  | part: engine.js validMoves; buying a kept jewel has no test of its own |  |
+| Buy from the pyramid or your kept jewels |  | in | rules-test.js: 'buy a jewel you kept' |
 | Gold stands for any gem or pearl (also when you hold the gem) |  | in | rules-test.js: 'the gem stays, a gold goes' |
 | Spent tokens go back into the bag |  | in | rules-test.js: 'paid tokens go back into the bag' |
 | Each bonus lowers the cost in its colour by 1; a double bonus by 2 |  | in | rules-test.js: 'bonus lowers cost only of its colour' |
-| A cost cannot go below 0: no tokens gained |  | part: engine.js price() clamps at 0; no test |  |
+| A cost cannot go below 0: no tokens gained |  | in | rules-test.js: 'more bonuses than the cost: the rest is lost, no tokens gained' |
 | There are no pearl bonuses |  | in | rules-test.js: 'no jewel gives a pearl bonus' |
-| Bought cards are sorted by colour with points, crowns and bonus visible |  | part: ui.js player columns; no test |  |
+| Bought cards are sorted by colour with points, crowns and bonus visible |  | in | test/table-ui.js facts: 'bought jewels lie under their colour with points and bonus' |
 | A card power is resolved at once when bought |  | in | rules-test.js: 'matching jewel asks for a colour' |
 | Power: another turn right after this one |  | in | rules-test.js: 'Encore: the same player goes again' |
 | Copy bonus: the card joins a card that has a bonus and counts as its colour |  | in | rules-test.js: 'it joins that colour (bonus and points)' |
 | Copy bonus: cannot be bought without a card with a bonus |  | in | rules-test.js: 'a matching jewel needs a coloured jewel first' |
-| Power: take 1 board token of the card colour |  | part: engine.js resolve; no test of the token being taken |  |
+| Power: take 1 board token of the card colour |  | in | rules-test.js: 'Polish: the token moves from the board to the hand' |
 | That power does nothing when no such token is on the board |  | in | rules-test.js: 'Polish with no gem of its colour on the board: nothing happens' |
-| Power: take a Favour (from the rival if none are left) |  | part: engine.js resolve; no test through a bought card |  |
+| Power: take a Favour (from the rival if none are left) |  | in | rules-test.js: 'power Favour: from the rival when none are left' |
 | Power: take 1 gem or pearl from the rival, never gold |  | in | rules-test.js: 'Pinch: take a gem from the rival (not gold)' |
-| That power does nothing when the rival has no gem or pearl |  | part: engine.js resolve; no test |  |
+| That power does nothing when the rival has no gem or pearl |  | in | rules-test.js: 'Pinch: nothing when the rival holds only gold' |
 | 3rd crown: take one patron and resolve it |  | in | rules-test.js: '3 crowns: choose a patron' |
 | 6th crown: take a second patron |  | in | rules-test.js: '6 crowns: a second patron' |
-| A patron power is resolved at once |  | part: engine.js royal then resolve; no test of a patron power firing |  |
-| Taking a patron is not an action |  | part: engine.js resolve; no test |  |
+| A patron power is resolved at once |  | in | rules-test.js: 'patron Encore works at once', 'patron Favour works at once', 'patron Pinch works at once' |
+| Taking a patron is not an action |  | in | rules-test.js: 'the 3rd crown brings a patron on top of the action: buying was the action' |
 | End of turn: down to 10 tokens (gems, pearls, gold), extras into the bag |  | in | rules-test.js: 'more than 10 tokens: return the extra' |
 | The token limit is settled before the win check |  | in | rules-test.js: 'the 10-token limit is settled before the win check' |
 | Win: 20 points |  | in | rules-test.js: '20 points win' |

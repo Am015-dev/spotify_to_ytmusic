@@ -117,6 +117,35 @@ function put(G, cells) { Object.keys(cells).forEach(s => { const i = G.bag.index
   const ui = require('fs').readFileSync(__dirname + '/src/ui.js', 'utf8'), tu = require('fs').readFileSync(__dirname + '/src/tutor.js', 'utf8');
   ok(['win', 'take', 'takeFav', 'keep', 'buy', 'bonus', 'fav', 'refill', 'limit', 'power', 'crowns'].every(k => ui.includes('X.' + k) || ui.includes('TXT.' + k)), 'Rules panel uses every shared rule sentence');
   ok(['take', 'buy', 'keep', 'fav', 'refill', 'limit', 'power', 'crowns', 'win', 'takeFav', 'bonus'].every(k => tu.includes('X.' + k)), 'the guided game says the same sentences'); }
+// ---- the 67 jewels one by one against a public card list (test/jewels-list.txt: level bonus count points crowns power, cost w u g r k p)
+{ const key = c => [c.lvl, c.b || '-', c.n, c.pts, c.cr, c.ab || '-', ...['w', 'u', 'g', 'r', 'k', 'p'].map(k => c.c[k] || 0)].join(' ');
+  const list = require('fs').readFileSync(__dirname + '/test/jewels-list.txt', 'utf8').trim().split('\n'), left = C.map(key);
+  list.forEach(l => { const i = left.indexOf(l); ok(i >= 0, 'jewel of the public list is in the game: ' + l); if (i >= 0) left.splice(i, 1); });
+  ok(list.length === 67 && !left.length, 'every single jewel matches the public list'); }
+// ---- rules that had no test of their own
+function hand(P, G, t) { Object.keys(t).forEach(k => { for (let i = 0; i < t[k]; i++) { G.bag.splice(G.bag.indexOf(k), 1); P.t[k]++; } }); }   // from the bag into a hand
+function show(G, id) { const l = C[id].lvl - 1; G.decks[l] = G.decks[l].filter(x => x !== id); G.pyr[l] = G.pyr[l].map(x => x === id ? G.decks[l].pop() : x); G.decks[l].push(G.pyr[l][0]); G.pyr[l][0] = id; return { t: 'buy', l, i: 0 }; }   // face up in the first slot
+{ const G = blank(); const P = G.pl[0]; hand(P, G, { k: 3 }); G.decks[0] = G.decks[0].filter(x => x !== 3); G.pyr[0] = G.pyr[0].map(x => x === 3 ? G.decks[0].pop() : x); P.res = [3];
+  ok(E.crowns(P) === 0 && E.points(P) === 0 && E.bonus(P, 'r') === 0, 'a kept jewel has no effect until it is bought');
+  E.performMove(G, { t: 'buy', res: 0 }); ok(P.res.length === 0 && P.cards[0] === 3 && P.t.k === 0 && E.crowns(P) === 1 && E.bonus(P, 'r') === 1, 'buy a jewel you kept'); E.checkInvariants(G); }
+{ const G = blank(); const P = G.pl[0]; P.res = [54]; G.decks[2] = G.decks[2].filter(x => x !== 54); G.pyr[2] = G.pyr[2].map(x => x === 54 ? G.decks[2].pop() : x);
+  P.cards = C.filter(c => c.pts >= 3 && !c.cr && c.id !== 54).map(c => c.id); const pts = P.cards.reduce((a, i) => a + C[i].pts, 0); put(G, { 0: 'r' }); E.performMove(G, { t: 'take', cells: [0] });
+  ok(G.over && E.points(P) === pts, 'a kept jewel costs nothing at the end of the game'); }
+{ const G = blank(); const P = G.pl[0]; P.cards = [4, 3, 2]; [2, 3, 4].forEach(id => { G.decks[0] = G.decks[0].filter(x => x !== id); G.pyr[0] = G.pyr[0].map(x => x === id ? G.decks[0].pop() : x); });   // 3 Ruby bonuses, the jewel asks 2 Ruby + 2 Emerald
+  hand(P, G, { g: 2, r: 1 }); const m = show(G, 16), bag = G.bag.length; E.performMove(G, m); ok(P.t.r === 1 && P.t.g === 0 && G.bag.length === bag + 2, 'more bonuses than the cost: the rest is lost, no tokens gained'); }
+{ const G = blank(); const P = G.pl[0]; hand(P, G, { u: 2, g: 2 }); put(G, { 7: 'r', 9: 'r', 11: 'k' }); E.performMove(G, show(G, 4));
+  const v = E.validMoves(G); ok(G.pend && G.pend.h === 'tok' && v.length === 2 && v.every(m => m.t === 'tok' && (m.cell === 7 || m.cell === 9)), 'Polish: only tokens of the jewel colour');
+  E.performMove(G, { t: 'tok', cell: 9 }); ok(P.t.r === 1 && G.board[9] === null && G.turn === 1, 'Polish: the token moves from the board to the hand'); E.checkInvariants(G); }
+{ const G = blank(); const P = G.pl[0]; hand(P, G, { w: 2, u: 4, p: 1 }); E.performMove(G, show(G, 32)); ok(P.fav === 1 && G.fav === 1, 'power Favour: from the supply'); }
+{ const G = blank(); const P = G.pl[0]; G.fav = 0; G.pl[1].fav = 3; hand(P, G, { w: 2, u: 4, p: 1 }); E.performMove(G, show(G, 32)); ok(P.fav === 1 && G.pl[1].fav === 2, 'power Favour: from the rival when none are left'); }
+{ const G = blank(); const P = G.pl[0], O = G.pl[1]; hand(P, G, { g: 4, k: 3 }); hand(O, G, { o: 2 }); E.performMove(G, show(G, 33)); ok(!G.pend && G.turn === 1 && O.t.o === 2, 'Pinch: nothing when the rival holds only gold'); }
+[[0, 'again'], [2, 'priv'], [3, 'steal']].forEach(([id, ab]) => { const G = blank(); const P = G.pl[0], O = G.pl[1]; P.cards = [3, 9]; [3, 9, 11].forEach(x => { G.decks[0] = G.decks[0].filter(y => y !== x); G.pyr[0] = G.pyr[0].map(y => y === x ? G.decks[0].pop() : y); }); G.decks[0].push(11);
+  hand(P, G, { u: 3 }); hand(O, G, { w: 1 }); E.performMove(G, show(G, 11)); ok(G.pend.h === 'royal' && G.turn === 0 && P.t.u === 0, 'the 3rd crown brings a patron on top of the action: buying was the action');
+  E.performMove(G, { t: 'royal', id });
+  if (ab === 'again') ok(G.turn === 0 && !G.pend && !G.acted, 'patron Encore works at once'); else if (ab === 'priv') ok(P.fav === 1 && G.turn === 1, 'patron Favour works at once');
+  else { ok(G.pend.h === 'steal', 'patron Pinch works at once'); E.performMove(G, { t: 'steal', c: 'w' }); ok(P.t.w === 1 && O.t.w === 0 && G.turn === 1, 'patron Pinch takes the token'); } E.checkInvariants(G); });
+{ const seen = new Set(); for (let sd = 1; sd <= 12; sd++) { const G = blank(); G.seed = sd * 7919; E.performMove(G, { t: 'refill' }); seen.add(G.board.join('')); } ok(seen.size === 12, 'refill: the bag is mixed first, so the same bag never comes back in a known order'); }
+{ const G = blank(); const a = JSON.stringify(G.pl[0]), b = JSON.stringify(G.pl[1]); E.flip(G); ok(JSON.stringify(G.pl[0]) === b && JSON.stringify(G.pl[1]) === a && G.turn === 1 && G.first === 1, 'two people: turning the table changes only who sits where'); E.checkInvariants(G); }
 // ---- full games, invariants after every move
 const N = +process.argv[2] || (process.env.QUICK ? 4 : 30), LV = ['easy', 'normal', 'hard'];
 let done = 0, how = {}, maxTurns = 0;

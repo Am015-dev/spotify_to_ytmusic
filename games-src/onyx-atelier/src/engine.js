@@ -88,6 +88,9 @@ var OE = (function () {
   function canTake(G, cells) { return cells.every(function (s) { var t = G.board[s]; return t && t !== 'o'; }); }
   function slots(G) { var o = []; G.pyr.forEach(function (row, l) { row.forEach(function (id, i) { if (id !== null && id !== undefined) o.push({ l: l, i: i, id: id }); }); }); return o; }
 
+  // two people on one device: seat 0 is always the one who holds it, so the table is turned round between turns
+  function flip(G) { G.pl.reverse(); G.turn = 1 - G.turn; G.first = 1 - G.first; if (G.over) G.over.winner = 1 - G.over.winner; G.last = null; return G; }
+
   function sideToAct(G) { return G.over ? -1 : G.turn; }
   function mandatory(G) {
     var P = G.pl[G.turn], out = [];
@@ -139,7 +142,7 @@ var OE = (function () {
     var p = G.turn, P = G.pl[p], O = G.pl[other(p)], ev = { p: p, m: m };
     G.last = ev;
     if (m.t === 'fav') { P.fav--; G.fav++; ev.got = G.board[m.cell]; P.t[ev.got]++; G.board[m.cell] = null; log(G, p + ' fav ' + ev.got); return ev; }
-    if (m.t === 'refill') { var placed = G.bag.length; fill(G); G.refilled = true; ev.placed = placed; ev.fav = gainFav(G, other(p)); log(G, p + ' refill'); return ev; }
+    if (m.t === 'refill') { var placed = G.bag.length; shuffle(G, G.bag); fill(G); G.refilled = true; ev.placed = placed; ev.fav = gainFav(G, other(p)); log(G, p + ' refill'); return ev; }
     if (m.t === 'take') {
       ev.got = m.cells.map(function (s) { var t = G.board[s]; G.board[s] = null; P.t[t]++; return t; });
       var pearls = ev.got.filter(function (t) { return t === 'p'; }).length;
@@ -255,6 +258,6 @@ var OE = (function () {
   }
   return { COLS: COLS, TOK: TOK, WIN: WIN, newGame: newGame, validMoves: validMoves, performMove: performMove, sideToAct: sideToAct, legal: legal, clone: clone,
     price: price, goldPay: goldPay, bonus: bonus, bonuses: bonuses, crowns: crowns, points: points, colourPts: colourPts, bestColour: bestColour, tokens: tokens, colourOf: colourOf,
-    card: card, lines: lines, checkInvariants: checkInvariants, chapterSetup: chapterSetup, winOf: winOf, lim: lim, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle };
+    card: card, lines: lines, checkInvariants: checkInvariants, chapterSetup: chapterSetup, winOf: winOf, lim: lim, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle, flip: flip };
 })();
 if (typeof module !== 'undefined') module.exports = OE;

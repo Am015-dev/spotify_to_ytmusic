@@ -129,7 +129,7 @@
       ]
     });
   }
-  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 2, 8);
-  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 18, 20);
-  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 33, 54);
+  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 1, 17);
+  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 31, 52);
+  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 6, 46);
 })();
