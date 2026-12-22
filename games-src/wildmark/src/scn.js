@@ -50,7 +50,7 @@
   GXS.add({
     id: 'wm-story', name: 'Journey: the drawn road', ask: 'Can you open stop 1?', seed: 2, when: booted,
     setup: function () { try { GXT.markDone('wildmark'); } catch (e) { } GXC.open(); return wait(500); },
-    checks: [{ kind: 'visible', sel: '.gxj-stop', name: 'a stop on the road' },
+    checks: [{ kind: 'visible', sel: '.gxj-stop.next', name: 'a stop on the road' },
       { kind: 'fn', name: '20 stops, four bosses', fn: function () { var c = CAMPAIGN.chapters; return c.length === 20 && c.filter(function (x) { return x.boss; }).length === 4 || 'chapters ' + c.length; } }]
   });
   GXS.add({
