@@ -6,7 +6,7 @@ Things and rules: how many are in with the published number and function. A box 
 |---|---|---|---|---|---|---|---|---|
 | sunglaze | The base game | 14 of 16 | 35 of 38 | 0 | 5 | 0 | 0 | incomplete |
 | sunglaze | Prism tiles (wild tiles promo) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
-| sunglaze | The two odd kilns and doubling chips | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
+| sunglaze | The two odd kilns and doubling chips | 3 of 3 | 6 of 7 | 1 | 0 | 0 | 0 | incomplete |
 | sunglaze | Glass-frame boards | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
 | sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
 | sunglaze | Two festival kilns (promo set) | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
@@ -241,11 +241,11 @@ Things and rules: how many are in with the published number and function. A box 
 | wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
 | wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| wildmark | The base game | 10 of 15 | 32 of 47 | 0 | 2 | 18 | 0 | incomplete |
-| wildmark | Rare Visitors (small card pack) | 0 of 3 | 0 of 4 | 0 | 0 | 5 | 2 | not started |
+| wildmark | The base game | 14 of 15 | 46 of 47 | 0 | 2 | 0 | 0 | incomplete |
+| wildmark | Rare Visitors (small card pack) | 1 of 3 | 3 of 4 | 1 | 0 | 0 | 2 | incomplete |
 | wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| wildmark | Waymarks (the big box) | 0 of 11 | 0 of 31 | 0 | 0 | 42 | 0 | not started |
-| wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| wildmark | Waymarks (the big box) | 9 of 11 | 30 of 31 | 3 | 0 | 0 | 0 | incomplete |
+| wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 3 | 0 | 0 | 0 | incomplete |
 | nebula-aces | The base game | 11 of 14 | 32 of 46 | 14 | 1 | 0 | 2 | incomplete |
 | nebula-aces | Wave 1 | 0 of 13 | 0 of 3 | 15 | 0 | 0 | 1 | incomplete |
 | nebula-aces | Wave 2 | 0 of 16 | 0 of 7 | 22 | 0 | 0 | 1 | incomplete |

@@ -96,15 +96,16 @@
       ['row', rbOne('forest'), 'Land bonus', '2 points for every area of 7 or more tiles.'],
       ['note', 'The other rules are the same.']] },
     { id: 'scen', title: 'Scenarios', blocks: [
-      ['line', 'There are 15. Each one fixes the five cards and sets one to four goals.'],
+      ['line', 'There are 15, and 20 far ones that use the extras. Each one fixes the five cards and sets one to four goals.'],
       ['line', 'You pass when you meet all of them, alone or against rivals.'],
       ['line', 'You do not have to win.'],
       ['note', 'In scenarios 11 and 14, lands that may not touch are counted by the edges of whole tiles.']] },
+  ].concat(rulePagesX(own), [
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'The card names and all pictures are our own.'],
       ['line', 'Tile animals and start tiles follow the published mix.'],
-      ['line', 'Left out: the 25 goals of the normal game, rule limits and the trail.'],
-      ['line', 'Added: the Journey, lessons and hints. The Journey stops keep the same rules.']] }];
+      ['line', 'You always begin. In the box, whoever saw one of the animals last begins.'],
+      ['line', 'Added: the Journey, lessons and hints. The Journey stops keep the same rules.']] }]);
   };
   GXR.init({ key: 'wildmark', title: 'How to play', pages: PAGES, drawer: 'rulesd',
     colors: { paper: '#fffaf0', ink: '#33291c', soft: '#54452f', line: '#e2d1b6', head: '#2a5a48', headInk: '#fffaf0', go: '#a83c28', goInk: '#fffaf0', tile: '#e4ecd4' } });

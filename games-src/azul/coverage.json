@@ -469,22 +469,22 @@
     {
      "what": "Special kiln with a wall round it",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Special kiln that shares with its neighbours",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Doubling chips, one per colour",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -493,56 +493,57 @@
      "rule": "Set-up: 5 / 7 / 9 normal kilns",
      "change": "two of them are swapped for the two special kilns; the total stays",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O1",
      "source": "BOOK"
     },
     {
      "rule": "Set-up",
      "change": "the 5 doubling chips lie beside the kilns as a shared supply",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O1",
      "source": "BOOK"
     },
     {
      "rule": "Left-over tiles of a kiln go to the middle",
      "change": "walled kiln: they stay on it, and it stays a kiln to take from",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O2",
      "source": "BOOK"
     },
     {
      "rule": "Left-over tiles of a kiln go to the middle",
      "change": "sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O3",
      "source": "BOOK"
     },
     {
      "rule": "Walled kiln next to the sharing kiln",
      "change": "it may receive shared tiles",
      "kind": "combination",
-     "state": "missing",
+     "state": "part",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "built (applyShare); its own test follows"
     },
     {
      "rule": "Wall-tiling may be simultaneous",
      "change": "it is done in turn order, clockwise from the first player",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O7",
      "source": "BOOK"
     },
     {
      "rule": "A placed tile scores its lines",
      "change": "once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O5 O6",
      "source": "BOOK"
     }
    ]

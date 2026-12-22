@@ -82,23 +82,23 @@
 | +10 per colour with all 5 tiles | exception: a wild tile never counts as a colour, so a covered colour space loses that bonus | in | sim/boxes.test.js P6 |
 | Blank wall side with wild tiles (book only speaks of the painted side for the colour space) | combination: we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour | ours: the sheet only speaks of the painted side: a prism from a colour rack counts as that colour, one from an all-prism rack as none | sim/boxes.test.js P7 |
 
-### The two odd kilns and doubling chips (2018, off by default): not started
+### The two odd kilns and doubling chips (2018, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Special kiln with a wall round it | 1 | 0 | missing | BOOK |
-| Special kiln that shares with its neighbours | 1 | 0 | missing | BOOK |
-| Doubling chips, one per colour | 5 | 0 | missing | BOOK |
+| Special kiln with a wall round it | 1 | 1 | in | BOOK |
+| Special kiln that shares with its neighbours | 1 | 1 | in | BOOK |
+| Doubling chips, one per colour | 5 | 5 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up: 5 / 7 / 9 normal kilns | replaces: two of them are swapped for the two special kilns; the total stays | missing |  |
-| Set-up | adds: the 5 doubling chips lie beside the kilns as a shared supply | missing |  |
-| Left-over tiles of a kiln go to the middle | exception: walled kiln: they stay on it, and it stays a kiln to take from | missing |  |
-| Left-over tiles of a kiln go to the middle | exception: sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together | missing |  |
-| Walled kiln next to the sharing kiln | combination: it may receive shared tiles | missing |  |
-| Wall-tiling may be simultaneous | replaces: it is done in turn order, clockwise from the first player | missing |  |
-| A placed tile scores its lines | adds: once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip | missing |  |
+| Set-up: 5 / 7 / 9 normal kilns | replaces: two of them are swapped for the two special kilns; the total stays | in | sim/boxes.test.js O1 |
+| Set-up | adds: the 5 doubling chips lie beside the kilns as a shared supply | in | sim/boxes.test.js O1 |
+| Left-over tiles of a kiln go to the middle | exception: walled kiln: they stay on it, and it stays a kiln to take from | in | sim/boxes.test.js O2 |
+| Left-over tiles of a kiln go to the middle | exception: sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together | in | sim/boxes.test.js O3 |
+| Walled kiln next to the sharing kiln | combination: it may receive shared tiles | part: built (applyShare); its own test follows |  |
+| Wall-tiling may be simultaneous | replaces: it is done in turn order, clockwise from the first player | in | sim/boxes.test.js O7 |
+| A placed tile scores its lines | adds: once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip | in | sim/boxes.test.js O5 O6 |
 
 ### Glass-frame boards (2020, off by default): not started
 

@@ -1,0 +1,6 @@
+/* the journey's colours: a red carpet through a stone house (gx-journey.css), and its stage (gx-story.css) */
+.gxc.gxj-on{--gxj-head:#3a241a;--gxj-road:#8f8477;--gxj-road-edge:#4d4239;--gxj-walk:#c5383a;--gxj-walk-edge:#6f1b22;--gxj-ahead:#efe6d2;--gxj-go:#a5321f;--gxj-next:#e0622f;--gxj-ink:#2c1a14}
+.dk-stage{--gxs-room:#2c1a14;--gxs-cloth:#a5321f;--gxs-cloth2:#7f2117;--gxs-sky:#d9b98a;--gxs-paper:#fff6e0;--gxs-ink:#2c1a14;--gxs-go:#a5321f;--gxs-font:var(--hand,Georgia,serif)}
+.dk-stage .gxs-text{font-weight:500}
+.gxst-q.gxst-qfix:has(~ .gxc.gxj-on),body:has(.gxc.gxj-on) .gxst-q.gxst-qfix{display:none}
+.gxj-on .gxj-lv{background:#24150e}.gxj-on .gxj-lv button[aria-pressed=true]{background:#f0b429}
