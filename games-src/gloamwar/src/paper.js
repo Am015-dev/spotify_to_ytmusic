@@ -1,9 +1,9 @@
-/* The paper look, behind ?look=paper: the scissors and the glue. A drawing is a list of pieces of card (pens below); PC.cut builds it once as a bitmap:
+/* The paper look (the look of the game since the owner's yes, 22 Dec; ?look=old shows the one before): the scissors and the glue. A drawing is a list of pieces of card (pens below); PC.cut builds it once as a bitmap:
    every piece has a hand-cut edge, grain, a light rim towards the lamp (upper left) and a shadow on what lies behind it. No drawn outlines.
    Marks on a piece: h height over the piece behind (0 = printed flat), f [x1,y1,x2,y2] a fold (the right side lies in the shade), t torn edge, k corrugated, a opacity.
    Used by paper-folk.js (people, houses), paper-map.js (the land), paper-battle.js (battlefield, comic page). ART-BIBLE.md has the rules. */
 (function(root){'use strict';
-const on=typeof location!=='undefined'&&/[?&]look=paper/.test(location.search);root.PC={on};if(!on)return;
+const on=typeof location!=='undefined'&&!/[?&]look=old/.test(location.search);root.PC={on};if(!on)return;
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),mix=(c,d,t)=>{const a=hex(c),b=hex(d);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 let sd=1;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 /* grain: noise, long fibres, a few flecks. Neutral grey, laid over the colour */
