@@ -67,6 +67,9 @@ html body .gx-main{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1
 #barstat{flex-direction:column;gap:0;line-height:1.1;cursor:default}#barstat i{font-style:normal;font-size:14px}.acn{width:100%}
 #map .plot{fill:#e9efcf;fill-opacity:.4;stroke:#a9834f;stroke-opacity:.45;stroke-width:1.5}
 #vsign{position:absolute;left:50%;transform:translateX(-50%);top:7px;z-index:4;background:var(--foe);color:#fff;border:2px solid #fff;border-radius:18px;padding:3px 14px;font-weight:700;white-space:nowrap;pointer-events:none}
+#replayB{position:absolute;left:8px;bottom:8px;z-index:3}
+html.wm-away .cc,html.wm-away .acn{background:#d6e6f2;border-color:var(--foe)}   /* their numbers, not mine */
+.pair.his{border-color:#fff;box-shadow:0 0 0 4px var(--foe)}
 #fitB{display:none;position:absolute;right:8px;bottom:8px;z-index:3}html.wm-panned #fitB{display:block}
 #edgea{position:absolute;inset:0;pointer-events:none;z-index:3}
 #edgea .ea{position:absolute;pointer-events:auto;width:44px;height:44px;border-radius:10px;border:2px solid #dc9a10;background:var(--paper);color:var(--ink);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer}
