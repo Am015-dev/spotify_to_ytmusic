@@ -143,8 +143,10 @@ var WHR = (function () {
   }
   /* ground: a tile picture (tile-grass / tile-water / tile-rock / tile-path) when present, else a drawn texture; any image size fits
      (the pattern stretches it to one tile, preserveAspectRatio slice) */
-  function groundDefs(defs, seat) {
-    var T = { g: ['tile-grass', '#8fbf6a', '<path d="M4 14l1-4M5 14l2-3M18 6l1-4M19 6l2-3M11 22l1-3M12 22l2-3" stroke="#6fa04e" stroke-width="1.2"/><circle cx="25" cy="18" r="1.2" fill="#f4e27a"/>'],
+  var MEADOW = [null, ['#d9a35c', '#a86f2c'], ['#b7a0cb', '#7f6499'], ['#86bfb3', '#4b877b']];   // a rival's meadow has its own colour (autumn, heather, sea-green): only yours is green
+  function groundDefs(defs, seat, no) {
+    var own = window.WHP && WHP.seat ? WHP.seat() : 0, mw = no === own ? null : MEADOW[no] || MEADOW[1];
+    var T = { g: mw ? ['', mw[0], '<path d="M4 14l1-4M5 14l2-3M18 6l1-4M19 6l2-3M11 22l1-3M12 22l2-3" stroke="' + mw[1] + '" stroke-width="1.2"/>'] : ['tile-grass', '#8fbf6a', '<path d="M4 14l1-4M5 14l2-3M18 6l1-4M19 6l2-3M11 22l1-3M12 22l2-3" stroke="#6fa04e" stroke-width="1.2"/><circle cx="25" cy="18" r="1.2" fill="#f4e27a"/>'],
       w: ['tile-water', '#5aa3cf', '<path d="M3 9q4-3 8 0t8 0M13 21q4-3 8 0t8 0" stroke="#d6efff" stroke-width="1.3" fill="none" opacity=".8"/>'],
       r: ['tile-rock', '#9a8d78', '<circle cx="8" cy="10" r="4" fill="#857862"/><circle cx="21" cy="20" r="5" fill="#7a6d58"/><circle cx="23" cy="7" r="2" fill="#b3a68e"/>'],
       p: ['tile-path', '#d9c08a', '<circle cx="6" cy="8" r="1.4" fill="#b99c63"/><circle cx="20" cy="17" r="1.6" fill="#c4a873"/><circle cx="13" cy="25" r="1.1" fill="#a88a52"/>'] };
@@ -220,7 +222,7 @@ var WHR = (function () {
     var s = sv('svg', { viewBox: '-2 -2 ' + W + ' ' + H, class: 'wh-mapsvg', role: 'img', 'aria-label': 'Zoo map' });
     s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + sid, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp);
-    groundDefs(defs, sid);
+    groundDefs(defs, sid, seat);
     Object.keys(PENG).forEach(function (k) { var pt = sv('pattern', { id: 'whpg' + sid + k, patternUnits: 'userSpaceOnUse', width: 30, height: 30 }); pt.appendChild(sv('rect', { width: 30, height: 30, fill: PENG[k][0] })); var gg = sv('g', {}); gg.innerHTML = PENG[k][1]; pt.appendChild(gg); defs.appendChild(pt); });
     s.appendChild(defs);
     var cellClip = function (k) { var id = 'whcc' + sid + '-' + k.replace(',', '-'); if (!defs.querySelector('#' + id)) { var c = I.cells[k], xy = center(c.r, c.c), q = sv('clipPath', { id: id }); q.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1) })); defs.appendChild(q); } return id; };

@@ -1,6 +1,6 @@
 // ---------- Doorkick Dungeon engine: all rules live here. State is G (plain JSON); every move goes through gameAct(ds, seat). ----------
 // Rule ids [R..]/[H..] refer to rules-notes.md.
-var ANIM=1, AIDELAY=600, DEFN=4, DEFEX={}, LVMIX=null, DEFSEED=null;
+var ANIM=1, AIDELAY=600, DEFN=3, DEFEX={}, LVMIX=null, DEFSEED=null;
 const R={WIN:10,HAND:5,DWARF_HAND:6,START:4,RUN:5,SELL:1000,BERSERK:3,TURN:3,TURN_B:3,FLIGHT:3,CHARM_MIN:3,CAP:400,THEFT:4,MAXTURN:600};
 const SAVE='dkd_save2',TOUR='dkd_tour1';
 let G=null;const UI={menu:null,zoom:null,info:true,rules:false,fx:[],busy:false,pause:false,hints:true,speed:1,pass:null,lastSeat:-1,sell:null};
@@ -182,7 +182,7 @@ function die(p,why){if(p.dead)return;p.st.deaths++;fx('death',p.i);lg(p.i,`💀 
 function lootNext(){const L=G.loot;if(!L)return;while(L.i<L.ord.length&&L.pool.length){const o=L.ord[L.i];L.i++;choose(o,'loot',L.pool.slice(),{k:'loot',o},`Loot one card from ${P(L.v).nm}'s body.`);return}
   L.pool.forEach(discard);G.loot=null}
 // ---- curses [R §10] ----
-function applyCurse(p,id,by,kicked){const c=cd(id);p.st.cursed++;if(by!==p.i)note(p.i,by,'curse');
+function applyCurse(p,id,by,kicked){const c=cd(id);G.cby=G.cby||{};if(by!==p.i)G.cby[id]=by;else delete G.cby[id];p.st.cursed++;if(by!==p.i)note(p.i,by,'curse');
   lg(by,by===p.i&&kicked?`${p.nm} is hit by a curse: ${c.n}. ${c.x}`:`${P(by).nm} curses ${by===p.i?'themselves':p.nm}: ${c.n}. ${c.x}`);fx('curse',p.i);
   if(kicked&&eqItems(p).some(x=>cd(x).sp==='sandals')){lg(p.i,`${p.nm}'s Lucky Flip-Flops shrug it off.`);discard(id);return}
   const ring=p.hand.find(x=>cd(x).sp==='ward');

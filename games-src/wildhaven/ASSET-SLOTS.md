@@ -34,7 +34,7 @@ Motion (idle bob, hop-in, drop with dust, visitor walk, day/night tint) is CSS/S
 | `a-422.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Reef Sea Lion: a Predator animal from Oceania, size 4 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-423.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Kelp Sea Lion: a Predator animal from Oceania, size 3 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-424.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Outback Dog: a Predator animal from Oceania, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
-| `a-425.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Night Screecher: a Predator animal from Oceania, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
+| `a-425.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Night Leafnose: a Predator animal from Oceania, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-426.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Savanna Elephant: a Grazer animal from Africa/Africa, size 5 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-427.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Broadlip Rhino: a Grazer animal from Africa, size 4 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-428.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Treetop Giraffe: a Grazer animal from Africa, size 3 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
@@ -68,9 +68,9 @@ Motion (idle bob, hop-in, drop with dust, visitor walk, day/night tint) is CSS/S
 | `a-456.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Rock Macaque: a Primate animal from Africa, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-457.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Painted Mandrill: a Primate animal from Africa, size 5 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-458.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Hot Spring Macaque: a Primate animal from Asia, size 3 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
-| `a-459.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Crimson Leg Douc: a Primate animal from Asia, size 4 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
-| `a-460.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Spectacled Langur: a Primate animal from Asia, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
-| `a-461.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Big-eye Tarsier: a Primate animal from Asia, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
+| `a-459.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Whitehand Gibbon: a Primate animal from Asia, size 4 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
+| `a-460.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Crested Leaf Langur: a Primate animal from Asia, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
+| `a-461.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Slim Night Loris: a Primate animal from Asia, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-462.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Plains Langur: a Primate animal from Asia, size 3 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-463.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Whiteface Capuchin: a Primate animal from Americas, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-464.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Long-limb Spider Monkey: a Primate animal from Americas, size 4 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
@@ -79,7 +79,7 @@ Motion (idle bob, hop-in, drop with dust, visitor walk, day/night tint) is CSS/S
 | `a-467.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Canopy Squirrel Monkey: a Primate animal from Americas, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-468.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Crested Tamarin: a Primate animal from Americas, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-469.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Great River Crocodile: a Reptile animal from Africa, size 5 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
-| `a-470.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Emerald Mamba: a Reptile animal from Africa, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
+| `a-470.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Emerald Tree Snake: a Reptile animal from Africa, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-471.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Desert Tortoise: a Reptile animal from Africa, size 3 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-472.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Boulder Monitor: a Reptile animal from Africa, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-473.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Sunrise Agama: a Reptile animal from Africa, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
@@ -101,7 +101,7 @@ Motion (idle bob, hop-in, drop with dust, visitor walk, day/night tint) is CSS/S
 | `a-489.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Estuary Crocodile: a Reptile animal from Oceania, size 5 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-490.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Sand Goanna: a Reptile animal from Oceania, size 3 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-491.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Frillneck: a Reptile animal from Oceania, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
-| `a-492.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Desert Taipan: a Reptile animal from Oceania, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
+| `a-492.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Desert Death Adder: a Reptile animal from Oceania, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-493.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Spike Devil: a Reptile animal from Oceania, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-494.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Plains Ostrich: a Bird animal from Africa, size 5 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-495.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Quill Hunter: a Bird animal from Africa, size 4 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
@@ -129,10 +129,10 @@ Motion (idle bob, hop-in, drop with dust, visitor walk, day/night tint) is CSS/S
 | `a-517.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Chuckle Kingfisher: a Bird animal from Oceania, size 2 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-518.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Plume Dancer: a Bird animal from Oceania, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-519.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Billy Goat: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
-| `a-520.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Woolly Ewe: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
+| `a-520.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Blackface Ewe: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-521.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Pony: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-522.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Little Donkey: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
-| `a-523.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Lop Rabbit: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
+| `a-523.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Burrow Rabbit: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-524.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Curly Pig: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-525.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Cavy: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
 | `a-526.webp` | animal | 512x512 | 1:1 | no | cover 50% 40% | Fleece Alpaca: a Farm friend animal from anywhere, size 1 | animal card art; the round animal token that lives in its enclosure on the zoo map | placeholder |
@@ -291,10 +291,10 @@ Motion (idle bob, hop-in, drop with dust, visitor walk, day/night tint) is CSS/S
 | `ui-cont-australia.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | australia icon | small icon on cards and in the HUD | placeholder |
 | `ui-req-rock.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | rock icon | small icon on cards and in the HUD | placeholder |
 | `ui-req-water.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | water icon | small icon on cards and in the HUD | placeholder |
-| `ui-ic-appeal.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | appeal star icon (HUD) | small icon on cards and in the HUD | placeholder |
-| `ui-ic-conservation.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | conservation leaf icon (HUD) | small icon on cards and in the HUD | placeholder |
+| `ui-ic-appeal.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | appeal star icon (spare: the HUD uses hud-appeal) | small icon on cards and in the HUD | placeholder |
+| `ui-ic-conservation.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | conservation leaf icon (spare: the HUD uses hud-cons) | small icon on cards and in the HUD | placeholder |
 | `ui-ic-reputation.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | reputation shield icon | small icon on cards and in the HUD | placeholder |
-| `ui-ic-money.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | money coin icon (HUD) | small icon on cards and in the HUD | placeholder |
+| `ui-ic-money.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | money coin icon (spare: the HUD uses hud-money) | small icon on cards and in the HUD | placeholder |
 | `ui-ic-cards.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | cards icon | small icon on cards and in the HUD | placeholder |
 | `ui-ic-build.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | build hammer icon | small icon on cards and in the HUD | placeholder |
 | `ui-ic-sponsor.webp` | icon | 256x256 | 1:1 | yes | contain 50% 50% | sponsor icon | small icon on cards and in the HUD | placeholder |
@@ -321,13 +321,3 @@ Motion (idle bob, hop-in, drop with dust, visitor walk, day/night tint) is CSS/S
 | `tile-rock.webp` | tile | 256x256 | 1:1 | no | cover 50% 50% | rocky ground, seen from above, seamless | seamless ground texture, repeated over the zoo map hexes | empty |
 | `tile-path.webp` | tile | 256x256 | 1:1 | no | cover 50% 50% | sand visitor path, seen from above, seamless | seamless ground texture, repeated over the zoo map hexes | empty |
 | `fx-visitor.webp` | sprite | 128x128 | 1:1 | yes | contain 50% 100% | a tiny visitor figure seen from the side, full body, feet at the bottom edge | tiny walking figure on the zoo path | empty |
-
-## Art that does not match its card (casual review 2, 7 Dec): replace in these slots
-Placeholder pictures whose subject or style does not fit the card name. The table shows the slot picture on cards and fills enclosures
-with it, so a mismatch is very visible. Drop a matching painted image (same storybook watercolour style) into the slot file:
-- Wall Lizard: shows an octopus.
-- Spike Devil: beige line-art placeholder.
-- Woolly Ewe: 3D voxel render.
-- Monkey Grove: period oil portrait.
-- Masked Forager: a cat photo.
-- Ape Patronage: a 3D cartoon man.

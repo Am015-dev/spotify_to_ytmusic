@@ -26,7 +26,7 @@ html.ph #btip p{margin:3px 0 0;font-size:14px;line-height:1.3}
 .bfly .btok{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;border:3px solid #1a1320}
 .bfly .btok.claw{background:#e63946}.bfly .btok.claw svg{width:70%;height:70%}
 .bfly .btok.star{background:#ffd23f;font:400 26px/1 Bangers,Impact,sans-serif;color:#1a1320}
-.bfly .bcard-fly{width:100%;height:100%;box-sizing:border-box;border:3px solid #1a1320;border-radius:10px;background:#e6d4ff;display:grid;place-items:center;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.bfly .bcard-fly{width:100%;height:100%;box-sizing:border-box;border:3px solid #1a1320;border-radius:10px;background:#fff6dc;display:grid;place-items:center;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
 .bfly .bcard-fly svg{width:78%;height:78%}
 .bburst{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:4px solid #fff;animation:bBurst .6s ease-out forwards}
 .bburst.hit{border-color:#ff3b3b;box-shadow:0 0 18px #ff3b3b}.bburst.heal{border-color:#ff7aa2}.bburst.energy{border-color:#2fd47a;box-shadow:0 0 14px #2fd47a}.bburst.star{border-color:#ffd23f;box-shadow:0 0 14px #ffd23f}
@@ -95,7 +95,7 @@ html.ph-p .gx-dock[data-bf] .die:active:not([disabled]){transform:scale(.92)}
 /* the shop: three cards, tap to see, tap again to buy */
 html.ph-p .gx-dock[data-bf] #pshop{gap:8px}
 html.ph .ptile.bcard{flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;min-height:96px;padding:6px 4px 5px;text-align:center;background:#fff6dc;transition:transform .15s}
-html.ph .ptile.bcard.K{background:#efe2ff}html.ph .ptile.bcard.D{background:#ffe6d6}html.ph .ptile.bcard.C{background:#dcefff}
+html.ph .ptile.bcard.K{background:#fff6dc}html.ph .ptile.bcard.D{background:#ffe6d6}html.ph .ptile.bcard.C{background:#dcefff}
 html.ph .ptile.bcard .cost{position:absolute;left:-6px;top:-8px;width:30px;height:30px;flex:none;z-index:1;font-size:18px}
 html.ph .ptile.bcard .art{width:46px;height:46px;display:block}html.ph .ptile.bcard .art svg{width:100%;height:100%}
 html.ph .ptile.bcard b{font-size:14px;-webkit-line-clamp:2;line-height:1.05}

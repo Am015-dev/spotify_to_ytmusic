@@ -34,7 +34,7 @@ ART_JS = art_js()
 if os.path.exists(audio): SRC['audio-data.js'] = audio
 else: print('NOTE: audio-data.js missing, silent build', file=sys.stderr)
 ORDER = ['gx-scenario.js', 'scn.js', 'shell.js', 'gx-viewport.js', 'gx-help.js', 'gx-tutor.js', 'gx-scenario-tutor.js', 'gx-skin.js', 'gx-glb-boot.js', 'gx-campaign.js', 'campaign-data.js', 'perfhud.js', 'trystero.min.js', 'netroom.js', 'data.js', 'kit.js', 'art-data.js', 'engine.js', 'ai.js', 'netstrip.js', 'gameaudio.js', 'audio-data.js', 'net.js', 'ui.js', 'lessons.js']
-h = rd(os.path.join(D, 'head.html')).replace('/*SHELL_CSS*/', rd(os.path.join(SP, 'shell', 'shell.css'))).replace('</head>', '<style>\n' + rd(os.path.join(SP, 'shell', 'gx-skin.css')) + '\n' + rd(os.path.join(D, 'skin.css')) + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + '\n' + rd(os.path.join(SP, 'shell', 'gx-help.css')) + '\n' + rd(os.path.join(SP, 'shell', 'gx-tutor.css')) + '\n' + rd(os.path.join(SP, 'shell', 'gx-scenario-tutor.css')) + '\n</style>\n</head>', 1)
+h = rd(os.path.join(D, 'head.html')).replace('/*SHELL_CSS*/', rd(os.path.join(SP, 'shell', 'shell.css'))).replace('</head>', '<style>\n' + rd(os.path.join(SP, 'shell', 'gx-skin.css')) + '\n' + rd(os.path.join(D, 'skin.css')) + '\n' + rd(os.path.join(D, 'table.css')) + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + '\n' + rd(os.path.join(SP, 'shell', 'gx-help.css')) + '\n' + rd(os.path.join(SP, 'shell', 'gx-tutor.css')) + '\n' + rd(os.path.join(SP, 'shell', 'gx-scenario-tutor.css')) + '\n</style>\n</head>', 1)
 body = rd(os.path.join(D, 'body.html'))
 if 'audio-data.js' in SRC: body = body.replace('<script src="ui.js"></script>', '<script src="audio-data.js"></script>\n<script src="ui.js"></script>')
 for f in ORDER:

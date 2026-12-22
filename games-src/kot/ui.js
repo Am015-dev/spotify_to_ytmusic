@@ -81,7 +81,7 @@ function monDetail(p){const k=p.i;const hidden=(G.mode==='solo'||G.mode==='net')
   const evo=p.evo.map(e=>`<div class="mc E">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>evolution in play</i><br>${esc(evoText(e))}</div>`);
   const hand=p.hand.length?(hidden?[`<div class="mc E hand"><b> ${p.hand.length} evolution card${p.hand.length===1?'':'s'} in hand</b> <i>hidden</i></div>`]:p.hand.map(e=>`<div class="mc E hand">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>in hand</i><br>${esc(evoText(e))}</div>`)):[];
   const all=[...cards,...evo,...hand];
-  return `<div class="mon ${p.i===G.active&&!G.winner?'on':''} ${p.alive?'':'ko'}" id="mon-${k}"><b style="background:${MONS[p.m].c}">${inCity(p.i)?'<i class="crn"></i> ':''}${esc(mname(p))}${(G.mode==='solo'&&p.human)||(NET.on&&k===NET.mySeat)?' <i>you</i>':''}${pname(p)?' <i>'+esc(pname(p))+'</i>':''}</b>
+  return `<div class="mon ${p.i===G.active&&!G.winner?'on':''} ${p.alive?'':'ko'}" id="mon-${k}"><b style="border-top:8px solid ${MONS[p.m].c}">${inCity(p.i)?'<i class="crn"></i> ':''}${esc(mname(p))}${(G.mode==='solo'&&p.human)||(NET.on&&k===NET.mySeat)?' <i>you</i>':''}${pname(p)?' <i>'+esc(pname(p))+'</i>':''}</b>
     <div class="st2">${p.alive?`♥${p.hp}/${maxhp(p)} ★${p.vp} ⚡${p.en}${mbOn()?' '+p.mb:''}${exIcons(p)} · ${esc(where(p.i))}`:'Knocked out'}</div>
     <div class="small muted" style="padding:0 .5rem .3rem">${esc(MONS[p.m].d)}</div><div class="mine">${all.length?all.join(''):'<span class="muted small">No cards.</span>'}</div></div>`}
 function renderScore(){const el=document.getElementById('score');if(!G){el.innerHTML='<p class="muted">No game yet.</p>';return}
@@ -161,7 +161,7 @@ function render(){if(isHost())netPush();if(G&&G.winner&&UI.wonSnd!==G.gid){UI.wo
   try{if(typeof ppAfter==='function')ppAfter()}catch(e){}}
 const ORDERHTML=()=>'↕ Dice order: '+(UI.order==='ask'?'Ask me':'Automatic')+'<small>Ask lets you pick whether hearts or claws resolve first</small>';
 const SPEEDS=[['slow',1300],['normal',650],['fast',260]];
-function setSpeed(k){UI.speed=k;AIDELAY=SPEEDS[k][1];const b=document.getElementById('speedbtn');if(b)b.innerHTML='⏩ Speed: '+SPEEDS[k][0][0].toUpperCase()+SPEEDS[k][0].slice(1)+'<small>How fast the computer plays (tap to change)</small>';try{localStorage.setItem('ccs_speed',k)}catch(e){}}
+function setSpeed(k){UI.speed=k;AIDELAY=SPEEDS[k][1];const b=document.getElementById('speedbtn');if(b)b.innerHTML='⏩ Speed: '+SPEEDS[k][0][0].toUpperCase()+SPEEDS[k][0].slice(1)+'<small>'+(k===2?'Rivals run on by themselves':'Rivals wait for your tap')+' (tap to change)</small>';try{localStorage.setItem('ccs_speed',k)}catch(e){}}
 
 // ---------- events ----------
 document.addEventListener('click',e=>{

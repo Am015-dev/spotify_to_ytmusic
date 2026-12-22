@@ -13,7 +13,9 @@ const URL = 'file://' + __dirname + '/wildmark.html';
     // large view: tap a placed tile, hold a market tile; menu items
     await p.waitForFunction(() => !G.seats[G.cur].ai && G.stage === 'pick' && document.getElementById('pass').hidden || !document.getElementById('pass').hidden);
     if (await p.locator('#passB').isVisible()) await tap('#passB');
-    await tap('#map .hx'); await p.waitForTimeout(300); ok(await p.evaluate(() => GX.open === 'bigd' && /Accepts/.test(document.querySelector('#bigd').textContent)), name + ' tap a placed tile shows it large with text');
+    const cell = tok => p.evaluate(t => '#map .hx[data-c="' + Object.keys(G.seats[UI.view].env).find(c => !!G.seats[UI.view].env[c].tok === t) + '"]', tok);
+    await tap(await cell(true)); await p.waitForTimeout(300); ok(await p.evaluate(() => !document.querySelector('#whyp').hidden && /=/.test(document.querySelector('#whyp').textContent)), name + ' tap a settled animal explains its scoring'); await tap('#whyX'); await p.waitForTimeout(200);
+    await tap(await cell(false)); await p.waitForTimeout(300); ok(await p.evaluate(() => GX.open === 'bigd' && /Accepts/.test(document.querySelector('#bigd').textContent)), name + ' tap a placed tile shows it large with text');
     await p.evaluate(() => GX.close()); await p.waitForTimeout(250);
     const bb = await p.locator('#mk .mt').first().boundingBox();
     if (touch) { await p.dispatchEvent('#mk .mt >> nth=0', 'pointerdown', { pointerType: 'touch' }); await p.waitForTimeout(700); } else { await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); await p.waitForTimeout(700); await p.mouse.up(); }
