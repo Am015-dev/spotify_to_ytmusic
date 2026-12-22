@@ -368,8 +368,8 @@
   };
   // a box adds its cards, places, guardians, idols and helpers to the dictionaries; the lists of the base box stay as they are
   var said = function (c) { if (!c.text) c.text = opText(c.ops).replace(/^./, function (m) { return m.toUpperCase(); }) + '.' + (c.free ? ' Free: it costs no turn.' : '') + (c.main ? ' Or, as your main action: ' + opText(c.main) + '.' : ''); };
-  function add(X) {
-    var N = Object.assign({}, X.cards, mk(X.item || [], 'item'), mk(X.art || [], 'art')); Object.keys(N).forEach(function (k) { CARDS[k] = N[k]; said(N[k]); });
+  function add(X, box) {
+    var N = Object.assign({}, X.cards, mk(X.item || [], 'item'), mk(X.art || [], 'art')); Object.keys(N).forEach(function (k) { CARDS[k] = N[k]; N[k].box = box; said(N[k]); });
     (X.guard || []).forEach(function (r) { GUARD[r[0]] = { id: r[0], name: r[1], cost: r[2], tr: signs(r[3]), boon: r[4], ref: r[5], use: r[6] || 0, text: 'Gift: ' + opText(r[4]) + '.' }; });
     [X.s1 || [], X.s2 || []].forEach(function (S, k) { S.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: k + 1, name: r[1], rew: r[2], more: r[3] || [], ref: r[4], alt: r[5] || 0 }; }); });
     (X.idol || []).forEach(function (r) { IDOL[r[0]] = { id: r[0], name: r[1], gift: r[2] }; }); (X.help || []).forEach(function (r) { HELP[r[0]] = { id: r[0], name: r[1], job: r[2], s: r[3], g: r[4], main: !!r[5] }; });
