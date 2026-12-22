@@ -130,10 +130,10 @@
     {
      "what": "Special tiles, each its own picture",
      "published": 11,
-     "ours": 1,
-     "state": "part",
+     "ours": 11,
+     "state": "in",
      "source": "BOOK",
-     "note": "one look for all special tiles (the capital counts and works)"
+     "test": "looked at: 11 different tiles on one map (art.js SPECIAL)"
     },
     {
      "what": "Player boards",
@@ -351,10 +351,9 @@
     },
     {
      "rule": "Remove resources from any player: all, part or nothing, any one player",
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "test": "rules-test.js: removing plants with 4 players",
-     "note": "ours takes the full amount, always from another player, and cannot be declined"
+     "test": "effects-test.js: removing cubes is up to me; a production loss cannot be declined"
     },
     {
      "rule": "Protected resources cannot be taken",
@@ -412,8 +411,9 @@
     },
     {
      "rule": "Variant standard game: no corporate block (137 cards, 10 companies), 1 production of all six",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: simple start: 137 cards, 10 companies"
     },
     {
      "rule": "Solo: rating 14, 14 generations, no goals or prizes, win = planet finished",
@@ -423,10 +423,9 @@
     },
     {
      "rule": "Solo: 2 neutral cities + greeneries placed by the cost numbers of 4 revealed cards",
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "test": "rules-test.js: solo: rating 14, two neutral cities",
-     "note": "ours places them at random, not by revealed card costs"
+     "test": "rules-test.js: solo towns: the prices of four cards count the spaces"
     },
     {
      "rule": "Solo: a neutral opponent takes attacks and can be stolen from",
@@ -436,9 +435,9 @@
     },
     {
      "rule": "Solo: last greenery after generation 14 does not raise oxygen",
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "ours lets it raise a non-full oxygen track; only matters for a lost game; no test"
+     "test": "rules-test.js: solo: a greenery after the last harvest does not raise oxygen"
     }
    ]
   },

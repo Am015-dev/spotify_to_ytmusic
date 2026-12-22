@@ -54,7 +54,8 @@ body:not(.hints-on):not(.learn) :is(.w4pv,.w4hb,.w4ntag:not(.key),.toast){displa
 .fly,.w4ghost{filter:none!important}
 /* the map */
 #map .w7now{bottom:8px}
-#map .tvrowb{position:absolute;right:8px;top:8px;z-index:3;min-height:44px}#map>.ov{z-index:8}
+#map>.ov{z-index:8}
+#map .tvtools{position:absolute;left:0;top:0;z-index:6;display:flex;flex-direction:column;gap:4px;align-items:flex-start}#map .tvtools .btn,#map .tvtools .seg button{min-width:0;min-height:44px;font-size:16px;padding:6px 14px 8px}#map .tvtools .tvjoin{flex-direction:column;align-items:flex-start}.node .tvhid{position:relative;font-size:22px;color:#fff}
 html body .gxst-q{display:none!important}
 .hide{position:absolute;left:50%;top:14px;bottom:66px;aspect-ratio:1518/1188;transform:translateX(-50%)}.hide .skin{position:absolute;inset:0;object-fit:fill}.in{position:absolute;inset:6% 8% 5.5%}.in canvas{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;width:calc(var(--s)*1.18);height:var(--s);transform:translate(-50%,-50%)}.node>.tvp{position:absolute;inset:-8% -6%;width:112%;height:116%}.node .w485ni{position:absolute;left:24%;top:17%;width:46%;height:56%;color:#1c0f07}.node:is(.t-e,.t-b,.t-s) .w485ni{color:#fbeccb}.node.t-b{width:calc(var(--s)*1.6);height:calc(var(--s)*1.35)}.node.vis:not(.here){filter:brightness(.62) saturate(.5)}.node.glow{z-index:3}.node.glow>.tvp{animation:tvnod 1.5s ease-in-out infinite}.node .tvring{display:block;left:-34%;width:166%;bottom:-27%;height:140%}

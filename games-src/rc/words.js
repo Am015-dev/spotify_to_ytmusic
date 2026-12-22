@@ -128,7 +128,7 @@ function soon(){const r=G.round,R=G.rounds,tb=wxTab(),bad=x=>(tb[x]||[]).filter(
   let w=0;for(let d=r+1;d<=Math.min(R,r+3);d++)if(bad(d)){w=d;break}
   if(w&&!bad(r)&&G.camp.roof<1)return `${cap((tb[w]||[]).includes('snow')?'snow':'rain')} starts ${w===r+1?'tomorrow':'in '+(w-r)+' days'}. Our roof is ${G.camp.roof}.`;
   return soonGoal();
-  function soonGoal(){const cg=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(cg&&(cg.byDay||cg.surviveDays))return `${days((cg.byDay||cg.surviveDays)-r+1)} for this chapter.`;switch(G.scen){
+  function soonGoal(){const cg=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(cg&&(cg.byDay||cg.surviveDays))return `${days((cg.byDay||cg.surviveDays)-r+1)} for this stop.`;switch(G.scen){
     case 'marooned':{const st=5-PILE_CUM.filter(c=>c<=G.sc.pile).length;
       if(!has('fire')){const l=R-r-(explored().has('mountains')?0:1);return explored().has('mountains')?`${days(l)} to make fire. No fire, no rescue.`:`${days(l)} to find mountains: no fire without them.`}
       if(st){const l=R-r-st+1;return l<=0?`The pile needs ${pl(st,'day')} and we have ${R-r+1}.`:`The pile takes ${pl(st,'more day')}: ${G.sc.pile?'go on':'start'} within ${pl(l,'day')}.`}

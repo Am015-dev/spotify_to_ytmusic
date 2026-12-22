@@ -5,7 +5,7 @@ const path = require('path'), { chromium } = require('playwright'), out = proces
   await Promise.all([[402, 724, 4], [2048, 1085, 5], [402, 724, 2], [1366, 768, 3]].map(async ([w, h, np]) => {
     const pg = await br.newPage({ viewport: { width: w, height: h }, hasTouch: w < 900 }), id = `${w} ${np}p`, sh = n => pg.screenshot({ path: path.join(out, `p-${w}-${np}-${n}.png`) }); pg.on('pageerror', e => no(false, id + ' error ' + e.message));
     await pg.goto(URL0); await pg.waitForTimeout(700);
-    await pg.click(`[data-np="${np}"]`); await sh('title'); const map = np === 4 ? 'small' : null; if (map) await pg.click('#tmap');
+    await pg.click(`[data-np="${np}"]`); await sh('title'); const map = np === 4 ? 'small' : null; if (map) { await pg.click('#tbox'); await pg.click('[data-map="small"]'); await pg.click('#drawer [data-x]'); }
     await pg.click('#tvs'); await pg.waitForTimeout(400);
     // everybody's first round, watched at normal speed, a tap whenever the rival waits
     const t0 = Date.now(); let stops = 0, caps = [];
