@@ -9,7 +9,7 @@ One button on the title, "First game". Easy rivals, the real board, the real eng
 | 3 One square, two junks | a new race: Wick waits on your square, Sabel sails far off | "Wick waits on your square. Your tile moves both junks." / "A rival's tile can move you too. Stop where nobody waits." | last junk afloat |
 | 4 The whole game | the normal game with two rivals, you choose your start | "Tap an edge square to start. Stay away from leviathans." / "A leviathan rolled a 6, so a new one rose." | last junk afloat |
 
-- After the rules the line says what the tile in hand does ("You sail 2 tiles and stop at the gold dot"). After 8 quiet seconds, or on Hint, it says what is dangerous about it. After a move that works but is dangerous, one sentence about my own tile, before the rival moves.
+- After the rules the line says what the tile in hand does ("You sail 2 tiles and stop at the gold dot"). After 8 quiet seconds (never over a rule), or on Hint, it says what is dangerous about it. After a move that works but is dangerous, one sentence about my own tile, before the rival moves.
 - Undo takes back my last move and the rival's answer, as often as I like. "Skip stage" stands where Undo will be, until my first tile.
 - The window at the end of a stage says what happened and names the next thing. Sunk: "Try this stage again" or go on.
 - Leaving and coming back continues at the same table (`tw_first`); the saved real game is never touched.
