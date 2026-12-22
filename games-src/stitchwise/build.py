@@ -13,11 +13,14 @@ sh = lambda f: os.path.join(SP, 'shell', f)
 camp = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'
 SRC = {'gx-scenario.js': sh('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': sh('shell.js'), 'gx-kit.js': sh('gx-kit.js'), 'gx-viewport.js': sh('gx-viewport.js'), 'gx-help.js': sh('gx-help.js'), 'gx-tutor.js': sh('gx-tutor.js'),
        'gx-campaign.js': sh('gx-campaign.js'), 'campaign-data.js': None, 'gx-music.js': sh('gx-music.js'), 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'art.js': os.path.join(S, 'art.js')}
+SRC['cloth.js'] = os.path.join(S, 'cloth.js'); SRC['fabric.js'] = os.path.join(S, 'fabric.js')   # the fabric look
 for n in range(1, 9):
     p = os.path.join(S, 'ui%d.js' % n)
     if os.path.exists(p): SRC['ui%d.js' % n] = p
 css = '\n'.join(rd(sh(f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
+face = lambda w: "@font-face{font-family:'Alegreya Sans';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (w, __import__('base64').b64encode(open(os.path.join(D, 'font', 'as-%d.woff2' % w), 'rb').read()).decode())   # subset of shell/fonts, OFL
+h = h.replace('</head>', '<style>\n' + face(400) + face(700) + '\n' + rd(os.path.join(S, 'fabric.css')) + '\n</style>\n</head>')
 body = rd(os.path.join(S, 'body.html')).replace('<script src="art.js"></script>', '<script src="gameaudio.js"></script>\n<script src="art.js"></script>')
 for f in re.findall(r'<script src="([^"]+)"></script>', body):
     tag = '<script src="%s"></script>' % f
