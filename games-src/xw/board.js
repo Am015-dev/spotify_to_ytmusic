@@ -14,7 +14,7 @@ const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',EH:'Roll',PR:'Pr
 const ACT_G={E:'dodge one hit',TL:'reroll your misses',BR:'slide sideways',BO:'one step ahead',PR:'a dodge for the shuttle',skip:'do nothing'};   // what it gives, in a few words
 const off=/[?&]bf=0/.test(location.search||'');// ?bf=0: the older dock interface
 function want(){return !off&&!!(window.PHN&&PHN.on&&(!PHN.land||(typeof tutOn==='function'&&tutOn()))&&v3())}   // the lesson keeps the board-first layer in landscape too: every step points at the board
-function playing(){return !!G&&!UI.info&&UI.build==null&&!UI.rules&&!UI.stats&&!needPass()}
+function playing(){return !!G&&!UI.info&&UI.build==null&&!UI.stats&&!needPass()}
 const mineS=s=>!!s&&isHuman(s.side)&&(!net()||s.side===NET.mySide);
 const me=()=>{const k=soloSide();return k>=0?k:(planSide()>=0?planSide():0)};
 // ---- DOM ----
@@ -232,7 +232,7 @@ function topLine(k){sideMats(k);if(!G||G.round<1){top.innerHTML='';top._h='';ret
 const GOLD='#ffb400';
 function finger(el){BF.fing=(guided()||(typeof TUT!=='undefined'&&TUT.coach&&typeof tutStaged==='function'&&tutStaged()))&&el?el:null}
 // ---- screens ----
-function briefUI(){const k0=me();const foe=G.ships.filter(s=>s.side!==k0&&!s.token).length;setHint('');banner(`<div data-keep><b class="na-gt">${G.ms?esc(msAim(k0)):`Destroy ${foe===1?'the enemy ship':'every enemy ship'} to win.`}</b><ul class="na-goal"><li>Pick a secret move for each ship.</li><li>Fly, then shoot enemies in front of you.</li><li>Hits break shields first, then the hull.</li></ul><span>You start at the bottom.</span></div>`,1e9);
+function briefUI(){const k0=me();const foe=G.ships.filter(s=>s.side!==k0&&!s.token).length;setHint('');banner(`<div data-keep><b class="na-gt">${G.ms?esc(msAim(k0)):`Destroy ${foe===1?'the enemy ship':'every enemy ship'} to win.`}</b><ul class="na-goal"><li>Pick a secret move for each ship.</li><li>Fly, then shoot enemies in front of you.</li><li>Hits break shields first, then the hull.</li></ul><span>You start ${msIs('drive')&&G.ms.D===k0?'in the middle':'at the bottom'}.</span></div>`,1e9);
   setBtns(`<button class="btn" data-bf="briefset" aria-label="Place the asteroids and your ship yourself">Set up myself</button><button class="btn primary big" data-bf="brief">Start ▶</button>`);finger(btns.querySelector('.primary'))}
 const ground=(cx,cy)=>{const r=V3.r.domElement.getBoundingClientRect(),g=rayGround(cx-r.left,cy-r.top);return g?{x:g.x*10,y:MAT-g.z*10}:null};
 const kit={item,pathW:(pts,c)=>{pathW(pts,c);return BF.paths[BF.paths.length-1]},setHint,setBtns,ground};

@@ -302,7 +302,8 @@
      0.6,
      2.9,
      4.3
-    ]
+    ],
+    "short": "Seren"
    },
    "setup": {
     "players": 2,
@@ -505,7 +506,8 @@
      2.4,
      4.6,
      6.3
-    ]
+    ],
+    "short": "Brannoc"
    },
    "setup": {
     "players": 2,
@@ -576,7 +578,8 @@
      1.6,
      3.1,
      4.3
-    ]
+    ],
+    "short": "Seren"
    },
    "setup": {
     "players": 2,
@@ -711,7 +714,8 @@
      7.1
     ],
     "taunt": "I STAND IN YOUR KITCHEN! ... It is a nice kitchen.",
-    "praise": "Pushed back. Me! I have no voice left."
+    "praise": "Pushed back. Me! I have no voice left.",
+    "short": "Kest"
    },
    "setup": {
     "players": 2,
@@ -776,7 +780,8 @@
      3.5,
      5.2,
      6.8
-    ]
+    ],
+    "short": "Kest"
    },
    "setup": {
     "players": 2,
@@ -912,7 +917,8 @@
      3.3,
      4.6,
      5.9
-    ]
+    ],
+    "short": "Seren"
    },
    "setup": {
     "players": 2,
@@ -1050,7 +1056,8 @@
      7.9
     ],
     "taunt": "Which symbol should you have taken from me?",
-    "praise": "What is a number worth that nobody may read?"
+    "praise": "What is a number worth that nobody may read?",
+    "short": "Sevra"
    },
    "setup": {
     "players": 2,
@@ -1118,7 +1125,8 @@
      4.8,
      6.2,
      7.6
-    ]
+    ],
+    "short": "Kest"
    },
    "setup": {
     "players": 2,
@@ -1254,7 +1262,8 @@
      4.1,
      5.2,
      6.4
-    ]
+    ],
+    "short": "Ione"
    },
    "setup": {
     "players": 2,
@@ -1322,7 +1331,8 @@
      4.5,
      5.9,
      7.6
-    ]
+    ],
+    "short": "Seren"
    },
    "setup": {
     "players": 2,
@@ -1392,7 +1402,8 @@
      8.0
     ],
     "taunt": "I won. I was afraid of that. Again, please.",
-    "praise": "I have lost. I have LOST!"
+    "praise": "I have lost. I have LOST!",
+    "short": "Vael"
    },
    "setup": {
     "players": 2,

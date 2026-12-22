@@ -9,7 +9,8 @@ var UI = (function () {
   var ABN = { again: 'Encore', token: 'Polish', priv: 'Favour', steal: 'Pinch' };
   var ABT = { again: 'Take another turn right after this one.', token: 'Take one more gem of this colour from the board.', priv: 'Gain a Favour scroll.', steal: 'Take one gem or pearl from your rival.' };
   var PAT = [{ n: 'The Impresario' }, { n: 'The Duchess' }, { n: 'The Banker' }, { n: 'The Countess' }];
-  var HOW = { points: '20 points', crowns: '10 crowns' };
+  function lim() { return E.lim(U.G); }   // the targets and limits of this game (a journey stop may have its own)
+  function how(o, P) { var W = lim().win; return o === 'colour' ? W.colour + ' points in ' + NAME[E.bestColour(P).c] : o === 'crowns' ? W.crowns + ' crowns' : W.pts + ' points'; }
   var U = { G: null, sel: [], mode: null, resGold: null, busy: false, level: 'normal', tut: null, snd: true };
   var LS = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
   // ---------- pacing: every step is awaited, so two things never happen at once; a tap while pieces move finishes the current step
@@ -80,17 +81,17 @@ var UI = (function () {
     if (window.OST) { OST.render(); if ($('#obj')) layout(); }
   }
   function strip(p) {
-    var g = G(), P = g.pl[p], el = $(p ? '#rival' : '#me'), b = E.bonuses(P), bc = E.bestColour(P), q = g.pend, me = p === 0, h = '', held = E.tokens(P);
+    var g = G(), P = g.pl[p], el = $(p ? '#rival' : '#me'), b = E.bonuses(P), bc = E.bestColour(P), q = g.pend, me = p === 0, h = '', held = E.tokens(P), LM = lim(), W = LM.win;
     el.classList.toggle('turn', (U.actor === undefined ? g.turn : U.actor) === p && !g.over);   // the mat stays lit until its move has been shown
     h += '<div class="top"><button class="pbtn" data-panel="' + p + '" aria-label="' + (me ? 'Your' : 'Rival') + ' panel: gems, bonuses, kept jewels"><span class="nm">' + (me ? 'You' : 'Rival') + '</span></button><span class="race">' +
-      '<span title="Points: 20 wins" aria-label="' + E.points(P) + ' of 20 points"><b class="ptd" data-engine="OA_TEST.pts[' + p + ']">' + E.points(P) + '</b><small>/20</small></span>' +
-      '<span title="Crowns: 10 wins" aria-label="' + E.crowns(P) + ' of 10 crowns">' + OART.icon('crown') + '<b>' + E.crowns(P) + '</b><small>/10</small></span>' +
-      '<span title="Points on jewels of one colour: 10 wins" aria-label="' + bc.v + ' of 10 points on ' + NAME[bc.c] + ' jewels">' + OART.gm(bc.c) + '<b>' + bc.v + '</b><small>/10</small></span></span>';
+      (W.pts > 90 ? '' : '<span title="Points: ' + W.pts + ' wins" aria-label="' + E.points(P) + ' of ' + W.pts + ' points"><b class="ptd" data-engine="OA_TEST.pts[' + p + ']">' + E.points(P) + '</b><small>/' + W.pts + '</small></span>') +
+      '<span title="Crowns: ' + W.crowns + ' wins" aria-label="' + E.crowns(P) + ' of ' + W.crowns + ' crowns">' + OART.icon('crown') + '<b>' + E.crowns(P) + '</b><small>/' + W.crowns + '</small></span>' +
+      (W.colour > 90 ? '' : '<span title="Points on jewels of one colour: ' + W.colour + ' wins" aria-label="' + bc.v + ' of ' + W.colour + ' points on ' + NAME[bc.c] + ' jewels">' + OART.gm(bc.c) + '<b>' + bc.v + '</b><small>/' + W.colour + '</small></span>') + '</span>';
     if (me && P.fav) h += '<button class="favb' + (human() && !q && !g.refilled && !(U.tut && U.tut.noFav) ? ' glow' : '') + (U.mode === 'fav' ? ' on' : '') + '" data-fav="1" aria-label="Use a Favour (' + P.fav + ')">' + OART.icon('scroll') + P.fav + '</button>';
     else h += '<span class="favs" aria-label="Favours held: ' + P.fav + '">' + OART.icon(P.fav ? 'scroll' : 'scroll0') + P.fav + '</span>';
     if (P.roy.length) h += patnHtml(P, P.roy.length);
-    h += me ? '<button class="resb" id="resbtn"' + (P.res.length ? '' : ' disabled') + ' aria-label="Your kept jewels: ' + P.res.length + ' of 3">' : '<span class="resb" aria-label="Rival kept jewels: ' + P.res.length + ' of 3">';
-    h += OART.icon('cardi') + P.res.length + '<small>/3</small>' + (me ? '</button>' : '</span>');
+    h += me ? '<button class="resb" id="resbtn"' + (P.res.length ? '' : ' disabled') + ' aria-label="Your kept jewels: ' + P.res.length + ' of ' + LM.res + '">' : '<span class="resb" aria-label="Rival kept jewels: ' + P.res.length + ' of ' + LM.res + '">';
+    h += OART.icon('cardi') + P.res.length + '<small>/' + LM.res + '</small>' + (me ? '</button>' : '</span>');
     h += '</div><div class="cols">';
     E.TOK.forEach(function (c) {
       var gl = false;
@@ -103,7 +104,7 @@ var UI = (function () {
       h += '<button class="col' + (gl ? ' glow' : '') + (P.t[c] || bn ? '' : ' none') + '" data-c="' + c + '" data-p="' + p + '" aria-label="' + NAME[c] + ': ' + P.t[c] + (bn ? ', bonus ' + bn : '') + '">' + OART.gm(c) +
         '<b class="tn" data-engine="G.pl[' + p + '].t.' + c + '">' + P.t[c] + '</b><span class="bnr">' + stack(P, c) + '<span class="bn' + (bn ? '' : ' z') + '">+' + bn + '</span></span></button>';
     });
-    h += '<span class="tot' + (held >= 10 ? ' full' : '') + '" aria-label="' + held + ' of 10 tokens held"><b>' + held + '/10</b>held</span></div>';
+    h += '<span class="tot' + (held >= LM.hand ? ' full' : '') + '" aria-label="' + held + ' of ' + LM.hand + ' tokens held"><b>' + held + '/' + LM.hand + '</b>held</span></div>';
     el.innerHTML = h; ringAll(); markAll();
   }
   // the jewels bought so far, lying under their colour (colourless ones under Gold), each with its points; where they no longer fit, one pile with the sum
@@ -160,7 +161,7 @@ var UI = (function () {
     else if (g.turn === 1 || U.busy) s = 'Rival is thinking';
     else {
       t = U.recap || '';
-      if (q) { s = q.h === 'wild' ? 'Tap a colour to match' : q.h === 'tok' ? 'Take one more ' + NAME[q.c] : q.h === 'steal' ? "Tap a rival's gem to take" : q.h === 'royal' ? 'Choose a patron' : 'Tap your gems to return ' + q.n; t = t || (q.h === 'disc' ? 'You may hold 10 at most' : q.h === 'steal' ? 'It is the row at the top' : ''); }
+      if (q) { s = q.h === 'wild' ? 'Tap a colour to match' : q.h === 'tok' ? 'Take one more ' + NAME[q.c] : q.h === 'steal' ? "Tap a rival's gem to take" : q.h === 'royal' ? 'Choose a patron' : 'Tap your gems to return ' + q.n; t = t || (q.h === 'disc' ? 'You may hold ' + lim().hand + ' at most' : q.h === 'steal' ? 'It is the row at the top' : ''); }
       else if (U.mode === 'fav') { s = 'Favour: tap any gem'; t = 'It is yours, and you still get your turn'; }
       else if (U.mode === 'res') { s = 'Gold: tap a jewel to keep'; t = 'You buy it later'; }
       else if (U.sel.length) { s = U.sel.length < 3 ? 'Add a ringed gem, or Take' : 'Tap Take'; t = U.why || t || lastLine() || gems(U.sel.map(function (c) { return g.board[c]; })); }
@@ -277,7 +278,7 @@ var UI = (function () {
   }
   function favSel(p) { return seatOf(p) + ' :is(.favs,.favb)'; }
   function setFav(p, n) { var e = document.querySelector(favSel(p)); if (e) e.innerHTML = OART.icon(n || e.tagName === 'BUTTON' ? 'scroll' : 'scroll0') + n; ring(favSel(p), !p); bump(e); }
-  function setKept(p, n) { var e = document.querySelector(seatOf(p) + ' .resb'); if (e) e.innerHTML = OART.icon('cardi') + n + '<small>/3</small>'; ring(seatOf(p) + ' .resb', !p); bump(e); }
+  function setKept(p, n) { var e = document.querySelector(seatOf(p) + ' .resb'); if (e) e.innerHTML = OART.icon('cardi') + n + '<small>/' + lim().res + '</small>'; ring(seatOf(p) + ' .resb', !p); bump(e); }
   function setPile(n) { var e = document.querySelector('#sfav .row'), h = ''; for (var i = 0; i < 3; i++) h += OART.icon(i < n ? 'scroll' : 'scroll0'); if (e) e.innerHTML = h; }
   function patnHtml(P, n) { return '<span class="patn" aria-label="Patrons won: ' + n + '">' + OART.patron(P.roy[0]) + n + '</span>'; }
   // one Favour travels between the pile and a mat (from / to: 0 you, 1 rival, -1 the pile); the counts change as it leaves and lands
@@ -521,7 +522,7 @@ var UI = (function () {
     else if (pr.ok) h += '<div class="pay" id="paybox">You pay ' + chips(pr.pay, pr.gold) + '</div>' + (canBuy && !U.tut && P.t.o > pr.gold && Object.keys(pr.pay).length ? '<div class="goldswap" id="goldswap"></div>' : '');
     else { var bn = E.bonuses(P), nd = {}; Object.keys(c.c).forEach(function (k) { var v = Math.max(0, c.c[k] - (k === 'p' ? 0 : bn[k] || 0)); if (v) nd[k] = v; }); h += '<div class="pay">Costs you ' + chips(nd, 0) + '</div><p>You are short ' + plural(pr.short, 'gem') + ' (gold counts as any).</p>'; }
     h += '</div></div>' + (U.tut ? '<p class="lsn">' + (c.ab === 'token' ? 'Its power gives one more gem. Tap Buy.' : c.cr ? 'Its crowns count toward a patron. Tap Buy.' : canBuy ? 'Cost is at the bottom. Tap Buy.' : 'Cost is at the bottom of the card.') + '</p>' : '') + '<div class="acts"><button class="btn pri" data-buy' + (canBuy ? '' : ' disabled') + '>Buy</button>';
-    if (src.res === undefined) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small' + (canRes ? '>+1 Gold' : ' class="why">' + (P.res.length >= 3 ? '3 kept already' : gold < 0 ? 'No gold on the board' : '+1 Gold')) + '</small></button>';
+    if (src.res === undefined) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small' + (canRes ? '>+1 Gold' : ' class="why">' + (!lim().res ? 'Not at this stop' : P.res.length >= lim().res ? lim().res + ' kept already' : gold < 0 ? 'No gold on the board' : '+1 Gold')) + '</small></button>';
     h += '</div>';
     var d = sheet(h);
     var b = d.querySelector('[data-buy]'); if (b) b.onclick = function () { act(buyM); };
@@ -541,15 +542,15 @@ var UI = (function () {
   function deckInfo(l) { var g = G(); sheet('<div class="zoom"><div class="card back k' + (l + 1) + '" style="--ch:118px"><span class="tier">' + ROMAN[l] + '</span><span class="left">' + g.decks[l].length + '</span></div><div class="info"><h3>' + TIER[l] + ' deck</h3><p>' + g.decks[l].length + ' left.</p><p>Tap a gold coin, then this deck, to keep the top jewel unseen.</p></div></div>'); }
   function bar(v, max) { return '<div class="meter"><i style="width:' + Math.min(100, v / max * 100) + '%"></i></div>'; }
   function playerPanel(p) {
-    var g = G(), P = g.pl[p], me = p === 0, b = E.bonuses(P), bc = E.bestColour(P), h = '';
+    var g = G(), P = g.pl[p], me = p === 0, b = E.bonuses(P), bc = E.bestColour(P), h = '', W = lim().win;
     h += '<h2>' + (me ? 'You' : 'Rival') + '</h2><div class="goals">' +
-      '<div><span>Points</span><b>' + E.points(P) + '/20</b>' + bar(E.points(P), 20) + '</div>' +
-      '<div><span>Crowns</span><b>' + E.crowns(P) + '/10</b>' + bar(E.crowns(P), 10) + '</div>' +
-      '<div><span>One colour (' + NAME[bc.c] + ')</span><b>' + bc.v + '/10</b>' + bar(bc.v, 10) + '</div></div>' +
-      '<h3>Gems ' + E.tokens(P) + '/10 · Favours ' + P.fav + '</h3><div class="pcols">';
+      (W.pts > 90 ? '' : '<div><span>Points</span><b>' + E.points(P) + '/' + W.pts + '</b>' + bar(E.points(P), W.pts) + '</div>') +
+      '<div><span>Crowns</span><b>' + E.crowns(P) + '/' + W.crowns + '</b>' + bar(E.crowns(P), W.crowns) + '</div>' +
+      (W.colour > 90 ? '' : '<div><span>One colour (' + NAME[bc.c] + ')</span><b>' + bc.v + '/' + W.colour + '</b>' + bar(bc.v, W.colour) + '</div>') + '</div>' +
+      '<h3>Gems ' + E.tokens(P) + '/' + lim().hand + ' · Favours ' + P.fav + '</h3><div class="pcols">';
     E.TOK.forEach(function (c) { h += '<div class="pc">' + OART.gm(c) + '<b>' + P.t[c] + '</b><span>' + (c === 'p' || c === 'o' ? '&nbsp;' : '+' + (b[c] || 0) + ' bonus') + '</span></div>'; });
     h += '</div><h3>Jewels owned: ' + P.cards.length + '</h3><p>Each jewel gives a permanent discount in its colour.</p>';
-    h += '<h3>Kept jewels ' + P.res.length + '/3</h3>';
+    h += '<h3>Kept jewels ' + P.res.length + '/' + lim().res + '</h3>';
     if (!P.res.length) h += '<p>None.</p>';
     else if (me) { h += '<div class="pats">'; P.res.forEach(function (id, i) { var c = E.card(id); h += '<button class="' + cardCls(id) + (E.price(P, id).ok && human() ? ' can' : '') + '" style="--cw:70px;--ch:92px" data-r="' + i + '" aria-label="' + esc(cardLabel(id)) + '">' + cardHtml(id) + '</button>'; }); h += '</div><p>Tap a kept jewel to buy it.</p>'; }
     else h += '<p>The rival keeps ' + P.res.length + ' jewel' + (P.res.length === 1 ? '' : 's') + '.</p>';
@@ -582,10 +583,9 @@ var UI = (function () {
   }
   function result() {
     var g = G(); if (!g.over) return; render(); if (U.camp && window.OST) return OST.over(g); var me = g.over.winner === 0, P = g.pl[g.over.winner];
-    var how = g.over.how === 'colour' ? '10 points in ' + NAME[E.bestColour(P).c] : HOW[g.over.how];
     if (me) SND.win();
     [].forEach.call(document.querySelectorAll('#app .glow'), function (e) { e.classList.remove('glow'); });   // game over: nothing left to tap behind the result
-    var d = sheet('<h2>' + (me ? 'You win!' : 'Rival wins') + '</h2><p style="text-align:center">' + (me ? 'You' : 'Rival') + ' reached ' + how + '.</p>' + (function () {
+    var d = sheet('<h2>' + (me ? 'You win!' : 'Rival wins') + '</h2><p style="text-align:center">' + (me ? 'You' : 'Rival') + ' reached ' + how(g.over.how, P) + '.</p>' + (function () {
       var row = function (k, f) { return '<tr><th>' + k + '</th><td>' + f(g.pl[0]) + '</td><td>' + f(g.pl[1]) + '</td></tr>'; };
       return '<table class="rtab"><tr><th></th><td>You</td><td>Rival</td></tr>' + row('Points', E.points) + row('Crowns', E.crowns) + row('Jewels', function (p) { return p.cards.length; }) + row('Patrons', function (p) { return p.roy.length; }) +
         row('Best colour', function (p) { var b = E.bestColour(p); return b.v > 0 ? b.v + ' ' + NAME[b.c] : '0'; }) + '</table>';
@@ -601,7 +601,7 @@ var UI = (function () {
       '<li>The game ends the moment you reach a goal at the end of your own turn, so there are no ties. You can keep at most 3 jewels. If the bag is empty and nothing else is possible you pass.</li><li>If you can do nothing else, you must refill. Gold only comes from keeping a jewel. A Favour you spend goes back to the supply.</li></ul>' +
       '<h3>Jewel powers</h3><p>' + X.power + '</p><ul><li><b>Encore:</b> take another turn.</li><li><b>Polish:</b> take a gem of that colour from the board.</li><li><b>Favour:</b> gain a Favour.</li><li><b>Pinch:</b> take a gem or pearl from your rival.</li><li><b>Matching jewel</b> (rainbow gem): you need a coloured jewel to buy it; it joins one colour you own.</li></ul>' +
       '<h3>Crowns and patrons</h3><p>' + X.crowns + '</p>' +
-      '<h3>The tokens</h3><div class="tokens">' + E.TOK.map(function (k) { return '<span>' + OART.gm(k) + NAME[k] + '</span>'; }).join('') + '</div><h3>Everything in the box</h3><p>25 board spaces. 4 each of Diamond, Sapphire, Emerald, Ruby, Onyx. 2 Pearls, 3 Gold. 3 Favours. 4 Patrons. 67 jewels: 30 Rings, 24 Brooches, 13 Tiaras.</p><h3>What is ours</h3><p>Every rule and card of the box is in. Ours: names, pictures, texts, the story and its chapter rules (some rivals start with extras there), and the way the refill path turns, which we could not check.</p><div class="pats">' + [0, 1, 2, 3].map(function (i) { return patHtml(i); }).join('') + '</div>';
+      '<h3>The tokens</h3><div class="tokens">' + E.TOK.map(function (k) { return '<span>' + OART.gm(k) + NAME[k] + '</span>'; }).join('') + '</div><h3>Everything in the box</h3><p>25 board spaces. 4 each of Diamond, Sapphire, Emerald, Ruby, Onyx. 2 Pearls, 3 Gold. 3 Favours. 4 Patrons. 67 jewels: 30 Rings, 24 Brooches, 13 Tiaras.</p><h3>What is ours</h3><p>Every rule and card of the box is in. Ours: names, pictures, texts, the journey and the rules of its stops (they hold for both sides), and the way the refill path turns, which we could not check.</p><div class="pats">' + [0, 1, 2, 3].map(function (i) { return patHtml(i); }).join('') + '</div>';
     [1, 2, 3].forEach(function (l) { h += '<h3>' + TIER[l - 1] + 's (' + OD.CARDS.filter(function (c) { return c.lvl === l; }).length + ')</h3><div class="ref">'; OD.CARDS.forEach(function (c) { if (c.lvl === l) h += '<div class="' + cardCls(c.id) + '" role="img" aria-label="' + esc(cardLabel(c.id)) + '">' + cardHtml(c.id) + '</div>'; }); h += '</div>'; });
     h += '<h3>Credits</h3><p>Game design adapted; names, art and code original. Fonts: Cinzel and Alegreya Sans (SIL Open Font License). All art drawn in code.</p>';
     var d = sheet(h, true), mb = d.querySelector('[data-mapbtn]'); if (mb) mb.onclick = function () { closeSheet(); OTUT.mapOnly(); };
@@ -611,7 +611,7 @@ var UI = (function () {
     if (!set) {
       d = sheet('<h2>Menu</h2>', true);
       d.appendChild(GXM.menuList([['How to play', 'rules'], ['Game log', 'log']].concat(U.tut ? [['Stop the lesson', 'stop']] : [], [['New game', 'new']]), function () { menu(true); }, closeSheet));
-    } else d = sheet('<h2>Settings</h2><div class="menul"><button class="btn" data-a="back">Back to the menu</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="speed">Speed: ' + SPEED[speed()].n + '</button><button class="btn" data-a="learn">Learn to play</button>' + (window.OST ? '<button class="btn" data-a="story">Story map</button>' : '') + '<button class="btn" data-a="title">Title screen</button></div>', true);
+    } else d = sheet('<h2>Settings</h2><div class="menul"><button class="btn" data-a="back">Back to the menu</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="speed">Speed: ' + SPEED[speed()].n + '</button><button class="btn" data-a="learn">Learn to play</button>' + (window.OST ? '<button class="btn" data-a="story">Journey map</button>' : '') + '<button class="btn" data-a="title">Title screen</button></div>', true);
     [].forEach.call(d.querySelectorAll('[data-a]'), function (b) { b.onclick = function () { var a = b.dataset.a; closeSheet();
       if (a === 'stop') return window.OTUT && OTUT.end(); if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'back') menu(); else if (a === 'speed') { LS('oa_speed', { calm: 'fast', fast: 'wait', wait: 'calm' }[speed()]); menu(true); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); menu(true); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
   }
@@ -714,7 +714,7 @@ var UI = (function () {
       (seen || sv ? '' : '<button class="btn pri" data-t="learn">Learn to play<small>New here? Start with this</small></button>') +
       '<button class="btn' + (sv || !seen ? '' : ' pri') + '" data-t="play">Play</button>' +
       '<div class="seg" role="group" aria-label="Rival strength">' + ['easy', 'normal', 'hard'].map(function (l) { return '<button class="btn" data-lv="' + l + '" aria-pressed="' + (U.level === l) + '">' + l[0].toUpperCase() + l.slice(1) + '</button>'; }).join('') + '</div>' +
-      (window.OST ? '<button class="btn" data-t="story">Story</button>' : '') + '<div class="two">' + (seen || sv ? '<button class="btn" data-t="learn">Learn to play</button>' : '') + '<button class="btn" data-t="rules">Rules</button></div></div>';
+      (window.OST ? '<button class="btn" data-t="story">Journey<small>' + OST.line() + '</small></button>' : '') + '<div class="two">' + (seen || sv ? '<button class="btn" data-t="learn">Learn to play</button>' : '') + '<button class="btn" data-t="rules">Rules</button></div></div>';
     t.hidden = false;
     t.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.lv) { U.level = b.dataset.lv; LS('oa_level', U.level); [].forEach.call(t.querySelectorAll('[data-lv]'), function (x) { x.setAttribute('aria-pressed', x === b); }); return; }

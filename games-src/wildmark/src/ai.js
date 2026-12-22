@@ -2,6 +2,7 @@
    plus, at normal/hard, the value of the open animal slots a tile adds (pattern growth) and corridor reach. easy = noisy greedy. */
 (function () {
   var W = window.WM;
+  function dflt(v, d) { return v == null ? d : v; }   // skill dials: missing means the default
   function gainTok(env, c, a) {   // animal points gained by putting a on c
     var C = W.curCards || {}, x = env[c], g = 0;   // the animal itself, the foxes, and the cards that count other animals (salmon D, hawk D)
     W.ANI.forEach(function (o) { if (o !== a && !(o === 'fox' && C.fox !== 'f' && C.fox !== 'i') && !((o === 'salmon' || o === 'hawk') && C[o] === 'd')) return; x.tok = a; g += W.scoreAnimal(env, o); x.tok = null; g -= W.scoreAnimal(env, o); });
@@ -26,11 +27,17 @@
   W.AI = {
     plan: function (G, level) {
       W.curCards = G.cards;
-      var s = G.seats[G.cur], env = s.env, lv = level || s.ai || 'normal', gentle = lv === 'gentle' || lv === 'easy' || lv === 'novice', novice = false, LS = LOOSE[lv]; if (gentle) lv = 'normal'; var noise = gentle ? LS[0] : lv === 'easy' ? 6 : lv === 'normal' ? 0.6 : 0;
+      var s = G.seats[G.cur], env = s.env, sk = s.skill || null, st = sk && sk.style || null, lv = level || s.ai || 'normal', gentle = lv === 'gentle' || lv === 'easy' || lv === 'novice', novice = false, LS = LOOSE[lv];
+      if (sk) { lv = 'normal'; gentle = true; LS = [dflt(sk.noise, 0.6), dflt(sk.tok, 0)]; }   // a skill seat plays the normal path (gentle branch on) with its own dials
+      if (gentle) lv = 'normal'; var noise = gentle ? LS[0] : lv === 'easy' ? 6 : lv === 'normal' ? 0.6 : 0;
+      var hard = sk ? !!sk.sharp : lv === 'hard';   // hard-only parts: riv corridor, keystone bonus, acorn value
       var pot = lv === 'easy' ? 0.15 : lv === 'normal' ? 0.45 : 0.6, rnd = function () { return W.rnd(G); };
+      if (sk) pot = dflt(sk.pot, 0.45);
+      var hm = st && st.hab != null ? st.hab : 1, dny = sk && G.np === 2 && st && st.deny ? st.deny : 0;   // style: habitat weight, deny weight (2 players)
+      function aniM(a) { return st && st.ani && st.ani[a] != null ? st.ani[a] : 1; }
       var bagTot = 0; for (var a in G.bag) bagTot += G.bag[a];
       var ctx = { bag: G.bag, bagTot: bagTot }, before = {}; W.TER.forEach(function (t) { before[t] = W.corridor(env, t); });
-      var riv = null; if (lv === 'hard' && G.np === 2) { var re = G.seats[1 - G.cur].env; riv = {}; W.TER.forEach(function (t) { riv[t] = W.corridor(re, t); }); }
+      var riv = null; if (hard && G.np === 2) { var re = G.seats[1 - G.cur].env; riv = {}; W.TER.forEach(function (t) { riv[t] = W.corridor(re, t); }); }
       var bw = BW;
       function bon(m, r) { return m > r ? 2 : m === r && m > 0 ? 1 : 0; }
       function habVal(env, T) {
@@ -40,23 +47,30 @@
           g += d * (lv === 'easy' ? 0.7 : 1);
           if (riv) g += bw * (bon(after, riv[tt]) - bon(riv[tt], after) - bon(before[tt], riv[tt]) + bon(riv[tt], before[tt]));
         });
-        return g;
+        return g * hm;
       }
-      var kb = lv === 'hard' && !(s.done >= G.turns - 1) ? 3 : 1;
+      var kb = (hard && !(s.done >= G.turns - 1) ? 3 : 1) + (st && st.key || 0);
+      // deny: what the other seat could gain now by settling each token kind on its own map (0 if it cannot; computed once per kind)
+      var dc = {};
+      function denyOf(a) {
+        if (dc[a] === undefined) { var oe = G.seats[1 - G.cur].env, bg = 0; W.tokSpots(oe, a).forEach(function (c) { var g = gainTok(oe, c, a); if (g > bg) bg = g; }); dc[a] = bg; }
+        return dc[a];
+      }
       var spots = W.spots(env), endGame = s.done >= G.turns - 1, best = null;
       function evalPair(tile, tok, cost) {
         // best tile placement (corridor gain + slot value) then best token spot given that placement.
         // token + slot parts do not depend on rotation, so they are computed once per spot.
-        var bt = null, rots = W.rots(tile);
+        var bt = null, rots = W.rots(tile), dv = dny ? dny * denyOf(tok) : 0;   // taking the pair takes the token out of the other seat's reach
         for (var i = 0; i < spots.length; i++) {
           var c = spots[i];
           env[c] = { id: tile.id, t: tile.t, a: tile.a, key: tile.key, rot: rots[0], tok: null };
-          var base = 0;
+          var base = dv;
           if (!endGame) base += pot * slotVal(env, c, ctx) * 0.6;
           var tb = 0, tc = null;
-          W.tokSpots(env, tok).forEach(function (tc0) { var g = gainTok(env, tc0, tok) + (env[tc0].key ? kb : 0); if (!endGame) g -= pot * slotVal(env, tc0, ctx) * 0.5; if (tc === null || g > tb) { tb = g; tc = tc0; } });
+          W.tokSpots(env, tok).forEach(function (tc0) { var g = gainTok(env, tc0, tok) * aniM(tok) + (env[tc0].key ? kb : 0); if (!endGame) g -= pot * slotVal(env, tc0, ctx) * 0.5; if (tc === null || g > tb) { tb = g; tc = tc0; } });
           if (tc !== null && tb < -0.5 && lv !== 'easy') tc = null;
-          if (gentle && rnd() < LS[1]) { var tsg = W.tokSpots(env, tok); tc = tsg.length ? tsg[Math.floor(rnd() * tsg.length)] : null; tb = tc !== null ? gainTok(env, tc, tok) : 0; }   // gentle: some turns settles the animal wherever it fits   // returning beats ruining a pattern
+          // gentle: some turns settles the animal wherever it fits; a 0 chance draws no rnd (skill seats)
+          if (gentle && (LS[1] > 0 || !sk) && rnd() < LS[1]) { var tsg = W.tokSpots(env, tok); tc = tsg.length ? tsg[Math.floor(rnd() * tsg.length)] : null; tb = tc !== null ? gainTok(env, tc, tok) * aniM(tok) : 0; }   // returning beats ruining a pattern
           base += tc !== null ? tb : 0;
           for (var j = 0; j < rots.length; j++) {
             env[c].rot = rots[j];
@@ -67,7 +81,7 @@
         }
         bt.v -= cost; return bt;
       }
-      var acornV = endGame ? 1 : (lv === 'hard' ? 3.5 : 2.2);
+      var acornV = endGame ? 1 : (hard ? 3.5 : 2.2);
       for (var i = 0; i < 4; i++) { var t = G.market.tiles[i], k = G.market.toks[i]; if (!t || !k) continue; var e = evalPair(t, k, 0); if (!best || e.v > best.v) best = Object.assign(e, { m: { t: 'take', i: i } }); }
       if (lv === 'easy' && (novice || rnd() < EASY_RANDOM)) {   // novice (the guided tutorial's rival) always grabs a random pair
           // easy: sometimes just grabs a random pair
@@ -84,7 +98,9 @@
     choose: function (G, level) {
       var s = G.seats[G.cur], lv = level || s.ai || 'normal';
       if (G.stage === 'pick') {
-        if (!G.used3 && !G.opts.no3 && W.triple(G) && lv !== 'easy' && lv !== 'gentle' && lv !== 'novice') {
+        // skill seats sweep three only when sharp or when their noise is low (a sloppy seat keeps the tokens)
+        var w3 = s.skill ? !!(s.skill.sharp || (s.skill.noise == null ? 0.6 : s.skill.noise) <= 1) : lv !== 'easy' && lv !== 'gentle' && lv !== 'novice';
+        if (!G.used3 && !G.opts.no3 && W.triple(G) && w3) {
           var p0 = W.AI.plan(G, lv); if (p0.v < 2) return { t: 'wipe3' };
           G._plan = p0; return p0.pick;
         }

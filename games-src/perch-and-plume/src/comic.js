@@ -34,7 +34,6 @@ var EGGC = ['#bfe8f7', '#ffe39c', '#ffc9d6', '#cdeebb', '#e2d2f8', '#ffd9b3'];
 function eggCol(id) { return EGGC[hashHue(id || 'x') % EGGC.length]; }
 function eggSVG(col) { return '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1.800c4 0 7.3 6 7.3 12.200S14 22.2 10 22.2 2.700 20 2.700 14 6 1.800 10 1.800z" fill="' + (col || EGGC[0]) + '" stroke="' + INKC + '" stroke-width="2.200"/><g fill="' + INKC + '"><circle cx="7.200" cy="11" r="1.200"/><circle cx="12.600" cy="15.500" r="1.400"/><circle cx="11.600" cy="7.600" r="1"/></g></svg>'; }
 function eggIcon(cls, col) { return '<span class="egi ' + (cls || '') + '">' + eggSVG(col) + '</span>'; }
-function cubeSVG() { return cSVG(CK.p('M16 3 L28 9.500 V22.500 L16 29 L4 22.500 V9.500Z', '#e9604c') + CK.p('M16 3 L28 9.500 L16 16 L4 9.500Z', '#ff9a80') + CK.l('M16 16 V29', 2.6), '0 0 32 32', 'cubei'); }
 // ---- nests: five homes, told apart by shape; the eggs laid lie in them
 function nestPic(n, eggs, col) {
   var e = '', k = Math.min(3, eggs || 0), i, y = { bowl: 17, cavity: 21, ground: 22, platform: 15, star: 22 }[n] || 18, sc = n === 'cavity' ? .32 : .44;
@@ -132,31 +131,23 @@ function nestBadge(b, st) {
   return '<span class="nst' + (n ? ' has' : '') + '" title="' + NESTN[b.nest] + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : '') + '">' + nestPic(b.nest, n, eggCol(b.id)) + (b.e ? '<b>' + (st ? n + '/' : '') + b.e + '</b>' : '') + '</span>';
 }
 function powerHTML(id) { var sp = shortPower(id), k = sp.col || 'none'; return '<div class="bk-pw ' + k + '">' + (k === 'none' ? '' : kindIcon(k)) + '<span>' + (sp.when ? '<b class="kl">' + sp.when + ':</b><b class="ks">' + (k === 'brown' ? 'Row used:' : k === 'pink' ? '' : sp.when + ':') + '</b> ' : '') + esc(k === 'pink' ? cap1(sp.txt) : sp.txt) + '</span></div>'; }
-function costItems(b) {   // the food you pay; "/" = one or the other
-  return b.c.map(function (s) { if (s === '*') return '<span class="ci">' + foodIcon('any') + '</span>'; return '<span class="ci">' + s.split('|').map(function (f) { return foodIcon(f); }).join('<em>or</em>') + '</span>'; }).join('');
+function costItems(b, lack) {   // lack: the pieces of the price I do not have yet, ringed
+  lack = (lack || []).slice();   // the food you pay; "/" = one or the other
+  return b.c.map(function (s, i) { var k = lack.lastIndexOf(s), no = k >= 0 && b.c.slice(i).filter(function (x) { return x === s; }).length <= lack.filter(function (x) { return x === s; }).length ? ' lack' : ''; if (no) lack.splice(k, 1); if (s === '*') return '<span class="ci' + no + '">' + foodIcon('any') + '</span>'; return '<span class="ci' + no + '">' + s.split('|').map(function (f) { return foodIcon(f); }).join('<em>or</em>') + '</span>'; }).join('');
 }
 function costWords(b) { return b.c.length ? b.c.map(function (s) { return s === '*' ? 'any food' : s.split('|').join(' or '); }).join(', ') : 'free'; }
-function factsHTML(b) { return habDots(b) + '<div class="bk-cost" title="Costs ' + esc(costWords(b)) + '">' + (b.c.length ? costItems(b) : '<span class="ci free">Free</span>') + '</div>'; }
+function factsHTML(b, lack) { return habDots(b) + '<div class="bk-cost" title="Costs ' + esc(costWords(b)) + '">' + (b.c.length ? costItems(b, lack) : '<span class="ci free">Free</span>') + '</div>'; }
 function cardAria(id, st) { var b = B[id], sp = shortPower(id); return esc(b.n + ', ' + b.p + (b.p === 1 ? ' point' : ' points') + ', ' + b.h.split('').map(function (x) { return HABW[x]; }).join(' or ') + ', costs ' + costWords(b) + ', ' + NESTN[b.nest] + (b.e ? ', holds ' + b.e + ' eggs' : '') + (st ? ', ' + (st.eggs || 0) + ' laid' : '') + ', ' + (sp.when ? sp.when + ': ' : '') + sp.txt); }
 function bigCardHTML(id, attrs, extra, cls) {
   var b = B[id];
   return '<div class="bc big ' + (cls || '') + '" ' + (attrs || '') + ' aria-label="' + cardAria(id) + '"><div class="bk-pic">' + artHTML('bird-' + id) + badges(b) + '</div><div class="bk-body"><span class="bk-nm">' + esc(b.n) + '</span><div class="bk-f">' + factsHTML(b) + '</div>' + powerHTML(id) + (extra || '') + '</div></div>';
 }
-function shy(w) { return esc(w).replace(/^(Wood|Tree|Meadow|King|Night|Nut|Sand|Black|Blue|Humming|Mocking|Spoon|Road|Chicka|Turn|Fly|Cormo|Mergan|Part|Bobo|Gros|Tit|Phea|Hawk|Para|Pin|War|Wax|Star|Mag|Wag|Cat|Star)(?=[a-z]{3,})/, '$1&shy;'); }   // on the phone's small cards a long name breaks at its joint
-function longPart(w) { return Math.max.apply(null, shy(w).split('&shy;').map(function (x, i, a) { return x.length + (i < a.length - 1 ? 1 : 0); })); }   // its longest line, hyphen included
 function tintOf(b) { return '--hab:linear-gradient(90deg,' + b.h.split('').map(function (x, i, a) { return 'var(--' + x + ') ' + Math.round(i * 100 / a.length) + '% ' + Math.round((i + 1) * 100 / a.length) + '%'; }).join(',') + ')'; }
-function cardHTML(id, size, st, attrs) {
-  if (size === 'hand' || size === 'big') return bigCardHTML(id, attrs);
-  var b = B[id], pw = PP.power(id), k = pw.col || 'none';
-  if (size === 'tray') return '<div class="bc mini" ' + (attrs || '') + ' aria-label="' + cardAria(id) + '"><div class="pic bk-pic">' + artHTML('bird-' + id) + badges(b) + '</div><div class="bk-body" style="' + tintOf(b) + '"><span class="nm bk-nm"><i>' + esc(b.n.split(' ')[0]) + ' </i>' + esc(b.n.split(' ').slice(1).join(' ')) + '</span><div class="bk-f">' + factsHTML(b) + '</div>' + powerHTML(id) + '</div></div>';
-  var nm = b.n.split(' '), more = st ? (st.cache ? '<span class="mt f" title="' + st.cache + ' stored food">' + foodIcon('any') + '<b>' + st.cache + '</b></span>' : '') + (st.tuck ? '<span class="mt t" title="' + st.tuck + ' tucked cards"><i class="cardback"></i><b>' + st.tuck + '</b></span>' : '') : '';
-  return '<div class="bc on-board" ' + (attrs || '') + ' aria-label="' + cardAria(id, st) + '"><div class="pic bk-pic">' + artHTML('bird-' + id) + badges(b, st || {}) + (more ? '<div class="meta">' + more + '</div>' : '') + '</div><div class="bk-body k-' + k + '" style="' + tintOf(b) + '"><span class="bnm bk-nm' + (longPart(nm[nm.length - 1]) > 7 ? ' xl' : longPart(nm[nm.length - 1]) > 6 ? ' lg' : '') + '"><i>' + esc(nm.slice(0, -1).join(' ')) + ' </i>' + shy(nm.pop()) + '</span><div class="bk-f">' + factsHTML(b) + '<span class="bk-k" title="' + KINDW[k] + '">' + (k === 'none' ? '' : kindIcon(k)) + '</span></div><div class="stl">' + nestBadge(b, st || {}) + (k === 'none' ? '' : '<span class="bk-k">' + kindIcon(k) + '</span>') + '</div></div></div>';
-}
-function showCard(id, st, extra) { hideHelp();
+function showCard(id, st, extra) {
   var b = B[id], el = $('#pop');
   var facts = '<div class="facts"><span>' + nestIcon(b.nest) + esc(cap1(NESTN[b.nest])) + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : '') + '</span>' + (st ? '<span>' + eggIcon('', eggCol(id)) + (st.eggs || 0) + ' laid</span>' + (st.cache ? '<span>' + foodIcon('any') + st.cache + ' stored food</span>' : '') + (st.tuck ? '<span><i class="cardback"></i>' + st.tuck + ' tucked</span>' : '') : '') + '</div>';
   el.innerHTML = '<div class="card" role="dialog" aria-label="' + esc(b.n) + '">' + bigCardHTML(id, '', facts, 'insp') + '<div class="acts">' + (extra || '') + '<button type="button" class="btn pri" data-a="popx">Close</button></div></div>';
-  el.hidden = false;
+  el.hidden = false; UI.popT = Date.now();
 }
 // ---- comic relief: a bird that plays, lays, finds or misses pulls a face for half a second. Nothing waits for it.
 function react(el, mood, move) {
@@ -167,32 +158,16 @@ function react(el, mood, move) {
   setTimeout(function () { im.src = was; im.classList.remove('rx-' + move); }, 560);
 }
 function missed(e) { return /miss|no luck|too big|nothing|fail/i.test(e.txt || ''); }
-function stepFace(e) {   // called by showStep (flow.js) once the change is on the table
-  var el = slotEl(e.seat, e.h, e.c); if (!el || !el.classList.contains('bc')) return;
+function stepFace(e, el) {   // called by step (flow.js) once the change is on the table
   if (e.k === 'play') react(el, 'joy', 'squash'); else if (e.k === 'egg' || e.egg) react(el, 'shock', 'hop');
   else if (missed(e)) react(el, 'dizzy', 'shake'); else if (/tuck/.test(e.txt || '')) react(el, 'cross', 'squash'); else if (e.txt && e.txt !== 'skipped') react(el, 'glee', 'hop');
 }
-// a miss gets one word over the bird, never over the instruction line
-var MISSW = ['Missed!', 'So close!', 'Too quick!', 'It was a leaf!'], missN = 0;
-function popMiss(el, txt) {   // called by popAt (flow.js)
-  if (!/^(missed|no .* in the feeder)/.test(txt)) return;
-  var r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'popfx miss'; d.setAttribute('data-volatile', ''); d.textContent = /^no /.test(txt) ? 'Gone!' : MISSW[missN++ % MISSW.length];
-  d.style.left = r.left + r.width / 2 + 'px'; d.style.top = Math.max(60, r.top + 6) + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, Math.max(300, aMs(900)));
-}
 // a bird on the mat blinks now and then
-setInterval(function () { if (!G || document.hidden || UI.busy) return; var a = $$('#mat .bc.on-board'); if (!a.length) return; var el = a[Math.floor(Math.random() * a.length)], im = el.querySelector('img.toon'); if (!im || /rx-/.test(im.className)) return; var id = im.dataset.toon.slice(5), was = im.src; im.src = toonURL(id, 'shut'); setTimeout(function () { im.src = was; }, 150); }, 2600);
+setInterval(function () { if (!G || document.hidden || UI.busy) return; var a = $$('#mat .pc'); if (!a.length) return; var el = a[Math.floor(Math.random() * a.length)], im = el.querySelector('img.toon'); if (!im || /rx-/.test(im.className)) return; var id = im.dataset.toon.slice(5), was = im.src; im.src = toonURL(id, 'shut'); setTimeout(function () { im.src = was; }, 150); }, 2600);
 // the title: the cast on one branch, over the three habitats
 function branchSVG() { return '<svg class="cast cb" viewBox="0 0 600 120" aria-hidden="true"><g stroke="' + INKC + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M620 40 Q420 20 300 44 Q160 66 14 48 Q4 58 16 66 Q180 92 320 70 Q440 52 620 84Z" fill="#b9794a"/><path d="M400 52 Q330 60 280 56 M200 62 Q150 66 110 62" fill="none" stroke="#8a5532" stroke-width="5"/><path d="M90 48 Q60 10 96 4 Q118 24 90 48Z M130 74 Q120 112 152 112 Q166 88 130 74Z M430 34 Q430 2 462 4 Q466 28 430 34Z" fill="#8fcf72"/></g></svg>'; }
 function castHTML() { return branchSVG() + ['lantern-owl', 'sun-robin', 'mist-cuckoo', 'tidal-puffin', 'harbour-pelican'].map(function (id, i) { return '<img class="cast c' + i + '" alt="" draggable="false" src="' + cutURL(B[id] ? id : PP.DATA.birds[i].id) + '">'; }).join(''); }
 document.documentElement.style.setProperty('--land', 'url("' + svgURL('bg-title', function () { return landSVG(true); }) + '")');
 document.documentElement.style.setProperty('--me', 'url("' + svgURL('wait', function () { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 30 206 160">' + toonCut('dawn-bluebird', 'side') + '</svg>'; }) + '")');   // my own bird keeps me company while the panel has little to say
-function rowMin() { return window.innerHeight <= 600 ? 52 : window.innerHeight <= 700 ? 70 : G && G.pl.length > 2 ? 74 : 86; }
 document.querySelector('.gx-bar h1 .ic').innerHTML = cSVG(CK.g(CK.c(0, 0, 13, '#3f8fe8') + CK.p('M-12 2 L-20 5 L-11 8Z', '#ffb52e') + CK.c(-8, -3, 5, '#fff', ' stroke-width="2"') + CK.c(1, -3, 5.6, '#fff', ' stroke-width="2"') + CK.c(-9, -3, 2, INKC, CK.NS) + CK.c(-1, -3, 2.200, INKC, CK.NS) + CK.p('M2 -12 Q4 -20 10 -18 Q6 -14 9 -10Z', '#3f8fe8'), 22, 22));
-// phones: round, goal and both counts on one line
-function goalLineHTML() {
-  if (UI.mode === 'tutfree' || G.phase === 'over' || !G.goals || !G.goals[G.round]) return '';
-  var gid = G.goals[G.round], me = UI.view, best = Math.max.apply(null, G.pl.map(function (p, i) { return i === me ? 0 : PP.goalCount(G, i, gid); }));
-  return '<button type="button" class="goalln" data-gx="goalsd"><b>Round ' + (G.round + 1) + '/' + G.rounds + '</b><span>' + esc(PP.GOL[gid].n) + '</span><b>you ' + PP.goalCount(G, me, gid) + ', ' + (G.pl.length > 2 ? 'best' : esc(G.pl[1 - me].name)) + ' ' + best + '</b></button>';
-}
-function rowMin() { return window.innerHeight <= 600 ? 52 : window.innerHeight <= 700 ? 70 : G && G.pl.length > 2 ? 74 : 86; }   // a habitat row on the phone never gets lower than this
 document.querySelector('.gx-bar h1 .ic').innerHTML = cSVG(CK.g(CK.c(0, 0, 13, '#3f8fe8') + CK.p('M-12 2 L-20 5 L-11 8Z', '#ffb52e') + CK.c(-8, -3, 5, '#fff', ' stroke-width="2"') + CK.c(1, -3, 5.6, '#fff', ' stroke-width="2"') + CK.c(-9, -3, 2, INKC, CK.NS) + CK.c(-1, -3, 2.2, INKC, CK.NS) + CK.p('M2 -12 Q4 -20 10 -18 Q6 -14 9 -10Z', '#3f8fe8'), 22, 22));
