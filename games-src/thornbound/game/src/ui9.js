@@ -16,10 +16,16 @@ function campMetrics(g){const me=g.pl[0];const rivals=g.pl.slice(1).map(p=>p.inf
     kingdomCards:(me.ks||[]).filter(x=>x).length,siteBought:5-(me.site?me.site.length:5),governs:gov,favourUses:g.log.filter(e=>e.m&&e.m.k==='fav'&&e.m.s===0).length}}
 function campIsWon(g){return !!(g.over&&g.over.winner===0)}
 // how it ended, for the words after a stop
-function campHow(g){const m=campMetrics(g).margin;return m<=2?'close':m>=10?'big':''}
-function campTell(id,part,how){return new Promise(done=>{if(typeof STORY==='undefined'||!window.JSTORY||!JSTORY.stops[id])return done();try{STORY.play(id,part,done,how)}catch(e){console.warn('story',e.message);done()}})}
-function campOver(){if(!UI.camp||UI.campDone||typeof GXC==='undefined'||!GXC.active())return;UI.campDone=true;const g=G,d=UI.camp,won=campIsWon(g);
-  setTimeout(()=>{if(G!==g||!GXC.active())return;try{clearSave()}catch(e){}campTell(d.id,won?'won':'lost',won?campHow(g):'').then(()=>GXC.finish(g))},window.CAMP_WAIT!=null?window.CAMP_WAIT:2200)}
+function campHow(){const m=G?campMetrics(G).margin:5;return m<=2?'close':m>=10?'big':''}
+// the story on its stage (shell/gx-story.js): words journey-story.json, people folk.js, places scenes.js
+const campTale=(function(){if(typeof GXStory==='undefined'||!window.JSTORY)return {};const HI=20;
+  const fig=id=>TBFOLK.ids.includes(id)?{box:[120,184+(id==='stag'?HI:0)],size:id==='stag'?1.12:id==='halvard'||id==='ida'?1.05:id==='you'?.92:1,moods:['oh','sad','cross','sly','flat','laugh'],
+    svg:m=>'<g transform="translate(0 '+(id==='stag'?HI:0)+')">'+TBFOLK.svg(id,m,{noArms:1,bare:m==='sad'})+'</g>',
+    arms:{box:[24,60],pivot:[12,8],hand:[12,52],at:[[38,90+(id==='stag'?HI:0)],[82,90+(id==='stag'?HI:0)]],svg:TBFOLK.arm(id)}}:null;
+  GXStory.init({story:window.JSTORY,theme:'tb-tale',figures:fig,things:n=>{const t=TBFOLK.thing(n);return t?{box:[60,60],svg:t}:null},backdrops:n=>({box:[1000,500],svg:TBSCENE.inner(n)}),colours:id=>(window.CAMPAIGN.cast[id]||{color:'#4e6c33'}).color});
+  return GXStory.hooks({how:campHow})})();
+function campOver(){if(!UI.camp||UI.campDone||typeof GXC==='undefined'||!GXC.active())return;UI.campDone=true;const g=G;
+  setTimeout(()=>{if(G!==g||!GXC.active())return;try{clearSave()}catch(e){}GXC.finish(g)},window.CAMP_WAIT!=null?window.CAMP_WAIT:2200)}
 function campLine(){try{const p=GXC.progress(),ch=window.CAMPAIGN.chapters,k=ch.findIndex(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return k<0?'All '+ch.length+' stops done':k?'Stop '+(k+1)+' of '+ch.length:'Why did the king walk out?'}catch(e){return ''}}
 // old saves (ten chapters c1 to c10): what was won stays won; the new stops before the furthest old win count as passed, so nobody goes back
 function campOldSave(){try{const k='gns-campaign-thornbound',P=JSON.parse(localStorage.getItem(k)||'null');if(!P||!P.ch||P.j)return;const ch=window.CAMPAIGN.chapters;let far=-1;ch.forEach((c,i)=>{if(P.ch[c.id]&&P.ch[c.id].beaten)far=i});
@@ -36,7 +42,7 @@ function campHooks(){return Object.assign({},window.TB_PLACE,{markName:'rose',do
   startLine:d=>{const f=TBJ.factions(d,campCourt())[0];return !d.setup.lead&&f!=='clans'?'You lead the '+DD.FSHORT[f]+'.':''},
   levelSetup:d=>{d.setup.easier=!!d.easy},
   showReward:u=>u.type==='court'||u.type==='table'||u.type==='cardback',
-  beforeStop:d=>{const r=GXC.progress().ch[d.id]||{};return r.tries>1||r.beaten?null:campTell(d.id,'before')},
+  beforeStop:campTale.beforeStop,afterStop:campTale.afterStop,
   buttons:()=>[campBtn('My court',campChoose)].concat(innerWidth>=900?[campBtn('Learn to play',()=>{GXC.close();tutStart()})]:[])})}
 function campInit(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return;campOldSave();
   GXC.init({game:'thornbound',artBase:'media/',data:window.CAMPAIGN,journey:campHooks(),startChapter:def=>{hideStart();newGame('me',campOpts(def))},isWon:campIsWon,metrics:campMetrics,

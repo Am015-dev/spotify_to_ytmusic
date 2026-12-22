@@ -77,3 +77,6 @@ html #modal .dlg.rules.rules :is(p,li){max-width:29em;font-size:16px!important;l
 html #modal .dlg.rules.rules .acts .btn{border-image:none;background:#ffd166;color:#14182a;text-shadow:none;border-radius:10px;padding:8px 20px}
 @media (min-width:1024px){html #modal .dlg.rules.rules :is(p,li){font-size:18px!important}}
 html.ph #modal .dlg.rules.rules{padding:16px}
+/* the battle log: flat ground, reading size */
+html body #d-log.gx-drawer.gx-drawer{background:#0f1630;border:2px solid #56648f;border-image:none;border-radius:14px}html body #d-log.gx-drawer .gx-drawer-head,html body #d-log.gx-drawer .gx-drawer-head h2{background:none;border-image:none;text-shadow:none;color:#f2f5ff}
+html body #d-log.gx-drawer #log li{font-size:16px!important;line-height:1.5;color:#f2f5ff;max-width:29em;padding:4px 0 4px .6rem}@media (min-width:1024px){html body #d-log.gx-drawer #log li{font-size:18px!important}}

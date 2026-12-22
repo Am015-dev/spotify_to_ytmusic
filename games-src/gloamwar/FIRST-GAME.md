@@ -4,18 +4,19 @@
 as the Empire against the Easy rival. Nothing is hidden, locked, shortened or thrown again. (The first version had three small stages with
 taken-away pieces. The owner wants the real board game; Playbook 2.3.) "Play the full war" stands beside it, "Short war" and "Chapters" are extras.
 
-What the first game adds (`src/first.js`):
-- One line under the question at my edge when a rule first matters, at most two a round (three in round 1, the first is the aim). Each is said once and stays
-  until something happens. At most 12 words. The board, the dice and the buttons never wait for it.
-- At the start of each round: what the last round changed ("Last round: relic 2 steps, corruption up 1. He took 1 point.").
-- After 8 seconds without a move the Hint button turns gold. No text, nothing blocked.
-- Undo is free as in every war, as long as nothing was rolled or drawn.
-- When it has been played to its end, "Play the full war" becomes the big button.
+It is played as the side chosen on the title. What the first game adds (`src/first.js`, `src/turn.js`):
+- Before the first die: the aim. Both ways to win for me and both for him, drawn on a small map (`TN.aim`, also at the start of every other war).
+- One line on paper at my edge when a thing first matters, and a gold ring round the thing itself (hunt box, dice, relic, road to war, cards, lamps). Each is said once
+  and stays until something happens. The board, the dice and the buttons never wait for it. The Night Court has its own lines.
+- From round 2 on, or when nothing new has to be said: one plan for this round in words. "A plan?" says it at any time, rings the places and marks the die.
+- After 8 seconds without a move the plan button turns gold. Undo is free as in every war, as long as nothing was rolled or drawn.
+- When it has been played to its end, "Play the full war" becomes the big button. The seven lessons (Menu > Lessons) are played on the same table; lesson 1 is the walk of the relic.
 
 Order of the lines: how I win, what a turn is, then when they first matter: relic found, walking, armies, raising, cards, the Any die,
 corruption, siege, champions, his points, the last road.
 
-Checks: `WAR=first node tools/table-play.js 2048x1146 <folder> 30 5 D` plays it by tapping what is lit; `node tools/fit-check.js` checks the sizes.
+Checks: `WAR=first node tools/table-play.js 2048x1146 <folder> 30 5 D` plays it by tapping what is lit; `node tools/fit-check.js` checks the sizes,
+`node tools/text-size.js` every text and every pair of names, `node tools/war-taps.js 402x724 D 5 600` plays one whole war by real taps, `node tools/reach.js` whether a finger reaches every place.
 
 # The full game's table (22 Dec 2026, `src/desk.js`, `src/desk.css`). Owner status: please retest.
 
@@ -25,14 +26,15 @@ it, a track on which every nation creeps towards war, the tracks for the relic a
 What a player does with his hands: picks up a die, moves figures with it, lays the die in the box, plays a card.
 
 **Ours.** Far edge = the rival's dice and cards, the hunt box, relic road, corruption, city points. Middle = the map. My edge = my dice, the one
-line, at most four choices, my cards, both decks, my heroes, the nations' road to war.
+line, my cards, both decks, my heroes, the nations' road to war.
 - One set of map data, laid two ways (`layBoard` in mapview.js): wide on a wide screen (Empire left, Furnace right, sea along my edge), upright
   on a phone, where one front shows and the small map opens the whole board.
 - Both edges have a fixed height, so the map never changes size during a turn.
-- Tap a die, its places light up, tap one. One kind of thing is lit at a time, so a tap means one thing. The Any die first becomes a face.
+- The turn by touch (`src/turn.js`): take a die and everything it can do is lit at once, or touch the piece itself and the right die comes up. A place with several uses shows them
+  as pictures beside it. A slip then says what happens and what it costs; the gold button, or the same thing again, does it. A piece that cannot move says why in one line.
+- The strip at my edge shows the six phases of a round: Cards, Relic, Hunt, Roll, Actions, Victory. The victory check and the new cards are seen at each new round.
 - A choice that is a place is made on the map, never in a list. Seen relic: gold keeps all steps, the others say what they lose.
-- Only an attack asks once ("Attack X? Wins 53 times in 100"). Everything that rolled nothing and drew nothing can be undone.
-- "Best aim" is the highest-scored order of the engine's own weighing, with its number or reason. A tap on it lifts that die.
+- Everything that rolled nothing and drew nothing can be undone.
 - The rival moves by himself and rests about 2 to 5 s by length of the text; what he changed stays ringed until my move; "Show again".
   Menu > Speed: Calm, Fast, Wait for my tap.
 - Pieces: 1 to 3 figures by size of the army, the shield or diamond counts all troops, the gold disc the cataphracts among them, a pennant = a leader.
