@@ -314,7 +314,7 @@ html.ph .gx-ibtn{min-width:44px;min-height:44px;padding:0;border-radius:10px}
 html.ph .gx-dock-head,html.ph .gx-reopen{display:none!important}
 html.ph .gx-dock{border-left:0;border-top:3px solid var(--wood2);max-height:none;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 html.ph .gx-dock-body{padding:5px 6px 0;gap:5px;overflow-x:hidden;overflow-y:auto}
-html.ph #acts{position:sticky;bottom:0;background:var(--paper);padding:3px 0 5px;z-index:2;margin-top:auto;order:9}
+html.ph #acts{padding:0;order:9}
 html.ph #qbox{order:2}html.ph #risk{order:3}html.ph #fort{order:4}html.ph #hint{order:5}
 html.ph #acts .btn.drawb,html.ph #acts .btn.stopb{min-height:56px;font-size:18px}
 html.ph #prompt{min-height:0;font-size:13.5px;line-height:1.25;display:block;overflow:visible}
@@ -393,13 +393,8 @@ body:has(.gxh-bub.on) .bline:not(.watch){visibility:hidden}
 .bagimg{width:72px;height:72px;display:block;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5));transform-origin:50% 90%}
 .bagn{position:absolute;right:-6px;bottom:2px;background:#2d1f3a;color:#fff6dc;border:2px solid #f2b81e;border-radius:12px;font-size:13px;font-weight:900;padding:0 6px;line-height:20px}
 .bagb .bl{font-weight:900;font-size:15px;letter-spacing:.5px;text-transform:uppercase;line-height:1}
-.bag3d{position:absolute;left:0;top:0;width:72px;height:72px;object-fit:contain;opacity:0;pointer-events:none;transform-origin:50% 92%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55)) brightness(1.35) saturate(1.2)}
-.bagb.pull .bag3d{opacity:1;left:-10px;top:-14px;width:92px;height:92px;animation:bagshake .26s ease-in-out infinite}
-.bagb.pull .bagimg{opacity:0;animation:none}
 @keyframes bagshake{0%,100%{transform:rotate(-9deg) scale(1.12,.98)}50%{transform:rotate(9deg) scale(.98,1.14) translateY(-3px)}}
 .bftum{position:fixed;z-index:90;pointer-events:none;object-fit:contain;opacity:0}
-html.ph-short .bag3d{width:52px;height:52px}
-@media (prefers-reduced-motion:reduce){.bagb.pull .bag3d{animation:none;opacity:1}}
 .hand{position:absolute;left:50%;top:-30px;width:40px;height:40px;margin-left:-20px;opacity:0;pointer-events:none}
 .hand svg{width:100%;height:100%;transform:rotate(180deg)}
 .bagb.pull .bagimg{animation:rummage .32s ease-in-out infinite}
@@ -497,7 +492,6 @@ html.ph-short .bagb .bl{font-size:13px}html.ph-short #acts .btn.stopb b{font-siz
 html.ph-short .meter .flb{width:44px;height:44px;margin:-7px -4px -7px 0}
 html.ph .rsbox .dec h3{margin:2px 0}
 html.ph .stalls{grid-template-columns:1fr 1fr}
-html.ph .qt .qx{display:none}
 .stall,.toks{min-width:0}.tok{min-width:0}
 @media (max-width:400px){.tok svg{width:34px;height:34px}.stall{padding:3px 3px 4px}.toks{gap:2px}}
 @media (max-height:600px){.tok{min-height:52px}.tok svg{width:32px;height:32px}.sbimg{width:44px;height:44px}.shopbag{min-height:52px}}

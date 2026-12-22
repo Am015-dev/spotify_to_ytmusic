@@ -4,22 +4,11 @@ const PL={seed:null,logN:0,tot:null,lastId:null,pops:0,banT:0,reactT:0};
 const plEl=(id,cls)=>{let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;e.className=cls||'';e.setAttribute('data-help','');e.setAttribute('aria-hidden','true');document.body.appendChild(e)}return e};
 function plName(t){if(!G)return t;const hs=G.pl.filter(x=>x.human);if(hs.length===1){const nm=hs[0].nm;t=t.split(nm+"'s").join('Your').split(nm).join('You')}
   const V={lifts:'lift',bids:'bid',ends:'end',takes:'take',keeps:'keep',claims:'claim',pitches:'pitch',buys:'buy',sells:'sell',summons:'summon',plants:'plant',raises:'raise',hires:'hire',sends:'send',uses:'use',has:'have',finds:'find',brings:'bring',wins:'win'};
-  return t.replace(/\bYou (lifts|bids|ends|takes|keeps|claims|pitches|buys|sells|summons|plants|raises|hires|sends|uses|has|finds|brings|wins)\b/g,(m,v)=>'You '+V[v])}
+  return t.replace(/\bYou (lifts|bids|ends|takes|keeps|claims|pitches|buys|sells|summons|plants|raises|hires|sends|uses|has|finds|brings|wins)\b/g,(m,v)=>'You '+V[v]).replace(/^(You end on .+ and )takes\b/,'$1take')}
 function plBanner(title,sub,cls){return;   // Addendum 7: no toasts in Play; the coach and the tracker say it
   const b=plEl('plban','plban');b.className='plban '+(cls||'');b.innerHTML='<b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'');void b.offsetWidth;b.classList.add('on');clearTimeout(PL.banT);PL.banT=setTimeout(()=>b.classList.remove('on'),ANIM?1300:200)}
-const PLQ=[];let PLQB=false;
-function plPop(i,d,why){if(G&&G.coach)return;   // in Learn to play the coach explains every change, one message at a time
-  PLQ.push([i,d,why]);while(PLQ.length>2)PLQ.shift();plPopNext()}
-function plPopNext(){if(PLQB||!PLQ.length)return;const cb=document.getElementById('coach'),to=document.getElementById('turnover');if((cb&&cb.classList.contains('on'))||(to&&to.classList.contains('on'))||document.getElementById('summon')){setTimeout(plPopNext,350);return}if(!G||G.over){PLQ.length=0;return}const [i,d,why]=PLQ.shift();if(G&&!G.over&&me()&&me().i!==i&&G.phase==='turn'){plPopNext();return}   // a rival's pop never lands during your own turn
-  const s=typeof seatEl==='function'?seatEl(i):null;if(!s){plPopNext();return}const r=s.getBoundingClientRect();if(!r.width){plPopNext();return}
-  const e=document.createElement('div');e.className='plpop '+(d>0?'up':'dn');e.setAttribute('data-help','');e.setAttribute('aria-hidden','true');
-  e.innerHTML=why?'<span>'+esc(why)+'</span>':'<b>'+(d>0?'+':'\u2212')+Math.abs(d)+'</b>';document.body.appendChild(e);PLQB=true;
-  // R38 row 4: the pop lives IN the score bar (it covers the step tracker, or the scorer's seat chip), never on the tile grid
-  const bar=()=>{const t2=document.getElementById('trk');if(t2&&!t2.hidden){const q=t2.getBoundingClientRect();if(q.width>40&&q.height>8)return q}const s2=seatEl(i);return s2?s2.getBoundingClientRect():r};
-  const place=()=>{const q=bar();e.style.left=Math.round(q.left)+'px';e.style.top=Math.round(q.top)+'px';e.style.width=Math.round(q.width)+'px';e.style.height=Math.max(22,Math.round(q.height))+'px'};
-  e.classList.add('inbar');place();const ms=ANIM?1500+String(why||'').split(' ').length*70:100;
-  const keep=setInterval(()=>{if(e.isConnected)place()},120);
-  setTimeout(()=>{clearInterval(keep);e.remove();PLQB=false;plPopNext()},ms)}
+const PLQB=false;
+function plPop(){}   // 22 Dec: one event at a time. The tray card (calm.js) says who, what and how many points
 function plSay(who,text){const e=plEl('plreact','plreact');e.innerHTML='<i>'+who.face+'</i><span><b>'+esc(who.name)+'</b> '+esc(text)+'</span>';void e.offsetWidth;e.classList.add('on');clearTimeout(PL.reactT);PL.reactT=setTimeout(()=>e.classList.remove('on'),ANIM?1600:200)}
 // R25: every score pop's number is the sum of the reasons it names. One part changed: "You lose 3 pts: spent 3 coins" /
 // "Teal scores 5 pts from palaces". Several parts: "You score 2 pts: palaces +5, coins \u22123" (the listed numbers add up to the headline).
@@ -58,11 +47,11 @@ function plCap(t){const w=String(t).replace(/\s*\([^)]*\)/g,'').trim().split(/\s
 
 // ---- W497: a visible Skip button while the computer plays (a tap on the table still works too) ----
 (function(){const r=render;render=function(){r.apply(this,arguments);try{let b=document.getElementById('skipai');
-  const on=!!(G&&!G.over&&!UI.modal&&G.pl.some(p=>p.human)&&sideToAct()>=0&&!P(sideToAct()).human&&!online()&&!tutHeld()&&!UI.hurry);
+  const on=!!(G&&!G.over&&!UI.modal&&G.pl.some(p=>p.human)&&sideToAct()>=0&&!P(sideToAct()).human&&!online()&&!tutHeld()&&UI.hurry!==2&&(G.tut||G.coach||G.phase==='turn'));
   if(!b&&on){b=document.createElement('button');b.id='skipai';b.type='button';b.textContent='Skip \u25B6\u25B6';b.setAttribute('aria-label','Skip the rival turn');
-    b.addEventListener('click',e=>{e.stopPropagation();UI.hurry=true;b.hidden=true;if(aiTimer){clearTimeout(aiTimer);aiTimer=null;schedule()}});document.body.appendChild(b)}
-  document.documentElement.classList.toggle('skipon',on);   // F3: Skip sits INSIDE the status line (the line keeps room for it), never over the seat chips
-  if(b){b.hidden=!on;const pos=()=>{const l=document.getElementById('line');if(!b.hidden&&l){const q=l.getBoundingClientRect();if(q.height){const bh=Math.max(28,Math.round(q.height-2));b.style.height=bh+'px';b.style.top=Math.round(q.top+(q.height-bh)/2)+'px';b.style.right=Math.max(4,Math.round(innerWidth-q.right+2))+'px'}}};pos();if(on)requestAnimationFrame(pos)}}catch(e){}}})();   // placed again after the later render steps (seat chips grow)
+    b.addEventListener('click',e=>{e.stopPropagation();UI.hurry=2;b.hidden=true;if(aiTimer){clearTimeout(aiTimer);aiTimer=null;schedule()}});document.body.appendChild(b)}
+  document.documentElement.classList.toggle('skipcard',on);document.documentElement.classList.toggle('skipon',on&&!document.querySelector('#acts .ccard'));   // F3: Skip sits INSIDE the status line (the line keeps room for it), never over the seat chips
+  if(b){b.hidden=!on;const pos=()=>{const cc=document.querySelector('#acts .ccard'),l=cc||document.getElementById('line');if(!b.hidden&&l){const q=l.getBoundingClientRect();if(q.height){const bh=cc?44:Math.max(28,Math.round(q.height-2));b.style.height=bh+'px';b.style.top=Math.round(q.top+(q.height-bh)/2)+'px';b.style.right=Math.max(4,Math.round(innerWidth-q.right+(cc?8:2)))+'px'}}};pos();if(on)requestAnimationFrame(pos)}}catch(e){}}})();   // placed again after the later render steps (seat chips grow)
 
 // ---- R25: nothing under an open sheet (drawer, menu, result) keeps its glow: it could not be tapped there, so it must not look tappable ----
 function plCover(){try{const cov=!!((typeof GX!=='undefined'&&GX.open)||document.querySelector('.gx-drawer.on')||(G&&UI.modal));const IN='.gx-drawer,#modal,.mbox,#chz';

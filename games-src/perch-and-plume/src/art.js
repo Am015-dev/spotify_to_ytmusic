@@ -5,7 +5,6 @@ var ART = { items: {}, have: {} };
 (window.PP_ASSETS && PP_ASSETS.items || []).forEach(function (it) { ART.items[it.stem] = it; });
 (window.PP_HAVE || []).forEach(function (s) { ART.have[s] = 1; });
 var PAL = { F: '#4f7a45', G: '#c9a443', W: '#3f8193', ink: '#2a2116', paper: '#f6eedb', moss: '#23412f' };
-var FOODC = { grub: '#c9786a', seed: '#d4a63a', fish: '#4f8fb8', berry: '#c23b4a', rodent: '#8a8178' };
 function artFit(stem) { var it = ART.items[stem]; return it && (it.kind === 'bg' || it.kind === 'board' || it.kind === 'card' || it.kind === 'portrait') ? 'cover' : 'contain'; }
 function hashHue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 360; }
 function artHTML(stem, cls, ph) {
@@ -55,18 +54,24 @@ function placeholder(stem) {
   if (kind === 'nest') return nestSVG(p[1]);
   return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="12" fill="' + PAL.moss + '"/></svg>';
 }
+// One token family everywhere (dice, supply, cards, help): a solid wooden disc in the food's own colour with its own pale silhouette.
+var FOODP = {
+  grub: '<path d="M9 25c0-9 5-13 10-13 6 0 6 8 1 8-3 0-3 7 3 7 5 0 8-4 8-9" fill="none" stroke="#fff6e0" stroke-width="5.5" stroke-linecap="round"/>',
+  seed: '<g fill="#fff6e0"><path d="M20 7c4 4 4 9 0 12-4-3-4-8 0-12z"/><path d="M11 15c5 0 8 3 8 9-5 0-8-4-8-9zM29 15c-5 0-8 3-8 9 5 0 8-4 8-9z"/><path d="M12 25c4 0 7 2 7 7-5 0-7-3-7-7zM28 25c-4 0-7 2-7 7 5 0 7-3 7-7z"/></g>',
+  fish: '<path d="M6 20c6-9 15-9 21-2l7-6v16l-7-6c-6 7-15 7-21-2z" fill="#fff6e0"/><circle cx="13" cy="18.5" r="1.8" fill="#1f5f9e"/>',
+  berry: '<g fill="#fff6e0"><circle cx="13.5" cy="24" r="6"/><circle cx="26.5" cy="24" r="6"/><circle cx="20" cy="15" r="6"/></g><path d="M20 9c1-3 3-4 6-4" stroke="#fff6e0" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+  rodent: '<path d="M8 26c0-8 6-12 13-12 7 0 10 5 10 9 0 4-3 6-7 6H11c-2 0-3-1-3-3z" fill="#fff6e0"/><circle cx="13" cy="14" r="4.5" fill="#fff6e0"/><circle cx="12" cy="22" r="1.6" fill="#4a423c"/><path d="M30 26c5 0 5-7 1-9" stroke="#fff6e0" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+};
+var FOODC = { grub: '#c04a24', seed: '#a96c06', fish: '#1f5f9e', berry: '#7d2a78', rodent: '#4a423c' };
 function foodSVG(f) {
-  var c = FOODC[f] || '#888', s = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f6eedb" stroke="' + c + '" stroke-width="3"/>';
-  if (f === 'grub') s += '<path d="M12 24 Q12 12 22 12 Q30 12 29 20 Q28 27 20 27" fill="none" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/>';
-  if (f === 'seed') s += '<ellipse cx="15" cy="20" rx="4" ry="7" fill="' + c + '"/><ellipse cx="25" cy="20" rx="4" ry="7" fill="' + c + '"/><ellipse cx="20" cy="13" rx="4" ry="6" fill="' + c + '"/>';
-  if (f === 'fish') s += '<path d="M8 20 Q18 10 28 20 Q18 30 8 20Z M28 20 L35 14 L35 26Z" fill="' + c + '"/>';
-  if (f === 'berry') s += '<circle cx="15" cy="23" r="6" fill="' + c + '"/><circle cx="25" cy="23" r="6" fill="' + c + '"/><circle cx="20" cy="15" r="6" fill="' + c + '"/>';
-  if (f === 'rodent') s += '<ellipse cx="21" cy="23" rx="10" ry="7" fill="' + c + '"/><circle cx="12" cy="18" r="5" fill="' + c + '"/><path d="M31 25 Q37 30 33 34" stroke="' + c + '" stroke-width="2" fill="none"/>';
-  if (f === 'gs') s += '<path d="M9 22 Q9 13 17 13 Q22 13 21 19" fill="none" stroke="' + FOODC.grub + '" stroke-width="5" stroke-linecap="round"/><ellipse cx="26" cy="24" rx="4" ry="7" fill="' + FOODC.seed + '"/>';
-  if (f === 'any') s += '<path d="M20 9 L23 17 L31 17 L25 22 L27 30 L20 25 L13 30 L15 22 L9 17 L17 17Z" fill="#7a6a50"/>';
+  var s = '<svg viewBox="0 0 40 40" aria-hidden="true">', rim = '<circle cx="20" cy="20" r="18" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2.5"/>';
+  if (f === 'any') s += ['seed', 'fish', 'berry', 'rodent', 'grub'].map(function (k, i) { var a = (i * 72 - 90) * Math.PI / 180, b = a + 72 * Math.PI / 180, p = function (t) { return (20 + 19 * Math.cos(t)).toFixed(1) + ' ' + (20 + 19 * Math.sin(t)).toFixed(1); }; return '<path d="M20 20L' + p(a) + 'A19 19 0 0 1 ' + p(b) + 'Z" fill="' + FOODC[k] + '"/>'; }).join('') + '<circle cx="20" cy="20" r="8" fill="#fff6e0"/>' + rim;
+  else if (f === 'gs') s += '<path d="M20 1a19 19 0 0 0 0 38z" fill="' + FOODC.grub + '"/><path d="M20 1a19 19 0 0 1 0 38z" fill="' + FOODC.seed + '"/>' + rim + '<g transform="translate(1.5 10.5) scale(.48)">' + FOODP.grub + '</g><g transform="translate(19.5 10) scale(.48)">' + FOODP.seed + '</g>';
+  else s += '<circle cx="20" cy="20" r="19" fill="' + (FOODC[f] || '#666') + '"/>' + rim + (FOODP[f] || '');
   return s + '</svg>';
 }
-function eggSVG() { return '<svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="10" cy="13" rx="8" ry="10" fill="#cfe6ef" stroke="#6d8c98" stroke-width="1.5"/><circle cx="7" cy="10" r="1.2" fill="#6d8c98"/><circle cx="12" cy="15" r="1" fill="#6d8c98"/></svg>'; }
+function eggSVG() { return '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1.500c4 0 7.5 6 7.5 12.500S14 22.5 10 22.5 2.5 20 2.5 14 6 1.5 10 1.500z" fill="#d5edf6" stroke="#2f5563" stroke-width="1.6"/><circle cx="7" cy="11" r="1.3" fill="#2f5563"/><circle cx="12.5" cy="15.5" r="1.3" fill="#2f5563"/><circle cx="11.5" cy="7.5" r="1" fill="#2f5563"/></svg>'; }
+function cubeSVG() { return '<svg class="cubei" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7v14l-13 7-13-7V9z" fill="#c77a1c"/><path d="M16 2l13 7-13 7L3 9z" fill="#f0b355"/><path d="M16 16v14L3 23V9z" fill="#de9434"/><path d="M16 2l13 7v14l-13 7-13-7V9z" fill="none" stroke="#5f3706" stroke-width="1.5"/></svg>'; }
 function nestSVG(n) {
   var s = '<svg viewBox="0 0 40 40" aria-hidden="true">';
   if (n === 'bowl') s += '<path d="M6 18 Q20 40 34 18Z" fill="#a8743f" stroke="#5a3a1c" stroke-width="2"/>';
@@ -76,6 +81,6 @@ function nestSVG(n) {
   else s += '<path d="M20 4 L25 15 L37 15 L27 23 L31 35 L20 28 L9 35 L13 23 L3 15 L15 15Z" fill="#d9a63a" stroke="#7a5a1c" stroke-width="1.5"/>';
   return s + '</svg>';
 }
-function foodIcon(f, cls) { return ART.have['food-' + f] ? artHTML('food-' + f, 'fi ' + (cls || '')) : '<span class="fi ' + (cls || '') + '" data-food="' + f + '">' + foodSVG(f) + '</span>'; }
-function eggIcon(cls) { return ART.have['token-egg'] ? artHTML('token-egg', 'egi ' + (cls || '')) : '<span class="egi ' + (cls || '') + '">' + eggSVG() + '</span>'; }
+function foodIcon(f, cls) { return '<span class="fi ' + (cls || '') + '" data-food="' + f + '">' + foodSVG(f) + '</span>'; }
+function eggIcon(cls) { return '<span class="egi ' + (cls || '') + '">' + eggSVG() + '</span>'; }
 function nestIcon(n) { return ART.have['nest-' + n] ? artHTML('nest-' + n, 'nsi') : '<span class="nsi" title="' + n + ' nest">' + nestSVG(n) + '</span>'; }

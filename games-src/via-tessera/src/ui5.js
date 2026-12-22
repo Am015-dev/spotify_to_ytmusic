@@ -85,8 +85,7 @@ function renderMktZone() {
   var z = $('#mktzone');
   if (!z) { z = document.createElement('aside'); z.id = 'mktzone'; z.setAttribute('aria-label', 'Market'); document.getElementById('app').appendChild(z); }
   if (!G) { z.innerHTML = ''; return; }
-  var bb = boardBox(), fb = freeBox(), mapW = VTART.W / VTART.H * (bb.h - fb.top - fb.bot);   // room beside the whole-map view?
-  document.body.classList.toggle('mzon', bb.w >= 1200 && (bb.w - mapW) / 2 >= 186 + 24 && innerHeight >= 700);
+  document.body.classList.toggle('mzon', innerWidth >= 1200 && innerHeight >= 700);   // the stylesheet keeps this column free at the same sizes
   var left = G.deck.length + G.disp.filter(function (x) { return x != null; }).length;
   z.innerHTML = '<h2>Market <b>' + left + '</b> left</h2><div class="mz">' + G.disp.map(function (id, s) {
     return id == null ? '<div class="mc"><div class="pile">bought</div></div>' : '<div class="mc">' + cardHTML(id, '', 'data-s="' + s + '"') + '<div class="price">' + priceHTML(s, false) + '</div></div>';
@@ -100,10 +99,8 @@ renderRace = function () {
   document.querySelectorAll('#race .strip').forEach(function (s) {
     var p = G.pl[+s.getAttribute('data-pl')], h = '';
     D.GOODS.forEach(function (g) { h += '<span class="hg' + (p.goods[g] ? '' : ' none') + '" title="' + D.GOOD_NAME[g] + '">' + gIcon(g) + '<b>' + p.goods[g] + '</b></span>'; });
-    var off = p.cols.filter(function (c) { return !c.at; }).length;
-    s.insertAdjacentHTML('beforeend', '<span class="held" aria-label="Goods held">' + h + '<span class="hg" title="Carts and ships in reserve">' + icon('meeple') + '<b>' + off + '</b></span></span>');
+    s.insertAdjacentHTML('beforeend', '<span class="held" aria-label="Goods held">' + h + '</span>');
   });
-  document.documentElement.style.setProperty('--sh', Math.round($('#race').getBoundingClientRect().bottom) + 'px');
   renderMktZone();
 };
 window.addEventListener('load', function () {

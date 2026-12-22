@@ -37,6 +37,8 @@ function init(){if(BF.ready)return;BF.ready=true;const app=q('.gx-app'),board=q(
   const gh=document.createElement('div');gh.id='bfgh';gh.hidden=true;gh.setAttribute('aria-hidden','true');gh.innerHTML='<div class="f">'+FINGER+'</div>';document.body.appendChild(gh);
   board.addEventListener('pointerdown',e=>BF.autoTap(e),true);
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bf]');if(b&&b.dataset.bf==='info'){BF.info();e.stopPropagation()}},true);
+  // the tap that places a pawn also ends as a click on the piece that just landed there: that click must not take it back
+  document.addEventListener('click',e=>{if(Date.now()-BF.chipT<400&&e.target.closest&&e.target.closest('#bfchips .bfa')){e.stopPropagation();e.preventDefault()}},true);
   // the labels loop moves the chips and the finger with the camera
   if(typeof placeLabels==='function'){const pl0=placeLabels;placeLabels=function(){pl0.apply(this,arguments);if(BF.on)BF.place()}}
   // short messages go to the status line, never into the hidden dock
@@ -80,130 +82,155 @@ function capFor(i){const b=UI.beats[i];if(!b)return '';const d=b.data||{};const 
   case 'over':{const w=G.over&&G.over.win;return w?'Rescued!':'Lost on the island'}
   default:return ''}}
 function planCap(st){const cur=curPawn();const pb=planProblems();
-  if(UI.confirm&&planOpen())return brief(String(UI.confirm).replace(/^\s*/,''));
+  if(UI.confirm&&planOpen())return 'Check this first';
   if(cur){const n=pawnLabel(cur).split(' ')[0];const lt=legalTiles(cur);if(!lt.length)return `No job for ${n} now`;return pb.length||cur.c!=null?`${n}: tap a glowing place`:`${n}: tap a place, or start`}
   if(pb.length)return badActs().size?'Tap a pulsing pawn to fix it':brief(pb[0]);return 'All set. Start the day!'}
 BF.status=function(){if(BF.msg&&Date.now()<BF.msg.until)return BF.msg.t;BF.msg=null;
-  const st=PHO.st;if(st==='story'){const i=storyIdx();if(i<0)return '';const last=i>=UI.beats.length-1;if(last&&humanQ())return posQ()?'Tap a glowing space':brief(G.q.title);return w8(capFor(i))}
+  const st=PHO.st;if(st==='story'){const i=storyIdx();if(i<0)return '';const last=i>=UI.beats.length-1;if(last&&humanQ())return posQ()?'Tap a glowing space':'Choose one';return w8(capFor(i))}
   if(st==='plan'||st==='plan2')return w8(planCap(st));if(st==='over')return G.over&&G.over.win?'Rescued!':'Lost on the island';
   if(allAI())return UI.pause?'Paused':'The computer is playing';return 'The castaways are working'};
 // owner 8 Nov: a message stays at least 4 s plus 1 s per 10 words, so it can be read before it goes
 const readMs=(t,ms)=>Math.max(ms||0,4000+1000*Math.ceil(String(t||'').split(/\s+/).filter(Boolean).length/10));
 BF.say=function(t,ms){t=w8(t);ms=readMs(t,ms);BF.msg={t,until:Date.now()+ms};BF.paint();clearTimeout(BF.msgT);BF.msgT=setTimeout(()=>{BF.msg=null;BF.paint()},ms+30)};
 // whose turn it is: a small banner above the one instruction line (owner 7 Nov: "if I cannot understand it in a minute it is unplayable")
-function turnBanner(){const st=PHO.st;if(st==='plan'||st==='plan2')return ['you','Your turn: plan the day'];if(st==='over')return ['end','Game over'];
-  if(st==='story'){const i=storyIdx();if(i<0)return ['isl',''];const last=i>=UI.beats.length-1;if(last&&humanQ())return ['you',qEvName()||'Your choice'];const k=UI.beats[i].kind;
-    if(['go','act','finds','adventure','mystery','fight'].includes(k))return ['you','Your castaways at work'];
-    if(['event','threat','morning','weather','night','daysum'].includes(k))return ['isl','The island’s turn: '+({event:'event card',threat:'threat',morning:'morale',weather:'weather',night:'night',daysum:'day summary'})[k]];
+function turnBanner(){const st=PHO.st;if(st==='plan'||st==='plan2')return ['you','Your turn'];if(st==='over')return ['end','Game over'];
+  if(st==='story'){const i=storyIdx();if(i<0)return ['isl',''];const last=i>=UI.beats.length-1;if(last&&humanQ())return ['you','Your choice'];const k=UI.beats[i].kind;
+    if(['go','act','finds','adventure','mystery','fight'].includes(k))return ['you','Your castaways'];
+    if(['event','threat','morning','weather','night','daysum'].includes(k))return ['isl',k==='daysum'?'Evening':'The island’s turn'];
     return ['isl','A new day']}
   return ['isl','The island’s turn']}
 function resStrip(){let o=null;try{withView(()=>{o={f:food(),need:eatersNeed(),w:G.res.wood,low:(()=>{let m=99;for(const c of G.chars){if(c.npc&&G.scen!=='stranded'||c.dead)continue;m=Math.min(m,CHARS[c.k].die-c.w)}return m===99?0:m})(),sh:hasShelter(),mo:G.morale,d:G.round,r:G.rounds}})}catch(e){}if(!o)return '';
-  const sv=d=>`<svg class="rci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const c=(bad,ic,t,lab)=>`<span class="${bad?'bad':''}" title="${lab}" aria-label="${lab}">${sv(ic)}${t}</span>`;
-  return c(false,'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',`<i class="rcl">Day</i><b>${o.d}</b><small>/${o.r}</small>`,`Day ${o.d} of ${o.r}`)
-   +c(o.f<o.need,'<path d="M7 9c0-3 2.4-4.6 5-4.6S17 6 17 9c0 3.2-1.2 5.2-2.3 6.3-.5.5-.7 1.1-.7 1.9v1.8h-4v-1.8c0-.8-.2-1.4-.7-1.9C8.2 14.2 7 12.2 7 9z"/><path d="M12 4.400V2.5"/>',`<i class="rcl">Food</i><b>${o.f}</b><small>eat ${o.need}</small>${o.f<o.need?'<small class="starve">starve tonight</small>':''}`,`Food ${o.f}, the camp eats ${o.need} a night`)
-   +c(false,'<path d="M4 8c0-1.7 1.3-3 3-3h10c1.7 0 3 1.3 3 3s-1.3 3-3 3H7c-1.7 0-3-1.3-3-3z"/><path d="M4 16c0-1.7 1.3-3 3-3h10c1.7 0 3 1.3 3 3s-1.3 3-3 3H7c-1.7 0-3-1.3-3-3z"/>',`<i class="rcl">Wood</i><b>${o.w}</b>`,`Wood ${o.w}`)
-   +c(o.low<=3,'<path d="M12 20.500s-8-4.7-8-10.500C4 7 6.2 5 8.7 5c1.5 0 2.6.7 3.3 1.800C12.7 5.7 13.8 5 15.3 5 17.8 5 20 7 20 10c0 5.8-8 10.5-8 10.500z"/>',`<i class="rcl">Life</i><b>${o.low}</b>`,`Life of the weakest castaway: ${o.low}`)
-   +c(!o.sh,'<path d="M3 20h18M12 4 4.5 20M12 4l7.5 16M9.5 20l2.5-6 2.5 6"/>',`<i class="rcl">${o.sh?'Shelter':'No shelter'}</i>`,o.sh?'Shelter built':'No shelter: everyone is hurt each night')}
+  // food turns red only while the player can still do something about tonight
+  const st=PHO.st,short=o.need-o.f,warn=short>0&&/^plan/.test(st);
+  const c=(bad,k,n,sm,lab,t)=>`<span class="${bad?'bad':''}" data-k="${k}" title="${t}" aria-label="${t}">${RX(k)}<b>${n}</b><small>${sm}</small><em>${lab}</em></span>`;
+  return c(false,'day',o.d,'/'+o.r,'Day',`Day ${o.d} of ${o.r}`)
+   +c(warn,'food',o.f,'/'+o.need,warn?'Short '+short:'Food',`Food ${o.f}, the camp eats ${o.need} a night`)
+   +c(false,'wood',o.w,'','Wood',`Wood ${o.w}`)
+   +c(o.low<=3,'life',o.low,'','Life',`Life of the weakest castaway: ${o.low}`)
+   +c(!o.sh,'shelter',o.sh?'Yes':'No','','Shelter',o.sh?'Shelter built':'No shelter: everyone is hurt each night')}
 BF.paint=function(){if(G&&R.dataset.scen!==G.scen)R.dataset.scen=G.scen;const rs=q('#bfres');if(rs&&G){const h=resStrip();if(rs.dataset.h!==h){rs.dataset.h=h;rs.innerHTML=h}}const lb=q('#phlabel');if(!lb||!BF.on)return;const s=BF.status();const bn=turnBanner();const key=bn[0]+'|'+bn[1]+'|'+s;if(lb.dataset.k===key)return;lb.dataset.k=key;{const ov=q('#bfov');if(ov){let h=ov.querySelector('#bfhint');if(!h){h=document.createElement('div');h.id='bfhint';ov.appendChild(h)}const on=/^(plan|plan2)$/.test(PHO.st)&&/tap a/i.test(s);h.textContent=on?s:'';h.hidden=!on}}
   lb.innerHTML=(bn[1]?`<small class="bfb ${bn[0]}">${E(bn[1])}</small>`:'')+`<span class="bft">${E(s)}</span>`};
 // ---------- the tray: your pawns and one big button ----------
 function badActs(){const o=new Set();try{const pb=planProblems();for(const a of G.plan.acts){const l=actLabel(a);if(pb.some(m=>m.indexOf(l)===0))o.add(a.id)}}catch(e){}return o}
-function tokHtml(p,cur,bad){const a=G.plan.acts.find(x=>x.pw.includes(p.id));const nm0=pawnLabel(p),nm=nm0+(p.id.endsWith('_1')&&!/\d$/.test(nm0)?' 2':'');
-  return `<span class="bfpc">`+`<button class="bfpw ${cur&&cur.id===p.id?'on':''} ${a?'set':''} ${a&&bad&&bad.has(a.id)?'bad':''}" style="--pc:${pcol(p.id)}" data-pawn="${p.id}" title="${E(pawnNice(p))}" aria-label="${E(pawnNice(p))}${a?': '+E(actLabel(a))+' (tap to change)':', no job yet'}"">${(()=>{const k=p.c!=null&&P(p.c)?P(p.c).k:p.f?'friday':null;return k?`<img class="bfpic" src="media/camp-${k}.webp" alt="" onerror="this.remove()">`:''})()}<b class="ico">${pawnIcon(p)}</b>${p.id.endsWith('_1')?'<sub>2</sub>':''}${a?`<u>${AI(a.type)}</u>`:''}</button><em class="bfpn">${E(nm)}${a?`<br><i>${E((TNAME[a.type]||a.type).replace('Arrange the camp','Camp').replace('Face a threat','Threat'))}</i>`:''}</em></span>`}
+function pawnDisc(pid){const p=pawnInfo(pid)||{id:pid};const k=p.c!=null&&P(p.c)?P(p.c).k:p.f?'friday':null;
+  return `<i class="pd ${p.f?'fri':k?'':'dog'}" data-pid="${pid}" style="--pc:${pcol(pid)}">${k?`<img src="media/camp-${k}.webp" alt="" onerror="this.remove()">`:pawnIcon(p)}${/_1$/.test(pid)?'<sub>2</sub>':''}</i>`}
+BF.disc=pawnDisc;
+function tokHtml(p,cur,bad){const a=G.plan.acts.find(x=>x.pw.includes(p.id));const nm=pawnLabel(p);
+  return `<span class="bfpc">`+`<button class="bfpw ${p.f?'fri':p.c==null?'dog':''} ${cur&&cur.id===p.id?'on':''} ${a?'set':''} ${a&&bad&&bad.has(a.id)?'bad':''}" style="--pc:${pcol(p.id)}" data-pawn="${p.id}" title="${E(pawnNice(p))}" aria-label="${E(pawnNice(p))}${a?': '+E(actLabel(a))+' (tap to change)':', no job yet'}"">${(()=>{const k=p.c!=null&&P(p.c)?P(p.c).k:p.f?'friday':null;return k?`<img class="bfpic" src="media/camp-${k}.webp" alt="" onerror="this.remove()">`:''})()}<b class="ico">${pawnIcon(p)}</b>${p.id.endsWith('_1')?'<sub>2</sub>':''}</button><em class="bfpn">${E(nm)}${a?`<br><i>${E((TNAME[a.type]||a.type).replace('Arrange the camp','Camp').replace('Face a threat','Threat'))}</i>`:''}</em></span>`}
 function unplacedN(){const pl=placedIds();return allPawns().filter(p=>p.c!=null&&!pl.has(p.id)).length}
 window.unplacedN=unplacedN;
+// a log line with its amounts as tokens
+const tokT=t=>E(clean(t)).replace(/([+\-−]?\d+) (dried food|dry food|food|wood|furs?|wounds?|life)\b/gi,(m,n,k)=>TK(/^dr/i.test(k)?'pfood':/food/i.test(k)?'food':/wood/i.test(k)?'wood':/fur/i.test(k)?'fur':'life',n)+' '+k);
+const clean=t=>String(t||'').replace(/^[^A-Za-z0-9+\-−]+/,'').trim();
+const resLines=i=>{const L=beatLines(i).filter(MEANINGFUL);return L.filter(l=>{const t=clean(l.t),m=/^[+\-−](\d+) (\w+)\.$/.exec(t);return !/ rolls for |^Weather: |^A book event|was never dealt with/.test(t)&&!(m&&L.some(x=>x!==l&&x.t.includes(m[1]+' '+m[2])))})};
+function sceneArt(b){const d=b.data||{},k=b.kind;try{
+  if(k==='act')return `<span class="bfsa act">${AI(d.type)}</span>`;
+  if(k==='fight'&&d.beast){const a=artImg('beast',d.beast,'bfsa');if(a)return a}
+  let s={morning:'horizon',prod:'log',finds:'log',night:'prowlers',dawn:'horizon',intro:'undertow',daysum:'horizon',fight:'prowlers',threat:'prowlers',mystery:'altar'}[k];
+  if(k==='weather'){const w=(viewState()||G).lastWx||{};s=w.storm?'gale':w.snow?'winter':w.rain?'rain':'horizon'}
+  else if(!s){const c=CARD[d.card]||{};s={book:'whisper',build:'log',explore:'shroud',gather:'hunger',wreck:'undertow'}[c.icon||c.deck||c.type]||(k==='adventure'?'shroud':'undertow')}
+  return `<img class="bfsa" src="media/camp-${s}.webp" alt="">`}catch(e){return ''}}
+// the card of the step on screen: what happened, who did it, the dice, the result in words
+function sceneHtml(i){const b=UI.beats[i],d=b.data||{},k=b.kind,L=resLines(i);let title='',sub='',mid='',list=L.map(l=>[l.c,tokT(l.t.replace(/ \((ignored threat )?“[^”]*”\)/,''))]);
+  const c=d.card!=null&&CARD[d.card];
+  if(k==='act'){const fail=L.some(l=>/fails\./.test(l.t))||!!(d.dice&&!d.dice.s);title=fail?'It failed':'It worked';
+    sub=`${E(withState(beatState(i)||G,()=>pawnGroup(d.pw||[])))}. ${d.dice?'Too few pawns to be sure, so roll:':'Enough pawns, no dice.'}`;if(d.dice)mid=DICE3(d.dice)}
+  else if(k==='event'){title=E(d.late?c.ev.n:c.n);list=[['',`<b>Now:</b> ${opsText(c.ev)||'nothing happens.'}`]].concat(d.late||!c.th?[]:[['',`<b>To stop it:</b> ${E(c.th.n)}, ${c.th.pw==='1-2'?'1 or 2 pawns':c.th.pw+' pawn'+(c.th.pw===1?'':'s')}${reqText(c.th.req)?', needs '+E(reqText(c.th.req)):''}.`],['',`<b>If ignored for two days:</b> ${opsText(c.te)||'nothing.'}`]],list)}
+  else if(k==='threat'){title=E(c.th?c.th.n:c.n);sub='Nobody dealt with this threat in time.'}
+  else if(k==='adventure'||k==='mystery'){title=E(c.n);mid=`<div class="bfct">${cardText(c).replace(/\.\./g,'.')}</div>`}
+  else if(k==='fight'){const B=d.beast&&BEAST[d.beast];title=E(cap1(String(d.name||'A beast')));sub=B?`Strength ${B.str} against your weapon ${(viewState()||G).weapon}. Each point short is a wound.`:''}
+  else if(k==='weather'){const v=viewState()||G,w=v.lastWx||{},r=w.rain||0,s=w.snow||0,an=w.animal&&w.animal!=='blank';title=w.storm?'A storm hits':r||s?'Bad weather':'A calm evening';
+    mid=r||s||an||w.storm?`<div class="dice3">${r?DIE('cloud',r+' rain'):''}${s?DIE('snow',s+' snow'):''}${an?DIE('paw','Hungry animals'):''}</div>`:'';if(r||s)sub=v.camp.roof?`Your roof stops ${v.camp.roof} cloud${v.camp.roof===1?'':'s'}.`:'No roof: each cloud ruins 1 food and 1 wood.'}
+  else if(k==='daysum'){title=`Day ${d.round} is over`;const x=document.createElement('div');x.innerHTML=daySumHtml(i).body;list=[...x.querySelectorAll('.chg li')].map(l=>[l.className,tokT(l.textContent)])}
+  else title={morning:'Morale this morning',prod:'The camp provides',finds:'Back at camp',night:'The camp eats and sleeps',go:'Everyone to work',dawn:`Day ${d.round} begins`,intro:E(SCENARIOS[G.scen].n),over:G.over&&G.over.win?'Rescued!':'Lost on the island'}[k]||'';
+  if(k==='intro')sub=E(clean(d.page===d.of-1?SCENARIOS[G.scen].x:fillCrew(d.text,d.page)));
+  if(k==='over')sub=E(G.over?G.over.why:'');
+  const none=!list.length&&!sub&&!mid;
+  return `<section class="bfscn ${k} ${d.dice?'rolled':''}"><header>${sceneArt(b)}<div><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}</div></header>${mid}${list.length?`<ul>${list.slice(0,8).map(([cl,h])=>`<li class="${cl}">${h}</li>`).join('')}</ul>`:none?'<p>Nothing changed.</p>':''}</section>`}
+function planCards(){const sl=G.ev.threat||[];const th=[0,1].map(i=>sl[i]&&CARD[sl[i]]&&CARD[sl[i]].th?`<div class="bfth ${i===0&&sl[1]?'hot':''}"><b>${E(CARD[sl[i]].th.n)}</b><span>${i===0&&sl[1]?'Threat: strikes tomorrow':'Threat: can wait a day'}</span></div>`:'').join('');
+  const g=goalShort();return `<div class="bfcards"><div class="bfth goal"><b>Your goal</b><span>${E(g)}</span></div>${th}</div>`}
+function goalShort(){const s=G.sc||{};if(G.cmp)return clean(PHO.goal());if(G.scen==='marooned')return `${has('fire')?'Fire made':'Make fire'}, pile ${s.pile||0} of 15 wood`;return clean(PHO.goal())}
 function trayHtml(st){
   if(st==='story'){const i=storyIdx();if(i<0)return '';const b=UI.beats[i];const last=i>=UI.beats.length-1;const qq=last&&humanQ()?G.q:null;
-    if(qq&&posQ())return '';if(qq){const n=qq.opts.length,sf=qSafe(qq),sw=qStarve();return `${sw?`<p class="qwarn">${E(sw)}</p>`:''}<div class="bf-opts n${n}">${qq.opts.map((o,j)=>`<button class="btn opt" data-ans="${j}">${optHtml(o.l,o.d)}${j===sf?'<small class="osafe">Safer pick</small>':''}</button>`).join('')}</div>`}
+    if(qq&&posQ())return '';if(qq){const n=qq.opts.length,sf=qSafe(qq),sw=qStarve();const ev=['event','threat','adventure','mystery','fight'].includes(b.kind)&&!qq.dice;
+      return `<section class="bfscn ask"><h3>${E(clean(qq.title))}</h3>${qq.dice?DICE3(qq.dice):''}</section>${sw&&['act','adventure','weather'].includes(b.kind)?`<p class="qwarn">${E(sw)}</p>`:''}<div class="bf-opts n${n}">${qq.opts.map((o,j)=>`<button class="btn opt" data-ans="${j}">${optHtml(o.l,o.d)}${j===sf?'<small class="osafe">Safer pick</small>':''}</button>`).join('')}</div>${ev?sceneHtml(i):''}`}
     const nextL=b.kind==='daysum'&&!last?`Start day ${b.data.round+1} ▶`:last?(G.over?'See how it ended ▶':'Plan the day ▶'):'Continue ▶';
-    return `<div class="bf-main"><button class="gx-ibtn bf-s ${UI.auto?'on':''}" data-a="auto" aria-pressed="${!!UI.auto}" aria-label="Play by itself">Auto</button><button class="btn go" data-a="next">${nextL}</button>${i<UI.beats.length-2?'<button class="gx-ibtn bf-s" data-a="skip" aria-label="Skip ahead">Skip</button>':''}</div>`}
+    return `${sceneHtml(i)}<div class="bf-main"><button class="gx-ibtn bf-s ${UI.auto?'on':''}" data-a="auto" aria-pressed="${!!UI.auto}" aria-label="Play by itself">Auto</button><button class="btn go" data-a="next">${nextL}</button>${i<UI.beats.length-2?'<button class="gx-ibtn bf-s" data-a="skip" aria-label="Skip ahead">Skip</button>':''}</div>`}
   if(st==='plan'||st==='plan2'){const cur=curPawn();const pb=planProblems();const un=unplacedN();
-    if(UI.confirm&&planOpen())return `<div class="bf-main"><button class="gx-ibtn bf-s" data-a="suggest" aria-label="Plan it for me" title="Plan it for me"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 16 8M14 6l4 4M19 3v3M17.5 4.500h3M7 4v2.500M5.8 5.200h2.4"/></svg><span class="bf-sl">Plan it</span></button><button class="btn ghost" data-a="goback">Go back</button><button class="btn go" data-a="go" data-force="1">Start anyway ▶</button></div>`;
-    return `<div class="pawnrow bf-pw" aria-label="Your pawns">${(()=>{const bd=badActs();return wizPawns().map(p=>tokHtml(p,cur,bd)).join('')})()}</div><div class="bf-main"><button class="gx-ibtn bf-s" data-a="suggest" aria-label="Plan it for me" title="Plan it for me"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 16 8M14 6l4 4M19 3v3M17.5 4.500h3M7 4v2.500M5.8 5.200h2.4"/></svg><span class="bf-sl">Plan it</span></button><button class="btn go" data-a="go" title="${E(un?'Tap to give them jobs automatically':pb.length?pb[0]:'Start the day')}">${un?`Place ${un} more pawn${un>1?'s':''} ▶`:'Start day ▶'}</button></div>`}
+    if(UI.confirm&&planOpen())return `<section class="bfscn ask"><h3>${E(clean(UI.confirm))}</h3><p>Start the day anyway?</p></section><div class="bf-main"><button class="gx-ibtn bf-s" data-a="suggest" aria-label="Plan it for me" title="Plan it for me"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 16 8M14 6l4 4M19 3v3M17.5 4.500h3M7 4v2.500M5.8 5.200h2.4"/></svg><span class="bf-sl">Plan it</span></button><button class="btn ghost" data-a="goback">Go back</button><button class="btn go" data-a="go" data-force="1">Start anyway ▶</button></div>`;
+    return `${PHO.land?'':planCards()}<div class="pawnrow bf-pw" aria-label="Your pawns">${(()=>{const bd=badActs();return wizPawns().map(p=>tokHtml(p,cur,bd)).join('')})()}</div><div class="bf-main"><button class="gx-ibtn bf-s" data-a="suggest" aria-label="Plan it for me" title="Plan it for me"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 16 8M14 6l4 4M19 3v3M17.5 4.500h3M7 4v2.500M5.8 5.200h2.4"/></svg><span class="bf-sl">Plan it</span></button><button class="btn go" data-a="go" title="${E(un?'Tap to give them jobs automatically':pb.length?pb[0]:'Start the day')}">${un?`Place ${un} more pawn${un>1?'s':''} ▶`:'Start day ▶'}</button></div>`}
   if(allAI()&&!G.over)return `<div class="bf-main"><button class="gx-ibtn bf-s" data-a="pause" aria-label="Pause">${UI.pause?'▶':'⏸'}</button><button class="gx-ibtn bf-s" data-a="speed" aria-label="Speed">⏩</button></div>`;
   return ''}
 // ---------- chips on the island: the plan, then the day's jobs ----------
 function actPos(a){let p=null;try{p=pawnSpot(a)}catch(e){}return p!=null&&MAP[p]?p:G.camp.pos}
+const DSURE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2c7a36"/><path d="M7 12.500l3.500 3.500 6.500-7.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function chipsFor(st){const out=[];
   if(st==='plan'||st==='plan2'){for(const a of G.plan.acts){if(!a.pw.length)continue;const n=actNeed(a);const k=a.pw.length;const risk=k<n.need?'warn':(n.roll&&k<n.max)?'dice':'sure';
-    out.push({pos:actPos(a),a,risk,badge:risk==='warn'?`needs +${n.need-k}`:risk==='dice'?' risky':'✔ sure',rm:a.pw[a.pw.length-1],cur:UI.lastAct===a.id,done:false})}return out}
-  if(st==='story'){const i=storyIdx();if(i<0)return out;const b=UI.beats[i];if(!['go','act','finds'].includes(b.kind))return out;const s=beatState(i);if(!s||!s.plan)return out;
-    for(const a of s.plan.acts){if(!a.pw.length)continue;const here=b.kind==='act'&&b.data.id===a.id;out.push({pos:(()=>{let p=null;try{p=pawnSpot(a)}catch(e){}return p!=null&&MAP[p]?p:s.camp.pos})(),a,risk:'sure',badge:a.done&&!here?'✓':'',rm:null,cur:here,done:!!a.done&&!here})}return out}
+    out.push({pos:actPos(a),a,risk,badge:risk==='warn'?`+${n.need-k}`:risk==='dice'?DFACE('ask'):DSURE,rm:a.pw[a.pw.length-1],cur:UI.lastAct===a.id,done:false})}return out}
+  if(st==='story'){const i=storyIdx();if(i<0)return out;const b=UI.beats[i];if(['intro','over'].includes(b.kind))return out;
+    if(!['go','act','finds','adventure','mystery'].includes(b.kind)){const s=withView(()=>({pos:G.camp.pos,pw:allPawns().map(p=>p.id)}));if(s.pw.length)out.push({pos:s.pos,a:{id:'home',type:'rest',pw:s.pw},home:true,risk:'sure',badge:'',rm:null});return out}const s=beatState(i);if(!s||!s.plan)return out;
+    for(const a of s.plan.acts){if(!a.pw.length)continue;const here=b.kind==='act'&&b.data.id===a.id;out.push({pos:(()=>{let p=null;try{p=pawnSpot(a)}catch(e){}return p!=null&&MAP[p]?p:s.camp.pos})(),a,risk:'sure',badge:a.done&&!here?DSURE:'',rm:null,cur:here,done:!!a.done&&!here})}return out}
   return out}
 function renderChips(st){const host=q('#bfchips');if(!host)return;const cs=chipsFor(st);
-  const sig=JSON.stringify(cs.map(c=>[c.pos,c.a.id,c.a.type,c.a.pw,c.risk,c.cur,c.done]))+st;if(host.dataset.s===sig)return;host.dataset.s=sig;
+  const sig=JSON.stringify(cs.map(c=>[c.pos,c.a.id,c.a.type,c.a.pw,c.risk,c.cur,c.done]))+st;if(host.dataset.s===sig)return;host.dataset.s=sig;BF.chipT=Date.now();
+  const from={};for(const e of document.querySelectorAll('#bf .bfpw[data-pawn],#bfchips .pd[data-pid]')){const r=e.getBoundingClientRect();if(r.width)from[e.dataset.pid||e.dataset.pawn]=r}
   const g={};cs.forEach((c,j)=>{(g[c.pos]=g[c.pos]||[]).push([c,j])});
-  host.innerHTML=Object.keys(g).map(pos=>`<div class="bfg" data-t="${pos}" data-below="${+pos===G.camp.pos?1:0}">${g[pos].map(([c,j])=>{const dots=c.a.pw.map(pid=>`<i style="--pc:${pcol(pid)}"></i>`).join('');const inner=`<s>${AI(c.a.type)}</s><b class="bfw">${E((TNAME[c.a.type]||c.a.type).replace('Arrange the camp','Camp').replace('Face a threat','Threat'))}</b><span class="dots">${dots}</span>${c.badge?`<em>${c.badge}</em>`:''}`;
-    const cls=`bfa ${c.risk} ${c.cur?'cur':''} ${c.done?'done':''}`;const lab=`${E(actLabel(c.a))}${c.rm?' (tap to take back)':''}`;
-    return c.rm?`<button class="${cls}" style="--d:${j*(st==='story'?420:90)}ms" data-rm="${c.rm}" aria-label="${lab}">${inner}</button>`:`<div class="${cls}" style="--d:${j*(st==='story'?420:90)}ms" title="${lab}">${inner}</div>`}).join('')}</div>`).join('');
-  BF.place()}
-BF.place=function(){const gl=q('#bfglow');if(gl)for(const g of gl.children){const p=tilePt(+g.dataset.t);if(!p){g.style.visibility='hidden';continue}g.style.visibility='';const tr=Math.round(p.x-26)+','+Math.round(p.y-26);if(g._tr!==tr){g._tr=tr;g.style.left=Math.round(p.x-26)+'px';g.style.top=Math.round(p.y-26)+'px'}}
-  const host=q('#bfchips');if(!host)return;const rs=q('#bfres'),topPad=(rs&&rs.offsetHeight?rs.offsetHeight:0)+2;const zr=(q('#bfzoom')&&q('#bfzoom').offsetWidth?q('#bfzoom').offsetWidth+10:0);const L=[];
+  host.innerHTML=Object.keys(g).map(pos=>`<div class="bfg" data-t="${pos}">${g[pos].map(([c,j])=>{const discs=c.a.pw.map(pawnDisc).join('');const inner=c.home?discs:`${['explore','gather'].includes(c.a.type)?'':`<s>${AI(c.a.type)}</s>`}<span class="dots">${discs}</span>${c.badge?`<em>${c.badge}</em>`:''}`;
+    const cls=`bfa ${c.home?'home':''} ${c.risk} ${c.cur?'cur':''} ${c.done?'done':''}`;const lab=c.home?'Your castaways at the camp':`${E(actLabel(c.a))}${c.rm?' (tap to take back)':''}`;
+    return c.rm?`<button class="${cls}" data-rm="${c.rm}" aria-label="${lab}">${inner}</button>`:`<div class="${cls}" title="${lab}">${inner}</div>`}).join('')}</div>`).join('');
+  BF.place();travel(host,from)}
+// pieces walk from where they stood (tray, camp or another place) to where they stand now
+const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function travel(host,from){if(calm())return;for(const e of host.querySelectorAll('.pd[data-pid]')){const a=from[e.dataset.pid],z=e.getBoundingClientRect();if(!a||!z.width||!e.animate)continue;const dx=a.left+a.width/2-z.left-z.width/2,dy=a.top+a.height/2-z.top-z.height/2;if(Math.hypot(dx,dy)<6)continue;
+    e.style.zIndex=9;e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx/2}px,${dy/2-26}px) scale(1.15)`,offset:.5},{transform:'none'}],{duration:700,easing:'ease-in-out'}).onfinish=()=>{e.style.zIndex=''}}}
+BF.place=function(){const gl=q('#bfglow');if(gl)for(const g of gl.children){const p=tilePt(+g.dataset.t);if(!p){g.style.visibility='hidden';continue}g.style.visibility='';const tr=Math.round(p.x-26)+','+Math.round(p.y-19);if(g._tr!==tr){g._tr=tr;g.style.left=Math.round(p.x-26)+'px';g.style.top=Math.round(p.y-19)+'px'}}
+  const host=q('#bfchips');if(!host)return;const L=[];
   for(const g of host.children){const p=tilePt(+g.dataset.t);if(!p){g.style.visibility='hidden';continue}g.style.visibility='';const w=g.offsetWidth,h=g.offsetHeight;
-    const below=+g.dataset.t===(G&&G.camp?G.camp.pos:-1)&&g.children.length>0&&g.dataset.below==='1';let x=Math.max(2,Math.min(p.w-w-2-zr,p.x-w/2)),y=below?Math.min(p.h-h-2,p.y+16):Math.max(topPad,Math.min(p.h-h-2,p.y-h-4));L.push({g,x,y,w,h,H:p.h})}
+    let x=Math.max(2,Math.min(p.w-w-2,p.x-w/2)),y=Math.max(2,Math.min(p.h-h-2,g.children.length>1?p.y-h/2+10:p.y-14));L.push({g,x,y,w,h,H:p.h})}
   L.sort((a,b)=>a.y-b.y);const done=[];  // no two bubble groups may overlap: push the lower one down (or up when it hits the bottom)
   for(const r of L){for(let n=0;n<8;n++){const o=done.find(d=>r.x<d.x+d.w+4&&d.x<r.x+r.w+4&&r.y<d.y+d.h+4&&d.y<r.y+r.h+4);if(!o)break;r.y=o.y+o.h+4}r.y=Math.min(r.y,r.H-r.h-2);done.push(r)}
   for(const r of L){const tr=`translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`;if(r.g._tr!==tr){r.g._tr=tr;r.g.style.transform=tr}}
   BF.ghostPlace()};
 // ---------- floating scores, dice, results ----------
 BF.pop=function(id,html,cls,delay,k){const ov=q('#bfov');if(!ov||!BF.on)return;const p=tilePt(id);if(!p)return;const el=document.createElement('div');el.className='bfpop '+(cls||'');el.style.setProperty('--d',(delay||0)+'ms');
-  el.innerHTML=html;el.style.left='0px';el.style.top='0px';ov.appendChild(el);const w=el.offsetWidth;el.style.left=Math.round(Math.max(w/2+4,Math.min(p.w-w/2-4,p.x)))+'px';el.style.top=Math.round(Math.max(96,Math.min(p.h-12,p.y-(k||0)*38)))+'px';setTimeout(()=>el.remove(),2400+(delay||0))};
+  el.innerHTML=html;el.style.left='0px';el.style.top='0px';ov.appendChild(el);const w=el.offsetWidth,hh=el.offsetHeight/2+4;el.style.left=Math.round(Math.max(w/2+4,Math.min(p.w-w/2-4,p.x)))+'px';el.style.top=Math.round(Math.max(hh,Math.min(p.h-hh,p.y-(k||0)*(24+hh))))+'px';setTimeout(()=>el.remove(),2400+(delay||0))};
 function deltas(A,B){const o=[];if(!A||!B)return o;
-  for(const k of ['food','pfood','wood','fur']){const a=A.res[k],z=B.res[k];if(z!==a)o.push({t:`${z>a?'+':''}${z-a}${RICON[k]}`,c:z>a?'good':'bad',fly:RICON[k],up:z>a})}
-  B.chars.forEach((c,j)=>{const x=A.chars[j];if(!x||(c.npc&&G.scen!=='stranded'))return;const d=lifeOf(B,c)-lifeOf(A,x);if(d)o.push({t:`<i style="background:${PCOL[c.i%6]}"></i>${d>0?'+':''}${d}♥`,c:d>0?'good':'bad'})});
-  if(A.fri&&B.fri&&A.fri.w!==B.fri.w){const d=A.fri.w-B.fri.w;o.push({t:`${d>0?'+':''}${d}♥`,c:d>0?'good':'bad'})}
-  if(A.morale!==B.morale)o.push({t:`${B.morale>A.morale?'☺ +':'☹ '}${B.morale-A.morale}`,c:B.morale>A.morale?'good':'bad'});
-  for(const [k,ic] of [['roof','☂'],['pal','']])if(A.camp[k]!==B.camp[k])o.push({t:`${ic} ${B.camp[k]>A.camp[k]?'+':''}${B.camp[k]-A.camp[k]}`,c:B.camp[k]>A.camp[k]?'good':'bad'});
-  if(A.weapon!==B.weapon)o.push({t:` ${B.weapon>A.weapon?'+':''}${B.weapon-A.weapon}`,c:B.weapon>A.weapon?'good':'bad'});
-  const sa=withState(A,()=>hasShelter()),sz=withState(B,()=>hasShelter());if(sa!==sz)o.push({t:sz?' built':' lost',c:sz?'good':'bad'});
-  if(G.scen==='marooned'&&A.sc&&B.sc&&A.sc.pile!==B.sc.pile)o.push({t:` +${B.sc.pile-A.sc.pile}`,c:'good'});
-  if(G.scen==='hexed'&&A.sc&&B.sc&&A.sc.crosses.length!==B.sc.crosses.length)o.push({t:'✝ raised',c:'good'});
-  const ea=A.map.filter(m=>m.tile!=null).length,ez=B.map.filter(m=>m.tile!=null).length;if(ez>ea)o.push({t:' new land',c:'good'});
+  for(const k of ['food','pfood','wood','fur']){const a=A.res[k],z=B.res[k];if(z!==a)o.push({t:TK(k,`${z>a?'+':''}${z-a}`),c:z>a?'good':'bad',fly:k,up:z>a})}
+  B.chars.forEach((c,j)=>{const x=A.chars[j];if(!x||(c.npc&&G.scen!=='stranded'))return;const d=lifeOf(B,c)-lifeOf(A,x);if(d)o.push({t:pawnDisc('c'+c.i+'_0')+TK('life',`${d>0?'+':''}${d}`),c:d>0?'good':'bad'})});
+  if(A.fri&&B.fri&&A.fri.w!==B.fri.w){const d=A.fri.w-B.fri.w;o.push({t:pawnDisc('fri')+TK('life',`${d>0?'+':''}${d}`),c:d>0?'good':'bad'})}
+  if(A.morale!==B.morale)o.push({t:TK('morale',`${B.morale>A.morale?'+':''}${B.morale-A.morale}`),c:B.morale>A.morale?'good':'bad'});
+  for(const [k,ic] of [['roof','roof'],['pal','palisade']])if(A.camp[k]!==B.camp[k])o.push({t:TK(ic,`${B.camp[k]>A.camp[k]?'+':''}${B.camp[k]-A.camp[k]}`),c:B.camp[k]>A.camp[k]?'good':'bad'});
+  if(A.weapon!==B.weapon)o.push({t:TK('weapon',`${B.weapon>A.weapon?'+':''}${B.weapon-A.weapon}`),c:B.weapon>A.weapon?'good':'bad'});
+  const sa=withState(A,()=>hasShelter()),sz=withState(B,()=>hasShelter());if(sa!==sz)o.push({t:TK('shelter',sz?'built':'lost'),c:sz?'good':'bad'});
+  if(G.scen==='marooned'&&A.sc&&B.sc&&A.sc.pile!==B.sc.pile)o.push({t:TK('wood',`+${B.sc.pile-A.sc.pile} on the pile`),c:'good'});
+  if(G.scen==='hexed'&&A.sc&&B.sc&&A.sc.crosses.length!==B.sc.crosses.length)o.push({t:'Cross raised',c:'good'});
+  const ea=A.map.filter(m=>m.tile!=null).length,ez=B.map.filter(m=>m.tile!=null).length;if(ez>ea)o.push({t:'New land',c:'good'});
   return o}
 BF.beatFx=function(i){const b=UI.beats[i];if(!b||!G)return;const d=b.data||{};let arr=[],pos=null;
   try{const B=beatState(i);pos=d.pos!=null?d.pos:(B&&B.camp?B.camp.pos:G.camp.pos);
-    if(b.kind==='daysum'){const x=daySumData(i);arr=x.A&&x.B?deltas(x.A,x.B).slice(0,6):[]}
-    else if(!['intro','plan','dawn','go'].includes(b.kind)&&i>0)arr=deltas(beatState(i-1),B);
-    let k=0,t=0;
-    if(b.kind==='act'&&d.dice){const dd=d.dice;BF.pop(pos,'','dice',0,k++);BF.pop(pos,dd.s?'✔':'✖',dd.s?'good big':'bad big',380,k++);if(dd.w)BF.pop(pos,'','bad big',700,k++);if(dd.q)BF.pop(pos,'❓','big',1000,k++);t=1100}
-    arr.forEach((x,j)=>{BF.pop(pos,x.t,x.c,t+j*240,k+j);if(x.fly)BF.fly(pos,x.fly,x.up,t+j*240+350)})}catch(e){console.error(e)}}
-// a pending choice with dice shows the dice on the island too
-BF.qFx=function(){const qq=G.q;if(!qq||qq.kind!=='dice'||!qq.dice)return;const dd=qq.dice;const pos=G.camp.pos;BF.pop(pos,'','dice',0,0);BF.pop(pos,dd.s?'✔':'✖',dd.s?'good big':'bad big',380,1);if(dd.w)BF.pop(pos,'','bad big',700,2);if(dd.q)BF.pop(pos,'❓','big',1000,3)};
-
+    if(!['daysum','intro','plan','dawn','go'].includes(b.kind)&&i>0)arr=deltas(beatState(i-1),B);
+    if(!arr.length)return;const t=d.dice&&!calm()?900:0;const bad=arr.every(x=>x.c==='bad');
+    BF.pop(pos,arr.slice(0,4).map(x=>x.t).join(''),bad?'bad':'good',t,1);
+    arr.filter(x=>x.fly).forEach((x,j)=>BF.fly(pos,x.fly,x.up,t+1300+j*150))}catch(e){console.error(e)}}
 // ---------- gains fly to the resource row, losses fly away ----------
-BF.fly=function(id,icon,up,delay){if(!BF.on||!q('#bfov'))return;const p=tilePt(id),chip=q('#phchip');if(!p||!chip||!chip.getBoundingClientRect().width)return;const cr=chip.getBoundingClientRect();
-  const sx=p.ox+p.x,sy=p.oy+p.y,cx=cr.left+cr.width/2,cy=cr.top+cr.height/2;const el=document.createElement('div');el.className='bffly';el.textContent=icon;document.body.appendChild(el);
+BF.fly=function(id,icon,up,delay){if(!BF.on||calm()||!q('#bfov'))return;const p=tilePt(id),chip=q(`#bfres [data-k="${icon==='pfood'?'food':icon}"]`);if(!p||!chip||!chip.getBoundingClientRect().width)return;const cr=chip.getBoundingClientRect();
+  const sx=p.ox+p.x,sy=p.oy+p.y,cx=cr.left+cr.width/2,cy=cr.top+cr.height/2;const el=document.createElement('div');el.className='bffly';el.innerHTML=RX(icon);document.body.appendChild(el);
   const a=up?[[sx,sy,.6,0],[sx,sy-26,1.3,1],[cx,cy,.7,.9]]:[[cx,cy,.7,0],[sx,sy,1.3,1],[sx+(sx<innerWidth/2?-90:90),sy-60,.5,0]];
   try{const an=el.animate(a.map(([x,y,s,o],j)=>({transform:`translate(${x-14}px,${y-14}px) scale(${s})`,opacity:o,offset:j/(a.length-1)})),{duration:1100,delay:delay||0,fill:'both',easing:'ease-in-out'});an.onfinish=()=>el.remove()}catch(e){setTimeout(()=>el.remove(),1500+(delay||0))}};
 // ---------- weather on the camp: rain drops, snow, a flash ----------
 BF.rain=function(pos,r,s,storm){const ov=q('#bfov');if(!ov||!BF.on)return;const p=tilePt(pos);if(!p)return;const n=Math.min(18,(r||0)*5+(s||0)*5+(storm?8:0));if(!n)return;
-  const w=document.createElement('div');w.className='bfrain';w.style.left=Math.round(p.x-60)+'px';w.style.top=Math.round(p.y-120)+'px';
-  let h='';for(let i=0;i<n;i++)h+=`<i style="left:${(i*37)%120}px;animation-delay:${(i*83)%600}ms">${s&&!r?'❄':''}</i>`;w.innerHTML=h+(storm?'<b>⚡</b>':'');ov.appendChild(w);setTimeout(()=>w.remove(),2400)};
-// ---------- the event / weather card flips onto the board ----------
-const CARDICON={event:'',threat:'⏳',adventure:'',mystery:'❓',fight:''};const TYICON={book:'',build:'',explore:'',gather:'',wreck:''};
-BF.cardClear=function(){const c=q('#bfcard');if(c)c.remove()};
-BF.card=function(i){BF.cardClear();const b=UI.beats[i];const ov=q('#bfov');if(!b||!ov||!BF.on)return;const k=b.kind;if(!['event','threat','adventure','mystery','fight','weather'].includes(k))return;const d=b.data||{};
-  let ic=CARDICON[k]||'',cls=k,pos=G.camp.pos;
-  try{if(k==='weather'){const w=(viewState()||G).lastWx;const r=w&&w.rain||0,s=w&&w.snow||0;ic=w&&w.storm?'⛈️':r?''.repeat(Math.min(3,r)):s?'❄️'.repeat(Math.min(3,s)):'☀️';BF.rain(pos,r,s,w&&w.storm);if(w&&w.storm)cls+=' storm'}
-    else if(d.card!=null&&CARD[d.card]){const c=CARD[d.card];const ti=c.icon&&TYICON[c.icon];ic=(CARDICON[k]||'')+(ti?ti:'')}}catch(e){}
-  if(!['weather','fight'].includes(k))return; // the strip under the board already names the card (no box over the hexes)
-  const el=document.createElement('div');el.id='bfcard';el.className='bfcard '+cls;el.setAttribute('role','button');el.setAttribute('aria-label',w8(capFor(i))+' (hold for the full text)');
-  let scene='';try{if(k==='weather'){const w=(viewState()||G).lastWx||{};scene=w.storm?'gale':w.snow?'winter':w.rain?'rain':'horizon'}
-    else if(k==='threat'||k==='fight')scene='prowlers';else if(k==='mystery')scene='altar';
-    else{const c=d.card!=null&&CARD[d.card];const t=c&&(c.icon||c.deck||c.type);scene={book:'whisper',build:'log',explore:'shroud',gather:'hunger',wreck:'undertow'}[t]||(k==='adventure'?'shroud':'undertow')}}catch(e){}
-  el.innerHTML=`<div class="in">${scene&&!(k==='fight'&&d.beast)?`<img class="bfscene" src="media/camp-${scene}.webp" alt="">`:''}<div class="fr">${(k==='fight'&&d.beast&&artImg('beast',d.beast,'bfart'))||`<span class="bfic">${ic}</span>`}<span class="bftt">${E(w8(capFor(i)))}</span></div></div>`;ov.appendChild(el);
-  // hold to read the full card text; a quick tap moves on
-  let t0=0,tm=null,held=false;const cancel=()=>{clearTimeout(tm);tm=null};
-  el.addEventListener('pointerdown',e=>{e.stopPropagation();t0=Date.now();held=false;cancel();tm=setTimeout(()=>{held=true;BF.info()},480)});
-  el.addEventListener('pointerup',e=>{e.stopPropagation();cancel();if(!held&&Date.now()-t0<480)BF.skipAuto()});el.addEventListener('pointercancel',cancel);el.addEventListener('contextmenu',e=>e.preventDefault())};
+  const w=document.createElement('div');w.className='bfrain'+(s&&!r?' snow':'');w.style.left=Math.round(p.x-60)+'px';w.style.top=Math.round(p.y-120)+'px';
+  let h='';for(let i=0;i<n;i++)h+=`<i style="left:${(i*37)%120}px;animation-delay:${(i*83)%600}ms"></i>`;w.innerHTML=h;ov.appendChild(w);setTimeout(()=>w.remove(),2400)};
+BF.cardClear=function(){};
+BF.card=function(i){const b=UI.beats[i];if(!BF.on||!b||b.kind!=='weather'||calm())return;const w=(viewState()||G).lastWx||{};BF.rain(G.camp.pos,w.rain,w.snow,w.storm)};
 // ---------- the day resolves by itself (about 3 seconds); tap the island to speed up ----------
-const AUTOMS={dawn:900,morning:1000,prod:900,go:700,act:1250,finds:1100,weather:1700,night:900,event:2000,threat:2000,adventure:2000,mystery:2000,fight:2000};
-BF.autoOk=function(i){const b=UI.beats[i];if(!b||!AUTOMS[b.kind]||!BF.on||!G||G.over)return false;if(UI.auto||allAI())return false;if(i>=UI.beats.length-1&&humanQ())return false;if(typeof tutClaimed==='function'&&tutClaimed(i))return false;return true};
+// a step that costs something, or a card to read, waits for Continue; the rest stay as long as their words need
+const WAIT=['event','threat','adventure','mystery','fight','daysum','intro','over'];
+BF.autoOk=function(i){const b=UI.beats[i];if(!b||WAIT.includes(b.kind)||beatLines(i).some(l=>l.c==='bad')||!BF.on||!G||G.over)return false;if(UI.auto||allAI())return false;if(i>=UI.beats.length-1&&humanQ())return false;if(typeof tutClaimed==='function'&&tutClaimed(i))return false;return true};
 BF.skipAuto=function(){if(BF.autoT==null)return false;clearTimeout(BF.autoT);BF.autoT=null;if(PHO.st==='story'&&BF.autoOk(storyIdx()))storyNext();return true};
-BF.autoSet=function(i){clearTimeout(BF.autoT);BF.autoT=null;if(!BF.autoOk(i))return;const b=UI.beats[i];let ms=AUTOMS[b.kind];if(b.kind==='go'){try{ms+=Math.min(6,Math.max(0,((beatState(i)||G).plan.acts||[]).length))*420}catch(e){}}
-  const fire=()=>{BF.autoT=null;if(!BF.on||PHO.st!=='story'||storyIdx()!==i)return;if(UI.pause||GX.open||document.hidden||(typeof tutClaimed==='function'&&tutClaimed(i))){BF.autoT=setTimeout(fire,600);return}storyNext()};BF.autoT=setTimeout(fire,ms/(UI.speed||1))};
-BF.autoTap=function(e){if(BF.autoT==null||!BF.on||PHO.st!=='story')return;const t=e.target;if(t.closest&&t.closest('#bfzoom,#phview,#bfcard,.gx-bar,.gx-drawer,#modal'))return;BF.skipAuto()};
+BF.autoSet=function(i){clearTimeout(BF.autoT);BF.autoT=null;if(!BF.autoOk(i))return;const el=q('#bf .bfscn');const words=el?el.textContent.trim().split(/\s+/).length:6;const ms=Math.min(8000,Math.max(2400,1200+330*words))+(UI.beats[i].data.dice?900:0);
+  const fire=()=>{BF.autoT=null;if(!BF.on||PHO.st!=='story'||storyIdx()!==i)return;if(UI.pause||GX.open||document.hidden||(typeof tutClaimed==='function'&&tutClaimed(i))){BF.autoT=setTimeout(fire,600);return}storyNext()};BF.autoT=setTimeout(fire,Math.max(1200,ms/(UI.speed||1)))};
+BF.autoTap=function(e){if(BF.autoT==null||!BF.on||PHO.st!=='story')return;const t=e.target;if(t.closest&&t.closest('#bfzoom,#phview,#bf,.gx-bar,.gx-drawer,#modal'))return;BF.skipAuto()};
 // ---------- ghost finger: shows the first move, and is gone once you have made it ----------
 function ghostSpot(){if(BF.ghostDone||!BF.on||PHO.st!=='plan2'||G.round>1||G.plan.acts.length)return null;const cur=curPawn();const rt=recTile(cur);if(!rt)return null;
   const pop=PHO.pop;if(pop){if(pop.k!=='tile'||pop.id!==rt.id)return null;const r=document.querySelector('#ppop [data-rec="1"]');if(!r)return null;const b=r.getBoundingClientRect();return {x:b.left+b.width-28,y:b.top+b.height/2,why:'row'}}
@@ -221,8 +248,8 @@ BF.tilePop=function(id){const cur=curPawn();if(!cur)return null;const rec=recPla
   if(camp&&G.scen==='marooned'){let room=0,why=null;try{room=SCEN.marooned.pileRoom();why=pileWhy(1)}catch(e){}if(room>0)h+=`<button class="bfr pile ${why?'no':''}" data-a="pilemax"><span class="t"> Add wood to the signal pile</span><span class="b">+${Math.max(1,Math.min(room,Math.max(0,G.res.wood-committed().wood)))}</span></button>`}
   const isRec=r=>rec&&rec.type===r.type&&JSON.stringify(rec.tgt)===JSON.stringify(r.tgt)&&(rec.alt||0)===(r.alt||0);
   h+=rows.map(r=>{const key=encodeURIComponent(JSON.stringify({type:r.type,tgt:r.tgt,alt:r.alt}));const a=findActAny(r.type,r.tgt,r.alt);const k=(a?a.pw.length:0)+1;const n=actNeed({type:r.type,tgt:r.tgt,alt:r.alt,pw:[]});
-      const badge=k<n.need?`needs ${n.need}`:(n.roll&&k<n.max)?'':'✔';const cost=(()=>{try{const c=actCost({type:r.type,tgt:r.tgt,alt:r.alt,pw:[cur.id]});return Object.entries(c).filter(([x,v])=>v).map(([x,v])=>v+RICON[x]).join(' ')}catch(e){return ''}})();
-      return `<button class="bfr ${isRec(r)?'rec':''} ${a?'has':''}" data-place="${key}" ${isRec(r)?'data-rec="1"':''}><span class="t">${isRec(r)?'⭐ ':''}${E(r.title)}</span><span class="b">${cost?E(cost)+' · ':''}${badge}</span></button>`}).join('');
+      const badge=k<n.need?`needs ${n.need}`:(n.roll&&k<n.max)?`${DFACE('ask')} dice`:`${DSURE} sure`;const cost=(()=>{try{const c=actCost({type:r.type,tgt:r.tgt,alt:r.alt,pw:[cur.id]});return Object.entries(c).filter(([x,v])=>v).map(([x,v])=>TK(x,v)).join(' ')}catch(e){return ''}})();
+      return `<button class="bfr ${isRec(r)?'rec':''} ${a?'has':''}" data-place="${key}" ${isRec(r)?'data-rec="1"':''}><span class="t">${isRec(r)?'<em>Best</em> ':''}${E(clean(r.title))}</span><span class="b">${cost}${badge}</span></button>`}).join('');
   if(!h)return null;const t=tileAt(id);return {title:`${pawnLabel(cur).split(' ')[0]} → place ${id+1}${t?' · '+t.terr:''}`,html:`<div class="bfrows">${h}</div>`,cls:'tile bf'}};
 // a tap on a place while planning (the old tile handler has already selected it)
 BF.tile=function(id){if(BF.on&&PHO.st==='story'){const o=posQ();if(o){const j=o.findIndex(x=>x.pos===id);if(j>=0){sfx('click');answer(j);return true}BF.say('Tap a glowing space');return true}return false}if(!BF.on||!(PHO.st==='plan2'||PHO.st==='plan'))return false;const cur=curPawn();
@@ -252,7 +279,7 @@ BF.post=function(st){init();const tray=q('#bf');if(!tray)return;try{msgCheck()}c
   if(st==='plan2'&&G.round===1&&G.plan.acts.length&&!BF.ghostDone){BF.ghostDone=true;try{localStorage.setItem('swi_ghost','1')}catch(e){}}
   if(G.round>1&&!BF.ghostDone){BF.ghostDone=true}
   // a new scene: the island shows what happened
-  if(st==='story'){const i=storyIdx();if(i>=0){const b=UI.beats[i];const key=b.id+':'+(i>=UI.beats.length-1&&humanQ()?G.q.title:'');if(BF.fxId!==key){BF.fxId=key;BF.cardClear();BF.beatFx(i);BF.card(i);BF.autoSet(i);if(i>=UI.beats.length-1&&humanQ())BF.qFx()}}}else{BF.fxId=null;BF.cardClear();clearTimeout(BF.autoT);BF.autoT=null}
+  if(st==='story'){const i=storyIdx();if(i>=0){const b=UI.beats[i];const key=b.id+':'+(i>=UI.beats.length-1&&humanQ()?G.q.title:'');if(BF.fxId!==key){BF.fxId=key;BF.cardClear();BF.beatFx(i);BF.card(i);BF.autoSet(i);}}}else{BF.fxId=null;BF.cardClear();clearTimeout(BF.autoT);BF.autoT=null}
   // the pop-up sits on the half of the island away from the place
   const pp=q('#ppop'),bd=q('.gx-board');if(pp&&!pp.hidden&&PHO.pop&&PHO.pop.k==='tile'&&bd){const p=tilePt(PHO.pop.id);const br=bd.getBoundingClientRect();pp.classList.toggle('top',!!p&&p.y+p.oy-br.top>br.height*.5)}
   // the camp chip flashes when a number changes
@@ -314,13 +341,13 @@ function recFor(){try{const c=curPawn();if(!c)return null;return recPlan().map[c
 function isRec(r,rec){return rec&&rec.type===r.type&&JSON.stringify(rec.tgt)===JSON.stringify(r.tgt)&&(rec.alt||0)===(r.alt||0)}
 function spaceOf(type){for(const [k] of SPACES)if(TYPES[k].includes(type))return k;return null}
 function pawnsOn(k){return G.plan.acts.filter(a=>TYPES[k].includes(a.type)).reduce((n,a)=>n.concat(a.pw),[])}
-function disc(pid){let c='#8d8d8d';const m=/^c(\d+)_/.exec(pid||'');if(m)c=PCOL[(+m[1])%6];else if(pid==='fri')c='#f3f3f3';else if(pid==='dog')c='#9b6bd6';return `<i class="mdisc" style="--pc:${c}"></i>`}
+const disc=pid=>BF.disc(pid);
 // ---------- tracks ----------
 function roundTrack(){const wx=wxTab()||{};let h='';for(let r=1;r<=G.rounds;r++){const w=(wx[r]||[]);const cls=r<G.round?'past':r===G.round?'now':'';
     h+=`<span class="rt ${cls}" title="Day ${r}${w.length?': weather '+w.join(', '):''}"><b>${r}</b>${w.length?`<i class="wx ${w.includes('snow')?'snow':'rain'}"></i>`:''}${r===G.round?'<u class="mk-r"></u>':''}</span>`}
   return `<div class="mtrack" aria-label="Day ${G.round} of ${G.rounds}">${h}</div>`}
 function moraleTrack(){let h='';for(let m=-3;m<=3;m++)h+=`<span class="mm ${m===G.morale?'now':''} ${m<0?'neg':m>0?'pos':''}">${m>0?'+'+m:m}</span>`;return `<div class="mmor" aria-label="Morale ${G.morale}"><em>Morale</em>${h}</div>`}
-function stack(kind,n,label){const k=Math.min(n,6);let t='';for(let i=0;i<k;i++)t+=`<i style="--i:${i}"></i>`;return `<span class="tok ${kind} ${n?'':'zero'}" title="${E(label)}" aria-label="${E(label)}"><span class="pile">${t}</span><b>${n}</b><small>${E(label.split(' ')[0])}</small></span>`}
+function stack(kind,n,label){return `<span class="tok ${n?'':'zero'}" title="${E(label)}" aria-label="${E(label)}">${TK(kind,n)}<small>${E(label.split(' ')[0])}</small></span>`}
 function supply(){const R=G.res;let eat=0;try{eat=eatersNeed()}catch(e){}
   const camp=[['Shelter',G.camp.shelter?1:0,1],['Roof',G.camp.roof,4],['Wall',G.camp.pal,4],['Weapon',G.weapon,5]];
   return `<div class="msup"><div class="toks">${stack('food',R.food,`Food (camp eats ${eat})`)}${R.pfood?stack('pfood',R.pfood,'Dried food'):''}${stack('wood',R.wood,'Wood')}${stack('fur',R.fur,'Fur')}</div>
@@ -341,7 +368,7 @@ function board(){const cur=planOpen()&&!allAI()?curPawn():null;const rec=recFor(
 // ---------- castaway mats ----------
 function mats(){return `<div class="mcast">${G.chars.filter(c=>!c.npc||!c.dead).map(c=>{const C=CHARS[c.k];if(!C)return '';let life='';for(let i=1;i<=C.die;i++)life+=`<i class="${i<=c.w?'hurt':''} ${C.arrows&&C.arrows.includes(i)?'arw':''} ${i===C.die?'skull':''}"></i>`;
     return `<div class="cmat ${c.dead?'dead':''}" style="--pc:${PCOL[c.i%6]}"><img src="media/camp-${E(c.k)}.webp" alt="" onerror="this.remove()"><div class="cm"><b>${E(c.nm)}${c.i===G.first?' <i class="fp">★</i>':''}</b><span class="life" aria-label="${C.die-c.w} life left">${life}</span><span class="det" aria-label="${c.det} determination">${'<u></u>'.repeat(Math.min(c.det,8))}${c.det?`<small>${c.det}</small>`:'<small>0 resolve</small>'}</span></div></div>`}).join('')}</div>`}
-function matHtml(){if(!G||G.over)return '';const wide=innerWidth>=1024;try{return `<section class="tmat" aria-label="The table">${planOpen()&&!allAI()?board():''}${threats()}${wide?`<div class="tlatest"><h3>Latest</h3><ol>${(G.log||[]).slice(0,5).map(l=>`<li class="${l.c}">${E(l.t)}</li>`).join('')}</ol></div>`:''}<details class="mmore" ${(UI.mmore==null?wide:UI.mmore)?'open':''} ontoggle="UI.mmore=this.open"><summary>Camp status: supplies, days, castaways</summary>${supply()}${roundTrack()}${goalLine()}${mats()}</details></section>`}catch(e){console.error(e);return ''}}
+function matHtml(){if(!G||G.over)return '';const wide=innerWidth>=1024;try{return `<section class="tmat" aria-label="The table">${storyIdx()<0&&planOpen()&&!allAI()?board():''}${withView(threats)}${wide?`<div class="tlatest"><h3>Latest</h3><ol>${(G.log||[]).filter(l=>storyIdx()<0||l.i<=((UI.beats[storyIdx()+1]||{}).n0||G.logN)).slice(0,5).map(l=>`<li class="${l.c}">${E(l.t)}</li>`).join('')}</ol></div>`:''}<details class="mmore" ${(UI.mmore==null?wide:UI.mmore)?'open':''} ontoggle="UI.mmore=this.open"><summary>Camp status: supplies, days, castaways</summary>${withView(()=>supply()+roundTrack()+goalLine()+mats())}</details></section>`}catch(e){console.error(e);return ''}}
 window.matHtml=matHtml;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mspace]');if(b){MAT.open=b.dataset.mspace;try{sfx('click')}catch(x){}refresh();return}
   const j=e.target.closest&&e.target.closest('.tmat [data-place]');if(j){if(j.getAttribute('aria-disabled')==='true'){e.stopPropagation();try{BF.say(j.title||'Not with this pawn')}catch(x){}return}try{const c=curPawn();if(c)UI.sel=c.id}catch(x){}}},true);

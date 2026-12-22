@@ -235,7 +235,7 @@ html:has(.gx-drawer.on) .gx-main{pointer-events:none}
 .arena .vs .score .num{display:none}
 .arena .vs .score{padding:3px 8px}
 .arena .mon>.small.mstr{font:800 1.15rem/1.1 var(--title);color:#fff;-webkit-text-stroke:1.5px #0d0603;paint-order:stroke fill;text-shadow:0 2px 0 #0d0603}
-.arena .mon .card .tag{transform:scale(1.4);transform-origin:top left}
+
 .arena .mon .gchip{min-height:40px;font-size:.95rem;font-weight:800}.arena .mon .gchip b{font-size:1.15rem}
 html.ph .arena:has(>.sline){padding-top:60px}
 html.ph .sline .n{font-size:clamp(32px,9vw,40px);-webkit-text-stroke:1.5px #0d0603}

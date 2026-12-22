@@ -1,0 +1,178 @@
+/* ===== p2: one token family, the level track, the story caption (p2.js). Loaded after rd.css: it wins. =====
+   Gold coin = a hero's level. Blue shield = a hero's strength (and what an item adds). Red shield = a monster's strength (and what a boost adds).
+   Portrait disc in the hero's colour = that hero. Ivory die, dark pips. The same shape and colour everywhere. */
+html.rd{--coin:radial-gradient(circle at 35% 28%,#fff6d0,#f0c35a 55%,#c08a2c);--shield:polygon(0 0,50% 7%,100% 0,100% 58%,50% 100%,0 58%);--blue:linear-gradient(#2f6ea3,#173f66);--red:linear-gradient(#b03a24,#701507)}
+/* coins */
+html.rd :is(.opp.seat .slv,.mine .lv,.bfbig .bfblv,.tkc,.oppfull .lv){display:inline-grid!important;place-items:center!important;box-sizing:border-box!important;width:var(--tk,30px)!important;height:var(--tk,30px)!important;min-width:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:var(--coin)!important;color:#2b1405!important;font:800 calc(var(--tk,30px)*.56)/1 var(--title)!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px rgba(110,66,14,.75),0 0 0 2px #2a170b,0 2px 4px rgba(0,0,0,.5)!important}
+html.rd .mine .lv small{display:none!important}
+/* shields */
+html.rd :is(.opp.seat .sw,.mine .bfhero .bfstr,.bfbig .bfbstr,.tks){display:inline-grid!important;place-items:center!important;box-sizing:border-box!important;width:var(--tk,30px)!important;height:calc(var(--tk,30px)*1.12)!important;min-width:0!important;padding:0 0 calc(var(--tk,30px)*.14)!important;border:0!important;border-radius:0!important;
+  clip-path:var(--shield);background:var(--blue)!important;color:#fff!important;font:800 calc(var(--tk,30px)*.56)/1 var(--title)!important;text-shadow:none!important;box-shadow:none!important}
+html.rd .tks.mon{background:var(--red)!important}
+html.rd :is(.opp.seat .sw,.mine .bfhero .bfstr) :is(svg,small,.ic){display:none!important}
+/* bonus and strength badges on cards */
+html.rd .card .aw .tag{display:grid!important;place-items:center!important;align-content:center!important;border:0!important;border-radius:0!important;clip-path:var(--shield);background:var(--blue)!important;color:#fff!important;padding:0 .15em .22em!important;min-width:2.2em!important;height:2.2em!important;box-shadow:none!important;text-shadow:none!important}
+html.rd .card:is(.t-monster,.t-enh) .aw .tag{background:var(--red)!important}
+html.rd .card .aw .tag small{display:none!important}
+html.rd .arena .sline .sl1 .n{-webkit-text-stroke:0!important;text-shadow:none!important;color:#fff!important;clip-path:var(--shield);min-width:1.75em!important;height:1.55em;display:grid;place-items:center;padding-bottom:.2em;box-sizing:border-box;font-size:28px!important}
+html.rd .arena .sline .sy .n{background:var(--blue)}html.rd .arena .sline .sm .n{background:var(--red)}
+html.rd .arena .sline .sl1{align-items:center!important}html.rd .arena .sline :is(.sy,.sm){align-items:center!important}
+/* one die */
+.p2die{display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:22px;height:22px;box-sizing:border-box;padding:3px;border-radius:5px;background:linear-gradient(145deg,#fffaf0,#dccba4);box-shadow:inset 0 0 0 1px #8a6a3c,0 1px 2px rgba(0,0,0,.4);vertical-align:middle;flex:none}
+.p2die i,.p2die s{width:78%;height:78%;border-radius:50%;place-self:center}.p2die i{background:#33200f}
+html.rd .die3 i{background:linear-gradient(145deg,#fffaf0,#dccba4)!important;box-shadow:inset 0 0 0 1px #8a6a3c!important}
+html.rd .die3 i b{background:#33200f!important;box-shadow:none!important}
+html.rd .rollbox .dwrap{width:58px!important;height:58px!important}html.rd .rollbox .die3{scale:1!important}
+html.rd.rd .arena .p2st .rollbox{position:static!important;translate:none!important;padding:14px 12px 10px!important;max-width:150px!important}
+html.rd .arena .rollbox{position:absolute!important;left:50%;top:50%;translate:-50% -50%;z-index:9;width:max-content!important;max-width:220px;display:grid!important;justify-items:center;gap:10px;padding:18px 20px 12px;border-radius:18px;
+  background:radial-gradient(circle at 50% 30%,#24563f,#123424)!important;border:5px solid #6b3f1d;box-shadow:inset 0 3px 10px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.6)}
+html.rd .arena .rollbox .small{font-size:16px!important;line-height:1.25!important;color:#fff4d8!important;background:none!important;padding:0!important;text-align:center;white-space:normal}
+html.rd .arena .rollbox:has(.roll) .small,html.rd .p2cap.roll .p2t{animation:p2show .25s .9s both}
+@keyframes p2show{from{opacity:0}to{opacity:1}}
+
+/* ---------- the level track ---------- */
+.trk{flex:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;padding:4px;border-radius:10px;background:linear-gradient(#4a2a15,#331b0c);box-shadow:inset 0 0 0 1px #8a5a2c,inset 0 2px 6px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.4)}
+.trk .sp{position:relative;min-width:0;height:54px;margin:0;padding:0;border:0;border-radius:6px;cursor:pointer;background:linear-gradient(#d9c396,#b99c69);box-shadow:inset 0 1px 0 #f3e4c0,inset 0 -2px 0 rgba(70,40,12,.5);color:#2b1405}
+.trk .sp:nth-child(even){background:linear-gradient(#cbb283,#aa8b57)}
+.trk .sp.goal{background:linear-gradient(#ffe08a,#dba23a)}
+.trk .sn{position:absolute;left:0;right:0;bottom:2px;display:flex;align-items:center;justify-content:center;gap:1px;font:800 15px/1 var(--title);color:#2b1405}
+.trk .sn .ic{width:14px;height:14px;color:#2b1405}
+.trk .pw{position:absolute;left:calc(50% - 16px - (var(--k) - 1)*2.5px);top:1px;height:32px;display:block}
+.trk .sp:first-child .pw{left:1px}
+.trk .pawn{position:absolute;top:0;left:calc(var(--i)*5px);width:32px;height:32px;border-radius:50%;border:3px solid var(--c);box-sizing:border-box;background:#2a1208;box-shadow:0 0 0 1px #1a0904,0 3px 4px rgba(0,0,0,.5);overflow:hidden}
+.pwi{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.trk .pn{position:absolute;z-index:3;left:calc((var(--k) - 1)*5px + 21px);top:19px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;background:#1b1208;color:#fff4d8;font:800 14px/1 var(--title)}
+html.p2-notrk .trk{display:none}
+html.rd:not(.ph) .trk{width:min(920px,70vw);margin:0 auto;gap:4px}
+html.rd:not(.ph) .trk .sp{height:46px}html.rd:not(.ph) .trk .sn{font-size:17px;left:6px;right:auto;bottom:4px}
+html.rd:not(.ph) .trk .pawn{width:40px;height:40px}html.rd:not(.ph) .trk .pw.pw{top:3px;left:calc(56% - 20px - (var(--k) - 1)*5px)}html.rd:not(.ph) .trk .pawn{left:calc(var(--i)*10px)}html.rd:not(.ph) .trk .pn{left:calc((var(--k) - 1)*10px + 28px);top:24px}
+
+/* ---------- the stage: who acts, with what, on whom ---------- */
+.p2st{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:none}
+html.rd .arena .p2st .p2h{flex:none;width:var(--ph,92px);margin:4px 0 34px}
+html.rd .p2h .p2n{position:absolute;left:50%;bottom:-38px;translate:-50% 0;font:700 16px/1.1 var(--title);color:#fff4d8;background:rgba(18,8,3,.88);padding:2px 8px;border-radius:8px;white-space:nowrap}
+html.rd .bfbig{--tk:40px}html.rd .bfbig .bfbstr{bottom:-14px!important}html.rd .bfbig .bfblv{top:-6px!important;right:-6px!important}
+html.rd .p2h{--tk:32px;border-width:3px}
+html.rd.rd.rd .arena .p2st .p2c{width:auto!important;flex:none!important}
+html.rd .arena .p2st .p2c .card.stg{--w:var(--pc,132px)!important;width:var(--pc,132px)!important;height:auto!important;min-height:calc(var(--pc,132px)*1.3)!important;--stn:16px;--stb:18px;animation:none!important}
+html.rd .arena .p2st .p2c .card.stg :is(.cx,.kind){display:none!important}
+html.rd.ph .p2st.three{display:grid;grid-template-columns:auto auto;gap:4px 26px;--ph:78px;--pc:122px}
+html.rd.ph .p2st.three .p2c{grid-column:1/-1;grid-row:2;justify-self:center}
+html.rd.ph .felt.rd-short .p2st{--ph:78px;--pc:112px}
+html.rd.ph .felt.rd-short:has(.p2st.three)>.pile :is(.lbl,.dn){visibility:hidden}
+html.rd.ph .felt.rd-short .p2st.three{display:flex;gap:10px;--ph:64px;--pc:96px}
+html.rd:not(.ph) .p2st{gap:34px;--ph:150px;--pc:230px}html.rd:not(.ph) .p2h{--tk:46px}html.rd:not(.ph) .p2h .p2n{font-size:20px;bottom:-46px}
+/* source and target of the event */
+@keyframes p2ring{0%,100%{outline-color:#ffd76a}50%{outline-color:#fff3c4}}
+.p2-src{outline:4px solid #ffd76a!important;outline-offset:1px;border-radius:12px!important;animation:p2ring 1s ease-in-out 2}
+.p2-tgt{outline:4px solid #ff7a5c!important;outline-offset:1px;border-radius:12px!important}
+.mine .bfhero:is(.p2-src,.p2-tgt){border-radius:50%!important}
+html.p2-play .mine .hand>.card{box-shadow:none!important;filter:brightness(.72)}
+@media (prefers-reduced-motion:reduce){.p2-src{animation:none}}
+
+/* ---------- the caption in the dock ---------- */
+html.rd #prompt.p2cap{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;min-height:72px;padding:6px 8px!important}
+.p2cap .p2av{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--c);box-sizing:border-box;background:#2a1208;overflow:hidden}
+html.rd.rd #prompt.p2cap>*{order:0!important}
+html.rd.rd #prompt.p2cap .p2t{display:block!important;flex:1 1 auto;margin:0!important;text-align:left!important;font:700 19px/1.25 "Alegreya Sans",var(--hand)!important;color:#2b1405!important;text-shadow:none!important;text-wrap:balance}
+html.rd #prompt.p2cap .p2next{flex:none!important;width:auto!important;min-width:112px;min-height:52px;padding:4px 14px!important;font-size:18px!important;justify-content:center}
+html.rd:not(.ph) #prompt.p2cap{max-width:760px;margin:0 auto}html.rd.rd:not(.ph) #prompt.p2cap .p2t{font-size:22px!important;color:#fff4d8!important}
+/* the one line of what to do: sentence case, readable */
+html.rd.rd #prompt .bfline{font:700 18px/1.2 "Alegreya Sans",var(--hand)!important;text-transform:none!important;letter-spacing:0!important;font-variant:normal!important}
+
+/* ---------- my mat: worn gear shows its picture and its bonus ---------- */
+.gchip .gth{display:none}
+html.rd.ph .mine{--hero:48px!important}
+html.rd.ph .mine .top{width:calc(var(--hero) + 40px)!important}
+html.rd.ph .mine .lv{--tk:27px;top:-1px!important}html.rd.ph .mine .bfhero .bfstr{--tk:27px;bottom:-5px!important}
+html.rd.ph .mine .gear .gchip{position:relative;width:50px!important;height:50px!important;min-height:50px!important;padding:0!important;overflow:visible;flex:none!important;border:2px solid #c08a1a!important;border-radius:8px!important;background:#1b1208!important}
+html.rd.ph .mine .gear .gchip.door{border-color:#a3452b!important}
+html.rd.ph .mine .gear .gchip .gi{display:none!important}
+html.rd.ph .mine .gear .gchip .gth{display:block;position:absolute;inset:0;border-radius:6px;overflow:hidden}
+.gchip .gth>*{display:block;width:100%!important;height:100%!important;object-fit:cover}
+html.rd .mine .gear .gchip b{display:grid;place-items:center;clip-path:var(--shield);background:var(--blue);color:#fff!important}
+html.rd.ph .mine .gear .gchip b{position:absolute;right:-5px;bottom:-5px;width:28px;height:28px;padding-bottom:4px;box-sizing:border-box;font-size:15px!important;line-height:1}
+html.rd:not(.ph) .mine .gear .gchip b{width:34px;height:32px;padding-bottom:4px;box-sizing:border-box}
+html.rd.ph .mine .gear .gchip.eqoff .bfx{position:absolute;left:-2px;right:-2px;bottom:0;font-size:14px!important;line-height:1.1;background:#1b1208;color:#fff4d8;text-align:center;white-space:normal}
+html.rd.ph .mine .gear .gchip.eqoff b{display:none}
+/* seats: name, coin on the portrait, shield */
+html.rd .opp.seat .snm{font-size:16px!important}
+html.rd.ph .opp.seat .slv{--tk:24px}html.rd.ph .opp.seat .sw{--tk:24px}
+html.rd .opp.seat .slv{--tk:26px}html.rd .opp.seat .sw{--tk:26px}
+html.rd.ph #app .tbl .opps{margin-bottom:0}html.rd.ph .opp.seat{translate:none!important}
+#dkOppBody .oppfull .lv{--tk:38px}
+/* decks */
+html.rd.rd .felt .pile .lbl{font:700 14px/1.1 "Alegreya Sans",var(--hand)!important;text-transform:none!important;letter-spacing:0!important;font-variant:normal!important}
+html.rd .pile .lbl::first-letter{text-transform:uppercase}
+html.rd.ph .pile .stack .dn{font-size:14px!important}
+html.rd.ph .pile>.card{--w:74px!important;width:74px!important}
+
+/* ---------- type floor: nothing under 14 px ---------- */
+html.rd.ph{--rdhn:14px;--rdhg:14px}
+html.rd.ph :is(.gx-bar .ph-chip){font-size:15px!important}
+html.rd.ph .pile>.card .cn,html.rd.ph .mine .hand.rdfan2x>.card .cn,html.rd.ph .arena .sline :is(.sl1 i,.sd),html.rd.ph .arena>.row.small .chip,html.rd.ph .arena .row.mons .gchip,html.rd.ph .bffly .card .cn,html.rd.ph.ph-l .mine .hand>.card .cn{font-size:14px!important}
+html.rd.ph .mine .hand>.card .cn{hyphens:auto;overflow-wrap:break-word}
+html.rd .arena .mon .gchip b,html.rd .arena .mon .gchip{color:#2b1405!important}html.rd .arena .mon .gchip b{color:#fff!important;background:var(--red);clip-path:var(--shield);min-width:38px;height:32px;padding-bottom:4px;box-sizing:border-box;display:inline-grid;place-items:center}
+/* numbers that float up sit on a plate, one size */
+html.rd .bffloat{font:800 20px/1 var(--title)!important;padding:6px 10px;border-radius:10px;background:rgba(18,8,3,.94);color:#a8ffc9;text-shadow:none!important}
+html.rd .bffloat:is(.down,.bad){color:#ffb3a5}
+/* my own door: the painted door swings open, no golden blank */
+html.rd.ph .bfrev .bfd3{display:block!important;width:min(62vw,250px);aspect-ratio:236/326}
+html.rd.ph .bfrev .bfd3 img{content:url(media/back-door.webp);border-radius:12px;object-fit:cover;transform-origin:0 50%}
+html.rd.ph .bfrev .bfwho{top:-190px}
+html.rd .bfrev .bfburst{display:none}
+html.rd .bfrev .bfban{text-shadow:none!important}
+html.rd.ph .bfrev .bfban{font-size:28px!important}
+/* title: the quick-game screen */
+html.sk .dlg.dk2 .qback{margin-top:2px}
+.dlg.dk2 .qopts{display:flex;flex-direction:column;gap:8px}
+/* rules: the legend */
+.p2leg{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;font-size:16px}.p2leg li{display:flex;align-items:center;gap:12px;line-height:1.3}.p2leg li>:first-child{flex:none;--tk:34px}.p2leg .p2die{width:34px;height:34px;padding:5px}
+
+/* the fight: the verdict sits under the numbers, never on the monster's name; the level shield leaves the picture free */
+html.rd.ph .felt:has(>.arena>.vs){padding-top:72px!important}
+html.rd.ph .arena .sline .sd{margin-top:3px!important;font-size:16px!important;line-height:1.2!important}
+html.rd.rd.rd .arena .row.mons .card.stg .aw .tag,html.rd.rd.rd .arena .bfstage .card.stg .aw .tag{font-size:24px!important;min-width:0!important;width:48px!important;height:54px!important;padding:0 0 8px!important}
+html.rd .felt:has(.p2st)>.arena{z-index:4;position:relative}html.rd .felt:has(.p2st)>.arena{pointer-events:none}html.rd .felt .p2st *{pointer-events:auto}
+html.rd.ph .felt.rd-short .arena>.outcome~.row .card.stg .cx{display:none!important}
+.bfdoor .bfboot{display:none!important}
+html.rd .bffloat{text-transform:none!important;font-variant:normal!important;font-family:"Alegreya Sans",var(--hand)!important}
+/* title, quick game: every choice and Start on one screen */
+html.ph .modal .dlg.start:has(.qopts){max-height:calc(100dvh - 12px)!important}
+.dlg.dk2 .qopts .seg{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}.dlg.dk2 .qopts .seg:has([data-set=mode]){grid-template-columns:1fr 1fr}.dlg.dk2 .qopts .seg:has([data-set=lvl]){grid-template-columns:repeat(3,1fr)}.dlg.dk2 .qopts .seg:has(.tgl){grid-template-columns:1fr}
+.dlg.dk2 .qopts .seg .btn{min-width:0;margin:0}
+html.rd.ph .mine .hand.p2five{flex-wrap:nowrap!important;gap:0!important}html.rd.ph .mine .hand.p2five>.card+.card{margin-left:-8px!important}
+html.rd.ph .mine .hand.p2five>.card{align-self:stretch}
+html.rd:not(.ph) .tbl{gap:4px}
+html.rd:not(.ph) .arena .bfdoor:not(.small){width:auto!important;height:min(345px,calc(100cqh - 24px))!important;aspect-ratio:250/345!important}
+html.rd:not(.ph) .opp.seat .slv{--tk:22px}html.rd:not(.ph) .opp.seat .sw{--tk:24px}html.rd:not(.ph) .opps:is(.n1,.n2,.n3) .opp.seat{grid-template-columns:auto auto auto!important;translate:none!important}
+html.rd:not(.ph) .opps:is(.n1,.n2,.n3) .opp.seat .snm{grid-row:1/3}html.rd:not(.ph) .opps:is(.n1,.n2,.n3) .opp.seat .sbd{grid-column:3;grid-row:1/3}
+html.rd:not(.ph) .felt .p2st{--ph:min(150px,42cqh);--pc:min(230px,58cqh)}
+html.rd.ph .mine .hand.p2five>.card:not(:last-child) .cn{padding-right:7px!important;letter-spacing:-.5px!important}
+html.dk-chip.rd .opp.seat{background-size:cover!important}
+#dkgoal .dkg{background-size:cover!important}
+@media (min-width:1500px) and (min-height:850px){html:not(.ph) .dlg.start:not(:has(.qopts)){zoom:1.6}}
+html.rd #prompt.p2cap .fbtns{display:none!important}
+/* the die rests with its result square to the player */
+html.rd .die3{transform:rotateX(-14deg) rotateY(12deg)!important}
+html.rd .bffloat{animation-duration:2.4s!important}
+.bfrev .bfgo{position:relative;font:700 18px/1.2 "Alegreya Sans",sans-serif;color:#fff4d8;background:rgba(18,8,3,.9);padding:8px 16px;border-radius:10px;border:2px solid #c08a1a}
+html.rd.rd.rd.rd .gx-bar .ph-chip.p2skip{cursor:pointer;flex:0 1 auto!important;height:40px;align-self:center;display:flex!important;align-items:center;white-space:nowrap!important;max-height:none!important;padding:0 12px!important;border-radius:10px;background:#f3e5c4;color:#2b1405!important;text-shadow:none!important;border:2px solid #8a5a2c}
+html.rd.ph .felt.rd-short .arena .row.mons .card.stg .cx{line-height:1.12!important;padding:3px 6px!important;margin-top:3px!important}
+html.rd.ph .felt.rd-short:has(>.arena>.vs){padding-top:68px!important}
+/* very small phones (under 620 px tall): the levels stay on the seats' coins, the table gets the track's room; while a rival acts my idle hand only peeks */
+@media (max-height:620px) and (orientation:portrait){html.rd.ph .trk{display:none}
+html.rd.ph.p2-play .mine .hand{max-height:64px!important;min-height:0!important;overflow:hidden!important}
+html.rd.ph .arena .p2st .p2h{width:62px;margin:2px 0 30px}html.rd.ph .felt .p2st,html.rd.ph .felt.rd-short .p2st{--pc:92px}
+html.rd.ph .arena .row.mons .card.stg .cx{display:none!important}html.rd.ph .arena .row.mons .card.stg{--awmin:58px!important}html.rd.ph .arena .row.mons .card.stg .cn{font-size:16px!important}
+html.rd.ph .felt:has(>.arena>.vs),html.rd.ph .felt.rd-short:has(>.arena>.vs){padding-top:58px!important}html.rd.ph .felt:has(>.arena>.vs) .arena>.sline{top:0!important}html.rd.ph .arena .sline .sl1 .n{font-size:22px!important}
+html.rd.ph .felt.rd-short>.pile :is(.dn,.lbl){display:none!important}}
+/* phone landscape: the dock is a narrow rail, so the caption stacks; the track gives its height to the table */
+html.rd.ph-l .trk{display:none}
+html.rd.ph-l #prompt.p2cap{flex-direction:column!important;text-align:center}html.rd.rd.ph-l #prompt.p2cap .p2t{flex:none;text-align:center!important}html.rd.ph-l #prompt.p2cap .p2next{width:100%!important}
+html.rd.rd.rd.rd.ph-l .gx-bar .ph-chip.p2skip{display:none!important}
+/* laptop height: the score plate and the monster card share the table without touching */
+@media (max-height:850px){html.rd:not(.ph) .arena .row.mons .card.stg.stg:not(#x){min-height:210px!important;--w:200px!important;width:200px!important;--stn:18px;--stx:16px;--awmin:70px!important}html.rd:not(.ph) .arena .row.mons .card.stg .kind{display:none!important}
+html.rd:not(.ph) .arena:has(>.vs)>.row.mons{align-self:start!important}html.rd:not(.ph) .arena:has(>.vs) .row.mons .mon{flex-direction:row!important}
+html.rd:not(.ph) .arena:has(>.vs){--hav:84px}}

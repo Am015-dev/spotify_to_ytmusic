@@ -1,50 +1,47 @@
 // ===================== part 13: the turn layer: a banner for whose turn it is, one always-visible instruction line, the rivals' draws one chip at a time,
 // the story voice in the tutorial bubbles and a loss outro for Story chapters. It only READS the game (G, UI) and never sends a move. =====================
-const RF = { n: -1, q: [], cur: null, tm: 0, seen: -1 };
+const RF = { n: -1, log: 0, cur: null };
 const msgOK = () => { try { return typeof GXH !== 'undefined' && GXH.enabled() && !(typeof COACH !== 'undefined' && COACH.on) && UI.mode !== 'tutorial'; } catch (e) { return false; } };   // W471: extra messages only with Hints on, never over the coach bubble
-const rfOn = () => msgOK() && G && UI.started && !UI.sim && !hotSeat() && !(typeof NET !== 'undefined' && NET.on && false) && viewSeat() >= 0;
-function rfBox() { let e = $('#rfeed'); if (!e) { e = h('div#rfeed', { role: 'status', 'aria-live': 'polite' }); document.body.appendChild(e); e.addEventListener('click', () => { rfNext(true); }); } return e; }
+// what just happened, who did it and the result, in words. It is shown in the instruction bar until the next step replaces it.
 function rfCaption(e) {
-  const p = G.players[e.seat]; if (!p) return null; const nm = p.name;
-  if (e.t === 'place' && e.how !== 'side' && e.chip) { const k = e.chip.c + e.chip.v; return { seat: e.seat, key: k, text: nm + ' draws ' + nameOf(k) + ' and moves to space ' + e.pos + '.' }; }
-  if (e.t === 'boom') return { seat: e.seat, text: nm + '\'s pot EXPLODES! Too many white chips.', boom: 1 };
-  if (e.t === 'flask') return { seat: e.seat, text: nm + ' tips the flask: a white chip goes back.' };
-  if (e.t === 'stop') { const last = p.pot[p.pot.length - 1]; return { seat: e.seat, text: e.boom ? nm + ' is out of the brew.' : nm + ' stops' + (last ? ' at space ' + last.pos : '') + ' and keeps the score.' }; }
-  return null;
-}
-function rfNext(fast) {
-  clearTimeout(RF.tm); RF.tm = 0; const box = rfBox();
-  const c = RF.q.shift();
-  if (!c) { RF.cur = null; box.classList.remove('on'); return; }
-  RF.cur = c; box.className = 'on' + (c.boom ? ' bm' : '');
-  box.innerHTML = '<span class="rfav">' + avHTML(c.seat, 30) + '</span>' + (c.key ? '<span class="rfchip">' + chipHTML(c.key, 30) + '</span>' : '') + '<span class="rft">' + c.text.replace(/</g, '&lt;') + '</span>';
-  RF.tm = setTimeout(() => rfNext(), fast ? 200 : (RF.q.length > 3 ? 450 : 1000));
+  const p = G.players[e.seat]; if (!p) return ''; const v = viewSeat(), me = e.seat === v, nm = me ? 'You' : p.name, sp = CF.spaceOf(p);
+  if (e.t === 'place' && e.how !== 'side' && e.chip) return me ? '' : 'Drew ' + (e.chip.c === 'W' ? 'white ' + e.chip.v : keyName(e.chip.c + e.chip.v)) + '. Whites ' + CF.whiteSum(p) + ' of ' + CF.limitOf(G, p) + '.';
+  if (e.t === 'boom') return nm + (me ? ' went' : ' goes') + ' over the limit. The pot explodes!';
+  if (e.t === 'flask') return me ? '' : nm + (e.free ? ' puts' : ' uses the flask:') + ' the white chip' + (e.free ? ' back.' : ' goes back.');
+  if (e.t === 'stop' && !e.boom) return nm + (me ? ' stop' : ' stops') + ' on space ' + sp + ': ' + plural(D.COINS[sp], 'coin') + ', ' + plural(D.VP[sp], 'point') + (D.RUBY[sp] ? ', 1 ruby' : '') + '.';
+  return '';
 }
 function rfScan() {
-  if (!G) return; if (RF.n < 0 || G.evN < RF.n) { RF.n = G.evN; RF.q = []; return; }
-  const v = viewSeat(), ev = G.events.filter(e => e.n > RF.n); RF.n = G.evN;
-  if (!rfOn()) return;
-  for (const e of ev) { if (e.seat == null || e.seat === v || !G.players[e.seat] || !G.players[e.seat].ai) continue; const c = rfCaption(e); if (c) RF.q.push(c); }
-  if (RF.q.length > 8) RF.q.splice(0, RF.q.length - 8);
-  if (RF.q.length && !RF.cur) rfNext();
+  if (!G) return; if (RF.n < 0 || G.evN < RF.n) { RF.n = G.evN; RF.log = G.logN; RF.cur = null; return; }
+  const ev = G.events.filter(e => e.n > RF.n), lg = G.log.filter(l => l.i > RF.log), v = viewSeat(); RF.n = G.evN; RF.log = G.logN;
+  if (UI.sim || v < 0 || !UI.started) return;
+  let out = ev.filter(e => e.seat != null).map(e => ({ seat: e.seat, text: rfCaption(e) })).filter(c => c.text);
+  if (out.some(c => c.seat !== v) && G.round === LASTD()) out = out.filter(c => c.seat !== v);
+  if (!out.length && G.phase === 'prep') for (const p of G.players) if (p.ai) { const l = lg.find(z => z.t.indexOf(p.name) === 0); if (l) out.push({ seat: p.seat, text: youText(l.t) }); }   // a rival's choice on today's fortune card
+  if (out.length) { const c = out[out.length - 1]; RF.cur = { seat: c.seat, text: c.text, round: G.round, phase: G.phase }; }
+  else if (ev.some(e => e.t === 'draw' && e.seat === v)) RF.cur = null;
 }
 // ---- the instruction line
 function instrInfo() {
   if (!G || !UI.started || G.phase === 'over' || UI.rsOpen || UI.sim || tutOn() || (UI.start && !$('#start').hidden)) return null;
   const v = viewSeat(); if (v < 0 || hotSeat() || UI.pass != null) return null;
+  const cur = RF.cur && RF.cur.round === G.round ? RF.cur : null, say = c => ({ who: c.seat === v ? 'YOU' : G.players[c.seat].name.toUpperCase(), text: c.text, rival: c.seat === v ? 0 : 1 });
+  if (cur && Date.now() < BF.fxUntil) return say(cur);                      // the result of the last step stays up while the board holds
   const me = G.players[v], wait = G.players.filter(p => p.seat !== v && ((G.phase === 'brew' && (p.st === 'draw')) || (G.phase !== 'brew' && p.q))).map(p => p.name);
   if (G.phase === 'brew' && me.st === 'draw' && !me.lock && !me.q) {
     if (G.round === LASTD()) return { who: 'YOUR TURN', text: 'Last day! Draw or Stop. All reveal together.' };
-    if (!me.pot.length) return { who: 'YOUR TURN', text: 'Tap the bag to draw your first chip.' };
+    if (!me.pot.length) return { who: 'YOUR TURN', text: 'Tap the bag to draw a chip.' };
     const ws = CF.whiteSum(me), lim = CF.limitOf(G, me), safe = lim - ws;
-    return { who: 'YOUR TURN', text: safe <= 0 ? 'Whites ' + ws + '/' + lim + ': one more white explodes. Draw or Stop?' : 'Whites ' + ws + '/' + lim + '. Draw, or Stop to keep this space.' };
+    return { who: 'YOUR TURN', text: safe <= 0 ? 'Whites ' + ws + ' of ' + lim + '. One more white explodes!' : 'Whites ' + ws + ' of ' + lim + '. Draw again, or stop here.' };
   }
   if (G.phase === 'brew' && me.lock) return { who: 'WAITING', text: 'You decided. Waiting for ' + (wait.join(' and ') || 'everyone') + '.', rival: 1 };   // R28: once decided it is never "YOUR TURN" (day 9)
   if (me.q && !EVAL_Q[me.q.h]) {
     const FQ = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, restart: 1 };   // fortune choices: the card name is already on the NOW chip and the sheet title, so the bar says only what to do
     const t = FQ[me.q.h] && QINFO[me.q.h] ? QINFO[me.q.h][1](me, me.q.d) : promptInfo().text; return { who: 'YOUR TURN', text: t || 'Make your choice.' };
   }
-  if (G.phase === 'brew') { if (me.lock) return { who: 'WAITING', text: 'You decided. Waiting for ' + (wait.join(' and ') || 'everyone') + '.', rival: 1 }; return { who: wait.length ? wait[0].toUpperCase() + '\'S TURN' : 'DAY ENDS', text: (me.boom ? 'Your pot exploded. ' : 'You stopped. ') + (wait.length ? 'Watch ' + wait.join(' and ') + ' draw, one chip at a time.' : 'Counting the day.'), rival: 1 }; }
+  if (cur && cur.seat !== v && (G.phase === 'prep' || G.phase === 'brew')) return say(cur);
+  if (G.phase === 'prep') return { who: 'DAY ' + G.round, text: wait.length ? wait[0] + ' is choosing.' : 'The day begins.', rival: 1 };
+  if (G.phase === 'brew') { if (me.lock) return { who: 'WAITING', text: 'You decided. Waiting for ' + (wait.join(' and ') || 'everyone') + '.', rival: 1 }; return { who: wait.length ? wait[0].toUpperCase() + '\'S TURN' : 'DAY ENDS', text: (me.boom ? 'Your pot exploded. ' : 'You stopped. ') + (wait.length ? 'Now ' + wait[0] + ' brews.' : 'Counting the day.'), rival: 1 }; }
   return null;
 }
 function instrBar() {
@@ -55,29 +52,25 @@ function instrBar() {
   const html = '<b>' + i.who.replace(/</g, '&lt;') + '</b><span>' + i.text.replace(/</g, '&lt;') + '</span>'; if (e.dataset.h !== html) { e.dataset.h = html; e.innerHTML = html; }
   const db = $('#dockbody'), pd = $('#promptDock'), vis = pd && pd.getBoundingClientRect().width > 0;
   if (vis) { e.hidden = true; return; }           // wide screens already show the prompt line in the panel
-  if ((!isPh() || document.documentElement.classList.contains('ph-l')) && db) { if (e.parentElement !== db) db.prepend(e); e.classList.add('indock'); e.style.bottom = ''; return; }   // W471: on desktop it is the first line of the panel, not floating over it
-  if (e.parentElement !== document.body) { document.body.appendChild(e); e.classList.remove('indock'); }
-  let top = db ? db.getBoundingClientRect().top : innerHeight - 200;
-  if (db) for (const c of db.children) { if (c === e || c.hidden) continue; const r = c.getBoundingClientRect(); if (r.height > 2 && r.bottom > 0) top = Math.min(top, r.top); }   // R8: sit above the panel's content, never over a fortune title or a choice button
-  e.style.bottom = Math.max(0, innerHeight - top + 4) + 'px';
-  { const bd = $('#board'), er = e.getBoundingClientRect(), ih = Math.max(Math.ceil(er.height) + 8, bd ? Math.ceil(bd.getBoundingClientRect().bottom - er.top) + 4 : 0); if (UI.instrH !== ih) { UI.instrH = ih; document.documentElement.style.setProperty('--instrh', ih + 'px'); } }   // the board keeps its bottom ring clear of the bar
+  if (db) {   // always the first line of the panel, never floating over the board
+    if (UI.instrH !== 6) { UI.instrH = 6; document.documentElement.style.setProperty('--instrh', '6px'); }
+    if (e.parentElement !== db) db.prepend(e); e.classList.add('indock'); e.style.bottom = ''; }
 }
-// ---- the turn banner: slides in when the turn changes hands
-let TB = { key: '', tm: 0 };
-function turnBanner() {
-  if (!G || !UI.started || UI.sim || tutOn() || hotSeat()) { return; }
-  const v = viewSeat(); if (v < 0) return; const me = G.players[v];
-  let key, text = '', cls = '';
-  if (G.phase === 'brew') {
-    const wait = G.players.filter(p => p.seat !== v && p.st === 'draw');
-    if (me.st === 'draw' && !me.lock) { key = 'my' + G.round; text = 'Day ' + G.round + ' · Your turn to brew'; }
-    else { key = 'wt' + G.round + (wait[0] ? wait[0].seat : 'x'); if (wait.length) { text = wait[0].name + '\'s turn to brew'; cls = 'rv'; } else key = 'none'; }
-  } else if (G.phase === 'eval') { key = 'ev' + G.round; text = 'Day ' + G.round + ' · Counting up'; cls = 'ev'; } else return;
-  if (key === TB.key) return; TB.key = key; if (!text || !msgOK()) return;
-  let b = $('#tbanner'); if (!b) { b = h('div#tbanner', { role: 'status', 'aria-live': 'polite' }); document.body.appendChild(b); }
-  b.textContent = text; b.className = cls; void b.offsetWidth; b.classList.add('on'); clearTimeout(TB.tm); TB.tm = setTimeout(() => b.classList.remove('on'), 1200);   // R8: a short flash, it never sits over content
+// ---- a new day: the fortune card is turned over in front of you, with what the rivals bought last night. It stays until tapped.
+const DAYC = { seq: -1, round: 0 };
+function dayCard() {
+  if (!G || !UI.started || UI.sim || !ANIM) return;
+  if (DAYC.seq !== UI.seq) { DAYC.seq = UI.seq; DAYC.round = G.round; return; }          // a new or loaded game: the goal card or the board speaks first
+  if (DAYC.round === G.round || UI.rsOpen || (G.phase !== 'prep' && G.phase !== 'brew')) return; DAYC.round = G.round;
+  const v = viewSeat(); if (v < 0 || hotSeat() || tutOn() || /[?&]scn=/.test(location.search) || (typeof GXST !== 'undefined' && GXST.active && GXST.active())) return;
+  const c = D.FORTUNE.find(x => x.id === G.fcard), me = G.players[v]; if (!c) return;
+  const e = h('div#goalcard.dayc', { role: 'dialog', 'aria-label': 'Day ' + G.round }), li = [];
+  for (const p of G.players) { if (p.seat === v) continue; const r = G.hist.find(x => x.round === G.round - 1 && x.seat === p.seat), b = (r && r.bought) || []; li.push(h('li', h('span.dcav', { html: avHTML(p.seat, 36) }), h('span', p.name + (b.length ? ' bought' : ' bought nothing')), b.map(k => h('span.cb', { 'aria-label': keyName(k) }, chipN(k, 36))))); }
+  if (me.rat > me.droplet) li.push(h('li', h('span.dcav', { html: ico('rat', 36) }), h('span', 'You are behind: start ' + plural(me.rat - me.droplet, 'space') + ' further.')));
+  e.appendChild(h('div.gc', h('h3', 'Day ' + G.round + ' of ' + LASTD()), h('div.dcf.' + c.kind, fortImg(c, 'dcimg'), h('div', h('b', c.name), h('p', fortShort(c)), h('small', c.kind === 'blue' ? 'Lasts all day' : 'Happens now'))), h('ul.dcl', li), h('button.gcok', { type: 'button' }, 'Start brewing')));
+  e.addEventListener('click', () => { e.remove(); schedule(); }); document.body.appendChild(e); snd('page');
 }
-setInterval(() => { try { rfScan(); instrBar(); turnBanner(); if (UI.rsOpen && $('#lpb') && !(LP.src && LP.src.closest && LP.src.closest('#rs'))) lpHide(); } catch (e) { } }, 200);
+setInterval(() => { try { rfScan(); instrBar(); dayCard(); if (UI.rsOpen && $('#lpb') && !(LP.src && LP.src.closest && LP.src.closest('#rs'))) lpHide(); } catch (e) { } }, 200);
 // ---- story voice in the tutorial: text from story-data.js, the guide's portrait on the bubble
 (function () {
   const mo = new MutationObserver(() => { document.querySelectorAll('.gxt-bub .gxh-bd:not([data-por])').forEach(bd => { bd.dataset.por = 1; const im = h('img.tutpor', { src: STORY.guide.img, alt: STORY.guide.name, width: 36, height: 36 }); bd.insertBefore(im, bd.firstChild); }); });
@@ -105,8 +98,8 @@ function goalCard(force) {
 
   const n = LASTD();
   e = h('div#goalcard', { role: 'dialog', 'aria-label': 'The goal' });
-  e.innerHTML = '<div class="gc"><div class="gck">The goal</div><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul><button type="button" class="gcok">Let\u2019s brew</button></div>';
-  e.addEventListener('click', () => { e.remove(); });
+  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul><button type="button" class="gcok">Let\u2019s brew</button></div>';
+  e.addEventListener('click', () => { e.remove(); schedule(); });
   document.body.appendChild(e);
 }
 window.goalCard = goalCard;

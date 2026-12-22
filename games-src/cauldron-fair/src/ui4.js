@@ -3,7 +3,7 @@ function closeRS(quiet) { stgAbort(); const rs = $('#rs'); if (rs) { rs.hidden =
 function checkReport() {
   if (!G || !UI.started) return;
   if (typeof autoDecisions === 'function') autoDecisions();
-  if (typeof BF !== 'undefined' && Date.now() < BF.fxUntil && !UI.rsOpen) { clearTimeout(BF.repT); BF.repT = setTimeout(checkReport, BF.fxUntil - Date.now() + 30); return; }
+  if (typeof BF !== 'undefined' && Date.now() < BF.fxUntil && !UI.rsOpen) { clearTimeout(BF.repT); BF.repT = setTimeout(() => { checkReport(); if (!UI.rsOpen) render(); schedule(); }, BF.fxUntil - Date.now() + 30); return; }
   if (hotSeat() && UI.pass != null && !(G.phase === 'eval' && G.rep && UI.hotShared !== G.rep.round)) { showPass(UI.pass); return; }
   if (UI.rsMode === 'pass') closeRS(true);
   if (UI.rsMode === 'final') return;
