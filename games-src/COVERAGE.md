@@ -80,7 +80,7 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | Keepers of the lamps | 0 of 14 | 0 of 26 | 0 | 0 | 40 | 0 | not started |
 | gloamwar | The hidden peoples | 0 of 14 | 0 of 17 | 0 | 0 | 30 | 1 | not started |
 | gloamwar | Straight to the Furnace (joke cards) | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
-| gloamwar | The fallen smithy | 0 of 6 | 0 of 10 | 0 | 0 | 16 | 0 | not started |
+| gloamwar | The fallen smithy | 4 of 6 | 8 of 10 | 2 | 0 | 2 | 0 | incomplete |
 | gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
 | gloamwar | The seeing glass (small set) | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
@@ -2258,28 +2258,28 @@ Things and rules: how many are in with the published number and function. A box 
 | The relic walks | adds: Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it | missing |  |
 | Hands are secret | adds: The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins | missing |  |
 
-### The fallen smithy (2021, off by default): not started
+### The fallen smithy (2021, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Tile for three regions | 1 | 0 | missing | BOOK |
-| Walls of the fallen stronghold | 1 | 0 | missing | BOOK |
-| City tiles (choice) | 2 | 0 | missing | BOOK |
-| Cards that replace, Empire | 4 | 0 | missing | BOOK |
-| Cards that replace, Court | 2 | 0 | missing | BOOK |
-| Other forms of the smith | 2 | 0 | missing | BOOK |
+| Tile for three regions | 1 | 1 | in | BOOK |
+| Walls of the fallen stronghold | 1 | 0 | part: Works in the rules; not yet drawn on the page | BOOK |
+| City tiles (choice) | 2 | 2 | in | BOOK |
+| Cards that replace, Empire | 4 | 4 | in | BOOK |
+| Cards that replace, Court | 2 | 2 | in | BOOK |
+| Other forms of the smith | 2 | 1 | part: His form for the council comes with the keepers of the lamps | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Map | replaces: Sideros is a stronghold of the Throne; it gives the Court no points, the Empire 2 | missing |  |
-| Map | replaces: Hydrea is a fortification without nation; Chalkeia is a city | missing |  |
-| Set-up | replaces: Smiths: 2 foot in Dytika, 2 foot and a leader in Chalkeia; Anatol: 2 foot and a leader in Pontika; Throne: 2 foot in Sideros | missing |  |
-| Smiths asleep | replaces: They are awake from the start | missing |  |
-| The smith calls his people at home | replaces: He does so in Chalkeia or Dytika | missing |  |
-| Four Empire cards | replaces: They look to Chalkeia, Dytika and the regions beside Hydrea | missing |  |
-| Two Court cards | replaces: They may raise in Sideros, or in the eastern woods | missing |  |
-| Towns | adds: Choice: Dytika and the southern steppe town are cities | missing |  |
-| Heroes at home | combination: With the council: the smith starts in Chalkeia or Dytika | missing |  |
+| Map | replaces: Sideros is a stronghold of the Throne; it gives the Court no points, the Empire 2 | in | smithy-test.js: map, 2 points for the Empire, 0 for the Court |
+| Map | replaces: Hydrea is a fortification without nation; Chalkeia is a city | in | smithy-test.js: Brightwater: neutral fort; Ironreach: Chaldon city |
+| Set-up | replaces: Smiths: 2 foot in Dytika, 2 foot and a leader in Chalkeia; Anatol: 2 foot and a leader in Pontika; Throne: 2 foot in Sideros | in | smithy-test.js: units in the five regions |
+| Smiths asleep | replaces: They are awake from the start | in | smithy-test.js: df awake |
+| The smith calls his people at home | replaces: He does so in Chalkeia or Dytika | in | smithy-test.js: gift of the smith |
+| Four Empire cards | replaces: They look to Chalkeia, Dytika and the regions beside Hydrea | in | smithy-test.js: dc17, ds04, ds19, ds22 |
+| Two Court cards | replaces: They may raise in Sideros, or in the eastern woods | in | smithy-test.js: gs20, gs22 |
+| Towns | adds: Choice: Dytika and the southern steppe town are cities | in | smithy-test.js: towns |
+| Heroes at home | combination: With the council: the smith starts in Chalkeia or Dytika | missing: Waits for the council of the keepers of the lamps |  |
 | Governors | combination: With the five governors: those of the Smiths and of Hydrea are not used, two cards stay | missing |  |
 
 ### The five governors (2023, off by default): not started
