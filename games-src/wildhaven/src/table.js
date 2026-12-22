@@ -355,7 +355,7 @@ var WHT = (function () {
     }
     list.sort(function (a, b) { return (/^Support/.test(b.label) ? 1 : 0) - (/^Support/.test(a.label) ? 1 : 0); }).forEach(function (c) {   // project support (the points) first; every legal task is on the table   // review 8: a short title on the card, the explanation small underneath (never a rulebook sentence as the title)
       var m = /^([^:]{2,40}):\s+(.+)$/.exec(c.label || '') || /^(Support)\s+(.+)$/.exec(c.label || ''), ttl = m ? m[1] : c.label, sub = m ? m[2] + (c.sub && !/partner zoo|universit/i.test(c.sub) ? ' (' + c.sub + ')' : '') : c.sub;   // 'Partner zoo' alone, five times, said nothing: the place or name comes first
-      var b = addTok(ttl, c.fn, 'wht-choicecard'); b.firstChild.textContent = ttl; b.setAttribute('aria-label', c.label); if (sub) b.appendChild(el('small', '', sub)); });
+      var b = addTok(ttl, c.fn, 'wht-choicecard'); b.firstChild.textContent = ttl; b.setAttribute('aria-label', c.label); b.removeAttribute('data-k');   /* five 'Partner zoo' cards share a title: they must not slide into each other */ if (sub) b.appendChild(el('small', '', sub)); });
     if (prim && !(P.ghost && P.ghost.length && P.step === 2) && !(k === 'cards' && WHP.ui().mv) && !(k === 'animals' && /^Place /.test(prim.label))) {
       addTok(k === 'keep' ? 'Keep' : k === 'turn' && WHP.ui().act ? 'Play ' + ACT[WHP.ui().act] : /^Finish|^Done/.test(prim.label) ? 'Done' : prim.label, prim.fn, 'wht-prim');
     }
@@ -693,7 +693,8 @@ var WHT = (function () {
     var bunched = ao.some(function (r, i) { return i && r.top === ao[i - 1].top && r.left - ao[i - 1].left < ao[i - 1].width * 0.9; });
     if (bunched || old.__view !== view) return 0;   // a different view: positions don't compare
     root.querySelectorAll('[data-k]').forEach(function (e) {
-      var k = e.getAttribute('data-k'), a = old[k], b = e.getBoundingClientRect(); if (!b.width || k === 'matmk' || /^coins-/.test(k)) return;   // the coin stack never slides across the bottom row (it overlapped the X-token mid-slide)
+      var k = e.getAttribute('data-k'), a = old[k], b = e.getBoundingClientRect(); if (WHP.state().ai && k.indexOf('act-' + WHP.seat() + '-') === 0) return;   // the rival's step: your own cards lie still
+      if (!b.width || k === 'matmk' || /^coins-/.test(k)) return;   // the coin stack never slides across the bottom row (it overlapped the X-token mid-slide)
       if (!a && /^c-/.test(k) && deck && e.closest('.wht-hand,.wht-disp')) a = deck;   // a new card comes off the deck
       if (!a || (old[k] && (Math.abs(a.width - b.width) > 4 || Math.abs(a.height - b.height) > 4))) return;   // resized = the layout changed, not a move
       var dx = a.left - b.left, dy = a.top - b.top;

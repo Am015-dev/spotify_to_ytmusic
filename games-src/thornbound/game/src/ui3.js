@@ -115,7 +115,7 @@ function waitingHTML(){const q=G.q;let who='';
   return '<div class="wait"><p class="w-t">'+(UI.mode==='watch'?'Watching the computers play.':NET.on&&vs()<0?'You are watching.':'Waiting for the others.')+' '+esc(who)+'.</p><ul class="w-log">'+cur+'</ul></div>'}
 function watchControls(){return '<button class="btn" data-a="wpause" aria-pressed="'+UI.watchPaused+'">'+(UI.watchPaused?'Resume':'Pause')+'</button><button class="btn" data-a="wstep">Step</button><button class="btn" data-a="wspeed">Speed x'+UI.speed+'</button>'}
 function optBtn(m,cls,extra){const rec=recK()===m.k;return '<button class="opt'+(cls?' '+cls:'')+(rec?' rec':'')+'" data-a="mv" data-k="'+esc(m.k)+'">'+(extra||'')+'<span class="ot">'+esc(plain(m.label))+'</span>'+(rec?'<span class="rtag">'+ico('star')+'Suggested</span>':'')+'</button>'}
-function thumbFor(m){if(m.id!=null&&m.id>=0&&m.t!=='sel')return '<span class="th"'+(ownerOf(m.id)===vs()?' data-owner="'+ownerOf(m.id)+'" data-up="1"':'')+'>'+cardEl(m.id,44).outerHTML+'</span>';
+function thumbFor(m){if(G.q&&G.q.kind==='sirens')return '';if(m.id!=null&&m.id>=0&&m.t!=='sel')return '<span class="th"'+(ownerOf(m.id)===vs()?' data-owner="'+ownerOf(m.id)+'" data-up="1"':'')+'>'+cardEl(m.id,44).outerHTML+'</span>';
   if(m.kc)return '<span class="th">'+kcEl(m.kc,44).outerHTML+'</span>';return ''}
 const pbtn=(m,txt,pulse)=>'<button class="btn pri'+(pulse?' pulse':'')+'" data-a="mv" data-k="'+esc(m.k)+'">'+esc(trim8(String(txt).trim().split(/\s+/)))+'</button>';
 function recBtnText(m){const k=G.q.kind;if(!m)return '';
@@ -159,7 +159,7 @@ function renderMain(){const el=$('#main'),ft=$('#act');if(!el||!ft)return;const 
      if(M.aut){if(UI.autCard!=null&&!M.use.has(UI.autCard))UI.autCard=null;if(UI.autCard!=null)f+='<div class="autc" role="group" aria-label="Autumn choices">'+autMoves(UI.autCard).map(m=>'<button class="btn pri" data-a="mv" data-k="'+esc(m.k)+'" data-aut="'+m.a+'">'+esc(autLabel(m))+'</button>').join('')+'</div>'}else UI.autCard=null;
      // hints on and the suggestion is a power: it is one tap, first in the tray (following the glow never skips it for Done)
      if(rm&&rm.t==='act'&&rm.a!=='supp'){const w=recBtnText(rm).replace(/\s*\([^)]*\)/g,'').split(/\s+/);f+=pbtn(rm,trim8(w),pulse)}
-     if(done)f+='<button class="btn'+(rm&&rm.k===done.k?' pri'+(pulse?' pulse':''):'')+'" data-a="mv" data-k="'+esc(done.k)+'">'+esc(doneText())+'</button>';
+     if(done)f+='<button class="btn'+(!rm||rm.k===done.k||rm.a==='supp'?' pri'+(pulse&&rm&&rm.k===done.k?' pulse':''):'')+'" data-a="mv" data-k="'+esc(done.k)+'">'+esc(doneText())+'</button>';
      if(M.powers.length){const rp=rm&&rm.t==='act'&&rm.a!=='supp';f+='<button class="btn'+(rp?' pri'+(pulse?' pulse':''):'')+'" data-a="powers" aria-pressed="'+!!UI.sheetOpen+'">Powers <b>'+M.powers.length+'</b></button>';
        if(UI.sheetOpen||(rp&&UI.guide==='full'&&G.round>1&&false)){const r=menuHTML(s,mv,rm,pulse);h+='<div class="step" data-q="menu"><h3 class="st">'+esc(menuTitle(q))+'</h3>'+r.h+'</div>';sheet=true}}
      break}

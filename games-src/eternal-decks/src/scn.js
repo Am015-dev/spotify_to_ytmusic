@@ -1,4 +1,4 @@
-// Eternal Decks scenarios (shell/gx-scenario.js): ?scn=<id> builds ONE moment of Stage A directly. Each differs visibly from the plain board (MISTAKES #28).
+// Nine Sleepers scenarios (shell/gx-scenario.js): ?scn=<id> builds ONE moment of Stage A directly. Each differs visibly from the plain board (MISTAKES #28).
 (function () {
   if (!window.GXS) return;
   var ready = function () { return !!window.EDREADY && window.EDUI && EDUI.G; };
@@ -17,8 +17,8 @@
 
   GXS.add({ id: 'ed-board', name: 'Stage A table', ask: 'Can you see where a card can go?', when: ready,
     setup: function () { base({ hand: [N(2, 'red'), N(5, 'red'), N(4, 'red')] }); },
-    checks: [{ kind: 'visible', sel: '.plaque.up', name: 'Summit row' }, { kind: 'visible', sel: '.plaque.river', name: 'River' }, { kind: 'visible', sel: '.starboard', name: 'Star board' },
-      { kind: 'visible', sel: '.eternal.sleep', name: 'a sleeping Eternal' }, { kind: 'text', sel: '.line', re: /tap a card/i, name: 'one line' },
+    checks: [{ kind: 'visible', sel: '.plaque.up', name: 'Up row' }, { kind: 'visible', sel: '.plaque.river', name: 'River' }, { kind: 'visible', sel: '.starboard', name: 'Star board' },
+      { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /tap a card/i, name: 'one line' },
       { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || 'no glow'; } }] });
 
   GXS.add({ id: 'ed-teach', name: 'First turn tip', ask: 'Does one short tip show once?', when: ready,
@@ -26,7 +26,7 @@
     checks: [{ kind: 'fn', name: 'tip shows', fn: function () { return !!document.querySelector('.gxh-bub') || 'no tip'; } },
       { kind: 'tap', sel: '.gxh-ok', name: 'Got it', state: function () { return !!document.querySelector('.gxh-bub'); }, expect: function (a, b) { return a && !b || 'still there'; } }] });
 
-  GXS.add({ id: 'ed-place', name: 'Play a card to the Hearth row', ask: 'Tap a card, then the glowing Hearth space.', when: ready,
+  GXS.add({ id: 'ed-place', name: 'Play a card to the Any row', ask: 'Tap a card, then the glowing Any-row space.', when: ready,
     setup: function () { base({ hand: [N(3, 'blue')], rows: [[], [], [N(4, 'red')]] }); },
     checks: [{ kind: 'play', name: 'card lands in the row', snap: function () { return G().rows[2].cards.length; },
       steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return b === a + 1 || 'row ' + a + ' -> ' + b; } }] });
@@ -36,15 +36,15 @@
     checks: [{ kind: 'play', name: 'row unchanged, reason shown', snap: function () { return { n: G().rows[0].cards.length, warn: !!document.querySelector('.line.warn'), bad: document.querySelectorAll('.bad').length }; },
       steps: [{ sel: '[data-hand]' }, { sel: '[data-row="0"]' }], idle: idle, verify: function (a, b) { return (b.n === a.n && b.warn && b.bad > 0) || JSON.stringify([a, b]); } }] });
 
-  GXS.add({ id: 'ed-wake', name: 'Wake an Eternal', ask: 'Fill the row, then pick who wakes.', when: ready,
+  GXS.add({ id: 'ed-wake', name: 'Wake a Sleeper', ask: 'Fill the row, then pick who wakes.', when: ready,
     setup: function () { base({ hand: [N(6, 'green'), N(1, 'yellow')], rows: [[], [], [N(2, 'red'), N(4, 'blue')]] }); },
-    checks: [{ kind: 'play', name: 'Eternal wakes, 8 cards come', snap: function () { return { w: G().woke.length, d: G().seats[0].deck.length + G().seats[0].hand.length }; },
+    checks: [{ kind: 'play', name: 'Sleeper wakes, 8 cards come', snap: function () { return { w: G().woke.length, d: G().seats[0].deck.length + G().seats[0].hand.length }; },
       steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }, { sel: '.eternal.sleep.tgt' }], idle: idle,
       verify: function (a, b) { return (b.w === 1 && b.d >= a.d + 7) || JSON.stringify([a, b]); } }] });
 
-  GXS.add({ id: 'ed-gem', name: 'Make a Gem', ask: 'Pick the pair, tap Pair, then the Eternal.', when: ready,
+  GXS.add({ id: 'ed-gem', name: 'Make a Gem', ask: 'Pick the pair, tap Pair, then the Sleeper.', when: ready,
     setup: function () { base({ hand: [N(7, 'blue'), N(7, 'yellow'), N(2, 'green')], f: function (g) { g.woke = [{ id: 'mirror', gem: null, by: 1 }, { id: 'coil', gem: null, by: 2 }]; g.rows[2].et = ['maze']; } }); },
-    checks: [{ kind: 'visible', sel: '.eternal.woke.cursed', name: 'cursed Eternal' },
+    checks: [{ kind: 'visible', sel: '.eternal.woke.cursed', name: 'cursed Sleeper' },
       { kind: 'play', name: 'Gem covers a curse', snap: function () { return G().woke.filter(function (w) { return w.gem; }).length; },
       steps: [{ sel: '[data-hand]' }, { sel: function () { return document.querySelectorAll('[data-hand]')[1]; } }, { sel: '[data-rec="pair"].tgt' }, { sel: '.eternal.woke.tgt' }], idle: idle,
       verify: function (a, b) { return b === a + 1 || 'gems ' + a + ' -> ' + b; } }] });
@@ -54,7 +54,7 @@
     checks: [{ kind: 'play', name: 'River bonus', snap: function () { return G().bonus.length; },
       steps: [{ sel: '[data-hand]' }, { sel: '.slot.rs.tgt' }], idle: idle, verify: function (a, b) { return b === a - 1 || 'bonus ' + a + ' -> ' + b; } }] });
 
-  // Stage C: Riddles. Each row has 3 card spaces before its Eternals; 5 green, 6 blue then a red 7 makes a Ladder (Hearth row).
+  // Stage C: Riddles. Each row has 3 card spaces before its Sleepers; 5 green, 6 blue then a red 7 makes a Ladder (Any row).
   GXS.add({ id: 'ed-riddle', name: 'Stage C Riddles', ask: 'Can you see the four Riddles and which one this card solves?', when: ready,
     setup: function () { base({ stage: 'C', hand: [N(7, 'red'), N(2, 'blue')], rows: [[], [], [N(5, 'green'), N(6, 'blue')]], f: function (g) { g.puz.twins = 3; g.keys = 1; } }); EDUI.sel = [G().seats[0].hand[0].id]; EDUI.render(); },
     checks: [{ kind: 'visible', sel: '.rid', name: 'Riddles' }, { kind: 'visible', sel: '.rid.solved', name: 'a solved Riddle' }, { kind: 'visible', sel: '.rid.would', name: 'the Riddle this row solves' }, { kind: 'text', sel: '.line', re: /solves Ladder/i, name: 'hint on the line' }] });
@@ -90,7 +90,7 @@
   // Lessons (journey.js, shell GXST): the pointer ring sits on the exact target; tapping it through finishes the lesson; off-target taps are held
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var lsOk = function () { return ready() && window.EDJ && window.GXST; };
-  GXS.add({ id: 'ed-lesson', name: 'Lesson 1: play a card', ask: 'Follow the bubble: does the lesson end with a card on the Summit?', when: lsOk,
+  GXS.add({ id: 'ed-lesson', name: 'Lesson 1: play a card', ask: 'Follow the bubble: does the lesson end with a card on the Up row?', when: lsOk,
     setup: function () { EDJ.lessons(0); return wait(600); },
     checks: [{ kind: 'fn', name: 'pointer on a hand card, beside it', fn: function () { var r = document.querySelector('.edt-ring'), t = document.querySelector('.edt-tip'); if (!r || !r.dataset.hand) return 'no ring on a hand card'; var a = r.getBoundingClientRect(), b = t.getBoundingClientRect(); return (b.bottom <= a.top + 1 || b.top >= a.bottom - 1 || b.right <= a.left + 1 || b.left >= a.right - 1) || 'bubble covers the card'; } },
       { kind: 'play', name: 'river tap is held back', snap: function () { return G().river.length; }, steps: [{ sel: '.plaque.river' }], idle: idle, verify: function (a, b) { return b === a || 'river changed'; } },

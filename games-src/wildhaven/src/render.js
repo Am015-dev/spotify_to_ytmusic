@@ -120,13 +120,13 @@ var WHR = (function () {
   var BONNUM = { m5: '5', m10: '10', x3: '3', inc3: '3', rep2: '2', cp1: '1', card3: '3' };
   var BONORDER = ['x', 'm5', 'card', 'rep', 'worker'];
   // one bonus badge: round cream disc, icon (nested svg from IC) and optional small number; <title> gives the plain name
-  function bonusG(kind, cx, cy) {   // ONE style for every printed space: a 28-unit cream disc, one drop shadow, a 20-unit icon, no number
+  function bonusG(kind, cx, cy) {   // ONE style for every printed space: a 32-unit cream disc (32 px on a phone), one drop shadow, a 24-unit icon, no number
     var key = kind === 'lock' ? 'lock' : (BON[kind] || 'x'), g = upright(sv('g', { class: 'wh-bon wh-bon-' + kind }), cx, cy);
     var t = sv('title', {}); t.textContent = kind === 'lock' ? 'Locked: needs an upgraded Build card' : (BONN[kind] || kind); g.appendChild(t);
-    g.appendChild(sv('circle', { cx: cx, cy: cy + 1.6, r: 14, fill: 'rgba(30,20,8,.32)' }));
-    g.appendChild(sv('circle', { cx: cx, cy: cy, r: 14, fill: kind === 'lock' ? '#d8cfb8' : '#fbf4e2', stroke: '#5e4a22', 'stroke-width': 1.4 }));
+    g.appendChild(sv('circle', { cx: cx, cy: cy + 1.6, r: 16, fill: 'rgba(30,20,8,.32)' }));
+    g.appendChild(sv('circle', { cx: cx, cy: cy, r: 16, fill: kind === 'lock' ? '#d8cfb8' : '#fbf4e2', stroke: '#5e4a22', 'stroke-width': 1.4 }));
     var holder = sv('g', {});
-    holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + (cx - 10) + '" y="' + (cy - 10) + '" width="20" height="20" viewBox="0 0 24 24">');
+    holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + (cx - 12) + '" y="' + (cy - 12) + '" width="24" height="24" viewBox="0 0 24 24">');
     while (holder.firstChild) g.appendChild(holder.firstChild);
     return g;
   }
@@ -134,8 +134,8 @@ var WHR = (function () {
   function bonusLegend() {
     var box = el('div', 'wh-legend');
     BONORDER.forEach(function (k) {
-      var row = el('div', 'wh-lrow'), s = sv('svg', { viewBox: '0 0 30 30', width: 34, height: 34, 'aria-hidden': 'true', class: 'wh-lic' });
-      s.appendChild(bonusG(k, 15, 15)); row.appendChild(s);
+      var row = el('div', 'wh-lrow'), s = sv('svg', { viewBox: '0 0 34 35', width: 34, height: 34, 'aria-hidden': 'true', class: 'wh-lic' });
+      s.appendChild(bonusG(k, 17, 17)); row.appendChild(s);
       var tx = el('div', 'wh-ltx'); tx.appendChild(el('b', '', BONN[k] + ': ')); tx.appendChild(document.createTextNode(BONX[k])); row.appendChild(tx);
       box.appendChild(row);
     });

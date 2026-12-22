@@ -10,7 +10,7 @@ function planSide(){if(!G||G.phase!=='plan')return -1;const net=(typeof NET!=='u
 function humanTurn(){const k=sideToAct();return k>=0&&isHuman(k)&&(typeof NET==='undefined'||!NET.on||k===NET.mySide)}
 function refresh(){render();schedule()}
 function render(){if(typeof netTick==='function')netTick();try{hpMark()}catch(e){}
-  if(G&&G.winner&&UI.wonSnd!==G.seed){UI.wonSnd=G.seed;sfx('win');if(G.sortie!=null&&soloSide()===0&&G.winner==='P1'){const c=campaign();c.i=Math.max(c.i,Math.min(SORTIES.length,G.sortie+1));c.won++;saveCampaign(c)}if(typeof campDone==='function'&&campOn()){if(ANIM)setTimeout(campDone,2200);else campDone()}else if(ANIM)setTimeout(()=>{UI.stats=true;render()},2200)}
+  if(G&&G.winner&&UI.wonSnd!==G.seed){UI.wonSnd=G.seed;sfx('win');if(G.sortie!=null&&soloSide()===0&&G.winner==='P1'){const c=campaign();c.i=Math.max(c.i,Math.min(SORTIES.length,G.sortie+1));c.won++;saveCampaign(c)}if(typeof campDone==='function'&&campOn()){if(ANIM){const fin=()=>{if(typeof BF!=='undefined'&&BF.wave)setTimeout(fin,400);else campDone()};setTimeout(fin,2200)}else campDone()}else if(ANIM)setTimeout(()=>{UI.stats=true;render()},2200)}
   attackWatch();flowWatch();trackStats();if(V3.on)sync3D();else render2D();renderFlow();renderPrompt();renderShipCard();renderRoster();renderLog();renderModal();renderDock();renderCoach()}
 // ---- step bar ----
 function renderSteps(){renderRoad()}
@@ -68,8 +68,8 @@ function poseReport(s,m){const p=finalPose(s,B(s),m);const b=B(s);const bits=[];
 // the goal and the race, always on top of the dock: who has how many ships and how much hull + shields left
 function raceHTML(){if(!G||G.round<1||G.winner)return '';const me=soloSide();const k0=me>=0?me:0;
   const side=k=>{const a=G.ships.filter(s=>s.side===k&&s.alive);const h=a.reduce((x,s)=>x+Math.max(0,s.hull-hullDmg(s)),0),sh=a.reduce((x,s)=>x+s.sh,0);
-    return `<b>${me>=0?(k===me?'You':'Enemy'):esc(sideName(k))}</b> 🛩${a.length} <span class="h">♥${h}</span>${sh?` <span class="sh">◈${sh}</span>`:''}`};
-  return `<p class="race" title="Destroy every enemy ship. ♥ hull left · ◈ shields left (shields go first)" data-full="Destroy every enemy ship. 🛩 ships left · ♥ hull left · ◈ shields left (shields go first).">🎯 ${side(k0)} · ${side(1-k0)}</p>`}
+    return `<b>${me>=0?(k===me?'You':'Enemy'):esc(sideName(k))}</b> ${ICO['🛩']}${a.length} <span class="h">${tok('hull')}${h}</span>${sh?` <span class="sh">${tok('shield')}${sh}</span>`:''}`};
+  return `<p class="race" title="Destroy every enemy ship. Ships, hull and shields left (shields go first)" data-full="Destroy every enemy ship. The numbers are ships, hull and shields left (shields go first).">${side(k0)} · ${side(1-k0)}</p>`}
 function renderPrompt(){const el=$('prompt');if(!el)return;if(!G){el.innerHTML='';return}
   if(G.winner){el.innerHTML=`<h2>${esc(winLine())}</h2><div class="acts"><button class="btn primary" data-a="stats">Debrief</button>${nextSortieBtn()}<button class="btn" data-a="new">New battle</button></div>`;return}
   if(sumPending()){el.innerHTML=raceHTML()+summaryHTML();return}
@@ -109,7 +109,11 @@ function matPick(x,y){if(!G||G.phase!=='ask'||!G.q||!humanTurn())return;let best
 // when WebGL is on, rendered 3D dice replace the drawing (see makePortraits in three3d.js)
 const D8SYM=(()=>{const star=(n,r0,r1)=>{let d='';for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2-Math.PI/2,r=i%2?r1:r0;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(3)+' '+(Math.sin(a)*r).toFixed(3)}return d+'Z'};
   const circ=(r,rev)=>`M${r} 0A${r} ${r} 0 1 ${rev?0:1} ${-r} 0A${r} ${r} 0 1 ${rev?0:1} ${r} 0Z`;
-  return {hit:star(8,1,.42),crit:star(4,1,.3)+circ(.22,1),focus:circ(.9)+circ(.52,1)+circ(.26),evade:'M0 -1Q.12 -.12 1 0Q.12 .12 0 1Q-.12 .12 -1 0Q-.12 -.12 0 -1Z',blank:''}})();
+  return {hit:star(8,1,.42),crit:star(4,1,.3)+circ(.22,1),focus:'M-1.1 0Q0 -1.05 1.1 0Q0 1.05 -1.1 0Z'+circ(.42,1)+circ(.2),evade:[0,120,240].map(a=>{const p=(r,t)=>{t=(t+a)*Math.PI/180;return (Math.cos(t)*r).toFixed(3)+' '+(Math.sin(t)*r).toFixed(3)};return 'M'+p(.12,-30)+'Q'+p(1.15,-5)+' '+p(1.15,75)+'Q'+p(.72,25)+' '+p(.12,90)+'Z'}).join(''),blank:''}})();
+// the token family: the owner's painted icon in a plate whose shape and colour say what it is (focus blue circle, evade green diamond, lock red square,
+// stress red triangle, shield and hull in their own outline). The same chip is used on the board, cards, buttons, log lines and help.
+const TOKN={focus:'Focus',evade:'Evade',lock:'Target lock',stress:'Stress',shield:'Shields',hull:'Hull'};
+function tok(k){return `<i class="tok t-${k}" role="img" aria-label="${TOKN[k]}" title="${TOKN[k]}">${k==='stress'?'!':''}</i>`}
 function die(f,k){const c=k==='atk'?['#ff5a6c','#c21830','#7a0a18','#4a0510','#fff3ea']:['#5ff0a0','#1fa45a','#0c5a30','#06331a','#effff5'];const p=D8SYM[f]||'';const id='d'+k+f;
   const sym=p?`<g transform="translate(24 29) scale(8.2)"><path d="${p}" fill="rgba(0,0,0,.55)" fill-rule="evenodd" transform="translate(.09 .11)"/><path d="${p}" fill="${c[4]}" fill-rule="evenodd"/><path d="${p}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".08"/></g>`:'';
   return `<span class="die ${k} ${f}" aria-label="${f}"><svg class="d8" viewBox="0 0 48 52" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>`+
