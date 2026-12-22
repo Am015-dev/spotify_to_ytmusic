@@ -186,18 +186,20 @@ function goalShow(again) {   // again = opened from the Goals button during a sc
   if (!G || !again && (UI.mode === 'coach' || G.seats[0].done > 0 || UI.fast) || /[?&](scn|fast)=/.test(location.search)) return;   // scenario and fast test states start straight on the board
   var e = $('#goal'); if (!e) { e = document.createElement('div'); e.id = 'goal'; $('#board').appendChild(e); }
   var riv = G.np > 1 ? G.seats.filter(function (s, i) { return i !== 0; }).map(function (s) { return s.name; }).join(' and ') : '';
+  var aim = UI.mode === 'camp' && UI.camp ? UI.camp.goal.text + (UI.camp.twist && UI.camp.twist.text ? ' ' + UI.camp.twist.text : '') : riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.';
   if (G.cards) {   // cards on the table, as at the start of the real game: the five of this game, or the one that scores everybody
     var one = cset('bear') === 'f' || cset('bear') === 'i', li = function (a, t, r) { return '<li>' + patSvg(a) + '<span><b>' + esc(t) + '</b> ' + esc(r) + '</span></li>'; };
     e.innerHTML = '<div class="gcard drawn" role="dialog" aria-label="Cards of this game"><h2>' + (G.scen ? 'Scenario ' + G.scen : one ? 'One card for all animals' : 'The cards of this game') + '</h2>' +
-      (G.scen ? scenHTML(WM.scenCheck(G, 0)) : '<p class="g1">' + esc(riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.') + '</p>') +
-      '<ul>' + (one ? li('bear', cinfo('bear').title + ':', cinfo('bear').rule) : WM.ANI.map(function (a) { return li(a, WM.ANI_NAME[a] + ':', cinfo(a).rule); }).join('')) + '</ul><button type="button" class="big" id="goalGo">' + (again ? 'Close' : 'Start') + '</button></div>';
-  } else e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>Goal</h2><p class="g1">' + esc(riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.') + '</p><ul>' +
+      (G.scen ? scenHTML(WM.scenCheck(G, 0)) : '<p class="g1">' + esc(aim) + '</p>') +
+      '<ul>' + (one ? li('bear', cinfo('bear').title + ':', cinfo('bear').rule) : WM.ANI.map(function (a) { return li(a, WM.ANI_NAME[a] + ':', pvSetA(a) && a !== 'fox' ? cinfo(a).rule.replace(/\.$/, '') + ': ' + PV_TABLE[a] + '.' : cinfo(a).rule); }).join('')) + '</ul><button type="button" class="big" id="goalGo">' + (again ? 'Close' : 'Start') + '</button></div>';
+  } else e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>Goal</h2><p class="g1">' + esc(aim) + '</p><ul>' +
     '<li>' + mkTok('bear') + '<span><b>Animals</b> score in patterns.</span></li>' +
     '<li><svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="' + poly(0, 0, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT.forest + '" stroke="' + TER_BAND.forest + '" stroke-width="2"/></svg><span><b>Land</b> scores when matching tiles join.</span></li>' +
     '<li>' + mkTok('acorn') + '<span><b>Acorns</b> are 1 point each.</span></li></ul><button type="button" class="big" id="goalGo">Start</button></div>';
-  e.hidden = false; document.documentElement.classList.add('wm-goal'); var tt = $('#toast'); if (tt) tt.classList.remove('on');
+  e.hidden = false; document.documentElement.classList.add('wm-goal'); try { GXH.phase(null); } catch (x) { }   // the first tip waits until this card is closed
+  var tt = $('#toast'); if (tt) tt.classList.remove('on');
 }
-document.addEventListener('pointerdown', function (ev) { var e = $('#goal'); if (!e || e.hidden) return; document.documentElement.classList.remove('wm-goal'); if (ev.target.closest && ev.target.closest('.gcard') && ev.target.id !== 'goalGo') return; e.hidden = true; if (ev.target.id === 'goalGo') goalShow.eat = Date.now() + 700; }, true);
+document.addEventListener('pointerdown', function (ev) { var e = $('#goal'); if (!e || e.hidden) return; document.documentElement.classList.remove('wm-goal'); if (ev.target.closest && ev.target.closest('.gcard') && ev.target.id !== 'goalGo') return; e.hidden = true; if (G) setTimeout(render, 0); if (ev.target.id === 'goalGo') goalShow.eat = Date.now() + 700; }, true);
 document.addEventListener('click', function (ev) { if (goalShow.eat && Date.now() < goalShow.eat) { goalShow.eat = 0; ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);   // Start closes the card and does nothing else (no tap on the tile under it)   // never blocks: any tap outside the card (or Start) closes it and still acts
 function hintsFlip() { UI.prefs.hints = hintsOn() ? 0 : 1; savePrefs(); sfx('tap'); if (G) render(); else hintsSync(); }
 
