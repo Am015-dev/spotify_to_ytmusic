@@ -866,3 +866,5 @@ html body .gxst-q.gxst-qfix{display:none}
 #strip .shead.four .tab{padding-left:5px;padding-right:5px;font-size:15px;min-width:0}
 .rfs{list-style:none;margin:10px 0;padding:0;display:flex;gap:6px}.rfs li{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #e2d1b6;border-radius:12px;padding:6px 4px;flex:1 1 0;min-width:0;max-width:96px;font-size:14px}
 .rfs li.on{background:#dff0d6;border-color:#6f9143}.rfs i{font-style:normal;font-weight:700}.rfs .dot{width:38px;height:42px}
+.acard.ekc{background:#e3f6f3!important;border-top:5px solid #2b9a8f!important}
+.track.ek{display:flex;align-items:center;justify-content:center;gap:3px;font-size:15px;white-space:nowrap}.track.ek .slot i{color:#2b9a8f}

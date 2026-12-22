@@ -6,10 +6,10 @@ Things and rules: how many are in with the published number and function. A box 
 |---|---|---|---|---|---|---|---|---|
 | sunglaze | The base game | 14 of 16 | 35 of 38 | 0 | 5 | 0 | 0 | incomplete |
 | sunglaze | Prism tiles (wild tiles promo) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
-| sunglaze | The two odd kilns and doubling chips | 3 of 3 | 6 of 7 | 1 | 0 | 0 | 0 | incomplete |
+| sunglaze | The two odd kilns and doubling chips | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
 | sunglaze | Glass-frame boards | 4 of 5 | 8 of 8 | 0 | 1 | 0 | 0 | incomplete |
-| sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
-| sunglaze | Two festival kilns (promo set) | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| sunglaze | Five gold kilns (from a later special edition of the base game) | 6 of 6 | 6 of 8 | 0 | 0 | 0 | 2 | incomplete |
+| sunglaze | Two festival kilns (promo set) | 2 of 2 | 5 of 6 | 0 | 0 | 0 | 1 | incomplete |
 | sunglaze | Cosmetic extras | 0 of 2 | 0 of 1 | 0 | 1 | 2 | 0 | not started |
 | rampart-and-vine | The base box | 33 of 42 | 33 of 36 | 5 | 5 | 2 | 0 | incomplete |
 | rampart-and-vine | River (first set) | 4 of 5 | 3 of 7 | 4 | 0 | 0 | 1 | incomplete |
@@ -130,9 +130,9 @@ Things and rules: how many are in with the published number and function. A box 
 | meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
 | meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 4 of 5 | 0 | 2 | 1 | 0 | incomplete |
-| meadowfold | Refuge tiles (module) | 5 of 5 | 12 of 16 | 2 | 2 | 0 | 0 | incomplete |
+| meadowfold | Refuge tiles (module) | 5 of 5 | 13 of 16 | 1 | 2 | 0 | 0 | incomplete |
 | meadowfold | New valleys, sides C and D (module) | 4 of 5 | 9 of 11 | 0 | 2 | 1 | 0 | incomplete |
-| meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
+| meadowfold | Echo cards (module) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
 | meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | doorkick-dungeon | The base box | 15 of 15 | 214 of 218 | 4 | 0 | 0 | 0 | incomplete |
 | doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 0 | 10 | 4 | 0 | incomplete |
