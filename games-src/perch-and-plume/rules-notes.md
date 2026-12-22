@@ -20,8 +20,7 @@ A bird-collecting engine-building card game for 1-5 players (solo against an aut
 - Final score: bird points + bonus cards + round goals + 1 per egg + 1 per cached food + 1 per tucked card. Tie: most leftover food.
 
 ## Guessed / simplified (say so to the owner)
-- Roster: 170 original birds: 120 built from 40 species types and 50 more, one species each (`gen-data.py`); costs 1-3 food, points 0-9, egg limits 1-6, wing sizes,
-  nests (bowl, cavity, ground, platform, star = any). Powers come from 41 kinds; every card is our own design, not a copy of a published card.
+- Roster: 170 birds (`gen-data.py`), names and pictures our own; what the cards do and cost is counted below against the published deck.
 - Goals: 8 double-sided tiles (16 goals); both goal boards (race, or 1 point per item up to 5) in the quick-game options.
 - Bonus cards: 26 original ones with tiered or per-bird scoring.
 - Rival Flock (solo), the original solo structure (F1, 20 Nov 2026): 10 action cards (+1 expert card on hard), 4 round sections each,
@@ -29,7 +28,7 @@ A bird-collecting engine-building card game for 1-5 players (solo against an aut
   highest tray bird that fits its bonus card (face up) or a hidden deck bird; draw = discard the whole tray, keep a hidden bird; food =
   first face of the card's key found in the feeder, remove every die of it; eggs = 1 point each; goal count = base value + cubes
   (birds-in-a-row goal capped at 5); a pink icon fires all your pink powers; hidden birds 3/4/5 points (easy/normal/hard); its bonus card
-  scores nothing; tie = it has 2 leftover food. Card faces and base values are this game's own (tuned so a mixed newcomer wins ~half on Easy).
+  scores nothing; tie = it has 2 leftover food. Base values follow the published table; card faces are this game's own (without extra goal cubes, except the expert card).
 - Brown powers are optional: the game asks when a power also helps others (everyone gains/draws); others fire by themselves.
 - Payment and egg sources are chosen by the player at the confirm step: "Pay with" lists the food payments (the first is preselected), "Egg from" lists the own birds holding eggs (the default takes from the fullest nests). The engine accepts both as given.
 
@@ -49,7 +48,114 @@ Sources (read only, nothing copied): the extracted text of the official base rul
 | row yields per column | shown only in the player-mat art (forest 1,1,2,2,3,3; grassland 2,2,3,3,4,4; wetland 1,1,2,2,3,3, bonus on the 2nd/4th/6th space) | same, from the mat as remembered; not stated in the text |
 | roster | 170 birds, 26 bonus cards; costs up to 3 food; points 0-9; egg limits 0-6 | 120 birds and 18 bonus cards (the brief's size); costs 1-3; points 0-9; egg limits 1-6; power colours brown / white / pink and their trigger timing match |
 
-## Gate A, 22 Dec 2026: published / before / now
+## The deck counted, 22 Dec 2026 (second pass): published / before / now
+Sources: a players' card table linked from the publisher's fan page (170 base cards; its 10 starter-pack cards are marked there and left out) and the rulebook appendix, which lists every
+power with its cards. The two agree on the 170. `tests/deck-mix.js` keeps the count. Each of our birds carries the line of one published card (habitats, food, points, nest, eggs,
+power); the name, picture and exact wing width (inside the same size class: 30, 50, 65, 75, 100 cm) are ours. The match was made by size, home, food and nest, so the pictures still fit.
+
+| kind of power | published | ours before | ours now |
+|---|---|---|---|
+| no power (`none`) | 6 | 8 | 6 |
+| all draw 1 from the deck (`allDraw`) | 4 | 1 | 4 |
+| all gain 1 food (`allFood`) | 5 | 2 | 5 |
+| all lay 1 on a nest type, you 1 more on another bird (`layAll`) | 3 | 4 | 3 |
+| store 1 seed (`cacheS`) | 5 | 6 | 5 |
+| seed from the feeder, keep it or store it (`cacheF`) | 6 | 2 | 6 |
+| egg from another bird for food (`eggFood`) | 5 | 5 | 5 |
+| any egg for 2 cards (`trade`) | 2 | 1 | 2 |
+| pay a food, tuck 2 from the deck (`payTuck`) | 5 | 3 | 5 |
+| draw 1 (tray or deck) (`draw1`) | 1 | 6 | 1 |
+| draw, discard 1 at the end of the turn (`sift`) | 7 | 4 | 7 |
+| all take 1 die, you say who starts (`share`) | 2 | 3 | 2 |
+| food from the supply (`gainS`) | 4 | 1 | 4 |
+| food from the feeder (one or a choice of two) (`gainF`) | 4 | 14 | 4 |
+| move the last bird of a row (`roam`) | 8 | 4 | 8 |
+| lay 1 on any bird (`layAny`) | 4 | 4 | 4 |
+| lay 1 on this bird (`laySelf`) | 3 | 10 | 3 |
+| peek at the deck, tuck if small enough (`hunt`) | 10 | 7 | 10 |
+| roll the dice outside the feeder, store (`huntDie`) | 12 | 9 | 12 |
+| fewest birds in a habitat gain (`fewest`) | 3 | 4 | 3 |
+| repeat a power in the row (or a hunt only) (`echo`) | 3 | 2 | 3 |
+| trade 1 food (`swap`) | 1 | 2 | 1 |
+| tuck from hand, draw 1 (`tuckDraw`) | 9 | 9 | 9 |
+| tuck from hand, lay 1 here (`tuckEgg`) | 6 | 4 | 6 |
+| tuck from hand, gain food (one or a choice of two) (`tuckFood`) | 4 | 1 | 4 |
+| pink: a rival plays in a habitat, gain food (`pPlay`) | 2 | 0 | 2 |
+| pink: a rival plays in a habitat, tuck from hand (`pTuck`) | 1 | 3 | 1 |
+| pink: a rival gathers a rodent, store 1 (`pCache`) | 1 | 0 | 1 |
+| pink: a rival lays eggs, lay 1 on another nest of a type (`pEgg`) | 5 | 4 | 5 |
+| pink: a rival hunt succeeds, take 1 die (`pHunt`) | 3 | 2 | 3 |
+| draw 2 (`wDraw`) | 2 | 5 | 2 |
+| 2 bonus cards, keep 1 (`wBonus`) | 15 | 2 | 15 |
+| cards for all, you get 2 (`wFan`) | 1 | 0 | 1 |
+| gain 3 of a food (`wFood`) | 2 | 3 | 2 |
+| gain all of a food in the feeder (`wFeeder`) | 2 | 4 | 2 |
+| lay 1 on each nest of a type (`wLayNest`) | 4 | 1 | 4 |
+| play a second bird (a named row, or this row) (`wPlay`) | 10 | 2 | 10 |
+
+Invented by us and taken out, because the base game has no such card: pFood 3, flock 8, layNest 4, wLaySelf 1, mimic 4, fan 2, either 4, pickF 2.
+The differences inside a kind also went (for example "gain 1 from the feeder" was on 14 birds of every food, now on 4).
+Wrong before, right now: a drawn card may come from the tray; the egg for 2 cards may come from this bird too; the second egg of "all lay" goes on a different bird; "eats fish" counts only a
+printed fish, not an any-food space; "lay eggs" pinks lay on another bird of a nest type; the scoring steps of 16 bonus cards; the solo rival's goal counts by round.
+
+| count | published | ours now |
+|---|---|---|
+| colour brown | 116 | 116 |
+| colour white | 36 | 36 |
+| colour pink | 12 | 12 |
+| colour none | 6 | 6 |
+| habitats F | 40 | 40 |
+| habitats G | 31 | 31 |
+| habitats W | 45 | 45 |
+| habitats FG | 14 | 14 |
+| habitats FW | 2 | 2 |
+| habitats GW | 11 | 11 |
+| habitats FGW | 27 | 27 |
+| nest bowl | 38 | 38 |
+| nest cavity | 38 | 38 |
+| nest ground | 38 | 38 |
+| nest platform | 38 | 38 |
+| nest star | 16 | 16 |
+| nest none | 2 | 2 |
+| egg limit 0 | 2 | 2 |
+| egg limit 1 | 12 | 12 |
+| egg limit 2 | 64 | 64 |
+| egg limit 3 | 44 | 44 |
+| egg limit 4 | 31 | 31 |
+| egg limit 5 | 13 | 13 |
+| egg limit 6 | 4 | 4 |
+| points 0 | 6 | 6 |
+| points 1 | 12 | 12 |
+| points 2 | 20 | 20 |
+| points 3 | 33 | 33 |
+| points 4 | 33 | 33 |
+| points 5 | 34 | 34 |
+| points 6 | 12 | 12 |
+| points 7 | 7 | 7 |
+| points 8 | 8 | 8 |
+| points 9 | 5 | 5 |
+| food pieces 0 | 3 | 3 |
+| food pieces 1 | 50 | 50 |
+| food pieces 2 | 67 | 67 |
+| food pieces 3 | 50 | 50 |
+| food printed grub | 106 | 106 |
+| food printed seed | 75 | 75 |
+| food printed berry | 37 | 37 |
+| food printed fish | 30 | 30 |
+| food printed * | 28 | 28 |
+| food printed rodent | 25 | 25 |
+| wings cm to 30 | 60 | 60 |
+| wings cm over 65 | 57 | 57 |
+| wings cm under 50 | 97 | 97 |
+| wings cm under 75 | 119 | 119 |
+| wings cm under 100 | 133 | 133 |
+
+Bonus cards: 26 of 26 with the published condition and steps. Two of ours had no published twin ("stores food", "needs exactly 1 food") and became "at least 1 egg" and "hunting power".
+Name cards: colour 57 birds (published 58), plant 36 (body part 40), sky 21 (person 19), place 35 (geography 37); the word groups are ours. Goals: 16 on 8 tiles, same pairs.
+Ours: names, words, pictures, the solo rival's action cards. The published appendix text says "gain 2" for the "plays a bird in a habitat" food power, the card table says 1; we use 1.
+Not verified: the solo rival's real action cards. Known order difference: a row's trade is offered before the row's gain, the book has it after.
+
+## Gate A, 22 Dec 2026, first pass (replaced by the count above where they differ)
 Our cards are our own designs. We matched the published totals and kinds of effect; no published card list was copied, and we did not compare card by card.
 | | published | ours before | ours now | source kind |
 |---|---|---|---|---|
