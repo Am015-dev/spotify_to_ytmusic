@@ -1,6 +1,6 @@
 // ---------- game data. Numbers follow the 1st-edition game exactly; every name and text is original. ----------
 // Dial rows are speeds 0..5, columns: turn L, bank L, straight, bank R, turn R, K-turn. 0 = none, 1 white, 2 green, 3 red.
-const FACTIONS=[{n:'Free Compact',col:0},{n:'Iron Armada',col:1},{n:'Void Syndicate',col:2,ex:'syn'}];
+const FACTIONS=[{n:'Free Compact',col:0},{n:'Iron Armada',col:1}];
 const COLKEY=['w','w','g','r'];
 function dialFrom(rows){const out=[];const T=[['T',-1],['B',-1],['S',0],['B',1],['T',1],['K',0]];rows.forEach((r,sp)=>r.forEach((v,j)=>{if(v&&T[j])out.push({s:sp,t:T[j][0],d:T[j][1],c:['','w','g','r'][v]})}));return out}
 const SHIPS={
@@ -46,7 +46,7 @@ function buildDamageDeck(){const d=[];for(const k in DAMAGE)for(let i=0;i<DAMAGE
 const EXPS=[];// filled by exp.js
 function pilotCost(e){return PILOTS[e.p].pts+(e.u||[]).reduce((a,u)=>a+UPGRADES[u].pts,0)}
 function squadCost(sq){return sq.reduce((a,e)=>a+pilotCost(e),0)}
-function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&ex[SHIPS[P.ship].ex]))})}
+function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&ex[SHIPS[P.ship].ex]))})}
 function upgradesFor(pk,ex){const P=PILOTS[pk];return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return P.u.includes(U.slot)&&(!U.ex||(ex&&ex[U.ex]))&&(!U.only||U.only(P))})}
 // a random legal squadron up to the point limit (unique names only once)
 // unique cards: a pilot and a crew card of the same character share one name (uid) and can't both be fielded [#8]
@@ -61,6 +61,11 @@ const CORE_DUEL=[[{p:'kael',u:['u_plasma','u_tinker']}],[{p:'knife',u:[]},{p:'sl
 // the very first game a new player flies (bench-first.js): the core-set duel, one heavy fighter against two light fighters; no round limit (base rules: fight to destruction)
 const FIRST_GAME={sq:[[{p:'kael',u:['u_plasma']}],[{p:'knife',u:[]},{p:'nightjar',u:[]}]],ex:{}};
 function defaultSquad(f){return f===0?CORE_DUEL[0]:CORE_DUEL[1]}
+// the three core-set missions (names are ours). sq: default squadrons per faction; win: objective text per faction
+const MISSIONS={
+  escort:{n:'The Envoy',d:'Bring a shuttle across the mat. It only creeps forward.',win:['Get the envoy shuttle off the far edge.','Destroy the envoy shuttle.'],sq:{f0:[{p:'ember',u:[]}],f1:[{p:'drill',u:[]},{p:'drill',u:[]}]}},
+  drive:{n:'Broken Drive',d:'A crippled ship hides among rocks until its drive works again.',win:['Survive, then leave over either player\'s edge from round 5 on.','Destroy the disabled ship.'],sq:{f0:[{p:'kael',u:['u_will']}],f1:[{p:'nightjar',u:[]},{p:'knife',u:['u_dead']}]}},
+  relay:{n:'Silent Relay',d:'Raiders scan satellites and run home with the data.',win:['Destroy every raider before the data gets home.','Scan every satellite, then fly a carrier off your own edge.'],sq:{f0:[{p:'ember',u:['u_plasma','u_juke']}],f1:[{p:'onyx',u:['u_will']},{p:'slate',u:[]}]}}};
 const SIZES=[
   {k:'core',n:'Core duel',d:'1 heavy fighter vs 2 light fighters',squad:(f,ex)=>f===0?CORE_DUEL[0].map(e=>({p:e.p,u:e.u.slice()})):f===1?CORE_DUEL[1].map(e=>({p:e.p,u:[]})):randomSquad(f,36,ex,n=>rnd(n))},
   {k:'sk60',n:'Skirmish 60',d:'random 60-point squadrons',squad:(f,ex)=>randomSquad(f,60,ex,n=>rnd(n))},
@@ -72,5 +77,8 @@ var RULES_HTML=`<p>Each round has four steps. The step bar shows where you are.<
 <h3>3. Combat</h3><p>Ships shoot <b>highest pilot skill first</b>. Each may attack one enemy in its arc at range 1-3. Roll attack dice equal to the weapon value, +1 at range 1. The defender rolls agility dice. Add 1 at range 3 or past an asteroid. Focus turns focus results into hits or evades. A target lock lets you reroll. Each evade cancels a hit, hits before crits. Damage takes shields first, then hull. Crits are dealt face up with lasting effects.</p>
 <h3>4. End</h3><p>Unused focus and evade tokens are removed; target locks stay.</p>
 <p>Destroy every enemy ship to win. Tied pilot skill: the side with initiative goes first. Initiative goes to fewer squad points. On equal points, the second side has it.</p>
-<p><b>Kept simple:</b> asteroids go on fixed grid spots. Ships start in set spots facing the enemy. A barrel roll slides in five steps. A battle ends after 100 rounds. The computer picks the weakest move for a stressed ship.</p>
+<h3>Setting up</h3><p>Take turns placing six asteroids: anywhere beyond range 2 of the edges and range 1 of each other. Place your ships anywhere within range 1 of your edge, facing any way. Drag, turn, then Place. Auto-place does it for you.</p>
+<h3>Missions</h3><p><b>The Envoy:</b> the shuttle moves first each round: straight 2 or bank 1. A friend within range 1 may Protect it. It must leave over the far edge. Lost hunters are replaced. <b>Broken Drive:</b> one ship may only fly speed 1 and 2. From round 5 it may leave over either player's edge and win. <b>Silent Relay:</b> a raider on a satellite may scan it instead of shooting. When all are scanned, a carrier must leave over its own edge. A destroyed carrier loses its data. Lost defenders are replaced.</p>
+<p>In a mission only its own goal wins.</p>
+<p><b>Ours:</b> all names, texts, pictures and ship models. The size of a satellite and the exact start of the shuttle inside range 1 are our reading. A battle without a winner stops after 100 rounds.</p>
 <p><b>Controls:</b> drag to orbit. Right-drag or two fingers to pan. Wheel or pinch to zoom. T for top-down, Enter for the lit button. 1-9 pick listed choices, S skips.</p>`;

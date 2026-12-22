@@ -48,7 +48,7 @@ function frame(pts,margin){if(!pts.length||typeof V3==='undefined'||!V3.on||!V3.
   for(let i=0;i<10;i++){placeCam();cam.updateMatrixWorld();let m=0;for(const p of pts){const q=p.clone().project(cam);m=Math.max(m,Math.abs(q.x),Math.abs(q.y))}if(!m)break;const k=(m+ (margin/ext)*.5)/.86;C.dist*=Math.pow(k,.9);if(Math.abs(k-1)<.02)break}
   C.dist=Math.max(36,Math.min(V3.fitDist||122,C.dist));PHN.clamp();ease(from)}
 function actingShip(){if(!G||G.winner)return null;if(PHN.pop&&PHN.pop.id&&ship(PHN.pop.id)&&PHN.pop.kind!=='atk')return ship(PHN.pop.id);
-  if(G.phase==='plan'){const ps=planSide();const my=alive().filter(s=>s.side===ps);return ps>=0?((UI.sel&&my.find(s=>s.id===UI.sel))||my.find(s=>UI.draft[s.id]==null)||my[0]):null}
+  if(G.phase==='plan'){const ps=planSide();const my=planShips(ps);return ps>=0?((UI.sel&&my.find(s=>s.id===UI.sel))||my.find(s=>UI.draft[s.id]==null)||my[0]):null}
   return G.cur&&ship(G.cur)||null}
 function focusPts(){const s=actingShip();if(!s)return [];const pts=[];const around=(x,y,r)=>{for(const [dx,dy] of [[-r,-r],[r,-r],[r,r],[-r,r]])pts.push(W(x+dx,y+dy,0))};const rb=B(s);around(s.x,s.y,rb*1.4);
   try{if(G.phase==='plan'&&planSide()>=0&&s.side===planSide()){const pk=UI.draft[s.id];dialOf(s).forEach((m,i)=>{if(pk!=null?i!==pk:m.s>3)return;const p=finalPose(s,rb,m);around(p.x,p.y,rb*.9)})}
@@ -76,7 +76,7 @@ PHN.openPop=function(kind,id){PHN.pop={kind,id};PHN.popSig=sigNow();if(typeof sf
 PHN.closePop=function(){if(!PHN.pop)return;PHN.pop=null;if(typeof V3!=='undefined')UI.hoverDial=null;render()};
 // ---- pop-ups (live in the dock zone: under the board in portrait, in the right rail in landscape; they never cover the mat) ----
 const COLSX=[['T',-1,'↰'],['B',-1,'↖'],['S',0,'↑'],['B',1,'↗'],['T',1,'↱'],['K',0,KICO]];
-function dialPopHTML(s){const d=dialOf(s),sug=UI.hints?suggestDial(s):-1,pick=UI.draft[s.id];const my=alive().filter(x=>x.side===s.side);const idx=my.indexOf(s);
+function dialPopHTML(s){const d=dialOf(s),sug=UI.hints?suggestDial(s):-1,pick=UI.draft[s.id];const my=planShips(s.side);const idx=my.indexOf(s);
   let g='';for(let sp=5;sp>=1;sp--){const cells=COLSX.map(([t,dd,ic])=>{const i=d.findIndex(m=>m.s===sp&&m.t===t&&(m.d||0)===dd);if(i<0)return '<span class="pm-e"></span>';const m=exColor(s,d[i]);const bad=m.c==='r'&&s.stress;const om=offMat(s,d[i]),rk=rockHits(s,d[i]);
       return `<button class="mv pm ${m.c} ${pick===i?'on':''} ${sug===i?'sugg':''}" data-pd="${i}" ${bad?'disabled':''} aria-pressed="${pick===i}" aria-label="${mvWords(d[i])}, ${m.c==='r'?'red':m.c==='g'?'green':'white'}${sug===i?', recommended':''}${om?', leaves the mat: ship lost':rk?', asteroid danger':''}${bad?', blocked while stressed':''}">${rotIco(ic)}${sug===i?'<em class="rs">★</em>':''}${om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':''}</button>`}).join('');
     if(cells.includes('data-pd'))g+=`<span class="pm-sp">${sp}</span>${cells}`}
@@ -106,7 +106,7 @@ function infoPopHTML(s){const T=SHIPS[s.type],P=PILOTS[s.pilot];const hp=s.hull-
   ${s.ups.length?`<p class="small"><b>Upgrades:</b> ${s.ups.map(u=>`<span class="${u.gone?'gone':''}">${esc(UPGRADES[u.id].n)}</span>`).join(', ')}</p>`:''}</details></div>
   <div class="pp-f">${typeof V3!=='undefined'&&V3.on?`<button class="btn" data-ph="zoomto" data-id="${s.id}">${IC.focus} Zoom to it</button>`:''}<button class="btn primary" data-ph="x">Close</button></div>`}
 // ---- strip (planning): which ships still need a dial, recommended-for-all, lock ----
-function stripHTML(){const ps=planSide();const my=alive().filter(s=>s.side===ps);const nset=my.filter(s=>UI.draft[s.id]!=null).length,all=nset===my.length;const g=guided();
+function stripHTML(){const ps=planSide();const my=planShips(ps);const nset=my.filter(s=>UI.draft[s.id]!=null).length,all=nset===my.length;const g=guided();
   const chips=my.map(s=>{const i=UI.draft[s.id];const set=i!=null;const m=set?dialOf(s)[i]:null;return `<button class="ps-chip ${set?'set':'need'} ${UI.sel===s.id?'on':''}" data-ph="ship" data-id="${s.id}" aria-label="${esc(s.name)}: ${set?'dial set, '+mvWords(m):'needs a dial'}"><b>${esc(shortName(s))}</b><span>${set?'✓ '+esc(mvWords(m)):'needs a dial'}</span></button>`}).join('');
   return raceHTML()+`<p class="ps-t">${all?'All dials set. Lock them in.':g?`Tap ${my.length>1?'a ship':'your ship'} (on the board or below) to open its dial. A ghost shows where it would end.`:`Tap ${my.length>1?'a ship':'your ship'} to set its dial.`} <span class="muted">${all?'':`${my.length-nset} still need${my.length-nset>1?'':'s'} a maneuver.`}</span></p>
   <div class="ps-chips">${chips}</div><div class="ps-btns"><button class="btn" data-a="autodial">★ Recommended${my.length>1?' for all':''}</button><button class="btn primary" data-a="lock" ${all?'':'disabled'}>Lock in dials</button></div>`}
@@ -159,7 +159,7 @@ document.addEventListener('click',e=>{if(!PHN.on)return;const t=e.target.closest
     if(a==='ship'){const s=ship(t.dataset.id);if(s){UI.sel=s.id;PHN.openPop('dial',s.id)}return}
     if(a==='rec'){const s=PHN.pop&&ship(PHN.pop.id);if(!s)return;UI.draft[s.id]=suggestDial(s);a='set'}// one tap: pick the suggestion and move on to the next ship
 
-    if(a==='set'){const s=PHN.pop&&ship(PHN.pop.id);if(!s||UI.draft[s.id]==null)return;sfx('token');const my=alive().filter(x=>x.side===s.side);const nxt=my.find(x=>UI.draft[x.id]==null);PHN.pop=null;if(nxt){UI.sel=nxt.id;PHN.pop={kind:'dial',id:nxt.id};PHN.popSig=sigNow()}render();return}
+    if(a==='set'){const s=PHN.pop&&ship(PHN.pop.id);if(!s||UI.draft[s.id]==null)return;sfx('token');const my=planShips(s.side);const nxt=my.find(x=>UI.draft[x.id]==null);PHN.pop=null;if(nxt){UI.sel=nxt.id;PHN.pop={kind:'dial',id:nxt.id};PHN.popSig=sigNow()}render();return}
     if(a==='focus'){PHN.focus();return}if(a==='zin'){PHN.zoom(.72);return}if(a==='zout'){PHN.zoom(1.38);return}if(a==='fit'){PHN.focus(false);return}
     if(a==='zoomto'){const s=ship(t.dataset.id);if(s){PHN.focusOn=true;PHN.fkey=fkey();frame([W(s.x,s.y,0),W(s.x+fwd(s.h).x*RANGE,s.y+fwd(s.h).y*RANGE,0)],8);syncCtl();PHN.closePop()}return}
     if(a==='briefok'){PHN.briefSeen=G.seed;render();return}return}
