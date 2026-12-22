@@ -90,7 +90,7 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | The base game | 45 of 46 | 87 of 88 | 1 | 1 | 0 | 0 | incomplete |
 | gloamwar | The old oak (small set) | 2 of 2 | 5 of 6 | 0 | 0 | 1 | 0 | incomplete |
 | gloamwar | Keepers of the lamps | 14 of 14 | 25 of 26 | 1 | 0 | 0 | 0 | incomplete |
-| gloamwar | The hidden peoples | 0 of 14 | 0 of 17 | 0 | 0 | 30 | 1 | not started |
+| gloamwar | The hidden peoples | 11 of 14 | 13 of 17 | 6 | 0 | 0 | 1 | incomplete |
 | gloamwar | Straight to the Furnace (joke cards) | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
 | gloamwar | The fallen smithy | 5 of 6 | 8 of 10 | 1 | 0 | 2 | 0 | incomplete |
 | gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
@@ -243,11 +243,11 @@ Things and rules: how many are in with the published number and function. A box 
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 164 of 165 | 0 | 6 | 0 | 0 | incomplete |
-| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
-| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
+| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 4 | 3 | 0 | not started |
+| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 25 | 22 | 0 | not started |
 | wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
-| wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
-| wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 5 | 0 | 0 | not started |
+| wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | The base game | 14 of 15 | 46 of 47 | 0 | 2 | 0 | 0 | incomplete |
 | wildmark | Rare Visitors (small card pack) | 1 of 3 | 3 of 4 | 1 | 0 | 0 | 2 | incomplete |
@@ -263,7 +263,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Large ship: frigate | 0 of 13 | 0 of 4 | 0 | 0 | 15 | 2 | not started |
 | nebula-aces | Wave 4 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Compact aces pack | 8 of 10 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 5 | 0 of 12 | 0 of 2 | 0 | 0 | 13 | 1 | not started |
+| nebula-aces | Wave 5 | 10 of 12 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 6 | 0 of 22 | 0 of 3 | 0 | 0 | 24 | 1 | not started |
 | nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
 | nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |

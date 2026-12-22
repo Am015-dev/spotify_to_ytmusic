@@ -229,21 +229,21 @@
     { "rule": "Pilot skill from the card", "change": "a system sets skill 0 in Activation; latest effect wins", "kind": "exception", "state": "in", "test": "boxes-test.js u_lull", "source": "BOOK" }
    ] },
   { "id": "x9", "name": "Wave 5", "year": 2014, "switch": "off by default", "items": [
-    { "what": "New ship classes (model, stats): Drifter, Anvilhead", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Drifter", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Anvilhead", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 7, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New talent upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New torpedo upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 34, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New ship classes (model, stats): Drifter, Anvilhead", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Drifter", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Anvilhead", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 7, "ours": 7, "state": "in", "source": "LIST" },
+    { "what": "New talent upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New torpedo upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 34, "ours": 25, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Obstacles affect every ship", "change": "some cards ignore obstacles or shoot from on them", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Large ships block nothing", "change": "a modification lets a large ship obstruct", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "Obstacles affect every ship", "change": "some cards ignore obstacles or shoot from on them", "kind": "exception", "state": "in", "test": "boxes-test.js mirel, u_steady", "source": "LIST" },
+    { "rule": "Large ships block nothing", "change": "a modification lets a large ship obstruct", "kind": "exception", "state": "in", "test": "boxes-test.js m_bulk", "source": "LIST" }
    ] },
   { "id": "x10", "name": "Wave 6", "year": 2015, "switch": "off by default", "items": [
     { "what": "New ship classes (model, stats): Adder, Gnat, Reaver drone", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },

@@ -107,5 +107,23 @@ Clay One, Two, Three `c1 c2 c3` (Practice, Solo). The Old Wyrm `wyrm` (stage F).
 ## Other modes
 - M1 Practice (stage A): wake all nine. No Stars, no power cards, no Gem action, giving is free, rows close after lap 3. Bottom row: Clay One, Two, Three with 8 Drift cards each; waking one puts its Gem on a woken Sleeper of choice (none: it is lost). BOOK
 - M2 Solo: one person plays three seats, all hands open, 3 player set-up. First seat refills to 3, the others to 2. Each seat has two stones; a stone is a free draw of one card for that seat, at any time, once each. "Show hands" becomes "every seat draws one". In E all tasks are open and a draw from the task pile is a choice. In F the seats refill to 3 (lamp 4), one stone is a draw of 2, the other is for F7s. BOOK
-- M3 Solo story, five stages with growing seats and a 100 point sheet. BOOK
-- M4 Titles and achievements (personal gifts and limits, goals for all). BOOK
+- M3 Solo story (NOT BUILT): stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box. BOOK
+- M4 Titles and achievements (NOT BUILT): personal gifts and limits, goals for all, a tick sheet. BOOK
+
+### What M3 needs (read from the book, so nobody has to look again)
+- Every stage also needs all six Gems made and given to six Sleepers before it counts as won. Stones are used in the own turn only, before the refill; one use each per stage.
+- After a stage: 1 point per Star (at most 4), per Favor left (at most 2), per River Prism left on the pile or in a hand (at most 2); -1 for a lost try, a second loss gives 0 and goes on. Stars are also growth points; what is left of them after stage E counts up to 15. Stored cards count 2 points each (a Prism stored in C or D 3 or 2 more), at most 15 per seat. Sheet of 100; 60 is a success.
+- Fourth action, once per stage and seat: store one number card or Prism under the seat (all stored cards of a seat show the same number). A card stored in A or B opens one of three special gifts; one stored in E gives a Gem of its own.
+- Clay One: draw 1; grows to draw 2, draw from the Drift deck, give a card, play a card past all curses. Gifts: store on other seats; red is any colour in Gems; red is any number in Gems; four cards make any Gem.
+- Clay Two: draw 2; grows to give a card, give any number of cards, past all curses, take a River card, hand over a stone. Gifts: green 1 5 9 given without a Favor; two blue starting cards more; one blue stone more.
+- Clay Three: draw 2 from the Drift deck; grows to give a card, past all curses, discard the last card of a row, a hand card face down as a Prism (2 stones). Gifts: yellow past all curses; refill to 4 (2 stones); choose the Sleepers at set-up.
+- Stage B: the Brewmother place holds only her power card with a Key; free once the other three woke; used once in C to E, it also brings the Stage card Gem. Stage C Expert takes B Sleepers in place of E. Stage D: at 4 Keys without six Gems the Doorkeeper stops acting. Stage E: no start tasks, two tasks per seat, all nine Sleepers need Gems (six, three stored ones, hers).
+### What M4 needs
+- Gifts for one player: start with 8 Drift cards; power cards may go face down as Prisms; refill to 4; red is any colour and number in Gems; blue 2 4 6 8 may go face down as Prisms; green odd cards given without a Favor; yellow past all curses; giving without Favors. Limits: no Prisms on the rows; own powers do nothing; no Favors; refill to 2; no talking.
+- Goals: A one player wins four Stars, a 5th, all six; or win with two Stars taken out. B one player takes all Keys; top row without Prisms; all three 4th laps; Dusk Fair. C one player; Pro; silent; no stand-ins. D one player; no 8 or 9; four exact hits; every player their own colour. E Pro; no stones; all start tasks. Ticks for decks won, recipes, decks in one stage (3 to 5), hand size (4 to 9), stages by level.
+
+## Expansions and promos
+None with rules. Looked 22 Dec 2026: the publisher's product page and shared folder, three web searches, the designer's answer that no expansion is planned (FORUM). Sold extras change only the look: shiny pictures of the 24 Sleepers, wooden pieces, stickers.
+
+## Where a chapter could enter the Journey (not changed here)
+B after night 3, C after night 5, D after night 7, E and F after the last night; Dusk versions as repeat nights.
