@@ -60,7 +60,6 @@ var campHooks = {
   figure: function (who) { return WMF.src(who); }, me: function () { WMF.wear(bag()); return WMF.src('you'); },
   mark: function (on) { var f = on ? '#8a4f24' : '#d8ccb2'; return '<ellipse cx="12" cy="13.500" rx="6" ry="5" fill="' + f + '"/>' + [[4, 8.5], [9, 4], [15, 4], [20, 8.5]].map(function (q) { return '<ellipse cx="' + q[0] + '" cy="' + q[1] + '" rx="2.400" ry="3" fill="' + f + '"/>'; }).join(''); },
   levelSetup: campLevel, showReward: function () { return false; },
-  startLine: function (d) { return d.twist ? d.twist.text : ''; },
   beforeStop: function (d) { return (GXC.progress().ch[d.id] || {}).tries > 1 ? null : campTell(d.id, 'before'); },
   buttons: function () {
     var mk = function (t, f) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = t; b.addEventListener('click', f); return b; };
@@ -70,9 +69,9 @@ var campHooks = {
 function campTell(id, phase, how) { return null; }   // the acted scenes: journey-story.json on the shared stage
 // after the result page: what is said about it, then the map
 function campDone(g) {
-  var def = GXC.active(), m = campMetrics(g), won = campIsWon(g, def), rec = GXC.progress().ch[def.id] || {}, b = bag(), d = g.solo ? m.score - def.goal.value : m.margin;
-  b.cones += won && !rec.beaten ? 4 : 2; bagSave(b);
-  return Promise.resolve(won && rec.beaten ? null : campTell(def.id, won ? 'won' : 'lost', d >= 20 ? 'big' : d <= 5 && !g.solo ? 'close' : '')).catch(function (e) { console.error(e); }).then(function () { return GXC.finish(g); });
+  var def = GXC.active(), m = campMetrics(g), won = campIsWon(g, def), rec = GXC.progress().ch[def.id] || {}, again = rec.beaten && !rec.passed, b = bag(), d = g.solo ? m.score - def.goal.value : m.margin;
+  b.cones += won && !again ? 4 : 2; bagSave(b);
+  return Promise.resolve(won && again ? null : campTell(def.id, won ? 'won' : 'lost', d >= 20 ? 'big' : d <= 5 && !g.solo ? 'close' : '')).catch(function (e) { console.error(e); }).then(function () { return GXC.finish(g); });
 }
 function campInit() {
   if (!window.GXC || !window.CAMPAIGN) return;

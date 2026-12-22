@@ -34,7 +34,7 @@ var WM_PLACE = (function () {
   }
   var MIXES = [['meadow', 'forest', 'meadow', 'river', 'forest', 'meadow'], ['forest', 'marsh', 'forest', 'marsh', 'forest', 'river'], ['meadow', 'river', 'forest', 'meadow', 'marsh', 'river'], ['peak', 'peak', 'forest', 'peak', 'peak', 'forest']];
   var DRY = ['#d8cba9', '#cfd2c2', '#d3caad', '#a8a29c'], FAM = ['fox', 'bear', 'fox', 'elk', 'bear', 'elk', 'salmon', 'hawk', 'fox', 'bear', 'bear', 'bear', 'elk', 'hawk', 'salmon', 'fox', 'elk', 'salmon', 'hawk', 'bear'];
-  function won() { try { var P = GXC.progress().ch; return GXC.data().chapters.map(function (c) { return !!(P[c.id] && P[c.id].beaten); }); } catch (e) { return []; } }
+  function won() { try { var P = GXC.progress().ch; return GXC.data().chapters.map(function (c) { return !!(P[c.id] && P[c.id].beaten && !P[c.id].passed); }); } catch (e) { return []; } }
 
   function tiles(o, done) {   // the ground: rows of land tiles, far to near; returns ground and the list of things on it
     var R = o.R, w = Math.sqrt(3) * R, rh = 1.5 * R * .78, base = '', out = [], fam = {}, free = field(o), k = R / 64;
@@ -48,7 +48,7 @@ var WM_PLACE = (function () {
       if (t2 !== t) base += P([h[0], h[1], h[2], h[3]], c2) + L('M' + h[0].map(n1).join(' ') + 'L' + h[3].map(n1).join(' '), '#ffffff', 1.6 * k, ' opacity=".5"');
       base += L('M' + h[5].map(n1).join(' ') + 'L' + h[0].map(n1).join(' ') + 'L' + h[1].map(n1).join(' '), '#ffffff', 2 * k, ' opacity=".45"');
       var th = '', z = k * (.95 + rnd(i, j + 5) * .3);
-      if (clearTile && done[near] && live && !fam[near] && far < o.reach * .95 && t !== 'peak') { fam[near] = 1; var an = FAM[near]; th = token(an, x - 15 * k, y0 - 12 * k, 17 * k) + token(an, x + 17 * k, y0 + 2 * k, 17 * k); }
+      if (clearTile && done[near] && live && x > R * .8 && x < o.w - R * .8 && !fam[near] && far < o.reach * .95 && t !== 'peak') { fam[near] = 1; var an = FAM[near]; th = token(an, x - 15 * k, y0 - 12 * k, 17 * k) + token(an, x + 17 * k, y0 + 2 * k, 17 * k); }
       else if (t === 'river') th = free(x - 20 * k, y - 8 * k, x + 20 * k, y + 8 * k) ? wave(x - 6 * k, y - 8 * k, k, live) + wave(x + 9 * k, y + 9 * k, k, live) : '';
       else if (clearTile) th = t === 'forest' ? (reg === 0 || b > .5 ? tree(x - 17 * k, y0 + 2 * k, z, live) + pine(x + 17 * k, y0 + 12 * k, z, live) + pine(x + 8 * k, y0 - 16 * k, z * .85, live) : pine(x + 4 * k, y0 - 15 * k, z, live) + pine(x - 20 * k, y0 + 3 * k, z * 1.15, live) + pine(x + 20 * k, y0 + 14 * k, z, live)) : t === 'peak' ? peak(x, y0 + 16 * k, k * (.9 + b * .35), live, 1) : t === 'marsh' ? reeds(x - 12 * k, y0 + 4 * k, k, live) + E(x + 20 * k, y0 + 10 * k, 15 * k, 6 * k, live ? '#bfe3ee' : '#d5dad3') : live && b > .7 ? flowers(x, y0, 1.25 * k) : live || b > .35 ? wheat(x, y0 + 8 * k, k, live) : stump(x, y0 + 6 * k, k);
       else {   // beside the road: one small thing on the side that is free
