@@ -31,7 +31,7 @@ for stem, src in sorted(srcs.items()):
         im = im.convert('RGBA')
         bg = Image.new('RGBA', im.size, (26, 20, 14, 255))
         im = Image.alpha_composite(bg, im)
-    im = ImageOps.fit(im.convert('RGB'), (W, H), Image.LANCZOS, centering=(0.5, 0.5))
+    im = ImageOps.fit(im.convert('RGB'), (W, H), Image.LANCZOS, centering=(0.5, {'wildfire': 0.0, 'lantern': 0.2, 'inferno': 0.1, 'warrior': 0.1, 'thief': 0.1, 'poser': 0.1}.get(stem, 0.35)))   # heads and flames stay in the picture
     dst = os.path.join(OUT, stem + '.webp')
     im.save(dst, 'WEBP', quality=Q, method=6)
     keep.add(os.path.basename(dst))

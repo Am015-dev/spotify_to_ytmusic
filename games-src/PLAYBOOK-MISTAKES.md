@@ -7,6 +7,9 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | gloamwar/Basileia | "has improved but it misses the fun and the joy of the board game, very stiff and boring, not like a strategy game; the gameplay needs to improve a lot" | the table is accepted as better; 3.12 |
+| 22 Dec | doorkick-dungeon | "you miss several cards" (our expansion sets had 52 to 59 cards, the published ones about 112) | an expansion is done when its number and mix of cards match the published set; count and write the table before saying "included" |
+| 22 Dec | doorkick-dungeon | "I do not see in play many new cards, are you sure they are included?" (they were, behind switches that start off, with borrowed pictures) | new content is on by default, comes in the first turns, and looks new |
 | 22 Dec | crown-city-smash | "this type of story design is completely ugly, it should look more like a journey" (the shared chapter map: small dots on a dark page, a narrow strip on the laptop) | 3.9: no chapter map in any game; one new map screen, tried here first, then for all |
 | 22 Dec | sands-of-qamar | "djinns are not shown, market, bids not accessible, very staged and complex", "very unreadable left menu" (djinns and market already on 19 Dec) | redesign; 2.3b, 4.1b |
 | 22 Dec | shipwreck-isle | "planning and scenario confusing, confused what they can do and what they can't" | redesign; 3.1b |
@@ -119,6 +122,15 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     a weaker rival. No grinding: one pass through the journey earns everything. (Sunglaze sold up to 5 free points per game and dumber rivals.)
 3.11 Worth playing again: a choice of goals before the game, rivals with a style, one line on what decided it, the same deal again. No streaks,
     no daily tasks. ONE journey per game, not a story and a journey side by side.
+
+3.12 A strategy game is planning against somebody. Correct rules and a good table are not yet a game (Basileia, 22 Dec: 104 regions, no rule missing, boring).
+    - Never print the best move ("Best aim: play this card"): it turns the player into a clerk. Show the situation: what the rival threatens, what I could go
+      for (two or three plans with gain and risk), what it costs. The advice comes only when I ask for it.
+    - The rival is somebody: his dice and pieces lie open as on the real table, he has a plan I can read and spoil, he reacts to mine.
+    - The big moments are mine to play: I draw the tile, I roll the battle, I choose to press on or fall back, with the odds known before.
+    - A choice is real when at least two answers have a similar chance to win, and they lead to different games. Measure it by simulation.
+    - Every tap changes something on the table. A tap that only opens the next tap is cut.
+    - Offer a game that fits an evening on a sofa (30 to 40 minutes, both ways to win in reach from the first turn), the long one beside it.
 
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.

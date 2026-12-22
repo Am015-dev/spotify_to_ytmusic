@@ -137,7 +137,7 @@ const TUTORIAL=[
  {id:'hit',t:'Both wires are cut',p:'A hit cuts their wire. It also cuts your wire of the same value. A fully cut value gets a green check on the track.'},
  {id:'miss',t:'BUZZ: a miss',p:'A miss burns one step of the fuse. The crewmate puts a token before that wire. It shows the true number. Now everyone knows it.'},
  {id:'solo',t:'A solo cut',p:'Do you hold <b>all</b> the wires still left of a value? That means all four, or the last two. Then you may cut them yourself. No pointing needed. A solo cut never fails. Look for the solo button.'},
- {id:'know',t:'What we know',p:'The bulb button opens a table of what every wire could be. Use it whenever you are unsure.'}];
+ {id:'know',t:'What we know',p:'Work out each wire from the order and the tokens, and write it down with Notes. Stuck? The bulb works out one wire for you.'}];
 // how to play: in the order a player meets things
 const RULES_HTML=`
 <h3>The goal</h3><p>A villain has wired a bomb. Your crew of 2 to 5 defuses it <b>together</b>: you win when <b>every wire</b> on every stand is cut or revealed. You lose if the fuse burns down. You also lose if anyone points at a red wire. Or if the job's own special rule says so.</p>

@@ -39,6 +39,7 @@ const RULES_HTML=`
 </ul>
 <h3>Expansions</h3>
 <p>Each one is a switch in Quick game. Their cards carry a coloured letter. The rules follow the public rule sheets; many card numbers are our own.</p>
+<p>New cards come early. With a switch on, every hero starts with at least one new door card, and the first doors (two for each hero) hold new cards from every switched-on expansion. The same deal for you and the rivals. After that the deck is an ordinary shuffle.</p>
 <ul>
 <li><b>Orc</b> (O): when a curse hits you, you may lose a level instead, but not at level 1. Beat a monster alone by more than 10 and gain one extra level.</li>
 <li><b>Gnome</b> (S): when you fight alone, play one monster from your hand as an illusion and add its level. Your items starting with G or N give +1. Monsters take you for a Halfling. The Sniffer never catches you.</li>

@@ -79,9 +79,9 @@ function bigWhy(p,id){const c=cd(id);if(!c.big||c.steed)return null;return bigCo
 function newGame(mode,n){n=n||DEFN;const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);
   const ids=[];const C={};let k=0;for(const def of CARDS){if(def.x3&&!DEFEX[def.x3])continue;for(let c=0;c<(def.cp||1);c++){C[k]=def.k;ids.push(k++)}}
   if(typeof XCOPY!=='undefined')for(const e in XCOPY)if(DEFEX[e])for(const x of XCOPY[e]){if(Array.isArray(x)&&!DEFEX[x[1]])continue;C[k]=Array.isArray(x)?x[0]:x;ids.push(k++)}
-  G={v:2,gid:Date.now()%1e9,rng:seed,seed,mode,C,door:[],tr:[],dd:[],td:[],pl:[],turn:1,active:0,phase:'setup',cb:null,q:null,ops:[],then:null,log:[],winner:null,winText:'',ex:Object.assign({},DEFEX),kicked:null,fought:false,lastRoll:null,win:null};
-  for(const id of ids)(D(C[id]).d==='door'?G.door:G.tr).push(id);shuffle(G.door);shuffle(G.tr);
-  if(DEFEX.e){G.dunD=shuffle(DUNS.map(d=>d.k));G.dun=G.dunD.pop();lg(-1,`You start in ${DUN[G.dun].n}. ${DUN[G.dun].x}`)}
+  G={v:2,gid:Date.now()%1e9,rng:seed,seed,mode,C,door:[],tr:[],dd:[],td:[],pl:[],turn:1,active:0,phase:'setup',cb:null,q:null,ops:[],then:null,log:[],winner:null,winText:'',ex:Object.assign({},DEFEX),kicked:null,fought:false,lastRoll:null,win:null,xn:[],xd:[]};
+  for(const id of ids)(D(C[id]).d==='door'?G.door:G.tr).push(id);shuffle(G.door);shuffle(G.tr);stackNew(n);
+  if(DEFEX.e){G.dunD=shuffle(DUNS.map(d=>d.k));G.dun=G.dunD.pop();G.xd.push(G.dun);lg(-1,`You start in ${DUN[G.dun].n}. ${DUN[G.dun].x}`)}
   const names=UI.names||HERO_NAMES;
   for(let i=0;i<n;i++){const human=mode==='hot'?true:mode==='ai'?false:i===0;
     G.pl.push({i,nm:names[i]||('Hero '+(i+1)),sex:(UI.sexes&&UI.sexes[i])||(i%2?'f':'m'),lvl:1,hand:[],eq:[],race:[],cls:[],curse:[],half:null,sup:null,hire:null,human,lv:(LVMIX&&LVMIX[i])||UI.lvl||'normal',gone:false,dead:false,fresh:false,soldT:false,halfT:false,sexPen:false,st:{kills:0,helps:0,deaths:0,runs:0,cursed:0,levels:0}})}
@@ -95,6 +95,25 @@ function newGame(mode,n){n=n||DEFN;const seed=DEFSEED!=null?DEFSEED:Math.floor(M
   G.first=G.active;G.rv={};G.mom=[];lg(-1,solo?`You go first.`:`${P(G.active).nm} rolls highest and goes first.`);
   G.phase='setup';G.setupOrd=G.pl.map((_,j)=>(G.active+j)%n);G.setupI=0;
   UI.info=false;UI.menu=null;UI.fx=[];UI.sell=null;refresh()}
+// new cards come early (rules: Expansions). Decks are drawn with pop(): the top is the end of G.door; hero i gets the 4 cards at L-1-4i..L-4-4i. No switch on: return before any rnd(), so old seeds replay the same.
+function stackNew(n){const on=EXPS.map(e=>e.k).filter(k=>DEFEX[k]);if(!on.length)return;
+  const Q=G.door,L=Q.length,O=L-4*n,F=L-6*n,X=k=>cd(Q[k]).x3,PIC=id=>{const c=cd(id);return c.pic||c.k};
+  const rot=shuffle(on.slice());
+  for(let i=0;i<n;i++){const hand=[0,1,2,3].map(j=>L-1-4*i-j);if(hand.some(k=>X(k)))continue;
+    const r=rot[i%rot.length],bad=new Set(hand.flatMap(k=>[cd(Q[k]).k,PIC(Q[k])]));
+    let pool=[];for(let k=0;k<O;k++)if(X(k)===r)pool.push(k);
+    if(!pool.length)for(let k=0;k<O;k++)if(X(k))pool.push(k);
+    if(!pool.length)continue;
+    const good=pool.filter(k=>!bad.has(PIC(Q[k])));const from=good.length?good:pool;const c=from[rnd(from.length)],t=hand[rnd(4)];[Q[t],Q[c]]=[Q[c],Q[t]]}
+  // the first doors, right under the opening part: every switched-on expansion at least `need` times
+  const need=on.length<=2?2:1,cnt=x=>{let c=0;for(let k=F;k<O;k++)if(X(k)===x)c++;return c};
+  for(const e of on)while(cnt(e)<need){const fd=[];for(let k=F;k<O;k++)fd.push(k);
+    let outs=fd.filter(k=>!X(k));if(!outs.length)outs=fd.filter(k=>X(k)&&cnt(X(k))>need);
+    const deep=[];for(let k=0;k<F;k++)if(X(k)===e)deep.push(k);
+    if(!outs.length||!deep.length)break;
+    const o=outs[rnd(outs.length)],d=deep[rnd(deep.length)];[Q[o],Q[d]]=[Q[d],Q[o]]}}
+// a new card (one with an expansion mark) came into play: list it once in G.xn
+function inPlay(id){if(!cd(id).x3)return;G.xn=G.xn||[];if(!G.xn.includes(id))G.xn.push(id)}
 const HERO_NAMES=['Pip','Morwen','Grub','Tansy','Bodkin','Wrenna'];
 // ---- levels and victory [R §12] ----
 function gainLv(p,n,why,canWin){if(n<=0||p.dead)return 0;if(dn('kill')&&!canWin&&why!=='helping'){lg(p.i,`${DUN[G.dun].n}: levels only from killing monsters.`);return 0}const cap=canWin?R.WIN:R.WIN-1;const before=p.lvl;p.lvl=Math.max(before,Math.min(cap,p.lvl+n));const got=p.lvl-before;if(got>0){p.st.levels+=got;fx('lvl',p.i)}
@@ -211,7 +230,7 @@ function dunEffect(e){if(e==='treat')for(const o of alive()){if(!o.dead)drawTo(o
   if(e==='sex')for(const o of alive())o.sex=o.sex==='m'?'f':'m';
   if(e==='dwarf')for(const o of alive())if(isRace(o,'dwarf')&&gainLv(o,1,'being a Dwarf',false))lg(o.i,`${o.nm} goes up a level (Dwarf).`);
   for(const o of alive())revalidate(o)}
-function dunEnter(k){const was=G.dun;if(was){dunEffect(DUN[was].leave);G.dunX.push(was)}G.dun=k||null;fx('dungeon',k||'');
+function dunEnter(k){if(k){G.xd=G.xd||[];if(!G.xd.includes(k))G.xd.push(k)}const was=G.dun;if(was){dunEffect(DUN[was].leave);G.dunX.push(was)}G.dun=k||null;fx('dungeon',k||'');
   if(k){lg(-1,`New dungeon: ${DUN[k].n}. ${DUN[k].x}`);dunEffect(DUN[k].enter)}else{lg(-1,'You are out of the dungeon. No dungeon rule for now.');dunEffect('')}}
 function dunDraw(){if(!G.dunD.length){G.dunD=shuffle(G.dunX);G.dunX=[]}return G.dunD.pop()||null}
 function dunNext(){const k=dunDraw();if(k)dunEnter(k)}
@@ -355,7 +374,7 @@ function nextTurn(){const n=G.pl.length;let i=G.active;do{i=(i+1)%n}while(P(i).g
   if(G.turn>R.MAXTURN&&!G.winner){const b=alive().sort((a,b)=>b.lvl-a.lvl)[0];G.winner='P'+(b.i+1);G.winText=`Time's up: ${b.nm} leads at level ${b.lvl}.`}
   openWindow()}
 function kick(){const p=curPl();const id=drawOne('door');if(id==null){G.phase='after';return}takeKicked(p,id)}
-function takeKicked(p,id,res){const kv=res?'reaches into the discards':'kicks open the door';G.kicked=id;const c=cd(id);fx('door',id);
+function takeKicked(p,id,res){inPlay(id);const kv=res?'reaches into the discards':'kicks open the door';G.kicked=id;const c=cd(id);fx('door',id);
   if(c.t==='monster'){startCombat(p.i,id,'kick');return}
   if(c.sp==='portal'){discard(id);lg(p.i,`${p.nm} ${kv} and finds a portal: ${c.n}.`);queue(p,[['dun',c.pk],['rekick']],id);runOps();return}
   // a wild steed behind the door: fight it, or keep it [public rule sheet]
@@ -487,6 +506,7 @@ function doMove(m,seat){if(!G)return{success:false,error:'no game'};if(G.winner)
   if(n.act==='sell')return{success:false,error:'choose the items to sell (cards=id,id,...)'};
   const vm=validMoves(seat);const k=mvKey(n);
   if(!vm.some(x=>mvKey(x)===k))return{success:false,error:`not a legal move for seat ${seat} now (${G.phase}); legal: ${vm.slice(0,6).map(mvKey).join(', ')}`};
+  if(['play','phantom','trouble','join','equip'].includes(n.act)&&n.card!=null){inPlay(n.card);if(n.act==='play'&&cd(n.card).sp==='wander'&&typeof n.tgt==='number')inPlay(n.tgt)}
   apply(n,seat);return{success:true}}
 function norm(m){const o={act:String(m.act)};if(m.card!==undefined&&m.card!==''&&m.card!==null)o.card=+m.card;if(m.tgt!==undefined&&m.tgt!==''&&m.tgt!==null)o.tgt=isNaN(+m.tgt)?String(m.tgt):+m.tgt;if(m.opt!==undefined&&m.opt!==''&&m.opt!==null)o.opt=isNaN(+m.opt)?String(m.opt):+m.opt;
   if(m.cards!==undefined)o.cards=String(m.cards).split(',').filter(Boolean).map(Number);return o}

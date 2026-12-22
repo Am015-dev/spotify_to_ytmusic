@@ -28,7 +28,7 @@ const lsnLive=()=>!!window.__lessons&&!!G&&!!window.GXST&&!!GXST.active();
 function tutBtn(cls,sub){return `<button type="button" class="${cls} gxt-menu" data-lessons="1" data-help><b>Lessons</b>${sub===false?'':'<span>Learn by playing short games</span>'}</button>`}
 function tutOn(){return false}
 function tutOffer(){return false}
-function storyOpen(){if(typeof campOpen==='function')campOpen()}
+function storyOpen(){jyOpen()}
 function tutStart(){lsnOpen()}
 function lsnOpen(){try{GX.close()}catch(e){}BF.menu=false;lsnEnter();if(window.GXST)GXST.picker()}
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-lessons]');if(!b)return;e.preventDefault();e.stopPropagation();lsnOpen()},true);
