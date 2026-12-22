@@ -35,7 +35,7 @@ var TBSTORY={
     bidRes:'Take a road card and use its power every round. Or keep your card.',
     edict:'Halve every rival bid with Royal Audit?',
     herald:()=>'Place your Herald: +1 if you win there. '+tbThreat(),
-    place:()=>'Hide one card per region, highest total wins. '+tbThreat(),
+    place:()=>'One hidden card per region, highest wins. '+tbThreat(),
     clashOrder:()=>'Tap the regions in the order they fight. '+tbThreat(),
     location:()=>'You won. '+[0,1].map(i=>G.clash?G.clash.r*2+i:-1).filter(l=>l>=0).map(l=>LOCN[l]+' pays +'+tbPays(vs(),l)).join(', ')+'.',
     applause:'Pick your turn slot.',
@@ -56,4 +56,4 @@ function tbPays(s,l){const h=G.pl[s].herald===l;return DD.LOCS[l][2]+(h?1+G.pl.f
 function tbBest(s,r){return Math.max(tbPays(s,2*r),tbPays(s,2*r+1))}
 // what the strongest rival is after: his Herald is public, and a win there pays him; a very short phone has no room for it
 function tbThreat(){if(innerHeight<620)return '';const me=vs(),R=G.pl.filter(p=>p.seat!==me&&p.herald>=0&&!G.reg[p.herald>>1].done).sort((a,b)=>tbPays(b.seat,b.herald)-tbPays(a.seat,a.herald))[0];if(!R)return '';
-  const n=sideName(R.seat);return n+' wants '+LOCN[R.herald]+' for +'+tbPays(R.seat,R.herald)+'.'}
+  const n=sideName(R.seat);return n+' wants '+LOCN[R.herald]+': +'+tbPays(R.seat,R.herald)+'.'}
