@@ -5,7 +5,7 @@ Every picture Wickdeep shows has a stable slot name. Drop `<slot>.png` (or webp/
 build.py inlines every file in `art/own/` and it replaces the borrowed picture for that id; a missing slot keeps the current picture.
 Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the picture, props as rounded plaques, so keep faces in the middle.
 
-174 slots. Prompts: `games-src/next-wave/flow-2d/wickdeep/prompts-art*.json` (art bible: `ART-BIBLE.md`).
+185 slots. Prompts: `games-src/next-wave/flow-2d/wickdeep/prompts-art*.json` (art bible: `ART-BIBLE.md`).
 
 | Slot | Batch | Size (px) | Transparent | Shows | Where |
 |---|---:|---|---|---|---|
@@ -16,10 +16,10 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `boss-matron` | 1 | 256x256 | no | The boss Wax Matron: Mother of the tallow dead., huge and menacing | boss token on the board, boss intro |
 | `boss-unlit` | 1 | 256x256 | no | The boss The Unlit: The dark that ate the abbey., huge and menacing | boss token on the board, boss intro |
 | `desk-tavern` | 1 | 1376x768 | no | A tavern table seen from above, worn oak planks, candle wax, mugs at the far edges only | PC desk around the board (tavern) |
-| `hero-lamp` | 1 | 256x256 | no | The hero Lamplighter, healer: blessings and fire, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
-| `hero-ratter` | 1 | 256x256 | no | The hero Ratcatcher, quick knives, poison and pet ferrets, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
-| `hero-ringer` | 1 | 256x256 | no | The hero Bellringer, ranged: knockback and stuns, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
-| `hero-warden` | 1 | 256x256 | no | The hero Wickwarden, front line: shields and burning hits, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
+| `hero-lamp` | 1 | 256x256 | no | The hero Lamplighter, commander: sends friends, turns foes, heals, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
+| `hero-ratter` | 1 | 256x256 | no | The hero Ratcatcher, breaks and builds cover, poison, pet ferrets, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
+| `hero-ringer` | 1 | 256x256 | no | The hero Bellringer, ranged: throws the clapper, then hunts its carrier, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
+| `hero-warden` | 1 | 256x256 | no | The hero Wickwarden, front line: hauls foes in, hurts them with the shield, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
 | `map-parchment` | 1 | 512x512 | no | Old water-stained parchment with faint ink coastlines, seamless | campaign map paper |
 | `mon-bandit` | 1 | 256x256 | no | The monster Saltknife: A smuggler with a salt-crusted blade. | monster token on the board, monster info card |
 | `mon-crab` | 1 | 256x256 | no | The monster Brine Crab: Hard shell: shield 2. | monster token on the board, monster info card |
@@ -112,21 +112,21 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `bg-end-lose` | 5 | 1280x720 | no | Snuffed candles in a flooded crypt, a dropped lantern floating | result screen: lose |
 | `bg-end-win` | 5 | 1280x720 | no | Heroes raising lanterns in a sunrise-lit abbey hall, the dark retreating | result screen: win |
 | `ca-blazing` | 5 | 256x256 | no | Ability card art (fire cards): a hand wreathed in flame | painted picture on fire ability cards (replaces card picture "blazing") |
-| `ca-borrow` | 5 | 256x256 | no | Ability card art (melee cards): a heavy cudgel swung at a wax ghoul | painted picture on melee ability cards (replaces card picture "borrow") |
-| `ca-boulder` | 5 | 256x256 | no | Ability card art (earth cards): falling rocks from a cave roof | painted picture on earth ability cards (replaces card picture "boulder") |
-| `ca-boulderitem` | 5 | 256x256 | no | Ability card art (stn cards): a raised lantern driving back shadows | painted picture on stn ability cards (replaces card picture "boulderitem") |
-| `ca-buzzsaw` | 5 | 256x256 | no | Ability card art (melee cards): a duellist lunging with a thin blade | painted picture on melee ability cards (replaces card picture "buzzsaw") |
-| `ca-cloak` | 5 | 256x256 | no | Ability card art (dark cards): a cloak melting into darkness | painted picture on dark ability cards (replaces card picture "cloak") |
-| `ca-courage` | 5 | 256x256 | no | Ability card art (light cards): a raised lantern driving back shadows | painted picture on light ability cards (replaces card picture "courage") |
-| `ca-cudgel` | 5 | 256x256 | no | Ability card art (melee cards): a mace cracking a stone shield | painted picture on melee ability cards (replaces card picture "cudgel") |
-| `ca-dart` | 5 | 256x256 | no | Ability card art (ranged cards): an arrow loosed down a candlelit corridor | painted picture on ranged ability cards (replaces card picture "dart") |
-| `ca-dread` | 5 | 256x256 | no | Ability card art (dark cards): a figure vanishing in smoke | painted picture on dark ability cards (replaces card picture "dread") |
-| `ca-favor` | 5 | 256x256 | no | Ability card art (light cards): a blessing of warm light | painted picture on light ability cards (replaces card picture "favor") |
-| `ca-fizz` | 5 | 256x256 | no | Ability card art (poi cards): a green poison vial cracked open | painted picture on poi ability cards (replaces card picture "fizz") |
 | `desk-vault` | 5 | 1376x768 | no | A stone vault slab seen from above, cracks and candle wax at the edges only | PC desk around the board (vault) |
+| `item-i39` | 5 | 256x256 | yes | The item Saint’s Censer (body gear: Shuffle a bless card into your deck) | item icon in the shop, the hero sheet and loot |
 | `item-i40` | 5 | 256x256 | yes | The item Earth Charm (small gear: Make Earth strong) | item icon in the shop, the hero sheet and loot |
 | `item-i41` | 5 | 256x256 | yes | The item Frost Vial (small gear: Make Frost strong) | item icon in the shop, the hero sheet and loot |
 | `item-i42` | 5 | 256x256 | yes | The item Wind Whistle (small gear: Make Wind strong) | item icon in the shop, the hero sheet and loot |
+| `item-i43` | 5 | 256x256 | yes | The item Ember Flask (small gear: Heal 2 now. 3 charges) | item icon in the shop, the hero sheet and loot |
+| `item-i44` | 5 | 256x256 | yes | The item Chalk Ward (body gear: When hit: take no damage from it) | item icon in the shop, the hero sheet and loot |
+| `item-i45` | 5 | 256x256 | yes | The item Oiled Lantern (hand gear: +1 on your next attack. 3 charges) | item icon in the shop, the hero sheet and loot |
+| `item-i46` | 5 | 256x256 | yes | The item Rope and Hook (hand gear: Your next attack pulls 2) | item icon in the shop, the hero sheet and loot |
+| `item-i47` | 5 | 256x256 | yes | The item Magpie Gloves (hand gear: Take every coin within 2) | item icon in the shop, the hero sheet and loot |
+| `item-i48` | 5 | 256x256 | yes | The item Frog Boots (legs gear: Your next move is a jump) | item icon in the shop, the hero sheet and loot |
+| `item-i49` | 5 | 256x256 | yes | The item Salt Circle (small gear: Take all curse cards out of your deck) | item icon in the shop, the hero sheet and loot |
+| `item-i50` | 5 | 256x256 | yes | The item Wick Trimmer (small gear: Ready all your spent items) | item icon in the shop, the hero sheet and loot |
+| `item-i51` | 5 | 256x256 | yes | The item Bell Mask (head gear: Next attack draws two, best counts. 2 charges) | item icon in the shop, the hero sheet and loot |
+| `item-i52` | 5 | 256x256 | yes | The item Ferry Pole (two gear: Your next attack pushes 3) | item icon in the shop, the hero sheet and loot |
 | `map-node-boss` | 5 | 256x256 | yes | A black candle with a skull-shaped wax drip (a boss location pin) | campaign map location pin |
 | `map-node-done` | 5 | 256x256 | yes | A burnt-down candle stub with a ribbon (a finished location pin) | campaign map location pin |
 | `map-node-locked` | 5 | 256x256 | yes | An unlit candle with a small padlock (a locked location pin) | campaign map location pin |
@@ -134,6 +134,17 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `tile-rock-2` | 5 | 256x256 | yes | A pile of fallen rocks | board prop drawn on its hex (rounded plaque) |
 | `tile-rock-3` | 5 | 256x256 | yes | A broken stone pillar stump | board prop drawn on its hex (rounded plaque) |
 | `tile-rubble` | 5 | 256x256 | yes | Loose rubble and broken tiles (difficult ground) | board prop drawn on its hex (rounded plaque) |
+| `ca-borrow` | 6 | 256x256 | no | Ability card art (melee cards): a heavy cudgel swung at a wax ghoul | painted picture on melee ability cards (replaces card picture "borrow") |
+| `ca-boulder` | 6 | 256x256 | no | Ability card art (earth cards): falling rocks from a cave roof | painted picture on earth ability cards (replaces card picture "boulder") |
+| `ca-boulderitem` | 6 | 256x256 | no | Ability card art (stn cards): a raised lantern driving back shadows | painted picture on stn ability cards (replaces card picture "boulderitem") |
+| `ca-buzzsaw` | 6 | 256x256 | no | Ability card art (melee cards): a duellist lunging with a thin blade | painted picture on melee ability cards (replaces card picture "buzzsaw") |
+| `ca-cloak` | 6 | 256x256 | no | Ability card art (dark cards): a cloak melting into darkness | painted picture on dark ability cards (replaces card picture "cloak") |
+| `ca-courage` | 6 | 256x256 | no | Ability card art (light cards): a raised lantern driving back shadows | painted picture on light ability cards (replaces card picture "courage") |
+| `ca-cudgel` | 6 | 256x256 | no | Ability card art (melee cards): a mace cracking a stone shield | painted picture on melee ability cards (replaces card picture "cudgel") |
+| `ca-dart` | 6 | 256x256 | no | Ability card art (ranged cards): an arrow loosed down a candlelit corridor | painted picture on ranged ability cards (replaces card picture "dart") |
+| `ca-dread` | 6 | 256x256 | no | Ability card art (dark cards): a figure vanishing in smoke | painted picture on dark ability cards (replaces card picture "dread") |
+| `ca-favor` | 6 | 256x256 | no | Ability card art (light cards): a blessing of warm light | painted picture on light ability cards (replaces card picture "favor") |
+| `ca-fizz` | 6 | 256x256 | no | Ability card art (poi cards): a green poison vial cracked open | painted picture on poi ability cards (replaces card picture "fizz") |
 | `ca-flipflops` | 6 | 256x256 | no | Ability card art (move cards): quick boots on wet stone | painted picture on move ability cards (replaces card picture "flipflops") |
 | `ca-frosty` | 6 | 256x256 | no | Ability card art (ice cards): frost spreading over a font | painted picture on ice ability cards (replaces card picture "frosty") |
 | `ca-furious` | 6 | 256x256 | no | Ability card art (area cards): a ring of fire bursting across flagstones | painted picture on area ability cards (replaces card picture "furious") |
@@ -148,17 +159,17 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `ca-hugjuice` | 6 | 256x256 | no | Ability card art (heal cards): a healing draught glowing gold | painted picture on heal ability cards (replaces card picture "hugjuice") |
 | `ca-imp` | 6 | 256x256 | no | Ability card art (fire cards): wildfire licking up a tapestry | painted picture on fire ability cards (replaces card picture "imp") |
 | `ca-inferno` | 6 | 256x256 | no | Ability card art (area cards): a furious whirl of blades | painted picture on area ability cards (replaces card picture "inferno") |
-| `ca-jerkin` | 6 | 256x256 | no | Ability card art (shield cards): a big wall shield braced | painted picture on shield ability cards (replaces card picture "jerkin") |
-| `ca-kneecaps` | 6 | 256x256 | no | Ability card art (retal cards): spiked knee guards | painted picture on retal ability cards (replaces card picture "kneecaps") |
-| `ca-kneepads` | 6 | 256x256 | no | Ability card art (move cards): sandals splashing through a flooded hall | painted picture on move ability cards (replaces card picture "kneepads") |
-| `ca-l1` | 6 | 256x256 | no | Ability card art (light cards): a candle held high | painted picture on light ability cards (replaces card picture "l1") |
-| `ca-l5` | 6 | 256x256 | no | Ability card art (pers cards): a ring that turns back time | painted picture on pers ability cards (replaces card picture "l5") |
-| `ca-l6` | 6 | 256x256 | no | Ability card art (str cards): a roar of courage | painted picture on str ability cards (replaces card picture "l6") |
-| `ca-lantern` | 6 | 256x256 | no | Ability card art (light cards): a brave knight lit from above | painted picture on light ability cards (replaces card picture "lantern") |
-| `ca-leggings` | 6 | 256x256 | no | Ability card art (move cards): a sprint up stairs | painted picture on move ability cards (replaces card picture "leggings") |
-| `ca-longbow` | 6 | 256x256 | no | Ability card art (ranged cards): a thrown dart glinting in lamplight | painted picture on ranged ability cards (replaces card picture "longbow") |
-| `ca-loophole` | 6 | 256x256 | no | Ability card art (pers cards): a hat with a lucky feather | painted picture on pers ability cards (replaces card picture "loophole") |
-| `ca-mace` | 6 | 256x256 | no | Ability card art (melee cards): a war hammer striking sparks | painted picture on melee ability cards (replaces card picture "mace") |
+| `ca-jerkin` | 7 | 256x256 | no | Ability card art (shield cards): a big wall shield braced | painted picture on shield ability cards (replaces card picture "jerkin") |
+| `ca-kneecaps` | 7 | 256x256 | no | Ability card art (retal cards): spiked knee guards | painted picture on retal ability cards (replaces card picture "kneecaps") |
+| `ca-kneepads` | 7 | 256x256 | no | Ability card art (move cards): sandals splashing through a flooded hall | painted picture on move ability cards (replaces card picture "kneepads") |
+| `ca-l1` | 7 | 256x256 | no | Ability card art (light cards): a candle held high | painted picture on light ability cards (replaces card picture "l1") |
+| `ca-l5` | 7 | 256x256 | no | Ability card art (pers cards): a ring that turns back time | painted picture on pers ability cards (replaces card picture "l5") |
+| `ca-l6` | 7 | 256x256 | no | Ability card art (str cards): a roar of courage | painted picture on str ability cards (replaces card picture "l6") |
+| `ca-lantern` | 7 | 256x256 | no | Ability card art (light cards): a brave knight lit from above | painted picture on light ability cards (replaces card picture "lantern") |
+| `ca-leggings` | 7 | 256x256 | no | Ability card art (move cards): a sprint up stairs | painted picture on move ability cards (replaces card picture "leggings") |
+| `ca-longbow` | 7 | 256x256 | no | Ability card art (ranged cards): a thrown dart glinting in lamplight | painted picture on ranged ability cards (replaces card picture "longbow") |
+| `ca-loophole` | 7 | 256x256 | no | Ability card art (pers cards): a hat with a lucky feather | painted picture on pers ability cards (replaces card picture "loophole") |
+| `ca-mace` | 7 | 256x256 | no | Ability card art (melee cards): a war hammer striking sparks | painted picture on melee ability cards (replaces card picture "mace") |
 | `ca-moonsilver` | 7 | 256x256 | no | Ability card art (ice cards): a silver moon blade cold as ice | painted picture on ice ability cards (replaces card picture "moonsilver") |
 | `ca-notmine` | 7 | 256x256 | no | Ability card art (heal cards): holy water poured on a wound | painted picture on heal ability cards (replaces card picture "notmine") |
 | `ca-parrot` | 7 | 256x256 | no | Ability card art (summon cards): a parrot on a shoulder | painted picture on summon ability cards (replaces card picture "parrot") |
@@ -173,13 +184,13 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `ca-sour` | 7 | 256x256 | no | Ability card art (poi cards): a sour cloud of fumes | painted picture on poi ability cards (replaces card picture "sour") |
 | `ca-sousaphone` | 7 | 256x256 | no | Ability card art (stn cards): a blessing of warm light | painted picture on stn ability cards (replaces card picture "sousaphone") |
 | `ca-stepstool` | 7 | 256x256 | no | Ability card art (jump cards): a jump between ledges | painted picture on jump ability cards (replaces card picture "stepstool") |
-| `ca-stompy` | 7 | 256x256 | no | Ability card art (earth cards): a boulder rolling | painted picture on earth ability cards (replaces card picture "stompy") |
-| `ca-swash` | 7 | 256x256 | no | Ability card art (shield cards): a moon-silver buckler | painted picture on shield ability cards (replaces card picture "swash") |
-| `ca-tapsword` | 7 | 256x256 | no | Ability card art (melee cards): a war hammer striking sparks | painted picture on melee ability cards (replaces card picture "tapsword") |
-| `ca-thief` | 7 | 256x256 | no | Ability card art (inv cards): a thief in the shadows | painted picture on inv ability cards (replaces card picture "thief") |
-| `ca-undoring` | 7 | 256x256 | no | Ability card art (pers cards): a sealed scroll | painted picture on pers ability cards (replaces card picture "undoring") |
-| `ca-vanish` | 7 | 256x256 | no | Ability card art (dark cards): dread eyes in the dark | painted picture on dark ability cards (replaces card picture "vanish") |
-| `ca-wallshield` | 7 | 256x256 | no | Ability card art (shield cards): a swashbuckler parrying | painted picture on shield ability cards (replaces card picture "wallshield") |
-| `ca-water` | 7 | 256x256 | no | Ability card art (heal cards): a bandaged hand | painted picture on heal ability cards (replaces card picture "water") |
-| `ca-wildfire` | 7 | 256x256 | no | Ability card art (ranged cards): a burning arrow arcing over water | painted picture on ranged ability cards (replaces card picture "wildfire") |
-| `ca-zaphat` | 7 | 256x256 | no | Ability card art (pers cards): a loophole in a contract | painted picture on pers ability cards (replaces card picture "zaphat") |
+| `ca-stompy` | 8 | 256x256 | no | Ability card art (earth cards): a boulder rolling | painted picture on earth ability cards (replaces card picture "stompy") |
+| `ca-swash` | 8 | 256x256 | no | Ability card art (shield cards): a moon-silver buckler | painted picture on shield ability cards (replaces card picture "swash") |
+| `ca-tapsword` | 8 | 256x256 | no | Ability card art (melee cards): a war hammer striking sparks | painted picture on melee ability cards (replaces card picture "tapsword") |
+| `ca-thief` | 8 | 256x256 | no | Ability card art (inv cards): a thief in the shadows | painted picture on inv ability cards (replaces card picture "thief") |
+| `ca-undoring` | 8 | 256x256 | no | Ability card art (pers cards): a sealed scroll | painted picture on pers ability cards (replaces card picture "undoring") |
+| `ca-vanish` | 8 | 256x256 | no | Ability card art (dark cards): dread eyes in the dark | painted picture on dark ability cards (replaces card picture "vanish") |
+| `ca-wallshield` | 8 | 256x256 | no | Ability card art (shield cards): a swashbuckler parrying | painted picture on shield ability cards (replaces card picture "wallshield") |
+| `ca-water` | 8 | 256x256 | no | Ability card art (heal cards): a bandaged hand | painted picture on heal ability cards (replaces card picture "water") |
+| `ca-wildfire` | 8 | 256x256 | no | Ability card art (ranged cards): a burning arrow arcing over water | painted picture on ranged ability cards (replaces card picture "wildfire") |
+| `ca-zaphat` | 8 | 256x256 | no | Ability card art (pers cards): a loophole in a contract | painted picture on pers ability cards (replaces card picture "zaphat") |

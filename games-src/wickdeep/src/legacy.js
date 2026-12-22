@@ -91,6 +91,6 @@
     return _pf.call(C, c, goals).map(function (p, i) { var h = c.party[i]; p.bless = h.bless || 0; if (h.enh) { p.ctext = {}; Object.keys(h.enh).forEach(function (id) { ['top', 'bot'].forEach(function (half) { p.ctext[id + ':' + half] = L.cardText(h, id, half); }); }); } return p; });
   };
   var _res = C.result;
-  C.result = function (c, scId, done) { var out = _res.apply(C, arguments); c.party.forEach(function (h) { h.bless = 0; }); return out; };
+  C.result = function (c, scId, done) { var out = _res.apply(C, arguments); if (!done.casual) c.party.forEach(function (h) { h.bless = 0; }); return out; };
   g.WDL = L;
 })(typeof window !== 'undefined' ? window : globalThis);

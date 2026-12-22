@@ -24,7 +24,7 @@ const SOLVE = {
   finish: [c('Tallow Bash'), c('Candle Guard'), ready, ENGINE]
 };
 const WRONG = {
-  pick: [c('Vigil'), c('Ember Oath'), ready],
+  pick: [c('Vigil'), c('Thorn Oath'), ready],
   shield: [c('Tallow Bash'), c('Holdfast'), ready, h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk'), ENGINE],
   retal: [c('Tallow Bash'), c('Lantern Swing'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk')]
 };

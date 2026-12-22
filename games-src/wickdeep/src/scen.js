@@ -1,9 +1,10 @@
 // Wickdeep scenarios: 22 maps of our own design. Story, cast, choices and the campaign map live in story.js.
-// Map key (one character per hex, odd rows sit half a hex to the right): ' ' or '#' wall, '.' floor, 'S' hero start, 'D' door,
+// Map key (one character per hex, odd rows sit half a hex to the right): ' ' or '#' wall, '.' floor, 'S' hero start, 'D' door, 'L' barred door, 'P' floor plate (end a walk on it: every barred door opens),
 // 'o' pillar/crate (blocks), '^' trap, '~' brine (hurts a little), ':' rubble (2 moves), '$' coin, 'T' treasure, 'X' exit,
 // letters = monsters from the legend: n:[2 heroes, 3 heroes, 4 heroes] with 'n' normal, 'e' elite, '-' none.
 // Uppercase legend letters: B boss, A objective to smash, W/H/N a story ally (escort / protect).
 // Scenario fields: goal {t: kill|reach|loot|escape|survive|objs|boss|escort|protect}, intro [lines], outro, lines {door: [..], boss: '..'},
+// start [{dmg|crs|bless|cond}] what every hero starts with, treasure [{gold|item|xp|heal|rand:1 = a random item}],
 // unlock [ids], unlockIf {flag: [ids]} (opened once the flag is set), needs 'flag' (locked without it), side: 1 (optional side quest).
 (function (g) {
   'use strict';
@@ -17,8 +18,8 @@
     intro: ['Wren: Every candle in Wickdeep died at once.', 'Wren: Something is down in the wax cellar. Please look.'],
     outro: 'Wren: Rats in the wax, and a drain that hums like a bell. It goes deeper.',
     lines: { door: ['Wren: Mind the old wight. It used to sweep here.'] },
-    map: ['.......', '..S.S..', '.S.$.S.', '...o...', '###D###', '.......', '..a.b..', '.o...^.', '..a.c..', '...$..d'],
-    legend: { d: M('wight', 'e', 'e', 'e'), a: M('rat', 'e', 'n', 'e'), b: M('wight', 'n', 'n', 'e'), c: M('bat', '-', 'n', 'n') },
+    map: ['.......', '..S.S..', '.S.$.S.', '...o.e.', '###D###', '.......', '..a.b..', '.o...^.', '..a.c..', '...$..d'],
+    legend: { e: M('rat', 'n', 'n', 'n'), d: M('wight', 'e', 'e', 'e'), a: M('rat', 'e', 'n', 'e'), b: M('wight', 'n', 'n', 'e'), c: M('bat', '-', 'n', 'n') },
     unlock: [2], reward: { gold: 5 } });
 
   add({ n: 'Rat Run', act: 1, goal: { t: 'reach', text: 'Reach the drain mouth (X)' },
@@ -43,7 +44,7 @@
     outro: 'Matron: The Abbot will light me again... he promised... The Abbot sent her. Wickdeep is safe. The Abbey is not.',
     lines: { door: ['Matron: More wicks for my children.'], boss: 'Matron: Come closer. Mother is warm.' },
     map: ['  ..S.S..  ', ' ...S.S... ', ' ..o...o.. ', ' ......... ', '#####D#####', '..v.....v..', '.o...B...o.', '...^...^...', '.v.......w.', '..$.....$..'],
-    legend: { B: { boss: 'matron' }, w: M('wight', 'n', 'n', 'e'), v: M('mole', '-', 'n', 'n') },
+    legend: { B: { boss: 'matron', hpx: 1.35 }, w: M('wight', 'n', 'n', 'e'), v: M('mole', '-', 'n', 'n') },
     unlock: [6], reward: { gold: 15, items: ['i03', 'i06', 'i22'] } });
 
   add({ n: 'The Bellfoundry', act: 1, side: 1, goal: { t: 'survive', n: 7, text: 'Hold the foundry for 7 rounds' },
@@ -83,7 +84,8 @@
     intro: ['Wren: The weavers of Saltmere vanished.', 'Wren: Their looms are full of webs. Something big is weaving.'],
     outro: 'Under the webs: the missing weavers, alive. They give you their best cloth.',
     lines: { door: ['The webs twitch. Something heard you.'] },
-    map: ['  .S.S.S.  ', ' ...S..... ', ' ..o...o.. ', '####D######', '.s.:::.s...', '..o.....o..', '.:.z.^.u.:.', '..:.....:..', '#####D#####', ' ..u...s.. ', ' ...s.u... '],
+    map: ['  .S.S.S.  ', ' ...S..... ', ' ..o...o.. ', '####D######', '.s.:::.s...', '..o.....o..', '.:.z.^.u.:.', '..:.....:..', '#####D#####', ' ..u.T.s.. ', ' ...s.u... '],
+    treasure: [{ rand: 1 }],
     legend: { s: M('spider', 'n', 'n', 'e'), z: M('mole', 'n', 'n', 'e'), u: M('ooze', '-', 'n', 'e') },
     unlock: [], reward: { gold: 10, items: ['i27'] } });
 
@@ -100,7 +102,7 @@
     outro: 'The Engine shudders and stops. Its great bell hangs by one chain.',
     lines: { door: ['The bell swings toward you. The floor shakes.'], boss: 'Corvane: My Engine never stops. It rings for you now.' },
     map: ['   ..S.S..   ', '  ..S...S..  ', '  .........  ', '######D######', '.a.o.....o.b.', '...:..B..:...', '.^...o.o...^.', '..c.......c..', '...$.....$...'],
-    legend: { B: { boss: 'engine', hpx: 0.5 }, a: M('archer', 'n', 'n', 'e'), b: M('archer', '-', 'n', 'e'), c: M('crab', '-', 'n', 'n') },
+    legend: { B: { boss: 'engine', hpx: 0.75 }, a: M('archer', 'n', 'n', 'e'), b: M('archer', '-', 'n', 'e'), c: M('crab', '-', 'n', 'n') },
     unlock: [], unlockIf: { free: [12], smash: [14] }, reward: { gold: 20 } });
 
   // ===== ACT III · Lantern Hill: the Drowned Abbot =====
@@ -115,13 +117,13 @@
   add({ n: "The Abbot's Library", act: 3, needs: 'free', goal: { t: 'loot', n: 3, text: 'Find the three journal chests (T)' },
     intro: ['Ansel: Three locked chests. The journal is split between them.', 'Wren: Quick. The books are bleeding sea water.'],
     outro: 'The journal: Corvane sold the abbey to the Unlit for one more life. His heart is in the crypt font.',
-    lines: { door: ['Hush... hush... (the books whisper your names)'] },
-    treasure: [{ gold: 20 }, { item: 'i22' }, { gold: 20 }],
-    map: ['S.S.S.#.T..m..', '.S....D..o..o.', '..$...#.m....j', '......#..h..T.', '##D###########', '.....o.o.  ', '.k....T..  ', '...h.....  '],
+    lines: { door: ['Hush... hush... (the books whisper your names)'] }, note: 'One door is barred. End a walk on the floor plate to open it.',
+    treasure: [{ gold: 20 }, { item: 'i22' }, { rand: 1 }],
+    map: ['S.S.S.#.T..m..', '.S....D..o..o.', '..$...#.m.P..j', '......#..h..T.', '##L###########', '.....o.o.  ', '.k....T..  ', '...h.....  '],
     legend: { m: M('monk', 'n', 'n', 'e'), h: M('hush', '-', 'n', 'n'), j: M('bat', 'n', 'n', 'n'), k: M('monk', '-', 'n', 'e') },
     unlock: [16], reward: { gold: 15 } });
 
-  add({ n: 'The Ink Wells', act: 3, needs: 'smash', goal: { t: 'kill', text: 'Clear the ink wells' },
+  add({ n: 'The Ink Wells', act: 3, needs: 'smash', start: [{ cond: 'mud' }], goal: { t: 'kill', text: 'Clear the ink wells' },
     intro: ['The smashed bell sank into the ink wells.', 'Wren: The ink is moving. It wants the bell back.'],
     outro: 'Wren: The last ooze dragged a key out of the ink. The cloister key.',
     lines: { door: ['The ink rises in thick black ropes.'] },
@@ -142,19 +144,20 @@
     outro: 'Corvane: You fools... the Unlit was never mine to hold... It is coming up.',
     lines: { door: ['Corvane: Brothers! Drown the light!'], boss: 'Corvane: Let the sermon begin.' },
     map: ['  ..S.S.S..  ', '  ...S.....  ', '######D######', '.~~..k...~~..', '.~...o.o...~.', '..k...B...k..', '.~...^.^...~.', '.~~.......~~.', '...$.....$...'],
-    legend: { B: { boss: 'abbot', hpx: 0.6 }, m: M('monk', 'n', 'n', 'e'), k: M('nun', '-', 'n', 'n') },
+    legend: { B: { boss: 'abbot', hpx: 0.75 }, m: M('monk', 'n', 'n', 'e'), k: M('nun', '-', 'n', 'n') },
     unlock: [18], unlockIf: { hobb: [17] }, reward: { gold: 25, items: ['i23'] } });
 
   add({ n: 'The Bilge Kennels', act: 3, side: 1, needs: 'hobb', goal: { t: 'kill', text: 'Free the kennels' },
     intro: ['Hobb: My old kennels. The Abbey turned my dogs into monsters.', 'Hobb: Put them down gentle. Then take my stash.'],
     outro: 'Hobb: Good dogs, once. Take the stash. You earned it twice over.',
     lines: { door: ['Hobb: Easy, girl. Easy... no. She bites.'] },
-    map: ['  .S.S.S.  ', ' ...S..... ', '####D######', '.h..~~..q..', '..o....o...', '.q..b...h..', '...~~..r...', '#####D#####', ' .q.....m. ', ' ...$..... '],
+    map: ['  .S.S.S.  ', ' ...S..... ', '####D######', '.h..~~..q..', '..o....o...', '.q..b...h..', '...~~..r...', '#####D#####', ' .q.....m. ', ' ...T..... '],
+    treasure: [{ rand: 1 }],
     legend: { h: M('hound', 'n', 'n', 'e'), q: M('hound', '-', 'n', 'e'), b: M('bandit', 'n', 'n', 'n'), r: M('bandit', '-', 'n', 'n'), m: M('mimic', 'n', 'n', 'e') },
     unlock: [], reward: { gold: 30, items: ['i30'] } });
 
   // ===== ACT IV · The Last Candle: the Unlit =====
-  add({ n: 'The Tide Steps', act: 4, goal: { t: 'survive', n: 7, text: 'Hold the steps for 7 rounds' },
+  add({ n: 'The Tide Steps', act: 4, start: [{ dmg: 2 }], goal: { t: 'survive', n: 7, text: 'Hold the steps for 7 rounds' },
     intro: ['The sea climbs the abbey steps, black and cold.', 'Wren: Hold here while Wickdeep lights every lamp it has.'],
     outro: 'Lamps burn all along the shore. The tide stalls. Behind it, the catacombs.',
     lines: { door: ['The water hisses where your lamps shine.'] },
@@ -162,11 +165,11 @@
     legend: { t: M('thrall', 'n', 'n', 'e'), u: M('ooze', 'e', 'n', 'n'), c: M('crab', '-', 'n', 'e') },
     unlock: [19], unlockIf: { free: [22] }, reward: { gold: 20 } });
 
-  add({ n: 'The Wax Catacombs', act: 4, goal: { t: 'objs', n: 2, text: 'Smash both wax idols (A)' },
+  add({ n: 'The Wax Catacombs', act: 4, note: 'One door is barred. End a walk on the floor plate to open it.', goal: { t: 'objs', n: 2, text: 'Smash both wax idols (A)' },
     intro: ['Wren: Mother Tallow made idols of the drowned.', 'Wren: They feed the Unlit. Smash them.'],
     outro: 'The idols melt. Up above, the last belfry stands dark.',
     lines: { door: ['Something laughs like Mother Tallow. It cannot be.'] },
-    map: ['S.S.S.S#.....', '.......D.w.A.', '..$....#...w.', '#######D#####', ' .x..g..w.. ', ' ...o..A... ', ' .g...r..w. '],
+    map: ['S.S.S.S#.....', '.......D.w.A.', '..$....#.P.w.', '#######L#####', ' .x..g..w.. ', ' ...o..A... ', ' .g...r..w. '],
     legend: { A: { obj: { n: 'Wax Idol', hp: 4, per: 2 } }, w: M('wight', '-', 'n', 'e'), x: M('wight', 'n', 'n', 'e'), g: M('ghoul', 'n', 'n', 'n'), r: M('mother', '-', 'n', 'n') },
     unlock: [20], reward: { gold: 20 } });
 
@@ -183,10 +186,10 @@
     outro: 'Light returns to the Wickdeep. Wren lights the first candle in the new abbey.',
     lines: { door: ['The candles in your packs flare white.'], boss: 'Unlit: Little flames. I have eaten thousands.' },
     map: ['   ..S.S..   ', '  ..S...S..  ', '  ...o.o...  ', '######D######', '.h.........k.', '..o..^.^..o..', '.....:B:.....', '..o.......o..', '.h....$....h.'],
-    legend: { B: { boss: 'unlit', hpx: 0.35 }, h: M('hush', '-', 'n', 'e'), k: M('bat', 'n', 'n', 'e') },
+    legend: { B: { boss: 'unlit', hpx: 0.5 }, h: M('hush', '-', 'n', 'e'), k: M('bat', 'n', 'n', 'e') },
     unlock: [], reward: { gold: 50 } });
 
-  add({ n: 'The Hush Market', act: 4, side: 1, needs: 'free', goal: { t: 'kill', text: 'Clear the silent market' },
+  add({ n: 'The Hush Market', act: 4, side: 1, needs: 'free', start: [{ crs: 1 }], goal: { t: 'kill', text: 'Clear the silent market' },
     intro: ['Ansel: The freed monks say the Hush stole their voices.', 'Ansel: They are sold in a market under the abbey.'],
     outro: 'Ansel: Listen. They sing again. Take these lamps for the last fight.',
     lines: { door: ['Not a sound. Not even your boots.'] },

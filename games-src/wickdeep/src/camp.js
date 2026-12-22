@@ -58,13 +58,18 @@
   // apply a finished scenario. Returns a summary for the result screen.
   C.result = function (c, scId, done) {
     var sc = D.SCEN[scId], out = { won: done.won, heroes: [], unlocked: [], shop: [], items: [] };
+    if (done.casual) {   // a won scenario replayed: only the stars can get better (truth SCEN-10)
+      out.casual = 1; out.quests = []; out.heroes = c.party.map(function (h) { return { cls: h.cls, xp: 0, gold: 0, goal: null, gotGoal: false, lvlUp: false, lvl: C.lvl(h) }; });
+      out.got = C.starFlags(done); out.stars = out.got.filter(Boolean).length; out.prevStars = (c.stars = c.stars || {})[scId] || 0; if (out.stars > out.prevStars) c.stars[scId] = out.stars;
+      return out;
+    }
     c.tries[scId] = (c.tries[scId] || 0) + 1;
     done.res.forEach(function (r, i) {
       var h = c.party[i]; if (!h) return;
       var before = C.lvl(h), gold = r.gold + (done.won && sc.reward ? (sc.reward.gold || 0) : 0);
       h.xp += r.xp; h.gold += gold;
       var goal = r.goal && D.GOAL_BY[r.goal], gotGoal = !!(done.won && goal && goal.test(r));
-      if (gotGoal) h.checks++;
+      if (gotGoal) h.checks += goal.c || 1;
       out.heroes.push({ cls: h.cls, xp: r.xp, gold: gold, goal: goal ? goal.n : null, gotGoal: gotGoal, lvlUp: C.lvl(h) > before, lvl: C.lvl(h) });
     });
     (done.items || []).forEach(function (t) {
