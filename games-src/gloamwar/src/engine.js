@@ -33,7 +33,7 @@ function newGame(o) {
   NAT_ORDER.forEach(function (n) { G.pol[n] = { s: NATIONS[n].pol, a: NATIONS[n].act }; G.R[n] = RI[n].slice(); G.dead[n] = [0, 0, 0]; });
   Object.keys(SU).forEach(function (rid) { G.A[rid] = {}; Object.keys(SU[rid]).forEach(function (n) { G.A[rid][n] = SU[rid][n].slice(); }); });
   if (G.x && G.x.smithy) G.pol.df.a = true;
-  Object.keys(CHARS).forEach(function (c) { G.C[c] = CHARS[c].start; });
+  Object.keys(CHARS).forEach(function (c) { if (!CHARS[c].x || G.x && G.x[CHARS[c].x]) G.C[c] = CHARS[c].start; });
   G.pool = HUNT_STD.map(function (t, i) { return { i: i, v: t.v, r: t.r || 0 }; });
   ['DC', 'DS', 'GC', 'GS'].forEach(function (k) { G.deck[k] = shuffleG(G, deckIds(G, k)); });
   if (o.mp) mpSetup(G, o.mp);
@@ -152,7 +152,7 @@ function checkMilitary(G) {
 }
 
 // ---------------------------------------------------------------- turn flow
-function diceCount(G, side) { var n = DICE0[side]; for (var c in CHARS) if (CHARS[c].die === side && G.C[c] !== 'out' && G.C[c] !== 'dead') n++; n = Math.min(n, DICEMAX[side]); if (G.scn && G.scn.xd) n = Math.max(1, n + (G.scn.xd[side] || 0)); return n; }   // a Story chapter's fronts/event can add or take a die (arc.js)
+function diceCount(G, side) { var n = DICE0[side]; for (var c in CHARS) if (CHARS[c].die === side && G.C[c] && G.C[c] !== 'out' && G.C[c] !== 'dead') n++; n = Math.min(n, DICEMAX[side]); if (G.scn && G.scn.xd) n = Math.max(1, n + (G.scn.xd[side] || 0)); return n; }   // a Story chapter's fronts/event can add or take a die (arc.js)
 function drawCard(G, side, k) { var d = G.deck[k]; if (!d.length) return null; var c = d.pop(); G.hand[side].push(c); if (G.mp) G.mp.own[c] = mpDrawer(G, side); return c; }
 function startTurn(G) {
   G.turn++; G.phase = 'start';
@@ -294,7 +294,7 @@ function separate(G, cs, to) {
   log(G, 'D', cs.map(function (c) { return CHARS[c].short; }).join(' and ') + ' leave the Relic for ' + REG[to].n, 'comp'); ev(G, { k: 'charmove', cs: cs, to: to, from: G.F.loc });
 }
 function activateByChar(G, c, rid) {
-  var r = REG[rid]; if (!r.nat || natSide(r.nat) !== 'D' || !(r.set === 'city' || r.set === 'strong') || controller(G, rid) !== 'D') return;
+  var r = REG[rid]; if (CHARS[c].still || !r.nat || natSide(r.nat) !== 'D' || !(r.set === 'city' || r.set === 'strong') || controller(G, rid) !== 'D') return;
   var cn = CHARS[c].nat; if (!cn || cn === r.nat) wake(G, r.nat, CHARS[c].short + ' arrives', 'hero');
 }
 function shut(G, rid, side) { return besieged(G, rid) && armySide(G.IN[rid]) === side; }   // a friendly stronghold under siege: nobody walks in or out
@@ -386,6 +386,7 @@ function minionOK(G, c) {
   return null;
 }
 function heroOK(G, c) {
+  if (XHERO[c]) return G.C[c] === 'out' ? XHERO[c](G) : null;   // heroes of a box who come by a Levy die (boxes.js)
   if (c === 'queen') { var k = G.C.kestrel; return G.C.queen === 'out' && ['citadel', 'seawatch', 'brinemouth'].indexOf(k) >= 0 && controller(G, k) === 'D' ? [k] : null; }
   if (c === 'kindled') {
     if (G.C.kindled !== 'out' || G.C.orrin === 'F' || !(G.minionSeen || MINIONS.some(function (m) { return G.C[m] !== 'out'; }))) return null;
@@ -405,7 +406,7 @@ function dieActions(G, side, i, asFace) {
     if (side === 'D') {
       if (G.F.hid) self({ a: 'cmove' }); else self({ a: 'chide' });
       if (G.F.road < 0 && companions(G).length) self({ a: 'csep' });
-      if (COMPANIONS.concat(['queen', 'kindled']).some(function (c) { return isOnMap(G, c) && charTargets(G, c).length; })) self({ a: 'charmove' });
+      if (HEROES.some(function (c) { return isOnMap(G, c) && charTargets(G, c).length; })) self({ a: 'charmove' });
     } else {
       if (riderList(G).length) self({ a: 'nzmove' });
     }
@@ -420,6 +421,7 @@ function dieActions(G, side, i, asFace) {
   if (k.indexOf('M') >= 0) {
     NAT_ORDER.forEach(function (n) { if (natSide(n) === side && G.pol[n].s > 0 && !(G.pol[n].s === 1 && !G.pol[n].a) && !(side === 'D' && !G.pol[n].a && tableHas(G, 'bribes'))) self({ a: 'dip', n: n }); });
     if (['r', 'e', 'l'].some(function (u) { return recruitSpots(G, side, u).length; })) self({ a: 'recruit' });
+    if (side === 'D') Object.keys(XHERO).forEach(function (c) { var sp = heroOK(G, c); if (sp) sp.forEach(function (r) { self({ a: 'hero', c: c, to: r }); }); });
     if (side === 'G') MINIONS.forEach(function (c) { var sp = minionOK(G, c); if (sp) sp.forEach(function (r) { self({ a: 'minion', c: c, to: r }); }); });
   }
   if (f === 'E') { ['C', 'S'].forEach(function (d) { if (G.deck[side + d].length) self({ a: 'draw', d: side + d }); }); }
@@ -467,7 +469,7 @@ function pendMoves(G) {
     case 'attack': attackTargets(G, s, d.from, d.lead).forEach(function (to) { splits(G, s, d.from, atWarPart(G, G.A[d.from]), d.lead).forEach(function (q, i) { out.push(i ? { t: 'atk', to: to, u: q.u, cs: q.cs } : { t: 'atk', to: to }); }); }); out.push({ t: 'cancel' }); break;
     case 'recruit': recruitOpts(G, s, d).forEach(function (o) { out.push(o); }); if (d.got.length) out.push({ t: 'recdone' }); break;
     case 'sep': if (d.cs) { sepTargets(G, d.cs).forEach(function (r) { out.push({ t: 'sep', cs: d.cs, to: r }); }); break; } companions(G).forEach(function (c) { sepTargets(G, [c]).forEach(function (r) { out.push({ t: 'sep', cs: [c], to: r }); }); }); if (companions(G).length > 1) sepTargets(G, companions(G)).forEach(function (r) { out.push({ t: 'sep', cs: companions(G), to: r }); }); break;
-    case 'charmove': COMPANIONS.concat(['queen', 'kindled']).forEach(function (c) { if (isOnMap(G, c) && d.done.indexOf(c) < 0) charTargets(G, c).forEach(function (r) { out.push({ t: 'cm', c: c, to: r }); }); }); heroGroups(G, d.done).forEach(function (cs) { groupTargets(G, cs).forEach(function (r) { out.push({ t: 'cm', cs: cs, to: r }); }); }); out.push({ t: 'cmdone' }); break;
+    case 'charmove': HEROES.forEach(function (c) { if (isOnMap(G, c) && d.done.indexOf(c) < 0) charTargets(G, c).forEach(function (r) { out.push({ t: 'cm', c: c, to: r }); }); }); heroGroups(G, d.done).forEach(function (cs) { groupTargets(G, cs).forEach(function (r) { out.push({ t: 'cm', cs: cs, to: r }); }); }); out.push({ t: 'cmdone' }); break;
     case 'guide': companions(G).filter(function (c) { return CHARS[c].lv === topLv(companions(G)); }).forEach(function (c) { out.push({ t: 'pickguide', c: c }); }); break;
     case 'trim': natsIn(G[d.k][d.rid]).forEach(function (n) { if (G[d.k][d.rid][n][0]) out.push({ t: 'trim', n: n, k: 'r' }); if (G[d.k][d.rid][n][1]) out.push({ t: 'trim', n: n, k: 'e' }); }); break;
     case 'nzmove': nzOpts(G, d).forEach(function (o) { out.push(o); }); out.push({ t: 'nzdone' }); break;
@@ -476,7 +478,7 @@ function pendMoves(G) {
   }
   return out;
 }
-function heroGroups(G, done) { var by = {}; COMPANIONS.concat(['queen', 'kindled']).forEach(function (c) { if (isOnMap(G, c) && done.indexOf(c) < 0) (by[G.C[c]] = by[G.C[c]] || []).push(c); }); return Object.keys(by).map(function (r) { return by[r]; }).filter(function (g) { return g.length > 1; }); }
+function heroGroups(G, done) { var by = {}; HEROES.forEach(function (c) { if (isOnMap(G, c) && done.indexOf(c) < 0) (by[G.C[c]] = by[G.C[c]] || []).push(c); }); return Object.keys(by).map(function (r) { return by[r]; }).filter(function (g) { return g.length > 1; }); }
 /* How much of an army marches or attacks. Every part is legal (okMarch, okAttack); this list offers the usual ones: all, all but one, half, one.
    a = the figures that may go. Leaders and heroes go along; when a part stays, skutatoi stay behind first. */
 function splits(G, side, rid, a, lead) {
@@ -558,7 +560,7 @@ function doDie(G, s, mv) {
     case 'minion': G.C[mv.c] = mv.to; G.minionSeen = 1; log(G, 'G', CHARS[mv.c].n + ' enters the war at ' + REG[mv.to].n, 'minion'); if (mv.c === 'marshal') EMPIRE.forEach(function (n) { wake(G, n, 'the Wraith-Marshal rides'); }); ev(G, { k: 'char', c: mv.c, rid: mv.to }); tale(G, { k: 'minion', c: mv.c, rid: mv.to }); break;
     case 'dropt': doDrop(G, s, mv); break;
     case 'cult': cultAct(G, mv.k); break;
-    case 'hero': if (mv.c === 'queen') { G.C.kestrel = 'dead'; } else { if (G.C.orrin !== 'F') G.C.orrin = 'dead'; } G.C[mv.c] = mv.to;
+    case 'hero': if (mv.c === 'queen') { G.C.kestrel = 'dead'; } else if (mv.c === 'kindled') { if (G.C.orrin !== 'F') G.C.orrin = 'dead'; } G.C[mv.c] = mv.to;
       log(G, 'D', CHARS[mv.c].n + ' rises at ' + REG[mv.to].n, 'hero'); tale(G, { k: 'hero', c: mv.c, rid: mv.to }); ev(G, { k: 'char', c: mv.c, rid: mv.to }); activateByChar(G, mv.c, mv.to); break;
     case 'draw': drawCard(G, s, mv.d); log(G, s, (s === 'D' ? 'Empire' : 'Night Court') + ' draws a card', 'draw'); if (handLimit(G, s)) return; break;
     case 'card': playCard(G, s, mv.c, f); break;
