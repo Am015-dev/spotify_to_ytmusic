@@ -1,4 +1,4 @@
-/* Eternal Decks game state for the dev bug notes (shell/gx-devreport.js). Dev builds only (?dev=1); returns at once otherwise. */
+/* Nine Sleepers game state for the dev bug notes (shell/gx-devreport.js). Dev builds only (?dev=1); returns at once otherwise. */
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
@@ -18,6 +18,8 @@
     var U = window.EDUI; if (!U) throw new Error('game not ready');
     if (name === 'newGame') { U.newGame(args.players); return { ok: true }; }
     if (!U.G) throw new Error('no game running');
+    if (name === 'legal' && U.noAI && window.EDJ && !EDJ.mode && !q.get('scn')) return [];   // title or Journey map is open: no table in play yet
+    if (U.busy || U.G.cur !== 0) { if (U.skip) U.skip(); if (name === 'legal') return []; throw new Error('not your turn'); }   // like a player's tap: moves the teammates' captions on
     if (name === 'legal') return ED.legalMoves(U.G).map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') { var L = ED.legalMoves(U.G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (!U.act(m)) throw new Error('move refused'); return { applied: m }; }
     throw new Error('unknown action ' + name + ' (try list)');

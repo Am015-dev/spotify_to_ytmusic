@@ -948,12 +948,12 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-ph.wht-wait:has(.wht-turnpill) > .wht-mat { display: none !important; }
 #wht.wht-ph.wht-v-rival.wht-wait .wht-racts, #wht.wht-ph.wht-v-rival.wht-wait .wht-played { display: none; }
 /* one card face, straight and whole: picture, name, size and gain never touch */
-#wht.wht-ph.wht-handon, #wht.wht-ph.wht-short.wht-handon { --dockR: 200px; }
-#wht.wht-ph.wht-handon:has(.wht-hand.wht-many), #wht.wht-ph.wht-short.wht-handon:has(.wht-hand.wht-many) { --dockR: 262px; }
-#wht.wht-ph.wht-handon.wht-trayhand, #wht.wht-ph.wht-short.wht-handon.wht-trayhand { --dockR: 276px; }
-#wht.wht-ph.wht-handon.wht-trayhand:has(.wht-hand.wht-many), #wht.wht-ph.wht-short.wht-handon.wht-trayhand:has(.wht-hand.wht-many) { --dockR: 318px; }
+#wht.wht-ph.wht-handon { --dockR: 230px; } #wht.wht-ph.wht-short.wht-handon { --dockR: 200px; }
+#wht.wht-ph.wht-handon:has(.wht-hand.wht-many) { --dockR: 296px; } #wht.wht-ph.wht-short.wht-handon:has(.wht-hand.wht-many) { --dockR: 262px; }
+#wht.wht-ph.wht-handon.wht-trayhand { --dockR: 296px; } #wht.wht-ph.wht-short.wht-handon.wht-trayhand { --dockR: 252px; }
+#wht.wht-ph.wht-handon.wht-trayhand:has(.wht-hand.wht-many) { --dockR: 348px; } #wht.wht-ph.wht-short.wht-handon.wht-trayhand:has(.wht-hand.wht-many) { --dockR: 318px; }
 #wht.wht-ph.wht-handon:has(.wht-hand.wht-many) .wht-hand { --ch: 100px; }
-#wht.wht-ph .wht-hand, #wht.wht-ph.wht-trayhand .wht-hand, #wht.wht-ph.wht-peekon .wht-hand, #wht.wht-short.wht-ph .wht-hand { --cw: 88px; --ch: 122px; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 8px 8px; padding: 6px 0 2px; overflow: visible; }
+#wht.wht-ph .wht-hand, #wht.wht-ph.wht-trayhand .wht-hand, #wht.wht-ph.wht-peekon .wht-hand, #wht.wht-short.wht-ph .wht-hand { --cw: min(88px, calc((100vw - 58px) / 4)); --ch: 122px; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 8px 8px; padding: 6px 0 2px; overflow: visible; }
 #wht.wht-ph .wht-hand.wht-many { --ch: 100px; }
 #wht.wht-ph .wht-hand.wht-many:has(> .wht-card:nth-child(9)) { --cw: 72px; }
 #wht.wht-ph .wht-hand .wht-card { margin-left: 0 !important; transform: none !important; }
@@ -968,11 +968,11 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 /* the display: deck + 6 cards, the same card face, two straight rows of four */
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) { --dockR: 262px; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-dock { display: none !important; }
-#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top { display: grid; grid-template-columns: repeat(4, 88px); grid-auto-rows: 100px; gap: 8px; justify-content: center; padding: 4px 0; background: none; box-shadow: none; }
-#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-disp { display: contents; --cw: 88px; --ch: 100px; }
-#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-dslot { height: 100px; width: 88px; box-shadow: none; }
-#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-dslot > .wht-card { width: 88px; height: 100px; }
-#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-deck { --cw: 76px; --ch: 92px; width: 88px; height: 100px; margin: 0; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top { display: grid; grid-template-columns: repeat(4, min(88px, calc((100vw - 58px) / 4))); grid-auto-rows: 100px; gap: 8px; justify-content: center; padding: 4px 0; background: none; box-shadow: none; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-disp { display: contents; --cw: 100%; --ch: 100px; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-dslot { height: 100px; width: 100%; box-shadow: none; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-dslot > .wht-card { width: 100%; height: 100px; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-deck { --cw: 76px; --ch: 92px; width: 100%; height: 100px; margin: 0; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-decklab { display: none; }
 /* names: three lines have room on cards with nothing printed under them */
 #wht.wht-ph .wht-hand .wht-card:not(.wht-animal) .wht-cname, #wht.wht-ph .wht-disp .wht-card:not(.wht-animal) .wht-cname { height: 50px; }
@@ -997,7 +997,7 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 @media (max-width: 719px) { .wh-zoom .wh-card.wh-big { height: auto; min-height: 0; padding-bottom: 12px; --cname: 18px; } .wh-zoom .wh-card.wh-big .wh-cart { flex-basis: 190px; } }
 /* a picked card carries a green tick */
 #wht .wht-hand .wht-card.wht-sel::after { content: ''; position: absolute; right: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; background: #2f7d3b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500' fill='none' stroke='%23fff' stroke-width='3.500'/%3E%3C/svg%3E") center / 18px no-repeat; }
-#wht.wht-ph:has(.wht-tile:nth-child(5)), #wht.wht-ph.wht-short:has(.wht-tile:nth-child(5)) { --dockR: 218px; }
+#wht.wht-ph:has(.wht-tile:nth-child(5)) { --dockR: 262px; } #wht.wht-ph.wht-short:has(.wht-tile:nth-child(5)) { --dockR: 222px; }
 
 /* ---------------------------------------------------------------- PC: the same card, tile and token faces */
 #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray:has(.wht-tile) { flex: 0 0 100%; flex-wrap: wrap; gap: 8px; }
@@ -1030,3 +1030,20 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-pc:not(.wht-sl) .wht-hand:has(> .wht-card:nth-child(7)) .wht-cname, #wht.wht-pc:not(.wht-sl) .wht-hand:has(> .wht-card:nth-child(7)) .wht-cname.wht-lw { font-size: 14px !important; }
 #wht.wht-pc:not(.wht-sl) .wht-hand .wht-card.wht-sel { transform: translateY(-6px) !important; }
 #wht.wht-pc:not(.wht-sl) .wht-brk { margin-left: 12px; }
+#wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tile b, #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tile .wht-tsize, #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tile .wht-tcost, #wht.wht-pc .wht-pillskip { font-size: 16px; }
+/* an action card is picked: the coins step aside for the Play button */
+#wht.wht-ph.wht-turnk .wht-dock:has(.wht-prim) > .wht-purse, #wht.wht-ph.wht-turnk .wht-dock:has(.wht-prim) > .wht-hpile { display: none !important; }
+#wht.wht-ph.wht-turnk .wht-tray:has(.wht-prim) { flex: 0 0 100%; flex-direction: row-reverse; flex-wrap: nowrap; gap: 10px; }
+/* text floor 14 px in the corners the passes above missed */
+#wht.wht-ph .wht-stmk, #wht.wht-short.wht-ph .wht-stmk { font-size: 14px; }
+#wht.wht-ph .wht-upmark { font-size: 14px; }
+.wh-rnote { font-size: 14px !important; line-height: 1.35; }
+.wh-zoom .wh-card.wh-big .wh-g { font-size: 16px; }
+/* short phone: no power line on the action card, so the picture takes its room; the action colour stays as a thin foot */
+#wht.wht-ph.wht-short .wht-acts .wht-aart { height: calc(100% - 26px); } #wht.wht-ph.wht-short .wht-acts .wht-an { top: calc(100% - 26px); height: 21px; }
+#wht.wht-pc:not(.wht-sl) .wht-brklab { padding-left: 14px; }
+@media (min-width: 1024px) {   /* PC text floor 16 px */
+  #wht.wht-pc:not(.wht-sl) .wht-disp .wht-card .wht-cname, #wht.wht-pc:not(.wht-sl) .wht-disp .wht-card .wht-cname.wht-lw, #wht.wht-pc:not(.wht-sl) .wht-hand:has(> .wht-card:nth-child(7)) .wht-cname, #wht.wht-pc:not(.wht-sl) .wht-hand:has(> .wht-card:nth-child(7)) .wht-cname.wht-lw { font-size: 16px !important; line-height: 1; letter-spacing: -.4px; }
+  #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok.wht-choicecard, #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok.wht-choicecard small { font-size: 16px !important; letter-spacing: -.2px; }
+  #wht.wht-pc:not(.wht-sl) .wht-dock .wht-tok.wht-second:not(.wht-choicecard) { font-size: 16px; }
+}

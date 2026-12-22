@@ -69,7 +69,7 @@ function bfRevealCard(id,who){const c=cd(id);const me=viewSeat();const mine=who=
   const E=BF.ev=BF.ev||{door0:0,door1:0,card:0};const dimg=o.querySelector('.bfd3 img');
   const open=()=>{if(opened||!o.isConnected)return;opened=true;E.door1=E.door1||performance.now();E.card=performance.now();o.classList.add('open');
     if(typeof sfx==='function')sfx(kind==='mon'?'roar':kind==='curse'?'curse':'click');
-    const close=()=>{if(!o.isConnected)return;o.classList.add('out');bfHold(0);setTimeout(()=>o.remove(),260)};BF.revClose=close;setTimeout(close,dur);
+    const close=()=>{if(!o.isConnected)return;o.classList.add('out');bfHold(0);setTimeout(()=>o.remove(),260)};BF.revClose=close;if(p2Wait()&&!tut)o.insertAdjacentHTML('beforeend','<div class="bfgo">Tap to continue</div>');else setTimeout(close,dur);
     if(!mine&&typeof UI!=='undefined')UI.hold=Math.max(UI.hold||0,Date.now()+dur)};
   BF.revClose=()=>{if(!o.isConnected)return;o.remove();bfHold(0)};
   E.door0=performance.now();o.classList.add('door');
@@ -125,7 +125,7 @@ function bfFly(id,fr,to,quick){if(!BF.motion())return;const e=document.createEle
   const a=e.animate([{transform:`translate(${sx}px,${sy}px) scale(${quick?1:.6}) rotate(-8deg)`,opacity:1},{transform:`translate(${(sx+tx)/2}px,${Math.min(sy,ty)-60}px) scale(1.15) rotate(4deg)`,opacity:1,offset:.55},{transform:`translate(${tx}px,${ty}px) scale(.5)`,opacity:0}],{duration:quick?450:1000,easing:'cubic-bezier(.3,.7,.3,1)'});a.onfinish=()=>e.remove()}
 function bfFloat(el,txt,cls){if(!el||!BF.motion()||(G&&G.winner))return;requestAnimationFrame(()=>bfFloatAt(el,txt,cls))}
 // placed one frame later: during render the hand and table are still settling, so the hero is not yet where it will sit (review r2 #8)
-function bfFloatAt(el,txt,cls){if(!el.isConnected)return;const r=el.getBoundingClientRect();if(!r.width)return;const f=document.createElement('div');f.className='bffloat '+(cls||'');f.textContent=txt;f.style.left=Math.max(64,Math.min(innerWidth-64,r.left+r.width/2))+'px';const onTrk=el.closest('.trk');const bb=document.querySelector('.gx-bar');f.style.top=Math.max((bb?bb.getBoundingClientRect().bottom:0)+56,onTrk?r.bottom+34:r.top-16)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),4100)}
+function bfFloatAt(el,txt,cls){if(!el.isConnected)return;const r=el.getBoundingClientRect();if(!r.width)return;const f=document.createElement('div');f.className='bffloat '+(cls||'');if(PB.cur)f.dataset.ev=PB.cur.t;f.textContent=txt;f.style.left=Math.max(64,Math.min(innerWidth-64,r.left+r.width/2))+'px';const onTrk=el.closest('.trk');const bb=document.querySelector('.gx-bar');f.style.top=Math.max((bb?bb.getBoundingClientRect().bottom:0)+56,onTrk?r.bottom+34:r.top-16)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),4100)}
 function bfRead(t){return 4000+Math.ceil(String(t).split(/\s+/).length/10)*1000}
 function bfOne(){document.querySelectorAll('.bfbub').forEach(x=>x.remove())}
 function bfBubble(s,txt){if(!UI.hints&&!(typeof tutOn==='function'&&tutOn()))return;const el=document.querySelector(`#phopps [data-opp="${s}"],#app .opps [data-opp="${s}"]`);if(!el||!BF.motion())return;const r=el.getBoundingClientRect();const b=document.createElement('div');b.className='bfbub';b.style.setProperty('--c',PCOL[s]);b.textContent=txt;b.style.left=Math.max(8,Math.min(innerWidth-208,r.left))+'px';b.style.top=(r.bottom+4)+'px';bfOne();document.body.appendChild(b);setTimeout(()=>b.remove(),bfRead(txt))}
@@ -259,7 +259,7 @@ function dkGoal(){if(document.getElementById('dkgoal'))return;const o=document.c
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('dkgoal'))dkGoalClose()});
 function dkGoalClose(){const o=document.getElementById('dkgoal');if(o)o.remove()}
 document.addEventListener('pointerdown',e=>{const o=document.getElementById('dkgoal');if(o&&Date.now()-(UI.goalAt||0)>250){e.preventDefault();e.stopPropagation();setTimeout(dkGoalClose,0);return}
-  if(e.target.closest&&e.target.closest(document.documentElement.classList.contains('ph')?'#phchip':'#phchip,#docktitle')&&!document.querySelector('.gxh-bub,.gxh-card,#bfrev')&&typeof G!=='undefined'&&G)dkGoal()},true);
+  if(e.target.closest&&e.target.closest(document.documentElement.classList.contains('ph')?'#phchip':'#phchip,#docktitle')&&!PB.cur&&!document.querySelector('.gxh-bub,.gxh-card,#bfrev')&&typeof G!=='undefined'&&G)dkGoal()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')dkGoalClose()});
 (function(){const r0=render;render=function(){const x=r0.apply(this,arguments);try{if(G&&!G.tut&&!(typeof tutOn==='function'&&tutOn())&&G.mode!=='ai'&&G.mode!=='net'&&UI.goalGid!==G.gid&&G.turn<=1&&G.phase==='setup'&&!/[?&]scn=/.test(location.search)){UI.goalGid=G.gid;setTimeout(()=>{if(!G||G.tut||(typeof tutOn==='function'&&tutOn())||(typeof TUTG!=='undefined'&&TUTG))return;let seen=0;try{seen=localStorage.getItem('dkd_goal');localStorage.setItem('dkd_goal','1')}catch(e){}if(!seen)dkGoal()},600)}}catch(e){}return x}})();
 // a coach bubble or lesson card just closed: the finger that tapped "Got it" may tap again on the card that was under it; swallow that for a moment (review r2 #7)

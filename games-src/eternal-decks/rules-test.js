@@ -1,4 +1,4 @@
-// Eternal Decks rules tests: one test per rule id of REAL-GAME-SPEC.md (R1..R48), then bot sweeps (random must lose, AI teammates win a fair share).
+// Nine Sleepers rules tests: one test per rule id of REAL-GAME-SPEC.md (R1..R48), then bot sweeps (random must lose, AI teammates win a fair share).
 // Run: node rules-test.js        QUICK=1 node rules-test.js (smaller sweeps)
 const ED = require('./src/engine.js'), B = require('./src/bot.js');
 let fail = 0, n = 0; const T = (id, c, m) => { n++; if (!c) { fail++; console.log('FAIL', id, m || ''); } };

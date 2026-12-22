@@ -152,3 +152,5 @@ html body.gwp.dirshot #phSheet { min-height: 88px; box-sizing: border-box; } htm
 html body.gwp #map .tok.off { visibility: visible; }   /* figures no longer pop in after a glide */
 html body.gwp #t2M .t2arrow, html body.gwp.dirshot #t2R { display: none; }   /* #gwP draws the arrow, the outline and the names */
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) { html body.gwp #t2tray .t2rvrow { display: none !important; } }
+#gwN .nm.cut, #map .tok .plq.cut text { visibility: hidden; }
+#t2zoom.phfull .scard.phwar { display: flex; flex-direction: column; height: 100%; padding-bottom: 0; } #t2zoom.phfull .phwar h2 { min-height: 44px; margin-left: 10px; } .phwar .wscroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 10px calc(28px + var(--sab, 0px)); touch-action: pan-y; } .phwar .wr { width: calc(100% + 20px); margin-left: -10px; margin-right: -10px; padding: 6px 10px; }

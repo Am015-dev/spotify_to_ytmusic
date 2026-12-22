@@ -81,12 +81,12 @@
       fail: function () { return G && G.turn.hand.length === 0 && E.score(s0()).water < 8 ? 'Only the longest connected river scores: keep your water in one line.' : false; },
       hints: ['Water runs in one connected line.', { say: 'Lay each water next to the last, in one line from the drop.', target: '#map .hx.glow' }],
       debrief: 'A line of four water hexes makes a river of 8.' },
-    { id: 'animal', title: 'Settle an animal', rule: 'When a card says Home ready, tap it and then the glowing hex; the animal moves in and scores.', par: 3,
+    { id: 'animal', title: 'Settle an animal', rule: 'When a card says Ready, tap it and then the yellow hex; the animal moves in and scores.', par: 3,
       goal: 'Take a card that fits, then settle its animal.',
       setup: function () { return stack({ board: { '2,2': ['leaf'], '1,1': ['water'] }, took: 0, hand: [], cards: [], row: [5, 1, 3, 10, 12] }); },
       success: function () { return G && E.score(s0()).animals >= 2; },
-      fail: function () { return G && s0().turns >= 1 ? 'The turn ended with no animal home: take a card whose habitat you built, then tap Home ready and the hex.' : false; },
-      hints: ['Take a card whose habitat you have already built.', { say: 'Take that card, then tap Home ready and the glowing hex.', target: '#strip .acard.playable' }],
+      fail: function () { return G && s0().turns >= 1 ? 'The turn ended with no animal home: take a card whose habitat you built, then tap that card and the hex.' : false; },
+      hints: ['Take a card whose habitat you have already built.', { say: 'Take that card, then tap it again and the yellow hex.', target: '#strip .acard.playable' }],
       debrief: 'The animal moved in and scored.' }
   ];
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
