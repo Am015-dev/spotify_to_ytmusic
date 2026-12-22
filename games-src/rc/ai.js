@@ -16,7 +16,13 @@ function aiChoose(title,opts,c,extra){const kind=extra&&extra.kind;const val=o=>
   switch(kind){
   case 'roofpal':{if(extra.sign>0)return best(o=>/Roof/.test(o.l)?(G.camp.roof<=G.camp.pal?2:1):1.5);return best(o=>/oof/.test(o.l)?G.camp.roof-(weatherAhead()?1.5:0):G.camp.pal)}
   case 'inv':return best(o=>{const k=(o.frames&&o.frames[0]&&o.frames[0].key);return invValue(k)});
-  case 'loseitem':return best(o=>-invValue(o.frames[0].key));
+  case 'loseitem':return best(o=>-invValue(o.frames[0].key)-(G.scen==='settlers'&&G.sc.goals.includes(o.frames[0].key)?20:0));
+  case 'aid':return 0;
+  case 'save':return c.det>=4&&G.res.wood<4?0:1;
+  case 'mysgo':{const w=c;return w&&lifeN(w)<5?1:0}
+  case 'fever':return 0;
+  case 'prod':{const n=living().length-food();return best(o=>o.r===(n>0?'food':'wood')?1:0)}
+  case 'xbuild':return best(o=>({shelter:20,roof:8,pal:4,weapon:4})[o.key]||invValue(o.key)+3);
   case 'exh':return best((o,i)=>o.frames&&o.frames[0]&&o.frames[0].p!=null?dist(G.camp.pos,o.frames[0].p)+(/wood/.test(o.l)?.5:0):i);
   case 'tile':return best(o=>{const p=o.frames[0].p;return dist(G.camp.pos,p)*2-(tileAt(p)?tileAt(p).src.length:0)});
   case 'ash':case 'chart':case 'mysskip':return 0;
@@ -33,7 +39,7 @@ function aiChoose(title,opts,c,extra){const kind=extra&&extra.kind;const val=o=>
   case 'starve':return 0;
   case 'heal':return 0;case 'disc':return best(o=>discValue(o.frames[0].k1));
   case 'tiles':return best(o=>{const n=o.frames[0].n;const t=TILES.find(x=>x.no===n);return (explored().has(t.terr)?0:3)+t.src.length+(t.shelter?1:0)});
-  case 'track':{const k=extra.beast;return BEAST[k].str>G.weapon+1?1:0}
+  case 'track':{const k=extra.beast;if(opts.length<2)return 0;return BEAST[k].str>G.weapon+1?1:0}
   case 'fortify':return hasShelter()&&G.camp.pal<G.weapon?0:opts.length-1;
   case 'reclaim':return 0;
   default:return best(val)}}
@@ -50,7 +56,7 @@ function invValue(k){if(!k)return 0;let v=INV_BASE[k]||2;const I=invReq(k)||{};
   if(k==='bell')v+=G.map.filter(m=>m.fog).length*1.5;if(['bricks','fire','wall','moat','fence'].includes(k)&&!hasShelter())v-=1;
   if(G.round>G.rounds-2&&!['cross','lifeboat','jraft','mast','fire','skiff'].includes(k)&&!(G.scen==='settlers'&&G.sc.goals&&G.sc.goals.includes(k)))v*=.4;return v}
 function aiMoveCamp(){if(SC().aiMove)return SC().aiMove();const m=G.map[G.camp.pos];const t=campTile();if(!t)return null;const bad=m.fog||t.src.every((s,i)=>m.exh[i]);if(!bad||G.camp.shelter)return null;
-  let best=null,bv=0;for(const p of MAP[G.camp.pos].adj){const u=tileAt(p);if(!campCan(p))continue;const v=u.src.filter((s,i)=>!G.map[p].exh[i]).length+(u.shelter?2:0);if(v>bv){bv=v;best=p}}return best}
+  let best=null,bv=0;for(const p of MAP[G.camp.pos].adj){const u=tileAt(p);if(!campCan(p)||G.map[p].fog)continue;const v=u.src.filter((s,i)=>!G.map[p].exh[i]).length+(u.shelter?2:0);if(v>bv){bv=v;best=p}}return best}
 // ---------- the planner ----------
 var AIW=Object.assign({wp:2.2,ap:1.4,stop:.9,food:6,wood:2,camp:1.2,roof:8,hunt:4,expl:3.5,fneed:2,wneed:.9,inv:1,pal:1,wpn:1,rest:1.5,resth:6,campm:1.6,xneed:.6,xearly:1.5,pile:0,shel:9,thr:1,sure:.8,huntw:1.8,keep:.7,keepl:.3,shkeep:2,brothd:4,brothf:0,pepd:5,pepm:2,thrd:4,rem:4,spare:5,fire:5,roofn:0},typeof AIWX!=='undefined'?AIWX:{});
 // Marooned has its own job values, found by search over simulated games (rules-notes.md, Computer castaways)
@@ -132,13 +138,19 @@ function aiPlan1(forChars){if(!planOpen())return;forChars=forChars||G.chars.filt
   // Friday alone takes a gamble on a gather (a "?" only costs him a wound)
   const fr=aiPawnPool(forChars).find(p=>p.f);if(fr&&G.fri.w<FRIDAY.die-1){const c2=aiCandidates(st).filter(c=>c.type==='gather'&&!findAct(c.type,c.tgt)&&actNeed({type:'gather',tgt:c.tgt,pw:[]}).need===1).sort((a,b)=>b.v-a.v)[0];if(c2)place(fr.id,'gather',c2.tgt)}
   // leftover character pawns: rest when hurt, otherwise arrange the camp
-  for(const p of aiPawnPool(forChars).filter(p=>p.c!=null)){const c=P(p.c);const hurt=c.w>0&&(c.w>=CHARS[c.k].die*.35||G.round>=G.rounds-1);const campOk=actNeed({type:'camp'}).need===1;if(!place(p.id,hurt||!campOk?'rest':'camp',null))continue;if(campOk&&!place(p.id,'camp',null))continue;place(p.id,'rest',null)}
+  for(const p of aiPawnPool(forChars).filter(p=>p.c!=null)){const c=P(p.c);const hurt=c.w>0&&(c.w>=CHARS[c.k].die*.35||G.round>=G.rounds-1);const campOk=actNeed({type:'camp'}).need===1;if(!place(p.id,hurt||!campOk?'rest':'camp',null))continue;if(campOk&&!place(p.id,'camp',null))continue;if(!place(p.id,'rest',null))continue;const w=whereGo(p.id);if(w)place(p.id,...w)}
   // spare helpers raise dice actions to sure success
   for(const p of aiPawnPool(forChars).filter(p=>p.c==null))for(const a of G.plan.acts){const n=actNeed(a);if(n.roll&&a.pw.length<n.max&&!pawnWhy(p.id,a)){a.pw.push(p.id);break}}
+  // a job left with too few pawns gets a free one, or is given up
+  for(let n=0;n<3;n++){for(const a of G.plan.acts.slice()){for(const p of aiPawnPool(forChars))if(a.pw.length<actNeed(a).need&&!pawnWhy(p.id,a))a.pw.push(p.id);if(a.pw.length<actNeed(a).need&&a.pw.every(q=>{const o=pawnInfo(q);return o&&(o.c==null||forChars.includes(o.c))}))for(const q of a.pw.slice())unplace(q)}
+    for(const p of aiPawnPool(forChars).filter(p=>p.c!=null)){const w=whereGo(p.id);if(w)place(p.id,...w)}}
   if(!AIHINT&&G.plan.acts.some(a=>a.type==='build')&&living().some(c=>forChars.includes(c.i)&&c.k==='carpenter'&&!skillWhy(c.i,'thrifty')&&c.det>=AIW.thrd))useSkill(living().find(c=>c.k==='carpenter').i,'thrifty')}
 // cheap boosts before planning: tokens, items, skills, the signal pile
 function aiPrePlan(forChars){if(!AIHINT)aiBoosts(forChars);if(planOpen())aiPile()}
-function aiBoosts(forChars){const hum=forChars.some(i=>P(i)&&P(i).human);for(let i=G.own.length-1;i>=0&&!hum;i--){const k=G.own[i]&&G.own[i].k;if(!k||k==='leaves'||k==='veggies'&&!living().some(c=>c.w>=3))continue;if(!discWhy(i))discUse(i);if(!planOpen())return}
+function aiBoosts(forChars){const hum=forChars.some(i=>P(i)&&P(i).human);for(let i=G.own.length-1;i>=0&&!hum;i--){const k=G.own[i]&&G.own[i].k;if(!k||k==='leaves')continue;
+    if(G.chars.some(c=>c.human)&&(k==='treasure'||DISCS[k].sc!=null&&/choose|orderTiles|unfog|unexhaust|buildFree/.test(JSON.stringify(SCENARIOS[G.scen].finds[DISCS[k].sc].ops||''))))continue;   // the question would go to a person: leave the find to them
+    if(!discWhy(i))discUse(i);if(!planOpen())return}
+  if(!hum&&G.kept.m_amulet&&markersOn()[0]&&markersOn()[0].v>=5){useKept('m_amulet');if(!planOpen())return}
   for(const it of G.items.slice()){if(it.k==='biscuits'&&food()<eatersNeed())useItem('biscuits');if(it.k==='bottle')useItem('bottle');if(it.k==='pipe')useItem('pipe');if(it.k==='stormglass'&&!G.wxEarly&&(wxTab()[G.round]||[]).length)useItem('stormglass')}
   for(const c of living().filter(c=>forChars.includes(c.i)&&!c.npc)){const tr=[['peptalk',()=>G.morale<AIW.pepm&&c.det>=AIW.pepd],['broth',()=>c.det>=AIW.brothd&&food()<eatersNeed()+AIW.brothf],['remedy',()=>living().some(x=>x.w>=AIW.rem)&&c.det>=3],['keeneye',()=>c.det>=6],['fortify',()=>c.det>=5],['drive',()=>c.det>=7&&G.weapon>=4],['idea',()=>c.det>=6&&G.inv.deck.length]];
     // for a human castaway ( Suggest) only skills that need no answer: a question would stop the plan half-made

@@ -7,34 +7,34 @@
 | Predator animal cards (401-425): cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R146-R170 | PHOTO |
 | Grazer animal cards: cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R171-R195 | PHOTO |
 | Primate animal cards: cost, size, printed gain, category, continent, rock/water | 18 | 18 | in: test: logic-test.js R196-R213 | PHOTO |
-| Reptile animal cards | 25 | 24 | part: 482 misses its 1 water need (and water icon) | PHOTO |
+| Reptile animal cards | 25 | 25 | in | PHOTO |
 | Bird animal cards: cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R239-R263 | PHOTO |
-| Petting animal cards (519-528) | 10 | 0 | part: all 10 give a flat 3 appeal; published 0 printed appeal and +3 per petting icon in your zoo | PHOTO |
-| Animal cards: play conditions and ability numbers | 128 | 0 | part: only spot-checked against the card pictures (those seen agree); not compared one by one | PHOTO |
-| Sponsors 201-209 research | 9 | 4 | part: 203: no money on play, no end point for 3 universities. 204: no money per research icon on play. 206: no appeal per supported project on play. 208: draws a card instead of 1 appeal per research icon (replaced printing). 209: no X-token on play, no end point for 3 universities | PHOTO |
-| Sponsors 210-214 continent scouts | 5 | 0 | part: none gives 1 appeal per own icon of its continent on play; end effects missing on 210 (5 kiosks: 1 cons), 211 (5 occupied size-1: 1 cons), 214 (1 appeal per X-token) | PHOTO |
-| Sponsors 215-230 staff and pledges | 16 | 5 | part: end missing: 216 (9 reputation: 1), 217 (map full: 5 appeal), 219 (up to 3 water+rock pairs: 2 appeal), 220 (9 reputation: 1), 221 (all border spaces: 1). Play effects missing: 220 (3 money), 224, 225 (1 X-token), 228 (2 money per small animal), 229 (1 appeal per small), 230 (2 appeal per large). 222 has no max of 3. 228 asks reputation 6, published 3 | PHOTO |
-| Sponsors 231-235 patronages | 5 | 0 | part: on play ours pays the break income; published: 1 appeal per icon of that kind | PHOTO |
+| Petting animal cards (519-528) | 10 | 10 | in | PHOTO |
+| Animal cards: play conditions and ability numbers | 128 | 128 | in | PHOTO |
+| Sponsors 201-209 research | 9 | 9 | in | PHOTO |
+| Sponsors 210-214 continent scouts | 5 | 5 | in | PHOTO |
+| Sponsors 215-230 staff and pledges | 16 | 16 | in | PHOTO |
+| Sponsors 231-235 patronages | 5 | 5 | in | PHOTO |
 | Sponsors 236-240 experts | 5 | 5 | in: test: logic-test.js R274-R337 | PHOTO |
-| Sponsors 241-242 water and rock staff | 2 | 0 | part: on play: published 1 appeal per water icon (241) and 3 appeal per 2 rock icons (242); ours pays money per covered space | PHOTO |
-| Sponsors 243-253 unique buildings | 11 | 5 | part: 243-247 miss the end point for 6 icons of their kind; 251 misses its water need and its end points (3/6 bears: 1/2) | PHOTO |
-| Sponsors 254-264 | 11 | 9 | part: 256 gives 0 appeal (published 4); 261 lacks its 1 conservation and 1 appeal (replaced printing seen) | PHOTO |
+| Sponsors 241-242 water and rock staff | 2 | 2 | in | PHOTO |
+| Sponsors 243-253 unique buildings | 11 | 11 | in | PHOTO |
+| Sponsors 254-264 | 11 | 11 | in | PHOTO |
 | Base conservation projects (101-112) | 12 | 12 | in: test: logic-test.js R338-R349 | PHOTO |
-| Release projects (113-122) | 10 | 0 | part: values right, but the player who puts one out should get 1 reputation; missing on all 10 | PHOTO |
-| Breeding projects (123-127) | 5 | 0 | part: rewards right; each space asks 1 animal of the kind with a matching partner zoo, ours asks 3/2/1 | PHOTO |
-| Other zoo-deck projects (128-132) | 5 | 4 | part: 129 middle space asks 3 rock icons, ours 4 | PHOTO |
+| Release projects (113-122) | 10 | 10 | in | PHOTO |
+| Breeding projects (123-127) | 5 | 5 | in | PHOTO |
+| Other zoo-deck projects (128-132) | 5 | 5 | in | PHOTO |
 | Final scoring cards (001-011) | 11 | 11 | in: test: logic-test.js R370-R380 | PHOTO |
 | Action cards (5 types, 2 sides, 4 colours) | 20 | 20 | in: test: logic-test.js R22-R70 | BOOK |
 | Universities: kinds (4 tiles each) | 3 | 3 | in: test: logic-test.js R381-R383 | BOOK |
 | Partner zoos: continents (4 tiles each) | 5 | 5 | in: test: logic-test.js R384-R388 | BOOK |
-| Bonus tiles (9, 4 per game) | 9 | 9 | part: count and placement right; what each tile does is our own list, not checked against a picture | BOOK |
-| Zoo maps for first games (A and 0) | 2 | 1 | part: map 0 spaces are our own (no public picture found); A: last-worker bonus unreadable, none given | PHOTO |
+| Bonus tiles (9, 4 per game) | 9 | 9 | in | PHOTO |
+| Zoo maps for first games (A and 0) | 2 | 2 | in | PHOTO |
 | Advanced zoo maps (1-8) | 8 | 8 | in: test: logic-test.js R113-R145 | PHOTO |
 | Game board, association board (tracks, display, break, donations) | 2 | 2 | in: test: logic-test.js R71-R89 | BOOK |
 | Standard enclosures (sizes 1-5) | 90 | 90 | ours: digital supply without limit; the book allows substitutes when tiles run out | BOOK |
 | Special enclosures (petting yard, reptile house, aviary; 4 each) | 12 | 12 | in: test: logic-test.js R130 | BOOK |
 | Kiosk / pavilion tiles | 34 | 34 | ours: digital supply without limit | BOOK |
-| Unique buildings | 15 | 15 | part: outlines are our own; the card pictures show the published ones | PHOTO |
+| Unique buildings | 15 | 15 | in | PHOTO |
 | X-tokens, double, sting and squeeze tokens (20 + 8 + 8 + 8) | 44 | 44 | ours: kept as counters without supply limit | BOOK |
 | Break token | 1 | 1 | in: test: logic-test.js R11 | BOOK |
 | Per player: 3 counters, 4 workers, 25 tokens | 32 | 32 | in: test: logic-test.js R10 | BOOK |
@@ -55,7 +55,7 @@
 | The Animals card starts in slot 1; the other four are shuffled into slots 2-5. |  | in | logic-test.js R9 |
 | Each player starts with 1 active helper (association worker); 3 more are asleep. |  | in | logic-test.js R10 |
 | The break track is 9 / 12 / 15 spaces long for 2 / 3 / 4 players. |  | in | logic-test.js R11 |
-| Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo. |  | part: printed kiosk rests on a public FAQ reading | logic-test.js R12 |
+| Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo. |  | in | logic-test.js R12 |
 | 4 bonus tiles are in play: 2 beside conservation space 5 and 2 beside space 8. |  | in | logic-test.js R13 |
 | The zoo deck has 212 cards (128 animals, 64 sponsors, 20 conservation projects). |  | in | logic-test.js R14 |
 | After an action the used card goes to slot 1 and the cards left of its old slot shift one slot right. |  | in | logic-test.js R15 |
@@ -103,8 +103,8 @@
 | A second worker of yours on the same task needs 2 workers. |  | in | logic-test.js R57 |
 | A 3rd and 4th partner zoo need Association side II. |  | in | logic-test.js R58 |
 | Side II: after at least one task you may make one donation: pay, gain 1 conservation. |  | in | logic-test.js R59 |
-| Donation costs rise 2, 2, 5, 5, 7, 7, 10, 10, then 12 each. |  | in | logic-test.js R60 |
-| 2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12. |  | part: layout of the 2-player donation column is read from art | logic-test.js R61 |
+| Donation costs rise 2, 5, 5, 7, 7, 10, 10, then 12 each. |  | in | logic-test.js R60 |
+| 2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12. |  | in | logic-test.js R61 |
 | Supporting a project gives its conservation and moves a left-edge token, gaining the bonus it uncovered. |  | in | logic-test.js R62 |
 | A player supports each project at most once. |  | in | logic-test.js R63 |
 | Played projects above the board are capped at the player count (2 for 2 players); the oldest is discarded. |  | in | logic-test.js R64 |
@@ -122,7 +122,7 @@
 | Reputation above 15 turns into appeal. |  | in | logic-test.js R76 |
 | Reputation 5 gives an upgrade, reputation 8 wakes a helper. |  | in | logic-test.js R77 |
 | Appeal stops at 113 and conservation at 41. |  | in | logic-test.js R78 |
-| Reputation range: reputation 1 reaches folder 1, 4 reaches folder 3, 10 reaches folder 5 (other steps HOUSE), 13 reaches folder 6. |  | part: middle steps of the reputation range are our reading of the printed track | logic-test.js R79 |
+| Reputation range: reputation 1, 2-3, 4-6, 7-9, 10-12, 13-15 reach folders 1 to 6. |  | in | logic-test.js R768 |
 | The break happens after the turn of the player who filled the track; that player gains 1 X-token. |  | in | logic-test.js R80 |
 | Break step 1: discard down to 3 cards (5 with the hand-limit university). |  | in | logic-test.js R81 |
 | Break: all helpers come back. |  | in | logic-test.js R82 |
@@ -189,18 +189,24 @@
 | Patron heights: a building on a patron space turns deck cards over until a sponsor shows; the others are discarded. |  | in | logic-test.js R143 |
 | Patron heights: patron spaces are no placement bonus (Dig Site ignores them). |  | in | logic-test.js R144 |
 | Patron heights: with all three covered every sponsor counts 1 level lower, also when you pay for it. |  | in | logic-test.js R145 |
-| Solo and friendly play: the sting ability becomes "gain X-tokens" (1 or 2) |  | missing: ours does nothing in solo |  |
-| Solo and friendly play: the squeeze ability becomes "one action card to slot 1" |  | missing: ours does nothing in solo |  |
-| Solo and friendly play: the stealing ability becomes "draw 1 or 2 deck cards" |  | part: ours takes a display card in range; no test |  |
-| Solo and friendly play: the trance ability becomes "take one other action" |  | part: ours uses an own slot 1-3 card; no test |  |
-| Solo: the "more categories than your right neighbour" final card is replaced by another draw |  | missing |  |
-| Groups that dislike attacks may use the solo effects instead (option) |  | missing |  |
-| Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more |  | missing |  |
+| Solo and friendly play: the sting ability becomes "gain X-tokens" (1 or 2) |  | in | logic-test.js R751 |
+| Solo and friendly play: the squeeze ability becomes "one action card to slot 1" |  | in | logic-test.js R756 |
+| Solo and friendly play: the stealing ability becomes "draw 1 or 2 deck cards" |  | in | logic-test.js R752 |
+| Solo and friendly play: the trance ability becomes "take one other action" |  | in | logic-test.js R757 |
+| Solo: the "more categories than your right neighbour" final card is replaced by another draw |  | in | logic-test.js R763 |
+| Groups that dislike attacks may use the solo effects instead (option) |  | in | logic-test.js R762 |
+| Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more |  | in | logic-test.js R764 |
 | Advanced maps may also be laid out (players + 1) and picked in reverse turn order |  | missing |  |
 | Suggested starting decks for a first game |  | ours: ours suggests a hand picked by the computer player |  |
-| A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties |  | part: built (engine.js moveIn), no test |  |
-| A released animal in a special enclosure gives its token spaces back |  | part: no test found for the special-enclosure case |  |
-| The display is refilled only after the whole turn |  | part: no test row found |  |
+| A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties |  | in | logic-test.js R765 |
+| A released animal in a special enclosure gives its token spaces back |  | in | logic-test.js R766 |
+| The display is refilled only after the whole turn |  | in | logic-test.js R767 |
+| An animal's partner-zoo condition asks for a zoo of its own continent; a sponsor's for any |  | in | logic-test.js R741 |
+| Bonus action from a card: used like a turn (X-tokens, double token), then that card goes to slot 1; no X-token action instead |  | in | logic-test.js R744 |
+| Double token on the X-token action: 2 X-tokens |  | in | logic-test.js R745 |
+| Final cards: only the drop at 10 conservation (or at the end) removes one; every other one kept scores |  | in | logic-test.js R749 |
+| A base project played from the hand lies above the board: it can be pushed off, and any-icon tokens do not work on it |  | in | logic-test.js R748 |
+| Empty-space sponsor: every group of 6 connected spaces counts for itself |  | in | logic-test.js R732 |
 
 ### Ravine Maps (2022, off by default): not started
 

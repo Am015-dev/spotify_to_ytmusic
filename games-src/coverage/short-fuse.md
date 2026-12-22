@@ -150,20 +150,20 @@
 | Sound jobs can be played with the recording (web code on the card) |  | ours: told by the page itself, no phone or code needed; our own words and sounds | logic-test.js R168 |
 | Solo play (not in the rule book) |  | ours: computer teammates fill empty seats; a one-person variant is mentioned by listings only |  |
 
-### Extra job A: marked reds (job 67) (2024, off by default): incomplete
+### Extra job A: marked reds (job 67) (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Job card 67 | 1 | 0 | missing | BOOK |
+| Job card 67 | 1 | 1 | in: test game/x-test.js x1-1 | BOOK |
 | New pieces needed (base pieces only) | 0 | 0 | in: no new pieces; nothing to build. test logic-test.js R1 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up: wires of one job are dealt from one shuffled pool | replaces: All 48 blue, no yellow, and 2 red per stand (8 or 10) dealt face down, exactly two to each stand, before sorting | missing |  |
-| Board markers show which reds are in play | removes: No red markers go on the board | missing |  |
-| Info tokens start in the supply | adds: Each owner lays beside each stand the number tokens matching the whole-number part of the two reds on it (red 2.5 gives a 2) | missing |  |
-| Opening info token per player | exception: Still placed, chosen from the tokens left in the supply | missing |  |
-| A miss or the note card places a token | exception: If no token of that value is left, the value is said aloud and no token is placed | missing |  |
+| Set-up: wires of one job are dealt from one shuffled pool | replaces: All 48 blue, no yellow, and 2 red per stand (8 or 10) dealt face down, exactly two to each stand, before sorting | in | game/x-test.js x1-1 |
+| Board markers show which reds are in play | removes: No red markers go on the board | in | game/x-test.js x1-2 |
+| Info tokens start in the supply | adds: Each owner lays beside each stand the number tokens matching the whole-number part of the two reds on it (red 2.5 gives a 2) | in | game/x-test.js x1-3 x1-7 |
+| Opening info token per player | exception: Still placed, chosen from the tokens left in the supply | in | game/x-test.js x1-4 |
+| A miss or the note card places a token | exception: If no token of that value is left, the value is said aloud and no token is placed | in | game/x-test.js x1-5 x1-6 |
 
 ### Three pencil jobs (68-70) (2024, off by default): not started
 

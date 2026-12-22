@@ -7,7 +7,7 @@ rd = lambda p: open(p, encoding='utf-8').read()
 SH = lambda f: os.path.join(SP, 'shell', f)
 parts = sorted((f for f in os.listdir(S) if re.match(r'ui\d+\.js$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))
 open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.join(S, f)) for f in parts))
-SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'icons.js': os.path.join(S, 'icons.js'), 'data.js': os.path.join(S, 'data.js'),
+SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'icons.js': os.path.join(S, 'icons.js'), 'data.js': os.path.join(S, 'data.js'), 'tiles.js': os.path.join(S, 'tiles.js'), 'maps-x.js': os.path.join(S, 'maps-x.js'), 'forum.js': os.path.join(S, 'forum.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'art.js': os.path.join(S, 'art.js'), 'ui.js': os.path.join(D, 'ui.js'),
        'points.js': os.path.join(S, 'points.js'), 'boxes.js': os.path.join(S, 'boxes.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
        'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js'), 'dev.js': os.path.join(S, 'dev.js'), 'gx-devreport.js': SH('gx-devreport.js')}   # dev bug notes: inert unless ?dev=1

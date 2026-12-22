@@ -1,0 +1,1185 @@
+{
+ "slug": "redline-rally",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2022,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Circuits with their corners, limits, laps and rival lines",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Circuit cards (which corner has which press letter)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Cars, mats and gear sticks in player colours",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Speed cards 1 to 4, three of each for 6 players",
+     "published": 72,
+     "ours": 72,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Start cards (0, 5, one heat) for 6 players",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Stress cards in the box",
+     "published": 37,
+     "ours": 37,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Heat cards in the box",
+     "published": 48,
+     "ours": 48,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Regular garage cards (17 kinds, two of each)",
+     "published": 34,
+     "ours": 34,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Advanced garage cards (31 kinds, two of each)",
+     "published": 62,
+     "ours": 62,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Garage families",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Card symbols",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Weather tokens",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Road signs (6 kinds, two of each)",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Automated rival cards",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Event cards (3 seasons: 3, 3 and 4 races)",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Sponsor cards (5 kinds, 7 of each)",
+     "published": 35,
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Press markers",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score pad (the season table keeps the points)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Mats for seasons and automated rivals (piles lie in the race window)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: 12 speed cards, 3 start cards and the stress of the circuit shuffled; heat of the circuit in the engine; gear 1; 7 cards",
+     "state": "in",
+     "test": "logic-test.js R1-R5, R77",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: grid by lot, two cars a row, filled from the front, behind the line",
+     "state": "in",
+     "test": "logic-test.js R7; full-test.js draft",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An expert may take 1 or 2 of his own heat out",
+     "state": "in",
+     "test": "exp-test.js expert",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First game: the first circuit, 1 lap",
+     "state": "in",
+     "test": "table-test.js first game",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All choose gear and cards at the same time; then car by car from the front, each a whole turn",
+     "state": "in",
+     "test": "turn-test.js 2 cards",
+     "source": "BOOK"
+    },
+    {
+     "rule": "1 Gear: one step free, two steps 1 heat, never three",
+     "state": "in",
+     "test": "turn-test.js 1 gear",
+     "source": "BOOK"
+    },
+    {
+     "rule": "2 Cards: as many as the gear, face down, never heat",
+     "state": "in",
+     "test": "turn-test.js 2 cards",
+     "source": "BOOK"
+    },
+    {
+     "rule": "3 Reveal: add up and drive at once; plus and stress flip to the next speed card 1 to 4",
+     "state": "in",
+     "test": "turn-test.js 3 reveal",
+     "source": "BOOK"
+    },
+    {
+     "rule": "3 Two cars a space; a full space pushes back; cars never stop a pass; the inside spot is ahead",
+     "state": "in",
+     "test": "turn-test.js 3 move",
+     "source": "BOOK"
+    },
+    {
+     "rule": "4 Last car (last two from 5 cars): 1 further as speed, 1 cooling, never saved",
+     "state": "in",
+     "test": "turn-test.js 4 last car",
+     "source": "BOOK"
+    },
+    {
+     "rule": "5 Reactions in any order, each one finished",
+     "state": "in",
+     "test": "full-test.js any order",
+     "source": "BOOK"
+    },
+    {
+     "rule": "5 Cooling: 3 in gear 1, 1 in gear 2",
+     "state": "in",
+     "test": "turn-test.js 5 react",
+     "source": "BOOK"
+    },
+    {
+     "rule": "5 Boost once a turn, 1 heat, counts as speed",
+     "state": "in",
+     "test": "turn-test.js 5 react",
+     "source": "BOOK"
+    },
+    {
+     "rule": "6 Slipstream: beside or right behind, 2 further, once, no speed, never over the finish line or after it",
+     "state": "in",
+     "test": "turn-test.js 6 slipstream",
+     "source": "BOOK"
+    },
+    {
+     "rule": "7 Corners: each line by itself, 1 heat for each point too fast",
+     "state": "in",
+     "test": "turn-test.js 7 corners",
+     "source": "BOOK"
+    },
+    {
+     "rule": "7 Spin: pay all, stop before the line, gear 1, 1 or 2 stress",
+     "state": "in",
+     "test": "turn-test.js 7 corners; full-test.js no sponsor after a spin",
+     "source": "BOOK"
+    },
+    {
+     "rule": "8 Throw away any card but heat and stress",
+     "state": "in",
+     "test": "turn-test.js 8 discard",
+     "source": "BOOK"
+    },
+    {
+     "rule": "9 Played cards away, draw to 7",
+     "state": "in",
+     "test": "turn-test.js 9 refill",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Empty deck: shuffle the discard at once, without the cards in play",
+     "state": "in",
+     "test": "logic-test.js R17, R21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Too few cards: fill with heat, no move, gear 1",
+     "state": "in",
+     "test": "turn-test.js 2 cards: too few",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Nobody may look through a discard pile",
+     "state": "in",
+     "test": "exp-table-test.js only the top card is open",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: first over the line; same round: furthest, then the inside spot; no limits after the line",
+     "state": "in",
+     "test": "rules-test.js finish-tie",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The race goes on until all are in; help for the last cars by the number that started",
+     "state": "in",
+     "test": "rules-test.js race-continues-until-all-finish",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Garage: three rounds, one card per driver + 3, back, front, back; leftovers away; start cards stay out",
+     "state": "in",
+     "test": "full-test.js draft",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Garage quick start: 3 regular cards by chance",
+     "state": "in",
+     "test": "full-test.js whole races, garage deal",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Garage cards: regular, advanced or both",
+     "state": "in",
+     "test": "full-test.js counts",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Musts: pay heat, scrap, corner limit, one use; a card that cannot be paid is replaced by a flip",
+     "state": "in",
+     "test": "full-test.js symbols",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Options: cool, slipstream, drop stress, come back, salvage, quick play, full gas",
+     "state": "in",
+     "test": "full-test.js symbols",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Brake cards: choose the speed after everything else is seen",
+     "state": "in",
+     "test": "full-test.js value",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Automated rivals: one card a round; behind their line up to the corner, past it limit + number; never two corners; no heat, no slipstream",
+     "state": "in",
+     "test": "full-test.js rivals",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Automated rivals count for the last-car bonus and get none",
+     "state": "in",
+     "test": "full-test.js six cars",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tougher automated rivals: top speed +1 or +2",
+     "state": "in",
+     "test": "exp-test.js tougher automated rivals",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Playing alone against automated rivals",
+     "state": "in",
+     "test": "full-test.js whole races",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Weather: one token changes heat or stress before the race and acts in weather zones",
+     "state": "in",
+     "test": "full-test.js weather",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Road signs: one per corner; six effects on a corner or on the part after it",
+     "state": "in",
+     "test": "full-test.js signs",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Weather and signs are drawn before the garage",
+     "state": "in",
+     "test": "full-test.js season race",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Season: events in order, one new garage card a race, the last on the grid may swap, leftovers back",
+     "state": "in",
+     "test": "full-test.js season",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Season: grid by points; level: better place in the last race",
+     "state": "in",
+     "test": "full-test.js next grid",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Season points 9 6 4 3 2 1; the best total wins",
+     "state": "in",
+     "test": "full-test.js jury, final show",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sponsor cards: into the hand, one use, kept for the next race; pile empty: shuffle the used ones",
+     "state": "in",
+     "test": "full-test.js a sponsor card leaves",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Press corner: by slipstream or 2 over the limit with its sign, once a passage, not after a spin",
+     "state": "in",
+     "test": "full-test.js press",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Next season: everybody keeps one garage card",
+     "state": "in",
+     "test": "full-test.js new season",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A season of your own: circuits in any order, a random event on each",
+     "state": "in",
+     "test": "full-test.js whole seasons, own",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ten special events",
+     "state": "in",
+     "test": "full-test.js event rules",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A season can be left and continued",
+     "state": "in",
+     "test": "exp-table-test.js season left and continued",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tournament mode: gears stay secret until each car reveals; two gears are paid at the reveal; a mistake is corrected by one card less or one flip more",
+     "state": "in",
+     "test": "exp-test.js tournament",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "The rain box",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Circuits",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Circuit cards",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Car, mat and gear stick",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Speed cards",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Start cards",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Heat cards",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Stress cards",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Advanced garage cards 49 to 54, two of each",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Flooded spaces on Storm Bridge",
+     "published": 19,
+     "ours": 19,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Sponsor cards (one new kind)",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Event cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "New card symbol",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score pad (the season table)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Rival lines before the corners",
+     "published": 11,
+     "ours": 9,
+     "state": "part",
+     "source": "BOOK, PHOTO",
+     "note": "Cactus Bend: the lines of corners 2 and 3 are hidden in every public picture; ours stand 5 and 6 spaces before the corner"
+    },
+    {
+     "what": "Arrows for automated rivals on Cactus Bend",
+     "published": "unknown",
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK, PHOTO",
+     "note": "spaces 12-18, 34-36, 41 and 42 are hidden in every public picture: no arrow there"
+    },
+    {
+     "what": "Press letters on Cactus Bend",
+     "published": 5,
+     "ours": 0,
+     "state": "part",
+     "source": "BOOK, PHOTO",
+     "note": "its circuit card is in no public picture; event Safety Kerbs uses letter C = the limit 4 corner, counted as on the other cards"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One gear down is free, two cost 1 heat",
+     "change": "standing on water at the start of the round, any shift down costs 1 heat more: 1 or 2",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js flooded road",
+     "source": "BOOK"
+    },
+    {
+     "rule": "6 heat and 3 stress for each car",
+     "change": "Storm Bridge 7 heat; Cactus Bend 2 stress",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js heat and stress of the circuit",
+     "source": "LIST"
+    },
+    {
+     "rule": "Heat comes back to the engine only from the hand",
+     "change": "deep cool: up to # heat from the discard, in the reactions, also where cooling is forbidden",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js deep cool",
+     "source": "BOOK, FORUM"
+    },
+    {
+     "rule": "The press gives one sponsor card",
+     "change": "event World Tour: two",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js e11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Slipstream in every gear",
+     "change": "event Storm Front: only in gear 3 or 4",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js e12",
+     "source": "LIST"
+    },
+    {
+     "rule": "Heat is never thrown away",
+     "change": "event Safety Kerbs: allowed in step 8",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js e13",
+     "source": "LIST"
+    },
+    {
+     "rule": "The last cars get help",
+     "change": "event Cloudburst: no help",
+     "kind": "removes",
+     "state": "in",
+     "test": "exp-test.js e14",
+     "source": "LIST"
+    },
+    {
+     "rule": "A race has at most 6 cars",
+     "change": "one car more (tangerine); 7, 8 or 9 with several boxes; still two cars a space and the last two get help",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js 6 to 9 cars",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One road sign for every corner",
+     "change": "a chicane (two lines, same limit) draws one sign: a corner sign counts for both lines, a sign for the part after it starts at the exit",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js chicane sign",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each corner line is paid by itself",
+     "change": "the same in a chicane; a spin at the exit stops before the exit",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js chicane heat",
+     "source": "BOOK, FORUM"
+    },
+    {
+     "rule": "The press stands at a corner",
+     "change": "at a chicane always at the exit line",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js press at a chicane",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Automated rivals never cross two corners at once",
+     "change": "starting on a marked space they may cross one more line for each mark; also on Foxmoor Park",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js aggressive rivals",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A season has 3 or 4 races of the base events",
+     "change": "season 4: four new events",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js season 4",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "The tunnel box",
+   "year": 2025,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Circuits",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Circuit cards",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Car, mat and gear stick",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Speed cards",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Start cards",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Heat cards",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Stress cards",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Advanced garage cards 55 to 60, two of each",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Tunnel spaces on Blackrock Pass",
+     "published": 36,
+     "ours": 36,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "Sponsor cards (one new kind)",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Event cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "New card symbol",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score pad (the season table)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Arrows for automated rivals on Dune Ring",
+     "published": "unknown",
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK, PHOTO",
+     "note": "spaces 22-25 and 30-33 are hidden in every public picture: no arrow there"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Cards may be thrown away in step 8 or by a symbol",
+     "change": "in a tunnel no card goes from the hand to the discard, whatever allows it; cooling and scrap still work",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js tunnel",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Extra spaces come from speed or slipstream",
+     "change": "draft: up to # spaces over empty road to right behind a car; no speed, no slipstream, may cross the finish line; symbols one by one or added up",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js draft",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Throw away as many cards as you like",
+     "change": "event White Knuckles: at most one",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js e15",
+     "source": "LIST"
+    },
+    {
+     "rule": "The press likes slipstreams and high speed",
+     "change": "event Wave to the Crowd: only slower than the limit",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js e16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stress is never thrown away",
+     "change": "event Lights Out: allowed in step 8, never in a tunnel",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js e17",
+     "source": "LIST"
+    },
+    {
+     "rule": "Heat stays in the race",
+     "change": "event Boiling Point: one lap more, one heat leaves the race after each lap",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js e18",
+     "source": "LIST, PHOTO"
+    },
+    {
+     "rule": "A race has at most 6 cars",
+     "change": "one car more (orchid); 7, 8 or 9 with several boxes; still two cars a space and the last two get help",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js 6 to 9 cars",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One road sign for every corner",
+     "change": "a chicane (two lines, same limit) draws one sign: a corner sign counts for both lines, a sign for the part after it starts at the exit",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js chicane sign",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each corner line is paid by itself",
+     "change": "the same in a chicane; a spin at the exit stops before the exit",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js chicane heat",
+     "source": "BOOK, FORUM"
+    },
+    {
+     "rule": "The press stands at a corner",
+     "change": "at a chicane always at the exit line",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js press at a chicane",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Automated rivals never cross two corners at once",
+     "change": "starting on a marked space they may cross one more line for each mark; also on Foxmoor Park",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js aggressive rivals",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A season has 3 or 4 races of the base events",
+     "change": "season 5: four new events",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js season 5",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "The gravel box",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Circuits",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Circuit cards",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Car, mat and gear stick",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Speed cards",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Start cards",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Heat cards",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Stress cards",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Advanced garage cards 61 to 66, two of each",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Gravel spots on Ochre Valley (9 full spaces, 21 outside spots)",
+     "published": 39,
+     "ours": 39,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Sponsor cards (one new kind)",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Event cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK, LIST"
+    },
+    {
+     "what": "New card symbol",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score pad (the season table)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Step 9: played cards away, draw",
+     "change": "standing on a gravel spot: 1 heat from the engine to the discard, if there is one",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js gravel",
+     "source": "BOOK"
+    },
+    {
+     "rule": "6 heat for each car",
+     "change": "Ochre Valley 7, Ironwood Ring 5",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js heat and stress of the circuit",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "One slipstream a turn",
+     "change": "slipstream again: one more for each symbol when the last one ends beside or behind a car; bonuses count again",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js slipstream again",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Slipstream is 2 + bonuses",
+     "change": "event Narrow Streets: 1 less",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js e19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stress starts in the deck",
+     "change": "event Easy Start: in the discard",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js e20",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Sponsor cards come from the press",
+     "change": "event The Crowd Roars: also for the first two cars over corner B in every lap",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js e21",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Heat and stress are given",
+     "change": "event Ask the Mechanics: in grid order everybody chooses 1 of each more or 1 of each less",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js e22",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "A race has at most 6 cars",
+     "change": "one car more (ivory); 7, 8 or 9 with several boxes; still two cars a space and the last two get help",
+     "kind": "replaces",
+     "state": "in",
+     "test": "exp-test.js 6 to 9 cars",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One road sign for every corner",
+     "change": "a chicane (two lines, same limit) draws one sign: a corner sign counts for both lines, a sign for the part after it starts at the exit",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js chicane sign",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each corner line is paid by itself",
+     "change": "the same in a chicane; a spin at the exit stops before the exit",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js chicane heat",
+     "source": "BOOK, FORUM"
+    },
+    {
+     "rule": "The press stands at a corner",
+     "change": "at a chicane always at the exit line",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js press at a chicane",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Automated rivals never cross two corners at once",
+     "change": "starting on a marked space they may cross one more line for each mark; also on Foxmoor Park",
+     "kind": "exception",
+     "state": "in",
+     "test": "exp-test.js aggressive rivals",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A season has 3 or 4 races of the base events",
+     "change": "season 6: four new events",
+     "kind": "adds",
+     "state": "in",
+     "test": "exp-test.js season 6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Boxes 1 to 3 together",
+     "change": "every card on every circuit, piles and stress add up, up to 9 cars; no box prints an exception for another one",
+     "kind": "combination",
+     "state": "in",
+     "test": "exp-test.js all boxes",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "The rivals box",
+   "year": 2026,
+   "switch": "not built",
+   "items": [
+    {
+     "what": "Automated rival cards (three packs, 12 colours, with stars)",
+     "published": 36,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "the rule sheet gives the count only; one product picture shows parts of three cards; reviews, shops, two searches: no list"
+    },
+    {
+     "what": "Ability cards",
+     "published": 36,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "the rule sheet names the kinds of ability, not which card has what"
+    },
+    {
+     "what": "Sponsor cards",
+     "published": 21,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "only one picture, no list"
+    },
+    {
+     "what": "Rival marker cards",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One pack of rival cards",
+     "change": "six levels made from three packs",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Automated rivals get no last-car help",
+     "change": "they drive 1 further",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Automated rivals only follow their card",
+     "change": "a star gives the ability of the round, or 1 space",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All automated rivals are alike",
+     "change": "two named rivals get one more ability; in a season the two best ones from race 2 on",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Automated rivals never slipstream or draft",
+     "change": "some abilities allow it: slipstream 2, draft up to 3",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A full space holds two cars and pushes back",
+     "change": "some rivals block a whole space or are never blocked",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At most 5 automated rivals",
+     "change": "up to 12 cars",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "promo",
+   "name": "Promo circuits and cards",
+   "year": 2026,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Promo circuits, promo cards",
+     "published": "unknown",
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "none found on the publisher's pages, in shops, reviews or two searches"
+    }
+   ],
+   "rules": []
+  }
+ ]
+}
