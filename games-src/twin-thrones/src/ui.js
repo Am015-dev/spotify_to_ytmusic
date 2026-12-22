@@ -184,20 +184,27 @@ var TT_TEST = {};
   function strip(p) {
     var G = U.G, P = G.players[p], el = $('s' + p), cur = (U.narr && U.mover != null ? U.mover : E.sideToAct(G)) === p;
     el.classList.toggle('act', cur); if (!P) return;
+    var noW = P.wonders.length === 0 && G.phase === 'play'; el.classList.toggle('nowon', noW);
     var h = '<div class="plate"><span class="pt">' + slot('portrait-p' + (p + 1)) + '</span><button class="who" data-city="' + p + '" aria-label="' + esc(name(p)) + ': city">' + esc(p === 0 && U.mode === 'cpu' ? 'You' : name(p)) + '</button>';
     h += '<span class="coins" id="coins' + p + '" title="coins">' + tkn('coin') + '<b>' + shown('coins', p) + '</b></span>';
     var chip = $('pts' + p); if (chip) chip.querySelector('.cd').textContent = U.mode === 'cpu' ? (p ? 'Rival' : 'You') : U.mode === 'two' ? 'P' + (p + 1) : (p ? 'Teal' : 'Gold');
     var sci = E.sciCounts(G, p), sk = Object.keys(sci); h += '<span class="scis">' + (sk.length ? tkn('sci-' + sk[sk.length - 1]) + '<em class="sc6">' + sk.length + '/6</em>' : '') + '</span>';
-    h += '<div class="wrow">'; P.wonders.forEach(function (w) {
+    // a player with no wonders yet (first game) gets no empty wonder slots; the rival's cards then share the plate's line
+    if (!noW) { h += '<div class="wrow">'; P.wonders.forEach(function (w) {
       var d = BY[w.id], wc = !w.card && G.built < 7 && G.phase === 'play' && !isAI(p) ? E.wonderInfo(G, p, w.id).coins : -1; h += '<button class="wt' + (w.card ? ' built' : G.built >= 7 ? ' dead' : '') + '" data-wonder="' + w.id + '" aria-label="Wonder: ' + esc(d.nm) + (w.card ? ' (built)' : '') + '">' + slot(d.stem) + (wc >= 0 ? '<span class="wc' + (wc > P.coins ? ' no' : '') + '">' + (wc ? tkn('coin', wc) : '<span class="fr">Free</span>') + '</span>' : '') + '</button>';
     });
-    for (var k = P.wonders.length; k < 4; k++) h += '<span class="wt empty"></span>'; h += '</div></div>';
-    // the mat: one stack per resource, then one per card colour; the number is how many you own
-    var by = {}, res = {}; P.cards.forEach(function (id) { var c = BY[id]; if (c.prod) { var r = Object.keys(c.prod)[0]; res[r] = (res[r] || 0) + c.prod[r]; } else (by[c.col] = by[c.col] || []).push(c); });
+    for (var k = P.wonders.length; k < 4; k++) h += '<span class="wt empty"></span>'; h += '</div>'; }
+    h += '</div>';
+    // the mat: a mini card per stack. Resources: one stack each (token on the card, amount badge). Colours: one stack each
+    // (points for blue, shields for red, science symbols for green). A pile shows card edges behind the top card.
+    var by = {}, res = {}, rl = {}, rn = {};
+    P.cards.forEach(function (id) { var c = BY[id]; if (c.prod) { var r = Object.keys(c.prod)[0]; res[r] = (res[r] || 0) + c.prod[r]; rl[r] = c; rn[r] = (rn[r] || 0) + 1; } else (by[c.col] = by[c.col] || []).push(c); });
+    var pile = function (n) { return ' p' + Math.min(3, n); }, sumOf = function (l, f) { return l.reduce(function (s, c) { return s + (f(c) || 0); }, 0); };
     h += '<div class="tab" data-city="' + p + '" role="button" aria-label="' + esc(name(p)) + ': cards built">';
-    Object.keys(res).forEach(function (r) { h += '<span class="stk rs" data-col="brown" data-r="' + r + '">' + tkn('res-' + r) + '<b>' + res[r] + '</b></span>'; });
-    COLS.forEach(function (col) { var l = by[col]; if (!l) return; h += '<span class="stk" data-col="' + col + '" style="--cc:var(--c-' + col + ')"><i class="mc">' + slot(l[l.length - 1].stem) + '</i><b>' + l.length + '</b></span>'; });
-    if (P.tokens.length) h += '<span class="stk rs" data-col="token">' + slot(BY[P.tokens[P.tokens.length - 1]].stem, 'big') + '<b>' + P.tokens.length + '</b></span>';
+    Object.keys(res).forEach(function (r) { h += '<span class="stk rs" data-col="brown" data-r="' + r + '" style="--cc:var(--c-brown)"><i class="mc' + pile(rn[r]) + '">' + slot(rl[r].stem) + '<span class="mv rt">' + tkn('res-' + r) + '</span></i>' + (res[r] > 1 ? '<b>' + res[r] + '</b>' : '') + '</span>'; });
+    COLS.forEach(function (col) { var l = by[col]; if (!l) return; var v = col === 'blue' ? tkn('icon-vp', sumOf(l, function (c) { return c.vp; })) : col === 'red' ? tkn('icon-shield', sumOf(l, function (c) { return c.shields; })) : col === 'green' ? tkn('sci-' + l[l.length - 1].sci) : '';
+      h += '<span class="stk" data-col="' + col + '" style="--cc:var(--c-' + col + ')"><i class="mc' + pile(l.length) + '">' + slot(l[l.length - 1].stem) + (v ? '<span class="mv">' + v + '</span>' : '') + '</i>' + (l.length > 1 && col !== 'blue' && col !== 'red' ? '<b>' + l.length + '</b>' : '') + '</span>'; });
+    if (P.tokens.length) h += '<span class="stk rs" data-col="token" style="--cc:var(--c-yellow)"><i class="mc' + pile(P.tokens.length) + '">' + slot(BY[P.tokens[P.tokens.length - 1]].stem, 'big') + '</i>' + (P.tokens.length > 1 ? '<b>' + P.tokens.length + '</b>' : '') + '</span>';
     if (!P.cards.length && !P.tokens.length) h += '<span class="emp">' + (p === 0 && U.mode === 'cpu' ? 'Your city: built cards land here' : esc(name(p)) + "'s city") + '</span>';
     h += '</div>';
     if (el.ttHtml === h) return; var w0 = el.querySelector('.who'); el.ttHtml = h; el.innerHTML = h; var w1 = el.querySelector('.who'); if (w0 && w0.outerHTML === w1.outerHTML) w1.replaceWith(w0); fillArt(el); // keep unchanged nodes, so a tap in progress is never lost
@@ -285,9 +292,13 @@ var TT_TEST = {};
   function fitNames(root) { root.querySelectorAll('.card.v4 .nm').forEach(function (e) { var o = function () { return e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1; }; if (o()) { e.classList.add('t1'); if (o()) { e.classList.add('t2'); if (o()) e.classList.add('t3'); } } }); }
   function renderDraft() {
     var G = U.G, P = $('pyr'), human = canAct(); P.innerHTML = '';
+    // the four wonders of the current group keep fixed places in a 2 by 2 grid; a taken one leaves a dashed empty slot
+    var grp = G.draft.n < 4 ? G.draft.pool.slice(0, 4) : G.draft.pool.slice(4, 8);
     var d = document.createElement('div'); d.id = 'draft'; d.dataset.n = G.draft.avail.length; var hw = (human && U.hintsOn && U.hintShow && !U.tut && U.mode === 'cpu') ? hintMove(G) : null; // FIXED1: the star also marks the best wonder in the draft
-    G.draft.avail.forEach(function (id) {
-      var w = BY[id], b = document.createElement('button'); b.className = 'wcard' + (human ? ' go' : '') + (hw && hw.w === id ? ' hint' : ''); b.dataset.pick = id; if (!human) b.disabled = true;
+    grp.forEach(function (id) {
+      var w = BY[id], on = G.draft.avail.indexOf(id) >= 0;
+      if (!on) { var g = document.createElement('div'); g.className = 'wslot gone'; d.appendChild(g); return; }
+      var b = document.createElement('button'); b.className = 'wcard' + (human ? ' go' : '') + (hw && hw.w === id ? ' hint' : ''); b.dataset.pick = id; if (!human) b.disabled = true;
       b.innerHTML = slot(w.stem) + '<div class="wb"><b>' + esc(w.nm) + '</b><small>' + esc(cap(wtx(w.text))) + '</small><div class="costs"><em>Cost</em>' + costHtml(w.cost) + '</div></div>'; d.appendChild(b);
     });
     P.appendChild(d); fillArt(d);
@@ -385,7 +396,7 @@ var TT_TEST = {};
   }
   function liftDust(i) { var u = TTA.url('fx-lift-dust'), e = $('c' + i); if (!u || !e) return; var r = e.getBoundingClientRect(), f = document.createElement('div'); f.className = 'fxa'; f.style.cssText = 'left:' + (r.left + r.width / 2 - 23) + 'px;top:' + (r.bottom - 30) + 'px;background-image:url("' + u + '")'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1000); }
   function closeZoom() { if (U.sel == null) return; U.sel = null; renderPyr(); dock(); }
-  function setClean() { var a = document.querySelector('.gx-app'); if (!a || !U.G) return false; var on = !U.tut && !(canAct() && U.G.pend.length) && !U.G.over, was = a.classList.contains('ttclean'); a.classList.toggle('ttclean', on); return on !== was; }
+  function setClean() { var a = document.querySelector('.gx-app'); if (!a || !U.G) return false; var on = !(canAct() && U.G.pend.length) && !U.G.over, was = a.classList.contains('ttclean'); a.classList.toggle('ttclean', on); return on !== was; }
   function render(flips) {
     var G = U.G; if (!G) return; setClean();
     strip(0); strip(1); renderMil(); renderTokens(); renderScore();

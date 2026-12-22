@@ -32,6 +32,6 @@ Rival: Easy. In stage 1 it sells only when it cannot pay. It took the last card,
 
 ## The deals (rows from the back to the front; * = face down until free)
 No card in stages 1 to 3 can be built free by a link: the parent card is never in the same three pyramids.
-1. *throne palace / sky obelisk, council hall / *wayside shrine, *podium, *brewhouse / open stage, roadside inn, judges' hall, bathhouse
+1. *council hall / throne palace, sky obelisk / *judges' hall, *bathhouse, *wayside shrine / roadside inn, brewhouse, open stage, podium (order picked by simulation: a player rarely runs out of coins before the last card)
 2. terrace gardens, grand port, hall of many gods / *trade chamber, *kiln yard, *caravan post, *drying rack / timber stand, mud basin, rock face, glassblower, sawpit
 3. planetarium, arsenal / *war pavilion, *herbarium, *armory / parade ground, star gazers, chart room, city wall / remedy shop, lookout, herb garden, scribe room, weights hall
