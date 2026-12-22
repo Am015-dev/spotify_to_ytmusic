@@ -1,89 +1,89 @@
-/* Vinegrave computer explorers: one-step simulation of every legal move scored by a value function (points now + resources + deck + position).
-   easy = noisy, short-sighted · normal = greedy · hard = greedy with better weights and planning for guardians / the temple. VAI.choose(G, level) -> move */
+/* Vinegrave computer explorers. A turn = any free actions + one main action: think() tries the useful chains and scores the table afterwards with value().
+   value = points now + what goods, cards, helpers and markers are still worth with the rounds left. Styles shift the weights: scholar, explorer, collector.
+   VAI.choose(G, level) -> move · VAI.plan(G, s) -> what this seat means to do this round (used for the Hint and to read a rival; it is as good as a Normal player, not better) */
 (function (root) {
-  var VG = (typeof module !== 'undefined' && module.exports) ? require('./engine.js') : root.VG, V = VG.V;
-  var W = { coin: 0.45, compass: 0.4, tablet: 0.75, arrow: 0.6, jewel: 1.3 };
-  function opVal(ops) {
+  var VG = (typeof module !== 'undefined' && module.exports) ? require('./engine.js') : root.VG, V = VG.V, TOP = V.TOP;
+  // goods in points (early, last round), cards, helpers, markers
+  var W0 = { coin: 0.74, compass: 1.2, tablet: 1.05, arrow: 1.93, jewel: 2.9, end: 0.77, card: 0.7, hand: 0.75, draw: 0.81, ex: 1.5, help: 1.3, boon: 0.87, climb: 0.74, book: 0.5, dread: 0.3, guard: 1.1, idol: 0.84, tile: 0.25 };   // tuned by self-play, 22 Dec
+  var STYLE = { mixed: {}, research: { climb: 0.92, book: 0.66, tile: 0.5, guardVP: -0.8, cardVP: -0.4 }, explore: { guardVP: 2, foundVP: 1.6, compass: 1.28, climb: 0.7 }, cards: { cardVP: 1.1, card: 0.8, coin: 0.8 } };
+  // the price of the climb so far, along the cheapest way: how much a marker's place has cost, so half a climb is worth something before its points come
+  var PR = { coin: 0.9, compass: 1, tablet: 1.3, arrow: 2, jewel: 3 }, SUNK = [0];
+  for (var r = 1; r <= TOP; r++) SUNK[r] = SUNK[r - 1] + Math.min.apply(null, V.TRACK[r].sp.map(function (x) { var c = 0; for (var k in x.c) c += PR[k] * x.c[k]; return c; }));
+  function opVal(ops, w) {
     var v = 0; (ops || []).forEach(function (o) {
-      if (o.g) for (var k in o.g) v += W[k] * o.g[k];
-      if (o.p) for (var k2 in o.p) v -= W[k2] * o.p[k2];
-      if (o.d) v += 0.7 * o.d; if (o.x) v += 0.6; if (o.r) v += 1.6; if (o.b) v += 0.5 + 0.3 * o.o; if (o.fd) v += 1.6;
-      if (o.or) v += Math.max.apply(null, o.or.map(opVal));
+      if (o.per) v += 1.4 * w[Object.keys(o.g)[0]]; else if (o.g) for (var k in o.g) v += w[k] * o.g[k];
+      if (o.p) for (var k2 in o.p) v -= w[k2] * o.p[k2];
+      if (o.pt) v -= 0.8; if (o.d) v += w.draw * o.d; if (o.x) v += w.dread; if (o.u) v += (o.u.length ? opVal(o.u, w) : 0) - 0.8; if (o.tv) v += 0.7 * o.tv.length; if (o.r) v += 2.6; if (o.rd) v += 0.8 * w[Object.keys(o.rd)[0]] * o.rd[Object.keys(o.rd)[0]]; if (o.b) v += 0.55 * Math.min(4, o.o);
+      if (o.fd) v += 1.2; if (o.mv != null) v += 2 + o.mv * 0.5; if (o.act) v += 3; if (o.beat) v += 2.4; if (o.up) v += 1.2; if (o.rf) v += 0.9; if (o.use) v += o.use === 'g' ? 1.7 : 1.1;
+      if (o.two) v += w.compass + w.tablet; if (o.or) v += Math.max.apply(null, o.or.map(function (x) { return opVal(x, w); })) + 0.15;
     }); return v;
   }
-  var CV = {}; Object.keys(V.CARDS).forEach(function (id) { var c = V.CARDS[id]; CV[id] = opVal(c.ops) - (c.t === 'art' ? 0.6 : 0); });
-  function value(G, s, lvl) {
-    var p = G.p[s], sc = VG.score(G, s), left = G.rounds - G.round + (p.passed ? 0 : 1), over = G.phase === 'over';
-    var f = over ? 0 : left >= 3 ? 1 : left === 2 ? 0.8 : 0.25, v = sc.total;
-    if (over) return v;
-    for (var k in p.res) v += W[k] * p.res[k] * f;
-    var cards = p.deck.concat(p.disc, p.play), plays = Math.max(0, left - 1) * 0.3;
-    cards.forEach(function (id) { v += CV[id] * plays; });
-    p.hand.forEach(function (id) { v += CV[id] * (p.passed ? plays : 0.3 + plays); });
-    
-    p.guards.forEach(function (g) { if (!g.used) v += opVal(V.GUARD[g.id].boon) * 0.8; });
-    p.idols.forEach(function (d) { if (!d.used && f > 0.5) v += 0.6; });
-    G.sites.forEach(function (x) { if (x.occ === s && x.guard) v -= VG.has(p, V.GUARD[x.guard].cost) ? 0.3 : 1.6; });
-    if (lvl === 'hard') { v += p.glass * 0.35 * f + (p.glass >= V.TOP ? 1 : 0); v += Math.min(p.res.jewel, 3) * 0.2 * f; }
-    if (G.q && G.q.seat === s) v -= 0.01;
-    return v;
+  function weights(style, over) { var w = Object.assign({ guardVP: 0, foundVP: 0, cardVP: 0 }, W0, STYLE[style] || {}, over || {}); w.CV = {}; Object.keys(V.CARDS).forEach(function (id) { var c = V.CARDS[id]; w.CV[id] = c.t === 'fear' ? -0.55 : Math.max(0.35, opVal(c.ops, w) - (c.t === 'art' ? 1 : 0) + (c.free ? 0.3 : -0.15)); });
+    w.HV = {}; V.HELPERS.forEach(function (h) { w.HV[h + 's'] = opVal(V.HELP[h].s, w); w.HV[h + 'g'] = opVal(V.HELP[h].g, w); }); return w; }
+  var WS = {}, wOf = function (style) { return WS[style] || (WS[style] = weights(style)); };
+  function value(G, s, w) {
+    if (typeof w === 'string' || !w) w = wOf(G.p[s].style); var p = G.p[s], sc = VG.score(G, s), v = sc.total + w.guardVP * p.guards.length + w.foundVP * p.idols.length + w.cardVP * (p.deck.length + p.play.length + p.hand.length - 6) * 0.5; if (G.phase === 'over') return sc.total;
+    var left = G.rounds - G.round, on = !p.passed, f = left >= 1 ? 1 - (left === 1 ? 0.12 : 0) - (on ? 0 : 0.05) : on ? w.end : 0, k, rem = left + (on ? 0.5 : 0);
+    for (k in p.res) { var n = p.res[k], m = Math.min(n, 4), x = n - m; v += w[k] * f * (m + x * 0.45); }
+    // markers: the way up is an investment that pays when rounds are left to finish it
+    var t = Math.min(1, rem / 2.5), gl = VG.V.GLASS_VP[p.glass];
+    if (p.glass < TOP) v += Math.max(0, w.climb * SUNK[p.glass] - gl) * t * (p.glass + rem * 2.6 >= 6 ? 1 : 0.6);
+    v += Math.max(0, w.book * SUNK[p.note] - V.NOTE_VP[p.note]) * t; if (p.glass >= TOP && rem > 0) v += 1.2 * t;
+    if (G.tiles && p.glass < TOP) { var ahead = 0; VG.steps(G, s, 'g').forEach(function (z) { if (z.tile != null) ahead = w.tile; }); v += ahead * f; }
+    // cards: later draws of each card, and the hand now
+    var size = p.deck.length + p.play.length + p.hand.length, draws = left * 5 / Math.max(5, size), cv = 0; [p.deck, p.play].forEach(function (L) { L.forEach(function (id) { cv += w.CV[id]; }); });
+    p.hand.forEach(function (id) { cv += w.CV[id]; if (on) v += (id === 'dread' ? (p.ex ? 0.55 : 0.05) : w.hand * Math.max(w.CV[id], p.ex ? 0.95 : 0.3)); }); v += cv * draws * w.card;
+    if (on) { v += p.ex * w.ex * (p.hand.length ? 1 : 0.35); v += p.trav.length * (p.ex ? 0.75 : 0.1); }
+    p.helpers.forEach(function (h) { var hv = w.HV[h.id + (h.gold ? 'g' : 's')]; v += hv * w.help * (left * 0.92 + (on && !h.used ? 0.85 : 0)); });
+    p.guards.forEach(function (g) { if (!g.used && (left || on)) v += w.boon * (0.4 + 0.12 * left); });
+    var free = p.idols.filter(function (d) { return !d.used; }).length, used = p.idols.length - free; if (left || on) for (k = 0; k < free && used + k < 4; k++) v += Math.max(0, (w.jewel - w.coin) * Math.max(0.35, f) * 0.9 - V.IDOL_SLOT_VP[used + k]);
+    G.sites.forEach(function (z) { if (z.guard && VG.mine(z, s)) { v -= 1.5; if (on) v += VG.canGuard(G, s, z.guard) ? w.guard + 1.2 : 0.5; } });
+    if (G.q && G.q.seat === s) v -= 0.01; return v;
   }
-  // resolve the seat's pending questions greedily (used inside the simulation)
-  function settle(G, s, lvl, depth) {
-    var n = 0; while (G.q && G.q.seat === s && n++ < 8) { var m = best(G, s, lvl, depth + 1, true); if (!m) break; VG.apply(G, m); }
+  // the thinker does not see hidden things: every stack, its own deck and the other hands are mixed anew before it looks ahead
+  function blind(G, s) { var H = VG.sim(G); H.rng = (G.rng ^ 0x5bd1e995) >>> 0; ['s1', 's2', 'guards', 'items', 'arts'].forEach(function (k) { VG.shuf(H, H[k]); }); VG.shuf(H, H.p[s].deck); return H; }
+  function settle(G, s, w) { var n = 0; while (G.q && G.q.seat === s && G.phase === 'play' && n++ < 9) { VG.apply(G, pickAnswer(G, s, w)); } }
+  function pickAnswer(G, s, w) {
+    var ms = VG.moves(G); if (ms.length === 1) return ms[0]; var best = null, bv = -1e9, seen = {};
+    ms.forEach(function (m) { if (m.v && m.v.z) { var id = m.v.z === 'tile' ? 'tile' : m.v.z + G.p[s][m.v.z][m.v.i]; if (seen[id]) return; seen[id] = 1; } var H = VG.sim(G); VG.apply(H, m); settle(H, s, w); var v = value(H, s, w); if (v > bv) { bv = v; best = m; } }); return best;
   }
-  function best(G, s, lvl, depth, inner) {
-    var ms = VG.moves(G); if (!ms.length) return null;
-    if (ms.length === 1) return ms[0];
-    var base = value(G, s, lvl), out = [];
-    ms.forEach(function (m) {
-      var H = VG.clone(G); var r = VG.apply(H, m); if (!r.ok) return;
-      if (depth < 3) settle(H, s, lvl, depth);
-      var d = value(H, s, lvl) - base;
-      if (m.t === 'pass') d = H.phase === 'over' ? d : -0.4;
-      if (m.free) d -= 0.05;
-      out.push({ m: m, d: d });
-    });
-    if (!out.length) return ms[ms.length - 1];
-    // hard: look one of my own turns further for the 6 best candidates (gather now, spend next turn)
-    if (lvl === 'hard' && !inner && depth === 0) {
-      out.sort(function (a, b) { return b.d - a.d; });
-      out.slice(0, 6).forEach(function (o) {
-        if (o.m.t === 'pass') return;
-        var H = VG.clone(G); VG.apply(H, o.m); settle(H, s, lvl, 1);
-        if (H.phase !== 'play' || H.p[s].passed) return;
-        H.q = null; H.turn = s; var v1 = value(H, s, lvl), m2 = best(H, s, lvl, 1, true); if (!m2 || m2.t === 'pass') return;
-        var H2 = VG.clone(H); if (!VG.apply(H2, m2).ok) return; settle(H2, s, lvl, 2);
-        o.d += 0.5 * Math.max(0, value(H2, s, lvl) - v1);
+  function keepOf(p, w, left) { return left ? p.hand.map(function (id, i) { return i; }).filter(function (i) { return w.CV[p.hand[i]] > 2.1; }) : []; }
+  // all chains of up to `depth` free actions and one main action; returns [{m: first move, v, seq}] best first. budget caps the looks
+  function think(G, s, w, depth, budget) {
+    var out = [], left = { n: budget || 160 }, tried = {};
+    (function go(H, seq, d) {
+      var ms = VG.moves(H), p = H.p[s], seen = {}, frees = [];
+      ms.forEach(function (m) {
+        if (left.n <= 0 && !(m.t === 'pass' && !seq.length)) return; var key = m.t === 'play' ? 'p' + p.hand[m.i] : m.t === 'idol' ? 'i' + m.sh : JSON.stringify(m); if (key.indexOf('pgrant') === 0) key = 'pgrant'; if (key.indexOf('ptrail') === 0) key = 'ptrail'; if (seen[key]) return; seen[key] = 1;
+        if (m.t === 'pass') { m = { t: 'pass', keep: keepOf(p, w, H.rounds - H.round) }; if (seq.length && d < depth) { /* free actions before passing */ } }
+        var N = VG.sim(H); left.n--; if (!VG.apply(N, m).ok) return; settle(N, s, w); var q = seq.concat(m);
+        if (m.free) { frees.push({ N: N, q: q, v: value(N, s, w) }); return; }
+        out.push({ m: q[0], v: value(N, s, w), seq: q });
       });
-    }
-    var noise = lvl === 'novice' ? 4.5 : lvl === 'easy' ? 1.6 : lvl === 'normal' ? 0.25 : 0;
-    if (!inner && noise) { var rr = function () { return VG.rng(G) - 0.5; }; out.forEach(function (o) { o.d += rr() * noise * 2; }); }
-    out.sort(function (a, b) { return b.d - a.d; });
-    var top = out[0];
-    // free actions only when they help; otherwise prefer the best non-free main action
-    if (top.m.free && top.d <= 0.2) { var main = out.filter(function (o) { return !o.m.free; })[0]; if (main) top = main; }
-    if (!inner && top.m.t !== 'pass' && !top.m.free && top.d < -1.5) { var ps = out.filter(function (o) { return o.m.t === 'pass'; })[0]; if (ps) top = ps; }
-    return top.m;
+      if (d > 0) { frees.sort(function (a, b) { return b.v - a.v; }); frees.slice(0, seq.length ? 3 : 6).forEach(function (o) { var k = JSON.stringify(o.N.p[s].res) + o.N.p[s].hand.slice().sort().join() + o.N.p[s].trav.join() + o.N.p[s].helpers.map(function (h) { return +h.used; }).join('') + o.N.p[s].idols.map(function (h) { return +h.used; }).join(''); if (tried[k] || left.n <= 0) return; tried[k] = 1; go(o.N, o.q, d - 1); }); }
+    })(G, [], depth);
+    return out.sort(function (a, b) { return b.v - a.v; });
   }
-  function choose(G, lvl) { var s = VG.actor(G); if (s < 0) return null; var H = VG.clone(G); var m = best(H, s, lvl || 'normal', 0, !!G.q); return m; }
-  // a short reason for the hint bulb
-  function why(G, m) {
-    var p = G.p[VG.actor(G)];
-    switch (m.t) {
-      case 'play': return 'Play ' + V.CARDS[p.hand[m.i]].name + ': ' + V.CARDS[p.hand[m.i]].text;
-      case 'dig': return 'Dig at ' + V.SITE[G.sites[m.s].tile].name + ' for ' + V.resText(V.SITE[G.sites[m.s].tile].rew) + '.';
-      case 'disc': return 'Discover a new site: an idol and its loot.';
-      case 'beat': return 'Overcome the guardian: 5 points and a boon.';
-      case 'buy': return 'Buy ' + V.CARDS[G.row[m.r]].name + ' to grow your deck.';
-      case 'res': return 'Climb the research track for points.';
-      case 'temple': return 'Claim a temple tile for points.';
-      case 'boon': return 'Use your guardian\'s boon now.';
-      case 'idol': return 'Set an idol in a shrine for its boon.';
-      case 'pass': return 'Nothing useful left: pass.';
-      default: return 'This is the best choice now.';
-    }
+  var LV = { hint: { d: 3, noise: 0 }, novice: { d: 0, noise: 6 }, easy: { d: 1, noise: 3.2 }, normal: { d: 3, noise: 0.6 }, hard: { d: 4, noise: 0, deep: 5 } };
+  function choose(G, lvl, style) {
+    var s = VG.actor(G); if (s < 0) return null; var L = LV[lvl] || LV.normal, w = style && typeof style === 'object' ? style : wOf(style || G.p[s].style), H = blind(G, s); H.rng = (G.rng ^ 0x9e3779b9) >>> 0;
+    if (G.q) return pickAnswer(H, s, w); var out = think(H, s, w, L.d, L.d > 3 ? 260 : 150); if (!out.length) return { t: 'pass' };
+    if (L.deep) out.slice(0, L.deep).forEach(function (o) { o.v += 0.55 * (tail(H, s, w, o.seq) - o.v); });   // hard: play the round on alone after each of the best turns
+    if (L.noise) out.forEach(function (o) { o.v += (VG.rng(H) - 0.5) * 2 * L.noise * (o.m.t === 'pass' ? 0.3 : 1); });
+    if (L.noise || L.deep) out.sort(function (a, b) { return b.v - a.v; }); return out[0].m;
   }
-  var VAI = { choose: choose, value: value, why: why, opVal: opVal };
+  // this seat alone until it passes: the value at the end of its round
+  function tail(H, s, w, seq) { var N = VG.sim(H), k = 0; seq.forEach(function (m) { if (VG.actor(N) === s) { VG.apply(N, m); settle(N, s, w); } }); var r = N.round; while (N.phase === 'play' && N.round === r && !N.p[s].passed && k++ < 5) { N.turn = s; N.q = null; var t = think(N, s, w, 1, 40)[0]; if (!t || t.m.t === 'pass') break; t.seq.forEach(function (m) { if (N.round === r) { N.turn = s; VG.apply(N, m); settle(N, s, w); } }); } return value(N, s, w); }
+  // what seat s means to do in the rest of this round if nobody gets in its way: [{seq, main, gain}], for words on the table
+  function plan(G, s, style, max) {
+    var w = wOf(style || G.p[s].style), H = blind(G, s), out = [], r = G.round, k = 0; if (H.p[s].passed || G.phase !== 'play') return out; H.q = null;
+    while (H.phase === 'play' && H.round === r && !H.p[s].passed && k++ < (max || 9)) {
+      H.turn = s; var T = think(H, s, w, 2, 90), t; T.forEach(function (o) { o.v += (VG.rng(H) - 0.5) * 1.2; }); t = T.sort(function (a, b) { return b.v - a.v; })[0]; var v0 = VG.score(H, s).total, res = Object.assign({}, H.p[s].res); if (!t) break; var N = VG.sim(H), names = [];
+      t.seq.forEach(function (m) { N.turn = s; names.push(tag(N, s, m)); VG.apply(N, m); settle(N, s, w); }); out.push({ seq: t.seq, main: t.seq[t.seq.length - 1], tags: names, res: res, vp: N.phase === 'over' || N.round !== r ? 0 : VG.score(N, s).total - v0 }); if (N.round !== r || N.phase === 'over') break; H = N;
+    }
+    return out;
+  }
+  function tag(G, s, m) { var p = G.p[s]; return { t: m.t, k: m.k, site: m.s, guard: m.t === 'beat' ? G.sites[m.s].guard : null, card: m.t === 'play' ? p.hand[m.i] : m.t === 'buy' ? G.row[m.r] : null, row: m.t === 'res' ? (m.k === 'g' ? p.glass : p.note) + 1 : null, n: m.n, vp: m.t === 'temple' ? V.TEMPLE[m.k].vp : 0, help: m.t === 'asst' ? p.helpers[m.k].id : null, boon: m.t === 'boon' ? p.guards[m.k].id : null, idol: m.t === 'idol' ? m.sh : null }; }
+  var VAI = { choose: choose, value: value, plan: plan, think: think, opVal: function (o) { return opVal(o, wOf('mixed')); }, weights: weights, W0: W0, STYLE: STYLE, blind: blind, SUNK: SUNK };
   if (typeof module !== 'undefined' && module.exports) module.exports = VAI; else root.VAI = VAI;
 })(typeof window !== 'undefined' ? window : this);

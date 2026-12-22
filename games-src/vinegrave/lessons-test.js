@@ -17,19 +17,19 @@ const probs = [], overlaps = []; const dbg = m => { if (process.env.DBG) console
 const T = {
   trail: { t: '#hand .cd', re: /Trail Note/ }, patron: { t: '#hand .cd', re: /Patron/ },
   go: { c: '#gobtn' }, lookout: { t: '#map .site', re: /Lookout/ }, spring: { t: '#map .site', re: /Clear Spring/ }, wreck: { t: '#map .site', re: /Old Wreck/ },
-  ruin: { c: '#map .site.l1.hid' }, ledger: { t: '#row .cd', re: /Trade Ledger/ }, journal: { t: '#row .cd', re: /Dusty Journal/ },
-  site5: { c: '#map .site[data-i="5"]' }, track: { c: '#track' }, pass: { c: '#passbtn' },
-  notebook: { c: '#slip section:last-of-type .btn' }, magnifier: { c: '#gobtn' }
+  ruin: { c: '#map .site.l1.hid' }, ledger: { t: '#row .cd', re: /Trade Ledger/ }, tent: { t: '#row .cd', re: /Canvas Tent/ },
+  site7: { c: '#map .site[data-i="7"]' }, site11: { c: '#map .site[data-i="11"]' }, first: { c: '#qbox [data-a=mv]' }, site5: { c: '#map .site[data-i="5"]' }, track: { c: '#track' }, pass: { c: '#passbtn' }
 };
 const SOLVE = {
-  play: { wrong: [T.patron, T.go], right: [T.trail, T.go] },
+  play: { wrong: [T.lookout, T.go], right: [T.trail, T.go] },
   dig: { wrong: [T.spring, T.go], right: [T.lookout, T.go] },
-  travel: { wrong: [T.spring, T.go], right: [T.wreck, T.go] },
-  plane: { wrong: [T.spring, T.go], right: [T.wreck, T.go] },
-  discover: { wrong: [T.spring, T.go], right: [T.ruin, T.go] },
-  overcome: { wrong: [T.pass], right: [T.site5, T.go] },
-  market: { wrong: [T.ledger, T.go], right: [T.journal, T.go] },
-  research: { wrong: [T.track, T.notebook], right: [T.track, T.magnifier] }
+  travel: { wrong: [T.pass, T.go], right: [T.site7, T.go] },
+  plane: { wrong: [T.pass, T.go], right: [T.site11, T.go] },
+  discover: { wrong: [T.pass, T.go], right: [T.ruin, T.go] },
+  overcome: { wrong: [T.pass, T.go], right: [T.site5, T.go] },
+  market: { wrong: [T.ledger, T.go], right: [T.tent, T.go] },
+  research: { wrong: [T.pass, T.go], right: [T.track, T.go] },
+  helper: { wrong: [T.pass, T.go], right: [T.track, T.go, T.first] }
 };
 async function run(b, W, H) {
   const tag = W + 'x' + H, phone = W < 600, note = m => { probs.push(tag + ': ' + m); dbg('NOTE ' + m); }, shots = [];
