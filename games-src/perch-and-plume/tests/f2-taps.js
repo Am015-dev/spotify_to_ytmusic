@@ -18,7 +18,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => { startGame({ seats: [{ name: 'You', kind: 'human' }, { name: 'Fern', kind: 'ai', lvl: 'easy' }], seed: 11, mode: 'vs', first: 0 }); });
   await sleep(500);
   await p.evaluate(() => { PP.performMove(G, PPAI.setup(G, 0), 0); PP.performMove(G, PPAI.setup(G, 1), 1); G.fx = []; $('#setup').hidden = true; $('#pop').hidden = true;
-    const pl = G.pl[0], gb = PP.DATA.birds.filter(b => b.h.indexOf('G') >= 0 && b.e >= 3);
+    const pl = G.pl[0], gb = PP.DATA.birds.filter(b => b.h.indexOf('G') >= 0 && b.e >= 3 && PP.power(b.id).col !== 'brown');   // no power that asks something of its own
     pl.board[1] = [{ id: gb[0].id, eggs: gb[0].e, cache: 0, tuck: 0 }, { id: gb[1].id, eggs: 0, cache: 0, tuck: 0 }, { id: gb[2].id, eggs: 0, cache: 0, tuck: 0 }];
     UI.turnKey = '0:' + G.round + ':' + pl.cubes; render(); pump(); });
   await sleep(1500);

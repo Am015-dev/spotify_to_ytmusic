@@ -1,9 +1,9 @@
-/* The paper look, behind ?look=paper: the scissors and the glue. A drawing is a list of pieces of card (pens below); PC.cut builds it once as a bitmap:
+/* The paper look (the look of the game since the owner's yes, 22 Dec; ?look=old shows the one before): the scissors and the glue. A drawing is a list of pieces of card (pens below); PC.cut builds it once as a bitmap:
    every piece has a hand-cut edge, grain, a light rim towards the lamp (upper left) and a shadow on what lies behind it. No drawn outlines.
    Marks on a piece: h height over the piece behind (0 = printed flat), f [x1,y1,x2,y2] a fold (the right side lies in the shade), t torn edge, k corrugated, a opacity.
    Used by paper-folk.js (people, houses), paper-map.js (the land), paper-battle.js (battlefield, comic page). ART-BIBLE.md has the rules. */
 (function(root){'use strict';
-const on=typeof location!=='undefined'&&/[?&]look=paper/.test(location.search);root.PC={on};if(!on)return;
+const on=typeof location!=='undefined'&&!/[?&]look=old/.test(location.search);root.PC={on};if(!on)return;
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),mix=(c,d,t)=>{const a=hex(c),b=hex(d);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 let sd=1;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 /* grain: noise, long fibres, a few flecks. Neutral grey, laid over the colour */
@@ -51,7 +51,7 @@ function pat(g,z){const p=g.createPattern(grain(),'repeat'),k=Math.max(.7,z*.62)
 
 /* ---- pens: each gives back a list of pieces ---- */
 const r1=v=>Math.round(v*10)/10,poly=q=>'M'+q.map(a=>r1(a[0])+' '+r1(a[1])).join('L')+'z';
-const soft=(q,open)=>{const n=q.length,at=i=>open?q[Math.max(0,Math.min(n-1,i))]:q[(i+n)%n];let d='M'+r1(q[0][0])+' '+r1(q[0][1]);for(let i=0;i<(open?n-1:n);i++){const a=at(i-1),b=at(i),c=at(i+1),e=at(i+2),k=.18,u=b[2]?[0,0]:[(c[0]-a[0])*k,(c[1]-a[1])*k],v=c[2]?[0,0]:[(e[0]-b[0])*k,(e[1]-b[1])*k];d+='C'+[b[0]+u[0],b[1]+u[1],c[0]-v[0],c[1]-v[1],c[0],c[1]].map(r1).join(' ')}return d+(open?'':'z')};
+const soft=(q,open)=>{const n=q.length;if(!n)return "";const at=i=>open?q[Math.max(0,Math.min(n-1,i))]:q[(i+n)%n];let d='M'+r1(q[0][0])+' '+r1(q[0][1]);for(let i=0;i<(open?n-1:n);i++){const a=at(i-1),b=at(i),c=at(i+1),e=at(i+2),k=.18,u=b[2]?[0,0]:[(c[0]-a[0])*k,(c[1]-a[1])*k],v=c[2]?[0,0]:[(e[0]-b[0])*k,(e[1]-b[1])*k];d+='C'+[b[0]+u[0],b[1]+u[1],c[0]-v[0],c[1]-v[1],c[0],c[1]].map(r1).join(' ')}return d+(open?'':'z')};
 const P=(q,c,o)=>[Object.assign({d:poly(q),c},o)],B=(q,c,o)=>[Object.assign({d:soft(q),c},o)],D=(d,c,o)=>[Object.assign({d,c},o)];
 const E=(x,y,a,b,c,o)=>[Object.assign({d:`M${r1(x-a)} ${r1(y)}A${a} ${b} 0 0 1 ${r1(x+a)} ${r1(y)}A${a} ${b} 0 0 1 ${r1(x-a)} ${r1(y)}z`,c},o)];
 const L=(d,c,w,o)=>[Object.assign({d:typeof d==='string'?d:soft(d,1),c,w},o)];

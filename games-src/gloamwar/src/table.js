@@ -235,7 +235,7 @@ TB.capture = function (rid, delay) {   // a new flag goes up, smoke rises from t
   }, delay);
 };
 // every event list the game plays is queued; the next map render turns it into motion (the state is already applied by then)
-if (window.playEvents) { var _tbPE = playEvents; playEvents = function (evs) { try { if (evs && evs.length) TB.q = TB.q.concat(evs.filter(function (e) { return e.k === 'move' || e.k === 'capture' || e.k === 'battle'; })).slice(-12); } catch (e) { } return _tbPE.apply(this, arguments); }; }
+if (window.playEvents) { var _tbPE = playEvents; playEvents = function (evs) { if (window.PC && PC.moment && evs) evs.forEach(PC.moment); try { if (evs && evs.length) TB.q = TB.q.concat(evs.filter(function (e) { return e.k === 'move' || e.k === 'capture' || e.k === 'battle'; })).slice(-12); } catch (e) { } return _tbPE.apply(this, arguments); }; }
 // ---------------------------------------------------------------- the table: tilt, ribbons, long-press counts, Flat toggle
 TB.ANG = function () { return innerWidth < 900 ? 34 : 38; };
 TB.setTilt = function () {
