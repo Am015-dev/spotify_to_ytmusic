@@ -896,6 +896,7 @@
     if (tgt.kind === 'obj') return;
     if (att.kind === 'hero' && !G.pend && G.pushAsk !== false) { var o = shoveOpts(G, att, tgt, dir); if (o.length > 1) { G.pend = { h: 'push', id: att.id, t: tgt.id, n: n, dir: dir, hexes: o }; return; } }
     pushPull(G, att, tgt, n, dir);
+    var P7 = G.pend; if (P7 && P7.h === 'push') { P7.hexes = shoveOpts(G, fig(G, P7.id), fig(G, P7.t), P7.dir); if (!P7.hexes.length) G.pend = null; }   // this one may stand where the open question pointed
   }
   function pushPull(G, att, tgt, n, dir) {
     if (tgt.kind === 'obj') return;   // altars and idols stand fast

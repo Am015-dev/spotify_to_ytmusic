@@ -63,3 +63,45 @@ html.gx,html.gx body{height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 /* docked lesson card (GXST.init({dock})): the game area moves out of its way */
 html.gxst-dock-top .gx-main{margin-top:var(--gxst-dock-h,0px)}
 html.gxst-dock-bottom .gx-main{margin-bottom:var(--gxst-dock-h,0px)}
+
+/* the short menu (GX.menuList): at most six entries, all alike, the words on one left edge */
+.gx-menu{display:grid;gap:10px;padding:6px 0}
+.gx-mi{appearance:none;box-sizing:border-box;width:100%;min-height:54px;padding:8px 20px;border:2px solid var(--gx-line);border-radius:12px;background:var(--gx-chip,rgba(0,0,0,.07));color:inherit;font:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer;touch-action:manipulation}
+.gx-mi.go{background:var(--gx-accent);border-color:transparent;color:#1d140b}
+.gx-mi:focus-visible{outline:3px solid var(--gx-accent);outline-offset:2px}
+.gx-set-back{margin:0 0 8px}
+@media (min-width:1000px),(min-width:720px) and (orientation:landscape){html body .gx-drawer:has(.gx-menu){bottom:auto;max-height:calc(100dvh - var(--gx-bar-h) - 16px)}}   /* the page ends where the menu ends */
+@media (max-width:719px),(max-width:999px) and (orientation:portrait){html body .gx-drawer:has(.gx-menu){height:auto}}
+html body .gx-drawer:has(.gx-menu) .gx-drawer-head h2{padding-left:20px}   /* the page name stands over the words on the buttons */
+
+/* ---- plain reading windows (html.gx-plain, set by GX.short): one flat ground behind every word, one look for all controls, label left and choice right.
+   A game may set --rd-bg / --rd-ink / --rd-line / --rd-on / --rd-onink. ---- */
+html.gx-plain{--rd-bg:#fbf3df;--rd-ink:#241a12;--rd-line:#cdbb94;--rd-on:#e9b949;--rd-onink:#241a12}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer{background:var(--rd-bg)!important;border:2px solid var(--rd-ink);border-image:none;border-radius:14px;padding:0;overflow:hidden;color:var(--rd-ink)!important;filter:none;--gx-ink:var(--rd-ink);--gx-line:var(--rd-line);--gx-accent:var(--rd-on);--ink:var(--rd-ink)}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer::before,html.gx-plain body .gx-drawer.gx-drawer.gx-drawer::after{content:none!important}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-head{background:none!important;border:0;border-bottom:1px solid var(--rd-line);border-image:none;box-shadow:none;margin:0;padding:12px 14px 10px 24px;min-height:0;color:var(--rd-ink)}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-head :is(h2,.gx-x){color:var(--rd-ink)!important;background:none!important;border-image:none;text-shadow:none;-webkit-text-stroke:0}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-head h2{font-size:24px}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-body{padding:16px 24px 24px;background:none!important}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-body :is(p,li,dd,dt,td,th,h4,h5,small,label,.lbl,.sm,.small,.mrow,.mrow>span){font-size:max(16px,1em)!important;line-height:1.5}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer :is(.rules,.rules>div,.mrow,.lbl,.mbt){background:none!important;border-image:none!important;box-shadow:none!important}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .rules :is(p,li,h3,h4,h5){background:none!important;color:var(--rd-ink)!important;text-shadow:none}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .rules :is(p,li){max-width:29em}
+html.gx-plain body .gx-set-page.gx-set-page .mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:0;padding:12px 0;border:0;border-top:1px solid var(--rd-line);color:var(--rd-ink)}
+html.gx-plain body .gx-set-page.gx-set-page .mrow:empty{display:none}
+html.gx-plain body .gx-set-page.gx-set-page :is(.lbl,.mrow>span:first-child){flex:0 1 auto;padding:0;font-weight:700;color:var(--rd-ink)!important;text-align:left;text-shadow:none}
+html.gx-plain body .gx-set-page.gx-set-page :is(.mbt,.seg,.tinyc){display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+html.gx-plain body :is(.gx-set-page.gx-set-page button:not(.gxt-menu),.gx-mi.gx-mi){appearance:none;box-sizing:border-box;width:auto;min-height:44px;margin:0;padding:6px 16px;border:2px solid var(--rd-line)!important;border-image:none!important;border-radius:10px;background:none!important;color:var(--rd-ink)!important;box-shadow:none!important;filter:none;outline:0;opacity:1;text-shadow:none;font-size:16px!important;font-weight:400;line-height:1.3}
+html.gx-plain body .gx-set-page.gx-set-page button:is([aria-pressed=true],.on){background:var(--rd-on)!important;border-color:var(--rd-ink)!important;color:var(--rd-onink)!important;font-weight:700}
+html.gx-plain body .gx-set-page.gx-set-page button:not(.gxt-menu) :is(b,span,small){background:none;color:inherit!important;font-size:16px!important;text-shadow:none}
+html.gx-plain body .gx-set-page.gx-set-page button:disabled{border-style:dashed!important}
+html.gx-plain body .gx-mi.gx-mi{width:100%;min-height:54px;padding:8px 20px;font-size:18px!important;font-weight:700}
+html.gx-plain body .gx-mi.gx-mi.go{background:var(--rd-on)!important;border-color:var(--rd-ink)!important;color:var(--rd-onink)!important}
+html.gx-plain body .gx-set-page>.gx-set-back.gx-set-back{margin:0 0 12px}
+html.gx-plain body .gx-drawer.gx-drawer button:focus-visible{outline:3px solid var(--rd-ink)!important;outline-offset:2px}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-body :is(.ll,.lt,.lgn){font-size:16px!important;color:var(--rd-ink)!important;opacity:1!important}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-body .ll{padding:6px 0}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-body>* :is(.lbl,.mrow){background-color:transparent!important}
+@media (min-width:1024px){html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-body :is(p,li){font-size:max(18px,1em)!important}}
+html.gx-plain body .gx-drawer.gx-drawer.gx-drawer .gx-drawer-body :is(p,li){max-width:29em}
+html.gx-plain body .gx-set-page.gx-set-page :is(.lbl,.row,.sp){margin:12px 0 6px;padding:0;text-align:left}html.gx-plain body .gx-set-page.gx-set-page .row{display:flex;flex-wrap:wrap;gap:8px;margin:0}

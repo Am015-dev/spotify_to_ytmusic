@@ -267,3 +267,4 @@ html body .gxc-btn.go:active{box-shadow:none}
 html body .gxc .gxc-pt{background:#eef6e4;border:var(--b);box-shadow:none;--gxc-pt:132px}
 html body .gxc-sc-text{font-size:var(--t3)}
 html body .gxc-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#setd .gx-row-l small{font-size:16px!important}

@@ -31,11 +31,23 @@ const GX={key:'gx',open:null,
   cycleSheet(){const a=this.app;if(a.classList.contains('gx-dock-min')){this.toggleDock(true)}else if(!a.classList.contains('gx-sheet-full'))a.classList.add('gx-sheet-full');else{a.classList.remove('gx-sheet-full');this.toggleDock(false)}},
   showDock(){if(this.app&&this.app.classList.contains('gx-dock-min'))this.toggleDock(true)},
   toggle(id){if(this.open===id)this.close();else this.show(id)},
-  show(id){const d=document.getElementById(id);if(!d)return;if(this.open&&this.open!==id){const o=document.getElementById(this.open);if(o)o.classList.remove('on')}
+  show(id){const d=document.getElementById(id);if(!d)return;if(this._short&&this.open!==id)this._short[id]='menu';if(this.open&&this.open!==id){const o=document.getElementById(this.open);if(o)o.classList.remove('on')}
     this.open=id;d.classList.add('on');this.scrim&&this.scrim.classList.add('on');this.bg(true);this._back=document.activeElement;
     for(const b of document.querySelectorAll('[data-gx="'+id+'"]'))b.setAttribute('aria-expanded','true');
     const f=d.querySelector('.gx-x');if(f)f.focus({preventScroll:true});if(this.onShow)this.onShow(id)},
   close(){if(!this.open)return;const id=this.open;const d=document.getElementById(this.open);if(d)d.classList.remove('on');for(const b of document.querySelectorAll('[data-gx="'+this.open+'"]'))b.setAttribute('aria-expanded','false');this.open=null;this.bg(false);this.scrim&&this.scrim.classList.remove('on');if(this._back&&this._back.focus)this._back.focus({preventScroll:true});if(this.onClose)this.onClose(id)},
+  // ---- the short menu (opt-in, owner 22 Dec): Continue, the game's entries, Settings before New game / Restart / Leave; at most 6, all alike ----
+  // list: [[label, fn or data-a value (or 'lessonsOpen:1' = data-lessons-open), sure], ...]; sure = the second tap does it. settings: opens the settings page. close: for a window that is no GX drawer.
+  menuList(list,settings,close){const m=document.createElement('div');m.className='gx-menu';
+    const add=(label,act,sure,cls)=>{const b=document.createElement('button');b.type='button';b.className='gx-mi'+(cls||'');b.textContent=label;const wire=()=>{if(typeof act==='string'){const p=act.split(':');b.dataset[p[1]?p[0]:'a']=p[1]||act}else b.addEventListener('click',act)};
+      if(sure)b.addEventListener('click',()=>{b.textContent='Tap again: '+label;setTimeout(wire,0)},{once:true});else wire();m.appendChild(b);return b};
+    add('Continue',close||(()=>this.close()),0,' go');let done=0;const set=()=>{done=1;add('Settings',settings).dataset.gxPage='settings'};
+    for(const x of list){if(!done&&/^(New |Restart|Leave)/.test(x[0]))set();add(x[0],x[1],x[2])}if(!done)set();return m},
+  // a drawer that the game draws itself: GX.short('setd', hostEl, ()=>list, drawSettings) draws the menu or, behind it, the game's settings page
+  short(id,host,list,rest){const st=this._short=this._short||{},d=document.getElementById(id),draw=()=>{this.short(id,host,list,rest);const b=d&&d.querySelector('.gx-drawer-body');if(b)b.scrollTop=0},menu=(st[id]||'menu')==='menu',h=d&&d.querySelector('.gx-drawer-head h2');
+    document.documentElement.classList.add('gx-plain');if(h)h.textContent=menu?'Menu':'Settings';host.classList.toggle('gx-set-page',!menu);
+    if(menu){host.innerHTML='';host.appendChild(this.menuList(list(),()=>{st[id]='settings';draw()}));return}
+    rest();const b=document.createElement('button');b.type='button';b.className='gx-set-back';b.textContent='Back to the menu';b.addEventListener('click',()=>{st[id]='menu';draw()});host.prepend(b)},
   // build a drawer shell around a body element: <div class=gx-drawer id><head><h2>title</h2><button.gx-x></head><body/></div>
   drawer(id,title,bodyEl,wide){let d=document.getElementById(id);if(!d){d=document.createElement('section');d.id=id;d.className='gx-drawer'+(wide?' wide':'');d.setAttribute('role','dialog');d.setAttribute('aria-label',title);
       d.innerHTML=`<div class="gx-drawer-head"><h2></h2><button class="gx-x" data-gx="close" aria-label="Close">×</button></div><div class="gx-drawer-body"></div>`;document.body.appendChild(d)}

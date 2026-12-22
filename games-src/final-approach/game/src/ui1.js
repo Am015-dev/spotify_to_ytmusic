@@ -40,7 +40,8 @@ const SAYT = { adv0: 'Hold position this round', adv1: 'Move one space', adv2: '
 const SLOTG = { axis: 'Axis', engines: 'Engines', radio: 'Radio', gear: 'Landing gear', flaps: 'Flaps', brakes: 'Brakes', conc: 'Coffee', kero: 'Fuel', intern: 'Trainee', ice: 'Icy-runway brakes' };
 function slotName(k) { const S = FA.SLOT[k]; return SLOTG[S.grp] + (S.grp === 'gear' || S.grp === 'flaps' || S.grp === 'brakes' ? ' ' + (S.ix + 1) : S.grp === 'ice' ? ' column ' + (S.ix + 1) + (S.row ? ' (lower)' : ' (upper)') : ''); }
 function slotNeed(k) { const S = FA.SLOT[k]; if (S.vals) return S.vals.length === 1 ? 'needs a ' + S.vals[0] : 'needs ' + S.vals.join(' or '); return 'any die'; }
-const name = s => (D.crew[s] && D.crew[s].short) || SEATN[s];   // one short name everywhere in play (tips, log lines, dock, cards); the full name only on the story / crew cards
+const crewAt = s => typeof UI !== 'undefined' && UI.camp && UI.camp.setup.role ? 1 - s : s;   // the journey: when you take the right seat, Ravi sits on the left
+const name = s => (D.crew[s] && D.crew[crewAt(s)].short) || SEATN[s];   // one short name everywhere in play (tips, log lines, dock, cards); the full name only on the story / crew cards
 const fullName = s => (G && G.names && G.names[s]) || D.crew[s].name;
 const pname = s => SEATN[s];
 // ---------- who sees what ----------

@@ -213,4 +213,5 @@ img{display:block;pointer-events:none}[hidden]{display:none!important}
 .crew{display:flex;gap:4px;justify-content:center}.crew span{display:flex;flex-direction:column;align-items:center;color:#f3e4c6;font-size:16px}.crew img{height:96px}.crew small{font-size:14px}
 @media(min-width:900px){.trade{gap:24px;padding:26px 24px 34px}.trade h1{font-size:44px}.ware{width:200px;font-size:20px}.ware .thing{height:140px}.crew img{height:150px}.wayout span{font-size:17px}.wide .stop{max-width:10.6vw;padding:2px 9px 3px;text-align:left}}
 @media(max-width:899px){.way p{display:none}.tall .stop{max-width:min(172px,43.5vw)}.ware{width:112px;font-size:16px}.ware .thing{height:62px}.ware{padding-bottom:30px}.trade h1{font-size:26px}.trade{gap:10px}.wares{margin-top:150px}.crew img{height:74px}.trade .btn{padding:8px 12px;font-size:17px}}
-
+/* menu, settings and rules windows: words on flat buttons, one left edge */
+#peek :is(.menu,.rules) .btn{background:#2f3f86;background-image:none;border-image:none;color:#fff;align-items:flex-start;text-align:left}#peek :is(.menu,.rules) .btn:not(.quiet){background:#f0c04a;color:#241a12}

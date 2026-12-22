@@ -64,7 +64,7 @@
 .gxj-marks{display:inline-flex;gap:4px;flex:none}.gxj-marks svg{width:32px;height:27px}
 .gxj-who.res .gxj-marks svg{width:64px;height:54px}
 .gxj-lock{margin:0 0 16px;font-weight:700}
-.gxj-row{display:flex;gap:12px;padding:10px 30px 24px}.gxj-row:empty{display:none}
+.gxj-row{display:flex;flex-wrap:wrap;gap:12px;padding:10px 30px 24px}.gxj-row:empty{display:none}
 .gxc.gxj-on .gxj-row .gxj-go{flex:1 1 auto;min-height:60px;font-size:22px}.gxc.gxj-on .gxj-row .gxj-sec{min-height:60px;background:#ede2c9}
 .gxc.gxj-on .gxj-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ede2c9;color:var(--gxj-ink)}
 @media (max-width:899px),(orientation:portrait){

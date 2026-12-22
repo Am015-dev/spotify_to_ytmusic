@@ -25,12 +25,10 @@ const URL = 'file://' + __dirname + '/wildmark.html';
     const menu = await p.evaluate(() => document.getElementById('setd').textContent);
     ok(['Restart', 'Title screen', 'Rules', 'Tutorial', 'Sound', 'Music'].every(w => menu.includes(w)), name + ' menu has Restart, Title, Rules, Tutorial, Sound, Music');
     await p.evaluate(() => GX.close());
-    // boss twist
-    const tw = await p.evaluate(() => { UI.fast = true; campStart(CAMPAIGN.chapters[2]); return [G.seats[1].acorns, G.seats[1].name, UI.mode]; });
-    ok(tw[0] === 2 && tw[1] === 'Bram Hollowell' && tw[2] === 'camp', name + ' boss c3 twist: rival acorns ' + tw.join(','));
-    const ss = await p.evaluate(() => { campStart(CAMPAIGN.chapters[6]); return [G.turns, G.np, G.supply.length]; });
-    ok(ss[0] === 16 && ss[1] === 1, name + ' c7 short season ' + ss.join(','));
-    const ns = await p.evaluate(() => { campStart(CAMPAIGN.chapters[7]); return G.opts.no3; }); ok(ns === true, name + ' c8 no-sweep');
+    // the journey sets the table: a boss with his own way of choosing, a stop alone, four players
+    const tw = await p.evaluate(() => { UI.fast = true; campStart(CAMPAIGN.chapters.find(c => c.id === 'c3')); return [G.seats[1].name, G.seats[1].skill.style.key, UI.mode]; });
+    ok(tw.join() === 'Bram,2,camp', name + ' c3: Bram goes for keystones ' + tw.join(','));
+    ok(await p.evaluate(() => campStart(CAMPAIGN.chapters.find(c => c.id === 'c7')).solo), name + ' c7 is played alone'); ok(await p.evaluate(() => campStart(CAMPAIGN.chapters.find(c => c.id === 'c9')).np) === 4, name + ' c9 has four players');
     // scoring pop: the bear pair lights up
     await p.goto(URL + '?scn=wm-token'); await p.waitForFunction(() => window.GXSCN && GXSCN.ready, null, { timeout: 15000 }).catch(() => { });
     await p.waitForTimeout(500); await p.evaluate(() => { window.ANIM = true; UI.fast = false; });

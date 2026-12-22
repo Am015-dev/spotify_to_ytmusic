@@ -1,31 +1,41 @@
 {
  "game": "wildmark",
- "title": "The Three Regions",
- "version": 1,
+ "title": "The Wild Road",
+ "version": 2,
+ "journey": true,
  "cast": {
-  "ward": {
-   "name": "Ward Elder Rowan",
-   "portrait": "portrait-rowan.webp",
-   "emoji": "🧑‍🌾",
-   "color": "#3f7a4a"
-  },
-  "you": {
-   "name": "You",
-   "portrait": "portrait-ranger.webp",
-   "emoji": "🧭",
-   "color": "#e6b04f"
-  },
   "pip": {
    "name": "Pip",
    "portrait": "portrait-pip.webp",
    "emoji": "🌱",
    "color": "#7fb069"
   },
+  "barley": {
+   "name": "Barley the bear"
+  },
+  "pocket": {
+   "name": "Pocket the fox"
+  },
+  "linnet": {
+   "name": "Linnet",
+   "portrait": "portrait-linnet.webp",
+   "emoji": "🐦",
+   "color": "#5f9c8a"
+  },
   "bram": {
    "name": "Bram Hollowell",
    "portrait": "portrait-bram.webp",
    "emoji": "🪵",
    "color": "#7a4e2d"
+  },
+  "tine": {
+   "name": "Tine the elk"
+  },
+  "dash": {
+   "name": "Dash the salmon"
+  },
+  "vesper": {
+   "name": "Vesper the hawk"
   },
   "sorrel": {
    "name": "Sorrel",
@@ -34,16 +44,13 @@
    "color": "#c9b45a"
   },
   "quill": {
-   "name": "Sable Quill",
+   "name": "Quill",
    "portrait": "portrait-quill.webp",
    "emoji": "🪶",
    "color": "#4f6fa3"
   },
-  "linnet": {
-   "name": "Linnet",
-   "portrait": "portrait-linnet.webp",
-   "emoji": "🐦",
-   "color": "#5f9c8a"
+  "rain": {
+   "name": "The rain"
   },
   "oake": {
    "name": "Oake",
@@ -51,195 +58,82 @@
    "emoji": "🌳",
    "color": "#3a5d3a"
   },
-  "warden": {
-   "name": "The Ash Warden",
-   "portrait": "portrait-warden.webp",
-   "emoji": "🔥",
-   "color": "#a3402d"
+  "hazel": {
+   "name": "Hazel, the Ash Warden"
   },
-  "frost": {
-   "name": "The Frost",
-   "portrait": "portrait-frost.webp",
-   "emoji": "❄️",
-   "color": "#4f6fa3"
-  },
-  "snowline": {
-   "name": "The Snowline",
-   "portrait": "portrait-snowline.webp",
-   "emoji": "🏔️",
-   "color": "#8d8f9c"
+  "ward": {
+   "name": "Ward Elder Rowan",
+   "portrait": "portrait-rowan.webp",
+   "emoji": "🧑‍🌾",
+   "color": "#3f7a4a"
   }
  },
  "acts": [
   {
    "act": 1,
-   "title": "The Thawing Valley",
-   "blurb": "Learn to grow a valley."
+   "title": "The Thawing Valley"
   },
   {
    "act": 2,
-   "title": "The Mistwood",
-   "blurb": "Bigger habitats, sharper rivals."
+   "title": "The Mistwood"
   },
   {
    "act": 3,
-   "title": "The High Cascades",
-   "blurb": "Short summers and the Ash Warden."
+   "title": "River Country"
+  },
+  {
+   "act": 4,
+   "title": "The Burnt Mountain"
   }
  ],
  "twists": [
   {
-   "id": "boss-acorns",
-   "where": "setup",
-   "how": "Every rival seat starts with param acorns."
-  },
-  {
-   "id": "short-season",
-   "where": "setup",
-   "how": "The game lasts param turns per player (tile supply sized to match)."
-  },
-  {
-   "id": "no-sweep",
-   "where": "rules",
-   "how": "Nobody may use the free sweep of three matching tokens (four still sweep themselves)."
-  },
-  {
-   "id": "you-acorns",
-   "where": "setup",
-   "how": "You start with param acorns (a gentle head start)."
+   "id": "style",
+   "where": "rival",
+   "how": "The boss has an own way of choosing (setup in campaign.js STYLE); same rules for everybody."
   }
  ],
  "chapters": [
   {
    "id": "c1",
    "act": 1,
-   "title": "First Tracks",
+   "title": "An Empty Valley",
    "boss": false,
-   "intro": [
-    {
-     "who": "ward",
-     "text": "The Thawing Valley lost its wild things in the long frost. Let's start small."
-    },
-    {
-     "who": "ward",
-     "text": "Grow your own valley alone this time. Pairs of bears, lines of elk. Aim for 50 points."
-    }
-   ],
-   "outro": [
-    {
-     "who": "ward",
-     "text": "Fresh tracks in the snow. The valley remembers how to live."
-    }
-   ],
-   "opponent": {
-    "name": "The Frost",
-    "portrait": "portrait-frost.webp",
-    "emoji": "❄️",
-    "cast": "frost",
-    "personality": "No rival: just you against the season.",
-    "aiLevel": "easy",
-    "aiStyle": "standard",
-    "praise": "The frost lets go. The valley is yours to grow.",
-    "taunt": "The frost holds on. Try again next thaw."
+   "stop": {
+    "line": "Rowan's valley is empty. Pip is racing you to grow the first piece of it.",
+    "new": "One card for all animals. Three or more of a kind side by side score 9.",
+    "after": "There are flowers behind you, and somebody is snoring."
    },
-   "setup": {
-    "players": 1,
-    "seed": null
-   },
-   "twist": null,
-   "goal": {
-    "type": "score",
-    "value": 50,
-    "winNotNeeded": true,
-    "text": "Score at least 50 points."
-   },
-   "hints": true,
-   "stars": [
-    {
-     "text": "Score 50 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 50
-     }
-    },
-    {
-     "text": "Score 65 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 65
-     }
-    },
-    {
-     "text": "Keep 2 acorns",
-     "test": {
-      "k": "acorns",
-      "op": ">=",
-      "v": 2
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Same calm valley; the goal stays, every tip stays on."
-   },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "ward",
-     "text": "Rowan's portrait"
-    }
-   ]
-  },
-  {
-   "id": "c2",
-   "act": 1,
-   "title": "A Neighbour's Fence",
-   "boss": false,
-   "intro": [
-    {
-     "who": "pip",
-     "text": "Hi! I'm restoring the next hollow. Shall we see whose valley grows better?"
-    },
-    {
-     "who": "ward",
-     "text": "Pip takes what is closest. You start with 2 acorns: spend one when the pair you need is split up."
-    }
-   ],
-   "outro": [
-    {
-     "who": "pip",
-     "text": "Your hawks look so proud up there. Teach me sometime?"
-    }
-   ],
    "opponent": {
     "name": "Pip",
-    "portrait": "portrait-pip.webp",
-    "emoji": "🌱",
     "cast": "pip",
-    "personality": "Cheerful, takes whatever looks nice right now.",
+    "personality": "Takes whatever looks nice right now.",
     "aiLevel": "easy",
-    "aiStyle": "standard",
-    "praise": "Pip: You are really good at this! Teach me more?",
-    "taunt": "Pip: Ha! Beginner's luck... I mean, my valley grew!"
+    "aiStyle": "pip"
    },
    "setup": {
     "players": 2,
-    "seed": null
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "f",
+     "elk": "f",
+     "salmon": "f",
+     "hawk": "f",
+     "fox": "f"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
    },
-   "twist": {
-    "id": "you-acorns",
-    "param": 2,
-    "text": "Head start: you begin with 2 acorns (spend one to take any tile with any token)."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Beat Pip."
+    "text": "Have more points than Pip."
    },
    "hints": true,
    "stars": [
@@ -250,11 +144,11 @@
      }
     },
     {
-     "text": "Score 60 or more",
+     "text": "Score 80 or more",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 60
+      "v": 80
      }
     },
     {
@@ -269,67 +163,54 @@
    "easier": {
     "aiLevel": "easy",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "soft": 1
+    },
     "maxStars": 2,
-    "text": "Pip plays gently."
+    "text": "Your rivals look less closely."
    },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "pip",
-     "text": "Pip's portrait"
-    }
-   ]
+   "unlock": []
   },
   {
-   "id": "c3",
+   "id": "j02",
    "act": 1,
-   "title": "The Hollowell Claim",
-   "boss": true,
-   "intro": [
-    {
-     "who": "bram",
-     "text": "This valley was my family's before the frost. I'll not hand it to a newcomer."
-    },
-    {
-     "who": "ward",
-     "text": "Bram hoards acorns. Get some of your own: keystones!"
-    }
-   ],
-   "outro": [
-    {
-     "who": "bram",
-     "text": "Fair is fair. The valley is yours to tend. I'll be watching."
-    },
-    {
-     "who": "ward",
-     "text": "The Thawing Valley breathes again. The Mistwood calls next."
-    }
-   ],
+   "title": "The Snoring Cave",
+   "boss": false,
+   "stop": {
+    "line": "Barley only talks when it is cosy.",
+    "new": "An animal on its own scores nothing. Two score 5, three score 8.",
+    "after": "Barley came along. It was the soup, he says."
+   },
    "opponent": {
-    "name": "Bram Hollowell",
-    "portrait": "portrait-bram.webp",
-    "emoji": "🪵",
-    "cast": "bram",
-    "personality": "Stubborn and careful. Starts with a pocket of acorns.",
+    "name": "Barley the bear",
+    "cast": "barley",
+    "personality": "Takes every bear in sight.",
     "aiLevel": "easy",
-    "aiStyle": "standard",
-    "taunt": "Back to the frost with you, newcomer.",
-    "praise": "Hm. You know your bears. The claim is yours."
+    "aiStyle": "barley"
    },
    "setup": {
     "players": 2,
-    "seed": null
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "i",
+     "elk": "i",
+     "salmon": "i",
+     "hawk": "i",
+     "fox": "i"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
    },
-   "twist": {
-    "id": "boss-acorns",
-    "param": 2,
-    "text": "Boss rule: Bram starts with 2 acorns."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Beat Bram."
+    "text": "Have more points than Barley."
    },
    "hints": true,
    "stars": [
@@ -340,83 +221,320 @@
      }
     },
     {
-     "text": "Score 70 or more",
+     "text": "Score 75 or more",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 70
+      "v": 75
      }
     },
     {
-     "text": "A habitat of 7 or more",
+     "text": "Every animal scores",
      "test": {
-      "k": "biggest",
+      "k": "kinds",
       "op": ">=",
-      "v": 7
+      "v": 5
      }
     }
    ],
    "easier": {
     "aiLevel": "easy",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "soft": 1
+    },
     "maxStars": 2,
-    "text": "Bram plays gently and starts with no acorns."
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "The Fox's Bag",
+   "boss": false,
+   "stop": {
+    "line": "Pocket trades in things that fell into his bag. One of them is a spoon.",
+    "new": "Every animal has its own card: bears in twos, elk in lines, hawks alone.",
+    "after": "A haunted valley, says Pocket. You are not to look in his scarf."
+   },
+   "opponent": {
+    "name": "Pocket the fox",
+    "cast": "pocket",
+    "personality": "Never misses a fox.",
+    "aiLevel": "easy",
+    "aiStyle": "pocket"
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "a",
+     "elk": "a",
+     "salmon": "a",
+     "hawk": "a",
+     "fox": "a"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Pocket."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 75 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 75
+     }
+    },
+    {
+     "text": "Bears, elk, salmon, hawks and foxes all score",
+     "test": {
+      "k": "kinds",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "j04",
+   "act": 1,
+   "title": "Three at the Spring",
+   "boss": false,
+   "stop": {
+    "line": "Three rangers want the same water.",
+    "new": "Three players. The second widest land of a kind also earns 1 point.",
+    "after": "An elk went by, very proud. He went by four times."
+   },
+   "opponent": {
+    "name": "Linnet",
+    "cast": "linnet",
+    "personality": "Quick, and fond of hawks.",
+    "aiLevel": "easy",
+    "aiStyle": "linnet"
+   },
+   "setup": {
+    "players": 3,
+    "n": 3,
+    "seed": null,
+    "cards": {
+     "bear": "a",
+     "elk": "a",
+     "salmon": "a",
+     "hawk": "a",
+     "fox": "a"
+    },
+    "others": [
+     "Pip"
+    ],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than each of the others."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 75 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 75
+     }
+    },
+    {
+     "text": "Lands worth 30 or more",
+     "test": {
+      "k": "habitat",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "The Hollowell Fence",
+   "boss": true,
+   "stop": {
+    "line": "A fence crosses the whole road. It comes down if your valley beats Bram's.",
+    "new": "A rival with a plan: watch which tiles he takes.",
+    "after": "The fence is down. Bram walks with you, only to see where his posts go."
+   },
+   "opponent": {
+    "name": "Bram Hollowell",
+    "cast": "bram",
+    "personality": "Goes for the gold rims and their acorns.",
+    "aiLevel": "easy",
+    "aiStyle": "bram",
+    "taunt": "Not this time.",
+    "praise": "Well grown."
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "a",
+     "elk": "a",
+     "salmon": "a",
+     "hawk": "a",
+     "fox": "a"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": {
+    "id": "style",
+    "text": "Bram goes for the gold-rimmed tiles and spends his acorns."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Bram."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 80 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep 2 acorns",
+     "test": {
+      "k": "acorns",
+      "op": ">=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "style",
+     "text": "Bram goes for the gold-rimmed tiles and spends his acorns."
+    },
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
    },
    "unlock": [
     {
      "type": "act",
      "id": "2",
-     "text": "Act 2: The Mistwood"
-    },
-    {
-     "type": "portrait",
-     "id": "bram",
-     "text": "Bram's portrait"
+     "text": "The next region"
     }
    ]
   },
   {
    "id": "c4",
    "act": 2,
-   "title": "Into the Mist",
+   "title": "This Way",
    "boss": false,
-   "intro": [
-    {
-     "who": "sorrel",
-     "text": "The Mistwood is thick. My meadows spread fast. Keep up, if you can."
-    },
-    {
-     "who": "ward",
-     "text": "Habitats pay too: big connected forests and rivers win bonuses."
-    }
-   ],
-   "outro": [
-    {
-     "who": "sorrel",
-     "text": "Your rivers run further than mine. Well grown."
-    }
-   ],
+   "stop": {
+    "line": "Tine leads the way through the mist. He has passed that tree before.",
+    "new": "Elk now stand in a huddle: 3 in a triangle score 9, 4 in a diamond 13.",
+    "after": "Everybody may walk behind Tine. Nobody does."
+   },
    "opponent": {
-    "name": "Sorrel",
-    "portrait": "portrait-sorrel.webp",
-    "emoji": "🌾",
-    "cast": "sorrel",
-    "personality": "Builds huge habitats, careless with animals.",
+    "name": "Tine the elk",
+    "cast": "tine",
+    "personality": "Elk first, everything else later.",
     "aiLevel": "normal",
-    "aiStyle": "standard",
-    "praise": "Sorrel: Fair and square. Your meadows are the better ones.",
-    "taunt": "Sorrel: The meadow chose me this time. Come back stronger."
+    "aiStyle": "tine"
    },
    "setup": {
     "players": 2,
-    "seed": null
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "a",
+     "elk": "b",
+     "salmon": "a",
+     "hawk": "a",
+     "fox": "a"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Beat Sorrel."
+    "text": "Have more points than Tine."
    },
    "hints": false,
    "stars": [
@@ -427,11 +545,80 @@
      }
     },
     {
-     "text": "Habitats worth 30 or more",
+     "text": "Score 78 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 78
+     }
+    },
+    {
+     "text": "Lands worth 32 or more",
      "test": {
       "k": "habitat",
       "op": ">=",
-      "v": 30
+      "v": 32
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "j07",
+   "act": 2,
+   "title": "A Fish in a Bucket",
+   "boss": false,
+   "stop": {
+    "line": "There is a fish in Bram's bucket, and it wants to go up.",
+    "new": "Salmon now like short runs: five in a row score 17, longer runs no more.",
+    "after": "They were going up, to somebody. Dash forgot who."
+   },
+   "opponent": {
+    "name": "Dash the salmon",
+    "cast": "dash",
+    "personality": "Fish, fish and fish.",
+    "aiLevel": "normal",
+    "aiStyle": "dash"
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "a",
+     "elk": "b",
+     "salmon": "b",
+     "hawk": "a",
+     "fox": "a"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Dash."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
      }
     },
     {
@@ -441,67 +628,67 @@
       "op": ">=",
       "v": 80
      }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
     }
    ],
    "easier": {
     "aiLevel": "easy",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "soft": 1
+    },
     "maxStars": 2,
-    "text": "Sorrel plays gently."
+    "text": "Your rivals look less closely."
    },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "sorrel",
-     "text": "Sorrel's portrait"
-    }
-   ]
+   "unlock": []
   },
   {
    "id": "c5",
    "act": 2,
-   "title": "Three at the Spring",
+   "title": "The Quiet Perch",
    "boss": false,
-   "intro": [
-    {
-     "who": "linnet",
-     "text": "Three rangers, one spring, one market. It gets crowded."
-    },
-    {
-     "who": "ward",
-     "text": "With more rivals the best pairs vanish fast. Acorns let you choose freely."
-    }
-   ],
-   "outro": [
-    {
-     "who": "linnet",
-     "text": "You read the market like birdsong."
-    }
-   ],
+   "stop": {
+    "line": "Vesper lives alone and likes it. She says so rather often.",
+    "new": "A lone hawk now needs to see another hawk in a straight line.",
+    "after": "They did not run that night. They packed."
+   },
    "opponent": {
-    "name": "Linnet",
-    "portrait": "portrait-linnet.webp",
-    "emoji": "🐦",
-    "cast": "linnet",
-    "personality": "Quick and greedy for hawks.",
+    "name": "Vesper the hawk",
+    "cast": "vesper",
+    "personality": "Waits for the right hawk.",
     "aiLevel": "normal",
-    "aiStyle": "standard",
-    "praise": "Linnet: The birds liked your valley best. I heard them.",
-    "taunt": "Linnet: My hawks found more room than yours. Next time?"
+    "aiStyle": "vesper"
    },
    "setup": {
-    "players": 3,
+    "players": 2,
+    "n": 2,
     "seed": null,
-    "others": [
-     "Oake"
+    "cards": {
+     "bear": "a",
+     "elk": "b",
+     "salmon": "b",
+     "hawk": "b",
+     "fox": "a"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
     ]
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Beat both rivals."
+    "text": "Have more points than Vesper."
    },
    "hints": false,
    "stars": [
@@ -531,67 +718,860 @@
    "easier": {
     "aiLevel": "easy",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "soft": 1
+    },
     "maxStars": 2,
-    "text": "Both rivals play gently."
+    "text": "Your rivals look less closely."
    },
-   "unlock": [
+   "unlock": []
+  },
+  {
+   "id": "j09",
+   "act": 2,
+   "title": "Two of Everything",
+   "boss": false,
+   "stop": {
+    "line": "Everybody looks at Pocket. Pocket looks at a farmer.",
+    "new": "A fox now counts pairs next to it: two bears, two elk and so on.",
+    "after": "Pocket will show you what is in the scarf. After the next hill."
+   },
+   "opponent": {
+    "name": "Sorrel",
+    "cast": "sorrel",
+    "personality": "Grows wide meadows.",
+    "aiLevel": "normal",
+    "aiStyle": "sorrel"
+   },
+   "setup": {
+    "players": 3,
+    "n": 3,
+    "seed": null,
+    "cards": {
+     "bear": "a",
+     "elk": "b",
+     "salmon": "b",
+     "hawk": "b",
+     "fox": "b"
+    },
+    "others": [
+     "Linnet"
+    ],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than each of the others."
+   },
+   "hints": false,
+   "stars": [
     {
-     "type": "portrait",
-     "id": "linnet",
-     "text": "Linnet's portrait"
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 78 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 78
+     }
+    },
+    {
+     "text": "Lands worth 32 or more",
+     "test": {
+      "k": "habitat",
+      "op": ">=",
+      "v": 32
+     }
     }
-   ]
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
   },
   {
    "id": "c6",
    "act": 2,
    "title": "The Quill Survey",
    "boss": true,
-   "intro": [
-    {
-     "who": "quill",
-     "text": "I survey valleys for a living. Yours will rank second, as they all do."
-    },
-    {
-     "who": "ward",
-     "text": "Quill never wastes a turn and keeps spare acorns. Beat her surveyed perfection."
-    }
-   ],
-   "outro": [
-    {
-     "who": "quill",
-     "text": "First rank. I will have to correct my maps."
-    },
-    {
-     "who": "ward",
-     "text": "The Mistwood is clear. Only the High Cascades remain, and the Warden there."
-    }
-   ],
+   "stop": {
+    "line": "Quill has written this valley down as empty. Empty land is sold on Friday.",
+    "new": "Bears now live in threes: exactly 3 score 10.",
+    "after": "The map now says: not empty."
+   },
    "opponent": {
-    "name": "Sable Quill",
-    "portrait": "portrait-quill.webp",
-    "emoji": "🪶",
+    "name": "Quill",
     "cast": "quill",
-    "personality": "Precise and patient. Plans the market three turns ahead.",
-    "aiLevel": "hard",
-    "aiStyle": "standard",
-    "taunt": "Second rank, as predicted.",
-    "praise": "Remarkable. I misjudged you."
+    "personality": "Goes for the widest land of every kind.",
+    "aiLevel": "normal",
+    "aiStyle": "quill",
+    "taunt": "Not this time.",
+    "praise": "Well grown."
    },
    "setup": {
     "players": 2,
-    "seed": null
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "b",
+     "elk": "b",
+     "salmon": "b",
+     "hawk": "b",
+     "fox": "b"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
    },
    "twist": {
-    "id": "boss-acorns",
-    "param": 2,
-    "text": "Boss rule: Quill starts with 2 acorns."
+    "id": "style",
+    "text": "Quill goes for the widest land of every kind."
    },
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Beat Sable Quill."
+    "text": "Have more points than Quill."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 82 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 82
+     }
+    },
+    {
+     "text": "Win by 6 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 6
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "style",
+     "text": "Quill goes for the widest land of every kind."
+    },
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": [
+    {
+     "type": "act",
+     "id": "3",
+     "text": "The next region"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "act": 3,
+   "title": "Alone in the Rain",
+   "boss": false,
+   "stop": {
+    "line": "They quarrelled about the letter, and each went off alone. So you grow this one by yourself.",
+    "new": "You play alone. After each turn the pair at the far end leaves too.",
+    "after": "They were all behind the same tree."
+   },
+   "opponent": {
+    "name": "The rain",
+    "cast": "rain",
+    "personality": "Nobody plays against you.",
+    "aiLevel": "normal",
+    "aiStyle": "rain"
+   },
+   "setup": {
+    "players": 1,
+    "n": 1,
+    "seed": null,
+    "cards": {
+     "bear": "b",
+     "elk": "b",
+     "salmon": "b",
+     "hawk": "b",
+     "fox": "b"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "score",
+    "value": 80,
+    "winNotNeeded": true,
+    "text": "Score 80 points: on Easy 70, on Hard 85."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 90 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 90
+     }
+    },
+    {
+     "text": "Every animal scores",
+     "test": {
+      "k": "kinds",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Reach 10 points less."
+   },
+   "unlock": []
+  },
+  {
+   "id": "j12",
+   "act": 3,
+   "title": "Family Visit",
+   "boss": false,
+   "stop": {
+    "line": "Barley's aunt lives here. She will ask if he eats enough.",
+    "new": "Bears alone, in twos and in threes all score, and one of each adds 3.",
+    "after": "It got dark that night, and Barley never told anybody that he was afraid."
+   },
+   "opponent": {
+    "name": "Barley the bear",
+    "cast": "barley",
+    "personality": "Takes every bear in sight.",
+    "aiLevel": "normal",
+    "aiStyle": "barley"
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "c",
+     "elk": "b",
+     "salmon": "b",
+     "hawk": "b",
+     "fox": "b"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Barley."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 82 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 82
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "Nobody in Front",
+   "boss": false,
+   "stop": {
+    "line": "Tine has something to confess. He has never known the way.",
+    "new": "Elk now score by the size of their group, in any shape.",
+    "after": "Nobody walked in front, and everybody arrived."
+   },
+   "opponent": {
+    "name": "Tine the elk",
+    "cast": "tine",
+    "personality": "Elk first, everything else later.",
+    "aiLevel": "normal",
+    "aiStyle": "tine"
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "c",
+     "elk": "c",
+     "salmon": "b",
+     "hawk": "b",
+     "fox": "b"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Tine."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 85 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 85
+     }
+    },
+    {
+     "text": "Lands worth 33 or more",
+     "test": {
+      "k": "habitat",
+      "op": ">=",
+      "v": 33
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "j14",
+   "act": 3,
+   "title": "Signals",
+   "boss": false,
+   "stop": {
+    "line": "Bram puts up signposts. Vesper has a better way to send word.",
+    "new": "Every straight line between two hawks scores 3.",
+    "after": "From above, your valleys are one green line."
+   },
+   "opponent": {
+    "name": "Vesper the hawk",
+    "cast": "vesper",
+    "personality": "Waits for the right hawk.",
+    "aiLevel": "normal",
+    "aiStyle": "vesper"
+   },
+   "setup": {
+    "players": 3,
+    "n": 3,
+    "seed": null,
+    "cards": {
+     "bear": "c",
+     "elk": "c",
+     "salmon": "b",
+     "hawk": "c",
+     "fox": "b"
+    },
+    "others": [
+     "Bram"
+    ],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than each of the others."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 82 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 82
+     }
+    },
+    {
+     "text": "Every animal scores",
+     "test": {
+      "k": "kinds",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c9",
+   "act": 3,
+   "title": "The Council of Rangers",
+   "boss": true,
+   "stop": {
+    "line": "Nobody goes up the mountain, says Oake. It burned, and nothing is there.",
+    "new": "Four players at one market.",
+    "after": "You may pass. Take a coat."
+   },
+   "opponent": {
+    "name": "Oake",
+    "cast": "oake",
+    "personality": "Patient; loves bears and old woods.",
+    "aiLevel": "normal",
+    "aiStyle": "oake",
+    "taunt": "Not this time.",
+    "praise": "Well grown."
+   },
+   "setup": {
+    "players": 4,
+    "n": 4,
+    "seed": null,
+    "cards": {
+     "bear": "c",
+     "elk": "c",
+     "salmon": "b",
+     "hawk": "c",
+     "fox": "b"
+    },
+    "others": [
+     "Sorrel",
+     "Linnet"
+    ],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": {
+    "id": "style",
+    "text": "Oake goes for bears and wide forests."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than each of the others."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 82 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 82
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "style",
+     "text": "Oake goes for bears and wide forests."
+    },
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": [
+    {
+     "type": "act",
+     "id": "4",
+     "text": "The next region"
+    }
+   ]
+  },
+  {
+   "id": "j16",
+   "act": 4,
+   "title": "Two Foxes",
+   "boss": false,
+   "stop": {
+    "line": "Pocket met a fox with a scarf like his. And he owes you half a letter.",
+    "new": "Foxes now live in twos, and pairs of others around them score.",
+    "after": "The other half names somebody: Rowan's sister."
+   },
+   "opponent": {
+    "name": "Pocket the fox",
+    "cast": "pocket",
+    "personality": "Never misses a fox.",
+    "aiLevel": "hard",
+    "aiStyle": "pocket"
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "c",
+     "elk": "c",
+     "salmon": "b",
+     "hawk": "c",
+     "fox": "d"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Pocket."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 84 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 84
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "j17",
+   "act": 4,
+   "title": "Round in Circles",
+   "boss": false,
+   "stop": {
+    "line": "Tine walks in circles, and this time he means to. Something small is growing in the middle.",
+    "new": "Elk now stand in a ring around one space: six score 21.",
+    "after": "The little tree stood up."
+   },
+   "opponent": {
+    "name": "Tine the elk",
+    "cast": "tine",
+    "personality": "Elk first, everything else later.",
+    "aiLevel": "hard",
+    "aiStyle": "tine"
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "c",
+     "elk": "d",
+     "salmon": "b",
+     "hawk": "c",
+     "fox": "d"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Tine."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 84 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 84
+     }
+    },
+    {
+     "text": "Lands worth 33 or more",
+     "test": {
+      "k": "habitat",
+      "op": ">=",
+      "v": 33
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "j18",
+   "act": 4,
+   "title": "The Last Waterfall",
+   "boss": false,
+   "stop": {
+    "line": "The most up that Dash has ever seen. Nobody gets up there alone.",
+    "new": "Runs of three or more salmon also score every other animal beside them.",
+    "after": "They had promised her: before the first snow."
+   },
+   "opponent": {
+    "name": "Dash the salmon",
+    "cast": "dash",
+    "personality": "Fish, fish and fish.",
+    "aiLevel": "hard",
+    "aiStyle": "dash"
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "c",
+     "elk": "d",
+     "salmon": "d",
+     "hawk": "c",
+     "fox": "d"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Dash."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 84 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 84
+     }
+    },
+    {
+     "text": "Every animal scores",
+     "test": {
+      "k": "kinds",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "soft": 1
+    },
+    "maxStars": 2,
+    "text": "Your rivals look less closely."
+   },
+   "unlock": []
+  },
+  {
+   "id": "j19",
+   "act": 4,
+   "title": "The Last Ridge",
+   "boss": false,
+   "stop": {
+    "line": "One more ridge. Vesper says this only once.",
+    "new": "Hawks now live in pairs, and the kinds of animals between them score.",
+    "after": "Smoke from a chimney. Somebody is home."
+   },
+   "opponent": {
+    "name": "Vesper the hawk",
+    "cast": "vesper",
+    "personality": "Waits for the right hawk.",
+    "aiLevel": "hard",
+    "aiStyle": "vesper"
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "cards": {
+     "bear": "c",
+     "elk": "d",
+     "salmon": "d",
+     "hawk": "d",
+     "fox": "d"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Vesper."
    },
    "hints": false,
    "stars": [
@@ -619,257 +1599,61 @@
     }
    ],
    "easier": {
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "soft": 1
+    },
     "maxStars": 2,
-    "text": "Quill plays at normal strength with no acorns."
-   },
-   "unlock": [
-    {
-     "type": "act",
-     "id": "3",
-     "text": "Act 3: The High Cascades"
-    },
-    {
-     "type": "portrait",
-     "id": "quill",
-     "text": "Quill's portrait"
-    }
-   ]
-  },
-  {
-   "id": "c7",
-   "act": 3,
-   "title": "Short Thaw",
-   "boss": false,
-   "intro": [
-    {
-     "who": "ward",
-     "text": "Up in the Cascades the summer is short. Only 16 turns before the snow returns."
-    },
-    {
-     "who": "ward",
-     "text": "Alone again. Every token counts. Reach 60."
-    }
-   ],
-   "outro": [
-    {
-     "who": "ward",
-     "text": "Even a short summer can be full of life."
-    }
-   ],
-   "opponent": {
-    "name": "The Snowline",
-    "portrait": "portrait-snowline.webp",
-    "emoji": "🏔️",
-    "cast": "snowline",
-    "personality": "No rival: a short, hard season.",
-    "aiLevel": "easy",
-    "aiStyle": "standard",
-    "praise": "The snowline creeps back up the peaks. Spring wins.",
-    "taunt": "The snow comes early. The season closes on you."
-   },
-   "setup": {
-    "players": 1,
-    "seed": null
-   },
-   "twist": {
-    "id": "short-season",
-    "param": 16,
-    "text": "Rule: the season lasts 16 turns."
-   },
-   "goal": {
-    "type": "score",
-    "value": 60,
-    "winNotNeeded": true,
-    "text": "Score at least 60 points in 16 turns."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Score 60 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 60
-     }
-    },
-    {
-     "text": "Score 70 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 70
-     }
-    },
-    {
-     "text": "Animals worth 40 or more",
-     "test": {
-      "k": "animals",
-      "op": ">=",
-      "v": 40
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": {
-     "id": "short-season",
-     "param": 18,
-     "text": "Rule: the season lasts 18 turns."
-    },
-    "setup": {},
-    "maxStars": 2,
-    "text": "Two more turns of summer."
+    "text": "Your rivals look less closely."
    },
    "unlock": []
   },
   {
-   "id": "c8",
-   "act": 3,
-   "title": "Oake's Old Growth",
-   "boss": false,
-   "intro": [
-    {
-     "who": "oake",
-     "text": "These forests are older than your grandmother's grandmother. Prove you deserve them."
-    },
-    {
-     "who": "ward",
-     "text": "No three-alike sweeps here: the old growth keeps what it is given. New animal cards here."
-    }
-   ],
-   "outro": [
-    {
-     "who": "oake",
-     "text": "The old trees approve. So do I."
-    }
-   ],
+   "id": "c10",
+   "act": 4,
+   "title": "The Ash Warden",
+   "boss": true,
+   "stop": {
+    "line": "Somebody has waited here all winter. She does not look pleased.",
+    "new": "Bears now fill big dens: 2, 3 or 4 together score 5, 8 or 13.",
+    "after": "Up in spring, down in autumn. The road is open."
+   },
    "opponent": {
-    "name": "Oake",
-    "portrait": "portrait-oake.webp",
-    "emoji": "🌳",
-    "cast": "oake",
-    "personality": "Slow, wise, plays the long game.",
+    "name": "Hazel, the Ash Warden",
+    "cast": "hazel",
+    "personality": "Sees what you need and takes it first.",
     "aiLevel": "hard",
-    "aiStyle": "standard",
-    "praise": "Oake: Old trees bow to a young ranger. Well grown.",
-    "taunt": "Oake: Patience grows forests. You will learn it."
+    "aiStyle": "hazel",
+    "taunt": "Not this time.",
+    "praise": "Well grown."
    },
    "setup": {
     "players": 2,
+    "n": 2,
     "seed": null,
     "cards": {
-     "bear": "b",
-     "elk": "c",
-     "salmon": "b",
-     "hawk": "c",
-     "fox": "b"
-    }
+     "bear": "d",
+     "elk": "d",
+     "salmon": "d",
+     "hawk": "d",
+     "fox": "d"
+    },
+    "others": [],
+    "noise": [
+     4,
+     2.5,
+     1.5
+    ]
    },
    "twist": {
-    "id": "no-sweep",
-    "param": null,
-    "text": "Rule: nobody may sweep three tokens."
+    "id": "style",
+    "text": "Hazel takes the animal that you need most."
    },
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Beat Oake."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Score 85 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 85
-     }
-    },
-    {
-     "text": "Keep 2 acorns",
-     "test": {
-      "k": "acorns",
-      "op": ">=",
-      "v": 2
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "normal",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Oake plays at normal strength."
-   },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "oake",
-     "text": "Oake's portrait"
-    }
-   ]
-  },
-  {
-   "id": "c9",
-   "act": 3,
-   "title": "Council of Rangers",
-   "boss": false,
-   "intro": [
-    {
-     "who": "ward",
-     "text": "Every ranger of the Cascades meets at the falls. Four valleys, one market."
-    },
-    {
-     "who": "linnet",
-     "text": "No hard feelings if I take your hawks. New animal cards here."
-    }
-   ],
-   "outro": [
-    {
-     "who": "ward",
-     "text": "The council will follow your lead against the Warden."
-    }
-   ],
-   "opponent": {
-    "name": "Linnet",
-    "portrait": "portrait-linnet.webp",
-    "emoji": "🐦",
-    "cast": "linnet",
-    "personality": "Quick and greedy for hawks.",
-    "aiLevel": "hard",
-    "aiStyle": "standard",
-    "praise": "Linnet: The birds liked your valley best. I heard them.",
-    "taunt": "Linnet: My hawks found more room than yours. Next time?"
-   },
-   "setup": {
-    "players": 4,
-    "seed": null,
-    "others": [
-     "Sorrel",
-     "Oake"
-    ],
-    "cards": {
-     "bear": "c",
-     "elk": "b",
-     "salmon": "c",
-     "hawk": "b",
-     "fox": "c"
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "win",
-    "value": null,
-    "text": "Beat all three rivals."
+    "text": "Have more points than Hazel."
    },
    "hints": false,
    "stars": [
@@ -897,110 +1681,18 @@
     }
    ],
    "easier": {
-    "aiLevel": "normal",
-    "twist": null,
-    "setup": {},
+    "aiLevel": "easy",
+    "twist": {
+     "id": "style",
+     "text": "Hazel takes the animal that you need most."
+    },
+    "setup": {
+     "soft": 1
+    },
     "maxStars": 2,
-    "text": "The rivals play at normal strength."
+    "text": "Your rivals look less closely."
    },
    "unlock": []
-  },
-  {
-   "id": "c10",
-   "act": 3,
-   "title": "The Ash Warden",
-   "boss": true,
-   "intro": [
-    {
-     "who": "warden",
-     "text": "I burned these slopes to keep them tidy. Wild things are untidy."
-    },
-    {
-     "who": "ward",
-     "text": "The Warden is strong, rich in acorns, and nobody may sweep three alike. New animal cards here."
-    }
-   ],
-   "outro": [
-    {
-     "who": "warden",
-     "text": "Green again... perhaps untidy is better."
-    },
-    {
-     "who": "ward",
-     "text": "Three regions restored. You are a true ranger of the wild."
-    }
-   ],
-   "opponent": {
-    "name": "The Ash Warden",
-    "portrait": "portrait-warden.webp",
-    "emoji": "🔥",
-    "cast": "warden",
-    "personality": "Cold and exact. Starts with acorns; forbids sweeping.",
-    "aiLevel": "hard",
-    "aiStyle": "standard",
-    "taunt": "Ash settles on another failed ranger.",
-    "praise": "The fire is out. The valley is yours."
-   },
-   "setup": {
-    "players": 2,
-    "seed": null,
-    "cards": {
-     "bear": "d",
-     "elk": "d",
-     "salmon": "d",
-     "hawk": "d",
-     "fox": "d"
-    }
-   },
-   "twist": {
-    "id": "boss-acorns",
-    "param": 3,
-    "text": "Boss rule: the Warden starts with 3 acorns."
-   },
-   "goal": {
-    "type": "win",
-    "value": null,
-    "text": "Beat the Ash Warden."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Score 90 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 90
-     }
-    },
-    {
-     "text": "Win by 10 or more",
-     "test": {
-      "k": "margin",
-      "op": ">=",
-      "v": 10
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "normal",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "The Warden plays at normal strength with no acorns."
-   },
-   "unlock": [
-    {
-     "type": "title",
-     "id": "ranger",
-     "text": "Title: Ranger of the Wild"
-    }
-   ]
   }
  ],
  "prologue": {
