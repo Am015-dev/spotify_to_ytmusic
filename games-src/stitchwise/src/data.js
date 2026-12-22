@@ -23,7 +23,8 @@ function swOrients(cells) { // up to 8 distinct orientations (rotate x4, flip x2
 }
 var PATCHES = PATCH_DEF.map(function (d, i) { var cells = swNorm(swParse(d[1])); return { id: i, name: d[0], rows: d[1], cells: cells, n: cells.length, cost: d[2], time: d[3], inc: d[4], or: swOrients(cells) }; });
 var SW_BASE = JSON.parse(JSON.stringify(SW)), PATCH_BASE = PATCHES.map(function (p) { return { cost: p.cost, time: p.time, or: JSON.parse(JSON.stringify(p.or)) }; });
-function swMap(str) { var out = []; str.split('/').forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] === '#') out.push(y * 9 + x); }); return out; }
+var SW_MAPS = {};
+function swMap(str) { if (SW_MAPS[str]) return SW_MAPS[str]; var out = SW_MAPS[str] = []; str.split('/').forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] === '#') out.push(y * 9 + x); }); return out; }
 function swUse(rule) { // normal values first, then the stop rule's changes (SW and PATCHES are mutated in place)
   var r = rule || {}, dup = function (v) { return JSON.parse(JSON.stringify(v)); }, k;
   for (k in SW) if (!(k in SW_BASE)) delete SW[k];

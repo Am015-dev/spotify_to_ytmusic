@@ -11,18 +11,38 @@ function aiHoles(board) { // penalty for small empty pockets + ragged edges; low
   }
   return -(pen + edges * .06);
 }
-function aiBestPlace(board, p, lim) { // best [o,x,y,score] by pocket/edge quality
-  var best = null, all = swPlacements(board, p);
-  for (var i = 0; i < all.length; i++) { var pl = all[i], c = p.or[pl[0]]; c.forEach(function (q) { board[(pl[2] + q[1]) * 9 + pl[1] + q[0]] = 50; }); var sc = aiHoles(board); c.forEach(function (q) { board[(pl[2] + q[1]) * 9 + pl[1] + q[0]] = -1; }); if (!best || sc > best[3]) best = [pl[0], pl[1], pl[2], sc]; }
+function aiBestPlace(board, p, rc) { // best [o,x,y,score] by pocket/edge quality; rc = {G, s}: also by what the stop rule pays (board is then G.board[s])
+  var best = null, all = swPlacements(board, p), v = rc ? p.id : 50;
+  for (var i = 0; i < all.length; i++) { var pl = all[i], c = p.or[pl[0]]; c.forEach(function (q) { board[(pl[2] + q[1]) * 9 + pl[1] + q[0]] = v; }); var sc = aiHoles(board) + (rc ? aiRuleVal(rc.G, rc.s) / AI_W.holes : 0); c.forEach(function (q) { board[(pl[2] + q[1]) * 9 + pl[1] + q[0]] = -1; }); if (!best || sc > best[3]) best = [pl[0], pl[1], pl[2], sc]; }
   return best;
 }
 var AI_W = { tv: .5, fill: 2, inc: 1, holes: 1.4 };
 function aiIncSpots(pos) { var n = 0; SW.BTN_SPOTS.forEach(function (b) { if (b > pos) n++; }); return n; }
+var AI_RV = false; // stop-rule values on for this move (set by aiMove: object levels only)
+function aiCtx(G, s) { return AI_RV && G.rule ? { G: G, s: s } : null; }
+function aiCov(b, cells) { var n = 0, c = 0; for (var i = 0; i < cells.length; i++) { if (b[cells[i]] === -2) continue; n++; if (swCovered(b[cells[i]])) c++; } return n ? c / n : 0; } // share of cloth squares covered
+function aiLonelyFill(b) { var out = []; for (var i = 0; i < 81; i++) { if (b[i] !== -1) continue; var x = i % 9, y = (i / 9) | 0, nb = [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]], alone = true;
+  for (var q = 0; q < 4; q++) { var nx = nb[q][0], ny = nb[q][1]; if (nx >= 0 && ny >= 0 && nx <= 8 && ny <= 8 && swHole(b[ny * 9 + nx])) { alone = false; break; } } if (alone) out.push(i); } return out; }
+function aiRuleVal(G, s) { // value of the stop rules for seat s (points as buttons); purse is -7 at the end
+  var v = G.purse && G.purse[s] ? -7 : 0, R = G.rule; if (!R) return v;
+  var rx = G.rx, b = G.board[s], i, sh;
+  if (R.pat && rx.pat[s] == null) { var taken = rx.patFirst != null && rx.patFirst !== s, pts = R.pat.pts, mul = 1; if (taken) { if (R.pat.second != null) pts = R.pat.second; else mul = .5; } sh = aiCov(b, swMap(R.pat.cells)); v += pts * sh * sh * mul; }
+  if (R.blocks) for (i = 0; i < 9; i++) { sh = aiCov(b, swBlockCells(i)); v += R.blocks * sh * sh * sh; }
+  if (R.rows) for (var y = 0; y < 9; y++) if (rx.rows[s].indexOf(y) < 0) { var row = []; for (var x = 0; x < 9; x++) row.push(y * 9 + x); sh = aiCov(b, row); v += R.rows * sh * sh * sh; }
+  if (R.rain && !rx.rain[s]) swMap(R.rain.cells).forEach(function (k) { if (b[k] === -1) v -= 1.5; });
+  if (R.lonely) v -= R.lonely * swLonely(b);
+  if (R.ribbon) { var extra = Math.max(0, SW.BONUS_PTS - 7), n = SW.BONUS_SIZE, best = 0;
+    for (var by = 0; by + n <= 9; by++) for (var bx = 0; bx + n <= 9; bx++) { var c = 0, bad = false; for (var j = 0; j < n; j++) for (var k = 0; k < n; k++) { var v2 = b[(by + j) * 9 + bx + k]; if (v2 === -2) bad = true; else if (swCovered(v2)) c++; } if (!bad) { var f = c / (n * n); if (f * f > best) best = f * f; } }
+    if (G.bonus === s) v += extra; else if (G.bonus === null) v += extra * best; }
+  if (R.incpts) v += G.inc[s];
+  if (R.finish && rx.fin == null && G.pos[s] > G.pos[1 - s]) v += R.finish * .3 * Math.pow(G.pos[s] / SW.TRACK, 2);
+  return v;
+}
 function aiVal(G, s, hq, st) { // value of a position for seat s (higher is better), hq = holes quality of s's board (cached); st = style name or null
   var W = AI_W, R = SW.TRACK - G.pos[s], empty = swEmpty(G.board[s]), filled = 81 - empty;
   var canFill = Math.min(empty, R * 2.2 + 4); // cells we can still plausibly fill in the time left
   var wInc = W.inc * (st === 'rich' ? 1.35 : 1), wHoles = W.holes * (st === 'tidy' ? 1.5 : 1);
-  return G.btn[s] + (G.bonus === s ? 7 : 0) - (empty - 0) * 2 * 0 + filled * W.fill + G.inc[s] * aiIncSpots(G.pos[s]) * wInc + hq * wHoles * 1 + R * W.tv * (R / 53) - (empty > canFill ? (empty - canFill) * 1 : 0) * 0;
+  return G.btn[s] + (G.bonus === s ? 7 : 0) - (empty - 0) * 2 * 0 + filled * W.fill + G.inc[s] * aiIncSpots(G.pos[s]) * wInc + hq * wHoles * 1 + R * W.tv * (R / 53) - (empty > canFill ? (empty - canFill) * 1 : 0) * 0 + (AI_RV ? aiRuleVal(G, s) : 0);
 }
 function aiStyleBuy(st, p) { // style term for buying patch p (move value); 0 for no style
   if (st === 'big') return p.n >= 6 ? 1.5 : 0; // likes big patches
@@ -32,14 +52,14 @@ function aiStyleBuy(st, p) { // style term for buying patch p (move value); 0 fo
 }
 function aiEvalMove(G, m, s, st) { // returns [valueDelta, placement] by trying the move on a clone; st = style of s or null
   var C = swClone(G), pl = null, hq0 = aiHoles(G.board[s]), bp = m.t === 'buy' ? PATCHES[m.pid] : null;
-  if (m.t === 'buy') { var p = PATCHES[m.pid]; pl = aiBestPlace(C.board[s], p); if (!pl) return null; m = { t: 'buy', k: m.k, o: pl[0], x: pl[1], y: pl[2] }; }
+  if (m.t === 'buy') { var p = PATCHES[m.pid]; pl = aiBestPlace(C.board[s], p, aiCtx(C, s)); if (!pl) return null; m = { t: 'buy', k: m.k, o: pl[0], x: pl[1], y: pl[2] }; }
   var r = swApply(C, m); if (!r.ok) return null;
   var v = aiVal(C, s, aiHoles(C.board[s]), st) - aiVal(C, 1 - s, aiHoles(C.board[1 - s])) - (aiVal(G, s, hq0, st) - aiVal(G, 1 - s, aiHoles(G.board[1 - s])));
   if (bp && st) v += aiStyleBuy(st, bp);
   // leather placement pending for me: it is a free 1x1; fill the most useful empty cell
   return { v: v, m: m, C: C };
 }
-function aiLeather(G, s) { var b = G.board[s], best = null, bs = -1e9; for (var i = 0; i < 81; i++) if (b[i] === -1) { b[i] = 50; var sc = aiHoles(b); b[i] = -1; if (sc > bs) { bs = sc; best = i; } } return best == null ? { t: 'leather', skip: true } : { t: 'leather', x: best % 9, y: (best / 9) | 0 }; }
+function aiLeather(G, s) { var b = G.board[s], tool = G.pend && G.pend.tool, best = null, bs = -1e9; for (var i = 0; i < 81; i++) if (swPendOk(G, s, i, tool)) { var old = b[i]; b[i] = 100; var sc = aiHoles(b) + (AI_RV && old === 99 ? 2.5 : 0) + (AI_RV && G.rule ? aiRuleVal(G, s) / AI_W.holes : 0); b[i] = old; if (sc > bs) { bs = sc; best = i; } } return best == null ? { t: 'leather', skip: true } : { t: 'leather', x: best % 9, y: (best / 9) | 0 }; }
 function aiSkill(k, style) { // one smooth scale: k 0 = weakest (noisy, grabs, random leather), k 100 = hard exactly
   var t = Math.max(0, Math.min(100, k)) / 100, u = 1 - t;
   return { n: 34 * u * u, g: .35 * u, r: .55 * t, l: u, st: style || null };
@@ -58,8 +78,29 @@ function aiMoveSkill(G, L, rnd, s) { // skill object: noise, grab, rival reply w
   cands.sort(function (a, b) { return b.v - a.v; });
   return cands[0].m;
 }
+function aiAbsVal(C, s, st) { return aiVal(C, s, aiHoles(C.board[s]), st) - aiVal(C, 1 - s, aiHoles(C.board[1 - s])); } // absolute value for s
+function aiAbs(G, s, st, m) { // absolute value for s after move m on a clone (buys get their best place), null if illegal
+  var C = swClone(G), mm = m;
+  if (m.t === 'buy') { var pl = aiBestPlace(C.board[s], swPriced(C, s, PATCHES[m.pid]), aiCtx(C, s)); if (!pl) return null; mm = { t: 'buy', k: m.k, o: pl[0], x: pl[1], y: pl[2] }; }
+  if (!swApply(C, mm).ok) return null;
+  return aiAbsVal(C, s, st) + (mm.t === 'buy' && st ? aiStyleBuy(st, PATCHES[m.pid]) : 0);
+}
+function aiLook(G, s, st) { // best absolute value over the legal moves now
+  var best = null; swMoves(G).forEach(function (m) { var v = aiAbs(G, s, st, m); if (v != null && (best == null || v > best)) best = v; }); return best;
+}
+function aiUseTool(G, s, st) { // use the held tool when it leaves the best position more than 1 point better
+  if (!G.tool || !G.tool[s] || !swToolOk(G, s)) return false; var id = G.tool[s];
+  if (id === 'square' && !aiLonelyFill(G.board[s]).length) return false; // a 1x1 only for a lonely hole
+  var base = aiLook(G, s, st); if (base == null) return false;
+  var C = swClone(G); if (!swApply(C, { t: 'tool' }).ok) return false;
+  var after = swWho(C) === s ? aiLook(C, s, st) : aiAbsVal(C, s, st); if (after == null) return false;
+  return after - base > 1;
+}
 function aiMove(G, level, rnd) {
   rnd = rnd || Math.random; var s = swWho(G); if (s < 0) return null;
+  var strong = (level && typeof level === 'object') || level === 'normal' || level === 'hard', st = level && typeof level === 'object' ? level.st || null : null;
+  AI_RV = !!strong && !(level && level.norule); // stop-rule and purse values only for the stronger levels (norule: test switch, off)
+  if (strong && !G.pend && G.tool && aiUseTool(G, s, st)) return { t: 'tool' };
   if (level && typeof level === 'object') return aiMoveSkill(G, level, rnd, s);
   if (G.pend) { if (level === 'simple' || level === 'easy' && rnd() < .5) { var mv = swMoves(G); return mv[Math.floor(rnd() * mv.length)]; } return aiLeather(G, s); }
   var moves = swMoves(G);
@@ -83,4 +124,4 @@ function aiMove(G, level, rnd) {
   cands.sort(function (a, b) { return b.v - a.v; });
   return cands[0].m;
 }
-if (typeof module !== 'undefined') module.exports = { aiMove: aiMove };
+if (typeof module !== 'undefined') module.exports = { aiMove: aiMove, aiRuleVal: aiRuleVal };

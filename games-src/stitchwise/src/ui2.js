@@ -1,5 +1,5 @@
 // ui2: placement ghost (drag, rotate, flip, clean snap), moves, income moment, computer turns, game flow
-function curPatch() { if (!G || UI.sel < 0) return null; var id = swOffer(G)[UI.sel]; return id == null ? null : PATCHES[id]; }
+function curPatch() { if (!G || UI.sel < 0) return null; var id = swOffer(G)[UI.sel]; return id == null ? null : swPriced(G, viewSeat(), PATCHES[id]); }
 function curCells() { var p = curPatch(); return p ? p.or[UI.o] : null; }
 function bbox(c) { var w = 0, ht = 0; c.forEach(function (q) { if (q[0] > w) w = q[0]; if (q[1] > ht) ht = q[1]; }); return [w + 1, ht + 1]; }
 function ghostOk() { var c = curCells(); return !!c && swFits(G.board[viewSeat()], c, UI.gx, UI.gy); }
@@ -14,9 +14,9 @@ function drawGhost() { try { markLanding(); } catch (e) { }
   var bd = G.board[viewSeat()], lg = {}; for (var yy = 0; yy + b[1] <= 9; yy++) for (var xx = 0; xx + b[0] <= 9; xx++) if (swFits(bd, c, xx, yy)) c.forEach(function (q2) { lg[(yy + q2[1]) * 9 + xx + q2[0]] = 1; });
   Array.prototype.forEach.call(q.querySelectorAll('.qc'), function (e, i) { e.classList.toggle('lg', !!lg[i]); });
 }
-function bestPlacement(pid, seat) { return aiBestPlace(G.board[seat], PATCHES[pid]); }
+function bestPlacement(pid, seat) { return aiBestPlace(G.board[seat], PATCHES[pid], G.rule ? { G: G, s: seat } : undefined); }
 function selectOffer(k) { if (!t2Allow('offer', k)) return; if (UI.cdAt && Date.now() - UI.cdAt < 500) return; /* W484: the click that ends a card drag */ if (UI.coach) setTimeout(function () { if (UI.sel >= 0) coachSay('pick', null, true); }, 0);
-  var s = swWho(G); if (G.over || UI.busy || !isHuman(s) || G.pend) return; var pid = swOffer(G)[k], p = PATCHES[pid]; if (pid == null) return;
+  var s = swWho(G); if (G.over || UI.busy || !isHuman(s) || G.pend) return; var pid = swOffer(G)[k], p = pid == null ? null : swPriced(G, s, PATCHES[pid]); if (pid == null) return;
   if (!tutAct({ what: 'offer', k: k })) return;
   if (UI.sel === k) { showPatch(pid); return; }
   if (G.btn[s] < p.cost) { sfx('bad'); toast('You need ' + (p.cost - G.btn[s]) + ' more button' + (p.cost - G.btn[s] === 1 ? '' : 's') + ' for ' + p.name + '. Advance to earn some.'); UI.sel = -1; render(); showPatchSoft(pid, k); var ob = $$('#offers .offer')[k]; if (ob) { ob.classList.add('nope'); setTimeout(function () { ob.className = ob.className.replace(' nope', ''); }, 500); } return; }
@@ -43,7 +43,7 @@ function cellAt(ev) { var q = $('#quilt'); if (!q) return null; var r = q.getBou
 var DR = { on: false, moved: false };
 function bindQuilt() {
   var bd = $('#bd'); if (bd._b) return; bd._b = 1;
-  bd.addEventListener('pointerdown', function (ev) { try { if (UI.coach && UI.coach.line) { UI.coach.line = ''; coachRender(); } } catch (e) { } /* W470: any board touch closes Aunt Wren */ var q = ev.target.closest && ev.target.closest('#quilt'); if (!q) return; if (G && G.pend && isHuman(swWho(G)) && !UI.busy) { var c = cellAt(ev); if (c && c[0] >= 0 && c[0] < 9 && c[1] >= 0 && c[1] < 9 && G.board[viewSeat()][c[1] * 9 + c[0]] === -1) doLeather(c[0], c[1]); return; }
+  bd.addEventListener('pointerdown', function (ev) { try { if (UI.coach && UI.coach.line) { UI.coach.line = ''; coachRender(); } } catch (e) { } /* W470: any board touch closes Aunt Wren */ var q = ev.target.closest && ev.target.closest('#quilt'); if (!q) return; if (G && G.pend && isHuman(swWho(G)) && !UI.busy) { var c = cellAt(ev); if (c && c[0] >= 0 && c[0] < 9 && c[1] >= 0 && c[1] < 9 && swPendOk(G, viewSeat(), c[1] * 9 + c[0], G.pend.tool)) doLeather(c[0], c[1]); return; }
     if (UI.sel < 0 || UI.busy) { var c2 = cellAt(ev), pid = c2 && G.board[viewSeat()][c2[1] * 9 + c2[0]]; if (pid >= 0 && pid < 99) showPatch(pid); return; }
     DR.on = true; DR.moved = false; DR.touch = ev.pointerType === 'touch'; try { q.setPointerCapture(ev.pointerId); } catch (e) { } dragTo(ev); ev.preventDefault(); });
   bd.addEventListener('pointermove', function (ev) { if (!DR.on) return; DR.moved = true; dragTo(ev); });
@@ -76,14 +76,14 @@ document.addEventListener('click', function (e) { var r = UI.rest; if (!r || (e.
 function patchCell(seat, cells) { var q = seat === viewSeat() ? $('#quilt') : $('.oppq[data-seat="' + seat + '"]'), c = cells[cells.length >> 1]; return q && c ? q.querySelectorAll('.qc')[c[1] * 9 + c[0]] : $('#quilt'); }
 function floatText(txt, el, color, wide) { var mm = String(txt).match(/^[+\u2212-]?\d+(?: pts| buttons?)?/); if (!mm) return; txt = mm[0]; /* W470: only a short number flies */ var r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 }; var f = h('div.flt' + (wide ? '.r' : ''), txt); f.style.left = (wide ? Math.max(120, Math.min(innerWidth - 120, r.left + r.width / 2)) : r.left + r.width / 2 - 18) + 'px'; var hb = $('.gx-bar'), hbB = hb ? hb.getBoundingClientRect().bottom : 0; f.style.top = Math.max(r.top + r.height / 2 - 10, hbB + 54) + 'px'; /* R16: the pop rises at most 46 px, so it never reaches the Rules/Menu buttons */ if (color) f.style.color = color; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1800); }
 function playEvents(evs, before, done) {
-  var t = 0, step = evs.length && evs[0].s != null && !isHuman(evs[0].s) && UI.mode !== 'hot' ? sp(210) : amt(380), spots = 0; if (!step) { evs.forEach(function (e) { if (e.k === 'bonus') toast(nameOf(e.s) + ' completed a 7×7 square: +7 bonus!'); }); return done(); }
+  var t = 0, step = evs.length && evs[0].s != null && !isHuman(evs[0].s) && UI.mode !== 'hot' ? sp(210) : amt(380), spots = 0; if (!step) { evs.forEach(function (e) { if (e.k === 'bonus') toast(nameOf(e.s) + ' completed a ' + SW.BONUS_SIZE + '\u00D7' + SW.BONUS_SIZE + ' square: +' + SW.BONUS_PTS + ' bonus!'); }); return done(); }
   evs.forEach(function (e) {
     if (e.k === 'place') { later(t, function () { sfx('place'); if (e.cost != null) floatText('+' + (e.cells.length * 2) + ' pts: ' + e.cells.length + ' squares covered, \u2212' + e.cost + ' button' + (e.cost === 1 ? '' : 's'), patchCell(e.s, e.cells), '#ffe9a0', true); else floatText('Free 1\u00D71 patch', patchCell(e.s, e.cells), '#ffe9a0', true); var q = $('#quilt'), c0 = e.cells[0]; if (q && c0) { var r = q.getBoundingClientRect(); fxImg('fx-stitch', r.left + q.clientLeft + (c0[0] + .5) * UI.cs, r.top + q.clientTop + (c0[1] + .5) * UI.cs, UI.cs * 1.6); } }); t += step * 1.2; }
     if (e.k === 'move') {
       var from = e.from, to = e.to; SW.BTN_SPOTS.forEach(function (b) { if (b > from && b <= to) { spots++; var tt = t + step * .6 * spots, seat = e.s, inc = G.inc[seat]; if (inc > 0) later(tt, function () { incomeMoment(seat, b, inc, spots); }); } });
       if (e.gain) later(t, function () { sfx('adv'); floatText('+' + e.gain + ' button' + (e.gain === 1 ? '' : 's') + ' for advancing', (document.documentElement.classList.contains('lap') ? $('.tc[data-i="' + e.to + '"]') : $('.pstrip[data-seat="' + e.s + '"]')) || null, '#ffe9a0', true); }); t += step * .8 + step * .6 * spots;
     }
-    if (e.k === 'bonus') { later(t, function () { sfx('bonus'); toast(nameOf(e.s) + ' completed a 7×7 square: +7 bonus!', 2800); }); t += step; }
+    if (e.k === 'bonus') { later(t, function () { sfx('bonus'); toast(nameOf(e.s) + ' completed a ' + SW.BONUS_SIZE + '\u00D7' + SW.BONUS_SIZE + ' square: +' + SW.BONUS_PTS + ' bonus!', 2800); }); t += step; }
   });
   later(t + step * .5, done);
 }
@@ -114,7 +114,7 @@ function aiStep() { // the rival's turn, one visible step at a time (caption, fl
   if (!G || G.over || UI.busy || UI.goal) return; var s = swWho(G); if (isHuman(s)) return; UI.fast = UI.fast || UI.rvPrev === s; UI.rvPrev = s; /* R2: a rival's 2nd move in a row plays at speed */ var m = UI.tutorial && !G.pend ? { t: 'adv' } : aiMove(G, UI.tutorial ? 'simple' : lvlOf(s), rngUI), nm = nameOf(s);
   if (!amt(1)) return act(m);
   var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
-  if (m.t === 'buy') { var p = PATCHES[swOffer(G)[m.k]]; UI.cap = nm + ' buys ' + p.name + ' for ' + pl(p.cost, 'button'); UI.peek = s; render(); var o = $$('#offers .offer')[m.k]; if (o) o.classList.add('flash'); sfx('pick'); UI.busy++;
+  if (m.t === 'buy') { var p = swPriced(G, s, PATCHES[swOffer(G)[m.k]]); UI.cap = nm + ' buys ' + p.name + ' for ' + pl(p.cost, 'button'); UI.peek = s; render(); var o = $$('#offers .offer')[m.k]; if (o) o.classList.add('flash'); sfx('pick'); UI.busy++;
     later(sp(420), function () { UI.peek = s; UI.cap = nm + ' buys ' + p.name + ' for ' + pl(p.cost, 'button') + ' and moves ' + pl(p.time, 'space'); UI.busy--; act(m); }); }
   else if (m.t === 'adv') { var st = swAdvSteps(G, s); UI.cap = nm + ' advances ' + pl(st, 'space') + ' and takes ' + pl(st, 'button'); renderDock(); UI.busy++; later(sp(320), function () { UI.busy--; act(m); }); }
   else { UI.peek = s; UI.cap = nm + ' sews a free 1\u00D71 patch'; render(); UI.busy++; later(sp(450), function () { UI.busy--; act(m); }); }
@@ -124,7 +124,7 @@ document.addEventListener('pointerdown', function () { if (G && !G.over && !isHu
 function newGame(mode, o) { if (mode !== 'tutorial' && T2) t2Clear(); try { ['result-win', 'result-lose'].forEach(function (k) { if (artHas(k)) artImg(k); }); } catch (e) { }
   o = o || {}; endRest(); UI.rvTaps = 0; UI.rvShow = false; UI.rvCells = null; UI.seq++; clearTimeout(UI.tm.ai); UI.mode = mode === 'story' || mode === 'tutorial' ? 'vs' : mode; UI.tutorial = mode === 'tutorial'; UI.camp = (mode === 'story' && o.camp) || null; UI.sel = -1; UI.busy = 0; UI.newCells = {}; UI.lastWho = -1; UI.rate = ''; UI.again = ''; UI.peek = -1; UI.cap = ''; UI.fast = false; UI.coach = null; if (window.GXCOACH && !o.coach) GXCOACH.running = false; var QS = ((window.CAMPAIGN || {}).story || {}).quick; UI.flavor = mode === 'vs' && !o.camp && !o.coach && QS && QS.intro ? QS.intro[o.lvl || UI.lvl] || '' : ''; UI.lvl = o.lvl || UI.lvl;
   var seed = o.seed != null ? o.seed : (Math.random() * 1e9) | 0; rngUI = swRng(seed + 17); UI.seed = seed;
-  G = swNew({ seed: seed, first: o.first != null ? o.first : (UI.mode === 'hot' || UI.tutorial || UI.camp ? 0 : seed % 2), ring: o.ring });
+  G = swNew({ seed: seed, first: o.first != null ? o.first : (UI.mode === 'hot' || UI.tutorial || UI.camp ? 0 : seed % 2), ring: o.ring, rule: o.rule, tool: o.tool });   // journey stops pass their rule and tool; undefined puts the normal values back
   UI.names = UI.mode === 'hot' ? ['Player 1', 'Player 2'] : ['You', UI.camp ? UI.camp.opponent.name : (o.name || ({ easy: 'Poppy', normal: 'Marden', hard: 'Aurelia' }[UI.lvl] || 'Computer'))];
   if (UI.camp && UI.camp.twist) applyTwist(UI.camp.twist); if (o.setup) o.setup(G);
   UI.started = true; $('#start').hidden = true; $('#rs').hidden = true; try { clearTimeout(toast.t); $('#toast').classList.remove('on'); } catch (e) { } AIDELAY = GX.aiDelay(700); try { GX.close(); } catch (e) { }
@@ -144,6 +144,7 @@ function finish() {
   if (T2 && G && G.over) return t2Final();   // W491: the guided first game ends on its own score card
   if (!G || !G.over || UI.finished === G) return; UI.finished = G; try { localStorage.removeItem('sw_save'); if (window.GNS && GNS.saved) GNS.saved('stitchwise', false); } catch (e) { }
   var w = swWinner(G);
+  if (UI.camp && typeof UI.camp.jy === 'number') return JY.end(G);   // a journey stop has its own end card (journey-ui.js)
   if (UI.camp && typeof GXC !== 'undefined') { var g0 = G; showResult({ after: function () { $('#rs').hidden = true; try { campBest(g0); GXC.finish(g0); campResultNote(g0); } catch (e) { console.error(e); } } }); return; }
   if (!UI.tutorial) { try { if (window.GNS && GNS.result) GNS.result({ game: 'stitchwise', mode: UI.mode === 'hot' ? 'hot' : 'vs', level: UI.lvl, seats: [{ name: 'You', me: true }, { name: UI.names[1], ai: UI.mode === 'hot' ? undefined : UI.lvl }], winner: w, scores: [swScore(G, 0).total, swScore(G, 1).total], turns: G.turns }); } catch (e) { } }
   showResult();
