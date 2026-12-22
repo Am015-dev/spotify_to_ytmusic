@@ -108,10 +108,10 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
   /* asset stem for a tile picture */
   V.tileStem = function (x) {
     if (!x) return '';
-    if (x.t === 'bld') return 'tile-bld-' + x.k;
+    if (x.t === 'bld') return 'tile-bld-' + x.k + '-v2';
     if (x.t === 'know') return 'tile-know-' + x.k;
     if (x.t === 'pas') return 'tile-pas-' + x.k + '-' + x.n;
-    return 'tile-' + ({ castle: 'keep', mine: 'mine', ship: 'barge' }[x.t]);
+    return 'tile-' + ({ castle: 'keep', mine: 'mine', ship: 'barge' }[x.t]) + '-v2';
   };
   V.CAST = {
     you:   { name: 'You' },

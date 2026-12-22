@@ -91,13 +91,14 @@ var FG = (function () {
       return hand ? null : say('goal', 'Full fields pay. Early seasons pay more. Take a die.', null);
     }
     if (top && top.t === 'castle') return say('castle', 'A free die! Any number: take, build or trade it.', null);
+    if (p.used[0] && p.used[1] && !(top && top.t === 'ship')) return null;
     if (hand && (st() !== 2 || t.worker)) return null;
     if (st() === 2) return hand ? say('worker', 'A worker changes this die: touch + or \u2212.', '#up-' + h) : say('castleT', 'Look for a ' + VB.colWord('castle') + ': building it gives a free die.', '#mk .tilebtn[data-t="castle"]');
     if (top && top.t === 'ship') return say('ship', 'Your ' + VB.colWord('ship') + ' loads one stall. You also play earlier now.', null);
     return say('sell', 'Crates: your ' + VB.goodsTypes(p).join(' and ') + ' sell them, 2 points each.', '#goods .gbtn') || say('pas', 'Two tiles of the same animal in one meadow score together.', '#mk .tilebtn[data-t="pas"]') || say('shipT', 'A ' + VB.colWord('ship') + ' loads all crates of a stall.', '#mk .tilebtn[data-t="ship"]');
   }
   function litTile() { var m = lit().filter(function (x) { return x.k === 'take'; })[0]; return m ? G.depots[m.v][m.slot] : null; }
-  function line() { var d = due(); UI.first.now = d; return d ? d.t : ''; }
+  function line() { var d = due(), was = UI.first.now; if (was && was.k && inHand() && (!d || d.k !== was.k)) UI.first.told[was.k] = 1; UI.first.now = d; return d ? d.t : ''; }
   function point() {   /* one ring, on the thing the line talks about */
     var d = UI.first && UI.first.now, e = d && d.el && myTurn() && document.querySelector(d.el); if (e) e.classList.add('vbpoint');
   }

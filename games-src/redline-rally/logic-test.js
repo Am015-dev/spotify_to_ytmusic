@@ -224,6 +224,9 @@ R[84] = () => { const run = seq => { const G = mk(2), c = G.cars[0]; cfg(c, { ha
   return eq([[[5, 6], [8, 5]], [[8, 3], [8, 5]]], [run(['cool', 'boost']), run(['boost', 'cool'])]); };
 R[85] = () => { const G = mk(5); G.cars[3].fin = 1; G.cars[4].fin = 1; G.round = 2; X.startResolve(G); return eq([3, 2], [G.order.length, G.adr.length]); };
 R[86] = () => { const G = mk(2, { laps: 1 }), c = G.cars[0]; cfg(c, { hand: filler(3), deck: filler(10), gear: 4, pos: 47, eng: 0 }); G.cars[1].pos = 20; play(G, { gear: 4, cards: ['4', '4', '4', '4'] }); /* 63: over the line at 48, past the limit-5 corner at 14 of the next lap */ return eq([63, 1, 0], [c.pos, c.fin, c.stats.spins]); };
+/* a journey race: the named driver is in it once, at his own level, the others at the level of the field */
+R[87] = () => { for (let seed = 1; seed < 40; seed++) { const G = X.newGame({ track: 'canyon', n: 5, humans: 1, seed, diff: 'normal', rival: { drv: 'bex', lvl: 'hard' } }), ids = G.cars.slice(1).map(c => c.drv);
+  if (ids[0] !== 'bex' || new Set(ids).size !== 4 || X.aiLvl(G, G.cars[1]) !== 'hard' || X.aiLvl(G, G.cars[2]) !== 'normal') return eq('bex once, hard, others normal', J([seed, ids])); } return true; };
 
 let pass = 0, fail = 0;
 Object.keys(R).map(Number).sort((a, b) => a - b).forEach(n => {

@@ -1,0 +1,590 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/vinegrave/?dev=1",
+ "scn": null,
+ "build": "ebaddedcc81a39799204438d2151b22a",
+ "t": "2026-12-22T17:27:01.036Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1146,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "play",
+   "round": 1,
+   "toMove": 0,
+   "seed": 21,
+   "over": false,
+   "winner": null,
+   "players": [
+    {
+     "seat": 0,
+     "passed": false
+    },
+    {
+     "seat": 1,
+     "passed": false
+    }
+   ],
+   "lastLog": [
+    {
+     "r": 1,
+     "s": 0,
+     "t": "You dig at Clear Spring: +2 compasses."
+    },
+    {
+     "r": 1,
+     "s": 1,
+     "t": "Tamsin Reed plays Trail Notes."
+    },
+    {
+     "r": 1,
+     "s": 1,
+     "t": "Tamsin Reed gains 1 compass."
+    },
+    {
+     "r": 1,
+     "s": 1,
+     "t": "Tamsin Reed digs at Pearl Cove."
+    },
+    {
+     "r": 1,
+     "s": 1,
+     "t": "Tamsin Reed gains 1 jewel."
+    }
+   ]
+  },
+  "G": {
+   "v": 2,
+   "rng": 2888260983,
+   "np": 2,
+   "round": 1,
+   "rounds": 5,
+   "turn": 0,
+   "first": 0,
+   "phase": "play",
+   "q": null,
+   "p": [
+    {
+     "name": "You",
+     "ai": null,
+     "style": "mixed",
+     "res": {
+      "coin": 2,
+      "compass": 2,
+      "tablet": 0,
+      "arrow": 0,
+      "jewel": 0
+     },
+     "deck": [
+      "grant"
+     ],
+     "hand": [
+      "trail",
+      "grant2",
+      "dread",
+      "trail2"
+     ],
+     "play": [
+      "dread"
+     ],
+     "ex": 1,
+     "note": 0,
+     "ns": 0,
+     "glass": 0,
+     "gs": 0,
+     "guards": [],
+     "idols": [],
+     "temple": [],
+     "helpers": [],
+     "trav": [],
+     "passed": false,
+     "exiled": [],
+     "fearTiles": 0,
+     "found": 0
+    },
+    {
+     "name": "Tamsin Reed",
+     "ai": "easy",
+     "style": "research",
+     "res": {
+      "coin": 1,
+      "compass": 2,
+      "tablet": 0,
+      "arrow": 0,
+      "jewel": 1
+     },
+     "deck": [
+      "trail2"
+     ],
+     "hand": [
+      "grant",
+      "grant2"
+     ],
+     "play": [
+      "trail",
+      "dread",
+      "dread"
+     ],
+     "ex": 1,
+     "note": 0,
+     "ns": 0,
+     "glass": 0,
+     "gs": 0,
+     "guards": [],
+     "idols": [],
+     "temple": [],
+     "helpers": [],
+     "trav": [],
+     "passed": false,
+     "exiled": [],
+     "fearTiles": 0,
+     "found": 0
+    }
+   ],
+   "sites": [
+    {
+     "id": "c-road",
+     "lvl": 0,
+     "cost": [
+      "boot"
+     ],
+     "tile": "c-road",
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": null,
+     "idol2": null
+    },
+    {
+     "id": "c-spring",
+     "lvl": 0,
+     "cost": [
+      "boot"
+     ],
+     "tile": "c-spring",
+     "occ": 0,
+     "o2": null,
+     "guard": null,
+     "idol": null,
+     "idol2": null
+    },
+    {
+     "id": "c-cliff",
+     "lvl": 0,
+     "cost": [
+      "boot"
+     ],
+     "tile": "c-cliff",
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": null,
+     "idol2": null
+    },
+    {
+     "id": "c-wreck",
+     "lvl": 0,
+     "cost": [
+      "boot"
+     ],
+     "tile": "c-wreck",
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": null,
+     "idol2": null
+    },
+    {
+     "id": "c-cove",
+     "lvl": 0,
+     "cost": [
+      "boot"
+     ],
+     "tile": "c-cove",
+     "occ": 1,
+     "o2": null,
+     "guard": null,
+     "idol": null,
+     "idol2": null
+    },
+    {
+     "id": "l1-5",
+     "lvl": 1,
+     "cost": [
+      "car"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-ape",
+     "idol2": null
+    },
+    {
+     "id": "l1-6",
+     "lvl": 1,
+     "cost": [
+      "car"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-crane",
+     "idol2": null
+    },
+    {
+     "id": "l1-7",
+     "lvl": 1,
+     "cost": [
+      "ship"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-owl",
+     "idol2": null
+    },
+    {
+     "id": "l1-8",
+     "lvl": 1,
+     "cost": [
+      "ship"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-bird",
+     "idol2": null
+    },
+    {
+     "id": "l1-9",
+     "lvl": 1,
+     "cost": [
+      "car"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-moon",
+     "idol2": null
+    },
+    {
+     "id": "l1-10",
+     "lvl": 1,
+     "cost": [
+      "boot",
+      "boot"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-cat",
+     "idol2": null
+    },
+    {
+     "id": "l1-11",
+     "lvl": 1,
+     "cost": [
+      "plane"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-fish",
+     "idol2": null
+    },
+    {
+     "id": "l1-12",
+     "lvl": 1,
+     "cost": [
+      "ship"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-bat",
+     "idol2": null
+    },
+    {
+     "id": "l2-13",
+     "lvl": 2,
+     "cost": [
+      "car",
+      "car"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-star",
+     "idol2": "idol-moth"
+    },
+    {
+     "id": "l2-14",
+     "lvl": 2,
+     "cost": [
+      "boot",
+      "plane"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-turtle",
+     "idol2": "idol-sun"
+    },
+    {
+     "id": "l2-15",
+     "lvl": 2,
+     "cost": [
+      "car",
+      "ship"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-snake",
+     "idol2": "idol-frog"
+    },
+    {
+     "id": "l2-16",
+     "lvl": 2,
+     "cost": [
+      "ship",
+      "ship"
+     ],
+     "tile": null,
+     "occ": -1,
+     "o2": null,
+     "guard": null,
+     "idol": "idol-ram",
+     "idol2": "idol-boar"
+    }
+   ],
+   "row": [
+    "lamp",
+    "lantern",
+    "journal",
+    "codebook",
+    "sextant",
+    "lava-blade"
+   ],
+   "items": [
+    "kettle",
+    "tent",
+    "pickaxe",
+    "theodolite",
+    "machete",
+    "tarp",
+    "airship",
+    "ropebridge",
+    "mule",
+    "mapcase",
+    "ledger",
+    "jeepkey",
+    "chisel",
+    "crate",
+    "radio",
+    "hammock",
+    "whistle",
+    "seaplane",
+    "hatchet",
+    "lockbox",
+    "gramophone",
+    "camera",
+    "brush",
+    "spyglass",
+    "quiver",
+    "rope",
+    "permit",
+    "scale",
+    "satchel",
+    "sling",
+    "canteen",
+    "dinghy",
+    "flares",
+    "sledge",
+    "almanac"
+   ],
+   "arts": [
+    "old-codex",
+    "sky-lens",
+    "star-chart",
+    "coral-throne",
+    "spirit-bowl",
+    "wind-chime",
+    "ash-urn",
+    "stone-heart",
+    "ember-mask",
+    "glyph-stone",
+    "thorn-key",
+    "vine-crown",
+    "serpent-ring",
+    "clay-cup",
+    "gilded-beetle",
+    "gold-mask",
+    "ancestor-mask",
+    "bat-wing-fan",
+    "obsidian-mirror",
+    "moss-idol",
+    "tusk-horn",
+    "twin-idols",
+    "moon-comb",
+    "jade-frog",
+    "sun-disc",
+    "bone-dice",
+    "storm-horn",
+    "reed-flute",
+    "root-sceptre",
+    "feather-cloak",
+    "rain-drum",
+    "owl-totem",
+    "world-seed",
+    "tide-shell"
+   ],
+   "s1": [
+    "echo-pit",
+    "root-gate",
+    "frog-pool",
+    "statue-row",
+    "moth-cave",
+    "broken-arch",
+    "sunken-well",
+    "snake-ford",
+    "fern-steps",
+    "hollow-tree"
+   ],
+   "s2": [
+    "lava-stair",
+    "crystal-vault",
+    "drowned-hall",
+    "sky-altar",
+    "star-pool",
+    "thorn-palace"
+   ],
+   "guards": [
+    "moss-golem",
+    "bone-heron",
+    "tide-serpent",
+    "temple-cat",
+    "stone-ape",
+    "ash-jaguar",
+    "rootback-boar",
+    "glass-moth",
+    "ember-hound",
+    "howl-bat",
+    "canopy-wyrm",
+    "vine-widow",
+    "old-warden",
+    "thunder-toad",
+    "mire-crawler"
+   ],
+   "helpers": [
+    [
+     "h-trader",
+     "h-skipper",
+     "h-medic",
+     "h-buyer"
+    ],
+    [
+     "h-reader",
+     "h-driver",
+     "h-polisher",
+     "h-porter"
+    ],
+    [
+     "h-digger",
+     "h-pilot",
+     "h-scout",
+     "h-mender"
+    ]
+   ],
+   "tiles": {
+    "2.0": 5,
+    "2.1": 9,
+    "4.0": 3,
+    "4.1": 6,
+    "4.2": 0,
+    "6.0": 2,
+    "6.1": 10,
+    "7.0": 11,
+    "7.1": 14
+   },
+   "tstack": [
+    12,
+    4
+   ],
+   "temple": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "templeOrder": [],
+   "log": [
+    {
+     "r": 1,
+     "s": -1,
+     "t": "Round 1 begins."
+    },
+    {
+     "r": 1,
+     "s": 0,
+     "t": "You dig at Clear Spring: +2 compasses."
+    },
+    {
+     "r": 1,
+     "s": 1,
+     "t": "Tamsin Reed plays Trail Notes."
+    },
+    {
+     "r": 1,
+     "s": 1,
+     "t": "Tamsin Reed gains 1 compass."
+    },
+    {
+     "r": 1,
+     "s": 1,
+     "t": "Tamsin Reed digs at Pearl Cove."
+    },
+    {
+     "r": 1,
+     "s": 1,
+     "t": "Tamsin Reed gains 1 jewel."
+    }
+   ],
+   "ev": [
+    {
+     "s": 1,
+     "k": "gain",
+     "g": {
+      "jewel": 1
+     }
+    }
+   ],
+   "winner": null,
+   "twist": null,
+   "planeCost": 2,
+   "rival": null,
+   "turns": 2,
+   "seed0": 21,
+   "dread": 15,
+   "gate": 1,
+   "open": 0,
+   "told": 1
+  }
+ }
+}

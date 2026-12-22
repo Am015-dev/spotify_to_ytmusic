@@ -1,35 +1,38 @@
 # Hoardbreakers: art bible
 
-## Three directions
-### A. Lantern theatre
-Cut paper figures on sticks, black silhouettes with small lit windows of colour, layers of card behind one another.
-Light comes from behind; the cave is a row of paper arches. Two or three colours a scene. Joints are visible pins.
-Strong mood, cheap to draw, very clear outlines. But the faces are lost, all monsters turn into the same black,
-and the board seen from above does not fit a stage seen from the front.
-### B. Old map ink
-Brown pen lines with hatching on parchment, a wash of one colour per kind, figures like the drollery in a book margin.
-The dungeon is a plan that draws itself as we walk. Charming on a card, elegant on the laptop.
-But at 60 px hatching becomes grey dust, there is no light and no dark, and a cream page is once more a document, not a place.
-### C. Painted lead by torchlight (chosen)
-The figures are the toys of the real game: chunky, hand painted, big heads, big hands, far too big weapons, each on a turned base.
-Everything is lit by one torch at the upper left against a deep cold cave: warm on the left, plum in the shade.
-Three flat tones per shape (light, colour, shade) and one thick plum outline. Every hero is a joke you understand without words.
-It is the boldest: strong colour, strong shapes, comedy, and it stays readable at 60 px because the outline and the silhouette do the work.
+**Paper craft** (owner, 22 Dec: "very ugly designs. maybe more paper craft style?"). A pop-up book somebody built with love: everything is cut from
+coloured card, folded, glued and stood up on a tab. Shown with `?look=paper` until the owner has said yes; without it the old painted figures appear.
+Proof: `proof/paper/` (sheet.jpg = old beside new).
 
-## Rules of C
-- Line: plum `#2a1830`, never black; 4 units on a 200 x 240 figure, round joins. Inner lines 2.5. No thin decoration that vanishes at 60 px.
-- Shapes: about two and a half heads tall. One big idea per figure: Sefa the hat, Berta the axe, Anselm the moustache, Fitch the hood, Isaude the bun with its steel pin. Test it as a black shadow first.
-- Light: from the upper left, always, also when a figure is turned round. Light tone leans to `#ffd9a0`, shade to `#2b1a52`. No blur, no glow for its own sake.
-- Only fire, magic and gold may shine. If everything shines, nothing does.
-- Cave: cold and dark, `#151a36` to `#2f4668`, mushrooms teal `#5fd0c0`. Tiles: warm stone `#9a8a94` when lit, `#575478` when dark.
-- Warm accents: torch `#ffb347`, gold `#f2b632`, dragon red `#c9302c`.
-- Heroes: cream and teal (cleric), red (fighter), blue steel (paladin), green (rogue), violet (wizard). The rim of the base has the hero's colour.
-- Monsters look left, heroes look right. Monster bases have a dark rim with one, two or three studs for the three figures of a kind.
-- Standing: feet on the middle of the base, `HBART.box(id)` gives size and anchor. A weapon may reach over the edge of the box.
-- Poses: stand (temper), strike (leaning in, the weapon far forward), hurt (leaning back, eyes shut), down (flat on the base, crosses for eyes). Never blood.
-- Floor from straight above, walls with a front we can see: exact joins, and the figures still stand up.
-- Our own creatures: tusked folk are boar people, the slime has mouths and no eyes, the floating one is a lantern jellyfish. No brand's look.
-- No text in pictures, no emoji, no photo.
+## How it is made
+- `src/paper.js` is the pair of scissors. It reads a drawing (the pens of art.js) and builds it once as a bitmap: each filled shape is one piece of card with a
+  hand-cut edge, grain, a light rim to the lamp, a shadow on what lies behind it. Drawn outlines are left out by themselves.
+- `src/paper-art.js` holds what was drawn anew: figures, scenes, parts. What is not in it comes from the older drawing, cut in card by paper.js.
+- A shape can carry marks: `data-h` height over the piece behind, `data-f` a fold (its right side lies in the shade), `data-t` torn edge, `data-k` corrugated
+  card, `data-g` printed flat, `data-s="0"` keep the colour. Helpers: `p` straight cuts, `b` soft cuts, `e` disc, `f` fold, `up` height, `brad` paper fastener,
+  `tab` the foot, `limb`, `rod`, `dots` eyes.
+
+## Rules
+- No outline, ever. A thing is seen by its edge, its shadow and the colour behind it. If it needs a line, it needs another piece.
+- Straight snips. 5 to 25 pieces a figure, big ones first. One or two folds down the middle do the modelling; no painted shading.
+- Every figure is one shape before it is a colour: Berta a block, Anselm a bell with a moustache, Isaude a tower, Fitch two ears, Sefa a cone under a cone.
+  Test: fill it black, look at 60 px.
+- Faces: two punched dots, folded nose, glued cheeks, a cut mouth. No white cartoon eyes, no pupils that look sideways. Hurt = > <, down = x x.
+- Feet stand on a folded tab in the hero's colour; monsters on a plum tab with one, two or three punched holes. Joints are brass fasteners.
+- One lamp over the desk, upper left, warm. All shadows fall to the lower right, also on a figure that is turned round. Height is honest: what is nearer casts further.
+- Only lamp, fire, magic and gold are bright. Fire is three layers of orange, yellow and white tissue; glow only round real lights.
+- Paper drawer (`HBPA.c`): night, blue, plum, violet for the cave; cream and kraft for signs, cards, wood; red, orange, gold, teal, green for people and things.
+  A scene uses six to eight of them. No new colour without a reason.
+- Cave and camp are tunnel books: sheets with a ragged hole behind one another, the light right at the back, the nearest the darkest. Snow and rock are torn, wood is
+  corrugated card, stars, bats and the jellyfish hang on threads.
+- Interface: cream notes with fasteners, kraft tags, gold buttons with a fold. Text stands on plain card, dark on light.
+- Movement: figures tip from side to side, fold up out of the floor, hop, fall flat; cards flip; torches flicker. Nothing stretches or melts.
+- Our own creatures: tusked folk are boar people, the slime has mouths and no eyes, the floating one is a lantern jellyfish. No brand's look. No text in pictures,
+  no emoji, no photo.
+
+## Measures
+Coordinates as in art.js: a figure is 200 x 240, feet at 100,210, hands and heads where `HB2.wears` expects them; monsters are drawn looking right and turned by art.js.
+Dragon 480 x 420. Bitmaps are cut at the size they are shown (`Z` in paper.js). What is on the screen is cut first, the rest in the pauses.
 
 ## Tile data
 t = {id, exits:'NESW' (any of), walls:[[x,y]] solid spaces, pillars:[[x,y]], mark:[x,y], markKind:'bones'|'mushroom', arrow:'white'|'black', dir:'S', feat:[[kind,x,y]],
@@ -38,6 +41,6 @@ feat: water lava pit bridge door chest runes rubble mushroom bones gold fire cry
 room (or a word of it in name): hoard throne altar forge books kitchen crypt garden cell lake mine statue   theme: stone moss mine crypt cult crystal ember
 
 ## The table
-What lies at my edge (large hero, pack, shield, bowl, shelf, fog) is in `src/art2.js`, drawn with the pen of `art.js` (`HBART.pen`). Large pictures take a finer line (`iw`).
+What lies at my edge (large hero, pack, shield, bowl, shelf, fog) is in `src/art2.js`, drawn with the pen of `art.js` (`HBART.pen`).
 On a tile a figure is good at .8 to .9 space for 100 units of its width; weapons reach over the box (overflow is visible, do not clip).
 A power needs its hero in the id ('cleric-heal') or as kind. Give each card of a deck its own pic and no two are alike.
