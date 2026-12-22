@@ -8,19 +8,19 @@ All content is original (names, card effects, monsters, maps, story). Counts and
 | Heroes | 4 | Wickwarden, Bellringer, Ratcatcher, Lamplighter | 4 starting classes |
 | Hand size | 10 / 10 / 9 / 11 | Wickwarden 10, Bellringer 10, Ratcatcher 9, Lamplighter 11 | same hand sizes [unverified exact pairing] |
 | HP curve (L1..L9) | high / medium / medium / low | 10..26, 8..20, 8..20, 6..14 | same three curves |
-| Ability cards per hero | hand + 3 X + 2 per level 2-9 | 29 / 29 / 28 / 30 (116 total) | same per-level distribution |
-| Initiative | 1..99 per card | our own values | same range |
-| Summons | 4 kinds | Ferret, Ferret Pack, Rat Swarm, Rat King | class summons |
-| Monster types | 20 | Mire Rat, Bell Bat, Loom Spider, Ink Ooze, Hush, Drowned Monk, Tallow Wight, Quarry Ogre, Brine Crab, Bilge Hound, Lid Biter, Chain Ghoul, Saltknife, Wax Archer, Ash Acolyte, Tide Thrall, Wick Nun (healer), Rat Mother (summoner), Grave Mole (burrower), Bell Lancer (pierce) | normal + elite stat sides [count unverified] |
-| Bosses | 4 | Wax Matron, Knell Engine, Drowned Abbot, The Unlit | boss stat cards with specials and immunities [count unverified] |
-| Monster ability decks | one 8-card deck per type (2 reshuffle each), src/content.js; bosses share the boss deck | | 8-card decks shared by archetype |
+| Ability cards per hero | 6 A + 2 B opening cards, level 1 and X, one or two per level 2-9 | 36 / 36 / 35 / 37 (144 total) | the published cards by function; one level-5 card per hero is missing in the public list |
+| Initiative | 1..99 per card | the published numbers | same |
+| Summons | 0 for heroes | friends of the story only (Wren, Hobb, Ansel) | the four heroes have none |
+| Monster types | 13 | Mire Rat, Loom Spider, Saltknife, Ash Acolyte, Hush, Bell Bat, Ink Ooze, Chain Ghoul, Rat Mother, Tide Thrall, Tallow Wight, Drowned Monk, Quarry Ogre | same 13 by function, values per level (test/published.js) |
+| Bosses | 4 | Wax Matron, Knell Engine, Drowned Abbot, The Unlit | 3 bosses + 1 adventure boss, by function |
+| Monster ability decks | one 8-card deck per type, src/foes.js; bosses share the boss deck | | same initiatives and actions |
 | Attack modifier deck | 20 per hero + 20 monster | 6x+0, 5x+1, 5x-1, +2, -2, x2, MISS | identical |
 | Bless / curse cards | temporary x2 / MISS | added by cards and effects, leave after drawn | identical |
 | Elements | 6 | Fire, Frost, Wind, Earth, Light, Dark | 6 elements, strong / waning / inert |
 | Conditions | 10 | Poison, Wound, Stuck, Disarm, Stun, Muddle, Hidden, Strong, Curse, Bless | identical set |
-| Perks | 7-10 slots per hero | modifier-deck changes (remove -1, add rolling, add condition cards...) | class perk lists [count unverified] |
-| Secret goals | 10 | Butcher, Untouched, Hoarder, ... | battle goal deck, 1 check each [count unverified] |
-| Items | 42 | head, body, legs, hand, two-hand, small; spent or once; on-hit conditions, pierce, push, bless | item deck by slot [count unverified] |
+| Perks | the published list per hero | modifier-deck changes | same |
+| Secret goals | 32 | 5 published kinds, 27 our own | battle goal deck, 1 check each |
+| Items | 36 kinds, 52 cards | src/gear.js: head, body, legs, hand, small | same by function |
 | Scenarios | 25 | 4 acts, branching unlocks, 4 boss fights | 25-scenario campaign |
 | Map tiles | per scenario ASCII hex maps | rooms, doors, obstacles, traps, brine, rubble, coins, chests, exits | hex map tiles and overlays |
 | Goals used | kill all, boss, loot N chests, escape, reach, survive N rounds, destroy N objectives | same kinds of goals |

@@ -55,3 +55,27 @@ the other one goes to Seren. Nothing of it changes a game. No market: here it wo
 
 ## Difficulty
 Only how well the rival plays (`opponent.skill`, one number per level). Nobody starts ahead. Table below, made by `node journey-sim.js`.
+| Stop | easy | medium | hard | lost by points, war, science (medium) |
+|---|---|---|---|---|
+| 1 The First Line | 95 | 84 | 67 | 48, 16, 0 |
+| 2 Orrin's Quarry | 97 | 77 | 65 | 84, 6, 1 |
+| 3 Flags for Sale | 96 | 80 | 68 | 73, 5, 2 |
+| 4 The Bridge | 95 | 75 | 65 | 97, 3, 0 |
+| 5 Seven Places | 87 | 70 | 57 | 111, 8, 3 |
+| 6 The Toll | 89 | 74 | 61 | 98, 8, 0 |
+| 7 The Clean Gate | 85 | 68 | 56 | 104, 24, 0 |
+| 8 Rain at the Inn | 83 | 66 | 57 | 127, 6, 2 |
+| 9 Sergeant Pell | 80 | 67 | 50 | 128, 1, 5 |
+| 10 Nine Steps | 70 | 60 | 47 | 122, 36, 1 |
+| 11 Two Cows at Night | 80 | 68 | 46 | 106, 24, 0 |
+| 12 The Same Flag in Red | 77 | 59 | 47 | 151, 10, 2 |
+| 13 It Is Thursday | 72 | 58 | 41 | 162, 7, 1 |
+| 14 Eleven, Many | 74 | 61 | 46 | 143, 5, 8 |
+| 15 The Key | 69 | 52 | 38 | 167, 2, 22 |
+| 16 The White Spot | 71 | 56 | 44 | 136, 40, 2 |
+| 17 Stairs in the Air | 68 | 55 | 36 | 169, 8, 2 |
+| 18 One Honest Number | 60 | 46 | 32 | 217, 0, 0 |
+| 19 The Eighth Wonder | 63 | 45 | 32 | 200, 16, 3 |
+| 20 The Man Who Won | 57 | 43 | 22 | 210, 16, 1 |
+
+400 games a cell, 22 Dec. Aim on Medium: region 1 about 85 to 70, last boss 40, neighbours within 10. `journey-sim.js grid` measures a stop at several skills.

@@ -66,16 +66,39 @@ builder's own knowledge of the genre's rules. Every hero, card, monster, item, m
 ## Simplified on purpose (8 Dec 2026, after the fidelity audit; see RULES-TRUTH.md, RULES-DIFF.md, truth-coverage.md)
 Fixed in the audit (no longer simplified): damage negation is offered for every hit, trap and retaliate (pick which 2 played cards);
 push/pull hexes are chosen by the attacker; element use is optional (wild consume picks the element); line of sight is corner to corner
-and range is counted around walls; printed area shapes (D.AOE) replace the old "splash"; stat cards are printed tables per level (stats.js);
+and range is counted around walls; printed area shapes (D.AOE) replace the old "splash"; stat cards are printed tables per level (foes.js);
 the hero picks the lead card and the start hex; monsters keep one focus per turn and only attack it; rolling cards follow the
 advantage/disadvantage rule; a null still applies the attack's conditions (truth AMD-5; disputed by the diff reviewer, kept per the truth list).
 Still simplified: wound damage at the start of a turn cannot be negated with cards; armour items are offered when you are hit and on your own turn.
 Hold-out scenarios (survive / protect) start with their doors open and some get end-of-round reinforcements (scenario special rules).
 
 ## [unverified]
-- The starter edition's exact counts of monster types, items, perks per class and secret goals; we use 16 types + 4 bosses,
-  7-10 perk slots per hero. (Items 52, secret goals 32 and events 22 now match the published counts.)
+- The starter edition's exact counts of monster types, items, perks per class and secret goals; 13 types + 4 bosses since 22 Dec night (below). (Items 52, secret goals 32 and events 22 now match the published counts.)
 - Exact level-up card rule (we let a hero pick any unpicked card of its level or lower, one per level).
+
+## 22 Dec 2026, night: heroes, foes and items by the published numbers (rule 3.5d)
+Source: the public data files of a companion app (read as reference), compared by script. `node test/published.js` checks every number against `test/published.json` (neutral ids).
+| Part | Now | Check |
+|---|---|---|
+| Hero cards (src/cards.js) | level, initiative, both halves, lost, elements, XP of all cards of the 4 heroes, incl. the opening A and B cards | 392 of 392 card halves and foe cards the same; 11 read by hand (test/published-read.json says why) |
+| Hit points 1 to 9, hand sizes, perks | the published lists | same script |
+| 13 foes + 4 bosses (src/foes.js) | values per level 0 to 7, action decks, boss specials; no more hit point factors of our own | same script |
+| 36 item kinds, 52 cards (src/gear.js) | slot, price, copies, use, effect; shop opens in the published groups | same script |
+| Names, wording, pictures | ours | names compared with the public list: none the same |
+
+Our own and staying so for now: all maps, adventures, events, story (next task: SCENARIOS-PLAN.md), regions and their rules, the Old Well, the two house heroes (behind "House heroes: two of our own").
+Seven old foe kinds of our maps are played by the nearest published kind (`D.MON_AS`). Only the number of extra foes per adventure is tuned (src/tune.js).
+
+### Missing or doubtful, not invented
+- One card per hero is absent from the public list (public numbers 29, 100, 171, 243: the second level-5 card). Our heroes have one level-5 card.
+- The Ratcatcher card rc11 has number 0 in the public list; we keep 0.
+- Hit points of a foe that is raised from the dead: not stated; we give full hit points.
+- Range of the "heal 1, an ally" modifier card: not stated; we heal the most hurt friend anywhere.
+- "Three traps in an empty hex" is read as three traps in three hexes.
+- The first two level-1 cards that join in learning room 3 are inferred from card order; opening hands (6 A, then 2 B, then 2 level-1) come from a community answer.
+- Chosen by the game, not by the player: who gets the splash or the rest damage, who is healed by a kill, which element a foe takes when any will do, which shot an overwatch takes.
+- The Soot Whirl carries foes only.
+- 32 battle goals: the public list has names and values, no conditions. 5 of ours are published kinds, 27 our own.
 
 ## Gate A, 22 Dec 2026: the gaps of the rules audit closed
 Source kinds: RB = public rulebook PDF, G = public guides and reviews (fan wiki refused our reader), O = our own design in the same kind and strength.
@@ -98,7 +121,7 @@ Source kinds: RB = public rulebook PDF, G = public guides and reviews (fan wiki 
 | Casual replay without rewards | rewards again | Replay (no rewards); only the stars can improve (SCEN-10) | RB |
 | Town level, reputation, retirement, personal quests, card upgrades | not said that they are from elsewhere | the rules page says they come from the bigger sister of this box | audit |
 
-Not verified: the real hero cards one by one, the other published goals, the exact events. Boss HP factors went up (matron 1.35, engine .6,
+Older note, replaced by the section above: Boss HP factors went up (matron 1.35, engine .6,
 abbot .75, unlit .5) because the heroes hit harder; these factors were always our own tuning.
 
 Simulated with the helper playing (5 parties of 2, 3 and 4 heroes, all 22 scenarios): 880 games, 614 won (70 %; the same helper before: 71 % of 176),
