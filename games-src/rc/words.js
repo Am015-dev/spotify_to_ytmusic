@@ -1,5 +1,5 @@
 // ---------- plain words: what a place gives, what it costs, how risky it is, why it is closed; and the story of the day ----------
-// Everything here only READS the game (G and today's plan). The table (table.js) shows it, the tests (table-test.js) check it against the rules.
+// Everything here only READS the game (G and today's plan). The table (table.js) shows it, table-test.js checks it against the rules.
 const cap=s=>String(s).replace(/^./,x=>x.toUpperCase());
 const pl=(n,s,p)=>`${n} ${n===1?s:p||s+'s'}`;
 const frac=n=>({1:'1 in 6',2:'1 in 3',3:'1 in 2',4:'2 in 3',5:'5 in 6',6:'always'})[n]||'never';
@@ -9,9 +9,9 @@ const STEPN={fire:'a fire'};
 // how often each die face comes up for a kind of work: successes, wounds and surprise cards out of 6
 function diceOdds(dt){const n=(f,x)=>DICE[dt+'-'+f].filter(y=>y===x).length;return {s:n('success','success'),w:n('wound','wound'),q:n('adventure','?')}}
 // log and card text in table words: a wound is a lost life
-function plain(t){return String(t).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()
+function plain(t){return String(t).replace(/\badd a (rain cloud|snow cloud|storm) to this round’s weather/gi,'a $1 comes in the evening').replace(/\badd the hungry-animals die to this round’s weather/gi,'hungry animals may come in the evening').replace(/\bthis round\b/g,'today').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()
   .replace(/\btakes? (\d+) (?:more )?wounds?(?: \(([^)]*)\))?/g,(m,n,w)=>`${/^take /.test(m)?'lose':'loses'} ${n} life${w?': '+w:''}`)
-  .replace(/\beveryone lose\b/gi,x=>x+'s').replace(/\bheals? (\d+) wounds?/g,'gets $1 life back').replace(/\b(\d+) wounds?\b/g,'$1 life').replace(/\bthe acting character\b/g,'whoever does it')
+  .replace(/\beveryone lose\b/gi,x=>x+'s').replace(/\bheals? (\d+) wounds?/g,'gets $1 life back').replace(/\b(\d+) wounds?\b/g,'$1 life').replace(/\bthe acting character gains? (\d+) +determination/gi,'$1 determination for that person').replace(/\bthe acting character\b/gi,'whoever does it')
   .replace(/^Done for tonight$/,'No, keep what we have').replace(/^Night: treat the wounded\?/,'Night. Care for the wounded?').replace(/^Leave it \(discard the card\)/,'Leave it').replace(/\(the card goes into the event deck: (“[^”]+”) may strike later\)/,'But later it may come back as $1.')
   .replace(/ \(arrives after the actions\)/,'').replace(/ \(usable after the actions\)/,'').replace(/ at place \d+/g,'').replace(/^New land:? ?/,'New land: ').replace(/;/g,',')}
 const resW=(k,n)=>`${n} ${({food:'food',pfood:'dry food',wood:'wood',fur:'fur'})[k]}`;
@@ -44,7 +44,7 @@ function givesWords(type,tgt,alt){switch(type){
 function jobName(type,tgt){switch(type){case 'explore':return 'Explore';case 'gather':{const s=srcs(tgt.pos).find(x=>x.i===tgt.i);return s?({wood:'Gather wood',fish:'Catch fish',parrot:'Hunt birds'})[s.s]:'Gather'}
   case 'hunt':return 'Hunt an animal';case 'camp':return 'Tidy the camp';case 'rest':return 'Rest';case 'tmap':return 'Follow the map';case 'special':return ({ada:'Row out to Ada',temple:'Search the temple',reclaim:'Restore the land'})[tgt]||'Special';
   case 'threat':{const c=CARD[G.ev.threat[tgt]];return c?c.th.n:'No card'}
-  case 'build':return ({shelter:'Build a shelter',roof:'Raise the roof',pal:'Build a palisade',weapon:'Better weapon',cross:'Raise a cross'})[tgt.k]||'Make '+(tgt.k==='fire'?'fire':invReq(tgt.k).n)}return ''}
+  case 'build':return ({shelter:'Build a shelter',roof:'Raise the roof',pal:'Build a palisade',weapon:'Make a better weapon',cross:'Raise a cross'})[tgt.k]||'Make '+(tgt.k==='fire'?'fire':invReq(tgt.k).n)}return ''}
 // the risk with k pawns: {sure, odds, text}
 function riskOf(type,tgt,k,a){const n=actNeed(a||{type,tgt,alt:0,pw:[]});const dt=type==='special'?SPEC(tgt).dice:type;
   if(k<n.need)return {short:`${n.need-k} more`,text:`Needs ${pl(n.need-k,'more pawn')}.`,need:n.need-k};
@@ -58,6 +58,7 @@ function jobWords(type,tgt,alt){const a=findAct(type,tgt)||{id:-1,type,tgt,alt:a
   if(!why&&a.id<0&&type==='build'&&['shelter','roof','pal'].includes(tgt.k)&&!afford(a)){a.pay='fur';}
   const cost=costW(type==='build'||type==='threat'?actCost(a):c);const l=[];
   if(!why){if(!n.roll)l.push(`${pl(n.need,'pawn')}${n.max>n.need?' or '+n.max:''}: sure, no dice.`);else{l.push(`${pl(n.need,'pawn')}: ${riskOf(type,tgt,n.need,a).text.replace(/^./,x=>x.toLowerCase())}`);if(n.max>n.need)l.push(`${n.max} pawns: sure.`)}
+    if(type==='build'&&/wood/.test(cost)&&(G.tok.build.wood||G.cost[tgt.k]))l.push('A card made this 1 wood dearer.');
     if(n.roll&&n.need>1)l.push(type==='explore'||type==='gather'?(dist(G.camp.pos,type==='gather'?tgt.pos:tgt)>=2?'Far away: 1 pawn more than near the camp.':'Slow today: 1 pawn more.'):'Slow today: 1 pawn more.')}
   return {name:jobName(type,tgt),gives:givesWords(type,tgt,a.alt),cost,why:why?whyWords(why,type,tgt):'',lines:l,need:n.need,max:n.max,roll:n.roll,act:a.id>=0?a:null}}
 // ---------- tonight: what will happen with the plan as it lies on the table now ----------
@@ -81,20 +82,20 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   const rot=Math.min(own+sure,Math.max(0,lo-roof)),have=own+sure-committed().food-rot;
   if(have>=need)add('food','ok',`Food: we eat ${need} of our ${have}.`);
   else if(have+may>=need)add('food','maybe',`Food for all only if the dice help. We have ${have} of ${need}.`,2*(need-have)*.4,'food');
-  else{const h=need-have-may;add('food','bad',`Food: we have ${Math.max(0,have)}, we need ${need}. ${n===1?'You lose':h===1?'One goes hungry and loses':h+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
+  else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
   if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe','Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
   if(G.wx.storm){const pal=G.camp.pal+planned(a=>a.type==='build'&&a.tgt.k==='pal'&&jobSure(a)===1).length,h=Math.max(0,G.wx.storm-pal);add('storm',h?'bad':'ok',h?`Storm tonight, palisade ${pal}: each loses ${h} life.`:'Storm tonight: our palisade holds.',h*all,'b_pal')}
   if(G.night.wound)add('bad','bad',`A bad night: each loses ${G.night.wound} life.`,G.night.wound*all);
   const mk=Object.values(G.night.marks||{}).reduce((a,b)=>a+b,0);if(mk)add('fever','bad',`Fever tonight: ${mk} life lost.`,mk);
   if(G.scen==='stranded'&&!G.sc.rescued&&!planned(a=>a.type==='special'&&a.tgt==='ada'&&jobSure(a)===1).length)add('ada','bad',`Ada loses 2 life on her rock. She has ${CHARS.ada.die-G.sc.ada}.`,0,'sp_ada');
   if(G.sc.kids){const s=have-need;if(s<G.sc.kids)add('kids','bad',`The children need ${G.sc.kids} food too, or we lose the game.`,9,'food')}
-  const t0=G.ev.threat[0];if(t0&&G.ev.threat[1]&&!planned(a=>a.type==='threat'&&a.tgt===0&&jobSure(a)===1).length&&CARD[t0].te.length&&opsValue(CARD[t0].te)<0)add('card','bad',`At dawn “${CARD[t0].n}” strikes: ${plain(opsText(CARD[t0].te)).replace(/^./,x=>x.toLowerCase())}`,0,'t0');
+  const t0=G.ev.threat[0];if(t0&&G.ev.threat[1]&&!planned(a=>a.type==='threat'&&a.tgt===0&&jobSure(a)===1).length&&CARD[t0].te.length&&opsValue(CARD[t0].te)<0)add('card','bad',`“${CARD[t0].n}” strikes at dawn: ${plain(opsText(CARD[t0].te)).replace(/^./,x=>x.toLowerCase())}`,0,'t0');
   if(G.ev.wait){const B=BEAST[G.ev.wait],w=G.weapon+planned(a=>a.type==='build'&&a.tgt.k==='weapon'&&jobSure(a)===1).length,h=Math.max(0,B.str-w);add('beast',h?'bad':'ok',h?`At dawn a ${B.n.toLowerCase()} attacks: strength ${B.str}, our weapon ${w}. ${h} life lost.`:`At dawn a ${B.n.toLowerCase()} attacks. Our weapon is enough.`,h,'b_weapon')}
   const rank={bad:0,maybe:1,ok:2};o.sort((a,b)=>rank[a.st]-rank[b.st]||b.life-a.life);
   return {items:o,life:o.filter(x=>x.st==='bad').reduce((s,x)=>s+Math.ceil(x.life),0)}}
 // ---------- soon: the one thing with a deadline ----------
 function soon(){const r=G.round,R=G.rounds,tb=wxTab(),bad=x=>(tb[x]||[]).filter(d=>d!=='animals').length;const days=n=>n<=0?'Today is the last day':n===1?'1 day left':n+' days left';
-  if(G.lesson)return {1:'Tomorrow we use the land you find today.',2:'Tomorrow we can build. A shelter costs 2 wood.',3:'The ship comes on day 10 at the earliest.'}[r]||soonGoal();
+  if(G.lesson)return {1:'Tomorrow we use the land you find today.',2:'Tomorrow we can build a shelter. Keep some wood.',3:'The ship comes on day 10 at the earliest.'}[r]||soonGoal();
   let w=0;for(let d=r+1;d<=Math.min(R,r+3);d++)if(bad(d)){w=d;break}
   if(w&&!bad(r)&&G.camp.roof<1)return `${cap((tb[w]||[]).includes('snow')?'snow':'rain')} starts ${w===r+1?'tomorrow':'in '+(w-r)+' days'}. Our roof is ${G.camp.roof}.`;
   return soonGoal();
@@ -142,9 +143,9 @@ function ideas(){if(!planOpen()||G.over)return [];const key=G.round+'|'+G.logN+'
       const T=tonight(),acts=JSON.parse(JSON.stringify(G.plan.acts)),risky=acts.filter(a=>jobSure(a)<1);
       const what=acts.filter(a=>!['camp','rest'].includes(a.type)).map(a=>a.type==='explore'?'explore':a.type==='hunt'?'hunt':a.type==='build'?({shelter:'build the shelter',roof:'raise the roof',pal:'build the palisade',weapon:'make a weapon',cross:'raise a cross',fire:'make fire'})[a.tgt.k]||'make '+invReq(a.tgt.k).n.toLowerCase():jobName(a.type,a.tgt).toLowerCase());
       const cnt={};what.forEach(w=>cnt[w]=(cnt[w]||0)+1);const say=Object.entries(cnt).map(([w,n])=>w+(n>1?' in '+n+' places':''));if(!say.length)say.push('tidy the camp and rest');
-      const BW={shelter:'we sleep outside, '+eaters().length+' life lost',food:'someone goes hungry',sky:'rain or snow spoils our stores',card:'the card strikes at dawn',storm:'the storm hurts us',ada:'Ada waits one more night',beast:'an animal attacks at dawn',kids:'the children go hungry'};
-      const pr=T.items.filter(x=>x.st==='bad').map(x=>BW[x.k]||'tonight hurts').slice(0,2);if(risky.length)pr.push(risky.length===1?'one job hangs on the dice':risky.length+' jobs hang on the dice');
+      const BW={shelter:'we sleep outside, '+eaters().length+' life lost',food:'someone goes hungry',sky:/^Snow/.test((T.items.find(x=>x.k==='sky')||{}).t)?'snow eats our wood':'rain spoils our stores',card:'the old card strikes',storm:'the storm hurts us',ada:'Ada waits one more night',beast:'an animal attacks at dawn',kids:'the children go hungry'};
+      const pr=T.items.filter(x=>x.st==='bad'&&!(L<3&&x.k==='shelter')).map(x=>BW[x.k]||'tonight hurts').slice(0,2);if(risky.length)pr.push(risky.length===1?'one job hangs on the dice':risky.length+' jobs hang on the dice');
       if(!acts.some(a=>a.type==='explore')&&ex0)pr.push('no new land today');else if(!pr.length&&k!=='goal')pr.push('the goal waits');
-      out.push({k,n:N[k],t:`${cap(say.length>1?say.slice(0,-1).join(', ')+' and '+say[say.length-1]:say[0])}.`,p:pr.length?`Price: ${pr.slice(0,2).join(', ')}.`:'Price: nobody rests or tidies.',acts,life:T.life})}}
+      out.push({k,n:N[k],t:`${cap(say.length>3?say.slice(0,3).join(', ')+' and more':say.length>1?say.slice(0,-1).join(', ')+' and '+say[say.length-1]:say[0])}.`,p:pr.length?`Price: ${pr.slice(0,2).join(', ')}.`:'Price: nobody rests or tidies.',acts,life:T.life})}}
   catch(e){console.error(e)}finally{G.plan=JSON.parse(keep);UI.lastAct=la;UI.recBusy=0}
   UI.ideaMemo={key,g:G.seed,v:out};return out}
