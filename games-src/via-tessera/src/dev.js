@@ -18,6 +18,7 @@
     if (name === 'list') return { actions: { legal: 'legal moves of the side to move: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (VTUI.move)', newGame: '{mode?: vs|hot, lvl?, seed?, learn?}: start a game (VTUI.startGame)' } };
     if (name === 'newGame') { VTUI.startGame(args.mode || 'vs', args); return { ok: true }; }
     if (typeof G === 'undefined' || !G || G.phase !== 'play') throw new Error('no game running');
+    if (window.VTUI && VTUI.UI._tapw) hurry();   // the rival waits for a tap: the test robot taps too
     if (name === 'legal') return VT.validMoves(G).map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') { var L = VT.validMoves(G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (!isHuman(VT.sideToAct(G))) throw new Error('AI to move (wait)'); VTUI.move(m); return { applied: m }; }
     throw new Error('unknown action ' + name + ' (try list)');

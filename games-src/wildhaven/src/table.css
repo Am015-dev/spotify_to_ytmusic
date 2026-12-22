@@ -1047,3 +1047,25 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
   #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok.wht-choicecard, #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok.wht-choicecard small { font-size: 16px !important; letter-spacing: -.2px; }
   #wht.wht-pc:not(.wht-sl) .wht-dock .wht-tok.wht-second:not(.wht-choicecard) { font-size: 16px; }
 }
+/* why a sponsor cannot be played, on top of the lifted card */
+.wh-zoom .wht-nowhy { font: 700 16px/1.35 system-ui, sans-serif; margin: 0 0 8px; text-align: center; }
+/* pick step on a phone: the whole hand face up under the action cards (tap a card to read it) */
+#wht.wht-ph.wht-glancehand .wht-hand { display: flex; --cw: 76px; --ch: 74px; padding-top: 2px; }
+#wht.wht-short.wht-ph.wht-glancehand .wht-hand { --cw: 76px; --ch: 66px; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-card { transform: none; }
+#wht.wht-ph.wht-glancehand { --dockR: 326px; } #wht.wht-ph.wht-short.wht-glancehand { --dockR: 262px; }
+#wht.wht-ph.wht-short.wht-glancehand .wht-acts { --ah: 66px; padding-top: 8px; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-cpic { height: 20px !important; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-card .wht-cname { top: 20px !important; bottom: 0 !important; height: auto !important; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-cfv b { height: 20px; min-width: 20px; font-size: 12px; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-cfv b.wht-cap { display: none; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-csize { display: none; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-card .wht-cname.wht-lw, #wht.wht-ph.wht-glancehand .wht-hand.wht-many .wht-cname { top: 20px !important; bottom: 0 !important; height: auto !important; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-card .wht-csize { display: none !important; }
+#wht.wht-ph.wht-glancehand .wht-hand, #wht.wht-ph.wht-glancehand .wht-hand.wht-many { flex-wrap: nowrap; justify-content: safe center; gap: 4px; overflow-x: auto; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-card { margin-left: 0 !important; }
+#wht.wht-ph.wht-glancehand .wht-hand .wht-card.wht-card .wht-cname { font-size: 12px !important; line-height: 1 !important; }
+/* the rival waits for a tap: the way past it is a quiet button under its card */
+#wht .wht-skipme { display: block; margin: 4px auto 0; min-height: 44px; padding: 4px 18px; border: 0; border-radius: 14px; background: rgba(43, 26, 8, .55); color: #fbf1d8; font: 700 15px system-ui, sans-serif; box-shadow: inset 0 0 0 2px #d8c38e; }
+/* one art style: the title scene and the rival's card take the same engraved tint as the cards */
+#wh-title .wh-thero, #wht .wht-pillart { filter: grayscale(1) sepia(.9) saturate(.8) contrast(1.22) brightness(.93); }

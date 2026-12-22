@@ -135,14 +135,15 @@ var WHD = (function () {
     if ((m = find(/^plays (.+)/))) return who + ' welcomed a ' + m[1] + apS + '.';
     if ((m = find(/^builds (\S+)/))) { var b = m[1], sz = (b.match(/^enc(\d)/) || [])[1]; return who + ' built ' + (sz ? 'a size ' + sz + ' enclosure' : 'a ' + WHR.bldName(b).toLowerCase()) + '.'; }
     if ((m = find(/^gains a partner zoo \((\w+)\)/))) return who + ' signed a partner zoo in ' + (CONT[m[1]] || m[1]) + '.';
-    var rp = find(/^\+(\d+) reputation/);
-    if ((m = find(/^gains (.+)/))) return who + ' joined ' + m[1] + (rp ? ' (+' + rp[1] + ' reputation)' : '') + '.';
+    var rp = find(/^\+(\d+) reputation/), re = ents.filter(function (e) { return /^\+\d+ reputation/.test(String(e.what)); })[0];
+    var repS = rp && re && G.pl[re.seat] ? 'reputation ' + (G.pl[re.seat].rep - rp[1]) + ' → ' + G.pl[re.seat].rep : '';
+    if ((m = find(/^gains (.+)/))) return who + ' joined ' + m[1] + (repS ? ' (' + repS + ')' : '') + '.';
     if ((m = find(/^snaps (.+)/))) return who + ' took ' + m[1] + ' from the display.';
     if ((m = find(/^draws (\d+)/))) return who + ' drew ' + m[1] + ' card' + (m[1] === '1' ? '' : 's') + '.';
     if (find(/^(takes|draws|keeps) /)) return who + ' took new cards.';
     if ((m = find(/^\+(\d+) money/))) return who + ' collected ' + m[1] + ' money.';
     if (find(/X-token/)) return who + ' rested and saved a bonus token.';
-    if ((m = find(/^\+(\d+) reputation/))) return who + ' gained ' + m[1] + ' reputation.';
+    if ((m = find(/^\+(\d+) reputation/))) return who + ' gained reputation' + (repS ? ' (' + repS.slice(11) + ')' : '') + '.';
     if ((m = find(/^upgrades (\w+)/))) return who + ' upgraded the ' + m[1] + ' card.';
     var l0 = (lines || []).filter(function (x) { return !/ uses /.test(x); })[0];
     return l0 ? l0.replace(/\(.*?\)/g, '').replace(/X-tokens?/g, 'bonus token') + '.' : who + ' took a quiet turn.';

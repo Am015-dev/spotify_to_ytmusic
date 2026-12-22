@@ -164,3 +164,12 @@ html #modal .dlg.start .launchbar .na-play{font-size:26px!important}
 html.ph #bfside .die,html.ph #bfside .die svg{display:inline-block;width:24px;height:26px;vertical-align:-7px;margin-right:4px}#bfside .die i{display:none}
 html.bf-wide #bftop{display:none!important}html.bf-wide #bfbar{left:16.5%;right:16.5%}
 html.bf-wide.ph.ph-big.bf.ph-info #ppop.pp-info{right:calc(16.5% + 16px)}
+/* header buttons say what they are */
+html.ph body .gx-bar>button:is([data-gx="d-squads"],[data-a="rules"],.ph-cam,#bulbbtn,.gx-gear){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:52px;width:52px;height:48px;padding:0;line-height:1}
+html.ph body .gx-bar>button:is([data-gx="d-squads"],[data-a="rules"],.ph-cam,#bulbbtn,.gx-gear)>*{max-height:22px}
+html.ph body .gx-bar>button:is([data-gx="d-squads"],[data-a="rules"],.ph-cam,#bulbbtn,.gx-gear)::after{position:static;font:700 14px/1 "Exo 2",sans-serif;color:#fff2cf;text-shadow:0 1px 2px #000;background:none;width:auto;height:auto;transform:none;box-shadow:none;border:0}
+html.ph body .gx-bar>button[data-gx="d-squads"]::after{content:"Ships"}
+html.ph body .gx-bar>button[data-a="rules"]::after{content:"Rules"}
+html.ph body .gx-bar>button.ph-cam::after{content:"View"}
+html.ph body .gx-bar>button#bulbbtn::after{content:"Hint"}
+html.ph body .gx-bar>button.gx-gear::after{content:"Menu"}
