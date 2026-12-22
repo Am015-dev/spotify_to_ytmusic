@@ -1,202 +1,41 @@
-// Tutorial test (Final Approach): plays the guided first landing through the REAL page with touch taps, doing exactly what every step asks.
-//   node tutor-test.js [sizes=390x844,375x667]
-// Every step: one sentence of 12 words or fewer and one highlighted tap; every core rule in TUT_RULES must appear as a step, in that order.        Exit code 1 on any problem.
-// Runs per size: one clean run; at 390x763 also one run with rotations half way (portrait -> landscape -> portrait) and a "leave and come back" run.
-// Checks per step: the bubble is short (say <= 20 words, title <= 4), inside the screen and never over the spotlight; the target is visible and not covered by
-// the kit; a wrong tap (outside the spotlight) does not advance and shakes the bubble; the right action advances; nothing stuck for 8 s; no page errors.
-// At the end: the "You know the rules" card, a real game from it, the menu shows "Tutorial ✓", the progress is remembered. Screenshots (390x763):
-// playtest/tutor-early.png, tutor-bid.png, tutor-clash.png, tutor-end.png.
-const PW=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})();
-const fs=require('fs'),path=require('path');
-const html=fs.readFileSync(__dirname+'/final-approach.html');
-const SIZES=(process.argv[2]||'390x844,375x667').split(',').map(s=>s.split('x').map(Number));
-const SHOTS=path.join(__dirname,'..','playable-shots','gameplay');
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const probs=[];const note=(tag,msg)=>{if(probs.length<60)probs.push(tag+': '+msg);else if(probs.length===60)probs.push('... more')};
-const wc=t=>String(t||'').replace(/[^a-zA-Z0-9'’+]+/g,' ').trim().split(' ').filter(Boolean).length;
-const totals={steps:0,wrong:0,runs:0,ids:[]};
-
-async function run(browser,W,H,mode){const tag=W+'x'+H+' '+mode;const t0=Date.now();
-  const ctx=await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,isMobile:true,hasTouch:true});
-  await ctx.route('**/*',r=>new URL(r.request().url()).host==='gns.test'?r.fulfill({status:200,contentType:'text/html',body:html}):r.abort());
-  const p=await ctx.newPage();p.setDefaultTimeout(15000);
-  p.on('pageerror',e=>note(tag,'PAGE ERROR '+e.message+' '+(e.stack||'').split('\n').slice(0,3).join('|')));
-  p.on('console',m=>{const t=m.text();if(m.type()==='warning'&&/rejected|gxt/.test(t))note(tag,'console '+t.slice(0,200));if(m.type()==='error'&&!/net::|Failed to load|favicon/.test(t))note(tag,'console error '+t.slice(0,160))});
-  await p.goto('https://gns.test/?phone=1');await sleep(900);
-  await p.evaluate(()=>{try{localStorage.clear()}catch(e){}});
-  await p.reload();await sleep(900);
-  // first visit: the title shows "New here? Learn in 5 minutes" as the first option
-  const first=await p.evaluate(()=>{showStart();const b=document.querySelector('#start [data-gxt-open]');return b?{t:b.textContent}:null});
-  if(!first)note(tag,'the title has no Learn to play button');
-  // start it with a finger, from the menu
-  const tb=await p.evaluate(mode=>{const b=document.querySelector(mode==='story'?'#start .tbtn.story':'#start [data-gxt-open]');const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]},mode);
-  await p.touchscreen.tap(tb[0],tb[1]);await sleep(500);
-    const state=()=>p.evaluate(()=>GXT.state());
-  const shot=async(n)=>{if(W===390&&H===844&&mode==='clean'){fs.mkdirSync(SHOTS,{recursive:true});await p.screenshot({path:path.join(SHOTS,'tut-'+n+'.png')})}};
-  let lastSig='',lastT=Date.now(),rotated=0,left=false,seenIds=[],rules=[],shotN=0;
-  for(let guard=0;guard<4000;guard++){
-    const st=await state();
-    if(!st.active)break;
-    if(st.phase==='end')break;
-    const sig=[st.i,st.phase,st.count,st.shown].join('|');
-    if(sig!==lastSig){lastSig=sig;lastT=Date.now()}else if(Date.now()-lastT>8000){note(tag,'stuck for 8 s at step '+st.i+' '+st.id+' phase '+st.phase+' '+JSON.stringify(await p.evaluate(()=>({round:G.round,ph:G.phase,turn:G.turn,sel:UI.sel,cof:UI.cof,pend:G.pend&&G.pend.h,slots:Object.keys(G.slots).length,rr:G.rrHand}))));await p.screenshot({path:'/tmp/claude-0/tutor_stuck_'+W+'_'+mode+'.png'}).catch(()=>{});break}
-    if(!st.shown){await sleep(60);continue}
-    // ---- a step is on screen
-    if(!seenIds.includes(st.id)){seenIds.push(st.id);const ru=await p.evaluate(i=>tutSteps()[i].rule,st.i);if(!rules.includes(ru))rules.push(ru);if(W===390&&H===844&&mode==='clean'){await sleep(250);await shot(String(++shotN))}}
-    const info=await p.evaluate(()=>{const s=GXT.state(),v={w:innerWidth,h:innerHeight};
-      const b=document.querySelector('.gxt-bub'),nb=b&&b.querySelector('.gxt-next');
-      const q=(e)=>{if(!e)return null;const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,w:r.width,h:r.height}};
-      const hole=s.hole;let cover=null,under=null;
-      if(hole){const el=document.elementFromPoint(hole.cx,hole.cy);under=el?(el.closest('[data-help]')?'help:'+(el.className||el.tagName):(el.id||el.className&&el.className.baseVal||el.className||el.tagName)):null;cover=!!(el&&el.closest('[data-help]'))}
-      const nbe=nb?document.elementFromPoint((q(nb).left+q(nb).right)/2,(q(nb).top+q(nb).bottom)/2):null;
-      const dims=document.querySelectorAll('.gxt-cell:not(.gxt-clear)').length;
-      return {s,v,bub:q(b),next:q(nb),nextOk:!!(nbe&&nb&&(nbe===nb||nb.contains(nbe))),cover,under,title:b&&b.querySelector('.gxh-tt')&&b.querySelector('.gxh-tt').textContent,say:b&&b.querySelector('.gxh-tx').textContent,dims,
-        hs:document.documentElement.scrollWidth>innerWidth+1,skip:q(document.querySelector('.gxt-skip')),dots:document.querySelectorAll('.gxt-dots i').length,
-        hasData:[...document.querySelectorAll('.gxt-bub,.gxt-cell,.gxt-top,.gxt-ring')].every(e=>e.hasAttribute('data-help'))}});
-    const s=info.s,id=s.id;
-    totals.steps++;
-    if(wc(info.say)>12)note(tag,id+': say over 12 words ('+wc(info.say)+')');
-    if(info.title&&wc(info.title)>4)note(tag,id+': title over 4 words');
-    if(!info.say)note(tag,id+': empty text');
-    if(info.hs)note(tag,id+': page scrolls sideways');
-    if(!info.hasData)note(tag,id+': a tutorial element without data-help');
-    if(info.dots!==s.n)note(tag,id+': progress dots '+info.dots+' vs steps '+s.n);
-    if(!info.skip)note(tag,id+': no Skip tutorial button');
-    // the bubble: inside the screen, not over any spotlight
-    const b=info.bub,V=info.v;
-    if(!b)note(tag,id+': no bubble');else{
-      if(b.left<-1||b.top<-1||b.right>V.w+1||b.bottom>V.h+1)note(tag,id+': bubble outside the screen '+JSON.stringify(b));
-      for(const h of s.holes){if(b.left<h.left+h.width&&b.right>h.left&&b.top<h.top+h.height&&b.bottom>h.top)note(tag,id+': bubble covers the spotlight')}
-      if(info.skip&&b.top<info.skip.bottom-1&&b.left<info.skip.right&&b.right>info.skip.left)note(tag,id+': bubble covers the top strip')}
-    // the target: visible, big enough, inside the screen, not covered by the kit (Next steps: the Next button is tappable instead)
-    const h=s.hole;
-    if(!h)note(tag,id+': no spotlight');else{
-      const vis=Math.max(0,Math.min(h.left+h.width,V.w)-Math.max(h.left,0))*Math.max(0,Math.min(h.top+h.height,V.h)-Math.max(h.top,0));
-      if(vis<0.9*h.width*h.height)note(tag,id+': target not fully on screen');
-      if(h.width<24||h.height<24)note(tag,id+': target smaller than a fingertip ('+Math.round(h.width)+'x'+Math.round(h.height)+')');
-      if(s.wait&&info.cover)note(tag,id+': target covered by '+info.under);
-    }
-    if(!s.wait){if(!info.next||!info.nextOk)note(tag,id+': the Next button is missing or covered')}
-    // screenshots at 390x763
-    // rotations
-    if(mode==='rotate'&&rotated===0&&s.id==='radio:ra0:1'){rotated=1;await p.setViewportSize({width:H,height:W});await p.evaluate(()=>{dispatchEvent(new Event('resize'));dispatchEvent(new Event('orientationchange'))});await sleep(900);
-      const r=await state();if(!r.shown||!r.hole)note(tag,'after rotating to landscape the step is not on screen');else await p.screenshot({path:'/tmp/claude-0/tutor_rot_land.png'});continue}
-    if(mode==='rotate'&&rotated===1&&s.id==='altitude:2'){rotated=2;await p.setViewportSize({width:W,height:H});await p.evaluate(()=>{dispatchEvent(new Event('resize'));dispatchEvent(new Event('orientationchange'))});await sleep(900);
-      const r=await state();if(!r.shown||!r.hole)note(tag,'after rotating back the step is not on screen');continue}
-    // a wrong tap: outside the spotlight (or on the highlighted thing of a Next step) must not advance and must shake the bubble
-    const need=s.wait?'out':'in';
-    const wp=await p.evaluate(([need])=>{const s=GXT.state(),V={w:innerWidth,h:innerHeight};const H=s.holes;
-      const inside=(x,y)=>H.some(r=>x>=r.left-2&&x<=r.left+r.width+2&&y>=r.top-2&&y<=r.top+r.height+2);
-      if(need==='in')return {x:s.hole.cx,y:s.hole.cy};
-      const b=s.bubble;const inB=(x,y)=>b&&x>=b.left-10&&x<=b.right+10&&y>=b.top-10&&y<=b.bottom+10;
-      for(const [fx,fy] of [[.5,.5],[.15,.45],[.85,.45],[.5,.3],[.2,.7],[.8,.7],[.5,.62],[.1,.2],[.9,.2],[.5,.9]]){const x=V.w*fx,y=V.h*fy;if(y>40&&!inside(x,y)&&!inB(x,y))return {x,y}}return null},need);
-    if(wp&&(guardOnce(s.id))){const before=await state();await p.touchscreen.tap(wp.x,wp.y);await sleep(140);const after=await state();totals.wrong++;
-      if(after.i!==before.i||after.count!==before.count)note(tag,id+': a wrong tap advanced the tutorial');
-      if(after.wrongs<=before.wrongs)note(tag,id+': a wrong tap did not shake the bubble');
-      const hint=await p.evaluate(()=>{const b=document.querySelector('.gxt-bub');return b&&b.classList.contains('gxt-shake')&&b.querySelector('.gxh-tx').textContent});
-      if(!hint||!/Tap/.test(hint))note(tag,id+': wrong tap gave no "Tap ..." hint ('+hint+')')}
-    // "Skip tutorial": once, at step 3, tap it with a finger: everything goes away, the menu is back, the tutorial is not marked done
-    if(mode==='skip'&&s.i>=3){const sk=info.skip;await p.touchscreen.tap((sk.left+sk.right)/2,(sk.top+sk.bottom)/2);await sleep(500);
-      const o=await p.evaluate(()=>({run:GXT.running(),dom:document.querySelectorAll('.gxt-cell,.gxt-bub,.gxt-top,.gxt-end').length,start:!document.querySelector('#start').hidden,
-        btn:(document.querySelector('#start [data-gxt-open] b')||{}).textContent,st:JSON.parse(localStorage.getItem('gxt-final-approach')||'{}'),saved:!!localStorage.getItem('fa_save')}));
-      if(o.run||o.dom)note(tag,'Skip left tutorial elements on screen ('+o.dom+')');if(!o.start)note(tag,'Skip did not return to the menu');
-      if(/✓/.test(o.btn||''))note(tag,'a skipped tutorial shows Tutorial ✓');if(o.st.done)note(tag,'a skipped tutorial was marked done');if(o.st.open)note(tag,'a skipped tutorial is still "open"');if(o.saved)note(tag,'skip saved the staged game');
-      const n=await p.evaluate(()=>{UI.seed=5;newGame('vs',{scenario:'g1',role:0,level:'normal'});return !!G&&UI.started&&G.sid==='g1'});if(!n)note(tag,'no normal game after Skip');
-      await sleep(400);const q=await p.evaluate(()=>!!document.querySelector('.gxt-cell,.gxt-bub'));if(q)note(tag,'tutorial elements in a normal game after Skip');
-      totals.runs++;console.log(tag,'done');await ctx.close();return}
-    // "leave and come back": once, at step 6, reload the page; the menu must offer restart or exit
-    if(mode==='leave'&&!left&&s.i>=8){left=true;await p.reload();await sleep(1000);
-      const o=await p.evaluate(()=>{showStart();const b=document.querySelector('#start [data-gxt-open]');return {t:b&&b.textContent,active:GXT.active()}});
-      if(o.active)note(tag,'tutorial still running after a reload');
-      const bb=await p.evaluate(()=>{const b=document.querySelector('#start [data-gxt-open]');const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
-      await p.touchscreen.tap(bb[0],bb[1]);await sleep(300);
-      const d=await p.evaluate(()=>({dlg:!!document.querySelector('.gxt-end [data-gxt-dlg=restart]'),exit:!!document.querySelector('.gxt-end [data-gxt-dlg=exit]')}));
-      if(!d.dlg||!d.exit)note(tag,'reopening a half-done tutorial offered no restart/exit ('+JSON.stringify(d)+')');
-      else{const rb=await p.evaluate(()=>{const b=document.querySelector('[data-gxt-dlg=restart]');const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});await p.touchscreen.tap(rb[0],rb[1]);await sleep(600);        const r2=await state();if(!r2.active||r2.i!==0)note(tag,'restart did not start at step 0 ('+JSON.stringify({a:r2.active,i:r2.i})+')');lastSig='';lastT=Date.now();seenIds=[]}
-      continue}
-    // ---- do exactly what the step asks
-    if(!s.wait&&s.i===s.n-1){   // the last step, like a real player: look at the landing for a while (the end scene plays), tap the highlight, then Finish by touch
-      await sleep(3500);for(let k=0;k<3;k++){await p.touchscreen.tap(h.cx,h.cy);await sleep(350)}await sleep(1800);
-      const nb=await p.evaluate(()=>{const e=document.querySelector('.gxt-bub .gxt-next');if(!e)return null;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,t=document.elementFromPoint(x,y);return {x,y,top:!!t&&(t===e||e.contains(t)),txt:e.textContent,under:t&&(t.id||t.className||t.tagName)}});
-      if(!nb)note(tag,'last step: no Finish button');else{if(!nb.top)note(tag,'last step: Finish is covered by '+nb.under);if(nb.txt!=='Finish')note(tag,'last step button says '+nb.txt);
-        await p.touchscreen.tap(nb.x,nb.y);await sleep(900);
-        const ec=await p.evaluate(()=>{const c=document.querySelector('.gxt-end .gxt-endc');if(!c)return null;const b=c.querySelector('[data-gxt-end]'),r=b.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {top:!!t&&(t===b||b.contains(t)),under:t&&(t.id||t.className||t.tagName)}});
-        if(!ec)note(tag,'Finish (by touch) did not show the end card');else if(!ec.top)note(tag,'the end card is covered by '+ec.under)}
-      continue}
-    if(!s.wait){const nx=info.next;await p.touchscreen.tap((nx.left+nx.right)/2,(nx.top+nx.bottom)/2)}
-    else{
-      await sleep(650);   // a human never taps within 0.6 s of a new bubble (the kit ignores that as the tail of the last gesture)
-      const before=await state();
-      await p.touchscreen.tap(h.cx,h.cy);
-      const t1=Date.now();let moved=false;
-      while(Date.now()-t1<1800){await sleep(60);const a=await state();if(a.i!==before.i||a.count!==before.count||a.phase!=='show'){moved=true;break}}
-      if(!moved){note(tag,id+': tapping the target did not advance'+JSON.stringify({hole:h,under:info.under}));await p.screenshot({path:'/tmp/claude-0/tutor_dead_'+W+'_'+mode+'.png'}).catch(()=>{});break}
-    }
-    await sleep(40);
+// First flight test: plays it through the REAL page with taps. node tutor-test.js [sizes=402x724,2048x1085]   Exit code 1 on any problem.
+// Per size, two pages at once: (a) a sensible pilot flies to the end card; every coach line has 12 words or fewer, comes once, never lies over the board; Undo restores the
+// position; a closed control says when it opens; (b) a pilot who places the last legal die on the last legal space: no step refuses it, a loss offers the round again.
+const PW = (() => { try { return require('playwright'); } catch (e) { return require(process.env.PW || (require('child_process').execSync('npm root -g').toString().trim() + '/playwright')); } })();
+const html = require('fs').readFileSync(require('path').join(__dirname, 'final-approach.html'));
+const SIZES = (process.argv[2] || '402x724,2048x1085').split(',').map(s => s.split('x').map(Number)); let bad = 0;
+const fly = async (b, W, H, odd) => {
+  const tag = W + 'x' + H + (odd ? ' odd' : ''), fail = (c, d) => { bad++; console.log('FAIL', tag, c, d || ''); }, ph = W < 700;
+  const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: ph, hasTouch: true });
+  await ctx.route('**/*', r => new URL(r.request().url()).host === 'gns.test' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : r.abort());
+  const p = await ctx.newPage(); p.on('pageerror', e => fail('pageerror', e.message)); await p.goto('http://gns.test/?seed=77'); await p.waitForTimeout(800);
+  const tap = async (s, o) => p.locator(s).first().tap(Object.assign({ timeout: 4000 }, o)).then(() => 1, e => { fail('tap ' + s, e.message.split('\n')[0]); return 0; });
+  if (!await p.locator('.tbtn.go[data-a=offeryes]').count()) fail('First flight is the main button of a new player'); if (!await p.locator('[data-a=play]').count()) fail('Full flight on the title');
+  await tap('[data-a=offeryes]'); await p.evaluate(() => { AIDELAY = 150; });
+  const said = []; let undone = false, shut = false, retried = false, end = null;
+  for (let n = 0; n < 400 && !end; n++) {
+    const s = await p.evaluate(odd => {
+      const c = document.querySelector('#prompt.coach'), bd = document.querySelector('#bd').getBoundingClientRect(), q = c && c.getBoundingClientRect(), f = document.querySelector('.fa-fin'); let mv = null;
+      const mine = G.phase === 'place' && !G.pend && G.turn === 0 && !G.result; if (mine) { const all = FA.validMoves(G, 0).filter(m => m.t === 'place' && !m.c); mv = odd ? all[all.length - 1] || { t: 'toss', d: FA.unusedDice(G, 0)[0] } : FA.AI.move(G, 0, 'normal', { noMC: true }); }
+      return { key: G.round + ':' + G.evN, coach: c ? c.innerText.trim() : '', over: !!q && q.top < bd.bottom - 1 && q.bottom > bd.top + 1, end: f && { t: f.innerText, win: G.result && G.result.win }, ro: !!document.querySelector('.fa-ro:not(.out)'), brief: G.phase === 'brief' && !G.ready[0], mv, round: G.round, undo: !!document.querySelector('[data-a=ffundo]'), slots: JSON.stringify(G.slots) };
+    }, odd);
+    if (s.coach) { if (s.over) fail('coach line over the board', s.coach); if (s.coach.split(/\s+/).length > 12) fail('more than 12 words', s.coach); const i = said.findIndex(x => x.t === s.coach); if (i < 0) said.push({ t: s.coach, k: s.key }); else if (said[i].k !== s.key && !undone && !s.brief) fail('said twice', s.coach); }
+    if (s.end) { end = s.end; break; }
+    if (s.ro) { await p.locator('.fa-ro [data-ro=go]').tap({ timeout: 1500 }).catch(() => { }); await p.waitForTimeout(260); continue; }
+    if (s.brief) { if (!shut && s.round === 0) { shut = true; await tap('#pz .grp[data-g=gGear]'); const t = await p.evaluate(() => (UI.flash || {}).t || '') + await p.locator('#toast').innerText(); await p.evaluate(() => new Promise(r => setTimeout(r, Math.max(0, ((UI.flash || {}).until || 0) - Date.now() + 100)))); if (!/opens in round 2/.test(t)) fail('a closed control says when it opens', t); } await tap('#acts [data-a=ready]'); await p.waitForTimeout(200); continue; }
+    if (s.mv) {
+      if (!odd && s.undo && !undone && s.round === 1) { const was = await p.evaluate(() => { const g = JSON.parse(UI.ff.undo); return JSON.stringify([g.slots, g.dice[0].map(d => d.u)]); }); undone = true; await tap('[data-a=ffundo]'); const now = await p.evaluate(() => JSON.stringify([G.slots, G.dice[0].map(d => d.u)])); if (now !== was) fail('Undo restores the position', now); continue; }
+      if (s.mv.t === 'rr') { await tap('#acts [data-a=rr]'); await tap('#acts [data-a=rr]'); await p.waitForTimeout(100); continue; }
+      if (typeof s.mv.d === 'number') await tap('#pz .die[data-s="0"][data-d="' + s.mv.d + '"]');
+      if (s.mv.t === 'toss') await tap('#acts [data-a=toss]');
+      else { for (let c = 0; c < Math.abs(s.mv.c || 0); c++) await tap('[data-a=cof][aria-label="One ' + (s.mv.c > 0 ? 'more' : 'less') + '"]'); const sl = '#pz .slot[data-slot="' + s.mv.to + '"]'; await tap(sl); if (await p.evaluate(() => !!UI.warnK)) await tap(sl); }
+    } else if (await p.locator('#acts [data-a=rrpick]').count()) await tap('#acts [data-a=rrpick]');
+    await p.waitForTimeout(120);
   }
-  // ---- the end
-  const fin=await state();
-  if(!fin.active||fin.phase!=='end')note(tag,'the tutorial did not reach the end card ('+JSON.stringify({a:fin.active,ph:fin.phase,i:fin.i,id:fin.id})+') seen '+seenIds.join(','));
-  else if(mode!=='story'&&!await p.evaluate(()=>!!(G&&G.result&&G.result.win&&G.round===3&&G.pl.axis===0&&FA.planesOnTrack(G)===0)))note(tag,'the staged flight did not end in a landing');
-  else if(mode==='story'){
-    await sleep(300);
-    const e=await p.evaluate(()=>{const c=document.querySelector('.gxt-end');return c&&[...c.querySelectorAll('[data-gxt-end]')].map(b=>({t:b.textContent,k:b.dataset.gxtEnd,r:(()=>{const q=b.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom]})()}))});
-    if(!e||e.length!==1||e[0].k!=='chapter'||!/Start chapter 1/.test(e[0].t))note(tag,'story prologue end card buttons: '+JSON.stringify(e));
-    else{await p.touchscreen.tap((e[0].r[0]+e[0].r[2])/2,(e[0].r[1]+e[0].r[3])/2);await sleep(900);
-      const sc=await p.evaluate(()=>({scene:!!document.querySelector('.gxc-scene-on'),skip:(()=>{const b=document.querySelector('.gxc-btn.ghost');if(!b)return null;const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()}));
-      if(!sc.scene)note(tag,'chapter 1 intro did not start after the tutorial');
-      else{for(let k=0;k<8;k++){const q=await p.evaluate(()=>({camp:!!UI.camp&&!!G&&UI.started,skip:(()=>{const b=document.querySelector('.gxc-btn.ghost');if(!b)return null;const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})(),go:(()=>{const b=document.querySelector('.gxc-btn.go');if(!b)return null;const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()}));
-        if(q.camp)break;const t=q.skip||q.go;if(t)await p.touchscreen.tap(t[0],t[1]);await sleep(500)}
-        const ok=await p.evaluate(()=>!!UI.camp&&!!G&&UI.started&&!G.result&&G.round===0&&!(UI.cfg&&UI.cfg.tutorial));
-        if(!ok)note(tag,'chapter 1 did not start after its intro')}}
-    const st2=await p.evaluate(()=>JSON.parse(localStorage.getItem('gxt-final-approach')||'{}'));if(!st2.done)note(tag,'prologue not remembered as done');
-    // second time: Story goes straight to the chapter map; the chapter list has a Tutorial button
-    await p.evaluate(()=>{GXC.close();showStart()});await sleep(200);
-    const sb=await p.evaluate(()=>{const b=document.querySelector('#start .tbtn.story');const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});await p.touchscreen.tap(sb[0],sb[1]);await sleep(500);
-    const m=await p.evaluate(()=>({run:GXT.running(),map:!!document.querySelector('.gxc-map-on'),rep:[...document.querySelectorAll('.gxc-head button')].some(b=>/Tutorial/.test(b.textContent))}));
-    if(m.run)note(tag,'a finished player was sent through the tutorial again');if(!m.map)note(tag,'Story did not open the chapter map after the tutorial');if(!m.rep)note(tag,'no "Tutorial" (replay) button in the chapter list');
-  }
-  else{
-    await sleep(300);
-    const e=await p.evaluate(()=>{const c=document.querySelector('.gxt-end');if(!c)return null;const r=c.querySelector('.gxt-endc').getBoundingClientRect();return {t:c.querySelector('.gxt-et').textContent,btns:[...c.querySelectorAll('[data-gxt-end]')].map(b=>({t:b.textContent,k:b.dataset.gxtEnd,r:(()=>{const q=b.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom,q.width,q.height]})()})),inside:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}});
-    if(!e)note(tag,'no end card');else{
-      if(!/can fly/i.test(e.t))note(tag,'end card title: '+e.t);
-      const ks=e.btns.map(b=>b.k).join();if(ks!=='play,story')note(tag,'end card buttons: '+ks);
-      if(!e.inside)note(tag,'end card outside the screen');
-      for(const b of e.btns)if(b.r[5]<40)note(tag,'end button too small: '+b.t);
-      await shot('end');
-      const want=await p.evaluate(()=>TUT_RULES);const order=rules.filter(r=>want.includes(r));
-      for(const r of want)if(!rules.includes(r))note(tag,'core rule step missing: '+r);
-      if(order.join()!==want.join())note(tag,'rule steps out of order: '+order.join());
-      const play=e.btns.find(b=>b.k==='play');await p.touchscreen.tap((play.r[0]+play.r[2])/2,(play.r[1]+play.r[3])/2);await sleep(500);
-      const after=await p.evaluate(()=>({run:GXT.running(),dom:document.querySelectorAll('.gxt-cell,.gxt-bub,.gxt-end,.gxt-top').length,start:!document.querySelector('#start').hidden,sv:document.querySelector('#start').dataset.v,
-        btn:(document.querySelector('#start [data-gxt-open] b')||{}).textContent,st:JSON.parse(localStorage.getItem('gxt-final-approach')||'{}'),saved:(()=>{try{return JSON.parse(localStorage.getItem('fa_save')).G.sid==='tt'}catch(e){return false}})()}));
-      if(after.run||after.dom)note(tag,'tutorial elements left on screen after the end card ('+after.dom+')');
-      const real=await p.evaluate(()=>!!G&&UI.started&&G.sid!=='tt'&&!(UI.cfg&&UI.cfg.tutorial)&&!G.result);if(!real)note(tag,'"Play a real game" did not start a real flight');
-      await p.evaluate(()=>{try{document.querySelectorAll('.fa-goal').forEach(e=>e.remove())}catch(e){}showStart()});await sleep(200);
-      after.btn=await p.evaluate(()=>(document.querySelector('#start [data-gxt-open] b')||{}).textContent);
-      if(!/✓/.test(after.btn||''))note(tag,'menu does not show Tutorial ✓ ('+after.btn+')');
-      if(!after.st.done)note(tag,'tutorial not remembered as done');
-      if(after.saved)note(tag,'the staged tutorial game was saved as a normal game');
-      // the title screen too, and a normal game still starts and plays a move
-      await p.evaluate(()=>{UI.sv='title';renderStart()});
-      const tt=await p.evaluate(()=>[...document.querySelectorAll('#start [data-gxt-open]')].map(b=>b.textContent));
-      if(!tt.some(x=>/Tutorial ✓/.test(x)))note(tag,'title menu does not show Tutorial ✓: '+tt.join('|'));
-      if(/New here/.test(tt.join('')))note(tag,'"New here" still shown after the tutorial');
-      const n=await p.evaluate(()=>{UI.seed=5;newGame('vs',{scenario:'g1',role:0,level:'normal'});return !!G&&UI.started&&G.sid==='g1'&&!(UI.cfg&&UI.cfg.tutorial)});
-      if(!n)note(tag,'a normal game did not start after the tutorial');
-      else{await sleep(1200);const hb=await p.evaluate(()=>({bub:!!document.querySelector('.gxt-bub,.gxt-cell'),gx:document.querySelectorAll('.gxh-bub').length}));if(hb.bub)note(tag,'tutorial elements in a normal game')}
-    }
-  }
-  totals.runs++;totals.ids=seenIds.length>totals.ids.length?seenIds:totals.ids;if(rules.length>(totals.rules||[]).length)totals.rules=rules;
-  console.log(tag,'done in',Math.round((Date.now()-t0)/1000)+'s, steps seen',seenIds.length);
-  await ctx.close()}
-const once=new Set();const guardOnce=id=>{const k=id+'|'+(guardOnce.run||'');if(once.has(k))return false;once.add(k);return true};
-
-(async()=>{const b=await PW.chromium.launch({args:['--no-sandbox']});
-  const jobs=[];for(const [W,H] of SIZES){jobs.push([W,H,'clean']);}
-  const [W0,H0]=SIZES[0];jobs.push([W0,H0,'rotate']);jobs.push([W0,H0,'leave']);jobs.push([W0,H0,'skip']);
-  for(const j of jobs){guardOnce.run=j.join('x');try{await run(b,...j)}catch(e){note(j.join(' '),'CRASH '+String(e.message).split('\n')[0])}}
-  await b.close();
-  console.log('rules taught',totals.rules||'','steps checked',totals.steps,'wrong taps',totals.wrong,'step ids',totals.ids.join(','));
-  console.log(probs.length?'PROBLEMS '+probs.length+'\n  '+probs.join('\n  '):'PROBLEMS 0');process.exit(probs.length?1:0)})();
+  if (!end) fail('no end card'); else if (!odd && !end.win) fail('the sensible pilot should land', end.t);
+  if (end && !end.win) { retried = true; await tap('[data-a=ffretry]'); const r = await p.evaluate(() => [G.phase, !!G.result]); if (r[0] !== 'brief' || r[1]) fail('Try this round again', r.join()); }
+  if (end && end.win) { await tap('.fa-fin [data-a=menu]'); await p.waitForTimeout(200); if (!await p.locator('.tbtn.go[data-a=play]').count()) fail('after landing, Full flight is the main button'); await tap('[data-a=play]'); await p.waitForTimeout(500); if (await p.evaluate(() => G.sid + ':' + G.keys.length) !== 'g1:' + await p.evaluate(() => FA.slotKeys(G.mods).length)) fail('Full flight starts the whole game'); }
+  if (!odd) for (const w of ['You are the pilot', 'Axis', 'Engines', 'Radio', 'landing gear', 'Flaps', 'Brakes', 'reroll', 'Landing:']) if (!said.some(x => x.t.includes(w))) fail('never explained', w);
+  console.log(tag, 'end', end && end.t.split('\n')[0], '| lines', said.length, '| undo', undone, '| closed control', shut, '| retry', retried); await ctx.close();
+};
+(async () => { const b = await PW.chromium.launch(); await Promise.all(SIZES.flatMap(([W, H]) => [fly(b, W, H, false), fly(b, W, H, true)])); await b.close(); console.log('PROBLEMS ' + bad); process.exit(bad ? 1 : 0); })();
