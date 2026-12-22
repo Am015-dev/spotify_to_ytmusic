@@ -464,7 +464,7 @@ SELH.shrine=(seat,ch)=>{for(const id of ch)toDeckBottom(id);if(ch.length)lg(nm(s
 SELH.ossuary=(seat,ch)=>{for(const id of ch)toDisc(id);if(ch.length)rmLog(nm(seat)+' discards '+ch.map(cname).join(', ')+' (Ash Heap bonus).',seat,ch,'disc','Ash Heap');stat('necropolis')};
 function claimFavour(seat){G.fav.h=seat;G.fav.u=3;lg(nm(seat)+' claims the Kingdom\'s Favour.',seat,'big');stat('favour')}
 // Govern: move card into council. discardOthers: Bell Tower rule
-function toCouncilFrom(seat,id,c,discardOthers){if(discardOthers){const rm=G.council[c].slice();toCouncil(seat,id,c);const ids=rm.filter(x=>x!==id);if(ids.length)leaveCouncil(ids,nm(seat)+' Governed at the Bell Tower, which clears the '+councilName(c))}else toCouncil(seat,id,c)}
+function toCouncilFrom(seat,id,c,discardOthers){if(discardOthers){const rm=G.council[c].slice();toCouncil(seat,id,c);const ids=rm.filter(x=>x!==id);if(ids.length)leaveCouncil(ids,nm(seat)+' Governed at the Bell Tower, which clears the '+councilName(c));if(G.sim)TB.solo.clear(c)}else toCouncil(seat,id,c)}
 // cards leaving a council: to owner's discard, with the optional "to hand" / "to Lost Pile" riders
 function leaveCouncil(ids,why){why=why||'removed';for(const id of ids){const sd=own(id);detach(id);G.pl[sd].disc.push(id);
   rmLog(nm(sd)+'\'s '+cname(id)+' leaves the council ('+why+'). It goes to their Discard Pile.',sd,[id],'disc',why);
@@ -715,8 +715,8 @@ function moveSupporters(seat,n){const sp=G.pl[seat].supp;let k=n,got=0;
   for(let r=0;r<NREG&&k>0;r++){const a=Math.min(k,sp.r[r]);sp.r[r]-=a;k-=a;got+=a}
   {const a=Math.min(k,sp.l);sp.l-=a;k-=a;got+=a}
   sp.b+=got;lg(nm(seat)+' returns '+got+' Supporter'+(got!==1?'s':'')+' to their board.',seat)}
-tactic('nob_t4','autumn',seat=>COUNCILS.some(c=>G.council[c].some(id=>own(id)!==seat))||COUNCILS.some(c=>G.council[c].some(id=>own(id)===seat))?COUNCILS.map(c=>({id:c,p:{c},label:'Purge the Benches: discard all rivals\' cards in the '+councilName(c)+'. Then take your Council cards to your deck top for Lore'})):[],(seat,p)=>{
-  const rm=G.council[p.c].filter(id=>own(id)!==seat);if(rm.length)leaveCouncil(rm,nm(seat)+'\'s Purge the Benches discards rivals\' cards in the '+councilName(p.c));now('inquest',{seat})});
+tactic('nob_t4','autumn',seat=>COUNCILS.some(c=>G.council[c].some(id=>own(id)!==seat))||COUNCILS.some(c=>G.council[c].some(id=>own(id)===seat))||(G.sim&&COUNCILS.some(c=>G.sim.co[c]>0))?COUNCILS.map(c=>({id:c,p:{c},label:'Purge the Benches: discard all rivals\' cards in the '+councilName(c)+'. Then take your Council cards to your deck top for Lore'})):[],(seat,p)=>{
+  const rm=G.council[p.c].filter(id=>own(id)!==seat);if(rm.length)leaveCouncil(rm,nm(seat)+'\'s Purge the Benches discards rivals\' cards in the '+councilName(p.c));if(G.sim)TB.solo.clear(p.c);now('inquest',{seat})});
 AG.inquest=d=>{const items=[];for(const c of COUNCILS)for(const id of G.council[c])if(own(id)===d.seat)items.push({v:id,label:cardLbl(id)+' ('+councilName(c)+')'});if(!items.length)return;
   askSel(d.seat,'inquest','Purge the Benches: choose Council cards to move to your deck top. First chosen goes on top. You gain 1 Lore each.',items,'inquest',{},{min:0})};
 SELH.inquest=(seat,ch)=>{if(!ch.length)return;placeOrdered(seat,ch,'top',0);gainLore(seat,ch.length,'Purge the Benches')};
@@ -747,8 +747,8 @@ act('card:whisperer','autumn',seat=>{const o=[];for(const c of COUNCILS)for(cons
 act('kc10','autumn',seat=>{const o=[];if(usedK(seat,'kc10'))return o;for(let r=0;r<NREG;r++)if(G.reg[r].kc.some(k=>k.n===10&&k.o===seat))for(const id of G.reg[r].up)if(own(id)===seat&&votesOf(id)>=1)for(const c of COUNCILS)o.push({id:id+c,p:{id,c},label:'Pilgrim Chapel: Govern with '+cname(id)+' (Active in '+regionName(r)+') into the '+councilName(c)});return o},(seat,p)=>{useK(seat,'kc10');stat('kc10');toCouncil(seat,p.id,p.c)});
 kcact(16,'autumn','',seat=>{const o=[];for(const c of COUNCILS)for(const id of G.council[c])if(own(id)===seat)o.push({id,p:{id},label:'Old Barracks: discard '+cname(id)+' from '+councilName(c)+' to raise hand size by 1, then discard this card'});return G.pl[seat].hs>=8?[]:o},(seat,p,ctx,j)=>{leaveCouncil([p.id],'traded for +1 hand size with Old Barracks');setHS(seat,G.pl[seat].hs+1);dropKC(seat,j,'hand','kdisc')});
 kcact(24,'autumn','',seat=>{const o=[];for(const id of cardsOfSeatActive(seat))for(const c of COUNCILS)o.push({id:id+c,p:{id,c},label:'Steward\'s Seal: move '+cname(id)+' into the '+councilName(c)+'. Then discard any cards there'});return o},(seat,p,ctx,j)=>{toCouncil(seat,p.id,p.c);dropKC(seat,j,'hand','kdisc');
-  const items=G.council[p.c].filter(x=>x!==p.id).map(x=>({v:x,label:cardLbl(x)+' ('+nm(own(x))+')'}));if(items.length)askSel(seat,'ledger','Steward\'s Seal: discard any cards in the '+councilName(p.c)+'.',items,'ledger',{},{min:0})});
-SELH.ledger=(seat,ch)=>{if(ch.length)leaveCouncil(ch,nm(seat)+'\'s Steward\'s Seal')};
+  const items=G.council[p.c].filter(x=>x!==p.id).map(x=>({v:x,label:cardLbl(x)+' ('+nm(own(x))+')'}));const ntok=G.sim?(G.sim.co[p.c]||0):0;for(let i=0;i<ntok;i++)items.push({v:'sol'+i,label:'The Bramble\'s token'});if(items.length)askSel(seat,'ledger','Steward\'s Seal: discard any cards in the '+councilName(p.c)+'.',items,'ledger',{c:p.c},{min:0})});
+SELH.ledger=(seat,ch,ctx)=>{const tk=ch.filter(v=>typeof v==='string');const cards=ch.filter(v=>typeof v!=='string');if(tk.length&&G.sim)G.sim.co[ctx.c]-=tk.length;if(cards.length)leaveCouncil(cards,nm(seat)+'\'s Steward\'s Seal')};
 kcact(31,'autumn','',seat=>{const l=G.lost.filter(id=>own(id)===seat);return l.length?[{id:'t',p:{top:1},label:'Morning Bell: put all your Lost Pile cards on your deck top. Then discard this card'},{id:'b',p:{top:0},label:'Morning Bell: put all your Lost Pile cards at your deck bottom. Then discard this card'}]:[]},(seat,p,ctx,j)=>{
   const l=G.lost.filter(id=>own(id)===seat);dropKC(seat,j,'hand','kdisc');orderThen(seat,l,p.top?'top':'bottom',0)});
 kcact(32,'autumn','',seat=>cardsOfSeatActive(seat).map(id=>({id,p:{id},label:'Iron Giant: return '+cname(id)+' to your hand'})),(seat,p)=>{toHand(seat,p.id)});
