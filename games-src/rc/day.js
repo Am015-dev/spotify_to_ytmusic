@@ -47,7 +47,7 @@ async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(
     sfx('place');await walk(d.pw,id);T.at={id,pw:d.pw};paint();if(!d.dice)await rest(700);else{await rest(300);await throwDice(d.dice,id,null)}break}
   case 'adventure':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Surprise card: ${c.n}`,t:c.decide?'We may choose.':cardW(c.ops,i)||'Nothing happens now.',s:c.shuffle&&c.ev?`It may come back later as “${c.ev.n}”.`:''});await rest(2800,1);break}
   case 'mystery':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Mystery card: ${c.n}`,t:cardW(c.ops,i)||(KEEPX[c.k]?'We keep it. '+KEEPX[c.k]:'Nothing happens now.')});await rest(2600,1);break}
-  case 'fight':{const B=BEAST[d.beast],w=prev.weapon;sfx('fight');say({pic:d.beast?artUrl('beast-'+d.beast):'media/icon-act-hunt.webp',h:cap(d.name||'A beast'),t:B?`Strength ${B.str} against our weapon ${w}${B.str>w?`: ${pl(B.str-w,'life','life')} at risk.`:': we are strong enough.'}`:'We have to fight.'});await rest(2200,1);break}
+  case 'fight':{const B=BEAST[d.beast]||(d.str!=null?{str:d.str}:null),w=prev.weapon;sfx('fight');say({pic:d.beast?artUrl('beast-'+d.beast):'media/icon-act-hunt.webp',h:cap(d.name||'A beast'),t:B?`Strength ${B.str} against our weapon ${w}${B.str>w?`: ${pl(B.str-w,'life','life')} at risk.`:': we are strong enough.'}`:'We have to fight.'});await rest(2200,1);break}
   case 'weather':{page('camp');say({h:'Evening',t:beatLines(i).some(l=>/Weather: calm/.test(l.t))?'The sky is clear. No rain tonight.':'We look at the sky.'});await rest(1100);break}
   case 'night':sfx('night');page('camp');say({h:'Night',t:'We eat and sleep.'});await rest(1100);break;
   case 'over':break}}

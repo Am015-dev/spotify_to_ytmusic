@@ -72,6 +72,42 @@ def goal4():
     o+=f'<path d="M168 446q92 26 184 0l-20 44q-72 18-144 0z" fill="#9a6a3c" stroke="{INK}" stroke-width="4"/><path d="M174 458q86 22 172 0M182 473q78 18 156 0" fill="none" stroke="{INK}" stroke-width="2.5"/><path d="M256 452V372" stroke="{INK}" stroke-width="7"/><path d="M262 374q58 24 60 70-34-8-60 0z" fill="#f4ead2" stroke="{INK}" stroke-width="3.5"/>'
     for x,c in ((206,'#2f6ea3'),(236,'#b8472f')):o+=f'<path d="M{x-13} 456q0-32 13-32t13 32z" fill="{c}" stroke="{INK}" stroke-width="3"/><circle cx="{x}" cy="415" r="10" fill="#d9a57a" stroke="{INK}" stroke-width="3"/>'
     return svg(512,512,o)
-PICS={'hex-crater':crater,'hex-lava':lava,'goal-volcano':goal4}
+def hut(x,y,s,r):
+    o=f'<path d="M{x-34*s} {y}L{x-30*s} {y-34*s}L{x+30*s} {y-34*s}L{x+34*s} {y}Z" fill="#9a7146" stroke="{INK}" stroke-width="3"/>'
+    for k in range(-2,3):o+=f'<path d="M{x+k*12*s} {y}V{y-33*s}" stroke="{INK}" stroke-width="1.6" opacity=".6"/>'
+    o+=f'<path d="M{x-9*s} {y}v{-24*s}h{18*s}v{24*s}z" fill="#2a1d16"/><path d="M{x-48*s} {y-28*s}L{x-8*s} {y-78*s}L{x+8*s} {y-78*s}L{x+48*s} {y-28*s}Q{x} {y-40*s} {x-48*s} {y-28*s}Z" fill="#b99550" stroke="{INK}" stroke-width="3"/>'
+    for k in range(-3,4):o+=f'<path d="M{x+k*2*s} {y-76*s}L{x+k*13*s} {y-34*s}" stroke="{INK}" stroke-width="1.6" opacity=".55"/>'
+    return o
+def flag(x,y,h):return f'<path d="M{x} {y}V{y-h}" stroke="{INK}" stroke-width="6"/><path d="M{x+2} {y-h}q24-10 44 2l-10 14 10 16q-22-10-44 0z" fill="#a92c20" stroke="{INK}" stroke-width="3"/><path d="M{x+15} {y-h+8}l12 14m0-14l-12 14" stroke="#f3e6c8" stroke-width="4"/>'
+def totem(x,y,s):
+    o=''
+    for k,c in enumerate(('#8c4a2c','#c08a3c','#5d7f6b')):
+        yy=y-(k+1)*34*s;o+=f'<rect x="{x-15*s}" y="{yy}" width="{30*s}" height="{34*s}" rx="{5*s}" fill="{c}" stroke="{INK}" stroke-width="3"/><circle cx="{x-6*s}" cy="{yy+12*s}" r="{3.6*s}" fill="#f7ecd0" stroke="{INK}" stroke-width="1.5"/><circle cx="{x+6*s}" cy="{yy+12*s}" r="{3.6*s}" fill="#f7ecd0" stroke="{INK}" stroke-width="1.5"/><path d="M{x-8*s} {yy+24*s}h{16*s}" stroke="{INK}" stroke-width="{4*s}"/>'
+    return o
+def wall(x0,x1,y,h,r):
+    o='';x=x0
+    while x<x1:
+        t=h+r.uniform(-7,7);o+=f'<path d="M{x} {y}V{y-t}l8-15 8 15V{y}z" fill="{r.choice(["#8a6540","#7b5836","#99734a"])}" stroke="{INK}" stroke-width="2.6"/>';x+=16
+    return o+f'<path d="M{x0} {y-h*.62}H{x}M{x0} {y-h*.25}H{x}" stroke="#5a4128" stroke-width="7"/>'
+def tower(x,y,h):
+    return f'<path d="M{x-24} {y}L{x-17} {y-h}H{x+17}L{x+24} {y}" fill="none" stroke="{INK}" stroke-width="12"/><path d="M{x-24} {y}L{x-17} {y-h}H{x+17}L{x+24} {y}M{x-22} {y-h*.3}L{x+19} {y-h*.7}M{x+22} {y-h*.3}L{x-19} {y-h*.7}" fill="none" stroke="#8a6540" stroke-width="6"/><path d="M{x-30} {y-h}h60v-24h-60z" fill="#99734a" stroke="{INK}" stroke-width="3"/><path d="M{x-40} {y-h-32}L{x} {y-h-68}L{x+40} {y-h-32}z" fill="#b99550" stroke="{INK}" stroke-width="3"/>'
+def fort():
+    r=random.Random(21);o='<rect width="512" height="444" fill="#4f7f3d"/><path d="M0 0H512V150Q380 90 256 128T0 170z" fill="#2f5a36"/>'
+    for i in range(22):o+=bush(i*25+r.uniform(-8,8),40+r.uniform(-20,60),r.uniform(24,36),r)
+    o+=f'<path d="M36 250Q256 150 476 250L500 390Q256 440 12 390z" fill="#c3a267" stroke="{INK}" stroke-width="3"/>'
+    o+=wall(96,416,226,52,r)+tower(110,262,86)+tower(402,262,86)+hut(196,274,.95,r)+hut(318,274,.95,r)+totem(256,300,1.05)+flag(286,190,86)
+    o+=wall(46,212,366,66,r)+wall(300,466,366,66,r)+f'<path d="M212 366V292M300 366V292" stroke="{INK}" stroke-width="16"/><path d="M212 366V292M300 366V292" stroke="#7b5836" stroke-width="9"/><path d="M200 296h112" stroke="{INK}" stroke-width="15"/><path d="M202 296h108" stroke="#99734a" stroke-width="8"/>'
+    for i in range(20):o+=bush(i*28+r.uniform(-9,9),424+r.uniform(-10,14),r.uniform(24,34),r)
+    return svg(512,444,o)
+def goal5():
+    r=random.Random(33);o='<defs><linearGradient id="s" x2="0" y2="1"><stop offset="0" stop-color="#24364f"/><stop offset="1" stop-color="#d07a48"/></linearGradient><radialGradient id="f"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb03a" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" fill="url(#s)"/><circle cx="398" cy="92" r="34" fill="#f8ebc2"/>'
+    o+=f'<path d="M0 300Q130 170 270 232T512 210V512H0z" fill="#2b4a3c" stroke="{INK}" stroke-width="4"/>'
+    for i in range(18):o+=bush(i*31,300+r.uniform(-22,18),r.uniform(26,40),r,('#16332a','#1f4a36','#2f6547'))
+    o+=f'<path d="M0 372Q256 318 512 372V512H0z" fill="#a98652" stroke="{INK}" stroke-width="3"/>'+wall(70,440,356,74,r)+tower(92,372,130)+tower(424,372,130)+flag(258,280,96)
+    o+=hut(170,410,1.25,r)+hut(350,410,1.25,r)+totem(66,448,1.3)+totem(446,448,1.3)
+    o+='<circle cx="256" cy="438" r="120" fill="url(#f)"/>'+f'<path d="M218 462l76-14M218 448l76 14" stroke="{INK}" stroke-width="15" stroke-linecap="round"/><path d="M218 462l76-14M218 448l76 14" stroke="#7b5836" stroke-width="8" stroke-linecap="round"/><path d="M230 448q-14-34 14-60 2 18 12 22 2-26 20-42-2 26 10 40 8 18-8 40z" fill="#ea5a1c" stroke="{INK}" stroke-width="3"/><path d="M244 448q-6-18 10-32 2 14 12 16 6 8-2 16z" fill="#ffd34a"/>'
+    for i in range(12):o+=bush(i*48,508+r.uniform(-8,8),r.uniform(26,38),r,('#16332a','#1f4a36','#2f6547'))
+    return svg(512,512,o)
+PICS={'hex-fort':fort,'goal-raiders':goal5,'hex-crater':crater,'hex-lava':lava,'goal-volcano':goal4}
 if __name__=='__main__':
     for k,f in PICS.items():open(k+'.svg','w').write(f())
