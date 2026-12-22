@@ -53,7 +53,7 @@
       else if (G.pyr.some(function (x) { return !x.taken && x.up && D.BYID[x.id].shields; })) add('war', 'Watch the pawn: red cards push it back.');
     }
     if (stage >= 3) can.forEach(function (x) { if (x.c.sci && own[x.c.sci] === 1 && G.players[0].pairs.indexOf(x.c.sci) < 0 && G.tokensUp.length) add('pair', x.c.nm + ' makes a pair of symbols and earns a bonus.'); });
-    if (stage >= 3 && kinds >= 2) can.forEach(function (x) { if (x.c.sci && !own[x.c.sci]) add('symbol', x.c.nm + ' gives symbol ' + (kinds + 1) + ' of 6. Six different ones win.'); });
+    if (stage >= 3 && kinds >= 2) can.forEach(function (x) { if (x.c.sci && !own[x.c.sci]) add('symbol', x.c.nm + ' gives symbol ' + (kinds + 1) + ' of 6. All six win.'); });
     if (stage >= 2) can.filter(function (x) { return x.c.prod; }).map(function (x) { var g = Object.keys(x.c.prod)[0]; return { x: x, g: g, k: E.fixedProd(G, 0)[g] ? 0 : needers(G, g, x.i) }; }).filter(function (q) { return q.k > 1; }).sort(function (p, q) { return q.k - p.k; })
       .forEach(function (q) { add('good', q.k + ' cards here need ' + q.g + '. You make none: ' + q.x.c.nm + ' does.'); });
     by(function (c) { return c.vp >= 3 && E.buildInfo(G, 1, c).ok ? c.vp : 0; }).forEach(function (x) { add('rival', x.c.nm + ': ' + n(x.c.vp, 'point') + ' for you or your rival.'); });
